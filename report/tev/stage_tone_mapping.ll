@@ -93,62 +93,62 @@ define hidden void @_ZN3jxl6N_SSE419GetToneMappingStageERKNS_18OutputEncodingInf
 bb.a:
   %2 = alloca %"struct.jxl::OutputEncodingInfo", align 8 ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  %i.a = tail call noalias noundef nonnull dereferenceable(1000) ptr @_Znwm(i64 noundef 1000) #20, !noalias !108 ; 6 uses
-  call void @_ZN3jxl18OutputEncodingInfoC2ERKS0_(ptr noundef nonnull align 8 dereferenceable(936) %2, ptr noundef nonnull align 8 dereferenceable(936) %1) #21, !noalias !108
-  call void @_ZN3jxl6N_SSE416ToneMappingStageC2ENS_18OutputEncodingInfoE(ptr noundef nonnull align 8 dereferenceable(1000) %i.a, ptr nofree noundef nonnull align 8 dereferenceable(936) %2) #21, !noalias !108
+  %i.a = tail call noalias noundef nonnull dereferenceable(1000) ptr @_Znwm(i64 noundef 1000) #20, !noalias !106 ; 6 uses
+  call void @_ZN3jxl18OutputEncodingInfoC2ERKS0_(ptr noundef nonnull align 8 dereferenceable(936) %2, ptr noundef nonnull align 8 dereferenceable(936) %1) #21, !noalias !106
+  call void @_ZN3jxl6N_SSE416ToneMappingStageC2ENS_18OutputEncodingInfoE(ptr noundef nonnull align 8 dereferenceable(1000) %i.a, ptr nofree noundef nonnull align 8 dereferenceable(936) %2) #21, !noalias !106
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 448
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.b, align 8, !tbaa !10, !noalias !108
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.b, align 8, !tbaa !10, !noalias !106
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 480
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !16, !noalias !108 ; 4 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !16, !noalias !106 ; 4 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.d, null
   br i1 %.not.i.i.i.i.i.i, label %_ZN3jxl13ColorEncodingD2Ev.exit.i.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 488
-  store ptr %i.d, ptr %i.e, align 8, !tbaa !17, !noalias !108
+  store ptr %i.d, ptr %i.e, align 8, !tbaa !17, !noalias !106
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 496
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !18, !noalias !108
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !18, !noalias !106
   %i.h = ptrtoint ptr %i.g to i64
   %i.i = ptrtoint ptr %i.d to i64
   %i.j = sub i64 %i.h, %i.i
-  call void @_ZdlPvm(ptr noundef nonnull %i.d, i64 noundef %i.j) #22, !noalias !108
+  call void @_ZdlPvm(ptr noundef nonnull %i.d, i64 noundef %i.j) #22, !noalias !106
   br label %_ZN3jxl13ColorEncodingD2Ev.exit.i.i
 
 _ZN3jxl13ColorEncodingD2Ev.exit.i.i:              ; preds = %bb.b, %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 248
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.k, align 8, !tbaa !10, !noalias !108
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.k, align 8, !tbaa !10, !noalias !106
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 280
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !16, !noalias !108 ; 4 uses
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !16, !noalias !106 ; 4 uses
   %.not.i.i.i.i1.i.i = icmp eq ptr %i.m, null
   br i1 %.not.i.i.i.i1.i.i, label %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i, label %bb.c
 
 bb.c:                                             ; preds = %_ZN3jxl13ColorEncodingD2Ev.exit.i.i
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 288
-  store ptr %i.m, ptr %i.n, align 8, !tbaa !17, !noalias !108
+  store ptr %i.m, ptr %i.n, align 8, !tbaa !17, !noalias !106
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 296
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !18, !noalias !108
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !18, !noalias !106
   %i.q = ptrtoint ptr %i.p to i64
   %i.r = ptrtoint ptr %i.m to i64
   %i.s = sub i64 %i.q, %i.r
-  call void @_ZdlPvm(ptr noundef nonnull %i.m, i64 noundef %i.s) #22, !noalias !108
+  call void @_ZdlPvm(ptr noundef nonnull %i.m, i64 noundef %i.s) #22, !noalias !106
   br label %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i
 
 _ZN3jxl13ColorEncodingD2Ev.exit2.i.i:             ; preds = %bb.c, %_ZN3jxl13ColorEncodingD2Ev.exit.i.i
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %2, align 8, !tbaa !10, !noalias !108
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %2, align 8, !tbaa !10, !noalias !106
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 32
-  %i.u = load ptr, ptr %i.t, align 8, !tbaa !16, !noalias !108 ; 4 uses
+  %i.u = load ptr, ptr %i.t, align 8, !tbaa !16, !noalias !106 ; 4 uses
   %.not.i.i.i.i3.i.i = icmp eq ptr %i.u, null
   br i1 %.not.i.i.i.i3.i.i, label %_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE416ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store ptr %i.u, ptr %i.v, align 8, !tbaa !17, !noalias !108
+  store ptr %i.u, ptr %i.v, align 8, !tbaa !17, !noalias !106
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 48
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !18, !noalias !108
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !18, !noalias !106
   %i.y = ptrtoint ptr %i.x to i64
   %i.z = ptrtoint ptr %i.u to i64
   %i.aa = sub i64 %i.y, %i.z
-  call void @_ZdlPvm(ptr noundef nonnull %i.u, i64 noundef %i.aa) #22, !noalias !108
+  call void @_ZdlPvm(ptr noundef nonnull %i.u, i64 noundef %i.aa) #22, !noalias !106
   br label %_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE416ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit
 
 _ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE416ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit: ; preds = %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i, %bb.d
@@ -166,7 +166,7 @@ _ZNKSt3__114default_deleteIN3jxl6N_SSE416ToneMappingStageEEclB8nn180100EPS3_.exi
   %i.ag = load ptr, ptr %i.a, align 8, !tbaa !10
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
   %i.ai = load ptr, ptr %i.ah, align 8
-  call void %i.ai(ptr noundef nonnull align 8 dereferenceable(1000) %i.a) #23, !inline_history !107
+  call void %i.ai(ptr noundef nonnull align 8 dereferenceable(1000) %i.a) #23, !inline_history !105
   br label %_ZNSt3__110unique_ptrIN3jxl6N_SSE416ToneMappingStageENS_14default_deleteIS3_EEED2B8nn180100Ev.exit
 
 _ZNSt3__110unique_ptrIN3jxl6N_SSE416ToneMappingStageENS_14default_deleteIS3_EEED2B8nn180100Ev.exit: ; preds = %_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE416ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit, %_ZNKSt3__114default_deleteIN3jxl6N_SSE416ToneMappingStageEEclB8nn180100EPS3_.exit.i.i
@@ -186,62 +186,62 @@ define hidden void @_ZN3jxl6N_AVX219GetToneMappingStageERKNS_18OutputEncodingInf
 bb.a:
   %2 = alloca %"struct.jxl::OutputEncodingInfo", align 8 ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  %i.a = tail call noalias noundef nonnull dereferenceable(1000) ptr @_Znwm(i64 noundef 1000) #20, !noalias !112 ; 6 uses
-  call void @_ZN3jxl18OutputEncodingInfoC2ERKS0_(ptr noundef nonnull align 8 dereferenceable(936) %2, ptr noundef nonnull align 8 dereferenceable(936) %1) #21, !noalias !112
-  call void @_ZN3jxl6N_AVX216ToneMappingStageC2ENS_18OutputEncodingInfoE(ptr noundef nonnull align 8 dereferenceable(1000) %i.a, ptr nofree noundef nonnull align 8 dereferenceable(936) %2) #21, !noalias !112
+  %i.a = tail call noalias noundef nonnull dereferenceable(1000) ptr @_Znwm(i64 noundef 1000) #20, !noalias !110 ; 6 uses
+  call void @_ZN3jxl18OutputEncodingInfoC2ERKS0_(ptr noundef nonnull align 8 dereferenceable(936) %2, ptr noundef nonnull align 8 dereferenceable(936) %1) #21, !noalias !110
+  call void @_ZN3jxl6N_AVX216ToneMappingStageC2ENS_18OutputEncodingInfoE(ptr noundef nonnull align 8 dereferenceable(1000) %i.a, ptr nofree noundef nonnull align 8 dereferenceable(936) %2) #21, !noalias !110
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 448
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.b, align 8, !tbaa !10, !noalias !112
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.b, align 8, !tbaa !10, !noalias !110
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 480
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !16, !noalias !112 ; 4 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !16, !noalias !110 ; 4 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.d, null
   br i1 %.not.i.i.i.i.i.i, label %_ZN3jxl13ColorEncodingD2Ev.exit.i.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 488
-  store ptr %i.d, ptr %i.e, align 8, !tbaa !17, !noalias !112
+  store ptr %i.d, ptr %i.e, align 8, !tbaa !17, !noalias !110
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 496
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !18, !noalias !112
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !18, !noalias !110
   %i.h = ptrtoint ptr %i.g to i64
   %i.i = ptrtoint ptr %i.d to i64
   %i.j = sub i64 %i.h, %i.i
-  call void @_ZdlPvm(ptr noundef nonnull %i.d, i64 noundef %i.j) #22, !noalias !112
+  call void @_ZdlPvm(ptr noundef nonnull %i.d, i64 noundef %i.j) #22, !noalias !110
   br label %_ZN3jxl13ColorEncodingD2Ev.exit.i.i
 
 _ZN3jxl13ColorEncodingD2Ev.exit.i.i:              ; preds = %bb.b, %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 248
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.k, align 8, !tbaa !10, !noalias !112
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.k, align 8, !tbaa !10, !noalias !110
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 280
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !16, !noalias !112 ; 4 uses
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !16, !noalias !110 ; 4 uses
   %.not.i.i.i.i1.i.i = icmp eq ptr %i.m, null
   br i1 %.not.i.i.i.i1.i.i, label %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i, label %bb.c
 
 bb.c:                                             ; preds = %_ZN3jxl13ColorEncodingD2Ev.exit.i.i
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 288
-  store ptr %i.m, ptr %i.n, align 8, !tbaa !17, !noalias !112
+  store ptr %i.m, ptr %i.n, align 8, !tbaa !17, !noalias !110
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 296
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !18, !noalias !112
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !18, !noalias !110
   %i.q = ptrtoint ptr %i.p to i64
   %i.r = ptrtoint ptr %i.m to i64
   %i.s = sub i64 %i.q, %i.r
-  call void @_ZdlPvm(ptr noundef nonnull %i.m, i64 noundef %i.s) #22, !noalias !112
+  call void @_ZdlPvm(ptr noundef nonnull %i.m, i64 noundef %i.s) #22, !noalias !110
   br label %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i
 
 _ZN3jxl13ColorEncodingD2Ev.exit2.i.i:             ; preds = %bb.c, %_ZN3jxl13ColorEncodingD2Ev.exit.i.i
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %2, align 8, !tbaa !10, !noalias !112
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %2, align 8, !tbaa !10, !noalias !110
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 32
-  %i.u = load ptr, ptr %i.t, align 8, !tbaa !16, !noalias !112 ; 4 uses
+  %i.u = load ptr, ptr %i.t, align 8, !tbaa !16, !noalias !110 ; 4 uses
   %.not.i.i.i.i3.i.i = icmp eq ptr %i.u, null
   br i1 %.not.i.i.i.i3.i.i, label %_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store ptr %i.u, ptr %i.v, align 8, !tbaa !17, !noalias !112
+  store ptr %i.u, ptr %i.v, align 8, !tbaa !17, !noalias !110
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 48
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !18, !noalias !112
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !18, !noalias !110
   %i.y = ptrtoint ptr %i.x to i64
   %i.z = ptrtoint ptr %i.u to i64
   %i.aa = sub i64 %i.y, %i.z
-  call void @_ZdlPvm(ptr noundef nonnull %i.u, i64 noundef %i.aa) #22, !noalias !112
+  call void @_ZdlPvm(ptr noundef nonnull %i.u, i64 noundef %i.aa) #22, !noalias !110
   br label %_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit
 
 _ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit: ; preds = %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i, %bb.d
@@ -259,7 +259,7 @@ _ZNKSt3__114default_deleteIN3jxl6N_AVX216ToneMappingStageEEclB8nn180100EPS3_.exi
   %i.ag = load ptr, ptr %i.a, align 8, !tbaa !10
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
   %i.ai = load ptr, ptr %i.ah, align 8
-  call void %i.ai(ptr noundef nonnull align 8 dereferenceable(1000) %i.a) #23, !inline_history !111
+  call void %i.ai(ptr noundef nonnull align 8 dereferenceable(1000) %i.a) #23, !inline_history !109
   br label %_ZNSt3__110unique_ptrIN3jxl6N_AVX216ToneMappingStageENS_14default_deleteIS3_EEED2B8nn180100Ev.exit
 
 _ZNSt3__110unique_ptrIN3jxl6N_AVX216ToneMappingStageENS_14default_deleteIS3_EEED2B8nn180100Ev.exit: ; preds = %_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit, %_ZNKSt3__114default_deleteIN3jxl6N_AVX216ToneMappingStageEEclB8nn180100EPS3_.exit.i.i
@@ -273,62 +273,62 @@ define hidden void @_ZN3jxl6N_SSE219GetToneMappingStageERKNS_18OutputEncodingInf
 bb.a:
   %2 = alloca %"struct.jxl::OutputEncodingInfo", align 8 ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  %i.a = tail call noalias noundef nonnull dereferenceable(1000) ptr @_Znwm(i64 noundef 1000) #20, !noalias !116 ; 6 uses
-  call void @_ZN3jxl18OutputEncodingInfoC2ERKS0_(ptr noundef nonnull align 8 dereferenceable(936) %2, ptr noundef nonnull align 8 dereferenceable(936) %1) #21, !noalias !116
-  call void @_ZN3jxl6N_SSE216ToneMappingStageC2ENS_18OutputEncodingInfoE(ptr noundef nonnull align 8 dereferenceable(1000) %i.a, ptr nofree noundef nonnull align 8 dereferenceable(936) %2) #21, !noalias !116
+  %i.a = tail call noalias noundef nonnull dereferenceable(1000) ptr @_Znwm(i64 noundef 1000) #20, !noalias !114 ; 6 uses
+  call void @_ZN3jxl18OutputEncodingInfoC2ERKS0_(ptr noundef nonnull align 8 dereferenceable(936) %2, ptr noundef nonnull align 8 dereferenceable(936) %1) #21, !noalias !114
+  call void @_ZN3jxl6N_SSE216ToneMappingStageC2ENS_18OutputEncodingInfoE(ptr noundef nonnull align 8 dereferenceable(1000) %i.a, ptr nofree noundef nonnull align 8 dereferenceable(936) %2) #21, !noalias !114
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 448
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.b, align 8, !tbaa !10, !noalias !116
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.b, align 8, !tbaa !10, !noalias !114
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 480
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !16, !noalias !116 ; 4 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !16, !noalias !114 ; 4 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.d, null
   br i1 %.not.i.i.i.i.i.i, label %_ZN3jxl13ColorEncodingD2Ev.exit.i.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 488
-  store ptr %i.d, ptr %i.e, align 8, !tbaa !17, !noalias !116
+  store ptr %i.d, ptr %i.e, align 8, !tbaa !17, !noalias !114
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 496
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !18, !noalias !116
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !18, !noalias !114
   %i.h = ptrtoint ptr %i.g to i64
   %i.i = ptrtoint ptr %i.d to i64
   %i.j = sub i64 %i.h, %i.i
-  call void @_ZdlPvm(ptr noundef nonnull %i.d, i64 noundef %i.j) #22, !noalias !116
+  call void @_ZdlPvm(ptr noundef nonnull %i.d, i64 noundef %i.j) #22, !noalias !114
   br label %_ZN3jxl13ColorEncodingD2Ev.exit.i.i
 
 _ZN3jxl13ColorEncodingD2Ev.exit.i.i:              ; preds = %bb.b, %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 248
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.k, align 8, !tbaa !10, !noalias !116
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %i.k, align 8, !tbaa !10, !noalias !114
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 280
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !16, !noalias !116 ; 4 uses
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !16, !noalias !114 ; 4 uses
   %.not.i.i.i.i1.i.i = icmp eq ptr %i.m, null
   br i1 %.not.i.i.i.i1.i.i, label %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i, label %bb.c
 
 bb.c:                                             ; preds = %_ZN3jxl13ColorEncodingD2Ev.exit.i.i
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 288
-  store ptr %i.m, ptr %i.n, align 8, !tbaa !17, !noalias !116
+  store ptr %i.m, ptr %i.n, align 8, !tbaa !17, !noalias !114
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 296
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !18, !noalias !116
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !18, !noalias !114
   %i.q = ptrtoint ptr %i.p to i64
   %i.r = ptrtoint ptr %i.m to i64
   %i.s = sub i64 %i.q, %i.r
-  call void @_ZdlPvm(ptr noundef nonnull %i.m, i64 noundef %i.s) #22, !noalias !116
+  call void @_ZdlPvm(ptr noundef nonnull %i.m, i64 noundef %i.s) #22, !noalias !114
   br label %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i
 
 _ZN3jxl13ColorEncodingD2Ev.exit2.i.i:             ; preds = %bb.c, %_ZN3jxl13ColorEncodingD2Ev.exit.i.i
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %2, align 8, !tbaa !10, !noalias !116
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3jxl13ColorEncodingE, i64 16), ptr %2, align 8, !tbaa !10, !noalias !114
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 32
-  %i.u = load ptr, ptr %i.t, align 8, !tbaa !16, !noalias !116 ; 4 uses
+  %i.u = load ptr, ptr %i.t, align 8, !tbaa !16, !noalias !114 ; 4 uses
   %.not.i.i.i.i3.i.i = icmp eq ptr %i.u, null
   br i1 %.not.i.i.i.i3.i.i, label %_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store ptr %i.u, ptr %i.v, align 8, !tbaa !17, !noalias !116
+  store ptr %i.u, ptr %i.v, align 8, !tbaa !17, !noalias !114
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 48
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !18, !noalias !116
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !18, !noalias !114
   %i.y = ptrtoint ptr %i.x to i64
   %i.z = ptrtoint ptr %i.u to i64
   %i.aa = sub i64 %i.y, %i.z
-  call void @_ZdlPvm(ptr noundef nonnull %i.u, i64 noundef %i.aa) #22, !noalias !116
+  call void @_ZdlPvm(ptr noundef nonnull %i.u, i64 noundef %i.aa) #22, !noalias !114
   br label %_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit
 
 _ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit: ; preds = %_ZN3jxl13ColorEncodingD2Ev.exit2.i.i, %bb.d
@@ -346,7 +346,7 @@ _ZNKSt3__114default_deleteIN3jxl6N_SSE216ToneMappingStageEEclB8nn180100EPS3_.exi
   %i.ag = load ptr, ptr %i.a, align 8, !tbaa !10
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
   %i.ai = load ptr, ptr %i.ah, align 8
-  call void %i.ai(ptr noundef nonnull align 8 dereferenceable(1000) %i.a) #23, !inline_history !115
+  call void %i.ai(ptr noundef nonnull align 8 dereferenceable(1000) %i.a) #23, !inline_history !113
   br label %_ZNSt3__110unique_ptrIN3jxl6N_SSE216ToneMappingStageENS_14default_deleteIS3_EEED2B8nn180100Ev.exit
 
 _ZNSt3__110unique_ptrIN3jxl6N_SSE216ToneMappingStageENS_14default_deleteIS3_EEED2B8nn180100Ev.exit: ; preds = %_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_.exit, %_ZNKSt3__114default_deleteIN3jxl6N_SSE216ToneMappingStageEEclB8nn180100EPS3_.exit.i.i
@@ -749,8 +749,8 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.da, i8 0, i64 16, i1 false), !tbaa !28
   store <2 x float> splat (float 1.000000e+00), ptr %i.dc, align 8, !tbaa !31
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 904 ; 3 uses
-  %i.de = load float, ptr %i.dd, align 8, !tbaa !121 ; 3 uses
-  %i.df = load float, ptr %i.ai, align 8, !tbaa !122 ; 3 uses
+  %i.de = load float, ptr %i.dd, align 8, !tbaa !119 ; 3 uses
+  %i.df = load float, ptr %i.ai, align 8, !tbaa !120 ; 3 uses
   %i.dg = fcmp oeq float %i.de, %i.df
   br i1 %i.dg, label %bb.m, label %bb.b
 
@@ -777,10 +777,10 @@ bb.d:                                             ; preds = %bb.c
   %i.dq = insertelement <2 x float> <float 0.000000e+00, float poison>, float %i.de, i64 1
   store <2 x float> %i.dq, ptr %3, align 8, !tbaa !31
   %i.dr = getelementptr inbounds nuw i8, ptr %0, i64 892
-  %i.ds = tail call noalias noundef nonnull dereferenceable(80) ptr @_Znwm(i64 noundef 80) #20, !noalias !123 ; 3 uses
-  call void @_ZN3jxl21Rec2408ToneMapperBaseC2ERKNSt3__15arrayIfLm2EEES5_RKNS2_IfLm3EEE(ptr noundef nonnull align 4 dereferenceable(80) %i.ds, ptr noundef nonnull align 4 dereferenceable(8) %2, ptr noundef nonnull align 4 dereferenceable(8) %3, ptr noundef nonnull align 4 dereferenceable(12) %i.dr) #21, !noalias !123
+  %i.ds = tail call noalias noundef nonnull dereferenceable(80) ptr @_Znwm(i64 noundef 80) #20, !noalias !121 ; 3 uses
+  call void @_ZN3jxl21Rec2408ToneMapperBaseC2ERKNSt3__15arrayIfLm2EEES5_RKNS2_IfLm3EEE(ptr noundef nonnull align 4 dereferenceable(80) %i.ds, ptr noundef nonnull align 4 dereferenceable(8) %2, ptr noundef nonnull align 4 dereferenceable(8) %3, ptr noundef nonnull align 4 dereferenceable(12) %i.dr) #21, !noalias !121
   %i.dt = getelementptr inbounds nuw i8, ptr %i.ds, i64 72
-  store <2 x float> <float f0x38D1B717, float 1.000000e+04>, ptr %i.dt, align 4, !tbaa !31, !noalias !123
+  store <2 x float> <float f0x38D1B717, float 1.000000e+04>, ptr %i.dt, align 4, !tbaa !31, !noalias !121
   %i.du = load ptr, ptr %i.da, align 8, !tbaa !20 ; 2 uses
   store ptr %i.ds, ptr %i.da, align 8, !tbaa !20
   %.not.i.i = icmp eq ptr %i.du, null
@@ -811,26 +811,26 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   %i.eb = getelementptr inbounds nuw i8, ptr %0, i64 892
-  %i.ec = tail call noalias noundef nonnull dereferenceable(20) ptr @_Znwm(i64 noundef 20) #20, !noalias !124 ; 5 uses
-  %i.ed = load float, ptr %i.ai, align 8, !tbaa !31, !noalias !124
-  %i.ee = load float, ptr %i.dd, align 8, !tbaa !31, !noalias !124
+  %i.ec = tail call noalias noundef nonnull dereferenceable(20) ptr @_Znwm(i64 noundef 20) #20, !noalias !122 ; 5 uses
+  %i.ed = load float, ptr %i.ai, align 8, !tbaa !31, !noalias !122
+  %i.ee = load float, ptr %i.dd, align 8, !tbaa !31, !noalias !122
   %i.ef = fdiv float %i.ee, %i.ed
-  %i.eg = tail call noundef float @log2f(float noundef %i.ef) #23, !noalias !124
-  %i.eh = tail call noundef float @powf(float noundef 1.111000e+00, float noundef %i.eg) #23, !noalias !124
+  %i.eg = tail call noundef float @log2f(float noundef %i.ef) #23, !noalias !122
+  %i.eh = tail call noundef float @powf(float noundef 1.111000e+00, float noundef %i.eg) #23, !noalias !122
   %i.ei = fadd float %i.eh, -1.000000e+00         ; 2 uses
-  store float %i.ei, ptr %i.ec, align 4, !tbaa !65, !noalias !124
+  store float %i.ei, ptr %i.ec, align 4, !tbaa !65, !noalias !122
   %i.ej = tail call float @llvm.fabs.f32(float %i.ei)
   %narrow.i.i.i.i = fcmp ogt float %i.ej, f0x3C23D70A
   %i.ek = zext i1 %narrow.i.i.i.i to i8
   %i.el = getelementptr inbounds nuw i8, ptr %i.ec, i64 4
-  store i8 %i.ek, ptr %i.el, align 4, !tbaa !66, !noalias !124
+  store i8 %i.ek, ptr %i.el, align 4, !tbaa !66, !noalias !122
   %i.em = getelementptr inbounds nuw i8, ptr %i.ec, i64 8
-  %i.en = load <2 x float>, ptr %i.eb, align 4, !tbaa !31, !noalias !124
-  store <2 x float> %i.en, ptr %i.em, align 4, !tbaa !31, !noalias !124
+  %i.en = load <2 x float>, ptr %i.eb, align 4, !tbaa !31, !noalias !122
+  store <2 x float> %i.en, ptr %i.em, align 4, !tbaa !31, !noalias !122
   %i.eo = getelementptr inbounds nuw i8, ptr %i.ec, i64 16
   %i.ep = getelementptr inbounds nuw i8, ptr %0, i64 900
-  %i.eq = load float, ptr %i.ep, align 4, !tbaa !31, !noalias !124
-  store float %i.eq, ptr %i.eo, align 4, !tbaa !67, !noalias !124
+  %i.eq = load float, ptr %i.ep, align 4, !tbaa !31, !noalias !122
+  store float %i.eq, ptr %i.eo, align 4, !tbaa !67, !noalias !122
   %i.er = load ptr, ptr %i.db, align 8, !tbaa !68 ; 2 uses
   store ptr %i.ec, ptr %i.db, align 8, !tbaa !68
   %.not.i.i9 = icmp eq ptr %i.er, null
@@ -860,8 +860,8 @@ bb.k:                                             ; preds = %bb.j
   br i1 %.not19, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
-  %i.ex = load float, ptr %i.ai, align 8, !tbaa !122
-  %i.ey = load float, ptr %i.dd, align 8, !tbaa !121
+  %i.ex = load float, ptr %i.ai, align 8, !tbaa !120
+  %i.ey = load float, ptr %i.dd, align 8, !tbaa !119
   %i.ez = insertelement <2 x float> <float 1.000000e+04, float poison>, float %i.ey, i64 1
   %i.fa = insertelement <2 x float> <float poison, float 1.000000e+04>, float %i.ex, i64 0
   %i.fb = fdiv <2 x float> %i.ez, %i.fa
@@ -1041,7 +1041,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.i
   %i.ag = load <4 x float>, ptr %i.af, align 1, !tbaa !83
   %i.ah = getelementptr inbounds [4 x i8], ptr %i.u, i64 %.0108 ; 2 uses
   %i.ai = load <4 x float>, ptr %i.ah, align 1, !tbaa !83
-  %i.aj = load float, ptr %i.y, align 8, !tbaa !126
+  %i.aj = load float, ptr %i.y, align 8, !tbaa !124
   %i.ak = insertelement <4 x float> poison, float %i.aj, i64 0
   %i.al = shufflevector <4 x float> %i.ak, <4 x float> poison, <4 x i32> zeroinitializer ; 3 uses
   %i.am = fmul <4 x float> %i.ae, %i.al           ; 5 uses
@@ -1077,7 +1077,7 @@ bb.d:                                             ; preds = %bb.c
   %i.bl = load <1 x float>, ptr %i.bk, align 4
   %i.bm = shufflevector <1 x float> %i.bl, <1 x float> poison, <4 x i32> zeroinitializer
   %i.bn = getelementptr inbounds nuw i8, ptr %.val65, i64 72
-  %.val.i = load float, ptr %i.bn, align 4, !tbaa !128
+  %.val.i = load float, ptr %i.bn, align 4, !tbaa !126
   %i.bo = tail call <4 x float> @llvm.fabs.v4f32(<4 x float> %i.bg) ; 2 uses
   %i.bp = insertelement <4 x float> poison, float %.val.i, i64 0
   %i.bq = shufflevector <4 x float> %i.bp, <4 x float> poison, <4 x i32> zeroinitializer
@@ -1205,7 +1205,7 @@ bb.d:                                             ; preds = %bb.c
   fence acq_rel
   %i.fu = fdiv <4 x float> %i.fr, %i.ft
   %i.fv = getelementptr inbounds nuw i8, ptr %.val65, i64 76
-  %i.fw = load float, ptr %i.fv, align 4, !tbaa !129
+  %i.fw = load float, ptr %i.fv, align 4, !tbaa !127
   %i.fx = insertelement <4 x float> poison, float %i.fw, i64 0
   %i.fy = shufflevector <4 x float> %i.fx, <4 x float> poison, <4 x i32> zeroinitializer
   %i.fz = fmul <4 x float> %i.fy, %i.fu
@@ -1240,11 +1240,11 @@ bb.e:                                             ; preds = %bb.c
 
 bb.f:                                             ; preds = %bb.e
   %i.gx = getelementptr inbounds nuw i8, ptr %.val70, i64 8
-  %i.gy = load float, ptr %i.gx, align 4, !tbaa !84
+  %i.gy = load float, ptr %i.gx, align 4, !tbaa !128
   %i.gz = insertelement <4 x float> poison, float %i.gy, i64 0
   %i.ha = shufflevector <4 x float> %i.gz, <4 x float> poison, <4 x i32> zeroinitializer
   %i.hb = getelementptr inbounds nuw i8, ptr %.val70, i64 12
-  %i.hc = load float, ptr %i.hb, align 4, !tbaa !85
+  %i.hc = load float, ptr %i.hb, align 4, !tbaa !129
   %i.hd = insertelement <4 x float> poison, float %i.hc, i64 0
   %i.he = shufflevector <4 x float> %i.hd, <4 x float> poison, <4 x i32> zeroinitializer
   %i.hf = getelementptr inbounds nuw i8, ptr %.val70, i64 16
@@ -1411,7 +1411,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   store <4 x float> %i.mh, ptr %i.ah, align 1, !tbaa !83
   %i.mi = add i64 %.0108, 4                       ; 2 uses
   %i.mj = icmp slt i64 %i.mi, %i.w
-  br i1 %i.mj, label %bb.c, label %.loopexit, !llvm.loop !125
+  br i1 %i.mj, label %bb.c, label %.loopexit, !llvm.loop !123
 
 .loopexit:                                        ; preds = %bb.i, %bb.b, %bb.a
   ret i32 0
@@ -1814,8 +1814,8 @@ bb.h:                                             ; preds = %bb.g
   %i.ep = getelementptr inbounds nuw i8, ptr %0, i64 900
   %i.eq = load float, ptr %i.ep, align 4, !tbaa !31, !noalias !151
   store float %i.eq, ptr %i.eo, align 4, !tbaa !67, !noalias !151
-  %i.er = load ptr, ptr %i.db, align 8, !tbaa !95 ; 2 uses
-  store ptr %i.ec, ptr %i.db, align 8, !tbaa !95
+  %i.er = load ptr, ptr %i.db, align 8, !tbaa !93 ; 2 uses
+  store ptr %i.ec, ptr %i.db, align 8, !tbaa !93
   %.not.i.i9 = icmp eq ptr %i.er, null
   br i1 %.not.i.i9, label %_ZNSt3__110unique_ptrIN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEED2B8nn180100Ev.exit, label %bb.i
 
@@ -1838,7 +1838,7 @@ bb.j:                                             ; preds = %_ZNSt3__110unique_p
   br i1 %.not, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
-  %.val5 = load ptr, ptr %i.db, align 8, !tbaa !95
+  %.val5 = load ptr, ptr %i.db, align 8, !tbaa !93
   %.not19 = icmp eq ptr %.val5, null
   br i1 %.not19, label %bb.m, label %bb.l
 
@@ -1860,8 +1860,8 @@ define linkonce_odr hidden void @_ZN3jxl6N_AVX216ToneMappingStageD2Ev(ptr nounde
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN3jxl6N_AVX216ToneMappingStageE, i64 16), ptr %0, align 8, !tbaa !10
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 984 ; 2 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !95   ; 2 uses
-  store ptr null, ptr %i.a, align 8, !tbaa !95
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !93   ; 2 uses
+  store ptr null, ptr %i.a, align 8, !tbaa !93
   %.not.i.i = icmp eq ptr %i.b, null
   br i1 %.not.i.i, label %_ZNSt3__110unique_ptrIN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEED2B8nn180100Ev.exit, label %bb.b
 
@@ -2159,30 +2159,24 @@ bb.d:                                             ; preds = %bb.c
   br label %_ZNK3jxl6N_AVX212_GLOBAL__N_17HlgOOTF5ApplyIN3hwy6N_AVX26Vec256IfEEEEvPT_S9_S9_.exit
 
 bb.e:                                             ; preds = %bb.c
-  %.val70 = load ptr, ptr %i.c, align 8, !tbaa !95 ; 5 uses
+  %.val70 = load ptr, ptr %i.c, align 8, !tbaa !93 ; 3 uses
   %i.fn = getelementptr inbounds nuw i8, ptr %.val70, i64 4
   %i.fo = load i8, ptr %i.fn, align 4, !tbaa !66, !range !62, !noundef !63
   %i.fp = trunc nuw i8 %i.fo to i1
   br i1 %i.fp, label %bb.f, label %_ZNK3jxl6N_AVX212_GLOBAL__N_17HlgOOTF5ApplyIN3hwy6N_AVX26Vec256IfEEEEvPT_S9_S9_.exit
 
 bb.f:                                             ; preds = %bb.e
-  %8 = getelementptr inbounds nuw i8, ptr %.val70, i64 8
-  %9 = load float, ptr %8, align 4, !tbaa !84
-  %10 = insertelement <8 x float> poison, float %9, i64 0
-  %11 = shufflevector <8 x float> %10, <8 x float> poison, <8 x i32> zeroinitializer
-  %12 = getelementptr inbounds nuw i8, ptr %.val70, i64 12
-  %13 = load float, ptr %12, align 4, !tbaa !85
-  %14 = insertelement <8 x float> poison, float %13, i64 0
-  %15 = shufflevector <8 x float> %14, <8 x float> poison, <8 x i32> zeroinitializer
+  %8 = load <4 x float>, ptr %.val70, align 4     ; 3 uses
+  %9 = shufflevector <4 x float> %8, <4 x float> poison, <8 x i32> <i32 2, i32 2, i32 2, i32 2, i32 2, i32 2, i32 2, i32 2>
+  %10 = shufflevector <4 x float> %8, <4 x float> poison, <8 x i32> <i32 3, i32 3, i32 3, i32 3, i32 3, i32 3, i32 3, i32 3>
   %i.fq = getelementptr inbounds nuw i8, ptr %.val70, i64 16
   %i.fr = load float, ptr %i.fq, align 4, !tbaa !67
   %i.fs = insertelement <8 x float> poison, float %i.fr, i64 0
   %i.ft = shufflevector <8 x float> %i.fs, <8 x float> poison, <8 x i32> zeroinitializer
   %i.fu = fmul <8 x float> %i.ao, %i.ft
-  %i.fv = tail call noundef <8 x float> @llvm.fma.v8f32(<8 x float> %15, <8 x float> %i.an, <8 x float> %i.fu)
-  %i.fw = tail call noundef <8 x float> @llvm.fma.v8f32(<8 x float> %11, <8 x float> %i.am, <8 x float> %i.fv)
-  %16 = load <1 x float>, ptr %.val70, align 4
-  %i.fx = shufflevector <1 x float> %16, <1 x float> poison, <8 x i32> zeroinitializer
+  %i.fv = tail call noundef <8 x float> @llvm.fma.v8f32(<8 x float> %10, <8 x float> %i.an, <8 x float> %i.fu)
+  %i.fw = tail call noundef <8 x float> @llvm.fma.v8f32(<8 x float> %9, <8 x float> %i.am, <8 x float> %i.fv)
+  %i.fx = shufflevector <4 x float> %8, <4 x float> poison, <8 x i32> zeroinitializer
   %i.fy = bitcast <8 x float> %i.fw to <8 x i32>  ; 2 uses
   %i.fz = add <8 x i32> %i.fy, splat (i32 -1059760811) ; 2 uses
   %i.ga = ashr <8 x i32> %i.fz, splat (i32 23)
@@ -2232,7 +2226,7 @@ _ZNK3jxl6N_AVX212_GLOBAL__N_17HlgOOTF5ApplyIN3hwy6N_AVX26Vec256IfEEEEvPT_S9_S9_.
   br i1 %.not107, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %_ZNK3jxl6N_AVX212_GLOBAL__N_17HlgOOTF5ApplyIN3hwy6N_AVX26Vec256IfEEEEvPT_S9_S9_.exit
-  %.val69 = load ptr, ptr %i.c, align 8, !tbaa !95 ; 2 uses
+  %.val69 = load ptr, ptr %i.c, align 8, !tbaa !93 ; 2 uses
   %.val71 = load float, ptr %.val69, align 4
   %i.hh = getelementptr i8, ptr %.val69, i64 4
   %.val72 = load i8, ptr %i.hh, align 4, !tbaa !66, !range !62, !noundef !63
@@ -2619,8 +2613,8 @@ bb.h:                                             ; preds = %bb.g
   %i.ep = getelementptr inbounds nuw i8, ptr %0, i64 900
   %i.eq = load float, ptr %i.ep, align 4, !tbaa !31, !noalias !165
   store float %i.eq, ptr %i.eo, align 4, !tbaa !67, !noalias !165
-  %i.er = load ptr, ptr %i.db, align 8, !tbaa !104 ; 2 uses
-  store ptr %i.ec, ptr %i.db, align 8, !tbaa !104
+  %i.er = load ptr, ptr %i.db, align 8, !tbaa !102 ; 2 uses
+  store ptr %i.ec, ptr %i.db, align 8, !tbaa !102
   %.not.i.i9 = icmp eq ptr %i.er, null
   br i1 %.not.i.i9, label %_ZNSt3__110unique_ptrIN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEED2B8nn180100Ev.exit, label %bb.i
 
@@ -2643,7 +2637,7 @@ bb.j:                                             ; preds = %_ZNSt3__110unique_p
   br i1 %.not, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
-  %.val5 = load ptr, ptr %i.db, align 8, !tbaa !104
+  %.val5 = load ptr, ptr %i.db, align 8, !tbaa !102
   %.not19 = icmp eq ptr %.val5, null
   br i1 %.not19, label %bb.m, label %bb.l
 
@@ -2665,8 +2659,8 @@ define linkonce_odr hidden void @_ZN3jxl6N_SSE216ToneMappingStageD2Ev(ptr nounde
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN3jxl6N_SSE216ToneMappingStageE, i64 16), ptr %0, align 8, !tbaa !10
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 984 ; 2 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !104  ; 2 uses
-  store ptr null, ptr %i.a, align 8, !tbaa !104
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !102  ; 2 uses
+  store ptr null, ptr %i.a, align 8, !tbaa !102
   %.not.i.i = icmp eq ptr %i.b, null
   br i1 %.not.i.i, label %_ZNSt3__110unique_ptrIN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEED2B8nn180100Ev.exit, label %bb.b
 
@@ -2999,7 +2993,7 @@ bb.d:                                             ; preds = %bb.c
   br label %_ZNK3jxl6N_SSE212_GLOBAL__N_17HlgOOTF5ApplyIN3hwy6N_SSE26Vec128IfLm4EEEEEvPT_S9_S9_.exit
 
 bb.e:                                             ; preds = %bb.c
-  %.val70 = load ptr, ptr %i.c, align 8, !tbaa !104 ; 3 uses
+  %.val70 = load ptr, ptr %i.c, align 8, !tbaa !102 ; 3 uses
   %i.gq = getelementptr inbounds nuw i8, ptr %.val70, i64 4
   %i.gr = load i8, ptr %i.gq, align 4, !tbaa !66, !range !62, !noundef !63
   %i.gs = trunc nuw i8 %i.gr to i1
@@ -3084,7 +3078,7 @@ _ZNK3jxl6N_SSE212_GLOBAL__N_17HlgOOTF5ApplyIN3hwy6N_SSE26Vec128IfLm4EEEEEvPT_S9_
   br i1 %.not108, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %_ZNK3jxl6N_SSE212_GLOBAL__N_17HlgOOTF5ApplyIN3hwy6N_SSE26Vec128IfLm4EEEEEvPT_S9_S9_.exit
-  %.val69 = load ptr, ptr %i.c, align 8, !tbaa !104 ; 2 uses
+  %.val69 = load ptr, ptr %i.c, align 8, !tbaa !102 ; 2 uses
   %.val71 = load float, ptr %.val69, align 4
   %i.je = getelementptr i8, ptr %.val69, i64 4
   %.val72 = load i8, ptr %i.je, align 4, !tbaa !66, !range !62, !noundef !63
@@ -3333,52 +3327,52 @@ attributes #26 = { noreturn nounwind "no-builtin-fread" "no-builtin-fwrite" }
 !81 = !{!"p1 float", !11, i64 0}
 !82 = !{!81, !81, i64 0}
 !83 = !{!5, !5, i64 0}
-!84 = !{!64, !30, i64 8}
-!85 = !{!64, !30, i64 12}
-!86 = !{!"llvm.loop.mustprogress"}
-!87 = !{!"_ZTSNSt3__122__compressed_pair_elemIPN3jxl6N_AVX212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_AVX24SimdIfLm8ELi0EEEEELi0ELb0EEE", !24, i64 0}
-!88 = !{!"_ZTSNSt3__117__compressed_pairIPN3jxl6N_AVX212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_AVX24SimdIfLm8ELi0EEEEENS_14default_deleteIS9_EEEE", !87, i64 0}
-!89 = !{!"_ZTSNSt3__110unique_ptrIN3jxl6N_AVX212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_AVX24SimdIfLm8ELi0EEEEENS_14default_deleteIS9_EEEE", !88, i64 0}
-!90 = !{!"p1 _ZTSN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFE", !11, i64 0}
-!91 = !{!"_ZTSNSt3__122__compressed_pair_elemIPN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFELi0ELb0EEE", !90, i64 0}
-!92 = !{!"_ZTSNSt3__117__compressed_pairIPN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEEE", !91, i64 0}
-!93 = !{!"_ZTSNSt3__110unique_ptrIN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEEE", !92, i64 0}
-!94 = !{!"_ZTSN3jxl6N_AVX216ToneMappingStageE", !34, i64 0, !52, i64 40, !89, i64 976, !93, i64 984, !30, i64 992, !30, i64 996}
-!95 = !{!90, !90, i64 0}
-!96 = !{!"_ZTSNSt3__122__compressed_pair_elemIPN3jxl6N_SSE212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE24SimdIfLm4ELi0EEEEELi0ELb0EEE", !26, i64 0}
-!97 = !{!"_ZTSNSt3__117__compressed_pairIPN3jxl6N_SSE212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE24SimdIfLm4ELi0EEEEENS_14default_deleteIS9_EEEE", !96, i64 0}
-!98 = !{!"_ZTSNSt3__110unique_ptrIN3jxl6N_SSE212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE24SimdIfLm4ELi0EEEEENS_14default_deleteIS9_EEEE", !97, i64 0}
-!99 = !{!"p1 _ZTSN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFE", !11, i64 0}
-!100 = !{!"_ZTSNSt3__122__compressed_pair_elemIPN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFELi0ELb0EEE", !99, i64 0}
-!101 = !{!"_ZTSNSt3__117__compressed_pairIPN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEEE", !100, i64 0}
-!102 = !{!"_ZTSNSt3__110unique_ptrIN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEEE", !101, i64 0}
-!103 = !{!"_ZTSN3jxl6N_SSE216ToneMappingStageE", !34, i64 0, !52, i64 40, !98, i64 976, !102, i64 984, !30, i64 992, !30, i64 996}
-!104 = !{!99, !99, i64 0}
-!105 = distinct !{!105, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE416ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
-!106 = distinct !{!106, !105, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE416ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
-!107 = distinct !{null, null, null}
-!108 = !{!106}
-!109 = distinct !{!109, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
-!110 = distinct !{!110, !109, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
-!111 = distinct !{null, null, null}
-!112 = !{!110}
-!113 = distinct !{!113, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
-!114 = distinct !{!114, !113, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
-!115 = distinct !{null, null, null}
-!116 = !{!114}
-!117 = distinct !{!117, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE412_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE44SimdIfLm4ELi0EEEEEJNS_5arrayIfLm2EEESB_RNSA_IfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
-!118 = distinct !{!118, !117, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE412_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE44SimdIfLm4ELi0EEEEEJNS_5arrayIfLm2EEESB_RNSA_IfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
-!119 = distinct !{!119, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE412_GLOBAL__N_17HlgOOTFEJRfS5_RNS_5arrayIfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
-!120 = distinct !{!120, !119, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE412_GLOBAL__N_17HlgOOTFEJRfS5_RNS_5arrayIfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
-!121 = !{!60, !30, i64 904}
-!122 = !{!60, !30, i64 240}
-!123 = !{!118}
-!124 = !{!120}
-!125 = distinct !{!125, !86}
-!126 = !{!60, !30, i64 992}
-!127 = !{!"_ZTSN3jxl6N_SSE45TF_PQE", !30, i64 0, !30, i64 4}
-!128 = !{!127, !30, i64 0}
-!129 = !{!127, !30, i64 4}
+!84 = !{!"llvm.loop.mustprogress"}
+!85 = !{!"_ZTSNSt3__122__compressed_pair_elemIPN3jxl6N_AVX212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_AVX24SimdIfLm8ELi0EEEEELi0ELb0EEE", !24, i64 0}
+!86 = !{!"_ZTSNSt3__117__compressed_pairIPN3jxl6N_AVX212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_AVX24SimdIfLm8ELi0EEEEENS_14default_deleteIS9_EEEE", !85, i64 0}
+!87 = !{!"_ZTSNSt3__110unique_ptrIN3jxl6N_AVX212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_AVX24SimdIfLm8ELi0EEEEENS_14default_deleteIS9_EEEE", !86, i64 0}
+!88 = !{!"p1 _ZTSN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFE", !11, i64 0}
+!89 = !{!"_ZTSNSt3__122__compressed_pair_elemIPN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFELi0ELb0EEE", !88, i64 0}
+!90 = !{!"_ZTSNSt3__117__compressed_pairIPN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEEE", !89, i64 0}
+!91 = !{!"_ZTSNSt3__110unique_ptrIN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEEE", !90, i64 0}
+!92 = !{!"_ZTSN3jxl6N_AVX216ToneMappingStageE", !34, i64 0, !52, i64 40, !87, i64 976, !91, i64 984, !30, i64 992, !30, i64 996}
+!93 = !{!88, !88, i64 0}
+!94 = !{!"_ZTSNSt3__122__compressed_pair_elemIPN3jxl6N_SSE212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE24SimdIfLm4ELi0EEEEELi0ELb0EEE", !26, i64 0}
+!95 = !{!"_ZTSNSt3__117__compressed_pairIPN3jxl6N_SSE212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE24SimdIfLm4ELi0EEEEENS_14default_deleteIS9_EEEE", !94, i64 0}
+!96 = !{!"_ZTSNSt3__110unique_ptrIN3jxl6N_SSE212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE24SimdIfLm4ELi0EEEEENS_14default_deleteIS9_EEEE", !95, i64 0}
+!97 = !{!"p1 _ZTSN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFE", !11, i64 0}
+!98 = !{!"_ZTSNSt3__122__compressed_pair_elemIPN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFELi0ELb0EEE", !97, i64 0}
+!99 = !{!"_ZTSNSt3__117__compressed_pairIPN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEEE", !98, i64 0}
+!100 = !{!"_ZTSNSt3__110unique_ptrIN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFENS_14default_deleteIS4_EEEE", !99, i64 0}
+!101 = !{!"_ZTSN3jxl6N_SSE216ToneMappingStageE", !34, i64 0, !52, i64 40, !96, i64 976, !100, i64 984, !30, i64 992, !30, i64 996}
+!102 = !{!97, !97, i64 0}
+!103 = distinct !{!103, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE416ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
+!104 = distinct !{!104, !103, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE416ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
+!105 = distinct !{null, null, null}
+!106 = !{!104}
+!107 = distinct !{!107, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
+!108 = distinct !{!108, !107, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
+!109 = distinct !{null, null, null}
+!110 = !{!108}
+!111 = distinct !{!111, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
+!112 = distinct !{!112, !111, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE216ToneMappingStageEJRKNS1_18OutputEncodingInfoEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
+!113 = distinct !{null, null, null}
+!114 = !{!112}
+!115 = distinct !{!115, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE412_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE44SimdIfLm4ELi0EEEEEJNS_5arrayIfLm2EEESB_RNSA_IfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
+!116 = distinct !{!116, !115, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE412_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE44SimdIfLm4ELi0EEEEEJNS_5arrayIfLm2EEESB_RNSA_IfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
+!117 = distinct !{!117, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE412_GLOBAL__N_17HlgOOTFEJRfS5_RNS_5arrayIfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
+!118 = distinct !{!118, !117, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE412_GLOBAL__N_17HlgOOTFEJRfS5_RNS_5arrayIfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
+!119 = !{!60, !30, i64 904}
+!120 = !{!60, !30, i64 240}
+!121 = !{!116}
+!122 = !{!118}
+!123 = distinct !{!123, !84}
+!124 = !{!60, !30, i64 992}
+!125 = !{!"_ZTSN3jxl6N_SSE45TF_PQE", !30, i64 0, !30, i64 4}
+!126 = !{!125, !30, i64 0}
+!127 = !{!125, !30, i64 4}
+!128 = !{!64, !30, i64 8}
+!129 = !{!64, !30, i64 12}
 !130 = !{!60, !30, i64 996}
 !131 = !{!"_ZTSNSt3__15arrayIfLm2EEE", !5, i64 0}
 !132 = !{!"_ZTSN3jxl21Rec2408ToneMapperBaseE", !131, i64 0, !131, i64 8, !30, i64 16, !30, i64 20, !30, i64 24, !30, i64 28, !30, i64 32, !30, i64 36, !30, i64 40, !30, i64 44, !30, i64 48, !30, i64 52, !30, i64 56, !30, i64 60, !30, i64 64}
@@ -3397,22 +3391,22 @@ attributes #26 = { noreturn nounwind "no-builtin-fread" "no-builtin-fwrite" }
 !145 = distinct !{!145, !144, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_AVX24SimdIfLm8ELi0EEEEEJNS_5arrayIfLm2EEESB_RNSA_IfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
 !146 = distinct !{!146, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFEJRfS5_RNS_5arrayIfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
 !147 = distinct !{!147, !146, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_AVX212_GLOBAL__N_17HlgOOTFEJRfS5_RNS_5arrayIfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
-!148 = !{!94, !30, i64 904}
-!149 = !{!94, !30, i64 240}
+!148 = !{!92, !30, i64 904}
+!149 = !{!92, !30, i64 240}
 !150 = !{!145}
 !151 = !{!147}
-!152 = distinct !{!152, !86}
-!153 = !{!94, !30, i64 992}
+!152 = distinct !{!152, !84}
+!153 = !{!92, !30, i64 992}
 !154 = !{!"_ZTSN3jxl6N_AVX25TF_PQE", !30, i64 0, !30, i64 4}
 !155 = !{!154, !30, i64 0}
 !156 = !{!154, !30, i64 4}
-!157 = !{!94, !30, i64 996}
+!157 = !{!92, !30, i64 996}
 !158 = distinct !{!158, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE24SimdIfLm4ELi0EEEEEJNS_5arrayIfLm2EEESB_RNSA_IfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
 !159 = distinct !{!159, !158, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE212_GLOBAL__N_117Rec2408ToneMapperIN3hwy6N_SSE24SimdIfLm4ELi0EEEEEJNS_5arrayIfLm2EEESB_RNSA_IfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
 !160 = distinct !{!160, i1 true, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFEJRfS5_RNS_5arrayIfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_"}
 !161 = distinct !{!161, !160, !"_ZNSt3__111make_uniqueB8nn180100IN3jxl6N_SSE212_GLOBAL__N_17HlgOOTFEJRfS5_RNS_5arrayIfLm3EEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_: argument 0"}
-!162 = !{!103, !30, i64 904}
-!163 = !{!103, !30, i64 240}
+!162 = !{!101, !30, i64 904}
+!163 = !{!101, !30, i64 240}
 !164 = !{!159}
 !165 = !{!161}
 !166 = distinct !{!166, i1 true, !"_ZN3hwy6N_SSE2L5LoadUINS0_4SimdIfLm4ELi0EEETnPNS_9EnableIfTIXeqmlsrT_13kPrivateLanesstNS5_1TELi16EEE4typeELPv0ETnPNS4_IXclsr3hwyE6IsSameINS_12RemoveConstTINS_15RemoveVolatileTINS_10RemoveRefTIS6_E4typeEE4typeEE4typeEfEEEE4typeELSA_0EEENS0_6Vec128IfLm4EEES5_PKf"}
@@ -3427,15 +3421,15 @@ attributes #26 = { noreturn nounwind "no-builtin-fread" "no-builtin-fwrite" }
 !175 = distinct !{!175, !174, !"_ZN3hwy6N_SSE2L6StoreUINS0_4SimdIfLm4ELi0EEETnPNS_9EnableIfTIXeqmlsrT_13kPrivateLanesstNS5_1TELi16EEE4typeELPv0ETnPNS4_IXclsr3hwyE6IsSameINS_12RemoveConstTINS_15RemoveVolatileTINS_10RemoveRefTIS6_E4typeEE4typeEE4typeEfEEEE4typeELSA_0EEEvNS0_6Vec128IfLm4EEES5_Pf: argument 0"}
 !176 = distinct !{!176, i1 true, !"_ZN3hwy6N_SSE2L6StoreUINS0_4SimdIfLm4ELi0EEETnPNS_9EnableIfTIXeqmlsrT_13kPrivateLanesstNS5_1TELi16EEE4typeELPv0ETnPNS4_IXclsr3hwyE6IsSameINS_12RemoveConstTINS_15RemoveVolatileTINS_10RemoveRefTIS6_E4typeEE4typeEE4typeEfEEEE4typeELSA_0EEEvNS0_6Vec128IfLm4EEES5_Pf"}
 !177 = distinct !{!177, !176, !"_ZN3hwy6N_SSE2L6StoreUINS0_4SimdIfLm4ELi0EEETnPNS_9EnableIfTIXeqmlsrT_13kPrivateLanesstNS5_1TELi16EEE4typeELPv0ETnPNS4_IXclsr3hwyE6IsSameINS_12RemoveConstTINS_15RemoveVolatileTINS_10RemoveRefTIS6_E4typeEE4typeEE4typeEfEEEE4typeELSA_0EEEvNS0_6Vec128IfLm4EEES5_Pf: argument 0"}
-!178 = distinct !{!178, !86}
+!178 = distinct !{!178, !84}
 !179 = !{!167}
 !180 = !{!169}
 !181 = !{!171}
-!182 = !{!103, !30, i64 992}
+!182 = !{!101, !30, i64 992}
 !183 = !{!"_ZTSN3jxl6N_SSE25TF_PQE", !30, i64 0, !30, i64 4}
 !184 = !{!183, !30, i64 0}
 !185 = !{!183, !30, i64 4}
-!186 = !{!103, !30, i64 996}
+!186 = !{!101, !30, i64 996}
 !187 = !{!173}
 !188 = !{!175}
 !189 = !{!177}
