@@ -205,7 +205,7 @@ _ZNK10btSoftBody4Body8velocityERK9btVector3.exit30: ; preds = %bb.e, %bb.f, %bb.
   %i.dd = extractelement <3 x float> %i.cu, i64 0
   %i.de = tail call noundef float @llvm.fmuladd.f32(float %i.dd, float %i.dc, float %i.db) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #39
-  %i.df = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 3 uses
+  %i.df = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 2 uses
   store i8 1, ptr %i.df, align 16
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 100
   %i.dh = getelementptr inbounds nuw i8, ptr %3, i64 16
@@ -300,7 +300,6 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.k
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #39
-  %7 = load i32, ptr %i.df, align 16              ; 2 uses
   %i.fu = fneg <2 x float> %i.fg
   %i.fv = fneg float %i.fh                        ; 2 uses
   %.sroa.3.12.vec.insert.i.i63 = insertelement <2 x float> <float poison, float 0.000000e+00>, float %i.fv, i64 0
@@ -312,7 +311,7 @@ bb.l:                                             ; preds = %bb.k
   %.sroa.12.0..sroa_idx90 = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   store <2 x float> <float -0.000000e+00, float 0.000000e+00>, ptr %.sroa.12.0..sroa_idx90, align 8, !tbaa !258
   %.sroa.14.0..sroa_idx92 = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
-  store i32 %7, ptr %.sroa.14.0..sroa_idx92, align 8
+  store i32 1, ptr %.sroa.14.0..sroa_idx92, align 8
   %i.fy = insertelement <2 x float> poison, float %i.fx, i64 0
   %i.fz = shufflevector <2 x float> %i.fy, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ga = fmul <2 x float> %i.fz, %i.fu
@@ -325,27 +324,17 @@ bb.l:                                             ; preds = %bb.k
   %i.ge = fmul float %i.fx, -0.000000e+00
   store float %i.ge, ptr %i.gd, align 4, !tbaa !155, !alias.scope !1240
   store float %i.gc, ptr %.sroa.12.0..sroa_idx90, align 8, !tbaa !155, !alias.scope !1240
-  %8 = trunc i32 %7 to i8                         ; 2 uses
-  %i.gf = and i8 %8, 1
-  %.not.i = icmp eq i8 %i.gf, 0
-  br i1 %.not.i, label %10, label %9
-
-9:                                                ; preds = %bb.l
   call void @_ZNK10btSoftBody4Body13applyVImpulseERK9btVector3S3_(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 4 dereferenceable(33) %4, ptr noundef nonnull align 4 dereferenceable(16) %i.b)
   %.pre.i = load i8, ptr %.sroa.14.0..sroa_idx92, align 8
-  br label %10
+  %i.gf = and i8 %.pre.i, 2
+  %.not.i = icmp eq i8 %i.gf, 0
+  br i1 %.not.i, label %_ZNK10btSoftBody4Body12applyImpulseERKNS_7ImpulseERK9btVector3.exit, label %bb.m
 
-10:                                               ; preds = %9, %bb.l
-  %11 = phi i8 [ %.pre.i, %9 ], [ %8, %bb.l ]
-  %.mask.i = and i8 %11, 2
-  %.not7.i = icmp eq i8 %.mask.i, 0
-  br i1 %.not7.i, label %_ZNK10btSoftBody4Body12applyImpulseERKNS_7ImpulseERK9btVector3.exit, label %bb.m
-
-bb.m:                                             ; preds = %10
+bb.m:                                             ; preds = %bb.l
   call void @_ZNK10btSoftBody4Body13applyDImpulseERK9btVector3S3_(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 4 dereferenceable(16) %.sroa.9.0..sroa_idx88, ptr noundef nonnull align 4 dereferenceable(16) %i.b)
   br label %_ZNK10btSoftBody4Body12applyImpulseERKNS_7ImpulseERK9btVector3.exit
 
-_ZNK10btSoftBody4Body12applyImpulseERKNS_7ImpulseERK9btVector3.exit: ; preds = %10, %bb.m
+_ZNK10btSoftBody4Body12applyImpulseERKNS_7ImpulseERK9btVector3.exit: ; preds = %bb.l, %bb.m
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #39
   %i.gg = load ptr, ptr %i.a, align 8, !tbaa !382

@@ -205,9 +205,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJyEEEvRSoNS0_7fstringIJDpT_EE
 bb.a:
   %4 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %5 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %6 = alloca %"struct.fmt::v12::detail::format_arg_store", align 16 ; 5 uses
+  %6 = alloca %"struct.fmt::v12::detail::format_arg_store", align 16 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
-  %i.a = load i64, ptr %3, align 8, !tbaa !203
+  %i.a = load i64, ptr %3, align 8, !tbaa !203    ; 6 uses
   store i64 %i.a, ptr %6, align 16, !tbaa !178
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #26
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
@@ -229,9 +229,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.j, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %6, align 16, !tbaa !178
-  %7 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 5 uses
-  %i.k = or i64 %7, 1
+  %i.k = or i64 %i.a, 1
   %i.l = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %i.k, i1 true)
   %i.m = xor i64 %i.l, 63
   %i.n = getelementptr inbounds nuw i8, ptr @_ZZN3fmt3v126detail15do_count_digitsEmE9bsr2log10, i64 %i.m
@@ -240,7 +238,7 @@ bb.c:                                             ; preds = %bb.b
   %i.q = zext i8 %i.o to i64
   %i.r = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v126detail15do_count_digitsEmE20zero_or_powers_of_10, i64 %i.q
   %i.s = load i64, ptr %i.r, align 8, !tbaa !180
-  %i.t = icmp ugt i64 %i.s, %7
+  %i.t = icmp ugt i64 %i.s, %i.a
   %.neg.i.i.i.i = sext i1 %i.t to i32
   %i.u = add nsw i32 %.neg.i.i.i.i, %i.p          ; 4 uses
   %i.v = sext i32 %i.u to i64                     ; 2 uses
@@ -270,12 +268,12 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i: ; pre
 _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread: ; preds = %bb.c, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i
   %i.z = phi ptr [ %i.x, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i ], [ %i.e, %bb.c ] ; 3 uses
   store i64 %i.v, ptr %i.d, align 8, !tbaa !219
-  %i.aa = icmp ugt i64 %7, 99
+  %i.aa = icmp ugt i64 %i.a, 99
   br i1 %i.aa, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread, %.lr.ph.i.i.i
   %.020.i.i.i = phi i32 [ %i.ab, %.lr.ph.i.i.i ], [ %i.u, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ]
-  %.01819.i.i.i = phi i64 [ %i.ai, %.lr.ph.i.i.i ], [ %7, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
+  %.01819.i.i.i = phi i64 [ %i.ai, %.lr.ph.i.i.i ], [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
   %i.ab = add i32 %.020.i.i.i, -2                 ; 3 uses
   %i.ac = zext i32 %i.ab to i64
   %i.ad = getelementptr inbounds nuw i8, ptr %i.z, i64 %i.ac
@@ -289,7 +287,7 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
   br i1 %i.aj, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i, !llvm.loop !3
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
-  %.018.lcssa.i.i.i = phi i64 [ %7, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ai, %.lr.ph.i.i.i ] ; 3 uses
+  %.018.lcssa.i.i.i = phi i64 [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ai, %.lr.ph.i.i.i ] ; 3 uses
   %.0.lcssa.i.i.i = phi i32 [ %i.u, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ab, %.lr.ph.i.i.i ] ; 2 uses
   %i.ak = icmp samesign ugt i64 %.018.lcssa.i.i.i, 9
   br i1 %i.ak, label %bb.e, label %bb.f
@@ -692,9 +690,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRmdEEEvRSoNS0_7fstringIJDpT_
 bb.a:
   %5 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %6 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.133", align 16 ; 6 uses
+  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.133", align 16 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #26
-  %i.a = load i64, ptr %3, align 8, !tbaa !180
+  %i.a = load i64, ptr %3, align 8, !tbaa !180    ; 6 uses
   store i64 %i.a, ptr %7, align 16, !tbaa !178
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.c = load double, ptr %4, align 8, !tbaa !206
@@ -719,9 +717,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.l, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %7, align 16, !tbaa !178
-  %8 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 5 uses
-  %i.m = or i64 %8, 1
+  %i.m = or i64 %i.a, 1
   %i.n = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %i.m, i1 true)
   %i.o = xor i64 %i.n, 63
   %i.p = getelementptr inbounds nuw i8, ptr @_ZZN3fmt3v126detail15do_count_digitsEmE9bsr2log10, i64 %i.o
@@ -730,7 +726,7 @@ bb.c:                                             ; preds = %bb.b
   %i.s = zext i8 %i.q to i64
   %i.t = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v126detail15do_count_digitsEmE20zero_or_powers_of_10, i64 %i.s
   %i.u = load i64, ptr %i.t, align 8, !tbaa !180
-  %i.v = icmp ugt i64 %i.u, %8
+  %i.v = icmp ugt i64 %i.u, %i.a
   %.neg.i.i.i.i = sext i1 %i.v to i32
   %i.w = add nsw i32 %.neg.i.i.i.i, %i.r          ; 4 uses
   %i.x = sext i32 %i.w to i64                     ; 2 uses
@@ -760,12 +756,12 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i: ; pre
 _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread: ; preds = %bb.c, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i
   %i.ab = phi ptr [ %i.z, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i ], [ %i.g, %bb.c ] ; 3 uses
   store i64 %i.x, ptr %i.f, align 8, !tbaa !219
-  %i.ac = icmp ugt i64 %8, 99
+  %i.ac = icmp ugt i64 %i.a, 99
   br i1 %i.ac, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread, %.lr.ph.i.i.i
   %.020.i.i.i = phi i32 [ %i.ad, %.lr.ph.i.i.i ], [ %i.w, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ]
-  %.01819.i.i.i = phi i64 [ %i.ak, %.lr.ph.i.i.i ], [ %8, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
+  %.01819.i.i.i = phi i64 [ %i.ak, %.lr.ph.i.i.i ], [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
   %i.ad = add i32 %.020.i.i.i, -2                 ; 3 uses
   %i.ae = zext i32 %i.ad to i64
   %i.af = getelementptr inbounds nuw i8, ptr %i.ab, i64 %i.ae
@@ -779,7 +775,7 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
   br i1 %i.al, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i, !llvm.loop !3
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
-  %.018.lcssa.i.i.i = phi i64 [ %8, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ak, %.lr.ph.i.i.i ] ; 3 uses
+  %.018.lcssa.i.i.i = phi i64 [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ak, %.lr.ph.i.i.i ] ; 3 uses
   %.0.lcssa.i.i.i = phi i32 [ %i.w, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ad, %.lr.ph.i.i.i ] ; 2 uses
   %i.am = icmp samesign ugt i64 %.018.lcssa.i.i.i, 9
   br i1 %i.am, label %bb.e, label %bb.f

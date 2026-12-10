@@ -204,8 +204,8 @@ bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %3 = alloca %"class.std::allocator.6", align 1  ; 3 uses
   %4 = alloca %"class.Json::Reader::Token", align 8 ; 10 uses
-  %5 = alloca %"class.Json::Value", align 8       ; 8 uses
-  %6 = alloca %"class.Json::Value", align 8       ; 8 uses
+  %5 = alloca %"class.Json::Value", align 8       ; 6 uses
+  %6 = alloca %"class.Json::Value", align 8       ; 6 uses
   %7 = alloca %"class.Json::Value", align 8       ; 6 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %i.b = load i32, ptr @_ZL12stackDepth_g, align 4, !tbaa !101 ; 2 uses
@@ -422,7 +422,6 @@ bb.w:                                             ; preds = %bb.m
   %i.cc = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.cd = getelementptr inbounds nuw i8, ptr %5, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cd, i8 0, i64 16, i1 false), !tbaa !50
-  store i8 1, ptr %5, align 8, !tbaa !50
   %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !93, !noalias !305 ; 2 uses
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -444,10 +443,9 @@ bb.y:                                             ; preds = %bb.x, %bb.w
   %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !99 ; 3 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 8 ; 2 uses
   %i.cs = load i16, ptr %i.cr, align 8            ; 2 uses
-  %.sroa.0.0.copyload.i.i = load i64, ptr %i.cq, align 8, !tbaa !50
-  %i.ct = load i64, ptr %5, align 8, !tbaa !50
-  store i64 %i.ct, ptr %i.cq, align 8, !tbaa !50
-  store i64 %.sroa.0.0.copyload.i.i, ptr %5, align 8, !tbaa !50
+  %i.ct = load i64, ptr %i.cq, align 8, !tbaa !50
+  store i64 1, ptr %i.cq, align 8, !tbaa !50
+  store i64 %i.ct, ptr %5, align 8, !tbaa !50
   %i.cu = and i16 %i.cs, -512
   %i.cv = or disjoint i16 %i.cu, 5
   store i16 %i.cv, ptr %i.cr, align 8
@@ -462,7 +460,6 @@ bb.z:                                             ; preds = %bb.m
   %i.cx = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.cy = getelementptr inbounds nuw i8, ptr %6, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cy, i8 0, i64 16, i1 false), !tbaa !50
-  store i8 0, ptr %6, align 8, !tbaa !50
   %i.cz = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.da = load ptr, ptr %i.cz, align 8, !tbaa !93, !noalias !306 ; 2 uses
   %i.db = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -484,10 +481,9 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z
   %i.dl = load ptr, ptr %i.dk, align 8, !tbaa !99 ; 3 uses
   %i.dm = getelementptr inbounds nuw i8, ptr %i.dl, i64 8 ; 2 uses
   %i.dn = load i16, ptr %i.dm, align 8            ; 2 uses
-  %.sroa.0.0.copyload.i.i18 = load i64, ptr %i.dl, align 8, !tbaa !50
-  %i.do = load i64, ptr %6, align 8, !tbaa !50
-  store i64 %i.do, ptr %i.dl, align 8, !tbaa !50
-  store i64 %.sroa.0.0.copyload.i.i18, ptr %6, align 8, !tbaa !50
+  %i.do = load i64, ptr %i.dl, align 8, !tbaa !50
+  store i64 0, ptr %i.dl, align 8, !tbaa !50
+  store i64 %i.do, ptr %6, align 8, !tbaa !50
   %i.dp = and i16 %i.dn, -512
   %i.dq = or disjoint i16 %i.dp, 5
   store i16 %i.dq, ptr %i.dm, align 8
@@ -890,8 +886,8 @@ bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %3 = alloca %"class.std::allocator.6", align 1  ; 3 uses
   %4 = alloca %"class.Json::OurReader::Token", align 8 ; 10 uses
-  %5 = alloca %"class.Json::Value", align 8       ; 8 uses
-  %6 = alloca %"class.Json::Value", align 8       ; 8 uses
+  %5 = alloca %"class.Json::Value", align 8       ; 6 uses
+  %6 = alloca %"class.Json::Value", align 8       ; 6 uses
   %7 = alloca %"class.Json::Value", align 8       ; 6 uses
   %8 = alloca %"class.Json::Value", align 8       ; 6 uses
   %9 = alloca %"class.Json::Value", align 8       ; 6 uses
@@ -1121,7 +1117,6 @@ bb.w:                                             ; preds = %bb.m
   %i.ce = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.cf = getelementptr inbounds nuw i8, ptr %5, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cf, i8 0, i64 16, i1 false), !tbaa !50
-  store i8 1, ptr %5, align 8, !tbaa !50
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !93, !noalias !421 ; 2 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -1143,10 +1138,9 @@ bb.y:                                             ; preds = %bb.x, %bb.w
   %i.cs = load ptr, ptr %i.cr, align 8, !tbaa !99 ; 3 uses
   %i.ct = getelementptr inbounds nuw i8, ptr %i.cs, i64 8 ; 2 uses
   %i.cu = load i16, ptr %i.ct, align 8            ; 2 uses
-  %.sroa.0.0.copyload.i.i = load i64, ptr %i.cs, align 8, !tbaa !50
-  %i.cv = load i64, ptr %5, align 8, !tbaa !50
-  store i64 %i.cv, ptr %i.cs, align 8, !tbaa !50
-  store i64 %.sroa.0.0.copyload.i.i, ptr %5, align 8, !tbaa !50
+  %i.cv = load i64, ptr %i.cs, align 8, !tbaa !50
+  store i64 1, ptr %i.cs, align 8, !tbaa !50
+  store i64 %i.cv, ptr %5, align 8, !tbaa !50
   %i.cw = and i16 %i.cu, -512
   %i.cx = or disjoint i16 %i.cw, 5
   store i16 %i.cx, ptr %i.ct, align 8
@@ -1161,7 +1155,6 @@ bb.z:                                             ; preds = %bb.m
   %i.cz = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.da = getelementptr inbounds nuw i8, ptr %6, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.da, i8 0, i64 16, i1 false), !tbaa !50
-  store i8 0, ptr %6, align 8, !tbaa !50
   %i.db = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.dc = load ptr, ptr %i.db, align 8, !tbaa !93, !noalias !422 ; 2 uses
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -1183,10 +1176,9 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z
   %i.dn = load ptr, ptr %i.dm, align 8, !tbaa !99 ; 3 uses
   %i.do = getelementptr inbounds nuw i8, ptr %i.dn, i64 8 ; 2 uses
   %i.dp = load i16, ptr %i.do, align 8            ; 2 uses
-  %.sroa.0.0.copyload.i.i18 = load i64, ptr %i.dn, align 8, !tbaa !50
-  %i.dq = load i64, ptr %6, align 8, !tbaa !50
-  store i64 %i.dq, ptr %i.dn, align 8, !tbaa !50
-  store i64 %.sroa.0.0.copyload.i.i18, ptr %6, align 8, !tbaa !50
+  %i.dq = load i64, ptr %i.dn, align 8, !tbaa !50
+  store i64 0, ptr %i.dn, align 8, !tbaa !50
+  store i64 %i.dq, ptr %6, align 8, !tbaa !50
   %i.dr = and i16 %i.dp, -512
   %i.ds = or disjoint i16 %i.dr, 5
   store i16 %i.ds, ptr %i.do, align 8

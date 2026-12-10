@@ -205,7 +205,7 @@ define linkonce_odr hidden void @_ZN6spdlog6logger4log_IJRKiS3_EEEvNS_10source_l
 bb.a:
   %7 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %8 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 11 uses
-  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.1221", align 16 ; 6 uses
+  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.1221", align 16 ; 5 uses
   %10 = alloca %"struct.spdlog::details::log_msg", align 8 ; 13 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.b = load atomic i32, ptr %i.a monotonic, align 8
@@ -229,7 +229,7 @@ bb.b:                                             ; preds = %bb.a
   store i64 250, ptr %i.h, align 8, !tbaa !131
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #28
   call void @llvm.experimental.noalias.scope.decl(metadata !810)
-  %i.l = load i32, ptr %5, align 4, !tbaa !62, !noalias !810
+  %i.l = load i32, ptr %5, align 4, !tbaa !62, !noalias !810 ; 2 uses
   store i32 %i.l, ptr %9, align 16, !tbaa !65, !alias.scope !810
   %i.m = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.n = load i32, ptr %6, align 4, !tbaa !62, !noalias !810
@@ -245,9 +245,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.s, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %9, align 16, !tbaa !65
-  %11 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.t = call ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %11) ; 0 uses
+  %i.t = call ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %i.l) ; 0 uses
   br label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit
 
 bb.e:                                             ; preds = %bb.c, %bb.b
@@ -354,7 +352,7 @@ define linkonce_odr hidden void @_ZN6spdlog6logger4log_IJRKPKcEEEvNS_10source_lo
 bb.a:
   %6 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %7 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 11 uses
-  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.1223", align 16 ; 5 uses
+  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.1223", align 16 ; 4 uses
   %9 = alloca %"struct.spdlog::details::log_msg", align 8 ; 13 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.b = load atomic i32, ptr %i.a monotonic, align 8
@@ -377,7 +375,7 @@ bb.b:                                             ; preds = %bb.a
   store ptr %i.k, ptr %7, align 8, !tbaa !132
   store i64 250, ptr %i.h, align 8, !tbaa !131
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #28
-  %i.l = load ptr, ptr %5, align 8, !tbaa !57
+  %i.l = load ptr, ptr %5, align 8, !tbaa !57     ; 5 uses
   %i.m = ptrtoint ptr %i.l to i64
   store i64 %i.m, ptr %8, align 16
   %i.n = icmp eq i64 %4, 2
@@ -391,9 +389,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.r, label %bb.d, label %bb.f
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %8, align 16, !tbaa !65
-  %10 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 2 uses
-  %.not.i.i11 = icmp eq i64 %10, 0
+  %.not.i.i11 = icmp eq ptr %i.l, null
   br i1 %.not.i.i11, label %bb.e, label %_ZN3fmt3v126detail21default_arg_formatterIcEclIPKcTnNSt9enable_ifIXsr10is_builtinIT_EE5valueEiE4typeELi0EEEvS8_.exit
 
 bb.e:                                             ; preds = %bb.d
@@ -401,10 +397,9 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 _ZN3fmt3v126detail21default_arg_formatterIcEclIPKcTnNSt9enable_ifIXsr10is_builtinIT_EE5valueEiE4typeELi0EEEvS8_.exit: ; preds = %bb.d
-  %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.copyload.i.i = inttoptr i64 %10 to ptr ; 3 uses
-  %i.s = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.copyload.i.i) #28
-  %i.t = getelementptr inbounds nuw i8, ptr %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.copyload.i.i, i64 %i.s
-  %i.u = call ptr @_ZN3fmt3v126detail13copy_noinlineIcPKcNS0_14basic_appenderIcEEEET1_T0_S8_S7_(ptr noundef nonnull %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.copyload.i.i, ptr noundef nonnull %i.t, ptr nonnull %7) ; 0 uses
+  %i.s = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.l) #28
+  %i.t = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.s
+  %i.u = call ptr @_ZN3fmt3v126detail13copy_noinlineIcPKcNS0_14basic_appenderIcEEEET1_T0_S8_S7_(ptr noundef nonnull %i.l, ptr noundef nonnull %i.t, ptr nonnull %7) ; 0 uses
   br label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit
 
 bb.f:                                             ; preds = %bb.c, %bb.b
@@ -807,7 +802,7 @@ define linkonce_odr hidden void @_ZN6spdlog6logger4log_IJRA256_KcEEEvNS_10source
 bb.a:
   %6 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %7 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 11 uses
-  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.1223", align 16 ; 5 uses
+  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.1223", align 16 ; 4 uses
   %9 = alloca %"struct.spdlog::details::log_msg", align 8 ; 13 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.b = load atomic i32, ptr %i.a monotonic, align 8
@@ -840,23 +835,12 @@ bb.c:                                             ; preds = %bb.b
   %i.o = icmp ne i16 %i.n, 32123
   %i.p = zext i1 %i.o to i32
   %i.q = icmp eq i32 %i.p, 0
-  br i1 %i.q, label %10, label %bb.d
+  br i1 %i.q, label %_ZN3fmt3v126detail21default_arg_formatterIcEclIPKcTnNSt9enable_ifIXsr10is_builtinIT_EE5valueEiE4typeELi0EEEvS8_.exit, label %bb.d
 
-10:                                               ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %8, align 16, !tbaa !65
-  %11 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 2 uses
-  %.not.i.i11 = icmp eq i64 %11, 0
-  br i1 %.not.i.i11, label %12, label %_ZN3fmt3v126detail21default_arg_formatterIcEclIPKcTnNSt9enable_ifIXsr10is_builtinIT_EE5valueEiE4typeELi0EEEvS8_.exit
-
-12:                                               ; preds = %10
-  call void @_ZN3fmt3v1212report_errorEPKc(ptr noundef nonnull @.str.44) #34
-  unreachable
-
-_ZN3fmt3v126detail21default_arg_formatterIcEclIPKcTnNSt9enable_ifIXsr10is_builtinIT_EE5valueEiE4typeELi0EEEvS8_.exit: ; preds = %10
-  %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.copyload.i.i = inttoptr i64 %11 to ptr ; 3 uses
-  %i.r = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.copyload.i.i) #28
-  %i.s = getelementptr inbounds nuw i8, ptr %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.copyload.i.i, i64 %i.r
-  %i.t = call ptr @_ZN3fmt3v126detail13copy_noinlineIcPKcNS0_14basic_appenderIcEEEET1_T0_S8_S7_(ptr noundef nonnull %.sroa.0.0..sroa.0.0..sroa.0.0..sroa.0.0.copyload.i.i, ptr noundef nonnull %i.s, ptr nonnull %7) ; 0 uses
+_ZN3fmt3v126detail21default_arg_formatterIcEclIPKcTnNSt9enable_ifIXsr10is_builtinIT_EE5valueEiE4typeELi0EEEvS8_.exit: ; preds = %bb.c
+  %i.r = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #28
+  %i.s = getelementptr inbounds nuw i8, ptr %5, i64 %i.r
+  %i.t = call ptr @_ZN3fmt3v126detail13copy_noinlineIcPKcNS0_14basic_appenderIcEEEET1_T0_S8_S7_(ptr noundef nonnull %5, ptr noundef nonnull %i.s, ptr nonnull %7) ; 0 uses
   br label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit
 
 bb.d:                                             ; preds = %bb.c, %bb.b

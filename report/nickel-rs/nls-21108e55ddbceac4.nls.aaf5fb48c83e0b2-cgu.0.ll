@@ -205,7 +205,7 @@ bb.ps:                                            ; preds = %bb.pn
   store i8 2, ptr %i.aux, align 2, !noalias !49672
   %i.auy = getelementptr inbounds nuw i8, ptr %i.ed, i64 416
   store i64 -9223372036854775806, ptr %i.auy, align 8, !noalias !49672
-  %i.auz = getelementptr inbounds nuw i8, ptr %i.ed, i64 1208 ; 2 uses
+  %i.auz = getelementptr inbounds nuw i8, ptr %i.ed, i64 1208
   store i8 4, ptr %i.auz, align 8, !noalias !49672
   %i.ava = getelementptr inbounds nuw i8, ptr %i.ed, i64 448
   store i64 -9223372036854775806, ptr %i.ava, align 8, !noalias !49672
@@ -283,8 +283,7 @@ bb.ps:                                            ; preds = %bb.pn
   %.sroa.5.0..sroa_idx.i214 = getelementptr inbounds nuw i8, ptr %i.jg, i64 424
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.5.0..sroa_idx.i214, align 8, !alias.scope !49672
   %i.awf = getelementptr inbounds nuw i8, ptr %i.jg, i64 1208 ; 2 uses
-  %0 = load i16, ptr %i.auz, align 8, !noalias !49672
-  store i16 %0, ptr %i.awf, align 8, !alias.scope !49672
+  store i16 4, ptr %i.awf, align 8, !alias.scope !49672
   %i.awg = getelementptr inbounds nuw i8, ptr %i.jg, i64 448 ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.awg, ptr noundef nonnull align 8 dereferenceable(32) %i.ee, i64 32, i1 false)
   %i.awh = getelementptr inbounds nuw i8, ptr %i.jg, i64 1212

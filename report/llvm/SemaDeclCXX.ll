@@ -205,7 +205,7 @@ _ZN5clang11DeclContext22specific_decl_iteratorINS_9FieldDeclEEppEv.exit: ; preds
 define internal fastcc range(i24 0, -65024) i24 @_ZN12_GLOBAL__N_127DefaultedComparisonAnalyzer22visitExpandedSubobjectEN5clang8QualTypeENS_28DefaultedComparisonSubobjectE(ptr noundef nonnull align 8 dereferenceable(180) %0, i64 %1, ptr nofree noundef readonly byval(%"struct.(anonymous namespace)::DefaultedComparisonSubobject") align 8 captures(none) %2) unnamed_addr #0 align 2 {
 bb.a:
   %3 = alloca %"class.clang::SemaBase::SemaDiagnosticBuilder", align 8 ; 5 uses
-  %4 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 15 uses
+  %4 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 13 uses
   %i.a = alloca [2 x ptr], align 16               ; 5 uses
   %i.b = and i64 %1, -16
   %i.c = inttoptr i64 %i.b to ptr
@@ -248,7 +248,6 @@ bb.d:                                             ; preds = %bb.a
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !1834
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 24
   %.sroa.0.0.copyload.i = load i32, ptr %i.x, align 8, !tbaa !116
-  store i16 26, ptr %4, align 8
   %i.y = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !1283, !range !106, !noundef !107
   %i.z = trunc nuw i8 %i.y to i1
   br i1 %i.z, label %bb.e, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
@@ -259,10 +258,7 @@ bb.e:                                             ; preds = %bb.d
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %bb.d, %bb.e
   %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %5 = load i24, ptr %4, align 8
-  %6 = and i24 %5, -523777
-  %7 = or disjoint i24 %6, 512
-  store i24 %7, ptr %4, align 8
+  store i24 538, ptr %4, align 8
   store i64 %1, ptr %i.aa, align 8, !tbaa !92
   %i.ab = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr null, ptr %i.ab, align 8, !tbaa !2133

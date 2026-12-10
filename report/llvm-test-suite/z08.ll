@@ -202,7 +202,7 @@ bb.a:
   %i.a = alloca [2 x ptr], align 16               ; 6 uses
   %i.b = alloca [2 x ptr], align 16               ; 8 uses
   %i.c = alloca i32, align 4                      ; 3 uses
-  %11 = alloca %struct.STYLE, align 8             ; 10 uses
+  %11 = alloca %struct.STYLE, align 8             ; 9 uses
   %i.d = alloca [2 x ptr], align 16               ; 7 uses
   %i.e = alloca [2 x ptr], align 16               ; 7 uses
   %i.f = alloca ptr, align 8                      ; 10 uses
@@ -605,20 +605,16 @@ bb.ff:                                            ; preds = %bb.c, %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #9
   %i.alx = getelementptr inbounds nuw i8, ptr %2, i64 4
   %i.aly = load i8, ptr %i.alx, align 4
-  %14 = getelementptr inbounds nuw i8, ptr %11, i64 4 ; 2 uses
   %i.alz = and i8 %i.aly, 127
-  store i8 %i.alz, ptr %14, align 4
-  %15 = load i16, ptr %14, align 4
-  %i.ama = load <4 x i16>, ptr %2, align 4        ; 2 uses
+  %14 = zext nneg i8 %i.alz to i16
+  %i.ama = load <4 x i16>, ptr %2, align 4
   %i.amb = load i16, ptr %2, align 4              ; 3 uses
   %i.amc = trunc i16 %i.amb to i8
-  %16 = insertelement <4 x i16> %i.ama, i16 %15, i64 2
-  %i.amd = and <4 x i16> %16, <i16 -128, i16 -1, i16 127, i16 -1>
+  %i.amd = and <4 x i16> %i.ama, <i16 -128, i16 -1, i16 -128, i16 -1>
   %i.ame = trunc i16 %i.amb to i8
   %i.amf = and i8 %i.ame, -128
-  %17 = shufflevector <4 x i16> <i16 -1, i16 -1, i16 poison, i16 -1>, <4 x i16> %i.ama, <4 x i32> <i32 0, i32 1, i32 6, i32 3>
-  %18 = and <4 x i16> %17, <i16 0, i16 0, i16 -128, i16 0>
-  %i.amg = or disjoint <4 x i16> %i.amd, %18
+  %15 = insertelement <4 x i16> <i16 0, i16 0, i16 poison, i16 0>, i16 %14, i64 2
+  %i.amg = or disjoint <4 x i16> %i.amd, %15
   store <4 x i16> %i.amg, ptr %11, align 8
   %i.amh = getelementptr inbounds nuw i8, ptr %2, i64 12
   %i.ami = load i32, ptr %i.amh, align 4

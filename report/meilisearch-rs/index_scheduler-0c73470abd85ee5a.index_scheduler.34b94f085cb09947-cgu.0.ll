@@ -206,7 +206,7 @@ bb.ao:                                            ; preds = %bb.ai
   unreachable
 
 "_ZN201_$LT$index_scheduler..upgrade..v1_29.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$index_scheduler..upgrade..v1_29..Network$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hf16e890b1f8faaadE.exit.i.i.i.i.i.i": ; preds = %bb.an, %bb.am, %bb.am, %bb.al, %bb.r, %bb.o
-  %.sroa.15.0.i.i.i.i.i.i = phi i8 [ %i.fn, %bb.al ], [ undef, %bb.an ], [ undef, %bb.am ], [ undef, %bb.am ], [ undef, %bb.r ], [ undef, %bb.o ]
+  %.sroa.15.0.i.i.i.i.i.i = phi i8 [ %i.fn, %bb.al ], [ undef, %bb.an ], [ undef, %bb.am ], [ undef, %bb.am ], [ undef, %bb.r ], [ undef, %bb.o ] ; 2 uses
   %.sroa.13.0.i.i.i.i.i.i = phi i64 [ %.sroa.11.0.i.i.i.i.i.i.i, %bb.al ], [ undef, %bb.an ], [ undef, %bb.am ], [ undef, %bb.am ], [ undef, %bb.r ], [ undef, %bb.o ] ; 2 uses
   %.sroa.93.1.i.i.i.i.i.i = phi ptr [ %.sroa.8.0.i.i.i.i.i.i.i, %bb.al ], [ %.sroa.93.0.i.i.i.i.i.i, %bb.an ], [ %.sroa.93.0.i.i.i.i.i.i, %bb.am ], [ %.sroa.93.0.i.i.i.i.i.i, %bb.am ], [ %i.eh, %bb.r ], [ %i.dz, %bb.o ] ; 7 uses
   %.sroa.02.1.i.i.i.i.i.i = phi i64 [ %.sroa.0.0.i.i.i.i.i.i.i, %bb.al ], [ -9223372036854775807, %bb.an ], [ -9223372036854775807, %bb.am ], [ -9223372036854775807, %bb.am ], [ -9223372036854775807, %bb.r ], [ -9223372036854775807, %bb.o ] ; 5 uses
@@ -230,7 +230,7 @@ bb.aq:                                            ; preds = %bb.ap, %"_ZN201_$LT
   store i64 %.sroa.13.0.i.i.i.i.i.i, ptr %.sroa.13.0..sroa_idx.i.i.i.i.i.i, align 8, !noalias !32653
   %.sroa.14.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bg, i64 24 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.14.0..sroa_idx.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.14.i.i.i.i.i.i, i64 24, i1 false), !noalias !32653
-  %.sroa.15.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bg, i64 48 ; 2 uses
+  %.sroa.15.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bg, i64 48
   store i8 %.sroa.15.0.i.i.i.i.i.i, ptr %.sroa.15.0..sroa_idx.i.i.i.i.i.i, align 8, !noalias !32653
   %i.ft = invoke fastcc noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_seq17hf374ac2f2ec1a968E"(ptr noalias noundef nonnull align 8 dereferenceable(64) %i.bj)
           to label %bb.as unwind label %bb.ar, !noalias !32654 ; 9 uses
@@ -246,8 +246,7 @@ bb.as:                                            ; preds = %bb.aq
   %.sroa.9.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bg, i64 32
   %.sroa.9.0.copyload.i.i.i.i.i.i = load i64, ptr %.sroa.9.0..sroa_idx.i.i.i.i.i.i, align 8, !noalias !32653 ; 3 uses
   %.sroa.10.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bg, i64 40
-  %.sroa.10.0.copyload.i.i.i.i.i.i = load i64, ptr %.sroa.10.0..sroa_idx.i.i.i.i.i.i, align 8, !noalias !32653 ; 2 uses
-  %.sroa.11.0.copyload.i.i.i.i.i.i = load i64, ptr %.sroa.15.0..sroa_idx.i.i.i.i.i.i, align 8, !noalias !32653
+  %.sroa.11.0.copyload.i.i.i.i.i.i = load i64, ptr %.sroa.10.0..sroa_idx.i.i.i.i.i.i, align 8, !noalias !32653 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bg), !noalias !32653
   %i.fv = icmp eq i64 %.sroa.02.1.i.i.i.i.i.i, -9223372036854775807
   br i1 %i.fv, label %bb.au, label %bb.at
@@ -296,7 +295,7 @@ bb.ax:                                            ; preds = %"_ZN4core3ptr70drop
 
 "_ZN4core3ptr132drop_in_place$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$17h0006b0039bc1aa83E.exit.i60.i.i.i.i.i.i": ; preds = %bb.ax, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i.i.i"
   %.sink23.i.i.i.i61.i.i.i.i.i.i = phi i64 [ 1, %bb.ax ], [ 0, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i.i.i" ] ; 2 uses
-  %.sroa.7.0.copyload.sink.i.i.i.i62.i.i.i.i.i.i = phi i64 [ %.sroa.10.0.copyload.i.i.i.i.i.i, %bb.ax ], [ 0, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i.i.i" ]
+  %.sroa.7.0.copyload.sink.i.i.i.i62.i.i.i.i.i.i = phi i64 [ %.sroa.11.0.copyload.i.i.i.i.i.i, %bb.ax ], [ 0, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i.i.i" ]
   store i64 %.sink23.i.i.i.i61.i.i.i.i.i.i, ptr %i.av, align 8, !alias.scope !32690, !noalias !32689
   %i.fw = getelementptr inbounds nuw i8, ptr %i.av, i64 32
   store i64 %.sink23.i.i.i.i61.i.i.i.i.i.i, ptr %i.fw, align 8, !alias.scope !32690, !noalias !32689
@@ -699,7 +698,7 @@ bb.da:                                            ; preds = %bb.cw
   %.sroa.136.0.i.i.i.i.i.i = phi i64 [ undef, %bb.cy ], [ undef, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ undef, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ undef, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ %.sroa.545.sroa.4.0.i.i.i.i.i.i.i, %bb.bt ] ; 2 uses
   %.sroa.95.2.i.i.i.i.i.i = phi ptr [ %.sroa.95.1.i.i.i.i.i.i, %bb.cy ], [ %.sroa.95.1.i.i.i.i.i.i, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ %.sroa.95.1.i.i.i.i.i.i, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ %.sroa.95.1.i.i.i.i.i.i, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ %.sroa.545.sroa.0.0.i.i.i.i.i.i.i, %bb.bt ] ; 7 uses
   %.sroa.04.2.i.i.i.i.i.i = phi i64 [ -9223372036854775807, %bb.cy ], [ -9223372036854775807, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ -9223372036854775807, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ -9223372036854775807, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ %.sroa.043.0.i.i.i.i.i.i.i, %bb.bt ] ; 5 uses
-  %.sroa.17.0.i.i.i.i.i.i = phi i8 [ undef, %bb.cy ], [ undef, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ undef, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ undef, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ %.sroa.059.0.i.i.i.i.i.i.i, %bb.bt ]
+  %.sroa.17.0.i.i.i.i.i.i = phi i8 [ undef, %bb.cy ], [ undef, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ undef, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ undef, %"_ZN4core3ptr160drop_in_place$LT$core..option..Option$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$$GT$17hc2c931ccff3ea525E.exit136.i.i.i.i.i.i.i" ], [ %.sroa.059.0.i.i.i.i.i.i.i, %bb.bt ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.au), !noalias !32653
   %i.kv = load i8, ptr %i.dn, align 8, !range !199, !alias.scope !32655, !noalias !32646, !noundef !182
   %i.kw = trunc nuw i8 %i.kv to i1
@@ -724,7 +723,7 @@ bb.dc:                                            ; preds = %bb.db, %"_ZN201_$LT
   store i64 %.sroa.158.0.i.i.i.i.i.i, ptr %.sroa.158.0..sroa_idx.i.i.i.i.i.i, align 8, !noalias !32653
   %.sroa.169.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bf, i64 40
   store i64 %.sroa.169.0.i.i.i.i.i.i, ptr %.sroa.169.0..sroa_idx.i.i.i.i.i.i, align 8, !noalias !32653
-  %.sroa.17.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bf, i64 48 ; 2 uses
+  %.sroa.17.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bf, i64 48
   store i8 %.sroa.17.0.i.i.i.i.i.i, ptr %.sroa.17.0..sroa_idx.i.i.i.i.i.i, align 8, !noalias !32653
   %i.kz = invoke fastcc noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_map17h7f477aab3cffc5f9E"(ptr noalias noundef nonnull align 8 dereferenceable(64) %i.bj)
           to label %bb.de unwind label %bb.dd, !noalias !32654 ; 9 uses
@@ -736,7 +735,6 @@ bb.dd:                                            ; preds = %bb.dc
           to label %.body.i.i.i.i unwind label %bb.ay, !noalias !32654
 
 bb.de:                                            ; preds = %bb.dc
-  %.sroa.11591.0.copyload.i.i.i.i.i.i = load i64, ptr %.sroa.17.0..sroa_idx.i.i.i.i.i.i, align 8, !noalias !32653
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bf), !noalias !32653
   %i.lb = icmp eq i64 %.sroa.04.2.i.i.i.i.i.i, -9223372036854775807
   br i1 %i.lb, label %bb.dg, label %bb.df
@@ -854,32 +852,33 @@ bb.dp:                                            ; preds = %"_ZN4core3ptr132dro
   br label %.body.i.i.i.i
 
 "_ZN15index_scheduler7upgrade5v1_291_98_$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$index_scheduler..upgrade..v1_29..Network$GT$11deserialize17h3f84df8f98b5ace0E.exit.i.i.i.i": ; preds = %bb.df, %bb.at
-  %.sroa.15.0.i.i.i.i = phi i64 [ %.sroa.11.0.copyload.i.i.i.i.i.i, %bb.at ], [ %.sroa.11591.0.copyload.i.i.i.i.i.i, %bb.df ]
-  %.sroa.14.0.i.i.i.i = phi i64 [ %.sroa.10.0.copyload.i.i.i.i.i.i, %bb.at ], [ %.sroa.169.0.i.i.i.i.i.i, %bb.df ] ; 2 uses
-  %.sroa.13.0.i.i.i.i = phi i64 [ %.sroa.9.0.copyload.i.i.i.i.i.i, %bb.at ], [ %.sroa.158.0.i.i.i.i.i.i, %bb.df ] ; 3 uses
-  %.sroa.12.0.i.i.i.i = phi ptr [ %.sroa.8.0.copyload.i.i.i.i.i.i, %bb.at ], [ %.sroa.147.0.i.i.i.i.i.i, %bb.df ] ; 6 uses
-  %.sroa.11.0.i.i.i.i = phi i64 [ %.sroa.13.0.i.i.i.i.i.i, %bb.at ], [ %.sroa.136.0.i.i.i.i.i.i, %bb.df ] ; 4 uses
-  %.sroa.7.0.i.i.i.i = phi ptr [ %.sroa.93.1.i.i.i.i.i.i, %bb.at ], [ %.sroa.95.2.i.i.i.i.i.i, %bb.df ] ; 4 uses
-  %.sroa.0.0.i.i.i.i = phi i64 [ %.sroa.02.1.i.i.i.i.i.i, %bb.at ], [ %.sroa.04.2.i.i.i.i.i.i, %bb.df ] ; 5 uses
-  store i64 %.sroa.0.0.i.i.i.i, ptr %i.bi, align 8, !noalias !32646
+  %.sroa.15.0.i.i.i.i = phi i64 [ %.sroa.04.2.i.i.i.i.i.i, %bb.df ], [ %.sroa.02.1.i.i.i.i.i.i, %bb.at ] ; 5 uses
+  %.sroa.12.2629.i.i.i.i.i.i = phi ptr [ %.sroa.95.2.i.i.i.i.i.i, %bb.df ], [ %.sroa.93.1.i.i.i.i.i.i, %bb.at ] ; 4 uses
+  %.sroa.13.0.i.i.i.i = phi i64 [ %.sroa.136.0.i.i.i.i.i.i, %bb.df ], [ %.sroa.13.0.i.i.i.i.i.i, %bb.at ] ; 4 uses
+  %.sroa.12.0.i.i.i.i = phi ptr [ %.sroa.147.0.i.i.i.i.i.i, %bb.df ], [ %.sroa.8.0.copyload.i.i.i.i.i.i, %bb.at ] ; 6 uses
+  %.sroa.18.sroa.7.1626.i.i.i.i.i.i = phi i64 [ %.sroa.158.0.i.i.i.i.i.i, %bb.df ], [ %.sroa.9.0.copyload.i.i.i.i.i.i, %bb.at ] ; 3 uses
+  %.sroa.11.0.i.i.i.i = phi i64 [ %.sroa.169.0.i.i.i.i.i.i, %bb.df ], [ %.sroa.11.0.copyload.i.i.i.i.i.i, %bb.at ] ; 2 uses
+  %.sroa.18.sroa.9.1624.in.i.i.i.i.i.i = phi i8 [ %.sroa.17.0.i.i.i.i.i.i, %bb.df ], [ %.sroa.15.0.i.i.i.i.i.i, %bb.at ]
+  %.sroa.18.sroa.9.1624.i.i.i.i.i.i = zext i8 %.sroa.18.sroa.9.1624.in.i.i.i.i.i.i to i64
+  store i64 %.sroa.15.0.i.i.i.i, ptr %i.bi, align 8, !noalias !32646
   %.sroa.4.0..sroa_idx36.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 8
-  store ptr %.sroa.7.0.i.i.i.i, ptr %.sroa.4.0..sroa_idx36.i.i.i.i, align 8, !noalias !32646
+  store ptr %.sroa.12.2629.i.i.i.i.i.i, ptr %.sroa.4.0..sroa_idx36.i.i.i.i, align 8, !noalias !32646
   %.sroa.5.0..sroa_idx37.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 16
-  store i64 %.sroa.11.0.i.i.i.i, ptr %.sroa.5.0..sroa_idx37.i.i.i.i, align 8, !noalias !32646
+  store i64 %.sroa.13.0.i.i.i.i, ptr %.sroa.5.0..sroa_idx37.i.i.i.i, align 8, !noalias !32646
   %.sroa.6.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 24
   store ptr %.sroa.12.0.i.i.i.i, ptr %.sroa.6.0..sroa_idx.i.i.i.i, align 8, !noalias !32646
   %.sroa.738.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 32 ; 2 uses
-  store i64 %.sroa.13.0.i.i.i.i, ptr %.sroa.738.0..sroa_idx.i.i.i.i, align 8, !noalias !32646
+  store i64 %.sroa.18.sroa.7.1626.i.i.i.i.i.i, ptr %.sroa.738.0..sroa_idx.i.i.i.i, align 8, !noalias !32646
   %.sroa.8.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 40
-  store i64 %.sroa.14.0.i.i.i.i, ptr %.sroa.8.0..sroa_idx.i.i.i.i, align 8, !noalias !32646
+  store i64 %.sroa.11.0.i.i.i.i, ptr %.sroa.8.0..sroa_idx.i.i.i.i, align 8, !noalias !32646
   %.sroa.9.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 48
-  store i64 %.sroa.15.0.i.i.i.i, ptr %.sroa.9.0..sroa_idx.i.i.i.i, align 8, !noalias !32646
+  store i64 %.sroa.18.sroa.9.1624.i.i.i.i.i.i, ptr %.sroa.9.0..sroa_idx.i.i.i.i, align 8, !noalias !32646
   call void @llvm.experimental.noalias.scope.decl(metadata !32773)
   call void @llvm.experimental.noalias.scope.decl(metadata !32774)
   %i.ln = load i64, ptr %.sroa.4.0..sroa_idx.i144.i.i, align 8, !alias.scope !32775, !noalias !32646, !noundef !182 ; 2 uses
   %.promoted.i.i.i.i.i.i = load i64, ptr %.sroa.5.0..sroa_idx.i145.i.i, align 8, !alias.scope !32776, !noalias !32646 ; 2 uses
   %i.lo = icmp ult i64 %.promoted.i.i.i.i.i.i, %i.ln
-  %i.lp = inttoptr i64 %.sroa.11.0.i.i.i.i to ptr
+  %i.lp = inttoptr i64 %.sroa.13.0.i.i.i.i to ptr
   br i1 %i.lo, label %.lr.ph.i.i.i.i.i.i, label %.loopexit.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %"_ZN15index_scheduler7upgrade5v1_291_98_$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$index_scheduler..upgrade..v1_29..Network$GT$11deserialize17h3f84df8f98b5ace0E.exit.i.i.i.i"
@@ -918,13 +917,13 @@ bb.ds:                                            ; preds = %"_ZN10serde_json2de
 
 bb.dt:                                            ; preds = %"_ZN10serde_json2de21Deserializer$LT$R$GT$16parse_whitespace17hf3f620f8a707099fE.exit.i.i.i.i.i"
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ad), !noalias !32780
-  switch i64 %.sroa.0.0.i.i.i.i, label %bb.du [
+  switch i64 %.sroa.15.0.i.i.i.i, label %bb.du [
     i64 -9223372036854775808, label %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i"
     i64 0, label %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i"
   ]
 
 bb.du:                                            ; preds = %bb.dt
-  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.7.0.i.i.i.i, i64 noundef %.sroa.0.0.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !32782
+  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.12.2629.i.i.i.i.i.i, i64 noundef %.sroa.15.0.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !32782
   br label %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i"
 
 "_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i": ; preds = %bb.du, %bb.dt, %bb.dt
@@ -938,18 +937,18 @@ bb.dv:                                            ; preds = %"_ZN4core3ptr70drop
   %.sroa.2.sroa.2.0..sroa.2.0..sroa_idx.sroa_idx.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 16
   store ptr %.sroa.12.0.i.i.i.i, ptr %.sroa.2.sroa.2.0..sroa.2.0..sroa_idx.sroa_idx.i.i.i.i.i.i.i.i, align 8, !alias.scope !32784, !noalias !32783
   %.sroa.2.sroa.3.0..sroa.2.0..sroa_idx.sroa_idx.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 24
-  store i64 %.sroa.13.0.i.i.i.i, ptr %.sroa.2.sroa.3.0..sroa.2.0..sroa_idx.sroa_idx.i.i.i.i.i.i.i.i, align 8, !alias.scope !32784, !noalias !32783
+  store i64 %.sroa.18.sroa.7.1626.i.i.i.i.i.i, ptr %.sroa.2.sroa.3.0..sroa.2.0..sroa_idx.sroa_idx.i.i.i.i.i.i.i.i, align 8, !alias.scope !32784, !noalias !32783
   %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 40
   store ptr null, ptr %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i.i, align 8, !alias.scope !32784, !noalias !32783
   %.sroa.4.sroa.2.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 48
   store ptr %.sroa.12.0.i.i.i.i, ptr %.sroa.4.sroa.2.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i.i.i.i.i.i, align 8, !alias.scope !32784, !noalias !32783
   %.sroa.4.sroa.3.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 56
-  store i64 %.sroa.13.0.i.i.i.i, ptr %.sroa.4.sroa.3.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i.i.i.i.i.i, align 8, !alias.scope !32784, !noalias !32783
+  store i64 %.sroa.18.sroa.7.1626.i.i.i.i.i.i, ptr %.sroa.4.sroa.3.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i.i.i.i.i.i, align 8, !alias.scope !32784, !noalias !32783
   br label %"_ZN4core3ptr132drop_in_place$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$17h0006b0039bc1aa83E.exit.i.i.i.i.i"
 
 "_ZN4core3ptr132drop_in_place$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$index_scheduler..upgrade..v1_29..Remote$GT$$GT$17h0006b0039bc1aa83E.exit.i.i.i.i.i": ; preds = %bb.dv, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i"
   %.sink23.i.i.i.i.i.i.i.i = phi i64 [ 1, %bb.dv ], [ 0, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i" ] ; 2 uses
-  %.sroa.7.0.copyload.sink.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.14.0.i.i.i.i, %bb.dv ], [ 0, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i" ]
+  %.sroa.7.0.copyload.sink.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.11.0.i.i.i.i, %bb.dv ], [ 0, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit.i.i.i.i.i" ]
   store i64 %.sink23.i.i.i.i.i.i.i.i, ptr %i.ac, align 8, !alias.scope !32784, !noalias !32783
   %i.lx = getelementptr inbounds nuw i8, ptr %i.ac, i64 32
   store i64 %.sink23.i.i.i.i.i.i.i.i, ptr %i.lx, align 8, !alias.scope !32784, !noalias !32783
@@ -1065,7 +1064,7 @@ common.resume:                                    ; preds = %.thread292, %.threa
 
 "_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i": ; preds = %_ZN10serde_json2de10from_trait17hdd475edc2811349fE.exit.i.i.i, %.loopexit.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bj), !noalias !32646
-  %i.mm = ptrtoint ptr %.sroa.7.0.i.i.i.i to i64  ; 2 uses
+  %i.mm = ptrtoint ptr %.sroa.12.2629.i.i.i.i.i.i to i64 ; 2 uses
   %.sroa.424.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bq, i64 8
   store i64 %i.mm, ptr %.sroa.424.0..sroa_idx.i.i, align 8, !alias.scope !32642, !noalias !32641
   %.sroa.424.sroa.5.0..sroa.424.0..sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bq, i64 16
@@ -1077,7 +1076,7 @@ common.resume:                                    ; preds = %.thread292, %.threa
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bl), !noalias !32644
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bm), !noalias !32644
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.10.i.sroa.5.i.i)
-  %i.mn = icmp eq i64 %.sroa.0.0.i.i.i.i, -9223372036854775806
+  %i.mn = icmp eq i64 %.sroa.15.0.i.i.i.i, -9223372036854775806
   %i.mo = ptrtoint ptr %.sroa.12.0.i.i.i.i to i64 ; 2 uses
   %i.mp = trunc i64 %i.mo to i32                  ; 2 uses
   %i.mq = lshr i64 %i.mo, 32
@@ -1098,7 +1097,7 @@ bb.ec:                                            ; preds = %bb.f
 bb.ed:                                            ; preds = %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i", %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread.i"
   %.sroa.6.i.sroa.12.0.copyload219 = phi i32 [ %i.mr, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i" ], [ %.sroa.6.i.sroa.12.0.copyload219.pre, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread.i" ]
   %.sroa.6.i.sroa.10.0.copyload218 = phi i32 [ %i.mp, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i" ], [ %.sroa.6.i.sroa.10.0.copyload218.pre, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread.i" ]
-  %.sroa.6.i.sroa.7.0.copyload217 = phi i64 [ %.sroa.11.0.i.i.i.i, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i" ], [ %.sroa.6.i.sroa.7.0.copyload217.pre, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread.i" ]
+  %.sroa.6.i.sroa.7.0.copyload217 = phi i64 [ %.sroa.13.0.i.i.i.i, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i" ], [ %.sroa.6.i.sroa.7.0.copyload217.pre, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread.i" ]
   %.sroa.6.i.sroa.0.0.copyload216 = phi i64 [ %i.mm, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i" ], [ %.sroa.6.i.sroa.0.0.copyload216.pre, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bq), !noalias !32641
   br label %bb.ef
@@ -1107,9 +1106,9 @@ bb.ee:                                            ; preds = %"_ZN4heed9databases
   %.sroa.21.40.copyload = phi i1 [ undef, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread76.i" ], [ %i.ms, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i._crit_edge" ]
   %.sroa.6.i.sroa.12.0.copyload = phi i32 [ undef, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread76.i" ], [ %i.mr, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i._crit_edge" ]
   %.sroa.6.i.sroa.10.0.copyload = phi i32 [ undef, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread76.i" ], [ %i.mp, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i._crit_edge" ]
-  %.sroa.6.i.sroa.7.0.copyload = phi i64 [ undef, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread76.i" ], [ %.sroa.11.0.i.i.i.i, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i._crit_edge" ]
-  %.sroa.6.i.sroa.0.0.copyload = phi ptr [ undef, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread76.i" ], [ %.sroa.7.0.i.i.i.i, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i._crit_edge" ]
-  %i.mt = phi i64 [ -9223372036854775807, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread76.i" ], [ %.sroa.0.0.i.i.i.i, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i._crit_edge" ]
+  %.sroa.6.i.sroa.7.0.copyload = phi i64 [ undef, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread76.i" ], [ %.sroa.13.0.i.i.i.i, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i._crit_edge" ]
+  %.sroa.6.i.sroa.0.0.copyload = phi ptr [ undef, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread76.i" ], [ %.sroa.12.2629.i.i.i.i.i.i, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i._crit_edge" ]
+  %i.mt = phi i64 [ -9223372036854775807, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.thread76.i" ], [ %.sroa.15.0.i.i.i.i, %"_ZN4heed9databases8database34Database$LT$KC$C$DC$C$C$C$CDUP$GT$3get17h4a1660ca82124623E.exit.i._crit_edge" ]
   %.sroa.651.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bq, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.20.sroa.7, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.651.0..sroa_idx.i, i64 16, i1 false), !noalias !32790
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bq), !noalias !32641

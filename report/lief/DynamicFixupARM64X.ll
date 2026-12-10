@@ -205,7 +205,7 @@ define linkonce_odr hidden void @_ZN6spdlog6logger4log_IJRKiS3_EEEvNS_10source_l
 bb.a:
   %7 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %8 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 11 uses
-  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.1240", align 16 ; 6 uses
+  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.1240", align 16 ; 5 uses
   %10 = alloca %"struct.spdlog::details::log_msg", align 8 ; 13 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.b = load atomic i32, ptr %i.a monotonic, align 8
@@ -229,7 +229,7 @@ bb.b:                                             ; preds = %bb.a
   store i64 250, ptr %i.h, align 8, !tbaa !87
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #24
   call void @llvm.experimental.noalias.scope.decl(metadata !814)
-  %i.l = load i32, ptr %5, align 4, !tbaa !58, !noalias !814
+  %i.l = load i32, ptr %5, align 4, !tbaa !58, !noalias !814 ; 2 uses
   store i32 %i.l, ptr %9, align 16, !tbaa !82, !alias.scope !814
   %i.m = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.n = load i32, ptr %6, align 4, !tbaa !58, !noalias !814
@@ -245,9 +245,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.s, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %9, align 16, !tbaa !82
-  %11 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.t = call ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %11) ; 0 uses
+  %i.t = call ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %i.l) ; 0 uses
   br label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit
 
 bb.e:                                             ; preds = %bb.c, %bb.b

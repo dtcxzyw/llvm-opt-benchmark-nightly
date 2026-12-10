@@ -205,7 +205,7 @@ define linkonce_odr dso_local void @_ZN4tlog6Logger3logIJRiEEEvNS_9ESeverityEN3f
 bb.a:
   %5 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %6 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.529", align 16 ; 5 uses
+  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.529", align 16 ; 4 uses
   %8 = alloca %"class.std::__1::basic_string", align 8 ; 16 uses
   %i.a = load i32, ptr %0, align 8, !tbaa !135
   %i.b = and i32 %i.a, %1
@@ -215,7 +215,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #32, !noalias !1385
-  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1385
+  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1385 ; 2 uses
   store i32 %i.d, ptr %7, align 16, !tbaa !107, !noalias !1385
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1386)
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #32, !noalias !1386
@@ -238,9 +238,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.m, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %7, align 16, !tbaa !107, !noalias !1386
-  %9 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.n = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %6, i32 noundef %9)
+  %i.n = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %6, i32 noundef %i.d)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %bb.j, !noalias !1386 ; 0 uses
 
 bb.e:                                             ; preds = %bb.c, %bb.b
@@ -643,7 +641,7 @@ define linkonce_odr dso_local void @_ZN4tlog6Logger3logIJRiRfS3_EEEvNS_9ESeverit
 bb.a:
   %7 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %8 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.330", align 16 ; 7 uses
+  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.330", align 16 ; 6 uses
   %10 = alloca %"class.std::__1::basic_string", align 8 ; 16 uses
   %i.a = load i32, ptr %0, align 8, !tbaa !135
   %i.b = and i32 %i.a, %1
@@ -653,7 +651,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #32, !noalias !1414
-  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1414
+  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1414 ; 2 uses
   store i32 %i.d, ptr %9, align 16, !tbaa !107, !noalias !1414
   %i.e = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.f = load float, ptr %5, align 4, !tbaa !77, !noalias !1414
@@ -682,9 +680,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.q, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %9, align 16, !tbaa !107, !noalias !1415
-  %11 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.r = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %11)
+  %i.r = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %i.d)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %bb.j, !noalias !1415 ; 0 uses
 
 bb.e:                                             ; preds = %bb.c, %bb.b
@@ -1087,7 +1083,7 @@ define linkonce_odr dso_local void @_ZN4tlog6Logger3logIJRiRKNSt3__112basic_stri
 bb.a:
   %6 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %7 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.449", align 16 ; 7 uses
+  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.449", align 16 ; 6 uses
   %9 = alloca %"class.std::__1::basic_string", align 8 ; 16 uses
   %i.a = load i32, ptr %0, align 8, !tbaa !135
   %i.b = and i32 %i.a, %1
@@ -1097,7 +1093,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #32, !noalias !1583
-  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1583
+  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1583 ; 2 uses
   store i32 %i.d, ptr %8, align 16, !tbaa !107, !noalias !1583
   %i.e = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.f = load i8, ptr %5, align 8, !noalias !1583 ; 2 uses
@@ -1135,9 +1131,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.z, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %8, align 16, !tbaa !107, !noalias !1584
-  %10 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.aa = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %10)
+  %i.aa = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %i.d)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %bb.j, !noalias !1584 ; 0 uses
 
 bb.e:                                             ; preds = %bb.c, %bb.b
@@ -1540,7 +1534,7 @@ define linkonce_odr dso_local void @_ZN4tlog6Logger3logIJRiRKmEEEvNS_9ESeverityE
 bb.a:
   %6 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %7 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.309", align 16 ; 6 uses
+  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.309", align 16 ; 5 uses
   %9 = alloca %"class.std::__1::basic_string", align 8 ; 16 uses
   %i.a = load i32, ptr %0, align 8, !tbaa !135
   %i.b = and i32 %i.a, %1
@@ -1550,7 +1544,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #32, !noalias !1594
-  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1594
+  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1594 ; 2 uses
   store i32 %i.d, ptr %8, align 16, !tbaa !107, !noalias !1594
   %i.e = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.f = load i64, ptr %5, align 8, !tbaa !85, !noalias !1594
@@ -1576,9 +1570,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.o, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %8, align 16, !tbaa !107, !noalias !1595
-  %10 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.p = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %10)
+  %i.p = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %i.d)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %bb.j, !noalias !1595 ; 0 uses
 
 bb.e:                                             ; preds = %bb.c, %bb.b
@@ -1775,7 +1767,7 @@ define linkonce_odr dso_local void @_ZN4tlog6Logger3logIJRiRNSt3__112basic_strin
 bb.a:
   %6 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %7 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.449", align 16 ; 7 uses
+  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.449", align 16 ; 6 uses
   %9 = alloca %"class.std::__1::basic_string", align 8 ; 16 uses
   %i.a = load i32, ptr %0, align 8, !tbaa !135
   %i.b = and i32 %i.a, %1
@@ -1785,7 +1777,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #32, !noalias !1604
-  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1604
+  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1604 ; 2 uses
   store i32 %i.d, ptr %8, align 16, !tbaa !107, !noalias !1604
   %i.e = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.f = load i8, ptr %5, align 8, !noalias !1604 ; 2 uses
@@ -1823,9 +1815,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.z, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %8, align 16, !tbaa !107, !noalias !1605
-  %10 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.aa = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %10)
+  %i.aa = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %i.d)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %bb.j, !noalias !1605 ; 0 uses
 
 bb.e:                                             ; preds = %bb.c, %bb.b
@@ -2228,7 +2218,7 @@ define linkonce_odr dso_local void @_ZN4tlog6Logger3logIJRiRNSt3__112basic_strin
 bb.a:
   %8 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %9 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %10 = alloca %"struct.fmt::v12::detail::format_arg_store.479", align 16 ; 9 uses
+  %10 = alloca %"struct.fmt::v12::detail::format_arg_store.479", align 16 ; 8 uses
   %11 = alloca %"class.std::__1::basic_string", align 8 ; 16 uses
   %i.a = load i32, ptr %0, align 8, !tbaa !135
   %i.b = and i32 %i.a, %1
@@ -2238,7 +2228,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #32, !noalias !1617
-  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1617
+  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1617 ; 2 uses
   store i32 %i.d, ptr %10, align 16, !tbaa !107, !noalias !1617
   %i.e = getelementptr inbounds nuw i8, ptr %10, i64 16
   %i.f = load i8, ptr %5, align 8, !noalias !1617 ; 2 uses
@@ -2282,9 +2272,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.ad, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %10, align 16, !tbaa !107, !noalias !1618
-  %12 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.ae = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %9, i32 noundef %12)
+  %i.ae = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %9, i32 noundef %i.d)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %bb.j, !noalias !1618 ; 0 uses
 
 bb.e:                                             ; preds = %bb.c, %bb.b
@@ -2484,7 +2472,7 @@ define linkonce_odr dso_local void @_ZN4tlog6Logger3logIJRimEEEvNS_9ESeverityEN3
 bb.a:
   %6 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %7 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.309", align 16 ; 6 uses
+  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.309", align 16 ; 5 uses
   %9 = alloca %"class.std::__1::basic_string", align 8 ; 16 uses
   %i.a = load i32, ptr %0, align 8, !tbaa !135
   %i.b = and i32 %i.a, %1
@@ -2494,7 +2482,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #32, !noalias !1627
-  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1627
+  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1627 ; 2 uses
   store i32 %i.d, ptr %8, align 16, !tbaa !107, !noalias !1627
   %i.e = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.f = load i64, ptr %5, align 8, !tbaa !85, !noalias !1627
@@ -2520,9 +2508,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.o, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %8, align 16, !tbaa !107, !noalias !1628
-  %10 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.p = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %10)
+  %i.p = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %i.d)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %bb.j, !noalias !1628 ; 0 uses
 
 bb.e:                                             ; preds = %bb.c, %bb.b
@@ -2925,7 +2911,7 @@ define linkonce_odr dso_local void @_ZN4tlog6Logger3logIJRiPKcEEEvNS_9ESeverityE
 bb.a:
   %6 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %7 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.530", align 16 ; 6 uses
+  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.530", align 16 ; 5 uses
   %9 = alloca %"class.std::__1::basic_string", align 8 ; 16 uses
   %i.a = load i32, ptr %0, align 8, !tbaa !135
   %i.b = and i32 %i.a, %1
@@ -2935,7 +2921,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #32, !noalias !1660
-  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1660
+  %i.d = load i32, ptr %4, align 4, !tbaa !109, !noalias !1660 ; 2 uses
   store i32 %i.d, ptr %8, align 16, !tbaa !107, !noalias !1660
   %i.e = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.f = load ptr, ptr %5, align 8, !tbaa !114, !noalias !1660
@@ -2961,9 +2947,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.o, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %8, align 16, !tbaa !107, !noalias !1661
-  %10 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.p = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %10)
+  %i.p = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt3__19enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS7_bEE5valuentsr3std7is_sameIS7_T_EE5valueEiE4typeELi0EEET0_SB_S7_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %i.d)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %bb.j, !noalias !1661 ; 0 uses
 
 bb.e:                                             ; preds = %bb.c, %bb.b

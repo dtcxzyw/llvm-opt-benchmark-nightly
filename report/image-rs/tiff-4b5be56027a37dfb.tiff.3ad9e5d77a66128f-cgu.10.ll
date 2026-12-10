@@ -202,7 +202,7 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs_NtNtCs53gkmrwjETj_4tiff7decoder5imageNtB4_5Image21chunk_data_dimensions(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(200) %1, i32 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 10 uses
+  %i.a = alloca [32 x i8], align 8                ; 9 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !51)
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 198
   %i.c = load i8, ptr %i.b, align 2, !range !8, !alias.scope !51, !noundef !4
@@ -273,7 +273,6 @@ bb.j:                                             ; preds = %bb.h
   %i.ae = extractvalue { i32, i1 } %i.ac, 1
   %i.af = icmp ult i32 %i.w, %i.ad
   %or.cond104 = or i1 %i.ae, %i.af
-  %.sroa.479.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   br i1 %or.cond104, label %bb.m, label %bb.l, !prof !53
 
 bb.k:                                             ; preds = %bb.h
@@ -291,7 +290,8 @@ bb.l:                                             ; preds = %bb.j
   call fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCs53gkmrwjETj_4tiff5error9TiffErrorEBF_(ptr noalias nofree noundef align 8 dereferenceable(32) %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %..i = call noundef i32 @llvm.umin.i32(i32 %i.ag, i32 range(i32 1, 0) %i.t)
-  store i32 %i.s, ptr %.sroa.479.0..sroa_idx, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i32 %i.s, ptr %3, align 8
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 12
   store i32 %..i, ptr %i.ai, align 4
   store i64 -1, ptr %0, align 8
@@ -299,16 +299,14 @@ bb.l:                                             ; preds = %bb.j
 
 bb.m:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
-  store i8 1, ptr %3, align 8
   %.sroa.833.0..sroa_idx34 = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 2 uses
   store i32 %2, ptr %.sroa.833.0..sroa_idx34, align 4
-  %.sroa.470.0.copyload = load i32, ptr %3, align 8
   %.sroa.580.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 12
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(20) %.sroa.580.0..sroa_idx, ptr noundef nonnull align 4 dereferenceable(20) %.sroa.833.0..sroa_idx34, i64 20, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   store i64 -9223372036854775787, ptr %0, align 8
-  store i32 %.sroa.470.0.copyload, ptr %.sroa.479.0..sroa_idx, align 8
+  %.sroa.479.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i32 1, ptr %.sroa.479.0..sroa_idx, align 8
   br label %bb.ad
 
 bb.n:                                             ; preds = %bb.e

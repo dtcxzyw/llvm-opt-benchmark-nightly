@@ -205,9 +205,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRiS2_EEEvRSoNS0_7fstringIJDp
 bb.a:
   %5 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %6 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.228", align 16 ; 6 uses
+  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.228", align 16 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #30
-  %i.a = load i32, ptr %3, align 4, !tbaa !53
+  %i.a = load i32, ptr %3, align 4, !tbaa !53     ; 2 uses
   store i32 %i.a, ptr %7, align 16, !tbaa !434
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.c = load i32, ptr %4, align 4, !tbaa !53
@@ -232,9 +232,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.l, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %7, align 16, !tbaa !434
-  %8 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.m = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %6, i32 noundef %8)
+  %i.m = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %6, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a

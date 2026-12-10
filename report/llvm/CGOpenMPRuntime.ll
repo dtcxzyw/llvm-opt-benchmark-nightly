@@ -205,9 +205,9 @@ bb.a:
   %16 = alloca %"class.clang::CodeGen::LValue", align 8 ; 6 uses
   %.sroa.768 = alloca { %"class.clang::CharUnits", %"class.clang::CodeGen::CGPointerAuthInfo", ptr }, align 8 ; 2 uses
   %17 = alloca %"class.clang::CodeGen::RValue", align 16 ; 6 uses
-  %18 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 16 uses
+  %18 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 14 uses
   %19 = alloca %"class.clang::CodeGen::CodeGenFunction::OpaqueValueMapping", align 8 ; 6 uses
-  %20 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 16 uses
+  %20 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 14 uses
   %21 = alloca %"class.clang::CodeGen::CodeGenFunction::OpaqueValueMapping", align 8 ; 6 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 96
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !440
@@ -472,7 +472,6 @@ bb.l:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #30
   %i.eh = getelementptr inbounds nuw i8, ptr %1, i64 24
   %.sroa.0.0.copyload.i46 = load i32, ptr %i.eh, align 8, !tbaa !888
-  store i16 26, ptr %18, align 8
   %i.ei = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !889, !range !393, !noundef !394
   %i.ej = trunc nuw i8 %i.ei to i1
   br i1 %i.ej, label %bb.m, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
@@ -483,10 +482,7 @@ bb.m:                                             ; preds = %bb.l
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %bb.l, %bb.m
   %i.ek = getelementptr inbounds nuw i8, ptr %18, i64 8
-  %22 = load i24, ptr %18, align 8
-  %23 = and i24 %22, -523777
-  %24 = or disjoint i24 %23, 512
-  store i24 %24, ptr %18, align 8
+  store i24 538, ptr %18, align 8
   store i64 %5, ptr %i.ek, align 8, !tbaa !411
   %i.el = getelementptr inbounds nuw i8, ptr %18, i64 16
   store ptr null, ptr %i.el, align 8, !tbaa !875
@@ -551,7 +547,6 @@ bb.o:                                             ; preds = %bb.k, %bb.j, %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #30
   %i.fn = getelementptr inbounds nuw i8, ptr %1, i64 24
   %.sroa.0.0.copyload.i49 = load i32, ptr %i.fn, align 8, !tbaa !888
-  store i16 26, ptr %20, align 8
   %i.fo = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !889, !range !393, !noundef !394
   %i.fp = trunc nuw i8 %i.fo to i1
   br i1 %i.fp, label %bb.p, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit50
@@ -562,9 +557,7 @@ bb.p:                                             ; preds = %bb.o
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit50: ; preds = %bb.o, %bb.p
   %i.fq = getelementptr inbounds nuw i8, ptr %20, i64 8
-  %25 = load i24, ptr %20, align 8
-  %26 = and i24 %25, -523777
-  store i24 %26, ptr %20, align 8
+  store i24 26, ptr %20, align 8
   store i64 %5, ptr %i.fq, align 8, !tbaa !411
   %i.fr = getelementptr inbounds nuw i8, ptr %20, i64 16
   store ptr null, ptr %i.fr, align 8, !tbaa !875
