@@ -205,10 +205,10 @@ bb.c:                                             ; preds = %.lr.ph, %bb.b
   %i.aj = insertelement <2 x float> poison, float %i.aa, i64 0
   %i.ak = insertelement <2 x float> %i.aj, float %i.af, i64 1
   %i.al = fdiv <2 x float> %i.ak, %i.ai           ; 2 uses
-  %shift = shufflevector <2 x float> %i.al, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %1 = fcmp ogt <2 x float> %i.al, %shift
-  %2 = extractelement <2 x i1> %1, i64 0
-  br i1 %2, label %bb.d, label %bb.b
+  %1 = extractelement <2 x float> %i.al, i64 0
+  %2 = extractelement <2 x float> %i.al, i64 1
+  %3 = fcmp ogt float %1, %2
+  br i1 %3, label %bb.d, label %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 544
@@ -263,12 +263,11 @@ bb.g:                                             ; preds = %"_ZSt25__unguarded_
   %i.bs = select <2 x i1> %i.bo, <2 x float> splat (float 1.000000e+00), <2 x float> %i.br
   %i.bt = insertelement <2 x float> poison, float %i.bk, i64 0
   %i.bu = insertelement <2 x float> %i.bt, float %i.bp, i64 1
-  %i.bv = fdiv <2 x float> %i.bu, %i.bs           ; 3 uses
-  %i.bw = extractelement <2 x float> %i.bv, i64 0
-  %shift21 = shufflevector <2 x float> %i.bv, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %3 = fcmp olt <2 x float> %i.bv, %shift21
-  %4 = extractelement <2 x i1> %3, i64 0
-  br i1 %4, label %.lr.ph.i.i.i.i.i, label %"_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops14_Val_comp_iterIZN8facebook5velox4exec12ConjunctExpr18maybeReorderInputsEvE3$_0EEEvT_T0_.exit.i.i.i.i"
+  %i.bv = fdiv <2 x float> %i.bu, %i.bs           ; 2 uses
+  %i.bw = extractelement <2 x float> %i.bv, i64 0 ; 2 uses
+  %4 = extractelement <2 x float> %i.bv, i64 1
+  %5 = fcmp olt float %i.bw, %4
+  br i1 %5, label %.lr.ph.i.i.i.i.i, label %"_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops14_Val_comp_iterIZN8facebook5velox4exec12ConjunctExpr18maybeReorderInputsEvE3$_0EEEvT_T0_.exit.i.i.i.i"
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %bb.g, %.lr.ph.i.i.i.i.i
   %i.bx = phi i32 [ %i.by, %.lr.ph.i.i.i.i.i ], [ %i.be, %bb.g ]
@@ -671,10 +670,10 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.ad = insertelement <2 x float> poison, float %i.u, i64 0
   %i.ae = insertelement <2 x float> %i.ad, float %i.z, i64 1
   %i.af = fdiv <2 x float> %i.ae, %i.ac           ; 2 uses
-  %shift = shufflevector <2 x float> %i.af, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %5 = fcmp olt <2 x float> %i.af, %shift
-  %6 = extractelement <2 x i1> %5, i64 0
-  %spec.select = select i1 %6, i64 %i.h, i64 %i.f ; 4 uses
+  %5 = extractelement <2 x float> %i.af, i64 0
+  %6 = extractelement <2 x float> %i.af, i64 1
+  %7 = fcmp olt float %5, %6
+  %spec.select = select i1 %7, i64 %i.h, i64 %i.f ; 4 uses
   %i.ag = getelementptr inbounds [4 x i8], ptr %0, i64 %spec.select
   %i.ah = load i32, ptr %i.ag, align 4, !tbaa !329
   %i.ai = getelementptr inbounds [4 x i8], ptr %0, i64 %.038
@@ -803,11 +802,10 @@ bb.b:                                             ; preds = %.lr.ph, %_ZSt13move
   %i.x = select <2 x i1> %i.t, <2 x float> splat (float 1.000000e+00), <2 x float> %i.w
   %i.y = insertelement <2 x float> poison, float %i.p, i64 0
   %i.z = insertelement <2 x float> %i.y, float %i.u, i64 1
-  %i.aa = fdiv <2 x float> %i.z, %i.x             ; 3 uses
-  %i.ab = extractelement <2 x float> %i.aa, i64 0 ; 2 uses
-  %shift = shufflevector <2 x float> %i.aa, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %3 = fcmp olt <2 x float> %i.aa, %shift
-  %4 = extractelement <2 x i1> %3, i64 0
+  %i.aa = fdiv <2 x float> %i.z, %i.x             ; 2 uses
+  %i.ab = extractelement <2 x float> %i.aa, i64 0 ; 3 uses
+  %3 = extractelement <2 x float> %i.aa, i64 1
+  %4 = fcmp olt float %i.ab, %3
   br i1 %4, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
