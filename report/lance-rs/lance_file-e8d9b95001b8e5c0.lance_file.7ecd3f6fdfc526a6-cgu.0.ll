@@ -205,11 +205,12 @@ bb.k:                                             ; preds = %._crit_edge.i
   br i1 %i.bp, label %bb.l, label %.preheader.i.i.i.i.i.i.i.preheader
 
 .preheader.i.i.i.i.i.i.i.preheader:               ; preds = %bb.k
+  %3 = add i64 %i.ek, 1                           ; 2 uses
   %i.bq = icmp eq i64 %i.ek, 0
   br i1 %i.bq, label %.preheader.i.i.i.i.i.i.i.epil.preheader, label %.preheader.i.i.i.i.i.i.i.preheader.new
 
 .preheader.i.i.i.i.i.i.i.preheader.new:           ; preds = %.preheader.i.i.i.i.i.i.i.preheader
-  %unroll_iter238 = and i64 %i.eu, -2
+  %unroll_iter238 = and i64 %3, -2
   br label %.preheader.i.i.i.i.i.i.i
 
 bb.l:                                             ; preds = %bb.k
@@ -263,7 +264,7 @@ bb.l:                                             ; preds = %bb.k
 
 .preheader.i.i.i.i.i.i.i.epil.preheader:          ; preds = %.loopexit.i.loopexit.unr-lcssa, %.preheader.i.i.i.i.i.i.i.preheader
   %.epil.init = phi i64 [ 0, %.preheader.i.i.i.i.i.i.i.preheader ], [ %i.cn, %.loopexit.i.loopexit.unr-lcssa ] ; 2 uses
-  %lcmp.mod237 = trunc i64 %i.eu to i1
+  %lcmp.mod237 = trunc i64 %3 to i1
   call void @llvm.assume(i1 %lcmp.mod237)
   %i.cp = getelementptr inbounds nuw [16 x i8], ptr %.val20.pre.i, i64 %.epil.init ; 2 uses
   %.val16.i.i.i.i.i.i.i.i.i.i.epil = load ptr, ptr %i.cp, align 8, !noalias !26088, !nonnull !82, !noundef !82
@@ -405,7 +406,7 @@ bb.v:                                             ; preds = %bb.u
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !26100
   store ptr %i.ei, ptr %i.g, align 8, !noalias !26101
   store ptr %i.ej, ptr %i.bf, align 8, !noalias !26101
-  %i.ek = load i64, ptr %i.bc, align 8, !alias.scope !26102, !noalias !26080, !noundef !82 ; 5 uses
+  %i.ek = load i64, ptr %i.bc, align 8, !alias.scope !26102, !noalias !26080, !noundef !82 ; 6 uses
   %i.el = load i64, ptr %i.ba, align 8, !range !85, !alias.scope !26102, !noalias !26080, !noundef !82
   %i.em = icmp eq i64 %i.ek, %i.el
   br i1 %i.em, label %bb.w, label %_RNvMsF_NtCs40k4W9msRzi_5alloc3vecINtB5_3VecINtNtB7_4sync3ArcDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_EE4pushCsaSXGKSfiU2E_10lance_file.exit.i
@@ -438,7 +439,7 @@ _RNvMsF_NtCs40k4W9msRzi_5alloc3vecINtB5_3VecINtNtB7_4sync3ArcDNtNtCs4ytUTZt2Gw9_
   store ptr %i.ei, ptr %i.es, align 8, !noalias !26080
   %i.et = getelementptr inbounds nuw i8, ptr %i.es, i64 8
   store ptr %i.ej, ptr %i.et, align 8, !noalias !26080
-  %i.eu = add i64 %i.ek, 1                        ; 7 uses
+  %i.eu = add i64 %i.ek, 1                        ; 5 uses
   store i64 %i.eu, ptr %i.bc, align 8, !alias.scope !26102, !noalias !26080
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !26100
   %i.ev = icmp eq ptr %i.bg, %i.bd

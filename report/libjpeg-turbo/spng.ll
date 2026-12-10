@@ -205,7 +205,7 @@ bb.cg:                                            ; preds = %bb.ca, %bb.cb, %bb.
   br label %bb.ch
 
 bb.ch:                                            ; preds = %.critedge, %bb.cg
-  %indvars.iv559 = phi i64 [ %indvars.iv.next560, %.critedge ], [ %i.kw, %bb.cg ] ; 6 uses
+  %indvars.iv559 = phi i64 [ %indvars.iv.next560, %.critedge ], [ %i.kw, %bb.cg ] ; 5 uses
   %i.kx = getelementptr inbounds [24 x i8], ptr %i.bu, i64 %indvars.iv559 ; 2 uses
   %i.ky = load i32, ptr %i.kx, align 8, !tbaa !59
   %.not492 = icmp eq i32 %i.ky, 0
@@ -224,7 +224,7 @@ bb.ci:                                            ; preds = %bb.ch
   br label %bb.ch, !llvm.loop !316
 
 bb.cj:                                            ; preds = %bb.ci
-  %i.lc = trunc nsw i64 %indvars.iv559 to i32
+  %i.lc = trunc i64 %indvars.iv559 to i32
   %i.ld = and i16 %.sroa.0.10, 32
   %.not494 = icmp eq i16 %i.ld, 0
   br i1 %.not494, label %bb.cl, label %bb.ck
@@ -265,11 +265,13 @@ bb.cp:                                            ; preds = %bb.cm, %.fold.split
 .lr.ph:                                           ; preds = %bb.cp
   %i.lj = and i32 %3, 768
   %.not501 = icmp eq i32 %i.lj, 0
+  %sext587 = shl i64 %indvars.iv559, 32
+  %5 = ashr exact i64 %sext587, 32                ; 2 uses
   %i.lk = add i32 %i.li, 1                        ; 2 uses
   br i1 %.not501, label %.lr.ph.split.us, label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %bb.cr
-  %indvars.iv567 = phi i64 [ %indvars.iv.next568, %bb.cr ], [ %indvars.iv559, %.lr.ph ] ; 2 uses
+  %indvars.iv567 = phi i64 [ %indvars.iv.next568, %bb.cr ], [ %5, %.lr.ph ] ; 2 uses
   %i.ll = getelementptr inbounds [24 x i8], ptr %i.bu, i64 %indvars.iv567 ; 3 uses
   %i.lm = getelementptr inbounds nuw i8, ptr %i.ll, i64 16
   %i.ln = load i64, ptr %i.lm, align 8, !tbaa !58
@@ -286,13 +288,13 @@ bb.cq:                                            ; preds = %.lr.ph.split.us
   br i1 %i.ls, label %.thread.sink.split, label %bb.cr
 
 bb.cr:                                            ; preds = %bb.cq, %.lr.ph.split.us
-  %indvars.iv.next568 = add i64 %indvars.iv567, 1 ; 2 uses
+  %indvars.iv.next568 = add nsw i64 %indvars.iv567, 1 ; 2 uses
   %lftr.wideiv570 = trunc i64 %indvars.iv.next568 to i32
   %exitcond571.not = icmp eq i32 %i.lk, %lftr.wideiv570
   br i1 %exitcond571.not, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !317
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %bb.ct
-  %indvars.iv562 = phi i64 [ %indvars.iv.next563, %bb.ct ], [ %indvars.iv559, %.lr.ph ] ; 2 uses
+  %indvars.iv562 = phi i64 [ %indvars.iv.next563, %bb.ct ], [ %5, %.lr.ph ] ; 2 uses
   %i.lt = getelementptr inbounds [24 x i8], ptr %i.bu, i64 %indvars.iv562 ; 2 uses
   %i.lu = getelementptr inbounds nuw i8, ptr %i.lt, i64 16
   %i.lv = load i64, ptr %i.lu, align 8, !tbaa !58 ; 2 uses
@@ -307,7 +309,7 @@ bb.cs:                                            ; preds = %.lr.ph.split
   br i1 %i.ly, label %.thread.sink.split, label %bb.ct
 
 bb.ct:                                            ; preds = %bb.cs, %.lr.ph.split
-  %indvars.iv.next563 = add i64 %indvars.iv562, 1 ; 2 uses
+  %indvars.iv.next563 = add nsw i64 %indvars.iv562, 1 ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next563 to i32
   %exitcond565.not = icmp eq i32 %i.lk, %lftr.wideiv
   br i1 %exitcond565.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !317

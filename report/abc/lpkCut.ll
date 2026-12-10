@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %Lpk_NodeCutSignatur
   br i1 %.not157, label %.loopexit, label %.lr.ph150.preheader
 
 .lr.ph150.preheader:                              ; preds = %bb.q
-  %wide.trip.count184 = zext nneg i32 %i.ft to i64
+  %wide.trip.count184 = zext nneg i32 %i.ft to i64 ; 2 uses
   br label %.lr.ph150
 
 .lr.ph150:                                        ; preds = %.lr.ph150.preheader, %bb.r
@@ -223,13 +223,14 @@ bb.q:                                             ; preds = %Lpk_NodeCutSignatur
   br i1 %i.gb, label %.lr.ph153.preheader, label %._crit_edge154
 
 .lr.ph153.preheader:                              ; preds = %.preheader
-  %i.gc = sext i32 %i.ga to i64                   ; 2 uses
-  %3 = sub i64 %i.gc, %indvars.iv181              ; 3 uses
-  %min.iters.check = icmp ult i64 %3, 8
+  %i.gc = sext i32 %i.ga to i64
+  %3 = xor i64 %indvars.iv181, -1
+  %4 = add nsw i64 %3, %wide.trip.count184        ; 3 uses
+  %min.iters.check = icmp ult i64 %4, 8
   br i1 %min.iters.check, label %.lr.ph153.preheader220, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph153.preheader
-  %n.vec = and i64 %3, -8                         ; 3 uses
+  %n.vec = and i64 %4, -8                         ; 3 uses
   %i.gd = add i64 %indvars.iv181, %n.vec          ; 2 uses
   br label %vector.body
 
@@ -250,7 +251,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.gk, label %middle.block, label %vector.body, !llvm.loop !123
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %3, %n.vec
+  %cmp.n = icmp eq i64 %4, %n.vec
   br i1 %cmp.n, label %._crit_edge154, label %.lr.ph153.preheader220
 
 .lr.ph153.preheader220:                           ; preds = %.lr.ph153.preheader, %middle.block

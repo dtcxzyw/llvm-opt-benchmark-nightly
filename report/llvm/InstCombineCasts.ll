@@ -204,6 +204,7 @@ tailrecurse.backedge:                             ; preds = %_ZNK4llvm4User10get
   br i1 %i.aj, label %_ZNK4llvm5Value9hasOneUseEv.exit.thread, label %bb.b
 
 bb.l:                                             ; preds = %_ZL16getTypeSizeIndexjPN4llvm4TypeE.exit132
+  %5 = trunc nuw i64 %i.af to i32
   %i.ak = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   %i.al = load i32, ptr %i.ak, align 8
   %i.am = and i32 %i.al, 255
@@ -240,7 +241,8 @@ _ZNK4llvm8TypeSizecvmEv.exit134:                  ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.p
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %.not122 = icmp eq i64 %indvars.iv.next, %i.af
+  %indvars = trunc i64 %indvars.iv.next to i32
+  %.not122 = icmp eq i32 %indvars, %5
   br i1 %.not122, label %_ZNK4llvm5Value9hasOneUseEv.exit.thread, label %.lr.ph225, !llvm.loop !737
 
 .lr.ph225:                                        ; preds = %_ZNK4llvm8TypeSizecvmEv.exit134, %bb.o

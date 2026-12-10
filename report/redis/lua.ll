@@ -202,13 +202,13 @@ runargs.exit.thread:                              ; preds = %bb.x, %bb.ab, %bb.a
   %i.cg = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %indvars.iv.i.i
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !38
   %.not.i.i45 = icmp eq ptr %i.ch, null
-  %indvars.iv.next.i.i = add nuw i64 %indvars.iv.i.i, 1
+  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1
   br i1 %.not.i.i45, label %bb.ad, label %.preheader, !llvm.loop !54
 
 bb.ad:                                            ; preds = %.preheader
-  %indvars32.i = trunc i64 %indvars.iv.i.i to i32 ; 2 uses
-  %i.ci = add nuw nsw i32 %.026.i7991107, 1       ; 4 uses
-  %i.cj = sub nsw i32 %indvars32.i, %i.ci         ; 4 uses
+  %indvars32.i = trunc nuw nsw i64 %indvars.iv.i.i to i32 ; 2 uses
+  %i.ci = add nuw nsw i32 %.026.i7991107, 1       ; 5 uses
+  %i.cj = sub nsw i32 %indvars32.i, %i.ci         ; 5 uses
   %i.ck = add nsw i32 %i.cj, 3
   tail call void @luaL_checkstack(ptr noundef %0, i32 noundef %i.ck, ptr noundef nonnull @.str.16) #9
   %i.cl = icmp samesign ult i32 %i.ci, %indvars32.i
@@ -216,7 +216,6 @@ bb.ad:                                            ; preds = %.preheader
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.ad
   %i.cm = zext nneg i32 %i.ci to i64
-  %wide.trip.count.i.i = and i64 %indvars.iv.i.i, 4294967295
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i, %.lr.ph.preheader.i.i
@@ -225,20 +224,23 @@ bb.ad:                                            ; preds = %.preheader
   %i.co = load ptr, ptr %i.cn, align 8, !tbaa !38
   tail call void @lua_pushstring(ptr noundef %0, ptr noundef %i.co) #9
   %indvars.iv.next35.i.i = add nuw nsw i64 %indvars.iv34.i.i, 1 ; 2 uses
-  %exitcond.not.i.i = icmp eq i64 %indvars.iv.next35.i.i, %wide.trip.count.i.i
-  br i1 %exitcond.not.i.i, label %._crit_edge.i.i, label %.lr.ph.i.i, !llvm.loop !55
+  %exitcond.not.i.i = icmp eq i64 %indvars.iv.next35.i.i, %indvars.iv.i.i
+  br i1 %exitcond.not.i.i, label %._crit_edge.thread.i.i, label %.lr.ph.i.i, !llvm.loop !55
 
-._crit_edge.i.i:                                  ; preds = %.lr.ph.i.i, %bb.ad
+._crit_edge.thread.i.i:                           ; preds = %.lr.ph.i.i
+  tail call void @lua_createtable(ptr noundef %0, i32 noundef %i.cj, i32 noundef %i.ci) #9
+  br label %.lr.ph30.preheader.i.i
+
+._crit_edge.i.i:                                  ; preds = %bb.ad
   tail call void @lua_createtable(ptr noundef %0, i32 noundef %i.cj, i32 noundef %i.ci) #9
   %.not32.i.i = icmp eq i64 %indvars.iv.i.i, 0
   br i1 %.not32.i.i, label %getargs.exit.i, label %.lr.ph30.preheader.i.i
 
-.lr.ph30.preheader.i.i:                           ; preds = %._crit_edge.i.i
-  %wide.trip.count43.i.i = and i64 %indvars.iv.i.i, 4294967295
+.lr.ph30.preheader.i.i:                           ; preds = %._crit_edge.i.i, %._crit_edge.thread.i.i
   br label %.lr.ph30.i.i
 
-.lr.ph30.i.i:                                     ; preds = %.lr.ph30.i.i, %.lr.ph30.preheader.i.i
-  %indvars.iv39.i.i = phi i64 [ 0, %.lr.ph30.preheader.i.i ], [ %indvars.iv.next40.i.i, %.lr.ph30.i.i ] ; 3 uses
+.lr.ph30.i.i:                                     ; preds = %.lr.ph30.preheader.i.i, %.lr.ph30.i.i
+  %indvars.iv39.i.i = phi i64 [ %indvars.iv.next40.i.i, %.lr.ph30.i.i ], [ 0, %.lr.ph30.preheader.i.i ] ; 3 uses
   %i.cp = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %indvars.iv39.i.i
   %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !38
   tail call void @lua_pushstring(ptr noundef %0, ptr noundef %i.cq) #9
@@ -246,7 +248,7 @@ bb.ad:                                            ; preds = %.preheader
   %i.cs = sub i32 %i.cr, %.026.i7991107
   tail call void @lua_rawseti(ptr noundef %0, i32 noundef -2, i32 noundef %i.cs) #9
   %indvars.iv.next40.i.i = add nuw nsw i64 %indvars.iv39.i.i, 1 ; 2 uses
-  %exitcond44.not.i.i = icmp eq i64 %indvars.iv.next40.i.i, %wide.trip.count43.i.i
+  %exitcond44.not.i.i = icmp eq i64 %indvars.iv.next40.i.i, %indvars.iv.i.i
   br i1 %exitcond44.not.i.i, label %getargs.exit.i, label %.lr.ph30.i.i, !llvm.loop !56
 
 getargs.exit.i:                                   ; preds = %.lr.ph30.i.i, %._crit_edge.i.i

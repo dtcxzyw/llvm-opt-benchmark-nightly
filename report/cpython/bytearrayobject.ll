@@ -205,44 +205,53 @@ bb.az:                                            ; preds = %.loopexit.i.i.i
 bb.ba:                                            ; preds = %.lr.ph.i.i.i
   %i.ee = getelementptr i8, ptr %.val.i, i64 %.14715.i.i.i
   %i.ef = getelementptr i8, ptr %i.ee, i64 1      ; 2 uses
-  %i.eg = sub nuw nsw i64 %.04418.i.i.i360, %.14715.i.i.i ; 4 uses
-  %5 = call ptr @_PyObject_New(ptr noundef nonnull @PyByteArray_Type) #17, !inline_history !477 ; 17 uses
-  %6 = icmp eq ptr %5, null
-  br i1 %6, label %Py_DECREF.exit62.i.i.i, label %bb.bb
+  %i.eg = sub i64 %.04418.i.i.i360, %.14715.i.i.i ; 5 uses
+  %5 = icmp slt i64 %i.eg, 0
+  br i1 %5, label %6, label %8
 
-bb.bb:                                            ; preds = %bb.ba
-  %i.eh = getelementptr i8, ptr %5, i64 48
+6:                                                ; preds = %bb.ba
+  %7 = load ptr, ptr @PyExc_SystemError, align 8, !tbaa !223
+  call void @PyErr_SetString(ptr noundef %7, ptr noundef nonnull @.str) #17, !inline_history !477
+  br label %Py_DECREF.exit62.i.i.i
+
+8:                                                ; preds = %bb.ba
+  %9 = call ptr @_PyObject_New(ptr noundef nonnull @PyByteArray_Type) #17, !inline_history !477 ; 17 uses
+  %10 = icmp eq ptr %9, null
+  br i1 %10, label %Py_DECREF.exit62.i.i.i, label %bb.bb
+
+bb.bb:                                            ; preds = %8
+  %i.eh = getelementptr i8, ptr %9, i64 48
   store i64 0, ptr %i.eh, align 8, !tbaa !230
   %i.ei = call ptr @PyBytes_FromStringAndSize(ptr noundef null, i64 noundef %i.eg) #17, !inline_history !477 ; 3 uses
-  %i.ej = getelementptr i8, ptr %5, i64 56
+  %i.ej = getelementptr i8, ptr %9, i64 56
   store ptr %i.ei, ptr %i.ej, align 8, !tbaa !231
   %i.ek = icmp eq ptr %i.ei, null
   br i1 %i.ek, label %bb.bc, label %bb.bf
 
 bb.bc:                                            ; preds = %bb.bb
-  %i.el = load i32, ptr %5, align 8, !tbaa !232   ; 2 uses
+  %i.el = load i32, ptr %9, align 8, !tbaa !232   ; 2 uses
   %.not.i.i.i.i.i = icmp sgt i32 %i.el, -1
   br i1 %.not.i.i.i.i.i, label %bb.bd, label %Py_DECREF.exit62.i.i.i
 
 bb.bd:                                            ; preds = %bb.bc
   %i.em = add nsw i32 %i.el, -1                   ; 2 uses
-  store i32 %i.em, ptr %5, align 8, !tbaa !232
+  store i32 %i.em, ptr %9, align 8, !tbaa !232
   %i.en = icmp eq i32 %i.em, 0
   br i1 %i.en, label %bb.be, label %Py_DECREF.exit62.i.i.i
 
 bb.be:                                            ; preds = %bb.bd
-  call void @_Py_Dealloc(ptr noundef nonnull %5) #17, !inline_history !477
+  call void @_Py_Dealloc(ptr noundef nonnull %9) #17, !inline_history !477
   br label %Py_DECREF.exit62.i.i.i
 
 bb.bf:                                            ; preds = %bb.bb
   %i.eo = getelementptr i8, ptr %i.ei, i64 32     ; 3 uses
-  %i.ep = getelementptr i8, ptr %5, i64 40
+  %i.ep = getelementptr i8, ptr %9, i64 40
   store ptr %i.eo, ptr %i.ep, align 8, !tbaa !233
-  %i.eq = getelementptr i8, ptr %5, i64 32
+  %i.eq = getelementptr i8, ptr %9, i64 32
   store ptr %i.eo, ptr %i.eq, align 8, !tbaa !234
-  %i.er = getelementptr i8, ptr %5, i64 16
+  %i.er = getelementptr i8, ptr %9, i64 16
   store i64 %i.eg, ptr %i.er, align 8, !tbaa !235
-  %i.es = getelementptr i8, ptr %5, i64 24
+  %i.es = getelementptr i8, ptr %9, i64 24
   store i64 %i.eg, ptr %i.es, align 8, !tbaa !236
   %i.et = icmp ne ptr %i.ef, null
   %i.eu = icmp ne i64 %.04418.i.i.i360, %.14715.i.i.i
@@ -260,13 +269,13 @@ PyByteArray_FromStringAndSize.exit.i.i.i:         ; preds = %bb.bg, %bb.bf
 bb.bh:                                            ; preds = %PyByteArray_FromStringAndSize.exit.i.i.i
   %.val67.i.i.i = load ptr, ptr %i.ea, align 8, !tbaa !275
   %i.ew = getelementptr [8 x i8], ptr %.val67.i.i.i, i64 %.019.i.i.i359
-  store ptr %5, ptr %i.ew, align 8, !tbaa !223
+  store ptr %9, ptr %i.ew, align 8, !tbaa !223
   br label %.loopexit.i.i.i
 
 bb.bi:                                            ; preds = %PyByteArray_FromStringAndSize.exit.i.i.i
-  %i.ex = call i32 @PyList_Append(ptr noundef nonnull %i.dw, ptr noundef nonnull %5) #17, !inline_history !475
+  %i.ex = call i32 @PyList_Append(ptr noundef nonnull %i.dw, ptr noundef nonnull %9) #17, !inline_history !475
   %.not54.i.i.i = icmp eq i32 %i.ex, 0
-  %i.ey = load i32, ptr %5, align 8, !tbaa !232   ; 3 uses
+  %i.ey = load i32, ptr %9, align 8, !tbaa !232   ; 3 uses
   %.not.i59.i.i.i = icmp sgt i32 %i.ey, -1        ; 2 uses
   br i1 %.not54.i.i.i, label %bb.bm, label %bb.bj
 
@@ -275,12 +284,12 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %bb.bj
   %i.ez = add nsw i32 %i.ey, -1                   ; 2 uses
-  store i32 %i.ez, ptr %5, align 8, !tbaa !232
+  store i32 %i.ez, ptr %9, align 8, !tbaa !232
   %i.fa = icmp eq i32 %i.ez, 0
   br i1 %i.fa, label %bb.bl, label %Py_DECREF.exit62.i.i.i
 
 bb.bl:                                            ; preds = %bb.bk
-  call void @_Py_Dealloc(ptr noundef nonnull %5) #17, !inline_history !475
+  call void @_Py_Dealloc(ptr noundef nonnull %9) #17, !inline_history !475
   br label %Py_DECREF.exit62.i.i.i
 
 bb.bm:                                            ; preds = %bb.bi
@@ -288,12 +297,12 @@ bb.bm:                                            ; preds = %bb.bi
 
 bb.bn:                                            ; preds = %bb.bm
   %i.fb = add nsw i32 %i.ey, -1                   ; 2 uses
-  store i32 %i.fb, ptr %5, align 8, !tbaa !232
+  store i32 %i.fb, ptr %9, align 8, !tbaa !232
   %i.fc = icmp eq i32 %i.fb, 0
   br i1 %i.fc, label %bb.bo, label %.loopexit.i.i.i
 
 bb.bo:                                            ; preds = %bb.bn
-  call void @_Py_Dealloc(ptr noundef nonnull %5) #17, !inline_history !475
+  call void @_Py_Dealloc(ptr noundef nonnull %9) #17, !inline_history !475
   br label %.loopexit.i.i.i
 
 bb.bp:                                            ; preds = %.lr.ph.i.i.i
@@ -429,7 +438,7 @@ bb.cg:                                            ; preds = %Py_DECREF.exit56.i.
   %i.go = icmp slt i32 %i.gn, 0
   br i1 %i.go, label %Py_DECREF.exit62.i.i.i, label %stringlib_rsplit.exit.i
 
-Py_DECREF.exit62.i.i.i:                           ; preds = %bb.ba, %bb.cg, %bb.cc, %bb.cb, %bb.ca, %bb.bv, %bb.bu, %bb.bt, %bb.br, %bb.bq, %bb.bl, %bb.bk, %bb.bj, %bb.be, %bb.bd, %bb.bc
+Py_DECREF.exit62.i.i.i:                           ; preds = %8, %bb.cg, %bb.cc, %bb.cb, %bb.ca, %bb.bv, %bb.bu, %bb.bt, %bb.br, %bb.bq, %bb.bl, %bb.bk, %bb.bj, %bb.be, %bb.bd, %bb.bc, %6
   %i.gp = load i32, ptr %i.dw, align 8, !tbaa !232 ; 2 uses
   %.not.i.i.i17.i = icmp sgt i32 %i.gp, -1
   br i1 %.not.i.i.i17.i, label %bb.ch, label %stringlib_rsplit.exit.i

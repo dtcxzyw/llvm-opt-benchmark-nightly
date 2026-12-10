@@ -62,6 +62,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
 
 .lr.ph1069:                                       ; preds = %.preheader
   %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 4000
+  %2 = and i64 %indvars.iv, 4294967295
   %i.z = insertelement <2 x float> poison, float %i.s, i64 0
   %i.aa = shufflevector <2 x float> %i.z, <2 x float> poison, <2 x i32> zeroinitializer
   br label %bb.c
@@ -72,7 +73,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   br i1 %i.ab, label %bb.c, label %._crit_edge1070, !llvm.loop !170
 
 bb.c:                                             ; preds = %.lr.ph1069, %.loopexit
-  %indvars.iv1093 = phi i64 [ %indvars.iv, %.lr.ph1069 ], [ %indvars.iv.next1094, %.loopexit ] ; 2 uses
+  %indvars.iv1093 = phi i64 [ %2, %.lr.ph1069 ], [ %indvars.iv.next1094, %.loopexit ] ; 2 uses
   %.05521068 = phi i32 [ %.sroa.0546.0.extract.trunc, %.lr.ph1069 ], [ %.1.lcssa, %.loopexit ] ; 3 uses
   %i.ac = getelementptr inbounds nuw [16 x i8], ptr %.0, i64 %indvars.iv1093 ; 2 uses
   %indvars.iv.next1094 = add nuw nsw i64 %indvars.iv1093, 1 ; 2 uses
@@ -475,7 +476,11 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.s = and i32 %.sroa.3.0.extract.trunc, 65535  ; 2 uses
   %i.t = add nsw i32 %i.s, %.sroa.076.0.extract.trunc ; 2 uses
   %.not120 = icmp eq i32 %i.s, 0
-  br i1 %.not120, label %._crit_edge, label %.lr.ph118
+  br i1 %.not120, label %._crit_edge, label %.lr.ph118.preheader
+
+.lr.ph118.preheader:                              ; preds = %.preheader
+  %3 = and i64 %indvars.iv, 4294967295
+  br label %.lr.ph118
 
 .loopexit:                                        ; preds = %._crit_edge105, %.lr.ph118
   %.183.lcssa = phi i32 [ %.082116, %.lr.ph118 ], [ %i.x, %._crit_edge105 ] ; 2 uses
@@ -483,10 +488,10 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.u = icmp slt i32 %.183.lcssa, %i.t
   br i1 %i.u, label %.lr.ph118, label %._crit_edge, !llvm.loop !205
 
-.lr.ph118:                                        ; preds = %.preheader, %.loopexit
-  %indvars.iv143 = phi i64 [ %indvars.iv.next144, %.loopexit ], [ %indvars.iv, %.preheader ]
-  %.081117 = phi i8 [ %.1.lcssa, %.loopexit ], [ %i.l, %.preheader ] ; 2 uses
-  %.082116 = phi i32 [ %.183.lcssa, %.loopexit ], [ %.sroa.076.0.extract.trunc, %.preheader ] ; 3 uses
+.lr.ph118:                                        ; preds = %.lr.ph118.preheader, %.loopexit
+  %indvars.iv143 = phi i64 [ %3, %.lr.ph118.preheader ], [ %indvars.iv.next144, %.loopexit ]
+  %.081117 = phi i8 [ %i.l, %.lr.ph118.preheader ], [ %.1.lcssa, %.loopexit ] ; 2 uses
+  %.082116 = phi i32 [ %.sroa.076.0.extract.trunc, %.lr.ph118.preheader ], [ %.183.lcssa, %.loopexit ] ; 3 uses
   %indvars.iv.next144 = add nuw nsw i64 %indvars.iv143, 1 ; 2 uses
   %i.v = getelementptr inbounds nuw [16 x i8], ptr %.079, i64 %indvars.iv.next144
   %i.w = load i32, ptr %i.v, align 8, !tbaa !91
@@ -796,6 +801,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
 
 .lr.ph1181:                                       ; preds = %.preheader
   %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 4000
+  %2 = and i64 %indvars.iv, 4294967295
   br label %bb.c
 
 .loopexit:                                        ; preds = %.critedge, %bb.c
@@ -804,7 +810,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   br i1 %i.z, label %bb.c, label %._crit_edge1182, !llvm.loop !210
 
 bb.c:                                             ; preds = %.lr.ph1181, %.loopexit
-  %indvars.iv1208 = phi i64 [ %indvars.iv, %.lr.ph1181 ], [ %indvars.iv.next1209, %.loopexit ] ; 2 uses
+  %indvars.iv1208 = phi i64 [ %2, %.lr.ph1181 ], [ %indvars.iv.next1209, %.loopexit ] ; 2 uses
   %.06891180 = phi i32 [ %.sroa.0686.0.extract.trunc, %.lr.ph1181 ], [ %.1.lcssa, %.loopexit ] ; 3 uses
   %i.aa = getelementptr inbounds nuw [16 x i8], ptr %i.h, i64 %indvars.iv1208 ; 3 uses
   %indvars.iv.next1209 = add nuw nsw i64 %indvars.iv1208, 1 ; 2 uses
@@ -1207,7 +1213,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 3 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.o = getelementptr inbounds nuw [16 x i8], ptr %i.d, i64 %indvars.iv.next
   %i.p = load i32, ptr %i.o, align 8, !tbaa !160
@@ -1226,7 +1232,8 @@ bb.b:                                             ; preds = %bb.b, %bb.a
 
 .lr.ph168:                                        ; preds = %.preheader154
   %i.u = getelementptr inbounds nuw i8, ptr %i.b, i64 4000
-  %.phi.trans.insert = getelementptr inbounds nuw [16 x i8], ptr %i.d, i64 %indvars.iv
+  %3 = and i64 %indvars.iv, 4294967295            ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw [16 x i8], ptr %i.d, i64 %3
   %.pre = load i32, ptr %.phi.trans.insert, align 8, !tbaa !160
   br label %bb.c
 
@@ -1238,7 +1245,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
 
 bb.c:                                             ; preds = %.lr.ph168, %.loopexit153
   %i.w = phi i32 [ %.pre, %.lr.ph168 ], [ %i.z, %.loopexit153 ]
-  %indvars.iv187 = phi i64 [ %indvars.iv, %.lr.ph168 ], [ %indvars.iv.next188, %.loopexit153 ] ; 2 uses
+  %indvars.iv187 = phi i64 [ %3, %.lr.ph168 ], [ %indvars.iv.next188, %.loopexit153 ] ; 2 uses
   %.0130167 = phi i8 [ %i.l, %.lr.ph168 ], [ %.1.lcssa, %.loopexit153 ] ; 2 uses
   %.0131166 = phi i32 [ %.sroa.0126.0.extract.trunc, %.lr.ph168 ], [ %.1132.lcssa, %.loopexit153 ] ; 3 uses
   %i.x = getelementptr inbounds nuw [16 x i8], ptr %i.d, i64 %indvars.iv187 ; 2 uses

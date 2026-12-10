@@ -204,7 +204,7 @@ bb.w:                                             ; preds = %bb.q
   %i.ak = lshr i32 %i.x, 5
   %i.al = and i32 %i.ak, 127                      ; 2 uses
   %i.am = add i32 %.099203, 1
-  %i.an = add i32 %i.am, %i.al                    ; 12 uses
+  %i.an = add i32 %i.am, %i.al                    ; 13 uses
   %i.ao = add nuw i64 %.098204, 1                 ; 2 uses
   %exitcond.not = icmp eq i64 %i.ao, %1
   br i1 %exitcond.not, label %bb.x, label %bb.o, !llvm.loop !76
@@ -511,7 +511,8 @@ bb.az:                                            ; preds = %bb.ay
 _ZN2cv10AutoBufferIhLm1032EEC2Em.exit:            ; preds = %.noexc167, %bb.ay
   %i.du = phi ptr [ %i.dt, %.noexc167 ], [ %i.dr, %bb.ay ] ; 5 uses
   store ptr %12, ptr %i.du, align 8, !tbaa !28
-  %wide.trip.count237 = zext i32 %i.an to i64     ; 7 uses
+  %umax = call i32 @llvm.umax.i32(i32 %i.an, i32 1)
+  %wide.trip.count237 = zext i32 %umax to i64     ; 6 uses
   %min.iters.check283 = icmp ult i32 %i.an, 4
   br i1 %min.iters.check283, label %scalar.ph282.preheader, label %vector.ph284
 
@@ -558,7 +559,8 @@ bb.ba:                                            ; preds = %bb.az
   br label %_ZN2cv10AutoBufferIhLm1032EED2Ev.exit174
 
 .loopexit:                                        ; preds = %scalar.ph282, %middle.block293
-  %i.ec = getelementptr inbounds nuw [8 x i8], ptr %i.du, i64 %wide.trip.count237
+  %19 = zext nneg i32 %i.an to i64
+  %i.ec = getelementptr inbounds nuw [8 x i8], ptr %i.du, i64 %19
   %i.ed = getelementptr inbounds nuw i8, ptr %i.ec, i64 8
   %i.ee = ptrtoint ptr %i.ed to i64
   %i.ef = add i64 %i.ee, 15
@@ -960,6 +962,9 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #14
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #14
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+sse3,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

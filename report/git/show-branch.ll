@@ -205,11 +205,12 @@ bb.aq:                                            ; preds = %bb.ap
 
 .preheader277:                                    ; preds = %bb.az
   %i.nl = trunc nuw nsw i64 %indvars.iv.next358 to i32 ; 2 uses
+  %10 = add nuw nsw i64 %indvars.iv357461, 1      ; 2 uses
   %i.nm = icmp eq i64 %indvars.iv357461, 0
   br i1 %i.nm, label %.lr.ph313.epil.preheader, label %.preheader277.new
 
 .preheader277.new:                                ; preds = %.preheader277
-  %unroll_iter = and i64 %indvars.iv.next358, 9223372036854775806
+  %unroll_iter = and i64 %10, 9223372036854775806
   br label %.lr.ph313
 
 .lr.ph309:                                        ; preds = %bb.az
@@ -227,7 +228,7 @@ bb.ar:                                            ; preds = %.lr.ph309
 bb.as:                                            ; preds = %.lr.ph309.preheader, %.lr.ph309
   %i.nq = phi i32 [ 4, %.lr.ph309.preheader ], [ %i.no, %.lr.ph309 ] ; 2 uses
   %i.nr = phi ptr [ %i.nj, %.lr.ph309.preheader ], [ %i.ot, %.lr.ph309 ]
-  %indvars.iv357461 = phi i64 [ 0, %.lr.ph309.preheader ], [ %indvars.iv.next358, %.lr.ph309 ] ; 6 uses
+  %indvars.iv357461 = phi i64 [ 0, %.lr.ph309.preheader ], [ %indvars.iv.next358, %.lr.ph309 ] ; 7 uses
   %i.ns = load ptr, ptr @the_repository, align 8, !tbaa !29
   %i.nt = call i32 @repo_get_oid(ptr noundef %i.ns, ptr noundef nonnull %i.nr, ptr noundef nonnull %9) #15
   %.not204 = icmp eq i32 %i.nt, 0
@@ -288,7 +289,7 @@ bb.az:                                            ; preds = %bb.ay, %mark_seen.e
   %i.or = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv357461
   store ptr %i.ny, ptr %i.or, align 8, !tbaa !104
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #15
-  %indvars.iv.next358 = add nuw nsw i64 %indvars.iv357461, 1 ; 9 uses
+  %indvars.iv.next358 = add nuw nsw i64 %indvars.iv357461, 1 ; 7 uses
   %i.os = getelementptr inbounds nuw [8 x i8], ptr @ref_name, i64 %indvars.iv.next358
   %i.ot = load ptr, ptr %i.os, align 8, !tbaa !17 ; 2 uses
   %.not193 = icmp eq ptr %i.ot, null
@@ -326,7 +327,7 @@ bb.az:                                            ; preds = %bb.ay, %mark_seen.e
 
 .lr.ph313.epil.preheader:                         ; preds = %._crit_edge314.loopexit.unr-lcssa, %.preheader277
   %indvars.iv360.epil.init = phi i64 [ 0, %.preheader277 ], [ %indvars.iv.next361.1, %._crit_edge314.loopexit.unr-lcssa ] ; 2 uses
-  %lcmp.mod543 = trunc i64 %indvars.iv.next358 to i1
+  %lcmp.mod543 = trunc i64 %10 to i1
   call void @llvm.assume(i1 %lcmp.mod543)
   %i.pj = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv360.epil.init
   %i.pk = load ptr, ptr %i.pj, align 8, !tbaa !104

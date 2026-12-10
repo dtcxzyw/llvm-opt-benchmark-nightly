@@ -205,8 +205,8 @@ bb.aq:                                            ; preds = %.noexc54
   br i1 %.not.i.i126.i, label %_ZN16OpenColorIO_v2_512_GLOBAL__N_125ReplaceTabsAndStripSpacesEPc.exit.i.i, label %.preheader28.i.i.i
 
 .preheader28.i.i.i:                               ; preds = %bb.aq, %bb.as
-  %indvars.iv.i.i.i = phi i16 [ %indvars.iv.next.i.i.i, %bb.as ], [ 0, %bb.aq ] ; 2 uses
-  %.021.i.i.i = phi i16 [ %i.gq, %bb.as ], [ -1, %bb.aq ] ; 2 uses
+  %indvars.iv.i.i.i = phi i16 [ %indvars.iv.next.i.i.i, %bb.as ], [ 0, %bb.aq ] ; 3 uses
+  %.021.i.i.i = phi i16 [ %i.gq, %bb.as ], [ -1, %bb.aq ]
   %i.gq = add i16 %.021.i.i.i, 1                  ; 2 uses
   %i.gr = sext i16 %i.gq to i64
   %i.gs = getelementptr inbounds i8, ptr %i.e, i64 %i.gr ; 2 uses
@@ -217,10 +217,10 @@ bb.aq:                                            ; preds = %.noexc54
   ]
 
 .preheader27.preheader.i.i.i:                     ; preds = %.preheader28.i.i.i
-  %i.gu = zext i16 %indvars.iv.i.i.i to i64
-  %smin.i.i.i = call i16 @llvm.smin.i16(i16 %.021.i.i.i, i16 -1)
-  %20 = add nsw i16 %smin.i.i.i, 1
-  br label %.preheader27.i.i.i
+  %i.gu = zext i16 %indvars.iv.i.i.i to i64       ; 2 uses
+  %20 = add i16 %indvars.iv.i.i.i, -1             ; 2 uses
+  %21 = icmp sgt i16 %20, -1
+  br i1 %21, label %bb.at, label %.critedge.i.i127.i
 
 bb.ar:                                            ; preds = %.preheader28.i.i.i
   store i8 32, ptr %i.gs, align 1, !tbaa !25
@@ -230,28 +230,30 @@ bb.as:                                            ; preds = %bb.ar, %.preheader2
   %indvars.iv.next.i.i.i = add i16 %indvars.iv.i.i.i, 1
   br label %.preheader28.i.i.i, !llvm.loop !0
 
-.preheader27.i.i.i:                               ; preds = %bb.at, %.preheader27.preheader.i.i.i
-  %indvars.iv31.i.i.i = phi i64 [ %i.gu, %.preheader27.preheader.i.i.i ], [ %indvars.iv.next32.i.i.i, %bb.at ] ; 2 uses
-  %indvars.iv.next32.i.i.i = add nsw i64 %indvars.iv31.i.i.i, -1 ; 3 uses
-  %21 = and i64 %indvars.iv.next32.i.i.i, 32768
-  %22 = icmp eq i64 %21, 0
-  br i1 %22, label %bb.at, label %.critedge.i.i127.i
+.preheader27.i.i.i:                               ; preds = %bb.at
+  %indvars.iv.next32.i.i.i = add nsw i64 %indvars.iv31.i.i.i299, -1 ; 3 uses
+  %22 = trunc nuw i64 %indvars.iv.next32.i.i.i to i16
+  %23 = add i16 %22, -1                           ; 2 uses
+  %24 = icmp sgt i16 %23, -1
+  br i1 %24, label %bb.at, label %.critedge.i.i127.i, !llvm.loop !1
 
-bb.at:                                            ; preds = %.preheader27.i.i.i
-  %23 = and i64 %indvars.iv.next32.i.i.i, 32767
-  %i.gv = getelementptr inbounds nuw i8, ptr %i.e, i64 %23
+bb.at:                                            ; preds = %.preheader27.preheader.i.i.i, %.preheader27.i.i.i
+  %25 = phi i16 [ %23, %.preheader27.i.i.i ], [ %20, %.preheader27.preheader.i.i.i ]
+  %indvars.iv31.i.i.i299 = phi i64 [ %indvars.iv.next32.i.i.i, %.preheader27.i.i.i ], [ %i.gu, %.preheader27.preheader.i.i.i ] ; 2 uses
+  %26 = zext nneg i16 %25 to i64
+  %i.gv = getelementptr inbounds nuw i8, ptr %i.e, i64 %26
   %i.gw = load i8, ptr %i.gv, align 1, !tbaa !25
   %i.gx = icmp eq i8 %i.gw, 32
   br i1 %i.gx, label %.preheader27.i.i.i, label %.critedge.split.loop.exit35.i.i.i, !llvm.loop !1
 
 .critedge.split.loop.exit35.i.i.i:                ; preds = %bb.at
-  %24 = trunc nuw i64 %indvars.iv31.i.i.i to i16
-  br label %.critedge.i.i127.i
+  br label %.critedge.i.i127.i, !llvm.loop !1
 
-.critedge.i.i127.i:                               ; preds = %.preheader27.i.i.i, %.critedge.split.loop.exit35.i.i.i
-  %.1.lcssa.i.i.i = phi i16 [ %24, %.critedge.split.loop.exit35.i.i.i ], [ %20, %.preheader27.i.i.i ]
-  %25 = sext i16 %.1.lcssa.i.i.i to i64
-  %i.gy = getelementptr inbounds i8, ptr %i.e, i64 %25 ; 2 uses
+.critedge.i.i127.i:                               ; preds = %.preheader27.i.i.i, %.critedge.split.loop.exit35.i.i.i, %.preheader27.preheader.i.i.i
+  %indvars.iv31.i.i.i.lcssa = phi i64 [ %indvars.iv31.i.i.i299, %.critedge.split.loop.exit35.i.i.i ], [ %i.gu, %.preheader27.preheader.i.i.i ], [ %indvars.iv.next32.i.i.i, %.preheader27.i.i.i ]
+  %sext.i.i.i = shl i64 %indvars.iv31.i.i.i.lcssa, 48
+  %27 = ashr exact i64 %sext.i.i.i, 48
+  %i.gy = getelementptr inbounds i8, ptr %i.e, i64 %27 ; 2 uses
   %i.gz = load i8, ptr %i.gy, align 1, !tbaa !25
   %.not24.i.i.i = icmp eq i8 %i.gz, 0
   br i1 %.not24.i.i.i, label %.preheader329, label %bb.au
@@ -654,8 +656,8 @@ _ZNSi7getlineEPcl.exit:                           ; preds = %bb.c, %bb.d
   br i1 %.not.i, label %_ZN16OpenColorIO_v2_512_GLOBAL__N_125ReplaceTabsAndStripSpacesEPc.exit, label %.preheader28.i
 
 .preheader28.i:                                   ; preds = %_ZNSi7getlineEPcl.exit, %bb.f
-  %indvars.iv.i = phi i16 [ %indvars.iv.next.i, %bb.f ], [ 0, %_ZNSi7getlineEPcl.exit ] ; 2 uses
-  %.021.i = phi i16 [ %i.x, %bb.f ], [ -1, %_ZNSi7getlineEPcl.exit ] ; 2 uses
+  %indvars.iv.i = phi i16 [ %indvars.iv.next.i, %bb.f ], [ 0, %_ZNSi7getlineEPcl.exit ] ; 3 uses
+  %.021.i = phi i16 [ %i.x, %bb.f ], [ -1, %_ZNSi7getlineEPcl.exit ]
   %i.x = add i16 %.021.i, 1                       ; 2 uses
   %i.y = sext i16 %i.x to i64
   %i.z = getelementptr inbounds i8, ptr %2, i64 %i.y ; 2 uses
@@ -666,10 +668,10 @@ _ZNSi7getlineEPcl.exit:                           ; preds = %bb.c, %bb.d
   ]
 
 .preheader27.preheader.i:                         ; preds = %.preheader28.i
-  %i.ab = zext i16 %indvars.iv.i to i64
-  %smin.i = tail call i16 @llvm.smin.i16(i16 %.021.i, i16 -1)
-  %3 = add nsw i16 %smin.i, 1
-  br label %.preheader27.i
+  %i.ab = zext i16 %indvars.iv.i to i64           ; 2 uses
+  %3 = add i16 %indvars.iv.i, -1                  ; 2 uses
+  %4 = icmp sgt i16 %3, -1
+  br i1 %4, label %bb.g, label %.critedge.i
 
 bb.e:                                             ; preds = %.preheader28.i
   store i8 32, ptr %i.z, align 1, !tbaa !25
@@ -679,28 +681,30 @@ bb.f:                                             ; preds = %bb.e, %.preheader28
   %indvars.iv.next.i = add i16 %indvars.iv.i, 1
   br label %.preheader28.i, !llvm.loop !0
 
-.preheader27.i:                                   ; preds = %bb.g, %.preheader27.preheader.i
-  %indvars.iv31.i = phi i64 [ %i.ab, %.preheader27.preheader.i ], [ %indvars.iv.next32.i, %bb.g ] ; 2 uses
-  %indvars.iv.next32.i = add nsw i64 %indvars.iv31.i, -1 ; 3 uses
-  %4 = and i64 %indvars.iv.next32.i, 32768
-  %5 = icmp eq i64 %4, 0
-  br i1 %5, label %bb.g, label %.critedge.i
+.preheader27.i:                                   ; preds = %bb.g
+  %indvars.iv.next32.i = add nsw i64 %indvars.iv31.i2, -1 ; 3 uses
+  %5 = trunc nuw i64 %indvars.iv.next32.i to i16
+  %6 = add i16 %5, -1                             ; 2 uses
+  %7 = icmp sgt i16 %6, -1
+  br i1 %7, label %bb.g, label %.critedge.i, !llvm.loop !1
 
-bb.g:                                             ; preds = %.preheader27.i
-  %6 = and i64 %indvars.iv.next32.i, 32767
-  %i.ac = getelementptr inbounds nuw i8, ptr %2, i64 %6
+bb.g:                                             ; preds = %.preheader27.preheader.i, %.preheader27.i
+  %8 = phi i16 [ %6, %.preheader27.i ], [ %3, %.preheader27.preheader.i ]
+  %indvars.iv31.i2 = phi i64 [ %indvars.iv.next32.i, %.preheader27.i ], [ %i.ab, %.preheader27.preheader.i ] ; 2 uses
+  %9 = zext nneg i16 %8 to i64
+  %i.ac = getelementptr inbounds nuw i8, ptr %2, i64 %9
   %i.ad = load i8, ptr %i.ac, align 1, !tbaa !25
   %i.ae = icmp eq i8 %i.ad, 32
   br i1 %i.ae, label %.preheader27.i, label %.critedge.split.loop.exit35.i, !llvm.loop !1
 
 .critedge.split.loop.exit35.i:                    ; preds = %bb.g
-  %7 = trunc nuw i64 %indvars.iv31.i to i16
-  br label %.critedge.i
+  br label %.critedge.i, !llvm.loop !1
 
-.critedge.i:                                      ; preds = %.preheader27.i, %.critedge.split.loop.exit35.i
-  %.1.lcssa.i = phi i16 [ %7, %.critedge.split.loop.exit35.i ], [ %3, %.preheader27.i ]
-  %8 = sext i16 %.1.lcssa.i to i64
-  %i.af = getelementptr inbounds i8, ptr %2, i64 %8 ; 2 uses
+.critedge.i:                                      ; preds = %.preheader27.i, %.critedge.split.loop.exit35.i, %.preheader27.preheader.i
+  %indvars.iv31.i.lcssa = phi i64 [ %indvars.iv31.i2, %.critedge.split.loop.exit35.i ], [ %i.ab, %.preheader27.preheader.i ], [ %indvars.iv.next32.i, %.preheader27.i ]
+  %sext.i = shl i64 %indvars.iv31.i.lcssa, 48
+  %10 = ashr exact i64 %sext.i, 48
+  %i.af = getelementptr inbounds i8, ptr %2, i64 %10 ; 2 uses
   %i.ag = load i8, ptr %i.af, align 1, !tbaa !25
   %.not24.i = icmp eq i8 %i.ag, 0
   br i1 %.not24.i, label %.preheader, label %bb.h
@@ -1101,9 +1105,6 @@ declare void @llvm.experimental.noalias.scope.decl(metadata) #26
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #24
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i16 @llvm.smin.i16(i16, i16) #24
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #24

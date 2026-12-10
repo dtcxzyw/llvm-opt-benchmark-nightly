@@ -204,9 +204,10 @@ blas_quickdivide.exit110:                         ; preds = %.lr.ph118, %bb.f
   br i1 %i.m, label %.preheader.preheader, label %.loopexit
 
 .preheader.preheader:                             ; preds = %.loopexit112.thread
-  %i.cm = shl i64 %0, 3                           ; 3 uses
-  %i.cn = add nuw i64 %.197116, 1
-  %i.co = mul i64 %i.cm, %i.cn
+  %i.cm = shl i64 %0, 3                           ; 2 uses
+  %13 = shl i64 %.197116, 3
+  %i.cn = add i64 %13, 8
+  %i.co = mul i64 %0, %i.cn
   %scevgep = getelementptr i8, ptr %i.cl, i64 %i.co
   %scevgep152 = getelementptr i8, ptr %7, i64 %i.cm
   %min.iters.check = icmp ugt i64 %0, 3

@@ -202,7 +202,8 @@ bb.bh:                                            ; preds = %bb.bh, %_ZN7testing
 
 _ZN4absl12lts_2026052611NextWeekdayENS0_13time_internal4cctz6detail10civil_timeINS1_7day_tagEEENS3_7weekdayE.exit307: ; preds = %.preheader.i.i300, %.preheader.i.i300
   %i.fw = sub nuw nsw i64 %indvars.iv.next18.i.i302, %indvars.iv.i.i297
-  %i.fx = call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detail4impl5n_dayElallaaa(i64 noundef 1970, i8 noundef signext 1, i64 noundef 1, i64 noundef %i.fw, i8 noundef signext 0, i8 noundef signext 0, i8 noundef signext 0) #20 ; 2 uses
+  %57 = and i64 %i.fw, 4294967291
+  %i.fx = call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detail4impl5n_dayElallaaa(i64 noundef 1970, i8 noundef signext 1, i64 noundef 1, i64 noundef %57, i8 noundef signext 0, i8 noundef signext 0, i8 noundef signext 0) #20 ; 2 uses
   %.fca.1.extract.i.i.i.i304 = extractvalue { i64, i64 } %i.fx, 1 ; 3 uses
   %.sroa.2.8.insert.insert.i.i.i.i.i305 = and i64 %.fca.1.extract.i.i.i.i304, 65535 ; 2 uses
   %i.fy = extractvalue { i64, i64 } %i.fx, 0      ; 3 uses
@@ -369,22 +370,19 @@ _ZN7testing15AssertionResultD2Ev.exit331:         ; preds = %bb.bv, %_ZNKSt14def
   br label %bb.bx
 
 bb.bx:                                            ; preds = %bb.bx, %_ZN7testing15AssertionResultD2Ev.exit331
-  %indvars.iv796 = phi i64 [ %indvars.iv.next797, %bb.bx ], [ 1, %_ZN7testing15AssertionResultD2Ev.exit331 ] ; 2 uses
-  %indvars.iv794 = phi i64 [ %indvars.iv.next795, %bb.bx ], [ 0, %_ZN7testing15AssertionResultD2Ev.exit331 ] ; 2 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.bx ], [ 7, %_ZN7testing15AssertionResultD2Ev.exit331 ] ; 2 uses
-  %indvars.iv.i.i350 = phi i64 [ %indvars.iv.next.i.i351, %bb.bx ], [ 0, %_ZN7testing15AssertionResultD2Ev.exit331 ] ; 3 uses
-  %indvars.iv.next.i.i351 = add nuw nsw i64 %indvars.iv.i.i350, 1
-  %indvars.iv.next = add i64 %indvars.iv, -1
-  %indvars.iv.next795 = add i64 %indvars.iv794, -1
-  %indvars.iv.next797 = add nuw i64 %indvars.iv796, 1
+  %indvars.iv.i.i350 = phi i64 [ %indvars.iv.next797, %bb.bx ], [ 0, %_ZN7testing15AssertionResultD2Ev.exit331 ] ; 6 uses
+  %indvars.iv.next797 = add nuw nsw i64 %indvars.iv.i.i350, 1
   switch i64 %indvars.iv.i.i350, label %bb.bx [
     i64 10, label %.preheader.i.i353.preheader
     i64 3, label %.preheader.i.i353.preheader
   ]
 
 .preheader.i.i353.preheader:                      ; preds = %bb.bx, %bb.bx
-  %umin = call i64 @llvm.umin.i64(i64 %indvars.iv, i64 %indvars.iv794)
-  %i.hk = add nuw i64 %umin, %indvars.iv796
+  %58 = sub nsw i64 0, %indvars.iv.i.i350
+  %59 = sub nsw i64 7, %indvars.iv.i.i350
+  %umin = call i64 @llvm.umin.i64(i64 %58, i64 %59)
+  %60 = add i64 %indvars.iv.i.i350, %umin
+  %i.hk = add i64 %60, 1
   %i.hl = sub nuw nsw i64 %i.hk, %indvars.iv.i.i350
   %i.hm = and i64 %i.hl, 4294967295
   %i.hn = call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detailmiENS3_10civil_timeINS3_7day_tagEEEl(i64 1970, i64 257, i64 noundef %i.hm) #20 ; 2 uses
@@ -729,8 +727,9 @@ bb.da:                                            ; preds = %bb.da, %_ZN7testing
   ]
 
 .preheader.i.i440.preheader:                      ; preds = %bb.da, %bb.da
-  %57 = sub nuw nsw i64 7, %indvars.iv.i.i437
-  %i.kr = call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detailmiENS3_10civil_timeINS3_7day_tagEEEl(i64 1970, i64 257, i64 noundef %57) #20 ; 2 uses
+  %61 = and i64 %indvars.iv.i.i437, 5
+  %62 = xor i64 %61, 5
+  %i.kr = call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detailmiENS3_10civil_timeINS3_7day_tagEEEl(i64 1970, i64 257, i64 noundef %62) #20 ; 2 uses
   %i.ks = extractvalue { i64, i64 } %i.kr, 1      ; 3 uses
   %.sroa.2.8.insert.insert.i.i.i4.i444 = and i64 %i.ks, 65535
   %i.kt = extractvalue { i64, i64 } %i.kr, 0      ; 2 uses
@@ -885,8 +884,9 @@ bb.dn:                                            ; preds = %bb.dn, %_ZN7testing
   ]
 
 .preheader.i.i474.preheader:                      ; preds = %bb.dn, %bb.dn
-  %58 = sub nuw nsw i64 7, %indvars.iv.i.i471
-  %i.mh = call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detail4impl5n_dayElallaaa(i64 noundef 1970, i8 noundef signext 1, i64 noundef 1, i64 noundef %58, i8 noundef signext 0, i8 noundef signext 0, i8 noundef signext 0) #20 ; 2 uses
+  %63 = and i64 %indvars.iv.i.i471, 5
+  %64 = xor i64 %63, 5
+  %i.mh = call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detail4impl5n_dayElallaaa(i64 noundef 1970, i8 noundef signext 1, i64 noundef 1, i64 noundef %64, i8 noundef signext 0, i8 noundef signext 0, i8 noundef signext 0) #20 ; 2 uses
   %.fca.1.extract.i.i.i.i478 = extractvalue { i64, i64 } %i.mh, 1 ; 3 uses
   %.sroa.2.8.insert.insert.i.i.i.i.i479 = and i64 %.fca.1.extract.i.i.i.i478, 65535 ; 2 uses
   %i.mi = extractvalue { i64, i64 } %i.mh, 0      ; 3 uses
@@ -1220,22 +1220,19 @@ _ZN7testing15AssertionResultD2Ev.exit549:         ; preds = %bb.eo, %_ZNKSt14def
   br label %bb.eq
 
 bb.eq:                                            ; preds = %bb.eq, %_ZN7testing15AssertionResultD2Ev.exit549
-  %indvars.iv803 = phi i64 [ %indvars.iv.next804, %bb.eq ], [ 1, %_ZN7testing15AssertionResultD2Ev.exit549 ] ; 2 uses
-  %indvars.iv800 = phi i64 [ %indvars.iv.next801, %bb.eq ], [ 0, %_ZN7testing15AssertionResultD2Ev.exit549 ] ; 2 uses
-  %indvars.iv798 = phi i64 [ %indvars.iv.next799, %bb.eq ], [ 7, %_ZN7testing15AssertionResultD2Ev.exit549 ] ; 2 uses
-  %indvars.iv.i.i558 = phi i64 [ %indvars.iv.next.i.i559, %bb.eq ], [ 0, %_ZN7testing15AssertionResultD2Ev.exit549 ] ; 3 uses
-  %indvars.iv.next.i.i559 = add nuw nsw i64 %indvars.iv.i.i558, 1
-  %indvars.iv.next799 = add i64 %indvars.iv798, -1
-  %indvars.iv.next801 = add i64 %indvars.iv800, -1
-  %indvars.iv.next804 = add nuw i64 %indvars.iv803, 1
+  %indvars.iv.i.i558 = phi i64 [ %indvars.iv.next804, %bb.eq ], [ 0, %_ZN7testing15AssertionResultD2Ev.exit549 ] ; 6 uses
+  %indvars.iv.next804 = add nuw nsw i64 %indvars.iv.i.i558, 1
   switch i64 %indvars.iv.i.i558, label %bb.eq [
     i64 10, label %.preheader.i.i561.preheader
     i64 3, label %.preheader.i.i561.preheader
   ]
 
 .preheader.i.i561.preheader:                      ; preds = %bb.eq, %bb.eq
-  %umin802 = call i64 @llvm.umin.i64(i64 %indvars.iv798, i64 %indvars.iv800)
-  %i.pl = add nuw i64 %umin802, %indvars.iv803
+  %65 = sub nsw i64 0, %indvars.iv.i.i558
+  %66 = sub nsw i64 7, %indvars.iv.i.i558
+  %umin802 = call i64 @llvm.umin.i64(i64 %65, i64 %66)
+  %67 = add i64 %indvars.iv.i.i558, %umin802
+  %i.pl = add i64 %67, 1
   %i.pm = sub nuw nsw i64 %i.pl, %indvars.iv.i.i558
   %i.pn = and i64 %i.pm, 4294967295
   %i.po = call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detail4impl5n_dayElallaaa(i64 noundef 1970, i8 noundef signext 1, i64 noundef 1, i64 noundef %i.pn, i8 noundef signext 0, i8 noundef signext 0, i8 noundef signext 0) #20 ; 2 uses
@@ -1425,7 +1422,8 @@ bb.fg:                                            ; preds = %bb.fg, %_ZN7testing
 
 _ZN4absl12lts_2026052611PrevWeekdayENS0_13time_internal4cctz6detail10civil_timeINS1_7day_tagEEENS3_7weekdayE.exit620: ; preds = %.preheader.i.i614, %.preheader.i.i614
   %i.rb = sub nuw nsw i64 %indvars.iv.next18.i.i616, %indvars.iv.i.i611
-  %i.rc = call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detailmiENS3_10civil_timeINS3_7day_tagEEEl(i64 1970, i64 257, i64 noundef %i.rb) #20 ; 2 uses
+  %68 = and i64 %i.rb, 4294967291
+  %i.rc = call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detailmiENS3_10civil_timeINS3_7day_tagEEEl(i64 1970, i64 257, i64 noundef %68) #20 ; 2 uses
   %i.rd = extractvalue { i64, i64 } %i.rc, 1      ; 3 uses
   %.sroa.2.8.insert.insert.i.i.i4.i618 = and i64 %i.rd, 65535
   %i.re = extractvalue { i64, i64 } %i.rc, 0      ; 2 uses
@@ -1828,10 +1826,14 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.y = load i32, ptr %i.x, align 4, !tbaa !2055
   %i.z = icmp eq i32 %i.w, %i.y
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1
-  br i1 %i.z, label %.preheader.i.i.a, label %bb.b, !llvm.loop !2045
+  br i1 %i.z, label %.preheader.i.i, label %bb.b, !llvm.loop !2045
 
-.preheader.i.i.a:                                 ; preds = %bb.b, %.preheader.i.i.a
-  %indvars.iv17.i.i = phi i64 [ %indvars.iv.next18.i.i, %.preheader.i.i.a ], [ %indvars.iv.i.i, %bb.b ]
+.preheader.i.i:                                   ; preds = %bb.b
+  %9 = and i64 %indvars.iv.i.i, 4294967295
+  br label %.preheader.i.i.a
+
+.preheader.i.i.a:                                 ; preds = %.preheader.i.i.a, %.preheader.i.i
+  %indvars.iv17.i.i = phi i64 [ %9, %.preheader.i.i ], [ %indvars.iv.next18.i.i, %.preheader.i.i.a ]
   %indvars.iv.next18.i.i = add nuw nsw i64 %indvars.iv17.i.i, 1 ; 3 uses
   switch i64 %indvars.iv.next18.i.i, label %.preheader.i.i.a [
     i64 10, label %_ZN4absl12lts_2026052611NextWeekdayENS0_13time_internal4cctz6detail10civil_timeINS1_7day_tagEEENS3_7weekdayE.exit
@@ -1839,10 +1841,11 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   ]
 
 _ZN4absl12lts_2026052611NextWeekdayENS0_13time_internal4cctz6detail10civil_timeINS1_7day_tagEEENS3_7weekdayE.exit: ; preds = %.preheader.i.i.a, %.preheader.i.i.a
-  %i.aa = sub nuw nsw i64 %indvars.iv.next18.i.i, %indvars.iv.i.i
+  %i.aa = sub nsw i64 %indvars.iv.next18.i.i, %indvars.iv.i.i
+  %10 = and i64 %i.aa, 4294967295
   %.sroa.3.0.in.i = shl i64 %.sroa.3.0.in.in.i, 48
   %i.ab = ashr i64 %.sroa.3.0.in.i, 56
-  %i.ac = tail call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detail4impl5n_dayElallaaa(i64 noundef %i.b, i8 noundef signext %.sroa.4.8.extract.trunc.i.i, i64 noundef %i.ab, i64 noundef %i.aa, i8 noundef signext 0, i8 noundef signext 0, i8 noundef signext 0) #20 ; 2 uses
+  %i.ac = tail call { i64, i64 } @_ZN4absl12lts_2026052613time_internal4cctz6detail4impl5n_dayElallaaa(i64 noundef %i.b, i8 noundef signext %.sroa.4.8.extract.trunc.i.i, i64 noundef %i.ab, i64 noundef %10, i8 noundef signext 0, i8 noundef signext 0, i8 noundef signext 0) #20 ; 2 uses
   %.fca.1.extract.i.i.i.i = extractvalue { i64, i64 } %i.ac, 1 ; 2 uses
   %.sroa.2.8.insert.insert.i.i.i.i.i = and i64 %.fca.1.extract.i.i.i.i, 65535 ; 2 uses
   %i.ad = extractvalue { i64, i64 } %i.ac, 0      ; 2 uses

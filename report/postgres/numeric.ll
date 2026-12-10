@@ -205,10 +205,12 @@ bb.ad:                                            ; preds = %bb.ac
   br label %.lr.ph206
 
 .lr.ph206:                                        ; preds = %.lr.ph206.preheader, %.lr.ph206
-  %indvars.iv231 = phi i64 [ %i.gi, %.lr.ph206.preheader ], [ %indvars.iv.next232.a, %.lr.ph206 ] ; 2 uses
+  %indvars.iv231 = phi i64 [ %i.gi, %.lr.ph206.preheader ], [ %indvars.iv.next232, %.lr.ph206 ] ; 3 uses
   %.0135204 = phi i32 [ %i.gh, %.lr.ph206.preheader ], [ %i.gp, %.lr.ph206 ]
-  %indvars.iv.next232.a = add nsw i64 %indvars.iv231, -1 ; 2 uses
-  %i.gj = getelementptr inbounds nuw i8, ptr %i.bx, i64 %indvars.iv.next232.a ; 2 uses
+  %5 = trunc nuw i64 %indvars.iv231 to i32
+  %indvars.iv.next232.a = add i64 %indvars.iv231, 4294967295
+  %6 = and i64 %indvars.iv.next232.a, 4294967295
+  %i.gj = getelementptr inbounds nuw i8, ptr %i.bx, i64 %6 ; 2 uses
   %i.gk = load i8, ptr %i.gj, align 1
   %i.gl = zext i8 %i.gk to i32
   %i.gm = add nuw nsw i32 %.0135204, %i.gl        ; 3 uses
@@ -217,8 +219,9 @@ bb.ad:                                            ; preds = %bb.ac
   store i8 %i.go, ptr %i.gj, align 1
   %i.gp = udiv i32 %i.gm, 10
   %i.gq = icmp samesign ugt i32 %i.gm, 9
-  %5 = icmp samesign ugt i64 %indvars.iv231, 1
-  %i.gr = and i1 %5, %i.gq
+  %7 = icmp sgt i32 %5, 1
+  %i.gr = and i1 %7, %i.gq
+  %indvars.iv.next232 = add nsw i64 %indvars.iv231, -1
   br i1 %i.gr, label %.lr.ph206, label %.loopexit177thread-pre-split, !llvm.loop !36
 
 .loopexit177thread-pre-split:                     ; preds = %.lr.ph206, %bb.ad

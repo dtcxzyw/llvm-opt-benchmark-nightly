@@ -205,7 +205,8 @@ bb.ap:                                            ; preds = %_ZNSt7__cxx1112basi
   %wide.trip.count599 = zext nneg i32 %i.bt to i64
   %i.dj = shl i64 %i.ah, 4
   %i.dk = shl i64 %i.ah, 4
-  %invariant.gep = getelementptr i8, ptr %.sroa.35394.0.copyload, i64 %i.dj
+  %22 = getelementptr i8, ptr %.sroa.35394.0.copyload, i64 %i.dj
+  %invariant.gep = getelementptr i8, ptr %22, i64 8
   %broadcast.splatinsert = insertelement <4 x double> poison, double %i.dd, i64 0
   %broadcast.splat = shufflevector <4 x double> %broadcast.splatinsert, <4 x double> poison, <4 x i32> zeroinitializer ; 4 uses
   %broadcast.splatinsert775 = insertelement <4 x double> poison, double %i.dd, i64 0
@@ -217,6 +218,7 @@ bb.ap:                                            ; preds = %_ZNSt7__cxx1112basi
   %.0136534 = phi i8 [ 1, %bb.ap ], [ %.1137.lcssa670, %._crit_edge518.thread ] ; 3 uses
   %storemerge167502.lcssa523531 = phi i32 [ 0, %bb.ap ], [ %storemerge167502.lcssa668, %._crit_edge518.thread ] ; 3 uses
   %i.dl = mul i64 %i.dk, %indvars.iv601
+  %scevgep844 = getelementptr i8, ptr %invariant.gep, i64 %i.dl
   br i1 %i.cy, label %bb.aq, label %._crit_edge518.thread
 
 bb.aq:                                            ; preds = %.preheader456
@@ -488,7 +490,7 @@ bb.bt:                                            ; preds = %._crit_edge
   %i.go = getelementptr inbounds [8 x i8], ptr %.sroa.35394.0.copyload, i64 %i.gn ; 3 uses
   %i.gp = add nuw nsw i64 %i.gl, 2
   %i.gq = mul i64 %i.ah, %i.gp
-  %i.gr = getelementptr [8 x i8], ptr %.sroa.35394.0.copyload, i64 %i.gq
+  %i.gr = getelementptr [8 x i8], ptr %.sroa.35394.0.copyload, i64 %i.gq ; 2 uses
   br i1 %i.de, label %bb.bu, label %.preheader33.i
 
 bb.bu:                                            ; preds = %bb.bt
@@ -512,7 +514,7 @@ bb.bw:                                            ; preds = %.noexc220
   br label %.body
 
 .preheader33.i:                                   ; preds = %bb.bt, %.preheader33.i
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.preheader33.i ], [ 0, %bb.bt ] ; 6 uses
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.preheader33.i ], [ 0, %bb.bt ] ; 7 uses
   %i.gt = getelementptr inbounds nuw [8 x i8], ptr %i.go, i64 %indvars.iv.i
   %i.gu = load double, ptr %i.gt, align 8, !tbaa !82
   %i.gv = fcmp oeq double %i.gu, 0.000000e+00
@@ -556,7 +558,7 @@ bb.bz:                                            ; preds = %bb.by
 bb.ca:                                            ; preds = %bb.bz, %bb.by
   %i.ho = sub nsw i32 %.1.i, %i.hb                ; 6 uses
   %i.hp = icmp eq i32 %.1.i, %i.ai                ; 2 uses
-  %i.hq = getelementptr [8 x i8], ptr %i.gr, i64 %indvars.iv.i ; 24 uses
+  %i.hq = getelementptr [8 x i8], ptr %i.gr, i64 %indvars.iv.i ; 23 uses
   %i.hr = icmp slt i32 %i.ho, 4
   br i1 %i.hr, label %bb.cb, label %bb.ce
 
@@ -660,7 +662,7 @@ bb.ck:                                            ; preds = %bb.cg
   br label %.lr.ph.preheader.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.ck, %bb.cj
-  %wide.trip.count.i.pre-phi.i = phi i64 [ %i.jh, %bb.ck ], [ %i.il, %bb.cj ] ; 13 uses
+  %wide.trip.count.i.pre-phi.i = phi i64 [ %i.jh, %bb.ck ], [ %i.il, %bb.cj ] ; 14 uses
   %.pre-phi.i.i = phi i64 [ %i.jk, %bb.ck ], [ %i.il, %bb.cj ]
   %.0105.i.i = phi i32 [ %i.jg, %bb.ck ], [ %i.ho, %bb.cj ] ; 2 uses
   %.0102.i.i = phi double [ %i.js, %bb.ck ], [ %i.jf, %bb.cj ]
@@ -674,9 +676,11 @@ bb.ck:                                            ; preds = %bb.cg
   %.idx.i.i.i.i.i.i.i.i.i = add nsw i64 %i.jt, -8
   call void @llvm.memset.p0.i64(ptr align 8 %i.jv, i8 0, i64 %.idx.i.i.i.i.i.i.i.i.i, i1 false), !tbaa !82
   store double %i.ik, ptr %i.hq, align 8, !tbaa !82
-  %i.jw = shl nuw nsw i64 %wide.trip.count.i.pre-phi.i, 3 ; 2 uses
+  %i.jw = shl nuw nsw i64 %wide.trip.count.i.pre-phi.i, 3
   %scevgep = getelementptr i8, ptr %i.ju, i64 %i.jw
-  %scevgep841 = getelementptr i8, ptr %i.hq, i64 %i.jw
+  %23 = add nuw i64 %wide.trip.count.i.pre-phi.i, %indvars.iv.i
+  %24 = shl i64 %23, 3
+  %scevgep841 = getelementptr i8, ptr %i.gr, i64 %24
   %bound0 = icmp ult ptr %i.jv, %scevgep841
   %bound1 = icmp ult ptr %i.hq, %scevgep
   %found.conflict = and i1 %bound0, %bound1
@@ -861,12 +865,9 @@ bb.ck:                                            ; preds = %bb.cg
   %i.nt = fdiv double %i.ns, %i.nn
   %i.nu = getelementptr inbounds nuw [8 x i8], ptr %i.hq, i64 %i.nk
   store double %i.nt, ptr %i.nu, align 8, !tbaa !82
-  %22 = shl i64 %indvars.iv.i, 3
-  %gep = getelementptr i8, ptr %invariant.gep, i64 %22
-  %23 = getelementptr i8, ptr %gep, i64 8
-  %scevgep845 = getelementptr i8, ptr %23, i64 %i.dl
-  %i.nv = shl nuw nsw i64 %i.np, 3
-  %scevgep846 = getelementptr i8, ptr %scevgep845, i64 %i.nv
+  %25 = add nuw i64 %indvars.iv.i, %i.np
+  %i.nv = shl i64 %25, 3
+  %scevgep846 = getelementptr i8, ptr %scevgep844, i64 %i.nv
   %load_initial847 = load double, ptr %scevgep846, align 8 ; 2 uses
   %i.nw = add nuw nsw i64 %i.np, 1
   %xtraiter910 = and i64 %i.nw, 3                 ; 2 uses

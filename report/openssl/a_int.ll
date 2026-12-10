@@ -205,9 +205,9 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %indvar = phi i64 [ %indvar.next, %bb.b ], [ 0, %bb.a ] ; 5 uses
+  %indvar = phi i64 [ %indvar.next, %bb.b ], [ 0, %bb.a ] ; 2 uses
   %.04.i = phi i64 [ %i.e, %bb.b ], [ %1, %bb.a ] ; 2 uses
-  %.0.i = phi i64 [ %i.c, %bb.b ], [ 8, %bb.a ]   ; 3 uses
+  %.0.i = phi i64 [ %i.c, %bb.b ], [ 8, %bb.a ]   ; 4 uses
   %i.b = trunc i64 %.04.i to i8                   ; 4 uses
   %i.c = add nsw i64 %.0.i, -1                    ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.c
@@ -237,11 +237,12 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.l, label %.lr.ph.i.preheader, label %._crit_edge.i
 
 .lr.ph.i.preheader:                               ; preds = %.preheader.i
-  %min.iters.check = icmp ult i64 %indvar, 8
+  %3 = sub nsw i64 8, %.0.i                       ; 3 uses
+  %min.iters.check = icmp ult i64 %3, 8
   br i1 %min.iters.check, label %.lr.ph.i.preheader21, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
-  %n.vec = and i64 %indvar, -8                    ; 3 uses
+  %n.vec = and i64 %3, -8                         ; 3 uses
   %i.m = or disjoint i64 %n.vec, 1
   br label %vector.body
 
@@ -265,7 +266,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 middle.block:                                     ; preds = %vector.body
   %bin.rdx = or <4 x i32> %i.t, %i.s
   %i.v = tail call i32 @llvm.vector.reduce.or.v4i32(<4 x i32> %bin.rdx) ; 2 uses
-  %cmp.n = icmp eq i64 %indvar, %n.vec
+  %cmp.n = icmp eq i64 %3, %n.vec
   br i1 %cmp.n, label %._crit_edge.loopexit.i, label %.lr.ph.i.preheader21
 
 .lr.ph.i.preheader21:                             ; preds = %.lr.ph.i.preheader, %middle.block

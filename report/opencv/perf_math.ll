@@ -205,10 +205,15 @@ bb.b:                                             ; preds = %.critedge38.i.i
   %i.f = icmp eq i8 %i.c, 44
   %or.cond.i.i = or i1 %i.f, %.not.i.i
   %indvars.iv.next.i.i = add nsw i64 %indvars.iv.i.i, 1
-  br i1 %or.cond.i.i, label %.critedge.i.i, label %.preheader.i.i.a, !llvm.loop !1610
+  br i1 %or.cond.i.i, label %.critedge.i.i, label %.preheader.i.i, !llvm.loop !1610
 
-.preheader.i.i.a:                                 ; preds = %.critedge.i.i, %.preheader.i.i.a
-  %indvars.iv63.i.i = phi i64 [ %indvars.iv.next64.i.i, %.preheader.i.i.a ], [ %indvars.iv.i.i, %.critedge.i.i ] ; 5 uses
+.preheader.i.i:                                   ; preds = %.critedge.i.i
+  %2 = shl i64 %indvars.iv.i.i, 32
+  %3 = ashr exact i64 %2, 32
+  br label %.preheader.i.i.a
+
+.preheader.i.i.a:                                 ; preds = %.preheader.i.i.a, %.preheader.i.i
+  %indvars.iv63.i.i = phi i64 [ %indvars.iv.next64.i.i, %.preheader.i.i.a ], [ %3, %.preheader.i.i ] ; 5 uses
   %i.g = getelementptr inbounds i8, ptr @.str.111, i64 %indvars.iv63.i.i
   %i.h = load i8, ptr %i.g, align 1, !tbaa !128   ; 2 uses
   %i.i = sext i8 %i.h to i32

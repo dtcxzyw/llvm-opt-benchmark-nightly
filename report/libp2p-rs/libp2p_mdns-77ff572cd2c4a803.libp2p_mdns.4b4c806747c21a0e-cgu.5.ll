@@ -204,7 +204,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a, %.loopexit
   %.sroa.0.051 = phi ptr [ %1, %bb.a ], [ %.sroa.0.1, %.loopexit ] ; 6 uses
-  %.sroa.5.050 = phi i64 [ %2, %bb.a ], [ %.sroa.5.1, %.loopexit ] ; 5 uses
+  %.sroa.5.050 = phi i64 [ %2, %bb.a ], [ %.sroa.5.1, %.loopexit ] ; 6 uses
   %i.d = getelementptr inbounds nuw i8, ptr %.sroa.0.051, i64 %.sroa.5.050
   %i.e = icmp samesign eq i64 %.sroa.5.050, 0
   br i1 %i.e, label %.thread37, label %.lr.ph.i.i
@@ -215,7 +215,7 @@ bb.b:                                             ; preds = %bb.a, %.loopexit
   br label %.loopexit43
 
 .lr.ph.i.i:                                       ; preds = %bb.b, %bb.c
-  %.sroa.02.07.i.i = phi i64 [ %i.h, %bb.c ], [ 0, %bb.b ] ; 3 uses
+  %.sroa.02.07.i.i = phi i64 [ %i.h, %bb.c ], [ 0, %bb.b ] ; 4 uses
   %i.f = phi ptr [ %i.g, %bb.c ], [ %.sroa.0.051, %bb.b ] ; 2 uses
   %.val.i.i = load i8, ptr %i.f, align 1, !noalias !292, !noundef !5
   %.not52 = icmp eq i8 %.val.i.i, 46              ; 2 uses
@@ -228,8 +228,10 @@ bb.c:                                             ; preds = %.lr.ph.i.i
   br i1 %i.i, label %_RNvXsf_NtNtCskKLDkoKarTP_4core5slice4iterINtB5_5SplithNCNvNtNtNtCs6sOsJPswu84_11libp2p_mdns9behaviour5iface3dns12append_qname0ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextB10_.exit, label %.lr.ph.i.i
 
 bb.d:                                             ; preds = %.lr.ph.i.i
-  %i.j = add nuw i64 %.sroa.02.07.i.i, 1          ; 2 uses
-  %i.k = sub nuw i64 %.sroa.5.050, %i.j
+  %3 = icmp ult i64 %.sroa.02.07.i.i, %.sroa.5.050
+  tail call void @llvm.assume(i1 %3)
+  %i.j = add nuw nsw i64 %.sroa.02.07.i.i, 1      ; 2 uses
+  %i.k = sub nuw nsw i64 %.sroa.5.050, %i.j
   %i.l = getelementptr inbounds nuw i8, ptr %.sroa.0.051, i64 %i.j
   br label %_RNvXsf_NtNtCskKLDkoKarTP_4core5slice4iterINtB5_5SplithNCNvNtNtNtCs6sOsJPswu84_11libp2p_mdns9behaviour5iface3dns12append_qname0ENtNtNtNtB9_4iter6traits8iterator8Iterator4nextB10_.exit
 

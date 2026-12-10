@@ -204,16 +204,18 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   br i1 %or.cond.i, label %._crit_edge.i, label %._crit_edge47.i
 
 ._crit_edge47.i:                                  ; preds = %bb.f, %bb.e
-  %.not91 = icmp eq i64 %indvars.iv, 0
-  br i1 %.not91, label %._crit_edge83, label %.lr.ph82
+  %2 = trunc nuw i64 %indvars.iv to i32
+  %3 = icmp sgt i32 %2, 0
+  br i1 %3, label %.lr.ph82, label %._crit_edge83
 
 bb.g:                                             ; preds = %.lr.ph82
-  %i.r = icmp sgt i64 %indvars.iv.i81, 1
+  %4 = trunc nuw i64 %i.s to i32
+  %i.r = icmp sgt i32 %4, 0
   br i1 %i.r, label %.lr.ph82, label %._crit_edge83, !llvm.loop !4
 
 .lr.ph82:                                         ; preds = %._crit_edge47.i, %bb.g
-  %indvars.iv.i81 = phi i64 [ %i.s, %bb.g ], [ %indvars.iv, %._crit_edge47.i ] ; 3 uses
-  %i.s = add nsw i64 %indvars.iv.i81, -1          ; 2 uses
+  %indvars.iv.i81 = phi i64 [ %i.s, %bb.g ], [ %indvars.iv, %._crit_edge47.i ] ; 2 uses
+  %i.s = add nsw i64 %indvars.iv.i81, -1          ; 3 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.s
   %i.u = load i8, ptr %i.t, align 1, !tbaa !36
   %i.v = add i8 %i.u, -58

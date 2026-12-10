@@ -205,10 +205,10 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 3 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 4 uses
   %.052 = phi i32 [ %i.e, %bb.b ], [ %i.b, %bb.a ] ; 2 uses
   %i.c = and i32 %.052, 255
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 5 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
   %i.d = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv
   store i32 %i.c, ptr %i.d, align 4, !tbaa !14
   %i.e = lshr i32 %.052, 8                        ; 2 uses
@@ -224,12 +224,13 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   br i1 %.not67, label %.lr.ph.preheader, label %bb.c
 
 .lr.ph.preheader:                                 ; preds = %.preheader98.preheader
-  %xtraiter = and i64 %indvars.iv.next, 3         ; 3 uses
+  %4 = add nuw nsw i64 %indvars.iv, 1             ; 2 uses
+  %xtraiter = and i64 %4, 3                       ; 3 uses
   %i.j = icmp samesign ult i64 %indvars.iv, 3
   br i1 %i.j, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
 
 .lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader
-  %unroll_iter = and i64 %indvars.iv.next, 9223372036854775804
+  %unroll_iter = and i64 %4, 9223372036854775804
   br label %.lr.ph
 
 bb.c:                                             ; preds = %._crit_edge, %.preheader98.preheader

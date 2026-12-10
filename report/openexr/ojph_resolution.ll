@@ -205,10 +205,10 @@ bb.q:                                             ; preds = %bb.p
   %.not68 = icmp eq i32 %i.fh, 0
   %i.fi = getelementptr inbounds nuw i8, ptr %i.fe, i64 16
   %i.fj = load ptr, ptr %i.fi, align 8, !tbaa !64 ; 6 uses
-  %3 = zext i32 %i.l to i64                       ; 4 uses
   br i1 %.not68, label %.preheader222, label %.preheader223
 
 .preheader223:                                    ; preds = %bb.q
+  %3 = zext i32 %i.l to i64                       ; 2 uses
   %min.iters.check245 = icmp ult i32 %i.l, 8
   br i1 %min.iters.check245, label %scalar.ph244.preheader, label %vector.ph246
 
@@ -245,12 +245,15 @@ scalar.ph244.preheader:                           ; preds = %.preheader223, %mid
   br label %scalar.ph244
 
 .preheader222:                                    ; preds = %bb.q
-  %min.iters.check259 = icmp ult i32 %i.l, 4
+  %4 = add i32 %i.l, -1                           ; 2 uses
+  %5 = zext i32 %4 to i64
+  %6 = add nuw nsw i64 %5, 1                      ; 2 uses
+  %min.iters.check259 = icmp ult i32 %4, 3
   br i1 %min.iters.check259, label %scalar.ph258.preheader, label %vector.ph260
 
 vector.ph260:                                     ; preds = %.preheader222
-  %n.vec261 = and i64 %3, 4294967292              ; 4 uses
-  %i.ft = trunc nuw i64 %n.vec261 to i32
+  %n.vec261 = and i64 %6, 8589934588              ; 4 uses
+  %i.ft = trunc i64 %n.vec261 to i32
   %i.fu = sub i32 %i.l, %i.ft
   %i.fv = shl nuw nsw i64 %n.vec261, 3
   %i.fw = getelementptr i8, ptr %i.fj, i64 %i.fv
@@ -272,7 +275,7 @@ vector.body262:                                   ; preds = %vector.body262, %ve
   br i1 %i.gb, label %middle.block268, label %vector.body262, !llvm.loop !162
 
 middle.block268:                                  ; preds = %vector.body262
-  %cmp.n269 = icmp eq i64 %n.vec261, %3
+  %cmp.n269 = icmp eq i64 %6, %n.vec261
   br i1 %cmp.n269, label %.loopexit, label %scalar.ph258.preheader
 
 scalar.ph258.preheader:                           ; preds = %.preheader222, %middle.block268

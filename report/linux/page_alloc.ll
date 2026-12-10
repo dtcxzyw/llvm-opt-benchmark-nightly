@@ -205,13 +205,13 @@ bb.w:                                             ; preds = %bb.v
 .lr.ph156.lr.ph:                                  ; preds = %bb.w
   %i.di = and i32 %.1128, 256
   %.not.i.i102 = icmp eq i32 %i.di, 0
-  %i.dj = zext nneg i32 %3 to i64
+  %i.dj = zext nneg i32 %3 to i64                 ; 2 uses
   br label %.lr.ph156
 
 .lr.ph156:                                        ; preds = %.lr.ph156.lr.ph, %prep_new_page.exit
   %.1.ph162 = phi i32 [ %i.d, %.lr.ph156.lr.ph ], [ %i.el, %prep_new_page.exit ]
   %.076.ph161 = phi i32 [ 0, %.lr.ph156.lr.ph ], [ %i.dw, %prep_new_page.exit ] ; 4 uses
-  %i.dk = sext i32 %.1.ph162 to i64
+  %i.dk = sext i32 %.1.ph162 to i64               ; 2 uses
   br label %bb.x
 
 bb.x:                                             ; preds = %.lr.ph156, %bb.y
@@ -222,7 +222,7 @@ bb.x:                                             ; preds = %.lr.ph156, %bb.y
   br i1 %.not86, label %bb.z, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
-  %indvars.iv.next180 = add nsw i64 %indvars.iv179, 1 ; 3 uses
+  %indvars.iv.next180 = add nsw i64 %indvars.iv179, 1 ; 2 uses
   %i.dn = icmp slt i64 %indvars.iv.next180, %i.dj
   br i1 %i.dn, label %bb.x, label %.loopexit.loopexit, !llvm.loop !179
 
@@ -295,7 +295,9 @@ prep_new_page.exit:                               ; preds = %want_init_on_free.e
   br i1 %i.em, label %.lr.ph156, label %.loopexit, !llvm.loop !179
 
 .loopexit.loopexit:                               ; preds = %bb.y
-  %i.en = trunc nuw nsw i64 %indvars.iv.next180 to i32
+  %5 = add nsw i64 %i.dk, 1
+  %smax.le = tail call i64 @llvm.smax.i64(i64 %5, i64 %i.dj)
+  %i.en = trunc nuw nsw i64 %smax.le to i32
   br label %.loopexit
 
 .loopexit:                                        ; preds = %prep_new_page.exit, %.loopexit.loopexit, %bb.w, %bb.aa

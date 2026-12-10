@@ -204,10 +204,11 @@ bb.ce:                                            ; preds = %bb.cc
 
 .preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i.preheader: ; preds = %.critedge.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   %i.ng = getelementptr inbounds nuw i8, ptr @.str.53, i64 %indvars.iv.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %21 = and i64 %indvars.iv.i.i.i.i.i.i.i.i.i.i.i.i.i.i, 4294967295
   br label %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
-.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i:           ; preds = %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i.preheader, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %indvars.iv8.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next9.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %indvars.iv.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i.preheader ] ; 4 uses
+.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i:           ; preds = %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i.preheader
+  %indvars.iv8.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next9.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %21, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.i.preheader ] ; 4 uses
   %i.nh = getelementptr inbounds nuw i8, ptr @.str.53, i64 %indvars.iv8.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   %i.ni = load i8, ptr %i.nh, align 1, !tbaa !45, !noalias !526
   %i.nj = sext i8 %i.ni to i32
@@ -303,10 +304,11 @@ _ZN7testing8internal18TuplePrefixPrinterILm1EE13PrintPrefixToISt5tupleIJN11openc
 
 .preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.preheader:   ; preds = %.critedge.i.i.i.i.i.i.i.i.i.i.i.i.i
   %i.of = getelementptr inbounds nuw i8, ptr @.str.55, i64 %indvars.iv.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %22 = and i64 %indvars.iv.i.i.i.i.i.i.i.i.i.i.i.i.i, 4294967295
   br label %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i
 
-.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i:             ; preds = %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.preheader, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %indvars.iv8.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next9.i.i.i.i.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %indvars.iv.i.i.i.i.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.preheader ] ; 4 uses
+.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i:             ; preds = %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.preheader
+  %indvars.iv8.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next9.i.i.i.i.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %22, %.preheader.i.i.i.i.i.i.i.i.i.i.i.i.i.preheader ] ; 4 uses
   %i.og = getelementptr inbounds nuw i8, ptr @.str.55, i64 %indvars.iv8.i.i.i.i.i.i.i.i.i.i.i.i.i
   %i.oh = load i8, ptr %i.og, align 1, !tbaa !45, !noalias !526
   %i.oi = sext i8 %i.oh to i32

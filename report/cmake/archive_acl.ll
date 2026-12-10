@@ -204,18 +204,22 @@ bb.e:                                             ; preds = %.lr.ph411, %is_nfs4
   br i1 %.not69.i, label %.critedge6.i.thread, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %.preheader386
-  %scevgep = getelementptr i8, ptr %.1272, i64 %.1259 ; 6 uses
+  %scevgep = getelementptr i8, ptr %.1272, i64 %.1259 ; 3 uses
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.critedge2.i
-  %.2273 = phi ptr [ %i.h, %.critedge2.i ], [ %.1272, %.lr.ph.i.preheader ] ; 11 uses
-  %.2260 = phi i64 [ %i.i, %.critedge2.i ], [ %.1259, %.lr.ph.i.preheader ] ; 2 uses
+  %.2273 = phi ptr [ %i.h, %.critedge2.i ], [ %.1272, %.lr.ph.i.preheader ] ; 12 uses
+  %.2260 = phi i64 [ %i.i, %.critedge2.i ], [ %.1259, %.lr.ph.i.preheader ] ; 3 uses
   %i.g = load i8, ptr %.2273, align 1, !tbaa !35  ; 2 uses
-  switch i8 %i.g, label %.lr.ph72.i [
+  switch i8 %i.g, label %.lr.ph72.i.preheader [
     i8 32, label %.critedge2.i
     i8 9, label %.critedge2.i
     i8 10, label %.critedge2.i
   ]
+
+.lr.ph72.i.preheader:                             ; preds = %.lr.ph.i
+  %scevgep433 = getelementptr i8, ptr %.2273, i64 %.2260 ; 2 uses
+  br label %.lr.ph72.i
 
 .critedge2.i:                                     ; preds = %.lr.ph.i, %.lr.ph.i, %.lr.ph.i
   %i.h = getelementptr inbounds nuw i8, ptr %.2273, i64 1
@@ -228,30 +232,31 @@ bb.e:                                             ; preds = %.lr.ph411, %is_nfs4
   %.pr = load i8, ptr %i.j, align 1, !tbaa !35
   br label %.lr.ph72.i
 
-.lr.ph72.i:                                       ; preds = %.lr.ph.i, %.lr.ph72.ithread-pre-split
-  %i.k = phi i8 [ %.pr, %.lr.ph72.ithread-pre-split ], [ %i.g, %.lr.ph.i ]
-  %.10281 = phi ptr [ %i.j, %.lr.ph72.ithread-pre-split ], [ %.2273, %.lr.ph.i ] ; 9 uses
-  %i.l = phi i64 [ %i.m, %.lr.ph72.ithread-pre-split ], [ %.2260, %.lr.ph.i ] ; 2 uses
+.lr.ph72.i:                                       ; preds = %.lr.ph72.ithread-pre-split, %.lr.ph72.i.preheader
+  %i.k = phi i8 [ %.pr, %.lr.ph72.ithread-pre-split ], [ %i.g, %.lr.ph72.i.preheader ]
+  %.10281 = phi ptr [ %i.j, %.lr.ph72.ithread-pre-split ], [ %.2273, %.lr.ph72.i.preheader ] ; 10 uses
+  %i.l = phi i64 [ %i.m, %.lr.ph72.ithread-pre-split ], [ %.2260, %.lr.ph72.i.preheader ] ; 3 uses
   switch i8 %i.k, label %bb.f [
-    i8 32, label %.lr.ph80.i.preheader
-    i8 9, label %.lr.ph80.i.preheader
-    i8 10, label %.lr.ph80.i.preheader
-    i8 44, label %.lr.ph80.i.preheader
-    i8 58, label %.lr.ph80.i.preheader
-    i8 35, label %.lr.ph80.i.preheader
+    i8 32, label %.lr.ph80.preheader.i
+    i8 9, label %.lr.ph80.preheader.i
+    i8 10, label %.lr.ph80.preheader.i
+    i8 44, label %.lr.ph80.preheader.i
+    i8 58, label %.lr.ph80.preheader.i
+    i8 35, label %.lr.ph80.preheader.i
   ]
-
-.lr.ph80.i.preheader:                             ; preds = %.lr.ph72.i, %.lr.ph72.i, %.lr.ph72.i, %.lr.ph72.i, %.lr.ph72.i, %.lr.ph72.i
-  br label %.lr.ph80.i
 
 bb.f:                                             ; preds = %.lr.ph72.i
   %i.m = add i64 %i.l, -1                         ; 2 uses
   %.not50.i = icmp eq i64 %i.m, 0
   br i1 %.not50.i, label %.critedge6.i.thread, label %.lr.ph72.ithread-pre-split, !llvm.loop !61
 
-.lr.ph80.i:                                       ; preds = %.lr.ph80.i.preheader, %bb.g
-  %.11282 = phi ptr [ %i.o, %bb.g ], [ %.10281, %.lr.ph80.i.preheader ] ; 7 uses
-  %.11269 = phi i64 [ %i.p, %bb.g ], [ %i.l, %.lr.ph80.i.preheader ] ; 6 uses
+.lr.ph80.preheader.i:                             ; preds = %.lr.ph72.i, %.lr.ph72.i, %.lr.ph72.i, %.lr.ph72.i, %.lr.ph72.i, %.lr.ph72.i
+  %scevgep434 = getelementptr i8, ptr %.10281, i64 %i.l
+  br label %.lr.ph80.i
+
+.lr.ph80.i:                                       ; preds = %bb.g, %.lr.ph80.preheader.i
+  %.11282 = phi ptr [ %.10281, %.lr.ph80.preheader.i ], [ %i.o, %bb.g ] ; 7 uses
+  %.11269 = phi i64 [ %i.l, %.lr.ph80.preheader.i ], [ %i.p, %bb.g ] ; 6 uses
   %i.n = load i8, ptr %.11282, align 1, !tbaa !35 ; 4 uses
   switch i8 %i.n, label %bb.g [
     i8 35, label %.lr.ph86.i.preheader
@@ -267,9 +272,9 @@ bb.g:                                             ; preds = %.lr.ph80.i
   br i1 %.not57.i, label %.critedge6.i.thread, label %.lr.ph80.i, !llvm.loop !62
 
 .critedge6.i.thread:                              ; preds = %.critedge2.i, %bb.f, %bb.g, %.preheader386
-  %.5276 = phi ptr [ %scevgep, %bb.g ], [ %scevgep, %bb.f ], [ %.1272, %.preheader386 ], [ %scevgep, %.critedge2.i ] ; 2 uses
+  %.5276 = phi ptr [ %scevgep434, %bb.g ], [ %scevgep433, %bb.f ], [ %.1272, %.preheader386 ], [ %scevgep, %.critedge2.i ] ; 2 uses
   %.1244 = phi ptr [ %.2273, %bb.g ], [ %.2273, %bb.f ], [ %.1272, %.preheader386 ], [ %scevgep, %.critedge2.i ]
-  %.0241 = phi ptr [ %.10281, %bb.g ], [ %scevgep, %bb.f ], [ %.1272, %.preheader386 ], [ %scevgep, %.critedge2.i ]
+  %.0241 = phi ptr [ %.10281, %bb.g ], [ %scevgep433, %bb.f ], [ %.1272, %.preheader386 ], [ %scevgep, %.critedge2.i ]
   %.pr109.i = load i8, ptr %.5276, align 1, !tbaa !35
   br label %next_field.exit
 

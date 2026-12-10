@@ -204,18 +204,23 @@ entry:
 
 ; Function Attrs: norecurse nounwind
 define linkonce zeroext i1 @_ZN6Halide7Runtime8Internal18has_tiff_extensionEPKc(ptr %filename) local_unnamed_addr #3 !guid !355 {
-entry.a:
-  %strlen = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %filename) ; 2 uses
-  %cmp273.a = icmp eq i64 %strlen, 0
-  br i1 %cmp273.a, label %cleanup, label %land.rhs.preheader
+entry:
+  br label %entry.a
+
+entry.a:                                          ; preds = %entry.a, %entry
+  %f.0 = phi ptr [ %filename, %entry ], [ %incdec.ptr, %entry.a ] ; 4 uses
+  %0 = load i8, ptr %f.0, align 1, !tbaa !172
+  %cmp273.a = icmp eq i8 %0, 0
+  %incdec.ptr = getelementptr inbounds nuw i8, ptr %f.0, i64 1
+  br i1 %cmp273.a, label %land.rhs.preheader, label %entry.a
 
 land.rhs.preheader:                               ; preds = %entry.a
-  %scevgep = getelementptr i8, ptr %filename, i64 %strlen
-  br label %land.rhs
+  %cmp273 = icmp eq ptr %f.0, %filename
+  br i1 %cmp273, label %cleanup, label %land.rhs
 
 land.rhs:                                         ; preds = %land.rhs.preheader, %while.body5
   %cmp977 = phi i1 [ %cmp9, %while.body5 ], [ false, %land.rhs.preheader ]
-  %f.176 = phi ptr [ %incdec.ptr6, %while.body5 ], [ %scevgep, %land.rhs.preheader ] ; 2 uses
+  %f.176 = phi ptr [ %incdec.ptr6, %while.body5 ], [ %f.0, %land.rhs.preheader ] ; 2 uses
   br i1 %cmp977, label %if.end, label %while.body5
 
 while.body5:                                      ; preds = %land.rhs
@@ -271,8 +276,8 @@ if.end44:                                         ; preds = %if.end32, %if.end32
   %cmp47 = icmp eq i8 %i.e, 0
   br label %cleanup
 
-cleanup:                                          ; preds = %if.end44, %if.then43, %if.end32, %if.end24, %if.end16, %if.end, %while.end7, %entry.a
-  %retval.0 = phi i1 [ false, %if.then43 ], [ %cmp47, %if.end44 ], [ false, %while.end7 ], [ false, %if.end ], [ false, %if.end16 ], [ false, %if.end24 ], [ true, %if.end32 ], [ false, %entry.a ]
+cleanup:                                          ; preds = %if.end44, %if.then43, %if.end32, %if.end24, %if.end16, %if.end, %while.end7, %land.rhs.preheader
+  %retval.0 = phi i1 [ false, %if.then43 ], [ %cmp47, %if.end44 ], [ false, %while.end7 ], [ false, %if.end ], [ false, %if.end16 ], [ false, %if.end24 ], [ true, %if.end32 ], [ false, %land.rhs.preheader ]
   ret i1 %retval.0
 }
 

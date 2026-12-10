@@ -205,8 +205,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %i.o, label %.critedge167, label %.lr.ph188
 
 .lr.ph188:                                        ; preds = %._crit_edge, %bb.b
-  %indvar = phi i64 [ %indvar.next, %bb.b ], [ 0, %._crit_edge ] ; 4 uses
-  %.0149187 = phi i64 [ %i.u, %bb.b ], [ %0, %._crit_edge ] ; 14 uses
+  %.0149187 = phi i64 [ %i.u, %bb.b ], [ %0, %._crit_edge ] ; 18 uses
   %i.p = getelementptr [4 x i8], ptr %1, i64 %.0149187
   %i.q = getelementptr i8, ptr %i.p, i64 -4
   %i.r = load i32, ptr %i.q, align 4, !tbaa !9
@@ -214,9 +213,8 @@ middle.block:                                     ; preds = %vector.body
   br i1 %i.s, label %bb.b, label %.critedge.preheader
 
 .critedge.preheader:                              ; preds = %.lr.ph188
-  %.neg = add i64 %indvar, 1
   %xtraiter = and i64 %.0149187, 1
-  %i.t = icmp eq i64 %0, %.neg
+  %i.t = icmp eq i64 %.0149187, 1
   br i1 %i.t, label %.critedge.epil.preheader, label %.critedge.preheader.new
 
 .critedge.preheader.new:                          ; preds = %.critedge.preheader
@@ -226,7 +224,6 @@ middle.block:                                     ; preds = %vector.body
 bb.b:                                             ; preds = %.lr.ph188
   %i.u = add i64 %.0149187, -1                    ; 2 uses
   %cond = icmp eq i64 %i.u, 0
-  %indvar.next = add i64 %indvar, 1
   br i1 %cond, label %.critedge167, label %.lr.ph188, !llvm.loop !28
 
 .critedge:                                        ; preds = %.critedge, %.critedge.preheader.new
@@ -284,25 +281,24 @@ bb.d:                                             ; preds = %bb.c
   %i.ai = sub i64 %.0149187, %.1134.lcssa
   %i.aj = icmp ult i64 %i.ai, 6
   %or.cond170 = and i1 %i.ah, %i.aj
-  %3 = icmp ugt i64 %.0149187, 2
-  %or.cond236 = and i1 %or.cond170, %3
+  %3 = add i64 %.0149187, -3
+  %4 = icmp ult i64 %3, -2
+  %or.cond236 = and i1 %or.cond170, %4
   br i1 %or.cond236, label %.lr.ph193.preheader, label %.loopexit180
 
 .lr.ph193.preheader:                              ; preds = %bb.d
-  %4 = add i64 %0, -2
-  %5 = sub i64 %4, %indvar                        ; 3 uses
-  %6 = add i64 %0, -3
-  %xtraiter265 = and i64 %5, 1
-  %i.ak = icmp eq i64 %6, %indvar
+  %xtraiter265 = and i64 %.0149187, 1
+  %i.ak = icmp eq i64 %.0149187, 3
   br i1 %i.ak, label %.lr.ph193.epil.preheader, label %.lr.ph193.preheader.new
 
 .lr.ph193.preheader.new:                          ; preds = %.lr.ph193.preheader
-  %unroll_iter268 = and i64 %5, -2
+  %unroll_iter268 = and i64 %.0149187, -2
+  %5 = add i64 %unroll_iter268, -4
   br label %.lr.ph193
 
 .lr.ph193:                                        ; preds = %bb.k, %.lr.ph193.preheader.new
   %.2192 = phi i64 [ 1, %.lr.ph193.preheader.new ], [ %i.az, %bb.k ] ; 3 uses
-  %niter269 = phi i64 [ 0, %.lr.ph193.preheader.new ], [ %niter269.next.1, %bb.k ]
+  %niter269 = phi i64 [ 0, %.lr.ph193.preheader.new ], [ %niter269.next.1, %bb.k ] ; 2 uses
   %i.al = getelementptr [4 x i8], ptr %1, i64 %.2192 ; 4 uses
   %i.am = getelementptr i8, ptr %i.al, i64 -4
   %i.an = load i32, ptr %i.am, align 4, !tbaa !9
@@ -348,8 +344,8 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h, %.lr.ph193.1
   %i.az = add nuw i64 %.2192, 2                   ; 2 uses
-  %niter269.next.1 = add i64 %niter269, 2         ; 2 uses
-  %niter269.ncmp.1 = icmp eq i64 %niter269.next.1, %unroll_iter268
+  %niter269.next.1 = add i64 %niter269, 2
+  %niter269.ncmp.1 = icmp eq i64 %niter269, %5
   br i1 %niter269.ncmp.1, label %.loopexit180.loopexit.unr-lcssa, label %.lr.ph193, !llvm.loop !30
 
 .loopexit180.loopexit.unr-lcssa:                  ; preds = %bb.k
@@ -358,7 +354,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h,
 
 .lr.ph193.epil.preheader:                         ; preds = %.loopexit180.loopexit.unr-lcssa, %.lr.ph193.preheader
   %.2192.epil.init = phi i64 [ 1, %.lr.ph193.preheader ], [ %i.az, %.loopexit180.loopexit.unr-lcssa ]
-  %lcmp.mod267 = trunc i64 %5 to i1
+  %lcmp.mod267 = trunc i64 %.0149187 to i1
   tail call void @llvm.assume(i1 %lcmp.mod267)
   %i.ba = getelementptr [4 x i8], ptr %1, i64 %.2192.epil.init ; 4 uses
   %i.bb = getelementptr i8, ptr %i.ba, i64 -4
@@ -388,12 +384,14 @@ bb.n:                                             ; preds = %bb.m
 bb.o:                                             ; preds = %.loopexit180
   tail call void @llvm.memset.p0.i64(ptr align 1 %2, i8 0, i64 %.0149187, i1 false)
   %i.bi = load i32, ptr %1, align 4, !tbaa !9
+  %6 = add i64 %.0149187, 1
+  %umax216 = tail call i64 @llvm.umax.i64(i64 %6, i64 1) ; 2 uses
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %bb.u
   %.0128202 = phi i64 [ 0, %bb.o ], [ %.1, %bb.u ] ; 4 uses
   %.0129200 = phi i32 [ %i.bi, %bb.o ], [ %.1130, %bb.u ] ; 4 uses
-  %.3197 = phi i64 [ 0, %bb.o ], [ %i.br, %bb.u ] ; 6 uses
+  %.3197 = phi i64 [ 0, %bb.o ], [ %i.br, %bb.u ] ; 5 uses
   %i.bj = icmp eq i64 %.3197, %.0149187           ; 2 uses
   br i1 %i.bj, label %bb.r, label %bb.q
 
@@ -431,9 +429,9 @@ bb.t:                                             ; preds = %bb.q
 bb.u:                                             ; preds = %bb.t, %bb.s, %.loopexit179
   %.1130 = phi i32 [ %i.bp, %bb.s ], [ %.0129200, %.loopexit179 ], [ %.0129200, %bb.t ]
   %.1 = phi i64 [ 1, %bb.s ], [ 1, %.loopexit179 ], [ %i.bq, %bb.t ]
-  %i.br = add nuw i64 %.3197, 1
-  %.not155.not = icmp ult i64 %.3197, %.0149187
-  br i1 %.not155.not, label %bb.p, label %bb.v, !llvm.loop !31
+  %i.br = add nuw i64 %.3197, 1                   ; 2 uses
+  %exitcond217 = icmp eq i64 %i.br, %umax216
+  br i1 %exitcond217, label %bb.v, label %bb.p, !llvm.loop !31
 
 bb.v:                                             ; preds = %bb.u
   %i.bs = load i32, ptr %1, align 4, !tbaa !9
@@ -451,7 +449,7 @@ bb.v:                                             ; preds = %bb.u
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %.thread
-  %.4207 = phi i64 [ 0, %bb.v ], [ %i.en, %.thread ] ; 12 uses
+  %.4207 = phi i64 [ 0, %bb.v ], [ %i.en, %.thread ] ; 11 uses
   %.0138206 = phi i64 [ 0, %bb.v ], [ %.2140, %.thread ] ; 4 uses
   %.0141205 = phi i64 [ %i.cc, %bb.v ], [ %.3144, %.thread ] ; 2 uses
   %.0145204 = phi i64 [ 0, %bb.v ], [ %i.em, %.thread ] ; 10 uses
@@ -602,9 +600,9 @@ bb.aj:                                            ; preds = %bb.ai
   %i.em = phi i64 [ 1, %bb.ah ], [ %i.ec, %bb.ai ], [ %i.ec, %bb.aj ], [ 1, %.thread176 ]
   %.3144 = phi i64 [ %.1142, %bb.ah ], [ %.0141205, %bb.ai ], [ %spec.select238, %bb.aj ], [ %.1142, %.thread176 ]
   %.2140 = phi i64 [ 0, %bb.ah ], [ %i.ee, %bb.ai ], [ %i.ee, %bb.aj ], [ %i.eb, %.thread176 ]
-  %i.en = add nuw i64 %.4207, 1
-  %.not156.not = icmp ult i64 %.4207, %.0149187
-  br i1 %.not156.not, label %bb.w, label %.critedge167, !llvm.loop !34
+  %i.en = add nuw i64 %.4207, 1                   ; 2 uses
+  %exitcond220 = icmp eq i64 %i.en, %umax216
+  br i1 %exitcond220, label %.critedge167, label %bb.w, !llvm.loop !34
 
 .critedge167:                                     ; preds = %bb.b, %.thread, %bb.a, %bb.c, %._crit_edge, %.loopexit180
   ret void
@@ -1006,6 +1004,9 @@ declare i32 @llvm.umax.i32(i32, i32) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umin.i32(i32, i32) #3
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #3
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #4

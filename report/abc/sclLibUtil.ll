@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.p, %Vec_PtrPush.
   br label %bb.r
 
 bb.r:                                             ; preds = %.lr.ph164, %Vec_PtrPush.exit129
-  %indvars.iv175 = phi i64 [ 0, %.lr.ph164 ], [ %indvars.iv.next176, %Vec_PtrPush.exit129 ] ; 12 uses
+  %indvars.iv175 = phi i64 [ 0, %.lr.ph164 ], [ %indvars.iv.next176, %Vec_PtrPush.exit129 ] ; 9 uses
   %storemerge158 = phi ptr [ %.promoted157, %.lr.ph164 ], [ %storemerge159, %Vec_PtrPush.exit129 ] ; 6 uses
   %spec.select.sink.i126156 = phi i32 [ %.promoted154, %.lr.ph164 ], [ %spec.select.sink.i126155, %Vec_PtrPush.exit129 ] ; 3 uses
   %.097152 = phi ptr [ %i.cc, %.lr.ph164 ], [ %i.cq, %Vec_PtrPush.exit129 ] ; 2 uses
@@ -285,16 +285,20 @@ bb.aa:                                            ; preds = %Vec_PtrPush.exit129
   store i32 0, ptr %i.db, align 8, !tbaa !100
   %i.dc = getelementptr inbounds nuw i8, ptr %i.cs, i64 108
   store i32 %i.cr, ptr %i.dc, align 4, !tbaa !101
-  %.not165 = icmp eq i64 %indvars.iv175, 0
+  %1 = and i64 %indvars.iv175, 4294967295
+  %.not165 = icmp eq i64 %1, 0
   br i1 %.not165, label %.critedge6, label %.lr.ph161.preheader
 
 .lr.ph161.preheader:                              ; preds = %bb.aa
-  %xtraiter = and i64 %indvars.iv175, 1
-  %i.dd = icmp eq i64 %indvars.iv175, 1
+  %2 = add nuw i64 %indvars.iv175, 1
+  %wide.trip.count181 = and i64 %2, 4294967295    ; 2 uses
+  %3 = add nsw i64 %wide.trip.count181, -1        ; 3 uses
+  %xtraiter = and i64 %3, 1
+  %i.dd = icmp eq i64 %wide.trip.count181, 2
   br i1 %i.dd, label %.lr.ph161.epil.preheader, label %.lr.ph161.preheader.new
 
 .lr.ph161.preheader.new:                          ; preds = %.lr.ph161.preheader
-  %unroll_iter = and i64 %indvars.iv175, 9223372036854775806
+  %unroll_iter = and i64 %3, -2
   br label %.lr.ph161
 
 .lr.ph161:                                        ; preds = %.lr.ph161, %.lr.ph161.preheader.new
@@ -352,7 +356,7 @@ bb.aa:                                            ; preds = %Vec_PtrPush.exit129
 .lr.ph161.epil.preheader:                         ; preds = %.critedge6.loopexit.unr-lcssa, %.lr.ph161.preheader
   %.epil.init = phi ptr [ %i.cs, %.lr.ph161.preheader ], [ %i.dr, %.critedge6.loopexit.unr-lcssa ] ; 2 uses
   %indvars.iv178.epil.init = phi i64 [ 1, %.lr.ph161.preheader ], [ %indvars.iv.next179.1, %.critedge6.loopexit.unr-lcssa ] ; 2 uses
-  %lcmp.mod221 = trunc i64 %indvars.iv175 to i1
+  %lcmp.mod221 = trunc i64 %3 to i1
   tail call void @llvm.assume(i1 %lcmp.mod221)
   %i.eb = getelementptr inbounds nuw [8 x i8], ptr %storemerge159, i64 %indvars.iv178.epil.init
   %i.ec = load ptr, ptr %i.eb, align 8, !tbaa !34 ; 8 uses

@@ -205,7 +205,7 @@ scalar.ph147:                                     ; preds = %scalar.ph147.prol.l
   %i.cq = zext i32 %.05365 to i64                 ; 8 uses
   %wide.trip.count = zext i32 %1 to i64           ; 7 uses
   %i.cr = sub nsw i64 %wide.trip.count, %i.cq     ; 3 uses
-  %min.iters.check = icmp ult i64 %i.cr, 30
+  %min.iters.check = icmp ult i64 %i.cr, 38
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.scevcheck
 
 vector.scevcheck:                                 ; preds = %.lr.ph71
@@ -228,7 +228,7 @@ vector.memcheck:                                  ; preds = %vector.scevcheck
   %i.df = shl nuw nsw i64 %i.de, 3                ; 2 uses
   %i.dg = getelementptr i8, ptr %.pre, i64 %i.df
   %i.dh = getelementptr i8, ptr %i.dg, i64 20
-  %i.di = add nuw nsw i64 %wide.trip.count, %i.de
+  %i.di = add nuw nsw i64 %i.de, %wide.trip.count
   %i.dj = shl nuw nsw i64 %i.di, 3                ; 2 uses
   %i.dk = add nuw nsw i64 %i.dj, 16
   %i.dl = sub nsw i64 %i.dk, %i.cz
@@ -631,7 +631,7 @@ _ZN10polynomial12tmp_monomial7reserveEj.exit110:  ; preds = %_ZN10polynomial12tm
   %i.ai = zext i32 %.294 to i64                   ; 8 uses
   %wide.trip.count164 = zext i32 %3 to i64        ; 7 uses
   %i.aj = sub nsw i64 %wide.trip.count164, %i.ai  ; 3 uses
-  %min.iters.check = icmp ult i64 %i.aj, 30
+  %min.iters.check = icmp ult i64 %i.aj, 38
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.scevcheck
 
 vector.scevcheck:                                 ; preds = %.lr.ph149
@@ -804,7 +804,7 @@ bb.d:                                             ; preds = %.lr.ph
   %i.dn = zext i32 %.095133 to i64                ; 8 uses
   %wide.trip.count = zext i32 %1 to i64           ; 7 uses
   %i.do = sub nsw i64 %wide.trip.count, %i.dn     ; 3 uses
-  %min.iters.check242 = icmp ult i64 %i.do, 30
+  %min.iters.check242 = icmp ult i64 %i.do, 38
   br i1 %min.iters.check242, label %scalar.ph241.preheader, label %vector.scevcheck220
 
 vector.scevcheck220:                              ; preds = %.lr.ph144
@@ -1207,18 +1207,22 @@ _ZNK6vectorIN10polynomial7manager3imp8skeleton5entryELb0EjE4sizeEv.exit.i: ; pre
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.g, %.lr.ph.preheader.i
-  %indvars.iv.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %bb.g ] ; 2 uses
+  %indvars.iv.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %bb.g ] ; 3 uses
   %i.ba = getelementptr inbounds nuw [16 x i8], ptr %i.aw, i64 %indvars.iv.i ; 3 uses
   %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !290
   %i.bc = icmp eq ptr %i.bb, %i.at
-  br i1 %i.bc, label %_ZN10polynomial7manager3imp8skeleton13get_entry_idxEPNS_8monomialE.exit.a, label %bb.g
+  br i1 %i.bc, label %_ZN10polynomial7manager3imp8skeleton13get_entry_idxEPNS_8monomialE.exit, label %bb.g
 
 bb.g:                                             ; preds = %.lr.ph.i
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
   br i1 %exitcond.not.i, label %.critedge, label %.lr.ph.i, !llvm.loop !638
 
-_ZN10polynomial7manager3imp8skeleton13get_entry_idxEPNS_8monomialE.exit.a: ; preds = %.lr.ph.i
+_ZN10polynomial7manager3imp8skeleton13get_entry_idxEPNS_8monomialE.exit: ; preds = %.lr.ph.i
+  %3 = icmp eq i64 %indvars.iv.i, 4294967295
+  br i1 %3, label %.critedge, label %_ZN10polynomial7manager3imp8skeleton13get_entry_idxEPNS_8monomialE.exit.a
+
+_ZN10polynomial7manager3imp8skeleton13get_entry_idxEPNS_8monomialE.exit.a: ; preds = %_ZN10polynomial7manager3imp8skeleton13get_entry_idxEPNS_8monomialE.exit
   %i.bd = getelementptr inbounds nuw i8, ptr %i.ba, i64 12
   %i.be = load i32, ptr %i.bd, align 4, !tbaa !319
   %.not = icmp ult i32 %.0.i36, %i.be
@@ -1267,8 +1271,8 @@ bb.l:                                             ; preds = %_ZN10polynomial7man
   %exitcond.not = icmp eq i64 %indvars.iv.next, %i.aq
   br i1 %exitcond.not, label %.critedge, label %bb.f, !llvm.loop !639
 
-.critedge:                                        ; preds = %bb.l, %_ZNK6vectorIN10polynomial7manager3imp8skeleton5entryELb0EjE4sizeEv.exit.i, %bb.f, %bb.g, %_ZN13mpzzp_manager3setER3mpzRKS0_.exit
-  %.not2843 = phi i1 [ false, %bb.g ], [ true, %_ZN13mpzzp_manager3setER3mpzRKS0_.exit ], [ true, %bb.l ], [ false, %bb.f ], [ false, %_ZNK6vectorIN10polynomial7manager3imp8skeleton5entryELb0EjE4sizeEv.exit.i ]
+.critedge:                                        ; preds = %bb.l, %_ZN10polynomial7manager3imp8skeleton13get_entry_idxEPNS_8monomialE.exit, %_ZNK6vectorIN10polynomial7manager3imp8skeleton5entryELb0EjE4sizeEv.exit.i, %bb.f, %bb.g, %_ZN13mpzzp_manager3setER3mpzRKS0_.exit
+  %.not2843 = phi i1 [ false, %bb.g ], [ true, %_ZN13mpzzp_manager3setER3mpzRKS0_.exit ], [ true, %bb.l ], [ false, %_ZN10polynomial7manager3imp8skeleton13get_entry_idxEPNS_8monomialE.exit ], [ false, %_ZNK6vectorIN10polynomial7manager3imp8skeleton5entryELb0EjE4sizeEv.exit.i ], [ false, %bb.f ]
   ret i1 %.not2843
 }
 

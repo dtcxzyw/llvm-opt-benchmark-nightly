@@ -202,10 +202,15 @@ bb.b:                                             ; preds = %.critedge38.i.i.i.i
   %i.l = icmp eq i8 %i.i, 44
   %or.cond.i.i.i.i.i.i.i.i.i = or i1 %i.l, %.not.i.i.i.i.i.i.i.i.i
   %indvars.iv.next.i.i.i.i.i.i.i.i.i = add nsw i64 %indvars.iv.i.i.i.i.i.i.i.i.i, 1
-  br i1 %or.cond.i.i.i.i.i.i.i.i.i, label %.critedge.i.i.i.i.i.i.i.i.i, label %.preheader.i.i.i.i.i.i.i.i.i.a, !llvm.loop !466
+  br i1 %or.cond.i.i.i.i.i.i.i.i.i, label %.critedge.i.i.i.i.i.i.i.i.i, label %.preheader.i.i.i.i.i.i.i.i.i, !llvm.loop !466
 
-.preheader.i.i.i.i.i.i.i.i.i.a:                   ; preds = %.critedge.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.a
-  %indvars.iv63.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next64.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.a ], [ %indvars.iv.i.i.i.i.i.i.i.i.i, %.critedge.i.i.i.i.i.i.i.i.i ] ; 5 uses
+.preheader.i.i.i.i.i.i.i.i.i:                     ; preds = %.critedge.i.i.i.i.i.i.i.i.i
+  %4 = shl i64 %indvars.iv.i.i.i.i.i.i.i.i.i, 32
+  %5 = ashr exact i64 %4, 32
+  br label %.preheader.i.i.i.i.i.i.i.i.i.a
+
+.preheader.i.i.i.i.i.i.i.i.i.a:                   ; preds = %.preheader.i.i.i.i.i.i.i.i.i.a, %.preheader.i.i.i.i.i.i.i.i.i
+  %indvars.iv63.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next64.i.i.i.i.i.i.i.i.i, %.preheader.i.i.i.i.i.i.i.i.i.a ], [ %5, %.preheader.i.i.i.i.i.i.i.i.i ] ; 5 uses
   %i.m = getelementptr inbounds i8, ptr @.str.68, i64 %indvars.iv63.i.i.i.i.i.i.i.i.i
   %i.n = load i8, ptr %i.m, align 1, !tbaa !59    ; 2 uses
   %i.o = sext i8 %i.n to i32

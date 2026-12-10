@@ -205,15 +205,17 @@ bb.j:                                             ; preds = %.lr.ph.i89
 
 .lr.ph17.i:                                       ; preds = %bb.j, %_ZN4llvmeqENS_9StringRefES0_.exit.thread.i
   %indvars.iv29.i = phi i64 [ %indvars.iv.next30.i, %_ZN4llvmeqENS_9StringRefES0_.exit.thread.i ], [ %indvars.iv.i, %bb.j ] ; 2 uses
-  %.0616.i = phi i32 [ %21, %_ZN4llvmeqENS_9StringRefES0_.exit.thread.i ], [ %i.bw, %bb.j ] ; 3 uses
+  %.0616.i = phi i32 [ %indvars.i, %_ZN4llvmeqENS_9StringRefES0_.exit.thread.i ], [ %i.bw, %bb.j ] ; 3 uses
   %indvars.iv.next30.i = add nsw i64 %indvars.iv29.i, -1 ; 3 uses
+  %indvars.i = trunc i64 %indvars.iv.next30.i to i32
   %i.ch = zext i32 %.0616.i to i64
   %i.ci = getelementptr inbounds nuw [48 x i8], ptr %.val83, i64 %i.ch ; 2 uses
   %i.cj = getelementptr inbounds nuw i8, ptr %i.ci, i64 16
   %.sroa.01.0.copyload.i = load ptr, ptr %i.cj, align 8, !tbaa !328
   %.sroa.22.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ci, i64 24
   %.sroa.22.0.copyload.i = load i64, ptr %.sroa.22.0..sroa_idx.i, align 8, !tbaa !68 ; 3 uses
-  %i.ck = getelementptr inbounds nuw [4 x i8], ptr %.val86.pre, i64 %indvars.iv.next30.i
+  %20 = and i64 %indvars.iv.next30.i, 4294967295
+  %i.ck = getelementptr inbounds nuw [4 x i8], ptr %.val86.pre, i64 %20
   %i.cl = load i32, ptr %i.ck, align 4, !tbaa !237
   %i.cm = zext i32 %i.cl to i64
   %i.cn = getelementptr inbounds nuw [48 x i8], ptr %.val83, i64 %i.cm ; 2 uses
@@ -234,9 +236,9 @@ _ZN4llvmeqENS_9StringRefES0_.exit.i:              ; preds = %bb.k
   br i1 %i.cq, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread.i, label %_ZN5clang6formatL15FindCursorIndexERKN4llvm8ArrayRefINS0_12_GLOBAL__N_116IncludeDirectiveEEERKNS2_IjEEj.exit
 
 _ZN4llvmeqENS_9StringRefES0_.exit.thread.i:       ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.i, %bb.k
-  %20 = icmp sgt i64 %indvars.iv29.i, 1
-  %21 = trunc nuw nsw i64 %indvars.iv.next30.i to i32
-  br i1 %20, label %.lr.ph17.i, label %_ZN5clang6formatL15FindCursorIndexERKN4llvm8ArrayRefINS0_12_GLOBAL__N_116IncludeDirectiveEEERKNS2_IjEEj.exit, !llvm.loop !724
+  %21 = trunc nuw i64 %indvars.iv29.i to i32
+  %22 = icmp sgt i32 %21, 1
+  br i1 %22, label %.lr.ph17.i, label %_ZN5clang6formatL15FindCursorIndexERKN4llvm8ArrayRefINS0_12_GLOBAL__N_116IncludeDirectiveEEERKNS2_IjEEj.exit, !llvm.loop !724
 
 _ZN5clang6formatL15FindCursorIndexERKN4llvm8ArrayRefINS0_12_GLOBAL__N_116IncludeDirectiveEEERKNS2_IjEEj.exit: ; preds = %.critedge.i90, %_ZN4llvmeqENS_9StringRefES0_.exit.thread.i, %_ZN4llvmeqENS_9StringRefES0_.exit.i, %.lr.ph17.i, %bb.j, %bb.i, %"_ZN4llvm11stable_sortIRNS_11SmallVectorIjLj16EEEZN5clang6formatL15sortCppIncludesERKNS5_11FormatStyleERKNS_8ArrayRefINS5_12_GLOBAL__N_116IncludeDirectiveEEENS9_INS4_7tooling5RangeEEENS_9StringRefESI_RNSF_12ReplacementsEPjE3$_1EEvOT_T0_.exit"
   %.012 = phi i32 [ undef, %"_ZN4llvm11stable_sortIRNS_11SmallVectorIjLj16EEEZN5clang6formatL15sortCppIncludesERKNS5_11FormatStyleERKNS_8ArrayRefINS5_12_GLOBAL__N_116IncludeDirectiveEEENS9_INS4_7tooling5RangeEEENS_9StringRefESI_RNSF_12ReplacementsEPjE3$_1EEvOT_T0_.exit" ], [ 0, %bb.i ], [ %i.cg, %bb.j ], [ %i.cg, %_ZN4llvmeqENS_9StringRefES0_.exit.thread.i ], [ %i.cg, %.lr.ph17.i ], [ %i.cg, %_ZN4llvmeqENS_9StringRefES0_.exit.i ], [ 0, %.critedge.i90 ]

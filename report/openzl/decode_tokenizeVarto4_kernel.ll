@@ -23,8 +23,8 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a, %bb.b
   %.047 = phi i64 [ 0, %bb.a ], [ %i.i, %bb.b ]
-  %.03546 = phi i64 [ 0, %bb.a ], [ %i.c, %bb.b ] ; 4 uses
-  %i.c = add i64 %.03546, 1                       ; 7 uses
+  %.03546 = phi i64 [ 0, %bb.a ], [ %i.c, %bb.b ] ; 5 uses
+  %i.c = add i64 %.03546, 1                       ; 5 uses
   %i.d = sub i64 %8, %i.c
   %i.e = getelementptr inbounds nuw [8 x i8], ptr %7, i64 %i.d
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 4
@@ -235,11 +235,12 @@ ZS_tv4d_kernel_memSelector.exit:                  ; preds = %overcpy_by32.exit.i
   br i1 %.not.i.i36, label %ZS_tv4d_kernel_memSelector.exit42, label %.lr.ph.i36.i37.preheader
 
 .lr.ph.i36.i37.preheader:                         ; preds = %ZS_tv4d_kernel_memSelector.exit
+  %10 = add i64 %.03546, 1                        ; 2 uses
   %i.cn = icmp eq i64 %.03546, 0
   br i1 %i.cn, label %.lr.ph.i36.i37.epil.preheader, label %.lr.ph.i36.i37.preheader.new
 
 .lr.ph.i36.i37.preheader.new:                     ; preds = %.lr.ph.i36.i37.preheader
-  %unroll_iter85 = and i64 %i.c, -2
+  %unroll_iter85 = and i64 %10, -2
   br label %.lr.ph.i36.i37
 
 .lr.ph.i36.i37:                                   ; preds = %.lr.ph.i36.i37, %.lr.ph.i36.i37.preheader.new
@@ -290,7 +291,7 @@ ZS_tv4d_kernel_memSelector.exit42.loopexit.unr-lcssa: ; preds = %.lr.ph.i36.i37
 .lr.ph.i36.i37.epil.preheader:                    ; preds = %ZS_tv4d_kernel_memSelector.exit42.loopexit.unr-lcssa, %.lr.ph.i36.i37.preheader
   %.026.i37.i38.epil.init = phi i64 [ 0, %.lr.ph.i36.i37.preheader ], [ %i.do, %ZS_tv4d_kernel_memSelector.exit42.loopexit.unr-lcssa ] ; 2 uses
   %.02425.i38.i39.epil.init = phi i64 [ 0, %.lr.ph.i36.i37.preheader ], [ %i.dp, %ZS_tv4d_kernel_memSelector.exit42.loopexit.unr-lcssa ] ; 2 uses
-  %lcmp.mod84 = trunc i64 %i.c to i1
+  %lcmp.mod84 = trunc i64 %10 to i1
   tail call void @llvm.assume(i1 %lcmp.mod84)
   %i.dr = getelementptr inbounds nuw [4 x i8], ptr %i.cm, i64 %.02425.i38.i39.epil.init
   %i.ds = load i32, ptr %i.dr, align 4, !tbaa !17
@@ -405,8 +406,8 @@ ZS_tv4d_buildSymbolTable.exit:                    ; preds = %.lr.ph.i.epil.prehe
 
 bb.b:                                             ; preds = %bb.b, %ZS_tv4d_buildSymbolTable.exit
   %.047.i = phi i64 [ 0, %ZS_tv4d_buildSymbolTable.exit ], [ %i.av, %bb.b ]
-  %.03546.i = phi i64 [ 0, %ZS_tv4d_buildSymbolTable.exit ], [ %i.ap, %bb.b ] ; 4 uses
-  %i.ap = add i64 %.03546.i, 1                    ; 7 uses
+  %.03546.i = phi i64 [ 0, %ZS_tv4d_buildSymbolTable.exit ], [ %i.ap, %bb.b ] ; 5 uses
+  %i.ap = add i64 %.03546.i, 1                    ; 5 uses
   %i.aq = sub i64 %9, %i.ap
   %i.ar = getelementptr inbounds nuw [8 x i8], ptr %10, i64 %i.aq
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 4
@@ -617,11 +618,12 @@ ZS_tv4d_kernel_memSelector.exit.i:                ; preds = %overcpy_by32.exit.i
   br i1 %.not.i.i36.i, label %ZS_tokenizeVarto4_decode_kernel.exit, label %.lr.ph.i36.i37.i.preheader
 
 .lr.ph.i36.i37.i.preheader:                       ; preds = %ZS_tv4d_kernel_memSelector.exit.i
+  %12 = add i64 %.03546.i, 1                      ; 2 uses
   %i.ea = icmp eq i64 %.03546.i, 0
   br i1 %i.ea, label %.lr.ph.i36.i37.i.epil.preheader, label %.lr.ph.i36.i37.i.preheader.new
 
 .lr.ph.i36.i37.i.preheader.new:                   ; preds = %.lr.ph.i36.i37.i.preheader
-  %unroll_iter61 = and i64 %i.ap, -2
+  %unroll_iter61 = and i64 %12, -2
   br label %.lr.ph.i36.i37.i
 
 .lr.ph.i36.i37.i:                                 ; preds = %.lr.ph.i36.i37.i, %.lr.ph.i36.i37.i.preheader.new
@@ -672,7 +674,7 @@ ZS_tokenizeVarto4_decode_kernel.exit.loopexit.unr-lcssa: ; preds = %.lr.ph.i36.i
 .lr.ph.i36.i37.i.epil.preheader:                  ; preds = %ZS_tokenizeVarto4_decode_kernel.exit.loopexit.unr-lcssa, %.lr.ph.i36.i37.i.preheader
   %.026.i37.i38.i.epil.init = phi i64 [ 0, %.lr.ph.i36.i37.i.preheader ], [ %i.fb, %ZS_tokenizeVarto4_decode_kernel.exit.loopexit.unr-lcssa ] ; 2 uses
   %.02425.i38.i39.i.epil.init = phi i64 [ 0, %.lr.ph.i36.i37.i.preheader ], [ %i.fc, %ZS_tokenizeVarto4_decode_kernel.exit.loopexit.unr-lcssa ] ; 2 uses
-  %lcmp.mod60 = trunc i64 %i.ap to i1
+  %lcmp.mod60 = trunc i64 %12 to i1
   tail call void @llvm.assume(i1 %lcmp.mod60)
   %i.fe = getelementptr inbounds nuw [4 x i8], ptr %i.dz, i64 %.02425.i38.i39.i.epil.init
   %i.ff = load i32, ptr %i.fe, align 4, !tbaa !17

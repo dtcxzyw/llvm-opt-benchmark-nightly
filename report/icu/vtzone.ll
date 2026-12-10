@@ -205,10 +205,11 @@ bb.d:                                             ; preds = %bb.c
   br label %.preheader
 
 .preheader:                                       ; preds = %bb.d, %bb.c
+  %2 = and i64 %indvars.iv, 4294967295
   br label %bb.e
 
 bb.e:                                             ; preds = %.preheader, %bb.e
-  %indvars.iv24 = phi i64 [ %indvars.iv.next25, %bb.e ], [ %indvars.iv, %.preheader ] ; 3 uses
+  %indvars.iv24 = phi i64 [ %2, %.preheader ], [ %indvars.iv.next25, %bb.e ] ; 3 uses
   %indvars.iv.next25 = add nsw i64 %indvars.iv24, -1
   %i.l = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %indvars.iv24
   %i.m = load i32, ptr %i.l, align 4, !tbaa !44
@@ -218,7 +219,8 @@ bb.e:                                             ; preds = %.preheader, %bb.e
   store i16 %i.o, ptr %i.a, align 2, !tbaa !18
   %i.p = call noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeString8doAppendEPKDsii(ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef nonnull %i.a, i32 noundef 0, i32 noundef 1) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %i.q = icmp sgt i64 %indvars.iv24, 0
+  %3 = trunc nuw i64 %indvars.iv24 to i32
+  %i.q = icmp sgt i32 %3, 0
   br i1 %i.q, label %bb.e, label %bb.f, !llvm.loop !83
 
 bb.f:                                             ; preds = %bb.e

@@ -205,14 +205,14 @@ bb.o:                                             ; preds = %bb.n, %bb.j
   br label %.backedge.i.i.i.i
 
 .backedge.i.i.i.i:                                ; preds = %.backedge.i.i.i.i.backedge, %.lr.ph.i.i
-  %i.cc = phi i64 [ %.val6.i.i, %.lr.ph.i.i ], [ %.be, %.backedge.i.i.i.i.backedge ] ; 5 uses
+  %i.cc = phi i64 [ %.val6.i.i, %.lr.ph.i.i ], [ %.be, %.backedge.i.i.i.i.backedge ] ; 6 uses
   %i.cd = phi ptr [ %.val5.i.i, %.lr.ph.i.i ], [ %.be198, %.backedge.i.i.i.i.backedge ] ; 9 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 %i.cc
   %i.cf = icmp samesign eq i64 %i.cc, 0
   br i1 %i.cf, label %.thread.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i:                             ; preds = %.backedge.i.i.i.i, %bb.p
-  %.sroa.02.07.i.i.i.i.i.i.i = phi i64 [ %i.ci, %bb.p ], [ 0, %.backedge.i.i.i.i ] ; 3 uses
+  %.sroa.02.07.i.i.i.i.i.i.i = phi i64 [ %i.ci, %bb.p ], [ 0, %.backedge.i.i.i.i ] ; 4 uses
   %i.cg = phi ptr [ %i.ch, %bb.p ], [ %i.cd, %.backedge.i.i.i.i ] ; 2 uses
   %.val.i.i.i.i.i.i.i = load i8, ptr %i.cg, align 1, !noalias !2064, !noundef !9
   %.not.not.not.i.not.not.not.i.not.not.not.i.not.not.not.i.not.not.not.not.not = icmp ne i8 %.val.i.i.i.i.i.i.i, 44 ; 10 uses
@@ -225,6 +225,8 @@ bb.p:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.cj, label %.loopexit.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i
 
 bb.q:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i
+  %3 = icmp ult i64 %.sroa.02.07.i.i.i.i.i.i.i, %i.cc
+  call void @llvm.assume(i1 %3)
   %i.ck = add nuw i64 %.sroa.02.07.i.i.i.i.i.i.i, 1 ; 2 uses
   %i.cl = sub nuw i64 %i.cc, %i.ck
   %i.cm = getelementptr inbounds nuw i8, ptr %i.cd, i64 %i.ck

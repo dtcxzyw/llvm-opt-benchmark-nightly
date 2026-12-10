@@ -205,10 +205,12 @@ bb.f:                                             ; preds = %.lr.ph178, %.lr.ph
 
 .critedge2.i.preheader:                           ; preds = %.critedge2.i.preheader.loopexit, %.lr.ph65.i
   %.185.lcssa = phi i32 [ %.084, %.lr.ph65.i ], [ %i.bq, %.critedge2.i.preheader.loopexit ]
-  %indvars.iv.i.lcssa = phi i64 [ %.pre-phi.i, %.lr.ph65.i ], [ %indvars.iv.next.i, %.critedge2.i.preheader.loopexit ] ; 2 uses
-  %i.br = add nsw i64 %indvars.iv.i.lcssa, 1
+  %indvars.iv.i.lcssa = phi i64 [ %.pre-phi.i, %.lr.ph65.i ], [ %indvars.iv.next.i, %.critedge2.i.preheader.loopexit ]
+  %4 = shl i64 %indvars.iv.i.lcssa, 32
+  %5 = ashr exact i64 %4, 32                      ; 2 uses
+  %i.br = add nsw i64 %5, 1
   %smax = call i64 @llvm.smax.i64(i64 %i.ba, i64 %i.br) ; 2 uses
-  %indvars.iv.next75.i179 = add nsw i64 %indvars.iv.i.lcssa, 1 ; 2 uses
+  %indvars.iv.next75.i179 = add nsw i64 %5, 1     ; 2 uses
   %i.bs = icmp sgt i64 %i.ba, %indvars.iv.next75.i179
   br i1 %i.bs, label %.lr.ph181, label %find_word_boundaries.exit.thread.loopexit
 

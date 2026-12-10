@@ -141,7 +141,7 @@ bb.h:                                             ; preds = %bb.h, %bb.g
   %i.aj = load ptr, ptr %i.i, align 8, !tbaa !11
   call void %i.aj(ptr noundef %0, i8 noundef signext 48) #4, !inline_history !18
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1 ; 2 uses
-  %3 = icmp samesign ult i64 %i.ah, %indvars.iv.next.i
+  %3 = icmp slt i64 %i.ah, %indvars.iv.next.i
   br i1 %3, label %.lr.ph.i, label %.preheader.i.preheader, !llvm.loop !19
 
 .preheader.i.preheader:                           ; preds = %.lr.ph.i, %.preheader17.i
@@ -478,14 +478,17 @@ bb.av:                                            ; preds = %bb.av, %bb.au
 
 .preheader17.i117:                                ; preds = %bb.av
   %i.fd = ptrtoint ptr %i.fb to i64
-  %i.fe = sub i64 %i.fd, %i.j
+  %i.fe = sub i64 %i.fd, %i.j                     ; 2 uses
   %i.ff = icmp slt i64 %i.fe, 0
   br i1 %i.ff, label %.lr.ph.i121.preheader, label %.preheader.i118.preheader
 
-.lr.ph.i121.preheader:                            ; preds = %.preheader17.i117
+.lr.ph.i121.preheader:                            ; preds = %.preheader17.i117, %.lr.ph.i121.preheader
+  %indvars.iv.i122 = phi i64 [ %indvars.iv.next.i123, %.lr.ph.i121.preheader ], [ 0, %.preheader17.i117 ]
   %i.fg = load ptr, ptr %i.i, align 8, !tbaa !11
   call void %i.fg(ptr noundef %0, i8 noundef signext 48) #4, !inline_history !18
-  br label %.preheader.i118.preheader
+  %indvars.iv.next.i123 = add nsw i64 %indvars.iv.i122, -1 ; 2 uses
+  %4 = icmp slt i64 %i.fe, %indvars.iv.next.i123
+  br i1 %4, label %.lr.ph.i121.preheader, label %.preheader.i118.preheader, !llvm.loop !19
 
 .preheader.i118.preheader:                        ; preds = %.lr.ph.i121.preheader, %.preheader17.i117
   br label %.preheader.i118

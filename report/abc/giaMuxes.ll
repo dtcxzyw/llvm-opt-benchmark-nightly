@@ -205,8 +205,9 @@ bb.w:                                             ; preds = %bb.v, %bb.w
   br label %bb.x
 
 bb.x:                                             ; preds = %.lr.ph, %Vec_StrPush.exit38
-  %indvars.iv49 = phi i64 [ %i.bf, %.lr.ph ], [ %indvars.iv.next50.a, %Vec_StrPush.exit38 ] ; 2 uses
-  %indvars.iv.next50.a = add nsw i64 %indvars.iv49, -1 ; 2 uses
+  %indvars.iv49 = phi i64 [ %i.bf, %.lr.ph ], [ %indvars.iv.next50, %Vec_StrPush.exit38 ] ; 3 uses
+  %3 = trunc nuw i64 %indvars.iv49 to i32
+  %indvars.iv.next50.a = add i64 %indvars.iv49, 4294967295
   %i.bg = and i64 %indvars.iv.next50.a, 4294967295
   %i.bh = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.bg
   %i.bi = load i8, ptr %i.bh, align 1, !tbaa !61
@@ -274,8 +275,8 @@ Vec_StrPush.exit38:                               ; preds = %.Vec_StrPush.exit38
   %i.ca = sext i32 %i.bx to i64
   %i.cb = getelementptr inbounds i8, ptr %i.by, i64 %i.ca
   store i8 %i.bj, ptr %i.cb, align 1, !tbaa !61
-  %3 = trunc nuw i64 %indvars.iv49 to i32
   %4 = icmp sgt i32 %3, 1
+  %indvars.iv.next50 = add nsw i64 %indvars.iv49, -1
   br i1 %4, label %bb.x, label %.loopexit, !llvm.loop !101
 
 .loopexit:                                        ; preds = %Vec_StrPush.exit38, %Vec_StrPush.exit, %.preheader

@@ -202,13 +202,13 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
 define hidden { ptr, i64 } @_ZN4llvh3sys6detail24getHostCPUNameForPowerPCENS_9StringRefE(ptr %0, i64 %1) local_unnamed_addr #2 !guid !232 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 %1 ; 11 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 %1 ; 9 uses
   %.not = icmp eq i64 %1, 0
   br i1 %.not, label %.critedge, label %.lr.ph632.preheader
 
 .lr.ph632.preheader:                              ; preds = %bb.a
   %i.b = ptrtoaddr ptr %0 to i64
-  %i.c = add i64 %1, %i.b                         ; 2 uses
+  %i.c = add i64 %1, %i.b                         ; 4 uses
   br label %.lr.ph632
 
 .lr.ph632:                                        ; preds = %.lr.ph632.preheader, %.critedge10
@@ -254,11 +254,11 @@ bb.g:                                             ; preds = %bb.f
 .lr.ph.preheader:                                 ; preds = %bb.g
   %scevgep = getelementptr i8, ptr %.067630, i64 %i.c
   %i.s = sub i64 0, %.067630639
-  %scevgep640 = getelementptr i8, ptr %scevgep, i64 %i.s ; 3 uses
+  %scevgep640 = getelementptr i8, ptr %scevgep, i64 %i.s
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.critedge2
-  %.2608 = phi ptr [ %i.v, %.critedge2 ], [ %i.q, %.lr.ph.preheader ] ; 4 uses
+  %.2608 = phi ptr [ %i.v, %.critedge2 ], [ %i.q, %.lr.ph.preheader ] ; 6 uses
   %i.t = load i8, ptr %.2608, align 1, !tbaa !190
   switch i8 %i.t, label %.critedge81 [
     i8 32, label %.critedge2
@@ -269,38 +269,48 @@ bb.g:                                             ; preds = %bb.f
 .preheader:                                       ; preds = %.lr.ph
   %.3611 = getelementptr inbounds nuw i8, ptr %.2608, i64 1 ; 3 uses
   %i.u = icmp ult ptr %.3611, %i.a
-  br i1 %i.u, label %.lr.ph613, label %.critedge81
+  br i1 %i.u, label %.lr.ph613.preheader, label %.critedge81
+
+.lr.ph613.preheader:                              ; preds = %.preheader
+  %.2608.lcssa637642 = ptrtoaddr ptr %.2608 to i64
+  %scevgep641 = getelementptr i8, ptr %.2608, i64 %i.c
+  %2 = sub i64 0, %.2608.lcssa637642
+  %scevgep643 = getelementptr i8, ptr %scevgep641, i64 %2 ; 2 uses
+  br label %.lr.ph613
 
 .critedge2:                                       ; preds = %.lr.ph, %.lr.ph
   %i.v = getelementptr inbounds nuw i8, ptr %.2608, i64 1 ; 2 uses
   %i.w = icmp ult ptr %i.v, %i.a
   br i1 %i.w, label %.lr.ph, label %.critedge81, !llvm.loop !227
 
-.lr.ph613:                                        ; preds = %.preheader, %.critedge6.a
-  %.3612 = phi ptr [ %.3.a, %.critedge6.a ], [ %.3611, %.preheader ] ; 34 uses
-  %i.x = load i8, ptr %.3612, align 1, !tbaa !190 ; 2 uses
+.lr.ph613:                                        ; preds = %.lr.ph613.preheader, %.lr.ph616thread-pre-split
+  %.3612 = phi ptr [ %.3, %.lr.ph616thread-pre-split ], [ %.3611, %.lr.ph613.preheader ] ; 36 uses
+  %i.x = load i8, ptr %.3612, align 1, !tbaa !190
   switch i8 %i.x, label %.critedge4.preheader [
-    i8 32, label %.critedge6.a
-    i8 9, label %.critedge6.a
+    i8 32, label %.lr.ph616thread-pre-split
+    i8 9, label %.lr.ph616thread-pre-split
   ]
 
 .critedge4.preheader:                             ; preds = %.lr.ph613
   %i.y = icmp ult ptr %.3612, %i.a
-  br i1 %i.y, label %.lr.ph616, label %._crit_edge.thread
+  br i1 %i.y, label %.critedge6.a, label %._crit_edge.thread
 
-.critedge6.a:                                     ; preds = %.lr.ph613, %.lr.ph613
-  %.3.a = getelementptr inbounds nuw i8, ptr %.3612, i64 1 ; 2 uses
-  %2 = icmp ult ptr %.3.a, %i.a
-  br i1 %2, label %.lr.ph613, label %.critedge81, !llvm.loop !228
-
-.lr.ph616thread-pre-split:                        ; preds = %.critedge4
-  %.pr = load i8, ptr %i.z, align 1, !tbaa !190
+.critedge6.a:                                     ; preds = %.critedge4.preheader
+  %.3612.lcssa645 = ptrtoaddr ptr %.3612 to i64
+  %.3.a = getelementptr i8, ptr %.3612, i64 %i.c
+  %3 = sub i64 0, %.3612.lcssa645
+  %scevgep646 = getelementptr i8, ptr %.3.a, i64 %3 ; 2 uses
   br label %.lr.ph616
 
-.lr.ph616:                                        ; preds = %.critedge4.preheader, %.lr.ph616thread-pre-split
-  %3 = phi i8 [ %.pr, %.lr.ph616thread-pre-split ], [ %i.x, %.critedge4.preheader ]
-  %.4615 = phi ptr [ %i.z, %.lr.ph616thread-pre-split ], [ %.3612, %.critedge4.preheader ] ; 5 uses
-  switch i8 %3, label %.critedge4 [
+.lr.ph616thread-pre-split:                        ; preds = %.lr.ph613, %.lr.ph613
+  %.3 = getelementptr inbounds nuw i8, ptr %.3612, i64 1 ; 2 uses
+  %exitcond.not = icmp eq ptr %.3, %scevgep643
+  br i1 %exitcond.not, label %.critedge81, label %.lr.ph613, !llvm.loop !228
+
+.lr.ph616:                                        ; preds = %.critedge6.a, %.critedge4
+  %.4615 = phi ptr [ %i.z, %.critedge4 ], [ %.3612, %.critedge6.a ] ; 6 uses
+  %4 = load i8, ptr %.4615, align 1, !tbaa !190
+  switch i8 %4, label %.critedge4 [
     i8 32, label %._crit_edge.thread
     i8 9, label %._crit_edge.thread
     i8 44, label %._crit_edge.thread
@@ -308,12 +318,12 @@ bb.g:                                             ; preds = %bb.f
   ]
 
 .critedge4:                                       ; preds = %.lr.ph616
-  %i.z = getelementptr inbounds nuw i8, ptr %.4615, i64 1 ; 3 uses
-  %4 = icmp ult ptr %i.z, %i.a
-  br i1 %4, label %.lr.ph616thread-pre-split, label %._crit_edge.thread, !llvm.loop !229
+  %i.z = getelementptr inbounds nuw i8, ptr %.4615, i64 1 ; 2 uses
+  %exitcond647.not = icmp eq ptr %i.z, %scevgep646
+  br i1 %exitcond647.not, label %._crit_edge.thread, label %.lr.ph616, !llvm.loop !229
 
 ._crit_edge.thread:                               ; preds = %.lr.ph616, %.lr.ph616, %.lr.ph616, %.lr.ph616, %.critedge4, %.critedge4.preheader
-  %.4.lcssa = phi ptr [ %.3612, %.critedge4.preheader ], [ %scevgep640, %.critedge4 ], [ %.4615, %.lr.ph616 ], [ %.4615, %.lr.ph616 ], [ %.4615, %.lr.ph616 ], [ %.4615, %.lr.ph616 ]
+  %.4.lcssa = phi ptr [ %.3612, %.critedge4.preheader ], [ %scevgep646, %.critedge4 ], [ %.4615, %.lr.ph616 ], [ %.4615, %.lr.ph616 ], [ %.4615, %.lr.ph616 ], [ %.4615, %.lr.ph616 ]
   %i.aa = ptrtoint ptr %.4.lcssa to i64
   %i.ab = ptrtoint ptr %.3612 to i64
   %i.ac = sub i64 %i.aa, %i.ab
@@ -327,8 +337,8 @@ bb.g:                                             ; preds = %bb.f
     i64 9, label %_ZNK4llvh9StringRef6equalsES0_.exit157
   ]
 
-.critedge81:                                      ; preds = %.critedge2, %.lr.ph, %.critedge6.a, %bb.g, %.preheader, %bb.c, %bb.d, %bb.f, %bb.e, %bb.b, %.lr.ph632
-  %.5 = phi ptr [ %spec.select, %.lr.ph632 ], [ %i.i, %bb.c ], [ %scevgep640, %.critedge6.a ], [ %spec.select, %bb.b ], [ %i.m, %bb.f ], [ %i.m, %bb.e ], [ %i.i, %bb.d ], [ %.3611, %.preheader ], [ %i.q, %bb.g ], [ %scevgep640, %.critedge2 ], [ %.2608, %.lr.ph ] ; 5 uses
+.critedge81:                                      ; preds = %.critedge2, %.lr.ph, %.lr.ph616thread-pre-split, %bb.g, %.preheader, %bb.c, %bb.d, %bb.f, %bb.e, %bb.b, %.lr.ph632
+  %.5 = phi ptr [ %spec.select, %.lr.ph632 ], [ %i.i, %bb.c ], [ %scevgep643, %.lr.ph616thread-pre-split ], [ %spec.select, %bb.b ], [ %i.m, %bb.f ], [ %i.m, %bb.e ], [ %i.i, %bb.d ], [ %.3611, %.preheader ], [ %i.q, %bb.g ], [ %scevgep640, %.critedge2 ], [ %.2608, %.lr.ph ] ; 5 uses
   %i.ad = icmp ult ptr %.5, %i.a
   br i1 %i.ad, label %.lr.ph626.preheader, label %.critedge10
 

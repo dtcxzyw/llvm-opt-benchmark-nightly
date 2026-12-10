@@ -205,6 +205,7 @@ bb.je:                                            ; preds = %bb.jd, %skl_allocat
   br i1 %exitcond.not.i.i, label %.peel.next.i.i, label %bb.im, !llvm.loop !128
 
 .peel.next.i.i:                                   ; preds = %bb.je
+  %6 = trunc i64 %indvars.iv.i.i90 to i32
   %i.amc = icmp ne i16 %.sroa.19.4.i.i, 0
   %i.amd = icmp ne i64 %.sroa.0.2.i.i, 0
   %i.ame = select i1 %i.amc, i1 true, i1 %i.amd
@@ -264,12 +265,16 @@ dev_name.exit278.i.i:                             ; preds = %bb.jj, %__drm_to_de
 
 bb.jk:                                            ; preds = %dev_name.exit278.i.i, %.peel.next.i.i
   %i.amw = load i8, ptr %i.afh, align 8
-  %6 = zext i8 %i.amw to i64
-  %i.amx = icmp ult i64 %indvars.iv.i.i90, %6
-  br i1 %i.amx, label %.preheader317.i.i, label %.preheader.i.i92.preheader
+  %7 = zext i8 %i.amw to i32
+  %i.amx = icmp samesign ult i32 %6, %7
+  br i1 %i.amx, label %.preheader317.lr.ph.i.i, label %.preheader.i.i92.preheader
 
-.preheader317.i.i:                                ; preds = %bb.jk, %bb.jt
-  %indvars.iv353.i.i = phi i64 [ %indvars.iv.next354.i.i, %bb.jt ], [ %indvars.iv.i.i90, %bb.jk ] ; 4 uses
+.preheader317.lr.ph.i.i:                          ; preds = %bb.jk
+  %8 = and i64 %indvars.iv.i.i90, 4294967295
+  br label %.preheader317.i.i
+
+.preheader317.i.i:                                ; preds = %bb.jt, %.preheader317.lr.ph.i.i
+  %indvars.iv353.i.i = phi i64 [ %8, %.preheader317.lr.ph.i.i ], [ %indvars.iv.next354.i.i, %bb.jt ] ; 4 uses
   br label %bb.jl
 
 bb.jl:                                            ; preds = %bb.js, %.preheader317.i.i

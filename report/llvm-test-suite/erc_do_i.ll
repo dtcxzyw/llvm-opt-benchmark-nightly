@@ -165,7 +165,7 @@ bb.b:                                             ; preds = %.preheader273, %.lo
 
 .lr.ph355:                                        ; preds = %.preheader272.preheader, %.preheader272
   %indvars.iv.next354 = phi i64 [ %indvars.iv.next, %.preheader272 ], [ %indvars.iv.next352, %.preheader272.preheader ] ; 3 uses
-  %indvars.iv353 = phi i64 [ %indvars.iv.next354, %.preheader272 ], [ %i.ak, %.preheader272.preheader ] ; 3 uses
+  %indvars.iv353 = phi i64 [ %indvars.iv.next354, %.preheader272 ], [ %i.ak, %.preheader272.preheader ] ; 2 uses
   %i.ao = mul nsw i64 %indvars.iv.next354, %i.o
   %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %i.ao
   %i.ap = load i32, ptr %gep, align 4, !tbaa !7
@@ -342,16 +342,20 @@ bb.ad:                                            ; preds = %bb.ab, %bb.ac
   br i1 %i.bu, label %.lr.ph, label %.loopexit, !llvm.loop !51
 
 .thread:                                          ; preds = %.lr.ph355
-  %i.bv = trunc nsw i64 %indvars.iv353 to i32     ; 4 uses
+  %i.bv = trunc i64 %indvars.iv353 to i32         ; 5 uses
   %i.bw = icmp eq i32 %.0201282, 0
   br i1 %i.bw, label %.preheader, label %bb.bg
 
 .preheader:                                       ; preds = %.thread
-  %i.bx = icmp sgt i64 %indvars.iv353, -1
-  br i1 %i.bx, label %.lr.ph281, label %._crit_edge
+  %i.bx = icmp sgt i32 %i.bv, -1
+  br i1 %i.bx, label %.lr.ph281.preheader, label %._crit_edge
 
-.lr.ph281:                                        ; preds = %.preheader, %bb.bf
-  %indvars.iv295 = phi i64 [ %indvars.iv.next296, %bb.bf ], [ %indvars.iv353, %.preheader ] ; 8 uses
+.lr.ph281.preheader:                              ; preds = %.preheader
+  %6 = and i64 %indvars.iv353, 2147483647
+  br label %.lr.ph281
+
+.lr.ph281:                                        ; preds = %.lr.ph281.preheader, %bb.bf
+  %indvars.iv295 = phi i64 [ %6, %.lr.ph281.preheader ], [ %indvars.iv.next296, %bb.bf ] ; 8 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
   %.not266 = icmp eq i64 %indvars.iv295, 0        ; 2 uses
   %i.by = icmp slt i64 %indvars.iv295, %i.q       ; 2 uses

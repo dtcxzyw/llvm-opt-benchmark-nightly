@@ -6,15 +6,17 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-pc-linux-gnu"
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define range(i32 0, -2147483648) i32 @uprv_itou_78(ptr nofree noundef captures(none) %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4) local_unnamed_addr #0 {
+define i32 @uprv_itou_78(ptr nofree noundef captures(none) %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4) local_unnamed_addr #0 {
 bb.a:
   %i.a = sext i32 %1 to i64
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %indvars.iv47 = phi i64 [ %indvars.iv.next48, %bb.b ], [ 1, %bb.a ] ; 6 uses
+  %indvars.iv51.in = phi i32 [ %indvars.iv51, %bb.b ], [ %4, %bb.a ]
+  %indvars.iv47 = phi i64 [ %indvars.iv.next48, %bb.b ], [ 1, %bb.a ] ; 7 uses
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 3 uses
   %.035 = phi i32 [ %i.g, %bb.b ], [ %2, %bb.a ]  ; 3 uses
+  %indvars.iv51 = add i32 %indvars.iv51.in, -1    ; 2 uses
   %i.b = urem i32 %.035, %3                       ; 2 uses
   %i.c = icmp slt i32 %i.b, 10
   %.v = select i1 %i.c, i32 48, i32 55
@@ -36,20 +38,24 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   br i1 %i.l, label %iter.check, label %._crit_edge
 
 iter.check:                                       ; preds = %.preheader
-  %wide.trip.count = zext nneg i32 %4 to i64      ; 2 uses
-  %5 = xor i64 %indvars.iv, -1
-  %i.m = add nsw i64 %5, %wide.trip.count         ; 7 uses
-  %min.iters.check = icmp ult i64 %i.m, 4
+  %5 = trunc i64 %indvars.iv47 to i32
+  %6 = add i32 %indvars.iv51, %5                  ; 4 uses
+  %7 = add i32 %4, -2
+  %8 = trunc i64 %indvars.iv to i32
+  %9 = sub i32 %7, %8                             ; 3 uses
+  %10 = zext i32 %9 to i64
+  %i.m = add nuw nsw i64 %10, 1                   ; 5 uses
+  %min.iters.check = icmp ult i32 %9, 3
   br i1 %min.iters.check, label %.lr.ph.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
-  %min.iters.check59 = icmp ult i64 %i.m, 16
+  %min.iters.check59 = icmp ult i32 %9, 15
   br i1 %min.iters.check59, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.n = and i64 %i.m, 12
-  %n.vec = and i64 %i.m, -16                      ; 4 uses
-  %i.o = add i64 %indvars.iv47, %n.vec
+  %n.vec = and i64 %i.m, 8589934576               ; 4 uses
+  %i.o = add nuw i64 %indvars.iv47, %n.vec
   %i.p = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %indvars.iv47
   br label %vector.body
 
@@ -73,8 +79,8 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %n.vec60 = and i64 %i.m, -4                     ; 3 uses
-  %i.t = add i64 %indvars.iv47, %n.vec60
+  %n.vec60 = and i64 %i.m, 8589934588             ; 3 uses
+  %i.t = add nuw i64 %indvars.iv47, %n.vec60
   %i.u = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %indvars.iv47
   br label %vec.epilog.vector.body
 
@@ -99,11 +105,12 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %indvars.iv.next50 = add nuw nsw i64 %indvars.iv49, 1 ; 2 uses
   %i.x = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %indvars.iv49
   store i16 48, ptr %i.x, align 2, !tbaa !14
-  %exitcond.not = icmp eq i64 %indvars.iv.next50, %wide.trip.count
+  %lftr.wideiv = trunc i64 %indvars.iv.next50 to i32
+  %exitcond.not = icmp eq i32 %6, %lftr.wideiv
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !11
 
 ._crit_edge:                                      ; preds = %.lr.ph, %middle.block, %vec.epilog.middle.block, %.preheader
-  %.1.lcssa = phi i32 [ %i.k, %.preheader ], [ %4, %middle.block ], [ %4, %vec.epilog.middle.block ], [ %4, %.lr.ph ] ; 5 uses
+  %.1.lcssa = phi i32 [ %i.k, %.preheader ], [ %6, %middle.block ], [ %6, %vec.epilog.middle.block ], [ %6, %.lr.ph ] ; 5 uses
   %i.y = icmp slt i32 %.1.lcssa, %1
   br i1 %i.y, label %bb.c, label %bb.d
 
@@ -119,9 +126,9 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge
   br i1 %.not, label %._crit_edge44, label %.lr.ph43.preheader
 
 .lr.ph43.preheader:                               ; preds = %bb.d
-  %6 = zext nneg i32 %.1.lcssa to i64
+  %11 = sext i32 %.1.lcssa to i64
   %wide.trip.count55 = zext nneg i32 %i.ab to i64 ; 2 uses
-  %i.ac = getelementptr [2 x i8], ptr %0, i64 %6  ; 3 uses
+  %i.ac = getelementptr [2 x i8], ptr %0, i64 %11 ; 3 uses
   %xtraiter = and i64 %wide.trip.count55, 1
   %i.ad = icmp eq i32 %i.ab, 1
   br i1 %i.ad, label %.lr.ph43.epil.preheader, label %.lr.ph43.preheader.new

@@ -205,11 +205,11 @@ bb.b:                                             ; preds = %.lr.ph
   br label %.critedge4, !llvm.loop !101
 
 .critedge4:                                       ; preds = %.critedge2, %.preheader235, %.preheader235.preheader, %..critedge4.loopexit_crit_edge, %bb.a, %bb.b
-  %.0191258 = phi ptr [ %.0191259, %bb.b ], [ %i.b, %bb.a ], [ %.0191259, %.preheader235.preheader ], [ %.0191259, %.preheader235 ], [ %.0191259, %..critedge4.loopexit_crit_edge ], [ %scevgep, %.critedge2 ] ; 8 uses
+  %.0191258 = phi ptr [ %.0191259, %bb.b ], [ %i.b, %bb.a ], [ %.0191259, %.preheader235.preheader ], [ %.0191259, %.preheader235 ], [ %.0191259, %..critedge4.loopexit_crit_edge ], [ %scevgep, %.critedge2 ] ; 7 uses
   %i.p = phi i1 [ true, %bb.b ], [ false, %bb.a ], [ true, %.preheader235.preheader ], [ true, %.preheader235 ], [ true, %..critedge4.loopexit_crit_edge ], [ false, %.critedge2 ]
   %.1 = phi ptr [ %.0191259, %bb.b ], [ %i.b, %bb.a ], [ %i.i, %.preheader235.preheader ], [ %i.k, %.preheader235 ], [ %i.m, %..critedge4.loopexit_crit_edge ], [ %scevgep, %.critedge2 ] ; 2 uses
   %.not130 = phi i1 [ true, %bb.b ], [ true, %bb.a ], [ false, %.preheader235.preheader ], [ false, %.preheader235 ], [ false, %..critedge4.loopexit_crit_edge ], [ true, %.critedge2 ] ; 2 uses
-  %.0191258318 = ptrtoaddr ptr %.0191258 to i64   ; 2 uses
+  %.0191258318 = ptrtoaddr ptr %.0191258 to i64
   %i.q = icmp ult ptr %.1, %1
   br i1 %i.q, label %.lr.ph262, label %.critedge6
 
@@ -314,7 +314,7 @@ bb.f:                                             ; preds = %.loopexit
   br i1 %i.aj, label %.lr.ph429, label %.critedge24thread-pre-split, !llvm.loop !0
 
 .lr.ph429:                                        ; preds = %.preheader.i.preheader, %.preheader.i
-  %.1.i428 = phi ptr [ %i.ao, %.preheader.i ], [ %.0191258, %.preheader.i.preheader ] ; 3 uses
+  %.1.i428 = phi ptr [ %i.ao, %.preheader.i ], [ %.0191258, %.preheader.i.preheader ] ; 5 uses
   %.044.i427 = phi i32 [ %i.aq, %.preheader.i ], [ 0, %.preheader.i.preheader ] ; 3 uses
   %i.ak = load i8, ptr %.1.i428, align 1, !tbaa !29 ; 2 uses
   %i.al = add i8 %i.ak, -48
@@ -335,8 +335,9 @@ bb.g:                                             ; preds = %.lr.ph429
   br label %bb.s
 
 .lr.ph273.preheader:                              ; preds = %.lr.ph429
-  %i.as = sub i64 %i.a, %.0191258318
-  %scevgep321 = getelementptr i8, ptr %.0191258, i64 %i.as
+  %.1.i.lcssa322 = ptrtoaddr ptr %.1.i428 to i64
+  %i.as = sub i64 %i.a, %.1.i.lcssa322
+  %scevgep321 = getelementptr i8, ptr %.1.i428, i64 %i.as
   br label %.lr.ph273
 
 bb.h:                                             ; preds = %.loopexit, %bb.f

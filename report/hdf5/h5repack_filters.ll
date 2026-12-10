@@ -204,14 +204,15 @@ bb.t:                                             ; preds = %bb.s
 .lr.ph88.i:                                       ; preds = %bb.t
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bk, i64 6504 ; 6 uses
   %wide.trip.count103.i = zext nneg i32 %i.bp to i64 ; 5 uses
-  %min.iters.check = icmp ult i32 %i.bp, 18
+  %min.iters.check = icmp ult i32 %i.bp, 16
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph88.i
-  %i.bu = mul nsw i64 %indvars.iv.i.i, -6776
-  %i.bv = add i64 %i.bu, %i.g
-  %7 = sub i64 %i.bj, %i.bv
-  %diff.check = icmp ugt i64 %7, -32
+  %i.bu = mul i64 %indvars.iv.i.i, -6776
+  %7 = sub i64 %i.g, %i.bj
+  %i.bv = add i64 %i.bu, %7
+  %8 = add i64 %i.bv, -1
+  %diff.check = icmp ult i64 %8, 31
   br i1 %diff.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck

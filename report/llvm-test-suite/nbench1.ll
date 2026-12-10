@@ -205,8 +205,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %._crit_edge.i, %bb.a
-  %indvars.iv = phi i64 [ %indvars.iv.next, %._crit_edge.i ], [ 1, %bb.a ] ; 6 uses
-  %.028 = phi i64 [ %i.u, %._crit_edge.i ], [ 0, %bb.a ] ; 18 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %._crit_edge.i ], [ 1, %bb.a ] ; 4 uses
+  %.028 = phi i64 [ %i.u, %._crit_edge.i ], [ 0, %bb.a ] ; 17 uses
   %.063.i = phi i64 [ %.164.lcssa.i, %._crit_edge.i ], [ 0, %bb.a ] ; 4 uses
   %i.e = tail call i32 @abs_randwc(i32 noundef 76) #11
   %i.f = trunc i32 %i.e to i8
@@ -243,7 +243,7 @@ bb.b:                                             ; preds = %._crit_edge.i, %bb.
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i, %bb.b
   %.164.lcssa.i = phi i64 [ %i.i, %bb.b ], [ %.164.i, %.lr.ph.i ]
-  %i.u = add i64 %.028, 1                         ; 10 uses
+  %i.u = add i64 %.028, 1                         ; 13 uses
   %indvars.iv.next = add i64 %indvars.iv, 1
   br i1 %.not.i, label %bb.b, label %.preheader73.i, !llvm.loop !146
 
@@ -367,8 +367,9 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge8
   br i1 %.not98.i, label %LoadStringArray.exit, label %.lr.ph88.i.preheader
 
 .lr.ph88.i.preheader:                             ; preds = %bb.d
+  %3 = add i64 %indvars.iv, -1
   %xtraiter = and i64 %indvars.iv, 3              ; 3 uses
-  %i.bc = icmp ult i64 %.028, 3
+  %i.bc = icmp ult i64 %3, 3
   br i1 %i.bc, label %.lr.ph88.i.epil.preheader, label %.lr.ph88.i.preheader.new
 
 .lr.ph88.i.preheader.new:                         ; preds = %.lr.ph88.i.preheader
@@ -406,13 +407,13 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge8
   br i1 %i.v, label %.lr.ph91.i.preheader.preheader, label %LoadStringArray.exit
 
 .lr.ph91.i.preheader.preheader:                   ; preds = %.preheader.i
-  %min.iters.check67 = icmp ult i64 %indvars.iv, 8
+  %min.iters.check67 = icmp ult i64 %i.u, 8
   %i.bk = and i64 %.028, 4294967295
   %i.bl = icmp eq i64 %i.bk, 4294967295
   %i.bm = icmp ugt i64 %.028, 4294967295
   %i.bn = or i1 %i.bl, %i.bm
-  %n.vec69 = and i64 %indvars.iv, -4              ; 3 uses
-  %cmp.n76 = icmp eq i64 %indvars.iv, %n.vec69
+  %n.vec69 = and i64 %i.u, 8589934588             ; 3 uses
+  %cmp.n76 = icmp eq i64 %i.u, %n.vec69
   br label %.lr.ph91.i.preheader
 
 .lr.ph88.i:                                       ; preds = %.lr.ph88.i, %.lr.ph88.i.preheader.new
@@ -815,7 +816,7 @@ StrHeapSort.exit.loopexit:                        ; preds = %stradjust.exit49.i
   br i1 %exitcond43.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !166
 
 ._crit_edge:                                      ; preds = %StrHeapSort.exit.loopexit, %.lr.ph, %LoadStringArray.exit
-  %i.ho = phi i64 [ %i.de, %.lr.ph ], [ %i.dd, %LoadStringArray.exit ], [ %i.de, %StrHeapSort.exit.loopexit ]
+  %i.ho = phi i64 [ %i.dd, %LoadStringArray.exit ], [ %i.de, %.lr.ph ], [ %i.de, %StrHeapSort.exit.loopexit ]
   %i.hp = call i64 @StopStopwatch(i64 noundef %i.ho) #11
   call void @FreeMemory(ptr noundef %i.ba, ptr noundef nonnull %i.c) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #11

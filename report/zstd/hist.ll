@@ -74,7 +74,7 @@ bb.b:                                             ; preds = %bb.a
 
 .preheader:                                       ; preds = %.lr.ph, %.preheader
   %.027 = phi i32 [ %i.q, %.preheader ], [ %i.b, %.lr.ph ] ; 4 uses
-  %i.n = zext i32 %.027 to i64                    ; 3 uses
+  %i.n = zext i32 %.027 to i64
   %i.o = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.n
   %i.p = load i32, ptr %i.o, align 4, !tbaa !11
   %.not = icmp eq i32 %i.p, 0
@@ -83,12 +83,14 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %.preheader
   store i32 %.027, ptr %1, align 4, !tbaa !11
-  %4 = add nuw nsw i64 %i.n, 1                    ; 2 uses
-  %min.iters.check = icmp ult i32 %.027, 7
+  %4 = add i32 %.027, 1                           ; 2 uses
+  %umax = tail call i32 @llvm.umax.i32(i32 %4, i32 1)
+  %wide.trip.count = zext i32 %umax to i64        ; 3 uses
+  %min.iters.check = icmp ult i32 %4, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %bb.c
-  %n.vec = and i64 %4, 8589934584                 ; 3 uses
+  %n.vec = and i64 %wide.trip.count, 4294967288   ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -108,7 +110,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 middle.block:                                     ; preds = %vector.body
   %rdx.minmax = tail call <4 x i32> @llvm.umax.v4i32(<4 x i32> %i.t, <4 x i32> %i.u)
   %i.w = tail call i32 @llvm.vector.reduce.umax.v4i32(<4 x i32> %rdx.minmax) ; 2 uses
-  %cmp.n = icmp eq i64 %4, %n.vec
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
   br i1 %cmp.n, label %.loopexit, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %bb.c, %middle.block
@@ -117,14 +119,14 @@ scalar.ph.preheader:                              ; preds = %bb.c, %middle.block
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
-  %indvars.iv = phi i64 [ %indvars.iv.next, %scalar.ph ], [ %indvars.iv.ph, %scalar.ph.preheader ] ; 3 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %scalar.ph ], [ %indvars.iv.ph, %scalar.ph.preheader ] ; 2 uses
   %.02634 = phi i32 [ %spec.select, %scalar.ph ], [ %.02634.ph, %scalar.ph.preheader ]
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv
   %i.y = load i32, ptr %i.x, align 4, !tbaa !11
   %spec.select = tail call i32 @llvm.umax.i32(i32 %i.y, i32 %.02634) ; 2 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
-  %.not31.not = icmp samesign ult i64 %indvars.iv, %i.n
-  br i1 %.not31.not, label %scalar.ph, label %.loopexit, !llvm.loop !17
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %exitcond = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  br i1 %exitcond, label %.loopexit, label %scalar.ph, !llvm.loop !17
 
 .loopexit:                                        ; preds = %scalar.ph, %middle.block, %bb.b
   %.029 = phi i32 [ 0, %bb.b ], [ %i.w, %middle.block ], [ %spec.select, %scalar.ph ]
@@ -168,7 +170,7 @@ bb.c:                                             ; preds = %bb.b
 
 .preheader.i:                                     ; preds = %.lr.ph.i, %.preheader.i
   %.027.i = phi i32 [ %i.r, %.preheader.i ], [ %i.c, %.lr.ph.i ] ; 4 uses
-  %i.o = zext i32 %.027.i to i64                  ; 3 uses
+  %i.o = zext i32 %.027.i to i64
   %i.p = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.o
   %i.q = load i32, ptr %i.p, align 4, !tbaa !11
   %.not.i = icmp eq i32 %i.q, 0
@@ -177,12 +179,14 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %.preheader.i
   store i32 %.027.i, ptr %1, align 4, !tbaa !11
-  %6 = add nuw nsw i64 %i.o, 1                    ; 2 uses
-  %min.iters.check = icmp ult i32 %.027.i, 7
+  %6 = add i32 %.027.i, 1                         ; 2 uses
+  %umax.i = tail call i32 @llvm.umax.i32(i32 %6, i32 1)
+  %wide.trip.count.i = zext i32 %umax.i to i64    ; 3 uses
+  %min.iters.check = icmp ult i32 %6, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %bb.d
-  %n.vec = and i64 %6, 8589934584                 ; 3 uses
+  %n.vec = and i64 %wide.trip.count.i, 4294967288 ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -202,7 +206,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 middle.block:                                     ; preds = %vector.body
   %rdx.minmax = tail call <4 x i32> @llvm.umax.v4i32(<4 x i32> %i.u, <4 x i32> %i.v)
   %i.x = tail call i32 @llvm.vector.reduce.umax.v4i32(<4 x i32> %rdx.minmax) ; 2 uses
-  %cmp.n = icmp eq i64 %6, %n.vec
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count.i
   br i1 %cmp.n, label %HIST_count_simple.exit.loopexit, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %bb.d, %middle.block
@@ -211,13 +215,13 @@ scalar.ph.preheader:                              ; preds = %bb.d, %middle.block
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %scalar.ph ], [ %indvars.iv.i.ph, %scalar.ph.preheader ] ; 3 uses
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %scalar.ph ], [ %indvars.iv.i.ph, %scalar.ph.preheader ] ; 2 uses
   %.02634.i = phi i32 [ %spec.select.i, %scalar.ph ], [ %.02634.i.ph, %scalar.ph.preheader ]
   %i.y = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv.i
   %i.z = load i32, ptr %i.y, align 4, !tbaa !11
   %spec.select.i = tail call i32 @llvm.umax.i32(i32 %i.z, i32 %.02634.i) ; 2 uses
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1
-  %exitcond.not = icmp eq i64 %indvars.iv.i, %i.o
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
+  %exitcond.not = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
   br i1 %exitcond.not, label %HIST_count_simple.exit.loopexit, label %scalar.ph, !llvm.loop !19
 
 HIST_count_simple.exit.loopexit:                  ; preds = %scalar.ph, %middle.block
@@ -586,7 +590,7 @@ bb.g:                                             ; preds = %bb.f
 
 .preheader.i.i:                                   ; preds = %.lr.ph.i.i, %.preheader.i.i
   %.027.i.i = phi i32 [ %i.t, %.preheader.i.i ], [ 255, %.lr.ph.i.i ] ; 4 uses
-  %i.q = zext i32 %.027.i.i to i64                ; 3 uses
+  %i.q = zext i32 %.027.i.i to i64
   %i.r = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.q
   %i.s = load i32, ptr %i.r, align 4, !tbaa !11
   %.not.i.i = icmp eq i32 %i.s, 0
@@ -595,12 +599,14 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %.preheader.i.i
   store i32 %.027.i.i, ptr %1, align 4, !tbaa !11
-  %6 = add nuw nsw i64 %i.q, 1                    ; 2 uses
-  %min.iters.check = icmp ult i32 %.027.i.i, 7
+  %6 = add i32 %.027.i.i, 1                       ; 2 uses
+  %umax.i.i = tail call i32 @llvm.umax.i32(i32 %6, i32 1)
+  %wide.trip.count.i.i = zext i32 %umax.i.i to i64 ; 3 uses
+  %min.iters.check = icmp ult i32 %6, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %bb.h
-  %n.vec = and i64 %6, 8589934584                 ; 3 uses
+  %n.vec = and i64 %wide.trip.count.i.i, 4294967288 ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -620,7 +626,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 middle.block:                                     ; preds = %vector.body
   %rdx.minmax = tail call <4 x i32> @llvm.umax.v4i32(<4 x i32> %i.w, <4 x i32> %i.x)
   %i.z = tail call i32 @llvm.vector.reduce.umax.v4i32(<4 x i32> %rdx.minmax) ; 2 uses
-  %cmp.n = icmp eq i64 %6, %n.vec
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count.i.i
   br i1 %cmp.n, label %HIST_count_simple.exit.loopexit.i, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %bb.h, %middle.block
@@ -629,13 +635,13 @@ scalar.ph.preheader:                              ; preds = %bb.h, %middle.block
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
-  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %scalar.ph ], [ %indvars.iv.i.i.ph, %scalar.ph.preheader ] ; 3 uses
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %scalar.ph ], [ %indvars.iv.i.i.ph, %scalar.ph.preheader ] ; 2 uses
   %.02634.i.i = phi i32 [ %spec.select.i.i, %scalar.ph ], [ %.02634.i.i.ph, %scalar.ph.preheader ]
   %i.aa = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv.i.i
   %i.ab = load i32, ptr %i.aa, align 4, !tbaa !11
   %spec.select.i.i = tail call i32 @llvm.umax.i32(i32 %i.ab, i32 %.02634.i.i) ; 2 uses
-  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1
-  %exitcond.not.i = icmp eq i64 %indvars.iv.i.i, %i.q
+  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i.i, %wide.trip.count.i.i
   br i1 %exitcond.not.i, label %HIST_count_simple.exit.loopexit.i, label %scalar.ph, !llvm.loop !27
 
 HIST_count_simple.exit.loopexit.i:                ; preds = %scalar.ph, %middle.block
@@ -688,7 +694,7 @@ bb.c:                                             ; preds = %bb.b
 
 .preheader.i.i:                                   ; preds = %.lr.ph.i.i, %.preheader.i.i
   %.027.i.i = phi i32 [ %i.s, %.preheader.i.i ], [ %i.d, %.lr.ph.i.i ] ; 4 uses
-  %i.p = zext i32 %.027.i.i to i64                ; 3 uses
+  %i.p = zext i32 %.027.i.i to i64
   %i.q = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.p
   %i.r = load i32, ptr %i.q, align 4, !tbaa !11
   %.not.i.i = icmp eq i32 %i.r, 0
@@ -697,12 +703,14 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %.preheader.i.i
   store i32 %.027.i.i, ptr %1, align 4, !tbaa !11
-  %4 = add nuw nsw i64 %i.p, 1                    ; 2 uses
-  %min.iters.check = icmp ult i32 %.027.i.i, 7
+  %4 = add i32 %.027.i.i, 1                       ; 2 uses
+  %umax.i.i = tail call i32 @llvm.umax.i32(i32 %4, i32 1)
+  %wide.trip.count.i.i = zext i32 %umax.i.i to i64 ; 3 uses
+  %min.iters.check = icmp ult i32 %4, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %bb.d
-  %n.vec = and i64 %4, 8589934584                 ; 3 uses
+  %n.vec = and i64 %wide.trip.count.i.i, 4294967288 ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -722,7 +730,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 middle.block:                                     ; preds = %vector.body
   %rdx.minmax = tail call <4 x i32> @llvm.umax.v4i32(<4 x i32> %i.v, <4 x i32> %i.w)
   %i.y = tail call i32 @llvm.vector.reduce.umax.v4i32(<4 x i32> %rdx.minmax) ; 2 uses
-  %cmp.n = icmp eq i64 %4, %n.vec
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count.i.i
   br i1 %cmp.n, label %HIST_count_simple.exit.loopexit.i, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %bb.d, %middle.block
@@ -731,13 +739,13 @@ scalar.ph.preheader:                              ; preds = %bb.d, %middle.block
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
-  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %scalar.ph ], [ %indvars.iv.i.i.ph, %scalar.ph.preheader ] ; 3 uses
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %scalar.ph ], [ %indvars.iv.i.i.ph, %scalar.ph.preheader ] ; 2 uses
   %.02634.i.i = phi i32 [ %spec.select.i.i, %scalar.ph ], [ %.02634.i.i.ph, %scalar.ph.preheader ]
   %i.z = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv.i.i
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !11
   %spec.select.i.i = tail call i32 @llvm.umax.i32(i32 %i.aa, i32 %.02634.i.i) ; 2 uses
-  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1
-  %exitcond.not.i = icmp eq i64 %indvars.iv.i.i, %i.p
+  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i.i, %wide.trip.count.i.i
   br i1 %exitcond.not.i, label %HIST_count_simple.exit.loopexit.i, label %scalar.ph, !llvm.loop !29
 
 HIST_count_simple.exit.loopexit.i:                ; preds = %scalar.ph, %middle.block
@@ -797,7 +805,7 @@ bb.e:                                             ; preds = %bb.d
 
 .preheader.i.i.i:                                 ; preds = %.lr.ph.i.i.i, %.preheader.i.i.i
   %.027.i.i.i = phi i32 [ %i.r, %.preheader.i.i.i ], [ 255, %.lr.ph.i.i.i ] ; 4 uses
-  %i.o = zext i32 %.027.i.i.i to i64              ; 3 uses
+  %i.o = zext i32 %.027.i.i.i to i64
   %i.p = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.o
   %i.q = load i32, ptr %i.p, align 4, !tbaa !11
   %.not.i.i.i = icmp eq i32 %i.q, 0
@@ -806,12 +814,14 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %.preheader.i.i.i
   store i32 %.027.i.i.i, ptr %1, align 4, !tbaa !11
-  %4 = add nuw nsw i64 %i.o, 1                    ; 2 uses
-  %min.iters.check = icmp ult i32 %.027.i.i.i, 7
+  %4 = add i32 %.027.i.i.i, 1                     ; 2 uses
+  %umax.i.i.i = tail call i32 @llvm.umax.i32(i32 %4, i32 1)
+  %wide.trip.count.i.i.i = zext i32 %umax.i.i.i to i64 ; 3 uses
+  %min.iters.check = icmp ult i32 %4, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %bb.f
-  %n.vec = and i64 %4, 8589934584                 ; 3 uses
+  %n.vec = and i64 %wide.trip.count.i.i.i, 4294967288 ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -831,7 +841,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 middle.block:                                     ; preds = %vector.body
   %rdx.minmax = tail call <4 x i32> @llvm.umax.v4i32(<4 x i32> %i.u, <4 x i32> %i.v)
   %i.x = tail call i32 @llvm.vector.reduce.umax.v4i32(<4 x i32> %rdx.minmax) ; 2 uses
-  %cmp.n = icmp eq i64 %4, %n.vec
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count.i.i.i
   br i1 %cmp.n, label %HIST_count_simple.exit.loopexit.i.i, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %bb.f, %middle.block
@@ -840,13 +850,13 @@ scalar.ph.preheader:                              ; preds = %bb.f, %middle.block
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
-  %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %scalar.ph ], [ %indvars.iv.i.i.i.ph, %scalar.ph.preheader ] ; 3 uses
+  %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %scalar.ph ], [ %indvars.iv.i.i.i.ph, %scalar.ph.preheader ] ; 2 uses
   %.02634.i.i.i = phi i32 [ %spec.select.i.i.i, %scalar.ph ], [ %.02634.i.i.i.ph, %scalar.ph.preheader ]
   %i.y = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv.i.i.i
   %i.z = load i32, ptr %i.y, align 4, !tbaa !11
   %spec.select.i.i.i = tail call i32 @llvm.umax.i32(i32 %i.z, i32 %.02634.i.i.i) ; 2 uses
-  %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1
-  %exitcond.not.i.i = icmp eq i64 %indvars.iv.i.i.i, %i.o
+  %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
+  %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %wide.trip.count.i.i.i
   br i1 %exitcond.not.i.i, label %HIST_count_simple.exit.loopexit.i.i, label %scalar.ph, !llvm.loop !31
 
 HIST_count_simple.exit.loopexit.i.i:              ; preds = %scalar.ph, %middle.block

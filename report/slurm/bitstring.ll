@@ -202,13 +202,13 @@ bb.a:
   br i1 %i.c, label %.lr.ph, label %.outer._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a, %.outer
-  %i.d = phi i64 [ %i.ao, %.outer ], [ %i.b, %bb.a ] ; 3 uses
-  %.035.ph46 = phi i64 [ %.pre-phi, %.outer ], [ 0, %bb.a ]
+  %i.d = phi i64 [ %i.ao, %.outer ], [ %i.b, %bb.a ] ; 4 uses
+  %.035.ph46 = phi i64 [ %6, %.outer ], [ 0, %bb.a ]
   %.036.ph45 = phi ptr [ %.137, %.outer ], [ @.str.4, %bb.a ] ; 3 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.c
-  %.03544 = phi i64 [ %.035.ph46, %.lr.ph ], [ %i.l, %bb.c ] ; 9 uses
+  %.03544 = phi i64 [ %.035.ph46, %.lr.ph ], [ %i.l, %bb.c ] ; 10 uses
   %i.e = ashr i64 %.03544, 6
   %i.f = add nsw i64 %i.e, 2                      ; 2 uses
   %i.g = shl i64 %i.f, 32
@@ -230,20 +230,23 @@ bb.d:                                             ; preds = %bb.b
   %i.q = shl nuw i64 1, %i.p
   %i.r = and i64 %i.o, %i.q
   %.not = icmp eq i64 %i.r, 0
-  %.pre = add nsw i64 %.03544, 1                  ; 4 uses
   br i1 %.not, label %.outer, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.d
-  %i.s = icmp slt i64 %.pre, %i.d
+  %3 = add nsw i64 %.03544, 1
+  %smax = tail call i64 @llvm.smax.i64(i64 %i.d, i64 %3)
+  %4 = add nsw i64 %smax, -1                      ; 2 uses
+  %5 = add nsw i64 %.03544, 1                     ; 2 uses
+  %i.s = icmp slt i64 %5, %i.d
   br i1 %i.s, label %.lr.ph63, label %.critedge
 
 .preheader:                                       ; preds = %.lr.ph63
-  %i.t = add nsw i64 %i.v, 1                      ; 3 uses
+  %i.t = add nsw i64 %i.v, 1                      ; 2 uses
   %i.u = icmp slt i64 %i.t, %i.d
   br i1 %i.u, label %.lr.ph63, label %.critedge, !llvm.loop !30
 
 .lr.ph63:                                         ; preds = %.preheader.preheader, %.preheader
-  %i.v = phi i64 [ %i.t, %.preheader ], [ %.pre, %.preheader.preheader ] ; 6 uses
+  %i.v = phi i64 [ %i.t, %.preheader ], [ %5, %.preheader.preheader ] ; 4 uses
   %.162 = phi i64 [ %i.v, %.preheader ], [ %.03544, %.preheader.preheader ]
   %i.w = ashr i64 %i.v, 6
   %i.x = getelementptr [8 x i8], ptr %2, i64 %i.w
@@ -259,11 +262,10 @@ bb.d:                                             ; preds = %bb.b
   br label %.critedge, !llvm.loop !30
 
 .critedge:                                        ; preds = %.preheader, %..critedge_crit_edge, %.preheader.preheader
-  %.1.lcssa = phi i64 [ %.03544, %.preheader.preheader ], [ %.162, %..critedge_crit_edge ], [ %i.v, %.preheader ] ; 2 uses
-  %.lcssa61 = phi i64 [ %.pre, %.preheader.preheader ], [ %i.v, %..critedge_crit_edge ], [ %i.t, %.preheader ] ; 2 uses
+  %.lcssa61 = phi i64 [ %4, %.preheader.preheader ], [ %.162, %..critedge_crit_edge ], [ %4, %.preheader ] ; 4 uses
   %i.ad = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #19 ; 2 uses
   %i.ae = trunc i64 %i.ad to i32
-  %i.af = icmp eq i64 %.1.lcssa, %.03544
+  %i.af = icmp eq i64 %.lcssa61, %.03544
   %sext40 = shl i64 %i.ad, 32
   %i.ag = ashr exact i64 %sext40, 32
   %i.ah = getelementptr inbounds i8, ptr %0, i64 %i.ag ; 2 uses
@@ -276,7 +278,7 @@ bb.e:                                             ; preds = %.critedge
   br label %bb.g
 
 bb.f:                                             ; preds = %.critedge
-  %i.al = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull %i.ah, i64 noundef %i.aj, ptr noundef nonnull @.str.6, ptr noundef %.036.ph45, i64 noundef %.03544, i64 noundef %.1.lcssa) #16
+  %i.al = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull %i.ah, i64 noundef %i.aj, ptr noundef nonnull @.str.6, ptr noundef %.036.ph45, i64 noundef %.03544, i64 noundef %.lcssa61) #16
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -288,11 +290,12 @@ bb.h:                                             ; preds = %bb.g
   %i.an = tail call i32 (ptr, ...) @error(ptr noundef nonnull @.str.8) #16 ; 0 uses
   br label %.outer
 
-.outer:                                           ; preds = %bb.d, %bb.g, %bb.h
-  %.pre-phi = phi i64 [ %.lcssa61, %bb.h ], [ %.lcssa61, %bb.g ], [ %.pre, %bb.d ] ; 2 uses
-  %.137 = phi ptr [ @.str.7, %bb.h ], [ @.str.7, %bb.g ], [ %.036.ph45, %bb.d ]
+.outer:                                           ; preds = %bb.g, %bb.h, %bb.d
+  %.137 = phi ptr [ %.036.ph45, %bb.d ], [ @.str.7, %bb.h ], [ @.str.7, %bb.g ]
+  %.pre-phi = phi i64 [ %.03544, %bb.d ], [ %.lcssa61, %bb.h ], [ %.lcssa61, %bb.g ]
+  %6 = add nsw i64 %.pre-phi, 1                   ; 2 uses
   %i.ao = load i64, ptr %i.a, align 8             ; 2 uses
-  %i.ap = icmp slt i64 %.pre-phi, %i.ao
+  %i.ap = icmp slt i64 %6, %i.ao
   br i1 %i.ap, label %.lr.ph, label %.outer._crit_edge, !llvm.loop !29
 
 .outer._crit_edge:                                ; preds = %.outer, %bb.c, %bb.a
@@ -314,7 +317,7 @@ bb.a:
   br i1 %i.e, label %.lr.ph, label %.outer._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a, %.outer
-  %i.f = phi i64 [ %i.ai, %.outer ], [ %i.d, %bb.a ] ; 3 uses
+  %i.f = phi i64 [ %i.ai, %.outer ], [ %i.d, %bb.a ] ; 4 uses
   %.0.ph32 = phi ptr [ %.1, %.outer ], [ @.str.4, %bb.a ] ; 3 uses
   %.023.ph31 = phi i64 [ %i.ah, %.outer ], [ 0, %bb.a ]
   br label %bb.b
@@ -345,6 +348,9 @@ bb.d:                                             ; preds = %bb.b
   br i1 %.not, label %.outer, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.d
+  %1 = add nsw i64 %.02330, 1
+  %smax = call i64 @llvm.smax.i64(i64 %i.f, i64 %1)
+  %2 = add nsw i64 %smax, -1                      ; 2 uses
   %i.u = add nsw i64 %.02330, 1                   ; 2 uses
   %i.v = icmp slt i64 %i.u, %i.f
   br i1 %i.v, label %.lr.ph47, label %.critedge
@@ -355,7 +361,7 @@ bb.d:                                             ; preds = %bb.b
   br i1 %i.x, label %.lr.ph47, label %.critedge, !llvm.loop !32
 
 .lr.ph47:                                         ; preds = %.preheader.preheader, %.preheader
-  %i.y = phi i64 [ %i.w, %.preheader ], [ %i.u, %.preheader.preheader ] ; 5 uses
+  %i.y = phi i64 [ %i.w, %.preheader ], [ %i.u, %.preheader.preheader ] ; 4 uses
   %.12446 = phi i64 [ %i.y, %.preheader ], [ %.02330, %.preheader.preheader ]
   %i.z = ashr i64 %i.y, 6
   %i.aa = getelementptr [8 x i8], ptr %0, i64 %i.z
@@ -371,7 +377,7 @@ bb.d:                                             ; preds = %bb.b
   br label %.critedge, !llvm.loop !32
 
 .critedge:                                        ; preds = %.preheader, %..critedge_crit_edge, %.preheader.preheader
-  %.124.lcssa = phi i64 [ %.02330, %.preheader.preheader ], [ %.12446, %..critedge_crit_edge ], [ %i.y, %.preheader ] ; 3 uses
+  %.124.lcssa = phi i64 [ %2, %.preheader.preheader ], [ %.12446, %..critedge_crit_edge ], [ %2, %.preheader ] ; 3 uses
   %i.ag = icmp eq i64 %.124.lcssa, %.02330
   br i1 %i.ag, label %bb.e, label %bb.f
 
@@ -774,7 +780,7 @@ bb.a:
   %i.d = load i64, ptr %i.c, align 8
   %i.e = add nsw i32 %2, %1
   %i.f = sext i32 %i.e to i64
-  %. = tail call i64 @llvm.smin.i64(i64 %i.d, i64 %i.f) ; 5 uses
+  %. = tail call i64 @llvm.smin.i64(i64 %i.d, i64 %i.f) ; 6 uses
   %i.g = sext i32 %1 to i64                       ; 4 uses
   %i.h = icmp sgt i64 %., %i.g
   br i1 %i.h, label %.lr.ph, label %.outer._crit_edge
@@ -806,6 +812,9 @@ bb.d:                                             ; preds = %bb.b
   br i1 %.not, label %.outer, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.d
+  %3 = add nsw i64 %.03341, 1
+  %smax = call i64 @llvm.smax.i64(i64 %., i64 %3)
+  %4 = add nsw i64 %smax, -1                      ; 2 uses
   %i.s = add nsw i64 %.03341, 1                   ; 2 uses
   %i.t = icmp slt i64 %i.s, %.
   br i1 %i.t, label %.lr.ph58, label %.critedge
@@ -816,7 +825,7 @@ bb.d:                                             ; preds = %bb.b
   br i1 %i.v, label %.lr.ph58, label %.critedge, !llvm.loop !48
 
 .lr.ph58:                                         ; preds = %.preheader.preheader, %.preheader
-  %i.w = phi i64 [ %i.u, %.preheader ], [ %i.s, %.preheader.preheader ] ; 5 uses
+  %i.w = phi i64 [ %i.u, %.preheader ], [ %i.s, %.preheader.preheader ] ; 4 uses
   %.13457 = phi i64 [ %i.w, %.preheader ], [ %.03341, %.preheader.preheader ]
   %i.x = ashr i64 %i.w, 6
   %i.y = getelementptr [8 x i8], ptr %0, i64 %i.x
@@ -832,7 +841,7 @@ bb.d:                                             ; preds = %bb.b
   br label %.critedge, !llvm.loop !48
 
 .critedge:                                        ; preds = %.preheader, %..critedge_crit_edge, %.preheader.preheader
-  %.134.lcssa = phi i64 [ %.03341, %.preheader.preheader ], [ %.13457, %..critedge_crit_edge ], [ %i.w, %.preheader ] ; 3 uses
+  %.134.lcssa = phi i64 [ %4, %.preheader.preheader ], [ %.13457, %..critedge_crit_edge ], [ %4, %.preheader ] ; 3 uses
   %i.ae = icmp eq i64 %.134.lcssa, %.03341
   %i.af = sub nsw i64 %.03341, %i.g               ; 2 uses
   br i1 %i.ae, label %bb.e, label %bb.f
@@ -1033,13 +1042,13 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.h, label %.lr.ph, label %.outer._crit_edge
 
 .lr.ph:                                           ; preds = %bb.c, %.outer
-  %i.i = phi i64 [ %i.af, %.outer ], [ %i.g, %bb.c ] ; 4 uses
+  %i.i = phi i64 [ %.pre-phi, %.outer ], [ %i.g, %bb.c ] ; 3 uses
   %.0.ph44 = phi i64 [ %.1, %.outer ], [ 0, %bb.c ] ; 4 uses
-  %.029.ph43 = phi i64 [ %.pre-phi, %.outer ], [ 0, %bb.c ]
+  %.029.ph43 = phi i64 [ %4, %.outer ], [ 0, %bb.c ]
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph, %bb.e
-  %.02941 = phi i64 [ %.029.ph43, %.lr.ph ], [ %i.n, %bb.e ] ; 7 uses
+  %.02941 = phi i64 [ %.029.ph43, %.lr.ph ], [ %i.n, %bb.e ] ; 8 uses
   %i.j = ashr i64 %.02941, 6
   %i.k = getelementptr [8 x i8], ptr %0, i64 %i.j
   %i.l = getelementptr i8, ptr %i.k, i64 16
@@ -1057,26 +1066,27 @@ bb.f:                                             ; preds = %bb.d
   %i.q = shl nuw i64 1, %i.p
   %i.r = and i64 %i.m, %i.q
   %.not36 = icmp eq i64 %i.r, 0
-  %.pre50 = add nsw i64 %.02941, 1                ; 4 uses
   br i1 %.not36, label %.outer, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.f
-  %1 = icmp slt i64 %.pre50, %i.i
-  br i1 %1, label %.lr.ph67, label %.critedge
+  %1 = add nsw i64 %.02941, 1
+  %smax = tail call i64 @llvm.smax.i64(i64 %i.i, i64 %1)
+  %2 = add nsw i64 %smax, -1                      ; 4 uses
+  %exitcond.not64 = icmp eq i64 %.02941, %2
+  br i1 %exitcond.not64, label %.critedge, label %.lr.ph67
 
 .preheader:                                       ; preds = %.lr.ph67
-  %2 = add nsw i64 %i.s, 1                        ; 3 uses
-  %3 = icmp slt i64 %2, %i.i
-  br i1 %3, label %.lr.ph67, label %.critedge, !llvm.loop !51
+  %exitcond.not = icmp eq i64 %3, %2
+  br i1 %exitcond.not, label %.critedge, label %.lr.ph67, !llvm.loop !51
 
 .lr.ph67:                                         ; preds = %.preheader.preheader, %.preheader
-  %i.s = phi i64 [ %2, %.preheader ], [ %.pre50, %.preheader.preheader ] ; 6 uses
-  %.13066 = phi i64 [ %i.s, %.preheader ], [ %.02941, %.preheader.preheader ]
-  %i.t = ashr i64 %i.s, 6
+  %i.s = phi i64 [ %3, %.preheader ], [ %.02941, %.preheader.preheader ] ; 2 uses
+  %3 = add nsw i64 %i.s, 1                        ; 4 uses
+  %i.t = ashr i64 %3, 6
   %i.u = getelementptr [8 x i8], ptr %0, i64 %i.t
   %i.v = getelementptr i8, ptr %i.u, i64 16
   %i.w = load i64, ptr %i.v, align 8
-  %i.x = and i64 %i.s, 63
+  %i.x = and i64 %3, 63
   %i.y = shl nuw i64 1, %i.x
   %i.z = and i64 %i.w, %i.y
   %.not37 = icmp eq i64 %i.z, 0
@@ -1086,12 +1096,11 @@ bb.f:                                             ; preds = %bb.d
   br label %.critedge, !llvm.loop !51
 
 .critedge:                                        ; preds = %.preheader, %..critedge_crit_edge, %.preheader.preheader
-  %.130.lcssa = phi i64 [ %.02941, %.preheader.preheader ], [ %.13066, %..critedge_crit_edge ], [ %i.s, %.preheader ]
-  %.lcssa64 = phi i64 [ %.pre50, %.preheader.preheader ], [ %i.s, %..critedge_crit_edge ], [ %2, %.preheader ]
+  %.lcssa64 = phi i64 [ %2, %.preheader.preheader ], [ %i.s, %..critedge_crit_edge ], [ %2, %.preheader ] ; 2 uses
   %i.aa = trunc i64 %.02941 to i32
   %i.ab = getelementptr inbounds [4 x i8], ptr %i.f, i64 %.0.ph44 ; 2 uses
   store i32 %i.aa, ptr %i.ab, align 4
-  %i.ac = trunc i64 %.130.lcssa to i32
+  %i.ac = trunc i64 %.lcssa64 to i32
   %i.ad = add nsw i64 %.0.ph44, 2
   %i.ae = getelementptr i8, ptr %i.ab, i64 4
   store i32 %i.ac, ptr %i.ae, align 4
@@ -1099,10 +1108,11 @@ bb.f:                                             ; preds = %bb.d
   br label %.outer
 
 .outer:                                           ; preds = %bb.f, %.critedge
-  %.pre-phi = phi i64 [ %.lcssa64, %.critedge ], [ %.pre50, %bb.f ] ; 2 uses
-  %i.af = phi i64 [ %.pre, %.critedge ], [ %i.i, %bb.f ] ; 2 uses
+  %.pre-phi = phi i64 [ %.pre, %.critedge ], [ %i.i, %bb.f ] ; 2 uses
+  %i.af = phi i64 [ %.lcssa64, %.critedge ], [ %.02941, %bb.f ]
   %.1 = phi i64 [ %i.ad, %.critedge ], [ %.0.ph44, %bb.f ] ; 2 uses
-  %i.ag = icmp slt i64 %.pre-phi, %i.af
+  %4 = add nsw i64 %i.af, 1                       ; 2 uses
+  %i.ag = icmp slt i64 %4, %.pre-phi
   br i1 %i.ag, label %.lr.ph, label %.outer._crit_edge, !llvm.loop !50
 
 .outer._crit_edge:                                ; preds = %.outer, %bb.e, %bb.c
@@ -1492,6 +1502,9 @@ declare ptr @xstrdup(ptr noundef) local_unnamed_addr #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smin.i64(i64, i64) #12
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.smax.i64(i64, i64) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #12

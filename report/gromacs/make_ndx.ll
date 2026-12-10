@@ -205,12 +205,12 @@ bb.ct:                                            ; preds = %bb.cs
   %.082197.i.i = phi i32 [ 0, %.preheader155.lr.ph.i.i ], [ %.183.i.i, %.critedge98.i.i ] ; 3 uses
   %.0196.i.i = phi ptr [ null, %.preheader155.lr.ph.i.i ], [ %.1.i302.i, %.critedge98.i.i ] ; 2 uses
   %.0139195.i.i = phi ptr [ null, %.preheader155.lr.ph.i.i ], [ %.1140.i.i, %.critedge98.i.i ] ; 2 uses
-  %i.rk = add nsw i64 %.078198.i.i, 1
+  %i.rk = add i64 %.078198.i.i, 1
   %smax.i = call i64 @llvm.smax.i64(i64 %i.rk, i64 %i.ri)
   br label %sub_0.i.i
 
 sub_0.i.i:                                        ; preds = %.tail.thread.i.i, %.preheader155.i.i
-  %indvars.iv.i300.i = phi i64 [ %.078198.i.i, %.preheader155.i.i ], [ %indvars.iv.next.i301.i, %.tail.thread.i.i ] ; 7 uses
+  %indvars.iv.i300.i = phi i64 [ %.078198.i.i, %.preheader155.i.i ], [ %indvars.iv.next.i301.i, %.tail.thread.i.i ] ; 6 uses
   %i.rl = getelementptr inbounds [8 x i8], ptr %i.rj, i64 %indvars.iv.i300.i
   %i.rm = load ptr, ptr %i.rl, align 8, !tbaa !68
   %i.rn = load ptr, ptr %i.rm, align 8, !tbaa !21 ; 3 uses
@@ -236,7 +236,7 @@ sub_1.i.i:                                        ; preds = %sub_0.i.i
   br i1 %i.ru, label %sub_0.i.i, label %.critedge98.i.i, !llvm.loop !93
 
 .critedge.i.i:                                    ; preds = %.tail.i.i
-  %indvars650.le.i = trunc nsw i64 %indvars.iv.i300.i to i32
+  %indvars650.le.i = trunc i64 %indvars.iv.i300.i to i32 ; 2 uses
   %i.rv = add nsw i32 %.082197.i.i, 1             ; 4 uses
   %i.rw = sext i32 %i.rv to i64                   ; 2 uses
   %i.rx = invoke noundef ptr @_Z12save_reallocPKcS0_iPvmm(ptr noundef nonnull @.str.118, ptr noundef nonnull @.str.31, i32 noundef 776, ptr noundef %.0196.i.i, i64 noundef range(i64 -2147483647, 2147483648) %i.rw, i64 noundef 4)
@@ -250,14 +250,14 @@ sub_1.i.i:                                        ; preds = %sub_0.i.i
   %i.rz = sext i32 %.082197.i.i to i64            ; 2 uses
   %i.sa = getelementptr inbounds [4 x i8], ptr %i.rx, i64 %i.rz ; 2 uses
   store i32 %indvars650.le.i, ptr %i.sa, align 4, !tbaa !15
-  %i.sb = icmp sgt i64 %indvars.iv.i300.i, 0
+  %i.sb = icmp sgt i32 %indvars650.le.i, 0
   br i1 %i.sb, label %.lr.ph.i309.i, label %.critedge2.i.i
 
 .lr.ph.i309.i:                                    ; preds = %.noexc73
   %i.sc = load ptr, ptr %i.go, align 8, !tbaa !57 ; 2 uses
   %i.sd = getelementptr inbounds nuw [36 x i8], ptr %i.sc, i64 %indvars.iv.i300.i
   %i.se = getelementptr inbounds nuw i8, ptr %i.sd, i64 24
-  %i.sf = and i64 %indvars.iv.i300.i, 4294967295
+  %i.sf = and i64 %indvars.iv.i300.i, 2147483647
   br label %bb.cv
 
 bb.cu:                                            ; preds = %bb.cv
@@ -277,11 +277,13 @@ bb.cv:                                            ; preds = %bb.cu, %.lr.ph.i309
   br i1 %i.sm, label %bb.cu, label %.critedge2.i.i
 
 .critedge2.i.i:                                   ; preds = %bb.cv, %bb.cu, %.noexc73
+  %sext.i.i = shl i64 %indvars.iv.i300.i, 32
+  %18 = ashr exact i64 %sext.i.i, 32
   %i.sn = load ptr, ptr %i.gx, align 8            ; 2 uses
   br label %bb.cw
 
 bb.cw:                                            ; preds = %.critedge4.i.i, %.critedge2.i.i
-  %.080.i.i = phi i64 [ %indvars.iv.i300.i, %.critedge2.i.i ], [ %indvars.iv.next256.i562.i, %.critedge4.i.i ] ; 5 uses
+  %.080.i.i = phi i64 [ %18, %.critedge2.i.i ], [ %indvars.iv.next256.i562.i, %.critedge4.i.i ] ; 5 uses
   %indvars.iv.next256.i561.i = add nsw i64 %.080.i.i, 1 ; 2 uses
   %i.so = icmp slt i64 %indvars.iv.next256.i561.i, %i.ri
   br i1 %i.so, label %sub_0144.i.i, label %.critedge99.i.i

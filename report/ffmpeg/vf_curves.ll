@@ -205,8 +205,8 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   br i1 %i.cg, label %.preheader267.i, label %.preheader274.i
 
 .lr.ph.i.i:                                       ; preds = %bb.u, %.lr.ph.i.i
-  %indvar = phi i64 [ %indvar.next, %.lr.ph.i.i ], [ 0, %bb.u ] ; 9 uses
-  %.06.i.i = phi i32 [ %i.ck, %.lr.ph.i.i ], [ 0, %bb.u ] ; 8 uses
+  %indvar = phi i64 [ %indvar.next, %.lr.ph.i.i ], [ 0, %bb.u ] ; 5 uses
+  %.06.i.i = phi i32 [ %i.ck, %.lr.ph.i.i ], [ 0, %bb.u ] ; 9 uses
   %.035.i.i = phi ptr [ %i.cm, %.lr.ph.i.i ], [ %i.bu, %bb.u ]
   %i.ck = add nuw nsw i32 %.06.i.i, 1             ; 5 uses
   %i.cl = getelementptr inbounds nuw i8, ptr %.035.i.i, i64 16
@@ -417,23 +417,28 @@ bb.y:                                             ; preds = %bb.x
   %i.ei = getelementptr inbounds nuw [8 x i8], ptr %i.eh, i64 %i.dw ; 11 uses
   %i.ej = getelementptr inbounds nuw [8 x i8], ptr %i.ei, i64 %i.dw ; 4 uses
   %i.ek = getelementptr inbounds i8, ptr %i.ej, i64 -8 ; 10 uses
-  %wide.trip.count334.i = zext nneg i32 %.06.i.i to i64 ; 9 uses
+  %wide.trip.count334.i = zext nneg i32 %.06.i.i to i64 ; 13 uses
   %.pre.i = load double, ptr %i.dv, align 8, !tbaa !142 ; 4 uses
   %.pre354.i = load double, ptr %i.dx, align 8, !tbaa !142 ; 4 uses
-  %min.iters.check478 = icmp ult i64 %indvar, 4
+  %min.iters.check478 = icmp samesign ult i32 %.06.i.i, 4
   br i1 %min.iters.check478, label %.lr.ph279.i.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph279.preheader.i
-  %i.el = mul i64 %indvar, 24
+  %2 = shl i64 %indvar, 3
+  %3 = add i64 %2, -1
+  %diff.check = icmp ult i64 %3, 15
+  %i.el = mul i64 %indvar, 24                     ; 2 uses
+  %diff.check481 = icmp ugt i64 %i.el, -16
+  %conflict.rdx = or i1 %diff.check, %diff.check481
   %i.em = shl i64 %indvar, 4
   %diff.check479 = icmp ugt i64 %i.em, -24
-  %2 = add i64 %i.el, 8
-  %3 = icmp ult i64 %2, 16
-  %conflict.rdx483.a = or i1 %3, %diff.check479
+  %conflict.rdx483 = or i1 %conflict.rdx, %diff.check479
+  %diff.check486 = icmp eq i64 %i.el, 0
+  %conflict.rdx483.a = or i1 %conflict.rdx483, %diff.check486
   br i1 %conflict.rdx483.a, label %.lr.ph279.i.preheader, label %vector.ph484
 
 vector.ph484:                                     ; preds = %vector.memcheck
-  %n.vec485 = and i64 %indvar, -2                 ; 3 uses
+  %n.vec485 = and i64 %wide.trip.count334.i, 2147483646 ; 3 uses
   %vector.recur.init = insertelement <2 x double> poison, double %.pre354.i, i64 1
   %vector.recur.init488 = insertelement <2 x double> poison, double %.pre.i, i64 1
   br label %vector.body486
@@ -463,15 +468,14 @@ vector.body486:                                   ; preds = %vector.body486, %ve
 middle.block493:                                  ; preds = %vector.body486
   %vector.recur.extract = extractelement <2 x double> %wide.load491, i64 1
   %vector.recur.extract494 = extractelement <2 x double> %wide.load490, i64 1
-  %cmp.n495 = icmp eq i64 %indvar, %n.vec485
+  %cmp.n495 = icmp eq i64 %n.vec485, %wide.trip.count334.i
   br i1 %cmp.n495, label %._crit_edge.i, label %.lr.ph279.i.preheader
 
 .lr.ph279.i.preheader:                            ; preds = %vector.memcheck, %.lr.ph279.preheader.i, %middle.block493
   %.ph = phi double [ %.pre354.i, %vector.memcheck ], [ %.pre354.i, %.lr.ph279.preheader.i ], [ %vector.recur.extract, %middle.block493 ] ; 2 uses
   %.ph697 = phi double [ %.pre.i, %vector.memcheck ], [ %.pre.i, %.lr.ph279.preheader.i ], [ %vector.recur.extract494, %middle.block493 ] ; 2 uses
   %indvars.iv331.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %.lr.ph279.preheader.i ], [ %n.vec485, %middle.block493 ] ; 5 uses
-  %.neg = or disjoint i64 %indvars.iv331.i.ph, 1
-  %xtraiter742 = and i64 %indvar, 1
+  %xtraiter742 = and i64 %wide.trip.count334.i, 1
   %lcmp.mod743.not = icmp eq i64 %xtraiter742, 0
   br i1 %lcmp.mod743.not, label %.lr.ph279.i.prol.loopexit, label %.lr.ph279.i.prol
 
@@ -494,7 +498,8 @@ middle.block493:                                  ; preds = %vector.body486
   %.unr744 = phi double [ %.ph, %.lr.ph279.i.preheader ], [ %i.fd, %.lr.ph279.i.prol ]
   %.unr745 = phi double [ %.ph697, %.lr.ph279.i.preheader ], [ %i.ez, %.lr.ph279.i.prol ]
   %indvars.iv331.i.unr = phi i64 [ %indvars.iv331.i.ph, %.lr.ph279.i.preheader ], [ %indvars.iv.next332.i.prol, %.lr.ph279.i.prol ]
-  %i.fh = icmp eq i64 %indvar, %.neg
+  %4 = add nsw i64 %wide.trip.count334.i, -1
+  %i.fh = icmp eq i64 %indvars.iv331.i.ph, %4
   br i1 %i.fh, label %._crit_edge.i, label %.lr.ph279.i
 
 bb.z:                                             ; preds = %bb.z, %.new

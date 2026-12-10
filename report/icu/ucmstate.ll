@@ -205,11 +205,12 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress uwtable
 define signext range(i8 0, 2) i8 @ucm_parseHeaderLine(ptr noundef %0, ptr noundef %1, ptr nofree noundef captures(none) %2, ptr nofree noundef captures(none) %3) local_unnamed_addr #0 {
 bb.a:
+  %4 = ptrtoaddr ptr %1 to i64
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.c, %bb.a
-  %.0 = phi ptr [ %1, %bb.a ], [ %i.c, %bb.c ]    ; 5 uses
+  %.0 = phi ptr [ %1, %bb.a ], [ %i.c, %bb.c ]    ; 7 uses
   %i.b = load i8, ptr %.0, align 1, !tbaa !15
   switch i8 %i.b, label %bb.c [
     i8 0, label %bb.d
@@ -224,10 +225,16 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b, %bb.b, %bb.b, %bb.b
   %i.d = icmp ugt ptr %.0, %1
-  br i1 %i.d, label %.lr.ph, label %.critedge
+  br i1 %i.d, label %.lr.ph.preheader, label %.critedge
 
-.lr.ph:                                           ; preds = %bb.d, %.critedge7
-  %.1101 = phi ptr [ %i.e, %.critedge7 ], [ %.0, %bb.d ] ; 2 uses
+.lr.ph.preheader:                                 ; preds = %bb.d
+  %.0.lcssa105 = ptrtoaddr ptr %.0 to i64
+  %5 = sub i64 %4, %.0.lcssa105
+  %scevgep = getelementptr i8, ptr %.0, i64 %5
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.critedge7
+  %.1101 = phi ptr [ %i.e, %.critedge7 ], [ %.0, %.lr.ph.preheader ] ; 2 uses
   %i.e = getelementptr inbounds i8, ptr %.1101, i64 -1 ; 3 uses
   %i.f = load i8, ptr %i.e, align 1, !tbaa !15
   switch i8 %i.f, label %.critedge [
@@ -240,7 +247,7 @@ bb.d:                                             ; preds = %bb.b, %bb.b, %bb.b,
   br i1 %i.g, label %.lr.ph, label %.critedge, !llvm.loop !33
 
 .critedge:                                        ; preds = %.critedge7, %.lr.ph, %bb.d
-  %.1.lcssa = phi ptr [ %.0, %bb.d ], [ %.1101, %.lr.ph ], [ %1, %.critedge7 ] ; 3 uses
+  %.1.lcssa = phi ptr [ %.0, %bb.d ], [ %.1101, %.lr.ph ], [ %scevgep, %.critedge7 ] ; 3 uses
   store i8 0, ptr %.1.lcssa, align 1, !tbaa !15
   %i.h = tail call ptr @u_skipWhitespace(ptr noundef %1) ; 4 uses
   %i.i = load i8, ptr %i.h, align 1, !tbaa !15    ; 2 uses

@@ -204,15 +204,13 @@ bb.bb:                                            ; preds = %.critedge
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %.preheader
-  %indvars.iv451 = phi i64 [ 4, %.preheader.preheader ], [ %indvars.iv.next452.a, %.preheader ] ; 2 uses
-  %indvars.iv = phi i64 [ 2, %.preheader.preheader ], [ %indvars.iv.next, %.preheader ] ; 4 uses
+  %indvars.iv = phi i64 [ 2, %.preheader.preheader ], [ %indvars.iv.next452.a, %.preheader ] ; 5 uses
   %i.cq = getelementptr inbounds nuw i8, ptr %2, i64 %indvars.iv
   %i.cr = tail call noundef zeroext i16 @_ZN6LibRaw5sget2EPh(ptr noundef nonnull align 8 dereferenceable(768512) %0, ptr noundef nonnull %i.cq)
   %i.cs = icmp ne i16 %i.cr, -17477
   %i.ct = icmp slt i64 %indvars.iv, %i.cp
   %i.cu = and i1 %i.ct, %i.cs
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
-  %indvars.iv.next452.a = add nuw nsw i64 %indvars.iv451, 1
+  %indvars.iv.next452.a = add nuw nsw i64 %indvars.iv, 1
   br i1 %i.cu, label %.preheader, label %bb.bc, !llvm.loop !107
 
 bb.bc:                                            ; preds = %.preheader
@@ -220,10 +218,14 @@ bb.bc:                                            ; preds = %.preheader
   %i.cw = add nuw nsw i32 %i.cv, 2
   %i.cx = add i32 %3, -5                          ; 2 uses
   %i.cy = icmp slt i32 %i.cw, %i.cx
-  br i1 %i.cy, label %.lr.ph, label %.loopexit
+  br i1 %i.cy, label %.lr.ph.preheader, label %.loopexit
 
-.lr.ph:                                           ; preds = %bb.bc, %bb.be
-  %indvars.iv453 = phi i64 [ %indvars.iv.next454, %bb.be ], [ %indvars.iv451, %bb.bc ] ; 2 uses
+.lr.ph.preheader:                                 ; preds = %bb.bc
+  %6 = add nuw nsw i64 %indvars.iv, 2
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.be
+  %indvars.iv453 = phi i64 [ %6, %.lr.ph.preheader ], [ %indvars.iv.next454, %bb.be ] ; 2 uses
   %i.cz = getelementptr inbounds nuw i8, ptr %2, i64 %indvars.iv453 ; 2 uses
   %i.da = tail call noundef i32 @_ZN6LibRaw5sget4EPh(ptr noundef nonnull align 8 dereferenceable(768512) %0, ptr noundef nonnull %i.cz)
   %i.db = icmp eq i32 %i.da, 257

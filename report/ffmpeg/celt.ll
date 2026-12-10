@@ -202,11 +202,12 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   %i.ea = trunc nuw i32 %. to i8
   %i.eb = add i32 %.1176, -1
   %i.ec = sext i32 %i.eb to i64                   ; 3 uses
+  %2 = sub i32 2, %.1176
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.l, %bb.k
-  %indvar = phi i32 [ %indvar.next, %bb.l ], [ 0, %bb.k ] ; 2 uses
-  %indvars.iv222 = phi i64 [ %indvars.iv.next223, %bb.l ], [ %i.ec, %bb.k ] ; 4 uses
+  %indvar = phi i32 [ %indvar.next, %bb.l ], [ %2, %bb.k ] ; 3 uses
+  %indvars.iv222 = phi i64 [ %indvars.iv.next223, %bb.l ], [ %i.ec, %bb.k ] ; 5 uses
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.l ], [ %i.dv, %bb.k ]
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 3 uses
   %i.ed = getelementptr inbounds i8, ptr @ff_celt_freq_bands, i64 %indvars.iv.next
@@ -252,10 +253,11 @@ bb.n:                                             ; preds = %.lr.ph247
   %i.eq = sext i32 %i.am to i64
   %i.er = getelementptr [16896 x i8], ptr %i.p, i64 %i.eq
   %i.es = getelementptr i8, ptr %i.er, i64 -16476 ; 2 uses
-  %i.et = add i32 %.0.lcssa, 1
-  %reass.sub = sub i32 %indvar, %.1176
-  %i.eu = add i32 %reass.sub, 1
-  %i.ev = add i32 %.0.lcssa, %i.eu                ; 2 uses
+  %3 = trunc i64 %indvars.iv222 to i32
+  %i.et = add i32 %.0.lcssa, %3
+  %4 = add i32 %i.et, %indvar
+  %i.eu = add i32 %.0.lcssa, %indvar
+  %i.ev = add i32 %i.eu, -1                       ; 2 uses
   %i.ew = zext i32 %i.ev to i64
   %i.ex = add nuw nsw i64 %i.ew, 1                ; 2 uses
   %min.iters.check252 = icmp ult i32 %i.ev, 7
@@ -321,7 +323,7 @@ scalar.ph251:                                     ; preds = %scalar.ph251.prehea
   %i.fw = or i32 %.sroa.12.0205, %i.fv            ; 2 uses
   %indvars.iv.next225 = add nsw i64 %indvars.iv224, 1 ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next225 to i32
-  %exitcond.not = icmp eq i32 %i.et, %lftr.wideiv
+  %exitcond.not = icmp eq i32 %4, %lftr.wideiv
   br i1 %exitcond.not, label %.loopexit, label %scalar.ph251, !llvm.loop !41
 
 .loopexit:                                        ; preds = %scalar.ph251, %middle.block265, %.critedge, %bb.j, %bb.h

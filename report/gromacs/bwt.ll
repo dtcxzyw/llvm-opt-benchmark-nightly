@@ -204,12 +204,14 @@ bb.b:                                             ; preds = %bb.a
   br label %.preheader151
 
 .preheader154:                                    ; preds = %.loopexit, %.split.us
-  %.5260 = phi i32 [ %.2170.us, %.split.us ], [ %.5, %.loopexit ] ; 4 uses
+  %.5260 = phi i32 [ %.2170.us, %.split.us ], [ %.5, %.loopexit ] ; 3 uses
   %.5116259 = phi i32 [ %.2113169.us, %.split.us ], [ %.5116, %.loopexit ] ; 3 uses
   %i.aa = icmp slt i32 %.5260, %.5116259
   br i1 %i.aa, label %.lr.ph201.preheader, label %.critedge.thread
 
 .lr.ph201.preheader:                              ; preds = %.preheader154
+  %4 = sext i32 %.5260 to i64                     ; 2 uses
+  %5 = sext i32 %.5116259 to i64
   %i.ab = trunc nuw nsw i64 %indvars.iv234.a to i32
   br label %.lr.ph201
 
@@ -315,8 +317,8 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   br i1 %i.bc, label %.preheader151.backedge, label %.preheader154
 
 .lr.ph201:                                        ; preds = %.lr.ph201.preheader, %bb.k
-  %4 = phi i32 [ %5, %bb.k ], [ %.5260, %.lr.ph201.preheader ] ; 3 uses
-  %.1118200 = phi i32 [ %4, %bb.k ], [ 0, %.lr.ph201.preheader ] ; 3 uses
+  %indvars.iv234 = phi i64 [ %4, %.lr.ph201.preheader ], [ %indvars.iv.next235, %bb.k ] ; 2 uses
+  %.1118200 = phi i32 [ 0, %.lr.ph201.preheader ], [ %6, %bb.k ] ; 3 uses
   %i.bd = add nsw i32 %.1118200, %i.ab            ; 2 uses
   %i.be = icmp slt i32 %i.bd, %1
   br i1 %i.be, label %bb.k, label %.critedge
@@ -329,12 +331,13 @@ bb.k:                                             ; preds = %.lr.ph201
   %i.bi = sext i32 %i.bd to i64
   %i.bj = getelementptr inbounds [4 x i8], ptr %i.g, i64 %i.bi
   store i32 %i.bh, ptr %i.bj, align 4, !tbaa !8
-  %5 = add nsw i32 %4, %.5260                     ; 2 uses
-  %i.bk = icmp slt i32 %5, %.5116259
+  %indvars.iv.next235 = add nsw i64 %indvars.iv234, %4 ; 2 uses
+  %i.bk = icmp slt i64 %indvars.iv.next235, %5
+  %6 = trunc nsw i64 %indvars.iv234 to i32        ; 2 uses
   br i1 %i.bk, label %.lr.ph201, label %.critedge, !llvm.loop !19
 
 .critedge:                                        ; preds = %.lr.ph201, %bb.k
-  %.1118.lcssa.ph = phi i32 [ %.1118200, %.lr.ph201 ], [ %4, %bb.k ]
+  %.1118.lcssa.ph = phi i32 [ %.1118200, %.lr.ph201 ], [ %6, %bb.k ]
   %.pre = load i32, ptr %i.x, align 4, !tbaa !8
   %i.bl = icmp eq i32 %.pre, 0
   br i1 %i.bl, label %.critedge.thread, label %bb.l

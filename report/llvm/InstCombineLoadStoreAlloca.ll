@@ -204,8 +204,7 @@ bb.c:                                             ; preds = %bb.b
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %bb.e, %bb.c
-  %indvar = phi i64 [ %indvar.next, %bb.e ], [ 0, %bb.c ] ; 2 uses
-  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.e ], [ 1, %bb.c ] ; 5 uses
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.e ], [ 1, %bb.c ] ; 4 uses
   %i.m = getelementptr inbounds nuw [32 x i8], ptr %i.l, i64 %indvars.iv.i.i
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !84   ; 2 uses
   %i.o = load i8, ptr %i.n, align 8, !tbaa !90
@@ -221,7 +220,6 @@ bb.d:                                             ; preds = %.lr.ph.i.i
 bb.e:                                             ; preds = %bb.d
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
   %i.s = icmp eq i64 %indvars.iv.next.i.i, %i.j
-  %indvar.next = add i64 %indvar, 1
   br i1 %i.s, label %_ZL24canReplaceGEPIdxWithZeroRN4llvm16InstCombinerImplEPNS_17GetElementPtrInstEPNS_11InstructionERj.exit.thread, label %.lr.ph.i.i, !llvm.loop !563
 
 "_ZZL24canReplaceGEPIdxWithZeroRN4llvm16InstCombinerImplEPNS_17GetElementPtrInstEPNS_11InstructionERjENK3$_0clEPKS2_.exit.i": ; preds = %bb.d, %.lr.ph.i.i
@@ -241,7 +239,7 @@ bb.f:                                             ; preds = %"_ZZL24canReplaceGE
 bb.g:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #20
   %i.z = getelementptr inbounds nuw i8, ptr %i.l, i64 32 ; 3 uses
-  %.idx.i = shl nuw nsw i64 %i.u, 5
+  %.idx.i = shl nuw nsw i64 %i.u, 5               ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 %.idx.i
   %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
   store ptr %i.ab, ptr %3, align 8, !tbaa !25
@@ -264,7 +262,10 @@ bb.h:                                             ; preds = %bb.g
   %.pre-phi.i.i.i = phi i64 [ 0, %bb.g ], [ %.pre8.i.i.i, %bb.h ]
   %i.ag = phi i32 [ 0, %bb.g ], [ %.pre.i.i.i, %bb.h ]
   %i.ah = getelementptr inbounds nuw [8 x i8], ptr %i.af, i64 %.pre-phi.i.i.i ; 2 uses
-  %xtraiter = and i64 %indvars.iv.i.i, 7          ; 2 uses
+  %5 = add nsw i64 %.idx.i, -32                   ; 2 uses
+  %6 = lshr exact i64 %5, 5
+  %7 = add nuw nsw i64 %6, 1
+  %xtraiter = and i64 %7, 7                       ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.prol
 
@@ -283,7 +284,7 @@ bb.h:                                             ; preds = %bb.g
 .lr.ph.i.i.i.i.i.i.i.prol.loopexit:               ; preds = %.lr.ph.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.preheader.i.i.i
   %.011.i.i.i.i.i.i.i.unr = phi ptr [ %i.ah, %.lr.ph.i.i.i.i.preheader.i.i.i ], [ %i.ak, %.lr.ph.i.i.i.i.i.i.i.prol ]
   %.0810.i.i.i.i.i.i.i.unr = phi ptr [ %i.z, %.lr.ph.i.i.i.i.preheader.i.i.i ], [ %i.aj, %.lr.ph.i.i.i.i.i.i.i.prol ]
-  %i.al = icmp ult i64 %indvar, 7
+  %i.al = icmp ult i64 %5, 224
   br i1 %i.al, label %_ZN4llvm11SmallVectorIPNS_5ValueELj4EEC2IPNS_3UseEvEET_S7_.exit.i, label %.lr.ph.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i:                             ; preds = %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i

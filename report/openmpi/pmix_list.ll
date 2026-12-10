@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.c
-  %.022 = phi i64 [ 0, %.lr.ph ], [ %i.t, %bb.c ] ; 4 uses
+  %.022 = phi i64 [ 0, %.lr.ph ], [ %i.t, %bb.c ] ; 5 uses
   %i.k = load volatile i64, ptr %i.a, align 8, !tbaa !20
   %i.l = add i64 %i.k, -1
   store volatile i64 %i.l, ptr %i.a, align 8, !tbaa !20
@@ -217,7 +217,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   store volatile ptr %i.o, ptr %i.r, align 8, !tbaa !22
   %i.s = load volatile ptr, ptr %i.p, align 8, !tbaa !21
   store ptr %i.s, ptr %i.j, align 8, !tbaa !18
-  %i.t = add i64 %.022, 1                         ; 5 uses
+  %i.t = add i64 %.022, 1                         ; 3 uses
   %i.u = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %.022
   store ptr %i.m, ptr %i.u, align 8, !tbaa !10
   %i.v = load volatile i64, ptr %i.a, align 8, !tbaa !20
@@ -233,11 +233,12 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 248 ; 4 uses
   %.pre = load ptr, ptr %i.y, align 8, !tbaa !22  ; 2 uses
+  %2 = add i64 %.022, 1                           ; 2 uses
   %i.z = icmp eq i64 %.022, 0
   br i1 %i.z, label %.epil.preheader, label %.lr.ph25.new
 
 .lr.ph25.new:                                     ; preds = %.lr.ph25
-  %unroll_iter = and i64 %i.t, -2
+  %unroll_iter = and i64 %2, -2
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.d, %.lr.ph25.new
@@ -282,7 +283,7 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph25.new
 .epil.preheader:                                  ; preds = %._crit_edge26.loopexit.unr-lcssa, %.lr.ph25
   %.epil.init = phi ptr [ %.pre, %.lr.ph25 ], [ %i.ak, %._crit_edge26.loopexit.unr-lcssa ] ; 2 uses
   %.01723.epil.init = phi i64 [ 0, %.lr.ph25 ], [ %i.aq, %._crit_edge26.loopexit.unr-lcssa ]
-  %lcmp.mod29 = trunc i64 %i.t to i1
+  %lcmp.mod29 = trunc i64 %2 to i1
   tail call void @llvm.assume(i1 %lcmp.mod29)
   %i.as = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %.01723.epil.init
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !10 ; 4 uses

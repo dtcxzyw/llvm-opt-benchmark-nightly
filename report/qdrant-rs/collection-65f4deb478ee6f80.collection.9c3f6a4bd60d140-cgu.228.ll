@@ -204,11 +204,12 @@ bb.e:                                             ; preds = %bb.k, %.lr.ph10.i
   br i1 %i.al, label %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListNtNtCseUPaKcRZYeZ_4half8binary163f16EENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2S_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB4k_35InvertedIndexCompressedImmutableRamB2a_EINtB4m_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2Q_5accumjNtB8A_3Sum3sumINtB3C_3MapBF_B4c_EE0E0ECsPYQCUnoTxQ_10collection.exit.i, label %.preheader.i.preheader
 
 .preheader.i.preheader:                           ; preds = %._crit_edge11.i
+  %5 = add i64 %i.br, 1                           ; 2 uses
   %i.am = icmp eq i64 %i.br, 0
   br i1 %i.am, label %.preheader.i.epil.preheader, label %.preheader.i.preheader.new
 
 .preheader.i.preheader.new:                       ; preds = %.preheader.i.preheader
-  %unroll_iter = and i64 %i.by, -2
+  %unroll_iter = and i64 %5, -2
   br label %.preheader.i
 
 .preheader.i:                                     ; preds = %.preheader.i, %.preheader.i.preheader.new
@@ -271,7 +272,7 @@ bb.f:                                             ; preds = %.lr.ph.i
 
 bb.g:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !158
-  %i.br = load i64, ptr %i.v, align 8, !alias.scope !160, !noalias !158, !noundef !4 ; 5 uses
+  %i.br = load i64, ptr %i.v, align 8, !alias.scope !160, !noalias !158, !noundef !4 ; 6 uses
   %i.bs = load i64, ptr %i.f, align 8, !range !10, !alias.scope !160, !noalias !158, !noundef !4
   %i.bt = icmp eq i64 %i.br, %i.bs
   br i1 %i.bt, label %bb.h, label %bb.k
@@ -296,7 +297,7 @@ bb.k:                                             ; preds = %bb.h, %bb.g
   %i.bw = load ptr, ptr %i.u, align 8, !alias.scope !160, !noalias !158, !nonnull !4, !noundef !4 ; 4 uses
   %i.bx = getelementptr inbounds nuw [80 x i8], ptr %i.bw, i64 %i.br
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.bx, ptr noundef nonnull align 8 dereferenceable(80) %i.d, i64 80, i1 false), !noalias !158
-  %i.by = add i64 %i.br, 1                        ; 4 uses
+  %i.by = add i64 %i.br, 1                        ; 2 uses
   store i64 %i.by, ptr %i.v, align 8, !alias.scope !160, !noalias !158
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !158
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !158
@@ -323,7 +324,7 @@ _RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6spa
 .preheader.i.epil.preheader:                      ; preds = %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListNtNtCseUPaKcRZYeZ_4half8binary163f16EENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2S_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB4k_35InvertedIndexCompressedImmutableRamB2a_EINtB4m_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2Q_5accumjNtB8A_3Sum3sumINtB3C_3MapBF_B4c_EE0E0ECsPYQCUnoTxQ_10collection.exit.i.loopexit.unr-lcssa, %.preheader.i.preheader
   %.sroa.04.0.i.i.epil.init = phi i64 [ 0, %.preheader.i.preheader ], [ %i.bl, %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListNtNtCseUPaKcRZYeZ_4half8binary163f16EENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2S_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB4k_35InvertedIndexCompressedImmutableRamB2a_EINtB4m_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2Q_5accumjNtB8A_3Sum3sumINtB3C_3MapBF_B4c_EE0E0ECsPYQCUnoTxQ_10collection.exit.i.loopexit.unr-lcssa ]
   %.sroa.02.0.i.i.epil.init = phi i64 [ 0, %.preheader.i.preheader ], [ %i.bk, %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListNtNtCseUPaKcRZYeZ_4half8binary163f16EENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2S_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB4k_35InvertedIndexCompressedImmutableRamB2a_EINtB4m_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2Q_5accumjNtB8A_3Sum3sumINtB3C_3MapBF_B4c_EE0E0ECsPYQCUnoTxQ_10collection.exit.i.loopexit.unr-lcssa ]
-  %lcmp.mod26 = trunc i64 %i.by to i1
+  %lcmp.mod26 = trunc i64 %5 to i1
   call void @llvm.assume(i1 %lcmp.mod26)
   %i.cd = getelementptr inbounds nuw [80 x i8], ptr %i.bw, i64 %.sroa.04.0.i.i.epil.init ; 3 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 16
@@ -726,11 +727,12 @@ bb.e:                                             ; preds = %bb.k, %.lr.ph10.i
   br i1 %i.al, label %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListNtNtNtBX_6common5types11QuantizedU8EENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2R_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB4j_35InvertedIndexCompressedImmutableRamB2a_EINtB4l_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2P_5accumjNtB8z_3Sum3sumINtB3B_3MapBF_B4b_EE0E0ECsPYQCUnoTxQ_10collection.exit.i, label %.preheader.i.preheader
 
 .preheader.i.preheader:                           ; preds = %._crit_edge11.i
+  %5 = add i64 %i.br, 1                           ; 2 uses
   %i.am = icmp eq i64 %i.br, 0
   br i1 %i.am, label %.preheader.i.epil.preheader, label %.preheader.i.preheader.new
 
 .preheader.i.preheader.new:                       ; preds = %.preheader.i.preheader
-  %unroll_iter = and i64 %i.by, -2
+  %unroll_iter = and i64 %5, -2
   br label %.preheader.i
 
 .preheader.i:                                     ; preds = %.preheader.i, %.preheader.i.preheader.new
@@ -793,7 +795,7 @@ bb.f:                                             ; preds = %.lr.ph.i
 
 bb.g:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !190
-  %i.br = load i64, ptr %i.v, align 8, !alias.scope !192, !noalias !190, !noundef !4 ; 5 uses
+  %i.br = load i64, ptr %i.v, align 8, !alias.scope !192, !noalias !190, !noundef !4 ; 6 uses
   %i.bs = load i64, ptr %i.f, align 8, !range !10, !alias.scope !192, !noalias !190, !noundef !4
   %i.bt = icmp eq i64 %i.br, %i.bs
   br i1 %i.bt, label %bb.h, label %bb.k
@@ -818,7 +820,7 @@ bb.k:                                             ; preds = %bb.h, %bb.g
   %i.bw = load ptr, ptr %i.u, align 8, !alias.scope !192, !noalias !190, !nonnull !4, !noundef !4 ; 4 uses
   %i.bx = getelementptr inbounds nuw [88 x i8], ptr %i.bw, i64 %i.br
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %i.bx, ptr noundef nonnull align 8 dereferenceable(88) %i.d, i64 88, i1 false), !noalias !190
-  %i.by = add i64 %i.br, 1                        ; 4 uses
+  %i.by = add i64 %i.br, 1                        ; 2 uses
   store i64 %i.by, ptr %i.v, align 8, !alias.scope !192, !noalias !190
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !190
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !190
@@ -845,7 +847,7 @@ _RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6spa
 .preheader.i.epil.preheader:                      ; preds = %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListNtNtNtBX_6common5types11QuantizedU8EENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2R_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB4j_35InvertedIndexCompressedImmutableRamB2a_EINtB4l_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2P_5accumjNtB8z_3Sum3sumINtB3B_3MapBF_B4b_EE0E0ECsPYQCUnoTxQ_10collection.exit.i.loopexit.unr-lcssa, %.preheader.i.preheader
   %.sroa.04.0.i.i.epil.init = phi i64 [ 0, %.preheader.i.preheader ], [ %i.bl, %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListNtNtNtBX_6common5types11QuantizedU8EENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2R_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB4j_35InvertedIndexCompressedImmutableRamB2a_EINtB4l_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2P_5accumjNtB8z_3Sum3sumINtB3B_3MapBF_B4b_EE0E0ECsPYQCUnoTxQ_10collection.exit.i.loopexit.unr-lcssa ]
   %.sroa.02.0.i.i.epil.init = phi i64 [ 0, %.preheader.i.preheader ], [ %i.bk, %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListNtNtNtBX_6common5types11QuantizedU8EENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2R_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB4j_35InvertedIndexCompressedImmutableRamB2a_EINtB4l_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2P_5accumjNtB8z_3Sum3sumINtB3B_3MapBF_B4b_EE0E0ECsPYQCUnoTxQ_10collection.exit.i.loopexit.unr-lcssa ]
-  %lcmp.mod26 = trunc i64 %i.by to i1
+  %lcmp.mod26 = trunc i64 %5 to i1
   call void @llvm.assume(i1 %lcmp.mod26)
   %i.cd = getelementptr inbounds nuw [88 x i8], ptr %i.bw, i64 %.sroa.04.0.i.i.epil.init ; 3 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 16
@@ -1248,11 +1250,12 @@ bb.e:                                             ; preds = %bb.k, %.lr.ph10.i
   br i1 %i.al, label %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListfEENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2j_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB3L_35InvertedIndexCompressedImmutableRamfEINtB3N_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2h_5accumjNtB7Y_3Sum3sumINtB33_3MapBF_B3D_EE0E0ECsPYQCUnoTxQ_10collection.exit.i, label %.preheader.i.preheader
 
 .preheader.i.preheader:                           ; preds = %._crit_edge11.i
+  %5 = add i64 %i.br, 1                           ; 2 uses
   %i.am = icmp eq i64 %i.br, 0
   br i1 %i.am, label %.preheader.i.epil.preheader, label %.preheader.i.preheader.new
 
 .preheader.i.preheader.new:                       ; preds = %.preheader.i.preheader
-  %unroll_iter = and i64 %i.by, -2
+  %unroll_iter = and i64 %5, -2
   br label %.preheader.i
 
 .preheader.i:                                     ; preds = %.preheader.i, %.preheader.i.preheader.new
@@ -1315,7 +1318,7 @@ bb.f:                                             ; preds = %.lr.ph.i
 
 bb.g:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !222
-  %i.br = load i64, ptr %i.v, align 8, !alias.scope !224, !noalias !222, !noundef !4 ; 5 uses
+  %i.br = load i64, ptr %i.v, align 8, !alias.scope !224, !noalias !222, !noundef !4 ; 6 uses
   %i.bs = load i64, ptr %i.f, align 8, !range !10, !alias.scope !224, !noalias !222, !noundef !4
   %i.bt = icmp eq i64 %i.br, %i.bs
   br i1 %i.bt, label %bb.h, label %bb.k
@@ -1340,7 +1343,7 @@ bb.k:                                             ; preds = %bb.h, %bb.g
   %i.bw = load ptr, ptr %i.u, align 8, !alias.scope !224, !noalias !222, !nonnull !4, !noundef !4 ; 4 uses
   %i.bx = getelementptr inbounds nuw [80 x i8], ptr %i.bw, i64 %i.br
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.bx, ptr noundef nonnull align 8 dereferenceable(80) %i.d, i64 80, i1 false), !noalias !222
-  %i.by = add i64 %i.br, 1                        ; 4 uses
+  %i.by = add i64 %i.br, 1                        ; 2 uses
   store i64 %i.by, ptr %i.v, align 8, !alias.scope !224, !noalias !222
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !222
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !222
@@ -1367,7 +1370,7 @@ _RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6spa
 .preheader.i.epil.preheader:                      ; preds = %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListfEENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2j_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB3L_35InvertedIndexCompressedImmutableRamfEINtB3N_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2h_5accumjNtB7Y_3Sum3sumINtB33_3MapBF_B3D_EE0E0ECsPYQCUnoTxQ_10collection.exit.i.loopexit.unr-lcssa, %.preheader.i.preheader
   %.sroa.04.0.i.i.epil.init = phi i64 [ 0, %.preheader.i.preheader ], [ %i.bl, %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListfEENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2j_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB3L_35InvertedIndexCompressedImmutableRamfEINtB3N_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2h_5accumjNtB7Y_3Sum3sumINtB33_3MapBF_B3D_EE0E0ECsPYQCUnoTxQ_10collection.exit.i.loopexit.unr-lcssa ]
   %.sroa.02.0.i.i.epil.init = phi i64 [ 0, %.preheader.i.preheader ], [ %i.bk, %_RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterINtNtNtCs4ByaKcm8ifS_6sparse5index23compressed_posting_list21CompressedPostingListfEENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvNtNtB2j_8adapters3map8map_foldRBQ_jjNCINvXs_NtNtBV_14inverted_index39inverted_index_compressed_immutable_ramINtB3L_35InvertedIndexCompressedImmutableRamfEINtB3N_22InvertedIndexReadWriteNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE19from_ram_index_implRNtNtCsG258MDvU3F_3std4path4PathE0NCINvXsK_NtB2h_5accumjNtB7Y_3Sum3sumINtB33_3MapBF_B3D_EE0E0ECsPYQCUnoTxQ_10collection.exit.i.loopexit.unr-lcssa ]
-  %lcmp.mod26 = trunc i64 %i.by to i1
+  %lcmp.mod26 = trunc i64 %5 to i1
   call void @llvm.assume(i1 %lcmp.mod26)
   %i.cd = getelementptr inbounds nuw [80 x i8], ptr %i.bw, i64 %.sroa.04.0.i.i.epil.init ; 3 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 16

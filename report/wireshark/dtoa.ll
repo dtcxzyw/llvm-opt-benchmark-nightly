@@ -205,11 +205,13 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.n, %bb.m
-  %.041 = phi i32 [ 10, %bb.m ], [ %i.ar, %bb.n ] ; 10 uses
-  %.0 = phi i32 [ 2, %bb.m ], [ %i.as, %bb.n ]    ; 4 uses
+  %indvar = phi i32 [ %i.as, %bb.n ], [ 0, %bb.m ] ; 2 uses
+  %.041 = phi i32 [ %i.ar, %bb.n ], [ 10, %bb.m ] ; 10 uses
+  %.0 = phi i32 [ %2, %bb.n ], [ 2, %bb.m ]       ; 3 uses
   %i.ar = mul i32 %.041, 10                       ; 2 uses
   %.not54 = icmp sgt i32 %i.ar, %i.aq
-  %i.as = add i32 %.0, 1
+  %2 = add i32 %.0, 1
+  %i.as = add i32 %indvar, 1
   br i1 %.not54, label %.preheader57, label %bb.n, !llvm.loop !32
 
 .preheader57:                                     ; preds = %bb.n
@@ -246,7 +248,7 @@ bb.n:                                             ; preds = %bb.n, %bb.m
   %.unr123 = phi i32 [ %i.ax, %.lr.ph79.preheader ], [ %i.bf, %.lr.ph79.prol ]
   %.unr124 = phi ptr [ %i.aw, %.lr.ph79.preheader ], [ %i.be, %.lr.ph79.prol ]
   %.unr125 = phi i32 [ %i.at, %.lr.ph79.preheader ], [ %i.bb, %.lr.ph79.prol ]
-  %i.bg = icmp eq i32 %.0, 2
+  %i.bg = icmp eq i32 %indvar, 0
   br i1 %i.bg, label %.loopexit.sink.split, label %.lr.ph79
 
 .lr.ph79:                                         ; preds = %.lr.ph79.prol.loopexit, %.lr.ph79

@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   %.sroa.0164.1 = phi i64 [ %.sroa.2.0.insert.shift.i91, %bb.h ], [ %.sroa.0164.0.insert.insert168, %"_ZNK4$_23clIR8hb_map_tjEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOS4_OS5_.exit.thread.us.i.preheader.i.i" ], [ %.sroa.0164.0, %"_ZNK4$_23clIR8hb_map_tjEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOS4_OS5_.exit.i.i.i" ], [ %.sroa.0164.0.insert.insert, %"_ZNK4$_23clIR8hb_map_tjEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOS4_OS5_.exit.thread.i.i.i" ] ; 2 uses
   %.sroa.0164.0.extract.trunc = trunc i64 %.sroa.0164.1 to i32 ; 2 uses
   %.sroa.0164.4.extract.shift = lshr i64 %.sroa.0164.1, 32
-  %.sroa.0164.4.extract.trunc = trunc nuw nsw i64 %.sroa.0164.4.extract.shift to i32 ; 5 uses
+  %.sroa.0164.4.extract.trunc = trunc nuw nsw i64 %.sroa.0164.4.extract.shift to i32 ; 6 uses
   %.not14.i.i = icmp eq i32 %.sroa.0164.0.extract.trunc, %.sroa.0164.4.extract.trunc
   br i1 %.not14.i.i, label %"_ZN11hb_vector_tIjLb0EEC2I16hb_filter_iter_tI15hb_range_iter_tIjjER8hb_map_tRK4$_19LPv0EETnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELSA_0EEERKSD_.exit", label %.lr.ph16.i.i
 
@@ -311,7 +311,7 @@ bb.p:                                             ; preds = %bb.j, %_ZN11hb_vect
   br label %bb.q
 
 bb.q:                                             ; preds = %.backedge.i.i.i.i.i, %.lr.ph.i.i.i.i.i
-  %.sroa.08.2.i.i = phi i32 [ %i.fl, %.lr.ph.i.i.i.i.i ], [ %i.gj, %.backedge.i.i.i.i.i ] ; 6 uses
+  %.sroa.08.2.i.i = phi i32 [ %i.fl, %.lr.ph.i.i.i.i.i ], [ %i.gj, %.backedge.i.i.i.i.i ] ; 7 uses
   %i.fo = mul i32 %.sroa.08.2.i.i, 506952113
   %i.fp = and i32 %i.fo, 1073741823
   %i.fq = urem i32 %i.fp, %i.fm                   ; 2 uses
@@ -373,7 +373,9 @@ _ZNK12hb_hashmap_tIjjLb1EE10fetch_itemERKjj.exit.i.i.i.i.i.i.i.i.i: ; preds = %b
   store i32 %.sroa.08.112.i.i, ptr %i.gp, align 4, !tbaa !218
   %i.gq = add nuw i32 %.013.i.i, 1                ; 2 uses
   %i.gr = icmp ult i32 %i.gq, %i.fh
-  br i1 %i.gr, label %.lr.ph.i.i, label %.critedge.loopexit.i.i, !llvm.loop !4780
+  %4 = icmp ne i32 %.sroa.08.2.i.i, %.sroa.0164.4.extract.trunc
+  %or.cond.i.i = and i1 %i.gr, %4
+  br i1 %or.cond.i.i, label %.lr.ph.i.i, label %.critedge.loopexit.i.i, !llvm.loop !4780
 
 "_ZN11hb_vector_tIjLb0EEC2I16hb_filter_iter_tI15hb_range_iter_tIjjER8hb_map_tRK4$_19LPv0EETnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELSA_0EEERKSD_.exit": ; preds = %.critedge.loopexit.i.i, %.critedge.loopexit.i.i.thread, %_ZN11hb_vector_tIjLb0EE14realloc_vectorIjTnPN12hb_enable_ifIXsr3std28is_trivially_copy_assignableIT_EE5valueEvE4typeELPv0EEEPjj11hb_priorityILj0EE.exit.thread53.i, %.critedge.i, %"_ZorI15hb_range_iter_tIjjE24hb_filter_iter_factory_tIR8hb_map_tRK4$_19ETnPN12hb_enable_ifIXsr17hb_is_iterator_ofIT_NSA_6item_tEEE5valueEvE4typeELPv0EEDTclclsr3stdE7forwardIT0_Efp0_Eclsr3stdE7forwardISA_Efp_EEEOSA_OSG_.exit"
   %.sroa.15181.1 = phi ptr [ null, %"_ZorI15hb_range_iter_tIjjE24hb_filter_iter_factory_tIR8hb_map_tRK4$_19ETnPN12hb_enable_ifIXsr17hb_is_iterator_ofIT_NSA_6item_tEEE5valueEvE4typeELPv0EEDTclclsr3stdE7forwardIT0_Efp0_Eclsr3stdE7forwardISA_Efp_EEEOSA_OSG_.exit" ], [ %.sroa.15181.0, %_ZN11hb_vector_tIjLb0EE14realloc_vectorIjTnPN12hb_enable_ifIXsr3std28is_trivially_copy_assignableIT_EE5valueEvE4typeELPv0EEEPjj11hb_priorityILj0EE.exit.thread53.i ], [ %.sroa.15181.3.ph, %.critedge.loopexit.i.i.thread ], [ %.sroa.15181.0, %.critedge.i ], [ %.sroa.15181.3.ph, %.critedge.loopexit.i.i ] ; 3 uses

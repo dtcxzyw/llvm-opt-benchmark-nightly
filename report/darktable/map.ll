@@ -205,7 +205,6 @@ bb.e:                                             ; preds = %bb.b
   br label %bb.f
 
 bb.f:                                             ; preds = %.lr.ph, %bb.l
-  %indvars.iv116 = phi i32 [ 0, %.lr.ph ], [ %indvars.iv.next117, %bb.l ] ; 2 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.l ] ; 8 uses
   %i.q = getelementptr inbounds nuw [40 x i8], ptr %i.l, i64 %indvars.iv
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 32
@@ -242,12 +241,13 @@ bb.h:                                             ; preds = %.lr.ph154
   br i1 %i.z, label %.lr.ph154, label %.preheader84
 
 .preheader84:                                     ; preds = %bb.h, %.preheader87
-  %.not98 = icmp eq i64 %indvars.iv, 0
+  %3 = and i64 %indvars.iv, 4294967295
+  %.not98 = icmp eq i64 %3, 0
   br i1 %.not98, label %.thread77, label %.lr.ph97
 
 .lr.ph97:                                         ; preds = %.preheader84
   %i.aa = load i32, ptr %i.u, align 8, !tbaa !157
-  %wide.trip.count119 = zext nneg i32 %indvars.iv116 to i64
+  %wide.trip.count115 = and i64 %indvars.iv, 4294967295
   br label %bb.i
 
 .lr.ph154:                                        ; preds = %.lr.ph154.preheader, %bb.h
@@ -268,7 +268,7 @@ bb.i:                                             ; preds = %.lr.ph97, %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %indvars.iv.next114 = add nuw nsw i64 %indvars.iv113, 1 ; 2 uses
-  %exitcond120.not = icmp eq i64 %indvars.iv.next114, %wide.trip.count119
+  %exitcond120.not = icmp eq i64 %indvars.iv.next114, %wide.trip.count115
   br i1 %exitcond120.not, label %.thread77, label %bb.i
 
 .preheader83:                                     ; preds = %.lr.ph156
@@ -277,8 +277,10 @@ bb.j:                                             ; preds = %bb.i
 
 .preheader:                                       ; preds = %.preheader83, %.preheader83.preheader
   %i.ak = zext nneg i32 %i.n to i64
+  %sext = shl i64 %indvars.iv, 32
+  %4 = ashr exact i64 %sext, 32                   ; 2 uses
   %indvars.iv.next127157 = add nsw i64 %i.ak, -1  ; 2 uses
-  %i.al = icmp sgt i64 %indvars.iv.next127157, %indvars.iv
+  %i.al = icmp sgt i64 %indvars.iv.next127157, %4
   br i1 %i.al, label %.lr.ph159.preheader, label %.thread77
 
 .lr.ph159.preheader:                              ; preds = %.preheader
@@ -296,12 +298,12 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %.lr.ph159
   %indvars.iv.next127 = add nsw i64 %indvars.iv.next127158, -1 ; 2 uses
-  %i.ar = icmp sgt i64 %indvars.iv.next127, %indvars.iv
+  %i.ar = icmp sgt i64 %indvars.iv.next127, %4
   br i1 %i.ar, label %.lr.ph159, label %.thread77
 
 .lr.ph159:                                        ; preds = %.lr.ph159.preheader, %bb.k
   %indvars.iv.next127158 = phi i64 [ %indvars.iv.next127, %bb.k ], [ %indvars.iv.next127157, %.lr.ph159.preheader ] ; 3 uses
-  %i.as = getelementptr inbounds nuw [40 x i8], ptr %i.l, i64 %indvars.iv.next127158
+  %i.as = getelementptr inbounds [40 x i8], ptr %i.l, i64 %indvars.iv.next127158
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 28
   %i.au = load i32, ptr %i.at, align 4, !tbaa !156
   %i.av = icmp eq i32 %i.au, %i.am
@@ -310,7 +312,6 @@ bb.k:                                             ; preds = %.lr.ph159
 bb.l:                                             ; preds = %bb.f
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  %indvars.iv.next117 = add nuw nsw i32 %indvars.iv116, 1
   br i1 %exitcond.not, label %.thread77, label %bb.f
 
 .thread80:                                        ; preds = %.lr.ph154, %bb.i, %.lr.ph156, %.lr.ph159

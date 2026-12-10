@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
-  %.0119 = phi i32 [ %i.d, %bb.g ], [ %spec.select123, %bb.i ], [ %i.d, %bb.h ] ; 7 uses
+  %.0119 = phi i32 [ %i.d, %bb.g ], [ %spec.select123, %bb.i ], [ %i.d, %bb.h ] ; 8 uses
   %i.bn = icmp samesign ult i32 %.0120, %.0119
   br i1 %i.bn, label %.lr.ph.preheader, label %._crit_edge.thread
 
@@ -218,7 +218,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
   br label %.lr.ph127
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.k
-  %indvars.iv = phi i64 [ %i.bo, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.k ] ; 8 uses
+  %indvars.iv = phi i64 [ %i.bo, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.k ] ; 5 uses
   %i.bq = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv ; 3 uses
   %i.br = getelementptr inbounds nuw [2 x i8], ptr %i.bq, i64 %i.t
   %i.bs = load i16, ptr %i.br, align 1, !tbaa !62
@@ -229,8 +229,11 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
   br i1 %i.bw, label %.preheader, label %bb.k
 
 .preheader:                                       ; preds = %.lr.ph
-  %i.bx = trunc nuw i64 %indvars.iv to i32
+  %i.bx = trunc i64 %indvars.iv to i32            ; 3 uses
   %i.by = zext i32 %.0119 to i64                  ; 2 uses
+  %4 = add nuw i32 %i.bx, 1                       ; 2 uses
+  %umax = tail call i32 @llvm.umax.i32(i32 %.0119, i32 %4)
+  %5 = add i32 %umax, -1                          ; 2 uses
   %indvars.iv.next141157 = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.bz = icmp samesign ult i64 %indvars.iv.next141157, %i.by
   br i1 %i.bz, label %.lr.ph160, label %._crit_edge162
@@ -247,7 +250,7 @@ bb.l:                                             ; preds = %.lr.ph160
   br i1 %i.ca, label %.lr.ph160, label %._crit_edge162, !llvm.loop !598
 
 .lr.ph160:                                        ; preds = %.preheader, %bb.l
-  %indvars.iv.next141159 = phi i64 [ %indvars.iv.next141, %bb.l ], [ %indvars.iv.next141157, %.preheader ] ; 4 uses
+  %indvars.iv.next141159 = phi i64 [ %indvars.iv.next141, %bb.l ], [ %indvars.iv.next141157, %.preheader ] ; 3 uses
   %indvars.iv140158 = phi i64 [ %indvars.iv.next141159, %bb.l ], [ %indvars.iv, %.preheader ]
   %gep130 = getelementptr inbounds nuw [4 x i8], ptr %i.u, i64 %indvars.iv.next141159
   %i.cb = load i16, ptr %gep130, align 1, !tbaa !62
@@ -258,11 +261,12 @@ bb.l:                                             ; preds = %.lr.ph160
   br i1 %i.cf, label %._crit_edge161, label %bb.l, !llvm.loop !598
 
 ._crit_edge161:                                   ; preds = %.lr.ph160
-  br label %._crit_edge162, !llvm.loop !598
+  %6 = trunc nuw i64 %indvars.iv140158 to i32
+  br label %._crit_edge162
 
-._crit_edge162:                                   ; preds = %bb.l, %._crit_edge161, %.preheader
-  %indvars.iv140.lcssa = phi i64 [ %indvars.iv140158, %._crit_edge161 ], [ %indvars.iv, %.preheader ], [ %indvars.iv.next141159, %bb.l ] ; 4 uses
-  %i.cg = icmp eq i64 %indvars.iv, %indvars.iv140.lcssa
+._crit_edge162:                                   ; preds = %bb.l, %.preheader, %._crit_edge161
+  %.0116.lcssa = phi i32 [ %6, %._crit_edge161 ], [ %5, %.preheader ], [ %5, %bb.l ] ; 4 uses
+  %i.cg = icmp eq i32 %.0116.lcssa, %i.bx
   br i1 %i.cg, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %._crit_edge162
@@ -275,15 +279,13 @@ bb.m:                                             ; preds = %._crit_edge162
   br label %bb.x
 
 bb.n:                                             ; preds = %._crit_edge162
-  %4 = trunc nuw i64 %indvars.iv140.lcssa to i32
   %i.cn = add i32 %i.bx, 2
-  %i.co = icmp eq i32 %i.cn, %4
+  %i.co = icmp eq i32 %i.cn, %.0116.lcssa
   br i1 %i.co, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
-  %5 = add nuw i64 %indvars.iv, 1
-  %6 = and i64 %5, 4294967295
-  %i.cp = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %6
+  %7 = zext i32 %4 to i64
+  %i.cp = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %7
   %i.cq = zext i32 %3 to i64
   %i.cr = getelementptr inbounds nuw [2 x i8], ptr %i.cp, i64 %i.cq
   %i.cs = load i16, ptr %i.cr, align 1, !tbaa !62
@@ -294,12 +296,13 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %bb.n
   %i.cw = fcmp olt float %1, 0.000000e+00
-  %7 = zext i32 %3 to i64                         ; 3 uses
   br i1 %i.cw, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
-  %i.cx = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv140.lcssa
-  %i.cy = getelementptr inbounds nuw [2 x i8], ptr %i.cx, i64 %7
+  %8 = zext i32 %.0116.lcssa to i64
+  %i.cx = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %8
+  %9 = zext i32 %3 to i64
+  %i.cy = getelementptr inbounds nuw [2 x i8], ptr %i.cx, i64 %9
   %i.cz = load i16, ptr %i.cy, align 1, !tbaa !62
   %i.da = tail call noundef i16 @llvm.bswap.i16(i16 %i.cz)
   %i.db = sitofp i16 %i.da to float
@@ -308,7 +311,8 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %bb.p
   %i.dd = fcmp ogt float %1, 0.000000e+00
-  %i.de = getelementptr inbounds nuw [2 x i8], ptr %i.bq, i64 %7
+  %10 = zext i32 %3 to i64                        ; 2 uses
+  %i.de = getelementptr inbounds nuw [2 x i8], ptr %i.bq, i64 %10
   %i.df = load i16, ptr %i.de, align 1, !tbaa !62
   %i.dg = tail call noundef i16 @llvm.bswap.i16(i16 %i.df)
   %i.dh = sitofp i16 %i.dg to float
@@ -317,8 +321,9 @@ bb.r:                                             ; preds = %bb.p
 
 bb.s:                                             ; preds = %bb.r
   %i.dj = tail call float @llvm.fabs.f32(float %i.di)
-  %i.dk = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv140.lcssa
-  %i.dl = getelementptr inbounds nuw [2 x i8], ptr %i.dk, i64 %7
+  %11 = zext i32 %.0116.lcssa to i64
+  %i.dk = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %11
+  %i.dl = getelementptr inbounds nuw [2 x i8], ptr %i.dk, i64 %10
   %i.dm = load i16, ptr %i.dl, align 1, !tbaa !62
   %i.dn = tail call noundef i16 @llvm.bswap.i16(i16 %i.dm)
   %i.do = sitofp i16 %i.dn to float

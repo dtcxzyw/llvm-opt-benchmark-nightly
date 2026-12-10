@@ -204,16 +204,20 @@ bb.c:                                             ; preds = %bb.c, %bb.b
   %i.e = and i32 %.sroa.3.0.extract.trunc.i, 65535 ; 2 uses
   %i.f = add nsw i32 %i.e, %.sroa.0.0.extract.trunc.i ; 2 uses
   %.not30.i = icmp eq i32 %i.e, 0
-  br i1 %.not30.i, label %b3PrepareJointsTask.exit, label %.lr.ph29.i
+  br i1 %.not30.i, label %b3PrepareJointsTask.exit, label %.lr.ph29.preheader.i
+
+.lr.ph29.preheader.i:                             ; preds = %.preheader.i
+  %3 = and i64 %indvars.iv.i, 4294967295
+  br label %.lr.ph29.i
 
 .loopexit.i:                                      ; preds = %.lr.ph.i, %.lr.ph29.i
   %.124.lcssa.i = phi i32 [ %.02327.i, %.lr.ph29.i ], [ %i.k, %.lr.ph.i ] ; 2 uses
   %i.g = icmp slt i32 %.124.lcssa.i, %i.f
   br i1 %i.g, label %.lr.ph29.i, label %b3PrepareJointsTask.exit, !llvm.loop !363
 
-.lr.ph29.i:                                       ; preds = %.preheader.i, %.loopexit.i
-  %indvars.iv35.i = phi i64 [ %indvars.iv.next36.i, %.loopexit.i ], [ %indvars.iv.i, %.preheader.i ] ; 2 uses
-  %.02327.i = phi i32 [ %.124.lcssa.i, %.loopexit.i ], [ %.sroa.0.0.extract.trunc.i, %.preheader.i ] ; 3 uses
+.lr.ph29.i:                                       ; preds = %.loopexit.i, %.lr.ph29.preheader.i
+  %indvars.iv35.i = phi i64 [ %3, %.lr.ph29.preheader.i ], [ %indvars.iv.next36.i, %.loopexit.i ] ; 2 uses
+  %.02327.i = phi i32 [ %.sroa.0.0.extract.trunc.i, %.lr.ph29.preheader.i ], [ %.124.lcssa.i, %.loopexit.i ] ; 3 uses
   %i.h = getelementptr inbounds nuw [16 x i8], ptr %i.b, i64 %indvars.iv35.i ; 2 uses
   %indvars.iv.next36.i = add nuw nsw i64 %indvars.iv35.i, 1 ; 2 uses
   %i.i = getelementptr inbounds nuw [16 x i8], ptr %i.b, i64 %indvars.iv.next36.i

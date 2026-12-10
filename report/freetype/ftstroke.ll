@@ -205,8 +205,9 @@ bb.a:
   %smax18 = tail call i64 @llvm.smax.i64(i64 %smax, i64 5898240)
   %i.p = add nsw i64 %smax18, -1
   %i.q = udiv i64 %i.p, 5898240                   ; 2 uses
-  %i.r = add nuw nsw i64 %i.q, 1                  ; 2 uses
-  %i.s = shl nuw nsw i64 %i.r, 2
+  %6 = add nuw nsw i64 %i.q, 1                    ; 2 uses
+  %i.r = add nuw nsw i64 %i.q, 2
+  %i.s = shl nuw nsw i64 %6, 2
   %i.t = and i64 %i.s, 4294967292
   %i.u = sdiv i64 %.0, %i.t
   %i.v = tail call i64 @FT_Tan(i64 noundef %i.u) #10 ; 2 uses
@@ -241,13 +242,13 @@ bb.a:
   store i64 %i.as, ptr %i.al, align 8, !tbaa !43
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %i.au = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %6 = add nuw nsw i64 %i.q, 1
+  %wide.trip.count.i = and i64 %i.r, 4294967295
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.c, %bb.a
-  %indvars.iv43.i = phi i64 [ 1, %bb.a ], [ %indvars.iv.next44.i, %bb.c ] ; 3 uses
+  %indvars.iv43.i = phi i64 [ 1, %bb.a ], [ %indvars.iv.next44.i, %bb.c ] ; 2 uses
   %i.av = mul nsw i64 %indvars.iv43.i, %.0
-  %i.aw = sdiv i64 %i.av, %i.r
+  %i.aw = sdiv i64 %i.av, %6
   %i.ax = add nsw i64 %i.aw, %i.o
   call void @FT_Vector_From_Polar(ptr noundef nonnull %5, i64 noundef %i.b, i64 noundef %i.ax) #10
   %i.ay = load i64, ptr %i.at, align 8, !tbaa !43 ; 2 uses
@@ -286,8 +287,8 @@ bb.c:                                             ; preds = %bb.b
   %factor39.i = shl i64 %i.bt, 1
   %i.bu = sub i64 %factor39.i, %i.bp
   store i64 %i.bu, ptr %i.al, align 8, !tbaa !43
-  %indvars.iv.next44.i = add nuw nsw i64 %indvars.iv43.i, 1
-  %exitcond.not = icmp eq i64 %indvars.iv43.i, %6
+  %indvars.iv.next44.i = add nuw nsw i64 %indvars.iv43.i, 1 ; 2 uses
+  %exitcond.not = icmp eq i64 %indvars.iv.next44.i, %wide.trip.count.i
   br i1 %exitcond.not, label %ft_stroke_border_arcto.exit, label %bb.b, !llvm.loop !93
 
 ft_stroke_border_arcto.exit:                      ; preds = %bb.b, %bb.c

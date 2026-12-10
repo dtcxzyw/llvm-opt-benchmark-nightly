@@ -204,7 +204,7 @@ bb.dm:                                            ; preds = %give_context.exit
 
 .lr.ph.i260:                                      ; preds = %.lr.ph.i260.backedge, %.preheader193.i
   %.0126198.i = phi ptr [ null, %.preheader193.i ], [ %.0126198.i.be, %.lr.ph.i260.backedge ] ; 6 uses
-  %.1135197.i = phi i64 [ 0, %.preheader193.i ], [ %.1135197.i.be, %.lr.ph.i260.backedge ] ; 12 uses
+  %.1135197.i = phi i64 [ 0, %.preheader193.i ], [ %.1135197.i.be, %.lr.ph.i260.backedge ] ; 13 uses
   %i.aak = getelementptr inbounds nuw [72 x i8], ptr %i.ex, i64 %.1135197.i ; 3 uses
   %i.aal = getelementptr inbounds nuw i8, ptr %i.aak, i64 56
   %i.aam = load i64, ptr %i.aal, align 8, !tbaa !111
@@ -452,10 +452,14 @@ bb.ds:                                            ; preds = %bb.dr, %.preheader.
 .loopexit.i:                                      ; preds = %.lr.ph229.i, %bb.ds, %._crit_edge224.i
   %puts.i = call i32 @puts(ptr nonnull dereferenceable(1) %i.aaj) ; 0 uses
   %i.adq = icmp ult i64 %.1135197.i, %.0130.lcssa.i
-  br i1 %i.adq, label %.lr.ph246.i, label %.thread179.i
+  br i1 %i.adq, label %.lr.ph246.preheader.i, label %.thread179.i
 
-.lr.ph246.i:                                      ; preds = %.loopexit.i, %bb.ed
-  %.2136244.i = phi i64 [ %i.adr, %bb.ed ], [ %.1135197.i, %.loopexit.i ] ; 3 uses
+.lr.ph246.preheader.i:                            ; preds = %.loopexit.i
+  %umax.i265 = call i64 @llvm.umax.i64(i64 %.1135197.i, i64 %.2)
+  br label %.lr.ph246.i
+
+.lr.ph246.i:                                      ; preds = %bb.ed, %.lr.ph246.preheader.i
+  %.2136244.i = phi i64 [ %i.adr, %bb.ed ], [ %.1135197.i, %.lr.ph246.preheader.i ] ; 3 uses
   %i.adr = add nuw i64 %.2136244.i, 1             ; 3 uses
   %i.ads = getelementptr inbounds nuw [72 x i8], ptr %i.ex, i64 %.2136244.i ; 4 uses
   %i.adt = getelementptr inbounds nuw i8, ptr %i.ads, i64 56 ; 3 uses
@@ -550,8 +554,8 @@ show_line_to_eol.exit.i:                          ; preds = %bb.dw, %.lr.ph237.s
   br i1 %.not158.i, label %._crit_edge238.i, label %.lr.ph237.split.i, !llvm.loop !188
 
 ._crit_edge238.i:                                 ; preds = %show_line_to_eol.exit.i, %show_line_to_eol.exit.us.i, %bb.dt, %.lr.ph246.i
-  %.not185.i = icmp ugt i64 %.2, %.2136244.i
-  br i1 %.not185.i, label %bb.dx, label %.thread179.i
+  %exitcond276.not.i = icmp eq i64 %.2136244.i, %umax.i265
+  br i1 %exitcond276.not.i, label %.thread179.i, label %bb.dx
 
 bb.dx:                                            ; preds = %._crit_edge238.i
   %i.aff = load ptr, ptr @stdout, align 8, !tbaa !69
