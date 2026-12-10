@@ -3,7 +3,7 @@ inline.NumInlined: 411
 inline.NumDeleted: 36
 loop-unroll.NumCompletelyUnrolled: 8
 loop-unroll.NumRuntimeUnrolled: 2
-loop-unroll.NumUnrolled: 13
+loop-unroll.NumUnrolled: 12
 begin_hunk_0_@pg_getnameinfo_all
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define dso_local void @clean_ipv6_addr(i32 noundef %0, ptr nofree noundef %1) local_unnamed_addr #7 {
@@ -205,16 +205,16 @@ iter.check:
   %i.g = and i8 %i.f, 1
   %.not.i = icmp eq i8 %i.g, 0
   %.v.i = select i1 %.not.i, i64 4, i64 1         ; 2 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 %.v.i ; 3 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 %.v.i ; 2 uses
   %i.i = load i8, ptr %i.h, align 1
   %i.j = icmp eq i8 %i.i, 2                       ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 2 ; 5 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 2 ; 3 uses
   %i.l = load i8, ptr %i.e, align 1
   %i.m = and i8 %i.l, 1
   %.not.i18 = icmp eq i8 %i.m, 0
   %.v.i19 = select i1 %.not.i18, i64 4, i64 1     ; 2 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %i.e, i64 %.v.i19 ; 4 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 2 ; 5 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %i.e, i64 %.v.i19 ; 3 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 2 ; 3 uses
   %i.p = select i1 %i.j, i64 4, i64 16            ; 5 uses
   %i.q = ptrtoaddr ptr %i.e to i64
   %i.r = ptrtoaddr ptr %i.d to i64
@@ -260,32 +260,15 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.ai, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !29
 
 vec.epilog.scalar.ph:                             ; preds = %iter.check, %vec.epilog.scalar.ph
-  %indvars.iv = phi i64 [ %indvars.iv.next.3, %vec.epilog.scalar.ph ], [ %i.p, %iter.check ] ; 5 uses
-  %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 2 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.k, i64 %indvars.iv.next
-  %2 = load i8, ptr %1, align 1
-  %3 = xor i8 %2, -1
-  %4 = getelementptr inbounds nuw i8, ptr %i.o, i64 %indvars.iv.next
-  store i8 %3, ptr %4, align 1
-  %5 = getelementptr i8, ptr %i.h, i64 %indvars.iv
-  %6 = load i8, ptr %5, align 1
-  %7 = xor i8 %6, -1
-  %8 = getelementptr i8, ptr %i.n, i64 %indvars.iv
-  store i8 %7, ptr %8, align 1
-  %indvars.iv.next.2 = add nsw i64 %indvars.iv, -3 ; 3 uses
-  %9 = getelementptr inbounds nuw i8, ptr %i.k, i64 %indvars.iv.next.2
-  %10 = load i8, ptr %9, align 1
-  %11 = xor i8 %10, -1
-  %12 = getelementptr inbounds nuw i8, ptr %i.o, i64 %indvars.iv.next.2
-  store i8 %11, ptr %12, align 1
-  %indvars.iv.next.3 = add nsw i64 %indvars.iv, -4 ; 3 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next.3, %vec.epilog.scalar.ph ], [ %i.p, %iter.check ] ; 2 uses
+  %indvars.iv.next.3 = add nsw i64 %indvars.iv, -1 ; 3 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.k, i64 %indvars.iv.next.3
   %i.ak = load i8, ptr %i.aj, align 1
   %i.al = xor i8 %i.ak, -1
   %i.am = getelementptr inbounds nuw i8, ptr %i.o, i64 %indvars.iv.next.3
   store i8 %i.al, ptr %i.am, align 1
-  %.not = icmp eq i64 %indvars.iv.next.2, 1
-  br i1 %.not, label %vec.epilog.middle.block, label %vec.epilog.scalar.ph, !llvm.loop !30
+  %1 = icmp samesign ugt i64 %indvars.iv, 1
+  br i1 %1, label %vec.epilog.scalar.ph, label %vec.epilog.middle.block, !llvm.loop !30
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body, %vec.epilog.scalar.ph, %vector.ph
   %i.an = load i8, ptr %i.d, align 1
