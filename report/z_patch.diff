@@ -1,0 +1,67 @@
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index f71463732a9a0..bd7d8f9823d65 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -74,7 +74,6 @@
+ #include "llvm/ADT/StringRef.h"
+ #include "llvm/Analysis/AssumptionCache.h"
+ #include "llvm/Analysis/ConstantFolding.h"
+-#include "llvm/Analysis/InstructionSimplify.h"
+ #include "llvm/Analysis/LoopInfo.h"
+ #include "llvm/Analysis/MemoryBuiltins.h"
+ #include "llvm/Analysis/ScalarEvolutionExpressions.h"
+@@ -5929,13 +5928,6 @@ const SCEV *ScalarEvolution::createNodeForPHI(PHINode *PN) {
+   if (const SCEV *S = createAddRecFromPHI(PN))
+     return S;
+ 
+-  // We do not allow simplifying phi (undef, X) to X here, to avoid reusing the
+-  // phi node for X.
+-  if (Value *V = simplifyInstruction(
+-          PN, {getDataLayout(), &TLI, &DT, &AC, /*CtxI=*/nullptr,
+-               /*UseInstrInfo=*/true, /*CanUseUndef=*/false}))
+-    return getSCEV(V);
+-
+   if (const SCEV *S = createNodeForPHIWithIdenticalOperands(PN))
+     return S;
+ 
+@@ -7616,20 +7608,9 @@ ScalarEvolution::getOperandsToCreate(Value *V, SmallVectorImpl<Value *> &Ops) {
+     return getUnknown(V);
+ 
+   case Instruction::PHI:
+-    // getNodeForPHI has four ways to turn a PHI into a SCEV; retrieve the
++    // getNodeForPHI has three ways to turn a PHI into a SCEV; retrieve the
+     // relevant nodes for each of them.
+-    //
+-    // The first is just to call simplifyInstruction, and get something back
+-    // that isn't a PHI.
+-    if (Value *V = simplifyInstruction(
+-            cast<PHINode>(U),
+-            {getDataLayout(), &TLI, &DT, &AC, /*CtxI=*/nullptr,
+-             /*UseInstrInfo=*/true, /*CanUseUndef=*/false})) {
+-      assert(V);
+-      Ops.push_back(V);
+-      return nullptr;
+-    }
+-    // The second is createNodeForPHIWithIdenticalOperands: this looks for
++    // The first is createNodeForPHIWithIdenticalOperands: this looks for
+     // operands which all perform the same operation, but haven't been
+     // CSE'ed for whatever reason.
+     if (BinaryOperator *BO = getCommonInstForPHI(cast<PHINode>(U))) {
+@@ -7637,7 +7618,7 @@ ScalarEvolution::getOperandsToCreate(Value *V, SmallVectorImpl<Value *> &Ops) {
+       Ops.push_back(BO);
+       return nullptr;
+     }
+-    // The third is createNodeFromSelectLikePHI; this takes a PHI which
++    // The second is createNodeFromSelectLikePHI; this takes a PHI which
+     // is equivalent to a select, and analyzes it like a select.
+     {
+       Value *Cond = nullptr, *LHS = nullptr, *RHS = nullptr;
+@@ -7655,7 +7636,7 @@ ScalarEvolution::getOperandsToCreate(Value *V, SmallVectorImpl<Value *> &Ops) {
+         return nullptr;
+       }
+     }
+-    // The fourth way is createAddRecFromPHI. It's complicated to handle here,
++    // The third way is createAddRecFromPHI. It's complicated to handle here,
+     // so just construct it recursively.
+     //
+     // In addition to getNodeForPHI, also construct nodes which might be needed
