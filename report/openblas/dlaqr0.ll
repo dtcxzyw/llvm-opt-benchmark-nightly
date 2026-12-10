@@ -202,10 +202,10 @@ bb.ac:                                            ; preds = %.preheader, %bb.ae
   %i.ka = fneg <2 x double> %i.jy
   %i.kb = select <2 x i1> %i.jz, <2 x double> %i.jy, <2 x double> %i.ka
   %i.kc = fadd <2 x double> %i.jw, %i.kb          ; 2 uses
-  %shift = shufflevector <2 x double> %i.kc, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %16 = fcmp olt <2 x double> %shift, %i.kc
-  %17 = extractelement <2 x i1> %16, i64 0
-  br i1 %17, label %bb.ad, label %bb.ae
+  %16 = extractelement <2 x double> %i.kc, i64 0
+  %17 = extractelement <2 x double> %i.kc, i64 1
+  %18 = fcmp olt double %17, %16
+  br i1 %18, label %bb.ad, label %bb.ae
 
 bb.ad:                                            ; preds = %bb.ac
   %i.kd = getelementptr [8 x i8], ptr %7, i64 %indvars.iv564
@@ -374,10 +374,10 @@ bb.al:                                            ; preds = %bb.ak
   %i.ne = shufflevector <2 x double> %i.nd, <2 x double> poison, <2 x i32> zeroinitializer
   %i.nf = fsub <2 x double> %i.nc, %i.ne
   %i.ng = call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.nf) ; 2 uses
-  %shift609 = shufflevector <2 x double> %i.ng, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %18 = fcmp olt <2 x double> %shift609, %i.ng
-  %19 = extractelement <2 x i1> %18, i64 0
-  br i1 %19, label %bb.am, label %bb.an
+  %19 = extractelement <2 x double> %i.ng, i64 0
+  %20 = extractelement <2 x double> %i.ng, i64 1
+  %21 = fcmp olt double %20, %19
+  br i1 %21, label %bb.am, label %bb.an
 
 bb.am:                                            ; preds = %bb.al
   %i.nh = extractelement <2 x double> %i.nc, i64 1

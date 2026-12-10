@@ -205,6 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.bo = getelementptr inbounds nuw i8, ptr %i.e, i64 786524
   %i.bp = extractelement <4 x float> %i.s, i64 0
   %i.bq = extractelement <4 x float> %i.s, i64 2
+  %6 = extractelement <2 x float> %i.u, i64 0
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.cj
@@ -251,7 +252,7 @@ bb.g:                                             ; preds = %bb.f
   %i.cm = or disjoint i64 %indvars.iv, 2          ; 2 uses
   %i.cn = load <2 x float>, ptr %i.cl, align 4, !tbaa !13
   %i.co = fmul reassoc nsz arcp contract afn <2 x float> %i.cn, splat (float 3.906250e-03) ; 3 uses
-  %i.cp = fadd reassoc nsz arcp contract afn <2 x float> %i.co, splat (float 5.000000e-01) ; 5 uses
+  %i.cp = fadd reassoc nsz arcp contract afn <2 x float> %i.co, splat (float 5.000000e-01) ; 4 uses
   br i1 %i.be, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
@@ -277,7 +278,7 @@ bb.h:                                             ; preds = %bb.g
   br label %bb.cj
 
 bb.i:                                             ; preds = %bb.g
-  %i.dh = extractelement <2 x float> %i.cp, i64 0 ; 3 uses
+  %i.dh = extractelement <2 x float> %i.cp, i64 0 ; 4 uses
   %i.di = fcmp reassoc nsz arcp contract afn ogt float %i.dh, %i.bp
   br i1 %i.di, label %bb.j, label %bb.k
 
@@ -291,8 +292,7 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.n
 
 bb.k:                                             ; preds = %bb.i
-  %6 = fcmp olt <2 x float> %i.cp, %i.u
-  %7 = extractelement <2 x i1> %6, i64 0
+  %7 = fcmp reassoc nsz arcp contract afn olt float %i.dh, %6
   br i1 %7, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k

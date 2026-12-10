@@ -203,10 +203,10 @@ bb.bb:                                            ; preds = %bb.ba
   %i.jt = load <2 x double>, ptr %i.ak, align 8, !tbaa !34 ; 4 uses
   %i.ju = fneg nsz <2 x double> %i.jt             ; 2 uses
   %i.jv = tail call nsz <2 x double> @llvm.fabs.v2f64(<2 x double> %i.jt) ; 2 uses
-  %shift = shufflevector <2 x double> %i.jv, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %1 = fcmp ogt <2 x double> %i.jv, %shift
-  %2 = extractelement <2 x i1> %1, i64 0
-  br i1 %2, label %bb.bc, label %bb.be
+  %1 = extractelement <2 x double> %i.jv, i64 0
+  %2 = extractelement <2 x double> %i.jv, i64 1
+  %3 = fcmp nsz ogt double %1, %2
+  br i1 %3, label %bb.bc, label %bb.be
 
 bb.bc:                                            ; preds = %bb.bb
   %i.jw = extractelement <2 x double> %i.jt, i64 0 ; 2 uses

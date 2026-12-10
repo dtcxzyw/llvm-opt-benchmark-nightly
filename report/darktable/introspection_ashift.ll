@@ -205,13 +205,13 @@ bb.h:                                             ; preds = %.lr.ph, %bb.l
   %i.at = load <2 x float>, ptr %i.ar, align 4, !tbaa !15
   %i.au = fsub reassoc nsz arcp contract afn <2 x float> %i.as, %i.at
   %i.av = call reassoc nsz arcp contract afn <2 x float> @llvm.fabs.v2f32(<2 x float> %i.au) ; 2 uses
-  %shift = shufflevector <2 x float> %i.av, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %6 = fcmp ule <2 x float> %i.av, %shift
-  %7 = extractelement <2 x i1> %6, i64 0          ; 2 uses
-  %spec.select.i = select i1 %7, i32 7, i32 5     ; 2 uses
+  %6 = extractelement <2 x float> %i.av, i64 0
+  %7 = extractelement <2 x float> %i.av, i64 1
+  %8 = fcmp reassoc nsz arcp contract afn ule float %6, %7 ; 2 uses
+  %spec.select.i = select i1 %8, i32 7, i32 5     ; 2 uses
   store i32 %spec.select.i, ptr %i.ap, align 4, !tbaa !189
   %.not112 = icmp ne i32 %spec.select.i, %i.aq    ; 2 uses
-  %or.cond114 = and i1 %7, %.not112
+  %or.cond114 = and i1 %8, %.not112
   br i1 %or.cond114, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
@@ -614,20 +614,20 @@ bb.k:                                             ; preds = %bb.j
   %i.gt = load <2 x float>, ptr %i.bo, align 4, !tbaa !15
   %i.gu = fsub reassoc nsz arcp contract afn <2 x float> %i.gs, %i.gt
   %i.gv = call reassoc nsz arcp contract afn <2 x float> @llvm.fabs.v2f32(<2 x float> %i.gu) ; 2 uses
-  %shift = shufflevector <2 x float> %i.gv, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %1 = fcmp ogt <2 x float> %i.gv, %shift
-  %2 = extractelement <2 x i1> %1, i64 0
-  %spec.select.i = select i1 %2, i32 5, i32 7
+  %1 = extractelement <2 x float> %i.gv, i64 0
+  %2 = extractelement <2 x float> %i.gv, i64 1
+  %3 = fcmp reassoc nsz arcp contract afn ogt float %1, %2
+  %spec.select.i = select i1 %3, i32 5, i32 7
   store i32 %spec.select.i, ptr %i.cb, align 4, !tbaa !189
   %i.gw = getelementptr inbounds nuw i8, ptr %i.bj, i64 76
   %i.gx = load <2 x float>, ptr %i.cc, align 16, !tbaa !15
   %i.gy = load <2 x float>, ptr %i.gw, align 4, !tbaa !15
   %i.gz = fsub reassoc nsz arcp contract afn <2 x float> %i.gx, %i.gy
   %i.ha = call reassoc nsz arcp contract afn <2 x float> @llvm.fabs.v2f32(<2 x float> %i.gz) ; 2 uses
-  %shift53 = shufflevector <2 x float> %i.ha, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %3 = fcmp ogt <2 x float> %i.ha, %shift53
-  %4 = extractelement <2 x i1> %3, i64 0
-  %spec.select.i.1 = select i1 %4, i32 5, i32 7
+  %4 = extractelement <2 x float> %i.ha, i64 0
+  %5 = extractelement <2 x float> %i.ha, i64 1
+  %6 = fcmp reassoc nsz arcp contract afn ogt float %4, %5
+  %spec.select.i.1 = select i1 %6, i32 5, i32 7
   %i.hb = getelementptr inbounds nuw i8, ptr %i.bj, i64 100
   store i32 %spec.select.i.1, ptr %i.hb, align 4, !tbaa !189
   %i.hc = getelementptr inbounds nuw i8, ptr %i.bj, i64 140
@@ -635,10 +635,10 @@ bb.k:                                             ; preds = %bb.j
   %i.he = load <2 x float>, ptr %i.hc, align 4, !tbaa !15
   %i.hf = fsub reassoc nsz arcp contract afn <2 x float> %i.hd, %i.he
   %i.hg = call reassoc nsz arcp contract afn <2 x float> @llvm.fabs.v2f32(<2 x float> %i.hf) ; 2 uses
-  %shift54 = shufflevector <2 x float> %i.hg, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %5 = fcmp ogt <2 x float> %i.hg, %shift54
-  %6 = extractelement <2 x i1> %5, i64 0
-  %spec.select.i.2 = select i1 %6, i32 5, i32 7
+  %7 = extractelement <2 x float> %i.hg, i64 0
+  %8 = extractelement <2 x float> %i.hg, i64 1
+  %9 = fcmp reassoc nsz arcp contract afn ogt float %7, %8
+  %spec.select.i.2 = select i1 %9, i32 5, i32 7
   %i.hh = getelementptr inbounds nuw i8, ptr %i.bj, i64 164
   store i32 %spec.select.i.2, ptr %i.hh, align 4, !tbaa !189
   %foldExtExtBinop55 = fsub reassoc nsz arcp contract afn <2 x float> %i.bp, %i.ch
@@ -970,10 +970,10 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   %i.ds = fsub reassoc nsz arcp contract afn float %i.dm, %i.dr ; 3 uses
   %i.dt = fsub reassoc nsz arcp contract afn <2 x float> %i.dk, %i.dp
   %i.du = call reassoc nsz arcp contract afn <2 x float> @llvm.fabs.v2f32(<2 x float> %i.dt) ; 2 uses
-  %shift = shufflevector <2 x float> %i.du, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %2 = fcmp ule <2 x float> %i.du, %shift
-  %3 = extractelement <2 x i1> %2, i64 0          ; 3 uses
-  %spec.select = select i1 %3, i32 7, i32 5
+  %2 = extractelement <2 x float> %i.du, i64 0
+  %3 = extractelement <2 x float> %i.du, i64 1
+  %4 = fcmp reassoc nsz arcp contract afn ule float %2, %3 ; 3 uses
+  %spec.select = select i1 %4, i32 7, i32 5
   store <2 x float> %i.dp, ptr %i.do, align 4, !tbaa !15
   %i.dv = getelementptr inbounds nuw i8, ptr %i.dj, i64 20
   store float 1.000000e+00, ptr %i.dv, align 4, !tbaa !15
@@ -1018,9 +1018,9 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   store <2 x float> splat (float 1.000000e+00), ptr %i.fb, align 4, !tbaa !15
   %i.fc = getelementptr inbounds nuw i8, ptr %i.dj, i64 36
   store i32 %spec.select, ptr %i.fc, align 4, !tbaa !189
-  %i.fd = zext i1 %3 to i32
+  %i.fd = zext i1 %4 to i32
   %.197 = add nuw nsw i32 %.096116, %i.fd         ; 2 uses
-  %not. = xor i1 %3, true
+  %not. = xor i1 %4, true
   %i.fe = zext i1 %not. to i32
   %.1 = add nuw nsw i32 %.095117, %i.fe           ; 2 uses
   %indvars.iv.next126 = add nuw nsw i64 %indvars.iv125, 1 ; 2 uses

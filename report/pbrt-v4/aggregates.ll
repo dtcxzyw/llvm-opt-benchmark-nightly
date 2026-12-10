@@ -205,11 +205,11 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph530.ne
 
 ._crit_edge493:                                   ; preds = %.lr.ph492.prol.loopexit, %.lr.ph492, %.preheader460
   %.sroa.34.0.lcssa = phi float [ f0xFF7FFFFF, %.preheader460 ], [ %.sroa.speculated.i33.i.lcssa.unr, %.lr.ph492.prol.loopexit ], [ %.sroa.speculated.i33.i.1, %.lr.ph492 ] ; 5 uses
-  %.sroa.22.0.lcssa = phi <2 x float> [ splat (float f0xFF7FFFFF), %.preheader460 ], [ %.lcssa678.unr, %.lr.ph492.prol.loopexit ], [ %i.gv, %.lr.ph492 ] ; 5 uses
+  %.sroa.22.0.lcssa = phi <2 x float> [ splat (float f0xFF7FFFFF), %.preheader460 ], [ %.lcssa678.unr, %.lr.ph492.prol.loopexit ], [ %i.gv, %.lr.ph492 ] ; 4 uses
   %.sroa.15.0.lcssa = phi float [ f0x7F7FFFFF, %.preheader460 ], [ %.sroa.speculated.i.i183.lcssa.unr, %.lr.ph492.prol.loopexit ], [ %.sroa.speculated.i.i183.1, %.lr.ph492 ] ; 6 uses
-  %.sroa.0356.0.lcssa = phi <2 x float> [ splat (float f0x7F7FFFFF), %.preheader460 ], [ %.lcssa679.unr, %.lr.ph492.prol.loopexit ], [ %i.gt, %.lr.ph492 ] ; 6 uses
-  %.sroa.22.0.vec.extract = extractelement <2 x float> %.sroa.22.0.lcssa, i64 0 ; 2 uses
-  %.sroa.03.0.vec.extract.i.i.i169 = extractelement <2 x float> %.sroa.0356.0.lcssa, i64 0 ; 2 uses
+  %.sroa.0356.0.lcssa = phi <2 x float> [ splat (float f0x7F7FFFFF), %.preheader460 ], [ %.lcssa679.unr, %.lr.ph492.prol.loopexit ], [ %i.gt, %.lr.ph492 ] ; 5 uses
+  %.sroa.22.0.vec.extract = extractelement <2 x float> %.sroa.22.0.lcssa, i64 0 ; 3 uses
+  %.sroa.03.0.vec.extract.i.i.i169 = extractelement <2 x float> %.sroa.0356.0.lcssa, i64 0 ; 3 uses
   %foldExtExtBinop = fsub <2 x float> %.sroa.22.0.lcssa, %.sroa.0356.0.lcssa ; 2 uses
   %i.fg = extractelement <2 x float> %foldExtExtBinop, i64 0 ; 2 uses
   %.sroa.22.4.vec.extract385 = extractelement <2 x float> %.sroa.22.0.lcssa, i64 1 ; 4 uses
@@ -612,7 +612,7 @@ bb.as:                                            ; preds = %bb.ar
   %i.sp = getelementptr inbounds nuw i8, ptr %20, i64 328
   store <4 x float> <float f0x7F7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF, float f0xFF7FFFFF>, ptr %i.so, align 8
   store <2 x float> splat (float f0xFF7FFFFF), ptr %i.sp, align 8
-  %23 = fcmp ogt <2 x float> %.sroa.22.0.lcssa, %.sroa.0356.0.lcssa
+  %23 = fcmp ogt float %.sroa.22.0.vec.extract, %.sroa.03.0.vec.extract.i.i.i169
   %i.sq = fcmp ogt float %.sroa.22.4.vec.extract385, %.sroa.03.4.vec.extract.i.i.i170
   %i.sr = fcmp ogt float %.sroa.34.0.lcssa, %.sroa.15.0.lcssa
   br label %bb.at
@@ -633,7 +633,7 @@ bb.at:                                            ; preds = %.lr.ph500, %_ZN4pbr
   %i.sw = fadd <2 x float> %i.su, %i.sv
   %i.sx = fsub <2 x float> %i.sw, %.sroa.0356.0.lcssa ; 4 uses
   %foldExtExtBinop653 = fdiv <2 x float> %i.sx, %foldExtExtBinop
-  %sel = select <2 x i1> %23, <2 x float> %foldExtExtBinop653, <2 x float> %i.sx
+  %sel = select i1 %23, <2 x float> %foldExtExtBinop653, <2 x float> %i.sx
   %.sroa.09.0.i = shufflevector <2 x float> %sel, <2 x float> %i.sx, <2 x i32> <i32 0, i32 3> ; 2 uses
   %.sroa.09.4.vec.extract.i = extractelement <2 x float> %i.sx, i64 1
   %i.sy = fdiv float %.sroa.09.4.vec.extract.i, %i.fh
