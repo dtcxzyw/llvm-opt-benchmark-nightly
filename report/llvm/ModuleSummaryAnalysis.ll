@@ -205,7 +205,7 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapImNS_6detail13DenseSetEmptyENS_12DenseMapInfo
 ; Function Attrs: mustprogress nounwind uwtable
 define internal void @"_ZN4llvm12function_refIFvNS_9StringRefENS_6object14BasicSymbolRef5FlagsEEE11callback_fnIZNS_23buildModuleSummaryIndexERKNS_6ModuleESt8functionIFPNS_18BlockFrequencyInfoERKNS_8FunctionEEEPNS_18ProfileSummaryInfoESB_IFPKNS_15StackSafetyInfoESG_EEE3$_0EEvlS1_S4_"(i64 noundef %0, ptr %1, i64 %2, i32 noundef %3) #3 align 2 {
 bb.a:
-  %4 = alloca %"struct.llvm::GlobalValueSummary::GVFlags", align 4 ; 5 uses
+  %4 = alloca %"struct.llvm::GlobalValueSummary::GVFlags", align 4 ; 4 uses
   %i.a = alloca i64, align 8                      ; 4 uses
   %5 = alloca %"class.std::unique_ptr.536", align 8 ; 6 uses
   %i.b = alloca i32, align 4                      ; 4 uses
@@ -248,7 +248,7 @@ bb.c:                                             ; preds = %bb.b
   %i.m = lshr i16 %i.l, 6
   %i.n = and i16 %i.m, 256
   %i.o = select i1 %i.k, i16 711, i16 199
-  %.masked.masked.masked.i.i = or disjoint i16 %i.n, %i.o
+  %.masked.masked.masked.i.i = or disjoint i16 %i.n, %i.o ; 2 uses
   store i16 %.masked.masked.masked.i.i, ptr %4, align 4
   %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !1552, !nonnull !41, !align !417
@@ -380,6 +380,7 @@ _ZNSt10unique_ptrIN4llvm15FunctionSummaryESt14default_deleteIS1_EED2Ev.exit.i: ;
   br label %_ZNSt10unique_ptrIN4llvm16GlobalVarSummaryESt14default_deleteIS1_EED2Ev.exit.i
 
 bb.g:                                             ; preds = %bb.c
+  %20 = zext nneg i16 %.masked.masked.masked.i.i to i32
   %i.bh = getelementptr inbounds nuw i8, ptr %i.h, i64 88
   %i.bi = load i8, ptr %i.bh, align 8
   %i.bj = shl i8 %i.bi, 2
@@ -392,13 +393,12 @@ bb.g:                                             ; preds = %bb.c
   %i.bn = getelementptr inbounds nuw i8, ptr %18, i64 12
   store i32 0, ptr %i.bn, align 4, !tbaa !75
   %i.bo = call noalias noundef nonnull dereferenceable(72) ptr @_Znwm(i64 noundef 72) #25, !noalias !1555 ; 11 uses
-  %.sroa.01.0.copyload.i.i = load i32, ptr %4, align 4, !noalias !1555
   %.sroa.0.0.insert.ext.i = zext nneg i8 %i.bk to i32
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN4llvm18GlobalValueSummaryE, i64 16), ptr %i.bo, align 8, !tbaa !29, !noalias !1555
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
   store i32 2, ptr %i.bp, align 8, !tbaa !211, !noalias !1555
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bo, i64 12
-  store i32 %.sroa.01.0.copyload.i.i, ptr %i.bq, align 4, !noalias !1555
+  store i32 %20, ptr %i.bq, align 4, !noalias !1555
   %i.br = getelementptr inbounds nuw i8, ptr %i.bo, i64 16
   %i.bs = getelementptr inbounds nuw i8, ptr %i.bo, i64 40 ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bo, i64 56 ; 2 uses

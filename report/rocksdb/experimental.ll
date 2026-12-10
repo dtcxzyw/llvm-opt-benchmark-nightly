@@ -204,7 +204,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i217: ; p
   br i1 %i.ft, label %.invoke, label %bb.ag
 
 bb.ag:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i217
-  %i.fu = icmp ugt i64 %i.fr, %.0.i
+  %i.fu = icmp samesign ugt i64 %i.fr, %.0.i
   br i1 %i.fu, label %bb.ah, label %bb.aj
 
 bb.ah:                                            ; preds = %bb.ag

@@ -205,9 +205,9 @@ bb.c:                                             ; preds = %bb.b, %.lr.ph22.i
   br i1 %.not.i, label %"_ZZN5folly11AsyncSocket17sendSocketMessageEPK5iovecmNS_10WriteFlagsENS0_15WriteRequestTagEEN3$_0clEv.exit", label %.lr.ph22.i
 
 "_ZZN5folly11AsyncSocket17sendSocketMessageEPK5iovecmNS_10WriteFlagsENS0_15WriteRequestTagEEN3$_0clEv.exit": ; preds = %bb.c
+  %.sroa.031.0.copyload.pre = load i64, ptr %i.am, align 8 ; 2 uses
   %.sroa.6.0.copyload.pre = load i8, ptr %i.an, align 8
   %i.bh = trunc nuw i8 %.sroa.6.0.copyload.pre to i1
-  %.sroa.031.0.copyload = load i64, ptr %i.am, align 8 ; 2 uses
   %.sroa.933.0.copyload = load i64, ptr %i.ao, align 8 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #42, !noalias !16874
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #42, !noalias !16874
@@ -236,7 +236,7 @@ bb.d:                                             ; preds = %_ZNKR5folly8Optiona
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bp, i64 264
   %i.br = load ptr, ptr %i.bq, align 8
   %i.bs = call noundef i64 %i.br(ptr noundef nonnull align 8 dereferenceable(1193) %1), !call_target !1138
-  %i.bt = sub i64 %.sroa.031.0.copyload, %i.bs
+  %i.bt = sub i64 %.sroa.031.0.copyload.pre, %i.bs
   call void @_ZN5folly11AsyncSocket15splitIovecArrayEmmPK5iovecmPS1_Rm(i64 noundef 0, i64 noundef %i.bt, ptr noundef %2, i64 noundef %3, ptr noundef nonnull %9, ptr noundef nonnull align 8 dereferenceable(8) %i.a)
   %i.bu = load i64, ptr %i.a, align 8, !tbaa !15895
   call fastcc void @"_ZZN5folly11AsyncSocket17sendSocketMessageEPK5iovecmNS_10WriteFlagsENS0_15WriteRequestTagEENK3$_1clES3_mS4_"(ptr dead_on_unwind noalias writable align 8 %0, ptr noundef nonnull align 8 dereferenceable(16) %8, ptr noundef nonnull %9, i64 noundef %i.bu, i32 noundef %i.bm)
@@ -259,7 +259,7 @@ bb.e:                                             ; preds = %_ZNKR5folly8Optiona
           to label %bb.f unwind label %_ZNSt10unique_ptrIA_5iovecSt14default_deleteIS1_EED2Ev.exit25, !call_target !1138
 
 bb.f:                                             ; preds = %bb.e
-  %i.cd = sub i64 %.sroa.031.0.copyload, %i.cc
+  %i.cd = sub i64 %.sroa.031.0.copyload.pre, %i.cc
   invoke void @_ZN5folly11AsyncSocket15splitIovecArrayEmmPK5iovecmPS1_Rm(i64 noundef 0, i64 noundef %i.cd, ptr noundef %2, i64 noundef %3, ptr noundef nonnull %i.by, ptr noundef nonnull align 8 dereferenceable(8) %i.b)
           to label %bb.g unwind label %_ZNSt10unique_ptrIA_5iovecSt14default_deleteIS1_EED2Ev.exit25
 

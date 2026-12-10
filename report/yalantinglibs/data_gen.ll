@@ -205,7 +205,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i:
   %i.a = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef null, i64 noundef 0, ptr noundef %1, ptr noundef nonnull %2) #36 ; 5 uses
   %i.b = sext i32 %i.a to i64                     ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #36
-  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 10 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 9 uses
   store ptr %i.c, ptr %3, align 8, !tbaa !477
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   store i64 0, ptr %i.d, align 8, !tbaa !478
@@ -219,7 +219,7 @@ bb.a:                                             ; preds = %_ZNKSt7__cxx1112bas
   br i1 %i.f, label %.invoke, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i: ; preds = %bb.a
-  %.0.i = call i64 @llvm.umax.i64(i64 %i.e, i64 30) ; 2 uses
+  %.0.i = call i64 @llvm.umax.i64(i64 %i.e, i64 30) ; 3 uses
   %i.g = add nuw nsw i64 %.0.i, 1
   %i.h = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.g) #51
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv.exit.i unwind label %bb.l ; 3 uses
@@ -231,6 +231,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv.exit.i: ; pr
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv.exit.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i
+  %4 = phi i64 [ %.0.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv.exit.i ], [ 0, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i ]
   %i.i = phi ptr [ %i.h, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv.exit.i ], [ %i.c, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i ] ; 3 uses
   %.not = icmp eq i32 %i.a, 0
   br i1 %.not, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEm.exit, label %bb.b
@@ -241,7 +242,6 @@ bb.b:                                             ; preds = %_ZNSt7__cxx1112basi
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i.i: ; preds = %bb.b
   %i.k = icmp eq ptr %i.i, %i.c
-  %4 = load i64, ptr %i.c, align 8
   %spec.select = select i1 %i.k, i64 15, i64 %4
   %.not.i.i.i.i = icmp ult i64 %spec.select, %i.b
   br i1 %.not.i.i.i.i, label %bb.c, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_moveEPcPKcm.exit.i.i.i.i
