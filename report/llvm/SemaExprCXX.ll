@@ -205,14 +205,15 @@ _ZN4llvm5APIntD2Ev.exit285:                       ; preds = %_ZN4llvm5APIntD2Ev.
 
 bb.dj:                                            ; preds = %_ZN4llvm5APIntD2Ev.exit285
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 26) #22
+  %.pre556 = load i24, ptr %55, align 8
+  %70 = and i24 %.pre556, -523777
   br label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit285, %bb.dj
-  %70 = getelementptr inbounds nuw i8, ptr %55, i64 8
-  %71 = load i24, ptr %55, align 8
-  %72 = and i24 %71, -523777
-  store i24 %72, ptr %55, align 8
-  store i64 %i.qn, ptr %70, align 8, !tbaa !749
+  %71 = phi i24 [ 26, %_ZN4llvm5APIntD2Ev.exit285 ], [ %70, %bb.dj ]
+  %72 = getelementptr inbounds nuw i8, ptr %55, i64 8
+  store i24 %71, ptr %55, align 8
+  store i64 %i.qn, ptr %72, align 8, !tbaa !749
   %i.ta = getelementptr inbounds nuw i8, ptr %55, i64 16
   store ptr null, ptr %i.ta, align 8, !tbaa !2254
   %i.tb = load i32, ptr %55, align 8
@@ -294,14 +295,15 @@ _ZN4llvm5APIntD2Ev.exit289:                       ; preds = %_ZN4llvm5APIntC2Ejm
 
 bb.dq:                                            ; preds = %_ZN4llvm5APIntD2Ev.exit289
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 81) #22
+  %.pre557 = load i24, ptr %58, align 8
+  %73 = and i24 %.pre557, -523777
   br label %_ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit
 
 _ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit: ; preds = %_ZN4llvm5APIntD2Ev.exit289, %bb.dq
-  %73 = getelementptr inbounds nuw i8, ptr %58, i64 8
-  %74 = load i24, ptr %58, align 8
-  %75 = and i24 %74, -523777
-  store i24 %75, ptr %58, align 8
-  store i64 %.sroa.058.0, ptr %73, align 8, !tbaa !749
+  %74 = phi i24 [ 81, %_ZN4llvm5APIntD2Ev.exit289 ], [ %73, %bb.dq ]
+  %75 = getelementptr inbounds nuw i8, ptr %58, i64 8
+  store i24 %74, ptr %58, align 8
+  store i64 %.sroa.058.0, ptr %75, align 8, !tbaa !749
   %i.uk = getelementptr inbounds nuw i8, ptr %58, i64 16
   store ptr %56, ptr %i.uk, align 8, !tbaa !1648
   %i.ul = load i32, ptr %58, align 8
@@ -704,14 +706,15 @@ bb.f:                                             ; preds = %._crit_edge406, %bb
 
 bb.g:                                             ; preds = %bb.f
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 102) #22
+  %.pre407 = load i24, ptr %16, align 8
+  %48 = and i24 %.pre407, -523777
   br label %_ZN5clang22CXXScalarValueInitExprC2ENS_8QualTypeEPNS_14TypeSourceInfoENS_14SourceLocationE.exit
 
 _ZN5clang22CXXScalarValueInitExprC2ENS_8QualTypeEPNS_14TypeSourceInfoENS_14SourceLocationE.exit: ; preds = %bb.f, %bb.g
-  %48 = getelementptr inbounds nuw i8, ptr %16, i64 8
-  %49 = load i24, ptr %16, align 8
-  %50 = and i24 %49, -523777
-  store i24 %50, ptr %16, align 8
-  store i64 %.sroa.0138.2, ptr %48, align 8, !tbaa !749
+  %49 = phi i24 [ 102, %bb.f ], [ %48, %bb.g ]
+  %50 = getelementptr inbounds nuw i8, ptr %16, i64 8
+  store i24 %49, ptr %16, align 8
+  store i64 %.sroa.0138.2, ptr %50, align 8, !tbaa !749
   %i.ap = getelementptr inbounds nuw i8, ptr %16, i64 16
   store ptr null, ptr %i.ap, align 8, !tbaa !1601
   %i.aq = getelementptr inbounds nuw i8, ptr %16, i64 4
@@ -836,14 +839,15 @@ bb.q:                                             ; preds = %_ZN4llvm23SmallVect
 
 bb.r:                                             ; preds = %.critedge229
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 102) #22
+  %.pre409 = load i24, ptr %19, align 8
+  %51 = and i24 %.pre409, -523777
   br label %_ZN5clang22CXXScalarValueInitExprC2ENS_8QualTypeEPNS_14TypeSourceInfoENS_14SourceLocationE.exit243
 
 _ZN5clang22CXXScalarValueInitExprC2ENS_8QualTypeEPNS_14TypeSourceInfoENS_14SourceLocationE.exit243: ; preds = %.critedge229, %bb.r
-  %51 = getelementptr inbounds nuw i8, ptr %19, i64 8
-  %52 = load i24, ptr %19, align 8
-  %53 = and i24 %52, -523777
-  store i24 %53, ptr %19, align 8
-  store i64 %i.cm, ptr %51, align 8, !tbaa !749
+  %52 = phi i24 [ 102, %.critedge229 ], [ %51, %bb.r ]
+  %53 = getelementptr inbounds nuw i8, ptr %19, i64 8
+  store i24 %52, ptr %19, align 8
+  store i64 %i.cm, ptr %53, align 8, !tbaa !749
   %i.cp = getelementptr inbounds nuw i8, ptr %19, i64 16
   store ptr null, ptr %i.cp, align 8, !tbaa !1601
   %i.cq = getelementptr inbounds nuw i8, ptr %19, i64 4
@@ -884,14 +888,15 @@ bb.t:                                             ; preds = %_ZN5clang22CXXScala
 
 bb.u:                                             ; preds = %.critedge218
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 102) #22
+  %.pre408 = load i24, ptr %19, align 8
+  %54 = and i24 %.pre408, -523777
   br label %_ZN5clang22CXXScalarValueInitExprC2ENS_8QualTypeEPNS_14TypeSourceInfoENS_14SourceLocationE.exit246
 
 _ZN5clang22CXXScalarValueInitExprC2ENS_8QualTypeEPNS_14TypeSourceInfoENS_14SourceLocationE.exit246: ; preds = %.critedge218, %bb.u
-  %54 = getelementptr inbounds nuw i8, ptr %19, i64 8
-  %55 = load i24, ptr %19, align 8
-  %56 = and i24 %55, -523777
-  store i24 %56, ptr %19, align 8
-  store i64 %.sroa.0.0.copyload.i, ptr %54, align 8, !tbaa !749
+  %55 = phi i24 [ 102, %.critedge218 ], [ %54, %bb.u ]
+  %56 = getelementptr inbounds nuw i8, ptr %19, i64 8
+  store i24 %55, ptr %19, align 8
+  store i64 %.sroa.0.0.copyload.i, ptr %56, align 8, !tbaa !749
   %i.dh = getelementptr inbounds nuw i8, ptr %19, i64 16
   store ptr null, ptr %i.dh, align 8, !tbaa !1601
   %i.di = getelementptr inbounds nuw i8, ptr %19, i64 4

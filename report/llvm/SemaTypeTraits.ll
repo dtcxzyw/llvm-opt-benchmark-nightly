@@ -204,7 +204,7 @@ bb.m:                                             ; preds = %_ZNK5clang13CXXReco
 define internal fastcc noundef ptr @_ZL29LookupSpecialMemberFromXValueRN5clang4SemaEPKNS_13CXXRecordDeclEb(ptr noundef nonnull align 8 dereferenceable(18640) %0, ptr noundef nonnull %1, i1 noundef zeroext %2) unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 7 uses
-  %3 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 14 uses
+  %3 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 12 uses
   %4 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 14 uses
   %5 = alloca %"class.clang::OverloadCandidateSet", align 8 ; 33 uses
   %6 = alloca %"class.llvm::SmallVector.1154", align 8 ; 9 uses
@@ -237,7 +237,6 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c, %bb.b
   %storemerge = phi i64 [ %i.m, %bb.c ], [ %i.k, %bb.b ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
-  store i16 26, ptr %3, align 8
   %i.n = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !1092, !range !1095, !noundef !706
   %i.o = trunc nuw i8 %i.n to i1
   br i1 %i.o, label %bb.e, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
@@ -248,10 +247,7 @@ bb.e:                                             ; preds = %bb.d
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %bb.d, %bb.e
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %11 = load i24, ptr %3, align 8
-  %12 = and i24 %11, -523777
-  %13 = or disjoint i24 %12, 1024
-  store i24 %13, ptr %3, align 8
+  store i24 1050, ptr %3, align 8
   store i64 %i.g, ptr %i.p, align 8, !tbaa !712
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 16
   store ptr null, ptr %i.q, align 8, !tbaa !1233
@@ -277,14 +273,15 @@ _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKind
 
 bb.f:                                             ; preds = %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 26) #16
+  %.pre = load i24, ptr %4, align 8
+  %11 = and i24 %.pre, -523777
+  %12 = or disjoint i24 %11, 512
   br label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit72
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit72: ; preds = %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit, %bb.f
+  %13 = phi i24 [ 538, %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit ], [ %12, %bb.f ]
   %14 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %15 = load i24, ptr %4, align 8
-  %16 = and i24 %15, -523777
-  %17 = or disjoint i24 %16, 512
-  store i24 %17, ptr %4, align 8
+  store i24 %13, ptr %4, align 8
   store i64 %i.g, ptr %14, align 8, !tbaa !712
   %i.ad = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr null, ptr %i.ad, align 8, !tbaa !1233
@@ -687,7 +684,7 @@ declare noundef i32 @_ZNK5clang8QualType38isNonTrivialToPrimitiveDestructiveMove
 define internal fastcc noundef zeroext i1 @_ZL29equalityComparisonIsDefaultedRN5clang4SemaEPKNS_7TagDeclENS_14SourceLocationE(ptr noundef nonnull align 8 dereferenceable(18640) %0, ptr noundef %1, i32 %2) unnamed_addr #0 {
 bb.a:
   %3 = alloca %"class.clang::Sema::SFINAETrap", align 8 ; 10 uses
-  %4 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 15 uses
+  %4 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 13 uses
   %5 = alloca %"class.clang::UnresolvedSet.1251", align 8 ; 9 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 232 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !722, !nonnull !706, !align !707
@@ -840,7 +837,6 @@ _ZNK5clang10ASTContext22getTranslationUnitDeclEv.exit: ; preds = %bb.b, %bb.i, %
   store i32 %i.bv, ptr %i.bq, align 8, !tbaa !1220
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #16
   %i.bw = or i64 %i.c, 1
-  store i16 26, ptr %4, align 8
   %i.bx = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !1092, !range !1095, !noundef !706
   %i.by = trunc nuw i8 %i.bx to i1
   br i1 %i.by, label %bb.m, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
@@ -851,10 +847,7 @@ bb.m:                                             ; preds = %_ZNK5clang10ASTCont
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %_ZNK5clang10ASTContext22getTranslationUnitDeclEv.exit, %bb.m
   %i.bz = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %6 = load i24, ptr %4, align 8
-  %7 = and i24 %6, -523777
-  %8 = or disjoint i24 %7, 512
-  store i24 %8, ptr %4, align 8
+  store i24 538, ptr %4, align 8
   store i64 %i.bw, ptr %i.bz, align 8, !tbaa !712
   %i.ca = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr null, ptr %i.ca, align 8, !tbaa !1233

@@ -204,11 +204,10 @@ _RINvXs4_Csjtvvqn3bt1R_7coloredReNtB6_8Colorize5colorNtNtB6_5color5ColorECshX8c7
   store i64 0, ptr %.sroa.518.0..sroa_idx.i, align 8, !noalias !491
   %i.aa = getelementptr inbounds nuw i8, ptr %i.f, i64 24
   store i8 -1, ptr %i.aa, align 8, !noalias !491
-  %i.ab = getelementptr inbounds nuw i8, ptr %i.f, i64 28 ; 2 uses
+  %i.ab = getelementptr inbounds nuw i8, ptr %i.f, i64 28
   store i8 -1, ptr %i.ab, align 4, !noalias !491
   %i.ac = getelementptr inbounds nuw i8, ptr %i.f, i64 32
   store i8 0, ptr %i.ac, align 8, !noalias !491
-  %2 = load i32, ptr %i.ab, align 4, !noalias !491
   call void @_RNvXsp_NtCsbqH9stoieM8_5alloc3vecINtB5_3VechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCshX8c74mBP8L_12iceoryx2_cli(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.f) #14, !noalias !491
   call void @_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCshX8c74mBP8L_12iceoryx2_cli(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.f) #14, !noalias !491
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !491
@@ -220,7 +219,7 @@ _RINvXs4_Csjtvvqn3bt1R_7coloredReNtB6_8Colorize5colorNtNtB6_5color5ColorECshX8c7
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   store i32 10, ptr %.sroa.6.0..sroa_idx, align 8
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.q, i64 28
-  store i32 %2, ptr %.sroa.7.0..sroa_idx, align 4
+  store i32 255, ptr %.sroa.7.0..sroa_idx, align 4
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.q, i64 32
   store i8 1, ptr %.sroa.8.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p)
@@ -266,11 +265,10 @@ _RINvXs4_Csjtvvqn3bt1R_7coloredReNtB6_8Colorize5colorNtNtB6_5color5ColorECshX8c7
   store i64 0, ptr %.sroa.518.0..sroa_idx.i59, align 8, !noalias !495
   %i.am = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store i8 -1, ptr %i.am, align 8, !noalias !495
-  %i.an = getelementptr inbounds nuw i8, ptr %i.d, i64 28 ; 2 uses
+  %i.an = getelementptr inbounds nuw i8, ptr %i.d, i64 28
   store i8 -1, ptr %i.an, align 4, !noalias !495
   %i.ao = getelementptr inbounds nuw i8, ptr %i.d, i64 32
   store i8 0, ptr %i.ao, align 8, !noalias !495
-  %3 = load i32, ptr %i.an, align 4, !noalias !495
   call void @_RNvXsp_NtCsbqH9stoieM8_5alloc3vecINtB5_3VechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCshX8c74mBP8L_12iceoryx2_cli(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.d) #14, !noalias !495
   call void @_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCshX8c74mBP8L_12iceoryx2_cli(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.d) #14, !noalias !495
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !495
@@ -282,7 +280,7 @@ _RINvXs4_Csjtvvqn3bt1R_7coloredReNtB6_8Colorize5colorNtNtB6_5color5ColorECshX8c7
   %.sroa.681.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.n, i64 24
   store i32 10, ptr %.sroa.681.0..sroa_idx, align 8
   %.sroa.782.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.n, i64 28
-  store i32 %3, ptr %.sroa.782.0..sroa_idx, align 4
+  store i32 255, ptr %.sroa.782.0..sroa_idx, align 4
   %.sroa.883.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.n, i64 32
   store i8 1, ptr %.sroa.883.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
@@ -376,11 +374,10 @@ _RINvXs4_Csjtvvqn3bt1R_7coloredReNtB6_8Colorize5colorNtNtB6_5color5ColorECshX8c7
   store i64 0, ptr %.sroa.518.0..sroa_idx.i65, align 8, !noalias !499
   %i.br = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store i8 -1, ptr %i.br, align 8, !noalias !499
-  %i.bs = getelementptr inbounds nuw i8, ptr %i.b, i64 28 ; 2 uses
+  %i.bs = getelementptr inbounds nuw i8, ptr %i.b, i64 28
   store i8 -1, ptr %i.bs, align 4, !noalias !499
   %i.bt = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   store i8 0, ptr %i.bt, align 8, !noalias !499
-  %4 = load i32, ptr %i.bs, align 4, !noalias !499
   call void @_RNvXsp_NtCsbqH9stoieM8_5alloc3vecINtB5_3VechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCshX8c74mBP8L_12iceoryx2_cli(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.b) #14, !noalias !499
   call void @_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCshX8c74mBP8L_12iceoryx2_cli(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.b) #14, !noalias !499
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !499
@@ -392,7 +389,7 @@ _RINvXs4_Csjtvvqn3bt1R_7coloredReNtB6_8Colorize5colorNtNtB6_5color5ColorECshX8c7
   %.sroa.690.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   store i32 10, ptr %.sroa.690.0..sroa_idx, align 8
   %.sroa.791.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 28
-  store i32 %4, ptr %.sroa.791.0..sroa_idx, align 4
+  store i32 255, ptr %.sroa.791.0..sroa_idx, align 4
   %.sroa.892.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 32
   store i8 1, ptr %.sroa.892.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)

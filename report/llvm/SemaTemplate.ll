@@ -205,11 +205,11 @@ declare i64 @_ZN5clang4Sema12BuiltinDecayENS_8QualTypeENS_14SourceLocationE(ptr 
 define internal fastcc i64 @"_ZZL21builtinCommonTypeImplRN5clang4SemaENS_21ElaboratedTypeKeywordENS_12TemplateNameENS_14SourceLocationEN4llvm8ArrayRefINS_16TemplateArgumentEEEENK3$_1clEb"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %0, i1 noundef zeroext %1) unnamed_addr #6 align 2 {
 bb.a:
   %2 = alloca %"class.clang::Sema::SFINAETrap", align 8 ; 10 uses
-  %3 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 14 uses
+  %3 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 12 uses
   %4 = alloca %"class.clang::ActionResult", align 8 ; 4 uses
-  %5 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 14 uses
+  %5 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 12 uses
   %6 = alloca %"class.clang::ActionResult", align 8 ; 4 uses
-  %7 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 14 uses
+  %7 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 12 uses
   %8 = alloca %"class.clang::ActionResult", align 8 ; 4 uses
   %i.a = alloca i32, align 4                      ; 4 uses
   %i.b = alloca i32, align 4                      ; 4 uses
@@ -368,7 +368,6 @@ _ZNK5clang10ASTContext22getTranslationUnitDeclEv.exit: ; preds = %bb.b, %bb.i, %
   %i.ca = load ptr, ptr %i.bz, align 8, !tbaa !864, !nonnull !865, !align !866
   %i.cb = getelementptr inbounds nuw i8, ptr %i.ca, i64 18904
   %.sroa.0.0.copyload.i = load i64, ptr %i.cb, align 8, !tbaa !843
-  store i16 26, ptr %3, align 8
   %i.cc = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !860, !range !878, !noundef !865
   %i.cd = trunc nuw i8 %i.cc to i1
   br i1 %i.cd, label %bb.m, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
@@ -379,9 +378,7 @@ bb.m:                                             ; preds = %_ZNK5clang10ASTCont
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %_ZNK5clang10ASTContext22getTranslationUnitDeclEv.exit, %bb.m
   %i.ce = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %9 = load i24, ptr %3, align 8
-  %10 = and i24 %9, -523777
-  store i24 %10, ptr %3, align 8
+  store i24 26, ptr %3, align 8
   store i64 %.sroa.0.0.copyload.i, ptr %i.ce, align 8, !tbaa !843
   %i.cf = getelementptr inbounds nuw i8, ptr %3, i64 16
   store ptr null, ptr %i.cf, align 8, !tbaa !1845
@@ -424,7 +421,6 @@ bb.o:                                             ; preds = %bb.n, %_ZN5clang15O
   %i.cz = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.da = load ptr, ptr %i.cz, align 8, !tbaa !2827, !nonnull !865, !align !866
   %.sroa.05.0.copyload = load i64, ptr %i.da, align 8, !tbaa !843
-  store i16 26, ptr %5, align 8
   %i.db = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !860, !range !878, !noundef !865
   %i.dc = trunc nuw i8 %i.db to i1
   br i1 %i.dc, label %bb.p, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit12
@@ -435,11 +431,8 @@ bb.p:                                             ; preds = %bb.o
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit12: ; preds = %bb.o, %bb.p
   %i.dd = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %11 = load i24, ptr %5, align 8
-  %i.de = select i1 %1, i24 512, i24 0            ; 2 uses
-  %12 = and i24 %11, -523777
-  %13 = or disjoint i24 %12, %i.de
-  store i24 %13, ptr %5, align 8
+  %i.de = select i1 %1, i24 538, i24 26           ; 2 uses
+  store i24 %i.de, ptr %5, align 8
   store i64 %.sroa.05.0.copyload, ptr %i.dd, align 8, !tbaa !843
   %i.df = getelementptr inbounds nuw i8, ptr %5, i64 16
   store ptr null, ptr %i.df, align 8, !tbaa !1845
@@ -465,7 +458,6 @@ _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKind
   %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.dt = load ptr, ptr %i.ds, align 8, !tbaa !2828, !nonnull !865, !align !866
   %.sroa.03.0.copyload = load i64, ptr %i.dt, align 8, !tbaa !843
-  store i16 26, ptr %7, align 8
   %i.du = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !860, !range !878, !noundef !865
   %i.dv = trunc nuw i8 %i.du to i1
   br i1 %i.dv, label %bb.q, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit13
@@ -476,10 +468,7 @@ bb.q:                                             ; preds = %_ZN5clang15OpaqueVa
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit13: ; preds = %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit12, %bb.q
   %i.dw = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %14 = load i24, ptr %7, align 8
-  %15 = and i24 %14, -523777
-  %16 = or disjoint i24 %15, %i.de
-  store i24 %16, ptr %7, align 8
+  store i24 %i.de, ptr %7, align 8
   store i64 %.sroa.03.0.copyload, ptr %i.dw, align 8, !tbaa !843
   %i.dx = getelementptr inbounds nuw i8, ptr %7, i64 16
   store ptr null, ptr %i.dx, align 8, !tbaa !1845

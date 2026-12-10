@@ -206,9 +206,8 @@ bb.f:                                             ; preds = %bb.c, %bb.b
   store i32 1114112, ptr %.sroa.54.0..sroa_idx.i.i, align 4, !noalias !49228
   %.sroa.55.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 632
   store i32 0, ptr %.sroa.55.0..sroa_idx.i.i, align 8, !noalias !49228
-  %.sroa.56.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 636 ; 2 uses
+  %.sroa.56.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 636
   store i8 9, ptr %.sroa.56.0..sroa_idx.i.i, align 4, !noalias !49228
-  %.sroa.10176.0.copyload.i = load i32, ptr %.sroa.56.0..sroa_idx.i.i, align 4, !noalias !49228
   call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #45, !noalias !49242
   %i.ai = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef range(i64 1, 9) 8) #45, !noalias !49242 ; 4 uses
   %i.aj = icmp eq ptr %i.ai, null
@@ -250,7 +249,7 @@ bb.i:                                             ; preds = %bb.f
   %.sroa.410.0..sroa_idx11.i = getelementptr inbounds nuw i8, ptr %i.n, i64 632
   store i32 0, ptr %.sroa.410.0..sroa_idx11.i, align 8, !noalias !49228
   %.sroa.6.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %i.n, i64 636
-  store i32 %.sroa.10176.0.copyload.i, ptr %.sroa.6.0..sroa_idx13.i, align 4, !noalias !49228
+  store i32 9, ptr %.sroa.6.0..sroa_idx13.i, align 4, !noalias !49228
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !49228
   store i64 3, ptr %i.m, align 8, !noalias !49228
   invoke fastcc void @_ZN12clap_builder7builder3arg3Arg12value_parser17h0d9411c5ac7cdf59E(ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.o, ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.n, ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.m)
@@ -653,9 +652,8 @@ bb.n:                                             ; preds = %bb.j, %bb.k
   store i32 1114112, ptr %.sroa.54.0..sroa_idx.i, align 4
   %.sroa.55.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 632
   store i32 0, ptr %.sroa.55.0..sroa_idx.i, align 8
-  %.sroa.56.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 636 ; 2 uses
+  %.sroa.56.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 636
   store i8 9, ptr %.sroa.56.0..sroa_idx.i, align 4
-  %.sroa.102486.0.copyload = load i32, ptr %.sroa.56.0..sroa_idx.i, align 4
   call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #45, !noalias !50394
   %i.gj = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef range(i64 1, 9) 8) #45, !noalias !50394 ; 4 uses
   %i.gk = icmp eq ptr %i.gj, null
@@ -697,7 +695,7 @@ bb.q:                                             ; preds = %bb.n
   %.sroa.4.0..sroa_idx32 = getelementptr inbounds nuw i8, ptr %i.dr, i64 632
   store i32 0, ptr %.sroa.4.0..sroa_idx32, align 8
   %.sroa.6.0..sroa_idx34 = getelementptr inbounds nuw i8, ptr %i.dr, i64 636
-  store i32 %.sroa.102486.0.copyload, ptr %.sroa.6.0..sroa_idx34, align 4
+  store i32 9, ptr %.sroa.6.0..sroa_idx34, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.dq)
   store i64 3, ptr %i.dq, align 8
   invoke fastcc void @_ZN12clap_builder7builder3arg3Arg12value_parser17h0d9411c5ac7cdf59E(ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.ds, ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.dr, ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.dq)
@@ -995,9 +993,8 @@ bb.al:                                            ; preds = %bb.ah
   store i32 1114112, ptr %.sroa.54.0..sroa_idx.i217, align 4
   %.sroa.55.0..sroa_idx.i218 = getelementptr inbounds nuw i8, ptr %i.bc, i64 632
   store i32 0, ptr %.sroa.55.0..sroa_idx.i218, align 8
-  %.sroa.56.0..sroa_idx.i219 = getelementptr inbounds nuw i8, ptr %i.bc, i64 636 ; 2 uses
+  %.sroa.56.0..sroa_idx.i219 = getelementptr inbounds nuw i8, ptr %i.bc, i64 636
   store i8 9, ptr %.sroa.56.0..sroa_idx.i219, align 4
-  %.sroa.102513.0.copyload = load i32, ptr %.sroa.56.0..sroa_idx.i219, align 4
   call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #45, !noalias !50419
   %i.hk = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef range(i64 1, 9) 8) #45, !noalias !50419 ; 4 uses
   %i.hl = icmp eq ptr %i.hk, null
@@ -1039,7 +1036,7 @@ bb.ao:                                            ; preds = %bb.al
   %.sroa.439.0..sroa_idx40 = getelementptr inbounds nuw i8, ptr %i.dl, i64 632
   store i32 0, ptr %.sroa.439.0..sroa_idx40, align 8
   %.sroa.642.0..sroa_idx43 = getelementptr inbounds nuw i8, ptr %i.dl, i64 636
-  store i32 %.sroa.102513.0.copyload, ptr %.sroa.642.0..sroa_idx43, align 4
+  store i32 9, ptr %.sroa.642.0..sroa_idx43, align 4
   store i64 0, ptr %i.bo, align 8
   invoke fastcc void @_ZN12clap_builder7builder3arg3Arg12value_parser17h0d9411c5ac7cdf59E(ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.dm, ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.dl, ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.bo)
           to label %bb.ap unwind label %bb.ak
@@ -1442,9 +1439,8 @@ bb.bv:                                            ; preds = %bb.br, %bb.bs
   store i32 1114112, ptr %.sroa.54.0..sroa_idx.i352, align 4
   %.sroa.55.0..sroa_idx.i353 = getelementptr inbounds nuw i8, ptr %i.at, i64 632
   store i32 0, ptr %.sroa.55.0..sroa_idx.i353, align 8
-  %.sroa.56.0..sroa_idx.i354 = getelementptr inbounds nuw i8, ptr %i.at, i64 636 ; 2 uses
+  %.sroa.56.0..sroa_idx.i354 = getelementptr inbounds nuw i8, ptr %i.at, i64 636
   store i8 9, ptr %.sroa.56.0..sroa_idx.i354, align 4
-  %.sroa.102589.0.copyload = load i32, ptr %.sroa.56.0..sroa_idx.i354, align 4
   call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #45, !noalias !50476
   %i.jm = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef range(i64 1, 9) 8) #45, !noalias !50476 ; 4 uses
   %i.jn = icmp eq ptr %i.jm, null
@@ -1486,7 +1482,7 @@ bb.by:                                            ; preds = %bb.bv
   %.sroa.448.0..sroa_idx49 = getelementptr inbounds nuw i8, ptr %i.dd, i64 632
   store i32 1, ptr %.sroa.448.0..sroa_idx49, align 8
   %.sroa.651.0..sroa_idx52 = getelementptr inbounds nuw i8, ptr %i.dd, i64 636
-  store i32 %.sroa.102589.0.copyload, ptr %.sroa.651.0..sroa_idx52, align 4
+  store i32 9, ptr %.sroa.651.0..sroa_idx52, align 4
   store i64 1, ptr %i.bn, align 8
   invoke fastcc void @_ZN12clap_builder7builder3arg3Arg12value_parser17h0d9411c5ac7cdf59E(ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.de, ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.dd, ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.bn)
           to label %bb.bz unwind label %bb.bu
@@ -1730,9 +1726,8 @@ bb.co:                                            ; preds = %bb.ck
   store i32 1114112, ptr %.sroa.54.0..sroa_idx.i434, align 4
   %.sroa.55.0..sroa_idx.i435 = getelementptr inbounds nuw i8, ptr %i.ap, i64 632
   store i32 0, ptr %.sroa.55.0..sroa_idx.i435, align 8
-  %.sroa.56.0..sroa_idx.i436 = getelementptr inbounds nuw i8, ptr %i.ap, i64 636 ; 2 uses
+  %.sroa.56.0..sroa_idx.i436 = getelementptr inbounds nuw i8, ptr %i.ap, i64 636
   store i8 9, ptr %.sroa.56.0..sroa_idx.i436, align 4
-  %.sroa.102599.0.copyload = load i32, ptr %.sroa.56.0..sroa_idx.i436, align 4
   call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #45, !noalias !50495
   %i.kg = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef range(i64 1, 9) 8) #45, !noalias !50495 ; 4 uses
   %i.kh = icmp eq ptr %i.kg, null
@@ -1774,7 +1769,7 @@ bb.cr:                                            ; preds = %bb.co
   %.sroa.457.0..sroa_idx58 = getelementptr inbounds nuw i8, ptr %i.cz, i64 632
   store i32 0, ptr %.sroa.457.0..sroa_idx58, align 8
   %.sroa.660.0..sroa_idx61 = getelementptr inbounds nuw i8, ptr %i.cz, i64 636
-  store i32 %.sroa.102599.0.copyload, ptr %.sroa.660.0..sroa_idx61, align 4
+  store i32 9, ptr %.sroa.660.0..sroa_idx61, align 4
   invoke fastcc void @_ZN12clap_builder7builder3arg3Arg12value_parser17h0d9411c5ac7cdf59E(ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.da, ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.cz, ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.bo)
           to label %bb.cs unwind label %bb.cn
 
@@ -2177,9 +2172,8 @@ bb.ev:                                            ; preds = %bb.er, %bb.es
   store i32 1114112, ptr %.sroa.54.0..sroa_idx.i650, align 4
   %.sroa.55.0..sroa_idx.i651 = getelementptr inbounds nuw i8, ptr %i.ac, i64 632
   store i32 0, ptr %.sroa.55.0..sroa_idx.i651, align 8
-  %.sroa.56.0..sroa_idx.i652 = getelementptr inbounds nuw i8, ptr %i.ac, i64 636 ; 2 uses
+  %.sroa.56.0..sroa_idx.i652 = getelementptr inbounds nuw i8, ptr %i.ac, i64 636
   store i8 9, ptr %.sroa.56.0..sroa_idx.i652, align 4
-  %.sroa.102623.0.copyload = load i32, ptr %.sroa.56.0..sroa_idx.i652, align 4
   call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #45, !noalias !50570
   %i.nl = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef range(i64 1, 9) 8) #45, !noalias !50570 ; 4 uses
   %i.nm = icmp eq ptr %i.nl, null
@@ -2221,7 +2215,7 @@ bb.ey:                                            ; preds = %bb.ev
   %.sroa.469.0..sroa_idx70 = getelementptr inbounds nuw i8, ptr %i.cn, i64 632
   store i32 1, ptr %.sroa.469.0..sroa_idx70, align 8
   %.sroa.672.0..sroa_idx73 = getelementptr inbounds nuw i8, ptr %i.cn, i64 636
-  store i32 %.sroa.102623.0.copyload, ptr %.sroa.672.0..sroa_idx73, align 4
+  store i32 9, ptr %.sroa.672.0..sroa_idx73, align 4
   invoke fastcc void @_ZN12clap_builder7builder3arg3Arg12value_parser17h0d9411c5ac7cdf59E(ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.co, ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.cn, ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.bn)
           to label %bb.ez unwind label %bb.eu
 
@@ -2624,9 +2618,8 @@ bb.fs:                                            ; preds = %bb.fo, %bb.fp
   store i32 1114112, ptr %.sroa.54.0..sroa_idx.i760, align 4
   %.sroa.55.0..sroa_idx.i761 = getelementptr inbounds nuw i8, ptr %i.v, i64 632
   store i32 0, ptr %.sroa.55.0..sroa_idx.i761, align 8
-  %.sroa.56.0..sroa_idx.i762 = getelementptr inbounds nuw i8, ptr %i.v, i64 636 ; 2 uses
+  %.sroa.56.0..sroa_idx.i762 = getelementptr inbounds nuw i8, ptr %i.v, i64 636
   store i8 9, ptr %.sroa.56.0..sroa_idx.i762, align 4
-  %.sroa.102633.0.copyload = load i32, ptr %.sroa.56.0..sroa_idx.i762, align 4
   call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #45, !noalias !50602
   %i.oq = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef range(i64 1, 9) 8) #45, !noalias !50602 ; 4 uses
   %i.or = icmp eq ptr %i.oq, null
@@ -2668,7 +2661,7 @@ bb.fv:                                            ; preds = %bb.fs
   %.sroa.476.0..sroa_idx77 = getelementptr inbounds nuw i8, ptr %i.cf, i64 632
   store i32 1, ptr %.sroa.476.0..sroa_idx77, align 8
   %.sroa.679.0..sroa_idx80 = getelementptr inbounds nuw i8, ptr %i.cf, i64 636
-  store i32 %.sroa.102633.0.copyload, ptr %.sroa.679.0..sroa_idx80, align 4
+  store i32 9, ptr %.sroa.679.0..sroa_idx80, align 4
   invoke fastcc void @_ZN12clap_builder7builder3arg3Arg12value_parser17h0d9411c5ac7cdf59E(ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.cg, ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.cf, ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.bn)
           to label %bb.fw unwind label %bb.fr
 
@@ -3071,9 +3064,8 @@ bb.go:                                            ; preds = %bb.gk, %bb.gl
   store i32 1114112, ptr %.sroa.54.0..sroa_idx.i872, align 4
   %.sroa.55.0..sroa_idx.i873 = getelementptr inbounds nuw i8, ptr %i.o, i64 632
   store i32 0, ptr %.sroa.55.0..sroa_idx.i873, align 8
-  %.sroa.56.0..sroa_idx.i874 = getelementptr inbounds nuw i8, ptr %i.o, i64 636 ; 2 uses
+  %.sroa.56.0..sroa_idx.i874 = getelementptr inbounds nuw i8, ptr %i.o, i64 636
   store i8 9, ptr %.sroa.56.0..sroa_idx.i874, align 4
-  %.sroa.102643.0.copyload = load i32, ptr %.sroa.56.0..sroa_idx.i874, align 4
   call void @_RNvCskdKJRKLKjqM_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #45, !noalias !50637
   %i.pv = call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCskdKJRKLKjqM_7___rustc12___rust_alloc(i64 noundef 16, i64 noundef range(i64 1, 9) 8) #45, !noalias !50637 ; 4 uses
   %i.pw = icmp eq ptr %i.pv, null
@@ -3115,7 +3107,7 @@ bb.gr:                                            ; preds = %bb.go
   %.sroa.483.0..sroa_idx84 = getelementptr inbounds nuw i8, ptr %i.by, i64 632
   store i32 1, ptr %.sroa.483.0..sroa_idx84, align 8
   %.sroa.686.0..sroa_idx87 = getelementptr inbounds nuw i8, ptr %i.by, i64 636
-  store i32 %.sroa.102643.0.copyload, ptr %.sroa.686.0..sroa_idx87, align 4
+  store i32 9, ptr %.sroa.686.0..sroa_idx87, align 4
   invoke fastcc void @_ZN12clap_builder7builder3arg3Arg12value_parser17h0d9411c5ac7cdf59E(ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.bz, ptr noalias noundef align 8 captures(address) dereferenceable(640) %i.by, ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.bn)
           to label %bb.gs unwind label %bb.gn
 

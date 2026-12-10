@@ -206,7 +206,7 @@ bb.a:
   %i.av = alloca [48 x i8], align 8               ; 8 uses
   %i.aw = alloca [48 x i8], align 8               ; 9 uses
   %i.ax = alloca [48 x i8], align 8               ; 8 uses
-  %i.ay = alloca [32 x i8], align 8               ; 30 uses
+  %i.ay = alloca [32 x i8], align 8               ; 29 uses
   %i.az = alloca [72 x i8], align 8               ; 26 uses
   %i.ba = alloca [88 x i8], align 8               ; 15 uses
   %i.bb = alloca [72 x i8], align 8               ; 5 uses
@@ -609,11 +609,10 @@ bb.ce:                                            ; preds = %"_ZN3std6thread5loc
   %.sroa.624.i.sroa.7.0..sroa_idx141.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 8 ; 18 uses
   %.sroa.624.i.sroa.8.0..sroa_idx145.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 16 ; 18 uses
   %.sroa.624.i.sroa.9.0..sroa_idx149.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 24 ; 18 uses
-  %.promoted.i.i.i.i.i.i.i = load i64, ptr %i.ay, align 8, !noalias !41697
   br label %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i"
 
 "_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i": ; preds = %bb.cv, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i"
-  %.sroa.624.i.sroa.0.0.copyload137685.i.i.i.i.i.i.i = phi i64 [ %.promoted.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i" ], [ %.sroa.624.i.sroa.0.0.copyload137687.i.i.i.i.i.i.i, %bb.cv ] ; 21 uses
+  %.sroa.624.i.sroa.0.0.copyload137685.i.i.i.i.i.i.i = phi i64 [ 4, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i" ], [ %.sroa.624.i.sroa.0.0.copyload137687.i.i.i.i.i.i.i, %bb.cv ] ; 21 uses
   %.sroa.5.i.sroa.0.0.copyload483.i.i.i.i.i.i.i = phi i56 [ undef, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i" ], [ %.sroa.5.i.sroa.0.0.copyload487.i.i.i.i.i.i.i, %bb.cv ] ; 4 uses
   %i.jx = phi i8 [ 4, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i" ], [ %i.ls, %bb.cv ] ; 4 uses
   %i.jy = phi i8 [ 4, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i" ], [ %i.lt, %bb.cv ] ; 11 uses

@@ -205,7 +205,7 @@ bb.a:
   %8 = alloca %"class.llvm::APSInt", align 8      ; 7 uses
   %9 = alloca %"class.clang::APValue", align 8    ; 8 uses
   %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
-  %11 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 18 uses
+  %11 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 16 uses
   %12 = alloca %"struct.(anonymous namespace)::LValue", align 8 ; 13 uses
   %13 = alloca %"class.clang::APValue", align 8   ; 7 uses
   %14 = alloca %"class.clang::APValue", align 8   ; 7 uses
@@ -301,7 +301,6 @@ bb.e:                                             ; preds = %_ZNK5clang4Type13is
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !653, !nonnull !481, !align !482
   %i.ag = getelementptr inbounds nuw i8, ptr %i.af, i64 18984
   %.sroa.0.0.copyload.i146 = load i64, ptr %i.ag, align 8, !tbaa !509
-  store i16 26, ptr %11, align 8
   %i.ah = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !615, !range !518, !noundef !481
   %i.ai = trunc nuw i8 %i.ah to i1
   br i1 %i.ai, label %bb.f, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
@@ -312,9 +311,7 @@ bb.f:                                             ; preds = %bb.e
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %bb.e, %bb.f
   %i.aj = getelementptr inbounds nuw i8, ptr %11, i64 8
-  %25 = load i24, ptr %11, align 8
-  %26 = and i24 %25, -523777
-  store i24 %26, ptr %11, align 8
+  store i24 26, ptr %11, align 8
   store i64 %.sroa.0.0.copyload.i146, ptr %i.aj, align 8, !tbaa !509
   %i.ak = getelementptr inbounds nuw i8, ptr %11, i64 16
   store ptr null, ptr %i.ak, align 8, !tbaa !902
@@ -717,7 +714,7 @@ bb.a:
   %5 = alloca %"struct.(anonymous namespace)::LValue", align 8 ; 12 uses
   %6 = alloca %"class.clang::APValue", align 8    ; 10 uses
   %7 = alloca %"class.clang::APValue", align 8    ; 7 uses
-  %8 = alloca %"class.clang::ImplicitValueInitExpr", align 8 ; 10 uses
+  %8 = alloca %"class.clang::ImplicitValueInitExpr", align 8 ; 8 uses
   %i.a = and i64 %2, -16
   %i.b = inttoptr i64 %i.a to ptr
   %i.c = load ptr, ptr %i.b, align 16, !tbaa !512
@@ -927,7 +924,6 @@ _ZN5clang7APValueD2Ev.exit12:                     ; preds = %_ZN5clang7APValueD2
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #24
   %i.bu = getelementptr inbounds nuw i8, ptr %.sroa.018.035, i64 48
   %.sroa.0.0.copyload.i13 = load i64, ptr %i.bu, align 8, !tbaa !509
-  store i16 56, ptr %8, align 8
   %i.bv = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !615, !range !518, !noundef !481
   %i.bw = trunc nuw i8 %i.bv to i1
   br i1 %i.bw, label %bb.l, label %_ZN5clang21ImplicitValueInitExprC2ENS_8QualTypeE.exit
@@ -938,9 +934,7 @@ bb.l:                                             ; preds = %_ZN5clang7APValueD2
 
 _ZN5clang21ImplicitValueInitExprC2ENS_8QualTypeE.exit: ; preds = %_ZN5clang7APValueD2Ev.exit12, %bb.l
   %i.bx = getelementptr inbounds nuw i8, ptr %8, i64 8
-  %9 = load i24, ptr %8, align 8
-  %10 = and i24 %9, -523777
-  store i24 %10, ptr %8, align 8
+  store i24 56, ptr %8, align 8
   store i64 %.sroa.0.0.copyload.i13, ptr %i.bx, align 8, !tbaa !509
   %i.by = call noundef zeroext i8 @_ZN5clang17computeDependenceEPNS_21ImplicitValueInitExprE(ptr noundef nonnull align 8 dereferenceable(16) %8) #24
   %i.bz = load i24, ptr %8, align 8
@@ -1343,11 +1337,12 @@ bb.af:                                            ; preds = %_ZN12_GLOBAL__N_16L
 
 bb.ag:                                            ; preds = %bb.af
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 56) #24
+  %.pre = load i24, ptr %8, align 8
+  %9 = and i24 %.pre, -523777
   br label %_ZN5clang21ImplicitValueInitExprC2ENS_8QualTypeE.exit
 
 _ZN5clang21ImplicitValueInitExprC2ENS_8QualTypeE.exit: ; preds = %bb.af, %bb.ag
-  %9 = load i24, ptr %8, align 8
-  %10 = and i24 %9, -523777
+  %10 = phi i24 [ 56, %bb.af ], [ %9, %bb.ag ]
   store i24 %10, ptr %8, align 8
   store i64 %.sroa.0.0.copyload.i88, ptr %i.en, align 8, !tbaa !509
   %i.fr = call noundef zeroext i8 @_ZN5clang17computeDependenceEPNS_21ImplicitValueInitExprE(ptr noundef nonnull align 8 dereferenceable(16) %8) #24
@@ -1750,7 +1745,7 @@ bb.a:
   %7 = alloca %"struct.(anonymous namespace)::EvalInfo::EvaluatingConstructorRAII", align 8 ; 16 uses
   %8 = alloca %"class.clang::APValue", align 8    ; 10 uses
   %9 = alloca %"class.clang::APValue", align 8    ; 7 uses
-  %10 = alloca %"class.clang::ImplicitValueInitExpr", align 8 ; 10 uses
+  %10 = alloca %"class.clang::ImplicitValueInitExpr", align 8 ; 8 uses
   %11 = alloca %"struct.(anonymous namespace)::LValue", align 8 ; 12 uses
   %12 = alloca %"class.clang::APValue", align 8   ; 9 uses
   %13 = alloca %"struct.(anonymous namespace)::LValue", align 8 ; 12 uses
@@ -2009,7 +2004,6 @@ bb.s:                                             ; preds = %_ZN5clang7APValueD2
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #24
   %i.cu = getelementptr inbounds nuw i8, ptr %i.cl, i64 48
   %.sroa.0.0.copyload.i146 = load i64, ptr %i.cu, align 8, !tbaa !509
-  store i16 56, ptr %10, align 8
   %i.cv = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !615, !range !518, !noundef !481
   %i.cw = trunc nuw i8 %i.cv to i1
   br i1 %i.cw, label %bb.t, label %_ZN5clang21ImplicitValueInitExprC2ENS_8QualTypeE.exit
@@ -2020,9 +2014,7 @@ bb.t:                                             ; preds = %bb.s
 
 _ZN5clang21ImplicitValueInitExprC2ENS_8QualTypeE.exit: ; preds = %bb.s, %bb.t
   %i.cx = getelementptr inbounds nuw i8, ptr %10, i64 8
-  %17 = load i24, ptr %10, align 8
-  %18 = and i24 %17, -523777
-  store i24 %18, ptr %10, align 8
+  store i24 56, ptr %10, align 8
   store i64 %.sroa.0.0.copyload.i146, ptr %i.cx, align 8, !tbaa !509
   %i.cy = call noundef zeroext i8 @_ZN5clang17computeDependenceEPNS_21ImplicitValueInitExprE(ptr noundef nonnull align 8 dereferenceable(16) %10) #24
   %i.cz = load i24, ptr %10, align 8
@@ -2425,7 +2417,7 @@ bb.a:
   %2 = alloca %"class.clang::APValue", align 8    ; 8 uses
   %3 = alloca %"class.clang::APValue", align 8    ; 8 uses
   %4 = alloca %"struct.(anonymous namespace)::LValue", align 8 ; 12 uses
-  %5 = alloca %"class.clang::ImplicitValueInitExpr", align 8 ; 10 uses
+  %5 = alloca %"class.clang::ImplicitValueInitExpr", align 8 ; 8 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !1276, !nonnull !481, !align !482
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !653, !nonnull !481, !align !482
@@ -2630,7 +2622,6 @@ _ZN12_GLOBAL__N_16LValueC2ERKS0_.exit:            ; preds = %bb.m, %.sink.split.
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #24
   %i.ce = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   %.sroa.0.0.copyload.i = load i64, ptr %i.ce, align 16, !tbaa !509
-  store i16 56, ptr %5, align 8
   %i.cf = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !615, !range !518, !noundef !481
   %i.cg = trunc nuw i8 %i.cf to i1
   br i1 %i.cg, label %bb.o, label %_ZN5clang21ImplicitValueInitExprC2ENS_8QualTypeE.exit
@@ -2641,9 +2632,7 @@ bb.o:                                             ; preds = %_ZN12_GLOBAL__N_16L
 
 _ZN5clang21ImplicitValueInitExprC2ENS_8QualTypeE.exit: ; preds = %_ZN12_GLOBAL__N_16LValueC2ERKS0_.exit, %bb.o
   %i.ch = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %6 = load i24, ptr %5, align 8
-  %7 = and i24 %6, -523777
-  store i24 %7, ptr %5, align 8
+  store i24 56, ptr %5, align 8
   store i64 %.sroa.0.0.copyload.i, ptr %i.ch, align 8, !tbaa !509
   %i.ci = call noundef zeroext i8 @_ZN5clang17computeDependenceEPNS_21ImplicitValueInitExprE(ptr noundef nonnull align 8 dereferenceable(16) %5) #24
   %i.cj = load i24, ptr %5, align 8

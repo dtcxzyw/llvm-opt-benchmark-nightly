@@ -204,7 +204,7 @@ bb.fsb:                                           ; preds = %bb.fsa
   %i.ofd = getelementptr inbounds nuw i8, ptr %1594, i64 16 ; 7 uses
   %i.ofe = getelementptr inbounds nuw i8, ptr %1594, i64 8 ; 10 uses
   %i.off = getelementptr inbounds nuw i8, ptr %1623, i64 8 ; 7 uses
-  %i.ofg = getelementptr inbounds nuw i8, ptr %1627, i64 16 ; 15 uses
+  %i.ofg = getelementptr inbounds nuw i8, ptr %1627, i64 16 ; 14 uses
   %i.ofh = getelementptr inbounds nuw i8, ptr %1627, i64 8 ; 4 uses
   %i.ofi = getelementptr inbounds nuw i8, ptr %1628, i64 16 ; 2 uses
   %i.ofj = getelementptr inbounds nuw i8, ptr %1626, i64 8 ; 3 uses
@@ -212,7 +212,7 @@ bb.fsb:                                           ; preds = %bb.fsa
   %i.ofl = getelementptr inbounds nuw i8, ptr %1624, i64 112
   %i.ofm = getelementptr inbounds nuw i8, ptr %1624, i64 72
   %i.ofn = getelementptr inbounds nuw i8, ptr %1624, i64 48
-  %i.ofo = getelementptr inbounds nuw i8, ptr %1633, i64 16 ; 20 uses
+  %i.ofo = getelementptr inbounds nuw i8, ptr %1633, i64 16 ; 19 uses
   %i.ofp = getelementptr inbounds nuw i8, ptr %1633, i64 8 ; 7 uses
   %i.ofq = getelementptr inbounds nuw i8, ptr %1632, i64 120 ; 5 uses
   %i.ofr = getelementptr inbounds nuw i8, ptr %1632, i64 336
@@ -240,7 +240,7 @@ bb.fsb:                                           ; preds = %bb.fsa
   %i.ogn = getelementptr inbounds nuw i8, ptr %1629, i64 72
   %i.ogo = getelementptr inbounds nuw i8, ptr %1629, i64 48
   %i.ogp = getelementptr inbounds nuw i8, ptr %1635, i64 8 ; 9 uses
-  %i.ogq = getelementptr inbounds nuw i8, ptr %1639, i64 16 ; 16 uses
+  %i.ogq = getelementptr inbounds nuw i8, ptr %1639, i64 16 ; 15 uses
   %i.ogr = getelementptr inbounds nuw i8, ptr %1639, i64 8 ; 5 uses
   %i.ogs = getelementptr inbounds nuw i8, ptr %1636, i64 8 ; 2 uses
   %i.ogt = getelementptr inbounds nuw i8, ptr %1635, i64 16 ; 3 uses
@@ -268,7 +268,7 @@ bb.fsb:                                           ; preds = %bb.fsa
   %i.ohl = getelementptr inbounds nuw i8, ptr %1656, i64 8 ; 2 uses
   %i.ohm = getelementptr inbounds nuw i8, ptr %1653, i64 8 ; 2 uses
   %i.ohn = getelementptr inbounds nuw i8, ptr %1635, i64 24 ; 2 uses
-  %i.oho = getelementptr inbounds nuw i8, ptr %1599, i64 16 ; 16 uses
+  %i.oho = getelementptr inbounds nuw i8, ptr %1599, i64 16 ; 15 uses
   %i.ohp = getelementptr inbounds nuw i8, ptr %1599, i64 8 ; 4 uses
   %i.ohq = getelementptr inbounds nuw i8, ptr %1598, i64 8 ; 2 uses
   %i.ohr = getelementptr inbounds nuw i8, ptr %1596, i64 16
@@ -276,7 +276,7 @@ bb.fsb:                                           ; preds = %bb.fsa
   %i.oht = getelementptr inbounds nuw i8, ptr %1595, i64 8 ; 2 uses
   %i.ohu = getelementptr inbounds nuw i8, ptr %1596, i64 8
   %i.ohv = getelementptr inbounds nuw i8, ptr %1600, i64 16 ; 2 uses
-  %i.ohw = getelementptr inbounds nuw i8, ptr %1607, i64 16 ; 21 uses
+  %i.ohw = getelementptr inbounds nuw i8, ptr %1607, i64 16 ; 20 uses
   %i.ohx = getelementptr inbounds nuw i8, ptr %1607, i64 8 ; 7 uses
   %i.ohy = getelementptr inbounds nuw i8, ptr %1606, i64 120 ; 5 uses
   %i.ohz = getelementptr inbounds nuw i8, ptr %1606, i64 336
@@ -298,7 +298,7 @@ bb.fsb:                                           ; preds = %bb.fsa
   %i.oip = getelementptr inbounds nuw i8, ptr %1603, i64 8
   %i.oiq = getelementptr inbounds nuw i8, ptr %1608, i64 16 ; 2 uses
   %i.oir = getelementptr inbounds nuw i8, ptr %1610, i64 8 ; 7 uses
-  %i.ois = getelementptr inbounds nuw i8, ptr %1614, i64 16 ; 16 uses
+  %i.ois = getelementptr inbounds nuw i8, ptr %1614, i64 16 ; 15 uses
   %i.oit = getelementptr inbounds nuw i8, ptr %1614, i64 8 ; 5 uses
   %i.oiu = getelementptr inbounds nuw i8, ptr %1611, i64 8 ; 2 uses
   %i.oiv = getelementptr inbounds nuw i8, ptr %1610, i64 16 ; 3 uses
@@ -464,7 +464,7 @@ bb.fsr:                                           ; preds = %_ZNKSt7__cxx1112bas
   br i1 %i.okr, label %.invoke.i.invoke, label %bb.fss
 
 bb.fss:                                           ; preds = %bb.fsr
-  %.0.i10399 = call i64 @llvm.umax.i64(i64 %i.okq, i64 30) ; 4 uses
+  %.0.i10399 = call i64 @llvm.umax.i64(i64 %i.okq, i64 30) ; 5 uses
   %i.oks = add nuw i64 %.0.i10399, 1              ; 2 uses
   %i.okt = icmp slt i64 %i.oks, 0
   br i1 %i.okt, label %.invoke15187.a, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i10400, !prof !147
@@ -477,7 +477,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
   store i8 0, ptr %i.oku, align 1, !tbaa !75
   store ptr %i.oku, ptr %1599, align 8, !tbaa !94
   store i64 %.0.i10399, ptr %i.oho, align 8, !tbaa !75
-  %.not.i.i.i1017211212 = icmp ugt i64 %i.okp, %.0.i10399
+  %.not.i.i.i1017211212 = icmp samesign ugt i64 %i.okp, %.0.i10399
   br i1 %.not.i.i.i1017211212, label %bb.fsv, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm.exit: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i10402
@@ -531,8 +531,7 @@ bb.fsy:                                           ; preds = %bb.fsw
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10394
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10394: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i10381, %bb.fsx, %bb.fsy
-  %1729 = load i64, ptr %i.oho, align 8, !tbaa !75
-  %i.ole = add i64 %1729, 1
+  %i.ole = add nuw nsw i64 %.0.i10399, 1
   call void @_ZdlPvm(ptr noundef nonnull %i.oku, i64 noundef %i.ole) #33
   store ptr %i.olc, ptr %1599, align 8, !tbaa !94
   store i64 %.0.i10379, ptr %i.oho, align 8, !tbaa !75
@@ -790,7 +789,7 @@ bb.ftr:                                           ; preds = %_ZNKSt7__cxx1112bas
   br i1 %i.onf, label %.invoke.i10192.invoke, label %bb.fts
 
 bb.fts:                                           ; preds = %bb.ftr
-  %.0.i10450 = call i64 @llvm.umax.i64(i64 %i.one, i64 30) ; 4 uses
+  %.0.i10450 = call i64 @llvm.umax.i64(i64 %i.one, i64 30) ; 5 uses
   %i.ong = add nuw i64 %.0.i10450, 1              ; 2 uses
   %i.onh = icmp slt i64 %i.ong, 0
   br i1 %i.onh, label %.invoke15188, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i10451, !prof !147
@@ -803,7 +802,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
   store i8 0, ptr %i.oni, align 1, !tbaa !75
   store ptr %i.oni, ptr %1607, align 8, !tbaa !94
   store i64 %.0.i10450, ptr %i.ohw, align 8, !tbaa !75
-  %.not.i.i.i1018211216 = icmp ugt i64 %i.ond, %.0.i10450
+  %.not.i.i.i1018211216 = icmp samesign ugt i64 %i.ond, %.0.i10450
   br i1 %.not.i.i.i1018211216, label %bb.ftv, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i10181
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm.exit10460: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i10456
@@ -857,8 +856,7 @@ bb.fty:                                           ; preds = %bb.ftw
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10445
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10445: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i10430, %bb.ftx, %bb.fty
-  %1730 = load i64, ptr %i.ohw, align 8, !tbaa !75
-  %i.ons = add i64 %1730, 1
+  %i.ons = add nuw nsw i64 %.0.i10450, 1
   call void @_ZdlPvm(ptr noundef nonnull %i.oni, i64 noundef %i.ons) #33
   store ptr %i.onq, ptr %1607, align 8, !tbaa !94
   store i64 %.0.i10428, ptr %i.ohw, align 8, !tbaa !75
@@ -1250,7 +1248,7 @@ bb.fuw:                                           ; preds = %_ZNKSt7__cxx1112bas
   br i1 %i.orc, label %.invoke.i10220.invoke, label %bb.fux
 
 bb.fux:                                           ; preds = %bb.fuw
-  %.0.i10505 = call i64 @llvm.umax.i64(i64 %i.orb, i64 30) ; 4 uses
+  %.0.i10505 = call i64 @llvm.umax.i64(i64 %i.orb, i64 30) ; 5 uses
   %i.ord = add nuw i64 %.0.i10505, 1              ; 2 uses
   %i.ore = icmp slt i64 %i.ord, 0
   br i1 %i.ore, label %.invoke15190, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i10506, !prof !147
@@ -1263,7 +1261,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
   store i8 0, ptr %i.orf, align 1, !tbaa !75
   store ptr %i.orf, ptr %1614, align 8, !tbaa !94
   store i64 %.0.i10505, ptr %i.ois, align 8, !tbaa !75
-  %.not.i.i.i1021011220 = icmp ugt i64 %i.ora, %.0.i10505
+  %.not.i.i.i1021011220 = icmp samesign ugt i64 %i.ora, %.0.i10505
   br i1 %.not.i.i.i1021011220, label %bb.fva, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i10209
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm.exit10515: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i10511
@@ -1317,8 +1315,7 @@ bb.fvd:                                           ; preds = %bb.fvb
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10500
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10500: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i10485, %bb.fvc, %bb.fvd
-  %1731 = load i64, ptr %i.ois, align 8, !tbaa !75
-  %i.orp = add i64 %1731, 1
+  %i.orp = add nuw nsw i64 %.0.i10505, 1
   call void @_ZdlPvm(ptr noundef nonnull %i.orf, i64 noundef %i.orp) #33
   store ptr %i.orn, ptr %1614, align 8, !tbaa !94
   store i64 %.0.i10483, ptr %i.ois, align 8, !tbaa !75
@@ -1721,7 +1718,7 @@ bb.fxp:                                           ; preds = %_ZNKSt7__cxx1112bas
   unreachable
 
 bb.fxq:                                           ; preds = %bb.fxp
-  %.0.i10561 = call i64 @llvm.umax.i64(i64 %i.oxg, i64 30) ; 4 uses
+  %.0.i10561 = call i64 @llvm.umax.i64(i64 %i.oxg, i64 30) ; 5 uses
   %i.oxj = add nuw i64 %.0.i10561, 1              ; 2 uses
   %i.oxk = icmp slt i64 %i.oxj, 0
   br i1 %i.oxk, label %.invoke15192.a, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i10562, !prof !147
@@ -1741,7 +1738,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
   store i8 0, ptr %i.oxl, align 1, !tbaa !75
   store ptr %i.oxl, ptr %1627, align 8, !tbaa !94
   store i64 %.0.i10561, ptr %i.ofg, align 8, !tbaa !75
-  %.not.i.i.i1023611224 = icmp ugt i64 %i.oxf, %.0.i10561
+  %.not.i.i.i1023611224 = icmp samesign ugt i64 %i.oxf, %.0.i10561
   br i1 %.not.i.i.i1023611224, label %bb.fxt, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i10235
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm.exit10571: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i10567
@@ -1795,8 +1792,7 @@ bb.fxw:                                           ; preds = %bb.fxu
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10556
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10556: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i10541, %bb.fxv, %bb.fxw
-  %1732 = load i64, ptr %i.ofg, align 8, !tbaa !75
-  %i.oxv = add i64 %1732, 1
+  %i.oxv = add nuw nsw i64 %.0.i10561, 1
   call void @_ZdlPvm(ptr noundef nonnull %i.oxl, i64 noundef %i.oxv) #33
   store ptr %i.oxt, ptr %1627, align 8, !tbaa !94
   store i64 %.0.i10539, ptr %i.ofg, align 8, !tbaa !75
@@ -2142,7 +2138,7 @@ bb.fzj:                                           ; preds = %_ZNKSt7__cxx1112bas
   unreachable
 
 bb.fzk:                                           ; preds = %bb.fzj
-  %.0.i10616 = call i64 @llvm.umax.i64(i64 %i.pal, i64 30) ; 4 uses
+  %.0.i10616 = call i64 @llvm.umax.i64(i64 %i.pal, i64 30) ; 5 uses
   %i.pao = add nuw i64 %.0.i10616, 1              ; 2 uses
   %i.pap = icmp slt i64 %i.pao, 0
   br i1 %i.pap, label %.invoke15197, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i10617, !prof !147
@@ -2162,7 +2158,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
   store i8 0, ptr %i.paq, align 1, !tbaa !75
   store ptr %i.paq, ptr %1633, align 8, !tbaa !94
   store i64 %.0.i10616, ptr %i.ofo, align 8, !tbaa !75
-  %.not.i.i.i1025811228 = icmp ugt i64 %i.pak, %.0.i10616
+  %.not.i.i.i1025811228 = icmp samesign ugt i64 %i.pak, %.0.i10616
   br i1 %.not.i.i.i1025811228, label %bb.fzn, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i10257
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm.exit10626: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i10622
@@ -2216,8 +2212,7 @@ bb.fzq:                                           ; preds = %bb.fzo
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10611
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10611: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i10596, %bb.fzp, %bb.fzq
-  %1733 = load i64, ptr %i.ofo, align 8, !tbaa !75
-  %i.pba = add i64 %1733, 1
+  %i.pba = add nuw nsw i64 %.0.i10616, 1
   call void @_ZdlPvm(ptr noundef nonnull %i.paq, i64 noundef %i.pba) #33
   store ptr %i.pay, ptr %1633, align 8, !tbaa !94
   store i64 %.0.i10594, ptr %i.ofo, align 8, !tbaa !75
@@ -2620,7 +2615,7 @@ bb.gbe:                                           ; preds = %_ZNKSt7__cxx1112bas
   br i1 %i.pev, label %.invoke.i10298.invoke, label %bb.gbf
 
 bb.gbf:                                           ; preds = %bb.gbe
-  %.0.i10671 = call i64 @llvm.umax.i64(i64 %i.peu, i64 30) ; 4 uses
+  %.0.i10671 = call i64 @llvm.umax.i64(i64 %i.peu, i64 30) ; 5 uses
   %i.pew = add nuw i64 %.0.i10671, 1              ; 2 uses
   %i.pex = icmp slt i64 %i.pew, 0
   br i1 %i.pex, label %.invoke15202, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i10672, !prof !147
@@ -2633,7 +2628,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
   store i8 0, ptr %i.pey, align 1, !tbaa !75
   store ptr %i.pey, ptr %1639, align 8, !tbaa !94
   store i64 %.0.i10671, ptr %i.ogq, align 8, !tbaa !75
-  %.not.i.i.i1028811232 = icmp ugt i64 %i.pet, %.0.i10671
+  %.not.i.i.i1028811232 = icmp samesign ugt i64 %i.pet, %.0.i10671
   br i1 %.not.i.i.i1028811232, label %bb.gbi, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i10287
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm.exit10681: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i10677
@@ -2687,8 +2682,7 @@ bb.gbl:                                           ; preds = %bb.gbj
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10666
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit10666: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i10651, %bb.gbk, %bb.gbl
-  %1734 = load i64, ptr %i.ogq, align 8, !tbaa !75
-  %i.pfi = add i64 %1734, 1
+  %i.pfi = add nuw nsw i64 %.0.i10671, 1
   call void @_ZdlPvm(ptr noundef nonnull %i.pey, i64 noundef %i.pfi) #33
   store ptr %i.pfg, ptr %1639, align 8, !tbaa !94
   store i64 %.0.i10649, ptr %i.ogq, align 8, !tbaa !75

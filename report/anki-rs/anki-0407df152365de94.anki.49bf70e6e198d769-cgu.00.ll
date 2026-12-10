@@ -205,7 +205,7 @@ bb.a:
   %.sroa.442 = alloca [264 x i8], align 8         ; 2 uses
   %i.i = alloca [384 x i8], align 8               ; 11 uses
   %i.j = alloca [384 x i8], align 8               ; 10 uses
-  %i.k = alloca [112 x i8], align 8               ; 8 uses
+  %i.k = alloca [112 x i8], align 8               ; 5 uses
   %i.l = alloca [112 x i8], align 8               ; 7 uses
   %i.m = alloca [112 x i8], align 8               ; 8 uses
   %i.n = alloca [8 x i8], align 8                 ; 10 uses
@@ -314,14 +314,9 @@ bb.j:                                             ; preds = %bb.r, %bb.o, %bb.l,
   br label %bb.h
 
 bb.k:                                             ; preds = %bb.f
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
-  %5 = getelementptr inbounds nuw i8, ptr %i.k, i64 8 ; 2 uses
-  store i8 1, ptr %5, align 8
-  %.sroa.474.0.copyload = load i64, ptr %5, align 8
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.k)
   store i64 -9223372036854775792, ptr %0, align 8
   %.sroa.283.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sroa.474.0.copyload, ptr %.sroa.283.0..sroa_idx, align 8
+  store i64 1, ptr %.sroa.283.0..sroa_idx, align 8
   br label %bb.aj
 
 bb.l:                                             ; preds = %bb.g

@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %bb.j, %bb.e, %.thre
 define dso_local i64 @_ZN5clang4Sema31PerformMoveOrCopyInitializationERKNS_17InitializedEntityERKNS0_15NamedReturnInfoEPNS_4ExprEb(ptr noundef nonnull align 8 dereferenceable(18640) %0, ptr noundef nonnull align 8 dereferenceable(48) %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %2, ptr noundef %3, i1 noundef zeroext %4) local_unnamed_addr #0 align 2 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 2 uses
-  %5 = alloca %"class.clang::ImplicitCastExpr", align 8 ; 12 uses
+  %5 = alloca %"class.clang::ImplicitCastExpr", align 8 ; 10 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
   %6 = alloca %"class.clang::InitializationKind", align 8 ; 7 uses
   %7 = alloca %"class.clang::InitializationSequence", align 8 ; 10 uses
@@ -230,7 +230,6 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %.sroa.0.0.copyload.i = load i64, ptr %i.l, align 8, !tbaa !750
-  store i16 81, ptr %5, align 8
   %i.m = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !745, !range !746, !noundef !743
   %i.n = trunc nuw i8 %i.m to i1
   br i1 %i.n, label %bb.d, label %_ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit
@@ -241,10 +240,7 @@ bb.d:                                             ; preds = %bb.c
 
 _ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit: ; preds = %bb.c, %bb.d
   %i.o = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %8 = load i24, ptr %5, align 8
-  %9 = and i24 %8, -523777
-  %10 = or disjoint i24 %9, 1024
-  store i24 %10, ptr %5, align 8
+  store i24 1105, ptr %5, align 8
   store i64 %.sroa.0.0.copyload.i, ptr %i.o, align 8, !tbaa !750
   %i.p = getelementptr inbounds nuw i8, ptr %5, i64 16
   store ptr %3, ptr %i.p, align 8, !tbaa !818
@@ -647,11 +643,12 @@ _ZNK5clang4Sema16getReturnTypeLocEPNS_12FunctionDeclE.exit: ; preds = %_ZNK5clan
 
 bb.o:                                             ; preds = %_ZNK5clang4Sema16getReturnTypeLocEPNS_12FunctionDeclE.exit
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 102) #27
+  %.pre = load i24, ptr %8, align 8
+  %23 = and i24 %.pre, -523777
   br label %_ZN5clang22CXXScalarValueInitExprC2ENS_8QualTypeEPNS_14TypeSourceInfoENS_14SourceLocationE.exit
 
 _ZN5clang22CXXScalarValueInitExprC2ENS_8QualTypeEPNS_14TypeSourceInfoENS_14SourceLocationE.exit: ; preds = %_ZNK5clang4Sema16getReturnTypeLocEPNS_12FunctionDeclE.exit, %bb.o
-  %23 = load i24, ptr %8, align 8
-  %24 = and i24 %23, -523777
+  %24 = phi i24 [ 102, %_ZNK5clang4Sema16getReturnTypeLocEPNS_12FunctionDeclE.exit ], [ %23, %bb.o ]
   store i24 %24, ptr %8, align 8
   store i64 %.sroa.0.0.copyload.i, ptr %.0.sroa.gep, align 8, !tbaa !750
   %i.cn = getelementptr inbounds nuw i8, ptr %8, i64 16

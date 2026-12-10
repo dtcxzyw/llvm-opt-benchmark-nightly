@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca [32 x i8], align 8                ; 5 uses
   %i.b = alloca [24 x i8], align 8                ; 5 uses
   %.sroa.5.sroa.6.i.i.i = alloca [16 x i8], align 8 ; 4 uses
-  %i.c = alloca [32 x i8], align 8                ; 6 uses
+  %i.c = alloca [32 x i8], align 8                ; 5 uses
   %i.d = alloca [24 x i8], align 8                ; 7 uses
   %.sroa.7.i = alloca [16 x i8], align 8          ; 4 uses
   %i.e = alloca [24 x i8], align 8                ; 8 uses
@@ -591,7 +591,7 @@ bb.ab:                                            ; preds = %bb.x, %bb.v
   %.val.i9.i.i.i = phi i64 [ %.val.i.i.i.i.i, %bb.x ], [ %.val.i9.pre.i.i.i, %bb.v ]
   %.sroa.530.0.copyload.i.i.i = phi ptr [ %.sroa.043.0.copyload.i.i.i, %bb.x ], [ null, %bb.v ] ; 6 uses
   %.sroa.6.0.i.i.i = phi ptr [ %i.el, %bb.x ], [ %i.bz, %bb.v ] ; 6 uses
-  %.sroa.024.0.i.i.i = phi i32 [ %i.en, %bb.x ], [ undef, %bb.v ]
+  %.sroa.024.0.i.i.i = phi i32 [ %i.en, %bb.x ], [ undef, %bb.v ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1338
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !1338
   store i32 %.sroa.024.0.i.i.i, ptr %i.c, align 8, !noalias !1338
@@ -627,6 +627,7 @@ bb.ab:                                            ; preds = %bb.x, %bb.v
   %i.fn = getelementptr inbounds nuw i8, ptr %i.z, i64 24 ; 3 uses
   %i.fo = load i64, ptr %i.fn, align 8, !alias.scope !1375, !noalias !1323, !noundef !8
   %i.fp = icmp eq i64 %i.fo, 0
+  %5 = zext i32 %.sroa.024.0.i.i.i to i64
   br i1 %i.fp, label %bb.ac, label %_RINvMs6_NtCsaHowi4STlW6_9hashbrown3rawINtB6_8RawTableTINtCskD7i0qFYELX_3lru6KeyReflEINtNtNtCskKLDkoKarTP_4core3ptr8non_null7NonNullINtBT_8LruEntrylINtNtCsisNNF9X7XVM_12pingora_pool3lru4NodeNtNtB2q_10connection14ConnectionMetaEEEEE7reserveNCINvNtB8_3map11make_hasherBQ_B1k_NtNtB8_6hasher18DefaultHashBuilderE0ECskeugdADtBsi_12pingora_core.exit.i.i.i.i.i, !prof !9
 
 bb.ac:                                            ; preds = %bb.ab
@@ -762,9 +763,8 @@ _RNvMs3_NtCsaHowi4STlW6_9hashbrown3mapINtB5_7HashMapINtCskD7i0qFYELX_3lru6KeyRef
   br i1 %.not.i19.i.i.i, label %_RNvMs9_CskD7i0qFYELX_3lruINtB5_8LruCachelINtNtCsisNNF9X7XVM_12pingora_pool3lru4NodeNtNtBI_10connection14ConnectionMetaEE13capturing_putCskeugdADtBsi_12pingora_core.exit.thread.i.i, label %bb.al
 
 bb.al:                                            ; preds = %_RNvMs3_NtCsaHowi4STlW6_9hashbrown3mapINtB5_7HashMapINtCskD7i0qFYELX_3lru6KeyReflEINtNtNtCskKLDkoKarTP_4core3ptr8non_null7NonNullINtBQ_8LruEntrylINtNtCsisNNF9X7XVM_12pingora_pool3lru4NodeNtNtB2n_10connection14ConnectionMetaEEEE6insertCskeugdADtBsi_12pingora_core.exit.i.i.i
-  %.sroa.027.0.copyload.i.i.i = load i64, ptr %i.c, align 8, !noalias !1338
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1385
-  store i64 %.sroa.027.0.copyload.i.i.i, ptr %i.a, align 8, !noalias !1386
+  store i64 %5, ptr %i.a, align 8, !noalias !1386
   %.sroa.530.0..sroa_idx31.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   store ptr %.sroa.530.0.copyload.i.i.i, ptr %.sroa.530.0..sroa_idx31.i.i.i, align 8, !noalias !1386
   %.sroa.635.0..sroa_idx36.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16

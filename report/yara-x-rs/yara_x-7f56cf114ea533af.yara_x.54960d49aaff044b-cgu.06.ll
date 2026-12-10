@@ -205,7 +205,7 @@ bb.a:
   %.sroa.5.i = alloca [87 x i8], align 1          ; 5 uses
   %i.p = alloca [32 x i8], align 8                ; 4 uses
   %i.q = alloca [56 x i8], align 8                ; 6 uses
-  %i.r = alloca [240 x i8], align 8               ; 24 uses
+  %i.r = alloca [240 x i8], align 8               ; 23 uses
   %i.s = alloca [120 x i8], align 8               ; 8 uses
   %i.t = alloca [24 x i8], align 8                ; 9 uses
   %i.u = alloca [48 x i8], align 8                ; 8 uses
@@ -272,7 +272,7 @@ bb.c:                                             ; preds = %bb.a
   %.sroa.06.sroa.3.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %i.af, i64 8
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.06.sroa.3.0..sroa_idx13.i, align 8, !noalias !5060
   %.sroa.06.sroa.4.0..sroa_idx15.i = getelementptr inbounds nuw i8, ptr %i.af, i64 16
-  %i.bd = getelementptr inbounds nuw i8, ptr %i.af, i64 40 ; 2 uses
+  %i.bd = getelementptr inbounds nuw i8, ptr %i.af, i64 40
   store i16 0, ptr %i.bd, align 8, !noalias !5060
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.06.sroa.4.0..sroa_idx15.i, i8 0, i64 16, i1 false), !noalias !5060
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ae), !noalias !5060
@@ -348,7 +348,6 @@ bb.j:                                             ; preds = %_RINvNtCskKLDkoKarT
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5, ptr noundef nonnull align 8 dereferenceable(16) %i.ba, i64 16, i1 false)
   %.sroa.5.48..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.5, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.5.48..sroa_idx, ptr noundef nonnull align 8 dereferenceable(32) %i.af, i64 32, i1 false)
-  %5 = load i64, ptr %i.bd, align 8
   %.sroa.7.sroa.4.0..sroa.7.0..sroa_idx117.sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 96
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.7.sroa.4.0..sroa.7.0..sroa_idx117.sroa_idx, ptr noundef nonnull align 8 dereferenceable(24) %i.ad, i64 24, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ad), !noalias !5060
@@ -366,9 +365,7 @@ bb.j:                                             ; preds = %_RINvNtCskKLDkoKarT
   %.sroa.5.0..sroa_idx115 = getelementptr inbounds nuw i8, ptr %i.r, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.5.0..sroa_idx115, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.5, i64 48, i1 false), !noalias !5064
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 80
-  store i64 0, ptr %.sroa.6.0..sroa_idx, align 8, !noalias !5064
-  %.sroa.7.0..sroa_idx117 = getelementptr inbounds nuw i8, ptr %i.r, i64 88
-  store i64 %5, ptr %.sroa.7.0..sroa_idx117, align 8, !noalias !5064
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.0..sroa_idx, i8 0, i64 16, i1 false), !noalias !5064
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 120
   store i64 1, ptr %.sroa.8.0..sroa_idx, align 8, !noalias !5064
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 128

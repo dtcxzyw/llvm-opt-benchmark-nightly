@@ -204,9 +204,9 @@ bb.a:
   %.val5 = load i8, ptr %i.a, align 4
   %i.b = tail call fastcc { i64, i8 } @_ZL8getRangeRKN5clang15CharSourceRangeERKNS_13SourceManagerERKNS_11LangOptionsEb(i64 %.val, i8 %.val5, ptr noundef nonnull align 8 dereferenceable(776) %1, ptr noundef nonnull align 8 dereferenceable(1136) %2, i1 noundef zeroext %3) ; 2 uses
   %.fca.0.extract = extractvalue { i64, i8 } %i.b, 0 ; 2 uses
-  %.fca.1.extract = extractvalue { i64, i8 } %i.b, 1
+  %.fca.1.extract = extractvalue { i64, i8 } %i.b, 1 ; 2 uses
   store i64 %.fca.0.extract, ptr %7, align 8
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
+  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i8 %.fca.1.extract, ptr %.sroa.2.0..sroa_idx, align 8
   call void @_ZN5clang7tooling13validateRangeERKNS_15CharSourceRangeERKNS_13SourceManagerEb(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %8, ptr noundef nonnull readonly align 4 dereferenceable(9) %7, ptr noundef nonnull align 8 dereferenceable(776) %1, i1 noundef zeroext false)
   %i.c = load ptr, ptr %8, align 8, !tbaa !427    ; 2 uses
@@ -247,8 +247,7 @@ bb.d:                                             ; preds = %_ZN4llvm11errorToBo
   br label %bb.e
 
 _ZN4llvm5ErrorD2Ev.exit:                          ; preds = %bb.a
-  %.sroa.2.0.copyload = load i32, ptr %.sroa.2.0..sroa_idx, align 8
-  %.sroa.2.0.insert.ext = zext i32 %.sroa.2.0.copyload to i64
+  %.sroa.2.0.insert.ext = zext i8 %.fca.1.extract to i64
   %.sroa.2.12.insert.insert9 = or disjoint i64 %.sroa.2.0.insert.ext, 4294967296
   br label %bb.e
 
@@ -445,9 +444,9 @@ bb.a:
   %.val5 = load i8, ptr %i.a, align 4
   %i.b = tail call fastcc { i64, i8 } @_ZL8getRangeRKN5clang15CharSourceRangeERKNS_13SourceManagerERKNS_11LangOptionsEb(i64 %.val, i8 %.val5, ptr noundef nonnull align 8 dereferenceable(776) %1, ptr noundef nonnull align 8 dereferenceable(1136) %2, i1 noundef zeroext %3) ; 2 uses
   %.fca.0.extract = extractvalue { i64, i8 } %i.b, 0 ; 2 uses
-  %.fca.1.extract = extractvalue { i64, i8 } %i.b, 1
+  %.fca.1.extract = extractvalue { i64, i8 } %i.b, 1 ; 2 uses
   store i64 %.fca.0.extract, ptr %7, align 8
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
+  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i8 %.fca.1.extract, ptr %.sroa.2.0..sroa_idx, align 8
   call void @_ZN5clang7tooling13validateRangeERKNS_15CharSourceRangeERKNS_13SourceManagerEb(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %8, ptr noundef nonnull align 4 dereferenceable(9) %7, ptr noundef nonnull align 8 dereferenceable(776) %1, i1 noundef zeroext true)
   %i.c = load ptr, ptr %8, align 8, !tbaa !427    ; 2 uses
@@ -488,8 +487,7 @@ bb.d:                                             ; preds = %_ZN4llvm11errorToBo
   br label %bb.e
 
 _ZN4llvm5ErrorD2Ev.exit:                          ; preds = %bb.a
-  %.sroa.2.0.copyload = load i32, ptr %.sroa.2.0..sroa_idx, align 8
-  %.sroa.2.0.insert.ext = zext i32 %.sroa.2.0.copyload to i64
+  %.sroa.2.0.insert.ext = zext i8 %.fca.1.extract to i64
   %.sroa.2.12.insert.insert9 = or disjoint i64 %.sroa.2.0.insert.ext, 4294967296
   br label %bb.e
 

@@ -205,7 +205,7 @@ bb.et:                                            ; preds = %bb.er, %bb.ez
 bb.eu:                                            ; preds = %bb.es
   %.sroa.0309.0.copyload.i = load i64, ptr %i.g, align 8, !noalias !870 ; 3 uses
   %.sroa.8311.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  %.sroa.8311.0.copyload.i = load i16, ptr %.sroa.8311.0..sroa_idx.i, align 8, !noalias !870 ; 5 uses
+  %.sroa.8311.0.copyload.i = load i16, ptr %.sroa.8311.0..sroa_idx.i, align 8, !noalias !870 ; 6 uses
   %.sroa.9314.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.g, i64 10
   %.sroa.9314.sroa.0.0.copyload.i = load i16, ptr %.sroa.9314.0..sroa_idx.i, align 2, !noalias !870
   %.sroa.9314.sroa.7.0..sroa.9314.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.g, i64 12
@@ -236,7 +236,7 @@ bb.ew:                                            ; preds = %bb.eu
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !874
   %i.ki = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store i64 -9223372036854775800, ptr %i.ki, align 8, !noalias !874
-  %.sroa.8.0..sroa_idx3.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
+  %.sroa.8.0..sroa_idx3.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i16 %.sroa.8311.0.copyload.i, ptr %.sroa.8.0..sroa_idx3.i.i, align 8, !noalias !874
   store i64 -9223372036854775792, ptr %i.b, align 8, !noalias !874
   br i1 %switch.i.i, label %bb.ex, label %bb.ey
@@ -246,12 +246,6 @@ bb.ex:                                            ; preds = %bb.ew
           to label %bb.ez unwind label %bb.ej, !noalias !875
 
 bb.ey:                                            ; preds = %bb.ew
-  %.sroa.178.18.copyload125 = load i64, ptr %.sroa.8.0..sroa_idx3.i.i, align 8, !noalias !871 ; 3 uses
-  %.sroa.178.sroa.0.sroa.0.0.extract.trunc330 = trunc i64 %.sroa.178.18.copyload125 to i16
-  %.sroa.178.sroa.0.sroa.52.0.extract.shift4021142 = lshr i64 %.sroa.178.18.copyload125, 16
-  %.sroa.178.sroa.0.sroa.52.0.extract.trunc403 = trunc i64 %.sroa.178.sroa.0.sroa.52.0.extract.shift4021142 to i16
-  %.sroa.178.sroa.52.0.extract.shift269 = lshr i64 %.sroa.178.18.copyload125, 32
-  %.sroa.178.sroa.52.0.extract.trunc270 = trunc nuw i64 %.sroa.178.sroa.52.0.extract.shift269 to i32
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !874
   br label %bb.ir
 
@@ -319,7 +313,7 @@ bb.fe:                                            ; preds = %bb.fc, %bb.fk
 bb.ff:                                            ; preds = %bb.fd
   %.sroa.0386.0.copyload.i = load i64, ptr %i.e, align 8, !noalias !870 ; 3 uses
   %.sroa.8388.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  %.sroa.8388.0.copyload.i = load i16, ptr %.sroa.8388.0..sroa_idx.i, align 8, !noalias !870 ; 5 uses
+  %.sroa.8388.0.copyload.i = load i16, ptr %.sroa.8388.0..sroa_idx.i, align 8, !noalias !870 ; 6 uses
   %.sroa.9391.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 10
   %.sroa.9391.sroa.0.0.copyload.i = load i16, ptr %.sroa.9391.0..sroa_idx.i, align 2, !noalias !870
   %.sroa.9391.sroa.7.0..sroa.9391.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 12
@@ -350,7 +344,7 @@ bb.fh:                                            ; preds = %bb.ff
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !876
   %i.kn = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 -9223372036854775799, ptr %i.kn, align 8, !noalias !876
-  %.sroa.8.0..sroa_idx3.i1070.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
+  %.sroa.8.0..sroa_idx3.i1070.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i16 %.sroa.8388.0.copyload.i, ptr %.sroa.8.0..sroa_idx3.i1070.i, align 8, !noalias !876
   store i64 -9223372036854775792, ptr %i.a, align 8, !noalias !876
   br i1 %switch.i1069.i, label %bb.fi, label %bb.fj
@@ -360,12 +354,6 @@ bb.fi:                                            ; preds = %bb.fh
           to label %bb.fk unwind label %bb.ej, !noalias !877
 
 bb.fj:                                            ; preds = %bb.fh
-  %.sroa.178.18.copyload126 = load i64, ptr %.sroa.8.0..sroa_idx3.i1070.i, align 8, !noalias !871 ; 3 uses
-  %.sroa.178.sroa.0.sroa.0.0.extract.trunc331 = trunc i64 %.sroa.178.18.copyload126 to i16
-  %.sroa.178.sroa.0.sroa.52.0.extract.shift4041144 = lshr i64 %.sroa.178.18.copyload126, 16
-  %.sroa.178.sroa.0.sroa.52.0.extract.trunc405 = trunc i64 %.sroa.178.sroa.0.sroa.52.0.extract.shift4041144 to i16
-  %.sroa.178.sroa.52.0.extract.shift271 = lshr i64 %.sroa.178.18.copyload126, 32
-  %.sroa.178.sroa.52.0.extract.trunc272 = trunc nuw i64 %.sroa.178.sroa.52.0.extract.shift271 to i32
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !876
   br label %bb.ir
 
@@ -768,9 +756,9 @@ bb.ir:                                            ; preds = %bb.eq, %bb.ev, %bb.
   %.sroa.126.sroa.0.sroa.57.10 = phi i16 [ %.sroa.9391.sroa.0.0.copyload.i, %bb.fg ], [ 0, %bb.eh ], [ %.sroa.126.sroa.0.sroa.57.16, %bb.ip ], [ %.sroa.126.sroa.0.sroa.57.13, %bb.fs ], [ %.sroa.126.sroa.0.sroa.57.0.extract.trunc607, %bb.fb ], [ 0, %bb.fj ], [ %.sroa.126.sroa.0.sroa.57.0.extract.trunc609, %bb.eq ], [ 0, %bb.ey ], [ %.sroa.9314.sroa.0.0.copyload.i, %bb.ev ]
   %.sroa.126.sroa.0.sroa.0.10 = phi i16 [ %.sroa.8388.0.copyload.i, %bb.fg ], [ 3, %bb.eh ], [ %.sroa.126.sroa.0.sroa.0.16, %bb.ip ], [ %.sroa.126.sroa.0.sroa.0.13, %bb.fs ], [ %.sroa.126.sroa.0.sroa.0.0.extract.trunc556, %bb.fb ], [ 9, %bb.fj ], [ %.sroa.126.sroa.0.sroa.0.0.extract.trunc557, %bb.eq ], [ 8, %bb.ey ], [ %.sroa.8311.0.copyload.i, %bb.ev ]
   %.sroa.126.sroa.65.10 = phi i32 [ %.sroa.9391.sroa.7.i.sroa.0.0.copyload, %bb.fg ], [ -2147483648, %bb.eh ], [ %.sroa.126.sroa.65.16, %bb.ip ], [ %.sroa.126.sroa.65.13, %bb.fs ], [ %.sroa.126.sroa.65.0.extract.trunc494, %bb.fb ], [ -2147483648, %bb.fj ], [ %.sroa.126.sroa.65.0.extract.trunc496, %bb.eq ], [ -2147483648, %bb.ey ], [ %.sroa.9314.sroa.7.i.sroa.0.0.copyload, %bb.ev ]
-  %.sroa.178.sroa.0.sroa.52.10 = phi i16 [ %.sroa.178.sroa.0.sroa.52.0.extract.trunc419, %bb.fg ], [ undef, %bb.eh ], [ %.sroa.178.sroa.0.sroa.52.16, %bb.ip ], [ %.sroa.178.sroa.0.sroa.52.13, %bb.fs ], [ %.sroa.178.sroa.0.sroa.52.0.extract.trunc371, %bb.fb ], [ %.sroa.178.sroa.0.sroa.52.0.extract.trunc405, %bb.fj ], [ %.sroa.178.sroa.0.sroa.52.0.extract.trunc373, %bb.eq ], [ %.sroa.178.sroa.0.sroa.52.0.extract.trunc403, %bb.ey ], [ %.sroa.178.sroa.0.sroa.52.0.extract.trunc417, %bb.ev ]
-  %.sroa.178.sroa.0.sroa.0.10 = phi i16 [ %.sroa.178.sroa.0.sroa.0.0.extract.trunc338, %bb.fg ], [ undef, %bb.eh ], [ %.sroa.178.sroa.0.sroa.0.16, %bb.ip ], [ %.sroa.178.sroa.0.sroa.0.13, %bb.fs ], [ %.sroa.178.sroa.0.sroa.0.0.extract.trunc314, %bb.fb ], [ %.sroa.178.sroa.0.sroa.0.0.extract.trunc331, %bb.fj ], [ %.sroa.178.sroa.0.sroa.0.0.extract.trunc315, %bb.eq ], [ %.sroa.178.sroa.0.sroa.0.0.extract.trunc330, %bb.ey ], [ %.sroa.178.sroa.0.sroa.0.0.extract.trunc337, %bb.ev ]
-  %.sroa.178.sroa.52.10 = phi i32 [ %.sroa.178.sroa.52.0.extract.trunc286, %bb.fg ], [ undef, %bb.eh ], [ %.sroa.178.sroa.52.16, %bb.ip ], [ %.sroa.178.sroa.52.13, %bb.fs ], [ %.sroa.178.sroa.52.0.extract.trunc238, %bb.fb ], [ %.sroa.178.sroa.52.0.extract.trunc272, %bb.fj ], [ %.sroa.178.sroa.52.0.extract.trunc240, %bb.eq ], [ %.sroa.178.sroa.52.0.extract.trunc270, %bb.ey ], [ %.sroa.178.sroa.52.0.extract.trunc284, %bb.ev ]
+  %.sroa.178.sroa.0.sroa.52.10 = phi i16 [ %.sroa.178.sroa.0.sroa.52.0.extract.trunc419, %bb.fg ], [ undef, %bb.eh ], [ %.sroa.178.sroa.0.sroa.52.16, %bb.ip ], [ %.sroa.178.sroa.0.sroa.52.13, %bb.fs ], [ %.sroa.178.sroa.0.sroa.52.0.extract.trunc371, %bb.fb ], [ 0, %bb.fj ], [ %.sroa.178.sroa.0.sroa.52.0.extract.trunc373, %bb.eq ], [ 0, %bb.ey ], [ %.sroa.178.sroa.0.sroa.52.0.extract.trunc417, %bb.ev ]
+  %.sroa.178.sroa.0.sroa.0.10 = phi i16 [ %.sroa.178.sroa.0.sroa.0.0.extract.trunc338, %bb.fg ], [ undef, %bb.eh ], [ %.sroa.178.sroa.0.sroa.0.16, %bb.ip ], [ %.sroa.178.sroa.0.sroa.0.13, %bb.fs ], [ %.sroa.178.sroa.0.sroa.0.0.extract.trunc314, %bb.fb ], [ %.sroa.8388.0.copyload.i, %bb.fj ], [ %.sroa.178.sroa.0.sroa.0.0.extract.trunc315, %bb.eq ], [ %.sroa.8311.0.copyload.i, %bb.ey ], [ %.sroa.178.sroa.0.sroa.0.0.extract.trunc337, %bb.ev ]
+  %.sroa.178.sroa.52.10 = phi i32 [ %.sroa.178.sroa.52.0.extract.trunc286, %bb.fg ], [ undef, %bb.eh ], [ %.sroa.178.sroa.52.16, %bb.ip ], [ %.sroa.178.sroa.52.13, %bb.fs ], [ %.sroa.178.sroa.52.0.extract.trunc238, %bb.fb ], [ 0, %bb.fj ], [ %.sroa.178.sroa.52.0.extract.trunc240, %bb.eq ], [ 0, %bb.ey ], [ %.sroa.178.sroa.52.0.extract.trunc284, %bb.ev ]
   %.sroa.189.10 = phi i64 [ %.sroa.9391.sroa.7.i.sroa.8.0.copyload, %bb.fg ], [ undef, %bb.eh ], [ %.sroa.189.16, %bb.ip ], [ %.sroa.189.13, %bb.fs ], [ %.sroa.5394.sroa.7.i.sroa.8.0.copyload937, %bb.fb ], [ undef, %bb.fj ], [ %.sroa.5317.sroa.7.i.sroa.8.0.copyload926, %bb.eq ], [ undef, %bb.ey ], [ %.sroa.9314.sroa.7.i.sroa.8.0.copyload, %bb.ev ]
   invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(24) %i.ap)
           to label %bb.iq unwind label %bb.dq

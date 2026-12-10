@@ -202,7 +202,7 @@ bb.a:
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.46.0..sroa_idx, align 8
   %.sroa.57.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i64 0, ptr %.sroa.57.0..sroa_idx, align 8
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   store i8 -1, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 28
   store i8 -1, ptr %i.c, align 4
@@ -210,8 +210,9 @@ bb.a:
   store i8 0, ptr %i.d, align 8
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %1, i64 24, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %2 = load <2 x i32>, ptr %i.b, align 8
-  store <2 x i32> %2, ptr %i.e, align 8
+  store i32 255, ptr %i.e, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 28
+  store i32 255, ptr %2, align 4
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i8 0, ptr %i.f, align 8
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VechENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsgFeZUGsc24U_7colored(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.a)
@@ -272,7 +273,7 @@ bb.d:                                             ; preds = %bb.g, %bb.c
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.411.0..sroa_idx, align 8
   %.sroa.512.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i64 0, ptr %.sroa.512.0..sroa_idx, align 8
-  %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store i8 -1, ptr %i.k, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 28
   store i8 -1, ptr %i.l, align 4
@@ -284,8 +285,9 @@ bb.d:                                             ; preds = %bb.g, %bb.c
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %2, ptr %.sroa.5.0..sroa_idx, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %3 = load <2 x i32>, ptr %i.k, align 8
-  store <2 x i32> %3, ptr %i.n, align 8
+  store i32 255, ptr %i.n, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 28
+  store i32 255, ptr %3, align 4
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i8 0, ptr %i.o, align 8
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VechENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsgFeZUGsc24U_7colored(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.b)
@@ -326,7 +328,7 @@ bb.a:
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.46.0..sroa_idx, align 8
   %.sroa.57.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i64 0, ptr %.sroa.57.0..sroa_idx, align 8
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   store i8 -1, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 28
   store i8 -1, ptr %i.c, align 4
@@ -334,8 +336,9 @@ bb.a:
   store i8 0, ptr %i.d, align 8
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %1, i64 24, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %2 = load <2 x i32>, ptr %i.b, align 8
-  store <2 x i32> %2, ptr %i.e, align 8
+  store i32 255, ptr %i.e, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 28
+  store i32 255, ptr %2, align 4
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i8 0, ptr %i.f, align 8
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VechENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsgFeZUGsc24U_7colored(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.a)
@@ -374,7 +377,7 @@ bb.a:
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.46.0..sroa_idx.i, align 8, !noalias !61
   %.sroa.57.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i64 0, ptr %.sroa.57.0..sroa_idx.i, align 8, !noalias !61
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   store i8 -1, ptr %i.b, align 8, !noalias !61
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 28
   store i8 -1, ptr %i.c, align 4, !noalias !61
@@ -382,8 +385,9 @@ bb.a:
   store i8 0, ptr %i.d, align 8, !noalias !61
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull readonly align 8 dereferenceable(40) %1, i64 24, i1 false), !alias.scope !61
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %2 = load <2 x i32>, ptr %i.b, align 8, !noalias !61
-  store <2 x i32> %2, ptr %i.e, align 8, !alias.scope !59
+  store i32 255, ptr %i.e, align 8, !alias.scope !59
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 28
+  store i32 255, ptr %2, align 4, !alias.scope !59
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i8 0, ptr %i.f, align 8, !alias.scope !59
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VechENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsgFeZUGsc24U_7colored(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.a)
@@ -477,7 +481,7 @@ bb.d:                                             ; preds = %bb.g, %bb.c
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.411.0..sroa_idx, align 8
   %.sroa.512.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i64 0, ptr %.sroa.512.0..sroa_idx, align 8
-  %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store i8 -1, ptr %i.k, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 28
   store i8 -1, ptr %i.l, align 4
@@ -489,8 +493,9 @@ bb.d:                                             ; preds = %bb.g, %bb.c
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %2, ptr %.sroa.5.0..sroa_idx, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %3 = load <2 x i32>, ptr %i.k, align 8
-  store <2 x i32> %3, ptr %i.n, align 8
+  store i32 255, ptr %i.n, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 28
+  store i32 255, ptr %3, align 4
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i8 0, ptr %i.o, align 8
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VechENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsgFeZUGsc24U_7colored(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.b)

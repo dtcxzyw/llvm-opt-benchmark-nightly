@@ -205,10 +205,10 @@ bb.fe:                                            ; preds = %bb.fc
   br label %bb.k, !dbg !278931
 
 bb.ff:                                            ; preds = %bb.mn, %bb.mk, %bb.fm, %bb.fd, %bb.fa
-  %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.3 = phi i64 [ %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.0.copyload304, %bb.fm ], [ %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.2, %bb.fa ], [ %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.0.copyload302, %bb.fd ], [ %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.0.copyload317, %bb.mn ], [ %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.0.copyload306, %bb.mk ], !dbg !278549 ; 2 uses
-  %.sroa.47.sroa.24.sroa.24.sroa.0.3 = phi i64 [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload282, %bb.fm ], [ %.sroa.47.sroa.24.sroa.24.sroa.0.2, %bb.fa ], [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload280, %bb.fd ], [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload294.a, %bb.mn ], [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload284, %bb.mk ], !dbg !278549 ; 2 uses
-  %.sroa.47.sroa.24.sroa.0.3 = phi i64 [ %.sroa.47.sroa.24.sroa.0.0.copyload220, %bb.fm ], [ %.sroa.47.sroa.24.sroa.0.2, %bb.fa ], [ %.sroa.47.sroa.24.sroa.0.0.copyload216, %bb.fd ], [ %.sroa.47.sroa.24.sroa.0.0.copyload229.a, %bb.mn ], [ %.sroa.47.sroa.24.sroa.0.0.copyload222, %bb.mk ], !dbg !278549 ; 2 uses
-  %.sroa.47.sroa.0.3 = phi i64 [ %.sroa.47.sroa.0.0.copyload176, %bb.fm ], [ %.sroa.47.sroa.0.2, %bb.fa ], [ %.sroa.47.sroa.0.0.copyload172, %bb.fd ], [ %.sroa.47.sroa.0.0.copyload183.a, %bb.mn ], [ %.sroa.47.sroa.0.0.copyload178, %bb.mk ], !dbg !278549 ; 2 uses
+  %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.3 = phi i64 [ %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.0.copyload304, %bb.fm ], [ %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.2, %bb.fa ], [ %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.0.copyload302, %bb.fd ], [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload294.a, %bb.mn ], [ %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.0.copyload306, %bb.mk ], !dbg !278549 ; 2 uses
+  %.sroa.47.sroa.24.sroa.24.sroa.0.3 = phi i64 [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload282, %bb.fm ], [ %.sroa.47.sroa.24.sroa.24.sroa.0.2, %bb.fa ], [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload280, %bb.fd ], [ %.sroa.47.sroa.24.sroa.0.0.copyload229.a, %bb.mn ], [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload284, %bb.mk ], !dbg !278549 ; 2 uses
+  %.sroa.47.sroa.24.sroa.0.3 = phi i64 [ %.sroa.47.sroa.24.sroa.0.0.copyload220, %bb.fm ], [ %.sroa.47.sroa.24.sroa.0.2, %bb.fa ], [ %.sroa.47.sroa.24.sroa.0.0.copyload216, %bb.fd ], [ %.sroa.47.sroa.0.0.copyload183.a, %bb.mn ], [ %.sroa.47.sroa.24.sroa.0.0.copyload222, %bb.mk ], !dbg !278549 ; 2 uses
+  %.sroa.47.sroa.0.3 = phi i64 [ %.sroa.47.sroa.0.0.copyload176, %bb.fm ], [ %.sroa.47.sroa.0.2, %bb.fa ], [ %.sroa.47.sroa.0.0.copyload172, %bb.fd ], [ %.sroa.47.sroa.0.0.copyload183, %bb.mn ], [ %.sroa.47.sroa.0.0.copyload178, %bb.mk ], !dbg !278549 ; 2 uses
   %.sroa.40.3 = phi ptr [ %.sroa.40.16.copyload, %bb.fm ], [ %.sroa.40.2, %bb.fa ], [ %.sroa.40.0.copyload120, %bb.fd ], [ %.sroa.40.8.copyload131, %bb.mn ], [ %.sroa.40.16.copyload136, %bb.mk ], !dbg !278549 ; 2 uses
   %.sroa.24.3 = phi i64 [ %i.nn, %bb.fm ], [ %.sroa.24.2, %bb.fa ], [ %.sroa.24.0.copyload107, %bb.fd ], [ %.sroa.24.8.copyload115, %bb.mn ], [ %i.zr, %bb.mk ], !dbg !278549 ; 2 uses
   %.sroa.0.3 = phi i64 [ %i.nk, %bb.fm ], [ 18, %bb.fa ], [ %i.mv, %bb.fd ], [ 18, %bb.mn ], [ %i.zp, %bb.mk ], !dbg !278549 ; 2 uses
@@ -611,12 +611,12 @@ bb.mm:                                            ; preds = %bb.mi
   br i1 %i.zs, label %bb.mo, label %bb.mp, !dbg !279366
 
 bb.mn:                                            ; preds = %bb.ms, %bb.mi
-  %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload294.a = phi i64 [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload294.pre.a, %bb.ms ], [ undef, %bb.mi ], !dbg !279367
-  %.sroa.47.sroa.24.sroa.0.0.copyload229.a = phi i64 [ %.sroa.47.sroa.24.sroa.0.0.copyload229.pre, %bb.ms ], [ %.sroa.01.0.i, %bb.mi ], !dbg !279367
-  %.sroa.47.sroa.0.0.copyload183.a = phi i64 [ %.sroa.47.sroa.0.0.copyload183.pre, %bb.ms ], [ 0, %bb.mi ], !dbg !279367
+  %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload294.a = phi i64 [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload294.pre.a, %bb.ms ], [ 3, %bb.mi ], !dbg !279367
+  %.sroa.47.sroa.24.sroa.0.0.copyload229.a = phi i64 [ %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload294.pre, %bb.ms ], [ undef, %bb.mi ], !dbg !279367
+  %.sroa.47.sroa.0.0.copyload183.a = phi i64 [ %.sroa.47.sroa.24.sroa.0.0.copyload229.pre, %bb.ms ], [ %.sroa.01.0.i, %bb.mi ], !dbg !279367
+  %.sroa.47.sroa.0.0.copyload183 = phi i64 [ %.sroa.47.sroa.0.0.copyload183.pre, %bb.ms ], [ 0, %bb.mi ], !dbg !279367
   %.sroa.40.8.copyload131 = phi ptr [ %.sroa.40.8.copyload131.pre, %bb.ms ], [ inttoptr (i64 16 to ptr), %bb.mi ], !dbg !279367
   %.sroa.24.8.copyload115 = phi i64 [ %.sroa.24.8.copyload115.pre, %bb.ms ], [ 0, %bb.mi ], !dbg !279367
-  %.sroa.47.sroa.24.sroa.24.sroa.24.sroa.0.0.copyload317 = load i64, ptr %.sroa.468.0..sroa_idx.i, align 8, !dbg !279367, !noalias !278180
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bz), !dbg !279368, !noalias !278187
   br label %bb.ff, !dbg !279369
 
@@ -654,7 +654,8 @@ bb.ms:                                            ; preds = %bb.mr
   %.sroa.47.sroa.0.0.copyload183.pre = load i64, ptr %.sroa.566.0..sroa_idx.i, align 8, !dbg !279367, !noalias !278180
   %.sroa.47.sroa.24.sroa.0.0.copyload229.pre = load i64, ptr %i.zl, align 8, !dbg !279367, !noalias !278180
   %.sroa.47.sroa.24.sroa.24.0..sroa.47.sroa.24.0..sroa.47.8..sroa_idx141.sroa_idx.sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.bz, i64 32
-  %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload294.pre.a = load i64, ptr %.sroa.47.sroa.24.sroa.24.0..sroa.47.sroa.24.0..sroa.47.8..sroa_idx141.sroa_idx.sroa_idx.phi.trans.insert, align 8, !dbg !279367, !noalias !278180
+  %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload294.pre = load i64, ptr %.sroa.47.sroa.24.sroa.24.0..sroa.47.sroa.24.0..sroa.47.8..sroa_idx141.sroa_idx.sroa_idx.phi.trans.insert, align 8, !dbg !279367, !noalias !278180
+  %.sroa.47.sroa.24.sroa.24.sroa.0.0.copyload294.pre.a = load i64, ptr %.sroa.468.0..sroa_idx.i, align 8, !dbg !279367, !noalias !278180
   br label %bb.mn, !dbg !279378
 
 .body212.i:                                       ; preds = %bb.mt, %bb.md, %.body145.i

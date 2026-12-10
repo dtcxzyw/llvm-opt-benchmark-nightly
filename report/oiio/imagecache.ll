@@ -205,9 +205,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRiEEEvRSoNS0_7fstringIJDpT_E
 bb.a:
   %4 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %5 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %6 = alloca %"struct.fmt::v12::detail::format_arg_store.470", align 16 ; 5 uses
+  %6 = alloca %"struct.fmt::v12::detail::format_arg_store.470", align 16 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
-  %i.a = load i32, ptr %3, align 4, !tbaa !107
+  %i.a = load i32, ptr %3, align 4, !tbaa !107    ; 2 uses
   store i32 %i.a, ptr %6, align 16, !tbaa !700
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #5
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 16
@@ -229,9 +229,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.j, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %6, align 16, !tbaa !700
-  %7 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.k = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %5, i32 noundef %7)
+  %i.k = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %5, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -309,9 +307,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJmmdRydNSt7__cxx1112basic_str
 bb.a:
   %9 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %10 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %11 = alloca %"struct.fmt::v12::detail::format_arg_store.471", align 16 ; 11 uses
+  %11 = alloca %"struct.fmt::v12::detail::format_arg_store.471", align 16 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #5
-  %i.a = load i64, ptr %3, align 8, !tbaa !718
+  %i.a = load i64, ptr %3, align 8, !tbaa !718    ; 6 uses
   store i64 %i.a, ptr %11, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %11, i64 16
   %i.c = load i64, ptr %4, align 8, !tbaa !718
@@ -352,9 +350,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.w, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %11, align 16, !tbaa !700
-  %12 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 5 uses
-  %i.x = or i64 %12, 1
+  %i.x = or i64 %i.a, 1
   %i.y = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %i.x, i1 true)
   %i.z = xor i64 %i.y, 63
   %i.aa = getelementptr inbounds nuw i8, ptr @_ZZN3fmt3v126detail15do_count_digitsEmE9bsr2log10, i64 %i.z
@@ -363,7 +359,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ad = zext i8 %i.ab to i64
   %i.ae = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v126detail15do_count_digitsEmE20zero_or_powers_of_10, i64 %i.ad
   %i.af = load i64, ptr %i.ae, align 8, !tbaa !718
-  %i.ag = icmp ugt i64 %i.af, %12
+  %i.ag = icmp ugt i64 %i.af, %i.a
   %.neg.i.i.i.i = sext i1 %i.ag to i32
   %i.ah = add nsw i32 %.neg.i.i.i.i, %i.ac        ; 4 uses
   %i.ai = sext i32 %i.ah to i64                   ; 2 uses
@@ -393,12 +389,12 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i: ; pre
 _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread: ; preds = %bb.c, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i
   %i.am = phi ptr [ %i.ak, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i ], [ %i.r, %bb.c ] ; 3 uses
   store i64 %i.ai, ptr %i.q, align 8, !tbaa !1196
-  %i.an = icmp ugt i64 %12, 99
+  %i.an = icmp ugt i64 %i.a, 99
   br i1 %i.an, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread, %.lr.ph.i.i.i
   %.020.i.i.i = phi i32 [ %i.ao, %.lr.ph.i.i.i ], [ %i.ah, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ]
-  %.01819.i.i.i = phi i64 [ %i.av, %.lr.ph.i.i.i ], [ %12, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
+  %.01819.i.i.i = phi i64 [ %i.av, %.lr.ph.i.i.i ], [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
   %i.ao = add i32 %.020.i.i.i, -2                 ; 3 uses
   %i.ap = zext i32 %i.ao to i64
   %i.aq = getelementptr inbounds nuw i8, ptr %i.am, i64 %i.ap
@@ -412,7 +408,7 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
   br i1 %i.aw, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i, !llvm.loop !20
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
-  %.018.lcssa.i.i.i = phi i64 [ %12, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.av, %.lr.ph.i.i.i ] ; 3 uses
+  %.018.lcssa.i.i.i = phi i64 [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.av, %.lr.ph.i.i.i ] ; 3 uses
   %.0.lcssa.i.i.i = phi i32 [ %i.ah, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ao, %.lr.ph.i.i.i ] ; 2 uses
   %i.ax = icmp samesign ugt i64 %.018.lcssa.i.i.i, 9
   br i1 %i.ax, label %bb.e, label %bb.f
@@ -513,9 +509,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJmmdNSt7__cxx1112basic_string
 bb.a:
   %7 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %8 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.472", align 16 ; 9 uses
+  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.472", align 16 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #5
-  %i.a = load i64, ptr %3, align 8, !tbaa !718
+  %i.a = load i64, ptr %3, align 8, !tbaa !718    ; 6 uses
   store i64 %i.a, ptr %9, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.c = load i64, ptr %4, align 8, !tbaa !718
@@ -550,9 +546,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.s, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %9, align 16, !tbaa !700
-  %10 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 5 uses
-  %i.t = or i64 %10, 1
+  %i.t = or i64 %i.a, 1
   %i.u = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %i.t, i1 true)
   %i.v = xor i64 %i.u, 63
   %i.w = getelementptr inbounds nuw i8, ptr @_ZZN3fmt3v126detail15do_count_digitsEmE9bsr2log10, i64 %i.v
@@ -561,7 +555,7 @@ bb.c:                                             ; preds = %bb.b
   %i.z = zext i8 %i.x to i64
   %i.aa = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v126detail15do_count_digitsEmE20zero_or_powers_of_10, i64 %i.z
   %i.ab = load i64, ptr %i.aa, align 8, !tbaa !718
-  %i.ac = icmp ugt i64 %i.ab, %10
+  %i.ac = icmp ugt i64 %i.ab, %i.a
   %.neg.i.i.i.i = sext i1 %i.ac to i32
   %i.ad = add nsw i32 %.neg.i.i.i.i, %i.y         ; 4 uses
   %i.ae = sext i32 %i.ad to i64                   ; 2 uses
@@ -591,12 +585,12 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i: ; pre
 _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread: ; preds = %bb.c, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i
   %i.ai = phi ptr [ %i.ag, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i ], [ %i.n, %bb.c ] ; 3 uses
   store i64 %i.ae, ptr %i.m, align 8, !tbaa !1196
-  %i.aj = icmp ugt i64 %10, 99
+  %i.aj = icmp ugt i64 %i.a, 99
   br i1 %i.aj, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread, %.lr.ph.i.i.i
   %.020.i.i.i = phi i32 [ %i.ak, %.lr.ph.i.i.i ], [ %i.ad, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ]
-  %.01819.i.i.i = phi i64 [ %i.ar, %.lr.ph.i.i.i ], [ %10, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
+  %.01819.i.i.i = phi i64 [ %i.ar, %.lr.ph.i.i.i ], [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
   %i.ak = add i32 %.020.i.i.i, -2                 ; 3 uses
   %i.al = zext i32 %i.ak to i64
   %i.am = getelementptr inbounds nuw i8, ptr %i.ai, i64 %i.al
@@ -610,7 +604,7 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
   br i1 %i.as, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i, !llvm.loop !20
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
-  %.018.lcssa.i.i.i = phi i64 [ %10, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ar, %.lr.ph.i.i.i ] ; 3 uses
+  %.018.lcssa.i.i.i = phi i64 [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ar, %.lr.ph.i.i.i ] ; 3 uses
   %.0.lcssa.i.i.i = phi i32 [ %i.ad, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ak, %.lr.ph.i.i.i ] ; 2 uses
   %i.at = icmp samesign ugt i64 %.018.lcssa.i.i.i, 9
   br i1 %i.at, label %bb.e, label %bb.f
@@ -709,9 +703,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJiRKiRPKcEEEvRSoNS0_7fstringI
 bb.a:
   %6 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %7 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.473", align 16 ; 7 uses
+  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.473", align 16 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #5
-  %i.a = load i32, ptr %3, align 4, !tbaa !107
+  %i.a = load i32, ptr %3, align 4, !tbaa !107    ; 2 uses
   store i32 %i.a, ptr %8, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.c = load i32, ptr %4, align 4, !tbaa !107
@@ -739,9 +733,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.n, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %8, align 16, !tbaa !700
-  %9 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.o = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %9)
+  %i.o = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -819,9 +811,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRKiS3_S3_RPKcEEEvRSoNS0_7fst
 bb.a:
   %7 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %8 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.474", align 16 ; 8 uses
+  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.474", align 16 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #5
-  %i.a = load i32, ptr %3, align 4, !tbaa !107
+  %i.a = load i32, ptr %3, align 4, !tbaa !107    ; 2 uses
   store i32 %i.a, ptr %9, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.c = load i32, ptr %4, align 4, !tbaa !107
@@ -852,9 +844,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.p, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %9, align 16, !tbaa !700
-  %10 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.q = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %10)
+  %i.q = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -1257,9 +1247,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJiiiEEEvRSoNS0_7fstringIJDpT_
 bb.a:
   %6 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %7 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.479", align 16 ; 7 uses
+  %8 = alloca %"struct.fmt::v12::detail::format_arg_store.479", align 16 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #5
-  %i.a = load i32, ptr %3, align 4, !tbaa !107
+  %i.a = load i32, ptr %3, align 4, !tbaa !107    ; 2 uses
   store i32 %i.a, ptr %8, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.c = load i32, ptr %4, align 4, !tbaa !107
@@ -1287,9 +1277,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.n, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %8, align 16, !tbaa !700
-  %9 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.o = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %9)
+  %i.o = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %7, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -1484,9 +1472,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRxEEEvRSoNS0_7fstringIJDpT_E
 bb.a:
   %4 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %5 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %6 = alloca %"struct.fmt::v12::detail::format_arg_store.480", align 16 ; 5 uses
+  %6 = alloca %"struct.fmt::v12::detail::format_arg_store.480", align 16 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
-  %i.a = load i64, ptr %3, align 8, !tbaa !750
+  %i.a = load i64, ptr %3, align 8, !tbaa !750    ; 2 uses
   store i64 %i.a, ptr %6, align 16, !tbaa !700
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #5
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 16
@@ -1508,9 +1496,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.j, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %6, align 16, !tbaa !700
-  %7 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64
-  %i.k = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEExTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %5, i64 noundef %7)
+  %i.k = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEExTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %5, i64 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -1588,9 +1574,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRxdEEEvRSoNS0_7fstringIJDpT_
 bb.a:
   %5 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %6 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.481", align 16 ; 6 uses
+  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.481", align 16 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #5
-  %i.a = load i64, ptr %3, align 8, !tbaa !750
+  %i.a = load i64, ptr %3, align 8, !tbaa !750    ; 2 uses
   store i64 %i.a, ptr %7, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.c = load double, ptr %4, align 8, !tbaa !754
@@ -1615,9 +1601,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.l, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %7, align 16, !tbaa !700
-  %8 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64
-  %i.m = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEExTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %6, i64 noundef %8)
+  %i.m = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEExTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %6, i64 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -1695,9 +1679,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRidEEEvRSoNS0_7fstringIJDpT_
 bb.a:
   %5 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %6 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.482", align 16 ; 6 uses
+  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.482", align 16 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #5
-  %i.a = load i32, ptr %3, align 4, !tbaa !107
+  %i.a = load i32, ptr %3, align 4, !tbaa !107    ; 2 uses
   store i32 %i.a, ptr %7, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.c = load double, ptr %4, align 8, !tbaa !754
@@ -1722,9 +1706,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.l, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %7, align 16, !tbaa !700
-  %8 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.m = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %6, i32 noundef %8)
+  %i.m = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %6, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -1802,9 +1784,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRmNSt7__cxx1112basic_stringI
 bb.a:
   %5 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %6 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.483", align 16 ; 7 uses
+  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.483", align 16 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #5
-  %i.a = load i64, ptr %3, align 8, !tbaa !718
+  %i.a = load i64, ptr %3, align 8, !tbaa !718    ; 6 uses
   store i64 %i.a, ptr %7, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.c = load ptr, ptr %4, align 8, !tbaa !725
@@ -1833,9 +1815,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.o, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %7, align 16, !tbaa !700
-  %8 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 5 uses
-  %i.p = or i64 %8, 1
+  %i.p = or i64 %i.a, 1
   %i.q = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %i.p, i1 true)
   %i.r = xor i64 %i.q, 63
   %i.s = getelementptr inbounds nuw i8, ptr @_ZZN3fmt3v126detail15do_count_digitsEmE9bsr2log10, i64 %i.r
@@ -1844,7 +1824,7 @@ bb.c:                                             ; preds = %bb.b
   %i.v = zext i8 %i.t to i64
   %i.w = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v126detail15do_count_digitsEmE20zero_or_powers_of_10, i64 %i.v
   %i.x = load i64, ptr %i.w, align 8, !tbaa !718
-  %i.y = icmp ugt i64 %i.x, %8
+  %i.y = icmp ugt i64 %i.x, %i.a
   %.neg.i.i.i.i = sext i1 %i.y to i32
   %i.z = add nsw i32 %.neg.i.i.i.i, %i.u          ; 4 uses
   %i.aa = sext i32 %i.z to i64                    ; 2 uses
@@ -1874,12 +1854,12 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i: ; pre
 _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread: ; preds = %bb.c, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i
   %i.ae = phi ptr [ %i.ac, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i ], [ %i.j, %bb.c ] ; 3 uses
   store i64 %i.aa, ptr %i.i, align 8, !tbaa !1196
-  %i.af = icmp ugt i64 %8, 99
+  %i.af = icmp ugt i64 %i.a, 99
   br i1 %i.af, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread, %.lr.ph.i.i.i
   %.020.i.i.i = phi i32 [ %i.ag, %.lr.ph.i.i.i ], [ %i.z, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ]
-  %.01819.i.i.i = phi i64 [ %i.an, %.lr.ph.i.i.i ], [ %8, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
+  %.01819.i.i.i = phi i64 [ %i.an, %.lr.ph.i.i.i ], [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
   %i.ag = add i32 %.020.i.i.i, -2                 ; 3 uses
   %i.ah = zext i32 %i.ag to i64
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ae, i64 %i.ah
@@ -1893,7 +1873,7 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
   br i1 %i.ao, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i, !llvm.loop !20
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
-  %.018.lcssa.i.i.i = phi i64 [ %8, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.an, %.lr.ph.i.i.i ] ; 3 uses
+  %.018.lcssa.i.i.i = phi i64 [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.an, %.lr.ph.i.i.i ] ; 3 uses
   %.0.lcssa.i.i.i = phi i32 [ %i.z, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ag, %.lr.ph.i.i.i ] ; 2 uses
   %i.ap = icmp samesign ugt i64 %.018.lcssa.i.i.i, 9
   br i1 %i.ap, label %bb.e, label %bb.f
@@ -1992,9 +1972,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRiS2_EEEvRSoNS0_7fstringIJDp
 bb.a:
   %5 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %6 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.484", align 16 ; 6 uses
+  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.484", align 16 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #5
-  %i.a = load i32, ptr %3, align 4, !tbaa !107
+  %i.a = load i32, ptr %3, align 4, !tbaa !107    ; 2 uses
   store i32 %i.a, ptr %7, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.c = load i32, ptr %4, align 4, !tbaa !107
@@ -2019,9 +1999,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.l, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %7, align 16, !tbaa !700
-  %8 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.m = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %6, i32 noundef %8)
+  %i.m = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %6, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -2424,9 +2402,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRmS2_dS2_dNSt7__cxx1112basic
 bb.a:
   %9 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %10 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %11 = alloca %"struct.fmt::v12::detail::format_arg_store.471", align 16 ; 11 uses
+  %11 = alloca %"struct.fmt::v12::detail::format_arg_store.471", align 16 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #5
-  %i.a = load i64, ptr %3, align 8, !tbaa !718
+  %i.a = load i64, ptr %3, align 8, !tbaa !718    ; 6 uses
   store i64 %i.a, ptr %11, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %11, i64 16
   %i.c = load i64, ptr %4, align 8, !tbaa !718
@@ -2467,9 +2445,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.w, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %11, align 16, !tbaa !700
-  %12 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 5 uses
-  %i.x = or i64 %12, 1
+  %i.x = or i64 %i.a, 1
   %i.y = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %i.x, i1 true)
   %i.z = xor i64 %i.y, 63
   %i.aa = getelementptr inbounds nuw i8, ptr @_ZZN3fmt3v126detail15do_count_digitsEmE9bsr2log10, i64 %i.z
@@ -2478,7 +2454,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ad = zext i8 %i.ab to i64
   %i.ae = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v126detail15do_count_digitsEmE20zero_or_powers_of_10, i64 %i.ad
   %i.af = load i64, ptr %i.ae, align 8, !tbaa !718
-  %i.ag = icmp ugt i64 %i.af, %12
+  %i.ag = icmp ugt i64 %i.af, %i.a
   %.neg.i.i.i.i = sext i1 %i.ag to i32
   %i.ah = add nsw i32 %.neg.i.i.i.i, %i.ac        ; 4 uses
   %i.ai = sext i32 %i.ah to i64                   ; 2 uses
@@ -2508,12 +2484,12 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i: ; pre
 _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread: ; preds = %bb.c, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i
   %i.am = phi ptr [ %i.ak, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i ], [ %i.r, %bb.c ] ; 3 uses
   store i64 %i.ai, ptr %i.q, align 8, !tbaa !1196
-  %i.an = icmp ugt i64 %12, 99
+  %i.an = icmp ugt i64 %i.a, 99
   br i1 %i.an, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread, %.lr.ph.i.i.i
   %.020.i.i.i = phi i32 [ %i.ao, %.lr.ph.i.i.i ], [ %i.ah, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ]
-  %.01819.i.i.i = phi i64 [ %i.av, %.lr.ph.i.i.i ], [ %12, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
+  %.01819.i.i.i = phi i64 [ %i.av, %.lr.ph.i.i.i ], [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
   %i.ao = add i32 %.020.i.i.i, -2                 ; 3 uses
   %i.ap = zext i32 %i.ao to i64
   %i.aq = getelementptr inbounds nuw i8, ptr %i.am, i64 %i.ap
@@ -2527,7 +2503,7 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
   br i1 %i.aw, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i, !llvm.loop !20
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
-  %.018.lcssa.i.i.i = phi i64 [ %12, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.av, %.lr.ph.i.i.i ] ; 3 uses
+  %.018.lcssa.i.i.i = phi i64 [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.av, %.lr.ph.i.i.i ] ; 3 uses
   %.0.lcssa.i.i.i = phi i32 [ %i.ah, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ao, %.lr.ph.i.i.i ] ; 2 uses
   %i.ax = icmp samesign ugt i64 %.018.lcssa.i.i.i, 9
   br i1 %i.ax, label %bb.e, label %bb.f
@@ -2626,9 +2602,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRmEEEvRSoNS0_7fstringIJDpT_E
 bb.a:
   %4 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %5 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %6 = alloca %"struct.fmt::v12::detail::format_arg_store.486", align 16 ; 5 uses
+  %6 = alloca %"struct.fmt::v12::detail::format_arg_store.486", align 16 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
-  %i.a = load i64, ptr %3, align 8, !tbaa !718
+  %i.a = load i64, ptr %3, align 8, !tbaa !718    ; 6 uses
   store i64 %i.a, ptr %6, align 16, !tbaa !700
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #5
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
@@ -2650,9 +2626,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.j, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %6, align 16, !tbaa !700
-  %7 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 5 uses
-  %i.k = or i64 %7, 1
+  %i.k = or i64 %i.a, 1
   %i.l = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %i.k, i1 true)
   %i.m = xor i64 %i.l, 63
   %i.n = getelementptr inbounds nuw i8, ptr @_ZZN3fmt3v126detail15do_count_digitsEmE9bsr2log10, i64 %i.m
@@ -2661,7 +2635,7 @@ bb.c:                                             ; preds = %bb.b
   %i.q = zext i8 %i.o to i64
   %i.r = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v126detail15do_count_digitsEmE20zero_or_powers_of_10, i64 %i.q
   %i.s = load i64, ptr %i.r, align 8, !tbaa !718
-  %i.t = icmp ugt i64 %i.s, %7
+  %i.t = icmp ugt i64 %i.s, %i.a
   %.neg.i.i.i.i = sext i1 %i.t to i32
   %i.u = add nsw i32 %.neg.i.i.i.i, %i.p          ; 4 uses
   %i.v = sext i32 %i.u to i64                     ; 2 uses
@@ -2691,12 +2665,12 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i: ; pre
 _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread: ; preds = %bb.c, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i
   %i.z = phi ptr [ %i.x, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i ], [ %i.e, %bb.c ] ; 3 uses
   store i64 %i.v, ptr %i.d, align 8, !tbaa !1196
-  %i.aa = icmp ugt i64 %7, 99
+  %i.aa = icmp ugt i64 %i.a, 99
   br i1 %i.aa, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread, %.lr.ph.i.i.i
   %.020.i.i.i = phi i32 [ %i.ab, %.lr.ph.i.i.i ], [ %i.u, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ]
-  %.01819.i.i.i = phi i64 [ %i.ai, %.lr.ph.i.i.i ], [ %7, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
+  %.01819.i.i.i = phi i64 [ %i.ai, %.lr.ph.i.i.i ], [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
   %i.ab = add i32 %.020.i.i.i, -2                 ; 3 uses
   %i.ac = zext i32 %i.ab to i64
   %i.ad = getelementptr inbounds nuw i8, ptr %i.z, i64 %i.ac
@@ -2710,7 +2684,7 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
   br i1 %i.aj, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i, !llvm.loop !20
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
-  %.018.lcssa.i.i.i = phi i64 [ %7, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ai, %.lr.ph.i.i.i ] ; 3 uses
+  %.018.lcssa.i.i.i = phi i64 [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ai, %.lr.ph.i.i.i ] ; 3 uses
   %.0.lcssa.i.i.i = phi i32 [ %i.u, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ab, %.lr.ph.i.i.i ] ; 2 uses
   %i.ak = icmp samesign ugt i64 %.018.lcssa.i.i.i, 9
   br i1 %i.ak, label %bb.e, label %bb.f
@@ -2809,9 +2783,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRmS2_EEEvRSoNS0_7fstringIJDp
 bb.a:
   %5 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %6 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.487", align 16 ; 6 uses
+  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.487", align 16 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #5
-  %i.a = load i64, ptr %3, align 8, !tbaa !718
+  %i.a = load i64, ptr %3, align 8, !tbaa !718    ; 6 uses
   store i64 %i.a, ptr %7, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.c = load i64, ptr %4, align 8, !tbaa !718
@@ -2836,9 +2810,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.l, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %7, align 16, !tbaa !700
-  %8 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 5 uses
-  %i.m = or i64 %8, 1
+  %i.m = or i64 %i.a, 1
   %i.n = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %i.m, i1 true)
   %i.o = xor i64 %i.n, 63
   %i.p = getelementptr inbounds nuw i8, ptr @_ZZN3fmt3v126detail15do_count_digitsEmE9bsr2log10, i64 %i.o
@@ -2847,7 +2819,7 @@ bb.c:                                             ; preds = %bb.b
   %i.s = zext i8 %i.q to i64
   %i.t = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v126detail15do_count_digitsEmE20zero_or_powers_of_10, i64 %i.s
   %i.u = load i64, ptr %i.t, align 8, !tbaa !718
-  %i.v = icmp ugt i64 %i.u, %8
+  %i.v = icmp ugt i64 %i.u, %i.a
   %.neg.i.i.i.i = sext i1 %i.v to i32
   %i.w = add nsw i32 %.neg.i.i.i.i, %i.r          ; 4 uses
   %i.x = sext i32 %i.w to i64                     ; 2 uses
@@ -2877,12 +2849,12 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i: ; pre
 _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread: ; preds = %bb.c, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i
   %i.ab = phi ptr [ %i.z, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i ], [ %i.g, %bb.c ] ; 3 uses
   store i64 %i.x, ptr %i.f, align 8, !tbaa !1196
-  %i.ac = icmp ugt i64 %8, 99
+  %i.ac = icmp ugt i64 %i.a, 99
   br i1 %i.ac, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread, %.lr.ph.i.i.i
   %.020.i.i.i = phi i32 [ %i.ad, %.lr.ph.i.i.i ], [ %i.w, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ]
-  %.01819.i.i.i = phi i64 [ %i.ak, %.lr.ph.i.i.i ], [ %8, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
+  %.01819.i.i.i = phi i64 [ %i.ak, %.lr.ph.i.i.i ], [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
   %i.ad = add i32 %.020.i.i.i, -2                 ; 3 uses
   %i.ae = zext i32 %i.ad to i64
   %i.af = getelementptr inbounds nuw i8, ptr %i.ab, i64 %i.ae
@@ -2896,7 +2868,7 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
   br i1 %i.al, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i, !llvm.loop !20
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
-  %.018.lcssa.i.i.i = phi i64 [ %8, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ak, %.lr.ph.i.i.i ] ; 3 uses
+  %.018.lcssa.i.i.i = phi i64 [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ak, %.lr.ph.i.i.i ] ; 3 uses
   %.0.lcssa.i.i.i = phi i32 [ %i.w, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ad, %.lr.ph.i.i.i ] ; 2 uses
   %i.am = icmp samesign ugt i64 %.018.lcssa.i.i.i, 9
   br i1 %i.am, label %bb.e, label %bb.f
@@ -2995,9 +2967,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRmPKcEEEvRSoNS0_7fstringIJDp
 bb.a:
   %5 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %6 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.488", align 16 ; 6 uses
+  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.488", align 16 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #5
-  %i.a = load i64, ptr %3, align 8, !tbaa !718
+  %i.a = load i64, ptr %3, align 8, !tbaa !718    ; 6 uses
   store i64 %i.a, ptr %7, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.c = load ptr, ptr %4, align 8, !tbaa !793
@@ -3022,9 +2994,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.l, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %7, align 16, !tbaa !700
-  %8 = trunc i128 %.sroa.0.0.copyload.sink66.i to i64 ; 5 uses
-  %i.m = or i64 %8, 1
+  %i.m = or i64 %i.a, 1
   %i.n = call range(i64 0, 64) i64 @llvm.ctlz.i64(i64 %i.m, i1 true)
   %i.o = xor i64 %i.n, 63
   %i.p = getelementptr inbounds nuw i8, ptr @_ZZN3fmt3v126detail15do_count_digitsEmE9bsr2log10, i64 %i.o
@@ -3033,7 +3003,7 @@ bb.c:                                             ; preds = %bb.b
   %i.s = zext i8 %i.q to i64
   %i.t = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v126detail15do_count_digitsEmE20zero_or_powers_of_10, i64 %i.s
   %i.u = load i64, ptr %i.t, align 8, !tbaa !718
-  %i.v = icmp ugt i64 %i.u, %8
+  %i.v = icmp ugt i64 %i.u, %i.a
   %.neg.i.i.i.i = sext i1 %i.v to i32
   %i.w = add nsw i32 %.neg.i.i.i.i, %i.r          ; 4 uses
   %i.x = sext i32 %i.w to i64                     ; 2 uses
@@ -3063,12 +3033,12 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i: ; pre
 _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread: ; preds = %bb.c, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i
   %i.ab = phi ptr [ %i.z, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i ], [ %i.g, %bb.c ] ; 3 uses
   store i64 %i.x, ptr %i.f, align 8, !tbaa !1196
-  %i.ac = icmp ugt i64 %8, 99
+  %i.ac = icmp ugt i64 %i.a, 99
   br i1 %i.ac, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread, %.lr.ph.i.i.i
   %.020.i.i.i = phi i32 [ %i.ad, %.lr.ph.i.i.i ], [ %i.w, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ]
-  %.01819.i.i.i = phi i64 [ %i.ak, %.lr.ph.i.i.i ], [ %8, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
+  %.01819.i.i.i = phi i64 [ %i.ak, %.lr.ph.i.i.i ], [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ] ; 3 uses
   %i.ad = add i32 %.020.i.i.i, -2                 ; 3 uses
   %i.ae = zext i32 %i.ad to i64
   %i.af = getelementptr inbounds nuw i8, ptr %i.ab, i64 %i.ae
@@ -3082,7 +3052,7 @@ _ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
   br i1 %i.al, label %.lr.ph.i.i.i, label %._crit_edge.i.i.i, !llvm.loop !20
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread
-  %.018.lcssa.i.i.i = phi i64 [ %8, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ak, %.lr.ph.i.i.i ] ; 3 uses
+  %.018.lcssa.i.i.i = phi i64 [ %i.a, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ak, %.lr.ph.i.i.i ] ; 3 uses
   %.0.lcssa.i.i.i = phi i32 [ %i.w, %_ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm.exit.i.i.thread ], [ %i.ad, %.lr.ph.i.i.i ] ; 2 uses
   %i.am = icmp samesign ugt i64 %.018.lcssa.i.i.i, 9
   br i1 %i.am, label %bb.e, label %bb.f
@@ -3194,9 +3164,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRiddNSt7__cxx1112basic_strin
 bb.a:
   %7 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %8 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.489", align 16 ; 9 uses
+  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.489", align 16 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #5
-  %i.a = load i32, ptr %3, align 4, !tbaa !107
+  %i.a = load i32, ptr %3, align 4, !tbaa !107    ; 2 uses
   store i32 %i.a, ptr %9, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.c = load double, ptr %4, align 8, !tbaa !754
@@ -3231,9 +3201,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.s, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %9, align 16, !tbaa !700
-  %10 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.t = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %10)
+  %i.t = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -3324,9 +3292,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRiNSt7__cxx1112basic_stringI
 bb.a:
   %7 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %8 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.490", align 16 ; 10 uses
+  %9 = alloca %"struct.fmt::v12::detail::format_arg_store.490", align 16 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #5
-  %i.a = load i32, ptr %3, align 4, !tbaa !107
+  %i.a = load i32, ptr %3, align 4, !tbaa !107    ; 2 uses
   store i32 %i.a, ptr %9, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.c = load ptr, ptr %4, align 8, !tbaa !725
@@ -3365,9 +3333,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.v, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %9, align 16, !tbaa !700
-  %10 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.w = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %10)
+  %i.w = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %8, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -3484,9 +3450,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRiRdS3_S3_NSt7__cxx1112basic
 bb.a:
   %8 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %9 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %10 = alloca %"struct.fmt::v12::detail::format_arg_store.491", align 16 ; 10 uses
+  %10 = alloca %"struct.fmt::v12::detail::format_arg_store.491", align 16 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #5
-  %i.a = load i32, ptr %3, align 4, !tbaa !107
+  %i.a = load i32, ptr %3, align 4, !tbaa !107    ; 2 uses
   store i32 %i.a, ptr %10, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %10, i64 16
   %i.c = load double, ptr %4, align 8, !tbaa !754
@@ -3524,9 +3490,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.u, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %10, align 16, !tbaa !700
-  %11 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.v = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %9, i32 noundef %11)
+  %i.v = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %9, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -3722,9 +3686,9 @@ define linkonce_odr hidden void @_ZN3fmt3v125printIJRiN11OpenImageIO4v3_17ustrin
 bb.a:
   %5 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
   %6 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
-  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.492", align 16 ; 7 uses
+  %7 = alloca %"struct.fmt::v12::detail::format_arg_store.492", align 16 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #5
-  %i.a = load i32, ptr %3, align 4, !tbaa !107
+  %i.a = load i32, ptr %3, align 4, !tbaa !107    ; 2 uses
   store i32 %i.a, ptr %7, align 16, !tbaa !700
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.c = load ptr, ptr %4, align 8, !tbaa !699    ; 3 uses
@@ -3761,9 +3725,7 @@ bb.c:                                             ; preds = %_ZN3fmt3v126detail5
   br i1 %i.o, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.0.0.copyload.sink66.i = load i128, ptr %7, align 16, !tbaa !700
-  %8 = trunc i128 %.sroa.0.0.copyload.sink66.i to i32
-  %i.p = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %6, i32 noundef %8)
+  %i.p = invoke ptr @_ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS6_bEE5valuentsr3std7is_sameIS6_T_EE5valueEiE4typeELi0EEET0_SA_S6_(ptr nonnull align 8 dereferenceable(32) %6, i32 noundef %i.a)
           to label %_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.e:                                             ; preds = %bb.c, %_ZN3fmt3v126detail5valueINS0_7contextEEC2IN11OpenImageIO4v3_17ustringEcTnNSt9enable_ifIXntsr3std10is_pointerIT_EE5valueEiE4typeELi0EEERKSA_.exit

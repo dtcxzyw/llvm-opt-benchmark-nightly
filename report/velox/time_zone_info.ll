@@ -205,10 +205,9 @@ _ZN4absl12lts_2024011613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit: ; preds 
   %i.dg = phi i8 [ 0, %bb.u ], [ 1, %bb.v ], [ %i.df, %bb.w ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
   store i64 %i.cy, ptr %3, align 8
-  %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
+  %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i40 257, ptr %.sroa.2.0..sroa_idx.i.i, align 8
-  %.sroa.2.0.copyload = load i64, ptr %.sroa.2.0..sroa_idx.i.i, align 8
-  %i.dh = call noundef i64 @_ZN4absl12lts_2024011613time_internal4cctz6detailmiENS3_10civil_timeINS3_10second_tagEEES6_(i64 %i.cy, i64 %.sroa.2.0.copyload, i64 1970, i64 257) #26
+  %i.dh = call noundef i64 @_ZN4absl12lts_2024011613time_internal4cctz6detailmiENS3_10civil_timeINS3_10second_tagEEES6_(i64 %i.cy, i64 257, i64 1970, i64 257) #26
   %i.di = call noundef i32 @_ZN4absl12lts_2024011613time_internal4cctz6detail11get_weekdayERKNS3_10civil_timeINS3_10second_tagEEE(ptr noundef nonnull align 8 dereferenceable(16) %3) #26 ; 2 uses
   %i.dj = icmp ult i32 %i.di, 6
   %switch.offset.i = add nuw nsw i32 %i.di, 1

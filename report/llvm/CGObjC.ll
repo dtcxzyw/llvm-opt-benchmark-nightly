@@ -204,12 +204,12 @@ bb.a:
   %59 = alloca %"class.clang::CodeGen::RValue", align 8 ; 3 uses
   %60 = alloca %"class.clang::DeclRefExpr", align 8 ; 4 uses
   %61 = alloca %"class.clang::DeclarationNameLoc", align 8 ; 4 uses
-  %62 = alloca %"class.clang::ImplicitCastExpr", align 8 ; 11 uses
+  %62 = alloca %"class.clang::ImplicitCastExpr", align 8 ; 9 uses
   %63 = alloca %"class.clang::ObjCIvarRefExpr", align 8 ; 15 uses
   %64 = alloca %"class.clang::DeclRefExpr", align 8 ; 4 uses
   %65 = alloca %"class.clang::DeclarationNameLoc", align 8 ; 4 uses
   %66 = alloca %"class.clang::ImplicitCastExpr", align 8 ; 12 uses
-  %67 = alloca %"class.clang::ImplicitCastExpr", align 8 ; 11 uses
+  %67 = alloca %"class.clang::ImplicitCastExpr", align 8 ; 9 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1164 ; 9 uses
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 72
@@ -612,7 +612,6 @@ bb.bs:                                            ; preds = %bb.o
   call void @llvm.lifetime.end.p0(ptr nonnull %61) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %62) #21
   %.sroa.0.0.copyload.i171 = load i64, ptr %i.zp, align 8, !tbaa !273
-  store i16 81, ptr %62, align 8
   %i.zq = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !1189, !range !1190, !noundef !253
   %i.zr = trunc nuw i8 %i.zq to i1
   br i1 %i.zr, label %bb.bt, label %_ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit
@@ -623,9 +622,7 @@ bb.bt:                                            ; preds = %bb.bs
 
 _ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit: ; preds = %bb.bs, %bb.bt
   %i.zs = getelementptr inbounds nuw i8, ptr %62, i64 8
-  %68 = load i24, ptr %62, align 8
-  %69 = and i24 %68, -523777
-  store i24 %69, ptr %62, align 8
+  store i24 81, ptr %62, align 8
   store i64 %.sroa.0.0.copyload.i171, ptr %i.zs, align 8, !tbaa !273
   %i.zt = getelementptr inbounds nuw i8, ptr %62, i64 16
   store ptr %60, ptr %i.zt, align 8, !tbaa !735
@@ -944,7 +941,6 @@ bb.cf:                                            ; preds = %bb.ce
 .critedge2:                                       ; preds = %bb.cf, %_ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit205, %.critedge, %bb.cd, %bb.cc, %bb.cb
   %.090 = phi i32 [ %spec.select, %.critedge ], [ %., %bb.cc ], [ 524288, %bb.cb ], [ %.93, %bb.cd ], [ %spec.select496, %bb.cf ], [ 524288, %_ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit205 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %67) #21
-  store i16 81, ptr %67, align 8
   %i.afn = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !1189, !range !1190, !noundef !253
   %i.afo = trunc nuw i8 %i.afn to i1
   br i1 %i.afo, label %bb.cg, label %_ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4ExprENS_13ExprValueKindENS_17FPOptionsOverrideE.exit239
@@ -960,9 +956,7 @@ _ZN5clang16ImplicitCastExprC2ENS0_9OnStack_tENS_8QualTypeENS_8CastKindEPNS_4Expr
   %.pre-phi520 = phi ptr [ %i.adz, %.critedge2 ], [ %.pre519, %bb.cg ]
   %.sroa.0.0.copyload.i240 = phi i64 [ %.sroa.0.0.copyload.i206, %.critedge2 ], [ %.sroa.0.0.copyload.i240.pre, %bb.cg ]
   %i.afp = getelementptr inbounds nuw i8, ptr %67, i64 8
-  %70 = load i24, ptr %67, align 8
-  %71 = and i24 %70, -523777
-  store i24 %71, ptr %67, align 8
+  store i24 81, ptr %67, align 8
   store i64 %.sroa.0.0.copyload.i206, ptr %i.afp, align 8, !tbaa !273
   %i.afq = getelementptr inbounds nuw i8, ptr %67, i64 16
   store ptr %66, ptr %i.afq, align 8, !tbaa !735

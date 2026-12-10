@@ -202,11 +202,9 @@ define dso_local void @_ZN5clang4ento23RangedConstraintManager23assumeSymInclusi
 bb.a:
   %7 = alloca %"class.clang::ento::SVal", align 8 ; 6 uses
   %8 = alloca %"class.llvm::IntrusiveRefCntPtr", align 8 ; 7 uses
-  %.sroa.022 = alloca i64, align 8                ; 4 uses
   %9 = alloca %"class.llvm::APSInt", align 8      ; 10 uses
   %i.a = alloca ptr, align 8                      ; 6 uses
   %10 = alloca %"class.clang::ento::APSIntType", align 8 ; 5 uses
-  %.sroa.0 = alloca i64, align 8                  ; 5 uses
   %11 = alloca %"class.llvm::APSInt", align 8     ; 7 uses
   %12 = alloca %"class.llvm::APSInt", align 8     ; 7 uses
   %13 = alloca %"class.llvm::IntrusiveRefCntPtr", align 8 ; 3 uses
@@ -254,14 +252,11 @@ _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit: ; preds = %
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !43, !nonnull !25, !align !44
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.022)
   %i.j = load ptr, ptr %.1.i, align 8, !tbaa !18
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 40
   %i.l = load ptr, ptr %i.k, align 8
   %i.m = call i64 %i.l(ptr noundef nonnull align 8 dereferenceable(28) %.1.i) #14
   %i.n = call i64 @_ZNK5clang4ento17BasicValueFactory13getAPSIntTypeENS_8QualTypeE(ptr noundef nonnull align 8 dereferenceable(144) %i.i, i64 %i.m) ; 3 uses
-  %15 = trunc i64 %i.n to i40
-  store i40 %15, ptr %.sroa.022, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #14
   %i.o = trunc i64 %i.n to i32                    ; 5 uses
   %i.p = lshr i64 %i.n, 32                        ; 2 uses
@@ -269,6 +264,7 @@ _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit: ; preds = %
   %i.r = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 2 uses
   store i32 %i.o, ptr %i.r, align 8, !tbaa !79, !alias.scope !109
   %i.s = icmp ult i32 %i.o, 65
+  %15 = and i64 %i.n, 1099511627775
   br i1 %i.s, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit
@@ -286,14 +282,10 @@ _ZNK5clang4ento10APSIntType12getZeroValueEv.exit: ; preds = %bb.d, %bb.e
   store ptr %.1.i, ptr %i.a, align 8, !tbaa !57
   call void @_ZN5clang4ento23RangedConstraintManager17computeAdjustmentERPKNS0_7SymExprERN4llvm6APSIntE(ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 8 dereferenceable(13) %9)
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #14
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
   %i.u = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.v = load i32, ptr %i.u, align 8, !tbaa !79   ; 3 uses
-  store i32 %i.v, ptr %.sroa.0, align 8, !tbaa !84
   %i.w = getelementptr inbounds nuw i8, ptr %4, i64 12
-  %i.x = load i8, ptr %i.w, align 4, !tbaa !82, !range !85, !noundef !25 ; 2 uses
-  %.sroa.0.4..sroa_idx49 = getelementptr inbounds nuw i8, ptr %.sroa.0, i64 4
-  store i8 %i.x, ptr %.sroa.0.4..sroa_idx49, align 4, !tbaa !86
+  %i.x = load i8, ptr %i.w, align 4, !tbaa !82, !range !83, !noundef !25 ; 2 uses
   %i.y = icmp ugt i32 %i.v, %i.o
   br i1 %i.y, label %_ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i, label %bb.f
 
@@ -304,20 +296,22 @@ bb.f:                                             ; preds = %_ZNK5clang4ento10AP
   br i1 %or.cond, label %_ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i, label %_ZSt3maxIN5clang4ento10APSIntTypeEERKT_S5_S5_.exit
 
 _ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i: ; preds = %bb.f, %_ZNK5clang4ento10APSIntType12getZeroValueEv.exit
+  %.sroa.0.sroa.4.0.insert.ext = zext nneg i8 %i.x to i64
+  %.sroa.0.sroa.4.0.insert.shift = shl nuw nsw i64 %.sroa.0.sroa.4.0.insert.ext, 32
+  %.sroa.0.sroa.0.0.insert.ext = zext i32 %i.v to i64
+  %.sroa.0.sroa.0.0.insert.insert = or disjoint i64 %.sroa.0.sroa.4.0.insert.shift, %.sroa.0.sroa.0.0.insert.ext
   br label %_ZSt3maxIN5clang4ento10APSIntTypeEERKT_S5_S5_.exit
 
 _ZSt3maxIN5clang4ento10APSIntTypeEERKT_S5_S5_.exit: ; preds = %bb.f, %_ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i
-  %16 = phi ptr [ %.sroa.0, %_ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i ], [ %.sroa.022, %bb.f ]
-  %17 = load i64, ptr %16, align 8                ; 3 uses
-  store i64 %17, ptr %10, align 8
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0)
+  %16 = phi i64 [ %.sroa.0.sroa.0.0.insert.insert, %_ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i ], [ %15, %bb.f ] ; 3 uses
+  store i64 %16, ptr %10, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #14
   call void @_ZNK5clang4ento10APSIntType7convertERKN4llvm6APSIntE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::APSInt") align 8 %11, ptr noundef nonnull readonly align 4 dereferenceable(5) %10, ptr noundef nonnull readonly align 8 dereferenceable(13) %4) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #14
   call void @_ZNK5clang4ento10APSIntType7convertERKN4llvm6APSIntE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::APSInt") align 8 %12, ptr noundef nonnull readonly align 4 dereferenceable(5) %10, ptr noundef nonnull readonly align 8 dereferenceable(13) %5) #16
-  %i.ab = trunc i64 %17 to i32
+  %i.ab = trunc i64 %16 to i32
   %i.ac = icmp ne i32 %i.ab, %i.o
-  %i.ad = and i64 %17, 4294967296
+  %i.ad = and i64 %16, 4294967296
   %i.ae = icmp eq i64 %i.ad, 0
   %or.cond36.not48 = or i1 %i.ac, %i.ae
   %i.af = trunc i64 %i.p to i1
@@ -424,7 +418,6 @@ bb.r:                                             ; preds = %bb.q
 
 _ZN4llvm5APIntD2Ev.exit18:                        ; preds = %_ZN4llvm5APIntD2Ev.exit17, %bb.q, %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.022)
   ret void
 }
 
@@ -490,7 +483,7 @@ _ZNK5clang4Type5getAsINS_10AtomicTypeEEEPKT_v.exit.thread: ; preds = %bb.b, %_ZN
 .split25:                                         ; preds = %.lr.ph.i, %.lr.ph.i.preheader
   %.lcssa = phi ptr [ %i.s, %.lr.ph.i.preheader ], [ %i.as, %.lr.ph.i ]
   %i.w = getelementptr inbounds nuw i8, ptr %.lcssa, i64 24
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !92   ; 2 uses
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !89   ; 2 uses
   %i.y = tail call noundef ptr @_ZNK5clang7TagDecl13getDefinitionEv(ptr noundef nonnull align 8 dereferenceable(164) %i.x) #14, !inline_history !0 ; 2 uses
   %.not.not.i.i = icmp eq ptr %i.y, null
   %..i.i = select i1 %.not.not.i.i, ptr %i.x, ptr %i.y ; 2 uses
@@ -674,11 +667,11 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #14
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
   %i.l = load i32, ptr %i.k, align 8, !tbaa !79   ; 2 uses
-  store i32 %i.l, ptr %4, align 4, !tbaa !84
+  store i32 %i.l, ptr %4, align 4, !tbaa !91
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 4
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 4 uses
-  %i.o = load i8, ptr %i.n, align 4, !tbaa !82, !range !85, !noundef !25
-  store i8 %i.o, ptr %i.m, align 4, !tbaa !86
+  %i.o = load i8, ptr %i.n, align 4, !tbaa !82, !range !83, !noundef !25
+  store i8 %i.o, ptr %i.m, align 4, !tbaa !92
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 48
   %.sroa.0.0.copyload.i = load ptr, ptr %i.p, align 8, !tbaa !31
   call void @_ZNK5clang4ento10APSIntType7convertERKN4llvm6APSIntE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::APSInt") align 8 %3, ptr noundef nonnull readonly align 4 dereferenceable(5) %4, ptr noundef nonnull readonly align 8 dereferenceable(13) %.sroa.0.0.copyload.i) #16
@@ -702,7 +695,7 @@ _ZN4llvm5APIntD2Ev.exit:                          ; preds = %bb.e, %bb.d, %bb.c
   store i32 %i.v, ptr %i.k, align 8, !tbaa !79
   store i32 0, ptr %i.u, align 8, !tbaa !79
   %i.w = getelementptr inbounds nuw i8, ptr %3, i64 12
-  %i.x = load i8, ptr %i.w, align 4, !tbaa !82, !range !85, !noundef !25
+  %i.x = load i8, ptr %i.w, align 4, !tbaa !82, !range !83, !noundef !25
   store i8 %i.x, ptr %i.n, align 4, !tbaa !82
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #14
@@ -747,7 +740,7 @@ _ZNK4llvm6APSIntngEv.exit:                        ; preds = %_ZN4llvm5APInt15cle
   %i.aj = call noundef nonnull align 8 dereferenceable(12) ptr @_ZN4llvm5APIntppEv(ptr noundef nonnull align 8 dereferenceable(16) %2) #14, !noalias !131 ; 0 uses
   %i.ak = load i32, ptr %i.y, align 8, !tbaa !79, !noalias !131
   %i.al = load i64, ptr %2, align 8, !noalias !131
-  %i.am = load i8, ptr %i.n, align 4, !tbaa !82, !range !85, !noalias !130, !noundef !25
+  %i.am = load i8, ptr %i.n, align 4, !tbaa !82, !range !83, !noalias !130, !noundef !25
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
   %i.an = load i32, ptr %i.k, align 8, !tbaa !79
   %i.ao = icmp ult i32 %i.an, 65
@@ -800,14 +793,14 @@ _ZN4llvm5APIntD2Ev.exit:                          ; preds = %bb.c, %bb.b
   %i.f = phi i64 [ %.pre4, %bb.c ], [ %i.e, %bb.b ]
   %i.g = phi i32 [ %.pre, %bb.c ], [ %i.c, %bb.b ]
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 12
-  %i.i = load i8, ptr %i.h, align 4, !tbaa !82, !range !85, !noundef !25 ; 2 uses
+  %i.i = load i8, ptr %i.h, align 4, !tbaa !82, !range !83, !noundef !25 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   store i32 %i.g, ptr %i.j, align 8, !tbaa !79
   store i64 %i.f, ptr %0, align 8
   store i32 0, ptr %i.a, align 8, !tbaa !79
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
   store i8 %i.i, ptr %i.k, align 4, !tbaa !82
-  %i.l = load i32, ptr %1, align 4, !tbaa !84     ; 2 uses
+  %i.l = load i32, ptr %1, align 4, !tbaa !91     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   %i.m = trunc nuw i8 %i.i to i1
@@ -847,7 +840,7 @@ _ZNK5clang4ento10APSIntType5applyERN4llvm6APSIntE.exit: ; preds = %_ZNK4llvm6APS
   store i64 %i.o, ptr %0, align 8
   store i32 %i.n, ptr %i.j, align 8, !tbaa !79
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %i.u = load i8, ptr %i.t, align 4, !tbaa !86, !range !85, !noundef !25
+  %i.u = load i8, ptr %i.t, align 4, !tbaa !92, !range !83, !noundef !25
   store i8 %i.u, ptr %i.k, align 4, !tbaa !82
   ret void
 }
@@ -932,7 +925,7 @@ _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit: ; preds = %
 .split24:                                         ; preds = %.lr.ph.i, %.lr.ph.i.preheader
   %.lcssa = phi ptr [ %i.s, %.lr.ph.i.preheader ], [ %i.as, %.lr.ph.i ]
   %i.w = getelementptr inbounds nuw i8, ptr %.lcssa, i64 24
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !92   ; 2 uses
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !89   ; 2 uses
   %i.y = call noundef ptr @_ZNK5clang7TagDecl13getDefinitionEv(ptr noundef nonnull align 8 dereferenceable(164) %i.x) #14, !inline_history !0 ; 2 uses
   %.not.not.i.i = icmp eq ptr %i.y, null
   %..i.i = select i1 %.not.not.i.i, ptr %i.x, ptr %i.y ; 2 uses
@@ -1053,10 +1046,8 @@ bb.a:
   %6 = alloca %"class.llvm::APSInt", align 8      ; 7 uses
   %i.a = alloca ptr, align 8                      ; 8 uses
   %7 = alloca %"class.llvm::IntrusiveRefCntPtr", align 8 ; 3 uses
-  %.sroa.042 = alloca i64, align 8                ; 4 uses
   %8 = alloca %"class.llvm::APSInt", align 8      ; 14 uses
   %9 = alloca %"class.clang::ento::APSIntType", align 8 ; 4 uses
-  %.sroa.0 = alloca i64, align 8                  ; 5 uses
   %10 = alloca %"class.llvm::APSInt", align 8     ; 11 uses
   %11 = alloca %"class.llvm::IntrusiveRefCntPtr", align 8 ; 3 uses
   %12 = alloca %"class.llvm::IntrusiveRefCntPtr", align 8 ; 3 uses
@@ -1139,14 +1130,11 @@ _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit.thread: ; pr
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !43, !nonnull !25, !align !44
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 16
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.042)
   %i.ab = load ptr, ptr %3, align 8, !tbaa !18
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 40
   %i.ad = load ptr, ptr %i.ac, align 8
   %i.ae = call i64 %i.ad(ptr noundef nonnull align 8 dereferenceable(28) %3) #14
   %i.af = call i64 @_ZNK5clang4ento17BasicValueFactory13getAPSIntTypeENS_8QualTypeE(ptr noundef nonnull align 8 dereferenceable(144) %i.aa, i64 %i.ae) ; 3 uses
-  %17 = trunc i64 %i.af to i40
-  store i40 %17, ptr %.sroa.042, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #14
   %i.ag = trunc i64 %i.af to i32                  ; 5 uses
   %i.ah = lshr i64 %i.af, 32                      ; 2 uses
@@ -1154,6 +1142,7 @@ _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit.thread: ; pr
   %i.aj = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 2 uses
   store i32 %i.ag, ptr %i.aj, align 8, !tbaa !79, !alias.scope !141
   %i.ak = icmp ult i32 %i.ag, 65
+  %17 = and i64 %i.af, 1099511627775
   br i1 %i.ak, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit.thread
@@ -1169,14 +1158,10 @@ _ZNK5clang4ento10APSIntType12getZeroValueEv.exit: ; preds = %bb.j, %bb.k
   store i8 %i.ai, ptr %i.al, align 4, !tbaa !82, !alias.scope !141
   call void @_ZN5clang4ento23RangedConstraintManager17computeAdjustmentERPKNS0_7SymExprERN4llvm6APSIntE(ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 8 dereferenceable(13) %8)
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #14
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.an = load i32, ptr %i.am, align 8, !tbaa !79 ; 3 uses
-  store i32 %i.an, ptr %.sroa.0, align 8, !tbaa !84
   %i.ao = getelementptr inbounds nuw i8, ptr %5, i64 12
-  %i.ap = load i8, ptr %i.ao, align 4, !tbaa !82, !range !85, !noundef !25 ; 2 uses
-  %.sroa.0.4..sroa_idx81 = getelementptr inbounds nuw i8, ptr %.sroa.0, i64 4
-  store i8 %i.ap, ptr %.sroa.0.4..sroa_idx81, align 4, !tbaa !86
+  %i.ap = load i8, ptr %i.ao, align 4, !tbaa !82, !range !83, !noundef !25 ; 2 uses
   %i.aq = icmp ugt i32 %i.an, %i.ag
   br i1 %i.aq, label %_ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i, label %bb.l
 
@@ -1187,18 +1172,20 @@ bb.l:                                             ; preds = %_ZNK5clang4ento10AP
   br i1 %or.cond53, label %_ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i, label %_ZSt3maxIN5clang4ento10APSIntTypeEERKT_S5_S5_.exit
 
 _ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i: ; preds = %bb.l, %_ZNK5clang4ento10APSIntType12getZeroValueEv.exit
+  %.sroa.0.sroa.4.0.insert.ext = zext nneg i8 %i.ap to i64
+  %.sroa.0.sroa.4.0.insert.shift = shl nuw nsw i64 %.sroa.0.sroa.4.0.insert.ext, 32
+  %.sroa.0.sroa.0.0.insert.ext = zext i32 %i.an to i64
+  %.sroa.0.sroa.0.0.insert.insert = or disjoint i64 %.sroa.0.sroa.4.0.insert.shift, %.sroa.0.sroa.0.0.insert.ext
   br label %_ZSt3maxIN5clang4ento10APSIntTypeEERKT_S5_S5_.exit
 
 _ZSt3maxIN5clang4ento10APSIntTypeEERKT_S5_S5_.exit: ; preds = %bb.l, %_ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i
-  %18 = phi ptr [ %.sroa.0, %_ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i ], [ %.sroa.042, %bb.l ]
-  %19 = load i64, ptr %18, align 8                ; 3 uses
-  store i64 %19, ptr %9, align 8
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0)
+  %18 = phi i64 [ %.sroa.0.sroa.0.0.insert.insert, %_ZNK5clang4ento10APSIntTypeltERKS1_.exit.thread.i ], [ %17, %bb.l ] ; 3 uses
+  store i64 %18, ptr %9, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #14
   call void @_ZNK5clang4ento10APSIntType7convertERKN4llvm6APSIntE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::APSInt") align 8 %10, ptr noundef nonnull readonly align 4 dereferenceable(5) %9, ptr noundef nonnull readonly align 8 dereferenceable(13) %5) #16
-  %i.at = trunc i64 %19 to i32
+  %i.at = trunc i64 %18 to i32
   %i.au = icmp ne i32 %i.at, %i.ag
-  %i.av = and i64 %19, 4294967296
+  %i.av = and i64 %18, 4294967296
   %i.aw = icmp eq i64 %i.av, 0
   %or.cond56.not80 = or i1 %i.au, %i.aw
   %i.ax = trunc i64 %i.ah to i1
@@ -1370,7 +1357,6 @@ bb.ae:                                            ; preds = %bb.ad
 
 _ZN4llvm5APIntD2Ev.exit38:                        ; preds = %_ZN4llvm5APIntD2Ev.exit, %bb.ad, %bb.ae
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.042)
   br label %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit
 
 _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit: ; preds = %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEEC2ERKS5_.exit, %bb.i, %_ZN4llvm5APIntD2Ev.exit38
@@ -1522,9 +1508,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.g = load i8, ptr %i.f, align 4, !tbaa !82, !range !85, !noundef !25 ; 2 uses
+  %i.g = load i8, ptr %i.f, align 4, !tbaa !82, !range !83, !noundef !25 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %i.i = load i8, ptr %i.h, align 4, !tbaa !82, !range !85, !noundef !25
+  %i.i = load i8, ptr %i.h, align 4, !tbaa !82, !range !83, !noundef !25
   %.not = icmp eq i8 %i.g, %i.i
   br i1 %.not, label %bb.c, label %bb.f
 
@@ -1550,7 +1536,7 @@ bb.g:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 2 uses
-  %i.o = load i8, ptr %i.n, align 4, !tbaa !82, !range !85, !noalias !158, !noundef !25
+  %i.o = load i8, ptr %i.n, align 4, !tbaa !82, !range !83, !noalias !158, !noundef !25
   %i.p = trunc nuw i8 %i.o to i1
   br i1 %i.p, label %_ZN4llvm5APIntD2Ev.exit.i, label %_ZN4llvm5APIntD2Ev.exit2.i
 
@@ -1565,7 +1551,7 @@ _ZN4llvm5APIntD2Ev.exit2.i:                       ; preds = %bb.g
 _ZNK4llvm6APSInt6extendEj.exit:                   ; preds = %_ZN4llvm5APIntD2Ev.exit.i, %_ZN4llvm5APIntD2Ev.exit2.i
   %.sink7.i.sroa.phi = phi ptr [ %.sink7.i.sroa.gep, %_ZN4llvm5APIntD2Ev.exit2.i ], [ %.sink7.i.sroa.gep31, %_ZN4llvm5APIntD2Ev.exit.i ]
   %.sink7.i = phi ptr [ %5, %_ZN4llvm5APIntD2Ev.exit2.i ], [ %4, %_ZN4llvm5APIntD2Ev.exit.i ]
-  %i.q = load i8, ptr %i.n, align 4, !tbaa !82, !range !85, !noalias !158, !noundef !25
+  %i.q = load i8, ptr %i.n, align 4, !tbaa !82, !range !83, !noalias !158, !noundef !25
   %i.r = load i32, ptr %.sink7.i.sroa.phi, align 8, !tbaa !79, !noalias !158
   %i.s = load i64, ptr %.sink7.i, align 8, !noalias !158
   %i.t = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
@@ -1603,7 +1589,7 @@ bb.k:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
-  %i.ac = load i8, ptr %i.ab, align 4, !tbaa !82, !range !85, !noalias !159, !noundef !25
+  %i.ac = load i8, ptr %i.ab, align 4, !tbaa !82, !range !83, !noalias !159, !noundef !25
   %i.ad = trunc nuw i8 %i.ac to i1
   br i1 %i.ad, label %_ZN4llvm5APIntD2Ev.exit.i26, label %_ZN4llvm5APIntD2Ev.exit2.i24
 
@@ -1618,7 +1604,7 @@ _ZN4llvm5APIntD2Ev.exit2.i24:                     ; preds = %bb.k
 _ZNK4llvm6APSInt6extendEj.exit27:                 ; preds = %_ZN4llvm5APIntD2Ev.exit.i26, %_ZN4llvm5APIntD2Ev.exit2.i24
   %.sink7.i25.sroa.phi = phi ptr [ %.sink7.i25.sroa.gep, %_ZN4llvm5APIntD2Ev.exit2.i24 ], [ %.sink7.i25.sroa.gep32, %_ZN4llvm5APIntD2Ev.exit.i26 ]
   %.sink7.i25 = phi ptr [ %3, %_ZN4llvm5APIntD2Ev.exit2.i24 ], [ %2, %_ZN4llvm5APIntD2Ev.exit.i26 ]
-  %i.ae = load i8, ptr %i.ab, align 4, !tbaa !82, !range !85, !noalias !159, !noundef !25
+  %i.ae = load i8, ptr %i.ab, align 4, !tbaa !82, !range !83, !noalias !159, !noundef !25
   %i.af = load i32, ptr %.sink7.i25.sroa.phi, align 8, !tbaa !79, !noalias !159
   %i.ag = load i64, ptr %.sink7.i25, align 8, !noalias !159
   %i.ah = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
@@ -1648,7 +1634,7 @@ _ZN4llvm5APIntD2Ev.exit28:                        ; preds = %_ZNK4llvm6APSInt6ex
 
 bb.n:                                             ; preds = %bb.j
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.ap = load i8, ptr %i.ao, align 4, !tbaa !82, !range !85, !noundef !25
+  %i.ap = load i8, ptr %i.ao, align 4, !tbaa !82, !range !83, !noundef !25
   %i.aq = trunc nuw i8 %i.ap to i1
   br i1 %i.aq, label %bb.o, label %_ZNK4llvm6APSInt10isNegativeEv.exit
 
@@ -1670,7 +1656,7 @@ _ZNK4llvm6APSInt10isNegativeEv.exit:              ; preds = %bb.n
 
 bb.o:                                             ; preds = %bb.n
   %i.bc = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %i.bd = load i8, ptr %i.bc, align 4, !tbaa !82, !range !85, !noundef !25
+  %i.bd = load i8, ptr %i.bc, align 4, !tbaa !82, !range !83, !noundef !25
   %i.be = trunc nuw i8 %i.bd to i1
   br i1 %i.be, label %_ZNK4llvm6APSInt10isNegativeEv.exit30.thread, label %_ZNK4llvm6APSInt10isNegativeEv.exit30
 
@@ -2073,16 +2059,16 @@ attributes #18 = { nounwind willreturn memory(read) }
 !80 = !{!"bool", !5, i64 0}
 !81 = !{!"_ZTSN4llvm6APSIntE", !78, i64 0, !80, i64 12}
 !82 = !{!81, !80, i64 12}
-!83 = !{!"_ZTSN5clang4ento10APSIntTypeE", !6, i64 0, !80, i64 4}
-!84 = !{!83, !6, i64 0}
-!85 = !{i8 0, i8 2}
-!86 = !{!83, !80, i64 4}
-!87 = !{!"_ZTSN5clang4TypeE", !48, i64 0, !5, i64 16}
-!88 = !{!"_ZTSN5clang14KeywordWrapperINS_4TypeEEE", !87, i64 0}
-!89 = !{!"_ZTSN5clang15TypeWithKeywordE", !88, i64 0}
-!90 = !{!"p1 _ZTSN5clang7TagDeclE", !9, i64 0}
-!91 = !{!"_ZTSN5clang7TagTypeE", !89, i64 0, !90, i64 24}
-!92 = !{!91, !90, i64 24}
+!83 = !{i8 0, i8 2}
+!84 = !{!"_ZTSN5clang4TypeE", !48, i64 0, !5, i64 16}
+!85 = !{!"_ZTSN5clang14KeywordWrapperINS_4TypeEEE", !84, i64 0}
+!86 = !{!"_ZTSN5clang15TypeWithKeywordE", !85, i64 0}
+!87 = !{!"p1 _ZTSN5clang7TagDeclE", !9, i64 0}
+!88 = !{!"_ZTSN5clang7TagTypeE", !86, i64 0, !87, i64 24}
+!89 = !{!88, !87, i64 24}
+!90 = !{!"_ZTSN5clang4ento10APSIntTypeE", !6, i64 0, !80, i64 4}
+!91 = !{!90, !6, i64 0}
+!92 = !{!90, !80, i64 4}
 !93 = !{i8 10, i8 16}
 !94 = !{!"_ZTSN4llvm14FoldingSetImplINS_10FoldingSetIN5clang4ento7SymExprEEES4_EE", !53, i64 0}
 !95 = !{!"_ZTSN4llvm10FoldingSetIN5clang4ento7SymExprEEE", !94, i64 0}

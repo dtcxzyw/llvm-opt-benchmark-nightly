@@ -205,10 +205,9 @@ declare noundef ptr @_ZNK5clang26ConstructorUsingShadowDecl21getNominatedBaseCla
 ; Function Attrs: mustprogress nounwind uwtable
 define internal noundef zeroext i1 @_ZL21TryCopyInitializationN5clang7CanQualINS_4TypeEEES2_RNS_4SemaENS_14SourceLocationENS_13ExprValueKindE(i64 %0, i64 %1, ptr noundef nonnull align 8 dereferenceable(18640) %2, i32 %3, i32 noundef %4) #5 {
 bb.a:
-  %5 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 17 uses
+  %5 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 15 uses
   %6 = alloca %"class.clang::ImplicitConversionSequence", align 8 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #28
-  store i16 26, ptr %5, align 8
   %i.a = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !1248, !range !86, !noundef !87
   %i.b = trunc nuw i8 %i.a to i1
   br i1 %i.b, label %bb.b, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
@@ -219,12 +218,10 @@ bb.b:                                             ; preds = %bb.a
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %bb.a, %bb.b
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %7 = load i24, ptr %5, align 8
   %i.d = trunc i32 %4 to i24
   %i.e = shl i24 %i.d, 9
-  %8 = and i24 %i.e, 1536
-  %i.f = and i24 %7, -523777
-  %i.g = or disjoint i24 %i.f, %8
+  %i.f = and i24 %i.e, 1536
+  %i.g = or disjoint i24 %i.f, 26
   store i24 %i.g, ptr %5, align 8
   store i64 %0, ptr %i.c, align 8, !tbaa !75
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 16

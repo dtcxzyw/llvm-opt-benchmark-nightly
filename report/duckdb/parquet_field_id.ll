@@ -202,7 +202,7 @@ bb.a:
   %15 = alloca %"class.std::allocator.4", align 1 ; 5 uses
   %16 = alloca %"class.duckdb::optional_ptr", align 8 ; 9 uses
   %17 = alloca %"class.duckdb::optional_ptr", align 8 ; 8 uses
-  %18 = alloca %"struct.duckdb::FieldID", align 8 ; 8 uses
+  %18 = alloca %"struct.duckdb::FieldID", align 8 ; 7 uses
   %19 = alloca %"class.duckdb::Value", align 8    ; 8 uses
   %20 = alloca %"struct.duckdb::LogicalType", align 8 ; 7 uses
   %i.e = alloca i32, align 4                      ; 7 uses
@@ -605,7 +605,7 @@ bb.az:                                            ; preds = %bb.an
 bb.ba:                                            ; preds = %bb.az
   %.sroa.0171.4.insert.ext = zext i32 %i.ff to i64
   %.sroa.0171.4.insert.shift = shl nuw i64 %.sroa.0171.4.insert.ext, 32
-  %.sroa.0171.4.insert.insert = or disjoint i64 %.sroa.0171.4.insert.shift, 1
+  %.sroa.0171.4.insert.insert = or disjoint i64 %.sroa.0171.4.insert.shift, 1 ; 2 uses
   %i.fh = getelementptr inbounds nuw i8, ptr %i.fg, i64 32 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.fh, i8 0, i64 16, i1 false), !noalias !212
   %i.fi = getelementptr inbounds nuw i8, ptr %i.fg, i64 48
@@ -669,6 +669,7 @@ bb.bf:                                            ; preds = %bb.be, %bb.aw, %bb.
 
 bb.bg:                                            ; preds = %_ZN6duckdb7FieldIDD2Ev.exit, %bb.ah
   %.in = phi ptr [ %i.fg, %_ZN6duckdb7FieldIDD2Ev.exit ], [ %i.ed, %bb.ah ]
+  %29 = phi i64 [ %.sroa.0171.4.insert.insert, %_ZN6duckdb7FieldIDD2Ev.exit ], [ 0, %bb.ah ]
   %i.fv = ptrtoint ptr %.in to i64
   %i.fw = invoke noundef ptr @_ZNK6duckdb10unique_ptrISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_7FieldIDENS_33CaseInsensitiveStringHashFunctionENS_29CaseInsensitiveStringEqualityESaISt4pairIKS7_S8_EEESt14default_deleteISF_ELb1EEptEv(ptr noundef nonnull align 8 dereferenceable(8) %1)
           to label %bb.bh unwind label %bb.bw
@@ -717,7 +718,6 @@ bb.bk:                                            ; preds = %bb.bj, %bb.bi, %._c
   %i.gg = getelementptr inbounds nuw i8, ptr %i.gf, i64 %i.ge
   store i8 0, ptr %i.gg, align 1, !tbaa !58
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #18, !noalias !213
-  %29 = load i64, ptr %18, align 8, !noalias !213
   store i64 %29, ptr %i.x, align 8, !alias.scope !213
   store i64 %i.fv, ptr %i.y, align 8, !tbaa !61, !alias.scope !213
   store ptr null, ptr %i.u, align 8, !tbaa !61, !noalias !213

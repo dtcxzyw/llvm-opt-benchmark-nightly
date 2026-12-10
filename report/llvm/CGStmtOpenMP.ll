@@ -205,9 +205,9 @@ bb.a:
   %12 = alloca %"class.llvm::Twine", align 8      ; 6 uses
   %13 = alloca %"class.clang::CodeGen::LValue", align 8 ; 7 uses
   %14 = alloca %"class.llvm::Twine", align 8      ; 6 uses
-  %15 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 17 uses
+  %15 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 15 uses
   %16 = alloca %"class.clang::CodeGen::CodeGenFunction::OpaqueValueMapping", align 8 ; 6 uses
-  %17 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 16 uses
+  %17 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 14 uses
   %18 = alloca %"class.clang::CodeGen::CodeGenFunction::OpaqueValueMapping", align 8 ; 6 uses
   %19 = alloca %class.anon.2390, align 16         ; 6 uses
   %20 = alloca %"class.clang::CodeGen::CodeGenFunction::OMPPrivateScope", align 8 ; 23 uses
@@ -316,7 +316,6 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.as = load ptr, ptr %i.a, align 8, !tbaa !4920, !nonnull !336, !align !337
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 12
   %.sroa.0.0.copyload.i.i = load i32, ptr %i.at, align 4, !tbaa !99
-  store i16 26, ptr %15, align 8
   %i.au = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !1429, !range !742, !noundef !336
   %i.av = trunc nuw i8 %i.au to i1
   br i1 %i.av, label %bb.e, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit.i
@@ -327,10 +326,7 @@ bb.e:                                             ; preds = %bb.d
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit.i: ; preds = %bb.e, %bb.d
   %i.aw = getelementptr inbounds nuw i8, ptr %15, i64 8
-  %31 = load i24, ptr %15, align 8
-  %32 = and i24 %31, -523777
-  %33 = or disjoint i24 %32, 512
-  store i24 %33, ptr %15, align 8
+  store i24 538, ptr %15, align 8
   store i64 %i.j, ptr %i.aw, align 8, !tbaa !692
   %i.ax = getelementptr inbounds nuw i8, ptr %15, i64 16
   store ptr null, ptr %i.ax, align 8, !tbaa !4922
@@ -367,7 +363,6 @@ _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKind
   %i.bo = load ptr, ptr %i.a, align 8, !tbaa !4920, !nonnull !336, !align !337
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 12
   %.sroa.0.0.copyload.i79.i = load i32, ptr %i.bp, align 4, !tbaa !99
-  store i16 26, ptr %17, align 8
   %i.bq = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !1429, !range !742, !noundef !336
   %i.br = trunc nuw i8 %i.bq to i1
   br i1 %i.br, label %bb.f, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit80.i
@@ -378,10 +373,7 @@ bb.f:                                             ; preds = %_ZN5clang15OpaqueVa
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit80.i: ; preds = %bb.f, %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit.i
   %i.bs = getelementptr inbounds nuw i8, ptr %17, i64 8
-  %34 = load i24, ptr %17, align 8
-  %35 = and i24 %34, -523777
-  %36 = or disjoint i24 %35, 512
-  store i24 %36, ptr %17, align 8
+  store i24 538, ptr %17, align 8
   store i64 %i.j, ptr %i.bs, align 8, !tbaa !692
   %i.bt = getelementptr inbounds nuw i8, ptr %17, i64 16
   store ptr null, ptr %i.bt, align 8, !tbaa !4922

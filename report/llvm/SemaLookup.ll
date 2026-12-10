@@ -205,17 +205,18 @@ bb.af:                                            ; preds = %bb.ae, %bb.r, %bb.s
 
 bb.ag:                                            ; preds = %bb.af
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 26) #28
+  %.pre262 = load i24, ptr %15, align 8
+  %24 = and i24 %.pre262, -523777
   br label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %bb.af, %bb.ag
-  %24 = getelementptr inbounds nuw i8, ptr %15, i64 8
-  %25 = load i24, ptr %15, align 8
+  %25 = phi i24 [ 26, %bb.af ], [ %24, %bb.ag ]
+  %26 = getelementptr inbounds nuw i8, ptr %15, i64 8
   %i.eu = trunc nuw nsw i32 %.0123 to i24
   %i.ev = shl nuw nsw i24 %i.eu, 9
-  %26 = and i24 %25, -523777
-  %i.ew = or disjoint i24 %26, %i.ev
+  %i.ew = or disjoint i24 %25, %i.ev
   store i24 %i.ew, ptr %15, align 8
-  store i64 %.sroa.0217.2, ptr %24, align 8, !tbaa !1145
+  store i64 %.sroa.0217.2, ptr %26, align 8, !tbaa !1145
   %i.ex = getelementptr inbounds nuw i8, ptr %15, i64 16
   store ptr null, ptr %i.ex, align 8, !tbaa !2465
   %i.ey = load i32, ptr %15, align 8
@@ -251,16 +252,17 @@ bb.ai:                                            ; preds = %bb.ah, %_ZN5clang15
 
 bb.aj:                                            ; preds = %bb.ai
   call void @_ZN5clang4Stmt12addStmtClassENS0_9StmtClassE(i32 noundef 26) #28
+  %.pre263 = load i24, ptr %16, align 8
+  %27 = and i24 %.pre263, -523777
   br label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit159
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit159: ; preds = %bb.ai, %bb.aj
-  %27 = getelementptr inbounds nuw i8, ptr %16, i64 8
-  %28 = load i24, ptr %16, align 8
+  %28 = phi i24 [ 26, %bb.ai ], [ %27, %bb.aj ]
+  %29 = getelementptr inbounds nuw i8, ptr %16, i64 8
   %i.fm = select i1 %5, i24 0, i24 512
-  %29 = and i24 %28, -523777
-  %i.fn = or disjoint i24 %29, %i.fm
+  %i.fn = or disjoint i24 %28, %i.fm
   store i24 %i.fn, ptr %16, align 8
-  store i64 %.sroa.0202.1, ptr %27, align 8, !tbaa !1145
+  store i64 %.sroa.0202.1, ptr %29, align 8, !tbaa !1145
   %i.fo = getelementptr inbounds nuw i8, ptr %16, i64 16
   store ptr null, ptr %i.fo, align 8, !tbaa !2465
   %i.fp = load i32, ptr %16, align 8

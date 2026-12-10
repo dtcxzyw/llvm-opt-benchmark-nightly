@@ -205,11 +205,10 @@ _ZNK5clang17FunctionProtoType23getAArch64SMEAttributesEv.exit21: ; preds = %_ZNK
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local noundef range(i32 0, 22) i32 @_ZN5clang4Sema26CheckAssignmentConstraintsENS_14SourceLocationENS_8QualTypeES2_(ptr noundef nonnull align 8 dereferenceable(18640) %0, i32 %1, i64 %2, i64 %3) local_unnamed_addr #0 align 2 {
 bb.a:
-  %4 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 14 uses
+  %4 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 12 uses
   %5 = alloca %"class.clang::ActionResult", align 8 ; 4 uses
   %i.a = alloca i32, align 4                      ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #30
-  store i16 26, ptr %4, align 8
   %i.b = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !840, !range !96, !noundef !97
   %i.c = trunc nuw i8 %i.b to i1
   br i1 %i.c, label %bb.b, label %_ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit
@@ -220,9 +219,7 @@ bb.b:                                             ; preds = %bb.a
 
 _ZN5clang15OpaqueValueExprC2ENS_14SourceLocationENS_8QualTypeENS_13ExprValueKindENS_14ExprObjectKindEPNS_4ExprE.exit: ; preds = %bb.a, %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %6 = load i24, ptr %4, align 8
-  %7 = and i24 %6, -523777
-  store i24 %7, ptr %4, align 8
+  store i24 26, ptr %4, align 8
   store i64 %3, ptr %i.d, align 8, !tbaa !788
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr null, ptr %i.e, align 8, !tbaa !2168
@@ -625,7 +622,7 @@ declare i64 @_ZNK5clang10ASTContext21getConstantMatrixTypeENS_8QualTypeEjj(ptr n
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local i64 @_ZN5clang4Sema23CheckAssignmentOperandsEPNS_4ExprERNS_12ActionResultIS2_Lb1EEENS_14SourceLocationENS_8QualTypeENS_18BinaryOperatorKindE(ptr noundef nonnull align 8 dereferenceable(18640) %0, ptr noundef %1, ptr nofree noundef nonnull align 8 captures(none) dereferenceable(8) %2, i32 %3, i64 %4, i32 %5) local_unnamed_addr #0 align 2 {
 bb.a:
-  %6 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 14 uses
+  %6 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 12 uses
   %7 = alloca %"class.clang::ActionResult", align 8 ; 4 uses
   %i.a = alloca i32, align 4                      ; 3 uses
   %8 = alloca %"class.clang::QualType", align 8   ; 12 uses
@@ -1028,7 +1025,6 @@ bb.ah:                                            ; preds = %bb.ag, %bb.af
 
 bb.ai:                                            ; preds = %bb.m
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #30
-  store i16 26, ptr %6, align 8
   %i.fv = load i8, ptr @_ZN5clang4Stmt17StatisticsEnabledE, align 1, !tbaa !840, !range !96, !noundef !97
   %i.fw = trunc nuw i8 %i.fv to i1
   br i1 %i.fw, label %bb.aj, label %_ZN5clang4Sema26CheckAssignmentConstraintsENS_14SourceLocationENS_8QualTypeES2_.exit
@@ -1039,9 +1035,7 @@ bb.aj:                                            ; preds = %bb.ai
 
 _ZN5clang4Sema26CheckAssignmentConstraintsENS_14SourceLocationENS_8QualTypeES2_.exit: ; preds = %bb.ai, %bb.aj
   %i.fx = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %16 = load i24, ptr %6, align 8
-  %17 = and i24 %16, -523777
-  store i24 %17, ptr %6, align 8
+  store i24 26, ptr %6, align 8
   store i64 %storemerge, ptr %i.fx, align 8, !tbaa !788
   %i.fy = getelementptr inbounds nuw i8, ptr %6, i64 16
   store ptr null, ptr %i.fy, align 8, !tbaa !2168

@@ -202,7 +202,7 @@ bb.a:
   %20 = alloca %"class.llvm::APSInt", align 8     ; 7 uses
   %21 = alloca %"class.llvm::APSInt", align 8     ; 7 uses
   %22 = alloca %"class.llvm::APSInt", align 8     ; 7 uses
-  %23 = alloca %"class.clang::ento::APSIntType", align 8 ; 5 uses
+  %23 = alloca %"class.clang::ento::APSIntType", align 8 ; 4 uses
   %24 = alloca %"class.llvm::APSInt", align 8     ; 7 uses
   %25 = alloca %"class.llvm::APSInt", align 8     ; 8 uses
   switch i32 %2, label %.critedge [
@@ -605,10 +605,9 @@ _ZNK4llvm6APSInt10isNegativeEv.exit:              ; preds = %bb.bd
 
 bb.be:                                            ; preds = %_ZNK4llvm6APSInt10isNegativeEv.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #17
-  %i.ht = call i64 @_ZNK5clang4ento17BasicValueFactory13getAPSIntTypeENS_8QualTypeE(ptr noundef nonnull align 8 dereferenceable(144) %i.ha, i64 %4)
+  %i.ht = call i64 @_ZNK5clang4ento17BasicValueFactory13getAPSIntTypeENS_8QualTypeE(ptr noundef nonnull align 8 dereferenceable(144) %i.ha, i64 %4) ; 3 uses
   %i.hu = trunc i64 %i.ht to i40
   store i40 %i.hu, ptr %23, align 8
-  %.sroa.06.0.copyload = load i64, ptr %23, align 8 ; 2 uses
   %i.hv = load i32, ptr %i.hg, align 8, !tbaa !88 ; 6 uses
   %i.hw = add i32 %i.hv, -1                       ; 2 uses
   %i.hx = and i32 %i.hw, 63
@@ -662,11 +661,11 @@ bb.bl:                                            ; preds = %bb.bj
 
 _ZL25isNegationValuePreservingRKN4llvm6APSIntEN5clang4ento10APSIntTypeE.exit: ; preds = %bb.bg, %bb.bh, %bb.bi, %bb.bk, %bb.bl
   %i.iu = phi i32 [ 0, %bb.bg ], [ %i.ip, %bb.bi ], [ %i.io, %bb.bh ], [ %i.is, %bb.bk ], [ %i.it, %bb.bl ]
-  %.sroa.0.0.extract.trunc.i = trunc i64 %.sroa.06.0.copyload to i32 ; 2 uses
+  %.sroa.0.0.extract.trunc.i = trunc i64 %i.ht to i32 ; 2 uses
   %i.iv = add i32 %i.hv, 1
   %i.iw = sub i32 %i.iv, %i.iu                    ; 2 uses
   %i.ix = icmp eq i32 %i.iw, %.sroa.0.0.extract.trunc.i
-  %i.iy = and i64 %.sroa.06.0.copyload, 4294967296
+  %i.iy = and i64 %i.ht, 4294967296
   %i.iz = icmp ne i64 %i.iy, 0
   %i.ja = icmp ult i32 %i.iw, %.sroa.0.0.extract.trunc.i
   %.0.i136 = select i1 %i.ix, i1 %i.iz, i1 %i.ja
