@@ -1,0 +1,313 @@
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index f71463732a9a0..d7af39ae9e921 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -5822,8 +5822,8 @@ const SCEV *ScalarEvolution::createAddRecFromPHI(PHINode *PN) {
+ // Try to match a control flow sequence that branches out at BI and merges back
+ // at Merge into a "C ? LHS : RHS" select pattern.  Return true on a successful
+ // match.
+-static bool BrPHIToSelect(DominatorTree &DT, CondBrInst *BI, PHINode *Merge,
+-                          Value *&C, Value *&LHS, Value *&RHS) {
++static bool BrPHIToSelect(const DominatorTree &DT, CondBrInst *BI,
++                          PHINode *Merge, Value *&C, Value *&LHS, Value *&RHS) {
+   C = BI->getCondition();
+ 
+   BasicBlockEdge LeftEdge(BI->getParent(), BI->getSuccessor(0));
+@@ -5847,7 +5847,7 @@ static bool BrPHIToSelect(DominatorTree &DT, CondBrInst *BI, PHINode *Merge,
+   return false;
+ }
+ 
+-static bool getOperandsForSelectLikePHI(DominatorTree &DT, PHINode *PN,
++static bool getOperandsForSelectLikePHI(const DominatorTree &DT, PHINode *PN,
+                                         Value *&Cond, Value *&LHS,
+                                         Value *&RHS) {
+   auto IsReachable =
+@@ -6458,28 +6458,17 @@ getRangeForUnknownRecurrence(const SCEVUnknown *U) {
+   return FullSet;
+ }
+ 
+-// The goal of this function is to check if recursively visiting the operands
+-// of this PHI might lead to an infinite loop. If we do see such a loop,
+-// there's no good way to break it, so we avoid analyzing such cases.
+-//
+-// getRangeRef previously used a visited set to avoid infinite loops, but this
+-// caused other issues: the result was dependent on the order of getRangeRef
+-// calls, and the interaction with createSCEVIter could cause a stack overflow
+-// in some cases (see issue #148253).
+-//
+-// FIXME: The way this is implemented is overly conservative; this checks
+-// for a few obviously safe patterns, but anything that doesn't lead to
+-// recursion is fine.
+-static bool RangeRefPHIAllowedOperands(DominatorTree &DT, PHINode *PHI) {
++/// The goal of this function is to check if recursively visiting the operands
++/// of \p P might lead to an infinite loop. There is no good way to break such a
++/// loop, and interaction with getSCEVIter leads to stack overflows unless we
++/// forbid such phis entirely.
++static bool canVisitPhiOperandsRecursively(PHINode *P,
++                                           const SimplifyQuery &SQ) {
+   Value *Cond = nullptr, *LHS = nullptr, *RHS = nullptr;
+-  if (getOperandsForSelectLikePHI(DT, PHI, Cond, LHS, RHS))
+-    return true;
+-
+-  if (all_of(PHI->operands(),
+-             [&](Value *Operand) { return DT.dominates(Operand, PHI); }))
+-    return true;
+-
+-  return false;
++  return simplifyInstruction(P, SQ) || getCommonInstForPHI(P) || !SQ.DT ||
++         getOperandsForSelectLikePHI(*SQ.DT, P, Cond, LHS, RHS) ||
++         all_of(P->operands(),
++                [&](Value *Op) { return SQ.DT->dominates(Op, P); });
+ }
+ 
+ const ConstantRange &
+@@ -6538,7 +6527,8 @@ ScalarEvolution::getRangeRefIter(const SCEV *S,
+     }
+     // `SCEVUnknown`'s require special treatment.
+     if (PHINode *P = dyn_cast<PHINode>(UnknownS->getValue())) {
+-      if (!RangeRefPHIAllowedOperands(DT, P))
++      if (!canVisitPhiOperandsRecursively(
++              P, SimplifyQuery(getDataLayout(), &TLI, &DT, &AC)))
+         continue;
+       for (auto &Op : reverse(P->operands()))
+         AddToWorklist(getSCEV(Op));
+@@ -6881,7 +6871,8 @@ const ConstantRange &ScalarEvolution::getRangeRef(
+         return getRangeRef(AR, SignHint, Depth + 1);
+ 
+       // Make sure that we do not run over cycled Phis.
+-      if (RangeRefPHIAllowedOperands(DT, Phi)) {
++      if (canVisitPhiOperandsRecursively(
++              Phi, SimplifyQuery(getDataLayout(), &TLI, &DT, &AC))) {
+         ConstantRange RangeFromOps(BitWidth, /*isFullSet=*/false);
+ 
+         for (const auto &Op : Phi->operands()) {
+@@ -7660,12 +7651,12 @@ ScalarEvolution::getOperandsToCreate(Value *V, SmallVectorImpl<Value *> &Ops) {
+     //
+     // In addition to getNodeForPHI, also construct nodes which might be needed
+     // by getRangeRef.
+-    if (RangeRefPHIAllowedOperands(DT, cast<PHINode>(U))) {
+-      for (Value *V : cast<PHINode>(U)->operands())
+-        Ops.push_back(V);
++    {
++      if (canVisitPhiOperandsRecursively(
++              cast<PHINode>(U), SimplifyQuery(getDataLayout(), &TLI, &DT, &AC)))
++        append_range(Ops, cast<PHINode>(U)->operands());
+       return nullptr;
+     }
+-    return nullptr;
+ 
+   case Instruction::Select: {
+     // Check if U is a select that can be simplified to a SCEVUnknown.
+diff --git a/llvm/test/Analysis/ScalarEvolution/unknown_phis.ll b/llvm/test/Analysis/ScalarEvolution/unknown_phis.ll
+index 99d23570f2d88..ba9fe17194c1f 100644
+--- a/llvm/test/Analysis/ScalarEvolution/unknown_phis.ll
++++ b/llvm/test/Analysis/ScalarEvolution/unknown_phis.ll
+@@ -70,5 +70,208 @@ exit:
+   ret void
+ }
+ 
++define i32 @identical_binops_three_preds(i8 %a, i8 %b, i32 %sel) {
++; CHECK-LABEL: 'identical_binops_three_preds'
++; CHECK-NEXT:  Classifying expressions for: @identical_binops_three_preds
++; CHECK-NEXT:    %x = zext i8 %a to i32
++; CHECK-NEXT:    --> (zext i8 %a to i32) U: [0,256) S: [0,256)
++; CHECK-NEXT:    %y = zext i8 %b to i32
++; CHECK-NEXT:    --> (zext i8 %b to i32) U: [0,256) S: [0,256)
++; CHECK-NEXT:    %or.1 = or disjoint i32 %x, %y
++; CHECK-NEXT:    --> ((zext i8 %a to i32) + (zext i8 %b to i32)) U: [0,511) S: [0,511)
++; CHECK-NEXT:    %or.2 = or i32 %x, %y
++; CHECK-NEXT:    --> %or.2 U: [0,256) S: [0,256)
++; CHECK-NEXT:    %or.3 = or i32 %x, %y
++; CHECK-NEXT:    --> %or.3 U: [0,256) S: [0,256)
++; CHECK-NEXT:    %phi = phi i32 [ %or.1, %bb1 ], [ %or.2, %bb2 ], [ %or.3, %bb3 ]
++; CHECK-NEXT:    --> %phi U: [0,256) S: [0,256)
++; CHECK-NEXT:    %add = add i32 %phi, 1
++; CHECK-NEXT:    --> (1 + %phi)<nuw><nsw> U: [1,257) S: [1,257)
++; CHECK-NEXT:  Determining loop execution counts for: @identical_binops_three_preds
++;
++entry:
++  %x = zext i8 %a to i32
++  %y = zext i8 %b to i32
++  switch i32 %sel, label %bb1 [
++    i32 1, label %bb2
++    i32 2, label %bb3
++  ]
++
++bb1:
++  %or.1 = or disjoint i32 %x, %y
++  br label %merge
++
++bb2:
++  %or.2 = or i32 %x, %y
++  br label %merge
++
++bb3:
++  %or.3 = or i32 %x, %y
++  br label %merge
++
++merge:
++  %phi = phi i32 [ %or.1, %bb1 ], [ %or.2, %bb2 ], [ %or.3, %bb3 ]
++  %add = add i32 %phi, 1
++  ret i32 %add
++}
++
++define i32 @identical_binops_two_preds_not_select_like(i8 %a, i8 %b, i32 %sel) {
++; CHECK-LABEL: 'identical_binops_two_preds_not_select_like'
++; CHECK-NEXT:  Classifying expressions for: @identical_binops_two_preds_not_select_like
++; CHECK-NEXT:    %x = zext i8 %a to i32
++; CHECK-NEXT:    --> (zext i8 %a to i32) U: [0,256) S: [0,256)
++; CHECK-NEXT:    %y = zext i8 %b to i32
++; CHECK-NEXT:    --> (zext i8 %b to i32) U: [0,256) S: [0,256)
++; CHECK-NEXT:    %or.1 = or disjoint i32 %x, %y
++; CHECK-NEXT:    --> ((zext i8 %a to i32) + (zext i8 %b to i32)) U: [0,511) S: [0,511)
++; CHECK-NEXT:    %or.2 = or i32 %x, %y
++; CHECK-NEXT:    --> %or.2 U: [0,256) S: [0,256)
++; CHECK-NEXT:    %phi = phi i32 [ %or.1, %bb1 ], [ %or.2, %bb2 ]
++; CHECK-NEXT:    --> %phi U: [0,256) S: [0,256)
++; CHECK-NEXT:    %add = add i32 %phi, 1
++; CHECK-NEXT:    --> (1 + %phi)<nuw><nsw> U: [1,257) S: [1,257)
++; CHECK-NEXT:  Determining loop execution counts for: @identical_binops_two_preds_not_select_like
++;
++entry:
++  %x = zext i8 %a to i32
++  %y = zext i8 %b to i32
++  switch i32 %sel, label %exit [
++    i32 1, label %bb1
++    i32 2, label %bb2
++  ]
++
++bb1:
++  %or.1 = or disjoint i32 %x, %y
++  br label %merge
++
++bb2:
++  %or.2 = or i32 %x, %y
++  br label %merge
++
++merge:
++  %phi = phi i32 [ %or.1, %bb1 ], [ %or.2, %bb2 ]
++  %add = add i32 %phi, 1
++  ret i32 %add
++
++exit:
++  ret i32 0
++}
++
++; Same as above, with the phi in a loop.
++define void @identical_binops_in_loop(i8 %a, i8 %b, ptr %p, i32 %n) {
++; CHECK-LABEL: 'identical_binops_in_loop'
++; CHECK-NEXT:  Classifying expressions for: @identical_binops_in_loop
++; CHECK-NEXT:    %x = zext i8 %a to i32
++; CHECK-NEXT:    --> (zext i8 %a to i32) U: [0,256) S: [0,256)
++; CHECK-NEXT:    %y = zext i8 %b to i32
++; CHECK-NEXT:    --> (zext i8 %b to i32) U: [0,256) S: [0,256)
++; CHECK-NEXT:    %iv = phi i32 [ 0, %entry ], [ %iv.next, %latch ]
++; CHECK-NEXT:    --> {0,+,1}<nuw><nsw><%loop> U: [0,-2147483648) S: [0,-2147483648) Exits: (-1 + %n) LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:    %gep = getelementptr inbounds i32, ptr %p, i32 %iv
++; CHECK-NEXT:    --> {%p,+,4}<nuw><%loop> U: full-set S: full-set Exits: ((4 * (zext i32 (-1 + %n) to i64))<nuw><nsw> + %p)<u nuw> LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:    %sel = load i32, ptr %gep, align 4
++; CHECK-NEXT:    --> %sel U: full-set S: full-set Exits: <<Unknown>> LoopDispositions: { %loop: Variant }
++; CHECK-NEXT:    %or.1 = or disjoint i32 %x, %y
++; CHECK-NEXT:    --> ((zext i8 %a to i32) + (zext i8 %b to i32)) U: [0,511) S: [0,511) Exits: ((zext i8 %a to i32) + (zext i8 %b to i32)) LoopDispositions: { %loop: Invariant }
++; CHECK-NEXT:    %or.2 = or i32 %x, %y
++; CHECK-NEXT:    --> %or.2 U: [0,256) S: [0,256) Exits: <<Unknown>> LoopDispositions: { %loop: Variant }
++; CHECK-NEXT:    %or.3 = or i32 %x, %y
++; CHECK-NEXT:    --> %or.3 U: [0,256) S: [0,256) Exits: <<Unknown>> LoopDispositions: { %loop: Variant }
++; CHECK-NEXT:    %phi = phi i32 [ %or.1, %bb1 ], [ %or.2, %bb2 ], [ %or.3, %bb3 ]
++; CHECK-NEXT:    --> %phi U: [0,256) S: [0,256) Exits: <<Unknown>> LoopDispositions: { %loop: Variant }
++; CHECK-NEXT:    %add = add i32 %phi, %iv
++; CHECK-NEXT:    --> ({0,+,1}<nuw><nsw><%loop> + %phi) U: [0,-2147483393) S: [0,-2147483393) Exits: <<Unknown>> LoopDispositions: { %loop: Variant }
++; CHECK-NEXT:    %iv.next = add nuw nsw i32 %iv, 1
++; CHECK-NEXT:    --> {1,+,1}<nuw><nsw><%loop> U: [1,-2147483648) S: [1,-2147483648) Exits: %n LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:  Determining loop execution counts for: @identical_binops_in_loop
++; CHECK-NEXT:  Loop %loop: backedge-taken count is (-1 + %n)
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i32 -1
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is (-1 + %n)
++; CHECK-NEXT:  Loop %loop: Trip multiple is 1
++;
++entry:
++  %x = zext i8 %a to i32
++  %y = zext i8 %b to i32
++  br label %loop
++
++loop:
++  %iv = phi i32 [ 0, %entry ], [ %iv.next, %latch ]
++  %gep = getelementptr inbounds i32, ptr %p, i32 %iv
++  %sel = load i32, ptr %gep
++  switch i32 %sel, label %bb1 [
++    i32 1, label %bb2
++    i32 2, label %bb3
++  ]
++
++bb1:
++  %or.1 = or disjoint i32 %x, %y
++  br label %latch
++
++bb2:
++  %or.2 = or i32 %x, %y
++  br label %latch
++
++bb3:
++  %or.3 = or i32 %x, %y
++  br label %latch
++
++latch:
++  %phi = phi i32 [ %or.1, %bb1 ], [ %or.2, %bb2 ], [ %or.3, %bb3 ]
++  %add = add i32 %phi, %iv
++  store i32 %add, ptr %gep
++  %iv.next = add nuw nsw i32 %iv, 1
++  %ec = icmp eq i32 %iv.next, %n
++  br i1 %ec, label %exit, label %loop
++
++exit:
++  ret void
++}
++
++; Negative test: the incoming values are not identical binary operators, and
++; do not dominate the phi.
++define i32 @different_binops_three_preds(i8 %a, i8 %b, i32 %sel) {
++; CHECK-LABEL: 'different_binops_three_preds'
++; CHECK-NEXT:  Classifying expressions for: @different_binops_three_preds
++; CHECK-NEXT:    %x = zext i8 %a to i32
++; CHECK-NEXT:    --> (zext i8 %a to i32) U: [0,256) S: [0,256)
++; CHECK-NEXT:    %y = zext i8 %b to i32
++; CHECK-NEXT:    --> (zext i8 %b to i32) U: [0,256) S: [0,256)
++; CHECK-NEXT:    %or.1 = or disjoint i32 %x, %y
++; CHECK-NEXT:    --> ((zext i8 %a to i32) + (zext i8 %b to i32)) U: [0,511) S: [0,511)
++; CHECK-NEXT:    %or.2 = or i32 %x, %y
++; CHECK-NEXT:    --> %or.2 U: [0,256) S: [0,256)
++; CHECK-NEXT:    %and.3 = and i32 %x, %y
++; CHECK-NEXT:    --> %and.3 U: [0,256) S: [0,256)
++; CHECK-NEXT:    %phi = phi i32 [ %or.1, %bb1 ], [ %or.2, %bb2 ], [ %and.3, %bb3 ]
++; CHECK-NEXT:    --> %phi U: [-256,256) S: [-256,256)
++; CHECK-NEXT:    %add = add i32 %phi, 1
++; CHECK-NEXT:    --> (1 + %phi)<nsw> U: [-255,257) S: [-255,257)
++; CHECK-NEXT:  Determining loop execution counts for: @different_binops_three_preds
++;
++entry:
++  %x = zext i8 %a to i32
++  %y = zext i8 %b to i32
++  switch i32 %sel, label %bb1 [
++    i32 1, label %bb2
++    i32 2, label %bb3
++  ]
++
++bb1:
++  %or.1 = or disjoint i32 %x, %y
++  br label %merge
++
++bb2:
++  %or.2 = or i32 %x, %y
++  br label %merge
++
++bb3:
++  %and.3 = and i32 %x, %y
++  br label %merge
++
++merge:
++  %phi = phi i32 [ %or.1, %bb1 ], [ %or.2, %bb2 ], [ %and.3, %bb3 ]
++  %add = add i32 %phi, 1
++  ret i32 %add
++}
+ 
+ !0 = !{i32 0, i32 2147483647}
