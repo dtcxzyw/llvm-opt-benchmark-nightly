@@ -205,7 +205,7 @@ _ZNK6google8protobuf8internal11MicroString3GetEv.exit: ; preds = %bb.s
   unreachable
 
 bb.u:                                             ; preds = %_ZNK6google8protobuf8internal11MicroString3GetEv.exit.thread, %_ZNK6google8protobuf8internal11MicroString3GetEv.exit
-  %i.fa = phi ptr [ %i.eq, %_ZNK6google8protobuf8internal11MicroString3GetEv.exit.thread ], [ %i.ex, %_ZNK6google8protobuf8internal11MicroString3GetEv.exit ] ; 10 uses
+  %i.fa = phi ptr [ %i.eq, %_ZNK6google8protobuf8internal11MicroString3GetEv.exit.thread ], [ %i.ex, %_ZNK6google8protobuf8internal11MicroString3GetEv.exit ] ; 8 uses
   %.pn6.i138 = phi ptr [ %.pn6.i.ph, %_ZNK6google8protobuf8internal11MicroString3GetEv.exit.thread ], [ %i.et, %_ZNK6google8protobuf8internal11MicroString3GetEv.exit ] ; 2 uses
   %.pn8.i137 = phi i64 [ %.pn8.i.ph, %_ZNK6google8protobuf8internal11MicroString3GetEv.exit.thread ], [ %i.ew, %_ZNK6google8protobuf8internal11MicroString3GetEv.exit ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #35
@@ -245,7 +245,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v, %._cri
   store i8 0, ptr %i.fj, align 1, !tbaa !214
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #35
   %i.fk = load ptr, ptr %3, align 8, !tbaa !338   ; 6 uses
-  %i.fl = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
+  %i.fl = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
   %i.fm = icmp eq ptr %i.fk, %i.fl
   %i.fn = load ptr, ptr %4, align 8, !tbaa !338   ; 6 uses
   %i.fo = icmp eq ptr %i.fn, %i.fa                ; 2 uses
@@ -292,20 +292,16 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i: ; p
 .thread.i:                                        ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i
   %i.fw = getelementptr inbounds nuw i8, ptr %3, i64 8
   store ptr %i.fn, ptr %3, align 8, !tbaa !338
-  %5 = load i64, ptr %i.fh, align 8, !tbaa !339
-  store i64 %5, ptr %i.fw, align 8, !tbaa !339
-  %6 = load i64, ptr %i.fa, align 8, !tbaa !214
-  store i64 %6, ptr %i.fl, align 8, !tbaa !214
+  %5 = load <2 x i64>, ptr %i.fh, align 8, !tbaa !214
+  store <2 x i64> %5, ptr %i.fw, align 8, !tbaa !214
   br label %bb.ad
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i
   %i.fx = load i64, ptr %i.fl, align 8, !tbaa !214
   store ptr %i.fn, ptr %3, align 8, !tbaa !338
-  %7 = load i64, ptr %i.fh, align 8, !tbaa !339
   %i.fy = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 %7, ptr %i.fy, align 8, !tbaa !339
-  %8 = load i64, ptr %i.fa, align 8, !tbaa !214
-  store i64 %8, ptr %i.fl, align 8, !tbaa !214
+  %6 = load <2 x i64>, ptr %i.fh, align 8, !tbaa !214
+  store <2 x i64> %6, ptr %i.fy, align 8, !tbaa !214
   %.not.i111 = icmp eq ptr %i.fk, null
   br i1 %.not.i111, label %bb.ad, label %bb.ac
 

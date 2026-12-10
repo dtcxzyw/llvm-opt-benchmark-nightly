@@ -205,7 +205,7 @@ bb.t:                                             ; preds = %bb.a, %.loopexit, %
 define linkonce_odr dso_local noundef nonnull align 8 dereferenceable(25) ptr @_ZN5Eigen8internal24sparse_matrix_block_implINS_12SparseMatrixIdLi0EiEELin1ELi1EEaSINS_13CwiseBinaryOpINS0_20scalar_difference_opIddEEKNS_5BlockIS3_Lin1ELi1ELb1EEEKNS6_INS0_17scalar_product_opIddEEKNS_14CwiseNullaryOpINS0_18scalar_constant_opIdEEKNS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEEEKNS9_IKS3_Lin1ELi1ELb1EEEEEEEEERSA_RKNS_16SparseMatrixBaseIT_EE(ptr noundef nonnull align 8 dereferenceable(25) %0, ptr noundef nonnull align 1 dereferenceable(1) %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"class.Eigen::Ref.1048", align 8   ; 21 uses
-  %3 = alloca %"class.Eigen::internal::CompressedStorage", align 8 ; 15 uses
+  %3 = alloca %"class.Eigen::internal::CompressedStorage", align 16 ; 15 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !278, !nonnull !144, !align !173 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #33
@@ -288,7 +288,7 @@ bb.f:                                             ; preds = %bb.e
   %i.ap = load i64, ptr %i.ao, align 8, !tbaa !179
   %i.aq = sub nsw i64 %i.k, %i.w                  ; 2 uses
   %i.ar = add i64 %i.aq, %i.ap
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %3, i8 0, i64 32, i1 false), !tbaa !28
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %3, i8 0, i64 32, i1 false), !tbaa !28
   invoke void @_ZN5Eigen8internal17CompressedStorageIdiE6resizeEld(ptr noundef nonnull align 8 dereferenceable(32) %3, i64 noundef %i.ar, double noundef 0.000000e+00)
           to label %bb.g unwind label %bb.o
 
@@ -305,7 +305,7 @@ bb.h:                                             ; preds = %bb.g
   %i.au = load ptr, ptr %i.a, align 8, !tbaa !278, !nonnull !144, !align !173
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 40
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !134
-  %i.ax = load ptr, ptr %3, align 8, !tbaa !134
+  %i.ax = load ptr, ptr %3, align 16, !tbaa !134
   call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.ax, ptr align 8 %i.aw, i64 %.idx112, i1 false)
   %i.ay = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %.idx113 = shl nsw i64 %i.r, 2
@@ -317,7 +317,7 @@ bb.h:                                             ; preds = %bb.g
   br label %_ZN5Eigen8internal10smart_copyIiEEvPKT_S4_PS2_.exit
 
 _ZN5Eigen8internal10smart_copyIiEEvPKT_S4_PS2_.exit: ; preds = %.thread, %bb.h
-  %i.bd = phi ptr [ %i.at, %.thread ], [ %i.ay, %bb.h ] ; 5 uses
+  %i.bd = phi ptr [ %i.at, %.thread ], [ %i.ay, %bb.h ] ; 4 uses
   %cond = icmp eq i32 %i.j, 0
   br i1 %cond, label %bb.i, label %_ZN5Eigen8internal10smart_copyIdEEvPKT_S4_PS2_.exit101
 
@@ -326,7 +326,7 @@ _ZN5Eigen8internal10smart_copyIdEEvPKT_S4_PS2_.exit101: ; preds = %_ZN5Eigen8int
   %i.be = getelementptr inbounds nuw i8, ptr %2, i64 48
   %i.bf = load ptr, ptr %i.be, align 8, !tbaa !1362
   %i.bg = getelementptr inbounds [8 x i8], ptr %i.bf, i64 %i.am
-  %i.bh = load ptr, ptr %3, align 8, !tbaa !134
+  %i.bh = load ptr, ptr %3, align 16, !tbaa !134
   %i.bi = getelementptr inbounds [8 x i8], ptr %i.bh, i64 %i.r
   call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.bi, ptr align 8 %i.bg, i64 %.idx114, i1 false)
   %.idx115 = shl nsw i64 %i.k, 2
@@ -347,7 +347,7 @@ bb.j:                                             ; preds = %bb.i
   %i.bq = load ptr, ptr %i.bo, align 8, !tbaa !134
   %.idx117 = shl nsw i64 %i.v, 3
   %i.br = getelementptr inbounds i8, ptr %i.bq, i64 %.idx117
-  %i.bs = load ptr, ptr %3, align 8, !tbaa !134
+  %i.bs = load ptr, ptr %3, align 16, !tbaa !134
   %i.bt = getelementptr inbounds [8 x i8], ptr %i.bs, i64 %i.r
   %i.bu = getelementptr inbounds [8 x i8], ptr %i.bt, i64 %i.k
   %i.bv = sub nsw i64 %i.ab, %i.v
@@ -380,20 +380,18 @@ _ZN5Eigen8internal10smart_copyIiEEvPKT_S4_PS2_.exit104: ; preds = %bb.i, %bb.j
 
 bb.k:                                             ; preds = %_ZN5Eigen8internal10smart_copyIiEEvPKT_S4_PS2_.exit104
   %i.cm = load ptr, ptr %i.bo, align 8, !tbaa !176 ; 3 uses
-  %4 = load ptr, ptr %3, align 8, !tbaa !176
-  store ptr %4, ptr %i.bo, align 8, !tbaa !176
-  store ptr %i.cm, ptr %3, align 8, !tbaa !176
-  %i.cn = getelementptr inbounds nuw i8, ptr %i.b, i64 48 ; 2 uses
+  %i.cn = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   %i.co = load ptr, ptr %i.cn, align 8, !tbaa !167 ; 2 uses
-  %5 = load ptr, ptr %i.bd, align 8, !tbaa !167
-  store ptr %5, ptr %i.cn, align 8, !tbaa !167
+  %4 = load <2 x ptr>, ptr %3, align 16, !tbaa !168
+  store ptr %i.cm, ptr %3, align 16, !tbaa !176
+  store <2 x ptr> %4, ptr %i.bo, align 8, !tbaa !168
   store ptr %i.co, ptr %i.bd, align 8, !tbaa !167
   %i.cp = getelementptr inbounds nuw i8, ptr %i.b, i64 56 ; 2 uses
   %i.cq = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  %i.cr = load <2 x i64>, ptr %i.cq, align 8, !tbaa !97
+  %i.cr = load <2 x i64>, ptr %i.cq, align 16, !tbaa !97
   %i.cs = load <2 x i64>, ptr %i.cp, align 8, !tbaa !97
   store <2 x i64> %i.cr, ptr %i.cp, align 8, !tbaa !97
-  store <2 x i64> %i.cs, ptr %i.cq, align 8, !tbaa !97
+  store <2 x i64> %i.cs, ptr %i.cq, align 16, !tbaa !97
   %i.ct = icmp eq ptr %i.cm, null
   br i1 %i.ct, label %bb.m, label %bb.l
 

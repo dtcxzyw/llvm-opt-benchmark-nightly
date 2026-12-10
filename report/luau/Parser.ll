@@ -205,7 +205,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.bw, %bb.a
-  %.sroa.14286.0 = phi i64 [ 0, %bb.a ], [ %i.hu, %bb.bw ] ; 12 uses
+  %.sroa.14286.0 = phi i64 [ 0, %bb.a ], [ %i.hu, %bb.bw ] ; 9 uses
   %.sroa.14274.0 = phi i64 [ 0, %bb.a ], [ %.sroa.14274.1, %bb.bw ] ; 2 uses
   %.sroa.14.0 = phi i64 [ 0, %bb.a ], [ %.sroa.14.1, %bb.bw ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #34
@@ -608,7 +608,7 @@ _ZNSt6vectorIN4Luau8AstArrayIcEESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cx
   br label %bb.y
 
 bb.y:                                             ; preds = %_ZNSt6vectorIN4Luau8AstArrayIcEESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i91, %bb.v
-  %i.hu = add i64 %.sroa.14286.0, 1               ; 12 uses
+  %i.hu = add i64 %.sroa.14286.0, 1               ; 18 uses
   %i.hv = load i32, ptr %2, align 8, !tbaa !119
   %i.hw = and i32 %i.hv, -2
   %or.cond = icmp eq i32 %i.hw, 268
@@ -927,12 +927,11 @@ bb.be:                                            ; preds = %.critedge
           to label %.lr.ph.i.i121.preheader unwind label %bb.bh ; 4 uses
 
 .lr.ph.i.i121.preheader:                          ; preds = %.lr.ph.preheader.i.i120
-  %16 = add i64 %.sroa.14286.0, 1                 ; 2 uses
   %i.lb = icmp eq i64 %.sroa.14286.0, 0
   br i1 %i.lb, label %.lr.ph.i.i121.epil.preheader, label %.lr.ph.i.i121.preheader.new
 
 .lr.ph.i.i121.preheader.new:                      ; preds = %.lr.ph.i.i121.preheader
-  %unroll_iter = and i64 %16, -2
+  %unroll_iter = and i64 %i.hu, -2
   br label %.lr.ph.i.i121
 
 .lr.ph.i.i121:                                    ; preds = %.lr.ph.i.i121, %.lr.ph.i.i121.preheader.new
@@ -957,7 +956,7 @@ bb.be:                                            ; preds = %.critedge
 
 .lr.ph.i.i121.epil.preheader:                     ; preds = %.lr.ph.preheader.i.i126.unr-lcssa, %.lr.ph.i.i121.preheader
   %.010.i.i122.epil.init = phi i64 [ 0, %.lr.ph.i.i121.preheader ], [ %i.lh, %.lr.ph.preheader.i.i126.unr-lcssa ] ; 2 uses
-  %lcmp.mod749 = trunc i64 %16 to i1
+  %lcmp.mod749 = trunc i64 %i.hu to i1
   call void @llvm.assume(i1 %lcmp.mod749)
   %i.lj = getelementptr inbounds nuw [16 x i8], ptr %i.la, i64 %.010.i.i122.epil.init
   %i.lk = getelementptr inbounds nuw [16 x i8], ptr %i.kx, i64 %.010.i.i122.epil.init
@@ -978,8 +977,7 @@ bb.be:                                            ; preds = %.critedge
           to label %.lr.ph.i.i127.preheader unwind label %bb.bn ; 10 uses
 
 .lr.ph.i.i127.preheader:                          ; preds = %.lr.ph.preheader.i.i126
-  %17 = add i64 %.sroa.14286.0, 1                 ; 3 uses
-  %min.iters.check634 = icmp ult i64 %17, 14
+  %min.iters.check634 = icmp ult i64 %i.hu, 14
   br i1 %min.iters.check634, label %.lr.ph.i.i127.preheader703, label %vector.memcheck635
 
 vector.memcheck635:                               ; preds = %.lr.ph.i.i127.preheader
@@ -991,7 +989,7 @@ vector.memcheck635:                               ; preds = %.lr.ph.i.i127.prehe
   br i1 %diff.check636, label %.lr.ph.i.i127.preheader703, label %vector.ph637
 
 vector.ph637:                                     ; preds = %vector.memcheck635
-  %n.vec638 = and i64 %17, -4                     ; 3 uses
+  %n.vec638 = and i64 %i.hu, -4                   ; 3 uses
   br label %vector.body639
 
 vector.body639:                                   ; preds = %vector.body639, %vector.ph637
@@ -1009,14 +1007,13 @@ vector.body639:                                   ; preds = %vector.body639, %ve
   br i1 %i.ma, label %middle.block644, label %vector.body639, !llvm.loop !1098
 
 middle.block644:                                  ; preds = %vector.body639
-  %cmp.n645 = icmp eq i64 %17, %n.vec638
+  %cmp.n645 = icmp eq i64 %i.hu, %n.vec638
   br i1 %cmp.n645, label %.loopexit306, label %.lr.ph.i.i127.preheader703
 
 .lr.ph.i.i127.preheader703:                       ; preds = %vector.memcheck635, %.lr.ph.i.i127.preheader, %middle.block644
   %.010.i.i128.ph = phi i64 [ 0, %vector.memcheck635 ], [ 0, %.lr.ph.i.i127.preheader ], [ %n.vec638, %middle.block644 ] ; 3 uses
-  %18 = add i64 %.sroa.14286.0, 1
   %i.mb = sub i64 %.sroa.14286.0, %.010.i.i128.ph
-  %xtraiter750 = and i64 %18, 3                   ; 2 uses
+  %xtraiter750 = and i64 %i.hu, 3                 ; 2 uses
   %lcmp.mod751.not = icmp eq i64 %xtraiter750, 0
   br i1 %lcmp.mod751.not, label %.lr.ph.i.i127.prol.loopexit, label %.lr.ph.i.i127.prol
 

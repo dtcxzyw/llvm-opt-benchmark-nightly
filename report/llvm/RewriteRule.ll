@@ -204,14 +204,14 @@ bb.a:
   br i1 %.not.i.i.not.i, label %_ZNSt8functionIFN4llvm8ExpectedINS0_11SmallVectorIN5clang11transformer4EditELj1EEEEERKNS3_12ast_matchers11MatchFinder11MatchResultEEEC2EOSE_.exit.thread, label %bb.b
 
 _ZNSt8functionIFN4llvm8ExpectedINS0_11SmallVectorIN5clang11transformer4EditELj1EEEEERKNS3_12ast_matchers11MatchFinder11MatchResultEEEC2EOSE_.exit.thread: ; preds = %bb.a
-  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, i8 0, i64 24, i1 false), !alias.scope !696
   store ptr %i.b, ptr %i.e, align 8, !tbaa !58, !alias.scope !696
   br label %_ZN5clang11transformer6detail11injectEditsESt8functionIFN4llvm8ExpectedINS3_11SmallVectorINS0_4EditELj1EEEEERKNS_12ast_matchers11MatchFinder11MatchResultEEE.exit
 
 bb.b:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false), !tbaa !55
-  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 24
   store ptr %i.b, ptr %i.f, align 8, !tbaa !58, !alias.scope !697
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, ptr noundef nonnull align 8 dereferenceable(16) %1, i64 16, i1 false), !tbaa.struct !73
@@ -219,7 +219,6 @@ bb.b:                                             ; preds = %bb.a
   br label %_ZN5clang11transformer6detail11injectEditsESt8functionIFN4llvm8ExpectedINS3_11SmallVectorINS0_4EditELj1EEEEERKNS_12ast_matchers11MatchFinder11MatchResultEEE.exit
 
 _ZN5clang11transformer6detail11injectEditsESt8functionIFN4llvm8ExpectedINS3_11SmallVectorINS0_4EditELj1EEEEERKNS_12ast_matchers11MatchFinder11MatchResultEEE.exit: ; preds = %_ZNSt8functionIFN4llvm8ExpectedINS0_11SmallVectorIN5clang11transformer4EditELj1EEEEERKNS3_12ast_matchers11MatchFinder11MatchResultEEEC2EOSE_.exit.thread, %bb.b
-  %7 = phi ptr [ %i.e, %_ZNSt8functionIFN4llvm8ExpectedINS0_11SmallVectorIN5clang11transformer4EditELj1EEEEERKNS3_12ast_matchers11MatchFinder11MatchResultEEEC2EOSE_.exit.thread ], [ %i.f, %bb.b ]
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 2 uses
   %i.i = load i32, ptr %2, align 8, !tbaa !70     ; 2 uses
   store i32 %i.i, ptr %6, align 8, !tbaa !70
@@ -336,7 +335,7 @@ _ZN5clang11transformer6detail11injectEditsENS0_7ASTEditE.exit: ; preds = %_ZNSt8
   %i.ba = load i32, ptr %i.ay, align 8, !tbaa !53
   %i.bb = load ptr, ptr %4, align 8, !tbaa !52
   %i.bc = zext i32 %i.ba to i64
-  %i.bd = getelementptr inbounds nuw [32 x i8], ptr %i.bb, i64 %i.bc ; 6 uses
+  %i.bd = getelementptr inbounds nuw [32 x i8], ptr %i.bb, i64 %i.bc ; 5 uses
   %i.be = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.bd, i8 0, i64 32, i1 false)
   %i.bf = load ptr, ptr %i.be, align 8, !tbaa !59 ; 2 uses
@@ -344,13 +343,10 @@ _ZN5clang11transformer6detail11injectEditsENS0_7ASTEditE.exit: ; preds = %_ZNSt8
   br i1 %.not.i.i.not.i.i.i.i.i.i.i.i.i, label %_ZSt10_ConstructISt8functionIFN4llvm8ExpectedINS1_11SmallVectorIN5clang11transformer4EditELj1EEEEERKNS4_12ast_matchers11MatchFinder11MatchResultEEEJRKSF_EEvPT_DpOT0_.exit.i.i.i.i.i.i.i, label %bb.g
 
 bb.g:                                             ; preds = %_ZN5clang11transformer6detail11injectEditsENS0_7ASTEditE.exit
-  %8 = getelementptr inbounds nuw i8, ptr %i.bd, i64 24
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bd, i64 16
   %i.bh = call noundef zeroext i1 %i.bf(ptr noundef nonnull align 8 dereferenceable(32) %i.bd, ptr noundef nonnull align 8 dereferenceable(32) %5, i32 noundef 2) #18, !inline_history !694 ; 0 uses
-  %9 = load ptr, ptr %7, align 8, !tbaa !58
-  store ptr %9, ptr %8, align 8, !tbaa !58
-  %10 = load ptr, ptr %i.be, align 8, !tbaa !59
-  store ptr %10, ptr %i.bg, align 8, !tbaa !59
+  %7 = load <2 x ptr>, ptr %i.be, align 8, !tbaa !55
+  store <2 x ptr> %7, ptr %i.bg, align 8, !tbaa !55
   br label %_ZSt10_ConstructISt8functionIFN4llvm8ExpectedINS1_11SmallVectorIN5clang11transformer4EditELj1EEEEERKNS4_12ast_matchers11MatchFinder11MatchResultEEEJRKSF_EEvPT_DpOT0_.exit.i.i.i.i.i.i.i
 
 _ZSt10_ConstructISt8functionIFN4llvm8ExpectedINS1_11SmallVectorIN5clang11transformer4EditELj1EEEEERKNS4_12ast_matchers11MatchFinder11MatchResultEEEJRKSF_EEvPT_DpOT0_.exit.i.i.i.i.i.i.i: ; preds = %bb.g, %_ZN5clang11transformer6detail11injectEditsENS0_7ASTEditE.exit

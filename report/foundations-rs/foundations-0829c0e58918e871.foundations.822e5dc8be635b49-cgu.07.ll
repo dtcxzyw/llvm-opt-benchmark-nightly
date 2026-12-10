@@ -204,13 +204,9 @@ bb.e:                                             ; preds = %bb.a
 bb.f:                                             ; preds = %.thread, %bb.e
   %i.k = phi ptr [ %i.h, %.thread ], [ %i.j, %bb.e ]
   %i.l = phi ptr [ %i.g, %.thread ], [ %i.i, %bb.e ] ; 2 uses
-  %3 = load ptr, ptr %i.l, align 8, !dbg !15024, !noalias !15017, !nonnull !519, !noundef !519
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 24, !dbg !15024
-  %5 = load ptr, ptr %4, align 8, !dbg !15024, !noalias !15017, !nonnull !519, !align !543, !noundef !519
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 32, !dbg !15024
-  store ptr %3, ptr %i.m, align 8, !dbg !15024, !noalias !15017
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 40, !dbg !15024
-  store ptr %5, ptr %6, align 8, !dbg !15024, !noalias !15017
+  %3 = load <2 x ptr>, ptr %i.l, align 8, !dbg !15024, !noalias !15017
+  store <2 x ptr> %3, ptr %i.m, align 8, !dbg !15024, !noalias !15017
   br label %bb.i, !dbg !15025
 
 bb.g:                                             ; preds = %bb.e
@@ -449,13 +445,9 @@ bb.e:                                             ; preds = %bb.a
 bb.f:                                             ; preds = %.thread, %bb.e
   %i.l = phi ptr [ %i.i, %.thread ], [ %i.k, %bb.e ]
   %i.m = phi ptr [ %i.h, %.thread ], [ %i.j, %bb.e ] ; 2 uses
-  %3 = load ptr, ptr %i.m, align 8, !dbg !15104, !noalias !15094, !nonnull !519, !noundef !519
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 24, !dbg !15104
-  %5 = load ptr, ptr %4, align 8, !dbg !15104, !noalias !15094, !nonnull !519, !align !543, !noundef !519
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 32, !dbg !15104
-  store ptr %3, ptr %i.n, align 8, !dbg !15104, !noalias !15094
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 40, !dbg !15104
-  store ptr %5, ptr %6, align 8, !dbg !15104, !noalias !15094
+  %3 = load <2 x ptr>, ptr %i.m, align 8, !dbg !15104, !noalias !15094
+  store <2 x ptr> %3, ptr %i.n, align 8, !dbg !15104, !noalias !15094
   br label %bb.i, !dbg !15105
 
 bb.g:                                             ; preds = %bb.e

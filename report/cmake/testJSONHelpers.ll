@@ -204,7 +204,7 @@ bb.a:
   %1 = alloca %class.anon.18, align 8             ; 9 uses
   %2 = alloca %"class.std::function.6", align 8   ; 12 uses
   %3 = alloca %class.anon.106, align 8            ; 17 uses
-  %4 = alloca %"class.std::function.6", align 8   ; 17 uses
+  %4 = alloca %"class.std::function.6", align 8   ; 15 uses
   %5 = alloca %"class.std::function.6", align 8   ; 12 uses
   %6 = alloca %"class.std::function.6", align 8   ; 12 uses
   %7 = alloca %class.anon.102, align 8            ; 17 uses
@@ -607,8 +607,7 @@ __cxx_global_var_init.16.exit:                    ; preds = %bb.dk, %bb.dl
 
 _ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.thread.i: ; preds = %__cxx_global_var_init.16.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
-  %22 = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.lh = getelementptr inbounds nuw i8, ptr %4, i64 24
+  %i.lh = getelementptr inbounds nuw i8, ptr %4, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %4, i8 0, i64 32, i1 false)
   br label %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i.i68
 
@@ -639,8 +638,7 @@ _ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5V
   %i.lp = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZN12_GLOBAL__N_112StringHelperB5cxx11E, i64 16), align 8, !tbaa !42 ; 2 uses
   store <2 x ptr> %i.lo, ptr %i.lf, align 8, !tbaa !38
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
-  %23 = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
-  %i.lq = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
+  %i.lq = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %4, i8 0, i64 32, i1 false)
   %.not.i.i.not.i.i.i63 = icmp eq ptr %i.lp, null
   br i1 %.not.i.i.not.i.i.i63, label %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i.i68, label %bb.du
@@ -652,13 +650,13 @@ bb.du:                                            ; preds = %_ZNSt8functionIFbRN
 bb.dv:                                            ; preds = %bb.du
   %i.ls = load <2 x ptr>, ptr %i.lf, align 8, !tbaa !38
   %i.lt = load ptr, ptr %i.lf, align 8, !tbaa !42
-  store <2 x ptr> %i.ls, ptr %23, align 8, !tbaa !38
+  store <2 x ptr> %i.ls, ptr %i.lq, align 8, !tbaa !38
   br label %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i.i68
 
 bb.dw:                                            ; preds = %bb.du
   %i.lu = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.lv = load ptr, ptr %23, align 8, !tbaa !42   ; 2 uses
+  %i.lv = load ptr, ptr %i.lq, align 8, !tbaa !42 ; 2 uses
   %.not.i.i.i.i64 = icmp eq ptr %i.lv, null
   br i1 %.not.i.i.i.i64, label %.body.i65, label %bb.dx
 
@@ -674,8 +672,7 @@ bb.dy:                                            ; preds = %bb.dx
   unreachable
 
 _ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i.i68: ; preds = %bb.dv, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i62, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.thread.i
-  %i.lz = phi ptr [ %i.lq, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i62 ], [ %i.lq, %bb.dv ], [ %i.lh, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.thread.i ]
-  %24 = phi ptr [ %23, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i62 ], [ %23, %bb.dv ], [ %22, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.thread.i ] ; 4 uses
+  %i.lz = phi ptr [ %i.lq, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i62 ], [ %i.lq, %bb.dv ], [ %i.lh, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.thread.i ] ; 4 uses
   %i.ma = phi ptr [ null, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i62 ], [ %i.lt, %bb.dv ], [ null, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.thread.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #21
   %i.mb = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
@@ -691,7 +688,7 @@ bb.dz:                                            ; preds = %_ZNSt8functionIFbRN
 bb.ea:                                            ; preds = %bb.dz
   %i.me = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @_ZN12_GLOBAL__N_113ErrorMessages10InvalidMapE, i64 16), align 8, !tbaa !38
   store <2 x ptr> %i.me, ptr %i.mb, align 8, !tbaa !38
-  %.pre.i.i = load ptr, ptr %24, align 8, !tbaa !42
+  %.pre.i.i = load ptr, ptr %i.lz, align 8, !tbaa !42
   br label %_ZNSt8functionIFvPKN4Json5ValueEP11cmJSONStateEEC2ERKS7_.exit.i.i.i
 
 bb.eb:                                            ; preds = %bb.dz
@@ -716,7 +713,7 @@ _ZNSt8functionIFvPKN4Json5ValueEP11cmJSONStateEEC2ERKS7_.exit.i.i.i: ; preds = %
   %i.mk = phi ptr [ %.pre.i.i, %bb.ea ], [ %i.ma, %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i.i68 ] ; 2 uses
   %i.ml = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 5 uses
   %i.mm = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 4 uses
-  %i.mn = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 2 uses
+  %i.mn = getelementptr inbounds nuw i8, ptr %3, i64 56
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ml, i8 0, i64 32, i1 false)
   %.not.i.i.not.i4.i.i.i = icmp eq ptr %i.mk, null
   br i1 %.not.i.i.not.i4.i.i.i, label %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i.i.i, label %bb.ee
@@ -726,10 +723,8 @@ bb.ee:                                            ; preds = %_ZNSt8functionIFvPK
           to label %bb.ef unwind label %bb.eg, !inline_history !590 ; 0 uses
 
 bb.ef:                                            ; preds = %bb.ee
-  %25 = load ptr, ptr %i.lz, align 8, !tbaa !45
-  store ptr %25, ptr %i.mn, align 8, !tbaa !45
-  %26 = load ptr, ptr %24, align 8, !tbaa !42
-  store ptr %26, ptr %i.mm, align 8, !tbaa !42
+  %22 = load <2 x ptr>, ptr %i.lz, align 8, !tbaa !38
+  store <2 x ptr> %22, ptr %i.mm, align 8, !tbaa !38
   br label %_ZNSt8functionIFbRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKN4Json5ValueEP11cmJSONStateEEC2ERKSE_.exit.i.i.i
 
 bb.eg:                                            ; preds = %bb.ee
@@ -879,7 +874,7 @@ _ZNSt14_Function_baseD2Ev.exit.i3.i.i:            ; preds = %.body9.i.i.i, %bb.e
 
 bb.ew:                                            ; preds = %bb.es, %_ZNSt14_Function_baseD2Ev.exit.i12.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #21
-  %i.nx = load ptr, ptr %24, align 8, !tbaa !42   ; 2 uses
+  %i.nx = load ptr, ptr %i.lz, align 8, !tbaa !42 ; 2 uses
   %.not.i.i1.i71 = icmp eq ptr %i.nx, null
   br i1 %.not.i.i1.i71, label %bb.fb, label %bb.ex
 
@@ -896,7 +891,7 @@ bb.ey:                                            ; preds = %bb.ex
 
 .body.i.i69:                                      ; preds = %_ZNSt14_Function_baseD2Ev.exit.i3.i.i, %bb.ec, %bb.eb
   %eh.lpad-body.i.i = phi { ptr, i32 } [ %i.mf, %bb.eb ], [ %.pn.i.i.i, %_ZNSt14_Function_baseD2Ev.exit.i3.i.i ], [ %i.mf, %bb.ec ] ; 2 uses
-  %i.ob = load ptr, ptr %24, align 8, !tbaa !42   ; 2 uses
+  %i.ob = load ptr, ptr %i.lz, align 8, !tbaa !42 ; 2 uses
   %.not.i4.i.i = icmp eq ptr %i.ob, null
   br i1 %.not.i4.i.i, label %.body.i65, label %bb.ez
 

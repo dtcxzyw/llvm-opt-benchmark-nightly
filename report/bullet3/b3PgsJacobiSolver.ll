@@ -204,9 +204,6 @@ bb.n:                                             ; preds = %bb.m
   %i.mc = getelementptr inbounds nuw i8, ptr %i.g, i64 136
   %i.md = load float, ptr %i.mc, align 8, !tbaa !19
   %i.me = fmul float %i.mb, %i.md
-  %13 = load float, ptr %i.ft, align 16, !tbaa !19
-  %14 = getelementptr inbounds nuw i8, ptr %3, i64 68
-  %15 = load float, ptr %14, align 4, !tbaa !19
   %i.mf = getelementptr inbounds nuw i8, ptr %3, i64 72
   %i.mg = load float, ptr %i.mf, align 8, !tbaa !19
   %i.mh = load float, ptr %i.kj, align 4, !tbaa !72
@@ -227,23 +224,22 @@ bb.n:                                             ; preds = %bb.m
   %i.mw = fmul <2 x float> %i.mu, %i.mv
   %i.mx = load <2 x float>, ptr %i.mo, align 16, !tbaa !19
   %i.my = fadd <2 x float> %i.mw, %i.mx
-  store <2 x float> %i.my, ptr %i.mo, align 16, !tbaa !19
   %i.mz = getelementptr inbounds nuw i8, ptr %i.g, i64 72 ; 2 uses
   %i.na = load float, ptr %i.mz, align 8, !tbaa !19
   %i.nb = fadd float %i.mn, %i.na
-  store float %i.nb, ptr %i.mz, align 8, !tbaa !19
   %i.nc = getelementptr inbounds nuw i8, ptr %i.g, i64 96
   %i.nd = getelementptr inbounds nuw i8, ptr %i.g, i64 104
   %i.ne = load float, ptr %i.nd, align 8, !tbaa !19
   %i.nf = fmul float %i.ne, %i.mi
   %i.ng = getelementptr inbounds nuw i8, ptr %i.g, i64 80 ; 2 uses
-  %i.nh = load <2 x float>, ptr %i.nc, align 16, !tbaa !19
-  %16 = fmul <2 x float> %i.nh, %i.mt
-  %i.ni = load <2 x float>, ptr %i.ng, align 16, !tbaa !19
-  %17 = insertelement <2 x float> poison, float %13, i64 0
-  %18 = insertelement <2 x float> %17, float %15, i64 1
-  %i.nj = fmul <2 x float> %18, %16
-  %i.nk = fsub <2 x float> %i.ni, %i.nj
+  %i.nh = load <2 x float>, ptr %i.ft, align 16, !tbaa !19
+  store <2 x float> %i.my, ptr %i.mo, align 16, !tbaa !19
+  store float %i.nb, ptr %i.mz, align 8, !tbaa !19
+  %i.ni = load <2 x float>, ptr %i.nc, align 16, !tbaa !19
+  %13 = fmul <2 x float> %i.ni, %i.mt
+  %14 = load <2 x float>, ptr %i.ng, align 16, !tbaa !19
+  %i.nj = fmul <2 x float> %i.nh, %13
+  %i.nk = fsub <2 x float> %14, %i.nj
   store <2 x float> %i.nk, ptr %i.ng, align 16, !tbaa !19
   %i.nl = getelementptr inbounds nuw i8, ptr %i.g, i64 88 ; 2 uses
   %i.nm = load float, ptr %i.nl, align 8, !tbaa !19

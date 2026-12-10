@@ -205,8 +205,7 @@ _RINvYINtNtNtCs1xwejQucwHj_5alloc3vec5drain5DrainhENtNtNtNtCs3oUPovFnLWP_4core4i
   br i1 %i.ew, label %bb.ap, label %.loopexit.i.i.i
 
 bb.ap:                                            ; preds = %_RINvYINtNtNtCs1xwejQucwHj_5alloc3vec5drain5DrainhENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator8try_folduNCINvMNtNtBU_3ops9try_traitINtB1X_17NeverShortCircuituE10wrap_mut_2uhNCINvNvBM_8for_each4callhINvNtBU_3mem4drophEE0E0B2i_ECs5PEMdK7bMAG_12typst_syntax.exit.i.i.thread.i, %_RINvYINtNtNtCs1xwejQucwHj_5alloc3vec5drain5DrainhENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator8try_folduNCINvMNtNtBU_3ops9try_traitINtB1X_17NeverShortCircuituE10wrap_mut_2uhNCINvNvBM_8for_each4callhINvNtBU_3mem4drophEE0E0B2i_ECs5PEMdK7bMAG_12typst_syntax.exit.i.i.i
-  %.sroa.46.084.i = phi ptr [ %.sroa.46.077.i, %_RINvYINtNtNtCs1xwejQucwHj_5alloc3vec5drain5DrainhENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator8try_folduNCINvMNtNtBU_3ops9try_traitINtB1X_17NeverShortCircuituE10wrap_mut_2uhNCINvNvBM_8for_each4callhINvNtBU_3mem4drophEE0E0B2i_ECs5PEMdK7bMAG_12typst_syntax.exit.i.i.thread.i ], [ %.sroa.46.0.i, %_RINvYINtNtNtCs1xwejQucwHj_5alloc3vec5drain5DrainhENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator8try_folduNCINvMNtNtBU_3ops9try_traitINtB1X_17NeverShortCircuituE10wrap_mut_2uhNCINvNvBM_8for_each4callhINvNtBU_3mem4drophEE0E0B2i_ECs5PEMdK7bMAG_12typst_syntax.exit.i.i.i ] ; 2 uses
-  %.sroa.46.084.i175 = ptrtoaddr ptr %.sroa.46.084.i to i64
+  %.sroa.46.084.i = phi ptr [ %.sroa.46.077.i, %_RINvYINtNtNtCs1xwejQucwHj_5alloc3vec5drain5DrainhENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator8try_folduNCINvMNtNtBU_3ops9try_traitINtB1X_17NeverShortCircuituE10wrap_mut_2uhNCINvNvBM_8for_each4callhINvNtBU_3mem4drophEE0E0B2i_ECs5PEMdK7bMAG_12typst_syntax.exit.i.i.thread.i ], [ %.sroa.46.0.i, %_RINvYINtNtNtCs1xwejQucwHj_5alloc3vec5drain5DrainhENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator8try_folduNCINvMNtNtBU_3ops9try_traitINtB1X_17NeverShortCircuituE10wrap_mut_2uhNCINvNvBM_8for_each4callhINvNtBU_3mem4drophEE0E0B2i_ECs5PEMdK7bMAG_12typst_syntax.exit.i.i.i ]
   tail call void @llvm.experimental.noalias.scope.decl(metadata !6222)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !6223)
   %i.ex = load i64, ptr %i.eh, align 8, !range !34, !alias.scope !6224, !noalias !6225, !noundef !20
@@ -227,17 +226,16 @@ _RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE7reserveCs5PEMdK7bMAG_12typst_synta
 iter.check:                                       ; preds = %_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE7reserveCs5PEMdK7bMAG_12typst_syntax.exit.i.i.i.i.i, %_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE7reserveCs5PEMdK7bMAG_12typst_syntax.exit.i.i.i.i.thread.i
   %i.fa = phi i64 [ %.pre.i.i.i.i.i, %_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE7reserveCs5PEMdK7bMAG_12typst_syntax.exit.i.i.i.i.thread.i ], [ %1, %_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE7reserveCs5PEMdK7bMAG_12typst_syntax.exit.i.i.i.i.i ] ; 5 uses
   %i.fb = phi ptr [ %.pre51.i, %_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE7reserveCs5PEMdK7bMAG_12typst_syntax.exit.i.i.i.i.thread.i ], [ %i.eo, %_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE7reserveCs5PEMdK7bMAG_12typst_syntax.exit.i.i.i.i.i ] ; 3 uses
-  %6 = sub i64 %.sroa.46.084.i175, %i.a           ; 7 uses
-  %min.iters.check177.a = icmp ult i64 %6, 8
+  %min.iters.check177.a = icmp ult i64 %4, 8
   br i1 %min.iters.check177.a, label %.lr.ph.i.i.i.i.i.i.i.i.i.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
-  %min.iters.check178 = icmp ult i64 %6, 32
+  %min.iters.check178 = icmp ult i64 %4, 32
   br i1 %min.iters.check178, label %vec.epilog.ph, label %vector.ph179
 
 vector.ph179:                                     ; preds = %vector.main.loop.iter.check
-  %i.fc = and i64 %6, 24
-  %n.vec180 = and i64 %6, -32                     ; 5 uses
+  %i.fc = and i64 %4, 24
+  %n.vec180 = and i64 %4, -32                     ; 5 uses
   %i.fd = add i64 %i.fa, %n.vec180                ; 2 uses
   %i.fe = getelementptr i8, ptr %3, i64 %n.vec180
   %i.ff = getelementptr i8, ptr %i.fb, i64 %i.fa
@@ -258,7 +256,7 @@ vector.body181:                                   ; preds = %vector.ph179, %vect
   br i1 %i.fj, label %middle.block187, label %vector.body181, !llvm.loop !6120
 
 middle.block187:                                  ; preds = %vector.body181
-  %cmp.n = icmp eq i64 %6, %n.vec180
+  %cmp.n = icmp eq i64 %4, %n.vec180
   br i1 %cmp.n, label %_RINvMNtCs1xwejQucwHj_5alloc6stringNtB3_6String13replace_rangeINtNtNtCs3oUPovFnLWP_4core3ops5range5RangejEECs5PEMdK7bMAG_12typst_syntax.exit, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block187
@@ -267,7 +265,7 @@ vec.epilog.iter.check:                            ; preds = %middle.block187
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec180, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %n.vec188 = and i64 %6, -8                      ; 4 uses
+  %n.vec188 = and i64 %4, -8                      ; 4 uses
   %i.fk = add i64 %i.fa, %n.vec188                ; 2 uses
   %i.fl = getelementptr i8, ptr %3, i64 %n.vec188
   %i.fm = getelementptr i8, ptr %i.fb, i64 %i.fa
@@ -284,7 +282,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.fo, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !6121
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
-  %cmp.n193 = icmp eq i64 %6, %n.vec188
+  %cmp.n193 = icmp eq i64 %4, %n.vec188
   br i1 %cmp.n193, label %_RINvMNtCs1xwejQucwHj_5alloc6stringNtB3_6String13replace_rangeINtNtNtCs3oUPovFnLWP_4core3ops5range5RangejEECs5PEMdK7bMAG_12typst_syntax.exit, label %.lr.ph.i.i.i.i.i.i.i.i.i.preheader
 
 .lr.ph.i.i.i.i.i.i.i.i.i.preheader:               ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
@@ -373,7 +371,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %.sroa.46.08389.i = phi ptr [ %.sroa.46.0.i, %bb.aq ], [ %.sroa.46.0.i, %.loopexit.i.i.loopexit.i ], [ %.sroa.46.077.i, %_RINvYINtNtNtCs1xwejQucwHj_5alloc3vec5drain5DrainhENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator8try_folduNCINvMNtNtBU_3ops9try_traitINtB1X_17NeverShortCircuituE10wrap_mut_2uhNCINvNvBM_8for_each4callhINvNtBU_3mem4drophEE0E0B2i_ECs5PEMdK7bMAG_12typst_syntax.exit.i.i.thread.i ] ; 5 uses
   %i.gp = phi i64 [ %1, %bb.aq ], [ %2, %.loopexit.i.i.loopexit.i ], [ 0, %_RINvYINtNtNtCs1xwejQucwHj_5alloc3vec5drain5DrainhENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator8try_folduNCINvMNtNtBU_3ops9try_traitINtB1X_17NeverShortCircuituE10wrap_mut_2uhNCINvNvBM_8for_each4callhINvNtBU_3mem4drophEE0E0B2i_ECs5PEMdK7bMAG_12typst_syntax.exit.i.i.thread.i ] ; 2 uses
   %.val.i.i.i = phi ptr [ %3, %bb.aq ], [ %i.gl, %.loopexit.i.i.loopexit.i ], [ %3, %_RINvYINtNtNtCs1xwejQucwHj_5alloc3vec5drain5DrainhENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator8try_folduNCINvMNtNtBU_3ops9try_traitINtB1X_17NeverShortCircuituE10wrap_mut_2uhNCINvNvBM_8for_each4callhINvNtBU_3mem4drophEE0E0B2i_ECs5PEMdK7bMAG_12typst_syntax.exit.i.i.thread.i ] ; 7 uses
-  %i.gq = ptrtoint ptr %.sroa.46.08389.i to i64   ; 5 uses
+  %i.gq = ptrtoint ptr %.sroa.46.08389.i to i64   ; 4 uses
   %i.gr = ptrtoint ptr %.val.i.i.i to i64         ; 6 uses
   %i.gs = sub nuw i64 %i.gq, %i.gr                ; 4 uses
   %.not.i.i.i = icmp eq ptr %.sroa.46.08389.i, %.val.i.i.i
@@ -452,8 +450,9 @@ _RNvMs2_NtNtCs1xwejQucwHj_5alloc3vec6spliceINtNtB7_5drain5DrainhE9move_tailCs5PE
   %i.hk = xor i64 %.promoted33.i, -1
   %i.hl = add i64 %i.hj, %i.hk
   %i.hm = sub i64 %i.hl, %i.gr
+  %6 = add i64 %4, %i.a
   %i.hn = xor i64 %i.gr, -1
-  %i.ho = add i64 %i.hn, %i.gq
+  %i.ho = add i64 %6, %i.hn
   %i.hp = tail call i64 @llvm.umin.i64(i64 %i.hm, i64 %i.ho)
   %i.hq = add i64 %i.hp, 1                        ; 3 uses
   %min.iters.check146 = icmp ult i64 %i.hq, 33

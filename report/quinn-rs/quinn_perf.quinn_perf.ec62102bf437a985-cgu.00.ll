@@ -205,24 +205,20 @@ bb.d:                                             ; preds = %bb.a
 bb.e:                                             ; preds = %.thread, %bb.d
   %i.am = phi ptr [ %i.aj, %.thread ], [ %i.al, %bb.d ]
   %i.an = phi ptr [ %i.ai, %.thread ], [ %i.ak, %bb.d ] ; 2 uses
-  %2 = load ptr, ptr %i.an, align 8, !dbg !40249, !noalias !40113, !nonnull !4369, !align !8096, !noundef !4369
-    #dbg_value(ptr %2, !40107, !DIExpression(), !39699)
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 104, !dbg !40250
-  %4 = load ptr, ptr %3, align 8, !dbg !40250, !noalias !40113, !nonnull !4369, !noundef !4369
-  %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 112, !dbg !40250
-  %i.ap = load i64, ptr %i.ao, align 8, !dbg !40250, !noalias !40113, !noundef !4369 ; 2 uses
-    #dbg_value(ptr %4, !40108, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !39700)
+    #dbg_value(ptr poison, !40107, !DIExpression(), !39699)
+  %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 112, !dbg !40249
+  %i.ap = load i64, ptr %i.ao, align 8, !dbg !40249, !noalias !40113, !noundef !4369 ; 2 uses
+    #dbg_value(ptr poison, !40108, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !39700)
     #dbg_value(i64 %i.ap, !40108, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !39700)
-  %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 120, !dbg !40251
-  store ptr %2, ptr %i.aq, align 8, !dbg !40251, !noalias !40113
-  %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 128, !dbg !40251
-  store ptr %4, ptr %.sroa.7.0..sroa_idx.i, align 8, !dbg !40251, !noalias !40113
-  %.sroa.7.sroa.7.0..sroa.7.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 136, !dbg !40251
-  store i64 %i.ap, ptr %.sroa.7.sroa.7.0..sroa.7.0..sroa_idx.sroa_idx.i, align 8, !dbg !40251, !noalias !40113
-  %.sroa.7.sroa.8.0..sroa.7.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 144, !dbg !40251
-  store i64 0, ptr %.sroa.7.sroa.8.0..sroa.7.0..sroa_idx.sroa_idx.i, align 8, !dbg !40251, !noalias !40113
-  %.sroa.7.sroa.9.0..sroa.7.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 152, !dbg !40251
-  store i64 %i.ap, ptr %.sroa.7.sroa.9.0..sroa.7.0..sroa_idx.sroa_idx.i, align 8, !dbg !40251, !noalias !40113
+  %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 120, !dbg !40250
+  %2 = load <2 x ptr>, ptr %i.an, align 8, !dbg !40251, !noalias !40113
+  store <2 x ptr> %2, ptr %i.aq, align 8, !dbg !40250, !noalias !40113
+  %.sroa.7.sroa.7.0..sroa.7.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 136, !dbg !40250
+  store i64 %i.ap, ptr %.sroa.7.sroa.7.0..sroa.7.0..sroa_idx.sroa_idx.i, align 8, !dbg !40250, !noalias !40113
+  %.sroa.7.sroa.8.0..sroa.7.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 144, !dbg !40250
+  store i64 0, ptr %.sroa.7.sroa.8.0..sroa.7.0..sroa_idx.sroa_idx.i, align 8, !dbg !40250, !noalias !40113
+  %.sroa.7.sroa.9.0..sroa.7.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 152, !dbg !40250
+  store i64 %i.ap, ptr %.sroa.7.sroa.9.0..sroa.7.0..sroa_idx.sroa_idx.i, align 8, !dbg !40250, !noalias !40113
   br label %bb.h, !dbg !40252
 
 bb.f:                                             ; preds = %bb.d
@@ -625,9 +621,9 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !40246 = !DILocation(line: 162, column: 5, scope: !39644)
 !40247 = !DILocation(line: 164, column: 10, scope: !39643)
 !40248 = !DILocation(line: 89, column: 86, scope: !39692, inlinedAt: !39693)
-!40249 = !DILocation(line: 89, column: 29, scope: !39692, inlinedAt: !39693)
-!40250 = !DILocation(line: 89, column: 40, scope: !39691, inlinedAt: !39693)
-!40251 = !DILocation(line: 90, column: 9, scope: !39690, inlinedAt: !39693)
+!40249 = !DILocation(line: 89, column: 40, scope: !39691, inlinedAt: !39693)
+!40250 = !DILocation(line: 90, column: 9, scope: !39690, inlinedAt: !39693)
+!40251 = !DILocation(line: 89, column: 29, scope: !39692, inlinedAt: !39693)
 !40252 = !DILocation(line: 94, column: 10, scope: !39689, inlinedAt: !39693)
 !40253 = !DILocation(line: 164, column: 14, scope: !39643)
 !40254 = !DILocation(line: 89, column: 86, scope: !39705, inlinedAt: !39706)

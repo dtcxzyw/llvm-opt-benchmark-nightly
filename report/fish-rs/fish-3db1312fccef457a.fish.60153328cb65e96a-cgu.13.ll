@@ -206,7 +206,6 @@ bb.c:                                             ; preds = %bb.e
 bb.d:                                             ; preds = %bb.b
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
   %i.w = getelementptr inbounds nuw i8, ptr %.0.val, i64 8
-  %2 = getelementptr inbounds nuw i8, ptr %.0.val, i64 16
   %i.x = getelementptr inbounds nuw i8, ptr %.0.val, i64 24
   br label %bb.f
 
@@ -216,17 +215,13 @@ bb.e:                                             ; preds = %bb.b
   br i1 %i.z, label %bb.c, label %bb.b
 
 bb.f:                                             ; preds = %bb.i, %bb.d
-  %.sink26.in = phi ptr [ %i.ab, %bb.i ], [ %i.w, %bb.d ]
-  %.sink24.in = phi ptr [ %i.ad, %bb.i ], [ %2, %bb.d ]
+  %.sink24.in = phi ptr [ %i.ab, %bb.i ], [ %i.w, %bb.d ]
   %.sink.in = phi ptr [ %i.ac, %bb.i ], [ %i.x, %bb.d ]
-  %.sink = load i64, ptr %.sink.in, align 8, !noundef !12
-  %.sink24 = load i64, ptr %.sink24.in, align 8, !noundef !12
-  %.sink26 = load i64, ptr %.sink26.in, align 8, !noundef !12
-  store i64 %.sink26, ptr %0, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink24, ptr %3, align 8
+  %.sink26 = load i64, ptr %.sink.in, align 8, !noundef !12
+  %2 = load <2 x i64>, ptr %.sink24.in, align 8
+  store <2 x i64> %2, ptr %0, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %.sink, ptr %i.aa, align 8
+  store i64 %.sink26, ptr %i.aa, align 8
   ret void
 
 bb.g:                                             ; preds = %bb.c
@@ -243,7 +238,7 @@ bb.g:                                             ; preds = %bb.c
   store i8 2, ptr %.sroa.734.0..sroa_idx, align 2
   %i.ab = getelementptr inbounds nuw i8, ptr %.0.val, i64 8 ; 4 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.0.val, i64 24 ; 4 uses
-  %i.ad = getelementptr inbounds nuw i8, ptr %.0.val, i64 16 ; 4 uses
+  %i.ad = getelementptr inbounds nuw i8, ptr %.0.val, i64 16 ; 3 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %i.n, i64 8 ; 8 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.n, i64 16 ; 12 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.m, i64 8

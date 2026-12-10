@@ -205,7 +205,7 @@ bb.a:
   %5 = alloca %"struct.std::array.576", align 8   ; 5 uses
   %6 = alloca %"class.ade::details::MetadataId", align 8 ; 6 uses
   %7 = alloca %"class.ade::Handle", align 16      ; 5 uses
-  %8 = alloca %"struct.cv::GTypeInfo", align 8    ; 11 uses
+  %8 = alloca %"struct.cv::GTypeInfo", align 8    ; 10 uses
   %9 = alloca %"class.ade::details::MetadataId", align 8 ; 6 uses
   %10 = alloca %"struct.std::_Hashtable<int, std::pair<const int, cv::gimpl::GStreamingExecutor::CollectorThreadInfo>, std::allocator<std::pair<const int, cv::gimpl::GStreamingExecutor::CollectorThreadInfo>>, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>>::_Scoped_node", align 8 ; 6 uses
   %11 = alloca %"class.ade::details::MetadataId", align 8 ; 6 uses
@@ -608,13 +608,12 @@ bb.axa:                                           ; preds = %.loopexit1973
   br i1 %.not33.i.i, label %_ZSt8_DestroyIPN3ade6HandleINS0_4NodeEEES3_EvT_S5_RSaIT0_E.exit.i, label %.lr.ph.i.i1541
 
 .lr.ph.i.i1541:                                   ; preds = %bb.axa
-  %173 = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
-  %i.fgs = getelementptr inbounds nuw i8, ptr %171, i64 40
-  %i.fgt = getelementptr inbounds nuw i8, ptr %8, i64 4
-  %i.fgu = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 4 uses
-  %i.fgv = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 11 uses
-  %i.fgw = getelementptr inbounds nuw i8, ptr %8, i64 32 ; 3 uses
-  %i.fgx = getelementptr inbounds nuw i8, ptr %8, i64 40
+  %i.fgs = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
+  %i.fgt = getelementptr inbounds nuw i8, ptr %171, i64 40
+  %i.fgu = getelementptr inbounds nuw i8, ptr %8, i64 4
+  %i.fgv = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 4 uses
+  %i.fgw = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 11 uses
+  %i.fgx = getelementptr inbounds nuw i8, ptr %8, i64 32 ; 3 uses
   %i.fgy = getelementptr inbounds nuw i8, ptr %0, i64 784 ; 3 uses
   %i.fgz = getelementptr inbounds nuw i8, ptr %0, i64 792
   br label %bb.axb
@@ -654,7 +653,7 @@ _ZN3ade6HandleINS_4NodeEEC2ERKS2_.exit.i.i.i.i:   ; preds = %bb.axe, %bb.axd, %b
           to label %bb.axf unwind label %bb.axk, !noalias !1142 ; 5 uses
 
 bb.axf:                                           ; preds = %_ZN3ade6HandleINS_4NodeEEC2ERKS2_.exit.i.i.i.i
-  %i.fhk = load ptr, ptr %173, align 8, !tbaa !188, !noalias !1142 ; 4 uses
+  %i.fhk = load ptr, ptr %i.fgs, align 8, !tbaa !188, !noalias !1142 ; 4 uses
   %.not.i.i.i.i.i.i.i1546 = icmp eq ptr %i.fhk, null
   br i1 %.not.i.i.i.i.i.i.i1546, label %_ZNK3ade15ConstTypedGraphIJN2cv5gimpl8NodeTypeENS2_5InputENS2_6OutputENS2_2OpENS2_4DataENS2_10ConstValueENS2_6IslandENS2_8ProtocolENS2_17OriginalInputMetaENS2_10OutputMetaENS2_7JournalENS_6passes19TopologicalSortDataENS2_17DataObjectCounterENS2_11IslandModelENS2_14ActiveBackendsENS2_18CustomMetaFunctionENS2_9StreamingENS2_12DeserializedENS2_13HasIntrinsicsENS2_10DesyncPathENS2_10DesyncEdgeENS2_14DesynchronizedENS2_11CompileArgsEEE8metadataERKNS_6HandleINS_4NodeEEE.exit.i.i.i, label %bb.axg
 
@@ -689,7 +688,7 @@ bb.axj:                                           ; preds = %_ZN9__gnu_cxx27__ex
 bb.axk:                                           ; preds = %_ZN3ade6HandleINS_4NodeEEC2ERKS2_.exit.i.i.i.i
   %i.fhu = landingpad { ptr, i32 }
           cleanup                                 ; 3 uses
-  %i.fhv = load ptr, ptr %173, align 8, !tbaa !188, !noalias !1142 ; 4 uses
+  %i.fhv = load ptr, ptr %i.fgs, align 8, !tbaa !188, !noalias !1142 ; 4 uses
   %.not.i.i.i4.i.i.i.i = icmp eq ptr %i.fhv, null
   br i1 %.not.i.i.i4.i.i.i.i, label %.body1552, label %bb.axl
 
@@ -724,7 +723,7 @@ bb.axo:                                           ; preds = %_ZN9__gnu_cxx27__ex
 _ZNK3ade15ConstTypedGraphIJN2cv5gimpl8NodeTypeENS2_5InputENS2_6OutputENS2_2OpENS2_4DataENS2_10ConstValueENS2_6IslandENS2_8ProtocolENS2_17OriginalInputMetaENS2_10OutputMetaENS2_7JournalENS_6passes19TopologicalSortDataENS2_17DataObjectCounterENS2_11IslandModelENS2_14ActiveBackendsENS2_18CustomMetaFunctionENS2_9StreamingENS2_12DeserializedENS2_13HasIntrinsicsENS2_10DesyncPathENS2_10DesyncEdgeENS2_14DesynchronizedENS2_11CompileArgsEEE8metadataERKNS_6HandleINS_4NodeEEE.exit.i.i.i: ; preds = %bb.axj, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i.i1547, %bb.axf
   call void @llvm.lifetime.end.p0(ptr nonnull %7), !noalias !1140
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #28, !noalias !1140
-  %.sroa.0.0.copyload.i.i.i.i.i = load ptr, ptr %i.fgs, align 8, !tbaa !141, !noalias !1140
+  %.sroa.0.0.copyload.i.i.i.i.i = load ptr, ptr %i.fgt, align 8, !tbaa !141, !noalias !1140
   store ptr %.sroa.0.0.copyload.i.i.i.i.i, ptr %6, align 8, !noalias !1140
   %i.fif = getelementptr inbounds nuw i8, ptr %i.fhj, i64 32
   %i.fig = load i64, ptr %i.fif, align 8, !tbaa !194, !noalias !1140
@@ -799,17 +798,17 @@ _ZNKSt10_HashtableIN3ade7details10MetadataIdESt4pairIKS2_St10unique_ptrINS1_8Met
 _ZNK3ade13TypedMetadataILb1EJN2cv5gimpl8NodeTypeENS2_5InputENS2_6OutputENS2_2OpENS2_4DataENS2_10ConstValueENS2_6IslandENS2_8ProtocolENS2_17OriginalInputMetaENS2_10OutputMetaENS2_7JournalENS_6passes19TopologicalSortDataENS2_17DataObjectCounterENS2_11IslandModelENS2_14ActiveBackendsENS2_18CustomMetaFunctionENS2_9StreamingENS2_12DeserializedENS2_13HasIntrinsicsENS2_10DesyncPathENS2_10DesyncEdgeENS2_14DesynchronizedENS2_11CompileArgsEEE3getIS7_EENSt11conditionalILb1ERKT_RSU_E4typeEv.exit.i.i.i: ; preds = %.noexc1554, %_ZNKSt10_HashtableIN3ade7details10MetadataIdESt4pairIKS2_St10unique_ptrINS1_8Metadata18MetadataHolderBaseESt14default_deleteIS7_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS2_ENS6_6IdHashENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb1ELb0ELb1EEEE19_M_find_before_nodeEmRS4_m.exit.i.i.i.i.i.i.i.i
   %.sroa.06.1.i.i.i.i.i.i.i = phi ptr [ %i.fjd, %_ZNKSt10_HashtableIN3ade7details10MetadataIdESt4pairIKS2_St10unique_ptrINS1_8Metadata18MetadataHolderBaseESt14default_deleteIS7_EEESaISB_ENSt8__detail10_Select1stESt8equal_toIS2_ENS6_6IdHashENSD_18_Mod_range_hashingENSD_20_Default_ranged_hashENSD_20_Prime_rehash_policyENSD_17_Hashtable_traitsILb1ELb0ELb1EEEE19_M_find_before_nodeEmRS4_m.exit.i.i.i.i.i.i.i.i ], [ %.sroa.06.0.i.i.i.i.i.i.i, %.noexc1554 ]
   %i.fje = getelementptr inbounds nuw i8, ptr %.sroa.06.1.i.i.i.i.i.i.i, i64 16
-  %i.fjf = load ptr, ptr %i.fje, align 8, !tbaa !203, !noalias !1140 ; 7 uses
+  %i.fjf = load ptr, ptr %i.fje, align 8, !tbaa !203, !noalias !1140 ; 6 uses
   %i.fjg = getelementptr inbounds nuw i8, ptr %i.fjf, i64 8
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #28, !noalias !1140
   %i.fjh = load i32, ptr %i.fjg, align 8, !tbaa !1074, !noalias !1140
   store i32 %i.fjh, ptr %8, align 8, !tbaa !369, !alias.scope !1140
   %i.fji = getelementptr inbounds nuw i8, ptr %i.fjf, i64 112
   %i.fjj = load i32, ptr %i.fji, align 8, !tbaa !1143, !noalias !1140
-  store i32 %i.fjj, ptr %i.fgt, align 4, !tbaa !1144, !alias.scope !1140
+  store i32 %i.fjj, ptr %i.fgu, align 4, !tbaa !1144, !alias.scope !1140
   %i.fjk = getelementptr inbounds nuw i8, ptr %i.fjf, i64 72
   %i.fjl = load i64, ptr %i.fjk, align 8, !tbaa !299, !noalias !1140 ; 2 uses
-  store i64 %i.fjl, ptr %i.fgu, align 8, !tbaa !299, !alias.scope !1140
+  store i64 %i.fjl, ptr %i.fgv, align 8, !tbaa !299, !alias.scope !1140
   %i.fjm = getelementptr inbounds nuw i8, ptr %i.fjf, i64 80 ; 2 uses
   switch i64 %i.fjl, label %default.switch.case.unreachable.i.i.i [
     i64 0, label %"_ZZN2cv5gimpl18GStreamingExecutorC1EOSt10unique_ptrIN3ade5GraphESt14default_deleteIS4_EERKSt6vectorINS_11GCompileArgESaISA_EEENK3$_3clERKNS3_6HandleINS3_4NodeEEE.exit.i.i"
@@ -822,24 +821,24 @@ default.switch.case.unreachable.i.i.i:            ; preds = %_ZNK3ade13TypedMeta
 
 call.1.i.i.i:                                     ; preds = %_ZNK3ade13TypedMetadataILb1EJN2cv5gimpl8NodeTypeENS2_5InputENS2_6OutputENS2_2OpENS2_4DataENS2_10ConstValueENS2_6IslandENS2_8ProtocolENS2_17OriginalInputMetaENS2_10OutputMetaENS2_7JournalENS_6passes19TopologicalSortDataENS2_17DataObjectCounterENS2_11IslandModelENS2_14ActiveBackendsENS2_18CustomMetaFunctionENS2_9StreamingENS2_12DeserializedENS2_13HasIntrinsicsENS2_10DesyncPathENS2_10DesyncEdgeENS2_14DesynchronizedENS2_11CompileArgsEEE3getIS7_EENSt11conditionalILb1ERKT_RSU_E4typeEv.exit.i.i.i
   %i.fjn = getelementptr inbounds nuw i8, ptr %i.fjf, i64 96 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.fgv, i8 0, i64 32, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.fgw, i8 0, i64 32, i1 false)
   %i.fjo = load ptr, ptr %i.fjn, align 8, !tbaa !371 ; 2 uses
   %.not.i.i.not.i.i5.i.i = icmp eq ptr %i.fjo, null
   br i1 %.not.i.i.not.i.i5.i.i, label %"_ZZN2cv5gimpl18GStreamingExecutorC1EOSt10unique_ptrIN3ade5GraphESt14default_deleteIS4_EERKSt6vectorINS_11GCompileArgESaISA_EEENK3$_3clERKNS3_6HandleINS3_4NodeEEE.exit.i.i", label %bb.axt
 
 bb.axt:                                           ; preds = %call.1.i.i.i
-  %i.fjp = invoke noundef zeroext i1 %i.fjo(ptr noundef nonnull align 8 dereferenceable(32) %i.fgv, ptr noundef nonnull align 8 dereferenceable(32) %i.fjm, i32 noundef 2)
+  %i.fjp = invoke noundef zeroext i1 %i.fjo(ptr noundef nonnull align 8 dereferenceable(32) %i.fgw, ptr noundef nonnull align 8 dereferenceable(32) %i.fjm, i32 noundef 2)
           to label %"_ZZN2cv5gimpl18GStreamingExecutorC1EOSt10unique_ptrIN3ade5GraphESt14default_deleteIS4_EERKSt6vectorINS_11GCompileArgESaISA_EEENK3$_3clERKNS3_6HandleINS3_4NodeEEE.exit.sink.split.i.i" unwind label %bb.axu, !inline_history !997 ; 0 uses
 
 bb.axu:                                           ; preds = %bb.axt
   %i.fjq = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.fjr = load ptr, ptr %i.fgw, align 8, !tbaa !371 ; 2 uses
+  %i.fjr = load ptr, ptr %i.fgx, align 8, !tbaa !371 ; 2 uses
   %.not.i.i.i6.i.i = icmp eq ptr %i.fjr, null
   br i1 %.not.i.i.i6.i.i, label %.body1552, label %bb.axv
 
 bb.axv:                                           ; preds = %bb.axu
-  %i.fjs = invoke noundef zeroext i1 %i.fjr(ptr noundef nonnull align 8 dereferenceable(32) %i.fgv, ptr noundef nonnull align 8 dereferenceable(32) %i.fgv, i32 noundef 3)
+  %i.fjs = invoke noundef zeroext i1 %i.fjr(ptr noundef nonnull align 8 dereferenceable(32) %i.fgw, ptr noundef nonnull align 8 dereferenceable(32) %i.fgw, i32 noundef 3)
           to label %.body1552 unwind label %bb.axw, !inline_history !998 ; 0 uses
 
 bb.axw:                                           ; preds = %bb.axv
@@ -851,24 +850,24 @@ bb.axw:                                           ; preds = %bb.axv
 
 call.2.i.i.i:                                     ; preds = %_ZNK3ade13TypedMetadataILb1EJN2cv5gimpl8NodeTypeENS2_5InputENS2_6OutputENS2_2OpENS2_4DataENS2_10ConstValueENS2_6IslandENS2_8ProtocolENS2_17OriginalInputMetaENS2_10OutputMetaENS2_7JournalENS_6passes19TopologicalSortDataENS2_17DataObjectCounterENS2_11IslandModelENS2_14ActiveBackendsENS2_18CustomMetaFunctionENS2_9StreamingENS2_12DeserializedENS2_13HasIntrinsicsENS2_10DesyncPathENS2_10DesyncEdgeENS2_14DesynchronizedENS2_11CompileArgsEEE3getIS7_EENSt11conditionalILb1ERKT_RSU_E4typeEv.exit.i.i.i
   %i.fjv = getelementptr inbounds nuw i8, ptr %i.fjf, i64 96 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.fgv, i8 0, i64 32, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.fgw, i8 0, i64 32, i1 false)
   %i.fjw = load ptr, ptr %i.fjv, align 8, !tbaa !371 ; 2 uses
   %.not.i.i.not.i.i.i.i = icmp eq ptr %i.fjw, null
   br i1 %.not.i.i.not.i.i.i.i, label %"_ZZN2cv5gimpl18GStreamingExecutorC1EOSt10unique_ptrIN3ade5GraphESt14default_deleteIS4_EERKSt6vectorINS_11GCompileArgESaISA_EEENK3$_3clERKNS3_6HandleINS3_4NodeEEE.exit.i.i", label %bb.axx
 
 bb.axx:                                           ; preds = %call.2.i.i.i
-  %i.fjx = invoke noundef zeroext i1 %i.fjw(ptr noundef nonnull align 8 dereferenceable(32) %i.fgv, ptr noundef nonnull align 8 dereferenceable(32) %i.fjm, i32 noundef 2)
+  %i.fjx = invoke noundef zeroext i1 %i.fjw(ptr noundef nonnull align 8 dereferenceable(32) %i.fgw, ptr noundef nonnull align 8 dereferenceable(32) %i.fjm, i32 noundef 2)
           to label %"_ZZN2cv5gimpl18GStreamingExecutorC1EOSt10unique_ptrIN3ade5GraphESt14default_deleteIS4_EERKSt6vectorINS_11GCompileArgESaISA_EEENK3$_3clERKNS3_6HandleINS3_4NodeEEE.exit.sink.split.i.i" unwind label %bb.axy, !inline_history !999 ; 0 uses
 
 bb.axy:                                           ; preds = %bb.axx
   %i.fjy = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.fjz = load ptr, ptr %i.fgw, align 8, !tbaa !371 ; 2 uses
+  %i.fjz = load ptr, ptr %i.fgx, align 8, !tbaa !371 ; 2 uses
   %.not.i.i.i4.i.i1549 = icmp eq ptr %i.fjz, null
   br i1 %.not.i.i.i4.i.i1549, label %.body1552, label %bb.axz
 
 bb.axz:                                           ; preds = %bb.axy
-  %i.fka = invoke noundef zeroext i1 %i.fjz(ptr noundef nonnull align 8 dereferenceable(32) %i.fgv, ptr noundef nonnull align 8 dereferenceable(32) %i.fgv, i32 noundef 3)
+  %i.fka = invoke noundef zeroext i1 %i.fjz(ptr noundef nonnull align 8 dereferenceable(32) %i.fgw, ptr noundef nonnull align 8 dereferenceable(32) %i.fgw, i32 noundef 3)
           to label %.body1552 unwind label %bb.aya, !inline_history !1000 ; 0 uses
 
 bb.aya:                                           ; preds = %bb.axz
@@ -880,11 +879,8 @@ bb.aya:                                           ; preds = %bb.axz
 
 "_ZZN2cv5gimpl18GStreamingExecutorC1EOSt10unique_ptrIN3ade5GraphESt14default_deleteIS4_EERKSt6vectorINS_11GCompileArgESaISA_EEENK3$_3clERKNS3_6HandleINS3_4NodeEEE.exit.sink.split.i.i": ; preds = %bb.axx, %bb.axt
   %.sink.in.i.i = phi ptr [ %i.fjn, %bb.axt ], [ %i.fjv, %bb.axx ]
-  %storemerge.in.i = getelementptr inbounds nuw i8, ptr %i.fjf, i64 104
-  %storemerge.i = load ptr, ptr %storemerge.in.i, align 8, !tbaa !141
-  store ptr %storemerge.i, ptr %i.fgx, align 8, !tbaa !141
-  %.sink.i.i = load ptr, ptr %.sink.in.i.i, align 8, !tbaa !371
-  store ptr %.sink.i.i, ptr %i.fgw, align 8, !tbaa !371
+  %173 = load <2 x ptr>, ptr %.sink.in.i.i, align 8, !tbaa !141
+  store <2 x ptr> %173, ptr %i.fgx, align 8, !tbaa !141
   br label %"_ZZN2cv5gimpl18GStreamingExecutorC1EOSt10unique_ptrIN3ade5GraphESt14default_deleteIS4_EERKSt6vectorINS_11GCompileArgESaISA_EEENK3$_3clERKNS3_6HandleINS3_4NodeEEE.exit.i.i"
 
 "_ZZN2cv5gimpl18GStreamingExecutorC1EOSt10unique_ptrIN3ade5GraphESt14default_deleteIS4_EERKSt6vectorINS_11GCompileArgESaISA_EEENK3$_3clERKNS3_6HandleINS3_4NodeEEE.exit.i.i": ; preds = %"_ZZN2cv5gimpl18GStreamingExecutorC1EOSt10unique_ptrIN3ade5GraphESt14default_deleteIS4_EERKSt6vectorINS_11GCompileArgESaISA_EEENK3$_3clERKNS3_6HandleINS3_4NodeEEE.exit.sink.split.i.i", %call.2.i.i.i, %call.1.i.i.i, %_ZNK3ade13TypedMetadataILb1EJN2cv5gimpl8NodeTypeENS2_5InputENS2_6OutputENS2_2OpENS2_4DataENS2_10ConstValueENS2_6IslandENS2_8ProtocolENS2_17OriginalInputMetaENS2_10OutputMetaENS2_7JournalENS_6passes19TopologicalSortDataENS2_17DataObjectCounterENS2_11IslandModelENS2_14ActiveBackendsENS2_18CustomMetaFunctionENS2_9StreamingENS2_12DeserializedENS2_13HasIntrinsicsENS2_10DesyncPathENS2_10DesyncEdgeENS2_14DesynchronizedENS2_11CompileArgsEEE3getIS7_EENSt11conditionalILb1ERKT_RSU_E4typeEv.exit.i.i.i
@@ -897,12 +893,12 @@ bb.ayb:                                           ; preds = %"_ZZN2cv5gimpl18GSt
   %i.fkf = load i64, ptr %8, align 8
   store i64 %i.fkf, ptr %i.fkd, align 8
   %i.fkg = getelementptr inbounds nuw i8, ptr %i.fkd, i64 8
-  %i.fkh = load i64, ptr %i.fgu, align 8, !tbaa !299 ; 2 uses
+  %i.fkh = load i64, ptr %i.fgv, align 8, !tbaa !299 ; 2 uses
   store i64 %i.fkh, ptr %i.fkg, align 8, !tbaa !299
   %i.fki = getelementptr inbounds nuw [8 x i8], ptr @constinit.41, i64 %i.fkh
   %i.fkj = load ptr, ptr %i.fki, align 8, !tbaa !141
   %i.fkk = getelementptr inbounds nuw i8, ptr %i.fkd, i64 16
-  invoke void %i.fkj(ptr noundef nonnull %i.fkk, ptr noundef nonnull %i.fgv)
+  invoke void %i.fkj(ptr noundef nonnull %i.fkk, ptr noundef nonnull %i.fgw)
           to label %_ZN2cv9GTypeInfoC2EOS0_.exit.i.i.i.i.i unwind label %bb.ayc, !inline_history !1001
 
 bb.ayc:                                           ; preds = %bb.ayb
@@ -923,10 +919,10 @@ bb.ayd:                                           ; preds = %"_ZZN2cv5gimpl18GSt
           to label %_ZNSt20back_insert_iteratorISt6vectorIN2cv9GTypeInfoESaIS2_EEEaSEOS2_.exit.i.i unwind label %bb.ayf
 
 _ZNSt20back_insert_iteratorISt6vectorIN2cv9GTypeInfoESaIS2_EEEaSEOS2_.exit.i.i: ; preds = %bb.ayd, %_ZN2cv9GTypeInfoC2EOS0_.exit.i.i.i.i.i
-  %i.fkp = load i64, ptr %i.fgu, align 8, !tbaa !299
+  %i.fkp = load i64, ptr %i.fgv, align 8, !tbaa !299
   %i.fkq = getelementptr inbounds nuw [8 x i8], ptr @constinit.26, i64 %i.fkp
   %i.fkr = load ptr, ptr %i.fkq, align 8, !tbaa !141
-  invoke void %i.fkr(ptr noundef nonnull %i.fgv)
+  invoke void %i.fkr(ptr noundef nonnull %i.fgw)
           to label %_ZN2cv9GTypeInfoD2Ev.exit.i.i unwind label %bb.aye, !inline_history !1002
 
 bb.aye:                                           ; preds = %_ZNSt20back_insert_iteratorISt6vectorIN2cv9GTypeInfoESaIS2_EEEaSEOS2_.exit.i.i
@@ -945,10 +941,10 @@ _ZN2cv9GTypeInfoD2Ev.exit.i.i:                    ; preds = %_ZNSt20back_insert_
 bb.ayf:                                           ; preds = %bb.ayd
   %i.fkv = landingpad { ptr, i32 }
           cleanup
-  %i.fkw = load i64, ptr %i.fgu, align 8, !tbaa !299
+  %i.fkw = load i64, ptr %i.fgv, align 8, !tbaa !299
   %i.fkx = getelementptr inbounds nuw [8 x i8], ptr @constinit.26, i64 %i.fkw
   %i.fky = load ptr, ptr %i.fkx, align 8, !tbaa !141
-  invoke void %i.fky(ptr noundef nonnull %i.fgv)
+  invoke void %i.fky(ptr noundef nonnull %i.fgw)
           to label %_ZN2cv9GTypeInfoD2Ev.exit3.i.i unwind label %bb.ayg, !inline_history !1002
 
 bb.ayg:                                           ; preds = %bb.ayf

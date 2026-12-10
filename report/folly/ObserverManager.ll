@@ -205,14 +205,13 @@ _ZN5folly8FunctionIFvvEEC2EOS2_.exit:             ; preds = %.critedge, %.crited
   %i.u = phi ptr [ %i.i, %.critedge.thread ], [ %i.p, %.critedge ] ; 2 uses
   %i.v = phi ptr [ @_ZN5folly6detail8function20DispatchSmallTrivial5exec_ILm16EEEmNS1_2OpEPNS1_4DataES6_, %.critedge.thread ], [ %.pr, %.critedge ]
   %i.w = call noundef i64 %i.v(i32 noundef 0, ptr noundef nonnull align 16 dereferenceable(64) %3, ptr noundef nonnull align 16 dereferenceable(64) %4) #26, !inline_history !21 ; 0 uses
-  %.pr19 = load ptr, ptr %i.t, align 8, !tbaa !627 ; 3 uses
-  %.pre20 = load ptr, ptr %i.u, align 16, !tbaa !626
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   store ptr null, ptr %2, align 16, !tbaa !591
-  %i.x = getelementptr inbounds nuw i8, ptr %2, i64 48
-  store ptr %.pre20, ptr %i.x, align 16, !tbaa !626
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 3 uses
-  store ptr %.pr19, ptr %5, align 8, !tbaa !627
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 48
+  %i.x = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 2 uses
+  %.pr19 = load ptr, ptr %i.t, align 8, !tbaa !627 ; 2 uses
+  %6 = load <2 x ptr>, ptr %i.u, align 16, !tbaa !149
+  store <2 x ptr> %6, ptr %5, align 16, !tbaa !149
   store ptr @_ZN5folly6detail8function14FunctionTraitsIFvvEE10uninitCallERNS1_4DataE, ptr %i.u, align 16, !tbaa !626
   store ptr null, ptr %i.t, align 8, !tbaa !627
   %.not.i.i.i = icmp eq ptr %.pr19, null
@@ -223,7 +222,7 @@ bb.i:                                             ; preds = %_ZN5folly8FunctionI
   br label %_ZN5folly8FunctionIFvvEEC2EOS2_.exit.i
 
 _ZN5folly8FunctionIFvvEEC2EOS2_.exit.i:           ; preds = %_ZN5folly8FunctionIFvvEEC2EOS2_.exit.thread, %bb.i, %_ZN5folly8FunctionIFvvEEC2EOS2_.exit
-  %i.z = phi ptr [ %i.s, %_ZN5folly8FunctionIFvvEEC2EOS2_.exit.thread ], [ %5, %bb.i ], [ %5, %_ZN5folly8FunctionIFvvEEC2EOS2_.exit ] ; 2 uses
+  %i.z = phi ptr [ %i.s, %_ZN5folly8FunctionIFvvEEC2EOS2_.exit.thread ], [ %i.x, %bb.i ], [ %i.x, %_ZN5folly8FunctionIFvvEEC2EOS2_.exit ] ; 2 uses
   %i.aa = phi ptr [ %i.q, %_ZN5folly8FunctionIFvvEEC2EOS2_.exit.thread ], [ %i.t, %bb.i ], [ %i.t, %_ZN5folly8FunctionIFvvEEC2EOS2_.exit ] ; 2 uses
   invoke void @_ZN5folly6detail26hazptr_inline_executor_addENS_8FunctionIFvvEEE(ptr noundef nonnull align 16 %2)
           to label %bb.j unwind label %bb.l

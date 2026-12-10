@@ -204,7 +204,7 @@ bb.a:
   %.sroa.6.i = alloca [6 x i8], align 2           ; 6 uses
   %i.bl = alloca [80 x i8], align 8               ; 10 uses
   %i.bm = alloca [224 x i8], align 8              ; 7 uses
-  %i.bn = alloca [184 x i8], align 8              ; 14 uses
+  %i.bn = alloca [184 x i8], align 8              ; 13 uses
   %i.bo = alloca [32 x i8], align 8               ; 8 uses
   %i.bp = alloca [40 x i8], align 8               ; 8 uses
   %i.bq = alloca [32 x i8], align 8               ; 8 uses
@@ -341,9 +341,7 @@ bb.l:                                             ; preds = %bb.j
   store i8 0, ptr %i.cy, align 8, !noalias !2510
   %i.cz = getelementptr inbounds nuw i8, ptr %1, i64 449 ; 3 uses
   store i8 0, ptr %i.cz, align 1, !noalias !2510
-  %3 = load ptr, ptr %i.cx, align 8, !noalias !2510, !nonnull !6, !noundef !6
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 376
-  %5 = load ptr, ptr %4, align 8, !noalias !2510, !nonnull !6, !align !7, !noundef !6
+  %3 = load <2 x ptr>, ptr %i.cx, align 8, !noalias !2510
   %i.da = getelementptr inbounds nuw i8, ptr %1, i64 424
   %i.db = load <2 x ptr>, ptr %i.da, align 8, !noalias !2510
   %i.dc = getelementptr inbounds nuw i8, ptr %1, i64 440
@@ -460,9 +458,7 @@ bb.ab:                                            ; preds = %bb.aa, %bb.r
   %i.ea = getelementptr inbounds nuw i8, ptr %i.bn, i64 168
   store ptr %i.dd, ptr %i.ea, align 8, !noalias !2510
   %i.eb = getelementptr inbounds nuw i8, ptr %i.bn, i64 48
-  store ptr %3, ptr %i.eb, align 8, !noalias !2510
-  %6 = getelementptr inbounds nuw i8, ptr %i.bn, i64 56
-  store ptr %5, ptr %6, align 8, !noalias !2510
+  store <2 x ptr> %3, ptr %i.eb, align 8, !noalias !2510
   %i.ec = getelementptr inbounds nuw i8, ptr %i.bn, i64 178
   store i8 0, ptr %i.ec, align 2, !noalias !2510
   %i.ed = getelementptr inbounds nuw i8, ptr %1, i64 384 ; 2 uses

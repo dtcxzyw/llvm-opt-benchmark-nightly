@@ -192,7 +192,7 @@ bb.a:
   %11 = alloca %"class.std::basic_string_view", align 8 ; 5 uses
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %13 = alloca %"class.absl::lts_20250512::log_internal::LogMessageFatal", align 8 ; 5 uses
-  %14 = alloca %"struct.grpc_core::GlobalInstrumentsRegistry::GlobalInstrumentDescriptor", align 8 ; 26 uses
+  %14 = alloca %"struct.grpc_core::GlobalInstrumentsRegistry::GlobalInstrumentDescriptor", align 8 ; 25 uses
   store i64 %2, ptr %11, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 2 uses
   store ptr %3, ptr %i.a, align 8
@@ -317,10 +317,9 @@ _ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EE17_S_check_init_l
 
 _ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit.thread: ; preds = %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EE17_S_check_init_lenEmRKS4_.exit.i.i
   %i.al = getelementptr inbounds nuw i8, ptr null, i64 %.idx
-  %15 = getelementptr inbounds nuw i8, ptr %14, i64 64 ; 2 uses
-  %i.am = getelementptr inbounds nuw i8, ptr %14, i64 72
+  %i.am = getelementptr inbounds nuw i8, ptr %14, i64 64 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %14, i64 80 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %15, i8 0, i64 16, i1 false), !tbaa !36
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.am, i8 0, i64 16, i1 false), !tbaa !36
   store ptr %i.al, ptr %i.an, align 8, !tbaa !37
   br label %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EED2Ev.exit
 
@@ -353,7 +352,7 @@ _ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_R
   %.phi.trans.insert75 = getelementptr inbounds nuw i8, ptr %14, i64 80
   %.pre76 = load ptr, ptr %.phi.trans.insert75, align 8, !tbaa !37
   %i.as = getelementptr inbounds nuw i8, ptr %14, i64 64 ; 3 uses
-  %i.at = getelementptr inbounds nuw i8, ptr %14, i64 72 ; 3 uses
+  %i.at = getelementptr inbounds nuw i8, ptr %14, i64 72
   %i.au = getelementptr inbounds nuw i8, ptr %14, i64 80 ; 3 uses
   store ptr %i.ao, ptr %i.as, align 8, !tbaa !38
   store ptr %i.ar, ptr %i.at, align 8, !tbaa !133
@@ -370,8 +369,7 @@ bb.k:                                             ; preds = %_ZNSt6vectorISt17ba
 
 _ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EED2Ev.exit: ; preds = %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit.thread, %bb.k, %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit
   %i.ay = phi ptr [ %i.an, %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit.thread ], [ %i.au, %bb.k ], [ %i.au, %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit ] ; 2 uses
-  %16 = phi ptr [ %i.am, %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit.thread ], [ %i.at, %bb.k ], [ %i.at, %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit ]
-  %i.az = phi ptr [ %15, %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit.thread ], [ %i.as, %bb.k ], [ %i.as, %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit ] ; 3 uses
+  %i.az = phi ptr [ %i.am, %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit.thread ], [ %i.as, %bb.k ], [ %i.as, %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit ] ; 3 uses
   %i.ba = load ptr, ptr %9, align 8, !tbaa !131
   %i.bb = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.bc = load i64, ptr %i.bb, align 8, !tbaa !132 ; 2 uses
@@ -415,7 +413,7 @@ bb.l:                                             ; preds = %_ZNSt6vectorISt17ba
   br label %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EED2Ev.exit46
 
 _ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EED2Ev.exit46: ; preds = %bb.l, %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EEC2IPKS3_vEET_S9_RKS4_.exit41
-  %i.bo = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN9grpc_core25GlobalInstrumentsRegistry17GetInstrumentListEvE11instruments, i64 8), align 8, !tbaa !40 ; 9 uses
+  %i.bo = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN9grpc_core25GlobalInstrumentsRegistry17GetInstrumentListEvE11instruments, i64 8), align 8, !tbaa !40 ; 8 uses
   %i.bp = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN9grpc_core25GlobalInstrumentsRegistry17GetInstrumentListEvE11instruments, i64 16), align 8, !tbaa !41
   %.not.i.i = icmp eq ptr %i.bo, %i.bp
   br i1 %.not.i.i, label %bb.m, label %_ZNSt6vectorIN9grpc_core25GlobalInstrumentsRegistry26GlobalInstrumentDescriptorESaIS2_EE9push_backEOS2_.exit.thread
@@ -423,11 +421,8 @@ _ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EED2Ev.exit46: ; pr
 _ZNSt6vectorIN9grpc_core25GlobalInstrumentsRegistry26GlobalInstrumentDescriptorESaIS2_EE9push_backEOS2_.exit.thread: ; preds = %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EED2Ev.exit46
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(112) %i.bo, ptr noundef nonnull align 8 dereferenceable(112) %14, i64 64, i1 false)
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bo, i64 64
-  %17 = load ptr, ptr %i.az, align 8, !tbaa !38
-  store ptr %17, ptr %i.bq, align 8, !tbaa !38
-  %18 = getelementptr inbounds nuw i8, ptr %i.bo, i64 72
-  %19 = load ptr, ptr %16, align 8, !tbaa !133
-  store ptr %19, ptr %18, align 8, !tbaa !133
+  %15 = load <2 x ptr>, ptr %i.az, align 8, !tbaa !36
+  store <2 x ptr> %15, ptr %i.bq, align 8, !tbaa !36
   %i.br = getelementptr inbounds nuw i8, ptr %i.bo, i64 80
   %i.bs = load ptr, ptr %i.ay, align 8, !tbaa !37
   store ptr %i.bs, ptr %i.br, align 8, !tbaa !37

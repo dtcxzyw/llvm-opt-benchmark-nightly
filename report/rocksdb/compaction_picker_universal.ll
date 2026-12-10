@@ -205,11 +205,11 @@ declare void @__cxa_end_catch() local_unnamed_addr
 ; Function Attrs: mustprogress uwtable
 define internal fastcc noundef ptr @_ZN7rocksdb12_GLOBAL__N_126UniversalCompactionBuilder32PickCompactionWithSortedRunRangeEmmNS_16CompactionReasonE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(192) %0, i64 noundef %1, i64 noundef range(i64 -230584300921369397, 230584300921369395) %2, i32 noundef range(i32 3, 16) %3) unnamed_addr #4 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca %"class.std::vector.213", align 8   ; 16 uses
+  %4 = alloca %"class.std::vector.213", align 16  ; 16 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %i.a = alloca [256 x i8], align 16              ; 6 uses
-  %7 = alloca %"class.std::vector.213", align 8   ; 7 uses
+  %7 = alloca %"class.std::vector.213", align 16  ; 7 uses
   %8 = alloca %"struct.rocksdb::CompressionOptions", align 8 ; 2 uses
   %9 = alloca %"class.std::vector.219", align 8   ; 6 uses
   %10 = alloca %"class.std::optional", align 8    ; 2 uses
@@ -393,7 +393,7 @@ _ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EE17_S_check_init_lenEmRKS2_.
 .thread247:                                       ; preds = %_ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i
   %i.bk = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.bl = getelementptr inbounds nuw i8, ptr %4, i64 16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false), !tbaa !310
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %4, i8 0, i64 24, i1 false), !tbaa !310
   br label %.preheader
 
 vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph.preheader, %vec.epilog.scalar.ph
@@ -410,13 +410,13 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
 iter.check315:                                    ; preds = %_ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i
   %i.br = mul nuw nsw i64 %i.bi, 56               ; 3 uses
   %i.bs = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.br) #32 ; 10 uses
-  store ptr %i.bs, ptr %4, align 8, !tbaa !335
+  store ptr %i.bs, ptr %4, align 16, !tbaa !335
   %i.bt = getelementptr inbounds nuw [56 x i8], ptr %i.bs, i64 %i.bi
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.bs, i8 0, i64 %i.br, i1 false)
   %scevgep.i.i.i.i.i = getelementptr i8, ptr %i.bs, i64 %i.br
   %i.bu = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
-  store ptr %i.bt, ptr %i.bv, align 8, !tbaa !329
+  store ptr %i.bt, ptr %i.bv, align 16, !tbaa !329
   store ptr %scevgep.i.i.i.i.i, ptr %i.bu, align 8, !tbaa !328
   %min.iters.check290 = icmp ult i32 %i.bh, 8
   br i1 %min.iters.check290, label %.lr.ph179.preheader, label %vector.main.loop.iter.check291
@@ -505,7 +505,7 @@ vec.epilog.middle.block338:                       ; preds = %vec.epilog.vector.b
 
 .preheader:                                       ; preds = %.lr.ph179, %middle.block314, %vec.epilog.middle.block338, %.thread247
   %i.cc = phi ptr [ %i.bl, %.thread247 ], [ %i.bv, %middle.block314 ], [ %i.bv, %vec.epilog.middle.block338 ], [ %i.bv, %.lr.ph179 ] ; 2 uses
-  %i.cd = phi ptr [ %i.bk, %.thread247 ], [ %i.bu, %middle.block314 ], [ %i.bu, %vec.epilog.middle.block338 ], [ %i.bu, %.lr.ph179 ] ; 2 uses
+  %i.cd = phi ptr [ %i.bk, %.thread247 ], [ %i.bu, %middle.block314 ], [ %i.bu, %vec.epilog.middle.block338 ], [ %i.bu, %.lr.ph179 ]
   br i1 %.not174, label %._crit_edge186, label %.lr.ph185
 
 .lr.ph185:                                        ; preds = %.preheader
@@ -555,7 +555,7 @@ bb.d:                                             ; preds = %.lr.ph185, %_ZNSt7_
   %i.dc = getelementptr inbounds nuw [40 x i8], ptr %.val78, i64 %.050184 ; 6 uses
   %i.dd = load i32, ptr %i.dc, align 8, !tbaa !224 ; 3 uses
   %i.de = icmp eq i32 %i.dd, 0
-  %i.df = load ptr, ptr %4, align 8, !tbaa !335   ; 4 uses
+  %i.df = load ptr, ptr %4, align 16, !tbaa !335  ; 4 uses
   br i1 %i.de, label %bb.e, label %bb.j
 
 bb.e:                                             ; preds = %bb.d
@@ -958,16 +958,14 @@ bb.al:                                            ; preds = %bb.ak
   %i.jc = load ptr, ptr %0, align 8, !tbaa !226, !nonnull !55, !align !56
   %i.jd = load ptr, ptr %i.y, align 8, !tbaa !181, !nonnull !55, !align !56 ; 2 uses
   %i.je = getelementptr inbounds nuw i8, ptr %0, i64 72
-  %12 = load ptr, ptr %i.je, align 8, !tbaa !333, !nonnull !55, !align !56
-  %i.jf = load ptr, ptr %4, align 8, !tbaa !335
-  store ptr %i.jf, ptr %7, align 8, !tbaa !335
-  %i.jg = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
-  %13 = load ptr, ptr %i.cd, align 8, !tbaa !328
-  store ptr %13, ptr %i.jg, align 8, !tbaa !328
+  %i.jf = load ptr, ptr %i.je, align 8, !tbaa !333, !nonnull !55, !align !56
+  %i.jg = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %12 = load <2 x ptr>, ptr %4, align 16, !tbaa !310
+  store <2 x ptr> %12, ptr %7, align 16, !tbaa !310
   %i.jh = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
   %i.ji = load ptr, ptr %i.cc, align 8, !tbaa !329
-  store ptr %i.ji, ptr %i.jh, align 8, !tbaa !329
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false), !tbaa !310
+  store ptr %i.ji, ptr %i.jh, align 16, !tbaa !329
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %4, i8 0, i64 24, i1 false), !tbaa !310
   %i.jj = invoke noundef i64 @_ZN7rocksdb19MaxFileSizeForLevelERKNS_16MutableCFOptionsEiNS_15CompactionStyleEib(ptr noundef nonnull align 8 dereferenceable(736) %i.jd, i32 noundef %.0, i8 noundef signext 1, i32 noundef 1, i1 noundef zeroext false)
           to label %bb.am unwind label %bb.av
 
@@ -1009,7 +1007,7 @@ bb.ap:                                            ; preds = %bb.ao
   store i8 0, ptr %i.jw, align 8, !tbaa !19
   %i.jy = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.jz = load double, ptr %i.jy, align 8, !tbaa !180
-  invoke void @_ZN7rocksdb10CompactionC1EPNS_18VersionStorageInfoERKNS_16ImmutableOptionsERKNS_16MutableCFOptionsERKNS_16MutableDBOptionsESt6vectorINS_20CompactionInputFilesESaISD_EEimmjNS_15CompressionTypeENS_18CompressionOptionsENS_11TemperatureEjSC_IPNS_12FileMetaDataESaISK_EESt8optionalImEPKNS_15SnapshotCheckerENS_16CompactionReasonERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdbNS_27BlobGarbageCollectionPolicyEd(ptr noundef nonnull align 16 dereferenceable(12020) %i.ja, ptr noundef %i.jb, ptr noundef nonnull align 8 dereferenceable(875) %i.jc, ptr noundef nonnull align 8 dereferenceable(736) %i.jd, ptr noundef nonnull align 8 dereferenceable(184) %12, ptr noundef nonnull align 8 %7, i32 noundef %.0, i64 noundef %i.jj, i64 noundef %.0.i, i32 noundef %.018.lcssa.i, i8 noundef zeroext %i.js, ptr noundef nonnull byval(%"struct.rocksdb::CompressionOptions") align 8 %8, i8 noundef zeroext 0, i32 noundef 0, ptr noundef nonnull align 8 %9, ptr noundef nonnull byval(%"class.std::optional") align 8 %10, ptr noundef null, i32 noundef %3, ptr noundef nonnull align 8 dereferenceable(32) %11, double noundef %i.jz, i1 noundef zeroext true, i32 noundef 2, double noundef -1.000000e+00)
+  invoke void @_ZN7rocksdb10CompactionC1EPNS_18VersionStorageInfoERKNS_16ImmutableOptionsERKNS_16MutableCFOptionsERKNS_16MutableDBOptionsESt6vectorINS_20CompactionInputFilesESaISD_EEimmjNS_15CompressionTypeENS_18CompressionOptionsENS_11TemperatureEjSC_IPNS_12FileMetaDataESaISK_EESt8optionalImEPKNS_15SnapshotCheckerENS_16CompactionReasonERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdbNS_27BlobGarbageCollectionPolicyEd(ptr noundef nonnull align 16 dereferenceable(12020) %i.ja, ptr noundef %i.jb, ptr noundef nonnull align 8 dereferenceable(875) %i.jc, ptr noundef nonnull align 8 dereferenceable(736) %i.jd, ptr noundef nonnull align 8 dereferenceable(184) %i.jf, ptr noundef nonnull align 8 %7, i32 noundef %.0, i64 noundef %i.jj, i64 noundef %.0.i, i32 noundef %.018.lcssa.i, i8 noundef zeroext %i.js, ptr noundef nonnull byval(%"struct.rocksdb::CompressionOptions") align 8 %8, i8 noundef zeroext 0, i32 noundef 0, ptr noundef nonnull align 8 %9, ptr noundef nonnull byval(%"class.std::optional") align 8 %10, ptr noundef null, i32 noundef %3, ptr noundef nonnull align 8 dereferenceable(32) %11, double noundef %i.jz, i1 noundef zeroext true, i32 noundef 2, double noundef -1.000000e+00)
           to label %bb.aq unwind label %bb.aw
 
 bb.aq:                                            ; preds = %bb.ap
@@ -1039,7 +1037,7 @@ bb.ar:                                            ; preds = %_ZNSt7__cxx1112basi
   br label %_ZNSt6vectorIPN7rocksdb12FileMetaDataESaIS2_EED2Ev.exit
 
 _ZNSt6vectorIPN7rocksdb12FileMetaDataESaIS2_EED2Ev.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit124, %bb.ar
-  %i.kk = load ptr, ptr %7, align 8, !tbaa !335   ; 3 uses
+  %i.kk = load ptr, ptr %7, align 16, !tbaa !335  ; 3 uses
   %i.kl = load ptr, ptr %i.jg, align 8, !tbaa !328 ; 2 uses
   %.not4.i.i.i = icmp eq ptr %i.kk, %i.kl
   br i1 %.not4.i.i.i, label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i, label %.lr.ph.i.i.i
@@ -1081,7 +1079,7 @@ _ZSt8_DestroyIN7rocksdb20CompactionInputFilesEEvPT_.exit.i.i.i: ; preds = %bb.at
   br i1 %.not.i.i.i126, label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !0
 
 _ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyIN7rocksdb20CompactionInputFilesEEvPT_.exit.i.i.i
-  %.pr.i = load ptr, ptr %7, align 8, !tbaa !335
+  %.pr.i = load ptr, ptr %7, align 16, !tbaa !335
   br label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i
 
 _ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i, %_ZNSt6vectorIPN7rocksdb12FileMetaDataESaIS2_EED2Ev.exit
@@ -1090,7 +1088,7 @@ _ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i: ; pred
   br i1 %.not.i.i1.i, label %_ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EED2Ev.exit, label %bb.au
 
 bb.au:                                            ; preds = %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i
-  %i.lc = load ptr, ptr %i.jh, align 8, !tbaa !329
+  %i.lc = load ptr, ptr %i.jh, align 16, !tbaa !329
   %i.ld = ptrtoint ptr %i.lc to i64
   %i.le = ptrtoint ptr %i.lb to i64
   %i.lf = sub i64 %i.ld, %i.le
@@ -1138,7 +1136,7 @@ _ZNSt6vectorIPN7rocksdb12FileMetaDataESaIS2_EED2Ev.exit131: ; preds = %bb.ax, %_
 
 _ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EED2Ev.exit: ; preds = %bb.au, %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i, %bb.aj, %_ZNK7rocksdb12_GLOBAL__N_126UniversalCompactionBuilder28MeetsOutputLevelRequirementsEi.exit
   %.062 = phi ptr [ null, %_ZNK7rocksdb12_GLOBAL__N_126UniversalCompactionBuilder28MeetsOutputLevelRequirementsEi.exit ], [ null, %bb.aj ], [ %i.ja, %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i ], [ %i.ja, %bb.au ]
-  %i.ls = load ptr, ptr %4, align 8, !tbaa !335   ; 3 uses
+  %i.ls = load ptr, ptr %4, align 16, !tbaa !335  ; 3 uses
   %i.lt = load ptr, ptr %i.cd, align 8, !tbaa !328 ; 2 uses
   %.not4.i.i.i132 = icmp eq ptr %i.ls, %i.lt
   br i1 %.not4.i.i.i132, label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i142, label %.lr.ph.i.i.i133
@@ -1180,7 +1178,7 @@ _ZSt8_DestroyIN7rocksdb20CompactionInputFilesEEvPT_.exit.i.i.i138: ; preds = %bb
   br i1 %.not.i.i.i139, label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i140, label %.lr.ph.i.i.i133, !llvm.loop !0
 
 _ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i140: ; preds = %_ZSt8_DestroyIN7rocksdb20CompactionInputFilesEEvPT_.exit.i.i.i138
-  %.pr.i141 = load ptr, ptr %4, align 8, !tbaa !335
+  %.pr.i141 = load ptr, ptr %4, align 16, !tbaa !335
   br label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i142
 
 _ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i142: ; preds = %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i140, %_ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EED2Ev.exit
@@ -1583,10 +1581,10 @@ bb.a:
   %i.a = alloca [38 x i8], align 16               ; 5 uses
   %i.b = alloca [38 x i8], align 16               ; 6 uses
   %i.c = alloca [256 x i8], align 16              ; 5 uses
-  %3 = alloca %"class.std::vector.213", align 8   ; 16 uses
+  %3 = alloca %"class.std::vector.213", align 16  ; 16 uses
   %i.d = alloca [256 x i8], align 16              ; 6 uses
   %4 = alloca %"class.std::vector.219", align 8   ; 12 uses
-  %5 = alloca %"class.std::vector.213", align 8   ; 7 uses
+  %5 = alloca %"class.std::vector.213", align 16  ; 7 uses
   %6 = alloca %"struct.rocksdb::CompressionOptions", align 8 ; 2 uses
   %7 = alloca %"class.std::vector.219", align 8   ; 7 uses
   %8 = alloca %"class.std::optional", align 8     ; 2 uses
@@ -1989,7 +1987,7 @@ _ZNK7rocksdb12_GLOBAL__N_126UniversalCompactionBuilder28MeetsOutputLevelRequirem
   unreachable
 
 _ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i: ; preds = %_ZNK7rocksdb12_GLOBAL__N_126UniversalCompactionBuilder28MeetsOutputLevelRequirementsEi.exit.thread
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false), !tbaa !310
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %3, i8 0, i64 24, i1 false), !tbaa !310
   %.not.i.i.i.i = icmp eq i32 %i.jd, 0
   br i1 %.not.i.i.i.i, label %.thread, label %iter.check592
 
@@ -2001,13 +1999,13 @@ _ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EE17_S_check_init_lenEmRKS2_.
 iter.check592:                                    ; preds = %_ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i
   %i.ji = mul nuw nsw i64 %i.je, 56               ; 3 uses
   %i.jj = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ji) #32 ; 10 uses
-  store ptr %i.jj, ptr %3, align 8, !tbaa !335
+  store ptr %i.jj, ptr %3, align 16, !tbaa !335
   %i.jk = getelementptr inbounds nuw [56 x i8], ptr %i.jj, i64 %i.je
   call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.jj, i8 0, i64 %i.ji, i1 false)
   %scevgep.i.i.i.i.i = getelementptr i8, ptr %i.jj, i64 %i.ji
   %i.jl = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 4 uses
   %i.jm = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
-  store ptr %i.jk, ptr %i.jm, align 8, !tbaa !329
+  store ptr %i.jk, ptr %i.jm, align 16, !tbaa !329
   store ptr %scevgep.i.i.i.i.i, ptr %i.jl, align 8, !tbaa !328
   %min.iters.check567 = icmp ult i32 %i.jd, 8
   br i1 %min.iters.check567, label %.lr.ph372.preheader, label %vector.main.loop.iter.check568
@@ -2096,7 +2094,7 @@ vec.epilog.middle.block615:                       ; preds = %vec.epilog.vector.b
 
 .preheader:                                       ; preds = %.lr.ph372, %middle.block591, %vec.epilog.middle.block615, %.thread
   %i.jt = phi ptr [ %i.jh, %.thread ], [ %i.jm, %middle.block591 ], [ %i.jm, %vec.epilog.middle.block615 ], [ %i.jm, %.lr.ph372 ] ; 2 uses
-  %i.ju = phi ptr [ %i.jg, %.thread ], [ %i.jl, %middle.block591 ], [ %i.jl, %vec.epilog.middle.block615 ], [ %i.jl, %.lr.ph372 ] ; 2 uses
+  %i.ju = phi ptr [ %i.jg, %.thread ], [ %i.jl, %middle.block591 ], [ %i.jl, %vec.epilog.middle.block615 ], [ %i.jl, %.lr.ph372 ]
   %i.jv = icmp ult i64 %.2166, %i.ek
   br i1 %i.jv, label %.lr.ph377, label %._crit_edge378
 
@@ -2130,7 +2128,7 @@ bb.ae:                                            ; preds = %.lr.ph377, %bb.as
   %i.kg = getelementptr inbounds nuw [40 x i8], ptr %.val211, i64 %.0123376 ; 6 uses
   %i.kh = load i32, ptr %i.kg, align 8, !tbaa !224 ; 3 uses
   %i.ki = icmp eq i32 %i.kh, 0
-  %i.kj = load ptr, ptr %3, align 8, !tbaa !335   ; 4 uses
+  %i.kj = load ptr, ptr %3, align 16, !tbaa !335  ; 4 uses
   br i1 %i.ki, label %bb.af, label %bb.ak
 
 bb.af:                                            ; preds = %bb.ae
@@ -2408,16 +2406,14 @@ bb.bc:                                            ; preds = %bb.bb
   %i.ov = load ptr, ptr %0, align 8, !tbaa !226, !nonnull !55, !align !56
   %i.ow = load ptr, ptr %i.e, align 8, !tbaa !181, !nonnull !55, !align !56 ; 2 uses
   %i.ox = getelementptr inbounds nuw i8, ptr %0, i64 72
-  %10 = load ptr, ptr %i.ox, align 8, !tbaa !333, !nonnull !55, !align !56
-  %i.oy = load ptr, ptr %3, align 8, !tbaa !335
-  store ptr %i.oy, ptr %5, align 8, !tbaa !335
-  %i.oz = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
-  %11 = load ptr, ptr %i.ju, align 8, !tbaa !328
-  store ptr %11, ptr %i.oz, align 8, !tbaa !328
+  %i.oy = load ptr, ptr %i.ox, align 8, !tbaa !333, !nonnull !55, !align !56
+  %i.oz = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %10 = load <2 x ptr>, ptr %3, align 16, !tbaa !310
+  store <2 x ptr> %10, ptr %5, align 16, !tbaa !310
   %i.pa = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   %i.pb = load ptr, ptr %i.jt, align 8, !tbaa !329
-  store ptr %i.pb, ptr %i.pa, align 8, !tbaa !329
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false), !tbaa !310
+  store ptr %i.pb, ptr %i.pa, align 16, !tbaa !329
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %3, i8 0, i64 24, i1 false), !tbaa !310
   %i.pc = invoke noundef i64 @_ZN7rocksdb19MaxFileSizeForLevelERKNS_16MutableCFOptionsEiNS_15CompactionStyleEib(ptr noundef nonnull align 8 dereferenceable(736) %i.ow, i32 noundef %.0133, i8 noundef signext 1, i32 noundef 1, i1 noundef zeroext false)
           to label %bb.bd unwind label %bb.bs
 
@@ -2521,7 +2517,7 @@ bb.bl:                                            ; preds = %bb.bi, %bb.bj, %bb.
   store i8 0, ptr %i.qh, align 8, !tbaa !19
   %i.qj = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.qk = load double, ptr %i.qj, align 8, !tbaa !180
-  invoke void @_ZN7rocksdb10CompactionC1EPNS_18VersionStorageInfoERKNS_16ImmutableOptionsERKNS_16MutableCFOptionsERKNS_16MutableDBOptionsESt6vectorINS_20CompactionInputFilesESaISD_EEimmjNS_15CompressionTypeENS_18CompressionOptionsENS_11TemperatureEjSC_IPNS_12FileMetaDataESaISK_EESt8optionalImEPKNS_15SnapshotCheckerENS_16CompactionReasonERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdbNS_27BlobGarbageCollectionPolicyEd(ptr noundef nonnull align 16 dereferenceable(12020) %i.ot, ptr noundef %i.ou, ptr noundef nonnull align 8 dereferenceable(875) %i.ov, ptr noundef nonnull align 8 dereferenceable(736) %i.ow, ptr noundef nonnull align 8 dereferenceable(184) %10, ptr noundef nonnull align 8 %5, i32 noundef %.0133, i64 noundef %i.pc, i64 noundef %.0.i, i32 noundef %.018.lcssa.i, i8 noundef zeroext %i.pl, ptr noundef nonnull byval(%"struct.rocksdb::CompressionOptions") align 8 %6, i8 noundef zeroext 0, i32 noundef 0, ptr noundef nonnull align 8 %7, ptr noundef nonnull byval(%"class.std::optional") align 8 %8, ptr noundef null, i32 noundef %., ptr noundef nonnull align 8 dereferenceable(32) %9, double noundef %i.qk, i1 noundef zeroext true, i32 noundef 2, double noundef -1.000000e+00)
+  invoke void @_ZN7rocksdb10CompactionC1EPNS_18VersionStorageInfoERKNS_16ImmutableOptionsERKNS_16MutableCFOptionsERKNS_16MutableDBOptionsESt6vectorINS_20CompactionInputFilesESaISD_EEimmjNS_15CompressionTypeENS_18CompressionOptionsENS_11TemperatureEjSC_IPNS_12FileMetaDataESaISK_EESt8optionalImEPKNS_15SnapshotCheckerENS_16CompactionReasonERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdbNS_27BlobGarbageCollectionPolicyEd(ptr noundef nonnull align 16 dereferenceable(12020) %i.ot, ptr noundef %i.ou, ptr noundef nonnull align 8 dereferenceable(875) %i.ov, ptr noundef nonnull align 8 dereferenceable(736) %i.ow, ptr noundef nonnull align 8 dereferenceable(184) %i.oy, ptr noundef nonnull align 8 %5, i32 noundef %.0133, i64 noundef %i.pc, i64 noundef %.0.i, i32 noundef %.018.lcssa.i, i8 noundef zeroext %i.pl, ptr noundef nonnull byval(%"struct.rocksdb::CompressionOptions") align 8 %6, i8 noundef zeroext 0, i32 noundef 0, ptr noundef nonnull align 8 %7, ptr noundef nonnull byval(%"class.std::optional") align 8 %8, ptr noundef null, i32 noundef %., ptr noundef nonnull align 8 dereferenceable(32) %9, double noundef %i.qk, i1 noundef zeroext true, i32 noundef 2, double noundef -1.000000e+00)
           to label %bb.bm unwind label %bb.bt
 
 bb.bm:                                            ; preds = %bb.bl
@@ -2550,7 +2546,7 @@ bb.bn:                                            ; preds = %_ZNSt7__cxx1112basi
   br label %_ZNSt6vectorIPN7rocksdb12FileMetaDataESaIS2_EED2Ev.exit
 
 _ZNSt6vectorIPN7rocksdb12FileMetaDataESaIS2_EED2Ev.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.bn
-  %i.qu = load ptr, ptr %5, align 8, !tbaa !335   ; 3 uses
+  %i.qu = load ptr, ptr %5, align 16, !tbaa !335  ; 3 uses
   %i.qv = load ptr, ptr %i.oz, align 8, !tbaa !328 ; 2 uses
   %.not4.i.i.i = icmp eq ptr %i.qu, %i.qv
   br i1 %.not4.i.i.i, label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i, label %.lr.ph.i.i.i
@@ -2592,7 +2588,7 @@ _ZSt8_DestroyIN7rocksdb20CompactionInputFilesEEvPT_.exit.i.i.i: ; preds = %bb.bp
   br i1 %.not.i.i.i253, label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !0
 
 _ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyIN7rocksdb20CompactionInputFilesEEvPT_.exit.i.i.i
-  %.pr.i = load ptr, ptr %5, align 8, !tbaa !335
+  %.pr.i = load ptr, ptr %5, align 16, !tbaa !335
   br label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i
 
 _ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i, %_ZNSt6vectorIPN7rocksdb12FileMetaDataESaIS2_EED2Ev.exit
@@ -2601,7 +2597,7 @@ _ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i: ; pred
   br i1 %.not.i.i1.i, label %_ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EED2Ev.exit, label %bb.bq
 
 bb.bq:                                            ; preds = %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i
-  %i.rm = load ptr, ptr %i.pa, align 8, !tbaa !329
+  %i.rm = load ptr, ptr %i.pa, align 16, !tbaa !329
   %i.rn = ptrtoint ptr %i.rm to i64
   %i.ro = ptrtoint ptr %i.rl to i64
   %i.rp = sub i64 %i.rn, %i.ro
@@ -2668,7 +2664,7 @@ bb.bv:                                            ; preds = %_ZNSt6vectorIN7rock
 
 _ZNSt6vectorIPN7rocksdb12FileMetaDataESaIS2_EED2Ev.exit260: ; preds = %_ZNSt6vectorIN7rocksdb20CompactionInputFilesESaIS1_EED2Ev.exit, %bb.bv
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #29
-  %i.si = load ptr, ptr %3, align 8, !tbaa !335   ; 3 uses
+  %i.si = load ptr, ptr %3, align 16, !tbaa !335  ; 3 uses
   %i.sj = load ptr, ptr %i.ju, align 8, !tbaa !328 ; 2 uses
   %.not4.i.i.i261 = icmp eq ptr %i.si, %i.sj
   br i1 %.not4.i.i.i261, label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i271, label %.lr.ph.i.i.i262
@@ -2710,7 +2706,7 @@ _ZSt8_DestroyIN7rocksdb20CompactionInputFilesEEvPT_.exit.i.i.i267: ; preds = %bb
   br i1 %.not.i.i.i268, label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i269, label %.lr.ph.i.i.i262, !llvm.loop !0
 
 _ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i269: ; preds = %_ZSt8_DestroyIN7rocksdb20CompactionInputFilesEEvPT_.exit.i.i.i267
-  %.pr.i270 = load ptr, ptr %3, align 8, !tbaa !335
+  %.pr.i270 = load ptr, ptr %3, align 16, !tbaa !335
   br label %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i271
 
 _ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exit.i271: ; preds = %_ZSt8_DestroyIPN7rocksdb20CompactionInputFilesES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i269, %_ZNSt6vectorIPN7rocksdb12FileMetaDataESaIS2_EED2Ev.exit260

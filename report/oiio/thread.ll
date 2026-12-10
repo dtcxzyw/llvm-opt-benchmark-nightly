@@ -205,23 +205,21 @@ bb.f:                                             ; preds = %_ZNSt10shared_ptrIS
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   store i64 0, ptr %i.ac, align 8, !tbaa !605
   %i.ad = invoke noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #28
-          to label %.noexc unwind label %bb.ab    ; 5 uses
+          to label %.noexc unwind label %bb.ab    ; 4 uses
 
 .noexc:                                           ; preds = %bb.f
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN11OpenImageIO4v3_111thread_pool4Impl10set_threadEiEUlvE_EEEEEE, i64 16), ptr %i.ad, align 8, !tbaa !215
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ae, ptr noundef nonnull align 8 dereferenceable(32) %4, i64 12, i1 false)
   %i.af = getelementptr inbounds nuw i8, ptr %i.ad, i64 24
-  %i.ag = load ptr, ptr %i.i, align 8, !tbaa !220
-  store ptr %i.ag, ptr %i.af, align 8, !tbaa !220
-  %5 = getelementptr inbounds nuw i8, ptr %i.ad, i64 32
-  %6 = load ptr, ptr %i.z, align 8, !tbaa !210    ; 3 uses
-  store ptr %6, ptr %5, align 8, !tbaa !210
-  %.not.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %6, null
+  %i.ag = load ptr, ptr %i.z, align 8, !tbaa !210 ; 2 uses
+  %5 = load <2 x ptr>, ptr %i.i, align 8, !tbaa !268
+  store <2 x ptr> %5, ptr %i.af, align 8, !tbaa !268
+  %.not.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.ag, null
   br i1 %.not.i.i.i.i.i.i.i.i.i.i, label %_ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN11OpenImageIO4v3_111thread_pool4Impl10set_threadEiEUlvE_EEEEEC2IJRS7_EEEDpOT_.exit.i, label %bb.g
 
 bb.g:                                             ; preds = %.noexc
-  %i.ah = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 8 ; 3 uses
   %i.ai = load i8, ptr @__libc_single_threaded, align 1, !tbaa !185
   %.not.i.i.i.i.i.i.i.i.i.i.i = icmp eq i8 %i.ai, 0
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i, label %bb.i, label %bb.h

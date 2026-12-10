@@ -205,7 +205,7 @@ bb.a:
   %6 = alloca %"class.entt::meta_any", align 8    ; 17 uses
   %7 = alloca %"class.testing::Message", align 8  ; 7 uses
   %8 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
-  %9 = alloca %"class.entt::meta_any", align 8    ; 18 uses
+  %9 = alloca %"class.entt::meta_any", align 8    ; 17 uses
   %10 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %11 = alloca %"class.testing::Message", align 8 ; 7 uses
   %12 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -237,7 +237,7 @@ bb.a:
 .thread:                                          ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   store ptr %i.j, ptr %i.k, align 8, !tbaa !94
-  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.l, i8 0, i64 16, i1 false), !tbaa !95
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 56
   br label %.critedge
@@ -272,7 +272,7 @@ bb.f:                                             ; preds = %bb.b
   %.pr = load ptr, ptr @_ZN4entt7locatorINS_8meta_ctxEE7serviceE, align 8, !tbaa !91
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 3 uses
   store ptr %i.n, ptr %i.s, align 8, !tbaa !94
-  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 3 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.t, i8 0, i64 16, i1 false), !tbaa !95
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
   %.not.i.i.i114 = icmp eq ptr %.pr, null
@@ -291,7 +291,6 @@ bb.h:                                             ; preds = %bb.g
 
 .critedge:                                        ; preds = %bb.f, %bb.g, %.thread
   %i.y = phi ptr [ %i.m, %.thread ], [ %i.u, %bb.g ], [ %i.u, %bb.f ] ; 2 uses
-  %21 = phi ptr [ %i.l, %.thread ], [ %i.t, %bb.g ], [ %i.t, %bb.f ]
   %i.z = phi ptr [ %i.k, %.thread ], [ %i.s, %bb.g ], [ %i.s, %bb.f ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #26
@@ -694,12 +693,9 @@ bb.ba:                                            ; preds = %bb.az
 
 _ZN4entt8meta_any6as_refEv.exit:                  ; preds = %bb.az, %bb.ba
   %i.ej = phi ptr [ null, %bb.az ], [ %i.ei, %bb.ba ]
-  %22 = getelementptr inbounds nuw i8, ptr %9, i64 40 ; 2 uses
-  %23 = load ptr, ptr %i.z, align 8, !tbaa !94, !noalias !346
-  store ptr %23, ptr %22, align 8, !tbaa !94, !alias.scope !346
-  %i.ek = getelementptr inbounds nuw i8, ptr %9, i64 48
-  %24 = load ptr, ptr %21, align 8, !tbaa !110, !noalias !346
-  store ptr %24, ptr %i.ek, align 8, !tbaa !110, !alias.scope !346
+  %i.ek = getelementptr inbounds nuw i8, ptr %9, i64 40 ; 2 uses
+  %21 = load <2 x ptr>, ptr %i.z, align 8, !tbaa !95, !noalias !346
+  store <2 x ptr> %21, ptr %i.ek, align 8, !tbaa !95, !alias.scope !346
   %i.el = getelementptr inbounds nuw i8, ptr %9, i64 56 ; 2 uses
   %i.em = load ptr, ptr %i.y, align 8, !tbaa !109, !noalias !346 ; 2 uses
   store ptr %i.em, ptr %i.el, align 8, !tbaa !109, !alias.scope !346
@@ -1077,7 +1073,7 @@ bb.cj:                                            ; preds = %bb.cf, %bb.ce
   store ptr %i.ho, ptr %i.hp, align 8, !tbaa !94
   %i.hq = getelementptr inbounds nuw i8, ptr %18, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.hq, i8 0, i64 16, i1 false), !tbaa !95
-  %i.hr = load ptr, ptr %22, align 8, !tbaa !94, !noalias !348
+  %i.hr = load ptr, ptr %i.ek, align 8, !tbaa !94, !noalias !348
   %i.hs = icmp eq ptr %i.hr, %i.ho
   %i.ht = load ptr, ptr %i.el, align 8
   %.not384 = icmp eq ptr %i.ht, null

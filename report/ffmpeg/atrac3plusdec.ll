@@ -155,9 +155,9 @@ define internal i32 @atrac3p_decode_frame(ptr noundef %0, ptr noundef initialize
 bb.a:
   %i.a = alloca [16 x i32], align 16              ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !28   ; 27 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !28   ; 24 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 96
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !80   ; 7 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !80   ; 4 uses
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 112
   store i32 2048, ptr %i.f, align 8, !tbaa !81
   %i.g = tail call i32 @ff_get_buffer(ptr noundef %0, ptr noundef %1, i32 noundef 0) #6 ; 2 uses
@@ -213,13 +213,10 @@ bb.c:                                             ; preds = %bb.b
   %i.af = getelementptr inbounds nuw i8, ptr %i.c, i64 65784
   %i.ag = getelementptr inbounds nuw i8, ptr %i.c, i64 65792
   %i.ah = getelementptr inbounds nuw i8, ptr %i.c, i64 49184 ; 2 uses
-  %i.ai = getelementptr inbounds nuw i8, ptr %i.c, i64 65824 ; 7 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %i.c, i64 65824 ; 4 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.c, i64 57376
   %i.ak = getelementptr inbounds nuw i8, ptr %i.c, i64 65568
   %i.al = getelementptr inbounds nuw i8, ptr %i.c, i64 73760
-  %4 = getelementptr inbounds nuw i8, ptr %i.c, i64 81952
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 90144
-  %6 = getelementptr inbounds nuw i8, ptr %i.c, i64 98336
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.c
@@ -622,10 +619,10 @@ vector.body:                                      ; preds = %.loopexit2.i
   br i1 %exitcond69.not.i, label %decode_residual_spectrum.exit, label %bb.p, !llvm.loop !71
 
 decode_residual_spectrum.exit:                    ; preds = %.loopexit.i, %.preheader10.preheader.i, %bb.o
-  %wide.trip.count.i78.pre-phi = phi i64 [ %wide.trip.count54.i, %bb.o ], [ %.pre, %.preheader10.preheader.i ], [ %wide.trip.count54.i, %.loopexit.i ] ; 13 uses
+  %wide.trip.count.i78.pre-phi = phi i64 [ %wide.trip.count54.i, %bb.o ], [ %.pre, %.preheader10.preheader.i ], [ %wide.trip.count54.i, %.loopexit.i ] ; 7 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   %i.kx = load ptr, ptr %i.w, align 8, !tbaa !38
-  %i.ky = getelementptr inbounds nuw [36848 x i8], ptr %i.kx, i64 %indvars.iv107 ; 28 uses
+  %i.ky = getelementptr inbounds nuw [36848 x i8], ptr %i.kx, i64 %indvars.iv107 ; 19 uses
   %i.kz = getelementptr inbounds nuw i8, ptr %i.ky, i64 8 ; 5 uses
   %i.la = getelementptr inbounds nuw i8, ptr %i.ky, i64 72 ; 2 uses
   %i.lb = getelementptr inbounds nuw i8, ptr %i.ky, i64 20464 ; 2 uses
@@ -769,124 +766,76 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   tail call void @ff_atrac3p_ipqf(ptr noundef %i.oe, ptr noundef %i.of, ptr noundef nonnull %i.og, ptr noundef nonnull %i.mx, ptr noundef nonnull %i.oh) #6
   %indvars.iv.next16.i = add nuw nsw i64 %indvars.iv15.i, 1 ; 2 uses
   %exitcond.not.i83 = icmp eq i64 %indvars.iv.next16.i, %wide.trip.count.i78.pre-phi
-  br i1 %exitcond.not.i83, label %.preheader.i84, label %.preheader1.i79, !llvm.loop !74
+  br i1 %exitcond.not.i83, label %.preheader.i84.3.a, label %.preheader1.i79, !llvm.loop !74
 
-.preheader.i84:                                   ; preds = %.loopexit.i82
-  %7 = getelementptr inbounds nuw i8, ptr %i.ky, i64 4616 ; 2 uses
-  %8 = load <2 x ptr>, ptr %7, align 8, !tbaa !107
-  %9 = shufflevector <2 x ptr> %8, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x ptr> %9, ptr %7, align 8, !tbaa !107
-  %10 = getelementptr inbounds nuw i8, ptr %i.ky, i64 6552 ; 2 uses
-  %11 = load <2 x ptr>, ptr %10, align 8, !tbaa !108
-  %12 = shufflevector <2 x ptr> %11, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x ptr> %12, ptr %10, align 8, !tbaa !108
-  %13 = getelementptr inbounds nuw i8, ptr %i.ky, i64 7856 ; 2 uses
-  %14 = load <2 x ptr>, ptr %13, align 8, !tbaa !109
-  %15 = shufflevector <2 x ptr> %14, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x ptr> %15, ptr %13, align 8, !tbaa !109
-  %exitcond22.not.i = icmp eq i64 %wide.trip.count.i78.pre-phi, 1
-  br i1 %exitcond22.not.i, label %reconstruct_frame.exit, label %.preheader.i84.1
-
-.preheader.i84.1:                                 ; preds = %.preheader.i84
-  %16 = getelementptr inbounds nuw i8, ptr %i.ky, i64 12416 ; 2 uses
-  %17 = load <2 x ptr>, ptr %16, align 8, !tbaa !107
-  %18 = shufflevector <2 x ptr> %17, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x ptr> %18, ptr %16, align 8, !tbaa !107
-  %19 = getelementptr inbounds nuw i8, ptr %i.ky, i64 14352 ; 2 uses
-  %20 = load <2 x ptr>, ptr %19, align 8, !tbaa !108
-  %21 = shufflevector <2 x ptr> %20, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x ptr> %21, ptr %19, align 8, !tbaa !108
-  %22 = getelementptr inbounds nuw i8, ptr %i.ky, i64 15656 ; 2 uses
-  %23 = load <2 x ptr>, ptr %22, align 8, !tbaa !109
-  %24 = shufflevector <2 x ptr> %23, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x ptr> %24, ptr %22, align 8, !tbaa !109
-  %exitcond22.not.i.1 = icmp eq i64 %wide.trip.count.i78.pre-phi, 2
-  br i1 %exitcond22.not.i.1, label %reconstruct_frame.exit, label %.preheader.i84.2
-
-.preheader.i84.2:                                 ; preds = %.preheader.i84.1
-  %25 = getelementptr inbounds nuw i8, ptr %i.ky, i64 20216 ; 2 uses
-  %26 = load <2 x ptr>, ptr %25, align 8, !tbaa !107
-  %27 = shufflevector <2 x ptr> %26, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x ptr> %27, ptr %25, align 8, !tbaa !107
-  %28 = getelementptr inbounds nuw i8, ptr %i.ky, i64 22152 ; 2 uses
-  %29 = load <2 x ptr>, ptr %28, align 8, !tbaa !108
-  %30 = shufflevector <2 x ptr> %29, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x ptr> %30, ptr %28, align 8, !tbaa !108
-  %31 = getelementptr inbounds nuw i8, ptr %i.ky, i64 23456 ; 2 uses
-  %32 = load <2 x ptr>, ptr %31, align 8, !tbaa !109
-  %33 = shufflevector <2 x ptr> %32, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x ptr> %33, ptr %31, align 8, !tbaa !109
-  %exitcond22.not.i.2 = icmp eq i64 %wide.trip.count.i78.pre-phi, 3
-  br i1 %exitcond22.not.i.2, label %reconstruct_frame.exit, label %.preheader.i84.3.a
-
-.preheader.i84.3.a:                               ; preds = %.preheader.i84.2
-  %i.oi = getelementptr inbounds nuw i8, ptr %i.ky, i64 28016 ; 2 uses
+.preheader.i84.3.a:                               ; preds = %.loopexit.i82
+  %i.oi = getelementptr inbounds nuw i8, ptr %i.ky, i64 4616 ; 2 uses
   %i.oj = load <2 x ptr>, ptr %i.oi, align 8, !tbaa !107
   %i.ok = shufflevector <2 x ptr> %i.oj, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.ok, ptr %i.oi, align 8, !tbaa !107
-  %i.ol = getelementptr inbounds nuw i8, ptr %i.ky, i64 29952 ; 2 uses
+  %i.ol = getelementptr inbounds nuw i8, ptr %i.ky, i64 6552 ; 2 uses
   %i.om = load <2 x ptr>, ptr %i.ol, align 8, !tbaa !108
   %i.on = shufflevector <2 x ptr> %i.om, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.on, ptr %i.ol, align 8, !tbaa !108
-  %i.oo = getelementptr inbounds nuw i8, ptr %i.ky, i64 31256 ; 2 uses
+  %i.oo = getelementptr inbounds nuw i8, ptr %i.ky, i64 7856 ; 2 uses
   %i.op = load <2 x ptr>, ptr %i.oo, align 8, !tbaa !109
   %i.oq = shufflevector <2 x ptr> %i.op, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.oq, ptr %i.oo, align 8, !tbaa !109
-  %exitcond22.not.i.3 = icmp eq i64 %wide.trip.count.i78.pre-phi, 4
+  %exitcond22.not.i.3 = icmp eq i64 %wide.trip.count.i78.pre-phi, 1
   br i1 %exitcond22.not.i.3, label %reconstruct_frame.exit, label %.preheader.i84.4
 
 .preheader.i84.4:                                 ; preds = %.preheader.i84.3.a
-  %i.or = getelementptr inbounds nuw i8, ptr %i.ky, i64 35816 ; 2 uses
+  %i.or = getelementptr inbounds nuw i8, ptr %i.ky, i64 12416 ; 2 uses
   %i.os = load <2 x ptr>, ptr %i.or, align 8, !tbaa !107
   %i.ot = shufflevector <2 x ptr> %i.os, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.ot, ptr %i.or, align 8, !tbaa !107
-  %i.ou = getelementptr inbounds nuw i8, ptr %i.ky, i64 37752 ; 2 uses
+  %i.ou = getelementptr inbounds nuw i8, ptr %i.ky, i64 14352 ; 2 uses
   %i.ov = load <2 x ptr>, ptr %i.ou, align 8, !tbaa !108
   %i.ow = shufflevector <2 x ptr> %i.ov, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.ow, ptr %i.ou, align 8, !tbaa !108
-  %i.ox = getelementptr inbounds nuw i8, ptr %i.ky, i64 39056 ; 2 uses
+  %i.ox = getelementptr inbounds nuw i8, ptr %i.ky, i64 15656 ; 2 uses
   %i.oy = load <2 x ptr>, ptr %i.ox, align 8, !tbaa !109
   %i.oz = shufflevector <2 x ptr> %i.oy, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.oz, ptr %i.ox, align 8, !tbaa !109
-  %exitcond22.not.i.4 = icmp eq i64 %wide.trip.count.i78.pre-phi, 5
+  %exitcond22.not.i.4 = icmp eq i64 %wide.trip.count.i78.pre-phi, 2
   br i1 %exitcond22.not.i.4, label %reconstruct_frame.exit, label %.preheader.i84.5
 
 .preheader.i84.5:                                 ; preds = %.preheader.i84.4
-  %i.pa = getelementptr inbounds nuw i8, ptr %i.ky, i64 43616 ; 2 uses
+  %i.pa = getelementptr inbounds nuw i8, ptr %i.ky, i64 20216 ; 2 uses
   %i.pb = load <2 x ptr>, ptr %i.pa, align 8, !tbaa !107
   %i.pc = shufflevector <2 x ptr> %i.pb, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.pc, ptr %i.pa, align 8, !tbaa !107
-  %i.pd = getelementptr inbounds nuw i8, ptr %i.ky, i64 45552 ; 2 uses
+  %i.pd = getelementptr inbounds nuw i8, ptr %i.ky, i64 22152 ; 2 uses
   %i.pe = load <2 x ptr>, ptr %i.pd, align 8, !tbaa !108
   %i.pf = shufflevector <2 x ptr> %i.pe, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.pf, ptr %i.pd, align 8, !tbaa !108
-  %i.pg = getelementptr inbounds nuw i8, ptr %i.ky, i64 46856 ; 2 uses
+  %i.pg = getelementptr inbounds nuw i8, ptr %i.ky, i64 23456 ; 2 uses
   %i.ph = load <2 x ptr>, ptr %i.pg, align 8, !tbaa !109
   %i.pi = shufflevector <2 x ptr> %i.ph, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.pi, ptr %i.pg, align 8, !tbaa !109
-  %exitcond22.not.i.5 = icmp eq i64 %wide.trip.count.i78.pre-phi, 6
+  %exitcond22.not.i.5 = icmp eq i64 %wide.trip.count.i78.pre-phi, 3
   br i1 %exitcond22.not.i.5, label %reconstruct_frame.exit, label %.preheader.i84.6
 
 .preheader.i84.6:                                 ; preds = %.preheader.i84.5
-  %i.pj = getelementptr inbounds nuw i8, ptr %i.ky, i64 51416 ; 2 uses
+  %i.pj = getelementptr inbounds nuw i8, ptr %i.ky, i64 28016 ; 2 uses
   %i.pk = load <2 x ptr>, ptr %i.pj, align 8, !tbaa !107
   %i.pl = shufflevector <2 x ptr> %i.pk, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.pl, ptr %i.pj, align 8, !tbaa !107
-  %i.pm = getelementptr inbounds nuw i8, ptr %i.ky, i64 53352 ; 2 uses
+  %i.pm = getelementptr inbounds nuw i8, ptr %i.ky, i64 29952 ; 2 uses
   %i.pn = load <2 x ptr>, ptr %i.pm, align 8, !tbaa !108
   %i.po = shufflevector <2 x ptr> %i.pn, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.po, ptr %i.pm, align 8, !tbaa !108
-  %i.pp = getelementptr inbounds nuw i8, ptr %i.ky, i64 54656 ; 2 uses
+  %i.pp = getelementptr inbounds nuw i8, ptr %i.ky, i64 31256 ; 2 uses
   %i.pq = load <2 x ptr>, ptr %i.pp, align 8, !tbaa !109
   %i.pr = shufflevector <2 x ptr> %i.pq, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.pr, ptr %i.pp, align 8, !tbaa !109
   br label %reconstruct_frame.exit
 
-reconstruct_frame.exit:                           ; preds = %.preheader.i84.6, %.preheader.i84.5, %.preheader.i84.4, %.preheader.i84.3.a, %.preheader.i84.2, %.preheader.i84.1, %.preheader.i84
+reconstruct_frame.exit:                           ; preds = %.preheader.i84.6, %.preheader.i84.5, %.preheader.i84.4, %.preheader.i84.3.a
   %i.ps = load <2 x ptr>, ptr %i.lc, align 8, !tbaa !110
   %i.pt = shufflevector <2 x ptr> %i.ps, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
   store <2 x ptr> %i.pt, ptr %i.lc, align 8, !tbaa !110
-  %i.pu = zext nneg i32 %.099 to i64              ; 7 uses
+  %i.pu = zext nneg i32 %.099 to i64              ; 4 uses
   %i.pv = load ptr, ptr %i.ai, align 16, !tbaa !56
   %i.pw = getelementptr inbounds nuw i8, ptr %i.pv, i64 %i.pu
   %i.px = load i8, ptr %i.pw, align 1, !tbaa !54
@@ -895,80 +844,44 @@ reconstruct_frame.exit:                           ; preds = %.preheader.i84.6, %
   %i.qa = load ptr, ptr %i.pz, align 8, !tbaa !112
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(8192) %i.qa, ptr noundef nonnull align 16 dereferenceable(8192) %i.ah, i64 8192, i1 false)
   %exitcond.not = icmp eq i64 %wide.trip.count.i78.pre-phi, 1
-  br i1 %exitcond.not, label %bb.aa, label %34
+  br i1 %exitcond.not, label %bb.aa, label %bb.x
 
-34:                                               ; preds = %reconstruct_frame.exit
-  %35 = load ptr, ptr %i.ai, align 16, !tbaa !56
-  %36 = getelementptr inbounds nuw i8, ptr %35, i64 1
-  %37 = getelementptr inbounds nuw i8, ptr %36, i64 %i.pu
-  %38 = load i8, ptr %37, align 1, !tbaa !54
-  %39 = zext i8 %38 to i64
-  %40 = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %39
-  %41 = load ptr, ptr %40, align 8, !tbaa !112
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(8192) %41, ptr noundef nonnull align 16 dereferenceable(8192) %i.aj, i64 8192, i1 false)
-  %exitcond.not.1 = icmp eq i64 %wide.trip.count.i78.pre-phi, 2
-  br i1 %exitcond.not.1, label %bb.aa, label %42
-
-42:                                               ; preds = %34
-  %43 = load ptr, ptr %i.ai, align 16, !tbaa !56
-  %44 = getelementptr inbounds nuw i8, ptr %43, i64 2
-  %45 = getelementptr inbounds nuw i8, ptr %44, i64 %i.pu
-  %46 = load i8, ptr %45, align 1, !tbaa !54
-  %47 = zext i8 %46 to i64
-  %48 = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %47
-  %49 = load ptr, ptr %48, align 8, !tbaa !112
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(8192) %49, ptr noundef nonnull align 16 dereferenceable(8192) %i.ak, i64 8192, i1 false)
-  %exitcond.not.2 = icmp eq i64 %wide.trip.count.i78.pre-phi, 3
-  br i1 %exitcond.not.2, label %bb.aa, label %50
-
-50:                                               ; preds = %42
-  %51 = load ptr, ptr %i.ai, align 16, !tbaa !56
-  %52 = getelementptr inbounds nuw i8, ptr %51, i64 3
-  %53 = getelementptr inbounds nuw i8, ptr %52, i64 %i.pu
-  %54 = load i8, ptr %53, align 1, !tbaa !54
-  %55 = zext i8 %54 to i64
-  %56 = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %55
-  %57 = load ptr, ptr %56, align 8, !tbaa !112
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(8192) %57, ptr noundef nonnull align 16 dereferenceable(8192) %i.al, i64 8192, i1 false)
-  %exitcond.not.3 = icmp eq i64 %wide.trip.count.i78.pre-phi, 4
-  br i1 %exitcond.not.3, label %bb.aa, label %bb.x
-
-bb.x:                                             ; preds = %50
+bb.x:                                             ; preds = %reconstruct_frame.exit
   %i.qb = load ptr, ptr %i.ai, align 16, !tbaa !56
-  %i.qc = getelementptr inbounds nuw i8, ptr %i.qb, i64 4
+  %i.qc = getelementptr inbounds nuw i8, ptr %i.qb, i64 1
   %i.qd = getelementptr inbounds nuw i8, ptr %i.qc, i64 %i.pu
   %i.qe = load i8, ptr %i.qd, align 1, !tbaa !54
   %i.qf = zext i8 %i.qe to i64
   %i.qg = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.qf
   %i.qh = load ptr, ptr %i.qg, align 8, !tbaa !112
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(8192) %i.qh, ptr noundef nonnull align 16 dereferenceable(8192) %4, i64 8192, i1 false)
-  %exitcond.not.4 = icmp eq i64 %wide.trip.count.i78.pre-phi, 5
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(8192) %i.qh, ptr noundef nonnull align 16 dereferenceable(8192) %i.aj, i64 8192, i1 false)
+  %exitcond.not.4 = icmp eq i64 %wide.trip.count.i78.pre-phi, 2
   br i1 %exitcond.not.4, label %bb.aa, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
   %i.qi = load ptr, ptr %i.ai, align 16, !tbaa !56
-  %i.qj = getelementptr inbounds nuw i8, ptr %i.qi, i64 5
+  %i.qj = getelementptr inbounds nuw i8, ptr %i.qi, i64 2
   %i.qk = getelementptr inbounds nuw i8, ptr %i.qj, i64 %i.pu
   %i.ql = load i8, ptr %i.qk, align 1, !tbaa !54
   %i.qm = zext i8 %i.ql to i64
   %i.qn = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.qm
   %i.qo = load ptr, ptr %i.qn, align 8, !tbaa !112
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(8192) %i.qo, ptr noundef nonnull align 16 dereferenceable(8192) %5, i64 8192, i1 false)
-  %exitcond.not.5 = icmp eq i64 %wide.trip.count.i78.pre-phi, 6
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(8192) %i.qo, ptr noundef nonnull align 16 dereferenceable(8192) %i.ak, i64 8192, i1 false)
+  %exitcond.not.5 = icmp eq i64 %wide.trip.count.i78.pre-phi, 3
   br i1 %exitcond.not.5, label %bb.aa, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
   %i.qp = load ptr, ptr %i.ai, align 16, !tbaa !56
-  %i.qq = getelementptr inbounds nuw i8, ptr %i.qp, i64 6
+  %i.qq = getelementptr inbounds nuw i8, ptr %i.qp, i64 3
   %i.qr = getelementptr inbounds nuw i8, ptr %i.qq, i64 %i.pu
   %i.qs = load i8, ptr %i.qr, align 1, !tbaa !54
   %i.qt = zext i8 %i.qs to i64
   %i.qu = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.qt
   %i.qv = load ptr, ptr %i.qu, align 8, !tbaa !112
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(8192) %i.qv, ptr noundef nonnull align 16 dereferenceable(8192) %6, i64 8192, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(8192) %i.qv, ptr noundef nonnull align 16 dereferenceable(8192) %i.al, i64 8192, i1 false)
   br label %bb.aa
 
-bb.aa:                                            ; preds = %bb.z, %bb.y, %bb.x, %50, %42, %34, %reconstruct_frame.exit
+bb.aa:                                            ; preds = %bb.z, %bb.y, %bb.x, %reconstruct_frame.exit
   %indvars.iv.next108 = add nuw nsw i64 %indvars.iv107, 1
   %i.qw = add nuw nsw i32 %i.bf, %.099
   %.val = load i32, ptr %i.s, align 8, !tbaa !88  ; 2 uses

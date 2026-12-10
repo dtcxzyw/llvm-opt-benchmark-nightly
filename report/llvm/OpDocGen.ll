@@ -205,7 +205,7 @@ _ZN4mlir6tblgen7DialectC2ERKS1_.exit:             ; preds = %.lr.ph.i.i.i.i.i.i7
 _ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i.thread: ; preds = %_ZN4mlir6tblgen7DialectC2ERKS1_.exit
   %i.bq = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.br = getelementptr inbounds nuw i8, ptr null, i64 %i.bp
-  %i.bs = getelementptr inbounds nuw i8, ptr %9, i64 24 ; 2 uses
+  %i.bs = getelementptr inbounds nuw i8, ptr %9, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bm, i8 0, i64 16, i1 false), !tbaa !92
   store ptr %i.br, ptr %i.bs, align 8, !tbaa !93
   br label %_ZN12_GLOBAL__N_114DialectRecordsC2EN4mlir6tblgen7DialectEN4llvm9StringRefE.exit
@@ -223,7 +223,7 @@ _ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i: ; preds = %bb
   store ptr %i.bu, ptr %i.bm, align 8, !tbaa !90
   %i.bv = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bu, i64 %i.bp
-  %i.bx = getelementptr inbounds nuw i8, ptr %9, i64 24 ; 2 uses
+  %i.bx = getelementptr inbounds nuw i8, ptr %9, i64 24
   store ptr %i.bw, ptr %i.bx, align 8, !tbaa !93
   %i.by = add i64 %i.bn, -16
   %i.bz = sub i64 %i.by, %i.bo
@@ -234,7 +234,6 @@ _ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i: ; preds = %bb
   br label %_ZN12_GLOBAL__N_114DialectRecordsC2EN4mlir6tblgen7DialectEN4llvm9StringRefE.exit
 
 _ZN12_GLOBAL__N_114DialectRecordsC2EN4mlir6tblgen7DialectEN4llvm9StringRefE.exit: ; preds = %_ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i, %_ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i.thread
-  %19 = phi ptr [ %i.bs, %_ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i.thread ], [ %i.bx, %_ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i ] ; 2 uses
   %i.cc = phi ptr [ %i.bq, %_ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i.thread ], [ %i.bv, %_ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i ] ; 3 uses
   %.0.lcssa.i.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i.thread ], [ %scevgep, %_ZNSt12_Vector_baseIN4llvm9StringRefESaIS1_EEC2EmRKS2_.exit.i.i.i ]
   store ptr %.0.lcssa.i.i.i.i.i.i.i, ptr %i.cc, align 8, !tbaa !89
@@ -637,11 +636,8 @@ bb.bn:                                            ; preds = %._crit_edge236
   %i.ob = load <2 x ptr>, ptr %9, align 16, !tbaa !77
   store <2 x ptr> %i.ob, ptr %0, align 8, !tbaa !77
   %i.oc = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %20 = load ptr, ptr %i.cc, align 8, !tbaa !89
-  store ptr %20, ptr %i.oc, align 8, !tbaa !89
-  %21 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %22 = load ptr, ptr %19, align 8, !tbaa !93
-  store ptr %22, ptr %21, align 8, !tbaa !93
+  %19 = load <2 x ptr>, ptr %i.cc, align 8, !tbaa !92
+  store <2 x ptr> %19, ptr %i.oc, align 8, !tbaa !92
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bm, i8 0, i64 24, i1 false), !tbaa !92
   %i.od = getelementptr inbounds nuw i8, ptr %0, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.od, ptr noundef nonnull align 16 dereferenceable(16) %i.cd, i64 16, i1 false), !tbaa.struct !63
@@ -709,11 +705,8 @@ bb.br:                                            ; preds = %bb.bp
   %i.pg = load <2 x ptr>, ptr %9, align 16, !tbaa !77
   store <2 x ptr> %i.pg, ptr %0, align 8, !tbaa !77
   %i.ph = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %23 = load ptr, ptr %i.cc, align 8, !tbaa !89
-  store ptr %23, ptr %i.ph, align 8, !tbaa !89
-  %24 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %25 = load ptr, ptr %19, align 8, !tbaa !93
-  store ptr %25, ptr %24, align 8, !tbaa !93
+  %20 = load <2 x ptr>, ptr %i.cc, align 8, !tbaa !92
+  store <2 x ptr> %20, ptr %i.ph, align 8, !tbaa !92
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bm, i8 0, i64 24, i1 false), !tbaa !92
   %i.pi = getelementptr inbounds nuw i8, ptr %0, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.pi, ptr noundef nonnull align 16 dereferenceable(16) %i.cd, i64 16, i1 false), !tbaa.struct !63

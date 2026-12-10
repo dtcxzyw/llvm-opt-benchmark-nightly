@@ -205,7 +205,7 @@ bb.a:
   store i32 0, ptr %i.f, align 4, !tbaa !242
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 76 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !30   ; 3 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 29 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 26 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !33   ; 2 uses
   %i.k = icmp ult ptr %i.h, %i.j
   br i1 %i.k, label %bb.b, label %bb.c
@@ -608,7 +608,6 @@ _ZL14stbi__bmp_loadP13stbi__contextPiS1_S1_iP17stbi__result_info.exit: ; preds =
 
 bb.er:                                            ; preds = %_ZL14stbi__bmp_testP13stbi__context.exit.thread, %_ZL14stbi__bmp_testP13stbi__context.exit
   %i.ahn = phi ptr [ %i.ce, %_ZL14stbi__bmp_testP13stbi__context.exit.thread ], [ %i.ci, %_ZL14stbi__bmp_testP13stbi__context.exit ] ; 4 uses
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 3 uses
   %i.aho = tail call fastcc noundef i32 @_ZL14stbi__gif_testP13stbi__context(ptr noundef %0)
   %.not61 = icmp eq i32 %i.aho, 0
   br i1 %.not61, label %bb.ex, label %bb.es
@@ -663,10 +662,8 @@ bb.ex:                                            ; preds = %bb.er
   %i.aie = tail call fastcc noundef i32 @_ZL13stbi__get16beP13stbi__context(ptr noundef nonnull %0)
   %i.aif = or disjoint i32 %i.aid, %i.aie
   %.not106 = icmp eq i32 %i.aif, 943870035
-  %11 = load ptr, ptr %i.ahn, align 8, !tbaa !29
-  store ptr %11, ptr %i.g, align 8, !tbaa !30
-  %12 = load ptr, ptr %10, align 8, !tbaa !34
-  store ptr %12, ptr %i.i, align 8, !tbaa !33
+  %10 = load <2 x ptr>, ptr %i.ahn, align 8, !tbaa !19
+  store <2 x ptr> %10, ptr %i.g, align 8, !tbaa !19
   br i1 %.not106, label %bb.ey, label %bb.he
 
 bb.ey:                                            ; preds = %bb.ex
@@ -1069,18 +1066,14 @@ bb.hf:                                            ; preds = %bb.he
 _ZL15stbi__jpeg_testP13stbi__context.exit:        ; preds = %bb.hf
   %i.asm = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @_ZL22stbi__g_failure_reason)
   store ptr @.str.43, ptr %i.asm, align 8, !tbaa !19
-  %13 = load ptr, ptr %i.ahn, align 8, !tbaa !29
-  store ptr %13, ptr %i.g, align 8, !tbaa !30
-  %14 = load ptr, ptr %10, align 8, !tbaa !34
-  store ptr %14, ptr %i.i, align 8, !tbaa !33
+  %11 = load <2 x ptr>, ptr %i.ahn, align 8, !tbaa !19
+  store <2 x ptr> %11, ptr %i.g, align 8, !tbaa !19
   tail call void @free(ptr noundef nonnull %i.asd) #40
   br label %bb.qd
 
 .critedge:                                        ; preds = %bb.hf
-  %15 = load ptr, ptr %i.ahn, align 8, !tbaa !29
-  store ptr %15, ptr %i.g, align 8, !tbaa !30
-  %16 = load ptr, ptr %10, align 8, !tbaa !34
-  store ptr %16, ptr %i.i, align 8, !tbaa !33
+  %12 = load <2 x ptr>, ptr %i.ahn, align 8, !tbaa !19
+  store <2 x ptr> %12, ptr %i.g, align 8, !tbaa !19
   tail call void @free(ptr noundef nonnull %i.asd) #40
   %i.asn = tail call noalias noundef dereferenceable_or_null(18568) ptr @malloc(i64 noundef 18568) #42 ; 83 uses
   %.not.i92 = icmp eq ptr %i.asn, null

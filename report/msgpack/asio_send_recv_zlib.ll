@@ -204,11 +204,10 @@ _ZN5boost4asio2ip23basic_resolver_iteratorINS1_3tcpEEC2ERKS4_.exit.i.i.i: ; pred
   %i.ea = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   %i.eb = load i64, ptr %i.do, align 8, !tbaa !175
   store i64 %i.eb, ptr %i.ea, align 16, !tbaa !175
-  %31 = load ptr, ptr %30, align 16, !tbaa !171
-  store ptr %31, ptr %5, align 16, !tbaa !171
-  %i.ec = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
-  %i.ed = load ptr, ptr %i.dn, align 8, !tbaa !172 ; 3 uses
-  store ptr %i.ed, ptr %i.ec, align 8, !tbaa !172
+  %i.ec = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  %i.ed = load ptr, ptr %i.dn, align 8, !tbaa !172 ; 2 uses
+  %31 = load <2 x ptr>, ptr %30, align 16, !tbaa !149
+  store <2 x ptr> %31, ptr %5, align 16, !tbaa !149
   %.not.i.i.i.i6.i.i.i = icmp eq ptr %i.ed, null
   br i1 %.not.i.i.i.i6.i.i.i, label %_ZN5boost4asio2ip23basic_resolver_iteratorINS1_3tcpEEC2ERKS4_.exit8.i.i.i, label %bb.ac
 
