@@ -205,9 +205,10 @@ bb.e:                                             ; preds = %bb.d
   %i.p = and i32 %i.o, 16
   %.not46 = icmp eq i32 %i.p, 0
   %i.q = tail call i128 @llvm.bswap.i128(i128 %2)
-  %.1 = select i1 %.not46, i128 %2, i128 %i.q     ; 17 uses
+  %.1 = select i1 %.not46, i128 %2, i128 %i.q     ; 10 uses
   %i.r = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.s = load ptr, ptr %i.r, align 8              ; 30 uses
+  %6 = bitcast i128 %.1 to <2 x i64>              ; 2 uses
   %i.t = ptrtoint ptr %i.s to i64                 ; 4 uses
   %i.u = and i64 %i.t, 15                         ; 4 uses
   %i.v = icmp eq i64 %i.u, 0
@@ -220,7 +221,6 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not.i.i, label %.preheader.i.i, label %bb.g, !prof !92
 
 bb.g:                                             ; preds = %bb.f
-  %6 = bitcast i128 %.1 to <2 x i64>
   tail call void asm "vmovdqa $1, $0", "=*m,x,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i128) %i.s, <2 x i64> %6) #25, !srcloc !193
   br label %store_atom_16.exit
 
@@ -233,7 +233,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.e
   %i.ab = tail call fastcc i32 @required_atomicity(ptr noundef %0, i64 noundef %i.t, i32 noundef %i.o)
   %i.ac = trunc i128 %.1 to i64                   ; 3 uses
-  %7 = lshr i128 %.1, 64                          ; 3 uses
+  %7 = extractelement <2 x i64> %6, i64 1         ; 3 uses
   switch i32 %i.ab, label %bb.p [
     i32 0, label %bb.i
     i32 1, label %bb.j
@@ -251,58 +251,51 @@ bb.j:                                             ; preds = %bb.h
   %i.ad = trunc i128 %.1 to i16
   store atomic i16 %i.ad, ptr %i.s monotonic, align 2
   %i.ae = getelementptr inbounds nuw i8, ptr %i.s, i64 2
-  %8 = lshr i128 %.1, 16
-  %9 = trunc i128 %8 to i16
-  store atomic i16 %9, ptr %i.ae monotonic, align 2
+  %bc1.i = bitcast i128 %.1 to <8 x i16>          ; 6 uses
+  %8 = extractelement <8 x i16> %bc1.i, i64 1
+  store atomic i16 %8, ptr %i.ae monotonic, align 2
   %i.af = getelementptr inbounds nuw i8, ptr %i.s, i64 4
-  %10 = lshr i128 %.1, 32
-  %11 = trunc i128 %10 to i16
-  store atomic i16 %11, ptr %i.af monotonic, align 2
+  %9 = extractelement <8 x i16> %bc1.i, i64 2
+  store atomic i16 %9, ptr %i.af monotonic, align 2
   %i.ag = getelementptr inbounds nuw i8, ptr %i.s, i64 6
-  %sum.shift.i47.i = lshr i128 %.1, 48
-  %12 = trunc i128 %sum.shift.i47.i to i16
-  store atomic i16 %12, ptr %i.ag monotonic, align 2
+  %10 = extractelement <8 x i16> %bc1.i, i64 3
+  store atomic i16 %10, ptr %i.ag monotonic, align 2
   %i.ah = getelementptr inbounds nuw i8, ptr %i.s, i64 8
-  %i.ai = trunc i128 %7 to i16
+  %i.ai = trunc i64 %7 to i16
   store atomic i16 %i.ai, ptr %i.ah monotonic, align 2
   %i.aj = getelementptr inbounds nuw i8, ptr %i.s, i64 10
-  %13 = lshr i128 %.1, 80
-  %14 = trunc i128 %13 to i16
-  store atomic i16 %14, ptr %i.aj monotonic, align 2
+  %11 = extractelement <8 x i16> %bc1.i, i64 5
+  store atomic i16 %11, ptr %i.aj monotonic, align 2
   %i.ak = getelementptr inbounds nuw i8, ptr %i.s, i64 12
-  %15 = lshr i128 %.1, 96
-  %16 = trunc i128 %15 to i16
-  store atomic i16 %16, ptr %i.ak monotonic, align 2
+  %12 = extractelement <8 x i16> %bc1.i, i64 6
+  store atomic i16 %12, ptr %i.ak monotonic, align 2
   %i.al = getelementptr inbounds nuw i8, ptr %i.s, i64 14
-  %sum.shift.i3848.i = lshr i128 %.1, 112
-  %17 = trunc nuw i128 %sum.shift.i3848.i to i16
+  %13 = extractelement <8 x i16> %bc1.i, i64 7
   call void @llvm.assume(i1 true) [ "align"(ptr %i.s, i64 2) ]
-  store atomic i16 %17, ptr %i.al monotonic, align 2
+  store atomic i16 %13, ptr %i.al monotonic, align 2
   br label %store_atom_16.exit
 
 bb.k:                                             ; preds = %bb.h
   %i.am = trunc i128 %.1 to i32
   store atomic i32 %i.am, ptr %i.s monotonic, align 4
   %i.an = getelementptr inbounds nuw i8, ptr %i.s, i64 4
-  %18 = lshr i128 %.1, 32
-  %19 = trunc i128 %18 to i32
-  store atomic i32 %19, ptr %i.an monotonic, align 4
+  %bc.i = bitcast i128 %.1 to <4 x i32>           ; 2 uses
+  %14 = extractelement <4 x i32> %bc.i, i64 1
+  store atomic i32 %14, ptr %i.an monotonic, align 4
   %i.ao = getelementptr inbounds nuw i8, ptr %i.s, i64 8
-  %i.ap = trunc i128 %7 to i32
+  %i.ap = trunc i64 %7 to i32
   store atomic i32 %i.ap, ptr %i.ao monotonic, align 4
   %i.aq = getelementptr inbounds nuw i8, ptr %i.s, i64 12
-  %20 = lshr i128 %.1, 96
-  %21 = trunc nuw i128 %20 to i32
+  %15 = extractelement <4 x i32> %bc.i, i64 3
   call void @llvm.assume(i1 true) [ "align"(ptr %i.s, i64 4) ]
-  store atomic i32 %21, ptr %i.aq monotonic, align 4
+  store atomic i32 %15, ptr %i.aq monotonic, align 4
   br label %store_atom_16.exit
 
 bb.l:                                             ; preds = %bb.h
-  %22 = trunc nuw i128 %7 to i64
   store atomic i64 %i.ac, ptr %i.s monotonic, align 8
   %i.ar = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   call void @llvm.assume(i1 true) [ "align"(ptr %i.s, i64 8) ]
-  store atomic i64 %22, ptr %i.ar monotonic, align 8
+  store atomic i64 %7, ptr %i.ar monotonic, align 8
   br label %store_atom_16.exit
 
 bb.m:                                             ; preds = %bb.h
