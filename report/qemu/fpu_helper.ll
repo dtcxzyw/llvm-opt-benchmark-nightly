@@ -205,7 +205,7 @@ bb.a:
 }
 
 ; Function Attrs: noinline nounwind sspstrong uwtable
-define dso_local void @helper_pclmulqdq_xmm(ptr nofree noundef readnone captures(none) %0, ptr nofree noundef writeonly captures(none) initializes((0, 16)) %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3, i32 noundef %4) local_unnamed_addr #1 {
+define dso_local void @helper_pclmulqdq_xmm(ptr nofree noundef readnone captures(none) %0, ptr nofree noundef writeonly captures(none) initializes((0, 16)) %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3, i32 noundef %4) local_unnamed_addr #20 {
 .critedge:
   %i.a = and i32 %4, 1
   %i.b = lshr i32 %4, 4
@@ -222,7 +222,8 @@ define dso_local void @helper_pclmulqdq_xmm(ptr nofree noundef readnone captures
   br i1 %.not.i, label %bb.b, label %bb.a, !prof !21
 
 bb.a:                                             ; preds = %.critedge
-  %5 = tail call fastcc i128 @clmul_64_accel(i64 noundef %i.e, i64 noundef %i.h)
+  %5 = tail call fastcc <2 x i64> @clmul_64_accel(i64 noundef %i.e, i64 noundef %i.h)
+  %6 = bitcast <2 x i64> %5 to i128
   br label %clmul_64.exit
 
 bb.b:                                             ; preds = %.critedge
@@ -230,7 +231,7 @@ bb.b:                                             ; preds = %.critedge
   br label %clmul_64.exit
 
 clmul_64.exit:                                    ; preds = %bb.a, %bb.b
-  %.0.i = phi i128 [ %5, %bb.a ], [ %i.k, %bb.b ]
+  %.0.i = phi i128 [ %6, %bb.a ], [ %i.k, %bb.b ]
   store i128 %.0.i, ptr %1, align 16
   ret void
 }
@@ -633,7 +634,7 @@ define dso_local void @helper_mpsadbw_ymm(ptr nofree noundef readnone captures(n
 }
 
 ; Function Attrs: noinline nounwind sspstrong uwtable
-define dso_local void @helper_pclmulqdq_ymm(ptr nofree noundef readnone captures(none) %0, ptr nofree noundef writeonly captures(none) initializes((0, 32)) %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3, i32 noundef %4) local_unnamed_addr #1 {
+define dso_local void @helper_pclmulqdq_ymm(ptr nofree noundef readnone captures(none) %0, ptr nofree noundef writeonly captures(none) initializes((0, 32)) %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3, i32 noundef %4) local_unnamed_addr #20 {
 bb.a:
   %i.a = and i32 %4, 1
   %i.b = lshr i32 %4, 4
@@ -650,7 +651,8 @@ bb.a:
   br i1 %.not.i, label %bb.c, label %bb.b, !prof !21
 
 bb.b:                                             ; preds = %bb.a
-  %5 = tail call fastcc i128 @clmul_64_accel(i64 noundef %i.f, i64 noundef %i.h)
+  %5 = tail call fastcc <2 x i64> @clmul_64_accel(i64 noundef %i.f, i64 noundef %i.h)
+  %6 = bitcast <2 x i64> %5 to i128
   br label %clmul_64.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -658,7 +660,7 @@ bb.c:                                             ; preds = %bb.a
   br label %clmul_64.exit
 
 clmul_64.exit:                                    ; preds = %bb.b, %bb.c
-  %.0.i = phi i128 [ %5, %bb.b ], [ %i.k, %bb.c ]
+  %.0.i = phi i128 [ %6, %bb.b ], [ %i.k, %bb.c ]
   store i128 %.0.i, ptr %1, align 16
   %i.l = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.c
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 16
@@ -672,7 +674,8 @@ clmul_64.exit:                                    ; preds = %bb.b, %bb.c
   br i1 %.not.i.1, label %bb.e, label %bb.d, !prof !21
 
 bb.d:                                             ; preds = %clmul_64.exit
-  %6 = tail call fastcc i128 @clmul_64_accel(i64 noundef %i.n, i64 noundef %i.q)
+  %7 = tail call fastcc <2 x i64> @clmul_64_accel(i64 noundef %i.n, i64 noundef %i.q)
+  %8 = bitcast <2 x i64> %7 to i128
   br label %clmul_64.exit.1
 
 bb.e:                                             ; preds = %clmul_64.exit
@@ -680,7 +683,7 @@ bb.e:                                             ; preds = %clmul_64.exit
   br label %clmul_64.exit.1
 
 clmul_64.exit.1:                                  ; preds = %bb.e, %bb.d
-  %.0.i.1 = phi i128 [ %6, %bb.d ], [ %i.t, %bb.e ]
+  %.0.i.1 = phi i128 [ %8, %bb.d ], [ %i.t, %bb.e ]
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 16
   store i128 %.0.i.1, ptr %i.u, align 16
   ret void
@@ -1083,13 +1086,12 @@ declare i64 @float64_to_int64_round_to_zero(i64 noundef, ptr noundef) local_unna
 declare i32 @llvm.cttz.i32(i32, i1 immarg) #22
 
 ; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(none) uwtable
-define internal fastcc i128 @clmul_64_accel(i64 noundef %0, i64 noundef %1) unnamed_addr #23 {
+define internal fastcc <2 x i64> @clmul_64_accel(i64 noundef %0, i64 noundef %1) unnamed_addr #23 {
 bb.a:
   %i.a = insertelement <2 x i64> poison, i64 %0, i64 0
   %i.b = insertelement <2 x i64> poison, i64 %1, i64 0
   %i.c = tail call <2 x i64> @llvm.x86.pclmulqdq(<2 x i64> %i.a, <2 x i64> %i.b, i8 0)
-  %2 = bitcast <2 x i64> %i.c to i128
-  ret i128 %2
+  ret <2 x i64> %i.c
 }
 
 declare i128 @clmul_64_gen(i64 noundef, i64 noundef) local_unnamed_addr #4
