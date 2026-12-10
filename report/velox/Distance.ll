@@ -164,19 +164,21 @@ bb.a:
   %i.c = load <2 x double>, ptr %0, align 8       ; 19 uses
   %i.d = load <2 x double>, ptr %1, align 8       ; 12 uses
   %i.e = load double, ptr %i.a, align 8           ; 13 uses
-  %4 = fcmp oeq <2 x double> %i.c, %i.d
-  %5 = extractelement <2 x i1> %4, i64 0
+  %4 = extractelement <2 x double> %i.c, i64 0
+  %5 = extractelement <2 x double> %i.d, i64 0
+  %6 = fcmp oeq double %4, %5
   %i.f = extractelement <2 x double> %i.c, i64 1  ; 19 uses
   %i.g = fcmp oeq double %i.f, %i.e
-  %.0.i.i = select i1 %5, i1 %i.g, i1 false
+  %.0.i.i = select i1 %6, i1 %i.g, i1 false
   %i.h = load <2 x double>, ptr %2, align 8       ; 16 uses
   %i.i = load <2 x double>, ptr %3, align 8       ; 15 uses
   %i.j = load double, ptr %i.b, align 8           ; 16 uses
-  %6 = fcmp oeq <2 x double> %i.h, %i.i
-  %7 = extractelement <2 x i1> %6, i64 0
+  %7 = extractelement <2 x double> %i.h, i64 0
+  %8 = extractelement <2 x double> %i.i, i64 0
+  %9 = fcmp oeq double %7, %8
   %i.k = extractelement <2 x double> %i.h, i64 1  ; 16 uses
   %i.l = fcmp oeq double %i.k, %i.j
-  %.0.i.i.i = select i1 %7, i1 %i.l, i1 false     ; 2 uses
+  %.0.i.i.i = select i1 %9, i1 %i.l, i1 false     ; 2 uses
   br i1 %.0.i.i, label %bb.b, label %bb.i
 
 bb.b:                                             ; preds = %bb.a
