@@ -204,7 +204,7 @@ ext4_ext_find_hole.exit.i:                        ; preds = %bb.cx, %bb.cm, %bb.
   %.139.i = phi i32 [ %i.pi, %bb.cx ], [ %i.ou, %bb.cm ], [ 0, %bb.ck ] ; 5 uses
   %.0.i.i244 = phi i32 [ %i.qn, %bb.cx ], [ %i.pc, %bb.cm ], [ -1, %bb.ck ] ; 4 uses
   %i.qo = add i32 %.139.i, -1
-  %i.qp = add i32 %i.qo, %.0.i.i244               ; 2 uses
+  %i.qp = add i32 %i.qo, %.0.i.i244
   call void @ext4_es_find_extent_range(ptr noundef %1, ptr noundef @ext4_es_is_delayed, i32 noundef %.139.i, i32 noundef %i.qp, ptr noundef nonnull %4) #14
   %i.qq = getelementptr inbounds nuw i8, ptr %4, i64 28 ; 3 uses
   %i.qr = load i32, ptr %i.qq, align 4            ; 3 uses
@@ -222,7 +222,7 @@ bb.cz:                                            ; preds = %.lr.ph.i
   %i.qv = add i32 %i.ou, -1
   %.neg32.peel.i = sub i32 %.139.i, %i.ou
   %i.qw = add i32 %.neg32.peel.i, %.0.i.i244      ; 4 uses
-  %i.qx = add i32 %i.qv, %i.qw
+  %i.qx = add i32 %i.qv, %i.qw                    ; 2 uses
   call void @ext4_es_find_extent_range(ptr noundef %1, ptr noundef @ext4_es_is_delayed, i32 noundef %i.ou, i32 noundef %i.qx, ptr noundef nonnull %4) #14
   %i.qy = load i32, ptr %i.qq, align 4            ; 2 uses
   %.not.peel.i = icmp eq i32 %i.qy, 0
@@ -236,7 +236,7 @@ bb.cz:                                            ; preds = %.lr.ph.i
   br i1 %.not30.i, label %.loopexit63.i, label %bb.da
 
 bb.da:                                            ; preds = %.peel.next.i
-  call void @ext4_es_find_extent_range(ptr noundef %1, ptr noundef @ext4_es_is_delayed, i32 noundef %i.ou, i32 noundef %i.qp, ptr noundef nonnull %4) #14
+  call void @ext4_es_find_extent_range(ptr noundef %1, ptr noundef @ext4_es_is_delayed, i32 noundef %i.ou, i32 noundef %i.qx, ptr noundef nonnull %4) #14
   %i.rc = load i32, ptr %i.qq, align 4            ; 2 uses
   %.not.i246 = icmp eq i32 %i.rc, 0
   br i1 %.not.i246, label %.loopexit.i, label %.peel.next.i, !llvm.loop !104

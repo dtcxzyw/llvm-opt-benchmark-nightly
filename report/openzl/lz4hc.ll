@@ -205,10 +205,10 @@ LZ4HC_literalsPrice.exit920:                      ; preds = %bb.kj
   br i1 %.not2933, label %.preheader.loopexit.peel.begin, label %.lr.ph1920.split
 
 .lr.ph1920.split:                                 ; preds = %.lr.ph1920
-  %11 = add i32 %.03751925, 3
   %spec.select2521 = select i1 %i.biw, i32 %i.bja, i32 %i.biv
-  %i.bjm = add nsw i32 %spec.select2521, 3        ; 2 uses
-  %invariant.op3055 = add i32 1, %i.bjm
+  %11 = add nsw i32 %spec.select2521, 3           ; 2 uses
+  %i.bjm = add i32 1, %11
+  %invariant.op3055 = add nuw nsw i32 %.03751925, 3
   %i.bjn = add nsw i64 %.sroa.0104.4.extract.shift, -1
   br label %bb.ky
 
@@ -442,11 +442,11 @@ bb.lb:                                            ; preds = %LZ4HC_literalsPrice
   %i.bni = trunc i64 %indvars.iv2139 to i32
   %i.bnj = add nsw i32 %i.bni, -19
   %i.bnk = udiv i32 %i.bnj, 255
-  %.reass3056 = add i32 %i.bnk, %invariant.op3055
+  %.reass3056 = add i32 %i.bnk, %i.bjm
   br label %LZ4HC_sequencePrice.exit929
 
 LZ4HC_sequencePrice.exit929:                      ; preds = %LZ4HC_literalsPrice.exit.i, %bb.lb
-  %.0.i928 = phi i32 [ %.reass3056, %bb.lb ], [ %i.bjm, %LZ4HC_literalsPrice.exit.i ]
+  %.0.i928 = phi i32 [ %.reass3056, %bb.lb ], [ %11, %LZ4HC_literalsPrice.exit.i ]
   %i.bnl = add nsw i32 %.0.i928, %i.bng
   br label %bb.le
 
@@ -470,7 +470,7 @@ bb.le:                                            ; preds = %LZ4HC_sequencePrice
   %.0344 = phi i32 [ %i.bnl, %LZ4HC_sequencePrice.exit929 ], [ %i.bnr, %LZ4HC_sequencePrice.exit ] ; 2 uses
   %.0343 = phi i32 [ %i.biv, %LZ4HC_sequencePrice.exit929 ], [ 0, %LZ4HC_sequencePrice.exit ]
   %i.bns = trunc nuw i64 %i.bne to i32
-  %i.bnt = icmp slt i32 %11, %i.bns
+  %i.bnt = icmp slt i32 %invariant.op3055, %i.bns
   br i1 %i.bnt, label %bb.lg, label %bb.lf
 
 bb.lf:                                            ; preds = %bb.le
