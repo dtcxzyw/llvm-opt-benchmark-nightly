@@ -204,7 +204,7 @@ middle.block:                                     ; preds = %vector.body
 
 ._crit_edge268.loopexit390.i:                     ; preds = %.preheader214.i
   store float 1.000000e+00, ptr %i.n, align 4, !tbaa !14
-  %.pre = zext nneg i32 %4 to i64
+  %.pre = zext i32 %4 to i64
   br label %._crit_edge268.i
 
 ._crit_edge268.i:                                 ; preds = %._crit_edge263.us.i, %._crit_edge268.loopexit390.i
@@ -225,7 +225,7 @@ middle.block:                                     ; preds = %vector.body
   %scevgep68 = getelementptr i8, ptr %5, i64 %i.hl
   %xtraiter125 = and i64 %wide.trip.count368.i.pre-phi, 1
   %i.hm = icmp eq i64 %wide.trip.count368.i.pre-phi, 1
-  %unroll_iter129 = and i64 %wide.trip.count368.i.pre-phi, 2147483646
+  %unroll_iter129 = and i64 %wide.trip.count368.i.pre-phi, 4294967294
   %lcmp.mod127.not = icmp eq i64 %xtraiter125, 0
   %lcmp.mod128 = trunc i64 %wide.trip.count368.i.pre-phi to i1
   %min.iters.check70 = icmp samesign ult i64 %wide.trip.count368.i.pre-phi, 4
@@ -236,7 +236,7 @@ middle.block:                                     ; preds = %vector.body
   %i.hn = or i1 %found.conflict, %stride.check
   %stride.check71 = icmp sgt i64 %1, -1
   %i.ho = or i1 %i.hn, %stride.check71
-  %n.vec73 = and i64 %wide.trip.count368.i.pre-phi, 2147483644 ; 3 uses
+  %n.vec73 = and i64 %wide.trip.count368.i.pre-phi, 4294967292 ; 3 uses
   %cmp.n81 = icmp eq i64 %wide.trip.count368.i.pre-phi, %n.vec73
   %xtraiter131 = and i64 %wide.trip.count368.i.pre-phi, 3 ; 2 uses
   %lcmp.mod132.not = icmp eq i64 %xtraiter131, 0
@@ -639,7 +639,7 @@ middle.block:                                     ; preds = %vector.body
 
 ._crit_edge268.loopexit390.i:                     ; preds = %.preheader214.i
   store double 1.000000e+00, ptr %i.n, align 8, !tbaa !19
-  %.pre = zext nneg i32 %4 to i64
+  %.pre = zext i32 %4 to i64
   br label %._crit_edge268.i
 
 ._crit_edge268.i:                                 ; preds = %._crit_edge263.us.i, %._crit_edge268.loopexit390.i
@@ -660,7 +660,7 @@ middle.block:                                     ; preds = %vector.body
   %scevgep68 = getelementptr i8, ptr %5, i64 %i.hb
   %xtraiter125 = and i64 %wide.trip.count368.i.pre-phi, 1
   %i.hc = icmp eq i64 %wide.trip.count368.i.pre-phi, 1
-  %unroll_iter129 = and i64 %wide.trip.count368.i.pre-phi, 2147483646
+  %unroll_iter129 = and i64 %wide.trip.count368.i.pre-phi, 4294967294
   %lcmp.mod127.not = icmp eq i64 %xtraiter125, 0
   %lcmp.mod128 = trunc i64 %wide.trip.count368.i.pre-phi to i1
   %min.iters.check70 = icmp samesign ult i64 %wide.trip.count368.i.pre-phi, 2
@@ -671,7 +671,7 @@ middle.block:                                     ; preds = %vector.body
   %i.hd = or i1 %found.conflict, %stride.check
   %stride.check71 = icmp sgt i64 %1, -1
   %i.he = or i1 %i.hd, %stride.check71
-  %n.vec73 = and i64 %wide.trip.count368.i.pre-phi, 2147483646 ; 3 uses
+  %n.vec73 = and i64 %wide.trip.count368.i.pre-phi, 4294967294 ; 3 uses
   %cmp.n81 = icmp eq i64 %wide.trip.count368.i.pre-phi, %n.vec73
   br label %.preheader211.i
 

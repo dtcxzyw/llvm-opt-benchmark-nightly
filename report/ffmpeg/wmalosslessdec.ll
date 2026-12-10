@@ -205,7 +205,7 @@ bb.dq:                                            ; preds = %._crit_edge.i.i.i, 
   br i1 %exitcond68.not.i.i.i, label %mclms_predict.exit.i.loopexit493.i, label %.lr.ph55.split.i.i.i, !llvm.loop !159
 
 mclms_predict.exit.i.loopexit493.i:               ; preds = %bb.dq
-  %.pre592.i = zext nneg i32 %.fr59.i.i.i to i64
+  %.pre592.i = zext i32 %.fr59.i.i.i to i64
   br label %mclms_predict.exit.i.i
 
 mclms_predict.exit.i.i:                           ; preds = %bb.dn, %mclms_predict.exit.i.loopexit493.i
@@ -215,10 +215,10 @@ mclms_predict.exit.i.i:                           ; preds = %bb.dn, %mclms_predi
   %i.bmz = sext i32 %.fr59.i.i.i to i64           ; 2 uses
   %i.bna = zext nneg i8 %i.bhj to i64             ; 2 uses
   %min.iters.check538 = icmp samesign ult i64 %wide.trip.count.i.i.pre-phi.i, 8
-  %n.vec540 = and i64 %wide.trip.count.i.i.pre-phi.i, 2147483640 ; 3 uses
+  %n.vec540 = and i64 %wide.trip.count.i.i.pre-phi.i, 4294967288 ; 3 uses
   %cmp.n549 = icmp eq i64 %wide.trip.count.i.i.pre-phi.i, %n.vec540
   %min.iters.check513 = icmp samesign ult i64 %wide.trip.count.i.i.pre-phi.i, 8
-  %n.vec515 = and i64 %wide.trip.count.i.i.pre-phi.i, 2147483640 ; 3 uses
+  %n.vec515 = and i64 %wide.trip.count.i.i.pre-phi.i, 4294967288 ; 3 uses
   %cmp.n524 = icmp eq i64 %wide.trip.count.i.i.pre-phi.i, %n.vec515
   br label %bb.dr
 

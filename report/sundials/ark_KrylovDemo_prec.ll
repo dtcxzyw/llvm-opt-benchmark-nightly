@@ -205,7 +205,7 @@ scalar.ph.preheader:                              ; preds = %.lr.ph.i, %middle.b
   br i1 %i.ao, label %.lr.ph394.i, label %.preheader389.._crit_edge395.split_crit_edge.i
 
 .preheader389.._crit_edge395.split_crit_edge.i:   ; preds = %.preheader389.i
-  %.pre.i = zext nneg i32 %i.m to i64
+  %.pre.i = zext i32 %i.m to i64
   br label %._crit_edge395.split.i
 
 .lr.ph394.i:                                      ; preds = %.preheader389.i
