@@ -205,15 +205,11 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %.thread2134, %bb.o
   %i.eb = phi ptr [ %i.dv, %.thread2134 ], [ %i.ea, %bb.o ]
   %i.ec = phi ptr [ %i.du, %.thread2134 ], [ %i.dz, %bb.o ] ; 2 uses
-  %3 = load ptr, ptr %i.ec, align 8, !noalias !32606, !nonnull !136, !align !152, !noundef !136
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 160
-  %5 = load ptr, ptr %4, align 8, !noalias !32606, !nonnull !136, !align !152, !noundef !136
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cn), !noalias !32606
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 48
   %i.ed = getelementptr inbounds nuw i8, ptr %1, i64 168
-  store ptr %6, ptr %i.ed, align 8, !noalias !32606
-  %.sroa.713.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 176
-  store ptr %5, ptr %.sroa.713.0..sroa_idx.i, align 8, !noalias !32606
+  %3 = load <2 x ptr>, ptr %i.ec, align 8, !noalias !32606
+  %4 = getelementptr inbounds nuw i8, <2 x ptr> %3, <2 x i64> <i64 48, i64 0>
+  store <2 x ptr> %4, ptr %i.ed, align 8, !noalias !32606
   %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 200
   store i8 0, ptr %.sroa.9.0..sroa_idx.i, align 8, !noalias !32606
   br label %bb.u
@@ -616,14 +612,15 @@ bb.iu:                                            ; preds = %bb.a
 
 bb.iv:                                            ; preds = %.thread2079, %bb.iu
   %i.ajd = phi ptr [ %i.aja, %.thread2079 ], [ %i.ajc, %bb.iu ]
-  %i.aje = phi ptr [ %i.aiz, %.thread2079 ], [ %i.ajb, %bb.iu ] ; 2 uses
+  %i.aje = phi ptr [ %i.aiz, %.thread2079 ], [ %i.ajb, %bb.iu ] ; 3 uses
   %i.ajf = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %i.ajg = load ptr, ptr %i.aje, align 8, !noalias !34207, !nonnull !136, !align !152, !noundef !136 ; 4 uses
-  store ptr %i.ajg, ptr %i.ajf, align 8, !noalias !34207
-  %i.ajh = getelementptr inbounds nuw i8, ptr %0, i64 216
-  %i.aji = getelementptr inbounds nuw i8, ptr %0, i64 176
-  %2 = load <2 x ptr>, ptr %i.aji, align 8, !noalias !34207
-  store <2 x ptr> %2, ptr %i.ajh, align 8, !noalias !34207
+  %2 = load <2 x ptr>, ptr %i.aje, align 8, !noalias !34207
+  %i.ajg = load ptr, ptr %i.aje, align 8, !noalias !34207, !nonnull !136, !align !152, !noundef !136 ; 3 uses
+  store <2 x ptr> %2, ptr %i.ajf, align 8, !noalias !34207
+  %i.ajh = getelementptr inbounds nuw i8, ptr %0, i64 224
+  %i.aji = getelementptr inbounds nuw i8, ptr %0, i64 184
+  %3 = load ptr, ptr %i.aji, align 8, !noalias !34207, !nonnull !136, !align !152, !noundef !136
+  store ptr %3, ptr %i.ajh, align 8, !noalias !34207
   %i.ajj = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.ajk = getelementptr inbounds nuw i8, ptr %0, i64 200
   %i.ajl = load i64, ptr %i.ajk, align 8, !noalias !34207, !noundef !136
@@ -1026,13 +1023,13 @@ bb.adq:                                           ; preds = %bb.a
 
 bb.adr:                                           ; preds = %.thread2086, %bb.adq
   %i.dat = phi ptr [ %i.daq, %.thread2086 ], [ %i.das, %bb.adq ] ; 3 uses
-  %i.dau = phi ptr [ %i.dap, %.thread2086 ], [ %i.dar, %bb.adq ] ; 4 uses
+  %i.dau = phi ptr [ %i.dap, %.thread2086 ], [ %i.dar, %bb.adq ] ; 5 uses
   %i.dav = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 2 uses
-  %3 = load ptr, ptr %i.dau, align 8, !noalias !34440, !nonnull !136, !align !152, !noundef !136 ; 2 uses
   %i.daw = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 176
-  %i.dax = load ptr, ptr %4, align 8, !noalias !34440, !nonnull !136, !align !152, !noundef !136
-  %i.day = getelementptr inbounds nuw i8, ptr %0, i64 216
+  %4 = load <2 x ptr>, ptr %i.dau, align 8, !noalias !34440
+  %i.dax = load ptr, ptr %i.dau, align 8, !noalias !34440, !nonnull !136, !align !152, !noundef !136
+  store <2 x ptr> %4, ptr %i.dav, align 8, !noalias !34440
+  %i.day = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 2 uses
   %i.daz = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.dba = getelementptr inbounds nuw i8, ptr %0, i64 244 ; 2 uses
   %i.dbb = getelementptr inbounds nuw i8, ptr %0, i64 240
@@ -1040,12 +1037,8 @@ bb.adr:                                           ; preds = %.thread2086, %bb.ad
   store i32 %i.dbc, ptr %i.dba, align 4, !noalias !34440
   %i.dbd = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.dbe = load <2 x ptr>, ptr %i.daz, align 8, !noalias !34440
-  %5 = insertelement <4 x ptr> poison, ptr %3, i64 0
-  %6 = insertelement <4 x ptr> %5, ptr %i.dax, i64 1
-  %7 = shufflevector <2 x ptr> %i.dbe, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %8 = shufflevector <4 x ptr> %6, <4 x ptr> %7, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %8, ptr %i.dav, align 8, !noalias !34440
-  %i.dbf = getelementptr inbounds nuw i8, ptr %3, i64 72
+  store <2 x ptr> %i.dbe, ptr %i.day, align 8, !noalias !34440
+  %i.dbf = getelementptr inbounds nuw i8, ptr %i.dax, i64 72
   %i.dbg = invoke noundef i64 @_RNvMs_NtNtNtCskTBvlRM5ILY_4moka6common4time5clockNtB4_5Clock3now(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.dbf)
           to label %_RNvMsa_NtNtCskTBvlRM5ILY_4moka6future10base_cacheINtB5_5InnerNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtBZ_16CachedReaderDataNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE12current_timeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i unwind label %bb.aht ; 3 uses
 
@@ -1448,7 +1441,7 @@ bb.a:
   %.sroa.8.i.sroa.9.i = alloca [32 x i8], align 8 ; 6 uses
   %i.bd = alloca [48 x i8], align 8               ; 9 uses
   %.sroa.14.i = alloca [32 x i8], align 8         ; 7 uses
-  %i.be = alloca [176 x i8], align 8              ; 15 uses
+  %i.be = alloca [176 x i8], align 8              ; 14 uses
   %i.bf = alloca [72 x i8], align 8               ; 7 uses
   %.sroa.13101 = alloca [32 x i8], align 8        ; 7 uses
   %i.bg = alloca [192 x i8], align 8              ; 3 uses
@@ -1559,12 +1552,8 @@ bb.i:                                             ; preds = %bb.a
 bb.j:                                             ; preds = %.thread, %bb.i
   %i.ca = phi ptr [ %i.bs, %.thread ], [ %i.bz, %bb.i ] ; 2 uses
   %i.cb = phi ptr [ %i.br, %.thread ], [ %i.by, %bb.i ] ; 3 uses
-  %2 = load ptr, ptr %i.cb, align 8, !noalias !35906, !nonnull !136, !align !152, !noundef !136
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %4 = load ptr, ptr %3, align 8, !noalias !35906, !nonnull !136, !align !152, !noundef !136
   call void @llvm.lifetime.start.p0(ptr nonnull %i.be), !noalias !35908
   %i.cc = getelementptr inbounds nuw i8, ptr %i.be, i64 136
-  store ptr %2, ptr %i.cc, align 8, !noalias !35908
   store i64 -1, ptr %i.be, align 8, !noalias !35909
   %.sroa.59.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.be, i64 24
   store i64 -1, ptr %.sroa.59.0..sroa_idx.i, align 8, !noalias !35909
@@ -1580,8 +1569,8 @@ bb.j:                                             ; preds = %.thread, %bb.i
   store i32 0, ptr %.sroa.1013.0..sroa_idx.i, align 4, !noalias !35909
   %.sroa.1114.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.be, i64 128
   store i8 0, ptr %.sroa.1114.0..sroa_idx.i, align 8, !noalias !35909
-  %5 = getelementptr inbounds nuw i8, ptr %i.be, i64 144
-  store ptr %4, ptr %5, align 8, !noalias !35908
+  %2 = load <2 x ptr>, ptr %i.cb, align 8, !noalias !35906
+  store <2 x ptr> %2, ptr %i.cc, align 8, !noalias !35908
   %i.cd = getelementptr inbounds nuw i8, ptr %i.be, i64 168
   store i8 0, ptr %i.cd, align 8, !noalias !35908
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #44, !noalias !35910

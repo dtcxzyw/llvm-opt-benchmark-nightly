@@ -204,14 +204,11 @@ bb.xp:                                            ; preds = %bb.a
 
 bb.xq:                                            ; preds = %.thread1336, %bb.xp
   %i.bfe = phi ptr [ %i.bfb, %.thread1336 ], [ %i.bfd, %bb.xp ]
-  %i.bff = phi ptr [ %i.bfa, %.thread1336 ], [ %i.bfc, %bb.xp ] ; 2 uses
+  %i.bff = phi ptr [ %i.bfa, %.thread1336 ], [ %i.bfc, %bb.xp ] ; 3 uses
   %i.bfg = getelementptr inbounds nuw i8, ptr %1, i64 184
-  %3 = load ptr, ptr %i.bff, align 8, !noalias !3320, !nonnull !97, !align !98, !noundef !97 ; 2 uses
-  store ptr %3, ptr %i.bfg, align 8, !noalias !3320
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 192
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 176
-  %i.bfh = load ptr, ptr %5, align 8, !noalias !3320, !nonnull !97, !align !98, !noundef !97
-  store ptr %i.bfh, ptr %4, align 8, !noalias !3320
+  %3 = load <2 x ptr>, ptr %i.bff, align 8, !noalias !3320
+  %i.bfh = load ptr, ptr %i.bff, align 8, !noalias !3320, !nonnull !97, !align !98, !noundef !97
+  store <2 x ptr> %3, ptr %i.bfg, align 8, !noalias !3320
   br label %bb.xs
 
 bb.xr:                                            ; preds = %bb.xp
@@ -224,7 +221,7 @@ bb.xr:                                            ; preds = %bb.xp
 bb.xs:                                            ; preds = %bb.abc, %bb.xq
   %i.bfi = phi ptr [ %i.bfl, %bb.abc ], [ %i.bfe, %bb.xq ] ; 2 uses
   %i.bfj = phi ptr [ %i.bfm, %bb.abc ], [ %i.bff, %bb.xq ] ; 2 uses
-  %i.bfk = phi ptr [ %.pre.i378, %bb.abc ], [ %3, %bb.xq ]
+  %i.bfk = phi ptr [ %.pre.i378, %bb.abc ], [ %i.bfh, %bb.xq ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.eb), !noalias !3320
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.11.i369)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ea), !noalias !3320
@@ -627,14 +624,11 @@ bb.apu:                                           ; preds = %bb.a
 
 bb.apv:                                           ; preds = %.thread1339, %bb.apu
   %i.ckb = phi ptr [ %i.cjy, %.thread1339 ], [ %i.cka, %bb.apu ] ; 2 uses
-  %i.ckc = phi ptr [ %i.cjx, %.thread1339 ], [ %i.cjz, %bb.apu ] ; 3 uses
+  %i.ckc = phi ptr [ %i.cjx, %.thread1339 ], [ %i.cjz, %bb.apu ] ; 4 uses
   %i.ckd = getelementptr inbounds nuw i8, ptr %1, i64 184
-  %6 = load ptr, ptr %i.ckc, align 8, !noalias !3593, !nonnull !97, !align !98, !noundef !97 ; 2 uses
-  store ptr %6, ptr %i.ckd, align 8, !noalias !3593
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 192
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 176
-  %i.cke = load ptr, ptr %8, align 8, !noalias !3593, !nonnull !97, !align !98, !noundef !97
-  store ptr %i.cke, ptr %7, align 8, !noalias !3593
+  %4 = load <2 x ptr>, ptr %i.ckc, align 8, !noalias !3593
+  %i.cke = load ptr, ptr %i.ckc, align 8, !noalias !3593, !nonnull !97, !align !98, !noundef !97
+  store <2 x ptr> %4, ptr %i.ckd, align 8, !noalias !3593
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !3593
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !3593
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !3593
@@ -660,7 +654,7 @@ bb.apx:                                           ; preds = %bb.apv
 bb.apy:                                           ; preds = %bb.apv
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !3595
   %i.ckg = getelementptr inbounds nuw i8, ptr %i.b, i64 144
-  store ptr %6, ptr %i.ckg, align 8, !noalias !3595
+  store ptr %i.cke, ptr %i.ckg, align 8, !noalias !3595
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %i.b, ptr noundef nonnull readonly align 8 dereferenceable(144) %i.e, i64 144, i1 false), !noalias !3596
   %i.ckh = getelementptr inbounds nuw i8, ptr %i.b, i64 2024
   store i8 0, ptr %i.ckh, align 8, !noalias !3595

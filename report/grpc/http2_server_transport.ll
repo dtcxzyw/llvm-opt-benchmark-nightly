@@ -205,7 +205,7 @@ _ZN4absl12lts_202505129MutexLockD2Ev.exit35:      ; preds = %_ZN9grpc_core13RefC
 define linkonce_odr i8 @_ZN9grpc_core20SecurityFrameHandler10InitializeESt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEE(ptr noundef nonnull align 8 dereferenceable(192) %0, ptr noundef align 8 %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"class.absl::lts_20250512::AnyInvocable.1535", align 16 ; 8 uses
-  %3 = alloca %class.anon.1538, align 8           ; 13 uses
+  %3 = alloca %class.anon.1538, align 16          ; 13 uses
   %4 = alloca %"class.std::shared_ptr", align 16  ; 4 uses
   %5 = alloca %"class.absl::lts_20250512::log_internal::LogMessage", align 8 ; 8 uses
   %i.a = load ptr, ptr %1, align 8, !tbaa !159    ; 3 uses
@@ -242,11 +242,11 @@ _ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1854)
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.m = atomicrmw add ptr %i.l, i64 1 monotonic, align 8, !noalias !1855 ; 0 uses
-  store ptr %0, ptr %3, align 8, !tbaa !664, !alias.scope !1855
+  store ptr %0, ptr %3, align 16, !tbaa !664, !alias.scope !1855
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   store ptr %i.h, ptr %i.n, align 8, !tbaa !159, !alias.scope !1853
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  store ptr null, ptr %i.o, align 8, !tbaa !172, !alias.scope !1853
+  store ptr null, ptr %i.o, align 16, !tbaa !172, !alias.scope !1853
   br label %_ZN9grpc_core20SecurityFrameHandler24SendFrameCallbackFactoryESt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEE.exit
 
 bb.c:                                             ; preds = %bb.b
@@ -265,9 +265,9 @@ _ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1856)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1857)
   %i.w = atomicrmw add ptr %i.r, i64 1 monotonic, align 8, !noalias !1858 ; 0 uses
-  store ptr %0, ptr %3, align 8, !tbaa !664, !alias.scope !1858
+  store ptr %0, ptr %3, align 16, !tbaa !664, !alias.scope !1858
   store ptr %i.h, ptr %i.s, align 8, !tbaa !159, !alias.scope !1856
-  store ptr %i.k, ptr %i.t, align 8, !tbaa !172, !alias.scope !1856
+  store ptr %i.k, ptr %i.t, align 16, !tbaa !172, !alias.scope !1856
   br label %bb.d
 
 _ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit: ; preds = %bb.c
@@ -275,7 +275,7 @@ _ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1859)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1860)
   %i.y = atomicrmw add ptr %i.r, i64 1 monotonic, align 8, !noalias !1861 ; 0 uses
-  store ptr %0, ptr %3, align 8, !tbaa !664, !alias.scope !1861
+  store ptr %0, ptr %3, align 16, !tbaa !664, !alias.scope !1861
   %.pre16 = load ptr, ptr %i.i, align 8, !tbaa !172, !noalias !1859 ; 2 uses
   %i.z = load <2 x ptr>, ptr %4, align 16, !tbaa !168, !noalias !1859
   store <2 x ptr> %i.z, ptr %i.s, align 8, !tbaa !168, !alias.scope !1859
@@ -301,17 +301,14 @@ bb.f:                                             ; preds = %bb.d
 
 _ZN9grpc_core20SecurityFrameHandler24SendFrameCallbackFactoryESt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEE.exit: ; preds = %_ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit.thread, %bb.f, %bb.e, %_ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit
   %i.ag = phi ptr [ %i.o, %_ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit.thread ], [ %i.t, %bb.f ], [ %i.t, %bb.e ], [ %i.t, %_ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit ] ; 2 uses
-  %i.ah = phi ptr [ %i.n, %_ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit.thread ], [ %i.s, %bb.f ], [ %i.s, %bb.e ], [ %i.s, %_ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit ] ; 2 uses
+  %i.ah = phi ptr [ %i.n, %_ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit.thread ], [ %i.s, %bb.f ], [ %i.s, %bb.e ], [ %i.s, %_ZNSt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEEC2ERKS3_.exit ]
   %i.ai = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #45
-          to label %bb.g unwind label %bb.n       ; 4 uses
+          to label %bb.g unwind label %bb.n       ; 3 uses
 
 bb.g:                                             ; preds = %_ZN9grpc_core20SecurityFrameHandler24SendFrameCallbackFactoryESt10shared_ptrIN17grpc_event_engine12experimental11EventEngineEE.exit
-  %6 = load ptr, ptr %3, align 8, !tbaa !664
-  store ptr %6, ptr %i.ai, align 8, !tbaa !664
-  store ptr null, ptr %3, align 8, !tbaa !664
-  %7 = getelementptr inbounds nuw i8, ptr %i.ai, i64 8
-  %8 = load ptr, ptr %i.ah, align 8, !tbaa !159
-  store ptr %8, ptr %7, align 8, !tbaa !159
+  %6 = load <2 x ptr>, ptr %3, align 16, !tbaa !168
+  store ptr null, ptr %3, align 16, !tbaa !664
+  store <2 x ptr> %6, ptr %i.ai, align 8, !tbaa !168
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 16
   %i.ak = load ptr, ptr %i.ag, align 8, !tbaa !172
   store ptr null, ptr %i.ag, align 8, !tbaa !172
@@ -714,7 +711,7 @@ bb.h:                                             ; preds = %bb.g
 "_ZN9grpc_core14promise_detail9WrappedFnIZZNS_5http220Http2ServerTransport26SpawnGracefulGoawayPromiseEONS_5SliceEEN3$_0clEvEUlN4absl12lts_202505126StatusEE_S9_vED2Ev.exit.i.i": ; preds = %bb.h, %bb.g, %bb.f
   %i.bw = phi ptr [ %i.bm, %bb.h ], [ %i.bm, %bb.g ], [ %i.az, %bb.f ] ; 3 uses
   %i.bx = phi ptr [ %i.bl, %bb.h ], [ %i.bl, %bb.g ], [ %i.ay, %bb.f ] ; 2 uses
-  %i.by = phi ptr [ %i.bk, %bb.h ], [ %i.bk, %bb.g ], [ %i.ax, %bb.f ] ; 3 uses
+  %i.by = phi ptr [ %i.bk, %bb.h ], [ %i.bk, %bb.g ], [ %i.ax, %bb.f ] ; 2 uses
   %i.bz = phi ptr [ %i.bj, %bb.h ], [ %i.bj, %bb.g ], [ %i.aw, %bb.f ] ; 3 uses
   %i.ca = phi ptr [ %i.be, %bb.h ], [ %i.be, %bb.g ], [ %i.ar, %bb.f ]
   %i.cb = getelementptr inbounds nuw i8, ptr %23, i64 128 ; 3 uses
@@ -803,12 +800,9 @@ bb.q:                                             ; preds = %bb.p
 "_ZN9grpc_core14promise_detail18OncePromiseFactoryIvZNS_5http220Http2ServerTransport26SpawnGracefulGoawayPromiseEONS_5SliceEE3$_0ED2Ev.exit": ; preds = %_ZN9grpc_core5SliceD2Ev.exit.i.i, %bb.p, %bb.q
   %i.df = load i64, ptr %23, align 16, !tbaa !725
   store i64 %i.df, ptr %i.f, align 16, !tbaa !725
-  %26 = load ptr, ptr %i.bz, align 8, !tbaa !162
-  store ptr %26, ptr %i.i, align 8, !tbaa !162
+  %26 = load <2 x ptr>, ptr %i.bz, align 8, !tbaa !168
   store ptr null, ptr %i.bz, align 8, !tbaa !162
-  %27 = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %28 = load ptr, ptr %i.by, align 8, !tbaa !574
-  store ptr %28, ptr %27, align 16, !tbaa !574
+  store <2 x ptr> %26, ptr %i.i, align 8, !tbaa !168
   store ptr null, ptr %i.by, align 8, !tbaa !574
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.dh = load i8, ptr %i.bx, align 16, !tbaa !1493, !range !423, !noundef !424 ; 2 uses

@@ -205,7 +205,7 @@ bb.y:                                             ; preds = %._crit_edge.i
   br i1 %i.w, label %.lr.ph.preheader.i.i, label %._crit_edge149.i
 
 ._crit_edge149.i:                                 ; preds = %bb.y
-  %.pre150.i = zext nneg i8 %.sroa.04.0.lcssa.i to i64
+  %.pre150.i = zext i8 %.sroa.04.0.lcssa.i to i64
   br label %.split.us.preheader.i
 
 .split.us.preheader.i:                            ; preds = %_RINvNtCsjsNuU4yXw23_3fst5bytes12pack_uint_inQQINtNtNtB4_3raw15counting_writer14CountingWriterINtNtCsbSS6DM8SDEO_5alloc3vec3VechEEECsileJQcQObtj_7hir_def.exit.i, %._crit_edge149.i
@@ -217,7 +217,7 @@ bb.y:                                             ; preds = %._crit_edge.i
   %i.cu = add nsw i64 %wide.trip.count.i101.pre-phi.i, -1
   %xtraiter82 = and i64 %wide.trip.count.i101.pre-phi.i, 3 ; 3 uses
   %i.cv = icmp ult i64 %i.cu, 3
-  %unroll_iter86 = and i64 %wide.trip.count.i101.pre-phi.i, 124
+  %unroll_iter86 = and i64 %wide.trip.count.i101.pre-phi.i, 252
   %lcmp.mod84.not = icmp eq i64 %xtraiter82, 0
   %lcmp.mod85 = icmp ne i64 %xtraiter82, 0
   br label %.lr.ph.preheader.i100.us.i

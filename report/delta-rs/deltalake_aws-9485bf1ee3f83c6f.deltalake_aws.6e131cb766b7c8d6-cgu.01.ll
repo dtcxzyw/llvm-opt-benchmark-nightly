@@ -204,7 +204,7 @@ bb.a:
   %.sroa.9.i = alloca [56 x i8], align 8          ; 7 uses
   %i.ad = alloca [72 x i8], align 8               ; 8 uses
   %i.ae = alloca [120 x i8], align 8              ; 7 uses
-  %i.af = alloca [80 x i8], align 8               ; 14 uses
+  %i.af = alloca [80 x i8], align 16              ; 13 uses
   %i.ag = alloca [24 x i8], align 8               ; 9 uses
   %i.ah = alloca [8 x i8], align 8                ; 5 uses
   %i.ai = alloca [8 x i8], align 8                ; 5 uses
@@ -385,9 +385,7 @@ bb.p:                                             ; preds = %.thread, %bb.m
   store i8 0, ptr %i.db, align 8, !noalias !2100
   %i.dc = getelementptr inbounds nuw i8, ptr %1, i64 249 ; 3 uses
   store i8 0, ptr %i.dc, align 1, !noalias !2100
-  %3 = load ptr, ptr %i.da, align 8, !noalias !2100, !nonnull !33, !noundef !33
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 168
-  %5 = load ptr, ptr %4, align 8, !noalias !2100, !nonnull !33, !align !47, !noundef !33
+  %3 = load <2 x ptr>, ptr %i.da, align 8, !noalias !2100
   %i.dd = getelementptr inbounds nuw i8, ptr %1, i64 184 ; 6 uses
   %i.de = getelementptr inbounds nuw i8, ptr %1, i64 176
   %i.df = load i64, ptr %i.de, align 8, !noalias !2100, !noundef !33
@@ -638,12 +636,10 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCsjyY8HP3IvQ6_12object_store4pa
 bb.an:                                            ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCsjyY8HP3IvQ6_12object_store4path4PathECs9rVkZwOUgsI_13deltalake_aws.exit42.i, %bb.w
   call void @llvm.lifetime.start.p0(ptr nonnull %i.af), !noalias !2100
   store i8 1, ptr %i.dc, align 1, !noalias !2100
-  store ptr %3, ptr %i.af, align 8, !noalias !2100
-  %6 = getelementptr inbounds nuw i8, ptr %i.af, i64 8
-  store ptr %5, ptr %6, align 8, !noalias !2100
+  store <2 x ptr> %3, ptr %i.af, align 16, !noalias !2100
   %i.fb = load ptr, ptr %i.dg, align 8, !noalias !2100, !nonnull !33, !align !47, !noundef !33
   %i.fc = getelementptr inbounds nuw i8, ptr %i.af, i64 16
-  store ptr %i.fb, ptr %i.fc, align 8, !noalias !2100
+  store ptr %i.fb, ptr %i.fc, align 16, !noalias !2100
   %i.fd = load i64, ptr %i.dd, align 8, !noalias !2100, !noundef !33
   %i.fe = getelementptr inbounds nuw i8, ptr %i.af, i64 24
   store i64 %i.fd, ptr %i.fe, align 8, !noalias !2100
@@ -657,7 +653,7 @@ bb.an:                                            ; preds = %_RINvNtCsbvkFyIu7lg
 
 bb.ao:                                            ; preds = %bb.an
   %i.fh = getelementptr inbounds nuw i8, ptr %i.ae, i64 40
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.fh, ptr noundef nonnull align 8 dereferenceable(80) %i.af, i64 80, i1 false), !noalias !2100
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.fh, ptr noundef nonnull align 16 dereferenceable(80) %i.af, i64 80, i1 false), !noalias !2100
   store i8 0, ptr %i.db, align 8, !noalias !2100
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.ae, ptr noundef nonnull align 8 dereferenceable(40) %i.fg, i64 40, i1 false), !noalias !2100
   %i.fi = getelementptr inbounds nuw i8, ptr %1, i64 256
@@ -666,7 +662,7 @@ bb.ao:                                            ; preds = %bb.an
 
 bb.ap:                                            ; preds = %bb.an
   %i.fj = getelementptr inbounds nuw i8, ptr %1, i64 256
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.fj, ptr noundef nonnull align 8 dereferenceable(80) %i.af, i64 80, i1 false), !noalias !2100
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.fj, ptr noundef nonnull align 16 dereferenceable(80) %i.af, i64 80, i1 false), !noalias !2100
   br label %bb.bb
 
 .body44.i:                                        ; preds = %.body50.i, %bb.em, %bb.ay, %bb.au
@@ -1069,7 +1065,7 @@ bb.a:
   %.sroa.7.i = alloca [16 x i8], align 16         ; 6 uses
   %i.ay = alloca [96 x i8], align 16              ; 11 uses
   %i.az = alloca [952 x i8], align 8              ; 7 uses
-  %i.ba = alloca [912 x i8], align 8              ; 13 uses
+  %i.ba = alloca [912 x i8], align 8              ; 12 uses
   %i.bb = alloca [24 x i8], align 8               ; 9 uses
   %i.bc = alloca [8 x i8], align 8                ; 5 uses
   %i.bd = alloca [32 x i8], align 8               ; 8 uses
@@ -1472,9 +1468,7 @@ bb.bp:                                            ; preds = %.thread152, %bb.bm
   store i8 0, ptr %i.hl, align 8, !noalias !2414
   %i.hm = getelementptr inbounds nuw i8, ptr %1, i64 169 ; 3 uses
   store i8 0, ptr %i.hm, align 1, !noalias !2414
-  %3 = load ptr, ptr %i.hk, align 8, !noalias !2414, !nonnull !33, !noundef !33
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 104
-  %5 = load ptr, ptr %4, align 8, !noalias !2414, !nonnull !33, !align !47, !noundef !33
+  %3 = load <2 x ptr>, ptr %i.hk, align 8, !noalias !2414
   %i.hn = getelementptr inbounds nuw i8, ptr %1, i64 120 ; 6 uses
   %i.ho = getelementptr inbounds nuw i8, ptr %1, i64 112
   %i.hp = load i64, ptr %i.ho, align 8, !noalias !2414, !noundef !33
@@ -1693,9 +1687,7 @@ bb.cn:                                            ; preds = %_RINvNtCsbvkFyIu7lg
   %i.jb = getelementptr inbounds nuw i8, ptr %i.ba, i64 208
   store i64 %i.ja, ptr %i.jb, align 8, !noalias !2414
   %i.jc = getelementptr inbounds nuw i8, ptr %i.ba, i64 192
-  store ptr %3, ptr %i.jc, align 8, !noalias !2414
-  %6 = getelementptr inbounds nuw i8, ptr %i.ba, i64 200
-  store ptr %5, ptr %6, align 8, !noalias !2414
+  store <2 x ptr> %3, ptr %i.jc, align 8, !noalias !2414
   %i.jd = getelementptr inbounds nuw i8, ptr %i.ba, i64 241
   store i8 0, ptr %i.jd, align 1, !noalias !2414
   %i.je = getelementptr inbounds nuw i8, ptr %1, i64 128 ; 2 uses
@@ -2098,7 +2090,7 @@ bb.a:
   %i.h = alloca [72 x i8], align 8                ; 9 uses
   %i.i = alloca [72 x i8], align 8                ; 9 uses
   %i.j = alloca [88 x i8], align 8                ; 7 uses
-  %i.k = alloca [48 x i8], align 8                ; 13 uses
+  %i.k = alloca [48 x i8], align 16               ; 12 uses
   %i.l = alloca [8 x i8], align 8                 ; 5 uses
   %i.m = alloca [8 x i8], align 8                 ; 5 uses
   %i.n = alloca [64 x i8], align 8                ; 12 uses
@@ -2501,9 +2493,7 @@ bb.cr:                                            ; preds = %.thread197, %bb.co
   store i8 0, ptr %i.iu, align 8, !noalias !2640
   %i.iv = getelementptr inbounds nuw i8, ptr %1, i64 233 ; 3 uses
   store i8 0, ptr %i.iv, align 1, !noalias !2640
-  %3 = load ptr, ptr %i.it, align 8, !noalias !2640, !nonnull !33, !noundef !33
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 152
-  %5 = load ptr, ptr %4, align 8, !noalias !2640, !nonnull !33, !align !47, !noundef !33
+  %3 = load <2 x ptr>, ptr %i.it, align 8, !noalias !2640
   %i.iw = getelementptr inbounds nuw i8, ptr %1, i64 168 ; 5 uses
   %i.ix = getelementptr inbounds nuw i8, ptr %1, i64 160
   %i.iy = load i64, ptr %i.ix, align 8, !noalias !2640, !noundef !33
@@ -2670,12 +2660,10 @@ bb.dg:                                            ; preds = %bb.de
 bb.dh:                                            ; preds = %bb.dg, %bb.cy
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k), !noalias !2640
   store i8 1, ptr %i.iv, align 1, !noalias !2640
-  store ptr %3, ptr %i.k, align 8, !noalias !2640
-  %6 = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store ptr %5, ptr %6, align 8, !noalias !2640
+  store <2 x ptr> %3, ptr %i.k, align 16, !noalias !2640
   %i.km = load ptr, ptr %i.iz, align 8, !noalias !2640, !nonnull !33, !align !47, !noundef !33
   %i.kn = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  store ptr %i.km, ptr %i.kn, align 8, !noalias !2640
+  store ptr %i.km, ptr %i.kn, align 16, !noalias !2640
   %i.ko = getelementptr inbounds nuw i8, ptr %i.k, i64 40
   store i8 0, ptr %i.ko, align 8, !noalias !2640
   %i.kp = getelementptr inbounds nuw i8, ptr %1, i64 184 ; 2 uses
@@ -2686,7 +2674,7 @@ bb.dh:                                            ; preds = %bb.dg, %bb.cy
 
 bb.di:                                            ; preds = %bb.dh
   %i.kq = getelementptr inbounds nuw i8, ptr %i.j, i64 40
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.kq, ptr noundef nonnull align 8 dereferenceable(48) %i.k, i64 48, i1 false), !noalias !2640
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.kq, ptr noundef nonnull align 16 dereferenceable(48) %i.k, i64 48, i1 false), !noalias !2640
   store i8 0, ptr %i.iu, align 8, !noalias !2640
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.j, ptr noundef nonnull align 8 dereferenceable(40) %i.kp, i64 40, i1 false), !noalias !2640
   %i.kr = getelementptr inbounds nuw i8, ptr %1, i64 240
@@ -2695,7 +2683,7 @@ bb.di:                                            ; preds = %bb.dh
 
 bb.dj:                                            ; preds = %bb.dh
   %i.ks = getelementptr inbounds nuw i8, ptr %1, i64 240
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.ks, ptr noundef nonnull align 8 dereferenceable(48) %i.k, i64 48, i1 false), !noalias !2640
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.ks, ptr noundef nonnull align 16 dereferenceable(48) %i.k, i64 48, i1 false), !noalias !2640
   br label %bb.dw
 
 .body.i39:                                        ; preds = %.body34.i, %bb.dv, %bb.ds, %bb.do

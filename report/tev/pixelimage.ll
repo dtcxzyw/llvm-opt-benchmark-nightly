@@ -205,9 +205,8 @@ bb.at:                                            ; preds = %_ZN20ComponentDescr
 ._crit_edge274:                                   ; preds = %._crit_edge274.loopexit, %._crit_edge268
   %i.gt = phi ptr [ %i.gj, %._crit_edge268 ], [ %.pre289, %._crit_edge274.loopexit ]
   %.2.lcssa = phi i32 [ %.0.lcssa, %._crit_edge268 ], [ %.5, %._crit_edge274.loopexit ]
-  %8 = load ptr, ptr %i.gi, align 8, !tbaa !147
-  %i.gu = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  %9 = load ptr, ptr %i.gu, align 8, !tbaa !148
+  %i.gu = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %8 = load <2 x ptr>, ptr %i.gi, align 8, !tbaa !148
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false), !tbaa !148
   %i.gv = load ptr, ptr %i.f, align 8, !tbaa !195 ; 5 uses
   %.not.i.i.i.i = icmp eq ptr %i.gv, null
@@ -256,9 +255,7 @@ _ZNSt3__16vectorI20ComponentDescriptionNS_9allocatorIS1_EEE5clearB8ne180100Ev.ex
 
 _ZNSt3__16vectorI20ComponentDescriptionNS_9allocatorIS1_EEED2B8ne180100Ev.exit: ; preds = %_ZNSt3__16vectorI20ComponentDescriptionNS_9allocatorIS1_EEE5clearB8ne180100Ev.exit.i.i.i.i, %._crit_edge274
   store ptr %i.gt, ptr %i.f, align 8, !tbaa !195
-  store ptr %8, ptr %i.g, align 8, !tbaa !147
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 176
-  store ptr %9, ptr %10, align 8, !tbaa !148
+  store <2 x ptr> %8, ptr %i.g, align 8, !tbaa !148
   %i.hl = getelementptr inbounds nuw i8, ptr %0, i64 184
   store i32 %.2.lcssa, ptr %i.hl, align 8, !tbaa !140
   %i.hm = load ptr, ptr %i.cf, align 8, !tbaa !204

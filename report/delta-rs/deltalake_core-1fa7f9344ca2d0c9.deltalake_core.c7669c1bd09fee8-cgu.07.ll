@@ -205,12 +205,8 @@ bb.bo:                                            ; preds = %.thread81, %bb.bm
   %i.fh = load <2 x ptr>, ptr %i.fg, align 8, !noalias !12692
   store <2 x ptr> %i.fh, ptr %i.ff, align 8, !noalias !12692
   %i.fi = getelementptr inbounds nuw i8, ptr %1, i64 440
-  %3 = load i64, ptr %i.fc, align 8, !range !53, !noalias !12692, !noundef !44
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 400
-  %5 = load i64, ptr %4, align 8, !noalias !12692
-  store i64 %3, ptr %i.fi, align 8, !noalias !12692
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 448
-  store i64 %5, ptr %6, align 8, !noalias !12692
+  %3 = load <2 x i64>, ptr %i.fc, align 8, !noalias !12692
+  store <2 x i64> %3, ptr %i.fi, align 8, !noalias !12692
   %i.fj = getelementptr inbounds nuw i8, ptr %1, i64 496
   store ptr %i.ff, ptr %i.fj, align 8, !noalias !12692
   br label %bb.br

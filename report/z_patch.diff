@@ -1,0 +1,293 @@
+diff --git a/llvm/include/llvm/Analysis/InstructionSimplify.h b/llvm/include/llvm/Analysis/InstructionSimplify.h
+index d13a360b22702..1e7cf5e891512 100644
+--- a/llvm/include/llvm/Analysis/InstructionSimplify.h
++++ b/llvm/include/llvm/Analysis/InstructionSimplify.h
+@@ -210,6 +210,13 @@ LLVM_ABI Value *simplifyCastInst(unsigned CastOpc, Value *Op, Type *Ty,
+ LLVM_ABI Value *simplifyAddrSpaceCastInst(Value *Op, Type *Ty, bool IsNonNull,
+                                           const SimplifyQuery &Q);
+ 
++/// Try to simplify \p PN, with a \p CanCSE option that users may request with
++/// care to CSE-look-through phi nodes. In general, the \p PN that we may
++/// succeed simplifying may not to be def-reachable from the original PHI, and
++/// this is unsafe in general.
++LLVM_ABI Value *simplifyPHINode(PHINode *PN, ArrayRef<Value *> IncomingValues,
++                                const SimplifyQuery &Q, bool CanCSE = false);
++
+ /// Given operands for an intrinsic, fold the result or return null. Context
+ /// Function is passed as \p CtxF. \p ExBehavior and \p Rounding only apply to
+ /// constrained FP intrinsics.
+diff --git a/llvm/lib/Analysis/InstructionSimplify.cpp b/llvm/lib/Analysis/InstructionSimplify.cpp
+index 856e2560e50dc..6ff9e128f9ff2 100644
+--- a/llvm/lib/Analysis/InstructionSimplify.cpp
++++ b/llvm/lib/Analysis/InstructionSimplify.cpp
+@@ -5754,13 +5754,8 @@ Value *llvm::simplifyBitExtractInst(Type *Ty, Value *Src, Value *Offset,
+   return ::simplifyBitExtractInst(Ty, Src, Offset, Q, RecursionLimit);
+ }
+ 
+-/// See if we can fold the given phi. If not, returns null.
+-static Value *simplifyPHINode(PHINode *PN, ArrayRef<Value *> IncomingValues,
+-                              const SimplifyQuery &Q) {
+-  // WARNING: no matter how worthwhile it may seem, we can not perform PHI CSE
+-  //          here, because the PHI we may succeed simplifying to was not
+-  //          def-reachable from the original PHI!
+-
++Value *llvm::simplifyPHINode(PHINode *PN, ArrayRef<Value *> IncomingValues,
++                             const SimplifyQuery &Q, bool CanCSE) {
+   // If all of the PHI's incoming values are the same then replace the PHI node
+   // with the common value.
+   Value *CommonValue = nullptr;
+@@ -5779,8 +5774,19 @@ static Value *simplifyPHINode(PHINode *PN, ArrayRef<Value *> IncomingValues,
+       HasUndefInput = true;
+       continue;
+     }
+-    if (CommonValue && Incoming != CommonValue)
+-      return nullptr; // Not the same, bail out.
++    if (CommonValue) {
++      if (CanCSE) {
++        auto *CommonI = dyn_cast<Instruction>(CommonValue);
++        auto *IncomingI = dyn_cast<Instruction>(Incoming);
++        if (bool(CommonI) ^ bool(IncomingI))
++          return nullptr;
++        if (IncomingI ? !IncomingI->isIdenticalToWhenDefined(CommonI)
++                      : Incoming != CommonValue)
++          return nullptr; // Not the same, bail out.
++      } else if (Incoming != CommonValue) {
++        return nullptr;
++      }
++    }
+     CommonValue = Incoming;
+   }
+ 
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index f71463732a9a0..d2e76ab8f53d2 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -69,6 +69,7 @@
+ #include "llvm/ADT/Sequence.h"
+ #include "llvm/ADT/SmallPtrSet.h"
+ #include "llvm/ADT/SmallVector.h"
++#include "llvm/ADT/SmallVectorExtras.h"
+ #include "llvm/ADT/Statistic.h"
+ #include "llvm/ADT/StringExtras.h"
+ #include "llvm/ADT/StringRef.h"
+@@ -5884,58 +5885,32 @@ const SCEV *ScalarEvolution::createNodeFromSelectLikePHI(PHINode *PN) {
+   return nullptr;
+ }
+ 
+-static BinaryOperator *getCommonInstForPHI(PHINode *PN) {
+-  BinaryOperator *CommonInst = nullptr;
+-  // Check if instructions are identical.
+-  for (Value *Incoming : PN->incoming_values()) {
+-    auto *IncomingInst = dyn_cast<BinaryOperator>(Incoming);
+-    if (!IncomingInst)
+-      return nullptr;
+-    if (CommonInst) {
+-      if (!CommonInst->isIdenticalToWhenDefined(IncomingInst))
+-        return nullptr; // Not identical, give up
+-    } else {
+-      // Remember binary operator
+-      CommonInst = IncomingInst;
+-    }
+-  }
+-  return CommonInst;
+-}
+-
+-/// Returns SCEV for the first operand of a phi if all phi operands have
+-/// identical opcodes and operands
+-/// eg.
+-/// a: %add = %a + %b
+-///    br %c
+-/// b: %add1 = %a + %b
+-///    br %c
+-/// c: %phi = phi [%add, a], [%add1, b]
+-/// scev(%phi) => scev(%add)
+ const SCEV *
+ ScalarEvolution::createNodeForPHIWithIdenticalOperands(PHINode *PN) {
+-  BinaryOperator *CommonInst = getCommonInstForPHI(PN);
+-  if (!CommonInst)
+-    return nullptr;
+-
+-  // Check if SCEV exprs for instructions are identical.
+-  const SCEV *CommonSCEV = getSCEV(CommonInst);
+-  bool SCEVExprsIdentical =
+-      all_of(drop_begin(PN->incoming_values()),
+-             [this, CommonSCEV](Value *V) { return CommonSCEV == getSCEV(V); });
+-  return SCEVExprsIdentical ? CommonSCEV : nullptr;
++  // We do not allow simplifying phi (undef, X) to X here, to avoid reusing the
++  // phi node for X.
++  auto IncomingValues = map_to_vector(PN->incoming_values(), CastTo<Value>);
++  if (Value *V =
++          simplifyPHINode(PN, IncomingValues,
++                          {getDataLayout(), &TLI, &DT, &AC, /*CtxI=*/nullptr,
++                           /*UseInstrInfo=*/true, /*CanUseUndef=*/false},
++                          /*CanCSE=*/true)) {
++    // With CanCSE, V is only one of several identical incoming instructions,
++    // which need not dominate the phi, and need not compute the same value
++    // (e.g. loads). Only use it if all of them have the same SCEV.
++    const SCEV *S = getSCEV(V);
++    if (!isa<Instruction>(V) || all_of(IncomingValues, [&](Value *Op) {
++          return Op == PN || getSCEV(Op) == S;
++        }))
++      return S;
++  }
++  return nullptr;
+ }
+ 
+ const SCEV *ScalarEvolution::createNodeForPHI(PHINode *PN) {
+   if (const SCEV *S = createAddRecFromPHI(PN))
+     return S;
+ 
+-  // We do not allow simplifying phi (undef, X) to X here, to avoid reusing the
+-  // phi node for X.
+-  if (Value *V = simplifyInstruction(
+-          PN, {getDataLayout(), &TLI, &DT, &AC, /*CtxI=*/nullptr,
+-               /*UseInstrInfo=*/true, /*CanUseUndef=*/false}))
+-    return getSCEV(V);
+-
+   if (const SCEV *S = createNodeForPHIWithIdenticalOperands(PN))
+     return S;
+ 
+@@ -7616,28 +7591,25 @@ ScalarEvolution::getOperandsToCreate(Value *V, SmallVectorImpl<Value *> &Ops) {
+     return getUnknown(V);
+ 
+   case Instruction::PHI:
+-    // getNodeForPHI has four ways to turn a PHI into a SCEV; retrieve the
++    // getNodeForPHI has three ways to turn a PHI into a SCEV; retrieve the
+     // relevant nodes for each of them.
+     //
+-    // The first is just to call simplifyInstruction, and get something back
+-    // that isn't a PHI.
+-    if (Value *V = simplifyInstruction(
+-            cast<PHINode>(U),
+-            {getDataLayout(), &TLI, &DT, &AC, /*CtxI=*/nullptr,
+-             /*UseInstrInfo=*/true, /*CanUseUndef=*/false})) {
+-      assert(V);
+-      Ops.push_back(V);
+-      return nullptr;
+-    }
+-    // The second is createNodeForPHIWithIdenticalOperands: this looks for
+-    // operands which all perform the same operation, but haven't been
+-    // CSE'ed for whatever reason.
+-    if (BinaryOperator *BO = getCommonInstForPHI(cast<PHINode>(U))) {
+-      assert(BO);
+-      Ops.push_back(BO);
+-      return nullptr;
++    // The first is just to call simplifyPHINode, and get something back
++    // that isn't a PHI. We should not CSE here.
++    {
++      auto IncomingValues =
++          map_to_vector(cast<PHINode>(U)->incoming_values(), CastTo<Value>);
++      if (Value *V = simplifyPHINode(
++              cast<PHINode>(U), IncomingValues,
++              {getDataLayout(), &TLI, &DT, &AC, /*CtxI=*/nullptr,
++               /*UseInstrInfo=*/true, /*CanUseUndef=*/false},
++              /*CanCSE=*/false)) {
++        assert(V);
++        Ops.push_back(V);
++        return nullptr;
++      }
+     }
+-    // The third is createNodeFromSelectLikePHI; this takes a PHI which
++    // The second is createNodeFromSelectLikePHI; this takes a PHI which
+     // is equivalent to a select, and analyzes it like a select.
+     {
+       Value *Cond = nullptr, *LHS = nullptr, *RHS = nullptr;
+@@ -7655,7 +7627,7 @@ ScalarEvolution::getOperandsToCreate(Value *V, SmallVectorImpl<Value *> &Ops) {
+         return nullptr;
+       }
+     }
+-    // The fourth way is createAddRecFromPHI. It's complicated to handle here,
++    // The third way is createAddRecFromPHI. It's complicated to handle here,
+     // so just construct it recursively.
+     //
+     // In addition to getNodeForPHI, also construct nodes which might be needed
+diff --git a/llvm/test/Transforms/LoopVectorize/single-value-blend-phis.ll b/llvm/test/Transforms/LoopVectorize/single-value-blend-phis.ll
+index 48cd2b3e62db6..42dd9d2210812 100644
+--- a/llvm/test/Transforms/LoopVectorize/single-value-blend-phis.ll
++++ b/llvm/test/Transforms/LoopVectorize/single-value-blend-phis.ll
+@@ -131,30 +131,15 @@ define void @multiple_incoming_phi_with_blend_mask(i64 %a, ptr noalias %dst) {
+ ; CHECK-NEXT:  entry:
+ ; CHECK-NEXT:    br label [[VECTOR_PH:%.*]]
+ ; CHECK:       vector.ph:
+-; CHECK-NEXT:    [[BROADCAST_SPLATINSERT:%.*]] = insertelement <2 x i64> poison, i64 [[A:%.*]], i64 0
+-; CHECK-NEXT:    [[BROADCAST_SPLAT:%.*]] = shufflevector <2 x i64> [[BROADCAST_SPLATINSERT]], <2 x i64> poison, <2 x i32> zeroinitializer
+ ; CHECK-NEXT:    br label [[VECTOR_BODY:%.*]]
+ ; CHECK:       vector.body:
+ ; CHECK-NEXT:    [[INDEX:%.*]] = phi i64 [ 0, [[VECTOR_PH]] ], [ [[INDEX_NEXT:%.*]], [[VECTOR_BODY]] ]
+-; CHECK-NEXT:    [[VEC_IND:%.*]] = phi <2 x i64> [ <i64 0, i64 1>, [[VECTOR_PH]] ], [ [[VEC_IND_NEXT:%.*]], [[VECTOR_BODY]] ]
+-; CHECK-NEXT:    [[VEC_IND1:%.*]] = phi <2 x i16> [ <i16 0, i16 1>, [[VECTOR_PH]] ], [ [[VEC_IND_NEXT2:%.*]], [[VECTOR_BODY]] ]
+-; CHECK-NEXT:    [[VEC_IND3:%.*]] = phi <2 x i16> [ <i16 0, i16 1>, [[VECTOR_PH]] ], [ [[VEC_IND_NEXT4:%.*]], [[VECTOR_BODY]] ]
+-; CHECK-NEXT:    [[TMP1:%.*]] = icmp ugt <2 x i64> [[VEC_IND]], [[BROADCAST_SPLAT]]
+-; CHECK-NEXT:    [[PREDPHI:%.*]] = select <2 x i1> [[TMP1]], <2 x i16> [[VEC_IND3]], <2 x i16> [[VEC_IND1]]
+-; CHECK-NEXT:    [[TMP2:%.*]] = extractelement <2 x i16> [[PREDPHI]], i64 0
+-; CHECK-NEXT:    [[TMP3:%.*]] = getelementptr inbounds [32 x i16], ptr @src, i16 0, i16 [[TMP2]]
+-; CHECK-NEXT:    [[TMP4:%.*]] = extractelement <2 x i16> [[PREDPHI]], i64 1
++; CHECK-NEXT:    [[TMP4:%.*]] = trunc i64 [[INDEX]] to i16
+ ; CHECK-NEXT:    [[TMP5:%.*]] = getelementptr inbounds [32 x i16], ptr @src, i16 0, i16 [[TMP4]]
+-; CHECK-NEXT:    [[TMP6:%.*]] = load i16, ptr [[TMP3]], align 1
+-; CHECK-NEXT:    [[TMP7:%.*]] = load i16, ptr [[TMP5]], align 1
+-; CHECK-NEXT:    [[TMP8:%.*]] = insertelement <2 x i16> poison, i16 [[TMP6]], i64 0
+-; CHECK-NEXT:    [[TMP9:%.*]] = insertelement <2 x i16> [[TMP8]], i16 [[TMP7]], i64 1
++; CHECK-NEXT:    [[TMP9:%.*]] = load <2 x i16>, ptr [[TMP5]], align 1
+ ; CHECK-NEXT:    [[TMP10:%.*]] = getelementptr inbounds i16, ptr [[DST:%.*]], i64 [[INDEX]]
+ ; CHECK-NEXT:    store <2 x i16> [[TMP9]], ptr [[TMP10]], align 2
+ ; CHECK-NEXT:    [[INDEX_NEXT]] = add nuw i64 [[INDEX]], 2
+-; CHECK-NEXT:    [[VEC_IND_NEXT]] = add nuw nsw <2 x i64> [[VEC_IND]], splat (i64 2)
+-; CHECK-NEXT:    [[VEC_IND_NEXT2]] = add <2 x i16> [[VEC_IND1]], splat (i16 2)
+-; CHECK-NEXT:    [[VEC_IND_NEXT4]] = add <2 x i16> [[VEC_IND3]], splat (i16 2)
+ ; CHECK-NEXT:    [[TMP12:%.*]] = icmp eq i64 [[INDEX_NEXT]], 32
+ ; CHECK-NEXT:    br i1 [[TMP12]], label [[MIDDLE_BLOCK:%.*]], label [[VECTOR_BODY]], !llvm.loop [[LOOP4:![0-9]+]]
+ ; CHECK:       middle.block:
+diff --git a/llvm/unittests/Analysis/ScalarEvolutionTest.cpp b/llvm/unittests/Analysis/ScalarEvolutionTest.cpp
+index 01b36b4102277..e9658cca0aac6 100644
+--- a/llvm/unittests/Analysis/ScalarEvolutionTest.cpp
++++ b/llvm/unittests/Analysis/ScalarEvolutionTest.cpp
+@@ -156,6 +156,48 @@ TEST_F(ScalarEvolutionsTest, SimplifiedPHI) {
+   EXPECT_EQ(S1, S2);
+ }
+ 
++// A phi whose incoming values are identical up to poison-generating flags
++// cannot be CSE'd when the flags change the SCEV: or disjoint is an add, but a
++// plain or is a SCEVUnknown. The operands of such a phi must still be queued
++// for iterative construction.
++TEST_F(ScalarEvolutionsTest, DeepChainOfPHIsWithIdenticalOperands) {
++  auto *Ty = Type::getInt32Ty(Context);
++  FunctionType *FTy = FunctionType::get(Ty, {Ty, Ty, Type::getInt1Ty(Context)},
++                                        /*isVarArg=*/false);
++  Function *F = Function::Create(FTy, Function::ExternalLinkage, "f", M);
++  Value *B = F->getArg(1);
++  Value *Cond = F->getArg(2);
++
++  IRBuilder<> Builder(BasicBlock::Create(Context, "entry", F));
++  Value *Prev = F->getArg(0);
++  for (unsigned I = 0; I != 20000; ++I) {
++    BasicBlock *ThenBB = BasicBlock::Create(Context, "then", F);
++    BasicBlock *ElseBB = BasicBlock::Create(Context, "else", F);
++    BasicBlock *MergeBB = BasicBlock::Create(Context, "merge", F);
++    Builder.CreateCondBr(Cond, ThenBB, ElseBB);
++
++    Builder.SetInsertPoint(ThenBB);
++    Value *Disjoint = Builder.CreateOr(Prev, B, "", /*IsDisjoint=*/true);
++    Builder.CreateBr(MergeBB);
++
++    Builder.SetInsertPoint(ElseBB);
++    Value *Or = Builder.CreateOr(Prev, B);
++    Builder.CreateBr(MergeBB);
++
++    Builder.SetInsertPoint(MergeBB);
++    PHINode *PN = Builder.CreatePHI(Ty, 2);
++    PN->addIncoming(Disjoint, ThenBB);
++    PN->addIncoming(Or, ElseBB);
++    Prev = PN;
++  }
++  Builder.CreateRet(Prev);
++  ASSERT_FALSE(verifyFunction(*F, &errs()));
++
++  ScalarEvolution SE = buildSE(*F);
++  const SCEV *S = SE.getSCEV(Prev);
++  ASSERT_TRUE(isa<SCEVUnknown>(S));
++  EXPECT_EQ(cast<SCEVUnknown>(S)->getValue(), Prev);
++}
+ 
+ static Instruction *getInstructionByName(Function &F, StringRef Name) {
+   for (auto &I : instructions(F))

@@ -204,10 +204,9 @@ bb.l:                                             ; preds = %bb.ae, %.lr.ph.i.i.
     #dbg_value(i64 33, !13376, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11485)
     #dbg_value(i64 33, !13396, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11488)
   %i.dx = getelementptr inbounds nuw i8, ptr %.sroa.06.030.i.i.i, i64 8, !dbg !14521
-  %.val64.i.i.i.i = load ptr, ptr %i.dx, align 8, !dbg !14521, !alias.scope !13403, !nonnull !2193, !noundef !2193 ; 8 uses
-  %.val64.i.i.i.i216 = ptrtoaddr ptr %.val64.i.i.i.i to i64, !dbg !14521 ; 2 uses
+  %.val64.i.i.i.i = load ptr, ptr %i.dx, align 8, !dbg !14521, !alias.scope !13403, !nonnull !2193, !noundef !2193 ; 7 uses
   %i.dy = getelementptr inbounds nuw i8, ptr %.sroa.06.030.i.i.i, i64 16, !dbg !14521
-  %.val65.i.i.i.i = load i64, ptr %i.dy, align 8, !dbg !14521, !alias.scope !13403, !noundef !2193 ; 10 uses
+  %.val65.i.i.i.i = load i64, ptr %i.dy, align 8, !dbg !14521, !alias.scope !13403, !noundef !2193 ; 14 uses
     #dbg_value(i64 %.val65.i.i.i.i, !13392, !DIExpression(), !11485)
     #dbg_value(i64 %.val65.i.i.i.i, !13400, !DIExpression(), !11488)
   %i.dz = icmp ult i64 %.val65.i.i.i.i, 33, !dbg !14522
@@ -484,16 +483,13 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   br i1 %i.fn, label %_RINvCs3cD8Bj6DSIP_6octets20huffman_encoding_lenKb1_ECsa2e0UnRrdBM_12tokio_quiche.exit.i.i.i.i, label %.lr.ph.i.i.preheader.i.i.i, !dbg !14524
 
 .lr.ph.i.i.preheader.i.i.i:                       ; preds = %.loopexit.i.i.i, %.loopexit.thread.i.i.i
-  %i.fo = phi ptr [ %i.ea, %.loopexit.thread.i.i.i ], [ %i.fm, %.loopexit.i.i.i ] ; 3 uses
-  %6 = ptrtoaddr ptr %i.fo to i64, !dbg !14524    ; 2 uses
-  %7 = sub i64 %6, %.val64.i.i.i.i216, !dbg !14524 ; 3 uses
-  %xtraiter217 = and i64 %7, 1, !dbg !14524
-  %8 = add i64 %6, -1, !dbg !14524
-  %i.fp = icmp eq i64 %8, %.val64.i.i.i.i216, !dbg !14524
+  %i.fo = phi ptr [ %i.ea, %.loopexit.thread.i.i.i ], [ %i.fm, %.loopexit.i.i.i ] ; 2 uses
+  %xtraiter217 = and i64 %.val65.i.i.i.i, 1, !dbg !14524
+  %i.fp = icmp eq i64 %.val65.i.i.i.i, 1, !dbg !14524
   br i1 %i.fp, label %.lr.ph.i.i.i.i.i.epil.preheader, label %.lr.ph.i.i.preheader.i.i.i.new, !dbg !14524
 
 .lr.ph.i.i.preheader.i.i.i.new:                   ; preds = %.lr.ph.i.i.preheader.i.i.i
-  %unroll_iter222 = and i64 %7, -2, !dbg !14524
+  %unroll_iter222 = and i64 %.val65.i.i.i.i, -2, !dbg !14524
   br label %.lr.ph.i.i.i.i.i, !dbg !14524
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.preheader.i.i.i.new
@@ -553,7 +549,7 @@ _RINvCs3cD8Bj6DSIP_6octets20huffman_encoding_lenKb1_ECsa2e0UnRrdBM_12tokio_quich
 .lr.ph.i.i.i.i.i.epil.preheader:                  ; preds = %_RINvCs3cD8Bj6DSIP_6octets20huffman_encoding_lenKb1_ECsa2e0UnRrdBM_12tokio_quiche.exit.i.i.i.i.loopexit.unr-lcssa, %.lr.ph.i.i.preheader.i.i.i
   %.sroa.01.026.i.i.i.i.i.epil.init = phi i64 [ 0, %.lr.ph.i.i.preheader.i.i.i ], [ %i.gh, %_RINvCs3cD8Bj6DSIP_6octets20huffman_encoding_lenKb1_ECsa2e0UnRrdBM_12tokio_quiche.exit.i.i.i.i.loopexit.unr-lcssa ]
   %.sroa.04.025.i.i.i.i.i.epil.init = phi ptr [ %.val64.i.i.i.i, %.lr.ph.i.i.preheader.i.i.i ], [ %i.fz, %_RINvCs3cD8Bj6DSIP_6octets20huffman_encoding_lenKb1_ECsa2e0UnRrdBM_12tokio_quiche.exit.i.i.i.i.loopexit.unr-lcssa ]
-  %lcmp.mod221 = trunc i64 %7 to i1, !dbg !14524
+  %lcmp.mod221 = trunc i64 %.val65.i.i.i.i to i1, !dbg !14524
   call void @llvm.assume(i1 %lcmp.mod221), !dbg !14524
     #dbg_value(i64 %.sroa.01.026.i.i.i.i.i.epil.init, !13461, !DIExpression(), !11546)
     #dbg_value(ptr %.sroa.04.025.i.i.i.i.i.epil.init, !13462, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11552)

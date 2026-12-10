@@ -206,7 +206,7 @@ bb.a:
   %i.ab = getelementptr inbounds nuw i8, ptr %12, i64 4
   %i.ac = getelementptr inbounds nuw i8, ptr %12, i64 8
   %i.ad = getelementptr inbounds nuw i8, ptr %13, i64 4
-  %i.ae = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 2 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %13, i64 8
   %i.af = getelementptr inbounds nuw i8, ptr %4, i64 84 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 76 ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %4, i64 72 ; 2 uses
@@ -609,7 +609,7 @@ bb.bm:                                            ; preds = %.loopexit.i142.i, %
   %i.vu = phi ptr [ %.pre.i139.i, %.lr.ph314.i.i ], [ %i.anm, %.loopexit.i142.i ]
   %.0233313.i.i = phi i32 [ %.0233312.i.i, %.lr.ph314.i.i ], [ %.0233.i.i, %.loopexit.i142.i ]
   %i.vv = zext nneg i32 %.0233313.i.i to i64      ; 2 uses
-  %i.vw = getelementptr inbounds nuw [40 x i8], ptr %i.vu, i64 %i.vv ; 9 uses
+  %i.vw = getelementptr inbounds nuw [40 x i8], ptr %i.vu, i64 %i.vv ; 8 uses
   %i.vx = load ptr, ptr %i.v, align 8, !tbaa !111
   %i.vy = getelementptr inbounds nuw i8, ptr %i.vw, i64 24
   %i.vz = load i32, ptr %i.vy, align 4, !tbaa !104
@@ -850,7 +850,7 @@ Emap_ObjSharedPhase.exit279.thread.i.i:           ; preds = %Emap_ObjSharedPhase
 bb.co:                                            ; preds = %Emap_ObjSharedPhase.exit279.i.i
   %i.zc = getelementptr inbounds nuw i8, ptr %i.vw, i64 28 ; 2 uses
   %i.zd = icmp sgt i32 %i.wy, 0
-  br i1 %i.zd, label %.lr.ph.i.i151.i, label %Emap_MogArrival.exit.i.i
+  br i1 %i.zd, label %.lr.ph.i.i151.i, label %Emap_MogArrival.exit290.i.i
 
 .lr.ph.i.i151.i:                                  ; preds = %bb.co
   %i.ze = getelementptr inbounds nuw i8, ptr %i.vw, i64 8
@@ -893,12 +893,8 @@ bb.cp:                                            ; preds = %bb.cp, %.lr.ph.i.i1
   %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i154.i, %wide.trip.count.i.i.i
   br i1 %exitcond.not.i.i.i, label %.lr.ph.i281.i.i, label %bb.cp, !llvm.loop !10
 
-Emap_MogArrival.exit.i.i:                         ; preds = %bb.co
-  %22 = getelementptr inbounds nuw i8, ptr %i.vw, i64 20
-  br label %Emap_MogArrival.exit290.i.i
-
 .lr.ph.i281.i.i:                                  ; preds = %bb.cp
-  %i.aaf = getelementptr inbounds nuw i8, ptr %i.vw, i64 20 ; 2 uses
+  %i.aaf = getelementptr inbounds nuw i8, ptr %i.vw, i64 20
   %i.aag = load i32, ptr %i.aaf, align 4, !tbaa !113
   %i.aah = sext i32 %i.aag to i64
   %i.aai = getelementptr [40 x i8], ptr %i.xq, i64 %i.aah
@@ -933,10 +929,9 @@ bb.cq:                                            ; preds = %bb.cq, %.lr.ph.i281
   %exitcond.not.i289.i.i = icmp eq i64 %indvars.iv.next.i288.i.i, %wide.trip.count.i.i.i
   br i1 %exitcond.not.i289.i.i, label %Emap_MogArrival.exit290.i.i, label %bb.cq, !llvm.loop !10
 
-Emap_MogArrival.exit290.i.i:                      ; preds = %bb.cq, %Emap_MogArrival.exit.i.i
-  %23 = phi ptr [ %22, %Emap_MogArrival.exit.i.i ], [ %i.aaf, %bb.cq ]
-  %.016.lcssa.i297.i.i = phi double [ 0.000000e+00, %Emap_MogArrival.exit.i.i ], [ %i.aae, %bb.cq ] ; 2 uses
-  %.016.lcssa.i280.i.i = phi double [ 0.000000e+00, %Emap_MogArrival.exit.i.i ], [ %i.abc, %bb.cq ] ; 2 uses
+Emap_MogArrival.exit290.i.i:                      ; preds = %bb.cq, %bb.co
+  %.016.lcssa.i297.i.i = phi double [ 0.000000e+00, %bb.co ], [ %i.aae, %bb.cq ] ; 2 uses
+  %.016.lcssa.i280.i.i = phi double [ 0.000000e+00, %bb.co ], [ %i.abc, %bb.cq ] ; 2 uses
   %i.abd = getelementptr inbounds nuw i8, ptr %i.vw, i64 4 ; 4 uses
   %i.abe = load i32, ptr %i.abd, align 4, !tbaa !114 ; 2 uses
   %i.abf = add nsw i32 %i.abe, %i.wf
@@ -1321,10 +1316,8 @@ bb.dw:                                            ; preds = %.sink.split.i.i, %E
   %i.aiy = load <2 x i32>, ptr %i.abd, align 4, !tbaa !73
   store <2 x i32> %i.aiy, ptr %i.ab, align 4, !tbaa !73
   store i32 %i.we, ptr %13, align 8, !tbaa !86
-  %24 = load i32, ptr %i.abl, align 4, !tbaa !115
-  store i32 %24, ptr %i.ad, align 4, !tbaa !87
-  %25 = load i32, ptr %23, align 4, !tbaa !113
-  store i32 %25, ptr %i.ae, align 8, !tbaa !88
+  %22 = load <2 x i32>, ptr %i.abl, align 4, !tbaa !73
+  store <2 x i32> %22, ptr %i.ad, align 4, !tbaa !73
   %i.aiz = load i32, ptr %i.zc, align 4, !tbaa !105
   call fastcc void @Emap_MogApply(ptr noundef nonnull %1, ptr noundef nonnull %12, ptr noundef nonnull %13, ptr noundef nonnull %i.wb, i32 noundef %i.aiz)
   %i.aja = load i32, ptr %i.abd, align 4, !tbaa !114 ; 2 uses

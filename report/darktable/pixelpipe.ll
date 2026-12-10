@@ -205,7 +205,7 @@ declare void @tiling_callback_blendop(ptr noundef, ptr noundef, ptr noundef, ptr
 define internal fastcc range(i32 0, 2) i32 @_pixelpipe_process_on_CPU(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2, ptr noundef %3, ptr noundef nonnull %4, ptr nofree noundef nonnull readonly captures(none) %5, ptr nofree noundef nonnull readonly captures(none) %6, ptr noundef nonnull %7, ptr noundef %8, ptr noundef %9, ptr nofree noundef nonnull readonly captures(none) %10, ptr nofree noundef nonnull captures(none) %11, i32 noundef %12) unnamed_addr #0 {
 bb.a:
   %13 = alloca %struct.dt_dev_histogram_collection_params_t, align 8 ; 6 uses
-  %14 = alloca %struct.dt_histogram_roi_t, align 4 ; 6 uses
+  %14 = alloca %struct.dt_histogram_roi_t, align 8 ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 612 ; 6 uses
   %i.b = load atomic i32, ptr %i.a seq_cst, align 4
   %.not412 = icmp eq i32 %i.b, 0
@@ -327,7 +327,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   br i1 %i.ax, label %bb.m, label %dt_dev_pixelpipe_invalidate_cacheline.exit
 
 dt_dev_pixelpipe_invalidate_cacheline.exit:       ; preds = %bb.o, %bb.l, %bb.k
-  %i.ay = phi ptr [ %i.ad, %bb.k ], [ %i.ah, %bb.l ], [ %i.ah, %bb.o ] ; 5 uses
+  %i.ay = phi ptr [ %i.ad, %bb.k ], [ %i.ah, %bb.l ], [ %i.ah, %bb.o ] ; 3 uses
   %i.az = phi ptr [ %i.ab, %bb.k ], [ %i.af, %bb.l ], [ %i.af, %bb.o ] ; 5 uses
   %i.ba = load atomic i32, ptr %i.a seq_cst, align 4
   %.not414 = icmp eq i32 %i.ba, 0
@@ -358,13 +358,10 @@ bb.q:                                             ; preds = %bb.p
   br i1 %i.bj, label %bb.r, label %_histogram_collect.exit.i
 
 bb.r:                                             ; preds = %bb.q
-  %15 = load i32, ptr %i.az, align 4, !tbaa !148
-  %16 = load i32, ptr %i.ay, align 4, !tbaa !149
-  store i32 %15, ptr %14, align 4, !tbaa !29
-  %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %14, i64 4
-  store i32 %16, ptr %.sroa.2.0..sroa_idx.i.i, align 4, !tbaa !29
+  %15 = load <2 x i32>, ptr %i.az, align 4, !tbaa !29
+  store <2 x i32> %15, ptr %14, align 8, !tbaa !29
   %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %14, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.3.0..sroa_idx.i.i, i8 0, i64 16, i1 false), !tbaa !29
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3.0..sroa_idx.i.i, i8 0, i64 16, i1 false), !tbaa !29
   store ptr %14, ptr %13, align 8, !tbaa !353
   br label %_histogram_collect.exit.i
 
@@ -437,22 +434,21 @@ _collect_histogram_on_CPU.exit:                   ; preds = %bb.p, %_histogram_c
   %i.cu = load ptr, ptr %6, align 8, !tbaa !139
   %i.cv = call i64 @dt_iop_buffer_dsc_to_bpp(ptr noundef %i.cu) #23 ; 3 uses
   %i.cw = call i64 @llvm.umax.i64(i64 %i.ct, i64 %i.cv) ; 2 uses
-  %17 = load i32, ptr %i.az, align 4, !tbaa !148
   %i.cx = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 7 uses
-  %18 = load i32, ptr %i.cx, align 4, !tbaa !148
-  %. = call i32 @llvm.smax.i32(i32 %17, i32 %18)
-  %19 = sext i32 %. to i64                        ; 2 uses
-  %20 = load i32, ptr %i.ay, align 4, !tbaa !149
-  %21 = getelementptr inbounds nuw i8, ptr %7, i64 12 ; 7 uses
-  %22 = load i32, ptr %21, align 4, !tbaa !149
-  %23 = call i32 @llvm.smax.i32(i32 %20, i32 %22)
-  %i.cy = sext i32 %23 to i64                     ; 2 uses
+  %16 = getelementptr inbounds nuw i8, ptr %7, i64 12 ; 6 uses
+  %17 = load <2 x i32>, ptr %i.az, align 4, !tbaa !29
+  %18 = load <2 x i32>, ptr %i.cx, align 4, !tbaa !29
+  %19 = call <2 x i32> @llvm.smax.v2i32(<2 x i32> %17, <2 x i32> %18) ; 2 uses
+  %20 = extractelement <2 x i32> %19, i64 0
+  %21 = sext i32 %20 to i64                       ; 2 uses
+  %22 = extractelement <2 x i32> %19, i64 1
+  %i.cy = sext i32 %22 to i64                     ; 2 uses
   %i.cz = trunc i64 %i.cw to i32
   %i.da = load float, ptr %10, align 4, !tbaa !244
   %i.db = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 2 uses
   %i.dc = load i32, ptr %i.db, align 4, !tbaa !359
   %i.dd = zext i32 %i.dc to i64
-  %i.de = call i32 @dt_tiling_piece_fits_host_memory(ptr noundef nonnull %9, i64 noundef %19, i64 noundef %i.cy, i32 noundef %i.cz, float noundef %i.da, i64 noundef %i.dd) #23
+  %i.de = call i32 @dt_tiling_piece_fits_host_memory(ptr noundef nonnull %9, i64 noundef %21, i64 noundef %i.cy, i32 noundef %i.cz, float noundef %i.da, i64 noundef %i.dd) #23
   %i.df = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3104), align 8, !tbaa !360
   %.not312 = icmp eq ptr %i.df, null
   br i1 %.not312, label %.thread393, label %bb.w
@@ -545,7 +541,7 @@ dt_dev_pixelpipe_type_to_str.exit:                ; preds = %bb.z, %bb.aa, %bb.a
   %i.eo = load i32, ptr %i.cx, align 4, !tbaa !148
   %i.ep = sext i32 %i.eo to i64
   %i.eq = mul i64 %i.cv, %i.ep
-  %i.er = load i32, ptr %21, align 4, !tbaa !149
+  %i.er = load i32, ptr %16, align 4, !tbaa !149
   %i.es = sext i32 %i.er to i64
   %i.et = mul i64 %i.eq, %i.es
   %i.eu = lshr i64 %i.et, 2                       ; 6 uses
@@ -665,7 +661,7 @@ bb.al:                                            ; preds = %_piece_fast_blend.e
   %i.hw = zext i8 %i.hv to i64
   %i.hx = xor i64 %i.ht, %i.hw
   %i.hy = mul i64 %i.hx, 33
-  %i.hz = load i8, ptr %21, align 4, !tbaa !98
+  %i.hz = load i8, ptr %16, align 4, !tbaa !98
   %i.ia = zext i8 %i.hz to i64
   %i.ib = xor i64 %i.hy, %i.ia
   %i.ic = mul i64 %i.ib, 33
@@ -1048,7 +1044,7 @@ bb.bb:                                            ; preds = %bb.az, %bb.ba
   %i.ql = phi ptr [ %i.qk, %bb.ba ], [ @.str.6, %bb.az ]
   %i.qm = select i1 %.not315, ptr @.str.198, ptr @.str.6
   %i.qn = load float, ptr %10, align 4, !tbaa !244
-  %i.qo = mul i64 %i.cw, %19
+  %i.qo = mul i64 %i.cw, %21
   %i.qp = mul i64 %i.qo, %i.cy
   %i.qq = uitofp reassoc nsz arcp contract afn i64 %i.qp to float
   %i.qr = fmul reassoc nsz arcp contract afn float %i.qn, %i.qq
@@ -1140,7 +1136,7 @@ bb.bn:                                            ; preds = %bb.bm
   %i.rs = getelementptr inbounds nuw i8, ptr %8, i64 456 ; 3 uses
   %i.rt = load ptr, ptr %5, align 8, !tbaa !32
   %i.ru = load i32, ptr %i.cx, align 4, !tbaa !148
-  %i.rv = load i32, ptr %21, align 4, !tbaa !149
+  %i.rv = load i32, ptr %16, align 4, !tbaa !149
   %i.rw = trunc i64 %i.cv to i32                  ; 2 uses
   %i.rx = getelementptr inbounds nuw i8, ptr %0, i64 644 ; 2 uses
   %i.ry = load i32, ptr %i.rx, align 4, !tbaa !52 ; 3 uses
@@ -1288,7 +1284,7 @@ bb.cc:                                            ; preds = %bb.cb, %bb.cb
   %i.ub = lshr i32 %i.sx, 2                       ; 2 uses
   %i.uc = load i32, ptr %i.cx, align 4, !tbaa !148
   %i.ud = sext i32 %i.uc to i64
-  %i.ue = load i32, ptr %21, align 4, !tbaa !149
+  %i.ue = load i32, ptr %16, align 4, !tbaa !149
   %i.uf = sext i32 %i.ue to i64
   %i.ug = and i64 %i.ct, 4294967295
   %i.uh = mul nsw i64 %i.ug, %i.ud
@@ -1300,7 +1296,7 @@ bb.cc:                                            ; preds = %bb.cb, %bb.cb
   br i1 %.not78.i, label %_dump_pipe_pfm_diff.exit, label %.preheader80.i
 
 .preheader80.i:                                   ; preds = %bb.cc
-  %i.ul = load i32, ptr %21, align 4, !tbaa !149  ; 3 uses
+  %i.ul = load i32, ptr %16, align 4, !tbaa !149  ; 3 uses
   %i.um = icmp sgt i32 %i.ul, 0
   %.pre.i375 = load i32, ptr %i.cx, align 4, !tbaa !148 ; 6 uses
   %i.un = icmp sgt i32 %.pre.i375, 0
@@ -1703,7 +1699,7 @@ bb.ct:                                            ; preds = %_transform_for_blen
   call void @dt_ioppr_transform_image_colorspace(ptr noundef nonnull %8, ptr noundef %2, ptr noundef %2, i32 noundef %i.adm, i32 noundef %i.adn, i32 noundef %i.ado, i32 noundef %i.abf, ptr noundef nonnull %i.i, ptr noundef %i.m) #23
   %i.adp = load ptr, ptr %5, align 8, !tbaa !32   ; 2 uses
   %i.adq = load i32, ptr %i.cx, align 4, !tbaa !148
-  %i.adr = load i32, ptr %21, align 4, !tbaa !149
+  %i.adr = load i32, ptr %16, align 4, !tbaa !149
   %i.ads = load i32, ptr %i.abe, align 16, !tbaa !367
   call void @dt_ioppr_transform_image_colorspace(ptr noundef nonnull %8, ptr noundef %i.adp, ptr noundef %i.adp, i32 noundef %i.adq, i32 noundef %i.adr, i32 noundef %i.ads, i32 noundef %i.abf, ptr noundef nonnull %i.abe, ptr noundef %i.m) #23
   br i1 %i.ade, label %bb.cu, label %_transform_for_blend.exit390.thread
@@ -2105,6 +2101,9 @@ declare <8 x float> @llvm.fabs.v8f32(<8 x float>) #17
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.fabs.v4f32(<4 x float>) #17
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x i32> @llvm.smax.v2i32(<2 x i32>, <2 x i32>) #17
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="icelake-server" "target-features"="+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-amx-avx512,-amx-bf16,-amx-complex,-amx-fp16,-amx-fp8,-amx-int8,-amx-movrs,-amx-tile,-avx10.1,-avx10.2,-avx512bf16,-avx512bmm,-avx512fp16,-avx512vp2intersect,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-ccmp,-cf,-cldemote,-clzero,-cmpccxadd,-egpr,-enqcmd,-fma4,-hreset,-jmpabs,-kl,-lwp,-movdir64b,-movdiri,-movrs,-mwaitx,-ndd,-nf,-pconfig,-ppx,-prefetchi,-ptwrite,-push2pop2,-raoint,-rdpru,-rtm,-serialize,-sgx,-sha512,-shstk,-sm3,-sm4,-sse4a,-tbm,-tsxldtrk,-uintr,-usermsr,-waitpkg,-widekl,-xop,-zu" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

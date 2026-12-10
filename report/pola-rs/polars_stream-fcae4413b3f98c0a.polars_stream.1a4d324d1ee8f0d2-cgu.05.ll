@@ -205,7 +205,7 @@ bb.a:
   %i.aa = alloca [40 x i8], align 8               ; 5 uses
   %i.ab = alloca [24 x i8], align 8               ; 5 uses
   %i.ac = alloca [48 x i8], align 8               ; 7 uses
-  %.val = load ptr, ptr %1, align 8, !dbg !102009, !nonnull !2286, !noundef !2286 ; 128 uses
+  %.val = load ptr, ptr %1, align 8, !dbg !102009, !nonnull !2286, !noundef !2286 ; 127 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !101852), !dbg !102010
   %i.ad = getelementptr inbounds nuw i8, ptr %.val, i64 2648, !dbg !102011 ; 3 uses
   %i.ae = load i8, ptr %i.ad, align 8, !dbg !102011, !range !2460, !noalias !101853, !noundef !2286
@@ -504,7 +504,7 @@ bb.ac:                                            ; preds = %._crit_edge.i, %.th
   store i8 0, ptr %i.cq, align 8, !dbg !102065, !noalias !101873
   store i8 1, ptr %i.co, align 2, !dbg !102065, !noalias !101873
   store ptr %i.cl, ptr %i.cn, align 8, !dbg !102065, !noalias !101873
-  %i.cr = getelementptr inbounds nuw i8, ptr %.val, i64 136, !dbg !102065 ; 2 uses
+  %i.cr = getelementptr inbounds nuw i8, ptr %.val, i64 136, !dbg !102065
   store ptr %i.ck, ptr %i.cr, align 8, !dbg !102065, !noalias !101873
   %i.cs = getelementptr inbounds nuw i8, ptr %.val, i64 184, !dbg !102066 ; 3 uses
   store ptr %i.cj, ptr %i.cs, align 8, !dbg !102066, !noalias !101873
@@ -540,13 +540,10 @@ bb.ag:                                            ; preds = %bb.fg, %bb.af
 
 bb.ah:                                            ; preds = %bb.af
   store i8 0, ptr %i.co, align 2, !dbg !102073, !noalias !101873
-  %3 = load ptr, ptr %i.cn, align 8, !dbg !102073, !noalias !101873, !nonnull !2286, !noundef !2286
-  %4 = load ptr, ptr %i.cr, align 8, !dbg !102073, !noalias !101873, !nonnull !2286, !align !2465, !noundef !2286
   %i.de = getelementptr inbounds nuw i8, ptr %.val, i64 192, !dbg !102073 ; 4 uses
   %i.df = getelementptr inbounds nuw i8, ptr %.val, i64 216, !dbg !102074 ; 3 uses
-  store ptr %3, ptr %i.df, align 8, !dbg !102074, !alias.scope !101878, !noalias !101873
-  %5 = getelementptr inbounds nuw i8, ptr %.val, i64 224, !dbg !102074
-  store ptr %4, ptr %5, align 8, !dbg !102074, !alias.scope !101878, !noalias !101873
+  %3 = load <2 x ptr>, ptr %i.cn, align 8, !dbg !102073, !noalias !101873
+  store <2 x ptr> %3, ptr %i.df, align 8, !dbg !102074, !alias.scope !101878, !noalias !101873
   store i64 0, ptr %i.de, align 8, !dbg !102074, !alias.scope !101878, !noalias !101873
   store i8 1, ptr %i.cp, align 1, !dbg !102075, !noalias !101873
   tail call void @llvm.experimental.noalias.scope.decl(metadata !101879), !dbg !102076

@@ -204,7 +204,7 @@ bb.ad:                                            ; preds = %bb.ac, %.thread31, 
 define linkonce_odr hidden void @_ZN5boost5beast19buffers_prefix_viewIRKNS0_14buffers_suffixINS0_16buffers_cat_viewIJNS0_4http6detail10chunk_sizeENS_4asio12const_bufferENS4_10chunk_crlfENS0_18basic_multi_bufferISaIcEE8subrangeILb0EEES9_EEEEEE5setupEm(ptr noundef nonnull align 8 dereferenceable(64) %0, i64 noundef %1) local_unnamed_addr #9 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"struct.boost::beast::buffers_cat_view<boost::beast::http::detail::chunk_size, boost::asio::const_buffer, boost::beast::http::chunk_crlf, boost::beast::basic_multi_buffer<std::allocator<char>>::subrange<false>, boost::beast::http::chunk_crlf>::const_iterator::increment", align 8 ; 4 uses
-  %3 = alloca %"class.boost::beast::buffers_suffix<boost::beast::buffers_cat_view<boost::beast::http::detail::chunk_size, boost::asio::const_buffer, boost::beast::http::chunk_crlf, boost::beast::basic_multi_buffer<std::allocator<char>>::subrange<false>, boost::beast::http::chunk_crlf>>::const_iterator", align 8 ; 8 uses
+  %3 = alloca %"class.boost::beast::buffers_suffix<boost::beast::buffers_cat_view<boost::beast::http::detail::chunk_size, boost::asio::const_buffer, boost::beast::http::chunk_crlf, boost::beast::basic_multi_buffer<std::allocator<char>>::subrange<false>, boost::beast::http::chunk_crlf>>::const_iterator", align 8 ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !62
@@ -289,10 +289,8 @@ bb.h:                                             ; preds = %bb.a
   store i8 %.sink, ptr %i.ae, align 8, !tbaa !523
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   store ptr %i.c, ptr %i.af, align 8, !tbaa !535
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 6 uses
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
-  %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 6 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %3, i64 32
   br label %bb.i
 
@@ -317,7 +315,7 @@ bb.l:                                             ; preds = %bb.i, %bb.j, %bb.k
   call void @llvm.experimental.noalias.scope.decl(metadata !2086)
   %i.ao = load ptr, ptr %i.ad, align 8, !tbaa !522, !noalias !2086
   store ptr %i.ao, ptr %3, align 8, !tbaa !522, !alias.scope !2086
-  store i8 0, ptr %5, align 8, !tbaa !523, !alias.scope !2086
+  store i8 0, ptr %i.ah, align 8, !tbaa !523, !alias.scope !2086
   %i.ap = load i8, ptr %i.ae, align 8, !tbaa !523, !noalias !2086 ; 3 uses
   switch i8 %i.ap, label %bb.m [
     i8 0, label %_ZN5boost5beast14buffers_suffixINS0_16buffers_cat_viewIJNS0_4http6detail10chunk_sizeENS_4asio12const_bufferENS3_10chunk_crlfENS0_18basic_multi_bufferISaIcEE8subrangeILb0EEES8_EEEE14const_iteratorC2ERKSG_.exit.i
@@ -334,38 +332,36 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.l
   %i.aq = load ptr, ptr %i.ac, align 8, !tbaa !436, !noalias !2086
-  store ptr %i.aq, ptr %4, align 8, !tbaa !436, !alias.scope !2086
+  store ptr %i.aq, ptr %i.ag, align 8, !tbaa !436, !alias.scope !2086
   br label %.sink.split.i.i.i.i.i.i.i
 
 bb.o:                                             ; preds = %bb.l
   %i.ar = load ptr, ptr %i.ac, align 8, !tbaa !436, !noalias !2086
-  store ptr %i.ar, ptr %4, align 8, !tbaa !436, !alias.scope !2086
+  store ptr %i.ar, ptr %i.ag, align 8, !tbaa !436, !alias.scope !2086
   br label %.sink.split.i.i.i.i.i.i.i
 
 bb.p:                                             ; preds = %bb.l
   %i.as = load ptr, ptr %i.ac, align 8, !tbaa !436, !noalias !2086
-  store ptr %i.as, ptr %4, align 8, !tbaa !436, !alias.scope !2086
+  store ptr %i.as, ptr %i.ag, align 8, !tbaa !436, !alias.scope !2086
   br label %.sink.split.i.i.i.i.i.i.i
 
 bb.q:                                             ; preds = %bb.l
-  %6 = load ptr, ptr %i.ac, align 8, !tbaa !421, !noalias !2086
-  store ptr %6, ptr %4, align 8, !tbaa !421, !alias.scope !2086
-  %7 = load ptr, ptr %i.ah, align 8, !tbaa !264, !noalias !2086
-  store ptr %7, ptr %i.ag, align 8, !tbaa !170, !alias.scope !2086
+  %4 = load <2 x ptr>, ptr %i.ac, align 8, !tbaa !114, !noalias !2086
+  store <2 x ptr> %4, ptr %i.ag, align 8, !tbaa !114, !alias.scope !2086
   br label %.sink.split.i.i.i.i.i.i.i
 
 bb.r:                                             ; preds = %bb.l
   %i.at = load ptr, ptr %i.ac, align 8, !tbaa !436, !noalias !2086
-  store ptr %i.at, ptr %4, align 8, !tbaa !436, !alias.scope !2086
+  store ptr %i.at, ptr %i.ag, align 8, !tbaa !436, !alias.scope !2086
   br label %.sink.split.i.i.i.i.i.i.i
 
 bb.s:                                             ; preds = %bb.l
   %i.au = load i8, ptr %i.ac, align 1, !tbaa !65, !noalias !2086
-  store i8 %i.au, ptr %4, align 8, !tbaa !65, !alias.scope !2086
+  store i8 %i.au, ptr %i.ag, align 8, !tbaa !65, !alias.scope !2086
   br label %.sink.split.i.i.i.i.i.i.i
 
 .sink.split.i.i.i.i.i.i.i:                        ; preds = %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n
-  store i8 %i.ap, ptr %5, align 8, !tbaa !523, !alias.scope !2086
+  store i8 %i.ap, ptr %i.ah, align 8, !tbaa !523, !alias.scope !2086
   br label %_ZN5boost5beast14buffers_suffixINS0_16buffers_cat_viewIJNS0_4http6detail10chunk_sizeENS_4asio12const_bufferENS3_10chunk_crlfENS0_18basic_multi_bufferISaIcEE8subrangeILb0EEES8_EEEE14const_iteratorC2ERKSG_.exit.i
 
 _ZN5boost5beast14buffers_suffixINS0_16buffers_cat_viewIJNS0_4http6detail10chunk_sizeENS_4asio12const_bufferENS3_10chunk_crlfENS0_18basic_multi_bufferISaIcEE8subrangeILb0EEES8_EEEE14const_iteratorC2ERKSG_.exit.i: ; preds = %.sink.split.i.i.i.i.i.i.i, %bb.l

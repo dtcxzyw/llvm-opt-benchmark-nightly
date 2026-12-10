@@ -204,19 +204,16 @@ bb.e:                                             ; preds = %bb.a
 
 bb.f:                                             ; preds = %.thread16, %bb.e
   %i.p = phi ptr [ %i.m, %.thread16 ], [ %i.o, %bb.e ]
-  %i.q = phi ptr [ %i.l, %.thread16 ], [ %i.n, %bb.e ] ; 2 uses
+  %i.q = phi ptr [ %i.l, %.thread16 ], [ %i.n, %bb.e ] ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %3 = load ptr, ptr %i.q, align 8, !noalias !11759, !nonnull !36, !align !35, !noundef !36 ; 2 uses
-  store ptr %3, ptr %i.r, align 8, !noalias !11759
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %5 = load ptr, ptr %i.s, align 8, !noalias !11759, !nonnull !36, !noundef !36
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %7 = load i64, ptr %6, align 8, !noalias !11759, !noundef !36
-  store ptr %5, ptr %4, align 8, !noalias !11759, !captures !85
+  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %3 = load i64, ptr %i.s, align 8, !noalias !11759, !noundef !36
+  %4 = load <2 x ptr>, ptr %i.q, align 8, !noalias !11759
+  %5 = load ptr, ptr %i.q, align 8, !noalias !11759, !nonnull !36, !align !35, !noundef !36
+  store <2 x ptr> %4, ptr %i.r, align 8, !noalias !11759
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 56
-  store i64 %7, ptr %i.t, align 8, !noalias !11759
-  %i.u = getelementptr inbounds nuw i8, ptr %3, i64 480
+  store i64 %3, ptr %i.t, align 8, !noalias !11759
+  %i.u = getelementptr inbounds nuw i8, ptr %5, i64 480
   %.val.i = load ptr, ptr %i.u, align 8, !noalias !11760, !nonnull !36, !noundef !36
   %i.v = getelementptr inbounds nuw i8, ptr %.val.i, i64 16
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 88

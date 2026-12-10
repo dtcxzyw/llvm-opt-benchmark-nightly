@@ -205,7 +205,7 @@ _RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtB
   %.sroa.0403.0467 = phi ptr [ %.sroa.070.1, %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterRNtNtNtCs2vKOLqTMYjT_3std3ffi6os_str5OsStrEENtNtNtB8_6traits8iterator8Iterator4nextCs41JD7yXDh97_6uu_env.exit.lr.ph ], [ %i.ej, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECs41JD7yXDh97_6uu_env.exit224 ] ; 3 uses
   %.sroa.7.0466 = phi i64 [ 0, %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterRNtNtNtCs2vKOLqTMYjT_3std3ffi6os_str5OsStrEENtNtNtB8_6traits8iterator8Iterator4nextCs41JD7yXDh97_6uu_env.exit.lr.ph ], [ %i.ek, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5error5ErrorEECs41JD7yXDh97_6uu_env.exit224 ]
   %i.ej = getelementptr inbounds nuw i8, ptr %.sroa.0403.0467, i64 16 ; 2 uses
-  %i.ek = add i64 %.sroa.7.0466, 1                ; 2 uses
+  %i.ek = add nuw nsw i64 %.sroa.7.0466, 1        ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ba)
   store i64 %i.ek, ptr %i.ba, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.az)

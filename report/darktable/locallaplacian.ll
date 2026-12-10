@@ -205,7 +205,7 @@ dl.exit742:                                       ; preds = %bb.ab, %._crit_edge
   br i1 %niter1669.ncmp.7, label %.lr.ph.preheader.i752.unr-lcssa, label %.lr.ph.i745
 
 dl.exit750:                                       ; preds = %dl.exit742
-  %i.zq = getelementptr inbounds nuw i8, ptr %8, i64 28 ; 2 uses
+  %i.zq = getelementptr inbounds nuw i8, ptr %8, i64 28
   %i.zr = load i32, ptr %i.zq, align 4, !tbaa !113 ; 2 uses
   br label %dl.exit758
 
@@ -229,7 +229,7 @@ dl.exit750:                                       ; preds = %dl.exit742
 
 .lr.ph.preheader.i752:                            ; preds = %.lr.ph.i745.epil, %.lr.ph.preheader.i752.unr-lcssa
   %.lcssa1416 = phi i32 [ %i.zp, %.lr.ph.preheader.i752.unr-lcssa ], [ %i.zs, %.lr.ph.i745.epil ]
-  %i.zt = getelementptr inbounds nuw i8, ptr %8, i64 28 ; 2 uses
+  %i.zt = getelementptr inbounds nuw i8, ptr %8, i64 28
   %i.zu = load i32, ptr %i.zt, align 4, !tbaa !113 ; 2 uses
   %i.zv = add nsw i32 %i.zu, -1                   ; 2 uses
   %xtraiter1670 = and i32 %i.yr, 7                ; 3 uses
@@ -274,7 +274,6 @@ dl.exit750:                                       ; preds = %dl.exit742
 
 dl.exit758:                                       ; preds = %dl.exit750, %._crit_edge.loopexit.i757
   %i.aab = phi i32 [ %i.zr, %dl.exit750 ], [ %i.zu, %._crit_edge.loopexit.i757 ] ; 2 uses
-  %9 = phi ptr [ %i.zq, %dl.exit750 ], [ %i.zt, %._crit_edge.loopexit.i757 ]
   %.05.lcssa.i743816 = phi i32 [ %i.zl, %dl.exit750 ], [ %i.zy, %._crit_edge.loopexit.i757 ] ; 5 uses
   %.05.lcssa.i751 = phi i32 [ %i.zr, %dl.exit750 ], [ %i.zz, %._crit_edge.loopexit.i757 ] ; 3 uses
   %i.aac = extractelement <2 x i32> %i.yq, i64 1  ; 8 uses
@@ -407,21 +406,18 @@ bb.ad:                                            ; preds = %bb.ac, %dl.exit774
   %invariant.op892 = fsub reassoc nnan nsz arcp contract afn float %i.abm, %i.abg
   %i.abn = load ptr, ptr %i.xr, align 8, !tbaa !29
   %i.abo = getelementptr inbounds nuw i8, ptr %i.abn, i64 8
-  %10 = load i32, ptr %i.zk, align 8, !tbaa !112
-  %11 = load i32, ptr %9, align 4, !tbaa !113
   %i.abp = load <2 x i32>, ptr %i.abo, align 4, !tbaa !19
   %i.abq = load <2 x i32>, ptr %i.xx, align 8, !tbaa !19 ; 3 uses
   %i.abr = extractelement <2 x i32> %i.abq, i64 0
   %i.abs = sitofp reassoc nsz arcp contract afn i32 %i.abr to float
-  %12 = insertelement <2 x i32> poison, i32 %10, i64 0
-  %13 = insertelement <2 x i32> %12, i32 %11, i64 1 ; 2 uses
-  %i.abt = sub nsw <2 x i32> %13, %i.abq
+  %9 = load <2 x i32>, ptr %i.zk, align 8, !tbaa !19 ; 2 uses
+  %i.abt = sub nsw <2 x i32> %9, %i.abq
   %i.abu = sitofp reassoc nsz arcp contract afn <2 x i32> %i.abt to <2 x float>
   %i.abv = sitofp reassoc nsz arcp contract afn <2 x i32> %i.abp to <2 x float>
   %i.abw = extractelement <2 x i32> %i.abq, i64 1
   %i.abx = sitofp reassoc nsz arcp contract afn i32 %i.abw to float
   %i.aby = fmul reassoc nnan nsz arcp contract afn <2 x float> %i.abu, splat (float 5.000000e-01)
-  %i.abz = sitofp reassoc nsz arcp contract afn <2 x i32> %13 to <2 x float> ; 2 uses
+  %i.abz = sitofp reassoc nsz arcp contract afn <2 x i32> %9 to <2 x float> ; 2 uses
   %i.aca = load ptr, ptr %i.abf, align 8, !tbaa !17 ; 4 uses
   %i.acb = load ptr, ptr %i.abd, align 8, !tbaa !17 ; 4 uses
   %i.acc = zext nneg i32 %.05.lcssa.i727813 to i64 ; 2 uses

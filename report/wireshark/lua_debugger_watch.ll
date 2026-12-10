@@ -205,7 +205,7 @@ define void @_ZN26LuaDebuggerWatchController16copyValueForItemEP13QStandardItemR
 bb.a:
   %3 = alloca %class.QVariant, align 8            ; 9 uses
   %4 = alloca %class.QModelIndex, align 8         ; 7 uses
-  %5 = alloca %class.QString, align 16            ; 19 uses
+  %5 = alloca %class.QString, align 16            ; 20 uses
   %6 = alloca %class.QString, align 8             ; 13 uses
   %7 = alloca %class.QVariant, align 8            ; 7 uses
   %i.a = alloca ptr, align 8                      ; 8 uses
@@ -218,7 +218,7 @@ bb.a:
   %13 = alloca %class.QByteArray, align 8         ; 9 uses
   %14 = alloca %class.QByteArray, align 8         ; 9 uses
   %15 = alloca %class.QString, align 16           ; 8 uses
-  %16 = alloca %class.QString, align 8            ; 11 uses
+  %16 = alloca %class.QString, align 16           ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) dereferenceable_or_null(24) %5, i8 0, i64 24, i1 false)
   %.not = icmp eq ptr %1, null
@@ -621,7 +621,7 @@ bb.bh:                                            ; preds = %bb.be, %_ZN17QArray
   br i1 %i.db, label %bb.bi, label %bb.bs
 
 bb.bi:                                            ; preds = %.thread179, %bb.bh
-  %i.dd = phi ptr [ %i.da, %.thread179 ], [ %i.dc, %bb.bh ] ; 2 uses
+  %i.dd = phi ptr [ %i.da, %.thread179 ], [ %i.dc, %bb.bh ]
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #24
   %i.de = load i32, ptr %2, align 8, !noalias !317 ; 2 uses
   %i.df = icmp sgt i32 %i.de, -1
@@ -680,11 +680,11 @@ bb.bo:                                            ; preds = %_ZNK11QModelIndex4d
   call void @_ZN8QVariantD1Ev(ptr noundef nonnull align 8 dead_on_return(32) dereferenceable_or_null(32) %3) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #24, !noalias !317
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #24, !noalias !317
-  %.pre152 = load ptr, ptr %16, align 8
+  %.pre152 = load ptr, ptr %16, align 16
   %.phi.trans.insert153 = getelementptr inbounds nuw i8, ptr %16, i64 8
   %.pre154 = load ptr, ptr %.phi.trans.insert153, align 8
   %.phi.trans.insert155 = getelementptr inbounds nuw i8, ptr %16, i64 16
-  %.pre156 = load i64, ptr %.phi.trans.insert155, align 8
+  %.pre156 = load i64, ptr %.phi.trans.insert155, align 16
   br label %_ZN16LuaDebuggerItems20rowColumnDisplayTextERK11QModelIndexi.exit
 
 bb.bp:                                            ; preds = %_ZNK11QModelIndex4dataEi.exit.i
@@ -699,28 +699,26 @@ _ZN16LuaDebuggerItems20rowColumnDisplayTextERK11QModelIndexi.exit: ; preds = %bb
   %i.dx = phi i64 [ %.pre156, %bb.bo ], [ 0, %bb.bi ]
   %i.dy = phi ptr [ %.pre154, %bb.bo ], [ null, %bb.bi ]
   %i.dz = phi ptr [ %.pre152, %bb.bo ], [ null, %bb.bi ]
-  %17 = load ptr, ptr %5, align 16                ; 3 uses
+  %17 = load <2 x ptr>, ptr %5, align 16
+  %18 = load ptr, ptr %5, align 16                ; 2 uses
   store ptr %i.dz, ptr %5, align 16
-  store ptr %17, ptr %16, align 8
-  %18 = getelementptr inbounds nuw i8, ptr %16, i64 8
-  %19 = load ptr, ptr %i.dd, align 8
   store ptr %i.dy, ptr %i.dd, align 8
-  store ptr %19, ptr %18, align 8
+  store <2 x ptr> %17, ptr %16, align 16
   %i.ea = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   %i.eb = getelementptr inbounds nuw i8, ptr %16, i64 16
   %i.ec = load i64, ptr %i.ea, align 16
   store i64 %i.dx, ptr %i.ea, align 16
-  store i64 %i.ec, ptr %i.eb, align 8
-  %.not.i.i.i125 = icmp eq ptr %17, null
+  store i64 %i.ec, ptr %i.eb, align 16
+  %.not.i.i.i125 = icmp eq ptr %18, null
   br i1 %.not.i.i.i125, label %_ZN7QStringD2Ev.exit128, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i126
 
 _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i126:   ; preds = %_ZN16LuaDebuggerItems20rowColumnDisplayTextERK11QModelIndexi.exit
-  %i.ed = atomicrmw add ptr %17, i32 -1 acq_rel, align 4
+  %i.ed = atomicrmw add ptr %18, i32 -1 acq_rel, align 4
   %.not.i.i127 = icmp eq i32 %i.ed, 1
   br i1 %.not.i.i127, label %bb.bq, label %_ZN7QStringD2Ev.exit128
 
 bb.bq:                                            ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i126
-  %i.ee = load ptr, ptr %16, align 8
+  %i.ee = load ptr, ptr %16, align 16
   call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.ee, i64 noundef 2, i64 noundef 8) #24
   br label %_ZN7QStringD2Ev.exit128
 

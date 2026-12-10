@@ -205,15 +205,17 @@ bb.l:                                             ; preds = %.loopexit174.i
 
 .outer.split.i:                                   ; preds = %.loopexit173.i, %.outer.backedge.i
   %.3142.ph192.i = phi i32 [ %.3142.ph.be.i, %.outer.backedge.i ], [ %.2141.fr.i, %.loopexit173.i ] ; 2 uses
-  %.promoted193.i = load ptr, ptr %i.d, align 8   ; 2 uses
+  %.promoted193.i = load ptr, ptr %i.d, align 8   ; 3 uses
   %i.jv = icmp ult ptr %.promoted193.i, %i.ae
   br i1 %i.jv, label %.lr.ph751, label %.loopexit171.split.i
 
 bb.m:                                             ; preds = %bb.n
   %i.jw = icmp ult ptr %i.jy, %i.ae
+  %indvar.next = add i32 %indvar, 1
   br i1 %i.jw, label %.lr.ph751, label %.loopexit171.split.i
 
 .lr.ph751:                                        ; preds = %.outer.split.i, %bb.m
+  %indvar = phi i32 [ %indvar.next, %bb.m ], [ 0, %.outer.split.i ] ; 3 uses
   %i.jx = phi ptr [ %i.jy, %bb.m ], [ %.promoted193.i, %.outer.split.i ] ; 2 uses
   %i.jy = getelementptr inbounds nuw i8, ptr %i.jx, i64 1 ; 4 uses
   store ptr %i.jy, ptr %i.d, align 8
@@ -250,7 +252,7 @@ bb.o:                                             ; preds = %bb.n
 .loopexit172.i:                                   ; preds = %bb.n, %bb.o
   %i.kk = load ptr, ptr %i.f, align 8
   %.not161.i = icmp ne ptr %i.kk, null
-  %i.kl = ptrtoint ptr %i.jy to i64               ; 2 uses
+  %i.kl = ptrtoint ptr %i.jy to i64
   %i.km = ptrtoint ptr %.2146.i to i64            ; 2 uses
   %i.kn = sub i64 %i.kl, %i.km
   %i.ko = trunc i64 %i.kn to i32                  ; 3 uses
@@ -259,13 +261,12 @@ bb.o:                                             ; preds = %bb.n
   br i1 %or.cond210.i, label %.lr.ph200.i.preheader, label %.loopexit170.i
 
 .lr.ph200.i.preheader:                            ; preds = %.loopexit172.i
-  %2 = trunc i64 %i.kl to i32                     ; 2 uses
+  %.promoted193.i854855 = ptrtoaddr ptr %.promoted193.i to i64
   %i.kq = trunc i64 %i.km to i32                  ; 2 uses
-  %3 = xor i32 %i.kq, -1
-  %4 = add i32 %3, %2
-  %i.kr = add i32 %2, -2
-  %5 = sub i32 %i.kr, %i.kq
-  %xtraiter = and i32 %4, 3                       ; 2 uses
+  %2 = trunc i64 %.promoted193.i854855 to i32     ; 2 uses
+  %3 = sub i32 %2, %i.kq
+  %i.kr = add i32 %indvar, %3
+  %xtraiter = and i32 %i.kr, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i32 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph200.i.prol.loopexit, label %.lr.ph200.i.prol
 
@@ -287,7 +288,9 @@ bb.o:                                             ; preds = %bb.n
   %.0133199.i.unr = phi i32 [ %i.ko, %.lr.ph200.i.preheader ], [ %i.ks, %.lr.ph200.i.prol ]
   %.4198.i.unr = phi i32 [ %.3.i, %.lr.ph200.i.preheader ], [ %i.kt, %.lr.ph200.i.prol ]
   %.lcssa766.unr = phi i32 [ poison, %.lr.ph200.i.preheader ], [ %i.kt, %.lr.ph200.i.prol ]
-  %6 = icmp ult i32 %5, 3
+  %4 = add i32 %indvar, %2
+  %5 = sub i32 %i.kq, %4
+  %6 = icmp ugt i32 %5, -4
   br i1 %6, label %.loopexit170.i, label %.lr.ph200.i
 
 .lr.ph200.i:                                      ; preds = %.lr.ph200.i.prol.loopexit, %.lr.ph200.i

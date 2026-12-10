@@ -205,10 +205,10 @@ bb.a:
   %i.f = alloca [160 x i8], align 16              ; 5 uses
   %i.g = alloca [32 x i8], align 8                ; 4 uses
   %i.h = alloca [8 x i8], align 8                 ; 4 uses
-  %i.i = alloca [16 x i8], align 8                ; 9 uses
+  %i.i = alloca [16 x i8], align 16               ; 9 uses
   %i.j = alloca [32 x i8], align 8                ; 4 uses
   %i.k = alloca [32 x i8], align 8                ; 6 uses
-  %i.l = alloca [160 x i8], align 16              ; 28 uses
+  %i.l = alloca [160 x i8], align 16              ; 27 uses
   %i.m = alloca [8 x i8], align 8                 ; 4 uses
   %i.n = alloca [72 x i8], align 8                ; 7 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !117236), !dbg !117274
@@ -389,12 +389,9 @@ _RNvMNtNtCs1LHh8CLbVkQ_11polars_core5frame6columnNtB2_6Column24into_materialized
   br i1 %i.ap, label %bb.q, label %bb.p, !dbg !117339
 
 bb.p:                                             ; preds = %_RNvMNtNtCs1LHh8CLbVkQ_11polars_core5frame6columnNtB2_6Column24into_materialized_series.exit.i.i
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.l, i64 16, !dbg !117332
-  %4 = load ptr, ptr %.sroa.0.0.i.i.i, align 8, !dbg !117340, !noalias !117239, !nonnull !2536, !noundef !2536
-  %5 = load ptr, ptr %i.aq, align 16, !dbg !117340, !noalias !117239, !nonnull !2536, !align !2694, !noundef !2536
-  store ptr %4, ptr %i.i, align 8, !dbg !117341, !noalias !117239
-  %6 = getelementptr inbounds nuw i8, ptr %i.i, i64 8, !dbg !117341 ; 2 uses
-  store ptr %5, ptr %6, align 8, !dbg !117341, !noalias !117239
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.i, i64 8, !dbg !117340
+  %4 = load <2 x ptr>, ptr %.sroa.0.0.i.i.i, align 8, !dbg !117341, !noalias !117239
+  store <2 x ptr> %4, ptr %i.i, align 16, !dbg !117340, !noalias !117239
   %i.ar = invoke noundef nonnull align 8 ptr @_RNvMs1_NtCs1LHh8CLbVkQ_11polars_core6seriesNtB5_6Series10chunks_mut(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.i)
           to label %bb.s unwind label %.thread104.i.i, !dbg !117342, !noalias !117240 ; 2 uses
 
@@ -517,8 +514,8 @@ _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc5boxed3Box
 
 bb.ae:                                            ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc5boxed3BoxDNtNtCs8774dFTUdNv_12polars_arrow5array5ArrayEL_EECskY9G75ZWc4U_11polars_expr.exit.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !dbg !117372, !noalias !117239
-  %i.bw = load ptr, ptr %i.i, align 8, !dbg !117372, !noalias !117239, !nonnull !2536, !noundef !2536
-  %i.bx = load ptr, ptr %6, align 8, !dbg !117372, !noalias !117239, !nonnull !2536, !align !2694, !noundef !2536
+  %i.bw = load ptr, ptr %i.i, align 16, !dbg !117372, !noalias !117239, !nonnull !2536, !noundef !2536
+  %i.bx = load ptr, ptr %i.aq, align 8, !dbg !117372, !noalias !117239, !nonnull !2536, !align !2694, !noundef !2536
   invoke fastcc void @_RNvXs1_NtNtCs1LHh8CLbVkQ_11polars_core5frame6columnNtB5_6ColumnINtNtCscgRAwXFJnXP_4core7convert4FromNtNtB9_6series6SeriesE4from(ptr noalias noundef align 16 captures(none) dereferenceable(160) %i.f, ptr noundef nonnull %i.bw, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(896) %i.bx)
           to label %bb.af unwind label %bb.r, !dbg !117373, !noalias !117240
 
@@ -579,7 +576,7 @@ bb.ak:                                            ; preds = %.thread.i.i, %bb.al
   call void @llvm.experimental.noalias.scope.decl(metadata !117269), !dbg !117344
   call void @llvm.experimental.noalias.scope.decl(metadata !117270), !dbg !117390
   call void @llvm.experimental.noalias.scope.decl(metadata !117271), !dbg !117391
-  %i.cg = load ptr, ptr %i.i, align 8, !dbg !117392, !alias.scope !117272, !noalias !117239, !nonnull !2536, !noundef !2536
+  %i.cg = load ptr, ptr %i.i, align 16, !dbg !117392, !alias.scope !117272, !noalias !117239, !nonnull !2536, !noundef !2536
   %i.ch = atomicrmw add ptr %i.cg, i64 -1 release, align 8, !dbg !117393, !noalias !117273
   %i.ci = icmp eq i64 %i.ch, 1, !dbg !117394
   br i1 %i.ci, label %bb.al, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECskY9G75ZWc4U_11polars_expr.exit.i.i, !dbg !117394
@@ -982,8 +979,8 @@ begin_hunk_1_@llvm.umax.i8
 !117337 = !DILocation(line: 0, scope: !117110, inlinedAt: !117111)
 !117338 = !DILocation(line: 3937, column: 24, scope: !117133, inlinedAt: !117136)
 !117339 = !DILocation(line: 2411, column: 12, scope: !117137, inlinedAt: !117130)
-!117340 = !DILocation(line: 2415, column: 38, scope: !117137, inlinedAt: !117130)
-!117341 = !DILocation(line: 148, column: 10, scope: !117128, inlinedAt: !117129)
+!117340 = !DILocation(line: 148, column: 10, scope: !117128, inlinedAt: !117129)
+!117341 = !DILocation(line: 2415, column: 38, scope: !117137, inlinedAt: !117130)
 !117342 = !DILocation(line: 53, column: 38, scope: !117138, inlinedAt: !117049)
 !117343 = !DILocation(line: 2412, column: 13, scope: !117137, inlinedAt: !117130)
 !117344 = !DILocation(line: 60, column: 5, scope: !117107, inlinedAt: !117049)

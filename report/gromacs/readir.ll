@@ -205,7 +205,7 @@ bb.a:
   %i.p = alloca i64, align 8                      ; 5 uses
   %i.q = alloca ptr, align 8                      ; 3 uses
   %i.r = alloca ptr, align 8                      ; 4 uses
-  %i.s = alloca [2 x [6 x double]], align 16      ; 43 uses
+  %i.s = alloca [2 x [6 x double]], align 16      ; 42 uses
   %i.t = alloca [4096 x i8], align 16             ; 27 uses
   %i.u = alloca [2 x ptr], align 16               ; 6 uses
   %29 = alloca %"class.gmx::TextInputFile", align 8 ; 7 uses
@@ -608,16 +608,15 @@ bb.xf:                                            ; preds = %.preheader1604.1.th
   %i.cag = getelementptr inbounds nuw i8, ptr %3, i64 256 ; 3 uses
   %i.cah = getelementptr inbounds nuw i8, ptr %3, i64 224
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.cah, i8 0, i64 64, i1 false), !tbaa !149
-  %i.cai = load double, ptr %i.cae, align 8, !tbaa !186
-  %94 = fptrunc double %i.cai to float
-  store float %94, ptr %i.caf, align 4, !tbaa !149
-  %95 = load double, ptr %i.s, align 16, !tbaa !186
-  %96 = getelementptr inbounds nuw i8, ptr %i.s, i64 56
-  %97 = load double, ptr %96, align 8, !tbaa !186
-  %98 = fptrunc double %97 to float
+  %i.cai = load double, ptr %i.s, align 16, !tbaa !186
+  %94 = load <2 x double>, ptr %i.cae, align 8, !tbaa !186
+  %95 = fptrunc <2 x double> %94 to <2 x float>   ; 2 uses
+  %96 = extractelement <2 x float> %95, i64 0
+  store float %96, ptr %i.caf, align 4, !tbaa !149
   %i.caj = getelementptr inbounds nuw i8, ptr %3, i64 232
   %i.cak = getelementptr inbounds nuw i8, ptr %3, i64 236
-  store float %98, ptr %i.cak, align 4, !tbaa !149
+  %97 = extractelement <2 x float> %95, i64 1
+  store float %97, ptr %i.cak, align 4, !tbaa !149
   %i.cal = getelementptr inbounds nuw i8, ptr %i.s, i64 8 ; 2 uses
   %i.cam = getelementptr inbounds nuw i8, ptr %3, i64 268 ; 3 uses
   %i.can = getelementptr inbounds nuw i8, ptr %3, i64 272 ; 2 uses
@@ -625,7 +624,7 @@ bb.xf:                                            ; preds = %.preheader1604.1.th
   %i.cap = load <2 x double>, ptr %i.cao, align 16
   %i.caq = getelementptr inbounds nuw i8, ptr %3, i64 244
   %i.car = getelementptr inbounds nuw i8, ptr %3, i64 252
-  %i.cas = insertelement <2 x double> %i.cap, double %95, i64 1
+  %i.cas = insertelement <2 x double> %i.cap, double %i.cai, i64 1
   %i.cat = fptrunc <2 x double> %i.cas to <2 x float>
   store <2 x float> %i.cat, ptr %i.car, align 4, !tbaa !149
   %i.cau = getelementptr inbounds nuw i8, ptr %i.s, i64 16

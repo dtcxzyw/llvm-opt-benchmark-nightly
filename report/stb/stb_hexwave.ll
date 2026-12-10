@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %bb.h, %.loopexit
   %i.dt = phi i1 [ false, %bb.h ], [ true, %.loopexit ] ; 4 uses
   %brmerge = select i1 %i.dt, i1 true, i1 %i.dd
   %..mux = select i1 %i.dt, i32 %., i32 %i.de     ; 2 uses
-  %.mux = select i1 %i.dt, ptr %i.a, ptr %0       ; 11 uses
+  %.mux = select i1 %i.dt, ptr %i.a, ptr %0       ; 10 uses
   br i1 %brmerge, label %.preheader205, label %.loopexit
 
 .preheader205:                                    ; preds = %bb.i
@@ -484,7 +484,7 @@ hex_blep.exit.thread268:                          ; preds = %bb.t
   br i1 %exitcond.not.i.i154.1, label %hex_blep.exit.thread, label %.lr.ph.i.i151, !llvm.loop !80
 
 hex_blep.exit.thread:                             ; preds = %.lr.ph.i.i151.prol.loopexit, %.lr.ph.i.i151, %middle.block458
-  %i.in = getelementptr inbounds [4 x i8], ptr %.mux, i64 %i.ft
+  %i.in = getelementptr [4 x i8], ptr %.mux, i64 %i.ft
   %i.io = getelementptr inbounds nuw i8, ptr %i.ew, i64 8
   %i.ip = load float, ptr %i.io, align 4, !tbaa !33
   %i.iq = getelementptr inbounds nuw i8, ptr %i.fr, i64 8
@@ -509,7 +509,7 @@ hex_blep.exit:                                    ; preds = %._crit_edge
   %.pre241 = sitofp i32 %.pre230 to float
   %.pre243 = fneg float %.pre241
   %.pre245 = tail call float @llvm.fmuladd.f32(float %.pre224, float %i.em, float %.pre243)
-  %i.iw = getelementptr inbounds [4 x i8], ptr %.mux, i64 %i.ft ; 2 uses
+  %i.iw = getelementptr [4 x i8], ptr %.mux, i64 %i.ft ; 2 uses
   %i.ix = getelementptr inbounds nuw i8, ptr %i.ew, i64 8
   %i.iy = load float, ptr %i.ix, align 4, !tbaa !33
   %i.iz = getelementptr inbounds nuw i8, ptr %i.fr, i64 8
@@ -524,21 +524,20 @@ hex_blep.exit:                                    ; preds = %._crit_edge
   %i.jf = phi ptr [ %i.iv, %hex_blep.exit.thread ], [ %i.je, %hex_blep.exit ] ; 6 uses
   %i.jg = phi ptr [ %i.iu, %hex_blep.exit.thread ], [ %i.jd, %hex_blep.exit ] ; 6 uses
   %.pn = phi float [ %i.is, %hex_blep.exit.thread ], [ %i.jb, %hex_blep.exit ]
-  %i.jh = phi ptr [ %i.in, %hex_blep.exit.thread ], [ %i.iw, %hex_blep.exit ] ; 3 uses
+  %i.jh = phi ptr [ %i.in, %hex_blep.exit.thread ], [ %i.iw, %hex_blep.exit ] ; 5 uses
   %.pre-phi246267 = phi float [ %i.go, %hex_blep.exit.thread ], [ %.pre245, %hex_blep.exit ] ; 4 uses
   %i.ji = fmul float %i.e, %.pn                   ; 4 uses
   br i1 %min.iters.check393, label %.lr.ph.i.i158.preheader477, label %vector.memcheck394
 
 vector.memcheck394:                               ; preds = %.lr.ph.i.i158.preheader
-  %i.jj = shl nsw i64 %i.ft, 2                    ; 2 uses
-  %5 = getelementptr i8, ptr %.mux, i64 %i.jj     ; 2 uses
+  %i.jj = shl nsw i64 %i.ft, 2
   %i.jk = getelementptr i8, ptr %scevgep, i64 %i.jj ; 2 uses
   %i.jl = getelementptr i8, ptr %i.jf, i64 %i.ep
   %i.jm = getelementptr i8, ptr %i.jg, i64 %i.ep
-  %bound0395 = icmp ult ptr %5, %i.jl
+  %bound0395 = icmp ult ptr %i.jh, %i.jl
   %bound1396 = icmp ult ptr %i.jf, %i.jk
   %found.conflict397 = and i1 %bound0395, %bound1396
-  %bound0398 = icmp ult ptr %5, %i.jm
+  %bound0398 = icmp ult ptr %i.jh, %i.jm
   %bound1399 = icmp ult ptr %i.jg, %i.jk
   %found.conflict400 = and i1 %bound0398, %bound1399
   %conflict.rdx401 = or i1 %found.conflict397, %found.conflict400

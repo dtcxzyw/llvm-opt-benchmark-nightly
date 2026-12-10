@@ -205,19 +205,14 @@ bb.by:                                            ; preds = %bb.bx, %_RINvNtCskK
   %i.ji = phi ptr [ %i.iu, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvMs4_NtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm8instance9allocatorDNtBJ_17InstanceAllocatorEL_17allocate_memories0ECs7gfv9tzbXmh_6yara_x.exit.thread240.i ], [ %.phi.trans.insert197.i, %bb.bx ]
   %i.jj = phi ptr [ %i.it, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvMs4_NtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm8instance9allocatorDNtBJ_17InstanceAllocatorEL_17allocate_memories0ECs7gfv9tzbXmh_6yara_x.exit.thread240.i ], [ %i.jb, %bb.bx ] ; 2 uses
   %i.jk = getelementptr inbounds nuw i8, ptr %1, i64 512
-  %3 = load ptr, ptr %i.jj, align 8, !noalias !2451, !nonnull !4, !noundef !4
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 488
-  store ptr %3, ptr %i.jk, align 8, !noalias !2451
-  %i.jl = getelementptr inbounds nuw i8, ptr %1, i64 520
-  %i.jm = getelementptr inbounds nuw i8, ptr %1, i64 496
-  %5 = load ptr, ptr %i.jm, align 8, !noalias !2451, !nonnull !4, !align !15, !noundef !4
-  %i.jn = load <2 x ptr>, ptr %4, align 8, !noalias !2451
+  %3 = load <2 x ptr>, ptr %i.jj, align 8, !noalias !2451
+  store <2 x ptr> %3, ptr %i.jk, align 8, !noalias !2451
+  %i.jl = getelementptr inbounds nuw i8, ptr %1, i64 528
+  %i.jm = getelementptr inbounds nuw i8, ptr %1, i64 496 ; 2 uses
+  %i.jn = load <2 x ptr>, ptr %i.jm, align 8, !noalias !2451
+  %i.jo = load ptr, ptr %i.jm, align 8, !noalias !2451, !nonnull !4, !align !15, !noundef !4
   store <2 x ptr> %i.jn, ptr %i.jl, align 8, !noalias !2451
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 536
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 504
-  %i.jo = load ptr, ptr %7, align 8, !noalias !2451, !nonnull !4, !align !15, !noundef !4
-  store ptr %i.jo, ptr %6, align 8, !noalias !2451
-  %i.jp = load ptr, ptr %5, align 8, !nonnull !4, !align !15, !noundef !4 ; 2 uses
+  %i.jp = load ptr, ptr %i.jo, align 8, !nonnull !4, !align !15, !noundef !4 ; 2 uses
   %i.jq = getelementptr inbounds nuw i8, ptr %1, i64 544
   %.val.i106.i = load i64, ptr %i.jp, align 8, !range !14, !noundef !4
   %i.jr = getelementptr i8, ptr %i.jp, i64 8

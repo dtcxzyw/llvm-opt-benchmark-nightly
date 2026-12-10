@@ -204,17 +204,14 @@ bb.b:                                             ; preds = %_ZN17QArrayDataPoin
   br label %_ZN5QListIdED2Ev.exit
 
 _ZN5QListIdED2Ev.exit:                            ; preds = %_ZNK4QMapIdjE4keysEv.exit.thread, %_ZNK4QMapIdjE4keysEv.exit, %_ZNK5QListIdE8toVectorEv.exit, %_ZN17QArrayDataPointerIdE5derefEv.exit.i.i, %bb.b
-  %i.l = phi ptr [ %i.f, %bb.b ], [ %i.f, %_ZNK5QListIdE8toVectorEv.exit ], [ %i.f, %_ZN17QArrayDataPointerIdE5derefEv.exit.i.i ], [ %i.d, %_ZNK4QMapIdjE4keysEv.exit.thread ], [ %i.f, %_ZNK4QMapIdjE4keysEv.exit ] ; 2 uses
+  %i.l = phi ptr [ %i.f, %bb.b ], [ %i.f, %_ZNK5QListIdE8toVectorEv.exit ], [ %i.f, %_ZN17QArrayDataPointerIdE5derefEv.exit.i.i ], [ %i.d, %_ZNK4QMapIdjE4keysEv.exit.thread ], [ %i.f, %_ZNK4QMapIdjE4keysEv.exit ]
   %i.m = phi ptr [ %i.h, %bb.b ], [ %i.h, %_ZNK5QListIdE8toVectorEv.exit ], [ %i.h, %_ZN17QArrayDataPointerIdE5derefEv.exit.i.i ], [ %i.e, %_ZNK4QMapIdjE4keysEv.exit.thread ], [ %i.h, %_ZNK4QMapIdjE4keysEv.exit ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #26
   br i1 %2, label %.thread, label %bb.c
 
 .thread:                                          ; preds = %_ZN5QListIdED2Ev.exit
-  %5 = load ptr, ptr %3, align 16
-  store ptr %5, ptr %0, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %7 = load ptr, ptr %i.l, align 8
-  store ptr %7, ptr %6, align 8
+  %5 = load <2 x ptr>, ptr %3, align 16
+  store <2 x ptr> %5, ptr %0, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.o = load i64, ptr %i.m, align 8
   store i64 %i.o, ptr %i.n, align 8

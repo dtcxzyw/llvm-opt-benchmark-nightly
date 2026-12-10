@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %.fr111163 = ptrtoaddr ptr %.fr111 to i64       ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 1640
   %i.j = load i64, ptr %i.i, align 8, !tbaa !145
-  %.fr113 = freeze i64 %i.j                       ; 49 uses
+  %.fr113 = freeze i64 %i.j                       ; 50 uses
   %.not15.i = icmp eq ptr %.fr111, null
   %i.k = icmp slt i64 %.fr113, 1                  ; 7 uses
   %i.l = shl nuw i64 %.fr113, 3                   ; 9 uses
@@ -282,7 +282,10 @@ _ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit24.us.us.1: ; preds = %.lr.ph23.prehea
   br i1 %i.q, label %.lr.ph.split.us.split.split, label %.lr.ph.split.us.split.split.us.preheader
 
 .lr.ph.split.us.split.split.us.preheader:         ; preds = %.lr.ph.split.us.split
+  %3 = shl i64 %.fr113, 3
+  %4 = sub i64 %3, %.fr112155
   %min.iters.check245 = icmp ult i64 %.fr, 4
+  %invariant.op335 = add i64 %4, -1
   %n.vec249 = and i64 %.fr, 9223372036854775804   ; 4 uses
   %i.x = shl i64 %n.vec249, 3                     ; 2 uses
   %i.y = getelementptr i8, ptr %.fr112, i64 %i.x
@@ -291,7 +294,8 @@ _ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit24.us.us.1: ; preds = %.lr.ph23.prehea
 
 .lr.ph.split.us.split.split.us:                   ; preds = %.lr.ph.split.us.split.split.us.preheader, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit24.us.us93
   %.026.us.us86 = phi i64 [ %i.br, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit24.us.us93 ], [ 0, %.lr.ph.split.us.split.split.us.preheader ]
-  %.01325.us.us87 = phi ptr [ %i.bq, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit24.us.us93 ], [ %i.b, %.lr.ph.split.us.split.split.us.preheader ] ; 6 uses
+  %.01325.us.us87 = phi ptr [ %i.bq, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit24.us.us93 ], [ %i.b, %.lr.ph.split.us.split.split.us.preheader ] ; 7 uses
+  %.01325.us.us87245 = ptrtoaddr ptr %.01325.us.us87 to i64
   %.not.i.us.us88 = icmp eq ptr %.01325.us.us87, null ; 2 uses
   %brmerge108 = or i1 %.not.i.us.us88, %i.k
   br i1 %brmerge108, label %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.us.us91, label %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.us.us91.thread
@@ -306,11 +310,10 @@ _ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.us.us91: ; preds = %.lr.ph.split.us.s
   br i1 %.not.i.us.us88, label %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit24.us.us93, label %.lr.ph.i17.us.us.preheader
 
 .lr.ph.i17.us.us.preheader:                       ; preds = %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.us.us91.thread, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.us.us91
-  %i.ab = phi ptr [ %i.z, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.us.us91.thread ], [ %i.aa, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.us.us91 ] ; 5 uses
-  %3 = ptrtoaddr ptr %i.ab to i64
-  %4 = sub i64 %.fr112155, %3
-  %diff.check247 = icmp ugt i64 %4, -32
-  %or.cond = select i1 %min.iters.check245, i1 true, i1 %diff.check247
+  %i.ab = phi ptr [ %i.z, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.us.us91.thread ], [ %i.aa, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.us.us91 ] ; 4 uses
+  %.reass336 = add i64 %.01325.us.us87245, %invariant.op335
+  %diff.check249 = icmp ult i64 %.reass336, 31
+  %or.cond = or i1 %min.iters.check245, %diff.check249
   br i1 %or.cond, label %.lr.ph.i17.us.us.preheader264, label %vector.ph248
 
 vector.ph248:                                     ; preds = %.lr.ph.i17.us.us.preheader
@@ -338,9 +341,9 @@ middle.block257:                                  ; preds = %vector.body250
   br i1 %cmp.n258, label %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit24.us.us93, label %.lr.ph.i17.us.us.preheader264
 
 .lr.ph.i17.us.us.preheader264:                    ; preds = %.lr.ph.i17.us.us.preheader, %middle.block257
-  %.020.i18.us.us.ph = phi i64 [ 0, %.lr.ph.i17.us.us.preheader ], [ %n.vec249, %middle.block257 ] ; 4 uses
-  %.01019.i19.us.us.ph = phi ptr [ %i.ab, %.lr.ph.i17.us.us.preheader ], [ %i.ad, %middle.block257 ] ; 2 uses
-  %.01218.i20.us.us.ph = phi ptr [ %.fr112, %.lr.ph.i17.us.us.preheader ], [ %i.y, %middle.block257 ] ; 2 uses
+  %.020.i18.us.us.ph = phi i64 [ %n.vec249, %middle.block257 ], [ 0, %.lr.ph.i17.us.us.preheader ] ; 4 uses
+  %.01019.i19.us.us.ph = phi ptr [ %i.ad, %middle.block257 ], [ %i.ab, %.lr.ph.i17.us.us.preheader ] ; 2 uses
+  %.01218.i20.us.us.ph = phi ptr [ %i.y, %middle.block257 ], [ %.fr112, %.lr.ph.i17.us.us.preheader ] ; 2 uses
   %i.aj = sub nsw i64 %.fr, %.020.i18.us.us.ph
   %xtraiter291 = and i64 %i.aj, 7                 ; 2 uses
   %lcmp.mod292.not = icmp eq i64 %xtraiter291, 0

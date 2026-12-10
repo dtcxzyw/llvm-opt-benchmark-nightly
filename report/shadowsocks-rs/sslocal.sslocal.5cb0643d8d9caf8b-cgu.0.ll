@@ -205,21 +205,17 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %.thread, %bb.i
   %i.bv = phi ptr [ %i.ba, %.thread ], [ %i.bu, %bb.i ]
   %i.bw = phi ptr [ %i.az, %.thread ], [ %i.bt, %bb.i ] ; 2 uses
-  %2 = load ptr, ptr %i.bw, align 8, !noalias !67050, !nonnull !145, !noundef !145
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %4 = load ptr, ptr %3, align 16, !noalias !67050, !nonnull !145, !align !153, !noundef !145
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 216
   %i.by = load ptr, ptr %i.bx, align 8, !noalias !67050, !nonnull !145, !align !153, !noundef !145
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.ca = load ptr, ptr %i.bz, align 16, !noalias !67050, !nonnull !145, !align !153, !noundef !145
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.02.i), !noalias !67050
-  call void @_RNvXs9_NtNtCslxdWNweD0x2_11shadowsocks5relay6socks5NtB5_7AddressINtNtCsf3Ta7LF998c_4core7convert4FromRBN_E4from(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %.sroa.02.i, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.by) #52, !noalias !67050
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 232
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.cb, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.02.i, i64 40, i1 false), !noalias !67050
   %.sroa.63.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 272
-  store ptr %2, ptr %.sroa.63.0..sroa_idx.i, align 16, !noalias !67050
-  %.sroa.74.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 280
-  store ptr %4, ptr %.sroa.74.0..sroa_idx.i, align 8, !noalias !67050
+  %2 = load <2 x ptr>, ptr %i.bw, align 8, !noalias !67050
+  call void @_RNvXs9_NtNtCslxdWNweD0x2_11shadowsocks5relay6socks5NtB5_7AddressINtNtCsf3Ta7LF998c_4core7convert4FromRBN_E4from(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %.sroa.02.i, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.by) #52, !noalias !67050
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.cb, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.02.i, i64 40, i1 false), !noalias !67050
+  store <2 x ptr> %2, ptr %.sroa.63.0..sroa_idx.i, align 16, !noalias !67050
   %.sroa.85.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 288
   store ptr %i.ca, ptr %.sroa.85.0..sroa_idx.i, align 16, !noalias !67050
   %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 400

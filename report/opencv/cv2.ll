@@ -205,7 +205,7 @@ bb.a:
 define internal noundef ptr @_ZL45pyopencv_cv_cuda_cuda_BufferPool_getAllocatorP7_objectS0_S0_(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, ptr noundef %2) #0 personality ptr @__gxx_personality_v0 {
 bb.a:
   %3 = alloca %"struct.cv::Ptr.2031", align 16    ; 7 uses
-  %4 = alloca %"struct.cv::Ptr.99", align 8       ; 13 uses
+  %4 = alloca %"struct.cv::Ptr.99", align 16      ; 13 uses
   %i.a = getelementptr i8, ptr %0, i64 8
   %.val.i = load ptr, ptr %i.a, align 8, !tbaa !1469 ; 2 uses
   %.not.i.i = icmp eq ptr %.val.i, @_ZL32pyopencv_cuda_BufferPool_TypeXXX
@@ -249,7 +249,7 @@ bb.e:                                             ; preds = %bb.c
 
 _ZN2cv3PtrINS_4cuda10BufferPoolEEC2ERKS3_.exit:   ; preds = %bb.b, %bb.d, %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #37
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, i8 0, i64 16, i1 false), !tbaa !788
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %4, i8 0, i64 16, i1 false), !tbaa !788
   %i.n = invoke i64 @PyObject_Size(ptr noundef %1)
           to label %bb.f unwind label %bb.al
 
@@ -292,19 +292,19 @@ _ZNK2cv4cuda10BufferPool12getAllocatorEv.exit.thread51: ; preds = %bb.k
   %i.z = load i32, ptr %i.w, align 4, !tbaa !798, !noalias !10038
   %i.aa = add nsw i32 %i.z, 1
   store i32 %i.aa, ptr %i.w, align 4, !tbaa !798, !noalias !10038
-  store ptr %i.t, ptr %4, align 8, !tbaa !1411
+  store ptr %i.t, ptr %4, align 16, !tbaa !1411
   br label %bb.l
 
 _ZNK2cv4cuda10BufferPool12getAllocatorEv.exit:    ; preds = %bb.k
   %i.ab = atomicrmw volatile add ptr %i.w, i32 1 acq_rel, align 4, !noalias !10038 ; 0 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %4, i64 8
   %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !791 ; 2 uses
-  store ptr %i.t, ptr %4, align 8, !tbaa !1411
+  store ptr %i.t, ptr %4, align 16, !tbaa !1411
   %.not.i.i.i.i25 = icmp eq ptr %i.v, %.pre
   br i1 %.not.i.i.i.i25, label %_ZN2cv3PtrINS_4cuda6GpuMat9AllocatorEEaSERKS4_.exit, label %bb.l
 
 _ZNK2cv4cuda10BufferPool12getAllocatorEv.exit.thread: ; preds = %_ZN14PyAllowThreadsC2Ev.exit
-  store ptr %i.t, ptr %4, align 8, !tbaa !1411
+  store ptr %i.t, ptr %4, align 16, !tbaa !1411
   %i.ac = getelementptr inbounds nuw i8, ptr %4, i64 8
   br label %_ZNSt12__shared_ptrIN2cv4cuda6GpuMat9AllocatorELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
 
@@ -436,20 +436,18 @@ bb.z:                                             ; preds = %_ZNSt12__shared_ptr
 
 _ZN14PyAllowThreadsD2Ev.exit:                     ; preds = %_ZNSt12__shared_ptrIN2cv4cuda6GpuMat9AllocatorELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
   %i.bq = invoke ptr @_PyObject_New(ptr noundef nonnull @_ZL38pyopencv_cuda_GpuMat_Allocator_TypeXXX)
-          to label %.noexc unwind label %bb.al    ; 5 uses
+          to label %.noexc unwind label %bb.al    ; 4 uses
 
 .noexc:                                           ; preds = %_ZN14PyAllowThreadsD2Ev.exit
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 16
-  %i.bs = load ptr, ptr %4, align 8, !tbaa !1411
-  store ptr %i.bs, ptr %i.br, align 8, !tbaa !1411
-  %5 = getelementptr inbounds nuw i8, ptr %i.bq, i64 24
-  %6 = load ptr, ptr %i.bn, align 8, !tbaa !791   ; 3 uses
-  store ptr %6, ptr %5, align 8, !tbaa !791
-  %.not.i.i.i.i.i.i.i = icmp eq ptr %6, null
+  %i.bs = load ptr, ptr %i.bn, align 8, !tbaa !791 ; 2 uses
+  %5 = load <2 x ptr>, ptr %4, align 16, !tbaa !788
+  store <2 x ptr> %5, ptr %i.br, align 8, !tbaa !788
+  %.not.i.i.i.i.i.i.i = icmp eq ptr %i.bs, null
   br i1 %.not.i.i.i.i.i.i.i, label %_Z13pyopencv_fromIN2cv3PtrINS0_4cuda6GpuMat9AllocatorEEEEP7_objectRKT_.exit, label %bb.aa
 
 bb.aa:                                            ; preds = %.noexc
-  %i.bt = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
+  %i.bt = getelementptr inbounds nuw i8, ptr %i.bs, i64 8 ; 3 uses
   %i.bu = load i8, ptr @__libc_single_threaded, align 1, !tbaa !797
   %.not.i.i.i.i.i.i.i.i = icmp eq i8 %i.bu, 0
   br i1 %.not.i.i.i.i.i.i.i.i, label %bb.ac, label %bb.ab

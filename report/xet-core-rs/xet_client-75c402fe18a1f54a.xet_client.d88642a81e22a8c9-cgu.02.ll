@@ -204,7 +204,7 @@ bb.bp:                                            ; preds = %bb.bn
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.8.sroa.8.i.i, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.6150.0..sroa_idx.i.i, i64 48, i1 false), !noalias !2984
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %.sroa.8.sroa.9.i.i, ptr noundef nonnull align 8 dereferenceable(80) %.sroa.7151.0..sroa_idx.i.i, i64 80, i1 false), !noalias !2984
   %i.gc = getelementptr inbounds nuw i8, ptr %1, i64 488
-  %3 = load i64, ptr %i.gc, align 8, !noalias !2984, !noundef !8
+  %3 = load <2 x i64>, ptr %i.gc, align 8, !noalias !2984
   %i.gd = getelementptr inbounds nuw i8, ptr %1, i64 344
   store i8 0, ptr %i.gd, align 8, !noalias !2984
   br label %bb.bq
@@ -216,12 +216,10 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsUrhh0HcRih_5tokio4sync5mutex10M
           to label %bb.bb unwind label %bb.aa, !noalias !2989
 
 bb.bq:                                            ; preds = %bb.bp, %bb.be
-  %.sroa.8.sroa.0.0.i.i = phi i64 [ -1, %bb.be ], [ %.sroa.0149.0.copyload.i.i, %bb.bp ] ; 2 uses
-  %.sroa.05.0.i.i = phi i64 [ 0, %bb.be ], [ %3, %bb.bp ]
+  %.sroa.8.sroa.0.0.i.i = phi i64 [ -1, %bb.be ], [ %.sroa.0149.0.copyload.i.i, %bb.bp ]
+  %4 = phi <2 x i64> [ <i64 0, i64 -1>, %bb.be ], [ %3, %bb.bp ]
   %i.gf = getelementptr inbounds nuw i8, ptr %1, i64 184
-  store i64 %.sroa.05.0.i.i, ptr %i.gf, align 8, !noalias !2984
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 192
-  store i64 %.sroa.8.sroa.0.0.i.i, ptr %4, align 8, !noalias !2984
+  store <2 x i64> %4, ptr %i.gf, align 8, !noalias !2984
   %.sroa.8.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 200
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.8.sroa.8.0..sroa_idx.i.i, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.8.sroa.8.i.i, i64 48, i1 false), !noalias !2984
   %.sroa.8.sroa.9.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 248

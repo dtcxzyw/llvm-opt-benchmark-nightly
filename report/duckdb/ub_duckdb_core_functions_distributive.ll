@@ -205,7 +205,7 @@ bb.cw:                                            ; preds = %bb.ch, %bb.cb, %bb.
 define linkonce_odr void @_ZN6duckdb19BinaryAggregateHeapIddNS_8LessThanEE6InsertERNS_14ArenaAllocatorERKdS6_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(8) %3) local_unnamed_addr #0 comdat align 2 !guid !6629 {
 bb.a:
   %4 = alloca %"struct.std::pair.553", align 16   ; 6 uses
-  %5 = alloca %"struct.std::pair.553", align 16   ; 9 uses
+  %5 = alloca %"struct.std::pair.553", align 16   ; 7 uses
   %6 = alloca %"struct.std::pair.553", align 16   ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !1067 ; 5 uses
@@ -322,20 +322,17 @@ bb.g:                                             ; preds = %._crit_edge.i.i.i
   %i.be = load <2 x i64>, ptr %i.bc, align 8, !tbaa !632
   store <2 x i64> %i.be, ptr %i.bd, align 8, !tbaa !632
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 8
   store <2 x double> %i.ad, ptr %5, align 16
   br label %.lr.ph.i.i.preheader.i.i
 
 bb.h:                                             ; preds = %bb.g, %._crit_edge.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 8
   store <2 x double> %i.ad, ptr %5, align 16
   %.not.i.i = icmp eq i64 %.0.lcssa.i.i.i, 0
   %i.bf = bitcast <2 x double> %i.ad to <2 x i64>
   br i1 %.not.i.i, label %_ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i, label %.lr.ph.i.i.preheader.i.i
 
 .lr.ph.i.i.preheader.i.i:                         ; preds = %bb.h, %.thread.i.i
-  %9 = phi ptr [ %7, %.thread.i.i ], [ %8, %bb.h ]
   %.1.i14.i.i = phi i64 [ %i.bb, %.thread.i.i ], [ %.0.lcssa.i.i.i, %bb.h ]
   br label %.lr.ph.i.i.i.i
 
@@ -356,14 +353,12 @@ bb.i:                                             ; preds = %.lr.ph.i.i.i.i
 
 .critedge.loopexit.i.i.i.i:                       ; preds = %bb.i, %.lr.ph.i.i.i.i
   %.013.lcssa.ph.i.i.i.i = phi i64 [ %.01316.i.i.i.i, %.lr.ph.i.i.i.i ], [ 0, %bb.i ]
-  %i.bk = load <2 x i64>, ptr %5, align 16
-  %.pre20.i.i.i.i = load i64, ptr %9, align 8, !tbaa !632
-  %10 = insertelement <2 x i64> %i.bk, i64 %.pre20.i.i.i.i, i64 1
+  %i.bk = load <2 x i64>, ptr %5, align 16, !tbaa !632
   br label %_ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i
 
 _ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i: ; preds = %.critedge.loopexit.i.i.i.i, %bb.h
   %.013.lcssa.i.i.i.i = phi i64 [ 0, %bb.h ], [ %.013.lcssa.ph.i.i.i.i, %.critedge.loopexit.i.i.i.i ]
-  %i.bl = phi <2 x i64> [ %i.bf, %bb.h ], [ %10, %.critedge.loopexit.i.i.i.i ]
+  %i.bl = phi <2 x i64> [ %i.bf, %bb.h ], [ %i.bk, %.critedge.loopexit.i.i.i.i ]
   %i.bm = getelementptr inbounds [16 x i8], ptr %i.y, i64 %.013.lcssa.i.i.i.i
   store <2 x i64> %i.bl, ptr %i.bm, align 8, !tbaa !632
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
@@ -766,7 +761,7 @@ bb.cw:                                            ; preds = %bb.ch, %bb.cb, %bb.
 define linkonce_odr void @_ZN6duckdb19BinaryAggregateHeapIddNS_11GreaterThanEE6InsertERNS_14ArenaAllocatorERKdS6_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(8) %3) local_unnamed_addr #0 comdat align 2 !guid !8852 {
 bb.a:
   %4 = alloca %"struct.std::pair.553", align 16   ; 6 uses
-  %5 = alloca %"struct.std::pair.553", align 16   ; 9 uses
+  %5 = alloca %"struct.std::pair.553", align 16   ; 7 uses
   %6 = alloca %"struct.std::pair.553", align 16   ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !1313 ; 5 uses
@@ -883,20 +878,17 @@ bb.g:                                             ; preds = %._crit_edge.i.i.i
   %i.be = load <2 x i64>, ptr %i.bc, align 8, !tbaa !632
   store <2 x i64> %i.be, ptr %i.bd, align 8, !tbaa !632
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 8
   store <2 x double> %i.ad, ptr %5, align 16
   br label %.lr.ph.i.i.preheader.i.i
 
 bb.h:                                             ; preds = %bb.g, %._crit_edge.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 8
   store <2 x double> %i.ad, ptr %5, align 16
   %.not.i.i = icmp eq i64 %.0.lcssa.i.i.i, 0
   %i.bf = bitcast <2 x double> %i.ad to <2 x i64>
   br i1 %.not.i.i, label %_ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i, label %.lr.ph.i.i.preheader.i.i
 
 .lr.ph.i.i.preheader.i.i:                         ; preds = %bb.h, %.thread.i.i
-  %9 = phi ptr [ %7, %.thread.i.i ], [ %8, %bb.h ]
   %.1.i14.i.i = phi i64 [ %i.bb, %.thread.i.i ], [ %.0.lcssa.i.i.i, %bb.h ]
   br label %.lr.ph.i.i.i.i
 
@@ -917,14 +909,12 @@ bb.i:                                             ; preds = %.lr.ph.i.i.i.i
 
 .critedge.loopexit.i.i.i.i:                       ; preds = %bb.i, %.lr.ph.i.i.i.i
   %.013.lcssa.ph.i.i.i.i = phi i64 [ %.01316.i.i.i.i, %.lr.ph.i.i.i.i ], [ 0, %bb.i ]
-  %i.bk = load <2 x i64>, ptr %5, align 16
-  %.pre20.i.i.i.i = load i64, ptr %9, align 8, !tbaa !632
-  %10 = insertelement <2 x i64> %i.bk, i64 %.pre20.i.i.i.i, i64 1
+  %i.bk = load <2 x i64>, ptr %5, align 16, !tbaa !632
   br label %_ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i
 
 _ZSt10__pop_heapIPSt4pairIN6duckdb9HeapEntryIdEES3_EN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS4_SA_EEEEvT_SE_SE_RT0_.exit.i: ; preds = %.critedge.loopexit.i.i.i.i, %bb.h
   %.013.lcssa.i.i.i.i = phi i64 [ 0, %bb.h ], [ %.013.lcssa.ph.i.i.i.i, %.critedge.loopexit.i.i.i.i ]
-  %i.bl = phi <2 x i64> [ %i.bf, %bb.h ], [ %10, %.critedge.loopexit.i.i.i.i ]
+  %i.bl = phi <2 x i64> [ %i.bf, %bb.h ], [ %i.bk, %.critedge.loopexit.i.i.i.i ]
   %i.bm = getelementptr inbounds [16 x i8], ptr %i.y, i64 %.013.lcssa.i.i.i.i
   store <2 x i64> %i.bl, ptr %i.bm, align 8, !tbaa !632
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
