@@ -1,0 +1,57 @@
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index f71463732a9a0..3c787f533a044 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -74,7 +74,6 @@
+ #include "llvm/ADT/StringRef.h"
+ #include "llvm/Analysis/AssumptionCache.h"
+ #include "llvm/Analysis/ConstantFolding.h"
+-#include "llvm/Analysis/InstructionSimplify.h"
+ #include "llvm/Analysis/LoopInfo.h"
+ #include "llvm/Analysis/MemoryBuiltins.h"
+ #include "llvm/Analysis/ScalarEvolutionExpressions.h"
+@@ -5902,6 +5901,14 @@ static BinaryOperator *getCommonInstForPHI(PHINode *PN) {
+   return CommonInst;
+ }
+ 
++/// Returns the single value that flows into \p PN from all its predecessors,
++/// effectively simplifying LCSSA phis.
++static Value *simplifyLCSSAPhi(PHINode *PN) {
++  if (all_equal(PN->incoming_values()))
++    return PN->getIncomingValue(0);
++  return nullptr;
++}
++
+ /// Returns SCEV for the first operand of a phi if all phi operands have
+ /// identical opcodes and operands
+ /// eg.
+@@ -5929,11 +5936,7 @@ const SCEV *ScalarEvolution::createNodeForPHI(PHINode *PN) {
+   if (const SCEV *S = createAddRecFromPHI(PN))
+     return S;
+ 
+-  // We do not allow simplifying phi (undef, X) to X here, to avoid reusing the
+-  // phi node for X.
+-  if (Value *V = simplifyInstruction(
+-          PN, {getDataLayout(), &TLI, &DT, &AC, /*CtxI=*/nullptr,
+-               /*UseInstrInfo=*/true, /*CanUseUndef=*/false}))
++  if (Value *V = simplifyLCSSAPhi(PN))
+     return getSCEV(V);
+ 
+   if (const SCEV *S = createNodeForPHIWithIdenticalOperands(PN))
+@@ -7619,13 +7622,9 @@ ScalarEvolution::getOperandsToCreate(Value *V, SmallVectorImpl<Value *> &Ops) {
+     // getNodeForPHI has four ways to turn a PHI into a SCEV; retrieve the
+     // relevant nodes for each of them.
+     //
+-    // The first is just to call simplifyInstruction, and get something back
+-    // that isn't a PHI.
+-    if (Value *V = simplifyInstruction(
+-            cast<PHINode>(U),
+-            {getDataLayout(), &TLI, &DT, &AC, /*CtxI=*/nullptr,
+-             /*UseInstrInfo=*/true, /*CanUseUndef=*/false})) {
+-      assert(V);
++    // The first is to look through LCSSA phis, which have a unique incoming
++    // value.
++    if (Value *V = simplifyLCSSAPhi(cast<PHINode>(U))) {
+       Ops.push_back(V);
+       return nullptr;
+     }
