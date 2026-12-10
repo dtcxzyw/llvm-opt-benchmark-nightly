@@ -204,20 +204,25 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %i.k, i64 304
   %i.o = load i64, ptr %i.n, align 8, !tbaa !362  ; 2 uses
-  %.not18.i = icmp eq i64 %i.o, 0
-  br i1 %.not18.i, label %mbedtls_ssl_get_psk.exit, label %mbedtls_ssl_get_psk.exit.thread
+  %.not18.i = icmp eq i64 %i.o, 0                 ; 2 uses
+  %spec.select.i = select i1 %.not18.i, ptr null, ptr %i.m
+  br label %mbedtls_ssl_get_psk.exit
 
 mbedtls_ssl_get_psk.exit:                         ; preds = %bb.c, %bb.d
-  %.not98 = icmp eq i32 %1, 6
-  br i1 %.not98, label %mbedtls_ssl_get_psk.exit.thread.thread, label %bb.e
+  %storemerge26.i = phi ptr [ null, %bb.c ], [ %spec.select.i, %bb.d ]
+  %storemerge19.i = phi i64 [ 0, %bb.c ], [ %i.o, %bb.d ]
+  %.0.i = phi i1 [ true, %bb.c ], [ %.not18.i, %bb.d ]
+  %2 = icmp ne i32 %1, 6
+  %or.cond = and i1 %2, %.0.i
+  br i1 %or.cond, label %bb.e, label %mbedtls_ssl_get_psk.exit.thread
 
 bb.e:                                             ; preds = %mbedtls_ssl_get_psk.exit
   tail call void (ptr, i32, ptr, i32, ptr, ...) @mbedtls_debug_print_msg(ptr noundef nonnull %0, i32 noundef 1, ptr noundef nonnull @.str, i32 noundef 7430, ptr noundef nonnull @.str.12) #24
   br label %bb.p
 
-mbedtls_ssl_get_psk.exit.thread:                  ; preds = %bb.d, %bb.b
-  %storemerge19.i91 = phi i64 [ %i.o, %bb.d ], [ %i.j, %bb.b ] ; 8 uses
-  %storemerge26.i90 = phi ptr [ %i.m, %bb.d ], [ %i.h, %bb.b ] ; 4 uses
+mbedtls_ssl_get_psk.exit.thread:                  ; preds = %bb.b, %mbedtls_ssl_get_psk.exit
+  %storemerge19.i91 = phi i64 [ %storemerge19.i, %mbedtls_ssl_get_psk.exit ], [ %i.j, %bb.b ] ; 8 uses
+  %storemerge26.i90 = phi ptr [ %storemerge26.i, %mbedtls_ssl_get_psk.exit ], [ %i.h, %bb.b ]
   switch i32 %1, label %bb.l [
     i32 5, label %bb.f
     i32 7, label %bb.h
@@ -234,7 +239,7 @@ bb.f:                                             ; preds = %mbedtls_ssl_get_psk
 
 bb.g:                                             ; preds = %bb.f
   %i.s = getelementptr inbounds nuw i8, ptr %i.d, i64 2186 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(1) %i.s, i8 0, i64 %storemerge19.i91, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr nonnull align 2 %i.s, i8 0, i64 %storemerge19.i91, i1 false)
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 %storemerge19.i91
   br label %bb.m
 
@@ -245,9 +250,7 @@ bb.h:                                             ; preds = %mbedtls_ssl_get_psk
   %i.v = getelementptr inbounds nuw i8, ptr %i.d, i64 2234
   br label %bb.m
 
-mbedtls_ssl_get_psk.exit.thread.thread:           ; preds = %mbedtls_ssl_get_psk.exit, %mbedtls_ssl_get_psk.exit.thread
-  %storemerge26.i90110 = phi ptr [ %storemerge26.i90, %mbedtls_ssl_get_psk.exit.thread ], [ null, %mbedtls_ssl_get_psk.exit ]
-  %storemerge19.i91108 = phi i64 [ %storemerge19.i91, %mbedtls_ssl_get_psk.exit.thread ], [ 0, %mbedtls_ssl_get_psk.exit ]
+mbedtls_ssl_get_psk.exit.thread.thread:           ; preds = %mbedtls_ssl_get_psk.exit.thread
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #24
   %i.w = getelementptr inbounds nuw i8, ptr %i.d, i64 120
   %i.x = getelementptr inbounds nuw i8, ptr %i.d, i64 2186
@@ -314,8 +317,6 @@ bb.l:                                             ; preds = %mbedtls_ssl_get_psk
   br label %bb.p
 
 bb.m:                                             ; preds = %.thread93, %.thread, %bb.h, %bb.g
-  %storemerge26.i90109 = phi ptr [ %storemerge26.i90, %bb.g ], [ %storemerge26.i90, %bb.h ], [ %storemerge26.i90110, %.thread ], [ %storemerge26.i90, %.thread93 ]
-  %storemerge19.i91107 = phi i64 [ %storemerge19.i91, %bb.g ], [ %storemerge19.i91, %bb.h ], [ %storemerge19.i91108, %.thread ], [ %storemerge19.i91, %.thread93 ] ; 4 uses
   %.2 = phi ptr [ %i.t, %bb.g ], [ %i.v, %bb.h ], [ %i.ai, %.thread ], [ %i.ax, %.thread93 ] ; 3 uses
   %i.ba = ptrtoint ptr %i.f to i64                ; 2 uses
   %i.bb = ptrtoint ptr %.2 to i64
@@ -324,20 +325,20 @@ bb.m:                                             ; preds = %.thread93, %.thread
   br i1 %i.bd, label %bb.p, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %i.be = trunc i64 %storemerge19.i91107 to i16
+  %i.be = trunc i64 %storemerge19.i91 to i16
   %i.bf = call i16 @llvm.bswap.i16(i16 %i.be)
   store i16 %i.bf, ptr %.2, align 1
   %i.bg = getelementptr inbounds nuw i8, ptr %.2, i64 2 ; 4 uses
   %i.bh = icmp ult ptr %i.f, %i.bg
   %i.bi = ptrtoint ptr %i.bg to i64
   %i.bj = sub i64 %i.ba, %i.bi
-  %i.bk = icmp ult i64 %i.bj, %storemerge19.i91107
-  %or.cond97 = or i1 %i.bh, %i.bk
+  %i.bk = icmp ult i64 %i.bj, %storemerge19.i91
+  %or.cond97 = select i1 %i.bh, i1 true, i1 %i.bk
   br i1 %or.cond97, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bg, ptr align 1 %storemerge26.i90109, i64 %storemerge19.i91107, i1 false)
-  %i.bl = getelementptr inbounds nuw i8, ptr %i.bg, i64 %storemerge19.i91107
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bg, ptr align 1 %storemerge26.i90, i64 %storemerge19.i91, i1 false)
+  %i.bl = getelementptr inbounds nuw i8, ptr %i.bg, i64 %storemerge19.i91
   %i.bm = load ptr, ptr %i.c, align 8, !tbaa !295 ; 2 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 2184
   %i.bo = ptrtoint ptr %i.bl to i64

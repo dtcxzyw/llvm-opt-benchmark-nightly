@@ -125,21 +125,26 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.h = tail call fastcc i32 @error_context(ptr noundef %0, ptr noundef %1) #10, !srcloc !11
-  %i.i = icmp eq i32 %i.h, 1
-  br i1 %i.i, label %bb.g, label %.thread
+  %i.i = icmp eq i32 %i.h, 1                      ; 3 uses
+  %spec.select18 = select i1 %i.i, ptr @.str.3, ptr null
+  %spec.select19 = select i1 %i.i, i32 7, i32 6
+  br label %bb.g
 
 bb.g:                                             ; preds = %bb.d, %bb.f, %bb.e, %bb.a
-  %.011 = phi ptr [ @.str.1, %bb.d ], [ @.str, %bb.a ], [ @.str.2, %bb.e ], [ @.str.3, %bb.f ]
-  %.not22 = icmp eq ptr %2, null
-  br i1 %.not22, label %.thread, label %bb.h
+  %3 = phi i1 [ true, %bb.d ], [ true, %bb.a ], [ true, %bb.e ], [ %i.i, %bb.f ]
+  %.011 = phi ptr [ @.str.1, %bb.d ], [ @.str, %bb.a ], [ @.str.2, %bb.e ], [ %spec.select18, %bb.f ]
+  %.0 = phi i32 [ 7, %bb.d ], [ 7, %bb.a ], [ 7, %bb.e ], [ %spec.select19, %bb.f ] ; 2 uses
+  %4 = icmp ne ptr %2, null
+  %or.cond = and i1 %4, %3
+  br i1 %or.cond, label %bb.h, label %.thread
 
 bb.h:                                             ; preds = %bb.g
   store ptr %.011, ptr %2, align 8
   br label %.thread
 
-.thread:                                          ; preds = %bb.c, %bb.f, %bb.b, %bb.h, %bb.g
-  %.021 = phi i32 [ 7, %bb.g ], [ 7, %bb.h ], [ 2, %bb.c ], [ 6, %bb.f ], [ 1, %bb.b ]
-  ret i32 %.021
+.thread:                                          ; preds = %bb.c, %bb.b, %bb.h, %bb.g
+  %.023 = phi i32 [ %.0, %bb.g ], [ %.0, %bb.h ], [ 2, %bb.c ], [ 1, %bb.b ]
+  ret i32 %.023
 }
 
 ; Function Attrs: fn_ret_thunk_extern noinline noprofile noredzone nounwind null_pointer_is_valid sspstrong

@@ -205,17 +205,18 @@ Abc_Clock.exit:                                   ; preds = %bb.a, %bb.b
 
 bb.c:                                             ; preds = %Abc_Clock.exit
   %i.ac = load i8, ptr %0, align 1, !tbaa !12
-  %i.ad = icmp eq i8 %i.ac, 33
-  br i1 %i.ad, label %11, label %bb.d
-
-11:                                               ; preds = %bb.c
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 1
+  %i.ad = icmp eq i8 %i.ac, 33                    ; 3 uses
+  %spec.select.i = select i1 %i.ad, ptr @.str.17, ptr @.str.16
+  %spec.select17.idx.i = zext i1 %i.ad to i64
+  %spec.select17.i = getelementptr inbounds nuw i8, ptr %0, i64 %spec.select17.idx.i
+  %11 = xor i1 %i.ad, true
+  %12 = zext i1 %11 to i8
   br label %bb.d
 
-bb.d:                                             ; preds = %11, %bb.c, %Abc_Clock.exit
-  %.not14.i = phi ptr [ @.str.17, %11 ], [ @.str.16, %bb.c ], [ @.str.17, %Abc_Clock.exit ]
-  %not..not15.i = phi i8 [ 0, %11 ], [ 1, %bb.c ], [ 0, %Abc_Clock.exit ]
-  %.0.i91 = phi ptr [ %12, %11 ], [ %0, %bb.c ], [ %0, %Abc_Clock.exit ] ; 3 uses
+bb.d:                                             ; preds = %bb.c, %Abc_Clock.exit
+  %.not14.i = phi ptr [ @.str.17, %Abc_Clock.exit ], [ %spec.select.i, %bb.c ]
+  %.not15.i = phi i8 [ 0, %Abc_Clock.exit ], [ %12, %bb.c ]
+  %.0.i91 = phi ptr [ %0, %Abc_Clock.exit ], [ %spec.select17.i, %bb.c ] ; 3 uses
   %i.ae = load i8, ptr %.0.i91, align 1, !tbaa !12 ; 2 uses
   %i.af = and i8 %i.ae, -2
   %switch.i.i = icmp eq i8 %i.af, 48
@@ -228,7 +229,7 @@ Dau_DsdIsConst.exit.i:                            ; preds = %bb.d
   br i1 %.not17.i.a, label %bb.e, label %Dau_DsdIsConst.exit.thread.i
 
 bb.e:                                             ; preds = %Dau_DsdIsConst.exit.i
-  %spec.select.i.a = xor i8 %i.ae, %not..not15.i
+  %spec.select.i.a = xor i8 %i.ae, %.not15.i
   store i8 %spec.select.i.a, ptr %i.l, align 16, !tbaa !12
   %i.ai = getelementptr inbounds nuw i8, ptr %i.l, i64 1
   store i8 0, ptr %i.ai, align 1, !tbaa !12
@@ -244,37 +245,38 @@ Dau_DsdMergeCopy.exit:                            ; preds = %bb.e, %Dau_DsdIsCon
 
 bb.f:                                             ; preds = %Dau_DsdMergeCopy.exit
   %i.ak = load i8, ptr %2, align 1, !tbaa !12
-  %i.al = icmp eq i8 %i.ak, 33
-  br i1 %i.al, label %13, label %bb.g
-
-13:                                               ; preds = %bb.f
-  %14 = getelementptr inbounds nuw i8, ptr %2, i64 1
+  %i.al = icmp eq i8 %i.ak, 33                    ; 3 uses
+  %spec.select.i93 = select i1 %i.al, ptr @.str.17, ptr @.str.16
+  %spec.select17.idx.i94 = zext i1 %i.al to i64
+  %spec.select17.i95 = getelementptr inbounds nuw i8, ptr %2, i64 %spec.select17.idx.i94
+  %13 = xor i1 %i.al, true
+  %14 = zext i1 %13 to i8
   br label %bb.g
 
-bb.g:                                             ; preds = %13, %bb.f, %Dau_DsdMergeCopy.exit
-  %.not14.i93 = phi ptr [ @.str.17, %13 ], [ @.str.16, %bb.f ], [ @.str.17, %Dau_DsdMergeCopy.exit ]
-  %not..not15.i94 = phi i8 [ 0, %13 ], [ 1, %bb.f ], [ 0, %Dau_DsdMergeCopy.exit ]
-  %.0.i95 = phi ptr [ %14, %13 ], [ %2, %bb.f ], [ %2, %Dau_DsdMergeCopy.exit ] ; 3 uses
-  %i.am = load i8, ptr %.0.i95, align 1, !tbaa !12 ; 2 uses
+bb.g:                                             ; preds = %bb.f, %Dau_DsdMergeCopy.exit
+  %.not14.i96 = phi ptr [ @.str.17, %Dau_DsdMergeCopy.exit ], [ %spec.select.i93, %bb.f ]
+  %.not15.i97 = phi i8 [ 0, %Dau_DsdMergeCopy.exit ], [ %14, %bb.f ]
+  %.0.i98 = phi ptr [ %2, %Dau_DsdMergeCopy.exit ], [ %spec.select17.i95, %bb.f ] ; 3 uses
+  %i.am = load i8, ptr %.0.i98, align 1, !tbaa !12 ; 2 uses
   %i.an = and i8 %i.am, -2
   %switch.i.i96 = icmp eq i8 %i.an, 48
   br i1 %switch.i.i96, label %Dau_DsdIsConst.exit.i98, label %Dau_DsdIsConst.exit.thread.i97
 
 Dau_DsdIsConst.exit.i98:                          ; preds = %bb.g
-  %i.ao = getelementptr inbounds nuw i8, ptr %.0.i95, i64 1
+  %i.ao = getelementptr inbounds nuw i8, ptr %.0.i98, i64 1
   %i.ap = load i8, ptr %i.ao, align 1, !tbaa !12
   %.not17.i99 = icmp eq i8 %i.ap, 0
   br i1 %.not17.i99, label %bb.h, label %Dau_DsdIsConst.exit.thread.i97
 
 bb.h:                                             ; preds = %Dau_DsdIsConst.exit.i98
-  %spec.select.i100 = xor i8 %i.am, %not..not15.i94
+  %spec.select.i100 = xor i8 %i.am, %.not15.i97
   store i8 %spec.select.i100, ptr %i.m, align 16, !tbaa !12
   %i.aq = getelementptr inbounds nuw i8, ptr %i.m, i64 1
   store i8 0, ptr %i.aq, align 1, !tbaa !12
   br label %Dau_DsdMergeCopy.exit101
 
 Dau_DsdIsConst.exit.thread.i97:                   ; preds = %Dau_DsdIsConst.exit.i98, %bb.g
-  %i.ar = call i32 (ptr, ptr, ...) @sprintf(ptr noundef nonnull dereferenceable(1) %i.m, ptr noundef nonnull dereferenceable(1) @.str.15, ptr noundef nonnull %.not14.i93, ptr noundef nonnull %.0.i95) #11 ; 0 uses
+  %i.ar = call i32 (ptr, ptr, ...) @sprintf(ptr noundef nonnull dereferenceable(1) %i.m, ptr noundef nonnull dereferenceable(1) @.str.15, ptr noundef nonnull %.not14.i96, ptr noundef nonnull %.0.i98) #11 ; 0 uses
   br label %Dau_DsdMergeCopy.exit101
 
 Dau_DsdMergeCopy.exit101:                         ; preds = %bb.h, %Dau_DsdIsConst.exit.thread.i97

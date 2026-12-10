@@ -204,36 +204,47 @@ define hidden void @_RNvXsh_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 5 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 3 uses
   %.val3.i = load <16 x i8>, ptr %i.a, align 16, !noalias !1488
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs5Xr050g3D4S_3std4path7PathBufbEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+  br i1 %i.f, label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs5Xr050g3D4S_3std4path7PathBufbEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit, label %3
 
-_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %bb.a
-  %2 = icmp slt i64 %i.c, 576460752303423487
-  tail call void @llvm.assume(i1 %2)
-  %3 = shl i64 %i.c, 5                            ; 2 uses
-  %4 = add i64 %3, 32                             ; 2 uses
-  %5 = add nsw i64 %i.c, 17
-  %6 = add i64 %5, %4                             ; 3 uses
-  %7 = icmp uge i64 %6, %4
-  tail call void @llvm.assume(i1 %7)
-  %8 = icmp ult i64 %6, 9223372036854775793
-  tail call void @llvm.assume(i1 %8)
-  %i.g = sub nuw nsw i64 -32, %3
+3:                                                ; preds = %bb.a
+  %4 = icmp ugt i64 %2, 576460752303423487
+  br i1 %4, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %5, !prof !6
+
+5:                                                ; preds = %3
+  %6 = shl nuw i64 %2, 5                          ; 3 uses
+  %7 = add nsw i64 %i.c, 17
+  %8 = add i64 %7, %6                             ; 3 uses
+  %9 = icmp ult i64 %8, %6
+  br i1 %9, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %10, !prof !6
+
+10:                                               ; preds = %5
+  %11 = icmp ugt i64 %8, 9223372036854775792
+  %spec.select4.i = select i1 %11, i64 0, i64 16
+  br label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %10, %5, %3
+  %.sroa.9.0.i = phi i64 [ %6, %10 ], [ undef, %5 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %8, %10 ], [ undef, %5 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ %spec.select4.i, %10 ], [ 0, %5 ], [ 0, %3 ] ; 2 uses
+  %12 = icmp ne i64 %.sroa.0.0.i, 0
+  tail call void @llvm.assume(i1 %12)
+  %i.g = sub nsw i64 0, %.sroa.9.0.i
   %i.h = getelementptr inbounds i8, ptr %i.a, i64 %i.g
   br label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs5Xr050g3D4S_3std4path7PathBufbEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit
 
 _RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs5Xr050g3D4S_3std4path7PathBufbEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit: ; preds = %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
-  %.sroa.511.0 = phi ptr [ undef, %bb.a ], [ %i.h, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sroa.410.0 = phi i64 [ undef, %bb.a ], [ %6, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
+  %.sroa.511.0 = phi ptr [ %i.h, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.410.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.j = icmp sgt <16 x i8> %.val3.i, splat (i8 -1)
-  %9 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.k = getelementptr i8, ptr %9, i64 1
+  %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.l, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -257,38 +268,50 @@ define hidden void @_RNvXsh_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 4 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 2 uses
   %.val3.i = load <16 x i8>, ptr %i.a, align 16, !noalias !1491
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs5Xr050g3D4S_3std4path7PathBufuEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+  br i1 %i.f, label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs5Xr050g3D4S_3std4path7PathBufuEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit, label %3
 
-_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %bb.a
-  %2 = mul i64 %i.c, 24                           ; 2 uses
-  %3 = add i64 %2, 24
-  %4 = icmp ult i64 %3, -15
-  tail call void @llvm.assume(i1 %4)
-  %5 = and i64 %2, -16                            ; 2 uses
-  %6 = add i64 %5, 32                             ; 2 uses
-  %7 = add i64 %i.c, 17
-  %8 = add i64 %7, %6                             ; 3 uses
-  %9 = icmp uge i64 %8, %6
-  tail call void @llvm.assume(i1 %9)
-  %10 = icmp ult i64 %8, 9223372036854775793
-  tail call void @llvm.assume(i1 %10)
-  %i.g = sub i64 -32, %5
+3:                                                ; preds = %bb.a
+  %4 = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 24) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %6, !prof !6
+
+6:                                                ; preds = %3
+  %7 = extractvalue { i64, i1 } %4, 0
+  %8 = add nuw i64 %7, 8
+  %9 = and i64 %8, -16                            ; 3 uses
+  %10 = add i64 %i.c, 17
+  %11 = add i64 %10, %9                           ; 3 uses
+  %12 = icmp ult i64 %11, %9
+  br i1 %12, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %13, !prof !6
+
+13:                                               ; preds = %6
+  %14 = icmp ugt i64 %11, 9223372036854775792
+  %spec.select4.i = select i1 %14, i64 0, i64 16
+  br label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %13, %6, %3
+  %.sroa.9.0.i = phi i64 [ %9, %13 ], [ undef, %6 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %11, %13 ], [ undef, %6 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ %spec.select4.i, %13 ], [ 0, %6 ], [ 0, %3 ] ; 2 uses
+  %15 = icmp ne i64 %.sroa.0.0.i, 0
+  tail call void @llvm.assume(i1 %15)
+  %i.g = sub nsw i64 0, %.sroa.9.0.i
   %i.h = getelementptr inbounds i8, ptr %i.a, i64 %i.g
   br label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs5Xr050g3D4S_3std4path7PathBufuEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit
 
 _RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs5Xr050g3D4S_3std4path7PathBufuEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit: ; preds = %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
-  %.sroa.511.0 = phi ptr [ undef, %bb.a ], [ %i.h, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sroa.410.0 = phi i64 [ undef, %bb.a ], [ %8, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
+  %.sroa.511.0 = phi ptr [ %i.h, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.410.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.j = icmp sgt <16 x i8> %.val3.i, splat (i8 -1)
-  %11 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.k = getelementptr i8, ptr %11, i64 1
+  %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.l, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -312,38 +335,50 @@ define hidden void @_RNvXsh_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 4 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 2 uses
   %.val3.i = load <16 x i8>, ptr %i.a, align 16, !noalias !1494
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringNtNtCsbzNSmZPCnTx_10tgrep_core4meta11FileVersionEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+  br i1 %i.f, label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringNtNtCsbzNSmZPCnTx_10tgrep_core4meta11FileVersionEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit, label %3
 
-_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %bb.a
-  %2 = mul i64 %i.c, 104                          ; 2 uses
-  %3 = add i64 %2, 104
-  %4 = icmp ult i64 %3, -15
-  tail call void @llvm.assume(i1 %4)
-  %5 = and i64 %2, -16                            ; 2 uses
-  %6 = add i64 %5, 112                            ; 2 uses
-  %7 = add i64 %i.c, 17
-  %8 = add i64 %7, %6                             ; 3 uses
-  %9 = icmp uge i64 %8, %6
-  tail call void @llvm.assume(i1 %9)
-  %10 = icmp ult i64 %8, 9223372036854775793
-  tail call void @llvm.assume(i1 %10)
-  %i.g = sub i64 -112, %5
+3:                                                ; preds = %bb.a
+  %4 = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 104) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %6, !prof !6
+
+6:                                                ; preds = %3
+  %7 = extractvalue { i64, i1 } %4, 0
+  %8 = add nuw i64 %7, 8
+  %9 = and i64 %8, -16                            ; 3 uses
+  %10 = add i64 %i.c, 17
+  %11 = add i64 %10, %9                           ; 3 uses
+  %12 = icmp ult i64 %11, %9
+  br i1 %12, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %13, !prof !6
+
+13:                                               ; preds = %6
+  %14 = icmp ugt i64 %11, 9223372036854775792
+  %spec.select4.i = select i1 %14, i64 0, i64 16
+  br label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %13, %6, %3
+  %.sroa.9.0.i = phi i64 [ %9, %13 ], [ undef, %6 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %11, %13 ], [ undef, %6 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ %spec.select4.i, %13 ], [ 0, %6 ], [ 0, %3 ] ; 2 uses
+  %15 = icmp ne i64 %.sroa.0.0.i, 0
+  tail call void @llvm.assume(i1 %15)
+  %i.g = sub nsw i64 0, %.sroa.9.0.i
   %i.h = getelementptr inbounds i8, ptr %i.a, i64 %i.g
   br label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringNtNtCsbzNSmZPCnTx_10tgrep_core4meta11FileVersionEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit
 
 _RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringNtNtCsbzNSmZPCnTx_10tgrep_core4meta11FileVersionEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit: ; preds = %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
-  %.sroa.511.0 = phi ptr [ undef, %bb.a ], [ %i.h, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sroa.410.0 = phi i64 [ undef, %bb.a ], [ %8, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
+  %.sroa.511.0 = phi ptr [ %i.h, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.410.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.j = icmp sgt <16 x i8> %.val3.i, splat (i8 -1)
-  %11 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.k = getelementptr i8, ptr %11, i64 1
+  %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.l, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -367,38 +402,50 @@ define hidden void @_RNvXsh_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCs
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 4 uses
+  %i.c = load i64, ptr %i.b, align 8, !noundef !5 ; 3 uses
+  %2 = add i64 %i.c, 1                            ; 2 uses
   %.val3.i = load <16 x i8>, ptr %i.a, align 16, !noalias !1497
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = icmp eq i64 %i.c, 0
-  br i1 %i.f, label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringNtNtCsbzNSmZPCnTx_10tgrep_core4meta9ContentIdEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+  br i1 %i.f, label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringNtNtCsbzNSmZPCnTx_10tgrep_core4meta9ContentIdEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit, label %3
 
-_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %bb.a
-  %2 = mul i64 %i.c, 40                           ; 2 uses
-  %3 = add i64 %2, 40
-  %4 = icmp ult i64 %3, -15
-  tail call void @llvm.assume(i1 %4)
-  %5 = and i64 %2, -16                            ; 2 uses
-  %6 = add i64 %5, 48                             ; 2 uses
-  %7 = add i64 %i.c, 17
-  %8 = add i64 %7, %6                             ; 3 uses
-  %9 = icmp uge i64 %8, %6
-  tail call void @llvm.assume(i1 %9)
-  %10 = icmp ult i64 %8, 9223372036854775793
-  tail call void @llvm.assume(i1 %10)
-  %i.g = sub i64 -48, %5
+3:                                                ; preds = %bb.a
+  %4 = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 40) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %6, !prof !6
+
+6:                                                ; preds = %3
+  %7 = extractvalue { i64, i1 } %4, 0
+  %8 = add nuw i64 %7, 8
+  %9 = and i64 %8, -16                            ; 3 uses
+  %10 = add i64 %i.c, 17
+  %11 = add i64 %10, %9                           ; 3 uses
+  %12 = icmp ult i64 %11, %9
+  br i1 %12, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %13, !prof !6
+
+13:                                               ; preds = %6
+  %14 = icmp ugt i64 %11, 9223372036854775792
+  %spec.select4.i = select i1 %14, i64 0, i64 16
+  br label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %13, %6, %3
+  %.sroa.9.0.i = phi i64 [ %9, %13 ], [ undef, %6 ], [ undef, %3 ]
+  %.sroa.7.0.i = phi i64 [ %11, %13 ], [ undef, %6 ], [ undef, %3 ]
+  %.sroa.0.0.i = phi i64 [ %spec.select4.i, %13 ], [ 0, %6 ], [ 0, %3 ] ; 2 uses
+  %15 = icmp ne i64 %.sroa.0.0.i, 0
+  tail call void @llvm.assume(i1 %15)
+  %i.g = sub nsw i64 0, %.sroa.9.0.i
   %i.h = getelementptr inbounds i8, ptr %i.a, i64 %i.g
   br label %_RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringNtNtCsbzNSmZPCnTx_10tgrep_core4meta9ContentIdEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit
 
 _RNvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringNtNtCsbzNSmZPCnTx_10tgrep_core4meta9ContentIdEE15into_allocationCsbNLsQi0JuJ4_5tgrep.exit: ; preds = %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
-  %.sroa.511.0 = phi ptr [ undef, %bb.a ], [ %i.h, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sroa.410.0 = phi i64 [ undef, %bb.a ], [ %8, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
+  %.sroa.511.0 = phi ptr [ %i.h, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.410.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.j = icmp sgt <16 x i8> %.val3.i, splat (i8 -1)
-  %11 = getelementptr i8, ptr %i.a, i64 %i.c
-  %i.k = getelementptr i8, ptr %11, i64 1
+  %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.a, ptr %i.l, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32

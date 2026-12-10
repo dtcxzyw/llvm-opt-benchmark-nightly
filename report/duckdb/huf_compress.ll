@@ -205,9 +205,9 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   %i.bv = getelementptr inbounds nuw i8, ptr %i.bt, i64 400 ; 2 uses
   %i.bw = call noundef i32 @_ZN11duckdb_zstd17HIST_count_simpleEPjS0_PKvm(ptr noundef nonnull %i.bv, ptr noundef nonnull %i.a, ptr noundef nonnull %i.bo, i64 noundef range(i64 0, 256) %i.bp) ; 2 uses
-  %7 = icmp ne i32 %3, %i.bw
+  %7 = icmp eq i32 %3, %i.bw                      ; 2 uses
   %i.bx = icmp ne i32 %i.bw, 1
-  %cond.i = and i1 %i.bx, %7
+  %cond.i = xor i1 %i.bx, %7
   br i1 %cond.i, label %bb.i, label %.thread
 
 bb.i:                                             ; preds = %bb.h
@@ -231,16 +231,10 @@ bb.k:                                             ; preds = %bb.j
   %i.cj = getelementptr inbounds nuw i8, ptr %i.bt, i64 236
   %i.ck = call noundef i64 @_ZN11duckdb_zstd20FSE_buildCTable_wkspEPjPKsjjPvm(ptr noundef nonnull %i.bt, ptr noundef nonnull %i.ca, i32 noundef %i.ci, i32 noundef %i.bz, ptr noundef nonnull %i.cj, i64 noundef 164) ; 2 uses
   %i.cl = icmp ult i64 %i.ck, -119
-  br i1 %i.cl, label %8, label %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit.thread
+  br i1 %i.cl, label %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit, label %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit.thread
 
-8:                                                ; preds = %bb.k
-  %gepdiff.i = sub nsw i64 %i.bn, %i.cf
-  %9 = call noundef i64 @_ZN11duckdb_zstd24FSE_compress_usingCTableEPvmPKvmPKj(ptr noundef nonnull %i.ch, i64 noundef %gepdiff.i, ptr noundef nonnull %i.bo, i64 noundef range(i64 0, 256) %i.bp, ptr noundef nonnull %i.bt) ; 4 uses
-  %10 = icmp ult i64 %9, -119
-  br i1 %10, label %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit, label %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit.thread
-
-_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit.thread: ; preds = %bb.f, %8, %bb.k, %bb.j, %bb.i
-  %.5.i.ph = phi i64 [ %i.cc, %bb.i ], [ %i.cf, %bb.j ], [ %i.ck, %bb.k ], [ %9, %8 ], [ -1, %bb.f ]
+_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit.thread: ; preds = %bb.f, %bb.k, %bb.j, %bb.i
+  %.5.i.ph = phi i64 [ %i.cc, %bb.i ], [ %i.cf, %bb.j ], [ %i.ck, %bb.k ], [ -1, %bb.f ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
   br label %.thread69
 
@@ -248,10 +242,18 @@ _ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit.thread: ; preds = %bb.f,
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
   br label %bb.n
 
-_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit: ; preds = %8
-  %11 = icmp eq i64 %9, 0
-  %i.cm = add nuw nsw i64 %9, %i.cf               ; 2 uses
-  %spec.select.i.a = select i1 %11, i64 0, i64 %i.cm ; 5 uses
+_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit: ; preds = %bb.k
+  %gepdiff.i = sub nsw i64 %i.bn, %i.cf
+  %8 = call noundef i64 @_ZN11duckdb_zstd24FSE_compress_usingCTableEPvmPKvmPKj(ptr noundef nonnull %i.ch, i64 noundef %gepdiff.i, ptr noundef nonnull %i.bo, i64 noundef range(i64 0, 256) %i.bp, ptr noundef nonnull %i.bt) ; 5 uses
+  %9 = icmp ult i64 %8, -119
+  %.not.i59 = icmp ne i64 %8, 0
+  %narrow = and i1 %7, %.not.i59
+  %spec.select.i = zext i1 %narrow to i64
+  %.463.i = select i1 %9, i64 %spec.select.i, i64 %8
+  %10 = add i64 %8, -1
+  %cond4.i = icmp ult i64 %10, -120
+  %i.cm = add nuw nsw i64 %8, %i.cf
+  %spec.select.i.a = select i1 %cond4.i, i64 %i.cm, i64 %.463.i ; 6 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
   %i.cn = icmp ult i64 %spec.select.i.a, -119
   br i1 %i.cn, label %bb.l, label %.thread69
@@ -550,7 +552,7 @@ vec.epilog.middle.block130:                       ; preds = %vec.epilog.vector.b
   br i1 %i.kx, label %.lr.ph77, label %.thread69, !llvm.loop !31
 
 .thread69:                                        ; preds = %.lr.ph77, %middle.block118, %vec.epilog.middle.block130, %bb.p, %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit.thread, %bb.m, %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit, %bb.o, %bb.n, %._crit_edge, %bb.b, %bb.a
-  %.154 = phi i64 [ %i.cm, %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit ], [ -1, %bb.a ], [ -46, %bb.b ], [ -70, %._crit_edge ], [ -1, %bb.n ], [ -70, %bb.o ], [ %.5.i.ph, %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit.thread ], [ %i.cu, %bb.m ], [ %i.cz, %bb.p ], [ %i.cz, %middle.block118 ], [ %i.cz, %vec.epilog.middle.block130 ], [ %i.cz, %.lr.ph77 ]
+  %.154 = phi i64 [ %spec.select.i.a, %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit ], [ -1, %bb.a ], [ -46, %bb.b ], [ -70, %._crit_edge ], [ -1, %bb.n ], [ -70, %bb.o ], [ %.5.i.ph, %_ZN11duckdb_zstdL19HUF_compressWeightsEPvmPKvmS0_m.exit.thread ], [ %i.cu, %bb.m ], [ %i.cz, %bb.p ], [ %i.cz, %middle.block118 ], [ %i.cz, %vec.epilog.middle.block130 ], [ %i.cz, %.lr.ph77 ]
   ret i64 %.154
 }
 

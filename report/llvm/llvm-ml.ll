@@ -202,7 +202,8 @@ _ZN4llvmneENS_9StringRefES0_.exit.i.i17.i:        ; preds = %_ZN4llvmneENS_9Stri
   %i.pw = load i16, ptr %i.pr, align 1
   %i.px = icmp ne i16 %i.pw, 13366
   %i.py = zext i1 %i.px to i32
-  %.not.i.i19.i = icmp eq i32 %i.py, 0            ; 2 uses
+  %bcmp.i.i.i.i18.fr.i = freeze i32 %i.py
+  %.not.i.i19.i = icmp eq i32 %bcmp.i.i.i.i18.fr.i, 0 ; 2 uses
   %spec.select60.i = select i1 %.not.i.i19.i, ptr @.str.68, ptr @.str.17
   %spec.select61.i = select i1 %.not.i.i19.i, i64 17, i64 0
   br label %_ZN4llvm12StringSwitchINS_9StringRefES1_E4CaseENS_13StringLiteralES1_.exit22.i

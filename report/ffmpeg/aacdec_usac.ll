@@ -205,7 +205,8 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.b
   %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 5 ; 2 uses
   %i.al = load i8, ptr %i.ak, align 1, !tbaa !73
-  %i.am = icmp eq i8 %i.al, 1
+  %i.am = icmp eq i8 %i.al, 1                     ; 2 uses
+  %spec.select206 = select i1 %i.am, i32 1, i32 2 ; 4 uses
   br i1 %i.am, label %.thread, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
@@ -608,10 +609,9 @@ bb.ac:                                            ; preds = %bb.aa
   store i8 %i.kr, ptr %i.il, align 2, !tbaa !243
   br label %.thread
 
-.thread:                                          ; preds = %bb.z, %bb.ac, %bb.ab, %bb.v, %bb.f, %bb.e, %bb.d, %bb.b
-  %9 = phi i1 [ false, %bb.d ], [ false, %bb.b ], [ true, %bb.e ], [ true, %bb.f ], [ true, %bb.v ], [ true, %bb.ab ], [ true, %bb.ac ], [ true, %bb.z ]
-  %.0177256 = phi i64 [ 1, %bb.d ], [ 1, %bb.b ], [ 2, %bb.e ], [ 2, %bb.f ], [ 2, %bb.v ], [ 2, %bb.ab ], [ 2, %bb.ac ], [ 2, %bb.z ] ; 3 uses
-  %i.ks = phi i1 [ true, %bb.d ], [ true, %bb.b ], [ false, %bb.e ], [ false, %bb.f ], [ false, %bb.v ], [ false, %bb.ab ], [ false, %bb.ac ], [ false, %bb.z ] ; 2 uses
+.thread:                                          ; preds = %bb.z, %bb.ac, %bb.ab, %bb.v, %bb.f, %bb.e, %bb.b, %bb.d
+  %.0177259 = phi i32 [ 1, %bb.d ], [ 1, %bb.b ], [ 2, %bb.e ], [ 2, %bb.f ], [ %spec.select206, %bb.v ], [ %spec.select206, %bb.ab ], [ %spec.select206, %bb.ac ], [ %spec.select206, %bb.z ] ; 3 uses
+  %i.ks = phi i1 [ true, %bb.d ], [ true, %bb.b ], [ false, %bb.e ], [ false, %bb.f ], [ false, %bb.v ], [ false, %bb.ab ], [ false, %bb.ac ], [ false, %bb.z ]
   %i.kt = getelementptr inbounds nuw i8, ptr %3, i64 312
   %i.ku = getelementptr inbounds nuw i8, ptr %3, i64 40664
   %i.kv = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 2 uses
@@ -619,6 +619,7 @@ bb.ac:                                            ; preds = %bb.aa
   %.not199 = icmp eq i32 %5, 0                    ; 2 uses
   %i.kx = getelementptr inbounds nuw i8, ptr %1, i64 2 ; 4 uses
   %i.ky = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 2 uses
+  %wide.trip.count326 = zext nneg i32 %.0177259 to i64 ; 3 uses
   br label %bb.ad
 
 bb.ad:                                            ; preds = %.thread, %select.unfold267
@@ -1021,7 +1022,7 @@ bb.bm:                                            ; preds = %.thread263
 
 select.unfold267:                                 ; preds = %bb.bm, %.thread263, %bb.ae
   %indvars.iv.next321 = add nuw nsw i64 %indvars.iv320.a, 1 ; 2 uses
-  %exitcond324.not = icmp eq i64 %indvars.iv.next321, %.0177256
+  %exitcond324.not = icmp eq i64 %indvars.iv.next321, %wide.trip.count326
   br i1 %exitcond324.not, label %.thread272, label %bb.ad, !llvm.loop !193
 
 .thread272:                                       ; preds = %select.unfold267
@@ -1424,6 +1425,7 @@ parse_mps212.exit.thread:                         ; preds = %bb.cp, %.preheader.
   br label %bb.dc
 
 bb.db:                                            ; preds = %spectrum_scale.exit.i
+  %9 = icmp samesign ugt i32 %.0177259, 1
   br i1 %9, label %bb.dp, label %.critedge.i244
 
 bb.dc:                                            ; preds = %spectrum_scale.exit.i, %parse_mps212.exit.thread
@@ -1730,7 +1732,7 @@ bb.do:                                            ; preds = %bb.do, %.lr.ph.i.i2
 
 spectrum_scale.exit.i:                            ; preds = %._crit_edge.split.i.i, %apply_noise_fill.exit.i.i, %bb.dc
   %indvars.iv.next.i242 = add nuw nsw i64 %indvars.iv.i241, 1 ; 2 uses
-  %exitcond.not.i243 = icmp eq i64 %indvars.iv.next.i242, %.0177256
+  %exitcond.not.i243 = icmp eq i64 %indvars.iv.next.i242, %wide.trip.count326
   br i1 %exitcond.not.i243, label %bb.db, label %bb.dc, !llvm.loop !208
 
 bb.dp:                                            ; preds = %bb.db
@@ -2133,6 +2135,7 @@ apply_complex_stereo.exit.i:                      ; preds = %._crit_edge18.i.i, 
   br label %.critedge.i244
 
 .critedge.i244:                                   ; preds = %apply_complex_stereo.exit.i, %bb.db
+  %10 = icmp eq i32 %.0177259, 1
   %i.bod = getelementptr inbounds nuw i8, ptr %3, i64 88642
   %i.boe = getelementptr inbounds nuw i8, ptr %0, i64 40
   br label %bb.ed
@@ -2146,7 +2149,7 @@ bb.ed:                                            ; preds = %bb.ei, %.critedge.i
   br i1 %.not87.i, label %bb.eh, label %bb.ee
 
 bb.ee:                                            ; preds = %bb.ed
-  br i1 %i.ks, label %bb.eg, label %bb.ef
+  br i1 %10, label %bb.eg, label %bb.ef
 
 bb.ef:                                            ; preds = %bb.ee
   %i.boi = load i8, ptr %i.bod, align 2, !tbaa !247
@@ -2176,7 +2179,7 @@ bb.eh:                                            ; preds = %bb.eg, %bb.ef, %bb.
 
 bb.ei:                                            ; preds = %.sink.split.i245, %bb.eh
   %indvars.iv.next147.i = add nuw nsw i64 %indvars.iv146.i, 1 ; 2 uses
-  %exitcond150.not.i = icmp eq i64 %indvars.iv.next147.i, %.0177256
+  %exitcond150.not.i = icmp eq i64 %indvars.iv.next147.i, %wide.trip.count326
   br i1 %exitcond150.not.i, label %spectrum_decode.exit, label %bb.ed, !llvm.loop !240
 
 spectrum_decode.exit:                             ; preds = %bb.ei

@@ -205,7 +205,6 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph
   %i.e = icmp sgt i32 %i.d, 2
   %i.f = getelementptr inbounds nuw i8, ptr %.01534, i64 1 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %.01534, i64 2 ; 2 uses
   %i.g = add nsw i32 %i.d, -2
   br i1 %i.e, label %.split.preheader.i, label %parse_option.exit
 
@@ -223,7 +222,7 @@ bb.c:                                             ; preds = %.split.preheader.i
   br i1 %.not41.i, label %.split49.i, label %.critedge.3.i
 
 .split49.i:                                       ; preds = %bb.m, %.tail, %.critedge.3.i, %bb.l, %bb.k, %bb.j, %bb.c
-  %.not43.lcssa.i = phi i1 [ false, %bb.c ], [ false, %bb.j ], [ false, %bb.k ], [ false, %bb.l ], [ false, %.critedge.3.i ], [ false, %.tail ], [ %.not.680.i, %bb.m ]
+  %.not43.lcssa.i = phi i1 [ false, %bb.c ], [ false, %bb.j ], [ false, %bb.k ], [ false, %bb.l ], [ false, %.critedge.3.i ], [ false, %.tail ], [ %.not.68388.i, %bb.m ]
   %.lcssa58.i = phi ptr [ @__const.parse_option.opts, %bb.c ], [ getelementptr inbounds nuw (i8, ptr @__const.parse_option.opts, i64 16), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @__const.parse_option.opts, i64 32), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @__const.parse_option.opts, i64 48), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @__const.parse_option.opts, i64 64), %.critedge.3.i ], [ getelementptr inbounds nuw (i8, ptr @__const.parse_option.opts, i64 80), %.tail ], [ getelementptr inbounds nuw (i8, ptr @__const.parse_option.opts, i64 96), %bb.m ] ; 3 uses
   %.lcssa.i = phi i1 [ false, %bb.c ], [ false, %bb.j ], [ false, %bb.k ], [ false, %bb.l ], [ false, %.critedge.3.i ], [ false, %.tail ], [ true, %bb.m ]
   %i.i = getelementptr inbounds nuw i8, ptr %.lcssa58.i, i64 12
@@ -302,6 +301,7 @@ sub_1:                                            ; preds = %sub_0
   br i1 %.not36, label %.tail, label %parse_option.exit
 
 .tail:                                            ; preds = %sub_1
+  %2 = getelementptr inbounds nuw i8, ptr %.01534, i64 2
   %i.ad = load i8, ptr %2, align 1
   %i.ae = icmp eq i8 %i.ad, 119
   br i1 %i.ae, label %.split49.i, label %parse_option.exit
@@ -312,21 +312,22 @@ sub_0.6.i:                                        ; preds = %.critedge.3.i, %bb.
 
 .tail.6.i:                                        ; preds = %sub_0, %sub_0.6.i
   %i.af = load i8, ptr %i.f, align 1
-  %i.ag = icmp eq i8 %i.af, 111
-  br i1 %i.ag, label %3, label %.tail.6.thread.i
-
-3:                                                ; preds = %.tail.6.i
+  %.fr.i = freeze i8 %i.af
+  %i.ag = icmp eq i8 %.fr.i, 111                  ; 3 uses
+  %spec.select.idx = select i1 %i.ag, i64 2, i64 0
+  %spec.select = getelementptr inbounds nuw i8, ptr %.01534, i64 %spec.select.idx
+  %spec.select31 = select i1 %i.ag, i32 %i.g, i32 %i.d
   br label %.tail.6.thread.i
 
-.tail.6.thread.i:                                 ; preds = %sub_0, %3, %.tail.6.i, %sub_0.6.i
-  %.not.680.i = phi i1 [ false, %.tail.6.i ], [ true, %3 ], [ false, %sub_0.6.i ], [ false, %sub_0 ]
-  %.032.6.i = phi i32 [ %i.d, %.tail.6.i ], [ %i.g, %3 ], [ %i.d, %sub_0.6.i ], [ %i.d, %sub_0 ]
-  %.031.6.i = phi ptr [ %.01534, %.tail.6.i ], [ %2, %3 ], [ %.01534, %sub_0.6.i ], [ %.01534, %sub_0 ]
-  %.not40.6.i = icmp eq i32 %.032.6.i, 5
+.tail.6.thread.i:                                 ; preds = %sub_0, %.tail.6.i, %sub_0.6.i
+  %spec.select56.689.i = phi ptr [ %.01534, %sub_0.6.i ], [ %spec.select, %.tail.6.i ], [ %.01534, %sub_0 ]
+  %.not.68388.i = phi i1 [ false, %sub_0.6.i ], [ %i.ag, %.tail.6.i ], [ false, %sub_0 ]
+  %3 = phi i32 [ %i.d, %sub_0.6.i ], [ %spec.select31, %.tail.6.i ], [ %i.d, %sub_0 ]
+  %.not40.6.i = icmp eq i32 %3, 5
   br i1 %.not40.6.i, label %bb.m, label %parse_option.exit
 
 bb.m:                                             ; preds = %.tail.6.thread.i
-  %i.ah = tail call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %.031.6.i, ptr noundef nonnull dereferenceable(6) @.str.22, i64 noundef 5) #13
+  %i.ah = tail call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %spec.select56.689.i, ptr noundef nonnull dereferenceable(6) @.str.22, i64 noundef 5) #13
   %.not41.6.i = icmp eq i32 %i.ah, 0
   br i1 %.not41.6.i, label %.split49.i, label %parse_option.exit
 

@@ -205,7 +205,7 @@ getKeysPrepareResult.exit:                        ; preds = %bb.e, %bb.j
   br i1 %i.q, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %getKeysPrepareResult.exit, %bb.o
-  %.03045 = phi i32 [ %i.ai, %bb.o ], [ 2, %getKeysPrepareResult.exit ] ; 3 uses
+  %.03045 = phi i32 [ %i.ai, %bb.o ], [ 2, %getKeysPrepareResult.exit ] ; 4 uses
   %i.r = xor i32 %.03045, -1
   %i.s = add i32 %2, %i.r                         ; 4 uses
   %i.t = sext i32 %.03045 to i64
@@ -217,7 +217,11 @@ getKeysPrepareResult.exit:                        ; preds = %bb.e, %bb.j
   %i.z = icmp eq i32 %i.y, 0
   %i.aa = icmp sgt i32 %i.s, 1
   %or.cond = and i1 %i.aa, %i.z
-  br i1 %or.cond, label %bb.o, label %bb.k
+  br i1 %or.cond, label %.thread, label %bb.k
+
+.thread:                                          ; preds = %.lr.ph
+  %4 = add nsw i32 %.03045, 2
+  br label %bb.o
 
 bb.k:                                             ; preds = %.lr.ph
   %i.ab = tail call i32 @strcasecmp(ptr noundef %i.x, ptr noundef nonnull @.str.29) #24
@@ -235,17 +239,17 @@ bb.m:                                             ; preds = %bb.k
   %.old2 = icmp sgt i32 %i.s, 2
   br i1 %.old2, label %._crit_edge, label %bb.n
 
-bb.n:                                             ; preds = %bb.m, %bb.l
+bb.n:                                             ; preds = %bb.l, %bb.m
   %i.af = tail call i32 @strcasecmp(ptr noundef %i.x, ptr noundef nonnull @.str.87) #24
   %i.ag = icmp eq i32 %i.af, 0
   %i.ah = icmp sgt i32 %i.s, 0
   %or.cond6 = and i1 %i.ah, %i.ag
+  %5 = add nsw i32 %.03045, 1
   br i1 %or.cond6, label %bb.o, label %._crit_edge
 
-bb.o:                                             ; preds = %bb.n, %.lr.ph
-  %.sink.a = phi i32 [ 2, %.lr.ph ], [ 1, %bb.n ]
-  %4 = add nsw i32 %.03045, %.sink.a
-  %i.ai = add nsw i32 %4, 1                       ; 2 uses
+bb.o:                                             ; preds = %.thread, %bb.n
+  %.sink.a = phi i32 [ %4, %.thread ], [ %5, %bb.n ]
+  %i.ai = add nsw i32 %.sink.a, 1                 ; 2 uses
   %i.aj = icmp slt i32 %i.ai, %2
   br i1 %i.aj, label %.lr.ph, label %._crit_edge, !llvm.loop !496
 

@@ -205,32 +205,45 @@ bb.ah:                                            ; preds = %bb.dg, %.lr.ph.i.i
 
 .noexc118.i:                                      ; preds = %bb.ah
   %.sroa.025.0.copyload.i.i.i.i = load ptr, ptr %i.i, align 8, !noalias !78241, !nonnull !330, !noundef !330 ; 4 uses
-  %.sroa.426.0.copyload.i.i.i.i = load i64, ptr %.sroa.426.0..sroa_idx.i.i.i.i, align 8, !noalias !78241 ; 4 uses
+  %.sroa.426.0.copyload.i.i.i.i = load i64, ptr %.sroa.426.0..sroa_idx.i.i.i.i, align 8, !noalias !78241 ; 3 uses
   %.sroa.528.0.copyload.i.i.i.i = load i64, ptr %.sroa.528.0..sroa_idx.i.i.i.i, align 8, !noalias !78241 ; 2 uses
+  %3 = add i64 %.sroa.426.0.copyload.i.i.i.i, 1   ; 2 uses
   %.val3.i.i.i.i.i.i.i = load <16 x i8>, ptr %.sroa.025.0.copyload.i.i.i.i, align 16, !noalias !78243
-  %i.ek = icmp eq i64 %.sroa.426.0.copyload.i.i.i.i, 0 ; 3 uses
-  br i1 %i.ek, label %_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapRNtNtCs2bHstFFhpHt_17datafusion_common6column6ColumnuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i
+  %i.ek = icmp eq i64 %.sroa.426.0.copyload.i.i.i.i, 0
+  br i1 %i.ek, label %_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapRNtNtCs2bHstFFhpHt_17datafusion_common6column6ColumnuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i, label %4
 
-_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i: ; preds = %.noexc118.i
-  %or.cond.i.i.i.i.i.i.i = icmp slt i64 %.sroa.426.0.copyload.i.i.i.i, 2305843009213693950
-  call void @llvm.assume(i1 %or.cond.i.i.i.i.i.i.i)
-  %3 = shl i64 %.sroa.426.0.copyload.i.i.i.i, 3
-  %4 = and i64 %3, -16                            ; 2 uses
-  %5 = add i64 %4, 16                             ; 2 uses
-  %6 = add nsw i64 %.sroa.426.0.copyload.i.i.i.i, 17
-  %7 = add i64 %6, %5                             ; 3 uses
-  %8 = icmp uge i64 %7, %5
-  call void @llvm.assume(i1 %8)
-  %9 = icmp ult i64 %7, 9223372036854775793
-  call void @llvm.assume(i1 %9)
-  %i.el = sub nuw nsw i64 -16, %4
+4:                                                ; preds = %.noexc118.i
+  %or.cond.i.i.i.i.i.i.i = icmp ugt i64 %3, 2305843009213693950
+  br i1 %or.cond.i.i.i.i.i.i.i, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i, label %5, !prof !559
+
+5:                                                ; preds = %4
+  %6 = shl nuw i64 %3, 3
+  %7 = add nuw i64 %6, 8
+  %8 = and i64 %7, -16                            ; 3 uses
+  %9 = add nsw i64 %.sroa.426.0.copyload.i.i.i.i, 17
+  %10 = add i64 %9, %8                            ; 3 uses
+  %11 = icmp ult i64 %10, %8
+  br i1 %11, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i, label %12, !prof !331
+
+12:                                               ; preds = %5
+  %13 = icmp ugt i64 %10, 9223372036854775792
+  %spec.select2.i.i.i.i.i.i.i = select i1 %13, i64 0, i64 16
+  br label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i
+
+_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i: ; preds = %12, %5, %4
+  %.sroa.9.0.i.i.i.i.i.i.i = phi i64 [ %8, %12 ], [ undef, %5 ], [ undef, %4 ]
+  %.sroa.7.0.i.i.i.i.i.i.i = phi i64 [ %10, %12 ], [ undef, %5 ], [ undef, %4 ]
+  %.sroa.0.0.i.i.i.i.i.i.i = phi i64 [ %spec.select2.i.i.i.i.i.i.i, %12 ], [ 0, %5 ], [ 0, %4 ] ; 2 uses
+  %14 = icmp ne i64 %.sroa.0.0.i.i.i.i.i.i.i, 0
+  call void @llvm.assume(i1 %14)
+  %i.el = sub nsw i64 0, %.sroa.9.0.i.i.i.i.i.i.i
   %i.em = getelementptr inbounds i8, ptr %.sroa.025.0.copyload.i.i.i.i, i64 %i.el
   br label %_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapRNtNtCs2bHstFFhpHt_17datafusion_common6column6ColumnuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i
 
 _RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapRNtNtCs2bHstFFhpHt_17datafusion_common6column6ColumnuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i: ; preds = %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i, %.noexc118.i
-  %.sroa.514.0.i.i.i.i.i.i = phi ptr [ undef, %.noexc118.i ], [ %i.em, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i ] ; 4 uses
-  %.sroa.413.0.i.i.i.i.i.i = phi i64 [ undef, %.noexc118.i ], [ %7, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i ] ; 4 uses
-  %.sink.i.i.i.i.i.i.i = phi i64 [ 0, %.noexc118.i ], [ 16, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.514.0.i.i.i.i.i.i = phi ptr [ %i.em, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i ], [ undef, %.noexc118.i ] ; 4 uses
+  %.sroa.413.0.i.i.i.i.i.i = phi i64 [ %.sroa.7.0.i.i.i.i.i.i.i, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i ], [ undef, %.noexc118.i ] ; 4 uses
+  %.sink.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.0.i.i.i.i.i.i.i, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i ], [ 0, %.noexc118.i ] ; 4 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !78244)
   call void @llvm.experimental.noalias.scope.decl(metadata !78245)
   call void @llvm.experimental.noalias.scope.decl(metadata !78246)
@@ -275,8 +288,9 @@ bb.aj:                                            ; preds = %bb.al, %._crit_edge
 
 .body.i.i.i.i.i.i.i.i.i.i.i.i.i:                  ; preds = %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, %bb.db, %bb.cs, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit.i.i.i, %bb.aj
   %eh.lpad-body.i.i.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %lpad.loopexit.split-lp553, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ], [ %i.vs, %bb.db ], [ %i.ex, %bb.aj ], [ %eh.lpad-body65.i.i, %bb.cs ], [ %eh.lpad-body65.i.i, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit.i.i.i ] ; 2 uses
+  %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i64 %.sink.i.i.i.i.i.i.i, 0
   %i.ey = icmp eq i64 %.sroa.413.0.i.i.i.i.i.i, 0
-  %or.cond.i.i.i.i.i.i.i.i.i.i.i.i = or i1 %i.ek, %i.ey
+  %or.cond.i.i.i.i.i.i.i.i.i.i.i.i = or i1 %i.ey, %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   br i1 %or.cond.i.i.i.i.i.i.i.i.i.i.i.i, label %.body119.i, label %bb.ak
 
 bb.ak:                                            ; preds = %.body.i.i.i.i.i.i.i.i.i.i.i.i.i
@@ -679,8 +693,9 @@ _RNCINvXss_NtCsfKiFC1ztrmh_9hashbrown3setINtB8_8IntoIterRNtNtCs2bHstFFhpHt_17dat
   br i1 %i.vy, label %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.ai
 
 ._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i.i:            ; preds = %_RNCINvXss_NtCsfKiFC1ztrmh_9hashbrown3setINtB8_8IntoIterRNtNtCs2bHstFFhpHt_17datafusion_common6column6ColumnENtNtNtNtCscI6d9CVNmLh_4core4iter6traits8iterator8Iterator4folduNCINvNtNtB1O_8adapters6filter11filter_foldBR_uNCNCINvMs_NtNtCs1Jc0oVeks7E_15datafusion_expr12logical_plan7builderNtB3D_18LogicalPlanBuilder15sort_with_limitNtNtB3H_4expr4SortINtNtCs40k4W9msRzi_5alloc3vec3VecB5f_EE00NCINvNtB2Q_3map8map_foldBR_BS_uNvYBS_NtNtB1Q_5clone5Clone5cloneNCIB6f_BS_TBS_uEuNCINvXs8_NtCs7KEmJBkOrAg_8indexmap3setINtB7D_8IndexSetBS_EINtNtB1M_7collect6ExtendBS_E6extendINtNtB2Q_6cloned6ClonedINtB2O_6FilterINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3set8IntoIterBR_EB3t_EEE0NCINvNvB1I_8for_each4callB7n_NCINvXsb_NtB7F_3mapINtBbk_8IndexMapBS_uEIB8r_B7n_E6extendINtB6h_3MapB8Z_B7u_EE0E0E0E0E0E0Csc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RNvXsE_NtCsfKiFC1ztrmh_9hashbrown3mapINtB5_7HashMapRNtNtCs2bHstFFhpHt_17datafusion_common6column6ColumnuNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateENtNtNtNtCscI6d9CVNmLh_4core4iter6traits7collect12IntoIterator9into_iterCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i
+  %.not.i.i6.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i64 %.sink.i.i.i.i.i.i.i, 0
   %i.vz = icmp eq i64 %.sroa.413.0.i.i.i.i.i.i, 0
-  %or.cond8.i.i.i.i.i.i.i.i.i.i.i.i = or i1 %i.ek, %i.vz
+  %or.cond8.i.i.i.i.i.i.i.i.i.i.i.i = or i1 %i.vz, %.not.i.i6.i.i.i.i.i.i.i.i.i.i.i.i.i
   br i1 %or.cond8.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.dg, label %bb.df
 
 bb.df:                                            ; preds = %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i.i
@@ -1083,35 +1098,49 @@ bb.cg:                                            ; preds = %_RNvMsf_NtCs40k4W9m
 bb.ch:                                            ; preds = %bb.cg, %_RNCNvMsB_NtCs40k4W9msRzi_5alloc4syncINtB7_3ArcNtNtNtCs1Jc0oVeks7E_15datafusion_expr12logical_plan4plan11LogicalPlanE15unwrap_or_clone0Csc85D0lJ81Z_16lance_datafusion.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.814.i)
   %.sroa.07.0.copyload.i = load ptr, ptr %i.ag, align 8, !alias.scope !80142, !nonnull !330, !noundef !330 ; 6 uses
-  %.sroa.4.0.copyload.i218 = load i64, ptr %.sroa.4.0..sroa_idx.i217, align 8, !alias.scope !80142 ; 4 uses
+  %.sroa.4.0.copyload.i218 = load i64, ptr %.sroa.4.0..sroa_idx.i217, align 8, !alias.scope !80142 ; 3 uses
   %.sroa.58.0.copyload.i = load i64, ptr %.sroa.58.0..sroa_idx.i, align 8, !alias.scope !80142 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !80148
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(320) %i.q, ptr noundef nonnull readonly align 16 dereferenceable(320) %i.t, i64 320, i1 false), !noalias !80149
+  %2 = add i64 %.sroa.4.0.copyload.i218, 1        ; 2 uses
   %.val3.i.i.i.i.i.i = load <16 x i8>, ptr %.sroa.07.0.copyload.i, align 16, !noalias !80150
-  %i.km = icmp eq i64 %.sroa.4.0.copyload.i218, 0 ; 3 uses
-  br i1 %i.km, label %bb.ci, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i
+  %i.km = icmp eq i64 %.sroa.4.0.copyload.i218, 0
+  br i1 %i.km, label %bb.ci, label %3
 
-_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i: ; preds = %bb.ch
-  %2 = mul i64 %.sroa.4.0.copyload.i218, 112      ; 2 uses
-  %3 = add i64 %2, 112                            ; 2 uses
-  %4 = add i64 %.sroa.4.0.copyload.i218, 17
-  %5 = add i64 %4, %3                             ; 3 uses
-  %6 = icmp uge i64 %5, %3
-  call void @llvm.assume(i1 %6)
-  %7 = icmp ult i64 %5, 9223372036854775793
-  call void @llvm.assume(i1 %7)
-  %i.kn = sub i64 -112, %2
+3:                                                ; preds = %bb.ch
+  %4 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %2, i64 112) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i, label %6, !prof !331
+
+6:                                                ; preds = %3
+  %7 = extractvalue { i64, i1 } %4, 0             ; 3 uses
+  %8 = add i64 %.sroa.4.0.copyload.i218, 17
+  %9 = add i64 %8, %7                             ; 3 uses
+  %10 = icmp ult i64 %9, %7
+  br i1 %10, label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i, label %11, !prof !331
+
+11:                                               ; preds = %6
+  %12 = icmp ugt i64 %9, 9223372036854775792
+  %spec.select4.i.i.i.i.i.i = select i1 %12, i64 0, i64 16
+  br label %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i
+
+_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i: ; preds = %11, %6, %3
+  %.sroa.9.0.i.i.i.i.i.i = phi i64 [ %7, %11 ], [ undef, %6 ], [ undef, %3 ]
+  %.sroa.7.0.i.i.i.i.i.i = phi i64 [ %9, %11 ], [ undef, %6 ], [ undef, %3 ]
+  %.sroa.0.0.i.i.i.i.i.i = phi i64 [ %spec.select4.i.i.i.i.i.i, %11 ], [ 0, %6 ], [ 0, %3 ] ; 2 uses
+  %13 = icmp ne i64 %.sroa.0.0.i.i.i.i.i.i, 0
+  call void @llvm.assume(i1 %13)
+  %i.kn = sub nsw i64 0, %.sroa.9.0.i.i.i.i.i.i
   %i.ko = getelementptr inbounds i8, ptr %.sroa.07.0.copyload.i, i64 %i.kn
   br label %bb.ci
 
 bb.ci:                                            ; preds = %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i, %bb.ch
-  %.sroa.511.0.i.i.i.i.i = phi ptr [ undef, %bb.ch ], [ %i.ko, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i ] ; 3 uses
-  %i.kp = phi i64 [ undef, %bb.ch ], [ %5, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i ] ; 5 uses
-  %i.kq = phi i64 [ 0, %bb.ch ], [ 16, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i ] ; 3 uses
+  %.sroa.511.0.i.i.i.i.i = phi ptr [ %i.ko, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i ], [ undef, %bb.ch ] ; 3 uses
+  %i.kp = phi i64 [ %.sroa.7.0.i.i.i.i.i.i, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i ], [ undef, %bb.ch ] ; 5 uses
+  %i.kq = phi i64 [ %.sroa.0.0.i.i.i.i.i.i, %_RNvMs1_NtCsfKiFC1ztrmh_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i ], [ 0, %bb.ch ] ; 5 uses
   %i.kr = getelementptr inbounds nuw i8, ptr %.sroa.07.0.copyload.i, i64 16 ; 2 uses
   %i.ks = icmp sgt <16 x i8> %.val3.i.i.i.i.i.i, splat (i8 -1) ; 2 uses
-  %8 = getelementptr i8, ptr %.sroa.07.0.copyload.i, i64 %.sroa.4.0.copyload.i218
-  %i.kt = getelementptr i8, ptr %8, i64 1
+  %i.kt = getelementptr inbounds nuw i8, ptr %.sroa.07.0.copyload.i, i64 %2
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !80148
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k), !noalias !80148
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !80151
@@ -1245,8 +1274,9 @@ _RINvMsi_NtCsfKiFC1ztrmh_9hashbrown3rawINtB6_12RawIterRangeTNtNtCs1Jc0oVeks7E_15
   br i1 %.old3.i.i.i.i.i.i.i.i.i.i, label %_RNvMso_NtCsfKiFC1ztrmh_9hashbrown3rawINtB5_7RawIterTNtNtCs1Jc0oVeks7E_15datafusion_expr4expr4ExpruEE13drop_elementsCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i.i.i.i.i.i, label %.preheader.i.i.i.i.i.i.i.i.i.i
 
 _RNvMso_NtCsfKiFC1ztrmh_9hashbrown3rawINtB5_7RawIterTNtNtCs1Jc0oVeks7E_15datafusion_expr4expr4ExpruEE13drop_elementsCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i.i.i.i.i.i: ; preds = %.noexc.i.i.i, %bb.cl, %.thread167.i.i.i
+  %.not.i.i.i.i.i.i.i.i.i219 = icmp eq i64 %i.kq, 0
   %i.mc = icmp eq i64 %i.kp, 0
-  %or.cond.i.i = or i1 %i.km, %i.mc
+  %or.cond.i.i = or i1 %i.mc, %.not.i.i.i.i.i.i.i.i.i219
   br i1 %or.cond.i.i, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters3map3MapINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3set8IntoIterNtNtCs1Jc0oVeks7E_15datafusion_expr4expr4ExprENCINvNtNtB29_12logical_plan7builder7projectB25_INtB1c_7HashSetB25_EE0EECsc85D0lJ81Z_16lance_datafusion.exit.i.i.i, label %bb.cm
 
 bb.cm:                                            ; preds = %_RNvMso_NtCsfKiFC1ztrmh_9hashbrown3rawINtB5_7RawIterTNtNtCs1Jc0oVeks7E_15datafusion_expr4expr4ExpruEE13drop_elementsCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i.i.i.i.i.i
@@ -1439,8 +1469,9 @@ _RINvMsi_NtCsfKiFC1ztrmh_9hashbrown3rawINtB6_12RawIterRangeTNtNtCs1Jc0oVeks7E_15
   br i1 %.old3.i.i.i.i.i.i.i328.i.i.i, label %_RNvMso_NtCsfKiFC1ztrmh_9hashbrown3rawINtB5_7RawIterTNtNtCs1Jc0oVeks7E_15datafusion_expr4expr4ExpruEE13drop_elementsCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i.i.i329.i.i.i, label %.preheader.i.i.i.i.i.i.i321.i.i.i
 
 _RNvMso_NtCsfKiFC1ztrmh_9hashbrown3rawINtB5_7RawIterTNtNtCs1Jc0oVeks7E_15datafusion_expr4expr4ExpruEE13drop_elementsCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i.i.i329.i.i.i: ; preds = %.noexc338.i.i.i, %bb.do
+  %.not.i.i.i.i.i.i330.i.i.i = icmp eq i64 %i.kq, 0
   %i.nt = icmp eq i64 %i.kp, 0
-  %or.cond124.i.i = or i1 %i.km, %i.nt
+  %or.cond124.i.i = or i1 %i.nt, %.not.i.i.i.i.i.i330.i.i.i
   br i1 %or.cond124.i.i, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters3map3MapINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3set8IntoIterNtNtCs1Jc0oVeks7E_15datafusion_expr4expr4ExprENCINvNtNtB29_12logical_plan7builder7projectB25_INtB1c_7HashSetB25_EE0EECsc85D0lJ81Z_16lance_datafusion.exit339.i.i.i, label %bb.dc
 
 bb.dc:                                            ; preds = %_RNvMso_NtCsfKiFC1ztrmh_9hashbrown3rawINtB5_7RawIterTNtNtCs1Jc0oVeks7E_15datafusion_expr4expr4ExpruEE13drop_elementsCsc85D0lJ81Z_16lance_datafusion.exit.i.i.i.i.i.i329.i.i.i

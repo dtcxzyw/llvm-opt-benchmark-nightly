@@ -204,27 +204,39 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.f = load i64, ptr %i.e, align 8, !noundef !3
   %i.g = icmp eq i64 %i.c, 0
-  br i1 %i.g, label %_RNvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB5_8RawTableTNtNtNtCs7bpTdHNYxeX_20ruff_python_semantic7analyze14type_inference10PythonTypeuEE15into_allocationBV_.exit, label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+  br i1 %i.g, label %_RNvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB5_8RawTableTNtNtNtCs7bpTdHNYxeX_20ruff_python_semantic7analyze14type_inference10PythonTypeuEE15into_allocationBV_.exit, label %2
 
-_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %bb.a
-  %2 = add i64 %i.c, 16                           ; 2 uses
-  %3 = icmp uge i64 %2, %i.d
-  tail call void @llvm.assume(i1 %3)
-  %4 = and i64 %2, -16                            ; 3 uses
-  %5 = add i64 %i.c, 17
-  %6 = add i64 %5, %4                             ; 3 uses
-  %7 = icmp uge i64 %6, %4
-  tail call void @llvm.assume(i1 %7)
-  %8 = icmp ult i64 %6, 9223372036854775793
-  tail call void @llvm.assume(i1 %8)
-  %i.h = sub nsw i64 0, %4
+2:                                                ; preds = %bb.a
+  %3 = add i64 %i.c, 16                           ; 2 uses
+  %4 = icmp ult i64 %3, %i.d
+  br i1 %4, label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %5, !prof !4
+
+5:                                                ; preds = %2
+  %6 = and i64 %3, -16                            ; 3 uses
+  %7 = add i64 %i.c, 17
+  %8 = add i64 %7, %6                             ; 3 uses
+  %9 = icmp ult i64 %8, %6
+  br i1 %9, label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, label %10, !prof !4
+
+10:                                               ; preds = %5
+  %11 = icmp ugt i64 %8, 9223372036854775792
+  %spec.select2.i = select i1 %11, i64 0, i64 16
+  br label %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i
+
+_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i: ; preds = %10, %5, %2
+  %.sroa.9.0.i = phi i64 [ %6, %10 ], [ undef, %5 ], [ undef, %2 ]
+  %.sroa.7.0.i = phi i64 [ %8, %10 ], [ undef, %5 ], [ undef, %2 ]
+  %.sroa.0.0.i = phi i64 [ %spec.select2.i, %10 ], [ 0, %5 ], [ 0, %2 ] ; 2 uses
+  %12 = icmp ne i64 %.sroa.0.0.i, 0
+  tail call void @llvm.assume(i1 %12)
+  %i.h = sub nsw i64 0, %.sroa.9.0.i
   %i.i = getelementptr inbounds i8, ptr %i.a, i64 %i.h
   br label %_RNvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB5_8RawTableTNtNtNtCs7bpTdHNYxeX_20ruff_python_semantic7analyze14type_inference10PythonTypeuEE15into_allocationBV_.exit
 
 _RNvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB5_8RawTableTNtNtNtCs7bpTdHNYxeX_20ruff_python_semantic7analyze14type_inference10PythonTypeuEE15into_allocationBV_.exit: ; preds = %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i, %bb.a
-  %.sroa.514.0 = phi ptr [ undef, %bb.a ], [ %i.i, %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sroa.413.0 = phi i64 [ undef, %bb.a ], [ %6, %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
-  %.sink.i = phi i64 [ 0, %bb.a ], [ 16, %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ]
+  %.sroa.514.0 = phi ptr [ %i.i, %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sroa.413.0 = phi i64 [ %.sroa.7.0.i, %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ undef, %bb.a ]
+  %.sink.i = phi i64 [ %.sroa.0.0.i, %_RNvMs1_NtCsgQfI1edjipl_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i ], [ 0, %bb.a ]
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.k = icmp sgt <16 x i8> %.val3.i, splat (i8 -1)
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.d

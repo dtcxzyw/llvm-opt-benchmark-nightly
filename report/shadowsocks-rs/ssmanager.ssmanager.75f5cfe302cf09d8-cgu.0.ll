@@ -205,26 +205,41 @@ bb.c:                                             ; preds = %bb.v, %.lr.ph.i.i
   %.sroa.480.0.copyload.pre.i.i = load i64, ptr %i.ey, align 8, !noalias !41263 ; 3 uses
   %.sroa.582.0.copyload.pre.i.i = load i64, ptr %i.ez, align 8, !noalias !41263 ; 2 uses
   %.val3.i.i.i.i.i = load <16 x i8>, ptr %.sroa.079.0.copyload.pre.i.i, align 16, !noalias !41273
-  %i.kp = icmp eq i64 %.sroa.480.0.copyload.pre.i.i, 0 ; 5 uses
-  br i1 %i.kp, label %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i
+  %i.kp = icmp eq i64 %.sroa.480.0.copyload.pre.i.i, 0
+  br i1 %i.kp, label %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i, label %2
 
-_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i: ; preds = %._crit_edge.i.i
-  %2 = mul i64 %.sroa.480.0.copyload.pre.i.i, 80  ; 2 uses
-  %3 = add i64 %2, 80                             ; 2 uses
-  %4 = add i64 %.sroa.480.0.copyload.pre.i.i, 17
-  %5 = add i64 %4, %3                             ; 3 uses
-  %6 = icmp uge i64 %5, %3
-  call void @llvm.assume(i1 %6)
-  %7 = icmp ult i64 %5, 9223372036854775793
-  call void @llvm.assume(i1 %7)
-  %i.kq = sub i64 -80, %2
+2:                                                ; preds = %._crit_edge.i.i
+  %3 = add i64 %.sroa.480.0.copyload.pre.i.i, 1
+  %4 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %3, i64 80) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i, label %6, !prof !92
+
+6:                                                ; preds = %2
+  %7 = extractvalue { i64, i1 } %4, 0             ; 3 uses
+  %8 = add i64 %.sroa.480.0.copyload.pre.i.i, 17
+  %9 = add i64 %8, %7                             ; 3 uses
+  %10 = icmp ult i64 %9, %7
+  br i1 %10, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i, label %11, !prof !92
+
+11:                                               ; preds = %6
+  %12 = icmp ugt i64 %9, 9223372036854775792
+  %spec.select2.i.i.i.i.i = select i1 %12, i64 0, i64 16
+  br label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i
+
+_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i: ; preds = %11, %6, %2
+  %.sroa.9.0.i.i.i.i.i = phi i64 [ %7, %11 ], [ undef, %6 ], [ undef, %2 ]
+  %.sroa.7.0.i.i.i.i.i = phi i64 [ %9, %11 ], [ undef, %6 ], [ undef, %2 ]
+  %.sroa.0.0.i.i.i.i.i = phi i64 [ %spec.select2.i.i.i.i.i, %11 ], [ 0, %6 ], [ 0, %2 ] ; 2 uses
+  %13 = icmp ne i64 %.sroa.0.0.i.i.i.i.i, 0
+  call void @llvm.assume(i1 %13)
+  %i.kq = sub nsw i64 0, %.sroa.9.0.i.i.i.i.i
   %i.kr = getelementptr inbounds i8, ptr %.sroa.079.0.copyload.pre.i.i, i64 %i.kq
   br label %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i
 
 _RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i: ; preds = %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i, %._crit_edge.i.i
-  %.sroa.49.0.i.i.i.i = phi i64 [ undef, %._crit_edge.i.i ], [ %5, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ] ; 4 uses
-  %.sroa.510.0.i.i.i.i = phi ptr [ undef, %._crit_edge.i.i ], [ %i.kr, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ] ; 4 uses
-  %.sink.i.i.i.i.i = phi i64 [ 0, %._crit_edge.i.i ], [ 16, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ] ; 4 uses
+  %.sroa.49.0.i.i.i.i = phi i64 [ %.sroa.0.0.i.i.i.i.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ], [ 0, %._crit_edge.i.i ] ; 4 uses
+  %.sroa.59.0.i.i.i.i = phi i64 [ %.sroa.7.0.i.i.i.i.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ], [ undef, %._crit_edge.i.i ] ; 4 uses
+  %.sroa.610.0.i.i.i.i = phi ptr [ %i.kr, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ], [ undef, %._crit_edge.i.i ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.865.i.i)
   %i.ks = icmp eq i64 %.sroa.582.0.copyload.pre.i.i, 0
   br i1 %i.ks, label %.thread.i.i, label %.lr.ph121.i.i
@@ -236,10 +251,9 @@ _RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory
   br label %bb.d
 
 .thread.i.i:                                      ; preds = %bb.l, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i
-  %.sink.i.i.i161.i.i = phi i64 [ 0, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sink.i.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sink.i.i.i.i.i, %bb.l ]
-  %.sroa.510.0.i.i159.i.i = phi ptr [ undef, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sroa.510.0.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sroa.510.0.i.i.i.i, %bb.l ]
-  %.sroa.49.0.i.i157.i.i = phi i64 [ undef, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sroa.49.0.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sroa.49.0.i.i.i.i, %bb.l ]
-  %8 = phi i1 [ true, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %i.kp, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %i.kp, %bb.l ]
+  %.sroa.510.0.i.i159.i.i = phi ptr [ undef, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sroa.610.0.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sroa.610.0.i.i.i.i, %bb.l ]
+  %.sroa.49.0.i.i157.i.i = phi i64 [ undef, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sroa.59.0.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sroa.59.0.i.i.i.i, %bb.l ]
+  %.sroa.0.0.i.i159.i.i = phi i64 [ 0, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sroa.49.0.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sroa.49.0.i.i.i.i, %bb.l ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.865.i.i)
   br label %_RNvMso_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_7RawIterTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE13drop_elementsCsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i
 
@@ -488,17 +502,17 @@ _RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_1
   br i1 %.old3.i.i.i.i.i.i.i, label %_RNvMso_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_7RawIterTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE13drop_elementsCsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i, label %.preheader.i.i.i.i.i.i.i
 
 _RNvMso_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_7RawIterTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE13drop_elementsCsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i: ; preds = %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i, %bb.i, %.thread.i.i
-  %.sink.i.i.i160.i.i = phi i64 [ %.sink.i.i.i.i.i, %bb.i ], [ %.sink.i.i.i161.i.i, %.thread.i.i ], [ %.sink.i.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ]
-  %.sroa.510.0.i.i158.i.i = phi ptr [ %.sroa.510.0.i.i.i.i, %bb.i ], [ %.sroa.510.0.i.i159.i.i, %.thread.i.i ], [ %.sroa.510.0.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ] ; 2 uses
-  %.sroa.49.0.i.i156.i.i = phi i64 [ %.sroa.49.0.i.i.i.i, %bb.i ], [ %.sroa.49.0.i.i157.i.i, %.thread.i.i ], [ %.sroa.49.0.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ] ; 2 uses
-  %9 = phi i1 [ %i.kp, %bb.i ], [ %8, %.thread.i.i ], [ %i.kp, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ]
-  %i.qa = icmp eq i64 %.sroa.49.0.i.i156.i.i, 0
-  %or.cond.i.i = or i1 %9, %i.qa
+  %.sroa.610.0.i.i162.i.i = phi ptr [ %.sroa.610.0.i.i.i.i, %bb.i ], [ %.sroa.510.0.i.i159.i.i, %.thread.i.i ], [ %.sroa.610.0.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.59.0.i.i160.i.i = phi i64 [ %.sroa.59.0.i.i.i.i, %bb.i ], [ %.sroa.49.0.i.i157.i.i, %.thread.i.i ], [ %.sroa.59.0.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.49.0.i.i156.i.i = phi i64 [ %.sroa.49.0.i.i.i.i, %bb.i ], [ %.sroa.0.0.i.i159.i.i, %.thread.i.i ], [ %.sroa.49.0.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ] ; 2 uses
+  %.not.i.i.i.i.i.i = icmp eq i64 %.sroa.49.0.i.i156.i.i, 0
+  %i.qa = icmp eq i64 %.sroa.59.0.i.i160.i.i, 0
+  %or.cond.i.i = or i1 %i.qa, %.not.i.i.i.i.i.i
   br i1 %or.cond.i.i, label %_RNvMs_NtNtCsi1FNhPBS7PW_11hickory_net4xfer15dns_multiplexerINtB4_14DnsMultiplexerINtNtNtB8_3tcp17tcp_client_stream15TcpClientStreamINtNtNtB8_7runtime8iocompat17AsyncIoTokioAsStdINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamINtB28_17AsyncIoStdAsTokioIB26_NtNtNtCslxdWNweD0x2_11shadowsocks3net3tcp9TcpStreamEEEEEE14drop_cancelledCsa7TLgTh0CeG_9ssmanager.exit.i, label %bb.j
 
 bb.j:                                             ; preds = %_RNvMso_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_7RawIterTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE13drop_elementsCsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.510.0.i.i158.i.i) ]
-  call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.510.0.i.i158.i.i, i64 noundef %.sroa.49.0.i.i156.i.i, i64 noundef range(i64 1, -9223372036854775807) %.sink.i.i.i160.i.i) #45, !noalias !41296
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.610.0.i.i162.i.i) ]
+  call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.610.0.i.i162.i.i, i64 noundef %.sroa.59.0.i.i160.i.i, i64 noundef range(i64 1, -9223372036854775807) %.sroa.49.0.i.i156.i.i) #45, !noalias !41296
   br label %_RNvMs_NtNtCsi1FNhPBS7PW_11hickory_net4xfer15dns_multiplexerINtB4_14DnsMultiplexerINtNtNtB8_3tcp17tcp_client_stream15TcpClientStreamINtNtNtB8_7runtime8iocompat17AsyncIoTokioAsStdINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamINtB28_17AsyncIoStdAsTokioIB26_NtNtNtCslxdWNweD0x2_11shadowsocks3net3tcp9TcpStreamEEEEEE14drop_cancelledCsa7TLgTh0CeG_9ssmanager.exit.i
 
 bb.k:                                             ; preds = %_RINvMs1_NtCsbDKHzkXHCUM_9hashbrown3mapINtB6_7HashMaptNtNtNtCsi1FNhPBS7PW_11hickory_net4xfer15dns_multiplexer13ActiveRequestNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE12remove_entrytECsa7TLgTh0CeG_9ssmanager.exit.i
@@ -901,26 +915,41 @@ bb.c:                                             ; preds = %bb.v, %.lr.ph.i.i
   %.sroa.486.0.copyload.pre.i.i = load i64, ptr %i.ew, align 8, !noalias !41736 ; 3 uses
   %.sroa.588.0.copyload.pre.i.i = load i64, ptr %i.ex, align 8, !noalias !41736 ; 2 uses
   %.val3.i.i.i.i.i = load <16 x i8>, ptr %.sroa.085.0.copyload.pre.i.i, align 16, !noalias !41746
-  %i.kg = icmp eq i64 %.sroa.486.0.copyload.pre.i.i, 0 ; 5 uses
-  br i1 %i.kg, label %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i
+  %i.kg = icmp eq i64 %.sroa.486.0.copyload.pre.i.i, 0
+  br i1 %i.kg, label %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i, label %2
 
-_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i: ; preds = %._crit_edge.i.i
-  %2 = mul i64 %.sroa.486.0.copyload.pre.i.i, 80  ; 2 uses
-  %3 = add i64 %2, 80                             ; 2 uses
-  %4 = add i64 %.sroa.486.0.copyload.pre.i.i, 17
-  %5 = add i64 %4, %3                             ; 3 uses
-  %6 = icmp uge i64 %5, %3
-  call void @llvm.assume(i1 %6)
-  %7 = icmp ult i64 %5, 9223372036854775793
-  call void @llvm.assume(i1 %7)
-  %i.kh = sub i64 -80, %2
+2:                                                ; preds = %._crit_edge.i.i
+  %3 = add i64 %.sroa.486.0.copyload.pre.i.i, 1
+  %4 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %3, i64 80) ; 2 uses
+  %5 = extractvalue { i64, i1 } %4, 1
+  br i1 %5, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i, label %6, !prof !92
+
+6:                                                ; preds = %2
+  %7 = extractvalue { i64, i1 } %4, 0             ; 3 uses
+  %8 = add i64 %.sroa.486.0.copyload.pre.i.i, 17
+  %9 = add i64 %8, %7                             ; 3 uses
+  %10 = icmp ult i64 %9, %7
+  br i1 %10, label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i, label %11, !prof !92
+
+11:                                               ; preds = %6
+  %12 = icmp ugt i64 %9, 9223372036854775792
+  %spec.select2.i.i.i.i.i = select i1 %12, i64 0, i64 16
+  br label %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i
+
+_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i: ; preds = %11, %6, %2
+  %.sroa.9.0.i.i.i.i.i = phi i64 [ %7, %11 ], [ undef, %6 ], [ undef, %2 ]
+  %.sroa.7.0.i.i.i.i.i = phi i64 [ %9, %11 ], [ undef, %6 ], [ undef, %2 ]
+  %.sroa.0.0.i.i.i.i.i = phi i64 [ %spec.select2.i.i.i.i.i, %11 ], [ 0, %6 ], [ 0, %2 ] ; 2 uses
+  %13 = icmp ne i64 %.sroa.0.0.i.i.i.i.i, 0
+  call void @llvm.assume(i1 %13)
+  %i.kh = sub nsw i64 0, %.sroa.9.0.i.i.i.i.i
   %i.ki = getelementptr inbounds i8, ptr %.sroa.085.0.copyload.pre.i.i, i64 %i.kh
   br label %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i
 
 _RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i: ; preds = %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i, %._crit_edge.i.i
-  %.sroa.49.0.i.i.i.i = phi i64 [ undef, %._crit_edge.i.i ], [ %5, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ] ; 4 uses
-  %.sroa.510.0.i.i.i.i = phi ptr [ undef, %._crit_edge.i.i ], [ %i.ki, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ] ; 4 uses
-  %.sink.i.i.i.i.i = phi i64 [ 0, %._crit_edge.i.i ], [ 16, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ] ; 4 uses
+  %.sroa.49.0.i.i.i.i = phi i64 [ %.sroa.0.0.i.i.i.i.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ], [ 0, %._crit_edge.i.i ] ; 4 uses
+  %.sroa.59.0.i.i.i.i = phi i64 [ %.sroa.7.0.i.i.i.i.i, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ], [ undef, %._crit_edge.i.i ] ; 4 uses
+  %.sroa.610.0.i.i.i.i = phi ptr [ %i.ki, %_RNvMs1_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i ], [ undef, %._crit_edge.i.i ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.868.i.i)
   %i.kj = icmp eq i64 %.sroa.588.0.copyload.pre.i.i, 0
   br i1 %i.kj, label %.thread.i.i, label %.lr.ph134.i.i
@@ -945,10 +974,9 @@ _RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory
   br label %bb.d
 
 .thread.i.i:                                      ; preds = %bb.l, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i
-  %.sink.i.i.i182.i.i = phi i64 [ 0, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sink.i.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sink.i.i.i.i.i, %bb.l ]
-  %.sroa.510.0.i.i180.i.i = phi ptr [ undef, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sroa.510.0.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sroa.510.0.i.i.i.i, %bb.l ]
-  %.sroa.49.0.i.i178.i.i = phi i64 [ undef, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sroa.49.0.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sroa.49.0.i.i.i.i, %bb.l ]
-  %8 = phi i1 [ true, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %i.kg, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %i.kg, %bb.l ]
+  %.sroa.510.0.i.i180.i.i = phi ptr [ undef, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sroa.610.0.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sroa.610.0.i.i.i.i, %bb.l ]
+  %.sroa.49.0.i.i178.i.i = phi i64 [ undef, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sroa.59.0.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sroa.59.0.i.i.i.i, %bb.l ]
+  %.sroa.0.0.i.i180.i.i = phi i64 [ 0, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.thread.i.i ], [ %.sroa.49.0.i.i.i.i, %_RNvXsE_NtCsbDKHzkXHCUM_9hashbrown3mapINtB5_7HashMaptNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateENtNtNtNtCsf3Ta7LF998c_4core4iter6traits7collect12IntoIterator9into_iterCsa7TLgTh0CeG_9ssmanager.exit.i.i ], [ %.sroa.49.0.i.i.i.i, %bb.l ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.868.i.i)
   br label %_RNvMso_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_7RawIterTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE13drop_elementsCsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i
 
@@ -1183,17 +1211,17 @@ _RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_1
   br i1 %.old3.i.i.i.i.i.i.i, label %_RNvMso_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_7RawIterTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE13drop_elementsCsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i, label %.preheader.i.i.i.i.i.i.i
 
 _RNvMso_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_7RawIterTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE13drop_elementsCsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i: ; preds = %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i, %bb.i, %.thread.i.i
-  %.sink.i.i.i181.i.i = phi i64 [ %.sink.i.i.i.i.i, %bb.i ], [ %.sink.i.i.i182.i.i, %.thread.i.i ], [ %.sink.i.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ]
-  %.sroa.510.0.i.i179.i.i = phi ptr [ %.sroa.510.0.i.i.i.i, %bb.i ], [ %.sroa.510.0.i.i180.i.i, %.thread.i.i ], [ %.sroa.510.0.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ] ; 2 uses
-  %.sroa.49.0.i.i177.i.i = phi i64 [ %.sroa.49.0.i.i.i.i, %bb.i ], [ %.sroa.49.0.i.i178.i.i, %.thread.i.i ], [ %.sroa.49.0.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ] ; 2 uses
-  %9 = phi i1 [ %i.kg, %bb.i ], [ %8, %.thread.i.i ], [ %i.kg, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ]
-  %i.pp = icmp eq i64 %.sroa.49.0.i.i177.i.i, 0
-  %or.cond.i.i = or i1 %9, %i.pp
+  %.sroa.610.0.i.i183.i.i = phi ptr [ %.sroa.610.0.i.i.i.i, %bb.i ], [ %.sroa.510.0.i.i180.i.i, %.thread.i.i ], [ %.sroa.610.0.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.59.0.i.i181.i.i = phi i64 [ %.sroa.59.0.i.i.i.i, %bb.i ], [ %.sroa.49.0.i.i178.i.i, %.thread.i.i ], [ %.sroa.59.0.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.49.0.i.i177.i.i = phi i64 [ %.sroa.49.0.i.i.i.i, %bb.i ], [ %.sroa.0.0.i.i180.i.i, %.thread.i.i ], [ %.sroa.49.0.i.i.i.i, %_RINvMsi_NtCsbDKHzkXHCUM_9hashbrown3rawINtB6_12RawIterRangeTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE9next_implKb0_ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i.i ] ; 2 uses
+  %.not.i.i.i.i.i.i = icmp eq i64 %.sroa.49.0.i.i177.i.i, 0
+  %i.pp = icmp eq i64 %.sroa.59.0.i.i181.i.i, 0
+  %or.cond.i.i = or i1 %i.pp, %.not.i.i.i.i.i.i
   br i1 %or.cond.i.i, label %_RNvMs_NtNtCsi1FNhPBS7PW_11hickory_net4xfer15dns_multiplexerINtB4_14DnsMultiplexerINtNtNtB8_3tcp17tcp_client_stream15TcpClientStreamINtNtNtB8_7runtime8iocompat17AsyncIoTokioAsStdNtNtNtCslxdWNweD0x2_11shadowsocks3net3tcp9TcpStreamEEE14drop_cancelledCsa7TLgTh0CeG_9ssmanager.exit.i, label %bb.j
 
 bb.j:                                             ; preds = %_RNvMso_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_7RawIterTtNtNtCsi1FNhPBS7PW_11hickory_net5error8NetErrorEE13drop_elementsCsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i.i.i
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.510.0.i.i179.i.i) ]
-  call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.510.0.i.i179.i.i, i64 noundef %.sroa.49.0.i.i177.i.i, i64 noundef range(i64 1, -9223372036854775807) %.sink.i.i.i181.i.i) #45, !noalias !41765
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.610.0.i.i183.i.i) ]
+  call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.610.0.i.i183.i.i, i64 noundef %.sroa.59.0.i.i181.i.i, i64 noundef range(i64 1, -9223372036854775807) %.sroa.49.0.i.i177.i.i) #45, !noalias !41765
   br label %_RNvMs_NtNtCsi1FNhPBS7PW_11hickory_net4xfer15dns_multiplexerINtB4_14DnsMultiplexerINtNtNtB8_3tcp17tcp_client_stream15TcpClientStreamINtNtNtB8_7runtime8iocompat17AsyncIoTokioAsStdNtNtNtCslxdWNweD0x2_11shadowsocks3net3tcp9TcpStreamEEE14drop_cancelledCsa7TLgTh0CeG_9ssmanager.exit.i
 
 bb.k:                                             ; preds = %_RINvMs1_NtCsbDKHzkXHCUM_9hashbrown3mapINtB6_7HashMaptNtNtNtCsi1FNhPBS7PW_11hickory_net4xfer15dns_multiplexer13ActiveRequestNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE12remove_entrytECsa7TLgTh0CeG_9ssmanager.exit.i.i.i

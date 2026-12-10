@@ -204,7 +204,7 @@ bb.a:
   %i.a = alloca i32, align 4                      ; 7 uses
   %3 = alloca %"class.icu_78::UnicodeString", align 8 ; 12 uses
   %4 = alloca %"class.icu_78::UnicodeString", align 8 ; 12 uses
-  %i.b = alloca i32, align 4                      ; 5 uses
+  %i.b = alloca i32, align 4                      ; 6 uses
   %5 = alloca %"class.icu_78::UnicodeSetIterator", align 8 ; 8 uses
   %6 = alloca %"class.icu_78::UnicodeString", align 8 ; 7 uses
   %i.c = tail call noundef ptr @_ZN6icu_7811Normalizer215getNFKDInstanceER10UErrorCode(ptr noundef nonnull align 4 dereferenceable(4) %2) ; 4 uses
@@ -388,12 +388,16 @@ bb.t:                                             ; preds = %bb.r, %bb.s
   %i.bu = load ptr, ptr %i.r, align 8, !tbaa !51  ; 2 uses
   %i.bv = load i32, ptr %i.s, align 8, !tbaa !26  ; 2 uses
   %i.bw = icmp eq i32 %i.bv, 0
-  br i1 %i.bw, label %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit.thread, label %.preheader.i
+  br i1 %i.bw, label %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit.thread, label %.outer.i
 
-.preheader.i:                                     ; preds = %.critedge101.thread, %bb.z
-  %.022.i = phi i32 [ %.224.i, %bb.z ], [ 0, %.critedge101.thread ] ; 5 uses
-  %.021.i = phi i32 [ %.2.i, %bb.z ], [ %i.bv, %.critedge101.thread ] ; 2 uses
-  %i.bx = add nsw i32 %.021.i, %.022.i
+.outer.i:                                         ; preds = %.critedge101.thread, %bb.x
+  %.022.ph.i = phi i32 [ %i.by, %bb.x ], [ 0, %.critedge101.thread ] ; 4 uses
+  %.021.ph.i = phi i32 [ %.021.i, %bb.x ], [ %i.bv, %.critedge101.thread ]
+  br label %.preheader.i
+
+.preheader.i:                                     ; preds = %bb.z, %.outer.i
+  %.021.i = phi i32 [ %i.by, %bb.z ], [ %.021.ph.i, %.outer.i ] ; 2 uses
+  %i.bx = add nsw i32 %.021.i, %.022.ph.i
   %i.by = sdiv i32 %i.bx, 2                       ; 5 uses
   %i.bz = invoke noundef ptr @_ZNK6icu_787UVector9elementAtEi(ptr noundef nonnull align 8 dereferenceable(40) %1, i32 noundef %i.by)
           to label %.noexc unwind label %.loopexit134
@@ -409,41 +413,44 @@ bb.t:                                             ; preds = %bb.r, %bb.s
 
 .noexc107:                                        ; preds = %.noexc
   %i.ce = icmp eq i32 %i.cd, 0
-  br i1 %i.ce, label %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit, label %bb.u
+  br i1 %i.ce, label %bb.y, label %bb.u
 
 bb.u:                                             ; preds = %.noexc107
   %i.cf = icmp slt i32 %i.cd, 0
-  %i.cg = icmp eq i32 %i.by, %.022.i              ; 2 uses
+  %i.cg = icmp eq i32 %i.by, %.022.ph.i           ; 2 uses
   br i1 %i.cf, label %bb.v, label %bb.x
 
 bb.v:                                             ; preds = %bb.u
   br i1 %i.cg, label %bb.w, label %bb.z
 
 bb.w:                                             ; preds = %bb.v
-  %i.ch = xor i32 %.022.i, -1
-  br label %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit
+  %i.ch = xor i32 %.022.ph.i, -1
+  br label %bb.y
 
 bb.x:                                             ; preds = %bb.u
-  br i1 %i.cg, label %bb.y, label %bb.z
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
+  br i1 %i.cg, label %.loopexit.loopexit.i, label %.outer.i, !llvm.loop !87
 
-bb.y:                                             ; preds = %bb.x
-  %7 = sub nsw i32 -2, %.022.i
+bb.y:                                             ; preds = %.noexc107, %bb.w
+  %.126.ph.i = phi i32 [ %i.ch, %bb.w ], [ %i.by, %.noexc107 ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
   br label %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit
 
-bb.z:                                             ; preds = %bb.x, %bb.v
-  %.224.i = phi i32 [ %i.by, %bb.x ], [ %.022.i, %bb.v ]
-  %.2.i = phi i32 [ %.021.i, %bb.x ], [ %i.by, %bb.v ]
+bb.z:                                             ; preds = %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
   br label %.preheader.i, !llvm.loop !87
 
-_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit: ; preds = %.noexc107, %bb.w, %bb.y
-  %.126.ph.i = phi i32 [ %7, %bb.y ], [ %i.ch, %bb.w ], [ %i.by, %.noexc107 ] ; 4 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
-  %i.ci = icmp slt i32 %.126.ph.i, 0
+.loopexit.loopexit.i:                             ; preds = %bb.x
+  %7 = sub nsw i32 -2, %.022.ph.i
+  br label %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit
+
+_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit: ; preds = %.loopexit.loopexit.i, %bb.y
+  %.227.i = phi i32 [ %7, %.loopexit.loopexit.i ], [ %.126.ph.i, %bb.y ] ; 4 uses
+  %i.ci = icmp slt i32 %.227.i, 0
   br i1 %i.ci, label %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit.thread, label %bb.af
 
 _ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit.thread: ; preds = %.critedge101.thread, %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit
-  %.227.i129 = phi i32 [ %.126.ph.i, %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit ], [ -1, %.critedge101.thread ]
+  %.227.i129 = phi i32 [ %.227.i, %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit ], [ -1, %.critedge101.thread ]
   %i.cj = load i32, ptr %2, align 4, !tbaa !46
   %i.ck = icmp slt i32 %i.cj, 1
   br i1 %i.ck, label %bb.aa, label %_ZN6icu_7812_GLOBAL__N_111ownedStringERKNS_13UnicodeStringERNS_12LocalPointerIS1_EER10UErrorCode.exit
@@ -479,7 +486,7 @@ _ZN6icu_7812_GLOBAL__N_111ownedStringERKNS_13UnicodeStringERNS_12LocalPointerIS1
           to label %bb.aw unwind label %.loopexit.split-lp135
 
 bb.af:                                            ; preds = %_ZN6icu_7812_GLOBAL__N_112binarySearchERKNS_7UVectorERKNS_13UnicodeStringERKNS_8CollatorE.exit
-  %i.cp = invoke noundef ptr @_ZNK6icu_787UVector9elementAtEi(ptr noundef nonnull align 8 dereferenceable(40) %1, i32 noundef %.126.ph.i)
+  %i.cp = invoke noundef ptr @_ZNK6icu_787UVector9elementAtEi(ptr noundef nonnull align 8 dereferenceable(40) %1, i32 noundef %.227.i)
           to label %_ZN6icu_7812_GLOBAL__N_19getStringERKNS_7UVectorEi.exit unwind label %.loopexit.split-lp135 ; 5 uses
 
 _ZN6icu_7812_GLOBAL__N_19getStringERKNS_7UVectorEi.exit: ; preds = %bb.af
@@ -665,7 +672,7 @@ bb.av:                                            ; preds = %bb.at
 _ZN6icu_7812_GLOBAL__N_111ownedStringERKNS_13UnicodeStringERNS_12LocalPointerIS1_EER10UErrorCode.exit116: ; preds = %bb.au, %bb.at, %bb.aq, %bb.ar
   %.sroa.0.8 = phi ptr [ null, %bb.au ], [ null, %bb.at ], [ %.sroa.0.0, %bb.aq ], [ null, %bb.ar ] ; 2 uses
   %.0.i112 = phi ptr [ null, %bb.au ], [ %i.ez, %bb.at ], [ null, %bb.aq ], [ %.sroa.0.0, %bb.ar ]
-  invoke void @_ZN6icu_787UVector12setElementAtEPvi(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef %.0.i112, i32 noundef %.126.ph.i)
+  invoke void @_ZN6icu_787UVector12setElementAtEPvi(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef %.0.i112, i32 noundef %.227.i)
           to label %bb.aw unwind label %.loopexit.split-lp135
 
 .loopexit134:                                     ; preds = %.preheader.i, %.noexc

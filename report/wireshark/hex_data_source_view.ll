@@ -205,28 +205,34 @@ bb.f:                                             ; preds = %bb.e
   %i.x = getelementptr i8, ptr %0, i64 296
   %i.y = load i32, ptr %i.x, align 8              ; 3 uses
   %i.z = icmp slt i32 %i.y, 0
-  br i1 %i.z, label %bb.g, label %bb.h
+  br i1 %i.z, label %bb.g, label %_ZNK17HexDataSourceView14selectionRangeEPiS0_.exit
+
+_ZNK17HexDataSourceView14selectionRangeEPiS0_.exit: ; preds = %bb.f
+  %1 = tail call i32 @llvm.umin.i32(i32 %i.v, i32 %i.y) ; 2 uses
+  %2 = tail call i32 @llvm.umax.i32(i32 %i.v, i32 %i.y)
+  %reass.sub = sub nsw i32 %2, %1
+  %3 = add i32 %reass.sub, 1
+  %.phi.trans.insert = getelementptr i8, ptr %0, i64 304
+  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  br label %bb.h
 
 bb.g:                                             ; preds = %bb.e, %bb.f
   %i.aa = getelementptr i8, ptr %0, i64 304
   %i.ab = load i32, ptr %i.aa, align 8            ; 3 uses
-  %i.ac = icmp sgt i32 %i.ab, -1
-  br i1 %i.ac, label %.thread48, label %_ZNK17HexDataSourceView27annotationIndexIntersectingEii.exit
+  %i.ac = icmp sgt i32 %i.ab, -1                  ; 2 uses
+  %spec.select = tail call i32 @llvm.smax.i32(i32 %i.ab, i32 -1)
+  %spec.select25 = zext i1 %i.ac to i32
+  br label %bb.h
 
-bb.h:                                             ; preds = %bb.f
-  %1 = tail call i32 @llvm.umin.i32(i32 %i.v, i32 %i.y) ; 3 uses
-  %2 = tail call i32 @llvm.umax.i32(i32 %i.v, i32 %i.y)
-  %reass.sub = sub nsw i32 %2, %1
-  %3 = add i32 %reass.sub, 1                      ; 2 uses
-  %.phi.trans.insert = getelementptr i8, ptr %0, i64 304
-  %.pre = load i32, ptr %.phi.trans.insert, align 8 ; 2 uses
-  %i.ad = icmp slt i32 %.pre, 0
+bb.h:                                             ; preds = %bb.g, %_ZNK17HexDataSourceView14selectionRangeEPiS0_.exit
+  %4 = phi i32 [ %.pre, %_ZNK17HexDataSourceView14selectionRangeEPiS0_.exit ], [ %i.ab, %bb.g ] ; 3 uses
+  %.017 = phi i32 [ %1, %_ZNK17HexDataSourceView14selectionRangeEPiS0_.exit ], [ %spec.select, %bb.g ] ; 3 uses
+  %.016 = phi i32 [ %3, %_ZNK17HexDataSourceView14selectionRangeEPiS0_.exit ], [ %spec.select25, %bb.g ] ; 2 uses
+  %.09.shrunk = phi i1 [ true, %_ZNK17HexDataSourceView14selectionRangeEPiS0_.exit ], [ %i.ac, %bb.g ] ; 2 uses
+  %i.ad = icmp slt i32 %4, 0
   br i1 %i.ad, label %_ZNK17HexDataSourceView17annotationIndexAtEi.exit, label %.thread48
 
-.thread48:                                        ; preds = %bb.g, %bb.h
-  %.01653 = phi i32 [ %3, %bb.h ], [ 1, %bb.g ]   ; 3 uses
-  %.01752 = phi i32 [ %1, %bb.h ], [ %i.ab, %bb.g ] ; 3 uses
-  %4 = phi i32 [ %.pre, %bb.h ], [ %i.ab, %bb.g ] ; 2 uses
+.thread48:                                        ; preds = %bb.h
   %i.ae = getelementptr i8, ptr %0, i64 280
   %i.af = load i64, ptr %i.ae, align 8
   %i.ag = getelementptr i8, ptr %0, i64 272
@@ -261,25 +267,24 @@ bb.i:                                             ; preds = %.lr.ph
   br i1 %.not22.i, label %.loopexit.loopexit30.i, label %.outer.i, !llvm.loop !1
 
 .loopexit.loopexit30.i:                           ; preds = %.split.i
-  %5 = and i64 %i.ak, 2147483648
-  %6 = icmp ne i64 %5, 0
+  %5 = trunc i64 %i.ak to i32
   br label %_ZNK17HexDataSourceView17annotationIndexAtEi.exit
 
 _ZNK17HexDataSourceView17annotationIndexAtEi.exit: ; preds = %.outer.i, %bb.i, %bb.h, %.loopexit.loopexit30.i
-  %.01646 = phi i32 [ %3, %bb.h ], [ %.01653, %.loopexit.loopexit30.i ], [ %.01653, %bb.i ], [ %.01653, %.outer.i ] ; 2 uses
-  %.01745 = phi i32 [ %1, %bb.h ], [ %.01752, %.loopexit.loopexit30.i ], [ %.01752, %bb.i ], [ %.01752, %.outer.i ] ; 3 uses
-  %.3.i = phi i1 [ true, %bb.h ], [ %6, %.loopexit.loopexit30.i ], [ true, %bb.i ], [ true, %.outer.i ]
-  br i1 %.3.i, label %bb.j, label %_ZNK17HexDataSourceView27annotationIndexIntersectingEii.exit
+  %.01646 = phi i32 [ -1, %bb.h ], [ %5, %.loopexit.loopexit30.i ], [ -1, %bb.i ], [ -1, %.outer.i ] ; 2 uses
+  %6 = icmp slt i32 %.01646, 0
+  %or.cond = and i1 %.09.shrunk, %6
+  br i1 %or.cond, label %bb.j, label %_ZNK17HexDataSourceView27annotationIndexIntersectingEii.exit
 
 bb.j:                                             ; preds = %_ZNK17HexDataSourceView17annotationIndexAtEi.exit
-  %i.aq = icmp slt i32 %.01745, 0
-  %i.ar = icmp slt i32 %.01646, 1
+  %i.aq = icmp slt i32 %.017, 0
+  %i.ar = icmp slt i32 %.016, 1
   %or.cond.i = or i1 %i.aq, %i.ar
   br i1 %or.cond.i, label %_ZNK17HexDataSourceView27annotationIndexIntersectingEii.exit, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.as = add nsw i32 %.01745, -1
-  %i.at = add i32 %i.as, %.01646
+  %i.as = add nsw i32 %.017, -1
+  %i.at = add i32 %i.as, %.016
   %i.au = getelementptr i8, ptr %0, i64 280
   %i.av = load i64, ptr %i.au, align 8            ; 2 uses
   %i.aw = icmp slt i64 %i.av, 1
@@ -303,7 +308,7 @@ bb.l:                                             ; preds = %.backedge.i, %.lr.p
   %i.bd = load i32, ptr %i.bc, align 4
   %i.be = add i32 %i.bb, -1
   %i.bf = add i32 %i.be, %i.bd
-  %.not24.i = icmp slt i32 %i.bf, %.01745
+  %.not24.i = icmp slt i32 %i.bf, %.017
   br i1 %.not24.i, label %.backedge.i, label %.loopexit.split.loop.exit.i
 
 .backedge.i:                                      ; preds = %.split.i14, %bb.l
@@ -311,20 +316,19 @@ bb.l:                                             ; preds = %.backedge.i, %.lr.p
   br i1 %i.bg, label %_ZNK17HexDataSourceView27annotationIndexIntersectingEii.exit, label %bb.l, !llvm.loop !2
 
 .loopexit.split.loop.exit.i:                      ; preds = %.split.i14
-  %7 = and i64 %i.az, 2147483648
-  %8 = icmp eq i64 %7, 0
+  %7 = trunc i64 %i.az to i32
   br label %_ZNK17HexDataSourceView27annotationIndexIntersectingEii.exit
 
-_ZNK17HexDataSourceView27annotationIndexIntersectingEii.exit: ; preds = %.backedge.i, %bb.g, %.loopexit.split.loop.exit.i, %bb.k, %bb.j, %_ZNK17HexDataSourceView17annotationIndexAtEi.exit
-  %.09.shrunk4760 = phi i1 [ true, %_ZNK17HexDataSourceView17annotationIndexAtEi.exit ], [ true, %bb.j ], [ true, %.loopexit.split.loop.exit.i ], [ true, %bb.k ], [ false, %bb.g ], [ true, %.backedge.i ]
-  %.0 = phi i1 [ true, %_ZNK17HexDataSourceView17annotationIndexAtEi.exit ], [ false, %bb.j ], [ %8, %.loopexit.split.loop.exit.i ], [ false, %bb.k ], [ false, %bb.g ], [ false, %.backedge.i ] ; 2 uses
-  tail call void @_ZN7QAction10setEnabledEb(ptr noundef nonnull align 8 dereferenceable_or_null(16) %i.t, i1 noundef zeroext %.09.shrunk4760)
+_ZNK17HexDataSourceView27annotationIndexIntersectingEii.exit: ; preds = %.backedge.i, %.loopexit.split.loop.exit.i, %bb.k, %bb.j, %_ZNK17HexDataSourceView17annotationIndexAtEi.exit
+  %.0 = phi i32 [ %.01646, %_ZNK17HexDataSourceView17annotationIndexAtEi.exit ], [ -1, %bb.j ], [ %7, %.loopexit.split.loop.exit.i ], [ -1, %bb.k ], [ -1, %.backedge.i ]
+  tail call void @_ZN7QAction10setEnabledEb(ptr noundef nonnull align 8 dereferenceable_or_null(16) %i.t, i1 noundef zeroext %.09.shrunk)
   %i.bh = getelementptr i8, ptr %0, i64 368
   %i.bi = load ptr, ptr %i.bh, align 8
-  tail call void @_ZN7QAction10setEnabledEb(ptr noundef align 8 dereferenceable_or_null(16) %i.bi, i1 noundef zeroext %.0)
+  %8 = icmp sgt i32 %.0, -1                       ; 2 uses
+  tail call void @_ZN7QAction10setEnabledEb(ptr noundef align 8 dereferenceable_or_null(16) %i.bi, i1 noundef zeroext %8)
   %i.bj = getelementptr i8, ptr %0, i64 376
   %i.bk = load ptr, ptr %i.bj, align 8
-  tail call void @_ZN7QAction10setEnabledEb(ptr noundef align 8 dereferenceable_or_null(16) %i.bk, i1 noundef zeroext %.0)
+  tail call void @_ZN7QAction10setEnabledEb(ptr noundef align 8 dereferenceable_or_null(16) %i.bk, i1 noundef zeroext %8)
   br label %bb.m
 
 bb.m:                                             ; preds = %_ZNK17HexDataSourceView27annotationIndexIntersectingEii.exit, %bb.d

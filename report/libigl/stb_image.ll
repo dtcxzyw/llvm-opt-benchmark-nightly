@@ -205,8 +205,8 @@ bb.m:                                             ; preds = %_ZL22stbi__jpeg_huf
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.ad, %bb.m
-  %i.bu = phi i32 [ %.pre, %bb.m ], [ %14, %bb.ad ]
-  %.057 = phi i32 [ 1, %bb.m ], [ %.4.ph, %bb.ad ] ; 3 uses
+  %i.bu = phi i32 [ %.pre, %bb.m ], [ %10, %bb.ad ]
+  %.057 = phi i32 [ 1, %bb.m ], [ %.4101, %bb.ad ] ; 3 uses
   %i.bv = icmp slt i32 %i.bu, 16
   br i1 %i.bv, label %bb.o, label %bb.p
 
@@ -234,7 +234,6 @@ bb.q:                                             ; preds = %bb.p
   %i.ch = load i32, ptr %i.a, align 4, !tbaa !90
   %i.ci = sub nsw i32 %i.ch, %i.cf                ; 2 uses
   store i32 %i.ci, ptr %i.a, align 4, !tbaa !90
-  %7 = add nsw i32 %i.ce, 1
   %i.cj = sext i32 %i.ce to i64
   %i.ck = getelementptr inbounds i8, ptr @_ZL19stbi__jpeg_dezigzag, i64 %i.cj
   %i.cl = load i8, ptr %i.ck, align 1, !tbaa !34
@@ -243,9 +242,7 @@ bb.q:                                             ; preds = %bb.p
   %i.co = getelementptr inbounds nuw [2 x i8], ptr %6, i64 %i.cn
   %i.cp = load i16, ptr %i.co, align 2, !tbaa !41
   %i.cq = mul i16 %i.cp, %i.cm
-  %8 = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %i.cn
-  store i16 %i.cq, ptr %8, align 2, !tbaa !41
-  br label %bb.ad
+  br label %.thread98.sink.split
 
 bb.r:                                             ; preds = %bb.p
   %i.cr = load i32, ptr %i.a, align 4, !tbaa !90
@@ -326,25 +323,17 @@ _ZL22stbi__jpeg_huff_decodeP10stbi__jpegP13stbi__huffman.exit76: ; preds = %bb.a
   %i.dx = phi i32 [ %i.dt, %bb.aa ], [ %i.dd, %bb.v ] ; 3 uses
   %.pn = phi i64 [ %i.dv, %bb.aa ], [ %i.cw, %bb.v ]
   %.1.i72.in.in = getelementptr inbounds i8, ptr %i.br, i64 %.pn
-  %.1.i72.in = load i8, ptr %.1.i72.in.in, align 1, !tbaa !34 ; 2 uses
-  %.1.i72 = zext i8 %.1.i72.in to i32             ; 2 uses
+  %.1.i72.in = load i8, ptr %.1.i72.in.in, align 1, !tbaa !34
+  %.1.i75.in.fr = freeze i8 %.1.i72.in            ; 2 uses
+  %.1.i72 = zext i8 %.1.i75.in.fr to i32          ; 2 uses
   %i.dy = and i32 %.1.i72, 15                     ; 6 uses
   %i.dz = icmp eq i32 %i.dy, 0
-  br i1 %i.dz, label %9, label %bb.ab
-
-9:                                                ; preds = %_ZL22stbi__jpeg_huff_decodeP10stbi__jpegP13stbi__huffman.exit76
-  %.not69 = icmp eq i8 %.1.i72.in, -16
-  br i1 %.not69, label %10, label %.loopexit
-
-10:                                               ; preds = %9
-  %11 = add nsw i32 %.057, 16
-  br label %bb.ad
+  br i1 %i.dz, label %7, label %bb.ab
 
 bb.ab:                                            ; preds = %_ZL22stbi__jpeg_huff_decodeP10stbi__jpegP13stbi__huffman.exit76
   %i.ea = lshr i32 %.1.i72, 4
-  %12 = add nsw i32 %i.ea, %.057                  ; 2 uses
-  %i.eb = add nsw i32 %12, 1
-  %i.ec = sext i32 %12 to i64
+  %i.eb = add nsw i32 %i.ea, %.057                ; 2 uses
+  %i.ec = sext i32 %i.eb to i64
   %i.ed = getelementptr inbounds i8, ptr @_ZL19stbi__jpeg_dezigzag, i64 %i.ec
   %i.ee = load i8, ptr %i.ed, align 1, !tbaa !34
   %i.ef = icmp samesign ult i32 %i.dx, %i.dy
@@ -356,7 +345,7 @@ bb.ac:                                            ; preds = %bb.ab
   %.pre98 = load i32, ptr %i.e, align 8, !tbaa !91
   br label %_ZL20stbi__extend_receiveP10stbi__jpegi.exit80
 
-_ZL20stbi__extend_receiveP10stbi__jpegi.exit80:   ; preds = %bb.ab, %bb.ac
+_ZL20stbi__extend_receiveP10stbi__jpegi.exit80:   ; preds = %bb.ac, %bb.ab
   %i.eg = phi i32 [ %.pre98, %bb.ac ], [ %i.dw, %bb.ab ] ; 3 uses
   %i.eh = phi i32 [ %.pre.i79, %bb.ac ], [ %i.dx, %bb.ab ]
   %i.ei = tail call i32 @llvm.fshl.i32(i32 %i.eg, i32 %i.eg, i32 %i.dy) ; 2 uses
@@ -378,14 +367,27 @@ _ZL20stbi__extend_receiveP10stbi__jpegi.exit80:   ; preds = %bb.ab, %bb.ac
   %i.eu = load i16, ptr %i.et, align 2, !tbaa !41
   %i.ev = trunc i32 %i.er to i16
   %i.ew = mul i16 %i.eu, %i.ev
-  %13 = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %i.es
-  store i16 %i.ew, ptr %13, align 2, !tbaa !41
+  br label %.thread98.sink.split
+
+7:                                                ; preds = %_ZL22stbi__jpeg_huff_decodeP10stbi__jpegP13stbi__huffman.exit76
+  %.not69 = icmp eq i8 %.1.i75.in.fr, -16
+  %8 = add nsw i32 %.057, 16
+  br i1 %.not69, label %bb.ad, label %.loopexit
+
+.thread98.sink.split:                             ; preds = %bb.q, %_ZL20stbi__extend_receiveP10stbi__jpegi.exit80
+  %.sink124 = phi i64 [ %i.es, %_ZL20stbi__extend_receiveP10stbi__jpegi.exit80 ], [ %i.cn, %bb.q ]
+  %.sink = phi i16 [ %i.ew, %_ZL20stbi__extend_receiveP10stbi__jpegi.exit80 ], [ %i.cq, %bb.q ]
+  %.ph = phi i32 [ %i.en, %_ZL20stbi__extend_receiveP10stbi__jpegi.exit80 ], [ %i.ci, %bb.q ]
+  %.4101.ph.in = phi i32 [ %i.eb, %_ZL20stbi__extend_receiveP10stbi__jpegi.exit80 ], [ %i.ce, %bb.q ]
+  %.4101.ph = add nsw i32 %.4101.ph.in, 1
+  %9 = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %.sink124
+  store i16 %.sink, ptr %9, align 2, !tbaa !41
   br label %bb.ad
 
-bb.ad:                                            ; preds = %bb.q, %_ZL20stbi__extend_receiveP10stbi__jpegi.exit80, %10
-  %14 = phi i32 [ %i.dx, %10 ], [ %i.en, %_ZL20stbi__extend_receiveP10stbi__jpegi.exit80 ], [ %i.ci, %bb.q ]
-  %.4.ph = phi i32 [ %11, %10 ], [ %i.eb, %_ZL20stbi__extend_receiveP10stbi__jpegi.exit80 ], [ %7, %bb.q ] ; 2 uses
-  %i.ex = icmp slt i32 %.4.ph, 64
+bb.ad:                                            ; preds = %.thread98.sink.split, %7
+  %10 = phi i32 [ %i.dx, %7 ], [ %.ph, %.thread98.sink.split ]
+  %.4101 = phi i32 [ %8, %7 ], [ %.4101.ph, %.thread98.sink.split ] ; 2 uses
+  %i.ex = icmp slt i32 %.4101, 64
   br i1 %i.ex, label %bb.n, label %.loopexit, !llvm.loop !474
 
 .loopexit.sink.split.sink.split:                  ; preds = %bb.y, %bb.h
@@ -394,12 +396,12 @@ bb.ad:                                            ; preds = %bb.q, %_ZL20stbi__e
   store i32 %i.ey, ptr %i.a, align 4, !tbaa !90
   br label %.loopexit.sink.split
 
-.loopexit.sink.split:                             ; preds = %bb.u, %bb.z, %.loopexit.sink.split.sink.split, %bb.i, %bb.d
+.loopexit.sink.split:                             ; preds = %bb.z, %bb.u, %.loopexit.sink.split.sink.split, %bb.i, %bb.d
   store ptr @.str.36, ptr @_ZL22stbi__g_failure_reason, align 8, !tbaa !23
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.ad, %9, %.loopexit.sink.split
-  %.463 = phi i32 [ 0, %.loopexit.sink.split ], [ 1, %9 ], [ 1, %bb.ad ]
+.loopexit:                                        ; preds = %bb.ad, %7, %.loopexit.sink.split
+  %.463 = phi i32 [ 0, %.loopexit.sink.split ], [ 1, %7 ], [ 1, %bb.ad ]
   ret i32 %.463
 }
 

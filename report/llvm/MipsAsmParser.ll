@@ -204,28 +204,29 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d
   %i.aa = add nsw i64 %.fr36, 3
-  %7 = icmp slt i64 %.fr36, -32768
-  br i1 %7, label %8, label %.thread22
-
-8:                                                ; preds = %bb.e
+  %7 = add nsw i64 %.fr36, 32768
+  %8 = icmp ult i64 %7, 65536                     ; 4 uses
+  %9 = xor i1 %8, true
+  %spec.select37 = select i1 %8, i64 %.fr36, i64 0
+  %spec.select39 = select i1 %8, i64 %i.aa, i64 3
   br label %.thread22
 
-.thread22:                                        ; preds = %8, %bb.e, %bb.d
-  %9 = phi i64 [ 0, %bb.d ], [ 0, %8 ], [ %.fr36, %bb.e ] ; 2 uses
-  %10 = phi i1 [ false, %bb.d ], [ false, %8 ], [ true, %bb.e ] ; 2 uses
-  %11 = phi i1 [ true, %bb.d ], [ true, %8 ], [ false, %bb.e ]
-  %12 = phi i64 [ 3, %bb.d ], [ 3, %8 ], [ %i.aa, %bb.e ] ; 2 uses
+.thread22:                                        ; preds = %bb.e, %bb.d
+  %10 = phi i64 [ 0, %bb.d ], [ %spec.select37, %bb.e ] ; 2 uses
+  %11 = phi i1 [ false, %bb.d ], [ %8, %bb.e ]    ; 2 uses
+  %12 = phi i1 [ true, %bb.d ], [ %9, %bb.e ]
+  %13 = phi i64 [ 3, %bb.d ], [ %spec.select39, %bb.e ] ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 152
   %.val51 = load i8, ptr %i.ab, align 8, !tbaa !246, !range !241, !noundef !48
   %i.ac = trunc nuw i8 %.val51 to i1              ; 2 uses
-  %spec.select30 = select i1 %i.ac, i64 %12, i64 %9
-  %spec.select31 = select i1 %i.ac, i64 %9, i64 %12
+  %spec.select30 = select i1 %i.ac, i64 %13, i64 %10
+  %spec.select31 = select i1 %i.ac, i64 %10, i64 %13
   %i.ad = load i32, ptr %1, align 8, !tbaa !331
   %i.ae = icmp eq i32 %i.ad, 777                  ; 3 uses
   %i.af = icmp eq i32 %i.v, %i.t
-  %spec.select = and i1 %i.af, %10
+  %spec.select = and i1 %i.af, %11
   %i.ag = select i1 %i.ae, i1 %spec.select, i1 false ; 4 uses
-  %or.cond = or i1 %11, %i.ag
+  %or.cond = or i1 %12, %i.ag
   br i1 %or.cond, label %bb.f, label %bb.h
 
 bb.f:                                             ; preds = %.thread22
@@ -307,7 +308,7 @@ _ZN12_GLOBAL__N_113MipsAsmParser8getATRegEN4llvm5SMLocE.exit: ; preds = %_ZN12_G
 
 bb.h:                                             ; preds = %_ZN12_GLOBAL__N_113MipsAsmParser8getATRegEN4llvm5SMLocE.exit, %.thread22
   %.sroa.01.0 = phi i32 [ %i.bn, %_ZN12_GLOBAL__N_113MipsAsmParser8getATRegEN4llvm5SMLocE.exit ], [ %i.v, %.thread22 ] ; 4 uses
-  br i1 %10, label %bb.j, label %bb.i
+  br i1 %11, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 104

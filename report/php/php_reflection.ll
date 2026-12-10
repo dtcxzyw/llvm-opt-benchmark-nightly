@@ -202,7 +202,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   tail call void @zend_wrong_parameters_count_error(i32 noundef 2, i32 noundef 2) #11
-  br label %bb.f
+  br label %.critedge.critedge
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 10 uses
@@ -217,19 +217,28 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.j = load ptr, ptr %i.g, align 8, !tbaa !34
   store ptr %i.j, ptr %i.a, align 8, !tbaa !48
-  br label %.critedge.critedge
+  br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
   store ptr null, ptr %i.a, align 8, !tbaa !48
   %i.k = load i64, ptr %i.g, align 8, !tbaa !34
   store i64 %i.k, ptr %i.b, align 8, !tbaa !45
-  br label %.critedge.critedge
+  br label %bb.f
 
 zend_parse_arg_str_or_long.exit:                  ; preds = %bb.c
   %i.l = call zeroext i1 @zend_parse_arg_str_or_long_slow(ptr noundef nonnull %i.g, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, i32 noundef 2) #11
-  br i1 %i.l, label %.critedge.critedge, label %bb.f, !prof !53
+  %cond.fr = freeze i1 %i.l
+  br i1 %cond.fr, label %bb.f, label %.critedge.critedge, !prof !53
 
-.critedge.critedge:                               ; preds = %bb.d, %bb.e, %zend_parse_arg_str_or_long.exit
+.critedge.critedge:                               ; preds = %zend_parse_arg_str_or_long.exit, %bb.b
+  %.0208316 = phi i32 [ 1, %bb.b ], [ 9, %zend_parse_arg_str_or_long.exit ]
+  %.0209315 = phi i32 [ 0, %bb.b ], [ 28, %zend_parse_arg_str_or_long.exit ]
+  %.0210314 = phi ptr [ null, %bb.b ], [ %i.g, %zend_parse_arg_str_or_long.exit ]
+  %.0211313 = phi i32 [ 0, %bb.b ], [ 2, %zend_parse_arg_str_or_long.exit ]
+  call void @zend_wrong_parameter_error(i32 noundef %.0208316, i32 noundef %.0211313, ptr noundef null, i32 noundef %.0209315, ptr noundef %.0210314) #11
+  br label %.critedge
+
+bb.f:                                             ; preds = %zend_parse_arg_str_or_long.exit, %bb.d, %bb.e
   %2 = load ptr, ptr %i.c, align 8, !tbaa !34     ; 5 uses
   %3 = getelementptr inbounds i8, ptr %2, i64 -40 ; 2 uses
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
@@ -240,15 +249,7 @@ zend_parse_arg_str_or_long.exit:                  ; preds = %bb.c
     i8 8, label %bb.bh
   ]
 
-bb.f:                                             ; preds = %bb.b, %zend_parse_arg_str_or_long.exit
-  %.0211 = phi i32 [ 0, %bb.b ], [ 2, %zend_parse_arg_str_or_long.exit ]
-  %.0210 = phi ptr [ null, %bb.b ], [ %i.g, %zend_parse_arg_str_or_long.exit ]
-  %.0209 = phi i32 [ 0, %bb.b ], [ 28, %zend_parse_arg_str_or_long.exit ]
-  %.0208 = phi i32 [ 1, %bb.b ], [ 9, %zend_parse_arg_str_or_long.exit ]
-  call void @zend_wrong_parameter_error(i32 noundef %.0208, i32 noundef %.0211, ptr noundef null, i32 noundef %.0209, ptr noundef %.0210) #11
-  br label %.critedge
-
-bb.g:                                             ; preds = %.critedge.critedge
+bb.g:                                             ; preds = %bb.f
   %i.m = load ptr, ptr %i.f, align 8, !tbaa !34   ; 4 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 24
   %i.o = load i8, ptr %i.n, align 8, !tbaa !34
@@ -342,7 +343,7 @@ bb.r:                                             ; preds = %zend_string_release
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !34
   br label %zend_string_release.exit
 
-bb.s:                                             ; preds = %.critedge.critedge
+bb.s:                                             ; preds = %bb.f
   %i.az = load ptr, ptr %i.f, align 8, !tbaa !34
   %i.ba = call ptr @zend_hash_index_find(ptr noundef %i.az, i64 noundef 0) #11 ; 6 uses
   %i.bb = icmp eq ptr %i.ba, null
@@ -656,7 +657,7 @@ bb.bg:                                            ; preds = %bb.be
   call void @_efree(ptr noundef nonnull %i.cy) #11
   br label %zend_string_release.exit
 
-bb.bh:                                            ; preds = %.critedge.critedge
+bb.bh:                                            ; preds = %bb.f
   %i.fb = load ptr, ptr %i.f, align 8, !tbaa !34  ; 2 uses
   %i.fc = getelementptr inbounds nuw i8, ptr %i.fb, i64 16
   %i.fd = load ptr, ptr %i.fc, align 8, !tbaa !51 ; 6 uses
@@ -702,7 +703,7 @@ bb.bj:                                            ; preds = %bb.bi
   %i.fw = call ptr (ptr, i64, ptr, ...) @zend_throw_exception_ex(ptr noundef %i.fs, i64 noundef 0, ptr noundef nonnull @.str.21, ptr noundef nonnull %i.fv, ptr noundef nonnull @.str.22) #11 ; 0 uses
   br label %.critedge
 
-bb.bk:                                            ; preds = %.critedge.critedge
+bb.bk:                                            ; preds = %bb.f
   %i.fx = load ptr, ptr @reflection_exception_ptr, align 8, !tbaa !44
   %i.fy = call ptr @zend_zval_value_name(ptr noundef nonnull %i.f) #11
   call void (ptr, i32, ptr, ...) @zend_argument_error(ptr noundef %i.fx, i32 noundef 1, ptr noundef nonnull @.str.23, ptr noundef %i.fy) #11
@@ -1035,7 +1036,7 @@ bb.co:                                            ; preds = %bb.cn
   call void @zval_ptr_dtor(ptr noundef nonnull %i.f) #11
   br label %.critedge
 
-.critedge:                                        ; preds = %bb.ax, %bb.aw, %bb.au, %zend_string_release.exit254, %bb.ae, %bb.ad, %bb.ab, %bb.aa, %.thread, %bb.u, %zval_try_get_string.exit266, %zval_try_get_string.exit, %bb.f, %bb.co, %bb.cn, %zend_string_alloc.exit, %bb.cg, %bb.cf, %bb.bk, %bb.bj
+.critedge:                                        ; preds = %bb.ax, %bb.aw, %bb.au, %zend_string_release.exit254, %bb.ae, %bb.ad, %bb.ab, %bb.aa, %.thread, %bb.u, %zval_try_get_string.exit266, %zval_try_get_string.exit, %.critedge.critedge, %bb.co, %bb.cn, %zend_string_alloc.exit, %bb.cg, %bb.cf, %bb.bk, %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
   ret void

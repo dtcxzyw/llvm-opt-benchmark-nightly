@@ -204,7 +204,7 @@ declare noundef i64 @_ZN11duckdb_zstd27ZSTD_buildBlockEntropyStatsEPKNS_10seqSto
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: mustprogress uwtable
-define internal fastcc noundef range(i64 5, 1) i64 @_ZN11duckdb_zstdL21ZSTD_compressSubBlockEPKNS_21ZSTD_entropyCTables_tEPKNS_29ZSTD_entropyCTablesMetadata_tEPKNS_8seqDef_sEmPKhmSA_SA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiiPiSF_j(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1, ptr noundef %2, i64 noundef %3, ptr noundef %4, i64 noundef %5, ptr noundef %6, ptr noundef %7, ptr noundef %8, ptr nofree noundef readonly captures(none) %9, ptr noundef %10, i64 noundef %11, i32 noundef %12, i32 noundef range(i32 0, 2) %13, i32 noundef range(i32 0, 2) %14, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 4)) %15, ptr nofree noundef nonnull writeonly captures(none) %16, i32 noundef %17) unnamed_addr #0 !guid !93 {
+define internal fastcc noundef i64 @_ZN11duckdb_zstdL21ZSTD_compressSubBlockEPKNS_21ZSTD_entropyCTables_tEPKNS_29ZSTD_entropyCTablesMetadata_tEPKNS_8seqDef_sEmPKhmSA_SA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiiPiSF_j(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1, ptr noundef %2, i64 noundef %3, ptr noundef %4, i64 noundef %5, ptr noundef %6, ptr noundef %7, ptr noundef %8, ptr nofree noundef readonly captures(none) %9, ptr noundef %10, i64 noundef %11, i32 noundef %12, i32 noundef range(i32 0, 2) %13, i32 noundef range(i32 0, 2) %14, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 4)) %15, ptr nofree noundef nonnull writeonly captures(none) %16, i32 noundef %17) unnamed_addr #0 !guid !93 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %10, i64 3 ; 10 uses
   %gepdiff = add i64 %11, -3                      ; 5 uses
@@ -361,22 +361,24 @@ bb.u:                                             ; preds = %bb.t, %bb.s, %bb.r
   %i.bl = ptrtoint ptr %i.ad to i64
   %i.bm = ptrtoint ptr %i.a to i64
   %i.bn = sub i64 %i.bl, %i.bm
+  %18 = freeze i64 %i.bn
   br label %_ZN11duckdb_zstdL29ZSTD_compressSubBlock_literalEPKmPKNS_25ZSTD_hufCTablesMetadata_tEPKhmPvmiiPi.exit
 
 _ZN11duckdb_zstdL29ZSTD_compressSubBlock_literalEPKmPKNS_25ZSTD_hufCTablesMetadata_tEPKhmPvmiiPi.exit: ; preds = %bb.e, %bb.f, %bb.n, %bb.p, %bb.u
-  %.1.i = phi i64 [ %i.o, %bb.e ], [ %i.p, %bb.f ], [ %i.bn, %bb.u ], [ %i.an, %bb.p ], [ %i.ag, %bb.n ] ; 6 uses
-  %18 = icmp ult i64 %.1.i, -119
-  br i1 %18, label %bb.v, label %.thread69
+  %.1.i = phi i64 [ %i.o, %bb.e ], [ %i.p, %bb.f ], [ %18, %bb.u ], [ %i.an, %bb.p ], [ %i.ag, %bb.n ] ; 7 uses
+  %19 = icmp eq i64 %.1.i, 0
+  br i1 %19, label %.thread69, label %bb.v
 
 bb.v:                                             ; preds = %_ZN11duckdb_zstdL29ZSTD_compressSubBlock_literalEPKmPKNS_25ZSTD_hufCTablesMetadata_tEPKhmPvmiiPi.exit
-  %19 = icmp eq i64 %.1.i, 0
-  br i1 %19, label %.thread69, label %bb.w
+  %20 = icmp ult i64 %.1.i, -119                  ; 2 uses
+  %spec.select.idx = select i1 %20, i64 %.1.i, i64 0
+  %spec.select = getelementptr inbounds nuw i8, ptr %i.a, i64 %spec.select.idx ; 9 uses
+  br i1 %20, label %bb.w, label %.thread69
 
 bb.w:                                             ; preds = %bb.v
-  %20 = getelementptr inbounds nuw i8, ptr %i.a, i64 %.1.i ; 9 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 2064 ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %1, i64 144
-  %i.bq = ptrtoint ptr %20 to i64
+  %i.bq = ptrtoint ptr %spec.select to i64
   %gepdiff95 = sub i64 %gepdiff, %.1.i
   %i.br = getelementptr i8, ptr %9, i64 4
   %.val = load i32, ptr %i.br, align 4, !tbaa !96
@@ -399,26 +401,26 @@ bb.z:                                             ; preds = %bb.y
   %i.by = lshr i64 %3, 8
   %i.bz = trunc nuw nsw i64 %i.by to i8
   %i.ca = or disjoint i8 %i.bz, -128
-  store i8 %i.ca, ptr %20, align 1, !tbaa !29
+  store i8 %i.ca, ptr %spec.select, align 1, !tbaa !29
   %i.cb = trunc i64 %3 to i8
-  %i.cc = getelementptr inbounds nuw i8, ptr %20, i64 1
+  %i.cc = getelementptr inbounds nuw i8, ptr %spec.select, i64 1
   store i8 %i.cb, ptr %i.cc, align 1, !tbaa !29
-  %i.cd = getelementptr inbounds nuw i8, ptr %20, i64 2
+  %i.cd = getelementptr inbounds nuw i8, ptr %spec.select, i64 2
   br label %.thread.i
 
 bb.aa:                                            ; preds = %bb.y
-  store i8 -1, ptr %20, align 1, !tbaa !29
-  %i.ce = getelementptr inbounds nuw i8, ptr %20, i64 1
+  store i8 -1, ptr %spec.select, align 1, !tbaa !29
+  %i.ce = getelementptr inbounds nuw i8, ptr %spec.select, i64 1
   %i.cf = trunc i64 %3 to i16
   %i.cg = add i16 %i.cf, -32512
   store i16 %i.cg, ptr %i.ce, align 1, !tbaa !34
-  %i.ch = getelementptr inbounds nuw i8, ptr %20, i64 3
+  %i.ch = getelementptr inbounds nuw i8, ptr %spec.select, i64 3
   br label %.thread.i
 
 bb.ab:                                            ; preds = %bb.x
   %i.ci = trunc nuw nsw i64 %3 to i8
-  %i.cj = getelementptr inbounds nuw i8, ptr %20, i64 1
-  store i8 %i.ci, ptr %20, align 1, !tbaa !29
+  %i.cj = getelementptr inbounds nuw i8, ptr %spec.select, i64 1
+  store i8 %i.ci, ptr %spec.select, align 1, !tbaa !29
   %i.ck = icmp eq i64 %3, 0
   br i1 %i.ck, label %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread.thread91, label %.thread.i
 
@@ -489,16 +491,18 @@ bb.af:                                            ; preds = %bb.ae, %bb.ad
 
 _ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit: ; preds = %bb.af
   store i32 1, ptr %16, align 4, !tbaa !6
-  %i.dz = sub i64 %i.dv, %i.bq                    ; 4 uses
-  %i.ea = icmp ult i64 %i.dz, -119
-  br i1 %i.ea, label %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread, label %.thread69
+  %i.dz = sub i64 %i.dv, %i.bq
+  %.fr = freeze i64 %i.dz                         ; 5 uses
+  %21 = icmp ult i64 %.fr, -119
+  %.not = icmp eq i64 %.fr, 0
+  %22 = add i64 %.fr, -1
+  %i.ea = icmp ult i64 %22, -120
+  %..1.i = select i1 %.not, i64 0, i64 %.1.i
+  %..1.i. = select i1 %21, i64 %..1.i, i64 %.fr
+  br i1 %i.ea, label %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread.thread91, label %.thread69
 
-_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread: ; preds = %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit
-  %21 = icmp eq i64 %i.dz, 0
-  br i1 %21, label %.thread69, label %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread.thread91
-
-_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread.thread91: ; preds = %bb.ab, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread
-  %.2.i7694 = phi i64 [ %i.dz, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread ], [ 1, %bb.ab ]
+_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread.thread91: ; preds = %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit, %bb.ab
+  %.2.i7694 = phi i64 [ %.fr, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit ], [ 1, %bb.ab ]
   %i.eb = add nuw nsw i64 %.1.i, 3
   %i.ec = add nuw nsw i64 %i.eb, %.2.i7694        ; 2 uses
   %.tr = trunc i64 %i.ec to i32
@@ -513,8 +517,8 @@ _ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS
   store i8 %i.ei, ptr %i.ej, align 1, !tbaa !29
   br label %.thread69
 
-.thread69:                                        ; preds = %bb.w, %bb.ac, %.thread10.i, %bb.af, %bb.ae, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit, %bb.l, %bb.v, %_ZN11duckdb_zstdL29ZSTD_compressSubBlock_literalEPKmPKNS_25ZSTD_hufCTablesMetadata_tEPKhmPvmiiPi.exit, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread.thread91
-  %.4 = phi i64 [ %i.ec, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread.thread91 ], [ 0, %bb.l ], [ %.1.i, %_ZN11duckdb_zstdL29ZSTD_compressSubBlock_literalEPKmPKNS_25ZSTD_hufCTablesMetadata_tEPKhmPvmiiPi.exit ], [ 0, %bb.v ], [ 0, %bb.af ], [ 0, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread ], [ %i.dz, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit ], [ 0, %bb.ae ], [ -70, %bb.w ], [ %i.cq, %bb.ac ], [ %i.dm, %.thread10.i ]
+.thread69:                                        ; preds = %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit, %bb.ac, %.thread10.i, %bb.w, %bb.af, %bb.ae, %_ZN11duckdb_zstdL29ZSTD_compressSubBlock_literalEPKmPKNS_25ZSTD_hufCTablesMetadata_tEPKhmPvmiiPi.exit, %bb.l, %bb.v, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread.thread91
+  %.4 = phi i64 [ %i.ec, %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit.thread.thread91 ], [ %i.dm, %.thread10.i ], [ %.1.i, %bb.v ], [ 0, %bb.l ], [ 0, %_ZN11duckdb_zstdL29ZSTD_compressSubBlock_literalEPKmPKNS_25ZSTD_hufCTablesMetadata_tEPKhmPvmiiPi.exit ], [ %..1.i., %_ZN11duckdb_zstdL31ZSTD_compressSubBlock_sequencesEPKNS_17ZSTD_fseCTables_tEPKNS_25ZSTD_fseCTablesMetadata_tEPKNS_8seqDef_sEmPKhSA_SA_PKNS_18ZSTD_CCtx_params_sEPvmiiPi.exit ], [ -70, %bb.w ], [ 0, %bb.af ], [ 0, %bb.ae ], [ %i.cq, %bb.ac ]
   ret i64 %.4
 }
 

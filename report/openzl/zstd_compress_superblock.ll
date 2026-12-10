@@ -204,7 +204,7 @@ declare i64 @ZSTD_buildBlockEntropyStats(ptr noundef, ptr noundef, ptr noundef, 
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i64 5, 1) i64 @ZSTD_compressSubBlock(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1, ptr noundef %2, i64 noundef %3, ptr noundef %4, i64 noundef %5, ptr noundef %6, ptr noundef %7, ptr noundef %8, ptr nofree noundef readonly captures(none) %9, ptr noundef %10, i64 noundef %11, i32 noundef %12, i32 noundef range(i32 0, 2) %13, i32 noundef range(i32 0, 2) %14, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 4)) %15, ptr nofree noundef nonnull writeonly captures(none) %16, i32 noundef %17) unnamed_addr #0 {
+define internal fastcc i64 @ZSTD_compressSubBlock(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1, ptr noundef %2, i64 noundef %3, ptr noundef %4, i64 noundef %5, ptr noundef %6, ptr noundef %7, ptr noundef %8, ptr nofree noundef readonly captures(none) %9, ptr noundef %10, i64 noundef %11, i32 noundef %12, i32 noundef range(i32 0, 2) %13, i32 noundef range(i32 0, 2) %14, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 4)) %15, ptr nofree noundef nonnull writeonly captures(none) %16, i32 noundef %17) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %10, i64 3 ; 10 uses
   %gepdiff = add i64 %11, -3                      ; 5 uses
@@ -364,20 +364,22 @@ bb.u:                                             ; preds = %bb.t, %bb.s, %bb.r
   br label %ZSTD_compressSubBlock_literal.exit
 
 ZSTD_compressSubBlock_literal.exit:               ; preds = %bb.e, %bb.f, %bb.n, %bb.p, %bb.u
-  %.1.i = phi i64 [ %i.o, %bb.e ], [ %i.p, %bb.f ], [ %i.bn, %bb.u ], [ %i.an, %bb.p ], [ %i.ag, %bb.n ] ; 6 uses
-  %18 = icmp ult i64 %.1.i, -119
-  br i1 %18, label %bb.v, label %.thread69
+  %.1.i = phi i64 [ %i.o, %bb.e ], [ %i.p, %bb.f ], [ %i.bn, %bb.u ], [ %i.an, %bb.p ], [ %i.ag, %bb.n ]
+  %.1.i.fr = freeze i64 %.1.i                     ; 7 uses
+  %18 = icmp eq i64 %.1.i.fr, 0
+  br i1 %18, label %.thread69, label %bb.v
 
 bb.v:                                             ; preds = %ZSTD_compressSubBlock_literal.exit
-  %19 = icmp eq i64 %.1.i, 0
-  br i1 %19, label %.thread69, label %bb.w
+  %19 = icmp ult i64 %.1.i.fr, -119               ; 2 uses
+  %spec.select.idx = select i1 %19, i64 %.1.i.fr, i64 0
+  %spec.select = getelementptr inbounds nuw i8, ptr %i.a, i64 %spec.select.idx ; 9 uses
+  br i1 %19, label %bb.w, label %.thread69
 
 bb.w:                                             ; preds = %bb.v
-  %20 = getelementptr inbounds nuw i8, ptr %i.a, i64 %.1.i ; 9 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 2064 ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %1, i64 144
-  %i.bq = ptrtoint ptr %20 to i64
-  %gepdiff95 = sub i64 %gepdiff, %.1.i
+  %i.bq = ptrtoint ptr %spec.select to i64
+  %gepdiff95 = sub i64 %gepdiff, %.1.i.fr
   %i.br = getelementptr i8, ptr %9, i64 4
   %.val = load i32, ptr %i.br, align 4, !tbaa !81
   %i.bs = icmp ugt i32 %.val, 57
@@ -399,26 +401,26 @@ bb.z:                                             ; preds = %bb.y
   %i.by = lshr i64 %3, 8
   %i.bz = trunc nuw nsw i64 %i.by to i8
   %i.ca = or disjoint i8 %i.bz, -128
-  store i8 %i.ca, ptr %20, align 1, !tbaa !22
+  store i8 %i.ca, ptr %spec.select, align 1, !tbaa !22
   %i.cb = trunc i64 %3 to i8
-  %i.cc = getelementptr inbounds nuw i8, ptr %20, i64 1
+  %i.cc = getelementptr inbounds nuw i8, ptr %spec.select, i64 1
   store i8 %i.cb, ptr %i.cc, align 1, !tbaa !22
-  %i.cd = getelementptr inbounds nuw i8, ptr %20, i64 2
+  %i.cd = getelementptr inbounds nuw i8, ptr %spec.select, i64 2
   br label %.thread.i
 
 bb.aa:                                            ; preds = %bb.y
-  store i8 -1, ptr %20, align 1, !tbaa !22
-  %i.ce = getelementptr inbounds nuw i8, ptr %20, i64 1
+  store i8 -1, ptr %spec.select, align 1, !tbaa !22
+  %i.ce = getelementptr inbounds nuw i8, ptr %spec.select, i64 1
   %i.cf = trunc i64 %3 to i16
   %i.cg = add i16 %i.cf, -32512
   store i16 %i.cg, ptr %i.ce, align 1, !tbaa !27
-  %i.ch = getelementptr inbounds nuw i8, ptr %20, i64 3
+  %i.ch = getelementptr inbounds nuw i8, ptr %spec.select, i64 3
   br label %.thread.i
 
 bb.ab:                                            ; preds = %bb.x
   %i.ci = trunc nuw nsw i64 %3 to i8
-  %i.cj = getelementptr inbounds nuw i8, ptr %20, i64 1
-  store i8 %i.ci, ptr %20, align 1, !tbaa !22
+  %i.cj = getelementptr inbounds nuw i8, ptr %spec.select, i64 1
+  store i8 %i.ci, ptr %spec.select, align 1, !tbaa !22
   %i.ck = icmp eq i64 %3, 0
   br i1 %i.ck, label %ZSTD_compressSubBlock_sequences.exit.thread.thread91, label %.thread.i
 
@@ -489,17 +491,19 @@ bb.af:                                            ; preds = %bb.ae, %bb.ad
 
 ZSTD_compressSubBlock_sequences.exit:             ; preds = %bb.af
   store i32 1, ptr %16, align 4, !tbaa !20
-  %i.dz = sub i64 %i.dv, %i.bq                    ; 4 uses
-  %i.ea = icmp ult i64 %i.dz, -119
-  br i1 %i.ea, label %ZSTD_compressSubBlock_sequences.exit.thread, label %.thread69
+  %i.dz = sub i64 %i.dv, %i.bq
+  %.fr = freeze i64 %i.dz                         ; 5 uses
+  %20 = icmp ult i64 %.fr, -119
+  %.not = icmp eq i64 %.fr, 0
+  %21 = add i64 %.fr, -1
+  %i.ea = icmp ult i64 %21, -120
+  %..1.i.fr = select i1 %.not, i64 0, i64 %.1.i.fr
+  %..1.i.fr. = select i1 %20, i64 %..1.i.fr, i64 %.fr
+  br i1 %i.ea, label %ZSTD_compressSubBlock_sequences.exit.thread.thread91, label %.thread69
 
-ZSTD_compressSubBlock_sequences.exit.thread:      ; preds = %ZSTD_compressSubBlock_sequences.exit
-  %21 = icmp eq i64 %i.dz, 0
-  br i1 %21, label %.thread69, label %ZSTD_compressSubBlock_sequences.exit.thread.thread91
-
-ZSTD_compressSubBlock_sequences.exit.thread.thread91: ; preds = %bb.ab, %ZSTD_compressSubBlock_sequences.exit.thread
-  %.2.i7694 = phi i64 [ %i.dz, %ZSTD_compressSubBlock_sequences.exit.thread ], [ 1, %bb.ab ]
-  %i.eb = add nuw nsw i64 %.1.i, 3
+ZSTD_compressSubBlock_sequences.exit.thread.thread91: ; preds = %ZSTD_compressSubBlock_sequences.exit, %bb.ab
+  %.2.i7694 = phi i64 [ %.fr, %ZSTD_compressSubBlock_sequences.exit ], [ 1, %bb.ab ]
+  %i.eb = add nuw nsw i64 %.1.i.fr, 3
   %i.ec = add nuw nsw i64 %i.eb, %.2.i7694        ; 2 uses
   %.tr = trunc i64 %i.ec to i32
   %i.ed = shl i32 %.tr, 3
@@ -513,8 +517,8 @@ ZSTD_compressSubBlock_sequences.exit.thread.thread91: ; preds = %bb.ab, %ZSTD_co
   store i8 %i.ei, ptr %i.ej, align 1, !tbaa !22
   br label %.thread69
 
-.thread69:                                        ; preds = %bb.w, %bb.ac, %.thread10.i, %bb.af, %bb.ae, %ZSTD_compressSubBlock_sequences.exit.thread, %ZSTD_compressSubBlock_sequences.exit, %bb.l, %bb.v, %ZSTD_compressSubBlock_literal.exit, %ZSTD_compressSubBlock_sequences.exit.thread.thread91
-  %.4 = phi i64 [ %i.ec, %ZSTD_compressSubBlock_sequences.exit.thread.thread91 ], [ 0, %bb.l ], [ %.1.i, %ZSTD_compressSubBlock_literal.exit ], [ 0, %bb.v ], [ 0, %bb.af ], [ 0, %ZSTD_compressSubBlock_sequences.exit.thread ], [ %i.dz, %ZSTD_compressSubBlock_sequences.exit ], [ 0, %bb.ae ], [ -70, %bb.w ], [ %i.cq, %bb.ac ], [ %i.dm, %.thread10.i ]
+.thread69:                                        ; preds = %ZSTD_compressSubBlock_sequences.exit, %bb.ac, %.thread10.i, %bb.w, %bb.af, %bb.ae, %ZSTD_compressSubBlock_literal.exit, %bb.l, %bb.v, %ZSTD_compressSubBlock_sequences.exit.thread.thread91
+  %.4 = phi i64 [ %i.ec, %ZSTD_compressSubBlock_sequences.exit.thread.thread91 ], [ %i.dm, %.thread10.i ], [ %.1.i.fr, %bb.v ], [ 0, %bb.l ], [ 0, %ZSTD_compressSubBlock_literal.exit ], [ %..1.i.fr., %ZSTD_compressSubBlock_sequences.exit ], [ -70, %bb.w ], [ 0, %bb.af ], [ 0, %bb.ae ], [ %i.cq, %bb.ac ]
   ret i64 %.4
 }
 

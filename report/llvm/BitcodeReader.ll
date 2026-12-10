@@ -205,7 +205,8 @@ _ZN4llvmneENS_9StringRefES0_.exit:                ; preds = %bb.an
 
 _ZN4llvmneENS_9StringRefES0_.exit.thread270:      ; preds = %bb.an, %_ZN4llvmneENS_9StringRefES0_.exit
   %i.kp = load i8, ptr %i.jp, align 8, !tbaa !523
-  switch i8 %i.kp, label %.critedge140 [
+  %.fr = freeze i8 %i.kp
+  switch i8 %.fr, label %.critedge140 [
     i8 33, label %.thread279
     i8 34, label %bb.ao
     i8 88, label %.thread279.fold.split
@@ -231,7 +232,7 @@ bb.ap:                                            ; preds = %_ZN4llvmneENS_9Stri
   br label %.thread279
 
 .thread279:                                       ; preds = %_ZN4llvmneENS_9StringRefES0_.exit.thread270, %_ZN4llvmneENS_9StringRefES0_.exit.thread270, %.thread279.fold.split, %bb.ap, %bb.ao
-  %.4107 = phi i32 [ 2, %_ZN4llvmneENS_9StringRefES0_.exit.thread270 ], [ %i.kx, %bb.ap ], [ 2, %_ZN4llvmneENS_9StringRefES0_.exit.thread270 ], [ %i.kt, %bb.ao ], [ 1, %.thread279.fold.split ]
+  %.4107 = phi i32 [ 2, %_ZN4llvmneENS_9StringRefES0_.exit.thread270 ], [ 2, %_ZN4llvmneENS_9StringRefES0_.exit.thread270 ], [ %i.kt, %bb.ao ], [ %i.kx, %bb.ap ], [ 1, %.thread279.fold.split ]
   %i.ky = call noundef i32 @_ZN4llvm21getBranchWeightOffsetEPKNS_6MDNodeE(ptr noundef nonnull %i.js) #29
   %i.kz = load i64, ptr %i.jt, align 8            ; 2 uses
   %i.la = and i64 %i.kz, 2
@@ -482,7 +483,7 @@ bb.bc:                                            ; preds = %bb.bb
   %i.qb = call { ptr, i64 } @_ZN4llvm11Instruction15eraseFromParentEv(ptr noundef nonnull align 8 dereferenceable(72) %i.jp) #29 ; 0 uses
   br label %.critedge140
 
-.critedge140:                                     ; preds = %.critedge141, %_ZN4llvmneENS_9StringRefES0_.exit.thread270, %bb.ay, %bb.at, %._crit_edge, %_ZN4llvm16dyn_cast_or_nullINS_8FunctionENS_5ValueEEEDaPT0_.exit.i, %_ZN4llvm9StringRefC2EPKc.exit, %bb.ax, %_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_8FunctionES3_NS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S3_EEEES3_S3_S5_S8_E4findEPKS2_.exit, %bb.aw, %bb.az, %bb.ba, %bb.bb, %bb.bc, %_ZN4llvm15isa_and_nonnullIJNS_10ReturnInstEEPNS_11InstructionEEEbRKT0_.exit, %_ZN4llvmneENS_9StringRefES0_.exit
+.critedge140:                                     ; preds = %_ZN4llvmneENS_9StringRefES0_.exit.thread270, %.critedge141, %bb.ay, %bb.at, %._crit_edge, %_ZN4llvm16dyn_cast_or_nullINS_8FunctionENS_5ValueEEEDaPT0_.exit.i, %_ZN4llvm9StringRefC2EPKc.exit, %bb.ax, %_ZN4llvm12DenseMapBaseINS_8DenseMapIPNS_8FunctionES3_NS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S3_EEEES3_S3_S5_S8_E4findEPKS2_.exit, %bb.aw, %bb.az, %bb.ba, %bb.bb, %bb.bc, %_ZN4llvm15isa_and_nonnullIJNS_10ReturnInstEEPNS_11InstructionEEEbRKT0_.exit, %_ZN4llvmneENS_9StringRefES0_.exit
   %i.qc = icmp eq ptr %.sroa.5214.1, %i.ia
   br i1 %i.qc, label %_ZNK4llvm20iterator_facade_baseINS_23early_inc_iterator_implINS_12InstIteratorINS_15SymbolTableListINS_10BasicBlockEJEEENS_14ilist_iteratorINS_12ilist_detail12node_optionsIS4_Lb0ELb0EvLb0EvEELb0ELb0EEENS_21ilist_iterator_w_bitsINS8_INS_11InstructionELb0ELb0EvLb1ES4_EELb0ELb0EEESC_EEEESt18input_iterator_tagSC_iPSC_RSC_EneERKSG_.exit, label %bb.ak
 

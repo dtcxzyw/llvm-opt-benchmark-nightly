@@ -204,34 +204,36 @@ bb.h:                                             ; preds = %.lr.ph
 bb.i:                                             ; preds = %bb.h
   %i.ab = getelementptr inbounds nuw i8, ptr %i.z, i64 24 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.z, i64 32
-  %i.ad = load i32, ptr %i.ac, align 8, !tbaa !201 ; 4 uses
-  %i.ae = icmp eq i32 %i.ad, 0
+  %i.ad = load i32, ptr %i.ac, align 8, !tbaa !201
+  %.fr = freeze i32 %i.ad                         ; 4 uses
+  %i.ae = icmp eq i32 %.fr, 0
   br i1 %i.ae, label %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51.thread, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.af = icmp ult i32 %i.ad, 65
+  %i.af = icmp ult i32 %.fr, 65
   br i1 %i.af, label %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51, label %.split
 
 .split:                                           ; preds = %bb.j
   %i.ag = tail call noundef i32 @_ZNK4llvm5APInt25countTrailingOnesSlowCaseEv(ptr noundef nonnull align 8 dereferenceable(12) %i.ab) #18
-  %i.ah = icmp eq i32 %i.ag, %i.ad
+  %i.ah = icmp eq i32 %i.ag, %.fr
   br i1 %i.ah, label %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51.thread, label %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit.thread
 
 _ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51: ; preds = %bb.j
   %i.ai = load i64, ptr %i.ab, align 8, !tbaa !51
-  %i.aj = sub nuw nsw i32 64, %i.ad
+  %i.aj = sub nuw nsw i32 64, %.fr
   %i.ak = zext nneg i32 %i.aj to i64
   %i.al = lshr i64 -1, %i.ak
   %i.am = icmp eq i64 %i.ai, %i.al
-  br i1 %i.am, label %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51.thread, label %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit.thread
+  %cond.fr = freeze i1 %i.am
+  br i1 %cond.fr, label %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51.thread, label %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit.thread
 
-_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51.thread: ; preds = %bb.i, %.split, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51
+_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51.thread: ; preds = %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51, %.split, %bb.i
   %i.an = add nuw i32 %.065, 1                    ; 2 uses
   %.not44 = icmp eq i32 %i.an, %i.y
   br i1 %.not44, label %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit.thread, label %.lr.ph, !llvm.loop !974
 
-_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit.thread: ; preds = %.split, %bb.h, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51, %.lr.ph, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51.thread, %bb.g, %bb.f, %bb.e, %_ZN4llvm16dyn_cast_or_nullINS_11ConstantIntENS_8ConstantEEEDaPT0_.exit, %bb.a, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit
-  %spec.select = phi i1 [ false, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit ], [ false, %bb.a ], [ %i.q, %bb.f ], [ true, %_ZN4llvm16dyn_cast_or_nullINS_11ConstantIntENS_8ConstantEEEDaPT0_.exit ], [ %i.o, %bb.e ], [ false, %bb.g ], [ false, %.split ], [ false, %bb.h ], [ false, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51 ], [ false, %.lr.ph ], [ true, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51.thread ]
+_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit.thread: ; preds = %.split, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51, %bb.h, %.lr.ph, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51.thread, %bb.g, %bb.f, %bb.e, %_ZN4llvm16dyn_cast_or_nullINS_11ConstantIntENS_8ConstantEEEDaPT0_.exit, %bb.a, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit
+  %spec.select = phi i1 [ false, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit ], [ false, %bb.a ], [ %i.q, %bb.f ], [ true, %_ZN4llvm16dyn_cast_or_nullINS_11ConstantIntENS_8ConstantEEEDaPT0_.exit ], [ %i.o, %bb.e ], [ false, %bb.g ], [ false, %.split ], [ false, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51 ], [ false, %.lr.ph ], [ false, %bb.h ], [ true, %_ZNK4llvm12PatternMatch11is_all_ones7isValueERKNS_5APIntE.exit51.thread ]
   ret i1 %spec.select
 }
 

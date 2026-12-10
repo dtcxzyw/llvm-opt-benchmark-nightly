@@ -205,22 +205,37 @@ bb.bb:                                            ; preds = %bb.bc, %bb.az
   %.sroa.037.0.i = phi i64 [ %.sroa.0372.0.i, %bb.bc ], [ undef, %bb.az ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bp), !noalias !32294
   %.sroa.0464.0.copyload.i = load ptr, ptr %i.cf, align 8, !noalias !32294, !nonnull !142, !noundef !142 ; 5 uses
-  %.sroa.2.0.copyload466.i = load i64, ptr %i.gk, align 8, !noalias !32294 ; 4 uses
+  %.sroa.2.0.copyload466.i = load i64, ptr %i.gk, align 8, !noalias !32294 ; 3 uses
   %.sroa.3467.0.copyload.i = load i64, ptr %i.gi, align 8, !noalias !32294
+  %3 = add i64 %.sroa.2.0.copyload466.i, 1        ; 2 uses
   %.val3.i.i.i.i = load <16 x i8>, ptr %.sroa.0464.0.copyload.i, align 16, !noalias !32344
   %i.iw = icmp eq i64 %.sroa.2.0.copyload466.i, 0
-  br i1 %i.iw, label %bb.bd, label %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i
+  br i1 %i.iw, label %bb.bd, label %4
 
-_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i: ; preds = %bb.bb
-  %3 = mul i64 %.sroa.2.0.copyload466.i, 144      ; 2 uses
-  %4 = add i64 %3, 144                            ; 2 uses
-  %5 = add i64 %.sroa.2.0.copyload466.i, 17
-  %6 = add i64 %5, %4                             ; 3 uses
-  %7 = icmp uge i64 %6, %4
-  call void @llvm.assume(i1 %7)
-  %8 = icmp ult i64 %6, 9223372036854775793
-  call void @llvm.assume(i1 %8)
-  %i.ix = sub i64 -144, %3
+4:                                                ; preds = %bb.bb
+  %5 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %3, i64 144) ; 2 uses
+  %6 = extractvalue { i64, i1 } %5, 1
+  br i1 %6, label %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i, label %7, !prof !144
+
+7:                                                ; preds = %4
+  %8 = extractvalue { i64, i1 } %5, 0             ; 3 uses
+  %9 = add i64 %.sroa.2.0.copyload466.i, 17
+  %10 = add i64 %9, %8                            ; 3 uses
+  %11 = icmp ult i64 %10, %8
+  br i1 %11, label %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i, label %12, !prof !144
+
+12:                                               ; preds = %7
+  %13 = icmp ugt i64 %10, 9223372036854775792
+  %spec.select9.i.i.i.i.i = select i1 %13, i64 0, i64 16
+  br label %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i
+
+_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i: ; preds = %12, %7, %4
+  %.sroa.9.0.i.i.i.i.i = phi i64 [ %8, %12 ], [ undef, %7 ], [ undef, %4 ]
+  %.sroa.7.0.i.i.i.i.i = phi i64 [ %10, %12 ], [ undef, %7 ], [ undef, %4 ]
+  %.sroa.0.07.i.i.i.i.i = phi i64 [ %spec.select9.i.i.i.i.i, %12 ], [ 0, %7 ], [ 0, %4 ] ; 2 uses
+  %14 = icmp ne i64 %.sroa.0.07.i.i.i.i.i, 0
+  call void @llvm.assume(i1 %14)
+  %i.ix = sub nsw i64 0, %.sroa.9.0.i.i.i.i.i
   %i.iy = getelementptr inbounds i8, ptr %.sroa.0464.0.copyload.i, i64 %i.ix
   br label %bb.bd
 
@@ -233,13 +248,12 @@ bb.bc:                                            ; preds = %bb.ba
   br label %bb.bb
 
 bb.bd:                                            ; preds = %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i, %bb.bb
-  %.sroa.5.sroa.0.0.i.i.i.i.i = phi i64 [ %6, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i ], [ undef, %bb.bb ]
+  %.sroa.5.sroa.0.0.i.i.i.i.i = phi i64 [ %.sroa.7.0.i.i.i.i.i, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i ], [ undef, %bb.bb ]
   %.sroa.5.sroa.4.0.i.i.i.i.i = phi ptr [ %i.iy, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i ], [ undef, %bb.bb ]
-  %.sroa.0.0.i.i.i.i.i = phi i64 [ 16, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i ], [ 0, %bb.bb ]
+  %.sroa.0.0.i.i.i.i.i = phi i64 [ %.sroa.0.07.i.i.i.i.i, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17hb76643e6316511fcE.exit.i.i.i.i.i ], [ 0, %bb.bb ]
   %i.jd = getelementptr inbounds nuw i8, ptr %.sroa.0464.0.copyload.i, i64 16
   %i.je = icmp sgt <16 x i8> %.val3.i.i.i.i, splat (i8 -1)
-  %9 = getelementptr i8, ptr %.sroa.0464.0.copyload.i, i64 %.sroa.2.0.copyload466.i
-  %i.jf = getelementptr i8, ptr %9, i64 1
+  %i.jf = getelementptr inbounds nuw i8, ptr %.sroa.0464.0.copyload.i, i64 %3
   store i64 %.sroa.0.0.i.i.i.i.i, ptr %i.bp, align 8, !noalias !32294
   %.sroa.4444.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bp, i64 8
   store i64 %.sroa.5.sroa.0.0.i.i.i.i.i, ptr %.sroa.4444.0..sroa_idx.i, align 8, !noalias !32294
@@ -642,6 +656,7 @@ bb.j:                                             ; preds = %bb.h, %bb.i
 
 bb.k:                                             ; preds = %bb.f, %.sink.split
   %.sroa.097.0 = phi i64 [ 1, %.sink.split ], [ 2, %bb.f ]
+  %.sroa.7.sroa.0.1 = phi ptr [ %i.x, %.sink.split ], [ null, %bb.f ]
   %.sroa.7.sroa.6.1 = phi i64 [ %i.au, %.sink.split ], [ undef, %bb.f ]
   %.sroa.021.3.in = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %.sroa.021.3 = load i32, ptr %.sroa.021.3.in, align 8, !range !202, !noundef !142 ; 2 uses
@@ -661,7 +676,7 @@ bb.k:                                             ; preds = %bb.f, %.sink.split
   %i.ay = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   store i64 %.sroa.097.0, ptr %i.ay, align 8
   %.sroa.7.0..sroa_idx99 = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store ptr %i.x, ptr %.sroa.7.0..sroa_idx99, align 8
+  store ptr %.sroa.7.sroa.0.1, ptr %.sroa.7.0..sroa_idx99, align 8
   %.sroa.7.sroa.6.0..sroa.7.0..sroa_idx99.sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   store i64 %.sroa.7.sroa.6.1, ptr %.sroa.7.sroa.6.0..sroa.7.0..sroa_idx99.sroa_idx, align 8
   %i.az = getelementptr inbounds nuw i8, ptr %i.a, i64 72
