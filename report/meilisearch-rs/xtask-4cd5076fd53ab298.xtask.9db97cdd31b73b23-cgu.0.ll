@@ -205,12 +205,8 @@ bb.iv:                                            ; preds = %.thread404, %bb.iu
   %i.vu = phi ptr [ %i.vq, %.thread404 ], [ %i.vt, %bb.iu ]
   %i.vv = phi ptr [ %i.vp, %.thread404 ], [ %i.vs, %bb.iu ] ; 2 uses
   %i.vw = getelementptr inbounds nuw i8, ptr %1, i64 520
-  %3 = load ptr, ptr %i.vv, align 8, !noalias !37358, !nonnull !142, !align !149, !noundef !142
-  store ptr %3, ptr %i.vw, align 8, !noalias !37358
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 528
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 512
-  %6 = load ptr, ptr %5, align 8, !noalias !37358, !nonnull !142, !align !149, !noundef !142
-  store ptr %6, ptr %4, align 8, !noalias !37358
+  %3 = load <2 x ptr>, ptr %i.vv, align 8, !noalias !37358
+  store <2 x ptr> %3, ptr %i.vw, align 8, !noalias !37358
   %i.vx = getelementptr inbounds nuw i8, ptr %1, i64 536
   store i32 0, ptr %i.vx, align 8, !noalias !37358
   %i.vy = getelementptr inbounds nuw i8, ptr %1, i64 540

@@ -204,6 +204,7 @@ declare void @_ZN4llvh5APIntC1EjNS_8ArrayRefImEE(ptr noundef nonnull align 8 der
 ; Function Attrs: mustprogress nounwind uwtable
 define hidden noundef range(i32 0, 25) i32 @_ZN4llvh6detail9IEEEFloat28convertFromHexadecimalStringENS_9StringRefENS_11APFloatBase12roundingModeE(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %1, i64 %2, i32 noundef %3) local_unnamed_addr #2 align 2 !guid !207 {
 bb.a:
+  %4 = ptrtoaddr ptr %1 to i64
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 18 ; 2 uses
   %i.b = load i8, ptr %i.a, align 2
   %i.c = and i8 %i.b, -8
@@ -231,7 +232,7 @@ bb.a:
   %.0.i = select i1 %i.s, ptr %i.t, ptr %i.j
   %i.u = and i32 %i.q, -64
   %i.v = add i32 %i.u, 64
-  %i.w = getelementptr inbounds nuw i8, ptr %1, i64 %2 ; 14 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %1, i64 %2 ; 13 uses
   %.not23.i = icmp samesign eq i64 %2, 0
   br i1 %.not23.i, label %_ZN4llvhL26skipLeadingZeroesAndAnyDotEPKcS1_PS1_.exit, label %.lr.ph.i
 
@@ -266,12 +267,15 @@ bb.c:                                             ; preds = %.lr.ph138
 
 _ZN4llvhL26skipLeadingZeroesAndAnyDotEPKcS1_PS1_.exit: ; preds = %.lr.ph.i, %.lr.ph138, %bb.a
   %.4 = phi ptr [ %i.w, %bb.a ], [ %.024.i, %.lr.ph138 ], [ %i.w, %.lr.ph.i ] ; 2 uses
-  %.2.i = phi ptr [ %1, %bb.a ], [ %.1.i137, %.lr.ph138 ], [ %.024.i, %.lr.ph.i ] ; 4 uses
+  %.2.i = phi ptr [ %1, %bb.a ], [ %.1.i137, %.lr.ph138 ], [ %.024.i, %.lr.ph.i ] ; 6 uses
   %.not87 = icmp eq ptr %.2.i, %i.w
   br i1 %.not87, label %_ZN4llvhL27trailingHexadecimalFractionEPKcS1_j.exit.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN4llvhL26skipLeadingZeroesAndAnyDotEPKcS1_PS1_.exit
-  %i.ab = ptrtoaddr ptr %i.w to i64
+  %i.ab = ptrtoaddr ptr %.2.i to i64
+  %5 = add i64 %2, %4
+  %6 = sub i64 %5, %i.ab
+  %scevgep = getelementptr i8, ptr %.2.i, i64 %6
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph, %_ZN4llvhL27trailingHexadecimalFractionEPKcS1_j.exit
@@ -317,7 +321,7 @@ bb.j:                                             ; preds = %bb.h
 
 _ZN4llvh13hexDigitValueEc.exit.thread:            ; preds = %bb.i, %bb.g, %bb.j
   %.0.i5772 = phi i32 [ %i.al, %bb.j ], [ %i.aj, %bb.i ], [ %i.ah, %bb.g ] ; 4 uses
-  %i.an = getelementptr inbounds nuw i8, ptr %.04092, i64 1 ; 11 uses
+  %i.an = getelementptr inbounds nuw i8, ptr %.04092, i64 1 ; 9 uses
   %.not55 = icmp eq i32 %.04490, 0
   br i1 %.not55, label %bb.l, label %bb.k
 
@@ -339,7 +343,6 @@ bb.l:                                             ; preds = %_ZN4llvh13hexDigitV
   br i1 %.04191, label %_ZN4llvhL27trailingHexadecimalFractionEPKcS1_j.exit, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %4 = ptrtoaddr ptr %i.an to i64
   %i.ay = icmp ugt i32 %.0.i5772, 8
   br i1 %i.ay, label %_ZN4llvhL27trailingHexadecimalFractionEPKcS1_j.exit, label %bb.n
 
@@ -350,15 +353,10 @@ bb.n:                                             ; preds = %bb.m
 
 .preheader.i:                                     ; preds = %bb.n
   %.not24.i = icmp eq ptr %i.an, %i.w
-  br i1 %.not24.i, label %.critedge.i, label %.lr.ph.preheader.i59
+  br i1 %.not24.i, label %.critedge.i, label %.lr.ph.i61
 
-.lr.ph.preheader.i59:                             ; preds = %.preheader.i
-  %5 = sub i64 %i.ab, %4
-  %scevgep.i60 = getelementptr i8, ptr %i.an, i64 %5
-  br label %.lr.ph.i61
-
-.lr.ph.i61:                                       ; preds = %.critedge3.i, %.lr.ph.preheader.i59
-  %.01525.i = phi ptr [ %i.bb, %.critedge3.i ], [ %i.an, %.lr.ph.preheader.i59 ] ; 3 uses
+.lr.ph.i61:                                       ; preds = %.preheader.i, %.critedge3.i
+  %.01525.i = phi ptr [ %i.bb, %.critedge3.i ], [ %i.an, %.preheader.i ] ; 3 uses
   %i.ba = load i8, ptr %.01525.i, align 1, !tbaa !55
   switch i8 %i.ba, label %.critedge.i [
     i8 48, label %.critedge3.i
@@ -371,7 +369,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %.not.i62, label %.critedge.i, label %.lr.ph.i61, !llvm.loop !205
 
 .critedge.i:                                      ; preds = %.critedge3.i, %.lr.ph.i61, %.preheader.i
-  %.015.lcssa.i = phi ptr [ %i.an, %.preheader.i ], [ %scevgep.i60, %.critedge3.i ], [ %.01525.i, %.lr.ph.i61 ]
+  %.015.lcssa.i = phi ptr [ %i.an, %.preheader.i ], [ %scevgep, %.critedge3.i ], [ %.01525.i, %.lr.ph.i61 ]
   %i.bc = load i8, ptr %.015.lcssa.i, align 1, !tbaa !55 ; 2 uses
   %i.bd = add i8 %i.bc, -58
   %or.cond.i.i = icmp ult i8 %i.bd, -10

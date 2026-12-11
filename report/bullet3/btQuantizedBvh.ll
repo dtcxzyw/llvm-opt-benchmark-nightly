@@ -205,10 +205,7 @@ bb.f:                                             ; preds = %_ZN14btQuantizedBvh
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !39
   %i.bl = getelementptr inbounds [16 x i8], ptr %i.bk, i64 %.pre-phi47 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.bl, i64 6
-  %6 = load float, ptr %i.bi, align 4, !tbaa !49
-  %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %7 = load float, ptr %i.bm, align 4, !tbaa !49
+  %i.bm = getelementptr inbounds nuw i8, ptr %i.bl, i64 6
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.bo = load float, ptr %i.bn, align 8, !tbaa !49 ; 2 uses
   %i.bp = fsub float %i.bo, %i.bo
@@ -219,15 +216,14 @@ bb.f:                                             ; preds = %_ZN14btQuantizedBvh
   %i.bu = fadd float %i.bt, 1.000000e+00
   %i.bv = fptoui float %i.bu to i16
   %i.bw = or i16 %i.bv, 1
-  %8 = insertelement <2 x float> poison, float %6, i64 0
-  %9 = insertelement <2 x float> %8, float %7, i64 1 ; 2 uses
-  %i.bx = fsub <2 x float> %9, %9
+  %5 = load <2 x float>, ptr %i.bi, align 4, !tbaa !49 ; 2 uses
+  %i.bx = fsub <2 x float> %5, %5
   %i.by = load <2 x float>, ptr %i.bq, align 8, !tbaa !49
   %i.bz = fmul <2 x float> %i.bx, %i.by
   %i.ca = fadd <2 x float> %i.bz, splat (float 1.000000e+00)
   %i.cb = fptoui <2 x float> %i.ca to <2 x i16>
   %i.cc = or <2 x i16> %i.cb, splat (i16 1)
-  store <2 x i16> %i.cc, ptr %5, align 2, !tbaa !60
+  store <2 x i16> %i.cc, ptr %i.bm, align 2, !tbaa !60
   %i.cd = getelementptr inbounds nuw i8, ptr %i.bl, i64 10
   store i16 %i.bw, ptr %i.cd, align 2, !tbaa !60
   br label %_ZN14btQuantizedBvh22setInternalNodeAabbMaxEiRK9btVector3.exit

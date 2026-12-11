@@ -205,17 +205,15 @@ bb.w:                                             ; preds = %.thread982, %bb.t
   %i.cn = phi ptr [ %i.bx, %.thread982 ], [ %i.cm, %bb.t ] ; 4 uses
   %i.co = phi ptr [ %i.bw, %.thread982 ], [ %i.cl, %bb.t ] ; 5 uses
   %i.cp = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
-  %3 = load ptr, ptr %i.co, align 8, !noalias !40137, !nonnull !119, !align !124, !noundef !119
-  store ptr %3, ptr %i.cp, align 8, !noalias !40137
-  %i.cq = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %i.cr = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %4 = load ptr, ptr %i.cr, align 8, !noalias !40137, !nonnull !119, !align !124, !noundef !119 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %6 = load i64, ptr %5, align 8, !noalias !40137, !noundef !119 ; 3 uses
-  store ptr %4, ptr %i.cq, align 8, !noalias !40137
+  %i.cq = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %i.cr = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %3 = load i64, ptr %i.cr, align 8, !noalias !40137, !noundef !119 ; 3 uses
+  %4 = load ptr, ptr %i.cq, align 8, !noalias !40137, !nonnull !119, !align !124, !noundef !119
+  %5 = load <2 x ptr>, ptr %i.co, align 8, !noalias !40137
+  store <2 x ptr> %5, ptr %i.cp, align 8, !noalias !40137
   %i.cs = getelementptr inbounds nuw i8, ptr %1, i64 72
-  store i64 %6, ptr %i.cs, align 8, !noalias !40137
-  %i.ct = icmp eq i64 %6, 0
+  store i64 %3, ptr %i.cs, align 8, !noalias !40137
+  %i.ct = icmp eq i64 %3, 0
   br i1 %i.ct, label %_RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericStringTypelEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.i, label %.preheader.i
 
 .preheader.i:                                     ; preds = %bb.w, %.noexc77.i
@@ -233,7 +231,7 @@ bb.w:                                             ; preds = %.thread982, %bb.t
 .noexc77.i:                                       ; preds = %.preheader.i
   %i.cz = add i64 %i.cy, %.sroa.02.0.i.i.i.i.i    ; 2 uses
   %i.da = add nuw i64 %.sroa.04.0.i.i.i.i.i, 1    ; 2 uses
-  %i.db = icmp eq i64 %i.da, %6
+  %i.db = icmp eq i64 %i.da, %3
   br i1 %i.db, label %_RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericStringTypelEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.loopexit.i, label %.preheader.i
 
 _RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericStringTypelEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.loopexit.i: ; preds = %.noexc77.i
@@ -636,23 +634,21 @@ bb.dt:                                            ; preds = %.thread983, %bb.dq
   %i.pf = phi ptr [ %i.br, %.thread983 ], [ %i.pe, %bb.dq ] ; 4 uses
   %i.pg = phi ptr [ %i.bq, %.thread983 ], [ %i.pd, %bb.dq ] ; 5 uses
   %i.ph = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
-  %7 = load ptr, ptr %i.pg, align 8, !noalias !40185, !nonnull !119, !align !124, !noundef !119
-  store ptr %7, ptr %i.ph, align 8, !noalias !40185
-  %i.pi = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %i.pj = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %8 = load ptr, ptr %i.pj, align 8, !noalias !40185, !nonnull !119, !align !124, !noundef !119 ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %10 = load i64, ptr %9, align 8, !noalias !40185, !noundef !119 ; 3 uses
-  store ptr %8, ptr %i.pi, align 8, !noalias !40185
+  %i.pi = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %i.pj = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %6 = load i64, ptr %i.pj, align 8, !noalias !40185, !noundef !119 ; 3 uses
+  %7 = load ptr, ptr %i.pi, align 8, !noalias !40185, !nonnull !119, !align !124, !noundef !119
+  %8 = load <2 x ptr>, ptr %i.pg, align 8, !noalias !40185
+  store <2 x ptr> %8, ptr %i.ph, align 8, !noalias !40185
   %i.pk = getelementptr inbounds nuw i8, ptr %1, i64 72
-  store i64 %10, ptr %i.pk, align 8, !noalias !40185
-  %i.pl = icmp eq i64 %10, 0
+  store i64 %6, ptr %i.pk, align 8, !noalias !40185
+  %i.pl = icmp eq i64 %6, 0
   br i1 %i.pl, label %_RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericBinaryTypelEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.i, label %.preheader.i193
 
 .preheader.i193:                                  ; preds = %bb.dt, %.noexc77.i198
   %.sroa.04.0.i.i.i.i.i194 = phi i64 [ %i.ps, %.noexc77.i198 ], [ 0, %bb.dt ] ; 2 uses
   %.sroa.02.0.i.i.i.i.i195 = phi i64 [ %i.pr, %.noexc77.i198 ], [ 0, %bb.dt ]
-  %i.pm = getelementptr inbounds nuw [16 x i8], ptr %8, i64 %.sroa.04.0.i.i.i.i.i194 ; 2 uses
+  %i.pm = getelementptr inbounds nuw [16 x i8], ptr %7, i64 %.sroa.04.0.i.i.i.i.i194 ; 2 uses
   %.val.i.i.i.i.i196 = load ptr, ptr %i.pm, align 8, !noalias !40188, !nonnull !119, !noundef !119
   %i.pn = getelementptr i8, ptr %i.pm, i64 8
   %.val13.i.i.i.i.i197 = load ptr, ptr %i.pn, align 8, !noalias !40188, !nonnull !119, !align !124, !noundef !119
@@ -664,7 +660,7 @@ bb.dt:                                            ; preds = %.thread983, %bb.dq
 .noexc77.i198:                                    ; preds = %.preheader.i193
   %i.pr = add i64 %i.pq, %.sroa.02.0.i.i.i.i.i195 ; 2 uses
   %i.ps = add nuw i64 %.sroa.04.0.i.i.i.i.i194, 1 ; 2 uses
-  %i.pt = icmp eq i64 %i.ps, %10
+  %i.pt = icmp eq i64 %i.ps, %6
   br i1 %i.pt, label %_RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericBinaryTypelEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.loopexit.i, label %.preheader.i193
 
 _RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericBinaryTypelEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.loopexit.i: ; preds = %.noexc77.i198
@@ -1067,23 +1063,21 @@ bb.hp:                                            ; preds = %.thread984, %bb.hm
   %i.abw = phi ptr [ %i.ca, %.thread984 ], [ %i.abv, %bb.hm ] ; 4 uses
   %i.abx = phi ptr [ %i.bz, %.thread984 ], [ %i.abu, %bb.hm ] ; 5 uses
   %i.aby = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
-  %11 = load ptr, ptr %i.abx, align 8, !noalias !40233, !nonnull !119, !align !124, !noundef !119
-  store ptr %11, ptr %i.aby, align 8, !noalias !40233
-  %i.abz = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %i.aca = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %12 = load ptr, ptr %i.aca, align 8, !noalias !40233, !nonnull !119, !align !124, !noundef !119 ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %14 = load i64, ptr %13, align 8, !noalias !40233, !noundef !119 ; 3 uses
-  store ptr %12, ptr %i.abz, align 8, !noalias !40233
+  %i.abz = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %i.aca = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %9 = load i64, ptr %i.aca, align 8, !noalias !40233, !noundef !119 ; 3 uses
+  %10 = load ptr, ptr %i.abz, align 8, !noalias !40233, !nonnull !119, !align !124, !noundef !119
+  %11 = load <2 x ptr>, ptr %i.abx, align 8, !noalias !40233
+  store <2 x ptr> %11, ptr %i.aby, align 8, !noalias !40233
   %i.acb = getelementptr inbounds nuw i8, ptr %1, i64 72
-  store i64 %14, ptr %i.acb, align 8, !noalias !40233
-  %i.acc = icmp eq i64 %14, 0
+  store i64 %9, ptr %i.acb, align 8, !noalias !40233
+  %i.acc = icmp eq i64 %9, 0
   br i1 %i.acc, label %_RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericStringTypexEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.i, label %.preheader.i381
 
 .preheader.i381:                                  ; preds = %bb.hp, %.noexc77.i386
   %.sroa.04.0.i.i.i.i.i382 = phi i64 [ %i.acj, %.noexc77.i386 ], [ 0, %bb.hp ] ; 2 uses
   %.sroa.02.0.i.i.i.i.i383 = phi i64 [ %i.aci, %.noexc77.i386 ], [ 0, %bb.hp ]
-  %i.acd = getelementptr inbounds nuw [16 x i8], ptr %12, i64 %.sroa.04.0.i.i.i.i.i382 ; 2 uses
+  %i.acd = getelementptr inbounds nuw [16 x i8], ptr %10, i64 %.sroa.04.0.i.i.i.i.i382 ; 2 uses
   %.val.i.i.i.i.i384 = load ptr, ptr %i.acd, align 8, !noalias !40236, !nonnull !119, !noundef !119
   %i.ace = getelementptr i8, ptr %i.acd, i64 8
   %.val13.i.i.i.i.i385 = load ptr, ptr %i.ace, align 8, !noalias !40236, !nonnull !119, !align !124, !noundef !119
@@ -1095,7 +1089,7 @@ bb.hp:                                            ; preds = %.thread984, %bb.hm
 .noexc77.i386:                                    ; preds = %.preheader.i381
   %i.aci = add i64 %i.ach, %.sroa.02.0.i.i.i.i.i383 ; 2 uses
   %i.acj = add nuw i64 %.sroa.04.0.i.i.i.i.i382, 1 ; 2 uses
-  %i.ack = icmp eq i64 %i.acj, %14
+  %i.ack = icmp eq i64 %i.acj, %9
   br i1 %i.ack, label %_RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericStringTypexEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.loopexit.i, label %.preheader.i381
 
 _RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericStringTypexEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.loopexit.i: ; preds = %.noexc77.i386
@@ -1498,23 +1492,21 @@ bb.ll:                                            ; preds = %.thread985, %bb.li
   %i.aoj = phi ptr [ %i.bu, %.thread985 ], [ %i.aoi, %bb.li ] ; 4 uses
   %i.aok = phi ptr [ %i.bt, %.thread985 ], [ %i.aoh, %bb.li ] ; 5 uses
   %i.aol = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
-  %15 = load ptr, ptr %i.aok, align 8, !noalias !40281, !nonnull !119, !align !124, !noundef !119
-  store ptr %15, ptr %i.aol, align 8, !noalias !40281
-  %i.aom = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %i.aon = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %16 = load ptr, ptr %i.aon, align 8, !noalias !40281, !nonnull !119, !align !124, !noundef !119 ; 2 uses
-  %17 = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %18 = load i64, ptr %17, align 8, !noalias !40281, !noundef !119 ; 3 uses
-  store ptr %16, ptr %i.aom, align 8, !noalias !40281
+  %i.aom = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %i.aon = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %12 = load i64, ptr %i.aon, align 8, !noalias !40281, !noundef !119 ; 3 uses
+  %13 = load ptr, ptr %i.aom, align 8, !noalias !40281, !nonnull !119, !align !124, !noundef !119
+  %14 = load <2 x ptr>, ptr %i.aok, align 8, !noalias !40281
+  store <2 x ptr> %14, ptr %i.aol, align 8, !noalias !40281
   %i.aoo = getelementptr inbounds nuw i8, ptr %1, i64 72
-  store i64 %18, ptr %i.aoo, align 8, !noalias !40281
-  %i.aop = icmp eq i64 %18, 0
+  store i64 %12, ptr %i.aoo, align 8, !noalias !40281
+  %i.aop = icmp eq i64 %12, 0
   br i1 %i.aop, label %_RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericBinaryTypexEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.i, label %.preheader.i569
 
 .preheader.i569:                                  ; preds = %bb.ll, %.noexc77.i574
   %.sroa.04.0.i.i.i.i.i570 = phi i64 [ %i.aow, %.noexc77.i574 ], [ 0, %bb.ll ] ; 2 uses
   %.sroa.02.0.i.i.i.i.i571 = phi i64 [ %i.aov, %.noexc77.i574 ], [ 0, %bb.ll ]
-  %i.aoq = getelementptr inbounds nuw [16 x i8], ptr %16, i64 %.sroa.04.0.i.i.i.i.i570 ; 2 uses
+  %i.aoq = getelementptr inbounds nuw [16 x i8], ptr %13, i64 %.sroa.04.0.i.i.i.i.i570 ; 2 uses
   %.val.i.i.i.i.i572 = load ptr, ptr %i.aoq, align 8, !noalias !40284, !nonnull !119, !noundef !119
   %i.aor = getelementptr i8, ptr %i.aoq, i64 8
   %.val13.i.i.i.i.i573 = load ptr, ptr %i.aor, align 8, !noalias !40284, !nonnull !119, !align !124, !noundef !119
@@ -1526,7 +1518,7 @@ bb.ll:                                            ; preds = %.thread985, %bb.li
 .noexc77.i574:                                    ; preds = %.preheader.i569
   %i.aov = add i64 %i.aou, %.sroa.02.0.i.i.i.i.i571 ; 2 uses
   %i.aow = add nuw i64 %.sroa.04.0.i.i.i.i.i570, 1 ; 2 uses
-  %i.aox = icmp eq i64 %i.aow, %18
+  %i.aox = icmp eq i64 %i.aow, %12
   br i1 %i.aox, label %_RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericBinaryTypexEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.loopexit.i, label %.preheader.i569
 
 _RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterRDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_ENCNCINvMNtNtNtNtCsaSXGKSfiU2E_10lance_file8versions2v18encoding6binaryNtB2c_13BinaryEncoder16encode_typed_arrINtNtB1n_5types17GenericBinaryTypexEE00ENtNtNtBa_6traits8iterator8Iterator3sumjECs9KQ7US1M400_11lance_table.exit.loopexit.i: ; preds = %.noexc77.i574
@@ -1929,14 +1921,15 @@ bb.iu:                                            ; preds = %bb.a
 
 bb.iv:                                            ; preds = %.thread2079, %bb.iu
   %i.ajd = phi ptr [ %i.aja, %.thread2079 ], [ %i.ajc, %bb.iu ]
-  %i.aje = phi ptr [ %i.aiz, %.thread2079 ], [ %i.ajb, %bb.iu ] ; 2 uses
+  %i.aje = phi ptr [ %i.aiz, %.thread2079 ], [ %i.ajb, %bb.iu ] ; 3 uses
   %i.ajf = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %i.ajg = load ptr, ptr %i.aje, align 8, !noalias !41339, !nonnull !119, !align !124, !noundef !119 ; 4 uses
-  store ptr %i.ajg, ptr %i.ajf, align 8, !noalias !41339
-  %i.ajh = getelementptr inbounds nuw i8, ptr %0, i64 216
-  %i.aji = getelementptr inbounds nuw i8, ptr %0, i64 176
-  %2 = load <2 x ptr>, ptr %i.aji, align 8, !noalias !41339
-  store <2 x ptr> %2, ptr %i.ajh, align 8, !noalias !41339
+  %2 = load <2 x ptr>, ptr %i.aje, align 8, !noalias !41339
+  %i.ajg = load ptr, ptr %i.aje, align 8, !noalias !41339, !nonnull !119, !align !124, !noundef !119 ; 3 uses
+  store <2 x ptr> %2, ptr %i.ajf, align 8, !noalias !41339
+  %i.ajh = getelementptr inbounds nuw i8, ptr %0, i64 224
+  %i.aji = getelementptr inbounds nuw i8, ptr %0, i64 184
+  %3 = load ptr, ptr %i.aji, align 8, !noalias !41339, !nonnull !119, !align !124, !noundef !119
+  store ptr %3, ptr %i.ajh, align 8, !noalias !41339
   %i.ajj = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.ajk = getelementptr inbounds nuw i8, ptr %0, i64 200
   %i.ajl = load i64, ptr %i.ajk, align 8, !noalias !41339, !noundef !119
@@ -2339,13 +2332,13 @@ bb.adr:                                           ; preds = %bb.a
 
 bb.ads:                                           ; preds = %.thread2086, %bb.adr
   %i.dat = phi ptr [ %i.daq, %.thread2086 ], [ %i.das, %bb.adr ] ; 3 uses
-  %i.dau = phi ptr [ %i.dap, %.thread2086 ], [ %i.dar, %bb.adr ] ; 4 uses
+  %i.dau = phi ptr [ %i.dap, %.thread2086 ], [ %i.dar, %bb.adr ] ; 5 uses
   %i.dav = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 2 uses
-  %3 = load ptr, ptr %i.dau, align 8, !noalias !41572, !nonnull !119, !align !124, !noundef !119 ; 2 uses
   %i.daw = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 176
-  %i.dax = load ptr, ptr %4, align 8, !noalias !41572, !nonnull !119, !align !124, !noundef !119
-  %i.day = getelementptr inbounds nuw i8, ptr %0, i64 216
+  %4 = load <2 x ptr>, ptr %i.dau, align 8, !noalias !41572
+  %i.dax = load ptr, ptr %i.dau, align 8, !noalias !41572, !nonnull !119, !align !124, !noundef !119
+  store <2 x ptr> %4, ptr %i.dav, align 8, !noalias !41572
+  %i.day = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 2 uses
   %i.daz = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.dba = getelementptr inbounds nuw i8, ptr %0, i64 244 ; 2 uses
   %i.dbb = getelementptr inbounds nuw i8, ptr %0, i64 240
@@ -2353,12 +2346,8 @@ bb.ads:                                           ; preds = %.thread2086, %bb.ad
   store i32 %i.dbc, ptr %i.dba, align 4, !noalias !41572
   %i.dbd = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.dbe = load <2 x ptr>, ptr %i.daz, align 8, !noalias !41572
-  %5 = insertelement <4 x ptr> poison, ptr %3, i64 0
-  %6 = insertelement <4 x ptr> %5, ptr %i.dax, i64 1
-  %7 = shufflevector <2 x ptr> %i.dbe, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %8 = shufflevector <4 x ptr> %6, <4 x ptr> %7, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %8, ptr %i.dav, align 8, !noalias !41572
-  %i.dbf = getelementptr inbounds nuw i8, ptr %3, i64 72
+  store <2 x ptr> %i.dbe, ptr %i.day, align 8, !noalias !41572
+  %i.dbf = getelementptr inbounds nuw i8, ptr %i.dax, i64 72
   %i.dbg = invoke noundef i64 @_RNvMs_NtNtNtCskTBvlRM5ILY_4moka6common4time5clockNtB4_5Clock3now(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.dbf)
           to label %_RNvMsa_NtNtCskTBvlRM5ILY_4moka6future10base_cacheINtB5_5InnerNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtBZ_16CachedReaderDataNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE12current_timeCs9KQ7US1M400_11lance_table.exit.i unwind label %bb.ahu ; 3 uses
 
@@ -2761,15 +2750,13 @@ bb.ck:                                            ; preds = %bb.a
 
 bb.cl:                                            ; preds = %.thread, %bb.ck
   %i.kg = phi ptr [ %i.cm, %.thread ], [ %i.kf, %bb.ck ] ; 7 uses
-  %i.kh = phi ptr [ %i.cl, %.thread ], [ %i.ke, %bb.ck ] ; 7 uses
+  %i.kh = phi ptr [ %i.cl, %.thread ], [ %i.ke, %bb.ck ] ; 8 uses
   %i.ki = getelementptr inbounds nuw i8, ptr %1, i64 344 ; 3 uses
-  %3 = load ptr, ptr %i.kh, align 8, !noalias !44538, !nonnull !119, !align !124, !noundef !119 ; 2 uses
-  store ptr %3, ptr %i.ki, align 8, !noalias !44538
-  %i.kj = getelementptr inbounds nuw i8, ptr %1, i64 352 ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 336
-  %i.kk = load ptr, ptr %4, align 8, !noalias !44538, !nonnull !119, !align !124, !noundef !119
-  store ptr %i.kk, ptr %i.kj, align 8, !noalias !44538
-  %i.kl = invoke noundef zeroext i1 @_RNvMs7_NtCsjjbR6Jfsbqw_8lance_io12object_storeNtB5_11ObjectStore22has_direct_local_paths(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(128) %3)
+  %i.kj = getelementptr inbounds nuw i8, ptr %1, i64 352
+  %3 = load <2 x ptr>, ptr %i.kh, align 8, !noalias !44538
+  %i.kk = load ptr, ptr %i.kh, align 8, !noalias !44538, !nonnull !119, !align !124, !noundef !119
+  store <2 x ptr> %3, ptr %i.ki, align 8, !noalias !44538
+  %i.kl = invoke noundef zeroext i1 @_RNvMs7_NtCsjjbR6Jfsbqw_8lance_io12object_storeNtB5_11ObjectStore22has_direct_local_paths(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(128) %i.kk)
           to label %bb.cm unwind label %bb.cq, !noalias !44539
 
 bb.cm:                                            ; preds = %bb.cl
@@ -3172,17 +3159,17 @@ bb.ac:                                            ; preds = %bb.a
 bb.ad:                                            ; preds = %.thread, %bb.ac
   %i.cu = phi ptr [ %i.ce, %.thread ], [ %i.ct, %bb.ac ] ; 2 uses
   %i.cv = phi ptr [ %i.cd, %.thread ], [ %i.cs, %bb.ac ] ; 3 uses
-  %3 = load ptr, ptr %i.cv, align 8, !noalias !45998, !nonnull !119, !align !124, !noundef !119
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 664
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 672
+  %4 = load ptr, ptr %3, align 8, !noalias !45998, !nonnull !119, !align !124, !noundef !119
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !46000
   %i.cw = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store ptr %3, ptr %i.cw, align 8, !noalias !46000
   store ptr null, ptr %i.d, align 8, !noalias !46000
   %i.cx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   store i8 1, ptr %i.cx, align 8, !noalias !46000
-  %5 = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  %6 = load <2 x ptr>, ptr %4, align 8, !noalias !45998
-  store <2 x ptr> %6, ptr %5, align 8, !noalias !46000
+  %5 = load <2 x ptr>, ptr %i.cv, align 8, !noalias !45998
+  store <2 x ptr> %5, ptr %i.cw, align 8, !noalias !46000
+  %6 = getelementptr inbounds nuw i8, ptr %i.d, i64 32
+  store ptr %4, ptr %6, align 8, !noalias !46000
   %i.cy = getelementptr inbounds nuw i8, ptr %i.d, i64 56
   store i8 0, ptr %i.cy, align 8, !noalias !46000
   call void @_RNvCs9hJ03s5DiqP_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #76, !noalias !46001
@@ -3566,14 +3553,10 @@ bb.bk:                                            ; preds = %bb.a
 bb.bl:                                            ; preds = %.thread222, %bb.bk
   %i.gc = phi ptr [ %i.ev, %.thread222 ], [ %i.gb, %bb.bk ]
   %i.gd = phi ptr [ %i.eu, %.thread222 ], [ %i.ga, %bb.bk ] ; 2 uses
-  %7 = load ptr, ptr %i.gd, align 8, !noalias !46007, !nonnull !119, !align !124, !noundef !119
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 664
-  %9 = load ptr, ptr %8, align 8, !noalias !46007, !nonnull !119, !align !124, !noundef !119
-  %10 = getelementptr inbounds nuw i8, ptr %7, i64 48
   %i.ge = getelementptr inbounds nuw i8, ptr %1, i64 672
-  store ptr %10, ptr %i.ge, align 8, !noalias !46007
-  %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 680
-  store ptr %9, ptr %.sroa.8.0..sroa_idx.i, align 8, !noalias !46007
+  %7 = load <2 x ptr>, ptr %i.gd, align 8, !noalias !46007
+  %8 = getelementptr inbounds nuw i8, <2 x ptr> %7, <2 x i64> <i64 48, i64 0>
+  store <2 x ptr> %8, ptr %i.ge, align 8, !noalias !46007
   %.sroa.109.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 704
   store i8 0, ptr %.sroa.109.0..sroa_idx.i, align 8, !noalias !46007
   br label %bb.bp

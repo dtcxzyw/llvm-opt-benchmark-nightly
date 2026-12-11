@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.a
   %i.e = load i32, ptr %i.d, align 4, !tbaa !41
   %i.f = add nsw i32 %i.e, 1
   %i.g = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 8 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %8, i64 12 ; 9 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %8, i64 12 ; 8 uses
   store i32 %i.f, ptr %i.h, align 4, !tbaa !40
   %.not56 = icmp eq ptr %6, null                  ; 4 uses
   br i1 %.not56, label %bb.f, label %.critedge
@@ -287,12 +287,11 @@ bb.h:                                             ; preds = %bb.g
   call void %i.ax(ptr noundef nonnull align 8 dereferenceable(8) %i.at, i32 %.sroa.04.0.copyload, ptr noundef nonnull align 4 dereferenceable(16) %8, ptr noundef %5)
   %i.ay = load i32, ptr %4, align 4, !tbaa !42
   store i32 %i.ay, ptr %8, align 16, !tbaa !42
-  %i.az = load i32, ptr %i.ao, align 4, !tbaa !40 ; 2 uses
-  %9 = add nsw i32 %i.az, -1
-  store i32 %9, ptr %i.d, align 4, !tbaa !41
-  store i32 %i.az, ptr %i.h, align 4, !tbaa !40
-  %10 = load i32, ptr %i.ap, align 4, !tbaa !39
-  store i32 %10, ptr %i.g, align 8, !tbaa !39
+  %i.az = load i32, ptr %i.ao, align 4, !tbaa !40
+  %9 = load <2 x i32>, ptr %i.ap, align 4, !tbaa !28
+  %10 = add nsw i32 %i.az, -1
+  store i32 %10, ptr %i.d, align 4, !tbaa !41
+  store <2 x i32> %9, ptr %i.g, align 8, !tbaa !28
   %i.ba = load ptr, ptr %i.a, align 8, !tbaa !27  ; 2 uses
   %.sroa.03.0.copyload = load i32, ptr %spec.select, align 4, !tbaa !28
   %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !10

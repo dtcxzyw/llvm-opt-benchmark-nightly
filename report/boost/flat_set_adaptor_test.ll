@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c
 _ZN5boost7movelib15detail_adaptive16skip_until_mergeINS0_16reverse_iteratorIPiEENS0_7inverseINS_9container3dtl23flat_tree_value_compareISt4lessIiEiNS_11move_detail8identityIiEEEEEEEET_SH_SH_RKNS0_15iterator_traitsISH_E10value_typeET0_.exit: ; preds = %bb.c, %bb.d, %bb.b
   %.lcssa.i = phi ptr [ %i.f, %bb.b ], [ %i.j, %bb.c ], [ %i.k, %bb.d ] ; 5 uses
   %i.n = ptrtoint ptr %i.f to i64
-  %i.o = ptrtoint ptr %.lcssa.i to i64            ; 3 uses
+  %i.o = ptrtoint ptr %.lcssa.i to i64            ; 5 uses
   %i.p = sub i64 %i.n, %i.o
   %i.q = ashr exact i64 %i.p, 2
   %i.r = sub nsw i64 0, %i.q
@@ -238,9 +238,10 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not3546.i, label %.loopexit.i, label %.lr.ph.i17
 
 .lr.ph.i17:                                       ; preds = %bb.f, %bb.j
+  %indvar = phi i64 [ %indvar.next, %bb.j ], [ 0, %bb.f ] ; 2 uses
   %i.ae = phi ptr [ %.sink.i, %bb.j ], [ %i.aa, %bb.f ] ; 2 uses
   %i.af = phi ptr [ %.sink70.i, %bb.j ], [ %i.z, %bb.f ] ; 6 uses
-  %.sroa.029.049.i = phi ptr [ %.sroa.029.1.i, %bb.j ], [ %i.s, %bb.f ] ; 8 uses
+  %.sroa.029.049.i = phi ptr [ %.sroa.029.1.i, %bb.j ], [ %i.s, %bb.f ] ; 9 uses
   %.sroa.024.048.i = phi ptr [ %.sroa.024.1.i, %bb.j ], [ %i.x, %bb.f ] ; 5 uses
   %.sroa.020.047.i = phi ptr [ %.sroa.020.1.i, %bb.j ], [ %i.y, %bb.f ] ; 4 uses
   %i.ag = icmp eq ptr %.sroa.024.048.i, %i.v
@@ -248,19 +249,24 @@ bb.f:                                             ; preds = %bb.e
 
 .lr.ph.i.i.i.preheader:                           ; preds = %.lr.ph.i17
   %.sroa.029.049.i239 = ptrtoaddr ptr %.sroa.029.049.i to i64
-  %8 = ptrtoaddr ptr %i.af to i64                 ; 2 uses
-  %i.ah = add i64 %8, -4
-  %i.ai = sub i64 %i.ah, %i.u                     ; 2 uses
-  %9 = lshr i64 %i.ai, 2
-  %i.aj = add nuw nsw i64 %9, 1                   ; 2 uses
-  %min.iters.check = icmp ult i64 %i.ai, 44
-  %10 = sub i64 %.sroa.029.049.i239, %8
-  %diff.check = icmp ugt i64 %10, -32
-  %or.cond = select i1 %min.iters.check, i1 true, i1 %diff.check
-  br i1 %or.cond, label %.lr.ph.i.i.i.preheader298, label %vector.ph
+  %i.ah = add i64 %i.o, -8
+  %i.ai = sub i64 %i.ah, %i.u
+  %8 = mul i64 %indvar, -4                        ; 2 uses
+  %i.aj = add i64 %i.ai, %8                       ; 2 uses
+  %9 = lshr i64 %i.aj, 2
+  %10 = add nuw nsw i64 %9, 1                     ; 2 uses
+  %min.iters.check = icmp ult i64 %i.aj, 92
+  br i1 %min.iters.check, label %.lr.ph.i.i.i.preheader298, label %vector.memcheck
 
-vector.ph:                                        ; preds = %.lr.ph.i.i.i.preheader
-  %n.vec = and i64 %i.aj, 9223372036854775800     ; 3 uses
+vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.preheader
+  %11 = add i64 %i.o, -4
+  %12 = add i64 %11, %8
+  %13 = sub i64 %.sroa.029.049.i239, %12
+  %diff.check = icmp ugt i64 %13, -32
+  br i1 %diff.check, label %.lr.ph.i.i.i.preheader298, label %vector.ph
+
+vector.ph:                                        ; preds = %vector.memcheck
+  %n.vec = and i64 %10, 9223372036854775800       ; 3 uses
   %i.ak = mul i64 %n.vec, -4                      ; 2 uses
   %i.al = getelementptr i8, ptr %.sroa.029.049.i, i64 %i.ak ; 2 uses
   %i.am = getelementptr i8, ptr %i.af, i64 %i.ak
@@ -284,17 +290,17 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.as, label %middle.block, label %vector.body, !llvm.loop !4065
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %i.aj, %n.vec
+  %cmp.n = icmp eq i64 %10, %n.vec
   br i1 %cmp.n, label %.loopexit.i, label %.lr.ph.i.i.i.preheader298
 
-.lr.ph.i.i.i.preheader298:                        ; preds = %.lr.ph.i.i.i.preheader, %middle.block
-  %.sroa.0.0.i.i.ph = phi ptr [ %.sroa.029.049.i, %.lr.ph.i.i.i.preheader ], [ %i.al, %middle.block ]
-  %.ph299 = phi ptr [ %i.af, %.lr.ph.i.i.i.preheader ], [ %i.am, %middle.block ]
+.lr.ph.i.i.i.preheader298:                        ; preds = %vector.memcheck, %.lr.ph.i.i.i.preheader, %middle.block
+  %.sroa.0.0.i.i.ph = phi ptr [ %.sroa.029.049.i, %vector.memcheck ], [ %.sroa.029.049.i, %.lr.ph.i.i.i.preheader ], [ %i.al, %middle.block ]
+  %.ph301 = phi ptr [ %i.af, %vector.memcheck ], [ %i.af, %.lr.ph.i.i.i.preheader ], [ %i.am, %middle.block ]
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.preheader298, %.lr.ph.i.i.i
   %.sroa.0.0.i.i = phi ptr [ %i.aw, %.lr.ph.i.i.i ], [ %.sroa.0.0.i.i.ph, %.lr.ph.i.i.i.preheader298 ]
-  %i.at = phi ptr [ %i.au, %.lr.ph.i.i.i ], [ %.ph299, %.lr.ph.i.i.i.preheader298 ]
+  %i.at = phi ptr [ %i.au, %.lr.ph.i.i.i ], [ %.ph301, %.lr.ph.i.i.i.preheader298 ]
   %i.au = getelementptr inbounds i8, ptr %i.at, i64 -4 ; 3 uses
   %i.av = load i32, ptr %i.au, align 4, !tbaa !297, !noalias !4083
   %i.aw = getelementptr inbounds i8, ptr %.sroa.0.0.i.i, i64 -4 ; 3 uses
@@ -338,6 +344,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %.sroa.024.1.i = phi ptr [ %i.bc, %bb.h ], [ %.sroa.024.048.i, %bb.i ] ; 2 uses
   %.sroa.029.1.i = phi ptr [ %.sroa.029.049.i, %bb.h ], [ %i.ay, %bb.i ] ; 2 uses
   %.not35.i = icmp eq ptr %.sink70.i, %i.t
+  %indvar.next = add i64 %indvar, 1
   br i1 %.not35.i, label %.loopexit.i, label %.lr.ph.i17, !llvm.loop !4067
 
 .loopexit.i:                                      ; preds = %bb.j, %.lr.ph.i.i.i, %middle.block, %bb.f
@@ -599,7 +606,7 @@ bb.d:                                             ; preds = %bb.c
 _ZN5boost7movelib15detail_adaptive16skip_until_mergeINS0_16reverse_iteratorIPiEENS0_10antistableINS0_7inverseINS_9container3dtl23flat_tree_value_compareISt4lessIiEiNS_11move_detail8identityIiEEEEEEEEEET_SJ_SJ_RKNS0_15iterator_traitsISJ_E10value_typeET0_.exit: ; preds = %bb.c, %bb.d, %bb.b
   %.lcssa.i = phi ptr [ %i.f, %bb.b ], [ %i.j, %bb.c ], [ %i.k, %bb.d ] ; 5 uses
   %i.m = ptrtoint ptr %i.f to i64
-  %i.n = ptrtoint ptr %.lcssa.i to i64            ; 3 uses
+  %i.n = ptrtoint ptr %.lcssa.i to i64            ; 5 uses
   %i.o = sub i64 %i.m, %i.n
   %i.p = ashr exact i64 %i.o, 2
   %i.q = sub nsw i64 0, %i.p
@@ -632,9 +639,10 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not3547.i, label %.loopexit.i, label %.lr.ph.i8
 
 .lr.ph.i8:                                        ; preds = %bb.f, %bb.j
+  %indvar = phi i64 [ %indvar.next, %bb.j ], [ 0, %bb.f ] ; 2 uses
   %i.ad = phi ptr [ %.sink.i, %bb.j ], [ %i.z, %bb.f ] ; 2 uses
   %i.ae = phi ptr [ %.sink71.i, %bb.j ], [ %i.y, %bb.f ] ; 6 uses
-  %.sroa.029.050.i = phi ptr [ %.sroa.029.1.i, %bb.j ], [ %i.r, %bb.f ] ; 8 uses
+  %.sroa.029.050.i = phi ptr [ %.sroa.029.1.i, %bb.j ], [ %i.r, %bb.f ] ; 9 uses
   %.sroa.024.049.i = phi ptr [ %.sroa.024.1.i, %bb.j ], [ %i.w, %bb.f ] ; 5 uses
   %.sroa.020.048.i = phi ptr [ %.sroa.020.1.i, %bb.j ], [ %i.x, %bb.f ] ; 4 uses
   %i.af = icmp eq ptr %.sroa.024.049.i, %i.u
@@ -642,19 +650,24 @@ bb.f:                                             ; preds = %bb.e
 
 .lr.ph.i.i.i.preheader:                           ; preds = %.lr.ph.i8
   %.sroa.029.050.i236 = ptrtoaddr ptr %.sroa.029.050.i to i64
-  %9 = ptrtoaddr ptr %i.ae to i64                 ; 2 uses
-  %i.ag = add i64 %9, -4
-  %i.ah = sub i64 %i.ag, %i.t                     ; 2 uses
-  %10 = lshr i64 %i.ah, 2
-  %i.ai = add nuw nsw i64 %10, 1                  ; 2 uses
-  %min.iters.check = icmp ult i64 %i.ah, 44
-  %11 = sub i64 %.sroa.029.050.i236, %9
-  %diff.check = icmp ugt i64 %11, -32
-  %or.cond = select i1 %min.iters.check, i1 true, i1 %diff.check
-  br i1 %or.cond, label %.lr.ph.i.i.i.preheader295, label %vector.ph
+  %i.ag = add i64 %i.n, -8
+  %i.ah = sub i64 %i.ag, %i.t
+  %9 = mul i64 %indvar, -4                        ; 2 uses
+  %i.ai = add i64 %i.ah, %9                       ; 2 uses
+  %10 = lshr i64 %i.ai, 2
+  %11 = add nuw nsw i64 %10, 1                    ; 2 uses
+  %min.iters.check = icmp ult i64 %i.ai, 92
+  br i1 %min.iters.check, label %.lr.ph.i.i.i.preheader295, label %vector.memcheck
 
-vector.ph:                                        ; preds = %.lr.ph.i.i.i.preheader
-  %n.vec = and i64 %i.ai, 9223372036854775800     ; 3 uses
+vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.preheader
+  %12 = add i64 %i.n, -4
+  %13 = add i64 %12, %9
+  %14 = sub i64 %.sroa.029.050.i236, %13
+  %diff.check = icmp ugt i64 %14, -32
+  br i1 %diff.check, label %.lr.ph.i.i.i.preheader295, label %vector.ph
+
+vector.ph:                                        ; preds = %vector.memcheck
+  %n.vec = and i64 %11, 9223372036854775800       ; 3 uses
   %i.aj = mul i64 %n.vec, -4                      ; 2 uses
   %i.ak = getelementptr i8, ptr %.sroa.029.050.i, i64 %i.aj ; 2 uses
   %i.al = getelementptr i8, ptr %i.ae, i64 %i.aj
@@ -678,17 +691,17 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ar, label %middle.block, label %vector.body, !llvm.loop !4096
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %i.ai, %n.vec
+  %cmp.n = icmp eq i64 %11, %n.vec
   br i1 %cmp.n, label %.loopexit.i, label %.lr.ph.i.i.i.preheader295
 
-.lr.ph.i.i.i.preheader295:                        ; preds = %.lr.ph.i.i.i.preheader, %middle.block
-  %.sroa.0.0.i.i.ph = phi ptr [ %.sroa.029.050.i, %.lr.ph.i.i.i.preheader ], [ %i.ak, %middle.block ]
-  %.ph296 = phi ptr [ %i.ae, %.lr.ph.i.i.i.preheader ], [ %i.al, %middle.block ]
+.lr.ph.i.i.i.preheader295:                        ; preds = %vector.memcheck, %.lr.ph.i.i.i.preheader, %middle.block
+  %.sroa.0.0.i.i.ph = phi ptr [ %.sroa.029.050.i, %vector.memcheck ], [ %.sroa.029.050.i, %.lr.ph.i.i.i.preheader ], [ %i.ak, %middle.block ]
+  %.ph298 = phi ptr [ %i.ae, %vector.memcheck ], [ %i.ae, %.lr.ph.i.i.i.preheader ], [ %i.al, %middle.block ]
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.preheader295, %.lr.ph.i.i.i
   %.sroa.0.0.i.i = phi ptr [ %i.av, %.lr.ph.i.i.i ], [ %.sroa.0.0.i.i.ph, %.lr.ph.i.i.i.preheader295 ]
-  %i.as = phi ptr [ %i.at, %.lr.ph.i.i.i ], [ %.ph296, %.lr.ph.i.i.i.preheader295 ]
+  %i.as = phi ptr [ %i.at, %.lr.ph.i.i.i ], [ %.ph298, %.lr.ph.i.i.i.preheader295 ]
   %i.at = getelementptr inbounds i8, ptr %i.as, i64 -4 ; 3 uses
   %i.au = load i32, ptr %i.at, align 4, !tbaa !297, !noalias !4114
   %i.av = getelementptr inbounds i8, ptr %.sroa.0.0.i.i, i64 -4 ; 3 uses
@@ -732,6 +745,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %.sroa.024.1.i = phi ptr [ %.sroa.024.049.i, %bb.i ], [ %i.ba, %bb.h ] ; 2 uses
   %.sroa.029.1.i = phi ptr [ %i.ax, %bb.i ], [ %.sroa.029.050.i, %bb.h ] ; 2 uses
   %.not35.i = icmp eq ptr %.sink71.i, %i.s
+  %indvar.next = add i64 %indvar, 1
   br i1 %.not35.i, label %.loopexit.i, label %.lr.ph.i8, !llvm.loop !4098
 
 .loopexit.i:                                      ; preds = %bb.j, %.lr.ph.i.i.i, %middle.block, %bb.f
@@ -991,9 +1005,9 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not.i, label %_ZN5boost7movelib15detail_adaptive16skip_until_mergeINS0_16reverse_iteratorIPiEENS0_7inverseINS_9container3dtl23flat_tree_value_compareISt4lessIiEiNS_11move_detail8identityIiEEEEEEEET_SH_SH_RKNS0_15iterator_traitsISH_E10value_typeET0_.exit, label %bb.c, !llvm.loop !81
 
 _ZN5boost7movelib15detail_adaptive16skip_until_mergeINS0_16reverse_iteratorIPiEENS0_7inverseINS_9container3dtl23flat_tree_value_compareISt4lessIiEiNS_11move_detail8identityIiEEEEEEEET_SH_SH_RKNS0_15iterator_traitsISH_E10value_typeET0_.exit: ; preds = %bb.c, %bb.d, %bb.b
-  %.lcssa.i = phi ptr [ %i.f, %bb.b ], [ %i.j, %bb.c ], [ %i.k, %bb.d ] ; 6 uses
+  %.lcssa.i = phi ptr [ %i.f, %bb.b ], [ %i.j, %bb.c ], [ %i.k, %bb.d ] ; 7 uses
   %i.n = ptrtoint ptr %i.f to i64
-  %i.o = ptrtoint ptr %.lcssa.i to i64            ; 2 uses
+  %i.o = ptrtoint ptr %.lcssa.i to i64            ; 3 uses
   %i.p = sub i64 %i.n, %i.o
   %i.q = ashr exact i64 %i.p, 2
   %i.r = sub nsw i64 0, %i.q
@@ -1028,8 +1042,9 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not3546.i, label %.loopexit.i, label %.lr.ph.i17
 
 .lr.ph.i17:                                       ; preds = %bb.f, %bb.j
+  %indvar = phi i64 [ %indvar.next, %bb.j ], [ 0, %bb.f ] ; 2 uses
   %i.af = phi ptr [ %.sink.i, %bb.j ], [ %i.aa, %bb.f ] ; 2 uses
-  %i.ag = phi ptr [ %.sink75.i, %bb.j ], [ %i.z, %bb.f ] ; 9 uses
+  %i.ag = phi ptr [ %.sink75.i, %bb.j ], [ %i.z, %bb.f ] ; 7 uses
   %.sroa.029.049.i = phi ptr [ %.sroa.029.1.i, %bb.j ], [ %i.s, %bb.f ] ; 10 uses
   %.sroa.024.048.i = phi ptr [ %.sroa.024.1.i, %bb.j ], [ %i.x, %bb.f ] ; 5 uses
   %.sroa.020.047.i = phi ptr [ %.sroa.020.1.i, %bb.j ], [ %i.y, %bb.f ] ; 4 uses
@@ -1037,19 +1052,22 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ah, label %.lr.ph.i.i.i.preheader, label %bb.g
 
 .lr.ph.i.i.i.preheader:                           ; preds = %.lr.ph.i17
-  %8 = ptrtoaddr ptr %i.ag to i64
-  %9 = add i64 %8, -4
-  %10 = sub i64 %9, %i.u                          ; 3 uses
-  %i.ai = lshr i64 %10, 2
+  %8 = add i64 %i.o, -8
+  %9 = sub i64 %8, %i.u
+  %10 = mul i64 %indvar, -4                       ; 2 uses
+  %11 = add i64 %9, %10                           ; 3 uses
+  %i.ai = lshr i64 %11, 2
   %i.aj = add nuw nsw i64 %i.ai, 1                ; 2 uses
-  %min.iters.check = icmp ult i64 %10, 60
+  %min.iters.check = icmp ult i64 %11, 92
   br i1 %min.iters.check, label %.lr.ph.i.i.i.preheader310, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.preheader
-  %.not274 = and i64 %10, -4
-  %11 = xor i64 %.not274, -4                      ; 2 uses
-  %i.ak = getelementptr i8, ptr %i.ag, i64 %11
-  %i.al = getelementptr i8, ptr %.sroa.029.049.i, i64 %11
+  %12 = add i64 %10, -8
+  %.not274 = and i64 %11, -4                      ; 2 uses
+  %13 = sub i64 %12, %.not274
+  %i.ak = getelementptr i8, ptr %.lcssa.i, i64 %13
+  %14 = sub nuw nsw i64 -4, %.not274
+  %i.al = getelementptr i8, ptr %.sroa.029.049.i, i64 %14
   %bound0 = icmp ult ptr %i.ak, %.sroa.029.049.i
   %bound1 = icmp ult ptr %i.al, %i.ag
   %found.conflict = and i1 %bound0, %bound1
@@ -1144,6 +1162,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %.sroa.024.1.i = phi ptr [ %i.bf, %bb.h ], [ %.sroa.024.048.i, %bb.i ] ; 2 uses
   %.sroa.029.1.i = phi ptr [ %.sroa.029.049.i, %bb.h ], [ %i.bb, %bb.i ] ; 2 uses
   %.not35.i = icmp eq ptr %.sink75.i, %i.t
+  %indvar.next = add i64 %indvar, 1
   br i1 %.not35.i, label %.loopexit.i, label %.lr.ph.i17, !llvm.loop !4132
 
 .loopexit.i:                                      ; preds = %bb.j, %.lr.ph.i.i.i, %middle.block, %bb.f
@@ -1434,9 +1453,9 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not.i, label %_ZN5boost7movelib15detail_adaptive16skip_until_mergeINS0_16reverse_iteratorIPiEENS0_10antistableINS0_7inverseINS_9container3dtl23flat_tree_value_compareISt4lessIiEiNS_11move_detail8identityIiEEEEEEEEEET_SJ_SJ_RKNS0_15iterator_traitsISJ_E10value_typeET0_.exit, label %bb.c, !llvm.loop !82
 
 _ZN5boost7movelib15detail_adaptive16skip_until_mergeINS0_16reverse_iteratorIPiEENS0_10antistableINS0_7inverseINS_9container3dtl23flat_tree_value_compareISt4lessIiEiNS_11move_detail8identityIiEEEEEEEEEET_SJ_SJ_RKNS0_15iterator_traitsISJ_E10value_typeET0_.exit: ; preds = %bb.c, %bb.d, %bb.b
-  %.lcssa.i = phi ptr [ %i.f, %bb.b ], [ %i.j, %bb.c ], [ %i.k, %bb.d ] ; 6 uses
+  %.lcssa.i = phi ptr [ %i.f, %bb.b ], [ %i.j, %bb.c ], [ %i.k, %bb.d ] ; 7 uses
   %i.m = ptrtoint ptr %i.f to i64
-  %i.n = ptrtoint ptr %.lcssa.i to i64            ; 2 uses
+  %i.n = ptrtoint ptr %.lcssa.i to i64            ; 3 uses
   %i.o = sub i64 %i.m, %i.n
   %i.p = ashr exact i64 %i.o, 2
   %i.q = sub nsw i64 0, %i.p
@@ -1471,8 +1490,9 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not3547.i, label %.loopexit.i, label %.lr.ph.i8
 
 .lr.ph.i8:                                        ; preds = %bb.f, %bb.j
+  %indvar = phi i64 [ %indvar.next, %bb.j ], [ 0, %bb.f ] ; 2 uses
   %i.ae = phi ptr [ %.sink.i, %bb.j ], [ %i.z, %bb.f ] ; 2 uses
-  %i.af = phi ptr [ %.sink76.i, %bb.j ], [ %i.y, %bb.f ] ; 9 uses
+  %i.af = phi ptr [ %.sink76.i, %bb.j ], [ %i.y, %bb.f ] ; 7 uses
   %.sroa.029.050.i = phi ptr [ %.sroa.029.1.i, %bb.j ], [ %i.r, %bb.f ] ; 10 uses
   %.sroa.024.049.i = phi ptr [ %.sroa.024.1.i, %bb.j ], [ %i.w, %bb.f ] ; 5 uses
   %.sroa.020.048.i = phi ptr [ %.sroa.020.1.i, %bb.j ], [ %i.x, %bb.f ] ; 4 uses
@@ -1480,19 +1500,22 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ag, label %.lr.ph.i.i.i.preheader, label %bb.g
 
 .lr.ph.i.i.i.preheader:                           ; preds = %.lr.ph.i8
-  %9 = ptrtoaddr ptr %i.af to i64
-  %10 = add i64 %9, -4
-  %11 = sub i64 %10, %i.t                         ; 3 uses
-  %i.ah = lshr i64 %11, 2
+  %9 = add i64 %i.n, -8
+  %10 = sub i64 %9, %i.t
+  %11 = mul i64 %indvar, -4                       ; 2 uses
+  %12 = add i64 %10, %11                          ; 3 uses
+  %i.ah = lshr i64 %12, 2
   %i.ai = add nuw nsw i64 %i.ah, 1                ; 2 uses
-  %min.iters.check = icmp ult i64 %11, 60
+  %min.iters.check = icmp ult i64 %12, 92
   br i1 %min.iters.check, label %.lr.ph.i.i.i.preheader307, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.preheader
-  %.not271 = and i64 %11, -4
-  %12 = xor i64 %.not271, -4                      ; 2 uses
-  %i.aj = getelementptr i8, ptr %i.af, i64 %12
-  %i.ak = getelementptr i8, ptr %.sroa.029.050.i, i64 %12
+  %13 = add i64 %11, -8
+  %.not271 = and i64 %12, -4                      ; 2 uses
+  %14 = sub i64 %13, %.not271
+  %i.aj = getelementptr i8, ptr %.lcssa.i, i64 %14
+  %15 = sub nuw nsw i64 -4, %.not271
+  %i.ak = getelementptr i8, ptr %.sroa.029.050.i, i64 %15
   %bound0 = icmp ult ptr %i.aj, %.sroa.029.050.i
   %bound1 = icmp ult ptr %i.ak, %i.af
   %found.conflict = and i1 %bound0, %bound1
@@ -1587,6 +1610,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %.sroa.024.1.i = phi ptr [ %.sroa.024.049.i, %bb.i ], [ %i.bd, %bb.h ] ; 2 uses
   %.sroa.029.1.i = phi ptr [ %i.ba, %bb.i ], [ %.sroa.029.050.i, %bb.h ] ; 2 uses
   %.not35.i = icmp eq ptr %.sink76.i, %i.s
+  %indvar.next = add i64 %indvar, 1
   br i1 %.not35.i, label %.loopexit.i, label %.lr.ph.i8, !llvm.loop !4175
 
 .loopexit.i:                                      ; preds = %bb.j, %.lr.ph.i.i.i, %middle.block, %bb.f

@@ -205,7 +205,7 @@ bb.a:
 define internal fastcc noundef range(i32 0, 2) i32 @_ZL14stbi__hdr_testP13stbi__context(ptr noundef nonnull %0) unnamed_addr #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 19 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 11 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 10 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 16 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 8 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 8 uses
@@ -278,14 +278,13 @@ _ZL10stbi__get8P13stbi__context.exit.i:           ; preds = %_ZL19stbi__refill_b
 
 _ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit: ; preds = %bb.b
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 200
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 208
   br label %_ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit20
 
 bb.i:                                             ; preds = %_ZL10stbi__get8P13stbi__context.exit.i
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 3 uses
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !32 ; 4 uses
   store ptr %i.ae, ptr %i.a, align 8, !tbaa !35
-  %i.af = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 3 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %0, i64 208
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !37 ; 3 uses
   store ptr %i.ag, ptr %i.b, align 8, !tbaa !36
   %i.ah = icmp ult ptr %i.ae, %i.ag
@@ -626,12 +625,9 @@ _ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit20.loopexit: ; preds = %bb.au, %
 
 _ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit20: ; preds = %_ZL10stbi__get8P13stbi__context.exit.i13.6, %_ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit20.loopexit, %_ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit
   %storemerge61.in = phi ptr [ %i.ac, %_ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit ], [ %i.ad, %_ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit20.loopexit ], [ %i.ad, %_ZL10stbi__get8P13stbi__context.exit.i13.6 ]
-  %storemerge.in = phi ptr [ %1, %_ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit ], [ %i.af, %_ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit20.loopexit ], [ %i.af, %_ZL10stbi__get8P13stbi__context.exit.i13.6 ]
   %.0 = phi i32 [ 1, %_ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit ], [ 0, %_ZL19stbi__hdr_test_coreP13stbi__contextPKc.exit20.loopexit ], [ 1, %_ZL10stbi__get8P13stbi__context.exit.i13.6 ]
-  %storemerge = load ptr, ptr %storemerge.in, align 8, !tbaa !37
-  %storemerge61 = load ptr, ptr %storemerge61.in, align 8, !tbaa !32
-  store ptr %storemerge61, ptr %i.a, align 8, !tbaa !35
-  store ptr %storemerge, ptr %i.b, align 8, !tbaa !36
+  %1 = load <2 x ptr>, ptr %storemerge61.in, align 8, !tbaa !23
+  store <2 x ptr> %1, ptr %i.a, align 8, !tbaa !23
   ret i32 %.0
 }
 

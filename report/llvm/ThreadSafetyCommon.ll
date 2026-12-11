@@ -204,7 +204,7 @@ bb.a:
   %4 = alloca %class.anon.658, align 1            ; 3 uses
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 7 uses
-  %5 = alloca %"class.llvm::scope_exit", align 8  ; 16 uses
+  %5 = alloca %"class.llvm::scope_exit", align 8  ; 15 uses
   %6 = alloca %class.anon, align 8                ; 11 uses
   %i.c = alloca ptr, align 8                      ; 4 uses
   store ptr %1, ptr %i.b, align 8, !tbaa !561
@@ -313,7 +313,6 @@ _ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit.thread: ; preds 
   store ptr %0, ptr %i.bi, align 8, !tbaa !567
   %i.bj = getelementptr inbounds nuw i8, ptr %6, i64 40
   store ptr %i.b, ptr %i.bj, align 8, !tbaa !568
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, i8 0, i64 32, i1 false)
   br label %"_ZZN5clang12threadSafety12SExprBuilder17translateVariableEPKNS_7VarDeclEPNS1_14CallingContextEEN3$_0D2Ev.exit"
 
@@ -327,7 +326,7 @@ _ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit: ; preds = %bb.f
   store ptr %0, ptr %i.bp, align 8, !tbaa !567
   %i.bq = getelementptr inbounds nuw i8, ptr %6, i64 40
   store ptr %i.b, ptr %i.bq, align 8, !tbaa !568
-  %i.br = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 3 uses
+  %i.br = getelementptr inbounds nuw i8, ptr %5, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(49) %5, i8 0, i64 24, i1 false)
   store ptr %i.bn, ptr %i.br, align 8, !tbaa !569
   %.not.i.i.not.i.i.i = icmp eq ptr %i.bo, null
@@ -343,7 +342,6 @@ _ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit: ; preds = %bb.f
 
 "_ZZN5clang12threadSafety12SExprBuilder17translateVariableEPKNS_7VarDeclEPNS1_14CallingContextEEN3$_0D2Ev.exit": ; preds = %_ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit, %_ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit.thread, %"_ZN4llvm10scope_exitIZN5clang12threadSafety12SExprBuilder17translateVariableEPKNS1_7VarDeclEPNS3_14CallingContextEE3$_0EC2IS9_EEOT_.exit"
   %.sink43 = phi ptr [ %i.bp, %"_ZN4llvm10scope_exitIZN5clang12threadSafety12SExprBuilder17translateVariableEPKNS1_7VarDeclEPNS3_14CallingContextEE3$_0EC2IS9_EEOT_.exit" ], [ %i.bi, %_ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit.thread ], [ %i.bp, %_ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit ]
-  %8 = phi ptr [ %i.br, %"_ZN4llvm10scope_exitIZN5clang12threadSafety12SExprBuilder17translateVariableEPKNS1_7VarDeclEPNS3_14CallingContextEE3$_0EC2IS9_EEOT_.exit" ], [ %7, %_ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit.thread ], [ %i.br, %_ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit ]
   %i.bu = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bu, ptr noundef nonnull align 8 dereferenceable(16) %.sink43, i64 16, i1 false)
   %i.bv = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 2 uses
@@ -522,7 +520,7 @@ bb.v:                                             ; preds = %bb.s, %_ZN5clang12t
   br i1 %i.eu, label %bb.w, label %"_ZZN5clang12threadSafety12SExprBuilder17translateVariableEPKNS_7VarDeclEPNS1_14CallingContextEENK3$_0clEv.exit.i"
 
 bb.w:                                             ; preds = %bb.v
-  %i.ev = load ptr, ptr %i.bu, align 8, !tbaa !567 ; 7 uses
+  %i.ev = load ptr, ptr %i.bu, align 8, !tbaa !567 ; 6 uses
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ev, i64 216 ; 2 uses
   %i.ex = getelementptr inbounds nuw i8, ptr %5, i64 40
   %i.ey = load ptr, ptr %i.ex, align 8, !tbaa !576, !nonnull !47, !align !577
@@ -600,24 +598,20 @@ bb.z:                                             ; preds = %_ZN4llvm6detail12De
 
 bb.aa:                                            ; preds = %bb.z
   %i.gs = call noundef zeroext i1 %i.gr(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(49) %5, i32 noundef 2) #18, !inline_history !557 ; 0 uses
-  %9 = load ptr, ptr %8, align 8, !tbaa !569
-  %10 = load ptr, ptr %i.gq, align 8, !tbaa !563
+  %7 = load <2 x ptr>, ptr %i.gq, align 8, !tbaa !217
   br label %_ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit.i.i.i
 
 _ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEC2ERKS8_.exit.i.i.i: ; preds = %bb.aa, %bb.z
-  %11 = phi ptr [ null, %bb.z ], [ %9, %bb.aa ]
-  %12 = phi ptr [ null, %bb.z ], [ %10, %bb.aa ]
+  %8 = phi <2 x ptr> [ splat (ptr null), %bb.z ], [ %7, %bb.aa ]
   %.sroa.0.i.i.i.i.i.sroa.0.0.copyload = load <2 x i64>, ptr %3, align 16, !tbaa !20
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(32) %i.gp, i64 16, i1 false), !tbaa.struct !570
   store <2 x i64> %.sroa.0.i.i.i.i.i.sroa.0.0.copyload, ptr %i.gp, align 8, !tbaa !20
   %i.gt = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.gu = getelementptr inbounds nuw i8, ptr %i.ev, i64 256 ; 3 uses
-  %13 = getelementptr inbounds nuw i8, ptr %i.ev, i64 264
   %i.gv = load <2 x ptr>, ptr %i.gu, align 8, !tbaa !217
   %i.gw = load ptr, ptr %i.gu, align 8, !tbaa !217 ; 2 uses
-  store ptr %12, ptr %i.gu, align 8, !tbaa !217
   store <2 x ptr> %i.gv, ptr %i.gt, align 16, !tbaa !217
-  store ptr %11, ptr %13, align 8, !tbaa !217
+  store <2 x ptr> %8, ptr %i.gu, align 8, !tbaa !217
   %.not.i.i.i.i = icmp eq ptr %i.gw, null
   br i1 %.not.i.i.i.i, label %_ZNSt8functionIFPKN5clang4ExprEPKNS0_9NamedDeclEEEaSERKS8_.exit.i.i, label %bb.ab
 

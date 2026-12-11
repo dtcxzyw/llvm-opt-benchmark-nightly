@@ -205,14 +205,15 @@ bb.im:                                            ; preds = %bb.a
 
 bb.in:                                            ; preds = %.thread1951, %bb.im
   %i.aig = phi ptr [ %i.aid, %.thread1951 ], [ %i.aif, %bb.im ]
-  %i.aih = phi ptr [ %i.aic, %.thread1951 ], [ %i.aie, %bb.im ] ; 2 uses
+  %i.aih = phi ptr [ %i.aic, %.thread1951 ], [ %i.aie, %bb.im ] ; 3 uses
   %i.aii = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %i.aij = load ptr, ptr %i.aih, align 8, !noalias !11367, !nonnull !55, !align !82, !noundef !55 ; 4 uses
-  store ptr %i.aij, ptr %i.aii, align 8, !noalias !11367
-  %i.aik = getelementptr inbounds nuw i8, ptr %0, i64 216
-  %i.ail = getelementptr inbounds nuw i8, ptr %0, i64 176
-  %2 = load <2 x ptr>, ptr %i.ail, align 8, !noalias !11367
-  store <2 x ptr> %2, ptr %i.aik, align 8, !noalias !11367
+  %2 = load <2 x ptr>, ptr %i.aih, align 8, !noalias !11367
+  %i.aij = load ptr, ptr %i.aih, align 8, !noalias !11367, !nonnull !55, !align !82, !noundef !55 ; 3 uses
+  store <2 x ptr> %2, ptr %i.aii, align 8, !noalias !11367
+  %i.aik = getelementptr inbounds nuw i8, ptr %0, i64 224
+  %i.ail = getelementptr inbounds nuw i8, ptr %0, i64 184
+  %3 = load ptr, ptr %i.ail, align 8, !noalias !11367, !nonnull !55, !align !82, !noundef !55
+  store ptr %3, ptr %i.aik, align 8, !noalias !11367
   %i.aim = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.ain = getelementptr inbounds nuw i8, ptr %0, i64 200
   %i.aio = load i64, ptr %i.ain, align 8, !noalias !11367, !noundef !55
@@ -615,13 +616,13 @@ bb.abs:                                           ; preds = %bb.a
 
 bb.abt:                                           ; preds = %.thread1958, %bb.abs
   %i.cvl = phi ptr [ %i.cvi, %.thread1958 ], [ %i.cvk, %bb.abs ] ; 3 uses
-  %i.cvm = phi ptr [ %i.cvh, %.thread1958 ], [ %i.cvj, %bb.abs ] ; 4 uses
+  %i.cvm = phi ptr [ %i.cvh, %.thread1958 ], [ %i.cvj, %bb.abs ] ; 5 uses
   %i.cvn = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 2 uses
-  %3 = load ptr, ptr %i.cvm, align 8, !noalias !11580, !nonnull !55, !align !82, !noundef !55 ; 2 uses
   %i.cvo = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 176
-  %i.cvp = load ptr, ptr %4, align 8, !noalias !11580, !nonnull !55, !align !82, !noundef !55
-  %i.cvq = getelementptr inbounds nuw i8, ptr %0, i64 216
+  %4 = load <2 x ptr>, ptr %i.cvm, align 8, !noalias !11580
+  %i.cvp = load ptr, ptr %i.cvm, align 8, !noalias !11580, !nonnull !55, !align !82, !noundef !55
+  store <2 x ptr> %4, ptr %i.cvn, align 8, !noalias !11580
+  %i.cvq = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 2 uses
   %i.cvr = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.cvs = getelementptr inbounds nuw i8, ptr %0, i64 244 ; 2 uses
   %i.cvt = getelementptr inbounds nuw i8, ptr %0, i64 240
@@ -629,12 +630,8 @@ bb.abt:                                           ; preds = %.thread1958, %bb.ab
   store i32 %i.cvu, ptr %i.cvs, align 4, !noalias !11580
   %i.cvv = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.cvw = load <2 x ptr>, ptr %i.cvr, align 8, !noalias !11580
-  %5 = insertelement <4 x ptr> poison, ptr %3, i64 0
-  %6 = insertelement <4 x ptr> %5, ptr %i.cvp, i64 1
-  %7 = shufflevector <2 x ptr> %i.cvw, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %8 = shufflevector <4 x ptr> %6, <4 x ptr> %7, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %8, ptr %i.cvn, align 8, !noalias !11580
-  %i.cvx = getelementptr inbounds nuw i8, ptr %3, i64 72
+  store <2 x ptr> %i.cvw, ptr %i.cvq, align 8, !noalias !11580
+  %i.cvx = getelementptr inbounds nuw i8, ptr %i.cvp, i64 72
   %i.cvy = invoke noundef i64 @_RNvMs_NtNtNtCskTBvlRM5ILY_4moka6common4time5clockNtB4_5Clock3now(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.cvx)
           to label %_RNvMsa_NtNtCskTBvlRM5ILY_4moka6future10base_cacheINtB5_5InnerNtNtNtCs63DIHKhvmTb_10lance_core5cache3key16InternalCacheKeyNtNtB11_4moka14MokaCacheEntryNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE12current_timeB13_.exit.i unwind label %bb.afq ; 3 uses
 

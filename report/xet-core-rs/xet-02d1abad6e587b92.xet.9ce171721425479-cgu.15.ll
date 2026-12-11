@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %_RINvNtCskKLDkoKarT
 define hidden void @_RNvMs0_NtNtNtCsQbU2fm3lSD_3xet6legacy17progress_tracking15callback_bridgeNtB5_16GroupBridgeState12compute_diff(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([120 x i8]) align 8 captures(none) dereferenceable(120) %0, ptr noalias nofree noundef align 8 captures(address, read_provenance) dereferenceable(168) %1, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(120) %2, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(48) %3) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [120 x i8], align 8               ; 17 uses
-  %i.b = alloca [48 x i8], align 8                ; 10 uses
+  %i.b = alloca [48 x i8], align 8                ; 9 uses
   %i.c = alloca [8 x i8], align 8                 ; 4 uses
   %i.d = alloca [24 x i8], align 8                ; 9 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 88
@@ -253,7 +253,6 @@ bb.a:
   %i.al = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.am = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.an = getelementptr inbounds nuw i8, ptr %i.b, i64 24
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   %i.ao = getelementptr inbounds nuw i8, ptr %i.b, i64 40
   br label %bb.c
 
@@ -416,14 +415,14 @@ bb.i:                                             ; preds = %bb.s, %.thread, %bb
   unreachable
 
 _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCsjHtSR7YjKD4_8xet_data17progress_tracking14progress_types18ItemProgressReportE6map_oryNCNvMs0_NtNtNtCsQbU2fm3lSD_3xet6legacy17progress_tracking15callback_bridgeNtB2m_16GroupBridgeState12compute_diff0EB2s_.exit.thread: ; preds = %._crit_edge.i.i11, %.loopexit
-  %i.db = getelementptr inbounds i8, ptr %i.ba, i64 -8 ; 2 uses
+  %i.db = getelementptr inbounds i8, ptr %i.ba, i64 -8
   %i.dc = load i64, ptr %i.db, align 8, !noundef !7
   br label %bb.j
 
 _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCsjHtSR7YjKD4_8xet_data17progress_tracking14progress_types18ItemProgressReportE6map_oryNCNvMs0_NtNtNtCsQbU2fm3lSD_3xet6legacy17progress_tracking15callback_bridgeNtB2m_16GroupBridgeState12compute_diff0EB2s_.exit: ; preds = %.lr.ph.i.i10
   %i.dd = getelementptr i8, ptr %i.bv, i64 -8
   %.val.i = load i64, ptr %i.dd, align 8, !alias.scope !1098, !noundef !7 ; 2 uses
-  %i.de = getelementptr inbounds i8, ptr %i.ba, i64 -8 ; 2 uses
+  %i.de = getelementptr inbounds i8, ptr %i.ba, i64 -8
   %i.df = load i64, ptr %i.de, align 8, !noundef !7 ; 2 uses
   %i.dg = call i64 @llvm.usub.sat.i64(i64 %i.df, i64 %.val.i)
   %.not7.not = icmp ugt i64 %i.df, %.val.i
@@ -431,7 +430,6 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCsjHtSR7YjKD4_8xet_data17p
 
 bb.j:                                             ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCsjHtSR7YjKD4_8xet_data17progress_tracking14progress_types18ItemProgressReportE6map_oryNCNvMs0_NtNtNtCsQbU2fm3lSD_3xet6legacy17progress_tracking15callback_bridgeNtB2m_16GroupBridgeState12compute_diff0EB2s_.exit.thread, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCsjHtSR7YjKD4_8xet_data17progress_tracking14progress_types18ItemProgressReportE6map_oryNCNvMs0_NtNtNtCsQbU2fm3lSD_3xet6legacy17progress_tracking15callback_bridgeNtB2m_16GroupBridgeState12compute_diff0EB2s_.exit
   %i.dh = phi i64 [ %i.dc, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCsjHtSR7YjKD4_8xet_data17progress_tracking14progress_types18ItemProgressReportE6map_oryNCNvMs0_NtNtNtCsQbU2fm3lSD_3xet6legacy17progress_tracking15callback_bridgeNtB2m_16GroupBridgeState12compute_diff0EB2s_.exit.thread ], [ %i.dg, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCsjHtSR7YjKD4_8xet_data17progress_tracking14progress_types18ItemProgressReportE6map_oryNCNvMs0_NtNtNtCsQbU2fm3lSD_3xet6legacy17progress_tracking15callback_bridgeNtB2m_16GroupBridgeState12compute_diff0EB2s_.exit ]
-  %5 = phi ptr [ %i.db, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCsjHtSR7YjKD4_8xet_data17progress_tracking14progress_types18ItemProgressReportE6map_oryNCNvMs0_NtNtNtCsQbU2fm3lSD_3xet6legacy17progress_tracking15callback_bridgeNtB2m_16GroupBridgeState12compute_diff0EB2s_.exit.thread ], [ %i.de, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCsjHtSR7YjKD4_8xet_data17progress_tracking14progress_types18ItemProgressReportE6map_oryNCNvMs0_NtNtNtCsQbU2fm3lSD_3xet6legacy17progress_tracking15callback_bridgeNtB2m_16GroupBridgeState12compute_diff0EB2s_.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   %i.di = getelementptr inbounds i8, ptr %i.ba, i64 -32
   %i.dj = load ptr, ptr %i.di, align 8, !nonnull !7, !noundef !7
@@ -457,13 +455,11 @@ bb.m:                                             ; preds = %bb.l
   %i.ds = sub nsw i64 0, %i.dr                    ; 2 uses
   %i.dt = getelementptr inbounds i8, ptr %i.dq, i64 %i.ds
   %i.du = getelementptr inbounds i8, ptr %i.ba, i64 -16
-  %6 = load i64, ptr %i.du, align 8, !noundef !7
-  %7 = load i64, ptr %5, align 8, !noundef !7
+  %4 = load <2 x i64>, ptr %i.du, align 8
   store i64 %i.bd, ptr %i.al, align 8
   store ptr %i.dt, ptr %i.b, align 8
   store i64 %i.dp, ptr %i.am, align 8
-  store i64 %6, ptr %i.an, align 8
-  store i64 %7, ptr %4, align 8
+  store <2 x i64> %4, ptr %i.an, align 8
   store i64 %i.dh, ptr %i.ao, align 8
   %i.dv = load i64, ptr %i.z, align 8, !alias.scope !1099, !noundef !7 ; 3 uses
   %i.dw = load i64, ptr %i.d, align 8, !range !21, !alias.scope !1099, !noundef !7

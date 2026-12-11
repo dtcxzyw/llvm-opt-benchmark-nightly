@@ -204,7 +204,7 @@ define internal fastcc void @_ZN3ozz9animation12_GLOBAL__N_111UpdateCacheEffmRKN
 bb.a:
   %5 = alloca %"struct.ozz::span.9", align 8      ; 5 uses
   %6 = alloca %"struct.ozz::span.3", align 8      ; 6 uses
-  %.tr = trunc nsw i64 %2 to i32                  ; 2 uses
+  %.tr = trunc i64 %2 to i32                      ; 2 uses
   %i.a = shl i32 %.tr, 2                          ; 9 uses
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 24

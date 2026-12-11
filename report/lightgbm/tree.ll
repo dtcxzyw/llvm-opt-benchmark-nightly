@@ -205,7 +205,7 @@ define internal void @"_ZNSt17_Function_handlerIFviiiEZNK8LightGBM4Tree20AddPred
 bb.a:
   %4 = alloca %"class.std::vector.108", align 8   ; 9 uses
   %.val = load ptr, ptr %0, align 8, !tbaa !196   ; 10 uses
-  %.val5 = load i32, ptr %2, align 4, !tbaa !90   ; 7 uses
+  %.val5 = load i32, ptr %2, align 4, !tbaa !90   ; 8 uses
   %.val6 = load i32, ptr %3, align 4, !tbaa !90   ; 9 uses
   %i.a = load ptr, ptr %.val, align 8, !tbaa !515 ; 19 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #12
@@ -296,7 +296,7 @@ bb.b:                                             ; preds = %_ZNSt6vectorISt10un
   br i1 %i.ag, label %.lr.ph75.i.split.i.i, label %.lr.ph75.i.split.us.i.i
 
 .lr.ph75.i.split.us.i.i:                          ; preds = %.lr.ph75.i.i.i, %.lr.ph75.i.i.thread.i, %.lr.ph75.i.i.thread33.i
-  %i.au = phi i64 [ %i.af, %.lr.ph75.i.i.thread.i ], [ %i.at, %.lr.ph75.i.i.i ], [ %i.w, %.lr.ph75.i.i.thread33.i ] ; 8 uses
+  %i.au = phi i64 [ %i.af, %.lr.ph75.i.i.thread.i ], [ %i.at, %.lr.ph75.i.i.i ], [ %i.w, %.lr.ph75.i.i.thread33.i ] ; 7 uses
   %i.av = phi ptr [ %i.ae, %.lr.ph75.i.i.thread.i ], [ %i.as, %.lr.ph75.i.i.i ], [ %i.v, %.lr.ph75.i.i.thread33.i ]
   %i.aw = phi ptr [ %i.ad, %.lr.ph75.i.i.thread.i ], [ %i.ar, %.lr.ph75.i.i.i ], [ %i.u, %.lr.ph75.i.i.thread33.i ]
   %i.ax = phi ptr [ %i.ac, %.lr.ph75.i.i.thread.i ], [ %i.aq, %.lr.ph75.i.i.i ], [ %i.t, %.lr.ph75.i.i.thread33.i ]
@@ -325,8 +325,7 @@ bb.b:                                             ; preds = %_ZNSt6vectorISt10un
   br i1 %.not.i.us.i.i, label %._crit_edge.i.us.us.i.i.preheader, label %.lr.ph72.i.us.i.i
 
 ._crit_edge.i.us.us.i.i.preheader:                ; preds = %.lr.ph75.i.split.us.i.i
-  %5 = trunc nsw i64 %i.au to i32
-  %i.bs = xor i32 %5, -1
+  %i.bs = xor i32 %.val5, -1
   %i.bt = add i32 %.val6, %i.bs                   ; 2 uses
   %i.bu = zext i32 %i.bt to i64                   ; 2 uses
   %i.bv = add nuw nsw i64 %i.bu, 1                ; 2 uses
@@ -729,7 +728,7 @@ define internal void @"_ZNSt17_Function_handlerIFviiiEZNK8LightGBM4Tree20AddPred
 bb.a:
   %4 = alloca %"class.std::vector.108", align 8   ; 9 uses
   %.val = load ptr, ptr %0, align 8, !tbaa !196   ; 10 uses
-  %.val5 = load i32, ptr %2, align 4, !tbaa !90   ; 7 uses
+  %.val5 = load i32, ptr %2, align 4, !tbaa !90   ; 8 uses
   %.val6 = load i32, ptr %3, align 4, !tbaa !90   ; 9 uses
   %i.a = load ptr, ptr %.val, align 8, !tbaa !562 ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #12
@@ -818,7 +817,7 @@ bb.b:                                             ; preds = %_ZNSt6vectorISt10un
   br i1 %i.ag, label %.lr.ph73.i.split.i.i, label %.lr.ph73.i.split.us.i.i
 
 .lr.ph73.i.split.us.i.i:                          ; preds = %.lr.ph73.i.i.i, %.lr.ph73.i.i.thread.i, %.lr.ph73.i.i.thread32.i
-  %i.as = phi i64 [ %i.af, %.lr.ph73.i.i.thread.i ], [ %i.ar, %.lr.ph73.i.i.i ], [ %i.w, %.lr.ph73.i.i.thread32.i ] ; 8 uses
+  %i.as = phi i64 [ %i.af, %.lr.ph73.i.i.thread.i ], [ %i.ar, %.lr.ph73.i.i.i ], [ %i.w, %.lr.ph73.i.i.thread32.i ] ; 7 uses
   %i.at = phi ptr [ %i.ae, %.lr.ph73.i.i.thread.i ], [ %i.aq, %.lr.ph73.i.i.i ], [ %i.v, %.lr.ph73.i.i.thread32.i ]
   %i.au = phi ptr [ %i.ad, %.lr.ph73.i.i.thread.i ], [ %i.ap, %.lr.ph73.i.i.i ], [ %i.u, %.lr.ph73.i.i.thread32.i ]
   %i.av = phi ptr [ %i.ac, %.lr.ph73.i.i.thread.i ], [ %i.ao, %.lr.ph73.i.i.i ], [ %i.t, %.lr.ph73.i.i.thread32.i ]
@@ -847,8 +846,7 @@ bb.b:                                             ; preds = %_ZNSt6vectorISt10un
   br i1 %.not.i.us.i.i, label %._crit_edge.i.us.us.i.i.preheader, label %.lr.ph70.i.us.i.i
 
 ._crit_edge.i.us.us.i.i.preheader:                ; preds = %.lr.ph73.i.split.us.i.i
-  %5 = trunc nsw i64 %i.as to i32
-  %i.bq = xor i32 %5, -1
+  %i.bq = xor i32 %.val5, -1
   %i.br = add i32 %.val6, %i.bq                   ; 2 uses
   %i.bs = zext i32 %i.br to i64                   ; 2 uses
   %i.bt = add nuw nsw i64 %i.bs, 1                ; 2 uses
@@ -1251,7 +1249,7 @@ define internal void @"_ZNSt17_Function_handlerIFviiiEZNK8LightGBM4Tree20AddPred
 bb.a:
   %4 = alloca %"class.std::vector.108", align 8   ; 9 uses
   %.val = load ptr, ptr %0, align 8, !tbaa !196   ; 13 uses
-  %.val5 = load i32, ptr %2, align 4, !tbaa !90   ; 6 uses
+  %.val5 = load i32, ptr %2, align 4, !tbaa !90   ; 8 uses
   %.val6 = load i32, ptr %3, align 4, !tbaa !90   ; 8 uses
   %i.a = load ptr, ptr %.val, align 8, !tbaa !650 ; 19 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #12
@@ -1345,7 +1343,7 @@ bb.b:                                             ; preds = %_ZNSt6vectorISt10un
   br i1 %i.ak, label %.lr.ph75.i.split.i.i, label %.lr.ph75.i.split.us.i.i
 
 .lr.ph75.i.split.us.i.i:                          ; preds = %.lr.ph75.i.i.i, %.lr.ph75.i.i.thread.i, %.lr.ph75.i.i.thread33.i
-  %i.ax = phi i64 [ %i.aj, %.lr.ph75.i.i.thread.i ], [ %i.p, %.lr.ph75.i.i.i ], [ %i.z, %.lr.ph75.i.i.thread33.i ] ; 5 uses
+  %i.ax = phi i64 [ %i.aj, %.lr.ph75.i.i.thread.i ], [ %i.p, %.lr.ph75.i.i.i ], [ %i.z, %.lr.ph75.i.i.thread33.i ] ; 4 uses
   %i.ay = phi ptr [ %i.ai, %.lr.ph75.i.i.thread.i ], [ %i.aw, %.lr.ph75.i.i.i ], [ %i.y, %.lr.ph75.i.i.thread33.i ]
   %i.az = phi ptr [ %i.ah, %.lr.ph75.i.i.thread.i ], [ %i.av, %.lr.ph75.i.i.i ], [ %i.x, %.lr.ph75.i.i.thread33.i ]
   %i.ba = phi ptr [ %i.ag, %.lr.ph75.i.i.thread.i ], [ %i.au, %.lr.ph75.i.i.i ], [ %i.w, %.lr.ph75.i.i.thread33.i ]
@@ -1376,9 +1374,8 @@ bb.b:                                             ; preds = %_ZNSt6vectorISt10un
   br i1 %.not.i.us.i.i, label %.._crit_edge_crit_edge.i.us.us.i.i.preheader, label %.lr.ph72.i.us.i.i
 
 .._crit_edge_crit_edge.i.us.us.i.i.preheader:     ; preds = %.lr.ph75.i.split.us.i.i
-  %5 = trunc nsw i64 %i.ax to i32                 ; 2 uses
-  %i.bw = sub i32 %.val6, %5
-  %.neg = add i32 %5, 1
+  %i.bw = sub i32 %.val6, %.val5
+  %.neg = add i32 %.val5, 1
   %xtraiter = and i32 %i.bw, 1
   %lcmp.mod.not = icmp eq i32 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.._crit_edge_crit_edge.i.us.us.i.i.prol.loopexit, label %.._crit_edge_crit_edge.i.us.us.i.i.prol
@@ -1781,7 +1778,7 @@ define internal void @"_ZNSt17_Function_handlerIFviiiEZNK8LightGBM4Tree20AddPred
 bb.a:
   %4 = alloca %"class.std::vector.108", align 8   ; 9 uses
   %.val = load ptr, ptr %0, align 8, !tbaa !196   ; 13 uses
-  %.val5 = load i32, ptr %2, align 4, !tbaa !90   ; 6 uses
+  %.val5 = load i32, ptr %2, align 4, !tbaa !90   ; 8 uses
   %.val6 = load i32, ptr %3, align 4, !tbaa !90   ; 8 uses
   %i.a = load ptr, ptr %.val, align 8, !tbaa !682 ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #12
@@ -1873,7 +1870,7 @@ bb.b:                                             ; preds = %_ZNSt6vectorISt10un
   br i1 %i.ak, label %.lr.ph73.i.split.i.i, label %.lr.ph73.i.split.us.i.i
 
 .lr.ph73.i.split.us.i.i:                          ; preds = %.lr.ph73.i.i.i, %.lr.ph73.i.i.thread.i, %.lr.ph73.i.i.thread32.i
-  %i.av = phi i64 [ %i.aj, %.lr.ph73.i.i.thread.i ], [ %i.p, %.lr.ph73.i.i.i ], [ %i.z, %.lr.ph73.i.i.thread32.i ] ; 5 uses
+  %i.av = phi i64 [ %i.aj, %.lr.ph73.i.i.thread.i ], [ %i.p, %.lr.ph73.i.i.i ], [ %i.z, %.lr.ph73.i.i.thread32.i ] ; 4 uses
   %i.aw = phi ptr [ %i.ai, %.lr.ph73.i.i.thread.i ], [ %i.au, %.lr.ph73.i.i.i ], [ %i.y, %.lr.ph73.i.i.thread32.i ]
   %i.ax = phi ptr [ %i.ah, %.lr.ph73.i.i.thread.i ], [ %i.at, %.lr.ph73.i.i.i ], [ %i.x, %.lr.ph73.i.i.thread32.i ]
   %i.ay = phi ptr [ %i.ag, %.lr.ph73.i.i.thread.i ], [ %i.as, %.lr.ph73.i.i.i ], [ %i.w, %.lr.ph73.i.i.thread32.i ]
@@ -1904,9 +1901,8 @@ bb.b:                                             ; preds = %_ZNSt6vectorISt10un
   br i1 %.not.i.us.i.i, label %.._crit_edge_crit_edge.i.us.us.i.i.preheader, label %.lr.ph70.i.us.i.i
 
 .._crit_edge_crit_edge.i.us.us.i.i.preheader:     ; preds = %.lr.ph73.i.split.us.i.i
-  %5 = trunc nsw i64 %i.av to i32                 ; 2 uses
-  %i.bu = sub i32 %.val6, %5
-  %.neg = add i32 %5, 1
+  %i.bu = sub i32 %.val6, %.val5
+  %.neg = add i32 %.val5, 1
   %xtraiter = and i32 %i.bu, 1
   %lcmp.mod.not = icmp eq i32 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.._crit_edge_crit_edge.i.us.us.i.i.prol.loopexit, label %.._crit_edge_crit_edge.i.us.us.i.i.prol

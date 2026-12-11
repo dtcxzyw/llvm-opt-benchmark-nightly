@@ -205,7 +205,7 @@ bb.ay:                                            ; preds = %._crit_edge262.i
   br i1 %.not213.i, label %.loopexit.i, label %.preheader.i15
 
 .preheader.i15:                                   ; preds = %.lr.ph267.i
-  %i.ir = getelementptr inbounds nuw i8, ptr %.1161266.i, i64 48 ; 3 uses
+  %i.ir = getelementptr i8, ptr %.1161266.i, i64 48 ; 3 uses
   %i.is = getelementptr inbounds nuw i8, ptr %.1161266.i, i64 56 ; 2 uses
   br label %bb.az
 

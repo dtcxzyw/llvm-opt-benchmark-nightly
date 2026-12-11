@@ -204,7 +204,7 @@ declare i32 @__gxx_personality_v0(...)
 define linkonce_odr dso_local noundef nonnull align 8 dereferenceable(32) ptr @_ZN5Eigen8internal24sparse_matrix_block_implINS_12SparseMatrixIdLi0EiEELin1ELin1EEaSINS_5BlockIS3_Lin1ELin1ELb0EEEEERNS6_IS3_Lin1ELin1ELb1EEERKNS_16SparseMatrixBaseIT_EE(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 1 dereferenceable(1) %1) local_unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"class.Eigen::Ref", align 8        ; 22 uses
-  %3 = alloca %"class.Eigen::internal::CompressedStorage", align 8 ; 15 uses
+  %3 = alloca %"class.Eigen::internal::CompressedStorage", align 16 ; 15 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !148, !nonnull !57, !align !58 ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
@@ -289,7 +289,7 @@ bb.f:                                             ; preds = %bb.e
   %i.ar = load i64, ptr %i.aq, align 8, !tbaa !38
   %i.as = sub nsw i64 %i.k, %i.y                  ; 2 uses
   %i.at = add i64 %i.as, %i.ar
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %3, i8 0, i64 32, i1 false), !tbaa !24
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %3, i8 0, i64 32, i1 false), !tbaa !24
   invoke void @_ZN5Eigen8internal17CompressedStorageIdiE6resizeEld(ptr noundef nonnull align 8 dereferenceable(32) %3, i64 noundef %i.at, double noundef 0.000000e+00)
           to label %bb.g unwind label %bb.o
 
@@ -306,7 +306,7 @@ bb.h:                                             ; preds = %bb.g
   %i.aw = load ptr, ptr %i.a, align 8, !tbaa !148, !nonnull !57, !align !58
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 40
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !56
-  %i.az = load ptr, ptr %3, align 8, !tbaa !56
+  %i.az = load ptr, ptr %3, align 16, !tbaa !56
   call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.az, ptr align 8 %i.ay, i64 %.idx126, i1 false)
   %i.ba = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %.idx127 = shl nsw i64 %i.r, 2
@@ -318,7 +318,7 @@ bb.h:                                             ; preds = %bb.g
   br label %_ZN5Eigen8internal10smart_copyIiEEvPKT_S4_PS2_.exit
 
 _ZN5Eigen8internal10smart_copyIiEEvPKT_S4_PS2_.exit: ; preds = %.thread, %bb.h
-  %i.bf = phi ptr [ %i.av, %.thread ], [ %i.ba, %bb.h ] ; 5 uses
+  %i.bf = phi ptr [ %i.av, %.thread ], [ %i.ba, %bb.h ] ; 4 uses
   %cond = icmp eq i32 %i.j, 0
   br i1 %cond, label %bb.i, label %_ZN5Eigen8internal10smart_copyIdEEvPKT_S4_PS2_.exit113
 
@@ -327,7 +327,7 @@ _ZN5Eigen8internal10smart_copyIdEEvPKT_S4_PS2_.exit113: ; preds = %_ZN5Eigen8int
   %i.bg = getelementptr inbounds nuw i8, ptr %2, i64 48
   %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !149
   %i.bi = getelementptr inbounds [8 x i8], ptr %i.bh, i64 %i.ao
-  %i.bj = load ptr, ptr %3, align 8, !tbaa !56
+  %i.bj = load ptr, ptr %3, align 16, !tbaa !56
   %i.bk = getelementptr inbounds [8 x i8], ptr %i.bj, i64 %i.r
   call void @llvm.memcpy.p0.p0.i64(ptr align 8 %i.bk, ptr align 8 %i.bi, i64 %.idx128, i1 false)
   %.idx129 = shl nsw i64 %i.k, 2
@@ -348,7 +348,7 @@ bb.j:                                             ; preds = %bb.i
   %i.bs = load ptr, ptr %i.bq, align 8, !tbaa !56
   %.idx131 = shl nsw i64 %i.x, 3
   %i.bt = getelementptr inbounds i8, ptr %i.bs, i64 %.idx131
-  %i.bu = load ptr, ptr %3, align 8, !tbaa !56
+  %i.bu = load ptr, ptr %3, align 16, !tbaa !56
   %i.bv = getelementptr inbounds [8 x i8], ptr %i.bu, i64 %i.r
   %i.bw = getelementptr inbounds [8 x i8], ptr %i.bv, i64 %i.k
   %i.bx = sub nsw i64 %i.ad, %i.x
@@ -381,20 +381,18 @@ _ZN5Eigen8internal10smart_copyIiEEvPKT_S4_PS2_.exit116: ; preds = %bb.i, %bb.j
 
 bb.k:                                             ; preds = %_ZN5Eigen8internal10smart_copyIiEEvPKT_S4_PS2_.exit116
   %i.co = load ptr, ptr %i.bq, align 8, !tbaa !35 ; 3 uses
-  %4 = load ptr, ptr %3, align 8, !tbaa !35
-  store ptr %4, ptr %i.bq, align 8, !tbaa !35
-  store ptr %i.co, ptr %3, align 8, !tbaa !35
-  %i.cp = getelementptr inbounds nuw i8, ptr %i.b, i64 48 ; 2 uses
+  %i.cp = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !36 ; 2 uses
-  %5 = load ptr, ptr %i.bf, align 8, !tbaa !36
-  store ptr %5, ptr %i.cp, align 8, !tbaa !36
+  %4 = load <2 x ptr>, ptr %3, align 16, !tbaa !72
+  store ptr %i.co, ptr %3, align 16, !tbaa !35
+  store <2 x ptr> %4, ptr %i.bq, align 8, !tbaa !72
   store ptr %i.cq, ptr %i.bf, align 8, !tbaa !36
   %i.cr = getelementptr inbounds nuw i8, ptr %i.b, i64 56 ; 2 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  %i.ct = load <2 x i64>, ptr %i.cs, align 8, !tbaa !34
+  %i.ct = load <2 x i64>, ptr %i.cs, align 16, !tbaa !34
   %i.cu = load <2 x i64>, ptr %i.cr, align 8, !tbaa !34
   store <2 x i64> %i.ct, ptr %i.cr, align 8, !tbaa !34
-  store <2 x i64> %i.cu, ptr %i.cs, align 8, !tbaa !34
+  store <2 x i64> %i.cu, ptr %i.cs, align 16, !tbaa !34
   %i.cv = icmp eq ptr %i.co, null
   br i1 %i.cv, label %bb.m, label %bb.l
 
@@ -500,7 +498,7 @@ _ZN5Eigen8internal10smart_copyIiEEvPKT_S4_PS2_.exit118: ; preds = %.thread171, %
 
 .lr.ph:                                           ; preds = %_ZN5Eigen8internal10smart_copyIiEEvPKT_S4_PS2_.exit118
   %i.ee = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.ef = load ptr, ptr %i.ee, align 8, !tbaa !72 ; 6 uses
+  %i.ef = load ptr, ptr %i.ee, align 8, !tbaa !73 ; 6 uses
   %i.eg = icmp eq ptr %i.ef, null
   %i.eh = load ptr, ptr %i.al, align 8            ; 5 uses
   %i.ei = load ptr, ptr %i.a, align 8, !tbaa !148, !nonnull !57, !align !58
@@ -826,7 +824,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %exitcond156.not, label %.loopexit, label %scalar.ph, !llvm.loop !147
 
 .loopexit:                                        ; preds = %scalar.ph, %middle.block, %bb.x, %._crit_edge
-  %i.jm = load i8, ptr %i.h, align 8, !tbaa !70, !range !73, !noundef !57
+  %i.jm = load i8, ptr %i.h, align 8, !tbaa !70, !range !74, !noundef !57
   %i.jn = trunc nuw i8 %i.jm to i1
   br i1 %i.jn, label %bb.y, label %_ZN5Eigen3RefIKNS_12SparseMatrixIdLi0EiEELi0ENS_11OuterStrideILin1EEEED2Ev.exit
 
@@ -880,7 +878,7 @@ bb.a:
   %2 = alloca %"class.Eigen::SparseMatrix", align 8 ; 14 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !79, !nonnull !57, !align !58
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !80, !nonnull !57, !align !58
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.d = load i64, ptr %i.c, align 8, !tbaa !23
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 48
@@ -943,10 +941,10 @@ bb.d:                                             ; preds = %_ZN5Eigen12SparseMa
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 3 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %2, i64 48
-  %i.ad = load <2 x ptr>, ptr %i.ab, align 8, !tbaa !81
-  %i.ae = load <2 x ptr>, ptr %i.aa, align 8, !tbaa !81
-  store <2 x ptr> %i.ad, ptr %i.aa, align 8, !tbaa !81
-  store <2 x ptr> %i.ae, ptr %i.ab, align 8, !tbaa !81
+  %i.ad = load <2 x ptr>, ptr %i.ab, align 8, !tbaa !72
+  %i.ae = load <2 x ptr>, ptr %i.aa, align 8, !tbaa !72
+  store <2 x ptr> %i.ad, ptr %i.aa, align 8, !tbaa !72
+  store <2 x ptr> %i.ae, ptr %i.ab, align 8, !tbaa !72
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.ag = load <2 x i64>, ptr %i.k, align 8, !tbaa !34
   %i.ah = load <2 x i64>, ptr %i.af, align 8, !tbaa !34
@@ -1291,7 +1289,7 @@ _ZN5Eigen8internal17CompressedStorageIdiE10reallocateEl.exit: ; preds = %bb.f, %
 define linkonce_odr dso_local void @_ZN5Eigen3RefIKNS_12SparseMatrixIdLi0EiEELi0ENS_11OuterStrideILin1EEEED2Ev(ptr noundef nonnull align 8 dead_on_return(137) dereferenceable(137) %0) unnamed_addr #7 comdat align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 136
-  %i.b = load i8, ptr %i.a, align 8, !tbaa !70, !range !73, !noundef !57
+  %i.b = load i8, ptr %i.a, align 8, !tbaa !70, !range !74, !noundef !57
   %i.c = trunc nuw i8 %i.b to i1
   br i1 %i.c, label %bb.b, label %_ZN5Eigen12SparseMatrixIdLi0EiED2Ev.exit
 
@@ -1582,7 +1580,7 @@ middle.block185:                                  ; preds = %vector.body178
 _ZNK5Eigen20SparseCompressedBaseINS_12SparseMatrixIdLi0EiEEE8nonZerosEv.exit: ; preds = %.lr.ph89.i.i.i.i, %.lr.ph94.i.i.i.i, %middle.block169, %middle.block185, %.preheader.i.i.i.i, %bb.i, %bb.b
   %.0.i = phi i32 [ %i.cr, %.lr.ph94.i.i.i.i ], [ 0, %bb.b ], [ %i.cd, %bb.i ], [ %.075.lcssa.i.i.i.i, %.preheader.i.i.i.i ], [ %i.co, %middle.block185 ], [ %i.bt, %middle.block169 ], [ %i.ca, %.lr.ph89.i.i.i.i ]
   %i.ct = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %i.cu = load <2 x ptr>, ptr %i.ct, align 8, !tbaa !81
+  %i.cu = load <2 x ptr>, ptr %i.ct, align 8, !tbaa !72
   store i8 0, ptr %0, align 8, !tbaa !60
   %i.cv = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.cv, align 8, !tbaa !171
@@ -1847,7 +1845,7 @@ middle.block137:                                  ; preds = %vector.body130
 _ZNK5Eigen20SparseCompressedBaseINS_12SparseMatrixIdLi0EiEEE8nonZerosEv.exit47: ; preds = %.lr.ph89.i.i.i.i26, %.lr.ph94.i.i.i.i43, %middle.block121, %middle.block137, %.preheader.i.i.i.i21, %bb.s, %bb.k, %bb.l
   %.0.i25 = phi i32 [ %i.de, %bb.k ], [ 0, %bb.l ], [ %i.gm, %.lr.ph94.i.i.i.i43 ], [ %.075.lcssa.i.i.i.i22, %.preheader.i.i.i.i21 ], [ %i.fy, %bb.s ], [ %i.gj, %middle.block137 ], [ %i.fo, %middle.block121 ], [ %i.fv, %.lr.ph89.i.i.i.i26 ]
   %i.go = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %i.gp = load <2 x ptr>, ptr %i.go, align 8, !tbaa !81
+  %i.gp = load <2 x ptr>, ptr %i.go, align 8, !tbaa !72
   store i8 0, ptr %0, align 8, !tbaa !60
   %i.gq = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.g, ptr %i.gq, align 8, !tbaa !171
@@ -1868,9 +1866,9 @@ bb.t:                                             ; preds = %_ZNK5Eigen20SparseC
   store ptr %.sink94, ptr %i.gv, align 8, !tbaa !71
   %i.gw = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.gx = shufflevector <2 x ptr> %i.gt, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x ptr> %i.gx, ptr %i.gw, align 8, !tbaa !81
+  store <2 x ptr> %i.gx, ptr %i.gw, align 8, !tbaa !72
   %i.gy = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store ptr %.sink, ptr %i.gy, align 8, !tbaa !72
+  store ptr %.sink, ptr %i.gy, align 8, !tbaa !73
   ret void
 }
 
@@ -1882,7 +1880,7 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !183, !nonnull !57, !align !58 ; 8 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !43   ; 9 uses
-  %i.e = load i8, ptr %1, align 8, !tbaa !40, !range !73, !noundef !57
+  %i.e = load i8, ptr %1, align 8, !tbaa !40, !range !74, !noundef !57
   %i.f = trunc nuw i8 %i.e to i1
   br i1 %i.f, label %bb.b, label %bb.p
 
@@ -2285,7 +2283,7 @@ _ZN5Eigen12SparseMatrixIdLi0EiE8finalizeEv.exit:  ; preds = %.lr.ph13.i, %middle
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr dso_local noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Eigen12SparseMatrixIdLi0EiEaSERKS1_(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr noundef nonnull align 8 dereferenceable(72) %1) local_unnamed_addr #3 comdat align 2 {
 bb.a:
-  %i.a = load i8, ptr %1, align 8, !tbaa !18, !range !73, !noundef !57
+  %i.a = load i8, ptr %1, align 8, !tbaa !18, !range !74, !noundef !57
   %i.b = trunc nuw i8 %i.a to i1
   br i1 %i.b, label %bb.b, label %bb.c
 
@@ -2310,10 +2308,10 @@ bb.b:                                             ; preds = %bb.a
   store i64 %i.m, ptr %i.l, align 8, !tbaa !34
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
-  %i.q = load <2 x ptr>, ptr %i.p, align 8, !tbaa !81
-  %i.r = load <2 x ptr>, ptr %i.o, align 8, !tbaa !81
-  store <2 x ptr> %i.q, ptr %i.o, align 8, !tbaa !81
-  store <2 x ptr> %i.r, ptr %i.p, align 8, !tbaa !81
+  %i.q = load <2 x ptr>, ptr %i.p, align 8, !tbaa !72
+  %i.r = load <2 x ptr>, ptr %i.o, align 8, !tbaa !72
+  store <2 x ptr> %i.q, ptr %i.o, align 8, !tbaa !72
+  store <2 x ptr> %i.r, ptr %i.p, align 8, !tbaa !72
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   %i.u = load ptr, ptr %i.s, align 8, !tbaa !36
@@ -2424,7 +2422,7 @@ bb.a:
   %2 = alloca %"class.Eigen::SparseMatrix", align 8 ; 20 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !23   ; 9 uses
-  %i.c = load i8, ptr %1, align 8, !tbaa !18, !range !73, !noundef !57
+  %i.c = load i8, ptr %1, align 8, !tbaa !18, !range !74, !noundef !57
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %bb.b, label %bb.n
 
@@ -2827,10 +2825,10 @@ bb.a:
   %2 = alloca %"class.Eigen::SparseMatrix.112", align 8 ; 20 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !79, !nonnull !57, !align !58 ; 9 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !80, !nonnull !57, !align !58 ; 9 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.e = load i64, ptr %i.d, align 8, !tbaa !23   ; 9 uses
-  %i.f = load i8, ptr %1, align 8, !tbaa !212, !range !73, !noundef !57
+  %i.f = load i8, ptr %1, align 8, !tbaa !212, !range !74, !noundef !57
   %i.g = trunc nuw i8 %i.f to i1
   br i1 %i.g, label %bb.b, label %bb.n
 
@@ -2859,7 +2857,7 @@ bb.c:                                             ; preds = %bb.b
   br label %_ZN5Eigen12SparseMatrixIdLi1ElE7setZeroEv.exit
 
 _ZN5Eigen12SparseMatrixIdLi1ElE7setZeroEv.exit:   ; preds = %bb.b, %bb.c
-  %i.u = load ptr, ptr %i.b, align 8, !tbaa !79, !nonnull !57, !align !58
+  %i.u = load ptr, ptr %i.b, align 8, !tbaa !80, !nonnull !57, !align !58
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %i.w = load i64, ptr %i.v, align 8, !tbaa !23   ; 2 uses
   %i.x = load i64, ptr %i.h, align 8, !tbaa !49   ; 2 uses
@@ -3262,7 +3260,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr dso_local noundef nonnull align 8 dereferenceable(72) ptr @_ZN5Eigen12SparseMatrixIdLi1ElEaSERKS1_(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr noundef nonnull align 8 dereferenceable(72) %1) local_unnamed_addr #3 comdat align 2 {
 bb.a:
-  %i.a = load i8, ptr %1, align 8, !tbaa !86, !range !73, !noundef !57
+  %i.a = load i8, ptr %1, align 8, !tbaa !86, !range !74, !noundef !57
   %i.b = trunc nuw i8 %i.a to i1
   br i1 %i.b, label %bb.b, label %bb.c
 
@@ -3287,10 +3285,10 @@ bb.b:                                             ; preds = %bb.a
   store i64 %i.m, ptr %i.l, align 8, !tbaa !34
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
-  %i.q = load <2 x ptr>, ptr %i.p, align 8, !tbaa !81
-  %i.r = load <2 x ptr>, ptr %i.o, align 8, !tbaa !81
-  store <2 x ptr> %i.q, ptr %i.o, align 8, !tbaa !81
-  store <2 x ptr> %i.r, ptr %i.p, align 8, !tbaa !81
+  %i.q = load <2 x ptr>, ptr %i.p, align 8, !tbaa !72
+  %i.r = load <2 x ptr>, ptr %i.o, align 8, !tbaa !72
+  store <2 x ptr> %i.q, ptr %i.o, align 8, !tbaa !72
+  store <2 x ptr> %i.r, ptr %i.p, align 8, !tbaa !72
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   %i.u = load ptr, ptr %i.s, align 8, !tbaa !106
@@ -3555,7 +3553,7 @@ bb.a:
   %2 = alloca %"class.Eigen::SparseMatrix.112", align 8 ; 20 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !97   ; 9 uses
-  %i.c = load i8, ptr %1, align 8, !tbaa !86, !range !73, !noundef !57
+  %i.c = load i8, ptr %1, align 8, !tbaa !86, !range !74, !noundef !57
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %bb.b, label %bb.n
 
@@ -3958,7 +3956,7 @@ _ZN5Eigen20SparseCompressedBaseINS_12SparseMatrixIdLi1EiEEE13InnerIteratorC2ERKS
   %i.il = getelementptr inbounds [8 x i8], ptr %i.hm, i64 %.sroa.8.0212
   %i.im = load double, ptr %i.il, align 8, !tbaa !83 ; 2 uses
   %i.in = getelementptr inbounds i8, ptr %i.af, i64 %i.ik ; 2 uses
-  %i.io = load i8, ptr %i.in, align 1, !tbaa !233, !range !73, !noundef !57
+  %i.io = load i8, ptr %i.in, align 1, !tbaa !233, !range !74, !noundef !57
   %i.ip = trunc nuw i8 %i.io to i1
   br i1 %i.ip, label %bb.af, label %bb.ae
 
@@ -4361,10 +4359,10 @@ _ZN5Eigen20SparseCompressedBaseINS_12SparseMatrixIdLi1EiEEE13InnerIteratorC2ERKS
   %i.hu = load ptr, ptr %i.dt, align 8, !tbaa !35
   %i.hv = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.hw = getelementptr inbounds nuw i8, ptr %2, i64 48
-  %i.hx = load <2 x ptr>, ptr %i.ht, align 8, !tbaa !81
+  %i.hx = load <2 x ptr>, ptr %i.ht, align 8, !tbaa !72
   store ptr %i.hu, ptr %i.ht, align 8, !tbaa !35
   store ptr %i.hl, ptr %i.hv, align 8, !tbaa !36
-  store <2 x ptr> %i.hx, ptr %i.dt, align 8, !tbaa !81
+  store <2 x ptr> %i.hx, ptr %i.dt, align 8, !tbaa !72
   %i.hy = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.hz = load <2 x i64>, ptr %i.g, align 8, !tbaa !34
   %i.ia = load <2 x i64>, ptr %i.hy, align 8, !tbaa !34
@@ -4767,10 +4765,10 @@ _ZN5Eigen20SparseCompressedBaseINS_12SparseMatrixIdLi0EiEEE13InnerIteratorC2ERKS
   %i.gx = load ptr, ptr %i.dt, align 8, !tbaa !35
   %i.gy = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.gz = getelementptr inbounds nuw i8, ptr %2, i64 48
-  %i.ha = load <2 x ptr>, ptr %i.gw, align 8, !tbaa !81
+  %i.ha = load <2 x ptr>, ptr %i.gw, align 8, !tbaa !72
   store ptr %i.gx, ptr %i.gw, align 8, !tbaa !35
   store ptr %i.go, ptr %i.gy, align 8, !tbaa !36
-  store <2 x ptr> %i.ha, ptr %i.dt, align 8, !tbaa !81
+  store <2 x ptr> %i.ha, ptr %i.dt, align 8, !tbaa !72
   %i.hb = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.hc = load <2 x i64>, ptr %i.g, align 8, !tbaa !34
   %i.hd = load <2 x i64>, ptr %i.hb, align 8, !tbaa !34
@@ -4991,16 +4989,16 @@ attributes #24 = { builtin nounwind }
 !69 = !{!"_ZTSN5Eigen3RefIKNS_12SparseMatrixIdLi0EiEELi0ENS_11OuterStrideILin1EEEEE", !67, i64 0, !68, i64 64, !16, i64 136}
 !70 = !{!69, !16, i64 136}
 !71 = !{!66, !20, i64 32}
-!72 = !{!66, !20, i64 56}
-!73 = !{i8 0, i8 2}
-!74 = !{!"_ZTSN5Eigen16SparseMatrixBaseINS_9TransposeINS_12SparseMatrixIdLi0EiEEEEEE", !16, i64 0}
-!75 = !{!"_ZTSN5Eigen20SparseCompressedBaseINS_9TransposeINS_12SparseMatrixIdLi0EiEEEEEE", !74, i64 0}
-!76 = !{!"_ZTSN5Eigen8internal19SparseTransposeImplINS_12SparseMatrixIdLi0EiEELi1024EEE", !75, i64 0}
-!77 = !{!"_ZTSN5Eigen13TransposeImplINS_12SparseMatrixIdLi0EiEENS_6SparseEEE", !76, i64 0}
-!78 = !{!"_ZTSN5Eigen9TransposeINS_12SparseMatrixIdLi0EiEEEE", !77, i64 0, !41, i64 8}
-!79 = !{!78, !41, i64 8}
-!80 = !{!"_ZTSN5Eigen16SparseMatrixBaseINS_7ProductINS_9TransposeINS_12SparseMatrixIdLi0EiEEEENS_14DiagonalMatrixIdLin1ELin1EEELi0EEEEE", !16, i64 0}
-!81 = !{!13, !13, i64 0}
+!72 = !{!13, !13, i64 0}
+!73 = !{!66, !20, i64 56}
+!74 = !{i8 0, i8 2}
+!75 = !{!"_ZTSN5Eigen16SparseMatrixBaseINS_9TransposeINS_12SparseMatrixIdLi0EiEEEEEE", !16, i64 0}
+!76 = !{!"_ZTSN5Eigen20SparseCompressedBaseINS_9TransposeINS_12SparseMatrixIdLi0EiEEEEEE", !75, i64 0}
+!77 = !{!"_ZTSN5Eigen8internal19SparseTransposeImplINS_12SparseMatrixIdLi0EiEELi1024EEE", !76, i64 0}
+!78 = !{!"_ZTSN5Eigen13TransposeImplINS_12SparseMatrixIdLi0EiEENS_6SparseEEE", !77, i64 0}
+!79 = !{!"_ZTSN5Eigen9TransposeINS_12SparseMatrixIdLi0EiEEEE", !78, i64 0, !41, i64 8}
+!80 = !{!79, !41, i64 8}
+!81 = !{!"_ZTSN5Eigen16SparseMatrixBaseINS_7ProductINS_9TransposeINS_12SparseMatrixIdLi0EiEEEENS_14DiagonalMatrixIdLin1ELin1EEELi0EEEEE", !16, i64 0}
 !82 = !{!21, !15, i64 16}
 !83 = !{!50, !50, i64 0}
 !84 = !{!"llvm.loop.unroll.disable"}
@@ -5071,11 +5069,11 @@ attributes #24 = { builtin nounwind }
 !149 = !{!66, !14, i64 48}
 !150 = !{!66, !20, i64 40}
 !151 = !{!"_ZTSN5Eigen11ProductImplINS_7ProductINS_9TransposeINS_12SparseMatrixIdLi0EiEEEENS_14DiagonalMatrixIdLin1ELin1EEELi0EEES4_Li2ENS_6SparseEEE", !55, i64 0}
-!152 = !{!"_ZTSN5Eigen11ProductImplINS_9TransposeINS_12SparseMatrixIdLi0EiEEEENS_14DiagonalMatrixIdLin1ELin1EEELi0ENS_6SparseEEE", !80, i64 0}
+!152 = !{!"_ZTSN5Eigen11ProductImplINS_9TransposeINS_12SparseMatrixIdLi0EiEEEENS_14DiagonalMatrixIdLin1ELin1EEELi0ENS_6SparseEEE", !81, i64 0}
 !153 = !{!"_ZTSN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEEE", !48, i64 0}
 !154 = !{!"_ZTSN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEE", !153, i64 0}
 !155 = !{!"_ZTSN5Eigen14DiagonalMatrixIdLin1ELin1EEE", !154, i64 0}
-!156 = !{!"_ZTSN5Eigen7ProductINS_9TransposeINS_12SparseMatrixIdLi0EiEEEENS_14DiagonalMatrixIdLin1ELin1EEELi0EEE", !152, i64 0, !78, i64 8, !155, i64 24}
+!156 = !{!"_ZTSN5Eigen7ProductINS_9TransposeINS_12SparseMatrixIdLi0EiEEEENS_14DiagonalMatrixIdLin1ELin1EEELi0EEE", !152, i64 0, !79, i64 8, !155, i64 24}
 !157 = !{!"_ZTSN5Eigen7ProductINS0_INS_9TransposeINS_12SparseMatrixIdLi0EiEEEENS_14DiagonalMatrixIdLin1ELin1EEELi0EEES3_Li2EEE", !151, i64 0, !156, i64 8, !41, i64 48}
 !158 = !{!157, !41, i64 48}
 !159 = distinct !{!159, !31, !32, !33}
@@ -5131,7 +5129,7 @@ attributes #24 = { builtin nounwind }
 !209 = distinct !{!209, !31}
 !210 = distinct !{!210, !31}
 !211 = distinct !{!211, !31}
-!212 = !{!80, !16, i64 0}
+!212 = !{!81, !16, i64 0}
 !213 = distinct !{null, null, null, null}
 !214 = distinct !{!214, !31}
 !215 = distinct !{!215, !31}

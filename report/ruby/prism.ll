@@ -205,9 +205,9 @@ accept1.exit109.thread:                           ; preds = %accept1.exit116, %a
   %.sroa.9.0.in = phi ptr [ %.sroa.11.0..sroa_idx, %accept1.exit107 ], [ %.sroa.11.0..sroa_idx155, %accept1.exit116 ]
   %.sroa.4.0.in = phi ptr [ %.sroa.4148.0..sroa_idx, %accept1.exit107 ], [ %.sroa.4148.0..sroa_idx149, %accept1.exit116 ]
   tail call fastcc void @parser_lex(ptr noundef nonnull %0)
-  %.sroa.4.0 = load ptr, ptr %.sroa.4.0.in, align 8, !tbaa !347
-  %.sroa.9.0 = load ptr, ptr %.sroa.9.0.in, align 8, !tbaa !347 ; 2 uses
-  %i.ad = tail call noalias dereferenceable_or_null(120) ptr @calloc(i64 noundef 1, i64 noundef 120) #30 ; 11 uses
+  %.sroa.4.0 = load ptr, ptr %.sroa.9.0.in, align 8, !tbaa !347
+  %5 = load <2 x ptr>, ptr %.sroa.4.0.in, align 8, !tbaa !347
+  %i.ad = tail call noalias dereferenceable_or_null(120) ptr @calloc(i64 noundef 1, i64 noundef 120) #30 ; 10 uses
   %i.ae = icmp eq ptr %i.ad, null
   br i1 %i.ae, label %bb.h, label %pm_array_pattern_node_constant_create.exit
 
@@ -229,7 +229,7 @@ pm_array_pattern_node_constant_create.exit:       ; preds = %accept1.exit109.thr
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
   store ptr %i.ak, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !347
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ad, i64 16
-  store ptr %.sroa.9.0, ptr %.sroa.5.0..sroa_idx.i, align 8, !tbaa !347
+  store ptr %.sroa.4.0, ptr %.sroa.5.0..sroa_idx.i, align 8, !tbaa !347
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ad, i64 24
   store ptr %.085.lcssa, ptr %.sroa.6.0..sroa_idx.i, align 8, !tbaa !419
   %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ad, i64 88
@@ -237,9 +237,7 @@ pm_array_pattern_node_constant_create.exit:       ; preds = %accept1.exit109.thr
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ad, i64 96
   store ptr %.sroa.11.0, ptr %.sroa.11.0..sroa_idx.i, align 8, !tbaa !347
   %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ad, i64 104
-  store ptr %.sroa.4.0, ptr %.sroa.12.0..sroa_idx.i, align 8, !tbaa !347
-  %.sroa.13.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ad, i64 112
-  store ptr %.sroa.9.0, ptr %.sroa.13.0..sroa_idx.i, align 8, !tbaa !347
+  store <2 x ptr> %5, ptr %.sroa.12.0..sroa_idx.i, align 8, !tbaa !347
   br label %bb.r
 
 bb.i:                                             ; preds = %accept1.exit.i113, %accept1.exit.thread.i114, %accept1.exit.i122, %accept1.exit.thread.i123

@@ -204,9 +204,6 @@ bb.o:                                             ; preds = %.thread116, %bb.n
   store i32 16777217, ptr %i.bx, align 2, !noalias !5303
   %i.ce = load ptr, ptr %i.cd, align 8, !noalias !5303, !nonnull !12, !noundef !12
   store ptr %i.ce, ptr %i.cc, align 8, !noalias !5303
-  %.sroa.0.0.copyload.i = load i64, ptr %i.bw, align 8, !noalias !5303
-  %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 432
-  %.sroa.10.0.copyload.i = load i64, ptr %.sroa.10.0..sroa_idx.i, align 8, !noalias !5303
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 440
   %i.cf = getelementptr inbounds nuw i8, ptr %1, i64 992
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.cf, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.11.0..sroa_idx.i, i64 24, i1 false), !noalias !5303
@@ -241,9 +238,8 @@ bb.o:                                             ; preds = %.thread116, %bb.n
   %i.cq = load <2 x i32>, ptr %.sroa.16.0..sroa_idx.i, align 8, !noalias !5303
   store <2 x i32> %i.cq, ptr %i.cp, align 8, !noalias !5303
   %i.cr = getelementptr inbounds nuw i8, ptr %1, i64 1072
-  store i64 %.sroa.0.0.copyload.i, ptr %i.cr, align 8, !noalias !5303
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 1080
-  store i64 %.sroa.10.0.copyload.i, ptr %3, align 8, !noalias !5303
+  %3 = load <2 x i64>, ptr %i.bw, align 8, !noalias !5303
+  store <2 x i64> %3, ptr %i.cr, align 8, !noalias !5303
   %i.cs = invoke { i64, i32 } @_RNvMNtCsG258MDvU3F_3std4timeNtB2_7Instant3now()
           to label %bb.t unwind label %bb.s, !noalias !5304 ; 2 uses
 
@@ -646,9 +642,6 @@ bb.ab:                                            ; preds = %.thread109, %bb.aa
   store i16 0, ptr %i.df, align 1, !noalias !8402
   %i.di = load ptr, ptr %i.dh, align 8, !noalias !8402, !nonnull !12, !align !19, !noundef !12
   store ptr %i.di, ptr %i.dg, align 8, !noalias !8402
-  %.sroa.0.0.copyload.i = load i64, ptr %i.cz, align 8, !noalias !8402
-  %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 792
-  %.sroa.10.0.copyload.i = load i64, ptr %.sroa.10.0..sroa_idx.i, align 8, !noalias !8402
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 800
   %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 824
   %.sroa.12.sroa.0.0.copyload.i = load i64, ptr %.sroa.12.0..sroa_idx.i, align 8, !noalias !8402
@@ -687,9 +680,9 @@ bb.ab:                                            ; preds = %.thread109, %bb.aa
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.du, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.11.0..sroa_idx.i, i64 24, i1 false), !noalias !8402
   store <4 x i8> splat (i8 1), ptr %i.dd, align 1, !noalias !8402
   %i.dv = getelementptr inbounds nuw i8, ptr %1, i64 1384 ; 2 uses
-  store i64 %.sroa.0.0.copyload.i, ptr %i.dv, align 8, !noalias !8402
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 1392 ; 2 uses
-  store i64 %.sroa.10.0.copyload.i, ptr %3, align 8, !noalias !8402
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 1392
+  %4 = load <2 x i64>, ptr %i.cz, align 8, !noalias !8402
+  store <2 x i64> %4, ptr %i.dv, align 8, !noalias !8402
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ak), !noalias !8402
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aj), !noalias !8402
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ai), !noalias !8402
@@ -1092,9 +1085,6 @@ bb.v:                                             ; preds = %.thread119, %bb.u
   store i32 65792, ptr %i.cn, align 1, !noalias !8677
   %i.cq = load ptr, ptr %i.cp, align 8, !noalias !8677, !nonnull !12, !align !19, !noundef !12
   store ptr %i.cq, ptr %i.co, align 8, !noalias !8677
-  %.sroa.0.0.copyload.i = load i64, ptr %i.cl, align 8, !noalias !8677
-  %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 888
-  %.sroa.10.0.copyload.i = load i64, ptr %.sroa.10.0..sroa_idx.i, align 8, !noalias !8677
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 896
   %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 920
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa), !noalias !8677
@@ -1125,9 +1115,9 @@ bb.v:                                             ; preds = %.thread119, %bb.u
   %i.dd = getelementptr inbounds nuw i8, ptr %1, i64 1672
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.dd, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.13.0..sroa_idx.i, i64 48, i1 false), !noalias !8677
   %i.de = getelementptr inbounds nuw i8, ptr %1, i64 1536 ; 2 uses
-  store i64 %.sroa.0.0.copyload.i, ptr %i.de, align 8, !noalias !8677
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 1544 ; 2 uses
-  store i64 %.sroa.10.0.copyload.i, ptr %3, align 8, !noalias !8677
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 1544
+  %4 = load <2 x i64>, ptr %i.cl, align 8, !noalias !8677
+  store <2 x i64> %4, ptr %i.de, align 8, !noalias !8677
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.1196.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z), !noalias !8677
   %i.df = load i64, ptr %i.aa, align 8, !range !22, !alias.scope !8678, !noalias !8677, !noundef !12
@@ -1530,9 +1520,6 @@ bb.ab:                                            ; preds = %.thread110, %bb.aa
   store i64 282578800148736, ptr %i.ea, align 1, !noalias !9188
   %i.ed = load ptr, ptr %i.ec, align 8, !noalias !9188, !nonnull !12, !align !19, !noundef !12
   store ptr %i.ed, ptr %i.eb, align 8, !noalias !9188
-  %.sroa.0.0.copyload.i = load i64, ptr %i.du, align 8, !noalias !9188
-  %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1296
-  %.sroa.10.0.copyload.i = load i64, ptr %.sroa.10.0..sroa_idx.i, align 8, !noalias !9188
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1304
   %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1328
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bj), !noalias !9188
@@ -1577,9 +1564,9 @@ bb.ab:                                            ; preds = %.thread110, %bb.aa
   %i.eq = getelementptr inbounds nuw i8, ptr %1, i64 2384
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.eq, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.13.0..sroa_idx.i, i64 48, i1 false), !noalias !9188
   %i.er = getelementptr inbounds nuw i8, ptr %1, i64 2080 ; 2 uses
-  store i64 %.sroa.0.0.copyload.i, ptr %i.er, align 8, !noalias !9188
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 2088 ; 2 uses
-  store i64 %.sroa.10.0.copyload.i, ptr %3, align 8, !noalias !9188
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 2088
+  %4 = load <2 x i64>, ptr %i.du, align 8, !noalias !9188
+  store <2 x i64> %4, ptr %i.er, align 8, !noalias !9188
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.8176.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.be), !noalias !9188
   %i.es = load i64, ptr %i.bi, align 8, !range !26, !alias.scope !9189, !noalias !9188, !noundef !12

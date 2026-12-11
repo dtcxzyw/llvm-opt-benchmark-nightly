@@ -205,6 +205,7 @@ bb.h:                                             ; preds = %.thread._crit_edge,
   br label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph91, %bb.l
+  %indvars.iv = phi i32 [ -1, %.lr.ph91 ], [ %indvars.iv.next, %bb.l ] ; 2 uses
   %.14689 = phi i32 [ 0, %.lr.ph91 ], [ %i.aq, %bb.l ] ; 4 uses
   %i.ad = sext i32 %.14689 to i64
   %i.ae = getelementptr [8 x i8], ptr %i.ac, i64 %i.ad
@@ -230,12 +231,12 @@ bb.k:                                             ; preds = %bb.j
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.j, %bb.k
-  %i.an = add i32 %.14689, -1                     ; 2 uses
+  %i.an = add i32 %.14689, -1
   %i.ao = icmp sgt i32 %i.an, -1
   br i1 %i.ao, label %.lr.ph94.preheader, label %._crit_edge95
 
 .lr.ph94.preheader:                               ; preds = %.loopexit
-  %i.ap = zext nneg i32 %i.an to i64
+  %i.ap = zext i32 %indvars.iv to i64
   br label %.lr.ph94
 
 bb.l:                                             ; preds = %bb.i, %bb.j
@@ -243,6 +244,7 @@ bb.l:                                             ; preds = %bb.i, %bb.j
   %i.aq = add nuw i32 %.14689, 1                  ; 2 uses
   %i.ar = load i32, ptr %i.f, align 8
   %i.as = icmp ult i32 %i.aq, %i.ar
+  %indvars.iv.next = add i32 %indvars.iv, 1
   br i1 %i.as, label %bb.i, label %._crit_edge92, !llvm.loop !178
 
 ._crit_edge92:                                    ; preds = %bb.l, %bb.h

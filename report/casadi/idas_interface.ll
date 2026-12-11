@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %bb.b
   %i.n = getelementptr inbounds nuw i8, ptr %i.c, i64 1640
   %i.o = load i64, ptr %i.n, align 8, !tbaa !432
-  %.fr = freeze i64 %i.o                          ; 24 uses
+  %.fr = freeze i64 %i.o                          ; 25 uses
   %.not15.i = icmp eq ptr %.fr254, null
   %i.p = icmp sgt i64 %.fr, 0                     ; 2 uses
   %i.q = shl nuw i64 %.fr, 3                      ; 3 uses
@@ -218,8 +218,10 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph.split.preheader:                           ; preds = %.lr.ph
   %i.v = mul i64 %.fr255, -8
-  %.neg = mul i64 %i.h, -8
-  %.neg528 = sub i64 %.neg, %.fr254323
+  %10 = shl i64 %.fr, 3
+  %11 = shl i64 %i.h, 3
+  %12 = add i64 %11, %.fr254323
+  %.neg528 = sub i64 %10, %12
   %i.w = mul i64 %.fr, -8
   %min.iters.check333 = icmp ult i64 %.fr, 4
   %n.vec337 = and i64 %.fr, 9223372036854775804   ; 4 uses
@@ -379,7 +381,7 @@ _ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit139.us.us.us233.epil: ; preds = %.preh
 .lr.ph.split:                                     ; preds = %.lr.ph.split.preheader, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit139
   %indvars.iv = phi i64 [ %indvars.iv.next, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit139 ], [ 0, %.lr.ph.split.preheader ] ; 6 uses
   %.0113202 = phi ptr [ %i.eq, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit139 ], [ %i.k, %.lr.ph.split.preheader ] ; 10 uses
-  %.0113202331 = ptrtoaddr ptr %.0113202 to i64
+  %.0113202331 = ptrtoaddr ptr %.0113202 to i64   ; 2 uses
   %.not.i = icmp ne ptr %.0113202, null           ; 2 uses
   %brmerge253.not = and i1 %.not.i, %i.p
   br i1 %brmerge253.not, label %.lr.ph.i.preheader, label %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit
@@ -500,8 +502,7 @@ _ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit:       ; preds = %.lr.ph.split
   br i1 %.not.i, label %.preheader16.i131, label %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit139
 
 .preheader16.i131:                                ; preds = %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.thread
-  %i.cv = phi ptr [ %i.ct, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.thread ], [ %i.cu, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit ] ; 7 uses
-  %10 = ptrtoaddr ptr %i.cv to i64
+  %i.cv = phi ptr [ %i.ct, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit.thread ], [ %i.cu, %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit ] ; 6 uses
   %.pn319 = mul nsw i64 %.fr255, %indvars.iv
   %i.cw = getelementptr inbounds [8 x i8], ptr %i.i, i64 %.pn319 ; 4 uses
   br i1 %i.t, label %_ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit139, label %.lr.ph.i132.preheader
@@ -512,7 +513,7 @@ _ZN6casadi11casadi_copyIdEEvPKT_xPS1_.exit:       ; preds = %.lr.ph.split
 vector.memcheck:                                  ; preds = %.lr.ph.i132.preheader
   %i.cx = mul i64 %indvars.iv, %i.v
   %i.cy = add i64 %.neg528, %i.cx
-  %i.cz = add i64 %i.cy, %10
+  %i.cz = add i64 %i.cy, %.0113202331
   %i.da = add i64 %i.cz, -1
   %diff.check = icmp ult i64 %i.da, 31
   br i1 %diff.check, label %.lr.ph.i132.preheader536, label %vector.ph

@@ -204,8 +204,8 @@ _ZNSt12_Vector_baseIN4entt8delegateIFviEEESaIS3_EEC2EmRKS4_.exit.i.i: ; preds = 
   br i1 %i.cd, label %.loopexit, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !395
 
 .loopexit:                                        ; preds = %.lr.ph.i.i.i.i.i.i, %_ZNSt12_Vector_baseIN4entt8delegateIFviEEESaIS3_EEC2EmRKS4_.exit.i.i.thread
-  %i.ce = phi ptr [ %i.bv, %_ZNSt12_Vector_baseIN4entt8delegateIFviEEESaIS3_EEC2EmRKS4_.exit.i.i.thread ], [ %i.ca, %.lr.ph.i.i.i.i.i.i ] ; 5 uses
-  %i.cf = phi ptr [ %i.bt, %_ZNSt12_Vector_baseIN4entt8delegateIFviEEESaIS3_EEC2EmRKS4_.exit.i.i.thread ], [ %i.by, %.lr.ph.i.i.i.i.i.i ] ; 7 uses
+  %i.ce = phi ptr [ %i.bv, %_ZNSt12_Vector_baseIN4entt8delegateIFviEEESaIS3_EEC2EmRKS4_.exit.i.i.thread ], [ %i.ca, %.lr.ph.i.i.i.i.i.i ] ; 4 uses
+  %i.cf = phi ptr [ %i.bt, %_ZNSt12_Vector_baseIN4entt8delegateIFviEEESaIS3_EEC2EmRKS4_.exit.i.i.thread ], [ %i.by, %.lr.ph.i.i.i.i.i.i ] ; 8 uses
   %.0.lcssa.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIN4entt8delegateIFviEEESaIS3_EEC2EmRKS4_.exit.i.i.thread ], [ %i.cc, %.lr.ph.i.i.i.i.i.i ]
   store ptr %.0.lcssa.i.i.i.i.i.i, ptr %i.cf, align 8, !tbaa !152
   %i.cg = load ptr, ptr %9, align 8, !tbaa !182   ; 5 uses
@@ -608,7 +608,7 @@ bb.ce:                                            ; preds = %bb.bs
   store ptr %i.ht, ptr %29, align 8, !tbaa !153
   %i.jb = getelementptr inbounds nuw i8, ptr %29, i64 8 ; 10 uses
   store ptr %i.hu, ptr %i.jb, align 8, !tbaa !152
-  %i.jc = getelementptr inbounds nuw i8, ptr %29, i64 16 ; 5 uses
+  %i.jc = getelementptr inbounds nuw i8, ptr %29, i64 16 ; 4 uses
   %i.jd = load ptr, ptr %i.ce, align 8, !tbaa !157
   store ptr %i.jd, ptr %i.jc, align 8, !tbaa !157
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %12, i8 0, i64 24, i1 false), !tbaa !147
@@ -1011,19 +1011,18 @@ bb.dr:                                            ; preds = %bb.df
 bb.ds:                                            ; preds = %bb.dr
   call void @llvm.lifetime.end.p0(ptr nonnull %42) #24
   %i.of = load ptr, ptr %12, align 8, !tbaa !153  ; 2 uses
-  %i.og = load ptr, ptr %i.cf, align 8, !tbaa !152 ; 2 uses
-  %56 = load ptr, ptr %i.ce, align 8, !tbaa !157
-  %i.oh = load ptr, ptr %29, align 8, !tbaa !153  ; 2 uses
-  store ptr %i.oh, ptr %12, align 8, !tbaa !153
-  %i.oi = load ptr, ptr %i.jb, align 8, !tbaa !152 ; 2 uses
-  store ptr %i.oi, ptr %i.cf, align 8, !tbaa !152
-  %57 = load ptr, ptr %i.jc, align 8, !tbaa !157
-  store ptr %57, ptr %i.ce, align 8, !tbaa !157
+  %i.og = load ptr, ptr %29, align 8, !tbaa !153  ; 2 uses
+  store ptr %i.og, ptr %12, align 8, !tbaa !153
+  %i.oh = load ptr, ptr %i.jb, align 8, !tbaa !152 ; 2 uses
+  %i.oi = load ptr, ptr %i.jc, align 8, !tbaa !157
   store ptr %i.of, ptr %29, align 8, !tbaa !153
-  store ptr %i.og, ptr %i.jb, align 8, !tbaa !152
-  store ptr %56, ptr %i.jc, align 8, !tbaa !157
+  %56 = load <2 x ptr>, ptr %i.cf, align 8, !tbaa !147
+  %57 = load ptr, ptr %i.cf, align 8, !tbaa !152
+  store ptr %i.oh, ptr %i.cf, align 8, !tbaa !152
+  store ptr %i.oi, ptr %i.ce, align 8, !tbaa !157
+  store <2 x ptr> %56, ptr %i.jb, align 8, !tbaa !147
   call void @llvm.lifetime.start.p0(ptr nonnull %43) #24
-  %i.oj = icmp ne ptr %i.oh, %i.oi                ; 2 uses
+  %i.oj = icmp ne ptr %i.og, %i.oh                ; 2 uses
   %i.ok = zext i1 %i.oj to i8
   store i8 %i.ok, ptr %43, align 8, !tbaa !96
   %i.ol = getelementptr inbounds nuw i8, ptr %43, i64 8 ; 2 uses
@@ -1168,7 +1167,7 @@ _ZN7testing7MessageD2Ev.exit437:                  ; preds = %_ZNKSt14default_del
 bb.ef:                                            ; preds = %bb.ds
   call void @llvm.lifetime.end.p0(ptr nonnull %43) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %47) #24
-  %i.pq = icmp eq ptr %i.of, %i.og                ; 2 uses
+  %i.pq = icmp eq ptr %i.of, %57                  ; 2 uses
   %i.pr = zext i1 %i.pq to i8
   store i8 %i.pr, ptr %47, align 8, !tbaa !96
   %i.ps = getelementptr inbounds nuw i8, ptr %47, i64 8

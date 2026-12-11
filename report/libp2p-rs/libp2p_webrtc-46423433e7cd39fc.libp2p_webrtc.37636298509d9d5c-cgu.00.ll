@@ -204,12 +204,9 @@ bb.my:                                            ; preds = %.thread2351, %bb.mx
   %i.aol = getelementptr inbounds nuw i8, ptr %1, i64 2349
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(13) %i.aok, i8 0, i64 13, i1 false), !noalias !10523
   %i.aom = getelementptr inbounds nuw i8, ptr %1, i64 1976 ; 4 uses
-  %3 = load ptr, ptr %i.any, align 8, !noalias !10523, !noundef !40
-  %i.aon = getelementptr inbounds nuw i8, ptr %1, i64 1968
-  %4 = load ptr, ptr %i.aon, align 8, !noalias !10523
-  store ptr %3, ptr %i.aom, align 8, !noalias !10523
-  %5 = getelementptr i8, ptr %1, i64 1984         ; 2 uses
-  store ptr %4, ptr %5, align 8, !noalias !10523
+  %i.aon = getelementptr i8, ptr %1, i64 1984
+  %3 = load <2 x ptr>, ptr %i.any, align 8, !noalias !10523
+  store <2 x ptr> %3, ptr %i.aom, align 8, !noalias !10523
   %i.aoo = getelementptr inbounds nuw i8, ptr %1, i64 2351
   %i.aop = load i8, ptr %i.aoo, align 1, !range !43, !noalias !10523, !noundef !40
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cz), !noalias !10523
@@ -506,7 +503,7 @@ bb.of:                                            ; preds = %bb.od
   br i1 %.not.i.i520, label %bb.os, label %bb.og
 
 bb.og:                                            ; preds = %bb.of
-  %.val2.i.i = load ptr, ptr %5, align 8, !alias.scope !10542, !noalias !10523 ; 3 uses
+  %.val2.i.i = load ptr, ptr %i.aon, align 8, !alias.scope !10542, !noalias !10523 ; 3 uses
   call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #27, !noalias !10543
   %i.aqp = call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef range(i64 1, 8593) 24, i64 noundef range(i64 1, 9) 8) #27, !noalias !10543 ; 6 uses
   %i.aqq = icmp eq ptr %i.aqp, null

@@ -202,9 +202,9 @@ select.unfold.i.i:                                ; preds = %passthru.exit298.i.
   br i1 %i.fe, label %.thread.i.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.preheader410.i.i, %handle_form.exit.i.i
-  %i.ff = phi i64 [ %i.gh, %handle_form.exit.i.i ], [ %i.fc, %.preheader410.i.i ] ; 3 uses
+  %i.ff = phi i64 [ %i.gh, %handle_form.exit.i.i ], [ %i.fc, %.preheader410.i.i ] ; 2 uses
   %.8.i77.i = phi ptr [ %i.gc, %handle_form.exit.i.i ], [ %.8.ph.i.i, %.preheader410.i.i ] ; 11 uses
-  %i.fg = load i8, ptr %.8.i77.i, align 1, !tbaa !23 ; 6 uses
+  %i.fg = load i8, ptr %.8.i77.i, align 1, !tbaa !23 ; 7 uses
   %i.fh = zext i8 %i.fg to i64
   %i.fi = getelementptr inbounds nuw i8, ptr @xx_mainloop.yybm.10, i64 %i.fh
   %i.fj = load i8, ptr %i.fi, align 1, !tbaa !23
@@ -244,9 +244,7 @@ bb.ae:                                            ; preds = %bb.ad, %bb.ac, %bb.
   br label %bb.af
 
 bb.af:                                            ; preds = %bb.al, %bb.ae
-  %.9.i.i = phi ptr [ %i.go, %bb.al ], [ %i.fp, %bb.ae ] ; 2 uses
-  %6 = ptrtoint ptr %.9.i.i to i64
-  %7 = sub i64 %6, %i.ff                          ; 3 uses
+  %.9.i.i = phi ptr [ %i.go, %bb.al ], [ %i.fp, %bb.ae ]
   %i.fq = load ptr, ptr %i.ex, align 8, !tbaa !16 ; 3 uses
   %.not.i.i299.i.i = icmp eq ptr %i.fq, null
   br i1 %.not.i.i299.i.i, label %bb.ah, label %bb.ag, !prof !20
@@ -254,26 +252,28 @@ bb.af:                                            ; preds = %bb.al, %bb.ae
 bb.ag:                                            ; preds = %bb.af
   %i.fr = getelementptr inbounds nuw i8, ptr %i.fq, i64 16
   %i.fs = load i64, ptr %i.fr, align 8, !tbaa !19 ; 2 uses
-  %i.ft = add i64 %i.fs, %7                       ; 3 uses
+  %i.ft = add i64 %i.fs, 1                        ; 3 uses
   %i.fu = load i64, ptr %i.ey, align 8, !tbaa !21
   %.not12.i.i300.i.i = icmp ult i64 %i.ft, %i.fu
   br i1 %.not12.i.i300.i.i, label %passthru.exit307.i.i, label %bb.ah, !prof !22
 
 bb.ah:                                            ; preds = %bb.ag, %bb.af
-  %.0.i.i301.i.i = phi i64 [ %7, %bb.af ], [ %i.ft, %bb.ag ] ; 2 uses
+  %.0.i.i301.i.i = phi i64 [ 1, %bb.af ], [ %i.ft, %bb.ag ] ; 2 uses
   tail call void @smart_str_erealloc(ptr noundef nonnull %i.ex, i64 noundef %.0.i.i301.i.i) #18
   %.pre.i302.i.i = load ptr, ptr %i.ex, align 8, !tbaa !16 ; 2 uses
   %.phi.trans.insert.i303.i.i = getelementptr inbounds nuw i8, ptr %.pre.i302.i.i, i64 16
   %.pre4.i304.i.i = load i64, ptr %.phi.trans.insert.i303.i.i, align 8, !tbaa !19
+  %.pre112.i = load i8, ptr %.8.i77.i, align 1
   br label %passthru.exit307.i.i
 
 passthru.exit307.i.i:                             ; preds = %bb.ah, %bb.ag
+  %6 = phi i8 [ %i.fg, %bb.ag ], [ %.pre112.i, %bb.ah ]
   %i.fv = phi i64 [ %i.fs, %bb.ag ], [ %.pre4.i304.i.i, %bb.ah ]
   %i.fw = phi ptr [ %i.fq, %bb.ag ], [ %.pre.i302.i.i, %bb.ah ]
   %.1.i.i306.i.i = phi i64 [ %i.ft, %bb.ag ], [ %.0.i.i301.i.i, %bb.ah ]
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fw, i64 24
   %i.fy = getelementptr inbounds nuw i8, ptr %i.fx, i64 %i.fv
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.fy, ptr nonnull align 1 %.8.i77.i, i64 %7, i1 false)
+  store i8 %6, ptr %i.fy, align 1
   %i.fz = load ptr, ptr %i.ex, align 8, !tbaa !16
   %i.ga = getelementptr inbounds nuw i8, ptr %i.fz, i64 16
   store i64 %.1.i.i306.i.i, ptr %i.ga, align 8, !tbaa !19

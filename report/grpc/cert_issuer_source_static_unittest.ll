@@ -205,24 +205,21 @@ bb.e:                                             ; preds = %bb.c
   br label %_ZN7testing2EqISt10shared_ptrIKN4bssl17ParsedCertificateEEEENS_8internal9EqMatcherIT_EES8_.exit
 
 _ZN7testing2EqISt10shared_ptrIKN4bssl17ParsedCertificateEEEENS_8internal9EqMatcherIT_EES8_.exit: ; preds = %bb.e, %bb.d, %_ZNSt10shared_ptrIKN4bssl17ParsedCertificateEEC2ERKS3_.exit, %_ZNSt10shared_ptrIKN4bssl17ParsedCertificateEEC2ERKS3_.exit.thread
-  %i.s = phi ptr [ %i.f, %_ZNSt10shared_ptrIKN4bssl17ParsedCertificateEEC2ERKS3_.exit.thread ], [ %i.i, %_ZNSt10shared_ptrIKN4bssl17ParsedCertificateEEC2ERKS3_.exit ], [ %i.i, %bb.d ], [ %i.i, %bb.e ] ; 3 uses
+  %i.s = phi ptr [ %i.f, %_ZNSt10shared_ptrIKN4bssl17ParsedCertificateEEC2ERKS3_.exit.thread ], [ %i.i, %_ZNSt10shared_ptrIKN4bssl17ParsedCertificateEEC2ERKS3_.exit ], [ %i.i, %bb.d ], [ %i.i, %bb.e ] ; 2 uses
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN7testing8internal11MatcherBaseIRKSt10shared_ptrIKN4bssl17ParsedCertificateEEEE, i64 16), ptr %2, align 8, !tbaa !146
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   store i64 0, ptr %i.u, align 8
   store ptr @_ZZN7testing8internal11MatcherBaseIRKSt10shared_ptrIKN4bssl17ParsedCertificateEEE9GetVTableINS9_11ValuePolicyINS0_9EqMatcherIS6_EELb0EEEEEPKNS9_6VTableEvE7kVTable, ptr %i.t, align 8, !tbaa !738
   %i.v = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #34
-          to label %bb.f unwind label %bb.u       ; 4 uses
+          to label %bb.f unwind label %bb.u       ; 3 uses
 
 bb.f:                                             ; preds = %_ZN7testing2EqISt10shared_ptrIKN4bssl17ParsedCertificateEEEENS_8internal9EqMatcherIT_EES8_.exit
   store i32 1, ptr %i.v, align 4, !tbaa !237
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 8
-  %5 = load ptr, ptr %3, align 16, !tbaa !181
-  store ptr %5, ptr %i.w, align 8, !tbaa !181
-  %6 = getelementptr inbounds nuw i8, ptr %i.v, i64 16
-  %7 = load ptr, ptr %i.s, align 8, !tbaa !193
+  %5 = load <2 x ptr>, ptr %3, align 16, !tbaa !209
   store ptr null, ptr %i.s, align 8, !tbaa !193
-  store ptr %7, ptr %6, align 8, !tbaa !193
+  store <2 x ptr> %5, ptr %i.w, align 8, !tbaa !209
   store ptr null, ptr %3, align 16, !tbaa !181
   store ptr %i.v, ptr %i.u, align 8, !tbaa !137
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN7testing7MatcherIRKSt10shared_ptrIKN4bssl17ParsedCertificateEEEE, i64 16), ptr %2, align 8, !tbaa !146

@@ -204,7 +204,7 @@ _ZNSt12__shared_ptrIKN12lldb_private10UnwindPlanELN9__gnu_cxx12_Lock_policyE2EED
   br i1 %i.uf, label %bb.fe, label %.thread515
 
 bb.fe:                                            ; preds = %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit.thread, %.split439, %.split438, %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit, %_ZNSt12__shared_ptrIKN12lldb_private10UnwindPlanELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
-  %i.uu = phi ptr [ %i.tv, %.split439 ], [ %i.tv, %.split438 ], [ %i.tv, %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit ], [ %i.tv, %_ZNSt12__shared_ptrIKN12lldb_private10UnwindPlanELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit ], [ %i.ud, %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit.thread ] ; 2 uses
+  %i.uu = phi ptr [ %i.tv, %.split439 ], [ %i.tv, %.split438 ], [ %i.tv, %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit ], [ %i.tv, %_ZNSt12__shared_ptrIKN12lldb_private10UnwindPlanELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit ], [ %i.ud, %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit.thread ]
   %.not149 = icmp eq ptr %.0.i.i, null
   br i1 %.not149, label %bb.fh, label %bb.ff
 
@@ -250,12 +250,9 @@ bb.fg:                                            ; preds = %bb.ff
   br label %bb.fh
 
 bb.fh:                                            ; preds = %bb.fg, %bb.ff, %bb.fe
-  %48 = load ptr, ptr %34, align 16, !tbaa !162
-  store ptr %48, ptr %0, align 8, !tbaa !162
-  %49 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %50 = load ptr, ptr %i.uu, align 8, !tbaa !87
+  %48 = load <2 x ptr>, ptr %34, align 16, !tbaa !146
   store ptr null, ptr %i.uu, align 8, !tbaa !87
-  store ptr %50, ptr %49, align 8, !tbaa !87
+  store <2 x ptr> %48, ptr %0, align 8, !tbaa !146
   br label %_ZNSt12__shared_ptrIKN12lldb_private10UnwindPlanELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit293
 
 bb.fi:                                            ; preds = %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit
@@ -272,7 +269,7 @@ bb.fi:                                            ; preds = %_ZNSt10shared_ptrIK
   br label %.thread516
 
 .thread516:                                       ; preds = %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit.thread, %.thread515, %bb.fi
-  %i.vl = phi ptr [ %i.tv, %.thread515 ], [ %i.tv, %bb.fi ], [ %i.ud, %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit.thread ] ; 4 uses
+  %i.vl = phi ptr [ %i.tv, %.thread515 ], [ %i.tv, %bb.fi ], [ %i.ud, %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit.thread ] ; 3 uses
   %i.vm = load ptr, ptr %34, align 16, !tbaa !162 ; 3 uses
   %.not464 = icmp eq ptr %i.vm, null
   br i1 %.not464, label %bb.fn, label %bb.fj
@@ -390,12 +387,9 @@ bb.ft:                                            ; preds = %bb.fs
   br label %bb.fu
 
 bb.fu:                                            ; preds = %bb.ft, %bb.fs, %bb.fr
-  %51 = load ptr, ptr %34, align 16, !tbaa !162
-  store ptr %51, ptr %0, align 8, !tbaa !162
-  %52 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %53 = load ptr, ptr %i.vl, align 8, !tbaa !87
+  %49 = load <2 x ptr>, ptr %34, align 16, !tbaa !146
   store ptr null, ptr %i.vl, align 8, !tbaa !87
-  store ptr %53, ptr %52, align 8, !tbaa !87
+  store <2 x ptr> %49, ptr %0, align 8, !tbaa !146
   br label %_ZNSt12__shared_ptrIKN12lldb_private10UnwindPlanELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit293
 
 bb.fv:                                            ; preds = %_ZNSt10shared_ptrIKN12lldb_private10UnwindPlanEEC2ERKS3_.exit278

@@ -205,14 +205,14 @@ declare void @__cxa_guard_release(ptr) local_unnamed_addr #1
 ; Function Attrs: mustprogress uwtable
 define void @_ZN8facebook5velox9functions6window16registerNthValueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_8TypeKindE(ptr noundef nonnull align 8 dereferenceable(32) %0, i8 noundef signext %1) local_unnamed_addr #4 personality ptr @__gxx_personality_v0 !guid !1185 {
 bb.a:
-  %2 = alloca %"class.std::vector", align 8       ; 13 uses
+  %2 = alloca %"class.std::vector", align 16      ; 13 uses
   %3 = alloca [1 x %"class.std::shared_ptr"], align 16 ; 8 uses
   %4 = alloca %"class.facebook::velox::exec::FunctionSignatureBuilder", align 8 ; 16 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %9 = alloca %"class.std::vector", align 8       ; 7 uses
+  %9 = alloca %"class.std::vector", align 16      ; 7 uses
   %10 = alloca %"class.std::function", align 8    ; 11 uses
   %11 = alloca %class.anon, align 8               ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #36
@@ -364,10 +364,10 @@ bb.l:                                             ; preds = %_ZN8facebook5velox4
           to label %.noexc3.i unwind label %.body ; 3 uses
 
 .noexc3.i:                                        ; preds = %bb.l
-  store ptr %i.am, ptr %2, align 8, !tbaa !574
+  store ptr %i.am, ptr %2, align 16, !tbaa !574
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 16 ; 4 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
-  store ptr %i.an, ptr %i.ao, align 8, !tbaa !575
+  store ptr %i.an, ptr %i.ao, align 16, !tbaa !575
   %i.ap = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !578 ; 3 uses
   %i.ar = load <2 x ptr>, ptr %3, align 16, !tbaa !579
@@ -448,7 +448,7 @@ bb.s:                                             ; preds = %_ZN9__gnu_cxx27__ex
   br label %_ZNSt12__shared_ptrIN8facebook5velox4exec17FunctionSignatureELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
 
 _ZNSt12__shared_ptrIN8facebook5velox4exec17FunctionSignatureELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %_ZSt10_ConstructISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEEJRKS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i.thread, %_ZSt10_ConstructISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEEJRKS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i, %bb.o, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.s
-  %i.bp = phi ptr [ %i.as, %_ZSt10_ConstructISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEEJRKS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i.thread ], [ %i.av, %_ZSt10_ConstructISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEEJRKS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.av, %bb.o ], [ %i.av, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i ], [ %i.av, %bb.s ] ; 2 uses
+  %i.bp = phi ptr [ %i.as, %_ZSt10_ConstructISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEEJRKS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i.thread ], [ %i.av, %_ZSt10_ConstructISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEEJRKS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.av, %bb.o ], [ %i.av, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i ], [ %i.av, %bb.s ]
   %i.bq = load ptr, ptr %8, align 8, !tbaa !553   ; 2 uses
   %i.br = icmp eq ptr %i.bq, %i.y
   br i1 %i.br, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
@@ -500,15 +500,13 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit75: ; preds = %_ZN
   call void @_ZN8facebook5velox4exec24FunctionSignatureBuilderD2Ev(ptr noundef nonnull align 8 dead_on_return(233) dereferenceable(233) %4) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #36
-  %12 = load ptr, ptr %2, align 8, !tbaa !574
-  store ptr %12, ptr %9, align 8, !tbaa !574
-  %i.cg = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 2 uses
-  %13 = load ptr, ptr %i.bp, align 8, !tbaa !580
-  store ptr %13, ptr %i.cg, align 8, !tbaa !580
+  %i.cg = getelementptr inbounds nuw i8, ptr %9, i64 8
+  %12 = load <2 x ptr>, ptr %2, align 16, !tbaa !1187
+  store <2 x ptr> %12, ptr %9, align 16, !tbaa !1187
   %i.ch = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 2 uses
-  %i.ci = load ptr, ptr %i.ao, align 8, !tbaa !575
-  store ptr %i.ci, ptr %i.ch, align 8, !tbaa !575
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false), !tbaa !1187
+  %i.ci = load ptr, ptr %i.ao, align 16, !tbaa !575
+  store ptr %i.ci, ptr %i.ch, align 16, !tbaa !575
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %2, i8 0, i64 24, i1 false), !tbaa !1187
   %.sroa.0.0.copyload.i76 = load i64, ptr @_ZZN8facebook5velox4exec14WindowFunction8Metadata15defaultMetadataEvE12defaultValue, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #36
   %i.cj = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 7 uses
@@ -702,7 +700,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 "_ZZN8facebook5velox9functions6window16registerNthValueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_8TypeKindEEN3$_0D2Ev.exit": ; preds = %_ZNSt14_Function_baseD2Ev.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #36
-  %i.ea = load ptr, ptr %9, align 8, !tbaa !574   ; 3 uses
+  %i.ea = load ptr, ptr %9, align 16, !tbaa !574  ; 3 uses
   %i.eb = load ptr, ptr %i.cg, align 8, !tbaa !580 ; 2 uses
   %.not4.i.i.i = icmp eq ptr %i.ea, %i.eb
   br i1 %.not4.i.i.i, label %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exit.i, label %.lr.ph.i.i.i
@@ -764,7 +762,7 @@ _ZSt8_DestroyISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEEEvPT_.exi
   br i1 %.not.i.i.i88, label %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !0
 
 _ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEEEvPT_.exit.i.i.i
-  %.pr.i = load ptr, ptr %9, align 8, !tbaa !574
+  %.pr.i = load ptr, ptr %9, align 16, !tbaa !574
   br label %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exit.i
 
 _ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i, %"_ZZN8facebook5velox9functions6window16registerNthValueERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_8TypeKindEEN3$_0D2Ev.exit"
@@ -773,7 +771,7 @@ _ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S
   br i1 %.not.i.i1.i, label %_ZNSt6vectorISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEESaIS5_EED2Ev.exit, label %bb.aq
 
 bb.aq:                                            ; preds = %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exit.i
-  %i.ev = load ptr, ptr %i.ch, align 8, !tbaa !575
+  %i.ev = load ptr, ptr %i.ch, align 16, !tbaa !575
   %i.ew = ptrtoint ptr %i.ev to i64
   %i.ex = ptrtoint ptr %i.eu to i64
   %i.ey = sub i64 %i.ew, %i.ex
@@ -781,7 +779,7 @@ bb.aq:                                            ; preds = %_ZSt8_DestroyIPSt10
   br label %_ZNSt6vectorISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEESaIS5_EED2Ev.exit
 
 _ZNSt6vectorISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEESaIS5_EED2Ev.exit: ; preds = %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exit.i, %bb.aq
-  %i.ez = load ptr, ptr %2, align 8, !tbaa !574   ; 3 uses
+  %i.ez = load ptr, ptr %2, align 16, !tbaa !574  ; 3 uses
   %i.fa = load ptr, ptr %i.bp, align 8, !tbaa !580 ; 2 uses
   %.not4.i.i.i90 = icmp eq ptr %i.ez, %i.fa
   br i1 %.not4.i.i.i90, label %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exit.i101, label %.lr.ph.i.i.i91
@@ -843,7 +841,7 @@ _ZSt8_DestroyISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEEEvPT_.exi
   br i1 %.not.i.i.i98, label %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i99, label %.lr.ph.i.i.i91, !llvm.loop !0
 
 _ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i99: ; preds = %_ZSt8_DestroyISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEEEvPT_.exit.i.i.i97
-  %.pr.i100 = load ptr, ptr %2, align 8, !tbaa !574
+  %.pr.i100 = load ptr, ptr %2, align 16, !tbaa !574
   br label %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exit.i101
 
 _ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exit.i101: ; preds = %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i99, %_ZNSt6vectorISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEESaIS5_EED2Ev.exit
@@ -852,7 +850,7 @@ _ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S
   br i1 %.not.i.i1.i102, label %_ZNSt6vectorISt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEESaIS5_EED2Ev.exit104, label %bb.ax
 
 bb.ax:                                            ; preds = %_ZSt8_DestroyIPSt10shared_ptrIN8facebook5velox4exec17FunctionSignatureEES5_EvT_S7_RSaIT0_E.exit.i101
-  %i.fu = load ptr, ptr %i.ao, align 8, !tbaa !575
+  %i.fu = load ptr, ptr %i.ao, align 16, !tbaa !575
   %i.fv = ptrtoint ptr %i.fu to i64
   %i.fw = ptrtoint ptr %i.ft to i64
   %i.fx = sub i64 %i.fv, %i.fw

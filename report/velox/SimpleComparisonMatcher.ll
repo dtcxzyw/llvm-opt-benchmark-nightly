@@ -204,7 +204,7 @@ bb.a:
   %30 = alloca %"class.std::shared_ptr.5", align 8 ; 7 uses
   %31 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
   %32 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
-  %33 = alloca %"class.std::shared_ptr.5", align 8 ; 15 uses
+  %33 = alloca %"class.std::shared_ptr.5", align 16 ; 15 uses
   %34 = alloca %"struct.facebook::velox::functions::SimpleComparison", align 16 ; 10 uses
   %35 = alloca %"struct.facebook::velox::functions::SimpleComparison", align 16 ; 10 uses
   %36 = alloca %"struct.facebook::velox::functions::SimpleComparison", align 8 ; 8 uses
@@ -607,7 +607,7 @@ bb.fe:                                            ; preds = %bb.fd
 
 .thread278:                                       ; preds = %bb.fe
   %i.pg = load ptr, ptr %9, align 8, !tbaa !87
-  store ptr %i.pg, ptr %33, align 8, !tbaa !87
+  store ptr %i.pg, ptr %33, align 16, !tbaa !87
   %i.ph = getelementptr inbounds nuw i8, ptr %33, i64 8
   br label %bb.fh
 
@@ -617,7 +617,7 @@ bb.ff:                                            ; preds = %bb.fe
 
 .thread273:                                       ; preds = %bb.ff
   %i.pj = load ptr, ptr %8, align 8, !tbaa !87
-  store ptr %i.pj, ptr %33, align 8, !tbaa !87
+  store ptr %i.pj, ptr %33, align 16, !tbaa !87
   %i.pk = getelementptr inbounds nuw i8, ptr %33, i64 8
   br label %bb.fh
 
@@ -632,12 +632,12 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit1
 
 .split:                                           ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit169
   %i.pp = load ptr, ptr %8, align 8, !tbaa !87
-  store ptr %i.pp, ptr %33, align 8, !tbaa !87
+  store ptr %i.pp, ptr %33, align 16, !tbaa !87
   br label %bb.fh
 
 bb.fg:                                            ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit169
   %i.pq = load ptr, ptr %9, align 8, !tbaa !87
-  store ptr %i.pq, ptr %33, align 8, !tbaa !87
+  store ptr %i.pq, ptr %33, align 16, !tbaa !87
   br label %bb.fh
 
 bb.fh:                                            ; preds = %bb.fg, %.thread273, %.split, %.thread278
@@ -683,11 +683,10 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit1
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit172.thread: ; preds = %bb.fl, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit172
   call void @llvm.lifetime.start.p0(ptr nonnull %34) #19
-  %37 = load ptr, ptr %33, align 8, !tbaa !87
-  store ptr %37, ptr %34, align 16, !tbaa !87
-  %i.qf = getelementptr inbounds nuw i8, ptr %34, i64 8 ; 2 uses
-  %i.qg = load ptr, ptr %i.pr, align 8, !tbaa !112 ; 3 uses
-  store ptr %i.qg, ptr %i.qf, align 8, !tbaa !112
+  %i.qf = getelementptr inbounds nuw i8, ptr %34, i64 8
+  %i.qg = load ptr, ptr %i.pr, align 8, !tbaa !112 ; 2 uses
+  %37 = load <2 x ptr>, ptr %33, align 16, !tbaa !123
+  store <2 x ptr> %37, ptr %34, align 16, !tbaa !123
   %.not.i.i.i173 = icmp eq ptr %i.qg, null
   br i1 %.not.i.i.i173, label %_ZNSt10shared_ptrIKN8facebook5velox4core10ITypedExprEEC2ERKS5_.exit175, label %bb.fm
 
@@ -758,11 +757,10 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit1
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit177.thread: ; preds = %bb.fs, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit177
   call void @llvm.lifetime.start.p0(ptr nonnull %35) #19
-  %38 = load ptr, ptr %33, align 8, !tbaa !87
-  store ptr %38, ptr %35, align 16, !tbaa !87
-  %i.rb = getelementptr inbounds nuw i8, ptr %35, i64 8 ; 2 uses
-  %i.rc = load ptr, ptr %i.pr, align 8, !tbaa !112 ; 3 uses
-  store ptr %i.rc, ptr %i.rb, align 8, !tbaa !112
+  %i.rb = getelementptr inbounds nuw i8, ptr %35, i64 8
+  %i.rc = load ptr, ptr %i.pr, align 8, !tbaa !112 ; 2 uses
+  %38 = load <2 x ptr>, ptr %33, align 16, !tbaa !123
+  store <2 x ptr> %38, ptr %35, align 16, !tbaa !123
   %.not.i.i.i178 = icmp eq ptr %i.rc, null
   br i1 %.not.i.i.i178, label %_ZNSt10shared_ptrIKN8facebook5velox4core10ITypedExprEEC2ERKS5_.exit180, label %bb.ft
 
@@ -837,7 +835,7 @@ bb.gb:                                            ; preds = %_ZSteqIcSt11char_tr
 
 bb.gc:                                            ; preds = %bb.fz
   call void @llvm.lifetime.start.p0(ptr nonnull %36) #19
-  %i.ry = load ptr, ptr %33, align 8, !tbaa !87   ; 3 uses
+  %i.ry = load ptr, ptr %33, align 16, !tbaa !87  ; 3 uses
   store ptr %i.ry, ptr %36, align 8, !tbaa !87
   %i.rz = getelementptr inbounds nuw i8, ptr %36, i64 8 ; 3 uses
   %i.sa = load ptr, ptr %i.pr, align 8, !tbaa !112 ; 4 uses
