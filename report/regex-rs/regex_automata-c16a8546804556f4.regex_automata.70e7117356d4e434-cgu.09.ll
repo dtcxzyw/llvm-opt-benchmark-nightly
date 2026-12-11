@@ -202,10 +202,10 @@ bb.ag:                                            ; preds = %bb.af
   call void @_RNvNtCsj6eKBz9Db1c_4core9panicking16panic_in_cleanup() #24, !dbg !16069, !noalias !15851
   unreachable, !dbg !16069
 
-.body.i:                                          ; preds = %.thread.i, %bb.bx, %bb.bw, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a, %bb.ah
-  %.pn71.i = phi { ptr, i32 } [ %.pn67.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a ], [ %.pn67.pn7.i, %.thread.i ], [ %i.hp, %bb.bw ], [ %i.ef, %bb.ah ], [ %i.hp, %bb.bx ] ; 4 uses
-  %.sroa.09.0.i = phi i1 [ true, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a ], [ true, %.thread.i ], [ true, %bb.bw ], [ %.sroa.09.1.i, %bb.ah ], [ true, %bb.bx ], !dbg !16080
-  %.sroa.08.0.i = phi i1 [ false, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a ], [ false, %.thread.i ], [ false, %bb.bw ], [ %.sroa.08.1.i, %bb.ah ], [ false, %bb.bx ], !dbg !16080
+.body.i:                                          ; preds = %.thread.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i, %bb.bx, %bb.bw, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a, %bb.ah
+  %.pn71.i = phi { ptr, i32 } [ %.pn67.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a ], [ %.pn67.pn7.i, %.thread.i ], [ %i.hp, %bb.bw ], [ %i.ef, %bb.ah ], [ %.pn67.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i ], [ %i.hp, %bb.bx ] ; 4 uses
+  %.sroa.09.0.i = phi i1 [ true, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a ], [ true, %.thread.i ], [ true, %bb.bw ], [ %.sroa.09.1.i, %bb.ah ], [ true, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i ], [ true, %bb.bx ], !dbg !16080
+  %.sroa.08.0.i = phi i1 [ false, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a ], [ false, %.thread.i ], [ false, %bb.bw ], [ %.sroa.08.1.i, %bb.ah ], [ false, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i ], [ false, %bb.bx ], !dbg !16080
   %i.ed = load i128, ptr %i.m, align 16, !dbg !16081, !range !4661, !noalias !15851, !noundef !1213
   %.not73.i = icmp eq i128 %i.ed, 2, !dbg !16081
   br i1 %.not73.i, label %bb.cj, label %bb.ci, !dbg !16081
@@ -251,7 +251,7 @@ bb.ak:                                            ; preds = %_RINvNtCsj6eKBz9Db1
   invoke void @_RNvMs7_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_7Builder3new(ptr noalias nofree noundef nonnull sret([592 x i8]) align 16 captures(none) dereferenceable(592) %i.g)
           to label %bb.am unwind label %bb.al, !dbg !16089, !noalias !15851
 
-_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a: ; preds = %bb.ch, %bb.cg, %bb.cf, %bb.ce, %bb.cd
+_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a: ; preds = %bb.cf, %bb.ce, %bb.cd
   br i1 %.sroa.07.1.i, label %.thread.i, label %.body.i, !dbg !16090
 
 bb.al:                                            ; preds = %bb.ak
@@ -463,8 +463,8 @@ bb.bc:                                            ; preds = %bb.bb
   unreachable, !dbg !16124
 
 .body103.i:                                       ; preds = %bb.bs, %.body109.i, %bb.bd, %bb.bb
-  %.pn67.i = phi { ptr, i32 } [ %i.fx, %bb.bb ], [ %i.hg, %bb.bs ], [ %i.gc, %bb.bd ], [ %eh.lpad-body110.i, %.body109.i ] ; 2 uses
-  %.sroa.07.1.i = phi i1 [ true, %bb.bb ], [ true, %bb.bs ], [ true, %bb.bd ], [ false, %.body109.i ], !dbg !16135
+  %.pn67.i = phi { ptr, i32 } [ %i.fx, %bb.bb ], [ %i.hg, %bb.bs ], [ %i.gc, %bb.bd ], [ %eh.lpad-body110.i, %.body109.i ] ; 4 uses
+  %.sroa.07.1.i = phi i1 [ true, %bb.bb ], [ true, %bb.bs ], [ true, %bb.bd ], [ false, %.body109.i ], !dbg !16135 ; 2 uses
   %.sroa.06.0.i = phi i1 [ true, %bb.bb ], [ true, %bb.bs ], [ %.sroa.06.1.i, %bb.bd ], [ true, %.body109.i ], !dbg !16136
   %.sroa.05.0.i = phi i1 [ true, %bb.bb ], [ false, %bb.bs ], [ true, %bb.bd ], [ false, %.body109.i ], !dbg !16136
   %i.gb = load i128, ptr %i.h, align 16, !dbg !16137, !range !4661, !noalias !15851, !noundef !1213
@@ -836,14 +836,17 @@ bb.cg:                                            ; preds = %bb.ce
   %i.if = load i64, ptr %i.ie, align 16, !dbg !16221, !range !4802, !alias.scope !15962, !noalias !15851, !noundef !1213
   %i.ig = add i64 %i.if, 9223372036854775798, !dbg !16221
   %i.ih = icmp ult i64 %i.ig, -3, !dbg !16221
-  br i1 %i.ih, label %bb.ch, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a, !dbg !16221
+  br i1 %i.ih, label %bb.ch, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i, !dbg !16221
 
 bb.ch:                                            ; preds = %bb.cg
   invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson5error10BuildErrorEBJ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(128) %i.ie)
-          to label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a unwind label %bb.br, !dbg !16221, !noalias !15851
+          to label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i unwind label %bb.br, !dbg !16221, !noalias !15851
 
-.thread.i:                                        ; preds = %bb.ar, %bb.al, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a
-  %.pn67.pn7.i = phi { ptr, i32 } [ %.pn67.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a ], [ %i.em, %bb.al ], [ %i.ew, %bb.ar ]
+_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i: ; preds = %bb.ch, %bb.cg
+  br i1 %.sroa.07.1.i, label %.thread.i, label %.body.i, !dbg !16090
+
+.thread.i:                                        ; preds = %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i, %bb.ar, %bb.al, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a
+  %.pn67.pn7.i = phi { ptr, i32 } [ %.pn67.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i ], [ %.pn67.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid5error10BuildErrorEBH_.exit123.i.a ], [ %i.em, %bb.al ], [ %i.ew, %bb.ar ]
   invoke void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfa3DFAEBH_(ptr noalias nofree noundef nonnull align 16 dereferenceable(720) %i.j) #25
           to label %.body.i unwind label %bb.br, !dbg !16090, !noalias !15851
 

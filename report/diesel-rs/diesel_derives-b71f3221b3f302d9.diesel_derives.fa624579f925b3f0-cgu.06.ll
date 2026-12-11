@@ -202,9 +202,9 @@ bb.af:                                            ; preds = %bb.ae
   invoke void @_RNvNtCs40k4W9msRzi_5alloc7raw_vec12handle_error(i64 noundef %i.hw, i64 %i.hy) #23
           to label %bb.f unwind label %bb.ad
 
-.body354:                                         ; preds = %bb.xd, %bb.ll, %.body250, %bb.ag, %.body250.thread, %bb.ak
-  %.sroa.096.8 = phi i1 [ %.sroa.096.12, %bb.ak ], [ %.sroa.096.10396, %.body250.thread ], [ %.sroa.096.9, %bb.ag ], [ false, %bb.ll ], [ false, %.body250 ], [ false, %bb.xd ]
-  %.pn197 = phi { ptr, i32 } [ %.pn193, %bb.ak ], [ %.pn195397, %.body250.thread ], [ %i.hz, %bb.ag ], [ %i.ph, %bb.ll ], [ %lpad.thr_comm.split-lp406, %.body250 ], [ %i.xt, %bb.xd ]
+.body354:                                         ; preds = %bb.ap, %bb.xd, %bb.ll, %.body250, %bb.ag, %.body250.thread, %bb.ak
+  %.sroa.096.8 = phi i1 [ %.sroa.096.10, %bb.ak ], [ %.sroa.096.10396, %.body250.thread ], [ %.sroa.096.9, %bb.ag ], [ false, %bb.ll ], [ false, %.body250 ], [ false, %bb.xd ], [ false, %bb.ap ]
+  %.pn197 = phi { ptr, i32 } [ %.pn195, %bb.ak ], [ %.pn195397, %.body250.thread ], [ %i.hz, %bb.ag ], [ %i.ph, %bb.ll ], [ %lpad.thr_comm.split-lp406, %.body250 ], [ %i.xt, %bb.xd ], [ %i.iz, %bb.ap ]
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecNtCsf5uYjtxkodL_11proc_macro211TokenStreamEECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef align 8 dereferenceable(24) %i.ek) #21
           to label %.body247 unwind label %bb.lx
 
@@ -243,8 +243,11 @@ bb.aj:                                            ; preds = %bb.ai
   invoke void @_RNvNtCs40k4W9msRzi_5alloc7raw_vec12handle_error(i64 noundef %i.ih, i64 %i.ij) #23
           to label %bb.f unwind label %bb.ag
 
-bb.ak:                                            ; preds = %bb.xr, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit
-  br i1 %.sroa.0101.2, label %.body250.thread, label %.body354
+bb.ak:                                            ; preds = %bb.xr, %2
+  %.sroa.096.10 = phi i1 [ %.sroa.096.14, %2 ], [ %.sroa.096.12411, %bb.xr ] ; 2 uses
+  %.sroa.0101.0 = phi i1 [ %.sroa.0101.4, %2 ], [ %.sroa.0101.2412, %bb.xr ]
+  %.pn195 = phi { ptr, i32 } [ %.pn191, %2 ], [ %.pn193413, %bb.xr ] ; 2 uses
+  br i1 %.sroa.0101.0, label %.body250.thread, label %.body354
 
 .body250.thread407:                               ; preds = %bb.an, %bb.xb, %bb.al
   %.sroa.096.11.ph = phi i1 [ true, %bb.al ], [ false, %bb.xb ], [ true, %bb.an ]
@@ -298,23 +301,21 @@ bb.ao:                                            ; preds = %bb.am
   store i64 0, ptr %i.ix, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.eh)
   %i.iy = invoke { i64, i64 } @_RINvMs2_NtNtCsgczF5crJ4sT_3std6thread5localINtB6_8LocalKeyINtNtCscI6d9CVNmLh_4core4cell4CellTyyEEE4withNCNvMNtNtBa_4hash6randomNtB1I_11RandomState3new0B21_ECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @24)
-          to label %bb.aq unwind label %bb.ap     ; 2 uses
+          to label %bb.aq unwind label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit ; 2 uses
 
-_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit: ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit227, %bb.ap
-  %.sroa.096.12 = phi i1 [ %.sroa.096.13, %bb.ap ], [ %.sroa.096.14, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit227 ] ; 2 uses
-  %.sroa.094.0 = phi i8 [ %.sroa.094.1, %bb.ap ], [ %.sroa.094.2, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit227 ]
-  %.sroa.0101.2 = phi i1 [ %.sroa.0101.3, %bb.ap ], [ %.sroa.0101.4, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit227 ]
-  %.pn193 = phi { ptr, i32 } [ %i.iz, %bb.ap ], [ %.pn191, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit227 ] ; 2 uses
-  %2 = trunc nuw i8 %.sroa.094.0 to i1
-  br i1 %2, label %bb.xr, label %bb.ak
+2:                                                ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit227
+  br i1 %.sroa.094.2, label %bb.xr, label %bb.ak
 
-bb.ap:                                            ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit342, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit243, %bb.ao
-  %.sroa.096.13 = phi i1 [ false, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit342 ], [ false, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit243 ], [ true, %bb.ao ]
-  %.sroa.094.1 = phi i8 [ 1, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit342 ], [ %.sroa.094.9, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit243 ], [ 1, %bb.ao ]
-  %.sroa.0101.3 = phi i1 [ true, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit342 ], [ false, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit243 ], [ true, %bb.ao ]
-  %i.iz = landingpad { ptr, i32 }
+_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit: ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit342, %bb.ao
+  %.sroa.0101.2 = phi i1 [ true, %bb.ao ], [ false, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit342 ]
+  %lpad.thr_comm414 = landingpad { ptr, i32 }
           cleanup
-  br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit
+  br label %bb.xr
+
+bb.ap:                                            ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit243
+  %i.iz = landingpad { ptr, i32 }
+          cleanup                                 ; 2 uses
+  br i1 %.sroa.08.0.ph, label %.body354, label %bb.xr
 
 bb.aq:                                            ; preds = %bb.ao
   %i.ja = extractvalue { i64, i64 } %i.iy, 0
@@ -329,16 +330,16 @@ bb.aq:                                            ; preds = %bb.ao
           to label %bb.as unwind label %bb.ar     ; 2 uses
 
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit227: ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit, %bb.ar
-  %.sroa.096.14 = phi i1 [ %.sroa.096.15, %bb.ar ], [ false, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit ]
-  %.sroa.094.2 = phi i8 [ %.sroa.094.3, %bb.ar ], [ %.sroa.094.4, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit ]
-  %.sroa.0101.4 = phi i1 [ %.sroa.0101.5, %bb.ar ], [ %.sroa.0101.6, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit ]
-  %.pn191 = phi { ptr, i32 } [ %i.jd, %bb.ar ], [ %.pn189, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit ]
+  %.sroa.096.14 = phi i1 [ %.sroa.096.15, %bb.ar ], [ false, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit ] ; 2 uses
+  %.sroa.094.2 = phi i1 [ %.sroa.094.3, %bb.ar ], [ %.sroa.094.4, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit ]
+  %.sroa.0101.4 = phi i1 [ %.sroa.0101.5, %bb.ar ], [ %.sroa.0101.6, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit ] ; 2 uses
+  %.pn191 = phi { ptr, i32 } [ %i.jd, %bb.ar ], [ %.pn189, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit ] ; 2 uses
   invoke void @_RNvXsg_NtCsfKiFC1ztrmh_9hashbrown3rawINtB5_8RawTableTNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtBT_8lifetime8LifetimeEEEENtNtNtCscI6d9CVNmLh_4core3ops4drop4Drop4dropCsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(48) %i.eh)
-          to label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit unwind label %bb.lx
+          to label %2 unwind label %bb.lx
 
 bb.ar:                                            ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit283, %bb.lg, %bb.aq
   %.sroa.096.15 = phi i1 [ false, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit283 ], [ false, %bb.lg ], [ true, %bb.aq ]
-  %.sroa.094.3 = phi i8 [ 1, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit283 ], [ %.sroa.094.9, %bb.lg ], [ 1, %bb.aq ]
+  %.sroa.094.3 = phi i1 [ true, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit283 ], [ %.sroa.094.9, %bb.lg ], [ true, %bb.aq ]
   %.sroa.0101.5 = phi i1 [ true, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit283 ], [ false, %bb.lg ], [ true, %bb.aq ]
   %i.jd = landingpad { ptr, i32 }
           cleanup
@@ -410,7 +411,7 @@ bb.as:                                            ; preds = %bb.aq
 .outer:                                           ; preds = %bb.pb, %bb.as
   %.sroa.510.0..sroa_idx.promoted = phi ptr [ %.sroa.510.0..sroa_idx.promoted.pre, %bb.pb ], [ %i.jh, %bb.as ]
   %i.jw = phi ptr [ %.pre, %bb.pb ], [ %i.jl, %bb.as ]
-  %.sroa.08.0.ph = phi i1 [ %.sroa.08.1, %bb.pb ], [ true, %bb.as ] ; 3 uses
+  %.sroa.08.0.ph = phi i1 [ %.sroa.08.1, %bb.pb ], [ true, %bb.as ] ; 6 uses
   br label %bb.at
 
 bb.at:                                            ; preds = %.outer, %bb.mj
@@ -434,7 +435,7 @@ bb.au:                                            ; preds = %bb.at
           to label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit226 unwind label %bb.av
 
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit: ; preds = %bb.mi, %.body240, %.split, %.body284, %bb.aw, %bb.av
-  %.sroa.094.4 = phi i8 [ 1, %bb.av ], [ 1, %bb.aw ], [ %.sroa.094.7, %.body240 ], [ 1, %.body284 ], [ %.sroa.094.9, %.split ], [ 1, %bb.mi ]
+  %.sroa.094.4 = phi i1 [ true, %bb.av ], [ true, %bb.aw ], [ %.sroa.094.7, %.body240 ], [ true, %.body284 ], [ %.sroa.094.9, %.split ], [ true, %bb.mi ]
   %.sroa.0101.6 = phi i1 [ true, %bb.av ], [ false, %bb.aw ], [ false, %.body240 ], [ true, %.body284 ], [ false, %.split ], [ false, %bb.mi ]
   %.pn189 = phi { ptr, i32 } [ %i.jz, %bb.av ], [ %.pn180.pn, %bb.aw ], [ %.pn173.pn.pn.pn.pn.pn, %.body240 ], [ %.pn187, %.body284 ], [ %i.kh, %.split ], [ %.pn180.pn.pn417, %bb.mi ]
   invoke void @_RNvXsg_NtCsfKiFC1ztrmh_9hashbrown3rawINtB5_8RawTableTNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtBT_8lifetime8LifetimeEEEENtNtNtCscI6d9CVNmLh_4core3ops4drop4Drop4dropCsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(48) %i.eg)
@@ -837,19 +838,19 @@ bb.ek:                                            ; preds = %bb.ei
           to label %bb.en unwind label %bb.el
 
 .body240:                                         ; preds = %bb.kt, %bb.ku, %bb.el, %bb.ky, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10filter_map9FilterMapINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterTNtNtCshMFl0SviwmK_3syn2ty4TypeNtCsf5uYjtxkodL_11proc_macro211TokenStreamEENCNvNtCsluMP4ekZjHw_14diesel_derives12as_changeset6derives0_0EEB3u_.exit275
-  %.sroa.094.7 = phi i8 [ %.sroa.094.10, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10filter_map9FilterMapINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterTNtNtCshMFl0SviwmK_3syn2ty4TypeNtCsf5uYjtxkodL_11proc_macro211TokenStreamEENCNvNtCsluMP4ekZjHw_14diesel_derives12as_changeset6derives0_0EEB3u_.exit275 ], [ %.sroa.094.9, %bb.ky ], [ %.sroa.094.8, %bb.el ], [ 0, %bb.ku ], [ 0, %bb.kt ]
+  %.sroa.094.7 = phi i1 [ %.sroa.094.10, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10filter_map9FilterMapINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterTNtNtCshMFl0SviwmK_3syn2ty4TypeNtCsf5uYjtxkodL_11proc_macro211TokenStreamEENCNvNtCsluMP4ekZjHw_14diesel_derives12as_changeset6derives0_0EEB3u_.exit275 ], [ %.sroa.094.9, %bb.ky ], [ %.sroa.094.8, %bb.el ], [ false, %bb.ku ], [ false, %bb.kt ]
   %.pn173.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn173.pn.pn.pn.pn, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10filter_map9FilterMapINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterTNtNtCshMFl0SviwmK_3syn2ty4TypeNtCsf5uYjtxkodL_11proc_macro211TokenStreamEENCNvNtCsluMP4ekZjHw_14diesel_derives12as_changeset6derives0_0EEB3u_.exit275 ], [ %.pn169, %bb.ky ], [ %i.lb, %bb.el ], [ %i.ov, %bb.ku ], [ %i.ov, %bb.kt ]
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCsf5uYjtxkodL_11proc_macro211TokenStreamECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef align 8 dereferenceable(32) %i.cq) #21
           to label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit unwind label %bb.lx
 
 bb.el:                                            ; preds = %bb.kw, %bb.le, %bb.ek, %bb.ej
-  %.sroa.094.8 = phi i8 [ %.sroa.094.9, %bb.le ], [ 0, %bb.kw ], [ 1, %bb.ek ], [ 1, %bb.ej ]
+  %.sroa.094.8 = phi i1 [ %.sroa.094.9, %bb.le ], [ false, %bb.kw ], [ true, %bb.ek ], [ true, %bb.ej ]
   %i.lb = landingpad { ptr, i32 }
           cleanup
   br label %.body240
 
 bb.em:                                            ; preds = %bb.ej, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn8generics8GenericsECsluMP4ekZjHw_14diesel_derives.exit
-  %.sroa.094.9 = phi i8 [ 0, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn8generics8GenericsECsluMP4ekZjHw_14diesel_derives.exit ], [ 1, %bb.ej ] ; 6 uses
+  %.sroa.094.9 = xor i1 %.sroa.08.0.ph, true      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ar)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aq)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ap)
@@ -864,7 +865,7 @@ bb.en:                                            ; preds = %bb.ek
           to label %bb.ep unwind label %bb.eo
 
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10filter_map9FilterMapINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterTNtNtCshMFl0SviwmK_3syn2ty4TypeNtCsf5uYjtxkodL_11proc_macro211TokenStreamEENCNvNtCsluMP4ekZjHw_14diesel_derives12as_changeset6derives0_0EEB3u_.exit275: ; preds = %.split853, %bb.me, %bb.ev, %bb.eq, %bb.eo
-  %.sroa.094.10 = phi i8 [ 1, %bb.eq ], [ 0, %bb.ev ], [ 1, %bb.eo ], [ 0, %bb.me ], [ 0, %.split853 ]
+  %.sroa.094.10 = phi i1 [ true, %bb.eq ], [ false, %bb.ev ], [ true, %bb.eo ], [ false, %bb.me ], [ false, %.split853 ]
   %.pn173.pn.pn.pn.pn = phi { ptr, i32 } [ %i.ld, %bb.eq ], [ %.pn173.pn, %bb.ev ], [ %i.lc, %bb.eo ], [ %.pn173.pn.pn.pn430, %bb.me ], [ %.pn173.pn, %.split853 ]
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn8generics8GenericsECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef align 8 dereferenceable(88) %i.bx) #21
           to label %.body240 unwind label %bb.lx
@@ -1267,8 +1268,7 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections
 
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit245: ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit243
   call void @llvm.lifetime.end.p0(ptr nonnull %i.eh)
-  %3 = trunc nuw i8 %.sroa.094.9 to i1
-  br i1 %3, label %bb.lk, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecTNtNtCshMFl0SviwmK_3syn2ty4TypeNtCsf5uYjtxkodL_11proc_macro211TokenStreamEEECsluMP4ekZjHw_14diesel_derives.exit
+  br i1 %.sroa.08.0.ph, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecTNtNtCshMFl0SviwmK_3syn2ty4TypeNtCsf5uYjtxkodL_11proc_macro211TokenStreamEEECsluMP4ekZjHw_14diesel_derives.exit, label %bb.lk
 
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecTNtNtCshMFl0SviwmK_3syn2ty4TypeNtCsf5uYjtxkodL_11proc_macro211TokenStreamEEECsluMP4ekZjHw_14diesel_derives.exit: ; preds = %bb.lm, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit245
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ei)
@@ -1671,7 +1671,7 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_ite
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit342: ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCs40k4W9msRzi_5alloc3vec9into_iter8IntoIterRNtNtCsluMP4ekZjHw_14diesel_derives5field5FieldEEB1u_.exit283
   call void @llvm.lifetime.end.p0(ptr nonnull %i.eg)
   invoke void @_RNvXsg_NtCsfKiFC1ztrmh_9hashbrown3rawINtB5_8RawTableTNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtBT_8lifetime8LifetimeEEEENtNtNtCscI6d9CVNmLh_4core3ops4drop4Drop4dropCsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(48) %i.eh)
-          to label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit344 unwind label %bb.ap
+          to label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit344 unwind label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit
 
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit344: ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit342
   call void @llvm.lifetime.end.p0(ptr nonnull %i.eh)
@@ -1806,13 +1806,16 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecRNtNtCs
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsluMP4ekZjHw_14diesel_derives5model5ModelEBF_(ptr noalias noundef align 8 dereferenceable(664) %i.ev)
           to label %bb.lw unwind label %bb.c
 
-bb.xr:                                            ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit
+bb.xr:                                            ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit, %bb.ap, %2
+  %.pn193413 = phi { ptr, i32 } [ %i.iz, %bb.ap ], [ %.pn191, %2 ], [ %lpad.thr_comm414, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit ]
+  %.sroa.0101.2412 = phi i1 [ false, %bb.ap ], [ %.sroa.0101.4, %2 ], [ true, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit ]
+  %.sroa.096.12411 = phi i1 [ false, %bb.ap ], [ %.sroa.096.14, %2 ], [ %.sroa.0101.2, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapNtNtCshMFl0SviwmK_3syn2ty4TypeINtNtBG_3set7HashSetINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtB1A_8lifetime8LifetimeEEEECsluMP4ekZjHw_14diesel_derives.exit ]
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecTNtNtCshMFl0SviwmK_3syn2ty4TypeNtCsf5uYjtxkodL_11proc_macro211TokenStreamEEECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef align 8 dereferenceable(24) %i.ei) #21
           to label %bb.ak unwind label %bb.lx
 
 .body250.thread:                                  ; preds = %bb.xa, %.body250.thread407, %bb.ak
-  %.pn195397 = phi { ptr, i32 } [ %lpad.thr_comm405, %.body250.thread407 ], [ %.pn193, %bb.ak ], [ %i.xr, %bb.xa ]
-  %.sroa.096.10396 = phi i1 [ %.sroa.096.11.ph, %.body250.thread407 ], [ %.sroa.096.12, %bb.ak ], [ false, %bb.xa ]
+  %.pn195397 = phi { ptr, i32 } [ %lpad.thr_comm405, %.body250.thread407 ], [ %.pn195, %bb.ak ], [ %i.xr, %bb.xa ]
+  %.sroa.096.10396 = phi i1 [ %.sroa.096.11.ph, %.body250.thread407 ], [ %.sroa.096.10, %bb.ak ], [ false, %bb.xa ]
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecTNtNtCshMFl0SviwmK_3syn2ty4TypeNtCsf5uYjtxkodL_11proc_macro211TokenStreamEEECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef align 8 dereferenceable(24) %i.ej) #21
           to label %.body354 unwind label %bb.lx
 

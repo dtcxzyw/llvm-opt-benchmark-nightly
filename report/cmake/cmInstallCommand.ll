@@ -204,7 +204,7 @@ bb.k:                                             ; preds = %._crit_edge
   br i1 %or.cond, label %.noexc.i118, label %.preheader
 
 .preheader:                                       ; preds = %bb.d, %bb.k
-  %.lcssa278362373 = phi ptr [ %i.bx, %bb.k ], [ %i.aa, %bb.d ] ; 2 uses
+  %.lcssa278362373 = phi ptr [ %i.bx, %bb.k ], [ %i.aa, %bb.d ] ; 3 uses
   %.lcssa363372 = phi ptr [ %i.bv, %bb.k ], [ %i.ab, %bb.d ] ; 2 uses
   %.not285 = icmp eq ptr %.lcssa363372, %.lcssa278362373
   br i1 %.not285, label %.thread377, label %.lr.ph289
@@ -291,10 +291,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit128: ; preds = %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #25
   br label %.loopexit.split-lp
 
-bb.o:                                             ; preds = %.lr.ph289, %bb.bn
-  %.056288 = phi i8 [ 0, %.lr.ph289 ], [ %.258.ph, %bb.bn ] ; 2 uses
-  %.060287 = phi i8 [ 0, %.lr.ph289 ], [ %.262.ph, %bb.bn ]
-  %.sroa.0225.0286 = phi ptr [ %.lcssa363372, %.lr.ph289 ], [ %i.kv, %bb.bn ] ; 8 uses
+bb.o:                                             ; preds = %.backedge.backedge, %.lr.ph289
+  %.056288 = phi i8 [ 0, %.lr.ph289 ], [ %.056288.be, %.backedge.backedge ] ; 2 uses
+  %.060287 = phi i1 [ false, %.lr.ph289 ], [ %.060287.be, %.backedge.backedge ]
+  %.sroa.0225.0286 = phi ptr [ %.lcssa363372, %.lr.ph289 ], [ %.sroa.0225.0286.be, %.backedge.backedge ] ; 9 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %.sroa.0225.0286, i64 8 ; 3 uses
   %i.eb = load i64, ptr %i.ea, align 8, !tbaa !38
   switch i64 %i.eb, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134.thread [
@@ -315,7 +315,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   %i.ek = icmp ne i32 %i.ej, 0
   %i.el = zext i1 %i.ek to i32
   %i.em = icmp eq i32 %i.el, 0
-  br i1 %i.em, label %bb.bn, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134.thread
+  br i1 %i.em, label %._crit_edge290, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit132: ; preds = %bb.o
   %i.en = load ptr, ptr %.sroa.0225.0286, align 8, !tbaa !36
@@ -340,8 +340,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.fc, label %bb.bn, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134.thread: ; preds = %bb.o, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit132, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit130, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134
-  %19 = trunc nuw i8 %.060287 to i1
-  br i1 %19, label %bb.p, label %bb.ay
+  br i1 %.060287, label %bb.p, label %bb.ay
 
 bb.p:                                             ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134.thread
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #25
@@ -744,16 +743,22 @@ bb.bm:                                            ; preds = %_ZNSt10unique_ptrI2
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #25
   br label %bb.bw
 
-bb.bn:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit132, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit130, %_ZN12cmConstStackI17cmListFileContext19cmListFileBacktraceED2Ev.exit182, %bb.ay
-  %.262.ph = phi i8 [ 0, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134 ], [ 0, %_ZN12cmConstStackI17cmListFileContext19cmListFileBacktraceED2Ev.exit182 ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162 ], [ 0, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit132 ], [ 1, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit130 ], [ 0, %bb.ay ] ; 2 uses
-  %.258.ph = phi i8 [ 0, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134 ], [ 0, %_ZN12cmConstStackI17cmListFileContext19cmListFileBacktraceED2Ev.exit182 ], [ %.056288, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162 ], [ 1, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit132 ], [ 0, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit130 ], [ 0, %bb.ay ] ; 2 uses
+bb.bn:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit132, %_ZN12cmConstStackI17cmListFileContext19cmListFileBacktraceED2Ev.exit182, %bb.ay
+  %.258.ph = phi i8 [ 0, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit134 ], [ 0, %_ZN12cmConstStackI17cmListFileContext19cmListFileBacktraceED2Ev.exit182 ], [ %.056288, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162 ], [ 1, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit132 ], [ 0, %bb.ay ] ; 2 uses
   %i.kv = getelementptr inbounds nuw i8, ptr %.sroa.0225.0286, i64 32 ; 2 uses
   %.not = icmp eq ptr %i.kv, %.lcssa278362373
-  br i1 %.not, label %._crit_edge290, label %bb.o
+  br i1 %.not, label %bb.br, label %.backedge.backedge
 
-._crit_edge290:                                   ; preds = %bb.bn
-  %20 = trunc nuw i8 %.262.ph to i1
-  br i1 %20, label %.noexc.i190, label %bb.br
+.backedge.backedge:                               ; preds = %bb.bn, %._crit_edge290
+  %.056288.be = phi i8 [ %.258.ph, %bb.bn ], [ 0, %._crit_edge290 ]
+  %.060287.be = phi i1 [ false, %bb.bn ], [ true, %._crit_edge290 ]
+  %.sroa.0225.0286.be = phi ptr [ %i.kv, %bb.bn ], [ %19, %._crit_edge290 ]
+  br label %bb.o
+
+._crit_edge290:                                   ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit130
+  %19 = getelementptr inbounds nuw i8, ptr %.sroa.0225.0286, i64 32 ; 2 uses
+  %.not380 = icmp eq ptr %19, %.lcssa278362373
+  br i1 %.not380, label %.noexc.i190, label %.backedge.backedge
 
 .noexc.i190:                                      ; preds = %._crit_edge290
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #25
@@ -816,7 +821,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit200: ; preds = %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #25
   br label %.loopexit.split-lp
 
-bb.br:                                            ; preds = %._crit_edge290
+bb.br:                                            ; preds = %bb.bn
   %i.lm = trunc nuw i8 %.258.ph to i1
   br i1 %i.lm, label %.noexc.i202, label %.thread377
 
