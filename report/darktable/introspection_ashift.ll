@@ -205,11 +205,11 @@ new_ntuple_list.exit.i.i.i.i:                     ; preds = %bb.ad
   %i.mq = uitofp nsz nneg i32 %i.mp to double
   %.neg11.i.i.i = fsub reassoc nsz arcp contract afn double -3.000000e+00, %i.mm
   %i.mr = fadd reassoc nsz arcp contract afn double %.neg11.i.i.i, %i.mq ; 5 uses
-  %4 = fmul reassoc nsz arcp contract afn double %i.mr, %i.mr
-  %i.ms = fmul reassoc nsz arcp contract afn double %4, f0xBFF5C7AE147AE147
-  %5 = tail call reassoc nsz arcp contract afn double @llvm.exp.f64(double %i.ms) ; 3 uses
-  %6 = fadd reassoc nsz arcp contract afn double %i.mr, 1.000000e+00 ; 2 uses
-  %i.mt = fmul reassoc nsz arcp contract afn double %6, %6
+  %4 = fadd reassoc nsz arcp contract afn double %i.mr, 1.000000e+00 ; 2 uses
+  %i.ms = fmul reassoc nsz arcp contract afn double %i.mr, %i.mr
+  %5 = fmul reassoc nsz arcp contract afn double %i.ms, f0xBFF5C7AE147AE147
+  %6 = tail call reassoc nsz arcp contract afn double @llvm.exp.f64(double %5) ; 3 uses
+  %i.mt = fmul reassoc nsz arcp contract afn double %4, %4
   %i.mu = fmul reassoc nsz arcp contract afn double %i.mt, f0xBFF5C7AE147AE147
   %i.mv = tail call reassoc nsz arcp contract afn double @llvm.exp.f64(double %i.mu) ; 3 uses
   %i.mw = fadd reassoc nsz arcp contract afn double %i.mr, 2.000000e+00 ; 2 uses
@@ -223,24 +223,29 @@ new_ntuple_list.exit.i.i.i.i:                     ; preds = %bb.ad
   %i.ne = fmul reassoc nsz arcp contract afn <4 x double> %i.nd, splat (double f0xBFF5C7AE147AE147)
   %i.nf = tail call reassoc nsz arcp contract afn <4 x double> @llvm.exp.v4f64(<4 x double> %i.ne) ; 3 uses
   %op.rdx232 = tail call reassoc nsz arcp contract afn double @llvm.vector.reduce.fadd.v4f64(double %i.mv, <4 x double> %i.nf)
-  %op.rdx233 = fadd reassoc nsz arcp contract afn double %5, %i.mz
-  %op.rdx234 = fadd reassoc nsz arcp contract afn double %op.rdx232, %op.rdx233 ; 5 uses
+  %op.rdx233 = fadd reassoc nsz arcp contract afn double %6, %i.mz
+  %op.rdx234 = fadd reassoc nsz arcp contract afn double %op.rdx232, %op.rdx233 ; 4 uses
   %i.ng = fcmp reassoc nsz arcp contract afn ult double %op.rdx234, 0.000000e+00
   br i1 %i.ng, label %gaussian_kernel.exit176.i.i.i, label %.lr.ph31.i171.preheader.i.i.i
 
 .lr.ph31.i171.preheader.i.i.i:                    ; preds = %.lr.ph.i164.i.i.i
-  %7 = fdiv reassoc nsz arcp contract afn double %5, %op.rdx234
-  %8 = fdiv reassoc nsz arcp contract afn double %i.mv, %op.rdx234
+  %7 = insertelement <2 x double> poison, double %op.rdx234, i64 0
+  %8 = shufflevector <2 x double> %7, <2 x double> poison, <2 x i32> zeroinitializer
+  %9 = insertelement <2 x double> poison, double %6, i64 0
+  %10 = insertelement <2 x double> %9, double %i.mv, i64 1
+  %11 = fdiv reassoc nsz arcp contract afn <2 x double> %10, %8 ; 2 uses
   %i.nh = fdiv reassoc nsz arcp contract afn double %i.mz, %op.rdx234
   %i.ni = insertelement <4 x double> poison, double %op.rdx234, i64 0
   %i.nj = shufflevector <4 x double> %i.ni, <4 x double> poison, <4 x i32> zeroinitializer
   %i.nk = fdiv reassoc nsz arcp contract afn <4 x double> %i.nf, %i.nj
+  %12 = extractelement <2 x double> %11, i64 0
+  %13 = extractelement <2 x double> %11, i64 1
   br label %gaussian_kernel.exit176.i.i.i
 
 gaussian_kernel.exit176.i.i.i:                    ; preds = %.lr.ph31.i171.preheader.i.i.i, %.lr.ph.i164.i.i.i
   %i.nl = phi double [ %i.nh, %.lr.ph31.i171.preheader.i.i.i ], [ %i.mz, %.lr.ph.i164.i.i.i ]
-  %i.nm = phi double [ %8, %.lr.ph31.i171.preheader.i.i.i ], [ %i.mv, %.lr.ph.i164.i.i.i ]
-  %i.nn = phi double [ %7, %.lr.ph31.i171.preheader.i.i.i ], [ %5, %.lr.ph.i164.i.i.i ]
+  %i.nm = phi double [ %13, %.lr.ph31.i171.preheader.i.i.i ], [ %i.mv, %.lr.ph.i164.i.i.i ]
+  %i.nn = phi double [ %12, %.lr.ph31.i171.preheader.i.i.i ], [ %6, %.lr.ph.i164.i.i.i ]
   %i.no = phi <4 x double> [ %i.nk, %.lr.ph31.i171.preheader.i.i.i ], [ %i.nf, %.lr.ph.i164.i.i.i ] ; 4 uses
   br i1 %.not153.i.i.i.i, label %._crit_edge141.i.i.i.i, label %.preheader137.lr.ph.split.us.i.i.i.i
 
@@ -454,11 +459,11 @@ bb.ap:                                            ; preds = %bb.ap, %bb.ao
   %i.ri = uitofp nsz nneg i32 %i.rh to double
   %.neg13.i.i.i = fsub reassoc nsz arcp contract afn double -3.000000e+00, %i.re
   %i.rj = fadd reassoc nsz arcp contract afn double %.neg13.i.i.i, %i.ri ; 5 uses
-  %9 = fmul reassoc nsz arcp contract afn double %i.rj, %i.rj
-  %i.rk = fmul reassoc nsz arcp contract afn double %9, f0xBFF5C7AE147AE147
-  %10 = tail call reassoc nsz arcp contract afn double @llvm.exp.f64(double %i.rk) ; 3 uses
-  %11 = fadd reassoc nsz arcp contract afn double %i.rj, 1.000000e+00 ; 2 uses
-  %i.rl = fmul reassoc nsz arcp contract afn double %11, %11
+  %14 = fadd reassoc nsz arcp contract afn double %i.rj, 1.000000e+00 ; 2 uses
+  %i.rk = fmul reassoc nsz arcp contract afn double %i.rj, %i.rj
+  %15 = fmul reassoc nsz arcp contract afn double %i.rk, f0xBFF5C7AE147AE147
+  %16 = tail call reassoc nsz arcp contract afn double @llvm.exp.f64(double %15) ; 3 uses
+  %i.rl = fmul reassoc nsz arcp contract afn double %14, %14
   %i.rm = fmul reassoc nsz arcp contract afn double %i.rl, f0xBFF5C7AE147AE147
   %i.rn = tail call reassoc nsz arcp contract afn double @llvm.exp.f64(double %i.rm) ; 3 uses
   %i.ro = fadd reassoc nsz arcp contract afn double %i.rj, 2.000000e+00 ; 2 uses
@@ -472,24 +477,29 @@ bb.ap:                                            ; preds = %bb.ap, %bb.ao
   %i.rw = fmul reassoc nsz arcp contract afn <4 x double> %i.rv, splat (double f0xBFF5C7AE147AE147)
   %i.rx = tail call reassoc nsz arcp contract afn <4 x double> @llvm.exp.v4f64(<4 x double> %i.rw) ; 3 uses
   %op.rdx = tail call reassoc nsz arcp contract afn double @llvm.vector.reduce.fadd.v4f64(double %i.rn, <4 x double> %i.rx)
-  %op.rdx230 = fadd reassoc nsz arcp contract afn double %10, %i.rr
-  %op.rdx231 = fadd reassoc nsz arcp contract afn double %op.rdx, %op.rdx230 ; 5 uses
+  %op.rdx230 = fadd reassoc nsz arcp contract afn double %16, %i.rr
+  %op.rdx231 = fadd reassoc nsz arcp contract afn double %op.rdx, %op.rdx230 ; 4 uses
   %i.ry = fcmp reassoc nsz arcp contract afn ult double %op.rdx231, 0.000000e+00
   br i1 %i.ry, label %gaussian_kernel.exit.i.i.i, label %.lr.ph31.i.preheader.i.i.i
 
 .lr.ph31.i.preheader.i.i.i:                       ; preds = %.lr.ph.i157.i.i.i
-  %12 = fdiv reassoc nsz arcp contract afn double %10, %op.rdx231
-  %13 = fdiv reassoc nsz arcp contract afn double %i.rn, %op.rdx231
+  %17 = insertelement <2 x double> poison, double %op.rdx231, i64 0
+  %18 = shufflevector <2 x double> %17, <2 x double> poison, <2 x i32> zeroinitializer
+  %19 = insertelement <2 x double> poison, double %16, i64 0
+  %20 = insertelement <2 x double> %19, double %i.rn, i64 1
+  %21 = fdiv reassoc nsz arcp contract afn <2 x double> %20, %18 ; 2 uses
   %i.rz = fdiv reassoc nsz arcp contract afn double %i.rr, %op.rdx231
   %i.sa = insertelement <4 x double> poison, double %op.rdx231, i64 0
   %i.sb = shufflevector <4 x double> %i.sa, <4 x double> poison, <4 x i32> zeroinitializer
   %i.sc = fdiv reassoc nsz arcp contract afn <4 x double> %i.rx, %i.sb
+  %22 = extractelement <2 x double> %21, i64 0
+  %23 = extractelement <2 x double> %21, i64 1
   br label %gaussian_kernel.exit.i.i.i
 
 gaussian_kernel.exit.i.i.i:                       ; preds = %.lr.ph31.i.preheader.i.i.i, %.lr.ph.i157.i.i.i
   %i.sd = phi double [ %i.rz, %.lr.ph31.i.preheader.i.i.i ], [ %i.rr, %.lr.ph.i157.i.i.i ]
-  %i.se = phi double [ %13, %.lr.ph31.i.preheader.i.i.i ], [ %i.rn, %.lr.ph.i157.i.i.i ]
-  %i.sf = phi double [ %12, %.lr.ph31.i.preheader.i.i.i ], [ %10, %.lr.ph.i157.i.i.i ]
+  %i.se = phi double [ %23, %.lr.ph31.i.preheader.i.i.i ], [ %i.rn, %.lr.ph.i157.i.i.i ]
+  %i.sf = phi double [ %22, %.lr.ph31.i.preheader.i.i.i ], [ %16, %.lr.ph.i157.i.i.i ]
   %i.sg = phi <4 x double> [ %i.sc, %.lr.ph31.i.preheader.i.i.i ], [ %i.rx, %.lr.ph.i157.i.i.i ] ; 4 uses
   br i1 %.not156.i.i.i.i, label %._crit_edge149.i.i.i.i, label %.preheader134.lr.ph.split.us.i.i.i.i
 

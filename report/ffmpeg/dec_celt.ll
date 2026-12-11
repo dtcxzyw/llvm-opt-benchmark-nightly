@@ -205,11 +205,11 @@ bb.a:
   %i.u = load float, ptr %i.t, align 4, !tbaa !20 ; 2 uses
   %i.v = sext i32 %i.q to i64
   %i.w = getelementptr inbounds [4 x i8], ptr %1, i64 %i.v
-  %i.x = load float, ptr %i.w, align 4, !tbaa !20 ; 2 uses
+  %i.x = load float, ptr %i.w, align 4, !tbaa !20 ; 3 uses
   %i.y = xor i32 %i.h, -1
   %i.z = sext i32 %i.y to i64
   %i.aa = getelementptr inbounds [4 x i8], ptr %1, i64 %i.z
-  %i.ab = load float, ptr %i.aa, align 4, !tbaa !20 ; 2 uses
+  %i.ab = load float, ptr %i.aa, align 4, !tbaa !20 ; 3 uses
   %i.ac = sub i32 -2, %i.h
   %i.ad = sext i32 %i.ac to i64
   %i.ae = getelementptr inbounds [4 x i8], ptr %1, i64 %i.ad
@@ -276,6 +276,12 @@ bb.a:
   br i1 %conflict.rdx128, label %scalar.ph.preheader, label %vector.ph
 
 scalar.ph.preheader:                              ; preds = %._crit_edge
+  %2 = insertelement <2 x float> poison, float %i.ab, i64 0
+  %3 = insertelement <2 x float> %2, float %i.af, i64 1
+  %4 = insertelement <2 x float> poison, float %i.x, i64 0
+  %5 = insertelement <2 x float> %4, float %i.ab, i64 1
+  %6 = insertelement <2 x float> poison, float %i.u, i64 0
+  %7 = insertelement <2 x float> %6, float %i.x, i64 1
   %i.bm = shufflevector <2 x float> %i.p, <2 x float> poison, <4 x i32> <i32 poison, i32 0, i32 1, i32 poison>
   %i.bn = insertelement <4 x float> %i.bm, float %i.b, i64 0
   br label %scalar.ph
@@ -363,16 +369,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
   %indvars.iv = phi i64 [ %indvars.iv.next, %scalar.ph ], [ 0, %scalar.ph.preheader ] ; 5 uses
-  %.06168 = phi float [ %.06267, %scalar.ph ], [ %i.af, %scalar.ph.preheader ]
-  %.06267 = phi float [ %.06366, %scalar.ph ], [ %i.ab, %scalar.ph.preheader ] ; 2 uses
-  %.06366 = phi float [ %.06465, %scalar.ph ], [ %i.x, %scalar.ph.preheader ] ; 2 uses
-  %.06465 = phi float [ %i.dn, %scalar.ph ], [ %i.u, %scalar.ph.preheader ] ; 2 uses
+  %8 = phi <2 x float> [ %9, %scalar.ph ], [ %3, %scalar.ph.preheader ]
+  %9 = phi <2 x float> [ %10, %scalar.ph ], [ %5, %scalar.ph.preheader ] ; 2 uses
+  %10 = phi <2 x float> [ %14, %scalar.ph ], [ %7, %scalar.ph.preheader ] ; 2 uses
   %i.di = getelementptr inbounds nuw [4 x i8], ptr @ff_celt_window2, i64 %indvars.iv
   %i.dj = load float, ptr %i.di, align 4, !tbaa !20 ; 2 uses
   %i.dk = sub nsw i64 %indvars.iv, %i.aj
   %i.dl = getelementptr [4 x i8], ptr %1, i64 %i.dk
   %i.dm = getelementptr i8, ptr %i.dl, i64 8
-  %i.dn = load float, ptr %i.dm, align 4, !tbaa !20 ; 2 uses
+  %i.dn = load float, ptr %i.dm, align 4, !tbaa !20
   %i.do = fpext nsz float %i.dj to double
   %i.dp = fsub nsz double 1.000000e+00, %i.do     ; 3 uses
   %i.dq = fmul nsz double %i.dp, %i.ag
@@ -394,17 +399,15 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.eg = tail call nsz double @llvm.fmuladd.f64(double %i.dq, double %i.du, double %i.ef)
   %i.eh = extractelement <2 x double> %i.ed, i64 1
   %i.ei = tail call nsz double @llvm.fmuladd.f64(double %i.dx, double %i.eh, double %i.eg)
-  %2 = fadd nsz float %.06465, %.06267
-  %3 = fadd nsz float %.06168, %i.dn
+  %11 = insertelement <2 x float> %10, float %i.dn, i64 1 ; 2 uses
+  %12 = fadd nsz <2 x float> %8, %11
   %i.ej = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %indvars.iv ; 2 uses
   %i.ek = insertelement <4 x float> poison, float %i.dj, i64 0
   %i.el = shufflevector <4 x float> %i.ek, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 poison>
   %i.em = fmul nsz <4 x float> %i.el, %i.bn
   %i.en = load float, ptr %i.ej, align 4, !tbaa !20
-  %4 = insertelement <4 x float> poison, float %.06366, i64 0
-  %5 = insertelement <4 x float> %4, float %2, i64 1
-  %6 = insertelement <4 x float> %5, float %3, i64 2
-  %i.eo = fmul <4 x float> %6, %i.em
+  %13 = shufflevector <2 x float> %9, <2 x float> %12, <4 x i32> <i32 0, i32 2, i32 3, i32 poison>
+  %i.eo = fmul <4 x float> %13, %i.em
   %i.ep = insertelement <4 x float> %i.eo, float %i.en, i64 3
   %i.eq = fpext nsz <4 x float> %i.ep to <4 x double> ; 4 uses
   %i.er = extractelement <4 x double> %i.eq, i64 0
@@ -419,6 +422,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   store float %i.ez, ptr %i.ej, align 4, !tbaa !20
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 120
+  %14 = shufflevector <2 x float> %11, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   br i1 %exitcond.not, label %.loopexit, label %scalar.ph, !llvm.loop !122
 
 .loopexit:                                        ; preds = %vector.body, %scalar.ph, %bb.a

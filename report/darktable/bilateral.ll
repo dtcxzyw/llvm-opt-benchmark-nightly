@@ -32,8 +32,8 @@ define void @dt_bilateral_grid_size(ptr nofree noundef writeonly captures(none) 
 bb.a:
   %i.a = fcmp reassoc nsz arcp contract afn olt float %4, 5.000000e-01
   %spec.store.select = select i1 %i.a, float 5.000000e-01, float %4
-  %i.b = insertelement <2 x i32> poison, i32 %1, i64 0
-  %i.c = insertelement <2 x i32> %i.b, i32 %2, i64 1
+  %i.b = insertelement <2 x i32> poison, i32 %2, i64 0
+  %i.c = insertelement <2 x i32> %i.b, i32 %1, i64 1
   %i.d = sitofp reassoc nsz arcp contract afn <2 x i32> %i.c to <2 x float> ; 3 uses
   %i.e = fdiv reassoc nsz arcp contract afn float %3, %5
   %i.f = tail call reassoc nsz arcp contract afn float @llvm.round.f32(float %i.e)
@@ -52,8 +52,8 @@ bb.a:
   %i.s = fdiv reassoc nsz arcp contract afn <2 x float> %i.d, %i.r ; 2 uses
   %i.t = extractelement <2 x float> %i.s, i64 0   ; 2 uses
   %i.u = extractelement <2 x float> %i.s, i64 1   ; 2 uses
-  %i.v = fcmp reassoc nsz arcp contract afn ogt float %i.u, %i.t
-  %. = select reassoc nsz arcp contract afn i1 %i.v, float %i.u, float %i.t ; 2 uses
+  %i.v = fcmp reassoc nsz arcp contract afn ogt float %i.t, %i.u
+  %. = select reassoc nsz arcp contract afn i1 %i.v, float %i.t, float %i.u ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 44
   store float %., ptr %i.w, align 4, !tbaa !16
   %i.x = fdiv reassoc nsz arcp contract afn float %3, %i.j ; 2 uses
@@ -65,7 +65,8 @@ bb.a:
   %i.ac = fdiv reassoc nsz arcp contract afn <2 x float> splat (float 1.000000e+00), %i.ab ; 3 uses
   store <2 x float> %i.ac, ptr %i.z, align 4, !tbaa !18
   %i.ad = shufflevector <2 x float> %i.ac, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.ae = fmul reassoc nsz arcp contract afn <2 x float> %i.ad, %i.d
+  %6 = shufflevector <2 x float> %i.d, <2 x float> poison, <2 x i32> <i32 1, i32 0>
+  %i.ae = fmul reassoc nsz arcp contract afn <2 x float> %i.ad, %6
   %i.af = tail call reassoc nsz arcp contract afn <2 x float> @llvm.ceil.v2f32(<2 x float> %i.ae)
   %i.ag = fptosi <2 x float> %i.af to <2 x i32>
   %i.ah = add nsw <2 x i32> %i.ag, splat (i32 1)

@@ -202,21 +202,26 @@ vec.epilog.scalar.ph2043:                         ; preds = %vec.epilog.scalar.p
   %i.ff = sext i32 %i.v to i64                    ; 3 uses
   %i.fg = getelementptr inbounds [8 x i8], ptr %i.h, i64 %i.ff
   %i.fh = load double, ptr %i.fg, align 8, !tbaa !86 ; 2 uses
-  %8 = fmul double %i.fh, %i.fh                   ; 4 uses
   %i.fi = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.ff
   %i.fj = load double, ptr %i.fi, align 8, !tbaa !86
-  %9 = fdiv double %8, %i.fj
-  %10 = fadd double %i.fe, %9
-  %11 = sext i32 %i.s to i64                      ; 3 uses
-  %i.fk = getelementptr inbounds [8 x i8], ptr %i.h, i64 %11
-  %i.fl = load double, ptr %i.fk, align 8, !tbaa !86 ; 6 uses
-  %i.fm = fmul double %i.fl, %i.fl                ; 4 uses
-  %12 = getelementptr inbounds [8 x i8], ptr %i.g, i64 %11
-  %13 = load double, ptr %12, align 8, !tbaa !86
-  %14 = fdiv double %i.fm, %13
-  %i.fn = fadd double %10, %14
+  %8 = sext i32 %i.s to i64                       ; 3 uses
+  %9 = getelementptr inbounds [8 x i8], ptr %i.h, i64 %8
+  %10 = load double, ptr %9, align 8, !tbaa !86   ; 6 uses
+  %i.fk = getelementptr inbounds [8 x i8], ptr %i.g, i64 %8
+  %i.fl = load double, ptr %i.fk, align 8, !tbaa !86
+  %11 = fmul double %i.fh, %i.fh                  ; 4 uses
+  %i.fm = fmul double %10, %10                    ; 4 uses
+  %12 = insertelement <2 x double> poison, double %11, i64 0
+  %13 = insertelement <2 x double> %12, double %i.fm, i64 1
+  %14 = insertelement <2 x double> poison, double %i.fj, i64 0
+  %15 = insertelement <2 x double> %14, double %i.fl, i64 1
+  %16 = fdiv <2 x double> %13, %15                ; 2 uses
+  %17 = extractelement <2 x double> %16, i64 0
+  %18 = fadd double %i.fe, %17
+  %19 = extractelement <2 x double> %16, i64 1
+  %i.fn = fadd double %18, %19
   %i.fo = fcmp ugt double %i.fn, 0.000000e+00
-  %i.fp = getelementptr inbounds [8 x i8], ptr %i.i, i64 %11
+  %i.fp = getelementptr inbounds [8 x i8], ptr %i.i, i64 %8
   %i.fq = load double, ptr %i.fp, align 8, !tbaa !86
   %i.fr = getelementptr inbounds [8 x i8], ptr %i.i, i64 %i.ff
   %i.fs = load double, ptr %i.fr, align 8, !tbaa !86
@@ -226,16 +231,21 @@ vec.epilog.scalar.ph2043:                         ; preds = %vec.epilog.scalar.p
 bb.f:                                             ; preds = %._crit_edge1466
   %i.fu = load double, ptr %5, align 8, !tbaa !86 ; 6 uses
   %i.fv = fadd double %i.ft, %i.fu
-  %15 = fdiv double %8, %i.fv
-  %16 = fdiv double %i.fm, %i.fu
-  %17 = fadd double %16, %15
-  %i.fw = fcmp ugt double %i.fe, %17
+  %20 = insertelement <2 x double> poison, double %i.fm, i64 0
+  %21 = insertelement <2 x double> %20, double %11, i64 1
+  %22 = insertelement <2 x double> poison, double %i.fu, i64 0
+  %23 = insertelement <2 x double> %22, double %i.fv, i64 1
+  %24 = fdiv <2 x double> %21, %23                ; 2 uses
+  %shift = shufflevector <2 x double> %24, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %foldExtExtBinop = fadd <2 x double> %24, %shift
+  %25 = extractelement <2 x double> %foldExtExtBinop, i64 0
+  %i.fw = fcmp ugt double %i.fe, %25
   br i1 %i.fw, label %bb.g, label %bb.m
 
 bb.g:                                             ; preds = %bb.f
   %i.fx = fneg double %i.fe
-  %i.fy = tail call double @llvm.fmuladd.f64(double %i.fx, double %i.ft, double %8)
-  %i.fz = tail call double @llvm.fmuladd.f64(double %i.fl, double %i.fl, double %i.fy) ; 7 uses
+  %i.fy = tail call double @llvm.fmuladd.f64(double %i.fx, double %i.ft, double %11)
+  %i.fz = tail call double @llvm.fmuladd.f64(double %10, double %10, double %i.fy) ; 7 uses
   %i.ga = fmul double %i.fm, %i.ft                ; 3 uses
   %i.gb = fcmp olt double %i.fz, 0.000000e+00
   br i1 %i.gb, label %bb.h, label %bb.i
@@ -262,8 +272,8 @@ bb.i:                                             ; preds = %bb.g
 
 bb.j:                                             ; preds = %._crit_edge1466
   %i.gq = fneg double %i.fe
-  %i.gr = tail call double @llvm.fmuladd.f64(double %i.gq, double %i.ft, double %8)
-  %i.gs = tail call double @llvm.fmuladd.f64(double %i.fl, double %i.fl, double %i.gr) ; 7 uses
+  %i.gr = tail call double @llvm.fmuladd.f64(double %i.gq, double %i.ft, double %11)
+  %i.gs = tail call double @llvm.fmuladd.f64(double %10, double %10, double %i.gr) ; 7 uses
   %i.gt = fmul double %i.fm, %i.ft                ; 3 uses
   %i.gu = fcmp olt double %i.gs, 0.000000e+00
   br i1 %i.gu, label %bb.k, label %bb.l
@@ -666,26 +676,31 @@ begin_hunk_1_@dlaed4_:bb.a
   %i.aha = fadd double %i.agz, %.01182.lcssa      ; 9 uses
   %i.ahb = getelementptr inbounds [8 x i8], ptr %i.h, i64 %i.yx
   %i.ahc = load double, ptr %i.ahb, align 8, !tbaa !86 ; 4 uses
-  %18 = fmul double %i.ahc, %i.ahc                ; 3 uses
   %i.ahd = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.yx
   %i.ahe = load double, ptr %i.ahd, align 8, !tbaa !86
-  %19 = fdiv double %18, %i.ahe
-  %20 = fadd double %i.aha, %19
-  %i.ahf = getelementptr inbounds [8 x i8], ptr %i.h, i64 %i.yu ; 5 uses
-  %i.ahg = load double, ptr %i.ahf, align 8, !tbaa !86 ; 6 uses
-  %i.ahh = fmul double %i.ahg, %i.ahg             ; 2 uses
-  %21 = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.yu ; 6 uses
-  %22 = load double, ptr %21, align 8, !tbaa !86
-  %23 = fdiv double %i.ahh, %22
-  %i.ahi = fadd double %20, %23
+  %26 = getelementptr inbounds [8 x i8], ptr %i.h, i64 %i.yu ; 5 uses
+  %27 = load double, ptr %26, align 8, !tbaa !86  ; 6 uses
+  %i.ahf = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.yu ; 6 uses
+  %i.ahg = load double, ptr %i.ahf, align 8, !tbaa !86
+  %28 = fmul double %i.ahc, %i.ahc                ; 3 uses
+  %i.ahh = fmul double %27, %27                   ; 2 uses
+  %29 = insertelement <2 x double> poison, double %28, i64 0
+  %30 = insertelement <2 x double> %29, double %i.ahh, i64 1
+  %31 = insertelement <2 x double> poison, double %i.ahe, i64 0
+  %32 = insertelement <2 x double> %31, double %i.ahg, i64 1
+  %33 = fdiv <2 x double> %30, %32                ; 2 uses
+  %34 = extractelement <2 x double> %33, i64 0
+  %35 = fadd double %i.aha, %34
+  %36 = extractelement <2 x double> %33, i64 1
+  %i.ahi = fadd double %35, %36
   %i.ahj = fcmp ule double %i.ahi, 0.000000e+00   ; 6 uses
   br i1 %i.ahj, label %bb.al, label %bb.ai
 
 bb.ai:                                            ; preds = %._crit_edge1356
   store i32 1, ptr %i.e, align 4, !tbaa !84
-  %i.ahk = tail call double @llvm.fmuladd.f64(double %i.aha, double %i.za, double %18)
-  %i.ahl = tail call double @llvm.fmuladd.f64(double %i.ahg, double %i.ahg, double %i.ahk) ; 7 uses
-  %i.ahm = fmul double %i.za, %18                 ; 3 uses
+  %i.ahk = tail call double @llvm.fmuladd.f64(double %i.aha, double %i.za, double %28)
+  %i.ahl = tail call double @llvm.fmuladd.f64(double %27, double %27, double %i.ahk) ; 7 uses
+  %i.ahm = fmul double %i.za, %28                 ; 3 uses
   %i.ahn = fcmp ogt double %i.ahl, 0.000000e+00
   br i1 %i.ahn, label %bb.aj, label %bb.ak
 
@@ -722,8 +737,8 @@ bb.al:                                            ; preds = %._crit_edge1356
   %i.aik = fneg double %i.ahc
   %i.ail = fmul double %i.ahc, %i.aik
   %i.aim = tail call double @llvm.fmuladd.f64(double %i.aha, double %i.za, double %i.ail)
-  %i.ain = fneg double %i.ahg
-  %i.aio = tail call double @llvm.fmuladd.f64(double %i.ain, double %i.ahg, double %i.aim) ; 7 uses
+  %i.ain = fneg double %27
+  %i.aio = tail call double @llvm.fmuladd.f64(double %i.ain, double %27, double %i.aim) ; 7 uses
   %i.aip = fmul double %i.za, %i.ahh              ; 3 uses
   %i.aiq = fcmp olt double %i.aio, 0.000000e+00
   br i1 %i.aiq, label %bb.am, label %bb.an
@@ -1126,7 +1141,7 @@ bb.aw:                                            ; preds = %bb.av
   %i.aul = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.aui
   %i.aum = load double, ptr %i.aul, align 8, !tbaa !86 ; 2 uses
   %i.aun = fdiv double %i.auk, %i.aum             ; 2 uses
-  %i.auo = load double, ptr %21, align 8, !tbaa !86 ; 2 uses
+  %i.auo = load double, ptr %i.ahf, align 8, !tbaa !86 ; 2 uses
   %i.aup = fneg double %i.auo
   %i.auq = tail call double @llvm.fmuladd.f64(double %i.aup, double %i.atc, double %i.ate)
   %i.aur = getelementptr inbounds [8 x i8], ptr %i.i, i64 %i.aui
@@ -1139,8 +1154,8 @@ bb.aw:                                            ; preds = %bb.av
   br label %bb.ay
 
 bb.ax:                                            ; preds = %bb.av
-  %i.auy = load double, ptr %i.ahf, align 8, !tbaa !86
-  %i.auz = load double, ptr %21, align 8, !tbaa !86 ; 2 uses
+  %i.auy = load double, ptr %26, align 8, !tbaa !86
+  %i.auz = load double, ptr %i.ahf, align 8, !tbaa !86 ; 2 uses
   %i.ava = fdiv double %i.auy, %i.auz             ; 2 uses
   %i.avb = sext i32 %i.ape to i64                 ; 3 uses
   %i.avc = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.avb
@@ -1186,7 +1201,7 @@ bb.bb:                                            ; preds = %bb.ba
   br label %bb.bd
 
 bb.bc:                                            ; preds = %bb.ba
-  %i.awc = load double, ptr %i.ahf, align 8, !tbaa !86 ; 2 uses
+  %i.awc = load double, ptr %26, align 8, !tbaa !86 ; 2 uses
   %i.awd = fmul double %i.avo, %i.avo
   %i.awe = fmul double %i.atb, %i.awd
   %i.awf = tail call double @llvm.fmuladd.f64(double %i.awc, double %i.awc, double %i.awe)
@@ -1589,7 +1604,7 @@ bb.bz:                                            ; preds = %bb.by
   %i.bfl = getelementptr inbounds [8 x i8], ptr %i.g, i64 %i.bfi
   %i.bfm = load double, ptr %i.bfl, align 8, !tbaa !86 ; 2 uses
   %i.bfn = fdiv double %i.bfk, %i.bfm             ; 2 uses
-  %i.bfo = load double, ptr %21, align 8, !tbaa !86 ; 2 uses
+  %i.bfo = load double, ptr %i.ahf, align 8, !tbaa !86 ; 2 uses
   %i.bfp = fneg double %i.bfo
   %i.bfq = call double @llvm.fmuladd.f64(double %i.bfp, double %.011961447, double %i.bep)
   %i.bfr = getelementptr inbounds [8 x i8], ptr %i.i, i64 %i.bfi
@@ -1603,8 +1618,8 @@ bb.bz:                                            ; preds = %bb.by
   br label %bb.cc
 
 bb.ca:                                            ; preds = %bb.by
-  %i.bfy = load double, ptr %i.ahf, align 8, !tbaa !86
-  %i.bfz = load double, ptr %21, align 8, !tbaa !86 ; 2 uses
+  %i.bfy = load double, ptr %26, align 8, !tbaa !86
+  %i.bfz = load double, ptr %i.ahf, align 8, !tbaa !86 ; 2 uses
   %i.bga = fdiv double %i.bfy, %i.bfz             ; 2 uses
   %i.bgb = load i32, ptr %1, align 4, !tbaa !84
   %i.bgc = sext i32 %i.bgb to i64                 ; 3 uses
@@ -1636,7 +1651,7 @@ bb.cb:                                            ; preds = %bb.bx
   %i.bgv = load double, ptr %i.bgu, align 8, !tbaa !86 ; 2 uses
   %i.bgw = fneg double %i.bgv
   %i.bgx = call double @llvm.fmuladd.f64(double %i.bgw, double %.71239, double %i.bep)
-  %i.bgy = load double, ptr %21, align 8, !tbaa !86 ; 2 uses
+  %i.bgy = load double, ptr %i.ahf, align 8, !tbaa !86 ; 2 uses
   %i.bgz = fneg double %i.bgy
   %i.bha = call double @llvm.fmuladd.f64(double %i.bgz, double %.41246, double %i.bgx) ; 2 uses
   store double %i.bha, ptr %i.a, align 8, !tbaa !86
@@ -1680,7 +1695,7 @@ bb.cg:                                            ; preds = %bb.cf
   br label %bb.cj
 
 bb.ch:                                            ; preds = %bb.cf
-  %i.bht = load double, ptr %i.ahf, align 8, !tbaa !86 ; 2 uses
+  %i.bht = load double, ptr %26, align 8, !tbaa !86 ; 2 uses
   %i.bhu = fmul double %i.bhe, %i.bhe
   %i.bhv = fadd double %.51247, %.81240
   %i.bhw = fmul double %i.bhv, %i.bhu

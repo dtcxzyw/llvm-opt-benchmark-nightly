@@ -204,7 +204,7 @@ bb.a:
   %7 = alloca %struct.timeval, align 8            ; 5 uses
   %8 = alloca %struct.dt_times_t, align 8         ; 5 uses
   %9 = alloca %struct.dt_histogram_roi_t, align 4 ; 6 uses
-  %i.a = alloca [4 x float], align 16             ; 5 uses
+  %i.a = alloca [4 x float], align 16             ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #10
   %i.b = load i32, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 8), align 8, !tbaa !77
   %i.c = and i32 %i.b, 16
@@ -349,7 +349,7 @@ bb.r:                                             ; preds = %bb.q
   br i1 %or.cond, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
-  %i.bi = icmp eq i32 %i.bh, 1                    ; 3 uses
+  %i.bi = icmp eq i32 %i.bh, 1                    ; 4 uses
   %i.bj = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 64), align 8, !tbaa !116
   %i.bk = select i1 %i.bi, i32 2, i32 1
   %.idx = select i1 %i.bi, i64 8, i64 0
@@ -359,17 +359,22 @@ bb.s:                                             ; preds = %bb.r
   %i.bn = insertelement <2 x i32> %i.bm, i32 %3, i64 1
   %i.bo = sitofp reassoc nsz arcp contract afn <2 x i32> %i.bn to <2 x float> ; 7 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %i.bq = load <2 x float>, ptr %i.a, align 16, !tbaa !172 ; 2 uses
+  %10 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
+  %i.bq = load <2 x float>, ptr %i.a, align 16, !tbaa !172 ; 3 uses
   %i.br = fmul reassoc nsz arcp contract afn <2 x float> %i.bq, %i.bo ; 2 uses
   %i.bs = fcmp reassoc nsz arcp contract afn olt <2 x float> %i.br, zeroinitializer
   %i.bt = select <2 x i1> %i.bs, <2 x float> zeroinitializer, <2 x float> %i.br ; 2 uses
   %i.bu = fcmp reassoc nsz arcp contract afn ogt <2 x float> %i.bt, %i.bo
   %i.bv = select <2 x i1> %i.bu, <2 x float> %i.bo, <2 x float> %i.bt
-  %10 = load <2 x float>, ptr %i.bp, align 8
-  %11 = insertelement <2 x i1> poison, i1 %i.bi, i64 0
-  %12 = shufflevector <2 x i1> %11, <2 x i1> poison, <2 x i32> zeroinitializer
-  %13 = select <2 x i1> %12, <2 x float> %10, <2 x float> %i.bq
-  %i.bw = fmul reassoc nsz arcp contract afn <2 x float> %13, %i.bo ; 2 uses
+  %11 = load float, ptr %i.bp, align 8
+  %12 = extractelement <2 x float> %i.bq, i64 0
+  %13 = select reassoc nsz arcp contract afn i1 %i.bi, float %11, float %12
+  %14 = load float, ptr %10, align 4
+  %15 = extractelement <2 x float> %i.bq, i64 1
+  %16 = select reassoc nsz arcp contract afn i1 %i.bi, float %14, float %15
+  %17 = insertelement <2 x float> poison, float %13, i64 0
+  %18 = insertelement <2 x float> %17, float %16, i64 1
+  %i.bw = fmul reassoc nsz arcp contract afn <2 x float> %18, %i.bo ; 2 uses
   %i.bx = fcmp reassoc nsz arcp contract afn olt <2 x float> %i.bw, zeroinitializer
   %i.by = select <2 x i1> %i.bx, <2 x float> zeroinitializer, <2 x float> %i.bw ; 2 uses
   %i.bz = fcmp reassoc nsz arcp contract afn ogt <2 x float> %i.by, %i.bo

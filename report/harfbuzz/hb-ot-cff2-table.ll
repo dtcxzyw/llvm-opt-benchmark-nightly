@@ -205,22 +205,21 @@ _ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit82: ; preds = %bb.a
   %i.af = bitcast i64 %i.aa to double
   %i.ag = bitcast i64 %i.aa to double
   %i.ah = bitcast i64 %i.aa to double
+  %2 = insertelement <2 x double> poison, double %.sroa.0196.0.copyload, i64 0
+  %3 = insertelement <2 x double> %2, double %i.r, i64 1
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110
   %i.ai = phi i32 [ 12, %.lr.ph ], [ %i.dz, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 3 uses
   %.0247 = phi i32 [ 4, %.lr.ph ], [ %i.ai, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 9 uses
-  %.sroa.0.0246 = phi double [ %i.y, %.lr.ph ], [ %i.dy, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 3 uses
-  %.sroa.0179.0245.a = phi double [ %i.v, %.lr.ph ], [ %i.ds, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ]
-  %.sroa.17.0244.a = phi double [ %i.w, %.lr.ph ], [ %i.dt, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 3 uses
-  %.sroa.0196.0243 = phi double [ %.sroa.0196.0.copyload, %.lr.ph ], [ %i.bt, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ]
-  %.sroa.13.0242 = phi double [ %i.r, %.lr.ph ], [ %i.dj, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ]
+  %.sroa.0179.0245.a = phi double [ %i.y, %.lr.ph ], [ %i.dy, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 3 uses
+  %.sroa.17.0244.a = phi double [ %i.v, %.lr.ph ], [ %i.ds, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ]
+  %.sroa.0196.0243 = phi double [ %i.w, %.lr.ph ], [ %i.dt, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 3 uses
+  %4 = phi <2 x double> [ %3, %.lr.ph ], [ %12, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ]
   %i.aj = load ptr, ptr %1, align 8, !tbaa !146   ; 5 uses
-  %i.ak = load ptr, ptr %i.z, align 8, !tbaa !147 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.ak, i64 80
-  %3 = load float, ptr %2, align 8, !tbaa !180    ; 3 uses
-  %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 84
-  %4 = load float, ptr %i.al, align 4, !tbaa !181 ; 2 uses
+  %i.ak = load ptr, ptr %i.z, align 8, !tbaa !147
+  %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 80
+  %5 = load <2 x float>, ptr %i.al, align 8, !tbaa !135 ; 3 uses
   %i.am = load ptr, ptr %i.aj, align 8, !tbaa !163 ; 4 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !164 ; 2 uses
@@ -248,23 +247,25 @@ bb.d:                                             ; preds = %_ZN15hb_draw_funcs_
 
 _ZN22cff2_path_procs_path_t5curveERN3CFF20cff2_cs_interp_env_tINS0_8number_tEEER17cff2_path_param_tRKNS0_7point_tES9_S9_.exit: ; preds = %_ZN15hb_draw_funcs_t8cubic_toEPvR15hb_draw_state_tffffff.exit.i.i, %bb.d
   %i.ax = phi ptr [ %i.aw, %bb.d ], [ null, %_ZN15hb_draw_funcs_t8cubic_toEPvR15hb_draw_state_tffffff.exit.i.i ]
-  %i.ay = fptrunc double %.sroa.17.0244.a to float ; 2 uses
-  %i.az = fmul float %4, %i.ay                    ; 3 uses
-  %i.ba = fptrunc double %.sroa.0.0246 to float
-  %i.bb = fmul float %3, %i.ba                    ; 2 uses
-  %i.bc = fptrunc double %.sroa.0179.0245.a to float
-  %i.bd = fmul float %3, %i.bc
-  %5 = fptrunc double %.sroa.13.0242 to float
-  %6 = fmul float %4, %5
-  %7 = fptrunc double %.sroa.0196.0243 to float
-  %8 = fmul float %3, %7
-  tail call void %i.as(ptr noundef nonnull align 8 dereferenceable(72) %i.am, ptr noundef %i.ao, ptr noundef nonnull align 4 dereferenceable(48) %i.ap, float noundef %8, float noundef %6, float noundef %i.bd, float noundef %i.az, float noundef %i.bb, float noundef %i.az, ptr noundef %i.ax) #6, !inline_history !4
+  %i.ay = fptrunc double %.sroa.0196.0243 to float ; 2 uses
+  %6 = extractelement <2 x float> %5, i64 1
+  %i.az = fmul float %6, %i.ay                    ; 3 uses
+  %i.ba = fptrunc double %.sroa.0179.0245.a to float
+  %7 = extractelement <2 x float> %5, i64 0       ; 2 uses
+  %i.bb = fmul float %7, %i.ba                    ; 2 uses
+  %i.bc = fptrunc double %.sroa.17.0244.a to float
+  %i.bd = fmul float %7, %i.bc
+  %8 = fptrunc <2 x double> %4 to <2 x float>
+  %9 = fmul <2 x float> %5, %8                    ; 2 uses
+  %10 = extractelement <2 x float> %9, i64 0
+  %11 = extractelement <2 x float> %9, i64 1
+  tail call void %i.as(ptr noundef nonnull align 8 dereferenceable(72) %i.am, ptr noundef %i.ao, ptr noundef nonnull align 4 dereferenceable(48) %i.ap, float noundef %10, float noundef %11, float noundef %i.bd, float noundef %i.az, float noundef %i.bb, float noundef %i.az, ptr noundef %i.ax) #6, !inline_history !4
   %i.be = getelementptr inbounds nuw i8, ptr %i.aj, i64 28
   store float %i.bb, ptr %i.be, align 4, !tbaa !167
   %i.bf = getelementptr inbounds nuw i8, ptr %i.aj, i64 32
   store float %i.az, ptr %i.bf, align 8, !tbaa !169
-  store double %.sroa.0.0246, ptr %i.p, align 8, !tbaa !153
-  store double %.sroa.17.0244.a, ptr %.sroa.13.0..sroa_idx, align 8, !tbaa !153
+  store double %.sroa.0179.0245.a, ptr %i.p, align 8, !tbaa !153
+  store double %.sroa.0196.0243, ptr %.sroa.13.0..sroa_idx, align 8, !tbaa !153
   %i.bg = load i32, ptr %i.b, align 4, !tbaa !148 ; 4 uses
   %.not.i.i83 = icmp ult i32 %.0247, %i.bg
   br i1 %.not.i.i83, label %bb.f, label %bb.e, !prof !69
@@ -282,7 +283,7 @@ bb.f:                                             ; preds = %_ZN22cff2_path_proc
 
 _ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit85: ; preds = %bb.e, %bb.f
   %i.bj = phi double [ %i.ac, %bb.e ], [ %.pre266, %bb.f ]
-  %i.bk = fadd double %.sroa.0.0246, %i.bj        ; 2 uses
+  %i.bk = fadd double %.sroa.0179.0245.a, %i.bj   ; 2 uses
   %i.bl = or disjoint i32 %.0247, 1               ; 2 uses
   %.not.i.i86 = icmp ult i32 %i.bl, %i.bg
   br i1 %.not.i.i86, label %bb.h, label %bb.g, !prof !69
@@ -317,8 +318,8 @@ bb.j:                                             ; preds = %_ZN3CFF20cff2_cs_in
 _ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit91: ; preds = %bb.i, %bb.j
   %i.br = phi double [ %i.ad, %bb.i ], [ %.pre267, %bb.j ]
   %i.bs = load double, ptr %.0.i.i87, align 8, !tbaa !100
-  %i.bt = fadd double %i.bk, %i.bs                ; 5 uses
-  %i.bu = fadd double %.sroa.17.0244.a, %i.br     ; 2 uses
+  %i.bt = fadd double %i.bk, %i.bs                ; 4 uses
+  %i.bu = fadd double %.sroa.0196.0243, %i.br     ; 2 uses
   %i.bv = or disjoint i32 %.0247, 3               ; 2 uses
   %.not.i.i92 = icmp ult i32 %i.bv, %i.bg
   br i1 %.not.i.i92, label %bb.l, label %bb.k, !prof !69
@@ -368,7 +369,7 @@ bb.n:                                             ; preds = %_ZN15hb_draw_funcs_
 
 _ZN22cff2_path_procs_path_t5curveERN3CFF20cff2_cs_interp_env_tINS0_8number_tEEER17cff2_path_param_tRKNS0_7point_tES9_S9_.exit98: ; preds = %_ZN15hb_draw_funcs_t8cubic_toEPvR15hb_draw_state_tffffff.exit.i.i96, %bb.n
   %i.cp = phi ptr [ %i.co, %bb.n ], [ null, %_ZN15hb_draw_funcs_t8cubic_toEPvR15hb_draw_state_tffffff.exit.i.i96 ]
-  %i.cq = insertelement <2 x double> poison, double %i.bt, i64 0
+  %i.cq = insertelement <2 x double> poison, double %i.bt, i64 0 ; 2 uses
   %i.cr = insertelement <2 x double> %i.cq, double %i.bz, i64 1
   %i.cs = fptrunc <2 x double> %i.cr to <2 x float>
   %i.ct = fptrunc double %i.bu to float
@@ -461,6 +462,7 @@ _ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110: ; preds = %bb.u
   %i.dy = fadd double %i.ds, %i.dx                ; 2 uses
   %i.dz = add i32 %i.ai, 8                        ; 2 uses
   %.not73 = icmp ugt i32 %i.dz, %i.df
+  %12 = insertelement <2 x double> %i.cq, double %i.dj, i64 1
   br i1 %.not73, label %._crit_edge, label %bb.b, !llvm.loop !240
 
 ._crit_edge:                                      ; preds = %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit82
@@ -863,22 +865,21 @@ _ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit82: ; preds = %bb.a
   %i.af = bitcast i64 %i.aa to double
   %i.ag = bitcast i64 %i.aa to double
   %i.ah = bitcast i64 %i.aa to double
+  %2 = insertelement <2 x double> poison, double %i.r, i64 0
+  %3 = insertelement <2 x double> %2, double %.sroa.15.0.copyload, i64 1
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110
   %i.ai = phi i32 [ 12, %.lr.ph ], [ %i.dz, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 3 uses
   %.0246 = phi i32 [ 4, %.lr.ph ], [ %i.ai, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 9 uses
-  %.sroa.16.0245 = phi double [ %i.y, %.lr.ph ], [ %i.dy, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 3 uses
-  %.sroa.0179.0244.a = phi double [ %i.v, %.lr.ph ], [ %i.ds, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 3 uses
-  %.sroa.17.0243.a = phi double [ %i.w, %.lr.ph ], [ %i.dt, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ]
-  %.sroa.0196.0242 = phi double [ %i.r, %.lr.ph ], [ %i.dj, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ]
-  %.sroa.15.0241 = phi double [ %.sroa.15.0.copyload, %.lr.ph ], [ %i.bu, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ]
+  %.sroa.0179.0244.a = phi double [ %i.y, %.lr.ph ], [ %i.dy, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 3 uses
+  %.sroa.17.0243.a = phi double [ %i.v, %.lr.ph ], [ %i.ds, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ] ; 3 uses
+  %.sroa.0196.0242 = phi double [ %i.w, %.lr.ph ], [ %i.dt, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ]
+  %4 = phi <2 x double> [ %3, %.lr.ph ], [ %13, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110 ]
   %i.aj = load ptr, ptr %1, align 8, !tbaa !146   ; 5 uses
-  %i.ak = load ptr, ptr %i.z, align 8, !tbaa !147 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.ak, i64 80
-  %3 = load float, ptr %2, align 8, !tbaa !180    ; 2 uses
-  %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 84
-  %4 = load float, ptr %i.al, align 4, !tbaa !181 ; 3 uses
+  %i.ak = load ptr, ptr %i.z, align 8, !tbaa !147
+  %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 80
+  %5 = load <2 x float>, ptr %i.al, align 8, !tbaa !135 ; 3 uses
   %i.am = load ptr, ptr %i.aj, align 8, !tbaa !163 ; 4 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !164 ; 2 uses
@@ -906,23 +907,25 @@ bb.d:                                             ; preds = %_ZN15hb_draw_funcs_
 
 _ZN22cff2_path_procs_path_t5curveERN3CFF20cff2_cs_interp_env_tINS0_8number_tEEER17cff2_path_param_tRKNS0_7point_tES9_S9_.exit: ; preds = %_ZN15hb_draw_funcs_t8cubic_toEPvR15hb_draw_state_tffffff.exit.i.i, %bb.d
   %i.ax = phi ptr [ %i.aw, %bb.d ], [ null, %_ZN15hb_draw_funcs_t8cubic_toEPvR15hb_draw_state_tffffff.exit.i.i ]
-  %i.ay = fptrunc double %.sroa.16.0245 to float
-  %i.az = fmul float %4, %i.ay                    ; 2 uses
-  %i.ba = fptrunc double %.sroa.0179.0244.a to float ; 2 uses
-  %i.bb = fmul float %3, %i.ba                    ; 3 uses
-  %i.bc = fptrunc double %.sroa.17.0243.a to float
-  %i.bd = fmul float %4, %i.bc
-  %5 = fptrunc double %.sroa.15.0241 to float
-  %6 = fmul float %4, %5
-  %7 = fptrunc double %.sroa.0196.0242 to float
-  %8 = fmul float %3, %7
-  tail call void %i.as(ptr noundef nonnull align 8 dereferenceable(72) %i.am, ptr noundef %i.ao, ptr noundef nonnull align 4 dereferenceable(48) %i.ap, float noundef %8, float noundef %6, float noundef %i.bb, float noundef %i.bd, float noundef %i.bb, float noundef %i.az, ptr noundef %i.ax) #6, !inline_history !4
+  %i.ay = fptrunc double %.sroa.0179.0244.a to float
+  %6 = extractelement <2 x float> %5, i64 1       ; 2 uses
+  %i.az = fmul float %6, %i.ay                    ; 2 uses
+  %i.ba = fptrunc double %.sroa.17.0243.a to float ; 2 uses
+  %7 = extractelement <2 x float> %5, i64 0
+  %i.bb = fmul float %7, %i.ba                    ; 3 uses
+  %i.bc = fptrunc double %.sroa.0196.0242 to float
+  %i.bd = fmul float %6, %i.bc
+  %8 = fptrunc <2 x double> %4 to <2 x float>
+  %9 = fmul <2 x float> %5, %8                    ; 2 uses
+  %10 = extractelement <2 x float> %9, i64 0
+  %11 = extractelement <2 x float> %9, i64 1
+  tail call void %i.as(ptr noundef nonnull align 8 dereferenceable(72) %i.am, ptr noundef %i.ao, ptr noundef nonnull align 4 dereferenceable(48) %i.ap, float noundef %10, float noundef %11, float noundef %i.bb, float noundef %i.bd, float noundef %i.bb, float noundef %i.az, ptr noundef %i.ax) #6, !inline_history !4
   %i.be = getelementptr inbounds nuw i8, ptr %i.aj, i64 28
   store float %i.bb, ptr %i.be, align 4, !tbaa !167
   %i.bf = getelementptr inbounds nuw i8, ptr %i.aj, i64 32
   store float %i.az, ptr %i.bf, align 8, !tbaa !169
-  store double %.sroa.0179.0244.a, ptr %i.p, align 8, !tbaa !153
-  store double %.sroa.16.0245, ptr %.sroa.15.0..sroa_idx, align 8, !tbaa !153
+  store double %.sroa.17.0243.a, ptr %i.p, align 8, !tbaa !153
+  store double %.sroa.0179.0244.a, ptr %.sroa.15.0..sroa_idx, align 8, !tbaa !153
   %i.bg = load i32, ptr %i.b, align 4, !tbaa !148 ; 4 uses
   %.not.i.i83 = icmp ult i32 %.0246, %i.bg
   br i1 %.not.i.i83, label %bb.f, label %bb.e, !prof !69
@@ -940,7 +943,7 @@ bb.f:                                             ; preds = %_ZN22cff2_path_proc
 
 _ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit85: ; preds = %bb.e, %bb.f
   %i.bj = phi double [ %i.ac, %bb.e ], [ %.pre265, %bb.f ]
-  %i.bk = fadd double %.sroa.16.0245, %i.bj       ; 2 uses
+  %i.bk = fadd double %.sroa.0179.0244.a, %i.bj   ; 2 uses
   %i.bl = or disjoint i32 %.0246, 1               ; 2 uses
   %.not.i.i86 = icmp ult i32 %i.bl, %i.bg
   br i1 %.not.i.i86, label %bb.h, label %bb.g, !prof !69
@@ -975,7 +978,7 @@ bb.j:                                             ; preds = %_ZN3CFF20cff2_cs_in
 _ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit91: ; preds = %bb.i, %bb.j
   %i.br = phi double [ %i.ad, %bb.i ], [ %.pre266, %bb.j ]
   %i.bs = load double, ptr %.0.i.i87, align 8, !tbaa !100
-  %i.bt = fadd double %.sroa.0179.0244.a, %i.bs   ; 2 uses
+  %i.bt = fadd double %.sroa.17.0243.a, %i.bs     ; 2 uses
   %i.bu = fadd double %i.bk, %i.br                ; 5 uses
   %i.bv = or disjoint i32 %.0246, 3               ; 2 uses
   %.not.i.i92 = icmp ult i32 %i.bv, %i.bg
@@ -1119,6 +1122,8 @@ _ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110: ; preds = %bb.u
   %i.dy = fadd double %i.dt, %i.dx                ; 2 uses
   %i.dz = add i32 %i.ai, 8                        ; 2 uses
   %.not73 = icmp ugt i32 %i.dz, %i.df
+  %12 = insertelement <2 x double> poison, double %i.dj, i64 0
+  %13 = insertelement <2 x double> %12, double %i.bu, i64 1
   br i1 %.not73, label %._crit_edge, label %bb.b, !llvm.loop !242
 
 ._crit_edge:                                      ; preds = %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit110, %_ZN3CFF20cff2_cs_interp_env_tINS_8number_tEE8eval_argEj.exit82

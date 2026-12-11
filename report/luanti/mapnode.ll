@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %.lr.ph, %_ZNSt6vect
   %.sroa.0562.0604 = phi ptr [ %i.bu, %.lr.ph ], [ %i.hq, %_ZNSt6vectorIN4core8aabbox3dIfEESaIS2_EE9push_backERKS2_.exit ] ; 5 uses
   %.sroa.25.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0562.0604, i64 4
   %i.by = load <4 x float>, ptr %.sroa.0562.0604, align 4, !tbaa !73 ; 2 uses
-  %i.bz = load <2 x float>, ptr %.sroa.25.0..sroa_idx, align 4, !tbaa !73 ; 4 uses
+  %i.bz = load <2 x float>, ptr %.sroa.25.0..sroa_idx, align 4, !tbaa !73 ; 3 uses
   %.sroa.79.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0562.0604, i64 16
   %.sroa.79.0.copyload = load float, ptr %.sroa.79.0..sroa_idx, align 4, !tbaa !73
   %.sroa.97.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0562.0604, i64 20
@@ -291,7 +291,7 @@ _ZNK7MapNode8getLevelEPK14NodeDefManager.exit:    ; preds = %_ZNK14NodeDefManage
   br label %bb.v
 
 bb.v:                                             ; preds = %_ZNK7MapNode8getLevelEPK14NodeDefManager.exit, %bb.k
-  %.sroa.79.0 = phi nsz float [ %i.dm, %_ZNK7MapNode8getLevelEPK14NodeDefManager.exit ], [ %.sroa.79.0.copyload, %bb.k ] ; 4 uses
+  %.sroa.79.0 = phi nsz float [ %i.dm, %_ZNK7MapNode8getLevelEPK14NodeDefManager.exit ], [ %.sroa.79.0.copyload, %bb.k ] ; 3 uses
   %i.dn = shufflevector <4 x float> %i.by, <4 x float> poison, <2 x i32> <i32 0, i32 3> ; 4 uses
   %i.do = shufflevector <2 x float> %i.bz, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %i.dp = insertelement <2 x float> %i.do, float %.sroa.97.0.copyload, i64 1 ; 4 uses
@@ -345,7 +345,7 @@ bb.z:                                             ; preds = %bb.v, %bb.x, %bb.y,
   %i.eo = phi <2 x float> [ %i.dw, %bb.w ], [ %i.ee, %bb.x ], [ %i.em, %bb.y ], [ %i.dp, %bb.v ] ; 6 uses
   %i.ep = shufflevector <2 x float> %i.en, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.eq = shufflevector <4 x float> %i.by, <4 x float> %i.ep, <4 x i32> <i32 1, i32 poison, i32 4, i32 5> ; 3 uses
-  %i.er = insertelement <4 x float> %i.eq, float %.sroa.79.0, i64 1 ; 3 uses
+  %i.er = insertelement <4 x float> %i.eq, float %.sroa.79.0, i64 1 ; 4 uses
   switch i8 %i.ah, label %_ZN4core8aabbox3dIfE6repairEv.exit [
     i8 5, label %bb.ae
     i8 1, label %bb.aa
@@ -383,13 +383,15 @@ bb.ab:                                            ; preds = %bb.z
 
 bb.ac:                                            ; preds = %bb.z
   %i.fn = fpext nsz <2 x float> %i.en to <2 x double> ; 2 uses
-  %5 = insertelement <2 x float> %i.bz, float %.sroa.79.0, i64 1
+  %5 = shufflevector <4 x float> %i.er, <4 x float> poison, <2 x i32> <i32 0, i32 1>
   %i.fo = fpext nsz <2 x float> %5 to <2 x double> ; 2 uses
-  %6 = tail call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.fn, <2 x double> splat (double f0x3C91A62633145C07), <2 x double> %i.fo)
-  %7 = fmul nsz <2 x double> %i.fo, splat (double f0x3C91A62633145C07)
-  %8 = fsub nsz <2 x double> %7, %i.fn
-  %9 = shufflevector <2 x double> %8, <2 x double> %6, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %i.fp = fptrunc nsz <4 x double> %9 to <4 x float>
+  %6 = fmul nsz <2 x double> %i.fo, splat (double f0x3C91A62633145C07)
+  %7 = fsub nsz <2 x double> %6, %i.fn
+  %8 = shufflevector <2 x double> %i.fn, <2 x double> poison, <4 x i32> <i32 poison, i32 poison, i32 0, i32 1>
+  %9 = shufflevector <2 x double> %i.fo, <2 x double> %7, <4 x i32> <i32 2, i32 3, i32 0, i32 1> ; 2 uses
+  %10 = tail call nsz <4 x double> @llvm.fmuladd.v4f64(<4 x double> %8, <4 x double> <double poison, double poison, double f0x3C91A62633145C07, double f0x3C91A62633145C07>, <4 x double> %9)
+  %11 = shufflevector <4 x double> %9, <4 x double> %10, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %i.fp = fptrunc nsz <4 x double> %11 to <4 x float>
   br label %_ZN4core8aabbox3dIfE6repairEv.exit
 
 bb.ad:                                            ; preds = %bb.z
@@ -790,6 +792,9 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #16
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <4 x double> @llvm.fmuladd.v4f64(<4 x double>, <4 x double>, <4 x double>) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x i16> @llvm.bswap.v8i16(<8 x i16>) #16

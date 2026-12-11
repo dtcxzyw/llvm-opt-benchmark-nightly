@@ -204,15 +204,18 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %exitcond110.not, label %._crit_edge98.loopexit, label %.preheader.us, !llvm.loop !101
 
 ._crit_edge98.loopexit:                           ; preds = %._crit_edge.us
-  %4 = insertelement <4 x i32> poison, i32 %..176.us.lcssa, i64 0
-  %5 = insertelement <4 x i32> %4, i32 %.lcssa117, i64 1
-  %6 = insertelement <4 x i32> %5, i32 %.lcssa116, i64 2
-  %7 = insertelement <4 x i32> %6, i32 %.lcssa, i64 3
-  %8 = uitofp nneg <4 x i32> %7 to <4 x float>
+  %4 = uitofp nneg i32 %..176.us.lcssa to float
+  %5 = uitofp nneg i32 %.lcssa117 to float
+  %6 = uitofp nneg i32 %.lcssa116 to float
+  %7 = uitofp nneg i32 %.lcssa to float
+  %8 = insertelement <4 x float> poison, float %4, i64 0
+  %9 = insertelement <4 x float> %8, float %5, i64 1
+  %10 = insertelement <4 x float> %9, float %6, i64 2
+  %11 = insertelement <4 x float> %10, float %7, i64 3
   br label %._crit_edge98
 
 ._crit_edge98:                                    ; preds = %._crit_edge98.loopexit, %bb.a
-  %i.br = phi <4 x float> [ <float 2.550000e+02, float 2.550000e+02, float 0.000000e+00, float 0.000000e+00>, %bb.a ], [ %8, %._crit_edge98.loopexit ]
+  %i.br = phi <4 x float> [ <float 2.550000e+02, float 2.550000e+02, float 0.000000e+00, float 0.000000e+00>, %bb.a ], [ %11, %._crit_edge98.loopexit ]
   %i.bs = insertelement <4 x float> poison, float %i.d, i64 0
   %i.bt = shufflevector <4 x float> %i.bs, <4 x float> poison, <4 x i32> zeroinitializer
   %i.bu = tail call nsz <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.bt, <4 x float> %i.br, <4 x float> splat (float -5.000000e-01))
@@ -380,15 +383,18 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %exitcond110.not, label %._crit_edge98.loopexit, label %.preheader.us, !llvm.loop !104
 
 ._crit_edge98.loopexit:                           ; preds = %._crit_edge.us
-  %4 = insertelement <4 x i32> poison, i32 %..176.us.lcssa, i64 0
-  %5 = insertelement <4 x i32> %4, i32 %.lcssa117, i64 1
-  %6 = insertelement <4 x i32> %5, i32 %.lcssa116, i64 2
-  %7 = insertelement <4 x i32> %6, i32 %.lcssa, i64 3
-  %8 = uitofp nneg <4 x i32> %7 to <4 x float>
+  %4 = uitofp nneg i32 %..176.us.lcssa to float
+  %5 = uitofp nneg i32 %.lcssa117 to float
+  %6 = uitofp nsz nneg i32 %.lcssa116 to float
+  %7 = uitofp nsz nneg i32 %.lcssa to float
+  %8 = insertelement <4 x float> poison, float %4, i64 0
+  %9 = insertelement <4 x float> %8, float %5, i64 1
+  %10 = insertelement <4 x float> %9, float %6, i64 2
+  %11 = insertelement <4 x float> %10, float %7, i64 3
   br label %._crit_edge98
 
 ._crit_edge98:                                    ; preds = %._crit_edge98.loopexit, %bb.a
-  %i.bs = phi <4 x float> [ <float f0x4F000000, float f0x4F000000, float f0xCF000000, float f0xCF000000>, %bb.a ], [ %8, %._crit_edge98.loopexit ]
+  %i.bs = phi <4 x float> [ <float f0x4F000000, float f0x4F000000, float f0xCF000000, float f0xCF000000>, %bb.a ], [ %11, %._crit_edge98.loopexit ]
   %i.bt = insertelement <4 x float> poison, float %i.d, i64 0
   %i.bu = shufflevector <4 x float> %i.bt, <4 x float> poison, <4 x i32> zeroinitializer
   %i.bv = tail call nsz <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.bu, <4 x float> %i.bs, <4 x float> splat (float -5.000000e-01))

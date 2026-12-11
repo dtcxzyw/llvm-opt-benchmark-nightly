@@ -205,7 +205,7 @@ bb.cz:                                            ; preds = %bb.cy, %bb.cx
 .lr.ph1163:                                       ; preds = %.lr.ph1163.preheader, %bb.dk
   %.301162 = phi ptr [ %.32, %bb.dk ], [ %.27.lcssa, %.lr.ph1163.preheader ] ; 11 uses
   %.1013061161 = phi ptr [ %i.alx, %bb.dk ], [ %.91305.lcssa, %.lr.ph1163.preheader ] ; 3 uses
-  %.613651160 = phi ptr [ %.71366, %bb.dk ], [ %.41363.lcssa, %.lr.ph1163.preheader ] ; 5 uses
+  %.613651160 = phi ptr [ %.71366, %bb.dk ], [ %.41363.lcssa, %.lr.ph1163.preheader ] ; 4 uses
   %.613751159 = phi ptr [ %.71376.lcssa, %bb.dk ], [ %.41373.lcssa, %.lr.ph1163.preheader ] ; 5 uses
   %.313821158 = phi i32 [ %i.aly, %bb.dk ], [ %.21381.lcssa, %.lr.ph1163.preheader ]
   br i1 %i.aq, label %bb.da, label %bb.dh
@@ -255,6 +255,8 @@ bb.dh:                                            ; preds = %.lr.ph1163
 .thread870:                                       ; preds = %bb.de, %bb.dd, %.thread862, %bb.df, %bb.da, %bb.dg, %bb.dh
   %.32 = phi ptr [ %i.aku, %bb.dg ], [ %.301162, %bb.de ], [ null, %bb.da ], [ %.301162, %bb.dh ], [ %i.akr, %bb.df ], [ %.301162, %.thread862 ], [ %.301162, %bb.dd ] ; 2 uses
   %i.akw = phi <4 x float> [ %i.akt, %bb.dg ], [ zeroinitializer, %bb.de ], [ zeroinitializer, %bb.da ], [ %i.akv, %bb.dh ], [ %i.akq, %bb.df ], [ %i.akn, %.thread862 ], [ %i.akp, %bb.dd ] ; 6 uses
+  %10 = shufflevector <4 x float> %i.akw, <4 x float> poison, <2 x i32> <i32 1, i32 3> ; 2 uses
+  %11 = shufflevector <4 x float> %i.akw, <4 x float> poison, <2 x i32> <i32 0, i32 2> ; 2 uses
   br i1 %i.as, label %.lr.ph1151.preheader, label %._crit_edge1152
 
 .lr.ph1151.preheader:                             ; preds = %.thread870
@@ -300,30 +302,38 @@ middle.block1940:                                 ; preds = %vector.body1925
   %i.aln = tail call fast float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %i.ali)
   %i.alo = tail call fast float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %i.alg)
   %i.alp = tail call fast float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %i.ale)
-  %10 = insertelement <4 x float> poison, float %i.alp, i64 0
-  %11 = insertelement <4 x float> %10, float %i.alo, i64 1
-  %12 = insertelement <4 x float> %11, float %i.aln, i64 2
-  %13 = insertelement <4 x float> %12, float %i.alm, i64 3 ; 2 uses
+  %12 = insertelement <2 x float> poison, float %i.alo, i64 0
+  %13 = insertelement <2 x float> %12, float %i.alm, i64 1 ; 2 uses
+  %14 = insertelement <2 x float> poison, float %i.alp, i64 0
+  %15 = insertelement <2 x float> %14, float %i.aln, i64 1 ; 2 uses
   br i1 %cmp.n1941, label %._crit_edge1152.loopexit, label %.lr.ph1151.preheader2171
 
 .lr.ph1151.preheader2171:                         ; preds = %.lr.ph1151.preheader, %middle.block1940
   %.012541150.ph = phi i32 [ 0, %.lr.ph1151.preheader ], [ %i.bf, %middle.block1940 ]
   %.012551149.ph = phi ptr [ %.112791191, %.lr.ph1151.preheader ], [ %i.ahr, %middle.block1940 ]
   %.713761144.ph = phi ptr [ %.613751159, %.lr.ph1151.preheader ], [ %i.akx, %middle.block1940 ]
-  %.ph2172 = phi <4 x float> [ %i.akw, %.lr.ph1151.preheader ], [ %13, %middle.block1940 ]
+  %.ph2172 = phi <2 x float> [ %10, %.lr.ph1151.preheader ], [ %13, %middle.block1940 ]
+  %.ph2173 = phi <2 x float> [ %11, %.lr.ph1151.preheader ], [ %15, %middle.block1940 ]
   br label %.lr.ph1151
 
 .lr.ph1151:                                       ; preds = %.lr.ph1151.preheader2171, %.lr.ph1151
   %.012541150 = phi i32 [ %i.alt, %.lr.ph1151 ], [ %.012541150.ph, %.lr.ph1151.preheader2171 ]
-  %.012551149 = phi ptr [ %i.alr, %.lr.ph1151 ], [ %.012551149.ph, %.lr.ph1151.preheader2171 ] ; 2 uses
+  %.012551149 = phi ptr [ %i.alr, %.lr.ph1151 ], [ %.012551149.ph, %.lr.ph1151.preheader2171 ] ; 3 uses
   %.713761144 = phi ptr [ %i.als, %.lr.ph1151 ], [ %.713761144.ph, %.lr.ph1151.preheader2171 ] ; 2 uses
-  %14 = phi <4 x float> [ %19, %.lr.ph1151 ], [ %.ph2172, %.lr.ph1151.preheader2171 ]
-  %i.alq = load <2 x float>, ptr %.012551149, align 4, !tbaa !67
-  %15 = shufflevector <2 x float> %i.alq, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %16 = load <2 x float>, ptr %.713761144, align 4, !tbaa !67
-  %17 = shufflevector <2 x float> %16, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
-  %18 = fmul fast <4 x float> %17, %15
-  %19 = fadd fast <4 x float> %18, %14            ; 2 uses
+  %16 = phi <2 x float> [ %28, %.lr.ph1151 ], [ %.ph2172, %.lr.ph1151.preheader2171 ]
+  %17 = phi <2 x float> [ %27, %.lr.ph1151 ], [ %.ph2173, %.lr.ph1151.preheader2171 ]
+  %18 = load float, ptr %.012551149, align 4, !tbaa !67
+  %19 = getelementptr inbounds nuw i8, ptr %.012551149, i64 4
+  %20 = load float, ptr %19, align 4, !tbaa !67
+  %i.alq = load <2 x float>, ptr %.713761144, align 4, !tbaa !67 ; 2 uses
+  %21 = insertelement <2 x float> poison, float %20, i64 0
+  %22 = shufflevector <2 x float> %21, <2 x float> poison, <2 x i32> zeroinitializer
+  %23 = fmul fast <2 x float> %i.alq, %22
+  %24 = insertelement <2 x float> poison, float %18, i64 0
+  %25 = shufflevector <2 x float> %24, <2 x float> poison, <2 x i32> zeroinitializer
+  %26 = fmul fast <2 x float> %i.alq, %25
+  %27 = fadd fast <2 x float> %26, %17            ; 2 uses
+  %28 = fadd fast <2 x float> %23, %16            ; 2 uses
   %i.alr = getelementptr inbounds nuw i8, ptr %.012551149, i64 8
   %i.als = getelementptr inbounds nuw i8, ptr %.713761144, i64 8
   %i.alt = add nuw nsw i32 %.012541150, 1         ; 2 uses
@@ -331,33 +341,28 @@ middle.block1940:                                 ; preds = %vector.body1925
   br i1 %exitcond1592.not, label %._crit_edge1152.loopexit, label %.lr.ph1151, !llvm.loop !350
 
 ._crit_edge1152.loopexit:                         ; preds = %.lr.ph1151, %middle.block1940
-  %20 = phi <4 x float> [ %13, %middle.block1940 ], [ %19, %.lr.ph1151 ]
+  %29 = phi <2 x float> [ %13, %middle.block1940 ], [ %28, %.lr.ph1151 ]
+  %30 = phi <2 x float> [ %15, %middle.block1940 ], [ %27, %.lr.ph1151 ]
   %i.alu = getelementptr i8, ptr %.613751159, i64 %i.az
   %scevgep1591 = getelementptr i8, ptr %i.alu, i64 8
   br label %._crit_edge1152
 
 ._crit_edge1152:                                  ; preds = %._crit_edge1152.loopexit, %.thread870
   %.71376.lcssa = phi ptr [ %.613751159, %.thread870 ], [ %scevgep1591, %._crit_edge1152.loopexit ] ; 2 uses
-  %21 = phi <4 x float> [ %i.akw, %.thread870 ], [ %20, %._crit_edge1152.loopexit ] ; 5 uses
+  %31 = phi <2 x float> [ %10, %.thread870 ], [ %29, %._crit_edge1152.loopexit ] ; 2 uses
+  %32 = phi <2 x float> [ %11, %.thread870 ], [ %30, %._crit_edge1152.loopexit ] ; 2 uses
   br i1 %9, label %bb.di, label %bb.dj
 
 bb.di:                                            ; preds = %._crit_edge1152
-  %22 = extractelement <4 x float> %21, i64 0
-  store float %22, ptr %.613651160, align 4, !tbaa !67
-  %23 = getelementptr inbounds nuw i8, ptr %.613651160, i64 4
-  %24 = extractelement <4 x float> %21, i64 2
-  store float %24, ptr %23, align 4, !tbaa !67
-  %i.alv = getelementptr inbounds nuw [4 x i8], ptr %.613651160, i64 %i.k ; 2 uses
-  %25 = extractelement <4 x float> %21, i64 1
-  store float %25, ptr %i.alv, align 4, !tbaa !67
-  %26 = getelementptr i8, ptr %i.alv, i64 4
-  %27 = extractelement <4 x float> %21, i64 3
-  store float %27, ptr %26, align 4, !tbaa !67
+  store <2 x float> %32, ptr %.613651160, align 4, !tbaa !67
+  %i.alv = getelementptr inbounds nuw [4 x i8], ptr %.613651160, i64 %i.k
+  store <2 x float> %31, ptr %i.alv, align 4, !tbaa !67
   %i.alw = getelementptr inbounds nuw i8, ptr %.613651160, i64 8
   br label %bb.dk
 
 bb.dj:                                            ; preds = %._crit_edge1152
-  store <4 x float> %21, ptr %.1013061161, align 4, !tbaa !67
+  %33 = shufflevector <2 x float> %32, <2 x float> %31, <4 x i32> <i32 0, i32 2, i32 1, i32 3>
+  store <4 x float> %33, ptr %.1013061161, align 4, !tbaa !67
   br label %bb.dk
 
 bb.dk:                                            ; preds = %bb.dj, %bb.di

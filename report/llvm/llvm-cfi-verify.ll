@@ -204,28 +204,23 @@ _ZN4llvm8ExpectedINS_10cfi_verify12FileAnalysisEED2Ev.exit: ; preds = %bb.p, %bb
   br label %bb.r
 
 ._crit_edge.loopexit.i:                           ; preds = %_ZN4llvm10cfi_verify11GraphResultD2Ev.exit.i
-  %.pre.i = load i64, ptr %i.a, align 8, !tbaa !38 ; 2 uses
-  %.pre171.i = load i64, ptr %i.b, align 8, !tbaa !38 ; 2 uses
-  %.pre172.i = load i64, ptr %i.c, align 8, !tbaa !38 ; 2 uses
-  %.pre173.i = load i64, ptr %i.d, align 8, !tbaa !38 ; 2 uses
-  %20 = insertelement <2 x i64> poison, i64 %.pre.i, i64 0
-  %21 = insertelement <2 x i64> %20, i64 %.pre171.i, i64 1
-  %22 = insertelement <2 x i64> poison, i64 %.pre172.i, i64 0
-  %23 = insertelement <2 x i64> %22, i64 %.pre173.i, i64 1
-  %24 = add i64 %.pre172.i, %.pre173.i
-  %25 = add i64 %24, %.pre171.i
-  %26 = add i64 %25, %.pre.i
-  %27 = uitofp <2 x i64> %21 to <2 x double>
-  %28 = uitofp <2 x i64> %23 to <2 x double>
+  %.pre.i = load i64, ptr %i.a, align 8, !tbaa !38
+  %.pre171.i = load i64, ptr %i.b, align 8, !tbaa !38
+  %.pre172.i = load i64, ptr %i.c, align 8, !tbaa !38
+  %.pre173.i = load i64, ptr %i.d, align 8, !tbaa !38
   br label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %_ZN4llvm8ExpectedINS_10cfi_verify12FileAnalysisEED2Ev.exit
-  %29 = phi <2 x double> [ %27, %._crit_edge.loopexit.i ], [ zeroinitializer, %_ZN4llvm8ExpectedINS_10cfi_verify12FileAnalysisEED2Ev.exit ]
-  %30 = phi <2 x double> [ %28, %._crit_edge.loopexit.i ], [ zeroinitializer, %_ZN4llvm8ExpectedINS_10cfi_verify12FileAnalysisEED2Ev.exit ]
-  %i.dv = phi i64 [ %26, %._crit_edge.loopexit.i ], [ 0, %_ZN4llvm8ExpectedINS_10cfi_verify12FileAnalysisEED2Ev.exit ] ; 3 uses
+  %20 = phi i64 [ %.pre173.i, %._crit_edge.loopexit.i ], [ 0, %_ZN4llvm8ExpectedINS_10cfi_verify12FileAnalysisEED2Ev.exit ] ; 2 uses
+  %21 = phi i64 [ %.pre172.i, %._crit_edge.loopexit.i ], [ 0, %_ZN4llvm8ExpectedINS_10cfi_verify12FileAnalysisEED2Ev.exit ] ; 2 uses
+  %22 = phi i64 [ %.pre171.i, %._crit_edge.loopexit.i ], [ 0, %_ZN4llvm8ExpectedINS_10cfi_verify12FileAnalysisEED2Ev.exit ] ; 2 uses
+  %i.dv = phi i64 [ %.pre.i, %._crit_edge.loopexit.i ], [ 0, %_ZN4llvm8ExpectedINS_10cfi_verify12FileAnalysisEED2Ev.exit ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #21
-  store i64 %i.dv, ptr %i.f, align 8, !tbaa !38
-  %i.dw = icmp eq i64 %i.dv, 0
+  %23 = add i64 %21, %20
+  %24 = add i64 %23, %22
+  %25 = add i64 %24, %i.dv                        ; 3 uses
+  store i64 %25, ptr %i.f, align 8, !tbaa !38
+  %i.dw = icmp eq i64 %25, 0
   %i.dx = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #21 ; 4 uses
   br i1 %i.dw, label %bb.ck, label %bb.cn
 
@@ -628,11 +623,17 @@ bb.cm:                                            ; preds = %bb.ck
 
 bb.cn:                                            ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #21
-  %i.pz = uitofp i64 %i.dv to double
+  %26 = insertelement <2 x i64> poison, i64 %i.dv, i64 0
+  %27 = insertelement <2 x i64> %26, i64 %22, i64 1
+  %28 = uitofp <2 x i64> %27 to <2 x double>
+  %i.pz = uitofp i64 %25 to double
   %i.qa = insertelement <2 x double> poison, double %i.pz, i64 0
   %i.qb = shufflevector <2 x double> %i.qa, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.qc = fdiv <2 x double> %29, %i.qb            ; 2 uses
-  %i.qd = fdiv <2 x double> %30, %i.qb            ; 2 uses
+  %i.qc = fdiv <2 x double> %28, %i.qb            ; 2 uses
+  %29 = insertelement <2 x i64> poison, i64 %21, i64 0
+  %30 = insertelement <2 x i64> %29, i64 %20, i64 1
+  %31 = uitofp <2 x i64> %30 to <2 x double>
+  %i.qd = fdiv <2 x double> %31, %i.qb            ; 2 uses
   %i.qe = ptrtoint ptr %i.f to i64
   %i.qf = ptrtoint ptr %i.a to i64
   %i.qg = ptrtoint ptr %i.b to i64

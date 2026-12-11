@@ -205,15 +205,16 @@ begin_hunk_0_@multicomb:bb.a
 
 vector.body13:                                    ; preds = %.lr.ph.i107
   %i.gu = fdiv nsz float %i.gt, 8.000000e+01
-  %4 = fadd nsz float %i.gu, 1.000000e-01
-  %5 = tail call nsz float @llvm.sqrt.f32(float %4)
-  %6 = tail call nsz float @llvm.maxnum.f32(float %5, float 1.000000e+00)
-  %7 = fdiv nsz float %i.ga, 8.000000e+01
-  %8 = fadd nsz float %7, 1.000000e-01
-  %9 = tail call nsz float @llvm.sqrt.f32(float %8)
-  %10 = tail call nsz float @llvm.maxnum.f32(float %9, float 1.000000e+00) ; 2 uses
-  %i.gv = tail call nsz float @llvm.minnum.f32(float %6, float %10)
-  %i.gw = fdiv nsz float %i.gv, %10
+  %4 = insertelement <2 x float> poison, float %i.gu, i64 0
+  %5 = fdiv nsz float %i.ga, 8.000000e+01
+  %6 = insertelement <2 x float> %4, float %5, i64 1
+  %7 = fadd nsz <2 x float> %6, splat (float 1.000000e-01)
+  %8 = tail call nsz <2 x float> @llvm.sqrt.v2f32(<2 x float> %7)
+  %9 = tail call nsz <2 x float> @llvm.maxnum.v2f32(<2 x float> %8, <2 x float> splat (float 1.000000e+00)) ; 2 uses
+  %10 = extractelement <2 x float> %9, i64 0
+  %11 = extractelement <2 x float> %9, i64 1      ; 2 uses
+  %i.gv = tail call nsz float @llvm.minnum.f32(float %10, float %11)
+  %i.gw = fdiv nsz float %i.gv, %11
   %broadcast.splatinsert11 = insertelement <4 x float> poison, float %i.gw, i64 0
   %broadcast.splat12 = shufflevector <4 x float> %broadcast.splatinsert11, <4 x float> poison, <4 x i32> zeroinitializer ; 20 uses
   %i.gx = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses

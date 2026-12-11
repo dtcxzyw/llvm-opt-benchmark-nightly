@@ -205,8 +205,7 @@ bb.a:
 .lr.ph.i.preheader:                               ; preds = %bb.a, %.backedge
   %.val19361 = phi ptr [ %.val19, %.backedge ], [ %.val19356, %bb.a ]
   %.val360 = phi ptr [ %.val, %.backedge ], [ %.val355, %bb.a ]
-  %.sroa.7.0359 = phi double [ %7, %.backedge ], [ +inf, %bb.a ]
-  %.sroa.06.0358 = phi double [ %6, %.backedge ], [ +inf, %bb.a ]
+  %5 = phi <2 x double> [ %i.hn, %.backedge ], [ splat (double +inf), %bb.a ]
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread
@@ -414,10 +413,10 @@ _ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread30: ; preds = %_ZN5
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cx, i64 24
   %i.cz = load ptr, ptr %i.cy, align 8
   %i.da = tail call noundef zeroext i1 %i.cz(ptr noundef nonnull align 8 dereferenceable(120) %i.cv)
-  br i1 %i.da, label %.thread, label %bb.p
+  br i1 %i.da, label %.thread.loopexit, label %bb.p
 
 bb.p:                                             ; preds = %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread30
-  br i1 %i.d, label %.thread.sink.split, label %bb.q
+  br i1 %i.d, label %.thread.sink.split.loopexit373.split.loop.exit515, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.db = getelementptr inbounds nuw i8, ptr %i.cv, i64 48
@@ -455,7 +454,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s, %bb.r
   %i.du = fsub double %3, %i.dt                   ; 2 uses
   %i.dv = tail call fastcc { double, double } @_ZN5osgeo4projL20pj_hgrid_interpolateE5PJ_LPPKNS0_19HorizontalShiftGridEb(double %.sroa.040.0.i, double %i.du, ptr noundef nonnull %i.cv, i1 noundef zeroext true) ; 2 uses
   %i.dw = extractvalue { double, double } %i.dv, 0 ; 5 uses
-  %i.dx = extractvalue { double, double } %i.dv, 1 ; 5 uses
+  %i.dx = extractvalue { double, double } %i.dv, 1 ; 4 uses
   %i.dy = load ptr, ptr %i.cv, align 8, !tbaa !63
   %i.dz = getelementptr inbounds nuw i8, ptr %i.dy, i64 32
   %i.ea = load ptr, ptr %i.dz, align 8
@@ -464,6 +463,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s, %bb.r
 
 bb.v:                                             ; preds = %bb.u
   %i.ec = fcmp oeq double %i.dw, +inf
+  %6 = insertelement <2 x double> <double +inf, double poison>, double %i.dx, i64 1 ; 2 uses
   br i1 %i.ec, label %.thread.sink.split, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
@@ -476,10 +476,9 @@ bb.x:                                             ; preds = %bb.w
 
 bb.y:                                             ; preds = %bb.w
   %i.ef = insertelement <2 x double> poison, double %.sroa.040.0.i, i64 0
-  %5 = insertelement <2 x double> %i.ef, double %i.du, i64 1 ; 2 uses
-  %i.eg = insertelement <2 x double> poison, double %i.dw, i64 0
-  %i.eh = insertelement <2 x double> %i.eg, double %i.dx, i64 1
-  %i.ei = fsub <2 x double> %5, %i.eh
+  %i.eg = insertelement <2 x double> %i.ef, double %i.du, i64 1 ; 2 uses
+  %i.eh = insertelement <2 x double> %6, double %i.dw, i64 0
+  %i.ei = fsub <2 x double> %i.eg, %i.eh
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.al, %bb.y
@@ -488,7 +487,7 @@ bb.z:                                             ; preds = %bb.al, %bb.y
   %.0107.i = phi ptr [ %i.db, %bb.y ], [ %.2109.i, %bb.al ] ; 6 uses
   %.0.i = phi ptr [ %i.cv, %bb.y ], [ %.2.i, %bb.al ] ; 6 uses
   %i.ej = phi <2 x double> [ %i.ei, %bb.y ], [ %i.gt, %bb.al ] ; 10 uses
-  %i.ek = phi <2 x double> [ %5, %bb.y ], [ %i.gu, %bb.al ] ; 2 uses
+  %i.ek = phi <2 x double> [ %i.eg, %bb.y ], [ %i.gu, %bb.al ] ; 2 uses
   %i.el = extractelement <2 x double> %i.ej, i64 0 ; 2 uses
   %i.em = extractelement <2 x double> %i.ej, i64 1 ; 2 uses
   %i.en = tail call fastcc { double, double } @_ZN5osgeo4projL20pj_hgrid_interpolateE5PJ_LPPKNS0_19HorizontalShiftGridEb(double %i.el, double %i.em, ptr noundef %.0.i, i1 noundef zeroext true) ; 2 uses
@@ -658,29 +657,40 @@ _ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19Hor
   %.val = load ptr, ptr %1, align 8, !tbaa !379   ; 2 uses
   %.val19 = load ptr, ptr %i.a, align 8, !tbaa !379 ; 2 uses
   %.not1315.i = icmp eq ptr %.val, %.val19
-  %6 = extractelement <2 x double> %i.hn, i64 0   ; 2 uses
-  %7 = extractelement <2 x double> %i.hn, i64 1   ; 2 uses
   br i1 %.not1315.i, label %.thread.sink.split, label %.lr.ph.i.preheader
 
 _ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread: ; preds = %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit, %.split, %bb.am, %bb.x
-  %.sroa.8.1.i53 = phi double [ %i.hg, %bb.am ], [ %i.ee, %bb.x ], [ %i.dx, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit ], [ %i.em, %.split ] ; 3 uses
-  %.sroa.0106.1.i52 = phi double [ %i.hc, %bb.am ], [ %i.ed, %bb.x ], [ %i.dw, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit ], [ %i.el, %.split ] ; 3 uses
+  %.sroa.8.1.i53 = phi double [ %i.hg, %bb.am ], [ %i.ee, %bb.x ], [ %i.dx, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit ], [ %i.em, %.split ] ; 2 uses
+  %.sroa.0106.1.i52 = phi double [ %i.hc, %bb.am ], [ %i.ed, %bb.x ], [ %i.dw, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit ], [ %i.el, %.split ] ; 2 uses
   %i.ho = fcmp oeq double %.sroa.0106.1.i52, +inf
   %i.hp = fcmp oeq double %.sroa.8.1.i53, +inf
   %or.cond = select i1 %i.ho, i1 true, i1 %i.hp
+  %7 = insertelement <2 x double> poison, double %.sroa.0106.1.i52, i64 0
+  %8 = insertelement <2 x double> %7, double %.sroa.8.1.i53, i64 1 ; 2 uses
   br i1 %or.cond, label %.thread.sink.split, label %.thread
 
-.thread.sink.split:                               ; preds = %.backedge, %bb.p, %bb.v, %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread, %bb.a, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread, %.critedge121.i
-  %.sroa.016.2.ph = phi double [ +inf, %.critedge121.i ], [ %.sroa.06.0358, %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread ], [ %.sroa.0106.1.i52, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread ], [ +inf, %bb.a ], [ %6, %.backedge ], [ +inf, %bb.p ], [ +inf, %bb.v ]
-  %.sroa.417.2.ph = phi double [ +inf, %.critedge121.i ], [ %.sroa.7.0359, %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread ], [ %.sroa.8.1.i53, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread ], [ +inf, %bb.a ], [ %7, %.backedge ], [ %3, %bb.p ], [ %i.dx, %bb.v ]
+.thread.sink.split.loopexit373.split.loop.exit515: ; preds = %bb.p
+  %9 = insertelement <2 x double> poison, double %2, i64 0
+  %10 = insertelement <2 x double> %9, double %3, i64 1
+  %11 = insertelement <2 x double> %10, double +inf, i64 0
+  br label %.thread.sink.split
+
+.thread.sink.split:                               ; preds = %.thread.sink.split.loopexit373.split.loop.exit515, %bb.v, %.backedge, %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread, %bb.a, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread, %.critedge121.i
+  %12 = phi <2 x double> [ splat (double +inf), %.critedge121.i ], [ %5, %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread ], [ %8, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread ], [ splat (double +inf), %bb.a ], [ %11, %.thread.sink.split.loopexit373.split.loop.exit515 ], [ %6, %bb.v ], [ %i.hn, %.backedge ]
   tail call void @_Z22proj_context_errno_setP6pj_ctxi(ptr noundef %0, i32 noundef 2052)
   br label %.thread
 
-.thread:                                          ; preds = %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread30, %.thread.sink.split, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread
-  %.sroa.016.2 = phi double [ %.sroa.016.2.ph, %.thread.sink.split ], [ %.sroa.0106.1.i52, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread ], [ %2, %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread30 ]
-  %.sroa.417.2 = phi double [ %.sroa.417.2.ph, %.thread.sink.split ], [ %.sroa.8.1.i53, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread ], [ %3, %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread30 ]
-  %.fca.0.insert = insertvalue { double, double } poison, double %.sroa.016.2, 0
-  %.fca.1.insert = insertvalue { double, double } %.fca.0.insert, double %.sroa.417.2, 1
+.thread.loopexit:                                 ; preds = %_ZNK5osgeo4proj22HorizontalShiftGridSet6gridAtEdd.exit.thread30
+  %13 = insertelement <2 x double> poison, double %2, i64 0
+  %14 = insertelement <2 x double> %13, double %3, i64 1
+  br label %.thread
+
+.thread:                                          ; preds = %.thread.loopexit, %.thread.sink.split, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread
+  %15 = phi <2 x double> [ %12, %.thread.sink.split ], [ %8, %_ZN5osgeo4projL23pj_hgrid_apply_internalEP6pj_ctx5PJ_LP12PJ_DIRECTIONPKNS0_19HorizontalShiftGridEPNS0_22HorizontalShiftGridSetERKSt6vectorISt10unique_ptrIS8_St14default_deleteIS8_EESaISE_EERb.exit.thread ], [ %14, %.thread.loopexit ] ; 2 uses
+  %16 = extractelement <2 x double> %15, i64 0
+  %.fca.0.insert = insertvalue { double, double } poison, double %16, 0
+  %17 = extractelement <2 x double> %15, i64 1
+  %.fca.1.insert = insertvalue { double, double } %.fca.0.insert, double %17, 1
   ret { double, double } %.fca.1.insert
 }
 

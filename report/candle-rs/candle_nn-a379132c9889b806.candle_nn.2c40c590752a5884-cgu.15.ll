@@ -205,7 +205,11 @@ bb.a:
   %i.ae = add i64 %i.ad, 1                        ; 2 uses
   store i64 %i.ae, ptr %i.ac, align 8
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.ag = load double, ptr %i.af, align 8, !noundef !4 ; 2 uses
+  %3 = load double, ptr %i.af, align 8, !noundef !4 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %6 = load double, ptr %4, align 8, !noundef !4  ; 3 uses
+  %i.ag = load double, ptr %5, align 8, !noundef !4 ; 3 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ai = load ptr, ptr %i.ah, align 8, !nonnull !4, !noundef !4 ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 16
@@ -216,21 +220,23 @@ bb.a:
   br i1 %i.am, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %4 = load <2 x double>, ptr %3, align 8         ; 4 uses
-  %5 = trunc i64 %i.ae to i32
-  %6 = tail call <2 x double> @llvm.powi.v2f64.i32(<2 x double> %4, i32 %5)
-  %i.an = fsub <2 x double> splat (double 1.000000e+00), %6
+  %7 = trunc i64 %i.ae to i32                     ; 2 uses
+  %8 = tail call double @llvm.powi.f64.i32(double %6, i32 %7)
+  %9 = insertelement <2 x double> poison, double %8, i64 0
+  %10 = tail call double @llvm.powi.f64.i32(double %i.ag, i32 %7)
+  %11 = insertelement <2 x double> %9, double %10, i64 1
+  %i.an = fsub <2 x double> splat (double 1.000000e+00), %11
   %i.ao = fdiv <2 x double> splat (double 1.000000e+00), %i.an ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.aq = load double, ptr %i.ap, align 8, !noundef !4
-  %i.ar = fmul double %i.ag, %i.aq
+  %i.ar = fmul double %3, %i.aq
   %i.as = getelementptr inbounds nuw i8, ptr %i.y, i64 8
+  %12 = fsub double 1.000000e+00, %6
   %i.at = getelementptr inbounds nuw i8, ptr %i.x, i64 8
   %i.au = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
   %i.av = getelementptr inbounds nuw i8, ptr %i.t, i64 8
   %i.aw = getelementptr inbounds nuw i8, ptr %i.r, i64 8
-  %7 = fsub <2 x double> splat (double 1.000000e+00), %4 ; 2 uses
+  %13 = fsub double 1.000000e+00, %i.ag
   %i.ax = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   %i.ay = getelementptr inbounds nuw i8, ptr %i.v, i64 8
   %i.az = getelementptr inbounds nuw i8, ptr %i.p, i64 8
@@ -243,12 +249,8 @@ bb.a:
   %i.bg = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   %i.bh = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.bi = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  %8 = extractelement <2 x double> %i.ao, i64 0
-  %9 = extractelement <2 x double> %i.ao, i64 1
-  %10 = extractelement <2 x double> %4, i64 0
-  %11 = extractelement <2 x double> %4, i64 1
-  %i.bj = extractelement <2 x double> %7, i64 0
-  %i.bk = extractelement <2 x double> %7, i64 1
+  %i.bj = extractelement <2 x double> %i.ao, i64 0
+  %i.bk = extractelement <2 x double> %i.ao, i64 1
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.d
@@ -269,7 +271,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.y)
-  call void @_RNvXsH_NtCsltEA4u8Pgfu_11candle_core6tensorRNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.y, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.bm, double noundef %10)
+  call void @_RNvXsH_NtCsltEA4u8Pgfu_11candle_core6tensorRNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.y, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.bm, double noundef %6)
   %i.bp = load i64, ptr %i.y, align 8, !range !12, !noundef !4 ; 2 uses
   %.not288 = icmp eq i64 %i.bp, -1
   %i.bq = load ptr, ptr %i.as, align 8            ; 2 uses
@@ -295,7 +297,7 @@ bb.f:                                             ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y)
   store ptr %i.bq, ptr %i.z, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.x)
-  invoke void @_RNvXsH_NtCsltEA4u8Pgfu_11candle_core6tensorRNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.x, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.bo, double noundef %i.bj)
+  invoke void @_RNvXsH_NtCsltEA4u8Pgfu_11candle_core6tensorRNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.x, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.bo, double noundef %12)
           to label %bb.i unwind label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -373,7 +375,7 @@ bb.n:                                             ; preds = %bb.l
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t)
-  invoke void @_RNvXsH_NtCsltEA4u8Pgfu_11candle_core6tensorRNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.t, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.bn, double noundef %11)
+  invoke void @_RNvXsH_NtCsltEA4u8Pgfu_11candle_core6tensorRNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.t, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.bn, double noundef %i.ag)
           to label %bb.p unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs3NyA1pFSltE_9candle_nn.exit320: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs3NyA1pFSltE_9candle_nn.exit367, %bb.ah, %bb.y, %bb.z, %bb.s, %bb.t
@@ -468,7 +470,7 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.u
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r)
-  invoke void @_RNvXsG_NtCsltEA4u8Pgfu_11candle_core6tensorNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.s, ptr noundef nonnull %i.co, double noundef %i.bk)
+  invoke void @_RNvXsG_NtCsltEA4u8Pgfu_11candle_core6tensorNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.s, ptr noundef nonnull %i.co, double noundef %13)
           to label %bb.aa unwind label %bb.y
 
 bb.y:                                             ; preds = %bb.x
@@ -542,7 +544,7 @@ bb.ag:                                            ; preds = %bb.ae
   store ptr %i.dd, ptr %i.w, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p)
-  invoke void @_RNvXsH_NtCsltEA4u8Pgfu_11candle_core6tensorRNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.p, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.ab, double noundef %8)
+  invoke void @_RNvXsH_NtCsltEA4u8Pgfu_11candle_core6tensorRNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.p, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.ab, double noundef %i.bj)
           to label %bb.ai unwind label %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs3NyA1pFSltE_9candle_nn.exit367: ; preds = %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %.split.thread.loopexit.split-lp, %bb.cp, %.noexc329
@@ -581,7 +583,7 @@ bb.ak:                                            ; preds = %bb.ai
   store ptr %i.di, ptr %i.q, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n)
-  invoke void @_RNvXsH_NtCsltEA4u8Pgfu_11candle_core6tensorRNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.n, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.w, double noundef %9)
+  invoke void @_RNvXsH_NtCsltEA4u8Pgfu_11candle_core6tensorRNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.n, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.w, double noundef %i.bk)
           to label %bb.al unwind label %.split.thread.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc329:                                        ; preds = %bb.ao, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs3NyA1pFSltE_9candle_nn.exit363
@@ -816,7 +818,7 @@ bb.bh:                                            ; preds = %bb.bf
   %i.eq = load ptr, ptr %i.m, align 8, !nonnull !4, !noundef !4
   store ptr %i.eq, ptr %i.e, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
-  invoke void @_RNvXsG_NtCsltEA4u8Pgfu_11candle_core6tensorNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.d, ptr noundef nonnull %i.ep, double noundef %i.ag)
+  invoke void @_RNvXsG_NtCsltEA4u8Pgfu_11candle_core6tensorNtB5_6TensorINtNtNtCsf3Ta7LF998c_4core3ops5arith3MuldE3mul(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.d, ptr noundef nonnull %i.ep, double noundef %3)
           to label %bb.bk unwind label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh
@@ -1219,6 +1221,9 @@ declare void @_RNvMs0_NtCsltEA4u8Pgfu_11candle_core8variableNtB5_3Var3set(ptr de
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RINvNtNtCsf3Ta7LF998c_4core4iter8adapters11try_processINtNtB2_3map3MapINtNtB2_6filter6FilterINtNtNtCsgCecv3eZDcN_5alloc3vec9into_iter8IntoIterNtNtCsltEA4u8Pgfu_11candle_core8variable3VarENCNvXs1_NtCs3NyA1pFSltE_9candle_nn5optimNtB37_5AdamWNtB37_9Optimizer3new0ENCB31_s_0ENtB37_8VarAdamWINtNtB6_6result6ResultzNtNtB2k_5error5ErrorENCINvXso_B4D_IB4B_INtB1x_3VecB4l_EB4X_EINtNtNtB4_6traits7collect12FromIteratorIB4B_B4l_B4X_EE9from_iterBQ_E0B5A_EB39_(ptr dead_on_unwind noalias nofree noundef writable sret([80 x i8]) align 8 captures(address) dereferenceable(80), ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32)) unnamed_addr #0
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare double @llvm.powi.f64.i32(double, i32) #17
+
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RNvXsk_NtCsltEA4u8Pgfu_11candle_core6tensorNtB5_6TensorNtNtNtCsf3Ta7LF998c_4core3ops5arith3Add3addCs3NyA1pFSltE_9candle_nn(ptr dead_on_unwind noalias nofree noundef writable sret([80 x i8]) align 8 captures(address) dereferenceable(80), ptr noundef nonnull, ptr noundef nonnull) unnamed_addr #0
 
@@ -1377,9 +1382,6 @@ declare void @_RNvMs_NtCsltEA4u8Pgfu_11candle_core5errorNtB4_5Error2bt(ptr dead_
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #27
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x double> @llvm.powi.v2f64.i32(<2 x double>, i32) #17
 
 attributes #0 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { cold noinline nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }

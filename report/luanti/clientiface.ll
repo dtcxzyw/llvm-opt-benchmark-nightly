@@ -204,35 +204,37 @@ bb.z:                                             ; preds = %_ZL17getAttachedObj
   %i.ft = load float, ptr %i.fs, align 4, !tbaa !299
   %i.fu = getelementptr inbounds nuw i8, ptr %i.dk, i64 332
   %i.fv = load float, ptr %i.fu, align 4, !tbaa !300
-  %8 = insertelement <2 x float> poison, float %i.fv, i64 0
-  %9 = insertelement <2 x float> %8, float %i.ft, i64 1
-  %10 = fpext nsz <2 x float> %9 to <2 x double>
-  %11 = fmul nsz <2 x double> %10, splat (double f0x3F91DF46A2529D39)
-  %12 = call nsz { <2 x double>, <2 x double> } @llvm.sincos.v2f64(<2 x double> %11) ; 2 uses
-  %13 = extractvalue { <2 x double>, <2 x double> } %12, 0 ; 3 uses
-  %14 = extractelement <2 x double> %13, i64 1
-  %15 = extractvalue { <2 x double>, <2 x double> } %12, 1 ; 3 uses
-  %16 = extractelement <2 x double> %15, i64 1
-  %17 = call nsz double @llvm.fmuladd.f64(double %14, double 0.000000e+00, double %16)
-  %18 = fptrunc nsz double %17 to float
-  %19 = extractelement <2 x double> %13, i64 0    ; 2 uses
-  %i.fw = fpext nsz float %18 to double           ; 2 uses
+  %8 = fpext nsz float %i.ft to double
+  %9 = fmul nsz double %8, f0x3F91DF46A2529D39
+  %sincos.i = call nsz { double, double } @llvm.sincos.f64(double %9) ; 2 uses
+  %sin.i = extractvalue { double, double } %sincos.i, 0 ; 2 uses
+  %cos.i = extractvalue { double, double } %sincos.i, 1 ; 2 uses
+  %10 = fneg nsz double %sin.i
+  %11 = call nsz double @llvm.fmuladd.f64(double %sin.i, double 0.000000e+00, double %cos.i)
+  %12 = fptrunc nsz double %11 to float
+  %13 = fpext nsz float %i.fv to double
+  %14 = fmul nsz double %13, f0x3F91DF46A2529D39
+  %sincos.i247 = call nsz { double, double } @llvm.sincos.f64(double %14) ; 2 uses
+  %sin.i248 = extractvalue { double, double } %sincos.i247, 0 ; 2 uses
+  %cos.i249 = extractvalue { double, double } %sincos.i247, 1 ; 2 uses
+  %i.fw = fpext nsz float %12 to double           ; 2 uses
   %i.fx = fneg nsz double %i.fw
-  %i.fy = fmul nsz double %19, %i.fx
-  %20 = fneg nsz <2 x double> %13
-  %i.fz = insertelement <2 x double> %20, double %i.fy, i64 0
-  %21 = call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %15, <2 x double> zeroinitializer, <2 x double> %i.fz)
-  %22 = fptrunc nsz <2 x double> %21 to <2 x float> ; 2 uses
-  %23 = extractelement <2 x double> %15, i64 0
-  %i.ga = fmul nsz double %23, %i.fw
-  %i.gb = call nsz double @llvm.fmuladd.f64(double %19, double 0.000000e+00, double %i.ga)
+  %i.fy = fmul nsz double %sin.i248, %i.fx
+  %15 = insertelement <2 x double> poison, double %cos.i249, i64 0
+  %16 = insertelement <2 x double> %15, double %cos.i, i64 1
+  %i.fz = insertelement <2 x double> poison, double %i.fy, i64 0
+  %17 = insertelement <2 x double> %i.fz, double %10, i64 1
+  %18 = call nsz <2 x double> @llvm.fmuladd.v2f64(<2 x double> %16, <2 x double> zeroinitializer, <2 x double> %17)
+  %19 = fptrunc nsz <2 x double> %18 to <2 x float> ; 2 uses
+  %i.ga = fmul nsz double %cos.i249, %i.fw
+  %i.gb = call nsz double @llvm.fmuladd.f64(double %sin.i248, double 0.000000e+00, double %i.ga)
   %i.gc = fptrunc nsz double %i.gb to float       ; 2 uses
   %i.gd = getelementptr inbounds nuw i8, ptr %i.dk, i64 1150
   %i.ge = load i8, ptr %i.gd, align 2, !tbaa !301, !range !165, !noundef !112
   %i.gf = trunc nuw i8 %i.ge to i1                ; 2 uses
-  %i.gg = fneg nsz <2 x float> %22
+  %i.gg = fneg nsz <2 x float> %19
   %i.gh = fneg nsz float %i.gc
-  %.sroa.0384.0 = select nsz i1 %i.gf, <2 x float> %i.gg, <2 x float> %22 ; 4 uses
+  %.sroa.0384.0 = select nsz i1 %i.gf, <2 x float> %i.gg, <2 x float> %19 ; 4 uses
   %.sroa.19.0 = select nsz i1 %i.gf, float %i.gh, float %i.gc ; 4 uses
   %i.gi = load i16, ptr %i.do, align 4, !tbaa !70 ; 2 uses
   %i.gj = getelementptr inbounds nuw i8, ptr %0, i64 60 ; 2 uses
@@ -635,6 +637,9 @@ declare i16 @llvm.abs.i16(i16, i1 immarg) #26
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.umax.i16(i16, i16) #22
 
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare { double, double } @llvm.sincos.f64(double) #26
+
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.fshl.i64(i64, i64, i64) #22
 
@@ -661,9 +666,6 @@ declare i32 @llvm.smin.i32(i32, i32) #22
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i16> @llvm.abs.v2i16(<2 x i16>, i1 immarg) #26
-
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare { <2 x double>, <2 x double> } @llvm.sincos.v2f64(<2 x double>) #26
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #22

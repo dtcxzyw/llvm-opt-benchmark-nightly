@@ -205,7 +205,7 @@ _ZN2cv4Mat_IdEC2ERKNS_3MatE.exit:                 ; preds = %bb.c
 
 bb.e:                                             ; preds = %_ZN2cv4Mat_IdEC2ERKNS_3MatE.exit
   %i.aq = extractvalue { i64, i64 } %i.ap, 0      ; 2 uses
-  %i.ar = extractvalue { i64, i64 } %i.ap, 1
+  %i.ar = extractvalue { i64, i64 } %i.ap, 1      ; 2 uses
   call void @_ZN2cv3MatD2Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %13) #29
   %i.as = load i32, ptr %1, align 8, !tbaa !148
   %i.at = and i32 %i.as, 4064
@@ -348,11 +348,16 @@ bb.u:                                             ; preds = %bb.t
   %i.bp = load double, ptr %i.a, align 8, !tbaa !59
   %i.bq = load double, ptr %i.b, align 8, !tbaa !59
   %i.br = load double, ptr %i.c, align 8, !tbaa !59
+  %.sroa.7.12.extract.shift = lshr i64 %i.ar, 32
   %i.bs = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.bt = load double, ptr %i.d, align 8, !tbaa !59
-  %30 = bitcast i64 %i.ar to <2 x i32>
-  %31 = sitofp <2 x i32> %30 to <2 x double>      ; 3 uses
-  %i.bu = fmul nnan <2 x double> %31, splat (double 5.000000e-01) ; 2 uses
+  %.sroa.7.8.extract.trunc = trunc i64 %i.ar to i32
+  %30 = sitofp i32 %.sroa.7.8.extract.trunc to double ; 2 uses
+  %.sroa.7.12.extract.trunc = trunc nuw i64 %.sroa.7.12.extract.shift to i32
+  %31 = sitofp i32 %.sroa.7.12.extract.trunc to double ; 2 uses
+  %32 = insertelement <2 x double> poison, double %30, i64 0
+  %33 = insertelement <2 x double> %32, double %31, i64 1
+  %i.bu = fmul nnan <2 x double> %33, splat (double 5.000000e-01) ; 2 uses
   %i.bv = insertelement <2 x double> poison, double %i.bp, i64 0
   %i.bw = insertelement <2 x double> %i.bv, double %i.br, i64 1
   %i.bx = fsub <2 x double> %i.bw, %i.bu          ; 2 uses
@@ -436,9 +441,7 @@ bb.y:                                             ; preds = %bb.x
   %i.dd = sitofp i32 %.sroa.0.4.extract.trunc to double
   %i.de = load double, ptr %i.c, align 8, !tbaa !59
   %i.df = fsub double %i.dd, %i.de
-  %32 = extractelement <2 x double> %31, i64 0
-  %33 = extractelement <2 x double> %31, i64 1
-  invoke void @_ZN2cv4face11FacemarkLBF4BBoxC1Edddd(ptr noundef nonnull align 8 dereferenceable(64) %26, double noundef %i.dc, double noundef %i.df, double noundef %32, double noundef %33)
+  invoke void @_ZN2cv4face11FacemarkLBF4BBoxC1Edddd(ptr noundef nonnull align 8 dereferenceable(64) %26, double noundef %i.dc, double noundef %i.df, double noundef %30, double noundef %31)
           to label %bb.z unwind label %bb.au
 
 bb.z:                                             ; preds = %bb.y

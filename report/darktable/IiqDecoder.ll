@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
   %i.w = load i16, ptr %i.v, align 4
   %.fr494 = freeze i16 %i.w
   %i.x = icmp eq i16 %.fr494, -8531               ; 3 uses
-  %i.y = load ptr, ptr %1, align 8                ; 17 uses
+  %i.y = load ptr, ptr %1, align 8                ; 18 uses
   %i.z = icmp sgt i32 %i.t, -1                    ; 10 uses
   %i.aa = zext i32 %.promoted to i64              ; 17 uses
   %i.ab = add nuw nsw i64 %i.aa, 2                ; 3 uses
@@ -229,12 +229,12 @@ _ZN8rawspeed10ByteStream6getU16Ev.exit.us:        ; preds = %"_ZZNK8rawspeed10Ii
 _ZN8rawspeed10ByteStream6getU16Ev.exit.us.1:      ; preds = %_ZN8rawspeed10ByteStream6getU16Ev.exit.us
   %i.ae = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.ab
   %.0.copyload.i.i.i.i.i.i.us.1 = load i16, ptr %i.ae, align 1
-  %i.af = add nuw nsw i64 %i.aa, 6
+  %i.af = add nuw nsw i64 %i.aa, 6                ; 2 uses
   %.not.i.i.i.i.i.i.us.2 = icmp samesign ugt i64 %i.af, %i.u
   br i1 %.not.i.i.i.i.i.i.us.2, label %.split.us, label %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.2
 
 _ZN8rawspeed10ByteStream6getU16Ev.exit.us.2:      ; preds = %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.1
-  %i.ag = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.ad ; 2 uses
+  %i.ag = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.ad
   %.0.copyload.i.i.i.i.i.i.us.2 = load i16, ptr %i.ag, align 1
   %i.ah = add nuw nsw i64 %i.aa, 8                ; 2 uses
   %.not.i.i.i.i.i.i.us.3 = icmp samesign ugt i64 %i.ah, %i.u
@@ -249,7 +249,8 @@ _ZN8rawspeed10ByteStream6getU16Ev.exit.us.3:      ; preds = %_ZN8rawspeed10ByteS
   br i1 %or.cond667, label %.split.us, label %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5
 
 _ZN8rawspeed10ByteStream6getU16Ev.exit.us.5:      ; preds = %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.3
-  %4 = load <2 x i16>, ptr %i.ag, align 1
+  %4 = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.af
+  %.0.copyload.i.i.i.i.i.i.us.3 = load i16, ptr %4, align 1
   %i.ak = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.ah
   %i.al = load <2 x i16>, ptr %i.ak, align 1
   %i.am = add nuw nsw i64 %i.aa, 14
@@ -260,16 +261,17 @@ _ZN8rawspeed10ByteStream6getU16Ev.exit.us.5:      ; preds = %_ZN8rawspeed10ByteS
   br i1 %or.cond638, label %.split.us, label %.split397.us
 
 .split397.us:                                     ; preds = %_ZN8rawspeed10ByteStream6getU16Ev.exit.5, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5
-  %.sroa.9.0.a = phi i16 [ %.0.copyload.i.i.i.i.i.i.us.2, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5 ], [ %i.az, %_ZN8rawspeed10ByteStream6getU16Ev.exit.5 ] ; 3 uses
-  %.sroa.6.0.a = phi i16 [ %.0.copyload.i.i.i.i.i.i.us.1, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5 ], [ %i.aw, %_ZN8rawspeed10ByteStream6getU16Ev.exit.5 ]
-  %.sroa.0.0.a = phi i16 [ %.0.copyload.i.i.i.i.i.i.us, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5 ], [ %i.at, %_ZN8rawspeed10ByteStream6getU16Ev.exit.5 ] ; 2 uses
+  %.sroa.9.0.a = phi i16 [ %.0.copyload.i.i.i.i.i.i.us.3, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5 ], [ %i.be, %_ZN8rawspeed10ByteStream6getU16Ev.exit.5 ] ; 3 uses
+  %.sroa.6.0.a = phi i16 [ %.0.copyload.i.i.i.i.i.i.us.2, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5 ], [ %i.az, %_ZN8rawspeed10ByteStream6getU16Ev.exit.5 ] ; 4 uses
+  %.sroa.0.0.a = phi i16 [ %.0.copyload.i.i.i.i.i.i.us.1, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5 ], [ %i.aw, %_ZN8rawspeed10ByteStream6getU16Ev.exit.5 ]
+  %.sroa.0.0 = phi i16 [ %.0.copyload.i.i.i.i.i.i.us, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5 ], [ %i.at, %_ZN8rawspeed10ByteStream6getU16Ev.exit.5 ] ; 2 uses
   %.promoted486.in = phi i64 [ %i.an, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5 ], [ %i.bj, %_ZN8rawspeed10ByteStream6getU16Ev.exit.5 ] ; 2 uses
-  %5 = phi <2 x i16> [ %4, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5 ], [ %8, %_ZN8rawspeed10ByteStream6getU16Ev.exit.5 ] ; 3 uses
   %i.ao = phi <2 x i16> [ %i.al, %_ZN8rawspeed10ByteStream6getU16Ev.exit.us.5 ], [ %i.bh, %_ZN8rawspeed10ByteStream6getU16Ev.exit.5 ] ; 4 uses
   %.promoted486 = trunc nuw i64 %.promoted486.in to i32
   store i32 %.promoted486, ptr %i.r, align 8
-  %6 = shufflevector <2 x i16> %5, <2 x i16> %i.ao, <4 x i32> <i32 poison, i32 1, i32 2, i32 3>
-  %i.ap = insertelement <4 x i16> %6, i16 %.sroa.9.0.a, i64 0
+  %5 = shufflevector <2 x i16> %i.ao, <2 x i16> poison, <4 x i32> <i32 poison, i32 poison, i32 0, i32 1>
+  %6 = insertelement <4 x i16> %5, i16 %.sroa.6.0.a, i64 0
+  %i.ap = insertelement <4 x i16> %6, i16 %.sroa.9.0.a, i64 1
   %.fr = freeze <4 x i16> %i.ap
   %i.aq = icmp eq <4 x i16> %.fr, zeroinitializer
   %i.ar = bitcast <4 x i1> %i.aq to i4
@@ -300,7 +302,7 @@ _ZN8rawspeed10ByteStream6getU16Ev.exit.1:         ; preds = %_ZN8rawspeed10ByteS
 _ZN8rawspeed10ByteStream6getU16Ev.exit.2:         ; preds = %_ZN8rawspeed10ByteStream6getU16Ev.exit.1
   %i.ay = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.au
   %.0.copyload.i.i.i.i.i.i.2 = load i16, ptr %i.ay, align 1
-  %i.az = tail call i16 @llvm.bswap.i16(i16 %.0.copyload.i.i.i.i.i.i.2) ; 2 uses
+  %i.az = tail call i16 @llvm.bswap.i16(i16 %.0.copyload.i.i.i.i.i.i.2)
   %i.ba = add nuw nsw i64 %i.aa, 8                ; 2 uses
   %.not.i.i.i.i.i.i.3 = icmp samesign ugt i64 %i.ba, %i.u
   br i1 %.not.i.i.i.i.i.i.3, label %.split.us, label %_ZN8rawspeed10ByteStream6getU16Ev.exit.3
@@ -325,13 +327,13 @@ _ZN8rawspeed10ByteStream6getU16Ev.exit.5:         ; preds = %_ZN8rawspeed10ByteS
   %i.bj = add nuw nsw i64 %i.aa, 16               ; 2 uses
   %.not.i.i.i.i.i.i.7 = icmp samesign ugt i64 %i.bj, %i.u
   %or.cond639 = select i1 %.not.i.i.i.i.i.i.6, i1 true, i1 %.not.i.i.i.i.i.i.7
-  %7 = insertelement <2 x i16> poison, i16 %i.az, i64 0
-  %8 = insertelement <2 x i16> %7, i16 %i.be, i64 1
   br i1 %or.cond639, label %.split.us, label %.split397.us
 
 _ZN8rawspeed19roundUpDivisionSafeEmm.exit142:     ; preds = %.split397.us
-  %i.bk = add <2 x i16> %5, splat (i16 -1)
-  %.lhs.trunc = add i16 %.sroa.9.0.a, -1
+  %7 = insertelement <2 x i16> poison, i16 %.sroa.6.0.a, i64 0
+  %8 = insertelement <2 x i16> %7, i16 %.sroa.9.0.a, i64 1
+  %i.bk = add <2 x i16> %8, splat (i16 -1)
+  %.lhs.trunc = add i16 %.sroa.6.0.a, -1
   %i.bl = udiv <2 x i16> %i.bk, %i.ao             ; 2 uses
   %i.bm = extractelement <2 x i16> %i.bl, i64 0   ; 3 uses
   %.zext = zext i16 %i.bm to i32
@@ -348,25 +350,24 @@ _ZN8rawspeed19roundUpDivisionSafeEmm.exit142:     ; preds = %.split397.us
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.bt, i8 0, i64 %.idx.i.i.i.i.i.i.i.i, i1 false), !tbaa !289, !noalias !287
   %i.bu = extractelement <2 x i16> %i.ao, i64 1   ; 2 uses
   %i.bv = uitofp i16 %i.bu to float               ; 4 uses
-  %i.bw = zext i16 %.sroa.6.0.a to i32            ; 2 uses
+  %i.bw = zext i16 %.sroa.0.0.a to i32            ; 2 uses
   %i.bx = zext i16 %i.bu to i32                   ; 3 uses
-  %9 = extractelement <2 x i16> %5, i64 1
-  %i.by = zext i16 %9 to i32
+  %i.by = zext i16 %.sroa.9.0.a to i32
   %i.bz = sub nsw i32 %i.by, %i.bx
   %i.ca = add nsw i32 %i.bz, %i.bw                ; 2 uses
   %i.cb = extractelement <2 x i16> %i.ao, i64 0   ; 4 uses
   %.not387477 = icmp ugt i16 %i.cb, %.lhs.trunc
   %i.cc = uitofp i16 %i.cb to float               ; 2 uses
-  %i.cd = zext i16 %.sroa.0.0.a to i32
+  %i.cd = zext i16 %.sroa.0.0 to i32
   %i.ce = zext i16 %i.cb to i32
-  %i.cf = zext i16 %.sroa.9.0.a to i32
+  %i.cf = zext i16 %.sroa.6.0.a to i32
   %i.cg = sub nsw i32 %i.cf, %i.ce
   %i.ch = add nsw i32 %i.cg, %i.cd                ; 2 uses
   %i.ci = zext nneg i32 %.0.i to i64              ; 18 uses
   %i.cj = zext i16 %i.bm to i64                   ; 7 uses
   %i.ck = zext nneg i32 %.0.i to i64
   %i.cl = zext i16 %i.cb to i64                   ; 2 uses
-  %i.cm = zext i16 %.sroa.0.0.a to i64
+  %i.cm = zext i16 %.sroa.0.0 to i64
   %i.cn = add nuw nsw i64 %i.cj, 1                ; 2 uses
   %i.co = getelementptr inbounds nuw i8, ptr %3, i64 4
   %i.cp = getelementptr inbounds nuw i8, ptr %3, i64 8

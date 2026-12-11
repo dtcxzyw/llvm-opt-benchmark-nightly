@@ -205,9 +205,8 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define internal fastcc void @_ZN12_GLOBAL__N_14mndlIN7Imf_3_44RgbaEEEvRNS1_7Array2DIT_EEiiiiiiiidddddd(i64 %.8.val, ptr nofree captures(none) %.16.val, i32 noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, i32 noundef %7, double noundef nofpclass(nan inf zero sub nnorm) %8, double noundef nofpclass(nan inf zero sub nnorm) %9, double noundef nofpclass(nan inf zero sub nnorm) %10, double noundef %11, double noundef nofpclass(nan inf zero sub) %12, double noundef nofpclass(nan inf zero sub) %13) unnamed_addr #4 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %14 = insertelement <2 x i32> poison, i32 %6, i64 0
-  %15 = insertelement <2 x i32> %14, i32 %7, i64 1
-  %16 = tail call <2 x i32> @llvm.smin.v2i32(<2 x i32> %15, <2 x i32> splat (i32 6)) ; 3 uses
+  %spec.store.select = tail call i32 @llvm.smin.i32(i32 %6, i32 6) ; 2 uses
+  %spec.store.select1 = tail call i32 @llvm.smin.i32(i32 %7, i32 6) ; 2 uses
   %i.a = fsub double %9, %8                       ; 2 uses
   %i.b = fmul double %i.a, %11
   %i.c = sitofp i32 %1 to double                  ; 2 uses
@@ -218,7 +217,9 @@ bb.a:
   %i.h = fdiv double %i.a, %i.e
   %i.i = fsub double %i.g, %10
   %i.j = fdiv double %i.i, %i.c
-  %i.k = sitofp <2 x i32> %16 to <2 x float>
+  %14 = insertelement <2 x i32> poison, i32 %spec.store.select, i64 0
+  %15 = insertelement <2 x i32> %14, i32 %spec.store.select1, i64 1
+  %i.k = sitofp <2 x i32> %15 to <2 x float>
   %i.l = fdiv <2 x float> splat (float 1.000000e+00), %i.k ; 2 uses
   %i.m = extractelement <2 x float> %i.l, i64 0   ; 2 uses
   %i.n = fpext float %i.m to double
@@ -240,8 +241,6 @@ bb.a:
   %i.x = sext i32 %4 to i64                       ; 2 uses
   %wide.trip.count26 = sext i32 %5 to i64
   %wide.trip.count = sext i32 %3 to i64
-  %17 = extractelement <2 x i32> %16, i64 1
-  %18 = extractelement <2 x i32> %16, i64 0
   br label %.preheader1
 
 .preheader1:                                      ; preds = %.preheader1.preheader, %._crit_edge17
@@ -636,7 +635,7 @@ _ZN12_GLOBAL__N_15scaleEfRN7Imf_3_44RgbaE.exit:   ; preds = %bb.ah, %bb.ai, %bb.
 
 ._crit_edge:                                      ; preds = %_ZN12_GLOBAL__N_13addEfRN7Imf_3_44RgbaE.exit
   %i.hv = add nuw nsw i32 %.0709, 1               ; 2 uses
-  %exitcond20.not = icmp eq i32 %i.hv, %18
+  %exitcond20.not = icmp eq i32 %i.hv, %spec.store.select
   br i1 %exitcond20.not, label %._crit_edge10.split.loopexit, label %.preheader, !llvm.loop !34
 
 bb.aq:                                            ; preds = %.preheader, %_ZN12_GLOBAL__N_13addEfRN7Imf_3_44RgbaE.exit
@@ -653,15 +652,15 @@ bb.aq:                                            ; preds = %.preheader, %_ZN12_
 bb.ar:                                            ; preds = %bb.aq, %bb.ar
   %.04 = phi i32 [ 0, %bb.aq ], [ %i.ij, %bb.ar ] ; 2 uses
   %.0673 = phi double [ %13, %bb.aq ], [ %i.in, %bb.ar ] ; 3 uses
-  %.0682 = phi double [ %12, %bb.aq ], [ %i.ii, %bb.ar ] ; 2 uses
+  %.0682 = phi double [ %12, %bb.aq ], [ %i.ii, %bb.ar ]
   %i.ic = fneg double %.0673
   %i.id = fmul double %.0673, %i.ic
-  %19 = fmul double %.0682, 2.000000e+00
-  %20 = insertelement <2 x double> poison, double %.0682, i64 0 ; 2 uses
-  %21 = insertelement <2 x double> %20, double %19, i64 1
-  %i.ie = insertelement <2 x double> %20, double %.0673, i64 1
+  %16 = insertelement <2 x double> poison, double %.0682, i64 0
+  %17 = shufflevector <2 x double> %16, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
+  %18 = fmul <2 x double> %17, <double 1.000000e+00, double 2.000000e+00>
+  %i.ie = insertelement <2 x double> %17, double %.0673, i64 1
   %i.if = insertelement <2 x double> %i.ib, double %i.id, i64 0
-  %i.ig = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %21, <2 x double> %i.ie, <2 x double> %i.if) ; 2 uses
+  %i.ig = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %18, <2 x double> %i.ie, <2 x double> %i.if) ; 2 uses
   %i.ih = extractelement <2 x double> %i.ig, i64 0 ; 2 uses
   %i.ii = fadd double %i.an, %i.ih
   %i.ij = add nuw nsw i32 %.04, 1                 ; 2 uses
@@ -1016,7 +1015,7 @@ _ZN12_GLOBAL__N_13addEfRN7Imf_3_44RgbaE.exit:     ; preds = %bb.bx, %bb.by, %bb.
   %.033.i.i.i18.i81 = phi i16 [ %i.ot, %bb.cc ], [ %i.pe, %bb.by ], [ %i.pg, %bb.ca ], [ %i.po, %bb.cb ], [ %i.ow, %bb.bx ], [ %i.qd, %bb.cf ], [ %i.pz, %bb.ce ] ; 4 uses
   store i16 %.033.i.i.i18.i81, ptr %i.ag, align 2, !tbaa !10
   %i.qe = add nuw nsw i32 %.0695, 1               ; 2 uses
-  %exitcond.not = icmp eq i32 %i.qe, %17
+  %exitcond.not = icmp eq i32 %i.qe, %spec.store.select1
   br i1 %exitcond.not, label %._crit_edge, label %bb.aq, !llvm.loop !36
 }
 
@@ -1213,21 +1212,23 @@ _ZN12_GLOBAL__N_15scaleEfR2GZ.exit.i:             ; preds = %bb.m, %bb.l, %bb.j,
 
 bb.n:                                             ; preds = %bb.n, %.preheader.i
   %.04.i = phi i32 [ 0, %.preheader.i ], [ %i.cl, %bb.n ] ; 2 uses
-  %3 = phi <2 x double> [ zeroinitializer, %.preheader.i ], [ %5, %bb.n ] ; 3 uses
-  %4 = extractelement <2 x double> %3, i64 1      ; 2 uses
-  %i.cd = fneg double %4
-  %i.ce = fmul double %4, %i.cd
-  %i.cf = shufflevector <2 x double> %3, <2 x double> poison, <2 x i32> zeroinitializer
+  %.0673.i = phi double [ 0.000000e+00, %.preheader.i ], [ %5, %bb.n ] ; 3 uses
+  %.0682.i = phi double [ 0.000000e+00, %.preheader.i ], [ %i.ck, %bb.n ]
+  %i.cd = fneg double %.0673.i
+  %i.ce = fmul double %.0673.i, %i.cd
+  %3 = insertelement <2 x double> poison, double %.0682.i, i64 0
+  %i.cf = shufflevector <2 x double> %3, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.cg = fmul <2 x double> %i.cf, <double 1.000000e+00, double 2.000000e+00>
+  %4 = insertelement <2 x double> %i.cf, double %.0673.i, i64 1
   %i.ch = insertelement <2 x double> %i.z, double %i.ce, i64 0
-  %i.ci = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.cg, <2 x double> %3, <2 x double> %i.ch) ; 2 uses
+  %i.ci = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.cg, <2 x double> %4, <2 x double> %i.ch) ; 2 uses
   %i.cj = extractelement <2 x double> %i.ci, i64 0 ; 2 uses
   %i.ck = fadd double %i.ah, %i.cj
   %i.cl = add nuw nsw i32 %.04.i, 1               ; 2 uses
   %i.cm = icmp samesign ult i32 %.04.i, 255
   %i.cn = fcmp olt double %i.cj, 1.000000e+02
   %i.co = select i1 %i.cm, i1 %i.cn, i1 false
-  %5 = insertelement <2 x double> %i.ci, double %i.ck, i64 0
+  %5 = extractelement <2 x double> %i.ci, i64 1
   br i1 %i.co, label %bb.n, label %bb.o, !llvm.loop !39
 
 bb.o:                                             ; preds = %bb.n
@@ -1330,21 +1331,23 @@ _ZN12_GLOBAL__N_13addEfR2GZ.exit.i:               ; preds = %bb.y, %bb.x, %bb.v,
 
 bb.z:                                             ; preds = %bb.z, %_ZN12_GLOBAL__N_13addEfR2GZ.exit.i
   %.04.1.i = phi i32 [ 0, %_ZN12_GLOBAL__N_13addEfR2GZ.exit.i ], [ %i.fc, %bb.z ] ; 2 uses
-  %6 = phi <2 x double> [ zeroinitializer, %_ZN12_GLOBAL__N_13addEfR2GZ.exit.i ], [ %8, %bb.z ] ; 3 uses
-  %7 = extractelement <2 x double> %6, i64 1      ; 2 uses
-  %i.eu = fneg double %7
-  %i.ev = fmul double %7, %i.eu
-  %i.ew = shufflevector <2 x double> %6, <2 x double> poison, <2 x i32> zeroinitializer
+  %.0673.1.i = phi double [ 0.000000e+00, %_ZN12_GLOBAL__N_13addEfR2GZ.exit.i ], [ %8, %bb.z ] ; 3 uses
+  %.0682.1.i = phi double [ 0.000000e+00, %_ZN12_GLOBAL__N_13addEfR2GZ.exit.i ], [ %i.fb, %bb.z ]
+  %i.eu = fneg double %.0673.1.i
+  %i.ev = fmul double %.0673.1.i, %i.eu
+  %6 = insertelement <2 x double> poison, double %.0682.1.i, i64 0
+  %i.ew = shufflevector <2 x double> %6, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.ex = fmul <2 x double> %i.ew, <double 1.000000e+00, double 2.000000e+00>
+  %7 = insertelement <2 x double> %i.ew, double %.0673.1.i, i64 1
   %i.ey = insertelement <2 x double> %i.w, double %i.ev, i64 0
-  %i.ez = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ex, <2 x double> %6, <2 x double> %i.ey) ; 2 uses
+  %i.ez = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ex, <2 x double> %7, <2 x double> %i.ey) ; 2 uses
   %i.fa = extractelement <2 x double> %i.ez, i64 0 ; 2 uses
   %i.fb = fadd double %i.ah, %i.fa
   %i.fc = add nuw nsw i32 %.04.1.i, 1             ; 2 uses
   %i.fd = icmp samesign ult i32 %.04.1.i, 255
   %i.fe = fcmp olt double %i.fa, 1.000000e+02
   %i.ff = select i1 %i.fd, i1 %i.fe, i1 false
-  %8 = insertelement <2 x double> %i.ez, double %i.fb, i64 0
+  %8 = extractelement <2 x double> %i.ez, i64 1
   br i1 %i.ff, label %bb.z, label %bb.aa, !llvm.loop !39
 
 bb.aa:                                            ; preds = %bb.z
@@ -1447,21 +1450,23 @@ _ZN12_GLOBAL__N_13addEfR2GZ.exit.1.i:             ; preds = %bb.ak, %bb.aj, %bb.
 
 bb.al:                                            ; preds = %bb.al, %_ZN12_GLOBAL__N_13addEfR2GZ.exit.1.i
   %.04.2.i = phi i32 [ 0, %_ZN12_GLOBAL__N_13addEfR2GZ.exit.1.i ], [ %i.ht, %bb.al ] ; 2 uses
-  %9 = phi <2 x double> [ zeroinitializer, %_ZN12_GLOBAL__N_13addEfR2GZ.exit.1.i ], [ %11, %bb.al ] ; 3 uses
-  %10 = extractelement <2 x double> %9, i64 1     ; 2 uses
-  %i.hl = fneg double %10
-  %i.hm = fmul double %10, %i.hl
-  %i.hn = shufflevector <2 x double> %9, <2 x double> poison, <2 x i32> zeroinitializer
+  %.0673.2.i = phi double [ 0.000000e+00, %_ZN12_GLOBAL__N_13addEfR2GZ.exit.1.i ], [ %11, %bb.al ] ; 3 uses
+  %.0682.2.i = phi double [ 0.000000e+00, %_ZN12_GLOBAL__N_13addEfR2GZ.exit.1.i ], [ %i.hs, %bb.al ]
+  %i.hl = fneg double %.0673.2.i
+  %i.hm = fmul double %.0673.2.i, %i.hl
+  %9 = insertelement <2 x double> poison, double %.0682.2.i, i64 0
+  %i.hn = shufflevector <2 x double> %9, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.ho = fmul <2 x double> %i.hn, <double 1.000000e+00, double 2.000000e+00>
+  %10 = insertelement <2 x double> %i.hn, double %.0673.2.i, i64 1
   %i.hp = insertelement <2 x double> %i.aa, double %i.hm, i64 0
-  %i.hq = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ho, <2 x double> %9, <2 x double> %i.hp) ; 2 uses
+  %i.hq = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ho, <2 x double> %10, <2 x double> %i.hp) ; 2 uses
   %i.hr = extractelement <2 x double> %i.hq, i64 0 ; 2 uses
   %i.hs = fadd double %i.ah, %i.hr
   %i.ht = add nuw nsw i32 %.04.2.i, 1             ; 2 uses
   %i.hu = icmp samesign ult i32 %.04.2.i, 255
   %i.hv = fcmp olt double %i.hr, 1.000000e+02
   %i.hw = select i1 %i.hu, i1 %i.hv, i1 false
-  %11 = insertelement <2 x double> %i.hq, double %i.hs, i64 0
+  %11 = extractelement <2 x double> %i.hq, i64 1
   br i1 %i.hw, label %bb.al, label %bb.am, !llvm.loop !39
 
 bb.am:                                            ; preds = %bb.al
@@ -1864,6 +1869,9 @@ declare float @sqrtf(float noundef) local_unnamed_addr #1
 declare float @sinf(float noundef) local_unnamed_addr #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smin.i32(i32, i32) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.fabs.f32(float) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
@@ -1886,9 +1894,6 @@ declare <2 x float> @llvm.floor.v2f32(<2 x float>) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.ceil.v2f32(<2 x float>) #2
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x i32> @llvm.smin.v2i32(<2 x i32>, <2 x i32>) #2
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nocallback nofree nosync nounwind willreturn memory(errnomem: write) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

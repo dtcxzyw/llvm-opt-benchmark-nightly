@@ -205,7 +205,7 @@ bb.az:                                            ; preds = %bb.ax, %bb.ay
           to label %bb.ba unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ba:                                            ; preds = %bb.az
-  %i.hq = extractvalue { i64, i64 } %i.hp, 1      ; 2 uses
+  %i.hq = extractvalue { i64, i64 } %i.hp, 1      ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %52) #26
   %i.hr = load i32, ptr %i.bw, align 4, !tbaa !78
   %i.hs = load ptr, ptr %i.by, align 8, !tbaa !67 ; 2 uses
@@ -214,7 +214,7 @@ bb.ba:                                            ; preds = %bb.az
   %i.hv = icmp slt i32 %i.hr, 2
   %i.hw = fpext <2 x float> %i.gq to <2 x double>
   %i.hx = bitcast i64 %i.hq to <2 x i32>
-  %i.hy = shufflevector <2 x i32> %i.hx, <2 x i32> poison, <2 x i32> <i32 1, i32 0> ; 3 uses
+  %i.hy = shufflevector <2 x i32> %i.hx, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
   %i.hz = sitofp <2 x i32> %i.hy to <2 x double>
   %i.ia = fmul nnan <2 x double> %i.hz, splat (double 5.000000e-01)
   %i.ib = fsub <2 x double> %i.ia, %i.hw          ; 2 uses
@@ -421,7 +421,9 @@ bb.bo:                                            ; preds = %bb.bn
   call void @llvm.lifetime.start.p0(ptr nonnull %65) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %66) #26
   %i.jr = load <2 x i32>, ptr %i.bv, align 8, !tbaa !53 ; 2 uses
-  %i.js = sub nsw <2 x i32> %i.hy, %i.jr
+  %96 = bitcast i64 %i.hq to <2 x i32>
+  %97 = shufflevector <2 x i32> %96, <2 x i32> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
+  %i.js = sub nsw <2 x i32> %97, %i.jr
   %i.jt = sdiv <2 x i32> %i.js, splat (i32 2)
   %i.ju = call <2 x i32> @llvm.smax.v2i32(<2 x i32> %i.jt, <2 x i32> zeroinitializer)
   %i.jv = shufflevector <2 x i32> %i.ju, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
@@ -682,7 +684,7 @@ bb.cl:                                            ; preds = %bb.ck
   call void @llvm.lifetime.start.p0(ptr nonnull %81) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %82) #26
   %i.ln = load <2 x i32>, ptr %i.bv, align 8, !tbaa !53 ; 2 uses
-  %i.lo = sub nsw <2 x i32> %i.hy, %i.ln
+  %i.lo = sub nsw <2 x i32> %97, %i.ln
   %i.lp = sdiv <2 x i32> %i.lo, splat (i32 2)
   %i.lq = call <2 x i32> @llvm.smax.v2i32(<2 x i32> %i.lp, <2 x i32> zeroinitializer)
   %i.lr = shufflevector <2 x i32> %i.lq, <2 x i32> poison, <2 x i32> <i32 1, i32 0>

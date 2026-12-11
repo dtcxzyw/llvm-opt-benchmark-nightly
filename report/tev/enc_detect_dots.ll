@@ -204,15 +204,16 @@ bb.as:                                            ; preds = %bb.ar, %_ZN3jxl12_G
   br i1 %exitcond33.not.i.i, label %._crit_edge.loopexit.i.i, label %.lr.ph12.split.us.i.i, !llvm.loop !249
 
 ._crit_edge.loopexit.i.i:                         ; preds = %..loopexit_crit_edge.us.i.i
-  %23 = insertelement <4 x i32> poison, i32 %.451.us.i.i, i64 0
-  %24 = insertelement <4 x i32> %23, i32 %.4.us.i.i, i64 1
-  %25 = sitofp <4 x i32> %24 to <4 x float>
-  %26 = shufflevector <4 x float> %25, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
-  %i.po = insertelement <4 x float> poison, float %i.pi, i64 0
-  %i.pp = insertelement <4 x float> %i.po, float %i.ph, i64 1
-  %i.pq = insertelement <4 x float> %i.pp, float %i.pl, i64 2
-  %i.pr = insertelement <4 x float> %i.pq, float %i.pk, i64 3
-  %i.ps = fdiv <4 x float> %i.pr, %26             ; 4 uses
+  %23 = sitofp i32 %.451.us.i.i to float
+  %24 = sitofp i32 %.4.us.i.i to float
+  %25 = insertelement <4 x float> poison, float %i.pi, i64 0
+  %26 = insertelement <4 x float> %25, float %i.ph, i64 1
+  %i.po = insertelement <4 x float> %26, float %i.pl, i64 2
+  %i.pp = insertelement <4 x float> %i.po, float %i.pk, i64 3
+  %i.pq = insertelement <4 x float> poison, float %23, i64 0
+  %i.pr = insertelement <4 x float> %i.pq, float %24, i64 2
+  %27 = shufflevector <4 x float> %i.pr, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 2, i32 2>
+  %i.ps = fdiv <4 x float> %i.pp, %27             ; 4 uses
   %i.pt = extractelement <4 x float> %i.ps, i64 0 ; 3 uses
   %i.pu = extractelement <4 x float> %i.ps, i64 2 ; 3 uses
   %i.pv = shufflevector <4 x float> %i.ps, <4 x float> poison, <2 x i32> <i32 0, i32 2> ; 2 uses

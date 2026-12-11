@@ -205,7 +205,7 @@ _ZNSt6vectorIdSaIdEEC2EmRKdRKS0_.exit177.i:       ; preds = %.noexc176.i, %_ZNSt
   %.sroa.0226.0.i = phi ptr [ null, %_ZNSt6vectorIdSaIdEEC2EmRKdRKS0_.exit157.i ], [ %i.cfa, %.noexc176.i ] ; 7 uses
   %.sroa.11.0.i732 = phi i64 [ 0, %_ZNSt6vectorIdSaIdEEC2EmRKdRKS0_.exit157.i ], [ %i.cfd, %.noexc176.i ]
   %i.cff = uitofp nneg i32 %i.cee to double       ; 2 uses
-  %i.cfg = fdiv double 3.600000e+02, %i.cff       ; 32 uses
+  %i.cfg = fdiv double 3.600000e+02, %i.cff       ; 30 uses
   %i.cfh = fmul double %i.cfg, %i.cff
   %i.cfi = fmul double %i.cfh, 5.000000e-01
   %i.cfj = fsub double -1.800000e+02, %i.cfi      ; 4 uses
@@ -252,7 +252,7 @@ _ZNSt6vectorIdSaIdEEC2EmRKdRKS0_.exit177.i:       ; preds = %.noexc176.i, %_ZNSt
   %i.cgf = getelementptr i8, ptr %.sroa.0232.0333.i, i64 %i.cgd
   %xtraiter = and i64 %wide.trip.count.i.i735, 7
   %i.cgg = icmp ult i32 %i.cfq, 7
-  %i.cgh = insertelement <2 x double> <double poison, double 6.000000e+00>, double %i.cfg, i64 0 ; 2 uses
+  %i.cgh = insertelement <2 x double> poison, double %i.cfg, i64 0 ; 2 uses
   %i.cgi = insertelement <2 x double> <double 6.000000e+00, double poison>, double %i.cfg, i64 1 ; 2 uses
   %min.iters.check3013 = icmp slt i32 %i.ceh, 4
   %n.vec3015 = and i64 %wide.trip.count409.i, 2147483644 ; 3 uses
@@ -552,11 +552,13 @@ _ZL8spline1ddPKdiPdS1_.exit.loopexit.i:           ; preds = %.lr.ph40.i.i, %.lr.
   %i.clt = getelementptr inbounds [8 x i8], ptr %.sroa.0260.0302317.i, i64 %i.clm ; 2 uses
   %i.clu = getelementptr inbounds [8 x i8], ptr %.sroa.0260.0302317.i, i64 %i.clo ; 2 uses
   %i.clv = fmul double %i.clj, 3.000000e+00
-  %144 = call double @llvm.fmuladd.f64(double %i.cll, double %i.cfg, double %i.clc)
-  %145 = call double @llvm.fmuladd.f64(double %i.clv, double %i.clj, double -1.000000e+00)
-  %i.clw = insertelement <2 x double> poison, double %144, i64 0
-  %i.clx = insertelement <2 x double> %i.clw, double %145, i64 1
-  %i.cly = fdiv <2 x double> %i.clx, %i.cgh       ; 4 uses
+  %144 = insertelement <2 x double> poison, double %i.cll, i64 0
+  %145 = insertelement <2 x double> %144, double %i.clv, i64 1
+  %146 = insertelement <2 x double> %i.cgh, double %i.clj, i64 1 ; 2 uses
+  %i.clw = insertelement <2 x double> <double poison, double -1.000000e+00>, double %i.clc, i64 0
+  %147 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %145, <2 x double> %146, <2 x double> %i.clw)
+  %i.clx = insertelement <2 x double> %146, double 6.000000e+00, i64 1
+  %i.cly = fdiv <2 x double> %147, %i.clx         ; 4 uses
   %i.clz = extractelement <2 x double> %i.cly, i64 0 ; 5 uses
   %foldExtExtBinop3321 = fmul <2 x double> %i.cly, %i.cly
   %i.cma = extractelement <2 x double> %foldExtExtBinop3321, i64 0
@@ -596,11 +598,13 @@ _ZL8spline1ddPKdiPdS1_.exit.loopexit.i:           ; preds = %.lr.ph40.i.i, %.lr.
   %i.cnd = fneg double %i.cmx
   %i.cne = call double @llvm.fmuladd.f64(double %i.cnc, double %i.cmx, double %i.cnd) ; 2 uses
   %i.cnf = fmul double %i.cmx, 3.000000e+00
-  %146 = call double @llvm.fmuladd.f64(double %i.cmz, double %i.cfg, double %i.cmq)
-  %147 = call double @llvm.fmuladd.f64(double %i.cnf, double %i.cmx, double -1.000000e+00)
-  %i.cng = insertelement <2 x double> poison, double %146, i64 0
-  %i.cnh = insertelement <2 x double> %i.cng, double %147, i64 1
-  %i.cni = fdiv <2 x double> %i.cnh, %i.cgh       ; 5 uses
+  %148 = insertelement <2 x double> poison, double %i.cmz, i64 0
+  %149 = insertelement <2 x double> %148, double %i.cnf, i64 1
+  %150 = insertelement <2 x double> %i.cgh, double %i.cmx, i64 1 ; 2 uses
+  %i.cng = insertelement <2 x double> <double poison, double -1.000000e+00>, double %i.cmq, i64 0
+  %151 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %149, <2 x double> %150, <2 x double> %i.cng)
+  %i.cnh = insertelement <2 x double> %150, double 6.000000e+00, i64 1
+  %i.cni = fdiv <2 x double> %151, %i.cnh         ; 5 uses
   %i.cnj = extractelement <2 x double> %i.cni, i64 0 ; 5 uses
   %foldExtExtBinop3323 = fmul <2 x double> %i.cni, %i.cni
   %i.cnk = extractelement <2 x double> %foldExtExtBinop3323, i64 0
@@ -1002,6 +1006,9 @@ declare <8 x i32> @llvm.masked.load.v8i32.p0(ptr captures(none), <8 x i1>, <8 x 
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x float> @llvm.fmuladd.v8f32(<8 x float>, <8 x float>, <8 x float>) #20
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #20
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.masked.store.v5i32.p0(<5 x i32>, ptr captures(none), <5 x i1>) #17

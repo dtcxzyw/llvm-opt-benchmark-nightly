@@ -200,6 +200,7 @@ begin_hunk_0_@t2_20:bb.a
   %i.pi = fsub double %i.pb, %i.pc                ; 2 uses
   %i.pj = fsub double %i.pg, %i.ph                ; 2 uses
   %i.pk = fadd double %i.pj, %i.pe                ; 2 uses
+  %7 = insertelement <2 x double> poison, double %i.pi, i64 0
   %i.pl = fsub double %i.pj, %i.pe                ; 2 uses
   %i.pm = insertelement <2 x double> %i.pf, double %i.pl, i64 1
   %i.pn = fmul <2 x double> %i.pm, <double 1.000000e+00, double f0xBFE2CF2304755A5E>
@@ -242,23 +243,23 @@ begin_hunk_0_@t2_20:bb.a
   %i.qu = fadd double %i.nq, %i.gv                ; 2 uses
   %i.qv = fadd double %i.qt, %i.qu                ; 2 uses
   %i.qw = fadd double %i.pd, %i.qv                ; 2 uses
-  %7 = fsub double %i.qq, %i.mx                   ; 2 uses
   %i.qx = fadd double %i.pg, %i.ph                ; 2 uses
   %i.qy = fadd double %i.qx, %i.qs                ; 2 uses
   %i.qz = fsub double %i.qu, %i.qt                ; 2 uses
   %i.ra = fadd double %i.pi, %i.qz                ; 2 uses
-  %8 = fsub double %i.pi, %i.qz                   ; 2 uses
-  %i.rb = insertelement <2 x double> poison, double %8, i64 0
-  %i.rc = insertelement <2 x double> %i.rb, double %7, i64 1
-  %i.rd = fmul <2 x double> %i.rc, <double f0x3FE2CF2304755A5E, double 1.000000e+00>
+  %8 = insertelement <2 x double> %7, double %i.qq, i64 1
+  %i.rb = insertelement <2 x double> poison, double %i.qz, i64 0
+  %i.rc = insertelement <2 x double> %i.rb, double %i.mx, i64 1
+  %9 = fsub <2 x double> %8, %i.rc                ; 3 uses
+  %i.rd = fmul <2 x double> %9, <double f0x3FE2CF2304755A5E, double 1.000000e+00>
   %i.re = fadd double %i.ra, %i.pk                ; 2 uses
   %i.rf = insertelement <2 x double> %i.po, double %i.re, i64 1
   %i.rg = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.rf, <2 x double> <double f0x3FEE6F0E134454FF, double -2.500000e-01>, <2 x double> %i.rd) ; 2 uses
   %i.rh = extractelement <2 x double> %i.rg, i64 0 ; 2 uses
   %i.ri = fsub double %i.pk, %i.ra
   %i.rj = fmul double %i.ri, f0x3FE1E3779B97F4A8  ; 2 uses
-  %9 = insertelement <2 x double> %i.qi, double %8, i64 1
-  %i.rk = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %9, <2 x double> <double -2.500000e-01, double f0x3FEE6F0E134454FF>, <2 x double> %i.pn) ; 2 uses
+  %10 = shufflevector <2 x double> %i.qi, <2 x double> %9, <2 x i32> <i32 0, i32 2>
+  %i.rk = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %10, <2 x double> <double -2.500000e-01, double f0x3FEE6F0E134454FF>, <2 x double> %i.pn) ; 2 uses
   %i.rl = extractelement <2 x double> %i.rk, i64 0 ; 2 uses
   %i.rm = fadd double %i.qg, %i.rl                ; 2 uses
   %i.rn = fsub double %i.rm, %i.rh
@@ -271,7 +272,8 @@ begin_hunk_0_@t2_20:bb.a
   store double %i.rr, ptr %i.eg, align 8, !tbaa !13
   %i.rs = fadd double %i.rq, %i.rp
   store double %i.rs, ptr %i.bs, align 8, !tbaa !13
-  %i.rt = fadd double %7, %i.re
+  %11 = extractelement <2 x double> %9, i64 1
+  %i.rt = fadd double %11, %i.re
   store double %i.rt, ptr %i.ac, align 8, !tbaa !13
   %i.ru = extractelement <2 x double> %i.rg, i64 1 ; 2 uses
   %i.rv = fadd double %i.rj, %i.ru                ; 2 uses

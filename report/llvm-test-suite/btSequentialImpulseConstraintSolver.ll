@@ -204,7 +204,7 @@ _Z24applyAnisotropicFrictionP17btCollisionObjectR9btVector3.exit440: ; preds = %
 
 bb.az:                                            ; preds = %bb.ar
   %i.aac = getelementptr inbounds nuw i8, ptr %i.cf, i64 156 ; 3 uses
-  %i.aad = extractelement <2 x float> %i.sv, i64 1 ; 4 uses
+  %i.aad = extractelement <2 x float> %i.sv, i64 1 ; 5 uses
   %i.aae = tail call noundef float @llvm.fabs.f32(float %i.aad)
   %i.aaf = fcmp ogt float %i.aae, f0x3F3504F3
   br i1 %i.aaf, label %bb.ba, label %bb.bb
@@ -232,24 +232,27 @@ bb.bb:                                            ; preds = %bb.az
   %i.aau = extractelement <2 x float> %foldExtExtBinop660, i64 0
   %i.aav = tail call float @llvm.fmuladd.f32(float %i.st, float %i.st, float %i.aau) ; 2 uses
   %sqrt46.i = tail call float @llvm.sqrt.f32(float %i.aav)
-  %i.aaw = fdiv float 1.000000e+00, %sqrt46.i     ; 3 uses
-  %5 = fmul float %i.st, %i.aaw                   ; 2 uses
-  %i.aax = fneg <2 x float> %i.sv                 ; 2 uses
-  %6 = extractelement <2 x float> %i.aax, i64 0
-  %7 = fmul float %i.aaw, %6                      ; 2 uses
-  %8 = shufflevector <2 x float> %i.sv, <2 x float> %i.aax, <2 x i32> <i32 3, i32 1>
-  %i.aay = insertelement <2 x float> poison, float %5, i64 0
-  %9 = insertelement <2 x float> %i.aay, float %7, i64 1
-  %10 = fmul <2 x float> %8, %9
-  %11 = fmul float %i.aav, %i.aaw
+  %i.aaw = fdiv float 1.000000e+00, %sqrt46.i     ; 2 uses
+  %5 = insertelement <2 x float> poison, float %i.aaw, i64 0
+  %6 = shufflevector <2 x float> %5, <2 x float> poison, <2 x i32> zeroinitializer
+  %7 = insertelement <2 x float> poison, float %i.st, i64 0
+  %i.aax = fneg <2 x float> %i.sv
+  %8 = shufflevector <2 x float> %7, <2 x float> %i.aax, <2 x i32> <i32 0, i32 2>
+  %9 = fmul <2 x float> %6, %8                    ; 3 uses
+  %10 = fneg float %i.aad
+  %i.aay = insertelement <2 x float> %i.sv, float %10, i64 0
+  %11 = fmul <2 x float> %i.aay, %9
+  %12 = fmul float %i.aav, %i.aaw
+  %13 = extractelement <2 x float> %9, i64 0
+  %14 = extractelement <2 x float> %9, i64 1
   br label %_Z13btPlaneSpace1RK9btVector3RS_S2_.exit
 
 _Z13btPlaneSpace1RK9btVector3RS_S2_.exit:         ; preds = %bb.ba, %bb.bb
-  %.sink630 = phi float [ 0.000000e+00, %bb.ba ], [ %7, %bb.bb ]
-  %.sink629 = phi float [ %i.aal, %bb.ba ], [ %5, %bb.bb ]
+  %.sink630 = phi float [ 0.000000e+00, %bb.ba ], [ %14, %bb.bb ]
+  %.sink629 = phi float [ %i.aal, %bb.ba ], [ %13, %bb.bb ]
   %.sink = phi float [ %i.aam, %bb.ba ], [ 0.000000e+00, %bb.bb ]
-  %.sink.i = phi float [ %i.aat, %bb.ba ], [ %11, %bb.bb ] ; 3 uses
-  %i.aaz = phi <2 x float> [ %i.aas, %bb.ba ], [ %10, %bb.bb ] ; 4 uses
+  %.sink.i = phi float [ %i.aat, %bb.ba ], [ %12, %bb.bb ] ; 3 uses
+  %i.aaz = phi <2 x float> [ %i.aas, %bb.ba ], [ %11, %bb.bb ] ; 4 uses
   store float %.sink630, ptr %i.td, align 4, !tbaa !60
   store float %.sink629, ptr %i.te, align 8, !tbaa !60
   store float %.sink, ptr %.sroa.424.0..sroa_idx, align 4, !tbaa !60
@@ -652,15 +655,14 @@ bb.a:
   store <2 x float> %i.j, ptr %i.n, align 4, !tbaa !82
   %.sroa.460.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 56
   store <2 x float> %.sroa.3.12.vec.insert.i19, ptr %.sroa.460.0..sroa_idx, align 4, !tbaa !82
-  %i.o = getelementptr inbounds nuw i8, ptr %2, i64 4
+  %i.o = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.p = load <2 x float>, ptr %2, align 4, !tbaa !60 ; 5 uses
-  %6 = load <2 x float>, ptr %i.o, align 4, !tbaa !60 ; 3 uses
   %foldExtExtBinop = fmul <2 x float> %i.p, %i.p
   %i.q = extractelement <2 x float> %foldExtExtBinop, i64 1
   %i.r = extractelement <2 x float> %i.p, i64 0   ; 2 uses
   %i.s = tail call float @llvm.fmuladd.f32(float %i.r, float %i.r, float %i.q)
-  %7 = extractelement <2 x float> %6, i64 1       ; 2 uses
-  %i.t = tail call noundef float @llvm.fmuladd.f32(float %7, float %7, float %i.s)
+  %6 = load float, ptr %i.o, align 4, !tbaa !60   ; 3 uses
+  %i.t = tail call noundef float @llvm.fmuladd.f32(float %6, float %6, float %i.s)
   %sqrt.i = tail call noundef float @llvm.sqrt.f32(float %i.t) ; 2 uses
   %i.u = fmul float %3, %sqrt.i
   %i.v = fcmp ogt float %i.u, f0x3F490FDB
@@ -689,11 +691,11 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.sink69 = phi float [ %i.ai, %bb.c ], [ %i.ae, %bb.b ]
   %i.aj = insertelement <2 x float> poison, float %.sink69, i64 0
-  %i.ak = shufflevector <2 x float> %i.aj, <2 x float> poison, <2 x i32> zeroinitializer ; 3 uses
-  %i.al = fmul <2 x float> %i.p, %i.ak            ; 3 uses
-  %8 = shufflevector <2 x float> %6, <2 x float> %i.p, <2 x i32> <i32 1, i32 2>
-  %9 = fmul <2 x float> %8, %i.ak                 ; 2 uses
-  %i.am = fmul <2 x float> %6, %i.ak
+  %i.ak = shufflevector <2 x float> %i.aj, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
+  %i.al = fmul <2 x float> %i.p, %i.ak            ; 4 uses
+  %7 = shufflevector <2 x float> %i.p, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
+  %8 = insertelement <2 x float> %7, float %6, i64 0
+  %i.am = fmul <2 x float> %8, %i.ak              ; 3 uses
   %i.an = fmul float %3, %.0
   %i.ao = fmul float %i.an, 5.000000e-01
   %i.ap = tail call noundef float @cosf(float noundef %i.ao) #18, !tbaa !7
@@ -703,16 +705,17 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %.fca.1.gep.i = getelementptr inbounds nuw i8, ptr %5, i64 8
   %.fca.1.load.i = load <2 x float>, ptr %.fca.1.gep.i, align 8 ; 6 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
-  %i.aq = extractelement <2 x float> %9, i64 0
+  %i.aq = extractelement <2 x float> %i.am, i64 0
   %i.ar = fneg float %i.aq
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 4
+  %9 = shufflevector <2 x float> %i.al, <2 x float> %i.am, <2 x i32> <i32 1, i32 2>
   %i.at = shufflevector <2 x float> %.fca.1.load.i, <2 x float> poison, <2 x i32> <i32 1, i32 1>
-  %i.au = fmul <2 x float> %i.am, %i.at
+  %i.au = fmul <2 x float> %9, %i.at
   %i.av = insertelement <2 x float> poison, float %i.ap, i64 0
   %i.aw = shufflevector <2 x float> %i.av, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.ax = shufflevector <2 x float> %.fca.0.load.i, <2 x float> %.fca.1.load.i, <2 x i32> <i32 1, i32 2> ; 2 uses
   %i.ay = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.aw, <2 x float> %i.ax, <2 x float> %i.au)
-  %i.az = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %9, <2 x float> %.fca.0.load.i, <2 x float> %i.ay)
+  %i.az = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.am, <2 x float> %.fca.0.load.i, <2 x float> %i.ay)
   %i.ba = fneg <2 x float> %i.al                  ; 2 uses
   %i.bb = shufflevector <2 x float> %.fca.1.load.i, <2 x float> %.fca.0.load.i, <2 x i32> <i32 0, i32 2>
   %i.bc = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ba, <2 x float> %i.bb, <2 x float> %i.az) ; 4 uses

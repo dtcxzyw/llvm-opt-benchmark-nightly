@@ -204,13 +204,10 @@ bb.a:
   %i.bk = zext i16 %i.bj to i32                   ; 2 uses
   %i.bl = getelementptr inbounds [2 x i8], ptr %.020916, i64 %i.bh
   %i.bm = load i16, ptr %i.bl, align 2, !tbaa !76 ; 9 uses
-  %i.bn = zext i16 %i.bm to i32
+  %i.bn = zext i16 %i.bm to i32                   ; 2 uses
   %i.bo = getelementptr inbounds [2 x i8], ptr %.020817, i64 %i.bh
   %i.bp = load i16, ptr %i.bo, align 2, !tbaa !76 ; 9 uses
-  %4 = insertelement <2 x i16> poison, i16 %i.bm, i64 0
-  %5 = insertelement <2 x i16> %4, i16 %i.bp, i64 1 ; 2 uses
-  %6 = zext <2 x i16> %5 to <2 x i32>
-  %i.bq = zext i16 %i.bp to i32
+  %i.bq = zext i16 %i.bp to i32                   ; 2 uses
   %i.br = tail call i16 @llvm.umin.i16(i16 %i.bj, i16 %i.bm) ; 2 uses
   %i.bs = tail call i16 @llvm.umin.i16(i16 %i.br, i16 %i.bp) ; 3 uses
   %i.bt = zext i16 %i.bs to i32
@@ -267,6 +264,8 @@ bb.d:                                             ; preds = %bb.b, %bb.c, %.lr.p
   br i1 %i.dc, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.d
+  %4 = insertelement <2 x i16> poison, i16 %i.bm, i64 0
+  %5 = insertelement <2 x i16> %4, i16 %i.bp, i64 1
   %i.dd = uitofp <2 x i16> %5 to <2 x float>
   %i.de = fmul nnan nsz <2 x float> %i.dd, splat (float f0x37800080) ; 2 uses
   %i.df = uitofp i16 %i.bj to float
@@ -369,7 +368,9 @@ bb.i:                                             ; preds = %._crit_edge
   %.0.i223 = trunc nuw i32 %.0.i2233 to i16
   %i.fq = getelementptr inbounds [2 x i8], ptr %.020619, i64 %i.bh
   store i16 %.0.i223, ptr %i.fq, align 2, !tbaa !76
-  %i.fr = add nsw <2 x i32> %i.fj, %6
+  %6 = insertelement <2 x i32> poison, i32 %i.bn, i64 0
+  %7 = insertelement <2 x i32> %6, i32 %i.bq, i64 1
+  %i.fr = add nsw <2 x i32> %i.fj, %7
   %i.fs = getelementptr inbounds [2 x i8], ptr %.020520, i64 %i.bh
   %i.ft = tail call <2 x i32> @llvm.smax.v2i32(<2 x i32> %i.fr, <2 x i32> zeroinitializer)
   %i.fu = tail call <2 x i32> @llvm.umin.v2i32(<2 x i32> %i.ft, <2 x i32> splat (i32 65535))
