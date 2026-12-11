@@ -204,14 +204,17 @@ btor2parser_strdup.exit.i:                        ; preds = %bb.a
   br i1 %.not55.i, label %._crit_edge.thread.i, label %.preheader.i
 
 .preheader.i:                                     ; preds = %btor2parser_strdup.exit.i, %add_unbounded_bin_str.exit.i
-  %.054.i = phi ptr [ %.054.i.i, %add_unbounded_bin_str.exit.i ], [ %i.d, %btor2parser_strdup.exit.i ] ; 2 uses
+  %.054.i = phi ptr [ %.054.i.i, %add_unbounded_bin_str.exit.i ], [ %i.d, %btor2parser_strdup.exit.i ] ; 3 uses
   %.02153.i = phi ptr [ %i.dx, %add_unbounded_bin_str.exit.i ], [ %i.h, %btor2parser_strdup.exit.i ] ; 2 uses
+  %.054.i82 = ptrtoaddr ptr %.054.i to i64        ; 4 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.c, %.preheader.i
+  %indvar = phi i64 [ %indvar.next, %bb.c ], [ 0, %.preheader.i ] ; 5 uses
   %.0.i.i.i = phi ptr [ %i.l, %bb.c ], [ %.054.i, %.preheader.i ] ; 10 uses
   %i.k = load i8, ptr %.0.i.i.i, align 1, !tbaa !33
   %i.l = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 1 ; 2 uses
+  %indvar.next = add i64 %indvar, 1
   switch i8 %i.k, label %.loopexit3.i.i [
     i8 48, label %bb.c
     i8 0, label %bb.d
@@ -254,7 +257,6 @@ btor2parser_strdup.exit77.i.i:                    ; preds = %bb.g
   br label %mult_unbounded_bin_str.exit.i
 
 .loopexit3.i.i:                                   ; preds = %bb.c, %bb.f
-  %.0.i.i.i7782 = ptrtoaddr ptr %.0.i.i.i to i64  ; 4 uses
   %i.r = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i.i.i) #27 ; 5 uses
   %i.s = trunc i64 %i.r to i32                    ; 2 uses
   %i.t = add i64 %i.r, 5
@@ -286,24 +288,30 @@ bb.i:                                             ; preds = %.loopexit3.i.i
   br i1 %.not31.i.i, label %.preheader.i.i, label %iter.check
 
 iter.check:                                       ; preds = %.preheader2.i.i
-  %scevgep.i.i = getelementptr i8, ptr %i.v, i64 %i.ad ; 5 uses
-  %i.ag = add i64 %i.ae, %.0.i.i.i7782
-  %i.ah = add i64 %.0.i.i.i7782, 1
-  %umax = tail call i64 @llvm.umax.i64(i64 %i.ag, i64 %i.ah)
-  %2 = sub i64 %umax, %.0.i.i.i7782               ; 7 uses
-  %min.iters.check = icmp ult i64 %2, 8
-  %3 = sub i64 %.0.i.i.i7782, %umax.i.i
-  %diff.check = icmp ugt i64 %3, -32
-  %or.cond = or i1 %min.iters.check, %diff.check
-  br i1 %or.cond, label %.lr.ph23.i.i.preheader, label %vector.main.loop.iter.check
+  %scevgep.i.i = getelementptr i8, ptr %i.v, i64 %i.ad ; 6 uses
+  %i.ag = add i64 %.054.i82, 1
+  %i.ah = add i64 %i.ag, %indvar
+  %2 = add i64 %indvar, %.054.i82
+  %3 = add i64 %i.ae, %2
+  %umax = tail call i64 @llvm.umax.i64(i64 %i.ah, i64 %3)
+  %4 = add i64 %indvar, %.054.i82
+  %5 = sub i64 %umax, %4                          ; 7 uses
+  %min.iters.check = icmp ult i64 %5, 8
+  br i1 %min.iters.check, label %.lr.ph23.i.i.preheader, label %vector.memcheck
 
-vector.main.loop.iter.check:                      ; preds = %iter.check
-  %min.iters.check83 = icmp ult i64 %2, 32
+vector.memcheck:                                  ; preds = %iter.check
+  %6 = add i64 %indvar, %.054.i82
+  %7 = sub i64 %6, %umax.i.i
+  %diff.check = icmp ugt i64 %7, -32
+  br i1 %diff.check, label %.lr.ph23.i.i.preheader, label %vector.main.loop.iter.check
+
+vector.main.loop.iter.check:                      ; preds = %vector.memcheck
+  %min.iters.check83 = icmp ult i64 %5, 32
   br i1 %min.iters.check83, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %i.ai = and i64 %2, 24
-  %n.vec = and i64 %2, -32                        ; 5 uses
+  %i.ai = and i64 %5, 24
+  %n.vec = and i64 %5, -32                        ; 5 uses
   %i.aj = getelementptr i8, ptr %.0.i.i.i, i64 %n.vec
   %i.ak = getelementptr i8, ptr %scevgep.i.i, i64 %n.vec
   br label %vector.body
@@ -323,7 +331,7 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.an, label %middle.block, label %vector.body, !llvm.loop !54
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %2, %n.vec
+  %cmp.n = icmp eq i64 %5, %n.vec
   br i1 %cmp.n, label %.preheader.i.i, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block
@@ -332,7 +340,7 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %n.vec86 = and i64 %2, -8                       ; 4 uses
+  %n.vec86 = and i64 %5, -8                       ; 4 uses
   %i.ao = getelementptr i8, ptr %.0.i.i.i, i64 %n.vec86
   %i.ap = getelementptr i8, ptr %scevgep.i.i, i64 %n.vec86
   br label %vec.epilog.vector.body
@@ -348,12 +356,12 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.aq, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !55
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
-  %cmp.n92 = icmp eq i64 %2, %n.vec86
+  %cmp.n92 = icmp eq i64 %5, %n.vec86
   br i1 %cmp.n92, label %.preheader.i.i, label %.lr.ph23.i.i.preheader
 
-.lr.ph23.i.i.preheader:                           ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.022.i.i.ph = phi ptr [ %.0.i.i.i, %iter.check ], [ %i.aj, %vec.epilog.iter.check ], [ %i.ao, %vec.epilog.middle.block ]
-  %.16721.i.i.ph = phi ptr [ %scevgep.i.i, %iter.check ], [ %i.ak, %vec.epilog.iter.check ], [ %i.ap, %vec.epilog.middle.block ]
+.lr.ph23.i.i.preheader:                           ; preds = %iter.check, %vector.memcheck, %vec.epilog.iter.check, %vec.epilog.middle.block
+  %.022.i.i.ph = phi ptr [ %.0.i.i.i, %iter.check ], [ %.0.i.i.i, %vector.memcheck ], [ %i.aj, %vec.epilog.iter.check ], [ %i.ao, %vec.epilog.middle.block ]
+  %.16721.i.i.ph = phi ptr [ %scevgep.i.i, %iter.check ], [ %scevgep.i.i, %vector.memcheck ], [ %i.ak, %vec.epilog.iter.check ], [ %i.ap, %vec.epilog.middle.block ]
   br label %.lr.ph23.i.i
 
 .preheader.i.i:                                   ; preds = %.lr.ph23.i.i, %middle.block, %vec.epilog.middle.block, %.preheader2.i.i

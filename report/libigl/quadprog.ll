@@ -205,9 +205,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %.not.not, label %bb.b, label %._crit_edge, !llvm.loop !291
 
 ._crit_edge:                                      ; preds = %.loopexit, %.._crit_edge_crit_edge
-  %.pre-phi = phi i64 [ %.pre30, %.._crit_edge_crit_edge ], [ %i.f, %.loopexit ] ; 8 uses
+  %.pre-phi = phi i64 [ %.pre30, %.._crit_edge_crit_edge ], [ %i.f, %.loopexit ] ; 5 uses
   store i32 %i.c, ptr %2, align 4, !tbaa !40
-  %i.bu = sext i32 %i.b to i64                    ; 3 uses
+  %i.bu = sext i32 %i.b to i64                    ; 6 uses
   %i.bv = load ptr, ptr %0, align 8, !tbaa !23, !noalias !303 ; 2 uses
   %i.bw = ptrtoaddr ptr %i.bv to i64              ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -326,8 +326,9 @@ _ZN5Eigen8internal31unaligned_dense_assignment_loopILb0EE3runINS0_31generic_dens
   br i1 %i.dr, label %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.preheader, label %_ZN5Eigen5BlockINS0_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEaSINS0_INS1_IdLin1ELi1ELi0ELin1ELi1EEELin1ELi1ELb0EEEEERS4_RKNS_9DenseBaseIT_EE.exit
 
 .lr.ph.i17.i.i.i.i.i.i.i.i.i.i.preheader:         ; preds = %._crit_edge.i.i.i.i.i.i.i.i.i.i
+  %4 = add nsw i64 %i.bu, 1
   %i.ds = add i64 %.0.i.i.i.i.i.i.i.i.i.i.i, %i.ci
-  %i.dt = sub i64 %.pre-phi, %i.ds                ; 3 uses
+  %i.dt = sub i64 %4, %i.ds                       ; 3 uses
   %min.iters.check70 = icmp ult i64 %i.dt, 18
   br i1 %min.iters.check70, label %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.preheader83, label %vector.memcheck71
 
@@ -365,8 +366,10 @@ middle.block80:                                   ; preds = %vector.body75
 
 .lr.ph.i17.i.i.i.i.i.i.i.i.i.i.preheader83:       ; preds = %vector.memcheck71, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.preheader, %middle.block80
   %.05.i18.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ %i.cj, %vector.memcheck71 ], [ %i.cj, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.preheader ], [ %i.dy, %middle.block80 ] ; 4 uses
-  %i.ef = sub i64 %.pre-phi, %.05.i18.i.i.i.i.i.i.i.i.i.i.ph
-  %xtraiter85 = and i64 %i.ef, 3                  ; 2 uses
+  %5 = add nsw i64 %i.bu, 1
+  %6 = sub i64 %5, %.05.i18.i.i.i.i.i.i.i.i.i.i.ph
+  %i.ef = sub i64 %i.bu, %.05.i18.i.i.i.i.i.i.i.i.i.i.ph
+  %xtraiter85 = and i64 %6, 3                     ; 2 uses
   %lcmp.mod86.not = icmp eq i64 %xtraiter85, 0
   br i1 %lcmp.mod86.not, label %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.prol
 
@@ -384,9 +387,8 @@ middle.block80:                                   ; preds = %vector.body75
 
 .lr.ph.i17.i.i.i.i.i.i.i.i.i.i.prol.loopexit:     ; preds = %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.prol, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.preheader83
   %.05.i18.i.i.i.i.i.i.i.i.i.i.unr = phi i64 [ %.05.i18.i.i.i.i.i.i.i.i.i.i.ph, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.preheader83 ], [ %i.ej, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.prol ]
-  %4 = sub i64 %.05.i18.i.i.i.i.i.i.i.i.i.i.ph, %.pre-phi
-  %5 = icmp ugt i64 %4, -4
-  br i1 %5, label %_ZN5Eigen5BlockINS0_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEaSINS0_INS1_IdLin1ELi1ELi0ELin1ELi1EEELin1ELi1ELb0EEEEERS4_RKNS_9DenseBaseIT_EE.exit, label %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i
+  %7 = icmp ult i64 %i.ef, 3
+  br i1 %7, label %_ZN5Eigen5BlockINS0_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEaSINS0_INS1_IdLin1ELi1ELi0ELin1ELi1EEELin1ELi1ELb0EEEEERS4_RKNS_9DenseBaseIT_EE.exit, label %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i
 
 .lr.ph.i17.i.i.i.i.i.i.i.i.i.i:                   ; preds = %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i
   %.05.i18.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.ez, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i ], [ %.05.i18.i.i.i.i.i.i.i.i.i.i.unr, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.prol.loopexit ] ; 6 uses

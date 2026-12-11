@@ -205,9 +205,9 @@ bb.x:                                             ; preds = %bb.i
 define hidden void @_RINvXss_Cs8zlGlznUR0G_8smallvecINtB6_8SmallVecAhj10_EINtNtNtNtCsj6eKBz9Db1c_4core4iter6traits7collect6ExtendhE6extendINtNtNtBW_8adapters6cloned6ClonedINtNtNtBY_5slice4iter4IterhEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(32) %0, ptr noundef nonnull %1, ptr noundef %2) unnamed_addr #1 personality ptr @rust_eh_personality {
 _RNvMsc_Cs8zlGlznUR0G_8smallvecINtB5_8SmallVecAhj10_E10triple_mutCsa5QsYiPB8Gl_5image.exit.i:
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %2) ]
-  %i.a = ptrtoint ptr %2 to i64
-  %i.b = ptrtoint ptr %1 to i64                   ; 2 uses
-  %i.c = sub i64 %i.a, %i.b                       ; 3 uses
+  %i.a = ptrtoint ptr %2 to i64                   ; 2 uses
+  %i.b = ptrtoint ptr %1 to i64                   ; 3 uses
+  %i.c = sub nuw i64 %i.a, %i.b                   ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.e = load i64, ptr %i.d, align 8, !alias.scope !5320, !noundef !5 ; 4 uses
   %i.f = icmp ugt i64 %i.e, 16
@@ -273,7 +273,8 @@ _RINvCs8zlGlznUR0G_8smallvec10infallibleuECsa5QsYiPB8Gl_5image.exit: ; preds = %
 .lr.ph.preheader:                                 ; preds = %_RINvCs8zlGlznUR0G_8smallvec10infallibleuECsa5QsYiPB8Gl_5image.exit
   %i.ac = xor i64 %i.aa, -1
   %i.ad = add i64 %.sink.i, %i.ac
-  %i.ae = tail call i64 @llvm.umin.i64(i64 %i.ad, i64 %i.c)
+  %3 = sub i64 %i.a, %i.b
+  %i.ae = tail call i64 @llvm.umin.i64(i64 %i.ad, i64 %3)
   %i.af = add i64 %i.ae, 1                        ; 3 uses
   %min.iters.check = icmp ult i64 %i.af, 33
   br i1 %min.iters.check, label %.lr.ph.preheader77, label %vector.memcheck
@@ -392,9 +393,9 @@ bb.h:                                             ; preds = %.lr.ph
 define hidden void @_RINvXss_Cs8zlGlznUR0G_8smallvecINtB6_8SmallVecAhj18_EINtNtNtNtCsj6eKBz9Db1c_4core4iter6traits7collect6ExtendhE6extendINtNtNtBW_8adapters6cloned6ClonedINtNtNtBY_5slice4iter4IterhEEECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef align 8 dereferenceable(40) %0, ptr noundef nonnull %1, ptr noundef %2) unnamed_addr #1 personality ptr @rust_eh_personality {
 _RNvMsc_Cs8zlGlznUR0G_8smallvecINtB5_8SmallVecAhj18_E10triple_mutCsa5QsYiPB8Gl_5image.exit.i:
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %2) ]
-  %i.a = ptrtoint ptr %2 to i64
-  %i.b = ptrtoint ptr %1 to i64                   ; 2 uses
-  %i.c = sub i64 %i.a, %i.b                       ; 3 uses
+  %i.a = ptrtoint ptr %2 to i64                   ; 2 uses
+  %i.b = ptrtoint ptr %1 to i64                   ; 3 uses
+  %i.c = sub nuw i64 %i.a, %i.b                   ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 5 uses
   %i.e = load i64, ptr %i.d, align 8, !alias.scope !5348, !noundef !5 ; 4 uses
   %i.f = icmp ugt i64 %i.e, 24
@@ -460,7 +461,8 @@ _RINvCs8zlGlznUR0G_8smallvec10infallibleuECsa5QsYiPB8Gl_5image.exit: ; preds = %
 .lr.ph.preheader:                                 ; preds = %_RINvCs8zlGlznUR0G_8smallvec10infallibleuECsa5QsYiPB8Gl_5image.exit
   %i.ac = xor i64 %i.aa, -1
   %i.ad = add i64 %.sink.i, %i.ac
-  %i.ae = tail call i64 @llvm.umin.i64(i64 %i.ad, i64 %i.c)
+  %3 = sub i64 %i.a, %i.b
+  %i.ae = tail call i64 @llvm.umin.i64(i64 %i.ad, i64 %3)
   %i.af = add i64 %i.ae, 1                        ; 3 uses
   %min.iters.check = icmp ult i64 %i.af, 33
   br i1 %min.iters.check, label %.lr.ph.preheader77, label %vector.memcheck

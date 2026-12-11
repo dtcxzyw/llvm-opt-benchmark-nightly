@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/openblas/original/dsterf?download=true
-loop-unroll.NumRuntimeUnrolled: 2
-loop-unroll.NumUnrolled: 2
+loop-unroll.NumRuntimeUnrolled: 3
+loop-unroll.NumUnrolled: 3
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -35,8 +35,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #6
-  %i.i = getelementptr inbounds i8, ptr %2, i64 -8 ; 22 uses
-  %i.j = getelementptr inbounds i8, ptr %1, i64 -8 ; 16 uses
+  %i.i = getelementptr inbounds i8, ptr %2, i64 -8 ; 24 uses
+  %i.j = getelementptr inbounds i8, ptr %1, i64 -8 ; 18 uses
   store i32 0, ptr %3, align 4, !tbaa !18
   %i.k = load i32, ptr %0, align 4, !tbaa !18     ; 2 uses
   %i.l = icmp slt i32 %i.k, 0
@@ -331,7 +331,7 @@ bb.p:                                             ; preds = %.lr.ph657
   br label %.thread
 
 .thread:                                          ; preds = %bb.o, %bb.n, %..thread_crit_edge, %bb.p
-  %.pre-phi561 = phi i64 [ %.pre560, %..thread_crit_edge ], [ %i.cs, %bb.p ], [ %i.cs, %bb.n ], [ %i.cs, %bb.o ] ; 4 uses
+  %.pre-phi561 = phi i64 [ %.pre560, %..thread_crit_edge ], [ %i.cs, %bb.p ], [ %i.cs, %bb.n ], [ %i.cs, %bb.o ] ; 6 uses
   %.3363407 = phi i32 [ %spec.select, %..thread_crit_edge ], [ %i.dh, %bb.p ], [ %spec.select, %bb.n ], [ %spec.select, %bb.o ] ; 6 uses
   %i.di = getelementptr inbounds [8 x i8], ptr %i.j, i64 %.pre-phi561 ; 4 uses
   %i.dj = icmp eq i32 %.3363407, %.1365
@@ -391,66 +391,146 @@ bb.t:                                             ; preds = %bb.s
   %i.em = select i1 %i.el, double %i.eg, double %.neg399
   %i.en = fadd double %i.ei, %i.em
   %i.eo = fdiv double %i.eh, %i.en
-  %i.ep = fsub double %i.dk, %i.eo                ; 4 uses
+  %i.ep = fsub double %i.dk, %i.eo                ; 6 uses
   store double %i.ep, ptr %i.b, align 8, !tbaa !20
-  %i.eq = sext i32 %.3363407 to i64               ; 2 uses
+  %i.eq = sext i32 %.3363407 to i64               ; 5 uses
   %i.er = getelementptr inbounds [8 x i8], ptr %i.j, i64 %i.eq
   %i.es = load double, ptr %i.er, align 8, !tbaa !20
-  %i.et = fsub double %i.es, %i.ep                ; 4 uses
-  %i.eu = fmul double %i.et, %i.et                ; 2 uses
+  %i.et = fsub double %i.es, %i.ep                ; 6 uses
+  %i.eu = fmul double %i.et, %i.et                ; 4 uses
   store i32 %.1365, ptr %i.a, align 4, !tbaa !18
   %.not400457.not = icmp sgt i32 %.3363407, %.1365
   br i1 %.not400457.not, label %.lr.ph464.preheader, label %._crit_edge465
 
 .lr.ph464.preheader:                              ; preds = %bb.t
   %i.ev = add nsw i32 %.3363407, -1
-  %sext = sext i32 %i.ev to i64
-  br label %.lr.ph464
+  %sext = sext i32 %i.ev to i64                   ; 3 uses
+  %4 = sub nsw i64 %i.eq, %.pre-phi561
+  %xtraiter = and i64 %4, 1
+  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  br i1 %lcmp.mod.not, label %.lr.ph464.prol.loopexit, label %.lr.ph464.prol
 
-.lr.ph464:                                        ; preds = %.lr.ph464.preheader, %bb.v
-  %indvars.iv538.in = phi i64 [ %i.eq, %.lr.ph464.preheader ], [ %indvars.iv538, %bb.v ]
-  %.0355462 = phi double [ 0.000000e+00, %.lr.ph464.preheader ], [ %i.fd, %bb.v ]
-  %.0356461 = phi double [ %i.et, %.lr.ph464.preheader ], [ %i.fj, %bb.v ] ; 2 uses
-  %.0358460 = phi double [ %i.eu, %.lr.ph464.preheader ], [ %.1359.a, %bb.v ] ; 2 uses
-  %.0371458 = phi double [ 1.000000e+00, %.lr.ph464.preheader ], [ %i.fc, %bb.v ]
-  %indvars.iv538 = add nsw i64 %indvars.iv538.in, -1 ; 5 uses
+.lr.ph464.prol:                                   ; preds = %.lr.ph464.preheader
+  %indvars.iv538.prol = add nsw i64 %i.eq, -1     ; 4 uses
+  %5 = getelementptr inbounds [8 x i8], ptr %i.i, i64 %indvars.iv538.prol ; 2 uses
+  %6 = load double, ptr %5, align 8, !tbaa !20    ; 3 uses
+  %7 = fadd double %i.eu, %6                      ; 3 uses
+  %8 = icmp eq i64 %indvars.iv538.prol, %sext
+  br i1 %8, label %.lr.ph464.prol.loopexit.unr-lcssa, label %9
+
+9:                                                ; preds = %.lr.ph464.prol
+  %10 = fmul double %7, 0.000000e+00
+  %11 = getelementptr i8, ptr %5, i64 8
+  store double %10, ptr %11, align 8, !tbaa !20
+  br label %.lr.ph464.prol.loopexit.unr-lcssa
+
+.lr.ph464.prol.loopexit.unr-lcssa:                ; preds = %9, %.lr.ph464.prol
+  %12 = fdiv double %i.eu, %7                     ; 4 uses
+  %13 = fdiv double %6, %7                        ; 3 uses
+  %14 = getelementptr inbounds [8 x i8], ptr %i.j, i64 %indvars.iv538.prol ; 2 uses
+  %15 = load double, ptr %14, align 8, !tbaa !20  ; 2 uses
+  %16 = fsub double %15, %i.ep
+  %17 = fneg double %i.et
+  %18 = fmul double %13, %17
+  %19 = call double @llvm.fmuladd.f64(double %12, double %16, double %18) ; 5 uses
+  %20 = fsub double %15, %19
+  %21 = fadd double %i.et, %20
+  %22 = getelementptr i8, ptr %14, i64 8
+  store double %21, ptr %22, align 8, !tbaa !20
+  %23 = fcmp une double %12, 0.000000e+00
+  %24 = fmul double %19, %19
+  %25 = fdiv double %24, %12
+  %.1359.prol = select i1 %23, double %25, double %6 ; 2 uses
+  br label %.lr.ph464.prol.loopexit
+
+.lr.ph464.prol.loopexit:                          ; preds = %.lr.ph464.prol.loopexit.unr-lcssa, %.lr.ph464.preheader
+  %indvars.iv538.in.unr = phi i64 [ %i.eq, %.lr.ph464.preheader ], [ %indvars.iv538.prol, %.lr.ph464.prol.loopexit.unr-lcssa ]
+  %.0355462.unr = phi double [ 0.000000e+00, %.lr.ph464.preheader ], [ %13, %.lr.ph464.prol.loopexit.unr-lcssa ]
+  %.0356461.unr = phi double [ %i.et, %.lr.ph464.preheader ], [ %19, %.lr.ph464.prol.loopexit.unr-lcssa ]
+  %.0358460.unr = phi double [ %i.eu, %.lr.ph464.preheader ], [ %.1359.prol, %.lr.ph464.prol.loopexit.unr-lcssa ]
+  %.0371458.unr = phi double [ 1.000000e+00, %.lr.ph464.preheader ], [ %12, %.lr.ph464.prol.loopexit.unr-lcssa ]
+  %.lcssa695.unr = phi double [ poison, %.lr.ph464.preheader ], [ %13, %.lr.ph464.prol.loopexit.unr-lcssa ]
+  %.lcssa694.unr = phi double [ poison, %.lr.ph464.preheader ], [ %19, %.lr.ph464.prol.loopexit.unr-lcssa ]
+  %.1359.lcssa.unr = phi double [ poison, %.lr.ph464.preheader ], [ %.1359.prol, %.lr.ph464.prol.loopexit.unr-lcssa ]
+  %26 = add nsw i64 %i.eq, -1
+  %27 = icmp eq i64 %.pre-phi561, %26
+  br i1 %27, label %._crit_edge465, label %.lr.ph464
+
+.lr.ph464:                                        ; preds = %.lr.ph464.prol.loopexit, %bb.v
+  %indvars.iv538.in = phi i64 [ %indvars.iv538.1, %bb.v ], [ %indvars.iv538.in.unr, %.lr.ph464.prol.loopexit ] ; 2 uses
+  %.0355462 = phi double [ %i.fd, %bb.v ], [ %.0355462.unr, %.lr.ph464.prol.loopexit ]
+  %.0356461 = phi double [ %i.fj, %bb.v ], [ %.0356461.unr, %.lr.ph464.prol.loopexit ] ; 2 uses
+  %.0358460 = phi double [ %.1359.a, %bb.v ], [ %.0358460.unr, %.lr.ph464.prol.loopexit ] ; 2 uses
+  %.0371458 = phi double [ %i.fc, %bb.v ], [ %.0371458.unr, %.lr.ph464.prol.loopexit ]
+  %indvars.iv538 = add nsw i64 %indvars.iv538.in, -1 ; 3 uses
   %i.ew = getelementptr inbounds [8 x i8], ptr %i.i, i64 %indvars.iv538 ; 2 uses
   %i.ex = load double, ptr %i.ew, align 8, !tbaa !20 ; 3 uses
   %i.ey = fadd double %.0358460, %i.ex            ; 3 uses
   %i.ez = icmp eq i64 %indvars.iv538, %sext
-  br i1 %i.ez, label %bb.v, label %bb.u
+  br i1 %i.ez, label %.lr.ph464.1, label %28
 
-bb.u:                                             ; preds = %.lr.ph464
-  %i.fa = fmul double %.0355462, %i.ey
-  %i.fb = getelementptr i8, ptr %i.ew, i64 8
+28:                                               ; preds = %.lr.ph464
+  %29 = fmul double %.0355462, %i.ey
+  %30 = getelementptr i8, ptr %i.ew, i64 8
+  store double %29, ptr %30, align 8, !tbaa !20
+  br label %.lr.ph464.1
+
+.lr.ph464.1:                                      ; preds = %28, %.lr.ph464
+  %31 = fdiv double %.0358460, %i.ey              ; 4 uses
+  %32 = fdiv double %i.ex, %i.ey                  ; 2 uses
+  %33 = getelementptr inbounds [8 x i8], ptr %i.j, i64 %indvars.iv538 ; 2 uses
+  %34 = load double, ptr %33, align 8, !tbaa !20  ; 2 uses
+  %35 = fsub double %34, %i.ep
+  %36 = fneg double %.0356461
+  %37 = fmul double %32, %36
+  %38 = call double @llvm.fmuladd.f64(double %31, double %35, double %37) ; 5 uses
+  %39 = fsub double %34, %38
+  %40 = fadd double %.0356461, %39
+  %41 = getelementptr i8, ptr %33, i64 8
+  store double %40, ptr %41, align 8, !tbaa !20
+  %42 = fcmp une double %31, 0.000000e+00
+  %43 = fmul double %38, %38
+  %44 = fdiv double %43, %31
+  %45 = fmul double %.0371458, %i.ex
+  %.1359 = select i1 %42, double %44, double %45  ; 2 uses
+  %indvars.iv538.1 = add nsw i64 %indvars.iv538.in, -2 ; 5 uses
+  %46 = getelementptr inbounds [8 x i8], ptr %i.i, i64 %indvars.iv538.1 ; 2 uses
+  %47 = load double, ptr %46, align 8, !tbaa !20  ; 3 uses
+  %48 = fadd double %.1359, %47                   ; 3 uses
+  %49 = icmp eq i64 %indvars.iv538.1, %sext
+  br i1 %49, label %bb.v, label %bb.u
+
+bb.u:                                             ; preds = %.lr.ph464.1
+  %i.fa = fmul double %32, %48
+  %i.fb = getelementptr i8, ptr %46, i64 8
   store double %i.fa, ptr %i.fb, align 8, !tbaa !20
   br label %bb.v
 
-bb.v:                                             ; preds = %bb.u, %.lr.ph464
-  %i.fc = fdiv double %.0358460, %i.ey            ; 4 uses
-  %i.fd = fdiv double %i.ex, %i.ey                ; 3 uses
-  %i.fe = getelementptr inbounds [8 x i8], ptr %i.j, i64 %indvars.iv538 ; 2 uses
+bb.v:                                             ; preds = %bb.u, %.lr.ph464.1
+  %i.fc = fdiv double %.1359, %48                 ; 4 uses
+  %i.fd = fdiv double %47, %48                    ; 3 uses
+  %i.fe = getelementptr inbounds [8 x i8], ptr %i.j, i64 %indvars.iv538.1 ; 2 uses
   %i.ff = load double, ptr %i.fe, align 8, !tbaa !20 ; 2 uses
   %i.fg = fsub double %i.ff, %i.ep
-  %i.fh = fneg double %.0356461
+  %i.fh = fneg double %38
   %i.fi = fmul double %i.fd, %i.fh
   %i.fj = call double @llvm.fmuladd.f64(double %i.fc, double %i.fg, double %i.fi) ; 5 uses
   %i.fk = fsub double %i.ff, %i.fj
-  %i.fl = fadd double %.0356461, %i.fk
+  %i.fl = fadd double %38, %i.fk
   %i.fm = getelementptr i8, ptr %i.fe, i64 8
   store double %i.fl, ptr %i.fm, align 8, !tbaa !20
   %i.fn = fcmp une double %i.fc, 0.000000e+00
   %i.fo = fmul double %i.fj, %i.fj
   %i.fp = fdiv double %i.fo, %i.fc
-  %i.fq = fmul double %.0371458, %i.ex
+  %i.fq = fmul double %31, %47
   %.1359.a = select i1 %i.fn, double %i.fp, double %i.fq ; 2 uses
-  %.not400.not = icmp sgt i64 %indvars.iv538, %.pre-phi561
+  %.not400.not = icmp sgt i64 %indvars.iv538.1, %.pre-phi561
   br i1 %.not400.not, label %.lr.ph464, label %._crit_edge465, !llvm.loop !13
 
-._crit_edge465:                                   ; preds = %bb.v, %bb.t
-  %.0358.lcssa = phi double [ %i.eu, %bb.t ], [ %.1359.a, %bb.v ]
-  %.0356.lcssa = phi double [ %i.et, %bb.t ], [ %i.fj, %bb.v ]
-  %.0355.lcssa = phi double [ 0.000000e+00, %bb.t ], [ %i.fd, %bb.v ]
+._crit_edge465:                                   ; preds = %.lr.ph464.prol.loopexit, %bb.v, %bb.t
+  %.0358.lcssa = phi double [ %i.eu, %bb.t ], [ %.1359.lcssa.unr, %.lr.ph464.prol.loopexit ], [ %.1359.a, %bb.v ]
+  %.0356.lcssa = phi double [ %i.et, %bb.t ], [ %.lcssa694.unr, %.lr.ph464.prol.loopexit ], [ %i.fj, %bb.v ]
+  %.0355.lcssa = phi double [ 0.000000e+00, %bb.t ], [ %.lcssa695.unr, %.lr.ph464.prol.loopexit ], [ %i.fd, %bb.v ]
   %i.fr = fmul double %.0358.lcssa, %.0355.lcssa
   store double %i.fr, ptr %i.dx, align 8, !tbaa !20
   %i.fs = fadd double %i.ep, %.0356.lcssa

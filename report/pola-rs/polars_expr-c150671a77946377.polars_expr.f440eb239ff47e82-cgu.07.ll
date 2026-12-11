@@ -205,10 +205,10 @@ bb.a:
   %i.t = alloca [112 x i8], align 8               ; 5 uses
   %i.u = alloca [24 x i8], align 8                ; 14 uses
   %i.v = alloca [56 x i8], align 8                ; 5 uses
-  %i.w = alloca [16 x i8], align 16               ; 10 uses
-  %i.x = alloca [16 x i8], align 8                ; 9 uses
-  %i.y = alloca [16 x i8], align 16               ; 8 uses
-  %i.z = alloca [160 x i8], align 16              ; 28 uses
+  %i.w = alloca [16 x i8], align 8                ; 10 uses
+  %i.x = alloca [16 x i8], align 16               ; 8 uses
+  %i.y = alloca [16 x i8], align 8                ; 9 uses
+  %i.z = alloca [160 x i8], align 16              ; 27 uses
   %i.aa = alloca [160 x i8], align 16             ; 32 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.0.val, i64 16, !dbg !92880
@@ -463,29 +463,27 @@ _RNvMNtNtCs1LHh8CLbVkQ_11polars_core5frame6columnNtB2_6Column24into_materialized
   br i1 %i.ci, label %bb.z, label %bb.y, !dbg !92961
 
 bb.y:                                             ; preds = %_RNvMNtNtCs1LHh8CLbVkQ_11polars_core5frame6columnNtB2_6Column24into_materialized_series.exit101
-  %1 = getelementptr inbounds nuw i8, ptr %i.z, i64 16, !dbg !92948
-  %2 = load ptr, ptr %.sroa.0.0.i97, align 8, !dbg !92962, !nonnull !3509, !noundef !3509
-  %3 = load ptr, ptr %1, align 16, !dbg !92962, !nonnull !3509, !align !3640, !noundef !3509
+  %1 = load <2 x ptr>, ptr %.sroa.0.0.i97, align 8, !dbg !92962
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !dbg !92954
-  %4 = insertelement <2 x ptr> poison, ptr %i.bu, i64 0, !dbg !92963
-  %5 = insertelement <2 x ptr> %4, ptr %i.bv, i64 1, !dbg !92963
-  br label %bb.aa, !dbg !92964
+  br label %bb.aa, !dbg !92963
 
 bb.z:                                             ; preds = %_RNvMNtNtCs1LHh8CLbVkQ_11polars_core5frame6columnNtB2_6Column24into_materialized_series.exit101
-  call void @llvm.trap(), !dbg !92965
-  unreachable, !dbg !92965
+  call void @llvm.trap(), !dbg !92964
+  unreachable, !dbg !92964
 
 bb.aa:                                            ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeANtNtNtCs1LHh8CLbVkQ_11polars_core5frame6column6Columnj1_ECskY9G75ZWc4U_11polars_expr.exit122, %bb.y
-  %.sroa.316.0 = phi ptr [ %i.ds, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeANtNtNtCs1LHh8CLbVkQ_11polars_core5frame6column6Columnj1_ECskY9G75ZWc4U_11polars_expr.exit122 ], [ %3, %bb.y ], !dbg !92963 ; 2 uses
-  %.sroa.015.0 = phi ptr [ %i.dr, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeANtNtNtCs1LHh8CLbVkQ_11polars_core5frame6column6Columnj1_ECskY9G75ZWc4U_11polars_expr.exit122 ], [ %2, %bb.y ], !dbg !92963 ; 2 uses
-  %i.cj = phi <2 x ptr> [ %7, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeANtNtNtCs1LHh8CLbVkQ_11polars_core5frame6column6Columnj1_ECskY9G75ZWc4U_11polars_expr.exit122 ], [ %5, %bb.y ], !dbg !92963
+  %.sroa.316.0 = phi ptr [ %5, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeANtNtNtCs1LHh8CLbVkQ_11polars_core5frame6column6Columnj1_ECskY9G75ZWc4U_11polars_expr.exit122 ], [ %i.bu, %bb.y ], !dbg !92965
+  %.sroa.015.0 = phi ptr [ %6, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeANtNtNtCs1LHh8CLbVkQ_11polars_core5frame6column6Columnj1_ECskY9G75ZWc4U_11polars_expr.exit122 ], [ %i.bv, %bb.y ], !dbg !92965
+  %i.cj = phi <2 x ptr> [ %8, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeANtNtNtCs1LHh8CLbVkQ_11polars_core5frame6column6Columnj1_ECskY9G75ZWc4U_11polars_expr.exit122 ], [ %1, %bb.y ], !dbg !92965 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.y), !dbg !92966
-  store <2 x ptr> %i.cj, ptr %i.y, align 16, !dbg !92966
+  store ptr %.sroa.316.0, ptr %i.y, align 8, !dbg !92966
+  %2 = getelementptr inbounds nuw i8, ptr %i.y, i64 8, !dbg !92966
+  store ptr %.sroa.015.0, ptr %2, align 8, !dbg !92966
   call void @llvm.lifetime.start.p0(ptr nonnull %i.x), !dbg !92967
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.015.0), "nonnull"(ptr %.sroa.316.0) ]
-  store ptr %.sroa.015.0, ptr %i.x, align 8, !dbg !92967
-  %6 = getelementptr inbounds nuw i8, ptr %i.x, i64 8, !dbg !92967
-  store ptr %.sroa.316.0, ptr %6, align 8, !dbg !92967
+  %3 = extractelement <2 x ptr> %i.cj, i64 0
+  %4 = extractelement <2 x ptr> %i.cj, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3), "nonnull"(ptr %4) ]
+  store <2 x ptr> %i.cj, ptr %i.x, align 16, !dbg !92967
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !dbg !92968
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !dbg !92968
   invoke void @_RNvYNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesNtNtNtNtNtCsePnBjWcsLF5_10polars_ops5frame4join9hash_join20single_keys_dispatch10SeriesJoin14hash_join_leftCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(address) dereferenceable(72) %i.h, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.y, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.x, i8 noundef 0, i1 noundef zeroext true)
@@ -599,8 +597,8 @@ bb.ao:                                            ; preds = %bb.an, %bb.ak, %bb.
 bb.ap:                                            ; preds = %bb.an
   %i.cz = extractvalue { ptr, ptr } %i.cy, 0, !dbg !92995
   %i.da = extractvalue { ptr, ptr } %i.cy, 1, !dbg !92995
-  store ptr %i.cz, ptr %i.w, align 16, !dbg !92995
-  %i.db = getelementptr inbounds nuw i8, ptr %i.w, i64 8, !dbg !92995
+  store ptr %i.cz, ptr %i.w, align 8, !dbg !92995
+  %i.db = getelementptr inbounds nuw i8, ptr %i.w, i64 8, !dbg !92995 ; 2 uses
   store ptr %i.da, ptr %i.db, align 8, !dbg !92995
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !dbg !92997
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !dbg !92998
@@ -699,7 +697,8 @@ bb.bc:                                            ; preds = %bb.ba
   %i.dr = extractvalue { ptr, ptr } %i.dp, 0, !dbg !93022
   %i.ds = extractvalue { ptr, ptr } %i.dp, 1, !dbg !93022
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !dbg !93023
-  %7 = load <2 x ptr>, ptr %i.w, align 16, !dbg !93024
+  %5 = load ptr, ptr %i.w, align 8, !dbg !93024, !nonnull !3509, !noundef !3509
+  %6 = load ptr, ptr %i.db, align 8, !dbg !93024, !nonnull !3509, !align !3640, !noundef !3509
   call void @llvm.experimental.noalias.scope.decl(metadata !92787), !dbg !92996
   call void @llvm.experimental.noalias.scope.decl(metadata !92788), !dbg !93025
   %i.dt = load i8, ptr %i.l, align 16, !dbg !93026, !range !3557, !alias.scope !92789, !noundef !3509
@@ -757,14 +756,16 @@ bb.bi:                                            ; preds = %_RINvNtCscgRAwXFJnX
 _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeANtNtNtCs1LHh8CLbVkQ_11polars_core5frame6column6Columnj1_ECskY9G75ZWc4U_11polars_expr.exit122: ; preds = %bb.bg, %bb.bh, %bb.bi
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !dbg !92996
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w), !dbg !92996
-  br label %bb.aa, !dbg !92964
+  %7 = insertelement <2 x ptr> poison, ptr %i.dr, i64 0, !dbg !92965
+  %8 = insertelement <2 x ptr> %7, ptr %i.ds, i64 1, !dbg !92965
+  br label %bb.aa, !dbg !92963
 
 .body:                                            ; preds = %bb.bn, %bb.bk, %.body77
   %.pn = phi { ptr, i32 } [ %i.es, %.body77 ], [ %i.ei, %bb.bk ], [ %i.ek, %bb.bn ] ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !92803), !dbg !93045
   call void @llvm.experimental.noalias.scope.decl(metadata !92804), !dbg !93046
   call void @llvm.experimental.noalias.scope.decl(metadata !92805), !dbg !93047
-  %i.ef = load ptr, ptr %i.x, align 8, !dbg !93048, !alias.scope !92806, !nonnull !3509, !noundef !3509
+  %i.ef = load ptr, ptr %i.x, align 16, !dbg !93048, !alias.scope !92806, !nonnull !3509, !noundef !3509
   %i.eg = atomicrmw add ptr %i.ef, i64 -1 release, align 8, !dbg !93049, !noalias !92806
   %i.eh = icmp eq i64 %i.eg, 1, !dbg !93050
   br i1 %i.eh, label %bb.bj, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECskY9G75ZWc4U_11polars_expr.exit124, !dbg !93050
@@ -860,7 +861,7 @@ bb.bv:                                            ; preds = %bb.bu
   call void @llvm.experimental.noalias.scope.decl(metadata !92812), !dbg !93045
   call void @llvm.experimental.noalias.scope.decl(metadata !92813), !dbg !93074
   call void @llvm.experimental.noalias.scope.decl(metadata !92814), !dbg !93075
-  %i.ev = load ptr, ptr %i.x, align 8, !dbg !93076, !alias.scope !92815, !nonnull !3509, !noundef !3509
+  %i.ev = load ptr, ptr %i.x, align 16, !dbg !93076, !alias.scope !92815, !nonnull !3509, !noundef !3509
   %i.ew = atomicrmw add ptr %i.ev, i64 -1 release, align 8, !dbg !93077, !noalias !92815
   %i.ex = icmp eq i64 %i.ew, 1, !dbg !93078
   br i1 %i.ex, label %bb.bw, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECskY9G75ZWc4U_11polars_expr.exit127, !dbg !93078
@@ -875,7 +876,7 @@ _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6ser
   call void @llvm.experimental.noalias.scope.decl(metadata !92816), !dbg !93045
   call void @llvm.experimental.noalias.scope.decl(metadata !92817), !dbg !93081
   call void @llvm.experimental.noalias.scope.decl(metadata !92818), !dbg !93082
-  %i.ey = load ptr, ptr %i.y, align 16, !dbg !93083, !alias.scope !92819, !nonnull !3509, !noundef !3509
+  %i.ey = load ptr, ptr %i.y, align 8, !dbg !93083, !alias.scope !92819, !nonnull !3509, !noundef !3509
   %i.ez = atomicrmw add ptr %i.ey, i64 -1 release, align 8, !dbg !93084, !noalias !92819
   %i.fa = icmp eq i64 %i.ez, 1, !dbg !93085
   br i1 %i.fa, label %bb.bx, label %.body81, !dbg !93085
@@ -895,7 +896,7 @@ _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6ser
   call void @llvm.experimental.noalias.scope.decl(metadata !92820), !dbg !93045
   call void @llvm.experimental.noalias.scope.decl(metadata !92821), !dbg !93088
   call void @llvm.experimental.noalias.scope.decl(metadata !92822), !dbg !93089
-  %i.fc = load ptr, ptr %i.y, align 16, !dbg !93090, !alias.scope !92823, !nonnull !3509, !noundef !3509
+  %i.fc = load ptr, ptr %i.y, align 8, !dbg !93090, !alias.scope !92823, !nonnull !3509, !noundef !3509
   %i.fd = atomicrmw add ptr %i.fc, i64 -1 release, align 8, !dbg !93091, !noalias !92823
   %i.fe = icmp eq i64 %i.fd, 1, !dbg !93092
   br i1 %i.fe, label %bb.bz, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECskY9G75ZWc4U_11polars_expr.exit131, !dbg !93092
@@ -1009,7 +1010,7 @@ _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeANtNtNtCs1LHh8CLbVkQ_11polars_core5
   call void @llvm.experimental.noalias.scope.decl(metadata !92845), !dbg !92996
   call void @llvm.experimental.noalias.scope.decl(metadata !92846), !dbg !93127
   call void @llvm.experimental.noalias.scope.decl(metadata !92847), !dbg !93128
-  %i.gb = load ptr, ptr %i.w, align 16, !dbg !93129, !alias.scope !92848, !nonnull !3509, !noundef !3509
+  %i.gb = load ptr, ptr %i.w, align 8, !dbg !93129, !alias.scope !92848, !nonnull !3509, !noundef !3509
   %i.gc = atomicrmw add ptr %i.gb, i64 -1 release, align 8, !dbg !93130, !noalias !92848
   %i.gd = icmp eq i64 %i.gc, 1, !dbg !93131
   br i1 %i.gd, label %bb.cl, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs1LHh8CLbVkQ_11polars_core6series6SeriesECskY9G75ZWc4U_11polars_expr.exit142, !dbg !93131
@@ -1051,7 +1052,7 @@ bb.co:                                            ; preds = %_RINvNtCscgRAwXFJnX
   call void @llvm.experimental.noalias.scope.decl(metadata !92857), !dbg !92996
   call void @llvm.experimental.noalias.scope.decl(metadata !92858), !dbg !93144
   call void @llvm.experimental.noalias.scope.decl(metadata !92859), !dbg !93145
-  %i.gk = load ptr, ptr %i.w, align 16, !dbg !93146, !alias.scope !92860, !nonnull !3509, !noundef !3509
+  %i.gk = load ptr, ptr %i.w, align 8, !dbg !93146, !alias.scope !92860, !nonnull !3509, !noundef !3509
   %i.gl = atomicrmw add ptr %i.gk, i64 -1 release, align 8, !dbg !93147, !noalias !92860
   %i.gm = icmp eq i64 %i.gl, 1, !dbg !93148
   br i1 %i.gm, label %bb.cp, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrECskY9G75ZWc4U_11polars_expr.exit105, !dbg !93148
@@ -1454,9 +1455,9 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !92960 = !DILocation(line: 3937, column: 24, scope: !92252, inlinedAt: !92763)
 !92961 = !DILocation(line: 2411, column: 12, scope: !92277, inlinedAt: !92757)
 !92962 = !DILocation(line: 2415, column: 38, scope: !92277, inlinedAt: !92757)
-!92963 = !DILocation(line: 0, scope: !92226)
-!92964 = !DILocation(line: 576, column: 53, scope: !92226)
-!92965 = !DILocation(line: 2412, column: 13, scope: !92277, inlinedAt: !92757)
+!92963 = !DILocation(line: 576, column: 53, scope: !92226)
+!92964 = !DILocation(line: 2412, column: 13, scope: !92277, inlinedAt: !92757)
+!92965 = !DILocation(line: 0, scope: !92226)
 !92966 = !DILocation(line: 576, column: 38, scope: !92226)
 !92967 = !DILocation(line: 576, column: 44, scope: !92226)
 !92968 = !DILocation(line: 603, column: 37, scope: !92278)

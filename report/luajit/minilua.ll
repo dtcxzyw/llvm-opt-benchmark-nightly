@@ -205,7 +205,8 @@ testnext.exit30._crit_edge:                       ; preds = %testnext.exit30, %t
   unreachable
 
 check.exit.i.i:                                   ; preds = %testnext.exit30, %testnext.exit.i
-  %.010.i318 = phi i32 [ %i.adj, %testnext.exit.i ], [ 0, %testnext.exit30 ] ; 3 uses
+  %indvar = phi i64 [ %indvar.next, %testnext.exit.i ], [ 0, %testnext.exit30 ] ; 2 uses
+  %.010.i318 = phi i32 [ %i.adj, %testnext.exit.i ], [ 0, %testnext.exit30 ] ; 2 uses
   %i.adf = load ptr, ptr %i.k, align 8, !tbaa !82
   %i.adg = load i32, ptr %i.h, align 4, !tbaa !224
   store i32 %i.adg, ptr %i.i, align 8, !tbaa !225
@@ -253,6 +254,7 @@ bb.fo:                                            ; preds = %bb.fm
 testnext.exit.i:                                  ; preds = %bb.fo, %bb.fn
   %i.ado = phi i32 [ %i.adn, %bb.fo ], [ %.pre, %bb.fn ]
   %.not.i.i.i = icmp eq i32 %i.ado, 285
+  %indvar.next = add i64 %indvar, 1
   br i1 %.not.i.i.i, label %check.exit.i.i, label %testnext.exit30._crit_edge, !llvm.loop !478
 
 bb.fp:                                            ; preds = %str_checkname.exit.i
@@ -403,7 +405,7 @@ explist1.exit.i17:                                ; preds = %luaK_exp2nextreg.ex
 
 .prol.loopexit:                                   ; preds = %.prol.preheader, %explist1.exit.i17
   %indvars.iv.i.i.unr = phi i64 [ %i.afk, %explist1.exit.i17 ], [ %indvars.iv.next.i.i.prol, %.prol.preheader ]
-  %i.afs = icmp samesign ult i32 %.010.i318, 3
+  %i.afs = icmp ult i64 %indvar, 3
   br i1 %i.afs, label %localstat.exit, label %explist1.exit.i17.new
 
 explist1.exit.i17.new:                            ; preds = %.prol.loopexit, %explist1.exit.i17.new
