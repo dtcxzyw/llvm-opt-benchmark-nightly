@@ -204,8 +204,9 @@ bb.g:                                             ; preds = %bb.d
 
 .outer:                                           ; preds = %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueINtNtCskKLDkoKarTP_4core6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtB2I_6string6StringEEECsi2C7WdEh0SA_3h3i.exit.i, %bb.g
   %.sroa.11.0.i.ph = phi ptr [ %i.ed, %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueINtNtCskKLDkoKarTP_4core6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtB2I_6string6StringEEECsi2C7WdEh0SA_3h3i.exit.i ], [ undef, %bb.g ] ; 11 uses
+  %2 = phi i1 [ true, %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueINtNtCskKLDkoKarTP_4core6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtB2I_6string6StringEEECsi2C7WdEh0SA_3h3i.exit.i ], [ false, %bb.g ] ; 2 uses
   %.not173.i = phi i1 [ false, %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueINtNtCskKLDkoKarTP_4core6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtB2I_6string6StringEEECsi2C7WdEh0SA_3h3i.exit.i ], [ true, %bb.g ]
-  %.sroa.0.0.i.ph = phi i64 [ 1, %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueINtNtCskKLDkoKarTP_4core6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtB2I_6string6StringEEECsi2C7WdEh0SA_3h3i.exit.i ], [ 0, %bb.g ] ; 16 uses
+  %.sroa.0.0.i.ph = phi i64 [ 1, %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueINtNtCskKLDkoKarTP_4core6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtB2I_6string6StringEEECsi2C7WdEh0SA_3h3i.exit.i ], [ 0, %bb.g ] ; 15 uses
   %.sroa.028.0.i.ph = phi i8 [ %.sroa.028.0.i.ph895, %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueINtNtCskKLDkoKarTP_4core6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtB2I_6string6StringEEECsi2C7WdEh0SA_3h3i.exit.i ], [ -1, %bb.g ]
   %.sroa.415.0.i.ph = phi double [ %.sroa.415.0.i.ph902, %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueINtNtCskKLDkoKarTP_4core6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtB2I_6string6StringEEECsi2C7WdEh0SA_3h3i.exit.i ], [ undef, %bb.g ]
   %.sroa.013.0.i.ph = phi i64 [ %.sroa.013.0.i.ph903, %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueINtNtCskKLDkoKarTP_4core6option6OptionINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtB2I_6string6StringEEECsi2C7WdEh0SA_3h3i.exit.i ], [ 0, %bb.g ]
@@ -608,7 +609,6 @@ bb.bg:                                            ; preds = %bb.be
 bb.bh:                                            ; preds = %bb.bg, %bb.s
   %.sroa.059.0.i = phi double [ %i.fl, %bb.bg ], [ %.sroa.415.0.i.ph902, %bb.s ], !dbg !10467
     #dbg_value(double %.sroa.059.0.i, !9901, !DIExpression(), !9754)
-  %2 = trunc nuw i64 %.sroa.0.0.i.ph to i1, !dbg !10649 ; 2 uses
   %storemerge.i = select i1 %2, ptr %.sroa.11.0.i.ph, ptr null, !dbg !10649 ; 5 uses
   %not..i = xor i1 %2, true, !dbg !10649
   %.sroa.093.4.i = zext i1 %not..i to i8, !dbg !10649 ; 6 uses
@@ -853,7 +853,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecINtNtB4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !dbg !10536, !noalias !10053
   %i.gh = trunc nuw i64 %.sroa.0.0494.i to i1, !dbg !10664
   %i.gi = trunc nuw i8 %.sroa.093.7.i to i1, !dbg !10664
-  %or.cond.i = select i1 %i.gh, i1 %i.gi, i1 false, !dbg !10664
+  %or.cond.i = and i1 %i.gh, %i.gi, !dbg !10664
     #dbg_value(ptr poison, !3256, !DIExpression(), !9825)
   %i.gj = icmp ne ptr %.sroa.11.0.i.ph, null
   %or.cond254.not.i = select i1 %or.cond.i, i1 %i.gj, i1 false, !dbg !10664
@@ -1256,6 +1256,8 @@ bb.ak:                                            ; preds = %bb.aj
     #dbg_value(i64 %i.du, !11809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11911)
     #dbg_value(ptr %.sroa.4.0.copyload, !11809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11911)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.13), !dbg !12660
+    #dbg_value(i64 %i.du, !11809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11911)
+    #dbg_value(ptr %.sroa.4.0.copyload, !11809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11911)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit.thread, !dbg !12660
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit: ; preds = %bb.ai
@@ -1264,6 +1266,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEvent
     #dbg_value(ptr %i.dx, !11809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11911)
     #dbg_value(i64 -1, !11809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11911)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.13), !dbg !12660
+    #dbg_value(i64 %i.du, !11809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11911)
     #dbg_value(ptr %i.dx, !11809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11911)
   %.not962 = icmp eq ptr %i.dq, null, !dbg !12660
   br i1 %.not962, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit.thread, label %bb.ar, !dbg !12660
@@ -1395,8 +1398,8 @@ bb.au:                                            ; preds = %bb.f
 
 _RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueNtNtB1a_11ignored_any10IgnoredAnyECsi2C7WdEh0SA_3h3i.exit.i.outer: ; preds = %bb.dw, %bb.au
   %.sroa.4.0.i.ph = phi double [ %i.le, %bb.dw ], [ undef, %bb.au ]
-  %.not1226 = phi i1 [ false, %bb.dw ], [ true, %bb.au ]
-  %.sroa.011.0.i.ph = phi i1 [ true, %bb.dw ], [ false, %bb.au ]
+  %.not1226 = phi i1 [ true, %bb.dw ], [ false, %bb.au ]
+  %.sroa.011.0.i.ph = phi i1 [ false, %bb.dw ], [ true, %bb.au ]
   br label %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueNtNtB1a_11ignored_any10IgnoredAnyECsi2C7WdEh0SA_3h3i.exit.i, !dbg !12672
 
 _RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueNtNtB1a_11ignored_any10IgnoredAnyECsi2C7WdEh0SA_3h3i.exit.i: ; preds = %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueNtNtB1a_11ignored_any10IgnoredAnyECsi2C7WdEh0SA_3h3i.exit.i.backedge, %_RINvYINtNtCsenfyI6F4F2A_10serde_json2de9MapAccessNtNtB8_4read9SliceReadENtNtCs9xKKqPmwf7Y_10serde_core2de9MapAccess10next_valueNtNtB1a_11ignored_any10IgnoredAnyECsi2C7WdEh0SA_3h3i.exit.i.outer
@@ -1616,12 +1619,12 @@ bb.bf:                                            ; preds = %.noexc158.i
   br label %.loopexit.split-lp.i
 
 bb.bg:                                            ; preds = %bb.aw
-  br i1 %.sroa.011.0.i.ph, label %bb.es, label %bb.eo, !dbg !12671
+  br i1 %.not1226, label %bb.es, label %bb.eo, !dbg !12671
 
 bb.bh:                                            ; preds = %bb.bd, %bb.ba
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x), !dbg !12705, !noalias !12152
     #dbg_value(ptr undef, !11863, !DIExpression(), !10894)
-  br i1 %.not1226, label %bb.dr, label %.invoke, !dbg !12673, !prof !3842
+  br i1 %.sroa.011.0.i.ph, label %bb.dr, label %.invoke, !dbg !12673, !prof !3842
 
 bb.bi:                                            ; preds = %bb.be, %bb.bb
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x), !dbg !12705, !noalias !12152
@@ -2024,7 +2027,7 @@ bb.fs:                                            ; preds = %_RINvXs0_NvXNvNtCs3
   %i.nu = getelementptr inbounds nuw i8, ptr %i.as, i64 112, !dbg !12987
   store ptr %i.ns, ptr %i.nu, align 8, !dbg !12987
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ar), !dbg !12990
-  %i.nv = load i64, ptr %i.as, align 8, !dbg !12987, !range !3166, !noundef !1365 ; 2 uses
+  %i.nv = load i64, ptr %i.as, align 8, !dbg !12987, !range !3166, !noundef !1365 ; 4 uses
   %i.nw = icmp eq i64 %i.nv, -1, !dbg !12987
   br i1 %i.nw, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit63, label %bb.ft, !dbg !12991
 
@@ -2041,6 +2044,8 @@ bb.fu:                                            ; preds = %bb.ft
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %.sroa.14, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.522.0..sroa_idx, i64 96, i1 false), !dbg !12992
     #dbg_value(i64 %i.nv, !11809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11911)
     #dbg_value(ptr %.sroa.421.0.copyload, !11809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11911)
+    #dbg_value(i64 %i.nv, !11809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11911)
+    #dbg_value(ptr %.sroa.421.0.copyload, !11809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11911)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit63.thread, !dbg !12993
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit63: ; preds = %bb.fs
@@ -2048,6 +2053,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEvent
   %i.ny = load ptr, ptr %i.nx, align 8, !dbg !12994, !nonnull !1365, !align !3543, !noundef !1365 ; 2 uses
     #dbg_value(ptr %i.ny, !11809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11911)
     #dbg_value(i64 -1, !11809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11911)
+    #dbg_value(i64 %i.nv, !11809, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11911)
     #dbg_value(ptr %i.ny, !11809, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11911)
   %.not961 = icmp eq ptr %i.ns, null, !dbg !12993
   br i1 %.not961, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit63.thread, label %bb.ga, !dbg !12993
@@ -2102,7 +2108,7 @@ bb.fz:                                            ; preds = %.body.i57
   unreachable, !dbg !12998
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit63.thread: ; preds = %bb.fu, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsi2C7WdEh0SA_3h3i.exit.i60, %bb.ga, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit63
-  %.sroa.09.2691 = phi i64 [ -1, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit63 ], [ -1, %bb.ga ], [ -1, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsi2C7WdEh0SA_3h3i.exit.i60 ], [ %i.nv, %bb.fu ]
+  %.sroa.09.2691 = phi i64 [ %i.nv, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit63 ], [ %i.nv, %bb.ga ], [ -1, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsi2C7WdEh0SA_3h3i.exit.i60 ], [ %i.nv, %bb.fu ]
   %.sroa.10.2690 = phi ptr [ %i.ny, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3JBf551F2Kj_4qlog6events9JsonEventECsi2C7WdEh0SA_3h3i.exit63 ], [ %i.ny, %bb.ga ], [ %i.ns, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsi2C7WdEh0SA_3h3i.exit.i60 ], [ %.sroa.421.0.copyload, %bb.fu ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.as), !dbg !12993
   br label %bb.as, !dbg !12993

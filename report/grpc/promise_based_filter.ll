@@ -205,7 +205,7 @@ bb.cd:                                            ; preds = %bb.cc
 
 _ZN9grpc_core12ArenaPromiseISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEEclEv.exit: ; preds = %bb.cd
   %i.hc = load i8, ptr %26, align 8, !tbaa !459, !range !151, !noundef !152
-  %i.hd = trunc nuw i8 %i.hc to i1
+  %i.hd = trunc nuw i8 %i.hc to i1                ; 2 uses
   br i1 %i.hd, label %bb.ce, label %_ZN9grpc_core4PollISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEED2Ev.exit296
 
 bb.ce:                                            ; preds = %_ZN9grpc_core12ArenaPromiseISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEEclEv.exit
@@ -223,7 +223,7 @@ bb.ce:                                            ; preds = %_ZN9grpc_core12Aren
   br label %_ZN9grpc_core4PollISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEED2Ev.exit296
 
 _ZN9grpc_core4PollISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEED2Ev.exit296: ; preds = %bb.ce, %_ZN9grpc_core12ArenaPromiseISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEEclEv.exit
-  %i.hl = phi i8 [ 0, %_ZN9grpc_core12ArenaPromiseISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEEclEv.exit ], [ 1, %bb.ce ] ; 3 uses
+  %i.hl = phi i8 [ 0, %_ZN9grpc_core12ArenaPromiseISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEEclEv.exit ], [ 1, %bb.ce ] ; 2 uses
   %.val328670 = phi ptr [ undef, %_ZN9grpc_core12ArenaPromiseISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEEclEv.exit ], [ %i.hk, %bb.ce ]
   call void @llvm.lifetime.end.p0(ptr nonnull %26) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #39
@@ -253,8 +253,7 @@ bb.ci:                                            ; preds = %bb.ch
 
 _ZN4absl12lts_2025051212log_internal10LogMessagelsILi27EEERS2_RAT__Kc.exit: ; preds = %bb.ci
   call void @llvm.lifetime.start.p0(ptr nonnull %29) #39
-  %46 = trunc nuw i8 %i.hl to i1
-  br i1 %46, label %bb.ck, label %bb.cj
+  br i1 %i.hd, label %bb.ck, label %bb.cj
 
 bb.cj:                                            ; preds = %_ZN4absl12lts_2025051212log_internal10LogMessagelsILi27EEERS2_RAT__Kc.exit
   %i.hp = getelementptr inbounds nuw i8, ptr %29, i64 16 ; 3 uses
@@ -657,7 +656,7 @@ bb.b:                                             ; preds = %bb.a
   store i8 1, ptr %i.l, align 8, !tbaa !439, !noalias !1260
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   %i.o = load ptr, ptr %i.a, align 8, !tbaa !444
-  %i.p = icmp eq ptr %i.o, null
+  %i.p = icmp eq ptr %i.o, null                   ; 3 uses
   br i1 %i.p, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -717,7 +716,7 @@ bb.h:                                             ; preds = %bb.d
   call void @_ZNSt14_Optional_baseISt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEELb0ELb0EED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %4) #39
   resume { ptr, i32 } %eh.lpad-body13
 
-bb.i:                                             ; preds = %_ZNSt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEED2Ev.exit.i, %bb.c
+bb.i:                                             ; preds = %bb.c, %_ZNSt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEED2Ev.exit.i
   %.sroa.2621.0.ph = phi i64 [ %i.ac, %_ZNSt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEED2Ev.exit.i ], [ undef, %bb.c ]
   %.sroa.31.0.ph = phi i8 [ 0, %_ZNSt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEED2Ev.exit.i ], [ 1, %bb.c ] ; 2 uses
   %.sroa.10.0.ph = phi ptr [ %i.a, %_ZNSt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEED2Ev.exit.i ], [ %i.r, %bb.c ] ; 2 uses
@@ -735,16 +734,18 @@ bb.i:                                             ; preds = %_ZNSt10unique_ptrI1
 bb.j:                                             ; preds = %bb.i
   call void @_ZN9grpc_core11MetadataMapI19grpc_metadata_batchJNS_16HttpPathMetadataENS_21HttpAuthorityMetadataENS_18HttpMethodMetadataENS_18HttpStatusMetadataENS_18HttpSchemeMetadataENS_19ContentTypeMetadataENS_10TeMetadataENS_20GrpcEncodingMetadataENS_27GrpcInternalEncodingRequestENS_26GrpcAcceptEncodingMetadataENS_18GrpcStatusMetadataENS_19GrpcTimeoutMetadataENS_31GrpcPreviousRpcAttemptsMetadataENS_27GrpcRetryPushbackMsMetadataENS_17UserAgentMetadataENS_19GrpcMessageMetadataENS_12HostMetadataENS_30EndpointLoadMetricsBinMetadataENS_26GrpcServerStatsBinMetadataENS_20GrpcTraceBinMetadataENS_19GrpcTagsBinMetadataENS_25GrpcLbClientStatsMetadataENS_17LbCostBinMetadataENS_15LbTokenMetadataENS_18XEnvoyPeerMetadataENS_21XForwardedForMetadataENS_22XForwardedHostMetadataENS_22W3CTraceParentMetadataENS_22GrpcStreamNetworkStateENS_10PeerStringENS_17GrpcStatusContextENS_18GrpcStatusFromWireENS_20GrpcCallWasCancelledENS_12WaitForReadyENS_18IsTransparentRetryENS_16GrpcTrailersOnlyENS_10GrpcTarPitENS_20GrpcRegisteredMethodEEED2Ev(ptr noundef nonnull align 8 dead_on_return(664) dereferenceable(664) %i.ag) #39
   call void @_ZdlPvm(ptr noundef nonnull %i.ag, i64 noundef 664) #41
-  br label %_ZNSt14_Optional_baseISt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEELb0ELb0EED2Ev.exit
+  %5 = load ptr, ptr %1, align 8, !tbaa !124      ; 2 uses
+  store ptr null, ptr %1, align 8, !tbaa !124
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store i8 %.sroa.31.0.ph, ptr %6, align 8, !tbaa !443
+  br i1 %i.p, label %bb.l, label %bb.m
 
-_ZNSt14_Optional_baseISt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEELb0ELb0EED2Ev.exit: ; preds = %bb.i, %bb.j
+_ZNSt14_Optional_baseISt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEELb0ELb0EED2Ev.exit: ; preds = %bb.i
   %i.aj = load ptr, ptr %1, align 8, !tbaa !124   ; 2 uses
   store ptr null, ptr %1, align 8, !tbaa !124
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %5 = trunc nuw i8 %.sroa.31.0.ph to i1
   store i8 %.sroa.31.0.ph, ptr %i.ak, align 8, !tbaa !443
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
-  br i1 %5, label %bb.l, label %bb.m
+  br i1 %i.p, label %bb.l, label %bb.m
 
 bb.k:                                             ; preds = %bb.a
   %i.al = load ptr, ptr %1, align 8, !tbaa !124
@@ -753,11 +754,10 @@ bb.k:                                             ; preds = %bb.a
   store i8 1, ptr %i.am, align 8, !tbaa !443
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 0, ptr %i.an, align 8, !tbaa !439
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr %i.al, ptr %7, align 8, !tbaa !124
   br label %_ZN9grpc_core15InterceptorListISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEE10RunPromiseD2Ev.exit
 
-bb.l:                                             ; preds = %_ZNSt14_Optional_baseISt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEELb0ELb0EED2Ev.exit
+bb.l:                                             ; preds = %_ZNSt14_Optional_baseISt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEELb0ELb0EED2Ev.exit, %bb.j
+  %.ph70 = phi ptr [ %5, %bb.j ], [ %i.aj, %_ZNSt14_Optional_baseISt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEELb0ELb0EED2Ev.exit ]
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ap = ptrtoint ptr %.sroa.0.0.ph to i64
   %.sroa.0.0.extract.trunc = trunc i64 %i.ap to i8
@@ -766,10 +766,10 @@ bb.l:                                             ; preds = %_ZNSt14_Optional_ba
   %i.ar = ptrtoint ptr %.sroa.10.0.ph to i64
   store i64 %i.ar, ptr %i.aq, align 8, !tbaa !383
   store i8 1, ptr %i.ao, align 8, !tbaa !439
-  store ptr %i.aj, ptr %6, align 8, !tbaa !124
   br label %_ZN9grpc_core15InterceptorListISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEE10RunPromiseD2Ev.exit
 
-bb.m:                                             ; preds = %_ZNSt14_Optional_baseISt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEELb0ELb0EED2Ev.exit
+bb.m:                                             ; preds = %_ZNSt14_Optional_baseISt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEELb0ELb0EED2Ev.exit, %bb.j
+  %7 = phi ptr [ %5, %bb.j ], [ %i.aj, %_ZNSt14_Optional_baseISt10unique_ptrI19grpc_metadata_batchN9grpc_core5Arena13PooledDeleterEELb0ELb0EED2Ev.exit ]
   store ptr %.sroa.0.0.ph, ptr %0, align 8, !tbaa !1271
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.10.0.ph, ptr %i.as, align 8, !tbaa !1272
@@ -777,10 +777,12 @@ bb.m:                                             ; preds = %_ZNSt14_Optional_ba
   store i8 1, ptr %i.at, align 8, !tbaa !302
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %.sroa.2621.0.ph, ptr %i.au, align 8, !tbaa !194
-  store ptr %i.aj, ptr %6, align 8, !tbaa !124
   br label %_ZN9grpc_core15InterceptorListISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEE10RunPromiseD2Ev.exit
 
 _ZN9grpc_core15InterceptorListISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEE10RunPromiseD2Ev.exit: ; preds = %bb.m, %bb.l, %bb.k
+  %.sink = phi ptr [ %7, %bb.m ], [ %.ph70, %bb.l ], [ %i.al, %bb.k ]
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  store ptr %.sink, ptr %8, align 8, !tbaa !124
   ret void
 }
 

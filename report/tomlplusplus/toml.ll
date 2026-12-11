@@ -205,11 +205,11 @@ _ZNSt3mapIN4toml2v33keyESt10unique_ptrINS1_4nodeESt14default_deleteIS4_EESt4less
   %.not.i.i.i78 = icmp eq ptr %.sroa.03.0.i.i.i.i.i.i77, %i.v
   br i1 %.not.i.i.i78, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit
 
-.preheader236.i:                                  ; preds = %bb.f, %.backedge.i
-  %i.ac = phi ptr [ %7, %.backedge.i ], [ %0, %bb.f ] ; 10 uses
-  %.097279.i = phi i64 [ %.097.be.i, %.backedge.i ], [ 0, %bb.f ] ; 7 uses
-  %.0106278.i = phi i1 [ %.0106.be.i, %.backedge.i ], [ false, %bb.f ]
-  %.0113277.i = phi i8 [ %.0113.be.i, %.backedge.i ], [ 1, %bb.f ]
+.preheader236.i:                                  ; preds = %bb.f, %.preheader236.i.backedge
+  %i.ac = phi ptr [ %.be, %.preheader236.i.backedge ], [ %0, %bb.f ] ; 10 uses
+  %.097279.i = phi i64 [ %.097279.i.be, %.preheader236.i.backedge ], [ 0, %bb.f ] ; 7 uses
+  %.0106278.i = phi i1 [ %.0106278.i.be, %.preheader236.i.backedge ], [ false, %bb.f ]
+  %.0113277.i = phi i1 [ %.0113277.i.be, %.preheader236.i.backedge ], [ true, %bb.f ]
   %i.ad = getelementptr inbounds nuw i8, ptr %2, i64 %.097279.i ; 4 uses
   %i.ae = load i8, ptr %i.ad, align 1, !tbaa !70
   switch i8 %i.ae, label %bb.x [
@@ -396,8 +396,7 @@ bb.s:                                             ; preds = %_ZSt10from_charsImE
   br i1 %.not106, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread, label %.backedge.i
 
 bb.t:                                             ; preds = %.preheader236.i
-  %3 = trunc nuw i8 %.0113277.i to i1
-  br i1 %3, label %bb.u, label %4
+  br i1 %.0113277.i, label %bb.u, label %bb.ae
 
 bb.u:                                             ; preds = %bb.t
   %i.ch = load ptr, ptr %i.ac, align 8, !tbaa !75
@@ -448,12 +447,7 @@ _ZNSt3mapIN4toml2v33keyESt10unique_ptrINS1_4nodeESt14default_deleteIS4_EESt4less
   %i.ct = getelementptr inbounds nuw i8, ptr %.sroa.03.0.i.i.i.i.i.i39, i64 96
   %i.cu = load ptr, ptr %i.ct, align 8, !tbaa !175 ; 2 uses
   %.not105 = icmp eq ptr %i.cu, null
-  br i1 %.not105, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread, label %4
-
-4:                                                ; preds = %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit51", %bb.t
-  %5 = phi ptr [ %i.cu, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit51" ], [ %i.ac, %bb.t ]
-  %6 = add nuw i64 %.097279.i, 1
-  br label %.backedge.i
+  br i1 %.not105, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread, label %bb.ae
 
 bb.x:                                             ; preds = %.preheader236.i
   %i.cv = add nuw i64 %.097279.i, 1               ; 2 uses
@@ -599,20 +593,28 @@ _ZNSt3mapIN4toml2v33keyESt10unique_ptrINS1_4nodeESt14default_deleteIS4_EESt4less
   %.not107 = icmp eq ptr %i.eg, null
   br i1 %.not107, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread, label %.backedge.i
 
-.backedge.i:                                      ; preds = %bb.aa, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit", %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i, %bb.z, %4, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_18__invokeEPvm.exit"
-  %7 = phi ptr [ %i.ac, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ %i.eg, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit" ], [ %i.ac, %bb.z ], [ %i.cg, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_18__invokeEPvm.exit" ], [ %5, %4 ], [ %i.ac, %bb.aa ] ; 3 uses
-  %.0113.be.i = phi i8 [ 0, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ 0, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit" ], [ 0, %bb.z ], [ 0, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_18__invokeEPvm.exit" ], [ 1, %4 ], [ 0, %bb.aa ] ; 2 uses
-  %.0106.be.i = phi i1 [ false, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ false, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit" ], [ false, %bb.z ], [ true, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_18__invokeEPvm.exit" ], [ false, %4 ], [ false, %bb.aa ]
-  %.097.be.i = phi i64 [ %.2.i.i.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ %.2.i.i.i, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit" ], [ %.2.i.i.i, %bb.z ], [ %.3100.i, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_18__invokeEPvm.exit" ], [ %6, %4 ], [ %.2.i.i.i, %bb.aa ] ; 2 uses
+.backedge.i:                                      ; preds = %bb.aa, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit", %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i, %bb.z, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_18__invokeEPvm.exit"
+  %3 = phi ptr [ %i.ac, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ %i.eg, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit" ], [ %i.ac, %bb.z ], [ %i.cg, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_18__invokeEPvm.exit" ], [ %i.ac, %bb.aa ] ; 2 uses
+  %.0106.be.i = phi i1 [ false, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ false, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit" ], [ false, %bb.z ], [ true, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_18__invokeEPvm.exit" ], [ false, %bb.aa ]
+  %.097.be.i = phi i64 [ %.2.i.i.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ %.2.i.i.i, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit" ], [ %.2.i.i.i, %bb.z ], [ %.3100.i, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_18__invokeEPvm.exit" ], [ %.2.i.i.i, %bb.aa ] ; 2 uses
   %i.eh = icmp ult i64 %.097.be.i, %1
-  br i1 %i.eh, label %.preheader236.i, label %bb.ae
+  br i1 %i.eh, label %.preheader236.i.backedge, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread101
 
-bb.ae:                                            ; preds = %.backedge.i
-  store ptr %7, ptr %i.a, align 8
-  %8 = trunc nuw i8 %.0113.be.i to i1
-  br i1 %8, label %bb.af, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread101
+bb.ae:                                            ; preds = %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit51", %bb.t
+  %4 = phi ptr [ %i.cu, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit51" ], [ %i.ac, %bb.t ] ; 2 uses
+  %5 = add nuw i64 %.097279.i, 1                  ; 2 uses
+  %6 = icmp ult i64 %5, %1
+  br i1 %6, label %.preheader236.i.backedge, label %bb.af
+
+.preheader236.i.backedge:                         ; preds = %bb.ae, %.backedge.i
+  %.be = phi ptr [ %4, %bb.ae ], [ %3, %.backedge.i ]
+  %.097279.i.be = phi i64 [ %5, %bb.ae ], [ %.097.be.i, %.backedge.i ]
+  %.0106278.i.be = phi i1 [ false, %bb.ae ], [ %.0106.be.i, %.backedge.i ]
+  %.0113277.i.be = phi i1 [ true, %bb.ae ], [ false, %.backedge.i ]
+  br label %.preheader236.i
 
 bb.af:                                            ; preds = %bb.ae
+  store ptr %4, ptr %i.a, align 8
   %i.ei = call fastcc noundef zeroext i1 @"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_"(ptr noundef nonnull %i.a, i64 0, ptr nonnull @.str.7), !inline_history !436
   br i1 %i.ei, label %._ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread101_crit_edge, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread
 
@@ -629,8 +631,8 @@ _ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S
 _ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread: ; preds = %bb.ab, %bb.u, %_ZSt10from_charsImENSt9enable_ifIXsr5__or_ISt5__or_IJSt7is_sameINSt9remove_cvIT_E4typeEaES2_IS6_sES2_IS6_iES2_IS6_lES2_IS6_xES2_IS6_nEEES1_IJS2_IS6_hES2_IS6_tES2_IS6_jES2_IS6_mES2_IS6_yES2_IS6_oEEES2_IcS6_EEE5valueESt17from_chars_resultE4typeEPKcSQ_RS4_i.exit.i, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit", %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i, %_ZNSt8__detail22__from_chars_pow2_baseILb1EmEEbRPKcS2_RT0_i.exit.i.i, %bb.k, %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_18__invokeEPvm.exit", %"_ZZN4toml2v37at_pathERNS0_4nodeESt17basic_string_viewIcSt11char_traitsIcEEEN3$_08__invokeEPvS6_.exit51", %.preheader.i, %.preheader236.i, %bb.ac, %_ZNSt3mapIN4toml2v33keyESt10unique_ptrINS1_4nodeESt14default_deleteIS4_EESt4lessIvESaISt4pairIKS2_S7_EEE4findISt17basic_string_viewIcSt11char_traitsIcEEEEDTcldtdtdefpT4_M_t10_M_find_trfp_EERKT_.exit.i.i.i, %bb.v, %_ZNSt3mapIN4toml2v33keyESt10unique_ptrINS1_4nodeESt14default_deleteIS4_EESt4lessIvESaISt4pairIKS2_S7_EEE4findISt17basic_string_viewIcSt11char_traitsIcEEEEDTcldtdtdefpT4_M_t10_M_find_trfp_EERKT_.exit.i.i.i38, %bb.s, %.lr.ph, %bb.j, %.lr.ph271.i, %.split.i.i.i, %bb.r, %bb.h, %_ZNSt3mapIN4toml2v33keyESt10unique_ptrINS1_4nodeESt14default_deleteIS4_EESt4lessIvESaISt4pairIKS2_S7_EEE4findISt17basic_string_viewIcSt11char_traitsIcEEEEDTcldtdtdefpT4_M_t10_M_find_trfp_EERKT_.exit.i.i.i76, %bb.g, %bb.af, %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit
   br label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread101
 
-_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread101: ; preds = %._ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread101_crit_edge, %bb.ae, %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread, %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit
-  %i.el = phi ptr [ %.pre, %._ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread101_crit_edge ], [ %7, %bb.ae ], [ null, %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread ], [ %i.ek, %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit ]
+_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread101: ; preds = %.backedge.i, %._ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread101_crit_edge, %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread, %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit
+  %i.el = phi ptr [ %.pre, %._ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread101_crit_edge ], [ %i.ek, %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit ], [ null, %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit.thread ], [ %3, %.backedge.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #50
   br label %bb.ag
 
@@ -1033,10 +1035,10 @@ bb.b:                                             ; preds = %bb.a
   %i.b = tail call noundef zeroext i1 %3(ptr noundef %2, i64 0, ptr nonnull @.str.7)
   br label %.thread203
 
-.preheader236:                                    ; preds = %bb.a, %.backedge
-  %.097279 = phi i64 [ %.097.be, %.backedge ], [ 0, %bb.a ] ; 7 uses
-  %.0106278 = phi i1 [ %.0106.be, %.backedge ], [ false, %bb.a ]
-  %.0113277 = phi i8 [ %.0113.be, %.backedge ], [ 1, %bb.a ]
+.preheader236:                                    ; preds = %bb.a, %.preheader236.backedge
+  %.097279 = phi i64 [ %.097279.be, %.preheader236.backedge ], [ 0, %bb.a ] ; 7 uses
+  %.0106278 = phi i1 [ %.0106278.be, %.preheader236.backedge ], [ false, %bb.a ]
+  %.0113277 = phi i1 [ %.0113277.be, %.preheader236.backedge ], [ true, %bb.a ]
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 %.097279 ; 3 uses
   %i.d = load i8, ptr %i.c, align 1, !tbaa !70
   switch i8 %i.d, label %bb.n [
@@ -1201,16 +1203,11 @@ _ZSt10from_charsImENSt9enable_ifIXsr5__or_ISt5__or_IJSt7is_sameINSt9remove_cvIT_
   br i1 %i.ar, label %.backedge, label %.thread203
 
 bb.l:                                             ; preds = %.preheader236
-  %5 = trunc nuw i8 %.0113277 to i1
-  br i1 %5, label %bb.m, label %6
+  br i1 %.0113277, label %bb.m, label %bb.s
 
 bb.m:                                             ; preds = %bb.l
   %i.as = tail call noundef zeroext i1 %3(ptr noundef %2, i64 0, ptr nonnull @.str.7)
-  br i1 %i.as, label %6, label %.thread203
-
-6:                                                ; preds = %bb.m, %bb.l
-  %7 = add nuw i64 %.097279, 1
-  br label %.backedge
+  br i1 %i.as, label %bb.s, label %.thread203
 
 bb.n:                                             ; preds = %.preheader236
   %i.at = add nuw i64 %.097279, 1                 ; 2 uses
@@ -1270,22 +1267,28 @@ bb.r:                                             ; preds = %_ZNKSt17basic_strin
   %i.bf = tail call noundef zeroext i1 %3(ptr noundef %2, i64 %.sroa.speculated.i143, ptr nonnull %i.c)
   br i1 %i.bf, label %.backedge, label %.thread203
 
-.backedge:                                        ; preds = %bb.q, %6, %_ZSt10from_charsImENSt9enable_ifIXsr5__or_ISt5__or_IJSt7is_sameINSt9remove_cvIT_E4typeEaES2_IS6_sES2_IS6_iES2_IS6_lES2_IS6_xES2_IS6_nEEES1_IJS2_IS6_hES2_IS6_tES2_IS6_jES2_IS6_mES2_IS6_yES2_IS6_oEEES2_IcS6_EEE5valueESt17from_chars_resultE4typeEPKcSQ_RS4_i.exit, %bb.r, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit, %bb.p
-  %.0113.be = phi i8 [ 0, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit ], [ 0, %bb.r ], [ 0, %bb.p ], [ 0, %_ZSt10from_charsImENSt9enable_ifIXsr5__or_ISt5__or_IJSt7is_sameINSt9remove_cvIT_E4typeEaES2_IS6_sES2_IS6_iES2_IS6_lES2_IS6_xES2_IS6_nEEES1_IJS2_IS6_hES2_IS6_tES2_IS6_jES2_IS6_mES2_IS6_yES2_IS6_oEEES2_IcS6_EEE5valueESt17from_chars_resultE4typeEPKcSQ_RS4_i.exit ], [ 1, %6 ], [ 0, %bb.q ] ; 2 uses
-  %.0106.be = phi i1 [ false, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit ], [ false, %bb.r ], [ false, %bb.p ], [ true, %_ZSt10from_charsImENSt9enable_ifIXsr5__or_ISt5__or_IJSt7is_sameINSt9remove_cvIT_E4typeEaES2_IS6_sES2_IS6_iES2_IS6_lES2_IS6_xES2_IS6_nEEES1_IJS2_IS6_hES2_IS6_tES2_IS6_jES2_IS6_mES2_IS6_yES2_IS6_oEEES2_IcS6_EEE5valueESt17from_chars_resultE4typeEPKcSQ_RS4_i.exit ], [ false, %6 ], [ false, %bb.q ]
-  %.097.be = phi i64 [ %.2.i.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit ], [ %.2.i.i, %bb.r ], [ %.2.i.i, %bb.p ], [ %.3100, %_ZSt10from_charsImENSt9enable_ifIXsr5__or_ISt5__or_IJSt7is_sameINSt9remove_cvIT_E4typeEaES2_IS6_sES2_IS6_iES2_IS6_lES2_IS6_xES2_IS6_nEEES1_IJS2_IS6_hES2_IS6_tES2_IS6_jES2_IS6_mES2_IS6_yES2_IS6_oEEES2_IcS6_EEE5valueESt17from_chars_resultE4typeEPKcSQ_RS4_i.exit ], [ %7, %6 ], [ %.2.i.i, %bb.q ] ; 2 uses
+.backedge:                                        ; preds = %bb.q, %_ZSt10from_charsImENSt9enable_ifIXsr5__or_ISt5__or_IJSt7is_sameINSt9remove_cvIT_E4typeEaES2_IS6_sES2_IS6_iES2_IS6_lES2_IS6_xES2_IS6_nEEES1_IJS2_IS6_hES2_IS6_tES2_IS6_jES2_IS6_mES2_IS6_yES2_IS6_oEEES2_IcS6_EEE5valueESt17from_chars_resultE4typeEPKcSQ_RS4_i.exit, %bb.r, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit, %bb.p
+  %.0106.be = phi i1 [ false, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit ], [ false, %bb.r ], [ false, %bb.p ], [ true, %_ZSt10from_charsImENSt9enable_ifIXsr5__or_ISt5__or_IJSt7is_sameINSt9remove_cvIT_E4typeEaES2_IS6_sES2_IS6_iES2_IS6_lES2_IS6_xES2_IS6_nEEES1_IJS2_IS6_hES2_IS6_tES2_IS6_jES2_IS6_mES2_IS6_yES2_IS6_oEEES2_IcS6_EEE5valueESt17from_chars_resultE4typeEPKcSQ_RS4_i.exit ], [ false, %bb.q ]
+  %.097.be = phi i64 [ %.2.i.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit ], [ %.2.i.i, %bb.r ], [ %.2.i.i, %bb.p ], [ %.3100, %_ZSt10from_charsImENSt9enable_ifIXsr5__or_ISt5__or_IJSt7is_sameINSt9remove_cvIT_E4typeEaES2_IS6_sES2_IS6_iES2_IS6_lES2_IS6_xES2_IS6_nEEES1_IJS2_IS6_hES2_IS6_tES2_IS6_jES2_IS6_mES2_IS6_yES2_IS6_oEEES2_IcS6_EEE5valueESt17from_chars_resultE4typeEPKcSQ_RS4_i.exit ], [ %.2.i.i, %bb.q ] ; 2 uses
   %i.bg = icmp ult i64 %.097.be, %0
-  br i1 %i.bg, label %.preheader236, label %bb.s
+  br i1 %i.bg, label %.preheader236.backedge, label %bb.u
 
-bb.s:                                             ; preds = %.backedge
-  %8 = trunc nuw i8 %.0113.be to i1
-  br i1 %8, label %bb.t, label %bb.u
+.preheader236.backedge:                           ; preds = %.backedge, %bb.s
+  %.097279.be = phi i64 [ %5, %bb.s ], [ %.097.be, %.backedge ]
+  %.0106278.be = phi i1 [ false, %bb.s ], [ %.0106.be, %.backedge ]
+  %.0113277.be = phi i1 [ true, %bb.s ], [ false, %.backedge ]
+  br label %.preheader236
+
+bb.s:                                             ; preds = %bb.l, %bb.m
+  %5 = add nuw i64 %.097279, 1                    ; 2 uses
+  %6 = icmp ult i64 %5, %0
+  br i1 %6, label %.preheader236.backedge, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
   %i.bh = tail call noundef zeroext i1 %3(ptr noundef %2, i64 0, ptr nonnull @.str.7)
   br i1 %i.bh, label %bb.u, label %.thread203
 
-bb.u:                                             ; preds = %bb.t, %bb.s
+bb.u:                                             ; preds = %.backedge, %bb.t
   br label %.thread203
 
 .thread203:                                       ; preds = %.preheader236, %bb.r, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit, %_ZNSt8__detail22__from_chars_pow2_baseILb1EmEEbRPKcS2_RT0_i.exit.i, %bb.d, %_ZSt10from_charsImENSt9enable_ifIXsr5__or_ISt5__or_IJSt7is_sameINSt9remove_cvIT_E4typeEaES2_IS6_sES2_IS6_iES2_IS6_lES2_IS6_xES2_IS6_nEEES1_IJS2_IS6_hES2_IS6_tES2_IS6_jES2_IS6_mES2_IS6_yES2_IS6_oEEES2_IcS6_EEE5valueESt17from_chars_resultE4typeEPKcSQ_RS4_i.exit, %bb.m, %.preheader, %bb.c, %.lr.ph339, %.lr.ph271, %bb.k, %.split.i.i, %bb.u, %bb.t, %bb.b
@@ -1688,10 +1691,10 @@ bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
   br label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit
 
-.preheader236.i:                                  ; preds = %.preheader236.i.preheader, %.backedge.i
-  %.097279.i = phi i64 [ %.097.be.i, %.backedge.i ], [ 0, %.preheader236.i.preheader ] ; 7 uses
-  %.0106278.i = phi i1 [ %.0106.be.i, %.backedge.i ], [ false, %.preheader236.i.preheader ]
-  %.0113277.i = phi i8 [ %.0113.be.i, %.backedge.i ], [ 1, %.preheader236.i.preheader ]
+.preheader236.i:                                  ; preds = %.preheader236.i.backedge, %.preheader236.i.preheader
+  %.097279.i = phi i64 [ 0, %.preheader236.i.preheader ], [ %.097279.i.be, %.preheader236.i.backedge ] ; 7 uses
+  %.0106278.i = phi i1 [ false, %.preheader236.i.preheader ], [ %.0106278.i.be, %.preheader236.i.backedge ]
+  %.0113277.i = phi i1 [ true, %.preheader236.i.preheader ], [ %.0113277.i.be, %.preheader236.i.backedge ]
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 %.097279.i ; 4 uses
   %i.s = load i8, ptr %i.r, align 1, !tbaa !70
   switch i8 %i.s, label %bb.t [
@@ -1875,8 +1878,7 @@ bb.o:                                             ; preds = %_ZSt10from_charsImE
   br label %.backedge.i
 
 bb.p:                                             ; preds = %.preheader236.i
-  %7 = trunc nuw i8 %.0113277.i to i1
-  br i1 %7, label %bb.q, label %8
+  br i1 %.0113277.i, label %bb.q, label %bb.aa
 
 bb.q:                                             ; preds = %bb.p
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
@@ -1900,11 +1902,7 @@ bb.s:                                             ; preds = %bb.q
 
 "_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit10": ; preds = %bb.r, %bb.s
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
-  br label %8
-
-8:                                                ; preds = %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit10", %bb.p
-  %9 = add nuw i64 %.097279.i, 1
-  br label %.backedge.i
+  br label %bb.aa
 
 bb.t:                                             ; preds = %.preheader236.i
   %i.bo = add nuw i64 %.097279.i, 1               ; 2 uses
@@ -1984,16 +1982,22 @@ bb.z:                                             ; preds = %bb.x
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
   br label %.backedge.i
 
-.backedge.i:                                      ; preds = %bb.w, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit8", %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_18__invokeEPvm.exit", %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i, %bb.v, %8
-  %.0113.be.i = phi i8 [ 0, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ 0, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit8" ], [ 0, %bb.v ], [ 0, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_18__invokeEPvm.exit" ], [ 1, %8 ], [ 0, %bb.w ] ; 2 uses
-  %.0106.be.i = phi i1 [ false, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ false, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit8" ], [ false, %bb.v ], [ true, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_18__invokeEPvm.exit" ], [ false, %8 ], [ false, %bb.w ]
-  %.097.be.i = phi i64 [ %.2.i.i.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ %.2.i.i.i, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit8" ], [ %.2.i.i.i, %bb.v ], [ %.3100.i, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_18__invokeEPvm.exit" ], [ %9, %8 ], [ %.2.i.i.i, %bb.w ] ; 2 uses
+.backedge.i:                                      ; preds = %bb.w, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit8", %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_18__invokeEPvm.exit", %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i, %bb.v
+  %.0106.be.i = phi i1 [ false, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ false, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit8" ], [ false, %bb.v ], [ true, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_18__invokeEPvm.exit" ], [ false, %bb.w ]
+  %.097.be.i = phi i64 [ %.2.i.i.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE17find_first_not_ofEPKcm.exit.i ], [ %.2.i.i.i, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit8" ], [ %.2.i.i.i, %bb.v ], [ %.3100.i, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_18__invokeEPvm.exit" ], [ %.2.i.i.i, %bb.w ] ; 2 uses
   %i.ce = icmp ult i64 %.097.be.i, %0
-  br i1 %i.ce, label %.preheader236.i, label %bb.aa
+  br i1 %i.ce, label %.preheader236.i.backedge, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit
 
-bb.aa:                                            ; preds = %.backedge.i
-  %10 = trunc nuw i8 %.0113.be.i to i1
-  br i1 %10, label %bb.ab, label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit
+bb.aa:                                            ; preds = %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit10", %bb.p
+  %7 = add nuw i64 %.097279.i, 1                  ; 2 uses
+  %8 = icmp ult i64 %7, %0
+  br i1 %8, label %.preheader236.i.backedge, label %bb.ab
+
+.preheader236.i.backedge:                         ; preds = %bb.aa, %.backedge.i
+  %.097279.i.be = phi i64 [ %.097.be.i, %.backedge.i ], [ %7, %bb.aa ]
+  %.0106278.i.be = phi i1 [ %.0106.be.i, %.backedge.i ], [ false, %bb.aa ]
+  %.0113277.i.be = phi i1 [ false, %.backedge.i ], [ true, %bb.aa ]
+  br label %.preheader236.i
 
 bb.ab:                                            ; preds = %bb.aa
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
@@ -2072,7 +2076,7 @@ _ZSt8_DestroyIPN4toml2v314path_componentES2_EvT_S4_RSaIT0_E.exit.i.i: ; preds = 
   store ptr %i.ct, ptr %i.b, align 8, !tbaa !191
   br label %_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit
 
-_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit: ; preds = %_ZSt8_DestroyIPN4toml2v314path_componentES2_EvT_S4_RSaIT0_E.exit.i.i, %bb.ag, %bb.af, %bb.ae, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit13", %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit", %bb.aa
+_ZN4toml2v34impl10parse_pathESt17basic_string_viewIcSt11char_traitsIcEEPvPFbS6_S5_EPFbS6_mE.exit: ; preds = %.backedge.i, %_ZSt8_DestroyIPN4toml2v314path_componentES2_EvT_S4_RSaIT0_E.exit.i.i, %bb.ag, %bb.af, %bb.ae, %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit13", %"_ZZN12_GLOBAL__N_115parse_path_intoESt17basic_string_viewIcSt11char_traitsIcEERSt6vectorIN4toml2v314path_componentESaIS7_EEEN3$_08__invokeEPvS3_.exit"
   ret void
 }
 

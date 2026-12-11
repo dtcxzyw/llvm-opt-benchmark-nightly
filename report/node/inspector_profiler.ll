@@ -204,7 +204,7 @@ bb.a:
   %i.b = alloca ptr, align 8                      ; 8 uses
   %3 = alloca %"class.std::vector.444", align 8   ; 12 uses
   %i.c = alloca i64, align 8                      ; 8 uses
-  %4 = alloca %"class.simdjson::fallback::ondemand::document", align 8 ; 15 uses
+  %4 = alloca %"class.simdjson::fallback::ondemand::document", align 8 ; 16 uses
   %i.d = alloca i64, align 8                      ; 5 uses
   %5 = alloca %"class.std::basic_string_view", align 8 ; 5 uses
   %6 = alloca %"class.simdjson::fallback::ondemand::object", align 8 ; 8 uses
@@ -267,7 +267,7 @@ bb.c:                                             ; preds = %_ZN4node5DebugIJRPK
 
 bb.d:                                             ; preds = %_ZN4node5DebugIJRPKcEEEvPNS_16EnabledDebugListENS_13DebugCategoryES2_DpOT_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #28
-  %i.al = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 23 uses
+  %i.al = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 24 uses
   %i.am = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 12 uses
   %i.an = getelementptr inbounds nuw i8, ptr %4, i64 24
   %i.ao = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 16 uses
@@ -670,7 +670,7 @@ bb.an:                                            ; preds = %bb.am
   %or.cond5.i = select i1 %i.iz, i1 true, i1 %i.ja
   br i1 %or.cond5.i, label %_ZNO8simdjson8internal20simdjson_result_baseImE3tieERmRNS_10error_codeE.exit, label %bb.ao
 
-_ZNO8simdjson8internal20simdjson_result_baseImE3tieERmRNS_10error_codeE.exit: ; preds = %_ZN8simdjson8fallback8ondemand14value_iterator14has_next_fieldEv.exit97, %_ZNO8simdjson8internal20simdjson_result_baseImE3tieERmRNS_10error_codeE.exit.loopexit.critedge, %_ZN8simdjson8fallback8ondemand14value_iterator20peek_non_root_scalarEPKc.exit, %_ZNO8simdjson8internal20simdjson_result_baseIbE3tieERbRNS_10error_codeE.exit87.i75, %bb.z, %._crit_edge1516, %bb.ab, %bb.al, %bb.an, %bb.ak, %_ZN8simdjson8fallback13numberparsing12_GLOBAL__N_111parse_digitImEEbhRT_.exit
+_ZNO8simdjson8internal20simdjson_result_baseImE3tieERmRNS_10error_codeE.exit: ; preds = %_ZN8simdjson8fallback8ondemand14value_iterator14has_next_fieldEv.exit97, %_ZNO8simdjson8internal20simdjson_result_baseImE3tieERmRNS_10error_codeE.exit.loopexit.critedge, %_ZN8simdjson8fallback8ondemand14value_iterator20peek_non_root_scalarEPKc.exit, %bb.ab, %._crit_edge1516, %_ZNO8simdjson8internal20simdjson_result_baseIbE3tieERbRNS_10error_codeE.exit87.i75, %bb.z, %bb.al, %bb.an, %bb.ak, %_ZN8simdjson8fallback13numberparsing12_GLOBAL__N_111parse_digitImEEbhRT_.exit
   %i.jb = load ptr, ptr @stderr, align 8
   %i.jc = load ptr, ptr %i.b, align 8
   %i.jd = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.jb, ptr noundef nonnull @.str.23, ptr noundef %i.jc) #34 ; 0 uses
@@ -950,7 +950,7 @@ bb.bm:                                            ; preds = %.loopexit
   %.11298 = phi i1 [ true, %_ZN4node5DebugIJRmEEEvPNS_16EnabledDebugListENS_13DebugCategoryEPKcDpOT_.exit ], [ true, %bb.ba ], [ true, %.loopexit ], [ false, %.critedge.i39.sink.split ]
   %.052.shrunk.i = phi i1 [ false, %_ZN4node5DebugIJRmEEEvPNS_16EnabledDebugListENS_13DebugCategoryEPKcDpOT_.exit ], [ false, %bb.ba ], [ true, %.loopexit ], [ %i.kx, %.critedge.i39.sink.split ]
   %.0.i40 = phi ptr [ %.ptr1638, %_ZN4node5DebugIJRmEEEvPNS_16EnabledDebugListENS_13DebugCategoryEPKcDpOT_.exit ], [ %i.kr, %bb.ba ], [ %i.mw, %.loopexit ], [ %.0.i40.ph, %.critedge.i39.sink.split ]
-  %i.nd = load ptr, ptr %4, align 8               ; 15 uses
+  %i.nd = load ptr, ptr %4, align 8               ; 13 uses
   %i.ne = load ptr, ptr %i.am, align 8
   %i.nf = getelementptr inbounds nuw i8, ptr %i.ne, i64 8 ; 4 uses
   br i1 %.11298, label %.lr.ph1731, label %bb.by
@@ -978,7 +978,7 @@ bb.bo:                                            ; preds = %.lr.ph1731
   %i.nn = getelementptr inbounds nuw i8, ptr %i.nl, i64 1 ; 2 uses
   %i.no = icmp ugt ptr %i.ni, %i.dq
   call void @llvm.assume(i1 %i.no), !noalias !289
-  %i.np = getelementptr inbounds nuw i8, ptr %i.ng, i64 8 ; 4 uses
+  %i.np = getelementptr inbounds nuw i8, ptr %i.ng, i64 8 ; 3 uses
   store ptr %i.np, ptr %i.al, align 8, !noalias !289
   %i.nq = load i32, ptr %i.ni, align 4, !noalias !289
   %i.nr = zext i32 %i.nq to i64
@@ -1166,7 +1166,7 @@ bb.ca:                                            ; preds = %bb.bz
   %i.qm = getelementptr inbounds nuw i8, ptr %i.ql, i64 1 ; 2 uses
   %i.qn = icmp ugt ptr %i.qi, %i.dq
   call void @llvm.assume(i1 %i.qn), !noalias !289
-  %i.qo = getelementptr inbounds nuw i8, ptr %i.qg, i64 8 ; 4 uses
+  %i.qo = getelementptr inbounds nuw i8, ptr %i.qg, i64 8 ; 3 uses
   store ptr %i.qo, ptr %i.al, align 8, !noalias !289
   %i.qp = load i32, ptr %i.qi, align 4, !noalias !289
   %i.qq = zext i32 %i.qp to i64
@@ -1312,22 +1312,24 @@ bb.cm:                                            ; preds = %bb.cl
   br label %.critedge79.i.sink.split, !llvm.loop !8
 
 .loopexit1656:                                    ; preds = %_ZNK8simdjson8fallback8ondemand15raw_json_string15unsafe_is_equalESt17basic_string_viewIcSt11char_traitsIcEE.exit162, %_ZNK8simdjson8fallback8ondemand15raw_json_string15unsafe_is_equalESt17basic_string_viewIcSt11char_traitsIcEE.exit170
-  %7 = phi ptr [ %i.qo, %_ZNK8simdjson8fallback8ondemand15raw_json_string15unsafe_is_equalESt17basic_string_viewIcSt11char_traitsIcEE.exit170 ], [ %i.np, %_ZNK8simdjson8fallback8ondemand15raw_json_string15unsafe_is_equalESt17basic_string_viewIcSt11char_traitsIcEE.exit162 ] ; 5 uses
+  %7 = load ptr, ptr %i.al, align 8, !noalias !290 ; 6 uses
   %i.ta = icmp ugt ptr %7, %i.dq
   call void @llvm.assume(i1 %i.ta), !noalias !290
+  %8 = load ptr, ptr %4, align 8, !noalias !291   ; 2 uses
   %i.tb = load i32, ptr %7, align 4, !noalias !291
   %i.tc = zext i32 %i.tb to i64
-  %i.td = getelementptr inbounds nuw i8, ptr %i.nd, i64 %i.tc
+  %i.td = getelementptr inbounds nuw i8, ptr %8, i64 %i.tc
   %i.te = load i8, ptr %i.td, align 1, !noalias !291
   %.not8.i.i = icmp eq i8 %i.te, 123
   br i1 %.not8.i.i, label %bb.cn, label %_ZN8simdjson15simdjson_resultINS_8fallback8ondemand5valueEE10get_objectEv.exit.thread1485
 
 bb.cn:                                            ; preds = %.loopexit1656
-  %i.tf = getelementptr inbounds nuw i8, ptr %7, i64 4 ; 2 uses
+  %i.tf = getelementptr inbounds nuw i8, ptr %7, i64 4
   store ptr %i.tf, ptr %i.al, align 8, !noalias !291
-  %.pre1593 = load i32, ptr %i.tf, align 4, !noalias !291
+  %9 = getelementptr inbounds nuw i8, ptr %7, i64 4
+  %.pre1593 = load i32, ptr %9, align 4, !noalias !291
   %i.tg = zext i32 %.pre1593 to i64
-  %i.th = getelementptr inbounds nuw i8, ptr %i.nd, i64 %i.tg
+  %i.th = getelementptr inbounds nuw i8, ptr %8, i64 %i.tg
   %i.ti = load i8, ptr %i.th, align 1, !noalias !291
   %i.tj = icmp eq i8 %i.ti, 125
   br i1 %i.tj, label %bb.co, label %_ZN8simdjson15simdjson_resultINS_8fallback8ondemand5valueEE10get_objectEv.exit.thread
@@ -1338,7 +1340,7 @@ bb.co:                                            ; preds = %bb.cn
   store i32 1, ptr %i.ap, align 4, !noalias !291
   br label %_ZN8simdjson15simdjson_resultINS_8fallback8ondemand5valueEE10get_objectEv.exit.thread
 
-_ZN8simdjson15simdjson_resultINS_8fallback8ondemand5valueEE10get_objectEv.exit.thread1485: ; preds = %.critedge81.i, %_ZNO8simdjson8internal20simdjson_result_baseIbE3tieERbRNS_10error_codeE.exit87.i, %bb.by, %bb.az, %.loopexit1656, %._crit_edge1546, %bb.bp, %._crit_edge1539, %bb.bn, %._crit_edge1536, %bb.bm
+_ZN8simdjson15simdjson_resultINS_8fallback8ondemand5valueEE10get_objectEv.exit.thread1485: ; preds = %.critedge81.i, %bb.by, %._crit_edge1546, %bb.bp, %._crit_edge1539, %_ZNO8simdjson8internal20simdjson_result_baseIbE3tieERbRNS_10error_codeE.exit87.i, %bb.bn, %._crit_edge1536, %bb.bm, %bb.az, %.loopexit1656
   %i.tl = load ptr, ptr @stderr, align 8
   %i.tm = load ptr, ptr %i.b, align 8
   %i.tn = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.tl, ptr noundef nonnull @.str.27, ptr noundef %i.tm) #34 ; 0 uses
@@ -1693,11 +1695,11 @@ bb.p:                                             ; preds = %.loopexit573
   store i32 0, ptr %i.db, align 4, !noalias !303
   br label %_ZN8simdjson15simdjson_resultINS_8fallback8ondemand6objectEE3getIS3_EENS_10error_codeERT_.exit
 
-.critedge.i7:                                     ; preds = %bb.d, %bb.e, %bb.p, %.loopexit573, %bb.a
-  %.1 = phi i1 [ false, %bb.p ], [ true, %bb.a ], [ true, %.loopexit573 ], [ false, %bb.e ], [ true, %bb.d ]
-  %.052.shrunk.i = phi i1 [ false, %bb.p ], [ true, %bb.a ], [ false, %.loopexit573 ], [ true, %bb.e ], [ true, %bb.d ]
-  %.0.i8 = phi ptr [ %i.ci, %bb.p ], [ %i.c, %bb.a ], [ %i.ci, %.loopexit573 ], [ %i.c, %bb.e ], [ %i.c, %bb.d ]
-  %i.dc = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 9 uses
+.critedge.i7:                                     ; preds = %.loopexit573, %bb.p, %bb.e, %bb.d, %bb.a
+  %.1 = phi i1 [ true, %bb.a ], [ true, %bb.d ], [ false, %bb.e ], [ true, %.loopexit573 ], [ false, %bb.p ]
+  %.052.shrunk.i = phi i1 [ true, %bb.a ], [ true, %bb.d ], [ true, %bb.e ], [ false, %.loopexit573 ], [ false, %bb.p ]
+  %.0.i8 = phi ptr [ %i.c, %bb.a ], [ %i.c, %bb.d ], [ %i.c, %bb.e ], [ %i.ci, %.loopexit573 ], [ %i.ci, %bb.p ]
+  %i.dc = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 8 uses
   br i1 %.1, label %.lr.ph668, label %bb.ad
 
 .lr.ph668:                                        ; preds = %.critedge.i7, %.critedge75.i
@@ -2100,7 +2102,8 @@ bb.au:                                            ; preds = %bb.at
   tail call void @llvm.assume(i1 %i.nj), !noalias !304
   %i.nk = getelementptr inbounds nuw i8, ptr %i.nf, i64 36 ; 8 uses
   %i.nl = load i32, ptr %i.nk, align 4, !noalias !304 ; 5 uses
-  %i.nm = load i32, ptr %i.dc, align 8, !noalias !304 ; 11 uses
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.nm = load i32, ptr %3, align 8, !noalias !304 ; 11 uses
   %i.nn = add nuw nsw i32 %i.nm, 1
   %i.no = icmp eq i32 %i.nl, %i.nn
   tail call void @llvm.assume(i1 %i.no), !noalias !304
@@ -2133,7 +2136,7 @@ _ZN8simdjson15simdjson_resultINS_8fallback8ondemand5valueEE10get_objectEv.exit.t
   %i.of = getelementptr inbounds nuw i8, ptr %i.nr, i64 %i.oe
   br label %_ZNK8simdjson8fallback8ondemand14value_iterator9is_at_keyEv.exit
 
-_ZN8simdjson15simdjson_resultINS_8fallback8ondemand6objectEE3getIS3_EENS_10error_codeERT_.exit: ; preds = %.critedge81.i, %_ZNO8simdjson8internal20simdjson_result_baseIbE3tieERbRNS_10error_codeE.exit87.i, %bb.ad, %.loopexit641, %bb.ae, %._crit_edge584, %bb.c, %bb.s, %._crit_edge578, %._crit_edge, %.critedge, %bb.q
+_ZN8simdjson15simdjson_resultINS_8fallback8ondemand6objectEE3getIS3_EENS_10error_codeERT_.exit: ; preds = %.critedge81.i, %bb.ad, %bb.ae, %bb.s, %._crit_edge578, %_ZNO8simdjson8internal20simdjson_result_baseIbE3tieERbRNS_10error_codeE.exit87.i, %._crit_edge584, %._crit_edge, %.critedge, %bb.q, %bb.c, %.loopexit641
   %i.og = load ptr, ptr @stderr, align 8
   %i.oh = load ptr, ptr %1, align 8
   %i.oi = getelementptr inbounds nuw i8, ptr %i.oh, i64 32
