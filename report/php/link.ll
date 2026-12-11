@@ -200,9 +200,9 @@ define hidden void @zif_symlink(ptr noundef %0, ptr nofree noundef writeonly cap
 bb.a:
   %i.a = alloca ptr, align 8                      ; 6 uses
   %i.b = alloca ptr, align 8                      ; 6 uses
-  %i.c = alloca [4096 x i8], align 16             ; 7 uses
+  %i.c = alloca [4096 x i8], align 16             ; 8 uses
   %i.d = alloca [4096 x i8], align 16             ; 5 uses
-  %i.e = alloca [4096 x i8], align 16             ; 6 uses
+  %i.e = alloca [4096 x i8], align 16             ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #9
@@ -316,7 +316,7 @@ bb.k:                                             ; preds = %.critedge
 
 bb.l:                                             ; preds = %.critedge
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(4096) %i.e, ptr noundef nonnull align 16 dereferenceable(4096) %i.c, i64 4096, i1 false)
-  %i.ah = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.e) #10
+  %i.ah = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #10
   %i.ai = call i64 @zend_dirname(ptr noundef nonnull %i.e, i64 noundef %i.ah) #9
   %i.aj = call ptr @expand_filepath_ex(ptr noundef nonnull %i.s, ptr noundef nonnull %i.d, ptr noundef nonnull %i.e, i64 noundef %i.ai) #9
   %.not61 = icmp eq ptr %i.aj, null

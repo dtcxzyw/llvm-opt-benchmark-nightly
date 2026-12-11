@@ -205,12 +205,12 @@ _ZN4pstd8optionalIN4pbrt17ShapeIntersectionEE5valueEv.exit: ; preds = %bb.q
 bb.r:                                             ; preds = %_ZN4pstd8optionalIN4pbrt17ShapeIntersectionEE5valueEv.exit, %bb.q
   %sqrt = tail call float @llvm.sqrt.f32(float %i.ld)
   %i.lr = fmul <2 x float> %i.la, %i.kx           ; 2 uses
-  %shift515 = shufflevector <2 x float> %i.lr, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %20 = fcmp ogt <2 x float> %i.lr, %shift515
-  %21 = extractelement <2 x i1> %20, i64 0
+  %20 = extractelement <2 x float> %i.lr, i64 0
+  %21 = extractelement <2 x float> %i.lr, i64 1
+  %22 = fcmp ogt float %20, %21
   %i.ls = fdiv float %sqrt, %.0279                ; 2 uses
   %i.lt = fneg float %i.ls
-  %.p = select i1 %21, float %i.ls, float %i.lt
+  %.p = select i1 %22, float %i.ls, float %i.lt
   %i.lu = fadd float %.p, 5.000000e-01            ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #32
   store <2 x float> zeroinitializer, ptr %11, align 8, !tbaa !29
@@ -613,21 +613,21 @@ bb.a:
   %i.j = load i32, ptr %i.g, align 4, !tbaa !90
   %i.k = sext i32 %i.j to i64
   %i.l = getelementptr inbounds [12 x i8], ptr %i.i, i64 %i.k ; 2 uses
-  %.sroa.0265.0.copyload = load <2 x float>, ptr %i.l, align 4 ; 9 uses
+  %.sroa.0265.0.copyload = load <2 x float>, ptr %i.l, align 4 ; 8 uses
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   %.sroa.12.0.copyload = load float, ptr %.sroa.12.0..sroa_idx, align 4 ; 7 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.g, i64 4
   %i.n = load i32, ptr %i.m, align 4, !tbaa !90
   %i.o = sext i32 %i.n to i64
   %i.p = getelementptr inbounds [12 x i8], ptr %i.i, i64 %i.o ; 2 uses
-  %.sroa.0255.0.copyload = load <2 x float>, ptr %i.p, align 4 ; 6 uses
+  %.sroa.0255.0.copyload = load <2 x float>, ptr %i.p, align 4 ; 5 uses
   %.sroa.10263.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.p, i64 8
   %.sroa.10263.0.copyload = load float, ptr %.sroa.10263.0..sroa_idx, align 4 ; 5 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.r = load i32, ptr %i.q, align 4, !tbaa !90
   %i.s = sext i32 %i.r to i64
   %i.t = getelementptr inbounds [12 x i8], ptr %i.i, i64 %i.s ; 2 uses
-  %.sroa.0245.0.copyload = load <2 x float>, ptr %i.t, align 4 ; 7 uses
+  %.sroa.0245.0.copyload = load <2 x float>, ptr %i.t, align 4 ; 6 uses
   %.sroa.10253.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.t, i64 8
   %.sroa.10253.0.copyload = load float, ptr %.sroa.10253.0..sroa_idx, align 4 ; 5 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.g, i64 12
@@ -636,42 +636,42 @@ bb.a:
   %i.x = getelementptr inbounds [12 x i8], ptr %i.i, i64 %i.w ; 2 uses
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.x, i64 8
   %.sroa.10.0.copyload = load float, ptr %.sroa.10.0..sroa_idx, align 4 ; 5 uses
-  %2 = fcmp oeq <2 x float> %.sroa.0265.0.copyload, %.sroa.0245.0.copyload
-  %3 = extractelement <2 x i1> %2, i64 0
+  %.sroa.0265.0.vec.extract = extractelement <2 x float> %.sroa.0265.0.copyload, i64 0 ; 2 uses
+  %.sroa.01.0.vec.extract.i = extractelement <2 x float> %.sroa.0245.0.copyload, i64 0 ; 2 uses
+  %2 = fcmp oeq float %.sroa.0265.0.vec.extract, %.sroa.01.0.vec.extract.i
   %.sroa.0265.4.vec.extract = extractelement <2 x float> %.sroa.0265.0.copyload, i64 1 ; 3 uses
   %.sroa.01.4.vec.extract.i = extractelement <2 x float> %.sroa.0245.0.copyload, i64 1 ; 2 uses
   %i.y = fcmp oeq float %.sroa.0265.4.vec.extract, %.sroa.01.4.vec.extract.i
-  %or.cond.i = select i1 %3, i1 %i.y, i1 false
+  %or.cond.i = select i1 %2, i1 %i.y, i1 false
   %i.z = fcmp oeq float %.sroa.12.0.copyload, %.sroa.10253.0.copyload
   %or.cond = select i1 %or.cond.i, i1 %i.z, i1 false
   br i1 %or.cond, label %.critedge, label %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit.thread
 
 _ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit.thread: ; preds = %bb.a
-  %.sroa.0236.0.copyload = load <2 x float>, ptr %i.x, align 4 ; 7 uses
-  %4 = fcmp oeq <2 x float> %.sroa.0245.0.copyload, %.sroa.0236.0.copyload
-  %5 = extractelement <2 x i1> %4, i64 0
+  %.sroa.0236.0.copyload = load <2 x float>, ptr %i.x, align 4 ; 6 uses
+  %.sroa.01.0.vec.extract.i156 = extractelement <2 x float> %.sroa.0236.0.copyload, i64 0 ; 2 uses
+  %3 = fcmp oeq float %.sroa.01.0.vec.extract.i, %.sroa.01.0.vec.extract.i156
   %.sroa.01.4.vec.extract.i157 = extractelement <2 x float> %.sroa.0236.0.copyload, i64 1 ; 3 uses
   %i.aa = fcmp oeq float %.sroa.01.4.vec.extract.i, %.sroa.01.4.vec.extract.i157
-  %or.cond.i158 = select i1 %5, i1 %i.aa, i1 false
+  %or.cond.i158 = select i1 %3, i1 %i.aa, i1 false
   %i.ab = fcmp oeq float %.sroa.10253.0.copyload, %.sroa.10.0.copyload
   %or.cond276 = select i1 %or.cond.i158, i1 %i.ab, i1 false
   br i1 %or.cond276, label %.critedge, label %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit159.thread
 
 _ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit159.thread: ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit.thread
-  %6 = fcmp oeq <2 x float> %.sroa.0236.0.copyload, %.sroa.0255.0.copyload
-  %7 = extractelement <2 x i1> %6, i64 0
+  %.sroa.01.0.vec.extract.i160 = extractelement <2 x float> %.sroa.0255.0.copyload, i64 0 ; 2 uses
+  %4 = fcmp oeq float %.sroa.01.0.vec.extract.i156, %.sroa.01.0.vec.extract.i160
   %.sroa.01.4.vec.extract.i161 = extractelement <2 x float> %.sroa.0255.0.copyload, i64 1 ; 2 uses
   %i.ac = fcmp oeq float %.sroa.01.4.vec.extract.i157, %.sroa.01.4.vec.extract.i161
-  %or.cond.i162 = select i1 %7, i1 %i.ac, i1 false
+  %or.cond.i162 = select i1 %4, i1 %i.ac, i1 false
   %i.ad = fcmp oeq float %.sroa.10.0.copyload, %.sroa.10263.0.copyload
   %or.cond277 = select i1 %or.cond.i162, i1 %i.ad, i1 false
   br i1 %or.cond277, label %.critedge, label %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit163.thread
 
 _ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit163.thread: ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit159.thread
-  %8 = fcmp oeq <2 x float> %.sroa.0255.0.copyload, %.sroa.0265.0.copyload
-  %9 = extractelement <2 x i1> %8, i64 0
+  %5 = fcmp oeq float %.sroa.01.0.vec.extract.i160, %.sroa.0265.0.vec.extract
   %i.ae = fcmp oeq float %.sroa.01.4.vec.extract.i161, %.sroa.0265.4.vec.extract
-  %or.cond.i166 = select i1 %9, i1 %i.ae, i1 false
+  %or.cond.i166 = select i1 %5, i1 %i.ae, i1 false
   %i.af = fcmp oeq float %.sroa.10263.0.copyload, %.sroa.12.0.copyload
   %or.cond278 = select i1 %or.cond.i166, i1 %i.af, i1 false
   br i1 %or.cond278, label %.critedge, label %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit167.thread
@@ -907,38 +907,40 @@ bb.a:
   %i.q = load i32, ptr %i.n, align 4, !tbaa !90
   %i.r = sext i32 %i.q to i64                     ; 3 uses
   %i.s = getelementptr inbounds [12 x i8], ptr %i.p, i64 %i.r ; 2 uses
-  %.sroa.0864.0.copyload = load <2 x float>, ptr %i.s, align 4 ; 9 uses
+  %.sroa.0864.0.copyload = load <2 x float>, ptr %i.s, align 4 ; 8 uses
   %.sroa.14878.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   %.sroa.14878.0.copyload = load float, ptr %.sroa.14878.0..sroa_idx, align 4 ; 8 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.n, i64 4
   %i.u = load i32, ptr %i.t, align 4, !tbaa !90
   %i.v = sext i32 %i.u to i64                     ; 3 uses
   %i.w = getelementptr inbounds [12 x i8], ptr %i.p, i64 %i.v ; 2 uses
-  %.sroa.0847.0.copyload = load <2 x float>, ptr %i.w, align 4 ; 9 uses
+  %.sroa.0847.0.copyload = load <2 x float>, ptr %i.w, align 4 ; 8 uses
   %.sroa.14861.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.w, i64 8
   %.sroa.14861.0.copyload = load float, ptr %.sroa.14861.0..sroa_idx, align 4 ; 8 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %i.y = load i32, ptr %i.x, align 4, !tbaa !90
   %i.z = sext i32 %i.y to i64                     ; 3 uses
   %i.aa = getelementptr inbounds [12 x i8], ptr %i.p, i64 %i.z ; 2 uses
-  %.sroa.0830.0.copyload = load <2 x float>, ptr %i.aa, align 4 ; 9 uses
+  %.sroa.0830.0.copyload = load <2 x float>, ptr %i.aa, align 4 ; 8 uses
   %.sroa.14844.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
   %.sroa.14844.0.copyload = load float, ptr %.sroa.14844.0..sroa_idx, align 4 ; 7 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.n, i64 12
   %i.ac = load i32, ptr %i.ab, align 4, !tbaa !90
   %i.ad = sext i32 %i.ac to i64                   ; 3 uses
   %i.ae = getelementptr inbounds [12 x i8], ptr %i.p, i64 %i.ad ; 2 uses
-  %.sroa.0814.0.copyload = load <2 x float>, ptr %i.ae, align 4 ; 10 uses
+  %.sroa.0814.0.copyload = load <2 x float>, ptr %i.ae, align 4 ; 9 uses
   %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
   %.sroa.14.0.copyload = load float, ptr %.sroa.14.0..sroa_idx, align 4 ; 7 uses
-  %1 = fcmp oeq <2 x float> %.sroa.0864.0.copyload, %.sroa.0847.0.copyload
-  %2 = extractelement <2 x i1> %1, i64 0
+  %.sroa.0864.0.vec.extract = extractelement <2 x float> %.sroa.0864.0.copyload, i64 0 ; 2 uses
+  %.sroa.01.0.vec.extract.i = extractelement <2 x float> %.sroa.0847.0.copyload, i64 0 ; 2 uses
+  %1 = fcmp oeq float %.sroa.0864.0.vec.extract, %.sroa.01.0.vec.extract.i
   %.sroa.0864.4.vec.extract = extractelement <2 x float> %.sroa.0864.0.copyload, i64 1 ; 2 uses
   %.sroa.01.4.vec.extract.i = extractelement <2 x float> %.sroa.0847.0.copyload, i64 1 ; 2 uses
   %i.af = fcmp oeq float %.sroa.0864.4.vec.extract, %.sroa.01.4.vec.extract.i
-  %or.cond.i = select i1 %2, i1 %i.af, i1 false
+  %or.cond.i = select i1 %1, i1 %i.af, i1 false
   %i.ag = fcmp oeq float %.sroa.14878.0.copyload, %.sroa.14861.0.copyload
   %or.cond = select i1 %or.cond.i, i1 %i.ag, i1 false
+  %.pre = extractelement <2 x float> %.sroa.0814.0.copyload, i64 0 ; 2 uses
   br i1 %or.cond, label %._crit_edge, label %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit.thread
 
 ._crit_edge:                                      ; preds = %bb.a
@@ -946,30 +948,28 @@ bb.a:
   br label %bb.b
 
 _ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit.thread: ; preds = %bb.a
-  %3 = fcmp oeq <2 x float> %.sroa.0847.0.copyload, %.sroa.0814.0.copyload
-  %4 = extractelement <2 x i1> %3, i64 0
+  %2 = fcmp oeq float %.sroa.01.0.vec.extract.i, %.pre
   %.sroa.01.4.vec.extract.i495 = extractelement <2 x float> %.sroa.0814.0.copyload, i64 1 ; 5 uses
   %i.ah = fcmp oeq float %.sroa.01.4.vec.extract.i, %.sroa.01.4.vec.extract.i495
-  %or.cond.i496 = select i1 %4, i1 %i.ah, i1 false
+  %or.cond.i496 = select i1 %2, i1 %i.ah, i1 false
   %i.ai = fcmp oeq float %.sroa.14861.0.copyload, %.sroa.14.0.copyload
   %or.cond887 = select i1 %or.cond.i496, i1 %i.ai, i1 false
   br i1 %or.cond887, label %bb.b, label %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit497.thread
 
 _ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit497.thread: ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit.thread
-  %5 = fcmp oeq <2 x float> %.sroa.0814.0.copyload, %.sroa.0830.0.copyload
-  %6 = extractelement <2 x i1> %5, i64 0
+  %.sroa.01.0.vec.extract.i498 = extractelement <2 x float> %.sroa.0830.0.copyload, i64 0 ; 2 uses
+  %3 = fcmp oeq float %.pre, %.sroa.01.0.vec.extract.i498
   %.sroa.01.4.vec.extract.i499 = extractelement <2 x float> %.sroa.0830.0.copyload, i64 1 ; 2 uses
   %i.aj = fcmp oeq float %.sroa.01.4.vec.extract.i495, %.sroa.01.4.vec.extract.i499
-  %or.cond.i500 = select i1 %6, i1 %i.aj, i1 false
+  %or.cond.i500 = select i1 %3, i1 %i.aj, i1 false
   %i.ak = fcmp oeq float %.sroa.14.0.copyload, %.sroa.14844.0.copyload
   %or.cond888 = select i1 %or.cond.i500, i1 %i.ak, i1 false
   br i1 %or.cond888, label %bb.b, label %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit501.thread
 
 _ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit501.thread: ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit497.thread
-  %7 = fcmp oeq <2 x float> %.sroa.0830.0.copyload, %.sroa.0864.0.copyload
-  %8 = extractelement <2 x i1> %7, i64 0
+  %4 = fcmp oeq float %.sroa.01.0.vec.extract.i498, %.sroa.0864.0.vec.extract
   %i.al = fcmp oeq float %.sroa.01.4.vec.extract.i499, %.sroa.0864.4.vec.extract
-  %or.cond.i504 = select i1 %8, i1 %i.al, i1 false
+  %or.cond.i504 = select i1 %4, i1 %i.al, i1 false
   %i.am = fcmp oeq float %.sroa.14844.0.copyload, %.sroa.14878.0.copyload
   %or.cond889 = select i1 %or.cond.i504, i1 %i.am, i1 false
   br i1 %or.cond889, label %bb.b, label %_ZNK4pbrt6Tuple3INS_6Point3EfEeqENS1_IfEE.exit505.thread

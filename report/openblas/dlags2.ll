@@ -146,11 +146,11 @@ bb.e:                                             ; preds = %bb.d
   %i.cq = insertelement <2 x double> poison, double %i.bj, i64 0
   %i.cr = insertelement <2 x double> %i.cq, double %i.ch, i64 1
   %i.cs = fdiv <2 x double> %i.cp, %i.cr          ; 2 uses
-  %shift = shufflevector <2 x double> %i.cs, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %13 = fcmp ugt <2 x double> %i.cs, %shift
-  %14 = extractelement <2 x i1> %13, i64 0        ; 2 uses
-  %. = select i1 %14, double %i.cc, double %i.be
-  %.193 = select i1 %14, ptr %i.p, ptr %i.l
+  %13 = extractelement <2 x double> %i.cs, i64 0
+  %14 = extractelement <2 x double> %i.cs, i64 1
+  %15 = fcmp ugt double %13, %14                  ; 2 uses
+  %. = select i1 %15, double %i.cc, double %i.be
+  %.193 = select i1 %15, ptr %i.p, ptr %i.l
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
@@ -233,11 +233,11 @@ bb.i:                                             ; preds = %bb.h
   %i.ez = insertelement <2 x double> poison, double %i.dt, i64 0
   %i.fa = insertelement <2 x double> %i.ez, double %i.eq, i64 1
   %i.fb = fdiv <2 x double> %i.ey, %i.fa          ; 2 uses
-  %shift196 = shufflevector <2 x double> %i.fb, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %15 = fcmp ugt <2 x double> %i.fb, %shift196
-  %16 = extractelement <2 x i1> %15, i64 0        ; 2 uses
-  %.194 = select i1 %16, double %i.el, double %i.do
-  %.195 = select i1 %16, ptr %i.r, ptr %i.n
+  %16 = extractelement <2 x double> %i.fb, i64 0
+  %17 = extractelement <2 x double> %i.fb, i64 1
+  %18 = fcmp ugt double %16, %17                  ; 2 uses
+  %.194 = select i1 %18, double %i.el, double %i.do
+  %.195 = select i1 %18, ptr %i.r, ptr %i.n
   br label %bb.k
 
 bb.j:                                             ; preds = %bb.h
@@ -340,10 +340,10 @@ bb.o:                                             ; preds = %bb.n
   %i.hq = insertelement <2 x double> poison, double %i.go, i64 0
   %i.hr = insertelement <2 x double> %i.hq, double %i.hj, i64 1
   %i.hs = fdiv <2 x double> %i.hp, %i.hr          ; 2 uses
-  %shift197 = shufflevector <2 x double> %i.hs, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %17 = fcmp ugt <2 x double> %i.hs, %shift197
-  %18 = extractelement <2 x i1> %17, i64 0
-  br i1 %18, label %bb.q, label %bb.p
+  %19 = extractelement <2 x double> %i.hs, i64 0
+  %20 = extractelement <2 x double> %i.hs, i64 1
+  %21 = fcmp ugt double %19, %20
+  br i1 %21, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
   call void @dlartg_(ptr noundef nonnull %i.b, ptr noundef nonnull %i.m, ptr noundef %11, ptr noundef %12, ptr noundef nonnull %i.h) #4
@@ -429,10 +429,10 @@ bb.u:                                             ; preds = %bb.t
   %i.jw = insertelement <2 x double> poison, double %i.ir, i64 0
   %i.jx = insertelement <2 x double> %i.jw, double %i.jp, i64 1
   %i.jy = fdiv <2 x double> %i.jv, %i.jx          ; 2 uses
-  %shift198 = shufflevector <2 x double> %i.jy, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %19 = fcmp ugt <2 x double> %i.jy, %shift198
-  %20 = extractelement <2 x i1> %19, i64 0
-  br i1 %20, label %bb.w, label %bb.v
+  %22 = extractelement <2 x double> %i.jy, i64 0
+  %23 = extractelement <2 x double> %i.jy, i64 1
+  %24 = fcmp ugt double %22, %23
+  br i1 %24, label %bb.w, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
   call void @dlartg_(ptr noundef nonnull %i.l, ptr noundef nonnull %i.k, ptr noundef %11, ptr noundef %12, ptr noundef nonnull %i.h) #4

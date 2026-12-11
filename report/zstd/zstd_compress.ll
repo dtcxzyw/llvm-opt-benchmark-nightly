@@ -205,11 +205,11 @@ bb.b:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 1048 ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 984 ; 2 uses
-  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 1052 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 1052 ; 2 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 984 ; 2 uses
   %.promoted81 = load i32, ptr %i.h, align 4
   %.promoted82 = load i32, ptr %i.i, align 8
-  %.promoted83 = load ptr, ptr %i.k, align 8, !tbaa !175
+  %.promoted83 = load ptr, ptr %i.l, align 8, !tbaa !175
   br label %bb.k
 
 bb.c:                                             ; preds = %bb.b
@@ -351,7 +351,7 @@ bb.q:                                             ; preds = %ZSTD_finalizeOffBas
   %i.bq = sub i64 %i.bo, %i.bp
   %i.br = lshr exact i64 %i.bq, 3
   %i.bs = trunc i64 %i.br to i32
-  store i32 %i.bs, ptr %i.l, align 4, !tbaa !183
+  store i32 %i.bs, ptr %i.k, align 4, !tbaa !183
   br label %bb.r
 
 bb.r:                                             ; preds = %ZSTD_finalizeOffBase.exit.thread, %bb.q, %ZSTD_finalizeOffBase.exit
@@ -373,7 +373,7 @@ bb.s:                                             ; preds = %bb.r
   %i.cb = sub i64 %i.bz, %i.ca
   %i.cc = lshr exact i64 %i.cb, 3
   %i.cd = trunc i64 %i.cc to i32
-  store i32 %i.cd, ptr %i.l, align 4, !tbaa !183
+  store i32 %i.cd, ptr %i.k, align 4, !tbaa !183
   br label %ZSTD_storeSeqOnly.exit
 
 ZSTD_storeSeqOnly.exit:                           ; preds = %bb.r, %bb.s
@@ -432,7 +432,7 @@ ZSTD_updateRep.exit:                              ; preds = %bb.u, %.sink.split.
   br i1 %exitcond.not, label %..loopexit_crit_edge, label %bb.k, !llvm.loop !412
 
 ..loopexit_crit_edge:                             ; preds = %ZSTD_updateRep.exit
-  store ptr %i.cg, ptr %i.k, align 8, !tbaa !175
+  store ptr %i.cg, ptr %i.l, align 8, !tbaa !175
   br label %.loopexit
 
 .loopexit:                                        ; preds = %..loopexit_crit_edge, %convertSequences_noRepcodes.exit, %bb.j, %bb.i

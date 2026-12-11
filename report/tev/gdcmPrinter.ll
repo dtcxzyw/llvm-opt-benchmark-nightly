@@ -204,7 +204,7 @@ bb.a:
   %12 = alloca %"class.gdcm::Element.13", align 8 ; 8 uses
   %13 = alloca %"class.gdcm::Element.14", align 8 ; 8 uses
   %14 = alloca %"class.gdcm::Element.15", align 8 ; 8 uses
-  %15 = alloca %"class.gdcm::Element.16", align 1 ; 6 uses
+  %15 = alloca %"class.gdcm::Element.16", align 1 ; 5 uses
   %16 = alloca %"class.gdcm::Element.17", align 8 ; 8 uses
   %17 = alloca %"class.gdcm::Element.18", align 8 ; 8 uses
   %18 = alloca %"class.gdcm::Element.19", align 8 ; 8 uses
@@ -396,7 +396,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !26   ; 174 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !26   ; 175 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !27
   %i.i = icmp eq ptr %i.f, %i.h
@@ -799,7 +799,7 @@ bb.dl:                                            ; preds = %bb.dg, %bb.dm, %bb.
 
 bb.dm:                                            ; preds = %bb.dh
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(120) %15, ptr noundef nonnull align 1 dereferenceable(120) %i.f, i64 120, i1 false)
-  %194 = call noundef i64 @strlen(ptr noundef nonnull align 1 dereferenceable(120) %15) #26
+  %194 = tail call noundef i64 @strlen(ptr noundef nonnull align 1 dereferenceable(120) %i.f) #26
   %i.ev = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__124__put_character_sequenceB8ne180100IcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m(ptr noundef nonnull align 8 dereferenceable(8) @_ZNSt3__14coutE, ptr noundef nonnull align 1 dereferenceable(120) %15, i64 noundef %194)
           to label %_ZNK4gdcm7ElementILx2ELi16EE5PrintERNSt3__113basic_ostreamIcNS2_11char_traitsIcEEEE.exit unwind label %bb.dl ; 0 uses
 

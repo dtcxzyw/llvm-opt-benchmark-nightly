@@ -205,12 +205,9 @@ _RINvYNtNtNtCs1jR6m42rQJO_4rand4rngs6thread9ThreadRngNtNtB9_3rng6RngExt6randommE
   %i.mm = trunc nuw nsw i64 %.sroa.0.0.i.i.i.i14.i.i.i.i.i.i.i.i.i to i32
   %.sroa.6.0.extract.trunc.i.i.i.i.i.i15.i.i.i.i.i.i.i.i.i = add nuw nsw i32 %i.mm, 1
   store i32 %.sroa.6.0.extract.trunc.i.i.i.i.i.i15.i.i.i.i.i.i.i.i.i, ptr %i.ln, align 4, !alias.scope !45668, !noalias !45666
-  %3 = zext i32 %i.ml to i64
-  %4 = mul nuw nsw i64 %3, 64512
-  %5 = lshr i64 %4, 32
-  %6 = trunc nuw nsw i64 %5 to i32
+  %3 = call i32 @llvm.umulh.i32(i32 %i.ml, i32 64512)
   %i.mn = xor i32 %i.mc, -1
-  %.not8.i.i.i.i.i.i.i.i.i = icmp samesign ult i32 %i.mn, %6
+  %.not8.i.i.i.i.i.i.i.i.i = icmp ugt i32 %3, %i.mn
   %i.mo = zext i1 %.not8.i.i.i.i.i.i.i.i.i to i16
   %i.mp = add nuw i16 %i.mo, %i.mb
   br label %_RINvYNtNtNtCs1jR6m42rQJO_4rand4rngs6thread9ThreadRngNtNtB9_3rng6RngExt12random_rangetINtNtNtCsf3Ta7LF998c_4core3ops5range14RangeInclusivetEECsgZAIVb0XKpv_9ssservice.exit.i.i.i.i.i.i
@@ -611,6 +608,9 @@ bb.a:
 
 ; Function Attrs: nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read)
 declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #57
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umulh.i32(i32, i32) #41
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umulh.i64(i64, i64) #41
