@@ -1,0 +1,224 @@
+diff --git a/llvm/include/llvm/Analysis/ScalarEvolution.h b/llvm/include/llvm/Analysis/ScalarEvolution.h
+index 20286afcc5568..f6ac0e585e2a7 100644
+--- a/llvm/include/llvm/Analysis/ScalarEvolution.h
++++ b/llvm/include/llvm/Analysis/ScalarEvolution.h
+@@ -1180,6 +1180,12 @@ class ScalarEvolution {
+   // outer loop, such as exit counts for branches.
+   LLVM_ABI void forgetTopmostLoop(const Loop *L);
+ 
++  /// This method should be called by the client when it has changed loop \p L
++  /// and its exit blocks, but not the values of enclosing loops. In addition to
++  /// \p L, it forgets the backedge-taken counts of enclosing loops exited from
++  /// \p L or its exit blocks.
++  LLVM_ABI void forgetLoopAndEnclosingExitCounts(const Loop *L);
++
+   /// This method should be called by the client when it has changed a value
+   /// in a way that may effect its value, or which may disconnect it from a
+   /// def-use chain linking it to a loop.
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index f71463732a9a0..352ffa7524a74 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -8608,6 +8608,27 @@ void ScalarEvolution::forgetTopmostLoop(const Loop *L) {
+   forgetLoop(L->getOutermostLoop());
+ }
+ 
++void ScalarEvolution::forgetLoopAndEnclosingExitCounts(const Loop *L) {
++  forgetLoop(L);
++
++  // Forget the exit counts of enclosing loops exited from L or its exit blocks.
++  // Loops are nested, so stop at the first enclosing loop that is not exited.
++  SmallVector<BasicBlock *> ExitBlocks;
++  L->getUniqueExitBlocks(ExitBlocks);
++  auto IsExited = [&ExitBlocks](const Loop *P) {
++    return any_of(ExitBlocks, [P](BasicBlock *Exit) {
++      return !P->contains(Exit) ||
++             any_of(successors(Exit),
++                    [P](BasicBlock *Succ) { return !P->contains(Succ); });
++    });
++  };
++  for (const Loop *P = L->getParentLoop(); P && IsExited(P);
++       P = P->getParentLoop()) {
++    forgetBackedgeTakenCounts(P, /*Predicated=*/false);
++    forgetBackedgeTakenCounts(P, /*Predicated=*/true);
++  }
++}
++
+ void ScalarEvolution::forgetValue(Value *V) {
+   Instruction *I = dyn_cast<Instruction>(V);
+   if (!I) return;
+diff --git a/llvm/lib/Transforms/Utils/LoopUnroll.cpp b/llvm/lib/Transforms/Utils/LoopUnroll.cpp
+index f4ad7dfe8f7c0..fa43083633eb2 100644
+--- a/llvm/lib/Transforms/Utils/LoopUnroll.cpp
++++ b/llvm/lib/Transforms/Utils/LoopUnroll.cpp
+@@ -1097,17 +1097,14 @@ llvm::UnrollLoop(Loop *L, UnrollLoopOptions ULO, LoopInfo *LI,
+ 
+   // We are going to make changes to this loop. SCEV may be keeping cached info
+   // about it, in particular about backedge taken count. The changes we make
+-  // are guaranteed to invalidate this information for our loop. It is tempting
+-  // to only invalidate the loop being unrolled, but it is incorrect as long as
+-  // all exiting branches from all inner loops have impact on the outer loops,
+-  // and if something changes inside them then any of outer loops may also
+-  // change. When we forget outermost loop, we also forget all contained loops
+-  // and this is what we need here.
++  // are guaranteed to invalidate this information for our loop. Enclosing
++  // loops exited from our loop or its exit blocks may also change, so their
++  // exit counts must be forgotten as well.
+   if (SE) {
+     if (ULO.ForgetAllSCEV)
+       SE->forgetAllLoops();
+     else {
+-      SE->forgetTopmostLoop(L);
++      SE->forgetLoopAndEnclosingExitCounts(L);
+       SE->forgetBlockAndLoopDispositions();
+     }
+   }
+diff --git a/llvm/lib/Transforms/Utils/LoopUnrollRuntime.cpp b/llvm/lib/Transforms/Utils/LoopUnrollRuntime.cpp
+index 775e3105f4f5e..e69932c6f1c5c 100644
+--- a/llvm/lib/Transforms/Utils/LoopUnrollRuntime.cpp
++++ b/llvm/lib/Transforms/Utils/LoopUnrollRuntime.cpp
+@@ -1069,9 +1069,9 @@ bool llvm::UnrollRuntimeLoopRemainder(
+                   NewPreHeader, VMap, DT, LI, PreserveLCSSA, *SE);
+   }
+ 
+-  // If this loop is nested, then the loop unroller changes the code in the any
+-  // of its parent loops, so the Scalar Evolution pass needs to be run again.
+-  SE->forgetTopmostLoop(L);
++  // Forget L and the exit counts of enclosing loops exited from L or its exit
++  // blocks.
++  SE->forgetLoopAndEnclosingExitCounts(L);
+ 
+   // Verify that the Dom Tree and Loop Info are correct.
+ #if defined(EXPENSIVE_CHECKS) && !defined(NDEBUG)
+diff --git a/llvm/lib/Transforms/Vectorize/LoopVectorize.cpp b/llvm/lib/Transforms/Vectorize/LoopVectorize.cpp
+index bf977857d2cd7..a6b71977f67ba 100644
+--- a/llvm/lib/Transforms/Vectorize/LoopVectorize.cpp
++++ b/llvm/lib/Transforms/Vectorize/LoopVectorize.cpp
+@@ -5670,8 +5670,9 @@ DenseMap<const SCEV *, Value *> LoopVectorizationPlanner::executePlan(
+   TTI.getUnrollingPreferences(OrigLoop, SE, UP, ORE);
+   bool UnrollVectorizedLoop = UP.UnrollVectorizedLoop;
+ 
+-  // Forget the original loop and block dispositions.
+-  SE.forgetLoop(OrigLoop);
++  // Forget the original loop and block dispositions. Its exits may also leave
++  // parent loops, whose exit counts must be forgotten as well.
++  SE.forgetLoopAndEnclosingExitCounts(OrigLoop);
+   SE.forgetBlockAndLoopDispositions();
+ 
+   //===------------------------------------------------===//
+diff --git a/llvm/test/Transforms/LoopUnroll/full-unroll-invalidate-enclosing-exit-counts.ll b/llvm/test/Transforms/LoopUnroll/full-unroll-invalidate-enclosing-exit-counts.ll
+new file mode 100644
+index 0000000000000..cb8cd92cb0f18
+--- /dev/null
++++ b/llvm/test/Transforms/LoopUnroll/full-unroll-invalidate-enclosing-exit-counts.ll
+@@ -0,0 +1,62 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 6
++; RUN: opt -passes='print<scalar-evolution>,loop-unroll' -S %s 2>/dev/null | FileCheck %s
++
++; Make sure the exit counts of %middle.header and %outer.header are invalidated
++; after fully unrolling %inner, which folds %inner.exit into the unrolled body.
++define void @inner_exit_block_exits_two_levels(i64 %n, i64 %m) {
++; CHECK-LABEL: define void @inner_exit_block_exits_two_levels(
++; CHECK-SAME: i64 [[N:%.*]], i64 [[M:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*]]:
++; CHECK-NEXT:    br label %[[OUTER_HEADER:.*]]
++; CHECK:       [[OUTER_HEADER]]:
++; CHECK-NEXT:    [[OUTER_IV:%.*]] = phi i64 [ 0, %[[ENTRY]] ], [ [[OUTER_IV_NEXT:%.*]], %[[OUTER_LATCH:.*]] ]
++; CHECK-NEXT:    br label %[[MIDDLE_HEADER:.*]]
++; CHECK:       [[MIDDLE_HEADER]]:
++; CHECK-NEXT:    [[MIDDLE_IV:%.*]] = phi i64 [ 0, %[[OUTER_HEADER]] ], [ [[MIDDLE_IV_NEXT:%.*]], %[[MIDDLE_LATCH:.*]] ]
++; CHECK-NEXT:    br label %[[INNER:.*]]
++; CHECK:       [[INNER]]:
++; CHECK-NEXT:    [[C:%.*]] = icmp eq i64 [[OUTER_IV]], [[N]]
++; CHECK-NEXT:    br i1 [[C]], label %[[EXIT:.*]], label %[[MIDDLE_LATCH]]
++; CHECK:       [[MIDDLE_LATCH]]:
++; CHECK-NEXT:    [[MIDDLE_IV_NEXT]] = add nuw i64 [[MIDDLE_IV]], 1
++; CHECK-NEXT:    [[MIDDLE_EC:%.*]] = icmp eq i64 [[MIDDLE_IV_NEXT]], [[M]]
++; CHECK-NEXT:    br i1 [[MIDDLE_EC]], label %[[OUTER_LATCH]], label %[[MIDDLE_HEADER]]
++; CHECK:       [[OUTER_LATCH]]:
++; CHECK-NEXT:    [[OUTER_IV_NEXT]] = add nuw i64 [[OUTER_IV]], 1
++; CHECK-NEXT:    br label %[[OUTER_HEADER]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %outer.header
++
++outer.header:
++  %outer.iv = phi i64 [ 0, %entry ], [ %outer.iv.next, %outer.latch ]
++  br label %middle.header
++
++middle.header:
++  %middle.iv = phi i64 [ 0, %outer.header ], [ %middle.iv.next, %middle.latch ]
++  br label %inner
++
++inner:
++  %iv = phi i64 [ 0, %middle.header ], [ %iv.next, %inner ]
++  %iv.next = add nuw nsw i64 %iv, 1
++  %ec = icmp eq i64 %iv.next, 4
++  br i1 %ec, label %inner.exit, label %inner
++
++inner.exit:
++  %c = icmp eq i64 %outer.iv, %n
++  br i1 %c, label %exit, label %middle.latch
++
++middle.latch:
++  %middle.iv.next = add nuw i64 %middle.iv, 1
++  %middle.ec = icmp eq i64 %middle.iv.next, %m
++  br i1 %middle.ec, label %outer.latch, label %middle.header
++
++outer.latch:
++  %outer.iv.next = add nuw i64 %outer.iv, 1
++  br label %outer.header
++
++exit:
++  ret void
++}
+diff --git a/llvm/test/Transforms/LoopVectorize/scev-invalidation.ll b/llvm/test/Transforms/LoopVectorize/scev-invalidation.ll
+index 08163293c14e8..bb2809f2e77e5 100644
+--- a/llvm/test/Transforms/LoopVectorize/scev-invalidation.ll
++++ b/llvm/test/Transforms/LoopVectorize/scev-invalidation.ll
+@@ -20,3 +20,43 @@ for.inc16:
+   %add12 = add i32 %0, %1
+   br label %for.inc16
+ }
++
++; Make sure the exit counts of %middle.header and %outer.header are invalidated
++; after vectorizing %inner.header, whose early exit also leaves both.
++; CHECK-LABEL: @early_exit_leaves_parent_loops(
++; CHECK: vector.body
++define void @early_exit_leaves_parent_loops(i64 %n) {
++entry:
++  br label %outer.header
++
++outer.header:
++  %outer.iv = phi i64 [ 0, %entry ], [ %outer.iv.next, %outer.latch ]
++  br label %middle.header
++
++middle.header:
++  %middle.iv = phi i64 [ 0, %outer.header ], [ %middle.iv.next, %middle.latch ]
++  br label %inner.header
++
++inner.header:
++  %iv = phi i64 [ 0, %middle.header ], [ %iv.next, %inner.latch ]
++  %c = icmp eq i64 %outer.iv, 3
++  br i1 %c, label %exit, label %inner.latch
++
++inner.latch:
++  %iv.next = add nuw nsw i64 %iv, 1
++  %ec = icmp eq i64 %iv.next, 64
++  br i1 %ec, label %middle.latch, label %inner.header
++
++middle.latch:
++  %middle.iv.next = add nuw nsw i64 %middle.iv, 1
++  %middle.ec = icmp eq i64 %middle.iv.next, %n
++  br i1 %middle.ec, label %outer.latch, label %middle.header
++
++outer.latch:
++  %outer.iv.next = add nuw nsw i64 %outer.iv, 1
++  %outer.ec = icmp eq i64 %outer.iv.next, %n
++  br i1 %outer.ec, label %exit, label %outer.header
++
++exit:
++  ret void
++}
