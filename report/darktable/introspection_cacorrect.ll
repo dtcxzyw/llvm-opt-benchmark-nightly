@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %dt_calloc_align_flo
   %i.dz = fadd reassoc nsz arcp contract afn <2 x float> %i.dx, %i.dy
   %i.ea = tail call reassoc nsz arcp contract afn <2 x float> @llvm.ceil.v2f32(<2 x float> %i.dz)
   %i.eb = fptosi <2 x float> %i.ea to <2 x i32>   ; 3 uses
-  %i.ec = extractelement <2 x i32> %i.eb, i64 0   ; 9 uses
+  %i.ec = extractelement <2 x i32> %i.eb, i64 0   ; 10 uses
   %i.ed = extractelement <2 x i32> %i.eb, i64 1   ; 4 uses
   %i.ee = mul i32 %i.ed, %i.ec                    ; 2 uses
   %i.ef = mul i32 %i.ee, 5
@@ -261,7 +261,7 @@ dt_calloc_align_float.exit1815:                   ; preds = %bb.m, %bb.n
   %i.fr = getelementptr inbounds nuw i8, ptr %i.i, i64 8 ; 2 uses
   %i.fs = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 2 uses
   %i.ft = icmp sgt i32 %i.ah, 0
-  %i.fu = sext i32 %i.ec to i64                   ; 10 uses
+  %i.fu = sext i32 %i.ec to i64                   ; 9 uses
   %i.fv = zext i32 %i.fb to i64                   ; 2 uses
   %i.fw = sext i32 %i.fd to i64                   ; 2 uses
   %i.fx = sext i32 %i.fe to i64                   ; 2 uses
@@ -664,11 +664,12 @@ bb.o:                                             ; preds = %.lr.ph2243, %.threa
   %i.bqy = phi <2 x float> [ zeroinitializer, %.preheader1968.preheader ], [ %i.epu, %._crit_edge2081 ]
   %i.bqz = mul i64 %i.mv, %indvar4046
   %i.bra = add i64 %i.bqh, %i.bqz
-  %6 = add nsw i64 %indvars.iv2498, 8
-  %7 = udiv i64 %6, 112
-  %8 = add nuw nsw i64 %7, 1
+  %6 = trunc i64 %indvars.iv2498 to i32
+  %7 = add i32 %6, 8
+  %8 = sdiv i32 %7, 112
+  %9 = add nsw i32 %8, 1
   %i.brb = add nsw i64 %indvars.iv2498, 128       ; 2 uses
-  %i.brc = trunc nuw nsw i64 %i.brb to i32
+  %i.brc = trunc nsw i64 %i.brb to i32
   %i.brd = tail call i32 @llvm.smin.i32(i32 %i.brc, i32 %i.eq)
   %i.bre = trunc nsw i64 %indvars.iv2498 to i32   ; 2 uses
   %i.brf = sub nsw i32 %i.brd, %i.bre             ; 9 uses
@@ -692,16 +693,17 @@ bb.o:                                             ; preds = %.lr.ph2243, %.threa
   %i.brv = icmp sgt i32 %i.brf, 8
   %i.brw = add nsw i32 %i.brf, -8
   %i.brx = icmp sgt i32 %i.brf, 16
-  %9 = mul nsw i64 %8, %i.fu
+  %10 = mul nsw i32 %9, %i.ec
   %i.bry = zext nneg i32 %i.brh to i64            ; 3 uses
-  %i.brz = sext i32 %i.brl to i64                 ; 3 uses
-  %i.bsa = sext i32 %i.brp to i64                 ; 3 uses
-  %i.bsb = sext i32 %i.brs to i64
+  %11 = sext i32 %i.brl to i64                    ; 3 uses
+  %i.brz = sext i32 %i.brp to i64                 ; 3 uses
+  %i.bsa = sext i32 %i.brs to i64
+  %i.bsb = sext i32 %10 to i64
   %wide.trip.count2343 = zext nneg i32 %i.brl to i64
   %brmerge2277.not2309 = select i1 %i.brn, i1 %i.brq, i1 false
   %wide.trip.count2370 = zext nneg i32 %i.brl to i64
   %wide.trip.count2378 = zext nneg i32 %i.brl to i64
-  %invariant.op4737 = add i64 1, %9
+  %invariant.op4737 = add nsw i64 1, %i.bsb
   br label %bb.p
 
 ._crit_edge2081:                                  ; preds = %bb.aj
@@ -1104,7 +1106,7 @@ begin_hunk_2_@process:bb.a
   %i.crs = sub i32 %i.es, %i.crr
   %i.crt = mul nsw i32 %i.crs, %i.ae
   %i.cru = sext i32 %i.crt to i64
-  %i.crv = add nsw i64 %indvars.iv2360, %i.brz
+  %i.crv = add nsw i64 %indvars.iv2360, %11
   %indvars.iv2360.tr = trunc nuw nsw i64 %indvars.iv2360 to i32
   %i.crw = shl i32 %indvars.iv2360.tr, 2          ; 5 uses
   %i.crx = getelementptr [4 x i8], ptr %i.cro, i64 %i.cru ; 5 uses
@@ -1139,7 +1141,7 @@ begin_hunk_2_@process:bb.a
 
 ._crit_edge2007:                                  ; preds = %.preheader1917.new, %.prol.loopexit4489
   %indvars.iv.next2361 = add nuw nsw i64 %indvars.iv2360, 1 ; 2 uses
-  %i.csl = icmp slt i64 %indvars.iv.next2361, %i.bsa
+  %i.csl = icmp slt i64 %indvars.iv.next2361, %i.brz
   br i1 %i.csl, label %.preheader1917, label %.loopexit1957
 
 .preheader1917.new:                               ; preds = %.prol.loopexit4489, %.preheader1917.new
@@ -1538,7 +1540,7 @@ bb.s:                                             ; preds = %bb.s, %.preheader19
   %i.dcp = sub i32 %i.es, %i.dco
   %i.dcq = mul nsw i32 %i.dcp, %i.ae
   %i.dcr = add i32 %i.et, %i.dcq                  ; 5 uses
-  %i.dcs = add nsw i64 %indvars.iv2391, %i.brz
+  %i.dcs = add nsw i64 %indvars.iv2391, %11
   %indvars.iv2391.tr = trunc nuw nsw i64 %indvars.iv2391 to i32
   %i.dct = shl i32 %indvars.iv2391.tr, 2          ; 5 uses
   %.idx2926 = shl i64 %i.dcs, 9                   ; 5 uses
@@ -1612,7 +1614,7 @@ bb.t:                                             ; preds = %bb.t, %.epil.prehea
 
 ._crit_edge2019:                                  ; preds = %bb.t, %._crit_edge2019.unr-lcssa
   %indvars.iv.next2392 = add nuw nsw i64 %indvars.iv2391, 1 ; 2 uses
-  %i.deo = icmp slt i64 %indvars.iv.next2392, %i.bsa
+  %i.deo = icmp slt i64 %indvars.iv.next2392, %i.brz
   br i1 %i.deo, label %.preheader1913, label %.loopexit1949
 
 bb.u:                                             ; preds = %bb.u, %.preheader1913.new
@@ -2015,7 +2017,7 @@ bb.ab:                                            ; preds = %bb.aa
   %i.dpm = sub i32 %i.es, %i.dpl
   %i.dpn = mul nsw i32 %i.dpm, %i.ae              ; 8 uses
   %reass.sub1791 = add i32 %i.dpn, 16
-  %i.dpo = add nsw i64 %indvars.iv2439, %i.brz
+  %i.dpo = add nsw i64 %indvars.iv2439, %11
   %i.dpp = shl nsw i64 %i.dpo, 7                  ; 8 uses
   %indvars.iv2439.tr = trunc nuw nsw i64 %indvars.iv2439 to i32
   %i.dpq = shl nuw nsw i32 %indvars.iv2439.tr, 2
@@ -2087,7 +2089,7 @@ bb.ab:                                            ; preds = %bb.aa
   %i.drw = getelementptr i8, ptr %i.drv, i64 28
   store float %i.dru, ptr %i.drw, align 4, !tbaa !33
   %indvars.iv.next2440 = add nuw nsw i64 %indvars.iv2439, 1 ; 2 uses
-  %i.drx = icmp slt i64 %indvars.iv.next2440, %i.bsa
+  %i.drx = icmp slt i64 %indvars.iv.next2440, %i.brz
   br i1 %i.drx, label %.preheader1911, label %.loopexit1945
 
 .loopexit1945:                                    ; preds = %.preheader1911, %.loopexit1947.split
@@ -2446,7 +2448,7 @@ vec.epilog.scalar.ph4068:                         ; preds = %vec.epilog.scalar.p
 
 .loopexit1910:                                    ; preds = %vec.epilog.scalar.ph4068, %middle.block4064, %vec.epilog.middle.block4077, %._crit_edge2031
   %indvars.iv.next2467 = add nuw nsw i64 %indvars.iv2466, 1 ; 2 uses
-  %i.dzc = icmp slt i64 %indvars.iv.next2467, %i.bsb
+  %i.dzc = icmp slt i64 %indvars.iv.next2467, %i.bsa
   %indvars.iv.next2443 = add i32 %indvars.iv2442, 128
   %indvars.iv.next2455 = add i32 %indvars.iv2454, 128
   %indvar.next4045 = add i64 %indvar4044, 1
@@ -2849,7 +2851,7 @@ bb.ah:                                            ; preds = %.preheader1940
 
 .preheader1908.1:                                 ; preds = %.preheader1942.thread, %.preheader1942, %.preheader1940, %bb.ah
   %.sroa.02804.0 = phi nsz float [ %i.eov, %bb.ah ], [ 1.700000e+01, %.preheader1940 ], [ 1.700000e+01, %.preheader1942 ], [ 1.700000e+01, %.preheader1942.thread ] ; 3 uses
-  %.pn.reass = add i64 %i.bss, %invariant.op4737  ; 2 uses
+  %.pn.reass = add nsw i64 %i.bss, %invariant.op4737 ; 2 uses
   %i.eow = getelementptr inbounds [16 x i8], ptr %i.ek, i64 %.pn.reass ; 3 uses
   %i.eox = getelementptr inbounds [4 x i8], ptr %i.ei, i64 %.pn.reass
   %i.eoy = fadd reassoc nsz arcp contract afn <2 x float> %i.bse, splat (float 1.000000e+00)
@@ -3252,10 +3254,12 @@ bb.bd:                                            ; preds = %_LinEqSolve.exit.1
 
 .preheader1960:                                   ; preds = %.preheader1960.preheader, %._crit_edge2229
   %indvars.iv2742 = phi i64 [ -8, %.preheader1960.preheader ], [ %indvars.iv.next2743, %._crit_edge2229 ] ; 9 uses
-  %10 = add nsw i64 %indvars.iv2742, 8
-  %11 = udiv i64 %10, 112
+  %12 = trunc i64 %indvars.iv2742 to i32
+  %13 = add i32 %12, 8
+  %14 = sdiv i32 %13, 112
+  %15 = add nsw i32 %14, 1
   %i.fsy = add nsw i64 %indvars.iv2742, 128       ; 2 uses
-  %i.fsz = trunc nuw nsw i64 %i.fsy to i32
+  %i.fsz = trunc nsw i64 %i.fsy to i32
   %i.fta = tail call i32 @llvm.smin.i32(i32 %i.fsz, i32 %i.eq)
   %i.ftb = trunc nsw i64 %indvars.iv2742 to i32   ; 2 uses
   %i.ftc = sub nsw i32 %i.fta, %i.ftb             ; 7 uses
@@ -3273,9 +3277,7 @@ bb.bd:                                            ; preds = %_LinEqSolve.exit.1
   %.not2832 = xor i1 %i.ftj, true
   %.not1799 = xor i1 %i.ftk, true
   %i.fto = icmp slt i32 %i.ftl, 1
-  %12 = trunc i64 %11 to i32
-  %13 = add i32 %12, 1
-  %i.ftp = sitofp reassoc nsz arcp contract afn i32 %13 to float
+  %i.ftp = sitofp reassoc nsz arcp contract afn i32 %15 to float
   %i.ftq = add nsw i32 %i.ftc, -4
   %i.ftr = icmp sgt i32 %i.ftc, 8
   %i.fts = add nsw i32 %i.ftc, -8                 ; 2 uses
@@ -3302,8 +3304,10 @@ bb.be:                                            ; preds = %.preheader1960, %._
   %indvars.iv2661 = phi i32 [ 120, %.preheader1960 ], [ %indvars.iv.next2662, %._crit_edge2226 ] ; 2 uses
   %smin2693 = call i32 @llvm.smin.i32(i32 %indvars.iv2661, i32 %i.er)
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(393216) %i.bpx, i8 0, i64 393216, i1 false)
-  %14 = add nsw i64 %indvars.iv2738, 8
-  %15 = udiv i64 %14, 112
+  %16 = trunc i64 %indvars.iv2738 to i32
+  %17 = add i32 %16, 8
+  %18 = sdiv i32 %17, 112
+  %19 = add nsw i32 %18, 1
   %i.fua = add nsw i64 %indvars.iv2738, 128       ; 2 uses
   %i.fub = trunc i64 %i.fua to i32
   %i.fuc = tail call i32 @llvm.smin.i32(i32 %i.fub, i32 %i.er)
@@ -3706,9 +3710,7 @@ bb.dq:                                            ; preds = %bb.dp
   br i1 %i.hpm, label %.preheader1899, label %.preheader1898.lr.ph
 
 .preheader1898.lr.ph:                             ; preds = %.preheader1899, %.loopexit1924.split
-  %16 = trunc i64 %15 to i32
-  %17 = add i32 %16, 1
-  %i.hpn = sitofp reassoc nsz arcp contract afn i32 %17 to float ; 3 uses
+  %i.hpn = sitofp reassoc nsz arcp contract afn i32 %19 to float ; 3 uses
   %invariant.op4744 = fmul reassoc nsz arcp contract afn float %i.hpn, %i.hpn
   br label %.preheader1898
 
@@ -4111,8 +4113,8 @@ bb.eh:                                            ; preds = %bb.eg, %bb.ef
 ._crit_edge2226:                                  ; preds = %._crit_edge2223, %._crit_edge2209
   %indvars.iv.next2739 = add nsw i64 %indvars.iv2738, 112 ; 2 uses
   %i.ibq = icmp slt i64 %indvars.iv.next2739, %i.af
-  %indvars.iv.next2662 = add nuw i32 %indvars.iv2661, 112
-  %indvars.iv.next2665 = add nsw i32 %indvars.iv2664, -112
+  %indvars.iv.next2662 = add i32 %indvars.iv2661, 112
+  %indvars.iv.next2665 = add i32 %indvars.iv2664, -112
   br i1 %i.ibq, label %bb.be, label %._crit_edge2229
 
 bb.ei:                                            ; preds = %.lr.ph2225, %._crit_edge2223

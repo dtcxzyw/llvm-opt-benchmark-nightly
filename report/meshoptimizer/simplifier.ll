@@ -205,7 +205,7 @@ bb.ea:                                            ; preds = %bb.dz, %bb.dy
   br label %bb.eb
 
 bb.eb:                                            ; preds = %bb.ea, %bb.dz, %bb.dx, %bb.dv, %bb.du, %bb.dt
-  %.4.2.i = phi i64 [ %.4.1.i, %bb.dt ], [ %.4.1.i, %bb.du ], [ %.4.1.i, %bb.dv ], [ %.4.1.i, %bb.dx ], [ %.2.2.i, %bb.ea ], [ %.4.1.i, %bb.dz ] ; 14 uses
+  %.4.2.i = phi i64 [ %.4.1.i, %bb.dt ], [ %.4.1.i, %bb.du ], [ %.4.1.i, %bb.dv ], [ %.4.1.i, %bb.dx ], [ %.2.2.i, %bb.ea ], [ %.4.1.i, %bb.dz ] ; 13 uses
   %i.bja = add i64 %.07792.i, 3                   ; 2 uses
   %i.bjb = icmp uge i64 %i.bja, %.0339784
   %i.bjc = add i64 %.4.2.i, 3
@@ -608,8 +608,9 @@ _ZN7meshoptL12quadricErrorERKNS_7QuadricEPKNS_11QuadricGradEmRKNS_7Vector3EPKf.e
 _ZN7meshoptL17rankEdgeCollapsesEPNS_8CollapseEmPKNS_7Vector3EPKfPKNS_7QuadricES9_PKNS_11QuadricGradEmPKjSE_PKhSE_SE_.exit: ; preds = %.loopexit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(10240) %i.a, i8 0, i64 10240, i1 false)
+  %18 = add i64 %.4.2.i, -1                       ; 2 uses
   %xtraiter1354 = and i64 %.4.2.i, 1
-  %i.cdi = icmp eq i64 %.4.2.i, 1
+  %i.cdi = icmp eq i64 %18, 0
   br i1 %i.cdi, label %.epil.preheader1352, label %_ZN7meshoptL17rankEdgeCollapsesEPNS_8CollapseEmPKNS_7Vector3EPKfPKNS_7QuadricES9_PKNS_11QuadricGradEmPKjSE_PKhSE_SE_.exit.new
 
 _ZN7meshoptL17rankEdgeCollapsesEPNS_8CollapseEmPKNS_7Vector3EPKfPKNS_7QuadricES9_PKNS_11QuadricGradEmPKjSE_PKhSE_SE_.exit.new: ; preds = %_ZN7meshoptL17rankEdgeCollapsesEPNS_8CollapseEmPKNS_7Vector3EPKfPKNS_7QuadricES9_PKNS_11QuadricGradEmPKjSE_PKhSE_SE_.exit
@@ -703,7 +704,7 @@ bb.fb:                                            ; preds = %bb.fb, %_ZN7meshopt
 
 .preheader.i526.preheader:                        ; preds = %.preheader30.i
   %xtraiter1361 = and i64 %.4.2.i, 1
-  %i.cfi = icmp eq i64 %.4.2.i, 1
+  %i.cfi = icmp eq i64 %18, 0
   br i1 %i.cfi, label %.preheader.i526.epil.preheader, label %.preheader.i526.preheader.new
 
 .preheader.i526.preheader.new:                    ; preds = %.preheader.i526.preheader

@@ -203,14 +203,13 @@ bb.au:                                            ; preds = %bb.at
   br label %bb.av
 
 bb.av:                                            ; preds = %.lr.ph1831, %bb.cm
-  %indvar = phi i64 [ 0, %.lr.ph1831 ], [ %indvar.next, %bb.cm ] ; 4 uses
+  %indvar = phi i64 [ 0, %.lr.ph1831 ], [ %indvar.next, %bb.cm ] ; 3 uses
   %i.lz = phi i32 [ %i.ev, %.lr.ph1831 ], [ %i.apc, %bb.cm ] ; 4 uses
   %i.ma = phi double [ %i.eu, %.lr.ph1831 ], [ %i.apd, %bb.cm ] ; 12 uses
   %i.mb = phi i32 [ %i.ev, %.lr.ph1831 ], [ %i.ape, %bb.cm ] ; 11 uses
   %indvars.iv2025 = phi i64 [ 1, %.lr.ph1831 ], [ %indvars.iv.next2026, %bb.cm ] ; 37 uses
   %.31829 = phi i32 [ 0, %.lr.ph1831 ], [ %.5, %bb.cm ]
   %.014531823 = phi i32 [ 0, %.lr.ph1831 ], [ %.11454, %bb.cm ] ; 7 uses
-  %16 = xor i64 %indvar, -1
   %i.mc = xor i64 %indvar, -1
   %indvars2119 = trunc i64 %indvars.iv2025 to i32 ; 11 uses
   %.not1544 = icmp eq i32 %.31829, 0
@@ -613,12 +612,11 @@ bb.bt:                                            ; preds = %bb.bs, %.thread2415
   %.014171790 = phi i32 [ 0, %.lr.ph1792.preheader ], [ %.21419, %bb.ce ]
   %.114361785 = phi double [ %.01435, %.lr.ph1792.preheader ], [ %.41439, %bb.ce ] ; 5 uses
   %i.xw = add i32 %i.xq, %indvar2605
-  %i.xx = zext i32 %i.xw to i64                   ; 2 uses
-  %17 = add i64 %16, %i.xx                        ; 2 uses
+  %i.xx = zext i32 %i.xw to i64
   %.reass3387 = add i64 %i.xx, %invariant.op3386  ; 2 uses
   %i.xy = add i32 %i.xq, %indvar2605
   %i.xz = zext i32 %i.xy to i64
-  %i.ya = add i64 %i.mc, %i.xz                    ; 14 uses
+  %i.ya = add i64 %i.mc, %i.xz                    ; 16 uses
   %.not1559 = icmp eq i32 %.014171790, 0
   br i1 %.not1559, label %bb.bu, label %bb.ce
 
@@ -859,7 +857,7 @@ bb.cb:                                            ; preds = %._crit_edge1751.spl
   %i.abj = sext i32 %i.abh to i64
   %invariant.gep2467 = getelementptr [8 x i8], ptr %i.aa, i64 %i.abi ; 9 uses
   %invariant.gep2471 = getelementptr [8 x i8], ptr %i.ad, i64 %i.abj ; 9 uses
-  %xtraiter3280 = and i64 %17, 7                  ; 2 uses
+  %xtraiter3280 = and i64 %i.ya, 7                ; 2 uses
   %lcmp.mod3281.not = icmp eq i64 %xtraiter3280, 0
   %i.abk = icmp ult i64 %.reass3387, 7
   %i.abl = add i32 %i.abf, 1                      ; 2 uses
@@ -869,7 +867,7 @@ bb.cb:                                            ; preds = %._crit_edge1751.spl
   %i.abp = sext i32 %i.abn to i64
   %invariant.gep2467.1 = getelementptr [8 x i8], ptr %i.aa, i64 %i.abo ; 9 uses
   %invariant.gep2471.1 = getelementptr [8 x i8], ptr %i.ad, i64 %i.abp ; 9 uses
-  %xtraiter3280.1 = and i64 %17, 7                ; 2 uses
+  %xtraiter3280.1 = and i64 %i.ya, 7              ; 2 uses
   %lcmp.mod3281.1.not = icmp eq i64 %xtraiter3280.1, 0
   %i.abq = icmp ult i64 %.reass3387, 7
   br label %.lr.ph1763.us

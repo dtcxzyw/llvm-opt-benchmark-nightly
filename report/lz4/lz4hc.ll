@@ -205,26 +205,25 @@ LZ4HC_sequencePrice.exit935.i:                    ; preds = %LZ4HC_literalsPrice
   %i.dus = getelementptr inbounds nuw i8, ptr %i.cxw, i64 262152 ; 2 uses
   %i.dut = getelementptr inbounds nuw i8, ptr %i.cxw, i64 262168 ; 2 uses
   %i.duu = getelementptr inbounds nuw i8, ptr %i.cxw, i64 131072 ; 2 uses
-  %8 = add i32 %i.cxy, 1
-  %i.duv = trunc i64 %i.cxs to i32
-  %i.duw = add i32 %8, %i.duv
-  %9 = trunc i64 %i.cxz to i32
-  %i.dux = sub i32 %i.duw, %9
+  %8 = trunc i64 %i.cxs to i32
+  %i.duv = trunc i64 %i.cxz to i32
+  %i.duw = add i32 %8, 1
+  %9 = add i32 %i.duw, %i.cxy
+  %i.dux = sub i32 %9, %i.duv
   %.not.i1142.i4094 = icmp slt i64 %i.cyl, 4
   %.not.i1224.i4112 = icmp slt i64 %i.cyl, 4
   br label %bb.vn
 
 bb.vn:                                            ; preds = %.loopexit.i923, %.lr.ph1941.i
-  %indvars.iv2725 = phi i32 [ %indvars.iv.next2726, %.loopexit.i923 ], [ %i.dux, %.lr.ph1941.i ] ; 2 uses
-  %indvars.iv2163.i = phi i64 [ %indvars.iv.next2164.i, %.loopexit.i923 ], [ 1, %.lr.ph1941.i ] ; 9 uses
-  %.03751940.i.a = phi i32 [ %.4379.ph.i, %.loopexit.i923 ], [ %.sroa.0162.4.extract.trunc.i, %.lr.ph1941.i ] ; 13 uses
-  %10 = zext i32 %indvars.iv2725 to i64           ; 6 uses
+  %indvars.iv2163.i = phi i64 [ 1, %.lr.ph1941.i ], [ %indvars.iv.next2164.i, %.loopexit.i923 ] ; 9 uses
+  %.03751940.i.a = phi i32 [ %i.dux, %.lr.ph1941.i ], [ %indvars.iv.next2726, %.loopexit.i923 ] ; 3 uses
+  %.03751940.i = phi i32 [ %.sroa.0162.4.extract.trunc.i, %.lr.ph1941.i ], [ %.4379.ph.i, %.loopexit.i923 ] ; 13 uses
   %i.duy = getelementptr inbounds nuw i8, ptr %.013131982.i, i64 %indvars.iv2163.i ; 21 uses
   %i.duz = icmp ugt ptr %i.duy, %i.cwe
   br i1 %i.duz, label %..thread1581.i_crit_edge, label %bb.vo
 
 ..thread1581.i_crit_edge:                         ; preds = %bb.vn
-  %.pre2734 = zext nneg i32 %.03751940.i.a to i64
+  %.pre2734 = zext nneg i32 %.03751940.i to i64
   br label %.thread1581.i
 
 bb.vo:                                            ; preds = %bb.vn
@@ -263,7 +262,8 @@ bb.vs:                                            ; preds = %bb.vq, %bb.vp
 
 .lr.ph1820.preheader.i:                           ; preds = %bb.vs
   %i.dvr = zext i32 %i.dvp to i64                 ; 6 uses
-  %i.dvs = sub nsw i64 %10, %i.dvr
+  %wide.trip.count2149.i = zext i32 %.03751940.i.a to i64 ; 3 uses
+  %i.dvs = sub nsw i64 %wide.trip.count2149.i, %i.dvr
   %xtraiter4766 = and i64 %i.dvs, 1
   %lcmp.mod4767.not = icmp eq i64 %xtraiter4766, 0
   br i1 %lcmp.mod4767.not, label %.lr.ph1820.i.prol.loopexit, label %.lr.ph1820.i.prol
@@ -288,7 +288,7 @@ bb.vs:                                            ; preds = %bb.vq, %bb.vp
 
 .lr.ph1820.i.prol.loopexit:                       ; preds = %.lr.ph1820.i.prol, %.lr.ph1820.preheader.i
   %indvars.iv2144.i.unr = phi i64 [ %i.dvr, %.lr.ph1820.preheader.i ], [ %indvars.iv.next2145.i.prol, %.lr.ph1820.i.prol ]
-  %i.dwd = add nsw i64 %10, -1
+  %i.dwd = add nsw i64 %wide.trip.count2149.i, -1
   %i.dwe = icmp eq i64 %i.dwd, %i.dvr
   br i1 %i.dwe, label %LZ4HC_Insert.exit.i.i453.loopexit.i, label %.lr.ph1820.i
 
@@ -326,7 +326,7 @@ bb.vs:                                            ; preds = %bb.vq, %bb.vp
   store i16 %i.dwy, ptr %i.dxa, align 2, !tbaa !28
   store i32 %i.dwv, ptr %i.dwt, align 4, !tbaa !9
   %indvars.iv.next2145.i.1 = add nuw nsw i64 %indvars.iv2144.i, 2 ; 2 uses
-  %exitcond2724.not.1 = icmp eq i64 %indvars.iv.next2145.i.1, %10
+  %exitcond2724.not.1 = icmp eq i64 %indvars.iv.next2145.i.1, %wide.trip.count2149.i
   br i1 %exitcond2724.not.1, label %LZ4HC_Insert.exit.i.i453.loopexit.i, label %.lr.ph1820.i, !llvm.loop !0
 
 LZ4HC_Insert.exit.i.i453.loopexit.i:              ; preds = %.lr.ph1820.i, %.lr.ph1820.i.prol.loopexit
@@ -729,7 +729,7 @@ LZ4HC_InsertAndGetWiderMatch.exit.i468.i:         ; preds = %bb.zf, %bb.yq, %.th
 
 bb.zg:                                            ; preds = %bb.vr
   %i.emo = trunc nuw nsw i64 %indvars.iv2163.i to i32
-  %i.emp = sub nuw nsw i32 %.03751940.i.a, %i.emo ; 3 uses
+  %i.emp = sub nuw nsw i32 %.03751940.i, %i.emo   ; 3 uses
   %i.emq = ptrtoint ptr %i.duy to i64
   %i.emr = sub i64 %i.emq, %i.cxz                 ; 2 uses
   %i.ems = trunc i64 %i.emr to i32
@@ -744,7 +744,8 @@ bb.zg:                                            ; preds = %bb.vr
 
 .lr.ph1876.preheader.i:                           ; preds = %bb.zg
   %i.emz = zext i32 %i.emx to i64                 ; 6 uses
-  %i.ena = sub nsw i64 %10, %i.emz
+  %wide.trip.count2156.i = zext i32 %.03751940.i.a to i64 ; 3 uses
+  %i.ena = sub nsw i64 %wide.trip.count2156.i, %i.emz
   %xtraiter4768 = and i64 %i.ena, 1
   %lcmp.mod4769.not = icmp eq i64 %xtraiter4768, 0
   br i1 %lcmp.mod4769.not, label %.lr.ph1876.i.prol.loopexit, label %.lr.ph1876.i.prol
@@ -769,7 +770,7 @@ bb.zg:                                            ; preds = %bb.vr
 
 .lr.ph1876.i.prol.loopexit:                       ; preds = %.lr.ph1876.i.prol, %.lr.ph1876.preheader.i
   %indvars.iv2147.i.unr = phi i64 [ %i.emz, %.lr.ph1876.preheader.i ], [ %indvars.iv.next2148.i.prol, %.lr.ph1876.i.prol ]
-  %i.enl = add nsw i64 %10, -1
+  %i.enl = add nsw i64 %wide.trip.count2156.i, -1
   %i.enm = icmp eq i64 %i.enl, %i.emz
   br i1 %i.enm, label %LZ4HC_Insert.exit.i.i.loopexit.i, label %.lr.ph1876.i
 
@@ -807,7 +808,7 @@ bb.zg:                                            ; preds = %bb.vr
   store i16 %i.eog, ptr %i.eoi, align 2, !tbaa !28
   store i32 %i.eod, ptr %i.eob, align 4, !tbaa !9
   %indvars.iv.next2148.i.1 = add nuw nsw i64 %indvars.iv2147.i, 2 ; 2 uses
-  %exitcond2727.not.1 = icmp eq i64 %indvars.iv.next2148.i.1, %10
+  %exitcond2727.not.1 = icmp eq i64 %indvars.iv.next2148.i.1, %wide.trip.count2156.i
   br i1 %exitcond2727.not.1, label %LZ4HC_Insert.exit.i.i.loopexit.i, label %.lr.ph1876.i, !llvm.loop !0
 
 LZ4HC_Insert.exit.i.i.loopexit.i:                 ; preds = %.lr.ph1876.i, %.lr.ph1876.i.prol.loopexit
@@ -1210,7 +1211,7 @@ LZ4HC_literalsPrice.exit922.i:                    ; preds = %bb.acu
   br i1 %.not3260, label %.preheader.i944.loopexit.peel.begin.thread, label %.lr.ph1935.i.split
 
 .lr.ph1935.i.split:                               ; preds = %.lr.ph1935.i
-  %i.fev = add nuw nsw i32 %.03751940.i.a, 3
+  %i.fev = add nuw nsw i32 %.03751940.i, 3
   %i.few = add nsw i64 %.sroa.0104.4.extract.shift.i, -1
   br label %bb.adj
 
@@ -1358,7 +1359,7 @@ bb.adg:                                           ; preds = %LZ4HC_sequencePrice
   %i.fhb = phi i64 [ %i.fgr, %LZ4HC_sequencePrice.exit931.i.peel ], [ %i.fgn, %LZ4HC_sequencePrice.exit.i.peel ] ; 2 uses
   %.0344.i.peel = phi i32 [ %i.fgz, %LZ4HC_sequencePrice.exit931.i.peel ], [ %i.fgp, %LZ4HC_sequencePrice.exit.i.peel ] ; 2 uses
   %.0343.i.peel = phi i32 [ %i.fee, %LZ4HC_sequencePrice.exit931.i.peel ], [ 0, %LZ4HC_sequencePrice.exit.i.peel ]
-  %i.fhc = add nuw nsw i32 %.03751940.i.a, 3
+  %i.fhc = add nuw nsw i32 %.03751940.i, 3
   %i.fhd = trunc nuw i64 %i.fha to i32            ; 2 uses
   %i.fhe = icmp slt i32 %i.fhc, %i.fhd
   br i1 %i.fhe, label %bb.adi, label %bb.adh
@@ -1372,8 +1373,8 @@ bb.adh:                                           ; preds = %bb.adg
 
 bb.adi:                                           ; preds = %bb.adh, %bb.adg
   %i.fhi = icmp eq i64 %i.fhb, %.sroa.0104.4.extract.shift.i
-  %i.fhj = tail call i32 @llvm.smax.i32(i32 %.03751940.i.a, i32 %i.fhd)
-  %.2377.i.peel = select i1 %i.fhi, i32 %i.fhj, i32 %.03751940.i.a
+  %i.fhj = tail call i32 @llvm.smax.i32(i32 %.03751940.i, i32 %i.fhd)
+  %.2377.i.peel = select i1 %i.fhi, i32 %i.fhj, i32 %.03751940.i
   %i.fhk = getelementptr inbounds nuw [16 x i8], ptr %i.cwa, i64 %i.fha ; 4 uses
   %i.fhl = getelementptr inbounds nuw i8, ptr %i.fhk, i64 8
   %i.fhm = trunc nuw nsw i64 %i.fhb to i32
@@ -1386,7 +1387,7 @@ bb.adi:                                           ; preds = %bb.adh, %bb.adg
   br label %.preheader.i944
 
 .preheader.i944:                                  ; preds = %bb.adh, %bb.adi, %.preheader1690.i
-  %.1376.lcssa.i = phi i32 [ %.03751940.i.a, %.preheader1690.i ], [ %.2377.i.peel, %bb.adi ], [ %.03751940.i.a, %bb.adh ] ; 2 uses
+  %.1376.lcssa.i = phi i32 [ %.03751940.i, %.preheader1690.i ], [ %.2377.i.peel, %bb.adi ], [ %.03751940.i, %bb.adh ] ; 2 uses
   %i.fhp = zext nneg i32 %.1376.lcssa.i to i64
   %i.fhq = getelementptr inbounds nuw [16 x i8], ptr %i.cwa, i64 %i.fhp ; 13 uses
   %i.fhr = getelementptr inbounds nuw i8, ptr %i.fhq, i64 16
@@ -1500,16 +1501,16 @@ bb.adt:                                           ; preds = %bb.acu
   br label %bb.adu
 
 .loopexit.i923:                                   ; preds = %.preheader.i944, %LZ4HC_InsertAndGetWiderMatch.exit.i.i, %LZ4HC_InsertAndGetWiderMatch.exit.i468.i, %bb.vr, %bb.vq
-  %.4379.ph.i = phi i32 [ %.03751940.i.a, %bb.vq ], [ %.03751940.i.a, %bb.vr ], [ %.03751940.i.a, %LZ4HC_InsertAndGetWiderMatch.exit.i.i ], [ %.1376.lcssa.i, %.preheader.i944 ], [ %.03751940.i.a, %LZ4HC_InsertAndGetWiderMatch.exit.i468.i ] ; 3 uses
+  %.4379.ph.i = phi i32 [ %.03751940.i, %bb.vq ], [ %.03751940.i, %bb.vr ], [ %.03751940.i, %LZ4HC_InsertAndGetWiderMatch.exit.i.i ], [ %.1376.lcssa.i, %.preheader.i944 ], [ %.03751940.i, %LZ4HC_InsertAndGetWiderMatch.exit.i468.i ] ; 3 uses
   %indvars.iv.next2164.i = add nuw nsw i64 %indvars.iv2163.i, 1 ; 2 uses
   %i.fjh = zext nneg i32 %.4379.ph.i to i64       ; 2 uses
   %i.fji = icmp samesign ult i64 %indvars.iv.next2164.i, %i.fjh
-  %indvars.iv.next2726 = add i32 %indvars.iv2725, 1
+  %indvars.iv.next2726 = add i32 %.03751940.i.a, 1
   br i1 %i.fji, label %bb.vn, label %.thread1581.i, !llvm.loop !73
 
 .thread1581.i:                                    ; preds = %.loopexit.i923, %..thread1581.i_crit_edge
   %.pre-phi2735 = phi i64 [ %.pre2734, %..thread1581.i_crit_edge ], [ %i.fjh, %.loopexit.i923 ]
-  %.0375.lcssa.ph.i = phi i32 [ %.03751940.i.a, %..thread1581.i_crit_edge ], [ %.4379.ph.i, %.loopexit.i923 ] ; 2 uses
+  %.0375.lcssa.ph.i = phi i32 [ %.03751940.i, %..thread1581.i_crit_edge ], [ %.4379.ph.i, %.loopexit.i923 ] ; 2 uses
   %i.fjj = getelementptr inbounds nuw [16 x i8], ptr %i.cwa, i64 %.pre-phi2735 ; 2 uses
   %i.fjk = getelementptr inbounds nuw i8, ptr %i.fjj, i64 8
   %i.fjl = load i32, ptr %i.fjk, align 4, !tbaa !89 ; 2 uses

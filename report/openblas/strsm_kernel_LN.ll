@@ -205,12 +205,13 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br i1 %i.oz, label %bb.f, label %.loopexit285, !llvm.loop !37
 
 .lr.ph.us.i209.preheader:                         ; preds = %bb.h, %._crit_edge.us.i217.3
-  %indvar = phi i64 [ 0, %bb.h ], [ %indvar.next, %._crit_edge.us.i217.3 ] ; 9 uses
+  %indvar = phi i64 [ 0, %bb.h ], [ %indvar.next, %._crit_edge.us.i217.3 ] ; 6 uses
   %i.pa = phi ptr [ %i.nz, %bb.h ], [ %i.ww, %._crit_edge.us.i217.3 ] ; 6 uses
   %i.pb = phi float [ %i.ny, %bb.h ], [ %i.wv, %._crit_edge.us.i217.3 ] ; 4 uses
   %.04452.i207307 = phi ptr [ %i.nv, %bb.h ], [ %i.wt, %._crit_edge.us.i217.3 ] ; 8 uses
   %.04353.i206306 = phi ptr [ %i.nw, %bb.h ], [ %i.ws, %._crit_edge.us.i217.3 ] ; 49 uses
   %indvars.iv65.i205305 = phi i64 [ 15, %bb.h ], [ %indvars.iv.next66.i221, %._crit_edge.us.i217.3 ] ; 17 uses
+  %9 = sub i64 14, %indvar                        ; 4 uses
   %i.pc = load float, ptr %i.pa, align 4, !tbaa !67
   %i.pd = fmul float %i.pb, %i.pc                 ; 3 uses
   store float %i.pd, ptr %.04452.i207307, align 4, !tbaa !67
@@ -225,7 +226,6 @@ bb.h:                                             ; preds = %bb.g, %bb.f
 
 scalar.ph470.preheader:                           ; preds = %.lr.ph.us.i209.preheader
   %xtraiter1002 = and i64 %indvars.iv65.i205305, 7 ; 3 uses
-  %9 = add i64 %indvar, -8
   %i.ph = icmp ult i64 %9, 7
   br i1 %i.ph, label %scalar.ph470.epil.preheader, label %scalar.ph470.preheader.new
 
@@ -362,8 +362,7 @@ scalar.ph470.epil:                                ; preds = %scalar.ph470.epil, 
 
 scalar.ph445.preheader:                           ; preds = %._crit_edge.us.i217
   %xtraiter1017 = and i64 %indvars.iv65.i205305, 7 ; 3 uses
-  %10 = add i64 %indvar, -8
-  %i.rf = icmp ult i64 %10, 7
+  %i.rf = icmp ult i64 %9, 7
   br i1 %i.rf, label %scalar.ph445.epil.preheader, label %scalar.ph445.preheader.new
 
 scalar.ph445.preheader.new:                       ; preds = %scalar.ph445.preheader
@@ -499,8 +498,7 @@ scalar.ph445.epil:                                ; preds = %scalar.ph445.epil, 
 
 scalar.ph420.preheader:                           ; preds = %._crit_edge.us.i217.1
   %xtraiter1023 = and i64 %indvars.iv65.i205305, 7 ; 3 uses
-  %11 = add i64 %indvar, -8
-  %i.td = icmp ult i64 %11, 7
+  %i.td = icmp ult i64 %9, 7
   br i1 %i.td, label %scalar.ph420.epil.preheader, label %scalar.ph420.preheader.new
 
 scalar.ph420.preheader.new:                       ; preds = %scalar.ph420.preheader
@@ -636,8 +634,7 @@ scalar.ph420.epil:                                ; preds = %scalar.ph420.epil, 
 
 scalar.ph.preheader:                              ; preds = %._crit_edge.us.i217.2
   %xtraiter1029 = and i64 %indvars.iv65.i205305, 7 ; 3 uses
-  %12 = add i64 %indvar, -8
-  %i.vb = icmp ult i64 %12, 7
+  %i.vb = icmp ult i64 %9, 7
   br i1 %i.vb, label %scalar.ph.epil.preheader, label %scalar.ph.preheader.new
 
 scalar.ph.preheader.new:                          ; preds = %scalar.ph.preheader

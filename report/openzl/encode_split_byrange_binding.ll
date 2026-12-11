@@ -204,10 +204,10 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   %i.dw = add i64 %i.dp, -1
   %i.dx = mul i64 %i.dw, %i.ao
   %i.dy = tail call i64 @llvm.umax.i64(i64 %i.dx, i64 %.095.i47.i.i)
-  %.0149.i.i.i = select i1 %.not.i9.i.i, i64 %.095.i47.i.i, i64 %i.dy ; 7 uses
+  %.0149.i.i.i = select i1 %.not.i9.i.i, i64 %.095.i47.i.i, i64 %i.dy ; 6 uses
   %i.dz = add i64 %i.dp, 3
   %i.ea = mul i64 %i.dz, %i.ao
-  %i.eb = tail call i64 @llvm.umin.i64(i64 %i.ea, i64 range(i64 1, 0) %i.e) ; 8 uses
+  %i.eb = tail call i64 @llvm.umin.i64(i64 %i.ea, i64 range(i64 1, 0) %i.e) ; 7 uses
   %i.ec = add i64 %.095.i47.i.i, 1                ; 2 uses
   %.not168.i.i.i = icmp ugt i64 %i.eb, %i.ec
   br i1 %.not168.i.i.i, label %bb.s, label %bb.r
@@ -223,7 +223,7 @@ bb.s:                                             ; preds = %bb.q
   %i.eh = getelementptr i8, ptr %i.eg, i64 -1
   %i.ei = load i8, ptr %i.eh, align 1, !tbaa !36
   %i.ej = zext i8 %i.ei to i64                    ; 6 uses
-  %i.ek = add i64 %i.ef, -1                       ; 6 uses
+  %i.ek = add i64 %i.ef, -1                       ; 7 uses
   %i.el = getelementptr inbounds nuw [8 x i8], ptr %i.dh, i64 %i.ek
   store i64 %i.ej, ptr %i.el, align 8, !tbaa !13
   %i.em = getelementptr inbounds nuw [8 x i8], ptr %i.di, i64 %i.ek
@@ -336,9 +336,8 @@ bb.t:                                             ; preds = %._crit_edge28.i.i
   br i1 %.not.i.i, label %.lr.ph45.preheader.i.i, label %.lr.ph38.i.i.preheader
 
 .lr.ph38.i.i.preheader:                           ; preds = %.preheader.i.i
-  %.neg314 = add i64 %.0149.i.i.i, 1
   %xtraiter304 = and i64 %i.ef, 1
-  %i.gg = icmp eq i64 %i.eb, %.neg314
+  %i.gg = icmp eq i64 %i.ek, 0
   br i1 %i.gg, label %.lr.ph38.i.i.epil.preheader, label %.lr.ph38.i.i.preheader.new
 
 .lr.ph38.i.i.preheader.new:                       ; preds = %.lr.ph38.i.i.preheader
@@ -678,10 +677,10 @@ bb.au:                                            ; preds = %bb.at, %bb.as
   %i.kr = add i64 %i.kk, -1
   %i.ks = mul i64 %i.kr, %i.ao
   %i.kt = tail call i64 @llvm.umax.i64(i64 %i.ks, i64 %.095.i47.i41.i)
-  %.0149.i.i44.i = select i1 %.not.i9.i43.i, i64 %.095.i47.i41.i, i64 %i.kt ; 7 uses
+  %.0149.i.i44.i = select i1 %.not.i9.i43.i, i64 %.095.i47.i41.i, i64 %i.kt ; 6 uses
   %i.ku = add i64 %i.kk, 3
   %i.kv = mul i64 %i.ku, %i.ao
-  %i.kw = tail call i64 @llvm.umin.i64(i64 %i.kv, i64 range(i64 1, 0) %i.e) ; 8 uses
+  %i.kw = tail call i64 @llvm.umin.i64(i64 %i.kv, i64 range(i64 1, 0) %i.e) ; 7 uses
   %i.kx = add i64 %.095.i47.i41.i, 1              ; 2 uses
   %.not168.i.i45.i = icmp ugt i64 %i.kw, %i.kx
   br i1 %.not168.i.i45.i, label %bb.aw, label %bb.av
@@ -697,7 +696,7 @@ bb.aw:                                            ; preds = %bb.au
   %i.lc = getelementptr i8, ptr %i.lb, i64 -2
   %i.ld = load i16, ptr %i.lc, align 2, !tbaa !41
   %i.le = zext i16 %i.ld to i64                   ; 6 uses
-  %i.lf = add i64 %i.la, -1                       ; 6 uses
+  %i.lf = add i64 %i.la, -1                       ; 7 uses
   %i.lg = getelementptr inbounds nuw [8 x i8], ptr %i.kc, i64 %i.lf
   store i64 %i.le, ptr %i.lg, align 8, !tbaa !13
   %i.lh = getelementptr inbounds nuw [8 x i8], ptr %i.kd, i64 %i.lf
@@ -810,9 +809,8 @@ bb.ax:                                            ; preds = %._crit_edge28.i61.i
   br i1 %.not.i83.i, label %.lr.ph45.preheader.i62.i, label %.lr.ph38.i84.i.preheader
 
 .lr.ph38.i84.i.preheader:                         ; preds = %.preheader.i80.i
-  %.neg312 = add i64 %.0149.i.i44.i, 1
   %xtraiter285 = and i64 %i.la, 1
-  %i.nb = icmp eq i64 %i.kw, %.neg312
+  %i.nb = icmp eq i64 %i.lf, 0
   br i1 %i.nb, label %.lr.ph38.i84.i.epil.preheader, label %.lr.ph38.i84.i.preheader.new
 
 .lr.ph38.i84.i.preheader.new:                     ; preds = %.lr.ph38.i84.i.preheader
@@ -1152,10 +1150,10 @@ bb.by:                                            ; preds = %bb.bx, %bb.bw
   %i.rm = add i64 %i.rf, -1
   %i.rn = mul i64 %i.rm, %i.ao
   %i.ro = tail call i64 @llvm.umax.i64(i64 %i.rn, i64 %.095.i47.i116.i)
-  %.0149.i.i119.i = select i1 %.not.i9.i118.i, i64 %.095.i47.i116.i, i64 %i.ro ; 7 uses
+  %.0149.i.i119.i = select i1 %.not.i9.i118.i, i64 %.095.i47.i116.i, i64 %i.ro ; 6 uses
   %i.rp = add i64 %i.rf, 3
   %i.rq = mul i64 %i.rp, %i.ao
-  %i.rr = tail call i64 @llvm.umin.i64(i64 %i.rq, i64 range(i64 1, 0) %i.e) ; 8 uses
+  %i.rr = tail call i64 @llvm.umin.i64(i64 %i.rq, i64 range(i64 1, 0) %i.e) ; 7 uses
   %i.rs = add i64 %.095.i47.i116.i, 1             ; 2 uses
   %.not168.i.i120.i = icmp ugt i64 %i.rr, %i.rs
   br i1 %.not168.i.i120.i, label %bb.ca, label %bb.bz
@@ -1171,7 +1169,7 @@ bb.ca:                                            ; preds = %bb.by
   %i.rx = getelementptr i8, ptr %i.rw, i64 -4
   %i.ry = load i32, ptr %i.rx, align 4, !tbaa !42
   %i.rz = zext i32 %i.ry to i64                   ; 6 uses
-  %i.sa = add i64 %i.rv, -1                       ; 6 uses
+  %i.sa = add i64 %i.rv, -1                       ; 7 uses
   %i.sb = getelementptr inbounds nuw [8 x i8], ptr %i.qx, i64 %i.sa
   store i64 %i.rz, ptr %i.sb, align 8, !tbaa !13
   %i.sc = getelementptr inbounds nuw [8 x i8], ptr %i.qy, i64 %i.sa
@@ -1284,9 +1282,8 @@ bb.cb:                                            ; preds = %._crit_edge28.i136.
   br i1 %.not.i158.i, label %.lr.ph45.preheader.i137.i, label %.lr.ph38.i159.i.preheader
 
 .lr.ph38.i159.i.preheader:                        ; preds = %.preheader.i155.i
-  %.neg310 = add i64 %.0149.i.i119.i, 1
   %xtraiter266 = and i64 %i.rv, 1
-  %i.tw = icmp eq i64 %i.rr, %.neg310
+  %i.tw = icmp eq i64 %i.sa, 0
   br i1 %i.tw, label %.lr.ph38.i159.i.epil.preheader, label %.lr.ph38.i159.i.preheader.new
 
 .lr.ph38.i159.i.preheader.new:                    ; preds = %.lr.ph38.i159.i.preheader
@@ -1620,10 +1617,10 @@ bb.dc:                                            ; preds = %bb.db, %bb.da
   %i.yb = add i64 %i.xu, -1
   %i.yc = mul i64 %i.yb, %i.ao
   %i.yd = tail call i64 @llvm.umax.i64(i64 %i.yc, i64 %.095.i47.i191.i)
-  %.0149.i.i194.i = select i1 %.not.i9.i193.i, i64 %.095.i47.i191.i, i64 %i.yd ; 7 uses
+  %.0149.i.i194.i = select i1 %.not.i9.i193.i, i64 %.095.i47.i191.i, i64 %i.yd ; 6 uses
   %i.ye = add i64 %i.xu, 3
   %i.yf = mul i64 %i.ye, %i.ao
-  %i.yg = tail call i64 @llvm.umin.i64(i64 %i.yf, i64 range(i64 1, 0) %i.e) ; 8 uses
+  %i.yg = tail call i64 @llvm.umin.i64(i64 %i.yf, i64 range(i64 1, 0) %i.e) ; 7 uses
   %i.yh = add i64 %.095.i47.i191.i, 1             ; 2 uses
   %.not168.i.i195.i = icmp ugt i64 %i.yg, %i.yh
   br i1 %.not168.i.i195.i, label %bb.de, label %bb.dd
@@ -1638,7 +1635,7 @@ bb.de:                                            ; preds = %bb.dc
   %i.yl = getelementptr [8 x i8], ptr %i.bh, i64 %i.yg
   %i.ym = getelementptr i8, ptr %i.yl, i64 -8
   %i.yn = load i64, ptr %i.ym, align 8, !tbaa !13 ; 6 uses
-  %i.yo = add i64 %i.yk, -1                       ; 6 uses
+  %i.yo = add i64 %i.yk, -1                       ; 7 uses
   %i.yp = getelementptr inbounds nuw [8 x i8], ptr %i.xm, i64 %i.yo
   store i64 %i.yn, ptr %i.yp, align 8, !tbaa !13
   %i.yq = getelementptr inbounds nuw [8 x i8], ptr %i.xn, i64 %i.yo
@@ -1748,9 +1745,8 @@ bb.df:                                            ; preds = %._crit_edge28.i211.
   br i1 %.not.i233.i, label %.lr.ph45.preheader.i212.i, label %.lr.ph38.i234.i.preheader
 
 .lr.ph38.i234.i.preheader:                        ; preds = %.preheader.i230.i
-  %.neg = add i64 %.0149.i.i194.i, 1
   %xtraiter249 = and i64 %i.yk, 1
-  %i.aah = icmp eq i64 %i.yg, %.neg
+  %i.aah = icmp eq i64 %i.yo, 0
   br i1 %i.aah, label %.lr.ph38.i234.i.epil.preheader, label %.lr.ph38.i234.i.preheader.new
 
 .lr.ph38.i234.i.preheader.new:                    ; preds = %.lr.ph38.i234.i.preheader

@@ -2,8 +2,8 @@ Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchm
 inline.NumInlined: 5419
 inline.NumDeleted: 3300
 loop-unroll.NumCompletelyUnrolled: 17
-loop-unroll.NumRuntimeUnrolled: 6
-loop-unroll.NumUnrolled: 23
+loop-unroll.NumRuntimeUnrolled: 7
+loop-unroll.NumUnrolled: 24
 begin_hunk_0_@_ZN3g2o19StructureOnlySolverILi3EE4calcERSt6vectorIPNS_16OptimizableGraph6VertexESaIS5_EEii:bb.a
   %i.ik = getelementptr inbounds nuw i8, ptr %i.ij, i64 216
   %i.il = load ptr, ptr %i.ik, align 8
@@ -205,11 +205,11 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %.backedge
-  %indvar = phi i64 [ 0, %bb.a ], [ %indvar.next, %.backedge ] ; 3 uses
+  %indvar = phi i64 [ 0, %bb.a ], [ %indvar.next, %.backedge ] ; 4 uses
   %.0116447 = phi i64 [ 0, %bb.a ], [ %.pre-phi, %.backedge ] ; 22 uses
   %.0118446 = phi i8 [ 1, %bb.a ], [ %.3, %.backedge ] ; 6 uses
   %.0120445 = phi i1 [ false, %bb.a ], [ %.1121, %.backedge ] ; 2 uses
-  %i.p = sub i64 2, %indvar                       ; 3 uses
+  %i.p = sub i64 2, %indvar                       ; 4 uses
   %.idx.i.i.i.i.i = shl nuw nsw i64 %.0116447, 5
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 %.idx.i.i.i.i.i ; 4 uses
   %.not404 = icmp ne i64 %.0116447, 2             ; 4 uses
@@ -275,7 +275,7 @@ _ZNK5Eigen9DenseBaseINS_12CwiseUnaryOpINS_8internal13scalar_abs_opIdEEKNS_5Block
   br label %_ZNK5Eigen9DenseBaseINS_12CwiseUnaryOpINS_8internal13scalar_abs_opIdEEKNS_5BlockINS_8DiagonalINS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi0EEELin1ELi1ELb0EEEEEE8maxCoeffIlEEdPT_.exit
 
 _ZNK5Eigen9DenseBaseINS_12CwiseUnaryOpINS_8internal13scalar_abs_opIdEEKNS_5BlockINS_8DiagonalINS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi0EEELin1ELi1ELb0EEEEEE8maxCoeffIlEEdPT_.exit: ; preds = %_ZNK5Eigen9DenseBaseINS_12CwiseUnaryOpINS_8internal13scalar_abs_opIdEEKNS_5BlockINS_8DiagonalINS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi0EEELin1ELi1ELb0EEEEEE8maxCoeffIlEEdPT_.exit.unr-lcssa, %.lr.ph.i.i.i.i.epil.preheader
-  %.sroa.0.1.i.i.lcssa = phi i64 [ %.sroa.0.1.i.i.1, %_ZNK5Eigen9DenseBaseINS_12CwiseUnaryOpINS_8internal13scalar_abs_opIdEEKNS_5BlockINS_8DiagonalINS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi0EEELin1ELi1ELb0EEEEEE8maxCoeffIlEEdPT_.exit.unr-lcssa ], [ %.sroa.0.1.i.i.epil, %.lr.ph.i.i.i.i.epil.preheader ] ; 6 uses
+  %.sroa.0.1.i.i.lcssa = phi i64 [ %.sroa.0.1.i.i.1, %_ZNK5Eigen9DenseBaseINS_12CwiseUnaryOpINS_8internal13scalar_abs_opIdEEKNS_5BlockINS_8DiagonalINS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi0EEELin1ELi1ELb0EEEEEE8maxCoeffIlEEdPT_.exit.unr-lcssa ], [ %.sroa.0.1.i.i.epil, %.lr.ph.i.i.i.i.epil.preheader ] ; 8 uses
   %i.am = add nuw i64 %.sroa.0.1.i.i.lcssa, %.0116447 ; 6 uses
   %i.an = trunc i64 %i.am to i32
   %i.ao = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %.0116447
@@ -316,10 +316,10 @@ _ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi1ELi3ELb0
   %.idx.i.i.i.i = mul nuw nsw i64 %.0116447, 24   ; 6 uses
   %i.ay = getelementptr i8, ptr %0, i64 %.idx.i.i.i.i ; 2 uses
   %i.az = add i64 %i.am, 1                        ; 3 uses
-  %i.ba = getelementptr inbounds [8 x i8], ptr %i.ay, i64 %i.az ; 6 uses
+  %i.ba = getelementptr inbounds [8 x i8], ptr %i.ay, i64 %i.az ; 8 uses
   %.idx.i.i.i.i134 = mul i64 %i.am, 24            ; 2 uses
   %i.bb = getelementptr inbounds i8, ptr %0, i64 %.idx.i.i.i.i134
-  %i.bc = getelementptr inbounds [8 x i8], ptr %i.bb, i64 %i.az ; 5 uses
+  %i.bc = getelementptr inbounds [8 x i8], ptr %i.bb, i64 %i.az ; 7 uses
   %i.bd = ptrtoint ptr %i.ba to i64
   %i.be = lshr exact i64 %i.bd, 3
   %i.bf = and i64 %i.be, 1
@@ -351,7 +351,7 @@ _ZN5Eigen8internal31unaligned_dense_assignment_loopILb0EE3runINS0_31generic_dens
   %i.br = add i64 %i.bq, %i.bi
   %i.bs = sub i64 2, %i.br                        ; 3 uses
   %min.iters.check467 = icmp ult i64 %i.bs, 12
-  br i1 %min.iters.check467, label %.lr.ph.i17.i.i.i.i.i.i.preheader485, label %vector.memcheck
+  br i1 %min.iters.check467, label %middle.block477.a, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.i17.i.i.i.i.i.i.preheader
   %i.bt = shl i64 %i.bh, 3
@@ -377,7 +377,7 @@ vector.memcheck:                                  ; preds = %.lr.ph.i17.i.i.i.i.
   %bound0 = icmp ult ptr %i.ca, %i.cm
   %bound1 = icmp ult ptr %i.cj, %i.cc
   %found.conflict = and i1 %bound0, %bound1
-  br i1 %found.conflict, label %.lr.ph.i17.i.i.i.i.i.i.preheader485, label %vector.ph468
+  br i1 %found.conflict, label %middle.block477.a, label %vector.ph468
 
 vector.ph468:                                     ; preds = %vector.memcheck
   %n.vec469 = and i64 %i.bs, -4                   ; 3 uses
@@ -401,25 +401,53 @@ vector.body470:                                   ; preds = %vector.body470, %ve
   store <2 x double> %wide.load473, ptr %i.cs, align 8, !tbaa !101, !alias.scope !227
   %index.next476 = add nuw i64 %index471, 4       ; 2 uses
   %i.ct = icmp eq i64 %index.next476, %n.vec469
-  br i1 %i.ct, label %middle.block477.a, label %vector.body470, !llvm.loop !215
+  br i1 %i.ct, label %middle.block477, label %vector.body470, !llvm.loop !215
 
-middle.block477.a:                                ; preds = %vector.body470
-  %cmp.n478.a = icmp eq i64 %i.bs, %n.vec469
-  br i1 %cmp.n478.a, label %_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi3ELi1ELb1EEELin1ELi1ELb0EEEE4swapIS5_EEvRKNS0_IT_EE.exit, label %.lr.ph.i17.i.i.i.i.i.i.preheader485
+middle.block477:                                  ; preds = %vector.body470
+  %cmp.n478 = icmp eq i64 %i.bs, %n.vec469
+  br i1 %cmp.n478, label %_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi3ELi1ELb1EEELin1ELi1ELb0EEEE4swapIS5_EEvRKNS0_IT_EE.exit, label %middle.block477.a
 
-.lr.ph.i17.i.i.i.i.i.i.preheader485:              ; preds = %vector.memcheck, %.lr.ph.i17.i.i.i.i.i.i.preheader, %middle.block477.a
-  %.05.i18.i.i.i.i.i.i.ph = phi i64 [ %i.bj, %vector.memcheck ], [ %i.bj, %.lr.ph.i17.i.i.i.i.i.i.preheader ], [ %i.cn, %middle.block477.a ]
-  br label %.lr.ph.i17.i.i.i.i.i.i
+middle.block477.a:                                ; preds = %vector.memcheck, %.lr.ph.i17.i.i.i.i.i.i.preheader, %middle.block477
+  %.05.i18.i.i.i.i.i.i.ph = phi i64 [ %i.bj, %vector.memcheck ], [ %i.bj, %.lr.ph.i17.i.i.i.i.i.i.preheader ], [ %i.cn, %middle.block477 ] ; 6 uses
+  %9 = add i64 %.05.i18.i.i.i.i.i.i.ph, %.sroa.0.1.i.i.lcssa
+  %10 = sub i64 %i.p, %9
+  %11 = add i64 %indvar, %.05.i18.i.i.i.i.i.i.ph
+  %12 = add i64 %11, %.sroa.0.1.i.i.lcssa
+  %xtraiter489 = and i64 %10, 1
+  %cmp.n478.a = icmp eq i64 %xtraiter489, 0
+  br i1 %cmp.n478.a, label %.lr.ph.i17.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i17.i.i.i.i.i.i.preheader485
 
-.lr.ph.i17.i.i.i.i.i.i:                           ; preds = %.lr.ph.i17.i.i.i.i.i.i.preheader485, %.lr.ph.i17.i.i.i.i.i.i
-  %.05.i18.i.i.i.i.i.i = phi i64 [ %i.cy, %.lr.ph.i17.i.i.i.i.i.i ], [ %.05.i18.i.i.i.i.i.i.ph, %.lr.ph.i17.i.i.i.i.i.i.preheader485 ] ; 3 uses
-  %i.cu = getelementptr inbounds [8 x i8], ptr %i.ba, i64 %.05.i18.i.i.i.i.i.i ; 2 uses
-  %i.cv = getelementptr inbounds [8 x i8], ptr %i.bc, i64 %.05.i18.i.i.i.i.i.i ; 2 uses
+.lr.ph.i17.i.i.i.i.i.i.preheader485:              ; preds = %middle.block477.a
+  %13 = getelementptr inbounds [8 x i8], ptr %i.ba, i64 %.05.i18.i.i.i.i.i.i.ph ; 2 uses
+  %14 = getelementptr inbounds [8 x i8], ptr %i.bc, i64 %.05.i18.i.i.i.i.i.i.ph ; 2 uses
+  %15 = load double, ptr %13, align 8, !tbaa !101
+  %16 = load double, ptr %14, align 8, !tbaa !101
+  store double %16, ptr %13, align 8, !tbaa !101
+  store double %15, ptr %14, align 8, !tbaa !101
+  %17 = add nsw i64 %.05.i18.i.i.i.i.i.i.ph, 1
+  br label %.lr.ph.i17.i.i.i.i.i.i.prol.loopexit
+
+.lr.ph.i17.i.i.i.i.i.i.prol.loopexit:             ; preds = %.lr.ph.i17.i.i.i.i.i.i.preheader485, %middle.block477.a
+  %.05.i18.i.i.i.i.i.i.unr = phi i64 [ %.05.i18.i.i.i.i.i.i.ph, %middle.block477.a ], [ %17, %.lr.ph.i17.i.i.i.i.i.i.preheader485 ]
+  %18 = icmp eq i64 %12, 1
+  br i1 %18, label %_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi3ELi1ELb1EEELin1ELi1ELb0EEEE4swapIS5_EEvRKNS0_IT_EE.exit, label %.lr.ph.i17.i.i.i.i.i.i
+
+.lr.ph.i17.i.i.i.i.i.i:                           ; preds = %.lr.ph.i17.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i17.i.i.i.i.i.i
+  %.05.i18.i.i.i.i.i.i = phi i64 [ %i.cy, %.lr.ph.i17.i.i.i.i.i.i ], [ %.05.i18.i.i.i.i.i.i.unr, %.lr.ph.i17.i.i.i.i.i.i.prol.loopexit ] ; 4 uses
+  %19 = getelementptr inbounds [8 x i8], ptr %i.ba, i64 %.05.i18.i.i.i.i.i.i ; 2 uses
+  %20 = getelementptr inbounds [8 x i8], ptr %i.bc, i64 %.05.i18.i.i.i.i.i.i ; 2 uses
+  %21 = load double, ptr %19, align 8, !tbaa !101
+  %22 = load double, ptr %20, align 8, !tbaa !101
+  store double %22, ptr %19, align 8, !tbaa !101
+  store double %21, ptr %20, align 8, !tbaa !101
+  %23 = add nsw i64 %.05.i18.i.i.i.i.i.i, 1       ; 2 uses
+  %i.cu = getelementptr inbounds [8 x i8], ptr %i.ba, i64 %23 ; 2 uses
+  %i.cv = getelementptr inbounds [8 x i8], ptr %i.bc, i64 %23 ; 2 uses
   %i.cw = load double, ptr %i.cu, align 8, !tbaa !101
   %i.cx = load double, ptr %i.cv, align 8, !tbaa !101
   store double %i.cx, ptr %i.cu, align 8, !tbaa !101
   store double %i.cw, ptr %i.cv, align 8, !tbaa !101
-  %i.cy = add nsw i64 %.05.i18.i.i.i.i.i.i, 1     ; 2 uses
+  %i.cy = add nsw i64 %.05.i18.i.i.i.i.i.i, 2     ; 2 uses
   %exitcond.not.i19.i.i.i.i.i.i = icmp eq i64 %i.cy, %i.ap
   br i1 %exitcond.not.i19.i.i.i.i.i.i, label %_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi3ELi1ELb1EEELin1ELi1ELb0EEEE4swapIS5_EEvRKNS0_IT_EE.exit, label %.lr.ph.i17.i.i.i.i.i.i, !llvm.loop !216
 
@@ -435,7 +463,7 @@ middle.block477.a:                                ; preds = %vector.body470
   %i.de = icmp slt i64 %i.dd, %i.bj
   br i1 %i.de, label %.lr.ph.i.i.i.i.i.i135, label %._crit_edge.i.i.i.i.i.i, !llvm.loop !217
 
-_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi3ELi1ELb1EEELin1ELi1ELb0EEEE4swapIS5_EEvRKNS0_IT_EE.exit: ; preds = %.lr.ph.i17.i.i.i.i.i.i, %middle.block477.a, %._crit_edge.i.i.i.i.i.i
+_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELi3ELi1ELb1EEELin1ELi1ELb0EEEE4swapIS5_EEvRKNS0_IT_EE.exit: ; preds = %.lr.ph.i17.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i17.i.i.i.i.i.i, %middle.block477, %._crit_edge.i.i.i.i.i.i
   %i.df = getelementptr i8, ptr %i.aq, i64 %.idx.i.i.i.i ; 2 uses
   %i.dg = getelementptr i8, ptr %i.ar, i64 %.idx.i.i.i.i134 ; 2 uses
   %i.dh = load double, ptr %i.df, align 8, !tbaa !101

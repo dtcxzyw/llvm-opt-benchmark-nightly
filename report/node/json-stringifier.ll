@@ -205,7 +205,7 @@ _ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6Tagged
 
 bb.cm:                                            ; preds = %.backedge1200, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit
   %.020.i = phi i32 [ 0, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit ], [ %.121.i.lcssa, %.backedge1200 ] ; 3 uses
-  %.019.i = phi i32 [ %.sroa.speculated486, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit ], [ %.sroa.speculated479, %.backedge1200 ] ; 4 uses
+  %.019.i = phi i32 [ %.sroa.speculated486, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit ], [ %.sroa.speculated479, %.backedge1200 ] ; 3 uses
   %i.tn = icmp ult i32 %.020.i, %.019.i
   br i1 %i.tn, label %.lr.ph936, label %._crit_edge937
 
@@ -482,12 +482,12 @@ _ZN2v88internal15JsonStringifier7NewLineEv.exit11.i: ; preds = %bb.di, %_ZN2v88i
   br label %.loopexit
 
 .loopexit:                                        ; preds = %_ZN2v88internal15JsonStringifier6AppendIctEEvT_.exit.i.2, %bb.dd, %_ZN2v88internal15JsonStringifier6AppendIchEEvT_.exit.i.2, %bb.cz, %_ZN2v88internal15JsonStringifier7NewLineEv.exit11.i, %bb.cv, %bb.cu
-  %i.xz = add i32 %.121.i934, 1                   ; 2 uses
-  %exitcond1000.not = icmp eq i32 %i.xz, %.019.i
-  br i1 %exitcond1000.not, label %._crit_edge937, label %.lr.ph936, !llvm.loop !5
+  %i.xz = add nuw i32 %.121.i934, 1               ; 3 uses
+  %6 = icmp ult i32 %i.xz, %.019.i
+  br i1 %6, label %.lr.ph936, label %._crit_edge937, !llvm.loop !5
 
 ._crit_edge937:                                   ; preds = %.loopexit, %bb.cm
-  %.121.i.lcssa = phi i32 [ %.020.i, %bb.cm ], [ %.019.i, %.loopexit ] ; 2 uses
+  %.121.i.lcssa = phi i32 [ %.020.i, %bb.cm ], [ %i.xz, %.loopexit ] ; 2 uses
   %.not.i85 = icmp ult i32 %.121.i.lcssa, %i.sl
   br i1 %.not.i85, label %bb.dj, label %_ZN2v88internal15JsonStringifier37SerializeFixedArrayWithInterruptCheckILNS0_12ElementsKindE0EEENS1_6ResultENS0_12DirectHandleINS0_7JSArrayEEEjPj.exit.thread.thread
 
@@ -890,7 +890,7 @@ _ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6Tagged
 
 bb.gb:                                            ; preds = %.backedge1208, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit304
   %.020.i111 = phi i32 [ 0, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit304 ], [ %.121.i114.lcssa, %.backedge1208 ] ; 3 uses
-  %.019.i112 = phi i32 [ %.sroa.speculated578, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit304 ], [ %.sroa.speculated571, %.backedge1208 ] ; 4 uses
+  %.019.i112 = phi i32 [ %.sroa.speculated578, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit304 ], [ %.sroa.speculated571, %.backedge1208 ] ; 3 uses
   %i.ark = icmp ult i32 %.020.i111, %.019.i112
   br i1 %i.ark, label %.lr.ph, label %._crit_edge
 
@@ -1164,12 +1164,12 @@ _ZN2v88internal15JsonStringifier7NewLineEv.exit8.i: ; preds = %bb.gx, %_ZN2v88in
   br label %.loopexit877
 
 .loopexit877:                                     ; preds = %_ZN2v88internal15JsonStringifier6AppendIctEEvT_.exit.i206.2, %bb.gs, %_ZN2v88internal15JsonStringifier6AppendIchEEvT_.exit.i211.2, %bb.go, %_ZN2v88internal15JsonStringifier7NewLineEv.exit8.i, %bb.gk, %bb.gj
-  %i.avr = add i32 %.121.i114888, 1               ; 2 uses
-  %exitcond.not = icmp eq i32 %i.avr, %.019.i112
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !11
+  %i.avr = add nuw i32 %.121.i114888, 1           ; 3 uses
+  %7 = icmp ult i32 %i.avr, %.019.i112
+  br i1 %7, label %.lr.ph, label %._crit_edge, !llvm.loop !11
 
 ._crit_edge:                                      ; preds = %.loopexit877, %bb.gb
-  %.121.i114.lcssa = phi i32 [ %.020.i111, %bb.gb ], [ %.019.i112, %.loopexit877 ] ; 2 uses
+  %.121.i114.lcssa = phi i32 [ %.020.i111, %bb.gb ], [ %i.avr, %.loopexit877 ] ; 2 uses
   %.not.i116 = icmp ult i32 %.121.i114.lcssa, %i.aqi
   br i1 %.not.i116, label %bb.gy, label %_ZN2v88internal15JsonStringifier37SerializeFixedArrayWithInterruptCheckILNS0_12ElementsKindE0EEENS1_6ResultENS0_12DirectHandleINS0_7JSArrayEEEjPj.exit.thread.thread
 
@@ -1572,7 +1572,7 @@ _ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6Tagged
 
 bb.ga:                                            ; preds = %.backedge1436, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit
   %.020.i = phi i32 [ 0, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit ], [ %.121.i.lcssa, %.backedge1436 ] ; 3 uses
-  %.019.i = phi i32 [ %.sroa.speculated651, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit ], [ %.sroa.speculated644, %.backedge1436 ] ; 4 uses
+  %.019.i = phi i32 [ %.sroa.speculated651, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit ], [ %.sroa.speculated644, %.backedge1436 ] ; 3 uses
   %i.anw = icmp ult i32 %.020.i, %.019.i
   br i1 %i.anw, label %.lr.ph1171, label %._crit_edge1172
 
@@ -1849,12 +1849,12 @@ _ZN2v88internal15JsonStringifier7NewLineEv.exit11.i: ; preds = %bb.gw, %_ZN2v88i
   br label %.loopexit
 
 .loopexit:                                        ; preds = %_ZN2v88internal15JsonStringifier6AppendIctEEvT_.exit.i.2, %bb.gr, %_ZN2v88internal15JsonStringifier6AppendIchEEvT_.exit.i.2, %bb.gn, %_ZN2v88internal15JsonStringifier7NewLineEv.exit11.i, %bb.gj, %bb.gi
-  %i.asi = add i32 %.121.i1169, 1                 ; 2 uses
-  %exitcond1235.not = icmp eq i32 %i.asi, %.019.i
-  br i1 %exitcond1235.not, label %._crit_edge1172, label %.lr.ph1171, !llvm.loop !5
+  %i.asi = add nuw i32 %.121.i1169, 1             ; 3 uses
+  %15 = icmp ult i32 %i.asi, %.019.i
+  br i1 %15, label %.lr.ph1171, label %._crit_edge1172, !llvm.loop !5
 
 ._crit_edge1172:                                  ; preds = %.loopexit, %bb.ga
-  %.121.i.lcssa = phi i32 [ %.020.i, %bb.ga ], [ %.019.i, %.loopexit ] ; 2 uses
+  %.121.i.lcssa = phi i32 [ %.020.i, %bb.ga ], [ %i.asi, %.loopexit ] ; 2 uses
   %.not.i105 = icmp ult i32 %.121.i.lcssa, %i.amv
   br i1 %.not.i105, label %bb.gx, label %_ZN2v88internal15JsonStringifier37SerializeFixedArrayWithInterruptCheckILNS0_12ElementsKindE0EEENS1_6ResultENS0_12DirectHandleINS0_7JSArrayEEEjPj.exit.thread.thread
 
@@ -2257,7 +2257,7 @@ _ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6Tagged
 
 bb.jp:                                            ; preds = %.backedge1444, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit465
   %.020.i131 = phi i32 [ 0, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit465 ], [ %.121.i134.lcssa, %.backedge1444 ] ; 3 uses
-  %.019.i132 = phi i32 [ %.sroa.speculated743, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit465 ], [ %.sroa.speculated736, %.backedge1444 ] ; 4 uses
+  %.019.i132 = phi i32 [ %.sroa.speculated743, %_ZN2v88internal12_GLOBAL__N_123CanFastSerializeJSArrayEPNS0_7IsolateENS0_6TaggedINS0_7JSArrayEEE.exit465 ], [ %.sroa.speculated736, %.backedge1444 ] ; 3 uses
   %i.blp = icmp ult i32 %.020.i131, %.019.i132
   br i1 %i.blp, label %.lr.ph, label %._crit_edge
 
@@ -2531,12 +2531,12 @@ _ZN2v88internal15JsonStringifier7NewLineEv.exit8.i: ; preds = %bb.kl, %_ZN2v88in
   br label %.loopexit1112
 
 .loopexit1112:                                    ; preds = %_ZN2v88internal15JsonStringifier6AppendIctEEvT_.exit.i226.2, %bb.kg, %_ZN2v88internal15JsonStringifier6AppendIchEEvT_.exit.i231.2, %bb.kc, %_ZN2v88internal15JsonStringifier7NewLineEv.exit8.i, %bb.jy, %bb.jx
-  %i.bpw = add i32 %.121.i1341123, 1              ; 2 uses
-  %exitcond.not = icmp eq i32 %i.bpw, %.019.i132
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !11
+  %i.bpw = add nuw i32 %.121.i1341123, 1          ; 3 uses
+  %16 = icmp ult i32 %i.bpw, %.019.i132
+  br i1 %16, label %.lr.ph, label %._crit_edge, !llvm.loop !11
 
 ._crit_edge:                                      ; preds = %.loopexit1112, %bb.jp
-  %.121.i134.lcssa = phi i32 [ %.020.i131, %bb.jp ], [ %.019.i132, %.loopexit1112 ] ; 2 uses
+  %.121.i134.lcssa = phi i32 [ %.020.i131, %bb.jp ], [ %i.bpw, %.loopexit1112 ] ; 2 uses
   %.not.i136 = icmp ult i32 %.121.i134.lcssa, %i.bko
   br i1 %.not.i136, label %bb.km, label %_ZN2v88internal15JsonStringifier37SerializeFixedArrayWithInterruptCheckILNS0_12ElementsKindE0EEENS1_6ResultENS0_12DirectHandleINS0_7JSArrayEEEjPj.exit.thread.thread
 

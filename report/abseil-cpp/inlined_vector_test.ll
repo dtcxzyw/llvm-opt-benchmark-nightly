@@ -205,7 +205,8 @@ bb.c:                                             ; preds = %_ZNSt6vectorIiSaIiE
 bb.d:                                             ; preds = %.preheader, %_ZNSt6vectorIiSaIiEED2Ev.exit852
   %indvars.iv9137 = phi i64 [ 2, %.preheader ], [ %indvars.iv.next9138, %_ZNSt6vectorIiSaIiEED2Ev.exit852 ] ; 2 uses
   %indvars.iv = phi i64 [ 1, %.preheader ], [ %indvars.iv.next, %_ZNSt6vectorIiSaIiEED2Ev.exit852 ] ; 2 uses
-  %.0605593 = phi i64 [ 0, %.preheader ], [ %i.fy, %_ZNSt6vectorIiSaIiEED2Ev.exit852 ] ; 78 uses
+  %.0605593 = phi i64 [ 0, %.preheader ], [ %i.fy, %_ZNSt6vectorIiSaIiEED2Ev.exit852 ] ; 75 uses
+  %66 = add nsw i64 %.0605593, -1                 ; 4 uses
   br i1 %.not.i, label %_ZN12_GLOBAL__N_14FillIN4absl12lts_2026052613InlinedVectorIiLm8ESaIiEEEEEvPT_mi.exit.thread, label %.lr.ph.i
 
 _ZN12_GLOBAL__N_14FillIN4absl12lts_2026052613InlinedVectorIiLm8ESaIiEEEEEvPT_mi.exit.thread: ; preds = %bb.d
@@ -532,6 +533,7 @@ middle.block14035:                                ; preds = %vector.body14029
 .lr.ph.i.i47.i.preheader14094:                    ; preds = %.lr.ph.i.i47.i.preheader, %middle.block14035
   %.ph14095 = phi ptr [ %i.fu, %.lr.ph.i.i47.i.preheader ], [ %i.gj, %middle.block14035 ] ; 2 uses
   %.012.i.i49.i.ph = phi i64 [ 0, %.lr.ph.i.i47.i.preheader ], [ %n.vec14028, %middle.block14035 ] ; 3 uses
+  %67 = sub i64 %66, %.012.i.i49.i.ph
   %xtraiter = and i64 %.0605593, 3                ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i47.i.prol.loopexit, label %.lr.ph.i.i47.i.prol
@@ -553,9 +555,8 @@ middle.block14035:                                ; preds = %vector.body14029
   %.lcssa.unr = phi ptr [ poison, %.lr.ph.i.i47.i.preheader14094 ], [ %i.gs, %.lr.ph.i.i47.i.prol ]
   %.unr = phi ptr [ %.ph14095, %.lr.ph.i.i47.i.preheader14094 ], [ %i.gs, %.lr.ph.i.i47.i.prol ]
   %.012.i.i49.i.unr = phi i64 [ %.012.i.i49.i.ph, %.lr.ph.i.i47.i.preheader14094 ], [ %i.gt, %.lr.ph.i.i47.i.prol ]
-  %66 = sub nsw i64 %.012.i.i49.i.ph, %.0605593
-  %67 = icmp ugt i64 %66, -4
-  br i1 %67, label %_ZN4absl12lts_2026052623inlined_vector_internal23ConstructionTransactionISaIiEE9ConstructINS1_20IteratorValueAdapterIS3_St13move_iteratorIPiEEEEEvS8_RT_m.exit52.i, label %.lr.ph.i.i47.i
+  %68 = icmp ult i64 %67, 3
+  br i1 %68, label %_ZN4absl12lts_2026052623inlined_vector_internal23ConstructionTransactionISaIiEE9ConstructINS1_20IteratorValueAdapterIS3_St13move_iteratorIPiEEEEEvS8_RT_m.exit52.i, label %.lr.ph.i.i47.i
 
 .lr.ph.i.i47.i:                                   ; preds = %.lr.ph.i.i47.i.prol.loopexit, %.lr.ph.i.i47.i
   %i.gu = phi ptr [ %i.hj, %.lr.ph.i.i47.i ], [ %.unr, %.lr.ph.i.i47.i.prol.loopexit ] ; 5 uses
@@ -958,6 +959,7 @@ middle.block13955:                                ; preds = %vector.body13949
 .lr.ph.i.i47.i894.preheader14084:                 ; preds = %.lr.ph.i.i47.i894.preheader, %middle.block13955
   %.ph14085 = phi ptr [ %i.sz, %.lr.ph.i.i47.i894.preheader ], [ %i.tq, %middle.block13955 ] ; 2 uses
   %.012.i.i.i.ph = phi i64 [ 0, %.lr.ph.i.i47.i894.preheader ], [ %n.vec13948, %middle.block13955 ] ; 3 uses
+  %69 = sub i64 %66, %.012.i.i.i.ph
   %xtraiter16364 = and i64 %.0605593, 3           ; 2 uses
   %lcmp.mod16365.not = icmp eq i64 %xtraiter16364, 0
   br i1 %lcmp.mod16365.not, label %.lr.ph.i.i47.i894.prol.loopexit, label %.lr.ph.i.i47.i894.prol
@@ -979,9 +981,8 @@ middle.block13955:                                ; preds = %vector.body13949
   %.lcssa14176.unr = phi ptr [ poison, %.lr.ph.i.i47.i894.preheader14084 ], [ %i.tz, %.lr.ph.i.i47.i894.prol ]
   %.unr16367 = phi ptr [ %.ph14085, %.lr.ph.i.i47.i894.preheader14084 ], [ %i.tz, %.lr.ph.i.i47.i894.prol ]
   %.012.i.i.i.unr = phi i64 [ %.012.i.i.i.ph, %.lr.ph.i.i47.i894.preheader14084 ], [ %i.ua, %.lr.ph.i.i47.i894.prol ]
-  %68 = sub nsw i64 %.012.i.i.i.ph, %.0605593
-  %69 = icmp ugt i64 %68, -4
-  br i1 %69, label %_ZN4absl12lts_2026052623inlined_vector_internal23ConstructionTransactionISaIiEE9ConstructINS1_20IteratorValueAdapterIS3_St13move_iteratorIPiEEEEEvS8_RT_m.exit.i, label %.lr.ph.i.i47.i894
+  %70 = icmp ult i64 %69, 3
+  br i1 %70, label %_ZN4absl12lts_2026052623inlined_vector_internal23ConstructionTransactionISaIiEE9ConstructINS1_20IteratorValueAdapterIS3_St13move_iteratorIPiEEEEEvS8_RT_m.exit.i, label %.lr.ph.i.i47.i894
 
 .lr.ph.i.i47.i894:                                ; preds = %.lr.ph.i.i47.i894.prol.loopexit, %.lr.ph.i.i47.i894
   %i.ub = phi ptr [ %i.uq, %.lr.ph.i.i47.i894 ], [ %.unr16367, %.lr.ph.i.i47.i894.prol.loopexit ] ; 5 uses
@@ -1384,6 +1385,7 @@ middle.block13879:                                ; preds = %vector.body13873
 .lr.ph.i.i47.i936.preheader14070:                 ; preds = %.lr.ph.i.i47.i936.preheader, %middle.block13879
   %.ph14071 = phi ptr [ %i.aeq, %.lr.ph.i.i47.i936.preheader ], [ %i.afg, %middle.block13879 ] ; 2 uses
   %.012.i.i.i937.ph = phi i64 [ 0, %.lr.ph.i.i47.i936.preheader ], [ %n.vec13872, %middle.block13879 ] ; 3 uses
+  %71 = sub i64 %66, %.012.i.i.i937.ph
   %xtraiter16384 = and i64 %.0605593, 3           ; 2 uses
   %lcmp.mod16385.not = icmp eq i64 %xtraiter16384, 0
   br i1 %lcmp.mod16385.not, label %.lr.ph.i.i47.i936.prol.loopexit, label %.lr.ph.i.i47.i936.prol
@@ -1405,9 +1407,8 @@ middle.block13879:                                ; preds = %vector.body13873
   %.lcssa14178.unr = phi ptr [ poison, %.lr.ph.i.i47.i936.preheader14070 ], [ %i.afp, %.lr.ph.i.i47.i936.prol ]
   %.unr16387 = phi ptr [ %.ph14071, %.lr.ph.i.i47.i936.preheader14070 ], [ %i.afp, %.lr.ph.i.i47.i936.prol ]
   %.012.i.i.i937.unr = phi i64 [ %.012.i.i.i937.ph, %.lr.ph.i.i47.i936.preheader14070 ], [ %i.afq, %.lr.ph.i.i47.i936.prol ]
-  %70 = sub nsw i64 %.012.i.i.i937.ph, %.0605593
-  %71 = icmp ugt i64 %70, -4
-  br i1 %71, label %_ZN4absl12lts_2026052623inlined_vector_internal23ConstructionTransactionISaIiEE9ConstructINS1_20IteratorValueAdapterIS3_St13move_iteratorIPiEEEEEvS8_RT_m.exit.i938, label %.lr.ph.i.i47.i936
+  %72 = icmp ult i64 %71, 3
+  br i1 %72, label %_ZN4absl12lts_2026052623inlined_vector_internal23ConstructionTransactionISaIiEE9ConstructINS1_20IteratorValueAdapterIS3_St13move_iteratorIPiEEEEEvS8_RT_m.exit.i938, label %.lr.ph.i.i47.i936
 
 .lr.ph.i.i47.i936:                                ; preds = %.lr.ph.i.i47.i936.prol.loopexit, %.lr.ph.i.i47.i936
   %i.afr = phi ptr [ %i.agg, %.lr.ph.i.i47.i936 ], [ %.unr16387, %.lr.ph.i.i47.i936.prol.loopexit ] ; 5 uses
@@ -1810,6 +1811,7 @@ middle.block13790:                                ; preds = %vector.body13784
 .lr.ph.i.i47.i1106.preheader14053:                ; preds = %.lr.ph.i.i47.i1106.preheader, %middle.block13790
   %.ph14054 = phi ptr [ %i.brf, %.lr.ph.i.i47.i1106.preheader ], [ %i.brw, %middle.block13790 ] ; 2 uses
   %.012.i.i.i1107.ph = phi i64 [ 0, %.lr.ph.i.i47.i1106.preheader ], [ %n.vec13783, %middle.block13790 ] ; 3 uses
+  %73 = sub i64 %66, %.012.i.i.i1107.ph
   %xtraiter16402 = and i64 %.0605593, 3           ; 2 uses
   %lcmp.mod16403.not = icmp eq i64 %xtraiter16402, 0
   br i1 %lcmp.mod16403.not, label %.lr.ph.i.i47.i1106.prol.loopexit, label %.lr.ph.i.i47.i1106.prol
@@ -1831,9 +1833,8 @@ middle.block13790:                                ; preds = %vector.body13784
   %.lcssa14193.unr = phi ptr [ poison, %.lr.ph.i.i47.i1106.preheader14053 ], [ %i.bsf, %.lr.ph.i.i47.i1106.prol ]
   %.unr16405 = phi ptr [ %.ph14054, %.lr.ph.i.i47.i1106.preheader14053 ], [ %i.bsf, %.lr.ph.i.i47.i1106.prol ]
   %.012.i.i.i1107.unr = phi i64 [ %.012.i.i.i1107.ph, %.lr.ph.i.i47.i1106.preheader14053 ], [ %i.bsg, %.lr.ph.i.i47.i1106.prol ]
-  %72 = sub nsw i64 %.012.i.i.i1107.ph, %.0605593
-  %73 = icmp ugt i64 %72, -4
-  br i1 %73, label %_ZN4absl12lts_2026052623inlined_vector_internal23ConstructionTransactionISaIiEE9ConstructINS1_20IteratorValueAdapterIS3_St13move_iteratorIPiEEEEEvS8_RT_m.exit.i1109, label %.lr.ph.i.i47.i1106
+  %74 = icmp ult i64 %73, 3
+  br i1 %74, label %_ZN4absl12lts_2026052623inlined_vector_internal23ConstructionTransactionISaIiEE9ConstructINS1_20IteratorValueAdapterIS3_St13move_iteratorIPiEEEEEvS8_RT_m.exit.i1109, label %.lr.ph.i.i47.i1106
 
 .lr.ph.i.i47.i1106:                               ; preds = %.lr.ph.i.i47.i1106.prol.loopexit, %.lr.ph.i.i47.i1106
   %i.bsh = phi ptr [ %i.bsw, %.lr.ph.i.i47.i1106 ], [ %.unr16405, %.lr.ph.i.i47.i1106.prol.loopexit ] ; 5 uses

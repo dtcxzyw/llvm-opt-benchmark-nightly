@@ -205,10 +205,10 @@ bb.dk:                                            ; preds = %bb.dj, %Abc_TtNot.e
 
 bb.dl:                                            ; preds = %bb.ea, %.lr.ph307.i
   %i.xf = phi i32 [ %i.wx, %.lr.ph307.i ], [ %i.aej, %bb.ea ]
-  %indvars.iv367.i = phi i64 [ %i.xc, %.lr.ph307.i ], [ %indvars.iv.next368.i, %bb.ea ] ; 5 uses
+  %indvars.iv367.i = phi i64 [ %i.xc, %.lr.ph307.i ], [ %indvars.iv.next368.i, %bb.ea ] ; 6 uses
   %i.xg = load i32, ptr %i.fq, align 4, !tbaa !167
   %i.xh = load i32, ptr %i.fi, align 8, !tbaa !166
-  %i.xi = trunc nsw i64 %indvars.iv367.i to i32   ; 2 uses
+  %i.xi = trunc nsw i64 %indvars.iv367.i to i32
   %i.xj = sub nsw i32 %i.xi, %i.xh
   %i.xk = mul nsw i32 %i.xj, %i.xg                ; 2 uses
   %i.xl = load i32, ptr %i.fo, align 8, !tbaa !51 ; 2 uses
@@ -568,8 +568,7 @@ bb.dy:                                            ; preds = %Exa8_KissatAddClaus
   %i.acp = phi i32 [ %i.abm, %.preheader257.i ], [ %i.acm, %.loopexit.i ]
   %i.acq = phi i32 [ %i.abn, %.preheader257.i ], [ %i.acm, %.loopexit.i ]
   %indvars.iv.next361.i = add nsw i64 %indvars.iv360.i, 1 ; 2 uses
-  %lftr.wideiv.i = trunc i64 %indvars.iv.next361.i to i32
-  %exitcond363.not.i = icmp eq i32 %lftr.wideiv.i, %i.xi
+  %exitcond363.not.i = icmp eq i64 %indvars.iv.next361.i, %indvars.iv367.i
   br i1 %exitcond363.not.i, label %.loopexit263.loopexit.i, label %.preheader257.i, !llvm.loop !102
 
 .loopexit263.loopexit.i:                          ; preds = %._crit_edge300.i

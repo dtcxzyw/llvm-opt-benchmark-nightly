@@ -205,14 +205,14 @@ bb.c:                                             ; preds = %.lr.ph1971, %.loope
   %.012861969 = phi ptr [ %2, %.lr.ph1971 ], [ %.3, %.loopexit1677 ] ; 13 uses
   %.012911968 = phi ptr [ %1, %.lr.ph1971 ], [ %.31294, %.loopexit1677 ] ; 9 uses
   %.012981967 = phi ptr [ %1, %.lr.ph1971 ], [ %.31301, %.loopexit1677 ] ; 17 uses
-  %i.bk = ptrtoint ptr %.012981967 to i64         ; 5 uses
+  %i.bk = ptrtoint ptr %.012981967 to i64         ; 6 uses
   %i.bl = ptrtoint ptr %.012911968 to i64         ; 5 uses
   %i.bm = sub i64 %i.bk, %i.bl                    ; 17 uses
   %i.bn = trunc i64 %i.bm to i32                  ; 8 uses
   %i.bo = load ptr, ptr %i.r, align 8, !tbaa !41  ; 11 uses
   %i.bp = load ptr, ptr %i.s, align 8, !tbaa !24  ; 29 uses
-  %i.bq = load i32, ptr %i.t, align 8, !tbaa !25  ; 33 uses
-  %i.br = ptrtoint ptr %i.bp to i64               ; 6 uses
+  %i.bq = load i32, ptr %i.t, align 8, !tbaa !25  ; 34 uses
+  %i.br = ptrtoint ptr %i.bp to i64               ; 7 uses
   %i.bs = sub i64 %i.bk, %i.br                    ; 2 uses
   %i.bt = trunc i64 %i.bs to i32
   %i.bu = add i32 %i.bq, %i.bt                    ; 10 uses
@@ -615,12 +615,18 @@ LZ4HC_sequencePrice.exit933:                      ; preds = %LZ4HC_literalsPrice
   %i.zg = getelementptr inbounds nuw i8, ptr %i.bo, i64 262152 ; 2 uses
   %i.zh = getelementptr inbounds nuw i8, ptr %i.bo, i64 262168 ; 2 uses
   %i.zi = getelementptr inbounds nuw i8, ptr %i.bo, i64 131072 ; 2 uses
+  %11 = add i32 %i.bq, 1
+  %12 = trunc i64 %i.bk to i32
+  %13 = add i32 %11, %12
+  %14 = trunc i64 %i.br to i32
+  %15 = sub i32 %13, %14
   %.not.i11332677 = icmp slt i64 %i.cd, 4
   %.not.i12122718 = icmp slt i64 %i.cd, 4
   br label %bb.dc
 
 bb.dc:                                            ; preds = %.lr.ph1926, %.loopexit
   %indvars.iv2148 = phi i64 [ 1, %.lr.ph1926 ], [ %indvars.iv.next2149, %.loopexit ] ; 12 uses
+  %indvars.iv2139 = phi i32 [ %15, %.lr.ph1926 ], [ %indvars.iv.next2140, %.loopexit ] ; 3 uses
   %.03751925 = phi i32 [ %.sroa.0162.4.extract.trunc, %.lr.ph1926 ], [ %.4379.ph, %.loopexit ] ; 13 uses
   %i.zj = getelementptr inbounds nuw i8, ptr %.012981967, i64 %indvars.iv2148 ; 21 uses
   %i.zk = icmp ugt ptr %i.zj, %i.k
@@ -651,7 +657,7 @@ bb.dh:                                            ; preds = %bb.de, %bb.df
   %i.zt = ptrtoint ptr %i.zj to i64
   %i.zu = sub i64 %i.zt, %i.br                    ; 2 uses
   %i.zv = trunc i64 %i.zu to i32
-  %i.zw = add i32 %i.bq, %i.zv                    ; 10 uses
+  %i.zw = add i32 %i.bq, %i.zv                    ; 9 uses
   %i.zx = icmp ugt i32 %i.bw, %i.zw               ; 2 uses
   %i.zy = add i32 %i.zw, -65535
   %i.zz = select i1 %i.zx, i32 %i.bv, i32 %i.zy   ; 5 uses
@@ -662,7 +668,7 @@ bb.dh:                                            ; preds = %bb.de, %bb.df
 
 .lr.ph1805.preheader:                             ; preds = %bb.dh
   %i.aac = zext i32 %i.aaa to i64                 ; 6 uses
-  %i.aad = zext i32 %i.zw to i64                  ; 3 uses
+  %i.aad = zext i32 %indvars.iv2139 to i64        ; 3 uses
   %i.aae = sub nsw i64 %i.aad, %i.aac
   %xtraiter2928 = and i64 %i.aae, 1
   %lcmp.mod2929.not = icmp eq i64 %xtraiter2928, 0
@@ -726,8 +732,8 @@ bb.dh:                                            ; preds = %bb.de, %bb.df
   store i16 %i.abk, ptr %i.abm, align 2, !tbaa !39
   store i32 %i.abh, ptr %i.abf, align 4, !tbaa !28
   %indvars.iv.next2130.1 = add nuw nsw i64 %indvars.iv2129, 2 ; 2 uses
-  %11 = icmp samesign ult i64 %indvars.iv.next2130.1, %i.aad
-  br i1 %11, label %.lr.ph1805, label %LZ4HC_Insert.exit.i.i451.loopexit, !llvm.loop !1
+  %exitcond2135.not.1 = icmp eq i64 %indvars.iv.next2130.1, %i.aad
+  br i1 %exitcond2135.not.1, label %LZ4HC_Insert.exit.i.i451.loopexit, label %.lr.ph1805, !llvm.loop !1
 
 LZ4HC_Insert.exit.i.i451.loopexit:                ; preds = %.lr.ph1805, %.lr.ph1805.prol.loopexit
   %.val953.pre = load i32, ptr %i.zj, align 1, !tbaa !27
@@ -1130,7 +1136,7 @@ bb.gv:                                            ; preds = %bb.dg
   %i.arc = ptrtoint ptr %i.zj to i64
   %i.ard = sub i64 %i.arc, %i.br                  ; 2 uses
   %i.are = trunc i64 %i.ard to i32
-  %i.arf = add i32 %i.bq, %i.are                  ; 10 uses
+  %i.arf = add i32 %i.bq, %i.are                  ; 9 uses
   %i.arg = icmp ugt i32 %i.bw, %i.arf             ; 2 uses
   %i.arh = add i32 %i.arf, -65535
   %i.ari = select i1 %i.arg, i32 %i.bv, i32 %i.arh ; 5 uses
@@ -1141,7 +1147,7 @@ bb.gv:                                            ; preds = %bb.dg
 
 .lr.ph1861.preheader:                             ; preds = %bb.gv
   %i.arl = zext i32 %i.arj to i64                 ; 6 uses
-  %i.arm = zext i32 %i.arf to i64                 ; 3 uses
+  %i.arm = zext i32 %indvars.iv2139 to i64        ; 3 uses
   %i.arn = sub nsw i64 %i.arm, %i.arl
   %xtraiter2930 = and i64 %i.arn, 1
   %lcmp.mod2931.not = icmp eq i64 %xtraiter2930, 0
@@ -1205,8 +1211,8 @@ bb.gv:                                            ; preds = %bb.dg
   store i16 %i.ast, ptr %i.asv, align 2, !tbaa !39
   store i32 %i.asq, ptr %i.aso, align 4, !tbaa !28
   %indvars.iv.next2133.1 = add nuw nsw i64 %indvars.iv2132, 2 ; 2 uses
-  %12 = icmp samesign ult i64 %indvars.iv.next2133.1, %i.arm
-  br i1 %12, label %.lr.ph1861, label %LZ4HC_Insert.exit.i.i.loopexit, !llvm.loop !1
+  %exitcond2142.not.1 = icmp eq i64 %indvars.iv.next2133.1, %i.arm
+  br i1 %exitcond2142.not.1, label %LZ4HC_Insert.exit.i.i.loopexit, label %.lr.ph1861, !llvm.loop !1
 
 LZ4HC_Insert.exit.i.i.loopexit:                   ; preds = %.lr.ph1861, %.lr.ph1861.prol.loopexit
   %.val956.pre = load i32, ptr %i.zj, align 1, !tbaa !27
@@ -1609,6 +1615,7 @@ bb.li:                                            ; preds = %bb.kj
   %indvars.iv.next2149 = add nuw nsw i64 %indvars.iv2148, 1 ; 2 uses
   %i.boc = zext nneg i32 %.4379.ph to i64
   %i.bod = icmp samesign ult i64 %indvars.iv.next2149, %i.boc
+  %indvars.iv.next2140 = add i32 %indvars.iv2139, 1
   br i1 %i.bod, label %bb.dc, label %.thread1566, !llvm.loop !97
 
 .thread1566:                                      ; preds = %.loopexit, %bb.dc

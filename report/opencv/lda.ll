@@ -204,9 +204,9 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.g = load ptr, ptr %i.f, align 8              ; 23 uses
   %i.h = zext nneg i32 %i.a to i64                ; 3 uses
-  %i.i = add nsw i64 %i.h, -1                     ; 12 uses
+  %i.i = add nsw i64 %i.h, -1                     ; 10 uses
   %wide.trip.count264 = zext nneg i32 %i.b to i64
-  %wide.trip.count = zext nneg i32 %i.a to i64    ; 9 uses
+  %wide.trip.count = zext nneg i32 %i.a to i64    ; 7 uses
   %wide.trip.count248 = zext nneg i32 %i.a to i64 ; 2 uses
   %wide.trip.count261 = zext nneg i32 %i.a to i64 ; 2 uses
   %i.j = shl nuw nsw i64 %wide.trip.count, 3      ; 2 uses
@@ -219,15 +219,13 @@ bb.a:
   br label %.preheader167
 
 .preheader167:                                    ; preds = %.preheader167.lr.ph, %._crit_edge.thread
-  %indvar = phi i64 [ 0, %.preheader167.lr.ph ], [ %indvar.next, %._crit_edge.thread ] ; 7 uses
-  %indvars.iv = phi i64 [ 1, %.preheader167.lr.ph ], [ %indvars.iv.next, %._crit_edge.thread ] ; 29 uses
+  %indvar = phi i64 [ 0, %.preheader167.lr.ph ], [ %indvar.next, %._crit_edge.thread ] ; 6 uses
+  %indvars.iv = phi i64 [ 1, %.preheader167.lr.ph ], [ %indvars.iv.next, %._crit_edge.thread ] ; 28 uses
   %smin338 = tail call i64 @llvm.smin.i64(i64 %indvars.iv, i64 %i.i) ; 2 uses
-  %i.o = sub i64 %wide.trip.count, %smin338
-  %1 = sub i64 %i.i, %indvar
-  %smin = tail call i64 @llvm.smin.i64(i64 %indvars.iv, i64 %i.i) ; 2 uses
-  %i.p = sub i64 %wide.trip.count, %smin          ; 2 uses
-  %2 = xor i64 %smin, -1
-  %3 = add i64 %2, %wide.trip.count               ; 2 uses
+  %i.o = sub i64 %wide.trip.count, %smin338       ; 3 uses
+  %1 = xor i64 %smin338, -1
+  %2 = add i64 %1, %wide.trip.count               ; 3 uses
+  %i.p = sub i64 %i.i, %indvar                    ; 2 uses
   %i.q = sub i64 %i.k, %indvar
   %i.r = shl nuw nsw i64 %indvar, 3
   %i.s = add nuw i64 %i.r, 8                      ; 2 uses
@@ -236,8 +234,7 @@ bb.a:
   br i1 %.not.not151168, label %.lr.ph.preheader, label %._crit_edge.thread
 
 .lr.ph.preheader:                                 ; preds = %.preheader167
-  %4 = sub i64 %i.i, %indvar
-  %xtraiter = and i64 %4, 3                       ; 2 uses
+  %xtraiter = and i64 %i.p, 3                     ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.prol.loopexit, label %.lr.ph.prol
 
@@ -283,7 +280,7 @@ bb.a:
   br i1 %i.ae, label %.lr.ph174.preheader, label %._crit_edge.thread
 
 .lr.ph174.preheader:                              ; preds = %._crit_edge
-  %xtraiter325 = and i64 %i.p, 1
+  %xtraiter325 = and i64 %i.o, 1
   %lcmp.mod326.not = icmp eq i64 %xtraiter325, 0
   br i1 %lcmp.mod326.not, label %.lr.ph174.prol.loopexit, label %.lr.ph174.prol
 
@@ -301,7 +298,7 @@ bb.a:
   %indvars.iv234.unr = phi i64 [ %i.i, %.lr.ph174.preheader ], [ %indvars.iv.next235.prol, %.lr.ph174.prol ]
   %.0143172.unr = phi double [ 0.000000e+00, %.lr.ph174.preheader ], [ %i.ak, %.lr.ph174.prol ]
   %.lcssa322.unr = phi double [ poison, %.lr.ph174.preheader ], [ %i.ak, %.lr.ph174.prol ]
-  %i.al = icmp eq i64 %3, 0
+  %i.al = icmp eq i64 %2, 0
   br i1 %i.al, label %.preheader164.lr.ph, label %.lr.ph174
 
 .lr.ph:                                           ; preds = %.lr.ph.prol.loopexit, %.lr.ph
@@ -354,10 +351,10 @@ bb.a:
   %i.bx = tail call double @llvm.fmuladd.f64(double %i.bw, double %.0141, double %.lcssa322) ; 2 uses
   %i.by = fsub double %i.bt, %.0141
   store double %i.by, ptr %i.bs, align 8, !tbaa !52
-  %xtraiter328 = and i64 %i.p, 3                  ; 2 uses
+  %xtraiter328 = and i64 %i.o, 3                  ; 2 uses
   %lcmp.mod329.not = icmp eq i64 %xtraiter328, 0
-  %i.bz = icmp ult i64 %3, 3
-  %xtraiter333 = and i64 %1, 1
+  %i.bz = icmp ult i64 %2, 3
+  %xtraiter333 = and i64 %i.p, 1
   %lcmp.mod334.not = icmp eq i64 %xtraiter333, 0
   %i.ca = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %indvars.iv
   %i.cb = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %indvars.iv
@@ -482,8 +479,7 @@ bb.a:
 .lr.ph190.preheader:                              ; preds = %._crit_edge185
   %xtraiter339 = and i64 %i.o, 3                  ; 2 uses
   %lcmp.mod340.not = icmp eq i64 %xtraiter339, 0
-  %5 = sub i64 %smin338, %wide.trip.count
-  %6 = icmp ugt i64 %5, -4
+  %3 = icmp ult i64 %2, 3
   %i.ej = sub i64 %i.i, %indvar                   ; 3 uses
   %min.iters.check = icmp ult i64 %i.ej, 4
   %n.vec = and i64 %i.ej, -4                      ; 3 uses
@@ -538,7 +534,7 @@ bb.a:
   %indvars.iv250.unr = phi i64 [ %i.i, %.lr.ph190 ], [ %indvars.iv.next251.prol, %.prol.preheader336 ]
   %.0135188.unr = phi double [ 0.000000e+00, %.lr.ph190 ], [ %i.ff, %.prol.preheader336 ]
   %.lcssa324.unr = phi double [ poison, %.lr.ph190 ], [ %i.ff, %.prol.preheader336 ]
-  br i1 %6, label %.lr.ph194, label %.lr.ph190.new
+  br i1 %3, label %.lr.ph194, label %.lr.ph190.new
 
 ._crit_edge198:                                   ; preds = %._crit_edge195
   %i.fg = load double, ptr %i.bs, align 8, !tbaa !52

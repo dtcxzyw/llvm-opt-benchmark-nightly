@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %.lr.ph18, %._crit_e
   %. = tail call i32 @llvm.smax.i32(i32 %i.d, i32 %i.f) ; 3 uses
   %i.g = add nsw i32 %., 1
   %i.h = sdiv i32 %i.g, 2                         ; 6 uses
-  %i.i = shl nsw i32 %i.h, 1                      ; 9 uses
+  %i.i = shl nsw i32 %i.h, 1                      ; 10 uses
   %i.j = or disjoint i32 %i.i, 1                  ; 2 uses
   %i.k = sext i32 %i.j to i64                     ; 5 uses
   %i.l = tail call noalias ptr @av_calloc(i64 noundef %i.k, i64 noundef 8) #14 ; 8 uses
@@ -244,13 +244,14 @@ bb.c:                                             ; preds = %bb.b
   %i.ad = getelementptr inbounds nuw i8, ptr %i.c, i64 56
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !74
   %smax = tail call i32 @llvm.smax.i32(i32 %i.h, i32 1) ; 2 uses
-  %wide.trip.count.a = zext nneg i32 %smax to i64 ; 3 uses
+  %wide.trip.count = zext nneg i32 %smax to i64   ; 3 uses
+  %wide.trip.count.a = zext nneg i32 %i.i to i64  ; 3 uses
   %unroll_iter = zext nneg i32 %i.i to i64
   br label %.lr.ph.preheader.i
 
 .lr.ph11:                                         ; preds = %.lr.ph.i.epil
   %i.af = getelementptr inbounds nuw i8, ptr %i.c, i64 56
-  %wide.trip.count.i118 = zext nneg i32 %i.i to i64 ; 5 uses
+  %wide.trip.count.i118 = zext nneg i32 %i.i to i64 ; 2 uses
   %i.ag = shl nuw nsw i64 %wide.trip.count.i118, 3
   %i.ah = add nsw i32 %i.i, -1
   %i.ai = sext i32 %i.ah to i64
@@ -320,18 +321,18 @@ bb.c:                                             ; preds = %bb.b
   %i.bv = extractelement <2 x double> %i.bu, i64 0
   store double %i.bv, ptr %i.br, align 8, !tbaa !68
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count.a
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %.lr.ph11, label %.lr.ph.preheader.i, !llvm.loop !208
 
 ._crit_edge:                                      ; preds = %biquad_process.exit125
   %i.bw = getelementptr inbounds nuw i8, ptr %i.m, i64 8
   %i.bx = getelementptr inbounds nuw i8, ptr %i.l, i64 8 ; 6 uses
   %i.by = zext nneg i32 %i.i to i64               ; 32 uses
-  %i.bz = add nsw i64 %wide.trip.count.i118, -2
-  %xtraiter106 = and i64 %wide.trip.count.i118, 2 ; 2 uses
+  %i.bz = add nsw i64 %wide.trip.count.a, -2
+  %xtraiter106 = and i64 %wide.trip.count.a, 2    ; 2 uses
   %i.ca = add nsw i32 %i.i, -1
   %i.cb = icmp ult i32 %i.ca, 3
-  %unroll_iter110 = and i64 %wide.trip.count.i118, 2147483644
+  %unroll_iter110 = and i64 %wide.trip.count.a, 2147483644
   %lcmp.mod108.not = icmp eq i64 %xtraiter106, 0
   %lcmp.mod109 = icmp ne i64 %xtraiter106, 0
   br label %.preheader113.i
@@ -734,12 +735,12 @@ solve.exit:                                       ; preds = %._crit_edge129.i
   store double %i.in, ptr %i.io, align 8, !tbaa !75
   %i.ip = getelementptr inbounds nuw i8, ptr %i.c, i64 56
   %i.iq = load ptr, ptr %i.ip, align 8, !tbaa !74 ; 3 uses
-  %xtraiter127 = and i64 %wide.trip.count.a, 1
+  %xtraiter127 = and i64 %wide.trip.count, 1
   %i.ir = icmp slt i32 %., 3
   br i1 %i.ir, label %.epil.preheader126, label %solve.exit.new
 
 solve.exit.new:                                   ; preds = %solve.exit
-  %unroll_iter131 = and i64 %wide.trip.count.a, 1073741822
+  %unroll_iter131 = and i64 %wide.trip.count, 1073741822
   br label %bb.h
 
 .lr.ph.i119.preheader:                            ; preds = %biquad_process.exit125, %.lr.ph11

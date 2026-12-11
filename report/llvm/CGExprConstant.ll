@@ -205,7 +205,7 @@ _ZNK12_GLOBAL__N_129ConstantAggregateBuilderUtils7getSizeEPN4llvm4TypeE.exit.i: 
   %.fca.0.extract.i.i6 = extractvalue { i64, i8 } %i.jp, 0 ; 15 uses
   %i.jr = load i32, ptr %i.bg, align 4
   %i.js = and i32 %i.jr, 268435455                ; 4 uses
-  %i.jt = zext nneg i32 %i.js to i64              ; 9 uses
+  %i.jt = zext nneg i32 %i.js to i64              ; 8 uses
   %i.ju = load ptr, ptr %i.d, align 8, !tbaa !456 ; 6 uses
   %i.jv = getelementptr inbounds nuw i8, ptr %i.ju, i64 %.idx.i ; 4 uses
   %i.jw = getelementptr inbounds nuw i8, ptr %i.ju, i64 %i.ai ; 2 uses
@@ -256,7 +256,7 @@ bb.ae:                                            ; preds = %.lr.ph.i.i.i66.1.i
   %i.kn = load i32, ptr %i.e, align 8, !tbaa !457 ; 3 uses
   %i.ko = zext i32 %i.kn to i64                   ; 3 uses
   %i.kp = icmp samesign eq i64 %i.aj, %i.ko
-  %i.kq = add nsw i64 %i.jt, -1                   ; 10 uses
+  %i.kq = add nsw i64 %i.jt, -1                   ; 12 uses
   %i.kr = add nuw nsw i64 %i.kq, %i.ko            ; 3 uses
   %i.ks = load i32, ptr %i.l, align 4, !tbaa !481
   %i.kt = zext i32 %i.ks to i64
@@ -278,14 +278,13 @@ bb.ag:                                            ; preds = %bb.af
   %.pre-phi.i.i.i.i.i81.i = phi i64 [ %i.aj, %bb.af ], [ %.pre25.i.i.i.i.i.i, %bb.ag ]
   %i.kv = phi i32 [ %i.kn, %bb.af ], [ %.pre.i.i.i.i.i83.i, %bb.ag ]
   %i.kw = getelementptr inbounds nuw [8 x i8], ptr %.pre107.i.i.i.i.i, i64 %.pre-phi.i.i.i.i.i81.i ; 2 uses
-  %3 = add nsw i64 %i.jt, -1                      ; 2 uses
-  %xtraiter284 = and i64 %3, 3                    ; 3 uses
+  %xtraiter284 = and i64 %i.kq, 3                 ; 3 uses
   %i.kx = add nsw i32 %i.js, -2
   %i.ky = icmp ult i32 %i.kx, 3
   br i1 %i.ky, label %.lr.ph.i.i.i.i.i.i.i.i.i82.i.epil.preheader, label %.lr.ph.i.i.i.i.preheader.i.i.i.i.i.i.new
 
 .lr.ph.i.i.i.i.preheader.i.i.i.i.i.i.new:         ; preds = %.lr.ph.i.i.i.i.preheader.i.i.i.i.i.i
-  %unroll_iter287 = and i64 %3, -4
+  %unroll_iter287 = and i64 %i.kq, -4
   br label %.lr.ph.i.i.i.i.i.i.i.i.i82.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i82.i:                     ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i82.i, %.lr.ph.i.i.i.i.preheader.i.i.i.i.i.i.new
@@ -688,7 +687,7 @@ bb.ci:                                            ; preds = %.lr.ph.i.i.i150.1.i
   br label %"_ZN12_GLOBAL__N_17replaceIN4llvm11SmallVectorIPNS1_8ConstantELj32EEENS1_14iterator_rangeINS1_15mapped_iteratorINS1_6detail15SafeIntIteratorImLb0EEEZNS_24ConstantAggregateBuilder5splitEmN5clang9CharUnitsEE3$_3S4_EEEEEEvRT_mmT0_.exit.i"
 
 "_ZN12_GLOBAL__N_17replaceIN4llvm11SmallVectorIPNS1_8ConstantELj32EEENS1_14iterator_rangeINS1_15mapped_iteratorINS1_6detail15SafeIntIteratorImLb0EEEZNS_24ConstantAggregateBuilder5splitEmN5clang9CharUnitsEE3$_3S4_EEEEEEvRT_mmT0_.exit.i": ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i166.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i182.i, %"_ZN12_GLOBAL__N_17replaceIN4llvm11SmallVectorIPNS1_8ConstantELj32EEENS1_14iterator_rangeINS1_15mapped_iteratorINS1_6detail15SafeIntIteratorImLb0EEEZNS_24ConstantAggregateBuilder5splitEmN5clang9CharUnitsEE3$_3S4_EEEEEEvRT_mmT0_.exit.i.sink.split", %._crit_edge.i.i.i.i180.i, %_ZSt13move_backwardIPPN4llvm8ConstantES3_ET0_T_S5_S4_.exit.i.i.i.i165.i
-  %i.zr = call noundef i64 @_ZNK4llvm22ConstantDataSequential14getNumElementsEv(ptr noundef nonnull align 8 dereferenceable(40) %i.ba) #22 ; 12 uses
+  %i.zr = call noundef i64 @_ZNK4llvm22ConstantDataSequential14getNumElementsEv(ptr noundef nonnull align 8 dereferenceable(40) %i.ba) #22 ; 11 uses
   %i.zs = load ptr, ptr %i.d, align 8, !tbaa !456 ; 6 uses
   %i.zt = getelementptr inbounds nuw i8, ptr %i.zs, i64 %.idx.i ; 4 uses
   %i.zu = getelementptr inbounds nuw i8, ptr %i.zs, i64 %i.ai ; 2 uses
@@ -739,7 +738,7 @@ bb.cm:                                            ; preds = %.lr.ph.i.i.i213.1.i
   %i.aal = load i32, ptr %i.e, align 8, !tbaa !457 ; 3 uses
   %i.aam = zext i32 %i.aal to i64                 ; 3 uses
   %i.aan = icmp samesign eq i64 %i.aj, %i.aam
-  %i.aao = add i64 %i.zr, -1                      ; 10 uses
+  %i.aao = add i64 %i.zr, -1                      ; 12 uses
   %i.aap = add i64 %i.aao, %i.aam                 ; 3 uses
   %i.aaq = load i32, ptr %i.l, align 4, !tbaa !481
   %i.aar = zext i32 %i.aaq to i64
@@ -761,14 +760,13 @@ bb.co:                                            ; preds = %bb.cn
   %.pre-phi.i.i.i.i.i267.i = phi i64 [ %i.aj, %bb.cn ], [ %.pre25.i.i.i.i.i275.i, %bb.co ]
   %i.aat = phi i32 [ %i.aal, %bb.cn ], [ %.pre.i.i.i.i.i274.i, %bb.co ]
   %i.aau = getelementptr inbounds nuw [8 x i8], ptr %.pre107.i.i.i.i266.i, i64 %.pre-phi.i.i.i.i.i267.i ; 2 uses
-  %4 = add i64 %i.zr, -1                          ; 2 uses
   %i.aav = add i64 %i.zr, -2
-  %xtraiter300 = and i64 %4, 3                    ; 3 uses
+  %xtraiter300 = and i64 %i.aao, 3                ; 3 uses
   %i.aaw = icmp ult i64 %i.aav, 3
   br i1 %i.aaw, label %.lr.ph.i.i.i.i.i.i.i.i.i268.i.epil.preheader, label %.lr.ph.i.i.i.i.preheader.i.i.i.i.i265.i.new
 
 .lr.ph.i.i.i.i.preheader.i.i.i.i.i265.i.new:      ; preds = %.lr.ph.i.i.i.i.preheader.i.i.i.i.i265.i
-  %unroll_iter304 = and i64 %4, -4
+  %unroll_iter304 = and i64 %i.aao, -4
   br label %.lr.ph.i.i.i.i.i.i.i.i.i268.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i268.i:                    ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i268.i, %.lr.ph.i.i.i.i.preheader.i.i.i.i.i265.i.new

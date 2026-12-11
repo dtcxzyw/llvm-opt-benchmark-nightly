@@ -205,13 +205,12 @@ bb.c:                                             ; preds = %_ZNSt6vectorIfSaIfE
           to label %bb.y unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .preheader246:                                    ; preds = %vector.body442, %_ZNSt6vectorIfSaIfEED2Ev.exit211
-  %indvar = phi i64 [ %indvar.next, %_ZNSt6vectorIfSaIfEED2Ev.exit211 ], [ 0, %vector.body442 ] ; 5 uses
+  %indvar = phi i64 [ %indvar.next, %_ZNSt6vectorIfSaIfEED2Ev.exit211 ], [ 0, %vector.body442 ] ; 4 uses
   %indvars.iv302 = phi i64 [ %indvars.iv.next303, %_ZNSt6vectorIfSaIfEED2Ev.exit211 ], [ 128, %vector.body442 ] ; 20 uses
   %.0179282 = phi float [ %.1, %_ZNSt6vectorIfSaIfEED2Ev.exit211 ], [ f0x7F7FFFFF, %vector.body442 ] ; 2 uses
   %.0180281 = phi i32 [ %.1181, %_ZNSt6vectorIfSaIfEED2Ev.exit211 ], [ 128, %vector.body442 ]
-  %4 = add i64 %indvar, 127
   %i.bj = sub i64 0, %indvar
-  %i.bk = add i64 %indvar, 127
+  %i.bk = add i64 %indvar, 127                    ; 2 uses
   %i.bl = shl nuw nsw i64 %indvars.iv302, 2       ; 5 uses
   %i.bm = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.bl) #39
           to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 13 uses
@@ -614,7 +613,7 @@ bb.o:                                             ; preds = %._crit_edge354, %bb
   %i.is = getelementptr inbounds nuw i8, ptr %i.dp, i64 508 ; 6 uses
   %.promoted270 = load float, ptr %i.is, align 4, !tbaa !167 ; 2 uses
   %i.it = sub i64 %indvars.iv302, %.pre-phi
-  %i.iu = sub i64 %4, %.pre-phi
+  %i.iu = sub i64 %i.bk, %.pre-phi
   %xtraiter479 = and i64 %i.it, 3                 ; 2 uses
   %lcmp.mod480.not = icmp eq i64 %xtraiter479, 0
   br i1 %lcmp.mod480.not, label %.prol.loopexit478, label %.prol.preheader477

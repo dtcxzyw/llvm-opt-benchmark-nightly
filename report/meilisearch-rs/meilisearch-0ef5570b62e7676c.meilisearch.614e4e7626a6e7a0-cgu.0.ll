@@ -205,7 +205,7 @@ bb.z:                                             ; preds = %.lr.ph, %.loopexit
   %.sroa.0.0 = phi float [ 0.000000e+00, %.lr.ph ], [ %i.nc, %.loopexit ]
   %.sroa.7.0 = phi float [ 0.000000e+00, %.lr.ph ], [ %i.pl, %.loopexit ]
   %.sroa.030.175 = phi i64 [ 1, %.lr.ph ], [ %.sroa.030.1, %.loopexit ] ; 3 uses
-  %.sroa.030.074 = phi i64 [ 0, %.lr.ph ], [ %.sroa.030.175, %.loopexit ] ; 12 uses
+  %.sroa.030.074 = phi i64 [ 0, %.lr.ph ], [ %.sroa.030.175, %.loopexit ] ; 11 uses
   %i.by = add nuw i64 %i.bq, %.sroa.030.074       ; 3 uses
   %i.bz = icmp ult i64 %i.by, %3
   br i1 %i.bz, label %bb.cf, label %.invoke296
@@ -261,7 +261,7 @@ bb.ad:                                            ; preds = %bb.ac
   br label %bb.af
 
 .invoke296:                                       ; preds = %bb.cl, %bb.ch, %bb.cj, %bb.cg, %bb.z, %bb.af, %bb.ar, %.lr.ph90, %bb.bf, %bb.bh, %bb.bj, %bb.bl, %bb.bn, %bb.bp, %bb.br, %bb.bt, %bb.bv, %bb.bx, %bb.bz, %bb.cb, %bb.cd, %bb.ax, %bb.aw, %bb.ao, %bb.an, %bb.am, %bb.ac, %bb.ce
-  %i.da = phi i64 [ %i.js, %bb.bx ], [ %i.cn, %bb.ac ], [ %.sroa.036.077, %bb.af ], [ %i.cm, %bb.am ], [ %i.em, %bb.an ], [ %i.cm, %bb.ao ], [ %i.jy, %bb.bz ], [ %i.fv, %bb.aw ], [ %i.fv, %bb.ax ], [ 13, %bb.ce ], [ %i.kk, %bb.cd ], [ %i.ke, %bb.cb ], [ %i.fb, %bb.ar ], [ %i.d, %.lr.ph90 ], [ %i.gl, %bb.bf ], [ %i.hw, %bb.bh ], [ %i.ic, %bb.bj ], [ %i.ii, %bb.bl ], [ %i.io, %bb.bn ], [ %i.iu, %bb.bp ], [ %i.ja, %bb.br ], [ %i.jg, %bb.bt ], [ %i.jm, %bb.bv ], [ %i.nd, %bb.cl ], [ %i.by, %bb.z ], [ %.sroa.030.074, %bb.cg ], [ %.sroa.030.074, %bb.ch ], [ %i.nd, %bb.cj ]
+  %i.da = phi i64 [ %i.js, %bb.bx ], [ %i.cn, %bb.ac ], [ %.sroa.036.077, %bb.af ], [ %i.cm, %bb.am ], [ %i.em, %bb.an ], [ %i.cm, %bb.ao ], [ %i.jy, %bb.bz ], [ %i.fv, %bb.aw ], [ %i.fv, %bb.ax ], [ 13, %bb.ce ], [ %i.kk, %bb.cd ], [ %i.ke, %bb.cb ], [ %i.fb, %bb.ar ], [ %i.d, %.lr.ph90 ], [ %i.gl, %bb.bf ], [ %i.hw, %bb.bh ], [ %i.ic, %bb.bj ], [ %i.ii, %bb.bl ], [ %i.io, %bb.bn ], [ %i.iu, %bb.bp ], [ %i.ja, %bb.br ], [ %i.jg, %bb.bt ], [ %i.jm, %bb.bv ], [ %i.nd, %bb.cl ], [ %i.by, %bb.z ], [ 13, %bb.cg ], [ %.sroa.030.074, %bb.ch ], [ %i.nd, %bb.cj ]
   %i.db = phi i64 [ 26, %bb.bx ], [ %.val116, %bb.ac ], [ %i.ax, %bb.af ], [ %.val116, %bb.am ], [ %.val124, %bb.an ], [ %.val124, %bb.ao ], [ 26, %bb.bz ], [ %.val120, %bb.aw ], [ %.val110, %bb.ax ], [ 13, %bb.ce ], [ 26, %bb.cd ], [ 26, %bb.cb ], [ %i.ax, %bb.ar ], [ 26, %.lr.ph90 ], [ 26, %bb.bf ], [ 26, %bb.bh ], [ 26, %bb.bj ], [ 26, %bb.bl ], [ 26, %bb.bn ], [ 26, %bb.bp ], [ 26, %bb.br ], [ 26, %bb.bt ], [ 26, %bb.bv ], [ 26, %bb.cl ], [ %3, %bb.z ], [ 13, %bb.cg ], [ %i.ax, %bb.ch ], [ %i.ax, %bb.cj ]
   %i.dc = phi ptr [ @2004, %bb.bx ], [ @1987, %bb.ac ], [ @1988, %bb.af ], [ @1993, %bb.am ], [ @1994, %bb.an ], [ @1995, %bb.ao ], [ @2004, %bb.bz ], [ @2001, %bb.aw ], [ @2002, %bb.ax ], [ @2005, %bb.ce ], [ @2004, %bb.cd ], [ @2004, %bb.cb ], [ @1996, %bb.ar ], [ @2004, %.lr.ph90 ], [ @2004, %bb.bf ], [ @2004, %bb.bh ], [ @2004, %bb.bj ], [ @2004, %bb.bl ], [ @2004, %bb.bn ], [ @2004, %bb.bp ], [ @2004, %bb.br ], [ @2004, %bb.bt ], [ @2004, %bb.bv ], [ @2010, %bb.cl ], [ @2006, %bb.z ], [ @2007, %bb.cg ], [ @2008, %bb.ch ], [ @2008, %bb.cj ]
   invoke void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef %i.da, i64 noundef %i.db, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.dc) #43
@@ -664,7 +664,7 @@ bb.cl:                                            ; preds = %middle.block
   %i.pl = fadd float %.sroa.7.0, %i.pk            ; 2 uses
   %i.pm = icmp ult i64 %.sroa.030.175, %i.d       ; 2 uses
   %i.pn = zext i1 %i.pm to i64
-  %.sroa.030.1 = add nuw i64 %.sroa.030.175, %i.pn
+  %.sroa.030.1 = add nuw nsw i64 %.sroa.030.175, %i.pn
   br i1 %i.pm, label %bb.z, label %._crit_edge
 
 bb.cm:                                            ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h1e0b43146c957e5eE.exit.i.i.i", %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp

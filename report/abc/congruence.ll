@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %.loopexit734.i.i, %
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.j, %bb.h
-  %indvar = phi i64 [ %indvar.next, %bb.j ], [ 0, %bb.h ] ; 21 uses
+  %indvar = phi i64 [ %indvar.next, %bb.j ], [ 0, %bb.h ] ; 18 uses
   %.0490.pn.i.i = phi ptr [ %.0539.i.i, %bb.j ], [ %.0490782.i.i, %bb.h ] ; 2 uses
   %.0539.i.i = getelementptr inbounds nuw i8, ptr %.0490.pn.i.i, i64 8 ; 5 uses
   %.not623.i.i = icmp eq ptr %.0539.i.i, %i.ds    ; 2 uses
@@ -520,7 +520,7 @@ bb.ah:                                            ; preds = %bb.ag, %.lr.ph772.i
 .lr.ph.i.i:                                       ; preds = %.critedge.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(2048) %i.c, i8 0, i64 2048, i1 false)
-  %i.ip = add i64 %indvar, 1                      ; 2 uses
+  %i.ip = add i64 %indvar, 1                      ; 8 uses
   %i.iq = icmp eq i64 %indvar, 0
   br i1 %i.iq, label %.epil.preheader, label %.lr.ph.i.i.new
 
@@ -754,12 +754,11 @@ bb.ak:                                            ; preds = %bb.aj
   %i.mo = shl nuw nsw i64 %i.mn, 3
   call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.ml, i8 0, i64 %i.mo, i1 false)
   %i.mp = getelementptr inbounds nuw i8, ptr %.2568.i.i, i64 %i.ec
-  %5 = add i64 %indvar, 1                         ; 2 uses
   %i.mq = icmp eq i64 %indvar, 0
   br i1 %i.mq, label %.epil.preheader505, label %.lr.ph.i.1.i.new
 
 .lr.ph.i.1.i.new:                                 ; preds = %.lr.ph.i.1.i
-  %unroll_iter512 = and i64 %5, -2
+  %unroll_iter512 = and i64 %i.ip, -2
   br label %bb.al
 
 bb.al:                                            ; preds = %bb.al, %.lr.ph.i.1.i.new
@@ -809,7 +808,7 @@ bb.al:                                            ; preds = %bb.al, %.lr.ph.i.1.
   %.0543746.i.1.i.epil.init = phi ptr [ %.2568.i.i, %.lr.ph.i.1.i ], [ %i.nl, %.unr-lcssa504 ]
   %.0544745.i.1.i.epil.init = phi i32 [ 0, %.lr.ph.i.1.i ], [ %.1545.i.1.i.1, %.unr-lcssa504 ]
   %.0546744.i.1.i.epil.init = phi i8 [ 1, %.lr.ph.i.1.i ], [ %.1547.i.1.i.1, %.unr-lcssa504 ] ; 2 uses
-  %lcmp.mod511 = trunc i64 %5 to i1
+  %lcmp.mod511 = trunc i64 %i.ip to i1
   call void @llvm.assume(i1 %lcmp.mod511)
   %i.nn = getelementptr inbounds nuw i8, ptr %.0543746.i.1.i.epil.init, i64 4
   %i.no = load i32, ptr %i.nn, align 4, !tbaa !37
@@ -992,12 +991,11 @@ bb.ao:                                            ; preds = %._crit_edge754.i.1.
   %i.qu = shl nuw nsw i64 %i.qt, 3
   call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.qr, i8 0, i64 %i.qu, i1 false)
   %i.qv = getelementptr inbounds nuw i8, ptr %.2568.i.1.i, i64 %i.ec
-  %6 = add i64 %indvar, 1                         ; 2 uses
   %i.qw = icmp eq i64 %indvar, 0
   br i1 %i.qw, label %.epil.preheader524, label %.lr.ph.i.2.i.new
 
 .lr.ph.i.2.i.new:                                 ; preds = %.lr.ph.i.2.i
-  %unroll_iter531 = and i64 %6, -2
+  %unroll_iter531 = and i64 %i.ip, -2
   br label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ap, %.lr.ph.i.2.i.new
@@ -1047,7 +1045,7 @@ bb.ap:                                            ; preds = %bb.ap, %.lr.ph.i.2.
   %.0543746.i.2.i.epil.init = phi ptr [ %.2568.i.1.i, %.lr.ph.i.2.i ], [ %i.rr, %.unr-lcssa523 ]
   %.0544745.i.2.i.epil.init = phi i32 [ 0, %.lr.ph.i.2.i ], [ %.1545.i.2.i.1, %.unr-lcssa523 ]
   %.0546744.i.2.i.epil.init = phi i8 [ 1, %.lr.ph.i.2.i ], [ %.1547.i.2.i.1, %.unr-lcssa523 ] ; 2 uses
-  %lcmp.mod530 = trunc i64 %6 to i1
+  %lcmp.mod530 = trunc i64 %i.ip to i1
   call void @llvm.assume(i1 %lcmp.mod530)
   %i.rt = getelementptr inbounds nuw i8, ptr %.0543746.i.2.i.epil.init, i64 4
   %i.ru = load i32, ptr %i.rt, align 4, !tbaa !37
@@ -1229,12 +1227,11 @@ bb.as:                                            ; preds = %._crit_edge754.i.2.
   %i.uz = shl nuw nsw i64 %i.uy, 3
   call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.uw, i8 0, i64 %i.uz, i1 false)
   %i.va = getelementptr inbounds nuw i8, ptr %.2568.i.2.i, i64 %i.ec
-  %7 = add i64 %indvar, 1                         ; 2 uses
   %i.vb = icmp eq i64 %indvar, 0
   br i1 %i.vb, label %.epil.preheader543, label %.lr.ph.i.3.i.new
 
 .lr.ph.i.3.i.new:                                 ; preds = %.lr.ph.i.3.i
-  %unroll_iter550 = and i64 %7, -2
+  %unroll_iter550 = and i64 %i.ip, -2
   br label %bb.at
 
 bb.at:                                            ; preds = %bb.at, %.lr.ph.i.3.i.new
@@ -1282,7 +1279,7 @@ bb.at:                                            ; preds = %bb.at, %.lr.ph.i.3.
   %.0543746.i.3.i.epil.init = phi ptr [ %.2568.i.2.i, %.lr.ph.i.3.i ], [ %i.vu, %.unr-lcssa542 ]
   %.0544745.i.3.i.epil.init = phi i32 [ 0, %.lr.ph.i.3.i ], [ %.1545.i.3.i.1, %.unr-lcssa542 ]
   %.0546744.i.3.i.epil.init = phi i8 [ 1, %.lr.ph.i.3.i ], [ %.1547.i.3.i.1, %.unr-lcssa542 ] ; 2 uses
-  %lcmp.mod549 = trunc i64 %7 to i1
+  %lcmp.mod549 = trunc i64 %i.ip to i1
   call void @llvm.assume(i1 %lcmp.mod549)
   %i.vw = getelementptr inbounds nuw i8, ptr %.0543746.i.3.i.epil.init, i64 4
   %i.vx = load i32, ptr %i.vw, align 4, !tbaa !37

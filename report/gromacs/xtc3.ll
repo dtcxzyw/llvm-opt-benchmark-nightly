@@ -205,8 +205,8 @@ bb.ai:                                            ; preds = %bb.ag
   br label %bb.em
 
 .lr.ph.preheader.i:                               ; preds = %bb.ai
-  %i.ey = sext i32 %.0473976 to i64               ; 3 uses
-  %i.ez = getelementptr [4 x i8], ptr %0, i64 %i.ey ; 18 uses
+  %i.ey = sext i32 %.0473976 to i64               ; 2 uses
+  %i.ez = getelementptr [4 x i8], ptr %0, i64 %i.ey ; 21 uses
   %i.fa = mul nuw nsw i32 %.0469977, 3
   %i.fb = call i32 @llvm.umin.i32(i32 %i.fa, i32 39)
   %i.fc = zext nneg i32 %i.fb to i64
@@ -609,12 +609,10 @@ swapdecide.exit:                                  ; preds = %bb.cm, %bb.cn, %ins
 .loopexit895.thread:                              ; preds = %bb.cp, %bb.ak, %bb.al, %positive_int.exit614, %swapdecide.exit
   %.1859870 = phi i32 [ 0, %bb.cp ], [ 0, %swapdecide.exit ], [ %.0858973, %bb.ak ], [ %.0858973, %bb.al ], [ %.0858973, %positive_int.exit614 ]
   call fastcc void @buffer_large(ptr noundef %4, ptr noundef nonnull %0, i32 noundef %.0473976, i32 noundef %2, i32 noundef 1)
-  %5 = shl nsw i64 %i.ey, 2
-  %scevgep = getelementptr i8, ptr %0, i64 %5     ; 3 uses
-  %.sroa.11.0.scevgep.sroa_idx = getelementptr inbounds nuw i8, ptr %scevgep, i64 4 ; 2 uses
-  %.sroa.18.0.scevgep.sroa_idx = getelementptr inbounds nuw i8, ptr %scevgep, i64 8
+  %.sroa.11.0.scevgep.sroa_idx = getelementptr inbounds nuw i8, ptr %i.ez, i64 4 ; 2 uses
+  %.sroa.18.0.scevgep.sroa_idx = getelementptr inbounds nuw i8, ptr %i.ez, i64 8
   %.pre1100 = add nsw i32 %.0473976, 3
-  %.sroa.0.1 = load i32, ptr %scevgep, align 4, !tbaa !10 ; 2 uses
+  %.sroa.0.1 = load i32, ptr %i.ez, align 4, !tbaa !10 ; 2 uses
   %.sroa.18.1 = load i32, ptr %.sroa.18.0.scevgep.sroa_idx, align 4, !tbaa !10
   %i.pr = load <2 x i32>, ptr %.sroa.11.0.scevgep.sroa_idx, align 4, !tbaa !10
   %.sroa.11.1 = load i32, ptr %.sroa.11.0.scevgep.sroa_idx, align 4, !tbaa !10

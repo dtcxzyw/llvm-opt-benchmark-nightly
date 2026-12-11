@@ -205,7 +205,6 @@ middle.block660:                                  ; preds = %vector.body653
 
 .lr.ph.i.i.i.i.i.i.preheader680:                  ; preds = %vector.memcheck647, %.lr.ph.i.i.i.i.i.i.preheader, %middle.block660
   %.05.i.i.i.i.i.i.ph = phi i64 [ 0, %vector.memcheck647 ], [ 0, %.lr.ph.i.i.i.i.i.i.preheader ], [ %n.vec652, %middle.block660 ] ; 4 uses
-  %.neg = or disjoint i64 %.05.i.i.i.i.i.i.ph, 1
   %xtraiter689 = and i64 %.0116.ph, 1
   %lcmp.mod690.not = icmp eq i64 %xtraiter689, 0
   br i1 %lcmp.mod690.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol
@@ -223,7 +222,7 @@ middle.block660:                                  ; preds = %vector.body653
 
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.preheader680
   %.05.i.i.i.i.i.i.unr = phi i64 [ %.05.i.i.i.i.i.i.ph, %.lr.ph.i.i.i.i.i.i.preheader680 ], [ %i.cb, %.lr.ph.i.i.i.i.i.i.prol ]
-  %i.cc = icmp eq i64 %.0116.ph, %.neg
+  %i.cc = icmp eq i64 %i.sf, %.05.i.i.i.i.i.i.ph
   br i1 %i.cc, label %_ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEELi1ELin1ELb0EEEE4swapIS5_EEvRKNS0_IT_EE.exit, label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i
@@ -374,7 +373,7 @@ _ZN5Eigen8internal31unaligned_dense_assignment_loopILb0EE3runINS0_31generic_dens
 
 .lr.ph.i17.i.i.i.i.i.i.preheader:                 ; preds = %._crit_edge.i.i.i.i.i.i
   %i.ep = xor i64 %indvar, -1
-  %i.eq = add i64 %i.b, %i.ep                     ; 2 uses
+  %i.eq = add i64 %i.b, %i.ep
   %i.er = add i64 %.sroa.0.1.i.i.lcssa, %.0.i.i.i.i.i.i.i
   %i.es = add i64 %i.er, %i.dd
   %i.et = sub i64 %i.eq, %i.es                    ; 3 uses
@@ -442,7 +441,7 @@ middle.block609:                                  ; preds = %vector.body602
 .lr.ph.i17.i.i.i.i.i.i.preheader678:              ; preds = %vector.memcheck596, %.lr.ph.i17.i.i.i.i.i.i.preheader, %middle.block609
   %.05.i18.i.i.i.i.i.i.ph = phi i64 [ %i.de, %vector.memcheck596 ], [ %i.de, %.lr.ph.i17.i.i.i.i.i.i.preheader ], [ %i.fs, %middle.block609 ] ; 6 uses
   %i.fz = add i64 %.05.i18.i.i.i.i.i.i.ph, %.sroa.0.1.i.i.lcssa
-  %i.ga = sub i64 %i.eq, %i.fz
+  %i.ga = sub i64 %i.sh, %i.fz
   %i.gb = add i64 %indvar, %.05.i18.i.i.i.i.i.i.ph
   %i.gc = add i64 %i.gb, %.sroa.0.1.i.i.lcssa
   %xtraiter693 = and i64 %i.ga, 1
@@ -845,11 +844,11 @@ bb.z:                                             ; preds = %.sink.split, %bb.v,
   %indvar = phi i64 [ 0, %.preheader ], [ %indvar.next, %bb.z ] ; 8 uses
   %.0120.ph = phi i1 [ false, %.preheader ], [ %.1121, %bb.z ] ; 2 uses
   %.0118.ph = phi i8 [ 1, %.preheader ], [ %.3, %bb.z ] ; 7 uses
-  %.0116.ph = phi i64 [ 0, %.preheader ], [ %.pre-phi437, %bb.z ] ; 46 uses
+  %.0116.ph = phi i64 [ 0, %.preheader ], [ %.pre-phi437, %bb.z ] ; 45 uses
   %i.se = add i64 %.0116.ph, -2                   ; 2 uses
-  %i.sf = add i64 %.0116.ph, -1                   ; 5 uses
+  %i.sf = add i64 %.0116.ph, -1                   ; 6 uses
   %i.sg = xor i64 %indvar, -1
-  %i.sh = add i64 %i.b, %i.sg                     ; 3 uses
+  %i.sh = add i64 %i.b, %i.sg                     ; 4 uses
   %exitcond433.not = icmp eq i64 %.0116.ph, %i.b
   br i1 %exitcond433.not, label %.thread410, label %bb.i
 
