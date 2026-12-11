@@ -205,38 +205,38 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.a = load i32, ptr %0, align 4, !tbaa !12     ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 4
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 4
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 12
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
   %.0.copyload.i49 = load i32, ptr %2, align 1
-  %4 = tail call i32 @llvm.bswap.i32(i32 %.0.copyload.i49)
-  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %.0.copyload.i48 = load i32, ptr %i.c, align 1
-  %5 = tail call i32 @llvm.bswap.i32(i32 %.0.copyload.i48)
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %.0.copyload.i47 = load i32, ptr %i.d, align 1
-  %6 = tail call i32 @llvm.bswap.i32(i32 %.0.copyload.i47)
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 12
-  %.0.copyload.i.a = load i32, ptr %7, align 1
+  %9 = tail call i32 @llvm.bswap.i32(i32 %.0.copyload.i49)
+  %.0.copyload.i.a = load i32, ptr %4, align 1
   %i.e = tail call i32 @llvm.bswap.i32(i32 %.0.copyload.i.a)
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %9 = load i32, ptr %i.b, align 4, !tbaa !14
-  %10 = xor i32 %9, %4                            ; 2 uses
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.f = load i32, ptr %8, align 4, !tbaa !14
-  %i.g = xor i32 %i.f, %5                         ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %13 = load i32, ptr %11, align 4, !tbaa !14
-  %14 = xor i32 %13, %6                           ; 2 uses
-  %15 = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
-  %i.h = load i32, ptr %12, align 4, !tbaa !14
-  %i.i = xor i32 %i.h, %i.e                       ; 2 uses
+  %.0.copyload.i47 = load i32, ptr %5, align 1
+  %10 = tail call i32 @llvm.bswap.i32(i32 %.0.copyload.i47)
+  %.0.copyload.i = load i32, ptr %i.c, align 1
+  %11 = tail call i32 @llvm.bswap.i32(i32 %.0.copyload.i)
+  %i.f = load i32, ptr %i.b, align 4, !tbaa !14
+  %i.g = xor i32 %i.f, %9                         ; 2 uses
+  %12 = load i32, ptr %6, align 4, !tbaa !14
+  %13 = xor i32 %12, %i.e                         ; 2 uses
+  %14 = load i32, ptr %7, align 4, !tbaa !14
+  %15 = xor i32 %14, %10                          ; 2 uses
+  %i.h = load i32, ptr %i.d, align 4, !tbaa !14
+  %i.i = xor i32 %i.h, %11                        ; 2 uses
   %.not110 = icmp eq i32 %i.a, 0
   br i1 %.not110, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.b, %bb.c
-  %.0116 = phi ptr [ %i.qc, %bb.c ], [ %15, %bb.b ] ; 17 uses
+  %.0116 = phi ptr [ %i.qc, %bb.c ], [ %8, %bb.b ] ; 17 uses
   %.044115 = phi i32 [ %i.j, %bb.c ], [ %i.a, %bb.b ]
-  %.sroa.0.0114 = phi i32 [ %i.ps, %bb.c ], [ %10, %bb.b ] ; 2 uses
-  %.sroa.20.0113 = phi i32 [ %i.po, %bb.c ], [ %i.g, %bb.b ] ; 2 uses
-  %.sroa.37.0112 = phi i32 [ %i.px, %bb.c ], [ %14, %bb.b ]
+  %.sroa.0.0114 = phi i32 [ %i.ps, %bb.c ], [ %i.g, %bb.b ] ; 2 uses
+  %.sroa.20.0113 = phi i32 [ %i.po, %bb.c ], [ %13, %bb.b ] ; 2 uses
+  %.sroa.37.0112 = phi i32 [ %i.px, %bb.c ], [ %15, %bb.b ]
   %.sroa.54.0111 = phi i32 [ %i.qb, %bb.c ], [ %i.i, %bb.b ]
   %i.j = add nsw i32 %.044115, -1                 ; 2 uses
   %.0.val = load i32, ptr %.0116, align 4, !tbaa !14
@@ -596,14 +596,14 @@ bb.b:                                             ; preds = %bb.a
   %i.mq = xor i32 %i.mp, %i.mm                    ; 3 uses
   %i.mr = tail call i32 @llvm.fshl.i32(i32 %i.mq, i32 %i.mq, i32 24)
   %i.ms = xor i32 %i.hj, %i.mr
-  %16 = xor i32 %i.ms, %i.mo                      ; 3 uses
-  %17 = xor i32 %i.mq, %i.hk                      ; 4 uses
-  %i.mt = getelementptr inbounds nuw i8, ptr %.0116, i64 40
+  %16 = getelementptr inbounds nuw i8, ptr %.0116, i64 40
+  %.val51 = load i32, ptr %16, align 4, !tbaa !14
+  %i.mt = getelementptr i8, ptr %.0116, i64 44
   %.val51.a = load i32, ptr %i.mt, align 4, !tbaa !14
-  %18 = getelementptr i8, ptr %.0116, i64 44
-  %.val52 = load i32, ptr %18, align 4, !tbaa !14
-  %i.mu = xor i32 %16, %.val51.a                  ; 4 uses
-  %i.mv = xor i32 %17, %.val52                    ; 4 uses
+  %17 = xor i32 %i.ms, %i.mo                      ; 3 uses
+  %18 = xor i32 %i.mq, %i.hk                      ; 4 uses
+  %i.mu = xor i32 %17, %.val51                    ; 4 uses
+  %i.mv = xor i32 %18, %.val51.a                  ; 4 uses
   %i.mw = lshr i32 %i.mu, 24
   %i.mx = zext nneg i32 %i.mw to i64
   %i.my = getelementptr inbounds nuw i8, ptr @FSb, i64 %i.mx
@@ -686,43 +686,29 @@ bb.c:                                             ; preds = %.lr.ph
   %i.pt = getelementptr inbounds nuw i8, ptr %.0116, i64 56
   %i.pu = getelementptr inbounds nuw i8, ptr %.0116, i64 60
   %i.pv = load i32, ptr %i.pu, align 4, !tbaa !14
-  %i.pw = or i32 %i.pv, %17
-  %i.px = xor i32 %i.pw, %16                      ; 2 uses
+  %i.pw = or i32 %i.pv, %18
+  %i.px = xor i32 %i.pw, %17                      ; 2 uses
   %i.py = load i32, ptr %i.pt, align 4, !tbaa !14
   %i.pz = and i32 %i.px, %i.py                    ; 2 uses
   %i.qa = tail call i32 @llvm.fshl.i32(i32 %i.pz, i32 %i.pz, i32 1)
-  %i.qb = xor i32 %i.qa, %17
+  %i.qb = xor i32 %i.qa, %18
   %i.qc = getelementptr inbounds nuw i8, ptr %.0116, i64 64
   br label %.lr.ph, !llvm.loop !20
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.b
-  %.sroa.54.0.lcssa = phi i32 [ %i.i, %bb.b ], [ %17, %.lr.ph ]
-  %.sroa.37.0.lcssa = phi i32 [ %14, %bb.b ], [ %16, %.lr.ph ]
-  %.sroa.20.0.lcssa = phi i32 [ %i.g, %bb.b ], [ %i.pj, %.lr.ph ]
-  %.sroa.0.0.lcssa = phi i32 [ %10, %bb.b ], [ %i.pi, %.lr.ph ]
-  %.0.lcssa = phi ptr [ %15, %bb.b ], [ %i.pk, %.lr.ph ] ; 4 uses
-  %19 = getelementptr inbounds nuw i8, ptr %.0.lcssa, i64 4
-  %20 = load i32, ptr %.0.lcssa, align 4, !tbaa !14
-  %21 = xor i32 %20, %.sroa.37.0.lcssa
-  %22 = getelementptr inbounds nuw i8, ptr %.0.lcssa, i64 8
-  %23 = load i32, ptr %19, align 4, !tbaa !14
-  %24 = xor i32 %23, %.sroa.54.0.lcssa
-  %25 = getelementptr inbounds nuw i8, ptr %.0.lcssa, i64 12
-  %26 = load i32, ptr %22, align 4, !tbaa !14
-  %27 = xor i32 %26, %.sroa.0.0.lcssa
-  %28 = load i32, ptr %25, align 4, !tbaa !14
-  %29 = xor i32 %28, %.sroa.20.0.lcssa
-  %30 = tail call i32 @llvm.bswap.i32(i32 %21)
-  store i32 %30, ptr %3, align 1
-  %31 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %32 = tail call i32 @llvm.bswap.i32(i32 %24)
-  store i32 %32, ptr %31, align 1
-  %33 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %34 = tail call i32 @llvm.bswap.i32(i32 %27)
-  store i32 %34, ptr %33, align 1
-  %35 = getelementptr inbounds nuw i8, ptr %3, i64 12
-  %36 = tail call i32 @llvm.bswap.i32(i32 %29)
-  store i32 %36, ptr %35, align 1
+  %.sroa.54.0.lcssa = phi i32 [ %i.i, %bb.b ], [ %18, %.lr.ph ]
+  %.sroa.37.0.lcssa = phi i32 [ %15, %bb.b ], [ %17, %.lr.ph ]
+  %.sroa.20.0.lcssa = phi i32 [ %13, %bb.b ], [ %i.pj, %.lr.ph ]
+  %.sroa.0.0.lcssa = phi i32 [ %i.g, %bb.b ], [ %i.pi, %.lr.ph ]
+  %.0.lcssa = phi ptr [ %8, %bb.b ], [ %i.pk, %.lr.ph ]
+  %19 = load <4 x i32>, ptr %.0.lcssa, align 4, !tbaa !14
+  %20 = insertelement <4 x i32> poison, i32 %.sroa.37.0.lcssa, i64 0
+  %21 = insertelement <4 x i32> %20, i32 %.sroa.54.0.lcssa, i64 1
+  %22 = insertelement <4 x i32> %21, i32 %.sroa.0.0.lcssa, i64 2
+  %23 = insertelement <4 x i32> %22, i32 %.sroa.20.0.lcssa, i64 3
+  %24 = xor <4 x i32> %19, %23
+  %25 = tail call <4 x i32> @llvm.bswap.v4i32(<4 x i32> %24)
+  store <4 x i32> %25, ptr %3, align 1
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %._crit_edge
@@ -1124,6 +1110,9 @@ declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_add
 
 ; Function Attrs: nofree nounwind
 declare noundef i32 @puts(ptr noundef readonly captures(none)) local_unnamed_addr #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <4 x i32> @llvm.bswap.v4i32(<4 x i32>) #6
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }

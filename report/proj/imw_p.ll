@@ -202,7 +202,7 @@ bb.t:                                             ; preds = %bb.s
   %i.bw = tail call double @llvm.fmuladd.f64(double %i.bv, double %i.bq, double 1.000000e+00)
   %i.bx = tail call double @sqrt(double noundef %i.bw) #8
   %i.by = fmul double %i.br, %i.bx
-  %i.bz = fdiv double 1.000000e+00, %i.by         ; 2 uses
+  %i.bz = fdiv double 1.000000e+00, %i.by         ; 3 uses
   store double %i.bz, ptr %i.bp, align 8, !tbaa !44
   %i.ca = load ptr, ptr %i.d, align 8, !tbaa !37
   %i.cb = getelementptr inbounds nuw i8, ptr %i.ca, i64 88
@@ -210,21 +210,18 @@ bb.t:                                             ; preds = %bb.s
   %i.cd = fmul double %i.bq, %i.cc                ; 2 uses
   %i.ce = tail call double @cos(double noundef %i.cd) #8
   %i.cf = fsub double 1.000000e+00, %i.ce
-  %1 = tail call double @sin(double noundef %i.cd) #8
-  %2 = insertelement <2 x double> poison, double %i.bz, i64 0
-  %3 = shufflevector <2 x double> %2, <2 x double> poison, <2 x i32> zeroinitializer
-  %4 = insertelement <2 x double> poison, double %i.cf, i64 0
-  %5 = insertelement <2 x double> %4, double %1, i64 1
-  %6 = fmul <2 x double> %3, %5
+  %1 = fmul double %i.bz, %i.cf
+  %2 = tail call double @sin(double noundef %i.cd) #8
+  %3 = fmul double %i.bz, %2
   br label %bb.v
 
 bb.u:                                             ; preds = %bb.s
   store i32 1, ptr %i.bl, align 8, !tbaa !43
-  %7 = insertelement <2 x double> <double 0.000000e+00, double poison>, double %i.bk, i64 1
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.u, %bb.t
-  %8 = phi <2 x double> [ %6, %bb.t ], [ %7, %bb.u ] ; 3 uses
+  %.098 = phi double [ %3, %bb.t ], [ %i.bk, %bb.u ] ; 2 uses
+  %.095 = phi double [ %1, %bb.t ], [ 0.000000e+00, %bb.u ] ; 3 uses
   %i.cg = load double, ptr %i.ar, align 8, !tbaa !42 ; 3 uses
   %i.ch = fcmp une double %i.cg, 0.000000e+00
   br i1 %i.ch, label %bb.w, label %bb.x
@@ -274,19 +271,17 @@ bb.y:                                             ; preds = %bb.x, %bb.w
   %i.dm = load ptr, ptr %i.h, align 8, !tbaa !40
   %i.dn = tail call noundef double @_Z7pj_mlfndddPKd(double noundef %i.di, double noundef %i.dk, double noundef %i.dl, ptr noundef %i.dm) ; 2 uses
   %i.do = fsub double %i.dn, %i.dh                ; 3 uses
-  %9 = extractelement <2 x double> %8, i64 1
-  %i.dp = fsub double %.097, %9                   ; 3 uses
+  %i.dp = fsub double %.097, %.098                ; 3 uses
   %i.dq = fneg double %i.dp
   %i.dr = fmul double %i.dp, %i.dq
   %i.ds = tail call double @llvm.fmuladd.f64(double %i.do, double %i.do, double %i.dr)
   %i.dt = tail call double @sqrt(double noundef %i.ds) #8
-  %10 = extractelement <2 x double> %8, i64 0     ; 2 uses
-  %i.du = fadd double %10, %i.dt                  ; 3 uses
+  %i.du = fadd double %.095, %i.dt                ; 3 uses
   %i.dv = fsub double %i.du, %.096
   %i.dw = getelementptr inbounds nuw i8, ptr %i.a, i64 64
   store double %i.dv, ptr %i.dw, align 8, !tbaa !48
   %i.dx = fdiv double 1.000000e+00, %i.do         ; 3 uses
-  %i.dy = fsub double %i.du, %10
+  %i.dy = fsub double %i.du, %.095
   %i.dz = fmul double %i.dx, %i.dy
   %i.ea = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store double %i.dz, ptr %i.ea, align 8, !tbaa !58
@@ -298,7 +293,9 @@ bb.y:                                             ; preds = %bb.x, %bb.w
   %i.eg = fmul <2 x double> %i.ef, %i.ed
   %i.eh = insertelement <2 x double> poison, double %i.dn, i64 0
   %i.ei = shufflevector <2 x double> %i.eh, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.ej = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ei, <2 x double> %8, <2 x double> %i.eg)
+  %4 = insertelement <2 x double> poison, double %.095, i64 0
+  %5 = insertelement <2 x double> %4, double %.098, i64 1
+  %i.ej = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ei, <2 x double> %5, <2 x double> %i.eg)
   %i.ek = insertelement <2 x double> poison, double %i.dx, i64 0
   %i.el = shufflevector <2 x double> %i.ek, <2 x double> poison, <2 x i32> zeroinitializer
   %i.em = fmul <2 x double> %i.el, %i.ej

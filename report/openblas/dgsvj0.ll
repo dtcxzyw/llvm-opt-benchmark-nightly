@@ -148,11 +148,11 @@ bb.p:                                             ; preds = %bb.o, %.sink.split
   %i.bd = add nsw i32 %i.bc, -1
   %i.be = mul nsw i32 %i.bd, %i.bc
   store double 0.000000e+00, ptr %i.j, align 16, !tbaa !22
-  %spec.select = tail call i32 @llvm.smin.i32(i32 %i.bc, i32 8) ; 15 uses
-  %i.bf = insertelement <2 x i32> <i32 3, i32 poison>, i32 %i.bc, i64 1 ; 2 uses
-  %17 = tail call <2 x i32> @llvm.smin.v2i32(<2 x i32> %i.bf, <2 x i32> <i32 2, i32 8>)
-  %i.bg = insertelement <2 x i32> %i.bf, i32 %i.be, i64 0
-  %i.bh = sdiv <2 x i32> %i.bg, %17               ; 2 uses
+  %spec.select = tail call i32 @llvm.smin.i32(i32 %i.bc, i32 8) ; 16 uses
+  %i.bf = insertelement <2 x i32> poison, i32 %i.be, i64 0
+  %17 = insertelement <2 x i32> %i.bf, i32 %i.bc, i64 1
+  %i.bg = insertelement <2 x i32> <i32 2, i32 poison>, i32 %spec.select, i64 1
+  %i.bh = sdiv <2 x i32> %17, %i.bg               ; 2 uses
   %i.bi = extractelement <2 x i32> %i.bh, i64 1   ; 2 uses
   %i.bj = mul nsw i32 %i.bi, %spec.select
   %.not1354 = icmp ne i32 %i.bj, %i.bc
@@ -554,9 +554,6 @@ declare double @llvm.sqrt.f64(double) #4
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smax.i64(i64, i64) #4
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x i32> @llvm.smin.v2i32(<2 x i32>, <2 x i32>) #4
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

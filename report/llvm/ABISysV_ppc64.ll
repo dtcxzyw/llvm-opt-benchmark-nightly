@@ -204,7 +204,7 @@ bb.a:
   %74 = alloca %"class.std::shared_ptr.202", align 8 ; 5 uses
   %75 = alloca %"class.llvm::Error", align 8      ; 4 uses
   %76 = alloca %"class.llvm::Error", align 8      ; 4 uses
-  %77 = alloca %"class.llvm::Expected.364", align 8 ; 71 uses
+  %77 = alloca %"class.llvm::Expected.364", align 8 ; 70 uses
   %78 = alloca %"class.llvm::Error", align 8      ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !21, !noalias !454 ; 8 uses
@@ -607,14 +607,11 @@ bb.hf:                                            ; preds = %bb.he, %.loopexit16
   %i.ady = ptrtoint ptr %i.adv to i64
   %.sroa.4.0..sroa_idx.i.i.i.i104.i.i = getelementptr inbounds nuw i8, ptr %7, i64 64
   %.sroa.6.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %7, i64 80
-  %i.adz = getelementptr inbounds nuw i8, ptr %77, i64 32 ; 8 uses
-  %79 = insertelement <2 x ptr> poison, ptr %77, i64 0 ; 2 uses
-  %i.aea = insertelement <2 x ptr> %79, ptr %i.b, i64 1
-  %80 = getelementptr inbounds nuw i8, <2 x ptr> %i.aea, <2 x i64> <i64 32, i64 0>
-  %i.aeb = insertelement <2 x ptr> %79, ptr %i.a, i64 1
-  %81 = getelementptr inbounds nuw i8, <2 x ptr> %i.aeb, <2 x i64> <i64 32, i64 0>
-  %82 = getelementptr inbounds nuw i8, ptr %77, i64 40
-  %i.aec = ptrtoint <2 x ptr> %80 to <2 x i64>
+  %i.adz = getelementptr inbounds nuw i8, ptr %77, i64 32 ; 10 uses
+  %79 = getelementptr inbounds nuw i8, ptr %77, i64 40
+  %i.aea = insertelement <2 x ptr> poison, ptr %i.adz, i64 0
+  %i.aeb = insertelement <2 x ptr> %i.aea, ptr %i.b, i64 1
+  %i.aec = ptrtoint <2 x ptr> %i.aeb to <2 x i64>
   %i.aed = getelementptr inbounds nuw i8, ptr %5, i64 56 ; 2 uses
   %.sroa.22.0..sroa_idx.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.aee = getelementptr inbounds nuw i8, ptr %5, i64 16
@@ -629,6 +626,8 @@ bb.hf:                                            ; preds = %bb.he, %.loopexit16
   %.sroa.6.0..sroa_idx.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %5, i64 80
   %i.aek = getelementptr inbounds nuw i8, ptr %77, i64 24 ; 2 uses
   %i.ael = getelementptr inbounds nuw i8, ptr %77, i64 36 ; 2 uses
+  %80 = insertelement <2 x ptr> poison, ptr %i.adz, i64 0
+  %81 = insertelement <2 x ptr> %80, ptr %i.a, i64 1
   %i.aem = ptrtoint <2 x ptr> %81 to <2 x i64>
   %i.aen = getelementptr inbounds nuw i8, ptr %4, i64 56 ; 2 uses
   %.sroa.22.0..sroa_idx.i.i.i.i.i14.i.i.i = getelementptr inbounds nuw i8, ptr %4, i64 8
@@ -778,7 +777,7 @@ _ZNK12_GLOBAL__N_120ReturnValueExtractor12GetGPRByOffsEj.exit.i.i.i: ; preds = %
   br label %.loopexit.i.i
 
 _ZNK12_GLOBAL__N_120ReturnValueExtractor8Register7IsValidEv.exit.i.i.i: ; preds = %_ZNK12_GLOBAL__N_120ReturnValueExtractor12GetGPRByOffsEj.exit.i.i.i, %_ZNK12_GLOBAL__N_120ReturnValueExtractor12GetGPRByOffsEj.exit.thread.i.i.i
-  %i.afx = load i8, ptr %82, align 8, !tbaa !519, !range !64, !noalias !505, !noundef !65
+  %i.afx = load i8, ptr %79, align 8, !tbaa !519, !range !64, !noalias !505, !noundef !65
   %i.afy = trunc nuw i8 %i.afx to i1
   br i1 %i.afy, label %bb.hv, label %bb.hp
 

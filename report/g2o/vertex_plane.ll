@@ -205,44 +205,44 @@ bb.a:
   %2 = alloca %"class.Eigen::Matrix", align 8     ; 6 uses
   %3 = alloca %"class.Eigen::LLT", align 16       ; 14 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 128
-  %.sroa.09.0.copyload = load ptr, ptr %i.a, align 16 ; 7 uses
-  %4 = load double, ptr %.sroa.09.0.copyload, align 8, !tbaa !30
-  %5 = fadd double %1, %4                         ; 2 uses
-  %i.b = getelementptr i8, ptr %.sroa.09.0.copyload, i64 8
-  %6 = fmul double %1, 0.000000e+00               ; 3 uses
-  %7 = load double, ptr %i.b, align 8, !tbaa !30
-  %8 = fadd double %6, %7                         ; 4 uses
-  %i.c = getelementptr i8, ptr %.sroa.09.0.copyload, i64 16
-  %9 = load <2 x double>, ptr %i.c, align 8, !tbaa !30
-  %i.d = insertelement <2 x double> poison, double %6, i64 0
-  %10 = shufflevector <2 x double> %i.d, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.e = fadd <2 x double> %10, %9                ; 3 uses
-  %11 = getelementptr i8, ptr %.sroa.09.0.copyload, i64 32
-  %12 = load double, ptr %11, align 8, !tbaa !30
-  %13 = fadd double %1, %12                       ; 3 uses
-  %14 = getelementptr i8, ptr %.sroa.09.0.copyload, i64 40
-  %15 = load double, ptr %14, align 8, !tbaa !30
-  %16 = fadd double %6, %15                       ; 4 uses
+  %.sroa.09.0.copyload = load ptr, ptr %i.a, align 16 ; 5 uses
+  %4 = load <2 x double>, ptr %.sroa.09.0.copyload, align 8, !tbaa !30
+  %5 = insertelement <2 x double> poison, double %1, i64 0
+  %i.b = getelementptr i8, ptr %.sroa.09.0.copyload, i64 16
+  %6 = load <2 x double>, ptr %i.b, align 8, !tbaa !30
+  %i.c = getelementptr i8, ptr %.sroa.09.0.copyload, i64 32
+  %7 = fmul double %1, 0.000000e+00               ; 2 uses
+  %i.d = insertelement <2 x double> %5, double %7, i64 1 ; 2 uses
+  %i.e = fadd <2 x double> %i.d, %4               ; 4 uses
+  %8 = insertelement <2 x double> poison, double %7, i64 0
+  %9 = shufflevector <2 x double> %8, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
+  %10 = fadd <2 x double> %9, %6                  ; 3 uses
+  %11 = load <2 x double>, ptr %i.c, align 8, !tbaa !30
+  %12 = fadd <2 x double> %i.d, %11               ; 4 uses
   %i.f = getelementptr i8, ptr %.sroa.09.0.copyload, i64 48
   %i.g = load <2 x double>, ptr %i.f, align 8, !tbaa !30
-  %i.h = fadd <2 x double> %10, %i.g              ; 3 uses
+  %i.h = fadd <2 x double> %9, %i.g               ; 3 uses
   %i.i = getelementptr i8, ptr %.sroa.09.0.copyload, i64 64
   %i.j = load double, ptr %i.i, align 8, !tbaa !30
   %i.k = fadd double %1, %i.j                     ; 4 uses
-  %i.l = fneg double %16
+  %13 = extractelement <2 x double> %12, i64 1    ; 3 uses
+  %i.l = fneg double %13
   %i.m = extractelement <2 x double> %i.h, i64 1  ; 2 uses
   %i.n = fmul double %i.m, %i.l
-  %i.o = tail call double @llvm.fmuladd.f64(double %13, double %i.k, double %i.n)
-  %i.p = fmul double %5, %i.o
-  %i.q = extractelement <2 x double> %i.e, i64 0  ; 2 uses
+  %14 = extractelement <2 x double> %12, i64 0    ; 2 uses
+  %i.o = tail call double @llvm.fmuladd.f64(double %14, double %i.k, double %i.n)
+  %15 = extractelement <2 x double> %i.e, i64 0
+  %i.p = fmul double %15, %i.o
+  %i.q = extractelement <2 x double> %10, i64 0   ; 2 uses
   %i.r = fneg double %i.q                         ; 2 uses
   %i.s = fmul double %i.m, %i.r
-  %i.t = tail call double @llvm.fmuladd.f64(double %8, double %i.k, double %i.s)
-  %i.u = extractelement <2 x double> %i.e, i64 1
+  %16 = extractelement <2 x double> %i.e, i64 1   ; 3 uses
+  %i.t = tail call double @llvm.fmuladd.f64(double %16, double %i.k, double %i.s)
+  %i.u = extractelement <2 x double> %10, i64 1
   %i.v = fmul double %i.u, %i.t
   %i.w = fsub double %i.p, %i.v
-  %i.x = fmul double %13, %i.r
-  %i.y = tail call double @llvm.fmuladd.f64(double %8, double %16, double %i.x)
+  %i.x = fmul double %14, %i.r
+  %i.y = tail call double @llvm.fmuladd.f64(double %16, double %13, double %i.x)
   %i.z = extractelement <2 x double> %i.h, i64 0
   %i.aa = fmul double %i.z, %i.y
   %i.ab = fadd double %i.aa, %i.w                 ; 3 uses
@@ -252,24 +252,20 @@ bb.a:
   br i1 %or.cond, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %.sroa.13.32.vec.insert = insertelement <2 x double> poison, double %13, i64 0
-  %.sroa.13.40.vec.insert = insertelement <2 x double> %.sroa.13.32.vec.insert, double %16, i64 1 ; 2 uses
-  %.sroa.012.0.vec.insert = insertelement <2 x double> poison, double %5, i64 0
-  %.sroa.012.8.vec.insert = insertelement <2 x double> %.sroa.012.0.vec.insert, double %8, i64 1 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
-  store <2 x double> %.sroa.012.8.vec.insert, ptr %3, align 16, !tbaa !13, !alias.scope !100
+  store <2 x double> %i.e, ptr %3, align 16, !tbaa !13, !alias.scope !100
   %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  store <2 x double> %i.e, ptr %i.ae, align 16, !tbaa !13, !alias.scope !100
+  store <2 x double> %10, ptr %i.ae, align 16, !tbaa !13, !alias.scope !100
   %i.af = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 2 uses
-  store <2 x double> %.sroa.13.40.vec.insert, ptr %i.af, align 16, !tbaa !13, !alias.scope !100
+  store <2 x double> %12, ptr %i.af, align 16, !tbaa !13, !alias.scope !100
   %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 48
   store <2 x double> %i.h, ptr %i.ag, align 16, !tbaa !13, !alias.scope !100
   %i.ah = getelementptr inbounds nuw i8, ptr %3, i64 64 ; 2 uses
   store double %i.k, ptr %i.ah, align 16, !tbaa !30, !alias.scope !100
   %i.ai = getelementptr inbounds nuw i8, ptr %3, i64 80
   %i.aj = getelementptr inbounds nuw i8, ptr %3, i64 72
-  %i.ak = tail call noundef <2 x double> @llvm.fabs.v2f64(<2 x double> %.sroa.012.8.vec.insert) ; 2 uses
+  %i.ak = tail call noundef <2 x double> @llvm.fabs.v2f64(<2 x double> %i.e) ; 2 uses
   %shift = shufflevector <2 x double> %i.ak, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop = fadd <2 x double> %i.ak, %shift
   %i.al = extractelement <2 x double> %foldExtExtBinop, i64 0
@@ -277,16 +273,16 @@ bb.b:                                             ; preds = %bb.a
   %i.an = fadd double %i.am, %i.al                ; 2 uses
   %i.ao = fcmp ogt double %i.an, 0.000000e+00
   %i.ap = select i1 %i.ao, double %i.an, double 0.000000e+00 ; 2 uses
-  %i.aq = tail call noundef <2 x double> @llvm.fabs.v2f64(<2 x double> %.sroa.13.40.vec.insert) ; 2 uses
+  %i.aq = tail call noundef <2 x double> @llvm.fabs.v2f64(<2 x double> %12) ; 2 uses
   %shift27 = shufflevector <2 x double> %i.aq, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %foldExtExtBinop28 = fadd <2 x double> %i.aq, %shift27
   %i.ar = extractelement <2 x double> %foldExtExtBinop28, i64 0
-  %i.as = tail call noundef double @llvm.fabs.f64(double %8)
+  %i.as = tail call noundef double @llvm.fabs.f64(double %16)
   %i.at = fadd double %i.as, %i.ar                ; 2 uses
   %i.au = fcmp ogt double %i.at, %i.ap
   %spec.select.i = select i1 %i.au, double %i.at, double %i.ap ; 2 uses
   %i.av = tail call noundef double @llvm.fabs.f64(double %i.k)
-  %i.aw = tail call noundef double @llvm.fabs.f64(double %16)
+  %i.aw = tail call noundef double @llvm.fabs.f64(double %13)
   %i.ax = fadd double %i.am, %i.aw
   %i.ay = fadd double %i.ax, %i.av                ; 2 uses
   %i.az = fcmp ogt double %i.ay, %spec.select.i

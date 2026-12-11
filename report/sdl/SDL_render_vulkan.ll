@@ -205,57 +205,56 @@ switch.lookup18:                                  ; preds = %.split.i
   %switch.gep19 = getelementptr inbounds nuw [4 x i8], ptr @switch.table.VULKAN_SetDrawState.19, i64 %i.hx
   %switch.load20 = load float, ptr %switch.gep19, align 4 ; 2 uses
   %i.hy = call float @SDL_sinf_REAL(float noundef %switch.load20) #7, !noalias !10 ; 2 uses
-  %i.hz = call float @SDL_cosf_REAL(float noundef %switch.load20) #7, !noalias !10 ; 2 uses
-  %i.ia = fneg float %i.hy                        ; 2 uses
+  %i.hz = call float @SDL_cosf_REAL(float noundef %switch.load20) #7, !noalias !10
+  %i.ia = fneg float %i.hy
   %i.ib = load <2 x i32>, ptr %i.hm, align 4
-  %29 = insertelement <2 x float> poison, float %i.ia, i64 0
-  %30 = insertelement <2 x float> %29, float %i.hz, i64 1
-  %31 = insertelement <4 x float> poison, float %i.ia, i64 0
-  %32 = insertelement <4 x float> %31, float %i.hz, i64 1
-  %33 = shufflevector <4 x float> %32, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
-  %34 = fmul <2 x float> %30, zeroinitializer
-  %35 = shufflevector <2 x float> %34, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   br label %bb.ak
 
 bb.ak:                                            ; preds = %.split.i, %switch.lookup18, %bb.aj
-  %.sroa.746.0.i.a = phi float [ 0.000000e+00, %.split.i ], [ 0.000000e+00, %bb.aj ], [ %i.hy, %switch.lookup18 ] ; 4 uses
-  %36 = phi <2 x i32> [ %i.hr, %.split.i ], [ %i.hr, %bb.aj ], [ %i.ib, %switch.lookup18 ]
-  %37 = phi <4 x float> [ <float 0.000000e+00, float 0.000000e+00, float poison, float poison>, %.split.i ], [ <float 0.000000e+00, float 0.000000e+00, float poison, float poison>, %bb.aj ], [ %35, %switch.lookup18 ] ; 2 uses
-  %38 = phi <4 x float> [ <float 0.000000e+00, float 0.000000e+00, float 1.000000e+00, float 1.000000e+00>, %.split.i ], [ <float 0.000000e+00, float 0.000000e+00, float 1.000000e+00, float 1.000000e+00>, %bb.aj ], [ %33, %switch.lookup18 ] ; 6 uses
-  %i.ic = sitofp <2 x i32> %36 to <2 x float>     ; 3 uses
+  %.sroa.746.0.i.a = phi float [ 1.000000e+00, %.split.i ], [ 1.000000e+00, %bb.aj ], [ %i.hz, %switch.lookup18 ] ; 7 uses
+  %.sroa.746.0.i = phi float [ 0.000000e+00, %.split.i ], [ 0.000000e+00, %bb.aj ], [ %i.hy, %switch.lookup18 ] ; 4 uses
+  %.sroa.1448.0.i = phi float [ 0.000000e+00, %.split.i ], [ 0.000000e+00, %bb.aj ], [ %i.ia, %switch.lookup18 ] ; 3 uses
+  %29 = phi <2 x i32> [ %i.hr, %.split.i ], [ %i.hr, %bb.aj ], [ %i.ib, %switch.lookup18 ]
+  %i.ic = sitofp <2 x i32> %29 to <2 x float>     ; 3 uses
   %i.id = fdiv <2 x float> <float 2.000000e+00, float -2.000000e+00>, %i.ic ; 3 uses
   %i.ie = getelementptr inbounds nuw i8, ptr %.val167, i64 10168
-  %39 = shufflevector <2 x float> %i.id, <2 x float> poison, <4 x i32> <i32 1, i32 poison, i32 1, i32 poison>
-  %40 = shufflevector <4 x float> %39, <4 x float> %38, <4 x i32> <i32 0, i32 6, i32 2, i32 poison>
-  %41 = insertelement <4 x float> %40, float %.sroa.746.0.i.a, i64 3 ; 2 uses
-  %42 = fmul <4 x float> %38, %41
-  %43 = fsub <4 x float> %38, %41
+  %30 = insertelement <2 x float> poison, float %.sroa.1448.0.i, i64 0
+  %31 = insertelement <2 x float> %30, float %.sroa.746.0.i.a, i64 1
+  %32 = fmul <2 x float> %31, zeroinitializer
+  %33 = extractelement <2 x float> %i.id, i64 1   ; 2 uses
+  %34 = fmul float %.sroa.1448.0.i, %33
+  %35 = fmul float %.sroa.746.0.i.a, %33
+  %36 = fsub float %.sroa.1448.0.i, %.sroa.746.0.i.a
+  %37 = fsub float %.sroa.746.0.i.a, %.sroa.746.0.i
   %i.if = shufflevector <2 x float> %i.id, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
   %i.ig = shufflevector <2 x float> %i.id, <2 x float> poison, <4 x i32> zeroinitializer
-  %44 = shufflevector <4 x float> %38, <4 x float> <float poison, float poison, float 0.000000e+00, float 0.000000e+00>, <4 x i32> <i32 2, i32 poison, i32 6, i32 7>
-  %i.ih = insertelement <4 x float> %44, float %.sroa.746.0.i.a, i64 1
-  %i.ii = shufflevector <4 x float> %37, <4 x float> <float poison, float poison, float 0.000000e+00, float 0.000000e+00>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %38 = insertelement <4 x float> <float poison, float poison, float 0.000000e+00, float 0.000000e+00>, float %.sroa.746.0.i.a, i64 0
+  %i.ih = insertelement <4 x float> %38, float %.sroa.746.0.i, i64 1
+  %39 = shufflevector <2 x float> %32, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
+  %i.ii = shufflevector <4 x float> %39, <4 x float> <float poison, float poison, float 0.000000e+00, float 0.000000e+00>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.ij = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.ig, <4 x float> %i.ih, <4 x float> %i.ii)
   %i.ik = fadd <4 x float> %i.ij, zeroinitializer
   store <4 x float> %i.ik, ptr %i.ie, align 8
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.val167, i64 10184
-  %45 = shufflevector <4 x float> %38, <4 x float> poison, <4 x i32> <i32 2, i32 poison, i32 poison, i32 poison>
-  %i.il = insertelement <4 x float> %45, float %.sroa.746.0.i.a, i64 1
+  %40 = insertelement <4 x float> poison, float %.sroa.746.0.i.a, i64 0
+  %i.il = insertelement <4 x float> %40, float %.sroa.746.0.i, i64 1
   %i.im = shufflevector <4 x float> %i.il, <4 x float> %i.if, <4 x i32> <i32 0, i32 1, i32 5, i32 5>
-  %46 = shufflevector <4 x float> %42, <4 x float> <float poison, float poison, float -0.000000e+00, float -0.000000e+00>, <4 x i32> <i32 0, i32 2, i32 6, i32 7>
-  %i.in = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.im, <4 x float> zeroinitializer, <4 x float> %46)
+  %41 = insertelement <4 x float> <float poison, float poison, float -0.000000e+00, float -0.000000e+00>, float %34, i64 0
+  %42 = insertelement <4 x float> %41, float %35, i64 1
+  %i.in = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.im, <4 x float> zeroinitializer, <4 x float> %42)
   %i.io = fadd <4 x float> %i.in, zeroinitializer
   store <4 x float> %i.io, ptr %.sroa.7.0..sroa_idx.i, align 8
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.val167, i64 10200
-  %47 = shufflevector <4 x float> %38, <4 x float> <float poison, float poison, float -0.000000e+00, float -0.000000e+00>, <4 x i32> <i32 2, i32 poison, i32 6, i32 7>
-  %i.ip = insertelement <4 x float> %47, float %.sroa.746.0.i.a, i64 1
-  %i.iq = shufflevector <4 x float> %37, <4 x float> <float poison, float poison, float -0.000000e+00, float -0.000000e+00>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %43 = insertelement <4 x float> <float poison, float poison, float -0.000000e+00, float -0.000000e+00>, float %.sroa.746.0.i.a, i64 0
+  %i.ip = insertelement <4 x float> %43, float %.sroa.746.0.i, i64 1
+  %i.iq = shufflevector <4 x float> %39, <4 x float> <float poison, float poison, float -0.000000e+00, float -0.000000e+00>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.ir = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.ip, <4 x float> zeroinitializer, <4 x float> %i.iq)
   %i.is = fadd <4 x float> %i.ir, <float 0.000000e+00, float 0.000000e+00, float 1.000000e+00, float 0.000000e+00>
   store <4 x float> %i.is, ptr %.sroa.11.0..sroa_idx.i, align 8
   %.sroa.15.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.val167, i64 10216
-  %48 = shufflevector <4 x float> %43, <4 x float> <float poison, float poison, float -0.000000e+00, float -0.000000e+00>, <4 x i32> <i32 1, i32 3, i32 6, i32 7>
-  %i.it = fadd <4 x float> %48, <float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 1.000000e+00>
+  %44 = insertelement <4 x float> <float poison, float poison, float -0.000000e+00, float -0.000000e+00>, float %36, i64 0
+  %45 = insertelement <4 x float> %44, float %37, i64 1
+  %i.it = fadd <4 x float> %45, <float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 1.000000e+00>
   store <4 x float> %i.it, ptr %.sroa.15.0..sroa_idx.i, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #7
   switch i32 %.0.i.i172, label %bb.am [

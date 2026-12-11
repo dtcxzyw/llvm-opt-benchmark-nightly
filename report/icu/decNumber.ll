@@ -205,59 +205,21 @@ bb.ad:                                            ; preds = %.lr.ph355, %bb.ac
 
 .lr.ph365:                                        ; preds = %.preheader, %.lr.ph365
   %.3364 = phi ptr [ %i.hk, %.lr.ph365 ], [ %i.bw, %.preheader ] ; 2 uses
-  %.0230363 = phi ptr [ %i.hj, %.lr.ph365 ], [ %.0247, %.preheader ] ; 10 uses
+  %.0230363 = phi ptr [ %i.hj, %.lr.ph365 ], [ %.0247, %.preheader ] ; 3 uses
   %i.hg = load i64, ptr %.3364, align 8, !tbaa !102
-  %i.hh = trunc i64 %i.hg to i32                  ; 9 uses
-  %5 = udiv i32 %i.hh, 10                         ; 2 uses
-  %.neg = mul i32 %5, 246
-  %6 = add i32 %.neg, %i.hh
-  %7 = trunc i32 %6 to i8
-  store i8 %7, ptr %.0230363, align 1, !tbaa !19
-  %8 = getelementptr inbounds nuw i8, ptr %.0230363, i64 1
-  %9 = udiv i32 %i.hh, 100                        ; 2 uses
-  %.neg.1 = mul i32 %9, 246
-  %10 = add i32 %.neg.1, %5
-  %11 = trunc i32 %10 to i8
-  store i8 %11, ptr %8, align 1, !tbaa !19
-  %12 = getelementptr inbounds nuw i8, ptr %.0230363, i64 2
-  %13 = udiv i32 %i.hh, 1000                      ; 2 uses
-  %.neg.2 = mul nuw nsw i32 %13, 246
-  %14 = add nuw nsw i32 %.neg.2, %9
-  %15 = trunc i32 %14 to i8
-  store i8 %15, ptr %12, align 1, !tbaa !19
-  %16 = getelementptr inbounds nuw i8, ptr %.0230363, i64 3
-  %17 = udiv i32 %i.hh, 10000                     ; 2 uses
-  %.neg.3 = mul nuw nsw i32 %17, 246
-  %18 = add nuw nsw i32 %.neg.3, %13
-  %19 = trunc i32 %18 to i8
-  store i8 %19, ptr %16, align 1, !tbaa !19
-  %20 = getelementptr inbounds nuw i8, ptr %.0230363, i64 4
-  %21 = udiv i32 %i.hh, 100000                    ; 2 uses
-  %.neg.4 = mul nuw nsw i32 %21, 246
-  %22 = add nuw nsw i32 %.neg.4, %17
-  %23 = trunc i32 %22 to i8
-  store i8 %23, ptr %20, align 1, !tbaa !19
-  %24 = getelementptr inbounds nuw i8, ptr %.0230363, i64 5
-  %25 = udiv i32 %i.hh, 1000000                   ; 2 uses
-  %.neg.5 = mul nuw nsw i32 %25, 246
-  %26 = add nuw nsw i32 %.neg.5, %21
-  %27 = trunc i32 %26 to i8
-  store i8 %27, ptr %24, align 1, !tbaa !19
-  %28 = getelementptr inbounds nuw i8, ptr %.0230363, i64 6
-  %29 = udiv i32 %i.hh, 10000000                  ; 2 uses
-  %.neg.6 = mul nuw nsw i32 %29, 246
-  %30 = add nuw nsw i32 %.neg.6, %25
-  %31 = trunc i32 %30 to i8
-  store i8 %31, ptr %28, align 1, !tbaa !19
-  %i.hi = getelementptr inbounds nuw i8, ptr %.0230363, i64 7
-  %32 = udiv i32 %i.hh, 100000000                 ; 2 uses
-  %.neg.7 = mul nuw nsw i32 %32, 246
-  %33 = add nuw nsw i32 %.neg.7, %29
-  %34 = trunc i32 %33 to i8
-  store i8 %34, ptr %i.hi, align 1, !tbaa !19
-  %35 = getelementptr inbounds nuw i8, ptr %.0230363, i64 8
-  %36 = trunc nuw nsw i32 %32 to i8
-  store i8 %36, ptr %35, align 1, !tbaa !19
+  %i.hh = trunc i64 %i.hg to i32
+  %5 = insertelement <8 x i32> poison, i32 %i.hh, i64 0 ; 2 uses
+  %6 = shufflevector <8 x i32> %5, <8 x i32> poison, <8 x i32> zeroinitializer
+  %7 = udiv <8 x i32> %6, <i32 10, i32 100, i32 1000, i32 10000, i32 100000, i32 1000000, i32 10000000, i32 100000000> ; 3 uses
+  %8 = mul <8 x i32> %7, splat (i32 246)
+  %9 = shufflevector <8 x i32> %5, <8 x i32> %7, <8 x i32> <i32 0, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14>
+  %10 = add <8 x i32> %8, %9
+  %11 = trunc <8 x i32> %10 to <8 x i8>
+  store <8 x i8> %11, ptr %.0230363, align 1, !tbaa !19
+  %i.hi = getelementptr inbounds nuw i8, ptr %.0230363, i64 8
+  %12 = bitcast <8 x i32> %7 to <32 x i8>
+  %13 = extractelement <32 x i8> %12, i64 28
+  store i8 %13, ptr %i.hi, align 1, !tbaa !19
   %i.hj = getelementptr inbounds nuw i8, ptr %.0230363, i64 9 ; 2 uses
   %i.hk = getelementptr inbounds nuw i8, ptr %.3364, i64 8 ; 2 uses
   %i.hl = icmp ult ptr %i.hk, %i.ep

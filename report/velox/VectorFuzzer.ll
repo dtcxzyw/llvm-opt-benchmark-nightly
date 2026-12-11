@@ -205,9 +205,8 @@ bb.o:                                             ; preds = %.lr.ph100
 
 bb.p:                                             ; preds = %bb.f
   %i.gr = fptoui double %i.w to i64
-  %i.gs = sext i32 %2 to i64                      ; 4 uses
-  %.sroa.speculated63 = tail call i64 @llvm.umin.i64(i64 %i.gs, i64 %i.gr)
-  %i.gt = tail call i64 @llvm.usub.sat.i64(i64 %i.gs, i64 %.sroa.speculated63) ; 2 uses
+  %i.gs = sext i32 %2 to i64                      ; 3 uses
+  %i.gt = tail call i64 @llvm.usub.sat.i64(i64 %i.gs, i64 %i.gr) ; 2 uses
   %i.gu = icmp ult i64 %i.gt, %i.gs
   br i1 %i.gu, label %.lr.ph97, label %.loopexit
 

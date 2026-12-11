@@ -202,12 +202,13 @@ bb.t:                                             ; preds = %._crit_edge169
   store i8 1, ptr %i.cn, align 8
   %i.co = sitofp i32 %.0143.lcssa to double
   %i.cp = getelementptr inbounds nuw i8, ptr %0, i64 68
-  %8 = insertelement <2 x i32> poison, i32 %2, i64 0
-  %9 = insertelement <2 x i32> %8, i32 %i.cm, i64 1
-  %10 = sitofp <2 x i32> %9 to <2 x double>       ; 3 uses
-  %i.cq = insertelement <2 x double> poison, double %i.co, i64 0
-  %i.cr = insertelement <2 x double> %i.cq, double %.0141.lcssa, i64 1
-  %i.cs = fdiv <2 x double> %i.cr, %10            ; 2 uses
+  %8 = sitofp i32 %2 to double
+  %9 = sitofp i32 %i.cm to double                 ; 3 uses
+  %10 = insertelement <2 x double> poison, double %i.co, i64 0
+  %11 = insertelement <2 x double> %10, double %.0141.lcssa, i64 1
+  %i.cq = insertelement <2 x double> poison, double %8, i64 0
+  %i.cr = insertelement <2 x double> %i.cq, double %9, i64 1
+  %i.cs = fdiv <2 x double> %11, %i.cr            ; 2 uses
   %i.ct = extractelement <2 x double> %i.cs, i64 0
   %i.cu = fptrunc double %i.ct to float           ; 2 uses
   store float %i.cu, ptr %i.cp, align 4
@@ -307,14 +308,10 @@ bb.ab:                                            ; preds = %bb.aa
   %i.ek = sext i32 %i.ej to i64
   %i.el = call ptr @palloc_mul(i64 noundef 4, i64 noundef %i.ek) #8 ; 4 uses
   %.not186 = icmp eq i32 %.0, 0
-  br i1 %.not186, label %._crit_edge184, label %.lr.ph183.preheader
+  br i1 %.not186, label %._crit_edge184, label %.lr.ph183
 
-.lr.ph183.preheader:                              ; preds = %bb.ab
-  %11 = extractelement <2 x double> %10, i64 1
-  br label %.lr.ph183
-
-.lr.ph183:                                        ; preds = %.lr.ph183.preheader, %.lr.ph183
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph183 ], [ 0, %.lr.ph183.preheader ] ; 4 uses
+.lr.ph183:                                        ; preds = %bb.ab, %.lr.ph183
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph183 ], [ 0, %bb.ab ] ; 4 uses
   %i.em = getelementptr inbounds nuw [8 x i8], ptr %i.dg, i64 %indvars.iv
   %i.en = load ptr, ptr %i.em, align 8            ; 3 uses
   %i.eo = load ptr, ptr %i.en, align 8
@@ -327,7 +324,7 @@ bb.ab:                                            ; preds = %bb.aa
   %i.eu = getelementptr inbounds nuw i8, ptr %i.en, i64 16
   %i.ev = load i32, ptr %i.eu, align 8
   %i.ew = sitofp i32 %i.ev to double
-  %i.ex = fdiv double %i.ew, %11
+  %i.ex = fdiv double %i.ew, %9
   %i.ey = fptrunc double %i.ex to float
   %i.ez = getelementptr inbounds nuw [4 x i8], ptr %i.el, i64 %indvars.iv
   store float %i.ey, ptr %i.ez, align 4
@@ -342,8 +339,9 @@ bb.ab:                                            ; preds = %bb.aa
   %i.fd = add nuw i32 %.0, 1
   %i.fe = zext nneg i32 %.0 to i64
   %i.ff = getelementptr inbounds nuw [4 x i8], ptr %i.el, i64 %i.fe
-  %12 = shufflevector <2 x double> %10, <2 x double> poison, <2 x i32> <i32 1, i32 1>
-  %i.fg = fdiv <2 x double> %i.fc, %12
+  %12 = insertelement <2 x double> poison, double %9, i64 0
+  %13 = shufflevector <2 x double> %12, <2 x double> poison, <2 x i32> zeroinitializer
+  %i.fg = fdiv <2 x double> %i.fc, %13
   %i.fh = fptrunc <2 x double> %i.fg to <2 x float> ; 2 uses
   %i.fi = extractelement <2 x float> %i.fh, i64 0
   store float %i.fi, ptr %i.ff, align 4

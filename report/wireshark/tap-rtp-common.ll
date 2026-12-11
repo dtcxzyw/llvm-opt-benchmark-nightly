@@ -202,8 +202,10 @@ bb.b:                                             ; preds = %bb.a
   %i.co = fmul double %i.ch, %i.cn
   %i.cp = fptoui double %i.co to i32
   %i.cq = uitofp i32 %i.cp to double
-  %2 = fmul double %i.ch, %i.cq
-  %3 = fmul double %i.ci, 1.000000e+02
+  %2 = insertelement <2 x double> <double poison, double 1.000000e+02>, double %i.cq, i64 0
+  %3 = insertelement <2 x double> poison, double %i.ch, i64 0
+  %4 = insertelement <2 x double> %3, double %i.ci, i64 1
+  %5 = fmul <2 x double> %4, %2
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -212,12 +214,9 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink85 = phi double [ %2, %bb.b ], [ 0.000000e+00, %bb.c ]
-  %.sink84 = phi double [ %3, %bb.b ], [ 0.000000e+00, %bb.c ]
+  %6 = phi <2 x double> [ %5, %bb.b ], [ zeroinitializer, %bb.c ]
   %i.cs = getelementptr i8, ptr %1, i64 136
-  store double %.sink85, ptr %i.cs, align 8
-  %4 = getelementptr i8, ptr %1, i64 144
-  store double %.sink84, ptr %4, align 8
+  store <2 x double> %6, ptr %i.cs, align 8
   %i.ct = fdiv double %i.bp, 1.000000e+03
   %i.cu = getelementptr i8, ptr %1, i64 152
   store double %i.ct, ptr %i.cu, align 8

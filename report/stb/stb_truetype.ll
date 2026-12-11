@@ -204,48 +204,46 @@ bb.a:
   br i1 %exitcond108, label %.loopexit, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %i.a = insertelement <2 x float> poison, float %4, i64 0 ; 2 uses
+  %i.a = insertelement <2 x float> poison, float %4, i64 0
   %i.b = insertelement <2 x float> %i.a, float %5, i64 1
   %i.c = insertelement <2 x float> poison, float %6, i64 0
   %i.d = insertelement <2 x float> %i.c, float %7, i64 1
-  %i.e = insertelement <2 x float> poison, float %2, i64 0 ; 2 uses
-  %12 = insertelement <2 x float> %i.e, float %3, i64 1
-  %13 = insertelement <2 x float> poison, float %3, i64 0
-  %14 = insertelement <2 x float> %13, float %5, i64 1
-  %15 = insertelement <2 x float> poison, float %5, i64 0
-  %16 = insertelement <2 x float> %15, float %7, i64 1
-  %17 = insertelement <2 x float> %i.e, float %4, i64 1
-  %i.f = insertelement <2 x float> %i.a, float %6, i64 1
+  %i.e = insertelement <2 x float> poison, float %2, i64 0
+  %i.f = insertelement <2 x float> %i.e, float %3, i64 1
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %tailrecurse
   %.tr106115 = phi i32 [ %i.an, %tailrecurse ], [ %11, %.lr.ph.preheader ]
-  %.tr102114 = phi float [ %31, %tailrecurse ], [ %7, %.lr.ph.preheader ] ; 2 uses
-  %.tr101113 = phi float [ %32, %tailrecurse ], [ %6, %.lr.ph.preheader ] ; 2 uses
-  %.tr98110 = phi float [ %i.al, %tailrecurse ], [ %3, %.lr.ph.preheader ] ; 2 uses
-  %.tr97109 = phi float [ %i.am, %tailrecurse ], [ %2, %.lr.ph.preheader ] ; 2 uses
-  %i.g = phi <2 x float> [ %33, %tailrecurse ], [ %i.f, %.lr.ph.preheader ]
-  %18 = phi <2 x float> [ %34, %tailrecurse ], [ %17, %.lr.ph.preheader ]
-  %19 = phi <2 x float> [ %35, %tailrecurse ], [ %16, %.lr.ph.preheader ]
-  %20 = phi <2 x float> [ %37, %tailrecurse ], [ %14, %.lr.ph.preheader ]
-  %21 = phi <2 x float> [ %i.ak, %tailrecurse ], [ %12, %.lr.ph.preheader ]
-  %22 = phi <2 x float> [ %i.ai, %tailrecurse ], [ %i.b, %.lr.ph.preheader ] ; 2 uses
-  %23 = phi <2 x float> [ %i.ae, %tailrecurse ], [ %i.d, %.lr.ph.preheader ]
-  %i.h = fsub float %8, %.tr97109                 ; 2 uses
-  %i.i = fsub float %9, %.tr98110                 ; 2 uses
+  %.tr102114 = phi float [ %i.al, %tailrecurse ], [ %3, %.lr.ph.preheader ] ; 3 uses
+  %.tr101113 = phi float [ %i.am, %tailrecurse ], [ %2, %.lr.ph.preheader ] ; 3 uses
+  %12 = phi <2 x float> [ %i.ak, %tailrecurse ], [ %i.f, %.lr.ph.preheader ]
+  %13 = phi <2 x float> [ %i.ai, %tailrecurse ], [ %i.b, %.lr.ph.preheader ] ; 5 uses
+  %i.g = phi <2 x float> [ %i.ae, %tailrecurse ], [ %i.d, %.lr.ph.preheader ] ; 4 uses
+  %14 = fsub float %8, %.tr101113                 ; 2 uses
+  %15 = fsub float %9, %.tr102114                 ; 2 uses
+  %16 = fmul float %15, %15
+  %17 = tail call float @llvm.fmuladd.f32(float %14, float %14, float %16)
+  %sqrt = tail call float @llvm.sqrt.f32(float %17) ; 2 uses
+  %18 = extractelement <2 x float> %i.g, i64 0    ; 2 uses
+  %i.h = fsub float %8, %18                       ; 2 uses
+  %19 = extractelement <2 x float> %i.g, i64 1    ; 3 uses
+  %i.i = fsub float %9, %19                       ; 2 uses
   %i.j = fmul float %i.i, %i.i
   %i.k = tail call float @llvm.fmuladd.f32(float %i.h, float %i.h, float %i.j)
-  %sqrt = tail call float @llvm.sqrt.f32(float %i.k) ; 2 uses
-  %24 = fsub float %8, %.tr101113                 ; 2 uses
-  %i.l = fsub float %9, %.tr102114                ; 2 uses
-  %25 = fmul float %i.l, %i.l
-  %26 = tail call float @llvm.fmuladd.f32(float %24, float %24, float %25)
-  %27 = fpext float %26 to double
-  %sqrt93 = tail call double @llvm.sqrt.f64(double %27)
-  %28 = fsub <2 x float> %i.g, %18                ; 2 uses
-  %29 = fsub <2 x float> %19, %20                 ; 2 uses
-  %30 = fmul <2 x float> %29, %29
-  %i.m = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %28, <2 x float> %28, <2 x float> %30)
+  %20 = fpext float %i.k to double
+  %sqrt93 = tail call double @llvm.sqrt.f64(double %20)
+  %21 = extractelement <2 x float> %13, i64 0
+  %foldExtExtBinop = fsub <2 x float> %i.g, %13
+  %22 = extractelement <2 x float> %13, i64 1     ; 2 uses
+  %i.l = fsub float %19, %22
+  %23 = fsub float %21, %.tr101113
+  %24 = fsub float %22, %.tr102114
+  %25 = insertelement <2 x float> poison, float %24, i64 0
+  %26 = insertelement <2 x float> %25, float %i.l, i64 1 ; 2 uses
+  %27 = fmul <2 x float> %26, %26
+  %28 = insertelement <2 x float> poison, float %23, i64 0
+  %29 = shufflevector <2 x float> %28, <2 x float> %foldExtExtBinop, <2 x i32> <i32 0, i32 2> ; 2 uses
+  %i.m = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %29, <2 x float> %29, <2 x float> %27)
   %i.n = fpext <2 x float> %i.m to <2 x double>
   %i.o = tail call <2 x double> @llvm.sqrt.v2f64(<2 x double> %i.n) ; 2 uses
   %shift = shufflevector <2 x double> %i.o, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
@@ -260,23 +258,21 @@ bb.a:
   br i1 %i.v, label %tailrecurse, label %bb.b
 
 tailrecurse:                                      ; preds = %.lr.ph
-  %i.w = fadd <2 x float> %21, %22
-  %i.x = fadd <2 x float> %22, %23
-  %i.y = fadd float %8, %.tr101113
-  %i.z = fadd float %9, %.tr102114
+  %i.w = fadd <2 x float> %12, %13
+  %i.x = fadd <2 x float> %13, %i.g
+  %i.y = fadd float %8, %18
+  %i.z = fadd float %9, %19
   %i.aa = fmul <2 x float> %i.w, splat (float 5.000000e-01) ; 3 uses
   %i.ab = fmul <2 x float> %i.x, splat (float 5.000000e-01) ; 2 uses
   %i.ac = insertelement <2 x float> poison, float %i.y, i64 0
   %i.ad = insertelement <2 x float> %i.ac, float %i.z, i64 1
-  %i.ae = fmul <2 x float> %i.ad, splat (float 5.000000e-01) ; 6 uses
-  %31 = extractelement <2 x float> %i.ae, i64 1
-  %32 = extractelement <2 x float> %i.ae, i64 0
+  %i.ae = fmul <2 x float> %i.ad, splat (float 5.000000e-01) ; 2 uses
   %i.af = fadd <2 x float> %i.aa, %i.ab
   %i.ag = fmul <2 x float> %i.af, splat (float 5.000000e-01) ; 3 uses
   %i.ah = fadd <2 x float> %i.ab, %i.ae
-  %i.ai = fmul <2 x float> %i.ah, splat (float 5.000000e-01) ; 6 uses
+  %i.ai = fmul <2 x float> %i.ah, splat (float 5.000000e-01) ; 2 uses
   %i.aj = fadd <2 x float> %i.ag, %i.ai
-  %i.ak = fmul <2 x float> %i.aj, splat (float 5.000000e-01) ; 5 uses
+  %i.ak = fmul <2 x float> %i.aj, splat (float 5.000000e-01) ; 3 uses
   %i.al = extractelement <2 x float> %i.ak, i64 1 ; 2 uses
   %i.am = extractelement <2 x float> %i.ak, i64 0 ; 2 uses
   %i.an = add i32 %.tr106115, 1                   ; 3 uses
@@ -284,13 +280,8 @@ tailrecurse:                                      ; preds = %.lr.ph
   %i.ap = extractelement <2 x float> %i.ag, i64 1
   %i.aq = extractelement <2 x float> %i.aa, i64 0
   %i.ar = extractelement <2 x float> %i.aa, i64 1
-  tail call void @stbtt__tesselate_cubic(ptr noundef %0, ptr noundef %1, float noundef %.tr97109, float noundef %.tr98110, float noundef %i.aq, float noundef %i.ar, float noundef %i.ao, float noundef %i.ap, float noundef %i.am, float noundef %i.al, float noundef %10, i32 noundef %i.an)
+  tail call void @stbtt__tesselate_cubic(ptr noundef %0, ptr noundef %1, float noundef %.tr101113, float noundef %.tr102114, float noundef %i.aq, float noundef %i.ar, float noundef %i.ao, float noundef %i.ap, float noundef %i.am, float noundef %i.al, float noundef %10, i32 noundef %i.an)
   %exitcond = icmp eq i32 %i.an, %smax
-  %33 = shufflevector <2 x float> %i.ai, <2 x float> %i.ae, <2 x i32> <i32 0, i32 2>
-  %34 = shufflevector <2 x float> %i.ak, <2 x float> %i.ai, <2 x i32> <i32 0, i32 2>
-  %35 = shufflevector <2 x float> %i.ai, <2 x float> %i.ae, <2 x i32> <i32 1, i32 3>
-  %36 = shufflevector <2 x float> %i.ak, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %37 = shufflevector <2 x float> %36, <2 x float> %i.ai, <2 x i32> <i32 0, i32 3>
   br i1 %exitcond, label %.loopexit, label %.lr.ph
 
 bb.b:                                             ; preds = %.lr.ph
