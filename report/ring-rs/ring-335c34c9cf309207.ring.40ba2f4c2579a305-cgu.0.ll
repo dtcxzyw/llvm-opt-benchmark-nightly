@@ -205,10 +205,10 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.g, %bb.b
   %storemerge9.i.i.i = phi i64 [ 0, %bb.b ], [ %i.cx, %bb.g ] ; 5 uses
-  %i.bb = phi <2 x i64> [ %i.ba, %bb.b ], [ %i.cs, %bb.g ] ; 4 uses
-  %i.bc = phi <2 x i64> [ %i.ad, %bb.b ], [ %i.ct, %bb.g ] ; 4 uses
-  %i.bd = phi <2 x i64> [ %i.ad, %bb.b ], [ %i.cu, %bb.g ] ; 6 uses
-  %i.be = phi <2 x i64> [ %i.ba, %bb.b ], [ %i.cv, %bb.g ] ; 6 uses
+  %i.bb = phi <2 x i64> [ %i.ad, %bb.b ], [ %i.cs, %bb.g ] ; 6 uses
+  %i.bc = phi <2 x i64> [ %i.ba, %bb.b ], [ %i.ct, %bb.g ] ; 6 uses
+  %i.bd = phi <2 x i64> [ %i.ba, %bb.b ], [ %i.cu, %bb.g ] ; 4 uses
+  %i.be = phi <2 x i64> [ %i.ad, %bb.b ], [ %i.cv, %bb.g ] ; 4 uses
   switch i64 %storemerge9.i.i.i, label %bb.e [
     i64 0, label %bb.g
     i64 1, label %bb.d
@@ -228,8 +228,8 @@ bb.f:                                             ; preds = %bb.e
   %i.bj = getelementptr i8, ptr %i.bi, i64 -1
   %i.bk = load i8, ptr %i.bj, align 1, !noalias !3492, !noundef !15 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !3492
-  %i.bl = extractelement <2 x i64> %i.be, i64 0
-  %i.bm = extractelement <2 x i64> %i.be, i64 1
+  %i.bl = extractelement <2 x i64> %i.bc, i64 0
+  %i.bm = extractelement <2 x i64> %i.bc, i64 1
   call fastcc void @_RNvNtNtNtCs5yxAJGbRKSL_4ring4aead3aes8fallback9sub_block(ptr noalias nofree noundef align 8 captures(address) dereferenceable(16) %i.d, i64 %i.bl, i64 %i.bm), !noalias !3492
   %i.bn = load <2 x i64>, ptr %i.d, align 16, !alias.scope !3493, !noalias !3492 ; 2 uses
   %i.bo = and i8 %i.bk, 15
@@ -243,7 +243,7 @@ bb.f:                                             ; preds = %bb.e
   %i.bw = insertelement <2 x i64> poison, i64 %i.bp, i64 0
   %i.bx = insertelement <2 x i64> %i.bw, i64 %i.br, i64 1
   %i.by = xor <2 x i64> %i.bv, %i.bx
-  %i.bz = xor <2 x i64> %i.by, %i.bd              ; 4 uses
+  %i.bz = xor <2 x i64> %i.by, %i.bb              ; 4 uses
   %i.ca = shl <2 x i64> %i.bz, splat (i64 16)
   %i.cb = shl <2 x i64> %i.bz, splat (i64 32)
   %i.cc = shl <2 x i64> %i.bz, splat (i64 48)
@@ -255,12 +255,12 @@ bb.f:                                             ; preds = %bb.e
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !3492
-  %i.cg = extractelement <2 x i64> %i.bd, i64 0
-  %i.ch = extractelement <2 x i64> %i.bd, i64 1
+  %i.cg = extractelement <2 x i64> %i.bb, i64 0
+  %i.ch = extractelement <2 x i64> %i.bb, i64 1
   call fastcc void @_RNvNtNtNtCs5yxAJGbRKSL_4ring4aead3aes8fallback9sub_block(ptr noalias nofree noundef align 8 captures(address) dereferenceable(16) %i.c, i64 %i.cg, i64 %i.ch), !noalias !3492
   %i.ci = load <2 x i64>, ptr %i.c, align 16, !alias.scope !3494, !noalias !3492
   %i.cj = lshr <2 x i64> %i.ci, splat (i64 48)
-  %i.ck = xor <2 x i64> %i.cj, %i.be              ; 4 uses
+  %i.ck = xor <2 x i64> %i.cj, %i.bc              ; 4 uses
   %i.cl = shl <2 x i64> %i.ck, splat (i64 16)
   %i.cm = shl <2 x i64> %i.ck, splat (i64 32)
   %i.cn = shl <2 x i64> %i.ck, splat (i64 48)
@@ -271,11 +271,11 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.g
 
 bb.g:                                             ; preds = %.lr.ph.i.i.i.i.i.i, %bb.f, %bb.d, %bb.c
-  %i.cr = phi <2 x i64> [ %i.cf, %bb.f ], [ %i.cq, %.lr.ph.i.i.i.i.i.i ], [ %i.bb, %bb.d ], [ %i.bc, %bb.c ]
-  %i.cs = phi <2 x i64> [ %i.bb, %bb.f ], [ %i.cq, %.lr.ph.i.i.i.i.i.i ], [ %i.bb, %bb.d ], [ %i.bb, %bb.c ]
-  %i.ct = phi <2 x i64> [ %i.cf, %bb.f ], [ %i.bc, %.lr.ph.i.i.i.i.i.i ], [ %i.bc, %bb.d ], [ %i.bc, %bb.c ]
-  %i.cu = phi <2 x i64> [ %i.cf, %bb.f ], [ %i.bd, %.lr.ph.i.i.i.i.i.i ], [ %i.bd, %bb.d ], [ %i.bd, %bb.c ]
-  %i.cv = phi <2 x i64> [ %i.be, %bb.f ], [ %i.cq, %.lr.ph.i.i.i.i.i.i ], [ %i.be, %bb.d ], [ %i.be, %bb.c ]
+  %i.cr = phi <2 x i64> [ %i.cf, %bb.f ], [ %i.cq, %.lr.ph.i.i.i.i.i.i ], [ %i.bd, %bb.d ], [ %i.be, %bb.c ]
+  %i.cs = phi <2 x i64> [ %i.cf, %bb.f ], [ %i.bb, %.lr.ph.i.i.i.i.i.i ], [ %i.bb, %bb.d ], [ %i.bb, %bb.c ]
+  %i.ct = phi <2 x i64> [ %i.bc, %bb.f ], [ %i.cq, %.lr.ph.i.i.i.i.i.i ], [ %i.bc, %bb.d ], [ %i.bc, %bb.c ]
+  %i.cu = phi <2 x i64> [ %i.bd, %bb.f ], [ %i.cq, %.lr.ph.i.i.i.i.i.i ], [ %i.bd, %bb.d ], [ %i.bd, %bb.c ]
+  %i.cv = phi <2 x i64> [ %i.cf, %bb.f ], [ %i.be, %.lr.ph.i.i.i.i.i.i ], [ %i.be, %bb.d ], [ %i.be, %bb.c ]
   %i.cw = getelementptr inbounds nuw [16 x i8], ptr %i.e, i64 %storemerge9.i.i.i
   store <2 x i64> %i.cr, ptr %i.cw, align 8, !noalias !3495
   %i.cx = add nuw nsw i64 %storemerge9.i.i.i, 1   ; 2 uses
