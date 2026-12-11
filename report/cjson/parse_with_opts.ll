@@ -204,15 +204,13 @@ bb.e:                                             ; preds = %bb.c, %bb.d
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @parse_with_opts_should_handle_incomplete_json() #8 {
 bb.a:
-  %i.a = alloca [11 x i8], align 1                ; 6 uses
+  %i.a = alloca [11 x i8], align 1                ; 5 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(11) %i.a, ptr noundef nonnull align 1 dereferenceable(11) @__const.parse_with_opts_should_handle_incomplete_json.json, i64 11, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #28
   store ptr null, ptr %i.b, align 8, !tbaa !46
-  %0 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #29
-  %1 = add i64 %0, 1
-  %i.c = call ptr @cJSON_ParseWithLengthOpts(ptr noundef nonnull %i.a, i64 noundef %1, ptr noundef nonnull %i.b, i32 noundef 0)
+  %i.c = call ptr @cJSON_ParseWithLengthOpts(ptr noundef nonnull %i.a, i64 noundef 11, ptr noundef nonnull %i.b, i32 noundef 0)
   %i.d = icmp eq ptr %i.c, null
   br i1 %i.d, label %bb.c, label %bb.b
 
@@ -280,15 +278,13 @@ bb.e:                                             ; preds = %bb.c, %bb.d
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @parse_with_opts_should_return_parse_end() #8 {
 bb.a:
-  %i.a = alloca [18 x i8], align 16               ; 6 uses
+  %i.a = alloca [18 x i8], align 16               ; 5 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(18) %i.a, ptr noundef nonnull align 16 dereferenceable(18) @__const.parse_with_opts_should_return_parse_end.json, i64 18, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #28
   store ptr null, ptr %i.b, align 8, !tbaa !46
-  %0 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #29
-  %1 = add i64 %0, 1
-  %i.c = call ptr @cJSON_ParseWithLengthOpts(ptr noundef nonnull %i.a, i64 noundef %1, ptr noundef nonnull %i.b, i32 noundef 0) ; 2 uses
+  %i.c = call ptr @cJSON_ParseWithLengthOpts(ptr noundef nonnull %i.a, i64 noundef 18, ptr noundef nonnull %i.b, i32 noundef 0) ; 2 uses
   %.not = icmp eq ptr %i.c, null
   br i1 %.not, label %bb.b, label %bb.c
 

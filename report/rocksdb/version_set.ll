@@ -205,15 +205,14 @@ bb.d:                                             ; preds = %._crit_edge
   %i.bk = insertelement <2 x double> <double poison, double f0x43F0000000000000>, double %i.bh, i64 0
   %i.bl = insertelement <2 x double> poison, double %i.bi, i64 0
   %i.bm = insertelement <2 x double> %i.bl, double %i.bj, i64 1
-  %i.bn = fdiv <2 x double> %i.bk, %i.bm          ; 3 uses
-  %shift = shufflevector <2 x double> %i.bn, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %1 = fcmp ult <2 x double> %i.bn, %shift
-  %2 = extractelement <2 x i1> %1, i64 0
-  br i1 %2, label %bb.e, label %._crit_edge.thread
+  %i.bn = fdiv <2 x double> %i.bk, %i.bm          ; 2 uses
+  %1 = extractelement <2 x double> %i.bn, i64 0   ; 2 uses
+  %2 = extractelement <2 x double> %i.bn, i64 1
+  %3 = fcmp ult double %1, %2
+  br i1 %3, label %bb.e, label %._crit_edge.thread
 
 bb.e:                                             ; preds = %bb.d
-  %3 = extractelement <2 x double> %i.bn, i64 0
-  %i.bo = fmul double %3, %i.bj
+  %i.bo = fmul double %1, %i.bj
   %i.bp = fptoui double %i.bo to i64
   br label %._crit_edge.thread
 

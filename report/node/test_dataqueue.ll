@@ -204,7 +204,7 @@ declare ptr @llvm.invariant.start.p0(i64 immarg, ptr captures(none)) #1
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local void @_ZN28DataQueue_InMemoryEntry_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #0 align 2 !guid !478 {
 bb.a:
-  %i.a = alloca [12 x i8], align 1                ; 5 uses
+  %i.a = alloca [12 x i8], align 1                ; 4 uses
   %1 = alloca %"class.std::shared_ptr", align 16  ; 5 uses
   %2 = alloca %"class.std::unique_ptr", align 8   ; 5 uses
   %3 = alloca %"class.std::unique_ptr.19", align 8 ; 10 uses
@@ -217,10 +217,9 @@ bb.a:
   %10 = alloca %"class.std::unique_ptr.19", align 8 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(12) %i.a, ptr noundef nonnull align 1 dereferenceable(12) @__const._ZN29DataQueue_DataQueueEntry_Test8TestBodyEv.buffer1, i64 12, i1 false)
-  %11 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #30 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
-  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %2, ptr noundef nonnull %i.a, i64 noundef %11, ptr noundef nonnull @"_ZZN28DataQueue_InMemoryEntry_Test8TestBodyEvEN3$_08__invokeEPvmS1_", ptr noundef null) #25
+  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %2, ptr noundef nonnull %i.a, i64 noundef 11, ptr noundef nonnull @"_ZZN28DataQueue_InMemoryEntry_Test8TestBodyEvEN3$_08__invokeEPvmS1_", ptr noundef null) #25
   call void @_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EEC2IS1_St14default_deleteIS1_EvEEOSt10unique_ptrIT_T0_E(ptr noundef nonnull align 8 dereferenceable(16) %1, ptr noundef nonnull align 8 dereferenceable(8) %2)
   %i.b = load ptr, ptr %2, align 8                ; 3 uses
   %.not.i = icmp eq ptr %i.b, null
@@ -259,7 +258,7 @@ bb.d:                                             ; preds = %bb.b
   br label %_ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit
 
 _ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit: ; preds = %_ZNSt10unique_ptrIN2v812BackingStoreESt14default_deleteIS1_EED2Ev.exit, %bb.c, %bb.d
-  call void @_ZN4node9DataQueue35CreateInMemoryEntryFromBackingStoreESt10shared_ptrIN2v812BackingStoreEEmm(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.19") align 8 %3, ptr noundef nonnull %4, i64 noundef 0, i64 noundef %11) #25
+  call void @_ZN4node9DataQueue35CreateInMemoryEntryFromBackingStoreESt10shared_ptrIN2v812BackingStoreEEmm(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.19") align 8 %3, ptr noundef nonnull %4, i64 noundef 0, i64 noundef 11) #25
   %i.l = load ptr, ptr %i.c, align 8              ; 8 uses
   %.not.i.i = icmp eq ptr %i.l, null
   br i1 %.not.i.i, label %_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit, label %bb.e
@@ -332,12 +331,12 @@ bb.l:                                             ; preds = %_ZNSt12__shared_ptr
   br i1 %i.am, label %_ZNOSt8optionalImE5valueEv.exit, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit:                  ; preds = %bb.l
   %i.an = extractvalue { i64, i8 } %i.ak, 0
-  %.not = icmp eq i64 %i.an, %11
+  %.not = icmp eq i64 %i.an, 11
   br i1 %.not, label %bb.o, label %bb.n, !prof !443
 
 bb.n:                                             ; preds = %_ZNOSt8optionalImE5valueEv.exit
@@ -375,13 +374,12 @@ bb.q:                                             ; preds = %bb.o
   br i1 %i.bd, label %_ZNOSt8optionalImE5valueEv.exit11, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit11:                ; preds = %bb.q
   %i.be = extractvalue { i64, i8 } %i.bb, 0
-  %12 = add i64 %11, -2
-  %.not4 = icmp eq i64 %i.be, %12
+  %.not4 = icmp eq i64 %i.be, 9
   br i1 %.not4, label %bb.t, label %bb.s, !prof !443
 
 bb.s:                                             ; preds = %_ZNOSt8optionalImE5valueEv.exit11
@@ -419,7 +417,7 @@ bb.v:                                             ; preds = %bb.t
   br i1 %i.bu, label %_ZNOSt8optionalImE5valueEv.exit12, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit12:                ; preds = %bb.v
@@ -458,7 +456,7 @@ bb.aa:                                            ; preds = %bb.y
   br i1 %i.cg, label %_ZNOSt8optionalImE5valueEv.exit14, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit14:                ; preds = %bb.aa
@@ -497,7 +495,7 @@ bb.af:                                            ; preds = %bb.ad
   br i1 %i.cs, label %_ZNOSt8optionalImE5valueEv.exit16, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit16:                ; preds = %bb.af
@@ -536,7 +534,7 @@ bb.ak:                                            ; preds = %bb.ai
   br i1 %i.de, label %_ZNOSt8optionalImE5valueEv.exit18, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit18:                ; preds = %bb.ak
@@ -575,7 +573,7 @@ bb.ap:                                            ; preds = %bb.an
   br i1 %i.dq, label %_ZNOSt8optionalImE5valueEv.exit20, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit20:                ; preds = %bb.ap
@@ -775,9 +773,9 @@ bb.a:
   %6 = alloca %"class.std::function", align 8     ; 9 uses
   %7 = alloca %"class.std::function", align 8     ; 9 uses
   %8 = alloca %"class.std::function", align 8     ; 9 uses
-  %i.c = alloca [12 x i8], align 1                ; 8 uses
-  %i.d = alloca [17 x i8], align 16               ; 8 uses
-  %i.e = alloca [10 x i8], align 1                ; 5 uses
+  %i.c = alloca [12 x i8], align 1                ; 7 uses
+  %i.d = alloca [17 x i8], align 16               ; 7 uses
+  %i.e = alloca [10 x i8], align 1                ; 4 uses
   %i.f = alloca i64, align 8                      ; 9 uses
   %i.g = alloca i64, align 8                      ; 10 uses
   %9 = alloca %"class.std::shared_ptr", align 16  ; 5 uses
@@ -808,15 +806,12 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #25
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.e, ptr noundef nonnull align 1 dereferenceable(10) @__const._ZN37DataQueue_NonIdempotentDataQueue_Test8TestBodyEv.buffer3, i64 10, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #25
-  %30 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #30 ; 2 uses
-  store i64 %30, ptr %i.f, align 8
+  store i64 11, ptr %i.f, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #25
-  %31 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.d) #30 ; 2 uses
-  store i64 %31, ptr %i.g, align 8
-  %32 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.e) #30 ; 2 uses
+  store i64 16, ptr %i.g, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #25
-  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %10, ptr noundef nonnull %i.c, i64 noundef %30, ptr noundef nonnull @"_ZZN34DataQueue_IdempotentDataQueue_Test8TestBodyEvEN3$_38__invokeEPvmS1_", ptr noundef null) #25
+  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %10, ptr noundef nonnull %i.c, i64 noundef 11, ptr noundef nonnull @"_ZZN34DataQueue_IdempotentDataQueue_Test8TestBodyEvEN3$_38__invokeEPvmS1_", ptr noundef null) #25
   call void @_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EEC2IS1_St14default_deleteIS1_EvEEOSt10unique_ptrIT_T0_E(ptr noundef nonnull align 8 dereferenceable(16) %9, ptr noundef nonnull align 8 dereferenceable(8) %10)
   %i.h = load ptr, ptr %10, align 8               ; 3 uses
   %.not.i = icmp eq ptr %i.h, null
@@ -829,7 +824,7 @@ _ZNKSt14default_deleteIN2v812BackingStoreEEclEPS1_.exit.i: ; preds = %bb.a
   br label %_ZNSt10unique_ptrIN2v812BackingStoreESt14default_deleteIS1_EED2Ev.exit
 
 _ZNSt10unique_ptrIN2v812BackingStoreESt14default_deleteIS1_EED2Ev.exit: ; preds = %bb.a, %_ZNKSt14default_deleteIN2v812BackingStoreEEclEPS1_.exit.i
-  %i.i = phi i64 [ %31, %bb.a ], [ %.pre, %_ZNKSt14default_deleteIN2v812BackingStoreEEclEPS1_.exit.i ]
+  %i.i = phi i64 [ 16, %bb.a ], [ %.pre, %_ZNKSt14default_deleteIN2v812BackingStoreEEclEPS1_.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #25
@@ -1123,7 +1118,7 @@ bb.z:                                             ; preds = %bb.x
   br i1 %i.cy, label %_ZNOSt8optionalImE5valueEv.exit, label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit:                  ; preds = %bb.z
@@ -1157,7 +1152,7 @@ bb.ac:                                            ; preds = %_ZNOSt8optionalImE5
   br i1 %i.do, label %_ZNOSt8optionalImE5valueEv.exit28, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit28:                ; preds = %bb.ac
@@ -1181,7 +1176,7 @@ bb.af:                                            ; preds = %_ZNOSt8optionalImE5
   br i1 %i.dw, label %_ZNOSt8optionalImE5valueEv.exit29, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit29:                ; preds = %bb.af
@@ -1200,7 +1195,7 @@ bb.ah:                                            ; preds = %_ZNOSt8optionalImE5
 bb.ai:                                            ; preds = %_ZNOSt8optionalImE5valueEv.exit29
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #25
-  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %20, ptr noundef nonnull %i.e, i64 noundef %32, ptr noundef nonnull @"_ZZN34DataQueue_IdempotentDataQueue_Test8TestBodyEvEN3$_58__invokeEPvmS1_", ptr noundef null) #25
+  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %20, ptr noundef nonnull %i.e, i64 noundef 9, ptr noundef nonnull @"_ZZN34DataQueue_IdempotentDataQueue_Test8TestBodyEvEN3$_58__invokeEPvmS1_", ptr noundef null) #25
   call void @_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EEC2IS1_St14default_deleteIS1_EvEEOSt10unique_ptrIT_T0_E(ptr noundef nonnull align 8 dereferenceable(16) %19, ptr noundef nonnull align 8 dereferenceable(8) %20)
   %i.eb = load ptr, ptr %20, align 8              ; 3 uses
   %.not.i30 = icmp eq ptr %i.eb, null
@@ -1239,7 +1234,7 @@ bb.al:                                            ; preds = %bb.aj
   br label %_ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit35
 
 _ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit35: ; preds = %_ZNSt10unique_ptrIN2v812BackingStoreESt14default_deleteIS1_EED2Ev.exit32, %bb.ak, %bb.al
-  call void @_ZN4node9DataQueue35CreateInMemoryEntryFromBackingStoreESt10shared_ptrIN2v812BackingStoreEEmm(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.19") align 8 %21, ptr noundef nonnull %22, i64 noundef 0, i64 noundef %32) #25
+  call void @_ZN4node9DataQueue35CreateInMemoryEntryFromBackingStoreESt10shared_ptrIN2v812BackingStoreEEmm(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.19") align 8 %21, ptr noundef nonnull %22, i64 noundef 0, i64 noundef 9) #25
   %i.em = load ptr, ptr %i.ec, align 8
   %i.en = getelementptr inbounds nuw i8, ptr %i.em, i64 80
   %i.eo = load ptr, ptr %i.en, align 8
@@ -1325,7 +1320,7 @@ bb.at:                                            ; preds = %_ZNSt12__shared_ptr
   br i1 %i.fr, label %_ZNOSt8optionalImE5valueEv.exit44, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit44:                ; preds = %bb.at
@@ -1436,7 +1431,7 @@ bb.bg:                                            ; preds = %bb.be
   br i1 %i.he, label %_ZNOSt8optionalImE5valueEv.exit48, label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit48:                ; preds = %bb.bg
@@ -1450,7 +1445,7 @@ _ZNOSt8optionalImE5valueEv.exit48:                ; preds = %bb.bg
   br i1 %i.hl, label %_ZNOSt8optionalImE5valueEv.exit49, label %bb.bi
 
 bb.bi:                                            ; preds = %_ZNOSt8optionalImE5valueEv.exit48
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit49:                ; preds = %_ZNOSt8optionalImE5valueEv.exit48
@@ -1676,7 +1671,7 @@ bb.cd:                                            ; preds = %bb.cc
   br i1 %i.kj, label %_ZNOSt8optionalImE5valueEv.exit51, label %bb.ce
 
 bb.ce:                                            ; preds = %"_ZZN34DataQueue_IdempotentDataQueue_Test8TestBodyEvENK3$_1clISt10shared_ptrIN4node9DataQueue6ReaderEEEEDaRT_.exit"
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit51:                ; preds = %"_ZZN34DataQueue_IdempotentDataQueue_Test8TestBodyEvENK3$_1clISt10shared_ptrIN4node9DataQueue6ReaderEEEEDaRT_.exit"
@@ -2079,9 +2074,9 @@ bb.a:
   %2 = alloca %"class.std::function", align 8     ; 9 uses
   %3 = alloca %"class.std::function", align 8     ; 9 uses
   %4 = alloca %"class.std::function", align 8     ; 9 uses
-  %i.b = alloca [12 x i8], align 1                ; 6 uses
-  %i.c = alloca [17 x i8], align 16               ; 6 uses
-  %i.d = alloca [10 x i8], align 1                ; 5 uses
+  %i.b = alloca [12 x i8], align 1                ; 5 uses
+  %i.c = alloca [17 x i8], align 16               ; 5 uses
+  %i.d = alloca [10 x i8], align 1                ; 4 uses
   %i.e = alloca i64, align 8                      ; 9 uses
   %i.f = alloca i64, align 8                      ; 9 uses
   %5 = alloca %"class.std::shared_ptr", align 16  ; 5 uses
@@ -2108,15 +2103,12 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #25
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.d, ptr noundef nonnull align 1 dereferenceable(10) @__const._ZN37DataQueue_NonIdempotentDataQueue_Test8TestBodyEv.buffer3, i64 10, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #25
-  %22 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #30 ; 2 uses
-  store i64 %22, ptr %i.e, align 8
+  store i64 11, ptr %i.e, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #25
-  %23 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #30 ; 2 uses
-  store i64 %23, ptr %i.f, align 8
-  %24 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.d) #30 ; 2 uses
+  store i64 16, ptr %i.f, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #25
-  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %6, ptr noundef nonnull %i.b, i64 noundef %22, ptr noundef nonnull @"_ZZN37DataQueue_NonIdempotentDataQueue_Test8TestBodyEvEN3$_18__invokeEPvmS1_", ptr noundef null) #25
+  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %6, ptr noundef nonnull %i.b, i64 noundef 11, ptr noundef nonnull @"_ZZN37DataQueue_NonIdempotentDataQueue_Test8TestBodyEvEN3$_18__invokeEPvmS1_", ptr noundef null) #25
   call void @_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EEC2IS1_St14default_deleteIS1_EvEEOSt10unique_ptrIT_T0_E(ptr noundef nonnull align 8 dereferenceable(16) %5, ptr noundef nonnull align 8 dereferenceable(8) %6)
   %i.g = load ptr, ptr %6, align 8                ; 3 uses
   %.not.i = icmp eq ptr %i.g, null
@@ -2129,7 +2121,7 @@ _ZNKSt14default_deleteIN2v812BackingStoreEEclEPS1_.exit.i: ; preds = %bb.a
   br label %_ZNSt10unique_ptrIN2v812BackingStoreESt14default_deleteIS1_EED2Ev.exit
 
 _ZNSt10unique_ptrIN2v812BackingStoreESt14default_deleteIS1_EED2Ev.exit: ; preds = %bb.a, %_ZNKSt14default_deleteIN2v812BackingStoreEEclEPS1_.exit.i
-  %i.h = phi i64 [ %23, %bb.a ], [ %.pre, %_ZNKSt14default_deleteIN2v812BackingStoreEEclEPS1_.exit.i ]
+  %i.h = phi i64 [ 16, %bb.a ], [ %.pre, %_ZNKSt14default_deleteIN2v812BackingStoreEEclEPS1_.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #25
@@ -2148,7 +2140,7 @@ _ZNSt10unique_ptrIN2v812BackingStoreESt14default_deleteIS1_EED2Ev.exit11: ; pred
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #25
-  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %10, ptr noundef nonnull %i.d, i64 noundef %24, ptr noundef nonnull @"_ZZN37DataQueue_NonIdempotentDataQueue_Test8TestBodyEvEN3$_38__invokeEPvmS1_", ptr noundef null) #25
+  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %10, ptr noundef nonnull %i.d, i64 noundef 9, ptr noundef nonnull @"_ZZN37DataQueue_NonIdempotentDataQueue_Test8TestBodyEvEN3$_38__invokeEPvmS1_", ptr noundef null) #25
   call void @_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EEC2IS1_St14default_deleteIS1_EvEEOSt10unique_ptrIT_T0_E(ptr noundef nonnull align 8 dereferenceable(16) %9, ptr noundef nonnull align 8 dereferenceable(8) %10)
   %i.j = load ptr, ptr %10, align 8               ; 3 uses
   %.not.i12 = icmp eq ptr %i.j, null
@@ -2186,7 +2178,7 @@ bb.c:                                             ; preds = %_ZNSt10unique_ptrIN
   br i1 %i.v, label %_ZNOSt8optionalImE5valueEv.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit:                  ; preds = %bb.c
@@ -2303,7 +2295,7 @@ _ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: 
   br i1 %i.bm, label %_ZNOSt8optionalImE5valueEv.exit17, label %bb.p
 
 bb.p:                                             ; preds = %_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit17:                ; preds = %_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
@@ -2421,7 +2413,7 @@ _ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit28
   br i1 %i.de, label %_ZNOSt8optionalImE5valueEv.exit29, label %bb.ab
 
 bb.ab:                                            ; preds = %_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit28
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit29:                ; preds = %_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit28
@@ -2494,7 +2486,7 @@ bb.aj:                                            ; preds = %bb.ah
   br i1 %i.ek, label %_ZNOSt8optionalImE5valueEv.exit30, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit30:                ; preds = %bb.aj
@@ -2540,7 +2532,7 @@ bb.ao:                                            ; preds = %bb.am
   br i1 %i.ff, label %_ZNOSt8optionalImE5valueEv.exit31, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit31:                ; preds = %bb.ao
@@ -2586,7 +2578,7 @@ bb.at:                                            ; preds = %bb.ar
   br i1 %i.ga, label %_ZNOSt8optionalImE5valueEv.exit32, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit32:                ; preds = %bb.at
@@ -2626,7 +2618,7 @@ bb.az:                                            ; preds = %bb.ax
   br label %_ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit35
 
 _ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit35: ; preds = %bb.aw, %bb.ay, %bb.az
-  call void @_ZN4node9DataQueue35CreateInMemoryEntryFromBackingStoreESt10shared_ptrIN2v812BackingStoreEEmm(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.19") align 8 %16, ptr noundef nonnull %17, i64 noundef 0, i64 noundef %24) #25
+  call void @_ZN4node9DataQueue35CreateInMemoryEntryFromBackingStoreESt10shared_ptrIN2v812BackingStoreEEmm(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.19") align 8 %16, ptr noundef nonnull %17, i64 noundef 0, i64 noundef 9) #25
   %i.gm = load ptr, ptr %i.gc, align 8
   %i.gn = getelementptr inbounds nuw i8, ptr %i.gm, i64 80
   %i.go = load ptr, ptr %i.gn, align 8
@@ -2636,7 +2628,7 @@ _ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit35: ; preds = %bb.aw, %bb.ay,
   br i1 %.not115, label %bb.ba, label %_ZNOSt8optionalIbE5valueEv.exit
 
 bb.ba:                                            ; preds = %_ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit35
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalIbE5valueEv.exit:                  ; preds = %_ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit35
@@ -3039,8 +3031,8 @@ declare void @_ZN4node9DataQueue6CreateESt8optionalImE(ptr dead_on_unwind writab
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local void @_ZN29DataQueue_DataQueueEntry_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #0 align 2 !guid !497 {
 bb.a:
-  %i.a = alloca [12 x i8], align 1                ; 7 uses
-  %i.b = alloca [17 x i8], align 16               ; 5 uses
+  %i.a = alloca [12 x i8], align 1                ; 6 uses
+  %i.b = alloca [17 x i8], align 16               ; 4 uses
   %i.c = alloca i64, align 8                      ; 6 uses
   %1 = alloca %"class.std::shared_ptr", align 16  ; 5 uses
   %2 = alloca %"class.std::unique_ptr", align 8   ; 5 uses
@@ -3068,12 +3060,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #25
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(17) %i.b, ptr noundef nonnull align 16 dereferenceable(17) @__const._ZN29DataQueue_DataQueueEntry_Test8TestBodyEv.buffer2, i64 17, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #25
-  %21 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #30 ; 2 uses
-  store i64 %21, ptr %i.c, align 8
-  %22 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #30 ; 2 uses
+  store i64 11, ptr %i.c, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
-  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %2, ptr noundef nonnull %i.a, i64 noundef %21, ptr noundef nonnull @"_ZZN29DataQueue_DataQueueEntry_Test8TestBodyEvEN3$_38__invokeEPvmS1_", ptr noundef null) #25
+  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %2, ptr noundef nonnull %i.a, i64 noundef 11, ptr noundef nonnull @"_ZZN29DataQueue_DataQueueEntry_Test8TestBodyEvEN3$_38__invokeEPvmS1_", ptr noundef null) #25
   call void @_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EEC2IS1_St14default_deleteIS1_EvEEOSt10unique_ptrIT_T0_E(ptr noundef nonnull align 8 dereferenceable(16) %1, ptr noundef nonnull align 8 dereferenceable(8) %2)
   %i.e = load ptr, ptr %2, align 8                ; 3 uses
   %.not.i = icmp eq ptr %i.e, null
@@ -3088,7 +3078,7 @@ _ZNSt10unique_ptrIN2v812BackingStoreESt14default_deleteIS1_EED2Ev.exit: ; preds 
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #25
-  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %4, ptr noundef nonnull %i.b, i64 noundef %22, ptr noundef nonnull @"_ZZN29DataQueue_DataQueueEntry_Test8TestBodyEvEN3$_48__invokeEPvmS1_", ptr noundef null) #25
+  call void @_ZN2v811ArrayBuffer15NewBackingStoreEPvmPFvS1_mS1_ES1_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %4, ptr noundef nonnull %i.b, i64 noundef 16, ptr noundef nonnull @"_ZZN29DataQueue_DataQueueEntry_Test8TestBodyEvEN3$_48__invokeEPvmS1_", ptr noundef null) #25
   call void @_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EEC2IS1_St14default_deleteIS1_EvEEOSt10unique_ptrIT_T0_E(ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull align 8 dereferenceable(8) %4)
   %i.f = load ptr, ptr %4, align 8                ; 3 uses
   %.not.i8 = icmp eq ptr %i.f, null
@@ -3209,7 +3199,7 @@ bb.m:                                             ; preds = %bb.k
   br label %_ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit16
 
 _ZNSt10shared_ptrIN2v812BackingStoreEEC2ERKS2_.exit16: ; preds = %_ZNSt12__shared_ptrIN2v812BackingStoreELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit, %bb.l, %bb.m
-  call void @_ZN4node9DataQueue35CreateInMemoryEntryFromBackingStoreESt10shared_ptrIN2v812BackingStoreEEmm(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.19") align 8 %7, ptr noundef nonnull %8, i64 noundef 0, i64 noundef %22) #25
+  call void @_ZN4node9DataQueue35CreateInMemoryEntryFromBackingStoreESt10shared_ptrIN2v812BackingStoreEEmm(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.19") align 8 %7, ptr noundef nonnull %8, i64 noundef 0, i64 noundef 16) #25
   %i.ar = call noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #27 ; 4 uses
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 8
   %i.at = load i64, ptr %7, align 8
@@ -3442,7 +3432,7 @@ bb.ag:                                            ; preds = %_ZNSt12__shared_ptr
   br i1 %i.do, label %_ZNOSt8optionalImE5valueEv.exit, label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit:                  ; preds = %bb.ag
@@ -3456,7 +3446,7 @@ _ZNOSt8optionalImE5valueEv.exit:                  ; preds = %bb.ag
   br i1 %i.dv, label %_ZNOSt8optionalImE5valueEv.exit35, label %bb.ai
 
 bb.ai:                                            ; preds = %_ZNOSt8optionalImE5valueEv.exit
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit35:                ; preds = %_ZNOSt8optionalImE5valueEv.exit
@@ -3486,7 +3476,7 @@ bb.ak:                                            ; preds = %_ZNOSt8optionalImE5
   br i1 %i.eh, label %_ZNOSt8optionalImE5valueEv.exit36, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalImE5valueEv.exit36:                ; preds = %bb.ak
@@ -3515,7 +3505,7 @@ bb.an:                                            ; preds = %_ZNOSt8optionalImE5
   br i1 %.not156, label %bb.ao, label %_ZNOSt8optionalIbE5valueEv.exit
 
 bb.ao:                                            ; preds = %bb.an
-  call void @_ZSt27__throw_bad_optional_accessv() #31
+  call void @_ZSt27__throw_bad_optional_accessv() #30
   unreachable
 
 _ZNOSt8optionalIbE5valueEv.exit:                  ; preds = %bb.an
@@ -3918,7 +3908,7 @@ _ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exi
   br i1 %i.ce, label %select.unfold, label %bb.l
 
 bb.l:                                             ; preds = %._crit_edge.thread.i
-  %i.cf = call noundef ptr @_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.028.lcssa39.i) #30 ; 2 uses
+  %i.cf = call noundef ptr @_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.028.lcssa39.i) #31 ; 2 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.cf, i64 40
   %.pre = load i64, ptr %.phi.trans.insert, align 8 ; 2 uses
   %.pre156 = load i64, ptr %i.ag, align 8         ; 2 uses
@@ -4321,7 +4311,7 @@ _ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exi
   br i1 %i.p, label %bb.e, label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge.thread
-  %i.q = tail call noundef ptr @_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.028.lcssa39) #30
+  %i.q = tail call noundef ptr @_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.028.lcssa39) #31
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %._crit_edge
@@ -4722,8 +4712,8 @@ bb.d:                                             ; preds = %bb.c
 _ZNSt15insert_iteratorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EEEaSERKS6_.exit: ; preds = %bb.c, %bb.d
   %.sroa.08.0.i.i.i.i = phi ptr [ %i.v, %bb.d ], [ %i.t, %bb.c ]
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #25
-  %i.w = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i) #30
-  %i.x = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.048.067) #30
+  %i.w = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i) #31
+  %i.x = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.048.067) #31
   br label %bb.i
 
 _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i14: ; preds = %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESA_EEbT_T0_.exit.thread54, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESA_EEbT_T0_.exit.thread
@@ -4760,8 +4750,8 @@ bb.f:                                             ; preds = %bb.e
 _ZNSt15insert_iteratorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EEEaSERKS6_.exit25: ; preds = %bb.e, %bb.f
   %.sroa.08.0.i.i.i.i24 = phi ptr [ %i.af, %bb.f ], [ %i.ad, %bb.e ]
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #25
-  %i.ag = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i24) #30
-  %i.ah = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.043.065) #30
+  %i.ag = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i24) #31
+  %i.ah = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.043.065) #31
   br label %bb.i
 
 bb.g:                                             ; preds = %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESA_EEbT_T0_.exit21
@@ -4781,9 +4771,9 @@ bb.h:                                             ; preds = %bb.g
 _ZNSt15insert_iteratorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EEEaSERKS6_.exit29: ; preds = %bb.g, %bb.h
   %.sroa.08.0.i.i.i.i28 = phi ptr [ %i.am, %bb.h ], [ %i.ak, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #25
-  %i.an = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i28) #30
-  %i.ao = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.048.067) #30
-  %i.ap = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.043.065) #30
+  %i.an = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i28) #31
+  %i.ao = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.048.067) #31
+  %i.ap = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.043.065) #31
   br label %bb.i
 
 bb.i:                                             ; preds = %_ZNSt15insert_iteratorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EEEaSERKS6_.exit25, %_ZNSt15insert_iteratorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EEEaSERKS6_.exit29, %_ZNSt15insert_iteratorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EEEaSERKS6_.exit
@@ -4812,8 +4802,8 @@ bb.j:                                             ; preds = %.lr.ph.i.i.i.i.i
 _ZNSt15insert_iteratorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EEEaSERKS6_.exit.i.i.i.i.i: ; preds = %bb.j, %.lr.ph.i.i.i.i.i
   %.sroa.08.0.i.i.i.i.i.i.i.i.i = phi ptr [ %i.av, %bb.j ], [ %i.at, %.lr.ph.i.i.i.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #25
-  %i.aw = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i.i.i.i.i.i) #30 ; 2 uses
-  %i.ax = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.02.06.i.i.i.i.i) #30 ; 2 uses
+  %i.aw = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i.i.i.i.i.i) #31 ; 2 uses
+  %i.ax = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.02.06.i.i.i.i.i) #31 ; 2 uses
   %i.ay = icmp eq ptr %i.ax, %1
   br i1 %i.ay, label %_ZSt4copyISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt15insert_iteratorISt3setIS6_St4lessIS6_ESaIS6_EEEET0_T_SG_SF_.exit, label %.lr.ph.i.i.i.i.i, !llvm.loop !560
 
@@ -4842,8 +4832,8 @@ bb.k:                                             ; preds = %.lr.ph.i.i.i.i.i30
 _ZNSt15insert_iteratorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EEEaSERKS6_.exit.i.i.i.i.i34: ; preds = %bb.k, %.lr.ph.i.i.i.i.i30
   %.sroa.08.0.i.i.i.i.i.i.i.i.i35 = phi ptr [ %i.be, %bb.k ], [ %i.bc, %.lr.ph.i.i.i.i.i30 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #25
-  %i.bf = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i.i.i.i.i.i35) #30 ; 2 uses
-  %i.bg = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.02.06.i.i.i.i.i31) #30 ; 2 uses
+  %i.bf = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i.i.i.i.i.i35) #31 ; 2 uses
+  %i.bg = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.02.06.i.i.i.i.i31) #31 ; 2 uses
   %i.bh = icmp eq ptr %i.bg, %3
   br i1 %i.bh, label %_ZSt4copyISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt15insert_iteratorISt3setIS6_St4lessIS6_ESaIS6_EEEET0_T_SG_SF_.exit39, label %.lr.ph.i.i.i.i.i30, !llvm.loop !560
 
@@ -4942,7 +4932,7 @@ bb.f:                                             ; preds = %_ZNKSt4lessINSt7__c
   br i1 %i.ak, label %bb.n, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.al = tail call noundef ptr @_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base(ptr noundef nonnull %1) #30 ; 4 uses
+  %i.al = tail call noundef ptr @_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base(ptr noundef nonnull %1) #31 ; 4 uses
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 40
   %i.an = load i64, ptr %i.am, align 8            ; 2 uses
   %.sroa.speculated.i.i.i19 = tail call i64 @llvm.umin.i64(i64 %i.v, i64 %i.an) ; 2 uses
@@ -5007,7 +4997,7 @@ bb.j:                                             ; preds = %_ZNKSt4lessINSt7__c
   br i1 %i.bg, label %bb.n, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.bh = tail call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %1) #30 ; 4 uses
+  %i.bh = tail call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %1) #31 ; 4 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %i.bh, i64 40
   %i.bj = load i64, ptr %i.bi, align 8            ; 2 uses
   %.sroa.speculated.i.i.i37 = tail call i64 @llvm.umin.i64(i64 %i.bj, i64 %i.v) ; 2 uses
@@ -5209,7 +5199,7 @@ _ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx111
   br i1 %i.q, label %bb.b, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i6
 
 bb.b:                                             ; preds = %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESA_EEbT_T0_.exit.thread24, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESA_EEbT_T0_.exit.thread, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESA_EEbT_T0_.exit
-  %i.r = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.019.032) #30
+  %i.r = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.019.032) #31
   br label %bb.f
 
 _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i.i6: ; preds = %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESA_EEbT_T0_.exit.thread24, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESA_EEbT_T0_.exit.thread
@@ -5230,7 +5220,7 @@ _ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx111
   br i1 %i.u, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESA_EEbT_T0_.exit13
-  %i.v = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.015.030) #30
+  %i.v = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.015.030) #31
   br label %bb.f
 
 bb.d:                                             ; preds = %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESA_EEbT_T0_.exit13
@@ -5250,9 +5240,9 @@ bb.e:                                             ; preds = %bb.d
 _ZNSt15insert_iteratorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EEEaSERKS6_.exit: ; preds = %bb.d, %bb.e
   %.sroa.08.0.i.i.i.i = phi ptr [ %i.aa, %bb.e ], [ %i.y, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #25
-  %i.ab = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i) #30
-  %i.ac = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.019.032) #30
-  %i.ad = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.015.030) #30
+  %i.ab = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.08.0.i.i.i.i) #31
+  %i.ac = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.019.032) #31
+  %i.ad = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.015.030) #31
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.c, %_ZNSt15insert_iteratorISt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS6_ESaIS6_EEEaSERKS6_.exit, %bb.b
@@ -5285,7 +5275,7 @@ bb.a:
 .lr.ph.i:                                         ; preds = %bb.a, %.lr.ph.i
   %.05.i = phi i64 [ %i.e, %.lr.ph.i ], [ 0, %bb.a ] ; 4 uses
   %.sroa.02.04.i = phi ptr [ %i.d, %.lr.ph.i ], [ %1, %bb.a ]
-  %i.d = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.02.04.i) #30 ; 2 uses
+  %i.d = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.02.04.i) #31 ; 2 uses
   %i.e = add nuw nsw i64 %.05.i, 1                ; 3 uses
   %i.f = icmp eq ptr %i.d, %2
   br i1 %i.f, label %_ZSt10__distanceISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit, label %.lr.ph.i, !llvm.loop !566
@@ -5374,7 +5364,7 @@ bb.e:                                             ; preds = %_ZSt10__distanceISt
   %i.aj = getelementptr inbounds nuw i8, ptr %.sroa.03.06.i.i.i.i.i, i64 32
   tail call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %.07.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) %i.aj)
   %i.ak = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i.i, i64 32 ; 2 uses
-  %i.al = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.03.06.i.i.i.i.i) #30 ; 2 uses
+  %i.al = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.03.06.i.i.i.i.i) #31 ; 2 uses
   %i.am = icmp eq ptr %i.al, %2
   br i1 %i.am, label %_ZSt4copyISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS6_ET0_T_SA_S9_.exit, label %.lr.ph.i.i.i.i.i, !llvm.loop !567
 
@@ -5420,7 +5410,7 @@ bb.f:                                             ; preds = %bb.e
   %.012.i = phi i64 [ %i.ax, %.preheader.i ], [ %i.ai, %bb.f ]
   %i.aw = phi ptr [ %i.ay, %.preheader.i ], [ %1, %bb.f ]
   %i.ax = add nsw i64 %.012.i, -1                 ; 2 uses
-  %i.ay = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %i.aw) #30 ; 5 uses
+  %i.ay = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %i.aw) #31 ; 5 uses
   %.not6.i = icmp eq i64 %i.ax, 0
   br i1 %.not6.i, label %_ZSt9__advanceISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEElEvRT_T0_St26bidirectional_iterator_tag.exit, label %.preheader.i, !llvm.loop !568
 
@@ -5434,7 +5424,7 @@ _ZSt9__advanceISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_t
   %i.ba = getelementptr inbounds nuw i8, ptr %.sroa.03.06.i.i.i.i.i23, i64 32
   tail call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %.07.i.i.i.i.i22, ptr noundef nonnull align 8 dereferenceable(32) %i.ba)
   %i.bb = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i.i22, i64 32
-  %i.bc = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.03.06.i.i.i.i.i23) #30 ; 2 uses
+  %i.bc = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.03.06.i.i.i.i.i23) #31 ; 2 uses
   %i.bd = icmp eq ptr %i.bc, %i.ay
   br i1 %i.bd, label %_ZSt4copyISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS6_ET0_T_SA_S9_.exit25.loopexit, label %.lr.ph.i.i.i.i.i21, !llvm.loop !567
 
@@ -5504,7 +5494,7 @@ _ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJRKS5_EEvPT
   store i64 %i.bk, ptr %i.bs, align 8
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bq, i64 %i.bk
   store i8 0, ptr %i.bt, align 1
-  %i.bu = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.04.09.i.i.i.i) #30 ; 2 uses
+  %i.bu = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.04.09.i.i.i.i) #31 ; 2 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %.010.i.i.i.i, i64 32 ; 2 uses
   %i.bw = icmp eq ptr %i.bu, %2
   br i1 %i.bw, label %_ZSt22__uninitialized_copy_aISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS6_S6_ET0_T_SA_S9_RSaIT1_E.exit, label %.lr.ph.i.i.i.i, !llvm.loop !14
@@ -5606,7 +5596,7 @@ _ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJRKS5_EEvPT
   store i64 %i.k, ptr %i.s, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %i.q, i64 %i.k
   store i8 0, ptr %i.t, align 1
-  %i.u = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.04.09.i.i.i.i) #30 ; 2 uses
+  %i.u = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.04.09.i.i.i.i) #31 ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %.010.i.i.i.i, i64 32
   %i.w = icmp eq ptr %i.u, %3
   br i1 %i.w, label %_ZSt22__uninitialized_copy_aISt23_Rb_tree_const_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS6_S6_ET0_T_SA_S9_RSaIT1_E.exit, label %.lr.ph.i.i.i.i, !llvm.loop !14
@@ -6009,8 +5999,8 @@ attributes #26 = { noreturn nounwind }
 attributes #27 = { builtin nounwind allocsize(0) }
 attributes #28 = { builtin nounwind }
 attributes #29 = { "function-inline-cost-multiplier"="2" }
-attributes #30 = { nounwind willreturn memory(read) }
-attributes #31 = { noreturn }
+attributes #30 = { noreturn }
+attributes #31 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!24, !25, !26, !27}
 !llvm.ident = !{!28}

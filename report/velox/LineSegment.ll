@@ -204,24 +204,25 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 define noundef zeroext i1 @_ZNK4geos4geom11LineSegment7projectERKS1_RS1_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(48) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(48) %1, ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(48) %2) local_unnamed_addr #0 align 2 !guid !48 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.b = load <2 x double>, ptr %1, align 8       ; 4 uses
+  %i.b = load <2 x double>, ptr %1, align 8       ; 3 uses
   %i.c = load double, ptr %i.a, align 8           ; 2 uses
-  %i.d = load <2 x double>, ptr %0, align 8       ; 13 uses
-  %3 = fcmp oeq <2 x double> %i.b, %i.d
-  %4 = extractelement <2 x i1> %3, i64 0
+  %i.d = load <2 x double>, ptr %0, align 8       ; 12 uses
+  %3 = extractelement <2 x double> %i.d, i64 0    ; 2 uses
+  %4 = extractelement <2 x double> %i.b, i64 0    ; 2 uses
+  %5 = fcmp oeq double %4, %3
   %i.e = extractelement <2 x double> %i.d, i64 1  ; 2 uses
   %i.f = fcmp oeq double %i.c, %i.e
-  %.0.i.i.i = select i1 %4, i1 %i.f, i1 false
+  %.0.i.i.i = select i1 %5, i1 %i.f, i1 false
   br i1 %.0.i.i.i, label %_ZNK4geos4geom11LineSegment16projectionFactorERKNS0_10CoordinateE.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.h = load <2 x double>, ptr %i.g, align 8     ; 5 uses
-  %5 = fcmp oeq <2 x double> %i.b, %i.h
-  %6 = extractelement <2 x i1> %5, i64 0
+  %6 = extractelement <2 x double> %i.h, i64 0
+  %7 = fcmp oeq double %4, %6
   %i.i = extractelement <2 x double> %i.h, i64 1
   %i.j = fcmp oeq double %i.c, %i.i
-  %.0.i.i14.i = select i1 %6, i1 %i.j, i1 false
+  %.0.i.i14.i = select i1 %7, i1 %i.j, i1 false
   br i1 %.0.i.i14.i, label %_ZNK4geos4geom11LineSegment16projectionFactorERKNS0_10CoordinateE.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
@@ -243,22 +244,22 @@ _ZNK4geos4geom11LineSegment16projectionFactorERKNS0_10CoordinateE.exit: ; preds 
   %.0.i = phi double [ %i.t, %bb.c ], [ 0.000000e+00, %bb.a ], [ 1.000000e+00, %bb.b ] ; 4 uses
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.w = load <2 x double>, ptr %i.u, align 8     ; 4 uses
+  %i.w = load <2 x double>, ptr %i.u, align 8     ; 3 uses
   %i.x = load double, ptr %i.v, align 8           ; 2 uses
-  %7 = fcmp oeq <2 x double> %i.w, %i.d
-  %8 = extractelement <2 x i1> %7, i64 0
+  %8 = extractelement <2 x double> %i.w, i64 0    ; 2 uses
+  %9 = fcmp oeq double %8, %3
   %i.y = fcmp oeq double %i.x, %i.e
-  %.0.i.i.i14 = select i1 %8, i1 %i.y, i1 false
+  %.0.i.i.i14 = select i1 %9, i1 %i.y, i1 false
   br i1 %.0.i.i.i14, label %_ZNK4geos4geom11LineSegment16projectionFactorERKNS0_10CoordinateE.exit17.thread, label %bb.d
 
 bb.d:                                             ; preds = %_ZNK4geos4geom11LineSegment16projectionFactorERKNS0_10CoordinateE.exit
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.aa = load <2 x double>, ptr %i.z, align 8    ; 5 uses
-  %9 = fcmp oeq <2 x double> %i.w, %i.aa
-  %10 = extractelement <2 x i1> %9, i64 0
+  %10 = extractelement <2 x double> %i.aa, i64 0
+  %11 = fcmp oeq double %8, %10
   %i.ab = extractelement <2 x double> %i.aa, i64 1
   %i.ac = fcmp oeq double %i.x, %i.ab
-  %.0.i.i14.i15 = select i1 %10, i1 %i.ac, i1 false
+  %.0.i.i14.i15 = select i1 %11, i1 %i.ac, i1 false
   br i1 %.0.i.i14.i15, label %_ZNK4geos4geom11LineSegment16projectionFactorERKNS0_10CoordinateE.exit17, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
@@ -427,10 +428,10 @@ _ZNK4geos4geom11LineSegment16projectionFactorERKNS0_10CoordinateE.exit.thread: ;
   %i.ap = fmul <2 x double> %i.an, %i.an
   %i.aq = fadd <2 x double> %i.ao, %i.ap
   %i.ar = tail call <2 x double> @llvm.sqrt.v2f64(<2 x double> %i.aq) ; 2 uses
-  %shift = shufflevector <2 x double> %i.ar, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %3 = fcmp olt <2 x double> %i.ar, %shift
-  %4 = extractelement <2 x i1> %3, i64 0
-  br i1 %4, label %bb.c, label %bb.d
+  %3 = extractelement <2 x double> %i.ar, i64 0
+  %4 = extractelement <2 x double> %i.ar, i64 1
+  %5 = fcmp olt double %3, %4
+  br i1 %5, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %_ZNK4geos4geom11LineSegment16projectionFactorERKNS0_10CoordinateE.exit.thread
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr noundef nonnull align 8 dereferenceable(24) %0, i64 24, i1 false), !tbaa.struct !20
@@ -645,17 +646,16 @@ bb.b:                                             ; preds = %_ZNK4geos4geom11Lin
   %.ptr.1.i = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.p = load <2 x double>, ptr %2, align 8       ; 10 uses
-  %i.q = extractelement <2 x double> %i.p, i64 0  ; 8 uses
+  %i.p = load <2 x double>, ptr %2, align 8       ; 9 uses
+  %i.q = extractelement <2 x double> %i.p, i64 0  ; 9 uses
   %i.r = load double, ptr %i.o, align 8           ; 15 uses
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.t = load <2 x double>, ptr %1, align 8       ; 10 uses
-  %i.u = extractelement <2 x double> %i.t, i64 0  ; 7 uses
+  %i.t = load <2 x double>, ptr %1, align 8       ; 8 uses
+  %i.u = extractelement <2 x double> %i.t, i64 0  ; 9 uses
   %i.v = load double, ptr %i.s, align 8           ; 14 uses
-  %4 = fcmp oeq <2 x double> %i.p, %i.t
-  %5 = extractelement <2 x i1> %4, i64 0
+  %4 = fcmp oeq double %i.q, %i.u
   %i.w = fcmp oeq double %i.r, %i.v
-  %.0.i.i.i.i = select i1 %5, i1 %i.w, i1 false   ; 2 uses
+  %.0.i.i.i.i = select i1 %4, i1 %i.w, i1 false   ; 2 uses
   %.pre.i = load double, ptr %i.e, align 8, !tbaa !22 ; 13 uses
   br i1 %.0.i.i.i.i, label %._ZNK4geos4geom11LineSegment16projectionFactorERKNS0_10CoordinateE.exit.thread_crit_edge.i, label %bb.c
 
@@ -744,13 +744,12 @@ _ZNK4geos4geom11LineSegment12closestPointERKNS0_10CoordinateERS2_.exit: ; preds 
   store double %.sroa.10117.0, ptr %i.m, align 8, !tbaa !19
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.ptr.1.i, ptr noundef nonnull align 8 dereferenceable(24) %2, i64 24, i1 false), !tbaa.struct !20
   %i.bi = getelementptr inbounds nuw i8, ptr %2, i64 32
-  %i.bj = load <2 x double>, ptr %i.f, align 8    ; 9 uses
+  %i.bj = load <2 x double>, ptr %i.f, align 8    ; 8 uses
   %i.bk = load double, ptr %i.bi, align 8         ; 11 uses
-  %i.bl = extractelement <2 x double> %i.bj, i64 0 ; 5 uses
-  %6 = fcmp oeq <2 x double> %i.bj, %i.t
-  %7 = extractelement <2 x i1> %6, i64 0
+  %i.bl = extractelement <2 x double> %i.bj, i64 0 ; 6 uses
+  %5 = fcmp oeq double %i.bl, %i.u
   %i.bm = fcmp oeq double %i.bk, %i.v
-  %.0.i.i.i.i22 = select i1 %7, i1 %i.bm, i1 false ; 2 uses
+  %.0.i.i.i.i22 = select i1 %5, i1 %i.bm, i1 false ; 2 uses
   br i1 %.0.i.i.i.i22, label %_ZNK4geos4geom11LineSegment16projectionFactorERKNS0_10CoordinateE.exit.thread.i28, label %bb.f
 
 bb.f:                                             ; preds = %_ZNK4geos4geom11LineSegment12closestPointERKNS0_10CoordinateERS2_.exit

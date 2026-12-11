@@ -32,7 +32,6 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87", target_cpu:
 %"struct.std::_Tuple_impl.58" = type { %"struct.std::_Head_base.61" }
 %"struct.std::_Head_base.61" = type { ptr }
 %"struct.std::array.73" = type { [3 x i32] }
-%"struct.std::array.74" = type { [6 x i8] }
 %"class.draco::DecoderBuffer" = type <{ ptr, i64, i64, %"class.draco::DecoderBuffer::BitDecoder", i8, i8, i16, [4 x i8] }>
 %"class.draco::DecoderBuffer::BitDecoder" = type { ptr, ptr, i64 }
 %"struct.std::_Hashtable<std::__cxx11::basic_string<char>, std::pair<const std::__cxx11::basic_string<char>, int>, std::allocator<std::pair<const std::__cxx11::basic_string<char>, int>>, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char>>, std::hash<std::__cxx11::basic_string<char>>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>>::_Scoped_node" = type { ptr, ptr }
@@ -435,9 +434,8 @@ bb.cl:                                            ; preds = %_ZNSt7__cxx1112basi
 ; Function Attrs: mustprogress uwtable
 define dso_local noundef zeroext i1 @_ZN5draco10ObjDecoder13ParseMaterialEPNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(328) %0, ptr nofree readnone captures(none) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"struct.std::array.74", align 1    ; 6 uses
-  %3 = alloca %"class.draco::DecoderBuffer", align 8 ; 8 uses
-  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %2 = alloca %"class.draco::DecoderBuffer", align 8 ; 8 uses
+  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %i.a = load i8, ptr %0, align 8, !tbaa !34, !range !78, !noundef !79
   %i.b = trunc nuw i8 %i.a to i1
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -447,7 +445,6 @@ bb.a:
   br i1 %or.cond.not, label %bb.b, label %bb.n
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 264
   %i.h = load i64, ptr %i.g, align 8, !tbaa !128
@@ -455,15 +452,14 @@ bb.b:                                             ; preds = %bb.a
   %i.j = load i64, ptr %i.i, align 8, !tbaa !124  ; 2 uses
   %i.k = add i64 %i.j, 6                          ; 2 uses
   %.not18 = icmp slt i64 %i.h, %i.k
-  br i1 %.not18, label %_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit, label %bb.c
+  br i1 %.not18, label %bb.n, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.l = load ptr, ptr %i.f, align 8, !tbaa !127
-  %i.m = getelementptr inbounds i8, ptr %i.l, i64 %i.j
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %2, ptr noundef nonnull align 1 dereferenceable(6) %i.m, i64 6, i1 false)
-  %i.n = load i32, ptr %2, align 1
+  %i.m = getelementptr inbounds i8, ptr %i.l, i64 %i.j ; 2 uses
+  %i.n = load i32, ptr %i.m, align 1
   %i.o = xor i32 %i.n, 1835365237
-  %i.p = getelementptr i8, ptr %2, i64 4
+  %i.p = getelementptr i8, ptr %i.m, i64 4
   %i.q = load i16, ptr %i.p, align 1
   %i.r = zext i16 %i.q to i32
   %i.s = xor i32 %i.r, 27764
@@ -471,23 +467,23 @@ bb.c:                                             ; preds = %bb.b
   %i.u = icmp ne i32 %i.t, 0
   %i.v = zext i1 %i.u to i32
   %.not = icmp eq i32 %i.v, 0
-  br i1 %.not, label %bb.d, label %_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit
+  br i1 %.not, label %bb.d, label %bb.n
 
 bb.d:                                             ; preds = %bb.c
   store i64 %i.k, ptr %i.i, align 8, !tbaa !124
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
-  call void @_ZN5draco6parser26ParseLineIntoDecoderBufferEPNS_13DecoderBufferE(ptr dead_on_unwind nonnull writable sret(%"class.draco::DecoderBuffer") align 8 %3, ptr noundef nonnull %i.f)
-  invoke void @_ZN5draco6parser14SkipWhitespaceEPNS_13DecoderBufferE(ptr noundef nonnull %3)
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
+  call void @_ZN5draco6parser26ParseLineIntoDecoderBufferEPNS_13DecoderBufferE(ptr dead_on_unwind nonnull writable sret(%"class.draco::DecoderBuffer") align 8 %2, ptr noundef nonnull %i.f)
+  invoke void @_ZN5draco6parser14SkipWhitespaceEPNS_13DecoderBufferE(ptr noundef nonnull %2)
           to label %bb.e unwind label %bb.g
 
 bb.e:                                             ; preds = %bb.d
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
-  %i.w = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 6 uses
-  store ptr %i.w, ptr %4, align 8, !tbaa !38
-  %i.x = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
+  %i.w = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
+  store ptr %i.w, ptr %3, align 8, !tbaa !38
+  %i.x = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   store i64 0, ptr %i.x, align 8, !tbaa !39
   store i8 0, ptr %i.w, align 8, !tbaa !40
-  invoke void @_ZN5draco6parser9ParseLineEPNS_13DecoderBufferEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull %3, ptr noundef nonnull %4)
+  invoke void @_ZN5draco6parser9ParseLineEPNS_13DecoderBufferEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull %2, ptr noundef nonnull %3)
           to label %bb.f unwind label %bb.j
 
 bb.f:                                             ; preds = %bb.e
@@ -502,7 +498,7 @@ bb.g:                                             ; preds = %bb.d
 
 bb.h:                                             ; preds = %bb.f
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 2 uses
-  %i.ac = invoke ptr @_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_iESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE4findERS7_(ptr noundef nonnull align 8 dereferenceable(56) %i.ab, ptr noundef nonnull align 8 dereferenceable(32) %4)
+  %i.ac = invoke ptr @_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_iESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE4findERS7_(ptr noundef nonnull align 8 dereferenceable(56) %i.ab, ptr noundef nonnull align 8 dereferenceable(32) %3)
           to label %_ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiSt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_iEEE4findERSB_.exit unwind label %bb.j ; 2 uses
 
 _ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiSt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_iEEE4findERSB_.exit: ; preds = %bb.h
@@ -516,7 +512,7 @@ bb.i:                                             ; preds = %_ZNSt13unordered_ma
   store i32 %i.ag, ptr %i.ae, align 8, !tbaa !37
   %i.ah = add nsw i32 %i.ag, 1
   store i32 %i.ah, ptr %i.af, align 4, !tbaa !116
-  %i.ai = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt8__detail9_Map_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_iESaIS9_ENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixERS8_(ptr noundef nonnull align 8 dereferenceable(56) %i.ab, ptr noundef nonnull align 8 dereferenceable(32) %4)
+  %i.ai = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt8__detail9_Map_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_iESaIS9_ENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixERS8_(ptr noundef nonnull align 8 dereferenceable(56) %i.ab, ptr noundef nonnull align 8 dereferenceable(32) %3)
           to label %_ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiSt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_iEEEixERSB_.exit unwind label %bb.j
 
 _ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiSt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_iEEEixERSB_.exit: ; preds = %bb.i
@@ -526,7 +522,7 @@ _ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiSt4has
 bb.j:                                             ; preds = %bb.e, %bb.i, %bb.h
   %i.aj = landingpad { ptr, i32 }
           cleanup
-  %i.ak = load ptr, ptr %4, align 8, !tbaa !44    ; 2 uses
+  %i.ak = load ptr, ptr %3, align 8, !tbaa !44    ; 2 uses
   %i.al = icmp eq ptr %i.ak, %i.w
   br i1 %i.al, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit14, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i12
 
@@ -537,7 +533,7 @@ bb.k:                                             ; preds = %_ZNSt13unordered_ma
   br label %bb.l
 
 bb.l:                                             ; preds = %_ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiSt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_iEEEixERSB_.exit, %bb.k, %bb.f
-  %i.ao = load ptr, ptr %4, align 8, !tbaa !44    ; 2 uses
+  %i.ao = load ptr, ptr %3, align 8, !tbaa !44    ; 2 uses
   %i.ap = icmp eq ptr %i.ao, %i.w
   br i1 %i.ap, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
@@ -548,11 +544,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.l, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
-  %i.as = getelementptr inbounds nuw i8, ptr %3, i64 24
-  call void @_ZN5draco13DecoderBuffer10BitDecoderD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.as) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
-  br label %_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit
+  %i.as = getelementptr inbounds nuw i8, ptr %2, i64 24
+  call void @_ZN5draco13DecoderBuffer10BitDecoderD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.as) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #19
+  br label %bb.n
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i12: ; preds = %bb.j
   %i.at = load i64, ptr %i.w, align 8, !tbaa !40
@@ -561,24 +557,18 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i12
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit14
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit14: ; preds = %bb.j, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i12
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   br label %bb.m
 
 bb.m:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit14, %bb.g
   %.pn.pn = phi { ptr, i32 } [ %i.aj, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit14 ], [ %i.aa, %bb.g ]
-  %i.av = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %i.av = getelementptr inbounds nuw i8, ptr %2, i64 24
   call void @_ZN5draco13DecoderBuffer10BitDecoderD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.av) #19
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #19
   resume { ptr, i32 } %.pn.pn
 
-_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit: ; preds = %bb.b, %bb.c, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %.2 = phi i1 [ false, %bb.c ], [ %i.z, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ false, %bb.b ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #19
-  br label %bb.n
-
-bb.n:                                             ; preds = %bb.a, %_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit
-  %.3 = phi i1 [ %.2, %_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit ], [ false, %bb.a ]
+bb.n:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.c, %bb.b, %bb.a
+  %.3 = phi i1 [ false, %bb.a ], [ false, %bb.c ], [ %i.z, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ false, %bb.b ]
   ret i1 %.3
 }
 
@@ -587,17 +577,15 @@ define dso_local noundef zeroext i1 @_ZN5draco10ObjDecoder16ParseMaterialLibEPNS
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %i.b = alloca i64, align 8                      ; 5 uses
-  %2 = alloca %"struct.std::array.74", align 1    ; 6 uses
-  %3 = alloca %"class.draco::DecoderBuffer", align 8 ; 9 uses
-  %4 = alloca %"class.draco::Status", align 8     ; 8 uses
-  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %2 = alloca %"class.draco::DecoderBuffer", align 8 ; 9 uses
+  %3 = alloca %"class.draco::Status", align 8     ; 8 uses
+  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 152
   %i.d = load i64, ptr %i.c, align 8, !tbaa !120
   %i.e = icmp eq i64 %i.d, 0
   br i1 %i.e, label %bb.b, label %bb.v
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 264
   %i.h = load i64, ptr %i.g, align 8, !tbaa !128
@@ -605,15 +593,14 @@ bb.b:                                             ; preds = %bb.a
   %i.j = load i64, ptr %i.i, align 8, !tbaa !124  ; 2 uses
   %i.k = add i64 %i.j, 6                          ; 2 uses
   %.not25 = icmp slt i64 %i.h, %i.k
-  br i1 %.not25, label %_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit, label %bb.c
+  br i1 %.not25, label %bb.v, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.l = load ptr, ptr %i.f, align 8, !tbaa !127
-  %i.m = getelementptr inbounds i8, ptr %i.l, i64 %i.j
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %2, ptr noundef nonnull align 1 dereferenceable(6) %i.m, i64 6, i1 false)
-  %i.n = load i32, ptr %2, align 1
+  %i.m = getelementptr inbounds i8, ptr %i.l, i64 %i.j ; 2 uses
+  %i.n = load i32, ptr %i.m, align 1
   %i.o = xor i32 %i.n, 1819047021
-  %i.p = getelementptr i8, ptr %2, i64 4
+  %i.p = getelementptr i8, ptr %i.m, i64 4
   %i.q = load i16, ptr %i.p, align 1
   %i.r = zext i16 %i.q to i32
   %i.s = xor i32 %i.r, 25193
@@ -621,13 +608,13 @@ bb.c:                                             ; preds = %bb.b
   %i.u = icmp ne i32 %i.t, 0
   %i.v = zext i1 %i.u to i32
   %.not = icmp eq i32 %i.v, 0
-  br i1 %.not, label %bb.d, label %_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit
+  br i1 %.not, label %bb.d, label %bb.v
 
 bb.d:                                             ; preds = %bb.c
   store i64 %i.k, ptr %i.i, align 8, !tbaa !124
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
-  call void @_ZN5draco6parser26ParseLineIntoDecoderBufferEPNS_13DecoderBufferE(ptr dead_on_unwind nonnull writable sret(%"class.draco::DecoderBuffer") align 8 %3, ptr noundef nonnull %i.f)
-  invoke void @_ZN5draco6parser14SkipWhitespaceEPNS_13DecoderBufferE(ptr noundef nonnull %3)
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
+  call void @_ZN5draco6parser26ParseLineIntoDecoderBufferEPNS_13DecoderBufferE(ptr dead_on_unwind nonnull writable sret(%"class.draco::DecoderBuffer") align 8 %2, ptr noundef nonnull %i.f)
+  invoke void @_ZN5draco6parser14SkipWhitespaceEPNS_13DecoderBufferE(ptr noundef nonnull %2)
           to label %bb.e unwind label %bb.k
 
 bb.e:                                             ; preds = %bb.d
@@ -636,37 +623,37 @@ bb.e:                                             ; preds = %bb.d
   store i64 0, ptr %i.x, align 8, !tbaa !39
   %i.y = load ptr, ptr %i.w, align 8, !tbaa !44
   store i8 0, ptr %i.y, align 1, !tbaa !40
-  %i.z = invoke noundef zeroext i1 @_ZN5draco6parser11ParseStringEPNS_13DecoderBufferEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull %3, ptr noundef nonnull %i.w)
+  %i.z = invoke noundef zeroext i1 @_ZN5draco6parser11ParseStringEPNS_13DecoderBufferEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull %2, ptr noundef nonnull %i.w)
           to label %bb.f unwind label %bb.k
 
 bb.f:                                             ; preds = %bb.e
   br i1 %i.z, label %bb.o, label %.noexc.i
 
 .noexc.i:                                         ; preds = %bb.f
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
-  %i.aa = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
-  store ptr %i.aa, ptr %5, align 8, !tbaa !38
+  %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 6 uses
+  store ptr %i.aa, ptr %4, align 8, !tbaa !38
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
   store i64 34, ptr %i.b, align 8, !tbaa !50
-  %i.ab = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0)
+  %i.ab = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0)
           to label %bb.g unwind label %bb.l       ; 3 uses
 
 bb.g:                                             ; preds = %.noexc.i
-  store ptr %i.ab, ptr %5, align 8, !tbaa !44
+  store ptr %i.ab, ptr %4, align 8, !tbaa !44
   %i.ac = load i64, ptr %i.b, align 8, !tbaa !50  ; 3 uses
   store i64 %i.ac, ptr %i.aa, align 8, !tbaa !40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(34) %i.ab, ptr noundef nonnull align 1 dereferenceable(34) @.str.13, i64 34, i1 false)
-  %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  %i.ad = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   store i64 %i.ac, ptr %i.ad, align 8, !tbaa !39
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ab, i64 %i.ac
   store i8 0, ptr %i.ae, align 1, !tbaa !40
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #19
-  store i32 -1, ptr %4, align 8, !tbaa !53
-  %i.af = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 7 uses
-  %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 7 uses
+  store i32 -1, ptr %3, align 8, !tbaa !53
+  %i.af = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 7 uses
+  %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 7 uses
   store ptr %i.ag, ptr %i.af, align 8, !tbaa !38
-  %i.ah = load ptr, ptr %5, align 8, !tbaa !44    ; 2 uses
+  %i.ah = load ptr, ptr %4, align 8, !tbaa !44    ; 2 uses
   %i.ai = load i64, ptr %i.ad, align 8, !tbaa !39 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   store i64 %i.ai, ptr %i.a, align 8, !tbaa !50
@@ -701,13 +688,13 @@ bb.i:                                             ; preds = %._crit_edge.i.i.i
 
 bb.j:                                             ; preds = %bb.i, %bb.h, %._crit_edge.i.i.i
   %i.ao = load i64, ptr %i.a, align 8, !tbaa !50  ; 2 uses
-  %i.ap = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %i.ap = getelementptr inbounds nuw i8, ptr %3, i64 16
   store i64 %i.ao, ptr %i.ap, align 8, !tbaa !39
   %i.aq = load ptr, ptr %i.af, align 8, !tbaa !44
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 %i.ao
   store i8 0, ptr %i.ar, align 1, !tbaa !40
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
-  %i.as = load i32, ptr %4, align 8, !tbaa !53
+  %i.as = load i32, ptr %3, align 8, !tbaa !53
   store i32 %i.as, ptr %1, align 8, !tbaa !53
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 8
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %i.at, ptr noundef nonnull align 8 dereferenceable(32) %i.af)
@@ -725,7 +712,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   br label %_ZN5draco6StatusD2Ev.exit
 
 _ZN5draco6StatusD2Ev.exit:                        ; preds = %_ZN5draco6StatusaSERKS0_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
-  %i.ay = load ptr, ptr %5, align 8, !tbaa !44    ; 2 uses
+  %i.ay = load ptr, ptr %4, align 8, !tbaa !44    ; 2 uses
   %i.az = icmp eq ptr %i.ay, %i.aa
   br i1 %i.az, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
@@ -736,8 +723,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZN5draco6StatusD2Ev.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   br label %bb.t
 
 bb.k:                                             ; preds = %bb.s, %bb.r, %bb.o, %bb.e, %bb.d
@@ -770,7 +757,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZN5draco6StatusD2Ev.exit21:                      ; preds = %bb.n, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i19, %bb.m
   %.pn = phi { ptr, i32 } [ %i.be, %bb.m ], [ %i.bf, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i19 ], [ %i.bf, %bb.n ] ; 2 uses
-  %i.bk = load ptr, ptr %5, align 8, !tbaa !44    ; 2 uses
+  %i.bk = load ptr, ptr %4, align 8, !tbaa !44    ; 2 uses
   %i.bl = icmp eq ptr %i.bk, %i.aa
   br i1 %i.bl, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i22
 
@@ -782,12 +769,12 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i22
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24: ; preds = %_ZN5draco6StatusD2Ev.exit21, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i22, %bb.l
   %.pn.pn = phi { ptr, i32 } [ %i.bd, %bb.l ], [ %.pn, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i22 ], [ %.pn, %_ZN5draco6StatusD2Ev.exit21 ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   br label %bb.u
 
 bb.o:                                             ; preds = %bb.f
-  invoke void @_ZN5draco6parser8SkipLineEPNS_13DecoderBufferE(ptr noundef nonnull %3)
+  invoke void @_ZN5draco6parser8SkipLineEPNS_13DecoderBufferE(ptr noundef nonnull %2)
           to label %bb.p unwind label %bb.k
 
 bb.p:                                             ; preds = %bb.o
@@ -810,26 +797,20 @@ bb.s:                                             ; preds = %bb.r, %bb.q
           to label %bb.t unwind label %bb.k       ; 0 uses
 
 bb.t:                                             ; preds = %bb.s, %bb.p, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %i.bt = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %i.bt = getelementptr inbounds nuw i8, ptr %2, i64 24
   call void @_ZN5draco13DecoderBuffer10BitDecoderD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.bt) #19
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
-  br label %_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit
-
-bb.u:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24, %bb.k
-  %.pn15 = phi { ptr, i32 } [ %i.bc, %bb.k ], [ %.pn.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24 ]
-  %i.bu = getelementptr inbounds nuw i8, ptr %3, i64 24
-  call void @_ZN5draco13DecoderBuffer10BitDecoderD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.bu) #19
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #19
-  resume { ptr, i32 } %.pn15
-
-_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit: ; preds = %bb.b, %bb.c, %bb.t
-  %.19 = phi i1 [ false, %bb.c ], [ true, %bb.t ], [ false, %bb.b ]
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #19
   br label %bb.v
 
-bb.v:                                             ; preds = %bb.a, %_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit
-  %.210 = phi i1 [ %.19, %_ZN5draco13DecoderBuffer4PeekISt5arrayIcLm6EEEEbPT_.exit ], [ false, %bb.a ]
+bb.u:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24, %bb.k
+  %.pn15 = phi { ptr, i32 } [ %i.bc, %bb.k ], [ %.pn.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24 ]
+  %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 24
+  call void @_ZN5draco13DecoderBuffer10BitDecoderD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.bu) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #19
+  resume { ptr, i32 } %.pn15
+
+bb.v:                                             ; preds = %bb.t, %bb.c, %bb.b, %bb.a
+  %.210 = phi i1 [ false, %bb.a ], [ false, %bb.c ], [ true, %bb.t ], [ false, %bb.b ]
   ret i1 %.210
 }
 

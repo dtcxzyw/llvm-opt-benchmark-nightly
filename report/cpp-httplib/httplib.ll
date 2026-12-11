@@ -205,7 +205,7 @@ bb.a:
   %i.c = alloca i64, align 8                      ; 6 uses
   %i.d = alloca i64, align 8                      ; 6 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
-  %i.e = alloca [3 x i8], align 1                 ; 8 uses
+  %i.e = alloca [3 x i8], align 1                 ; 7 uses
   %3 = alloca %"class.std::unordered_set.379", align 8 ; 13 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 16 uses
@@ -302,8 +302,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.d,
   store float 1.000000e+00, ptr %i.ah, align 8, !tbaa !367
   %i.ai = getelementptr inbounds nuw i8, ptr %3, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ai, i8 0, i64 16, i1 false), !tbaa !204
-  %11 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.e) #23
-  %i.aj = call noundef i64 @_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcmm(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull %i.e, i64 noundef 0, i64 noundef %11) #23 ; 2 uses
+  %i.aj = call noundef i64 @_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcmm(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull %i.e, i64 noundef 0, i64 noundef 2) #23 ; 2 uses
   %i.ak = icmp eq i64 %i.aj, -1
   br i1 %i.ak, label %._crit_edge, label %.lr.ph
 
