@@ -205,7 +205,6 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 4 uses
   %i.c = alloca [64 x i8], align 8                ; 4 uses
   %i.d = alloca [24 x i8], align 8                ; 2 uses
-  %5 = alloca [20 x i8], align 1                  ; 5 uses
   %i.e = alloca [112 x i8], align 8               ; 6 uses
   %i.f = alloca [64 x i8], align 8                ; 5 uses
   %i.g = alloca [112 x i8], align 8               ; 6 uses
@@ -264,7 +263,7 @@ bb.b:                                             ; preds = %bb.a
 "_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h80bbad40e4d0b675E.exit.lr.ph": ; preds = %bb.b
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %i.v = getelementptr inbounds nuw i8, ptr %i.h, i64 36
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 37
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 37 ; 2 uses
   br label %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h80bbad40e4d0b675E.exit"
 
 .body:                                            ; preds = %.body30.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.ai, %bb.af, %bb.y, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -375,17 +374,15 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %bb.o
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
-  call void @llvm.lifetime.start.p0(ptr nonnull %5)
   %.sroa.04.0.copyload = load i8, ptr %i.v, align 4
   %i.af = trunc nuw i8 %.sroa.04.0.copyload to i1
   br i1 %i.af, label %bb.r, label %bb.s, !prof !59
 
 bb.r:                                             ; preds = %bb.q
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(20) %5, ptr noundef nonnull align 1 dereferenceable(20) %.sroa.4.0..sroa_idx, i64 20, i1 false)
-  %i.ag = load i128, ptr %5, align 1
+  %i.ag = load i128, ptr %.sroa.4.0..sroa_idx, align 1
   %i.ah = load i128, ptr %i.ac, align 1
   %i.ai = xor i128 %i.ag, %i.ah
-  %i.aj = getelementptr i8, ptr %5, i64 16
+  %i.aj = getelementptr i8, ptr %.sroa.4.0..sroa_idx, i64 16
   %i.ak = getelementptr i8, ptr %i.ac, i64 16
   %i.al = load i32, ptr %i.aj, align 1
   %i.am = load i32, ptr %i.ak, align 1
@@ -396,7 +393,6 @@ bb.r:                                             ; preds = %bb.q
   %i.ar = icmp ne i128 %i.aq, 0
   %i.as = zext i1 %i.ar to i32
   %.not22 = icmp eq i32 %i.as, 0
-  call void @llvm.lifetime.end.p0(ptr nonnull %5)
   br i1 %.not22, label %bb.ah, label %bb.u
 
 bb.s:                                             ; preds = %bb.q

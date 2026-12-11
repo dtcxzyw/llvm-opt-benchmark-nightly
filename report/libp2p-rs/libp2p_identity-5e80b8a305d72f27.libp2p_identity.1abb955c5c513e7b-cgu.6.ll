@@ -202,10 +202,9 @@ define void @_RNvMNtCs2iisHxfqoT7_15libp2p_identity7ed25519NtB2_7Keypair14try_fr
 bb.a:
   %i.a = alloca [168 x i8], align 8               ; 4 uses
   %i.b = alloca [32 x i8], align 1                ; 5 uses
-  %3 = alloca [192 x i8], align 8                 ; 5 uses
   %i.c = alloca [192 x i8], align 8               ; 6 uses
   %i.d = alloca [232 x i8], align 8               ; 6 uses
-  %i.e = alloca [224 x i8], align 8               ; 8 uses
+  %i.e = alloca [224 x i8], align 8               ; 9 uses
   %i.f = alloca [224 x i8], align 8               ; 5 uses
   %i.g = alloca [40 x i8], align 8                ; 4 uses
   %.sroa.53 = alloca [64 x i8], align 1           ; 4 uses
@@ -264,12 +263,10 @@ bb.g:                                             ; preds = %.noexc.i
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.c, ptr noundef nonnull align 1 dereferenceable(32) %i.q, i64 32, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !108
-  call void @llvm.lifetime.start.p0(ptr nonnull %3), !noalias !106
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(192) %3, ptr noundef nonnull align 8 dereferenceable(192) %i.e, i64 192, i1 false), !noalias !106
-  %i.r = load i128, ptr %3, align 8
+  %i.r = load i128, ptr %i.e, align 8
   %i.s = load i128, ptr %i.c, align 8
   %i.t = xor i128 %i.r, %i.s
-  %i.u = getelementptr i8, ptr %3, i64 16
+  %i.u = getelementptr i8, ptr %i.e, i64 16
   %i.v = getelementptr i8, ptr %i.c, i64 16
   %i.w = load i128, ptr %i.u, align 8
   %i.x = load i128, ptr %i.v, align 8
@@ -278,7 +275,6 @@ bb.g:                                             ; preds = %.noexc.i
   %i.aa = icmp ne i128 %i.z, 0
   %i.ab = zext i1 %i.aa to i32
   %.not.i = icmp eq i32 %i.ab, 0
-  call void @llvm.lifetime.end.p0(ptr nonnull %3), !noalias !106
   br i1 %.not.i, label %bb.l, label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f

@@ -205,10 +205,10 @@ bb.j:                                             ; preds = %.noexc219, %bb.i
   %i.dt = fmul <2 x float> %i.ds, %i.ds
   %i.du = fadd <2 x float> %i.dt, %i.dq
   %i.dv = call <2 x float> @llvm.sqrt.v2f32(<2 x float> %i.du) ; 2 uses
-  %shift = shufflevector <2 x float> %i.dv, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %11 = fcmp olt <2 x float> %i.dv, %shift
-  %12 = extractelement <2 x i1> %11, i64 0
-  br i1 %12, label %bb.k, label %bb.l
+  %11 = extractelement <2 x float> %i.dv, i64 0
+  %12 = extractelement <2 x float> %i.dv, i64 1
+  %13 = fcmp olt float %11, %12
+  br i1 %13, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
   store <2 x float> %.sroa.045.4.vec.insert.i26.pn.i.i.i, ptr %i.d, align 8
@@ -300,10 +300,10 @@ bb.n:                                             ; preds = %.noexc241, %bb.m
   %i.ft = fmul <2 x float> %i.fs, %i.fs
   %i.fu = fadd <2 x float> %i.ft, %i.fq
   %i.fv = call <2 x float> @llvm.sqrt.v2f32(<2 x float> %i.fu) ; 2 uses
-  %shift430 = shufflevector <2 x float> %i.fv, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %13 = fcmp olt <2 x float> %i.fv, %shift430
-  %14 = extractelement <2 x i1> %13, i64 0
-  br i1 %14, label %bb.o, label %bb.p
+  %14 = extractelement <2 x float> %i.fv, i64 0
+  %15 = extractelement <2 x float> %i.fv, i64 1
+  %16 = fcmp olt float %14, %15
+  br i1 %16, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
   store <2 x float> %.sroa.045.4.vec.insert.i26.pn.i.i.i233, ptr %i.c, align 4
@@ -450,10 +450,10 @@ bb.p:                                             ; preds = %bb.o, %bb.n
   %i.ki = fmul <2 x float> %i.kh, %i.kh
   %i.kj = fadd <2 x float> %i.ki, %i.kf
   %i.kk = call <2 x float> @llvm.sqrt.v2f32(<2 x float> %i.kj) ; 2 uses
-  %shift438 = shufflevector <2 x float> %i.kk, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %15 = fcmp olt <2 x float> %i.kk, %shift438
-  %16 = extractelement <2 x i1> %15, i64 0
-  br i1 %16, label %bb.q, label %bb.r
+  %17 = extractelement <2 x float> %i.kk, i64 0
+  %18 = extractelement <2 x float> %i.kk, i64 1
+  %19 = fcmp olt float %17, %18
+  br i1 %19, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
   store <2 x float> %i.jz, ptr %i.b, align 8
@@ -475,10 +475,10 @@ bb.r:                                             ; preds = %bb.p, %bb.q
   %i.ku = fmul <2 x float> %i.kt, %i.kt
   %i.kv = fadd <2 x float> %i.ku, %i.kr
   %i.kw = call <2 x float> @llvm.sqrt.v2f32(<2 x float> %i.kv) ; 2 uses
-  %shift439 = shufflevector <2 x float> %i.kw, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %17 = fcmp olt <2 x float> %i.kw, %shift439
-  %18 = extractelement <2 x i1> %17, i64 0
-  br i1 %18, label %bb.s, label %bb.t
+  %20 = extractelement <2 x float> %i.kw, i64 0
+  %21 = extractelement <2 x float> %i.kw, i64 1
+  %22 = fcmp olt float %20, %21
+  br i1 %22, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
   store <2 x float> %i.kl, ptr %i.a, align 4
@@ -881,10 +881,10 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.bw = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.br) ; 2 uses
-  %shift55 = shufflevector <2 x float> %i.bw, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %6 = fcmp ogt <2 x float> %i.bw, %shift55
-  %7 = extractelement <2 x i1> %6, i64 0
-  br i1 %7, label %bb.d, label %bb.e
+  %6 = extractelement <2 x float> %i.bw, i64 0
+  %7 = extractelement <2 x float> %i.bw, i64 1
+  %8 = fcmp ogt float %6, %7
+  br i1 %8, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.bx = fdiv float %i.bu, %i.bs
@@ -1119,10 +1119,10 @@ bb.g:                                             ; preds = %bb.f, %bb.b
 
 bb.h:                                             ; preds = %bb.g
   %i.dd = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.bt) ; 2 uses
-  %shift289 = shufflevector <2 x float> %i.dd, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %6 = fcmp ogt <2 x float> %i.dd, %shift289
-  %7 = extractelement <2 x i1> %6, i64 0
-  br i1 %7, label %bb.i, label %bb.j
+  %6 = extractelement <2 x float> %i.dd, i64 0
+  %7 = extractelement <2 x float> %i.dd, i64 1
+  %8 = fcmp ogt float %6, %7
+  br i1 %8, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
   %i.de = fdiv float %i.bu, %i.bv
@@ -1412,10 +1412,10 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.bq = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.bl) ; 2 uses
-  %shift75 = shufflevector <2 x float> %i.bq, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %6 = fcmp ogt <2 x float> %i.bq, %shift75
-  %7 = extractelement <2 x i1> %6, i64 0
-  br i1 %7, label %bb.d, label %bb.e
+  %6 = extractelement <2 x float> %i.bq, i64 0
+  %7 = extractelement <2 x float> %i.bq, i64 1
+  %8 = fcmp ogt float %6, %7
+  br i1 %8, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.br = fdiv float %i.bo, %i.bm
@@ -1649,10 +1649,10 @@ bb.g:                                             ; preds = %bb.f, %bb.b
 
 bb.h:                                             ; preds = %bb.g
   %i.cz = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.bn) ; 2 uses
-  %shift409 = shufflevector <2 x float> %i.cz, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %6 = fcmp ogt <2 x float> %i.cz, %shift409
-  %7 = extractelement <2 x i1> %6, i64 0
-  br i1 %7, label %bb.i, label %bb.j
+  %6 = extractelement <2 x float> %i.cz, i64 0
+  %7 = extractelement <2 x float> %i.cz, i64 1
+  %8 = fcmp ogt float %6, %7
+  br i1 %8, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
   %i.da = fdiv float %i.bo, %i.bp
@@ -2055,10 +2055,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.i = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.d) ; 2 uses
-  %shift = shufflevector <2 x float> %i.i, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %8 = fcmp ogt <2 x float> %i.i, %shift
-  %9 = extractelement <2 x i1> %8, i64 0
-  br i1 %9, label %bb.c, label %bb.d
+  %8 = extractelement <2 x float> %i.i, i64 0
+  %9 = extractelement <2 x float> %i.i, i64 1
+  %10 = fcmp ogt float %8, %9
+  br i1 %10, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.j = fdiv float %i.g, %i.e
@@ -2461,18 +2461,18 @@ _ZN4pbrt14RadicalInverseEim.exit36:               ; preds = %bb.c, %._crit_edge.
   %i.br = insertelement <2 x float> poison, float %i.bl, i64 0
   %i.bs = insertelement <2 x float> %i.br, float %.sroa.speculated.i35, i64 1
   %i.bt = fmul <2 x float> %i.q, %i.bs
-  %i.bu = fadd <2 x float> %i.bt, %i.bq           ; 10 uses
+  %i.bu = fadd <2 x float> %i.bt, %i.bq           ; 8 uses
   %i.bv = load ptr, ptr %i.c, align 8, !tbaa !141
   %i.bw = load i64, ptr %i.e, align 8, !tbaa !139
   %i.bx = getelementptr [16 x i8], ptr %i.bv, i64 %i.bw
   %i.by = getelementptr i8, ptr %i.bx, i64 -12
   %i.bz = load float, ptr %i.by, align 4, !tbaa !143
-  %i.ca = extractelement <2 x float> %i.bu, i64 0
-  %5 = fcmp ult <2 x float> %i.bu, %.sroa.075.0103
-  %6 = extractelement <2 x i1> %5, i64 0
-  %7 = fcmp ugt <2 x float> %i.bu, %.sroa.12.0104
-  %8 = extractelement <2 x i1> %7, i64 0
-  %or.cond.i = select i1 %6, i1 true, i1 %8
+  %i.ca = extractelement <2 x float> %.sroa.075.0103, i64 0
+  %5 = extractelement <2 x float> %i.bu, i64 0    ; 3 uses
+  %6 = fcmp ult float %5, %i.ca
+  %.sroa.12.8.vec.extract91 = extractelement <2 x float> %.sroa.12.0104, i64 0
+  %7 = fcmp ugt float %5, %.sroa.12.8.vec.extract91
+  %or.cond.i = select i1 %6, i1 true, i1 %7
   %i.cb = fcmp ult <2 x float> %i.bu, %.sroa.075.0103
   %i.cc = extractelement <2 x i1> %i.cb, i64 1
   %or.cond = select i1 %or.cond.i, i1 true, i1 %i.cc
@@ -2489,7 +2489,7 @@ _ZN4pbrt6InsideIfEEbNS_6Point2IT_EERKNS_7Bounds2IS2_EE.exit: ; preds = %_ZN4pbrt
   br i1 %i.ce, label %bb.d, label %.critedge
 
 bb.d:                                             ; preds = %_ZN4pbrt6InsideIfEEbNS_6Point2IT_EERKNS_7Bounds2IS2_EE.exit.thread, %_ZN4pbrt6InsideIfEEbNS_6Point2IT_EERKNS_7Bounds2IS2_EE.exit
-  %i.cf = fsub float %i.ca, %i.ar
+  %i.cf = fsub float %5, %i.ar
   %i.cg = insertelement <2 x float> %i.bu, float %i.cf, i64 0
   store <2 x float> %.sroa.062.4.vec.insert, ptr %4, align 8
   store float 0.000000e+00, ptr %.sroa.27.0..sroa_idx.i, align 8
@@ -2749,8 +2749,9 @@ bb.a:
   %.sroa.0.0.copyload.i = load <2 x float>, ptr %i.ah, align 4, !noalias !435 ; 4 uses
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
   %i.ai = load <2 x float>, ptr %.sroa.8.0..sroa_idx.i, align 4, !noalias !435 ; 4 uses
-  %7 = fcmp ogt <2 x float> %.sroa.0.0.copyload.i, %i.ai
-  %8 = extractelement <2 x i1> %7, i64 0
+  %.sroa.0.0.vec.extract.i52 = extractelement <2 x float> %.sroa.0.0.copyload.i, i64 0
+  %7 = extractelement <2 x float> %i.ai, i64 0
+  %8 = fcmp ogt float %.sroa.0.0.vec.extract.i52, %7
   %.sroa.0.4.vec.extract.i53 = extractelement <2 x float> %.sroa.0.0.copyload.i, i64 1 ; 2 uses
   %i.aj = extractelement <2 x float> %i.ai, i64 1 ; 2 uses
   %i.ak = fcmp ogt float %.sroa.0.4.vec.extract.i53, %i.aj
@@ -3153,10 +3154,10 @@ bb.h:                                             ; preds = %bb.f, %bb.n
 
 bb.i:                                             ; preds = %bb.h
   %i.ca = call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.bv) ; 2 uses
-  %shift = shufflevector <2 x float> %i.ca, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %3 = fcmp ogt <2 x float> %i.ca, %shift
-  %4 = extractelement <2 x i1> %3, i64 0
-  br i1 %4, label %bb.j, label %bb.k
+  %3 = extractelement <2 x float> %i.ca, i64 0
+  %4 = extractelement <2 x float> %i.ca, i64 1
+  %5 = fcmp ogt float %3, %4
+  br i1 %5, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
   %i.cb = fdiv float %i.by, %i.bw

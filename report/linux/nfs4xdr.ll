@@ -26,7 +26,6 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+retpoline-external-thunk,+retpoli
 %union.anon.13 = type { %struct.anon.14 }
 %struct.anon.14 = type { i32, [12 x i8] }
 %struct.compound_hdr = type { i32, i32, ptr, i32, ptr, i32, i32 }
-%struct.nfs4_sessionid = type { [16 x i8] }
 
 @nfs41_maxwrite_overhead = dso_local local_unnamed_addr constant i32 1044, align 4
 @nfs41_maxread_overhead = dso_local local_unnamed_addr constant i32 904, align 4
@@ -429,8 +428,6 @@ xdr_stream_decode_u32.exit.thread:                ; preds = %xdr_stream_decode_o
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal fastcc i32 @decode_sequence(ptr noundef %0, ptr nofree noundef captures(none) %1) unnamed_addr #0 align 16 {
 bb.a:
-  %2 = alloca %struct.nfs4_sessionid, align 1     ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #10
   %i.a = getelementptr i8, ptr %1, i64 8          ; 3 uses
   %i.b = load ptr, ptr %i.a, align 8              ; 2 uses
   %i.c = icmp eq ptr %i.b, null
@@ -471,19 +468,18 @@ decode_op_hdr.exit:                               ; preds = %bb.e
   br i1 %.not28, label %decode_op_hdr.exit.thread3, label %decode_sessionid.exit.thread
 
 decode_op_hdr.exit.thread3:                       ; preds = %bb.e, %decode_op_hdr.exit
-  %i.m = tail call ptr @xdr_inline_decode(ptr noundef %0, i64 noundef range(i64 8, 17) 16) #11 ; 2 uses
+  %i.m = tail call ptr @xdr_inline_decode(ptr noundef %0, i64 noundef range(i64 8, 17) 16) #11 ; 3 uses
   %.not.i.i.i = icmp eq ptr %i.m, null
   br i1 %.not.i.i.i, label %decode_sessionid.exit.thread, label %bb.g, !prof !12
 
 bb.g:                                             ; preds = %decode_op_hdr.exit.thread3
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %2, ptr noundef nonnull readonly align 4 dereferenceable(16) %i.m, i64 range(i64 8, 17) 16, i1 false)
   %i.n = load ptr, ptr %i.a, align 8
   %i.o = load ptr, ptr %i.n, align 8
   %i.p = load ptr, ptr %i.o, align 8              ; 2 uses
-  %i.q = load i64, ptr %2, align 1
+  %i.q = load i64, ptr %i.m, align 1
   %i.r = load i64, ptr %i.p, align 1
   %i.s = xor i64 %i.q, %i.r
-  %i.t = getelementptr i8, ptr %2, i64 8
+  %i.t = getelementptr i8, ptr %i.m, i64 8
   %i.u = getelementptr i8, ptr %i.p, i64 8
   %i.v = load i64, ptr %i.t, align 1
   %i.w = load i64, ptr %i.u, align 1
@@ -543,7 +539,6 @@ decode_sessionid.exit.thread:                     ; preds = %bb.c, %bb.f, %decod
 
 bb.l:                                             ; preds = %bb.b, %bb.a, %decode_sessionid.exit.thread
   %.0 = phi i32 [ 0, %bb.a ], [ %.1, %decode_sessionid.exit.thread ], [ 0, %bb.b ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #10
   ret i32 %.0
 }
 

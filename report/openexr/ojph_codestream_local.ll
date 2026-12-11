@@ -204,7 +204,7 @@ define hidden void @_ZN4ojph5local10codestream13write_headersEPNS_12outfile_base
 bb.a:
   %4 = alloca %"class.ojph::param_cod", align 8   ; 4 uses
   %i.a = alloca i16, align 2                      ; 10 uses
-  %i.b = alloca [26 x i8], align 16               ; 8 uses
+  %i.b = alloca [26 x i8], align 16               ; 7 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 5 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 9 uses
   tail call void @_ZN4ojph5local9param_siz14check_validityERKNS0_9param_codE(ptr noundef nonnull align 8 dereferenceable(88) %i.c, ptr noundef nonnull align 8 dereferenceable(96) %i.d)
@@ -497,20 +497,16 @@ bb.aj:                                            ; preds = %bb.ai
 bb.ak:                                            ; preds = %bb.aj, %bb.ai
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #14
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(26) %i.b, ptr noundef nonnull align 16 dereferenceable(26) @__const._ZN4ojph5local10codestream13write_headersEPNS_12outfile_baseEPKNS_16comment_exchangeEj.buf, i64 26, i1 false)
-  %5 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #18 ; 3 uses
   store i16 25855, ptr %i.b, align 16, !tbaa !128
-  %6 = trunc i64 %5 to i16
-  %7 = add i16 %6, -2
-  %8 = call noundef i16 @llvm.bswap.i16(i16 %7)
   %i.df = getelementptr inbounds nuw i8, ptr %i.b, i64 2
-  store i16 %8, ptr %i.df, align 2, !tbaa !128
+  store i16 5888, ptr %i.df, align 2, !tbaa !128
   %i.dg = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   store i16 256, ptr %i.dg, align 4, !tbaa !128
   %i.dh = load ptr, ptr %1, align 8, !tbaa !94
   %i.di = getelementptr inbounds nuw i8, ptr %i.dh, i64 16
   %i.dj = load ptr, ptr %i.di, align 8
-  %i.dk = call noundef i64 %i.dj(ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull %i.b, i64 noundef %5)
-  %.not62 = icmp eq i64 %i.dk, %5
+  %i.dk = call noundef i64 %i.dj(ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull %i.b, i64 noundef 25)
+  %.not62 = icmp eq i64 %i.dk, 25
   br i1 %.not62, label %bb.am, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak

@@ -204,7 +204,7 @@ _RINvYNtNtNtCshhqnaxk4GqT_4rand4rngs6thread9ThreadRngNtNtB9_3rng6RngExt6randomtE
   br label %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResulttNtNtNtCshhqnaxk4GqT_4rand5distr7uniform5ErrorE6unwrapCshke30g4Hb4g_20ipfs_private_example.exit
 
 bb.f:                                             ; preds = %bb.b
-  %i.p = zext i16 %i.b to i32
+  %i.p = zext i16 %i.b to i32                     ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val10) ]
   %i.q = getelementptr inbounds nuw i8, ptr %.val10, i64 16 ; 7 uses
   %i.r = load i32, ptr %i.q, align 4, !alias.scope !1096, !noalias !1097, !noundef !9 ; 2 uses
@@ -235,7 +235,7 @@ _RINvYNtNtNtCshhqnaxk4GqT_4rand4rngs6thread9ThreadRngNtNtB9_3rng6RngExt6randommE
   %.sroa.6.0.extract.trunc.i.i.i.i.i.i12.i.i = add nuw nsw i32 %i.aa, 1 ; 2 uses
   store i32 %.sroa.6.0.extract.trunc.i.i.i.i.i.i12.i.i, ptr %i.q, align 4, !alias.scope !1096, !noalias !1097
   %i.ab = zext i32 %i.z to i64
-  %i.ac = zext i16 %i.b to i64                    ; 2 uses
+  %i.ac = zext i16 %i.b to i64
   %i.ad = mul nuw nsw i64 %i.ab, %i.ac            ; 2 uses
   %i.ae = lshr i64 %i.ad, 32
   %i.af = trunc nuw i64 %i.ae to i16              ; 2 uses
@@ -271,12 +271,9 @@ _RINvYNtNtNtCshhqnaxk4GqT_4rand4rngs6thread9ThreadRngNtNtB9_3rng6RngExt6randommE
   %i.ar = trunc nuw nsw i64 %.sroa.0.0.i.i.i.i14.i.i to i32
   %.sroa.6.0.extract.trunc.i.i.i.i.i.i15.i.i = add nuw nsw i32 %i.ar, 1
   store i32 %.sroa.6.0.extract.trunc.i.i.i.i.i.i15.i.i, ptr %i.q, align 4, !alias.scope !1103, !noalias !1101
-  %3 = zext i32 %i.aq to i64
-  %4 = mul nuw nsw i64 %3, %i.ac
-  %5 = lshr i64 %4, 32
-  %6 = trunc nuw nsw i64 %5 to i32
+  %3 = tail call i32 @llvm.umulh.i32(i32 %i.aq, i32 %i.p)
   %i.as = xor i32 %i.ag, -1
-  %.not8.i.i = icmp samesign ult i32 %i.as, %6
+  %.not8.i.i = icmp ugt i32 %3, %i.as
   %i.at = zext i1 %.not8.i.i to i16
   %i.au = add nuw i16 %i.at, %i.af
   br label %bb.l

@@ -205,16 +205,16 @@ bb.z:                                             ; preds = %bb.q, %bb.y
   %i.lx = fdiv reassoc nsz arcp contract afn <2 x float> %i.lq, %i.lv
   %i.ly = fdiv reassoc nsz arcp contract afn <2 x float> %i.lv, %i.lq
   %i.lz = select <2 x i1> %i.lw, <2 x float> %i.lx, <2 x float> %i.ly ; 2 uses
-  %shift = shufflevector <2 x float> %i.lz, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %1 = fcmp ogt <2 x float> %i.lz, %shift
-  %2 = extractelement <2 x i1> %1, i64 0
+  %1 = extractelement <2 x float> %i.lz, i64 0
+  %2 = extractelement <2 x float> %i.lz, i64 1
+  %3 = fcmp reassoc nsz arcp contract afn ogt float %1, %2
   %i.ma = add nsw i32 %i.kp, %i.dy
   %i.mb = sext i32 %i.ma to i64
   %i.mc = getelementptr inbounds [12 x i8], ptr %i.jo, i64 %i.mb
   %i.md = getelementptr inbounds [4 x i8], ptr %i.mc, i64 %i.bx
   %i.me = fadd reassoc nsz arcp contract afn float %i.kh, %i.jv
   %i.mf = fadd reassoc nsz arcp contract afn float %i.lf, %i.ku
-  %.sink328 = select i1 %2, float %i.mf, float %i.me
+  %.sink328 = select i1 %3, float %i.mf, float %i.me
   %i.mg = fmul reassoc nsz arcp contract afn float %.sink328, 5.000000e-01
   store float %i.mg, ptr %i.md, align 4, !tbaa !88
   br label %bb.aa
@@ -529,16 +529,16 @@ bb.ar:                                            ; preds = %bb.ai, %bb.aq
   %i.vt = fdiv reassoc nsz arcp contract afn <2 x float> %i.vm, %i.vr
   %i.vu = fdiv reassoc nsz arcp contract afn <2 x float> %i.vr, %i.vm
   %i.vv = select <2 x i1> %i.vs, <2 x float> %i.vt, <2 x float> %i.vu ; 2 uses
-  %shift335 = shufflevector <2 x float> %i.vv, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %3 = fcmp ogt <2 x float> %i.vv, %shift335
-  %4 = extractelement <2 x i1> %3, i64 0
+  %4 = extractelement <2 x float> %i.vv, i64 0
+  %5 = extractelement <2 x float> %i.vv, i64 1
+  %6 = fcmp reassoc nsz arcp contract afn ogt float %4, %5
   %i.vw = add nsw i32 %i.ul, %i.ms
   %i.vx = sext i32 %i.vw to i64
   %i.vy = getelementptr inbounds [12 x i8], ptr %i.tk, i64 %i.vx
   %i.vz = getelementptr inbounds nuw i8, ptr %i.vy, i64 4
   %i.wa = fadd reassoc nsz arcp contract afn float %i.ud, %i.tr
   %i.wb = fadd reassoc nsz arcp contract afn float %i.vb, %i.uq
-  %.sink331 = select i1 %4, float %i.wb, float %i.wa
+  %.sink331 = select i1 %6, float %i.wb, float %i.wa
   %i.wc = fmul reassoc nsz arcp contract afn float %.sink331, 5.000000e-01
   store float %i.wc, ptr %i.vz, align 4, !tbaa !88
   br label %bb.as
@@ -941,9 +941,9 @@ bb.j:                                             ; preds = %bb.i
   %i.dv = insertelement <2 x float> poison, float %i.cs, i64 0
   %i.dw = shufflevector <2 x float> %i.dv, <2 x float> poison, <2 x i32> zeroinitializer
   %i.dx = fmul reassoc nsz arcp contract afn <2 x float> %i.du, %i.dw ; 4 uses
-  %shift = shufflevector <2 x float> %i.dx, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %2 = fcmp ogt <2 x float> %shift, %i.dx
-  %3 = extractelement <2 x i1> %2, i64 0
+  %2 = extractelement <2 x float> %i.dx, i64 0
+  %3 = extractelement <2 x float> %i.dx, i64 1
+  %4 = fcmp reassoc nsz arcp contract afn ogt float %3, %2
   %i.dy = shufflevector <2 x float> %i.dx, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   %i.dz = fdiv reassoc nsz arcp contract afn <2 x float> %i.dx, %i.dy
   br label %bb.l
@@ -984,15 +984,15 @@ bb.k:                                             ; preds = %bb.i
   %i.fg = fdiv reassoc nsz arcp contract afn <2 x float> %i.fc, %i.fe
   %i.fh = fdiv reassoc nsz arcp contract afn <2 x float> %i.fe, %i.fc
   %i.fi = select <2 x i1> %i.ff, <2 x float> %i.fg, <2 x float> %i.fh ; 4 uses
-  %shift52 = shufflevector <2 x float> %i.fi, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %4 = fcmp ogt <2 x float> %shift52, %i.fi
-  %5 = extractelement <2 x i1> %4, i64 0
+  %5 = extractelement <2 x float> %i.fi, i64 0
+  %6 = extractelement <2 x float> %i.fi, i64 1
+  %7 = fcmp reassoc nsz arcp contract afn ogt float %6, %5
   %i.fj = shufflevector <2 x float> %i.fi, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   %i.fk = fdiv reassoc nsz arcp contract afn <2 x float> %i.fi, %i.fj
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
-  %.sink45 = phi i1 [ %5, %bb.k ], [ %3, %bb.j ]
+  %.sink45 = phi i1 [ %7, %bb.k ], [ %4, %bb.j ]
   %.pre-phi = phi i64 [ %i.ej, %bb.k ], [ %i.cv, %bb.j ]
   %i.fl = phi <2 x float> [ %i.fk, %bb.k ], [ %i.dz, %bb.j ] ; 2 uses
   %i.fm = extractelement <2 x float> %i.fl, i64 1

@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
   %or.cond = select i1 %.not7, i1 %.not3, i1 false
   br i1 %or.cond, label %bb.e, label %_ZNK3smt7context25binary_clause_opt_enabledEv.exit.thread
 
-bb.e:                                             ; preds = %.thread, %bb.d
+bb.e:                                             ; preds = %bb.d, %.thread
   %i.r = lshr i32 %1, 1
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8968
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !682  ; 2 uses

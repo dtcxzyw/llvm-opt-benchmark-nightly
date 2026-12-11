@@ -205,11 +205,11 @@ _ZN4pbrt12StringPrintfIJRKNS_7Bounds3IfEERKNS_7Vector3IfEERKfSA_SA_RKbEEENSt7__c
 define dso_local noundef float @_ZNK4pbrt11LightBounds10ImportanceENS_6Point3IfEENS_7Normal3IfEE(ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(49) %0, <2 x float> %1, float %2, <2 x float> %3, float %4) local_unnamed_addr #9 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %.sroa.084.0.copyload = load <2 x float>, ptr %i.a, align 4 ; 6 uses
+  %.sroa.084.0.copyload = load <2 x float>, ptr %i.a, align 4 ; 5 uses
   %.sroa.285.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20
   %.sroa.285.0.copyload = load float, ptr %.sroa.285.0..sroa_idx, align 4 ; 4 uses
   %i.b = load float, ptr %0, align 4, !tbaa !94
-  %.sroa.03.0.vec.extract.i = extractelement <2 x float> %.sroa.084.0.copyload, i64 0
+  %.sroa.03.0.vec.extract.i = extractelement <2 x float> %.sroa.084.0.copyload, i64 0 ; 2 uses
   %i.c = fadd float %.sroa.03.0.vec.extract.i, %i.b
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.e = load float, ptr %i.d, align 4, !tbaa !95 ; 2 uses
@@ -243,9 +243,10 @@ bb.a:
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.x = load i8, ptr %i.w, align 4, !tbaa !458, !range !101, !noundef !102
   %i.y = trunc nuw i8 %i.x to i1
+  %5 = extractelement <2 x float> %.sroa.05.0.copyload.i, i64 0
   %i.z = insertelement <2 x float> %.sroa.05.0.copyload.i, float %i.e, i64 1
   %i.aa = fadd <2 x float> %.sroa.084.0.copyload, %i.z
-  %i.ab = fmul <2 x float> %i.aa, splat (float 5.000000e-01) ; 8 uses
+  %i.ab = fmul <2 x float> %i.aa, splat (float 5.000000e-01) ; 7 uses
   %foldExtExtBinop159 = fsub <2 x float> %1, %i.ab
   %i.ac = extractelement <2 x float> %foldExtExtBinop159, i64 1 ; 3 uses
   %i.ad = fmul float %i.ac, %i.ac                 ; 2 uses
@@ -269,10 +270,10 @@ bb.a:
   %i.as = fcmp ogt float %i.ar, 0.000000e+00
   %.sroa.speculated.i = select i1 %i.as, float %i.ar, float 0.000000e+00
   %sqrt.i113 = tail call noundef float @llvm.sqrt.f32(float %.sroa.speculated.i) ; 2 uses
-  %5 = fcmp ult <2 x float> %i.ab, %.sroa.05.0.copyload.i
-  %6 = fcmp ugt <2 x float> %i.ab, %.sroa.084.0.copyload
-  %foldExtExtBinop161 = or <2 x i1> %5, %6
-  %or.cond.i.i.i = extractelement <2 x i1> %foldExtExtBinop161, i64 0
+  %6 = extractelement <2 x float> %i.ab, i64 0    ; 2 uses
+  %7 = fcmp ult float %6, %5
+  %8 = fcmp ugt float %6, %.sroa.03.0.vec.extract.i
+  %or.cond.i.i.i = or i1 %7, %8
   br i1 %or.cond.i.i.i, label %_ZNK4pbrt7Bounds3IfE14BoundingSphereEPNS_6Point3IfEEPf.exit.i.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -675,10 +676,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.o = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.j) ; 2 uses
-  %shift = shufflevector <2 x float> %i.o, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %6 = fcmp ogt <2 x float> %i.o, %shift
-  %7 = extractelement <2 x i1> %6, i64 0
-  br i1 %7, label %bb.c, label %bb.d
+  %6 = extractelement <2 x float> %i.o, i64 0
+  %7 = extractelement <2 x float> %i.o, i64 1
+  %8 = fcmp ogt float %6, %7
+  br i1 %8, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.p = fdiv float %i.m, %i.k
@@ -1081,10 +1082,10 @@ bb.v:                                             ; preds = %bb.g
 
 bb.w:                                             ; preds = %bb.v
   %i.dv = call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.dq) ; 2 uses
-  %shift = shufflevector <2 x float> %i.dv, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %12 = fcmp ogt <2 x float> %i.dv, %shift
-  %13 = extractelement <2 x i1> %12, i64 0
-  br i1 %13, label %bb.x, label %bb.y
+  %12 = extractelement <2 x float> %i.dv, i64 0
+  %13 = extractelement <2 x float> %i.dv, i64 1
+  %14 = fcmp ogt float %12, %13
+  br i1 %14, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
   %i.dw = fdiv float %i.dt, %i.dr
@@ -1487,10 +1488,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.j = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.e) ; 2 uses
-  %shift = shufflevector <2 x float> %i.j, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %6 = fcmp ogt <2 x float> %i.j, %shift
-  %7 = extractelement <2 x i1> %6, i64 0
-  br i1 %7, label %bb.c, label %bb.d
+  %6 = extractelement <2 x float> %i.j, i64 0
+  %7 = extractelement <2 x float> %i.j, i64 1
+  %8 = fcmp ogt float %6, %7
+  br i1 %8, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.k = fdiv float %i.h, %i.f
@@ -1893,10 +1894,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.s = call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.n) ; 2 uses
-  %shift = shufflevector <2 x float> %i.s, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %6 = fcmp ogt <2 x float> %i.s, %shift
-  %7 = extractelement <2 x i1> %6, i64 0
-  br i1 %7, label %bb.c, label %bb.d
+  %6 = extractelement <2 x float> %i.s, i64 0
+  %7 = extractelement <2 x float> %i.s, i64 1
+  %8 = fcmp ogt float %6, %7
+  br i1 %8, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.t = fdiv float %i.q, %i.o
@@ -2299,10 +2300,10 @@ bb.e:                                             ; preds = %bb.c
 
 bb.f:                                             ; preds = %bb.e
   %i.bx = call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.bs) ; 2 uses
-  %shift = shufflevector <2 x float> %i.bx, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %7 = fcmp ogt <2 x float> %i.bx, %shift
-  %8 = extractelement <2 x i1> %7, i64 0
-  br i1 %8, label %bb.g, label %bb.h
+  %7 = extractelement <2 x float> %i.bx, i64 0
+  %8 = extractelement <2 x float> %i.bx, i64 1
+  %9 = fcmp ogt float %7, %8
+  br i1 %9, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
   %i.by = fdiv float %i.bv, %i.bt
@@ -2705,10 +2706,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.g = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.b) ; 2 uses
-  %shift = shufflevector <2 x float> %i.g, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %4 = fcmp ogt <2 x float> %i.g, %shift
-  %5 = extractelement <2 x i1> %4, i64 0
-  br i1 %5, label %bb.c, label %bb.d
+  %4 = extractelement <2 x float> %i.g, i64 0
+  %5 = extractelement <2 x float> %i.g, i64 1
+  %6 = fcmp ogt float %4, %5
+  br i1 %6, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.h = fdiv float %i.e, %i.c
@@ -3111,10 +3112,11 @@ bb.bv:                                            ; preds = %_ZN4pbrtmlEfNS_8Int
   %i.rh = call <2 x float> @_ZNK4pbrt8IntervaldvES0_(ptr noundef nonnull align 4 dereferenceable(8) %14, <2 x float> %.sroa.0.4.vec.insert.i209) ; 3 uses
   %.sroa.050.0.copyload = load <2 x float>, ptr %14, align 8, !tbaa !86
   %i.ri = call <2 x float> @_ZNK4pbrt8IntervaldvES0_(ptr noundef nonnull align 4 dereferenceable(8) %11, <2 x float> %.sroa.050.0.copyload) ; 3 uses
-  %15 = fcmp ogt <2 x float> %i.rh, %i.ri
-  %16 = extractelement <2 x i1> %15, i64 0        ; 2 uses
-  %spec.select741 = select i1 %16, <2 x float> %i.rh, <2 x float> %i.ri ; 3 uses
-  %spec.select742 = select i1 %16, <2 x float> %i.ri, <2 x float> %i.rh ; 2 uses
+  %.sroa.0660.0.vec.extract = extractelement <2 x float> %i.rh, i64 0
+  %.sroa.0646.0.vec.extract = extractelement <2 x float> %i.ri, i64 0
+  %15 = fcmp ogt float %.sroa.0660.0.vec.extract, %.sroa.0646.0.vec.extract ; 2 uses
+  %spec.select741 = select i1 %15, <2 x float> %i.rh, <2 x float> %i.ri ; 3 uses
+  %spec.select742 = select i1 %15, <2 x float> %i.ri, <2 x float> %i.rh ; 2 uses
   %.sroa.0660.4.vec.extract = extractelement <2 x float> %spec.select742, i64 1 ; 2 uses
   %i.rj = fcmp ogt float %.sroa.0660.4.vec.extract, %3
   br i1 %i.rj, label %bb.bx, label %bb.bw
@@ -3517,10 +3519,11 @@ bb.bp:                                            ; preds = %_ZN4pbrtmlEfNS_8Int
   %i.pj = call <2 x float> @_ZNK4pbrt8IntervaldvES0_(ptr noundef nonnull align 4 dereferenceable(8) %13, <2 x float> %.sroa.0.4.vec.insert.i147) ; 3 uses
   %.sroa.036.0.copyload = load <2 x float>, ptr %13, align 8, !tbaa !86
   %i.pk = call <2 x float> @_ZNK4pbrt8IntervaldvES0_(ptr noundef nonnull align 4 dereferenceable(8) %9, <2 x float> %.sroa.036.0.copyload) ; 3 uses
-  %14 = fcmp ogt <2 x float> %i.pj, %i.pk
-  %15 = extractelement <2 x i1> %14, i64 0        ; 2 uses
-  %spec.select675 = select i1 %15, <2 x float> %i.pj, <2 x float> %i.pk ; 3 uses
-  %spec.select676 = select i1 %15, <2 x float> %i.pk, <2 x float> %i.pj ; 2 uses
+  %.sroa.0623.0.vec.extract = extractelement <2 x float> %i.pj, i64 0
+  %.sroa.0609.0.vec.extract = extractelement <2 x float> %i.pk, i64 0
+  %14 = fcmp ogt float %.sroa.0623.0.vec.extract, %.sroa.0609.0.vec.extract ; 2 uses
+  %spec.select675 = select i1 %14, <2 x float> %i.pj, <2 x float> %i.pk ; 3 uses
+  %spec.select676 = select i1 %14, <2 x float> %i.pk, <2 x float> %i.pj ; 2 uses
   %.sroa.0623.4.vec.extract = extractelement <2 x float> %spec.select676, i64 1 ; 2 uses
   %i.pl = fcmp ogt float %.sroa.0623.4.vec.extract, %3
   br i1 %i.pl, label %bb.br, label %bb.bq

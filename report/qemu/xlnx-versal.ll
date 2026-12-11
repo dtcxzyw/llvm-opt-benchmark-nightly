@@ -204,7 +204,7 @@ bb.a:
   %i.q = alloca [2 x i32], align 4                ; 5 uses
   %i.r = alloca [3 x i32], align 4                ; 6 uses
   %i.s = alloca [4 x i64], align 16               ; 7 uses
-  %i.t = alloca [25 x i8], align 16               ; 6 uses
+  %i.t = alloca [25 x i8], align 16               ; 4 uses
   %i.u = alloca [24 x i8], align 16               ; 4 uses
   %i.v = alloca [4 x i32], align 16               ; 7 uses
   %i.w = alloca [4 x i64], align 16               ; 7 uses
@@ -607,18 +607,8 @@ versal_create_gem.exit:                           ; preds = %.lr.ph.i, %create_o
   %i.ln = call noalias ptr (ptr, ...) @g_strdup_printf(ptr noundef nonnull @.str.19, ptr noundef nonnull @.str.144, i64 noundef %i.lm) #10 ; 10 uses
   %i.lo = load ptr, ptr %i.as, align 16
   %i.lp = call i32 @qemu_fdt_add_subnode(ptr noundef %i.lo, ptr noundef %i.ln) #10 ; 0 uses
-  %1 = load i32, ptr %i.t, align 16
-  %2 = xor i32 %1, 1869440365
-  %3 = getelementptr i8, ptr %i.t, i64 3
-  %4 = load i32, ptr %3, align 1
-  %5 = xor i32 %4, 7959151
-  %6 = or i32 %2, %5
-  %7 = icmp ne i32 %6, 0
-  %8 = zext i1 %7 to i32
-  %.not.i.i.i117 = icmp eq i32 %8, 0
   %i.lq = load ptr, ptr %i.as, align 16
-  %.str.20..str.21.i.i.i118 = select i1 %.not.i.i.i117, ptr @.str.20, ptr @.str.21
-  %i.lr = call i32 @qemu_fdt_setprop(ptr noundef %i.lq, ptr noundef %i.ln, ptr noundef nonnull %.str.20..str.21.i.i.i118, ptr noundef nonnull %i.t, i32 noundef 25) #10 ; 0 uses
+  %i.lr = call i32 @qemu_fdt_setprop(ptr noundef %i.lq, ptr noundef %i.ln, ptr noundef nonnull @.str.21, ptr noundef nonnull %i.t, i32 noundef 25) #10 ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s) #10
   store i64 2, ptr %i.s, align 16
   store i64 %i.lm, ptr %i.hv, align 8

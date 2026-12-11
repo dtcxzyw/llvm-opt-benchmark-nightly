@@ -204,7 +204,7 @@ bb.a:
 define internal void @_ZN4absl12lts_2026052619str_format_internal12_GLOBAL__N_140FormatConvertTest_UnicodeWideString_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %1 = alloca [1 x %"class.absl::lts_20260526::str_format_internal::FormatArgImpl"], align 16 ; 6 uses
-  %i.a = alloca [9 x i8], align 1                 ; 7 uses
+  %i.a = alloca [9 x i8], align 1                 ; 6 uses
   %2 = alloca %"class.testing::AssertionResult", align 8 ; 9 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %4 = alloca %"class.testing::Message", align 8  ; 7 uses
@@ -219,22 +219,17 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #34
   call void @_ZN4absl12lts_2026052619str_format_internal10FormatPackB5cxx11ENS1_21UntypedFormatSpecImplENS0_4SpanIKNS1_13FormatArgImplEEE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %3, ptr nonnull @.str.77, i64 3, ptr nonnull %1, i64 1)
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !45, !noalias !937 ; 3 uses
-  %6 = call noundef i64 @strlen(ptr noundef nonnull align 1 dereferenceable(9) %i.a) #34, !noalias !937
-  %i.e = icmp eq i64 %i.d, %6
-  br i1 %i.e, label %7, label %_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread6.i.i
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !45, !noalias !937 ; 2 uses
+  %i.e = icmp eq i64 %i.d, 8
+  br i1 %i.e, label %_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.i.i, label %_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread6.i.i
 
-7:                                                ; preds = %bb.a
-  %8 = icmp eq i64 %i.d, 0
-  br i1 %8, label %_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread.i.i, label %_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.i.i
-
-_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.i.i: ; preds = %7
+_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.i.i: ; preds = %bb.a
   %i.f = load ptr, ptr %3, align 8, !tbaa !41, !noalias !937
   %bcmp.i.i.i.i = call i32 @bcmp(ptr %i.f, ptr nonnull align 1 dereferenceable(9) %i.a, i64 %i.d), !noalias !937
   %i.g = icmp eq i32 %bcmp.i.i.i.i, 0
   br i1 %i.g, label %_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread.i.i, label %_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread6.i.i
 
-_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread.i.i: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.i.i, %7
+_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.thread.i.i: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbPKT_RKNSt7__cxx1112basic_stringIS3_T0_T1_EE.exit.i.i
   invoke void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %2)
           to label %_ZN7testing8internal8EqHelper7CompareIA9_cNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEETnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSJ_RKSB_RKSC_.exit unwind label %bb.b
 

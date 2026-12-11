@@ -205,12 +205,12 @@ bb.b:                                             ; preds = %bb.a
   tail call void @av_lfg_init(ptr noundef nonnull %i.e, i32 noundef %i.l) #9
   %i.m = and i32 %i.h, 1
   %.not85 = icmp eq i32 %i.m, 0
+  %2 = getelementptr inbounds nuw i8, ptr %i.d, i64 264 ; 2 uses
   %i.n = and i32 %i.h, 8
   %.not88 = icmp eq i32 %i.n, 0                   ; 2 uses
   %i.o = and i32 %i.h, 16
   %.not91 = icmp eq i32 %i.o, 0                   ; 3 uses
   %i.p = sitofp nsz i32 %i.f to double            ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.d, i64 264 ; 2 uses
   %.neg93 = sdiv i32 %i.f, -2
   %i.q = fdiv nnan nsz double %i.p, f0x3FFBB67AE8584CAA
   %.promoted100 = load i32, ptr %2, align 8, !tbaa !46

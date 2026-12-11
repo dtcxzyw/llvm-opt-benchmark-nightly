@@ -202,12 +202,11 @@ bb.a:
   %i.u = fmul <2 x double> %i.q, %i.q
   %i.v = fmul <2 x double> %i.t, %i.t
   %i.w = fadd <2 x double> %i.u, %i.v
-  %i.x = tail call <2 x double> @llvm.sqrt.v2f64(<2 x double> %i.w) ; 4 uses
-  %i.y = extractelement <2 x double> %i.x, i64 0
+  %i.x = tail call <2 x double> @llvm.sqrt.v2f64(<2 x double> %i.w) ; 3 uses
+  %i.y = extractelement <2 x double> %i.x, i64 0  ; 2 uses
   %i.z = fcmp ult double %i.y, %sqrt.i24
-  %shift = shufflevector <2 x double> %i.x, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %3 = fcmp ult <2 x double> %i.x, %shift
-  %4 = extractelement <2 x i1> %3, i64 0
+  %3 = extractelement <2 x double> %i.x, i64 1
+  %4 = fcmp ult double %i.y, %3
   %or.cond = or i1 %i.z, %4
   br i1 %or.cond, label %bb.b, label %_ZNKSt6vectorIN4geos4geom10CoordinateESaIS2_EE12_M_check_lenEmPKc.exit.i.i
 

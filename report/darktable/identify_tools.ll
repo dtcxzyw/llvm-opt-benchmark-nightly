@@ -62,10 +62,10 @@ bb.a:
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   %i.al = phi <2 x double> [ zeroinitializer, %bb.a ], [ %i.ah, %.lr.ph ] ; 2 uses
-  %shift = shufflevector <2 x double> %i.al, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %2 = fcmp olt <2 x double> %i.al, %shift
-  %3 = extractelement <2 x i1> %2, i64 0
-  %i.am = select i1 %3, i16 19789, i16 18761
+  %2 = extractelement <2 x double> %i.al, i64 0
+  %3 = extractelement <2 x double> %i.al, i64 1
+  %4 = fcmp reassoc nsz arcp contract afn olt double %2, %3
+  %i.am = select i1 %4, i16 19789, i16 18761
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
   ret i16 %i.am
 }

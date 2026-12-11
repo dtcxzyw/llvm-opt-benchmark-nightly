@@ -205,14 +205,14 @@ bb.a:
 .preheader.lr.ph:                                 ; preds = %.preheader59
   %i.d = load i32, ptr %0, align 8, !tbaa !1836   ; 6 uses
   %.not70 = icmp eq i32 %i.d, 0
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
-  %i.f = getelementptr i8, ptr %0, i64 16         ; 8 uses
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 4 uses
+  %i.e = getelementptr i8, ptr %0, i64 16         ; 8 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 4 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.j = load i32, ptr %i.i, align 8, !tbaa !448  ; 7 uses
   %i.k = zext i32 %i.d to i64                     ; 13 uses
-  %.promoted = load i32, ptr %i.e, align 4, !tbaa !449 ; 4 uses
+  %.promoted = load i32, ptr %i.h, align 4, !tbaa !449 ; 4 uses
   br i1 %.not70, label %.preheader.preheader, label %.preheader.lr.ph.split.us
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
@@ -248,7 +248,7 @@ bb.a:
   %i.x = trunc i64 %i.q to i32
   %i.y = icmp ugt i64 %i.q, 4294967295
   %bound0 = icmp ult ptr %1, %scevgep172
-  %bound1 = icmp ult ptr %i.f, %scevgep173
+  %bound1 = icmp ult ptr %i.e, %scevgep173
   %found.conflict = and i1 %bound0, %bound1
   %bound0122 = icmp ult ptr %1, %scevgep171
   %bound1123 = icmp ult ptr %2, %scevgep173
@@ -263,7 +263,7 @@ bb.a:
   %i.z = trunc i64 %i.q to i32
   %i.aa = icmp ugt i64 %i.q, 4294967295
   %bound0177 = icmp ult ptr %1, %scevgep172
-  %bound1178 = icmp ult ptr %i.f, %scevgep173
+  %bound1178 = icmp ult ptr %i.e, %scevgep173
   %found.conflict179 = and i1 %bound0177, %bound1178
   %bound0180 = icmp ult ptr %1, %scevgep171
   %bound1181 = icmp ult ptr %2, %scevgep173
@@ -296,7 +296,7 @@ vector.memcheck176:                               ; preds = %vector.scevcheck143
   %bound1185 = icmp ult ptr %i.ai, %scevgep173
   %found.conflict186 = and i1 %bound0184, %bound1185
   %conflict.rdx187 = or i1 %conflict.rdx183, %found.conflict186
-  %bound0188 = icmp ult ptr %i.f, %i.aj
+  %bound0188 = icmp ult ptr %i.e, %i.aj
   %bound1189 = icmp ult ptr %i.ai, %scevgep172
   %found.conflict190 = and i1 %bound0188, %bound1189
   %conflict.rdx191 = or i1 %conflict.rdx187, %found.conflict190
@@ -307,13 +307,13 @@ vector.memcheck176:                               ; preds = %vector.scevcheck143
   br i1 %conflict.rdx195, label %scalar.ph174.preheader, label %vector.ph196
 
 vector.ph196:                                     ; preds = %vector.memcheck176
-  %i.ak = load float, ptr %i.g, align 8, !tbaa !451, !alias.scope !1838, !noalias !1839
+  %i.ak = load float, ptr %i.f, align 8, !tbaa !451, !alias.scope !1838, !noalias !1839
   %broadcast.splatinsert204 = insertelement <4 x float> poison, float %i.ak, i64 0
   %broadcast.splat205 = shufflevector <4 x float> %broadcast.splatinsert204, <4 x float> poison, <4 x i32> zeroinitializer
-  %i.al = load float, ptr %i.h, align 4, !tbaa !452, !alias.scope !1838, !noalias !1839
+  %i.al = load float, ptr %i.g, align 4, !tbaa !452, !alias.scope !1838, !noalias !1839
   %broadcast.splatinsert202 = insertelement <4 x float> poison, float %i.al, i64 0
   %broadcast.splat203 = shufflevector <4 x float> %broadcast.splatinsert202, <4 x float> poison, <4 x i32> zeroinitializer
-  %i.am = load float, ptr %i.f, align 8, !tbaa !453, !alias.scope !1838, !noalias !1839
+  %i.am = load float, ptr %i.e, align 8, !tbaa !453, !alias.scope !1838, !noalias !1839
   %broadcast.splatinsert206 = insertelement <4 x float> poison, float %i.am, i64 0
   %broadcast.splat207 = shufflevector <4 x float> %broadcast.splatinsert206, <4 x float> poison, <4 x i32> zeroinitializer
   br label %vector.body198
@@ -351,14 +351,14 @@ scalar.ph174:                                     ; preds = %scalar.ph174.prehea
   %i.az = zext i32 %i.ay to i64
   %i.ba = getelementptr inbounds nuw [4 x i8], ptr %i.p, i64 %i.az ; 2 uses
   %i.bb = load float, ptr %i.ba, align 4, !tbaa !351
-  %i.bc = load float, ptr %i.g, align 8, !tbaa !451
+  %i.bc = load float, ptr %i.f, align 8, !tbaa !451
   %i.bd = getelementptr inbounds nuw [4 x i8], ptr %.064.us.us, i64 %indvars.iv77
   %i.be = load float, ptr %i.bd, align 4, !tbaa !351
-  %i.bf = load float, ptr %i.h, align 4, !tbaa !452
+  %i.bf = load float, ptr %i.g, align 4, !tbaa !452
   %i.bg = fmul float %i.be, %i.bf
   %i.bh = tail call float @llvm.fmuladd.f32(float %i.bb, float %i.bc, float %i.bg) ; 2 uses
   store float %i.bh, ptr %i.ba, align 4, !tbaa !351
-  %i.bi = load float, ptr %i.f, align 8, !tbaa !453
+  %i.bi = load float, ptr %i.e, align 8, !tbaa !453
   %i.bj = fmul float %i.bh, %i.bi
   %i.bk = getelementptr inbounds nuw [4 x i8], ptr %.05162.us.us, i64 %indvars.iv77
   store float %i.bj, ptr %i.bk, align 4, !tbaa !351
@@ -398,7 +398,7 @@ vector.memcheck:                                  ; preds = %vector.scevcheck
   %bound1126 = icmp ult ptr %i.bx, %scevgep173
   %found.conflict127 = and i1 %bound0125, %bound1126
   %conflict.rdx128 = or i1 %conflict.rdx, %found.conflict127
-  %bound0129 = icmp ult ptr %i.f, %i.by
+  %bound0129 = icmp ult ptr %i.e, %i.by
   %bound1130 = icmp ult ptr %i.bx, %scevgep172
   %found.conflict131 = and i1 %bound0129, %bound1130
   %conflict.rdx132 = or i1 %conflict.rdx128, %found.conflict131
@@ -409,13 +409,13 @@ vector.memcheck:                                  ; preds = %vector.scevcheck
   br i1 %conflict.rdx136, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %i.bz = load float, ptr %i.f, align 8, !tbaa !453, !alias.scope !1843, !noalias !1844
+  %i.bz = load float, ptr %i.e, align 8, !tbaa !453, !alias.scope !1843, !noalias !1844
   %broadcast.splatinsert = insertelement <4 x float> poison, float %i.bz, i64 0
   %broadcast.splat = shufflevector <4 x float> %broadcast.splatinsert, <4 x float> poison, <4 x i32> zeroinitializer
-  %i.ca = load float, ptr %i.g, align 8, !tbaa !451, !alias.scope !1843, !noalias !1844
+  %i.ca = load float, ptr %i.f, align 8, !tbaa !451, !alias.scope !1843, !noalias !1844
   %broadcast.splatinsert141 = insertelement <4 x float> poison, float %i.ca, i64 0
   %broadcast.splat142 = shufflevector <4 x float> %broadcast.splatinsert141, <4 x float> poison, <4 x i32> zeroinitializer
-  %i.cb = load float, ptr %i.h, align 4, !tbaa !452, !alias.scope !1843, !noalias !1844
+  %i.cb = load float, ptr %i.g, align 4, !tbaa !452, !alias.scope !1843, !noalias !1844
   %broadcast.splatinsert139 = insertelement <4 x float> poison, float %i.cb, i64 0
   %broadcast.splat140 = shufflevector <4 x float> %broadcast.splatinsert139, <4 x float> poison, <4 x i32> zeroinitializer
   br label %vector.body
@@ -453,15 +453,15 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.co = zext i32 %i.cn to i64
   %i.cp = getelementptr inbounds nuw [4 x i8], ptr %i.p, i64 %i.co ; 3 uses
   %i.cq = load float, ptr %i.cp, align 4, !tbaa !351
-  %i.cr = load float, ptr %i.f, align 8, !tbaa !453
+  %i.cr = load float, ptr %i.e, align 8, !tbaa !453
   %i.cs = fmul float %i.cq, %i.cr
   %i.ct = getelementptr inbounds nuw [4 x i8], ptr %.05162.us, i64 %indvars.iv
   store float %i.cs, ptr %i.ct, align 4, !tbaa !351
   %i.cu = load float, ptr %i.cp, align 4, !tbaa !351
-  %i.cv = load float, ptr %i.g, align 8, !tbaa !451
+  %i.cv = load float, ptr %i.f, align 8, !tbaa !451
   %i.cw = getelementptr inbounds nuw [4 x i8], ptr %.064.us, i64 %indvars.iv
   %i.cx = load float, ptr %i.cw, align 4, !tbaa !351
-  %i.cy = load float, ptr %i.h, align 4, !tbaa !452
+  %i.cy = load float, ptr %i.g, align 4, !tbaa !452
   %i.cz = fmul float %i.cx, %i.cy
   %i.da = tail call float @llvm.fmuladd.f32(float %i.cu, float %i.cv, float %i.cz)
   store float %i.da, ptr %i.cp, align 4, !tbaa !351
@@ -518,7 +518,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 ..loopexit_crit_edge:                             ; preds = %._crit_edge.split.us68, %._crit_edge.split.us.us.us, %..loopexit_crit_edge.loopexit.unr-lcssa, %.preheader.epil
   %.us-phi = phi i32 [ %i.dt, %.preheader.epil ], [ %i.bm, %._crit_edge.split.us.us.us ], [ %i.dq, %..loopexit_crit_edge.loopexit.unr-lcssa ], [ %i.dc, %._crit_edge.split.us68 ]
-  store i32 %.us-phi, ptr %i.e, align 4, !tbaa !449
+  store i32 %.us-phi, ptr %i.h, align 4, !tbaa !449
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.preheader59, %..loopexit_crit_edge, %bb.a

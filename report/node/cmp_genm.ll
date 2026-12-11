@@ -181,7 +181,7 @@ declare ptr @OSSL_CMP_ITAV_new_caCerts(ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define internal fastcc noundef ptr @get_genm_itav(ptr noundef %0, ptr noundef nonnull %1, i32 noundef range(i32 1223, 1258) %2, ptr noundef %3) unnamed_addr #0 !guid !52 {
 bb.a:
-  %i.a = alloca [128 x i8], align 16              ; 9 uses
+  %i.a = alloca [128 x i8], align 16              ; 8 uses
   %i.b = icmp eq ptr %0, null
   br i1 %i.b, label %bb.b, label %bb.c
 
@@ -244,6 +244,7 @@ bb.l:                                             ; preds = %bb.k
   br label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.k, %bb.l
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.thread
@@ -252,7 +253,6 @@ bb.l:                                             ; preds = %bb.k
   %i.l = call ptr @OSSL_CMP_ITAV_get0_type(ptr noundef %i.k) #4 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, ptr noundef nonnull align 16 dereferenceable(128) @__const.get_genm_itav.name, i64 128, i1 false)
-  %4 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #5 ; 2 uses
   %i.m = call i32 @OBJ_obj2nid(ptr noundef %i.l) #4
   %.not50 = icmp eq i32 %i.m, %2
   br i1 %.not50, label %.preheader, label %bb.m
@@ -271,10 +271,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %exitcond64.not, label %._crit_edge61, label %.lr.ph60, !llvm.loop !50
 
 bb.m:                                             ; preds = %.lr.ph
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 %4
-  %6 = trunc i64 %4 to i32
-  %7 = sub i32 128, %6
-  %i.p = call i32 @OBJ_obj2txt(ptr noundef nonnull %5, i32 noundef %7, ptr noundef %i.l, i32 noundef 0) #4
+  %i.p = call i32 @OBJ_obj2txt(ptr noundef nonnull %4, i32 noundef 104, ptr noundef %i.l, i32 noundef 0) #4
   %i.q = icmp slt i32 %i.p, 0
   br i1 %i.q, label %bb.n, label %.thread
 
@@ -677,7 +674,6 @@ attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: re
 attributes #2 = { "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { nounwind }
-attributes #5 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!0, !1, !2, !3}
 !llvm.ident = !{!4}

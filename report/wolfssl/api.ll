@@ -204,7 +204,7 @@ define dso_local noundef i32 @test_client_nofail(ptr nofree noundef captures(non
 bb.a:
   %2 = alloca %struct.sockaddr_in, align 4        ; 10 uses
   %i.a = alloca i32, align 4                      ; 7 uses
-  %i.b = alloca [64 x i8], align 16               ; 5 uses
+  %i.b = alloca [64 x i8], align 16               ; 4 uses
   %i.c = alloca [1024 x i8], align 16             ; 5 uses
   %i.d = alloca [80 x i8], align 16               ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #24
@@ -212,8 +212,6 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.b, ptr noundef nonnull align 16 dereferenceable(64) @__const.test_client_nofail.msg, i64 64, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #24
-  %3 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #30
-  %4 = trunc i64 %3 to i32                        ; 2 uses
   tail call void @wolfSSL_SetLoggingPrefix(ptr noundef nonnull @.str.38) #24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store i32 0, ptr %i.e, align 8, !tbaa !30
@@ -499,8 +497,8 @@ bb.ah:                                            ; preds = %bb.ag
   br label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah, %bb.ag
-  %i.dh = call i32 @wolfSSL_write(ptr noundef nonnull %i.ay, ptr noundef nonnull %i.b, i32 noundef %4) #24
-  %.not143 = icmp eq i32 %i.dh, %4
+  %i.dh = call i32 @wolfSSL_write(ptr noundef nonnull %i.ay, ptr noundef nonnull %i.b, i32 noundef 14) #24
+  %.not143 = icmp eq i32 %i.dh, 14
   br i1 %.not143, label %bb.aj, label %bb.ap
 
 bb.aj:                                            ; preds = %bb.ai
@@ -866,7 +864,7 @@ define dso_local noalias noundef ptr @run_wolfssl_server(ptr nofree noundef capt
 bb.a:
   %i.a = alloca i32, align 4                      ; 6 uses
   %i.b = alloca i32, align 4                      ; 6 uses
-  %i.c = alloca [23 x i8], align 16               ; 5 uses
+  %i.c = alloca [23 x i8], align 16               ; 4 uses
   %i.d = alloca [1024 x i8], align 16             ; 6 uses
   %1 = alloca %struct.sockaddr_in, align 4        ; 5 uses
   %i.e = alloca i32, align 4                      ; 6 uses
@@ -879,8 +877,6 @@ bb.a:
   store i32 0, ptr %i.b, align 4, !tbaa !22
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(23) %i.c, ptr noundef nonnull align 16 dereferenceable(23) @.str.1863, i64 23, i1 false)
-  %2 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #30
-  %3 = trunc i64 %2 to i32                        ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #24
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store i32 0, ptr %i.i, align 8, !tbaa !30
@@ -1082,8 +1078,8 @@ bb.ad:                                            ; preds = %.preheader
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedge.preheader, %bb.ae
-  %i.bx = call i32 @wolfSSL_write(ptr noundef nonnull %i.ai, ptr noundef nonnull %i.c, i32 noundef %3) #24
-  %.not89 = icmp eq i32 %i.bx, %3
+  %i.bx = call i32 @wolfSSL_write(ptr noundef nonnull %i.ai, ptr noundef nonnull %i.c, i32 noundef 22) #24
+  %.not89 = icmp eq i32 %i.bx, 22
   br i1 %.not89, label %.critedge94, label %bb.ae
 
 bb.ae:                                            ; preds = %.critedge
@@ -1132,7 +1128,7 @@ declare i32 @wolfSSL_SetDevId(ptr noundef, i32 noundef) local_unnamed_addr #2
 define dso_local void @run_wolfssl_client(ptr nofree noundef captures(none) initializes((16, 20)) %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 5 uses
-  %i.b = alloca [22 x i8], align 16               ; 5 uses
+  %i.b = alloca [22 x i8], align 16               ; 4 uses
   %i.c = alloca [1024 x i8], align 16             ; 5 uses
   %i.d = alloca [80 x i8], align 16               ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -1141,8 +1137,6 @@ bb.a:
   store i32 0, ptr %i.a, align 4, !tbaa !22
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(22) %i.b, ptr noundef nonnull align 16 dereferenceable(22) @__const.run_wolfssl_client.msg, i64 22, i1 false)
-  %1 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #30
-  %2 = trunc i64 %1 to i32                        ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #24
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store i32 0, ptr %i.g, align 8, !tbaa !30
@@ -1303,8 +1297,8 @@ bb.y:                                             ; preds = %bb.x
   br label %bb.ac
 
 .preheader:                                       ; preds = %bb.w, %bb.z
-  %i.bl = call i32 @wolfSSL_write(ptr noundef %i.al, ptr noundef nonnull %i.b, i32 noundef %2) #24
-  %.not84 = icmp eq i32 %i.bl, %2
+  %i.bl = call i32 @wolfSSL_write(ptr noundef %i.al, ptr noundef nonnull %i.b, i32 noundef 21) #24
+  %.not84 = icmp eq i32 %i.bl, 21
   br i1 %.not84, label %.critedge88, label %bb.z
 
 bb.z:                                             ; preds = %.preheader

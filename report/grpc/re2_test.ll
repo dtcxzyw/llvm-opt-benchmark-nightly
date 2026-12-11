@@ -204,7 +204,7 @@ bb.a:
   %7 = alloca %"class.re2::RE2::Arg", align 8     ; 5 uses
   %8 = alloca %"class.re2::StringPiece", align 8  ; 5 uses
   %9 = alloca %"class.re2::StringPiece", align 8  ; 5 uses
-  %i.c = alloca [10 x i8], align 1                ; 23 uses
+  %i.c = alloca [10 x i8], align 1                ; 22 uses
   %i.d = alloca [6 x i8], align 1                 ; 7 uses
   %10 = alloca %"class.re2::RE2", align 8         ; 7 uses
   %11 = alloca %"class.re2::StringPiece", align 8 ; 5 uses
@@ -249,11 +249,10 @@ bb.a:
   call void @_ZN3re23RE2C1ERKNS_11StringPieceERKNS0_7OptionsE(ptr noundef nonnull align 8 dereferenceable(212) %10, ptr noundef nonnull align 8 dereferenceable(16) %11, ptr noundef nonnull align 8 dereferenceable(24) %12)
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #24
-  %39 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %9)
   store ptr %i.c, ptr %9, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %9, i64 8
-  store i64 %39, ptr %i.f, align 8
+  store i64 9, ptr %i.f, align 8
   %i.g = invoke noundef zeroext i1 @_ZN3re23RE210FullMatchNERKNS_11StringPieceERKS0_PKPKNS0_3ArgEi(ptr noundef nonnull align 8 dereferenceable(16) %9, ptr noundef nonnull align 8 dereferenceable(212) %10, ptr noundef null, i32 noundef 0)
           to label %bb.b unwind label %bb.c, !inline_history !3
 
@@ -656,7 +655,7 @@ bb.n:                                             ; preds = %bb.k, %bb.h, %bb.d
 define dso_local void @_ZN3re214RE2Bug18391750Ev() #0 personality ptr @__gxx_personality_v0 {
 bb.a:
   %0 = alloca %"class.re2::StringPiece", align 8  ; 5 uses
-  %i.a = alloca [36 x i8], align 16               ; 8 uses
+  %i.a = alloca [36 x i8], align 16               ; 7 uses
   %1 = alloca %"class.re2::RE2::Options", align 8 ; 11 uses
   %2 = alloca %"class.re2::RE2", align 8          ; 8 uses
   %3 = alloca %"class.re2::StringPiece", align 8  ; 5 uses
@@ -680,9 +679,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
   store ptr %i.a, ptr %3, align 8, !tbaa !37
-  %5 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #26
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 %5, ptr %i.h, align 8, !tbaa !38
+  store i64 35, ptr %i.h, align 8, !tbaa !38
   call void @_ZN3re23RE2C1ERKNS_11StringPieceERKNS0_7OptionsE(ptr noundef nonnull align 8 dereferenceable(212) %2, ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull align 8 dereferenceable(24) %1)
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #24
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 72
@@ -806,7 +804,7 @@ bb.a:
   %1 = alloca %"class.re2::RE2::Arg", align 8     ; 5 uses
   %2 = alloca %"class.re2::RE2::Options", align 8 ; 11 uses
   %i.b = alloca [4 x i8], align 4                 ; 6 uses
-  %i.c = alloca [6 x i8], align 1                 ; 6 uses
+  %i.c = alloca [6 x i8], align 1                 ; 5 uses
   %3 = alloca %"class.re2::RE2", align 8          ; 8 uses
   %4 = alloca %"class.re2::StringPiece", align 8  ; 5 uses
   %5 = alloca %class.LogMessageFatal, align 8     ; 6 uses
@@ -833,9 +831,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #24
   store ptr %i.c, ptr %4, align 8, !tbaa !37
-  %8 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #26
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 %8, ptr %i.j, align 8, !tbaa !38
+  store i64 5, ptr %i.j, align 8, !tbaa !38
   call void @_ZN3re23RE2C1ERKNS_11StringPieceERKNS0_7OptionsE(ptr noundef nonnull align 8 dereferenceable(212) %3, ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(24) %2)
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #24
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 72

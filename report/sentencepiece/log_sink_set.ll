@@ -202,7 +202,7 @@ declare void @_ZN4absl12lts_2026052612log_internal13WriteToStderrESt17basic_stri
 ; Function Attrs: mustprogress uwtable
 define internal fastcc void @_ZN4absl12lts_2026052613base_internal12CallOnceImplIZNS0_12log_internal12_GLOBAL__N_113StderrLogSink4SendERKNS0_8LogEntryEEUlvE_JEEEvPSt6atomicIjENS1_14SchedulingModeEOT_DpOT0_(ptr noundef %0) unnamed_addr #1 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [88 x i8], align 16               ; 5 uses
+  %i.a = alloca [88 x i8], align 16               ; 4 uses
   %1 = alloca %"class.absl::lts_20260526::base_internal::SchedulingHelper", align 4 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16
   store i32 1, ptr %1, align 4, !tbaa !51
@@ -230,8 +230,7 @@ _ZNSt13__atomic_baseIjE23compare_exchange_strongERjjSt12memory_orderS2_.exit.thr
 bb.c:                                             ; preds = %.noexc
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(88) %i.a, ptr noundef nonnull align 16 dereferenceable(88) @__const._ZZN4absl12lts_2026052612log_internal12_GLOBAL__N_113StderrLogSink4SendERKNS0_8LogEntryEENKUlvE_clEv.w, i64 88, i1 false)
-  %2 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #16
-  invoke void @_ZN4absl12lts_2026052612log_internal13WriteToStderrESt17basic_string_viewIcSt11char_traitsIcEENS0_11LogSeverityE(i64 %2, ptr nonnull %i.a, i32 noundef 1)
+  invoke void @_ZN4absl12lts_2026052612log_internal13WriteToStderrESt17basic_string_viewIcSt11char_traitsIcEENS0_11LogSeverityE(i64 87, ptr nonnull %i.a, i32 noundef 1)
           to label %.noexc8 unwind label %bb.e
 
 .noexc8:                                          ; preds = %bb.c

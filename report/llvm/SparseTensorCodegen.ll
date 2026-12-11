@@ -205,7 +205,7 @@ bb.a:
   %5 = alloca %"class.mlir::Type", align 8        ; 4 uses
   %6 = alloca %"class.mlir::AffineMap", align 8   ; 4 uses
   %7 = alloca %"struct.mlir::sparse_tensor::LevelType", align 8 ; 4 uses
-  %i.b = alloca [9 x i8], align 1                 ; 6 uses
+  %i.b = alloca [9 x i8], align 1                 ; 4 uses
   %8 = alloca %"class.mlir::sparse_tensor::SparseTensorType", align 8 ; 9 uses
   %9 = alloca %"class.llvm::SmallString", align 8 ; 8 uses
   %10 = alloca %"class.llvm::raw_svector_ostream", align 8 ; 20 uses
@@ -266,7 +266,6 @@ bb.c:                                             ; preds = %bb.a
   %i.q = getelementptr inbounds nuw i8, ptr %10, i64 48 ; 2 uses
   store ptr %9, ptr %i.q, align 8, !tbaa !876, !noalias !868
   call void @_ZN4llvm11raw_ostream16SetBufferAndModeEPcmNS0_10BufferKindE(ptr noundef nonnull align 8 dereferenceable(56) %10, ptr noundef null, i64 noundef 0, i32 noundef 0) #18, !noalias !868
-  %22 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #18, !noalias !868 ; 5 uses
   %i.r = getelementptr inbounds nuw i8, ptr %10, i64 24 ; 3 uses
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !877, !noalias !868
   %i.t = getelementptr inbounds nuw i8, ptr %10, i64 32 ; 9 uses
@@ -274,25 +273,21 @@ bb.c:                                             ; preds = %bb.a
   %i.v = ptrtoint ptr %i.s to i64
   %i.w = ptrtoint ptr %i.u to i64
   %i.x = sub i64 %i.v, %i.w
-  %23 = icmp ugt i64 %22, %i.x
-  br i1 %23, label %bb.d, label %24
+  %22 = icmp ult i64 %i.x, 8
+  br i1 %22, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %i.y = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %10, ptr noundef nonnull %i.b, i64 noundef %22) #18, !noalias !868 ; 0 uses
+  %i.y = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %10, ptr noundef nonnull %i.b, i64 noundef 8) #18, !noalias !868 ; 0 uses
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit.i.i
 
-24:                                               ; preds = %bb.c
-  %.not.i2.i.i.i = icmp eq i64 %22, 0
-  br i1 %.not.i2.i.i.i, label %_ZN4llvm11raw_ostreamlsEPKc.exit.i.i, label %bb.e
-
-bb.e:                                             ; preds = %24
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.u, ptr nonnull align 1 %i.b, i64 %22, i1 false), !noalias !868
+bb.e:                                             ; preds = %bb.c
+  store i64 6878248310955469151, ptr %i.u, align 1, !noalias !868
   %i.z = load ptr, ptr %i.t, align 8, !tbaa !878, !noalias !868
-  %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 %22
+  %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 8
   store ptr %i.aa, ptr %i.t, align 8, !tbaa !878, !noalias !868
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit.i.i
 
-_ZN4llvm11raw_ostreamlsEPKc.exit.i.i:             ; preds = %bb.e, %24, %bb.d
+_ZN4llvm11raw_ostreamlsEPKc.exit.i.i:             ; preds = %bb.e, %bb.d
   %i.ab = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.ac = load i64, ptr %i.ab, align 8, !tbaa !84, !noalias !868 ; 2 uses
   %.not17.i.i = icmp eq i64 %i.ac, 0

@@ -205,7 +205,7 @@ bb.lb:                                            ; preds = %.lr.ph3013, %._crit
   br i1 %.not1791, label %.split2998.us.us, label %.split2998
 
 .split2998.us.us:                                 ; preds = %.lr.ph3007, %.split3000.us.us
-  %.promoted2997.us = phi i32 [ %i.ffy, %.split3000.us.us ], [ %.promoted2997.us.pre, %.lr.ph3007 ]
+  %.promoted2997.us = phi i32 [ %4, %.split3000.us.us ], [ %.promoted2997.us.pre, %.lr.ph3007 ]
   %.promoted2996.us = phi i32 [ %i.fgr, %.split3000.us.us ], [ %.promoted2992.us.pre, %.lr.ph3007 ]
   %.014703005.us = phi i32 [ %i.fgx, %.split3000.us.us ], [ 0, %.lr.ph3007 ]
   %.4815473004.us = phi ptr [ %i.fgv, %.split3000.us.us ], [ %i.ffl, %.lr.ph3007 ]
@@ -220,11 +220,11 @@ bb.lb:                                            ; preds = %.lr.ph3013, %._crit
   br label %bb.lc
 
 bb.lc:                                            ; preds = %.thread4331, %.split2998.us.us
-  %i.ffx = phi i32 [ %.promoted2997.us, %.split2998.us.us ], [ %i.ffy, %.thread4331 ] ; 2 uses
-  %i.ffy = phi i32 [ %.promoted2996.us, %.split2998.us.us ], [ %i.fgr, %.thread4331 ] ; 6 uses
-  %.014692995.us.us = phi i32 [ 0, %.split2998.us.us ], [ %i.fgw, %.thread4331 ]
-  %.4915482994.us.us.a = phi ptr [ %.4815473004.us, %.split2998.us.us ], [ %i.fgv, %.thread4331 ] ; 2 uses
-  %.sroa.02375.1272993.us.us = phi ptr [ %i.ffu, %.split2998.us.us ], [ %i.fgj, %.thread4331 ] ; 2 uses
+  %i.ffx = phi i32 [ %.promoted2997.us, %.split2998.us.us ], [ %4, %.thread4331 ] ; 2 uses
+  %i.ffy = phi i32 [ 0, %.split2998.us.us ], [ %i.fgw, %.thread4331 ]
+  %.4915482994.us.us = phi ptr [ %.4815473004.us, %.split2998.us.us ], [ %i.fgv, %.thread4331 ] ; 2 uses
+  %.4915482994.us.us.a = phi ptr [ %i.ffu, %.split2998.us.us ], [ %i.fgj, %.thread4331 ] ; 2 uses
+  %4 = phi i32 [ %.promoted2996.us, %.split2998.us.us ], [ %i.fgr, %.thread4331 ] ; 6 uses
   switch i32 %i.ffv, label %.thread4331 [
     i32 1, label %bb.lf
     i32 2, label %bb.le
@@ -232,19 +232,19 @@ bb.lc:                                            ; preds = %.thread4331, %.spli
   ]
 
 bb.ld:                                            ; preds = %bb.lc
-  %i.ffz = mul nsw i32 %i.ffy, 98
+  %i.ffz = mul nsw i32 %4, 98
   %.neg.us.us = mul i32 %i.ffx, -55
   %i.fga = add i32 %.neg.us.us, %i.ffz
   br label %bb.lg
 
 bb.le:                                            ; preds = %bb.lc
-  %i.fgb = mul nsw i32 %i.ffy, 115
+  %i.fgb = mul nsw i32 %4, 115
   %.neg1792.us.us = mul i32 %i.ffx, -52
   %i.fgc = add i32 %.neg1792.us.us, %i.fgb
   br label %bb.lg
 
 bb.lf:                                            ; preds = %bb.lc
-  %i.fgd = mul nsw i32 %i.ffy, 60
+  %i.fgd = mul nsw i32 %4, 60
   br label %bb.lg
 
 bb.lg:                                            ; preds = %bb.lf, %bb.le, %bb.ld
@@ -261,8 +261,8 @@ bb.lg:                                            ; preds = %bb.lf, %bb.le, %bb.
 
 .thread4331:                                      ; preds = %bb.lg, %bb.lc
   %i.fgi = phi i32 [ %spec.select4519, %bb.lg ], [ 0, %bb.lc ]
-  %i.fgj = getelementptr inbounds nuw i8, ptr %.sroa.02375.1272993.us.us, i64 1 ; 3 uses
-  %i.fgk = load i8, ptr %.sroa.02375.1272993.us.us, align 1, !tbaa !13
+  %i.fgj = getelementptr inbounds nuw i8, ptr %.4915482994.us.us.a, i64 1 ; 3 uses
+  %i.fgk = load i8, ptr %.4915482994.us.us.a, align 1, !tbaa !13
   %i.fgl = zext i8 %i.fgk to i32
   %i.fgm = shl nuw i32 %i.fgl, 24
   %i.fgn = ashr exact i32 %i.fgm, 16
@@ -274,11 +274,11 @@ bb.lg:                                            ; preds = %bb.lf, %bb.le, %bb.
   %i.fgt = tail call i32 @llvm.smax.i32(i32 %i.fgs, i32 -32768)
   %i.fgu = tail call i32 @llvm.smin.i32(i32 %i.fgt, i32 32767)
   %.0.i1915.us.us = trunc nsw i32 %i.fgu to i16
-  %i.fgv = getelementptr inbounds nuw i8, ptr %.4915482994.us.us.a, i64 2 ; 2 uses
-  store i16 %.0.i1915.us.us, ptr %.4915482994.us.us.a, align 2, !tbaa !12
-  store i32 %i.ffy, ptr %i.ffq, align 4, !tbaa !16
+  %i.fgv = getelementptr inbounds nuw i8, ptr %.4915482994.us.us, i64 2 ; 2 uses
+  store i16 %.0.i1915.us.us, ptr %.4915482994.us.us, align 2, !tbaa !12
+  store i32 %4, ptr %i.ffq, align 4, !tbaa !16
   store i32 %i.fgr, ptr %i.ffp, align 4, !tbaa !15
-  %i.fgw = add nuw nsw i32 %.014692995.us.us, 1   ; 2 uses
+  %i.fgw = add nuw nsw i32 %i.ffy, 1              ; 2 uses
   %exitcond3783.not = icmp eq i32 %i.fgw, 28
   br i1 %exitcond3783.not, label %.split3000.us.us, label %bb.lc, !llvm.loop !153
 
@@ -296,7 +296,7 @@ bb.lg:                                            ; preds = %bb.lf, %bb.le, %bb.
   br i1 %exitcond3789.not, label %.critedge1852thread-pre-split, label %bb.lb, !llvm.loop !155
 
 .split2998:                                       ; preds = %.lr.ph3007, %.split3000
-  %.promoted2997 = phi i32 [ %i.fhg, %.split3000 ], [ %.promoted2997.us.pre, %.lr.ph3007 ]
+  %.promoted2997 = phi i32 [ %5, %.split3000 ], [ %.promoted2997.us.pre, %.lr.ph3007 ]
   %.promoted2996 = phi i32 [ %i.fhy, %.split3000 ], [ %.promoted2992.us.pre, %.lr.ph3007 ]
   %.014703005 = phi i32 [ %i.fhe, %.split3000 ], [ 0, %.lr.ph3007 ]
   %.4815473004 = phi ptr [ %i.fic, %.split3000 ], [ %i.ffl, %.lr.ph3007 ]
@@ -316,11 +316,11 @@ bb.lg:                                            ; preds = %bb.lf, %bb.le, %bb.
   br i1 %exitcond3782.not, label %._crit_edge3008, label %.split2998, !llvm.loop !154
 
 bb.lh:                                            ; preds = %.split2998, %.thread4344
-  %i.fhf = phi i32 [ %.promoted2997, %.split2998 ], [ %i.fhg, %.thread4344 ] ; 2 uses
-  %i.fhg = phi i32 [ %.promoted2996, %.split2998 ], [ %i.fhy, %.thread4344 ] ; 6 uses
-  %.014692995 = phi i32 [ 0, %.split2998 ], [ %i.fid, %.thread4344 ]
-  %.4915482994.a = phi ptr [ %.4815473004, %.split2998 ], [ %i.fic, %.thread4344 ] ; 2 uses
-  %.sroa.02375.1272993 = phi ptr [ %i.fhb, %.split2998 ], [ %i.fhr, %.thread4344 ] ; 2 uses
+  %i.fhf = phi i32 [ %.promoted2997, %.split2998 ], [ %5, %.thread4344 ] ; 2 uses
+  %i.fhg = phi i32 [ 0, %.split2998 ], [ %i.fid, %.thread4344 ]
+  %.4915482994 = phi ptr [ %.4815473004, %.split2998 ], [ %i.fic, %.thread4344 ] ; 2 uses
+  %.4915482994.a = phi ptr [ %i.fhb, %.split2998 ], [ %i.fhr, %.thread4344 ] ; 2 uses
+  %5 = phi i32 [ %.promoted2996, %.split2998 ], [ %i.fhy, %.thread4344 ] ; 6 uses
   switch i32 %i.fhc, label %.thread4344 [
     i32 1, label %bb.li
     i32 2, label %bb.lj
@@ -328,17 +328,17 @@ bb.lh:                                            ; preds = %.split2998, %.threa
   ]
 
 bb.li:                                            ; preds = %bb.lh
-  %i.fhh = mul nsw i32 %i.fhg, 60
+  %i.fhh = mul nsw i32 %5, 60
   br label %bb.ll
 
 bb.lj:                                            ; preds = %bb.lh
-  %i.fhi = mul nsw i32 %i.fhg, 115
+  %i.fhi = mul nsw i32 %5, 115
   %.neg1792 = mul i32 %i.fhf, -52
   %i.fhj = add i32 %.neg1792, %i.fhi
   br label %bb.ll
 
 bb.lk:                                            ; preds = %bb.lh
-  %i.fhk = mul nsw i32 %i.fhg, 98
+  %i.fhk = mul nsw i32 %5, 98
   %.neg = mul i32 %i.fhf, -55
   %i.fhl = add i32 %.neg, %i.fhk
   br label %bb.ll
@@ -357,8 +357,8 @@ bb.ll:                                            ; preds = %bb.lk, %bb.lj, %bb.
 
 .thread4344:                                      ; preds = %bb.ll, %bb.lh
   %i.fhq = phi i32 [ %spec.select4520, %bb.ll ], [ 0, %bb.lh ]
-  %i.fhr = getelementptr inbounds nuw i8, ptr %.sroa.02375.1272993, i64 1 ; 3 uses
-  %i.fhs = load i8, ptr %.sroa.02375.1272993, align 1, !tbaa !13
+  %i.fhr = getelementptr inbounds nuw i8, ptr %.4915482994.a, i64 1 ; 3 uses
+  %i.fhs = load i8, ptr %.4915482994.a, align 1, !tbaa !13
   %i.fht = zext i8 %i.fhs to i32
   %i.fhu = shl i32 %i.fht, 28
   %i.fhv = ashr exact i32 %i.fhu, 16
@@ -369,11 +369,11 @@ bb.ll:                                            ; preds = %bb.lk, %bb.lj, %bb.
   %i.fia = tail call i32 @llvm.smax.i32(i32 %i.fhz, i32 -32768)
   %i.fib = tail call i32 @llvm.smin.i32(i32 %i.fia, i32 32767)
   %.0.i1915 = trunc nsw i32 %i.fib to i16
-  %i.fic = getelementptr inbounds nuw i8, ptr %.4915482994.a, i64 2 ; 2 uses
-  store i16 %.0.i1915, ptr %.4915482994.a, align 2, !tbaa !12
-  store i32 %i.fhg, ptr %i.ffq, align 4, !tbaa !16
+  %i.fic = getelementptr inbounds nuw i8, ptr %.4915482994, i64 2 ; 2 uses
+  store i16 %.0.i1915, ptr %.4915482994, align 2, !tbaa !12
+  store i32 %5, ptr %i.ffq, align 4, !tbaa !16
   store i32 %i.fhy, ptr %i.ffp, align 4, !tbaa !15
-  %i.fid = add nuw nsw i32 %.014692995, 1         ; 2 uses
+  %i.fid = add nuw nsw i32 %i.fhg, 1              ; 2 uses
   %exitcond3781.not = icmp eq i32 %i.fid, 28
   br i1 %exitcond3781.not, label %.split3000, label %bb.lh, !llvm.loop !153
 

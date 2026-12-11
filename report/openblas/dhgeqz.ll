@@ -202,10 +202,10 @@ bb.bm:                                            ; preds = %.loopexit2103
   %i.adp = shufflevector <2 x double> %i.ado, <2 x double> poison, <2 x i32> zeroinitializer
   %i.adq = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.adl, <2 x double> %i.adn, <2 x double> %i.adp)
   %i.adr = call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.adq) ; 2 uses
-  %shift = shufflevector <2 x double> %i.adr, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %20 = fcmp ogt <2 x double> %i.adr, %shift
-  %21 = extractelement <2 x i1> %20, i64 0
-  br i1 %21, label %bb.bn, label %bb.bo
+  %20 = extractelement <2 x double> %i.adr, i64 0
+  %21 = extractelement <2 x double> %i.adr, i64 1
+  %22 = fcmp ogt double %20, %21
+  br i1 %22, label %bb.bn, label %bb.bo
 
 bb.bn:                                            ; preds = %bb.bm
   store double %i.adf, ptr %i.y, align 8, !tbaa !138

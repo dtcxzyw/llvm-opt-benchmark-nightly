@@ -69,7 +69,7 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 ; Function Attrs: nounwind uwtable
 define internal fastcc i32 @formatf(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2, ptr nofree noundef captures(none) %3) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [32 x i8], align 16               ; 8 uses
+  %i.a = alloca [32 x i8], align 16               ; 7 uses
   %i.b = alloca ptr, align 8                      ; 7 uses
   %i.c = alloca i64, align 8                      ; 5 uses
   %i.d = alloca ptr, align 8                      ; 7 uses
@@ -472,8 +472,6 @@ bb.ew:                                            ; preds = %bb.ds
   %i.sp = load double, ptr %i.so, align 8, !tbaa !16 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.a, ptr noundef nonnull align 16 dereferenceable(32) @__const.out_double.fmt, i64 32, i1 false)
-  %7 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #12, !inline_history !42
-  %8 = sub i64 32, %7                             ; 3 uses
   %i.sq = and i32 %i.or, 4
   %.not.i80 = icmp eq i32 %i.sq, 0
   br i1 %.not.i80, label %bb.ey, label %bb.ex
@@ -523,15 +521,15 @@ bb.fe:                                            ; preds = %bb.fd, %bb.fc
 
 bb.ff:                                            ; preds = %bb.fe
   %i.sy = call i32 @llvm.umin.i32(i32 %i.os, i32 325) ; 2 uses
-  %i.sz = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %.3.i82, i64 noundef %8, ptr noundef nonnull @.str.1, i32 noundef %i.sy), !inline_history !42
+  %i.sz = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %.3.i82, i64 noundef 31, ptr noundef nonnull @.str.1, i32 noundef %i.sy), !inline_history !42
   %i.ta = sext i32 %i.sz to i64                   ; 2 uses
   %i.tb = getelementptr inbounds nuw i8, ptr %.3.i82, i64 %i.ta
-  %i.tc = sub i64 %8, %i.ta
+  %i.tc = sub nsw i64 31, %i.ta
   br label %bb.fg
 
 bb.fg:                                            ; preds = %bb.ff, %bb.fe
   %.4.i83 = phi ptr [ %i.tb, %bb.ff ], [ %.3.i82, %bb.fe ] ; 3 uses
-  %.066.i = phi i64 [ %i.tc, %bb.ff ], [ %8, %bb.fe ]
+  %.066.i = phi i64 [ %i.tc, %bb.ff ], [ 31, %bb.fe ]
   %.065.i = phi i32 [ %i.sy, %bb.ff ], [ %i.os, %bb.fe ] ; 3 uses
   %i.td = icmp sgt i32 %spec.store.select.sink, -1
   br i1 %i.td, label %bb.fh, label %bb.fi

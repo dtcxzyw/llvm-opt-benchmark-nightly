@@ -204,7 +204,7 @@ declare void @Curl_trc_dns(ptr noundef, ptr noundef, ...) local_unnamed_addr #4
 ; Function Attrs: nounwind uwtable
 define internal fastcc void @doh_show(ptr noundef nonnull %0, ptr noundef nonnull %1) unnamed_addr #3 {
 bb.a:
-  %i.a = alloca [128 x i8], align 16              ; 6 uses
+  %i.a = alloca [128 x i8], align 16              ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 2187 ; 4 uses
   %i.c = load i64, ptr %i.b, align 1
   %i.d = and i64 %i.c, 536870912
@@ -238,6 +238,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %bb.a
 .lr.ph:                                           ; preds = %bb.e
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 128
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 4504 ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 3 uses
   br label %bb.f
 
 .preheader:                                       ; preds = %bb.p, %bb.e
@@ -295,19 +296,16 @@ bb.j:                                             ; preds = %bb.i, %bb.h
 bb.k:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, ptr noundef nonnull align 16 dereferenceable(128) @__const.doh_show.buffer, i64 128, i1 false)
-  %2 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.a) #7 ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 %2 ; 3 uses
-  %4 = sub i64 128, %2                            ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.u, i64 4
   %i.ap = load i8, ptr %i.ao, align 4, !tbaa !11
   %i.aq = zext i8 %i.ap to i32
   %i.ar = getelementptr inbounds nuw i8, ptr %i.u, i64 5
   %i.as = load i8, ptr %i.ar, align 1, !tbaa !11
   %i.at = zext i8 %i.as to i32
-  %i.au = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %3, i64 noundef %4, ptr noundef nonnull @.str.32, ptr noundef nonnull @.str.13, i32 noundef %i.aq, i32 noundef %i.at) #8 ; 0 uses
-  %i.av = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %3) #7 ; 2 uses
-  %i.aw = sub i64 %4, %i.av                       ; 2 uses
-  %i.ax = getelementptr inbounds nuw i8, ptr %3, i64 %i.av ; 3 uses
+  %i.au = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %2, i64 noundef 116, ptr noundef nonnull @.str.32, ptr noundef nonnull @.str.13, i32 noundef %i.aq, i32 noundef %i.at) #8 ; 0 uses
+  %i.av = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #7 ; 2 uses
+  %i.aw = sub i64 116, %i.av                      ; 2 uses
+  %i.ax = getelementptr inbounds nuw i8, ptr %2, i64 %i.av ; 3 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %i.u, i64 6
   %i.az = load i8, ptr %i.ay, align 2, !tbaa !11
   %i.ba = zext i8 %i.az to i32
