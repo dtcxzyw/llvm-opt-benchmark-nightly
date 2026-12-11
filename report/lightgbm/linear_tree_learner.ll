@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %.lr.ph235, %_ZN5Eig
   %.060232 = phi i64 [ 0, %.lr.ph235 ], [ %i.wt, %_ZN5Eigen7NoAliasINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELin1ELb0EEENS_10MatrixBaseEEmIINS_7ProductINS1_INS1_IS3_Lin1ELi1ELb1EEELin1ELi1ELb0EEENS1_INS1_IS3_Li1ELin1ELb0EEELi1ELin1ELb0EEELi0EEEEERS4_RKNS5_IT_EE.exit.thread ] ; 31 uses
   %.061231 = phi i64 [ 0, %.lr.ph235 ], [ %.2, %_ZN5Eigen7NoAliasINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELin1ELb0EEENS_10MatrixBaseEEmIINS_7ProductINS1_INS1_IS3_Lin1ELi1ELb1EEELin1ELi1ELb0EEENS1_INS1_IS3_Li1ELin1ELb0EEELi1ELin1ELb0EEELi0EEEEERS4_RKNS5_IT_EE.exit.thread ] ; 5 uses
   %i.gk = xor i64 %.060232, -1
-  %i.gl = add i64 %i.b, %i.gk                     ; 4 uses
+  %i.gl = add i64 %i.b, %i.gk                     ; 5 uses
   %i.gm = shl i64 %.060232, 3
   %i.gn = add i64 %i.gm, 8                        ; 2 uses
   %i.go = shl i64 %.060232, 3
@@ -608,7 +608,7 @@ _ZN5Eigen9DenseBaseINS_5BlockINS1_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi
   %i.rr = load i64, ptr %i.a, align 8, !tbaa !307, !noalias !654 ; 7 uses
   %i.rs = mul i64 %i.rr, %.060232
   %i.rt = getelementptr [8 x i8], ptr %i.rq, i64 %i.rs
-  %i.ru = add i64 %i.gq, -1                       ; 8 uses
+  %i.ru = add i64 %i.gq, -1                       ; 7 uses
   %i.rv = sub i64 %i.rr, %i.ru
   %i.rw = getelementptr [8 x i8], ptr %i.rt, i64 %i.rv ; 12 uses
   %i.rx = getelementptr inbounds nuw [8 x i8], ptr %i.rq, i64 %.060232
@@ -816,7 +816,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.i17.i.i.i.i.i.i.i.i.i.i.i.i.preheader473:  ; preds = %vector.memcheck, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.i.i.preheader, %middle.block
   %.05.i18.i.i.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ %i.sz, %vector.memcheck ], [ %i.sz, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.i.i.preheader ], [ %i.vb, %middle.block ] ; 6 uses
-  %i.vm = sub i64 %i.ru, %.05.i18.i.i.i.i.i.i.i.i.i.i.i.i.ph
+  %i.vm = sub i64 %i.gl, %.05.i18.i.i.i.i.i.i.i.i.i.i.i.i.ph
   %i.vn = add i64 %.060232, %.05.i18.i.i.i.i.i.i.i.i.i.i.i.i.ph
   %xtraiter540 = and i64 %i.vm, 1
   %lcmp.mod541.not = icmp eq i64 %xtraiter540, 0

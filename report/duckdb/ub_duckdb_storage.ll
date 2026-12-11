@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %_ZN17duckdb_moodyca
 .lr.ph:                                           ; preds = %bb.f
   %.promoted = load ptr, ptr %1, align 8, !tbaa !2785 ; 6 uses
   %.promoted81 = ptrtoaddr ptr %.promoted to i64
-  %i.au = sub i64 %i.ao, %.062                    ; 3 uses
+  %i.au = sub i64 %i.ao, %.062                    ; 5 uses
   %min.iters.check = icmp ult i64 %i.au, 20
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.scevcheck
 
@@ -319,20 +319,20 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
 .lr.ph.i:                                         ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block
   %.lcssa = phi ptr [ %i.bi, %middle.block ], [ %.lcssa84.unr, %scalar.ph.prol.loopexit ], [ %i.ct, %scalar.ph ]
   store ptr %.lcssa, ptr %1, align 8, !tbaa !2785
-  %i.cv = sub i64 %i.ao, %.062                    ; 3 uses
+  %i.cv = sub i64 %.062, %i.ao
   fence release
   %i.cw = and i64 %.062, 31
   %i.cx = xor i64 %i.cw, 31
-  %3 = sub i64 %i.cx, %i.cv
-  %i.cy = getelementptr inbounds nuw i8, ptr %i.as, i64 145
-  %i.cz = getelementptr i8, ptr %i.cy, i64 %3     ; 9 uses
-  %xtraiter85 = and i64 %i.cv, 7                  ; 3 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.as, i64 145
+  %i.cy = getelementptr i8, ptr %3, i64 %i.cv
+  %i.cz = getelementptr i8, ptr %i.cy, i64 %i.cx  ; 9 uses
+  %xtraiter85 = and i64 %i.au, 7                  ; 3 uses
   %i.da = sub i64 %.062, %i.ao
   %i.db = icmp ugt i64 %i.da, -8
   br i1 %i.db, label %.epil.preheader, label %.lr.ph.i.new
 
 .lr.ph.i.new:                                     ; preds = %.lr.ph.i
-  %unroll_iter = and i64 %i.cv, -8
+  %unroll_iter = and i64 %i.au, -8
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.g, %.lr.ph.i.new

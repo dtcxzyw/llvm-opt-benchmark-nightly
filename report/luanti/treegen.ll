@@ -204,8 +204,8 @@ bb.ca:                                            ; preds = %bb.bz
 bb.cb:                                            ; preds = %bb.ca, %bb.bz
   %indvars.iv.next666 = add nsw i32 %indvars.iv665, 1
   %.not226.not = icmp sgt i32 %i.nh, %indvars.iv665
-  %indvars.iv.next654 = add nsw i32 %indvars.iv653, 70
-  %indvars.iv.next658 = add nsw i32 %indvars.iv657, 70
+  %indvars.iv.next654 = add i32 %indvars.iv653, 70
+  %indvars.iv.next658 = add i32 %indvars.iv657, 70
   br i1 %.not226.not, label %bb.bx, label %._crit_edge543, !llvm.loop !206
 
 .preheader516:                                    ; preds = %._crit_edge561

@@ -204,7 +204,6 @@ bb.x:                                             ; preds = %bb.w
 .lr.ph2243.split.preheader:                       ; preds = %.lr.ph2243
   %i.cm = sext i32 %i.cg to i64
   %i.cn = sext i32 %.01282433 to i64
-  %3 = sext i32 %i.ce to i64
   br label %.lr.ph2243.split
 
 .lr.ph2243.split.us:                              ; preds = %.lr.ph2243
@@ -607,7 +606,8 @@ bb.bp:                                            ; preds = %.lr.ph2237.4
 bb.bq:                                            ; preds = %.preheader177.split, %.loopexit
   %.2132.lcssa = phi i8 [ %.21322238, %.preheader177.split ], [ %.8.ph, %.loopexit ] ; 2 uses
   %indvars.iv.next4425 = add nsw i64 %indvars.iv4424, 1 ; 2 uses
-  %exitcond4426.not = icmp eq i64 %indvars.iv.next4425, %3
+  %lftr.wideiv = trunc i64 %indvars.iv.next4425 to i32
+  %exitcond4426.not = icmp eq i32 %i.ce, %lftr.wideiv
   br i1 %exitcond4426.not, label %.loopexit178, label %.lr.ph2243.split, !llvm.loop !237
 
 ._crit_edge2436:                                  ; preds = %.loopexit178, %.preheader179.split

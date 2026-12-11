@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN4ncnn3M
   %i.bi = trunc i64 %indvar215 to i32
   %i.bj = mul i32 %i.bi, %i.ba
   %i.bk = add i32 %i.bj, %i.ab
-  %smin246 = call i32 @llvm.smin.i32(i32 %i.ag, i32 %i.bk) ; 3 uses
+  %smin246 = call i32 @llvm.smin.i32(i32 %i.ag, i32 %i.bk)
   %i.bl = add i32 %smin246, -2                    ; 2 uses
   %i.bm = lshr i32 %i.bl, 1                       ; 2 uses
   %i.bn = add nuw i32 %i.bm, 1                    ; 2 uses
@@ -219,7 +219,7 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN4ncnn3M
   %i.bu = mul nuw nsw i64 %i.bs, 72
   %i.bv = mul i32 %indvar, %i.ba
   %i.bw = add i32 %i.ab, %i.bv
-  %smin = call i32 @llvm.smin.i32(i32 %i.ag, i32 %i.bw) ; 8 uses
+  %smin = call i32 @llvm.smin.i32(i32 %i.ag, i32 %i.bw) ; 12 uses
   %i.bx = mul i32 %smin, 36                       ; 2 uses
   %i.by = sext i32 %i.bx to i64                   ; 2 uses
   %i.bz = mul i64 %i.bc, %i.by
@@ -230,7 +230,7 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN4ncnn3M
   %i.ce = zext i32 %smin to i64                   ; 7 uses
   %i.cf = trunc i64 %indvars.iv to i32
   %i.cg = sub i32 %i.ab, %i.cf
-  %.sroa.speculated = call i32 @llvm.smin.i32(i32 %i.ag, i32 %i.cg) ; 16 uses
+  %.sroa.speculated = call i32 @llvm.smin.i32(i32 %i.ag, i32 %i.cg) ; 14 uses
   %.val = load ptr, ptr %8, align 8               ; 3 uses
   br i1 %i.ah, label %.preheader11.lr.ph.i, label %_ZN4ncnnL47conv3x3s1_winograd43_transform_kernel_tile_int8ERKNS_3MatERS0_iiiii.exit
 
@@ -633,7 +633,7 @@ bb.g:                                             ; preds = %._crit_edge32.i, %.
   br i1 %i.ama, label %.lr.ph31.i.preheader, label %._crit_edge32.i
 
 .lr.ph31.i.preheader:                             ; preds = %.preheader.i
-  %i.amb = sub i32 %smin246, %.0114.lcssa.i
+  %i.amb = sub i32 %smin, %.0114.lcssa.i
   %xtraiter252 = and i32 %i.amb, 3                ; 2 uses
   %lcmp.mod253.not = icmp eq i32 %xtraiter252, 0
   br i1 %lcmp.mod253.not, label %.lr.ph31.i.prol.loopexit, label %.lr.ph31.i.prol
@@ -661,7 +661,7 @@ bb.g:                                             ; preds = %._crit_edge32.i, %.
   %.130.i.unr = phi i32 [ %.0114.lcssa.i, %.lr.ph31.i.preheader ], [ %i.ami, %.lr.ph31.i.prol ]
   %.111629.i.unr = phi ptr [ %.0115.lcssa.i, %.lr.ph31.i.preheader ], [ %i.amg, %.lr.ph31.i.prol ]
   %.528.i.unr = phi ptr [ %.4.lcssa.i, %.lr.ph31.i.preheader ], [ %i.amh, %.lr.ph31.i.prol ]
-  %i.amj = sub i32 %.0114.lcssa.i, %smin246
+  %i.amj = sub i32 %.0114.lcssa.i, %smin
   %i.amk = icmp ugt i32 %i.amj, -4
   br i1 %i.amk, label %._crit_edge32.i, label %.lr.ph31.i
 
@@ -908,7 +908,7 @@ vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vector
   %.043.i.ph = phi i32 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %i.aif, %vec.epilog.iter.check ], [ %i.aii, %vec.epilog.middle.block ] ; 4 uses
   %.011342.i.ph = phi ptr [ %gep53.i, %iter.check ], [ %gep53.i, %vector.memcheck ], [ %i.aon, %vec.epilog.iter.check ], [ %i.aqn, %vec.epilog.middle.block ] ; 2 uses
   %.741.i.ph = phi ptr [ %.648.i, %iter.check ], [ %.648.i, %vector.memcheck ], [ %i.aoo, %vec.epilog.iter.check ], [ %i.aqo, %vec.epilog.middle.block ] ; 2 uses
-  %i.arp = sub i32 %.sroa.speculated, %.043.i.ph
+  %i.arp = sub i32 %smin, %.043.i.ph
   %xtraiter254 = and i32 %i.arp, 7                ; 2 uses
   %lcmp.mod255.not = icmp eq i32 %xtraiter254, 0
   br i1 %lcmp.mod255.not, label %vec.epilog.scalar.ph.prol.loopexit, label %vec.epilog.scalar.ph.prol
@@ -932,7 +932,7 @@ vec.epilog.scalar.ph.prol.loopexit:               ; preds = %vec.epilog.scalar.p
   %.043.i.unr = phi i32 [ %.043.i.ph, %vec.epilog.scalar.ph.preheader ], [ %i.art, %vec.epilog.scalar.ph.prol ]
   %.011342.i.unr = phi ptr [ %.011342.i.ph, %vec.epilog.scalar.ph.preheader ], [ %i.arr, %vec.epilog.scalar.ph.prol ]
   %.741.i.unr = phi ptr [ %.741.i.ph, %vec.epilog.scalar.ph.preheader ], [ %i.ars, %vec.epilog.scalar.ph.prol ]
-  %i.aru = sub i32 %.043.i.ph, %.sroa.speculated
+  %i.aru = sub i32 %.043.i.ph, %smin
   %i.arv = icmp ugt i32 %i.aru, -8
   br i1 %i.arv, label %._crit_edge46.i, label %vec.epilog.scalar.ph
 
@@ -1118,7 +1118,7 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN4ncnn3M
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %_ZN4ncnn3MatD2Ev.exit34 ] ; 4 uses
   %i.bg = mul i32 %i.ag, %indvar
   %i.bh = sub i32 %i.ab, %i.bg
-  %smin222 = call i32 @llvm.smin.i32(i32 %i.ag, i32 %i.bh) ; 5 uses
+  %smin222 = call i32 @llvm.smin.i32(i32 %i.ag, i32 %i.bh)
   %i.bi = add i32 %smin222, -2                    ; 2 uses
   %i.bj = lshr i32 %i.bi, 1                       ; 2 uses
   %i.bk = add nuw i32 %i.bj, 1                    ; 2 uses
@@ -1141,7 +1141,7 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN4ncnn3M
   %i.bz = zext i32 %smin to i64                   ; 5 uses
   %i.ca = trunc i64 %indvars.iv to i32
   %i.cb = sub i32 %i.ab, %i.ca
-  %.sroa.speculated = call i32 @llvm.smin.i32(i32 %i.ag, i32 %i.cb) ; 17 uses
+  %.sroa.speculated = call i32 @llvm.smin.i32(i32 %i.ag, i32 %i.cb) ; 21 uses
   %.val50 = load ptr, ptr %8, align 8
   br i1 %i.ah, label %.preheader4.lr.ph.i, label %_ZN4ncnnL47conv3x3s1_winograd23_transform_kernel_tile_int8ERKNS_3MatERS0_iiiii.exit
 
@@ -1544,7 +1544,7 @@ middle.block209:                                  ; preds = %vector.body201
   %.130.i.ph = phi i32 [ %.0114.lcssa.i, %vector.memcheck192 ], [ %.0114.lcssa.i, %.lr.ph31.i.preheader ], [ %i.kz, %middle.block209 ] ; 4 uses
   %.111629.i.ph = phi ptr [ %.0115.lcssa.i, %vector.memcheck192 ], [ %.0115.lcssa.i, %.lr.ph31.i.preheader ], [ %i.lb, %middle.block209 ] ; 2 uses
   %.528.i.ph = phi ptr [ %.4.lcssa.i, %vector.memcheck192 ], [ %.4.lcssa.i, %.lr.ph31.i.preheader ], [ %i.ld, %middle.block209 ] ; 2 uses
-  %i.me = sub i32 %smin222, %.130.i.ph
+  %i.me = sub i32 %.sroa.speculated, %.130.i.ph
   %xtraiter228 = and i32 %i.me, 3                 ; 2 uses
   %lcmp.mod229.not = icmp eq i32 %xtraiter228, 0
   br i1 %lcmp.mod229.not, label %.lr.ph31.i.prol.loopexit, label %.lr.ph31.i.prol
@@ -1572,7 +1572,7 @@ middle.block209:                                  ; preds = %vector.body201
   %.130.i.unr = phi i32 [ %.130.i.ph, %.lr.ph31.i.preheader214 ], [ %i.ml, %.lr.ph31.i.prol ]
   %.111629.i.unr = phi ptr [ %.111629.i.ph, %.lr.ph31.i.preheader214 ], [ %i.mj, %.lr.ph31.i.prol ]
   %.528.i.unr = phi ptr [ %.528.i.ph, %.lr.ph31.i.preheader214 ], [ %i.mk, %.lr.ph31.i.prol ]
-  %i.mm = sub i32 %.130.i.ph, %smin222
+  %i.mm = sub i32 %.130.i.ph, %.sroa.speculated
   %i.mn = icmp ugt i32 %i.mm, -4
   br i1 %i.mn, label %._crit_edge32.i, label %.lr.ph31.i
 
@@ -1819,7 +1819,7 @@ vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vector
   %.043.i.ph = phi i32 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %i.gk, %vec.epilog.iter.check ], [ %i.gn, %vec.epilog.middle.block ] ; 4 uses
   %.011342.i.ph = phi ptr [ %gep53.i, %iter.check ], [ %gep53.i, %vector.memcheck ], [ %i.oq, %vec.epilog.iter.check ], [ %i.qq, %vec.epilog.middle.block ] ; 2 uses
   %.741.i.ph = phi ptr [ %.648.i, %iter.check ], [ %.648.i, %vector.memcheck ], [ %i.or, %vec.epilog.iter.check ], [ %i.qr, %vec.epilog.middle.block ] ; 2 uses
-  %i.rs = sub i32 %smin222, %.043.i.ph
+  %i.rs = sub i32 %.sroa.speculated, %.043.i.ph
   %xtraiter230 = and i32 %i.rs, 7                 ; 2 uses
   %lcmp.mod231.not = icmp eq i32 %xtraiter230, 0
   br i1 %lcmp.mod231.not, label %vec.epilog.scalar.ph.prol.loopexit, label %vec.epilog.scalar.ph.prol
@@ -1843,7 +1843,7 @@ vec.epilog.scalar.ph.prol.loopexit:               ; preds = %vec.epilog.scalar.p
   %.043.i.unr = phi i32 [ %.043.i.ph, %vec.epilog.scalar.ph.preheader ], [ %i.rw, %vec.epilog.scalar.ph.prol ]
   %.011342.i.unr = phi ptr [ %.011342.i.ph, %vec.epilog.scalar.ph.preheader ], [ %i.ru, %vec.epilog.scalar.ph.prol ]
   %.741.i.unr = phi ptr [ %.741.i.ph, %vec.epilog.scalar.ph.preheader ], [ %i.rv, %vec.epilog.scalar.ph.prol ]
-  %i.rx = sub i32 %.043.i.ph, %smin222
+  %i.rx = sub i32 %.043.i.ph, %.sroa.speculated
   %i.ry = icmp ugt i32 %i.rx, -8
   br i1 %i.ry, label %._crit_edge46.i, label %vec.epilog.scalar.ph
 
