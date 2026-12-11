@@ -205,7 +205,6 @@ bb.z:                                             ; preds = %._crit_edge.i.i.i.i
   %i.hl = shl i64 %i.gw, 4                        ; 2 uses
   %scevgep623 = getelementptr i8, ptr %.sroa.0396.0, i64 %i.hk
   %scevgep624 = getelementptr i8, ptr %.sroa.0396.0, i64 %i.hl
-  %19 = add i64 %1, -1
   %i.hm = sub i64 %i.br, %i.gx                    ; 3 uses
   %min.iters.check626 = icmp ult i64 %i.hm, 4
   %n.vec629 = and i64 %i.hm, -4                   ; 3 uses
@@ -220,9 +219,8 @@ bb.z:                                             ; preds = %._crit_edge.i.i.i.i
   br label %bb.cl
 
 bb.aa:                                            ; preds = %.lr.ph, %.critedge
-  %indvar = phi i64 [ 0, %.lr.ph ], [ %indvar.next, %.critedge ] ; 6 uses
+  %indvar = phi i64 [ 0, %.lr.ph ], [ %indvar.next, %.critedge ] ; 5 uses
   %.055455 = phi i64 [ %1, %.lr.ph ], [ %i.yk, %.critedge ] ; 29 uses
-  %20 = add i64 %19, %indvar
   %i.ho = load double, ptr %i.gm, align 8, !tbaa !254 ; 2 uses
   %i.hp = fcmp olt double %i.ho, f0x0044000000000000 ; 3 uses
   %.pre489 = load i64, ptr %i.bq, align 8, !tbaa !248 ; 2 uses
@@ -495,7 +493,7 @@ bb.ag:                                            ; preds = %_ZN5Eigen7NoAliasIN
 
 bb.ah:                                            ; preds = %_ZN5Eigen7NoAliasINS_3MapINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEELi0ENS_6StrideILi0ELi0EEEEENS_10MatrixBaseEEaSINS_13CwiseBinaryOpINS_8internal18scalar_quotient_opIddEEKS3_KNS_14CwiseNullaryOpINSB_18scalar_constant_opIdEESE_EEEEEERS6_RKNS7_IT_EE.exit, %bb.ag
   %i.lw = phi double [ %i.lv, %bb.ag ], [ 0.000000e+00, %_ZN5Eigen7NoAliasINS_3MapINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEELi0ENS_6StrideILi0ELi0EEEEENS_10MatrixBaseEEaSINS_13CwiseBinaryOpINS_8internal18scalar_quotient_opIddEEKS3_KNS_14CwiseNullaryOpINSB_18scalar_constant_opIdEESE_EEEEEERS6_RKNS7_IT_EE.exit ] ; 2 uses
-  %i.lx = add nsw i64 %.055455, -1                ; 7 uses
+  %i.lx = add nsw i64 %.055455, -1                ; 8 uses
   %i.ly = load ptr, ptr %i.ci, align 8, !tbaa !124 ; 2 uses
   %i.lz = load i64, ptr %i.cp, align 8, !tbaa !125 ; 2 uses
   %i.ma = mul nsw i64 %i.lz, %i.lx
@@ -898,7 +896,7 @@ _ZNK5Eigen9DenseBaseINS_12CwiseUnaryOpINS_8internal13scalar_abs_opIdEEKNS_5Block
   %i.aau = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0404.0, i64 %i.yo
   %.not425 = icmp sgt i64 %i.yq, %.055455
   %xtraiter725 = and i64 %.055455, 3              ; 3 uses
-  %i.aav = icmp ult i64 %20, 3
+  %i.aav = icmp ult i64 %i.lx, 3
   %unroll_iter730 = and i64 %.055455, 9223372036854775804
   %lcmp.mod727.not = icmp eq i64 %xtraiter725, 0
   %lcmp.mod729 = icmp ne i64 %xtraiter725, 0
@@ -1301,7 +1299,7 @@ bb.aa:                                            ; preds = %._crit_edge.i.i.i.i
   %i.hm = getelementptr inbounds nuw i8, ptr %4, i64 8
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.hn = shl i64 %1, 3                           ; 2 uses
-  %i.ho = add i64 %1, -1                          ; 2 uses
+  %i.ho = add i64 %1, -1
   %i.hp = getelementptr i8, ptr %.sroa.0377.0, i64 %i.hn
   %i.hq = getelementptr i8, ptr %i.hp, i64 8
   br label %bb.ab
@@ -1315,10 +1313,9 @@ bb.aa:                                            ; preds = %._crit_edge.i.i.i.i
   br label %bb.ct
 
 bb.ab:                                            ; preds = %.lr.ph, %.critedge
-  %indvar = phi i64 [ 0, %.lr.ph ], [ %indvar.next, %.critedge ] ; 7 uses
+  %indvar = phi i64 [ 0, %.lr.ph ], [ %indvar.next, %.critedge ] ; 6 uses
   %.037424 = phi i64 [ %1, %.lr.ph ], [ %i.ng, %.critedge ] ; 30 uses
-  %25 = add i64 %i.ho, %indvar
-  %i.hr = add i64 %i.ho, %indvar
+  %i.hr = add i64 %i.ho, %indvar                  ; 2 uses
   %i.hs = add i64 %1, %indvar
   %i.ht = shl i64 %i.hs, 3
   %i.hu = shl i64 %indvar, 3                      ; 2 uses
@@ -1721,7 +1718,7 @@ _ZNK5Eigen9DenseBaseINS_12CwiseUnaryOpINS_8internal13scalar_abs_opIdEEKNS_5Block
   %i.aav = getelementptr i8, ptr %i.nj, i64 %i.aau
   %scevgep654 = getelementptr i8, ptr %i.aav, i64 %i.aat
   %xtraiter782 = and i64 %.037424, 3              ; 3 uses
-  %i.aaw = icmp ult i64 %25, 3
+  %i.aaw = icmp ult i64 %i.hr, 3
   %unroll_iter787 = and i64 %.037424, 9223372036854775804
   %lcmp.mod784.not = icmp eq i64 %xtraiter782, 0
   %lcmp.mod786 = icmp ne i64 %xtraiter782, 0

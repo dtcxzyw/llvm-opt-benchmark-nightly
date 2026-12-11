@@ -205,14 +205,12 @@ bb.a:
   %indvars.iv110 = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next111, %._crit_edge99 ] ; 5 uses
   %i.bp = shl i32 %indvar, 3
   %i.bq = sub i32 %0, %i.bp
-  %smin116 = tail call i32 @llvm.smin.i32(i32 %i.bq, i32 8) ; 2 uses
-  %i.br = tail call i32 @llvm.umax.i32(i32 %smin116, i32 1) ; 2 uses
-  %umax117 = zext i32 %i.br to i64                ; 2 uses
+  %i.br = tail call i32 @llvm.smin.i32(i32 %i.bq, i32 8)
   %i.bs = shl i32 %indvar, 3
   %i.bt = sub i32 %0, %i.bs
   %smin = tail call i32 @llvm.smin.i32(i32 %i.bt, i32 8) ; 2 uses
-  %i.bu = tail call i32 @llvm.umax.i32(i32 %smin, i32 1) ; 2 uses
-  %umax = zext i32 %i.bu to i64                   ; 2 uses
+  %i.bu = tail call i32 @llvm.umax.i32(i32 %smin, i32 1) ; 3 uses
+  %umax = zext i32 %i.bu to i64                   ; 4 uses
   %i.bv = trunc nuw nsw i64 %indvars.iv110 to i32
   %factor.op.mul.reass = mul i32 %factor.op.mul100, %i.bv
   %i.bw = mul nsw i64 %indvars.iv110, %i.i
@@ -227,11 +225,11 @@ bb.a:
   %unroll_iter = and i64 %umax, 4294967294
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod114 = trunc i32 %i.bu to i1
-  %xtraiter118 = and i64 %umax117, 1
-  %i.cc = icmp ult i32 %smin116, 2
-  %unroll_iter121 = and i64 %umax117, 4294967294
+  %xtraiter118 = and i64 %umax, 1
+  %i.cc = icmp ult i32 %i.br, 2
+  %unroll_iter121 = and i64 %umax, 4294967294
   %lcmp.mod119.not = icmp eq i64 %xtraiter118, 0
-  %lcmp.mod120 = trunc i32 %i.br to i1
+  %lcmp.mod120 = trunc i32 %i.bu to i1
   br label %bb.b
 
 ._crit_edge102.split:                             ; preds = %._crit_edge99, %.preheader.lr.ph, %bb.a

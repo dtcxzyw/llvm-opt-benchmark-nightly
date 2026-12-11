@@ -203,15 +203,11 @@ bb.a:
 bb.b:                                             ; preds = %.preheader181, %.split
   %indvars.iv225 = phi i64 [ 2, %.preheader181 ], [ %indvars.iv.next226, %.split ] ; 4 uses
   %indvars.iv214 = phi i64 [ 1, %.preheader181 ], [ %indvars.iv.next215, %.split ] ; 8 uses
-  %indvars.iv = phi i64 [ 0, %.preheader181 ], [ %indvars.iv.next, %.split ] ; 40 uses
+  %indvars.iv = phi i64 [ 0, %.preheader181 ], [ %indvars.iv.next, %.split ] ; 34 uses
   %.0127206 = phi i32 [ %1, %.preheader181 ], [ %.1128, %.split ] ; 2 uses
-  %2 = trunc i64 %indvars.iv to i32
-  %3 = trunc i64 %indvars.iv to i32
-  %4 = xor i64 %indvars.iv, -1
-  %i.h = trunc i64 %indvars.iv to i32             ; 3 uses
-  %i.i = xor i64 %indvars.iv, -1                  ; 2 uses
-  %i.j = trunc i64 %i.i to i32                    ; 3 uses
-  %5 = xor i64 %indvars.iv, -1
+  %i.h = trunc i64 %indvars.iv to i32             ; 5 uses
+  %i.i = xor i64 %indvars.iv, -1                  ; 4 uses
+  %i.j = trunc i64 %i.i to i32                    ; 5 uses
   %i.k = trunc nuw nsw i64 %indvars.iv to i32
   %i.l = add nsw i32 %.0127206, %i.k              ; 2 uses
   %i.m = add nsw i32 %i.l, %1                     ; 2 uses
@@ -222,9 +218,9 @@ bb.b:                                             ; preds = %.preheader181, %.sp
   br i1 %.not12.i.i.not, label %.lr.ph.i.i, label %norm.exit.i
 
 .lr.ph.i.i:                                       ; preds = %bb.b
-  %6 = trunc i64 %indvars.iv to i32
   %i.o = add nuw nsw i32 %spec.select, 1
-  %i.p = sub i32 %spec.select, %6
+  %i.p = sub i32 %spec.select, %i.h
+  %2 = add i32 %spec.select, %i.j
   %xtraiter = and i32 %i.p, 3                     ; 2 uses
   %lcmp.mod.not = icmp eq i32 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.prol.loopexit, label %.prol.preheader
@@ -247,10 +243,8 @@ bb.b:                                             ; preds = %.preheader181, %.sp
   %.lcssa.unr = phi double [ poison, %.lr.ph.i.i ], [ %i.u, %.prol.preheader ]
   %indvars.iv.i.i.unr = phi i64 [ %indvars.iv.next, %.lr.ph.i.i ], [ %indvars.iv.next.i.i.prol, %.prol.preheader ]
   %.01113.i.i.unr = phi double [ 0.000000e+00, %.lr.ph.i.i ], [ %i.u, %.prol.preheader ]
-  %7 = trunc i64 %indvars.iv to i32
-  %8 = sub i32 %7, %spec.select
-  %9 = icmp ugt i32 %8, -4
-  br i1 %9, label %norm.exit.i, label %.lr.ph.i.i.new
+  %3 = icmp ult i32 %2, 3
+  br i1 %3, label %norm.exit.i, label %.lr.ph.i.i.new
 
 .lr.ph.i.i.new:                                   ; preds = %.prol.loopexit, %.lr.ph.i.i.new
   %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i.3, %.lr.ph.i.i.new ], [ %indvars.iv.i.i.unr, %.prol.loopexit ] ; 5 uses
@@ -300,7 +294,7 @@ norm.exit.i:                                      ; preds = %.prol.loopexit, %.l
 
 .lr.ph.preheader.i:                               ; preds = %norm.exit.i
   %wide.trip.count.i = zext nneg i32 %spec.select to i64 ; 3 uses
-  %i.bc = add nsw i64 %5, %wide.trip.count.i
+  %i.bc = add nsw i64 %i.i, %wide.trip.count.i
   %reass.sub = sub nsw i64 %wide.trip.count.i, %indvars.iv
   %i.bd = add i64 %reass.sub, -2
   %xtraiter274 = and i64 %i.bc, 3                 ; 2 uses
@@ -703,7 +697,7 @@ scalar.ph254:                                     ; preds = %scalar.ph254.prehea
 
 .lr.ph198.preheader:                              ; preds = %._crit_edge194
   %smax291 = tail call i64 @llvm.smax.i64(i64 %i.bb, i64 %indvars.iv225) ; 2 uses
-  %i.ip = add nsw i64 %smax291, %4
+  %i.ip = add nsw i64 %smax291, %i.i
   %reass.sub298 = sub nsw i64 %smax291, %indvars.iv
   %i.iq = add nsw i64 %reass.sub298, -2
   %xtraiter292 = and i64 %i.ip, 3                 ; 2 uses
@@ -732,11 +726,11 @@ scalar.ph254:                                     ; preds = %scalar.ph254.prehea
 .preheader179:                                    ; preds = %.lr.ph198.prol.loopexit, %.lr.ph198, %._crit_edge194
   %i.iw = fmul double %i.dg, 2.000000e+00
   %i.ix = add nuw nsw i32 %spec.select, 1
-  %i.iy = sub i32 %spec.select, %2
+  %i.iy = sub i32 %spec.select, %i.h
+  %4 = add i32 %spec.select, %i.j
   %xtraiter295 = and i32 %i.iy, 3                 ; 2 uses
   %lcmp.mod296.not = icmp eq i32 %xtraiter295, 0
-  %10 = sub i32 %3, %spec.select
-  %11 = icmp ugt i32 %10, -4
+  %5 = icmp ult i32 %4, 3
   br label %bb.d
 
 .lr.ph198:                                        ; preds = %.lr.ph198.prol.loopexit, %.lr.ph198
@@ -810,7 +804,7 @@ bb.d:                                             ; preds = %.preheader179, %xty
   %.lcssa273.unr = phi double [ poison, %.lr.ph.i169.preheader ], [ %i.jx, %.lr.ph.i169.prol ]
   %indvars.iv.i170.unr = phi i64 [ %indvars.iv.next, %.lr.ph.i169.preheader ], [ %indvars.iv.next.i172.prol, %.lr.ph.i169.prol ]
   %.0911.i171.unr = phi double [ 0.000000e+00, %.lr.ph.i169.preheader ], [ %i.jx, %.lr.ph.i169.prol ]
-  br i1 %11, label %xty.exit176, label %.lr.ph.i169
+  br i1 %5, label %xty.exit176, label %.lr.ph.i169
 
 .lr.ph.i169:                                      ; preds = %.lr.ph.i169.prol.loopexit, %.lr.ph.i169
   %indvars.iv.i170 = phi i64 [ %indvars.iv.next.i172.3, %.lr.ph.i169 ], [ %indvars.iv.i170.unr, %.lr.ph.i169.prol.loopexit ] ; 6 uses

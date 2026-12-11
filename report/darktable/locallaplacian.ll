@@ -205,8 +205,8 @@ dl.exit790:                                       ; preds = %bb.ah, %._crit_edge
 
 iter.check1290:                                   ; preds = %._crit_edge.i, %.preheader.lr.ph.i
   %i.ajl = sext i32 %.05.lcssa.i775822 to i64     ; 13 uses
-  %wide.trip.count.i.i = zext nneg i32 %.pre-phi to i64 ; 6 uses
-  %i.ajm = add nsw i64 %wide.trip.count.i.i, -1   ; 7 uses
+  %wide.trip.count.i.i = zext nneg i32 %.pre-phi to i64 ; 4 uses
+  %i.ajm = add nsw i64 %wide.trip.count.i.i, -1   ; 11 uses
   %min.iters.check1277 = icmp ugt i64 %i.ajm, 7
   %ident.check.not = icmp eq i32 %.05.lcssa.i775822, 1
   %or.cond1408 = select i1 %min.iters.check1277, i1 %ident.check.not, i1 false
@@ -306,25 +306,23 @@ vec.epilog.middle.block1301:                      ; preds = %vec.epilog.vector.b
   br i1 %.not.i.i, label %.lr.ph64.i.i.preheader, label %.lr.ph62.i.i.preheader
 
 .lr.ph62.i.i.preheader:                           ; preds = %._crit_edge.i.i
-  %9 = add nsw i64 %wide.trip.count.i.i, -1       ; 2 uses
-  %xtraiter1710 = and i64 %9, 7                   ; 3 uses
+  %xtraiter1710 = and i64 %i.ajm, 7               ; 3 uses
   %i.akm = add i32 %.pre-phi, -2
   %i.akn = icmp ult i32 %i.akm, 7
   br i1 %i.akn, label %.lr.ph62.i.i.epil.preheader, label %.lr.ph62.i.i.preheader.new
 
 .lr.ph62.i.i.preheader.new:                       ; preds = %.lr.ph62.i.i.preheader
-  %unroll_iter1714 = and i64 %9, -8
+  %unroll_iter1714 = and i64 %i.ajm, -8
   br label %.lr.ph62.i.i
 
 .lr.ph64.i.i.preheader:                           ; preds = %._crit_edge.i.i
-  %10 = add nsw i64 %wide.trip.count.i.i, -1      ; 2 uses
-  %xtraiter1716 = and i64 %10, 7                  ; 3 uses
+  %xtraiter1716 = and i64 %i.ajm, 7               ; 3 uses
   %i.ako = add i32 %.pre-phi, -2
   %i.akp = icmp ult i32 %i.ako, 7
   br i1 %i.akp, label %.lr.ph64.i.i.epil.preheader, label %.lr.ph64.i.i.preheader.new
 
 .lr.ph64.i.i.preheader.new:                       ; preds = %.lr.ph64.i.i.preheader
-  %unroll_iter1720 = and i64 %10, -8
+  %unroll_iter1720 = and i64 %i.ajm, -8
   br label %.lr.ph64.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.prol.loopexit, %.lr.ph.i.i

@@ -205,12 +205,12 @@ bb.cd:                                            ; preds = %bb.cb, %bb.cc
   br i1 %exitcond670.not, label %.thread, label %.lr.ph558, !llvm.loop !638
 
 .lr.ph558:                                        ; preds = %.lr.ph558.preheader, %.loopexit458
-  %indvar = phi i64 [ 0, %.lr.ph558.preheader ], [ %indvar.next, %.loopexit458 ] ; 9 uses
+  %indvar = phi i64 [ 0, %.lr.ph558.preheader ], [ %indvar.next, %.loopexit458 ] ; 8 uses
   %indvars.iv666 = phi i64 [ 1, %.lr.ph558.preheader ], [ %indvars.iv.next667, %.loopexit458 ] ; 9 uses
   %indvars.iv650 = phi i64 [ 2, %.lr.ph558.preheader ], [ %indvars.iv.next651, %.loopexit458 ] ; 6 uses
-  %1 = add i64 %indvar, -1
+  %1 = trunc i64 %indvar to i32
   %i.mu = trunc i64 %indvar to i32
-  %2 = trunc i64 %indvar to i32
+  %2 = add i64 %indvar, -1                        ; 2 uses
   %i.mv = getelementptr inbounds nuw [784 x i8], ptr %i.a, i64 %indvars.iv666 ; 2 uses
   %i.mw = getelementptr inbounds nuw [16 x i8], ptr %i.mv, i64 %indvars.iv666
   %i.mx = getelementptr inbounds [8 x i8], ptr %i.mw, i64 %i.ki
@@ -219,10 +219,9 @@ bb.cd:                                            ; preds = %bb.cb, %bb.cc
   br i1 %i.mz, label %.lr.ph538, label %._crit_edge539
 
 .lr.ph538:                                        ; preds = %.lr.ph558
-  %3 = add i64 %indvar, -1
   %i.na = getelementptr inbounds nuw [392 x i8], ptr %i.b, i64 %indvars.iv666 ; 5 uses
   %xtraiter817 = and i64 %indvar, 3               ; 3 uses
-  %i.nb = icmp ult i64 %3, 3
+  %i.nb = icmp ult i64 %2, 3
   br i1 %i.nb, label %.epil.preheader, label %.lr.ph538.new
 
 .lr.ph538.new:                                    ; preds = %.lr.ph538
@@ -301,7 +300,7 @@ bb.cg:                                            ; preds = %._crit_edge539
   br i1 %i.mz, label %.lr.ph544.us.preheader, label %.lr.ph554.split.preheader
 
 .lr.ph554.split.preheader:                        ; preds = %.lr.ph554
-  %i.od = sub i32 %i.mu, %.pre-phi711
+  %i.od = sub i32 %1, %.pre-phi711
   %i.oe = and i32 %i.od, 1
   %lcmp.mod822.not.not = icmp eq i32 %i.oe, 0
   br i1 %lcmp.mod822.not.not, label %.lr.ph554.split.prol, label %.lr.ph554.split.prol.loopexit
@@ -318,12 +317,12 @@ bb.cg:                                            ; preds = %._crit_edge539
 
 .lr.ph554.split.prol.loopexit:                    ; preds = %.lr.ph554.split.prol, %.lr.ph554.split.preheader
   %indvars.iv652.unr = phi i64 [ %indvars.iv650, %.lr.ph554.split.preheader ], [ %indvars.iv.next653.prol, %.lr.ph554.split.prol ]
-  %i.oi = icmp eq i32 %i.mt, %2
+  %i.oi = icmp eq i32 %i.mt, %i.mu
   br i1 %i.oi, label %.loopexit458, label %.lr.ph554.split
 
 .lr.ph544.us.preheader:                           ; preds = %.lr.ph554
   %xtraiter825 = and i64 %indvar, 3               ; 3 uses
-  %i.oj = icmp ult i64 %1, 3
+  %i.oj = icmp ult i64 %2, 3
   %unroll_iter830 = and i64 %indvar, -4
   %lcmp.mod827.not = icmp eq i64 %xtraiter825, 0
   %lcmp.mod829 = icmp ne i64 %xtraiter825, 0

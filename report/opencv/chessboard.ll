@@ -205,7 +205,7 @@ _ZNSt6vectorIN2cv6Point_IfEESaIS2_EE6resizeEm.exit: ; preds = %_ZSt8_DestroyIPN2
   br label %bb.bd
 
 bb.bd:                                            ; preds = %.preheader.us, %bb.cb
-  %indvar726 = phi i32 [ 0, %.preheader.us ], [ %indvar.next727, %bb.cb ] ; 3 uses
+  %indvar726 = phi i32 [ 0, %.preheader.us ], [ %indvar.next727, %bb.cb ] ; 5 uses
   %.0402.us = phi i32 [ 1, %.preheader.us ], [ %i.me, %bb.cb ] ; 6 uses
   %.1401.us = phi i32 [ %.044403.us, %.preheader.us ], [ %spec.select.us, %bb.cb ]
   %i.hk = add i32 %indvar726, -1
@@ -477,7 +477,6 @@ bb.bq:                                            ; preds = %bb.bp
   %i.jp = fdiv double %i.jo, %i.gl                ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %47) #33
   call void @llvm.lifetime.end.p0(ptr nonnull %46) #33
-  %59 = add nsw i32 %.0402.us, -1                 ; 3 uses
   %i.jq = load i32, ptr %i.ex, align 8, !tbaa !228
   %.not313.us = icmp slt i32 %.043404.us, %i.jq
   br i1 %.not313.us, label %bb.br, label %.split429.us
@@ -535,16 +534,16 @@ _ZN2cv7details10Chessboard5Board9PointIter6bottomEb.exit.i256.us.epil: ; preds =
 
 .preheader.i262.us:                               ; preds = %_ZN2cv7details10Chessboard5Board9PointIter6bottomEb.exit.i256.us.epil, %.preheader.i262.us.unr-lcssa
   %spec.select34.i260.us.lcssa = phi ptr [ %spec.select34.i260.us.3, %.preheader.i262.us.unr-lcssa ], [ %spec.select34.i260.us.epil, %_ZN2cv7details10Chessboard5Board9PointIter6bottomEb.exit.i256.us.epil ] ; 3 uses
-  %.not315.us = icmp eq i32 %59, 0
+  %.not315.us = icmp eq i32 %.0402.us, 1
   br i1 %.not315.us, label %_ZN2cv7details10Chessboard5Board7getCellEii.exit235.us, label %_ZN2cv7details10Chessboard5Board9PointIter5rightEb.exit.i263.us.preheader
 
 _ZN2cv7details10Chessboard5Board9PointIter5rightEb.exit.i263.us.preheader: ; preds = %.preheader.i262.us
-  %xtraiter743 = and i32 %59, 3                   ; 3 uses
+  %xtraiter743 = and i32 %indvar726, 3            ; 3 uses
   %i.kd = icmp ult i32 %i.hk, 3
   br i1 %i.kd, label %_ZN2cv7details10Chessboard5Board9PointIter5rightEb.exit.i263.us.epil.preheader, label %_ZN2cv7details10Chessboard5Board9PointIter5rightEb.exit.i263.us.preheader.new
 
 _ZN2cv7details10Chessboard5Board9PointIter5rightEb.exit.i263.us.preheader.new: ; preds = %_ZN2cv7details10Chessboard5Board9PointIter5rightEb.exit.i263.us.preheader
-  %unroll_iter748 = and i32 %59, -4
+  %unroll_iter748 = and i32 %indvar726, -4
   br label %_ZN2cv7details10Chessboard5Board9PointIter5rightEb.exit.i263.us
 
 _ZN2cv7details10Chessboard5Board9PointIter5rightEb.exit.i263.us: ; preds = %_ZN2cv7details10Chessboard5Board9PointIter5rightEb.exit.i263.us, %_ZN2cv7details10Chessboard5Board9PointIter5rightEb.exit.i263.us.preheader.new

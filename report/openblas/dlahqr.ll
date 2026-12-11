@@ -202,7 +202,7 @@ bb.s:                                             ; preds = %bb.r
   %i.ix = load i32, ptr %0, align 4, !tbaa !42
   %.not788 = icmp eq i32 %i.ix, 0                 ; 2 uses
   %spec.select = select i1 %.not788, i32 %.0759.lcssa, i32 %.2755856 ; 6 uses
-  %spec.select802 = select i1 %.not788, i32 %.0765863, i32 %.2857 ; 5 uses
+  %spec.select802 = select i1 %.not788, i32 %.0765863, i32 %.2857 ; 7 uses
   switch i32 %.0746858, label %bb.v [
     i32 10, label %bb.t
     i32 20, label %bb.u
@@ -510,8 +510,6 @@ bb.ac:                                            ; preds = %.lr.ph988
   %scevgep1137 = getelementptr i8, ptr %i.rr, i64 %i.rd
   %i.rs = shl nsw i64 %i.qa, 4                    ; 2 uses
   %i.rt = add i32 %spec.select802, 1
-  %14 = sub i32 %i.rt, %.0757.lcssa               ; 2 uses
-  %15 = sub i32 %spec.select802, %.0757.lcssa     ; 3 uses
   %i.ru = getelementptr i8, ptr %5, i64 %i.rs
   %i.rv = getelementptr i8, ptr %i.ru, i64 -8
   %i.rw = getelementptr i8, ptr %5, i64 %i.rs
@@ -551,15 +549,14 @@ bb.ac:                                            ; preds = %.lr.ph988
   br label %bb.ad
 
 bb.ad:                                            ; preds = %.lr.ph852, %.loopexit
-  %indvar = phi i64 [ 0, %.lr.ph852 ], [ %indvar.next, %.loopexit ] ; 10 uses
+  %indvar = phi i64 [ 0, %.lr.ph852 ], [ %indvar.next, %.loopexit ] ; 8 uses
   %indvars.iv887 = phi i64 [ %i.qa, %.lr.ph852 ], [ %indvars.iv.next888, %.loopexit ] ; 38 uses
   %i.sx = trunc i64 %indvar to i32
-  %16 = sub i32 %14, %i.sx                        ; 2 uses
-  %17 = trunc i64 %indvar to i32                  ; 2 uses
+  %14 = add i32 %.0757.lcssa, %i.sx
+  %15 = sub i32 %i.rt, %14                        ; 4 uses
   %i.sy = trunc i64 %indvar to i32
-  %18 = sub i32 %14, %i.sy                        ; 2 uses
-  %19 = trunc i64 %indvar to i32
-  %i.sz = sub i32 %15, %19                        ; 2 uses
+  %16 = add i32 %.0757.lcssa, %i.sy               ; 3 uses
+  %i.sz = sub i32 %spec.select802, %16            ; 2 uses
   %i.ta = shl nuw nsw i64 %indvar, 4
   %scevgep1170 = getelementptr i8, ptr %i.rv, i64 %i.ta
   %i.tb = shl nuw nsw i64 %indvar, 4
@@ -637,7 +634,7 @@ bb.ai:                                            ; preds = %bb.ag, %bb.ah, %bb.
   br i1 %ident.check.not, label %.ph, label %.ph.lver.orig.preheader
 
 .ph.lver.orig.preheader:                          ; preds = %.lver.check
-  %xtraiter1185 = and i32 %18, 3                  ; 2 uses
+  %xtraiter1185 = and i32 %15, 3                  ; 2 uses
   %lcmp.mod1186.not = icmp eq i32 %xtraiter1185, 0
   br i1 %lcmp.mod1186.not, label %.ph.lver.orig.prol.loopexit, label %.ph.lver.orig.prol.preheader
 
@@ -737,7 +734,7 @@ bb.ai:                                            ; preds = %bb.ag, %bb.ah, %bb.
 
 .ph:                                              ; preds = %.lver.check
   %load_initial = load double, ptr %scevgep1165, align 8 ; 2 uses
-  %xtraiter1188 = and i32 %18, 3                  ; 2 uses
+  %xtraiter1188 = and i32 %15, 3                  ; 2 uses
   %lcmp.mod1189.not = icmp eq i32 %xtraiter1188, 0
   br i1 %lcmp.mod1189.not, label %.prol.loopexit, label %.prol.preheader
 
@@ -781,7 +778,7 @@ bb.aj:                                            ; preds = %bb.ai
   br i1 %ident.check1166.not, label %.ph1168, label %.ph1168.lver.orig.preheader
 
 .ph1168.lver.orig.preheader:                      ; preds = %.lver.check1167
-  %xtraiter1197 = and i32 %16, 1
+  %xtraiter1197 = and i32 %15, 1
   %lcmp.mod1198.not = icmp eq i32 %xtraiter1197, 0
   br i1 %lcmp.mod1198.not, label %.ph1168.lver.orig.prol.loopexit, label %.ph1168.lver.orig.prol
 
@@ -809,7 +806,7 @@ bb.aj:                                            ; preds = %bb.ai
 
 .ph1168.lver.orig.prol.loopexit:                  ; preds = %.ph1168.lver.orig.prol, %.ph1168.lver.orig.preheader
   %indvars.iv907.lver.orig.unr = phi i64 [ %indvars.iv887, %.ph1168.lver.orig.preheader ], [ %indvars.iv.next908.lver.orig.prol, %.ph1168.lver.orig.prol ]
-  %i.xs = icmp eq i32 %15, %17
+  %i.xs = icmp eq i32 %spec.select802, %16
   br i1 %i.xs, label %._crit_edge838, label %.ph1168.lver.orig.preheader.new
 
 .ph1168.lver.orig.preheader.new:                  ; preds = %.ph1168.lver.orig.prol.loopexit
@@ -861,7 +858,7 @@ bb.aj:                                            ; preds = %bb.ai
 
 .ph1168:                                          ; preds = %.lver.check1167
   %load_initial1171 = load double, ptr %scevgep1170, align 8 ; 3 uses
-  %xtraiter1202 = and i32 %16, 1
+  %xtraiter1202 = and i32 %15, 1
   %lcmp.mod1203.not = icmp eq i32 %xtraiter1202, 0
   br i1 %lcmp.mod1203.not, label %.prol.loopexit1201, label %.prol.loopexit1201.unr-lcssa
 
@@ -887,7 +884,7 @@ bb.aj:                                            ; preds = %bb.ai
 .prol.loopexit1201:                               ; preds = %.prol.loopexit1201.unr-lcssa, %.ph1168
   %store_forwarded1172.unr = phi double [ %load_initial1171, %.ph1168 ], [ %i.zh, %.prol.loopexit1201.unr-lcssa ]
   %indvars.iv907.unr = phi i64 [ %indvars.iv887, %.ph1168 ], [ %indvars.iv.next908.prol, %.prol.loopexit1201.unr-lcssa ]
-  %i.zi = icmp eq i32 %15, %17
+  %i.zi = icmp eq i32 %spec.select802, %16
   br i1 %i.zi, label %._crit_edge838, label %.ph1168.new
 
 .ph1168.new:                                      ; preds = %.prol.loopexit1201, %.ph1168.new
