@@ -205,9 +205,12 @@ bb.h:                                             ; preds = %bb.g
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.f, %bb.e, %bb.d, %bb.g, %bb.h, %bb.c
-  %i.al = call noundef nonnull align 8 dereferenceable(40) ptr @_ZN4llvm8AsmLexer3LexEv(ptr noundef nonnull align 8 dereferenceable(176) %i.c) ; 4 uses
+  %i.al = call noundef nonnull align 8 dereferenceable(40) ptr @_ZN4llvm8AsmLexer3LexEv(ptr noundef nonnull align 8 dereferenceable(176) %i.c) ; 5 uses
   %.old7 = icmp eq i32 %1, 0
-  br i1 %.old7, label %.preheader213, label %.critedge2thread-pre-split
+  %31 = load i32, ptr %i.al, align 8              ; 2 uses
+  %32 = icmp eq i32 %31, 2
+  %or.cond = select i1 %.old7, i1 %32, i1 false
+  br i1 %or.cond, label %.preheader213, label %.critedge2
 
 .preheader213:                                    ; preds = %.critedge
   %i.am = getelementptr inbounds nuw i8, ptr %26, i64 8 ; 3 uses
@@ -289,14 +292,9 @@ bb.h:                                             ; preds = %bb.g
   %i.dh = getelementptr inbounds nuw i8, ptr %13, i64 8
   %i.di = getelementptr inbounds nuw i8, ptr %13, i64 16
   %i.dj = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 2 uses
-  br label %31
+  br label %bb.i
 
-31:                                               ; preds = %.preheader213, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %32 = load i32, ptr %i.al, align 8, !tbaa !388  ; 2 uses
-  %33 = icmp eq i32 %32, 2
-  br i1 %33, label %bb.i, label %.critedge2
-
-bb.i:                                             ; preds = %31
+bb.i:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %.preheader213
   br i1 %i.n, label %bb.j, label %bb.p
 
 bb.j:                                             ; preds = %bb.i
@@ -377,7 +375,11 @@ bb.o:                                             ; preds = %bb.n
 
 _ZN4llvm8AsmTokenD2Ev.exit:                       ; preds = %bb.m, %bb.n, %bb.o
   call void @llvm.lifetime.end.p0(ptr nonnull %26) #23
-  br i1 %i.dt, label %bb.p, label %.critedge2thread-pre-split
+  br i1 %i.dt, label %bb.p, label %_ZN4llvm8AsmTokenD2Ev.exit..critedge2.loopexit_crit_edge
+
+_ZN4llvm8AsmTokenD2Ev.exit..critedge2.loopexit_crit_edge: ; preds = %_ZN4llvm8AsmTokenD2Ev.exit
+  %.pre.pre = load i32, ptr %i.al, align 8, !tbaa !388
+  br label %.critedge2
 
 bb.p:                                             ; preds = %_ZN4llvm8AsmTokenD2Ev.exit, %bb.i
   %i.dy = call noundef nonnull align 8 dereferenceable(40) ptr @_ZNK4llvm11MCAsmParser6getTokEv(ptr noundef nonnull align 8 dereferenceable(1136) %0) #23, !inline_history !1387 ; 10 uses
@@ -780,7 +782,7 @@ _ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit: ; pred
   br label %.critedge38.i
 
 .critedge38.i:                                    ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit120, %.critedge34.i, %_ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit, %.critedge36.i
-  %.6.i = phi i1 [ false, %_ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit ], [ true, %.critedge36.i ], [ true, %.critedge34.i ], [ true, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit120 ]
+  %.6.i = phi i1 [ true, %_ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit ], [ false, %.critedge36.i ], [ false, %.critedge34.i ], [ false, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit120 ]
   %i.sz = load i8, ptr %i.cs, align 8, !tbaa !403, !range !412, !noundef !166
   %i.ta = trunc nuw i8 %i.sz to i1
   br i1 %i.ta, label %bb.ch, label %_ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb0EED2Ev.exit
@@ -802,7 +804,7 @@ _ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb
   br label %_ZN12_GLOBAL__N_110MasmParser12expandMacrosEv.exit
 
 _ZN12_GLOBAL__N_110MasmParser12expandMacrosEv.exit: ; preds = %_ZN12_GLOBAL__N_110MasmParser21handleMacroInvocationEPKN4llvm10MCAsmMacroENS1_5SMLocE.exit.thread201, %_ZN12_GLOBAL__N_110MasmParser21handleMacroInvocationEPKN4llvm10MCAsmMacroENS1_5SMLocE.exit, %_ZN4llvm8AsmTokenD2Ev.exit133, %_ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb0EED2Ev.exit
-  %.7.i = phi i1 [ %.6.i, %_ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb0EED2Ev.exit ], [ false, %_ZN4llvm8AsmTokenD2Ev.exit133 ], [ false, %_ZN12_GLOBAL__N_110MasmParser21handleMacroInvocationEPKN4llvm10MCAsmMacroENS1_5SMLocE.exit ], [ false, %_ZN12_GLOBAL__N_110MasmParser21handleMacroInvocationEPKN4llvm10MCAsmMacroENS1_5SMLocE.exit.thread201 ]
+  %.7.i = phi i1 [ %.6.i, %_ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb0EED2Ev.exit ], [ true, %_ZN4llvm8AsmTokenD2Ev.exit133 ], [ true, %_ZN12_GLOBAL__N_110MasmParser21handleMacroInvocationEPKN4llvm10MCAsmMacroENS1_5SMLocE.exit ], [ true, %_ZN12_GLOBAL__N_110MasmParser21handleMacroInvocationEPKN4llvm10MCAsmMacroENS1_5SMLocE.exit.thread201 ]
   %i.tf = load ptr, ptr %14, align 8, !tbaa !342  ; 2 uses
   %i.tg = icmp eq ptr %i.tf, %i.dj
   br i1 %i.tg, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
@@ -815,15 +817,14 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZN12_GLOBAL__N_110MasmParser12expandMacrosEv.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #23
-  br i1 %.7.i, label %.critedge2thread-pre-split, label %31, !llvm.loop !1399
+  %.pre.pre235 = load i32, ptr %i.al, align 8, !tbaa !388 ; 2 uses
+  %.old206 = icmp eq i32 %.pre.pre235, 2
+  %or.cond326 = select i1 %.7.i, i1 %.old206, i1 false
+  br i1 %or.cond326, label %bb.i, label %.critedge2, !llvm.loop !1399
 
-.critedge2thread-pre-split:                       ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %_ZN4llvm8AsmTokenD2Ev.exit, %.critedge
-  %.pr = load i32, ptr %i.al, align 8, !tbaa !388
-  br label %.critedge2
-
-.critedge2:                                       ; preds = %31, %.critedge2thread-pre-split
-  %34 = phi i32 [ %.pr, %.critedge2thread-pre-split ], [ %32, %31 ] ; 2 uses
-  %i.tj = icmp eq i32 %34, 7
+.critedge2:                                       ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %_ZN4llvm8AsmTokenD2Ev.exit..critedge2.loopexit_crit_edge, %.critedge
+  %33 = phi i32 [ %31, %.critedge ], [ %.pre.pre, %_ZN4llvm8AsmTokenD2Ev.exit..critedge2.loopexit_crit_edge ], [ %.pre.pre235, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 2 uses
+  %i.tj = icmp eq i32 %33, 7
   br i1 %i.tj, label %.lr.ph, label %.preheader
 
 .lr.ph:                                           ; preds = %.critedge2
@@ -836,7 +837,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZN12
 
 .preheader:                                       ; preds = %bb.ck, %.critedge2
   %.029.lcssa = phi ptr [ %i.al, %.critedge2 ], [ %i.ub, %bb.ck ] ; 2 uses
-  %.lcssa = phi i32 [ %34, %.critedge2 ], [ %i.uc, %bb.ck ] ; 2 uses
+  %.lcssa = phi i32 [ %33, %.critedge2 ], [ %i.uc, %bb.ck ] ; 2 uses
   %i.tp = icmp eq i32 %.lcssa, 16
   br i1 %i.tp, label %.lr.ph217, label %.critedge37.thread
 

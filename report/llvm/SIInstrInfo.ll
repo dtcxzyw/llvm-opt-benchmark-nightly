@@ -204,7 +204,7 @@ switch.edge:                                      ; preds = %bb.a, %bb.a, %bb.a,
 define dso_local noundef zeroext i1 @_ZNK4llvm11SIInstrInfo11mayReadEXECERKNS_19MachineRegisterInfoERKNS_12MachineInstrE(ptr noundef nonnull align 8 dereferenceable(840) %0, ptr noundef nonnull align 8 dereferenceable(520) %1, ptr noundef nonnull align 8 dereferenceable(80) %2) local_unnamed_addr #0 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !105
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !105  ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.d = load i64, ptr %i.c, align 8, !tbaa !122  ; 2 uses
   %i.e = and i64 %i.d, 16
@@ -241,7 +241,9 @@ bb.d:                                             ; preds = %bb.b
 .split:                                           ; preds = %bb.d
   %i.t = and i64 %i.d, 128
   %.not12 = icmp eq i64 %i.t, 0
-  br i1 %.not12, label %bb.e, label %bb.h
+  %3 = icmp ugt i32 %i.g, 330
+  %or.cond = and i1 %.not12, %3
+  br i1 %or.cond, label %bb.f, label %bb.h
 
 _ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit: ; preds = %bb.d
   %i.u = tail call noundef zeroext i1 @_ZNK4llvm12MachineInstr19hasPropertyInBundleEmNS0_9QueryTypeE(ptr noundef nonnull align 8 dereferenceable(80) %2, i64 noundef 128, i32 noundef 1) #35
@@ -249,16 +251,16 @@ _ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit: ; preds = %bb.d
 
 _ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit._crit_edge: ; preds = %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit
   %.pre.a = load i32, ptr %i.f, align 4, !tbaa !123
-  br label %bb.e
+  %.old12 = icmp ugt i32 %.pre.a, 330
+  br i1 %.old12, label %bb.e, label %bb.h
 
-bb.e:                                             ; preds = %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit._crit_edge, %.split
-  %3 = phi i32 [ %.pre.a, %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit._crit_edge ], [ %i.g, %.split ]
-  %4 = icmp ugt i32 %3, 330
-  br i1 %4, label %bb.f, label %bb.h
+bb.e:                                             ; preds = %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit._crit_edge
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !105
+  br label %bb.f
 
-bb.f:                                             ; preds = %bb.e
-  %5 = load ptr, ptr %i.a, align 8, !tbaa !105
-  %i.v = getelementptr inbounds nuw i8, ptr %5, i64 24
+bb.f:                                             ; preds = %bb.e, %.split
+  %4 = phi ptr [ %.pre, %bb.e ], [ %i.b, %.split ]
+  %i.v = getelementptr inbounds nuw i8, ptr %4, i64 24
   %i.w = load i64, ptr %i.v, align 8, !tbaa !108
   %i.x = trunc i64 %i.w to i1
   br i1 %i.x, label %bb.g, label %bb.h
@@ -273,8 +275,8 @@ bb.g:                                             ; preds = %bb.f
   %i.aa = icmp ne i32 %i.z, -1
   br label %bb.h
 
-bb.h:                                             ; preds = %.sink.split, %.split, %bb.f, %bb.e, %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit, %bb.c, %bb.a
-  %.0 = phi i1 [ true, %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit ], [ true, %.split ], [ false, %bb.a ], [ true, %bb.c ], [ true, %bb.e ], [ true, %bb.f ], [ %i.aa, %.sink.split ]
+bb.h:                                             ; preds = %.sink.split, %.split, %bb.f, %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit._crit_edge, %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit, %bb.c, %bb.a
+  %.0 = phi i1 [ true, %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit ], [ true, %.split ], [ false, %bb.a ], [ true, %bb.c ], [ true, %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit._crit_edge ], [ true, %bb.f ], [ %i.aa, %.sink.split ]
   ret i1 %.0
 }
 

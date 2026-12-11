@@ -205,9 +205,9 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 2224 ; 8 uses
   %i.c = load i64, ptr %i.b, align 8, !tbaa !214
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 976 ; 11 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 30
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 34
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 30 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 34 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 7264 ; 5 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 4792 ; 8 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 472
@@ -224,9 +224,19 @@ bb.a:
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 4832 ; 4 uses
   %i.v = load ptr, ptr %i.d, align 8, !tbaa !215
   %.not3383 = icmp eq ptr %i.v, null
-  br i1 %.not3383, label %.lr.ph84, label %.critedge
+  %1 = load i8, ptr %i.e, align 2, !range !182
+  %2 = trunc nuw i8 %1 to i1
+  %or.cond = select i1 %.not3383, i1 %2, i1 false
+  %or.cond.not = xor i1 %or.cond, true
+  %3 = load i8, ptr %i.f, align 8, !range !182
+  %4 = trunc nuw i8 %3 to i1
+  %or.cond93 = select i1 %or.cond.not, i1 true, i1 %4
+  %5 = load i8, ptr %i.g, align 2, !range !182
+  %6 = trunc nuw i8 %5 to i1
+  %or.cond96 = select i1 %or.cond93, i1 true, i1 %6
+  br i1 %or.cond96, label %.critedge, label %bb.d
 
-.lr.ph84:                                         ; preds = %bb.a, %.loopexit
+.lr.ph84:                                         ; preds = %.loopexit
   %i.w = load i8, ptr %i.e, align 2, !tbaa !181, !range !182, !noundef !179
   %i.x = trunc nuw i8 %i.w to i1
   br i1 %i.x, label %bb.b, label %.critedge
@@ -241,7 +251,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ab = trunc nuw i8 %i.aa to i1
   br i1 %i.ab, label %.critedge, label %bb.d
 
-bb.d:                                             ; preds = %bb.c
+bb.d:                                             ; preds = %bb.a, %bb.c
   tail call void @_ZN7CaDiCaL8Internal18notify_assignmentsEv(ptr noundef nonnull align 8 dereferenceable(7296) %0)
   %i.ac = load ptr, ptr %i.h, align 8, !tbaa !186
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 424

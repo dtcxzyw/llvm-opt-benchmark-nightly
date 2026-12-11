@@ -205,10 +205,10 @@ bb.f:                                             ; preds = %bb.e
   %i.ai = sub i64 %i.ac, %i.af                    ; 2 uses
   %.not.i3 = icmp ugt i64 %i.ai, 4
   %.pre71.pre = load <2 x i64>, ptr %0, align 64, !tbaa !18, !alias.scope !124 ; 2 uses
-  %.phi.trans.insert76.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
   br i1 %.not.i3, label %..thread_crit_edge, label %.preheader33
 
 ..thread_crit_edge:                               ; preds = %bb.f
+  %.phi.trans.insert76.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 48
   %.phi.trans.insert72.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.pre73.pre = load <2 x i64>, ptr %.phi.trans.insert72.phi.trans.insert, align 16, !tbaa !18, !alias.scope !128
   %.phi.trans.insert74.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -219,18 +219,19 @@ bb.f:                                             ; preds = %bb.e
 .preheader33:                                     ; preds = %bb.f
   %i.aj = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.ae ; 4 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %0, i64 16) ]
+  %3 = load <2 x i64>, ptr %i.aj, align 1, !tbaa !18, !alias.scope !127, !noalias !129
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %.phi.trans.insert61 = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %i.ak = load <2 x i64>, ptr %i.aj, align 1, !tbaa !18, !alias.scope !127, !noalias !129
-  %i.al = getelementptr inbounds nuw i8, ptr %i.aj, i64 16
-  %3 = load <2 x i64>, ptr %i.al, align 1, !tbaa !18, !alias.scope !127, !noalias !129
+  %.phi.trans.insert61 = getelementptr inbounds nuw i8, ptr %i.aj, i64 16
+  %i.ak = load <2 x i64>, ptr %.phi.trans.insert61, align 1, !tbaa !18, !alias.scope !127, !noalias !129
+  %i.al = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %4 = getelementptr inbounds nuw i8, ptr %i.aj, i64 32
   %5 = load <2 x i64>, ptr %4, align 1, !tbaa !18, !alias.scope !127, !noalias !129
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.am = getelementptr inbounds nuw i8, ptr %i.aj, i64 48
   %i.an = load <2 x i64>, ptr %i.am, align 1, !tbaa !18, !alias.scope !127, !noalias !129
   %.phi.trans.insert.promoted = load <2 x i64>, ptr %.phi.trans.insert, align 16
-  %.phi.trans.insert61.promoted = load <2 x i64>, ptr %.phi.trans.insert61, align 32
-  %.phi.trans.insert63.promoted = load <2 x i64>, ptr %.phi.trans.insert76.phi.trans.insert, align 16
+  %.phi.trans.insert61.promoted = load <2 x i64>, ptr %i.al, align 32
+  %.phi.trans.insert63.promoted = load <2 x i64>, ptr %6, align 16
   br label %bb.g
 
 bb.g:                                             ; preds = %.preheader33, %XXH3_accumulate_sse2.exit47.i9
@@ -326,7 +327,7 @@ XXH3_accumulate_sse2.exit47.i9:                   ; preds = %XXH3_accumulate_512
   %i.cz = phi <2 x i64> [ %.pre65, %bb.g ], [ %i.bh, %XXH3_accumulate_512_sse2.exit.i23 ] ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !129)
   %i.da = lshr <2 x i64> %i.cz, splat (i64 47)
-  %i.db = xor <2 x i64> %i.ak, %i.da
+  %i.db = xor <2 x i64> %3, %i.da
   %i.dc = xor <2 x i64> %i.db, %i.cz              ; 2 uses
   %i.dd = bitcast <2 x i64> %i.dc to <4 x i32>
   %i.de = shufflevector <4 x i32> %i.dd, <4 x i32> poison, <4 x i32> <i32 1, i32 0, i32 3, i32 0>
@@ -336,7 +337,7 @@ XXH3_accumulate_sse2.exit47.i9:                   ; preds = %XXH3_accumulate_512
   %i.di = mul <2 x i64> %i.df, splat (i64 -7046029290881679360)
   %i.dj = add <2 x i64> %i.di, %i.dh              ; 3 uses
   %i.dk = lshr <2 x i64> %i.cy, splat (i64 47)
-  %i.dl = xor <2 x i64> %3, %i.dk
+  %i.dl = xor <2 x i64> %i.ak, %i.dk
   %i.dm = xor <2 x i64> %i.dl, %i.cy              ; 2 uses
   %i.dn = bitcast <2 x i64> %i.dm to <4 x i32>
   %i.do = shufflevector <4 x i32> %i.dn, <4 x i32> poison, <4 x i32> <i32 1, i32 0, i32 3, i32 0>
@@ -373,8 +374,8 @@ XXH3_accumulate_sse2.exit47.i9:                   ; preds = %XXH3_accumulate_512
 
 bb.h:                                             ; preds = %XXH3_accumulate_sse2.exit47.i9
   store <2 x i64> %i.dt, ptr %.phi.trans.insert, align 16, !tbaa !18, !alias.scope !124
-  store <2 x i64> %i.ed, ptr %.phi.trans.insert61, align 32, !tbaa !18, !alias.scope !124
-  store <2 x i64> %i.en, ptr %.phi.trans.insert76.phi.trans.insert, align 16, !tbaa !18, !alias.scope !124
+  store <2 x i64> %i.ed, ptr %i.al, align 32, !tbaa !18, !alias.scope !124
+  store <2 x i64> %i.en, ptr %6, align 16, !tbaa !18, !alias.scope !124
   store <2 x i64> %i.dj, ptr %0, align 64, !tbaa !18, !alias.scope !132
   store i64 0, ptr %i.aa, align 8, !tbaa !24, !alias.scope !125
   %.not45.i16 = icmp eq i64 %i.eq, 0
@@ -514,19 +515,19 @@ bb.j:                                             ; preds = %bb.i
   %i.ht = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.ho ; 4 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %0, i64 16) ]
   %.pre85.pre = load <2 x i64>, ptr %0, align 64, !tbaa !18, !alias.scope !134
-  %.phi.trans.insert79 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %.phi.trans.insert81 = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %.phi.trans.insert83 = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  %i.hu = load <2 x i64>, ptr %i.ht, align 1, !tbaa !18, !alias.scope !137, !noalias !138
-  %i.hv = getelementptr inbounds nuw i8, ptr %i.ht, i64 16
-  %6 = load <2 x i64>, ptr %i.hv, align 1, !tbaa !18, !alias.scope !137, !noalias !138
-  %7 = getelementptr inbounds nuw i8, ptr %i.ht, i64 32
-  %8 = load <2 x i64>, ptr %7, align 1, !tbaa !18, !alias.scope !137, !noalias !138
+  %7 = load <2 x i64>, ptr %i.ht, align 1, !tbaa !18, !alias.scope !137, !noalias !138
+  %.phi.trans.insert81 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %.phi.trans.insert83 = getelementptr inbounds nuw i8, ptr %i.ht, i64 16
+  %i.hu = load <2 x i64>, ptr %.phi.trans.insert83, align 1, !tbaa !18, !alias.scope !137, !noalias !138
+  %i.hv = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %i.ht, i64 32
+  %9 = load <2 x i64>, ptr %8, align 1, !tbaa !18, !alias.scope !137, !noalias !138
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.hw = getelementptr inbounds nuw i8, ptr %i.ht, i64 48
   %i.hx = load <2 x i64>, ptr %i.hw, align 1, !tbaa !18, !alias.scope !137, !noalias !138
-  %.phi.trans.insert79.promoted = load <2 x i64>, ptr %.phi.trans.insert79, align 16
-  %.phi.trans.insert81.promoted = load <2 x i64>, ptr %.phi.trans.insert81, align 32
-  %.phi.trans.insert83.promoted = load <2 x i64>, ptr %.phi.trans.insert83, align 16
+  %.phi.trans.insert79.promoted = load <2 x i64>, ptr %.phi.trans.insert81, align 16
+  %.phi.trans.insert81.promoted = load <2 x i64>, ptr %i.hv, align 32
+  %.phi.trans.insert83.promoted = load <2 x i64>, ptr %10, align 16
   br label %bb.k
 
 bb.k:                                             ; preds = %.preheader32, %XXH3_accumulate_sse2.exit47.i
@@ -622,7 +623,7 @@ XXH3_accumulate_sse2.exit47.i:                    ; preds = %XXH3_accumulate_512
   %i.kj = phi <2 x i64> [ %.pre85, %bb.k ], [ %i.ir, %XXH3_accumulate_512_sse2.exit.i ] ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !138)
   %i.kk = lshr <2 x i64> %i.kj, splat (i64 47)
-  %i.kl = xor <2 x i64> %i.hu, %i.kk
+  %i.kl = xor <2 x i64> %7, %i.kk
   %i.km = xor <2 x i64> %i.kl, %i.kj              ; 2 uses
   %i.kn = bitcast <2 x i64> %i.km to <4 x i32>
   %i.ko = shufflevector <4 x i32> %i.kn, <4 x i32> poison, <4 x i32> <i32 1, i32 0, i32 3, i32 0>
@@ -632,7 +633,7 @@ XXH3_accumulate_sse2.exit47.i:                    ; preds = %XXH3_accumulate_512
   %i.ks = mul <2 x i64> %i.kp, splat (i64 -7046029290881679360)
   %i.kt = add <2 x i64> %i.ks, %i.kr              ; 2 uses
   %i.ku = lshr <2 x i64> %i.ki, splat (i64 47)
-  %i.kv = xor <2 x i64> %6, %i.ku
+  %i.kv = xor <2 x i64> %i.hu, %i.ku
   %i.kw = xor <2 x i64> %i.kv, %i.ki              ; 2 uses
   %i.kx = bitcast <2 x i64> %i.kw to <4 x i32>
   %i.ky = shufflevector <4 x i32> %i.kx, <4 x i32> poison, <4 x i32> <i32 1, i32 0, i32 3, i32 0>
@@ -642,7 +643,7 @@ XXH3_accumulate_sse2.exit47.i:                    ; preds = %XXH3_accumulate_512
   %i.lc = mul <2 x i64> %i.kz, splat (i64 -7046029290881679360)
   %i.ld = add <2 x i64> %i.lc, %i.lb              ; 2 uses
   %i.le = lshr <2 x i64> %i.kh, splat (i64 47)
-  %i.lf = xor <2 x i64> %8, %i.le
+  %i.lf = xor <2 x i64> %9, %i.le
   %i.lg = xor <2 x i64> %i.lf, %i.kh              ; 2 uses
   %i.lh = bitcast <2 x i64> %i.lg to <4 x i32>
   %i.li = shufflevector <4 x i32> %i.lh, <4 x i32> poison, <4 x i32> <i32 1, i32 0, i32 3, i32 0>
@@ -668,9 +669,9 @@ XXH3_accumulate_sse2.exit47.i:                    ; preds = %XXH3_accumulate_512
   br i1 %.not44.i, label %bb.l, label %bb.k, !llvm.loop !6
 
 bb.l:                                             ; preds = %XXH3_accumulate_sse2.exit47.i
-  store <2 x i64> %i.ld, ptr %.phi.trans.insert79, align 16, !tbaa !18, !alias.scope !134
-  store <2 x i64> %i.ln, ptr %.phi.trans.insert81, align 32, !tbaa !18, !alias.scope !134
-  store <2 x i64> %i.lx, ptr %.phi.trans.insert83, align 16, !tbaa !18, !alias.scope !134
+  store <2 x i64> %i.ld, ptr %.phi.trans.insert81, align 16, !tbaa !18, !alias.scope !134
+  store <2 x i64> %i.ln, ptr %i.hv, align 32, !tbaa !18, !alias.scope !134
+  store <2 x i64> %i.lx, ptr %10, align 16, !tbaa !18, !alias.scope !134
   store <2 x i64> %i.kt, ptr %0, align 64, !tbaa !18, !alias.scope !141
   store i64 0, ptr %i.hk, align 8, !tbaa !24, !alias.scope !135
   br label %bb.m
