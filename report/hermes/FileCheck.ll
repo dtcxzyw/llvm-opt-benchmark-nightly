@@ -202,7 +202,7 @@ bb.a:
   %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %15 = alloca %"class.llvh::Twine", align 8      ; 6 uses
   %16 = alloca %"class.llvh::FileCheckPattern", align 8 ; 16 uses
-  %17 = alloca %"class.std::vector.41", align 8   ; 19 uses
+  %17 = alloca %"class.std::vector.41", align 16  ; 19 uses
   %18 = alloca %"class.llvh::StringRef", align 8  ; 18 uses
   %19 = alloca %"class.llvh::Twine", align 8      ; 7 uses
   %20 = alloca %"class.llvh::Twine", align 8      ; 7 uses
@@ -279,7 +279,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit61.lr.
   %i.an = ptrtoint ptr %.pre to i64
   %i.ao = ptrtoint ptr %.pre344 to i64
   %i.ap = sub i64 %i.an, %i.ao                    ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %17, i8 0, i64 24, i1 false), !tbaa !174
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %17, i8 0, i64 24, i1 false), !tbaa !174
   %.not.i.i.i.i = icmp eq ptr %.pre, %.pre344
   br i1 %.not.i.i.i.i, label %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i.thread, label %bb.b
 
@@ -296,20 +296,20 @@ _ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i.thread: ; 
   %.ph429 = phi ptr [ %i.i, %._crit_edge.thread ], [ %i.am, %._crit_edge ]
   %i.as = getelementptr inbounds nuw i8, ptr %17, i64 8
   %i.at = getelementptr inbounds nuw i8, ptr %17, i64 16 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %17, i8 0, i64 16, i1 false), !tbaa !174
-  store ptr null, ptr %i.at, align 8, !tbaa !180
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %17, i8 0, i64 16, i1 false), !tbaa !174
+  store ptr null, ptr %i.at, align 16, !tbaa !180
   br label %_ZNSt6vectorIN4llvh16FileCheckPatternESaIS1_EEC2ERKS3_.exit
 
 _ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i: ; preds = %bb.b
   %i.au = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ap) #23 ; 5 uses
   %.pre345 = load ptr, ptr %9, align 8, !tbaa !174 ; 2 uses
   %.pre346 = load ptr, ptr %i.am, align 8, !tbaa !174 ; 2 uses
-  store ptr %i.au, ptr %17, align 8, !tbaa !178
+  store ptr %i.au, ptr %17, align 16, !tbaa !178
   %i.av = getelementptr inbounds nuw i8, ptr %17, i64 8 ; 3 uses
   store ptr %i.au, ptr %i.av, align 8, !tbaa !177
   %i.aw = getelementptr inbounds nuw i8, ptr %i.au, i64 %i.ap
   %i.ax = getelementptr inbounds nuw i8, ptr %17, i64 16 ; 3 uses
-  store ptr %i.aw, ptr %i.ax, align 8, !tbaa !180
+  store ptr %i.aw, ptr %i.ax, align 16, !tbaa !180
   %.not7.i.i.i.i.i = icmp eq ptr %.pre345, %.pre346
   br i1 %.not7.i.i.i.i.i, label %_ZNSt6vectorIN4llvh16FileCheckPatternESaIS1_EEC2ERKS3_.exit, label %.lr.ph.i.i.i.i.i
 
@@ -324,7 +324,7 @@ _ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i: ; preds =
 
 _ZNSt6vectorIN4llvh16FileCheckPatternESaIS1_EEC2ERKS3_.exit: ; preds = %.lr.ph.i.i.i.i.i, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i.thread, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i
   %i.ba = phi ptr [ %i.ax, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i ], [ %i.at, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i.thread ], [ %i.ax, %.lr.ph.i.i.i.i.i ] ; 6 uses
-  %i.bb = phi ptr [ %i.av, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i ], [ %i.as, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i.thread ], [ %i.av, %.lr.ph.i.i.i.i.i ] ; 10 uses
+  %i.bb = phi ptr [ %i.av, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i ], [ %i.as, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i.thread ], [ %i.av, %.lr.ph.i.i.i.i.i ] ; 8 uses
   %i.bc = phi ptr [ %i.am, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i ], [ %.ph429, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i.thread ], [ %i.am, %.lr.ph.i.i.i.i.i ]
   %.0.lcssa.i.i.i.i.i = phi ptr [ %i.au, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i ], [ null, %_ZNSt12_Vector_baseIN4llvh16FileCheckPatternESaIS1_EEC2EmRKS2_.exit.i.thread ], [ %i.az, %.lr.ph.i.i.i.i.i ]
   store ptr %.0.lcssa.i.i.i.i.i, ptr %i.bb, align 8, !tbaa !177
@@ -727,20 +727,18 @@ bb.al:                                            ; preds = %bb.aj
 _ZNSt6vectorIN4llvh15FileCheckStringESaIS1_EE12emplace_backIJRNS0_16FileCheckPatternERNS0_9StringRefERNS0_5SMLocEEEERS1_DpOT_.exit: ; preds = %bb.ak, %bb.al
   %i.pn = phi ptr [ %i.pm, %bb.ak ], [ %.pre350, %bb.al ] ; 3 uses
   %i.po = getelementptr inbounds i8, ptr %i.pn, i64 -24 ; 2 uses
-  %i.pp = load ptr, ptr %17, align 8, !tbaa !178
-  %i.pq = load ptr, ptr %i.bb, align 8, !tbaa !177
-  %37 = load ptr, ptr %i.ba, align 8, !tbaa !180
-  %i.pr = load ptr, ptr %i.po, align 8, !tbaa !178
-  store ptr %i.pr, ptr %17, align 8, !tbaa !178
-  %i.ps = getelementptr inbounds i8, ptr %i.pn, i64 -16 ; 2 uses
-  %i.pt = load ptr, ptr %i.ps, align 8, !tbaa !177
-  store ptr %i.pt, ptr %i.bb, align 8, !tbaa !177
-  %38 = getelementptr inbounds i8, ptr %i.pn, i64 -8 ; 2 uses
-  %39 = load ptr, ptr %38, align 8, !tbaa !180
-  store ptr %39, ptr %i.ba, align 8, !tbaa !180
-  store ptr %i.pp, ptr %i.po, align 8, !tbaa !178
-  store ptr %i.pq, ptr %i.ps, align 8, !tbaa !177
-  store ptr %37, ptr %38, align 8, !tbaa !180
+  %i.pp = load ptr, ptr %i.ba, align 8, !tbaa !180
+  %i.pq = load ptr, ptr %i.po, align 8, !tbaa !178
+  %37 = getelementptr inbounds i8, ptr %i.pn, i64 -16
+  %i.pr = load ptr, ptr %37, align 8, !tbaa !177
+  %i.ps = getelementptr inbounds i8, ptr %i.pn, i64 -8 ; 2 uses
+  %i.pt = load ptr, ptr %i.ps, align 8, !tbaa !180
+  store ptr %i.pt, ptr %i.ba, align 8, !tbaa !180
+  %38 = load <2 x ptr>, ptr %17, align 16, !tbaa !174
+  store ptr %i.pq, ptr %17, align 16, !tbaa !178
+  store ptr %i.pr, ptr %i.bb, align 8, !tbaa !177
+  store <2 x ptr> %38, ptr %i.po, align 8, !tbaa !174
+  store ptr %i.pp, ptr %i.ps, align 8, !tbaa !180
   %i.pu = call noundef nonnull align 8 dereferenceable(24) ptr @_ZNSt6vectorIN4llvh16FileCheckPatternESaIS1_EEaSERKS3_(ptr noundef nonnull align 8 dereferenceable(24) %17, ptr noundef nonnull align 8 dereferenceable(24) %9) ; 0 uses
   br label %_ZNSt6vectorIN4llvh16FileCheckPatternESaIS1_EE9push_backERKS1_.exit
 
@@ -773,7 +771,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 .thread306:                                       ; preds = %_ZL23FindFirstMatchingPrefixRN4llvh5RegexERNS_9StringRefERjRNS_5Check13FileCheckTypeE.exit.jt0, %_ZL23FindFirstMatchingPrefixRN4llvh5RegexERNS_9StringRefERjRNS_5Check13FileCheckTypeE.exit.jt1, %_ZL23FindFirstMatchingPrefixRN4llvh5RegexERNS_9StringRefERjRNS_5Check13FileCheckTypeE.exit.jt7, %_ZL23FindFirstMatchingPrefixRN4llvh5RegexERNS_9StringRefERjRNS_5Check13FileCheckTypeE.exit.jt5, %_ZL23FindFirstMatchingPrefixRN4llvh5RegexERNS_9StringRefERjRNS_5Check13FileCheckTypeE.exit.jt3, %_ZL23FindFirstMatchingPrefixRN4llvh5RegexERNS_9StringRefERjRNS_5Check13FileCheckTypeE.exit.thread
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #18
-  %i.qf = load ptr, ptr %17, align 8, !tbaa !174
+  %i.qf = load ptr, ptr %17, align 16, !tbaa !174
   %i.qg = load ptr, ptr %i.bb, align 8, !tbaa !174
   %i.qh = icmp eq ptr %i.qf, %i.qg
   br i1 %i.qh, label %.thread306._crit_edge, label %bb.an
@@ -891,20 +889,18 @@ _ZN4llvh16FileCheckPatternD2Ev.exit150:           ; preds = %_ZNSt6vectorISt4pai
   call void @llvm.lifetime.end.p0(ptr nonnull %35) #18
   %i.ru = load ptr, ptr %i.qw, align 8, !tbaa !364 ; 4 uses
   %i.rv = getelementptr inbounds i8, ptr %i.ru, i64 -24 ; 2 uses
-  %i.rw = load ptr, ptr %17, align 8, !tbaa !178
-  %i.rx = load ptr, ptr %i.bb, align 8, !tbaa !177
-  %40 = load ptr, ptr %i.ba, align 8, !tbaa !180
-  %i.ry = load ptr, ptr %i.rv, align 8, !tbaa !178
-  store ptr %i.ry, ptr %17, align 8, !tbaa !178
-  %i.rz = getelementptr inbounds i8, ptr %i.ru, i64 -16 ; 2 uses
-  %i.sa = load ptr, ptr %i.rz, align 8, !tbaa !177
-  store ptr %i.sa, ptr %i.bb, align 8, !tbaa !177
-  %41 = getelementptr inbounds i8, ptr %i.ru, i64 -8 ; 2 uses
-  %42 = load ptr, ptr %41, align 8, !tbaa !180
-  store ptr %42, ptr %i.ba, align 8, !tbaa !180
-  store ptr %i.rw, ptr %i.rv, align 8, !tbaa !178
-  store ptr %i.rx, ptr %i.rz, align 8, !tbaa !177
-  store ptr %40, ptr %41, align 8, !tbaa !180
+  %i.rw = load ptr, ptr %i.ba, align 8, !tbaa !180
+  %i.rx = load ptr, ptr %i.rv, align 8, !tbaa !178
+  %39 = getelementptr inbounds i8, ptr %i.ru, i64 -16
+  %i.ry = load ptr, ptr %39, align 8, !tbaa !177
+  %i.rz = getelementptr inbounds i8, ptr %i.ru, i64 -8 ; 2 uses
+  %i.sa = load ptr, ptr %i.rz, align 8, !tbaa !180
+  store ptr %i.sa, ptr %i.ba, align 8, !tbaa !180
+  %40 = load <2 x ptr>, ptr %17, align 16, !tbaa !174
+  store ptr %i.rx, ptr %17, align 16, !tbaa !178
+  store ptr %i.ry, ptr %i.bb, align 8, !tbaa !177
+  store <2 x ptr> %40, ptr %i.rv, align 8, !tbaa !174
+  store ptr %i.rw, ptr %i.rz, align 8, !tbaa !180
   br label %bb.ar
 
 bb.ar:                                            ; preds = %.thread306._crit_edge, %_ZN4llvh16FileCheckPatternD2Ev.exit150
@@ -1109,7 +1105,7 @@ bb.bi:                                            ; preds = %._crit_edge323
 
 _ZN4llvh11raw_ostreamlsEc.exit:                   ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i140, %bb.bi, %bb.bh, %.thread309, %bb.ar
   %.4 = phi i1 [ true, %bb.bi ], [ true, %.thread309 ], [ false, %bb.ar ], [ true, %bb.bh ], [ true, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i140 ]
-  %i.vu = load ptr, ptr %17, align 8, !tbaa !178  ; 3 uses
+  %i.vu = load ptr, ptr %17, align 16, !tbaa !178 ; 3 uses
   %i.vv = load ptr, ptr %i.bb, align 8, !tbaa !177 ; 2 uses
   %.not4.i.i.i = icmp eq ptr %i.vu, %i.vv
   br i1 %.not4.i.i.i, label %_ZSt8_DestroyIPN4llvh16FileCheckPatternEEvT_S3_.exit.i, label %.lr.ph.i.i.i
@@ -1153,7 +1149,7 @@ _ZSt8_DestroyIN4llvh16FileCheckPatternEEvPT_.exit.i.i.i: ; preds = %_ZNSt6vector
   br i1 %.not.i.i.i170, label %_ZSt8_DestroyIPN4llvh16FileCheckPatternEEvT_S3_.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !2
 
 _ZSt8_DestroyIPN4llvh16FileCheckPatternEEvT_S3_.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyIN4llvh16FileCheckPatternEEvPT_.exit.i.i.i
-  %.pr.i = load ptr, ptr %17, align 8, !tbaa !178
+  %.pr.i = load ptr, ptr %17, align 16, !tbaa !178
   br label %_ZSt8_DestroyIPN4llvh16FileCheckPatternEEvT_S3_.exit.i
 
 _ZSt8_DestroyIPN4llvh16FileCheckPatternEEvT_S3_.exit.i: ; preds = %_ZSt8_DestroyIPN4llvh16FileCheckPatternEEvT_S3_.exitthread-pre-split.i, %_ZN4llvh11raw_ostreamlsEc.exit

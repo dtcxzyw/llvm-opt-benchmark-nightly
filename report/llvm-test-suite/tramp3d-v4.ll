@@ -205,7 +205,7 @@ bb.a:
   %17 = alloca %class.Interval.108, align 4       ; 9 uses
   %18 = alloca %struct.OpAssign, align 1          ; 3 uses
   %19 = alloca %class.Interval.108, align 4       ; 3 uses
-  %20 = alloca %class.Interval.108, align 16      ; 6 uses
+  %20 = alloca %class.Interval.108, align 16      ; 5 uses
   %21 = alloca %struct.CombineDomainOpt, align 1  ; 3 uses
   %22 = alloca %struct.OpSubtractAssign, align 1  ; 3 uses
   %23 = alloca %class.Interval.108, align 4       ; 9 uses
@@ -608,7 +608,7 @@ _ZNK5FieldI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12C
   store i32 %.sink7.i.i.i202, ptr %i.cau, align 4, !tbaa !161, !alias.scope !8491
   %i.cav = getelementptr inbounds nuw i8, ptr %119, i64 16
   store i32 %.sink6.i.i.i205, ptr %i.cav, align 16, !tbaa !161, !alias.scope !8491
-  %i.caw = getelementptr inbounds nuw i8, ptr %119, i64 20 ; 3 uses
+  %i.caw = getelementptr inbounds nuw i8, ptr %119, i64 20
   store i32 %.sink.i.i.i203, ptr %i.caw, align 4, !tbaa !161, !alias.scope !8489
   br i1 %12, label %bb.du, label %bb.ds
 
@@ -633,7 +633,7 @@ _ZNK5FieldI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12C
   store i32 %i.cbj, ptr %i.cbh, align 16, !tbaa !161, !alias.scope !8489
   %i.cbk = getelementptr inbounds nuw i8, ptr %3, i64 108
   %i.cbl = load i32, ptr %i.cbk, align 4, !tbaa !161, !noalias !8489 ; 3 uses
-  %i.cbm = getelementptr inbounds nuw i8, ptr %119, i64 20 ; 2 uses
+  %i.cbm = getelementptr inbounds nuw i8, ptr %119, i64 20
   store i32 %i.cbl, ptr %i.cbm, align 4, !tbaa !161, !alias.scope !8489
   br i1 %12, label %bb.du, label %.thread
 
@@ -667,7 +667,6 @@ bb.dt:                                            ; preds = %bb.ds
   br label %_ZdvI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12CartesianTagLi3EEEd10MultiPatchI7GridTag6RemoteI5BrickEES5_dSB_EN15MakeFieldReturnI10BinaryNodeI8OpDivideN10CreateLeafI5FieldIT_T0_T1_EE6Leaf_tENSF_ISG_IT2_T3_T4_EE6Leaf_tEEE12Expression_tERKSK_RKSQ_.exit
 
 _ZdvI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12CartesianTagLi3EEEd10MultiPatchI7GridTag6RemoteI5BrickEES5_dSB_EN15MakeFieldReturnI10BinaryNodeI8OpDivideN10CreateLeafI5FieldIT_T0_T1_EE6Leaf_tENSF_ISG_IT2_T3_T4_EE6Leaf_tEEE12Expression_tERKSK_RKSQ_.exit: ; preds = %.thread, %bb.ds, %bb.dt
-  %127 = phi ptr [ %i.caw, %bb.ds ], [ %i.caw, %bb.dt ], [ %i.cbm, %.thread ]
   %.sink.i.i32.i.i.i.i.i.i.i.i210 = phi i32 [ %i.caq, %bb.ds ], [ %i.cca, %bb.dt ], [ %i.cbl, %.thread ]
   %.sroa.515.028.i.i.i.i.i.i.i.i211 = phi i32 [ %i.bzw, %bb.ds ], [ %i.cbu, %bb.dt ], [ %i.caz, %.thread ]
   %.sroa.11.024.i.i.i.i.i.i.i.i212 = phi i32 [ %i.car, %bb.ds ], [ %i.cbx, %bb.dt ], [ %i.cbf, %.thread ]
@@ -699,14 +698,11 @@ _ZdvI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12Cartesi
   call void @llvm.experimental.noalias.scope.decl(metadata !8503)
   call void @llvm.experimental.noalias.scope.decl(metadata !8504)
   %i.ccj = getelementptr inbounds nuw i8, ptr %119, i64 16
-  %128 = load i32, ptr %i.ccj, align 16, !tbaa !161, !noalias !8505
-  %129 = load i32, ptr %127, align 4, !tbaa !161, !noalias !8505
   %i.cck = load <4 x i32>, ptr %119, align 16, !tbaa !161, !noalias !8505
   store <4 x i32> %i.cck, ptr %20, align 16, !tbaa !161, !alias.scope !8506, !noalias !8500
   %i.ccl = getelementptr inbounds nuw i8, ptr %20, i64 16
-  store i32 %128, ptr %i.ccl, align 16, !tbaa !161, !alias.scope !8506, !noalias !8500
-  %130 = getelementptr inbounds nuw i8, ptr %20, i64 20
-  store i32 %129, ptr %130, align 4, !tbaa !161, !alias.scope !8506, !noalias !8500
+  %127 = load <2 x i32>, ptr %i.ccj, align 16, !tbaa !161, !noalias !8505
+  store <2 x i32> %127, ptr %i.ccl, align 16, !tbaa !161, !alias.scope !8506, !noalias !8500
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #47, !noalias !8502
   call void @_ZN11FieldEngineI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12CartesianTagLi3EEEd14MultiPatchViewI7GridTag6RemoteI5BrickELi3EEEC2Id10MultiPatchIS7_SA_EEERKS_IS5_T_T0_ERK8IntervalILi3EE(ptr noundef nonnull align 8 dereferenceable(144) %122, ptr noundef nonnull align 8 dereferenceable(144) %3, ptr noundef nonnull align 4 dereferenceable(24) %20)
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #47, !noalias !8500
@@ -884,7 +880,7 @@ bb.a:
   %17 = alloca %class.Interval.108, align 4       ; 9 uses
   %18 = alloca %struct.OpAssign, align 1          ; 3 uses
   %19 = alloca %class.Interval.108, align 4       ; 3 uses
-  %20 = alloca %class.Interval.108, align 16      ; 6 uses
+  %20 = alloca %class.Interval.108, align 16      ; 5 uses
   %21 = alloca %struct.CombineDomainOpt, align 1  ; 3 uses
   %22 = alloca %struct.OpSubtractAssign, align 1  ; 3 uses
   %23 = alloca %class.Interval.108, align 4       ; 9 uses
@@ -1287,7 +1283,7 @@ _ZNK5FieldI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12C
   store i32 %.sink7.i.i.i202, ptr %i.ccf, align 4, !tbaa !161, !alias.scope !9085
   %i.ccg = getelementptr inbounds nuw i8, ptr %119, i64 16
   store i32 %.sink6.i.i.i205, ptr %i.ccg, align 16, !tbaa !161, !alias.scope !9085
-  %i.cch = getelementptr inbounds nuw i8, ptr %119, i64 20 ; 3 uses
+  %i.cch = getelementptr inbounds nuw i8, ptr %119, i64 20
   store i32 %.sink.i.i.i203, ptr %i.cch, align 4, !tbaa !161, !alias.scope !9083
   br i1 %12, label %bb.du, label %bb.ds
 
@@ -1312,7 +1308,7 @@ _ZNK5FieldI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12C
   store i32 %i.ccu, ptr %i.ccs, align 16, !tbaa !161, !alias.scope !9083
   %i.ccv = getelementptr inbounds nuw i8, ptr %3, i64 108
   %i.ccw = load i32, ptr %i.ccv, align 4, !tbaa !161, !noalias !9083 ; 3 uses
-  %i.ccx = getelementptr inbounds nuw i8, ptr %119, i64 20 ; 2 uses
+  %i.ccx = getelementptr inbounds nuw i8, ptr %119, i64 20
   store i32 %i.ccw, ptr %i.ccx, align 4, !tbaa !161, !alias.scope !9083
   br i1 %12, label %bb.du, label %.thread
 
@@ -1346,7 +1342,6 @@ bb.dt:                                            ; preds = %bb.ds
   br label %_ZdvI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12CartesianTagLi3EEEd10MultiPatchI7GridTag6RemoteI5BrickEES5_dSB_EN15MakeFieldReturnI10BinaryNodeI8OpDivideN10CreateLeafI5FieldIT_T0_T1_EE6Leaf_tENSF_ISG_IT2_T3_T4_EE6Leaf_tEEE12Expression_tERKSK_RKSQ_.exit
 
 _ZdvI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12CartesianTagLi3EEEd10MultiPatchI7GridTag6RemoteI5BrickEES5_dSB_EN15MakeFieldReturnI10BinaryNodeI8OpDivideN10CreateLeafI5FieldIT_T0_T1_EE6Leaf_tENSF_ISG_IT2_T3_T4_EE6Leaf_tEEE12Expression_tERKSK_RKSQ_.exit: ; preds = %.thread, %bb.ds, %bb.dt
-  %127 = phi ptr [ %i.cch, %bb.ds ], [ %i.cch, %bb.dt ], [ %i.ccx, %.thread ]
   %.sink.i.i32.i.i.i.i.i.i.i.i210 = phi i32 [ %i.ccb, %bb.ds ], [ %i.cdl, %bb.dt ], [ %i.ccw, %.thread ]
   %.sroa.515.028.i.i.i.i.i.i.i.i211 = phi i32 [ %i.cbh, %bb.ds ], [ %i.cdf, %bb.dt ], [ %i.cck, %.thread ]
   %.sroa.11.024.i.i.i.i.i.i.i.i212 = phi i32 [ %i.ccc, %bb.ds ], [ %i.cdi, %bb.dt ], [ %i.ccq, %.thread ]
@@ -1378,14 +1373,11 @@ _ZdvI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12Cartesi
   call void @llvm.experimental.noalias.scope.decl(metadata !9097)
   call void @llvm.experimental.noalias.scope.decl(metadata !9098)
   %i.cdu = getelementptr inbounds nuw i8, ptr %119, i64 16
-  %128 = load i32, ptr %i.cdu, align 16, !tbaa !161, !noalias !9099
-  %129 = load i32, ptr %127, align 4, !tbaa !161, !noalias !9099
   %i.cdv = load <4 x i32>, ptr %119, align 16, !tbaa !161, !noalias !9099
   store <4 x i32> %i.cdv, ptr %20, align 16, !tbaa !161, !alias.scope !9100, !noalias !9094
   %i.cdw = getelementptr inbounds nuw i8, ptr %20, i64 16
-  store i32 %128, ptr %i.cdw, align 16, !tbaa !161, !alias.scope !9100, !noalias !9094
-  %130 = getelementptr inbounds nuw i8, ptr %20, i64 20
-  store i32 %129, ptr %130, align 4, !tbaa !161, !alias.scope !9100, !noalias !9094
+  %127 = load <2 x i32>, ptr %i.cdu, align 16, !tbaa !161, !noalias !9099
+  store <2 x i32> %127, ptr %i.cdw, align 16, !tbaa !161, !alias.scope !9100, !noalias !9094
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #47, !noalias !9096
   call void @_ZN11FieldEngineI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12CartesianTagLi3EEEd14MultiPatchViewI7GridTag6RemoteI5BrickELi3EEEC2Id10MultiPatchIS7_SA_EEERKS_IS5_T_T0_ERK8IntervalILi3EE(ptr noundef nonnull align 8 dereferenceable(144) %122, ptr noundef nonnull align 8 dereferenceable(144) %3, ptr noundef nonnull align 4 dereferenceable(24) %20)
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #47, !noalias !9094
@@ -1563,7 +1555,7 @@ bb.a:
   %16 = alloca %class.Interval.108, align 4       ; 9 uses
   %17 = alloca %struct.OpAssign, align 1          ; 3 uses
   %18 = alloca %class.Interval.108, align 4       ; 3 uses
-  %19 = alloca %class.Interval.108, align 16      ; 6 uses
+  %19 = alloca %class.Interval.108, align 16      ; 5 uses
   %20 = alloca %struct.CombineDomainOpt, align 1  ; 3 uses
   %21 = alloca %struct.MultiArg2, align 8         ; 6 uses
   %22 = alloca %struct.EvaluateLocLoop.739, align 4 ; 9 uses
@@ -1966,7 +1958,7 @@ _ZNK5FieldI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12C
   store i32 %.sink7.i.i.i186, ptr %i.buz, align 4, !tbaa !161, !alias.scope !9608
   %i.bva = getelementptr inbounds nuw i8, ptr %112, i64 16
   store i32 %.sink6.i.i.i189, ptr %i.bva, align 16, !tbaa !161, !alias.scope !9608
-  %i.bvb = getelementptr inbounds nuw i8, ptr %112, i64 20 ; 3 uses
+  %i.bvb = getelementptr inbounds nuw i8, ptr %112, i64 20
   store i32 %.sink.i.i.i187, ptr %i.bvb, align 4, !tbaa !161, !alias.scope !9606
   br i1 %11, label %bb.dg, label %bb.de
 
@@ -1991,7 +1983,7 @@ _ZNK5FieldI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12C
   store i32 %i.bvo, ptr %i.bvm, align 16, !tbaa !161, !alias.scope !9606
   %i.bvp = getelementptr inbounds nuw i8, ptr %3, i64 108
   %i.bvq = load i32, ptr %i.bvp, align 4, !tbaa !161, !noalias !9606 ; 3 uses
-  %i.bvr = getelementptr inbounds nuw i8, ptr %112, i64 20 ; 2 uses
+  %i.bvr = getelementptr inbounds nuw i8, ptr %112, i64 20
   store i32 %i.bvq, ptr %i.bvr, align 4, !tbaa !161, !alias.scope !9606
   br i1 %11, label %bb.dg, label %.thread
 
@@ -2025,7 +2017,6 @@ bb.df:                                            ; preds = %bb.de
   br label %_ZdvI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12CartesianTagLi3EEEd10MultiPatchI7GridTag6RemoteI5BrickEES5_dSB_EN15MakeFieldReturnI10BinaryNodeI8OpDivideN10CreateLeafI5FieldIT_T0_T1_EE6Leaf_tENSF_ISG_IT2_T3_T4_EE6Leaf_tEEE12Expression_tERKSK_RKSQ_.exit
 
 _ZdvI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12CartesianTagLi3EEEd10MultiPatchI7GridTag6RemoteI5BrickEES5_dSB_EN15MakeFieldReturnI10BinaryNodeI8OpDivideN10CreateLeafI5FieldIT_T0_T1_EE6Leaf_tENSF_ISG_IT2_T3_T4_EE6Leaf_tEEE12Expression_tERKSK_RKSQ_.exit: ; preds = %.thread, %bb.de, %bb.df
-  %120 = phi ptr [ %i.bvb, %bb.de ], [ %i.bvb, %bb.df ], [ %i.bvr, %.thread ]
   %.sink.i.i32.i.i.i.i.i.i.i.i194 = phi i32 [ %i.buv, %bb.de ], [ %i.bwf, %bb.df ], [ %i.bvq, %.thread ]
   %.sroa.515.028.i.i.i.i.i.i.i.i195 = phi i32 [ %i.bub, %bb.de ], [ %i.bvz, %bb.df ], [ %i.bve, %.thread ]
   %.sroa.11.024.i.i.i.i.i.i.i.i196 = phi i32 [ %i.buw, %bb.de ], [ %i.bwc, %bb.df ], [ %i.bvk, %.thread ]
@@ -2057,14 +2048,11 @@ _ZdvI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12Cartesi
   call void @llvm.experimental.noalias.scope.decl(metadata !9620)
   call void @llvm.experimental.noalias.scope.decl(metadata !9621)
   %i.bwo = getelementptr inbounds nuw i8, ptr %112, i64 16
-  %121 = load i32, ptr %i.bwo, align 16, !tbaa !161, !noalias !9622
-  %122 = load i32, ptr %120, align 4, !tbaa !161, !noalias !9622
   %i.bwp = load <4 x i32>, ptr %112, align 16, !tbaa !161, !noalias !9622
   store <4 x i32> %i.bwp, ptr %19, align 16, !tbaa !161, !alias.scope !9623, !noalias !9617
   %i.bwq = getelementptr inbounds nuw i8, ptr %19, i64 16
-  store i32 %121, ptr %i.bwq, align 16, !tbaa !161, !alias.scope !9623, !noalias !9617
-  %123 = getelementptr inbounds nuw i8, ptr %19, i64 20
-  store i32 %122, ptr %123, align 4, !tbaa !161, !alias.scope !9623, !noalias !9617
+  %120 = load <2 x i32>, ptr %i.bwo, align 16, !tbaa !161, !noalias !9622
+  store <2 x i32> %120, ptr %i.bwq, align 16, !tbaa !161, !alias.scope !9623, !noalias !9617
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #47, !noalias !9619
   call void @_ZN11FieldEngineI22UniformRectilinearMeshI10MeshTraitsILi3Ed21UniformRectilinearTag12CartesianTagLi3EEEd14MultiPatchViewI7GridTag6RemoteI5BrickELi3EEEC2Id10MultiPatchIS7_SA_EEERKS_IS5_T_T0_ERK8IntervalILi3EE(ptr noundef nonnull align 8 dereferenceable(144) %115, ptr noundef nonnull align 8 dereferenceable(144) %3, ptr noundef nonnull align 4 dereferenceable(24) %19)
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #47, !noalias !9617

@@ -205,17 +205,15 @@ bb.at:                                            ; preds = %.thread167, %bb.ar
   %i.gh = phi ptr [ %i.ah, %.thread167 ], [ %i.gg, %bb.ar ] ; 4 uses
   %i.gi = phi ptr [ %i.ag, %.thread167 ], [ %i.gf, %bb.ar ] ; 5 uses
   %i.gj = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
-  %3 = load ptr, ptr %i.gi, align 8, !noalias !26105, !nonnull !82, !align !83, !noundef !82
-  store ptr %3, ptr %i.gj, align 8, !noalias !26105
-  %i.gk = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %i.gl = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %4 = load ptr, ptr %i.gl, align 8, !noalias !26105, !nonnull !82, !align !83, !noundef !82 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %6 = load i64, ptr %5, align 8, !noalias !26105, !noundef !82 ; 2 uses
-  store ptr %4, ptr %i.gk, align 8, !noalias !26105
+  %i.gk = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %i.gl = getelementptr inbounds nuw i8, ptr %1, i64 56
+  %3 = load i64, ptr %i.gl, align 8, !noalias !26105, !noundef !82 ; 2 uses
+  %4 = load ptr, ptr %i.gk, align 8, !noalias !26105, !nonnull !82, !align !83, !noundef !82 ; 2 uses
+  %5 = load <2 x ptr>, ptr %i.gi, align 8, !noalias !26105
+  store <2 x ptr> %5, ptr %i.gj, align 8, !noalias !26105
   %i.gm = getelementptr inbounds nuw i8, ptr %1, i64 80
-  store i64 %6, ptr %i.gm, align 8, !noalias !26105
-  %i.gn = icmp eq i64 %6, 0
+  store i64 %3, ptr %i.gm, align 8, !noalias !26105
+  %i.gn = icmp eq i64 %3, 0
   br i1 %i.gn, label %bb.au, label %bb.av, !prof !81
 
 bb.au:                                            ; preds = %bb.at

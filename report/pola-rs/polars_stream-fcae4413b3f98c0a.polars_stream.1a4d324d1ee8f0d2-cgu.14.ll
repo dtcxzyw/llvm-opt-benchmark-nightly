@@ -203,7 +203,7 @@ bb.ac:                                            ; preds = %._crit_edge, %.thre
   store i8 0, ptr %i.cu, align 8, !dbg !74877, !noalias !74687
   store i8 1, ptr %i.cs, align 2, !dbg !74877, !noalias !74687
   store ptr %i.cp, ptr %i.cr, align 8, !dbg !74877, !noalias !74687
-  %i.cv = getelementptr inbounds nuw i8, ptr %1, i64 136, !dbg !74877 ; 2 uses
+  %i.cv = getelementptr inbounds nuw i8, ptr %1, i64 136, !dbg !74877
   store ptr %i.co, ptr %i.cv, align 8, !dbg !74877, !noalias !74687
   %i.cw = getelementptr inbounds nuw i8, ptr %1, i64 184, !dbg !74878 ; 3 uses
   store ptr %i.cn, ptr %i.cw, align 8, !dbg !74878, !noalias !74687
@@ -239,13 +239,10 @@ bb.ag:                                            ; preds = %bb.fg, %bb.af
 
 bb.ah:                                            ; preds = %bb.af
   store i8 0, ptr %i.cs, align 2, !dbg !74885, !noalias !74687
-  %3 = load ptr, ptr %i.cr, align 8, !dbg !74885, !noalias !74687, !nonnull !3782, !noundef !3782
-  %4 = load ptr, ptr %i.cv, align 8, !dbg !74885, !noalias !74687, !nonnull !3782, !align !3971, !noundef !3782
   %i.di = getelementptr inbounds nuw i8, ptr %1, i64 192, !dbg !74885 ; 4 uses
   %i.dj = getelementptr inbounds nuw i8, ptr %1, i64 216, !dbg !74886 ; 3 uses
-  store ptr %3, ptr %i.dj, align 8, !dbg !74886, !alias.scope !74694, !noalias !74687
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 224, !dbg !74886
-  store ptr %4, ptr %5, align 8, !dbg !74886, !alias.scope !74694, !noalias !74687
+  %3 = load <2 x ptr>, ptr %i.cr, align 8, !dbg !74885, !noalias !74687
+  store <2 x ptr> %3, ptr %i.dj, align 8, !dbg !74886, !alias.scope !74694, !noalias !74687
   store i64 0, ptr %i.di, align 8, !dbg !74886, !alias.scope !74694, !noalias !74687
   store i8 1, ptr %i.ct, align 1, !dbg !74887, !noalias !74687
   tail call void @llvm.experimental.noalias.scope.decl(metadata !74695), !dbg !74888

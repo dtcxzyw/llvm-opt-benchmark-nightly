@@ -205,7 +205,7 @@ bb.a:
   %i.al = alloca [88 x i8], align 8               ; 6 uses
   %i.am = alloca [288 x i8], align 8              ; 20 uses
   %i.an = alloca [288 x i8], align 8              ; 6 uses
-  %i.ao = alloca [288 x i8], align 8              ; 8 uses
+  %i.ao = alloca [288 x i8], align 16             ; 7 uses
   %i.ap = alloca [288 x i8], align 8              ; 7 uses
   %i.aq = alloca [288 x i8], align 8              ; 6 uses
   %i.ar = alloca [80 x i8], align 8               ; 12 uses
@@ -608,9 +608,7 @@ bb.hs:                                            ; preds = %.thread676, %bb.hr
   store <4 x i8> splat (i8 1), ptr %i.vx, align 2, !noalias !19145
   %i.wm = getelementptr inbounds nuw i8, ptr %1, i64 1208
   %i.wn = getelementptr inbounds nuw i8, ptr %1, i64 1112
-  %3 = load i64, ptr %i.vu, align 16, !range !48, !noalias !19145, !noundef !38 ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 520
-  %5 = load i64, ptr %4, align 8, !noalias !19145 ; 2 uses
+  %3 = load <2 x i64>, ptr %i.vu, align 16, !noalias !19145 ; 2 uses
   %i.wo = getelementptr inbounds nuw i8, ptr %1, i64 1216 ; 3 uses
   %i.wp = load <2 x ptr>, ptr %i.wn, align 8, !noalias !19145
   store <2 x ptr> %i.wp, ptr %i.wm, align 8, !noalias !19145
@@ -804,9 +802,7 @@ bb.ig:                                            ; preds = %bb.id, %bb.ic
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %.sroa.1137.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(48) %i.cn, i64 48, i1 false), !noalias !19145
   %i.yl = getelementptr inbounds nuw i8, ptr %1, i64 880 ; 2 uses
   %i.ym = getelementptr inbounds nuw i8, ptr %1, i64 896
-  store i64 %3, ptr %i.ym, align 16, !noalias !19145
-  %.sroa.834.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 904
-  store i64 %5, ptr %.sroa.834.0..sroa_idx.i, align 8, !noalias !19145
+  store <2 x i64> %3, ptr %i.ym, align 16, !noalias !19145
   %.sroa.935.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 912
   store ptr %i.wc, ptr %.sroa.935.0..sroa_idx.i, align 16, !noalias !19145
   %.sroa.1036.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 920
@@ -934,9 +930,7 @@ bb.in:                                            ; preds = %bb.hr
   %.phi.trans.insert576 = getelementptr inbounds nuw i8, ptr %1, i64 976
   %.pre577 = load ptr, ptr %.phi.trans.insert576, align 16, !noalias !19162
   %.phi.trans.insert578 = getelementptr inbounds nuw i8, ptr %1, i64 896
-  %.pre579 = load i64, ptr %.phi.trans.insert578, align 16, !range !48, !noalias !19162
-  %.phi.trans.insert580 = getelementptr inbounds nuw i8, ptr %1, i64 904
-  %.pre581 = load i64, ptr %.phi.trans.insert580, align 8, !noalias !19162
+  %4 = load <2 x i64>, ptr %.phi.trans.insert578, align 16, !noalias !19162
   %.phi.trans.insert582 = getelementptr inbounds nuw i8, ptr %1, i64 984
   %.pre583 = load ptr, ptr %.phi.trans.insert582, align 8, !noalias !19162
   %.phi.trans.insert584 = getelementptr inbounds nuw i8, ptr %1, i64 992
@@ -965,12 +959,11 @@ bb.ip:                                            ; preds = %._crit_edge, %.thre
   %.sroa.10.1698 = phi i64 [ %.sroa.10.1699, %.thread.i ], [ undef, %._crit_edge ] ; 10 uses
   %i.zk = phi ptr [ %.sroa.0.0.i112, %.thread.i ], [ %.pre585, %._crit_edge ] ; 2 uses
   %i.zl = phi ptr [ %i.wo, %.thread.i ], [ %.pre583, %._crit_edge ] ; 2 uses
-  %6 = phi i64 [ %5, %.thread.i ], [ %.pre581, %._crit_edge ]
-  %7 = phi i64 [ %3, %.thread.i ], [ %.pre579, %._crit_edge ]
   %i.zm = phi ptr [ %i.yl, %.thread.i ], [ %.pre577, %._crit_edge ] ; 2 uses
   %i.zn = phi ptr [ %i.we, %.thread.i ], [ %.pre575, %._crit_edge ] ; 3 uses
   %i.zo = phi ptr [ %i.wc, %.thread.i ], [ %.pre573, %._crit_edge ] ; 4 uses
   %i.zp = phi ptr [ %.sroa.15.0..sroa_idx.i, %.thread.i ], [ %.phi.trans.insert.i, %._crit_edge ] ; 3 uses
+  %5 = phi <2 x i64> [ %3, %.thread.i ], [ %4, %._crit_edge ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cc), !noalias !19162
   %i.zq = getelementptr inbounds nuw i8, ptr %1, i64 928
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.cc, ptr noundef nonnull align 16 dereferenceable(48) %i.zq, i64 48, i1 false), !noalias !19162
@@ -1373,7 +1366,6 @@ bb.jz:                                            ; preds = %bb.jx
   %i.adn = getelementptr inbounds nuw i8, ptr %i.am, i64 16
   %i.ado = getelementptr inbounds nuw i8, ptr %i.am, i64 264
   %i.adp = getelementptr inbounds nuw i8, ptr %i.am, i64 280
-  %8 = getelementptr inbounds nuw i8, ptr %i.ao, i64 8
   %i.adq = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   br label %bb.ka
 
@@ -1776,9 +1768,8 @@ bb.os:                                            ; preds = %bb.oq
 bb.ot:                                            ; preds = %bb.os
   call void @llvm.lifetime.end.p0(ptr nonnull %i.an), !noalias !19162
   call void @llvm.experimental.noalias.scope.decl(metadata !19237)
-  store i64 %7, ptr %i.ao, align 8, !alias.scope !19238, !noalias !19162
-  store i64 %6, ptr %8, align 8, !alias.scope !19238, !noalias !19162
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(288) %i.ap, ptr noundef nonnull align 8 dereferenceable(288) %i.ao, i64 288, i1 false), !alias.scope !19239, !noalias !19162
+  store <2 x i64> %5, ptr %i.ao, align 16, !alias.scope !19238, !noalias !19162
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(288) %i.ap, ptr noundef nonnull align 16 dereferenceable(288) %i.ao, i64 288, i1 false), !alias.scope !19239, !noalias !19162
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ao), !noalias !19162
   invoke void @_RNvMNtCs2xb0BKvnu80_21datafusion_datasource16file_scan_configNtB2_21FileScanConfigBuilder5build(ptr noalias noundef nonnull sret([288 x i8]) align 8 captures(none) dereferenceable(288) %i.aq, ptr noalias noundef nonnull readonly align 8 captures(none) dereferenceable(288) %i.ap)
           to label %bb.ou unwind label %.body173.thread191.i.i, !noalias !19162

@@ -204,7 +204,7 @@ declare void @_ZN6duckdb19PartialBlockManager20RegisterPartialBlockENS_22Partial
 define void @_ZN6duckdb15FixedSizeBuffer12LoadFromDiskEv(ptr noundef nonnull align 8 dereferenceable(136) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !579 {
 bb.a:
   %1 = alloca %"class.duckdb::BufferHandle", align 8 ; 7 uses
-  %2 = alloca %"class.duckdb::shared_ptr", align 8 ; 12 uses
+  %2 = alloca %"class.duckdb::shared_ptr", align 16 ; 12 uses
   %3 = alloca %"class.duckdb::BufferHandle", align 8 ; 10 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !226, !nonnull !136, !align !137
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
@@ -216,7 +216,7 @@ bb.a:
   %i.g = load ptr, ptr %i.f, align 8
   call void %i.g(ptr dead_on_unwind nonnull writable sret(%"class.duckdb::BufferHandle") align 8 %1, ptr noundef nonnull align 8 dereferenceable(8) %i.c, ptr noundef nonnull align 8 dereferenceable(16) %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false), !tbaa !201
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %2, i8 0, i64 16, i1 false), !tbaa !201
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
   %i.h = load ptr, ptr %0, align 8, !tbaa !226, !nonnull !136, !align !137
   %i.i = load ptr, ptr %i.c, align 8, !tbaa !208
@@ -245,7 +245,7 @@ bb.d:                                             ; preds = %bb.c
   br label %_ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEC2ERKS2_.exit.i.thread
 
 _ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEC2ERKS2_.exit.i.thread: ; preds = %bb.d, %bb.b
-  store ptr %i.l, ptr %2, align 8, !tbaa !283
+  store ptr %i.l, ptr %2, align 16, !tbaa !283
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store ptr %i.n, ptr %i.s, align 8, !tbaa !203
   br label %_ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEaSERKS2_.exit
@@ -254,7 +254,7 @@ _ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEC2ERKS2_.exit.i: ; preds = %bb.c
   %i.t = atomicrmw volatile add ptr %i.o, i32 1 acq_rel, align 4 ; 0 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !203 ; 8 uses
-  store ptr %i.l, ptr %2, align 8, !tbaa !283
+  store ptr %i.l, ptr %2, align 16, !tbaa !283
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 5 uses
   store ptr %i.n, ptr %i.u, align 8, !tbaa !203
   %.not.i.i.i.i = icmp eq ptr %.pre, null
@@ -305,7 +305,7 @@ bb.j:                                             ; preds = %_ZN9__gnu_cxx27__ex
   br label %_ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEaSERKS2_.exit
 
 _ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEaSERKS2_.exit: ; preds = %_ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEC2ERKS2_.exit.i.thread, %_ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEC2ERKS2_.exit.i, %bb.f, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i, %bb.j
-  %i.ak = phi ptr [ %i.s, %_ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEC2ERKS2_.exit.i.thread ], [ %i.u, %_ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEC2ERKS2_.exit.i ], [ %i.u, %bb.f ], [ %i.u, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i ], [ %i.u, %bb.j ] ; 2 uses
+  %i.ak = phi ptr [ %i.s, %_ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEC2ERKS2_.exit.i.thread ], [ %i.u, %_ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEC2ERKS2_.exit.i ], [ %i.u, %bb.f ], [ %i.u, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i ], [ %i.u, %bb.j ]
   %i.al = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
   invoke void @_ZNK6duckdb12optional_ptrINS_10FileBufferELb1EE10CheckValidEv(ptr noundef nonnull align 8 dereferenceable(8) %i.al)
           to label %bb.k unwind label %bb.z
@@ -331,13 +331,11 @@ bb.l:                                             ; preds = %bb.k
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ao, ptr align 1 %i.aw, i64 %i.ay, i1 false)
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.ba = call noundef nonnull align 8 dereferenceable(24) ptr @_ZN6duckdb12BufferHandleaSEOS0_(ptr noundef nonnull align 8 dereferenceable(24) %i.az, ptr noundef nonnull align 8 dereferenceable(24) %3) #25 ; 0 uses
-  %4 = load ptr, ptr %2, align 8, !tbaa !282
-  %5 = load ptr, ptr %i.ak, align 8, !tbaa !203
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false), !tbaa !201
-  store ptr %4, ptr %i.d, align 8, !tbaa !283
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
-  %i.bb = load ptr, ptr %6, align 8, !tbaa !203   ; 8 uses
-  store ptr %5, ptr %6, align 8, !tbaa !203
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %5 = load <2 x ptr>, ptr %2, align 16, !tbaa !201
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %2, i8 0, i64 16, i1 false), !tbaa !201
+  %i.bb = load ptr, ptr %4, align 8, !tbaa !203   ; 8 uses
+  store <2 x ptr> %5, ptr %i.d, align 8, !tbaa !201
   %.not.i.i.i.i7 = icmp eq ptr %i.bb, null
   br i1 %.not.i.i.i.i7, label %_ZN6duckdb10shared_ptrINS_11BlockHandleELb1EEaSEOS2_.exit, label %bb.m
 

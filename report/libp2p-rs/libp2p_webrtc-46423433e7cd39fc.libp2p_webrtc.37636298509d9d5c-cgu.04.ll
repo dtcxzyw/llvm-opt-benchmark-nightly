@@ -202,7 +202,7 @@ bb.afu:                                           ; preds = %bb.a
   ]
 
 bb.afv:                                           ; preds = %bb.afz, %bb.afw
-  %i.cwb = phi ptr [ %3, %bb.afw ], [ %.pre.i422, %bb.afz ] ; 5 uses
+  %i.cwb = phi ptr [ %i.cwl, %bb.afw ], [ %.pre.i422, %bb.afz ] ; 5 uses
   %i.cwc = getelementptr inbounds nuw i8, ptr %i.cwb, i64 933
   %i.cwd = load i8, ptr %i.cwc, align 1, !range !34, !noalias !2698, !noundef !22
   %i.cwe = trunc nuw i8 %i.cwd to i1
@@ -213,14 +213,12 @@ bb.afv:                                           ; preds = %bb.afz, %bb.afw
 
 bb.afw:                                           ; preds = %.thread1339, %bb.afu
   %i.cwh = phi ptr [ %i.ip, %.thread1339 ], [ %i.cwa, %bb.afu ] ; 10 uses
-  %i.cwi = phi ptr [ %i.io, %.thread1339 ], [ %i.cvz, %bb.afu ] ; 11 uses
+  %i.cwi = phi ptr [ %i.io, %.thread1339 ], [ %i.cvz, %bb.afu ] ; 12 uses
   %i.cwj = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 9 uses
-  %3 = load ptr, ptr %i.cwi, align 8, !noalias !2697, !nonnull !22, !align !21, !noundef !22 ; 3 uses
-  store ptr %3, ptr %i.cwj, align 8, !noalias !2697
-  %i.cwk = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 5 uses
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %i.cwl = load ptr, ptr %4, align 8, !noalias !2697, !nonnull !22, !align !21, !noundef !22
-  store ptr %i.cwl, ptr %i.cwk, align 8, !noalias !2697, !captures !48
+  %i.cwk = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 4 uses
+  %3 = load <2 x ptr>, ptr %i.cwi, align 8, !noalias !2697
+  %i.cwl = load ptr, ptr %i.cwi, align 8, !noalias !2697, !nonnull !22, !align !21, !noundef !22 ; 2 uses
+  store <2 x ptr> %3, ptr %i.cwj, align 8, !noalias !2697
   %i.cwm = load atomic i64, ptr @_RNvCscIBp6mpAwK8_3log20MAX_LOG_LEVEL_FILTER monotonic, align 8, !noalias !2697 ; 2 uses
   %i.cwn = icmp ult i64 %i.cwm, 6
   call void @llvm.assume(i1 %i.cwn)
@@ -236,7 +234,7 @@ bb.afx:                                           ; preds = %bb.afy
 
 bb.afy:                                           ; preds = %bb.afw
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !noalias !2697
-  store ptr %3, ptr %i.r, align 8, !noalias !2697
+  store ptr %i.cwl, ptr %i.r, align 8, !noalias !2697
   %.sroa.5.0..sroa_idx.i421 = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   store ptr @_RNvXsq_NtCsexYYUdYSQU6_5alloc6stringNtB5_6StringNtNtCskKLDkoKarTP_4core3fmt7Display3fmt, ptr %.sroa.5.0..sroa_idx.i421, align 8, !noalias !2697
   %i.cwq = getelementptr inbounds nuw i8, ptr %i.r, i64 16

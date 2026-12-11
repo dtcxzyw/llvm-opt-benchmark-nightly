@@ -205,9 +205,9 @@ bb.h:                                             ; preds = %bb.g, %bb.c
 
 _ZL21dsv4_build_full_sinfoPK14llama_kv_cache.exit: ; preds = %_ZNSt6vectorIjSaIjEE6resizeEmRKj.exit.i, %_ZN14llama_kv_cache9slot_info6resizeEm.exit.i.thread
   %i.az = phi ptr [ %i.ad, %_ZN14llama_kv_cache9slot_info6resizeEm.exit.i.thread ], [ %i.z, %_ZNSt6vectorIjSaIjEE6resizeEmRKj.exit.i ] ; 4 uses
-  %i.ba = phi ptr [ %i.ae, %_ZN14llama_kv_cache9slot_info6resizeEm.exit.i.thread ], [ %i.aa, %_ZNSt6vectorIjSaIjEE6resizeEmRKj.exit.i ] ; 2 uses
+  %i.ba = phi ptr [ %i.ae, %_ZN14llama_kv_cache9slot_info6resizeEm.exit.i.thread ], [ %i.aa, %_ZNSt6vectorIjSaIjEE6resizeEmRKj.exit.i ]
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 3 uses
-  %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !237 ; 8 uses
+  %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !237 ; 7 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !238
   %.not.i.i = icmp eq ptr %i.bc, %i.be
@@ -225,11 +225,8 @@ _ZSt8_DestroyIPSt6vectorIjSaIjEES2_EvT_S4_RSaIT0_E.exit.i.i.thread: ; preds = %_
   store ptr %i.bk, ptr %i.bi, align 8, !tbaa !221
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, i8 0, i64 24, i1 false), !tbaa !34
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bc, i64 32
-  %3 = load ptr, ptr %i.az, align 8, !tbaa !247
-  store ptr %3, ptr %i.bl, align 8, !tbaa !247
-  %4 = getelementptr inbounds nuw i8, ptr %i.bc, i64 40
-  %5 = load ptr, ptr %i.ba, align 8, !tbaa !248
-  store ptr %5, ptr %4, align 8, !tbaa !248
+  %3 = load <2 x ptr>, ptr %i.az, align 8, !tbaa !250
+  store <2 x ptr> %3, ptr %i.bl, align 8, !tbaa !250
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bc, i64 48
   %i.bn = getelementptr inbounds nuw i8, ptr %2, i64 48
   %i.bo = load ptr, ptr %i.bn, align 8, !tbaa !249

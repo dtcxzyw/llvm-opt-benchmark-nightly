@@ -202,17 +202,12 @@ bb.lo:                                            ; preds = %.thread589, %bb.ln
   %i.aew = phi ptr [ %i.aet, %.thread589 ], [ %i.aev, %bb.ln ] ; 5 uses
   %i.aex = phi ptr [ %i.aes, %.thread589 ], [ %i.aeu, %bb.ln ] ; 6 uses
   %i.aey = getelementptr inbounds nuw i8, ptr %0, i64 424 ; 2 uses
-  %2 = load ptr, ptr %i.aex, align 8, !noalias !2531, !nonnull !9, !noundef !9
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 384
-  %4 = load ptr, ptr %3, align 8, !noalias !2531, !nonnull !9, !noundef !9
-  %i.aez = getelementptr inbounds nuw i8, ptr %0, i64 440
+  %2 = load <2 x ptr>, ptr %i.aex, align 8, !noalias !2531
+  store <2 x ptr> %2, ptr %i.aey, align 8, !noalias !2531
+  %i.aez = getelementptr inbounds nuw i8, ptr %0, i64 440 ; 2 uses
   %i.afa = getelementptr inbounds nuw i8, ptr %0, i64 392
   %i.afb = load <2 x ptr>, ptr %i.afa, align 8, !noalias !2531
-  %5 = insertelement <4 x ptr> poison, ptr %2, i64 0
-  %6 = insertelement <4 x ptr> %5, ptr %4, i64 1
-  %7 = shufflevector <2 x ptr> %i.afb, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %8 = shufflevector <4 x ptr> %6, <4 x ptr> %7, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %8, ptr %i.aey, align 8, !noalias !2531
+  store <2 x ptr> %i.afb, ptr %i.aez, align 8, !noalias !2531
   %i.afc = getelementptr inbounds nuw i8, ptr %0, i64 456
   %i.afd = getelementptr inbounds nuw i8, ptr %0, i64 408
   %i.afe = load <2 x ptr>, ptr %i.afd, align 8, !noalias !2531

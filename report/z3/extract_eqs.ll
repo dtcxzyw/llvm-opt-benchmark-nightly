@@ -205,7 +205,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit.thread: ; preds = %bb.j
   store ptr %i.z, ptr %i.bl, align 8, !tbaa !109
   %i.bm = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
   store ptr null, ptr %i.bm, align 8, !tbaa !105
-  %i.bn = getelementptr inbounds nuw i8, ptr %7, i64 24 ; 2 uses
+  %i.bn = getelementptr inbounds nuw i8, ptr %7, i64 24
   store ptr %i.bj, ptr %i.bn, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i
 
@@ -217,14 +217,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i:        ; preds = %bb.j
   store ptr %i.z, ptr %i.bq, align 8, !tbaa !109
   %i.br = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
   store ptr %i.bh, ptr %i.br, align 8, !tbaa !105
-  %i.bs = getelementptr inbounds nuw i8, ptr %7, i64 24 ; 2 uses
+  %i.bs = getelementptr inbounds nuw i8, ptr %7, i64 24
   store ptr %i.bj, ptr %i.bs, align 8, !tbaa !20
   %i.bt = add i32 %i.bp, 2
   store i32 %i.bt, ptr %i.bo, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i:   ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i
-  %11 = phi ptr [ %i.bn, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit.thread ], [ %i.bs, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i ]
   %i.bu = phi ptr [ %i.bm, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit.thread ], [ %i.br, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i ] ; 2 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %7, i64 32
   store ptr %4, ptr %i.bv, align 8, !tbaa !95
@@ -253,6 +252,8 @@ bb.k:                                             ; preds = %_ZN3euf12dependent_
   %i.cg = getelementptr inbounds i8, ptr %i.cc, i64 -8
   %i.ch = load i32, ptr %i.cg, align 4, !tbaa !16
   %i.ci = icmp eq i32 %i.cf, %i.ch
+  %11 = insertelement <2 x ptr> poison, ptr %i.bh, i64 0
+  %12 = insertelement <2 x ptr> %11, ptr %i.bj, i64 1
   br i1 %i.ci, label %bb.l, label %_ZN3euf12dependent_eqD2Ev.exit
 
 bb.l:                                             ; preds = %bb.k, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit
@@ -263,22 +264,18 @@ bb.l:                                             ; preds = %bb.k, %_ZN3euf12dep
   %.pre.i = load ptr, ptr %5, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i = getelementptr inbounds i8, ptr %.pre.i, i64 -4
   %.pre2.i = load i32, ptr %.phi.trans.insert.i, align 4, !tbaa !16
-  %.pre = load ptr, ptr %i.bu, align 8, !tbaa !105
-  %.pre61 = load ptr, ptr %11, align 8, !tbaa !124
+  %13 = load <2 x ptr>, ptr %i.bu, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit
 
 _ZN3euf12dependent_eqD2Ev.exit:                   ; preds = %.noexc, %bb.k
-  %12 = phi ptr [ %.pre61, %.noexc ], [ %i.bj, %bb.k ]
-  %13 = phi ptr [ %.pre, %.noexc ], [ %i.bh, %bb.k ]
   %i.cj = phi i32 [ %.pre2.i, %.noexc ], [ %i.cf, %bb.k ]
   %i.ck = phi ptr [ %.pre.i, %.noexc ], [ %i.cc, %bb.k ]
+  %14 = phi <2 x ptr> [ %13, %.noexc ], [ %12, %bb.k ]
   %i.cl = zext i32 %i.cj to i64
-  %i.cm = getelementptr inbounds nuw [48 x i8], ptr %i.ck, i64 %i.cl ; 5 uses
+  %i.cm = getelementptr inbounds nuw [48 x i8], ptr %i.ck, i64 %i.cl ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.cm, ptr noundef nonnull align 8 dereferenceable(48) %7, i64 16, i1 false)
-  %14 = getelementptr inbounds nuw i8, ptr %i.cm, i64 16
-  store ptr %13, ptr %14, align 8, !tbaa !105
-  %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 24
-  store ptr %12, ptr %i.cn, align 8, !tbaa !20
+  %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 16
+  store <2 x ptr> %14, ptr %i.cn, align 8, !tbaa !123
   store ptr null, ptr %i.bu, align 8, !tbaa !105
   %i.co = getelementptr inbounds nuw i8, ptr %i.cm, i64 32
   store ptr %4, ptr %i.co, align 8, !tbaa !95
@@ -681,7 +678,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit.thread: ; preds = %_Z17is_uninte
   store ptr %i.x, ptr %i.ax, align 8, !tbaa !109
   %i.ay = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
   store ptr null, ptr %i.ay, align 8, !tbaa !105
-  %i.az = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
+  %i.az = getelementptr inbounds nuw i8, ptr %3, i64 24
   store ptr %i.av, ptr %i.az, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i
 
@@ -693,14 +690,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i:        ; preds = %_Z17is_uninterp_con
   store ptr %i.x, ptr %i.bc, align 8, !tbaa !109
   %i.bd = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
   store ptr %i.z, ptr %i.bd, align 8, !tbaa !105
-  %i.be = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
+  %i.be = getelementptr inbounds nuw i8, ptr %3, i64 24
   store ptr %i.av, ptr %i.be, align 8, !tbaa !20
   %i.bf = add i32 %i.bb, 2
   store i32 %i.bf, ptr %i.ba, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i:   ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i
-  %29 = phi ptr [ %i.az, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit.thread ], [ %i.be, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i ]
   %i.bg = phi ptr [ %i.ay, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit.thread ], [ %i.bd, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i ] ; 2 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %3, i64 32
   store ptr %i.c, ptr %i.bh, align 8, !tbaa !95
@@ -729,6 +725,8 @@ bb.j:                                             ; preds = %_ZN3euf12dependent_
   %i.bs = getelementptr inbounds i8, ptr %i.bo, i64 -8
   %i.bt = load i32, ptr %i.bs, align 4, !tbaa !16
   %i.bu = icmp eq i32 %i.br, %i.bt
+  %29 = insertelement <2 x ptr> poison, ptr %i.z, i64 0
+  %30 = insertelement <2 x ptr> %29, ptr %i.av, i64 1
   br i1 %i.bu, label %bb.k, label %_ZN3euf12dependent_eqD2Ev.exit
 
 bb.k:                                             ; preds = %bb.j, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit
@@ -739,22 +737,18 @@ bb.k:                                             ; preds = %bb.j, %_ZN3euf12dep
   %.pre.i = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i = getelementptr inbounds i8, ptr %.pre.i, i64 -4
   %.pre2.i = load i32, ptr %.phi.trans.insert.i, align 4, !tbaa !16
-  %.pre = load ptr, ptr %i.bg, align 8, !tbaa !105
-  %.pre871 = load ptr, ptr %29, align 8, !tbaa !124
+  %31 = load <2 x ptr>, ptr %i.bg, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit
 
 _ZN3euf12dependent_eqD2Ev.exit:                   ; preds = %.noexc, %bb.j
-  %30 = phi ptr [ %.pre871, %.noexc ], [ %i.av, %bb.j ]
-  %31 = phi ptr [ %.pre, %.noexc ], [ %i.z, %bb.j ]
   %i.bv = phi i32 [ %.pre2.i, %.noexc ], [ %i.br, %bb.j ]
   %i.bw = phi ptr [ %.pre.i, %.noexc ], [ %i.bo, %bb.j ]
+  %32 = phi <2 x ptr> [ %31, %.noexc ], [ %30, %bb.j ]
   %i.bx = zext i32 %i.bv to i64
-  %i.by = getelementptr inbounds nuw [48 x i8], ptr %i.bw, i64 %i.bx ; 5 uses
+  %i.by = getelementptr inbounds nuw [48 x i8], ptr %i.bw, i64 %i.bx ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.by, ptr noundef nonnull align 8 dereferenceable(48) %3, i64 16, i1 false)
-  %32 = getelementptr inbounds nuw i8, ptr %i.by, i64 16
-  store ptr %31, ptr %32, align 8, !tbaa !105
-  %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 24
-  store ptr %30, ptr %i.bz, align 8, !tbaa !20
+  %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 16
+  store <2 x ptr> %32, ptr %i.bz, align 8, !tbaa !123
   store ptr null, ptr %i.bg, align 8, !tbaa !105
   %i.ca = getelementptr inbounds nuw i8, ptr %i.by, i64 32
   store ptr %i.c, ptr %i.ca, align 8, !tbaa !95
@@ -1157,7 +1151,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit158.thread: ; preds = %_ZN3euf16b
   store ptr %.0667, ptr %i.qf, align 8, !tbaa !109
   %i.qg = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 2 uses
   store ptr null, ptr %i.qg, align 8, !tbaa !105
-  %i.qh = getelementptr inbounds nuw i8, ptr %9, i64 24 ; 2 uses
+  %i.qh = getelementptr inbounds nuw i8, ptr %9, i64 24
   store ptr %i.qd, ptr %i.qh, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i161
 
@@ -1169,14 +1163,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i160:     ; preds = %_ZN3euf16basic_extr
   store ptr %.0667, ptr %i.qk, align 8, !tbaa !109
   %i.ql = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 2 uses
   store ptr %i.qc, ptr %i.ql, align 8, !tbaa !105
-  %i.qm = getelementptr inbounds nuw i8, ptr %9, i64 24 ; 2 uses
+  %i.qm = getelementptr inbounds nuw i8, ptr %9, i64 24
   store ptr %i.qd, ptr %i.qm, align 8, !tbaa !20
   %i.qn = add i32 %i.qj, 2
   store i32 %i.qn, ptr %i.qi, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i161
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i161: ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit158.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i160
-  %33 = phi ptr [ %i.qh, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit158.thread ], [ %i.qm, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i160 ]
   %i.qo = phi ptr [ %i.qg, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit158.thread ], [ %i.ql, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i160 ] ; 2 uses
   %i.qp = getelementptr inbounds nuw i8, ptr %9, i64 32
   store ptr %i.c, ptr %i.qp, align 8, !tbaa !95
@@ -1205,6 +1198,8 @@ bb.br:                                            ; preds = %_ZN3euf12dependent_
   %i.ra = getelementptr inbounds i8, ptr %i.qw, i64 -8
   %i.rb = load i32, ptr %i.ra, align 4, !tbaa !16
   %i.rc = icmp eq i32 %i.qz, %i.rb
+  %33 = insertelement <2 x ptr> poison, ptr %i.qc, i64 0
+  %34 = insertelement <2 x ptr> %33, ptr %i.qd, i64 1
   br i1 %i.rc, label %bb.bs, label %_ZN3euf12dependent_eqD2Ev.exit173
 
 bb.bs:                                            ; preds = %bb.br, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit164
@@ -1215,22 +1210,18 @@ bb.bs:                                            ; preds = %bb.br, %_ZN3euf12de
   %.pre.i165 = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i166 = getelementptr inbounds i8, ptr %.pre.i165, i64 -4
   %.pre2.i167 = load i32, ptr %.phi.trans.insert.i166, align 4, !tbaa !16
-  %.pre874 = load ptr, ptr %i.qo, align 8, !tbaa !105
-  %.pre875 = load ptr, ptr %33, align 8, !tbaa !124
+  %35 = load <2 x ptr>, ptr %i.qo, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit173
 
 _ZN3euf12dependent_eqD2Ev.exit173:                ; preds = %.noexc168, %bb.br
-  %34 = phi ptr [ %.pre875, %.noexc168 ], [ %i.qd, %bb.br ]
-  %35 = phi ptr [ %.pre874, %.noexc168 ], [ %i.qc, %bb.br ]
   %i.rd = phi i32 [ %.pre2.i167, %.noexc168 ], [ %i.qz, %bb.br ]
   %i.re = phi ptr [ %.pre.i165, %.noexc168 ], [ %i.qw, %bb.br ]
+  %36 = phi <2 x ptr> [ %35, %.noexc168 ], [ %34, %bb.br ]
   %i.rf = zext i32 %i.rd to i64
-  %i.rg = getelementptr inbounds nuw [48 x i8], ptr %i.re, i64 %i.rf ; 5 uses
+  %i.rg = getelementptr inbounds nuw [48 x i8], ptr %i.re, i64 %i.rf ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.rg, ptr noundef nonnull align 8 dereferenceable(48) %9, i64 16, i1 false)
-  %36 = getelementptr inbounds nuw i8, ptr %i.rg, i64 16
-  store ptr %35, ptr %36, align 8, !tbaa !105
-  %i.rh = getelementptr inbounds nuw i8, ptr %i.rg, i64 24
-  store ptr %34, ptr %i.rh, align 8, !tbaa !20
+  %i.rh = getelementptr inbounds nuw i8, ptr %i.rg, i64 16
+  store <2 x ptr> %36, ptr %i.rh, align 8, !tbaa !123
   store ptr null, ptr %i.qo, align 8, !tbaa !105
   %i.ri = getelementptr inbounds nuw i8, ptr %i.rg, i64 32
   store ptr %i.c, ptr %i.ri, align 8, !tbaa !95
@@ -1450,7 +1441,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit201.thread: ; preds = %_ZN3euf16b
   store ptr %.1668, ptr %i.vg, align 8, !tbaa !109
   %i.vh = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 2 uses
   store ptr null, ptr %i.vh, align 8, !tbaa !105
-  %i.vi = getelementptr inbounds nuw i8, ptr %11, i64 24 ; 2 uses
+  %i.vi = getelementptr inbounds nuw i8, ptr %11, i64 24
   store ptr %i.ve, ptr %i.vi, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i204
 
@@ -1462,14 +1453,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i203:     ; preds = %_ZN3euf16basic_extr
   store ptr %.1668, ptr %i.vl, align 8, !tbaa !109
   %i.vm = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 2 uses
   store ptr %i.vd, ptr %i.vm, align 8, !tbaa !105
-  %i.vn = getelementptr inbounds nuw i8, ptr %11, i64 24 ; 2 uses
+  %i.vn = getelementptr inbounds nuw i8, ptr %11, i64 24
   store ptr %i.ve, ptr %i.vn, align 8, !tbaa !20
   %i.vo = add i32 %i.vk, 2
   store i32 %i.vo, ptr %i.vj, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i204
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i204: ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit201.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i203
-  %37 = phi ptr [ %i.vi, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit201.thread ], [ %i.vn, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i203 ]
   %i.vp = phi ptr [ %i.vh, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit201.thread ], [ %i.vm, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i203 ] ; 2 uses
   %i.vq = getelementptr inbounds nuw i8, ptr %11, i64 32
   store ptr %i.c, ptr %i.vq, align 8, !tbaa !95
@@ -1498,6 +1488,8 @@ bb.cj:                                            ; preds = %_ZN3euf12dependent_
   %i.wb = getelementptr inbounds i8, ptr %i.vx, i64 -8
   %i.wc = load i32, ptr %i.wb, align 4, !tbaa !16
   %i.wd = icmp eq i32 %i.wa, %i.wc
+  %37 = insertelement <2 x ptr> poison, ptr %i.vd, i64 0
+  %38 = insertelement <2 x ptr> %37, ptr %i.ve, i64 1
   br i1 %i.wd, label %bb.ck, label %_ZN3euf12dependent_eqD2Ev.exit216
 
 bb.ck:                                            ; preds = %bb.cj, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit207
@@ -1508,22 +1500,18 @@ bb.ck:                                            ; preds = %bb.cj, %_ZN3euf12de
   %.pre.i208 = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i209 = getelementptr inbounds i8, ptr %.pre.i208, i64 -4
   %.pre2.i210 = load i32, ptr %.phi.trans.insert.i209, align 4, !tbaa !16
-  %.pre878 = load ptr, ptr %i.vp, align 8, !tbaa !105
-  %.pre879 = load ptr, ptr %37, align 8, !tbaa !124
+  %39 = load <2 x ptr>, ptr %i.vp, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit216
 
 _ZN3euf12dependent_eqD2Ev.exit216:                ; preds = %.noexc211, %bb.cj
-  %38 = phi ptr [ %.pre879, %.noexc211 ], [ %i.ve, %bb.cj ]
-  %39 = phi ptr [ %.pre878, %.noexc211 ], [ %i.vd, %bb.cj ]
   %i.we = phi i32 [ %.pre2.i210, %.noexc211 ], [ %i.wa, %bb.cj ]
   %i.wf = phi ptr [ %.pre.i208, %.noexc211 ], [ %i.vx, %bb.cj ]
+  %40 = phi <2 x ptr> [ %39, %.noexc211 ], [ %38, %bb.cj ]
   %i.wg = zext i32 %i.we to i64
-  %i.wh = getelementptr inbounds nuw [48 x i8], ptr %i.wf, i64 %i.wg ; 5 uses
+  %i.wh = getelementptr inbounds nuw [48 x i8], ptr %i.wf, i64 %i.wg ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.wh, ptr noundef nonnull align 8 dereferenceable(48) %11, i64 16, i1 false)
-  %40 = getelementptr inbounds nuw i8, ptr %i.wh, i64 16
-  store ptr %39, ptr %40, align 8, !tbaa !105
-  %i.wi = getelementptr inbounds nuw i8, ptr %i.wh, i64 24
-  store ptr %38, ptr %i.wi, align 8, !tbaa !20
+  %i.wi = getelementptr inbounds nuw i8, ptr %i.wh, i64 16
+  store <2 x ptr> %40, ptr %i.wi, align 8, !tbaa !123
   store ptr null, ptr %i.vp, align 8, !tbaa !105
   %i.wj = getelementptr inbounds nuw i8, ptr %i.wh, i64 32
   store ptr %i.c, ptr %i.wj, align 8, !tbaa !95
@@ -1742,7 +1730,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit244.thread: ; preds = %_ZN3euf16b
   store ptr %.2669, ptr %i.aah, align 8, !tbaa !109
   %i.aai = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 2 uses
   store ptr null, ptr %i.aai, align 8, !tbaa !105
-  %i.aaj = getelementptr inbounds nuw i8, ptr %13, i64 24 ; 2 uses
+  %i.aaj = getelementptr inbounds nuw i8, ptr %13, i64 24
   store ptr %i.aaf, ptr %i.aaj, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i247
 
@@ -1754,14 +1742,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i246:     ; preds = %_ZN3euf16basic_extr
   store ptr %.2669, ptr %i.aam, align 8, !tbaa !109
   %i.aan = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 2 uses
   store ptr %i.aae, ptr %i.aan, align 8, !tbaa !105
-  %i.aao = getelementptr inbounds nuw i8, ptr %13, i64 24 ; 2 uses
+  %i.aao = getelementptr inbounds nuw i8, ptr %13, i64 24
   store ptr %i.aaf, ptr %i.aao, align 8, !tbaa !20
   %i.aap = add i32 %i.aal, 2
   store i32 %i.aap, ptr %i.aak, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i247
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i247: ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit244.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i246
-  %41 = phi ptr [ %i.aaj, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit244.thread ], [ %i.aao, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i246 ]
   %i.aaq = phi ptr [ %i.aai, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit244.thread ], [ %i.aan, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i246 ] ; 2 uses
   %i.aar = getelementptr inbounds nuw i8, ptr %13, i64 32
   store ptr %i.c, ptr %i.aar, align 8, !tbaa !95
@@ -1790,6 +1777,8 @@ bb.db:                                            ; preds = %_ZN3euf12dependent_
   %i.abc = getelementptr inbounds i8, ptr %i.aay, i64 -8
   %i.abd = load i32, ptr %i.abc, align 4, !tbaa !16
   %i.abe = icmp eq i32 %i.abb, %i.abd
+  %41 = insertelement <2 x ptr> poison, ptr %i.aae, i64 0
+  %42 = insertelement <2 x ptr> %41, ptr %i.aaf, i64 1
   br i1 %i.abe, label %bb.dc, label %_ZN3euf12dependent_eqD2Ev.exit259
 
 bb.dc:                                            ; preds = %bb.db, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit250
@@ -1800,22 +1789,18 @@ bb.dc:                                            ; preds = %bb.db, %_ZN3euf12de
   %.pre.i251 = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i252 = getelementptr inbounds i8, ptr %.pre.i251, i64 -4
   %.pre2.i253 = load i32, ptr %.phi.trans.insert.i252, align 4, !tbaa !16
-  %.pre881 = load ptr, ptr %i.aaq, align 8, !tbaa !105
-  %.pre882 = load ptr, ptr %41, align 8, !tbaa !124
+  %43 = load <2 x ptr>, ptr %i.aaq, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit259
 
 _ZN3euf12dependent_eqD2Ev.exit259:                ; preds = %.noexc254, %bb.db
-  %42 = phi ptr [ %.pre882, %.noexc254 ], [ %i.aaf, %bb.db ]
-  %43 = phi ptr [ %.pre881, %.noexc254 ], [ %i.aae, %bb.db ]
   %i.abf = phi i32 [ %.pre2.i253, %.noexc254 ], [ %i.abb, %bb.db ]
   %i.abg = phi ptr [ %.pre.i251, %.noexc254 ], [ %i.aay, %bb.db ]
+  %44 = phi <2 x ptr> [ %43, %.noexc254 ], [ %42, %bb.db ]
   %i.abh = zext i32 %i.abf to i64
-  %i.abi = getelementptr inbounds nuw [48 x i8], ptr %i.abg, i64 %i.abh ; 5 uses
+  %i.abi = getelementptr inbounds nuw [48 x i8], ptr %i.abg, i64 %i.abh ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.abi, ptr noundef nonnull align 8 dereferenceable(48) %13, i64 16, i1 false)
-  %44 = getelementptr inbounds nuw i8, ptr %i.abi, i64 16
-  store ptr %43, ptr %44, align 8, !tbaa !105
-  %i.abj = getelementptr inbounds nuw i8, ptr %i.abi, i64 24
-  store ptr %42, ptr %i.abj, align 8, !tbaa !20
+  %i.abj = getelementptr inbounds nuw i8, ptr %i.abi, i64 16
+  store <2 x ptr> %44, ptr %i.abj, align 8, !tbaa !123
   store ptr null, ptr %i.aaq, align 8, !tbaa !105
   %i.abk = getelementptr inbounds nuw i8, ptr %i.abi, i64 32
   store ptr %i.c, ptr %i.abk, align 8, !tbaa !95
@@ -2034,7 +2019,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit287.thread: ; preds = %_ZN3euf16b
   store ptr %.3670, ptr %i.afh, align 8, !tbaa !109
   %i.afi = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 2 uses
   store ptr null, ptr %i.afi, align 8, !tbaa !105
-  %i.afj = getelementptr inbounds nuw i8, ptr %15, i64 24 ; 2 uses
+  %i.afj = getelementptr inbounds nuw i8, ptr %15, i64 24
   store ptr %i.aff, ptr %i.afj, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i290
 
@@ -2046,14 +2031,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i289:     ; preds = %_ZN3euf16basic_extr
   store ptr %.3670, ptr %i.afm, align 8, !tbaa !109
   %i.afn = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 2 uses
   store ptr %i.afe, ptr %i.afn, align 8, !tbaa !105
-  %i.afo = getelementptr inbounds nuw i8, ptr %15, i64 24 ; 2 uses
+  %i.afo = getelementptr inbounds nuw i8, ptr %15, i64 24
   store ptr %i.aff, ptr %i.afo, align 8, !tbaa !20
   %i.afp = add i32 %i.afl, 2
   store i32 %i.afp, ptr %i.afk, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i290
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i290: ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit287.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i289
-  %45 = phi ptr [ %i.afj, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit287.thread ], [ %i.afo, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i289 ]
   %i.afq = phi ptr [ %i.afi, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit287.thread ], [ %i.afn, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i289 ] ; 2 uses
   %i.afr = getelementptr inbounds nuw i8, ptr %15, i64 32
   store ptr %i.c, ptr %i.afr, align 8, !tbaa !95
@@ -2082,6 +2066,8 @@ bb.dt:                                            ; preds = %_ZN3euf12dependent_
   %i.agc = getelementptr inbounds i8, ptr %i.afy, i64 -8
   %i.agd = load i32, ptr %i.agc, align 4, !tbaa !16
   %i.age = icmp eq i32 %i.agb, %i.agd
+  %45 = insertelement <2 x ptr> poison, ptr %i.afe, i64 0
+  %46 = insertelement <2 x ptr> %45, ptr %i.aff, i64 1
   br i1 %i.age, label %bb.du, label %_ZN3euf12dependent_eqD2Ev.exit302
 
 bb.du:                                            ; preds = %bb.dt, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit293
@@ -2092,22 +2078,18 @@ bb.du:                                            ; preds = %bb.dt, %_ZN3euf12de
   %.pre.i294 = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i295 = getelementptr inbounds i8, ptr %.pre.i294, i64 -4
   %.pre2.i296 = load i32, ptr %.phi.trans.insert.i295, align 4, !tbaa !16
-  %.pre885 = load ptr, ptr %i.afq, align 8, !tbaa !105
-  %.pre886 = load ptr, ptr %45, align 8, !tbaa !124
+  %47 = load <2 x ptr>, ptr %i.afq, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit302
 
 _ZN3euf12dependent_eqD2Ev.exit302:                ; preds = %.noexc297, %bb.dt
-  %46 = phi ptr [ %.pre886, %.noexc297 ], [ %i.aff, %bb.dt ]
-  %47 = phi ptr [ %.pre885, %.noexc297 ], [ %i.afe, %bb.dt ]
   %i.agf = phi i32 [ %.pre2.i296, %.noexc297 ], [ %i.agb, %bb.dt ]
   %i.agg = phi ptr [ %.pre.i294, %.noexc297 ], [ %i.afy, %bb.dt ]
+  %48 = phi <2 x ptr> [ %47, %.noexc297 ], [ %46, %bb.dt ]
   %i.agh = zext i32 %i.agf to i64
-  %i.agi = getelementptr inbounds nuw [48 x i8], ptr %i.agg, i64 %i.agh ; 5 uses
+  %i.agi = getelementptr inbounds nuw [48 x i8], ptr %i.agg, i64 %i.agh ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.agi, ptr noundef nonnull align 8 dereferenceable(48) %15, i64 16, i1 false)
-  %48 = getelementptr inbounds nuw i8, ptr %i.agi, i64 16
-  store ptr %47, ptr %48, align 8, !tbaa !105
-  %i.agj = getelementptr inbounds nuw i8, ptr %i.agi, i64 24
-  store ptr %46, ptr %i.agj, align 8, !tbaa !20
+  %i.agj = getelementptr inbounds nuw i8, ptr %i.agi, i64 16
+  store <2 x ptr> %48, ptr %i.agj, align 8, !tbaa !123
   store ptr null, ptr %i.afq, align 8, !tbaa !105
   %i.agk = getelementptr inbounds nuw i8, ptr %i.agi, i64 32
   store ptr %i.c, ptr %i.agk, align 8, !tbaa !95
@@ -2428,7 +2410,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit342.thread: ; preds = %_ZN3euf16b
   store ptr %.0655, ptr %i.amt, align 8, !tbaa !109
   %i.amu = getelementptr inbounds nuw i8, ptr %17, i64 16 ; 2 uses
   store ptr null, ptr %i.amu, align 8, !tbaa !105
-  %i.amv = getelementptr inbounds nuw i8, ptr %17, i64 24 ; 2 uses
+  %i.amv = getelementptr inbounds nuw i8, ptr %17, i64 24
   store ptr %i.amr, ptr %i.amv, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i345
 
@@ -2440,14 +2422,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i344:     ; preds = %_ZN3euf16basic_extr
   store ptr %.0655, ptr %i.amy, align 8, !tbaa !109
   %i.amz = getelementptr inbounds nuw i8, ptr %17, i64 16 ; 2 uses
   store ptr %i.amq, ptr %i.amz, align 8, !tbaa !105
-  %i.ana = getelementptr inbounds nuw i8, ptr %17, i64 24 ; 2 uses
+  %i.ana = getelementptr inbounds nuw i8, ptr %17, i64 24
   store ptr %i.amr, ptr %i.ana, align 8, !tbaa !20
   %i.anb = add i32 %i.amx, 2
   store i32 %i.anb, ptr %i.amw, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i345
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i345: ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit342.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i344
-  %49 = phi ptr [ %i.amv, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit342.thread ], [ %i.ana, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i344 ]
   %i.anc = phi ptr [ %i.amu, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit342.thread ], [ %i.amz, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i344 ] ; 2 uses
   %i.and = getelementptr inbounds nuw i8, ptr %17, i64 32
   store ptr %i.c, ptr %i.and, align 8, !tbaa !95
@@ -2476,6 +2457,8 @@ bb.eu:                                            ; preds = %_ZN3euf12dependent_
   %i.ano = getelementptr inbounds i8, ptr %i.ank, i64 -8
   %i.anp = load i32, ptr %i.ano, align 4, !tbaa !16
   %i.anq = icmp eq i32 %i.ann, %i.anp
+  %49 = insertelement <2 x ptr> poison, ptr %i.amq, i64 0
+  %50 = insertelement <2 x ptr> %49, ptr %i.amr, i64 1
   br i1 %i.anq, label %bb.ev, label %_ZN3euf12dependent_eqD2Ev.exit357
 
 bb.ev:                                            ; preds = %bb.eu, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit348
@@ -2486,22 +2469,18 @@ bb.ev:                                            ; preds = %bb.eu, %_ZN3euf12de
   %.pre.i349 = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i350 = getelementptr inbounds i8, ptr %.pre.i349, i64 -4
   %.pre2.i351 = load i32, ptr %.phi.trans.insert.i350, align 4, !tbaa !16
-  %.pre888 = load ptr, ptr %i.anc, align 8, !tbaa !105
-  %.pre889 = load ptr, ptr %49, align 8, !tbaa !124
+  %51 = load <2 x ptr>, ptr %i.anc, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit357
 
 _ZN3euf12dependent_eqD2Ev.exit357:                ; preds = %.noexc352, %bb.eu
-  %50 = phi ptr [ %.pre889, %.noexc352 ], [ %i.amr, %bb.eu ]
-  %51 = phi ptr [ %.pre888, %.noexc352 ], [ %i.amq, %bb.eu ]
   %i.anr = phi i32 [ %.pre2.i351, %.noexc352 ], [ %i.ann, %bb.eu ]
   %i.ans = phi ptr [ %.pre.i349, %.noexc352 ], [ %i.ank, %bb.eu ]
+  %52 = phi <2 x ptr> [ %51, %.noexc352 ], [ %50, %bb.eu ]
   %i.ant = zext i32 %i.anr to i64
-  %i.anu = getelementptr inbounds nuw [48 x i8], ptr %i.ans, i64 %i.ant ; 5 uses
+  %i.anu = getelementptr inbounds nuw [48 x i8], ptr %i.ans, i64 %i.ant ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.anu, ptr noundef nonnull align 8 dereferenceable(48) %17, i64 16, i1 false)
-  %52 = getelementptr inbounds nuw i8, ptr %i.anu, i64 16
-  store ptr %51, ptr %52, align 8, !tbaa !105
-  %i.anv = getelementptr inbounds nuw i8, ptr %i.anu, i64 24
-  store ptr %50, ptr %i.anv, align 8, !tbaa !20
+  %i.anv = getelementptr inbounds nuw i8, ptr %i.anu, i64 16
+  store <2 x ptr> %52, ptr %i.anv, align 8, !tbaa !123
   store ptr null, ptr %i.anc, align 8, !tbaa !105
   %i.anw = getelementptr inbounds nuw i8, ptr %i.anu, i64 32
   store ptr %i.c, ptr %i.anw, align 8, !tbaa !95
@@ -2721,7 +2700,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit385.thread: ; preds = %_ZN3euf16b
   store ptr %.1656, ptr %i.aru, align 8, !tbaa !109
   %i.arv = getelementptr inbounds nuw i8, ptr %19, i64 16 ; 2 uses
   store ptr null, ptr %i.arv, align 8, !tbaa !105
-  %i.arw = getelementptr inbounds nuw i8, ptr %19, i64 24 ; 2 uses
+  %i.arw = getelementptr inbounds nuw i8, ptr %19, i64 24
   store ptr %i.ars, ptr %i.arw, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i388
 
@@ -2733,14 +2712,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i387:     ; preds = %_ZN3euf16basic_extr
   store ptr %.1656, ptr %i.arz, align 8, !tbaa !109
   %i.asa = getelementptr inbounds nuw i8, ptr %19, i64 16 ; 2 uses
   store ptr %i.arr, ptr %i.asa, align 8, !tbaa !105
-  %i.asb = getelementptr inbounds nuw i8, ptr %19, i64 24 ; 2 uses
+  %i.asb = getelementptr inbounds nuw i8, ptr %19, i64 24
   store ptr %i.ars, ptr %i.asb, align 8, !tbaa !20
   %i.asc = add i32 %i.ary, 2
   store i32 %i.asc, ptr %i.arx, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i388
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i388: ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit385.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i387
-  %53 = phi ptr [ %i.arw, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit385.thread ], [ %i.asb, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i387 ]
   %i.asd = phi ptr [ %i.arv, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit385.thread ], [ %i.asa, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i387 ] ; 2 uses
   %i.ase = getelementptr inbounds nuw i8, ptr %19, i64 32
   store ptr %i.c, ptr %i.ase, align 8, !tbaa !95
@@ -2769,6 +2747,8 @@ bb.fm:                                            ; preds = %_ZN3euf12dependent_
   %i.asp = getelementptr inbounds i8, ptr %i.asl, i64 -8
   %i.asq = load i32, ptr %i.asp, align 4, !tbaa !16
   %i.asr = icmp eq i32 %i.aso, %i.asq
+  %53 = insertelement <2 x ptr> poison, ptr %i.arr, i64 0
+  %54 = insertelement <2 x ptr> %53, ptr %i.ars, i64 1
   br i1 %i.asr, label %bb.fn, label %_ZN3euf12dependent_eqD2Ev.exit400
 
 bb.fn:                                            ; preds = %bb.fm, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit391
@@ -2779,22 +2759,18 @@ bb.fn:                                            ; preds = %bb.fm, %_ZN3euf12de
   %.pre.i392 = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i393 = getelementptr inbounds i8, ptr %.pre.i392, i64 -4
   %.pre2.i394 = load i32, ptr %.phi.trans.insert.i393, align 4, !tbaa !16
-  %.pre892 = load ptr, ptr %i.asd, align 8, !tbaa !105
-  %.pre893 = load ptr, ptr %53, align 8, !tbaa !124
+  %55 = load <2 x ptr>, ptr %i.asd, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit400
 
 _ZN3euf12dependent_eqD2Ev.exit400:                ; preds = %.noexc395, %bb.fm
-  %54 = phi ptr [ %.pre893, %.noexc395 ], [ %i.ars, %bb.fm ]
-  %55 = phi ptr [ %.pre892, %.noexc395 ], [ %i.arr, %bb.fm ]
   %i.ass = phi i32 [ %.pre2.i394, %.noexc395 ], [ %i.aso, %bb.fm ]
   %i.ast = phi ptr [ %.pre.i392, %.noexc395 ], [ %i.asl, %bb.fm ]
+  %56 = phi <2 x ptr> [ %55, %.noexc395 ], [ %54, %bb.fm ]
   %i.asu = zext i32 %i.ass to i64
-  %i.asv = getelementptr inbounds nuw [48 x i8], ptr %i.ast, i64 %i.asu ; 5 uses
+  %i.asv = getelementptr inbounds nuw [48 x i8], ptr %i.ast, i64 %i.asu ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.asv, ptr noundef nonnull align 8 dereferenceable(48) %19, i64 16, i1 false)
-  %56 = getelementptr inbounds nuw i8, ptr %i.asv, i64 16
-  store ptr %55, ptr %56, align 8, !tbaa !105
-  %i.asw = getelementptr inbounds nuw i8, ptr %i.asv, i64 24
-  store ptr %54, ptr %i.asw, align 8, !tbaa !20
+  %i.asw = getelementptr inbounds nuw i8, ptr %i.asv, i64 16
+  store <2 x ptr> %56, ptr %i.asw, align 8, !tbaa !123
   store ptr null, ptr %i.asd, align 8, !tbaa !105
   %i.asx = getelementptr inbounds nuw i8, ptr %i.asv, i64 32
   store ptr %i.c, ptr %i.asx, align 8, !tbaa !95
@@ -3013,7 +2989,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit428.thread: ; preds = %_ZN3euf16b
   store ptr %.2657, ptr %i.awv, align 8, !tbaa !109
   %i.aww = getelementptr inbounds nuw i8, ptr %21, i64 16 ; 2 uses
   store ptr null, ptr %i.aww, align 8, !tbaa !105
-  %i.awx = getelementptr inbounds nuw i8, ptr %21, i64 24 ; 2 uses
+  %i.awx = getelementptr inbounds nuw i8, ptr %21, i64 24
   store ptr %i.awt, ptr %i.awx, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i431
 
@@ -3025,14 +3001,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i430:     ; preds = %_ZN3euf16basic_extr
   store ptr %.2657, ptr %i.axa, align 8, !tbaa !109
   %i.axb = getelementptr inbounds nuw i8, ptr %21, i64 16 ; 2 uses
   store ptr %i.aws, ptr %i.axb, align 8, !tbaa !105
-  %i.axc = getelementptr inbounds nuw i8, ptr %21, i64 24 ; 2 uses
+  %i.axc = getelementptr inbounds nuw i8, ptr %21, i64 24
   store ptr %i.awt, ptr %i.axc, align 8, !tbaa !20
   %i.axd = add i32 %i.awz, 2
   store i32 %i.axd, ptr %i.awy, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i431
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i431: ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit428.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i430
-  %57 = phi ptr [ %i.awx, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit428.thread ], [ %i.axc, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i430 ]
   %i.axe = phi ptr [ %i.aww, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit428.thread ], [ %i.axb, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i430 ] ; 2 uses
   %i.axf = getelementptr inbounds nuw i8, ptr %21, i64 32
   store ptr %i.c, ptr %i.axf, align 8, !tbaa !95
@@ -3061,6 +3036,8 @@ bb.ge:                                            ; preds = %_ZN3euf12dependent_
   %i.axq = getelementptr inbounds i8, ptr %i.axm, i64 -8
   %i.axr = load i32, ptr %i.axq, align 4, !tbaa !16
   %i.axs = icmp eq i32 %i.axp, %i.axr
+  %57 = insertelement <2 x ptr> poison, ptr %i.aws, i64 0
+  %58 = insertelement <2 x ptr> %57, ptr %i.awt, i64 1
   br i1 %i.axs, label %bb.gf, label %_ZN3euf12dependent_eqD2Ev.exit443
 
 bb.gf:                                            ; preds = %bb.ge, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit434
@@ -3071,22 +3048,18 @@ bb.gf:                                            ; preds = %bb.ge, %_ZN3euf12de
   %.pre.i435 = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i436 = getelementptr inbounds i8, ptr %.pre.i435, i64 -4
   %.pre2.i437 = load i32, ptr %.phi.trans.insert.i436, align 4, !tbaa !16
-  %.pre895 = load ptr, ptr %i.axe, align 8, !tbaa !105
-  %.pre896 = load ptr, ptr %57, align 8, !tbaa !124
+  %59 = load <2 x ptr>, ptr %i.axe, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit443
 
 _ZN3euf12dependent_eqD2Ev.exit443:                ; preds = %.noexc438, %bb.ge
-  %58 = phi ptr [ %.pre896, %.noexc438 ], [ %i.awt, %bb.ge ]
-  %59 = phi ptr [ %.pre895, %.noexc438 ], [ %i.aws, %bb.ge ]
   %i.axt = phi i32 [ %.pre2.i437, %.noexc438 ], [ %i.axp, %bb.ge ]
   %i.axu = phi ptr [ %.pre.i435, %.noexc438 ], [ %i.axm, %bb.ge ]
+  %60 = phi <2 x ptr> [ %59, %.noexc438 ], [ %58, %bb.ge ]
   %i.axv = zext i32 %i.axt to i64
-  %i.axw = getelementptr inbounds nuw [48 x i8], ptr %i.axu, i64 %i.axv ; 5 uses
+  %i.axw = getelementptr inbounds nuw [48 x i8], ptr %i.axu, i64 %i.axv ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.axw, ptr noundef nonnull align 8 dereferenceable(48) %21, i64 16, i1 false)
-  %60 = getelementptr inbounds nuw i8, ptr %i.axw, i64 16
-  store ptr %59, ptr %60, align 8, !tbaa !105
-  %i.axx = getelementptr inbounds nuw i8, ptr %i.axw, i64 24
-  store ptr %58, ptr %i.axx, align 8, !tbaa !20
+  %i.axx = getelementptr inbounds nuw i8, ptr %i.axw, i64 16
+  store <2 x ptr> %60, ptr %i.axx, align 8, !tbaa !123
   store ptr null, ptr %i.axe, align 8, !tbaa !105
   %i.axy = getelementptr inbounds nuw i8, ptr %i.axw, i64 32
   store ptr %i.c, ptr %i.axy, align 8, !tbaa !95
@@ -3305,7 +3278,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit471.thread: ; preds = %_ZN3euf16b
   store ptr %.3658, ptr %i.bbv, align 8, !tbaa !109
   %i.bbw = getelementptr inbounds nuw i8, ptr %23, i64 16 ; 2 uses
   store ptr null, ptr %i.bbw, align 8, !tbaa !105
-  %i.bbx = getelementptr inbounds nuw i8, ptr %23, i64 24 ; 2 uses
+  %i.bbx = getelementptr inbounds nuw i8, ptr %23, i64 24
   store ptr %i.bbt, ptr %i.bbx, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i474
 
@@ -3317,14 +3290,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i473:     ; preds = %_ZN3euf16basic_extr
   store ptr %.3658, ptr %i.bca, align 8, !tbaa !109
   %i.bcb = getelementptr inbounds nuw i8, ptr %23, i64 16 ; 2 uses
   store ptr %i.bbs, ptr %i.bcb, align 8, !tbaa !105
-  %i.bcc = getelementptr inbounds nuw i8, ptr %23, i64 24 ; 2 uses
+  %i.bcc = getelementptr inbounds nuw i8, ptr %23, i64 24
   store ptr %i.bbt, ptr %i.bcc, align 8, !tbaa !20
   %i.bcd = add i32 %i.bbz, 2
   store i32 %i.bcd, ptr %i.bby, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i474
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i474: ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit471.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i473
-  %61 = phi ptr [ %i.bbx, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit471.thread ], [ %i.bcc, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i473 ]
   %i.bce = phi ptr [ %i.bbw, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit471.thread ], [ %i.bcb, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i473 ] ; 2 uses
   %i.bcf = getelementptr inbounds nuw i8, ptr %23, i64 32
   store ptr %i.c, ptr %i.bcf, align 8, !tbaa !95
@@ -3353,6 +3325,8 @@ bb.gw:                                            ; preds = %_ZN3euf12dependent_
   %i.bcq = getelementptr inbounds i8, ptr %i.bcm, i64 -8
   %i.bcr = load i32, ptr %i.bcq, align 4, !tbaa !16
   %i.bcs = icmp eq i32 %i.bcp, %i.bcr
+  %61 = insertelement <2 x ptr> poison, ptr %i.bbs, i64 0
+  %62 = insertelement <2 x ptr> %61, ptr %i.bbt, i64 1
   br i1 %i.bcs, label %bb.gx, label %_ZN3euf12dependent_eqD2Ev.exit486
 
 bb.gx:                                            ; preds = %bb.gw, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit477
@@ -3363,22 +3337,18 @@ bb.gx:                                            ; preds = %bb.gw, %_ZN3euf12de
   %.pre.i478 = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i479 = getelementptr inbounds i8, ptr %.pre.i478, i64 -4
   %.pre2.i480 = load i32, ptr %.phi.trans.insert.i479, align 4, !tbaa !16
-  %.pre899 = load ptr, ptr %i.bce, align 8, !tbaa !105
-  %.pre900 = load ptr, ptr %61, align 8, !tbaa !124
+  %63 = load <2 x ptr>, ptr %i.bce, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit486
 
 _ZN3euf12dependent_eqD2Ev.exit486:                ; preds = %.noexc481, %bb.gw
-  %62 = phi ptr [ %.pre900, %.noexc481 ], [ %i.bbt, %bb.gw ]
-  %63 = phi ptr [ %.pre899, %.noexc481 ], [ %i.bbs, %bb.gw ]
   %i.bct = phi i32 [ %.pre2.i480, %.noexc481 ], [ %i.bcp, %bb.gw ]
   %i.bcu = phi ptr [ %.pre.i478, %.noexc481 ], [ %i.bcm, %bb.gw ]
+  %64 = phi <2 x ptr> [ %63, %.noexc481 ], [ %62, %bb.gw ]
   %i.bcv = zext i32 %i.bct to i64
-  %i.bcw = getelementptr inbounds nuw [48 x i8], ptr %i.bcu, i64 %i.bcv ; 5 uses
+  %i.bcw = getelementptr inbounds nuw [48 x i8], ptr %i.bcu, i64 %i.bcv ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.bcw, ptr noundef nonnull align 8 dereferenceable(48) %23, i64 16, i1 false)
-  %64 = getelementptr inbounds nuw i8, ptr %i.bcw, i64 16
-  store ptr %63, ptr %64, align 8, !tbaa !105
-  %i.bcx = getelementptr inbounds nuw i8, ptr %i.bcw, i64 24
-  store ptr %62, ptr %i.bcx, align 8, !tbaa !20
+  %i.bcx = getelementptr inbounds nuw i8, ptr %i.bcw, i64 16
+  store <2 x ptr> %64, ptr %i.bcx, align 8, !tbaa !123
   store ptr null, ptr %i.bce, align 8, !tbaa !105
   %i.bcy = getelementptr inbounds nuw i8, ptr %i.bcw, i64 32
   store ptr %i.c, ptr %i.bcy, align 8, !tbaa !95
@@ -3474,7 +3444,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit492.thread: ; preds = %_Z17is_uni
   store ptr %i.d, ptr %i.beg, align 8, !tbaa !109
   %i.beh = getelementptr inbounds nuw i8, ptr %25, i64 16 ; 2 uses
   store ptr null, ptr %i.beh, align 8, !tbaa !105
-  %i.bei = getelementptr inbounds nuw i8, ptr %25, i64 24 ; 2 uses
+  %i.bei = getelementptr inbounds nuw i8, ptr %25, i64 24
   store ptr %i.bec, ptr %i.bei, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i495
 
@@ -3486,14 +3456,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i494:     ; preds = %_Z17is_uninterp_con
   store ptr %i.d, ptr %i.bel, align 8, !tbaa !109
   %i.bem = getelementptr inbounds nuw i8, ptr %25, i64 16 ; 2 uses
   store ptr %i.bee, ptr %i.bem, align 8, !tbaa !105
-  %i.ben = getelementptr inbounds nuw i8, ptr %25, i64 24 ; 2 uses
+  %i.ben = getelementptr inbounds nuw i8, ptr %25, i64 24
   store ptr %i.bec, ptr %i.ben, align 8, !tbaa !20
   %i.beo = add i32 %i.bek, 2
   store i32 %i.beo, ptr %i.bej, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i495
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i495: ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit492.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i494
-  %65 = phi ptr [ %i.bei, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit492.thread ], [ %i.ben, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i494 ]
   %i.bep = phi ptr [ %i.beh, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit492.thread ], [ %i.bem, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i494 ] ; 2 uses
   %i.beq = getelementptr inbounds nuw i8, ptr %25, i64 32
   store ptr %i.c, ptr %i.beq, align 8, !tbaa !95
@@ -3522,6 +3491,8 @@ bb.hf:                                            ; preds = %_ZN3euf12dependent_
   %i.bfb = getelementptr inbounds i8, ptr %i.bex, i64 -8
   %i.bfc = load i32, ptr %i.bfb, align 4, !tbaa !16
   %i.bfd = icmp eq i32 %i.bfa, %i.bfc
+  %65 = insertelement <2 x ptr> poison, ptr %i.bee, i64 0
+  %66 = insertelement <2 x ptr> %65, ptr %i.bec, i64 1
   br i1 %i.bfd, label %bb.hg, label %_ZN3euf12dependent_eqD2Ev.exit507
 
 bb.hg:                                            ; preds = %bb.hf, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit498
@@ -3532,22 +3503,18 @@ bb.hg:                                            ; preds = %bb.hf, %_ZN3euf12de
   %.pre.i499 = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i500 = getelementptr inbounds i8, ptr %.pre.i499, i64 -4
   %.pre2.i501 = load i32, ptr %.phi.trans.insert.i500, align 4, !tbaa !16
-  %.pre902 = load ptr, ptr %i.bep, align 8, !tbaa !105
-  %.pre903 = load ptr, ptr %65, align 8, !tbaa !124
+  %67 = load <2 x ptr>, ptr %i.bep, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit507
 
 _ZN3euf12dependent_eqD2Ev.exit507:                ; preds = %.noexc502, %bb.hf
-  %66 = phi ptr [ %.pre903, %.noexc502 ], [ %i.bec, %bb.hf ]
-  %67 = phi ptr [ %.pre902, %.noexc502 ], [ %i.bee, %bb.hf ]
   %i.bfe = phi i32 [ %.pre2.i501, %.noexc502 ], [ %i.bfa, %bb.hf ]
   %i.bff = phi ptr [ %.pre.i499, %.noexc502 ], [ %i.bex, %bb.hf ]
+  %68 = phi <2 x ptr> [ %67, %.noexc502 ], [ %66, %bb.hf ]
   %i.bfg = zext i32 %i.bfe to i64
-  %i.bfh = getelementptr inbounds nuw [48 x i8], ptr %i.bff, i64 %i.bfg ; 5 uses
+  %i.bfh = getelementptr inbounds nuw [48 x i8], ptr %i.bff, i64 %i.bfg ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.bfh, ptr noundef nonnull align 8 dereferenceable(48) %25, i64 16, i1 false)
-  %68 = getelementptr inbounds nuw i8, ptr %i.bfh, i64 16
-  store ptr %67, ptr %68, align 8, !tbaa !105
-  %i.bfi = getelementptr inbounds nuw i8, ptr %i.bfh, i64 24
-  store ptr %66, ptr %i.bfi, align 8, !tbaa !20
+  %i.bfi = getelementptr inbounds nuw i8, ptr %i.bfh, i64 16
+  store <2 x ptr> %68, ptr %i.bfi, align 8, !tbaa !123
   store ptr null, ptr %i.bep, align 8, !tbaa !105
   %i.bfj = getelementptr inbounds nuw i8, ptr %i.bfh, i64 32
   store ptr %i.c, ptr %i.bfj, align 8, !tbaa !95
@@ -3670,7 +3637,7 @@ _ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit515.thread: ; preds = %_Z17is_uni
   store ptr %i.bgn, ptr %i.bhh, align 8, !tbaa !109
   %i.bhi = getelementptr inbounds nuw i8, ptr %27, i64 16 ; 2 uses
   store ptr null, ptr %i.bhi, align 8, !tbaa !105
-  %i.bhj = getelementptr inbounds nuw i8, ptr %27, i64 24 ; 2 uses
+  %i.bhj = getelementptr inbounds nuw i8, ptr %27, i64 24
   store ptr %i.bhd, ptr %i.bhj, align 8, !tbaa !20
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i518
 
@@ -3682,14 +3649,13 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i.i517:     ; preds = %_Z17is_uninterp_con
   store ptr %i.bgn, ptr %i.bhm, align 8, !tbaa !109
   %i.bhn = getelementptr inbounds nuw i8, ptr %27, i64 16 ; 2 uses
   store ptr %i.bhf, ptr %i.bhn, align 8, !tbaa !105
-  %i.bho = getelementptr inbounds nuw i8, ptr %27, i64 24 ; 2 uses
+  %i.bho = getelementptr inbounds nuw i8, ptr %27, i64 24
   store ptr %i.bhd, ptr %i.bho, align 8, !tbaa !20
   %i.bhp = add i32 %i.bhl, 2
   store i32 %i.bhp, ptr %i.bhk, align 4, !tbaa !66
   br label %_ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i518
 
 _ZN7obj_refI4expr11ast_managerEC2ERKS2_.exit.i518: ; preds = %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit515.thread, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i517
-  %69 = phi ptr [ %i.bhj, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit515.thread ], [ %i.bho, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i517 ]
   %i.bhq = phi ptr [ %i.bhi, %_ZN7obj_refI4expr11ast_managerEC2EPS0_RS1_.exit515.thread ], [ %i.bhn, %_ZN11ast_manager7inc_refEP3ast.exit.i.i.i517 ] ; 2 uses
   %i.bhr = getelementptr inbounds nuw i8, ptr %27, i64 32
   store ptr %i.c, ptr %i.bhr, align 8, !tbaa !95
@@ -3718,6 +3684,8 @@ bb.hq:                                            ; preds = %_ZN3euf12dependent_
   %i.bic = getelementptr inbounds i8, ptr %i.bhy, i64 -8
   %i.bid = load i32, ptr %i.bic, align 4, !tbaa !16
   %i.bie = icmp eq i32 %i.bib, %i.bid
+  %69 = insertelement <2 x ptr> poison, ptr %i.bhf, i64 0
+  %70 = insertelement <2 x ptr> %69, ptr %i.bhd, i64 1
   br i1 %i.bie, label %bb.hr, label %_ZN3euf12dependent_eqD2Ev.exit530
 
 bb.hr:                                            ; preds = %bb.hq, %_ZN3euf12dependent_eqC2EP4exprP3appRK7obj_refIS1_11ast_managerEPN18dependency_managerINS6_22expr_dependency_configEE10dependencyE.exit521
@@ -3728,22 +3696,18 @@ bb.hr:                                            ; preds = %bb.hq, %_ZN3euf12de
   %.pre.i522 = load ptr, ptr %2, align 8, !tbaa !122 ; 2 uses
   %.phi.trans.insert.i523 = getelementptr inbounds i8, ptr %.pre.i522, i64 -4
   %.pre2.i524 = load i32, ptr %.phi.trans.insert.i523, align 4, !tbaa !16
-  %.pre906 = load ptr, ptr %i.bhq, align 8, !tbaa !105
-  %.pre907 = load ptr, ptr %69, align 8, !tbaa !124
+  %71 = load <2 x ptr>, ptr %i.bhq, align 8, !tbaa !123
   br label %_ZN3euf12dependent_eqD2Ev.exit530
 
 _ZN3euf12dependent_eqD2Ev.exit530:                ; preds = %.noexc525, %bb.hq
-  %70 = phi ptr [ %.pre907, %.noexc525 ], [ %i.bhd, %bb.hq ]
-  %71 = phi ptr [ %.pre906, %.noexc525 ], [ %i.bhf, %bb.hq ]
   %i.bif = phi i32 [ %.pre2.i524, %.noexc525 ], [ %i.bib, %bb.hq ]
   %i.big = phi ptr [ %.pre.i522, %.noexc525 ], [ %i.bhy, %bb.hq ]
+  %72 = phi <2 x ptr> [ %71, %.noexc525 ], [ %70, %bb.hq ]
   %i.bih = zext i32 %i.bif to i64
-  %i.bii = getelementptr inbounds nuw [48 x i8], ptr %i.big, i64 %i.bih ; 5 uses
+  %i.bii = getelementptr inbounds nuw [48 x i8], ptr %i.big, i64 %i.bih ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.bii, ptr noundef nonnull align 8 dereferenceable(48) %27, i64 16, i1 false)
-  %72 = getelementptr inbounds nuw i8, ptr %i.bii, i64 16
-  store ptr %71, ptr %72, align 8, !tbaa !105
-  %i.bij = getelementptr inbounds nuw i8, ptr %i.bii, i64 24
-  store ptr %70, ptr %i.bij, align 8, !tbaa !20
+  %i.bij = getelementptr inbounds nuw i8, ptr %i.bii, i64 16
+  store <2 x ptr> %72, ptr %i.bij, align 8, !tbaa !123
   store ptr null, ptr %i.bhq, align 8, !tbaa !105
   %i.bik = getelementptr inbounds nuw i8, ptr %i.bii, i64 32
   store ptr %i.c, ptr %i.bik, align 8, !tbaa !95

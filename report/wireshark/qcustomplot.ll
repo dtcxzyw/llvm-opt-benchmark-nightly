@@ -204,7 +204,7 @@ _ZN17QArrayDataPointerIDsE5derefEv.exit.thread:   ; preds = %bb.a, %bb.b, %_ZN17
 ; Function Attrs: mustprogress null_pointer_is_valid sspstrong uwtable
 define void @_ZNK15QCPAxisTickerPi15unicodeFractionEii(ptr dead_on_unwind noalias writable sret(%class.QString) align 8 %0, ptr nofree readnone align 8 captures(none) %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #3 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca %class.QString, align 16            ; 16 uses
+  %4 = alloca %class.QString, align 16            ; 15 uses
   %5 = alloca %class.QString, align 16            ; 15 uses
   %6 = alloca %class.QString, align 8             ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #49
@@ -222,7 +222,6 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.b, label %.lr.ph.i, label %_ZNK15QCPAxisTickerPi18unicodeSuperscriptEi.exit.thread
 
 _ZNK15QCPAxisTickerPi18unicodeSuperscriptEi.exit.thread: ; preds = %bb.c
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %4, i8 0, i64 24, i1 false), !alias.scope !518
   br label %_ZN7QStringC2ERKS_.exit.i
@@ -272,7 +271,6 @@ _ZNK15QCPAxisTickerPi18unicodeSuperscriptEi.exit: ; preds = %_ZN7QString7prepend
   %.phi.trans.insert49 = getelementptr inbounds nuw i8, ptr %5, i64 16
   %.pre50 = load i64, ptr %.phi.trans.insert49, align 16, !noalias !519
   call void @llvm.experimental.noalias.scope.decl(metadata !519)
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.o = load <2 x ptr>, ptr %5, align 16, !noalias !519
   %.pr = load ptr, ptr %5, align 16, !noalias !519 ; 2 uses
   store <2 x ptr> %i.o, ptr %4, align 16, !alias.scope !519
@@ -287,7 +285,6 @@ bb.f:                                             ; preds = %_ZNK15QCPAxisTicker
 
 _ZN7QStringC2ERKS_.exit.i:                        ; preds = %_ZNK15QCPAxisTickerPi18unicodeSuperscriptEi.exit.thread, %bb.f, %_ZNK15QCPAxisTickerPi18unicodeSuperscriptEi.exit
   %i.r = phi ptr [ %i.c, %_ZNK15QCPAxisTickerPi18unicodeSuperscriptEi.exit.thread ], [ %i.p, %bb.f ], [ %i.p, %_ZNK15QCPAxisTickerPi18unicodeSuperscriptEi.exit ]
-  %9 = phi ptr [ %7, %_ZNK15QCPAxisTickerPi18unicodeSuperscriptEi.exit.thread ], [ %8, %bb.f ], [ %8, %_ZNK15QCPAxisTickerPi18unicodeSuperscriptEi.exit ]
   %i.s = invoke noundef align 8 dereferenceable(24) ptr @_ZN7QString6appendE5QChar(ptr noundef nonnull align 8 dereferenceable_or_null(24) %4, i16 8260)
           to label %_ZplRK7QString5QChar.exit unwind label %bb.g ; 0 uses
 
@@ -349,19 +346,17 @@ bb.k:                                             ; preds = %_ZN17QArrayDataPoin
 
 _ZNK15QCPAxisTickerPi16unicodeSubscriptEi.exit:   ; preds = %_ZN7QString7prependE5QChar.exit.i9, %bb.i, %bb.h
   call void @llvm.experimental.noalias.scope.decl(metadata !521)
-  %10 = load ptr, ptr %4, align 16, !noalias !521 ; 3 uses
-  store ptr %10, ptr %0, align 8, !alias.scope !521
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.ah = load ptr, ptr %9, align 8, !noalias !521
-  store ptr %i.ah, ptr %11, align 8, !alias.scope !521
+  %7 = load <2 x ptr>, ptr %4, align 16, !noalias !521
+  %i.ah = load ptr, ptr %4, align 16, !noalias !521 ; 2 uses
+  store <2 x ptr> %7, ptr %0, align 8, !alias.scope !521
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.aj = load i64, ptr %i.r, align 8, !noalias !521
   store i64 %i.aj, ptr %i.ai, align 8, !alias.scope !521
-  %.not.i.i.i.i13 = icmp eq ptr %10, null
+  %.not.i.i.i.i13 = icmp eq ptr %i.ah, null
   br i1 %.not.i.i.i.i13, label %_ZN7QStringC2ERKS_.exit.i14, label %bb.l
 
 bb.l:                                             ; preds = %_ZNK15QCPAxisTickerPi16unicodeSubscriptEi.exit
-  %i.ak = atomicrmw add ptr %10, i32 1 acq_rel, align 4, !noalias !521 ; 0 uses
+  %i.ak = atomicrmw add ptr %i.ah, i32 1 acq_rel, align 4, !noalias !521 ; 0 uses
   br label %_ZN7QStringC2ERKS_.exit.i14
 
 _ZN7QStringC2ERKS_.exit.i14:                      ; preds = %bb.l, %_ZNK15QCPAxisTickerPi16unicodeSubscriptEi.exit

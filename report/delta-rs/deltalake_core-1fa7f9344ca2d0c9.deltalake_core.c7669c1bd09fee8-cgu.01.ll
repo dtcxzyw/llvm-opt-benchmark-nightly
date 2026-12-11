@@ -204,7 +204,7 @@ bb.a:
   %i.o = alloca [96 x i8], align 16               ; 12 uses
   %.sroa.592.sroa.0.i = alloca [64 x i8], align 16 ; 7 uses
   %i.p = alloca [96 x i8], align 16               ; 9 uses
-  %i.q = alloca [120 x i8], align 8               ; 8 uses
+  %i.q = alloca [120 x i8], align 16              ; 7 uses
   %i.r = alloca [8 x i8], align 8                 ; 12 uses
   %i.s = alloca [16 x i8], align 8                ; 6 uses
   %i.t = alloca [16 x i8], align 8                ; 6 uses
@@ -482,17 +482,13 @@ bb.ab:                                            ; preds = %.thread67, %bb.aa
   %i.cj = getelementptr inbounds nuw i8, ptr %1, i64 280
   %i.ck = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !24772
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %i.ck, ptr noundef nonnull align 8 dereferenceable(88) %i.cj, i64 88, i1 false), !noalias !24772
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(88) %i.ck, ptr noundef nonnull align 8 dereferenceable(88) %i.cj, i64 88, i1 false), !noalias !24772
   %i.cl = getelementptr inbounds nuw i8, ptr %1, i64 384
   %i.cm = getelementptr inbounds nuw i8, ptr %1, i64 208
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.cl, ptr noundef nonnull align 8 dereferenceable(72) %i.cm, i64 72, i1 false), !noalias !24772
-  %3 = load i64, ptr %i.ch, align 8, !range !51, !noalias !24772, !noundef !47
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 200
-  %5 = load i64, ptr %4, align 8, !noalias !24772
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !noalias !24772
-  store i64 %3, ptr %i.q, align 8, !noalias !24772
-  %6 = getelementptr inbounds nuw i8, ptr %i.q, i64 8
-  store i64 %5, ptr %6, align 8, !noalias !24772
+  %3 = load <2 x i64>, ptr %i.ch, align 8, !noalias !24772
+  store <2 x i64> %3, ptr %i.q, align 16, !noalias !24772
   %i.cn = getelementptr inbounds nuw i8, ptr %i.q, i64 104
   %i.co = load <2 x ptr>, ptr %i.ci, align 8, !noalias !24772
   store <2 x ptr> %i.co, ptr %i.cn, align 8, !noalias !24772

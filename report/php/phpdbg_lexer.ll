@@ -55,7 +55,7 @@ bb.a:
   br label %.outer
 
 .outer:                                           ; preds = %.outer.backedge, %bb.a
-  %.promoted12021371.ph = phi ptr [ %.promoted1183, %bb.a ], [ %.promoted12021371.ph.be, %.outer.backedge ] ; 122 uses
+  %.promoted12021371.ph = phi ptr [ %.promoted1183, %bb.a ], [ %.promoted12021371.ph.be, %.outer.backedge ] ; 121 uses
   %.ph2032 = phi i32 [ %.promoted, %bb.a ], [ %.ph2032.be, %.outer.backedge ]
   store ptr %.promoted12021371.ph, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 792), align 8, !tbaa !44
   %i.a = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 1 ; 12 uses
@@ -69,11 +69,9 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 1 ; 6 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 1 ; 4 uses
   %i.k = ptrtoint ptr %.promoted12021371.ph to i64
-  %1 = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 1 ; 9 uses
-  %i.l = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 2 ; 5 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 1 ; 3 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 1 ; 4 uses
-  %2 = ptrtoint ptr %.promoted12021371.ph to i64
+  %i.l = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 1 ; 4 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 2 ; 5 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 1 ; 2 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %.backedge, %.outer
@@ -476,7 +474,7 @@ bb.hn:                                            ; preds = %bb.c
 bb.ho:                                            ; preds = %bb.hn
   %i.ux = and i8 %i.q, 11
   %or.cond209 = icmp eq i8 %i.ux, 9
-  br i1 %or.cond209, label %bb.hs, label %.loopexit1104
+  br i1 %or.cond209, label %bb.hs, label %.backedge
 
 bb.hp:                                            ; preds = %bb.hn
   %i.uy = icmp ult i8 %i.q, 33
@@ -484,17 +482,11 @@ bb.hp:                                            ; preds = %bb.hn
 
 bb.hq:                                            ; preds = %bb.hp
   %i.uz = icmp eq i8 %i.q, 32
-  br i1 %i.uz, label %.preheader1102.preheader, label %.loopexit1104
+  br i1 %i.uz, label %.preheader1102.preheader, label %.backedge
 
 bb.hr:                                            ; preds = %bb.hp
   %i.va = icmp eq i8 %i.q, 45
-  br i1 %i.va, label %bb.hu, label %.loopexit1104
-
-.loopexit1104:                                    ; preds = %bb.hx, %bb.hv, %bb.hr, %bb.hq, %bb.ho, %bb.hy, %bb.hz, %bb.hu, %bb.hs
-  %.promoted11821190 = phi ptr [ %1, %bb.hu ], [ %i.n, %bb.hs ], [ %i.m, %bb.hr ], [ %1, %bb.hz ], [ %1, %bb.hy ], [ %i.m, %bb.ho ], [ %i.m, %bb.hq ], [ %1, %bb.hv ], [ %1, %bb.hx ]
-  %3 = ptrtoint ptr %.promoted11821190 to i64
-  %4 = sub i64 %3, %2
-  br label %.backedge
+  br i1 %i.va, label %bb.hu, label %.backedge
 
 bb.hs:                                            ; preds = %bb.ho
   store ptr %i.n, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 800), align 8, !tbaa !43
@@ -504,10 +496,14 @@ bb.hs:                                            ; preds = %bb.ho
   %i.ve = load i8, ptr %i.vd, align 1, !tbaa !51
   %i.vf = and i8 %i.ve, 64
   %.not981 = icmp eq i8 %i.vf, 0
-  br i1 %.not981, label %.loopexit1104, label %.preheader1102.preheader
+  br i1 %.not981, label %.backedge, label %.preheader1102.preheader.split.loop.exit2274
 
-.preheader1102.preheader:                         ; preds = %bb.hq, %bb.hs
-  %.ph2029 = phi ptr [ %i.n, %bb.hs ], [ %.promoted12021371.ph, %bb.hq ]
+.preheader1102.preheader.split.loop.exit2274:     ; preds = %bb.hs
+  %1 = getelementptr inbounds nuw i8, ptr %.promoted12021371.ph, i64 1
+  br label %.preheader1102.preheader
+
+.preheader1102.preheader:                         ; preds = %bb.hq, %.preheader1102.preheader.split.loop.exit2274
+  %.ph2029 = phi ptr [ %1, %.preheader1102.preheader.split.loop.exit2274 ], [ %.promoted12021371.ph, %bb.hq ]
   br label %.preheader1102
 
 .preheader1102:                                   ; preds = %.preheader1102.preheader, %.preheader1102
@@ -531,15 +527,15 @@ bb.ht:                                            ; preds = %.preheader1102
   br label %.outer.backedge
 
 bb.hu:                                            ; preds = %bb.hr
-  store ptr %1, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 800), align 8, !tbaa !43
-  store ptr %1, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 808), align 8, !tbaa !52
-  %i.vr = load i8, ptr %1, align 1, !tbaa !51
+  store ptr %i.l, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 800), align 8, !tbaa !43
+  store ptr %i.l, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 808), align 8, !tbaa !52
+  %i.vr = load i8, ptr %i.l, align 1, !tbaa !51
   %.not977 = icmp eq i8 %i.vr, 114
-  br i1 %.not977, label %.preheader1103, label %.loopexit1104
+  br i1 %.not977, label %.preheader1103, label %.backedge
 
 .preheader1103:                                   ; preds = %bb.hu
-  store ptr %i.l, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 800), align 8, !tbaa !43
-  %i.vs = load i8, ptr %i.l, align 1, !tbaa !51   ; 2 uses
+  store ptr %i.m, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 800), align 8, !tbaa !43
+  %i.vs = load i8, ptr %i.m, align 1, !tbaa !51   ; 2 uses
   %i.vt = zext i8 %i.vs to i64
   %i.vu = getelementptr inbounds nuw i8, ptr @phpdbg_lex.yybm_PRE_RAW, i64 %i.vt
   %i.vv = load i8, ptr %i.vu, align 1, !tbaa !51
@@ -548,15 +544,15 @@ bb.hu:                                            ; preds = %bb.hr
 
 .lr.ph:                                           ; preds = %.preheader1103, %.backedge1105
   %i.vw = phi i8 [ %i.wc, %.backedge1105 ], [ %i.vs, %.preheader1103 ] ; 5 uses
-  %i.vx = phi ptr [ %i.wb, %.backedge1105 ], [ %i.l, %.preheader1103 ] ; 2 uses
-  %i.vy = phi ptr [ %i.vx, %.backedge1105 ], [ %1, %.preheader1103 ] ; 2 uses
+  %i.vx = phi ptr [ %i.wb, %.backedge1105 ], [ %i.m, %.preheader1103 ] ; 2 uses
+  %i.vy = phi ptr [ %i.vx, %.backedge1105 ], [ %i.l, %.preheader1103 ] ; 2 uses
   %i.vz = icmp ult i8 %i.vw, 14
   br i1 %i.vz, label %bb.hv, label %bb.hw
 
 bb.hv:                                            ; preds = %.lr.ph
   %i.wa = and i8 %i.vw, 11
   %or.cond212 = icmp eq i8 %i.wa, 9
-  br i1 %or.cond212, label %.backedge1105, label %.loopexit1104
+  br i1 %or.cond212, label %.backedge1105, label %.backedge
 
 .backedge1105:                                    ; preds = %bb.hv, %bb.hx
   %i.wb = getelementptr inbounds nuw i8, ptr %i.vx, i64 1 ; 4 uses
@@ -574,11 +570,11 @@ bb.hw:                                            ; preds = %.lr.ph
 
 bb.hx:                                            ; preds = %bb.hw
   %i.wh = icmp eq i8 %i.vw, 32
-  br i1 %i.wh, label %.backedge1105, label %.loopexit1104
+  br i1 %i.wh, label %.backedge1105, label %.backedge
 
 bb.hy:                                            ; preds = %bb.hw
   %i.wi = icmp eq i8 %i.vw, 45
-  br i1 %i.wi, label %bb.hz, label %.loopexit1104
+  br i1 %i.wi, label %bb.hz, label %.backedge
 
 bb.hz:                                            ; preds = %bb.hy
   %i.wj = getelementptr inbounds nuw i8, ptr %i.vy, i64 2 ; 2 uses
@@ -588,14 +584,14 @@ bb.hz:                                            ; preds = %bb.hy
   %i.wm = getelementptr inbounds nuw i8, ptr @phpdbg_lex.yybm_PRE_RAW, i64 %i.wl
   %i.wn = load i8, ptr %i.wm, align 1, !tbaa !51
   %.not979 = icmp sgt i8 %i.wn, -1
-  br i1 %.not979, label %.loopexit1104, label %.preheader.loopexit1509.split.loop.exit1670
+  br i1 %.not979, label %.backedge, label %.preheader.loopexit1509.split.loop.exit1670
 
 .preheader.loopexit1509.split.loop.exit1670:      ; preds = %bb.hz
   %i.wo = getelementptr inbounds nuw i8, ptr %i.vy, i64 2
   br label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %.preheader1103, %.backedge1105, %.preheader.loopexit1509.split.loop.exit1670
-  %.ph = phi ptr [ %i.wb, %.backedge1105 ], [ %i.wo, %.preheader.loopexit1509.split.loop.exit1670 ], [ %i.l, %.preheader1103 ]
+  %.ph = phi ptr [ %i.wb, %.backedge1105 ], [ %i.wo, %.preheader.loopexit1509.split.loop.exit1670 ], [ %i.m, %.preheader1103 ]
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %.preheader
@@ -618,7 +614,7 @@ bb.ia:                                            ; preds = %.preheader
   br label %bb.ib
 
 bb.ib:                                            ; preds = %bb.ib, %bb.ia
-  %.0 = phi ptr [ %i.l, %bb.ia ], [ %i.wz, %bb.ib ]
+  %.0 = phi ptr [ %i.m, %bb.ia ], [ %i.wz, %bb.ib ]
   %i.wz = getelementptr inbounds nuw i8, ptr %.0, i64 1 ; 3 uses
   %i.xa = load i8, ptr %i.wz, align 1, !tbaa !51
   %i.xb = icmp slt i8 %i.xa, 48
@@ -1021,12 +1017,12 @@ bb.kg:                                            ; preds = %bb.jz, %bb.kb, %bb.
   %.promoted11821189 = phi ptr [ %i.a, %bb.kr ], [ %i.b, %bb.kl ], [ %i.d, %bb.kk ], [ %i.g, %bb.kj ], [ %i.a, %bb.ks ], [ %i.a, %bb.kp ], [ %i.a, %bb.ko ], [ %i.j, %bb.kh ], [ %i.g, %bb.ku ], [ %.promoted11821188, %bb.li ], [ %i.b, %bb.kz ], [ %i.g, %bb.kv ], [ %.promoted11821188, %bb.kw ], [ %.promoted11821188, %bb.lh ], [ %i.b, %bb.ky ], [ %i.i, %bb.jx ], [ %i.i, %bb.jw ], [ %i.i, %bb.kd ], [ %i.i, %bb.kf ], [ %i.i, %bb.kb ], [ %i.i, %bb.jz ]
   %i.aco = ptrtoint ptr %.promoted11821189 to i64
   %i.acp = sub i64 %i.aco, %i.k
+  %2 = trunc i64 %i.acp to i32
   br label %.backedge
 
-.backedge:                                        ; preds = %bb.kg, %.loopexit1104
-  %storemerge.in = phi i64 [ %i.acp, %bb.kg ], [ %4, %.loopexit1104 ]
-  %.be2033 = phi i32 [ 0, %bb.kg ], [ 2, %.loopexit1104 ] ; 2 uses
-  %storemerge = trunc i64 %storemerge.in to i32
+.backedge:                                        ; preds = %bb.hs, %bb.hu, %bb.ho, %bb.hq, %bb.hr, %bb.hz, %bb.hy, %bb.hv, %bb.hx, %bb.kg
+  %storemerge = phi i32 [ %2, %bb.kg ], [ 1, %bb.hx ], [ 1, %bb.hv ], [ 1, %bb.hy ], [ 1, %bb.hz ], [ 1, %bb.hr ], [ 1, %bb.hq ], [ 1, %bb.ho ], [ 1, %bb.hu ], [ 1, %bb.hs ]
+  %.be2033 = phi i32 [ 0, %bb.kg ], [ 2, %bb.hx ], [ 2, %bb.hv ], [ 2, %bb.hy ], [ 2, %bb.hz ], [ 2, %bb.hr ], [ 2, %bb.hq ], [ 2, %bb.ho ], [ 2, %bb.hu ], [ 2, %bb.hs ] ; 2 uses
   store i32 %storemerge, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 784), align 8, !tbaa !45
   store i32 %.be2033, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 824), align 8, !tbaa !42
   store ptr %.promoted12021371.ph, ptr getelementptr inbounds nuw (i8, ptr @phpdbg_globals, i64 800), align 8, !tbaa !43

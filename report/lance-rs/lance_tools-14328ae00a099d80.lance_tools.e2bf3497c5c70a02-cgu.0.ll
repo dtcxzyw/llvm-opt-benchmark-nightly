@@ -205,8 +205,6 @@ bb.v:                                             ; preds = %bb.a
   store i64 0, ptr %.sroa.97.0..sroa_idx.i, align 8, !noalias !9473
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 144 ; 2 uses
   store i8 0, ptr %.sroa.11.0..sroa_idx.i, align 8, !noalias !9473
-  %3 = insertelement <2 x ptr> poison, ptr %i.di, i64 0
-  %4 = insertelement <2 x ptr> %3, ptr %i.dk, i64 1
   br label %bb.aa
 
 .body.thread:                                     ; preds = %.body.i, %bb.kj
@@ -254,7 +252,9 @@ bb.z:                                             ; preds = %bb.v
   ]
 
 ._crit_edge:                                      ; preds = %bb.z
-  %5 = load <2 x ptr>, ptr %i.ds, align 8, !noalias !9475
+  %.pre278 = load ptr, ptr %i.ds, align 8, !noalias !9475
+  %.phi.trans.insert279 = getelementptr inbounds nuw i8, ptr %1, i64 88
+  %.pre280 = load ptr, ptr %.phi.trans.insert279, align 8, !noalias !9475
   %.phi.trans.insert281 = getelementptr inbounds nuw i8, ptr %1, i64 104
   %.pre282 = load i64, ptr %.phi.trans.insert281, align 8, !noalias !9475
   %.phi.trans.insert283 = getelementptr inbounds nuw i8, ptr %1, i64 96
@@ -266,12 +266,14 @@ bb.aa:                                            ; preds = %._crit_edge, %.thre
   %i.du = phi ptr [ %i.dh, %.thread.i ], [ %i.de, %._crit_edge ] ; 2 uses
   %i.dv = phi ptr [ %i.dm, %.thread.i ], [ %.pre284, %._crit_edge ] ; 2 uses
   %i.dw = phi i64 [ 0, %.thread.i ], [ %.pre282, %._crit_edge ]
+  %3 = phi ptr [ %i.dk, %.thread.i ], [ %.pre280, %._crit_edge ]
+  %4 = phi ptr [ %i.di, %.thread.i ], [ %.pre278, %._crit_edge ]
   %i.dx = phi ptr [ %.sroa.11.0..sroa_idx.i, %.thread.i ], [ %.phi.trans.insert.i, %._crit_edge ] ; 3 uses
   %i.dy = phi ptr [ %i.dn, %.thread.i ], [ %i.ds, %._crit_edge ] ; 3 uses
-  %6 = phi <2 x ptr> [ %4, %.thread.i ], [ %5, %._crit_edge ]
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 2 uses
-  %i.dz = getelementptr inbounds nuw i8, ptr %1, i64 120
-  store <2 x ptr> %6, ptr %7, align 8, !noalias !9475
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 2 uses
+  store ptr %4, ptr %5, align 8, !noalias !9475
+  %i.dz = getelementptr inbounds nuw i8, ptr %1, i64 120 ; 2 uses
+  store ptr %3, ptr %i.dz, align 8, !noalias !9475
   %i.ea = getelementptr inbounds nuw i8, ptr %1, i64 128
   store i64 %i.dw, ptr %i.ea, align 8, !noalias !9475
   %i.eb = getelementptr inbounds nuw i8, ptr %1, i64 136
@@ -292,7 +294,7 @@ bb.ac:                                            ; preds = %bb.br, %bb.aa
   br label %.body46.i.i
 
 .thread321.i.i:                                   ; preds = %bb.ab
-  %i.eh = load ptr, ptr %7, align 8, !noalias !9475, !nonnull !27, !align !44, !noundef !27
+  %i.eh = load ptr, ptr %5, align 8, !noalias !9475, !nonnull !27, !align !44, !noundef !27
   %.val30.i.i = load ptr, ptr %i.eh, align 8, !noalias !9476, !nonnull !27, !noundef !27
   %i.ei = getelementptr inbounds nuw i8, ptr %.val30.i.i, i64 32
   %.val34.i.i = load ptr, ptr %i.ei, align 8, !noalias !9476, !nonnull !27, !noundef !27
@@ -695,14 +697,15 @@ bb.iu:                                            ; preds = %bb.a
 
 bb.iv:                                            ; preds = %.thread2079, %bb.iu
   %i.ajd = phi ptr [ %i.aja, %.thread2079 ], [ %i.ajc, %bb.iu ]
-  %i.aje = phi ptr [ %i.aiz, %.thread2079 ], [ %i.ajb, %bb.iu ] ; 2 uses
+  %i.aje = phi ptr [ %i.aiz, %.thread2079 ], [ %i.ajb, %bb.iu ] ; 3 uses
   %i.ajf = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %i.ajg = load ptr, ptr %i.aje, align 8, !noalias !10794, !nonnull !27, !align !44, !noundef !27 ; 4 uses
-  store ptr %i.ajg, ptr %i.ajf, align 8, !noalias !10794
-  %i.ajh = getelementptr inbounds nuw i8, ptr %0, i64 216
-  %i.aji = getelementptr inbounds nuw i8, ptr %0, i64 176
-  %2 = load <2 x ptr>, ptr %i.aji, align 8, !noalias !10794
-  store <2 x ptr> %2, ptr %i.ajh, align 8, !noalias !10794
+  %2 = load <2 x ptr>, ptr %i.aje, align 8, !noalias !10794
+  %i.ajg = load ptr, ptr %i.aje, align 8, !noalias !10794, !nonnull !27, !align !44, !noundef !27 ; 3 uses
+  store <2 x ptr> %2, ptr %i.ajf, align 8, !noalias !10794
+  %i.ajh = getelementptr inbounds nuw i8, ptr %0, i64 224
+  %i.aji = getelementptr inbounds nuw i8, ptr %0, i64 184
+  %3 = load ptr, ptr %i.aji, align 8, !noalias !10794, !nonnull !27, !align !44, !noundef !27
+  store ptr %3, ptr %i.ajh, align 8, !noalias !10794
   %i.ajj = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.ajk = getelementptr inbounds nuw i8, ptr %0, i64 200
   %i.ajl = load i64, ptr %i.ajk, align 8, !noalias !10794, !noundef !27
@@ -1105,13 +1108,13 @@ bb.adq:                                           ; preds = %bb.a
 
 bb.adr:                                           ; preds = %.thread2086, %bb.adq
   %i.dat = phi ptr [ %i.daq, %.thread2086 ], [ %i.das, %bb.adq ] ; 3 uses
-  %i.dau = phi ptr [ %i.dap, %.thread2086 ], [ %i.dar, %bb.adq ] ; 4 uses
+  %i.dau = phi ptr [ %i.dap, %.thread2086 ], [ %i.dar, %bb.adq ] ; 5 uses
   %i.dav = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 2 uses
-  %3 = load ptr, ptr %i.dau, align 8, !noalias !11027, !nonnull !27, !align !44, !noundef !27 ; 2 uses
   %i.daw = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 176
-  %i.dax = load ptr, ptr %4, align 8, !noalias !11027, !nonnull !27, !align !44, !noundef !27
-  %i.day = getelementptr inbounds nuw i8, ptr %0, i64 216
+  %4 = load <2 x ptr>, ptr %i.dau, align 8, !noalias !11027
+  %i.dax = load ptr, ptr %i.dau, align 8, !noalias !11027, !nonnull !27, !align !44, !noundef !27
+  store <2 x ptr> %4, ptr %i.dav, align 8, !noalias !11027
+  %i.day = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 2 uses
   %i.daz = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.dba = getelementptr inbounds nuw i8, ptr %0, i64 244 ; 2 uses
   %i.dbb = getelementptr inbounds nuw i8, ptr %0, i64 240
@@ -1119,12 +1122,8 @@ bb.adr:                                           ; preds = %.thread2086, %bb.ad
   store i32 %i.dbc, ptr %i.dba, align 4, !noalias !11027
   %i.dbd = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.dbe = load <2 x ptr>, ptr %i.daz, align 8, !noalias !11027
-  %5 = insertelement <4 x ptr> poison, ptr %3, i64 0
-  %6 = insertelement <4 x ptr> %5, ptr %i.dax, i64 1
-  %7 = shufflevector <2 x ptr> %i.dbe, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %8 = shufflevector <4 x ptr> %6, <4 x ptr> %7, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %8, ptr %i.dav, align 8, !noalias !11027
-  %i.dbf = getelementptr inbounds nuw i8, ptr %3, i64 72
+  store <2 x ptr> %i.dbe, ptr %i.day, align 8, !noalias !11027
+  %i.dbf = getelementptr inbounds nuw i8, ptr %i.dax, i64 72
   %i.dbg = invoke noundef i64 @_RNvMs_NtNtNtCskTBvlRM5ILY_4moka6common4time5clockNtB4_5Clock3now(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.dbf)
           to label %_RNvMsa_NtNtCskTBvlRM5ILY_4moka6future10base_cacheINtB5_5InnerNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtBZ_16CachedReaderDataNtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE12current_timeCsjsY2yM364a4_11lance_tools.exit.i unwind label %bb.aht ; 3 uses
 

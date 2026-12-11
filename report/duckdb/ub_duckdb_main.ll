@@ -204,7 +204,7 @@ declare void @_ZN6duckdb15MetaTransaction14ModifyDatabaseERNS_16AttachedDatabase
 ; Function Attrs: mustprogress uwtable
 define void @_ZN6duckdb13ClientContext32PendingPreparedStatementInternalERNS_17ClientContextLockENS_10shared_ptrINS_21PreparedStatementDataELb1EEERKNS_22PendingQueryParametersE(ptr dead_on_unwind noalias writable sret(%"class.duckdb::unique_ptr.1509") align 8 %0, ptr noundef nonnull align 8 dereferenceable(512) %1, ptr nofree nonnull readnone align 8 captures(none) %2, ptr noundef nonnull %3, ptr noundef nonnull align 8 dereferenceable(10) %4) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !3654 {
 bb.a:
-  %5 = alloca %"class.std::function.346", align 16 ; 12 uses
+  %5 = alloca %"class.std::function.346", align 16 ; 11 uses
   %6 = alloca %"class.std::function", align 16    ; 14 uses
   %7 = alloca %"class.duckdb::unique_ptr.1040", align 8 ; 5 uses
   %8 = alloca %"class.std::function", align 16    ; 15 uses
@@ -589,8 +589,8 @@ bb.aj:                                            ; preds = %bb.ai
   br i1 %i.cy, label %.thread98, label %bb.ak
 
 bb.ak:                                            ; preds = %.thread, %bb.aj
-  %i.dd = phi ptr [ %i.cu, %.thread ], [ %i.db, %bb.aj ] ; 4 uses
-  %i.de = phi ptr [ %i.ct, %.thread ], [ %i.da, %bb.aj ] ; 8 uses
+  %i.dd = phi ptr [ %i.cu, %.thread ], [ %i.db, %bb.aj ] ; 3 uses
+  %i.de = phi ptr [ %i.ct, %.thread ], [ %i.da, %bb.aj ] ; 9 uses
   %i.df = getelementptr inbounds nuw i8, ptr %1, i64 344 ; 2 uses
   %i.dg = load ptr, ptr %i.df, align 8, !tbaa !1345 ; 2 uses
   %.not.i.i48.not = icmp eq ptr %i.dg, null
@@ -623,18 +623,16 @@ bb.ao:                                            ; preds = %bb.an
   unreachable
 
 _ZNSt8functionIFRN6duckdb16PhysicalOperatorERNS0_13ClientContextERNS0_21PreparedStatementDataEEEC2ERKS8_.exit.i: ; preds = %bb.al
-  %14 = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.dp = getelementptr inbounds nuw i8, ptr %1, i64 352
   %i.dq = load ptr, ptr %i.dp, align 8, !tbaa !3661
   %i.dr = load ptr, ptr %i.df, align 8, !tbaa !1345 ; 2 uses
   %.sroa.0.i.i.i49.sroa.0.0.copyload = load <2 x i64>, ptr %5, align 16, !tbaa !1234
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %5, ptr noundef nonnull align 16 dereferenceable(32) %11, i64 16, i1 false), !tbaa.struct !3659
   store <2 x i64> %.sroa.0.i.i.i49.sroa.0.0.copyload, ptr %11, align 16, !tbaa !1234
-  %15 = load ptr, ptr %i.de, align 8, !tbaa !1156 ; 3 uses
-  store ptr %15, ptr %i.di, align 16, !tbaa !1156
+  %14 = load <2 x ptr>, ptr %i.de, align 8, !tbaa !1156
+  %15 = load ptr, ptr %i.de, align 8, !tbaa !1156 ; 2 uses
   store ptr %i.dr, ptr %i.de, align 8, !tbaa !1156
-  %16 = load ptr, ptr %i.dd, align 8, !tbaa !1156
-  store ptr %16, ptr %14, align 8, !tbaa !1156
+  store <2 x ptr> %14, ptr %i.di, align 16, !tbaa !1156
   store ptr %i.dq, ptr %i.dd, align 8, !tbaa !1156
   %.not.i.i51 = icmp eq ptr %15, null
   br i1 %.not.i.i51, label %bb.ar, label %bb.ap
