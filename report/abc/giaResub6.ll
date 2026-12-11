@@ -205,9 +205,10 @@ bb.ah:                                            ; preds = %Abc_ReadPla.exit._c
   br label %.lr.ph18.i.us.us.preheader
 
 .lr.ph18.i.us.us.preheader:                       ; preds = %Abc_TtCopy.exit.us.us.1, %.preheader102.us.preheader
-  %indvars.iv = phi i64 [ 1, %.preheader102.us.preheader ], [ %indvars.iv.next, %Abc_TtCopy.exit.us.us.1 ] ; 3 uses
+  %indvar = phi i64 [ %indvar.next, %Abc_TtCopy.exit.us.us.1 ], [ 0, %.preheader102.us.preheader ] ; 2 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %Abc_TtCopy.exit.us.us.1 ], [ 1, %.preheader102.us.preheader ] ; 3 uses
   %i.fg = shl nuw nsw i64 %indvars.iv, 1          ; 2 uses
-  %i.fh = add nsw i64 %indvars.iv, -1             ; 3 uses
+  %i.fh = add nsw i64 %indvars.iv, -1             ; 2 uses
   %i.fi = mul nsw i64 %i.fh, %i.fe
   %i.fj = getelementptr inbounds [8 x i8], ptr %.val56, i64 %i.fi ; 12 uses
   %i.fk = getelementptr inbounds nuw [8 x i8], ptr %i.fb, i64 %i.fg
@@ -216,7 +217,7 @@ bb.ah:                                            ; preds = %Abc_ReadPla.exit._c
 
 vector.memcheck193:                               ; preds = %.lr.ph18.i.us.us.preheader
   %i.fm = ptrtoaddr ptr %i.fl to i64
-  %i.fn = mul i64 %i.fh, %i.ff
+  %i.fn = mul i64 %indvar, %i.ff
   %i.fo = sub i64 %i.fn, %.val56187
   %i.fp = add i64 %i.fo, %i.fm
   %i.fq = add i64 %i.fp, -1
@@ -376,6 +377,7 @@ middle.block:                                     ; preds = %vector.body
 Abc_TtCopy.exit.us.us.1:                          ; preds = %.lr.ph.i.us.us.1.prol.loopexit, %.lr.ph.i.us.us.1, %middle.block
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  %indvar.next = add i64 %indvar, 1
   br i1 %exitcond.not, label %.preheader100, label %.lr.ph18.i.us.us.preheader, !llvm.loop !49
 
 .preheader100:                                    ; preds = %Abc_TtCopy.exit.us.us.1, %.preheader102.lr.ph, %.preheader103

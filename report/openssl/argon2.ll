@@ -204,18 +204,20 @@ initial_hash.exit:                                ; preds = %bb.g, %bb.h, %bb.j,
   br label %vector.memcheck25
 
 vector.memcheck25:                                ; preds = %load_block.exit21.i, %.lr.ph.i
-  %.022.i = phi i32 [ 0, %.lr.ph.i ], [ %i.oa, %load_block.exit21.i ] ; 4 uses
+  %.022.i = phi i32 [ 0, %.lr.ph.i ], [ %i.oa, %load_block.exit21.i ] ; 5 uses
   store i32 0, ptr %i.cc, align 16
   store i32 %.022.i, ptr %i.ce, align 4
   %i.hd = load ptr, ptr %i.cf, align 8, !tbaa !27
   call fastcc void @blake2b_long(ptr noundef %i.hd, ptr noundef nonnull %i.a, i64 noundef 1024, ptr noundef nonnull %i.e, i64 noundef 72)
   %i.he = load ptr, ptr %i.n, align 8, !tbaa !35  ; 2 uses
-  %i.hf = load i32, ptr %i.cg, align 4, !tbaa !40
+  %i.hf = load i32, ptr %i.cg, align 4, !tbaa !40 ; 2 uses
   %i.hg = mul i32 %i.hf, %.022.i
-  %i.hh = zext i32 %i.hg to i64                   ; 2 uses
+  %i.hh = zext i32 %i.hg to i64
   %i.hi = getelementptr inbounds nuw [1024 x i8], ptr %i.he, i64 %i.hh ; 68 uses
   %i.hj = ptrtoaddr ptr %i.he to i64
-  %i.hk = shl nuw nsw i64 %i.hh, 10
+  %1 = mul i32 %i.hf, %.022.i
+  %2 = zext i32 %1 to i64
+  %i.hk = shl nuw nsw i64 %2, 10
   %i.hl = add i64 %i.hk, %i.hj
   %i.hm = sub i64 %i.b, %i.hl
   %diff.check26 = icmp ugt i64 %i.hm, -32

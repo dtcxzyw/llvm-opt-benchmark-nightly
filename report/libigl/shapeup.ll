@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %.lr.ph410, %._crit_
   %indvars.iv463 = phi i64 [ 0, %.lr.ph410 ], [ %indvars.iv.next464, %._crit_edge408 ] ; 5 uses
   %i.da = load ptr, ptr %1, align 8, !tbaa !19
   %i.db = getelementptr inbounds nuw [4 x i8], ptr %i.da, i64 %indvars.iv463
-  %i.dc = load i32, ptr %i.db, align 4, !tbaa !22 ; 17 uses
+  %i.dc = load i32, ptr %i.db, align 4, !tbaa !22 ; 15 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #27
   %i.dd = load ptr, ptr %2, align 8, !tbaa !27, !noalias !248 ; 2 uses
   %i.de = ptrtoaddr ptr %i.dd to i64
@@ -414,11 +414,12 @@ bb.n:                                             ; preds = %bb.m
   %i.fo = uitofp nneg i32 %i.dc to double         ; 4 uses
   %i.fp = load i64, ptr %i.bq, align 8, !tbaa !31 ; 4 uses
   %.idx.i.i.i.i.i.i.i.i.i = shl nsw i64 %i.fp, 4  ; 3 uses
-  %wide.trip.count = zext nneg i32 %i.dc to i64   ; 2 uses
+  %wide.trip.count = zext nneg i32 %i.dc to i64   ; 5 uses
   %i.fq = insertelement <2 x double> poison, double %i.fo, i64 0
   %i.fr = shufflevector <2 x double> %i.fq, <2 x double> poison, <2 x i32> zeroinitializer ; 3 uses
+  %17 = add nsw i64 %wide.trip.count, -1          ; 2 uses
   %xtraiter665 = and i64 %wide.trip.count, 1
-  %i.fs = icmp eq i32 %i.dc, 1
+  %i.fs = icmp eq i64 %17, 0
   br i1 %i.fs, label %.epil.preheader, label %.lr.ph.new
 
 .lr.ph.new:                                       ; preds = %.lr.ph
@@ -457,7 +458,7 @@ bb.n:                                             ; preds = %bb.m
   %.lcssa = phi double [ %i.hq, %.preheader362.unr-lcssa ], [ %i.gh, %.epil.preheader ]
   %i.gi = load ptr, ptr %0, align 8, !tbaa !30, !noalias !250
   %i.gj = load i64, ptr %i.bq, align 8, !tbaa !31 ; 2 uses
-  %wide.trip.count446 = zext nneg i32 %i.dc to i64 ; 3 uses
+  %wide.trip.count446 = zext nneg i32 %i.dc to i64
   %.sroa.0.0.vec.extract = extractelement <2 x double> %.lcssa640, i64 0
   %.sroa.0.8.vec.extract = extractelement <2 x double> %.lcssa640, i64 1
   %.idx698 = shl nuw nsw i64 %i.fb, 4
@@ -508,12 +509,12 @@ bb.o:                                             ; preds = %bb.o, %.lr.ph.new
 _ZN5Eigen16CommaInitializerINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEEEcmERKd.exit99.lr.ph: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader
   %i.hr = uitofp nneg i32 %i.dc to double         ; 3 uses
   %.idx = shl nuw nsw i64 %i.fb, 4                ; 3 uses
-  %xtraiter672 = and i64 %wide.trip.count446, 1
-  %i.hs = icmp eq i32 %i.dc, 1
+  %xtraiter672 = and i64 %wide.trip.count, 1
+  %i.hs = icmp eq i64 %17, 0
   br i1 %i.hs, label %_ZN5Eigen16CommaInitializerINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEEEcmERKd.exit99.epil.preheader, label %_ZN5Eigen16CommaInitializerINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEEEcmERKd.exit99.lr.ph.new
 
 _ZN5Eigen16CommaInitializerINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEEEcmERKd.exit99.lr.ph.new: ; preds = %_ZN5Eigen16CommaInitializerINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEEEcmERKd.exit99.lr.ph
-  %unroll_iter675 = and i64 %wide.trip.count446, 2147483646
+  %unroll_iter675 = and i64 %wide.trip.count, 2147483646
   br label %_ZN5Eigen16CommaInitializerINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEEEcmERKd.exit99
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.preheader:             ; preds = %.preheader362, %.lr.ph.i.i.i.i.i.i.i.i.i.i.preheader

@@ -205,7 +205,7 @@ _RNvXs4_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterTRNtNtNtCsltEA4u8Pg
   call void @llvm.experimental.noalias.scope.decl(metadata !1160)
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 24
   store ptr %i.o, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !1160
-  %.sroa.0.0.copyload = load ptr, ptr %i.n, align 8, !noalias !1160 ; 8 uses
+  %.sroa.0.0.copyload = load ptr, ptr %i.n, align 8, !noalias !1160 ; 9 uses
   %.sroa.6.0..sroa_idx45 = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %.sroa.6.0.copyload = load ptr, ptr %.sroa.6.0..sroa_idx45, align 8, !noalias !1160 ; 9 uses
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.n, i64 16
@@ -409,14 +409,15 @@ bb.z:                                             ; preds = %bb.y, %_RNvNtNtCsds
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.ah, %bb.z
-  %.sroa.05.079 = phi i64 [ 0, %bb.z ], [ %i.hl, %bb.ah ] ; 7 uses
-  %.sroa.08.078 = phi i64 [ 0, %bb.z ], [ %i.hs, %bb.ah ] ; 12 uses
-  %.sroa.019.077 = phi i64 [ 0, %bb.z ], [ %i.cu, %bb.ah ] ; 2 uses
-  %.sroa.022.076 = phi i64 [ 4, %bb.z ], [ %i.cv, %bb.ah ]
+  %indvar = phi i64 [ %indvar.next, %bb.ah ], [ 0, %bb.z ] ; 2 uses
+  %.sroa.05.079 = phi i64 [ %i.hl, %bb.ah ], [ 0, %bb.z ] ; 7 uses
+  %.sroa.08.078 = phi i64 [ %i.hs, %bb.ah ], [ 0, %bb.z ] ; 12 uses
+  %.sroa.019.077 = phi i64 [ %i.cu, %bb.ah ], [ 0, %bb.z ] ; 2 uses
+  %.sroa.022.076 = phi i64 [ %i.cv, %bb.ah ], [ 4, %bb.z ]
   %i.cu = add nuw nsw i64 %.sroa.019.077, 64
   %i.cv = add nsw i64 %.sroa.022.076, -1          ; 2 uses
-  %i.cw = lshr exact i64 %.sroa.019.077, 1        ; 3 uses
-  %i.cx = getelementptr i8, ptr %i.cs, i64 %i.cw  ; 6 uses
+  %i.cw = lshr exact i64 %.sroa.019.077, 1        ; 2 uses
+  %i.cx = getelementptr i8, ptr %i.cs, i64 %i.cw  ; 5 uses
   %i.cy = icmp samesign ult i64 %.sroa.05.079, 4
   br i1 %i.cy, label %bb.ae, label %bb.ab
 
@@ -480,13 +481,16 @@ vector.memcheck146:                               ; preds = %bb.af
   %i.ej = shl i64 %.sroa.08.078, 2
   %i.ek = getelementptr i8, ptr %.sroa.6.0.copyload, i64 %i.ej
   %i.el = add i64 %.sroa.08.078, %i.eh
-  %i.em = shl i64 %i.el, 2
-  %i.en = getelementptr i8, ptr %scevgep, i64 %i.em
+  %4 = shl i64 %i.el, 2
+  %5 = getelementptr i8, ptr %scevgep, i64 %4
+  %i.em = shl nuw nsw i64 %indvar, 5              ; 2 uses
+  %6 = getelementptr i8, ptr %.sroa.0.0.copyload, i64 %i.em
+  %i.en = getelementptr i8, ptr %6, i64 16
   %i.eo = getelementptr i8, ptr %.sroa.0.0.copyload, i64 %i.eh
-  %i.ep = getelementptr i8, ptr %i.eo, i64 %i.cw
+  %i.ep = getelementptr i8, ptr %i.eo, i64 %i.em
   %i.eq = getelementptr i8, ptr %i.ep, i64 17
   %bound0147 = icmp ult ptr %i.ek, %i.eq
-  %bound1148 = icmp ult ptr %i.cx, %i.en
+  %bound1148 = icmp ult ptr %i.en, %5
   %found.conflict149 = and i1 %bound0147, %bound1148
   br i1 %found.conflict149, label %scalar.ph144.preheader, label %vector.ph150
 
@@ -636,6 +640,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 bb.ah:                                            ; preds = %bb.ai
   %i.hl = add nuw nsw i64 %.sroa.05.079, 2
   %.not29 = icmp eq i64 %i.cv, 0
+  %indvar.next = add i64 %indvar, 1
   br i1 %.not29, label %.loopexit, label %bb.aa
 
 bb.ai:                                            ; preds = %.preheader
