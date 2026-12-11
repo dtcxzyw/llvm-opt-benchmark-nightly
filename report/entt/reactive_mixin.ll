@@ -205,7 +205,7 @@ _ZNSt6vectorImN4test18throwing_allocatorImEEED2Ev.exit: ; preds = %_ZNSt12_Vecto
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden void @_ZNSt6vectorIN4entt8internal14dense_map_nodeIjNS0_9basic_anyILm0ELm8EEEEEN4test18throwing_allocatorIS5_EEE14_M_move_assignEOS9_St17integral_constantIbLb1EE(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::vector.557", align 8   ; 10 uses
+  %2 = alloca %"class.std::vector.557", align 8   ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #28
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !564, !noalias !2200 ; 3 uses
@@ -308,20 +308,20 @@ _ZN4test18throwing_allocatorIN4entt8internal14dense_map_nodeIjNS1_9basic_anyILm0
   %i.ak = load ptr, ptr %i.ai, align 8, !tbaa !675
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.an = load <2 x ptr>, ptr %i.aj, align 8, !tbaa !368
-  %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %4 = load ptr, ptr %i.ah, align 8, !tbaa !675
-  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
+  %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 40
+  %4 = load ptr, ptr %i.ap, align 8, !tbaa !677
+  %i.aq = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !368
   store ptr %i.ak, ptr %i.ah, align 8, !tbaa !675
-  %i.aq = load <2 x ptr>, ptr %i.ap, align 8, !tbaa !368
   %i.ar = load <2 x ptr>, ptr %i.al, align 8, !tbaa !368
   store <2 x ptr> %i.an, ptr %i.ai, align 8, !tbaa !368
   %i.as = load ptr, ptr %i.ao, align 8, !tbaa !677
   store ptr %i.as, ptr %i.am, align 8, !tbaa !677
-  store ptr %4, ptr %i.aj, align 8, !tbaa !675
-  store <2 x ptr> %i.ar, ptr %i.ap, align 8, !tbaa !368
-  store <2 x ptr> %i.aq, ptr %3, align 8, !tbaa !368
+  store <2 x ptr> %i.ar, ptr %3, align 8, !tbaa !368
+  store <2 x ptr> %i.aq, ptr %i.aj, align 8, !tbaa !368
+  store ptr %4, ptr %i.ao, align 8, !tbaa !677
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.au = load <2 x ptr>, ptr %i.at, align 8, !tbaa !179
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.at, i8 0, i64 16, i1 false), !tbaa !179
@@ -383,7 +383,7 @@ _ZN4test18throwing_allocatorIN4entt8internal14dense_map_nodeIjNS1_9basic_anyILm0
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden void @_ZNSt6vectorIN4entt8internal14dense_map_nodeIjSt10shared_ptrINS0_16basic_sparse_setINS0_6entityEN4test18throwing_allocatorIS5_EEEEEEENS7_ISB_EEE14_M_move_assignEOSD_St17integral_constantIbLb1EE(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::vector.564", align 8   ; 10 uses
+  %2 = alloca %"class.std::vector.564", align 8   ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #28
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !564, !noalias !2205 ; 3 uses
@@ -486,20 +486,20 @@ _ZN4test18throwing_allocatorIN4entt8internal14dense_map_nodeIjSt10shared_ptrINS1
   %i.ak = load ptr, ptr %i.ai, align 8, !tbaa !630
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.an = load <2 x ptr>, ptr %i.aj, align 8, !tbaa !678
-  %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %4 = load ptr, ptr %i.ah, align 8, !tbaa !630
-  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
+  %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 40
+  %4 = load ptr, ptr %i.ap, align 8, !tbaa !641
+  %i.aq = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !678
   store ptr %i.ak, ptr %i.ah, align 8, !tbaa !630
-  %i.aq = load <2 x ptr>, ptr %i.ap, align 8, !tbaa !678
   %i.ar = load <2 x ptr>, ptr %i.al, align 8, !tbaa !678
   store <2 x ptr> %i.an, ptr %i.ai, align 8, !tbaa !678
   %i.as = load ptr, ptr %i.ao, align 8, !tbaa !641
   store ptr %i.as, ptr %i.am, align 8, !tbaa !641
-  store ptr %4, ptr %i.aj, align 8, !tbaa !630
-  store <2 x ptr> %i.ar, ptr %i.ap, align 8, !tbaa !678
-  store <2 x ptr> %i.aq, ptr %3, align 8, !tbaa !678
+  store <2 x ptr> %i.ar, ptr %3, align 8, !tbaa !678
+  store <2 x ptr> %i.aq, ptr %i.aj, align 8, !tbaa !678
+  store ptr %4, ptr %i.ao, align 8, !tbaa !641
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.au = load <2 x ptr>, ptr %i.at, align 8, !tbaa !179
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.at, i8 0, i64 16, i1 false), !tbaa !179
@@ -561,7 +561,7 @@ _ZN4test18throwing_allocatorIN4entt8internal14dense_map_nodeIjSt10shared_ptrINS1
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden void @_ZNSt6vectorIN4entt8internal14dense_map_nodeIjSt10shared_ptrINS1_16group_descriptorEEEEN4test18throwing_allocatorIS6_EEE14_M_move_assignEOSA_St17integral_constantIbLb1EE(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::vector.571", align 8   ; 10 uses
+  %2 = alloca %"class.std::vector.571", align 8   ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #28
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !564, !noalias !2210 ; 3 uses
@@ -664,20 +664,20 @@ _ZN4test18throwing_allocatorIN4entt8internal14dense_map_nodeIjSt10shared_ptrINS2
   %i.ak = load ptr, ptr %i.ai, align 8, !tbaa !690
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.an = load <2 x ptr>, ptr %i.aj, align 8, !tbaa !370
-  %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %4 = load ptr, ptr %i.ah, align 8, !tbaa !690
-  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
+  %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 40
+  %4 = load ptr, ptr %i.ap, align 8, !tbaa !691
+  %i.aq = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !370
   store ptr %i.ak, ptr %i.ah, align 8, !tbaa !690
-  %i.aq = load <2 x ptr>, ptr %i.ap, align 8, !tbaa !370
   %i.ar = load <2 x ptr>, ptr %i.al, align 8, !tbaa !370
   store <2 x ptr> %i.an, ptr %i.ai, align 8, !tbaa !370
   %i.as = load ptr, ptr %i.ao, align 8, !tbaa !691
   store ptr %i.as, ptr %i.am, align 8, !tbaa !691
-  store ptr %4, ptr %i.aj, align 8, !tbaa !690
-  store <2 x ptr> %i.ar, ptr %i.ap, align 8, !tbaa !370
-  store <2 x ptr> %i.aq, ptr %3, align 8, !tbaa !370
+  store <2 x ptr> %i.ar, ptr %3, align 8, !tbaa !370
+  store <2 x ptr> %i.aq, ptr %i.aj, align 8, !tbaa !370
+  store ptr %4, ptr %i.ao, align 8, !tbaa !691
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.au = load <2 x ptr>, ptr %i.at, align 8, !tbaa !179
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.at, i8 0, i64 16, i1 false), !tbaa !179

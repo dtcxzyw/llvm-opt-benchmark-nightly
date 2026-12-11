@@ -205,12 +205,12 @@ middle.block576:                                  ; preds = %vector.body570
   br i1 %.not424491, label %..preheader486_crit_edge, label %.lr.ph
 
 ..preheader486_crit_edge:                         ; preds = %middle.block576
-  %.pre555 = zext nneg i32 %.0398 to i64
+  %.pre555 = zext i32 %.0398 to i64
   br label %.preheader486
 
 .lr.ph:                                           ; preds = %middle.block576
   %i.yc = getelementptr inbounds nuw i8, ptr %0, i64 4512
-  %i.yd = zext nneg i32 %.0398 to i64             ; 2 uses
+  %i.yd = zext i32 %.0398 to i64                  ; 2 uses
   %i.ye = add nuw i32 %i.vd, 1
   %wide.trip.count = zext i32 %i.ye to i64
   br label %bb.i

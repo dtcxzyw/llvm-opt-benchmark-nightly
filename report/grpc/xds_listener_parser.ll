@@ -204,18 +204,18 @@ bb.ci:                                            ; preds = %._crit_edge286.i
   %i.pe = getelementptr inbounds nuw i8, ptr %32, i64 40
   %i.pf = load <2 x ptr>, ptr %i.p, align 8, !tbaa !175, !noalias !461
   store <2 x ptr> %i.pf, ptr %i.pe, align 8, !tbaa !175, !alias.scope !461
-  %i.pg = getelementptr inbounds nuw i8, ptr %32, i64 56
-  %i.ph = getelementptr inbounds nuw i8, ptr %13, i64 56
-  %i.pi = load ptr, ptr %i.ph, align 8, !tbaa !187, !noalias !461
+  %44 = getelementptr inbounds nuw i8, ptr %32, i64 56
+  %i.pg = getelementptr inbounds nuw i8, ptr %13, i64 56
+  %i.ph = getelementptr inbounds nuw i8, ptr %13, i64 72
+  %i.pi = load ptr, ptr %i.pg, align 8, !tbaa !187, !noalias !461
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.p, i8 0, i64 24, i1 false), !tbaa !175, !noalias !461
   %i.pj = load ptr, ptr %i.iq, align 8, !tbaa !193, !noalias !461
-  %44 = getelementptr inbounds nuw i8, ptr %13, i64 72
-  %i.pk = load <2 x ptr>, ptr %44, align 8, !tbaa !189, !noalias !461
+  %i.pk = load <2 x ptr>, ptr %i.ph, align 8, !tbaa !189, !noalias !461
   %i.pl = insertelement <4 x ptr> poison, ptr %i.pi, i64 0
   %i.pm = insertelement <4 x ptr> %i.pl, ptr %i.pj, i64 1
   %i.pn = shufflevector <2 x ptr> %i.pk, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.po = shufflevector <4 x ptr> %i.pm, <4 x ptr> %i.pn, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %i.po, ptr %i.pg, align 8, !tbaa !118, !alias.scope !461
+  store <4 x ptr> %i.po, ptr %44, align 8, !tbaa !118, !alias.scope !461
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.iq, i8 0, i64 24, i1 false), !tbaa !189, !noalias !461
   %i.pp = getelementptr inbounds nuw i8, ptr %32, i64 88
   %i.pq = getelementptr inbounds nuw i8, ptr %13, i64 88 ; 2 uses

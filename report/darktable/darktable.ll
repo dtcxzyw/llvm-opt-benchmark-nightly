@@ -92,9 +92,9 @@ bb.a:
   store ptr %i.b, ptr %i.c, align 8, !tbaa !18
   %i.d = tail call ptr @gtk_event_box_new() #9    ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 424 ; 3 uses
-  store ptr %i.d, ptr %i.e, align 8, !tbaa !77
+  store ptr %i.d, ptr %i.e, align 8, !tbaa !78
   %i.f = tail call i64 @g_signal_connect_data(ptr noundef %i.d, ptr noundef nonnull @.str.1, ptr noundef nonnull @_lib_darktable_draw_callback, ptr noundef %0, ptr noundef null, i32 noundef 0) #9 ; 0 uses
-  %i.g = load ptr, ptr %i.e, align 8, !tbaa !77
+  %i.g = load ptr, ptr %i.e, align 8, !tbaa !78
   %i.h = tail call i64 @g_signal_connect_data(ptr noundef %i.g, ptr noundef nonnull @.str.2, ptr noundef nonnull @_lib_darktable_button_press_callback, ptr noundef %0, ptr noundef null, i32 noundef 0) #9 ; 0 uses
   %i.i = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 104), align 8, !tbaa !62
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 1432
@@ -150,7 +150,7 @@ bb.h:                                             ; preds = %bb.f
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 1432
   %i.ab = load double, ptr %i.aa, align 8, !tbaa !68
   %i.ac = getelementptr inbounds nuw i8, ptr %i.z, i64 1440
-  %i.ad = load double, ptr %i.ac, align 8, !tbaa !78
+  %i.ad = load double, ptr %i.ac, align 8, !tbaa !79
   %i.ae = fmul reassoc nsz arcp contract afn double %i.ad, %i.ab ; 2 uses
   %i.af = fmul reassoc nsz arcp contract afn double %i.ae, %i.y
   %i.ag = fptosi double %i.af to i32              ; 3 uses
@@ -167,7 +167,7 @@ bb.h:                                             ; preds = %bb.f
   %i.aq = call ptr @cairo_image_surface_create_for_data(ptr noundef %i.ao, i32 noundef 0, i32 noundef %i.ag, i32 noundef %i.aj, i32 noundef %i.ak) #9 ; 3 uses
   %i.ar = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 104), align 8, !tbaa !62
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 1440
-  %i.at = load double, ptr %i.as, align 8, !tbaa !78 ; 2 uses
+  %i.at = load double, ptr %i.as, align 8, !tbaa !79 ; 2 uses
   call void @cairo_surface_set_device_scale(ptr noundef %i.aq, double noundef %i.at, double noundef %i.at) #9
   store ptr %i.aq, ptr %i.b, align 8, !tbaa !70
   %i.au = call i32 @cairo_surface_status(ptr noundef %i.aq) #9
@@ -223,7 +223,7 @@ bb.m:                                             ; preds = %bb.l
   %i.bi = sitofp reassoc nsz arcp contract afn i32 %i.bh to double
   %i.bj = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 104), align 8, !tbaa !62 ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 1440
-  %i.bl = load double, ptr %i.bk, align 8, !tbaa !78
+  %i.bl = load double, ptr %i.bk, align 8, !tbaa !79
   %i.bm = fdiv reassoc nsz arcp contract afn double %i.bi, %i.bl
   %i.bn = fptosi double %i.bm to i32
   %.pr = load ptr, ptr %i.b, align 8, !tbaa !70   ; 2 uses
@@ -237,7 +237,7 @@ bb.n:                                             ; preds = %bb.m
   %i.bq = sitofp reassoc nsz arcp contract afn i32 %i.bp to double
   %i.br = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 104), align 8, !tbaa !62 ; 2 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 1440
-  %i.bt = load double, ptr %i.bs, align 8, !tbaa !78
+  %i.bt = load double, ptr %i.bs, align 8, !tbaa !79
   %i.bu = fdiv reassoc nsz arcp contract afn double %i.bq, %i.bt
   %i.bv = fptosi double %i.bu to i32
   br label %bb.o
@@ -246,7 +246,7 @@ bb.o:                                             ; preds = %.thread, %bb.m, %bb
   %i.bw = phi ptr [ %i.br, %bb.n ], [ %i.bj, %bb.m ], [ %.pre, %.thread ]
   %i.bx = phi ptr [ %i.bo, %bb.n ], [ %i.bo, %bb.m ], [ %i.bg, %.thread ]
   %i.by = phi i32 [ %i.bv, %bb.n ], [ 0, %bb.m ], [ 0, %.thread ]
-  %i.bz = getelementptr inbounds nuw i8, ptr %i.b, i64 20 ; 2 uses
+  %i.bz = getelementptr inbounds nuw i8, ptr %i.b, i64 20
   store i32 %i.by, ptr %i.bz, align 4, !tbaa !73
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bw, i64 1432
   %i.cb = load double, ptr %i.ca, align 8, !tbaa !68
@@ -269,7 +269,7 @@ bb.p:                                             ; preds = %bb.o
   %i.ci = sitofp reassoc nsz arcp contract afn i32 %i.ch to double
   %i.cj = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 104), align 8, !tbaa !62 ; 2 uses
   %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 1440
-  %i.cl = load double, ptr %i.ck, align 8, !tbaa !78
+  %i.cl = load double, ptr %i.ck, align 8, !tbaa !79
   %i.cm = fdiv reassoc nsz arcp contract afn double %i.ci, %i.cl
   %i.cn = fptosi double %i.cm to i32
   %.pr78 = load ptr, ptr %i.cf, align 8, !tbaa !74 ; 2 uses
@@ -283,7 +283,7 @@ bb.q:                                             ; preds = %bb.p
   %i.cq = sitofp reassoc nsz arcp contract afn i32 %i.cp to double
   %i.cr = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 104), align 8, !tbaa !62 ; 2 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cr, i64 1440
-  %i.ct = load double, ptr %i.cs, align 8, !tbaa !78
+  %i.ct = load double, ptr %i.cs, align 8, !tbaa !79
   %i.cu = fdiv reassoc nsz arcp contract afn double %i.cq, %i.ct
   %i.cv = fptosi double %i.cu to i32
   br label %bb.r
@@ -293,18 +293,18 @@ bb.r:                                             ; preds = %.thread79, %bb.p, %
   %i.cx = phi i32 [ %i.cv, %bb.q ], [ 0, %bb.p ], [ 0, %.thread79 ]
   %i.cy = getelementptr inbounds nuw i8, ptr %i.b, i64 36
   store i32 %i.cx, ptr %i.cy, align 4, !tbaa !76
-  %i.cz = load ptr, ptr %i.e, align 8, !tbaa !77
-  %1 = load i32, ptr %i.bx, align 8, !tbaa !72
-  %2 = getelementptr inbounds nuw i8, ptr %i.cw, i64 1432
-  %3 = load double, ptr %2, align 8, !tbaa !68    ; 2 uses
-  %4 = fmul reassoc nsz arcp contract afn double %3, 1.800000e+02
-  %5 = fptosi double %4 to i32
-  %6 = add nsw i32 %1, %5
-  %7 = load i32, ptr %i.bz, align 4, !tbaa !73
-  %8 = fmul reassoc nsz arcp contract afn double %3, 8.000000e+00
-  %9 = fptosi double %8 to i32
-  %10 = add nsw i32 %7, %9
-  call void @gtk_widget_set_size_request(ptr noundef %i.cz, i32 noundef %6, i32 noundef %10) #9
+  %i.cz = load ptr, ptr %i.e, align 8, !tbaa !78
+  %1 = getelementptr inbounds nuw i8, ptr %i.cw, i64 1432
+  %2 = load double, ptr %1, align 8, !tbaa !68
+  %3 = load <2 x i32>, ptr %i.bx, align 8, !tbaa !77
+  %4 = insertelement <2 x double> poison, double %2, i64 0
+  %5 = shufflevector <2 x double> %4, <2 x double> poison, <2 x i32> zeroinitializer
+  %6 = fmul reassoc nsz arcp contract afn <2 x double> %5, <double 1.800000e+02, double 8.000000e+00>
+  %7 = fptosi <2 x double> %6 to <2 x i32>
+  %8 = add nsw <2 x i32> %3, %7                   ; 2 uses
+  %9 = extractelement <2 x i32> %8, i64 0
+  %10 = extractelement <2 x i32> %8, i64 1
+  call void @gtk_widget_set_size_request(ptr noundef %i.cz, i32 noundef %9, i32 noundef %10) #9
   ret void
 }
 
@@ -330,7 +330,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
   call void @gtk_widget_get_allocation(ptr noundef %0, ptr noundef nonnull %3) #9
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.g = load <2 x i32>, ptr %i.f, align 4, !tbaa !79
+  %i.g = load <2 x i32>, ptr %i.f, align 4, !tbaa !77
   %i.h = sitofp reassoc nsz arcp contract afn <2 x i32> %i.g to <2 x double> ; 2 uses
   %i.i = extractelement <2 x double> %i.h, i64 0
   %i.j = extractelement <2 x double> %i.h, i64 1
@@ -726,9 +726,9 @@ attributes #11 = { nounwind allocsize(0,1) }
 !74 = !{!69, !66, i64 24}
 !75 = !{!69, !8, i64 32}
 !76 = !{!69, !8, i64 36}
-!77 = !{!17, !16, i64 424}
-!78 = !{!67, !52, i64 1440}
-!79 = !{!8, !8, i64 0}
+!77 = !{!8, !8, i64 0}
+!78 = !{!17, !16, i64 424}
+!79 = !{!67, !52, i64 1440}
 !80 = !{!"p1 _ZTS21_PangoFontDescription", !11, i64 0}
 !81 = !{!80, !80, i64 0}
 !82 = !{!"p1 _ZTS8_GdkRGBA", !11, i64 0}

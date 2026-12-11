@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %bb.g
   br label %bb.i
 
 bb.i:                                             ; preds = %.thread, %bb.h
-  %wide.trip.count.pre-phi = phi i64 [ %i.u, %.thread ], [ %i.r, %bb.h ] ; 8 uses
+  %wide.trip.count.pre-phi = phi i64 [ %i.u, %.thread ], [ %i.r, %bb.h ] ; 12 uses
   %i.x = phi ptr [ %i.w, %.thread ], [ %i.t, %bb.h ] ; 5 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 6 uses
   %i.z = add nsw i64 %wide.trip.count.pre-phi, -1 ; 2 uses
@@ -245,8 +245,8 @@ bb.j:                                             ; preds = %bb.j, %.epil.prehea
 .lr.ph:                                           ; preds = %.preheader71
   %i.af = load ptr, ptr %i.y, align 8, !tbaa !44  ; 9 uses
   %i.ag = sext i32 %i.d to i64                    ; 4 uses
-  %wide.trip.count81 = zext nneg i32 %spec.store.select to i64 ; 3 uses
-  %i.ah = sub nsw i64 %wide.trip.count81, %i.ag
+  %wide.trip.count81 = zext nneg i32 %spec.store.select to i64
+  %i.ah = sub nsw i64 %wide.trip.count.pre-phi, %i.ag
   %xtraiter99 = and i64 %i.ah, 7                  ; 2 uses
   %lcmp.mod100.not = icmp eq i64 %xtraiter99, 0
   br i1 %lcmp.mod100.not, label %.prol.loopexit, label %.prol.preheader
@@ -264,7 +264,7 @@ bb.j:                                             ; preds = %bb.j, %.epil.prehea
 
 .prol.loopexit:                                   ; preds = %.prol.preheader, %.lr.ph
   %indvars.iv78.unr = phi i64 [ %i.ag, %.lr.ph ], [ %indvars.iv.next79.prol, %.prol.preheader ]
-  %i.ak = sub nsw i64 %i.ag, %wide.trip.count81
+  %i.ak = sub nsw i64 %i.ag, %wide.trip.count.pre-phi
   %i.al = icmp ugt i64 %i.ak, -8
   br i1 %i.al, label %._crit_edge, label %.lr.ph.new
 
@@ -291,7 +291,7 @@ bb.k:                                             ; preds = %bb.k, %.new
   %i.ax = getelementptr inbounds nuw [8 x i8], ptr %i.aw, i64 %indvars.iv.next.2
   store ptr %i.av, ptr %i.ax, align 8, !tbaa !45
   %indvars.iv.next.3 = add nuw nsw i64 %indvars.iv, 4 ; 2 uses
-  %niter.next.3 = add i64 %niter, 4               ; 2 uses
+  %niter.next.3 = add nuw nsw i64 %niter, 4       ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
   br i1 %niter.ncmp.3, label %.preheader71.unr-lcssa, label %bb.k, !llvm.loop !94
 
@@ -421,8 +421,8 @@ bb.s:                                             ; preds = %bb.s, %.epil.prehea
 .lr.ph76:                                         ; preds = %.preheader
   %i.cs = load ptr, ptr %i.cn, align 8, !tbaa !44 ; 9 uses
   %i.ct = sext i32 %i.d to i64                    ; 4 uses
-  %wide.trip.count91 = zext nneg i32 %spec.store.select to i64 ; 3 uses
-  %i.cu = sub nsw i64 %wide.trip.count91, %i.ct
+  %wide.trip.count91 = zext nneg i32 %spec.store.select to i64
+  %i.cu = sub nsw i64 %wide.trip.count.pre-phi, %i.ct
   %xtraiter111 = and i64 %i.cu, 7                 ; 2 uses
   %lcmp.mod112.not = icmp eq i64 %xtraiter111, 0
   br i1 %lcmp.mod112.not, label %.prol.loopexit110, label %.prol.preheader109
@@ -440,7 +440,7 @@ bb.s:                                             ; preds = %bb.s, %.epil.prehea
 
 .prol.loopexit110:                                ; preds = %.prol.preheader109, %.lr.ph76
   %indvars.iv88.unr = phi i64 [ %i.ct, %.lr.ph76 ], [ %indvars.iv.next89.prol, %.prol.preheader109 ]
-  %i.cx = sub nsw i64 %i.ct, %wide.trip.count91
+  %i.cx = sub nsw i64 %i.ct, %wide.trip.count.pre-phi
   %i.cy = icmp ugt i64 %i.cx, -8
   br i1 %i.cy, label %.loopexit, label %.lr.ph76.new
 
@@ -467,7 +467,7 @@ bb.t:                                             ; preds = %bb.t, %.new101
   %i.dk = getelementptr inbounds nuw [8 x i8], ptr %i.dj, i64 %indvars.iv.next84.2
   store ptr %i.di, ptr %i.dk, align 8, !tbaa !45
   %indvars.iv.next84.3 = add nuw nsw i64 %indvars.iv83, 4 ; 2 uses
-  %niter108.next.3 = add i64 %niter108, 4         ; 2 uses
+  %niter108.next.3 = add nuw nsw i64 %niter108, 4 ; 2 uses
   %niter108.ncmp.3 = icmp eq i64 %niter108.next.3, %unroll_iter107
   br i1 %niter108.ncmp.3, label %.preheader.unr-lcssa, label %bb.t, !llvm.loop !98
 

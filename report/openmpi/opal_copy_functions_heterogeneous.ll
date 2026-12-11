@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %datatype_check.exit
   store i8 %i.ag, ptr %i.ac, align 1, !tbaa !81
   %i.ah = getelementptr inbounds i8, ptr %i.ac, i64 %7 ; 2 uses
   %i.ai = getelementptr inbounds i8, ptr %i.ad, i64 %.04584 ; 2 uses
-  %niter106.next.3 = add nuw i64 %niter106, 4     ; 2 uses
+  %niter106.next.3 = add i64 %niter106, 4         ; 2 uses
   %niter106.ncmp.3 = icmp eq i64 %niter106.next.3, %unroll_iter105
   br i1 %niter106.ncmp.3, label %.loopexit.loopexit.unr-lcssa, label %.lr.ph73, !llvm.loop !74
 
@@ -237,7 +237,7 @@ bb.f:                                             ; preds = %datatype_check.exit
   store i8 %i.ba, ptr %i.aw, align 1, !tbaa !81
   %i.bb = getelementptr inbounds i8, ptr %i.aw, i64 %7 ; 2 uses
   %i.bc = getelementptr inbounds i8, ptr %i.ax, i64 %.04584 ; 2 uses
-  %niter100.next.3 = add nuw i64 %niter100, 4     ; 2 uses
+  %niter100.next.3 = add i64 %niter100, 4         ; 2 uses
   %niter100.ncmp.3 = icmp eq i64 %niter100.next.3, %unroll_iter99
   br i1 %niter100.ncmp.3, label %.loopexit.loopexit92.unr-lcssa, label %.lr.ph69, !llvm.loop !75
 
@@ -269,7 +269,7 @@ bb.f:                                             ; preds = %datatype_check.exit
   store i8 %i.bu, ptr %i.bq, align 1, !tbaa !81
   %i.bv = getelementptr inbounds i8, ptr %i.bq, i64 %7 ; 2 uses
   %i.bw = getelementptr inbounds i8, ptr %i.br, i64 %.04584 ; 2 uses
-  %niter.next.3 = add nuw i64 %niter, 4           ; 2 uses
+  %niter.next.3 = add i64 %niter, 4               ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
   br i1 %niter.ncmp.3, label %.loopexit.loopexit93.unr-lcssa, label %.lr.ph, !llvm.loop !76
 
