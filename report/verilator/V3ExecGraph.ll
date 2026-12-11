@@ -205,7 +205,7 @@ bb.ai:                                            ; preds = %_ZNSt7__cxx1112basi
 
 bb.aj:                                            ; preds = %._crit_edge229
   %i.ey = uitofp i64 %.2 to double
-  %i.ez = fdiv double 1.000000e+07, %i.ey         ; 3 uses
+  %i.ez = fdiv double 1.000000e+07, %i.ey         ; 2 uses
   %i.fa = call noundef i32 @_ZL5debugv()
   %i.fb = icmp sgt i32 %i.fa, 4
   br i1 %i.fb, label %bb.ak, label %bb.az, !prof !128
@@ -430,30 +430,30 @@ bb.ay:                                            ; preds = %_ZNSt7__cxx1112basi
 bb.az:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit173, %bb.aj
   %.sroa.0179.0231 = load ptr, ptr %i.a, align 8, !tbaa !123 ; 2 uses
   %.not198232 = icmp eq ptr %.sroa.0179.0231, null
-  br i1 %.not198232, label %.loopexit, label %.lr.ph235
+  br i1 %.not198232, label %.loopexit, label %.lr.ph235.preheader
 
-.lr.ph235:                                        ; preds = %bb.az, %.lr.ph235
-  %.sroa.0179.0233 = phi ptr [ %.sroa.0179.0, %.lr.ph235 ], [ %.sroa.0179.0231, %bb.az ] ; 3 uses
+.lr.ph235.preheader:                              ; preds = %bb.az
+  %16 = insertelement <2 x double> poison, double %i.ez, i64 0
+  %17 = shufflevector <2 x double> %16, <2 x double> poison, <2 x i32> zeroinitializer
+  br label %.lr.ph235
+
+.lr.ph235:                                        ; preds = %.lr.ph235.preheader, %.lr.ph235
+  %.sroa.0179.0233 = phi ptr [ %.sroa.0179.0, %.lr.ph235 ], [ %.sroa.0179.0231, %.lr.ph235.preheader ] ; 2 uses
   %i.hn = getelementptr inbounds nuw i8, ptr %.sroa.0179.0233, i64 16 ; 2 uses
-  %16 = load i64, ptr %i.hn, align 8, !tbaa !374  ; 2 uses
-  %17 = uitofp i64 %16 to double
-  %18 = fmul double %i.ez, %17                    ; 2 uses
-  %19 = icmp ne i64 %16, 0
-  %20 = fcmp olt double %18, 1.000000e+00
-  %or.cond.i177 = and i1 %19, %20
-  %i.ho = fptoui double %18 to i64
-  %21 = select i1 %or.cond.i177, i64 1, i64 %i.ho
-  store i64 %21, ptr %i.hn, align 8, !tbaa !374
-  %22 = getelementptr inbounds nuw i8, ptr %.sroa.0179.0233, i64 24 ; 2 uses
-  %23 = load i64, ptr %22, align 8, !tbaa !373    ; 2 uses
-  %24 = uitofp i64 %23 to double
-  %25 = fmul double %i.ez, %24                    ; 2 uses
-  %26 = icmp ne i64 %23, 0
-  %27 = fcmp olt double %25, 1.000000e+00
-  %or.cond.i178 = and i1 %26, %27
-  %28 = fptoui double %25 to i64
-  %29 = select i1 %or.cond.i178, i64 1, i64 %28
-  store i64 %29, ptr %22, align 8, !tbaa !373
+  %18 = load <2 x i64>, ptr %i.hn, align 8, !tbaa !32 ; 2 uses
+  %19 = uitofp <2 x i64> %18 to <2 x double>
+  %20 = fmul <2 x double> %17, %19                ; 3 uses
+  %21 = extractelement <2 x double> %20, i64 0
+  %i.ho = fptoui double %21 to i64
+  %22 = icmp ne <2 x i64> %18, zeroinitializer
+  %23 = fcmp olt <2 x double> %20, splat (double 1.000000e+00)
+  %24 = and <2 x i1> %22, %23
+  %25 = extractelement <2 x double> %20, i64 1
+  %26 = fptoui double %25 to i64
+  %27 = insertelement <2 x i64> poison, i64 %i.ho, i64 0
+  %28 = insertelement <2 x i64> %27, i64 %26, i64 1
+  %29 = select <2 x i1> %24, <2 x i64> splat (i64 1), <2 x i64> %28
+  store <2 x i64> %29, ptr %i.hn, align 8, !tbaa !32
   %.sroa.0179.0 = load ptr, ptr %.sroa.0179.0233, align 8, !tbaa !123 ; 2 uses
   %.not198 = icmp eq ptr %.sroa.0179.0, null
   br i1 %.not198, label %.loopexit, label %.lr.ph235

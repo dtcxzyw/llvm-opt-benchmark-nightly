@@ -205,10 +205,7 @@ _ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit: ; preds = %_ZNK25b
   %i.bu = fmul float %i.bm, %i.bs
   store float %i.bu, ptr %i.bt, align 8, !tbaa !41
   %i.bv = load ptr, ptr %0, align 8, !tbaa !52    ; 13 uses
-  %i.bw = add nuw nsw i32 %1, 1                   ; 9 uses
-  %4 = insertelement <2 x i32> poison, i32 %1, i64 0
-  %5 = insertelement <2 x i32> %4, i32 %2, i64 1  ; 3 uses
-  %6 = add nuw nsw <2 x i32> %5, <i32 1, i32 0>   ; 3 uses
+  %i.bw = add nuw nsw i32 %1, 1                   ; 12 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.by = load ptr, ptr %i.bv, align 8, !tbaa !10
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 136
@@ -262,7 +259,9 @@ bb.j:                                             ; preds = %_ZNK25btHeightfield
 
 bb.k:                                             ; preds = %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit
   %i.dk = getelementptr inbounds nuw i8, ptr %i.bv, i64 100
-  %i.dl = sitofp <2 x i32> %6 to <2 x float>
+  %4 = insertelement <2 x i32> poison, i32 %i.bw, i64 0
+  %5 = insertelement <2 x i32> %4, i32 %2, i64 1
+  %i.dl = sitofp <2 x i32> %5 to <2 x float>
   %i.dm = load <2 x float>, ptr %i.dk, align 4, !tbaa !41
   %i.dn = fmul <2 x float> %i.dm, splat (float 5.000000e-01)
   %i.do = fsub <2 x float> %i.dl, %i.dn
@@ -291,8 +290,7 @@ _ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit52: ; preds = %_ZNK2
   %i.ec = fmul float %i.du, %i.ea
   store float %i.ec, ptr %i.eb, align 8, !tbaa !41
   %i.ed = load ptr, ptr %0, align 8, !tbaa !52    ; 13 uses
-  %i.ee = add nuw nsw i32 %2, 1                   ; 11 uses
-  %7 = add nuw nsw <2 x i32> %5, <i32 0, i32 1>
+  %i.ee = add nuw nsw i32 %2, 1                   ; 12 uses
   %i.ef = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 3 uses
   %i.eg = load ptr, ptr %i.ed, align 8, !tbaa !10
   %i.eh = getelementptr inbounds nuw i8, ptr %i.eg, i64 136
@@ -346,6 +344,7 @@ bb.m:                                             ; preds = %_ZNK25btHeightfield
 
 bb.n:                                             ; preds = %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit52
   %i.fs = getelementptr inbounds nuw i8, ptr %i.ed, i64 100
+  %6 = insertelement <2 x i32> poison, i32 %i.bw, i64 0
   %i.ft = insertelement <2 x i32> %6, i32 %i.ee, i64 1
   %i.fu = sitofp <2 x i32> %i.ft to <2 x float>
   %i.fv = load <2 x float>, ptr %i.fs, align 4, !tbaa !41
@@ -443,7 +442,9 @@ bb.p:                                             ; preds = %_ZNK25btHeightfield
 
 bb.q:                                             ; preds = %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit59
   %i.ih = getelementptr inbounds nuw i8, ptr %i.gr, i64 100
-  %i.ii = sitofp <2 x i32> %5 to <2 x float>
+  %7 = insertelement <2 x i32> poison, i32 %1, i64 0
+  %8 = insertelement <2 x i32> %7, i32 %2, i64 1
+  %i.ii = sitofp <2 x i32> %8 to <2 x float>
   %i.ij = load <2 x float>, ptr %i.ih, align 4, !tbaa !41
   %i.ik = fmul <2 x float> %i.ij, splat (float 5.000000e-01)
   %i.il = fsub <2 x float> %i.ii, %i.ik
@@ -527,7 +528,8 @@ bb.s:                                             ; preds = %_ZNK25btHeightfield
 
 bb.t:                                             ; preds = %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit66
   %i.ko = getelementptr inbounds nuw i8, ptr %i.iy, i64 100
-  %i.kp = insertelement <2 x i32> %6, i32 %i.ee, i64 1
+  %9 = insertelement <2 x i32> poison, i32 %i.bw, i64 0
+  %i.kp = insertelement <2 x i32> %9, i32 %i.ee, i64 1
   %i.kq = sitofp <2 x i32> %i.kp to <2 x float>
   %i.kr = load <2 x float>, ptr %i.ko, align 4, !tbaa !41
   %i.ks = fmul <2 x float> %i.kr, splat (float 5.000000e-01)
@@ -612,7 +614,9 @@ bb.v:                                             ; preds = %_ZNK25btHeightfield
 
 bb.w:                                             ; preds = %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit73
   %i.mw = getelementptr inbounds nuw i8, ptr %i.lg, i64 100
-  %i.mx = sitofp <2 x i32> %7 to <2 x float>
+  %10 = insertelement <2 x i32> poison, i32 %1, i64 0
+  %11 = insertelement <2 x i32> %10, i32 %i.ee, i64 1
+  %i.mx = sitofp <2 x i32> %11 to <2 x float>
   %i.my = load <2 x float>, ptr %i.mw, align 4, !tbaa !41
   %i.mz = fmul <2 x float> %i.my, splat (float 5.000000e-01)
   %i.na = fsub <2 x float> %i.mx, %i.mz
@@ -721,10 +725,7 @@ _ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit87: ; preds = %_ZNK2
   %i.pu = fmul float %i.pm, %i.ps
   store float %i.pu, ptr %i.pt, align 8, !tbaa !41
   %i.pv = load ptr, ptr %0, align 8, !tbaa !52    ; 13 uses
-  %i.pw = add nuw nsw i32 %2, 1                   ; 9 uses
-  %8 = insertelement <2 x i32> poison, i32 %1, i64 0
-  %9 = insertelement <2 x i32> %8, i32 %2, i64 1  ; 5 uses
-  %10 = add nuw nsw <2 x i32> %9, <i32 0, i32 1>
+  %i.pw = add nuw nsw i32 %2, 1                   ; 12 uses
   %i.px = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.py = load ptr, ptr %i.pv, align 8, !tbaa !10
   %i.pz = getelementptr inbounds nuw i8, ptr %i.py, i64 136
@@ -777,9 +778,10 @@ bb.ac:                                            ; preds = %_ZNK25btHeightfield
   br label %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit94.sink.split
 
 bb.ad:                                            ; preds = %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit87
-  %11 = add nuw nsw <2 x i32> %9, <i32 0, i32 1>
   %12 = getelementptr inbounds nuw i8, ptr %i.pv, i64 100
-  %i.rk = sitofp <2 x i32> %11 to <2 x float>
+  %13 = insertelement <2 x i32> poison, i32 %1, i64 0
+  %14 = insertelement <2 x i32> %13, i32 %i.pw, i64 1
+  %i.rk = sitofp <2 x i32> %14 to <2 x float>
   %i.rl = load <2 x float>, ptr %12, align 4, !tbaa !41
   %i.rm = fmul <2 x float> %i.rl, splat (float 5.000000e-01)
   %i.rn = fsub <2 x float> %i.rk, %i.rm
@@ -808,8 +810,7 @@ _ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit94: ; preds = %_ZNK2
   %i.sb = fmul float %i.rt, %i.rz
   store float %i.sb, ptr %i.sa, align 8, !tbaa !41
   %i.sc = load ptr, ptr %0, align 8, !tbaa !52    ; 13 uses
-  %i.sd = add nuw nsw i32 %1, 1                   ; 9 uses
-  %13 = add nuw nsw <2 x i32> %9, <i32 1, i32 0>
+  %i.sd = add nuw nsw i32 %1, 1                   ; 12 uses
   %i.se = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 3 uses
   %i.sf = load ptr, ptr %i.sc, align 8, !tbaa !10
   %i.sg = getelementptr inbounds nuw i8, ptr %i.sf, i64 136
@@ -862,9 +863,10 @@ bb.af:                                            ; preds = %_ZNK25btHeightfield
   br label %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit101.sink.split
 
 bb.ag:                                            ; preds = %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit94
-  %14 = add nuw nsw <2 x i32> %9, <i32 1, i32 0>
   %15 = getelementptr inbounds nuw i8, ptr %i.sc, i64 100
-  %i.tr = sitofp <2 x i32> %14 to <2 x float>
+  %16 = insertelement <2 x i32> poison, i32 %i.sd, i64 0
+  %17 = insertelement <2 x i32> %16, i32 %2, i64 1
+  %i.tr = sitofp <2 x i32> %17 to <2 x float>
   %i.ts = load <2 x float>, ptr %15, align 4, !tbaa !41
   %i.tt = fmul <2 x float> %i.ts, splat (float 5.000000e-01)
   %i.tu = fsub <2 x float> %i.tr, %i.tt
@@ -960,7 +962,9 @@ bb.ai:                                            ; preds = %_ZNK25btHeightfield
 
 bb.aj:                                            ; preds = %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit101
   %i.we = getelementptr inbounds nuw i8, ptr %i.uo, i64 100
-  %i.wf = sitofp <2 x i32> %13 to <2 x float>
+  %18 = insertelement <2 x i32> poison, i32 %i.sd, i64 0
+  %19 = insertelement <2 x i32> %18, i32 %2, i64 1
+  %i.wf = sitofp <2 x i32> %19 to <2 x float>
   %i.wg = load <2 x float>, ptr %i.we, align 4, !tbaa !41
   %i.wh = fmul <2 x float> %i.wg, splat (float 5.000000e-01)
   %i.wi = fsub <2 x float> %i.wf, %i.wh
@@ -1044,7 +1048,9 @@ bb.al:                                            ; preds = %_ZNK25btHeightfield
 
 bb.am:                                            ; preds = %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit108
   %i.yl = getelementptr inbounds nuw i8, ptr %i.wv, i64 100
-  %i.ym = sitofp <2 x i32> %10 to <2 x float>
+  %20 = insertelement <2 x i32> poison, i32 %1, i64 0
+  %21 = insertelement <2 x i32> %20, i32 %i.pw, i64 1
+  %i.ym = sitofp <2 x i32> %21 to <2 x float>
   %i.yn = load <2 x float>, ptr %i.yl, align 4, !tbaa !41
   %i.yo = fmul <2 x float> %i.yn, splat (float 5.000000e-01)
   %i.yp = fsub <2 x float> %i.ym, %i.yo
@@ -1128,8 +1134,9 @@ bb.ao:                                            ; preds = %_ZNK25btHeightfield
 
 bb.ap:                                            ; preds = %_ZNK25btHeightfieldTerrainShape9getVertexEiiR9btVector3.exit115
   %i.aas = getelementptr inbounds nuw i8, ptr %i.zc, i64 100
-  %16 = add nuw nsw <2 x i32> %9, splat (i32 1)
-  %i.aat = sitofp <2 x i32> %16 to <2 x float>
+  %22 = insertelement <2 x i32> poison, i32 %i.sd, i64 0
+  %23 = insertelement <2 x i32> %22, i32 %i.pw, i64 1
+  %i.aat = sitofp <2 x i32> %23 to <2 x float>
   %i.aau = load <2 x float>, ptr %i.aas, align 4, !tbaa !41
   %i.aav = fmul <2 x float> %i.aau, splat (float 5.000000e-01)
   %i.aaw = fsub <2 x float> %i.aat, %i.aav

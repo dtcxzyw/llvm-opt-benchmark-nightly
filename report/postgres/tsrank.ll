@@ -205,10 +205,10 @@ get_docrep.exit:                                  ; preds = %bb.v, %bb.r
 
 bb.w:                                             ; preds = %get_docrep.exit, %bb.ap
   %.promoted164 = phi i64 [ %i.lc, %bb.ap ], [ 0, %get_docrep.exit ]
-  %.086.a = phi double [ %.1, %bb.ap ], [ 0.000000e+00, %get_docrep.exit ] ; 3 uses
-  %.085.a = phi double [ %i.mc, %bb.ap ], [ 0.000000e+00, %get_docrep.exit ] ; 2 uses
+  %.086.a = phi double [ %7, %bb.ap ], [ 0.000000e+00, %get_docrep.exit ] ; 4 uses
+  %.085.a = phi double [ %.1, %bb.ap ], [ 0.000000e+00, %get_docrep.exit ] ; 4 uses
+  %.085 = phi double [ %i.mc, %bb.ap ], [ 0.000000e+00, %get_docrep.exit ] ; 2 uses
   %.084 = phi i32 [ %i.mm, %bb.ap ], [ 0, %get_docrep.exit ] ; 4 uses
-  %5 = phi <2 x double> [ %6, %bb.ap ], [ zeroinitializer, %get_docrep.exit ] ; 2 uses
   %sext222 = shl i64 %.promoted164, 32
   %i.fh = ashr exact i64 %sext222, 32             ; 2 uses
   %smax = call i64 @llvm.smax.i64(i64 %i.fh, i64 %i.fg)
@@ -550,24 +550,25 @@ bb.ap:                                            ; preds = %bb.ao, %._crit_edge
   %i.mb = uitofp nneg i32 %i.ma to double
   %i.mc = fmul nnan double %i.mb, 5.000000e-01    ; 3 uses
   %i.md = icmp sgt i32 %.084, 0
-  %i.me = fcmp ogt double %i.mc, %.085.a
+  %i.me = fcmp ogt double %i.mc, %.085
   %or.cond = select i1 %i.md, i1 %i.me, i1 false
-  %i.mf = fsub double %i.mc, %.085.a
+  %i.mf = fsub double %i.mc, %.085
   %i.mg = insertelement <2 x double> <double poison, double 1.000000e+00>, double %i.lr, i64 0
   %i.mh = insertelement <2 x double> poison, double %i.lz, i64 0
   %i.mi = insertelement <2 x double> %i.mh, double %i.mf, i64 1
   %i.mj = fdiv <2 x double> %i.mg, %i.mi
-  %i.mk = fadd <2 x double> %5, %i.mj             ; 2 uses
+  %5 = insertelement <2 x double> poison, double %.086.a, i64 0
+  %6 = insertelement <2 x double> %5, double %.085.a, i64 1
+  %i.mk = fadd <2 x double> %6, %i.mj             ; 2 uses
   %i.ml = extractelement <2 x double> %i.mk, i64 1
-  %.1 = select i1 %or.cond, double %i.ml, double %.086.a ; 2 uses
+  %.1 = select i1 %or.cond, double %i.ml, double %.085.a
   %i.mm = add i32 %.084, 1
-  %6 = insertelement <2 x double> %i.mk, double %.1, i64 1
+  %7 = extractelement <2 x double> %i.mk, i64 0
   br label %bb.w, !llvm.loop !24
 
 .loopexit:                                        ; preds = %resetQueryRepresentation.exit.i, %bb.ad, %bb.af
   %i.mn = and i32 %3, 1
   %.not100 = icmp eq i32 %i.mn, 0
-  %7 = extractelement <2 x double> %5, i64 0      ; 3 uses
   br i1 %.not100, label %bb.at, label %bb.aq
 
 bb.aq:                                            ; preds = %.loopexit
@@ -615,11 +616,11 @@ cnt_length.exit:                                  ; preds = %.thread.i
   %i.nf = add i32 %i.nc, 1
   %i.ng = sitofp i32 %i.nf to double
   %i.nh = call double @log(double noundef %i.ng) #10
-  %i.ni = fdiv double %7, %i.nh
+  %i.ni = fdiv double %.086.a, %i.nh
   br label %bb.at
 
 bb.at:                                            ; preds = %cnt_length.exit, %bb.aq, %.loopexit
-  %.188 = phi double [ %i.ni, %cnt_length.exit ], [ %7, %bb.aq ], [ %7, %.loopexit ] ; 4 uses
+  %.188 = phi double [ %i.ni, %cnt_length.exit ], [ %.086.a, %bb.aq ], [ %.086.a, %.loopexit ] ; 4 uses
   %i.nj = and i32 %3, 2
   %.not101 = icmp eq i32 %i.nj, 0
   br i1 %.not101, label %cnt_length.exit125.thread, label %bb.au
@@ -677,10 +678,10 @@ cnt_length.exit125.thread:                        ; preds = %bb.au, %cnt_length.
   %i.of = icmp ne i32 %i.oe, 0
   %i.og = icmp sgt i32 %.084, 0
   %or.cond5 = select i1 %i.of, i1 %i.og, i1 false
-  %i.oh = fcmp ogt double %.086.a, 0.000000e+00
+  %i.oh = fcmp ogt double %.085.a, 0.000000e+00
   %or.cond7 = select i1 %or.cond5, i1 %i.oh, i1 false
   %i.oi = uitofp nneg i32 %.084 to double
-  %i.oj = fdiv double %i.oi, %.086.a
+  %i.oj = fdiv double %i.oi, %.085.a
   %i.ok = fdiv double %.2, %i.oj
   %.3 = select i1 %or.cond7, double %i.ok, double %.2 ; 3 uses
   %i.ol = and i32 %3, 8

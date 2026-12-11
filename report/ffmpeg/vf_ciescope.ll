@@ -204,6 +204,7 @@ bb.a:
   %i.x = fdiv nsz <4 x float> %i.s, %i.r          ; 5 uses
   %i.y = fsub nsz float 1.000000e+00, %.sroa.922.0.copyload
   %i.z = fsub nsz float %i.y, %.sroa.1023.0.copyload
+  %1 = extractelement <4 x float> %i.w, i64 0
   %i.aa = extractelement <4 x float> %i.w, i64 1
   %i.ab = extractelement <4 x float> %i.x, i64 0  ; 2 uses
   %i.ac = extractelement <4 x float> %i.w, i64 3  ; 2 uses
@@ -215,18 +216,18 @@ bb.a:
   %i.ai = insertelement <3 x float> %i.ah, float 1.000000e+00, i64 0
   %i.aj = insertelement <3 x float> %i.ai, float %i.z, i64 1
   %i.ak = shufflevector <8 x float> %i.n, <8 x float> poison, <3 x i32> <i32 poison, i32 7, i32 7>
-  %i.al = fdiv nsz float %i.o, %.sroa.821.0.copyload ; 5 uses
-  %i.am = fneg nsz float %i.al
-  %1 = shufflevector <4 x float> %i.w, <4 x float> poison, <2 x i32> <i32 0, i32 poison>
-  %2 = insertelement <2 x float> %1, float %i.al, i64 1
-  %3 = fneg nsz <2 x float> %2
-  %4 = shufflevector <4 x float> %i.x, <4 x float> poison, <2 x i32> <i32 0, i32 1> ; 2 uses
-  %i.an = fmul nsz <2 x float> %4, %3
+  %i.al = fdiv nsz float %i.o, %.sroa.821.0.copyload ; 4 uses
+  %i.am = fneg nsz float %1
+  %2 = fneg nsz float %i.al                       ; 2 uses
+  %3 = shufflevector <4 x float> %i.x, <4 x float> poison, <2 x i32> <i32 0, i32 1> ; 2 uses
+  %4 = insertelement <2 x float> poison, float %i.am, i64 0
+  %5 = insertelement <2 x float> %4, float %2, i64 1
+  %i.an = fmul nsz <2 x float> %3, %5
   %i.ao = shufflevector <4 x float> %i.w, <4 x float> poison, <2 x i32> <i32 3, i32 0>
   %i.ap = shufflevector <4 x float> %i.x, <4 x float> %i.w, <2 x i32> <i32 1, i32 5>
   %i.aq = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ao, <2 x float> %i.ap, <2 x float> %i.an)
   %i.ar = fneg nsz <2 x float> %i.aq              ; 2 uses
-  %i.as = fmul nsz float %i.ab, %i.am
+  %i.as = fmul nsz float %i.ab, %2
   %i.at = tail call nsz float @llvm.fmuladd.f32(float %i.ac, float %i.aa, float %i.as)
   %i.au = insertelement <4 x float> poison, float %i.al, i64 0
   %i.av = shufflevector <4 x float> %i.au, <4 x float> %i.w, <4 x i32> <i32 0, i32 7, i32 7, i32 4>
@@ -258,7 +259,7 @@ bb.a:
   store float %i.bt, ptr %.sroa.543.0..sroa_idx.i, align 4, !tbaa !36
   %i.bu = extractelement <4 x float> %i.bp, i64 0
   %i.bv = shufflevector <4 x float> %i.bp, <4 x float> poison, <2 x i32> <i32 3, i32 0> ; 2 uses
-  %i.bw = fmul nsz <2 x float> %4, %i.bv          ; 5 uses
+  %i.bw = fmul nsz <2 x float> %3, %i.bv          ; 5 uses
   %i.bx = extractelement <2 x float> %i.bw, i64 0 ; 2 uses
   store float %i.bx, ptr %i.j, align 8, !tbaa !36
   %i.by = extractelement <2 x float> %i.bw, i64 1 ; 2 uses

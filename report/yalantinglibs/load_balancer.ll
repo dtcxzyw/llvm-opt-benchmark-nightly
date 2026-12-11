@@ -205,10 +205,11 @@ _ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEO
 
 _ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit: ; preds = %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit.from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE17_M_realloc_insertIJS4_EEEvN9__gnu_cxx17__normal_iteratorIPS4_S6_EEDpOT_.exit.i.i, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit.from.
   %.sroa.18.1 = phi ptr [ %i.dr, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit.from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE17_M_realloc_insertIJS4_EEEvN9__gnu_cxx17__normal_iteratorIPS4_S6_EEDpOT_.exit.i.i ], [ %.sroa.18.0147.reload326, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit.from. ] ; 2 uses
-  %.pn = phi ptr [ %i.dp, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit.from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE17_M_realloc_insertIJS4_EEEvN9__gnu_cxx17__normal_iteratorIPS4_S6_EEDpOT_.exit.i.i ], [ %.sroa.12.0149.reload310, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit.from. ] ; 2 uses
+  %.pn = phi ptr [ %i.dp, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit.from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE17_M_realloc_insertIJS4_EEEvN9__gnu_cxx17__normal_iteratorIPS4_S6_EEDpOT_.exit.i.i ], [ %.sroa.12.0149.reload310, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit.from. ]
   %.sroa.071.1 = phi ptr [ %i.do, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit.from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE17_M_realloc_insertIJS4_EEEvN9__gnu_cxx17__normal_iteratorIPS4_S6_EEDpOT_.exit.i.i ], [ %.sroa.071.0150.reload280, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit.from. ] ; 2 uses
   %.013151.reload.addr = getelementptr inbounds nuw i8, ptr %0, i64 200
   %.013151.reload = load i32, ptr %.013151.reload.addr, align 8, !tbaa !3165
+  %.sroa.12.1 = getelementptr inbounds nuw i8, ptr %.pn, i64 8 ; 2 uses
   %i.ds = add nuw nsw i32 %.013151.reload, 1      ; 2 uses
   %i.dt = load i32, ptr @request_cnt, align 4, !tbaa !355
   %i.du = icmp slt i32 %i.ds, %i.dt
@@ -216,12 +217,10 @@ _ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEO
 
 .thread98.from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit: ; preds = %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit
   %i.dv = insertelement <2 x ptr> poison, ptr %.sroa.071.1, i64 0
-  %i.dw = insertelement <2 x ptr> %i.dv, ptr %.pn, i64 1
-  %1 = getelementptr inbounds nuw i8, <2 x ptr> %i.dw, <2 x i64> <i64 0, i64 8>
+  %i.dw = insertelement <2 x ptr> %i.dv, ptr %.sroa.12.1, i64 1
   br label %.thread98, !llvm.loop !10499
 
 .from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit: ; preds = %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit
-  %.sroa.12.1 = getelementptr inbounds nuw i8, ptr %.pn, i64 8
   br label %.from..lr.ph, !llvm.loop !10499
 
 .body34.from..loopexit116:                        ; preds = %_ZNKSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE12_M_check_lenEmPKc.exit.i.i.i
@@ -237,7 +236,7 @@ _ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEO
 
 .thread98:                                        ; preds = %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE7reserveEm.exit, %.thread98.from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit, %.thread98.from._ZN7easylog8record_tD2Ev.exit, %.thread98.from._ZN7easylog6loggerILm0EE8check_tmENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEE.exit, %.thread98.from._ZN7easylog6loggerILm0EE8instanceEv.exit
   %.sroa.18.0146 = phi ptr [ %.sroa.18.0147.reload320, %.thread98.from._ZN7easylog8record_tD2Ev.exit ], [ %.sroa.18.0147.reload324, %.thread98.from._ZN7easylog6loggerILm0EE8check_tmENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEE.exit ], [ %.sroa.18.0147.reload322, %.thread98.from._ZN7easylog6loggerILm0EE8instanceEv.exit ], [ %.sroa.18.1, %.thread98.from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit ], [ %.sroa.18.5, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE7reserveEm.exit ]
-  %i.dx = phi <2 x ptr> [ %i.cx, %.thread98.from._ZN7easylog8record_tD2Ev.exit ], [ %i.bj, %.thread98.from._ZN7easylog6loggerILm0EE8check_tmENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEE.exit ], [ %i.au, %.thread98.from._ZN7easylog6loggerILm0EE8instanceEv.exit ], [ %1, %.thread98.from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit ], [ %i.m, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE7reserveEm.exit ]
+  %i.dx = phi <2 x ptr> [ %i.cx, %.thread98.from._ZN7easylog8record_tD2Ev.exit ], [ %i.bj, %.thread98.from._ZN7easylog6loggerILm0EE8check_tmENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEE.exit ], [ %i.au, %.thread98.from._ZN7easylog6loggerILm0EE8instanceEv.exit ], [ %i.dw, %.thread98.from._ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE9push_backEOS4_.exit ], [ %i.m, %_ZNSt6vectorINSt6chrono8durationIlSt5ratioILl1ELl1000000EEEESaIS4_EE7reserveEm.exit ]
   %i.dy = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 4 uses
   %i.ea = load i8, ptr %i.dy, align 8, !tbaa !392

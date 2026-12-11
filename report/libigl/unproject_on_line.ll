@@ -205,16 +205,16 @@ bb.n:                                             ; preds = %_ZN5Eigen10MatrixBa
   br label %_ZN5Eigen8internal19real_2x2_jacobi_svdINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEdlEEvRKT_T1_S7_PNS_14JacobiRotationIT0_EESB_.exit.us
 
 _ZN5Eigen8internal19real_2x2_jacobi_svdINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEdlEEvRKT_T1_S7_PNS_14JacobiRotationIT0_EESB_.exit.us: ; preds = %bb.n, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE14applyOnTheLeftIdEEvllRKNS_14JacobiRotationIT_EE.exit.i.us
-  %.sink20.i.i.i.us = phi double [ %i.eq, %bb.n ], [ 0.000000e+00, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE14applyOnTheLeftIdEEvllRKNS_14JacobiRotationIT_EE.exit.i.us ] ; 5 uses
-  %.sink.i.i.i.us = phi double [ %i.ek, %bb.n ], [ 1.000000e+00, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE14applyOnTheLeftIdEEvllRKNS_14JacobiRotationIT_EE.exit.i.us ] ; 7 uses
-  %i.er = fneg double %.sink20.i.i.i.us           ; 3 uses
+  %.sink20.i.i.i.us = phi double [ %i.eq, %bb.n ], [ 0.000000e+00, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE14applyOnTheLeftIdEEvllRKNS_14JacobiRotationIT_EE.exit.i.us ] ; 3 uses
+  %.sink.i.i.i.us = phi double [ %i.ek, %bb.n ], [ 1.000000e+00, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE14applyOnTheLeftIdEEvllRKNS_14JacobiRotationIT_EE.exit.i.us ] ; 3 uses
+  %i.er = fneg double %.sink20.i.i.i.us
   %i.es = shufflevector <2 x double> %i.dh, <2 x double> poison, <2 x i32> zeroinitializer
   %i.et = insertelement <2 x double> poison, double %.sink20.i.i.i.us, i64 0
-  %i.eu = insertelement <2 x double> %i.et, double %.sink.i.i.i.us, i64 1
+  %i.eu = insertelement <2 x double> %i.et, double %.sink.i.i.i.us, i64 1 ; 3 uses
   %i.ev = fmul <2 x double> %i.es, %i.eu
   %i.ew = shufflevector <2 x double> %i.dh, <2 x double> poison, <2 x i32> <i32 1, i32 1>
   %i.ex = insertelement <2 x double> poison, double %.sink.i.i.i.us, i64 0
-  %i.ey = insertelement <2 x double> %i.ex, double %i.er, i64 1
+  %i.ey = insertelement <2 x double> %i.ex, double %i.er, i64 1 ; 3 uses
   %i.ez = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ew, <2 x double> %i.ey, <2 x double> %i.ev) ; 7 uses
   %i.fa = extractelement <2 x double> %i.ez, i64 0
   %i.fb = fcmp une double %i.fa, 1.000000e+00
@@ -270,14 +270,18 @@ _ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE15applyOnTheRightIdEEvl
   br i1 %or.cond.i.i66.us, label %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit70.us, label %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.thread.us
 
 _ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.thread.us: ; preds = %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.us
-  %i.gj = load double, ptr %i.gz, align 8, !tbaa !50 ; 2 uses
-  %i.gk = load double, ptr %i.ct, align 8, !tbaa !50 ; 2 uses
-  %5 = fmul double %i.gk, %i.er
-  %6 = call double @llvm.fmuladd.f64(double %.sink.i.i.i.us, double %i.gj, double %5)
-  store double %6, ptr %i.gz, align 8, !tbaa !50
-  %7 = fmul double %.sink.i.i.i.us, %i.gk
-  %8 = call double @llvm.fmuladd.f64(double %.sink20.i.i.i.us, double %i.gj, double %7)
-  store double %8, ptr %i.ct, align 8, !tbaa !50
+  %i.gj = load double, ptr %i.gz, align 8, !tbaa !50
+  %i.gk = load double, ptr %i.ct, align 8, !tbaa !50
+  %5 = insertelement <2 x double> poison, double %i.gk, i64 0
+  %6 = shufflevector <2 x double> %5, <2 x double> poison, <2 x i32> zeroinitializer
+  %7 = fmul <2 x double> %6, %i.ey
+  %8 = insertelement <2 x double> poison, double %i.gj, i64 0
+  %9 = shufflevector <2 x double> %8, <2 x double> poison, <2 x i32> zeroinitializer
+  %10 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.eu, <2 x double> %9, <2 x double> %7) ; 2 uses
+  %11 = extractelement <2 x double> %10, i64 1
+  store double %11, ptr %i.gz, align 8, !tbaa !50
+  %12 = extractelement <2 x double> %10, i64 0
+  store double %12, ptr %i.ct, align 8, !tbaa !50
   %i.gl = load i8, ptr %i.ci, align 2, !range !51
   %i.gm = trunc nuw i8 %i.gl to i1
   %i.gn = select i1 %i.ca, i1 true, i1 %i.gm
@@ -285,14 +289,18 @@ _ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvl
 
 _ZN5Eigen8internal36apply_rotation_in_the_plane_selectorIddLi1ELi0ELb0EE3runEPdlS3_lldd.exit.loopexit.i.i69.us: ; preds = %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.thread.us
   %i.go = getelementptr inbounds nuw [8 x i8], ptr %i.cj, i64 %.056194.us ; 2 uses
-  %i.gp = load double, ptr %i.hc, align 8, !tbaa !50 ; 2 uses
-  %i.gq = load double, ptr %i.go, align 8, !tbaa !50 ; 2 uses
-  %9 = fmul double %i.gq, %i.er
-  %10 = call double @llvm.fmuladd.f64(double %.sink.i.i.i.us, double %i.gp, double %9)
-  store double %10, ptr %i.hc, align 8, !tbaa !50
-  %11 = fmul double %.sink.i.i.i.us, %i.gq
-  %12 = call double @llvm.fmuladd.f64(double %.sink20.i.i.i.us, double %i.gp, double %11)
-  store double %12, ptr %i.go, align 8, !tbaa !50
+  %i.gp = load double, ptr %i.hc, align 8, !tbaa !50
+  %i.gq = load double, ptr %i.go, align 8, !tbaa !50
+  %13 = insertelement <2 x double> poison, double %i.gq, i64 0
+  %14 = shufflevector <2 x double> %13, <2 x double> poison, <2 x i32> zeroinitializer
+  %15 = fmul <2 x double> %14, %i.ey
+  %16 = insertelement <2 x double> poison, double %i.gp, i64 0
+  %17 = shufflevector <2 x double> %16, <2 x double> poison, <2 x i32> zeroinitializer
+  %18 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.eu, <2 x double> %17, <2 x double> %15) ; 2 uses
+  %19 = extractelement <2 x double> %18, i64 1
+  store double %19, ptr %i.hc, align 8, !tbaa !50
+  %20 = extractelement <2 x double> %18, i64 0
+  store double %20, ptr %i.go, align 8, !tbaa !50
   br label %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit70.us
 
 _ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit70.us: ; preds = %_ZN5Eigen8internal36apply_rotation_in_the_plane_selectorIddLi1ELi0ELb0EE3runEPdlS3_lldd.exit.loopexit.i.i69.us, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.thread.us, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.us

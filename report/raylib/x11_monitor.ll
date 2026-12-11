@@ -202,17 +202,15 @@ bb.n:                                             ; preds = %.critedge, %.crited
   %.sink = phi i64 [ 40, %bb.m ], [ 32, %.critedge ], [ 32, %.critedge ]
   %i.bf = getelementptr inbounds nuw i8, ptr %i.aj, i64 %.sink135
   %i.bg = getelementptr inbounds nuw i8, ptr %i.aj, i64 %.sink
-  %.083.in = load i64, ptr %i.bg, align 8         ; 2 uses
-  %.084.in = load i64, ptr %i.bf, align 8         ; 2 uses
-  %.083 = trunc i64 %.083.in to i32
-  %i.bh = trunc i64 %.084.in to i32
-  %0 = insertelement <2 x i32> poison, i32 %i.bh, i64 0
-  %i.bi = trunc i64 %.083.in to i32
-  %1 = insertelement <2 x i32> %0, i32 %i.bi, i64 1
-  %.084 = trunc i64 %.084.in to i32
-  %2 = icmp slt i32 %.084, 1
-  %3 = icmp slt i32 %.083, 1
-  %or.cond3 = select i1 %2, i1 true, i1 %3
+  %.083.in = load i64, ptr %i.bg, align 8
+  %.084.in = load i64, ptr %i.bf, align 8
+  %i.bh = trunc i64 %.083.in to i32               ; 2 uses
+  %i.bi = trunc i64 %.084.in to i32               ; 2 uses
+  %0 = icmp slt i32 %i.bi, 1
+  %1 = icmp slt i32 %i.bh, 1
+  %or.cond3 = select i1 %0, i1 true, i1 %1
+  %2 = insertelement <2 x i32> poison, i32 %i.bi, i64 0
+  %3 = insertelement <2 x i32> %2, i32 %i.bh, i64 1
   br i1 %or.cond3, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
@@ -225,7 +223,7 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.n, %bb.o
-  %i.bp = phi <2 x i32> [ %i.bo, %bb.o ], [ %1, %bb.n ] ; 2 uses
+  %i.bp = phi <2 x i32> [ %i.bo, %bb.o ], [ %3, %bb.n ] ; 2 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %i.aj, i64 16
   %i.br = load ptr, ptr %i.bq, align 8
   %i.bs = extractelement <2 x i32> %i.bp, i64 0

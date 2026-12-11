@@ -205,12 +205,11 @@ bb.a:
   %i.l = load i16, ptr %i.k, align 2, !tbaa !200  ; 2 uses
   %i.m = getelementptr inbounds nuw [2 x i8], ptr %i.h, i64 %.011.i
   %i.n = load i16, ptr %i.m, align 2, !tbaa !200  ; 2 uses
-  %3 = zext i16 %i.l to i32
   %.signext.i.i = sext i16 %i.l to i32
-  %4 = zext i16 %i.n to i32
-  %5 = insertelement <2 x i32> poison, i32 %3, i64 0
-  %6 = insertelement <2 x i32> %5, i32 %4, i64 1
-  %i.o = shl nuw nsw <2 x i32> %6, splat (i32 13) ; 3 uses
+  %3 = insertelement <2 x i16> poison, i16 %i.l, i64 0
+  %4 = insertelement <2 x i16> %3, i16 %i.n, i64 1
+  %5 = zext <2 x i16> %4 to <2 x i32>
+  %i.o = shl nuw nsw <2 x i32> %5, splat (i32 13) ; 3 uses
   %i.p = and <2 x i32> %i.o, splat (i32 268427264) ; 2 uses
   %i.q = and <2 x i32> %i.o, splat (i32 260046848) ; 2 uses
   %i.r = add nuw nsw <2 x i32> %i.p, splat (i32 939524096)

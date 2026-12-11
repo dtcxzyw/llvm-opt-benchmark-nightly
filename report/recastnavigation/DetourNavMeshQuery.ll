@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond, label %bb.c, label %_Z11dtVisfinitePKf.exit.thread
 
 bb.c:                                             ; preds = %bb.b
-  %i.q = load float, ptr %2, align 4, !tbaa !15   ; 3 uses
+  %i.q = load float, ptr %2, align 4, !tbaa !15   ; 2 uses
   %i.r = tail call float @llvm.fabs.f32(float %i.q)
   %i.s = fcmp ueq float %i.r, +inf
   br i1 %i.s, label %_Z11dtVisfinitePKf.exit.thread, label %bb.d
@@ -219,7 +219,7 @@ bb.d:                                             ; preds = %bb.c
 
 _Z11dtVisfinitePKf.exit:                          ; preds = %bb.d
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
-  %i.y = load float, ptr %i.x, align 4, !tbaa !15 ; 3 uses
+  %i.y = load float, ptr %i.x, align 4, !tbaa !15 ; 2 uses
   %i.z = tail call float @llvm.fabs.f32(float %i.y)
   %i.aa = fcmp one float %i.z, +inf
   %i.ab = icmp ne ptr %3, null
@@ -250,10 +250,6 @@ _Z11dtVisfinitePKf.exit203:                       ; preds = %bb.f
 
 bb.g:                                             ; preds = %_Z11dtVisfinitePKf.exit203
   %.not188 = icmp eq i32 %7, 0                    ; 2 uses
-  %8 = insertelement <2 x float> poison, float %i.ac, i64 0
-  %9 = insertelement <2 x float> %8, float %i.ak, i64 1
-  %10 = insertelement <2 x float> poison, float %i.q, i64 0
-  %11 = insertelement <2 x float> %10, float %i.y, i64 1
   br i1 %.not188, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
@@ -262,25 +258,25 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.ap, label %._crit_edge356, label %_Z11dtVisfinitePKf.exit.thread
 
 ._crit_edge356:                                   ; preds = %bb.h
-  %.pre = load float, ptr %2, align 4, !tbaa !15  ; 2 uses
+  %.pre = load float, ptr %2, align 4, !tbaa !15
   %.pre357 = load float, ptr %i.t, align 4, !tbaa !15
-  %.pre358 = load float, ptr %i.x, align 4, !tbaa !15 ; 2 uses
+  %.pre358 = load float, ptr %i.x, align 4, !tbaa !15
   %.pre359 = load float, ptr %3, align 4, !tbaa !15
   %.pre360 = load float, ptr %i.aj, align 4, !tbaa !15
-  %12 = insertelement <2 x float> poison, float %.pre359, i64 0
-  %13 = insertelement <2 x float> %12, float %.pre360, i64 1
-  %14 = insertelement <2 x float> poison, float %.pre, i64 0
-  %15 = insertelement <2 x float> %14, float %.pre358, i64 1
   br label %bb.i
 
 bb.i:                                             ; preds = %._crit_edge356, %bb.g
-  %i.aq = phi float [ %.pre358, %._crit_edge356 ], [ %i.y, %bb.g ]
+  %8 = phi float [ %.pre360, %._crit_edge356 ], [ %i.ak, %bb.g ]
+  %9 = phi float [ %.pre359, %._crit_edge356 ], [ %i.ac, %bb.g ]
+  %i.aq = phi float [ %.pre358, %._crit_edge356 ], [ %i.y, %bb.g ] ; 2 uses
   %i.ar = phi float [ %.pre357, %._crit_edge356 ], [ %i.u, %bb.g ]
-  %i.as = phi float [ %.pre, %._crit_edge356 ], [ %i.q, %bb.g ]
-  %16 = phi <2 x float> [ %13, %._crit_edge356 ], [ %9, %bb.g ]
-  %17 = phi <2 x float> [ %15, %._crit_edge356 ], [ %11, %bb.g ]
+  %i.as = phi float [ %.pre, %._crit_edge356 ], [ %i.q, %bb.g ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #15
-  %i.at = fsub <2 x float> %16, %17
+  %10 = insertelement <2 x float> poison, float %9, i64 0
+  %11 = insertelement <2 x float> %10, float %8, i64 1
+  %12 = insertelement <2 x float> poison, float %i.as, i64 0
+  %13 = insertelement <2 x float> %12, float %i.aq, i64 1
+  %i.at = fsub <2 x float> %11, %13
   %i.au = getelementptr inbounds nuw i8, ptr %6, i64 4 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %6, i64 8
   store <2 x float> zeroinitializer, ptr %i.au, align 4, !tbaa !15

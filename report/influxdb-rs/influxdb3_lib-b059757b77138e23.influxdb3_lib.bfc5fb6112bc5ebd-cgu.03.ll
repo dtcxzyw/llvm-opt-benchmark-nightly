@@ -202,10 +202,10 @@ bb.a:
   %i.b = alloca [40 x i8], align 8                ; 8 uses
   %i.c = alloca [40 x i8], align 8                ; 4 uses
   %i.d = alloca [40 x i8], align 8                ; 8 uses
-  %i.e = alloca [40 x i8], align 8                ; 7 uses
+  %i.e = alloca [40 x i8], align 8                ; 8 uses
   %i.f = alloca [40 x i8], align 8                ; 4 uses
   %i.g = alloca [32 x i8], align 8                ; 6 uses
-  %i.h = alloca [24 x i8], align 8                ; 5 uses
+  %i.h = alloca [24 x i8], align 8                ; 6 uses
   %i.i = alloca [16 x i8], align 8                ; 10 uses
   %i.j = tail call noundef i8 @_RNvMNtNtNtCseCDlJsl44RV_5tokio7runtime4task5stateNtB2_5State21transition_to_running(ptr noundef nonnull align 8 %0)
   switch i8 %i.j, label %default.unreachable [
@@ -265,15 +265,15 @@ bb.e:                                             ; preds = %.body.i.i
   %i.r = extractvalue { ptr, ptr } %i.p, 0
   %i.s = extractvalue { ptr, ptr } %i.p, 1        ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.s) ]
-  %1 = insertelement <2 x ptr> poison, ptr %i.r, i64 0
-  %2 = insertelement <2 x ptr> %1, ptr %i.s, i64 1
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !16720
   %.sroa.062.0.copyload.i.i = load i64, ptr %i.h, align 8, !noalias !16721 ; 2 uses
   %.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  %3 = load <2 x ptr>, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !16721 ; 2 uses
+  %.sroa.8.0.copyload.i.i = load ptr, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !16721 ; 2 uses
+  %.sroa.13.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
+  %.sroa.13.0.copyload.i.i = load ptr, ptr %.sroa.13.0..sroa_idx.i.i, align 8, !noalias !16721 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !16721
   switch i64 %.sroa.062.0.copyload.i.i, label %bb.h [
     i64 -3, label %bb.g
@@ -281,25 +281,27 @@ bb.f:                                             ; preds = %bb.b
   ], !prof !66
 
 bb.g:                                             ; preds = %bb.f, %.thread.i.i
-  %4 = phi <2 x ptr> [ %2, %.thread.i.i ], [ %3, %bb.f ] ; 3 uses
-  %5 = extractelement <2 x ptr> %4, i64 0
-  %6 = extractelement <2 x ptr> %4, i64 1
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %5), "nonnull"(ptr %6) ]
+  %.sroa.8.080.i.i = phi ptr [ %i.r, %.thread.i.i ], [ %.sroa.8.0.copyload.i.i, %bb.f ] ; 2 uses
+  %.sroa.10.078.i.i = phi ptr [ %i.s, %.thread.i.i ], [ %.sroa.13.0.copyload.i.i, %bb.f ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.080.i.i), "nonnull"(ptr %.sroa.10.078.i.i) ]
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.u = load i64, ptr %i.t, align 8, !range !60, !noalias !16721, !noundef !20
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
+  %.sroa.8.081.i.i = phi ptr [ %.sroa.8.080.i.i, %bb.g ], [ %.sroa.8.0.copyload.i.i, %bb.f ]
+  %.sroa.10.079.i.i = phi ptr [ %.sroa.10.078.i.i, %bb.g ], [ %.sroa.13.0.copyload.i.i, %bb.f ]
   %.sroa.6.sroa.0.0.i.i = phi i64 [ %i.u, %bb.g ], [ %.sroa.062.0.copyload.i.i, %bb.f ]
   %.sroa.011.0.i.i = phi i64 [ 1, %bb.g ], [ 0, %bb.f ]
-  %7 = phi <2 x ptr> [ %4, %bb.g ], [ %3, %bb.f ]
   %i.v = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !16723
   store i64 %.sroa.011.0.i.i, ptr %i.v, align 8, !noalias !16721
   %.sroa.666.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   store i64 %.sroa.6.sroa.0.0.i.i, ptr %.sroa.666.0..sroa_idx.i.i, align 8, !noalias !16721
   %.sroa.9.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 24
-  store <2 x ptr> %7, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !16721
+  store ptr %.sroa.8.081.i.i, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !16721
+  %.sroa.10.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 32
+  store ptr %.sroa.10.079.i.i, ptr %.sroa.10.0..sroa_idx.i.i, align 8, !noalias !16721
   store i32 1, ptr %i.e, align 8, !noalias !16723
   invoke void @_RNvMs4_NtNtNtCseCDlJsl44RV_5tokio7runtime4task4coreINtB5_4CoreINtNtNtB9_8blocking4task12BlockingTaskINtNtCscdodAO9FK5_5alloc5boxed3BoxNCNCINvNtNtBb_2fs14read_to_string14read_to_stringRNtNtCs2AWtUsOyxgP_3std4path4PathE00EENtNtB13_8schedule16BlockingScheduleE9set_stageCsgsNUVCRJO2f_13influxdb3_lib(ptr noundef nonnull align 8 %i.l, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(40) %i.e)
           to label %.thread85.i.i unwind label %bb.i, !noalias !16723
@@ -702,10 +704,10 @@ bb.a:
   %i.b = alloca [40 x i8], align 8                ; 8 uses
   %i.c = alloca [40 x i8], align 8                ; 4 uses
   %i.d = alloca [40 x i8], align 8                ; 8 uses
-  %i.e = alloca [40 x i8], align 8                ; 7 uses
+  %i.e = alloca [40 x i8], align 8                ; 8 uses
   %i.f = alloca [40 x i8], align 8                ; 4 uses
   %i.g = alloca [32 x i8], align 8                ; 6 uses
-  %i.h = alloca [24 x i8], align 8                ; 5 uses
+  %i.h = alloca [24 x i8], align 8                ; 6 uses
   %i.i = alloca [16 x i8], align 8                ; 10 uses
   %i.j = tail call noundef i8 @_RNvMNtNtNtCseCDlJsl44RV_5tokio7runtime4task5stateNtB2_5State21transition_to_running(ptr noundef nonnull align 8 %0)
   switch i8 %i.j, label %default.unreachable [
@@ -765,15 +767,15 @@ bb.e:                                             ; preds = %.body.i.i
   %i.r = extractvalue { ptr, ptr } %i.p, 0
   %i.s = extractvalue { ptr, ptr } %i.p, 1        ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.s) ]
-  %1 = insertelement <2 x ptr> poison, ptr %i.r, i64 0
-  %2 = insertelement <2 x ptr> %1, ptr %i.s, i64 1
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !16756
   %.sroa.062.0.copyload.i.i = load i64, ptr %i.h, align 8, !noalias !16757 ; 2 uses
   %.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  %3 = load <2 x ptr>, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !16757 ; 2 uses
+  %.sroa.8.0.copyload.i.i = load ptr, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !16757 ; 2 uses
+  %.sroa.13.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
+  %.sroa.13.0.copyload.i.i = load ptr, ptr %.sroa.13.0..sroa_idx.i.i, align 8, !noalias !16757 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !16757
   switch i64 %.sroa.062.0.copyload.i.i, label %bb.h [
     i64 -3, label %bb.g
@@ -781,25 +783,27 @@ bb.f:                                             ; preds = %bb.b
   ], !prof !66
 
 bb.g:                                             ; preds = %bb.f, %.thread.i.i
-  %4 = phi <2 x ptr> [ %2, %.thread.i.i ], [ %3, %bb.f ] ; 3 uses
-  %5 = extractelement <2 x ptr> %4, i64 0
-  %6 = extractelement <2 x ptr> %4, i64 1
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %5), "nonnull"(ptr %6) ]
+  %.sroa.8.080.i.i = phi ptr [ %i.r, %.thread.i.i ], [ %.sroa.8.0.copyload.i.i, %bb.f ] ; 2 uses
+  %.sroa.10.078.i.i = phi ptr [ %i.s, %.thread.i.i ], [ %.sroa.13.0.copyload.i.i, %bb.f ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.080.i.i), "nonnull"(ptr %.sroa.10.078.i.i) ]
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.u = load i64, ptr %i.t, align 8, !range !60, !noalias !16757, !noundef !20
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
+  %.sroa.8.081.i.i = phi ptr [ %.sroa.8.080.i.i, %bb.g ], [ %.sroa.8.0.copyload.i.i, %bb.f ]
+  %.sroa.10.079.i.i = phi ptr [ %.sroa.10.078.i.i, %bb.g ], [ %.sroa.13.0.copyload.i.i, %bb.f ]
   %.sroa.6.sroa.0.0.i.i = phi i64 [ %i.u, %bb.g ], [ %.sroa.062.0.copyload.i.i, %bb.f ]
   %.sroa.011.0.i.i = phi i64 [ 1, %bb.g ], [ 0, %bb.f ]
-  %7 = phi <2 x ptr> [ %4, %bb.g ], [ %3, %bb.f ]
   %i.v = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !16759
   store i64 %.sroa.011.0.i.i, ptr %i.v, align 8, !noalias !16757
   %.sroa.666.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   store i64 %.sroa.6.sroa.0.0.i.i, ptr %.sroa.666.0..sroa_idx.i.i, align 8, !noalias !16757
   %.sroa.9.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 24
-  store <2 x ptr> %7, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !16757
+  store ptr %.sroa.8.081.i.i, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !16757
+  %.sroa.10.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 32
+  store ptr %.sroa.10.079.i.i, ptr %.sroa.10.0..sroa_idx.i.i, align 8, !noalias !16757
   store i32 1, ptr %i.e, align 8, !noalias !16759
   invoke void @_RNvMs4_NtNtNtCseCDlJsl44RV_5tokio7runtime4task4coreINtB5_4CoreINtNtNtB9_8blocking4task12BlockingTaskINtNtCscdodAO9FK5_5alloc5boxed3BoxNCNCINvNtNtBb_2fs14read_to_string14read_to_stringRNtNtCs2AWtUsOyxgP_3std4path7PathBufE00EENtNtB13_8schedule16BlockingScheduleE9set_stageCsgsNUVCRJO2f_13influxdb3_lib(ptr noundef nonnull align 8 %i.l, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(40) %i.e)
           to label %.thread85.i.i unwind label %bb.i, !noalias !16759
@@ -1202,10 +1206,10 @@ bb.a:
   %i.b = alloca [40 x i8], align 8                ; 8 uses
   %i.c = alloca [40 x i8], align 8                ; 4 uses
   %i.d = alloca [40 x i8], align 8                ; 8 uses
-  %i.e = alloca [40 x i8], align 8                ; 7 uses
+  %i.e = alloca [40 x i8], align 8                ; 8 uses
   %i.f = alloca [40 x i8], align 8                ; 4 uses
   %i.g = alloca [32 x i8], align 8                ; 6 uses
-  %i.h = alloca [24 x i8], align 8                ; 5 uses
+  %i.h = alloca [24 x i8], align 8                ; 6 uses
   %i.i = alloca [16 x i8], align 8                ; 10 uses
   %i.j = tail call noundef i8 @_RNvMNtNtNtCseCDlJsl44RV_5tokio7runtime4task5stateNtB2_5State21transition_to_running(ptr noundef nonnull align 8 %0)
   switch i8 %i.j, label %default.unreachable [
@@ -1265,15 +1269,15 @@ bb.e:                                             ; preds = %.body.i.i
   %i.r = extractvalue { ptr, ptr } %i.p, 0
   %i.s = extractvalue { ptr, ptr } %i.p, 1        ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.s) ]
-  %1 = insertelement <2 x ptr> poison, ptr %i.r, i64 0
-  %2 = insertelement <2 x ptr> %1, ptr %i.s, i64 1
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !17234
   %.sroa.062.0.copyload.i.i = load i64, ptr %i.h, align 8, !noalias !17235 ; 2 uses
   %.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  %3 = load <2 x ptr>, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !17235 ; 2 uses
+  %.sroa.8.0.copyload.i.i = load ptr, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !17235 ; 2 uses
+  %.sroa.13.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
+  %.sroa.13.0.copyload.i.i = load ptr, ptr %.sroa.13.0..sroa_idx.i.i, align 8, !noalias !17235 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !17235
   switch i64 %.sroa.062.0.copyload.i.i, label %bb.h [
     i64 -3, label %bb.g
@@ -1281,25 +1285,27 @@ bb.f:                                             ; preds = %bb.b
   ], !prof !66
 
 bb.g:                                             ; preds = %bb.f, %.thread.i.i
-  %4 = phi <2 x ptr> [ %2, %.thread.i.i ], [ %3, %bb.f ] ; 3 uses
-  %5 = extractelement <2 x ptr> %4, i64 0
-  %6 = extractelement <2 x ptr> %4, i64 1
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %5), "nonnull"(ptr %6) ]
+  %.sroa.8.080.i.i = phi ptr [ %i.r, %.thread.i.i ], [ %.sroa.8.0.copyload.i.i, %bb.f ] ; 2 uses
+  %.sroa.10.078.i.i = phi ptr [ %i.s, %.thread.i.i ], [ %.sroa.13.0.copyload.i.i, %bb.f ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.080.i.i), "nonnull"(ptr %.sroa.10.078.i.i) ]
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.u = load i64, ptr %i.t, align 8, !range !60, !noalias !17235, !noundef !20
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
+  %.sroa.8.081.i.i = phi ptr [ %.sroa.8.080.i.i, %bb.g ], [ %.sroa.8.0.copyload.i.i, %bb.f ]
+  %.sroa.10.079.i.i = phi ptr [ %.sroa.10.078.i.i, %bb.g ], [ %.sroa.13.0.copyload.i.i, %bb.f ]
   %.sroa.6.sroa.0.0.i.i = phi i64 [ %i.u, %bb.g ], [ %.sroa.062.0.copyload.i.i, %bb.f ]
   %.sroa.011.0.i.i = phi i64 [ 1, %bb.g ], [ 0, %bb.f ]
-  %7 = phi <2 x ptr> [ %4, %bb.g ], [ %3, %bb.f ]
   %i.v = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !17237
   store i64 %.sroa.011.0.i.i, ptr %i.v, align 8, !noalias !17235
   %.sroa.666.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   store i64 %.sroa.6.sroa.0.0.i.i, ptr %.sroa.666.0..sroa_idx.i.i, align 8, !noalias !17235
   %.sroa.9.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 24
-  store <2 x ptr> %7, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !17235
+  store ptr %.sroa.8.081.i.i, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !17235
+  %.sroa.10.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 32
+  store ptr %.sroa.10.079.i.i, ptr %.sroa.10.0..sroa_idx.i.i, align 8, !noalias !17235
   store i32 1, ptr %i.e, align 8, !noalias !17237
   invoke void @_RNvMs4_NtNtNtCseCDlJsl44RV_5tokio7runtime4task4coreINtB5_4CoreINtNtNtB9_8blocking4task12BlockingTaskNCNCINvNtNtBb_2fs14read_to_string14read_to_stringRNtNtCs2AWtUsOyxgP_3std4path4PathE00ENtNtB13_8schedule16BlockingScheduleE9set_stageCsgsNUVCRJO2f_13influxdb3_lib(ptr noundef nonnull align 8 %i.l, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(40) %i.e)
           to label %.thread85.i.i unwind label %bb.i, !noalias !17237
@@ -1702,10 +1708,10 @@ bb.a:
   %i.b = alloca [40 x i8], align 8                ; 8 uses
   %i.c = alloca [40 x i8], align 8                ; 4 uses
   %i.d = alloca [40 x i8], align 8                ; 8 uses
-  %i.e = alloca [40 x i8], align 8                ; 7 uses
+  %i.e = alloca [40 x i8], align 8                ; 8 uses
   %i.f = alloca [40 x i8], align 8                ; 4 uses
   %i.g = alloca [32 x i8], align 8                ; 6 uses
-  %i.h = alloca [24 x i8], align 8                ; 5 uses
+  %i.h = alloca [24 x i8], align 8                ; 6 uses
   %i.i = alloca [16 x i8], align 8                ; 10 uses
   %i.j = tail call noundef i8 @_RNvMNtNtNtCseCDlJsl44RV_5tokio7runtime4task5stateNtB2_5State21transition_to_running(ptr noundef nonnull align 8 %0)
   switch i8 %i.j, label %default.unreachable [
@@ -1765,15 +1771,15 @@ bb.e:                                             ; preds = %.body.i.i
   %i.r = extractvalue { ptr, ptr } %i.p, 0
   %i.s = extractvalue { ptr, ptr } %i.p, 1        ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.s) ]
-  %1 = insertelement <2 x ptr> poison, ptr %i.r, i64 0
-  %2 = insertelement <2 x ptr> %1, ptr %i.s, i64 1
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !17270
   %.sroa.062.0.copyload.i.i = load i64, ptr %i.h, align 8, !noalias !17271 ; 2 uses
   %.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  %3 = load <2 x ptr>, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !17271 ; 2 uses
+  %.sroa.8.0.copyload.i.i = load ptr, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !noalias !17271 ; 2 uses
+  %.sroa.13.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
+  %.sroa.13.0.copyload.i.i = load ptr, ptr %.sroa.13.0..sroa_idx.i.i, align 8, !noalias !17271 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !17271
   switch i64 %.sroa.062.0.copyload.i.i, label %bb.h [
     i64 -3, label %bb.g
@@ -1781,25 +1787,27 @@ bb.f:                                             ; preds = %bb.b
   ], !prof !66
 
 bb.g:                                             ; preds = %bb.f, %.thread.i.i
-  %4 = phi <2 x ptr> [ %2, %.thread.i.i ], [ %3, %bb.f ] ; 3 uses
-  %5 = extractelement <2 x ptr> %4, i64 0
-  %6 = extractelement <2 x ptr> %4, i64 1
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %5), "nonnull"(ptr %6) ]
+  %.sroa.8.080.i.i = phi ptr [ %i.r, %.thread.i.i ], [ %.sroa.8.0.copyload.i.i, %bb.f ] ; 2 uses
+  %.sroa.10.078.i.i = phi ptr [ %i.s, %.thread.i.i ], [ %.sroa.13.0.copyload.i.i, %bb.f ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.080.i.i), "nonnull"(ptr %.sroa.10.078.i.i) ]
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.u = load i64, ptr %i.t, align 8, !range !60, !noalias !17271, !noundef !20
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
+  %.sroa.8.081.i.i = phi ptr [ %.sroa.8.080.i.i, %bb.g ], [ %.sroa.8.0.copyload.i.i, %bb.f ]
+  %.sroa.10.079.i.i = phi ptr [ %.sroa.10.078.i.i, %bb.g ], [ %.sroa.13.0.copyload.i.i, %bb.f ]
   %.sroa.6.sroa.0.0.i.i = phi i64 [ %i.u, %bb.g ], [ %.sroa.062.0.copyload.i.i, %bb.f ]
   %.sroa.011.0.i.i = phi i64 [ 1, %bb.g ], [ 0, %bb.f ]
-  %7 = phi <2 x ptr> [ %4, %bb.g ], [ %3, %bb.f ]
   %i.v = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !17273
   store i64 %.sroa.011.0.i.i, ptr %i.v, align 8, !noalias !17271
   %.sroa.666.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   store i64 %.sroa.6.sroa.0.0.i.i, ptr %.sroa.666.0..sroa_idx.i.i, align 8, !noalias !17271
   %.sroa.9.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 24
-  store <2 x ptr> %7, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !17271
+  store ptr %.sroa.8.081.i.i, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !17271
+  %.sroa.10.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 32
+  store ptr %.sroa.10.079.i.i, ptr %.sroa.10.0..sroa_idx.i.i, align 8, !noalias !17271
   store i32 1, ptr %i.e, align 8, !noalias !17273
   invoke void @_RNvMs4_NtNtNtCseCDlJsl44RV_5tokio7runtime4task4coreINtB5_4CoreINtNtNtB9_8blocking4task12BlockingTaskNCNCINvNtNtBb_2fs14read_to_string14read_to_stringRNtNtCs2AWtUsOyxgP_3std4path7PathBufE00ENtNtB13_8schedule16BlockingScheduleE9set_stageCsgsNUVCRJO2f_13influxdb3_lib(ptr noundef nonnull align 8 %i.l, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(40) %i.e)
           to label %.thread85.i.i unwind label %bb.i, !noalias !17273

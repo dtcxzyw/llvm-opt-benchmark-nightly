@@ -205,9 +205,11 @@ bb.do:                                            ; preds = %_ZN4ncnn3MatD2Ev.ex
   br i1 %.not232, label %bb.dp, label %._crit_edge490, !llvm.loop !167
 
 bb.dp:                                            ; preds = %.lr.ph489, %bb.do
-  %indvars.iv540 = phi i64 [ 0, %.lr.ph489 ], [ %indvars.iv.next541, %bb.do ] ; 4 uses
+  %indvars.iv540 = phi i64 [ 0, %.lr.ph489 ], [ %indvars.iv.next541, %bb.do ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #13
   %i.vy = trunc i64 %indvars.iv540 to i32
+  %24 = insertelement <2 x i32> poison, i32 %i.vy, i64 0
+  %25 = shufflevector <2 x i32> %24, <2 x i32> poison, <2 x i32> zeroinitializer
   %i.vz = load ptr, ptr %18, align 16, !tbaa !20, !noalias !173
   %i.wa = load i64, ptr %i.sx, align 16, !tbaa !21, !noalias !173
   %i.wb = load i64, ptr %i.sm, align 16, !tbaa !68, !noalias !173 ; 4 uses
@@ -234,10 +236,7 @@ bb.dp:                                            ; preds = %.lr.ph489, %bb.do
   store i64 %i.wq, ptr %i.vh, align 8, !tbaa !21
   store <4 x i32> %i.we, ptr %i.vf, align 8, !tbaa !23
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #13
-  %24 = trunc i64 %indvars.iv540 to i32
-  %25 = insertelement <2 x i32> poison, i32 %i.vy, i64 0
-  %26 = insertelement <2 x i32> %25, i32 %24, i64 1
-  %i.wr = mul <2 x i32> %i.ru, %26
+  %i.wr = mul <2 x i32> %i.ru, %25
   %i.ws = sdiv <2 x i32> %i.wr, %i.vj             ; 2 uses
   %i.wt = extractelement <2 x i32> %i.ws, i64 0
   %i.wu = sext i32 %i.wt to i64

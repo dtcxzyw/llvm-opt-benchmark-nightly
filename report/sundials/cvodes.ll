@@ -205,7 +205,7 @@ define range(i32 -9999, 3) i32 @CVode(ptr noundef %0, double noundef %1, ptr nou
 bb.a:
   %i.a = alloca [4 x double], align 16            ; 7 uses
   %i.b = alloca [4 x double], align 16            ; 8 uses
-  %i.c = alloca [4 x double], align 16            ; 8 uses
+  %i.c = alloca [4 x double], align 16            ; 7 uses
   %i.d = alloca [4 x double], align 16            ; 8 uses
   %i.e = alloca [4 x [4 x double]], align 16      ; 14 uses
   %i.f = alloca [5 x double], align 16            ; 8 uses
@@ -608,7 +608,6 @@ bb.fb:                                            ; preds = %bb.ew, %bb.ez, %bb.
   %i.wh = getelementptr inbounds nuw i8, ptr %i.h, i64 152
   %i.wi = getelementptr inbounds nuw i8, ptr %i.h, i64 88
   %i.wj = getelementptr inbounds nuw i8, ptr %i.h, i64 144
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   %i.wk = getelementptr inbounds nuw i8, ptr %i.h, i64 168
   %i.wl = getelementptr inbounds nuw i8, ptr %i.h, i64 176
   %i.wm = getelementptr inbounds nuw i8, ptr %i.g, i64 168
@@ -1011,7 +1010,7 @@ bb.ni:                                            ; preds = %bb.nh
 bb.nj:                                            ; preds = %bb.ng
   %i.cen = load double, ptr %i.vz, align 8, !tbaa !29 ; 3 uses
   %i.ceo = call double @llvm.fabs.f64(double %i.cen)
-  %i.cep = load double, ptr %i.wa, align 8, !tbaa !29 ; 2 uses
+  %i.cep = load double, ptr %i.wa, align 8, !tbaa !29 ; 3 uses
   %i.ceq = fmul double %i.cep, 1.000000e-10       ; 2 uses
   %i.cer = fcmp olt double %i.ceo, %i.ceq
   br i1 %i.cer, label %cvSLdet.exit.thread.i.i, label %bb.nk
@@ -1024,8 +1023,8 @@ bb.nk:                                            ; preds = %bb.nj
   %i.cew = load double, ptr %i.wd, align 8, !tbaa !29 ; 2 uses
   %i.cex = call double @llvm.fmuladd.f64(double %i.ceu, double %i.cew, double %i.cev) ; 2 uses
   %i.cey = call double @llvm.fabs.f64(double %i.cex)
-  %i.cez = load double, ptr %i.we, align 16, !tbaa !29 ; 2 uses
-  %i.cfa = load <2 x double>, ptr %i.wa, align 8, !tbaa !29 ; 2 uses
+  %i.cez = load double, ptr %i.we, align 16, !tbaa !29
+  %i.cfa = load <2 x double>, ptr %i.wa, align 8, !tbaa !29
   %i.cfb = fmul double %i.cez, 1.000000e-10       ; 2 uses
   %i.cfc = fcmp olt double %i.cey, %i.cfb
   br i1 %i.cfc, label %cvSLdet.exit.thread.i.i, label %bb.nl
@@ -1045,8 +1044,8 @@ bb.nl:                                            ; preds = %bb.nk
   %i.cfo = fdiv double %i.cfn, %i.cex             ; 2 uses
   %i.cfp = call double @llvm.fmuladd.f64(double %i.cfo, double %i.cfm, double %i.cfi) ; 2 uses
   %i.cfq = call double @llvm.fabs.f64(double %i.cfp)
-  %6 = load double, ptr %5, align 8, !tbaa !29    ; 3 uses
-  %7 = load <2 x double>, ptr %i.we, align 16, !tbaa !29
+  %5 = load <2 x double>, ptr %i.we, align 16, !tbaa !29 ; 5 uses
+  %6 = extractelement <2 x double> %5, i64 1      ; 2 uses
   %i.cfr = fmul double %6, 1.000000e-10           ; 2 uses
   %i.cfs = fcmp olt double %i.cfq, %i.cfr
   br i1 %i.cfs, label %cvSLdet.exit.thread.i.i, label %bb.nm
@@ -1100,7 +1099,9 @@ bb.nm:                                            ; preds = %bb.nl
   %i.chi = shufflevector <2 x double> %i.chh, <2 x double> poison, <2 x i32> <i32 poison, i32 0>
   %i.chj = insertelement <2 x double> %i.chi, double %i.cgq, i64 0
   %i.chk = call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.chj)
-  %i.chl = fdiv <2 x double> %i.chk, %i.cfa       ; 2 uses
+  %7 = shufflevector <2 x double> %5, <2 x double> poison, <2 x i32> <i32 poison, i32 0>
+  %8 = insertelement <2 x double> %7, double %i.cep, i64 0
+  %i.chl = fdiv <2 x double> %i.chk, %8           ; 2 uses
   %i.chm = extractelement <2 x double> %i.chl, i64 0 ; 2 uses
   %i.chn = fcmp ogt double %i.chm, 0.000000e+00
   %.1293.i.i.i = select i1 %i.chn, double %i.chm, double 0.000000e+00 ; 2 uses
@@ -1118,6 +1119,7 @@ bb.nm:                                            ; preds = %bb.nl
 .preheader335.i.i.i.preheader:                    ; preds = %.preheader338.i.i.i
   %i.chv = extractelement <2 x double> %i.cgi, i64 1
   %i.chw = insertelement <2 x double> %i.cgu, double %i.cgs, i64 1 ; 2 uses
+  %9 = extractelement <2 x double> %5, i64 0
   %i.chx = insertelement <2 x double> %i.cgj, double %i.cgh, i64 0
   %i.chy = insertelement <2 x double> poison, double %i.cgs, i64 1
   %i.chz = shufflevector <2 x double> %i.cgk, <2 x double> <double poison, double 3.000000e+00>, <2 x i32> <i32 1, i32 3>
@@ -1133,8 +1135,7 @@ bb.nm:                                            ; preds = %bb.nl
   %i.cij = insertelement <2 x double> poison, double %i.cgr, i64 0
   %i.cik = shufflevector <2 x double> %i.cij, <2 x double> poison, <2 x i32> zeroinitializer
   %i.cil = shufflevector <2 x double> %i.cgu, <2 x double> poison, <2 x i32> <i32 1, i32 1>
-  %8 = insertelement <2 x double> poison, double %6, i64 0
-  %9 = shufflevector <2 x double> %8, <2 x double> poison, <2 x i32> zeroinitializer
+  %10 = shufflevector <2 x double> %5, <2 x double> poison, <2 x i32> <i32 1, i32 1>
   %i.cim = insertelement <2 x double> %i.cgi, double %i.cgr, i64 0
   br label %.preheader335.i.i.i
 
@@ -1206,7 +1207,7 @@ bb.nm:                                            ; preds = %bb.nl
   %i.ckp = extractelement <2 x double> %i.cko, i64 0 ; 2 uses
   store double %i.ckp, ptr %gep364.1.i.i.i, align 8, !tbaa !29
   %i.ckq = call double @llvm.fabs.f64(double %i.ckp)
-  %i.ckr = fdiv double %i.ckq, %i.cez             ; 2 uses
+  %i.ckr = fdiv double %i.ckq, %9                 ; 2 uses
   %i.cks = call double @llvm.fmuladd.f64(double %i.ckk, double %i.ckd, double %i.cgo)
   %i.ckt = call double @llvm.fmuladd.f64(double %i.cjc, double %i.cks, double %i.cgh) ; 2 uses
   store double %i.ckt, ptr %gep364.i.i.i, align 8, !tbaa !29
@@ -1247,7 +1248,7 @@ bb.nm:                                            ; preds = %bb.nl
   %i.clw = extractelement <2 x double> %i.clu, i64 1
   store double %i.clw, ptr %gep364.2.i.i.i, align 8, !tbaa !29
   %i.clx = call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.clu)
-  %i.cly = fdiv <2 x double> %i.clx, %9           ; 3 uses
+  %i.cly = fdiv <2 x double> %i.clx, %10          ; 3 uses
   %i.clz = extractelement <2 x double> %i.cly, i64 1 ; 2 uses
   %i.cma = fcmp ogt double %i.clz, %.1291.1.i.i.i
   %.1291.2.i.i.i = select i1 %i.cma, double %i.clz, double %.1291.1.i.i.i ; 3 uses
@@ -1264,7 +1265,7 @@ bb.nm:                                            ; preds = %bb.nl
   %i.cmj = select <2 x i1> %i.cmi, <2 x double> %i.cmg, <2 x double> %i.cmh ; 2 uses
   %i.cmk = shufflevector <2 x double> %i.clq, <2 x double> %i.clj, <2 x i32> <i32 0, i32 2>
   %i.cml = call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.cmk)
-  %i.cmm = fdiv <2 x double> %i.cml, %7           ; 2 uses
+  %i.cmm = fdiv <2 x double> %i.cml, %5           ; 2 uses
   %i.cmn = fcmp ogt <2 x double> %i.cmm, %i.cmj
   %i.cmo = select <2 x i1> %i.cmn, <2 x double> %i.cmm, <2 x double> %i.cmj ; 3 uses
   %i.cmp = fadd double %.1291.2.i.i.i, 1.000000e+00 ; 2 uses

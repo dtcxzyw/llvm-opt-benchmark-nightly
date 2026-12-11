@@ -163,7 +163,7 @@ bb.a:
 iter.check153:                                    ; preds = %.split.us.preheader, %.split.2
   %i.bt = phi i32 [ %.sink64, %.split.us.preheader ], [ %.pre95, %.split.2 ] ; 13 uses
   %i.bu = phi i32 [ %.sink65, %.split.us.preheader ], [ %.pre81, %.split.2 ] ; 8 uses
-  %i.bv = phi i32 [ %.sink66, %.split.us.preheader ], [ %.pre75, %.split.2 ] ; 6 uses
+  %i.bv = phi i32 [ %.sink66, %.split.us.preheader ], [ %.pre75, %.split.2 ] ; 5 uses
   %i.bw = phi i32 [ %.sink68, %.split.us.preheader ], [ %.pre73, %.split.2 ] ; 4 uses
   %i.bx = phi i32 [ %.sink67, %.split.us.preheader ], [ %.sink131, %.split.2 ] ; 4 uses
   %i.by = getelementptr inbounds nuw i8, ptr %i.ad, i64 4
@@ -212,7 +212,6 @@ iter.check153:                                    ; preds = %.split.us.preheader
   %i.dj = getelementptr inbounds nuw i8, ptr %i.ad, i64 132
   %i.dk = load i32, ptr %i.ca, align 4, !tbaa !18
   %i.dl = load i32, ptr %i.cg, align 4, !tbaa !18
-  %4 = insertelement <2 x i32> <i32 0, i32 poison>, i32 %i.bv, i64 1
   %i.dm = load <2 x i32>, ptr %i.by, align 4, !tbaa !18
   %i.dn = shufflevector <2 x i32> %i.dm, <2 x i32> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.do = getelementptr inbounds nuw i8, ptr %i.ad, i64 164
@@ -236,8 +235,7 @@ iter.check153:                                    ; preds = %.split.us.preheader
   %i.dy = load i32, ptr %i.cp, align 4, !tbaa !18 ; 3 uses
   %i.dz = xor i32 %i.dt, %i.dy                    ; 2 uses
   store i32 %i.dz, ptr %i.dg, align 4, !tbaa !18
-  %i.ea = load i32, ptr %i.di, align 4, !tbaa !18 ; 16 uses
-  %5 = insertelement <2 x i32> poison, i32 %i.ea, i64 0
+  %i.ea = load i32, ptr %i.di, align 4, !tbaa !18 ; 15 uses
   %i.eb = xor i32 %i.ch, %i.ea
   store i32 %i.eb, ptr %i.do, align 4, !tbaa !18
   %i.ec = insertelement <8 x i32> poison, i32 %i.dq, i64 0
@@ -250,7 +248,7 @@ iter.check153:                                    ; preds = %.split.us.preheader
   %i.ei = getelementptr inbounds nuw i8, ptr %i.ad, i64 208
   store i32 %i.eh, ptr %i.ei, align 4, !tbaa !18
   %i.ej = getelementptr inbounds nuw i8, ptr %i.ad, i64 212
-  %i.ek = xor i32 %i.bw, %i.bx                    ; 6 uses
+  %i.ek = xor i32 %i.bw, %i.bx                    ; 5 uses
   store i32 %i.ek, ptr %i.bz, align 4, !tbaa !18
   %i.el = xor i32 %i.ek, %i.bt                    ; 2 uses
   store i32 %i.el, ptr %i.ct, align 4, !tbaa !18
@@ -260,7 +258,7 @@ iter.check153:                                    ; preds = %.split.us.preheader
   store i32 %i.en, ptr %i.cx, align 4, !tbaa !18
   %i.eo = xor i32 %i.bu, %i.bt                    ; 2 uses
   store i32 %i.eo, ptr %i.cz, align 4, !tbaa !18
-  %i.ep = xor i32 %i.ek, %i.bv                    ; 3 uses
+  %i.ep = xor i32 %i.ek, %i.bv                    ; 4 uses
   store i32 %i.ep, ptr %i.cf, align 4, !tbaa !18
   %i.eq = xor i32 %i.ep, %i.bt                    ; 2 uses
   store i32 %i.eq, ptr %i.cy, align 4, !tbaa !18
@@ -272,17 +270,17 @@ iter.check153:                                    ; preds = %.split.us.preheader
   store i32 %i.ev, ptr %i.ck, align 4, !tbaa !18
   %i.ew = xor i32 %i.ev, %i.bt                    ; 2 uses
   store i32 %i.ew, ptr %i.dd, align 4, !tbaa !18
-  %6 = insertelement <2 x i32> %5, i32 %i.ek, i64 1
-  %7 = xor <2 x i32> %6, %4
-  %8 = shufflevector <2 x i32> %7, <2 x i32> poison, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 1, i32 0>
   %i.ex = xor i32 %i.ep, %i.bu                    ; 3 uses
   store i32 %i.ex, ptr %i.co, align 4, !tbaa !18
   %i.ey = xor i32 %i.ex, %i.dy                    ; 2 uses
   store i32 %i.ey, ptr %i.dh, align 4, !tbaa !18
-  %i.ez = insertelement <8 x i32> %i.eu, i32 %i.ea, i64 6
+  %i.ez = insertelement <8 x i32> %i.eu, i32 %i.ea, i64 6 ; 2 uses
   %i.fa = insertelement <8 x i32> %i.ez, i32 %i.dl, i64 7
   %i.fb = shufflevector <8 x i32> %i.dn, <8 x i32> %i.fa, <8 x i32> <i32 0, i32 1, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
-  %i.fc = xor <8 x i32> %i.fb, %8
+  %4 = shufflevector <8 x i32> %i.ez, <8 x i32> poison, <2 x i32> <i32 6, i32 poison>
+  %5 = insertelement <2 x i32> %4, i32 %i.ep, i64 1
+  %6 = shufflevector <2 x i32> %5, <2 x i32> poison, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 1, i32 0>
+  %i.fc = xor <8 x i32> %i.fb, %6
   store <8 x i32> %i.fc, ptr %i.dj, align 4, !tbaa !18
   %i.fd = insertelement <8 x i32> %i.ec, i32 %i.ev, i64 1
   %i.fe = insertelement <8 x i32> %i.fd, i32 %i.dr, i64 2

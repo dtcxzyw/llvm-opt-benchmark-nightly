@@ -205,10 +205,11 @@ Abc_Clock.exit:                                   ; preds = %Hsh_VecManStart.exi
 .lr.ph:                                           ; preds = %Abc_Clock.exit, %bb.s
   %i.bk = phi i32 [ %i.df, %bb.s ], [ %i.bi, %Abc_Clock.exit ]
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.s ], [ 0, %Abc_Clock.exit ] ; 3 uses
+  %.065143 = phi i32 [ %.2, %bb.s ], [ 0, %Abc_Clock.exit ] ; 4 uses
   %.065143.a = phi i32 [ %.2.a, %bb.s ], [ 0, %Abc_Clock.exit ] ; 4 uses
   %.072140.a = phi i32 [ %.274, %bb.s ], [ 0, %Abc_Clock.exit ] ; 4 uses
   %.075139.a = phi i32 [ %.277.a, %bb.s ], [ 0, %Abc_Clock.exit ] ; 4 uses
-  %5 = phi <2 x i32> [ %11, %bb.s ], [ zeroinitializer, %Abc_Clock.exit ] ; 4 uses
+  %.075139 = phi i32 [ %.277, %bb.s ], [ 0, %Abc_Clock.exit ] ; 4 uses
   %.val92 = load ptr, ptr %i.bh, align 8, !tbaa !67 ; 2 uses
   %.not = icmp eq ptr %.val92, null
   br i1 %.not, label %.critedge.loopexit, label %bb.h
@@ -235,17 +236,16 @@ bb.j:                                             ; preds = %bb.i
   %i.br = load ptr, ptr %i.a, align 8, !tbaa !81  ; 5 uses
   %i.bs = load ptr, ptr %i.b, align 8, !tbaa !81  ; 5 uses
   %i.bt = call ptr @Gia_RsbFindOutputs(ptr noundef nonnull %0, ptr noundef %i.br, ptr noundef %i.bs, ptr noundef nonnull %i.af) ; 4 uses
-  %i.bu = add nsw i32 %.075139.a, 1
+  %i.bu = add nsw i32 %.075139, 1
   %i.bv = getelementptr i8, ptr %i.br, i64 4
   %.val89 = load i32, ptr %i.bv, align 4, !tbaa !24 ; 3 uses
-  %i.bw = add nsw i32 %.val89, %.072140.a
+  %i.bw = add nsw i32 %.val89, %.075139.a
   %i.bx = getelementptr i8, ptr %i.bs, i64 4
   %.val88 = load i32, ptr %i.bx, align 4, !tbaa !24 ; 3 uses
+  %5 = add nsw i32 %.val88, %.072140.a
   %6 = getelementptr i8, ptr %i.bt, i64 4
   %.val87 = load i32, ptr %6, align 4, !tbaa !24  ; 2 uses
-  %7 = insertelement <2 x i32> poison, i32 %.val88, i64 0
-  %8 = insertelement <2 x i32> %7, i32 %.val87, i64 1
-  %9 = add nsw <2 x i32> %8, %5
+  %7 = add nsw i32 %.val87, %.065143.a
   %i.by = icmp sgt i32 %.val89, 1000
   br i1 %i.by, label %bb.k, label %bb.l
 
@@ -287,7 +287,7 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   %i.cs = load ptr, ptr %i.cr, align 8, !tbaa !69
   %i.ct = getelementptr i8, ptr %i.cs, i64 4
   %.val.i108 = load i32, ptr %i.ct, align 4, !tbaa !24
-  %i.cu = add i32 %i.cf, %.065143.a
+  %i.cu = add i32 %i.cf, %.065143
   %i.cv = add i32 %.val3.i, %.val.i
   %i.cw = add i32 %i.cv, %i.cn
   %.neg = sub i32 %i.cu, %i.cw
@@ -331,10 +331,11 @@ Vec_IntFree.exit113:                              ; preds = %Vec_IntFree.exit111
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.i, %Vec_IntFree.exit113
-  %.176.a = phi i32 [ %i.bu, %Vec_IntFree.exit113 ], [ %.075139.a, %bb.i ]
-  %.173 = phi i32 [ %i.bw, %Vec_IntFree.exit113 ], [ %.072140.a, %bb.i ]
-  %.1.a = phi i32 [ %i.cy, %Vec_IntFree.exit113 ], [ %.065143.a, %bb.i ]
-  %10 = phi <2 x i32> [ %9, %Vec_IntFree.exit113 ], [ %5, %bb.i ]
+  %.176 = phi i32 [ %i.bu, %Vec_IntFree.exit113 ], [ %.075139, %bb.i ]
+  %.176.a = phi i32 [ %i.bw, %Vec_IntFree.exit113 ], [ %.075139.a, %bb.i ]
+  %.173 = phi i32 [ %5, %Vec_IntFree.exit113 ], [ %.072140.a, %bb.i ]
+  %.1.a = phi i32 [ %7, %Vec_IntFree.exit113 ], [ %.065143.a, %bb.i ]
+  %.1 = phi i32 [ %i.cy, %Vec_IntFree.exit113 ], [ %.065143, %bb.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #33
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #33
   %.pre = load i32, ptr %i.k, align 8, !tbaa !66
@@ -342,28 +343,32 @@ bb.r:                                             ; preds = %bb.i, %Vec_IntFree.
 
 bb.s:                                             ; preds = %bb.r, %bb.h
   %i.df = phi i32 [ %.pre, %bb.r ], [ %i.bk, %bb.h ] ; 2 uses
+  %.277 = phi i32 [ %.176, %bb.r ], [ %.075139, %bb.h ] ; 2 uses
   %.277.a = phi i32 [ %.176.a, %bb.r ], [ %.075139.a, %bb.h ] ; 2 uses
   %.274 = phi i32 [ %.173, %bb.r ], [ %.072140.a, %bb.h ] ; 2 uses
   %.2.a = phi i32 [ %.1.a, %bb.r ], [ %.065143.a, %bb.h ] ; 2 uses
-  %11 = phi <2 x i32> [ %10, %bb.r ], [ %5, %bb.h ] ; 2 uses
+  %.2 = phi i32 [ %.1, %bb.r ], [ %.065143, %bb.h ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.dg = sext i32 %i.df to i64
   %i.dh = icmp slt i64 %indvars.iv.next, %i.dg
   br i1 %i.dh, label %.lr.ph, label %.critedge.loopexit, !llvm.loop !182
 
 .critedge.loopexit:                               ; preds = %bb.s, %.lr.ph
+  %.075.lcssa.ph = phi i32 [ %.075139, %.lr.ph ], [ %.277, %bb.s ]
   %.075.lcssa.ph.a = phi i32 [ %.075139.a, %.lr.ph ], [ %.277.a, %bb.s ]
   %.072.lcssa.ph = phi i32 [ %.072140.a, %.lr.ph ], [ %.274, %bb.s ]
   %.065.lcssa.ph.a = phi i32 [ %.065143.a, %.lr.ph ], [ %.2.a, %bb.s ]
-  %12 = phi <2 x i32> [ %5, %.lr.ph ], [ %11, %bb.s ]
-  %i.di = sitofp <2 x i32> %12 to <2 x double>
-  %i.dj = sitofp i32 %.072.lcssa.ph to double
+  %.065.lcssa.ph = phi i32 [ %.065143, %.lr.ph ], [ %.2, %bb.s ]
+  %8 = insertelement <2 x i32> poison, i32 %.072.lcssa.ph, i64 0
+  %9 = insertelement <2 x i32> %8, i32 %.065.lcssa.ph.a, i64 1
+  %i.di = sitofp <2 x i32> %9 to <2 x double>
+  %i.dj = sitofp i32 %.075.lcssa.ph.a to double
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedge.loopexit, %Abc_Clock.exit
-  %.075.lcssa = phi i32 [ 0, %Abc_Clock.exit ], [ %.075.lcssa.ph.a, %.critedge.loopexit ] ; 2 uses
+  %.075.lcssa = phi i32 [ 0, %Abc_Clock.exit ], [ %.075.lcssa.ph, %.critedge.loopexit ] ; 2 uses
   %.072.lcssa = phi double [ 0.000000e+00, %Abc_Clock.exit ], [ %i.dj, %.critedge.loopexit ]
-  %.065.lcssa = phi i32 [ 0, %Abc_Clock.exit ], [ %.065.lcssa.ph.a, %.critedge.loopexit ]
+  %.065.lcssa = phi i32 [ 0, %Abc_Clock.exit ], [ %.065.lcssa.ph, %.critedge.loopexit ]
   %i.dk = phi <2 x double> [ zeroinitializer, %Abc_Clock.exit ], [ %i.di, %.critedge.loopexit ]
   call void @Gia_ManStaticFanoutStop(ptr noundef nonnull %0) #33
   %i.dl = load i32, ptr %i.e, align 8, !tbaa !80  ; 2 uses

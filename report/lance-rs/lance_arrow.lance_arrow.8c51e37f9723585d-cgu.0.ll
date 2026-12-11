@@ -205,7 +205,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !8742)
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 96
-  %i.j = load i64, ptr %i.i, align 8, !alias.scope !8743, !noundef !11 ; 9 uses
+  %i.j = load i64, ptr %i.i, align 8, !alias.scope !8743, !noundef !11 ; 8 uses
   %.sroa.0.0.i.i = tail call noundef i64 @llvm.umin.i64(i64 %i.j, i64 10) ; 3 uses
   %.not.i = icmp eq i64 %i.j, 0
   br i1 %.not.i, label %_RINvNtNtCsc2V0exE7CWf_11lance_arrow8bfloat1610from_arrow16print_long_arrayNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNCNvXB4_NtB4_13BFloat16ArrayNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0EB6_.exit, label %.lr.ph.i
@@ -287,15 +287,11 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %i.ak = add i64 %i.j, -10
-  %.sroa.0.0.i113.i = call noundef i64 @llvm.umax.i64(i64 %i.ak, i64 %.sroa.0.0.i.i) ; 3 uses
-  %2 = icmp ult i64 %.sroa.0.0.i113.i, %i.j
-  br i1 %2, label %.lr.ph7.i, label %_RINvNtNtCsc2V0exE7CWf_11lance_arrow8bfloat1610from_arrow16print_long_arrayNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNCNvXB4_NtB4_13BFloat16ArrayNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0EB6_.exit
-
-.lr.ph7.i:                                        ; preds = %bb.i
+  %.sroa.0.0.i113.i = call noundef i64 @llvm.umax.i64(i64 %i.ak, i64 %.sroa.0.0.i.i) ; 2 uses
   br i1 %.not.i.i.i, label %_RNvYNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNtB6_5Array7is_nullCsc2V0exE7CWf_11lance_arrow.exit116.thread.us.i, label %.lr.ph7.split.i
 
-_RNvYNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNtB6_5Array7is_nullCsc2V0exE7CWf_11lance_arrow.exit116.thread.us.i: ; preds = %.lr.ph7.i, %bb.l
-  %.sroa.068.05.us.i = phi i64 [ %i.al, %bb.l ], [ %.sroa.0.0.i113.i, %.lr.ph7.i ] ; 2 uses
+_RNvYNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNtB6_5Array7is_nullCsc2V0exE7CWf_11lance_arrow.exit116.thread.us.i: ; preds = %bb.i, %bb.l
+  %.sroa.068.05.us.i = phi i64 [ %i.al, %bb.l ], [ %.sroa.0.0.i113.i, %bb.i ] ; 2 uses
   %i.al = add nuw i64 %.sroa.068.05.us.i, 1       ; 2 uses
   %i.am = call noundef zeroext i1 %i.g(ptr noundef nonnull %i.c, ptr noalias noundef nonnull readonly captures(address, read_provenance) @28, i64 noundef 2), !inline_history !8738
   br i1 %i.am, label %_RINvNtNtCsc2V0exE7CWf_11lance_arrow8bfloat1610from_arrow16print_long_arrayNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNCNvXB4_NtB4_13BFloat16ArrayNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0EB6_.exit.thread, label %bb.j
@@ -312,8 +308,8 @@ bb.l:                                             ; preds = %bb.k
   %exitcond26.not.i = icmp eq i64 %i.al, %i.j
   br i1 %exitcond26.not.i, label %_RINvNtNtCsc2V0exE7CWf_11lance_arrow8bfloat1610from_arrow16print_long_arrayNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNCNvXB4_NtB4_13BFloat16ArrayNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0EB6_.exit, label %_RNvYNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNtB6_5Array7is_nullCsc2V0exE7CWf_11lance_arrow.exit116.thread.us.i
 
-.lr.ph7.split.i:                                  ; preds = %.lr.ph7.i, %bb.p
-  %.sroa.068.05.i = phi i64 [ %i.ap, %bb.p ], [ %.sroa.0.0.i113.i, %.lr.ph7.i ] ; 4 uses
+.lr.ph7.split.i:                                  ; preds = %bb.i, %bb.p
+  %.sroa.068.05.i = phi i64 [ %i.ap, %bb.p ], [ %.sroa.0.0.i113.i, %bb.i ] ; 4 uses
   %i.ap = add nuw i64 %.sroa.068.05.i, 1          ; 2 uses
   %i.aq = icmp ult i64 %.sroa.068.05.i, %i.n
   br i1 %i.aq, label %_RNvYNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNtB6_5Array7is_nullCsc2V0exE7CWf_11lance_arrow.exit116.i, label %bb.m, !prof !16
@@ -374,7 +370,7 @@ bb.u:                                             ; preds = %_RNvYNtNtNtCs4ytUTZ
   %i.bh = tail call noundef zeroext i1 %i.g(ptr noundef nonnull %i.c, ptr noalias noundef nonnull readonly captures(address, read_provenance) @30, i64 noundef 8), !inline_history !8738
   br i1 %i.bh, label %_RINvNtNtCsc2V0exE7CWf_11lance_arrow8bfloat1610from_arrow16print_long_arrayNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNCNvXB4_NtB4_13BFloat16ArrayNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0EB6_.exit.thread, label %bb.t
 
-_RINvNtNtCsc2V0exE7CWf_11lance_arrow8bfloat1610from_arrow16print_long_arrayNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNCNvXB4_NtB4_13BFloat16ArrayNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0EB6_.exit: ; preds = %bb.p, %bb.l, %bb.i, %._crit_edge.i, %bb.b
+_RINvNtNtCsc2V0exE7CWf_11lance_arrow8bfloat1610from_arrow16print_long_arrayNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNCNvXB4_NtB4_13BFloat16ArrayNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0EB6_.exit: ; preds = %bb.p, %bb.l, %._crit_edge.i, %bb.b
   %i.bi = call noundef zeroext i1 %i.g(ptr noundef nonnull %i.c, ptr noalias noundef nonnull readonly captures(address, read_provenance) @314, i64 noundef 1)
   br label %_RINvNtNtCsc2V0exE7CWf_11lance_arrow8bfloat1610from_arrow16print_long_arrayNtNtNtCs4ytUTZt2Gw9_11arrow_array5array23fixed_size_binary_array20FixedSizeBinaryArrayNCNvXB4_NtB4_13BFloat16ArrayNtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0EB6_.exit.thread
 

@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %_RNvMNtCsdEEMmLUVy6
   %.sroa.019.0188 = phi i64 [ 0, %_RNvMNtCsdEEMmLUVy6d_5rav1e3lrfNtB2_19IntegralImageBuffer6zeroed.exit ], [ %i.cq, %.loopexit84 ] ; 6 uses
   %i.cq = add nuw nsw i64 %.sroa.019.0188, 1
   %i.cr = getelementptr inbounds nuw [104 x i8], ptr %0, i64 %.sroa.019.0188 ; 3 uses
-  %i.cs = getelementptr inbounds nuw [96 x i8], ptr %1, i64 %.sroa.019.0188 ; 11 uses
+  %i.cs = getelementptr inbounds nuw [96 x i8], ptr %1, i64 %.sroa.019.0188 ; 10 uses
   %i.ct = getelementptr inbounds nuw i8, ptr %i.cs, i64 48
   %i.cu = load i64, ptr %i.ct, align 8, !noundef !4
   %i.cv = getelementptr inbounds nuw i8, ptr %i.cs, i64 56
@@ -228,9 +228,7 @@ bb.n:                                             ; preds = %_RNvMNtCsdEEMmLUVy6
   %i.dl = add i64 %i.di, -1
   %i.dm = getelementptr inbounds nuw [96 x i8], ptr %i.q, i64 %.sroa.019.0188 ; 3 uses
   %i.dn = getelementptr inbounds nuw [96 x i8], ptr %2, i64 %.sroa.019.0188 ; 3 uses
-  %4 = insertelement <2 x ptr> <ptr poison, ptr null>, ptr %i.cs, i64 0
-  %5 = getelementptr inbounds nuw i8, <2 x ptr> %4, <2 x i64> <i64 16, i64 0>
-  %i.do = getelementptr inbounds nuw i8, ptr %i.cs, i64 16 ; 2 uses
+  %i.do = getelementptr inbounds nuw i8, ptr %i.cs, i64 16 ; 3 uses
   %i.dp = getelementptr inbounds nuw i8, ptr %i.cs, i64 32
   %i.dq = getelementptr inbounds nuw i8, ptr %i.cs, i64 40
   %i.dr = getelementptr inbounds nuw i8, ptr %i.cs, i64 80
@@ -244,6 +242,7 @@ bb.n:                                             ; preds = %_RNvMNtCsdEEMmLUVy6
 .split.us:                                        ; preds = %bb.n
   %i.dx = getelementptr inbounds nuw i8, ptr %i.cr, i64 32
   %i.dy = load i64, ptr %i.dx, align 8, !noundef !4 ; 2 uses
+  %4 = insertelement <2 x ptr> <ptr poison, ptr null>, ptr %i.do, i64 0
   br label %bb.o
 
 bb.o:                                             ; preds = %..loopexit81_crit_edge.us, %.split.us
@@ -390,7 +389,7 @@ bb.x:                                             ; preds = %bb.w
   br label %_RNvXNtNtCsdEEMmLUVy6d_5rav1e5frame5planeINtNtCsko5zPvjVG7R_7v_frame5plane5PlanehEINtB2_8AsRegionhE10region_mutCs2mu2Cb9JdUH_5ravif.exit.us
 
 .noexc.us:                                        ; preds = %_RNvMs_NtNtCsdEEMmLUVy6d_5rav1e6tiling12plane_regionNtB4_4Area7to_rect.exit.i.us
-  store <2 x ptr> %5, ptr %i.l, align 16, !alias.scope !127, !noalias !128
+  store <2 x ptr> %4, ptr %i.l, align 16, !alias.scope !127, !noalias !128
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.bu, i8 0, i64 32, i1 false), !alias.scope !127, !noalias !128
   br label %_RNvXNtNtCsdEEMmLUVy6d_5rav1e5frame5planeINtNtCsko5zPvjVG7R_7v_frame5plane5PlanehEINtB2_8AsRegionhE10region_mutCs2mu2Cb9JdUH_5ravif.exit.us
 
@@ -793,7 +792,7 @@ bb.n:                                             ; preds = %_RNvMNtCsdEEMmLUVy6
   %.sroa.019.0188 = phi i64 [ 0, %_RNvMNtCsdEEMmLUVy6d_5rav1e3lrfNtB2_19IntegralImageBuffer6zeroed.exit ], [ %i.ct, %.loopexit84 ] ; 6 uses
   %i.ct = add nuw nsw i64 %.sroa.019.0188, 1
   %i.cu = getelementptr inbounds nuw [104 x i8], ptr %0, i64 %.sroa.019.0188 ; 3 uses
-  %i.cv = getelementptr inbounds nuw [96 x i8], ptr %1, i64 %.sroa.019.0188 ; 11 uses
+  %i.cv = getelementptr inbounds nuw [96 x i8], ptr %1, i64 %.sroa.019.0188 ; 10 uses
   %i.cw = getelementptr inbounds nuw i8, ptr %i.cv, i64 48
   %i.cx = load i64, ptr %i.cw, align 8, !noundef !4
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cv, i64 56
@@ -816,9 +815,7 @@ bb.n:                                             ; preds = %_RNvMNtCsdEEMmLUVy6
   %i.do = add i64 %i.dl, -1
   %i.dp = getelementptr inbounds nuw [96 x i8], ptr %i.q, i64 %.sroa.019.0188 ; 3 uses
   %i.dq = getelementptr inbounds nuw [96 x i8], ptr %2, i64 %.sroa.019.0188 ; 3 uses
-  %4 = insertelement <2 x ptr> <ptr poison, ptr null>, ptr %i.cv, i64 0
-  %5 = getelementptr inbounds nuw i8, <2 x ptr> %4, <2 x i64> <i64 16, i64 0>
-  %i.dr = getelementptr inbounds nuw i8, ptr %i.cv, i64 16 ; 2 uses
+  %i.dr = getelementptr inbounds nuw i8, ptr %i.cv, i64 16 ; 3 uses
   %i.ds = getelementptr inbounds nuw i8, ptr %i.cv, i64 32
   %i.dt = getelementptr inbounds nuw i8, ptr %i.cv, i64 40
   %i.du = getelementptr inbounds nuw i8, ptr %i.cv, i64 80
@@ -832,6 +829,7 @@ bb.n:                                             ; preds = %_RNvMNtCsdEEMmLUVy6
 .split.us:                                        ; preds = %bb.n
   %i.ea = getelementptr inbounds nuw i8, ptr %i.cu, i64 32
   %i.eb = load i64, ptr %i.ea, align 8, !noundef !4 ; 2 uses
+  %4 = insertelement <2 x ptr> <ptr poison, ptr null>, ptr %i.dr, i64 0
   br label %bb.o
 
 bb.o:                                             ; preds = %..loopexit81_crit_edge.us, %.split.us
@@ -978,7 +976,7 @@ bb.x:                                             ; preds = %bb.w
   br label %_RNvXNtNtCsdEEMmLUVy6d_5rav1e5frame5planeINtNtCsko5zPvjVG7R_7v_frame5plane5PlanetEINtB2_8AsRegiontE10region_mutCs2mu2Cb9JdUH_5ravif.exit.us
 
 .noexc.us:                                        ; preds = %_RNvMs_NtNtCsdEEMmLUVy6d_5rav1e6tiling12plane_regionNtB4_4Area7to_rect.exit.i.us
-  store <2 x ptr> %5, ptr %i.l, align 16, !alias.scope !240, !noalias !241
+  store <2 x ptr> %4, ptr %i.l, align 16, !alias.scope !240, !noalias !241
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.bu, i8 0, i64 32, i1 false), !alias.scope !240, !noalias !241
   br label %_RNvXNtNtCsdEEMmLUVy6d_5rav1e5frame5planeINtNtCsko5zPvjVG7R_7v_frame5plane5PlanetEINtB2_8AsRegiontE10region_mutCs2mu2Cb9JdUH_5ravif.exit.us
 

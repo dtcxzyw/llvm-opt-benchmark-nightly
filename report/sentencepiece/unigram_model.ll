@@ -205,8 +205,8 @@ bb.y:                                             ; preds = %_ZNSt4pairISt6vecto
   %i.cv = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 3 uses
   %i.cw = getelementptr inbounds nuw i8, ptr %11, i64 32 ; 6 uses
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %11, i64 40 ; 4 uses
-  %i.cx = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 5 uses
-  %i.cy = getelementptr inbounds nuw i8, ptr %11, i64 24 ; 3 uses
+  %i.cx = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 4 uses
+  %i.cy = getelementptr inbounds nuw i8, ptr %11, i64 24 ; 4 uses
   %i.cz = getelementptr inbounds nuw i8, ptr %12, i64 16 ; 4 uses
   %i.da = icmp sgt i32 %i.ak, 0
   %.sroa.210.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %8, i64 8
@@ -227,8 +227,8 @@ bb.y:                                             ; preds = %_ZNSt4pairISt6vecto
   %i.dl = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.dm = getelementptr inbounds nuw i8, ptr %20, i64 32 ; 4 uses
   %.phi.trans.insert.i363 = getelementptr inbounds nuw i8, ptr %20, i64 40 ; 2 uses
-  %i.dn = getelementptr inbounds nuw i8, ptr %20, i64 16 ; 3 uses
-  %i.do = getelementptr inbounds nuw i8, ptr %20, i64 24
+  %i.dn = getelementptr inbounds nuw i8, ptr %20, i64 16 ; 2 uses
+  %i.do = getelementptr inbounds nuw i8, ptr %20, i64 24 ; 2 uses
   %i.dp = getelementptr inbounds nuw i8, ptr %19, i64 16 ; 2 uses
   %i.dq = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 4 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %18, i64 16
@@ -631,8 +631,8 @@ _ZNKO4absl12lts_2026052612log_internal7VoidifyaaIRNS1_10LogMessageEEEvOT_.exit28
   store ptr %i.sj, ptr %i.cz, align 16, !tbaa !128
   %.not.i.i.i.i.i.i = icmp eq ptr %i.sk, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(25) %19, i8 0, i64 24, i1 false), !tbaa !118
-  %i.sn = insertelement <2 x ptr> poison, ptr %i.sh, i64 0
-  %i.so = insertelement <2 x ptr> %i.sn, ptr %i.sg, i64 1
+  %i.sn = insertelement <2 x ptr> poison, ptr %i.si, i64 0
+  %i.so = insertelement <2 x ptr> %i.sn, ptr %i.sh, i64 1
   br i1 %.not.i.i.i.i.i.i, label %_ZNSt14priority_queueIPN13sentencepiece7unigram12_GLOBAL__N_110HypothesisESt6vectorIS4_SaIS4_EEZNS1_7Lattice5NBestEmbfE20HypothesisComparatorEaSEOSA_.exit, label %bb.cr
 
 bb.cr:                                            ; preds = %._crit_edge812
@@ -640,18 +640,18 @@ bb.cr:                                            ; preds = %._crit_edge812
   %i.sq = ptrtoint ptr %i.sk to i64
   %i.sr = sub i64 %i.sp, %i.sq
   call void @_ZdlPvm(ptr noundef nonnull %i.sk, i64 noundef %i.sr) #30
-  %.pre1059 = load ptr, ptr %i.df, align 8, !tbaa !131
-  %23 = load <2 x ptr>, ptr %i.dn, align 8, !tbaa !384
+  %23 = load <2 x ptr>, ptr %i.df, align 8, !tbaa !384
+  %.pre1061 = load ptr, ptr %i.do, align 8, !tbaa !127
   br label %_ZNSt14priority_queueIPN13sentencepiece7unigram12_GLOBAL__N_110HypothesisESt6vectorIS4_SaIS4_EEZNS1_7Lattice5NBestEmbfE20HypothesisComparatorEaSEOSA_.exit
 
 _ZNSt14priority_queueIPN13sentencepiece7unigram12_GLOBAL__N_110HypothesisESt6vectorIS4_SaIS4_EEZNS1_7Lattice5NBestEmbfE20HypothesisComparatorEaSEOSA_.exit: ; preds = %._crit_edge812, %bb.cr
-  %i.ss = phi ptr [ %i.si, %._crit_edge812 ], [ %.pre1059, %bb.cr ]
+  %i.ss = phi ptr [ %i.sg, %._crit_edge812 ], [ %.pre1061, %bb.cr ]
   %i.st = phi <2 x ptr> [ %i.so, %._crit_edge812 ], [ %23, %bb.cr ]
   %i.su = load ptr, ptr %i.am, align 8, !tbaa !131 ; 5 uses
   %i.sv = load ptr, ptr %i.cx, align 8, !tbaa !126 ; 2 uses
   %i.sw = load ptr, ptr %i.cy, align 8, !tbaa !127
-  store ptr %i.ss, ptr %i.am, align 8, !tbaa !131
-  store <2 x ptr> %i.st, ptr %i.cx, align 8, !tbaa !384
+  store <2 x ptr> %i.st, ptr %i.am, align 8, !tbaa !384
+  store ptr %i.ss, ptr %i.cy, align 8, !tbaa !127
   %.not4.i.i.i.i.i.i = icmp eq ptr %i.su, %i.sv
   br i1 %.not4.i.i.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIA_N13sentencepiece7unigram12_GLOBAL__N_110HypothesisESt14default_deleteIS5_EES8_EvT_SA_RSaIT0_E.exit.i.i.i.i, label %.lr.ph.i.i.i.i.i.i
 

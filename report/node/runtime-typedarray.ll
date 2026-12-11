@@ -204,10 +204,11 @@ bb.fk:                                            ; preds = %_ZSt13move_backward
   %.020.i.idx.i = phi i64 [ 2, %bb.fj ], [ %.020.i.add.i, %_ZSt13move_backwardIPtS0_ET0_T_S2_S1_.exit.i.i ] ; 4 uses
   %.pn19.i.i = phi ptr [ %i.xf, %bb.fj ], [ %.020.i.ptr.i, %_ZSt13move_backwardIPtS0_ET0_T_S2_S1_.exit.i.i ] ; 4 uses
   %.020.i.ptr.i = getelementptr inbounds nuw i8, ptr %i.xf, i64 %.020.i.idx.i ; 7 uses
-  %i.xn = load i16, ptr %.020.i.ptr.i, align 2    ; 2 uses
-  %i.xo = load i16, ptr %i.xf, align 2            ; 2 uses
+  %i.xn = load i16, ptr %.020.i.ptr.i, align 2    ; 3 uses
+  %i.xo = load i16, ptr %i.xf, align 2            ; 3 uses
+  %.signext.i.i253 = sext i16 %i.xn to i32
   %i.xp = insertelement <2 x i16> poison, i16 %i.xn, i64 0
-  %i.xq = insertelement <2 x i16> %i.xp, i16 %i.xo, i64 1 ; 2 uses
+  %i.xq = insertelement <2 x i16> %i.xp, i16 %i.xo, i64 1
   %i.xr = zext <2 x i16> %i.xq to <2 x i32>       ; 2 uses
   %i.xs = shl <2 x i32> %i.xr, splat (i32 17)     ; 2 uses
   %i.xt = lshr exact <2 x i32> %i.xs, splat (i32 4)
@@ -221,13 +222,15 @@ bb.fk:                                            ; preds = %_ZSt13move_backward
   %i.yb = fmul <2 x float> %i.xv, splat (float 1.925930e-34)
   %i.yc = select <2 x i1> %i.xz, <2 x float> %i.ya, <2 x float> %i.yb
   %i.yd = bitcast <2 x float> %i.yc to <2 x i32>
-  %6 = sext <2 x i16> %i.xq to <2 x i32>
-  %i.ye = and <2 x i32> %6, splat (i32 -2147483648)
+  %.signext.i3.i255 = sext i16 %i.xo to i32
+  %6 = insertelement <2 x i32> poison, i32 %.signext.i.i253, i64 0
+  %7 = insertelement <2 x i32> %6, i32 %.signext.i3.i255, i64 1
+  %i.ye = and <2 x i32> %7, splat (i32 -2147483648)
   %i.yf = or <2 x i32> %i.ye, %i.yd
   %i.yg = freeze <2 x i32> %i.yf                  ; 5 uses
-  %i.yh = bitcast <2 x i32> %i.yg to <2 x float>  ; 2 uses
-  %i.yi = extractelement <2 x float> %i.yh, i64 0 ; 17 uses
-  %i.yj = extractelement <2 x float> %i.yh, i64 1 ; 4 uses
+  %i.yh = bitcast <2 x i32> %i.yg to <2 x float>  ; 4 uses
+  %i.yi = extractelement <2 x float> %i.yh, i64 0 ; 16 uses
+  %i.yj = extractelement <2 x float> %i.yh, i64 1 ; 3 uses
   %i.yk = fcmp olt float %i.yi, %i.yj
   br i1 %i.yk, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit260.thread, label %bb.fl
 
@@ -250,10 +253,12 @@ bb.fm:                                            ; preds = %bb.fl
   br i1 %spec.select.i259, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit260.thread, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit260.thread468
 
 _ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit260: ; preds = %bb.fm
-  %7 = fcmp ord float %i.yi, 0.000000e+00
-  %8 = fcmp uno float %i.yj, 0.000000e+00
-  %or.cond19.i.i257 = and i1 %7, %8
-  br i1 %or.cond19.i.i257, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit260.thread, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit260.thread468
+  %8 = fcmp ord <2 x float> %i.yh, zeroinitializer
+  %9 = fcmp uno <2 x float> %i.yh, zeroinitializer
+  %10 = shufflevector <2 x i1> %8, <2 x i1> %9, <2 x i32> <i32 0, i32 3>
+  %11 = bitcast <2 x i1> %10 to i2
+  %12 = icmp eq i2 %11, -1
+  br i1 %12, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit260.thread, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit260.thread468
 
 _ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit260.thread: ; preds = %bb.fk, %.split470, %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit260
   %i.ys = icmp samesign ugt i64 %.020.i.idx.i, 2
@@ -581,10 +586,11 @@ bb.fz:                                            ; preds = %bb.fi
 .lr.ph.i17.i112:                                  ; preds = %.lr.ph.i17.i112.preheader, %_ZSt13move_backwardIPtS0_ET0_T_S2_S1_.exit.i20.i
   %.020.i18.i = phi ptr [ %.0.i22.i114, %_ZSt13move_backwardIPtS0_ET0_T_S2_S1_.exit.i20.i ], [ %.017.i16.i, %.lr.ph.i17.i112.preheader ] ; 9 uses
   %.pn19.i19.i = phi ptr [ %.020.i18.i, %_ZSt13move_backwardIPtS0_ET0_T_S2_S1_.exit.i20.i ], [ %i.xf, %.lr.ph.i17.i112.preheader ] ; 5 uses
-  %i.aev = load i16, ptr %.020.i18.i, align 2     ; 2 uses
-  %i.aew = load i16, ptr %i.xf, align 2           ; 2 uses
+  %i.aev = load i16, ptr %.020.i18.i, align 2     ; 3 uses
+  %i.aew = load i16, ptr %i.xf, align 2           ; 3 uses
+  %.signext.i.i208 = sext i16 %i.aev to i32
   %i.aex = insertelement <2 x i16> poison, i16 %i.aev, i64 0
-  %i.aey = insertelement <2 x i16> %i.aex, i16 %i.aew, i64 1 ; 2 uses
+  %i.aey = insertelement <2 x i16> %i.aex, i16 %i.aew, i64 1
   %i.aez = zext <2 x i16> %i.aey to <2 x i32>     ; 2 uses
   %i.afa = shl <2 x i32> %i.aez, splat (i32 17)   ; 2 uses
   %i.afb = lshr exact <2 x i32> %i.afa, splat (i32 4)
@@ -598,13 +604,15 @@ bb.fz:                                            ; preds = %bb.fi
   %i.afj = fmul <2 x float> %i.afd, splat (float 1.925930e-34)
   %i.afk = select <2 x i1> %i.afh, <2 x float> %i.afi, <2 x float> %i.afj
   %i.afl = bitcast <2 x float> %i.afk to <2 x i32>
-  %9 = sext <2 x i16> %i.aey to <2 x i32>
-  %i.afm = and <2 x i32> %9, splat (i32 -2147483648)
+  %.signext.i3.i210 = sext i16 %i.aew to i32
+  %13 = insertelement <2 x i32> poison, i32 %.signext.i.i208, i64 0
+  %14 = insertelement <2 x i32> %13, i32 %.signext.i3.i210, i64 1
+  %i.afm = and <2 x i32> %14, splat (i32 -2147483648)
   %i.afn = or <2 x i32> %i.afm, %i.afl
   %i.afo = freeze <2 x i32> %i.afn                ; 5 uses
-  %i.afp = bitcast <2 x i32> %i.afo to <2 x float> ; 2 uses
-  %i.afq = extractelement <2 x float> %i.afp, i64 0 ; 17 uses
-  %i.afr = extractelement <2 x float> %i.afp, i64 1 ; 4 uses
+  %i.afp = bitcast <2 x i32> %i.afo to <2 x float> ; 4 uses
+  %i.afq = extractelement <2 x float> %i.afp, i64 0 ; 16 uses
+  %i.afr = extractelement <2 x float> %i.afp, i64 1 ; 3 uses
   %i.afs = fcmp olt float %i.afq, %i.afr
   br i1 %i.afs, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit215.thread, label %bb.ga
 
@@ -627,10 +635,12 @@ bb.gb:                                            ; preds = %bb.ga
   br i1 %spec.select.i214, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit215.thread, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit215.thread484
 
 _ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit215: ; preds = %bb.gb
-  %10 = fcmp ord float %i.afq, 0.000000e+00
-  %11 = fcmp uno float %i.afr, 0.000000e+00
-  %or.cond19.i.i212 = and i1 %10, %11
-  br i1 %or.cond19.i.i212, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit215.thread, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit215.thread484
+  %15 = fcmp ord <2 x float> %i.afp, zeroinitializer
+  %16 = fcmp uno <2 x float> %i.afp, zeroinitializer
+  %17 = shufflevector <2 x i1> %15, <2 x i1> %16, <2 x i32> <i32 0, i32 3>
+  %18 = bitcast <2 x i1> %17 to i2
+  %19 = icmp eq i2 %18, -1
+  br i1 %19, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit215.thread, label %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit215.thread484
 
 _ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit215.thread: ; preds = %.lr.ph.i17.i112, %.split486, %_ZN2v88internal12_GLOBAL__N_122LessThanFloat16RawBitsEtt.exit215
   %i.aga = ptrtoint ptr %.020.i18.i to i64

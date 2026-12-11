@@ -205,13 +205,14 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.new
 .critedge.loopexit:                               ; preds = %.critedge.loopexit.unr-lcssa, %.epil.preheader
   %.lcssa32 = phi i32 [ %i.m, %.critedge.loopexit.unr-lcssa ], [ %i.v, %.epil.preheader ]
   %.lcssa = phi i32 [ %i.r, %.critedge.loopexit.unr-lcssa ], [ %i.z, %.epil.preheader ]
-  %1 = insertelement <2 x i32> poison, i32 %.lcssa32, i64 0
-  %2 = insertelement <2 x i32> %1, i32 %.lcssa, i64 1
-  %3 = sitofp <2 x i32> %2 to <2 x double>
+  %1 = sitofp i32 %.lcssa32 to double
+  %2 = sitofp i32 %.lcssa to double
+  %3 = insertelement <2 x double> poison, double %1, i64 0
+  %4 = insertelement <2 x double> %3, double %2, i64 1
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedge.loopexit, %bb.a
-  %i.aa = phi <2 x double> [ zeroinitializer, %bb.a ], [ %3, %.critedge.loopexit ]
+  %i.aa = phi <2 x double> [ zeroinitializer, %bb.a ], [ %4, %.critedge.loopexit ]
   %i.ab = sitofp i32 %.val22 to double
   %i.ac = insertelement <2 x double> poison, double %i.ab, i64 0
   %i.ad = shufflevector <2 x double> %i.ac, <2 x double> poison, <2 x i32> zeroinitializer
@@ -317,13 +318,14 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.i.new
 .critedge.loopexit.i:                             ; preds = %.critedge.loopexit.i.unr-lcssa, %.epil.preheader
   %.lcssa19 = phi i32 [ %i.s, %.critedge.loopexit.i.unr-lcssa ], [ %i.ab, %.epil.preheader ]
   %.lcssa18 = phi i32 [ %i.x, %.critedge.loopexit.i.unr-lcssa ], [ %i.af, %.epil.preheader ]
-  %3 = insertelement <2 x i32> poison, i32 %.lcssa19, i64 0
-  %4 = insertelement <2 x i32> %3, i32 %.lcssa18, i64 1
-  %5 = sitofp <2 x i32> %4 to <2 x double>
+  %3 = sitofp i32 %.lcssa19 to double
+  %4 = sitofp i32 %.lcssa18 to double
+  %5 = insertelement <2 x double> poison, double %3, i64 0
+  %6 = insertelement <2 x double> %5, double %4, i64 1
   br label %Gia_ManPrintWinStats.exit
 
 Gia_ManPrintWinStats.exit:                        ; preds = %Abc_Clock.exit, %.critedge.loopexit.i
-  %i.ag = phi <2 x double> [ zeroinitializer, %Abc_Clock.exit ], [ %5, %.critedge.loopexit.i ]
+  %i.ag = phi <2 x double> [ zeroinitializer, %Abc_Clock.exit ], [ %6, %.critedge.loopexit.i ]
   %i.ah = sitofp i32 %.val22.i to double
   %i.ai = insertelement <2 x double> poison, double %i.ah, i64 0
   %i.aj = shufflevector <2 x double> %i.ai, <2 x double> poison, <2 x i32> zeroinitializer

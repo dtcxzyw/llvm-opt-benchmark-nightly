@@ -204,18 +204,26 @@ bb.a:
   %i.b = load i32, ptr %i.a, align 4, !tbaa !62
   %i.c = and i32 %i.b, 3
   %.not87 = icmp eq i32 %i.c, 0
-  %6 = insertelement <2 x float> poison, float %1, i64 0
-  %7 = insertelement <2 x float> %6, float %2, i64 1 ; 2 uses
-  %8 = tail call nsz <2 x float> @llvm.floor.v2f32(<2 x float> %7)
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 44
-  %i.e = fptosi <2 x float> %8 to <2 x i32>       ; 4 uses
+  %6 = tail call nsz noundef float @llvm.floor.f32(float %1)
+  %7 = tail call nsz noundef float @llvm.floor.f32(float %2)
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 44
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %9 = insertelement <2 x float> poison, float %6, i64 0
+  %10 = insertelement <2 x float> %9, float %7, i64 1
+  %i.e = fptosi <2 x float> %10 to <2 x i32>      ; 4 uses
   %i.f = sitofp nsz <2 x i32> %i.e to <2 x float>
-  %i.g = fsub nsz <2 x float> %7, %i.f            ; 4 uses
-  %9 = load <2 x i32>, ptr %i.d, align 4, !tbaa !37 ; 3 uses
-  %10 = uitofp nsz <2 x i32> %9 to <2 x float>
+  %11 = insertelement <2 x float> poison, float %1, i64 0
+  %12 = insertelement <2 x float> %11, float %2, i64 1
+  %i.g = fsub nsz <2 x float> %12, %i.f           ; 4 uses
+  %13 = load i32, ptr %8, align 4, !tbaa !41      ; 4 uses
+  %14 = uitofp nsz i32 %13 to float
+  %15 = load i32, ptr %i.d, align 8, !tbaa !42    ; 4 uses
+  %16 = uitofp nsz i32 %15 to float
+  %17 = insertelement <2 x float> poison, float %14, i64 0
+  %18 = insertelement <2 x float> %17, float %16, i64 1
   %i.h = insertelement <2 x float> poison, float %3, i64 0
   %i.i = insertelement <2 x float> %i.h, float %4, i64 1
-  %i.j = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %10, <2 x float> %i.i, <2 x float> %i.g) ; 2 uses
+  %i.j = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %18, <2 x float> %i.i, <2 x float> %i.g) ; 2 uses
   %i.k = extractelement <2 x float> %i.j, i64 0
   %i.l = fptoui float %i.k to i32                 ; 2 uses
   %i.m = add i32 %i.l, 2                          ; 9 uses
@@ -294,15 +302,13 @@ scalar.ph.preheader:                              ; preds = %.preheader88, %midd
   br label %scalar.ph
 
 .preheader:                                       ; preds = %._crit_edge, %.preheader88.lr.ph, %bb.a
-  %11 = extractelement <2 x i32> %9, i64 1        ; 3 uses
-  %.not84107 = icmp eq i32 %11, 0
+  %.not84107 = icmp eq i32 %15, 0
   br i1 %.not84107, label %._crit_edge114.split, label %.lr.ph113
 
 .lr.ph113:                                        ; preds = %.preheader
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !44 ; 12 uses
-  %12 = extractelement <2 x i32> %9, i64 0        ; 3 uses
-  %.not8595 = icmp eq i32 %12, 0
+  %.not8595 = icmp eq i32 %13, 0
   br i1 %.not8595, label %._crit_edge114.split, label %.lr.ph113.split
 
 .lr.ph113.split:                                  ; preds = %.lr.ph113
@@ -392,7 +398,7 @@ bb.c:                                             ; preds = %bb.b, %_Z21biLinear
   %i.cy = phi <2 x float> [ %i.cx, %bb.b ], [ %i.bw, %_Z21biLinearInterpolationffffffb.exit.us.us ]
   %i.cz = phi <2 x float> [ %i.bw, %bb.b ], [ %i.bx, %_Z21biLinearInterpolationffffffb.exit.us.us ]
   %i.da = add nuw i32 %.167102.us.us, 1           ; 2 uses
-  %.not85.us.us = icmp eq i32 %i.da, %12
+  %.not85.us.us = icmp eq i32 %i.da, %13
   br i1 %.not85.us.us, label %._crit_edge105.split.us.us, label %_Z21biLinearInterpolationffffffb.exit.us.us, !llvm.loop !94
 
 ._crit_edge105.split.us.us:                       ; preds = %bb.c
@@ -402,7 +408,7 @@ bb.c:                                             ; preds = %bb.b, %_Z21biLinear
   %.171.us = select nsz i1 %i.dc, float %i.db, float %i.dd
   %.1.us = select i1 %i.dc, i32 %.0112.us, i32 %i.bj
   %i.de = add nuw i32 %.165111.us, 1              ; 2 uses
-  %.not84.us = icmp eq i32 %i.de, %11
+  %.not84.us = icmp eq i32 %i.de, %15
   br i1 %.not84.us, label %._crit_edge114.split, label %.lr.ph.us, !llvm.loop !95
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
@@ -520,7 +526,7 @@ bb.e:                                             ; preds = %_Z21biLinearInterpo
   %i.gg = phi <2 x float> [ %i.gf, %bb.d ], [ %i.ez, %_Z21biLinearInterpolationffffffb.exit ]
   %i.gh = phi <2 x float> [ %i.ez, %bb.d ], [ %i.fa, %_Z21biLinearInterpolationffffffb.exit ]
   %i.gi = add nuw i32 %.167102, 1                 ; 2 uses
-  %.not85 = icmp eq i32 %i.gi, %12
+  %.not85 = icmp eq i32 %i.gi, %13
   br i1 %.not85, label %._crit_edge105.split, label %_Z21biLinearInterpolationffffffb.exit, !llvm.loop !94
 
 ._crit_edge105.split:                             ; preds = %bb.e
@@ -530,7 +536,7 @@ bb.e:                                             ; preds = %_Z21biLinearInterpo
   %.171 = select nsz i1 %i.gk, float %i.gj, float %i.gl
   %.1 = select i1 %i.gk, i32 %.0112, i32 %i.eh
   %i.gm = add nuw i32 %.165111, 1                 ; 2 uses
-  %.not84 = icmp eq i32 %i.gm, %11
+  %.not84 = icmp eq i32 %i.gm, %15
   br i1 %.not84, label %._crit_edge114.split, label %.lr.ph, !llvm.loop !95
 
 ._crit_edge114.split:                             ; preds = %._crit_edge105.split, %._crit_edge105.split.us.us, %.lr.ph113, %.preheader
@@ -544,22 +550,30 @@ bb.a:
   %i.b = load i32, ptr %i.a, align 4, !tbaa !62
   %i.c = and i32 %i.b, 2
   %.not180 = icmp eq i32 %i.c, 0
-  %8 = insertelement <2 x float> poison, float %1, i64 0
-  %9 = insertelement <2 x float> %8, float %2, i64 1 ; 2 uses
-  %10 = tail call nsz <2 x float> @llvm.floor.v2f32(<2 x float> %9)
+  %8 = tail call nsz noundef float @llvm.floor.f32(float %1)
+  %9 = tail call nsz noundef float @llvm.floor.f32(float %2)
   %i.d = tail call nsz noundef float @llvm.floor.f32(float %3)
   %i.e = fptosi float %i.d to i32                 ; 2 uses
   %i.f = sitofp nsz i32 %i.e to float
   %i.g = fsub nsz float %3, %i.f                  ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 44
-  %i.i = fptosi <2 x float> %10 to <2 x i32>      ; 4 uses
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %11 = insertelement <2 x float> poison, float %8, i64 0
+  %12 = insertelement <2 x float> %11, float %9, i64 1
+  %i.i = fptosi <2 x float> %12 to <2 x i32>      ; 4 uses
   %i.j = sitofp nsz <2 x i32> %i.i to <2 x float>
-  %i.k = fsub nsz <2 x float> %9, %i.j            ; 3 uses
-  %11 = load <2 x i32>, ptr %i.h, align 4, !tbaa !37 ; 3 uses
-  %12 = uitofp nsz <2 x i32> %11 to <2 x float>
+  %13 = insertelement <2 x float> poison, float %1, i64 0
+  %14 = insertelement <2 x float> %13, float %2, i64 1
+  %i.k = fsub nsz <2 x float> %14, %i.j           ; 3 uses
+  %15 = load i32, ptr %i.h, align 4, !tbaa !41    ; 4 uses
+  %16 = uitofp nsz i32 %15 to float
+  %17 = load i32, ptr %10, align 8, !tbaa !42     ; 3 uses
+  %18 = uitofp nsz i32 %17 to float
+  %19 = insertelement <2 x float> poison, float %16, i64 0
+  %20 = insertelement <2 x float> %19, float %18, i64 1
   %i.l = insertelement <2 x float> poison, float %4, i64 0
   %i.m = insertelement <2 x float> %i.l, float %5, i64 1
-  %i.n = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %12, <2 x float> %i.m, <2 x float> %i.k)
+  %i.n = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %20, <2 x float> %i.m, <2 x float> %i.k)
   %i.o = fptoui <2 x float> %i.n to <2 x i32>     ; 2 uses
   %i.p = add <2 x i32> %i.o, splat (i32 2)        ; 5 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 52
@@ -610,14 +624,12 @@ bb.a:
   br i1 %.not175224, label %._crit_edge230.split, label %.preheader.lr.ph
 
 .preheader.lr.ph:                                 ; preds = %.preheader181
-  %13 = extractelement <2 x i32> %11, i64 1       ; 2 uses
-  %.not176213 = icmp eq i32 %13, 0
+  %.not176213 = icmp eq i32 %17, 0
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 64
   br i1 %.not176213, label %._crit_edge230.split, label %.preheader.lr.ph.split
 
 .preheader.lr.ph.split:                           ; preds = %.preheader.lr.ph
-  %14 = extractelement <2 x i32> %11, i64 0       ; 3 uses
-  %.not177197 = icmp eq i32 %14, 0
+  %.not177197 = icmp eq i32 %15, 0
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !44 ; 16 uses
   br i1 %.not177197, label %._crit_edge230.split, label %.preheader.lr.ph.split.split
@@ -863,7 +875,7 @@ bb.c:                                             ; preds = %bb.b, %_Z22triLinea
   %i.gr = phi <4 x float> [ %i.gq, %bb.b ], [ %i.fb, %_Z22triLinearInterpolationfffffffffffb.exit.us ]
   %i.gs = phi <4 x float> [ %i.fb, %bb.b ], [ %i.fc, %_Z22triLinearInterpolationfffffffffffb.exit.us ]
   %i.gt = add nuw i32 %.1147208.us, 1             ; 2 uses
-  %.not177.us = icmp eq i32 %i.gt, %14
+  %.not177.us = icmp eq i32 %i.gt, %15
   br i1 %.not177.us, label %._crit_edge211, label %_Z22triLinearInterpolationfffffffffffb.exit.us, !llvm.loop !102
 
 _Z22triLinearInterpolationfffffffffffb.exit:      ; preds = %_Z22triLinearInterpolationfffffffffffb.exit.preheader, %bb.e
@@ -934,7 +946,7 @@ bb.e:                                             ; preds = %_Z22triLinearInterp
   %i.it = phi <2 x float> [ %i.iq, %bb.d ], [ %i.gw, %_Z22triLinearInterpolationfffffffffffb.exit ]
   %i.iu = phi <2 x float> [ %i.gw, %bb.d ], [ %i.gx, %_Z22triLinearInterpolationfffffffffffb.exit ]
   %i.iv = add nuw i32 %.1147208, 1                ; 2 uses
-  %.not177 = icmp eq i32 %i.iv, %14
+  %.not177 = icmp eq i32 %i.iv, %15
   br i1 %.not177, label %._crit_edge211, label %_Z22triLinearInterpolationfffffffffffb.exit, !llvm.loop !102
 
 ._crit_edge211:                                   ; preds = %bb.e, %bb.c
@@ -945,7 +957,7 @@ bb.e:                                             ; preds = %_Z22triLinearInterp
   %.1153 = select nsz i1 %i.ix, float %i.iw, float %i.iy
   %.1139 = select i1 %i.ix, i32 %.0138218, i32 %i.dc
   %i.iz = add nuw i32 %.1145217, 1                ; 2 uses
-  %.not176 = icmp eq i32 %i.iz, %13
+  %.not176 = icmp eq i32 %i.iz, %17
   br i1 %.not176, label %._crit_edge220.split, label %.lr.ph, !llvm.loop !103
 
 ._crit_edge220.split:                             ; preds = %._crit_edge211
@@ -1346,9 +1358,6 @@ declare i32 @llvm.fshr.i32(i32, i32, i32) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #8
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.floor.v2f32(<2 x float>) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #8

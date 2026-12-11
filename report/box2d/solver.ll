@@ -204,26 +204,26 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   %i.db = fadd <2 x float> %i.da, %i.cz
   store <2 x float> %i.db, ptr %i.cy, align 4, !tbaa !127
   %i.dc = getelementptr inbounds nuw i8, ptr %i.bt, i64 24 ; 2 uses
-  %i.dd = fmul float %i.bf, %.0.i                 ; 2 uses
+  %i.dd = fmul float %i.bf, %.0.i
   %i.de = load <2 x float>, ptr %i.dc, align 4    ; 2 uses
-  %.sroa.010.0.vec.extract.i.i = extractelement <2 x float> %i.de, i64 0 ; 2 uses
-  %.sroa.010.4.vec.extract.i.i = extractelement <2 x float> %i.de, i64 1 ; 2 uses
-  %3 = fmul float %i.dd, %.sroa.010.4.vec.extract.i.i
-  %4 = fsub float %.sroa.010.0.vec.extract.i.i, %3 ; 3 uses
-  %5 = fmul float %i.dd, %.sroa.010.0.vec.extract.i.i
-  %6 = fadd float %.sroa.010.4.vec.extract.i.i, %5 ; 3 uses
-  %7 = fmul float %6, %6
-  %8 = fmul float %4, %4
-  %9 = fadd float %7, %8                          ; 2 uses
-  %sqrt.i56.i = tail call float @llvm.sqrt.f32(float %9)
-  %i.df = fcmp ogt float %9, 0.000000e+00
+  %3 = shufflevector <2 x float> %i.de, <2 x float> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
+  %4 = insertelement <2 x float> poison, float %i.dd, i64 0
+  %5 = shufflevector <2 x float> %4, <2 x float> poison, <2 x i32> zeroinitializer
+  %6 = fmul <2 x float> %5, %i.de                 ; 2 uses
+  %7 = fadd <2 x float> %3, %6
+  %8 = fsub <2 x float> %3, %6
+  %9 = shufflevector <2 x float> %7, <2 x float> %8, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %10 = fmul <2 x float> %9, %9
+  %11 = tail call reassoc float @llvm.vector.reduce.fadd.v2f32(float -0.000000e+00, <2 x float> %10) ; 2 uses
+  %sqrt.i56.i = tail call float @llvm.sqrt.f32(float %11)
+  %i.df = fcmp ogt float %11, 0.000000e+00
   %i.dg = fdiv float 1.000000e+00, %sqrt.i56.i
-  %i.dh = select i1 %i.df, float %i.dg, float 0.000000e+00 ; 2 uses
-  %10 = fmul float %4, %i.dh
-  %.sroa.015.0.vec.insert.i.i = insertelement <2 x float> poison, float %10, i64 0
-  %11 = fmul float %6, %i.dh
-  %.sroa.015.4.vec.insert.i.i = insertelement <2 x float> %.sroa.015.0.vec.insert.i.i, float %11, i64 1
-  store <2 x float> %.sroa.015.4.vec.insert.i.i, ptr %i.dc, align 4, !tbaa !127
+  %i.dh = select i1 %i.df, float %i.dg, float 0.000000e+00
+  %12 = shufflevector <2 x float> %9, <2 x float> poison, <2 x i32> <i32 1, i32 0>
+  %.sroa.015.0.vec.insert.i.i = insertelement <2 x float> poison, float %i.dh, i64 0
+  %13 = shufflevector <2 x float> %.sroa.015.0.vec.insert.i.i, <2 x float> poison, <2 x i32> zeroinitializer
+  %14 = fmul <2 x float> %12, %13
+  store <2 x float> %14, ptr %i.dc, align 4, !tbaa !127
   %indvars.iv.next.i183 = add nsw i64 %indvars.iv.i177, 1 ; 2 uses
   %i.di = icmp slt i64 %indvars.iv.next.i183, %i.bq
   br i1 %i.di, label %.lr.ph.i176, label %b2IntegrateVelocitiesTask.exit, !llvm.loop !329

@@ -205,9 +205,8 @@ bb.cx:                                            ; preds = %bb.cw
 
 _ZNKSt6vectorIN6duckdb13PrimitiveTypeINS0_11timestamp_tEEESaIS3_EE12_M_check_lenEmPKc.exit.i.i.i94.i.i.i.i: ; preds = %bb.cw
   %.sroa.speculated.i.i.i.i95.i.i.i.i = call i64 @llvm.umax.i64(i64 %i.mb, i64 1)
-  %i.me = add nuw nsw i64 %.sroa.speculated.i.i.i.i95.i.i.i.i, %i.mb
-  %25 = call i64 @llvm.umin.i64(i64 %i.me, i64 1152921504606846975) ; 2 uses
-  %i.mf = shl nuw nsw i64 %25, 3
+  %i.me = add nuw nsw i64 %.sroa.speculated.i.i.i.i95.i.i.i.i, %i.mb ; 2 uses
+  %i.mf = shl nuw nsw i64 %i.me, 3
   %i.mg = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.mf) #24
           to label %.noexc101.i.i.i.i unwind label %.loopexit.split-lp.loopexit.i.i.i.i, !noalias !414 ; 5 uses
 
@@ -230,7 +229,7 @@ bb.cz:                                            ; preds = %_ZNSt6vectorIN6duck
   br label %_ZNSt6vectorIN6duckdb13PrimitiveTypeINS0_11timestamp_tEEESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i99.i.i.i.i
 
 _ZNSt6vectorIN6duckdb13PrimitiveTypeINS0_11timestamp_tEEESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i99.i.i.i.i: ; preds = %bb.cz, %_ZNSt6vectorIN6duckdb13PrimitiveTypeINS0_11timestamp_tEEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i.i97.i.i.i.i
-  %i.mj = getelementptr inbounds nuw [8 x i8], ptr %i.mg, i64 %25 ; 2 uses
+  %i.mj = getelementptr inbounds nuw [8 x i8], ptr %i.mg, i64 %i.me ; 2 uses
   br label %_ZNSt6vectorIN6duckdb13PrimitiveTypeINS0_11timestamp_tEEESaIS3_EE9push_backEOS3_.exit102.i.i.i.i
 
 _ZNSt6vectorIN6duckdb13PrimitiveTypeINS0_11timestamp_tEEESaIS3_EE9push_backEOS3_.exit102.i.i.i.i: ; preds = %_ZNSt6vectorIN6duckdb13PrimitiveTypeINS0_11timestamp_tEEESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i99.i.i.i.i, %bb.cv

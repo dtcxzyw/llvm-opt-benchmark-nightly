@@ -204,25 +204,30 @@ _ZNK4pbrt9Transform12ApplyInverseIfEENS_6Point3IT_EES4_.exit.i.i.i151.i.i.i: ; p
   %i.arp = fmul <2 x float> %i.aqp, %i.aqo        ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #25, !noalias !376
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #25, !noalias !376
-  %i.arq = fcmp oeq float %i.ard, 1.000000e+00    ; 2 uses
+  %i.arq = fcmp oeq float %i.ard, 1.000000e+00    ; 3 uses
   %i.arr = fdiv float %i.arj, %i.ard
   %.sroa.493.0.i.i.i.i154.i.i.i = select i1 %i.arq, float %i.arj, float %i.arr
   %i.ars = load float, ptr %i.alk, align 8, !tbaa !378, !noalias !376 ; 2 uses
   %i.art = shufflevector <2 x float> %i.arp, <2 x float> %i.ark, <2 x i32> <i32 0, i32 2>
-  %47 = shufflevector <2 x float> %i.ark, <2 x float> %i.arp, <2 x i32> <i32 3, i32 1>
+  %47 = shufflevector <2 x float> %i.arp, <2 x float> %i.ark, <2 x i32> <i32 1, i32 3>
   %i.aru = fadd <2 x float> %i.art, %47
   %i.arv = shufflevector <6 x float> %i.ara, <6 x float> poison, <2 x i32> <i32 1, i32 5>
   %i.arw = fadd <2 x float> %i.aro, %i.arv
-  %i.arx = fadd <2 x float> %i.aru, %i.arw        ; 2 uses
+  %i.arx = fadd <2 x float> %i.aru, %i.arw        ; 3 uses
   %i.ary = insertelement <2 x float> poison, float %i.ard, i64 0
   %i.arz = shufflevector <2 x float> %i.ary, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.asa = fdiv <2 x float> %i.arx, %i.arz
-  %48 = insertelement <2 x i1> poison, i1 %i.arq, i64 0
-  %49 = shufflevector <2 x i1> %48, <2 x i1> poison, <2 x i32> zeroinitializer
-  %50 = select <2 x i1> %49, <2 x float> %i.arx, <2 x float> %i.asa ; 2 uses
+  %i.asa = fdiv <2 x float> %i.arx, %i.arz        ; 2 uses
+  %48 = extractelement <2 x float> %i.asa, i64 0
+  %49 = extractelement <2 x float> %i.arx, i64 0
+  %.sink94.i.i.i.i152.i.i.i = select i1 %i.arq, float %49, float %48
+  %50 = extractelement <2 x float> %i.asa, i64 1
+  %51 = extractelement <2 x float> %i.arx, i64 1
+  %.sink.i.i.i.i153.i.i.i = select i1 %i.arq, float %51, float %50 ; 3 uses
+  %52 = insertelement <2 x float> poison, float %.sink94.i.i.i.i152.i.i.i, i64 0
+  %53 = insertelement <2 x float> %52, float %.sink.i.i.i.i153.i.i.i, i64 1
   %i.asb = insertelement <2 x float> poison, float %i.ars, i64 0
   %i.asc = shufflevector <2 x float> %i.asb, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.asd = fmul <2 x float> %50, %i.asc           ; 3 uses
+  %i.asd = fmul <2 x float> %53, %i.asc           ; 3 uses
   %i.ase = fmul float %.sroa.493.0.i.i.i.i154.i.i.i, %i.ars ; 3 uses
   %i.asf = load float, ptr %i.all, align 4, !tbaa !379, !noalias !376 ; 2 uses
   %i.asg = fcmp ogt float %i.asf, 0.000000e+00
@@ -281,8 +286,7 @@ _ZNK4pbrt9Transform12ApplyInverseIfEENS_6Point3IT_EES4_.exit.i.i.i151.i.i.i: ; p
   %i.atv = call noundef float @_ZN4pbrt5NoiseENS_6Point3IfEE(<2 x float> %i.att, float %i.atu), !noalias !376
   %i.atw = fmul float %i.atv, 3.125000e-02
   %i.atx = fadd float %i.ats, %i.atw
-  %51 = extractelement <2 x float> %50, i64 1     ; 2 uses
-  %i.aty = fsub float 1.000000e+00, %51
+  %i.aty = fsub float 1.000000e+00, %.sink.i.i.i.i153.i.i.i
   %i.atz = fmul float %i.aty, 4.500000e+00
   %i.aua = load float, ptr %i.alm, align 8, !tbaa !380, !noalias !376
   %i.aub = fmul float %i.atz, %i.aua
@@ -291,7 +295,7 @@ _ZNK4pbrt9Transform12ApplyInverseIfEENS_6Point3IT_EES4_.exit.i.i.i151.i.i.i: ; p
   %i.aue = fcmp ogt float %i.auc, 1.000000e+00
   %..i.i.i.i.i.i.i = select i1 %i.aue, float 1.000000e+00, float %i.auc
   %.0.i.i161.i.i.i.i.i = select i1 %i.aud, float 0.000000e+00, float %..i.i.i.i.i.i.i
-  %i.auf = fsub float 5.000000e-01, %51           ; 2 uses
+  %i.auf = fsub float 5.000000e-01, %.sink.i.i.i.i153.i.i.i ; 2 uses
   %i.aug = fcmp ogt float %i.auf, 0.000000e+00
   %.sroa.speculated.i162.i.i.i.i.i = select i1 %i.aug, float %i.auf, float 0.000000e+00
   %i.auh = fmul float %.sroa.speculated.i162.i.i.i.i.i, 2.000000e+00
@@ -694,11 +698,11 @@ declare <10 x float> @llvm.masked.load.v10f32.p0(ptr captures(none), <10 x i1>, 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.floor.v2f32(<2 x float>) #19
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare <6 x float> @llvm.masked.load.v6f32.p0(ptr captures(none), <6 x i1>, <6 x float>) #24
-
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i32> @llvm.fshr.v2i32(<2 x i32>, <2 x i32>, <2 x i32>) #19
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
+declare <6 x float> @llvm.masked.load.v6f32.p0(ptr captures(none), <6 x i1>, <6 x float>) #24
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.vector.reduce.or.v2i32(<2 x i32>) #19

@@ -127,40 +127,47 @@ bb.i:                                             ; preds = %bb.g, %bb.h, %bb.e
   %i.cg = fcmp oge double %i.bz, %i.cc
   %i.ch = select i1 %i.cg, double %i.bz, double %i.cc ; 20 uses
   %i.ci = fdiv double 1.000000e+00, %i.ch         ; 3 uses
-  %i.cj = fmul double %.0449, %i.ci               ; 2 uses
-  %i.ck = fmul double %i.au, %i.ci                ; 4 uses
+  %i.cj = fmul double %i.au, %i.ci                ; 4 uses
+  %i.ck = fmul double %.0449, %i.ci               ; 2 uses
   %i.cl = fmul double %.0448, %i.ci               ; 2 uses
-  %10 = fdiv double 1.000000e+00, %i.cj           ; 4 uses
-  %11 = fdiv double 1.000000e+00, %i.cl           ; 4 uses
-  %12 = fmul double %i.aj, %10                    ; 3 uses
-  %13 = fmul double %i.ao, %11                    ; 3 uses
-  %14 = tail call double @llvm.fabs.f64(double %12)
-  %15 = tail call double @llvm.fabs.f64(double %13)
-  %16 = fcmp ugt double %14, %15
-  %i.cm = fmul double %10, %11
+  %10 = insertelement <2 x double> poison, double %i.ck, i64 0
+  %11 = insertelement <2 x double> %10, double %i.cl, i64 1
+  %12 = fdiv <2 x double> splat (double 1.000000e+00), %11 ; 3 uses
+  %13 = insertelement <2 x double> poison, double %i.aj, i64 0
+  %14 = insertelement <2 x double> %13, double %i.ao, i64 1
+  %15 = fmul <2 x double> %14, %12                ; 3 uses
+  %16 = tail call <2 x double> @llvm.fabs.v2f64(<2 x double> %15) ; 2 uses
+  %shift505 = shufflevector <2 x double> %16, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %17 = fcmp ugt <2 x double> %16, %shift505
+  %18 = extractelement <2 x i1> %17, i64 0
+  %19 = extractelement <2 x double> %12, i64 0    ; 3 uses
+  %20 = extractelement <2 x double> %12, i64 1    ; 3 uses
+  %i.cm = fmul double %19, %20
   %i.cn = fmul double %i.ak, %i.cm                ; 3 uses
-  br i1 %16, label %bb.k, label %bb.j
+  br i1 %18, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.co = fneg double %12                         ; 2 uses
-  %i.cp = tail call double @llvm.fmuladd.f64(double %i.co, double %i.ck, double %i.am)
+  %21 = extractelement <2 x double> %15, i64 0    ; 2 uses
+  %i.co = fneg double %21                         ; 2 uses
+  %i.cp = tail call double @llvm.fmuladd.f64(double %i.co, double %i.cj, double %i.am)
   %i.cq = tail call double @llvm.fmuladd.f64(double %i.co, double %i.cl, double %i.ao)
-  %i.cr = fneg double %i.ck
+  %i.cr = fneg double %i.cj
   %i.cs = fmul double %i.cn, %i.cr
-  %i.ct = tail call double @llvm.fmuladd.f64(double %i.cq, double %11, double %i.cs) ; 2 uses
+  %i.ct = tail call double @llvm.fmuladd.f64(double %i.cq, double %20, double %i.cs) ; 2 uses
   br label %bb.l
 
 bb.k:                                             ; preds = %bb.i
-  %i.cu = fneg double %13                         ; 2 uses
-  %i.cv = tail call double @llvm.fmuladd.f64(double %i.cu, double %i.ck, double %i.am)
-  %i.cw = tail call double @llvm.fmuladd.f64(double %i.cu, double %i.cj, double %i.aj)
+  %22 = extractelement <2 x double> %15, i64 1    ; 2 uses
+  %i.cu = fneg double %22                         ; 2 uses
+  %i.cv = tail call double @llvm.fmuladd.f64(double %i.cu, double %i.cj, double %i.am)
+  %i.cw = tail call double @llvm.fmuladd.f64(double %i.cu, double %i.ck, double %i.aj)
   %i.cx = fneg double %i.cn
-  %i.cy = fmul double %i.ck, %i.cx                ; 2 uses
-  %i.cz = tail call double @llvm.fmuladd.f64(double %i.cw, double %10, double %i.cy)
+  %i.cy = fmul double %i.cj, %i.cx                ; 2 uses
+  %i.cz = tail call double @llvm.fmuladd.f64(double %i.cw, double %19, double %i.cy)
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
-  %.0452 = phi double [ %12, %bb.j ], [ %13, %bb.k ] ; 3 uses
+  %.0452 = phi double [ %21, %bb.j ], [ %22, %bb.k ] ; 3 uses
   %.0447.in = phi double [ %i.ct, %bb.j ], [ %i.cz, %bb.k ]
   %.0444 = phi double [ %i.cp, %bb.j ], [ %i.cv, %bb.k ]
   %.0 = phi double [ %i.ct, %bb.j ], [ %i.cy, %bb.k ]
@@ -245,7 +252,7 @@ bb.s:                                             ; preds = %bb.r
   %i.ex = fneg double %i.ak
   %i.ey = fmul double %i.am, %i.ex
   %i.ez = tail call double @llvm.fmuladd.f64(double %i.aj, double %i.ao, double %i.ey)
-  %i.fa = fmul double %10, %11
+  %i.fa = fmul double %19, %20
   %i.fb = fmul double %i.ez, %i.fa
   %i.fc = fdiv double %i.fb, %i.en
   br label %bb.t
@@ -447,6 +454,9 @@ declare double @llvm.fmuladd.f64(double, double, double) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare double @llvm.fabs.f64(double) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x double> @llvm.fabs.v2f64(<2 x double>) #2
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite, errnomem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
 attributes #1 = { mustprogress nocallback nofree nosync nounwind willreturn memory(errnomem: write) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }

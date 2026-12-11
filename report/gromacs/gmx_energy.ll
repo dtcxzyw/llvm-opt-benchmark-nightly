@@ -205,6 +205,8 @@ bb.kf:                                            ; preds = %bb.kd
   %or.cond701 = select i1 %i.ase, i1 %i.bke, i1 false
   %i.bkg = insertelement <2 x double> poison, double %i.bjz, i64 0
   %i.bkh = shufflevector <2 x double> %i.bkg, <2 x double> poison, <2 x i32> zeroinitializer
+  %54 = insertelement <2 x double> poison, double %i.bkf, i64 0
+  %55 = insertelement <2 x double> %54, double %i.bjz, i64 1
   %min.iters.check2144 = icmp ult i32 %i.arq, 4
   %min.iters.check2146 = icmp ult i32 %i.arq, 32
   %i.bki = and i64 %wide.trip.count103.i, 28
@@ -223,8 +225,8 @@ bb.kg:                                            ; preds = %.loopexit30.i, %.lr
   %.027458.i = phi float [ %.3269, %.lr.ph64.i ], [ %.1275.i, %.loopexit30.i ] ; 2 uses
   %i.bkj = getelementptr inbounds nuw [56 x i8], ptr %i.bkb, i64 %indvars.iv110.i ; 5 uses
   %i.bkk = getelementptr inbounds nuw i8, ptr %i.bkj, i64 24
-  %i.bkl = load <2 x double>, ptr %i.bkk, align 8, !tbaa !30 ; 5 uses
-  %i.bkm = extractelement <2 x double> %i.bkl, i64 0 ; 7 uses
+  %i.bkl = load <2 x double>, ptr %i.bkk, align 8, !tbaa !30 ; 6 uses
+  %i.bkm = extractelement <2 x double> %i.bkl, i64 0 ; 6 uses
   %i.bkn = getelementptr inbounds nuw i8, ptr %i.bkj, i64 40
   %i.bko = load double, ptr %i.bkn, align 8, !tbaa !66 ; 2 uses
   br i1 %i.asg, label %.preheader31.i, label %bb.ki
@@ -253,15 +255,20 @@ bb.kh:                                            ; preds = %bb.kh, %.lr.ph52.i
 
 ._crit_edge53.i:                                  ; preds = %bb.kh, %.preheader31.i
   %.0260.lcssa.i = phi double [ 0.000000e+00, %.preheader31.i ], [ %i.bkx, %bb.kh ]
-  %54 = fdiv double %.0260.lcssa.i, %i.bkf        ; 2 uses
-  %55 = fadd double %.025761.i, %54
-  %.1258.i = select i1 %i.asf, double %55, double %.025761.i
-  %i.bky = call double @log(double noundef %54) #27
+  %56 = shufflevector <2 x double> %i.bkl, <2 x double> poison, <2 x i32> <i32 poison, i32 0>
+  %57 = insertelement <2 x double> %56, double %.0260.lcssa.i, i64 0
+  %58 = fdiv <2 x double> %57, %55                ; 2 uses
+  %59 = extractelement <2 x double> %58, i64 0
+  %i.bky = call double @log(double noundef %59) #27
   %i.bkz = fdiv double %i.bky, %.0261.i
-  %56 = fdiv double %i.bkm, %i.bjz
-  %57 = fadd double %56, %i.bkz
+  %60 = insertelement <2 x double> poison, double %.025761.i, i64 0
+  %61 = insertelement <2 x double> %60, double %i.bkz, i64 1
+  %62 = fadd <2 x double> %61, %58                ; 2 uses
+  %63 = extractelement <2 x double> %62, i64 0
+  %.1258.i = select i1 %i.asf, double %63, double %.025761.i
   %i.bla = getelementptr inbounds nuw [8 x i8], ptr %.0.i451, i64 %indvars.iv110.i
-  store double %57, ptr %i.bla, align 8, !tbaa !30
+  %64 = extractelement <2 x double> %62, i64 1
+  store double %64, ptr %i.bla, align 8, !tbaa !30
   br label %bb.ki
 
 bb.ki:                                            ; preds = %._crit_edge53.i, %bb.kg

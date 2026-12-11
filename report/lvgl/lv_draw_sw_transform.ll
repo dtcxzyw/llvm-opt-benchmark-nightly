@@ -202,12 +202,12 @@ bb.ck:                                            ; preds = %bb.cj
   br label %unpremultiply.exit301.i
 
 unpremultiply.exit301.i:                          ; preds = %bb.ck, %bb.cj
-  %i.ty = phi i32 [ %i.tx, %bb.ck ], [ 0, %bb.cj ] ; 2 uses
+  %i.ty = phi i32 [ %i.tx, %bb.ck ], [ 0, %bb.cj ] ; 3 uses
   %i.tz = getelementptr inbounds nuw i8, ptr %i.pi, i64 3
   %i.ua = sub nuw nsw i32 127, %.0243.i
   %i.ub = mul nuw nsw i32 %.sroa.11.0.extract.shift.i290.i, %i.ua
   %i.uc = lshr i32 %i.ub, 7                       ; 2 uses
-  %i.ud = trunc nuw i32 %i.uc to i8               ; 2 uses
+  %i.ud = trunc nuw i32 %i.uc to i8               ; 3 uses
   store i8 %i.ud, ptr %i.tz, align 1, !tbaa !12
   %i.ue = getelementptr inbounds nuw i8, ptr %i.pi, i64 2
   %i.uf = lshr i32 %i.ty, 16
@@ -216,15 +216,13 @@ unpremultiply.exit301.i:                          ; preds = %bb.ck, %bb.cj
   %i.ui = trunc nuw i32 %i.uh to i8
   store i8 %i.ui, ptr %i.ue, align 1, !tbaa !13
   %i.uj = getelementptr inbounds nuw i8, ptr %i.pi, i64 1
-  %9 = bitcast i32 %i.ty to <4 x i8>
-  %10 = shufflevector <4 x i8> %9, <4 x i8> poison, <2 x i32> <i32 0, i32 1>
-  %11 = insertelement <2 x i8> poison, i8 %i.ud, i64 0
-  %12 = shufflevector <2 x i8> %11, <2 x i8> poison, <2 x i32> zeroinitializer
-  %13 = tail call <2 x i8> @llvm.umulh.v2i8(<2 x i8> %10, <2 x i8> %12) ; 2 uses
-  %14 = extractelement <2 x i8> %13, i64 1
-  store i8 %14, ptr %i.uj, align 1, !tbaa !14
-  %15 = extractelement <2 x i8> %13, i64 0
-  store i8 %15, ptr %i.pi, align 1, !tbaa !15
+  %9 = lshr i32 %i.ty, 8
+  %10 = trunc i32 %9 to i8
+  %11 = tail call i8 @llvm.umulh.i8(i8 %10, i8 %i.ud)
+  store i8 %11, ptr %i.uj, align 1, !tbaa !14
+  %12 = trunc i32 %i.ty to i8
+  %13 = tail call i8 @llvm.umulh.i8(i8 %12, i8 %i.ud)
+  store i8 %13, ptr %i.pi, align 1, !tbaa !15
   br label %bb.co
 
 bb.cl:                                            ; preds = %bb.ci
@@ -261,12 +259,12 @@ bb.cn:                                            ; preds = %bb.cm
   br label %unpremultiply.exit313.i
 
 unpremultiply.exit313.i:                          ; preds = %bb.cn, %bb.cm
-  %i.va = phi i32 [ %i.uz, %bb.cn ], [ 0, %bb.cm ] ; 2 uses
+  %i.va = phi i32 [ %i.uz, %bb.cn ], [ 0, %bb.cm ] ; 3 uses
   %i.vb = getelementptr inbounds nuw i8, ptr %i.pi, i64 3
   %i.vc = sub nuw nsw i32 127, %.0242.i
   %i.vd = mul nuw nsw i32 %.sroa.11.0.extract.shift.i302.i, %i.vc
   %i.ve = lshr i32 %i.vd, 7                       ; 2 uses
-  %i.vf = trunc nuw i32 %i.ve to i8               ; 2 uses
+  %i.vf = trunc nuw i32 %i.ve to i8               ; 3 uses
   store i8 %i.vf, ptr %i.vb, align 1, !tbaa !12
   %i.vg = getelementptr inbounds nuw i8, ptr %i.pi, i64 2
   %i.vh = lshr i32 %i.va, 16
@@ -275,15 +273,13 @@ unpremultiply.exit313.i:                          ; preds = %bb.cn, %bb.cm
   %i.vk = trunc nuw i32 %i.vj to i8
   store i8 %i.vk, ptr %i.vg, align 1, !tbaa !13
   %i.vl = getelementptr inbounds nuw i8, ptr %i.pi, i64 1
-  %16 = bitcast i32 %i.va to <4 x i8>
-  %17 = shufflevector <4 x i8> %16, <4 x i8> poison, <2 x i32> <i32 0, i32 1>
-  %18 = insertelement <2 x i8> poison, i8 %i.vf, i64 0
-  %19 = shufflevector <2 x i8> %18, <2 x i8> poison, <2 x i32> zeroinitializer
-  %20 = tail call <2 x i8> @llvm.umulh.v2i8(<2 x i8> %17, <2 x i8> %19) ; 2 uses
-  %21 = extractelement <2 x i8> %20, i64 1
-  store i8 %21, ptr %i.vl, align 1, !tbaa !14
-  %22 = extractelement <2 x i8> %20, i64 0
-  store i8 %22, ptr %i.pi, align 1, !tbaa !15
+  %14 = lshr i32 %i.va, 8
+  %15 = trunc i32 %14 to i8
+  %16 = tail call i8 @llvm.umulh.i8(i8 %15, i8 %i.vf)
+  store i8 %16, ptr %i.vl, align 1, !tbaa !14
+  %17 = trunc i32 %i.va to i8
+  %18 = tail call i8 @llvm.umulh.i8(i8 %17, i8 %i.vf)
+  store i8 %18, ptr %i.pi, align 1, !tbaa !15
   br label %bb.co
 
 bb.co:                                            ; preds = %unpremultiply.exit313.i, %bb.cl, %unpremultiply.exit301.i, %._crit_edge320.i, %bb.bq

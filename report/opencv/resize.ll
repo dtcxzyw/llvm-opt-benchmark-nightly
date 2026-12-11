@@ -205,9 +205,8 @@ bb.h:                                             ; preds = %bb.a, %bb.b
   br i1 %or.cond5, label %bb.i, label %._crit_edge727
 
 ._crit_edge727:                                   ; preds = %bb.h
-  %49 = insertelement <2 x i32> poison, i32 %4, i64 0
-  %50 = insertelement <2 x i32> %49, i32 %3, i64 1
-  %51 = sitofp <2 x i32> %50 to <2 x double>
+  %.pre728 = sitofp i32 %3 to double
+  %.pre729 = sitofp i32 %4 to double
   %i.q = insertelement <2 x double> poison, double %10, i64 0
   %i.r = insertelement <2 x double> %i.q, double %9, i64 1
   br label %bb.j
@@ -216,20 +215,24 @@ bb.i:                                             ; preds = %bb.h
   %i.s = insertelement <2 x i32> poison, i32 %8, i64 0
   %i.t = insertelement <2 x i32> %i.s, i32 %7, i64 1
   %i.u = sitofp <2 x i32> %i.t to <2 x double>
-  %52 = insertelement <2 x i32> poison, i32 %4, i64 0
-  %53 = insertelement <2 x i32> %52, i32 %3, i64 1
-  %54 = sitofp <2 x i32> %53 to <2 x double>      ; 2 uses
-  %i.v = fdiv <2 x double> %i.u, %54
+  %49 = sitofp i32 %3 to double                   ; 2 uses
+  %50 = sitofp i32 %4 to double                   ; 2 uses
+  %51 = insertelement <2 x double> poison, double %50, i64 0
+  %52 = insertelement <2 x double> %51, double %49, i64 1
+  %i.v = fdiv <2 x double> %i.u, %52
   br label %bb.j
 
 bb.j:                                             ; preds = %._crit_edge727, %bb.i
-  %55 = phi <2 x double> [ %i.r, %._crit_edge727 ], [ %i.v, %bb.i ] ; 6 uses
-  %i.w = phi <2 x double> [ %51, %._crit_edge727 ], [ %54, %bb.i ]
+  %.pre-phi730 = phi double [ %.pre729, %._crit_edge727 ], [ %50, %bb.i ]
+  %.pre-phi = phi double [ %.pre728, %._crit_edge727 ], [ %49, %bb.i ]
+  %i.w = phi <2 x double> [ %i.r, %._crit_edge727 ], [ %i.v, %bb.i ] ; 6 uses
   %i.x = and i32 %0, 31                           ; 7 uses
   %i.y = lshr i32 %0, 5
   %i.z = and i32 %i.y, 127                        ; 4 uses
   %i.aa = add nuw nsw i32 %i.z, 1                 ; 13 uses
-  %i.ab = fmul <2 x double> %55, %i.w             ; 2 uses
+  %53 = insertelement <2 x double> poison, double %.pre-phi730, i64 0
+  %54 = insertelement <2 x double> %53, double %.pre-phi, i64 1
+  %i.ab = fmul <2 x double> %i.w, %54             ; 2 uses
   %i.ac = shufflevector <2 x double> %i.ab, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %i.ad = call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.ac) ; 6 uses
   %i.ae = call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.ab) ; 6 uses
@@ -277,7 +280,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit485: ; preds = %bb
   br label %bb.fq
 
 bb.p:                                             ; preds = %bb.j
-  %i.ap = fdiv <2 x double> splat (double 1.000000e+00), %55 ; 9 uses
+  %i.ap = fdiv <2 x double> splat (double 1.000000e+00), %i.w ; 9 uses
   %i.aq = shufflevector <2 x double> %i.ap, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %i.ar = call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.aq) ; 10 uses
   %i.as = call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.ap) ; 7 uses
@@ -387,8 +390,8 @@ bb.ad:                                            ; preds = %bb.x
   %i.bs = zext nneg i32 %i.x to i64
   %i.bt = getelementptr inbounds nuw [8 x i8], ptr @_ZZN2cv3hal6resizeEiPKhmiiPhmiiddiE16linear_exact_tab, i64 %i.bs
   %i.bu = load ptr, ptr %i.bt, align 8, !tbaa !430
-  %i.bv = extractelement <2 x double> %55, i64 0
-  %i.bw = extractelement <2 x double> %55, i64 1
+  %i.bv = extractelement <2 x double> %i.w, i64 0
+  %i.bw = extractelement <2 x double> %i.w, i64 1
   invoke void %i.bu(ptr noundef %1, i64 noundef %2, i32 noundef %3, i32 noundef %4, ptr noundef %5, i64 noundef %6, i32 noundef %7, i32 noundef %8, i32 noundef %i.aa, double noundef %i.bw, double noundef %i.bv)
           to label %bb.fl unwind label %bb.ae
 
@@ -791,7 +794,7 @@ bb.ec:                                            ; preds = %bb.eb
   %wide.trip.count657 = zext nneg i32 %factor.op.mul612 to i64 ; 4 uses
   %i.pa = icmp samesign ult i32 %.0, %factor.op.mul612
   %i.pb = sub nsw i64 %wide.trip.count657, %i.ov  ; 3 uses
-  %i.pc = extractelement <2 x double> %55, i64 1
+  %i.pc = extractelement <2 x double> %i.w, i64 1
   %min.iters.check832 = icmp samesign ult i32 %i.z, 7
   %n.vec834 = and i64 %wide.trip.count, 248       ; 3 uses
   %cmp.n843 = icmp eq i64 %n.vec834, %wide.trip.count
@@ -820,7 +823,7 @@ bb.ec:                                            ; preds = %bb.eb
   %i.pr = zext nneg i32 %.0 to i64                ; 2 uses
   %i.ps = shl nuw nsw i64 %i.pr, 2
   %i.pt = extractelement <2 x double> %i.ap, i64 0 ; 2 uses
-  %i.pu = extractelement <2 x double> %55, i64 0
+  %i.pu = extractelement <2 x double> %i.w, i64 0
   %i.pv = getelementptr inbounds nuw i8, ptr %i.c, i64 4
   %i.pw = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.px = getelementptr inbounds nuw i8, ptr %i.c, i64 12

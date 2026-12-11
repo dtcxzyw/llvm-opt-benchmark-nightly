@@ -205,6 +205,7 @@ bb.y:                                             ; preds = %bb.x
   %i.be = call i16 @llvm.bswap.i16(i16 %.sroa.0119.0.copyload.i)
   %i.bf = sitofp i16 %i.be to float
   %i.bg = fmul nnan float %i.bf, f0x38800000      ; 2 uses
+  %8 = insertelement <2 x float> <float poison, float 0.000000e+00>, float %i.bg, i64 0
   br label %_RNvXs0_NtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB5_18CompositeGlyphIterNtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4next.exit
 
 bb.z:                                             ; preds = %bb.w
@@ -218,16 +219,16 @@ bb.aa:                                            ; preds = %bb.z
   %i.bk = call <2 x i16> @llvm.bswap.v2i16(<2 x i16> %i.bj)
   %i.bl = sitofp <2 x i16> %i.bk to <2 x float>
   %i.bm = fmul nnan <2 x float> %i.bl, splat (float f0x38800000) ; 2 uses
-  %8 = extractelement <2 x float> %i.bm, i64 0
+  %9 = insertelement <2 x float> %i.bm, float 0.000000e+00, i64 1
   %i.bn = extractelement <2 x float> %i.bm, i64 1
   br label %_RNvXs0_NtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB5_18CompositeGlyphIterNtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4next.exit
 
 _RNvXs0_NtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB5_18CompositeGlyphIterNtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4next.exit: ; preds = %bb.ae, %bb.aa, %bb.y, %bb.v
   %.sroa.7102.2 = phi i64 [ %.sroa.7102.1, %bb.v ], [ %i.bc, %bb.y ], [ %i.bh, %bb.aa ], [ %i.ca, %bb.ae ]
   %.sroa.10.0.i = phi float [ 1.000000e+00, %bb.v ], [ %i.bg, %bb.y ], [ %i.bn, %bb.aa ], [ %i.cg, %bb.ae ]
-  %.sroa.8.0.i = phi float [ 0.000000e+00, %bb.v ], [ 0.000000e+00, %bb.y ], [ 0.000000e+00, %bb.aa ], [ %9, %bb.ae ]
-  %.sroa.6.0.i = phi float [ 0.000000e+00, %bb.v ], [ 0.000000e+00, %bb.y ], [ 0.000000e+00, %bb.aa ], [ %i.by, %bb.ae ]
-  %.sroa.07.0.i = phi float [ 1.000000e+00, %bb.v ], [ %i.bg, %bb.y ], [ %8, %bb.aa ], [ %i.bt, %bb.ae ]
+  %.sroa.8.0.i = phi float [ 0.000000e+00, %bb.v ], [ 0.000000e+00, %bb.y ], [ 0.000000e+00, %bb.aa ], [ %i.by, %bb.ae ]
+  %10 = phi <2 x float> [ <float 1.000000e+00, float 0.000000e+00>, %bb.v ], [ %8, %bb.y ], [ %9, %bb.aa ], [ %13, %bb.ae ]
+  %11 = shufflevector <2 x float> %10, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
   %i.bo = and i16 %i.af, 32
   %.not137.i = icmp eq i16 %i.bo, 0
   %spec.select = select i1 %.not137.i, i64 %i.j, i64 %.sroa.7102.2 ; 2 uses
@@ -265,7 +266,8 @@ bb.ae:                                            ; preds = %bb.ad
   %i.cd = call <2 x i16> @llvm.bswap.v2i16(<2 x i16> %i.cc)
   %i.ce = sitofp <2 x i16> %i.cd to <2 x float>
   %i.cf = fmul nnan <2 x float> %i.ce, splat (float f0x38800000) ; 2 uses
-  %9 = extractelement <2 x float> %i.cf, i64 0
+  %12 = insertelement <2 x float> poison, float %i.bt, i64 0
+  %13 = shufflevector <2 x float> %12, <2 x float> %i.cf, <2 x i32> <i32 0, i32 2>
   %i.cg = extractelement <2 x float> %i.cf, i64 1
   br label %_RNvXs0_NtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB5_18CompositeGlyphIterNtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4next.exit
 
@@ -387,11 +389,8 @@ bb.as:                                            ; preds = %bb.ao
   %i.dy = shufflevector <2 x float> %i.dx, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   %i.dz = load <2 x float>, ptr %.sroa.5115.0..sroa_idx, align 8 ; 2 uses
   %i.ea = shufflevector <2 x float> %i.dz, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %10 = insertelement <4 x float> poison, float %.sroa.07.0.i, i64 0
-  %11 = insertelement <4 x float> %10, float %.sroa.8.0.i, i64 1
-  %12 = shufflevector <4 x float> %11, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
-  %i.eb = fmul <4 x float> %12, %i.dy
-  %i.ec = insertelement <4 x float> poison, float %.sroa.6.0.i, i64 0
+  %i.eb = fmul <4 x float> %11, %i.dy
+  %i.ec = insertelement <4 x float> poison, float %.sroa.8.0.i, i64 0
   %i.ed = insertelement <4 x float> %i.ec, float %.sroa.10.0.i, i64 1
   %i.ee = shufflevector <4 x float> %i.ed, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
   %i.ef = fmul <4 x float> %i.ee, %i.ea

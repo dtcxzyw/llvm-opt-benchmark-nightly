@@ -204,8 +204,8 @@ bb.dq:                                            ; preds = %bb.do
   %i.nm = getelementptr inbounds nuw i8, ptr %i.z, i64 8
   %.sroa.0350.0.copyload.i = load ptr, ptr %i.nm, align 8, !noalias !18146 ; 2 uses
   %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.z, i64 16
-  %.sroa.3.sroa.0.0.copyload.i = load ptr, ptr %.sroa.3.0..sroa_idx.i, align 8, !noalias !18146 ; 2 uses
   %.sroa.3.sroa.3.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.z, i64 24
+  %.sroa.3.sroa.0.0.copyload.i = load ptr, ptr %.sroa.3.0..sroa_idx.i, align 8, !noalias !18146 ; 2 uses
   %.sroa.3.sroa.3.sroa.0.0.copyload.i = load ptr, ptr %.sroa.3.sroa.3.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !18146 ; 2 uses
   %.sroa.3.sroa.3.sroa.3.0..sroa.3.sroa.3.0..sroa.3.0..sroa_idx.sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.z, i64 32
   %.sroa.3.sroa.3.sroa.3.sroa.0.0.copyload.i = load ptr, ptr %.sroa.3.sroa.3.sroa.3.0..sroa.3.sroa.3.0..sroa.3.0..sroa_idx.sroa_idx.sroa_idx.i, align 8, !noalias !18146 ; 2 uses
@@ -608,8 +608,8 @@ bb.gw:                                            ; preds = %_RINvNtCs4NRVxsYgnA
   %.sroa.16.0 = phi ptr [ %.sroa.3.sroa.3.sroa.3.sroa.3.sroa.3.sroa.0.0.copyload.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i.i ], [ undef, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i281.i ], [ undef, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTINtNtCscdodAO9FK5_5alloc4sync3ArceENtCsbFlE7Gjht9i_12influxdb3_id4DbIdEECsgsNUVCRJO2f_13influxdb3_lib.exit218.i ] ; 2 uses
   %.sroa.15.0 = phi ptr [ %.sroa.3.sroa.3.sroa.3.sroa.3.sroa.0.0.copyload.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i.i ], [ undef, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i281.i ], [ undef, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTINtNtCscdodAO9FK5_5alloc4sync3ArceENtCsbFlE7Gjht9i_12influxdb3_id4DbIdEECsgsNUVCRJO2f_13influxdb3_lib.exit218.i ] ; 2 uses
   %.sroa.1458.0 = phi ptr [ %.sroa.3.sroa.3.sroa.3.sroa.0.0.copyload.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i.i ], [ undef, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i281.i ], [ undef, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTINtNtCscdodAO9FK5_5alloc4sync3ArceENtCsbFlE7Gjht9i_12influxdb3_id4DbIdEECsgsNUVCRJO2f_13influxdb3_lib.exit218.i ] ; 2 uses
-  %.sroa.13.0 = phi ptr [ %.sroa.3.sroa.3.sroa.0.0.copyload.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i.i ], [ @203, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i281.i ], [ @203, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTINtNtCscdodAO9FK5_5alloc4sync3ArceENtCsbFlE7Gjht9i_12influxdb3_id4DbIdEECsgsNUVCRJO2f_13influxdb3_lib.exit218.i ] ; 4 uses
-  %.sroa.1257.0 = phi ptr [ %.sroa.3.sroa.0.0.copyload.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i.i ], [ %i.ua, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i281.i ], [ %i.jf, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTINtNtCscdodAO9FK5_5alloc4sync3ArceENtCsbFlE7Gjht9i_12influxdb3_id4DbIdEECsgsNUVCRJO2f_13influxdb3_lib.exit218.i ] ; 5 uses
+  %.sroa.13.0 = phi ptr [ %.sroa.3.sroa.3.sroa.0.0.copyload.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i.i ], [ @203, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i281.i ], [ @203, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTINtNtCscdodAO9FK5_5alloc4sync3ArceENtCsbFlE7Gjht9i_12influxdb3_id4DbIdEECsgsNUVCRJO2f_13influxdb3_lib.exit218.i ] ; 3 uses
+  %.sroa.1257.0 = phi ptr [ %.sroa.3.sroa.0.0.copyload.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i.i ], [ %i.ua, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i281.i ], [ %i.jf, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTINtNtCscdodAO9FK5_5alloc4sync3ArceENtCsbFlE7Gjht9i_12influxdb3_id4DbIdEECsgsNUVCRJO2f_13influxdb3_lib.exit218.i ] ; 4 uses
   %.not.i16 = phi i1 [ false, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i.i ], [ true, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i281.i ], [ true, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTINtNtCscdodAO9FK5_5alloc4sync3ArceENtCsbFlE7Gjht9i_12influxdb3_id4DbIdEECsgsNUVCRJO2f_13influxdb3_lib.exit218.i ]
   %.sroa.056.0 = phi i64 [ 18, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i.i ], [ -1, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs1LivM9IBWqb_12object_store4path4PathECsgsNUVCRJO2f_13influxdb3_lib.exit.i281.i ], [ -1, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTINtNtCscdodAO9FK5_5alloc4sync3ArceENtCsbFlE7Gjht9i_12influxdb3_id4DbIdEECsgsNUVCRJO2f_13influxdb3_lib.exit218.i ]
   store i8 1, ptr %i.vf, align 1, !noalias !18146
@@ -642,9 +642,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc4sync3ArcDNtNtCs
   call void @llvm.lifetime.end.p0(ptr nonnull %i.av)
   %i.vl = getelementptr inbounds nuw i8, ptr %1, i64 40
   store i8 0, ptr %i.vl, align 8
-  %.sroa.0.0.copyload = load ptr, ptr %1, align 8 ; 2 uses
-  %.sroa.495.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.495.0.copyload = load ptr, ptr %.sroa.495.0..sroa_idx, align 8 ; 2 uses
+  %3 = load <2 x ptr>, ptr %1, align 8            ; 2 uses
   %.sroa.596.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.596.0.copyload = load ptr, ptr %.sroa.596.0..sroa_idx, align 8 ; 2 uses
   %i.vm = getelementptr inbounds nuw i8, ptr %1, i64 1176 ; 5 uses
@@ -716,8 +714,6 @@ bb.hi:                                            ; preds = %bb.hs, %bb.hh
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtCsbFlE7Gjht9i_12influxdb3_id12TableIndexIdECsgsNUVCRJO2f_13influxdb3_lib.exit
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit22: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29, %bb.hs, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4sync9semaphore20OwnedSemaphorePermitECsgsNUVCRJO2f_13influxdb3_lib.exit, %bb.hh
-  %.sroa.384.0 = phi ptr [ %.sroa.0.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4sync9semaphore20OwnedSemaphorePermitECsgsNUVCRJO2f_13influxdb3_lib.exit ], [ %.sroa.0.0.copyload, %bb.hh ], [ %.sroa.1257.0, %bb.hs ], [ %.sroa.1257.0, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29 ]
-  %.sroa.585.0 = phi ptr [ %.sroa.495.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4sync9semaphore20OwnedSemaphorePermitECsgsNUVCRJO2f_13influxdb3_lib.exit ], [ %.sroa.495.0.copyload, %bb.hh ], [ %.sroa.13.0, %bb.hs ], [ %.sroa.13.0, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29 ]
   %.sroa.686.0 = phi ptr [ %.sroa.596.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4sync9semaphore20OwnedSemaphorePermitECsgsNUVCRJO2f_13influxdb3_lib.exit ], [ %.sroa.596.0.copyload, %bb.hh ], [ %.sroa.1458.0, %bb.hs ], [ %.sroa.1458.0, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29 ]
   %.sroa.988.0 = phi ptr [ undef, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4sync9semaphore20OwnedSemaphorePermitECsgsNUVCRJO2f_13influxdb3_lib.exit ], [ undef, %bb.hh ], [ %.sroa.16.0, %bb.hs ], [ %.sroa.16.0, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29 ]
   %.sroa.1089.0 = phi ptr [ undef, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4sync9semaphore20OwnedSemaphorePermitECsgsNUVCRJO2f_13influxdb3_lib.exit ], [ undef, %bb.hh ], [ %.sroa.17.0, %bb.hs ], [ %.sroa.17.0, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29 ]
@@ -726,11 +722,10 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17tab
   %.sroa.1392.0 = phi ptr [ undef, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4sync9semaphore20OwnedSemaphorePermitECsgsNUVCRJO2f_13influxdb3_lib.exit ], [ undef, %bb.hh ], [ %.sroa.20.0, %bb.hs ], [ %.sroa.20.0, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29 ]
   %.sroa.1493.0 = phi i64 [ undef, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4sync9semaphore20OwnedSemaphorePermitECsgsNUVCRJO2f_13influxdb3_lib.exit ], [ undef, %bb.hh ], [ %.sroa.21.0, %bb.hs ], [ %.sroa.21.0, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29 ]
   %.sroa.787.0 = phi ptr [ null, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4sync9semaphore20OwnedSemaphorePermitECsgsNUVCRJO2f_13influxdb3_lib.exit ], [ null, %bb.hh ], [ %.sroa.15.0, %bb.hs ], [ %.sroa.15.0, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29 ]
+  %4 = phi <2 x ptr> [ %3, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4sync9semaphore20OwnedSemaphorePermitECsgsNUVCRJO2f_13influxdb3_lib.exit ], [ %3, %bb.hh ], [ %6, %bb.hs ], [ %6, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29 ]
   store i64 %.sroa.056.0, ptr %0, align 8
-  %.sroa.384.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sroa.384.0, ptr %.sroa.384.0..sroa_idx, align 8
-  %.sroa.585.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.585.0, ptr %.sroa.585.0..sroa_idx, align 8
+  %.sroa.585.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store <2 x ptr> %4, ptr %.sroa.585.0..sroa_idx, align 8
   %.sroa.686.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %.sroa.686.0, ptr %.sroa.686.0..sroa_idx, align 8
   %.sroa.787.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -827,6 +822,8 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17tab
   %i.ws = load ptr, ptr %1, align 8, !alias.scope !18253, !nonnull !55, !noundef !55
   %i.wt = atomicrmw add ptr %i.ws, i64 -1 release, align 8, !noalias !18253
   %i.wu = icmp eq i64 %i.wt, 1
+  %5 = insertelement <2 x ptr> poison, ptr %.sroa.1257.0, i64 0
+  %6 = insertelement <2 x ptr> %5, ptr %.sroa.13.0, i64 1 ; 2 uses
   br i1 %i.wu, label %bb.hs, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit22
 
 bb.hs:                                            ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs92BnbMq7p8c_15influxdb3_write17table_index_cache15TableIndexCacheECsgsNUVCRJO2f_13influxdb3_lib.exit29

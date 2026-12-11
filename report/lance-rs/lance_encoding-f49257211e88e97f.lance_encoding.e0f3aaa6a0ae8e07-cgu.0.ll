@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.experimental.noalias.scope.decl(metadata !77668)
   call void @llvm.experimental.noalias.scope.decl(metadata !77669)
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %.val.i = load i64, ptr %i.i, align 8, !alias.scope !77668, !noundef !117 ; 13 uses
+  %.val.i = load i64, ptr %i.i, align 8, !alias.scope !77668, !noundef !117 ; 12 uses
   %.sroa.0.0.i.i = call noundef i64 @llvm.umin.i64(i64 %.val.i, i64 10) ; 3 uses
   %.not.i = icmp eq i64 %.val.i, 0
   br i1 %.not.i, label %_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types8Int8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit, label %.lr.ph.i
@@ -303,15 +303,11 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %i.ay = add i64 %.val.i, -10
-  %.sroa.0.0.i123.i = call noundef i64 @llvm.umax.i64(i64 %i.ay, i64 %.sroa.0.0.i.i) ; 3 uses
-  %2 = icmp ult i64 %.sroa.0.0.i123.i, %.val.i
-  br i1 %2, label %.lr.ph133.i, label %_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types8Int8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit
-
-.lr.ph133.i:                                      ; preds = %bb.i
+  %.sroa.0.0.i123.i = call noundef i64 @llvm.umax.i64(i64 %i.ay, i64 %.sroa.0.0.i.i) ; 2 uses
   br i1 %.not.i.i.i, label %_RNvYINtNtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_array14PrimitiveArrayNtNtB9_5types8Int8TypeENtB7_5Array7is_nullCsjjpCCFGI3ul_14lance_encoding.exit126.thread.us.i, label %.lr.ph133.split.i
 
-_RNvYINtNtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_array14PrimitiveArrayNtNtB9_5types8Int8TypeENtB7_5Array7is_nullCsjjpCCFGI3ul_14lance_encoding.exit126.thread.us.i: ; preds = %.lr.ph133.i, %bb.l
-  %.sroa.068.0131.us.i = phi i64 [ %i.az, %bb.l ], [ %.sroa.0.0.i123.i, %.lr.ph133.i ] ; 2 uses
+_RNvYINtNtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_array14PrimitiveArrayNtNtB9_5types8Int8TypeENtB7_5Array7is_nullCsjjpCCFGI3ul_14lance_encoding.exit126.thread.us.i: ; preds = %bb.i, %bb.l
+  %.sroa.068.0131.us.i = phi i64 [ %i.az, %bb.l ], [ %.sroa.0.0.i123.i, %bb.i ] ; 2 uses
   %i.az = add nuw i64 %.sroa.068.0131.us.i, 1     ; 2 uses
   %i.ba = load ptr, ptr %1, align 8, !alias.scope !77669, !nonnull !117, !noundef !117
   %i.bb = load ptr, ptr %i.f, align 8, !alias.scope !77669, !nonnull !117, !align !137, !noundef !117
@@ -336,8 +332,8 @@ bb.l:                                             ; preds = %bb.k
   %exitcond152.not.i = icmp eq i64 %i.az, %.val.i
   br i1 %exitcond152.not.i, label %_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types8Int8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit, label %_RNvYINtNtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_array14PrimitiveArrayNtNtB9_5types8Int8TypeENtB7_5Array7is_nullCsjjpCCFGI3ul_14lance_encoding.exit126.thread.us.i
 
-.lr.ph133.split.i:                                ; preds = %.lr.ph133.i, %bb.p
-  %.sroa.068.0131.i = phi i64 [ %i.bl, %bb.p ], [ %.sroa.0.0.i123.i, %.lr.ph133.i ] ; 4 uses
+.lr.ph133.split.i:                                ; preds = %bb.i, %bb.p
+  %.sroa.068.0131.i = phi i64 [ %i.bl, %bb.p ], [ %.sroa.0.0.i123.i, %bb.i ] ; 4 uses
   %i.bl = add nuw i64 %.sroa.068.0131.i, 1        ; 2 uses
   %i.bm = icmp ult i64 %.sroa.068.0131.i, %i.m
   br i1 %i.bm, label %_RNvYINtNtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_array14PrimitiveArrayNtNtB9_5types8Int8TypeENtB7_5Array7is_nullCsjjpCCFGI3ul_14lance_encoding.exit126.i, label %bb.m, !prof !120
@@ -410,7 +406,7 @@ bb.u:                                             ; preds = %_RNvYINtNtNtCs4ytUT
   %i.cp = call noundef zeroext i1 %i.as(ptr noundef nonnull %i.ap, ptr noalias noundef nonnull readonly captures(address, read_provenance) @351, i64 noundef 8), !noalias !77672, !inline_history !77663
   br i1 %i.cp, label %_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types8Int8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit.thread, label %bb.t
 
-_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types8Int8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit: ; preds = %bb.p, %bb.l, %bb.i, %._crit_edge.i, %bb.b
+_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types8Int8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit: ; preds = %bb.p, %bb.l, %._crit_edge.i, %bb.b
   %i.cq = load ptr, ptr %1, align 8, !nonnull !117, !noundef !117
   %i.cr = load ptr, ptr %i.f, align 8, !nonnull !117, !align !137, !noundef !117
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cr, i64 24
@@ -813,7 +809,7 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.experimental.noalias.scope.decl(metadata !77772)
   call void @llvm.experimental.noalias.scope.decl(metadata !77773)
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.j = load i64, ptr %i.i, align 8, !alias.scope !77774, !noundef !117 ; 13 uses
+  %i.j = load i64, ptr %i.i, align 8, !alias.scope !77774, !noundef !117 ; 12 uses
   %.sroa.0.0.i.i = call noundef i64 @llvm.umin.i64(i64 %i.j, i64 10) ; 3 uses
   %.not.i = icmp eq i64 %i.j, 0
   br i1 %.not.i, label %_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types9UInt8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit, label %.lr.ph.i
@@ -911,15 +907,11 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %i.az = add i64 %i.j, -10
-  %.sroa.0.0.i117.i = call noundef i64 @llvm.umax.i64(i64 %i.az, i64 %.sroa.0.0.i.i) ; 3 uses
-  %2 = icmp ult i64 %.sroa.0.0.i117.i, %i.j
-  br i1 %2, label %.lr.ph127.i, label %_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types9UInt8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit
-
-.lr.ph127.i:                                      ; preds = %bb.i
+  %.sroa.0.0.i117.i = call noundef i64 @llvm.umax.i64(i64 %i.az, i64 %.sroa.0.0.i.i) ; 2 uses
   br i1 %.not.i.i.i, label %_RNvYINtNtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_array14PrimitiveArrayNtNtB9_5types9UInt8TypeENtB7_5Array7is_nullCsjjpCCFGI3ul_14lance_encoding.exit120.thread.us.i, label %.lr.ph127.split.i
 
-_RNvYINtNtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_array14PrimitiveArrayNtNtB9_5types9UInt8TypeENtB7_5Array7is_nullCsjjpCCFGI3ul_14lance_encoding.exit120.thread.us.i: ; preds = %.lr.ph127.i, %bb.l
-  %.sroa.068.0125.us.i = phi i64 [ %i.ba, %bb.l ], [ %.sroa.0.0.i117.i, %.lr.ph127.i ] ; 2 uses
+_RNvYINtNtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_array14PrimitiveArrayNtNtB9_5types9UInt8TypeENtB7_5Array7is_nullCsjjpCCFGI3ul_14lance_encoding.exit120.thread.us.i: ; preds = %bb.i, %bb.l
+  %.sroa.068.0125.us.i = phi i64 [ %i.ba, %bb.l ], [ %.sroa.0.0.i117.i, %bb.i ] ; 2 uses
   %i.ba = add nuw i64 %.sroa.068.0125.us.i, 1     ; 2 uses
   %i.bb = load ptr, ptr %1, align 8, !alias.scope !77773, !nonnull !117, !noundef !117
   %i.bc = load ptr, ptr %i.f, align 8, !alias.scope !77773, !nonnull !117, !align !137, !noundef !117
@@ -944,8 +936,8 @@ bb.l:                                             ; preds = %bb.k
   %exitcond146.not.i = icmp eq i64 %i.ba, %i.j
   br i1 %exitcond146.not.i, label %_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types9UInt8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit, label %_RNvYINtNtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_array14PrimitiveArrayNtNtB9_5types9UInt8TypeENtB7_5Array7is_nullCsjjpCCFGI3ul_14lance_encoding.exit120.thread.us.i
 
-.lr.ph127.split.i:                                ; preds = %.lr.ph127.i, %bb.p
-  %.sroa.068.0125.i = phi i64 [ %i.bm, %bb.p ], [ %.sroa.0.0.i117.i, %.lr.ph127.i ] ; 4 uses
+.lr.ph127.split.i:                                ; preds = %bb.i, %bb.p
+  %.sroa.068.0125.i = phi i64 [ %i.bm, %bb.p ], [ %.sroa.0.0.i117.i, %bb.i ] ; 4 uses
   %i.bm = add nuw i64 %.sroa.068.0125.i, 1        ; 2 uses
   %i.bn = icmp ult i64 %.sroa.068.0125.i, %i.n
   br i1 %i.bn, label %_RNvYINtNtNtCs4ytUTZt2Gw9_11arrow_array5array15primitive_array14PrimitiveArrayNtNtB9_5types9UInt8TypeENtB7_5Array7is_nullCsjjpCCFGI3ul_14lance_encoding.exit120.i, label %bb.m, !prof !120
@@ -1018,7 +1010,7 @@ bb.u:                                             ; preds = %_RNvYINtNtNtCs4ytUT
   %i.cq = call noundef zeroext i1 %i.at(ptr noundef nonnull %i.aq, ptr noalias noundef nonnull readonly captures(address, read_provenance) @351, i64 noundef 8), !noalias !77777, !inline_history !77767
   br i1 %i.cq, label %_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types9UInt8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit.thread, label %bb.t
 
-_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types9UInt8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit: ; preds = %bb.p, %bb.l, %bb.i, %._crit_edge.i, %bb.b
+_RINvNtCs4ytUTZt2Gw9_11arrow_array5array16print_long_arrayINtNtB2_15primitive_array14PrimitiveArrayNtNtB4_5types9UInt8TypeENCNvXs4_BW_BT_NtNtCscI6d9CVNmLh_4core3fmt5Debug3fmt0ECsjjpCCFGI3ul_14lance_encoding.exit: ; preds = %bb.p, %bb.l, %._crit_edge.i, %bb.b
   %i.cr = load ptr, ptr %1, align 8, !nonnull !117, !noundef !117
   %i.cs = load ptr, ptr %i.f, align 8, !nonnull !117, !align !137, !noundef !117
   %i.ct = getelementptr inbounds nuw i8, ptr %i.cs, i64 24

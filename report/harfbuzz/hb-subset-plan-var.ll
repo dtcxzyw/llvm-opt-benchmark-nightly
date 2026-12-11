@@ -205,7 +205,9 @@ _ZNK9hb_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjE10hb_array_tIKN2OT10AxisRecor
   %i.mp = getelementptr inbounds nuw i8, ptr %1, i64 2512
   %i.mq = load i32, ptr @_hb_NullPool, align 16   ; 3 uses
   %i.mr = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.ms = bitcast i32 %i.mq to float              ; 3 uses
+  %i.ms = bitcast i32 %i.mq to float              ; 2 uses
+  %8 = insertelement <2 x float> poison, float %i.ms, i64 0
+  %9 = shufflevector <2 x float> %8, <2 x float> poison, <2 x i32> zeroinitializer
   br label %bb.bd
 
 _ZNK9hb_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjE10hb_array_tIKN2OT10AxisRecordEEE9hb_pair_tIjRS6_EE3endEv.exit280._crit_edge: ; preds = %_ZNK12hb_hashmap_tIj6TripleLb0EE3hasIS0_EEbRKjPPT_.exit298.thread, %_ZNK9hb_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjE10hb_array_tIKN2OT10AxisRecordEEE9hb_pair_tIjRS6_EE3endEv.exit280.preheader
@@ -293,14 +295,13 @@ bb.bi:                                            ; preds = %bb.bg
   %.pre947 = load float, ptr %i.nz, align 4, !tbaa !143
   %i.oa = getelementptr inbounds nuw [4 x i8], ptr %.sroa.15654.010111071, i64 %i.ny
   %.pre948 = load float, ptr %i.oa, align 4, !tbaa !143
+  %10 = insertelement <2 x float> poison, float %.pre947, i64 0
+  %11 = insertelement <2 x float> %10, float %.pre948, i64 1
   br label %_ZN11hb_vector_tIfLb0EEixEi.exit304
 
 _ZN11hb_vector_tIfLb0EEixEi.exit304:              ; preds = %bb.bh, %bb.bi
-  %.in = phi float [ %i.ms, %bb.bh ], [ %.pre947, %bb.bi ]
-  %8 = phi float [ %i.ms, %bb.bh ], [ %.pre948, %bb.bi ]
-  %9 = insertelement <2 x float> poison, float %.in, i64 0
-  %10 = insertelement <2 x float> %9, float %8, i64 1
-  %i.ob = fpext <2 x float> %10 to <2 x double>
+  %12 = phi <2 x float> [ %9, %bb.bh ], [ %11, %bb.bi ]
+  %i.ob = fpext <2 x float> %12 to <2 x double>
   %.not.i305 = icmp ult i32 %.sroa.0577.0900, %.sroa.7624.010091073
   br i1 %.not.i305, label %bb.bk, label %bb.bj, !prof !33
 
@@ -703,7 +704,9 @@ _ZNK9hb_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjE10hb_array_tIKN2OT10AxisRecor
   %i.un = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.uo = getelementptr inbounds nuw i8, ptr %1, i64 93
   %i.up = getelementptr inbounds nuw i8, ptr %1, i64 2360
-  %i.uq = bitcast i32 %i.um to float              ; 4 uses
+  %i.uq = bitcast i32 %i.um to float              ; 3 uses
+  %13 = insertelement <2 x float> poison, float %i.uq, i64 0
+  %14 = shufflevector <2 x float> %13, <2 x float> poison, <2 x i32> zeroinitializer
   br label %bb.cg
 
 bb.cg:                                            ; preds = %.lr.ph930, %_ZNK12hb_hashmap_tIj6TripleLb0EE3hasIS0_EEbRKjPPT_.exit433.thread
@@ -778,14 +781,13 @@ bb.cl:                                            ; preds = %bb.cj
   %.pre950 = load float, ptr %i.vs, align 4, !tbaa !143
   %i.vt = getelementptr inbounds nuw [4 x i8], ptr %.sroa.15654.010111071, i64 %i.vr
   %.pre951 = load float, ptr %i.vt, align 4, !tbaa !143
+  %15 = insertelement <2 x float> poison, float %.pre950, i64 0
+  %16 = insertelement <2 x float> %15, float %.pre951, i64 1
   br label %_ZN11hb_vector_tIfLb0EEixEi.exit439
 
 _ZN11hb_vector_tIfLb0EEixEi.exit439:              ; preds = %bb.ck, %bb.cl
-  %.in1098 = phi float [ %i.uq, %bb.ck ], [ %.pre950, %bb.cl ]
-  %11 = phi float [ %i.uq, %bb.ck ], [ %.pre951, %bb.cl ]
-  %12 = insertelement <2 x float> poison, float %.in1098, i64 0
-  %13 = insertelement <2 x float> %12, float %11, i64 1
-  %i.vu = fpext <2 x float> %13 to <2 x double>
+  %17 = phi <2 x float> [ %14, %bb.ck ], [ %16, %bb.cl ]
+  %i.vu = fpext <2 x float> %17 to <2 x double>
   %.not.i440 = icmp ult i32 %.sroa.0503.0928, %.sroa.7624.010091073
   br i1 %.not.i440, label %bb.cn, label %bb.cm, !prof !33
 

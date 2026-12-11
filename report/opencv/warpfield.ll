@@ -205,12 +205,11 @@ _ZN7cvflann21computeDistanceRaportINS_9L2_SimpleIfEEEENT_10ResultTypeERKNS_6Matr
 
 _ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us.loopexit: ; preds = %_ZN7cvflann21computeDistanceRaportINS_9L2_SimpleIfEEEENT_10ResultTypeERKNS_6MatrixINS3_11ElementTypeEEEPS6_PiSB_iiRKS3_.exit.us.us
   %i.fr = sitofp i32 %i.cf to float
-  %14 = insertelement <2 x float> poison, float %i.fr, i64 0
-  %15 = insertelement <2 x float> %14, float %i.fn, i64 1
   br label %_ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us
 
 _ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us: ; preds = %_ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us.loopexit, %_ZN7cvflann14StartStopTimer5startEv.exit.preheader.us
-  %16 = phi <2 x float> [ zeroinitializer, %_ZN7cvflann14StartStopTimer5startEv.exit.preheader.us ], [ %15, %_ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us.loopexit ]
+  %.154.lcssa.us = phi float [ 0.000000e+00, %_ZN7cvflann14StartStopTimer5startEv.exit.preheader.us ], [ %i.fr, %_ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us.loopexit ]
+  %.1.lcssa.us = phi float [ 0.000000e+00, %_ZN7cvflann14StartStopTimer5startEv.exit.preheader.us ], [ %i.fn, %_ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us.loopexit ]
   %i.fs = invoke noundef i64 @_ZN2cv12getTickCountEv()
           to label %.noexc82.us unwind label %.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -300,8 +299,9 @@ _ZN7cvflann21computeDistanceRaportINS_9L2_SimpleIfEEEENT_10ResultTypeERKNS_6Matr
 
 .split.us:                                        ; preds = %_ZN7cvflann14StartStopTimer4stopEv.exit, %_ZN7cvflann14StartStopTimer4stopEv.exit.us
   %.us-phi146 = phi double [ %i.fy, %_ZN7cvflann14StartStopTimer4stopEv.exit.us ], [ %i.gj, %_ZN7cvflann14StartStopTimer4stopEv.exit ]
+  %.us-phi147 = phi float [ %.154.lcssa.us, %_ZN7cvflann14StartStopTimer4stopEv.exit.us ], [ 0.000000e+00, %_ZN7cvflann14StartStopTimer4stopEv.exit ]
+  %.us-phi148 = phi float [ %.1.lcssa.us, %_ZN7cvflann14StartStopTimer4stopEv.exit.us ], [ 0.000000e+00, %_ZN7cvflann14StartStopTimer4stopEv.exit ]
   %.us-phi149 = phi i32 [ %i.au, %_ZN7cvflann14StartStopTimer4stopEv.exit.us ], [ %i.ga, %_ZN7cvflann14StartStopTimer4stopEv.exit ]
-  %17 = phi <2 x float> [ %16, %_ZN7cvflann14StartStopTimer4stopEv.exit.us ], [ zeroinitializer, %_ZN7cvflann14StartStopTimer4stopEv.exit ]
   %i.hb = uitofp nneg i32 %.us-phi149 to double
   %i.hc = fdiv double %.us-phi146, %i.hb
   %i.hd = fptrunc double %i.hc to float
@@ -309,9 +309,11 @@ _ZN7cvflann21computeDistanceRaportINS_9L2_SimpleIfEEEENT_10ResultTypeERKNS_6Matr
   %i.he = load i64, ptr %2, align 8, !tbaa !186   ; 2 uses
   %i.hf = mul i64 %i.he, %i.c
   %i.hg = uitofp i64 %i.hf to float
+  %14 = insertelement <2 x float> poison, float %.us-phi147, i64 0
+  %15 = insertelement <2 x float> %14, float %.us-phi148, i64 1
   %i.hh = insertelement <2 x float> poison, float %i.hg, i64 0
   %i.hi = shufflevector <2 x float> %i.hh, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.hj = fdiv <2 x float> %17, %i.hi             ; 2 uses
+  %i.hj = fdiv <2 x float> %15, %i.hi             ; 2 uses
   %i.hk = extractelement <2 x float> %i.hj, i64 1 ; 2 uses
   store float %i.hk, ptr %7, align 4, !tbaa !151
   %i.hl = extractelement <2 x float> %i.hj, i64 0 ; 2 uses

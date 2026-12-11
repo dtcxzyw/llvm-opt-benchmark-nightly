@@ -205,24 +205,24 @@ bb.w:                                             ; preds = %._crit_edge.i
 
 _ZNSt12_Vector_baseIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE13_M_deallocateEPS4_m.exit.i.i: ; preds = %bb.w
   %i.hh = shl nuw nsw i64 %i.hu, 3
-  %i.hi = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.hh) #36, !noalias !2314 ; 5 uses
+  %i.hi = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.hh) #36, !noalias !2314 ; 4 uses
   %.pre22.pre.i = load ptr, ptr %i.hd, align 8, !tbaa !836, !noalias !2314
   %.pre.pre.i = load ptr, ptr %i.hb, align 8, !tbaa !836, !noalias !2314
   store ptr %i.hi, ptr %16, align 8, !tbaa !830, !alias.scope !2314
   store ptr %i.hi, ptr %i.ds, align 8, !tbaa !838, !alias.scope !2314
   %i.hj = getelementptr inbounds nuw [8 x i8], ptr %i.hi, i64 %i.hu ; 2 uses
   store ptr %i.hj, ptr %i.dr, align 8, !tbaa !831, !alias.scope !2314
-  %18 = insertelement <2 x ptr> poison, ptr %i.hi, i64 0
-  %19 = insertelement <2 x ptr> %18, ptr %i.hj, i64 1
   br label %_ZNSt6vectorIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE7reserveEm.exit.i
 
 _ZNSt6vectorIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE7reserveEm.exit.i: ; preds = %_ZNSt12_Vector_baseIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE13_M_deallocateEPS4_m.exit.i.i, %bb.w
-  %i.hk = phi ptr [ null, %bb.w ], [ %i.hi, %_ZNSt12_Vector_baseIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE13_M_deallocateEPS4_m.exit.i.i ]
+  %18 = phi ptr [ null, %bb.w ], [ %i.hj, %_ZNSt12_Vector_baseIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE13_M_deallocateEPS4_m.exit.i.i ]
+  %i.hk = phi ptr [ null, %bb.w ], [ %i.hi, %_ZNSt12_Vector_baseIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE13_M_deallocateEPS4_m.exit.i.i ] ; 2 uses
   %i.hl = phi ptr [ %i.he, %bb.w ], [ %.pre22.pre.i, %_ZNSt12_Vector_baseIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE13_M_deallocateEPS4_m.exit.i.i ] ; 2 uses
   %i.hm = phi ptr [ %i.hc, %bb.w ], [ %.pre.pre.i, %_ZNSt12_Vector_baseIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE13_M_deallocateEPS4_m.exit.i.i ] ; 2 uses
-  %20 = phi <2 x ptr> [ splat (ptr null), %bb.w ], [ %19, %_ZNSt12_Vector_baseIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE13_M_deallocateEPS4_m.exit.i.i ]
-  %21 = icmp eq ptr %i.hm, %i.hl
-  br i1 %21, label %_ZN4mold7flattenIPNS_12InputSectionINS_6X86_64EEEEESt6vectorIT_SaIS6_EERS5_IS8_SaIS8_EE.exit, label %.lr.ph20.i
+  %19 = icmp eq ptr %i.hm, %i.hl
+  %20 = insertelement <2 x ptr> poison, ptr %i.hk, i64 0
+  %21 = insertelement <2 x ptr> %20, ptr %18, i64 1
+  br i1 %19, label %_ZN4mold7flattenIPNS_12InputSectionINS_6X86_64EEEEESt6vectorIT_SaIS6_EERS5_IS8_SaIS8_EE.exit, label %.lr.ph20.i
 
 .lr.ph.i:                                         ; preds = %_ZN4moldL8is_relroINS_6X86_64EEEbRNS_13OutputSectionIT_EE.exit, %.lr.ph.i
   %.018.i = phi i64 [ %i.hu, %.lr.ph.i ], [ 0, %_ZN4moldL8is_relroINS_6X86_64EEEbRNS_13OutputSectionIT_EE.exit ]
@@ -262,7 +262,7 @@ _ZN4mold7flattenIPNS_12InputSectionINS_6X86_64EEEEESt6vectorIT_SaIS6_EERS5_IS8_S
 
 _ZN4mold7flattenIPNS_12InputSectionINS_6X86_64EEEEESt6vectorIT_SaIS6_EERS5_IS8_SaIS8_EE.exit: ; preds = %_ZN4moldL8is_relroINS_6X86_64EEEbRNS_13OutputSectionIT_EE.exit, %_ZN4mold7flattenIPNS_12InputSectionINS_6X86_64EEEEESt6vectorIT_SaIS6_EERS5_IS8_SaIS8_EE.exit.loopexit, %_ZNSt6vectorIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE7reserveEm.exit.i
   %i.ij = phi ptr [ %.pre, %_ZN4mold7flattenIPNS_12InputSectionINS_6X86_64EEEEESt6vectorIT_SaIS6_EERS5_IS8_SaIS8_EE.exit.loopexit ], [ %i.hk, %_ZNSt6vectorIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE7reserveEm.exit.i ], [ null, %_ZN4moldL8is_relroINS_6X86_64EEEbRNS_13OutputSectionIT_EE.exit ]
-  %i.ik = phi <2 x ptr> [ %i.ii, %_ZN4mold7flattenIPNS_12InputSectionINS_6X86_64EEEEESt6vectorIT_SaIS6_EERS5_IS8_SaIS8_EE.exit.loopexit ], [ %20, %_ZNSt6vectorIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE7reserveEm.exit.i ], [ splat (ptr null), %_ZN4moldL8is_relroINS_6X86_64EEEbRNS_13OutputSectionIT_EE.exit ]
+  %i.ik = phi <2 x ptr> [ %i.ii, %_ZN4mold7flattenIPNS_12InputSectionINS_6X86_64EEEEESt6vectorIT_SaIS6_EERS5_IS8_SaIS8_EE.exit.loopexit ], [ %21, %_ZNSt6vectorIPN4mold12InputSectionINS0_6X86_64EEESaIS4_EE7reserveEm.exit.i ], [ splat (ptr null), %_ZN4moldL8is_relroINS_6X86_64EEEbRNS_13OutputSectionIT_EE.exit ]
   %i.il = load ptr, ptr %i.fd, align 8, !tbaa !825 ; 3 uses
   %i.im = getelementptr inbounds nuw i8, ptr %i.il, i64 184 ; 2 uses
   %i.in = load ptr, ptr %i.im, align 8, !tbaa !830 ; 3 uses

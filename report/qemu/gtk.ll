@@ -204,12 +204,13 @@ bb.j:                                             ; preds = %bb.i
   %i.z = insertelement <2 x i32> poison, i32 %i.t, i64 0
   %i.aa = insertelement <2 x i32> %i.z, i32 %i.v, i64 1
   %i.ab = sitofp <2 x i32> %i.aa to <2 x double>
-  %3 = insertelement <2 x i32> poison, i32 %i.p, i64 0
-  %4 = insertelement <2 x i32> %3, i32 %i.r, i64 1
-  %5 = sitofp <2 x i32> %4 to <2 x double>        ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 168
-  %i.ac = fdiv <2 x double> %i.ab, %5             ; 2 uses
-  store <2 x double> %i.ac, ptr %6, align 8
+  %3 = sitofp i32 %i.p to double                  ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 168
+  %5 = sitofp i32 %i.r to double                  ; 2 uses
+  %6 = insertelement <2 x double> poison, double %3, i64 0
+  %7 = insertelement <2 x double> %6, double %5, i64 1
+  %i.ac = fdiv <2 x double> %i.ab, %7             ; 2 uses
+  store <2 x double> %i.ac, ptr %4, align 8
   br label %gd_update_scale.exit
 
 bb.k:                                             ; preds = %bb.i
@@ -221,19 +222,19 @@ bb.k:                                             ; preds = %bb.i
 .gd_update_scale.exit_crit_edge:                  ; preds = %bb.k
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %2, i64 168
   %i.af = load <2 x double>, ptr %.phi.trans.insert, align 8
-  %7 = insertelement <2 x i32> poison, i32 %i.p, i64 0
-  %8 = insertelement <2 x i32> %7, i32 %i.r, i64 1
-  %9 = sitofp <2 x i32> %8 to <2 x double>
+  %.pre66 = sitofp i32 %i.p to double
+  %.pre67 = sitofp i32 %i.r to double
   br label %gd_update_scale.exit
 
 bb.l:                                             ; preds = %bb.k
   %i.ag = insertelement <2 x i32> poison, i32 %i.t, i64 0
   %i.ah = insertelement <2 x i32> %i.ag, i32 %i.v, i64 1
   %i.ai = sitofp <2 x i32> %i.ah to <2 x double>
-  %10 = insertelement <2 x i32> poison, i32 %i.p, i64 0
-  %11 = insertelement <2 x i32> %10, i32 %i.r, i64 1
-  %12 = sitofp <2 x i32> %11 to <2 x double>      ; 3 uses
-  %i.aj = fdiv <2 x double> %i.ai, %12            ; 4 uses
+  %8 = sitofp i32 %i.p to double                  ; 3 uses
+  %9 = sitofp i32 %i.r to double                  ; 3 uses
+  %10 = insertelement <2 x double> poison, double %8, i64 0
+  %11 = insertelement <2 x double> %10, double %9, i64 1
+  %i.aj = fdiv <2 x double> %i.ai, %11            ; 4 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.w, i64 324
   %i.al = load i32, ptr %i.ak, align 4
   %.not28.i = icmp eq i32 %i.al, 0
@@ -258,20 +259,22 @@ bb.n:                                             ; preds = %bb.l
   br label %gd_update_scale.exit
 
 gd_update_scale.exit:                             ; preds = %.gd_update_scale.exit_crit_edge, %bb.j, %bb.m, %bb.n
-  %13 = phi <2 x double> [ %i.af, %.gd_update_scale.exit_crit_edge ], [ %i.ac, %bb.j ], [ %i.at, %bb.m ], [ %i.aj, %bb.n ]
-  %i.av = phi <2 x double> [ %9, %.gd_update_scale.exit_crit_edge ], [ %5, %bb.j ], [ %12, %bb.m ], [ %12, %bb.n ]
+  %.pre-phi68 = phi double [ %.pre67, %.gd_update_scale.exit_crit_edge ], [ %5, %bb.j ], [ %9, %bb.m ], [ %9, %bb.n ]
+  %.pre-phi = phi double [ %.pre66, %.gd_update_scale.exit_crit_edge ], [ %3, %bb.j ], [ %8, %bb.m ], [ %8, %bb.n ]
+  %i.av = phi <2 x double> [ %i.af, %.gd_update_scale.exit_crit_edge ], [ %i.ac, %bb.j ], [ %i.at, %bb.m ], [ %i.aj, %bb.n ] ; 2 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %2, i64 168 ; 2 uses
-  %14 = getelementptr inbounds nuw i8, ptr %2, i64 176
-  %15 = fmul <2 x double> %13, %i.av              ; 2 uses
-  %16 = extractelement <2 x double> %15, i64 0
-  %17 = fptosi double %16 to i32                  ; 4 uses
-  %i.ax = extractelement <2 x double> %15, i64 1
-  %i.ay = fptosi double %i.ax to i32              ; 3 uses
-  %i.az = icmp sgt i32 %i.t, %17
+  %12 = extractelement <2 x double> %i.av, i64 0
+  %13 = fmul double %12, %.pre-phi
+  %14 = fptosi double %13 to i32                  ; 4 uses
+  %15 = getelementptr inbounds nuw i8, ptr %2, i64 176
+  %i.ax = extractelement <2 x double> %i.av, i64 1
+  %16 = fmul double %i.ax, %.pre-phi68
+  %i.ay = fptosi double %16 to i32                ; 3 uses
+  %i.az = icmp sgt i32 %i.t, %14
   br i1 %i.az, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %gd_update_scale.exit
-  %i.ba = sub i32 %i.t, %17
+  %i.ba = sub i32 %i.t, %14
   %i.bb = sdiv i32 %i.ba, 2
   br label %bb.p
 
@@ -291,15 +294,15 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   %i.bg = sitofp i32 %i.t to double
   %i.bh = sitofp i32 %i.v to double
   tail call void @cairo_rectangle(ptr noundef %1, double noundef 0.000000e+00, double noundef 0.000000e+00, double noundef %i.bg, double noundef %i.bh) #15
-  %i.bi = add i32 %.052, %17
+  %i.bi = add i32 %.052, %14
   %i.bj = sitofp i32 %i.bi to double
-  %i.bk = sub i32 0, %17
+  %i.bk = sub i32 0, %14
   %i.bl = sitofp i32 %i.bk to double
   %i.bm = sitofp i32 %i.ay to double
   tail call void @cairo_rectangle(ptr noundef %1, double noundef %i.bj, double noundef %.0, double noundef %i.bl, double noundef %i.bm) #15
   tail call void @cairo_fill(ptr noundef %1) #15
   %i.bn = load double, ptr %i.aw, align 8
-  %i.bo = load double, ptr %14, align 8
+  %i.bo = load double, ptr %15, align 8
   tail call void @cairo_scale(ptr noundef %1, double noundef %i.bn, double noundef %i.bo) #15
   %i.bp = load ptr, ptr %i.i, align 8
   %i.bq = sitofp i32 %.052 to double

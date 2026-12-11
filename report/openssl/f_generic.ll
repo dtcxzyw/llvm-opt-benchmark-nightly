@@ -204,19 +204,18 @@ bb.a:
   %i.ap = shl i64 %i.a, 1                         ; 2 uses
   %i.aq = load <2 x i64>, ptr %i.b, align 8, !tbaa !11
   %i.ar = load <2 x i64>, ptr %i.d, align 8, !tbaa !11
-  %i.as = shl <2 x i64> %i.aq, splat (i64 1)      ; 3 uses
+  %i.as = shl <2 x i64> %i.aq, splat (i64 1)      ; 2 uses
   %i.at = shl <2 x i64> %i.ar, splat (i64 1)      ; 2 uses
   %i.au = extractelement <2 x i64> %i.at, i64 1
   %i.av = lshr i64 %i.au, 56
   %i.aw = add nuw nsw i64 %i.ag, %i.av
   %i.ax = and <2 x i64> %i.at, splat (i64 72057594037927934)
   %i.ay = lshr <2 x i64> %i.as, splat (i64 56)
-  %2 = and <2 x i64> %i.as, splat (i64 72057594037927934)
-  %3 = shufflevector <2 x i64> %i.as, <2 x i64> poison, <2 x i32> <i32 poison, i32 0>
-  %4 = insertelement <2 x i64> %3, i64 %i.ap, i64 0
-  %5 = lshr <2 x i64> %4, splat (i64 56)
-  %6 = add nuw nsw <2 x i64> %i.ax, %i.ay         ; 2 uses
-  %7 = add nuw nsw <2 x i64> %2, %5               ; 2 uses
+  %2 = add nuw nsw <2 x i64> %i.ax, %i.ay         ; 3 uses
+  %3 = extractelement <2 x i64> %i.as, i64 0
+  %4 = and i64 %3, 72057594037927934
+  %5 = lshr i64 %i.ap, 56
+  %6 = add nuw nsw i64 %4, %5                     ; 2 uses
   %i.az = and i64 %i.ap, 72057594037927934
   %i.ba = add nuw nsw i64 %i.v, %i.az             ; 2 uses
   %i.bb = add nuw nsw i64 %i.aw, %i.ah            ; 2 uses
@@ -224,16 +223,17 @@ bb.a:
   %i.bd = add nuw nsw i64 %i.bc, %i.ao
   store i64 %i.bd, ptr %i.m, align 8, !tbaa !11
   %i.be = and i64 %i.bb, 72057594037927935
-  %i.bf = extractelement <2 x i64> %6, i64 1
+  %i.bf = extractelement <2 x i64> %2, i64 1
   %i.bg = lshr i64 %i.bf, 56
   %i.bh = add nuw nsw i64 %i.be, %i.bg
   store i64 %i.bh, ptr %i.i, align 16, !tbaa !11
-  %i.bi = and <2 x i64> %6, splat (i64 72057594037927935)
-  %i.bj = lshr <2 x i64> %7, splat (i64 56)
+  %i.bi = and <2 x i64> %2, splat (i64 72057594037927935)
+  %7 = shufflevector <2 x i64> %2, <2 x i64> poison, <2 x i32> <i32 poison, i32 0>
+  %8 = insertelement <2 x i64> %7, i64 %6, i64 0
+  %i.bj = lshr <2 x i64> %8, splat (i64 56)
   %i.bk = add nuw nsw <2 x i64> %i.bi, %i.bj
   store <2 x i64> %i.bk, ptr %i.e, align 16, !tbaa !11
-  %8 = extractelement <2 x i64> %7, i64 0
-  %i.bl = and i64 %8, 72057594037927935
+  %i.bl = and i64 %6, 72057594037927935
   %i.bm = lshr i64 %i.ba, 56
   %i.bn = add nuw nsw i64 %i.bm, %i.bl
   store i64 %i.bn, ptr %i.c, align 8, !tbaa !11
@@ -636,19 +636,18 @@ bb.a:
   %i.bb = add <2 x i64> %i.ay, splat (i64 144115188075855870)
   %i.bc = load <2 x i64>, ptr %i.h, align 8, !tbaa !11
   %i.bd = add <2 x i64> %i.ba, splat (i64 144115188075855870)
-  %i.be = sub <2 x i64> %i.bb, %i.az              ; 3 uses
+  %i.be = sub <2 x i64> %i.bb, %i.az              ; 2 uses
   %i.bf = sub <2 x i64> %i.bd, %i.bc              ; 2 uses
   %i.bg = extractelement <2 x i64> %i.bf, i64 1
   %i.bh = lshr i64 %i.bg, 56
   %i.bi = add nuw nsw i64 %i.ap, %i.bh
   %i.bj = and <2 x i64> %i.bf, splat (i64 72057594037927935)
   %i.bk = lshr <2 x i64> %i.be, splat (i64 56)
-  %3 = and <2 x i64> %i.be, splat (i64 72057594037927935)
-  %4 = shufflevector <2 x i64> %i.be, <2 x i64> poison, <2 x i32> <i32 poison, i32 0>
-  %5 = insertelement <2 x i64> %4, i64 %i.ax, i64 0
-  %6 = lshr <2 x i64> %5, splat (i64 56)
-  %7 = add nuw nsw <2 x i64> %i.bj, %i.bk         ; 2 uses
-  %8 = add nuw nsw <2 x i64> %3, %6               ; 2 uses
+  %3 = add nuw nsw <2 x i64> %i.bj, %i.bk         ; 3 uses
+  %4 = extractelement <2 x i64> %i.be, i64 0
+  %5 = and i64 %4, 72057594037927935
+  %6 = lshr i64 %i.ax, 56
+  %7 = add nuw nsw i64 %5, %6                     ; 2 uses
   %i.bl = and i64 %i.ax, 72057594037927935
   %i.bm = add nuw nsw i64 %i.af, %i.bl            ; 2 uses
   %i.bn = add nuw nsw i64 %i.bi, %i.ar            ; 2 uses
@@ -656,16 +655,17 @@ bb.a:
   %i.bp = add nuw nsw i64 %i.bo, %i.aw
   store i64 %i.bp, ptr %i.s, align 8, !tbaa !11
   %i.bq = and i64 %i.bn, 72057594037927935
-  %i.br = extractelement <2 x i64> %7, i64 1
+  %i.br = extractelement <2 x i64> %3, i64 1
   %i.bs = lshr i64 %i.br, 56
   %i.bt = add nuw nsw i64 %i.bq, %i.bs
   store i64 %i.bt, ptr %i.p, align 16, !tbaa !11
-  %i.bu = and <2 x i64> %7, splat (i64 72057594037927935)
-  %i.bv = lshr <2 x i64> %8, splat (i64 56)
+  %i.bu = and <2 x i64> %3, splat (i64 72057594037927935)
+  %8 = shufflevector <2 x i64> %3, <2 x i64> poison, <2 x i32> <i32 poison, i32 0>
+  %9 = insertelement <2 x i64> %8, i64 %7, i64 0
+  %i.bv = lshr <2 x i64> %9, splat (i64 56)
   %i.bw = add nuw nsw <2 x i64> %i.bu, %i.bv
   store <2 x i64> %i.bw, ptr %i.i, align 16, !tbaa !11
-  %9 = extractelement <2 x i64> %8, i64 0
-  %i.bx = and i64 %9, 72057594037927935
+  %i.bx = and i64 %7, 72057594037927935
   %i.by = lshr i64 %i.bm, 56
   %i.bz = add nuw nsw i64 %i.by, %i.bx
   store i64 %i.bz, ptr %i.f, align 8, !tbaa !11

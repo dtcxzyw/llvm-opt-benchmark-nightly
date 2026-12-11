@@ -204,54 +204,51 @@ define linkonce_odr noundef double @_ZN3g2o10BaseVertexILi2ENS_6Line2DEE11solveD
 bb.a:
   %2 = alloca %"class.Eigen::Matrix", align 16    ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 128
-  %.sroa.09.0.copyload = load ptr, ptr %i.a, align 16 ; 4 uses
-  %3 = load double, ptr %.sroa.09.0.copyload, align 8, !tbaa !54
-  %4 = fadd double %1, %3                         ; 4 uses
-  %i.b = getelementptr i8, ptr %.sroa.09.0.copyload, i64 8
-  %5 = fmul double %1, 0.000000e+00               ; 2 uses
-  %6 = load double, ptr %i.b, align 8, !tbaa !54
-  %7 = fadd double %5, %6                         ; 3 uses
-  %8 = getelementptr i8, ptr %.sroa.09.0.copyload, i64 16
-  %9 = load double, ptr %8, align 8, !tbaa !54
-  %10 = fadd double %5, %9                        ; 2 uses
-  %11 = getelementptr i8, ptr %.sroa.09.0.copyload, i64 24
-  %12 = load double, ptr %11, align 8, !tbaa !54
-  %13 = fadd double %1, %12                       ; 3 uses
-  %14 = fneg double %10
-  %15 = fmul double %7, %14
-  %i.c = tail call noundef double @llvm.fmuladd.f64(double %4, double %13, double %15) ; 3 uses
+  %.sroa.09.0.copyload = load ptr, ptr %i.a, align 16 ; 2 uses
+  %3 = load <2 x double>, ptr %.sroa.09.0.copyload, align 8, !tbaa !54
+  %4 = insertelement <2 x double> poison, double %1, i64 0 ; 2 uses
+  %i.b = getelementptr i8, ptr %.sroa.09.0.copyload, i64 16
+  %5 = shufflevector <2 x double> %4, <2 x double> poison, <2 x i32> zeroinitializer
+  %6 = fmul <2 x double> %5, <double 0.000000e+00, double 1.000000e+00> ; 2 uses
+  %7 = shufflevector <2 x double> %4, <2 x double> %6, <2 x i32> <i32 0, i32 2>
+  %8 = fadd <2 x double> %7, %3                   ; 3 uses
+  %9 = load <2 x double>, ptr %i.b, align 8, !tbaa !54
+  %10 = fadd <2 x double> %6, %9                  ; 5 uses
+  %11 = extractelement <2 x double> %10, i64 0
+  %12 = fneg double %11
+  %13 = extractelement <2 x double> %8, i64 1     ; 2 uses
+  %14 = fmul double %13, %12
+  %15 = extractelement <2 x double> %8, i64 0     ; 3 uses
+  %16 = extractelement <2 x double> %10, i64 1    ; 2 uses
+  %i.c = tail call noundef double @llvm.fmuladd.f64(double %15, double %16, double %14) ; 3 uses
   %i.d = fcmp uno double %i.c, 0.000000e+00
   %i.e = fcmp olt double %i.c, f0x3CB0000000000000
   %or.cond = or i1 %i.d, %i.e
   br i1 %or.cond, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %.sroa.8.16.vec.insert = insertelement <2 x double> poison, double %10, i64 0
-  %.sroa.8.24.vec.insert = insertelement <2 x double> %.sroa.8.16.vec.insert, double %13, i64 1 ; 3 uses
-  %.sroa.012.0.vec.insert = insertelement <2 x double> poison, double %4, i64 0
-  %.sroa.012.8.vec.insert = insertelement <2 x double> %.sroa.012.0.vec.insert, double %7, i64 1
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
-  %i.f = fcmp ugt double %4, 0.000000e+00
+  %i.f = fcmp ugt double %15, 0.000000e+00
   br i1 %i.f, label %.lr.ph.i.i.i.i.i.i.i.preheader.i.i.i.i.i.i, label %bb.c
 
 .lr.ph.i.i.i.i.i.i.i.preheader.i.i.i.i.i.i:       ; preds = %bb.b
-  %i.g = tail call double @sqrt(double noundef %4) #19, !noalias !77 ; 2 uses
+  %i.g = tail call double @sqrt(double noundef %15) #19, !noalias !77 ; 2 uses
   %.sroa.0.0.vec.insert = insertelement <2 x double> poison, double %i.g, i64 0
-  %i.h = fdiv double %7, %i.g                     ; 3 uses
+  %i.h = fdiv double %13, %i.g                    ; 3 uses
   %.sroa.0.8.vec.insert = insertelement <2 x double> %.sroa.0.0.vec.insert, double %i.h, i64 1 ; 2 uses
   %i.i = fmul double %i.h, %i.h
-  %i.j = fsub double %13, %i.i                    ; 2 uses
+  %i.j = fsub double %16, %i.i                    ; 2 uses
   %i.k = fcmp ugt double %i.j, 0.000000e+00
   br i1 %i.k, label %_ZN5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEELin1ELi1ELb0EEEEdVERKd.exit.1.i.i.i.i.i.i, label %bb.c
 
 _ZN5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEELin1ELi1ELb0EEEEdVERKd.exit.1.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i.i.i.i.preheader.i.i.i.i.i.i
   %i.l = tail call double @sqrt(double noundef %i.j) #19, !noalias !77
-  %.sroa.7.24.vec.insert = insertelement <2 x double> %.sroa.8.24.vec.insert, double %i.l, i64 1
+  %.sroa.7.24.vec.insert = insertelement <2 x double> %10, double %i.l, i64 1
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i.preheader.i.i.i.i.i.i, %_ZN5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEELin1ELi1ELb0EEEEdVERKd.exit.1.i.i.i.i.i.i, %bb.b
-  %.sroa.7.0 = phi <2 x double> [ %.sroa.7.24.vec.insert, %_ZN5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEELin1ELi1ELb0EEEEdVERKd.exit.1.i.i.i.i.i.i ], [ %.sroa.8.24.vec.insert, %.lr.ph.i.i.i.i.i.i.i.preheader.i.i.i.i.i.i ], [ %.sroa.8.24.vec.insert, %bb.b ]
-  %.sroa.0.0 = phi <2 x double> [ %.sroa.0.8.vec.insert, %_ZN5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEELin1ELi1ELb0EEEEdVERKd.exit.1.i.i.i.i.i.i ], [ %.sroa.0.8.vec.insert, %.lr.ph.i.i.i.i.i.i.i.preheader.i.i.i.i.i.i ], [ %.sroa.012.8.vec.insert, %bb.b ] ; 3 uses
+  %.sroa.7.0 = phi <2 x double> [ %.sroa.7.24.vec.insert, %_ZN5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEELin1ELi1ELb0EEEEdVERKd.exit.1.i.i.i.i.i.i ], [ %10, %.lr.ph.i.i.i.i.i.i.i.preheader.i.i.i.i.i.i ], [ %10, %bb.b ]
+  %.sroa.0.0 = phi <2 x double> [ %.sroa.0.8.vec.insert, %_ZN5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEELin1ELi1ELb0EEEEdVERKd.exit.1.i.i.i.i.i.i ], [ %.sroa.0.8.vec.insert, %.lr.ph.i.i.i.i.i.i.i.preheader.i.i.i.i.i.i ], [ %8, %bb.b ] ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 144
   %i.n = load <2 x double>, ptr %i.m, align 16, !tbaa !58 ; 2 uses
   %.sroa.0.0.vec.extract = extractelement <2 x double> %.sroa.0.0, i64 0

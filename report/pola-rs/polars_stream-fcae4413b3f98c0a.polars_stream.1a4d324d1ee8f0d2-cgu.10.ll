@@ -205,7 +205,7 @@ bb.a:
   %.sroa.17.i = alloca [48 x i8], align 8         ; 7 uses
   %.sroa.6.i.sroa.6 = alloca [48 x i8], align 8   ; 5 uses
   %i.cu = alloca [512 x i8], align 128            ; 5 uses
-  %i.cv = alloca [640 x i8], align 128            ; 16 uses
+  %i.cv = alloca [640 x i8], align 128            ; 15 uses
   %i.cw = alloca [24 x i8], align 8               ; 4 uses
   %i.cx = alloca [24 x i8], align 8               ; 6 uses
   %i.cy = alloca [512 x i8], align 128            ; 7 uses
@@ -608,6 +608,8 @@ bb.ag:                                            ; preds = %bb.ae, %bb.x
   %.sroa.02.0.ph.i = phi i64 [ %.pr.i.i, %bb.x ], [ %.pr57.i.i, %bb.ae ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ct), !dbg !132051, !noalias !131699
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.11, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.17.i, i64 48, i1 false), !dbg !132052, !noalias !131737
+  %7 = insertelement <2 x double> poison, double %.sroa.73.0.ph.i, i64 0
+  %8 = insertelement <2 x double> %7, double %.sroa.12.0.ph.i, i64 1
   br label %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread, !dbg !132053
 
 bb.ah:                                            ; preds = %bb.af, %_RNvNtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_join20estimate_cardinality.exit55._crit_edge.i.i
@@ -1010,8 +1012,8 @@ bb.bu:                                            ; preds = %_RNvXsl_NtNtCscgRAw
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bu), !dbg !132134, !noalias !131761
   %.sroa.0.0.copyload30.i.i = load ptr, ptr %i.bv, align 8, !dbg !132200, !noalias !131758 ; 2 uses
   %.sroa.8.0..sroa_idx32.i.i = getelementptr inbounds nuw i8, ptr %i.bv, i64 8, !dbg !132200
-  %.sroa.8.0.copyload33.i.i = load ptr, ptr %.sroa.8.0..sroa_idx32.i.i, align 8, !dbg !132200, !noalias !131758 ; 2 uses
   %.sroa.11.0..sroa_idx35.i.i = getelementptr inbounds nuw i8, ptr %i.bv, i64 16, !dbg !132200 ; 2 uses
+  %.sroa.8.0.copyload33.i.i = load ptr, ptr %.sroa.8.0..sroa_idx32.i.i, align 8, !dbg !132200, !noalias !131758 ; 2 uses
   %.sroa.13.0..sroa_idx41.i.i = getelementptr inbounds nuw i8, ptr %i.bv, i64 32, !dbg !132200
   %.sroa.15.0..sroa_idx47.i.i = getelementptr inbounds nuw i8, ptr %i.bv, i64 48, !dbg !132200
   %.sroa.15.0.copyload48.i.i = load ptr, ptr %.sroa.15.0..sroa_idx47.i.i, align 8, !dbg !132200, !noalias !131758
@@ -1049,10 +1051,10 @@ bb.bw:                                            ; preds = %bb.bv, %bb.bu
   %.sroa.05.0.copyload6.i = phi i64 [ 19, %bb.bv ], [ %i.kb, %bb.bu ] ; 4 uses
   %.val25.i.i = phi ptr [ %i.kd, %bb.bv ], [ %.sroa.11.0.copyload36.i.i, %bb.bu ] ; 3 uses
   %.val.i.i = phi ptr [ %i.kc, %bb.bv ], [ %.sroa.8.0.copyload33.i.i, %bb.bu ] ; 3 uses
-  %.sroa.6.i.sroa.0.0.copyload.in = ptrtoint ptr %.val.i.i to i64, !dbg !132203
-  %.sroa.6.i.sroa.0.0.copyload = bitcast i64 %.sroa.6.i.sroa.0.0.copyload.in to double, !dbg !132203
-  %.sroa.6.i.sroa.5.0.copyload.in = ptrtoint ptr %.val25.i.i to i64, !dbg !132203
-  %.sroa.6.i.sroa.5.0.copyload = bitcast i64 %.sroa.6.i.sroa.5.0.copyload.in to double, !dbg !132203
+  %9 = insertelement <2 x ptr> poison, ptr %.val.i.i, i64 0, !dbg !132203
+  %10 = insertelement <2 x ptr> %9, ptr %.val25.i.i, i64 1, !dbg !132203
+  %11 = ptrtoint <2 x ptr> %10 to <2 x i64>, !dbg !132203
+  %12 = bitcast <2 x i64> %11 to <2 x double>, !dbg !132203
   invoke void @_RNvMs7_NtCsidoPH4Qgqxm_12polars_async8executorNtB5_9TaskScope7destroy(ptr noundef nonnull align 8 %i.bz)
           to label %bb.by unwind label %bb.bx, !dbg !132205, !noalias !131759
 
@@ -1179,18 +1181,15 @@ common.resume:                                    ; preds = %bb.jr, %.body41.i, 
   resume { ptr, i32 } %common.resume.op, !dbg !132225
 
 _RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread: ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_join10BuildStateEBO_.exit.i, %bb.ag
-  %.sroa.10.0.ph = phi double [ %.sroa.12.0.ph.i, %bb.ag ], [ %.sroa.6.i.sroa.5.0.copyload, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_join10BuildStateEBO_.exit.i ]
-  %.sroa.8.0.ph = phi double [ %.sroa.73.0.ph.i, %bb.ag ], [ %.sroa.6.i.sroa.0.0.copyload, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_join10BuildStateEBO_.exit.i ]
   %.sroa.0.0.ph = phi i64 [ %.sroa.02.0.ph.i, %bb.ag ], [ %.sroa.05.0.copyload6.i, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_join10BuildStateEBO_.exit.i ]
+  %13 = phi <2 x double> [ %8, %bb.ag ], [ %12, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_join10BuildStateEBO_.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.17.i), !dbg !131952
   br label %bb.cq, !dbg !131953
 
 _RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit: ; preds = %_RNvMNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joinsNtB2_14BufferedStream8is_empty.exit.i, %bb.cn
   %.sroa.0.0.copyload = load i64, ptr %i.cv, align 128, !dbg !132226, !noalias !131737 ; 2 uses
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cv, i64 8, !dbg !132226
-  %.sroa.8.0.copyload = load double, ptr %.sroa.8.0..sroa_idx, align 8, !dbg !132226, !noalias !131737 ; 2 uses
-  %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cv, i64 16, !dbg !132226
-  %.sroa.10.0.copyload = load double, ptr %.sroa.10.0..sroa_idx, align 16, !dbg !132226, !noalias !131737 ; 2 uses
+  %14 = load <2 x double>, ptr %.sroa.8.0..sroa_idx, align 8, !dbg !132226, !noalias !131737 ; 2 uses
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cv, i64 24, !dbg !132226
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.11, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.11.0..sroa_idx, i64 48, i1 false), !dbg !132226, !noalias !131737
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cv, i64 72, !dbg !132226
@@ -1221,8 +1220,7 @@ thread-pre-split214:                              ; preds = %bb.ct, %bb.e
 
 bb.cq:                                            ; preds = %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit
   %.sroa.0.0204 = phi i64 [ %.sroa.0.0.ph, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread ], [ %.sroa.0.0.copyload, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit ]
-  %.sroa.8.0203 = phi double [ %.sroa.8.0.ph, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread ], [ %.sroa.8.0.copyload, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit ]
-  %.sroa.10.0202 = phi double [ %.sroa.10.0.ph, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread ], [ %.sroa.10.0.copyload, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit ]
+  %15 = phi <2 x double> [ %13, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread ], [ %14, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.03.sroa.10, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.11, i64 48, i1 false), !dbg !132233
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11), !dbg !132234
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12), !dbg !132234
@@ -1231,16 +1229,13 @@ bb.cq:                                            ; preds = %_RNvMs_NtNtNtCs2g09
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.4197.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.03.sroa.10, i64 48, i1 false), !dbg !132234
   store i64 %.sroa.0.0204, ptr %0, align 8, !dbg !132235
   %.sroa.2195.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !132235
-  store double %.sroa.8.0203, ptr %.sroa.2195.0..sroa_idx, align 8, !dbg !132235
-  %.sroa.3196.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !132235
-  store double %.sroa.10.0202, ptr %.sroa.3196.0..sroa_idx, align 8, !dbg !132235
+  store <2 x double> %15, ptr %.sroa.2195.0..sroa_idx, align 8, !dbg !132235
   br label %bb.cv, !dbg !132236
 
 bb.cr:                                            ; preds = %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread205, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit
   %.sroa.0.0213 = phi i64 [ undef, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread205 ], [ %.sroa.0.0.copyload, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit ] ; 2 uses
-  %.sroa.8.0212 = phi double [ undef, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread205 ], [ %.sroa.8.0.copyload, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit ] ; 2 uses
-  %.sroa.10.0211 = phi double [ undef, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread205 ], [ %.sroa.10.0.copyload, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit ] ; 2 uses
   %.sroa.12139.0210 = phi i64 [ -9223372036854775808, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread205 ], [ %.sroa.12139.0.copyload, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit ] ; 3 uses
+  %16 = phi <2 x double> [ undef, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit.thread205 ], [ %14, %_RNvMs_NtNtNtCs2g09Ig8GZd6_13polars_stream5nodes5joins9equi_joinNtB4_11SampleState23try_transition_to_build.exit ] ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.03.sroa.10, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.11, i64 48, i1 false), !dbg !132237
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(440) %.sroa.07.sroa.5, ptr noundef nonnull align 8 dereferenceable(440) %.sroa.12, i64 440, i1 false), !dbg !132237
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %.sroa.4, ptr noundef nonnull align 8 dereferenceable(120) %.sroa.17, i64 120, i1 false), !dbg !132237
@@ -1265,9 +1260,11 @@ bb.cu:                                            ; preds = %bb.cs
   %.sroa.512.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 128, !dbg !132239
   store i64 %.sroa.0.0213, ptr %.sroa.512.sroa.4.0..sroa_idx, align 128, !dbg !132239
   %.sroa.512.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 136, !dbg !132239
-  store double %.sroa.8.0212, ptr %.sroa.512.sroa.5.0..sroa_idx, align 8, !dbg !132239
+  %17 = extractelement <2 x double> %16, i64 0, !dbg !132239
+  store double %17, ptr %.sroa.512.sroa.5.0..sroa_idx, align 8, !dbg !132239
   %.sroa.512.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 144, !dbg !132239
-  store double %.sroa.10.0211, ptr %.sroa.512.sroa.6.0..sroa_idx, align 16, !dbg !132239
+  %18 = extractelement <2 x double> %16, i64 1, !dbg !132239
+  store double %18, ptr %.sroa.512.sroa.6.0..sroa_idx, align 16, !dbg !132239
   %.sroa.512.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 152, !dbg !132239
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.512.sroa.7.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.03.sroa.10, i64 48, i1 false), !dbg !132239
   %.sroa.512.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 200, !dbg !132239
@@ -1283,9 +1280,7 @@ thread-pre-split214.thread:                       ; preds = %bb.cs
   %.sroa.512.sroa.4.0..sroa_idx178 = getelementptr inbounds nuw i8, ptr %1, i64 128, !dbg !132239
   store i64 %.sroa.0.0213, ptr %.sroa.512.sroa.4.0..sroa_idx178, align 128, !dbg !132239
   %.sroa.512.sroa.5.0..sroa_idx180 = getelementptr inbounds nuw i8, ptr %1, i64 136, !dbg !132239
-  store double %.sroa.8.0212, ptr %.sroa.512.sroa.5.0..sroa_idx180, align 8, !dbg !132239
-  %.sroa.512.sroa.6.0..sroa_idx182 = getelementptr inbounds nuw i8, ptr %1, i64 144, !dbg !132239
-  store double %.sroa.10.0211, ptr %.sroa.512.sroa.6.0..sroa_idx182, align 16, !dbg !132239
+  store <2 x double> %16, ptr %.sroa.512.sroa.5.0..sroa_idx180, align 8, !dbg !132239
   %.sroa.512.sroa.7.0..sroa_idx184 = getelementptr inbounds nuw i8, ptr %1, i64 152, !dbg !132239
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.512.sroa.7.0..sroa_idx184, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.03.sroa.10, i64 48, i1 false), !dbg !132239
   %.sroa.512.sroa.8.0..sroa_idx185 = getelementptr inbounds nuw i8, ptr %1, i64 200, !dbg !132239

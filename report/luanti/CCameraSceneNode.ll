@@ -204,7 +204,9 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 288
   %i.d = load float, ptr %i.c, align 8, !tbaa !55 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 292
-  %1 = load <2 x float>, ptr %i.e, align 4, !tbaa !13 ; 7 uses
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 296
+  %2 = load float, ptr %i.e, align 4, !tbaa !56   ; 5 uses
+  %3 = load float, ptr %1, align 8, !tbaa !47     ; 5 uses
   %i.f = fpext float %i.b to double
   %i.g = fmul double %i.f, 5.000000e-01
   %i.h = tail call double @tan(double noundef %i.g) #26
@@ -216,8 +218,6 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %bb.a
-  %2 = extractelement <2 x float> %1, i64 0
-  %3 = extractelement <2 x float> %1, i64 1
   %i.j = fcmp une float %2, %3
   br i1 %i.j, label %_ZN4core8CMatrix4IfE37buildProjectionMatrixPerspectiveFovLHEffffb.exit, label %bb.d
 
@@ -245,14 +245,17 @@ _ZN4core8CMatrix4IfE37buildProjectionMatrixPerspectiveFovLHEffffb.exit: ; preds 
   store float 0.000000e+00, ptr %i.u, align 4, !tbaa !13
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 556
   store float 0.000000e+00, ptr %i.v, align 4, !tbaa !13
-  %4 = shufflevector <2 x float> %1, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %i.w = fsub <2 x float> %4, %1
-  %5 = fmul <2 x float> %1, <float 2.000000e+00, float 1.000000e+00>
-  %6 = shufflevector <2 x float> %5, <2 x float> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
-  %7 = fadd <2 x float> %6, %1
-  %8 = fmul <2 x float> %6, %1
-  %9 = shufflevector <2 x float> %7, <2 x float> %8, <2 x i32> <i32 0, i32 3>
-  %i.x = fdiv <2 x float> %9, %i.w                ; 2 uses
+  %4 = insertelement <2 x float> poison, float %3, i64 0
+  %5 = insertelement <2 x float> %4, float %2, i64 1
+  %6 = insertelement <2 x float> poison, float %2, i64 0
+  %7 = insertelement <2 x float> %6, float %3, i64 1
+  %i.w = fsub <2 x float> %5, %7
+  %8 = fadd float %2, %3
+  %9 = fmul float %2, 2.000000e+00
+  %10 = fmul float %9, %3
+  %11 = insertelement <2 x float> poison, float %8, i64 0
+  %12 = insertelement <2 x float> %11, float %10, i64 1
+  %i.x = fdiv <2 x float> %12, %i.w               ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 536
   %i.z = extractelement <2 x float> %i.x, i64 0
   store float %i.z, ptr %i.y, align 8, !tbaa !13
@@ -655,7 +658,9 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 284
   %i.c = load float, ptr %i.b, align 4, !tbaa !58
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 292
-  %2 = load <2 x float>, ptr %i.d, align 4, !tbaa !13 ; 7 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 296
+  %3 = load float, ptr %i.d, align 4, !tbaa !56   ; 5 uses
+  %4 = load float, ptr %2, align 8, !tbaa !47     ; 5 uses
   %i.e = fpext float %i.c to double
   %i.f = fmul double %i.e, 5.000000e-01
   %i.g = tail call double @tan(double noundef %i.f) #26
@@ -667,8 +672,6 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %bb.a
-  %3 = extractelement <2 x float> %2, i64 0
-  %4 = extractelement <2 x float> %2, i64 1
   %i.i = fcmp une float %3, %4
   br i1 %i.i, label %_ZN5scene16CCameraSceneNode27recalculateProjectionMatrixEv.exit, label %bb.d
 
@@ -696,14 +699,17 @@ _ZN5scene16CCameraSceneNode27recalculateProjectionMatrixEv.exit: ; preds = %bb.c
   store float 0.000000e+00, ptr %i.t, align 4, !tbaa !13
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 556
   store float 0.000000e+00, ptr %i.u, align 4, !tbaa !13
-  %5 = shufflevector <2 x float> %2, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %i.v = fsub <2 x float> %5, %2
-  %6 = fmul <2 x float> %2, <float 2.000000e+00, float 1.000000e+00>
-  %7 = shufflevector <2 x float> %6, <2 x float> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
-  %8 = fadd <2 x float> %7, %2
-  %9 = fmul <2 x float> %7, %2
-  %10 = shufflevector <2 x float> %8, <2 x float> %9, <2 x i32> <i32 0, i32 3>
-  %i.w = fdiv <2 x float> %10, %i.v               ; 2 uses
+  %5 = insertelement <2 x float> poison, float %4, i64 0
+  %6 = insertelement <2 x float> %5, float %3, i64 1
+  %7 = insertelement <2 x float> poison, float %3, i64 0
+  %8 = insertelement <2 x float> %7, float %4, i64 1
+  %i.v = fsub <2 x float> %6, %8
+  %9 = fadd float %3, %4
+  %10 = fmul float %3, 2.000000e+00
+  %11 = fmul float %10, %4
+  %12 = insertelement <2 x float> poison, float %9, i64 0
+  %13 = insertelement <2 x float> %12, float %11, i64 1
+  %i.w = fdiv <2 x float> %13, %i.v               ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 536
   %i.y = extractelement <2 x float> %i.w, i64 0
   store float %i.y, ptr %i.x, align 8, !tbaa !13
@@ -723,7 +729,9 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 288
   %i.c = load float, ptr %i.b, align 8, !tbaa !55 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 292
-  %2 = load <2 x float>, ptr %i.d, align 4, !tbaa !13 ; 7 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 296
+  %3 = load float, ptr %i.d, align 4, !tbaa !56   ; 5 uses
+  %4 = load float, ptr %2, align 8, !tbaa !47     ; 5 uses
   %i.e = fpext float %1 to double
   %i.f = fmul double %i.e, 5.000000e-01
   %i.g = tail call double @tan(double noundef %i.f) #26
@@ -735,8 +743,6 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %bb.a
-  %3 = extractelement <2 x float> %2, i64 0
-  %4 = extractelement <2 x float> %2, i64 1
   %i.i = fcmp une float %3, %4
   br i1 %i.i, label %_ZN5scene16CCameraSceneNode27recalculateProjectionMatrixEv.exit, label %bb.d
 
@@ -764,14 +770,17 @@ _ZN5scene16CCameraSceneNode27recalculateProjectionMatrixEv.exit: ; preds = %bb.c
   store float 0.000000e+00, ptr %i.t, align 4, !tbaa !13
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 556
   store float 0.000000e+00, ptr %i.u, align 4, !tbaa !13
-  %5 = shufflevector <2 x float> %2, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %i.v = fsub <2 x float> %5, %2
-  %6 = fmul <2 x float> %2, <float 2.000000e+00, float 1.000000e+00>
-  %7 = shufflevector <2 x float> %6, <2 x float> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
-  %8 = fadd <2 x float> %7, %2
-  %9 = fmul <2 x float> %7, %2
-  %10 = shufflevector <2 x float> %8, <2 x float> %9, <2 x i32> <i32 0, i32 3>
-  %i.w = fdiv <2 x float> %10, %i.v               ; 2 uses
+  %5 = insertelement <2 x float> poison, float %4, i64 0
+  %6 = insertelement <2 x float> %5, float %3, i64 1
+  %7 = insertelement <2 x float> poison, float %3, i64 0
+  %8 = insertelement <2 x float> %7, float %4, i64 1
+  %i.v = fsub <2 x float> %6, %8
+  %9 = fadd float %3, %4
+  %10 = fmul float %3, 2.000000e+00
+  %11 = fmul float %10, %4
+  %12 = insertelement <2 x float> poison, float %9, i64 0
+  %13 = insertelement <2 x float> %12, float %11, i64 1
+  %i.w = fdiv <2 x float> %13, %i.v               ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 536
   %i.y = extractelement <2 x float> %i.w, i64 0
   store float %i.y, ptr %i.x, align 8, !tbaa !13

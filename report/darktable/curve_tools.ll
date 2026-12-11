@@ -204,8 +204,6 @@ middle.block:                                     ; preds = %vector.body
   %i.be = fsub reassoc nsz arcp contract afn float %i.bd, %i.bb
   %i.bf = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %indvars.iv.next146.i
   %i.bg = load float, ptr %i.bf, align 4, !tbaa !12 ; 3 uses
-  %3 = fsub reassoc nsz arcp contract afn float %i.bg, %i.ba ; 2 uses
-  %4 = fdiv reassoc nsz arcp contract afn float %i.be, %3
   %i.bh = add nsw i64 %indvars.iv145.i, -1        ; 3 uses
   %i.bi = getelementptr inbounds [4 x i8], ptr %2, i64 %i.bh
   %i.bj = load float, ptr %i.bi, align 4, !tbaa !12
@@ -214,9 +212,7 @@ middle.block:                                     ; preds = %vector.body
   %i.bm = load float, ptr %i.bl, align 4, !tbaa !12 ; 2 uses
   %i.bn = fsub reassoc nsz arcp contract afn float %i.ba, %i.bm ; 2 uses
   %i.bo = fdiv reassoc nsz arcp contract afn float %i.bk, %i.bn
-  %5 = fsub reassoc nsz arcp contract afn float %4, %i.bo
   %i.bp = getelementptr inbounds nuw [4 x i8], ptr %i.l, i64 %indvars.iv145.i
-  store float %5, ptr %i.bp, align 4, !tbaa !12
   %i.bq = fpext reassoc nsz arcp contract afn float %i.bn to double
   %i.br = fmul reassoc nsz arcp contract afn double %i.bq, f0x3FC5555555555555
   %i.bs = fptrunc reassoc nsz arcp contract afn double %i.br to float
@@ -224,20 +220,25 @@ middle.block:                                     ; preds = %vector.body
   %i.bt = getelementptr i8, ptr %i.j, i64 %.idx.i
   %i.bu = getelementptr i8, ptr %i.bt, i64 8
   store float %i.bs, ptr %i.bu, align 4, !tbaa !12
-  %i.bv = fsub reassoc nsz arcp contract afn float %i.bg, %i.bm
-  %6 = fpext reassoc nsz arcp contract afn float %i.bv to double
-  %7 = fmul reassoc nsz arcp contract afn double %6, f0x3FD5555555555555
-  %8 = fptrunc reassoc nsz arcp contract afn double %7 to float
   %.idx152.i = mul nuw nsw i64 %indvars.iv145.i, 12
-  %9 = getelementptr inbounds nuw i8, ptr %i.j, i64 %.idx152.i
-  %10 = getelementptr inbounds nuw i8, ptr %9, i64 4
-  store float %8, ptr %10, align 4, !tbaa !12
-  %11 = fpext reassoc nsz arcp contract afn float %3 to double
-  %12 = fmul reassoc nsz arcp contract afn double %11, f0x3FC5555555555555
-  %13 = fptrunc reassoc nsz arcp contract afn double %12 to float
+  %3 = getelementptr inbounds nuw i8, ptr %i.j, i64 %.idx152.i
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
+  %i.bv = fsub reassoc nsz arcp contract afn float %i.bg, %i.ba ; 2 uses
+  %5 = fdiv reassoc nsz arcp contract afn float %i.be, %i.bv
+  %6 = fsub reassoc nsz arcp contract afn float %5, %i.bo
+  store float %6, ptr %i.bp, align 4, !tbaa !12
+  %7 = fsub reassoc nsz arcp contract afn float %i.bg, %i.bm
+  %8 = insertelement <2 x float> poison, float %7, i64 0
+  %9 = insertelement <2 x float> %8, float %i.bv, i64 1
+  %10 = fpext reassoc nsz arcp contract afn <2 x float> %9 to <2 x double>
+  %11 = fmul reassoc nsz arcp contract afn <2 x double> %10, <double f0x3FD5555555555555, double f0x3FC5555555555555>
+  %12 = fptrunc reassoc nsz arcp contract afn <2 x double> %11 to <2 x float> ; 2 uses
+  %13 = extractelement <2 x float> %12, i64 0
+  store float %13, ptr %4, align 4, !tbaa !12
   %.idx153.i = mul nuw nsw i64 %indvars.iv.next146.i, 12
   %i.bw = getelementptr inbounds nuw i8, ptr %i.j, i64 %.idx153.i
-  store float %13, ptr %i.bw, align 4, !tbaa !12
+  %14 = extractelement <2 x float> %12, i64 1
+  store float %14, ptr %i.bw, align 4, !tbaa !12
   %exitcond149.not.i = icmp eq i64 %indvars.iv.next146.i, %wide.trip.count.i
   br i1 %exitcond149.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !19
 

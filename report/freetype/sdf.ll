@@ -204,14 +204,14 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %5 = load i64, ptr %i.q, align 8, !tbaa !56     ; 6 uses
-  %6 = shl nsw i64 %5, 1
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 24
-  %8 = load i64, ptr %7, align 8, !tbaa !56       ; 6 uses
-  %.neg35 = mul i64 %8, -3
-  %9 = getelementptr inbounds nuw i8, ptr %4, i64 56 ; 2 uses
-  %i.r = load i64, ptr %9, align 8, !tbaa !56     ; 7 uses
-  %i.s = add i64 %6, 15
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 24
+  %6 = getelementptr inbounds nuw i8, ptr %4, i64 56
+  %7 = load i64, ptr %i.q, align 8, !tbaa !56     ; 6 uses
+  %8 = shl nsw i64 %7, 1
+  %9 = load i64, ptr %5, align 8, !tbaa !56       ; 6 uses
+  %.neg35 = mul i64 %9, -3
+  %i.r = load i64, ptr %6, align 8, !tbaa !56     ; 7 uses
+  %i.s = add i64 %8, 15
   %i.t = add i64 %i.s, %.neg35
   %i.u = add i64 %i.t, %i.r
   %i.v = icmp ult i64 %i.u, 31
@@ -232,7 +232,7 @@ bb.d:                                             ; preds = %bb.c
   %i.ad = load i64, ptr %i.ac, align 8, !tbaa !56 ; 3 uses
   %.neg37 = mul i64 %i.ad, -3
   %i.ae = shl nsw i64 %i.r, 1
-  %i.af = add i64 %5, 15
+  %i.af = add i64 %7, 15
   %i.ag = add i64 %i.af, %i.ae
   %i.ah = add i64 %i.ag, %.neg37
   %i.ai = icmp ult i64 %i.ah, 31
@@ -242,36 +242,35 @@ bb.e:                                             ; preds = %bb.d
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 96
   store i64 %i.l, ptr %i.aj, align 16, !tbaa !55
   %i.ak = add nsw i64 %i.k, %i.i
-  %10 = trunc i64 %i.ak to i32
   %i.al = add nsw i64 %i.w, %i.k
-  %11 = trunc i64 %i.al to i32                    ; 2 uses
-  %12 = add nsw i64 %i.w, %i.l
-  %13 = trunc i64 %12 to i32
-  %14 = add nsw i32 %13, %11
-  %15 = add nsw i32 %11, %10
-  %16 = add nsw i32 %15, %14
-  %17 = sdiv i32 %16, 8
-  %18 = sext i32 %17 to i64
-  store i64 %18, ptr %i.g, align 16, !tbaa !55
-  %19 = getelementptr inbounds nuw i8, ptr %4, i64 104
-  store i64 %i.r, ptr %19, align 8, !tbaa !56
-  %20 = add nsw i64 %8, %5
-  %i.am = trunc i64 %20 to i32
-  %21 = add nsw i64 %i.ad, %8
-  %i.an = trunc i64 %21 to i32                    ; 2 uses
-  %22 = add nsw i64 %i.ad, %i.r
-  %23 = trunc i64 %22 to i32
-  %i.ao = add nsw i32 %23, %i.an
-  %24 = add nsw i32 %i.an, %i.am
-  %25 = add nsw i32 %24, %i.ao
-  %26 = sdiv i32 %25, 8
-  %27 = sext i32 %26 to i64
-  store i64 %27, ptr %9, align 8, !tbaa !56
+  %10 = add nsw i64 %i.w, %i.l
+  %11 = getelementptr inbounds nuw i8, ptr %4, i64 104
+  store i64 %i.r, ptr %11, align 8, !tbaa !56
+  %12 = add nsw i64 %9, %7
+  %13 = add nsw i64 %i.ad, %9
+  %14 = add nsw i64 %i.ad, %i.r
+  %15 = trunc i64 %i.ak to i32
+  %16 = trunc i64 %i.al to i32
+  %17 = trunc i64 %10 to i32
+  %18 = shl i32 %16, 1
+  %op.rdx62 = add i32 %18, %15
+  %op.rdx63 = add i32 %op.rdx62, %17
+  %i.am = trunc i64 %12 to i32
+  %19 = trunc i64 %13 to i32
+  %i.an = trunc i64 %14 to i32
+  %20 = shl i32 %19, 1
+  %op.rdx = add i32 %20, %i.am
+  %i.ao = add i32 %op.rdx, %i.an
+  %21 = insertelement <2 x i32> poison, i32 %op.rdx63, i64 0
+  %22 = insertelement <2 x i32> %21, i32 %i.ao, i64 1
+  %23 = sdiv <2 x i32> %22, splat (i32 8)
+  %24 = sext <2 x i32> %23 to <2 x i64>
+  store <2 x i64> %24, ptr %i.g, align 16, !tbaa !77
   br label %bb.i
 
 bb.f:                                             ; preds = %._crit_edge, %bb.d, %bb.c, %bb.b
-  %i.ap = phi i64 [ %.pre56, %._crit_edge ], [ %8, %bb.d ], [ %8, %bb.c ], [ %8, %bb.b ] ; 2 uses
-  %i.aq = phi i64 [ %.pre54, %._crit_edge ], [ %5, %bb.d ], [ %5, %bb.c ], [ %5, %bb.b ]
+  %i.ap = phi i64 [ %.pre56, %._crit_edge ], [ %9, %bb.d ], [ %9, %bb.c ], [ %9, %bb.b ] ; 2 uses
+  %i.aq = phi i64 [ %.pre54, %._crit_edge ], [ %7, %bb.d ], [ %7, %bb.c ], [ %7, %bb.b ]
   %i.ar = phi i64 [ %.pre, %._crit_edge ], [ %i.r, %bb.d ], [ %i.r, %bb.c ], [ %i.r, %bb.b ] ; 2 uses
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 96
   store i64 %i.l, ptr %i.as, align 16, !tbaa !55

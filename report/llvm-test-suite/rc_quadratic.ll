@@ -205,18 +205,20 @@ bb.o:                                             ; preds = %._crit_edge151, %bb
 
 bb.p:                                             ; preds = %.lr.ph127, %bb.r
   %indvars.iv146 = phi i64 [ 0, %.lr.ph127 ], [ %indvars.iv.next147, %bb.r ] ; 4 uses
-  %.088123.a = phi double [ 0.000000e+00, %.lr.ph127 ], [ %.189, %bb.r ]
-  %.090122.a = phi double [ 0.000000e+00, %.lr.ph127 ], [ %.191, %bb.r ] ; 2 uses
+  %.088123.a = phi double [ 0.000000e+00, %.lr.ph127 ], [ %.189, %bb.r ] ; 3 uses
+  %.090122.a = phi double [ 0.000000e+00, %.lr.ph127 ], [ %.191, %bb.r ]
   %.092121.a = phi double [ 0.000000e+00, %.lr.ph127 ], [ %.193.a, %bb.r ] ; 2 uses
-  %3 = phi <2 x double> [ zeroinitializer, %.lr.ph127 ], [ %i.bx, %bb.r ] ; 2 uses
-  %i.bi = phi <2 x double> [ zeroinitializer, %.lr.ph127 ], [ %i.by, %bb.r ] ; 2 uses
+  %.092121 = phi double [ 0.000000e+00, %.lr.ph127 ], [ %.193, %bb.r ] ; 3 uses
+  %i.bi = phi <2 x double> [ zeroinitializer, %.lr.ph127 ], [ %i.bx, %bb.r ] ; 2 uses
   %i.bj = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv146
   %i.bk = load i32, ptr %i.bj, align 4, !tbaa !9
   %.not101 = icmp eq i32 %i.bk, 0
+  %3 = insertelement <2 x double> poison, double %.088123.a, i64 0
+  %4 = insertelement <2 x double> %3, double %.092121, i64 1
   br i1 %.not101, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
-  %i.bl = fadd double %.092121.a, 1.000000e+00
+  %i.bl = fadd double %.092121, 1.000000e+00      ; 2 uses
   %i.bm = getelementptr inbounds nuw [8 x i8], ptr %i.bg, i64 %indvars.iv146
   %i.bn = load double, ptr %i.bm, align 8, !tbaa !152 ; 4 uses
   %i.bo = fmul double %i.bn, %i.bn
@@ -224,38 +226,39 @@ bb.q:                                             ; preds = %bb.p
   %i.bq = insertelement <2 x double> %i.bp, double %i.bo, i64 1
   %i.br = fdiv <2 x double> splat (double 1.000000e+00), %i.bq ; 2 uses
   %i.bs = extractelement <2 x double> %i.br, i64 0
-  %i.bt = fadd double %.090122.a, %i.bs           ; 2 uses
+  %i.bt = fadd double %.092121.a, %i.bs           ; 2 uses
   %i.bu = getelementptr inbounds nuw [8 x i8], ptr %i.bh, i64 %indvars.iv146
   %i.bv = load double, ptr %i.bu, align 8, !tbaa !152 ; 2 uses
-  %4 = insertelement <2 x double> <double poison, double 1.000000e+00>, double %i.bn, i64 0
-  %5 = insertelement <2 x double> <double poison, double 1.000000e+00>, double %i.bv, i64 0
-  %6 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %4, <2 x double> %5, <2 x double> %i.bi)
-  %7 = shufflevector <2 x double> %i.br, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %i.bw = insertelement <2 x double> %7, double %i.bv, i64 1
-  %8 = fadd <2 x double> %3, %i.bw
+  %5 = tail call double @llvm.fmuladd.f64(double %i.bn, double %i.bv, double %.088123.a) ; 2 uses
+  %6 = shufflevector <2 x double> %i.br, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %7 = insertelement <2 x double> %6, double %i.bv, i64 1
+  %8 = fadd <2 x double> %i.bi, %7
+  %i.bw = insertelement <2 x double> poison, double %5, i64 0
+  %9 = insertelement <2 x double> %i.bw, double %i.bl, i64 1
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.p, %bb.q
-  %.193.a = phi double [ %.092121.a, %bb.p ], [ %i.bl, %bb.q ] ; 3 uses
-  %.191 = phi double [ %.090122.a, %bb.p ], [ %i.bt, %bb.q ] ; 3 uses
-  %.189 = phi double [ %.088123.a, %bb.p ], [ %i.bt, %bb.q ] ; 2 uses
-  %i.bx = phi <2 x double> [ %3, %bb.p ], [ %8, %bb.q ] ; 4 uses
-  %i.by = phi <2 x double> [ %i.bi, %bb.p ], [ %6, %bb.q ] ; 4 uses
+  %.193 = phi double [ %.092121, %bb.p ], [ %i.bl, %bb.q ] ; 3 uses
+  %.193.a = phi double [ %.092121.a, %bb.p ], [ %i.bt, %bb.q ] ; 3 uses
+  %.191 = phi double [ %.090122.a, %bb.p ], [ %i.bt, %bb.q ] ; 2 uses
+  %.189 = phi double [ %.088123.a, %bb.p ], [ %5, %bb.q ] ; 2 uses
+  %i.bx = phi <2 x double> [ %i.bi, %bb.p ], [ %8, %bb.q ] ; 4 uses
+  %i.by = phi <2 x double> [ %4, %bb.p ], [ %9, %bb.q ] ; 2 uses
   %indvars.iv.next147 = add nuw nsw i64 %indvars.iv146, 1 ; 2 uses
   %exitcond150.not = icmp eq i64 %indvars.iv.next147, %wide.trip.count149
   br i1 %exitcond150.not, label %._crit_edge128, label %bb.p, !llvm.loop !310
 
 ._crit_edge128:                                   ; preds = %bb.r
-  %i.bz = fneg double %.189                       ; 2 uses
-  %i.ca = fmul double %.191, %i.bz
+  %i.bz = fneg double %.191                       ; 2 uses
+  %i.ca = fmul double %.193.a, %i.bz
   %i.cb = extractelement <2 x double> %i.bx, i64 0
-  %i.cc = tail call double @llvm.fmuladd.f64(double %.193.a, double %i.cb, double %i.ca) ; 2 uses
+  %i.cc = tail call double @llvm.fmuladd.f64(double %.193, double %i.cb, double %i.ca) ; 2 uses
   %i.cd = tail call double @llvm.fabs.f64(double %i.cc)
   %i.ce = fcmp ogt double %i.cd, f0x3EB0C6F7A0B5ED8D
   br i1 %i.ce, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %._crit_edge128
-  %i.cf = fneg double %.191
+  %i.cf = fneg double %.193.a
   %i.cg = shufflevector <2 x double> %i.bx, <2 x double> %i.by, <2 x i32> <i32 1, i32 2>
   %i.ch = insertelement <2 x double> poison, double %i.cf, i64 0
   %i.ci = insertelement <2 x double> %i.ch, double %i.bz, i64 1
@@ -268,8 +271,7 @@ bb.s:                                             ; preds = %._crit_edge128
   br label %._crit_edge118.thread
 
 bb.t:                                             ; preds = %._crit_edge128
-  %9 = extractelement <2 x double> %i.by, i64 0
-  %i.co = fdiv double %9, %.193.a
+  %i.co = fdiv double %.189, %.193
   %i.cp = insertelement <2 x double> <double poison, double 0.000000e+00>, double %i.co, i64 0 ; 2 uses
   store <2 x double> %i.cp, ptr %i.q, align 8, !tbaa !152
   br label %._crit_edge118.thread

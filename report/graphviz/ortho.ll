@@ -204,18 +204,21 @@ sidePt.exit.i:                                    ; preds = %bb.av, %bb.au, %bb.
   %i.ho = getelementptr inbounds nuw i8, ptr %i.fw, i64 8 ; 2 uses
   %i.hp = load ptr, ptr %i.ho, align 8, !tbaa !149
   %.not101166.i = icmp eq ptr %i.hp, null
-  br i1 %.not101166.i, label %._crit_edge.i, label %.lr.ph.i166
+  br i1 %.not101166.i, label %._crit_edge.i, label %.lr.ph.i166.preheader
 
-.lr.ph.i166:                                      ; preds = %sidePt.exit.i, %bb.bl
-  %i.hq = phi ptr [ %i.kx, %bb.bl ], [ %i.ho, %sidePt.exit.i ] ; 3 uses
-  %.084176.i = phi ptr [ %.1.i, %bb.bl ], [ %i.fu, %sidePt.exit.i ] ; 6 uses
-  %.085175.i = phi ptr [ %i.kw, %bb.bl ], [ %i.fw, %sidePt.exit.i ] ; 7 uses
-  %.086174.i = phi ptr [ %.085175.i, %bb.bl ], [ %i.fu, %sidePt.exit.i ] ; 2 uses
-  %.188173.i = phi ptr [ %.2.i, %bb.bl ], [ %.087202.i, %sidePt.exit.i ] ; 5 uses
-  %.sroa.6.0172.i = phi double [ %.sroa.6.1.i, %bb.bl ], [ 0.000000e+00, %sidePt.exit.i ] ; 3 uses
-  %.sroa.011.0171.i = phi double [ %.sroa.011.1.i, %bb.bl ], [ 0.000000e+00, %sidePt.exit.i ] ; 3 uses
-  %.sroa.014.0169.i = phi double [ %.sroa.014.1.i, %bb.bl ], [ %.sroa.0.0.i.i, %sidePt.exit.i ] ; 6 uses
-  %.sroa.7.0167.i = phi double [ %.sroa.7.1.i, %bb.bl ], [ %.sroa.5.0.i.i, %sidePt.exit.i ] ; 6 uses
+.lr.ph.i166.preheader:                            ; preds = %sidePt.exit.i
+  %6 = insertelement <2 x double> poison, double %.sroa.0.0.i.i, i64 0
+  %7 = insertelement <2 x double> %6, double %.sroa.5.0.i.i, i64 1
+  br label %.lr.ph.i166
+
+.lr.ph.i166:                                      ; preds = %.lr.ph.i166.preheader, %bb.bl
+  %i.hq = phi ptr [ %i.kx, %bb.bl ], [ %i.ho, %.lr.ph.i166.preheader ] ; 3 uses
+  %.084176.i = phi ptr [ %.1.i, %bb.bl ], [ %i.fu, %.lr.ph.i166.preheader ] ; 6 uses
+  %.085175.i = phi ptr [ %i.kw, %bb.bl ], [ %i.fw, %.lr.ph.i166.preheader ] ; 7 uses
+  %.086174.i = phi ptr [ %.085175.i, %bb.bl ], [ %i.fu, %.lr.ph.i166.preheader ] ; 2 uses
+  %.188173.i = phi ptr [ %.2.i, %bb.bl ], [ %.087202.i, %.lr.ph.i166.preheader ] ; 5 uses
+  %8 = phi <2 x double> [ %21, %bb.bl ], [ %7, %.lr.ph.i166.preheader ] ; 8 uses
+  %9 = phi <2 x double> [ %22, %bb.bl ], [ zeroinitializer, %.lr.ph.i166.preheader ] ; 5 uses
   %i.hr = getelementptr inbounds nuw i8, ptr %.086174.i, i64 32
   %i.hs = load ptr, ptr %i.hr, align 8, !tbaa !40 ; 4 uses
   %i.ht = getelementptr inbounds nuw i8, ptr %.085175.i, i64 32 ; 2 uses
@@ -291,15 +294,18 @@ bb.bd:                                            ; preds = %bb.bb
   br i1 %i.iy, label %.thread144.i, label %.thread155.i
 
 .thread155.i:                                     ; preds = %.thread134.i
-  %i.jd = fcmp ogt double %.sroa.011.0171.i, %.sroa.014.0169.i
+  %10 = extractelement <2 x double> %8, i64 0
+  %11 = extractelement <2 x double> %9, i64 0
+  %i.jd = fcmp ogt double %11, %10
   %.110158.i = select i1 %i.jd, i32 4, i32 2
   %.193159.i = select i1 %i.ja, i32 0, i32 %.110158.i
   %.111.i = select i1 %i.jc, i32 4, i32 2
   br label %bb.bh
 
 .thread144.i:                                     ; preds = %.thread134.i
-  %6 = fcmp ogt double %.sroa.6.0172.i, %.sroa.7.0167.i
-  %.147.i = select i1 %6, i32 1, i32 3
+  %12 = fcmp ogt <2 x double> %9, %8
+  %13 = extractelement <2 x i1> %12, i64 1
+  %.147.i = select i1 %13, i32 1, i32 3
   %.092148.i = select i1 %i.ja, i32 0, i32 %.147.i
   %.109.i = select i1 %i.jc, i32 1, i32 3
   br label %bb.bf
@@ -314,8 +320,9 @@ bb.be:                                            ; preds = %bb.bc, %bb.ba
   %i.jj = fmul double %i.ji, 5.000000e-01
   %i.jk = load ptr, ptr %i.ax, align 8, !tbaa !149
   %i.jl = icmp eq ptr %.084176.i, %i.jk
-  %7 = fcmp ogt double %.sroa.6.0172.i, %.sroa.7.0167.i
-  %..i167 = select i1 %7, i32 1, i32 3
+  %14 = fcmp ogt <2 x double> %9, %8
+  %15 = extractelement <2 x i1> %14, i64 1
+  %..i167 = select i1 %15, i32 1, i32 3
   %.092.i = select i1 %i.jl, i32 0, i32 %..i167
   %i.jm = insertelement <2 x double> poison, double %.sroa.0.0.i116.ph.i, i64 0
   %i.jn = insertelement <2 x double> %i.jm, double %i.jj, i64 1
@@ -340,7 +347,9 @@ bb.bg:                                            ; preds = %bb.bd, %bb.ba
   %i.jw = load double, ptr %i.jv, align 8, !tbaa !32
   %i.jx = load ptr, ptr %i.ax, align 8, !tbaa !149
   %i.jy = icmp eq ptr %.084176.i, %i.jx
-  %i.jz = fcmp ogt double %.sroa.011.0171.i, %.sroa.014.0169.i
+  %16 = extractelement <2 x double> %8, i64 0
+  %17 = extractelement <2 x double> %9, i64 0
+  %i.jz = fcmp ogt double %17, %16
   %.110.i = select i1 %i.jz, i32 4, i32 2
   %.193.i = select i1 %i.jy, i32 0, i32 %.110.i
   %i.ka = insertelement <2 x double> poison, double %i.ju, i64 0
@@ -362,7 +371,7 @@ bb.bi:                                            ; preds = %bb.bh, %bb.bf
   %.097.in.i = phi ptr [ %i.ke, %bb.bh ], [ %i.jp, %bb.bf ]
   %.294.i = phi i32 [ %.193165.i, %bb.bh ], [ %.092154.i, %bb.bf ] ; 2 uses
   %.291.i = phi i32 [ %.190.i, %bb.bh ], [ %.089.i, %bb.bf ] ; 2 uses
-  %i.kg = phi <2 x double> [ %i.kc, %bb.bh ], [ %i.jo, %bb.bf ] ; 2 uses
+  %i.kg = phi <2 x double> [ %i.kc, %bb.bh ], [ %i.jo, %bb.bf ] ; 3 uses
   %i.kh = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 %.sink.i
   %.095.i = load double, ptr %i.kh, align 8, !tbaa !32 ; 3 uses
   %.097.i = load double, ptr %.097.in.i, align 8, !tbaa !32 ; 3 uses
@@ -396,18 +405,17 @@ setSeg.exit.i:                                    ; preds = %bb.bj, %bb.bi
   %.pre.pre188.i = load ptr, ptr %i.hq, align 8, !tbaa !149 ; 2 uses
   %i.ko = icmp eq ptr %.pre.pre188.i, %i.as
   %or.cond.i = select i1 %.not108.i, i1 %i.ko, i1 false
-  %8 = extractelement <2 x double> %i.kg, i64 0   ; 3 uses
-  %9 = extractelement <2 x double> %i.kg, i64 1   ; 3 uses
   br i1 %or.cond.i, label %bb.bk, label %bb.bl
 
 bb.bk:                                            ; preds = %setSeg.exit.i
   %i.kp = trunc nuw i8 %i.kn to i1                ; 3 uses
-  %10 = fcmp ogt double %.sroa.7.0167.i, %9
-  %.112.i = select i1 %10, i32 1, i32 3
+  %18 = fcmp ogt <2 x double> %8, %i.kg           ; 2 uses
+  %19 = extractelement <2 x i1> %18, i64 1
+  %.112.i = select i1 %19, i32 1, i32 3
   %i.kq = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 72 ; 2 uses
   %i.kr = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 80 ; 2 uses
-  %11 = fcmp ogt double %.sroa.014.0169.i, %8
-  %.113.i = select i1 %11, i32 4, i32 2
+  %20 = extractelement <2 x i1> %18, i64 0
+  %.113.i = select i1 %20, i32 4, i32 2
   %.1100.in.i = select i1 %i.kp, ptr %i.kr, ptr %i.kq
   %.196.in.i = select i1 %i.kp, ptr %i.kq, ptr %i.kr
   %.5.i = select i1 %i.kp, i32 %.112.i, i32 %.113.i
@@ -431,12 +439,10 @@ bb.bk:                                            ; preds = %setSeg.exit.i
 
 bb.bl:                                            ; preds = %setSeg.exit.i, %bb.bk, %bb.ay
   %i.kw = phi ptr [ %i.ih, %bb.ay ], [ %.pre.pre.i, %bb.bk ], [ %.pre.pre188.i, %setSeg.exit.i ] ; 2 uses
-  %.sroa.7.1.i = phi double [ %.sroa.7.0167.i, %bb.ay ], [ %9, %bb.bk ], [ %9, %setSeg.exit.i ]
-  %.sroa.014.1.i = phi double [ %.sroa.014.0169.i, %bb.ay ], [ %8, %bb.bk ], [ %8, %setSeg.exit.i ]
-  %.sroa.011.1.i = phi double [ %.sroa.011.0171.i, %bb.ay ], [ %.sroa.014.0169.i, %bb.bk ], [ %.sroa.014.0169.i, %setSeg.exit.i ]
-  %.sroa.6.1.i = phi double [ %.sroa.6.0172.i, %bb.ay ], [ %.sroa.7.0167.i, %bb.bk ], [ %.sroa.7.0167.i, %setSeg.exit.i ]
   %.2.i = phi ptr [ %.188173.i, %bb.ay ], [ %.0.i.i, %bb.bk ], [ %.0.i.i, %setSeg.exit.i ]
   %.1.i = phi ptr [ %.084176.i, %bb.ay ], [ %.085175.i, %bb.bk ], [ %.085175.i, %setSeg.exit.i ]
+  %21 = phi <2 x double> [ %8, %bb.ay ], [ %i.kg, %bb.bk ], [ %i.kg, %setSeg.exit.i ]
+  %22 = phi <2 x double> [ %9, %bb.ay ], [ %8, %bb.bk ], [ %8, %setSeg.exit.i ]
   %i.kx = getelementptr inbounds nuw i8, ptr %i.kw, i64 8 ; 2 uses
   %i.ky = load ptr, ptr %i.kx, align 8, !tbaa !149
   %.not101.i = icmp eq ptr %i.ky, null

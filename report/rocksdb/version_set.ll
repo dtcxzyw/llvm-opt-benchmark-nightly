@@ -205,14 +205,19 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
 bb.d:                                             ; preds = %._crit_edge
   %i.bh = uitofp i64 %i.bg to double
   %i.bi = uitofp i64 %i.b to double
-  %1 = fdiv double %i.bh, %i.bi                   ; 2 uses
-  %2 = uitofp i64 %i.h to double                  ; 2 uses
-  %3 = fdiv double f0x43F0000000000000, %2
-  %4 = fcmp ult double %1, %3
-  br i1 %4, label %bb.e, label %._crit_edge.thread
+  %1 = uitofp i64 %i.h to double                  ; 2 uses
+  %2 = insertelement <2 x double> <double poison, double f0x43F0000000000000>, double %i.bh, i64 0
+  %3 = insertelement <2 x double> poison, double %i.bi, i64 0
+  %4 = insertelement <2 x double> %3, double %1, i64 1
+  %5 = fdiv <2 x double> %2, %4                   ; 3 uses
+  %shift = shufflevector <2 x double> %5, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %6 = fcmp ult <2 x double> %5, %shift
+  %7 = extractelement <2 x i1> %6, i64 0
+  br i1 %7, label %bb.e, label %._crit_edge.thread
 
 bb.e:                                             ; preds = %bb.d
-  %i.bj = fmul double %1, %2
+  %8 = extractelement <2 x double> %5, i64 0
+  %i.bj = fmul double %8, %1
   %i.bk = fptoui double %i.bj to i64
   br label %._crit_edge.thread
 
@@ -615,28 +620,32 @@ bb.b:                                             ; preds = %.lr.ph40, %._crit_e
 .lr.ph:                                           ; preds = %bb.b, %bb.e
   %.134 = phi i32 [ %.3.ph, %bb.e ], [ %.02437, %bb.b ] ; 4 uses
   %.sroa.027.033 = phi ptr [ %i.au, %bb.e ], [ %i.u, %bb.b ] ; 2 uses
-  %i.y = load ptr, ptr %.sroa.027.033, align 8, !tbaa !353 ; 4 uses
+  %i.y = load ptr, ptr %.sroa.027.033, align 8, !tbaa !353 ; 5 uses
   %i.z = tail call noundef zeroext i1 @_ZN7rocksdb7Version27MaybeInitializeFileMetaDataERKNS_11ReadOptionsEPNS_12FileMetaDataE(ptr noundef nonnull align 16 dereferenceable(5369) %0, ptr noundef nonnull align 8 dereferenceable(192) %1, ptr noundef %i.y)
   br i1 %i.z, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %.lr.ph
-  %2 = getelementptr inbounds nuw i8, ptr %i.y, <4 x i64> <i64 24, i64 152, i64 160, i64 136>
+  %2 = getelementptr inbounds nuw i8, ptr %i.y, i64 24
+  %3 = getelementptr inbounds nuw i8, ptr %i.y, i64 152
   %i.aa = getelementptr inbounds nuw i8, ptr %i.y, i64 136
   %i.ab = getelementptr inbounds nuw i8, ptr %i.y, i64 144
-  %3 = tail call <4 x i64> @llvm.masked.gather.v4i64.v4p0(<4 x ptr> align 8 %2, <4 x i1> splat (i1 true), <4 x i64> poison), !tbaa !539
-  %4 = load <4 x i64>, ptr %i.aa, align 8, !tbaa !539
-  %i.ac = load i64, ptr %i.ab, align 8, !tbaa !1049
-  %5 = shufflevector <4 x i64> %4, <4 x i64> <i64 0, i64 0, i64 0, i64 poison>, <4 x i32> <i32 4, i32 5, i32 6, i32 1>
-  %6 = sub <4 x i64> %3, %5                       ; 2 uses
+  %4 = load i64, ptr %2, align 8, !tbaa !537
+  %5 = load <2 x i64>, ptr %3, align 8, !tbaa !539
+  %i.ac = load i64, ptr %i.aa, align 8, !tbaa !1051
+  %6 = load i64, ptr %i.ab, align 8, !tbaa !1049  ; 2 uses
+  %7 = sub i64 %i.ac, %6                          ; 2 uses
   %i.ad = load <4 x i64>, ptr %i.e, align 8, !tbaa !539
-  %i.ae = add <4 x i64> %i.ad, %6
+  %8 = insertelement <4 x i64> poison, i64 %4, i64 0
+  %9 = shufflevector <2 x i64> %5, <2 x i64> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %10 = shufflevector <4 x i64> %8, <4 x i64> %9, <4 x i32> <i32 0, i32 4, i32 5, i32 poison>
+  %11 = insertelement <4 x i64> %10, i64 %7, i64 3
+  %i.ae = add <4 x i64> %i.ad, %11
   store <4 x i64> %i.ae, ptr %i.e, align 8, !tbaa !539
   %i.af = load <4 x i64>, ptr %i.f, align 8, !tbaa !539
-  %7 = shufflevector <4 x i64> %6, <4 x i64> <i64 poison, i64 poison, i64 poison, i64 1>, <4 x i32> <i32 poison, i32 3, i32 poison, i32 7>
-  %i.ag = insertelement <4 x i64> poison, i64 %i.ac, i64 0
-  %8 = shufflevector <4 x i64> %i.ag, <4 x i64> poison, <4 x i32> <i32 0, i32 poison, i32 0, i32 poison>
-  %9 = shufflevector <4 x i64> %8, <4 x i64> %7, <4 x i32> <i32 0, i32 5, i32 2, i32 7>
-  %i.ah = add <4 x i64> %i.af, %9
+  %i.ag = insertelement <4 x i64> <i64 poison, i64 poison, i64 poison, i64 1>, i64 %6, i64 0
+  %12 = insertelement <4 x i64> %i.ag, i64 %7, i64 1
+  %13 = shufflevector <4 x i64> %12, <4 x i64> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 3>
+  %i.ah = add <4 x i64> %i.af, %13
   store <4 x i64> %i.ah, ptr %i.f, align 8, !tbaa !539
   %i.ai = load ptr, ptr %i.g, align 16, !tbaa !515
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 64

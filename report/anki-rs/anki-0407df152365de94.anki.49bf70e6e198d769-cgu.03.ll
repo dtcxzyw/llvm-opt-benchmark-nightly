@@ -204,11 +204,11 @@ bb.a:
   %i.e = alloca [72 x i8], align 8                ; 8 uses
   %.sroa.5.i.i.sroa.8 = alloca [40 x i8], align 8 ; 6 uses
   %i.f = alloca [64 x i8], align 8                ; 10 uses
-  %i.g = alloca [64 x i8], align 8                ; 8 uses
+  %i.g = alloca [64 x i8], align 8                ; 7 uses
   %i.h = alloca [24 x i8], align 8                ; 14 uses
   %i.i = alloca [16 x i8], align 8                ; 5 uses
   %i.j = alloca [48 x i8], align 8                ; 8 uses
-  %i.k = alloca [64 x i8], align 8                ; 9 uses
+  %i.k = alloca [64 x i8], align 8                ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !4546
   store i64 0, ptr %i.h, align 8, !noalias !4546
   %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8 ; 2 uses
@@ -236,9 +236,7 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %.sroa.10.0..sroa_idx9 = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  %.sroa.10.0.copyload10 = load ptr, ptr %.sroa.10.0..sroa_idx9, align 8
-  %.sroa.14.0..sroa_idx14 = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  %.sroa.14.0.copyload15 = load ptr, ptr %.sroa.14.0..sroa_idx14, align 8
+  %1 = load <2 x ptr>, ptr %.sroa.10.0..sroa_idx9, align 8
   %.sroa.16.0..sroa_idx19 = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.9.i.i.i.sroa.4, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.16.0..sroa_idx19, i64 40, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !4546
@@ -282,8 +280,8 @@ bb.g:                                             ; preds = %bb.c
   %i.t = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %.sroa.5.i.i.sroa.0.0.copyload = load i64, ptr %i.t, align 8, !noalias !4547 ; 2 uses
   %.sroa.5.i.i.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  %.sroa.5.i.i.sroa.6.0.copyload = load ptr, ptr %.sroa.5.i.i.sroa.6.0..sroa_idx, align 8, !noalias !4547 ; 2 uses
   %.sroa.5.i.i.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 24
+  %.sroa.5.i.i.sroa.6.0.copyload = load ptr, ptr %.sroa.5.i.i.sroa.6.0..sroa_idx, align 8, !noalias !4547 ; 2 uses
   %.sroa.5.i.i.sroa.7.0.copyload = load ptr, ptr %.sroa.5.i.i.sroa.7.0..sroa_idx, align 8, !noalias !4547 ; 2 uses
   %.sroa.5.i.i.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.5.i.i.sroa.8, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.5.i.i.sroa.8.0..sroa_idx, i64 40, i1 false), !noalias !4547
@@ -333,8 +331,8 @@ bb.k:                                             ; preds = %bb.i
 
 bb.l:                                             ; preds = %.noexc.i.i.i
   %.sroa.218.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %.sroa.218.0.copyload.i.i.i.i = load ptr, ptr %.sroa.218.0..sroa_idx.i.i.i.i, align 8, !noalias !4552
   %.sroa.319.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  %.sroa.218.0.copyload.i.i.i.i = load ptr, ptr %.sroa.218.0..sroa_idx.i.i.i.i, align 8, !noalias !4552
   %.sroa.9.i.i.i.sroa.0.0.copyload = load ptr, ptr %.sroa.319.0..sroa_idx.i.i.i.i, align 8, !noalias !4549
   %.sroa.9.i.i.i.sroa.4.0..sroa.319.0..sroa_idx.i.i.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.9.i.i.i.sroa.4, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.9.i.i.i.sroa.4.0..sroa.319.0..sroa_idx.i.i.i.i.sroa_idx, i64 40, i1 false)
@@ -369,8 +367,8 @@ bb.o:                                             ; preds = %bb.m
   br i1 %.not.i38.i.i.i, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %.noexc39.i.i.i
-  %.sroa.10.0.copyload12 = load ptr, ptr %i.ad, align 8, !noalias !4557
   %.sroa.14.0..sroa_idx16 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  %.sroa.10.0.copyload12 = load ptr, ptr %i.ad, align 8, !noalias !4557
   %.sroa.14.0.copyload17 = load ptr, ptr %.sroa.14.0..sroa_idx16, align 8, !noalias !4557
   %.sroa.16.0..sroa_idx20 = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.9.i.i.i.sroa.4, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.16.0..sroa_idx20, i64 40, i1 false)
@@ -493,18 +491,17 @@ bb.ac:                                            ; preds = %.body.i
   call void @"_ZN77_$LT$alloc..raw_vec..RawVec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hd53fd36962195c26E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.h), !noalias !4546
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !4546
   %.not = icmp eq i64 %.sroa.0.1, -9223372036854775783
+  %2 = insertelement <2 x ptr> poison, ptr %.sroa.10.1, i64 0
+  %3 = insertelement <2 x ptr> %2, ptr %.sroa.14.1, i64 1
   br i1 %.not, label %bb.ae, label %bb.ad
 
 bb.ad:                                            ; preds = %"_ZN8rusqlite6pragma38_$LT$impl$u20$rusqlite..Connection$GT$18pragma_query_value17hf10329973cd08a99E.exit.thread", %"_ZN8rusqlite6pragma38_$LT$impl$u20$rusqlite..Connection$GT$18pragma_query_value17hf10329973cd08a99E.exit"
   %.sroa.0.434 = phi i64 [ %i.m, %"_ZN8rusqlite6pragma38_$LT$impl$u20$rusqlite..Connection$GT$18pragma_query_value17hf10329973cd08a99E.exit.thread" ], [ %.sroa.0.1, %"_ZN8rusqlite6pragma38_$LT$impl$u20$rusqlite..Connection$GT$18pragma_query_value17hf10329973cd08a99E.exit" ]
-  %.sroa.14.433 = phi ptr [ %.sroa.14.0.copyload15, %"_ZN8rusqlite6pragma38_$LT$impl$u20$rusqlite..Connection$GT$18pragma_query_value17hf10329973cd08a99E.exit.thread" ], [ %.sroa.14.1, %"_ZN8rusqlite6pragma38_$LT$impl$u20$rusqlite..Connection$GT$18pragma_query_value17hf10329973cd08a99E.exit" ]
-  %.sroa.10.432 = phi ptr [ %.sroa.10.0.copyload10, %"_ZN8rusqlite6pragma38_$LT$impl$u20$rusqlite..Connection$GT$18pragma_query_value17hf10329973cd08a99E.exit.thread" ], [ %.sroa.10.1, %"_ZN8rusqlite6pragma38_$LT$impl$u20$rusqlite..Connection$GT$18pragma_query_value17hf10329973cd08a99E.exit" ]
+  %4 = phi <2 x ptr> [ %1, %"_ZN8rusqlite6pragma38_$LT$impl$u20$rusqlite..Connection$GT$18pragma_query_value17hf10329973cd08a99E.exit.thread" ], [ %3, %"_ZN8rusqlite6pragma38_$LT$impl$u20$rusqlite..Connection$GT$18pragma_query_value17hf10329973cd08a99E.exit" ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   store i64 %.sroa.0.434, ptr %i.k, align 8
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store ptr %.sroa.10.432, ptr %.sroa.10.0..sroa_idx, align 8
-  %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  store ptr %.sroa.14.433, ptr %.sroa.14.0..sroa_idx, align 8
+  store <2 x ptr> %4, ptr %.sroa.10.0..sroa_idx, align 8
   %.sroa.16.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.16.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.9.i.i.i.sroa.4, i64 40, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)

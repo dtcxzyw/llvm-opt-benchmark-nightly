@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
   %i.ba = load ptr, ptr %i.j, align 8, !tbaa !105
   %i.bb = getelementptr inbounds nuw [8 x i8], ptr %i.ba, i64 %indvars.iv
   %i.bc = getelementptr inbounds nuw [8 x i8], ptr %i.bb, i64 %i.au
-  %i.bd = load i64, ptr %i.bc, align 4, !tbaa !109 ; 2 uses
+  %i.bd = load i64, ptr %i.bc, align 4, !tbaa !109 ; 3 uses
   store i64 %i.bd, ptr %2, align 8, !tbaa !109
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #37
   store float f0x7F7FFFFF, ptr %i.a, align 4, !tbaa !109
@@ -219,7 +219,11 @@ bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #37
   store <2 x float> zeroinitializer, ptr %3, align 8, !tbaa !109
   %i.bh = trunc nuw nsw i64 %indvars.iv to i32
-  %5 = bitcast i64 %i.bd to <2 x float>           ; 3 uses
+  %5 = lshr i64 %i.bd, 32
+  %6 = trunc i64 %i.bd to i32
+  %7 = bitcast i32 %6 to float                    ; 2 uses
+  %8 = trunc nuw i64 %5 to i32
+  %9 = bitcast i32 %8 to float                    ; 2 uses
   %i.bi = invoke noundef zeroext i1 @_ZN2cv18ChessBoardDetector15NeighborsFinder18findCornerNeighborEiiRKNS_6Point_IfEERffRiS7_RS3_(ptr noundef nonnull align 8 dereferenceable(304) %1, i32 noundef %i.aq, i32 noundef %i.bh, ptr noundef nonnull align 4 dereferenceable(8) %2, ptr noundef nonnull align 4 dereferenceable(4) %i.a, float noundef %i.bg, ptr noundef nonnull align 4 dereferenceable(4) %i.b, ptr noundef nonnull align 4 dereferenceable(4) %i.c, ptr noundef nonnull align 4 dereferenceable(8) %3)
           to label %bb.j unwind label %bb.k
 
@@ -270,10 +274,8 @@ bb.o:                                             ; preds = %bb.m
 bb.p:                                             ; preds = %bb.o
   %.val43 = load float, ptr %4, align 8, !tbaa !175
   %.val44 = load float, ptr %i.k, align 4
-  %6 = extractelement <2 x float> %5, i64 0
-  %i.bu = fcmp une float %.val43, %6
-  %7 = extractelement <2 x float> %5, i64 1
-  %i.bv = fcmp une float %.val44, %7
+  %i.bu = fcmp une float %.val43, %7
+  %i.bv = fcmp une float %.val44, %9
   %i.bw = select i1 %i.bu, i1 true, i1 %i.bv
   br i1 %i.bw, label %bb.r, label %bb.q
 
@@ -286,7 +288,9 @@ bb.q:                                             ; preds = %bb.p
   %i.cc = getelementptr inbounds [8 x i8], ptr %i.ca, i64 %i.cb
   %i.cd = load ptr, ptr %i.cc, align 8, !tbaa !108 ; 2 uses
   %i.ce = load <2 x float>, ptr %3, align 8, !tbaa !109
-  %i.cf = fadd <2 x float> %i.ce, %5
+  %10 = insertelement <2 x float> poison, float %7, i64 0
+  %11 = insertelement <2 x float> %10, float %9, i64 1
+  %i.cf = fadd <2 x float> %i.ce, %11
   %i.cg = fmul <2 x float> %i.cf, splat (float 5.000000e-01)
   store <2 x float> %i.cg, ptr %i.cd, align 8, !tbaa !109
   %i.ch = load i32, ptr %i.ao, align 8, !tbaa !174
@@ -689,12 +693,11 @@ _ZN7cvflann21computeDistanceRaportINS_9L2_SimpleIfEEEENT_10ResultTypeERKNS_6Matr
 
 _ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us.loopexit: ; preds = %_ZN7cvflann21computeDistanceRaportINS_9L2_SimpleIfEEEENT_10ResultTypeERKNS_6MatrixINS3_11ElementTypeEEEPS6_PiSB_iiRKS3_.exit.us.us
   %i.fr = sitofp i32 %i.cf to float
-  %14 = insertelement <2 x float> poison, float %i.fr, i64 0
-  %15 = insertelement <2 x float> %14, float %i.fn, i64 1
   br label %_ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us
 
 _ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us: ; preds = %_ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us.loopexit, %_ZN7cvflann14StartStopTimer5startEv.exit.preheader.us
-  %16 = phi <2 x float> [ zeroinitializer, %_ZN7cvflann14StartStopTimer5startEv.exit.preheader.us ], [ %15, %_ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us.loopexit ]
+  %.154.lcssa.us = phi float [ 0.000000e+00, %_ZN7cvflann14StartStopTimer5startEv.exit.preheader.us ], [ %i.fr, %_ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us.loopexit ]
+  %.1.lcssa.us = phi float [ 0.000000e+00, %_ZN7cvflann14StartStopTimer5startEv.exit.preheader.us ], [ %i.fn, %_ZN7cvflann14StartStopTimer5startEv.exit._crit_edge.split.us.us.loopexit ]
   %i.fs = invoke noundef i64 @_ZN2cv12getTickCountEv()
           to label %.noexc82.us unwind label %.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -784,8 +787,9 @@ _ZN7cvflann21computeDistanceRaportINS_9L2_SimpleIfEEEENT_10ResultTypeERKNS_6Matr
 
 .split.us:                                        ; preds = %_ZN7cvflann14StartStopTimer4stopEv.exit, %_ZN7cvflann14StartStopTimer4stopEv.exit.us
   %.us-phi146 = phi double [ %i.fy, %_ZN7cvflann14StartStopTimer4stopEv.exit.us ], [ %i.gj, %_ZN7cvflann14StartStopTimer4stopEv.exit ]
+  %.us-phi147 = phi float [ %.154.lcssa.us, %_ZN7cvflann14StartStopTimer4stopEv.exit.us ], [ 0.000000e+00, %_ZN7cvflann14StartStopTimer4stopEv.exit ]
+  %.us-phi148 = phi float [ %.1.lcssa.us, %_ZN7cvflann14StartStopTimer4stopEv.exit.us ], [ 0.000000e+00, %_ZN7cvflann14StartStopTimer4stopEv.exit ]
   %.us-phi149 = phi i32 [ %i.au, %_ZN7cvflann14StartStopTimer4stopEv.exit.us ], [ %i.ga, %_ZN7cvflann14StartStopTimer4stopEv.exit ]
-  %17 = phi <2 x float> [ %16, %_ZN7cvflann14StartStopTimer4stopEv.exit.us ], [ zeroinitializer, %_ZN7cvflann14StartStopTimer4stopEv.exit ]
   %i.hb = uitofp nneg i32 %.us-phi149 to double
   %i.hc = fdiv double %.us-phi146, %i.hb
   %i.hd = fptrunc double %i.hc to float
@@ -793,9 +797,11 @@ _ZN7cvflann21computeDistanceRaportINS_9L2_SimpleIfEEEENT_10ResultTypeERKNS_6Matr
   %i.he = load i64, ptr %2, align 8, !tbaa !160   ; 2 uses
   %i.hf = mul i64 %i.he, %i.c
   %i.hg = uitofp i64 %i.hf to float
+  %14 = insertelement <2 x float> poison, float %.us-phi147, i64 0
+  %15 = insertelement <2 x float> %14, float %.us-phi148, i64 1
   %i.hh = insertelement <2 x float> poison, float %i.hg, i64 0
   %i.hi = shufflevector <2 x float> %i.hh, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.hj = fdiv <2 x float> %17, %i.hi             ; 2 uses
+  %i.hj = fdiv <2 x float> %15, %i.hi             ; 2 uses
   %i.hk = extractelement <2 x float> %i.hj, i64 1 ; 2 uses
   store float %i.hk, ptr %7, align 4, !tbaa !109
   %i.hl = extractelement <2 x float> %i.hj, i64 0 ; 2 uses

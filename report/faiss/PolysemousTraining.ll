@@ -204,7 +204,7 @@ bb.a:
   %.02215.i = phi ptr [ %.val4, %.lr.ph.i.lr.ph.i ], [ %i.di, %bb.i ] ; 3 uses
   %.02314.i = phi double [ 0.000000e+00, %.lr.ph.i.lr.ph.i ], [ %.1.i, %bb.i ]
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %indvars.iv.i
-  %i.o = load i32, ptr %i.n, align 4, !tbaa !18   ; 4 uses
+  %i.o = load i32, ptr %i.n, align 4, !tbaa !18   ; 6 uses
   %i.p = icmp eq i64 %indvars.iv.i, %i.k
   %i.q = icmp eq i64 %indvars.iv.i, %i.j
   %i.r = trunc nuw nsw i64 %indvars.iv.i to i32
@@ -212,7 +212,7 @@ bb.a:
   %i.t = select i1 %i.p, i32 %spec.select13.i, i32 %i.s
   %i.u = sext i32 %i.t to i64
   %i.v = getelementptr inbounds [4 x i8], ptr %1, i64 %i.u
-  %i.w = load i32, ptr %i.v, align 4, !tbaa !18   ; 4 uses
+  %i.w = load i32, ptr %i.v, align 4, !tbaa !18   ; 6 uses
   %i.x = xor i32 %i.w, %i.i
   %i.y = xor i32 %i.o, %i.f
   %i.z = insertelement <2 x i32> poison, i32 %i.x, i64 0
@@ -225,10 +225,10 @@ bb.a:
   %i.ag = insertelement <2 x i32> %i.af, i32 %i.ae, i64 1
   %i.ah = sext <2 x i32> %i.ag to <2 x i64>
   %i.ai = tail call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %i.ah) ; 2 uses
-  %4 = insertelement <2 x i32> poison, i32 %i.o, i64 0
-  %5 = insertelement <2 x i32> %4, i32 %i.w, i64 1 ; 3 uses
-  %6 = shufflevector <2 x i64> %i.ac, <2 x i64> %i.ai, <2 x i32> <i32 0, i32 2>
-  %7 = shufflevector <2 x i64> %i.ac, <2 x i64> %i.ai, <2 x i32> <i32 1, i32 3>
+  %4 = shufflevector <2 x i64> %i.ac, <2 x i64> %i.ai, <2 x i32> <i32 0, i32 2>
+  %5 = shufflevector <2 x i64> %i.ac, <2 x i64> %i.ai, <2 x i32> <i32 1, i32 3>
+  %6 = insertelement <2 x i32> poison, i32 %i.o, i64 0
+  %7 = insertelement <2 x i32> %6, i32 %i.w, i64 1
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.e, %.lr.ph.i.i
@@ -247,15 +247,16 @@ bb.b:                                             ; preds = %bb.e, %.lr.ph.i.i
   %i.as = load i32, ptr %i.ar, align 4, !tbaa !18 ; 2 uses
   %i.at = getelementptr inbounds [4 x i8], ptr %.0462.i.i, i64 %i.d
   %i.au = load float, ptr %i.at, align 4, !tbaa !87
-  %8 = insertelement <2 x i32> poison, i32 %i.ak, i64 0
-  %i.av = insertelement <2 x i32> %8, i32 %i.as, i64 1
-  %9 = xor <2 x i32> %i.av, %5
-  %i.aw = sext <2 x i32> %9 to <2 x i64>
+  %8 = xor i32 %i.as, %i.w
+  %9 = xor i32 %i.ak, %i.o
+  %i.av = insertelement <2 x i32> poison, i32 %9, i64 0
+  %10 = insertelement <2 x i32> %i.av, i32 %8, i64 1
+  %i.aw = sext <2 x i32> %10 to <2 x i64>
   %i.ax = tail call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %i.aw) ; 3 uses
   %i.ay = getelementptr inbounds [4 x i8], ptr %.0462.i.i, i64 %i.g
   %i.az = load float, ptr %i.ay, align 4, !tbaa !87
   %i.ba = shufflevector <2 x i64> %i.ax, <2 x i64> poison, <2 x i32> <i32 1, i32 1>
-  %i.bb = icmp samesign ult <2 x i64> %i.ba, %6
+  %i.bb = icmp samesign ult <2 x i64> %i.ba, %4
   %i.bc = insertelement <2 x float> poison, float %i.au, i64 0
   %i.bd = insertelement <2 x float> %i.bc, float %i.az, i64 1
   %i.be = fpext <2 x float> %i.bd to <2 x double> ; 2 uses
@@ -263,7 +264,7 @@ bb.b:                                             ; preds = %bb.e, %.lr.ph.i.i
   %i.bg = select <2 x i1> %i.bb, <2 x double> %i.bf, <2 x double> zeroinitializer ; 2 uses
   %i.bh = fsub <2 x double> %i.bg, %i.be
   %i.bi = shufflevector <2 x i64> %i.ax, <2 x i64> poison, <2 x i32> zeroinitializer
-  %i.bj = icmp samesign ult <2 x i64> %i.bi, %7
+  %i.bj = icmp samesign ult <2 x i64> %i.bi, %5
   %i.bk = select <2 x i1> %i.bj, <2 x double> %i.bh, <2 x double> %i.bg ; 2 uses
   %i.bl = extractelement <2 x double> %i.bk, i64 0
   %i.bm = fadd double %.0471.i.i, %i.bl
@@ -289,7 +290,7 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i
   %i.bw = fadd double %.0231.i.i.i, %i.bv
   %i.bx = insertelement <2 x i32> poison, i32 %i.bs, i64 0
   %i.by = shufflevector <2 x i32> %i.bx, <2 x i32> poison, <2 x i32> zeroinitializer
-  %i.bz = xor <2 x i32> %i.by, %5
+  %i.bz = xor <2 x i32> %i.by, %7
   %i.ca = sext <2 x i32> %i.bz to <2 x i64>
   %i.cb = tail call range(i64 0, 65) <2 x i64> @llvm.ctpop.v2i64(<2 x i64> %i.ca)
   %i.cc = icmp samesign ult <2 x i64> %i.ax, %i.cb ; 2 uses
@@ -323,7 +324,9 @@ _ZNK5faiss12_GLOBAL__N_114Score3ComputerIfdE14update_i_crossEPKiiiiiPKf.exit.i: 
   br i1 %.not.i, label %bb.i, label %.lr.ph7.split.us.preheader.i.i
 
 .lr.ph7.split.us.preheader.i.i:                   ; preds = %_ZNK5faiss12_GLOBAL__N_114Score3ComputerIfdE14update_i_crossEPKiiiiiPKf.exit.i
-  %i.cj = sext <2 x i32> %5 to <2 x i64>          ; 2 uses
+  %11 = insertelement <2 x i32> poison, i32 %i.o, i64 0
+  %12 = insertelement <2 x i32> %11, i32 %i.w, i64 1
+  %i.cj = sext <2 x i32> %12 to <2 x i64>         ; 2 uses
   br label %.lr.ph7.split.us.i.i
 
 .lr.ph7.split.us.i.i:                             ; preds = %..loopexit_crit_edge.us.i.i, %.lr.ph7.split.us.preheader.i.i

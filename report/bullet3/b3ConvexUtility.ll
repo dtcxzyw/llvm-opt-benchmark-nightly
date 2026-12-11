@@ -205,7 +205,6 @@ bb.b:                                             ; preds = %bb.a
   %i.j = fneg float %i.b
   %i.k = fmul float %i.i, %i.j
   %i.l = fmul float %i.f, %i.i
-  %5 = insertelement <2 x float> <float poison, float 0.000000e+00>, float %i.l, i64 0
   br label %_Z13b3PlaneSpace1I9b3Vector3EvRKT_RS1_S4_.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -219,12 +218,12 @@ bb.c:                                             ; preds = %bb.a
   %i.s = fneg float %i.o
   %i.t = fmul float %i.r, %i.s
   %i.u = fmul float %i.m, %i.r
-  %6 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %i.t, i64 1
   br label %_Z13b3PlaneSpace1I9b3Vector3EvRKT_RS1_S4_.exit
 
 _Z13b3PlaneSpace1I9b3Vector3EvRKT_RS1_S4_.exit:   ; preds = %bb.b, %bb.c
+  %.sroa.093.0 = phi float [ 0.000000e+00, %bb.b ], [ %i.t, %bb.c ] ; 3 uses
   %.sroa.8.0 = phi float [ %i.k, %bb.b ], [ %i.u, %bb.c ] ; 3 uses
-  %7 = phi <2 x float> [ %5, %bb.b ], [ %6, %bb.c ] ; 5 uses
+  %.sroa.14.0 = phi float [ %i.l, %bb.b ], [ 0.000000e+00, %bb.c ] ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 5 uses
   %i.w = load i32, ptr %i.v, align 4, !tbaa !57   ; 3 uses
   %i.x = icmp slt i32 %i.w, 2
@@ -233,10 +232,12 @@ _Z13b3PlaneSpace1I9b3Vector3EvRKT_RS1_S4_.exit:   ; preds = %bb.b, %bb.c
 .lr.ph:                                           ; preds = %_Z13b3PlaneSpace1I9b3Vector3EvRKT_RS1_S4_.exit
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %.pre127 = load ptr, ptr %i.y, align 8, !tbaa !56
-  %i.z = shufflevector <2 x float> %7, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.aa = insertelement <2 x float> poison, float %.sroa.8.0, i64 0
+  %5 = insertelement <2 x float> poison, float %.sroa.14.0, i64 0 ; 2 uses
+  %i.z = shufflevector <2 x float> %5, <2 x float> poison, <2 x i32> zeroinitializer
+  %i.aa = insertelement <2 x float> poison, float %.sroa.093.0, i64 0
   %i.ab = shufflevector <2 x float> %i.aa, <2 x float> poison, <2 x i32> zeroinitializer
-  %8 = shufflevector <2 x float> %7, <2 x float> poison, <2 x i32> <i32 1, i32 1>
+  %6 = insertelement <2 x float> poison, float %.sroa.8.0, i64 0
+  %7 = shufflevector <2 x float> %6, <2 x float> poison, <2 x i32> zeroinitializer
   br label %bb.e
 
 .preheader:                                       ; preds = %_Z13b3PlaneSpace1I9b3Vector3EvRKT_RS1_S4_.exit
@@ -274,8 +275,9 @@ bb.d:                                             ; preds = %.lr.ph113, %bb.d
 
 scalar.ph.preheader:                              ; preds = %vector.body, %vector.memcheck, %.lr.ph106
   %indvars.iv118.ph = phi i64 [ 1, %vector.memcheck ], [ 1, %.lr.ph106 ], [ %i.az, %vector.body ]
+  %8 = insertelement <2 x float> %5, float %.sroa.093.0, i64 1
   %i.ap = insertelement <4 x float> poison, float %.sroa.8.0, i64 2
-  %i.aq = shufflevector <2 x float> %7, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %i.aq = shufflevector <2 x float> %8, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   br label %scalar.ph
 
 vector.memcheck:                                  ; preds = %.lr.ph106
@@ -304,10 +306,12 @@ vector.ph:                                        ; preds = %vector.memcheck
   %broadcast.splat = shufflevector <3 x float> %i.am, <3 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splat157 = shufflevector <3 x float> %i.am, <3 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1>
   %broadcast.splat159 = shufflevector <3 x float> %i.am, <3 x float> poison, <4 x i32> <i32 2, i32 2, i32 2, i32 2>
-  %broadcast.splat161 = shufflevector <2 x float> %7, <2 x float> poison, <4 x i32> zeroinitializer ; 2 uses
+  %broadcast.splatinsert160 = insertelement <4 x float> poison, float %.sroa.14.0, i64 0
+  %broadcast.splat161 = shufflevector <4 x float> %broadcast.splatinsert160, <4 x float> poison, <4 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert162 = insertelement <4 x float> poison, float %.sroa.8.0, i64 0
   %broadcast.splat163 = shufflevector <4 x float> %broadcast.splatinsert162, <4 x float> poison, <4 x i32> zeroinitializer ; 2 uses
-  %broadcast.splat165 = shufflevector <2 x float> %7, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 2 uses
+  %broadcast.splatinsert164 = insertelement <4 x float> poison, float %.sroa.093.0, i64 0
+  %broadcast.splat165 = shufflevector <4 x float> %broadcast.splatinsert164, <4 x float> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -400,9 +404,9 @@ bb.e:                                             ; preds = %.lr.ph, %bb.g
   %i.eb = load <2 x float>, ptr %i.dw, align 16, !tbaa !43 ; 2 uses
   %i.ec = load <2 x float>, ptr %i.dv, align 16, !tbaa !43 ; 2 uses
   %i.ed = shufflevector <2 x float> %i.eb, <2 x float> %i.ec, <2 x i32> <i32 1, i32 3>
-  %i.ee = fmul <2 x float> %i.ab, %i.ed
+  %i.ee = fmul <2 x float> %7, %i.ed
   %i.ef = shufflevector <2 x float> %i.eb, <2 x float> %i.ec, <2 x i32> <i32 0, i32 2>
-  %i.eg = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ef, <2 x float> %8, <2 x float> %i.ee)
+  %i.eg = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ef, <2 x float> %i.ab, <2 x float> %i.ee)
   %i.eh = insertelement <2 x float> poison, float %i.dy, i64 0
   %i.ei = insertelement <2 x float> %i.eh, float %i.ea, i64 1
   %i.ej = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ei, <2 x float> %i.z, <2 x float> %i.eg) ; 2 uses

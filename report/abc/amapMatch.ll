@@ -204,29 +204,32 @@ Amap_CutCompareArea.exit:                         ; preds = %bb.aa, %bb.y, %bb.w
   br i1 %i.he, label %bb.e, label %._crit_edge.loopexit, !llvm.loop !61
 
 ._crit_edge.loopexit:                             ; preds = %.loopexit
-  %7 = load <2 x float>, ptr %.094.sroa.gep103, align 8
-  %8 = load <2 x float>, ptr %.094.sroa.gep104, align 8 ; 2 uses
-  %.pre155 = load float, ptr %.094.sroa.gep100, align 8, !tbaa !68 ; 2 uses
+  %.pre153 = load float, ptr %.094.sroa.gep103, align 8, !tbaa !67
+  %.pre154 = load float, ptr %.094.sroa.gep104, align 8, !tbaa !67
+  %.pre155 = load float, ptr %.094.sroa.gep100, align 8, !tbaa !68
   %.pre156 = load float, ptr %.094.sroa.gep101, align 8, !tbaa !68
-  %i.hf = insertelement <2 x float> %8, float %.pre155, i64 1
-  %i.hg = insertelement <2 x float> %7, float %.pre155, i64 1
-  %i.hh = insertelement <2 x float> %8, float %.pre156, i64 1
-  %9 = fsub <2 x float> %i.hg, %i.hh
+  %i.hf = insertelement <2 x float> poison, float %.pre155, i64 0
+  %i.hg = insertelement <2 x float> %i.hf, float %.pre153, i64 1
+  %i.hh = insertelement <2 x float> poison, float %.pre156, i64 0
+  %7 = insertelement <2 x float> %i.hh, float %.pre154, i64 1
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.d
-  %i.hi = phi <2 x float> [ %i.hf, %._crit_edge.loopexit ], [ zeroinitializer, %bb.d ]
-  %i.hj = phi <2 x float> [ %9, %._crit_edge.loopexit ], [ zeroinitializer, %bb.d ] ; 3 uses
+  %i.hi = phi <2 x float> [ %i.hg, %._crit_edge.loopexit ], [ zeroinitializer, %bb.d ] ; 2 uses
+  %i.hj = phi <2 x float> [ %7, %._crit_edge.loopexit ], [ zeroinitializer, %bb.d ] ; 2 uses
+  %8 = fsub <2 x float> %i.hi, %i.hj              ; 3 uses
   %i.hk = load ptr, ptr %0, align 8, !tbaa !54
   %i.hl = getelementptr inbounds nuw i8, ptr %i.hk, i64 28
   %i.hm = load float, ptr %i.hl, align 4, !tbaa !75
-  %i.hn = fcmp olt <2 x float> %i.hj, zeroinitializer
-  %i.ho = fneg <2 x float> %i.hj
-  %i.hp = select <2 x i1> %i.hn, <2 x float> %i.ho, <2 x float> %i.hj ; 2 uses
-  %i.hq = extractelement <2 x float> %i.hp, i64 1
+  %i.hn = fcmp olt <2 x float> %8, zeroinitializer
+  %i.ho = fneg <2 x float> %8
+  %i.hp = select <2 x i1> %i.hn, <2 x float> %i.ho, <2 x float> %8 ; 2 uses
+  %i.hq = extractelement <2 x float> %i.hp, i64 0
   %i.hr = fmul float %i.hm, %i.hq
-  %i.hs = insertelement <2 x float> %i.hp, float %i.hr, i64 1
-  %i.ht = fdiv <2 x float> %i.hs, %i.hi           ; 2 uses
+  %9 = shufflevector <2 x float> %i.hp, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %i.hs = insertelement <2 x float> %9, float %i.hr, i64 1
+  %10 = shufflevector <2 x float> %i.hi, <2 x float> %i.hj, <2 x i32> <i32 3, i32 0>
+  %i.ht = fdiv <2 x float> %i.hs, %10             ; 2 uses
   %i.hu = extractelement <2 x float> %i.ht, i64 0
   %i.hv = extractelement <2 x float> %i.ht, i64 1
   %i.hw = fcmp ult float %i.hu, %i.hv             ; 2 uses

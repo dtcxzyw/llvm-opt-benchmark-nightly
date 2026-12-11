@@ -202,14 +202,17 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 
 bb.e:                                             ; preds = %bb.d
   %i.o = uitofp nneg i64 %.243 to double
-  %2 = fdiv double %i.o, 1.000000e+06
-  %3 = uitofp nneg i64 %.2 to double
-  %4 = fdiv double %3, 1.000000e+06
+  %2 = uitofp nneg i64 %.2 to double
+  %3 = insertelement <2 x double> poison, double %i.o, i64 0
+  %4 = insertelement <2 x double> %3, double %2, i64 1
+  %5 = fdiv <2 x double> %4, splat (double 1.000000e+06) ; 2 uses
   %i.p = uitofp nneg i64 %.138 to double
   %i.q = uitofp i32 %.1 to double
   %i.r = fmul nnan double %i.q, 1.000000e+06
   %i.s = fdiv double %i.p, %i.r
-  %i.t = tail call i32 (i32, ptr, ...) @mdprintf(i32 noundef %0, ptr noundef nonnull @.str.27, double noundef %2, double noundef %4, double noundef %i.s) #12 ; 0 uses
+  %6 = extractelement <2 x double> %5, i64 0
+  %7 = extractelement <2 x double> %5, i64 1
+  %i.t = tail call i32 (i32, ptr, ...) @mdprintf(i32 noundef %0, ptr noundef nonnull @.str.27, double noundef %6, double noundef %7, double noundef %i.s) #12 ; 0 uses
   %.not49 = icmp eq i32 %.136, 0
   br i1 %.not49, label %bb.g, label %bb.f
 

@@ -205,13 +205,16 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.i.i53.i.i: ; pred
   br i1 %i.hq, label %.lr.ph.i.i57.i.i, label %.loopexit89.i.i54.i.i
 
 .lr.ph.i.i57.i.i:                                 ; preds = %.preheader90.i.i56.i.i
-  %i.hr = load <2 x i64>, ptr %i.go, align 8, !tbaa !133, !alias.scope !694 ; 3 uses
-  %14 = extractelement <2 x i64> %i.hr, i64 0
-  %15 = bitcast i64 %14 to <2 x i32>
-  %16 = sitofp <2 x i32> %15 to <2 x double>      ; 3 uses
+  %i.hr = load <2 x i64>, ptr %i.go, align 8, !tbaa !133, !alias.scope !694 ; 4 uses
+  %14 = bitcast <2 x i64> %i.hr to <4 x i32>
+  %.sroa.0.0.extract.trunc.i.i.i60.i.i = extractelement <4 x i32> %14, i64 0
+  %15 = sitofp i32 %.sroa.0.0.extract.trunc.i.i.i60.i.i to double ; 2 uses
+  %16 = bitcast <2 x i64> %i.hr to <4 x i32>
+  %.sroa.3.0.extract.trunc.i.i.i62.i.i = extractelement <4 x i32> %16, i64 1
+  %17 = sitofp i32 %.sroa.3.0.extract.trunc.i.i.i62.i.i to double ; 2 uses
   %i.hs = extractelement <2 x i64> %i.hr, i64 1
-  %17 = extractelement <2 x double> %16, i64 0
-  %18 = extractelement <2 x double> %16, i64 1
+  %18 = insertelement <2 x double> poison, double %15, i64 0
+  %19 = insertelement <2 x double> %18, double %17, i64 1
   br label %bb.ah
 
 .preheader88.i.i83.i.i:                           ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.i.i53.i.i
@@ -252,7 +255,7 @@ bb.ak:                                            ; preds = %bb.ah
   call void @llvm.lifetime.start.p0(ptr nonnull %8), !noalias !697
   %i.ih = fdiv double 1.000000e+00, %i.hv         ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #25, !noalias !697
-  %i.ii = fmul double %i.ih, %17                  ; 4 uses
+  %i.ii = fmul double %i.ih, %15                  ; 4 uses
   %i.ij = fcmp uno double %i.ii, 0.000000e+00
   %i.ik = fcmp olt double %i.ii, f0xC1E0000000000000
   %or.cond.i.i.i64.i.i = or i1 %i.ij, %i.ik
@@ -263,7 +266,7 @@ bb.ak:                                            ; preds = %bb.ah
 bb.al:                                            ; preds = %bb.ak
   %i.im = fptosi double %i.ii to i32              ; 2 uses
   store i32 %i.im, ptr %8, align 16, !tbaa !276, !noalias !697
-  %i.in = fmul double %i.ih, %18                  ; 5 uses
+  %i.in = fmul double %i.ih, %17                  ; 5 uses
   store double %i.in, ptr %i.b, align 8, !tbaa !278, !noalias !697
   %i.io = fcmp uno double %i.in, 0.000000e+00
   %i.ip = fcmp olt double %i.in, f0xC1E0000000000000
@@ -274,14 +277,13 @@ bb.al:                                            ; preds = %bb.ak
 
 bb.am:                                            ; preds = %bb.al
   %i.ir = fptosi double %i.in to i32              ; 3 uses
-  %19 = sitofp i32 %i.im to double
-  %20 = sitofp i32 %i.ir to double
-  %21 = insertelement <2 x double> poison, double %19, i64 0
-  %22 = insertelement <2 x double> %21, double %20, i64 1
+  %20 = insertelement <2 x i32> poison, i32 %i.im, i64 0
+  %21 = insertelement <2 x i32> %20, i32 %i.ir, i64 1
+  %22 = sitofp <2 x i32> %21 to <2 x double>
   %i.is = fneg <2 x double> %22
   %i.it = insertelement <2 x double> poison, double %i.ih, i64 0
   %i.iu = shufflevector <2 x double> %i.it, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.iv = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %16, <2 x double> %i.iu, <2 x double> %i.is) ; 2 uses
+  %i.iv = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %19, <2 x double> %i.iu, <2 x double> %i.is) ; 2 uses
   %i.iw = extractelement <2 x double> %i.iv, i64 0
   %i.ix = fmul double %i.iw, 3.000000e+01
   %i.iy = fmul double %i.ix, 1.000000e+06
@@ -684,11 +686,15 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %bb.c
   br i1 %i.r, label %.lr.ph, label %.loopexit101
 
 .lr.ph:                                           ; preds = %.preheader103
-  %.sroa.021.0.copyload147 = load <2 x i32>, ptr %0, align 8, !tbaa !35
+  %.sroa.021.0.copyload = load i64, ptr %0, align 8, !tbaa !35 ; 2 uses
   %.sroa.422.0.copyload = load i64, ptr %.sroa.422.0..sroa_idx, align 8, !tbaa !136
-  %12 = sitofp <2 x i32> %.sroa.021.0.copyload147 to <2 x double> ; 3 uses
-  %13 = extractelement <2 x double> %12, i64 0
-  %14 = extractelement <2 x double> %12, i64 1
+  %.sroa.3.0.extract.shift.i = lshr i64 %.sroa.021.0.copyload, 32
+  %.sroa.0.0.extract.trunc.i = trunc i64 %.sroa.021.0.copyload to i32
+  %12 = sitofp i32 %.sroa.0.0.extract.trunc.i to double ; 2 uses
+  %.sroa.3.0.extract.trunc.i = trunc nuw i64 %.sroa.3.0.extract.shift.i to i32
+  %13 = sitofp i32 %.sroa.3.0.extract.trunc.i to double ; 2 uses
+  %14 = insertelement <2 x double> poison, double %12, i64 0
+  %15 = insertelement <2 x double> %14, double %13, i64 1
   br label %bb.d
 
 .preheader100:                                    ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
@@ -701,7 +707,7 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN6duckdb
   %i.u = load double, ptr %i.t, align 8, !tbaa !278 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #25
-  %i.v = fmul double %i.u, %13                    ; 4 uses
+  %i.v = fmul double %i.u, %12                    ; 4 uses
   %i.w = fcmp uno double %i.v, 0.000000e+00
   %i.x = fcmp olt double %i.v, f0xC1E0000000000000
   %or.cond.i = or i1 %i.w, %i.x
@@ -712,7 +718,7 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN6duckdb
 bb.e:                                             ; preds = %bb.d
   %i.z = fptosi double %i.v to i32                ; 2 uses
   store i32 %i.z, ptr %9, align 16, !tbaa !276
-  %i.aa = fmul double %i.u, %14                   ; 5 uses
+  %i.aa = fmul double %i.u, %13                   ; 5 uses
   store double %i.aa, ptr %i.b, align 8, !tbaa !278
   %i.ab = fcmp uno double %i.aa, 0.000000e+00
   %i.ac = fcmp olt double %i.aa, f0xC1E0000000000000
@@ -723,14 +729,13 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.ae = fptosi double %i.aa to i32              ; 3 uses
-  %15 = sitofp i32 %i.z to double
-  %16 = sitofp i32 %i.ae to double
-  %17 = insertelement <2 x double> poison, double %15, i64 0
-  %18 = insertelement <2 x double> %17, double %16, i64 1
+  %16 = insertelement <2 x i32> poison, i32 %i.z, i64 0
+  %17 = insertelement <2 x i32> %16, i32 %i.ae, i64 1
+  %18 = sitofp <2 x i32> %17 to <2 x double>
   %i.af = fneg <2 x double> %18
   %i.ag = insertelement <2 x double> poison, double %i.u, i64 0
   %i.ah = shufflevector <2 x double> %i.ag, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.ai = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %12, <2 x double> %i.ah, <2 x double> %i.af) ; 2 uses
+  %i.ai = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %15, <2 x double> %i.ah, <2 x double> %i.af) ; 2 uses
   %i.aj = extractelement <2 x double> %i.ai, i64 0
   %i.ak = fmul double %i.aj, 3.000000e+01
   %i.al = fmul double %i.ak, 1.000000e+06
@@ -1133,11 +1138,15 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %bb.c
   br i1 %i.r, label %.lr.ph, label %.loopexit101
 
 .lr.ph:                                           ; preds = %.preheader103
-  %.sroa.020.0.copyload147 = load <2 x i32>, ptr %1, align 8, !tbaa !35
+  %.sroa.020.0.copyload = load i64, ptr %1, align 8, !tbaa !35 ; 2 uses
   %.sroa.421.0.copyload = load i64, ptr %.sroa.421.0..sroa_idx, align 8, !tbaa !136
-  %12 = sitofp <2 x i32> %.sroa.020.0.copyload147 to <2 x double> ; 3 uses
-  %13 = extractelement <2 x double> %12, i64 0
-  %14 = extractelement <2 x double> %12, i64 1
+  %.sroa.3.0.extract.shift.i = lshr i64 %.sroa.020.0.copyload, 32
+  %.sroa.0.0.extract.trunc.i = trunc i64 %.sroa.020.0.copyload to i32
+  %12 = sitofp i32 %.sroa.0.0.extract.trunc.i to double ; 2 uses
+  %.sroa.3.0.extract.trunc.i = trunc nuw i64 %.sroa.3.0.extract.shift.i to i32
+  %13 = sitofp i32 %.sroa.3.0.extract.trunc.i to double ; 2 uses
+  %14 = insertelement <2 x double> poison, double %12, i64 0
+  %15 = insertelement <2 x double> %14, double %13, i64 1
   br label %bb.d
 
 .preheader100:                                    ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
@@ -1150,7 +1159,7 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN6duckdb
   %i.u = load double, ptr %i.t, align 8, !tbaa !278 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #25
-  %i.v = fmul double %i.u, %13                    ; 4 uses
+  %i.v = fmul double %i.u, %12                    ; 4 uses
   %i.w = fcmp uno double %i.v, 0.000000e+00
   %i.x = fcmp olt double %i.v, f0xC1E0000000000000
   %or.cond.i = or i1 %i.w, %i.x
@@ -1161,7 +1170,7 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN6duckdb
 bb.e:                                             ; preds = %bb.d
   %i.z = fptosi double %i.v to i32                ; 2 uses
   store i32 %i.z, ptr %9, align 16, !tbaa !276
-  %i.aa = fmul double %i.u, %14                   ; 5 uses
+  %i.aa = fmul double %i.u, %13                   ; 5 uses
   store double %i.aa, ptr %i.b, align 8, !tbaa !278
   %i.ab = fcmp uno double %i.aa, 0.000000e+00
   %i.ac = fcmp olt double %i.aa, f0xC1E0000000000000
@@ -1172,14 +1181,13 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.ae = fptosi double %i.aa to i32              ; 3 uses
-  %15 = sitofp i32 %i.z to double
-  %16 = sitofp i32 %i.ae to double
-  %17 = insertelement <2 x double> poison, double %15, i64 0
-  %18 = insertelement <2 x double> %17, double %16, i64 1
+  %16 = insertelement <2 x i32> poison, i32 %i.z, i64 0
+  %17 = insertelement <2 x i32> %16, i32 %i.ae, i64 1
+  %18 = sitofp <2 x i32> %17 to <2 x double>
   %i.af = fneg <2 x double> %18
   %i.ag = insertelement <2 x double> poison, double %i.u, i64 0
   %i.ah = shufflevector <2 x double> %i.ag, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.ai = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %12, <2 x double> %i.ah, <2 x double> %i.af) ; 2 uses
+  %i.ai = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %15, <2 x double> %i.ah, <2 x double> %i.af) ; 2 uses
   %i.aj = extractelement <2 x double> %i.ai, i64 0
   %i.ak = fmul double %i.aj, 3.000000e+01
   %i.al = fmul double %i.ak, 1.000000e+06
