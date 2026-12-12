@@ -205,17 +205,17 @@ _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit185.3.fr
   %.lcssa.spill.addr = getelementptr inbounds nuw i8, ptr %i.c, i64 480 ; 4 uses
   store i64 %.lcssa, ptr %.lcssa.spill.addr, align 8
   %i.lw = load i32, ptr %i.bb, align 8, !tbaa !212 ; 2 uses
-  %.spill.addr870 = getelementptr inbounds nuw i8, ptr %i.c, i64 508 ; 4 uses
+  %.spill.addr870 = getelementptr inbounds nuw i8, ptr %i.c, i64 508 ; 5 uses
   store i32 %i.lw, ptr %.spill.addr870, align 4
   %i.lx = load i32, ptr %.reload.addr934, align 8, !tbaa !212 ; 2 uses
-  %.spill.addr877 = getelementptr inbounds nuw i8, ptr %i.c, i64 512 ; 4 uses
+  %.spill.addr877 = getelementptr inbounds nuw i8, ptr %i.c, i64 512 ; 5 uses
   store i32 %i.lx, ptr %.spill.addr877, align 8
   %i.ly = sub nsw i32 %i.lw, %i.lx
   %i.lz = load i32, ptr %i.be, align 4, !tbaa !212 ; 2 uses
-  %.spill.addr884 = getelementptr inbounds nuw i8, ptr %i.c, i64 516 ; 5 uses
+  %.spill.addr884 = getelementptr inbounds nuw i8, ptr %i.c, i64 516 ; 6 uses
   store i32 %i.lz, ptr %.spill.addr884, align 4
   %i.ma = load i32, ptr %i.ay, align 4, !tbaa !212 ; 2 uses
-  %.spill.addr893 = getelementptr inbounds nuw i8, ptr %i.c, i64 520 ; 5 uses
+  %.spill.addr893 = getelementptr inbounds nuw i8, ptr %i.c, i64 520 ; 6 uses
   store i32 %i.ma, ptr %.spill.addr893, align 8
   %i.mb = sub nsw i32 %i.lz, %i.ma
   %i.mc = call noundef i32 @llvm.smax.i32(i32 %i.ly, i32 0)
@@ -618,25 +618,43 @@ _ZN3tev10ThreadPool6globalEv.exit956:             ; preds = %bb.cl, %bb.cj, %bb.
   %i.aae = load atomic i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3tev10ThreadPool6globalEvE4pool, i64 200) seq_cst, align 8
   %i.aaf = call noundef i32 @_ZNSt3__16thread20hardware_concurrencyEv() #47
   %i.aag = zext i32 %i.aaf to i64
-  %22 = call i64 @llvm.umin.i64(i64 %i.aag, i64 %i.aae)
-  %i.aah = call i64 @llvm.umin.i64(i64 %i.aad, i64 %22)
-  %.sroa.speculated.i254 = call i64 @llvm.umin.i64(i64 %i.zz, i64 %i.aah)
-  %23 = load i64, ptr %.reload.addr937, align 8, !tbaa !224 ; 4 uses
-  %24 = add i64 %23, -1
-  %25 = add i64 %24, %.sroa.speculated.i254       ; 3 uses
-  %26 = urem i64 %25, %23
-  %27 = sub nuw i64 %25, %26                      ; 2 uses
-  store i64 %27, ptr %.reload.addr941, align 8, !tbaa !224
-  %28 = udiv i64 %25, %23
-  store i64 %28, ptr %.reload.addr942, align 8, !tbaa !224
-  %29 = mul i64 %23, 400
-  %30 = mul i64 %29, %27                          ; 4 uses
-  %.not.i957 = icmp eq i64 %30, 0
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.reload.addr918, i8 0, i64 24, i1 false), !tbaa !231
-  br i1 %.not.i957, label %_ZNSt3__16vectorIfNS_9allocatorIfEEEC2Em.exit, label %bb.cn
+  %i.aah = call i64 @llvm.umin.i64(i64 %i.aag, i64 %i.aae)
+  %.sroa.speculated.i254 = call i64 @llvm.umin.i64(i64 %i.aad, i64 %i.aah) ; 2 uses
+  %22 = icmp samesign ult i64 %i.zz, %.sroa.speculated.i254
+  br i1 %22, label %.from.729, label %.from..lr.ph.i.i.i.i.else.i
 
-bb.cn:                                            ; preds = %_ZN3tev10ThreadPool6globalEv.exit956
-  %i.aai = icmp ugt i64 %30, 4611686018427387903
+.from.729:                                        ; preds = %_ZN3tev10ThreadPool6globalEv.exit956
+  %.reload912 = load i32, ptr %.spill.addr893, align 8, !tbaa !420
+  %.reload901 = load i32, ptr %.spill.addr884, align 4, !tbaa !420
+  %.reload892 = load i32, ptr %.spill.addr877, align 8, !tbaa !420
+  %.reload883 = load i32, ptr %.spill.addr870, align 4, !tbaa !420
+  %23 = sub nsw i32 %.reload901, %.reload912
+  %24 = call noundef i32 @llvm.smax.i32(i32 %23, i32 0)
+  %25 = zext nneg i32 %24 to i64
+  %26 = sub nsw i32 %.reload883, %.reload892
+  %27 = call noundef i32 @llvm.smax.i32(i32 %26, i32 0)
+  %28 = zext nneg i32 %27 to i64
+  %29 = mul nuw nsw i64 %28, %25
+  br label %.from..lr.ph.i.i.i.i.else.i
+
+.from..lr.ph.i.i.i.i.else.i:                      ; preds = %_ZN3tev10ThreadPool6globalEv.exit956, %.from.729
+  %30 = phi i64 [ %29, %.from.729 ], [ %.sroa.speculated.i254, %_ZN3tev10ThreadPool6globalEv.exit956 ]
+  %31 = load i64, ptr %.reload.addr937, align 8, !tbaa !224 ; 4 uses
+  %32 = add nsw i64 %30, -1
+  %33 = add i64 %32, %31                          ; 3 uses
+  %34 = urem i64 %33, %31
+  %35 = sub nuw i64 %33, %34                      ; 2 uses
+  store i64 %35, ptr %.reload.addr941, align 8, !tbaa !224
+  %36 = udiv i64 %33, %31
+  store i64 %36, ptr %.reload.addr942, align 8, !tbaa !224
+  %37 = mul i64 %31, 400
+  %38 = mul i64 %37, %35                          ; 4 uses
+  %.not.i970 = icmp eq i64 %38, 0
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.reload.addr918, i8 0, i64 24, i1 false), !tbaa !231
+  br i1 %.not.i970, label %_ZNSt3__16vectorIfNS_9allocatorIfEEEC2Em.exit, label %bb.cn
+
+bb.cn:                                            ; preds = %.from..lr.ph.i.i.i.i.else.i
+  %i.aai = icmp ugt i64 %38, 4611686018427387903
   br i1 %i.aai, label %bb.co, label %_ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorIfEEEEDaRT_m.exit.i.i
 
 bb.co:                                            ; preds = %bb.cn
@@ -647,13 +665,13 @@ bb.co:                                            ; preds = %bb.cn
   unreachable
 
 _ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorIfEEEEDaRT_m.exit.i.i: ; preds = %bb.cn
-  %i.aaj = shl nuw i64 %30, 2                     ; 3 uses
+  %i.aaj = shl nuw i64 %38, 2                     ; 3 uses
   %i.aak = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.aaj) #48
           to label %_ZNSt3__16vectorIfNS_9allocatorIfEEE18__construct_at_endEm.exit.i unwind label %bb.cp ; 4 uses
 
 _ZNSt3__16vectorIfNS_9allocatorIfEEE18__construct_at_endEm.exit.i: ; preds = %_ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorIfEEEEDaRT_m.exit.i.i
   store ptr %i.aak, ptr %.reload.addr918, align 8, !tbaa !236
-  %i.aal = getelementptr inbounds nuw [4 x i8], ptr %i.aak, i64 %30
+  %i.aal = getelementptr inbounds nuw [4 x i8], ptr %i.aak, i64 %38
   store ptr %i.aal, ptr %i.rf, align 8, !tbaa !231
   %i.aam = getelementptr i8, ptr %i.aak, i64 %i.aaj
   call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.aak, i8 0, i64 %i.aaj, i1 false), !tbaa !84
@@ -676,7 +694,7 @@ bb.cq:                                            ; preds = %bb.cp
   call void @_ZdlPvm(ptr noundef nonnull %i.aao, i64 noundef %i.aas) #49
   br label %.from.794
 
-_ZNSt3__16vectorIfNS_9allocatorIfEEEC2Em.exit:    ; preds = %_ZNSt3__16vectorIfNS_9allocatorIfEEE18__construct_at_endEm.exit.i, %_ZN3tev10ThreadPool6globalEv.exit956
+_ZNSt3__16vectorIfNS_9allocatorIfEEEC2Em.exit:    ; preds = %_ZNSt3__16vectorIfNS_9allocatorIfEEE18__construct_at_endEm.exit.i, %.from..lr.ph.i.i.i.i.else.i
   %i.aat = load atomic i8, ptr @_ZGVZN3tev10ThreadPool6globalEvE4pool acquire, align 8
   %i.aau = icmp eq i8 %i.aat, 0
   br i1 %i.aau, label %bb.cr, label %_ZN3tev10ThreadPool6globalEv.exit965, !prof !213
@@ -1079,10 +1097,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #47, !noalias !2031
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #47, !noalias !2031
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -1485,10 +1503,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #47, !noalias !2258
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #47, !noalias !2258
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -1891,10 +1909,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #47, !noalias !2342
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #47, !noalias !2342
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -2297,7 +2315,7 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #47, !noalias !2426
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #47, !noalias !2426
   %i.s = sub i64 %3, %2                           ; 4 uses
@@ -2700,7 +2718,7 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #47, !noalias !2510
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #47, !noalias !2510
   %i.s = sub i64 %3, %2                           ; 4 uses
@@ -3103,13 +3121,13 @@ bb.bh:                                            ; preds = %.loopexit
   br label %_ZNSt3__16vectorIZN3tev11ImageCanvas23computeCanvasStatisticsENS_10shared_ptrINS1_5ImageEEES5_NS_17basic_string_viewIcNS_11char_traitsIcEEEENS1_7EMetricENS1_3BoxIiLj2EEERKNS_5arrayIN7nanogui5ArrayIfLm2EEELm4EEENS1_8ituth2739ETransferEbbiE5StatsNS_9allocatorISM_EEED2B8ne180100Ev.exit
 
 _ZNSt3__16vectorIZN3tev11ImageCanvas23computeCanvasStatisticsENS_10shared_ptrINS1_5ImageEEES5_NS_17basic_string_viewIcNS_11char_traitsIcEEEENS1_7EMetricENS1_3BoxIiLj2EEERKNS_5arrayIN7nanogui5ArrayIfLm2EEELm4EEENS1_8ituth2739ETransferEbbiE5StatsNS_9allocatorISM_EEED2B8ne180100Ev.exit: ; preds = %.loopexit, %bb.bh
-  %.reload.addr896.a = getelementptr inbounds nuw i8, ptr %0, i64 520 ; 2 uses
+  %.reload.addr896.a = getelementptr inbounds nuw i8, ptr %0, i64 520 ; 3 uses
   %.reload897.a = load i32, ptr %.reload.addr896.a, align 8, !tbaa !420
-  %.reload.addr887.a = getelementptr inbounds nuw i8, ptr %0, i64 516 ; 2 uses
+  %.reload.addr887.a = getelementptr inbounds nuw i8, ptr %0, i64 516 ; 3 uses
   %.reload888.a = load i32, ptr %.reload.addr887.a, align 4, !tbaa !420
-  %.reload.addr880 = getelementptr inbounds nuw i8, ptr %0, i64 512 ; 2 uses
+  %.reload.addr880 = getelementptr inbounds nuw i8, ptr %0, i64 512 ; 3 uses
   %.reload881.a = load i32, ptr %.reload.addr880, align 16, !tbaa !420
-  %.reload.addr873 = getelementptr inbounds nuw i8, ptr %0, i64 508 ; 2 uses
+  %.reload.addr873 = getelementptr inbounds nuw i8, ptr %0, i64 508 ; 3 uses
   %.reload874 = load i32, ptr %.reload.addr873, align 4, !tbaa !420
   %.lcssa.reload.addr866 = getelementptr inbounds nuw i8, ptr %0, i64 480 ; 2 uses
   %.lcssa.reload867 = load i64, ptr %.lcssa.reload.addr866, align 16, !tbaa !420
@@ -3352,26 +3370,44 @@ _ZN3tev10ThreadPool6globalEv.exit2:               ; preds = %bb.bv, %bb.bt, %bb.
   %i.wv = load atomic i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3tev10ThreadPool6globalEvE4pool, i64 200) seq_cst, align 8
   %i.ww = call noundef i32 @_ZNSt3__16thread20hardware_concurrencyEv() #47
   %i.wx = zext i32 %i.ww to i64
-  %10 = call i64 @llvm.umin.i64(i64 %i.wx, i64 %i.wv)
-  %i.wy = call i64 @llvm.umin.i64(i64 %i.wu, i64 %10)
-  %.sroa.speculated.i254 = call i64 @llvm.umin.i64(i64 %i.wq, i64 %i.wy)
-  %11 = load i64, ptr %.reload.addr937, align 16, !tbaa !224 ; 4 uses
-  %12 = add i64 %11, -1
-  %13 = add i64 %12, %.sroa.speculated.i254       ; 3 uses
-  %14 = urem i64 %13, %11
-  %15 = sub nuw i64 %13, %14                      ; 2 uses
-  store i64 %15, ptr %.reload.addr941, align 8, !tbaa !224
-  %16 = udiv i64 %13, %11
-  store i64 %16, ptr %.reload.addr942, align 16, !tbaa !224
-  %17 = mul i64 %11, 400
-  %18 = mul i64 %17, %15                          ; 4 uses
-  %19 = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
-  %.not.i3 = icmp eq i64 %18, 0
+  %i.wy = call i64 @llvm.umin.i64(i64 %i.wx, i64 %i.wv)
+  %.sroa.speculated.i254 = call i64 @llvm.umin.i64(i64 %i.wu, i64 %i.wy) ; 2 uses
+  %10 = icmp samesign ult i64 %i.wq, %.sroa.speculated.i254
+  br i1 %10, label %.from.729, label %.from..lr.ph.i.i.i.i.else.i
+
+.from.729:                                        ; preds = %_ZN3tev10ThreadPool6globalEv.exit2
+  %.reload912 = load i32, ptr %.reload.addr896.a, align 8, !tbaa !420
+  %.reload901 = load i32, ptr %.reload.addr887.a, align 4, !tbaa !420
+  %.reload892 = load i32, ptr %.reload.addr880, align 16, !tbaa !420
+  %.reload883 = load i32, ptr %.reload.addr873, align 4, !tbaa !420
+  %11 = sub nsw i32 %.reload901, %.reload912
+  %12 = call noundef i32 @llvm.smax.i32(i32 %11, i32 0)
+  %13 = zext nneg i32 %12 to i64
+  %14 = sub nsw i32 %.reload883, %.reload892
+  %15 = call noundef i32 @llvm.smax.i32(i32 %14, i32 0)
+  %16 = zext nneg i32 %15 to i64
+  %17 = mul nuw nsw i64 %16, %13
+  br label %.from..lr.ph.i.i.i.i.else.i
+
+.from..lr.ph.i.i.i.i.else.i:                      ; preds = %_ZN3tev10ThreadPool6globalEv.exit2, %.from.729
+  %18 = phi i64 [ %17, %.from.729 ], [ %.sroa.speculated.i254, %_ZN3tev10ThreadPool6globalEv.exit2 ]
+  %19 = load i64, ptr %.reload.addr937, align 16, !tbaa !224 ; 4 uses
+  %20 = add nsw i64 %18, -1
+  %21 = add i64 %20, %19                          ; 3 uses
+  %22 = urem i64 %21, %19
+  %23 = sub nuw i64 %21, %22                      ; 2 uses
+  store i64 %23, ptr %.reload.addr941, align 8, !tbaa !224
+  %24 = udiv i64 %21, %19
+  store i64 %24, ptr %.reload.addr942, align 16, !tbaa !224
+  %25 = mul i64 %19, 400
+  %26 = mul i64 %25, %23                          ; 4 uses
+  %27 = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
+  %.not.i3 = icmp eq i64 %26, 0
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %.reload.addr919.a, i8 0, i64 24, i1 false), !tbaa !231
   br i1 %.not.i3, label %_ZNSt3__16vectorIfNS_9allocatorIfEEEC2Em.exit, label %bb.bx
 
-bb.bx:                                            ; preds = %_ZN3tev10ThreadPool6globalEv.exit2
-  %i.wz = icmp ugt i64 %18, 4611686018427387903
+bb.bx:                                            ; preds = %.from..lr.ph.i.i.i.i.else.i
+  %i.wz = icmp ugt i64 %26, 4611686018427387903
   br i1 %i.wz, label %bb.by, label %_ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorIfEEEEDaRT_m.exit.i.i
 
 bb.by:                                            ; preds = %bb.bx
@@ -3382,14 +3418,14 @@ bb.by:                                            ; preds = %bb.bx
   unreachable
 
 _ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorIfEEEEDaRT_m.exit.i.i: ; preds = %bb.bx
-  %i.xa = shl nuw i64 %18, 2                      ; 3 uses
+  %i.xa = shl nuw i64 %26, 2                      ; 3 uses
   %i.xb = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.xa) #48
           to label %_ZNSt3__16vectorIfNS_9allocatorIfEEE18__construct_at_endEm.exit.i unwind label %bb.bz ; 4 uses
 
 _ZNSt3__16vectorIfNS_9allocatorIfEEE18__construct_at_endEm.exit.i: ; preds = %_ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorIfEEEEDaRT_m.exit.i.i
   store ptr %i.xb, ptr %.reload.addr919.a, align 16, !tbaa !236
-  %i.xc = getelementptr inbounds nuw [4 x i8], ptr %i.xb, i64 %18
-  store ptr %i.xc, ptr %19, align 16, !tbaa !231
+  %i.xc = getelementptr inbounds nuw [4 x i8], ptr %i.xb, i64 %26
+  store ptr %i.xc, ptr %27, align 16, !tbaa !231
   %i.xd = getelementptr i8, ptr %i.xb, i64 %i.xa
   call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.xb, i8 0, i64 %i.xa, i1 false), !tbaa !84
   store ptr %i.xd, ptr %i.qy, align 8, !tbaa !235
@@ -3404,14 +3440,14 @@ bb.bz:                                            ; preds = %_ZNSt3__119__alloca
 
 bb.ca:                                            ; preds = %bb.bz
   store ptr %i.xf, ptr %i.qy, align 8, !tbaa !235
-  %i.xg = load ptr, ptr %19, align 16, !tbaa !231
+  %i.xg = load ptr, ptr %27, align 16, !tbaa !231
   %i.xh = ptrtoint ptr %i.xg to i64
   %i.xi = ptrtoint ptr %i.xf to i64
   %i.xj = sub i64 %i.xh, %i.xi
   call void @_ZdlPvm(ptr noundef nonnull %i.xf, i64 noundef %i.xj) #49
   br label %.from.794
 
-_ZNSt3__16vectorIfNS_9allocatorIfEEEC2Em.exit:    ; preds = %_ZNSt3__16vectorIfNS_9allocatorIfEEE18__construct_at_endEm.exit.i, %_ZN3tev10ThreadPool6globalEv.exit2
+_ZNSt3__16vectorIfNS_9allocatorIfEEEC2Em.exit:    ; preds = %_ZNSt3__16vectorIfNS_9allocatorIfEEE18__construct_at_endEm.exit.i, %.from..lr.ph.i.i.i.i.else.i
   %i.xk = load atomic i8, ptr @_ZGVZN3tev10ThreadPool6globalEvE4pool acquire, align 8
   %i.xl = icmp eq i8 %i.xk, 0
   br i1 %i.xl, label %bb.cb, label %_ZN3tev10ThreadPool6globalEv.exit11, !prof !213

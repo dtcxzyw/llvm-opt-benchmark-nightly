@@ -205,13 +205,10 @@ _RNvXs4_NtNtCs4wP2HXfJTCR_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCsaKJjC64KgbL
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
   %i.n = load i64, ptr %i.m, align 8, !range !24
   %.not3 = icmp eq i64 %i.n, -1
-  %_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT. = select i1 %.not3, ptr @_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT, ptr %i.m ; 3 uses
+  %_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT. = select i1 %.not3, ptr @_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT, ptr %i.m ; 4 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %5 = load i64, ptr %_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT., align 8, !range !47 ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT., i64 8
-  %6 = load ptr, ptr %i.p, align 8, !nonnull !10  ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT., i64 16
-  %7 = load ptr, ptr %i.q, align 8, !nonnull !10, !align !16 ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT., i64 8 ; 2 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT., i64 16 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 536
   %.sroa.622.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
@@ -249,6 +246,8 @@ bb.b:                                             ; preds = %_RNvXs4_NtNtCs4wP2H
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   %i.ag = load ptr, ptr %i.o, align 8, !nonnull !10, !align !16, !noundef !10
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.sroa.0.0.copyload.us) ]
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !8321)
+  %5 = load i64, ptr %_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT., align 8, !range !47, !alias.scope !8321, !noundef !10
   switch i64 %5, label %default.unreachable [
     i64 0, label %_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref.exit.us
     i64 1, label %bb.f
@@ -258,6 +257,8 @@ bb.b:                                             ; preds = %_RNvXs4_NtNtCs4wP2H
   ]
 
 bb.c:                                             ; preds = %bb.b
+  %6 = load ptr, ptr %i.p, align 8, !alias.scope !8321, !nonnull !10, !noundef !10
+  %7 = load ptr, ptr %i.q, align 8, !alias.scope !8321, !nonnull !10, !align !16, !noundef !10
   br label %_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref.exit.us
 
 bb.d:                                             ; preds = %bb.b
@@ -273,8 +274,8 @@ _RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9
   %.sroa.6.0.i.us = phi ptr [ %7, %bb.c ], [ @256, %bb.f ], [ @257, %bb.e ], [ @258, %bb.d ], [ @255, %bb.b ]
   %.sroa.0.0.i.us = phi ptr [ %6, %bb.c ], [ inttoptr (i64 1 to ptr), %bb.f ], [ inttoptr (i64 1 to ptr), %bb.e ], [ inttoptr (i64 1 to ptr), %bb.d ], [ inttoptr (i64 1 to ptr), %bb.b ]
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.6.0.i.us, i64 32
-  %i.ai = load ptr, ptr %i.ah, align 8, !invariant.load !10, !noalias !8321, !nonnull !10
-  call void %i.ai(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.c, ptr noundef nonnull %.sroa.0.0.i.us, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(712) %i.ag, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable_or_null(600) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.8.sroa.0.0.copyload.us, i64 noundef %.sroa.8.sroa.6.0.copyload.us, i8 noundef range(i8 0, 3) %3) #45, !noalias !8322, !inline_history !8291
+  %i.ai = load ptr, ptr %i.ah, align 8, !invariant.load !10, !noalias !8322, !nonnull !10
+  call void %i.ai(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.c, ptr noundef nonnull %.sroa.0.0.i.us, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(712) %i.ag, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable_or_null(600) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.8.sroa.0.0.copyload.us, i64 noundef %.sroa.8.sroa.6.0.copyload.us, i8 noundef range(i8 0, 3) %3) #45, !noalias !8321, !inline_history !8291
   %i.aj = load ptr, ptr %i.c, align 8, !noundef !10
   %i.ak = icmp eq ptr %i.aj, null
   br i1 %i.ak, label %.split.us, label %.loopexit.i.loopexit29.split.us
@@ -308,7 +309,9 @@ bb.g:                                             ; preds = %_RNvXs4_NtNtCs4wP2H
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   %i.ao = load ptr, ptr %i.o, align 8, !nonnull !10, !align !16, !noundef !10
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.sroa.0.0.copyload) ]
-  switch i64 %5, label %default.unreachable [
+  call void @llvm.experimental.noalias.scope.decl(metadata !8321)
+  %8 = load i64, ptr %_RNvNvMs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3argNtB7_3Arg16get_value_parser7DEFAULT., align 8, !range !47, !alias.scope !8321, !noundef !10
+  switch i64 %8, label %default.unreachable [
     i64 0, label %_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref.exit
     i64 1, label %bb.h
     i64 2, label %bb.i
@@ -329,14 +332,16 @@ bb.j:                                             ; preds = %bb.g
   br label %_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref.exit
 
 bb.k:                                             ; preds = %bb.g
+  %9 = load ptr, ptr %i.p, align 8, !alias.scope !8321, !nonnull !10, !noundef !10
+  %10 = load ptr, ptr %i.q, align 8, !alias.scope !8321, !nonnull !10, !align !16, !noundef !10
   br label %_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref.exit
 
 _RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref.exit: ; preds = %bb.g, %bb.h, %bb.i, %bb.j, %bb.k
-  %.sroa.6.0.i = phi ptr [ %7, %bb.k ], [ @256, %bb.h ], [ @257, %bb.i ], [ @258, %bb.j ], [ @255, %bb.g ]
-  %.sroa.0.0.i = phi ptr [ %6, %bb.k ], [ inttoptr (i64 1 to ptr), %bb.h ], [ inttoptr (i64 1 to ptr), %bb.i ], [ inttoptr (i64 1 to ptr), %bb.j ], [ inttoptr (i64 1 to ptr), %bb.g ]
+  %.sroa.6.0.i = phi ptr [ %10, %bb.k ], [ @256, %bb.h ], [ @257, %bb.i ], [ @258, %bb.j ], [ @255, %bb.g ]
+  %.sroa.0.0.i = phi ptr [ %9, %bb.k ], [ inttoptr (i64 1 to ptr), %bb.h ], [ inttoptr (i64 1 to ptr), %bb.i ], [ inttoptr (i64 1 to ptr), %bb.j ], [ inttoptr (i64 1 to ptr), %bb.g ]
   %i.ap = getelementptr inbounds nuw i8, ptr %.sroa.6.0.i, i64 32
-  %i.aq = load ptr, ptr %i.ap, align 8, !invariant.load !10, !noalias !8321, !nonnull !10
-  call void %i.aq(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.c, ptr noundef nonnull %.sroa.0.0.i, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(712) %i.ao, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable_or_null(600) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.8.sroa.0.0.copyload, i64 noundef %.sroa.8.sroa.6.0.copyload, i8 noundef range(i8 0, 3) %3) #45, !noalias !8322, !inline_history !8291
+  %i.aq = load ptr, ptr %i.ap, align 8, !invariant.load !10, !noalias !8322, !nonnull !10
+  call void %i.aq(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.c, ptr noundef nonnull %.sroa.0.0.i, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(712) %i.ao, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable_or_null(600) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.8.sroa.0.0.copyload, i64 noundef %.sroa.8.sroa.6.0.copyload, i8 noundef range(i8 0, 3) %3) #45, !noalias !8321, !inline_history !8291
   %i.ar = load ptr, ptr %i.c, align 8, !noundef !10
   %i.as = icmp eq ptr %i.ar, null
   br i1 %i.as, label %.split.us, label %.lr.ph.i.i.i16.preheader
@@ -739,10 +744,10 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !8283 = distinct !{!8283, i1 true, !"_RNvXs4_NtNtCs4wP2HXfJTCR_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCsaKJjC64KgbL_3std3ffi6os_str8OsStringENtNtNtNtCsj6eKBz9Db1c_4core4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder"}
 !8284 = distinct !{!8284, !8283, !"_RNvXs4_NtNtCs4wP2HXfJTCR_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCsaKJjC64KgbL_3std3ffi6os_str8OsStringENtNtNtNtCsj6eKBz9Db1c_4core4iter6traits8iterator8Iterator4nextCsfu0rQaTkGUu_12clap_builder: argument 1"}
 !8285 = distinct !{!8285, i1 true, !"_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref"}
-!8286 = distinct !{!8286, !8285, !"_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref: argument 4"}
-!8287 = distinct !{!8287, !8285, !"_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref: argument 3"}
-!8288 = distinct !{!8288, !8285, !"_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref: argument 2"}
-!8289 = distinct !{!8289, !8285, !"_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref: argument 1"}
+!8286 = distinct !{!8286, !8285, !"_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref: argument 1"}
+!8287 = distinct !{!8287, !8285, !"_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref: argument 4"}
+!8288 = distinct !{!8288, !8285, !"_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref: argument 3"}
+!8289 = distinct !{!8289, !8285, !"_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref: argument 2"}
 !8290 = distinct !{!8290, !8285, !"_RNvMs_NtNtCsfu0rQaTkGUu_12clap_builder7builder12value_parserNtB4_11ValueParser9parse_ref: argument 0"}
 !8291 = distinct !{null}
 !8292 = distinct !{!8292, i1 true, !"_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueSNtNtNtCsaKJjC64KgbL_3std3ffi6os_str8OsStringECsfu0rQaTkGUu_12clap_builder"}
@@ -774,8 +779,8 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !8318 = distinct !{!8318, i1 true, !"_RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecjE8push_mutCsfu0rQaTkGUu_12clap_builder"}
 !8319 = distinct !{!8319, !8318, !"_RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecjE8push_mutCsfu0rQaTkGUu_12clap_builder: argument 0"}
 !8320 = !{!8284}
-!8321 = !{!8290, !8289, !8288, !8287, !8286}
-!8322 = !{!8289}
+!8321 = !{!8286}
+!8322 = !{!8290, !8286, !8289, !8288, !8287}
 !8323 = !{!8293}
 !8324 = !{!8295}
 !8325 = !{!8295, !8293}

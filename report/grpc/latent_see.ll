@@ -204,8 +204,10 @@ _ZNSt15_Deque_iteratorISt10unique_ptrIN9grpc_core10latent_see3BinESt14default_de
 .lr.ph.i.i:                                       ; preds = %.lr.ph
   %i.cg = call i64 @llvm.smin.i64(i64 %i.cc, i64 %.1301)
   %i.ch = icmp slt i64 %i.cf, %i.cg
-  %.sroa.speculate.load.false.sroa.speculated = call i64 @llvm.smin.i64(i64 %i.cc, i64 %.1301)
-  %.sroa.speculated335 = select i1 %i.ch, i64 %i.cf, i64 %.sroa.speculate.load.false.sroa.speculated
+  br i1 %i.ch, label %bb.ag, label %.lr.ph.i.i.else
+
+.lr.ph.i.i.else:                                  ; preds = %.lr.ph.i.i
+  %.else.val.sroa.speculated = call i64 @llvm.smin.i64(i64 %i.cc, i64 %.1301)
   br label %bb.ag
 
 bb.af:                                            ; preds = %.lr.ph
@@ -213,8 +215,8 @@ bb.af:                                            ; preds = %.lr.ph
   %.sroa.speculated = call i64 @llvm.smin.i64(i64 %i.ci, i64 %.1301)
   br label %bb.ag
 
-bb.ag:                                            ; preds = %bb.af, %.lr.ph.i.i
-  %.2 = phi i64 [ %.sroa.speculated335, %.lr.ph.i.i ], [ %.sroa.speculated, %bb.af ] ; 2 uses
+bb.ag:                                            ; preds = %.lr.ph.i.i.else, %.lr.ph.i.i, %bb.af
+  %.2 = phi i64 [ %.sroa.speculated, %bb.af ], [ %i.cf, %.lr.ph.i.i ], [ %.else.val.sroa.speculated, %.lr.ph.i.i.else ] ; 2 uses
   %i.cj = load ptr, ptr %.sroa.0236.0300, align 16, !tbaa !24
   %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 32
   %i.cl = load i32, ptr %i.ck, align 8, !tbaa !28

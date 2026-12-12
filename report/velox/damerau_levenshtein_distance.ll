@@ -202,13 +202,13 @@ bb.l:                                             ; preds = %bb.j, %bb.k
   %load_initial139 = load i8, ptr %scevgep138, align 1
   br label %.lr.ph.split
 
-.lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %.lr.ph.split.us
-  %store_forwarded = phi i8 [ %load_initial, %.lr.ph.split.us.preheader ], [ %.sroa.speculated103, %.lr.ph.split.us ]
-  %.05793.us = phi i64 [ %.059, %.lr.ph.split.us.preheader ], [ %9, %.lr.ph.split.us ] ; 4 uses
+.lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %.lr.ph.i.i.us.cont
+  %store_forwarded = phi i8 [ %load_initial, %.lr.ph.split.us.preheader ], [ %8, %.lr.ph.i.i.us.cont ]
+  %.05793.us = phi i64 [ %.059, %.lr.ph.split.us.preheader ], [ %10, %.lr.ph.i.i.us.cont ] ; 5 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.ar, i64 %.05793.us
   %i.ba = load i8, ptr %i.az, align 1, !tbaa !13
   %i.bb = add i8 %i.ba, 1                         ; 2 uses
-  %i.bc = add i64 %.05793.us, -1                  ; 2 uses
+  %i.bc = add nsw i64 %.05793.us, -1              ; 2 uses
   %i.bd = add i8 %store_forwarded, 1              ; 3 uses
   %i.be = getelementptr inbounds nuw i8, ptr %.sroa.11.0, i64 %i.bc
   %i.bf = load i8, ptr %i.be, align 1, !tbaa !13
@@ -218,30 +218,39 @@ bb.l:                                             ; preds = %bb.j, %bb.k
   %i.bj = zext i1 %i.bg to i8
   %i.bk = add i8 %i.bi, %i.bj                     ; 3 uses
   %i.bl = call i8 @llvm.umin.i8(i8 %i.bb, i8 %i.a) ; 2 uses
-  %6 = icmp ult i8 %i.bd, %i.bl
   %i.bm = call i8 @llvm.umin.i8(i8 %i.bd, i8 %i.bl) ; 2 uses
-  %7 = icmp ult i8 %i.bk, %i.bm
   %i.bn = call i8 @llvm.umin.i8(i8 %i.bk, i8 %i.bm)
   %i.bo = icmp samesign ult i8 %i.a, %i.bn
-  %.sroa.speculate.load.false102.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated = call i8 @llvm.umin.i8(i8 %i.bb, i8 %i.a)
-  %.sroa.speculate.load.false102.sroa.speculate.load.false.sroa.speculated = select i1 %6, i8 %i.bd, i8 %.sroa.speculate.load.false102.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated
-  %.sroa.speculate.load.false102.sroa.speculated = select i1 %7, i8 %i.bk, i8 %.sroa.speculate.load.false102.sroa.speculate.load.false.sroa.speculated
-  %.sroa.speculated103 = select i1 %i.bo, i8 %i.a, i8 %.sroa.speculate.load.false102.sroa.speculated ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %i.as, i64 %.05793.us
-  store i8 %.sroa.speculated103, ptr %8, align 1, !tbaa !13
-  %9 = add i64 %.05793.us, 1                      ; 2 uses
-  %.not64.us = icmp ugt i64 %9, %.058
-  br i1 %.not64.us, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !10
+  br i1 %i.bo, label %.lr.ph.i.i.us.cont, label %.lr.ph.i.i.us.else
 
-._crit_edge:                                      ; preds = %.lr.ph.split.us, %.lr.ph.i.i, %bb.l
+.lr.ph.i.i.us.else:                               ; preds = %.lr.ph.split.us
+  %6 = icmp ult i8 %i.bd, %i.bl
+  %7 = icmp ult i8 %i.bk, %i.bm                   ; 2 uses
+  %brmerge = or i1 %7, %6
+  %.mux = select i1 %7, i8 %i.bk, i8 %i.bd
+  br i1 %brmerge, label %.lr.ph.i.i.us.cont, label %.lr.ph.i.i.us.else.else.else
+
+.lr.ph.i.i.us.else.else.else:                     ; preds = %.lr.ph.i.i.us.else
+  %.else.val101.else.val.else.val.sroa.speculated = call i8 @llvm.umin.i8(i8 %i.bb, i8 %i.a)
+  br label %.lr.ph.i.i.us.cont
+
+.lr.ph.i.i.us.cont:                               ; preds = %.lr.ph.i.i.us.else, %.lr.ph.i.i.us.else.else.else, %.lr.ph.split.us
+  %8 = phi i8 [ %i.a, %.lr.ph.split.us ], [ %.mux, %.lr.ph.i.i.us.else ], [ %.else.val101.else.val.else.val.sroa.speculated, %.lr.ph.i.i.us.else.else.else ] ; 2 uses
+  %9 = getelementptr inbounds nuw i8, ptr %i.as, i64 %.05793.us
+  store i8 %8, ptr %9, align 1, !tbaa !13
+  %10 = add nuw nsw i64 %.05793.us, 1
+  %.not64.us.not = icmp ult i64 %.05793.us, %.058
+  br i1 %.not64.us.not, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !10
+
+._crit_edge:                                      ; preds = %.lr.ph.i.i.us.cont, %.lr.ph.i.i.cont, %bb.l
   %i.bp = add nuw i64 %.06094, 1
   %exitcond = icmp eq i64 %.06094, %.sroa.080.0
   %indvar.next = add i64 %indvar, 1
   br i1 %exitcond, label %bb.f, label %bb.g, !llvm.loop !11
 
-.lr.ph.split:                                     ; preds = %.lr.ph.split.preheader, %.lr.ph.i.i
-  %store_forwarded140 = phi i8 [ %load_initial139, %.lr.ph.split.preheader ], [ %.sroa.speculated100, %.lr.ph.i.i ]
-  %.05793 = phi i64 [ %.059, %.lr.ph.split.preheader ], [ %15, %.lr.ph.i.i ] ; 7 uses
+.lr.ph.split:                                     ; preds = %.lr.ph.split.preheader, %.lr.ph.i.i.cont
+  %store_forwarded140 = phi i8 [ %load_initial139, %.lr.ph.split.preheader ], [ %13, %.lr.ph.i.i.cont ]
+  %.05793 = phi i64 [ %.059, %.lr.ph.split.preheader ], [ %15, %.lr.ph.i.i.cont ] ; 7 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %i.ar, i64 %.05793
   %i.br = load i8, ptr %i.bq, align 1, !tbaa !13
   %i.bs = add i8 %i.br, 1                         ; 2 uses
@@ -278,20 +287,29 @@ bb.o:                                             ; preds = %bb.n
 .lr.ph.i.i:                                       ; preds = %bb.o, %bb.n, %bb.m, %.lr.ph.split
   %.056 = phi i8 [ %i.cl, %bb.o ], [ %i.a, %bb.n ], [ %i.a, %bb.m ], [ %i.a, %.lr.ph.split ] ; 2 uses
   %i.cm = call i8 @llvm.umin.i8(i8 %i.bs, i8 %i.a) ; 2 uses
-  %10 = icmp ult i8 %i.bu, %i.cm
-  %11 = call i8 @llvm.umin.i8(i8 %i.bu, i8 %i.cm) ; 2 uses
-  %12 = icmp ult i8 %i.cb, %11
-  %i.cn = call i8 @llvm.umin.i8(i8 %i.cb, i8 %11)
-  %13 = icmp ult i8 %.056, %i.cn
-  %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated = call i8 @llvm.umin.i8(i8 %i.bs, i8 %i.a)
-  %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated = select i1 %10, i8 %i.bu, i8 %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated
-  %.sroa.speculate.load.false.sroa.speculated = select i1 %12, i8 %i.cb, i8 %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated
-  %.sroa.speculated100 = select i1 %13, i8 %.056, i8 %.sroa.speculate.load.false.sroa.speculated ; 2 uses
+  %i.cn = call i8 @llvm.umin.i8(i8 %i.bu, i8 %i.cm) ; 2 uses
+  %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated = call i8 @llvm.umin.i8(i8 %i.cb, i8 %i.cn)
+  %.not64.not.a = icmp ult i8 %.056, %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated
+  br i1 %.not64.not.a, label %.lr.ph.i.i.cont, label %.lr.ph.i.i.else
+
+.lr.ph.i.i.else:                                  ; preds = %.lr.ph.i.i
+  %11 = icmp ult i8 %i.bu, %i.cm
+  %12 = icmp ult i8 %i.cb, %i.cn                  ; 2 uses
+  %brmerge130 = or i1 %12, %11
+  %.mux131 = select i1 %12, i8 %i.cb, i8 %i.bu
+  br i1 %brmerge130, label %.lr.ph.i.i.cont, label %.lr.ph.i.i.else.else.else
+
+.lr.ph.i.i.else.else.else:                        ; preds = %.lr.ph.i.i.else
+  %.else.val.else.val.else.val.sroa.speculated = call i8 @llvm.umin.i8(i8 %i.bs, i8 %i.a)
+  br label %.lr.ph.i.i.cont
+
+.lr.ph.i.i.cont:                                  ; preds = %.lr.ph.i.i.else, %.lr.ph.i.i.else.else.else, %.lr.ph.i.i
+  %13 = phi i8 [ %.056, %.lr.ph.i.i ], [ %.mux131, %.lr.ph.i.i.else ], [ %.else.val.else.val.else.val.sroa.speculated, %.lr.ph.i.i.else.else.else ] ; 2 uses
   %14 = getelementptr inbounds nuw i8, ptr %i.as, i64 %.05793
-  store i8 %.sroa.speculated100, ptr %14, align 1, !tbaa !13
+  store i8 %13, ptr %14, align 1, !tbaa !13
   %15 = add nuw nsw i64 %.05793, 1
-  %.not64.not.a = icmp ult i64 %.05793, %.058
-  br i1 %.not64.not.a, label %.lr.ph.split, label %._crit_edge, !llvm.loop !10
+  %.not64.not = icmp ult i64 %.05793, %.058
+  br i1 %.not64.not, label %.lr.ph.split, label %._crit_edge, !llvm.loop !10
 
 bb.p:                                             ; preds = %bb.c, %bb.f, %bb.e
   %.0 = phi i8 [ %i.aa, %bb.f ], [ %i.h, %bb.e ], [ %i.a, %bb.c ]

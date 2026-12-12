@@ -205,11 +205,11 @@ _ZNK4llvm20AArch64FrameLowering33hasSVECalleeSavesAboveFrameRecordERKNS_15Machin
   %i.ci = getelementptr inbounds nuw i8, ptr %i.f, i64 252
   %i.cj = getelementptr inbounds nuw i8, ptr %3, i64 104 ; 2 uses
   %i.ck = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 3 uses
-  %i.cl = getelementptr inbounds nuw i8, ptr %i.f, i64 226 ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 12 ; 5 uses
+  %i.cl = getelementptr inbounds nuw i8, ptr %i.f, i64 226 ; 3 uses
   %i.cm = shl nsw i32 %.014694104121, 3           ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %i.w, i64 8 ; 2 uses
   %i.co = getelementptr inbounds nuw i8, ptr %i.w, i64 32 ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %7, i64 12 ; 5 uses
   %i.cp = getelementptr inbounds nuw i8, ptr %i.f, i64 200
   %i.cq = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %4, i64 12
@@ -219,8 +219,8 @@ _ZNK4llvm20AArch64FrameLowering33hasSVECalleeSavesAboveFrameRecordERKNS_15Machin
   br i1 %i.d, label %_ZSt7reverseIPN12_GLOBAL__N_111RegPairInfoEEvT_S3_.exit, label %bb.bu
 
 bb.o:                                             ; preds = %.lr.ph, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_111RegPairInfoELb1EE9push_backERKS2_.exit
-  %.1330 = phi i32 [ %.014596102124, %.lr.ph ], [ %.6195220, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_111RegPairInfoELb1EE9push_backERKS2_.exit ] ; 3 uses
-  %.0149328 = phi i8 [ %i.bx, %.lr.ph ], [ %.1150193222, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_111RegPairInfoELb1EE9push_backERKS2_.exit ] ; 3 uses
+  %.1330 = phi i32 [ %.014596102124, %.lr.ph ], [ %.6312, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_111RegPairInfoELb1EE9push_backERKS2_.exit ] ; 3 uses
+  %.0149328 = phi i8 [ %i.bx, %.lr.ph ], [ %.1150310, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_111RegPairInfoELb1EE9push_backERKS2_.exit ] ; 4 uses
   %storemerge327 = phi i32 [ %.014890108115, %.lr.ph ], [ %i.of, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_111RegPairInfoELb1EE9push_backERKS2_.exit ] ; 7 uses
   %.145325 = phi i32 [ %.044, %.lr.ph ], [ %.347, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_111RegPairInfoELb1EE9push_backERKS2_.exit ] ; 5 uses
   %.151323 = phi i32 [ %.050, %.lr.ph ], [ %.353, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_111RegPairInfoELb1EE9push_backERKS2_.exit ] ; 5 uses
@@ -339,7 +339,7 @@ _ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194.thread: ; preds = %
 bb.p:                                             ; preds = %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit191, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit188, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit185, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194.thread
   %.sink386 = phi i32 [ 0, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit ], [ 2, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit188 ], [ 5, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194.thread ], [ 4, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit191 ], [ 1, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit185 ], [ 3, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194 ] ; 3 uses
   %.sink = phi ptr [ getelementptr inbounds nuw (i8, ptr @_ZN4llvm29AArch64MCRegisterClassStorageE, i64 3584), %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit ], [ getelementptr inbounds nuw (i8, ptr @_ZN4llvm29AArch64MCRegisterClassStorageE, i64 5824), %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit188 ], [ getelementptr inbounds nuw (i8, ptr @_ZN4llvm29AArch64MCRegisterClassStorageE, i64 4224), %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194.thread ], [ getelementptr inbounds nuw (i8, ptr @_ZN4llvm29AArch64MCRegisterClassStorageE, i64 5888), %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit191 ], [ getelementptr inbounds nuw (i8, ptr @_ZN4llvm29AArch64MCRegisterClassStorageE, i64 3520), %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit185 ], [ getelementptr inbounds nuw (i8, ptr @_ZN4llvm29AArch64MCRegisterClassStorageE, i64 704), %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194 ] ; 2 uses
-  %or.cond = phi i1 [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit188 ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194.thread ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit191 ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit185 ], [ %i.bo, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194 ] ; 7 uses
+  %or.cond = phi i1 [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit188 ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194.thread ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit191 ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit185 ], [ %i.bo, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194 ] ; 6 uses
   %i.fe = phi i1 [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit ], [ true, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit188 ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194.thread ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit191 ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit185 ], [ false, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194 ]
   store i32 %.sink386, ptr %i.bz, align 8, !tbaa !639
   store ptr %.sink, ptr %i.ca, align 8, !tbaa !631
@@ -360,7 +360,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %bb.r, %bb.p
-  %.2 = phi i32 [ %.1330, %bb.r ], [ %.1330, %bb.p ], [ %spec.select331, %bb.s ] ; 10 uses
+  %.2 = phi i32 [ %.1330, %bb.r ], [ %.1330, %bb.p ], [ %spec.select331, %bb.s ] ; 11 uses
   %i.fi = load ptr, ptr %0, align 8, !tbaa !386, !nonnull !58, !align !387 ; 3 uses
   %i.fj = load ptr, ptr %i.cc, align 8, !tbaa !459, !nonnull !58, !align !387
   %i.fk = getelementptr inbounds nuw i8, ptr %i.fj, i64 1072
@@ -666,8 +666,8 @@ bb.aq:                                            ; preds = %bb.ap
   br label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq, %bb.ap, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit199.thread
-  %i.lc = phi i32 [ %i.lb, %bb.aq ], [ %i.kx, %bb.ap ], [ %i.kx, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit199.thread ] ; 2 uses
-  %.val172 = phi i32 [ %.val173343, %bb.aq ], [ 0, %bb.ap ], [ %.val173343, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit199.thread ] ; 3 uses
+  %i.lc = phi i32 [ %i.lb, %bb.aq ], [ %i.kx, %bb.ap ], [ %i.kx, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit199.thread ] ; 3 uses
+  %.val172 = phi i32 [ %.val173343, %bb.aq ], [ 0, %bb.ap ], [ %.val173343, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit199.thread ] ; 4 uses
   %i.ld = add nsw i32 %.sink386, -3
   %spec.select.i217 = icmp ult i32 %i.ld, 2
   br i1 %spec.select.i217, label %bb.as, label %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.cont.thread168"
@@ -730,19 +730,20 @@ bb.ay:                                            ; preds = %bb.aw
   br label %bb.az
 
 "_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else": ; preds = %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219", %bb.as
-  %.sroa.speculated31.pre-phi = phi i32 [ %.0.i218, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219" ], [ %.sroa.speculated34, %bb.as ] ; 2 uses
-  %.252.ph = phi i32 [ %spec.select, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219" ], [ %.151323, %bb.as ]
-  %.246.ph = phi i32 [ %spec.select299, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219" ], [ %.145325, %bb.as ]
+  %.sroa.speculated31.pre-phi = phi i32 [ %.0.i218, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219" ], [ %.sroa.speculated34, %bb.as ]
+  %.252.ph = phi i32 [ %spec.select, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219" ], [ %.151323, %bb.as ] ; 2 uses
+  %.246.ph = phi i32 [ %spec.select299, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219" ], [ %.145325, %bb.as ] ; 2 uses
   %i.lx = icmp ne i32 %.val172, 0
   %i.ly = zext i1 %i.lx to i32
   %i.lz = shl nuw nsw i32 %i.gl, %i.ly
   %i.ma = mul nsw i32 %i.lz, %.014694104121
   %i.mb = add nsw i32 %i.ma, %.sroa.speculated31.pre-phi ; 2 uses
-  %spec.select300 = select i1 %or.cond, i32 %i.mb, i32 %.252.ph
-  %spec.select301 = select i1 %or.cond, i32 %.246.ph, i32 %i.mb
+  br i1 %or.cond, label %.cont, label %.else
+
+.else:                                            ; preds = %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else"
   br label %.cont
 
-bb.az:                                            ; preds = %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.cont.thread168", %bb.ax, %bb.ay
+bb.az:                                            ; preds = %bb.ay, %bb.ax, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.cont.thread168"
   %.3.ph = phi i32 [ %i.lw, %bb.ay ], [ %i.lq, %bb.ax ], [ %.2, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.cont.thread168" ] ; 2 uses
   %i.mc = icmp ne i32 %.val171, 0
   %i.md = zext i1 %i.mc to i32
@@ -751,14 +752,14 @@ bb.az:                                            ; preds = %"_ZZ30computeCallee
   %i.mg = add nsw i32 %i.mf, %.3.ph
   br label %.cont
 
-.cont:                                            ; preds = %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else", %bb.az
-  %9 = phi i32 [ %i.lo, %bb.az ], [ %i.lc, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ] ; 2 uses
-  %.val169 = phi i32 [ %.val171, %bb.az ], [ %.val172, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ] ; 11 uses
-  %10 = phi i32 [ %.3.ph, %bb.az ], [ %.sroa.speculated31.pre-phi, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ] ; 4 uses
-  %spec.select.i217161165182 = phi i1 [ false, %bb.az ], [ true, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ] ; 2 uses
-  %.353 = phi i32 [ %.151323, %bb.az ], [ %spec.select300, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ] ; 2 uses
-  %.347 = phi i32 [ %.145325, %bb.az ], [ %spec.select301, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ] ; 2 uses
-  %.4 = phi i32 [ %i.mg, %bb.az ], [ %.2, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ] ; 5 uses
+.cont:                                            ; preds = %.else, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else", %bb.az
+  %9 = phi i32 [ %i.lo, %bb.az ], [ %i.lc, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ], [ %i.lc, %.else ] ; 2 uses
+  %.val169 = phi i32 [ %.val171, %bb.az ], [ %.val172, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ], [ %.val172, %.else ] ; 11 uses
+  %10 = phi i32 [ %.3.ph, %bb.az ], [ %.252.ph, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ], [ %.246.ph, %.else ] ; 5 uses
+  %spec.select.i217161165181189 = phi i1 [ false, %bb.az ], [ true, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ], [ true, %.else ] ; 2 uses
+  %.353 = phi i32 [ %.151323, %bb.az ], [ %i.mb, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ], [ %.252.ph, %.else ] ; 2 uses
+  %.347 = phi i32 [ %.145325, %bb.az ], [ %.246.ph, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ], [ %i.mb, %.else ] ; 2 uses
+  %.4 = phi i32 [ %i.mg, %bb.az ], [ %.2, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_1clEii.exit219.else" ], [ %.2, %.else ] ; 6 uses
   br i1 %5, label %bb.ba, label %bb.bf
 
 bb.ba:                                            ; preds = %.cont
@@ -775,7 +776,7 @@ bb.bc:                                            ; preds = %bb.bb
 
 bb.bd:                                            ; preds = %bb.bb
   %i.mk = icmp eq i32 %.val169, 6
-  br i1 %i.mk, label %bb.be, label %.thread250
+  br i1 %i.mk, label %bb.be, label %bb.bk
 
 bb.be:                                            ; preds = %bb.bd, %bb.bc
   %i.ml = add nsw i32 %.4, %i.cm
@@ -788,7 +789,7 @@ bb.bf:                                            ; preds = %bb.bc, %bb.be, %bb.
   br i1 %or.cond13.not, label %bb.bg, label %_ZN4llvm16MachineFrameInfo18setObjectAlignmentEiNS_5AlignE.exit
 
 bb.bg:                                            ; preds = %bb.bf
-  %or.cond17.not = or i1 %spec.select.i217161165182, %i.fe
+  %or.cond17.not = or i1 %spec.select.i217161165181189, %i.fe
   br i1 %or.cond17.not, label %_ZN4llvm16MachineFrameInfo18setObjectAlignmentEiNS_5AlignE.exit, label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg
@@ -825,19 +826,24 @@ bb.bj:                                            ; preds = %bb.bi, %bb.bi, %bb.
   br label %_ZN4llvm16MachineFrameInfo18setObjectAlignmentEiNS_5AlignE.exit
 
 _ZN4llvm16MachineFrameInfo18setObjectAlignmentEiNS_5AlignE.exit: ; preds = %bb.bj, %bb.bi, %bb.bh, %bb.bg, %bb.bf
-  %.1150 = phi i8 [ %.0149328, %bb.bf ], [ 1, %bb.bh ], [ 0, %bb.bj ], [ 1, %bb.bg ], [ 0, %bb.bi ] ; 9 uses
-  %.6 = phi i32 [ %.5, %bb.bf ], [ %.5, %bb.bh ], [ %i.mp, %bb.bj ], [ %.5, %bb.bg ], [ %i.mp, %bb.bi ] ; 10 uses
+  %.1150 = phi i8 [ %.0149328, %bb.bf ], [ 1, %bb.bh ], [ 0, %bb.bj ], [ 1, %bb.bg ], [ 0, %bb.bi ] ; 6 uses
+  %.6 = phi i32 [ %.5, %bb.bf ], [ %.5, %bb.bh ], [ %i.mp, %bb.bj ], [ %.5, %bb.bg ], [ %i.mp, %bb.bi ] ; 7 uses
   %.sroa.speculated25 = select i1 %or.cond, i32 %.353, i32 %.347
-  %i.nd = select i1 %spec.select.i217161165182, i32 %.sroa.speculated25, i32 %.6 ; 4 uses
-  %i.ne = select i1 %i.d, i32 %i.nd, i32 %10      ; 4 uses
-  br i1 %5, label %bb.bk, label %bb.bn
+  %i.nd = select i1 %spec.select.i217161165181189, i32 %.sroa.speculated25, i32 %.6 ; 4 uses
+  %i.ne = select i1 %i.d, i32 %i.nd, i32 %10      ; 2 uses
+  br i1 %5, label %11, label %bb.bn
 
-bb.bk:                                            ; preds = %_ZN4llvm16MachineFrameInfo18setObjectAlignmentEiNS_5AlignE.exit
+11:                                               ; preds = %_ZN4llvm16MachineFrameInfo18setObjectAlignmentEiNS_5AlignE.exit
+  %12 = load i8, ptr %i.cl, align 2, !tbaa !418, !range !57, !noundef !58
+  %13 = trunc nuw i8 %12 to i1
+  br i1 %13, label %bb.bl, label %bb.bo
+
+bb.bk:                                            ; preds = %bb.bd
   %i.nf = load i8, ptr %i.cl, align 2, !tbaa !418, !range !57, !noundef !58
   %i.ng = trunc nuw i8 %i.nf to i1
-  br i1 %i.ng, label %bb.bl, label %bb.bo
+  br i1 %i.ng, label %.thread250, label %bb.bo
 
-bb.bl:                                            ; preds = %bb.bk
+bb.bl:                                            ; preds = %11
   br i1 %i.d, label %bb.bm, label %.thread202
 
 bb.bm:                                            ; preds = %bb.bl
@@ -860,15 +866,18 @@ bb.bn:                                            ; preds = %_ZN4llvm16MachineFr
   store i32 %i.nm, ptr %8, align 4, !tbaa !644
   br label %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit.thread"
 
-bb.bo:                                            ; preds = %bb.bk
-  %i.nn = sdiv i32 %i.ne, %i.gl
+bb.bo:                                            ; preds = %bb.bk, %11
+  %.1150311326 = phi i8 [ %.0149328, %bb.bk ], [ %.1150, %11 ] ; 2 uses
+  %.6313322 = phi i32 [ %.4, %bb.bk ], [ %.6, %11 ] ; 2 uses
+  %.0.ph.ph = phi i32 [ %10, %bb.bk ], [ %i.ne, %11 ] ; 3 uses
+  %i.nn = sdiv i32 %.0.ph.ph, %i.gl
   store i32 %i.nn, ptr %8, align 4, !tbaa !644
   %.not3.i = icmp eq i32 %.val169, 0
   br i1 %.not3.i, label %bb.bq, label %bb.bp
 
-.thread250:                                       ; preds = %bb.bd, %.thread202
-  %.1150194201206.ph369 = phi i8 [ %.1150, %.thread202 ], [ %.0149328, %bb.bd ] ; 2 uses
-  %.6196200208.ph368 = phi i32 [ %.6, %.thread202 ], [ %.4, %bb.bd ] ; 2 uses
+.thread250:                                       ; preds = %bb.bk, %.thread202
+  %.1150194201206.ph369 = phi i8 [ %.1150, %.thread202 ], [ %.0149328, %bb.bk ] ; 2 uses
+  %.6196200208.ph368 = phi i32 [ %.6, %.thread202 ], [ %.4, %bb.bk ] ; 2 uses
   %i.no = sdiv i32 %10, %i.gl
   store i32 %i.no, ptr %8, align 4, !tbaa !644
   %.not3.i255 = icmp eq i32 %.val169, 0
@@ -881,7 +890,9 @@ bb.bo:                                            ; preds = %bb.bk
   br i1 %.not3.i230, label %bb.bq, label %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit.thread"
 
 bb.bp:                                            ; preds = %.thread370, %bb.bo
-  %.0.ph.ph377 = phi i32 [ %i.nk, %.thread370 ], [ %i.ne, %bb.bo ] ; 2 uses
+  %.0.ph.ph348 = phi i32 [ %i.nk, %.thread370 ], [ %.0.ph.ph, %bb.bo ] ; 2 uses
+  %.0.ph.ph377 = phi i32 [ %.6, %.thread370 ], [ %.6313322, %bb.bo ] ; 4 uses
+  %.1150311326346 = phi i8 [ %.1150, %.thread370 ], [ %.1150311326, %bb.bo ] ; 4 uses
   br i1 %i.d, label %.split269, label %.split273
 
 .split273:                                        ; preds = %bb.bp
@@ -897,9 +908,9 @@ bb.bp:                                            ; preds = %.thread370, %bb.bo
   br i1 %spec.select2.i, label %bb.br, label %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit.thread"
 
 bb.bq:                                            ; preds = %.thread250, %.thread225, %bb.bo
-  %.0.ph240 = phi i32 [ %i.nd, %.thread225 ], [ %i.ne, %bb.bo ], [ %10, %.thread250 ]
-  %.1150193.ph237 = phi i8 [ %.1150, %.thread225 ], [ %.1150, %bb.bo ], [ %.1150194201206.ph369, %.thread250 ] ; 3 uses
-  %.6195.ph234 = phi i32 [ %.6, %.thread225 ], [ %.6, %bb.bo ], [ %.6196200208.ph368, %.thread250 ] ; 3 uses
+  %.1150311325 = phi i8 [ %.1150, %.thread225 ], [ %.1150311326, %bb.bo ], [ %.1150194201206.ph369, %.thread250 ] ; 3 uses
+  %.6313321 = phi i32 [ %.6, %.thread225 ], [ %.6313322, %bb.bo ], [ %.6196200208.ph368, %.thread250 ] ; 3 uses
+  %.6195.ph234 = phi i32 [ %i.nd, %.thread225 ], [ %.0.ph.ph, %bb.bo ], [ %10, %.thread250 ]
   %.not.i230 = icmp ne i32 %storemerge327, 0
   %i.nu = icmp eq i32 %.sroa.0.0.copyload.i, 2
   %or.cond302 = and i1 %.not.i230, %i.nu
@@ -914,15 +925,15 @@ bb.bq:                                            ; preds = %.thread250, %.threa
   br i1 %i.ny, label %bb.br, label %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit.thread"
 
 bb.br:                                            ; preds = %.split273, %.split269, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit"
-  %.6195.ph232272 = phi i32 [ %.6, %.split269 ], [ %.6195.ph234, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit" ], [ %.6, %.split273 ]
-  %.1150193.ph235271 = phi i8 [ %.1150, %.split269 ], [ %.1150193.ph237, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit" ], [ %.1150, %.split273 ]
-  %.0.ph238270 = phi i32 [ %.0.ph.ph377, %.split269 ], [ %.0.ph240, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit" ], [ %.0.ph.ph377, %.split273 ]
+  %.1150311327 = phi i8 [ %.1150311326346, %.split269 ], [ %.1150311325, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit" ], [ %.1150311326346, %.split273 ]
+  %.6313323 = phi i32 [ %.0.ph.ph377, %.split269 ], [ %.6313321, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit" ], [ %.0.ph.ph377, %.split273 ]
+  %.0.ph238270 = phi i32 [ %.0.ph.ph348, %.split269 ], [ %.6195.ph234, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit" ], [ %.0.ph.ph348, %.split273 ]
   store i32 %.0.ph238270, ptr %i.cp, align 8, !tbaa !622
   br label %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit.thread"
 
 "_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit.thread": ; preds = %.thread225, %.thread250, %bb.bq, %.split273, %.split269, %bb.bn, %bb.br, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit"
-  %.1150193222 = phi i8 [ %.1150193.ph235271, %bb.br ], [ %.1150193.ph237, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit" ], [ %.1150, %bb.bn ], [ %.1150194201206.ph369, %.thread250 ], [ %.1150, %.split269 ], [ %.1150, %.split273 ], [ %.1150, %.thread225 ], [ %.1150193.ph237, %bb.bq ]
-  %.6195220 = phi i32 [ %.6195.ph232272, %bb.br ], [ %.6195.ph234, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit" ], [ %.6, %bb.bn ], [ %.6196200208.ph368, %.thread250 ], [ %.6, %.split269 ], [ %.6, %.split273 ], [ %.6, %.thread225 ], [ %.6195.ph234, %bb.bq ]
+  %.6312 = phi i32 [ %.6, %.thread225 ], [ %.6196200208.ph368, %.thread250 ], [ %.6313321, %bb.bq ], [ %.0.ph.ph377, %.split273 ], [ %.0.ph.ph377, %.split269 ], [ %.6, %bb.bn ], [ %.6313323, %bb.br ], [ %.6313321, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit" ]
+  %.1150310 = phi i8 [ %.1150, %.thread225 ], [ %.1150194201206.ph369, %.thread250 ], [ %.1150311325, %bb.bq ], [ %.1150311326346, %.split273 ], [ %.1150311326346, %.split269 ], [ %.1150, %bb.bn ], [ %.1150311327, %bb.br ], [ %.1150311325, %"_ZZ30computeCalleeSaveRegisterPairsRKN4llvm20AArch64FrameLoweringERNS_15MachineFunctionENS_8ArrayRefINS_15CalleeSavedInfoEEEPKNS_18TargetRegisterInfoERNS_15SmallVectorImplIN12_GLOBAL__N_111RegPairInfoEEEbENK3$_2clEv.exit" ]
   %i.nz = load i32, ptr %i.cq, align 8, !tbaa !435 ; 2 uses
   %i.oa = load i32, ptr %i.cr, align 4, !tbaa !436
   %.not.i231 = icmp ult i32 %i.nz, %i.oa

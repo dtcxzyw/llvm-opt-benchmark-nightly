@@ -205,7 +205,7 @@ bb.a:
   %sqrt.i = tail call float @llvm.sqrt.f32(float %i.k) ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.m = fcmp ogt float %sqrt.i, f0x34000000
-  br i1 %i.m, label %bb.b, label %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.a
+  br i1 %i.m, label %bb.b, label %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit
 
 bb.b:                                             ; preds = %bb.a
   %i.n = fneg float %i.i
@@ -214,49 +214,66 @@ bb.b:                                             ; preds = %bb.a
   %i.q = insertelement <2 x float> poison, float %sqrt.i, i64 0
   %i.r = shufflevector <2 x float> %i.q, <2 x float> poison, <2 x i32> zeroinitializer
   %i.s = fdiv <2 x float> %i.p, %i.r
-  br label %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.a
+  br label %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit
 
-_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.a: ; preds = %bb.a, %bb.b
-  %storemerge = phi <2 x float> [ %i.s, %bb.b ], [ <float 1.000000e+00, float 0.000000e+00>, %bb.a ] ; 3 uses
+_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit: ; preds = %bb.a, %bb.b
+  %storemerge = phi <2 x float> [ %i.s, %bb.b ], [ <float 1.000000e+00, float 0.000000e+00>, %bb.a ] ; 7 uses
   store <2 x float> %storemerge, ptr %i.l, align 4, !tbaa !155
   %.sroa.0.0.copyload = load float, ptr %0, align 4, !tbaa !155 ; 3 uses
-  %.sroa.10.0.copyload = load float, ptr %i.g, align 4, !tbaa !155 ; 3 uses
+  %.sroa.10.0.copyload = load float, ptr %i.g, align 4, !tbaa !155 ; 4 uses
   %.sroa.13.0.copyload = load float, ptr %i.e, align 4, !tbaa !155 ; 2 uses
-  %.sroa.16.0.copyload = load float, ptr %spec.select.i.i, align 4, !tbaa !155 ; 3 uses
+  %.sroa.16.0.copyload = load float, ptr %spec.select.i.i, align 4, !tbaa !155 ; 4 uses
   %5 = load i32, ptr %1, align 4, !tbaa !397      ; 3 uses
-  %.not = icmp eq i32 %5, 0                       ; 2 uses
+  %.not = icmp eq i32 %5, 0                       ; 3 uses
   %6 = getelementptr inbounds nuw i8, ptr %1, i64 4
   %7 = load i32, ptr %6, align 4, !tbaa !398      ; 3 uses
-  %.not91 = icmp eq i32 %7, 0                     ; 2 uses
-  %.not.not.i.i.not = icmp eq i32 %5, 1           ; 4 uses
+  %.not94 = icmp eq i32 %7, 0                     ; 2 uses
+  %.not.not.i.i.not = icmp eq i32 %5, 1           ; 5 uses
+  %.not43.not.i.i.not = icmp eq i32 %7, 1         ; 2 uses
   %8 = select i1 %.not.not.i.i.not, float %.sroa.13.0.copyload, float %.sroa.0.0.copyload ; 2 uses
-  %9 = icmp ult i32 %5, 2
-  %.not43.not.i.i.not = icmp eq i32 %7, 1         ; 4 uses
-  %10 = select i1 %.not43.not.i.i.not, float %.sroa.13.0.copyload, float %.sroa.0.0.copyload ; 2 uses
-  %i.t = fneg float %10
-  %i.u = extractelement <2 x float> %storemerge, i64 1 ; 4 uses
+  br i1 %.not43.not.i.i.not, label %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.thread, label %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont
+
+_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.thread: ; preds = %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit
+  %9 = fneg float %.sroa.13.0.copyload
+  %10 = extractelement <2 x float> %storemerge, i64 1
+  %11 = fmul float %10, %9
+  %12 = extractelement <2 x float> %storemerge, i64 0
+  %13 = tail call float @llvm.fmuladd.f32(float %12, float %8, float %11) ; 2 uses
+  %.sroa.0.1 = select i1 %.not.not.i.i.not, float %.sroa.0.0.copyload, float %13
+  %.sroa.speculate.load.false.sroa.speculated86 = select i1 %.not.not.i.i.not, float %.sroa.16.0.copyload, float %13
+  %.sroa.speculated87 = select i1 %.not, float %.sroa.10.0.copyload, float %.sroa.speculate.load.false.sroa.speculated86
+  br label %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.a
+
+_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont: ; preds = %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit
+  %14 = extractelement <2 x float> %storemerge, i64 0
+  %15 = fmul float %14, %.sroa.0.0.copyload
+  %16 = extractelement <2 x float> %storemerge, i64 1
+  %17 = tail call float @llvm.fmuladd.f32(float %16, float %8, float %15) ; 4 uses
+  %.sroa.speculate.load.false.sroa.speculated = select i1 %.not.not.i.i.not, float %.sroa.16.0.copyload, float %17
+  %.sroa.speculated = select i1 %.not, float %.sroa.10.0.copyload, float %.sroa.speculate.load.false.sroa.speculated ; 2 uses
+  br i1 %.not94, label %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.a, label %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.else84
+
+_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.else84: ; preds = %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont
+  br label %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.a
+
+_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.a: ; preds = %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.thread, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.else84
+  %.sroa.speculated91 = phi float [ %.sroa.speculated, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont ], [ %.sroa.speculated87, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.thread ], [ %.sroa.speculated, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.else84 ] ; 2 uses
+  %.sroa.0.089 = phi float [ %17, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont ], [ %.sroa.0.1, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.thread ], [ %17, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.else84 ]
+  %18 = phi float [ %.sroa.10.0.copyload, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont ], [ %.sroa.16.0.copyload, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.thread ], [ %17, %_Z18polarDecompositionRK11btMatrix2x2R14GivensRotationS1_.exit.cont.else84 ] ; 2 uses
+  %i.t = fneg float %18
+  %i.u = extractelement <2 x float> %storemerge, i64 1 ; 2 uses
   %i.v = fmul float %i.u, %i.t
-  %i.w = extractelement <2 x float> %storemerge, i64 0 ; 4 uses
-  %11 = tail call float @llvm.fmuladd.f32(float %i.w, float %8, float %i.v)
-  %.sroa.0.1 = select i1 %.not.not.i.i.not, float %.sroa.0.0.copyload, float %11
-  %12 = fmul float %i.w, %10
-  %i.x = tail call float @llvm.fmuladd.f32(float %i.u, float %8, float %12) ; 2 uses
-  %.sroa.0.0 = select i1 %.not43.not.i.i.not, float %.sroa.0.1, float %i.x ; 2 uses
-  %.sroa.speculate.load.false87.sroa.speculated = select i1 %.not.not.i.i.not, float %.sroa.16.0.copyload, float %.sroa.0.0
-  %.sroa.speculated88 = select i1 %.not, float %.sroa.10.0.copyload, float %.sroa.speculate.load.false87.sroa.speculated ; 2 uses
-  %.sroa.speculate.load.false.sroa.speculated = select i1 %.not43.not.i.i.not, float %.sroa.16.0.copyload, float %i.x
-  %.sroa.speculated = select i1 %.not91, float %.sroa.10.0.copyload, float %.sroa.speculate.load.false.sroa.speculated ; 2 uses
-  %13 = fneg float %.sroa.speculated
-  %14 = fmul float %i.u, %13
-  %15 = tail call float @llvm.fmuladd.f32(float %i.w, float %.sroa.speculated88, float %14) ; 3 uses
-  %.sroa.0.3 = select i1 %9, float %.sroa.0.0, float %15
-  %.sroa.10.1 = select i1 %.not, float %15, float %.sroa.10.0.copyload
-  %i.y = fmul float %i.w, %.sroa.speculated
-  %i.z = tail call float @llvm.fmuladd.f32(float %i.u, float %.sroa.speculated88, float %i.y) ; 3 uses
+  %i.w = extractelement <2 x float> %storemerge, i64 0 ; 2 uses
+  %i.x = tail call float @llvm.fmuladd.f32(float %i.w, float %.sroa.speculated91, float %i.v) ; 3 uses
+  %19 = icmp ult i32 %5, 2
+  %.sroa.0.3 = select i1 %19, float %.sroa.0.089, float %i.x
+  %.sroa.10.1 = select i1 %.not, float %i.x, float %.sroa.10.0.copyload
+  %i.y = fmul float %i.w, %18
+  %i.z = tail call float @llvm.fmuladd.f32(float %i.u, float %.sroa.speculated91, float %i.y) ; 3 uses
   %i.aa = icmp ult i32 %7, 2
   %.sroa.0.2 = select i1 %i.aa, float %.sroa.0.3, float %i.z ; 6 uses
-  %.sroa.10.0 = select i1 %.not91, float %i.z, float %.sroa.10.1 ; 5 uses
-  %simplifycfg.merge = select i1 %.not.not.i.i.not, float %15, float %.sroa.16.0.copyload
+  %.sroa.10.0 = select i1 %.not94, float %i.z, float %.sroa.10.1 ; 5 uses
+  %simplifycfg.merge = select i1 %.not.not.i.i.not, float %i.x, float %.sroa.16.0.copyload
   %.sroa.16.0 = select i1 %.not43.not.i.i.not, float %i.z, float %simplifycfg.merge ; 4 uses
   %i.ab = fcmp oeq float %.sroa.10.0, 0.000000e+00
   br i1 %i.ab, label %bb.c, label %bb.d
