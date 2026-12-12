@@ -204,16 +204,18 @@ bb.a:
 tailrecurse:                                      ; preds = %bb.t, %bb.a
   %.tr121 = phi ptr [ %1, %bb.a ], [ %.tr122, %bb.t ] ; 3 uses
   %.tr122 = phi ptr [ %2, %bb.a ], [ %.tr121, %bb.t ] ; 3 uses
-  %i.c = phi <2 x double> [ %i.b, %bb.a ], [ %i.g, %bb.t ] ; 10 uses
-  %i.d = phi <2 x double> [ %i.a, %bb.a ], [ %i.f, %bb.t ] ; 10 uses
+  %i.c = phi <2 x double> [ %i.b, %bb.a ], [ %i.g, %bb.t ] ; 8 uses
+  %i.d = phi <2 x double> [ %i.a, %bb.a ], [ %i.f, %bb.t ] ; 8 uses
   %i.e = getelementptr inbounds nuw i8, ptr %.tr122, i64 16
-  %i.f = load <2 x double>, ptr %i.e, align 8, !tbaa !54 ; 13 uses
-  %i.g = load <2 x double>, ptr %.tr122, align 8, !tbaa !54 ; 13 uses
-  %7 = fcmp olt <2 x double> %i.d, %i.g
-  %8 = extractelement <2 x i1> %7, i64 1
-  %9 = fcmp ogt <2 x double> %i.c, %i.f
-  %10 = extractelement <2 x i1> %9, i64 1
-  %or.cond117 = select i1 %8, i1 true, i1 %10
+  %i.f = load <2 x double>, ptr %i.e, align 8, !tbaa !54 ; 11 uses
+  %i.g = load <2 x double>, ptr %.tr122, align 8, !tbaa !54 ; 11 uses
+  %7 = extractelement <2 x double> %i.g, i64 1    ; 3 uses
+  %8 = extractelement <2 x double> %i.d, i64 1    ; 3 uses
+  %9 = fcmp olt double %8, %7
+  %10 = extractelement <2 x double> %i.c, i64 1   ; 3 uses
+  %11 = extractelement <2 x double> %i.f, i64 1   ; 3 uses
+  %12 = fcmp ogt double %10, %11
+  %or.cond117 = select i1 %9, i1 true, i1 %12
   br i1 %or.cond117, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %tailrecurse
@@ -262,24 +264,20 @@ bb.e:                                             ; preds = %bb.c
   br i1 %or.cond119, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
+  %13 = fcmp olt double %10, %7
+  %14 = fcmp olt double %11, %8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !200)
-  %11 = tail call noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #34, !noalias !200 ; 5 uses
-  %12 = shufflevector <2 x double> %i.c, <2 x double> %i.f, <2 x i32> <i32 1, i32 3>
-  %13 = shufflevector <2 x double> %i.g, <2 x double> %i.d, <2 x i32> <i32 1, i32 3>
-  %14 = fcmp olt <2 x double> %12, %13
-  %15 = shufflevector <2 x double> %i.g, <2 x double> %i.f, <2 x i32> <i32 1, i32 3>
-  %16 = shufflevector <2 x double> %i.c, <2 x double> %i.d, <2 x i32> <i32 1, i32 3>
-  %17 = select <2 x i1> %14, <2 x double> %15, <2 x double> %16 ; 2 uses
-  store double %i.h, ptr %11, align 8, !tbaa !48, !noalias !200
-  %i.ad = getelementptr inbounds nuw i8, ptr %11, i64 8
-  %18 = extractelement <2 x double> %17, i64 0
-  store double %18, ptr %i.ad, align 8, !tbaa !49, !noalias !200
-  %i.ae = getelementptr inbounds nuw i8, ptr %11, i64 16
+  %15 = tail call noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #34, !noalias !200 ; 5 uses
+  %.sroa.speculated43 = select i1 %13, double %7, double %10
+  %.sroa.speculated61 = select i1 %14, double %11, double %8
+  store double %i.h, ptr %15, align 8, !tbaa !48, !noalias !200
+  %i.ad = getelementptr inbounds nuw i8, ptr %15, i64 8
+  store double %.sroa.speculated43, ptr %i.ad, align 8, !tbaa !49, !noalias !200
+  %i.ae = getelementptr inbounds nuw i8, ptr %15, i64 16
   store double %i.j, ptr %i.ae, align 8, !tbaa !50, !noalias !200
-  %i.af = getelementptr inbounds nuw i8, ptr %11, i64 24
-  %19 = extractelement <2 x double> %17, i64 1
-  store double %19, ptr %i.af, align 8, !tbaa !51, !noalias !200
-  store ptr %11, ptr %0, align 8, !tbaa !53, !alias.scope !200
+  %i.af = getelementptr inbounds nuw i8, ptr %15, i64 24
+  store double %.sroa.speculated61, ptr %i.af, align 8, !tbaa !51, !noalias !200
+  store ptr %15, ptr %0, align 8, !tbaa !53, !alias.scope !200
   br label %bb.v
 
 bb.g:                                             ; preds = %bb.e

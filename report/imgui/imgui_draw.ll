@@ -205,9 +205,9 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 define void @_ZN10ImDrawList12PushClipRectERK6ImVec2S2_b(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(224) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(8) %1, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(8) %2, i1 noundef zeroext %3) local_unnamed_addr #10 align 2 {
 bb.a:
   %i.a = load <2 x float>, ptr %1, align 4, !tbaa !29 ; 3 uses
-  %4 = load float, ptr %2, align 4, !tbaa !238    ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %i.b = load float, ptr %5, align 4, !tbaa !239  ; 3 uses
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 4
+  %5 = load float, ptr %2, align 4, !tbaa !238    ; 3 uses
+  %i.b = load float, ptr %4, align 4, !tbaa !239  ; 3 uses
   br i1 %3, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
@@ -215,12 +215,12 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 104
   %.sroa.7.0.copyload = load float, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !29 ; 2 uses
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 108
-  %.sroa.9.0.copyload = load float, ptr %.sroa.9.0..sroa_idx, align 4, !tbaa !29 ; 2 uses
   %i.d = load <2 x float>, ptr %i.c, align 8, !tbaa !29 ; 2 uses
   %i.e = fcmp olt <2 x float> %i.a, %i.d
   %i.f = select <2 x i1> %i.e, <2 x float> %i.d, <2 x float> %i.a ; 2 uses
-  %i.g = fcmp ogt float %4, %.sroa.7.0.copyload
-  %.sroa.12.0 = select i1 %i.g, float %.sroa.7.0.copyload, float %4 ; 2 uses
+  %i.g = fcmp ogt float %5, %.sroa.7.0.copyload
+  %.sroa.9.0.copyload = load float, ptr %.sroa.9.0..sroa_idx, align 4, !tbaa !29 ; 2 uses
+  %.sroa.12.0 = select i1 %i.g, float %.sroa.7.0.copyload, float %5 ; 2 uses
   %i.h = fcmp ogt float %i.b, %.sroa.9.0.copyload
   br i1 %i.h, label %bb.c, label %bb.d
 
@@ -228,8 +228,8 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
-  %.sroa.17.0 = phi float [ %.sroa.9.0.copyload, %bb.c ], [ %i.b, %bb.b ], [ %i.b, %bb.a ] ; 2 uses
-  %.sroa.12.1 = phi float [ %.sroa.12.0, %bb.c ], [ %.sroa.12.0, %bb.b ], [ %4, %bb.a ] ; 2 uses
+  %.sroa.17.0 = phi float [ %.sroa.9.0.copyload, %bb.c ], [ %i.b, %bb.b ], [ %i.b, %bb.a ]
+  %.sroa.12.1 = phi float [ %.sroa.12.0, %bb.c ], [ %.sroa.12.0, %bb.b ], [ %5, %bb.a ]
   %i.i = phi <2 x float> [ %i.f, %bb.c ], [ %i.f, %bb.b ], [ %i.a, %bb.a ] ; 4 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 160 ; 5 uses
   %i.k = load i32, ptr %i.j, align 8, !tbaa !95   ; 6 uses
@@ -282,28 +282,26 @@ bb.h:                                             ; preds = %bb.g, %_ZNK8ImVecto
 _ZN8ImVectorI6ImVec4E9push_backERKS0_.exit:       ; preds = %._ZN8ImVectorI6ImVec4E7reserveEi.exit_crit_edge.i, %bb.h
   %i.ac = phi i32 [ %i.k, %._ZN8ImVectorI6ImVec4E7reserveEi.exit_crit_edge.i ], [ %.pre3.i, %bb.h ]
   %i.ad = phi ptr [ %.pre.i, %._ZN8ImVectorI6ImVec4E7reserveEi.exit_crit_edge.i ], [ %i.v, %bb.h ]
-  %6 = extractelement <2 x float> %i.i, i64 1     ; 2 uses
-  %7 = fcmp oge float %6, %.sroa.17.0
-  %8 = select i1 %7, float %6, float %.sroa.17.0  ; 2 uses
-  %9 = extractelement <2 x float> %i.i, i64 0     ; 2 uses
-  %10 = fcmp oge float %9, %.sroa.12.1
-  %11 = select i1 %10, float %9, float %.sroa.12.1 ; 2 uses
-  %12 = sext i32 %i.ac to i64
-  %13 = getelementptr inbounds [16 x i8], ptr %i.ad, i64 %12 ; 3 uses
-  store <2 x float> %i.i, ptr %13, align 4
-  %.sroa.12.0..sroa_idx15 = getelementptr inbounds nuw i8, ptr %13, i64 8
-  store float %11, ptr %.sroa.12.0..sroa_idx15, align 4
-  %.sroa.17.0..sroa_idx18 = getelementptr inbounds nuw i8, ptr %13, i64 12
-  store float %8, ptr %.sroa.17.0..sroa_idx18, align 4
+  %6 = sext i32 %i.ac to i64
+  %7 = getelementptr inbounds [16 x i8], ptr %i.ad, i64 %6 ; 2 uses
+  store <2 x float> %i.i, ptr %7, align 4
+  %.sroa.12.0..sroa_idx15 = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %8 = insertelement <2 x float> poison, float %.sroa.12.1, i64 0
+  %9 = insertelement <2 x float> %8, float %.sroa.17.0, i64 1 ; 2 uses
+  %10 = fcmp oge <2 x float> %i.i, %9
+  %11 = select <2 x i1> %10, <2 x float> %i.i, <2 x float> %9 ; 3 uses
+  store <2 x float> %11, ptr %.sroa.12.0..sroa_idx15, align 4
   %i.ae = load i32, ptr %i.j, align 8, !tbaa !95
   %i.af = add nsw i32 %i.ae, 1
   store i32 %i.af, ptr %i.j, align 8, !tbaa !95
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 96
   store <2 x float> %i.i, ptr %i.ag, align 8, !tbaa !29
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 104
-  store float %11, ptr %.sroa.12.0..sroa_idx, align 8, !tbaa !29
+  %12 = extractelement <2 x float> %11, i64 0
+  store float %12, ptr %.sroa.12.0..sroa_idx, align 8, !tbaa !29
   %.sroa.17.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 108
-  store float %8, ptr %.sroa.17.0..sroa_idx, align 4, !tbaa !29
+  %13 = extractelement <2 x float> %11, i64 1
+  store float %13, ptr %.sroa.17.0..sroa_idx, align 4, !tbaa !29
   tail call void @_ZN10ImDrawList18_OnChangedClipRectEv(ptr noundef nonnull align 8 dereferenceable(224) %0)
   ret void
 }

@@ -205,7 +205,7 @@ readbits.exit136:                                 ; preds = %bb.i, %bb.g
   %i.bv = add nsw i32 %i.bm, 1
   %i.bw = sdiv i32 %i.bv, 2                       ; 2 uses
   %i.bx = sub nsw i32 0, %i.bw
-  %spec.select.i137 = select i1 %i.bk, i32 %i.bw, i32 %i.bx ; 4 uses
+  %spec.select.i137 = select i1 %i.bk, i32 %i.bw, i32 %i.bx ; 3 uses
   %i.by = load i8, ptr %i.bu, align 1, !tbaa !19
   %i.bz = lshr i32 128, %i.bt
   br label %.lr.ph.i138
@@ -244,7 +244,7 @@ bb.j:                                             ; preds = %.lr.ph.i138
   %i.cn = or disjoint i32 %i.cl, %i.cm
   %i.co = zext i8 %.1.i145 to i32
   %i.cp = and i32 %.117.i144, %i.co
-  %i.cq = icmp ne i32 %i.cp, 0                    ; 2 uses
+  %i.cq = icmp ne i32 %i.cp, 0                    ; 3 uses
   %i.cr = zext i1 %i.cq to i32
   %i.cs = or disjoint i32 %i.cn, %i.cr            ; 2 uses
   %i.ct = add nsw i32 %i.cj, 1                    ; 2 uses
@@ -276,9 +276,14 @@ readbits.exit148:                                 ; preds = %bb.m, %bb.k
   %i.cz = phi i32 [ 0, %bb.k ], [ %i.cy, %bb.m ]  ; 4 uses
   %i.da = phi ptr [ %i.cv, %bb.k ], [ %i.cx, %bb.m ] ; 3 uses
   %i.db = add nsw i32 %i.cs, 1
-  %i.dc = sdiv i32 %i.db, 2                       ; 2 uses
-  %i.dd = sub nsw i32 0, %i.dc
-  %spec.select.i149 = select i1 %i.cq, i32 %i.dc, i32 %i.dd ; 4 uses
+  %i.dc = sdiv i32 %i.db, 2                       ; 3 uses
+  %i.dd = sub nsw i32 0, %i.dc                    ; 2 uses
+  %4 = insertelement <2 x i1> <i1 true, i1 poison>, i1 %i.cq, i64 1
+  %5 = insertelement <2 x i32> poison, i32 %spec.select.i137, i64 0 ; 2 uses
+  %6 = insertelement <2 x i32> %5, i32 %i.dc, i64 1
+  %7 = insertelement <2 x i32> poison, i32 %i.dd, i64 1
+  %8 = select <2 x i1> %4, <2 x i32> %6, <2 x i32> %7
+  %spec.select.i149 = select i1 %i.cq, i32 %i.dc, i32 %i.dd ; 3 uses
   %i.de = load i8, ptr %i.da, align 1, !tbaa !19
   %i.df = lshr i32 128, %i.cz
   %i.dg = zext i8 %i.de to i32                    ; 2 uses
@@ -681,10 +686,7 @@ readbits.exit193:                                 ; preds = %.lr.ph.i183.7, %bb.
   %i.or = getelementptr inbounds nuw i8, ptr %i.k, i64 12 ; 2 uses
   %i.os = getelementptr inbounds nuw i8, ptr %i.k, i64 16 ; 2 uses
   %i.ot = getelementptr inbounds nuw i8, ptr %i.k, i64 20 ; 2 uses
-  %4 = insertelement <2 x i32> poison, i32 %spec.select.i137, i64 0
-  %5 = insertelement <2 x i32> %4, i32 %spec.select.i149, i64 1
-  %6 = insertelement <2 x i32> poison, i32 %spec.select.i, i64 0
-  %i.ou = insertelement <2 x i32> %6, i32 %spec.select.i137, i64 1
+  %i.ou = insertelement <2 x i32> %5, i32 %spec.select.i149, i64 1
   br label %bb.ah
 
 bb.ah:                                            ; preds = %.lr.ph352, %bb.bu
@@ -694,7 +696,7 @@ bb.ah:                                            ; preds = %.lr.ph352, %bb.bu
   %.0114344 = phi i32 [ %i.m, %.lr.ph352 ], [ %.3117, %bb.bu ] ; 7 uses
   %.sroa.071.0341 = phi i32 [ %spec.select.i, %.lr.ph352 ], [ %.sroa.071.5, %bb.bu ] ; 5 uses
   %.0118332 = phi i32 [ %i.nv, %.lr.ph352 ], [ %.1119, %bb.bu ] ; 10 uses
-  %i.ov = phi <2 x i32> [ %5, %.lr.ph352 ], [ %i.adj, %bb.bu ] ; 5 uses
+  %i.ov = phi <2 x i32> [ %i.ou, %.lr.ph352 ], [ %i.adj, %bb.bu ] ; 5 uses
   %i.ow = load ptr, ptr %i.g, align 8, !tbaa !16  ; 3 uses
   %i.ox = load i8, ptr %i.ow, align 1, !tbaa !19
   %i.oy = load i32, ptr %i.h, align 4, !tbaa !12  ; 3 uses
@@ -1097,7 +1099,7 @@ positive_int.exit208.2:                           ; preds = %bb.bb, %bb.ba, %bb.
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ] ; 2 uses
-  %.2325 = phi ptr [ %.1658, %.lr.ph.preheader ], [ %13, %.lr.ph ] ; 3 uses
+  %.2325 = phi ptr [ %.1658, %.lr.ph.preheader ], [ %11, %.lr.ph ] ; 3 uses
   %.sroa.071.2323 = phi i32 [ %.sroa.071.1656, %.lr.ph.preheader ], [ %i.vn, %.lr.ph ]
   %i.ve = phi <2 x i32> [ %i.vc, %.lr.ph.preheader ], [ %i.vv, %.lr.ph ]
   %.idx = mul nuw nsw i64 %indvars.iv, 12
@@ -1118,23 +1120,20 @@ positive_int.exit208.2:                           ; preds = %bb.bb, %bb.ba, %bb.
   %i.vs = icmp eq <2 x i32> %i.vr, zeroinitializer
   %i.vt = sub nsw <2 x i32> zeroinitializer, %i.vq
   %i.vu = select <2 x i1> %i.vs, <2 x i32> %i.vt, <2 x i32> %i.vq
-  %i.vv = add nsw <2 x i32> %i.vu, %i.ve          ; 4 uses
-  %7 = getelementptr inbounds nuw i8, ptr %.2325, i64 8
-  %8 = shufflevector <2 x i32> %i.vv, <2 x i32> poison, <2 x i32> <i32 poison, i32 0>
-  %9 = insertelement <2 x i32> %8, i32 %i.vn, i64 0
-  %10 = add nsw <2 x i32> %9, %i.ou
-  store <2 x i32> %10, ptr %.2325, align 4, !tbaa !12
-  %11 = extractelement <2 x i32> %i.vv, i64 1
-  %12 = add nsw i32 %11, %spec.select.i149
-  %13 = getelementptr inbounds nuw i8, ptr %.2325, i64 12 ; 2 uses
-  store i32 %12, ptr %7, align 4, !tbaa !12
+  %i.vv = add nsw <2 x i32> %i.vu, %i.ve          ; 3 uses
+  %9 = add nsw i32 %i.vn, %spec.select.i
+  %10 = getelementptr inbounds nuw i8, ptr %.2325, i64 4
+  store i32 %9, ptr %.2325, align 4, !tbaa !12
+  %11 = getelementptr inbounds nuw i8, ptr %.2325, i64 12 ; 2 uses
+  %12 = add nsw <2 x i32> %i.vv, %8
+  store <2 x i32> %12, ptr %10, align 4, !tbaa !12
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond382.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond382.not, label %._crit_edge326, label %.lr.ph, !llvm.loop !56
 
 ._crit_edge326:                                   ; preds = %.lr.ph, %.preheader293
   %.sroa.071.2.lcssa = phi i32 [ %.sroa.071.1656, %.preheader293 ], [ %i.vn, %.lr.ph ]
-  %.2.lcssa = phi ptr [ %.1658, %.preheader293 ], [ %13, %.lr.ph ]
+  %.2.lcssa = phi ptr [ %.1658, %.preheader293 ], [ %11, %.lr.ph ]
   %i.vw = phi <2 x i32> [ %i.vc, %.preheader293 ], [ %i.vv, %.lr.ph ]
   %i.vx = sub nsw i32 %.1115657, %.0109348
   br label %bb.bu

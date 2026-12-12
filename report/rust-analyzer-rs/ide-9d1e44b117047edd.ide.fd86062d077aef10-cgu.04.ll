@@ -205,8 +205,8 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [80 x i8], align 8                ; 4 uses
   %i.d = alloca [96 x i8], align 8                ; 6 uses
-  %i.e = alloca [80 x i8], align 8                ; 15 uses
-  %i.f = alloca [96 x i8], align 8                ; 18 uses
+  %i.e = alloca [80 x i8], align 8                ; 12 uses
+  %i.f = alloca [96 x i8], align 8                ; 15 uses
   %i.g = alloca [80 x i8], align 8                ; 5 uses
   %.sroa.6.i = alloca [72 x i8], align 8          ; 5 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -218,20 +218,14 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a
   %i.k = load ptr, ptr %2, align 8, !noalias !1837, !nonnull !12, !align !13, !noundef !12
-  %3 = getelementptr inbounds nuw i8, ptr %i.f, i64 68
   %i.l = getelementptr inbounds nuw i8, ptr %i.f, i64 32
-  %i.m = getelementptr inbounds nuw i8, ptr %i.f, i64 56
-  %4 = getelementptr inbounds nuw i8, ptr %i.f, i64 60
-  %5 = getelementptr inbounds nuw i8, ptr %i.f, i64 64
+  %i.m = getelementptr inbounds nuw i8, ptr %i.f, i64 56 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.f, i64 24
   %i.o = getelementptr inbounds nuw i8, ptr %i.f, i64 72
   %i.p = getelementptr inbounds nuw i8, ptr %i.f, i64 40 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.f, i64 48 ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.e, i64 68
   %i.r = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   %i.s = getelementptr inbounds nuw i8, ptr %i.e, i64 56
-  %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 60
-  %.sroa.6.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 64
   %i.t = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   %i.u = getelementptr inbounds nuw i8, ptr %i.e, i64 72
   %i.v = getelementptr inbounds nuw i8, ptr %i.e, i64 40
@@ -261,11 +255,9 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !1837
   call void @llvm.experimental.noalias.scope.decl(metadata !1840)
   call void @llvm.experimental.noalias.scope.decl(metadata !1841)
-  %7 = load i32, ptr %3, align 4, !alias.scope !1841, !noalias !1837, !noundef !12
   %i.ac = load <2 x i32>, ptr %i.l, align 8, !alias.scope !1841, !noalias !1837
-  %8 = load i32, ptr %i.m, align 8, !range !30, !alias.scope !1841, !noalias !1837, !noundef !12 ; 2 uses
-  %9 = load i32, ptr %4, align 4, !alias.scope !1841, !noalias !1837
-  %i.ad = load i32, ptr %5, align 8, !alias.scope !1841, !noalias !1837
+  %3 = load <4 x i32>, ptr %i.m, align 8, !alias.scope !1841, !noalias !1837
+  %i.ad = load i32, ptr %i.m, align 8, !range !30, !alias.scope !1841, !noalias !1837, !noundef !12
   %i.ae = invoke noundef nonnull ptr @_RNvXs4_NtCs39E2wp1vf7X_6intern6symbolNtB5_6SymbolNtNtCshzWfHUSfYae_4core5clone5Clone5clone(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.n)
           to label %.noexc.i.i unwind label %bb.q, !noalias !1842 ; 2 uses
 
@@ -353,14 +345,12 @@ bb.q:                                             ; preds = %bb.c
 
 bb.r:                                             ; preds = %bb.n, %bb.j
   %.sroa.02.0.i.i.i = phi ptr [ null, %bb.j ], [ %i.am, %bb.n ]
-  %i.aq = trunc nuw i32 %8 to i1                  ; 2 uses
-  %.sroa.5.0.i.i.i = select i1 %i.aq, i32 %9, i32 undef
-  %.sroa.6.0.i.i.i = select i1 %i.aq, i32 %i.ad, i32 undef
-  store i32 %7, ptr %6, align 4, !alias.scope !1840, !noalias !1837
+  %i.aq = trunc nuw i32 %i.ad to i1
   store <2 x i32> %i.ac, ptr %i.r, align 8, !alias.scope !1840, !noalias !1837
-  store i32 %8, ptr %i.s, align 8, !alias.scope !1840, !noalias !1837
-  store i32 %.sroa.5.0.i.i.i, ptr %.sroa.5.0..sroa_idx.i.i.i, align 4, !alias.scope !1840, !noalias !1837
-  store i32 %.sroa.6.0.i.i.i, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !alias.scope !1840, !noalias !1837
+  %4 = insertelement <4 x i1> <i1 true, i1 poison, i1 poison, i1 true>, i1 %i.aq, i64 1
+  %5 = shufflevector <4 x i1> %4, <4 x i1> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 3>
+  %6 = select <4 x i1> %5, <4 x i32> %3, <4 x i32> <i32 poison, i32 undef, i32 undef, i32 poison>
+  store <4 x i32> %6, ptr %i.s, align 8, !alias.scope !1840, !noalias !1837
   store ptr %i.ae, ptr %i.t, align 8, !alias.scope !1840, !noalias !1837
   store i8 %i.af, ptr %i.u, align 8, !alias.scope !1840, !noalias !1837
   store ptr %storemerge.i.i.i, ptr %i.v, align 8, !alias.scope !1840, !noalias !1837

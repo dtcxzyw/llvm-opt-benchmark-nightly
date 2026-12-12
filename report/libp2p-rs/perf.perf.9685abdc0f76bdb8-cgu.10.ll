@@ -202,15 +202,7 @@ bb.ca:                                            ; preds = %.noexc10.i.i, %bb.b
   %.sroa.01.0.i.i = phi i64 [ %.sroa.01.0.copyload.i.i, %.noexc10.i.i ], [ -3, %bb.ba ]
   %i.jw = trunc nuw i64 %i.fk to i1
   %.sroa.5.0.i8.i = select i1 %i.jw, i64 %i.fm, i64 undef
-  %i.jx = getelementptr inbounds nuw i8, ptr %1, i64 581
-  %2 = load i8, ptr %i.jx, align 1, !range !11, !alias.scope !3473, !noundef !10 ; 2 uses
-  %3 = trunc nuw i8 %2 to i1                      ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 582
-  %5 = load i8, ptr %4, align 2, !alias.scope !3473
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 583
-  %7 = load i8, ptr %6, align 1, !alias.scope !3473
-  %.sroa.6.0.i.i = select i1 %3, i8 %7, i8 undef
-  %.sroa.56.0.i.i = select i1 %3, i8 %5, i8 undef
+  %i.jx = getelementptr inbounds nuw i8, ptr %1, i64 581 ; 2 uses
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 256
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.5.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(24) %i.q, i64 24, i1 false), !noalias !3433
   %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 456
@@ -271,17 +263,15 @@ bb.ca:                                            ; preds = %.noexc10.i.i, %bb.b
   %.sroa.27.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 580
   store i8 %i.gi, ptr %.sroa.27.0..sroa_idx.i, align 4, !alias.scope !3432
   %.sroa.28.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 581
-  store i8 %2, ptr %.sroa.28.0..sroa_idx.i, align 1, !alias.scope !3432
-  %.sroa.29.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 582
-  store i8 %.sroa.56.0.i.i, ptr %.sroa.29.0..sroa_idx.i, align 2, !alias.scope !3432
-  %.sroa.30.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 583
-  store i8 %.sroa.6.0.i.i, ptr %.sroa.30.0..sroa_idx.i, align 1, !alias.scope !3432
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ac), !noalias !3434
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.53.i.i)
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 584
-  %.val = load i8, ptr %8, align 8, !range !11, !noundef !10
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 584
-  store i8 %.val, ptr %9, align 8
+  %2 = load <4 x i8>, ptr %i.jx, align 1
+  %3 = load i8, ptr %i.jx, align 1, !range !11, !alias.scope !3473, !noundef !10
+  %4 = trunc nuw i8 %3 to i1
+  %5 = insertelement <4 x i1> <i1 true, i1 poison, i1 poison, i1 true>, i1 %4, i64 1
+  %6 = shufflevector <4 x i1> %5, <4 x i1> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 3>
+  %7 = select <4 x i1> %6, <4 x i8> %2, <4 x i8> <i8 poison, i8 undef, i8 undef, i8 poison>
+  store <4 x i8> %7, ptr %.sroa.28.0..sroa_idx.i, align 1
   ret void
 }
 

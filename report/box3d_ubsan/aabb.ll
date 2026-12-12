@@ -104,39 +104,31 @@ bb.j:                                             ; preds = %bb.i
   %i.at = fcmp olt float %.sroa.0.0.vec.extract.i, %i.ao
   %i.au = fcmp ogt float %.sroa.0.0.vec.extract.i, %i.aq
   %or.cond159 = select i1 %i.at, i1 true, i1 %i.au
-  %7 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %sqrt.i, i64 1
   br i1 %or.cond159, label %.critedge, label %bb.l
 
 bb.k:                                             ; preds = %bb.i
-  %i.av = insertelement <2 x float> poison, float %i.aq, i64 0
-  %i.aw = insertelement <2 x float> %i.av, float %i.ao, i64 1
+  %i.av = insertelement <2 x float> poison, float %i.ao, i64 0
+  %i.aw = insertelement <2 x float> %i.av, float %i.aq, i64 1
   %i.ax = shufflevector <2 x float> %1, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ay = fsub <2 x float> %i.aw, %i.ax
   %i.az = insertelement <2 x float> poison, float %i.ak, i64 0
   %i.ba = shufflevector <2 x float> %i.az, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bb = fdiv <2 x float> %i.ay, %i.ba           ; 4 uses
-  %i.bc = extractelement <2 x float> %i.bb, i64 0
-  %i.bd = extractelement <2 x float> %i.bb, i64 1
-  %i.be = fcmp ogt float %i.bd, %i.bc
-  %8 = insertelement <2 x i1> poison, i1 %i.be, i64 0
-  %9 = shufflevector <2 x i1> %8, <2 x i1> poison, <2 x i32> zeroinitializer
-  %10 = shufflevector <2 x float> %i.bb, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %11 = select <2 x i1> %9, <2 x float> %i.bb, <2 x float> %10 ; 3 uses
-  %12 = extractelement <2 x float> %11, i64 0
-  %i.bf = fcmp olt float %12, 0.000000e+00
-  %13 = extractelement <2 x float> %11, i64 1
-  %i.bg = fcmp olt float %sqrt.i, %13
-  %14 = insertelement <2 x i1> poison, i1 %i.bf, i64 0
-  %15 = insertelement <2 x i1> %14, i1 %i.bg, i64 1
-  %16 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %sqrt.i, i64 1
-  %17 = select <2 x i1> %15, <2 x float> %16, <2 x float> %11 ; 3 uses
-  %18 = extractelement <2 x float> %17, i64 0
-  %19 = extractelement <2 x float> %17, i64 1
-  %i.bh = fcmp ule float %18, %19
+  %i.bb = fdiv <2 x float> %i.ay, %i.ba           ; 2 uses
+  %i.bc = extractelement <2 x float> %i.bb, i64 0 ; 3 uses
+  %i.bd = extractelement <2 x float> %i.bb, i64 1 ; 3 uses
+  %i.be = fcmp ogt float %i.bc, %i.bd             ; 2 uses
+  %.0114 = select i1 %i.be, float %i.bd, float %i.bc ; 2 uses
+  %.0113 = select i1 %i.be, float %i.bc, float %i.bd ; 2 uses
+  %i.bf = fcmp olt float %.0114, 0.000000e+00
+  %7 = select i1 %i.bf, float 0.000000e+00, float %.0114 ; 2 uses
+  %i.bg = fcmp olt float %sqrt.i, %.0113
+  %8 = select i1 %i.bg, float %sqrt.i, float %.0113 ; 2 uses
+  %i.bh = fcmp ule float %7, %8
   br i1 %i.bh, label %bb.l, label %.critedge
 
 bb.l:                                             ; preds = %bb.j, %bb.k
-  %20 = phi <2 x float> [ %7, %bb.j ], [ %17, %bb.k ] ; 4 uses
+  %.0121 = phi float [ 0.000000e+00, %bb.j ], [ %7, %bb.k ] ; 3 uses
+  %.0115 = phi float [ %sqrt.i, %bb.j ], [ %8, %bb.k ] ; 3 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.bj = load float, ptr %i.bi, align 4, !tbaa !14 ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -152,31 +144,28 @@ bb.m:                                             ; preds = %bb.l
   br i1 %or.cond160, label %.critedge, label %bb.o
 
 bb.n:                                             ; preds = %bb.l
-  %i.bq = insertelement <2 x float> poison, float %i.bl, i64 0
-  %i.br = insertelement <2 x float> %i.bq, float %i.bj, i64 1
+  %i.bq = insertelement <2 x float> poison, float %i.bj, i64 0
+  %i.br = insertelement <2 x float> %i.bq, float %i.bl, i64 1
   %i.bs = shufflevector <2 x float> %1, <2 x float> poison, <2 x i32> <i32 1, i32 1>
   %i.bt = fsub <2 x float> %i.br, %i.bs
   %i.bu = insertelement <2 x float> poison, float %i.am, i64 0
   %i.bv = shufflevector <2 x float> %i.bu, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bw = fdiv <2 x float> %i.bt, %i.bv           ; 4 uses
-  %i.bx = extractelement <2 x float> %i.bw, i64 0
-  %i.by = extractelement <2 x float> %i.bw, i64 1
-  %i.bz = fcmp ogt float %i.by, %i.bx
-  %21 = insertelement <2 x i1> poison, i1 %i.bz, i64 0
-  %22 = shufflevector <2 x i1> %21, <2 x i1> poison, <2 x i32> zeroinitializer
-  %23 = shufflevector <2 x float> %i.bw, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %24 = select <2 x i1> %22, <2 x float> %i.bw, <2 x float> %23 ; 3 uses
-  %25 = shufflevector <2 x float> %24, <2 x float> %20, <2 x i32> <i32 0, i32 3>
-  %26 = shufflevector <2 x float> %20, <2 x float> %24, <2 x i32> <i32 0, i32 3>
-  %27 = fcmp olt <2 x float> %25, %26
-  %28 = select <2 x i1> %27, <2 x float> %20, <2 x float> %24 ; 3 uses
-  %29 = extractelement <2 x float> %28, i64 0
-  %30 = extractelement <2 x float> %28, i64 1
-  %i.ca = fcmp ule float %29, %30
+  %i.bw = fdiv <2 x float> %i.bt, %i.bv           ; 2 uses
+  %i.bx = extractelement <2 x float> %i.bw, i64 0 ; 3 uses
+  %i.by = extractelement <2 x float> %i.bw, i64 1 ; 3 uses
+  %i.bz = fcmp ogt float %i.bx, %i.by             ; 2 uses
+  %.0112 = select i1 %i.bz, float %i.by, float %i.bx ; 2 uses
+  %.0111 = select i1 %i.bz, float %i.bx, float %i.by ; 2 uses
+  %9 = fcmp ogt float %.0121, %.0112
+  %10 = select i1 %9, float %.0121, float %.0112  ; 2 uses
+  %11 = fcmp olt float %.0115, %.0111
+  %12 = select i1 %11, float %.0115, float %.0111 ; 2 uses
+  %i.ca = fcmp ule float %10, %12
   br i1 %i.ca, label %bb.o, label %.critedge
 
 bb.o:                                             ; preds = %bb.m, %bb.n
-  %31 = phi <2 x float> [ %20, %bb.m ], [ %28, %bb.n ] ; 4 uses
+  %.2123 = phi float [ %.0121, %bb.m ], [ %10, %bb.n ] ; 3 uses
+  %.2117 = phi float [ %.0115, %bb.m ], [ %12, %bb.n ] ; 3 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.cc = load float, ptr %i.cb, align 8, !tbaa !15 ; 2 uses
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 20
@@ -192,34 +181,30 @@ bb.p:                                             ; preds = %bb.o
   br i1 %or.cond163, label %.critedge, label %bb.r
 
 bb.q:                                             ; preds = %bb.o
-  %i.cj = insertelement <2 x float> poison, float %i.ce, i64 0
-  %i.ck = insertelement <2 x float> %i.cj, float %i.cc, i64 1
+  %i.cj = insertelement <2 x float> poison, float %i.cc, i64 0
+  %i.ck = insertelement <2 x float> %i.cj, float %i.ce, i64 1
   %i.cl = insertelement <2 x float> poison, float %2, i64 0
   %i.cm = shufflevector <2 x float> %i.cl, <2 x float> poison, <2 x i32> zeroinitializer
   %i.cn = fsub <2 x float> %i.ck, %i.cm
   %i.co = insertelement <2 x float> poison, float %i.an, i64 0
   %i.cp = shufflevector <2 x float> %i.co, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.cq = fdiv <2 x float> %i.cn, %i.cp           ; 4 uses
-  %i.cr = extractelement <2 x float> %i.cq, i64 0
-  %i.cs = extractelement <2 x float> %i.cq, i64 1
-  %i.ct = fcmp ogt float %i.cs, %i.cr
-  %32 = insertelement <2 x i1> poison, i1 %i.ct, i64 0
-  %33 = shufflevector <2 x i1> %32, <2 x i1> poison, <2 x i32> zeroinitializer
-  %34 = shufflevector <2 x float> %i.cq, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %35 = select <2 x i1> %33, <2 x float> %i.cq, <2 x float> %34 ; 3 uses
-  %36 = shufflevector <2 x float> %35, <2 x float> %31, <2 x i32> <i32 0, i32 3>
-  %37 = shufflevector <2 x float> %31, <2 x float> %35, <2 x i32> <i32 0, i32 3>
-  %38 = fcmp olt <2 x float> %36, %37
-  %39 = select <2 x i1> %38, <2 x float> %31, <2 x float> %35 ; 3 uses
-  %40 = extractelement <2 x float> %39, i64 0
-  %41 = extractelement <2 x float> %39, i64 1
-  %i.cu = fcmp ule float %40, %41
+  %i.cq = fdiv <2 x float> %i.cn, %i.cp           ; 2 uses
+  %i.cr = extractelement <2 x float> %i.cq, i64 0 ; 3 uses
+  %i.cs = extractelement <2 x float> %i.cq, i64 1 ; 3 uses
+  %i.ct = fcmp ogt float %i.cr, %i.cs             ; 2 uses
+  %.0110 = select i1 %i.ct, float %i.cs, float %i.cr ; 2 uses
+  %.0109 = select i1 %i.ct, float %i.cr, float %i.cs ; 2 uses
+  %13 = fcmp ogt float %.2123, %.0110
+  %14 = select i1 %13, float %.2123, float %.0110 ; 2 uses
+  %15 = fcmp olt float %.2117, %.0109
+  %16 = select i1 %15, float %.2117, float %.0109 ; 2 uses
+  %i.cu = fcmp ule float %14, %16
   br i1 %i.cu, label %bb.r, label %.critedge
 
 bb.r:                                             ; preds = %bb.p, %bb.q
-  %42 = phi <2 x float> [ %31, %bb.p ], [ %39, %bb.q ] ; 2 uses
-  %43 = extractelement <2 x float> %42, i64 1     ; 2 uses
-  %i.cv = fcmp olt float %43, 0.000000e+00
+  %.4125 = phi float [ %.2123, %bb.p ], [ %14, %bb.q ]
+  %.4119 = phi float [ %.2117, %bb.p ], [ %16, %bb.q ] ; 2 uses
+  %i.cv = fcmp olt float %.4119, 0.000000e+00
   br i1 %i.cv, label %.critedge, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
@@ -235,8 +220,7 @@ bb.t:                                             ; preds = %bb.s
   unreachable, !nosanitize !16
 
 bb.u:                                             ; preds = %bb.s
-  %44 = extractelement <2 x float> %42, i64 0
-  %i.db = fdiv float %44, %sqrt.i                 ; 3 uses
+  %i.db = fdiv float %.4125, %sqrt.i              ; 3 uses
   %i.dc = fcmp olt float %i.db, 0.000000e+00
   %i.dd = fcmp ogt float %i.db, 1.000000e+00
   %i.de = select i1 %i.dd, float 1.000000e+00, float %i.db
@@ -254,7 +238,7 @@ bb.v:                                             ; preds = %bb.u
   unreachable, !nosanitize !16
 
 bb.w:                                             ; preds = %bb.u
-  %i.dl = fdiv float %43, %sqrt.i                 ; 2 uses
+  %i.dl = fdiv float %.4119, %sqrt.i              ; 2 uses
   %i.dm = fcmp ogt float %i.dl, 1.000000e+00
   %i.dn = select i1 %i.dm, float 1.000000e+00, float %i.dl
   br label %.critedge.sink.split

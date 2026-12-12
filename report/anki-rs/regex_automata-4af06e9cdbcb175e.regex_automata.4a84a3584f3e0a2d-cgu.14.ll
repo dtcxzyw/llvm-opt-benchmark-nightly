@@ -205,7 +205,7 @@ bb.a:
   %i.c = alloca [1448 x i8], align 8              ; 5 uses
   %i.d = alloca [136 x i8], align 8               ; 8 uses
   %i.e = alloca [16 x i8], align 8                ; 6 uses
-  %i.f = alloca [128 x i8], align 8               ; 25 uses
+  %i.f = alloca [128 x i8], align 8               ; 22 uses
   %i.g = alloca [8 x i8], align 8                 ; 7 uses
   %i.h = alloca [24 x i8], align 8                ; 11 uses
   %i.i = alloca [8 x i8], align 8                 ; 5 uses
@@ -215,12 +215,9 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !219)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !220)
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 114
-  %4 = load i8, ptr %3, align 2, !range !9, !alias.scope !221, !noundef !6
-  %i.j = getelementptr inbounds nuw i8, ptr %1, i64 115
-  %5 = load i8, ptr %i.j, align 1, !range !9, !alias.scope !221, !noundef !6
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 116
-  %7 = load i8, ptr %6, align 4, !range !9, !alias.scope !221, !noundef !6
+  %i.j = getelementptr inbounds nuw i8, ptr %1, i64 113
+  %3 = load <4 x i8>, ptr %i.j, align 1
+  %4 = freeze <4 x i8> %3
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 104
   %i.l = load i8, ptr %i.k, align 8, !range !16, !alias.scope !221, !noundef !6 ; 3 uses
   %.not23.i.i = icmp eq i8 %i.l, 3
@@ -290,14 +287,7 @@ bb.d:                                             ; preds = %bb.c
   %i.au = load i8, ptr %i.at, align 8, !range !10, !alias.scope !221, !noundef !6 ; 2 uses
   %i.av = trunc nuw i8 %i.au to i1
   %i.aw = getelementptr inbounds nuw i8, ptr %1, i64 113
-  %8 = load i8, ptr %i.aw, align 1, !alias.scope !221
-  %.sroa.519.0.i.i = select i1 %i.av, i8 %8, i8 undef
-  %9 = getelementptr inbounds nuw i8, ptr %i.f, i64 114
-  store i8 %4, ptr %9, align 2, !noalias !226
-  %10 = getelementptr inbounds nuw i8, ptr %i.f, i64 115
-  store i8 %5, ptr %10, align 1, !noalias !226
-  %11 = getelementptr inbounds nuw i8, ptr %i.f, i64 116
-  store i8 %7, ptr %11, align 4, !noalias !226
+  %5 = load <4 x i8>, ptr %i.aw, align 1
   %i.ax = getelementptr inbounds nuw i8, ptr %i.f, i64 80
   store <2 x ptr> %i.t, ptr %i.ax, align 8, !noalias !226
   %.sroa.5.0..sroa_idx48.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 96
@@ -333,7 +323,9 @@ bb.d:                                             ; preds = %bb.c
   %i.bl = getelementptr inbounds nuw i8, ptr %i.f, i64 112
   store i8 %i.au, ptr %i.bl, align 8, !noalias !226
   %i.bm = getelementptr inbounds nuw i8, ptr %i.f, i64 113
-  store i8 %.sroa.519.0.i.i, ptr %i.bm, align 1, !noalias !226
+  %6 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %i.av, i64 0
+  %7 = select <4 x i1> %6, <4 x i8> %5, <4 x i8> %4
+  store <4 x i8> %7, ptr %i.bm, align 1, !noalias !226
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !226
   %i.bn = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   invoke void @"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h2d4a0d017869c32bE"(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.h, ptr noundef nonnull readonly align 8 %i.i, ptr noundef nonnull readonly %i.bn)
@@ -662,7 +654,7 @@ bb.a:
   %i.d = alloca [1448 x i8], align 8              ; 5 uses
   %i.e = alloca [136 x i8], align 8               ; 8 uses
   %i.f = alloca [16 x i8], align 8                ; 6 uses
-  %i.g = alloca [128 x i8], align 8               ; 25 uses
+  %i.g = alloca [128 x i8], align 8               ; 22 uses
   %i.h = alloca [8 x i8], align 8                 ; 7 uses
   %i.i = alloca [24 x i8], align 8                ; 11 uses
   %i.j = alloca [48 x i8], align 8                ; 4 uses
@@ -833,12 +825,9 @@ bb.k:                                             ; preds = %bb.j
   call void @llvm.experimental.noalias.scope.decl(metadata !305)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !298
   call void @llvm.experimental.noalias.scope.decl(metadata !306)
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 114
-  %5 = load i8, ptr %4, align 2, !range !9, !alias.scope !307, !noundef !6
-  %i.bj = getelementptr inbounds nuw i8, ptr %1, i64 115
-  %6 = load i8, ptr %i.bj, align 1, !range !9, !alias.scope !307, !noundef !6
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 116
-  %8 = load i8, ptr %7, align 4, !range !9, !alias.scope !307, !noundef !6
+  %i.bj = getelementptr inbounds nuw i8, ptr %1, i64 113
+  %4 = load <4 x i8>, ptr %i.bj, align 1
+  %5 = freeze <4 x i8> %4
   %i.bk = getelementptr inbounds nuw i8, ptr %1, i64 104
   %i.bl = load i8, ptr %i.bk, align 8, !range !16, !alias.scope !307, !noundef !6 ; 3 uses
   %.not23.i.i.i = icmp eq i8 %i.bl, 3
@@ -908,14 +897,7 @@ bb.n:                                             ; preds = %bb.m
   %i.cu = load i8, ptr %i.ct, align 8, !range !10, !alias.scope !307, !noundef !6 ; 2 uses
   %i.cv = trunc nuw i8 %i.cu to i1
   %i.cw = getelementptr inbounds nuw i8, ptr %1, i64 113
-  %9 = load i8, ptr %i.cw, align 1, !alias.scope !307
-  %.sroa.519.0.i.i.i = select i1 %i.cv, i8 %9, i8 undef
-  %10 = getelementptr inbounds nuw i8, ptr %i.g, i64 114
-  store i8 %5, ptr %10, align 2, !noalias !312
-  %11 = getelementptr inbounds nuw i8, ptr %i.g, i64 115
-  store i8 %6, ptr %11, align 1, !noalias !312
-  %12 = getelementptr inbounds nuw i8, ptr %i.g, i64 116
-  store i8 %8, ptr %12, align 4, !noalias !312
+  %6 = load <4 x i8>, ptr %i.cw, align 1
   %i.cx = getelementptr inbounds nuw i8, ptr %i.g, i64 80
   store <2 x ptr> %i.bt, ptr %i.cx, align 8, !noalias !312
   %.sroa.5.0..sroa_idx48.i.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 96
@@ -951,7 +933,9 @@ bb.n:                                             ; preds = %bb.m
   %i.dl = getelementptr inbounds nuw i8, ptr %i.g, i64 112
   store i8 %i.cu, ptr %i.dl, align 8, !noalias !312
   %i.dm = getelementptr inbounds nuw i8, ptr %i.g, i64 113
-  store i8 %.sroa.519.0.i.i.i, ptr %i.dm, align 1, !noalias !312
+  %7 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %i.cv, i64 0
+  %8 = select <4 x i1> %7, <4 x i8> %6, <4 x i8> %5
+  store <4 x i8> %8, ptr %i.dm, align 1, !noalias !312
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !312
   %i.dn = getelementptr inbounds nuw [48 x i8], ptr %i.bh, i64 %i.bi
   invoke void @"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h0c9dd876da09c639E"(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.i, ptr noundef nonnull readonly align 8 %i.bh, ptr noundef nonnull readonly %i.dn)

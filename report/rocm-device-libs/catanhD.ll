@@ -10,31 +10,31 @@ target triple = "amdgpu-amd-amdhsa"
 ; Function Attrs: convergent mustprogress nofree norecurse nounwind willreturn denormal_fpenv(dynamic) memory(none) uwtable
 define hidden <2 x double> @__ocml_catanh_f64(<2 x double> noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = extractelement <2 x double> %0, i64 0
-  %1 = extractelement <2 x double> %0, i64 1      ; 5 uses
-  %2 = tail call double @llvm.fabs.f64(double %i.a) ; 10 uses
-  %i.b = tail call double @llvm.fabs.f64(double %1) ; 7 uses
-  %i.c = fcmp olt double %2, f0x4350000000000000
+  %i.a = extractelement <2 x double> %0, i64 0    ; 2 uses
+  %1 = tail call double @llvm.fabs.f64(double %i.a) ; 10 uses
+  %2 = extractelement <2 x double> %0, i64 1      ; 6 uses
+  %i.b = tail call double @llvm.fabs.f64(double %2) ; 7 uses
+  %i.c = fcmp olt double %1, f0x4350000000000000
   %i.d = fcmp olt double %i.b, f0x4350000000000000
   %or.cond = and i1 %i.c, %i.d
   br i1 %or.cond, label %bb.b, label %bb.h
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = fsub double 1.000000e+00, %2             ; 12 uses
+  %i.e = fsub double 1.000000e+00, %1             ; 12 uses
   %i.f = fadd double %i.e, -1.000000e+00          ; 2 uses
   %i.g = fsub double %i.f, %i.e
   %i.h = fadd double %i.g, 1.000000e+00
-  %i.i = fadd double %2, %i.f
+  %i.i = fadd double %1, %i.f
   %i.j = fsub double %i.h, %i.i                   ; 3 uses
-  %i.k = fadd double %2, 1.000000e+00             ; 10 uses
+  %i.k = fadd double %1, 1.000000e+00             ; 10 uses
   %i.l = fadd double %i.k, -1.000000e+00          ; 2 uses
   %i.m = fsub double %i.l, %i.k
   %i.n = fadd double %i.m, 1.000000e+00
-  %i.o = fsub double %2, %i.l
+  %i.o = fsub double %1, %i.l
   %i.p = fadd double %i.o, %i.n                   ; 2 uses
-  %i.q = fmul double %1, %1                       ; 7 uses
+  %i.q = fmul double %2, %2                       ; 7 uses
   %i.r = fneg double %i.q
-  %i.s = tail call double @llvm.fma.f64(double %1, double %1, double %i.r) ; 6 uses
+  %i.s = tail call double @llvm.fma.f64(double %2, double %2, double %i.r) ; 6 uses
   %i.t = fmul double %i.e, %i.k                   ; 3 uses
   %i.u = fneg double %i.t
   %i.v = tail call double @llvm.fma.f64(double %i.e, double %i.k, double %i.u)
@@ -93,11 +93,11 @@ bb.b:                                             ; preds = %bb.a
   %i.bw = fsub double %i.bv, %i.br
   %i.bx = fsub double %i.bu, %i.bw                ; 5 uses
   %i.by = fmul double %i.bv, 1.250000e-01
-  %i.bz = fcmp olt double %2, %i.by
+  %i.bz = fcmp olt double %1, %i.by
   br i1 %i.bz, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %i.ca = fmul nnan double %2, 4.000000e+00       ; 3 uses
+  %i.ca = fmul nnan double %1, 4.000000e+00       ; 3 uses
   %i.cb = tail call double @llvm.amdgcn.rcp.f64(double %i.bv) ; 3 uses
   %i.cc = fneg double %i.bv                       ; 2 uses
   %i.cd = tail call double @llvm.fma.f64(double %i.cc, double %i.cb, double 1.000000e+00)
@@ -300,63 +300,60 @@ bb.g:                                             ; preds = %bb.e, %bb.f, %bb.c
   %i.jd = insertelement <2 x double> %i.jc, double %.sink80, i64 1
   %i.je = tail call double @__ocmlpriv_lnep_f64(<2 x double> noundef %i.jd, i32 noundef %.074) #3
   %i.jf = fmul double %i.je, -2.500000e-01
-  %3 = insertelement <2 x double> poison, double %i.jf, i64 0
-  %4 = insertelement <2 x double> %3, double %i.av, i64 1
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.a
-  %i.jg = tail call nsz double @llvm.maxnum.f64(double %2, double %i.b)
+  %i.jg = tail call nsz double @llvm.maxnum.f64(double %1, double %i.b)
   %i.jh = tail call { double, i32 } @llvm.frexp.f64.i32(double %i.jg)
   %i.ji = extractvalue { double, i32 } %i.jh, 1
   %i.jj = sub nsw i32 0, %i.ji                    ; 3 uses
-  %i.jk = tail call double @llvm.ldexp.f64.i32(double %2, i32 %i.jj) ; 4 uses
+  %i.jk = tail call double @llvm.ldexp.f64.i32(double %1, i32 %i.jj) ; 4 uses
   %i.jl = tail call double @llvm.ldexp.f64.i32(double %i.b, i32 %i.jj) ; 3 uses
   %i.jm = fmul double %i.jl, %i.jl
   %i.jn = tail call double @llvm.fma.f64(double %i.jk, double %i.jk, double %i.jm)
   %i.jo = fdiv double %i.jk, %i.jn
   %i.jp = tail call double @llvm.ldexp.f64.i32(double %i.jo, i32 %i.jj)
-  %5 = insertelement <2 x double> <double poison, double f0x3FF921FB54442D18>, double %i.jp, i64 0
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
-  %.070.a = phi double [ %i.b, %bb.g ], [ %i.jl, %bb.h ] ; 4 uses
-  %.0.a = phi double [ %2, %bb.g ], [ %i.jk, %bb.h ] ; 4 uses
-  %6 = phi <2 x double> [ %4, %bb.g ], [ %5, %bb.h ] ; 2 uses
+  %.072 = phi double [ %i.av, %bb.g ], [ f0x3FF921FB54442D18, %bb.h ] ; 2 uses
+  %.070.a = phi double [ %i.jf, %bb.g ], [ %i.jp, %bb.h ] ; 2 uses
+  %.0.a = phi double [ %i.b, %bb.g ], [ %i.jl, %bb.h ] ; 4 uses
+  %.0 = phi double [ %1, %bb.g ], [ %i.jk, %bb.h ] ; 4 uses
   %i.jq = load i8, ptr addrspace(4) @__oclc_finite_only_opt, align 1, !tbaa !10, !range !11, !noundef !12
   %i.jr = trunc nuw i8 %i.jq to i1
   br i1 %i.jr, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.js = fcmp oeq double %.070.a, 0.000000e+00
+  %i.js = fcmp oeq double %.0, 1.000000e+00
   %i.jt = fcmp oeq double %.0.a, 0.000000e+00
-  %7 = tail call double @llvm.fabs.f64(double %.0.a)
-  %8 = fcmp oeq double %7, +inf
-  %9 = fcmp uno double %.0.a, 0.000000e+00        ; 2 uses
-  %i.ju = tail call double @llvm.fabs.f64(double %.070.a) ; 2 uses
+  %3 = and i1 %i.jt, %i.js
+  %4 = select i1 %3, double +inf, double %.070.a
+  %5 = fcmp oeq double %.0, 0.000000e+00
+  %i.ju = tail call double @llvm.fabs.f64(double %.0)
   %i.jv = fcmp oeq double %i.ju, +inf
-  %10 = and i1 %9, %i.jv
-  %11 = or i1 %10, %8
-  %12 = select i1 %11, i1 true, i1 %i.jt
-  %13 = insertelement <2 x double> poison, double %.0.a, i64 0
-  %14 = insertelement <2 x double> %13, double %i.ju, i64 1 ; 2 uses
-  %15 = fcmp oeq <2 x double> %14, <double 1.000000e+00, double +inf>
-  %16 = fcmp one <2 x double> %14, <double 1.000000e+00, double +inf>
-  %17 = shufflevector <2 x i1> %15, <2 x i1> %16, <2 x i32> <i32 0, i32 3>
-  %18 = insertelement <2 x i1> poison, i1 %i.js, i64 0
-  %19 = insertelement <2 x i1> %18, i1 %9, i64 1
-  %20 = and <2 x i1> %19, %17
-  %21 = select <2 x i1> %20, <2 x double> <double +inf, double +qnan>, <2 x double> %6
-  %i.jw = fcmp uno double %.070.a, 0.000000e+00
-  %22 = insertelement <2 x i1> poison, i1 %12, i64 0
-  %23 = insertelement <2 x i1> %22, i1 %i.jw, i64 1
-  %24 = insertelement <2 x double> <double 0.000000e+00, double poison>, double %.070.a, i64 1
-  %25 = select <2 x i1> %23, <2 x double> %24, <2 x double> %21
+  %6 = fcmp uno double %.0, 0.000000e+00          ; 2 uses
+  %7 = tail call double @llvm.fabs.f64(double %.0.a) ; 2 uses
+  %8 = fcmp oeq double %7, +inf
+  %9 = and i1 %6, %8
+  %10 = or i1 %9, %i.jv
+  %11 = select i1 %10, i1 true, i1 %5
+  %12 = select i1 %11, double 0.000000e+00, double %4
+  %13 = fcmp one double %7, +inf
+  %14 = and i1 %6, %13
+  %15 = select i1 %14, double +qnan, double %.072
+  %i.jw = fcmp uno double %.0.a, 0.000000e+00
+  %16 = select i1 %i.jw, double %.0.a, double %15
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
-  %26 = phi <2 x double> [ %6, %bb.i ], [ %25, %bb.j ]
-  %27 = tail call <2 x double> @llvm.copysign.v2f64(<2 x double> %26, <2 x double> %0)
-  ret <2 x double> %27
+  %.173 = phi double [ %.072, %bb.i ], [ %16, %bb.j ]
+  %.1 = phi double [ %.070.a, %bb.i ], [ %12, %bb.j ]
+  %17 = tail call double @llvm.copysign.f64(double %.1, double %i.a)
+  %18 = tail call double @llvm.copysign.f64(double %.173, double %2)
+  %19 = insertelement <2 x double> poison, double %17, i64 0
+  %20 = insertelement <2 x double> %19, double %18, i64 1
+  ret <2 x double> %20
 }
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
@@ -381,10 +378,10 @@ declare { double, i32 } @llvm.frexp.f64.i32(double) #1
 declare double @llvm.fma.f64(double, double, double) #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare double @llvm.amdgcn.rcp.f64(double) #1
+declare double @llvm.copysign.f64(double, double) #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x double> @llvm.copysign.v2f64(<2 x double>, <2 x double>) #1
+declare double @llvm.amdgcn.rcp.f64(double) #1
 
 attributes #0 = { convergent mustprogress nofree norecurse nounwind willreturn denormal_fpenv(dynamic) memory(none) uwtable "no-trapping-math"="true" "stack-protector-buffer-size"="8" }
 attributes #1 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }

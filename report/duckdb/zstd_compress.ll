@@ -205,7 +205,7 @@ bb.a:
 define noundef ptr @_ZN11duckdb_zstd26ZSTD_createCDict_advanced2EPKvmNS_21ZSTD_dictLoadMethod_eENS_22ZSTD_dictContentType_eEPKNS_18ZSTD_CCtx_params_sENS_14ZSTD_customMemE(ptr noundef %0, i64 noundef %1, i32 noundef %2, i32 noundef %3, ptr nofree noundef readonly captures(none) %4, ptr nofree noundef readonly byval(%"struct.duckdb_zstd::ZSTD_customMem") align 8 captures(none) %5) local_unnamed_addr #2 !guid !498 {
 bb.a:
   %6 = alloca %"struct.duckdb_zstd::ZSTD_CCtx_params_s", align 8 ; 12 uses
-  %7 = alloca %"struct.duckdb_zstd::ZSTD_compressionParameters", align 16 ; 8 uses
+  %7 = alloca %"struct.duckdb_zstd::ZSTD_compressionParameters", align 16 ; 7 uses
   %8 = alloca %"struct.duckdb_zstd::ZSTD_compressionParameters", align 16 ; 6 uses
   %9 = alloca %"struct.duckdb_zstd::ZSTD_compressionParameters", align 16 ; 6 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %6, ptr noundef nonnull align 8 dereferenceable(216) %4, i64 216, i1 false)
@@ -233,21 +233,18 @@ _ZN11duckdb_zstdL35ZSTD_dedicatedDictSearch_getCParamsEim.exit: ; preds = %bb.b
   %.off.i = add i32 %i.j, -3
   %switch.i = icmp ult i32 %.off.i, 3
   %i.k = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %10 = load i32, ptr %i.k, align 8, !tbaa !17    ; 2 uses
-  %11 = add i32 %10, 2
-  %.sroa.10.0.copyload = select i1 %switch.i, i32 %11, i32 %10
-  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 12
-  %.sroa.12.0.copyload = load i32, ptr %.sroa.12.0..sroa_idx, align 4, !tbaa !17
-  %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 16
-  %12 = getelementptr inbounds nuw i8, ptr %6, i64 4
-  %13 = load <4 x i32>, ptr %7, align 16
-  %14 = insertelement <4 x i32> poison, i32 %.sroa.10.0.copyload, i64 2
-  %i.l = insertelement <4 x i32> %14, i32 %.sroa.12.0.copyload, i64 3
-  %15 = shufflevector <4 x i32> %13, <4 x i32> %i.l, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 16
+  %10 = getelementptr inbounds nuw i8, ptr %6, i64 4
+  %11 = load <4 x i32>, ptr %7, align 16, !tbaa !17
+  %12 = load i32, ptr %i.k, align 8, !tbaa !17
+  %13 = add i32 %12, 2
+  %14 = insertelement <4 x i1> <i1 false, i1 false, i1 poison, i1 false>, i1 %switch.i, i64 2
+  %i.l = insertelement <4 x i32> poison, i32 %13, i64 2
+  %15 = select <4 x i1> %14, <4 x i32> %i.l, <4 x i32> %11
   %i.m = getelementptr inbounds nuw i8, ptr %6, i64 20
-  %i.n = load <2 x i32>, ptr %.sroa.13.0..sroa_idx, align 16, !tbaa !17
+  %i.n = load <2 x i32>, ptr %.sroa.12.0..sroa_idx, align 16, !tbaa !17
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #26
-  %i.o = load <4 x i32>, ptr %12, align 4         ; 2 uses
+  %i.o = load <4 x i32>, ptr %10, align 4         ; 2 uses
   %i.p = icmp eq <4 x i32> %i.o, zeroinitializer
   %i.q = select <4 x i1> %i.p, <4 x i32> %15, <4 x i32> %i.o
   %i.r = load <2 x i32>, ptr %i.m, align 4        ; 2 uses

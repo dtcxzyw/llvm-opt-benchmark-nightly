@@ -205,39 +205,31 @@ check_tool.exit:                                  ; preds = %bb.b
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.m = getelementptr i8, ptr %i.d, i64 223456   ; 2 uses
-  %2 = shl nuw i32 1, %0                          ; 4 uses
-  %i.n = load <16 x i8>, ptr %i.m, align 1, !tbaa !121 ; 5 uses
-  %3 = extractelement <16 x i8> %i.n, i64 0
-  %4 = zext i8 %3 to i32
-  %5 = lshr i32 %4, %0
-  %6 = and i32 %5, 1
-  %7 = shufflevector <16 x i8> %i.n, <16 x i8> poison, <12 x i32> <i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12>
-  %8 = trunc i32 %2 to i8
-  %9 = insertelement <12 x i8> poison, i8 %8, i64 0
-  %10 = shufflevector <12 x i8> %9, <12 x i8> poison, <12 x i32> zeroinitializer
-  %11 = and <12 x i8> %10, %7
-  %12 = icmp eq <12 x i8> %11, zeroinitializer
-  %13 = select <12 x i1> %12, <12 x i32> zeroinitializer, <12 x i32> <i32 2, i32 4, i32 8, i32 16, i32 32, i32 64, i32 128, i32 256, i32 512, i32 1024, i32 2048, i32 4096>
-  %14 = extractelement <16 x i8> %i.n, i64 13
-  %15 = zext i8 %14 to i32
-  %i.o = and i32 %2, %15
-  %.not.13.i = icmp eq i32 %i.o, 0
-  %16 = select i1 %.not.13.i, i32 0, i32 8192
-  %17 = shufflevector <16 x i8> %i.n, <16 x i8> poison, <2 x i32> <i32 14, i32 15>
-  %18 = zext <2 x i8> %17 to <2 x i32>
-  %19 = insertelement <2 x i32> poison, i32 %2, i64 0
-  %20 = shufflevector <2 x i32> %19, <2 x i32> poison, <2 x i32> zeroinitializer
-  %21 = and <2 x i32> %20, %18
-  %22 = icmp eq <2 x i32> %21, zeroinitializer
-  %23 = select <2 x i1> %22, <2 x i32> zeroinitializer, <2 x i32> <i32 16384, i32 32768> ; 2 uses
-  %24 = tail call i32 @llvm.vector.reduce.or.v12i32(<12 x i32> %13)
-  %op.rdx = or disjoint i32 %24, %16
-  %shift = shufflevector <2 x i32> %23, <2 x i32> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop = or <2 x i32> %23, %shift
-  %op.rdx26 = extractelement <2 x i32> %foldExtExtBinop, i64 0
-  %op.rdx27 = or disjoint i32 %op.rdx, %op.rdx26
-  %op.rdx28 = or disjoint i32 %op.rdx27, %6
-  %i.p = icmp eq i32 %op.rdx28, %1
+  %i.n = load <16 x i8>, ptr %i.m, align 1, !tbaa !121 ; 4 uses
+  %2 = shufflevector <16 x i8> %i.n, <16 x i8> poison, <2 x i32> <i32 0, i32 13>
+  %3 = zext <2 x i8> %2 to <2 x i32>              ; 2 uses
+  %4 = shufflevector <16 x i8> %i.n, <16 x i8> poison, <2 x i32> <i32 14, i32 15>
+  %5 = shl nuw i32 1, %0                          ; 2 uses
+  %6 = extractelement <2 x i32> %3, i64 0
+  %7 = lshr i32 %6, %0
+  %i.o = and i32 %7, 1
+  %8 = shufflevector <16 x i8> %i.n, <16 x i8> poison, <12 x i32> <i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12>
+  %9 = zext <12 x i8> %8 to <12 x i32>
+  %10 = insertelement <16 x i32> <i32 poison, i32 0, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>, i32 %5, i64 0
+  %11 = shufflevector <16 x i32> %10, <16 x i32> poison, <16 x i32> <i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 1>
+  %12 = shufflevector <2 x i32> %3, <2 x i32> poison, <16 x i32> <i32 poison, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
+  %13 = shufflevector <16 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 -1>, <16 x i32> %12, <16 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 17, i32 poison, i32 poison, i32 15>
+  %14 = zext <2 x i8> %4 to <2 x i32>
+  %15 = shufflevector <2 x i32> %14, <2 x i32> poison, <16 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
+  %16 = shufflevector <16 x i32> %13, <16 x i32> %15, <16 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 12, i32 16, i32 17, i32 15>
+  %17 = shufflevector <12 x i32> %9, <12 x i32> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 poison, i32 poison, i32 poison, i32 poison>
+  %18 = shufflevector <16 x i32> %17, <16 x i32> %16, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 28, i32 29, i32 30, i32 31>
+  %19 = and <16 x i32> %11, %18
+  %20 = icmp eq <16 x i32> %19, zeroinitializer
+  %21 = insertelement <16 x i32> <i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 poison>, i32 %i.o, i64 15
+  %22 = select <16 x i1> %20, <16 x i32> %21, <16 x i32> <i32 2, i32 4, i32 8, i32 16, i32 32, i32 64, i32 128, i32 256, i32 512, i32 1024, i32 2048, i32 4096, i32 8192, i32 16384, i32 32768, i32 poison>
+  %23 = tail call i32 @llvm.vector.reduce.or.v16i32(<16 x i32> %22)
+  %i.p = icmp eq i32 %23, %1
   br i1 %i.p, label %instrument_all_executing_code_objects.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
@@ -253,7 +245,7 @@ bb.e:                                             ; preds = %bb.d
   br label %instrument_all_executing_code_objects.exit
 
 bb.f:                                             ; preds = %bb.d
-  %i.w = trunc i32 %2 to i8
+  %i.w = trunc i32 %5 to i8
   %i.x = xor i8 %i.w, -1
   %i.y = insertelement <8 x i32> poison, i32 %1, i64 0
   %i.z = shufflevector <8 x i32> %i.y, <8 x i32> poison, <16 x i32> zeroinitializer
@@ -656,48 +648,38 @@ check_valid_tool.exit:                            ; preds = %bb.a
 
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @_Py_tss_interp)
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !228  ; 5 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !228  ; 4 uses
   %i.e = getelementptr i8, ptr %i.d, i64 223456
-  %1 = shl nuw nsw i32 1, %0                      ; 4 uses
   %i.f = load i8, ptr %i.e, align 1, !tbaa !121
   %i.g = zext i8 %i.f to i32
-  %2 = lshr i32 %i.g, %0
-  %3 = and i32 %2, 1
   %i.h = getelementptr i8, ptr %i.d, i64 223457
-  %4 = load <12 x i8>, ptr %i.h, align 1, !tbaa !121
-  %5 = zext <12 x i8> %4 to <12 x i32>
-  %6 = insertelement <12 x i32> poison, i32 %1, i64 0
-  %7 = shufflevector <12 x i32> %6, <12 x i32> poison, <12 x i32> zeroinitializer
-  %8 = and <12 x i32> %7, %5
-  %9 = icmp eq <12 x i32> %8, zeroinitializer
-  %10 = select <12 x i1> %9, <12 x i32> zeroinitializer, <12 x i32> <i32 2, i32 4, i32 8, i32 16, i32 32, i32 64, i32 128, i32 256, i32 512, i32 1024, i32 2048, i32 4096>
   %i.i = getelementptr i8, ptr %i.d, i64 223469
   %i.j = load i8, ptr %i.i, align 1, !tbaa !121
   %i.k = zext i8 %i.j to i32
-  %11 = and i32 %1, %i.k
-  %.not.13.i = icmp eq i32 %11, 0
-  %12 = select i1 %.not.13.i, i32 0, i32 8192
-  %13 = getelementptr i8, ptr %i.d, i64 223470
-  %14 = load i8, ptr %13, align 1, !tbaa !121
-  %15 = zext i8 %14 to i32
-  %16 = and i32 %1, %15
-  %.not.14.i = icmp eq i32 %16, 0
-  %17 = select i1 %.not.14.i, i32 0, i32 16384
-  %18 = getelementptr i8, ptr %i.d, i64 223471
-  %19 = load i8, ptr %18, align 1, !tbaa !121
-  %20 = zext i8 %19 to i32
-  %21 = and i32 %1, %20
-  %.not.15.i = icmp eq i32 %21, 0
-  %22 = select i1 %.not.15.i, i32 0, i32 32768
-  %23 = tail call i32 @llvm.vector.reduce.or.v12i32(<12 x i32> %10)
-  %op.rdx = or disjoint i32 %23, %12
-  %op.rdx4 = or disjoint i32 %17, %22
-  %op.rdx5 = or disjoint i32 %op.rdx, %op.rdx4
-  %op.rdx6 = or disjoint i32 %op.rdx5, %3
+  %1 = getelementptr i8, ptr %i.d, i64 223470
+  %2 = load <2 x i8>, ptr %1, align 1, !tbaa !121
+  %3 = shl nuw nsw i32 1, %0
+  %4 = lshr i32 %i.g, %0
+  %5 = and i32 %4, 1
+  %6 = load <12 x i8>, ptr %i.h, align 1, !tbaa !121
+  %7 = zext <12 x i8> %6 to <12 x i32>
+  %8 = insertelement <16 x i32> <i32 poison, i32 0, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>, i32 %3, i64 0
+  %9 = shufflevector <16 x i32> %8, <16 x i32> poison, <16 x i32> <i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 1>
+  %10 = insertelement <16 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 -1>, i32 %i.k, i64 12
+  %11 = zext <2 x i8> %2 to <2 x i32>
+  %12 = shufflevector <2 x i32> %11, <2 x i32> poison, <16 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
+  %13 = shufflevector <16 x i32> %10, <16 x i32> %12, <16 x i32> <i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 12, i32 16, i32 17, i32 15>
+  %14 = shufflevector <12 x i32> %7, <12 x i32> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 poison, i32 poison, i32 poison, i32 poison>
+  %15 = shufflevector <16 x i32> %14, <16 x i32> %13, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 28, i32 29, i32 30, i32 31>
+  %16 = and <16 x i32> %9, %15
+  %17 = icmp eq <16 x i32> %16, zeroinitializer
+  %18 = insertelement <16 x i32> <i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 poison>, i32 %5, i64 15
+  %19 = select <16 x i1> %17, <16 x i32> %18, <16 x i32> <i32 2, i32 4, i32 8, i32 16, i32 32, i32 64, i32 128, i32 256, i32 512, i32 1024, i32 2048, i32 4096, i32 8192, i32 16384, i32 32768, i32 poison>
+  %20 = tail call i32 @llvm.vector.reduce.or.v16i32(<16 x i32> %19)
   br label %bb.c
 
 bb.c:                                             ; preds = %check_valid_tool.exit, %bb.b
-  %.0 = phi i32 [ %op.rdx6, %bb.b ], [ -1, %check_valid_tool.exit ]
+  %.0 = phi i32 [ %20, %bb.b ], [ -1, %check_valid_tool.exit ]
   ret i32 %.0
 }
 
@@ -1100,7 +1082,7 @@ declare i32 @llvm.smax.i32(i32, i32) #10
 declare i32 @llvm.vector.reduce.or.v4i32(<4 x i32>) #10
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.vector.reduce.or.v12i32(<12 x i32>) #10
+declare i32 @llvm.vector.reduce.or.v16i32(<16 x i32>) #10
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.vector.reduce.or.v8i32(<8 x i32>) #10

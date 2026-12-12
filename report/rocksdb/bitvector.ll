@@ -204,15 +204,15 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %23 = load i64, ptr %2, align 1                 ; 7 uses
-  store i64 %23, ptr %i.f, align 8
-  %24 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %25 = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %i.g = load i64, ptr %24, align 1               ; 6 uses
-  store i64 %i.g, ptr %25, align 8
+  %23 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %24 = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %25 = load i64, ptr %2, align 1                 ; 6 uses
+  store i64 %25, ptr %i.f, align 8
+  %i.g = load i64, ptr %23, align 1               ; 5 uses
+  store i64 %i.g, ptr %24, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   %i.i = add i64 %3, -16                          ; 2 uses
-  %i.j = icmp ugt i64 %i.g, %23
+  %i.j = icmp ugt i64 %i.g, %25
   br i1 %i.j, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
@@ -230,7 +230,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.ah
 
 bb.e:                                             ; preds = %bb.c
-  %i.m = icmp ugt i64 %23, 4294967295
+  %i.m = icmp ugt i64 %25, 4294967295
   br i1 %i.m, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
@@ -248,30 +248,26 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.ah
 
 bb.g:                                             ; preds = %bb.e
-  %26 = add nuw nsw i64 %23, 63
-  %27 = lshr i64 %26, 6                           ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 48
-  store i64 %27, ptr %i.p, align 8, !tbaa !26
-  %28 = lshr i64 %23, 8
-  %29 = add nuw nsw i64 %28, 1                    ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 3 uses
-  store i64 %29, ptr %i.q, align 8, !tbaa !28
-  %.not.a = icmp eq i64 %i.g, 0
-  %30 = add i64 %i.g, -1
-  %31 = lshr i64 %30, 8
-  %32 = add nuw nsw i64 %31, 1
-  %33 = select i1 %.not.a, i64 0, i64 %32
-  %34 = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 3 uses
-  store i64 %33, ptr %34, align 8, !tbaa !30
-  %.not25 = icmp eq i64 %23, %i.g
-  %35 = xor i64 %i.g, -1
-  %36 = add i64 %23, %35
-  %37 = lshr i64 %36, 8
-  %38 = add nuw nsw i64 %37, 1
-  %39 = select i1 %.not25, i64 0, i64 %38
-  %40 = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 3 uses
-  store i64 %39, ptr %40, align 8, !tbaa !32
-  %i.r = shl nuw nsw i64 %27, 3                   ; 3 uses
+  %26 = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
+  %.not = icmp eq i64 %i.g, 0
+  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
+  %.not.a = icmp eq i64 %25, %i.g
+  %27 = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
+  %28 = insertelement <4 x i64> poison, i64 %25, i64 0
+  %29 = insertelement <4 x i64> %28, i64 %i.g, i64 1
+  %30 = shufflevector <4 x i64> %29, <4 x i64> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
+  %31 = xor <4 x i64> %30, <i64 0, i64 0, i64 0, i64 -1>
+  %32 = insertelement <4 x i64> <i64 63, i64 0, i64 -1, i64 poison>, i64 %25, i64 3
+  %33 = add <4 x i64> %32, %31
+  %34 = lshr <4 x i64> %33, <i64 6, i64 8, i64 8, i64 8> ; 2 uses
+  %35 = add nuw nsw <4 x i64> %34, <i64 0, i64 1, i64 1, i64 1> ; 2 uses
+  %36 = insertelement <4 x i1> <i1 false, i1 false, i1 poison, i1 poison>, i1 %.not, i64 2
+  %37 = insertelement <4 x i1> %36, i1 %.not.a, i64 3
+  %38 = select <4 x i1> %37, <4 x i64> <i64 poison, i64 poison, i64 0, i64 0>, <4 x i64> %35
+  store <4 x i64> %38, ptr %i.p, align 8, !tbaa !15
+  %39 = extractelement <4 x i64> %34, i64 0
+  %i.r = shl nuw nsw i64 %39, 3                   ; 3 uses
   %i.s = icmp ult i64 %i.i, %i.r
   br i1 %i.s, label %bb.h, label %bb.i
 
@@ -321,7 +317,8 @@ bb.k:                                             ; preds = %bb.i
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %15, i8 0, i64 6, i1 false), !tbaa !22
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #18
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 8
-  invoke fastcc void @"_ZZN7rocksdb10trie_index9Bitvector12InitFromDataEPKcmPmENK3$_0clEPPKjmS3_"(ptr dead_on_unwind noalias writable align 8 %16, ptr nonnull %i.b, ptr nonnull %i.a, ptr noundef %i.ac, i64 noundef %29, ptr noundef nonnull @.str.5)
+  %40 = extractelement <4 x i64> %35, i64 1
+  invoke fastcc void @"_ZZN7rocksdb10trie_index9Bitvector12InitFromDataEPKcmPmENK3$_0clEPPKjmS3_"(ptr dead_on_unwind noalias writable align 8 %16, ptr nonnull %i.b, ptr nonnull %i.a, ptr noundef %i.ac, i64 noundef %40, ptr noundef nonnull @.str.5)
           to label %bb.l unwind label %bb.n
 
 bb.l:                                             ; preds = %bb.k
@@ -375,7 +372,7 @@ bb.n:                                             ; preds = %bb.k
 bb.o:                                             ; preds = %_ZN7rocksdb6StatusaSEOS0_.exit.thread
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #18
   %i.aq = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.ar = load i64, ptr %34, align 8, !tbaa !30
+  %i.ar = load i64, ptr %i.q, align 8, !tbaa !30
   invoke fastcc void @"_ZZN7rocksdb10trie_index9Bitvector12InitFromDataEPKcmPmENK3$_0clEPPKjmS3_"(ptr dead_on_unwind noalias writable align 8 %17, ptr nonnull %i.b, ptr nonnull %i.a, ptr noundef %i.aq, i64 noundef %i.ar, ptr noundef nonnull @.str.6)
           to label %bb.p unwind label %bb.s
 
@@ -409,7 +406,7 @@ bb.s:                                             ; preds = %bb.o
 bb.t:                                             ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #18
   %i.ay = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %i.az = load i64, ptr %40, align 8, !tbaa !32
+  %i.az = load i64, ptr %27, align 8, !tbaa !32
   invoke fastcc void @"_ZZN7rocksdb10trie_index9Bitvector12InitFromDataEPKcmPmENK3$_0clEPPKjmS3_"(ptr dead_on_unwind noalias writable align 8 %18, ptr nonnull %i.b, ptr nonnull %i.a, ptr noundef %i.ay, i64 noundef %i.az, ptr noundef nonnull @.str.7)
           to label %bb.u unwind label %bb.x
 
@@ -431,13 +428,13 @@ bb.v:                                             ; preds = %_ZNKSt14default_del
   br i1 %i.be, label %.preheader, label %bb.w
 
 .preheader:                                       ; preds = %bb.v
-  %i.bf = load i64, ptr %34, align 8, !tbaa !30   ; 2 uses
+  %i.bf = load i64, ptr %i.q, align 8, !tbaa !30  ; 2 uses
   %.not2853.not = icmp eq i64 %i.bf, 0
   br i1 %.not2853.not, label %.critedge.preheader, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.preheader
   %i.bg = load ptr, ptr %i.aq, align 8, !tbaa !31
-  %i.bh = load i64, ptr %i.q, align 8, !tbaa !28
+  %i.bh = load i64, ptr %26, align 8, !tbaa !28
   br label %bb.z
 
 bb.w:                                             ; preds = %bb.v
@@ -456,13 +453,13 @@ bb.y:                                             ; preds = %bb.z
   br i1 %exitcond.not, label %.critedge.preheader, label %bb.z, !llvm.loop !80
 
 .critedge.preheader:                              ; preds = %bb.y, %.preheader
-  %i.bk = load i64, ptr %40, align 8, !tbaa !32   ; 2 uses
+  %i.bk = load i64, ptr %27, align 8, !tbaa !32   ; 2 uses
   %.not3055.not = icmp eq i64 %i.bk, 0
   br i1 %.not3055.not, label %.critedge33, label %.lr.ph57
 
 .lr.ph57:                                         ; preds = %.critedge.preheader
   %i.bl = load ptr, ptr %i.ay, align 8, !tbaa !33
-  %i.bm = load i64, ptr %i.q, align 8, !tbaa !28
+  %i.bm = load i64, ptr %26, align 8, !tbaa !28
   br label %bb.ac
 
 bb.z:                                             ; preds = %.lr.ph, %bb.y

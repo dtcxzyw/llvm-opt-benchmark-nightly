@@ -204,16 +204,13 @@ _RNvXs3L_NtNtCsPYQCUnoTxQ_10collection10operations5typesNtB6_12VectorParamsNtNtC
   br label %bb.k
 
 bb.k:                                             ; preds = %_RNvXs3L_NtNtCsPYQCUnoTxQ_10collection10operations5typesNtB6_12VectorParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit, %bb.b
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 176
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 188
   %i.ac = load i8, ptr %i.ab, align 4, !range !48, !noundef !45
-  %3 = load <2 x i32>, ptr %2, align 8
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 184
   %i.ae = load i32, ptr %i.ad, align 8, !range !135, !noundef !45
-  %i.af = getelementptr inbounds nuw i8, ptr %1, i64 168
-  %4 = load i32, ptr %i.af, align 8, !range !121, !noundef !45 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 172
-  %i.ag = load i32, ptr %5, align 4
+  %i.af = getelementptr inbounds nuw i8, ptr %1, i64 168 ; 2 uses
+  %2 = load <4 x i32>, ptr %i.af, align 8
+  %i.ag = load i32, ptr %i.af, align 8, !range !121, !noundef !45
   %i.ah = load i64, ptr %1, align 8, !range !49, !noundef !45 ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.aj = load i64, ptr %i.ai, align 8
@@ -237,20 +234,17 @@ bb.m:                                             ; preds = %bb.k, %bb.p
   %.sroa.06.0 = phi i64 [ 1, %bb.p ], [ 0, %bb.k ]
   %i.as = trunc nuw i64 %i.ah to i1
   %.sroa.53.0 = select i1 %i.as, i64 %i.aj, i64 undef
-  %i.at = trunc nuw i32 %4 to i1
-  %.sroa.5.0 = select i1 %i.at, i32 %i.ag, i32 undef
+  %i.at = trunc nuw i32 %i.ag to i1
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 48
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %i.au, ptr noundef nonnull align 8 dereferenceable(120) %i.b, i64 120, i1 false)
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 176
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 188
   store i8 %i.ac, ptr %i.av, align 4
-  store <2 x i32> %3, ptr %6, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 184
   store i32 %i.ae, ptr %i.aw, align 8
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 168
-  store i32 %4, ptr %i.ax, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 172
-  store i32 %.sroa.5.0, ptr %7, align 4
+  %3 = insertelement <4 x i1> <i1 true, i1 poison, i1 true, i1 true>, i1 %i.at, i64 1
+  %4 = select <4 x i1> %3, <4 x i32> %2, <4 x i32> <i32 poison, i32 undef, i32 poison, i32 poison>
+  store <4 x i32> %4, ptr %i.ax, align 8
   store i64 %i.ah, ptr %0, align 8
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.53.0, ptr %i.ay, align 8

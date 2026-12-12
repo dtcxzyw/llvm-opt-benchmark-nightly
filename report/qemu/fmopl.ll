@@ -204,7 +204,7 @@ OPL_LockTable.exit:                               ; preds = %bb.b, %.loopexit.si
   br label %OPLResetChip.exit
 
 .loopexit:                                        ; preds = %bb.r, %bb.a
-  %calloc = tail call dereferenceable_or_null(7200) ptr @calloc(i64 1, i64 7200) ; 36 uses
+  %calloc = tail call dereferenceable_or_null(7200) ptr @calloc(i64 1, i64 7200) ; 35 uses
   %i.eb = icmp eq ptr %calloc, null
   br i1 %i.eb, label %OPLResetChip.exit, label %vector.ph
 
@@ -221,18 +221,17 @@ vector.ph:                                        ; preds = %.loopexit
   %.pre27.i = sitofp i32 %0 to double             ; 3 uses
   %i.eg = sitofp i32 %1 to double                 ; 2 uses
   %i.eh = fdiv double %.pre27.i, %i.eg
-  %2 = fdiv double %i.eh, 7.200000e+01
-  %3 = select i1 %.not.i, double 0.000000e+00, double %2 ; 4 uses
-  %4 = getelementptr inbounds nuw i8, ptr %calloc, i64 8
-  store double %3, ptr %4, align 8
-  %5 = fdiv double %.pre27.i, 7.200000e+01
-  %6 = fdiv double 1.000000e+00, %5
-  %7 = getelementptr inbounds nuw i8, ptr %calloc, i64 16
-  store double %6, ptr %7, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %calloc, i64 8
+  %3 = fdiv double %.pre27.i, 7.200000e+01
+  %4 = insertelement <2 x double> <double poison, double 1.000000e+00>, double %i.eh, i64 0
+  %5 = insertelement <2 x double> <double 7.200000e+01, double poison>, double %3, i64 1
+  %6 = fdiv <2 x double> %4, %5
+  %7 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %.not.i, i64 0
+  %8 = select <2 x i1> %7, <2 x double> <double 0.000000e+00, double poison>, <2 x double> %6 ; 3 uses
+  store <2 x double> %8, ptr %2, align 8
   %i.ei = getelementptr inbounds nuw i8, ptr %calloc, i64 368
   %i.ej = getelementptr inbounds nuw i8, ptr %calloc, i64 64
-  %broadcast.splatinsert = insertelement <4 x double> poison, double %3, i64 0
-  %broadcast.splat = shufflevector <4 x double> %broadcast.splatinsert, <4 x double> poison, <4 x i32> zeroinitializer
+  %broadcast.splat = shufflevector <2 x double> %8, <2 x double> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -263,7 +262,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.fb, label %init_timetables.exit.i, label %vector.body, !llvm.loop !16
 
 init_timetables.exit.i:                           ; preds = %vector.body
-  %i.fc = fmul double %3, 1.638400e+04
+  %9 = extractelement <2 x double> %8, i64 0
+  %i.fc = fmul double %9, 1.638400e+04
   %i.fd = fmul double %i.fc, f0x41B0000000000000
   %i.fe = getelementptr inbounds nuw i8, ptr %calloc, i64 304
   %i.ff = fdiv double %i.fd, 1.956000e+06
@@ -286,15 +286,13 @@ init_timetables.exit.i:                           ; preds = %vector.body
   store <4 x i32> splat (i32 268435455), ptr %i.fo, align 8
   store <4 x i32> %i.fj, ptr %i.fp, align 8
   %i.fq = getelementptr inbounds nuw i8, ptr %calloc, i64 672
-  %broadcast.splatinsert40 = insertelement <4 x double> poison, double %3, i64 0
-  %broadcast.splat41 = shufflevector <4 x double> %broadcast.splatinsert40, <4 x double> poison, <4 x i32> zeroinitializer
   br label %vector.body42
 
 vector.body42:                                    ; preds = %vector.body42, %init_timetables.exit.i
   %index43 = phi i64 [ 0, %init_timetables.exit.i ], [ %index.next45, %vector.body42 ] ; 2 uses
   %vec.ind44 = phi <4 x i32> [ <i32 0, i32 1, i32 2, i32 3>, %init_timetables.exit.i ], [ %vec.ind.next46, %vector.body42 ] ; 2 uses
   %i.fr = uitofp nneg <4 x i32> %vec.ind44 to <4 x double>
-  %i.fs = fmul <4 x double> %broadcast.splat41, %i.fr
+  %i.fs = fmul <4 x double> %broadcast.splat, %i.fr
   %i.ft = fmul <4 x double> %i.fs, splat (double 1.600000e+01)
   %i.fu = fmul <4 x double> %i.ft, splat (double 1.280000e+02)
   %i.fv = fmul <4 x double> %i.fu, splat (double 5.000000e-01)

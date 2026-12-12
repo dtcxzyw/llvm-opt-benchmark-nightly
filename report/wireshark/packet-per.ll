@@ -205,7 +205,7 @@ declare i32 @__snprintf_chk(ptr noundef, i64 noundef, i32 noundef, i64 noundef, 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define noundef i32 @dissect_per_boolean(ptr noundef %0, i32 noundef %1, ptr nofree noundef writeonly captures(none) initializes((24, 32)) %2, ptr noundef %3, i32 noundef %4, ptr nofree noundef writeonly captures(address_is_null) %5) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [10 x i8], align 1                ; 10 uses
+  %i.a = alloca [10 x i8], align 1                ; 6 uses
   %i.b = lshr i32 %1, 3                           ; 2 uses
   %i.c = tail call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %i.b)
   %i.d = zext i8 %i.c to i32
@@ -225,40 +225,23 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.l = trunc i32 %i.g to i1
-  %6 = lshr exact i32 128, %i.e                   ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
   %.not.not = icmp eq i32 %i.e, 0
   %i.m = and i32 %i.g, 1                          ; 2 uses
   %i.n = trunc nuw nsw i32 %i.m to i8
-  %i.o = or disjoint i8 %i.n, 48                  ; 5 uses
+  %i.o = or disjoint i8 %i.n, 48                  ; 2 uses
   %i.p = select i1 %.not.not, i8 %i.o, i8 46
   store i8 %i.p, ptr %i.a, align 1
-  %7 = and i32 %6, 64
-  %.not = icmp eq i32 %7, 0
-  %8 = select i1 %.not, i8 46, i8 %i.o
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 1
-  store i8 %8, ptr %i.q, align 1
-  %9 = and i32 %6, 32
-  %.not42 = icmp eq i32 %9, 0
-  %10 = select i1 %.not42, i8 46, i8 %i.o
-  %11 = getelementptr inbounds nuw i8, ptr %i.a, i64 2
-  store i8 %10, ptr %11, align 1
-  %12 = and i32 %6, 16
-  %.not43 = icmp eq i32 %12, 0
-  %13 = select i1 %.not43, i8 46, i8 %i.o
-  %14 = getelementptr inbounds nuw i8, ptr %i.a, i64 3
-  store i8 %13, ptr %14, align 1
-  %15 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store i8 32, ptr %15, align 1
-  %16 = getelementptr inbounds nuw i8, ptr %i.a, i64 5
-  %17 = insertelement <4 x i32> poison, i32 %6, i64 0
-  %18 = shufflevector <4 x i32> %17, <4 x i32> poison, <4 x i32> zeroinitializer
-  %19 = and <4 x i32> %18, <i32 8, i32 4, i32 2, i32 1>
-  %20 = icmp eq <4 x i32> %19, zeroinitializer
-  %21 = insertelement <4 x i8> poison, i8 %i.o, i64 0
-  %22 = shufflevector <4 x i8> %21, <4 x i8> poison, <4 x i32> zeroinitializer
-  %23 = select <4 x i1> %20, <4 x i8> splat (i8 46), <4 x i8> %22
-  store <4 x i8> %23, ptr %16, align 1
+  %6 = lshr exact i32 128, %i.e
+  %7 = insertelement <8 x i32> <i32 poison, i32 -1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>, i32 %6, i64 0
+  %8 = shufflevector <8 x i32> %7, <8 x i32> poison, <8 x i32> <i32 0, i32 0, i32 0, i32 1, i32 0, i32 0, i32 0, i32 0>
+  %9 = and <8 x i32> %8, <i32 64, i32 32, i32 16, i32 0, i32 8, i32 4, i32 2, i32 1>
+  %10 = icmp eq <8 x i32> %9, zeroinitializer
+  %11 = insertelement <8 x i8> poison, i8 %i.o, i64 0
+  %12 = shufflevector <8 x i8> %11, <8 x i8> poison, <8 x i32> <i32 0, i32 0, i32 0, i32 poison, i32 0, i32 0, i32 0, i32 0>
+  %13 = select <8 x i1> %10, <8 x i8> <i8 46, i8 46, i8 46, i8 32, i8 46, i8 46, i8 46, i8 46>, <8 x i8> %12
+  store <8 x i8> %13, ptr %i.q, align 1
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 9
   store i8 0, ptr %i.r, align 1
   %i.s = tail call ptr @proto_registrar_get_nth(i32 noundef %4)

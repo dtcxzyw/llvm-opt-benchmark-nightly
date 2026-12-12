@@ -204,18 +204,9 @@ bb.o:                                             ; preds = %_RNvXs33_CskVLyBV5N
 
 bb.p:                                             ; preds = %_RNvXs33_CskVLyBV5N46_15ra_ap_rustc_abiINtB6_8VariantsNtNtCs8K4cjrcxBsw_6hir_ty6layout13RustcFieldIdxNtBR_19RustcEnumVariantIdxENtNtCshzWfHUSfYae_4core5clone5Clone5cloneBT_.exit, %bb.o
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 340
-  %2 = load i8, ptr %i.ar, align 4, !range !108, !noundef !89
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 338
-  %i.as = load i8, ptr %3, align 2, !noundef !89
+  %i.as = load i8, ptr %i.ar, align 4, !range !108, !noundef !89
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 320
-  %i.au = getelementptr inbounds nuw i8, ptr %1, i64 336
-  %4 = load i8, ptr %i.au, align 16, !range !108, !noundef !89 ; 2 uses
-  %5 = trunc nuw i8 %4 to i1
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 337
-  %7 = load i8, ptr %6, align 1
-  %.sroa.55.0 = select i1 %5, i8 %7, i8 undef
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 339
-  %9 = load i8, ptr %8, align 1, !noundef !89
+  %i.au = getelementptr inbounds nuw i8, ptr %1, i64 336 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 144
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.av, ptr noundef nonnull align 8 dereferenceable(48) %i.d, i64 48, i1 false)
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 192
@@ -228,18 +219,17 @@ bb.p:                                             ; preds = %_RNvXs33_CskVLyBV5N
   %.sroa.5.0..sroa_idx3 = getelementptr inbounds nuw i8, ptr %0, i64 137
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.0..sroa_idx3, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5, i64 7, i1 false)
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 340
-  store i8 %2, ptr %i.ay, align 4
-  %i.az = getelementptr inbounds nuw i8, ptr %0, i64 338
-  store i8 %i.as, ptr %i.az, align 2
-  %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 320
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 336
-  store i8 %4, ptr %10, align 16
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 337
-  store i8 %.sroa.55.0, ptr %11, align 1
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 339
-  store i8 %9, ptr %12, align 1
+  store i8 %i.as, ptr %i.ay, align 4
+  %i.az = getelementptr inbounds nuw i8, ptr %0, i64 320
+  %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 336
+  %2 = load <4 x i8>, ptr %i.au, align 16
+  %3 = load i8, ptr %i.au, align 16, !range !108, !noundef !89
+  %4 = trunc nuw i8 %3 to i1
+  %5 = insertelement <4 x i1> <i1 true, i1 poison, i1 true, i1 true>, i1 %4, i64 1
+  %6 = select <4 x i1> %5, <4 x i8> %2, <4 x i8> <i8 poison, i8 undef, i8 poison, i8 poison>
+  store <4 x i8> %6, ptr %i.ba, align 16
   %i.bb = load <2 x i64>, ptr %i.at, align 16
-  store <2 x i64> %i.bb, ptr %i.ba, align 16
+  store <2 x i64> %i.bb, ptr %i.az, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)

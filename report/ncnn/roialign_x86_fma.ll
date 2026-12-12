@@ -204,10 +204,8 @@ bb.a:
   %i.l = sitofp fast i32 %10 to float
   %i.m = zext nneg i32 %5 to i64
   %i.n = shl nuw nsw i64 %i.m, 5
-  %13 = insertelement <2 x i32> poison, i32 %1, i64 0
   %i.o = fdiv fast float 1.000000e+00, %i.l
   %i.p = fdiv fast float 1.000000e+00, %i.k
-  %14 = shufflevector <2 x i32> %13, <2 x i32> poison, <4 x i32> zeroinitializer
   br label %.preheader109.us.us
 
 .preheader109.us.us:                              ; preds = %.preheader109.us.us.preheader, %._crit_edge.split.us.split.us.us.us
@@ -237,18 +235,18 @@ bb.a:
   %i.ab = fcmp fast olt float %i.aa, -1.000000e+00
   %i.ac = fcmp fast ogt float %i.aa, %i.d
   %or.cond.us.us.us.us.us = select i1 %i.ab, i1 true, i1 %i.ac
-  %spec.store.select.us.us.us.us.us = tail call nnan ninf nsz float @llvm.maxnum.f32(float %i.aa, float 0.000000e+00) ; 2 uses
-  %15 = fptosi float %spec.store.select.us.us.us.us.us to i32 ; 3 uses
-  %.not.us.us.us.us.us = icmp sgt i32 %i.f, %15   ; 2 uses
-  %16 = add nuw nsw i32 %15, 1
-  %.096.us.us.us.us.us = select i1 %.not.us.us.us.us.us, i32 %16, i32 %i.f
-  %.094.us.us.us.us.us = tail call i32 @llvm.smin.i32(i32 %i.f, i32 %15) ; 2 uses
-  %17 = insertelement <2 x i32> poison, i32 %.094.us.us.us.us.us, i64 0
-  %18 = insertelement <2 x i32> %17, i32 %.096.us.us.us.us.us, i64 1
   %or.cond.fr.us.us.us.us.us = freeze i1 %or.cond.us.us.us.us.us
   br i1 %or.cond.fr.us.us.us.us.us, label %.lr.ph.split.us.us.us.us.us.us, label %.lr.ph.split.us117.us.us.us.us.preheader
 
 .lr.ph.split.us117.us.us.us.us.preheader:         ; preds = %.lr.ph.us.us.us.us.us
+  %spec.store.select.us.us.us.us.us = tail call nnan ninf nsz float @llvm.maxnum.f32(float %i.aa, float 0.000000e+00) ; 2 uses
+  %13 = fptosi float %spec.store.select.us.us.us.us.us to i32 ; 3 uses
+  %.not.us.us.us.us.us = icmp sgt i32 %i.f, %13   ; 2 uses
+  %14 = add nuw nsw i32 %13, 1
+  %.096.us.us.us.us.us = select i1 %.not.us.us.us.us.us, i32 %14, i32 %i.f
+  %15 = mul nsw i32 %.096.us.us.us.us.us, %1
+  %.094.us.us.us.us.us = tail call i32 @llvm.smin.i32(i32 %i.f, i32 %13) ; 2 uses
+  %16 = mul nsw i32 %.094.us.us.us.us.us, %1
   %.093.us.us.us.us.us = select nsz i1 %.not.us.us.us.us.us, float %spec.store.select.us.us.us.us.us, float %i.g
   %i.ad = sitofp fast i32 %.094.us.us.us.us.us to float
   %i.ae = fsub fast float %.093.us.us.us.us.us, %i.ad ; 2 uses
@@ -257,8 +255,9 @@ bb.a:
   %i.ah = insertelement <4 x float> poison, float %i.af, i64 0
   %i.ai = insertelement <4 x float> %i.ah, float %i.ae, i64 1
   %i.aj = shufflevector <4 x float> %i.ai, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
-  %19 = shufflevector <2 x i32> %18, <2 x i32> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
-  %20 = mul nsw <4 x i32> %19, %14
+  %17 = insertelement <4 x i32> poison, i32 %16, i64 0
+  %18 = insertelement <4 x i32> %17, i32 %15, i64 1
+  %19 = shufflevector <4 x i32> %18, <4 x i32> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
   br label %.lr.ph.split.us117.us.us.us.us
 
 .lr.ph.split.us117.us.us.us.us:                   ; preds = %.lr.ph.split.us117.us.us.us.us.preheader, %bb.d
@@ -290,7 +289,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us117.
   %i.ay = insertelement <4 x i32> poison, i32 %.095.us.us.us.us.us, i64 0
   %i.az = insertelement <4 x i32> %i.ay, i32 %.097.us.us.us.us.us, i64 1
   %i.ba = shufflevector <4 x i32> %i.az, <4 x i32> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %i.bb = add nsw <4 x i32> %i.ba, %20
+  %i.bb = add nsw <4 x i32> %i.ba, %19
   store <4 x i32> %i.bb, ptr %i.ax, align 4, !tbaa !16
   %.sroa.7.0..sroa_idx.us.us.us.us.us = getelementptr inbounds nuw i8, ptr %i.ax, i64 16
   %i.bc = insertelement <4 x float> poison, float %i.av, i64 0

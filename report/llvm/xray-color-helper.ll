@@ -148,9 +148,10 @@ bb.e:                                             ; preds = %bb.c
   %i.ai = insertelement <2 x double> poison, double %i.ag, i64 0
   %i.aj = insertelement <2 x double> %i.ai, double %i.ah, i64 1
   %i.ak = insertelement <2 x double> <double poison, double 2.550000e+02>, double %i.u, i64 0
-  %i.al = fdiv <2 x double> %i.aj, %i.ak          ; 3 uses
-  %i.am = extractelement <2 x double> %i.al, i64 1 ; 5 uses
-  store double %i.am, ptr %i.c, align 16, !tbaa !9, !noalias !56
+  %i.al = fdiv <2 x double> %i.aj, %i.ak          ; 2 uses
+  %3 = extractelement <2 x double> %i.al, i64 1   ; 5 uses
+  %i.am = extractelement <2 x double> %i.al, i64 0 ; 4 uses
+  store double %3, ptr %i.c, align 16, !tbaa !9, !noalias !56
   %i.an = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.ao = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.ap = load <2 x i8>, ptr %i.ab, align 1, !tbaa !16, !noalias !56
@@ -160,18 +161,18 @@ bb.e:                                             ; preds = %bb.c
   store double %i.as, ptr %i.an, align 8, !tbaa !9, !noalias !56
   %i.at = extractelement <2 x double> %i.ar, i64 0 ; 3 uses
   store double %i.at, ptr %i.ao, align 16, !tbaa !9, !noalias !56
-  %i.au = fcmp olt double %i.as, %i.am            ; 2 uses
-  %i.av = fcmp ogt double %i.as, %i.am            ; 2 uses
+  %i.au = fcmp olt double %i.as, %3               ; 2 uses
+  %i.av = fcmp ogt double %i.as, %3               ; 2 uses
   %.1.i = zext i1 %i.av to i32
-  %i.aw = select i1 %i.au, double %i.as, double %i.am
+  %i.aw = select i1 %i.au, double %i.as, double %3
   %i.ax = fcmp olt double %i.at, %i.aw
-  %i.ay = select i1 %i.av, double %i.as, double %i.am
+  %i.ay = select i1 %i.av, double %i.as, double %3
   %i.az = fcmp ogt double %i.at, %i.ay
   %.1.1.i = select i1 %i.az, i32 2, i32 %.1.i
   %.1.1.fr.i = freeze i32 %.1.1.i                 ; 4 uses
   %i.ba = zext nneg i32 %.1.1.fr.i to i64
   %i.bb = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %i.ba
-  %i.bc = load double, ptr %i.bb, align 8, !tbaa !9, !noalias !56 ; 4 uses
+  %i.bc = load double, ptr %i.bb, align 8, !tbaa !9, !noalias !56 ; 5 uses
   %i.bd = zext i1 %i.au to i64
   %i.be = select i1 %i.ax, i64 2, i64 %i.bd
   %i.bf = getelementptr inbounds nuw [8 x i8], ptr %i.c, i64 %i.be
@@ -206,7 +207,7 @@ _ZL12convertToHSVRKSt5tupleIJhhhEE.exit:          ; preds = %bb.e, %bb.f
   %i.cb = fmul double %.in.i, 6.000000e+01        ; 4 uses
   %i.cc = fcmp oeq double %i.bc, 0.000000e+00
   %i.cd = fdiv double %i.bh, %i.bc
-  %i.ce = select i1 %i.cc, double 0.000000e+00, double %i.cd
+  %i.ce = select i1 %i.cc, double 0.000000e+00, double %i.cd ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #11, !noalias !56
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11, !noalias !57
   %i.cf = getelementptr inbounds nuw i8, ptr %i.ad, i64 2
@@ -273,18 +274,17 @@ _ZL12convertToHSVRKSt5tupleIJhhhEE.exit19:        ; preds = %_ZL12convertToHSVRK
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #11, !noalias !57
   %i.eb = fsub double %i.dx, %i.cb                ; 2 uses
   %i.ec = fcmp ogt double %i.cb, %i.dx
-  %3 = extractelement <2 x double> %i.al, i64 0   ; 2 uses
   br i1 %i.ec, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %_ZL12convertToHSVRKSt5tupleIJhhhEE.exit19
   %i.ed = fneg double %i.eb
-  %i.ee = fsub double 1.000000e+00, %3
+  %i.ee = fsub double 1.000000e+00, %i.am
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %_ZL12convertToHSVRKSt5tupleIJhhhEE.exit19
   %.014.i.i = phi double [ %i.dx, %bb.h ], [ %i.cb, %_ZL12convertToHSVRKSt5tupleIJhhhEE.exit19 ] ; 3 uses
   %.013.i.i = phi double [ %i.cb, %bb.h ], [ %i.dx, %_ZL12convertToHSVRKSt5tupleIJhhhEE.exit19 ] ; 2 uses
-  %.06.i.i = phi double [ %i.ee, %bb.h ], [ %3, %_ZL12convertToHSVRKSt5tupleIJhhhEE.exit19 ] ; 2 uses
+  %.06.i.i = phi double [ %i.ee, %bb.h ], [ %i.am, %_ZL12convertToHSVRKSt5tupleIJhhhEE.exit19 ] ; 2 uses
   %.0.i.i = phi double [ %i.ed, %bb.h ], [ %i.eb, %_ZL12convertToHSVRKSt5tupleIJhhhEE.exit19 ]
   %i.ef = fcmp ugt double %.0.i.i, 1.800000e+02
   br i1 %i.ef, label %bb.k, label %bb.j
@@ -304,17 +304,12 @@ bb.k:                                             ; preds = %bb.i
 
 _ZL14interpolateHSVRKSt5tupleIJdddEES2_d.exit:    ; preds = %bb.j, %bb.k
   %.07.i.i = phi double [ %i.eh, %bb.j ], [ %i.em, %bb.k ]
-  %4 = insertelement <2 x double> poison, double %i.ea, i64 0
-  %5 = insertelement <2 x double> %4, double %i.cy, i64 1
-  %6 = insertelement <2 x double> poison, double %i.ce, i64 0
-  %7 = insertelement <2 x double> %6, double %i.bc, i64 1 ; 2 uses
-  %8 = fsub <2 x double> %5, %7
-  %9 = shufflevector <2 x double> %i.al, <2 x double> poison, <2 x i32> zeroinitializer
-  %10 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %9, <2 x double> %8, <2 x double> %7) ; 2 uses
+  %4 = fsub double %i.ea, %i.ce
+  %5 = tail call double @llvm.fmuladd.f64(double %i.am, double %4, double %i.ce)
+  %6 = fsub double %i.cy, %i.bc
+  %7 = tail call double @llvm.fmuladd.f64(double %i.am, double %6, double %i.bc) ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !59)
-  %11 = extractelement <2 x double> %10, i64 0
-  %12 = extractelement <2 x double> %10, i64 1    ; 2 uses
-  %i.en = fmul double %12, %11                    ; 4 uses
+  %i.en = fmul double %7, %5                      ; 4 uses
   %i.eo = fdiv double %.07.i.i, 6.000000e+01      ; 2 uses
   %i.ep = tail call double @fmod(double noundef %i.eo, double noundef 2.000000e+00) #11, !noalias !59
   %i.eq = fadd double %i.ep, -1.000000e+00
@@ -353,7 +348,7 @@ _ZL12convertToRGBRKSt5tupleIJdddEE.exit:          ; preds = %bb.l, %bb.m
   %i.fi = sext i32 %i.fh to i64
   %i.fj = getelementptr inbounds [8 x i8], ptr %i.a, i64 %i.fi
   store double 0.000000e+00, ptr %i.fj, align 8, !tbaa !9, !noalias !59
-  %i.fk = fsub double %12, %i.en                  ; 2 uses
+  %i.fk = fsub double %7, %i.en                   ; 2 uses
   %i.fl = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.fm = load double, ptr %i.fl, align 16, !tbaa !9, !noalias !59
   %i.fn = fadd double %i.fk, %i.fm                ; 2 uses
