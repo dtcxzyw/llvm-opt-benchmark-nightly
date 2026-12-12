@@ -205,7 +205,7 @@ _ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKaEEE15MatchAndEx
   %i.o = load ptr, ptr %i.e, align 8, !tbaa !219
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !223
   %i.q = invoke noundef zeroext i1 %i.p(ptr noundef nonnull align 8 dereferenceable(24) %9, ptr noundef nonnull align 8 dereferenceable(16) %i.j, ptr noundef nonnull %8)
-          to label %bb.b unwind label %bb.m, !inline_history !1311 ; 2 uses
+          to label %bb.b unwind label %bb.m, !inline_history !1311
 
 bb.b:                                             ; preds = %_ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKaEEE15MatchAndExplainES8_PNS_19MatchResultListenerE.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #23
@@ -281,7 +281,7 @@ _ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKaEEE15MatchAndEx
   %i.ag = load ptr, ptr %i.u, align 8, !tbaa !219
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !223
   %i.ai = invoke noundef zeroext i1 %i.ah(ptr noundef nonnull align 8 dereferenceable(24) %10, ptr noundef nonnull align 8 dereferenceable(16) %i.z, ptr noundef nonnull %6)
-          to label %bb.d unwind label %bb.o, !inline_history !1311 ; 2 uses
+          to label %bb.d unwind label %bb.o, !inline_history !1311
 
 bb.d:                                             ; preds = %_ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKaEEE15MatchAndExplainES8_PNS_19MatchResultListenerE.exit.i24.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #23
@@ -354,7 +354,7 @@ _ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKNS3_18container_
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 32
   %i.aw = load ptr, ptr %i.av, align 8
   %i.ax = invoke noundef zeroext i1 %i.aw(ptr noundef nonnull align 8 dereferenceable(8) %.val.val.i.i.i, ptr noundef nonnull align 8 dereferenceable(48) %1, ptr noundef nonnull %4)
-          to label %_ZN7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKNS3_18container_internal12_GLOBAL__N_16Int128EEEE19MatchAndExplainImplINSC_11ValuePolicyIPKNS_16MatcherInterfaceISB_EELb1EEEEEDTcldtclsrT_3Getfp_E15MatchAndExplainfp0_fp1_EERKSC_SB_PNS_19MatchResultListenerE.exit.i.i unwind label %bb.q, !inline_history !1336 ; 2 uses
+          to label %_ZN7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKNS3_18container_internal12_GLOBAL__N_16Int128EEEE19MatchAndExplainImplINSC_11ValuePolicyIPKNS_16MatcherInterfaceISB_EELb1EEEEEDTcldtclsrT_3Getfp_E15MatchAndExplainfp0_fp1_EERKSC_SB_PNS_19MatchResultListenerE.exit.i.i unwind label %bb.q, !inline_history !1336
 
 _ZN7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKNS3_18container_internal12_GLOBAL__N_16Int128EEEE19MatchAndExplainImplINSC_11ValuePolicyIPKNS_16MatcherInterfaceISB_EELb1EEEEEDTcldtclsrT_3Getfp_E15MatchAndExplainfp0_fp1_EERKSC_SB_PNS_19MatchResultListenerE.exit.i.i: ; preds = %_ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKNS3_18container_internal12_GLOBAL__N_16Int128EEEE15MatchAndExplainESB_PNS_19MatchResultListenerE.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #23
@@ -498,13 +498,10 @@ bb.s:                                             ; preds = %.body27.i.i, %bb.n
   resume { ptr, i32 } %.pn.pn.pn.pn.i.i
 
 _ZNK4absl12lts_2026052618container_internal12_GLOBAL__N_112TupleMatcherIJNS2_19IsSameSliceMatcherPINS0_4SpanIKaEEEES8_NS4_INS5_IKNS2_6Int128EEEEEEE15MatchAndExplainISt5tupleIJS7_S7_SB_EEEEbRKT_PN7testing19MatchResultListenerE.exit: ; preds = %_ZN7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKaEEED2Ev.exit.i.i, %_ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIKaEEE8IsSharedEv.exit.i.i49.i.i, %bb.j, %bb.k
-  %12 = xor i1 %i.ax, true
-  %13 = and i1 %i.q, %12
-  %i.cg = and i1 %i.ai, %13
-  %.sroa.speculate.load.false.sroa.speculated.v.i.i = and i1 %i.q, %i.ai
-  %.sroa.speculated.v.i.i = select i1 %i.cg, i1 %i.ax, i1 %.sroa.speculate.load.false.sroa.speculated.v.i.i
+  %i.cg = and i1 %i.ai, %i.ax
+  %.sroa.speculate.load.false.sroa.speculated.v.i.i = and i1 %i.q, %i.cg
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #23
-  ret i1 %.sroa.speculated.v.i.i
+  ret i1 %.sroa.speculate.load.false.sroa.speculated.v.i.i
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
@@ -907,7 +904,7 @@ _ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIaEEE15MatchAndExp
   %i.o = load ptr, ptr %i.e, align 8, !tbaa !279
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !283
   %i.q = invoke noundef zeroext i1 %i.p(ptr noundef nonnull align 8 dereferenceable(24) %9, ptr noundef nonnull align 8 dereferenceable(16) %i.j, ptr noundef nonnull %8)
-          to label %bb.b unwind label %bb.m, !inline_history !1618 ; 2 uses
+          to label %bb.b unwind label %bb.m, !inline_history !1618
 
 bb.b:                                             ; preds = %_ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIaEEE15MatchAndExplainES7_PNS_19MatchResultListenerE.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #23
@@ -983,7 +980,7 @@ _ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIaEEE15MatchAndExp
   %i.ag = load ptr, ptr %i.u, align 8, !tbaa !279
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !283
   %i.ai = invoke noundef zeroext i1 %i.ah(ptr noundef nonnull align 8 dereferenceable(24) %10, ptr noundef nonnull align 8 dereferenceable(16) %i.z, ptr noundef nonnull %6)
-          to label %bb.d unwind label %bb.o, !inline_history !1618 ; 2 uses
+          to label %bb.d unwind label %bb.o, !inline_history !1618
 
 bb.d:                                             ; preds = %_ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIaEEE15MatchAndExplainES7_PNS_19MatchResultListenerE.exit.i24.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #23
@@ -1056,7 +1053,7 @@ _ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanINS3_18container_i
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 32
   %i.aw = load ptr, ptr %i.av, align 8
   %i.ax = invoke noundef zeroext i1 %i.aw(ptr noundef nonnull align 8 dereferenceable(8) %.val.val.i.i.i, ptr noundef nonnull align 8 dereferenceable(48) %1, ptr noundef nonnull %4)
-          to label %_ZN7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanINS3_18container_internal12_GLOBAL__N_16Int128EEEE19MatchAndExplainImplINSB_11ValuePolicyIPKNS_16MatcherInterfaceISA_EELb1EEEEEDTcldtclsrT_3Getfp_E15MatchAndExplainfp0_fp1_EERKSB_SA_PNS_19MatchResultListenerE.exit.i.i unwind label %bb.q, !inline_history !1643 ; 2 uses
+          to label %_ZN7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanINS3_18container_internal12_GLOBAL__N_16Int128EEEE19MatchAndExplainImplINSB_11ValuePolicyIPKNS_16MatcherInterfaceISA_EELb1EEEEEDTcldtclsrT_3Getfp_E15MatchAndExplainfp0_fp1_EERKSB_SA_PNS_19MatchResultListenerE.exit.i.i unwind label %bb.q, !inline_history !1643
 
 _ZN7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanINS3_18container_internal12_GLOBAL__N_16Int128EEEE19MatchAndExplainImplINSB_11ValuePolicyIPKNS_16MatcherInterfaceISA_EELb1EEEEEDTcldtclsrT_3Getfp_E15MatchAndExplainfp0_fp1_EERKSB_SA_PNS_19MatchResultListenerE.exit.i.i: ; preds = %_ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanINS3_18container_internal12_GLOBAL__N_16Int128EEEE15MatchAndExplainESA_PNS_19MatchResultListenerE.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #23
@@ -1200,13 +1197,10 @@ bb.s:                                             ; preds = %.body27.i.i, %bb.n
   resume { ptr, i32 } %.pn.pn.pn.pn.i.i
 
 _ZNK4absl12lts_2026052618container_internal12_GLOBAL__N_112TupleMatcherIJNS2_19IsSameSliceMatcherPINS0_4SpanIaEEEES7_NS4_INS5_INS2_6Int128EEEEEEE15MatchAndExplainISt5tupleIJS6_S6_S9_EEEEbRKT_PN7testing19MatchResultListenerE.exit: ; preds = %_ZN7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIaEEED2Ev.exit.i.i, %_ZNK7testing8internal11MatcherBaseIRKN4absl12lts_202605264SpanIaEEE8IsSharedEv.exit.i.i49.i.i, %bb.j, %bb.k
-  %12 = xor i1 %i.ax, true
-  %13 = and i1 %i.q, %12
-  %i.cg = and i1 %i.ai, %13
-  %.sroa.speculate.load.false.sroa.speculated.v.i.i = and i1 %i.q, %i.ai
-  %.sroa.speculated.v.i.i = select i1 %i.cg, i1 %i.ax, i1 %.sroa.speculate.load.false.sroa.speculated.v.i.i
+  %i.cg = and i1 %i.ai, %i.ax
+  %.sroa.speculate.load.false.sroa.speculated.v.i.i = and i1 %i.q, %i.cg
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #23
-  ret i1 %.sroa.speculated.v.i.i
+  ret i1 %.sroa.speculate.load.false.sroa.speculated.v.i.i
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
@@ -1609,7 +1603,7 @@ _ZNK7testing8internal11MatcherBaseIRKPhE15MatchAndExplainES4_PNS_19MatchResultLi
   %i.l = load ptr, ptr %i.c, align 8, !tbaa !315
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !317
   %i.n = invoke noundef zeroext i1 %i.m(ptr noundef nonnull align 8 dereferenceable(24) %9, ptr noundef nonnull align 8 dereferenceable(8) %i.g, ptr noundef nonnull %8)
-          to label %bb.b unwind label %bb.m, !inline_history !1754 ; 2 uses
+          to label %bb.b unwind label %bb.m, !inline_history !1754
 
 bb.b:                                             ; preds = %_ZNK7testing8internal11MatcherBaseIRKPhE15MatchAndExplainES4_PNS_19MatchResultListenerE.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #23
@@ -1663,7 +1657,7 @@ _ZNK7testing8internal11MatcherBaseIRKPhE15MatchAndExplainES4_PNS_19MatchResultLi
   %i.y = load ptr, ptr %i.p, align 8, !tbaa !315
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !317
   %i.aa = invoke noundef zeroext i1 %i.z(ptr noundef nonnull align 8 dereferenceable(24) %10, ptr noundef nonnull align 8 dereferenceable(8) %i.t, ptr noundef nonnull %6)
-          to label %bb.c unwind label %bb.n, !inline_history !1754 ; 2 uses
+          to label %bb.c unwind label %bb.n, !inline_history !1754
 
 bb.c:                                             ; preds = %_ZNK7testing8internal11MatcherBaseIRKPhE15MatchAndExplainES4_PNS_19MatchResultListenerE.exit.i18.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #23
@@ -1716,7 +1710,7 @@ _ZNK7testing8internal11MatcherBaseIRKPhE15MatchAndExplainES4_PNS_19MatchResultLi
   %i.aj = phi ptr [ %.pre.i.i, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i.i27.i.i ], [ @_ZZN7testing8internal11MatcherBaseIRKPhE9GetVTableINS5_11ValuePolicyINS0_9EqMatcherIS2_EELb1EEEEEPKNS5_6VTableEvE7kVTable, %.noexc29.i.i ]
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !317
   %i.al = invoke noundef zeroext i1 %i.ak(ptr noundef nonnull align 8 dereferenceable(24) %11, ptr noundef nonnull align 8 dereferenceable(24) %1, ptr noundef nonnull %4)
-          to label %.lr.ph.i.i.i.i unwind label %bb.o, !inline_history !1754 ; 2 uses
+          to label %.lr.ph.i.i.i.i unwind label %bb.o, !inline_history !1754
 
 .lr.ph.i.i.i.i:                                   ; preds = %_ZNK7testing8internal11MatcherBaseIRKPhE15MatchAndExplainES4_PNS_19MatchResultListenerE.exit.i28.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #23
@@ -1854,13 +1848,10 @@ bb.o:                                             ; preds = %_ZNK7testing8intern
   resume { ptr, i32 } %.pn.pn.pn.pn.i.i
 
 _ZNK4absl12lts_2026052618container_internal12_GLOBAL__N_112TupleMatcherIJPhS4_S4_EE15MatchAndExplainISt5tupleIJS4_S4_S4_EEEEbRKT_PN7testing19MatchResultListenerE.exit: ; preds = %_ZN7testing8internal11MatcherBaseIRKPhED2Ev.exit39.i.i, %_ZNK7testing8internal11MatcherBaseIRKPhE8IsSharedEv.exit.i.i41.i.i, %bb.j, %bb.k
-  %12 = xor i1 %i.al, true
-  %13 = and i1 %i.n, %12
-  %i.bz = and i1 %i.aa, %13
-  %.sroa.speculate.load.false.sroa.speculated.v.i.i = and i1 %i.n, %i.aa
-  %.sroa.speculated.v.i.i = select i1 %i.bz, i1 %i.al, i1 %.sroa.speculate.load.false.sroa.speculated.v.i.i
+  %i.bz = and i1 %i.aa, %i.al
+  %.sroa.speculate.load.false.sroa.speculated.v.i.i = and i1 %i.n, %i.bz
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #23
-  ret i1 %.sroa.speculated.v.i.i
+  ret i1 %.sroa.speculate.load.false.sroa.speculated.v.i.i
 }
 
 ; Function Attrs: mustprogress nounwind uwtable

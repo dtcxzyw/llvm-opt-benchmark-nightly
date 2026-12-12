@@ -205,9 +205,9 @@ bb.a:
   %switch.selectcmp.i = icmp eq i32 %i.e, 3
   %switch.select.i = select i1 %switch.selectcmp.i, ptr @ir_call_conv_x86_64_preserve_none, ptr @ir_call_conv_x86_64_sysv
   %switch.selectcmp1.i = icmp eq i32 %i.e, 9
-  %switch.select2.i = select i1 %switch.selectcmp1.i, ptr @ir_call_conv_x86_64_ms, ptr %switch.select.i ; 5 uses
+  %switch.select2.i = select i1 %switch.selectcmp1.i, ptr @ir_call_conv_x86_64_ms, ptr %switch.select.i ; 7 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 12
-  %i.g = load i32, ptr %i.f, align 4, !tbaa !85   ; 3 uses
+  %i.g = load i32, ptr %i.f, align 4, !tbaa !85   ; 2 uses
   %i.h = icmp sgt i32 %i.g, 0
   br i1 %i.h, label %.lr.ph, label %.loopexit
 
@@ -217,177 +217,130 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.l = load i32, ptr %i.k, align 4, !tbaa !87
   %i.m = sext i32 %i.l to i64
-  %i.n = getelementptr inbounds [4 x i8], ptr %i.j, i64 %i.m ; 2 uses
-  %i.o = load ptr, ptr %0, align 8, !tbaa !42     ; 3 uses
-  %2 = load i8, ptr %switch.select2.i, align 8
-  %.fr71 = freeze i8 %2                           ; 4 uses
-  %3 = lshr i8 %.fr71, 3
-  %4 = and i8 %3, 1
-  %5 = zext nneg i8 %4 to i32                     ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
-  %6 = and i8 %.fr71, 2
-  %.not48 = icmp eq i8 %6, 0
-  %7 = lshr i8 %.fr71, 3
-  %8 = and i8 %7, 1
-  %9 = zext nneg i8 %8 to i32                     ; 2 uses
-  br i1 %.not48, label %.lr.ph.split.us, label %.lr.ph.split
+  %i.n = getelementptr inbounds [4 x i8], ptr %i.j, i64 %i.m
+  %i.o = load ptr, ptr %0, align 8, !tbaa !42
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 80
+  br label %.lr.ph.split.us
 
-.lr.ph.split.us:                                  ; preds = %.lr.ph, %16
-  %.066.us = phi i32 [ %.1.us, %16 ], [ 0, %.lr.ph ] ; 4 uses
-  %.03965.us = phi i32 [ %.140.us, %16 ], [ 0, %.lr.ph ] ; 4 uses
-  %.04164.us = phi ptr [ %17, %16 ], [ %i.n, %.lr.ph ] ; 2 uses
-  %.04263.us = phi i32 [ %18, %16 ], [ %i.g, %.lr.ph ] ; 2 uses
+.lr.ph.split.us:                                  ; preds = %.lr.ph, %bb.l
+  %.066.us = phi i32 [ 0, %.lr.ph ], [ %.1, %bb.l ] ; 6 uses
+  %.03965.us = phi i32 [ 0, %.lr.ph ], [ %.140, %bb.l ] ; 6 uses
+  %.04164.us = phi ptr [ %i.n, %.lr.ph ], [ %i.at, %bb.l ] ; 2 uses
+  %.04263.us = phi i32 [ %i.g, %.lr.ph ], [ %i.au, %bb.l ] ; 2 uses
   %i.q = load i32, ptr %.04164.us, align 4, !tbaa !63 ; 2 uses
-  %i.r = sext i32 %i.q to i64                     ; 2 uses
-  %i.s = getelementptr inbounds [16 x i8], ptr %i.o, i64 %i.r ; 2 uses
+  %i.r = sext i32 %i.q to i64
+  %i.s = getelementptr inbounds [16 x i8], ptr %i.o, i64 %i.r ; 4 uses
   %i.t = load i8, ptr %i.s, align 8, !tbaa !22
   %i.u = icmp eq i8 %i.t, 67
-  br i1 %i.u, label %bb.b, label %16
+  br i1 %i.u, label %bb.b, label %bb.l
 
 bb.b:                                             ; preds = %.lr.ph.split.us
   %i.v = getelementptr inbounds nuw i8, ptr %i.s, i64 1
   %i.w = load i8, ptr %i.v, align 1, !tbaa !22
   %i.x = icmp ult i8 %i.w, 12
   %i.y = icmp eq i32 %i.q, %1                     ; 2 uses
-  br i1 %i.x, label %13, label %10
+  br i1 %i.x, label %bb.c, label %bb.j
 
-10:                                               ; preds = %bb.b
-  br i1 %i.y, label %.split.us, label %11
+bb.c:                                             ; preds = %bb.b
+  %2 = load ptr, ptr %i.p, align 8, !tbaa !96     ; 3 uses
+  %i.z = icmp eq ptr %2, null                     ; 2 uses
+  br i1 %i.y, label %.split68.us, label %4
 
-11:                                               ; preds = %10
-  %12 = add nsw i32 %.066.us, 1
-  %spec.select53.us = add nsw i32 %.03965.us, %5
-  br label %16
-
-13:                                               ; preds = %bb.b
-  br i1 %i.y, label %.split68.us, label %14
-
-14:                                               ; preds = %13
-  %15 = add nsw i32 %.03965.us, 1
-  %spec.select.us = add nsw i32 %.066.us, %9
-  br label %16
-
-16:                                               ; preds = %14, %11, %.lr.ph.split.us
-  %.140.us = phi i32 [ %15, %14 ], [ %.03965.us, %.lr.ph.split.us ], [ %spec.select53.us, %11 ]
-  %.1.us = phi i32 [ %spec.select.us, %14 ], [ %.066.us, %.lr.ph.split.us ], [ %12, %11 ]
-  %17 = getelementptr inbounds nuw i8, ptr %.04164.us, i64 4
-  %18 = add nsw i32 %.04263.us, -1
-  %19 = icmp sgt i32 %.04263.us, 1
-  br i1 %19, label %.lr.ph.split.us, label %.loopexit, !llvm.loop !189
-
-.lr.ph.split:                                     ; preds = %.lr.ph, %bb.l
-  %.066 = phi i32 [ %.1, %bb.l ], [ 0, %.lr.ph ]  ; 5 uses
-  %.03965 = phi i32 [ %.140, %bb.l ], [ 0, %.lr.ph ] ; 5 uses
-  %.04164 = phi ptr [ %i.at, %bb.l ], [ %i.n, %.lr.ph ] ; 2 uses
-  %.04263 = phi i32 [ %i.au, %bb.l ], [ %i.g, %.lr.ph ] ; 2 uses
-  %20 = load i32, ptr %.04164, align 4, !tbaa !63 ; 2 uses
-  %21 = sext i32 %20 to i64                       ; 2 uses
-  %22 = getelementptr inbounds [16 x i8], ptr %i.o, i64 %21 ; 3 uses
-  %23 = load i8, ptr %22, align 8, !tbaa !22
-  %24 = icmp eq i8 %23, 67
-  br i1 %24, label %bb.c, label %bb.l
-
-bb.c:                                             ; preds = %.lr.ph.split
-  %25 = getelementptr inbounds nuw i8, ptr %22, i64 1
-  %26 = load i8, ptr %25, align 1, !tbaa !22
-  %27 = icmp ult i8 %26, 12
-  %i.z = icmp eq i32 %20, %1                      ; 2 uses
-  br i1 %27, label %28, label %bb.j
-
-28:                                               ; preds = %bb.c
-  br i1 %i.z, label %.split68.us, label %bb.g
-
-.split68.us:                                      ; preds = %28, %13
-  %29 = phi i64 [ %i.r, %13 ], [ %21, %28 ]
-  %.us-phi70 = phi i32 [ %.03965.us, %13 ], [ %.03965, %28 ] ; 4 uses
-  %30 = load ptr, ptr %i.p, align 8, !tbaa !96    ; 2 uses
-  %.not50 = icmp eq ptr %30, null
-  br i1 %.not50, label %bb.f, label %bb.d
+.split68.us:                                      ; preds = %bb.c
+  br i1 %i.z, label %bb.f, label %bb.d
 
 bb.d:                                             ; preds = %.split68.us
-  %31 = getelementptr inbounds [16 x i8], ptr %i.o, i64 %29
-  %i.aa = getelementptr inbounds nuw i8, ptr %31, i64 12
+  %i.aa = getelementptr inbounds nuw i8, ptr %i.s, i64 12
   %i.ab = load i32, ptr %i.aa, align 4, !tbaa !22
   %i.ac = sext i32 %i.ab to i64
-  %i.ad = getelementptr [12 x i8], ptr %30, i64 %i.ac
+  %i.ad = getelementptr [12 x i8], ptr %2, i64 %i.ac
   %i.ae = getelementptr i8, ptr %i.ad, i64 -8
   %i.af = load i32, ptr %i.ae, align 4, !tbaa !98
   %.not51 = icmp eq i32 %i.af, 0
   br i1 %.not51, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %32 = and i8 %.fr71, 2
-  %.not52 = icmp eq i8 %32, 0
-  %33 = getelementptr inbounds nuw i8, ptr %switch.select2.i, i64 2
-  %i.ag = load i8, ptr %33, align 2
-  %34 = zext i8 %i.ag to i32
-  %35 = icmp slt i32 %.us-phi70, %34
-  %or.cond = select i1 %.not52, i1 %35, i1 false
-  br i1 %or.cond, label %.loopexit.sink.split, label %.loopexit
+  %i.ag = load i8, ptr %switch.select2.i, align 8
+  %3 = and i8 %i.ag, 2
+  %.not52 = icmp eq i8 %3, 0
+  br i1 %.not52, label %bb.f, label %.loopexit
 
-bb.f:                                             ; preds = %bb.d, %.split68.us
+bb.f:                                             ; preds = %bb.e, %bb.d, %.split68.us
   %.old = getelementptr inbounds nuw i8, ptr %switch.select2.i, i64 2
   %.old54 = load i8, ptr %.old, align 2, !tbaa !92
   %.old55 = zext i8 %.old54 to i32
-  %.old56 = icmp slt i32 %.us-phi70, %.old55
+  %.old56 = icmp slt i32 %.03965.us, %.old55
   br i1 %.old56, label %.loopexit.sink.split, label %.loopexit
 
-bb.g:                                             ; preds = %28
-  %36 = load ptr, ptr %i.p, align 8, !tbaa !96    ; 2 uses
-  %.not46 = icmp eq ptr %36, null
-  br i1 %.not46, label %bb.i, label %bb.h
+4:                                                ; preds = %bb.c
+  br i1 %i.z, label %bb.g, label %bb.h
 
-bb.h:                                             ; preds = %bb.g
-  %i.ah = getelementptr inbounds nuw i8, ptr %22, i64 12
+bb.g:                                             ; preds = %4
+  %.pre = load i8, ptr %switch.select2.i, align 8
+  br label %bb.i
+
+bb.h:                                             ; preds = %4
+  %i.ah = getelementptr inbounds nuw i8, ptr %i.s, i64 12
   %i.ai = load i32, ptr %i.ah, align 4, !tbaa !22
   %i.aj = sext i32 %i.ai to i64
-  %i.ak = getelementptr [12 x i8], ptr %36, i64 %i.aj
+  %i.ak = getelementptr [12 x i8], ptr %2, i64 %i.aj
   %i.al = getelementptr i8, ptr %i.ak, i64 -8
   %i.am = load i32, ptr %i.al, align 4, !tbaa !98
-  %.not47.a = icmp eq i32 %i.am, 0
-  br i1 %.not47.a, label %bb.i, label %bb.l
+  %.not47 = icmp eq i32 %i.am, 0
+  %.pre69 = load i8, ptr %switch.select2.i, align 8 ; 2 uses
+  %5 = and i8 %.pre69, 2
+  %.not47.a = icmp eq i8 %5, 0
+  %or.cond = select i1 %.not47, i1 true, i1 %.not47.a
+  br i1 %or.cond, label %bb.i, label %bb.l
 
 bb.i:                                             ; preds = %bb.g, %bb.h
-  %i.an = add nsw i32 %.03965, 1
-  %spec.select = add nsw i32 %.066, %9
+  %6 = phi i8 [ %.pre, %bb.g ], [ %.pre69, %bb.h ]
+  %i.an = add nsw i32 %.03965.us, 1
+  %7 = lshr i8 %6, 3
+  %8 = and i8 %7, 1
+  %9 = zext nneg i8 %8 to i32
+  %spec.select = add nsw i32 %.066.us, %9
   br label %bb.l
 
-bb.j:                                             ; preds = %bb.c
-  br i1 %i.z, label %.split.us, label %bb.k
+bb.j:                                             ; preds = %bb.b
+  br i1 %i.y, label %.split.us, label %bb.k
 
-.split.us:                                        ; preds = %bb.j, %10
-  %.us-phi = phi i32 [ %.066.us, %10 ], [ %.066, %bb.j ] ; 2 uses
+.split.us:                                        ; preds = %bb.j
   %i.ao = getelementptr inbounds nuw i8, ptr %switch.select2.i, i64 3
   %i.ap = load i8, ptr %i.ao, align 1, !tbaa !94
   %i.aq = zext i8 %i.ap to i32
-  %i.ar = icmp slt i32 %.us-phi, %i.aq
+  %i.ar = icmp slt i32 %.066.us, %i.aq
   br i1 %i.ar, label %.loopexit.sink.split, label %.loopexit
 
 bb.k:                                             ; preds = %bb.j
-  %i.as = add nsw i32 %.066, 1
-  %spec.select53 = add nsw i32 %.03965, %5
+  %i.as = add nsw i32 %.066.us, 1
+  %10 = load i8, ptr %switch.select2.i, align 8
+  %11 = lshr i8 %10, 3
+  %12 = and i8 %11, 1
+  %13 = zext nneg i8 %12 to i32
+  %spec.select53 = add nsw i32 %.03965.us, %13
   br label %bb.l
 
-bb.l:                                             ; preds = %bb.h, %bb.k, %bb.i, %.lr.ph.split
-  %.140 = phi i32 [ %i.an, %bb.i ], [ %.03965, %.lr.ph.split ], [ %spec.select53, %bb.k ], [ %.03965, %bb.h ]
-  %.1 = phi i32 [ %spec.select, %bb.i ], [ %.066, %.lr.ph.split ], [ %i.as, %bb.k ], [ %.066, %bb.h ]
-  %i.at = getelementptr inbounds nuw i8, ptr %.04164, i64 4
-  %i.au = add nsw i32 %.04263, -1
-  %i.av = icmp sgt i32 %.04263, 1
-  br i1 %i.av, label %.lr.ph.split, label %.loopexit, !llvm.loop !189
+bb.l:                                             ; preds = %bb.h, %bb.k, %bb.i, %.lr.ph.split.us
+  %.140 = phi i32 [ %.03965.us, %bb.h ], [ %.03965.us, %.lr.ph.split.us ], [ %spec.select53, %bb.k ], [ %i.an, %bb.i ]
+  %.1 = phi i32 [ %.066.us, %bb.h ], [ %.066.us, %.lr.ph.split.us ], [ %i.as, %bb.k ], [ %spec.select, %bb.i ]
+  %i.at = getelementptr inbounds nuw i8, ptr %.04164.us, i64 4
+  %i.au = add nsw i32 %.04263.us, -1
+  %i.av = icmp sgt i32 %.04263.us, 1
+  br i1 %i.av, label %.lr.ph.split.us, label %.loopexit, !llvm.loop !189
 
-.loopexit.sink.split:                             ; preds = %.split.us, %bb.f, %bb.e
-  %.sink106 = phi i64 [ 8, %bb.f ], [ 8, %bb.e ], [ 16, %.split.us ]
-  %.us-phi.sink = phi i32 [ %.us-phi70, %bb.f ], [ %.us-phi70, %bb.e ], [ %.us-phi, %.split.us ]
-  %i.aw = getelementptr inbounds nuw i8, ptr %switch.select2.i, i64 %.sink106
+.loopexit.sink.split:                             ; preds = %.split.us, %bb.f
+  %.sink80 = phi i64 [ 8, %bb.f ], [ 16, %.split.us ]
+  %.062.lcssa.sink = phi i32 [ %.03965.us, %bb.f ], [ %.066.us, %.split.us ]
+  %i.aw = getelementptr inbounds nuw i8, ptr %switch.select2.i, i64 %.sink80
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !69
-  %i.ay = sext i32 %.us-phi.sink to i64
+  %i.ay = sext i32 %.062.lcssa.sink to i64
   %i.az = getelementptr inbounds i8, ptr %i.ax, i64 %i.ay
   %i.ba = load i8, ptr %i.az, align 1, !tbaa !22
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.l, %16, %.loopexit.sink.split, %bb.a, %.split.us, %bb.f, %bb.e
-  %.043 = phi i8 [ -1, %.split.us ], [ %i.ba, %.loopexit.sink.split ], [ -1, %bb.e ], [ -1, %16 ], [ -1, %bb.f ], [ -1, %bb.a ], [ -1, %bb.l ]
+.loopexit:                                        ; preds = %bb.l, %.loopexit.sink.split, %bb.a, %.split.us, %bb.f, %bb.e
+  %.043 = phi i8 [ -1, %.split.us ], [ -1, %bb.a ], [ -1, %bb.e ], [ %i.ba, %.loopexit.sink.split ], [ -1, %bb.f ], [ -1, %bb.l ]
   ret i8 %.043
 }
 

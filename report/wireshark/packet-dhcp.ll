@@ -204,13 +204,11 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   %switch.selectcmp.i = icmp eq i8 %i.i, -30
+  %switch.select.i = select i1 %switch.selectcmp.i, ptr @hf_dhcp_option43_aerohive_xiqipaddress, ptr @hf_dhcp_option43_aerohive_unknown
   %switch.selectcmp52.i = icmp eq i8 %i.i, -31
-  %hf_dhcp_option43_aerohive_xiqhostname.val.i = load i32, ptr @hf_dhcp_option43_aerohive_xiqhostname, align 4
-  %hf_dhcp_option43_aerohive_xiqipaddress.val.i = load i32, ptr @hf_dhcp_option43_aerohive_xiqipaddress, align 4
-  %hf_dhcp_option43_aerohive_unknown.val.i = load i32, ptr @hf_dhcp_option43_aerohive_unknown, align 4
-  %switch.select.val.i = select i1 %switch.selectcmp.i, i32 %hf_dhcp_option43_aerohive_xiqipaddress.val.i, i32 %hf_dhcp_option43_aerohive_unknown.val.i
-  %4 = select i1 %switch.selectcmp52.i, i32 %hf_dhcp_option43_aerohive_xiqhostname.val.i, i32 %switch.select.val.i
-  %i.ab = tail call ptr @proto_tree_add_item(ptr noundef %i.u, i32 noundef %4, ptr noundef %0, i32 noundef %i.x, i32 noundef %i.n, i32 noundef 0) ; 0 uses
+  %switch.select53.i = select i1 %switch.selectcmp52.i, ptr @hf_dhcp_option43_aerohive_xiqhostname, ptr %switch.select.i
+  %hf_dhcp_option43_aerohive_unknown.val.i = load i32, ptr %switch.select53.i, align 4
+  %i.ab = tail call ptr @proto_tree_add_item(ptr noundef %i.u, i32 noundef %hf_dhcp_option43_aerohive_unknown.val.i, ptr noundef %0, i32 noundef %i.x, i32 noundef %i.n, i32 noundef 0) ; 0 uses
   %i.ac = add i32 %i.o, %.017
   br label %dissect_vendor_aerohive_suboption.exit
 
