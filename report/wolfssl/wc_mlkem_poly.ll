@@ -204,22 +204,33 @@ vector.memcheck:
 
 vector.body:                                      ; preds = %vector.memcheck, %vector.body
   %index = phi i64 [ %index.next, %vector.body ], [ 0, %vector.memcheck ] ; 3 uses
-  %next.gep.a = getelementptr i8, ptr %1, i64 %index
+  %2 = shl nuw i64 %index, 1                      ; 2 uses
+  %next.gep = getelementptr i8, ptr %1, i64 %index ; 2 uses
+  %next.gep.a = getelementptr i8, ptr %next.gep, i64 4
+  %wide.load = load <4 x i8>, ptr %next.gep, align 1, !tbaa !13, !alias.scope !82 ; 2 uses
   %wide.load.a = load <4 x i8>, ptr %next.gep.a, align 1, !tbaa !13, !alias.scope !82 ; 2 uses
+  %3 = and <4 x i8> %wide.load, splat (i8 15)
   %i.c = and <4 x i8> %wide.load.a, splat (i8 15)
-  %2 = zext nneg <4 x i8> %i.c to <4 x i32>
-  %3 = mul nuw nsw <4 x i32> %2, splat (i32 3329)
-  %.idx = shl nuw i64 %index, 2
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 %.idx
+  %4 = zext nneg <4 x i8> %3 to <4 x i16>
+  %5 = zext nneg <4 x i8> %i.c to <4 x i16>
+  %6 = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %2
+  %7 = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %2
+  %i.d = getelementptr inbounds nuw i8, ptr %7, i64 16
+  %8 = lshr <4 x i8> %wide.load, splat (i8 4)
   %i.e = lshr <4 x i8> %wide.load.a, splat (i8 4)
-  %4 = zext nneg <4 x i8> %i.e to <4 x i32>
-  %5 = mul nuw nsw <4 x i32> %4, splat (i32 3329)
-  %6 = shufflevector <4 x i32> %3, <4 x i32> %5, <8 x i32> <i32 0, i32 4, i32 1, i32 5, i32 2, i32 6, i32 3, i32 7>
-  %7 = add nuw nsw <8 x i32> %6, splat (i32 8)
-  %8 = lshr <8 x i32> %7, splat (i32 4)
-  %interleaved.vec = trunc nuw nsw <8 x i32> %8 to <8 x i16>
-  store <8 x i16> %interleaved.vec, ptr %i.d, align 2, !tbaa !10, !alias.scope !83, !noalias !82
-  %index.next = add nuw i64 %index, 4             ; 2 uses
+  %9 = zext nneg <4 x i8> %8 to <4 x i16>
+  %10 = zext nneg <4 x i8> %i.e to <4 x i16>
+  %11 = shufflevector <4 x i16> %4, <4 x i16> %9, <8 x i32> <i32 0, i32 4, i32 1, i32 5, i32 2, i32 6, i32 3, i32 7>
+  %12 = mul nuw <8 x i16> %11, splat (i16 3329)
+  %13 = add nuw nsw <8 x i16> %12, splat (i16 8)
+  %interleaved.vec = lshr <8 x i16> %13, splat (i16 4)
+  store <8 x i16> %interleaved.vec, ptr %6, align 2, !tbaa !10, !alias.scope !83, !noalias !82
+  %14 = shufflevector <4 x i16> %5, <4 x i16> %10, <8 x i32> <i32 0, i32 4, i32 1, i32 5, i32 2, i32 6, i32 3, i32 7>
+  %15 = mul nuw <8 x i16> %14, splat (i16 3329)
+  %16 = add nuw nsw <8 x i16> %15, splat (i16 8)
+  %interleaved.vec4 = lshr <8 x i16> %16, splat (i16 4)
+  store <8 x i16> %interleaved.vec4, ptr %i.d, align 2, !tbaa !10, !alias.scope !83, !noalias !82
+  %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.f = icmp eq i64 %index.next, 128
   br i1 %i.f, label %mlkem_decompress_4_c.exit, label %vector.body, !llvm.loop !80
 
@@ -228,22 +239,20 @@ scalar.ph:                                        ; preds = %vector.memcheck, %s
   %.089.i = phi ptr [ %i.m, %scalar.ph ], [ %1, %vector.memcheck ] ; 3 uses
   %i.g = load i8, ptr %.089.i, align 1, !tbaa !13
   %i.h = and i8 %i.g, 15
-  %9 = zext nneg i8 %i.h to i32
-  %10 = mul nuw nsw i32 %9, 3329
-  %11 = add nuw nsw i32 %10, 8
-  %12 = lshr i32 %11, 4
-  %13 = trunc nuw nsw i32 %12 to i16
+  %17 = zext nneg i8 %i.h to i16
+  %18 = mul nuw i16 %17, 3329
+  %19 = add nuw nsw i16 %18, 8
+  %20 = lshr i16 %19, 4
   %i.i = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %indvars.iv.i ; 2 uses
-  store i16 %13, ptr %i.i, align 2, !tbaa !10
+  store i16 %20, ptr %i.i, align 2, !tbaa !10
   %i.j = load i8, ptr %.089.i, align 1, !tbaa !13
   %i.k = lshr i8 %i.j, 4
-  %14 = zext nneg i8 %i.k to i32
-  %15 = mul nuw nsw i32 %14, 3329
-  %16 = add nuw nsw i32 %15, 8
-  %17 = lshr i32 %16, 4
-  %18 = trunc nuw nsw i32 %17 to i16
+  %21 = zext nneg i8 %i.k to i16
+  %22 = mul nuw i16 %21, 3329
+  %23 = add nuw nsw i16 %22, 8
+  %24 = lshr i16 %23, 4
   %i.l = getelementptr inbounds nuw i8, ptr %i.i, i64 2
-  store i16 %18, ptr %i.l, align 2, !tbaa !10
+  store i16 %24, ptr %i.l, align 2, !tbaa !10
   %i.m = getelementptr inbounds nuw i8, ptr %.089.i, i64 1
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 2
   %i.n = icmp samesign ult i64 %indvars.iv.i, 254
