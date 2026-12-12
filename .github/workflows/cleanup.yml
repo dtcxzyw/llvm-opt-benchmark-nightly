@@ -1,0 +1,38 @@
+name: Cleanup stale task branches
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "0 0 * * 1"
+
+jobs:
+  cleanup:
+    runs-on: [self-hosted, baseline]
+
+    permissions:
+      contents: write
+
+    steps:
+      # Delete task-* branches whose last commit is older than 3 months,
+      # regardless of whether they are associated with a pull request.
+      - name: Delete task branches older than 3 months
+        env:
+          GITHUB_TOKEN: ${{ secrets.PAT }}
+        run: |
+          set -euo pipefail
+
+          repo="${{ github.repository }}"
+          cutoff=$(date -u -d '3 months ago' '+%Y-%m-%dT%H:%M:%SZ')
+
+          gh api --paginate "repos/${repo}/branches?per_page=100" \
+            --jq '.[] | select(.name | startswith("task-")) | "\(.name)\t\(.commit.sha)"' |
+          while IFS=$'\t' read -r branch sha; do
+            last_change=$(gh api "repos/${repo}/commits/${sha}" --jq '.commit.committer.date')
+            if [[ "${last_change}" < "${cutoff}" ]]; then
+              echo "Deleting ${branch} (last changed: ${last_change})"
+              gh api --method DELETE "repos/${repo}/git/refs/heads/${branch}"
+            else
+              echo "Keeping ${branch} (last changed: ${last_change})"
+            fi
+          done
