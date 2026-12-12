@@ -205,11 +205,9 @@ bb.p:                                             ; preds = %bb.o, %bb.n
 bb.q:                                             ; preds = %bb.o
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ac, i64 16
   %i.aj = load double, ptr %i.ai, align 8, !noundef !50 ; 3 uses
-  %i.ak = tail call double @llvm.fabs.f64(double %i.aj) ; 2 uses
-  %2 = fcmp one double %i.ak, +inf
+  %i.ak = tail call double @llvm.fabs.f64(double %i.aj)
   %i.al = fcmp olt double %i.ak, f0x43F0000000000000
-  %or.cond = and i1 %2, %i.al
-  br i1 %or.cond, label %bb.r, label %bb.s
+  br i1 %i.al, label %bb.r, label %bb.s
 
 bb.r:                                             ; preds = %bb.q
   %i.am = tail call i128 @llvm.fptosi.sat.i128.f64(double %i.aj) ; 2 uses
@@ -226,11 +224,9 @@ bb.s:                                             ; preds = %bb.q, %bb.r
 bb.t:                                             ; preds = %bb.r
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ac, i64 24
   %i.ar = load double, ptr %i.aq, align 8, !noundef !50 ; 5 uses
-  %i.as = tail call double @llvm.fabs.f64(double %i.ar) ; 2 uses
-  %3 = fcmp one double %i.as, +inf
+  %i.as = tail call double @llvm.fabs.f64(double %i.ar)
   %i.at = fcmp olt double %i.as, f0x43F0000000000000
-  %or.cond129 = and i1 %3, %i.at
-  br i1 %or.cond129, label %bb.v, label %bb.u
+  br i1 %i.at, label %bb.v, label %bb.u
 
 bb.u:                                             ; preds = %bb.v, %bb.t
   %i.au = bitcast double %i.ar to i64
@@ -343,19 +339,15 @@ bb.af:                                            ; preds = %bb.d
 
 bb.ag:                                            ; preds = %bb.d
   %i.bp = load double, ptr %i.k, align 8, !noundef !50 ; 4 uses
-  %i.bq = tail call double @llvm.fabs.f64(double %i.bp) ; 2 uses
-  %4 = fcmp one double %i.bq, +inf
+  %i.bq = tail call double @llvm.fabs.f64(double %i.bp)
   %i.br = fcmp olt double %i.bq, f0x43F0000000000000
-  %or.cond130 = and i1 %4, %i.br
-  br i1 %or.cond130, label %bb.al, label %bb.ak
+  br i1 %i.br, label %bb.al, label %bb.ak
 
 bb.ah:                                            ; preds = %bb.d
   %i.bs = load double, ptr %i.k, align 8, !noundef !50 ; 4 uses
-  %i.bt = tail call double @llvm.fabs.f64(double %i.bs) ; 2 uses
-  %5 = fcmp one double %i.bt, +inf
+  %i.bt = tail call double @llvm.fabs.f64(double %i.bs)
   %i.bu = fcmp olt double %i.bt, f0x43F0000000000000
-  %or.cond131 = and i1 %5, %i.bu
-  br i1 %or.cond131, label %bb.ao, label %bb.an
+  br i1 %i.bu, label %bb.ao, label %bb.an
 
 bb.ai:                                            ; preds = %bb.af
   store i64 2, ptr %0, align 16
@@ -415,11 +407,9 @@ bb.ap:                                            ; preds = %bb.ao, %bb.an
   %.sroa.013.0 = phi i64 [ 1, %bb.an ], [ 0, %bb.ao ]
   %i.cg = getelementptr inbounds nuw i8, ptr %.tr133, i64 24
   %i.ch = load double, ptr %i.cg, align 8, !noundef !50 ; 4 uses
-  %i.ci = tail call double @llvm.fabs.f64(double %i.ch) ; 2 uses
-  %6 = fcmp one double %i.ci, +inf
+  %i.ci = tail call double @llvm.fabs.f64(double %i.ch)
   %i.cj = fcmp olt double %i.ci, f0x43F0000000000000
-  %or.cond132 = and i1 %6, %i.cj
-  br i1 %or.cond132, label %bb.ar, label %bb.aq
+  br i1 %i.cj, label %bb.ar, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ar, %bb.ap
   %i.ck = bitcast double %i.ch to i64

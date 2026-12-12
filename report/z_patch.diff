@@ -1,0 +1,626 @@
+diff --git a/llvm/lib/IR/ConstantFPRange.cpp b/llvm/lib/IR/ConstantFPRange.cpp
+index 5b8768601928e..c4256fabbbadf 100644
+--- a/llvm/lib/IR/ConstantFPRange.cpp
++++ b/llvm/lib/IR/ConstantFPRange.cpp
+@@ -248,6 +248,20 @@ ConstantFPRange::makeSatisfyingFCmpRegion(FCmpInst::Predicate Pred,
+                        Pred);
+   case FCmpInst::FCMP_ONE:
+   case FCmpInst::FCMP_UNE:
++    if (const APFloat *SingleElement =
++            Other.getSingleElement(/*ExcludesNaN=*/true)) {
++      const fltSemantics &Sem = SingleElement->getSemantics();
++      if (SingleElement->isPosInfinity())
++        return setNaNField(
++            getNonNaN(APFloat::getInf(Sem, /*Negative=*/true),
++                      APFloat::getLargest(Sem, /*Negative=*/false)),
++            Pred);
++      if (SingleElement->isNegInfinity())
++        return setNaNField(
++            getNonNaN(APFloat::getLargest(Sem, /*Negative=*/true),
++                      APFloat::getInf(Sem, /*Negative=*/false)),
++            Pred);
++    }
+     return getEmpty(Other.getSemantics());
+   case FCmpInst::FCMP_OLT:
+   case FCmpInst::FCMP_OLE:
+@@ -269,8 +283,13 @@ ConstantFPRange::makeSatisfyingFCmpRegion(FCmpInst::Predicate Pred,
+ std::optional<ConstantFPRange>
+ ConstantFPRange::makeExactFCmpRegion(FCmpInst::Predicate Pred,
+                                      const APFloat &Other) {
++  // Only an infinity leaves a contiguous region: not equal to +inf is
++  // [-inf, largest], and not equal to -inf is [-largest, +inf].
++  // ppc_fp128's largest is conservative, so the region would not be exact.
+   if ((Pred == FCmpInst::FCMP_UNE || Pred == FCmpInst::FCMP_ONE) &&
+-      !Other.isNaN())
++      !Other.isNaN() &&
++      (!Other.isInfinity() ||
++       &Other.getSemantics() == &APFloat::PPCDoubleDouble()))
+     return std::nullopt;
+   return makeSatisfyingFCmpRegion(Pred, ConstantFPRange(Other));
+ }
+diff --git a/llvm/test/Transforms/InstCombine/and-fcmp.ll b/llvm/test/Transforms/InstCombine/and-fcmp.ll
+index c6f1e635ce5ce..d7870be365ccd 100644
+--- a/llvm/test/Transforms/InstCombine/and-fcmp.ll
++++ b/llvm/test/Transforms/InstCombine/and-fcmp.ll
+@@ -5119,3 +5119,143 @@ define i1 @and_fcmp_reassoc4(i1 %x, double %a, double %b) {
+ declare half @llvm.fabs.f16(half)
+ declare <2 x half> @llvm.fabs.v2f16(<2 x half>)
+ declare half @llvm.copysign.f16(half, half)
++
++define i1 @and_one_posinf_with_olt(double %x) {
++; CHECK-LABEL: @and_one_posinf_with_olt(
++; CHECK-NEXT:    [[B:%.*]] = fcmp olt double [[X:%.*]], 7.000000e+00
++; CHECK-NEXT:    ret i1 [[B]]
++;
++  %a = fcmp one double %x, +inf
++  %b = fcmp olt double %x, 7.0
++  %r = and i1 %a, %b
++  ret i1 %r
++}
++
++define i1 @and_one_neginf_with_oge(double %x) {
++; CHECK-LABEL: @and_one_neginf_with_oge(
++; CHECK-NEXT:    [[B:%.*]] = fcmp oge double [[X:%.*]], 7.000000e+00
++; CHECK-NEXT:    ret i1 [[B]]
++;
++  %a = fcmp one double %x, -inf
++  %b = fcmp oge double %x, 7.0
++  %r = and i1 %a, %b
++  ret i1 %r
++}
++
++define i1 @and_fabs_one_posinf_with_olt(double %x) {
++; CHECK-LABEL: @and_fabs_one_posinf_with_olt(
++; CHECK-NEXT:    [[FABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[SMALL:%.*]] = fcmp olt double [[FABS]], 7.000000e+00
++; CHECK-NEXT:    ret i1 [[SMALL]]
++;
++  %fabs = call double @llvm.fabs.f64(double %x)
++  %finite = fcmp one double %fabs, +inf
++  %small = fcmp olt double %fabs, 7.0
++  %r = and i1 %finite, %small
++  ret i1 %r
++}
++
++define i1 @and_one_posinf_with_ogt_negative(double %x) {
++; CHECK-LABEL: @and_one_posinf_with_ogt_negative(
++; CHECK-NEXT:    [[A:%.*]] = fcmp one double [[X:%.*]], +inf
++; CHECK-NEXT:    [[B:%.*]] = fcmp ogt double [[X]], 7.000000e+00
++; CHECK-NEXT:    [[R:%.*]] = and i1 [[A]], [[B]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %a = fcmp one double %x, +inf
++  %b = fcmp ogt double %x, 7.0
++  %r = and i1 %a, %b
++  ret i1 %r
++}
++
++define i1 @and_fabs_isfinite_with_ordered_range_checks(double %x) {
++; CHECK-LABEL: @and_fabs_isfinite_with_ordered_range_checks(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[FINITE:%.*]] = fcmp one double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ogt double [[X]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp olt double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[RANGE:%.*]] = and i1 [[LO]], [[HI]]
++; CHECK-NEXT:    [[R:%.*]] = and i1 [[FINITE]], [[RANGE]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %finite = fcmp one double %abs, +inf
++  %lo = fcmp ogt double %x, -9.0
++  %hi = fcmp olt double %x, 10.0
++  %range = and i1 %lo, %hi
++  %r = and i1 %finite, %range
++  ret i1 %r
++}
++
++define i1 @and_fabs_isfinite_with_ordered_range_checks_logical(double %x) {
++; CHECK-LABEL: @and_fabs_isfinite_with_ordered_range_checks_logical(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[FINITE:%.*]] = fcmp one double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ogt double [[X]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp olt double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[RANGE:%.*]] = and i1 [[LO]], [[HI]]
++; CHECK-NEXT:    [[R:%.*]] = select i1 [[FINITE]], i1 [[RANGE]], i1 false
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %finite = fcmp one double %abs, +inf
++  %lo = fcmp ogt double %x, -9.0
++  %hi = fcmp olt double %x, 10.0
++  %range = select i1 %lo, i1 %hi, i1 false
++  %r = select i1 %finite, i1 %range, i1 false
++  ret i1 %r
++}
++
++define i1 @and_fabs_isfinite_with_unordered_range_checks_negative(double %x) {
++; CHECK-LABEL: @and_fabs_isfinite_with_unordered_range_checks_negative(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[FINITE:%.*]] = fcmp one double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ugt double [[X]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp ult double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[RANGE:%.*]] = and i1 [[LO]], [[HI]]
++; CHECK-NEXT:    [[R:%.*]] = and i1 [[FINITE]], [[RANGE]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %finite = fcmp one double %abs, +inf
++  %lo = fcmp ugt double %x, -9.0
++  %hi = fcmp ult double %x, 10.0
++  %range = and i1 %lo, %hi
++  %r = and i1 %finite, %range
++  ret i1 %r
++}
++
++define i1 @and_fabs_isfinite_with_ninf_range_check_logical_negative(double %x) {
++; CHECK-LABEL: @and_fabs_isfinite_with_ninf_range_check_logical_negative(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[FINITE:%.*]] = fcmp one double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ogt double [[X]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp ninf olt double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[TMP1:%.*]] = select i1 [[FINITE]], i1 [[LO]], i1 false
++; CHECK-NEXT:    [[R:%.*]] = select i1 [[TMP1]], i1 [[HI]], i1 false
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %finite = fcmp one double %abs, +inf
++  %lo = fcmp ogt double %x, -9.0
++  %hi = fcmp ninf olt double %x, 10.0
++  %range = select i1 %lo, i1 %hi, i1 false
++  %r = select i1 %finite, i1 %range, i1 false
++  ret i1 %r
++}
++
++; The exact one/une infinity regions of ppc_fp128 are unknown, because its
++; largest value is conservative. Intersecting them with the largest finite
++; value would claim an empty set, but the check below is true there.
++define i1 @and_not_inf_is_largest_finite_ppc_fp128(ppc_fp128 %x) {
++; CHECK-LABEL: @and_not_inf_is_largest_finite_ppc_fp128(
++; CHECK-NEXT:    [[NOT_INF:%.*]] = fcmp one ppc_fp128 [[X:%.*]], +inf
++; CHECK-NEXT:    [[IS_LARGEST:%.*]] = fcmp oeq ppc_fp128 [[X]], f0x7C8FFFFFFFFFFFFF7FEFFFFFFFFFFFFF
++; CHECK-NEXT:    [[R:%.*]] = and i1 [[NOT_INF]], [[IS_LARGEST]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %not_inf = fcmp one ppc_fp128 %x, 0xM7FF00000000000000000000000000000
++  %is_largest = fcmp oeq ppc_fp128 %x, 0xM7fefffffffffffff7c8fffffffffffff
++  %r = and i1 %not_inf, %is_largest
++  ret i1 %r
++}
+diff --git a/llvm/test/Transforms/InstCombine/create-class-from-logic-fcmp.ll b/llvm/test/Transforms/InstCombine/create-class-from-logic-fcmp.ll
+index a611e19962417..c7ad837ac9a61 100644
+--- a/llvm/test/Transforms/InstCombine/create-class-from-logic-fcmp.ll
++++ b/llvm/test/Transforms/InstCombine/create-class-from-logic-fcmp.ll
+@@ -567,7 +567,8 @@ define i1 @not_issubnormal_or_inf(half %x) {
+ 
+ define i1 @issubnormal_uge_or_inf(half %x) {
+ ; CHECK-LABEL: @issubnormal_uge_or_inf(
+-; CHECK-NEXT:    [[CLASS:%.*]] = call i1 @llvm.is.fpclass.f16(half [[X:%.*]], /* (nan inf norm) */ i32 783)
++; CHECK-NEXT:    [[FABS:%.*]] = call half @llvm.fabs.f16(half [[X:%.*]])
++; CHECK-NEXT:    [[CLASS:%.*]] = fcmp uge half [[FABS]], 6.103520e-05
+ ; CHECK-NEXT:    ret i1 [[CLASS]]
+ ;
+   %fabs = call half @llvm.fabs.f16(half %x)
+@@ -609,10 +610,8 @@ define i1 @issubnormal_or_inf_neg_smallest_normal(half %x) {
+ define i1 @fneg_fabs_olt_neg_smallest_normal_or_inf(half %x) {
+ ; CHECK-LABEL: @fneg_fabs_olt_neg_smallest_normal_or_inf(
+ ; CHECK-NEXT:    [[FABS:%.*]] = call half @llvm.fabs.f16(half [[X:%.*]])
+-; CHECK-NEXT:    [[CMPINF:%.*]] = fcmp oeq half [[FABS]], +inf
+ ; CHECK-NEXT:    [[CMP_SMALLEST_NORMAL:%.*]] = fcmp ogt half [[FABS]], 6.103520e-05
+-; CHECK-NEXT:    [[CLASS:%.*]] = or i1 [[CMP_SMALLEST_NORMAL]], [[CMPINF]]
+-; CHECK-NEXT:    ret i1 [[CLASS]]
++; CHECK-NEXT:    ret i1 [[CMP_SMALLEST_NORMAL]]
+ ;
+   %fabs = call half @llvm.fabs.f16(half %x)
+   %cmpinf = fcmp oeq half %fabs, 0xH7C00
+@@ -650,7 +649,8 @@ define i1 @issubnormal_or_finite_uge(half %x) {
+ 
+ define i1 @issubnormal_and_finite_olt(half %x) {
+ ; CHECK-LABEL: @issubnormal_and_finite_olt(
+-; CHECK-NEXT:    [[AND:%.*]] = call i1 @llvm.is.fpclass.f16(half [[X:%.*]], /* (zero sub) */ i32 240)
++; CHECK-NEXT:    [[FABS:%.*]] = call half @llvm.fabs.f16(half [[X:%.*]])
++; CHECK-NEXT:    [[AND:%.*]] = fcmp olt half [[FABS]], 6.103520e-05
+ ; CHECK-NEXT:    ret i1 [[AND]]
+ ;
+   %fabs = call half @llvm.fabs.f16(half %x)
+@@ -674,7 +674,8 @@ define i1 @not_zero_and_subnormal(half %x) {
+ 
+ define i1 @fcmp_fabs_uge_inf_or_fabs_uge_smallest_norm(half %x) {
+ ; CHECK-LABEL: @fcmp_fabs_uge_inf_or_fabs_uge_smallest_norm(
+-; CHECK-NEXT:    [[OR:%.*]] = call i1 @llvm.is.fpclass.f16(half [[X:%.*]], /* (nan inf norm) */ i32 783)
++; CHECK-NEXT:    [[FABS:%.*]] = call half @llvm.fabs.f16(half [[X:%.*]])
++; CHECK-NEXT:    [[OR:%.*]] = fcmp uge half [[FABS]], 6.103520e-05
+ ; CHECK-NEXT:    ret i1 [[OR]]
+ ;
+   %fabs = call half @llvm.fabs.f16(half %x)
+@@ -868,7 +869,8 @@ define i1 @une_or_oge_smallest_normal(half %x) #0 {
+ ; -> normal | inf
+ define i1 @isnormalinf_or_inf(half %x) #0 {
+ ; CHECK-LABEL: @isnormalinf_or_inf(
+-; CHECK-NEXT:    [[OR:%.*]] = call i1 @llvm.is.fpclass.f16(half [[X:%.*]], /* (inf norm) */ i32 780)
++; CHECK-NEXT:    [[FABS:%.*]] = call half @llvm.fabs.f16(half [[X:%.*]])
++; CHECK-NEXT:    [[OR:%.*]] = fcmp oge half [[FABS]], 6.103520e-05
+ ; CHECK-NEXT:    ret i1 [[OR]]
+ ;
+   %fabs = call half @llvm.fabs.f16(half %x)
+@@ -1138,7 +1140,7 @@ define i1 @olt_infinity_or_finite(half %x) #0 {
+ ; -> zero|subnormal|normal
+ define i1 @olt_infinity_and_finite(half %x) #0 { ; bustttedddd
+ ; CHECK-LABEL: @olt_infinity_and_finite(
+-; CHECK-NEXT:    [[CLASS:%.*]] = call i1 @llvm.is.fpclass.f16(half [[X:%.*]], /* (ninf zero sub nnorm) */ i32 252)
++; CHECK-NEXT:    [[CLASS:%.*]] = fcmp olt half [[X:%.*]], 6.103520e-05
+ ; CHECK-NEXT:    ret i1 [[CLASS]]
+ ;
+   %lt.infinity = fcmp olt half %x, 0xH7C00
+@@ -1259,7 +1261,7 @@ define i1 @olt_smallest_normal_or_une_inf(half %x) #0 {
+ ; -> ninf | nnormal | subnormal | zero
+ define i1 @olt_smallest_normal_and_une_inf(half %x) #0 {
+ ; CHECK-LABEL: @olt_smallest_normal_and_une_inf(
+-; CHECK-NEXT:    [[CLASS:%.*]] = call i1 @llvm.is.fpclass.f16(half [[X:%.*]], /* (ninf zero sub nnorm) */ i32 252)
++; CHECK-NEXT:    [[CLASS:%.*]] = fcmp olt half [[X:%.*]], 6.103520e-05
+ ; CHECK-NEXT:    ret i1 [[CLASS]]
+ ;
+   %lt.normal = fcmp olt half %x, 0xH0400
+@@ -1270,7 +1272,7 @@ define i1 @olt_smallest_normal_and_une_inf(half %x) #0 {
+ 
+ define i1 @olt_smallest_normal_and_une_inf_or_oeq_smallest_normal(half %x) #0 {
+ ; CHECK-LABEL: @olt_smallest_normal_and_une_inf_or_oeq_smallest_normal(
+-; CHECK-NEXT:    [[CLASS:%.*]] = call i1 @llvm.is.fpclass.f16(half [[X:%.*]], /* (ninf zero sub nnorm) */ i32 252)
++; CHECK-NEXT:    [[CLASS:%.*]] = fcmp olt half [[X:%.*]], 6.103520e-05
+ ; CHECK-NEXT:    ret i1 [[CLASS]]
+ ;
+   %lt.normal = fcmp olt half %x, 0xH0400
+@@ -1283,7 +1285,7 @@ define i1 @olt_smallest_normal_and_une_inf_or_oeq_smallest_normal(half %x) #0 {
+ 
+ define i1 @olt_smallest_normal_and_une_inf_or_one_smallest_normal(half %x) #0 {
+ ; CHECK-LABEL: @olt_smallest_normal_and_une_inf_or_one_smallest_normal(
+-; CHECK-NEXT:    [[CLASS:%.*]] = call i1 @llvm.is.fpclass.f16(half [[X:%.*]], /* (ninf zero sub nnorm) */ i32 252)
++; CHECK-NEXT:    [[CLASS:%.*]] = fcmp olt half [[X:%.*]], 6.103520e-05
+ ; CHECK-NEXT:    ret i1 [[CLASS]]
+ ;
+   %lt.normal = fcmp olt half %x, 0xH0400
+@@ -1408,7 +1410,7 @@ define i1 @oeq_neginfinity_or_oeq_smallest_normal(half %x) #0 {
+ ; -> ninf | fcZero | fcSubnormal
+ define i1 @oeq_neginfinity_or_olt_smallest_normal(half %x) #0 {
+ ; CHECK-LABEL: @oeq_neginfinity_or_olt_smallest_normal(
+-; CHECK-NEXT:    [[CLASS:%.*]] = call i1 @llvm.is.fpclass.f16(half [[X:%.*]], /* (ninf zero sub nnorm) */ i32 252)
++; CHECK-NEXT:    [[CLASS:%.*]] = fcmp olt half [[X:%.*]], 6.103520e-05
+ ; CHECK-NEXT:    ret i1 [[CLASS]]
+ ;
+   %oeq.neg.infinity = fcmp oeq half %x, 0xHFC00
+diff --git a/llvm/test/Transforms/InstCombine/or-fcmp.ll b/llvm/test/Transforms/InstCombine/or-fcmp.ll
+index 99f8b687fd603..3fa1df81ad1da 100644
+--- a/llvm/test/Transforms/InstCombine/or-fcmp.ll
++++ b/llvm/test/Transforms/InstCombine/or-fcmp.ll
+@@ -4653,3 +4653,282 @@ define i1 @or_fcmp_reassoc4(i1 %x, double %a, double %b) {
+   %retval = or i1 %cmp1, %or
+   ret i1 %retval
+ }
++
++define i1 @or_ueq_posinf_with_uge(double %x) {
++; CHECK-LABEL: @or_ueq_posinf_with_uge(
++; CHECK-NEXT:    [[B:%.*]] = fcmp uge double [[X:%.*]], 7.000000e+00
++; CHECK-NEXT:    ret i1 [[B]]
++;
++  %a = fcmp ueq double %x, +inf
++  %b = fcmp uge double %x, 7.0
++  %r = or i1 %a, %b
++  ret i1 %r
++}
++
++define i1 @or_ueq_neginf_with_ule(double %x) {
++; CHECK-LABEL: @or_ueq_neginf_with_ule(
++; CHECK-NEXT:    [[B:%.*]] = fcmp ule double [[X:%.*]], 7.000000e+00
++; CHECK-NEXT:    ret i1 [[B]]
++;
++  %a = fcmp ueq double %x, -inf
++  %b = fcmp ule double %x, 7.0
++  %r = or i1 %a, %b
++  ret i1 %r
++}
++
++define i1 @or_ueq_posinf_with_unordered_range_checks(double %x) {
++; CHECK-LABEL: @or_ueq_posinf_with_unordered_range_checks(
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ule double [[X:%.*]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp uge double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[RANGE:%.*]] = or i1 [[LO]], [[HI]]
++; CHECK-NEXT:    ret i1 [[RANGE]]
++;
++  %isinf = fcmp ueq double %x, +inf
++  %lo = fcmp ule double %x, -9.0
++  %hi = fcmp uge double %x, 10.0
++  %range = or i1 %lo, %hi
++  %r = or i1 %isinf, %range
++  ret i1 %r
++}
++
++define i1 @or_fabs_oeq_posinf_with_ogt(double %x) {
++; CHECK-LABEL: @or_fabs_oeq_posinf_with_ogt(
++; CHECK-NEXT:    [[FABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[BIG:%.*]] = fcmp ogt double [[FABS]], 7.000000e+00
++; CHECK-NEXT:    ret i1 [[BIG]]
++;
++  %fabs = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp oeq double %fabs, +inf
++  %big = fcmp ogt double %fabs, 7.0
++  %r = or i1 %isinf, %big
++  ret i1 %r
++}
++
++define i1 @or_fabs_oeq_posinf_with_olt_negative(double %x) {
++; CHECK-LABEL: @or_fabs_oeq_posinf_with_olt_negative(
++; CHECK-NEXT:    [[FABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp oeq double [[FABS]], +inf
++; CHECK-NEXT:    [[SMALL:%.*]] = fcmp olt double [[FABS]], 7.000000e+00
++; CHECK-NEXT:    [[R:%.*]] = or i1 [[ISINF]], [[SMALL]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %fabs = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp oeq double %fabs, +inf
++  %small = fcmp olt double %fabs, 7.0
++  %r = or i1 %isinf, %small
++  ret i1 %r
++}
++
++define i1 @or_fabs_oeq_posinf_with_ogt_mismatched_value_negative(double %x, double %y) {
++; CHECK-LABEL: @or_fabs_oeq_posinf_with_ogt_mismatched_value_negative(
++; CHECK-NEXT:    [[FABSX:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp oeq double [[FABSX]], +inf
++; CHECK-NEXT:    [[FABSY:%.*]] = call double @llvm.fabs.f64(double [[Y:%.*]])
++; CHECK-NEXT:    [[BIG:%.*]] = fcmp ogt double [[FABSY]], 7.000000e+00
++; CHECK-NEXT:    [[R:%.*]] = or i1 [[ISINF]], [[BIG]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %fabsx = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp oeq double %fabsx, +inf
++  %fabsy = call double @llvm.fabs.f64(double %y)
++  %big = fcmp ogt double %fabsy, 7.0
++  %r = or i1 %isinf, %big
++  ret i1 %r
++}
++
++define i1 @or_ueq_posinf_with_ult_negative(double %x) {
++; CHECK-LABEL: @or_ueq_posinf_with_ult_negative(
++; CHECK-NEXT:    [[A:%.*]] = fcmp ueq double [[X:%.*]], +inf
++; CHECK-NEXT:    [[B:%.*]] = fcmp ult double [[X]], 7.000000e+00
++; CHECK-NEXT:    [[R:%.*]] = or i1 [[A]], [[B]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %a = fcmp ueq double %x, +inf
++  %b = fcmp ult double %x, 7.0
++  %r = or i1 %a, %b
++  ret i1 %r
++}
++
++define i1 @or_fabs_isinf_with_unordered_range_checks(double %x) {
++; CHECK-LABEL: @or_fabs_isinf_with_unordered_range_checks(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp ueq double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ule double [[X]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp uge double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[RANGE:%.*]] = or i1 [[LO]], [[HI]]
++; CHECK-NEXT:    [[R:%.*]] = or i1 [[ISINF]], [[RANGE]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp ueq double %abs, +inf
++  %lo = fcmp ule double %x, -9.0
++  %hi = fcmp uge double %x, 10.0
++  %range = or i1 %lo, %hi
++  %r = or i1 %isinf, %range
++  ret i1 %r
++}
++
++define i1 @or_fabs_isinf_with_unordered_range_checks_logical(double %x) {
++; CHECK-LABEL: @or_fabs_isinf_with_unordered_range_checks_logical(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp ueq double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ule double [[X]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp uge double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[RANGE:%.*]] = or i1 [[LO]], [[HI]]
++; CHECK-NEXT:    [[R:%.*]] = select i1 [[ISINF]], i1 true, i1 [[RANGE]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp ueq double %abs, +inf
++  %lo = fcmp ule double %x, -9.0
++  %hi = fcmp uge double %x, 10.0
++  %range = select i1 %lo, i1 true, i1 %hi
++  %r = select i1 %isinf, i1 true, i1 %range
++  ret i1 %r
++}
++
++define i1 @or_fabs_isinf_with_ordered_range_checks_negative(double %x) {
++; CHECK-LABEL: @or_fabs_isinf_with_ordered_range_checks_negative(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp ueq double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ole double [[X]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp oge double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[RANGE:%.*]] = or i1 [[LO]], [[HI]]
++; CHECK-NEXT:    [[R:%.*]] = or i1 [[ISINF]], [[RANGE]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp ueq double %abs, +inf
++  %lo = fcmp ole double %x, -9.0
++  %hi = fcmp oge double %x, 10.0
++  %range = or i1 %lo, %hi
++  %r = or i1 %isinf, %range
++  ret i1 %r
++}
++
++define i1 @or_fabs_isinf_with_ule_only_negative(double %x) {
++; CHECK-LABEL: @or_fabs_isinf_with_ule_only_negative(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp ueq double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ule double [[X]], -9.000000e+00
++; CHECK-NEXT:    [[R:%.*]] = or i1 [[ISINF]], [[LO]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp ueq double %abs, +inf
++  %lo = fcmp ule double %x, -9.0
++  %r = or i1 %isinf, %lo
++  ret i1 %r
++}
++
++define i1 @or_fabs_isinf_with_ule_ult_negative(double %x) {
++; CHECK-LABEL: @or_fabs_isinf_with_ule_ult_negative(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp ueq double [[ABS]], +inf
++; CHECK-NEXT:    [[HI:%.*]] = fcmp ult double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[R:%.*]] = or i1 [[ISINF]], [[HI]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp ueq double %abs, +inf
++  %lo = fcmp ule double %x, -9.0
++  %hi = fcmp ult double %x, 10.0
++  %range = or i1 %lo, %hi
++  %r = or i1 %isinf, %range
++  ret i1 %r
++}
++
++define i1 @or_fabs_isinf_mismatched_value_negative(double %x, double %y) {
++; CHECK-LABEL: @or_fabs_isinf_mismatched_value_negative(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp ueq double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ule double [[Y:%.*]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp uge double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[RANGE:%.*]] = or i1 [[LO]], [[HI]]
++; CHECK-NEXT:    [[R:%.*]] = or i1 [[ISINF]], [[RANGE]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp ueq double %abs, +inf
++  %lo = fcmp ule double %y, -9.0
++  %hi = fcmp uge double %x, 10.0
++  %range = or i1 %lo, %hi
++  %r = or i1 %isinf, %range
++  ret i1 %r
++}
++
++define i1 @or_fabs_isinf_with_unordered_range_checks_f32(float %x) {
++; CHECK-LABEL: @or_fabs_isinf_with_unordered_range_checks_f32(
++; CHECK-NEXT:    [[ABS:%.*]] = call float @llvm.fabs.f32(float [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp ueq float [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ule float [[X]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp uge float [[X]], 1.000000e+01
++; CHECK-NEXT:    [[RANGE:%.*]] = or i1 [[LO]], [[HI]]
++; CHECK-NEXT:    [[R:%.*]] = or i1 [[ISINF]], [[RANGE]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call float @llvm.fabs.f32(float %x)
++  %isinf = fcmp ueq float %abs, +inf
++  %lo = fcmp ule float %x, -9.0
++  %hi = fcmp uge float %x, 10.0
++  %range = or i1 %lo, %hi
++  %r = or i1 %isinf, %range
++  ret i1 %r
++}
++
++define <2 x i1> @or_fabs_isinf_with_range_checks_vec(<2 x double> %x) {
++; CHECK-LABEL: @or_fabs_isinf_with_range_checks_vec(
++; CHECK-NEXT:    [[ABS:%.*]] = call <2 x double> @llvm.fabs.v2f64(<2 x double> [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp ueq <2 x double> [[ABS]], splat (double +inf)
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ule <2 x double> [[X]], splat (double -9.000000e+00)
++; CHECK-NEXT:    [[HI:%.*]] = fcmp uge <2 x double> [[X]], splat (double 1.000000e+01)
++; CHECK-NEXT:    [[RANGE:%.*]] = or <2 x i1> [[LO]], [[HI]]
++; CHECK-NEXT:    [[R:%.*]] = or <2 x i1> [[ISINF]], [[RANGE]]
++; CHECK-NEXT:    ret <2 x i1> [[R]]
++;
++  %abs = call <2 x double> @llvm.fabs.v2f64(<2 x double> %x)
++  %isinf = fcmp ueq <2 x double> %abs, <double +inf, double +inf>
++  %lo = fcmp ule <2 x double> %x, <double -9.0, double -9.0>
++  %hi = fcmp uge <2 x double> %x, <double 10.0, double 10.0>
++  %range = or <2 x i1> %lo, %hi
++  %r = or <2 x i1> %isinf, %range
++  ret <2 x i1> %r
++}
++
++define i1 @or_fabs_isinf_with_ninf_range_check_logical_negative(double %x) {
++; CHECK-LABEL: @or_fabs_isinf_with_ninf_range_check_logical_negative(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp ueq double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp ule double [[X]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp ninf uge double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[TMP1:%.*]] = select i1 [[ISINF]], i1 true, i1 [[LO]]
++; CHECK-NEXT:    [[R:%.*]] = select i1 [[TMP1]], i1 true, i1 [[HI]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp ueq double %abs, +inf
++  %lo = fcmp ule double %x, -9.0
++  %hi = fcmp ninf uge double %x, 10.0
++  %range = select i1 %lo, i1 true, i1 %hi
++  %r = select i1 %isinf, i1 true, i1 %range
++  ret i1 %r
++}
++
++define i1 @or_fabs_isinf_with_nnan_range_check_logical_negative(double %x) {
++; CHECK-LABEL: @or_fabs_isinf_with_nnan_range_check_logical_negative(
++; CHECK-NEXT:    [[ABS:%.*]] = call double @llvm.fabs.f64(double [[X:%.*]])
++; CHECK-NEXT:    [[ISINF:%.*]] = fcmp ueq double [[ABS]], +inf
++; CHECK-NEXT:    [[LO:%.*]] = fcmp nnan ule double [[X]], -9.000000e+00
++; CHECK-NEXT:    [[HI:%.*]] = fcmp uge double [[X]], 1.000000e+01
++; CHECK-NEXT:    [[RANGE:%.*]] = or i1 [[LO]], [[HI]]
++; CHECK-NEXT:    [[R:%.*]] = select i1 [[ISINF]], i1 true, i1 [[RANGE]]
++; CHECK-NEXT:    ret i1 [[R]]
++;
++  %abs = call double @llvm.fabs.f64(double %x)
++  %isinf = fcmp ueq double %abs, +inf
++  %lo = fcmp nnan ule double %x, -9.0
++  %hi = fcmp uge double %x, 10.0
++  %range = or i1 %lo, %hi
++  %r = select i1 %isinf, i1 true, i1 %range
++  ret i1 %r
++}
+diff --git a/llvm/unittests/IR/ConstantFPRangeTest.cpp b/llvm/unittests/IR/ConstantFPRangeTest.cpp
+index a77d8d76c0aea..7593111571a2b 100644
+--- a/llvm/unittests/IR/ConstantFPRangeTest.cpp
++++ b/llvm/unittests/IR/ConstantFPRangeTest.cpp
+@@ -628,6 +628,45 @@ TEST_F(ConstantFPRangeTest, makeSatisfyingFCmpRegion) {
+                 FCmpInst::FCMP_OEQ,
+                 ConstantFPRange::getNonNaN(APFloat(1.0), APFloat(1.0))),
+             ConstantFPRange::getNonNaN(APFloat(1.0), APFloat(1.0)));
++  EXPECT_EQ(ConstantFPRange::makeSatisfyingFCmpRegion(
++                FCmpInst::FCMP_ONE,
++                ConstantFPRange(APFloat::getInf(Sem, /*Negative=*/false))),
++            ConstantFPRange::getNonNaN(APFloat::getInf(Sem, /*Negative=*/true),
++                                       APFloat::getLargest(Sem)));
++  EXPECT_EQ(ConstantFPRange::makeSatisfyingFCmpRegion(
++                FCmpInst::FCMP_UNE,
++                ConstantFPRange(APFloat::getInf(Sem, /*Negative=*/false))),
++            ConstantFPRange(APFloat::getInf(Sem, /*Negative=*/true),
++                            APFloat::getLargest(Sem), /*MayBeQNaN=*/true,
++                            /*MayBeSNaN=*/true));
++  EXPECT_EQ(
++      ConstantFPRange::makeSatisfyingFCmpRegion(
++          FCmpInst::FCMP_ONE,
++          ConstantFPRange(APFloat::getInf(Sem, /*Negative=*/true))),
++      ConstantFPRange::getNonNaN(APFloat::getLargest(Sem, /*Negative=*/true),
++                                 APFloat::getInf(Sem, /*Negative=*/false)));
++  EXPECT_EQ(ConstantFPRange::makeSatisfyingFCmpRegion(
++                FCmpInst::FCMP_UNE,
++                ConstantFPRange(APFloat::getInf(Sem, /*Negative=*/true))),
++            ConstantFPRange(APFloat::getLargest(Sem, /*Negative=*/true),
++                            APFloat::getInf(Sem, /*Negative=*/false),
++                            /*MayBeQNaN=*/true, /*MayBeSNaN=*/true));
++  EXPECT_EQ(ConstantFPRange::makeExactFCmpRegion(
++                FCmpInst::FCMP_ONE, APFloat::getInf(Sem, /*Negative=*/false)),
++            ConstantFPRange::getNonNaN(APFloat::getInf(Sem, /*Negative=*/true),
++                                       APFloat::getLargest(Sem)));
++  EXPECT_EQ(
++      ConstantFPRange::makeExactFCmpRegion(FCmpInst::FCMP_ONE, APFloat(1.0)),
++      std::nullopt);
++  // ppc_fp128's largest is conservative, so the region would not be exact.
++  EXPECT_EQ(ConstantFPRange::makeExactFCmpRegion(
++                FCmpInst::FCMP_ONE, APFloat::getInf(APFloat::PPCDoubleDouble(),
++                                                    /*Negative=*/false)),
++            std::nullopt);
++  EXPECT_EQ(ConstantFPRange::makeExactFCmpRegion(
++                FCmpInst::FCMP_UNE,
++                APFloat::getInf(APFloat::PPCDoubleDouble(), /*Negative=*/true)),
++            std::nullopt);
+ 
+ #if defined(EXPENSIVE_CHECKS)
+   for (auto Pred : FCmpInst::predicates()) {

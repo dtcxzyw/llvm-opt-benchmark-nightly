@@ -204,11 +204,11 @@ bb.am:                                            ; preds = %_ZN4absl12lts_20260
           to label %.preheader.i unwind label %bb.ao
 
 .preheader.i:                                     ; preds = %bb.am
-  %or.cond160.i = call i1 @llvm.is.fpclass.f32(float %i.ew, /* (nan inf zero norm) */ i32 879)
   %i.fc = bitcast float %i.ew to i32
   %.sroa.0.0.insert.ext.i.i.i.i = zext i32 %i.fc to i64
   %i.fd = inttoptr i64 %.sroa.0.0.insert.ext.i.i.i.i to ptr
   %i.fe = fpext float %i.ew to double             ; 4 uses
+  %14 = call i1 @llvm.is.fpclass.f32(float %i.ew, /* (nan inf zero norm) */ i32 879)
   br label %.backedge.i
 
 bb.an:                                            ; preds = %_ZN4absl12lts_2026052619str_format_internal12_GLOBAL__N_126VerifyNativeImplementationEv.exit.i
@@ -373,7 +373,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit82.i: ; preds = %b
 bb.av:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
   %i.gs = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4absl12lts_2026052619str_format_internal12_GLOBAL__N_126VerifyNativeImplementationEvE13native_traits, i64 1), align 1, !tbaa !153, !range !35, !noundef !36
   %i.gt = trunc nuw i8 %i.gs to i1
-  %.reass.i = or i1 %or.cond160.i, %i.gt
+  %.reass.i = or i1 %14, %i.gt
   %brmerge.i = or i1 %i.gk, %.reass.i
   br i1 %brmerge.i, label %_ZSt10fpclassifyf.exit.thread.i, label %_ZSt10fpclassifyf.exit.jt0.i
 
@@ -776,11 +776,10 @@ bb.ao:                                            ; preds = %bb.am
   br i1 %i.fg, label %.split.us.i, label %.split.i.preheader
 
 .split.i.preheader:                               ; preds = %.backedge.i
-  %.0..0..0..0..0..i = load double, ptr %i.b, align 8 ; 5 uses
-  %or.cond156.i = fcmp ueq double %.0..0..0..0..0..i, 0.000000e+00
+  %.0..0..0..0..0..i = load double, ptr %i.b, align 8 ; 3 uses
+  %or.cond159.i = call i1 @llvm.is.fpclass.f64(double %.0..0..0..0..0..i, /* (nan inf zero norm) */ i32 879)
   %i.fh = bitcast double %.0..0..0..0..0..i to i64
-  %i.fi = inttoptr i64 %i.fh to ptr               ; 2 uses
-  %or.cond157.i = call i1 @llvm.is.fpclass.f64(double %.0..0..0..0..0..i, /* (inf norm) */ i32 780)
+  %i.fi = inttoptr i64 %i.fh to ptr
   %.0..0..0..0..0..sroa.0.0.copyload.i.i.i.pre.i = load ptr, ptr %i.b, align 8 ; 2 uses
   %i.fj = ptrtoint ptr %.0..0..0..0..0..sroa.0.0.copyload.i.i.i.pre.i to i64
   %i.fk = bitcast i64 %i.fj to double
@@ -930,12 +929,9 @@ bb.av:                                            ; preds = %_ZNSt7__cxx1112basi
   %i.gu = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZN4absl12lts_2026052619str_format_internal12_GLOBAL__N_126VerifyNativeImplementationEvE13native_traits, i64 1), align 1, !tbaa !153, !range !35, !noundef !36
   %i.gv = trunc nuw i8 %i.gu to i1
   %brmerge.i = or i1 %i.gm, %i.gv                 ; 3 uses
-  %brmerge = select i1 %brmerge.i, i1 true, i1 %or.cond156.i ; 3 uses
-  %.mux = select i1 %brmerge.i, double %i.fk, double %.0..0..0..0..0..i
-  %.0..0..0..0..0..sroa.0.0.copyload.i.i.i.pre.i.mux = select i1 %brmerge.i, ptr %.0..0..0..0..0..sroa.0.0.copyload.i.i.i.pre.i, ptr %i.fi
-  %brmerge706 = select i1 %brmerge, i1 true, i1 %or.cond157.i
-  %.mux.mux = select i1 %brmerge, double %.mux, double %.0..0..0..0..0..i ; 4 uses
-  %.0..0..0..0..0..sroa.0.0.copyload.i.i.i.pre.i.mux.mux = select i1 %brmerge, ptr %.0..0..0..0..0..sroa.0.0.copyload.i.i.i.pre.i.mux, ptr %i.fi
+  %brmerge706 = select i1 %brmerge.i, i1 true, i1 %or.cond159.i
+  %.mux.mux = select i1 %brmerge.i, double %i.fk, double %.0..0..0..0..0..i ; 4 uses
+  %.0..0..0..0..0..sroa.0.0.copyload.i.i.i.pre.i.mux.mux = select i1 %brmerge.i, ptr %.0..0..0..0..0..sroa.0.0.copyload.i.i.i.pre.i, ptr %i.fi
   br i1 %brmerge706, label %_ZSt10fpclassifyd.exit.thread.i, label %_ZSt10fpclassifyd.exit.jt0.i
 
 _ZSt10fpclassifyd.exit.thread.i:                  ; preds = %bb.av

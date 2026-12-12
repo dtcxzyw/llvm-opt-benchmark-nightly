@@ -205,7 +205,7 @@ _ZL19find_previous_indexiPKdi.exit:               ; preds = %.lr.ph.i, %bb.d
   %i.u = phi double [ %i.h, %bb.d ], [ %i.p, %.lr.ph.i ]
   %i.v = fsub double %i.u, %i.b                   ; 3 uses
   %i.w = fcmp oge double %i.v, 2.000000e+02
-  %i.x = fcmp une double %i.v, +inf               ; 2 uses
+  %i.x = fcmp une double %i.v, +inf
   %or.cond = and i1 %i.w, %i.x
   br i1 %or.cond, label %.thread63, label %bb.e
 
@@ -216,9 +216,8 @@ _ZL19find_previous_indexiPKdi.exit:               ; preds = %.lr.ph.i, %bb.d
   br label %bb.i
 
 bb.e:                                             ; preds = %_ZL19find_previous_indexiPKdi.exit
-  %2 = fcmp ole double %i.v, -2.000000e+02
-  %or.cond3 = and i1 %2, %i.x
-  br i1 %or.cond3, label %.thread, label %bb.f
+  %2 = fcmp ugt double %i.v, -2.000000e+02
+  br i1 %2, label %bb.f, label %.thread
 
 .thread:                                          ; preds = %bb.e
   %i.aa = icmp eq i32 %.04269, 0
@@ -321,7 +320,7 @@ _ZL19find_previous_indexiPKdi.exit:               ; preds = %.lr.ph.i, %bb.d
   %i.u = phi double [ %i.h, %bb.d ], [ %i.p, %.lr.ph.i ]
   %i.v = fsub double %i.u, %i.b                   ; 3 uses
   %i.w = fcmp oge double %i.v, 2.000000e+02
-  %i.x = fcmp une double %i.v, +inf               ; 2 uses
+  %i.x = fcmp une double %i.v, +inf
   %or.cond = and i1 %i.w, %i.x
   br i1 %or.cond, label %.thread, label %bb.e
 
@@ -332,9 +331,8 @@ _ZL19find_previous_indexiPKdi.exit:               ; preds = %.lr.ph.i, %bb.d
   br label %bb.g
 
 bb.e:                                             ; preds = %_ZL19find_previous_indexiPKdi.exit
-  %2 = fcmp ole double %i.v, -2.000000e+02
-  %or.cond3 = and i1 %2, %i.x
-  br i1 %or.cond3, label %.thread75, label %bb.f
+  %2 = fcmp ugt double %i.v, -2.000000e+02
+  br i1 %2, label %bb.f, label %.thread75
 
 .thread75:                                        ; preds = %bb.e
   %i.aa = icmp eq i32 %.05182, 0
@@ -737,7 +735,7 @@ _ZL19find_previous_indexiPKdi.exit.i:             ; preds = %.lr.ph.i.i, %bb.bd
   %i.aav = phi double [ %i.aai, %bb.bd ], [ %i.aaq, %.lr.ph.i.i ]
   %i.aaw = fsub double %i.aav, %i.aac             ; 3 uses
   %i.aax = fcmp oge double %i.aaw, 2.000000e+02
-  %i.aay = fcmp une double %i.aaw, +inf           ; 2 uses
+  %i.aay = fcmp une double %i.aaw, +inf
   %or.cond.i600 = and i1 %i.aax, %i.aay
   br i1 %or.cond.i600, label %.thread63.i, label %bb.be
 
@@ -748,9 +746,8 @@ _ZL19find_previous_indexiPKdi.exit.i:             ; preds = %.lr.ph.i.i, %bb.bd
   br label %bb.bi
 
 bb.be:                                            ; preds = %_ZL19find_previous_indexiPKdi.exit.i
-  %17 = fcmp ole double %i.aaw, -2.000000e+02
-  %or.cond3.i = and i1 %17, %i.aay
-  br i1 %or.cond3.i, label %.thread.i, label %bb.bf
+  %17 = fcmp ugt double %i.aaw, -2.000000e+02
+  br i1 %17, label %bb.bf, label %.thread.i
 
 .thread.i:                                        ; preds = %bb.be
   %i.abb = icmp eq i32 %.04269.i, 0
@@ -850,7 +847,7 @@ _ZL19find_previous_indexiPKdi.exit.i608:          ; preds = %.lr.ph.i.i617, %bb.
   %i.acb = phi double [ %i.abo, %bb.bo ], [ %i.abw, %.lr.ph.i.i617 ]
   %i.acc = fsub double %i.acb, %i.abi             ; 3 uses
   %i.acd = fcmp oge double %i.acc, 2.000000e+02
-  %i.ace = fcmp une double %i.acc, +inf           ; 2 uses
+  %i.ace = fcmp une double %i.acc, +inf
   %or.cond.i609 = and i1 %i.acd, %i.ace
   br i1 %or.cond.i609, label %.thread.i616, label %bb.bp
 
@@ -861,9 +858,8 @@ _ZL19find_previous_indexiPKdi.exit.i608:          ; preds = %.lr.ph.i.i617, %bb.
   br label %bb.br
 
 bb.bp:                                            ; preds = %_ZL19find_previous_indexiPKdi.exit.i608
-  %18 = fcmp ole double %i.acc, -2.000000e+02
-  %or.cond3.i610 = and i1 %18, %i.ace
-  br i1 %or.cond3.i610, label %.thread75.i, label %bb.bq
+  %18 = fcmp ugt double %i.acc, -2.000000e+02
+  br i1 %18, label %bb.bq, label %.thread75.i
 
 .thread75.i:                                      ; preds = %bb.bp
   %i.ach = icmp eq i32 %.05182.i, 0

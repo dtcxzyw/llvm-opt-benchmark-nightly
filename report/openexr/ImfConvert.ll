@@ -43,21 +43,14 @@ bb.e:                                             ; preds = %bb.c, %bb.a, %bb.b,
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define noundef i32 @_ZN7Imf_3_411floatToUintEf(float noundef %0) local_unnamed_addr #1 {
-  %2 = bitcast float %0 to i32
-  %or.cond7 = icmp ugt i32 %2, 2139095040
-  br i1 %or.cond7, label %5, label %bb.a
-
-bb.a:                                             ; preds = %1
-  %3 = fcmp oeq float %0, +inf
+bb.a:
+  %1 = bitcast float %0 to i32
+  %or.cond = icmp ugt i32 %1, 2139095040
   %i.a = fcmp ogt float %0, f0x4F800000
-  %or.cond = or i1 %3, %i.a
-  %4 = fptoui float %0 to i32
-  %spec.select.a = select i1 %or.cond, i32 -1, i32 %4
-  br label %5
-
-5:                                                ; preds = %bb.a, %1
-  %.0 = phi i32 [ %spec.select.a, %bb.a ], [ 0, %1 ]
-  ret i32 %.0
+  %2 = fptoui float %0 to i32
+  %spec.select = select i1 %i.a, i32 -1, i32 %2
+  %spec.select.a = select i1 %or.cond, i32 0, i32 %spec.select
+  ret i32 %spec.select.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable

@@ -205,15 +205,13 @@ bb.m:                                             ; preds = %_ZN2v88internal8IsN
 _ZN2v88internal6Object11NumberValueENS0_6TaggedIS1_EE.exit: ; preds = %bb.l, %bb.m
   %i.df = phi double [ %i.dd, %bb.l ], [ %.0.copyload.i.i.i.i.i.i, %bb.m ] ; 2 uses
   %i.dg = fcmp ogt double %i.df, 1.000000e+01
-  %.sroa.speculated = select i1 %i.dg, double 1.000000e+01, double %i.df ; 5 uses
+  %.sroa.speculated = select i1 %i.dg, double 1.000000e+01, double %i.df ; 4 uses
   %i.dh = fcmp ogt double %.sroa.speculated, 0.000000e+00
   br i1 %i.dh, label %bb.n, label %.critedge.thread
 
 bb.n:                                             ; preds = %_ZN2v88internal6Object11NumberValueENS0_6TaggedIS1_EE.exit
-  %2 = fcmp one double %.sroa.speculated, +inf
-  %3 = fcmp ole double %.sroa.speculated, f0x41DFFFFFFFC00000
-  %or.cond.i.i = and i1 %3, %2
-  br i1 %or.cond.i.i, label %bb.o, label %bb.p
+  %2 = fcmp ugt double %.sroa.speculated, f0x41DFFFFFFFC00000
+  br i1 %2, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.di = fptosi double %.sroa.speculated to i32

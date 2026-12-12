@@ -205,13 +205,11 @@ bb.i:                                             ; preds = %bb.g
 
 bb.j:                                             ; preds = %bb.c, %bb.e, %bb.g, %bb.h
   %.0.ph = phi double [ %i.w, %bb.h ], [ %i.u, %bb.g ], [ %i.m, %bb.c ], [ %i.o, %bb.e ] ; 3 uses
-  %i.x = tail call double @llvm.fabs.f64(double %.0.ph) ; 2 uses
-  %5 = fcmp one double %i.x, +inf
+  %i.x = tail call double @llvm.fabs.f64(double %.0.ph)
   %i.y = tail call double @llvm.trunc.f64(double %.0.ph)
   %i.z = fcmp oeq double %i.y, %.0.ph
-  %or.cond.i = and i1 %5, %i.z
   %i.aa = fcmp ole double %i.x, f0x433FFFFFFFFFFFFF
-  %spec.select.i = and i1 %i.aa, %or.cond.i
+  %spec.select.i = and i1 %i.aa, %i.z
   %.sroa.0.0.insert.ext.i = zext i1 %spec.select.i to i64
   br label %JS_ToFloat64.exit
 
