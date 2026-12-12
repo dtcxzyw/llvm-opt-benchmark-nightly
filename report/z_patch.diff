@@ -1,0 +1,685 @@
+diff --git a/llvm/include/llvm/Support/KnownFPClass.h b/llvm/include/llvm/Support/KnownFPClass.h
+index 8389b9751ec03..faff0947fbac1 100644
+--- a/llvm/include/llvm/Support/KnownFPClass.h
++++ b/llvm/include/llvm/Support/KnownFPClass.h
+@@ -425,10 +425,6 @@ class KnownFPClass {
+   LLVM_ABI static KnownFPClass fadd(const KnownFPClass &LHS, const APFloat &RHS,
+                                     RoundingMode RM, DenormalMode Mode);
+ 
+-  /// Report known values for fadd x, x
+-  LLVM_ABI static KnownFPClass fadd_self(const KnownFPClass &Src,
+-                                         RoundingMode RM, DenormalMode Mode);
+-
+   /// Report known values for fsub
+   LLVM_ABI static KnownFPClass fsub(const KnownFPClass &LHS,
+                                     const KnownFPClass &RHS, RoundingMode RM,
+diff --git a/llvm/lib/Analysis/ValueTrackingFP.cpp b/llvm/lib/Analysis/ValueTrackingFP.cpp
+index d92ffefab5d6b..04d1ba13150a2 100644
+--- a/llvm/lib/Analysis/ValueTrackingFP.cpp
++++ b/llvm/lib/Analysis/ValueTrackingFP.cpp
+@@ -242,12 +242,6 @@ computeKnownFPClassForFAddSub(const Operator *Op, const APInt &DemandedElts,
+   computeKnownFPClass(RHS, DemandedElts, InterestedSrcs, KnownRHS, Q,
+                       Depth + 1);
+ 
+-  // Special case fadd x, x, which is the canonical form of fmul x, 2.
+-  bool Self = LHS == RHS &&
+-              isGuaranteedNotToBeUndef(LHS, Q.AC, Q.CtxI, Q.DT, Depth + 1);
+-  if (Self)
+-    KnownLHS = KnownRHS;
+-
+   if ((WantNaN && KnownRHS.isKnownNeverNaN()) ||
+       (WantNegative && KnownRHS.cannotBeOrderedLessThanZero()) || WantNegZero ||
+       WantSubnormal || !IsAdd) {
+@@ -259,30 +253,23 @@ computeKnownFPClassForFAddSub(const Operator *Op, const APInt &DemandedElts,
+     DenormalMode Mode =
+         F ? F->getDenormalMode(FltSem) : DenormalMode::getDynamic();
+ 
+-    if (Self && IsAdd) {
+-      Known = KnownFPClass::fadd_self(KnownLHS, RM, Mode);
+-    } else {
+-      // RHS is canonically cheaper to compute. Skip inspecting the LHS if
+-      // there's no point.
+-
+-      if (!Self) {
+-        computeKnownFPClass(LHS, DemandedElts, InterestedSrcs, KnownLHS, Q,
+-                            Depth + 1);
+-      }
+-
+-      if (const APFloat *CRHS; IsAdd && match(RHS, m_APFloat(CRHS))) {
+-        Known = KnownFPClass::fadd(KnownLHS, *CRHS, RM, Mode);
+-        return;
+-      }
++    // RHS is canonically cheaper to compute. Skip inspecting the LHS if
++    // there's no point.
++    computeKnownFPClass(LHS, DemandedElts, InterestedSrcs, KnownLHS, Q,
++                        Depth + 1);
+ 
+-      if (const APFloat *CLHS; !IsAdd && match(LHS, m_APFloat(CLHS))) {
+-        Known = KnownFPClass::fsub(*CLHS, KnownRHS, RM, Mode);
+-        return;
+-      }
++    if (const APFloat *CRHS; IsAdd && match(RHS, m_APFloat(CRHS))) {
++      Known = KnownFPClass::fadd(KnownLHS, *CRHS, RM, Mode);
++      return;
++    }
+ 
+-      Known = IsAdd ? KnownFPClass::fadd(KnownLHS, KnownRHS, RM, Mode)
+-                    : KnownFPClass::fsub(KnownLHS, KnownRHS, RM, Mode);
++    if (const APFloat *CLHS; !IsAdd && match(LHS, m_APFloat(CLHS))) {
++      Known = KnownFPClass::fsub(*CLHS, KnownRHS, RM, Mode);
++      return;
+     }
++
++    Known = IsAdd ? KnownFPClass::fadd(KnownLHS, KnownRHS, RM, Mode)
++                  : KnownFPClass::fsub(KnownLHS, KnownRHS, RM, Mode);
+   }
+ }
+ 
+diff --git a/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp b/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp
+index 5580b25aec5ca..55712dd124666 100644
+--- a/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp
++++ b/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp
+@@ -1990,15 +1990,6 @@ void GISelValueTracking::computeKnownFPClass(Register R,
+     if (InterestedClasses & fcNan)
+       InterestedSrcs |= fcInf;
+ 
+-    // Special case fadd x, x (canonical form of fmul x, 2).
+-    if (IsAdd && LHS == RHS && isGuaranteedNotToBeUndef(LHS, MRI, Depth + 1)) {
+-      KnownFPClass KnownSelf;
+-      computeKnownFPClass(LHS, DemandedElts, InterestedSrcs, KnownSelf,
+-                          Depth + 1);
+-      Known = KnownFPClass::fadd_self(KnownSelf, RM, Mode);
+-      break;
+-    }
+-
+     KnownFPClass KnownLHS, KnownRHS;
+     computeKnownFPClass(RHS, DemandedElts, InterestedSrcs, KnownRHS, Depth + 1);
+ 
+diff --git a/llvm/lib/Support/KnownFPClass.cpp b/llvm/lib/Support/KnownFPClass.cpp
+index 071bd98535962..98ff6aabf66e2 100644
+--- a/llvm/lib/Support/KnownFPClass.cpp
++++ b/llvm/lib/Support/KnownFPClass.cpp
+@@ -699,58 +699,6 @@ KnownFPClass KnownFPClass::fadd(const KnownFPClass &KnownLHS_,
+   return fadd_constant(RHS, KnownLHS_, RM, Mode, /*NegateRHS=*/false);
+ }
+ 
+-KnownFPClass KnownFPClass::fadd_self(const KnownFPClass &KnownSrc_,
+-                                     RoundingMode RM, DenormalMode Mode) {
+-  KnownFPClass KnownSrc = applyInputDenormalMode(KnownSrc_, Mode);
+-
+-  KnownFPClass Known;
+-
+-  Known.propagateNonNaN(KnownSrc);
+-
+-  switch (RM) {
+-  case RoundingMode::TowardZero:
+-  case RoundingMode::TowardNegative:
+-    // Positive overflow saturates to max-pos-normal.
+-    if (KnownSrc.isKnownNever(fcPosInf))
+-      Known.knownNot(fcPosInf);
+-    break;
+-  default:
+-    if (KnownSrc.isKnownNever(fcPosNormal | fcPosInf))
+-      Known.knownNot(fcPosInf);
+-    break;
+-  }
+-  switch (RM) {
+-  case RoundingMode::TowardZero:
+-  case RoundingMode::TowardPositive:
+-    // Negative overflow saturates to max-neg-normal.
+-    if (KnownSrc.isKnownNever(fcNegInf))
+-      Known.knownNot(fcNegInf);
+-    break;
+-  default:
+-    if (KnownSrc.isKnownNever(fcNegNormal | fcNegInf))
+-      Known.knownNot(fcNegInf);
+-    break;
+-  }
+-
+-  if (KnownSrc.isKnownNever(fcPosSubnormal | fcPosNormal))
+-    Known.knownNot(fcPosNormal);
+-  if (KnownSrc.isKnownNever(fcNegSubnormal | fcNegNormal))
+-    Known.knownNot(fcNegNormal);
+-
+-  if (KnownSrc.isKnownNever(fcPosSubnormal))
+-    Known.knownNot(fcPosSubnormal);
+-  if (KnownSrc.isKnownNever(fcNegSubnormal))
+-    Known.knownNot(fcNegSubnormal);
+-
+-  // Doubling 0.0 will give the same 0.0.
+-  if (KnownSrc.isKnownNever(fcPosZero))
+-    Known.knownNot(fcPosZero);
+-  if (KnownSrc.isKnownNever(fcNegZero))
+-    Known.knownNot(fcNegZero);
+-
+-  return applyOutputDenormalMode(Known, Mode);
+-}
+-
+ KnownFPClass KnownFPClass::fsub(const KnownFPClass &KnownLHS_,
+                                 const KnownFPClass &KnownRHS_, RoundingMode RM,
+                                 DenormalMode Mode) {
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemandedFP.cpp b/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemandedFP.cpp
+index acc5fd9c66db7..d90bf8e29b483 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemandedFP.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineSimplifyDemandedFP.cpp
+@@ -446,75 +446,28 @@ Value *InstCombinerImpl::SimplifyDemandedUseFPClass(Instruction *I,
+   case Instruction::FSub: {
+     KnownFPClass KnownLHS, KnownRHS;
+ 
+-    // fadd x, x can be handled more aggressively.
+-    if (I->getOperand(0) == I->getOperand(1) &&
+-        I->getOpcode() == Instruction::FAdd &&
+-        isGuaranteedNotToBeUndef(I->getOperand(0), SQ.AC, SQ.CtxI, SQ.DT,
+-                                 Depth + 1)) {
+-      Type *EltTy = VTy->getScalarType();
+-      DenormalMode Mode = F.getDenormalMode(EltTy->getFltSemantics());
+-
+-      FPClassTest SrcDemandedMask = DemandedMask;
+-      if (DemandedMask & fcNan)
+-        SrcDemandedMask |= fcNan;
++    FPClassTest SrcDemandedMask = fcFinite;
+ 
+-      // Doubling a subnormal could have resulted in a normal value.
+-      if (DemandedMask & fcPosNormal)
+-        SrcDemandedMask |= fcPosSubnormal;
+-      if (DemandedMask & fcNegNormal)
+-        SrcDemandedMask |= fcNegSubnormal;
+-
+-      // Doubling a subnormal may produce 0 if FTZ/DAZ.
+-      if (Mode != DenormalMode::getIEEE()) {
+-        if (DemandedMask & fcPosZero) {
+-          SrcDemandedMask |= fcPosSubnormal;
+-
+-          if (Mode.inputsMayBePositiveZero() || Mode.outputsMayBePositiveZero())
+-            SrcDemandedMask |= fcNegSubnormal;
+-        }
+-
+-        if (DemandedMask & fcNegZero)
+-          SrcDemandedMask |= fcNegSubnormal;
+-      }
+-
+-      // Doubling a normal could have resulted in an infinity.
+-      if (DemandedMask & fcPosInf)
+-        SrcDemandedMask |= fcPosNormal;
+-      if (DemandedMask & fcNegInf)
+-        SrcDemandedMask |= fcNegNormal;
+-
+-      if (SimplifyDemandedFPClass(I, 0, SrcDemandedMask, KnownLHS, SQ,
+-                                  Depth + 1))
+-        return I;
+-
+-      Known = KnownFPClass::fadd_self(KnownLHS, RoundingMode::NearestTiesToEven,
+-                                      Mode);
+-      KnownRHS = KnownLHS;
+-    } else {
+-      FPClassTest SrcDemandedMask = fcFinite;
+-
+-      // inf + (-inf) = nan
+-      if (DemandedMask & fcNan)
+-        SrcDemandedMask |= fcNan | fcInf;
++    // inf + (-inf) = nan
++    if (DemandedMask & fcNan)
++      SrcDemandedMask |= fcNan | fcInf;
+ 
+-      if (DemandedMask & fcInf)
+-        SrcDemandedMask |= fcInf;
++    if (DemandedMask & fcInf)
++      SrcDemandedMask |= fcInf;
+ 
+-      if (SimplifyDemandedFPClass(I, 1, SrcDemandedMask, KnownRHS, SQ,
+-                                  Depth + 1) ||
+-          SimplifyDemandedFPClass(I, 0, SrcDemandedMask, KnownLHS, SQ,
+-                                  Depth + 1))
+-        return I;
++    if (SimplifyDemandedFPClass(I, 1, SrcDemandedMask, KnownRHS, SQ,
++                                Depth + 1) ||
++        SimplifyDemandedFPClass(I, 0, SrcDemandedMask, KnownLHS, SQ, Depth + 1))
++      return I;
+ 
+-      Type *EltTy = VTy->getScalarType();
+-      DenormalMode Mode = F.getDenormalMode(EltTy->getFltSemantics());
++    Type *EltTy = VTy->getScalarType();
++    DenormalMode Mode = F.getDenormalMode(EltTy->getFltSemantics());
+ 
+-      Known = I->getOpcode() == Instruction::FAdd
+-                  ? KnownFPClass::fadd(KnownLHS, KnownRHS,
+-                                       RoundingMode::NearestTiesToEven, Mode)
+-                  : KnownFPClass::fsub(KnownLHS, KnownRHS,
+-                                       RoundingMode::NearestTiesToEven, Mode);
+-    }
++    Known = I->getOpcode() == Instruction::FAdd
++                ? KnownFPClass::fadd(KnownLHS, KnownRHS,
++                                     RoundingMode::NearestTiesToEven, Mode)
++                : KnownFPClass::fsub(KnownLHS, KnownRHS,
++                                     RoundingMode::NearestTiesToEven, Mode);
+ 
+     Known.knownNot(~DemandedMask);
+ 
+diff --git a/llvm/test/Transforms/Attributor/nofpclass-constrained-fadd-fsub.ll b/llvm/test/Transforms/Attributor/nofpclass-constrained-fadd-fsub.ll
+index fe962920c7f7a..d39f0b1808ae3 100644
+--- a/llvm/test/Transforms/Attributor/nofpclass-constrained-fadd-fsub.ll
++++ b/llvm/test/Transforms/Attributor/nofpclass-constrained-fadd-fsub.ll
+@@ -294,9 +294,9 @@ define float @fadd_self_dyn__norm__maybe_undef(float nofpclass(nan inf zero sub)
+ }
+ 
+ define float @fadd_self_dyn__norm(float noundef nofpclass(nan inf zero sub) %arg) #0 strictfp {
+-; CHECK-LABEL: define nofpclass(nan zero sub) float @fadd_self_dyn__norm(
++; CHECK-LABEL: define nofpclass(nan) float @fadd_self_dyn__norm(
+ ; CHECK-SAME: float noundef nofpclass(nan inf zero sub) [[ARG:%.*]]) #[[ATTR0]] {
+-; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan zero sub) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.dynamic", metadata !"fpexcept.strict") #[[ATTR8]]
++; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.dynamic", metadata !"fpexcept.strict") #[[ATTR8]]
+ ; CHECK-NEXT:    ret float [[FADD]]
+ ;
+   %fadd = call float @llvm.experimental.constrained.fadd.f32(float %arg, float %arg, metadata !"round.dynamic", metadata !"fpexcept.strict")
+@@ -304,9 +304,9 @@ define float @fadd_self_dyn__norm(float noundef nofpclass(nan inf zero sub) %arg
+ }
+ 
+ define float @fadd_self_rne__norm(float noundef nofpclass(nan inf zero sub) %arg) #0 strictfp {
+-; CHECK-LABEL: define nofpclass(nan zero sub) float @fadd_self_rne__norm(
++; CHECK-LABEL: define nofpclass(nan nzero) float @fadd_self_rne__norm(
+ ; CHECK-SAME: float noundef nofpclass(nan inf zero sub) [[ARG:%.*]]) #[[ATTR0]] {
+-; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan zero sub) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.tonearest", metadata !"fpexcept.strict") #[[ATTR8]]
++; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan nzero) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.tonearest", metadata !"fpexcept.strict") #[[ATTR8]]
+ ; CHECK-NEXT:    ret float [[FADD]]
+ ;
+   %fadd = call float @llvm.experimental.constrained.fadd.f32(float %arg, float %arg, metadata !"round.tonearest", metadata !"fpexcept.strict")
+@@ -314,9 +314,9 @@ define float @fadd_self_rne__norm(float noundef nofpclass(nan inf zero sub) %arg
+ }
+ 
+ define float @fadd_self_rna__norm(float noundef nofpclass(nan inf zero sub) %arg) #0 strictfp {
+-; CHECK-LABEL: define nofpclass(nan zero sub) float @fadd_self_rna__norm(
++; CHECK-LABEL: define nofpclass(nan nzero) float @fadd_self_rna__norm(
+ ; CHECK-SAME: float noundef nofpclass(nan inf zero sub) [[ARG:%.*]]) #[[ATTR0]] {
+-; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan zero sub) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.tonearestaway", metadata !"fpexcept.strict") #[[ATTR8]]
++; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan nzero) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.tonearestaway", metadata !"fpexcept.strict") #[[ATTR8]]
+ ; CHECK-NEXT:    ret float [[FADD]]
+ ;
+   %fadd = call float @llvm.experimental.constrained.fadd.f32(float %arg, float %arg, metadata !"round.tonearestaway", metadata !"fpexcept.strict")
+@@ -324,9 +324,9 @@ define float @fadd_self_rna__norm(float noundef nofpclass(nan inf zero sub) %arg
+ }
+ 
+ define float @fadd_self_rtz__norm(float noundef nofpclass(nan inf zero sub) %arg) #0 strictfp {
+-; CHECK-LABEL: define nofpclass(nan inf zero sub) float @fadd_self_rtz__norm(
++; CHECK-LABEL: define nofpclass(nan inf nzero) float @fadd_self_rtz__norm(
+ ; CHECK-SAME: float noundef nofpclass(nan inf zero sub) [[ARG:%.*]]) #[[ATTR0]] {
+-; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan inf zero sub) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.towardzero", metadata !"fpexcept.strict") #[[ATTR8]]
++; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan inf nzero) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.towardzero", metadata !"fpexcept.strict") #[[ATTR8]]
+ ; CHECK-NEXT:    ret float [[FADD]]
+ ;
+   %fadd = call float @llvm.experimental.constrained.fadd.f32(float %arg, float %arg, metadata !"round.towardzero", metadata !"fpexcept.strict")
+@@ -334,9 +334,9 @@ define float @fadd_self_rtz__norm(float noundef nofpclass(nan inf zero sub) %arg
+ }
+ 
+ define float @fadd_self_rtp__norm(float noundef nofpclass(nan inf zero sub) %arg) #0 strictfp {
+-; CHECK-LABEL: define nofpclass(nan ninf zero sub) float @fadd_self_rtp__norm(
++; CHECK-LABEL: define nofpclass(nan ninf nzero) float @fadd_self_rtp__norm(
+ ; CHECK-SAME: float noundef nofpclass(nan inf zero sub) [[ARG:%.*]]) #[[ATTR0]] {
+-; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan ninf zero sub) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.upward", metadata !"fpexcept.strict") #[[ATTR8]]
++; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan ninf nzero) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.upward", metadata !"fpexcept.strict") #[[ATTR8]]
+ ; CHECK-NEXT:    ret float [[FADD]]
+ ;
+   %fadd = call float @llvm.experimental.constrained.fadd.f32(float %arg, float %arg, metadata !"round.upward", metadata !"fpexcept.strict")
+@@ -344,9 +344,9 @@ define float @fadd_self_rtp__norm(float noundef nofpclass(nan inf zero sub) %arg
+ }
+ 
+ define float @fadd_self_rtn__norm(float noundef nofpclass(nan inf zero sub) %arg) #0 strictfp {
+-; CHECK-LABEL: define nofpclass(nan pinf zero sub) float @fadd_self_rtn__norm(
++; CHECK-LABEL: define nofpclass(nan pinf pzero) float @fadd_self_rtn__norm(
+ ; CHECK-SAME: float noundef nofpclass(nan inf zero sub) [[ARG:%.*]]) #[[ATTR0]] {
+-; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan pinf zero sub) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.downward", metadata !"fpexcept.strict") #[[ATTR8]]
++; CHECK-NEXT:    [[FADD:%.*]] = call nofpclass(nan pinf pzero) float @llvm.experimental.constrained.fadd.f32(float noundef nofpclass(nan inf zero sub) [[ARG]], float noundef nofpclass(nan inf zero sub) [[ARG]], metadata !"round.downward", metadata !"fpexcept.strict") #[[ATTR8]]
+ ; CHECK-NEXT:    ret float [[FADD]]
+ ;
+   %fadd = call float @llvm.experimental.constrained.fadd.f32(float %arg, float %arg, metadata !"round.downward", metadata !"fpexcept.strict")
+diff --git a/llvm/test/Transforms/Attributor/nofpclass-fadd-fsub.ll b/llvm/test/Transforms/Attributor/nofpclass-fadd-fsub.ll
+index 7442c74a129e0..653d8a50ae6cf 100644
+--- a/llvm/test/Transforms/Attributor/nofpclass-fadd-fsub.ll
++++ b/llvm/test/Transforms/Attributor/nofpclass-fadd-fsub.ll
+@@ -42,7 +42,7 @@ define float @fadd_rhs_no_snan(float %arg0, float nofpclass(snan) %arg1) {
+ }
+ 
+ define float @fadd_self_no_nan(float noundef nofpclass(nan) %arg0) {
+-; CHECK-LABEL: define noundef nofpclass(nan) float @fadd_self_no_nan(
++; CHECK-LABEL: define noundef nofpclass(snan) float @fadd_self_no_nan(
+ ; CHECK-SAME: float noundef nofpclass(nan) [[ARG0:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG0]], [[ARG0]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1100,7 +1100,7 @@ define float @fadd_self_no_inf(float noundef nofpclass(inf) %arg) {
+ }
+ 
+ define float @fadd_self_no_zero(float noundef nofpclass(zero) %arg) {
+-; CHECK-LABEL: define noundef nofpclass(zero) float @fadd_self_no_zero(
++; CHECK-LABEL: define noundef nofpclass(nzero) float @fadd_self_no_zero(
+ ; CHECK-SAME: float noundef nofpclass(zero) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1210,7 +1210,7 @@ define float @fadd_self_no_nnorm_nsub(float noundef nofpclass(nnorm nsub) %arg)
+ }
+ 
+ define float @fadd_self_no_nopsub_pzero(float noundef nofpclass(psub pzero) %arg) {
+-; CHECK-LABEL: define noundef nofpclass(pzero psub) float @fadd_self_no_nopsub_pzero(
++; CHECK-LABEL: define noundef float @fadd_self_no_nopsub_pzero(
+ ; CHECK-SAME: float noundef nofpclass(pzero psub) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1220,7 +1220,7 @@ define float @fadd_self_no_nopsub_pzero(float noundef nofpclass(psub pzero) %arg
+ }
+ 
+ define float @fadd_self_no_nonsub_nzero(float noundef nofpclass(nsub nzero) %arg) {
+-; CHECK-LABEL: define noundef nofpclass(nzero nsub) float @fadd_self_no_nonsub_nzero(
++; CHECK-LABEL: define noundef nofpclass(nzero) float @fadd_self_no_nonsub_nzero(
+ ; CHECK-SAME: float noundef nofpclass(nzero nsub) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1230,7 +1230,7 @@ define float @fadd_self_no_nonsub_nzero(float noundef nofpclass(nsub nzero) %arg
+ }
+ 
+ define float @fadd_self__no_psub(float noundef nofpclass(psub) %arg) {
+-; CHECK-LABEL: define noundef nofpclass(psub) float @fadd_self__no_psub(
++; CHECK-LABEL: define noundef float @fadd_self__no_psub(
+ ; CHECK-SAME: float noundef nofpclass(psub) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1240,7 +1240,7 @@ define float @fadd_self__no_psub(float noundef nofpclass(psub) %arg) {
+ }
+ 
+ define float @fadd_self__no_nsub(float noundef nofpclass(nsub) %arg) {
+-; CHECK-LABEL: define noundef nofpclass(nsub) float @fadd_self__no_nsub(
++; CHECK-LABEL: define noundef float @fadd_self__no_nsub(
+ ; CHECK-SAME: float noundef nofpclass(nsub) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1250,7 +1250,7 @@ define float @fadd_self__no_nsub(float noundef nofpclass(nsub) %arg) {
+ }
+ 
+ define float @fadd_self__no_pinf_psub(float noundef nofpclass(pinf psub) %arg) {
+-; CHECK-LABEL: define noundef nofpclass(psub) float @fadd_self__no_pinf_psub(
++; CHECK-LABEL: define noundef float @fadd_self__no_pinf_psub(
+ ; CHECK-SAME: float noundef nofpclass(pinf psub) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1260,7 +1260,7 @@ define float @fadd_self__no_pinf_psub(float noundef nofpclass(pinf psub) %arg) {
+ }
+ 
+ define float @fadd_self__no_ninf_nsub(float noundef nofpclass(ninf nsub) %arg) {
+-; CHECK-LABEL: define noundef nofpclass(nsub) float @fadd_self__no_ninf_nsub(
++; CHECK-LABEL: define noundef float @fadd_self__no_ninf_nsub(
+ ; CHECK-SAME: float noundef nofpclass(ninf nsub) [[ARG:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1270,7 +1270,7 @@ define float @fadd_self__no_ninf_nsub(float noundef nofpclass(ninf nsub) %arg) {
+ }
+ 
+ define float @fadd_self_no_nopsub_pzero__ieee_daz(float noundef nofpclass(psub pzero) %arg) #2 {
+-; CHECK-LABEL: define noundef nofpclass(pzero psub) float @fadd_self_no_nopsub_pzero__ieee_daz(
++; CHECK-LABEL: define noundef float @fadd_self_no_nopsub_pzero__ieee_daz(
+ ; CHECK-SAME: float noundef nofpclass(pzero psub) [[ARG:%.*]]) #[[ATTR4]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1280,7 +1280,7 @@ define float @fadd_self_no_nopsub_pzero__ieee_daz(float noundef nofpclass(psub p
+ }
+ 
+ define float @fadd_self_no_nopsub_pzero__ftz_daz(float noundef nofpclass(psub pzero) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(pzero psub) float @fadd_self_no_nopsub_pzero__ftz_daz(
++; CHECK-LABEL: define noundef float @fadd_self_no_nopsub_pzero__ftz_daz(
+ ; CHECK-SAME: float noundef nofpclass(pzero psub) [[ARG:%.*]]) #[[ATTR1]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1290,7 +1290,7 @@ define float @fadd_self_no_nopsub_pzero__ftz_daz(float noundef nofpclass(psub pz
+ }
+ 
+ define float @fadd_self_no_nonsub_nzero__ieee_daz(float noundef nofpclass(nsub nzero) %arg) #2 {
+-; CHECK-LABEL: define noundef nofpclass(nzero nsub) float @fadd_self_no_nonsub_nzero__ieee_daz(
++; CHECK-LABEL: define noundef nofpclass(nzero) float @fadd_self_no_nonsub_nzero__ieee_daz(
+ ; CHECK-SAME: float noundef nofpclass(nzero nsub) [[ARG:%.*]]) #[[ATTR4]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1300,7 +1300,7 @@ define float @fadd_self_no_nonsub_nzero__ieee_daz(float noundef nofpclass(nsub n
+ }
+ 
+ define float @fadd_self_no_nonsub_nzero__ftz_daz(float noundef nofpclass(nsub nzero) %arg) #0 {
+-; CHECK-LABEL: define noundef nofpclass(nzero nsub) float @fadd_self_no_nonsub_nzero__ftz_daz(
++; CHECK-LABEL: define noundef float @fadd_self_no_nonsub_nzero__ftz_daz(
+ ; CHECK-SAME: float noundef nofpclass(nzero nsub) [[ARG:%.*]]) #[[ATTR1]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1310,7 +1310,7 @@ define float @fadd_self_no_nonsub_nzero__ftz_daz(float noundef nofpclass(nsub nz
+ }
+ 
+ define float @fadd_self_no_nopsub_pzero__ieee_dynamic(float noundef nofpclass(psub pzero) %arg) #9 {
+-; CHECK-LABEL: define noundef nofpclass(psub) float @fadd_self_no_nopsub_pzero__ieee_dynamic(
++; CHECK-LABEL: define noundef float @fadd_self_no_nopsub_pzero__ieee_dynamic(
+ ; CHECK-SAME: float noundef nofpclass(pzero psub) [[ARG:%.*]]) #[[ATTR8:[0-9]+]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1320,7 +1320,7 @@ define float @fadd_self_no_nopsub_pzero__ieee_dynamic(float noundef nofpclass(ps
+ }
+ 
+ define float @fadd_self_no_nonsub_nzero__ieee_dynamic(float noundef nofpclass(nsub nzero) %arg) #9 {
+-; CHECK-LABEL: define noundef nofpclass(nzero nsub) float @fadd_self_no_nonsub_nzero__ieee_dynamic(
++; CHECK-LABEL: define noundef nofpclass(nzero) float @fadd_self_no_nonsub_nzero__ieee_dynamic(
+ ; CHECK-SAME: float noundef nofpclass(nzero nsub) [[ARG:%.*]]) #[[ATTR8]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1677,7 +1677,7 @@ define float @fadd_self_no_zero__output_only_is_ftpz(float noundef nofpclass(zer
+ }
+ 
+ define float @fadd_self_no_zero_or_nsub__output_only_is_ftpz(float noundef nofpclass(zero nsub) %arg) #4 {
+-; CHECK-LABEL: define noundef nofpclass(nzero nsub) float @fadd_self_no_zero_or_nsub__output_only_is_ftpz(
++; CHECK-LABEL: define noundef nofpclass(nzero) float @fadd_self_no_zero_or_nsub__output_only_is_ftpz(
+ ; CHECK-SAME: float noundef nofpclass(zero nsub) [[ARG:%.*]]) #[[ATTR5]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1687,7 +1687,7 @@ define float @fadd_self_no_zero_or_nsub__output_only_is_ftpz(float noundef nofpc
+ }
+ 
+ define float @fadd_self_no_zero_or_psub__output_only_is_ftpz(float noundef nofpclass(zero psub) %arg) #4 {
+-; CHECK-LABEL: define noundef nofpclass(nzero psub) float @fadd_self_no_zero_or_psub__output_only_is_ftpz(
++; CHECK-LABEL: define noundef nofpclass(nzero) float @fadd_self_no_zero_or_psub__output_only_is_ftpz(
+ ; CHECK-SAME: float noundef nofpclass(zero psub) [[ARG:%.*]]) #[[ATTR5]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+@@ -1697,7 +1697,7 @@ define float @fadd_self_no_zero_or_psub__output_only_is_ftpz(float noundef nofpc
+ }
+ 
+ define float @fadd_self_no_zero_or_sub__output_only_is_ftpz(float noundef nofpclass(zero sub) %arg) #4 {
+-; CHECK-LABEL: define noundef nofpclass(zero sub) float @fadd_self_no_zero_or_sub__output_only_is_ftpz(
++; CHECK-LABEL: define noundef nofpclass(nzero) float @fadd_self_no_zero_or_sub__output_only_is_ftpz(
+ ; CHECK-SAME: float noundef nofpclass(zero sub) [[ARG:%.*]]) #[[ATTR5]] {
+ ; CHECK-NEXT:    [[ADD:%.*]] = fadd float [[ARG]], [[ARG]]
+ ; CHECK-NEXT:    ret float [[ADD]]
+diff --git a/llvm/test/Transforms/InstCombine/simplify-demanded-fpclass-fadd.ll b/llvm/test/Transforms/InstCombine/simplify-demanded-fpclass-fadd.ll
+index d113bbc183ba6..84609ae9c669c 100644
+--- a/llvm/test/Transforms/InstCombine/simplify-demanded-fpclass-fadd.ll
++++ b/llvm/test/Transforms/InstCombine/simplify-demanded-fpclass-fadd.ll
+@@ -1203,7 +1203,7 @@ define nofpclass(zero) half @ret_nozero__fadd_self__select_nozero(i1 noundef %co
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[ZERO:%.*]] = call noundef half @returns_zero()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[ZERO]], half [[UNKNOWN]]
+-; CHECK-NEXT:    [[ADD:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[ADD:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[ADD]]
+ ;
+   %zero = call noundef half @returns_zero()
+@@ -1217,8 +1217,8 @@ define nofpclass(pzero) half @ret_nopzero__fadd_self__nopzero(i1 noundef %cond,
+ ; CHECK-LABEL: define nofpclass(pzero) half @ret_nopzero__fadd_self__nopzero(
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[PZERO:%.*]] = call noundef half @returns_pzero()
+-; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half 0.000000e+00, half [[UNKNOWN]]
+-; CHECK-NEXT:    [[ADD:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[PZERO]], half [[UNKNOWN]]
++; CHECK-NEXT:    [[ADD:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[ADD]]
+ ;
+   %pzero = call noundef half @returns_pzero()
+@@ -1248,7 +1248,7 @@ define nofpclass(inf) half @ret_noinf__fadd_self__noinf(i1 noundef %cond, half n
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[INF:%.*]] = call noundef half @returns_inf()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[INF]], half [[UNKNOWN]]
+-; CHECK-NEXT:    [[ADD:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[ADD:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[ADD]]
+ ;
+   %inf = call noundef half @returns_inf()
+@@ -1402,7 +1402,7 @@ define nofpclass(ninf nnorm nsub nzero) half @ret_nonegative__fadd_self__nonegat
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[NEGATIVE:%.*]] = call noundef half @returns_negative()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[NEGATIVE]], half [[UNKNOWN]]
+-; CHECK-NEXT:    [[ADD:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[ADD:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[ADD]]
+ ;
+   %negative = call noundef half @returns_negative()
+@@ -1416,7 +1416,7 @@ define nofpclass(pinf pnorm psub pzero) half @ret_nopositive__fadd_self__noposit
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[POSITIVE:%.*]] = call noundef half @returns_positive()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[POSITIVE]], half [[UNKNOWN]]
+-; CHECK-NEXT:    [[ADD:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[ADD:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[ADD]]
+ ;
+   %positive = call noundef half @returns_positive()
+@@ -1458,7 +1458,7 @@ define nofpclass(nan ninf nnorm nsub nzero) half @ret_nonegative_nonan__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[NEGATIVE_OR_NAN:%.*]] = call noundef half @returns_negative_or_nan()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[NEGATIVE_OR_NAN]], half [[UNKNOWN]]
+-; CHECK-NEXT:    [[ADD:%.*]] = fadd nnan half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[ADD:%.*]] = fadd nnan half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[ADD]]
+ ;
+   %negative.or.nan = call noundef half @returns_negative_or_nan()
+@@ -1472,7 +1472,7 @@ define nofpclass(nan pinf pnorm psub pzero) half @ret_nopositive_nonan__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[POSITIVE_OR_NAN:%.*]] = call noundef half @returns_positive_or_nan()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[POSITIVE_OR_NAN]], half [[UNKNOWN]]
+-; CHECK-NEXT:    [[ADD:%.*]] = fadd nnan half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[ADD:%.*]] = fadd nnan half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[ADD]]
+ ;
+   %positive.or.nan = call noundef half @returns_positive_or_nan()
+@@ -1573,7 +1573,7 @@ define nofpclass(norm sub) half @demand_zero_select_sub_source__fadd_self__ieee(
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[SUB:%.*]] = call noundef half @returns_sub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[SUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %sub = call noundef half @returns_sub()
+@@ -1587,7 +1587,7 @@ define nofpclass(norm sub pzero) half @demand_nzero_select_nsub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[NSUB:%.*]] = call noundef half @returns_nsub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[NSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %nsub = call noundef half @returns_nsub()
+@@ -1601,7 +1601,7 @@ define nofpclass(norm sub pzero) half @demand_nzero_select_psub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[PSUB:%.*]] = call noundef half @returns_psub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[PSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %psub = call noundef half @returns_psub()
+@@ -1615,7 +1615,7 @@ define nofpclass(norm sub nzero) half @demand_pzero_select_psub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[PSUB:%.*]] = call noundef half @returns_psub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[PSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %psub = call noundef half @returns_psub()
+@@ -1629,7 +1629,7 @@ define nofpclass(norm sub nzero) half @demand_pzero_select_nsub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) {
+ ; CHECK-NEXT:    [[NSUB:%.*]] = call noundef half @returns_nsub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[NSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %nsub = call noundef half @returns_nsub()
+@@ -1673,7 +1673,7 @@ define nofpclass(norm sub pzero) half @demand_nzero_select_psub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[PSUB:%.*]] = call noundef half @returns_psub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[PSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %psub = call noundef half @returns_psub()
+@@ -1701,7 +1701,7 @@ define nofpclass(norm sub nzero) half @demand_pzero_select_nsub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) #[[ATTR0]] {
+ ; CHECK-NEXT:    [[NSUB:%.*]] = call noundef half @returns_nsub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[NSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %nsub = call noundef half @returns_nsub()
+@@ -1744,7 +1744,7 @@ define nofpclass(norm sub pzero) half @demand_nzero_select_psub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) #[[ATTR2]] {
+ ; CHECK-NEXT:    [[PSUB:%.*]] = call noundef half @returns_psub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[PSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %psub = call noundef half @returns_psub()
+@@ -1772,7 +1772,7 @@ define nofpclass(norm sub nzero) half @demand_pzero_select_nsub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) #[[ATTR2]] {
+ ; CHECK-NEXT:    [[NSUB:%.*]] = call noundef half @returns_nsub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[NSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %nsub = call noundef half @returns_nsub()
+@@ -1815,7 +1815,7 @@ define nofpclass(norm sub pzero) half @demand_nzero_select_psub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) #[[ATTR3]] {
+ ; CHECK-NEXT:    [[PSUB:%.*]] = call noundef half @returns_psub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[PSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %psub = call noundef half @returns_psub()
+@@ -1843,7 +1843,7 @@ define nofpclass(norm sub nzero) half @demand_pzero_select_nsub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) #[[ATTR3]] {
+ ; CHECK-NEXT:    [[NSUB:%.*]] = call noundef half @returns_nsub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[NSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %nsub = call noundef half @returns_nsub()
+@@ -1886,7 +1886,7 @@ define nofpclass(norm sub pzero) half @demand_nzero_select_psub_source__fadd__dy
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) #[[ATTR1]] {
+ ; CHECK-NEXT:    [[PSUB:%.*]] = call noundef half @returns_psub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[PSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %psub = call noundef half @returns_psub()
+@@ -1957,7 +1957,7 @@ define nofpclass(norm sub pzero) half @demand_nzero_select_psub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) #[[ATTR4]] {
+ ; CHECK-NEXT:    [[PSUB:%.*]] = call noundef half @returns_psub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[PSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %psub = call noundef half @returns_psub()
+@@ -2029,7 +2029,7 @@ define nofpclass(norm sub pzero) half @demand_nzero_select_psub_source__fadd_sel
+ ; CHECK-SAME: i1 noundef [[COND:%.*]], half noundef [[UNKNOWN:%.*]]) #[[ATTR5]] {
+ ; CHECK-NEXT:    [[PSUB:%.*]] = call noundef half @returns_psub()
+ ; CHECK-NEXT:    [[SELECT:%.*]] = select i1 [[COND]], half [[UNKNOWN]], half [[PSUB]]
+-; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[UNKNOWN]], [[SELECT]]
++; CHECK-NEXT:    [[RESULT:%.*]] = fadd half [[SELECT]], [[SELECT]]
+ ; CHECK-NEXT:    ret half [[RESULT]]
+ ;
+   %psub = call noundef half @returns_psub()
