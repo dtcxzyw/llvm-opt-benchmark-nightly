@@ -205,7 +205,7 @@ bb.a:
   %5 = alloca %struct.keccak_ctx_st, align 8      ; 11 uses
   %6 = alloca [1 x %struct.mlk_polyvec512], align 32 ; 10 uses
   %7 = alloca [1 x %struct.mlk_polyvec512], align 32 ; 7 uses
-  %8 = alloca [1 x %struct.mlk_poly], align 32    ; 41 uses
+  %8 = alloca [1 x %struct.mlk_poly], align 32    ; 42 uses
   %9 = alloca [1 x %struct.mlk_poly], align 32    ; 38 uses
   %10 = alloca [1 x %struct.mlk_polyvec_mulcache512], align 32 ; 6 uses
   %i.a = alloca [64 x i8], align 32               ; 9 uses
@@ -393,23 +393,35 @@ mlkem512_polyvec_decompress_du.exit.i.i.i:        ; preds = %mlk_poly_decompress
   br i1 %.not.i.i.i.i.i.i, label %vector.body, label %mlk_poly_decompress_d4_native.exit.thread.i.i.i.i.i
 
 vector.body:                                      ; preds = %mlkem512_polyvec_decompress_du.exit.i.i.i, %vector.body
-  %index = phi i64 [ %index.next, %vector.body ], [ 0, %mlkem512_polyvec_decompress_du.exit.i.i.i ] ; 3 uses
-  %i.dm = getelementptr inbounds nuw i8, ptr %i.dk, i64 %index
+  %index = phi i64 [ %index.next, %vector.body ], [ 0, %mlkem512_polyvec_decompress_du.exit.i.i.i ] ; 4 uses
+  %11 = getelementptr inbounds nuw i8, ptr %i.dk, i64 %index ; 2 uses
+  %i.dm = getelementptr inbounds nuw i8, ptr %11, i64 4
+  %wide.load = load <4 x i8>, ptr %11, align 1, !tbaa !78 ; 2 uses
   %wide.load.a = load <4 x i8>, ptr %i.dm, align 1, !tbaa !78 ; 2 uses
+  %12 = and <4 x i8> %wide.load, splat (i8 15)
   %i.dn = and <4 x i8> %wide.load.a, splat (i8 15)
-  %11 = zext nneg <4 x i8> %i.dn to <4 x i32>
-  %12 = mul nuw nsw <4 x i32> %11, splat (i32 3329)
-  %i.do = shl nuw nsw i64 %index, 2
-  %i.dp = getelementptr inbounds nuw i8, ptr %8, i64 %i.do
+  %13 = zext nneg <4 x i8> %12 to <4 x i16>
+  %14 = zext nneg <4 x i8> %i.dn to <4 x i16>
+  %15 = shl nuw nsw i64 %index, 2
+  %i.do = shl i64 %index, 2
+  %16 = getelementptr inbounds nuw i8, ptr %8, i64 %15
+  %17 = getelementptr inbounds nuw i8, ptr %8, i64 %i.do
+  %i.dp = getelementptr inbounds nuw i8, ptr %17, i64 16
+  %18 = lshr <4 x i8> %wide.load, splat (i8 4)
   %i.dq = lshr <4 x i8> %wide.load.a, splat (i8 4)
-  %13 = zext nneg <4 x i8> %i.dq to <4 x i32>
-  %14 = mul nuw nsw <4 x i32> %13, splat (i32 3329)
-  %15 = shufflevector <4 x i32> %12, <4 x i32> %14, <8 x i32> <i32 0, i32 4, i32 1, i32 5, i32 2, i32 6, i32 3, i32 7>
-  %16 = add nuw nsw <8 x i32> %15, splat (i32 8)
-  %17 = lshr <8 x i32> %16, splat (i32 4)
-  %interleaved.vec = trunc nuw nsw <8 x i32> %17 to <8 x i16>
-  store <8 x i16> %interleaved.vec, ptr %i.dp, align 16, !tbaa !133
-  %index.next = add nuw i64 %index, 4             ; 2 uses
+  %19 = zext nneg <4 x i8> %18 to <4 x i16>
+  %20 = zext nneg <4 x i8> %i.dq to <4 x i16>
+  %21 = shufflevector <4 x i16> %13, <4 x i16> %19, <8 x i32> <i32 0, i32 4, i32 1, i32 5, i32 2, i32 6, i32 3, i32 7>
+  %22 = mul nuw <8 x i16> %21, splat (i16 3329)
+  %23 = add nuw nsw <8 x i16> %22, splat (i16 8)
+  %interleaved.vec = lshr <8 x i16> %23, splat (i16 4)
+  store <8 x i16> %interleaved.vec, ptr %16, align 32, !tbaa !133
+  %24 = shufflevector <4 x i16> %14, <4 x i16> %20, <8 x i32> <i32 0, i32 4, i32 1, i32 5, i32 2, i32 6, i32 3, i32 7>
+  %25 = mul nuw <8 x i16> %24, splat (i16 3329)
+  %26 = add nuw nsw <8 x i16> %25, splat (i16 8)
+  %interleaved.vec11 = lshr <8 x i16> %26, splat (i16 4)
+  store <8 x i16> %interleaved.vec11, ptr %i.dp, align 16, !tbaa !133
+  %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.dr = icmp eq i64 %index.next, 128
   br i1 %i.dr, label %mlk_unpack_ciphertext512.exit.i.i, label %vector.body, !llvm.loop !2184
 
@@ -812,7 +824,7 @@ bb.a:
   %5 = alloca %struct.keccak_ctx_st, align 8      ; 11 uses
   %6 = alloca [1 x %struct.mlk_polyvec768], align 32 ; 10 uses
   %7 = alloca [1 x %struct.mlk_polyvec768], align 32 ; 5 uses
-  %8 = alloca [1 x %struct.mlk_poly], align 32    ; 41 uses
+  %8 = alloca [1 x %struct.mlk_poly], align 32    ; 42 uses
   %9 = alloca [1 x %struct.mlk_poly], align 32    ; 37 uses
   %10 = alloca [1 x %struct.mlk_polyvec_mulcache768], align 32 ; 5 uses
   %i.a = alloca [64 x i8], align 32               ; 9 uses
@@ -1077,23 +1089,35 @@ mlkem768_polyvec_decompress_du.exit.i.i.i:        ; preds = %mlk_poly_decompress
   br i1 %.not.i.i.i.i.i.i, label %vector.body, label %mlk_poly_decompress_d4_native.exit.thread.i.i.i.i.i
 
 vector.body:                                      ; preds = %mlkem768_polyvec_decompress_du.exit.i.i.i, %vector.body
-  %index = phi i64 [ %index.next, %vector.body ], [ 0, %mlkem768_polyvec_decompress_du.exit.i.i.i ] ; 3 uses
-  %i.fo = getelementptr inbounds nuw i8, ptr %i.fm, i64 %index
+  %index = phi i64 [ %index.next, %vector.body ], [ 0, %mlkem768_polyvec_decompress_du.exit.i.i.i ] ; 4 uses
+  %11 = getelementptr inbounds nuw i8, ptr %i.fm, i64 %index ; 2 uses
+  %i.fo = getelementptr inbounds nuw i8, ptr %11, i64 4
+  %wide.load = load <4 x i8>, ptr %11, align 1, !tbaa !78 ; 2 uses
   %wide.load.a = load <4 x i8>, ptr %i.fo, align 1, !tbaa !78 ; 2 uses
+  %12 = and <4 x i8> %wide.load, splat (i8 15)
   %i.fp = and <4 x i8> %wide.load.a, splat (i8 15)
-  %11 = zext nneg <4 x i8> %i.fp to <4 x i32>
-  %12 = mul nuw nsw <4 x i32> %11, splat (i32 3329)
-  %i.fq = shl nuw nsw i64 %index, 2
-  %i.fr = getelementptr inbounds nuw i8, ptr %8, i64 %i.fq
+  %13 = zext nneg <4 x i8> %12 to <4 x i16>
+  %14 = zext nneg <4 x i8> %i.fp to <4 x i16>
+  %15 = shl nuw nsw i64 %index, 2
+  %i.fq = shl i64 %index, 2
+  %16 = getelementptr inbounds nuw i8, ptr %8, i64 %15
+  %17 = getelementptr inbounds nuw i8, ptr %8, i64 %i.fq
+  %i.fr = getelementptr inbounds nuw i8, ptr %17, i64 16
+  %18 = lshr <4 x i8> %wide.load, splat (i8 4)
   %i.fs = lshr <4 x i8> %wide.load.a, splat (i8 4)
-  %13 = zext nneg <4 x i8> %i.fs to <4 x i32>
-  %14 = mul nuw nsw <4 x i32> %13, splat (i32 3329)
-  %15 = shufflevector <4 x i32> %12, <4 x i32> %14, <8 x i32> <i32 0, i32 4, i32 1, i32 5, i32 2, i32 6, i32 3, i32 7>
-  %16 = add nuw nsw <8 x i32> %15, splat (i32 8)
-  %17 = lshr <8 x i32> %16, splat (i32 4)
-  %interleaved.vec = trunc nuw nsw <8 x i32> %17 to <8 x i16>
-  store <8 x i16> %interleaved.vec, ptr %i.fr, align 16, !tbaa !133
-  %index.next = add nuw i64 %index, 4             ; 2 uses
+  %19 = zext nneg <4 x i8> %18 to <4 x i16>
+  %20 = zext nneg <4 x i8> %i.fs to <4 x i16>
+  %21 = shufflevector <4 x i16> %13, <4 x i16> %19, <8 x i32> <i32 0, i32 4, i32 1, i32 5, i32 2, i32 6, i32 3, i32 7>
+  %22 = mul nuw <8 x i16> %21, splat (i16 3329)
+  %23 = add nuw nsw <8 x i16> %22, splat (i16 8)
+  %interleaved.vec = lshr <8 x i16> %23, splat (i16 4)
+  store <8 x i16> %interleaved.vec, ptr %16, align 32, !tbaa !133
+  %24 = shufflevector <4 x i16> %14, <4 x i16> %20, <8 x i32> <i32 0, i32 4, i32 1, i32 5, i32 2, i32 6, i32 3, i32 7>
+  %25 = mul nuw <8 x i16> %24, splat (i16 3329)
+  %26 = add nuw nsw <8 x i16> %25, splat (i16 8)
+  %interleaved.vec11 = lshr <8 x i16> %26, splat (i16 4)
+  store <8 x i16> %interleaved.vec11, ptr %i.fr, align 16, !tbaa !133
+  %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.ft = icmp eq i64 %index.next, 128
   br i1 %i.ft, label %mlk_unpack_ciphertext768.exit.i.i, label %vector.body, !llvm.loop !2190
 
