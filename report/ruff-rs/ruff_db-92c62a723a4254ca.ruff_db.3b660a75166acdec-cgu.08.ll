@@ -205,7 +205,7 @@ bb.bc:                                            ; preds = %bb.ax, %bb.aw
   %.sroa.9.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 65
   %.sroa.9.sroa.4.0.insert.ext.i.i = zext nneg i8 %.sroa.0.0.i.i.i to i32
   %.sroa.9.sroa.4.0.insert.shift.i.i = shl nuw nsw i32 %.sroa.9.sroa.4.0.insert.ext.i.i, 16
-  %i.hb = and i32 %.sroa.5.sroa.0.0.isplat.i.i, 50397183
+  %i.hb = and i32 %.sroa.5.sroa.0.0.isplat.i.i, 50332419
   %.sroa.9.sroa.0.0.insert.insert.i.i = or disjoint i32 %i.hb, %.sroa.9.sroa.4.0.insert.shift.i.i
   store i32 %.sroa.9.sroa.0.0.insert.insert.i.i, ptr %.sroa.9.0..sroa_idx.i.i, align 1, !noalias !956
   br label %bb.az

@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %bb.t
 tcg_out_modrm.exit115:                            ; preds = %bb.u
   store i8 -124, ptr %i.cw, align 1
   %i.cy = mul nuw nsw i8 %i.cu, 9
-  %6 = add nuw nsw i8 %i.cy, -28
+  %6 = or disjoint i8 %i.cy, -28
   %i.cz = load ptr, ptr %i.cv, align 8            ; 2 uses
   %i.da = getelementptr inbounds nuw i8, ptr %i.cz, i64 1
   store ptr %i.da, ptr %i.cv, align 8
@@ -215,7 +215,7 @@ tcg_out_modrm.exit115:                            ; preds = %bb.u
 tcg_out_modrm.exit117:                            ; preds = %bb.u
   store i8 -124, ptr %i.cw, align 1
   %i.db = mul nuw nsw i8 %i.cu, 9
-  %7 = add nuw nsw i8 %i.db, -28
+  %7 = or disjoint i8 %i.db, -28
   %i.dc = load ptr, ptr %i.cv, align 8            ; 2 uses
   %i.dd = getelementptr inbounds nuw i8, ptr %i.dc, i64 1
   store ptr %i.dd, ptr %i.cv, align 8

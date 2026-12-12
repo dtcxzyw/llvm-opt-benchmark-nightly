@@ -205,7 +205,7 @@ bb.a:
   %i.b = zext nneg i32 %.val.i to i64
   %i.c = mul nsw i64 %i.b, -1065810590584100411
   %i.d = zext i32 %.val1.i to i64
-  %i.e = add nsw i64 %i.c, %i.d
+  %i.e = add nuw nsw i64 %i.c, %i.d
   %i.f = mul i64 %i.e, -1065810590584100411       ; 2 uses
   %i.g = tail call noundef i64 @llvm.fshl.i64(i64 %i.f, i64 %i.f, i64 26)
   ret i64 %i.g
