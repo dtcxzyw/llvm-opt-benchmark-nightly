@@ -205,7 +205,6 @@ _ZN8LightGBM16FeatureHistogram27CalculateSplittedLeafOutputILb1ELb1ELb1EEEdddddd
   %i.fy = tail call double @llvm.fabs.f64(double %i.fx)
   %i.fz = fsub double %i.fy, %i.e                 ; 2 uses
   %i.ga = fcmp ogt double %i.fz, 0.000000e+00
-  %.sroa.speculated.i.i103 = select i1 %i.ga, double %i.fz, double 0.000000e+00
   %i.gb = fcmp ogt double %i.fx, 0.000000e+00
   %i.gc = zext i1 %i.gb to i32
   %i.gd = fcmp olt double %i.fx, 0.000000e+00
@@ -215,6 +214,7 @@ _ZN8LightGBM16FeatureHistogram27CalculateSplittedLeafOutputILb1ELb1ELb1EEEdddddd
   %i.gg = fneg double %i.gf
   %i.gh = extractelement <2 x double> %i.fw, i64 1
   %i.gi = fadd double %i.g, %i.gh
+  %.sroa.speculated.i.i103 = select i1 %i.ga, double %i.fz, double 0.000000e+00
   %i.gj = insertelement <2 x double> poison, double %i.dg, i64 0
   %i.gk = insertelement <2 x double> %i.gj, double %.sroa.speculated.i.i103, i64 1
   %i.gl = insertelement <2 x double> poison, double %.0.i, i64 0

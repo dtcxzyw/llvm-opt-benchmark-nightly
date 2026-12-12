@@ -204,14 +204,14 @@ bb.ae:                                            ; preds = %bb.ad
   br label %bb.ag
 
 bb.af:                                            ; preds = %bb.ad
-  %8 = add i64 %i.ea, 1                           ; 2 uses
-  %9 = icmp eq i32 %.0221.lcssa, 0
-  %spec.select253 = select i1 %9, i64 %8, i64 %.0217.lcssa
+  %8 = icmp eq i32 %.0221.lcssa, 0
+  %9 = add i64 %i.ea, 1                           ; 2 uses
+  %spec.select253 = select i1 %8, i64 %9, i64 %.0217.lcssa
   br label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af, %bb.ae
   %.0243 = phi i32 [ %i.p, %bb.ae ], [ %.0221.lcssa, %bb.af ] ; 8 uses
-  %.0220 = phi i64 [ %i.fb, %bb.ae ], [ %8, %bb.af ]
+  %.0220 = phi i64 [ %i.fb, %bb.ae ], [ %9, %bb.af ]
   %.2219 = phi i64 [ %.0217.lcssa, %bb.ae ], [ %spec.select253, %bb.af ]
   %i.fc = icmp sgt i32 %.0243, -1
   br i1 %i.fc, label %bb.ah, label %bb.aj

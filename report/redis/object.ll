@@ -202,21 +202,21 @@ bb.j:                                             ; preds = %bb.h, %bb.i
   %i.fl = sub i64 %i.a, %i.fj                     ; 3 uses
   %i.fm = getelementptr inbounds nuw i8, ptr %i.b, i64 104
   store i64 %i.fl, ptr %i.fm, align 8, !tbaa !266
-  %0 = uitofp i64 %i.f to float
   %i.fn = icmp ugt i64 %i.a, %i.d
   %i.fo = sub nuw i64 %i.a, %i.d
-  %i.fp = uitofp i64 %i.fo to float
-  %.0 = select i1 %i.fn, float %i.fp, float 1.000000e+00
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 128
-  %2 = uitofp i64 %i.a to float
+  %0 = getelementptr inbounds nuw i8, ptr %i.b, i64 128
+  %i.fp = uitofp i64 %i.a to float
+  %1 = uitofp i64 %i.f to float
+  %2 = uitofp i64 %i.fo to float
+  %.0 = select i1 %i.fn, float %2, float 1.000000e+00
   %i.fq = uitofp i64 %i.fl to float
   %i.fr = insertelement <2 x float> poison, float %i.fq, i64 0
-  %i.fs = insertelement <2 x float> %i.fr, float %2, i64 1
+  %i.fs = insertelement <2 x float> %i.fr, float %i.fp, i64 1
   %i.ft = fmul nnan <2 x float> %i.fs, splat (float 1.000000e+02)
   %i.fu = insertelement <2 x float> poison, float %.0, i64 0
-  %i.fv = insertelement <2 x float> %i.fu, float %0, i64 1
+  %i.fv = insertelement <2 x float> %i.fu, float %1, i64 1
   %i.fw = fdiv <2 x float> %i.ft, %i.fv
-  store <2 x float> %i.fw, ptr %1, align 8, !tbaa !402
+  store <2 x float> %i.fw, ptr %0, align 8, !tbaa !402
   %i.fx = getelementptr inbounds nuw i8, ptr %i.b, i64 112
   %i.fy = load i64, ptr %i.fx, align 8, !tbaa !256 ; 2 uses
   %.not126 = icmp eq i64 %i.fy, 0

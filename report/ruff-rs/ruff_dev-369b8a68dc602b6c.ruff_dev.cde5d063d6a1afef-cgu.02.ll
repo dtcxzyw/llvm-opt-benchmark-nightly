@@ -202,7 +202,7 @@ bb.a:
   %i.o = alloca [24 x i8], align 8                ; 13 uses
   %i.p = alloca [24 x i8], align 8                ; 4 uses
   %i.q = alloca [24 x i8], align 8                ; 5 uses
-  %i.r = alloca [64 x i8], align 8                ; 10 uses
+  %i.r = alloca [64 x i8], align 8                ; 11 uses
   %i.s = alloca [24 x i8], align 8                ; 13 uses
   %i.t = alloca [24 x i8], align 8                ; 15 uses
   %i.u = alloca [24 x i8], align 8                ; 9 uses
@@ -544,6 +544,7 @@ bb.ad:                                            ; preds = %bb.aa, %bb.z
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 32
   %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 40
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 48
+  %.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 56
   %.sroa.4.0..sroa_idx.i53.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   %.sroa.5.0..sroa_idx.i54.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 16
   %.sroa.49.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8
@@ -865,8 +866,6 @@ bb.bb:                                            ; preds = %bb.ba
   %i.hx = getelementptr inbounds nuw i8, ptr %.sroa.06.0118, i64 120
   %i.hy = load i64, ptr %i.hx, align 8, !alias.scope !1040, !noundef !8
   %i.hz = getelementptr inbounds nuw [40 x i8], ptr %i.er, i64 %i.es
-  %3 = insertelement <2 x ptr> poison, ptr %i.er, i64 0
-  %4 = insertelement <2 x ptr> %3, ptr %i.hz, i64 1
   br label %bb.bc
 
 .loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VechEECshFZivb7RUAJ_8ruff_dev.exit.i186.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VechEECshFZivb7RUAJ_8ruff_dev.exit.i87.i.i, %bb.ba, %bb.az, %bb.ay, %bb.ax, %bb.aw, %bb.av, %bb.at, %bb.as, %bb.ap, %bb.ao, %bb.am, %bb.ak, %bb.aj, %bb.ah, %.noexc63, %.invoke.i
@@ -893,7 +892,8 @@ bb.bc:                                            ; preds = %_RINvNtCs4NRVxsYgnA
   store i64 1, ptr %i.dx, align 8, !alias.scope !1057, !noalias !1055
   store ptr %..i.i, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !1057, !noalias !1055
   store i64 7, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !alias.scope !1057, !noalias !1055
-  store <2 x ptr> %4, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !alias.scope !1057, !noalias !1055
+  store ptr %i.er, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !alias.scope !1057, !noalias !1055
+  store ptr %i.hz, ptr %.sroa.7.0..sroa_idx.i.i, align 8, !alias.scope !1057, !noalias !1055
   store i64 1, ptr %i.r, align 8, !alias.scope !1058, !noalias !1055
   store ptr %i.hs, ptr %.sroa.4.0..sroa_idx.i53.i.i, align 8, !alias.scope !1058, !noalias !1055
   store i64 %i.hu, ptr %.sroa.5.0..sroa_idx.i54.i.i, align 8, !alias.scope !1058, !noalias !1055

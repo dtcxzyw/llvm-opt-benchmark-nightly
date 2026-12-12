@@ -204,13 +204,13 @@ bb.a:
   tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(936) %0, i1 noundef zeroext %1, i16 noundef zeroext %2)
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %i.a, ptr %i.d, align 8, !tbaa !271
-  %3 = select i1 %1, i16 %2, i16 0
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
-  %i.e = load <2 x i16>, ptr %4, align 4, !tbaa !262
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
+  %4 = select i1 %1, i16 %2, i16 0
+  %i.e = load <2 x i16>, ptr %3, align 4, !tbaa !262
   %i.f = insertelement <2 x i16> poison, i16 %2, i64 0
-  %i.g = insertelement <2 x i16> %i.f, i16 %3, i64 1
+  %i.g = insertelement <2 x i16> %i.f, i16 %4, i64 1
   %i.h = add <2 x i16> %i.e, %i.g
-  store <2 x i16> %i.h, ptr %4, align 4, !tbaa !262
+  store <2 x i16> %i.h, ptr %3, align 4, !tbaa !262
   ret void
 }
 

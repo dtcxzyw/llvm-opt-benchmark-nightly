@@ -204,9 +204,6 @@ lean_dec.exit159:                                 ; preds = %lean_nat_lt.exit, %
   %i.n = getelementptr inbounds nuw i8, ptr %11, i64 16
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !15   ; 5 uses
   %i.p = getelementptr inbounds nuw i8, ptr %11, i64 72
-  %17 = load i8, ptr %i.p, align 8, !tbaa !21
-  %18 = getelementptr inbounds nuw i8, ptr %11, i64 73
-  %19 = load i8, ptr %18, align 1, !tbaa !21
   %i.q = getelementptr inbounds nuw i8, ptr %11, i64 24
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !15   ; 5 uses
   %i.s = getelementptr inbounds nuw i8, ptr %11, i64 32
@@ -215,10 +212,13 @@ lean_dec.exit159:                                 ; preds = %lean_nat_lt.exit, %
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !15   ; 5 uses
   %i.w = getelementptr inbounds nuw i8, ptr %11, i64 48
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !15   ; 5 uses
-  %20 = getelementptr inbounds nuw i8, ptr %11, i64 74
+  %17 = load <8 x i8>, ptr %i.p, align 8, !tbaa !21
   %i.y = getelementptr inbounds nuw i8, ptr %11, i64 56
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !15   ; 5 uses
-  %21 = load <8 x i8>, ptr %20, align 2, !tbaa !21
+  %18 = getelementptr inbounds nuw i8, ptr %11, i64 80
+  %19 = load i8, ptr %18, align 8, !tbaa !21
+  %20 = getelementptr inbounds nuw i8, ptr %11, i64 81
+  %21 = load i8, ptr %20, align 1, !tbaa !21
   %i.aa = getelementptr inbounds nuw i8, ptr %11, i64 82
   %i.ab = load i8, ptr %i.aa, align 2, !tbaa !21
   %i.ac = getelementptr inbounds nuw i8, ptr %11, i64 64
@@ -254,7 +254,8 @@ bb.j:                                             ; preds = %bb.i
 
 lean_dec.exit:                                    ; preds = %bb.j, %bb.i, %bb.h, %lean_nat_eq.exit
   %.in = phi i1 [ %i.ah, %lean_nat_eq.exit ], [ %i.ai, %bb.h ], [ %i.ai, %bb.i ], [ %i.ai, %bb.j ]
-  %. = select i1 %.in, i8 %19, i8 0
+  %22 = insertelement <8 x i1> <i1 true, i1 poison, i1 true, i1 true, i1 true, i1 true, i1 true, i1 true>, i1 %.in, i64 1
+  %23 = select <8 x i1> %22, <8 x i8> %17, <8 x i8> <i8 poison, i8 0, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison>
   %.val.i.i = load i32, ptr %i.ad, align 4, !tbaa !11 ; 3 uses
   %i.am = icmp sgt i32 %.val.i.i, 0
   br i1 %i.am, label %bb.k, label %bb.l, !prof !16
@@ -436,7 +437,7 @@ bb.an:                                            ; preds = %bb.am
 
 lean_inc.exit:                                    ; preds = %bb.an, %bb.am, %bb.al, %lean_inc.exit165
   tail call void @lean_inc_heartbeat() #10
-  %i.bw = tail call noalias ptr @mi_malloc_small(i64 noundef 88) #10 ; 28 uses
+  %i.bw = tail call noalias ptr @mi_malloc_small(i64 noundef 88) #10 ; 27 uses
   %i.bx = icmp eq ptr %i.bw, null
   br i1 %i.bx, label %bb.ao, label %lean_alloc_ctor.exit
 
@@ -446,7 +447,7 @@ bb.ao:                                            ; preds = %lean_inc.exit
 
 lean_alloc_ctor.exit:                             ; preds = %lean_inc.exit
   %i.by = getelementptr inbounds nuw i8, ptr %i.bw, i64 4
-  %i.bz = getelementptr inbounds nuw i8, ptr %i.bw, i64 80
+  %i.bz = getelementptr inbounds nuw i8, ptr %i.bw, i64 80 ; 2 uses
   store i64 0, ptr %i.bz, align 8, !tbaa !13
   store i32 1, ptr %i.bw, align 8, !tbaa !11
   store i32 524376, ptr %i.by, align 4
@@ -467,11 +468,10 @@ lean_alloc_ctor.exit:                             ; preds = %lean_inc.exit
   %i.ch = getelementptr inbounds nuw i8, ptr %i.bw, i64 64
   store ptr %i.ad, ptr %i.ch, align 8, !tbaa !15
   %i.ci = getelementptr inbounds nuw i8, ptr %i.bw, i64 72
-  store i8 %17, ptr %i.ci, align 8, !tbaa !21
-  %22 = getelementptr inbounds nuw i8, ptr %i.bw, i64 73
-  store i8 %., ptr %22, align 1, !tbaa !21
-  %i.cj = getelementptr inbounds nuw i8, ptr %i.bw, i64 74
-  store <8 x i8> %21, ptr %i.cj, align 2, !tbaa !21
+  store <8 x i8> %23, ptr %i.ci, align 8, !tbaa !21
+  store i8 %19, ptr %i.bz, align 8, !tbaa !21
+  %i.cj = getelementptr inbounds nuw i8, ptr %i.bw, i64 81
+  store i8 %21, ptr %i.cj, align 1, !tbaa !21
   %i.ck = getelementptr inbounds nuw i8, ptr %i.bw, i64 82
   store i8 %i.ab, ptr %i.ck, align 2, !tbaa !21
   %i.cl = tail call ptr @l_List_foldlM___at___00__private_Lean_Elab_App_0__Lean_Elab_Term_elabAppFnResolutions_spec__1(ptr noundef %0, ptr noundef %5, i8 noundef zeroext %10, ptr noundef %2, ptr noundef %3, ptr noundef %4, i8 noundef zeroext %6, i8 noundef zeroext %7, i8 noundef zeroext %.0141, ptr noundef %9, ptr noundef %1, ptr noundef nonnull %i.bw, ptr noundef %12, ptr noundef %13, ptr noundef %14, ptr noundef %15, ptr noundef %16)

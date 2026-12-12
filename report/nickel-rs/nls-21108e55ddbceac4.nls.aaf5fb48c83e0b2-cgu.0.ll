@@ -205,7 +205,7 @@ bb.a:
   %i.g = alloca [16 x i8], align 4                ; 6 uses
   %i.h = alloca [16 x i8], align 4                ; 6 uses
   %i.i = alloca [16 x i8], align 4                ; 7 uses
-  %i.j = alloca [24 x i8], align 8                ; 6 uses
+  %i.j = alloca [24 x i8], align 8                ; 5 uses
   %i.k = alloca [16 x i8], align 4                ; 6 uses
   %i.l = alloca [32 x i8], align 8                ; 8 uses
   %.sroa.7177 = alloca [12 x i8], align 4         ; 3 uses
@@ -553,7 +553,8 @@ bb.v:                                             ; preds = %bb.f
   %i.cx = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   %i.cy = getelementptr inbounds nuw i8, ptr %i.l, i64 24
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  %.sroa.5.0..sroa_idx.i.i64 = getelementptr inbounds nuw i8, ptr %i.j, i64 16
+  %5 = insertelement <2 x ptr> poison, ptr %3, i64 0
+  %6 = insertelement <2 x ptr> %5, ptr %.sroa.0.0, i64 1
   br label %bb.w
 
 bb.w:                                             ; preds = %.lr.ph, %.backedge287
@@ -623,8 +624,7 @@ bb.z:                                             ; preds = %.lr.ph421
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k), !noalias !20177
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !20177
   store ptr %2, ptr %i.j, align 8, !noalias !20177
-  store ptr %3, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !20177
-  store ptr %.sroa.0.0, ptr %.sroa.5.0..sroa_idx.i.i64, align 8, !noalias !20177
+  store <2 x ptr> %6, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !20177
   call fastcc void @"_ZN106_$LT$core..iter..adapters..chain..Chain$LT$A$C$B$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$8try_fold17h4f9afcbe5dbba1aaE"(ptr noalias noundef align 4 captures(address) dereferenceable(16) %i.k, ptr noalias noundef align 8 dereferenceable(32) %i.l, ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.j), !noalias !20180, !inline_history !20019
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !20177
   %i.dq = load i32, ptr %i.k, align 4, !range !82, !noalias !20177, !noundef !54 ; 2 uses
