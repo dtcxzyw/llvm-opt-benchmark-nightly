@@ -205,12 +205,12 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.h = mul nsw i64 %i.g, 24
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.j = tail call ptr @SDL_AllocateRenderVertices(ptr noundef nonnull %0, i64 noundef %i.h, i64 noundef 0, ptr noundef nonnull %i.i) #10 ; 3 uses
-  %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %.sroa.14.0.copyload = load float, ptr %.sroa.14.0..sroa_idx, align 4
   %.not41 = icmp ne ptr %i.j, null                ; 2 uses
   br i1 %.not41, label %bb.d, label %.loopexit
 
 bb.d:                                             ; preds = %bb.c
+  %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %.sroa.14.0.copyload = load float, ptr %.sroa.14.0..sroa_idx, align 4
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.l = load float, ptr %i.k, align 8            ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 28
@@ -228,13 +228,17 @@ bb.d:                                             ; preds = %bb.c
   %i.p = fmul float %i.l, %.sroa.10.0.copyload    ; 2 uses
   %i.q = fmul float %i.l, %.sroa.0.0.copyload     ; 2 uses
   %.sroa.0.0 = select i1 %i.f, float %i.p, float %i.q
-  %.sroa.10.0 = select i1 %i.f, float %i.q, float %i.p
+  %4 = insertelement <2 x i1> <i1 poison, i1 true>, i1 %i.f, i64 0
+  %5 = insertelement <2 x float> poison, float %i.q, i64 0
+  %6 = insertelement <2 x float> %5, float %.sroa.14.0.copyload, i64 1
+  %7 = insertelement <2 x float> poison, float %i.p, i64 0
+  %8 = select <2 x i1> %4, <2 x float> %6, <2 x float> %7
   %i.r = fmul float %i.l, %.sroa.8.0.copyload
   %wide.trip.count = zext nneg i32 %3 to i64      ; 2 uses
   %i.s = insertelement <4 x float> poison, float %.sroa.0.0, i64 0
   %i.t = insertelement <4 x float> %i.s, float %i.r, i64 1
-  %4 = insertelement <4 x float> %i.t, float %.sroa.10.0, i64 2
-  %5 = insertelement <4 x float> %4, float %.sroa.14.0.copyload, i64 3 ; 3 uses
+  %9 = shufflevector <2 x float> %8, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %10 = shufflevector <4 x float> %i.t, <4 x float> %9, <4 x i32> <i32 0, i32 1, i32 4, i32 5> ; 3 uses
   %xtraiter = and i64 %wide.trip.count, 1
   %i.u = icmp eq i32 %3, 1
   br i1 %i.u, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
@@ -257,7 +261,7 @@ bb.d:                                             ; preds = %bb.c
   %i.ab = getelementptr inbounds nuw i8, ptr %.03742, i64 4
   store float %i.aa, ptr %i.ab, align 4
   %i.ac = getelementptr inbounds nuw i8, ptr %.03742, i64 8
-  store <4 x float> %5, ptr %i.ac, align 4
+  store <4 x float> %10, ptr %i.ac, align 4
   %i.ad = getelementptr inbounds nuw i8, ptr %.03742, i64 24
   %i.ae = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
@@ -270,7 +274,7 @@ bb.d:                                             ; preds = %bb.c
   %i.al = getelementptr inbounds nuw i8, ptr %.03742, i64 28
   store float %i.ak, ptr %i.al, align 4
   %i.am = getelementptr inbounds nuw i8, ptr %.03742, i64 32
-  store <4 x float> %5, ptr %i.am, align 4
+  store <4 x float> %10, ptr %i.am, align 4
   %i.an = getelementptr inbounds nuw i8, ptr %.03742, i64 48 ; 2 uses
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
@@ -296,7 +300,7 @@ bb.d:                                             ; preds = %bb.c
   %i.au = getelementptr inbounds nuw i8, ptr %.03742.epil.init, i64 4
   store float %i.at, ptr %i.au, align 4
   %i.av = getelementptr inbounds nuw i8, ptr %.03742.epil.init, i64 8
-  store <4 x float> %5, ptr %i.av, align 4
+  store <4 x float> %10, ptr %i.av, align 4
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.lr.ph.epil.preheader, %.loopexit.loopexit.unr-lcssa, %bb.d, %bb.c
@@ -324,12 +328,12 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.h = mul nsw i64 %i.g, 24
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.j = tail call ptr @SDL_AllocateRenderVertices(ptr noundef nonnull %0, i64 noundef %i.h, i64 noundef 0, ptr noundef nonnull %i.i) #10 ; 7 uses
-  %.sroa.15.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %.sroa.15.0.copyload = load float, ptr %.sroa.15.0..sroa_idx, align 4 ; 2 uses
   %.not72 = icmp ne ptr %i.j, null                ; 2 uses
   br i1 %.not72, label %bb.d, label %.loopexit
 
 bb.d:                                             ; preds = %bb.c
+  %.sroa.15.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %.sroa.15.0.copyload = load float, ptr %.sroa.15.0..sroa_idx, align 4 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.l = load float, ptr %i.k, align 8            ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 28
@@ -339,10 +343,14 @@ bb.d:                                             ; preds = %bb.c
   %.sroa.9.0.copyload = load float, ptr %.sroa.9.0..sroa_idx, align 8
   %.sroa.0.0.copyload = load float, ptr %i.m, align 4
   %i.n = fmul float %i.l, %.sroa.0.0.copyload     ; 2 uses
-  %i.o = fmul float %i.l, %.sroa.9.0.copyload     ; 2 uses
-  %i.p = fmul float %i.l, %.sroa.11.0.copyload    ; 2 uses
-  %.sroa.0.0 = select i1 %i.f, float %i.p, float %i.n ; 2 uses
-  %.sroa.11.0 = select i1 %i.f, float %i.n, float %i.p ; 2 uses
+  %i.o = fmul float %i.l, %.sroa.11.0.copyload    ; 2 uses
+  %i.p = fmul float %i.l, %.sroa.9.0.copyload     ; 2 uses
+  %.sroa.0.0 = select i1 %i.f, float %i.o, float %i.n ; 2 uses
+  %4 = insertelement <2 x i1> <i1 poison, i1 true>, i1 %i.f, i64 0
+  %5 = insertelement <2 x float> poison, float %i.n, i64 0
+  %6 = insertelement <2 x float> %5, float %.sroa.15.0.copyload, i64 1
+  %7 = insertelement <2 x float> poison, float %i.o, i64 0
+  %8 = select <2 x i1> %4, <2 x float> %6, <2 x float> %7 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 16
   store i64 %i.g, ptr %i.q, align 8
   %i.r = load <2 x float>, ptr %2, align 4
@@ -351,9 +359,10 @@ bb.d:                                             ; preds = %bb.c
   %i.t = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   store float %.sroa.0.0, ptr %i.t, align 4
   %.sroa.9.0..sroa_idx17 = getelementptr inbounds nuw i8, ptr %i.j, i64 12
-  store float %i.o, ptr %.sroa.9.0..sroa_idx17, align 4
+  store float %i.p, ptr %.sroa.9.0..sroa_idx17, align 4
   %.sroa.11.0..sroa_idx21 = getelementptr inbounds nuw i8, ptr %i.j, i64 16
-  store float %.sroa.11.0, ptr %.sroa.11.0..sroa_idx21, align 4
+  %9 = extractelement <2 x float> %8, i64 0
+  store float %9, ptr %.sroa.11.0..sroa_idx21, align 4
   %.sroa.15.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %i.j, i64 20
   store float %.sroa.15.0.copyload, ptr %.sroa.15.0..sroa_idx26, align 4
   %i.u = icmp sgt i32 %3, 1
@@ -362,9 +371,9 @@ bb.d:                                             ; preds = %bb.c
 .lr.ph.preheader:                                 ; preds = %bb.d
   %wide.trip.count = zext nneg i32 %3 to i64
   %i.v = insertelement <4 x float> poison, float %.sroa.0.0, i64 0
-  %i.w = insertelement <4 x float> %i.v, float %i.o, i64 1
-  %4 = insertelement <4 x float> %i.w, float %.sroa.11.0, i64 2
-  %5 = insertelement <4 x float> %4, float %.sroa.15.0.copyload, i64 3
+  %i.w = insertelement <4 x float> %i.v, float %i.p, i64 1
+  %10 = shufflevector <2 x float> %8, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %11 = shufflevector <4 x float> %i.w, <4 x float> %10, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
@@ -386,7 +395,7 @@ bb.d:                                             ; preds = %bb.c
   %i.aj = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ai, <2 x float> splat (float 2.500000e-01), <2 x float> %i.aa) ; 2 uses
   store <2 x float> %i.aj, ptr %.068, align 4
   %i.ak = getelementptr inbounds nuw i8, ptr %.pn73, i64 32
-  store <4 x float> %5, ptr %i.ak, align 4
+  store <4 x float> %11, ptr %i.ak, align 4
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !24

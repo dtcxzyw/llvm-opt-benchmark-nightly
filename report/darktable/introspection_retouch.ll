@@ -205,7 +205,7 @@ bb.ag:                                            ; preds = %bb.af
 
 bb.ah:                                            ; preds = %dt_ioppr_lab_to_rgb_matrix.exit.i, %.lr.ph.i
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %dt_ioppr_lab_to_rgb_matrix.exit.i ] ; 2 uses
-  %i.fi = getelementptr inbounds nuw [4 x i8], ptr %i.x, i64 %indvars.iv.i ; 15 uses
+  %i.fi = getelementptr inbounds nuw [4 x i8], ptr %i.x, i64 %indvars.iv.i ; 16 uses
   br i1 %.not.i, label %bb.aj, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
@@ -328,7 +328,7 @@ bb.aw:                                            ; preds = %bb.av
   %storemerge.i = phi float [ %i.hu, %bb.aw ], [ 0.000000e+00, %bb.av ] ; 2 uses
   store float %storemerge.i, ptr %i.fi, align 16, !tbaa !12
   %i.hv = fmul reassoc nsz arcp contract afn float %storemerge.i, 8.620690e-03
-  %i.hw = fadd reassoc nsz arcp contract afn float %i.hv, f0x3E0D3DCB ; 7 uses
+  %i.hw = fadd reassoc nsz arcp contract afn float %i.hv, f0x3E0D3DCB ; 8 uses
   %i.hx = fcmp reassoc nsz arcp contract afn ogt float %i.hw, f0x3E53DCB1
   %i.hy = fmul reassoc nsz arcp contract afn float %i.hw, %i.hw
   %i.hz = fmul reassoc nsz arcp contract afn float %i.hy, %i.hw
@@ -422,17 +422,19 @@ bb.az:                                            ; preds = %bb.ax
 
 bb.ba:                                            ; preds = %.critedge.i
   %i.kq = getelementptr inbounds nuw i8, ptr %i.fi, i64 4
-  %7 = load <2 x float>, ptr %i.kq, align 4, !tbaa !12
-  %8 = fmul reassoc nsz arcp contract afn <2 x float> %7, <float 2.000000e-03, float 5.000000e-03> ; 2 uses
-  %9 = insertelement <2 x float> poison, float %i.hw, i64 0
-  %10 = shufflevector <2 x float> %9, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
-  %11 = fadd reassoc nsz arcp contract afn <2 x float> %10, %8
-  %12 = fsub reassoc nsz arcp contract afn <2 x float> %10, %8
-  %13 = shufflevector <2 x float> %11, <2 x float> %12, <2 x i32> <i32 0, i32 3> ; 5 uses
-  %i.kr = fcmp reassoc nsz arcp contract afn ogt <2 x float> %13, splat (float f0x3E53DCB1)
-  %i.ks = fmul reassoc nsz arcp contract afn <2 x float> %13, %13
-  %i.kt = fmul reassoc nsz arcp contract afn <2 x float> %i.ks, %13
-  %i.ku = fmul reassoc nsz arcp contract afn <2 x float> %13, splat (float f0x3E038026)
+  %7 = getelementptr inbounds nuw i8, ptr %i.fi, i64 8
+  %8 = load float, ptr %i.kq, align 4, !tbaa !12
+  %9 = load float, ptr %7, align 8, !tbaa !12
+  %10 = fmul reassoc nsz arcp contract afn float %8, 2.000000e-03
+  %11 = fmul reassoc nsz arcp contract afn float %9, 5.000000e-03
+  %12 = fadd reassoc nsz arcp contract afn float %10, %i.hw
+  %13 = fsub reassoc nsz arcp contract afn float %i.hw, %11
+  %14 = insertelement <2 x float> poison, float %12, i64 0
+  %15 = insertelement <2 x float> %14, float %13, i64 1 ; 5 uses
+  %i.kr = fcmp reassoc nsz arcp contract afn ogt <2 x float> %15, splat (float f0x3E53DCB1)
+  %i.ks = fmul reassoc nsz arcp contract afn <2 x float> %15, %15
+  %i.kt = fmul reassoc nsz arcp contract afn <2 x float> %i.ks, %15
+  %i.ku = fmul reassoc nsz arcp contract afn <2 x float> %15, splat (float f0x3E038026)
   %i.kv = fadd reassoc nsz arcp contract afn <2 x float> %i.ku, splat (float f0xBC911AA6)
   %i.kw = select <2 x i1> %i.kr, <2 x float> %i.kt, <2 x float> %i.kv ; 2 uses
   %i.kx = shufflevector <2 x float> %i.kw, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>

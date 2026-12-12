@@ -205,7 +205,7 @@ bb.fn:                                            ; preds = %_ZL12delaunayHullP9
   br label %.lr.ph516.i
 
 ._crit_edge517.i:                                 ; preds = %bb.fs
-  %i.bqw = fcmp ugt float %.4222.i, %4
+  %i.bqw = fcmp ugt float %18, %4
   %i.bqx = icmp ne i32 %.4.i321, -1
   %or.cond.not.i = select i1 %i.bqw, i1 %i.bqx, i1 false
   br i1 %or.cond.not.i, label %bb.ft, label %.critedgethread-pre-split.i.loopexit.split.loop.exit913
@@ -213,9 +213,8 @@ bb.fn:                                            ; preds = %_ZL12delaunayHullP9
 .lr.ph516.i:                                      ; preds = %.lr.ph516.i.preheader, %bb.fs
   %indvars.iv601.i = phi i64 [ %indvars.iv.next602.i, %bb.fs ], [ 0, %.lr.ph516.i.preheader ] ; 3 uses
   %.0217514.i = phi i32 [ %.4.i321, %bb.fs ], [ -1, %.lr.ph516.i.preheader ] ; 3 uses
-  %.0218513.i = phi float [ %.4222.i, %bb.fs ], [ 0.000000e+00, %.lr.ph516.i.preheader ] ; 4 uses
-  %.sroa.6.0511.i = phi float [ %.sroa.6.2.i, %bb.fs ], [ 0.000000e+00, %.lr.ph516.i.preheader ] ; 3 uses
-  %8 = phi <2 x float> [ %10, %bb.fs ], [ zeroinitializer, %.lr.ph516.i.preheader ] ; 3 uses
+  %.sroa.6.0511.i = phi float [ %18, %bb.fs ], [ 0.000000e+00, %.lr.ph516.i.preheader ]
+  %8 = phi <4 x float> [ %17, %bb.fs ], [ zeroinitializer, %.lr.ph516.i.preheader ] ; 3 uses
   %.idx702.i = shl nuw nsw i64 %indvars.iv601.i, 4
   %i.bqy = getelementptr inbounds nuw i8, ptr %.sroa.32.11, i64 %.idx702.i ; 4 uses
   %i.bqz = getelementptr inbounds nuw i8, ptr %i.bqy, i64 12
@@ -230,7 +229,6 @@ bb.fo:                                            ; preds = %.lr.ph516.i
   %i.bre = load i32, ptr %i.brd, align 4, !tbaa !68
   %i.brf = sitofp i32 %i.bre to float
   %i.brg = load float, ptr %i.et, align 8, !tbaa !144
-  %9 = fmul float %i.brg, %i.brf                  ; 2 uses
   %i.brh = getelementptr inbounds nuw i8, ptr %i.bqy, i64 8
   %i.bri = load i32, ptr %i.brh, align 4, !tbaa !68
   %i.brj = mul i32 %i.brc, 45891
@@ -248,6 +246,7 @@ bb.fo:                                            ; preds = %.lr.ph516.i
   %i.brv = call nnan <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.bru, <2 x float> splat (float 2.000000e+00), <2 x float> splat (float -1.000000e+00))
   %i.brw = fmul <2 x float> %i.bgr, %i.brv
   %i.brx = fmul <2 x float> %i.brw, splat (float 1.000000e-01)
+  %9 = fmul float %i.brg, %i.brf                  ; 2 uses
   %i.bry = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.bro, <2 x float> %i.fj, <2 x float> %i.brx) ; 2 uses
   br i1 %i.bqr, label %bb.fs, label %bb.fp
 
@@ -357,9 +356,15 @@ _ZL9distPtTriPKfS0_S0_S0_.exit.i.i:               ; preds = %bb.fq, %.lr.ph.i320
 _ZL13distToTriMeshPKfS0_iPKii.exit.i:             ; preds = %_ZL9distPtTriPKfS0_S0_S0_.exit.i.i, %bb.fp
   %.021.lcssa.i.i = phi float [ f0x7F7FFFFF, %bb.fp ], [ %.1.i325.i, %_ZL9distPtTriPKfS0_S0_S0_.exit.i.i ] ; 2 uses
   %i.bvb = fcmp oeq float %.021.lcssa.i.i, f0x7F7FFFFF
-  %..021.i.i = select i1 %i.bvb, float -1.000000e+00, float %.021.lcssa.i.i ; 3 uses
-  %i.bvc = fcmp uge float %..021.i.i, 0.000000e+00
-  %i.bvd = fcmp ogt float %..021.i.i, %.0218513.i
+  %10 = insertelement <4 x i1> <i1 poison, i1 true, i1 true, i1 true>, i1 %i.bvb, i64 0
+  %11 = insertelement <4 x float> <float -1.000000e+00, float poison, float poison, float poison>, float %9, i64 1
+  %12 = shufflevector <2 x float> %i.bry, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %13 = shufflevector <4 x float> %11, <4 x float> %12, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %14 = insertelement <4 x float> poison, float %.021.lcssa.i.i, i64 0
+  %15 = select <4 x i1> %10, <4 x float> %13, <4 x float> %14 ; 2 uses
+  %16 = extractelement <4 x float> %15, i64 0     ; 2 uses
+  %i.bvc = fcmp uge float %16, 0.000000e+00
+  %i.bvd = fcmp ogt float %16, %.sroa.6.0511.i
   %or.cond.i332 = select i1 %i.bvc, i1 %i.bvd, i1 false
   br i1 %or.cond.i332, label %bb.fr, label %bb.fs
 
@@ -367,10 +372,9 @@ bb.fr:                                            ; preds = %_ZL13distToTriMeshP
   br label %bb.fs
 
 bb.fs:                                            ; preds = %bb.fr, %_ZL13distToTriMeshPKfS0_iPKii.exit.i, %bb.fo, %.lr.ph516.i
-  %.sroa.6.2.i = phi float [ %.sroa.6.0511.i, %.lr.ph516.i ], [ %.sroa.6.0511.i, %bb.fo ], [ %9, %bb.fr ], [ %.sroa.6.0511.i, %_ZL13distToTriMeshPKfS0_iPKii.exit.i ] ; 2 uses
-  %.4222.i = phi float [ %.0218513.i, %.lr.ph516.i ], [ %.0218513.i, %bb.fo ], [ %..021.i.i, %bb.fr ], [ %.0218513.i, %_ZL13distToTriMeshPKfS0_iPKii.exit.i ] ; 2 uses
   %.4.i321 = phi i32 [ %.0217514.i, %.lr.ph516.i ], [ %.0217514.i, %bb.fo ], [ %i.brc, %bb.fr ], [ %.0217514.i, %_ZL13distToTriMeshPKfS0_iPKii.exit.i ] ; 3 uses
-  %10 = phi <2 x float> [ %8, %.lr.ph516.i ], [ %8, %bb.fo ], [ %i.bry, %bb.fr ], [ %8, %_ZL13distToTriMeshPKfS0_iPKii.exit.i ] ; 3 uses
+  %17 = phi <4 x float> [ %8, %.lr.ph516.i ], [ %8, %bb.fo ], [ %15, %bb.fr ], [ %8, %_ZL13distToTriMeshPKfS0_iPKii.exit.i ] ; 5 uses
+  %18 = extractelement <4 x float> %17, i64 0     ; 2 uses
   %indvars.iv.next602.i = add nuw nsw i64 %indvars.iv601.i, 1 ; 2 uses
   %exitcond605.not.i = icmp eq i64 %indvars.iv.next602.i, %wide.trip.count604.i
   br i1 %exitcond605.not.i, label %._crit_edge517.i, label %.lr.ph516.i
@@ -383,12 +387,13 @@ bb.ft:                                            ; preds = %._crit_edge517.i
   store i32 1, ptr %i.bvh, align 4, !tbaa !68
   %.idx868 = mul nsw i64 %indvars.iv650, 12
   %i.bvi = getelementptr inbounds i8, ptr %i.g, i64 %.idx868 ; 3 uses
-  %i.bvj = extractelement <2 x float> %10, i64 0
+  %i.bvj = extractelement <4 x float> %17, i64 2
   store float %i.bvj, ptr %i.bvi, align 4, !tbaa !62
   %i.bvk = getelementptr inbounds nuw i8, ptr %i.bvi, i64 4
-  store float %.sroa.6.2.i, ptr %i.bvk, align 4, !tbaa !62
+  %19 = extractelement <4 x float> %17, i64 1
+  store float %19, ptr %i.bvk, align 4, !tbaa !62
   %i.bvl = getelementptr inbounds nuw i8, ptr %i.bvi, i64 8
-  %i.bvm = extractelement <2 x float> %10, i64 1
+  %i.bvm = extractelement <4 x float> %17, i64 3
   store float %i.bvm, ptr %i.bvl, align 4, !tbaa !62
   %indvars.iv.next651 = add nsw i64 %indvars.iv650, 1 ; 4 uses
   %indvars = trunc i64 %indvars.iv.next651 to i32 ; 4 uses

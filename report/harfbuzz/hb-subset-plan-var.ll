@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca i32, align 4                      ; 10 uses
   %i.b = alloca i32, align 4                      ; 8 uses
   %i.c = alloca i32, align 4                      ; 10 uses
-  %2 = alloca %struct.TripleDistances, align 16   ; 4 uses
+  %2 = alloca %struct.TripleDistances, align 8    ; 5 uses
   %3 = alloca %struct.Triple, align 16            ; 5 uses
   %i.d = alloca i32, align 4                      ; 4 uses
   %4 = alloca %struct.Triple, align 16            ; 5 uses
@@ -497,6 +497,7 @@ _ZNK9hb_iter_tI13hb_zip_iter_tI14hb_iota_iter_tIjjE10hb_array_tIKN2OT10AxisRecor
   %i.de = load i32, ptr @_hb_NullPool, align 16   ; 3 uses
   %i.df = getelementptr inbounds nuw i8, ptr %1, i64 2712
   %i.dg = getelementptr inbounds nuw i8, ptr %1, i64 2416
+  %8 = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.dh = getelementptr inbounds nuw i8, ptr %1, i64 2304
   %i.di = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.dj = getelementptr inbounds nuw i8, ptr %1, i64 93
@@ -728,20 +729,20 @@ bb.aa:                                            ; preds = %_ZNK12hb_hashmap_tI
   %i.hd = load <2 x i32>, ptr %i.gx, align 1, !tbaa !64
   %i.he = call <2 x i32> @llvm.bswap.v2i32(<2 x i32> %i.hd)
   %i.hf = sitofp <2 x i32> %i.he to <2 x float>
-  %i.hg = fmul nnan <2 x float> %i.hf, splat (float f0x37800000) ; 4 uses
-  %i.hh = extractelement <2 x float> %i.hg, i64 0 ; 4 uses
+  %i.hg = fmul nnan <2 x float> %i.hf, splat (float f0x37800000) ; 2 uses
+  %i.hh = extractelement <2 x float> %i.hg, i64 0 ; 5 uses
   %i.hi = fcmp ole float %i.hh, %i.hc
   %.sroa.speculated7.i.i = select i1 %i.hi, float %i.hh, float %i.hc
   %i.hj = extractelement <2 x float> %i.hg, i64 1 ; 2 uses
   %i.hk = fcmp oge float %i.hh, %i.hj
   %.sroa.speculated.i.i = select i1 %i.hk, float %i.hh, float %i.hj
-  %8 = insertelement <2 x float> poison, float %.sroa.speculated7.i.i, i64 0
-  %9 = shufflevector <2 x float> %8, <2 x float> %i.hg, <2 x i32> <i32 0, i32 2>
-  %10 = fpext <2 x float> %9 to <2 x double>
-  %11 = insertelement <2 x float> %i.hg, float %.sroa.speculated.i.i, i64 1
-  %12 = fpext <2 x float> %11 to <2 x double>
-  %13 = fsub <2 x double> %12, %10
-  store <2 x double> %13, ptr %2, align 16
+  %9 = fpext float %.sroa.speculated7.i.i to double
+  %10 = fpext float %i.hh to double               ; 2 uses
+  %11 = fpext float %.sroa.speculated.i.i to double
+  %12 = fsub double %10, %9
+  %13 = fsub double %11, %10
+  store double %12, ptr %2, align 8
+  store double %13, ptr %8, align 8
   %i.hl = mul i32 %.val.i222, -1640531535
   %i.hm = call noundef zeroext i1 @_ZN12hb_hashmap_tIj15TripleDistancesLb0EE13set_with_hashIRKjS0_EEbOT_jOT0_b(ptr noundef nonnull align 8 dereferenceable(48) %i.dg, ptr noundef nonnull align 4 dereferenceable(4) %i.c, i32 noundef %i.hl, ptr noundef nonnull align 8 dereferenceable(16) %2, i1 noundef zeroext true) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #10
@@ -1144,20 +1145,20 @@ bb.ao:                                            ; preds = %bb.am
 _ZL10_tent_evalRK6Tripled.exit16.i:               ; preds = %bb.ao, %bb.an, %bb.al, %bb.ak, %_ZNK12hb_hashmap_tIj9hb_pair_tIddELb0EE3hasIS1_EEbRKjPPT_.exit216.thread
   %.0.i28.i = phi double [ %.0.i.ph.i, %bb.ao ], [ %.0.i.ph.i, %bb.an ], [ %.0.i.ph.i, %bb.ak ], [ %.0.i.ph.i, %bb.al ], [ 1.000000e+00, %_ZNK12hb_hashmap_tIj9hb_pair_tIddELb0EE3hasIS1_EEbRKjPPT_.exit216.thread ] ; 4 uses
   %.0.i14.i = phi double [ %i.mf, %bb.ao ], [ %i.mc, %bb.an ], [ 1.000000e+00, %bb.ak ], [ 0.000000e+00, %bb.al ], [ 1.000000e+00, %_ZNK12hb_hashmap_tIj9hb_pair_tIddELb0EE3hasIS1_EEbRKjPPT_.exit216.thread ] ; 4 uses
-  %9 = fcmp ole double %.0.i28.i, %.0.i14.i
   %i.mg = fcmp oge double %.0.i28.i, %.0.i14.i
-  %.sroa.speculated19.i = select i1 %i.mg, double %.0.i28.i, double %.0.i14.i ; 2 uses
   %i.mh = fcmp ugt double %.096, %.sroa.6.8.copyload
   %i.mi = fcmp ugt double %.sroa.6.8.copyload, %.0
   %or.cond.i = or i1 %i.mh, %i.mi
-  %10 = fcmp oge double %.sroa.speculated19.i, 1.000000e+00
+  %9 = fcmp ole double %.0.i28.i, %.0.i14.i
+  %.sroa.speculated22.i = select i1 %9, double %.0.i28.i, double %.0.i14.i
+  %.sroa.speculated22.i.a = select i1 %i.mg, double %.0.i28.i, double %.0.i14.i ; 2 uses
+  %10 = fcmp oge double %.sroa.speculated22.i.a, 1.000000e+00
   %11 = select i1 %or.cond.i, i1 true, i1 %10
-  %.sroa.speculated22.i.a = select i1 %9, double %.0.i28.i, double %.0.i14.i
-  %.0295 = select i1 %11, double %.sroa.speculated19.i, double 1.000000e+00
-  %i.mj = insertelement <2 x double> poison, double %.sroa.speculated22.i.a, i64 0
-  %i.mk = insertelement <2 x double> %i.mj, double %.0295, i64 1
+  %.0295 = select i1 %11, double %.sroa.speculated22.i.a, double 1.000000e+00
+  %i.mj = insertelement <2 x double> poison, double %.0295, i64 0
+  %i.mk = insertelement <2 x double> %i.mj, double %.sroa.speculated22.i, i64 1
   %i.ml = fmul <2 x double> %i.ka, %i.mk          ; 4 uses
-  %i.mm = extractelement <2 x double> %i.ml, i64 1
+  %i.mm = extractelement <2 x double> %i.ml, i64 0
   %i.mn = fcmp une double %i.mm, 0.000000e+00
   br i1 %i.mn, label %.preheader, label %._crit_edge
 
@@ -1217,10 +1218,10 @@ _ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit.thread: ;
   br i1 %exitcond.not, label %.loopexit, label %bb.s, !llvm.loop !444
 
 .loopexit:                                        ; preds = %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit.thread, %bb.r, %bb.p
-  %i.nh = phi <2 x double> [ zeroinitializer, %bb.p ], [ zeroinitializer, %bb.r ], [ %i.ng, %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit.thread ] ; 4 uses
-  %i.ni = extractelement <2 x double> %i.nh, i64 0
+  %i.nh = phi <2 x double> [ zeroinitializer, %bb.p ], [ zeroinitializer, %bb.r ], [ %i.ng, %_ZNK2OT7VarData19get_item_delta_fastEjjPKNS_7NumTypeILb1EhLj1EEEj.exit.thread ] ; 3 uses
+  %i.ni = extractelement <2 x double> %i.nh, i64 0 ; 2 uses
   %i.nj = extractelement <2 x double> %i.nh, i64 1
-  %i.nk = fcmp oeq double %i.nj, %i.ni
+  %i.nk = fcmp oeq double %i.ni, %i.nj
   %or.cond147 = select i1 %4, i1 %i.nk, i1 false
   br i1 %or.cond147, label %bb.ar, label %_ZNK12hb_hashmap_tIj6TripleLb0EE3hasIS0_EEbRKjPPT_.exit230.thread
 
@@ -1289,14 +1290,17 @@ bb.au:                                            ; preds = %_ZNK12hb_hashmap_tI
 
 bb.av:                                            ; preds = %bb.au
   %i.ou = load double, ptr %i.fx, align 8, !tbaa !451
-  %12 = insertelement <2 x double> %i.nh, double %i.ou, i64 0
-  %13 = fptrunc <2 x double> %12 to <2 x float>
-  %14 = fmul <2 x float> %13, <float 1.638400e+04, float 1.000000e+00>
-  %15 = fadd <2 x float> %14, splat (float 5.000000e-01)
-  %16 = call <2 x float> @llvm.floor.v2f32(<2 x float> %15)
-  %17 = fptosi <2 x float> %16 to <2 x i32>
-  %18 = call i32 @llvm.vector.reduce.add.v2i32(<2 x i32> %17)
-  %.sroa.speculate.load.false.sroa.speculated = call i32 @llvm.smax.i32(i32 %18, i32 -16384)
+  %12 = fptrunc double %i.ou to float
+  %13 = fmul float %12, 1.638400e+04
+  %14 = fadd float %13, 5.000000e-01
+  %15 = call noundef float @llvm.floor.f32(float %14)
+  %16 = fptosi float %15 to i32
+  %17 = fptrunc double %i.ni to float
+  %18 = fadd float %17, 5.000000e-01
+  %19 = call noundef float @llvm.floor.f32(float %18)
+  %20 = fptosi float %19 to i32
+  %21 = add nsw i32 %16, %20
+  %.sroa.speculate.load.false.sroa.speculated = call i32 @llvm.smax.i32(i32 %21, i32 -16384)
   %.sroa.speculated258 = call i32 @llvm.smin.i32(i32 %.sroa.speculate.load.false.sroa.speculated, i32 16384)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #10
   %i.ov = sitofp i32 %.sroa.speculated258 to double
@@ -1309,19 +1313,18 @@ bb.av:                                            ; preds = %bb.au
 
 _ZNK12hb_hashmap_tIj6TripleLb0EE3hasIS0_EEbRKjPPT_.exit230.thread: ; preds = %.lr.ph.i.i222, %_ZNK12hb_hashmap_tIj6TripleLb0EE10fetch_itemERKjj.exit.i.i226, %bb.as, %bb.ar, %bb.au, %.loopexit
   %i.oz = load <2 x double>, ptr %i.fx, align 8, !tbaa !144
-  %19 = shufflevector <2 x double> %i.oz, <2 x double> poison, <2 x i32> <i32 1, i32 0>
   %i.pa = fmul <2 x double> %i.nh, splat (double f0x3F10000000000000)
-  %i.pb = fadd <2 x double> %i.pa, %19
-  %i.pc = fadd <2 x double> %i.pb, <double f0x3F10000000000000, double f0xBF10000000000000> ; 2 uses
+  %i.pb = fadd <2 x double> %i.pa, %i.oz
+  %i.pc = fadd <2 x double> %i.pb, <double f0xBF10000000000000, double f0x3F10000000000000> ; 2 uses
   %i.pd = fcmp oge <2 x double> %i.pc, splat (double -1.000000e+00)
   %i.pe = select <2 x i1> %i.pd, <2 x double> %i.pc, <2 x double> splat (double -1.000000e+00) ; 2 uses
   %i.pf = fcmp ole <2 x double> %i.pe, splat (double 1.000000e+00)
   %i.pg = select <2 x i1> %i.pf, <2 x double> %i.pe, <2 x double> splat (double 1.000000e+00)
   %i.ph = fmul <2 x double> %i.pg, splat (double 1.638400e+04) ; 2 uses
-  %i.pi = extractelement <2 x double> %i.ph, i64 1
+  %i.pi = extractelement <2 x double> %i.ph, i64 0
   %i.pj = call double @llvm.floor.f64(double %i.pi)
   %i.pk = fmul double %i.pj, f0x3F10000000000000  ; 4 uses
-  %i.pl = extractelement <2 x double> %i.ph, i64 0
+  %i.pl = extractelement <2 x double> %i.ph, i64 1
   %i.pm = call double @llvm.ceil.f64(double %i.pl)
   %i.pn = fmul double %i.pm, f0x3F10000000000000  ; 4 uses
   %i.po = fcmp ole double %i.pk, -1.000000e+00
@@ -1724,9 +1727,6 @@ declare <2 x i32> @llvm.bswap.v2i32(<2 x i32>) #3
 declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.vector.reduce.add.v2i32(<2 x i32>) #3
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i16> @llvm.bswap.v2i16(<2 x i16>) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
@@ -1737,6 +1737,9 @@ declare <2 x i64> @llvm.ctpop.v2i64(<2 x i64>) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.vector.reduce.add.v4i64(<4 x i64>) #3
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.vector.reduce.add.v2i32(<2 x i32>) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.vector.reduce.add.v2i64(<2 x i64>) #3

@@ -202,18 +202,21 @@ bb.bx:                                            ; preds = %bb.bs
 
 bb.by:                                            ; preds = %bb.bt
   call void @llvm.experimental.noalias.scope.decl(metadata !2165)
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 946
   %i.hq = getelementptr inbounds nuw i8, ptr %1, i64 664
   %i.hr = load i64, ptr %i.hq, align 8, !alias.scope !2166
   %i.hs = getelementptr inbounds nuw i8, ptr %1, i64 672
   %i.ht = load i64, ptr %i.hs, align 8, !range !13, !alias.scope !2166, !noundef !7 ; 2 uses
   %i.hu = getelementptr inbounds nuw i8, ptr %1, i64 680
   %i.hv = load i64, ptr %i.hu, align 8, !alias.scope !2166
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 945
+  %3 = load <4 x i8>, ptr %2, align 1
+  %4 = freeze <4 x i8> %3
   %i.hw = getelementptr inbounds nuw i8, ptr %1, i64 688
   %i.hx = load i64, ptr %i.hw, align 8, !range !13, !alias.scope !2166, !noundef !7 ; 2 uses
   %i.hy = getelementptr inbounds nuw i8, ptr %1, i64 696
   %i.hz = load i64, ptr %i.hy, align 8, !alias.scope !2166
-  %3 = load <4 x i8>, ptr %2, align 2, !alias.scope !2166
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 949
+  %6 = load i8, ptr %5, align 1, !range !16, !alias.scope !2166, !noundef !7
   %i.ia = getelementptr inbounds nuw i8, ptr %1, i64 704
   %i.ib = load i64, ptr %i.ia, align 8, !range !13, !alias.scope !2166, !noundef !7 ; 2 uses
   %i.ic = getelementptr inbounds nuw i8, ptr %1, i64 712
@@ -339,8 +342,9 @@ _RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_
   %i.ku = load i8, ptr %i.kt, align 8, !range !22, !alias.scope !2166, !noundef !7 ; 2 uses
   %i.kv = trunc nuw i8 %i.ku to i1
   %i.kw = getelementptr inbounds nuw i8, ptr %1, i64 945
-  %4 = load i8, ptr %i.kw, align 1, !alias.scope !2166
-  %.sroa.534.0.i.i.i = select i1 %i.kv, i8 %4, i8 undef
+  %7 = load <4 x i8>, ptr %i.kw, align 1
+  %8 = insertelement <4 x i1> <i1 poison, i1 false, i1 false, i1 false>, i1 %i.kv, i64 0
+  %9 = select <4 x i1> %8, <4 x i8> %7, <4 x i8> %4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.516.sroa.28.i.i, ptr noundef nonnull align 8 dereferenceable(32) %i.x, i64 32, i1 false), !noalias !2153
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x), !noalias !2167
   br label %bb.ch
@@ -381,7 +385,7 @@ bb.cf:                                            ; preds = %bb.ch, %bb.bp
   %.sroa.512.sroa.4.0.i = phi i64 [ undef, %bb.bp ], [ %.sroa.516.sroa.4.0.i.i, %bb.ch ]
   %.sroa.512.sroa.0.0.i = phi i64 [ undef, %bb.bp ], [ %.sroa.516.sroa.0.0.i.i, %bb.ch ]
   %i.kx = phi <4 x i8> [ undef, %bb.bp ], [ %i.lg, %bb.ch ]
-  %i.ky = phi <8 x i32> [ undef, %bb.bp ], [ %8, %bb.ch ]
+  %i.ky = phi <8 x i32> [ undef, %bb.bp ], [ %13, %bb.ch ]
   %i.kz = getelementptr inbounds nuw i8, ptr %1, i64 504
   %i.la = load i64, ptr %i.kz, align 8, !range !13, !alias.scope !2152, !noundef !7 ; 2 uses
   %i.lb = getelementptr inbounds nuw i8, ptr %1, i64 512
@@ -403,7 +407,7 @@ bb.cg:                                            ; preds = %bb.bz
           to label %bb.bk unwind label %bb.cj
 
 bb.ch:                                            ; preds = %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i, %bb.bt
-  %.sroa.516.sroa.34.0.i.i = phi i8 [ undef, %bb.bt ], [ %.sroa.534.0.i.i.i, %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i ]
+  %.sroa.516.sroa.34.0.i.i = phi i8 [ undef, %bb.bt ], [ %6, %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i ]
   %.sroa.516.sroa.33.0.i.i = phi i8 [ undef, %bb.bt ], [ %i.ku, %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i ]
   %.sroa.516.sroa.32.0.i.i = phi i64 [ undef, %bb.bt ], [ %.sroa.532.0.i.i.i, %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i ]
   %.sroa.516.sroa.31.0.i.i = phi i64 [ undef, %bb.bt ], [ %i.kp, %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i ]
@@ -433,14 +437,14 @@ bb.ch:                                            ; preds = %_RNvXs7V_NtCs607s0N
   %.sroa.516.sroa.5.0.i.i = phi i64 [ undef, %bb.bt ], [ %.sroa.53.0.i.i.i, %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i ]
   %.sroa.516.sroa.4.0.i.i = phi i64 [ undef, %bb.bt ], [ %i.ht, %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i ]
   %.sroa.516.sroa.0.0.i.i = phi i64 [ undef, %bb.bt ], [ %.sroa.5.0.i.i.i, %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i ]
-  %i.lg = phi <4 x i8> [ undef, %bb.bt ], [ %3, %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i ]
-  %5 = shufflevector <8 x i32> %i.hk, <8 x i32> poison, <4 x i32> <i32 0, i32 2, i32 4, i32 6> ; 2 uses
-  %i.lh = trunc nuw <4 x i32> %5 to <4 x i1>
-  %6 = shufflevector <8 x i32> %i.hk, <8 x i32> poison, <4 x i32> <i32 1, i32 3, i32 5, i32 7>
-  %7 = select <4 x i1> %i.lh, <4 x i32> %6, <4 x i32> undef
+  %i.lg = phi <4 x i8> [ undef, %bb.bt ], [ %9, %_RNvXs7V_NtCs607s0NAIaWN_7segment5typesNtB6_16StrictModeConfigNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i ]
+  %10 = shufflevector <8 x i32> %i.hk, <8 x i32> poison, <4 x i32> <i32 6, i32 4, i32 2, i32 0>
+  %i.lh = trunc <4 x i32> %10 to <4 x i1>
+  %11 = shufflevector <4 x i1> %i.lh, <4 x i1> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
+  %12 = shufflevector <8 x i1> <i1 true, i1 poison, i1 true, i1 poison, i1 true, i1 poison, i1 true, i1 poison>, <8 x i1> %11, <8 x i32> <i32 0, i32 11, i32 2, i32 10, i32 4, i32 9, i32 6, i32 8>
+  %13 = select <8 x i1> %12, <8 x i32> %i.hk, <8 x i32> <i32 poison, i32 undef, i32 poison, i32 undef, i32 poison, i32 undef, i32 poison, i32 undef>
   %.not.i55.i = icmp eq i8 %i.hd, -1
   %.sroa.5.0.i56.i = select i1 %.not.i55.i, i8 undef, i8 %i.hf
-  %8 = shufflevector <4 x i32> %5, <4 x i32> %7, <8 x i32> <i32 0, i32 4, i32 1, i32 5, i32 2, i32 6, i32 3, i32 7>
   br label %bb.cf
 
 bb.ci:                                            ; preds = %bb.cf
@@ -637,9 +641,9 @@ bb.cl:                                            ; preds = %bb.ci, %bb.cf
   %.sroa.512.sroa.33.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bc, i64 744
   store i8 %.sroa.512.sroa.33.0.i, ptr %.sroa.512.sroa.33.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 8, !alias.scope !2151
   %.sroa.512.sroa.34.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bc, i64 745
-  store i8 %.sroa.512.sroa.34.0.i, ptr %.sroa.512.sroa.34.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 1, !alias.scope !2151
-  %.sroa.512.sroa.35.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bc, i64 746
-  store <4 x i8> %i.kx, ptr %.sroa.512.sroa.35.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 2, !alias.scope !2151
+  store <4 x i8> %i.kx, ptr %.sroa.512.sroa.34.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 1, !alias.scope !2151
+  %.sroa.512.sroa.35.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bc, i64 749
+  store i8 %.sroa.512.sroa.34.0.i, ptr %.sroa.512.sroa.35.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 1, !alias.scope !2151
   %.sroa.512.sroa.40.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bc, i64 752
   store <8 x i32> %i.ky, ptr %.sroa.512.sroa.40.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 16, !alias.scope !2151
   %.sroa.512.sroa.48.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bc, i64 784

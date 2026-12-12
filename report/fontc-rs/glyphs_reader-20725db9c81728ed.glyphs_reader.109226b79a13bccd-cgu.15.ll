@@ -202,7 +202,7 @@ bb.a:
   %i.h = alloca [24 x i8], align 8                ; 4 uses
   %i.i = alloca [168 x i8], align 8               ; 20 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
-  %i.k = alloca [24 x i8], align 8                ; 5 uses
+  %i.k = alloca [24 x i8], align 8                ; 6 uses
   %i.l = alloca [24 x i8], align 8                ; 5 uses
   %i.m = alloca [24 x i8], align 8                ; 5 uses
   %i.n = alloca [16 x i8], align 16               ; 5 uses
@@ -211,7 +211,7 @@ bb.a:
   %i.q = alloca [48 x i8], align 8                ; 3 uses
   %i.r = alloca [24 x i8], align 8                ; 4 uses
   %.sroa.14 = alloca [7 x i8], align 1            ; 5 uses
-  %i.s = alloca [224 x i8], align 8               ; 14 uses
+  %i.s = alloca [224 x i8], align 8               ; 15 uses
   %.sroa.17.sroa.5 = alloca [7 x i8], align 1     ; 5 uses
   %.sroa.17.sroa.8 = alloca [136 x i8], align 8   ; 5 uses
   %.sroa.613.sroa.7 = alloca [7 x i8], align 1    ; 5 uses
@@ -288,6 +288,7 @@ _RNvXs4_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterNtNtCs1qcNTItuk7F_1
   %i.at = getelementptr inbounds nuw i8, ptr %i.m, i64 8
   %i.au = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   %i.av = getelementptr inbounds nuw i8, ptr %i.k, i64 8
+  %3 = getelementptr inbounds nuw i8, ptr %i.k, i64 16
   %i.aw = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.ax = getelementptr inbounds nuw i8, ptr %i.j, i64 16 ; 2 uses
   %.sroa.441.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8
@@ -318,6 +319,7 @@ _RNvXs4_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterNtNtCs1qcNTItuk7F_1
   %.sroa.8.0..sroa_idx10 = getelementptr inbounds nuw i8, ptr %i.s, i64 56
   %.sroa.8.sroa.5.0..sroa.8.0..sroa_idx10.sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 192
   %.sroa.8.sroa.7.0..sroa.8.0..sroa_idx10.sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 208
+  %.sroa.8.sroa.8.0..sroa.8.0..sroa_idx10.sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 216
   %i.ay = getelementptr inbounds nuw i8, ptr %i.s, i64 152
   %i.az = getelementptr inbounds nuw i8, ptr %i.v, i64 40 ; 8 uses
   %.sroa.436.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 8
@@ -513,11 +515,11 @@ _RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterNtNtCs1qcNTItuk7F_13glyph
 
 .noexc76:                                         ; preds = %.noexc75
   %i.cp = load i64, ptr %i.k, align 8, !range !11, !noalias !1048, !noundef !4
-  %i.cq = trunc nuw i64 %i.cp to i1
-  %3 = load <2 x double>, ptr %i.av, align 8, !noalias !1048
-  %4 = insertelement <2 x i1> poison, i1 %i.cq, i64 0
-  %5 = shufflevector <2 x i1> %4, <2 x i1> poison, <2 x i32> zeroinitializer
-  %6 = select <2 x i1> %5, <2 x double> %3, <2 x double> zeroinitializer
+  %i.cq = trunc nuw i64 %i.cp to i1               ; 2 uses
+  %4 = load double, ptr %i.av, align 8, !noalias !1048
+  %5 = load double, ptr %3, align 8, !noalias !1048
+  %.sroa.32.0.i = select i1 %i.cq, double %5, double 0.000000e+00
+  %.sroa.01.0.i = select i1 %i.cq, double %4, double 0.000000e+00
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !1048
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !1048
   %i.cr = getelementptr inbounds nuw i8, ptr %i.bu, i64 136
@@ -744,7 +746,8 @@ bb.ag:                                            ; preds = %bb.af
   store ptr %.sroa.016.i.sroa.10.0.copyload, ptr %.sroa.68.sroa.12.0..sroa.68.0..sroa_idx9.sroa_idx, align 8
   store i64 %.sroa.016.i.sroa.11.0.copyload, ptr %.sroa.68.sroa.13.0..sroa.68.0..sroa_idx9.sroa_idx, align 8
   store <2 x double> %i.co, ptr %.sroa.8.sroa.5.0..sroa.8.0..sroa_idx10.sroa_idx, align 8
-  store <2 x double> %6, ptr %.sroa.8.sroa.7.0..sroa.8.0..sroa_idx10.sroa_idx, align 8
+  store double %.sroa.01.0.i, ptr %.sroa.8.sroa.7.0..sroa.8.0..sroa_idx10.sroa_idx, align 8
+  store double %.sroa.32.0.i, ptr %.sroa.8.sroa.8.0..sroa.8.0..sroa_idx10.sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.68.sroa.7)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.68.sroa.11)
   %i.dt = load i64, ptr %i.ay, align 8, !noundef !4 ; 2 uses

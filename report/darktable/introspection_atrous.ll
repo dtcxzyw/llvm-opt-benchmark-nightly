@@ -205,9 +205,9 @@ dt_draw_curve_calc_value.exit:                    ; preds = %._crit_edge.i, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #18
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #18
   %i.dm = fmul reassoc nsz arcp contract afn float %spec.select.i, 2.000000e+00 ; 2 uses
-  %i.dn = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %indvars.iv ; 4 uses
+  %i.dn = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %indvars.iv ; 6 uses
   store float %i.dm, ptr %i.dn, align 4, !tbaa !65
-  %i.do = getelementptr inbounds nuw i8, ptr %i.dn, i64 12 ; 2 uses
+  %i.do = getelementptr inbounds nuw i8, ptr %i.dn, i64 12 ; 3 uses
   store float %i.dm, ptr %i.do, align 4, !tbaa !65
   %i.dp = load ptr, ptr %i.ag, align 8, !tbaa !75 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #18
@@ -402,15 +402,18 @@ dt_draw_curve_calc_value.exit96:                  ; preds = %._crit_edge.i91, %b
   %spec.select.i95 = select reassoc nsz arcp contract afn i1 %i.ge, float %.026..i94, float %i.gd
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #18
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #18
-  %i.gf = fmul reassoc nsz arcp contract afn float %spec.select.i95, 2.000000e+00
-  %i.gg = load float, ptr %i.dn, align 4, !tbaa !65
-  %6 = load float, ptr %i.do, align 4, !tbaa !65
-  %7 = insertelement <4 x float> poison, float %i.gg, i64 0
-  %8 = insertelement <4 x float> %7, float %i.gf, i64 1
-  %9 = insertelement <4 x float> %8, float %6, i64 3 ; 2 uses
-  %10 = fmul reassoc nsz arcp contract afn <4 x float> %9, %9
-  %11 = shufflevector <4 x float> %10, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 3>
-  store <4 x float> %11, ptr %i.dn, align 4, !tbaa !65
+  %i.gf = fmul reassoc nsz arcp contract afn float %spec.select.i95, 2.000000e+00 ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.dn, i64 8
+  %7 = getelementptr inbounds nuw i8, ptr %i.dn, i64 4
+  %i.gg = load float, ptr %i.dn, align 4, !tbaa !65 ; 2 uses
+  %8 = fmul reassoc nsz arcp contract afn float %i.gg, %i.gg
+  store float %8, ptr %i.dn, align 4, !tbaa !65
+  %9 = fmul reassoc nsz arcp contract afn float %i.gf, %i.gf ; 2 uses
+  store float %9, ptr %7, align 4, !tbaa !65
+  store float %9, ptr %6, align 4, !tbaa !65
+  %10 = load float, ptr %i.do, align 4, !tbaa !65 ; 2 uses
+  %11 = fmul reassoc nsz arcp contract afn float %10, %10
+  store float %11, ptr %i.do, align 4, !tbaa !65
   %.reass = fmul reassoc nsz arcp contract afn float %i.at, %invariant.op
   %exp2 = call reassoc nsz arcp contract afn float @llvm.exp2.f32(float %.reass) ; 2 uses
   %i.gh = fmul reassoc nsz arcp contract afn float %exp2, 1.000000e+01

@@ -204,6 +204,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNSt6vect
   %i.gr = load float, ptr %i.g, align 4, !tbaa !43
   %i.gs = load <2 x float>, ptr %i.h, align 8, !tbaa !37
   %i.gt = fptosi <2 x float> %i.gs to <2 x i32>
+  %94 = shufflevector <2 x i32> %i.gt, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
   %i.gu = load float, ptr %i.i, align 8, !tbaa !44
   %i.gv = fmul float %i.gu, 5.000000e-01
   %i.gw = fmul float %i.gv, 1.400000e+00
@@ -216,7 +217,7 @@ bb.c:                                             ; preds = %bb.en, %bb.b
   %.0160489.i = phi float [ %i.gw, %bb.b ], [ %.3.i, %bb.en ] ; 5 uses
   %.0171488.i = phi i32 [ 0, %bb.b ], [ %i.ade, %bb.en ] ; 2 uses
   %.0188485.i = phi float [ %i.gr, %bb.b ], [ %.135.i.i, %bb.en ] ; 3 uses
-  %i.gx = phi <2 x i32> [ %i.gt, %bb.b ], [ %i.xe, %bb.en ] ; 3 uses
+  %i.gx = phi <2 x i32> [ %94, %bb.b ], [ %i.xe, %bb.en ] ; 5 uses
   %i.gy = load float, ptr %i.e, align 8, !tbaa !37 ; 2 uses
   %i.gz = load float, ptr %i.f, align 4, !tbaa !37 ; 3 uses
   %i.ha = load <2 x float>, ptr %69, align 16, !tbaa !37 ; 4 uses
@@ -231,7 +232,6 @@ bb.c:                                             ; preds = %bb.en, %bb.b
   %i.hd = fmul float %i.hc, %i.hb
   %i.he = extractelement <2 x float> %i.ha, i64 0
   %i.hf = call float @llvm.fmuladd.f32(float %i.he, float %i.gz, float %i.hd)
-  %94 = shufflevector <2 x i32> %i.gx, <2 x i32> poison, <2 x i32> <i32 1, i32 0> ; 3 uses
   %i.hg = insertelement <2 x float> %i.ha, float %i.gz, i64 1
   %i.hh = insertelement <2 x float> poison, float %i.hf, i64 0
   %i.hi = shufflevector <2 x float> %i.hh, <2 x float> poison, <2 x i32> zeroinitializer
@@ -243,18 +243,18 @@ bb.c:                                             ; preds = %bb.en, %bb.b
   %i.ho = fmul <2 x float> %i.hn, splat (float 1.400000e+00)
   %i.hp = call <2 x float> @llvm.ceil.v2f32(<2 x float> %i.ho) ; 3 uses
   %i.hq = load <2 x i32>, ptr %i.k, align 8, !tbaa !47
-  %i.hr = xor <2 x i32> %94, splat (i32 -1)
+  %i.hr = xor <2 x i32> %i.gx, splat (i32 -1)
   %i.hs = add <2 x i32> %i.hq, %i.hr
-  %i.ht = call <2 x i32> @llvm.smin.v2i32(<2 x i32> %94, <2 x i32> %i.hs)
+  %i.ht = call <2 x i32> @llvm.smin.v2i32(<2 x i32> %i.gx, <2 x i32> %i.hs)
   %i.hu = sitofp <2 x i32> %i.ht to <2 x float>   ; 2 uses
   %i.hv = fcmp olt <2 x float> %i.hp, %i.hu
   %i.hw = select <2 x i1> %i.hv, <2 x float> %i.hp, <2 x float> %i.hu ; 2 uses
   %i.hx = fptosi <2 x float> %i.hp to <2 x i32>   ; 2 uses
-  %95 = shufflevector <2 x i32> %i.hx, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
-  %i.hy = call <2 x i32> @llvm.smin.v2i32(<2 x i32> %94, <2 x i32> %i.hx) ; 2 uses
-  %i.hz = sub nsw <2 x i32> %i.gx, %95
+  %i.hy = call <2 x i32> @llvm.smin.v2i32(<2 x i32> %i.gx, <2 x i32> %i.hx) ; 2 uses
+  %i.hz = sub nsw <2 x i32> %i.gx, %i.hx
   %i.ia = call <2 x i32> @llvm.smax.v2i32(<2 x i32> %i.hz, <2 x i32> zeroinitializer)
-  store <2 x i32> %i.ia, ptr %75, align 8, !tbaa !47
+  %95 = shufflevector <2 x i32> %i.ia, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
+  store <2 x i32> %95, ptr %75, align 8, !tbaa !47
   %i.ib = fptosi <2 x float> %i.hw to <2 x i32>
   %i.ic = add <2 x i32> %i.hy, splat (i32 1)
   %i.id = add <2 x i32> %i.ic, %i.ib
@@ -657,11 +657,11 @@ bb.co:                                            ; preds = %.preheader474.i
   %i.wk = fneg double %i.wa
   %i.wl = insertelement <2 x double> poison, double %i.wj, i64 0
   %i.wm = shufflevector <2 x double> %i.wl, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.wn = insertelement <2 x double> poison, double %i.wk, i64 0
-  %i.wo = insertelement <2 x double> %i.wn, double %i.vy, i64 1
+  %i.wn = insertelement <2 x double> poison, double %i.vy, i64 0
+  %i.wo = insertelement <2 x double> %i.wn, double %i.wk, i64 1
   %i.wp = fmul <2 x double> %i.wm, %i.wo
-  %i.wq = insertelement <2 x double> poison, double %i.we, i64 0
-  %i.wr = insertelement <2 x double> %i.wq, double %i.wf, i64 1
+  %i.wq = insertelement <2 x double> poison, double %i.wf, i64 0
+  %i.wr = insertelement <2 x double> %i.wq, double %i.we, i64 1
   %i.ws = fmul <2 x double> %i.wm, %i.wr
   %i.wt = fptrunc <2 x double> %i.ws to <2 x float>
   %i.wu = fptrunc <2 x double> %i.wp to <2 x float>
@@ -1064,7 +1064,8 @@ bb.ek:                                            ; preds = %bb.ej
   store <2 x float> %i.ada, ptr %i.fu, align 4, !tbaa !37
   store float %i.acs, ptr %i.fv, align 4, !tbaa !128
   %i.adb = sitofp <2 x i32> %i.xe to <2 x float>
-  store <2 x float> %i.adb, ptr %i.h, align 8, !tbaa !37
+  %96 = shufflevector <2 x float> %i.adb, <2 x float> poison, <2 x i32> <i32 1, i32 0>
+  store <2 x float> %96, ptr %i.h, align 8, !tbaa !37
   store float %.135.i.i, ptr %i.g, align 4, !tbaa !43
   %i.adc = fmul float %.135.i.i, 6.000000e+00
   store float %i.adc, ptr %i.i, align 8, !tbaa !44

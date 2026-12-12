@@ -205,23 +205,24 @@ bb.kk:                                            ; preds = %bb.kj
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %i.o, ptr noundef nonnull align 8 dereferenceable(216) %i.r, i64 216, i1 false), !noalias !14575
   %i.ajv = getelementptr inbounds nuw i8, ptr %i.u, i64 32
   %i.ajw = getelementptr inbounds nuw i8, ptr %i.agq, i64 96
+  %8 = load <2 x double>, ptr %i.ahg, align 16, !noalias !14582
+  %9 = load <2 x double>, ptr %i.ajw, align 16, !noalias !14582
+  %10 = fadd <2 x double> %8, %9                  ; 2 uses
+  %11 = fcmp ord <2 x double> %10, zeroinitializer
   %i.ajx = getelementptr inbounds nuw i8, ptr %i.o, i64 216
   %i.ajy = load <4 x double>, ptr %i.u, align 8, !alias.scope !14611, !noalias !14575
   %i.ajz = fptrunc <4 x double> %i.ajy to <4 x float>
   %i.aka = shufflevector <4 x float> %i.ajz, <4 x float> poison, <4 x i32> <i32 0, i32 2, i32 1, i32 3>
   store <4 x float> %i.aka, ptr %i.ajx, align 8, !noalias !14575
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.o, i64 232
-  %8 = load <2 x double>, ptr %i.ajv, align 8, !alias.scope !14611, !noalias !14575
-  %9 = fdiv <2 x double> %8, splat (double 1.270000e+02)
-  %10 = load <2 x double>, ptr %i.ahg, align 16, !noalias !14582
-  %i.akb = load <2 x double>, ptr %i.ajw, align 16, !noalias !14582
-  %11 = fadd <2 x double> %10, %i.akb             ; 2 uses
-  %12 = fcmp ord <2 x double> %11, zeroinitializer
-  %13 = fdiv <2 x double> %11, splat (double 1.270000e+02)
-  %14 = select <2 x i1> %12, <2 x double> %13, <2 x double> zeroinitializer
-  %15 = shufflevector <2 x double> %9, <2 x double> %14, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %16 = fptrunc <4 x double> %15 to <4 x float>
-  store <4 x float> %16, ptr %.sroa.7.0..sroa_idx, align 8, !noalias !14575
+  %i.akb = load <2 x double>, ptr %i.ajv, align 8, !alias.scope !14611, !noalias !14575
+  %12 = shufflevector <2 x double> %i.akb, <2 x double> %10, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %13 = fdiv <4 x double> %12, splat (double 1.270000e+02)
+  %14 = shufflevector <2 x i1> %11, <2 x i1> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %15 = shufflevector <4 x i1> <i1 true, i1 true, i1 poison, i1 poison>, <4 x i1> %14, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %16 = fptrunc <4 x double> %13 to <4 x float>
+  %17 = select <4 x i1> %15, <4 x float> %16, <4 x float> <float poison, float poison, float 0.000000e+00, float 0.000000e+00>
+  store <4 x float> %17, ptr %.sroa.7.0..sroa_idx, align 8, !noalias !14575
   call void @_RNvXse_NtNtCsidf7BFzONoc_6krilla8graphics5paintNtB5_5PaintINtNtCs3oUPovFnLWP_4core7convert4FromNtB5_7PatternE4from(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(none) dereferenceable(80) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(248) %i.o), !noalias !14612
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 80
   store i8 -1, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !14573

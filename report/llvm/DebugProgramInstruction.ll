@@ -202,11 +202,16 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %.sroa.013.0 = select i1 %4, ptr %i.f, ptr %i.g ; 3 uses
   %.not3839 = icmp eq ptr %spec.select37, %i.a
-  br i1 %.not3839, label %bb.e, label %.lr.ph
+  br i1 %.not3839, label %bb.e, label %.lr.ph.preheader
 
-.lr.ph:                                           ; preds = %bb.a, %_ZNK4llvm9DbgRecord5cloneEv.exit
-  %.041 = phi ptr [ %spec.select, %_ZNK4llvm9DbgRecord5cloneEv.exit ], [ null, %bb.a ] ; 2 uses
-  %.sroa.031.040 = phi ptr [ %i.t, %_ZNK4llvm9DbgRecord5cloneEv.exit ], [ %spec.select37, %bb.a ] ; 5 uses
+.lr.ph.preheader:                                 ; preds = %bb.a
+  %5 = insertelement <2 x ptr> poison, ptr %.sroa.013.0, i64 0
+  %6 = insertelement <2 x ptr> %5, ptr %0, i64 1
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZNK4llvm9DbgRecord5cloneEv.exit
+  %.041 = phi ptr [ %spec.select, %_ZNK4llvm9DbgRecord5cloneEv.exit ], [ null, %.lr.ph.preheader ] ; 2 uses
+  %.sroa.031.040 = phi ptr [ %i.t, %_ZNK4llvm9DbgRecord5cloneEv.exit ], [ %spec.select37, %.lr.ph.preheader ] ; 5 uses
   %i.h = getelementptr inbounds nuw i8, ptr %.sroa.031.040, i64 32
   %i.i = load i8, ptr %i.h, align 8, !tbaa !25
   %i.j = icmp eq i8 %i.i, 0
@@ -227,12 +232,10 @@ bb.c:                                             ; preds = %.lr.ph
   br label %_ZNK4llvm9DbgRecord5cloneEv.exit
 
 _ZNK4llvm9DbgRecord5cloneEv.exit:                 ; preds = %bb.b, %bb.c
-  %.0.i = phi ptr [ %i.k, %bb.b ], [ %i.l, %bb.c ] ; 6 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.0.i, i64 16
-  store ptr %0, ptr %5, align 8, !tbaa !71
+  %.0.i = phi ptr [ %i.k, %bb.b ], [ %i.l, %bb.c ] ; 5 uses
   %i.p = load ptr, ptr %.sroa.013.0, align 8, !tbaa !72 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %.0.i, i64 8
-  store ptr %.sroa.013.0, ptr %i.q, align 8, !tbaa !73
+  store <2 x ptr> %6, ptr %i.q, align 8, !tbaa !15
   store ptr %i.p, ptr %.0.i, align 8, !tbaa !72
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 8
   store ptr %.0.i, ptr %i.r, align 8, !tbaa !73

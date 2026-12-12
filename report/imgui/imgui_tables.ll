@@ -205,8 +205,8 @@ _ZN5ImGui15TableSetBgColorEiji.exit:              ; preds = %bb.t, %bb.u, %bb.v
   %i.gg = fneg float %.sroa.066.0.copyload
   %i.gh = fsub float %.0169, %.sroa.5.0.copyload  ; 3 uses
   %i.gi = getelementptr inbounds nuw i8, ptr %10, i64 4
-  %i.gj = getelementptr inbounds nuw i8, ptr %i.e, i64 616 ; 2 uses
-  %i.gk = getelementptr inbounds nuw i8, ptr %i.e, i64 620
+  %i.gj = getelementptr inbounds nuw i8, ptr %i.e, i64 616 ; 3 uses
+  %i.gk = getelementptr inbounds nuw i8, ptr %i.e, i64 620 ; 2 uses
   %i.gl = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 3 uses
   %i.gm = getelementptr inbounds nuw i8, ptr %i.g, i64 52 ; 2 uses
   %i.gn = fmul float %i.ba, %.sroa.066.0.copyload
@@ -234,7 +234,6 @@ _ZN5ImGui15TableSetBgColorEiji.exit:              ; preds = %bb.t, %bb.u, %bb.v
 .preheader.us.preheader:                          ; preds = %_ZN5ImGui15TableSetBgColorEiji.exit
   %wide.trip.count = zext nneg i32 %4 to i64
   %i.hh = extractelement <2 x float> %i.ce, i64 0
-  %16 = insertelement <2 x float> poison, float %i.gh, i64 0
   br label %.preheader.us
 
 .preheader.us:                                    ; preds = %.preheader.us.preheader, %._crit_edge.us
@@ -360,11 +359,15 @@ bb.ab:                                            ; preds = %.lr.ph.us, %bb.ad
   %i.kf = fcmp olt float %i.ka, %i.ke
   %i.kg = select i1 %i.kf, float %i.ka, float %i.ke
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #4
-  %17 = load <2 x float>, ptr %i.gj, align 8, !tbaa !177 ; 2 uses
-  %i.kh = insertelement <2 x float> %16, float %i.kg, i64 1
-  %18 = fadd <2 x float> %i.kh, %17
-  store <2 x float> %17, ptr %11, align 8, !tbaa !177
-  store <2 x float> %18, ptr %i.gl, align 8, !tbaa !177
+  %16 = load float, ptr %i.gj, align 8, !tbaa !228
+  %17 = fadd float %i.gh, %16
+  %18 = load float, ptr %i.gk, align 4, !tbaa !229
+  %19 = fadd float %18, %i.kg
+  %.sroa.0.0.vec.insert.i189.us = insertelement <2 x float> poison, float %17, i64 0
+  %i.kh = insertelement <2 x float> %.sroa.0.0.vec.insert.i189.us, float %19, i64 1
+  %20 = load i64, ptr %i.gj, align 8, !tbaa !177
+  store i64 %20, ptr %11, align 8, !tbaa !177
+  store <2 x float> %i.kh, ptr %i.gl, align 8, !tbaa !177
   %i.ki = load i32, ptr %i.gm, align 4, !tbaa !683
   %i.kj = load i32, ptr %i.mz, align 4, !tbaa !684
   call void @_ZN5ImGui14PushStyleColorEij(i32 noundef 0, i32 noundef %i.kj)

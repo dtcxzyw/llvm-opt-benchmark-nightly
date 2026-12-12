@@ -204,6 +204,8 @@ _ZN11btRigidBody12setMassPropsEfRK9btVector3.exit: ; preds = %bb.c, %bb.b
   %i.bo = fdiv float 1.000000e+00, %i.bm
   %i.bp = select i1 %i.bn, float %i.bo, float 0.000000e+00 ; 3 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 428
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 436
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 440
   %i.br = getelementptr inbounds nuw i8, ptr %1, i64 104
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -220,10 +222,9 @@ _ZN11btRigidBody12setMassPropsEfRK9btVector3.exit: ; preds = %bb.c, %bb.b
   %i.ce = fdiv <2 x float> splat (float 1.000000e+00), %i.cc
   %i.cf = select <2 x i1> %i.cd, <2 x float> %i.ce, <2 x float> zeroinitializer ; 5 uses
   %i.cg = extractelement <2 x float> %i.cf, i64 1
-  %2 = shufflevector <2 x float> %i.cf, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %3 = insertelement <4 x float> %2, float 0.000000e+00, i64 3
-  %4 = insertelement <4 x float> %3, float %i.bp, i64 2
-  store <4 x float> %4, ptr %i.bq, align 4, !tbaa !35
+  store <2 x float> %i.cf, ptr %i.bq, align 4, !tbaa !35
+  store float %i.bp, ptr %2, align 4, !tbaa !35
+  store float 0.000000e+00, ptr %3, align 8, !tbaa !35
   %i.ch = load <2 x float>, ptr %i.br, align 8, !tbaa !35 ; 3 uses
   %i.ci = fcmp olt <2 x float> %i.ch, zeroinitializer
   %i.cj = fcmp ogt <2 x float> %i.ch, splat (float 1.000000e+00)
@@ -429,18 +430,18 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.i = load float, ptr %i.h, align 4, !tbaa !35 ; 2 uses
   %i.j = fcmp une float %i.i, 0.000000e+00
-  %3 = fdiv float 1.000000e+00, %i.i
-  %4 = select i1 %i.j, float %3, float 0.000000e+00
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 428
   %i.l = load <2 x float>, ptr %2, align 4, !tbaa !35 ; 2 uses
   %i.m = fcmp une <2 x float> %i.l, zeroinitializer
-  %5 = fdiv <2 x float> splat (float 1.000000e+00), %i.l
-  %6 = select <2 x i1> %i.m, <2 x float> %5, <2 x float> zeroinitializer
-  store <2 x float> %6, ptr %i.k, align 4, !tbaa !35
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 436
-  store float %4, ptr %7, align 4, !tbaa !35
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 440
-  store float 0.000000e+00, ptr %8, align 8, !tbaa !35
+  %3 = insertelement <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, float %i.i, i64 2
+  %4 = shufflevector <2 x float> %i.l, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %5 = shufflevector <4 x float> %4, <4 x float> %3, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %6 = fdiv <4 x float> <float 1.000000e+00, float 1.000000e+00, float 1.000000e+00, float 0.000000e+00>, %5
+  %7 = insertelement <4 x i1> <i1 poison, i1 poison, i1 poison, i1 true>, i1 %i.j, i64 2
+  %8 = shufflevector <2 x i1> %i.m, <2 x i1> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %9 = shufflevector <4 x i1> %8, <4 x i1> %7, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %10 = select <4 x i1> %9, <4 x float> %6, <4 x float> <float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float poison>
+  store <4 x float> %10, ptr %i.k, align 4, !tbaa !35
   ret void
 }
 

@@ -204,27 +204,31 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.hn = load i32, ptr %i.hm, align 8, !tbaa !32 ; 7 uses
   %i.ho = mul i32 %i.hn, %i.hl                    ; 2 uses
   %i.hp = uitofp nsz i32 %i.ho to double
-  %1 = fdiv nsz double %i.hp, 8.294400e+06        ; 3 uses
-  %2 = call nsz double @llvm.sqrt.f64(double %1)
-  %3 = call nsz double @llvm.fmuladd.f64(double %2, double 3.200000e+01, double 5.000000e-01)
-  %4 = fptosi double %3 to i32                    ; 2 uses
-  %5 = icmp eq i32 %4, 0
-  %i.hq = shl nuw nsw i32 %4, 2
-  %spec.select.i = select i1 %5, i32 1, i32 %i.hq ; 23 uses
-  %6 = add i32 %i.hl, -1
-  %7 = add i32 %6, %spec.select.i
-  %8 = udiv i32 %7, %spec.select.i                ; 3 uses
-  %9 = getelementptr inbounds nuw i8, ptr %i.hj, i64 12 ; 2 uses
-  %10 = load i32, ptr %9, align 4, !tbaa !51      ; 2 uses
-  %11 = shl nsw i32 %10, 1
-  %12 = add nsw i32 %11, -9
-  %13 = shl nuw i32 1, %12
-  %14 = sitofp nsz i32 %13 to double
-  %15 = fmul nnan nsz double %14, 1.600000e+01
-  %16 = fcmp nsz olt double %1, 1.000000e-05
-  %17 = select nsz i1 %16, double 1.000000e-05, double %1
-  %18 = call nsz double @llvm.sqrt.f64(double %17)
-  %i.hr = fdiv nsz double %15, %18
+  %1 = add i32 %i.hl, -1
+  %2 = getelementptr inbounds nuw i8, ptr %i.hj, i64 12 ; 2 uses
+  %3 = load i32, ptr %2, align 4, !tbaa !51       ; 2 uses
+  %4 = shl nsw i32 %3, 1
+  %5 = add nsw i32 %4, -9
+  %i.hq = shl nuw i32 1, %5
+  %6 = sitofp nsz i32 %i.hq to double
+  %7 = fmul nnan nsz double %6, 1.600000e+01
+  %8 = fdiv nsz double %i.hp, 8.294400e+06        ; 2 uses
+  %9 = fcmp nsz olt double %8, 1.000000e-05
+  %10 = insertelement <2 x i1> <i1 false, i1 poison>, i1 %9, i64 1
+  %11 = insertelement <2 x double> poison, double %8, i64 0
+  %12 = call nsz <2 x double> @llvm.sqrt.v2f64(<2 x double> %11)
+  %13 = shufflevector <2 x double> %12, <2 x double> poison, <2 x i32> zeroinitializer
+  %14 = select <2 x i1> %10, <2 x double> <double poison, double f0x3F69E7C6E43390B7>, <2 x double> %13 ; 2 uses
+  %15 = extractelement <2 x double> %14, i64 0
+  %16 = call nsz double @llvm.fmuladd.f64(double %15, double 3.200000e+01, double 5.000000e-01)
+  %17 = fptosi double %16 to i32                  ; 2 uses
+  %18 = icmp eq i32 %17, 0
+  %19 = shl nuw nsw i32 %17, 2
+  %spec.select.i = select i1 %18, i32 1, i32 %19  ; 23 uses
+  %20 = add i32 %1, %spec.select.i
+  %21 = udiv i32 %20, %spec.select.i              ; 3 uses
+  %22 = extractelement <2 x double> %14, i64 1
+  %i.hr = fdiv nsz double %7, %22
   %i.hs = call nsz double @llvm.sqrt.f64(double %i.hr) ; 2 uses
   %i.ht = getelementptr inbounds nuw i8, ptr %i.hj, i64 8 ; 3 uses
   %i.hu = load i32, ptr %i.ht, align 8, !tbaa !50 ; 2 uses
@@ -235,7 +239,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.hz = load ptr, ptr %i.hy, align 8, !tbaa !135 ; 3 uses
   %i.ia = getelementptr inbounds nuw i8, ptr %i.hj, i64 216
   %i.ib = load ptr, ptr %i.ia, align 8, !tbaa !136 ; 10 uses
-  %i.ic = add i32 %10, -17
+  %i.ic = add i32 %3, -17
   %or.cond268.i = icmp ult i32 %i.ic, -11
   br i1 %or.cond268.i, label %get_wsse.exit.thread, label %bb.u
 
@@ -285,7 +289,7 @@ bb.y:                                             ; preds = %bb.x
   %i.ix = getelementptr inbounds nuw i8, ptr %i.hj, i64 376
   %i.iy = getelementptr inbounds nuw i8, ptr %i.hj, i64 368
   %i.iz = icmp ult i32 %i.ho, 307201
-  %i.ja = xor i32 %8, -1
+  %i.ja = xor i32 %21, -1
   %i.jb = mul i32 %spec.select.i, %i.ip
   %i.jc = mul i32 %spec.select.i, %i.ip
   br label %.lr.ph.us.i
@@ -365,7 +369,7 @@ bb.z:                                             ; preds = %.thread288.us.i, %.
   %i.kw = icmp ugt i32 %i.kv, %i.hl
   %i.kx = sub i32 %i.hl, %.0242312.us.i
   %i.ky = select i1 %i.kw, i32 %i.kx, i32 %spec.select.i ; 11 uses
-  %i.kz = load i32, ptr %9, align 4, !tbaa !51
+  %i.kz = load i32, ptr %2, align 4, !tbaa !51
   %i.la = load i32, ptr %i.ir, align 8, !tbaa !52
   %i.lb = zext i32 %.0242312.us.i to i64          ; 4 uses
   %i.lc = getelementptr [2 x i8], ptr %i.jp, i64 %i.lb ; 16 uses
@@ -768,7 +772,7 @@ bb.an:                                            ; preds = %bb.am
 
 bb.ao:                                            ; preds = %bb.an, %bb.am, %bb.al, %bb.ak
   %.0232.us.i = phi nsz double [ 0.000000e+00, %bb.am ], [ %i.xr, %bb.an ], [ %..us.i, %bb.al ], [ %i.xf, %bb.ak ] ; 3 uses
-  %i.xs = icmp ule i32 %.1238313.us.i, %8         ; 2 uses
+  %i.xs = icmp ule i32 %.1238313.us.i, %21        ; 2 uses
   br i1 %i.xs, label %bb.ap, label %.thread.us.i
 
 .thread.us.i:                                     ; preds = %bb.ao
@@ -805,7 +809,7 @@ bb.as:                                            ; preds = %bb.ar, %bb.aq
   br i1 %brmerge.us.i, label %.thread288.us.i, label %bb.at
 
 bb.at:                                            ; preds = %bb.as
-  %i.ye = sub nuw i32 %.1238313.us.i, %8
+  %i.ye = sub nuw i32 %.1238313.us.i, %21
   %i.yf = zext i32 %i.ye to i64
   %i.yg = getelementptr inbounds nuw [8 x i8], ptr %i.ib, i64 %i.yf
   %i.yh = load double, ptr %i.yg, align 8, !tbaa !35 ; 2 uses
@@ -1207,6 +1211,9 @@ declare i64 @llvm.vector.reduce.add.v2i64(<2 x i64>) #10
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #10
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x double> @llvm.sqrt.v2f64(<2 x double>) #10
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { cold nounwind optsize uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

@@ -205,7 +205,6 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %i.au = insertelement <2 x float> poison, float %i.at, i64 0
   %i.av = shufflevector <2 x float> %i.au, <2 x float> poison, <2 x i32> zeroinitializer
   %i.aw = select <2 x i1> %i.l, <2 x float> %16, <2 x float> %i.av ; 4 uses
-  %25 = select i1 %.not89, float %17, float %i.at ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #22
   %i.ax = getelementptr inbounds nuw i8, ptr %8, i64 4
   %i.ay = getelementptr inbounds nuw i8, ptr %8, i64 8
@@ -223,6 +222,11 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %i.bk = load <2 x float>, ptr %i.ba, align 4, !tbaa !14 ; 3 uses
   %i.bl = load <2 x float>, ptr %i.bd, align 4, !tbaa !14 ; 3 uses
   %i.bm = shufflevector <2 x float> %i.bl, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
+  %25 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %.not89, i64 0
+  %26 = insertelement <2 x float> poison, float %17, i64 0
+  %27 = insertelement <2 x float> <float poison, float -0.000000e+00>, float %i.at, i64 0
+  %28 = select <2 x i1> %25, <2 x float> %26, <2 x float> %27 ; 3 uses
+  %29 = shufflevector <2 x float> %28, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
   %i.bn = load <4 x float>, ptr %i.ay, align 8    ; 2 uses
   %i.bo = load <4 x float>, ptr %i.bb, align 8    ; 2 uses
   %i.bp = shufflevector <2 x float> %i.aw, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 poison>
@@ -241,9 +245,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %i.cc = insertelement <4 x float> %i.bn, float 0.000000e+00, i64 3
   %i.cd = shufflevector <4 x float> %i.cc, <4 x float> %i.bo, <4 x i32> <i32 0, i32 4, i32 poison, i32 3>
   %i.ce = shufflevector <4 x float> %i.cd, <4 x float> %i.cb, <4 x i32> <i32 0, i32 1, i32 4, i32 3>
-  %26 = insertelement <4 x float> <float poison, float -0.000000e+00, float poison, float poison>, float %25, i64 0
-  %27 = shufflevector <4 x float> %26, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
-  %i.cf = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.ce, <4 x float> %27, <4 x float> %i.ca)
+  %i.cf = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.ce, <4 x float> %29, <4 x float> %i.ca)
   %i.cg = shufflevector <4 x float> %i.bn, <4 x float> <float poison, float poison, float poison, float 0.000000e+00>, <4 x i32> <i32 1, i32 poison, i32 poison, i32 7>
   %i.ch = shufflevector <4 x float> %i.cg, <4 x float> %i.bo, <4 x i32> <i32 0, i32 5, i32 poison, i32 3>
   %i.ci = shufflevector <4 x float> %i.ch, <4 x float> %i.cb, <4 x i32> <i32 0, i32 1, i32 5, i32 3>
@@ -280,7 +282,8 @@ bb.i:                                             ; preds = %_ZNSt6vectorIN2cv3V
   %i.cq = insertelement <2 x float> poison, float %10, i64 0
   %i.cr = shufflevector <2 x float> %i.cq, <2 x float> poison, <2 x i32> zeroinitializer
   %i.cs = fmul <2 x float> %i.cr, %i.aw
-  %i.ct = fmul float %10, %25
+  %30 = extractelement <2 x float> %28, i64 0
+  %i.ct = fmul float %10, %30
   store <2 x float> %i.cs, ptr %22, align 8
   %.sroa.231.0..sroa_idx = getelementptr inbounds nuw i8, ptr %22, i64 8
   store float %i.ct, ptr %.sroa.231.0..sroa_idx, align 8
@@ -341,7 +344,8 @@ bb.m:                                             ; preds = %bb.l
   %i.dt = insertelement <2 x float> poison, float %10, i64 0
   %i.du = shufflevector <2 x float> %i.dt, <2 x float> poison, <2 x i32> zeroinitializer
   %i.dv = fmul <2 x float> %i.du, %i.aw
-  %i.dw = fmul float %10, %25
+  %31 = extractelement <2 x float> %28, i64 0
+  %i.dw = fmul float %10, %31
   store <2 x float> %i.dv, ptr %24, align 8
   %.sroa.215.0..sroa_idx = getelementptr inbounds nuw i8, ptr %24, i64 8
   store float %i.dw, ptr %.sroa.215.0..sroa_idx, align 8

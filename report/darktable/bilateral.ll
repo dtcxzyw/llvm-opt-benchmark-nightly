@@ -31,42 +31,45 @@ target triple = "x86_64-pc-linux-gnu"
 define void @dt_bilateral_grid_size(ptr nofree noundef writeonly captures(none) initializes((0, 24), (44, 60)) %0, i32 noundef %1, i32 noundef %2, float noundef %3, float noundef %4, float noundef %5) local_unnamed_addr #0 {
 bb.a:
   %i.a = fcmp reassoc nsz arcp contract afn olt float %4, 5.000000e-01
-  %spec.store.select = select i1 %i.a, float 5.000000e-01, float %4
-  %i.b = insertelement <2 x i32> poison, i32 %2, i64 0
-  %i.c = insertelement <2 x i32> %i.b, i32 %1, i64 1
+  %spec.store.select = select i1 %i.a, float 5.000000e-01, float %4 ; 2 uses
+  %i.b = insertelement <2 x i32> poison, i32 %1, i64 0
+  %i.c = insertelement <2 x i32> %i.b, i32 %2, i64 1
   %i.d = sitofp reassoc nsz arcp contract afn <2 x i32> %i.c to <2 x float> ; 3 uses
-  %i.e = fdiv reassoc nsz arcp contract afn float %3, %5
+  %6 = extractelement <2 x float> %i.d, i64 0     ; 2 uses
+  %i.e = fdiv reassoc nsz arcp contract afn float %6, %spec.store.select
   %i.f = tail call reassoc nsz arcp contract afn float @llvm.round.f32(float %i.e)
   %i.g = fptosi float %i.f to i32
   %i.h = tail call i32 @llvm.smax.i32(i32 %i.g, i32 4)
-  %i.i = tail call i32 @llvm.umin.i32(i32 %i.h, i32 50)
+  %i.i = tail call i32 @llvm.umin.i32(i32 %i.h, i32 3000)
   %i.j = uitofp nneg i32 %i.i to float
+  %7 = fdiv reassoc nsz arcp contract afn float %6, %i.j ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 44
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 52
+  %11 = insertelement <2 x float> poison, float %3, i64 1
+  %12 = shufflevector <2 x float> %11, <2 x float> %i.d, <2 x i32> <i32 3, i32 1> ; 2 uses
   %i.k = insertelement <2 x float> poison, float %spec.store.select, i64 0
-  %6 = shufflevector <2 x float> %i.k, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.l = fdiv reassoc nsz arcp contract afn <2 x float> %i.d, %6
+  %13 = insertelement <2 x float> %i.k, float %5, i64 1
+  %i.l = fdiv reassoc nsz arcp contract afn <2 x float> %12, %13
   %i.m = tail call reassoc nsz arcp contract afn <2 x float> @llvm.round.v2f32(<2 x float> %i.l)
   %i.n = fptosi <2 x float> %i.m to <2 x i32>
   %i.o = tail call <2 x i32> @llvm.smax.v2i32(<2 x i32> %i.n, <2 x i32> splat (i32 4))
-  %i.p = tail call <2 x i32> @llvm.umin.v2i32(<2 x i32> %i.o, <2 x i32> splat (i32 3000))
+  %i.p = tail call <2 x i32> @llvm.umin.v2i32(<2 x i32> %i.o, <2 x i32> <i32 3000, i32 50>)
   %i.q = uitofp nneg <2 x i32> %i.p to <2 x float>
-  %i.r = fdiv reassoc nsz arcp contract afn <2 x float> %i.d, %i.q ; 2 uses
-  %7 = extractelement <2 x float> %i.r, i64 0     ; 2 uses
-  %i.s = extractelement <2 x float> %i.r, i64 1   ; 2 uses
-  %i.t = fcmp reassoc nsz arcp contract afn ogt float %7, %i.s
-  %. = select reassoc nsz arcp contract afn i1 %i.t, float %7, float %i.s ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store float %., ptr %8, align 4, !tbaa !16
-  %9 = fdiv reassoc nsz arcp contract afn float %3, %i.j ; 2 uses
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store float %9, ptr %10, align 16, !tbaa !17
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 52
-  %12 = insertelement <2 x float> poison, float %., i64 0
-  %13 = insertelement <2 x float> %12, float %9, i64 1
-  %i.u = fdiv reassoc nsz arcp contract afn <2 x float> splat (float 1.000000e+00), %13 ; 3 uses
-  store <2 x float> %i.u, ptr %11, align 4, !tbaa !18
+  %i.r = fdiv reassoc nsz arcp contract afn <2 x float> %12, %i.q ; 3 uses
+  %i.s = extractelement <2 x float> %i.r, i64 0
+  %i.t = fcmp reassoc nsz arcp contract afn ogt float %i.s, %7
+  %14 = insertelement <2 x i1> <i1 poison, i1 true>, i1 %i.t, i64 0
+  %15 = insertelement <2 x float> poison, float %7, i64 0
+  %16 = select <2 x i1> %14, <2 x float> %i.r, <2 x float> %15 ; 2 uses
+  %17 = extractelement <2 x float> %16, i64 0
+  store float %17, ptr %8, align 4, !tbaa !16
+  %18 = extractelement <2 x float> %i.r, i64 1
+  store float %18, ptr %9, align 16, !tbaa !17
+  %i.u = fdiv reassoc nsz arcp contract afn <2 x float> splat (float 1.000000e+00), %16 ; 3 uses
+  store <2 x float> %i.u, ptr %10, align 4, !tbaa !18
   %i.v = shufflevector <2 x float> %i.u, <2 x float> poison, <2 x i32> zeroinitializer
-  %14 = shufflevector <2 x float> %i.d, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %i.w = fmul reassoc nsz arcp contract afn <2 x float> %i.v, %14
+  %i.w = fmul reassoc nsz arcp contract afn <2 x float> %i.v, %i.d
   %i.x = tail call reassoc nsz arcp contract afn <2 x float> @llvm.ceil.v2f32(<2 x float> %i.w)
   %i.y = fptosi <2 x float> %i.x to <2 x i32>
   %i.z = add nsw <2 x i32> %i.y, splat (i32 1)
@@ -295,7 +298,6 @@ bb.b:                                             ; preds = %bb.a
   %i.h = fptosi float %i.g to i32
   %i.i = tail call i32 @llvm.smax.i32(i32 %i.h, i32 4)
   %i.j = tail call i32 @llvm.umin.i32(i32 %i.i, i32 50)
-  %4 = uitofp nneg i32 %i.j to float
   %i.k = insertelement <2 x float> poison, float %spec.store.select.i, i64 0
   %i.l = shufflevector <2 x float> %i.k, <2 x float> poison, <2 x i32> zeroinitializer
   %i.m = fdiv reassoc nsz arcp contract afn <2 x float> %i.e, %i.l
@@ -308,14 +310,15 @@ bb.b:                                             ; preds = %bb.a
   %i.t = extractelement <2 x float> %i.s, i64 0   ; 2 uses
   %i.u = extractelement <2 x float> %i.s, i64 1   ; 2 uses
   %i.v = fcmp reassoc nsz arcp contract afn ogt float %i.t, %i.u
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 44
+  %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 48
+  %5 = uitofp nneg i32 %i.j to float
   %..i = select reassoc nsz arcp contract afn i1 %i.v, float %i.t, float %i.u ; 3 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 44
-  store float %..i, ptr %i.w, align 4, !tbaa !16
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 48
-  %i.x = insertelement <2 x float> poison, float %4, i64 0
+  store float %..i, ptr %4, align 4, !tbaa !16
+  %i.x = insertelement <2 x float> poison, float %5, i64 0
   %i.y = insertelement <2 x float> %i.x, float %..i, i64 1
   %i.z = fdiv reassoc nsz arcp contract afn <2 x float> <float 1.000000e+02, float 1.000000e+00>, %i.y ; 3 uses
-  store <2 x float> %i.z, ptr %5, align 16, !tbaa !18
+  store <2 x float> %i.z, ptr %i.w, align 16, !tbaa !18
   %i.aa = extractelement <2 x float> %i.z, i64 0  ; 2 uses
   %i.ab = fdiv reassoc nsz arcp contract afn float 1.000000e+00, %i.aa ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 56
@@ -718,9 +721,6 @@ declare i32 @llvm.umin.i32(i32, i32) #1
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.ceil.v2f32(<2 x float>) #1
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.round.v2f32(<2 x float>) #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
@@ -728,6 +728,9 @@ declare <2 x i32> @llvm.smax.v2i32(<2 x i32>, <2 x i32>) #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i32> @llvm.umin.v2i32(<2 x i32>, <2 x i32>) #1
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x float> @llvm.ceil.v2f32(<2 x float>) #1
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="icelake-server" "target-features"="+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves,-amx-avx512,-amx-bf16,-amx-complex,-amx-fp16,-amx-fp8,-amx-int8,-amx-movrs,-amx-tile,-avx10.1,-avx10.2,-avx512bf16,-avx512bmm,-avx512fp16,-avx512vp2intersect,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-ccmp,-cf,-cldemote,-clzero,-cmpccxadd,-egpr,-enqcmd,-fma4,-hreset,-jmpabs,-kl,-lwp,-movdir64b,-movdiri,-movrs,-mwaitx,-ndd,-nf,-pconfig,-ppx,-prefetchi,-ptwrite,-push2pop2,-raoint,-rdpru,-rtm,-serialize,-sgx,-sha512,-shstk,-sm3,-sm4,-sse4a,-tbm,-tsxldtrk,-uintr,-usermsr,-waitpkg,-widekl,-xop,-zu" }
 attributes #1 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }

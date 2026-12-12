@@ -180,7 +180,7 @@ bb.a:
   %i.i = alloca [10 x float], align 16            ; 11 uses
   %i.j = alloca [10 x float], align 16            ; 7 uses
   %i.k = alloca [5 x ptr], align 16               ; 9 uses
-  %4 = alloca %struct.AMRFixed, align 4           ; 28 uses
+  %4 = alloca %struct.AMRFixed, align 4           ; 29 uses
   %i.l = alloca [40 x float], align 16            ; 7 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !28
@@ -210,17 +210,18 @@ bb.a:
   %i.ad = getelementptr inbounds nuw i8, ptr %i.k, i64 32
   %i.ae = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.af = getelementptr inbounds nuw i8, ptr %i.j, i64 32
-  %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 6 uses
-  %i.ah = getelementptr inbounds nuw i8, ptr %4, i64 44 ; 4 uses
-  %i.ai = getelementptr inbounds nuw i8, ptr %4, i64 20
-  %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 60
-  %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 5 uses
-  %i.al = getelementptr inbounds nuw i8, ptr %4, i64 24
-  %i.am = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 3 uses
-  %i.an = getelementptr inbounds nuw i8, ptr %4, i64 28
-  %i.ao = getelementptr inbounds nuw i8, ptr %4, i64 52
-  %i.ap = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  %i.aq = getelementptr inbounds nuw i8, ptr %4, i64 32
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 6 uses
+  %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 44 ; 4 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %4, i64 20
+  %i.ai = getelementptr inbounds nuw i8, ptr %4, i64 60
+  %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 5 uses
+  %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 24
+  %i.al = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 3 uses
+  %i.am = getelementptr inbounds nuw i8, ptr %4, i64 28
+  %i.an = getelementptr inbounds nuw i8, ptr %4, i64 52
+  %i.ao = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
+  %i.ap = getelementptr inbounds nuw i8, ptr %4, i64 32
+  %i.aq = getelementptr inbounds nuw i8, ptr %4, i64 56
   %i.ar = getelementptr inbounds nuw i8, ptr %4, i64 88 ; 2 uses
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 92 ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.c, i64 4
@@ -623,18 +624,18 @@ bb.r:                                             ; preds = %decode_pitch_vector
   %i.td = shl nsw i32 %i.rt, 1
   %i.te = and i32 %i.td, 4
   %i.tf = or disjoint i32 %i.tc, %i.te            ; 2 uses
-  store i32 %i.tb, ptr %i.ag, align 4, !tbaa !30
-  store i32 %i.tf, ptr %i.ai, align 4, !tbaa !30
+  store i32 %i.tb, ptr %5, align 4, !tbaa !30
+  store i32 %i.tf, ptr %i.ah, align 4, !tbaa !30
   %i.tg = load <4 x i16>, ptr %i.qz, align 2, !tbaa !43
   %i.th = icmp eq <4 x i16> %i.tg, zeroinitializer
-  %i.ti = select <4 x i1> %i.th, <4 x float> splat (float 1.000000e+00), <4 x float> splat (float -1.000000e+00) ; 4 uses
+  %i.ti = select <4 x i1> %i.th, <4 x float> splat (float 1.000000e+00), <4 x float> splat (float -1.000000e+00) ; 5 uses
   %i.tj = icmp samesign ult i32 %i.tf, %i.tb
   %i.tk = or disjoint i32 %i.sv, 1
   %i.tl = or disjoint i32 %i.sp, 1
-  store i32 %i.tk, ptr %i.ak, align 4, !tbaa !30
-  store i32 %i.tl, ptr %i.al, align 4, !tbaa !30
+  store i32 %i.tk, ptr %i.aj, align 4, !tbaa !30
+  store i32 %i.tl, ptr %i.ak, align 4, !tbaa !30
   %i.tm = shufflevector <4 x float> %i.ti, <4 x float> poison, <2 x i32> <i32 0, i32 1>
-  store <2 x float> %i.tm, ptr %i.ah, align 4, !tbaa !44
+  store <2 x float> %i.tm, ptr %i.ag, align 4, !tbaa !44
   %i.tn = icmp samesign ult i32 %i.sp, %i.sv
   %i.to = shl nuw nsw i32 %i.sr, 3
   %i.tp = shl nsw i32 %i.sd, 2
@@ -646,8 +647,10 @@ bb.r:                                             ; preds = %decode_pitch_vector
   %i.tv = and i32 %i.tu, 4
   %i.tw = or disjoint i32 %i.tt, %i.tv            ; 2 uses
   %i.tx = or disjoint i32 %i.tw, 2
-  store i32 %i.ts, ptr %i.am, align 4, !tbaa !30
-  store i32 %i.tx, ptr %i.an, align 4, !tbaa !30
+  store i32 %i.ts, ptr %i.al, align 4, !tbaa !30
+  store i32 %i.tx, ptr %i.am, align 4, !tbaa !30
+  %6 = extractelement <4 x float> %i.ti, i64 2
+  store float %6, ptr %i.an, align 4, !tbaa !44
   %i.ty = icmp samesign ult i32 %i.tw, %i.tr
   %i.tz = shl nsw i32 %spec.select.i.i, 3
   %i.ua = zext nneg i16 %i.rp to i32
@@ -657,10 +660,10 @@ bb.r:                                             ; preds = %decode_pitch_vector
   %i.ue = zext nneg i16 %i.rr to i32
   %i.uf = or disjoint i32 %i.ud, %i.ue            ; 2 uses
   %i.ug = or disjoint i32 %i.uf, 3
-  store i32 %i.uc, ptr %i.ap, align 4, !tbaa !30
-  store i32 %i.ug, ptr %i.aq, align 4, !tbaa !30
-  %5 = shufflevector <4 x float> %i.ti, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  store <2 x float> %5, ptr %i.ao, align 4, !tbaa !44
+  store i32 %i.uc, ptr %i.ao, align 4, !tbaa !30
+  store i32 %i.ug, ptr %i.ap, align 4, !tbaa !30
+  %7 = extractelement <4 x float> %i.ti, i64 3
+  store float %7, ptr %i.aq, align 4, !tbaa !44
   %i.uh = icmp slt i32 %i.uf, %i.ub
   %i.ui = fneg nsz <4 x float> %i.ti
   %i.uj = insertelement <4 x i1> poison, i1 %i.tj, i64 0
@@ -668,7 +671,7 @@ bb.r:                                             ; preds = %decode_pitch_vector
   %i.ul = insertelement <4 x i1> %i.uk, i1 %i.ty, i64 2
   %i.um = insertelement <4 x i1> %i.ul, i1 %i.uh, i64 3
   %i.un = select <4 x i1> %i.um, <4 x float> %i.ui, <4 x float> %i.ti
-  store <4 x float> %i.un, ptr %i.aj, align 4, !tbaa !44
+  store <4 x float> %i.un, ptr %i.ai, align 4, !tbaa !44
   br label %decode_fixed_sparse.exit
 
 bb.s:                                             ; preds = %decode_pitch_vector.exit
@@ -689,14 +692,14 @@ bb.t:                                             ; preds = %bb.s
   %i.uz = load i8, ptr %i.uy, align 2, !tbaa !31
   %i.va = zext i8 %i.uz to i32
   %i.vb = add nuw nsw i32 %i.uw, %i.va
-  store i32 %i.vb, ptr %i.ag, align 4, !tbaa !30
+  store i32 %i.vb, ptr %5, align 4, !tbaa !30
   %i.vc = and i32 %i.ur, 7
   %i.vd = mul nuw nsw i32 %i.vc, 5
   %i.ve = getelementptr i8, ptr %i.uy, i64 1
   %i.vf = load i8, ptr %i.ve, align 1, !tbaa !31
   %i.vg = zext i8 %i.vf to i32
   %i.vh = add nuw nsw i32 %i.vd, %i.vg
-  store i32 %i.vh, ptr %i.ak, align 4, !tbaa !30
+  store i32 %i.vh, ptr %i.aj, align 4, !tbaa !30
   store i32 2, ptr %4, align 4, !tbaa !85
   br label %.lr.ph.i
 
@@ -714,7 +717,7 @@ bb.v:                                             ; preds = %bb.u
   %i.vm = and i32 %i.vl, 7
   %i.vn = mul nuw nsw i32 %i.vm, 5
   %i.vo = add nuw nsw i32 %i.vn, %i.vk            ; 2 uses
-  store i32 %i.vo, ptr %i.ag, align 4, !tbaa !30
+  store i32 %i.vo, ptr %5, align 4, !tbaa !30
   %i.vp = lshr i32 %i.up, 4
   %i.vq = and i32 %i.vp, 3                        ; 2 uses
   %i.vr = lshr i32 %i.up, 6
@@ -724,7 +727,7 @@ bb.v:                                             ; preds = %bb.u
   %i.vv = icmp eq i32 %i.vq, 3
   %i.vw = zext i1 %i.vv to i32
   %i.vx = add nuw nsw i32 %i.vu, %i.vw            ; 2 uses
-  store i32 %i.vx, ptr %i.ak, align 4, !tbaa !30
+  store i32 %i.vx, ptr %i.aj, align 4, !tbaa !30
   %i.vy = icmp eq i32 %i.vo, %i.vx
   %i.vz = select i1 %i.vy, i32 1, i32 2           ; 2 uses
   store i32 %i.vz, ptr %4, align 4, !tbaa !85
@@ -734,7 +737,7 @@ bb.v:                                             ; preds = %bb.u
 bb.w:                                             ; preds = %bb.u
   %i.wb = and i32 %i.up, 7
   %i.wc = mul nuw nsw i32 %i.wb, 5
-  store i32 %i.wc, ptr %i.ag, align 4, !tbaa !30
+  store i32 %i.wc, ptr %5, align 4, !tbaa !30
   %i.wd = lshr i32 %i.up, 2
   %i.we = and i32 %i.wd, 2
   %i.wf = lshr i32 %i.up, 4
@@ -742,7 +745,7 @@ bb.w:                                             ; preds = %bb.u
   %i.wh = mul nuw nsw i32 %i.wg, 5
   %i.wi = or disjoint i32 %i.we, 1
   %i.wj = add nuw nsw i32 %i.wi, %i.wh
-  store i32 %i.wj, ptr %i.ak, align 4, !tbaa !30
+  store i32 %i.wj, ptr %i.aj, align 4, !tbaa !30
   %i.wk = lshr i32 %i.up, 6
   %i.wl = and i32 %i.wk, 2
   %i.wm = lshr i32 %i.up, 8
@@ -750,7 +753,7 @@ bb.w:                                             ; preds = %bb.u
   %i.wo = mul nuw nsw i32 %i.wn, 5
   %i.wp = add nuw nsw i32 %i.wl, 2
   %i.wq = add nuw nsw i32 %i.wp, %i.wo
-  store i32 %i.wq, ptr %i.am, align 4, !tbaa !30
+  store i32 %i.wq, ptr %i.al, align 4, !tbaa !30
   store i32 3, ptr %4, align 4, !tbaa !85
   br label %.lr.ph.i
 
@@ -760,7 +763,7 @@ bb.x:                                             ; preds = %bb.u
   %i.wt = getelementptr inbounds nuw i8, ptr @gray_decode, i64 %i.ws
   %i.wu = load i8, ptr %i.wt, align 1, !tbaa !31
   %i.wv = zext i8 %i.wu to i32
-  store i32 %i.wv, ptr %i.ag, align 4, !tbaa !30
+  store i32 %i.wv, ptr %5, align 4, !tbaa !30
   %i.ww = lshr i32 %i.up, 3
   %i.wx = and i32 %i.ww, 7
   %i.wy = zext nneg i32 %i.wx to i64
@@ -768,7 +771,7 @@ bb.x:                                             ; preds = %bb.u
   %i.xa = load i8, ptr %i.wz, align 1, !tbaa !31
   %i.xb = zext i8 %i.xa to i32
   %i.xc = add nuw nsw i32 %i.xb, 1
-  store i32 %i.xc, ptr %i.ak, align 4, !tbaa !30
+  store i32 %i.xc, ptr %i.aj, align 4, !tbaa !30
   %i.xd = lshr i32 %i.up, 6
   %i.xe = and i32 %i.xd, 7
   %i.xf = zext nneg i32 %i.xe to i64
@@ -776,7 +779,7 @@ bb.x:                                             ; preds = %bb.u
   %i.xh = load i8, ptr %i.xg, align 1, !tbaa !31
   %i.xi = zext i8 %i.xh to i32
   %i.xj = add nuw nsw i32 %i.xi, 2
-  store i32 %i.xj, ptr %i.am, align 4, !tbaa !30
+  store i32 %i.xj, ptr %i.al, align 4, !tbaa !30
   %i.xk = lshr i32 %i.up, 9
   %i.xl = and i32 %i.xk, 1
   %i.xm = lshr i32 %i.up, 10
@@ -787,7 +790,7 @@ bb.x:                                             ; preds = %bb.u
   %i.xr = zext i8 %i.xq to i32
   %i.xs = add nuw nsw i32 %i.xl, 3
   %i.xt = add nuw nsw i32 %i.xs, %i.xr
-  store i32 %i.xt, ptr %i.ap, align 4, !tbaa !30
+  store i32 %i.xt, ptr %i.ao, align 4, !tbaa !30
   store i32 4, ptr %4, align 4, !tbaa !85
   br label %.lr.ph.i
 
@@ -806,7 +809,7 @@ vector.body:                                      ; preds = %.lr.ph.i
   %i.xx = and <4 x i32> %broadcast.splat, <i32 1, i32 2, i32 4, i32 8>
   %i.xy = icmp eq <4 x i32> %i.xx, zeroinitializer
   %i.xz = select <4 x i1> %i.xy, <4 x float> splat (float -1.000000e+00), <4 x float> splat (float 1.000000e+00)
-  store <4 x float> %i.xz, ptr %i.ah, align 4, !tbaa !44
+  store <4 x float> %i.xz, ptr %i.ag, align 4, !tbaa !44
   %cmp.n = icmp eq i64 %wide.trip.count.i, %n.vec
   br i1 %cmp.n, label %decode_fixed_sparse.exit, label %scalar.ph.preheader
 
@@ -821,7 +824,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.yc = and i32 %i.yb, %i.xw
   %.not.i136 = icmp eq i32 %i.yc, 0
   %i.yd = select i1 %.not.i136, float -1.000000e+00, float 1.000000e+00
-  %i.ye = getelementptr inbounds nuw [4 x i8], ptr %i.ah, i64 %indvars.iv.i
+  %i.ye = getelementptr inbounds nuw [4 x i8], ptr %i.ag, i64 %indvars.iv.i
   store float %i.yd, ptr %i.ye, align 4, !tbaa !44
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
@@ -1224,9 +1227,9 @@ bb.aw:                                            ; preds = %bb.av, %bb.au, %bb.
 
 bb.ax:                                            ; preds = %bb.ax, %.lr.ph.i.i147
   %indvars.iv.i.i = phi i64 [ 0, %.lr.ph.i.i147 ], [ %indvars.iv.next.i.i, %bb.ax ] ; 3 uses
-  %i.aqa = getelementptr inbounds nuw [4 x i8], ptr %i.ag, i64 %indvars.iv.i.i
+  %i.aqa = getelementptr inbounds nuw [4 x i8], ptr %5, i64 %indvars.iv.i.i
   %i.aqb = load i32, ptr %i.aqa, align 4, !tbaa !30 ; 3 uses
-  %i.aqc = getelementptr inbounds nuw [4 x i8], ptr %i.ah, i64 %indvars.iv.i.i
+  %i.aqc = getelementptr inbounds nuw [4 x i8], ptr %i.ag, i64 %indvars.iv.i.i
   %i.aqd = load float, ptr %i.aqc, align 4, !tbaa !44
   %.not.i.i148 = icmp slt i32 %i.aqb, %i.apx
   %.not31.i.i = icmp slt i32 %i.aqb, %i.apz
@@ -1629,9 +1632,7 @@ bb.a:
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !49
   %i.p = getelementptr inbounds nuw [2 x i8], ptr %i.o, i64 %i.b
   %i.q = load i32, ptr %i.p, align 2              ; 3 uses
-  %.sroa.16.sroa.0.0.extract.trunc = trunc i32 %i.q to i16
   %.sroa.16.sroa.5.0.extract.shift = lshr i32 %i.q, 16
-  %.sroa.16.sroa.5.0.extract.trunc = trunc nuw i32 %.sroa.16.sroa.5.0.extract.shift to i16
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 32
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !49
   %i.t = getelementptr inbounds nuw [2 x i8], ptr %i.s, i64 %i.b
@@ -1639,6 +1640,8 @@ bb.a:
   %.not = icmp eq i32 %5, 0                       ; 2 uses
   %i.v = sub i16 0, %.sroa.9.sroa.0.0.extract.trunc
   %i.w = sub i16 0, %.sroa.9.sroa.7.0.extract.trunc
+  %.sroa.16.sroa.0.0.extract.trunc = trunc i32 %i.q to i16
+  %.sroa.16.sroa.5.0.extract.trunc = trunc nuw i32 %.sroa.16.sroa.5.0.extract.shift to i16
   %.sroa.9.sroa.7.0 = select i1 %.not, i16 %.sroa.9.sroa.7.0.extract.trunc, i16 %i.w ; 2 uses
   %.sroa.9.sroa.0.0 = select i1 %.not, i16 %.sroa.9.sroa.0.0.extract.trunc, i16 %i.v ; 2 uses
   %.not18 = icmp eq i32 %6, 0                     ; 2 uses

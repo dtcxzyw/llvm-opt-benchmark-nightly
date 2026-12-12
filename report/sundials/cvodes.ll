@@ -205,12 +205,12 @@ bb.nm:                                            ; preds = %bb.nl
   %i.cik = shufflevector <2 x double> %i.cgw, <2 x double> %i.cgl, <2 x i32> <i32 1, i32 2>
   %i.cil = shufflevector <2 x double> %i.cgk, <2 x double> %i.cgl, <2 x i32> <i32 0, i32 3>
   %i.cim = insertelement <2 x double> %i.cgk, double %i.cgj, i64 0
+  %5 = insertelement <2 x double> %i.cgk, double %i.cgt, i64 0
   %i.cin = insertelement <2 x double> poison, double %i.cgv, i64 1
   %i.cio = insertelement <2 x double> poison, double %i.cgt, i64 0
   %i.cip = shufflevector <2 x double> %i.cio, <2 x double> poison, <2 x i32> zeroinitializer
   %i.ciq = shufflevector <2 x double> %i.cgw, <2 x double> poison, <2 x i32> <i32 1, i32 1>
   %i.cir = shufflevector <2 x double> %i.cfr, <2 x double> poison, <2 x i32> <i32 1, i32 1>
-  %5 = insertelement <2 x double> %i.cgk, double %i.cgt, i64 0
   br label %.preheader335.i.i.i
 
 .preheader335.i.i.i:                              ; preds = %.preheader335.i.i.i.preheader, %.preheader.i.i303.i
@@ -253,7 +253,7 @@ bb.nm:                                            ; preds = %bb.nl
   %i.cjw = select <2 x i1> %i.cju, <2 x double> %i.cjv, <2 x double> zeroinitializer
   %i.cjx = insertelement <2 x double> poison, double %.0299376.i.i.i, i64 0
   %i.cjy = shufflevector <2 x double> %i.cjx, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.cjz = fadd <2 x double> %i.cjy, %i.cjw       ; 9 uses
+  %i.cjz = fadd <2 x double> %i.cjy, %i.cjw       ; 10 uses
   %i.cka = extractelement <2 x double> %i.cjz, i64 0 ; 4 uses
   store double %i.cka, ptr %i.wv, align 16, !tbaa !29
   %i.ckb = extractelement <2 x double> %i.cjz, i64 1
@@ -270,10 +270,21 @@ bb.nm:                                            ; preds = %bb.nl
   %i.ckk = shufflevector <2 x double> %i.ckh, <2 x double> poison, <2 x i32> <i32 poison, i32 0>
   store double %i.ckj, ptr %gep364.1421.i.i.i, align 16, !tbaa !29
   %i.ckl = call double @llvm.fmuladd.f64(double %i.cka, double %i.cgv, double %i.cgu)
-  %i.ckm = shufflevector <2 x double> %i.cjz, <2 x double> poison, <2 x i32> <i32 1, i32 1> ; 2 uses
-  %i.ckn = insertelement <2 x double> %i.ckm, double %i.cjh, i64 1 ; 3 uses
+  %i.ckm = shufflevector <2 x double> %i.cjz, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %6 = shufflevector <2 x double> %foldExtExtBinop1175, <2 x double> poison, <2 x i32> zeroinitializer
+  %7 = insertelement <2 x double> %i.ckh, double %i.ckl, i64 0
+  %8 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %6, <2 x double> %7, <2 x double> %5) ; 2 uses
+  %9 = shufflevector <2 x double> %8, <2 x double> %i.cgm, <2 x i32> <i32 0, i32 2>
+  %10 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.cjz, <2 x double> %9, <2 x double> %i.cik) ; 3 uses
+  %11 = extractelement <2 x double> %10, i64 0
+  store double %11, ptr %gep364.2.1.i.i.i, align 16, !tbaa !29
+  %12 = shufflevector <2 x double> %10, <2 x double> %i.cgm, <2 x i32> <i32 1, i32 3>
+  %13 = extractelement <2 x double> %8, i64 1
+  %14 = call double @llvm.fmuladd.f64(double %i.cka, double %13, double %i.cij) ; 2 uses
+  store double %14, ptr %gep364.1.1.i.i.i, align 16, !tbaa !29
+  %i.ckn = insertelement <2 x double> %i.cjz, double %i.cjh, i64 0 ; 3 uses
   %i.cko = fmul <2 x double> %i.ckn, %i.ckn       ; 4 uses
-  %i.ckp = extractelement <2 x double> %i.cko, i64 1 ; 2 uses
+  %i.ckp = extractelement <2 x double> %i.cko, i64 0 ; 2 uses
   %i.ckq = extractelement <2 x double> %i.cjo, i64 0
   %i.ckr = call double @llvm.fmuladd.f64(double %i.ckp, double %i.ckq, double %i.chz)
   %i.cks = insertelement <2 x double> %i.cin, double %i.ckr, i64 0
@@ -297,60 +308,50 @@ bb.nm:                                            ; preds = %bb.nl
   %i.clg = extractelement <2 x i1> %i.clc, i64 1
   %i.clh = extractelement <2 x double> %i.clb, i64 1
   %.1291.1422.i.i.i = select i1 %i.clg, double %i.clh, double 0.000000e+00
-  %6 = shufflevector <2 x double> %i.cko, <2 x double> %i.cjz, <2 x i32> <i32 0, i32 3>
-  %7 = shufflevector <2 x double> %i.cjz, <2 x double> %i.cko, <2 x i32> <i32 1, i32 2>
-  %8 = shufflevector <2 x double> %foldExtExtBinop1175, <2 x double> poison, <2 x i32> zeroinitializer
-  %9 = insertelement <2 x double> %i.ckh, double %i.ckl, i64 0
-  %10 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %8, <2 x double> %9, <2 x double> %5) ; 2 uses
-  %11 = shufflevector <2 x double> %10, <2 x double> %i.cgm, <2 x i32> <i32 0, i32 2>
-  %i.cli = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.cjz, <2 x double> %11, <2 x double> %i.cik) ; 3 uses
-  %12 = extractelement <2 x double> %i.cli, i64 0
-  store double %12, ptr %gep364.2.1.i.i.i, align 16, !tbaa !29
-  %i.clj = shufflevector <2 x double> %i.cli, <2 x double> %i.cgm, <2 x i32> <i32 1, i32 3>
-  %13 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %6, <2 x double> %i.clj, <2 x double> %i.cil)
-  %i.clk = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %7, <2 x double> %13, <2 x double> %i.cim) ; 3 uses
+  %15 = shufflevector <2 x double> %i.cjz, <2 x double> %i.cko, <2 x i32> <i32 3, i32 1>
+  %i.cli = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %15, <2 x double> %12, <2 x double> %i.cil)
+  %i.clj = shufflevector <2 x double> %i.cjz, <2 x double> %i.cko, <2 x i32> <i32 1, i32 3>
+  %i.clk = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.clj, <2 x double> %i.cli, <2 x double> %i.cim) ; 3 uses
   %i.cll = shufflevector <2 x double> %i.clk, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %i.clm = insertelement <2 x double> %i.cll, double %i.cgv, i64 1
   %i.cln = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ckm, <2 x double> %i.clm, <2 x double> %i.cia) ; 3 uses
-  %14 = extractelement <2 x double> %i.cln, i64 0
-  store double %14, ptr %gep364.1.2.i.i.i, align 8, !tbaa !29
-  %i.clo = shufflevector <2 x double> %i.cln, <2 x double> %i.ckt, <2 x i32> <i32 1, i32 3>
+  %i.clo = shufflevector <2 x double> %i.ckt, <2 x double> %i.cln, <2 x i32> <i32 1, i32 3>
   %i.clp = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.cko, <2 x double> %i.clo, <2 x double> %i.cip)
   %i.clq = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ckn, <2 x double> %i.clp, <2 x double> %i.ciq) ; 3 uses
-  %15 = extractelement <2 x double> %i.clq, i64 0
-  store double %15, ptr %gep364.2.2.i.i.i, align 8, !tbaa !29
-  %i.clr = extractelement <2 x double> %i.clq, i64 1
+  %i.clr = extractelement <2 x double> %i.clq, i64 0
   store double %i.clr, ptr %gep364.2.i.i.i, align 8, !tbaa !29
   %i.cls = call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.clq)
-  %i.clt = fdiv <2 x double> %i.cls, %i.cir       ; 3 uses
-  %i.clu = extractelement <2 x double> %i.clt, i64 1 ; 2 uses
+  %i.clt = fdiv <2 x double> %i.cls, %i.cir       ; 2 uses
+  %i.clu = extractelement <2 x double> %i.clt, i64 0 ; 2 uses
   %i.clv = fcmp ogt double %i.clu, %.1291.1.i.i.i
   %.1291.2.i.i.i = select i1 %i.clv, double %i.clu, double %.1291.1.i.i.i ; 3 uses
-  %16 = extractelement <2 x double> %10, i64 1
-  %17 = call double @llvm.fmuladd.f64(double %i.cka, double %16, double %i.cij) ; 2 uses
-  store double %17, ptr %gep364.1.1.i.i.i, align 16, !tbaa !29
   %i.clw = extractelement <2 x double> %i.clk, i64 0
   store double %i.clw, ptr %gep364.2423.i.i.i, align 8, !tbaa !29
-  %i.clx = insertelement <2 x double> %i.clk, double %17, i64 1
+  %i.clx = insertelement <2 x double> %i.clk, double %14, i64 1
   %i.cly = call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.clx)
   %i.clz = fdiv <2 x double> %i.cly, %i.cfa       ; 2 uses
   %i.cma = insertelement <2 x double> <double 0.000000e+00, double poison>, double %.1291.1422.i.i.i, i64 1 ; 2 uses
   %i.cmb = fcmp ogt <2 x double> %i.clz, %i.cma
   %i.cmc = select <2 x i1> %i.cmb, <2 x double> %i.clz, <2 x double> %i.cma ; 2 uses
-  %i.cmd = shufflevector <2 x double> %i.cln, <2 x double> %i.cli, <2 x i32> <i32 0, i32 2>
+  %16 = extractelement <2 x double> %i.cln, i64 0
+  store double %16, ptr %gep364.1.2.i.i.i, align 8, !tbaa !29
+  %i.cmd = shufflevector <2 x double> %i.cln, <2 x double> %10, <2 x i32> <i32 0, i32 2>
   %i.cme = call <2 x double> @llvm.fabs.v2f64(<2 x double> %i.cmd)
   %i.cmf = fdiv <2 x double> %i.cme, %i.cfr       ; 2 uses
   %i.cmg = fcmp ogt <2 x double> %i.cmf, %i.cmc
   %i.cmh = select <2 x i1> %i.cmg, <2 x double> %i.cmf, <2 x double> %i.cmc ; 3 uses
+  %17 = extractelement <2 x double> %i.clq, i64 1
+  store double %17, ptr %gep364.2.2.i.i.i, align 8, !tbaa !29
   %i.cmi = fadd double %.1291.2.i.i.i, 1.000000e+00 ; 2 uses
   %i.cmj = fcmp olt double %.1291.2.i.i.i, %i.cmi ; 2 uses
   %.2307.i.i.i = select i1 %i.cmj, i32 1, i32 %.0305375.i.i.i
   %.2.i.i302.i = select i1 %i.cmj, double %.1291.2.i.i.i, double %i.cmi ; 2 uses
-  %i.cmk = insertelement <2 x double> %i.clt, double %.2.i.i302.i, i64 1
+  %18 = shufflevector <2 x double> %i.clt, <2 x double> poison, <2 x i32> <i32 1, i32 poison> ; 2 uses
+  %i.cmk = insertelement <2 x double> %18, double %.2.i.i302.i, i64 1
   %i.cml = fcmp ogt <2 x double> %i.cmk, %i.cmh   ; 2 uses
   %i.cmm = extractelement <2 x i1> %i.cml, i64 1
   %.2307.1.i.i.i = select i1 %i.cmm, i32 2, i32 %.2307.i.i.i
-  %i.cmn = shufflevector <2 x double> %i.clt, <2 x double> %i.cmh, <2 x i32> <i32 0, i32 3>
+  %i.cmn = shufflevector <2 x double> %18, <2 x double> %i.cmh, <2 x i32> <i32 0, i32 3>
   %i.cmo = insertelement <2 x double> %i.cmh, double %.2.i.i302.i, i64 1
   %i.cmp = select <2 x i1> %i.cml, <2 x double> %i.cmn, <2 x double> %i.cmo ; 2 uses
   %i.cmq = extractelement <2 x double> %i.cmp, i64 0 ; 2 uses

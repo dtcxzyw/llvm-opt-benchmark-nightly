@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.bb, label %.lr.ph981.i, label %.preheader881.i
 
 .lr.ph981.i:                                      ; preds = %.preheader885.i
-  %.not1258.i = icmp eq i32 %10, 0                ; 6 uses
+  %.not1258.i = icmp eq i32 %10, 0                ; 7 uses
   %i.bc = sext i32 %5 to i64                      ; 4 uses
   %i.bd = mul i64 %i.k, %i.bc
   %i.be = icmp eq i32 %2, 0                       ; 4 uses
@@ -213,7 +213,7 @@ bb.a:
   %i.bf = sext i32 %3 to i64                      ; 3 uses
   %i.bg = icmp sgt i32 %6, 7
   %i.bh = insertelement <4 x float> poison, float %9, i64 0
-  %i.bi = shufflevector <4 x float> %i.bh, <4 x float> poison, <4 x i32> zeroinitializer ; 10 uses
+  %i.bi = shufflevector <4 x float> %i.bh, <4 x float> poison, <4 x i32> zeroinitializer ; 9 uses
   %i.bj = fcmp fast oeq float %9, 1.000000e+00    ; 3 uses
   %i.bk = fcmp fast une float %8, 1.000000e+00    ; 2 uses
   %i.bl = insertelement <4 x float> poison, float %8, i64 0
@@ -237,11 +237,11 @@ bb.a:
   %invariant.op1108.i = add nsw i64 %i.bt, -1
   %..idx869.i = select i1 %.not1258.i, i64 8, i64 %.idx869.i
   %i.bw = insertelement <2 x float> poison, float %9, i64 0
-  %i.bx = shufflevector <2 x float> %i.bw, <2 x float> poison, <2 x i32> zeroinitializer ; 3 uses
+  %i.bx = shufflevector <2 x float> %i.bw, <2 x float> poison, <2 x i32> zeroinitializer ; 5 uses
   %i.by = insertelement <2 x float> poison, float %8, i64 0
   %i.bz = shufflevector <2 x float> %i.by, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
-  %i.ca = insertelement <2 x i1> poison, i1 %.not1258.i, i64 0
-  %11 = shufflevector <2 x i1> %i.ca, <2 x i1> poison, <2 x i32> zeroinitializer
+  %i.ca = insertelement <2 x i1> <i1 true, i1 poison>, i1 %.not1258.i, i64 1
+  %11 = insertelement <2 x i1> <i1 poison, i1 true>, i1 %.not1258.i, i64 0
   br label %bb.cg
 
 bb.b:                                             ; preds = %._crit_edge.i, %.lr.ph932.i
@@ -644,8 +644,7 @@ bb.cj:                                            ; preds = %bb.ci, %bb.ch
   %.01210.i = phi ptr [ %i.wd, %bb.ci ], [ %i.vz, %bb.ch ] ; 2 uses
   %i.we = load ptr, ptr %7, align 8, !tbaa !22
   %i.wf = getelementptr [4 x i8], ptr %i.we, i64 %.pre-phi.i
-  %i.wg = load <2 x float>, ptr %i.wf, align 4, !tbaa !67 ; 4 uses
-  %12 = shufflevector <2 x float> %i.wg, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
+  %i.wg = load <2 x float>, ptr %i.wf, align 4, !tbaa !67 ; 5 uses
   %i.wh = shufflevector <2 x float> %i.wg, <2 x float> poison, <4 x i32> zeroinitializer ; 3 uses
   %i.wi = shufflevector <2 x float> %i.wg, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 3 uses
   %.not1259.i = icmp eq ptr %.20980.i, null
@@ -697,8 +696,7 @@ bb.cp:                                            ; preds = %bb.cn
   %.2635.i = phi nsz <4 x float> [ zeroinitializer, %bb.cj ], [ zeroinitializer, %bb.cp ], [ zeroinitializer, %bb.cn ], [ zeroinitializer, %bb.co ], [ %i.wm, %.thread763.i ], [ %i.wt, %bb.cm ] ; 2 uses
   %.1626.i = phi nsz <4 x float> [ zeroinitializer, %bb.cj ], [ zeroinitializer, %bb.cp ], [ zeroinitializer, %bb.cn ], [ zeroinitializer, %bb.co ], [ zeroinitializer, %.thread763.i ], [ %i.wu, %bb.cm ] ; 2 uses
   %.23.i = phi ptr [ null, %bb.cj ], [ %i.xa, %bb.cp ], [ %.20980.i, %bb.cn ], [ %i.wy, %bb.co ], [ %.20980.i, %.thread763.i ], [ %i.wq, %bb.cm ] ; 2 uses
-  %i.xb = phi <2 x float> [ zeroinitializer, %bb.cj ], [ zeroinitializer, %bb.cp ], [ zeroinitializer, %bb.cn ], [ zeroinitializer, %bb.co ], [ %i.wn, %.thread763.i ], [ %i.ws, %bb.cm ] ; 4 uses
-  %13 = shufflevector <2 x float> %i.xb, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
+  %i.xb = phi <2 x float> [ zeroinitializer, %bb.cj ], [ zeroinitializer, %bb.cp ], [ zeroinitializer, %bb.cn ], [ zeroinitializer, %bb.co ], [ %i.wn, %.thread763.i ], [ %i.ws, %bb.cm ] ; 6 uses
   br i1 %i.bg, label %.lr.ph942.i, label %.preheader884.i
 
 .preheader884.i:                                  ; preds = %bb.de, %.thread779.i
@@ -918,7 +916,12 @@ bb.de:                                            ; preds = %bb.dd, %bb.dc, %bb.
   br i1 %i.aao, label %.lr.ph964.i.preheader, label %.preheader882.i
 
 .lr.ph964.i.preheader:                            ; preds = %.preheader883.i
-  %14 = shufflevector <2 x float> %i.xb, <2 x float> poison, <4 x i32> zeroinitializer
+  %12 = shufflevector <2 x float> %i.wg, <2 x float> poison, <2 x i32> zeroinitializer
+  %13 = shufflevector <2 x float> %i.wg, <2 x float> poison, <2 x i32> <i32 1, i32 1>
+  %14 = shufflevector <2 x float> %i.xb, <2 x float> poison, <2 x i32> zeroinitializer
+  %15 = shufflevector <2 x float> %i.xb, <2 x float> poison, <2 x i32> <i32 1, i32 1>
+  %16 = shufflevector <2 x float> %i.xb, <2 x float> poison, <2 x i32> zeroinitializer
+  %17 = shufflevector <2 x float> %i.xb, <2 x float> poison, <2 x i32> zeroinitializer
   br label %.lr.ph964.i
 
 .lr.ph955.i:                                      ; preds = %.preheader884.i, %bb.dp
@@ -1058,12 +1061,16 @@ bb.dp:                                            ; preds = %bb.do, %bb.dn, %bb.
 
 .lr.ph964.i:                                      ; preds = %.lr.ph964.i.preheader, %.thread834.i
   %.30963.i = phi ptr [ %.32.i, %.thread834.i ], [ %.27.lcssa.i, %.lr.ph964.i.preheader ] ; 9 uses
-  %.81183962.i = phi ptr [ %i.acs, %.thread834.i ], [ %.71182.lcssa.i, %.lr.ph964.i.preheader ] ; 2 uses
-  %.51215961.i = phi ptr [ %i.acr, %.thread834.i ], [ %.31213.lcssa.i, %.lr.ph964.i.preheader ] ; 4 uses
+  %.81183962.i = phi ptr [ %i.acs, %.thread834.i ], [ %.71182.lcssa.i, %.lr.ph964.i.preheader ] ; 3 uses
+  %.51215961.i = phi ptr [ %i.acr, %.thread834.i ], [ %.31213.lcssa.i, %.lr.ph964.i.preheader ] ; 3 uses
   %.21221960.i = phi i32 [ %i.act, %.thread834.i ], [ %.11220.lcssa.i, %.lr.ph964.i.preheader ]
-  %15 = load <4 x i32>, ptr %.81183962.i, align 4, !tbaa !25
-  %16 = sitofp fast <4 x i32> %15 to <4 x float>
-  %17 = fmul fast <4 x float> %12, %16            ; 6 uses
+  %18 = load <2 x i32>, ptr %.81183962.i, align 4, !tbaa !25
+  %19 = sitofp fast <2 x i32> %18 to <2 x float>
+  %20 = fmul fast <2 x float> %12, %19            ; 6 uses
+  %21 = getelementptr inbounds nuw i8, ptr %.81183962.i, i64 8
+  %22 = load <2 x i32>, ptr %21, align 4, !tbaa !25
+  %23 = sitofp fast <2 x i32> %22 to <2 x float>
+  %24 = fmul fast <2 x float> %13, %23            ; 6 uses
   %.not1261.i = icmp eq ptr %.30963.i, null
   br i1 %.not1261.i, label %.thread834.i, label %bb.dq
 
@@ -1071,14 +1078,16 @@ bb.dq:                                            ; preds = %.lr.ph964.i
   br i1 %i.be, label %.thread821.i, label %bb.dr
 
 .thread821.i:                                     ; preds = %bb.dq
-  %18 = fadd fast <4 x float> %17, %14
+  %25 = fadd fast <2 x float> %20, %16
+  %26 = fadd fast <2 x float> %24, %17
   br label %.thread834.i
 
 bb.dr:                                            ; preds = %bb.dq
   br i1 %or.cond11.i, label %bb.ds, label %bb.dt
 
 bb.ds:                                            ; preds = %bb.dr
-  %19 = fadd fast <4 x float> %17, %13
+  %27 = fadd fast <2 x float> %20, %14
+  %28 = fadd fast <2 x float> %24, %15
   br label %.thread834.i
 
 bb.dt:                                            ; preds = %bb.dr
@@ -1088,43 +1097,37 @@ bb.dt:                                            ; preds = %bb.dr
   ]
 
 bb.du:                                            ; preds = %bb.dt
-  %20 = getelementptr inbounds nuw [4 x i8], ptr %.30963.i, i64 %i.t
-  %21 = load <2 x float>, ptr %.30963.i, align 4, !tbaa !67
-  %22 = load <2 x float>, ptr %20, align 4, !tbaa !67
-  %23 = shufflevector <2 x float> %21, <2 x float> %22, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %24 = fmul fast <4 x float> %23, %i.bi
-  %25 = fadd fast <4 x float> %24, %17
+  %29 = load <2 x float>, ptr %.30963.i, align 4, !tbaa !67
+  %30 = fmul fast <2 x float> %29, %i.bx
+  %31 = fadd fast <2 x float> %30, %20
+  %32 = getelementptr inbounds nuw [4 x i8], ptr %.30963.i, i64 %i.t
+  %33 = load <2 x float>, ptr %32, align 4, !tbaa !67
+  %34 = fmul fast <2 x float> %33, %i.bx
+  %35 = fadd fast <2 x float> %34, %24
   %i.ack = getelementptr inbounds nuw i8, ptr %.30963.i, i64 8
   br label %.thread834.i
 
 bb.dv:                                            ; preds = %bb.dt
   %i.acl = load <2 x float>, ptr %.30963.i, align 4, !tbaa !67
-  %i.acm = fmul fast <2 x float> %i.acl, %i.bx
-  %26 = shufflevector <2 x float> %i.acm, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %27 = fadd fast <4 x float> %26, %17
+  %i.acm = fmul fast <2 x float> %i.acl, %i.bx    ; 2 uses
+  %36 = fadd fast <2 x float> %i.acm, %20
+  %37 = fadd fast <2 x float> %i.acm, %24
   %i.acn = getelementptr inbounds nuw i8, ptr %.30963.i, i64 8
   br label %.thread834.i
 
 .thread834.i:                                     ; preds = %bb.dv, %bb.du, %bb.dt, %bb.ds, %.thread821.i, %.lr.ph964.i
   %.32.i = phi ptr [ %i.acn, %bb.dv ], [ %.30963.i, %bb.dt ], [ null, %.lr.ph964.i ], [ %i.ack, %bb.du ], [ %.30963.i, %.thread821.i ], [ %.30963.i, %bb.ds ] ; 2 uses
-  %28 = phi <4 x float> [ %27, %bb.dv ], [ %17, %bb.dt ], [ %17, %.lr.ph964.i ], [ %25, %bb.du ], [ %18, %.thread821.i ], [ %19, %bb.ds ] ; 2 uses
-  %29 = shufflevector <4 x float> %28, <4 x float> poison, <2 x i32> <i32 0, i32 3>
-  %i.aco = fmul fast <2 x float> %29, %i.bz       ; 2 uses
-  %30 = extractelement <2 x float> %i.aco, i64 0
-  store float %30, ptr %.51215961.i, align 4, !tbaa !67
-  %31 = getelementptr inbounds nuw i8, ptr %.51215961.i, i64 4
-  %i.acp = getelementptr inbounds nuw [4 x i8], ptr %.51215961.i, i64 %i.k ; 2 uses
-  %32 = getelementptr i8, ptr %i.acp, i64 4
-  %33 = shufflevector <4 x float> %28, <4 x float> poison, <2 x i32> <i32 1, i32 2>
-  %34 = fmul fast <2 x float> %33, %i.bz          ; 2 uses
-  %35 = shufflevector <2 x float> %34, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %i.acq = select <2 x i1> %11, <2 x float> %34, <2 x float> %35 ; 2 uses
-  %36 = extractelement <2 x float> %i.acq, i64 0
-  store float %36, ptr %31, align 4, !tbaa !67
-  %37 = extractelement <2 x float> %i.acq, i64 1
-  store float %37, ptr %i.acp, align 4, !tbaa !67
-  %38 = extractelement <2 x float> %i.aco, i64 1
-  store float %38, ptr %32, align 4, !tbaa !67
+  %38 = phi <2 x float> [ %37, %bb.dv ], [ %24, %bb.dt ], [ %24, %.lr.ph964.i ], [ %35, %bb.du ], [ %26, %.thread821.i ], [ %28, %bb.ds ]
+  %39 = phi <2 x float> [ %36, %bb.dv ], [ %20, %bb.dt ], [ %20, %.lr.ph964.i ], [ %31, %bb.du ], [ %25, %.thread821.i ], [ %27, %bb.ds ]
+  %i.aco = fmul fast <2 x float> %39, %i.bz       ; 2 uses
+  %40 = fmul fast <2 x float> %38, %i.bz          ; 2 uses
+  %i.acp = getelementptr inbounds nuw [4 x i8], ptr %.51215961.i, i64 %i.k
+  %41 = shufflevector <2 x float> %40, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
+  %i.acq = select <2 x i1> %i.ca, <2 x float> %i.aco, <2 x float> %41
+  store <2 x float> %i.acq, ptr %.51215961.i, align 4, !tbaa !67
+  %42 = shufflevector <2 x float> %i.aco, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %43 = select <2 x i1> %11, <2 x float> %40, <2 x float> %42
+  store <2 x float> %43, ptr %i.acp, align 4, !tbaa !67
   %i.acr = getelementptr inbounds nuw i8, ptr %.51215961.i, i64 %..idx869.i ; 2 uses
   %i.acs = getelementptr inbounds nuw i8, ptr %.81183962.i, i64 16 ; 2 uses
   %i.act = add nuw nsw i32 %.21221960.i, 2        ; 3 uses

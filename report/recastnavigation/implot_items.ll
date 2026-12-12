@@ -205,7 +205,7 @@ define dso_local noundef zeroext i1 @_ZN6ImPlot9BeginItemEPKcii(ptr noundef %0, 
 bb.a:
   %i.a = alloca i8, align 1                       ; 6 uses
   %3 = alloca %struct.ImVec4, align 8             ; 6 uses
-  %i.b = load ptr, ptr @GImPlot, align 8, !tbaa !97 ; 54 uses
+  %i.b = load ptr, ptr @GImPlot, align 8, !tbaa !97 ; 57 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 80 ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !151  ; 2 uses
   %.not = icmp eq ptr %i.d, null
@@ -487,7 +487,7 @@ bb.ag:                                            ; preds = %bb.af
   br label %bb.ah
 
 bb.ah:                                            ; preds = %bb.af, %bb.ag
-  %i.dn = phi float [ %i.dm, %bb.ag ], [ %i.dj, %bb.af ] ; 2 uses
+  %i.dn = phi float [ %i.dm, %bb.ag ], [ %i.dj, %bb.af ] ; 4 uses
   store float %i.dn, ptr %i.di, align 8, !tbaa !101
   %i.do = getelementptr inbounds nuw i8, ptr %i.b, i64 1420 ; 2 uses
   %i.dp = load i32, ptr %i.do, align 4, !tbaa !102 ; 2 uses
@@ -526,7 +526,7 @@ bb.am:                                            ; preds = %bb.al
   br label %bb.an
 
 bb.an:                                            ; preds = %bb.al, %bb.am
-  %i.ef = phi float [ %i.ee, %bb.am ], [ %i.eb, %bb.al ] ; 2 uses
+  %i.ef = phi float [ %i.ee, %bb.am ], [ %i.eb, %bb.al ] ; 4 uses
   store float %i.ef, ptr %i.ea, align 4, !tbaa !174
   %i.eg = getelementptr inbounds nuw i8, ptr %i.b, i64 1432 ; 2 uses
   %i.eh = load float, ptr %i.eg, align 8, !tbaa !3265 ; 2 uses
@@ -539,7 +539,7 @@ bb.ao:                                            ; preds = %bb.an
   br label %bb.ap
 
 bb.ap:                                            ; preds = %bb.an, %bb.ao
-  %i.el = phi float [ %i.ek, %bb.ao ], [ %i.eh, %bb.an ] ; 2 uses
+  %i.el = phi float [ %i.ek, %bb.ao ], [ %i.eh, %bb.an ] ; 3 uses
   store float %i.el, ptr %i.eg, align 8, !tbaa !3265
   %i.em = getelementptr inbounds nuw i8, ptr %i.b, i64 1436 ; 2 uses
   %i.en = load float, ptr %i.em, align 4, !tbaa !914 ; 2 uses
@@ -594,21 +594,14 @@ bb.ax:                                            ; preds = %bb.av, %bb.aw
   %i.fj = phi float [ %i.fi, %bb.aw ], [ %i.ff, %bb.av ]
   store float %i.fj, ptr %i.fe, align 8, !tbaa !100
   %i.fk = load float, ptr %i.bw, align 4, !tbaa !1499
-  %4 = load float, ptr %i.co, align 4, !tbaa !1499
-  %5 = insertelement <2 x float> poison, float %i.el, i64 0
-  %6 = shufflevector <2 x float> %5, <2 x float> poison, <2 x i32> zeroinitializer
-  %7 = insertelement <2 x float> poison, float %i.fk, i64 0
-  %8 = insertelement <2 x float> %7, float %4, i64 1
-  %9 = fmul <2 x float> %6, %8                    ; 3 uses
-  %10 = extractelement <2 x float> %9, i64 0
-  store float %10, ptr %i.bw, align 4, !tbaa !1499
-  %11 = extractelement <2 x float> %9, i64 1
-  store float %11, ptr %i.co, align 4, !tbaa !1499
+  %4 = fmul float %i.el, %i.fk                    ; 2 uses
+  store float %4, ptr %i.bw, align 4, !tbaa !1499
+  %5 = load float, ptr %i.co, align 4, !tbaa !1499
+  %6 = fmul float %i.el, %5                       ; 2 uses
+  store float %6, ptr %i.co, align 4, !tbaa !1499
   %i.fl = getelementptr inbounds nuw i8, ptr %i.n, i64 29
   %i.fm = load i8, ptr %i.fl, align 1, !tbaa !1500, !range !92, !noundef !93
   %i.fn = trunc nuw i8 %i.fm to i1
-  %12 = insertelement <2 x float> poison, float %i.dn, i64 0
-  %13 = insertelement <2 x float> %12, float %i.ef, i64 1 ; 3 uses
   br i1 %i.fn, label %bb.ay, label %bb.bf
 
 bb.ay:                                            ; preds = %bb.ax
@@ -621,17 +614,17 @@ bb.ay:                                            ; preds = %bb.ax
   br i1 %.not139, label %bb.az, label %bb.ba
 
 bb.az:                                            ; preds = %bb.ay
-  %14 = fmul <2 x float> %13, splat (float 2.000000e+00) ; 3 uses
-  %15 = extractelement <2 x float> %14, i64 0
-  store float %15, ptr %i.di, align 8, !tbaa !101
+  %7 = fmul float %i.dn, 2.000000e+00             ; 2 uses
+  store float %7, ptr %i.di, align 8, !tbaa !101
   %i.ft = fmul float %i.dz, 1.250000e+00
   store float %i.ft, ptr %i.du, align 8, !tbaa !171
-  %16 = extractelement <2 x float> %14, i64 1
-  store float %16, ptr %i.ea, align 4, !tbaa !174
+  %8 = fmul float %i.ef, 2.000000e+00             ; 2 uses
+  store float %8, ptr %i.ea, align 4, !tbaa !174
   br label %bb.ba
 
 bb.ba:                                            ; preds = %bb.az, %bb.ay
-  %17 = phi <2 x float> [ %14, %bb.az ], [ %13, %bb.ay ] ; 3 uses
+  %9 = phi float [ %8, %bb.az ], [ %i.ef, %bb.ay ] ; 3 uses
+  %10 = phi float [ %7, %bb.az ], [ %i.dn, %bb.ay ] ; 3 uses
   %i.fu = and i32 %i.fr, 4
   %.not140 = icmp eq i32 %i.fu, 0
   br i1 %.not140, label %bb.bb, label %bb.bf
@@ -682,19 +675,30 @@ bb.be:                                            ; preds = %bb.bd
   br label %bb.bf
 
 bb.bf:                                            ; preds = %bb.ba, %bb.be, %bb.bd, %bb.ax
-  %18 = phi <2 x float> [ %17, %bb.ba ], [ %17, %bb.be ], [ %17, %bb.bd ], [ %13, %bb.ax ]
+  %11 = phi float [ %9, %bb.ba ], [ %9, %bb.be ], [ %9, %bb.bd ], [ %i.ef, %bb.ax ]
+  %12 = phi float [ %10, %bb.ba ], [ %10, %bb.be ], [ %10, %bb.bd ], [ %i.dn, %bb.ax ]
   %i.gw = load float, ptr %i.bn, align 4, !tbaa !1499
-  %19 = fcmp ogt <2 x float> %18, zeroinitializer
+  %13 = fcmp ogt float %i.gw, 0.000000e+00
+  %14 = fcmp ogt float %12, 0.000000e+00
+  %narrow = select i1 %13, i1 %14, i1 false
+  %15 = zext i1 %narrow to i8
   %i.gx = getelementptr inbounds nuw i8, ptr %i.b, i64 1452
-  %20 = fcmp ogt <2 x float> %9, zeroinitializer
-  %21 = load float, ptr %i.cf, align 4, !tbaa !1499
-  %22 = insertelement <2 x float> poison, float %i.gw, i64 0
-  %23 = insertelement <2 x float> %22, float %21, i64 1
-  %24 = fcmp ogt <2 x float> %23, zeroinitializer
-  %25 = select <2 x i1> %24, <2 x i1> %19, <2 x i1> zeroinitializer
-  %26 = shufflevector <2 x i1> %25, <2 x i1> %20, <4 x i32> <i32 0, i32 2, i32 1, i32 3>
-  %27 = zext <4 x i1> %26 to <4 x i8>
-  store <4 x i8> %27, ptr %i.gx, align 4, !tbaa !1453
+  store i8 %15, ptr %i.gx, align 4, !tbaa !146
+  %16 = fcmp ogt float %4, 0.000000e+00
+  %17 = getelementptr inbounds nuw i8, ptr %i.b, i64 1453
+  %18 = zext i1 %16 to i8
+  store i8 %18, ptr %17, align 1, !tbaa !142
+  %19 = fcmp ogt float %6, 0.000000e+00
+  %20 = getelementptr inbounds nuw i8, ptr %i.b, i64 1455
+  %21 = zext i1 %19 to i8
+  store i8 %21, ptr %20, align 1, !tbaa !172
+  %22 = load float, ptr %i.cf, align 4, !tbaa !1499
+  %23 = fcmp ogt float %22, 0.000000e+00
+  %24 = fcmp ogt float %11, 0.000000e+00
+  %narrow153 = select i1 %23, i1 %24, i1 false
+  %25 = zext i1 %narrow153 to i8
+  %26 = getelementptr inbounds nuw i8, ptr %i.b, i64 1454
+  store i8 %25, ptr %26, align 2, !tbaa !173
   call void @_ZN6ImPlot16PushPlotClipRectEf(float noundef 0.000000e+00) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #16
   br label %bb.bg
