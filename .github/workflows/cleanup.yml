@@ -13,6 +13,10 @@ jobs:
     permissions:
       contents: write
 
+    concurrency:
+      group: cleanup-stale-task-branches
+      cancel-in-progress: false
+
     steps:
       # Delete task-* branches whose last commit is older than 3 months,
       # regardless of whether they are associated with a pull request.
@@ -25,14 +29,107 @@ jobs:
           repo="${{ github.repository }}"
           cutoff=$(date -u -d '3 months ago' '+%Y-%m-%dT%H:%M:%SZ')
 
-          gh api --paginate "repos/${repo}/branches?per_page=100" \
-            --jq '.[] | select(.name | startswith("task-")) | "\(.name)\t\(.commit.sha)"' |
+          # Run a command with retries. Output is only emitted when the
+          # command succeeds, so partial output from a failed attempt is
+          # never consumed by the caller.
+          retry_capture() {
+            local max_attempts=5
+            local attempt=1
+            local delay=5
+            local output
+
+            while true; do
+              if output=$("$@" 2>&1); then
+                printf '%s\n' "$output"
+                return 0
+              fi
+              if (( attempt >= max_attempts )); then
+                printf 'Command failed after %d attempts: %s\n%s\n' \
+                  "$max_attempts" "$*" "$output" >&2
+                return 1
+              fi
+              printf 'Attempt %d/%d failed: %s\nRetrying in %d seconds...\n' \
+                "$attempt" "$max_attempts" "$*" "$delay" >&2
+              sleep "$delay"
+              attempt=$((attempt + 1))
+              delay=$((delay * 2))
+            done
+          }
+
+          # Deleting a ref is idempotent: if the branch disappeared between
+          # listing and deletion, treat the HTTP error as success.
+          delete_branch() {
+            local branch="$1"
+            local max_attempts=5
+            local attempt=1
+            local delay=5
+            local output
+
+            while true; do
+              if output=$(gh api --method DELETE \
+                  "repos/${repo}/git/refs/heads/${branch}" 2>&1); then
+                echo "Deleted ${branch}"
+                return 0
+              fi
+              if [[ "$output" == *"HTTP 404"* ||
+                    "$output" == *"Not Found"* ||
+                    "$output" == *"Reference does not exist"* ]]; then
+                echo "Branch ${branch} was already removed"
+                return 0
+              fi
+              if (( attempt >= max_attempts )); then
+                printf 'Failed to delete %s after %d attempts:\n%s\n' \
+                  "$branch" "$max_attempts" "$output" >&2
+                return 1
+              fi
+              printf 'Deleting %s failed (attempt %d/%d): %s\nRetrying in %d seconds...\n' \
+                "$branch" "$attempt" "$max_attempts" "$output" "$delay" >&2
+              sleep "$delay"
+              attempt=$((attempt + 1))
+              delay=$((delay * 2))
+            done
+          }
+
+          if ! branches=$(retry_capture gh api --paginate \
+              "repos/${repo}/branches?per_page=100" \
+              --jq '.[] | select(.name | startswith("task-")) | "\(.name)\t\(.commit.sha)"'); then
+            echo "::warning::Failed to list task-* branches; skipping this run"
+            exit 0
+          fi
+
+          if [[ -z "$branches" ]]; then
+            echo "No task-* branches found"
+            exit 0
+          fi
+
+          failures=0
           while IFS=$'\t' read -r branch sha; do
-            last_change=$(gh api "repos/${repo}/commits/${sha}" --jq '.commit.committer.date')
-            if [[ "${last_change}" < "${cutoff}" ]]; then
-              echo "Deleting ${branch} (last changed: ${last_change})"
-              gh api --method DELETE "repos/${repo}/git/refs/heads/${branch}"
+            [[ -n "$branch" ]] || continue
+
+            if ! last_change=$(retry_capture gh api \
+                "repos/${repo}/commits/${sha}" \
+                --jq '.commit.committer.date'); then
+              echo "::warning::Skipping ${branch}: failed to fetch its last commit date"
+              failures=$((failures + 1))
+              continue
+            fi
+
+            if [[ ! "$last_change" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]; then
+              echo "::warning::Skipping ${branch}: unexpected commit date '${last_change}'"
+              failures=$((failures + 1))
+              continue
+            fi
+
+            if [[ "$last_change" < "$cutoff" ]]; then
+              if ! delete_branch "$branch"; then
+                echo "::warning::Failed to delete ${branch}"
+                failures=$((failures + 1))
+              fi
             else
               echo "Keeping ${branch} (last changed: ${last_change})"
             fi
-          done
+          done <<< "$branches"
+
+          if (( failures > 0 )); then
+            echo "::warning::${failures} task branch(es) could not be processed; they will be retried next run"
+          fi
