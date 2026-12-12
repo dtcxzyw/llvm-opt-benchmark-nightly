@@ -204,13 +204,11 @@ bb.n:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.bo, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit, !prof !1002
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit: ; preds = %bb.n
-  %i.bp = tail call double @llvm.fabs.f64(double %i.bn) ; 2 uses
-  %6 = fcmp une double %i.bp, +inf
+  %i.bp = tail call double @llvm.fabs.f64(double %i.bn)
   %i.bq = tail call double @llvm.trunc.f64(double %i.bn)
   %i.br = fcmp oeq double %i.bq, %i.bn
-  %or.cond.not.i = and i1 %6, %i.br
   %i.bs = fcmp ole double %i.bp, f0x433FFFFFFFFFFFFF
-  %spec.select.i = and i1 %i.bs, %or.cond.not.i
+  %spec.select.i = and i1 %i.bs, %i.br
   br i1 %spec.select.i, label %bb.o, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, !prof !999
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread: ; preds = %bb.n, %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit92, %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit
@@ -352,13 +350,11 @@ bb.af:                                            ; preds = %_ZNK2v820FunctionCa
   br i1 %i.dq, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit106.thread, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit106
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit106: ; preds = %bb.af
-  %i.dr = tail call double @llvm.fabs.f64(double %i.dp) ; 2 uses
-  %7 = fcmp une double %i.dr, +inf
+  %i.dr = tail call double @llvm.fabs.f64(double %i.dp)
   %i.ds = tail call double @llvm.trunc.f64(double %i.dp)
   %i.dt = fcmp oeq double %i.ds, %i.dp
-  %or.cond.not.i104 = and i1 %7, %i.dt
   %i.du = fcmp ole double %i.dr, f0x433FFFFFFFFFFFFF
-  %spec.select.i105 = and i1 %i.du, %or.cond.not.i104
+  %spec.select.i105 = and i1 %i.du, %i.dt
   br i1 %spec.select.i105, label %.critedge, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit106.thread
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit106.thread: ; preds = %bb.af, %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit84, %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit106
@@ -761,13 +757,11 @@ bb.k:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.bd, label %_ZN4node2fs9GetOffsetEN2v85LocalINS1_5ValueEEE.exit, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i: ; preds = %bb.k
-  %i.be = tail call double @llvm.fabs.f64(double %i.bc) ; 2 uses
-  %6 = fcmp une double %i.be, +inf
+  %i.be = tail call double @llvm.fabs.f64(double %i.bc)
   %i.bf = tail call double @llvm.trunc.f64(double %i.bc)
   %i.bg = fcmp oeq double %i.bf, %i.bc
-  %or.cond.not.i.i = and i1 %6, %i.bg
   %i.bh = fcmp ole double %i.be, f0x433FFFFFFFFFFFFF
-  %spec.select.i.i = and i1 %i.bh, %or.cond.not.i.i
+  %spec.select.i.i = and i1 %i.bh, %i.bg
   br i1 %spec.select.i.i, label %bb.l, label %_ZN4node2fs9GetOffsetEN2v85LocalINS1_5ValueEEE.exit
 
 bb.l:                                             ; preds = %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i
@@ -1170,13 +1164,11 @@ bb.h:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.ao, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit, !prof !1002
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit: ; preds = %bb.h
-  %i.ap = tail call double @llvm.fabs.f64(double %i.an) ; 2 uses
-  %5 = fcmp une double %i.ap, +inf
+  %i.ap = tail call double @llvm.fabs.f64(double %i.an)
   %i.aq = tail call double @llvm.trunc.f64(double %i.an)
   %i.ar = fcmp oeq double %i.aq, %i.an
-  %or.cond.not.i = and i1 %5, %i.ar
   %i.as = fcmp ole double %i.ap, f0x433FFFFFFFFFFFFF
-  %spec.select.i = and i1 %i.as, %or.cond.not.i
+  %spec.select.i = and i1 %i.as, %i.ar
   br i1 %spec.select.i, label %bb.i, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, !prof !999
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread: ; preds = %bb.h, %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit46, %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit
@@ -1579,13 +1571,11 @@ bb.n:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.br, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit, !prof !1002
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit: ; preds = %bb.n
-  %i.bs = tail call double @llvm.fabs.f64(double %i.bq) ; 2 uses
-  %7 = fcmp une double %i.bs, +inf
+  %i.bs = tail call double @llvm.fabs.f64(double %i.bq)
   %i.bt = tail call double @llvm.trunc.f64(double %i.bq)
   %i.bu = fcmp oeq double %i.bt, %i.bq
-  %or.cond.not.i = and i1 %7, %i.bu
   %i.bv = fcmp ole double %i.bs, f0x433FFFFFFFFFFFFF
-  %spec.select.i = and i1 %i.bv, %or.cond.not.i
+  %spec.select.i = and i1 %i.bv, %i.bu
   br i1 %spec.select.i, label %bb.o, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, !prof !999
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread: ; preds = %bb.n, %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit99, %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit
@@ -1737,13 +1727,11 @@ bb.ah:                                            ; preds = %_ZNK2v820FunctionCa
   br i1 %i.dt, label %_ZN4node2fs9GetOffsetEN2v85LocalINS1_5ValueEEE.exit, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i: ; preds = %bb.ah
-  %i.du = tail call double @llvm.fabs.f64(double %i.ds) ; 2 uses
-  %8 = fcmp une double %i.du, +inf
+  %i.du = tail call double @llvm.fabs.f64(double %i.ds)
   %i.dv = tail call double @llvm.trunc.f64(double %i.ds)
   %i.dw = fcmp oeq double %i.dv, %i.ds
-  %or.cond.not.i.i = and i1 %8, %i.dw
   %i.dx = fcmp ole double %i.du, f0x433FFFFFFFFFFFFF
-  %spec.select.i.i = and i1 %i.dx, %or.cond.not.i.i
+  %spec.select.i.i = and i1 %i.dx, %i.dw
   br i1 %spec.select.i.i, label %bb.ai, label %_ZN4node2fs9GetOffsetEN2v85LocalINS1_5ValueEEE.exit
 
 bb.ai:                                            ; preds = %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i
@@ -2146,13 +2134,11 @@ bb.k:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.bd, label %_ZN4node2fs9GetOffsetEN2v85LocalINS1_5ValueEEE.exit, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i: ; preds = %bb.k
-  %i.be = tail call double @llvm.fabs.f64(double %i.bc) ; 2 uses
-  %6 = fcmp une double %i.be, +inf
+  %i.be = tail call double @llvm.fabs.f64(double %i.bc)
   %i.bf = tail call double @llvm.trunc.f64(double %i.bc)
   %i.bg = fcmp oeq double %i.bf, %i.bc
-  %or.cond.not.i.i = and i1 %6, %i.bg
   %i.bh = fcmp ole double %i.be, f0x433FFFFFFFFFFFFF
-  %spec.select.i.i = and i1 %i.bh, %or.cond.not.i.i
+  %spec.select.i.i = and i1 %i.bh, %i.bg
   br i1 %spec.select.i.i, label %bb.l, label %_ZN4node2fs9GetOffsetEN2v85LocalINS1_5ValueEEE.exit
 
 bb.l:                                             ; preds = %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i
@@ -2555,13 +2541,11 @@ bb.e:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.aj, label %_ZN4node2fs9GetOffsetEN2v85LocalINS1_5ValueEEE.exit, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i: ; preds = %bb.e
-  %i.ak = tail call double @llvm.fabs.f64(double %i.ai) ; 2 uses
-  %7 = fcmp une double %i.ak, +inf
+  %i.ak = tail call double @llvm.fabs.f64(double %i.ai)
   %i.al = tail call double @llvm.trunc.f64(double %i.ai)
   %i.am = fcmp oeq double %i.al, %i.ai
-  %or.cond.not.i.i = and i1 %7, %i.am
   %i.an = fcmp ole double %i.ak, f0x433FFFFFFFFFFFFF
-  %spec.select.i.i = and i1 %i.an, %or.cond.not.i.i
+  %spec.select.i.i = and i1 %i.an, %i.am
   br i1 %spec.select.i.i, label %bb.f, label %_ZN4node2fs9GetOffsetEN2v85LocalINS1_5ValueEEE.exit
 
 bb.f:                                             ; preds = %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.i
@@ -2964,13 +2948,11 @@ bb.i:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.at, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit, !prof !1002
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit: ; preds = %bb.i
-  %i.au = call double @llvm.fabs.f64(double %i.as) ; 2 uses
-  %8 = fcmp une double %i.au, +inf
+  %i.au = call double @llvm.fabs.f64(double %i.as)
   %i.av = call double @llvm.trunc.f64(double %i.as)
   %i.aw = fcmp oeq double %i.av, %i.as
-  %or.cond.not.i = and i1 %8, %i.aw
   %i.ax = fcmp ole double %i.au, f0x433FFFFFFFFFFFFF
-  %spec.select.i = and i1 %i.ax, %or.cond.not.i
+  %spec.select.i = and i1 %i.ax, %i.aw
   br i1 %spec.select.i, label %bb.j, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, !prof !999
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread: ; preds = %bb.i, %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit79, %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit
@@ -3031,13 +3013,11 @@ bb.o:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.bv, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87.thread, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87, !prof !1002
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87: ; preds = %bb.o
-  %i.bw = call double @llvm.fabs.f64(double %i.bu) ; 2 uses
-  %9 = fcmp une double %i.bw, +inf
+  %i.bw = call double @llvm.fabs.f64(double %i.bu)
   %i.bx = call double @llvm.trunc.f64(double %i.bu)
   %i.by = fcmp oeq double %i.bx, %i.bu
-  %or.cond.not.i85 = and i1 %9, %i.by
   %i.bz = fcmp ole double %i.bw, f0x433FFFFFFFFFFFFF
-  %spec.select.i86 = and i1 %i.bz, %or.cond.not.i85
+  %spec.select.i86 = and i1 %i.bz, %i.by
   br i1 %spec.select.i86, label %bb.p, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87.thread, !prof !999
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87.thread: ; preds = %bb.o, %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit75, %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87
@@ -3440,13 +3420,11 @@ bb.h:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.ao, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit, !prof !1002
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit: ; preds = %bb.h
-  %i.ap = tail call double @llvm.fabs.f64(double %i.an) ; 2 uses
-  %5 = fcmp une double %i.ap, +inf
+  %i.ap = tail call double @llvm.fabs.f64(double %i.an)
   %i.aq = tail call double @llvm.trunc.f64(double %i.an)
   %i.ar = fcmp oeq double %i.aq, %i.an
-  %or.cond.not.i = and i1 %5, %i.ar
   %i.as = fcmp ole double %i.ap, f0x433FFFFFFFFFFFFF
-  %spec.select.i = and i1 %i.as, %or.cond.not.i
+  %spec.select.i = and i1 %i.as, %i.ar
   br i1 %spec.select.i, label %bb.i, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, !prof !999
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread: ; preds = %bb.h, %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit57, %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit
@@ -3507,13 +3485,11 @@ bb.n:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.bq, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit63.thread, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit63, !prof !1002
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit63: ; preds = %bb.n
-  %i.br = tail call double @llvm.fabs.f64(double %i.bp) ; 2 uses
-  %6 = fcmp une double %i.br, +inf
+  %i.br = tail call double @llvm.fabs.f64(double %i.bp)
   %i.bs = tail call double @llvm.trunc.f64(double %i.bp)
   %i.bt = fcmp oeq double %i.bs, %i.bp
-  %or.cond.not.i61 = and i1 %6, %i.bt
   %i.bu = fcmp ole double %i.br, f0x433FFFFFFFFFFFFF
-  %spec.select.i62 = and i1 %i.bu, %or.cond.not.i61
+  %spec.select.i62 = and i1 %i.bu, %i.bt
   br i1 %spec.select.i62, label %bb.o, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit63.thread, !prof !999
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit63.thread: ; preds = %bb.n, %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit53, %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit63
@@ -3916,13 +3892,11 @@ bb.i:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.at, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit, !prof !1002
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit: ; preds = %bb.i
-  %i.au = call double @llvm.fabs.f64(double %i.as) ; 2 uses
-  %8 = fcmp une double %i.au, +inf
+  %i.au = call double @llvm.fabs.f64(double %i.as)
   %i.av = call double @llvm.trunc.f64(double %i.as)
   %i.aw = fcmp oeq double %i.av, %i.as
-  %or.cond.not.i = and i1 %8, %i.aw
   %i.ax = fcmp ole double %i.au, f0x433FFFFFFFFFFFFF
-  %spec.select.i = and i1 %i.ax, %or.cond.not.i
+  %spec.select.i = and i1 %i.ax, %i.aw
   br i1 %spec.select.i, label %bb.j, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread, !prof !999
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit.thread: ; preds = %bb.i, %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit79, %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit
@@ -3983,13 +3957,11 @@ bb.o:                                             ; preds = %_ZNK2v820FunctionCa
   br i1 %i.bv, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87.thread, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87, !prof !1002
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87: ; preds = %bb.o
-  %i.bw = call double @llvm.fabs.f64(double %i.bu) ; 2 uses
-  %9 = fcmp une double %i.bw, +inf
+  %i.bw = call double @llvm.fabs.f64(double %i.bu)
   %i.bx = call double @llvm.trunc.f64(double %i.bu)
   %i.by = fcmp oeq double %i.bx, %i.bu
-  %or.cond.not.i85 = and i1 %9, %i.by
   %i.bz = fcmp ole double %i.bw, f0x433FFFFFFFFFFFFF
-  %spec.select.i86 = and i1 %i.bz, %or.cond.not.i85
+  %spec.select.i86 = and i1 %i.bz, %i.by
   br i1 %spec.select.i86, label %bb.p, label %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87.thread, !prof !999
 
 _ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87.thread: ; preds = %bb.o, %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit75, %_ZN4node11IsSafeJsIntEN2v85LocalINS0_5ValueEEE.exit87

@@ -205,13 +205,11 @@ tailrecurse._crit_edge:                           ; preds = %tailrecurse, %bb.a
   %.tr6.lcssa = phi ptr [ %1, %bb.a ], [ %i.p, %tailrecurse ]
   %i.e = getelementptr inbounds nuw i8, ptr %.tr6.lcssa, i64 24
   %.sroa.0.0.copyload.i5 = load double, ptr %i.e, align 8 ; 4 uses
-  %i.f = tail call double @llvm.fabs.f64(double %.sroa.0.0.copyload.i5) ; 2 uses
-  %2 = fcmp one double %i.f, +inf
+  %i.f = tail call double @llvm.fabs.f64(double %.sroa.0.0.copyload.i5)
   %i.g = tail call double @llvm.trunc.f64(double %.sroa.0.0.copyload.i5)
   %i.h = fcmp oeq double %.sroa.0.0.copyload.i5, %i.g
-  %or.cond.not.i = and i1 %2, %i.h
   %i.i = fcmp ole double %i.f, f0x433FFFFFFFFFFFFF
-  %spec.select.i = and i1 %i.i, %or.cond.not.i
+  %spec.select.i = and i1 %i.i, %i.h
   br i1 %spec.select.i, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %tailrecurse._crit_edge
@@ -614,13 +612,11 @@ tailrecurse._crit_edge.i:                         ; preds = %tailrecurse.i, %bb.
   %.tr6.lcssa.i = phi ptr [ %1, %bb.r ], [ %i.bw, %tailrecurse.i ]
   %i.bn = getelementptr inbounds nuw i8, ptr %.tr6.lcssa.i, i64 24
   %.sroa.0.0.copyload.i5.i = load double, ptr %i.bn, align 8, !noalias !2249 ; 4 uses
-  %i.bo = tail call double @llvm.fabs.f64(double %.sroa.0.0.copyload.i5.i) ; 2 uses
-  %4 = fcmp one double %i.bo, +inf
+  %i.bo = tail call double @llvm.fabs.f64(double %.sroa.0.0.copyload.i5.i)
   %i.bp = tail call double @llvm.trunc.f64(double %.sroa.0.0.copyload.i5.i)
   %i.bq = fcmp oeq double %.sroa.0.0.copyload.i5.i, %i.bp
-  %or.cond.not.i.i = and i1 %4, %i.bq
   %i.br = fcmp ole double %i.bo, f0x433FFFFFFFFFFFFF
-  %spec.select.i.i44 = and i1 %i.br, %or.cond.not.i.i
+  %spec.select.i.i44 = and i1 %i.br, %i.bq
   br i1 %spec.select.i.i44, label %bb.s, label %_ZNK2v88internal6maglev9ValueNode8GetRangeEv.exit.thread
 
 bb.s:                                             ; preds = %tailrecurse._crit_edge.i
