@@ -205,7 +205,7 @@ bb.fk:                                            ; preds = %bb.fi, %bb.fj
   %i.wr = select i1 %i.vn, i32 24, i32 768
   %i.ws = mul nuw nsw i32 %i.wf, %i.wr
   %narrow581 = add nuw nsw i32 %i.ws, 24
-  %i.wt = and i32 %narrow581, 8160
+  %i.wt = and i32 %narrow581, 4064
   %i.wu = zext nneg i32 %i.wt to i64              ; 3 uses
   store i64 %i.wu, ptr %i.ax, align 8, !tbaa !40
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ay) #23

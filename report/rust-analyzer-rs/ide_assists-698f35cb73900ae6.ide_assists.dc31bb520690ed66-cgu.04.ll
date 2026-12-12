@@ -204,13 +204,13 @@ _RINvXs8G_CsileJQcQObtj_7hir_defNtB7_12GenericDefIdNtNtCshzWfHUSfYae_4core4hash4
 
 bb.b:                                             ; preds = %bb.a
   %i.o = zext nneg i32 %i.e to i64
-  %i.p = add nsw i64 %i.c, %i.o
+  %i.p = add nuw nsw i64 %i.c, %i.o
   %i.q = mul i64 %i.p, -1065810590584100411
   br label %_RINvXs3_NtNtCshzWfHUSfYae_4core4hash5implsRNtCs8Xq8PKFYOms_3hir5LocalNtB8_4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherECsiU5vK8fN4ZC_11ide_assists.exit
 
 bb.c:                                             ; preds = %bb.a
   %i.r = zext nneg i32 %i.e to i64
-  %i.s = add nsw i64 %i.c, %i.r
+  %i.s = add nuw nsw i64 %i.c, %i.r
   %i.t = mul i64 %i.s, -1065810590584100411
   br label %_RINvXs3_NtNtCshzWfHUSfYae_4core4hash5implsRNtCs8Xq8PKFYOms_3hir5LocalNtB8_4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherECsiU5vK8fN4ZC_11ide_assists.exit
 

@@ -202,7 +202,7 @@ _ZN4absl18container_internal12_GLOBAL__N_135InitializeThreeElementsControlBytesE
   %i.bo = lshr i64 %i.bj, 57
   %i.bp = or disjoint i64 %i.bo, 128              ; 2 uses
   %i.bq = mul nuw nsw i64 %i.bf, 1099511628032
-  %5 = add nuw nsw i64 %i.bq, -9187342685793419136
+  %5 = or disjoint i64 %i.bq, -9187342685793419136
   %i.br = shl nuw nsw i64 %i.bn, 3                ; 2 uses
   %i.bs = shl nuw nsw i64 %i.bp, %i.br
   %i.bt = xor i64 %i.bs, %5
@@ -551,7 +551,7 @@ _ZN4absl18container_internal12_GLOBAL__N_135InitializeThreeElementsControlBytesE
   %i.bo = lshr i64 %i.bj, 57
   %i.bp = or disjoint i64 %i.bo, 128              ; 2 uses
   %i.bq = mul nuw nsw i64 %i.bf, 1099511628032
-  %5 = add nuw nsw i64 %i.bq, -9187342685793419136
+  %5 = or disjoint i64 %i.bq, -9187342685793419136
   %i.br = shl nuw nsw i64 %i.bn, 3                ; 2 uses
   %i.bs = shl nuw nsw i64 %i.bp, %i.br
   %i.bt = xor i64 %i.bs, %5
@@ -762,7 +762,7 @@ _ZN4absl18container_internal12_GLOBAL__N_135InitializeThreeElementsControlBytesE
   %i.bo = lshr i64 %i.bj, 57
   %i.bp = or disjoint i64 %i.bo, 128              ; 2 uses
   %i.bq = mul nuw nsw i64 %i.bf, 1099511628032
-  %5 = add nuw nsw i64 %i.bq, -9187342685793419136
+  %5 = or disjoint i64 %i.bq, -9187342685793419136
   %i.br = shl nuw nsw i64 %i.bn, 3                ; 2 uses
   %i.bs = shl nuw nsw i64 %i.bp, %i.br
   %i.bt = xor i64 %i.bs, %5
@@ -975,7 +975,7 @@ _ZN4absl18container_internal12_GLOBAL__N_135InitializeThreeElementsControlBytesE
   %i.bo = lshr i64 %i.bj, 57
   %i.bp = or disjoint i64 %i.bo, 128              ; 2 uses
   %i.bq = mul nuw nsw i64 %i.bf, 1099511628032
-  %5 = add nuw nsw i64 %i.bq, -9187342685793419136
+  %5 = or disjoint i64 %i.bq, -9187342685793419136
   %i.br = shl nuw nsw i64 %i.bn, 3                ; 2 uses
   %i.bs = shl nuw nsw i64 %i.bp, %i.br
   %i.bt = xor i64 %i.bs, %5
@@ -1188,7 +1188,7 @@ _ZN4absl18container_internal12_GLOBAL__N_135InitializeThreeElementsControlBytesE
   %i.bo = lshr i64 %i.bj, 57
   %i.bp = or disjoint i64 %i.bo, 128              ; 2 uses
   %i.bq = mul nuw nsw i64 %i.bf, 1099511628032
-  %5 = add nuw nsw i64 %i.bq, -9187342685793419136
+  %5 = or disjoint i64 %i.bq, -9187342685793419136
   %i.br = shl nuw nsw i64 %i.bn, 3                ; 2 uses
   %i.bs = shl nuw nsw i64 %i.bp, %i.br
   %i.bt = xor i64 %i.bs, %5
@@ -1591,7 +1591,7 @@ _ZN4absl18container_internal12_GLOBAL__N_135InitializeThreeElementsControlBytesE
   %i.bp = lshr i64 %i.bk, 57
   %i.bq = or disjoint i64 %i.bb, 128              ; 2 uses
   %i.br = mul nuw nsw i64 %i.bp, 1099511628032
-  %4 = add nuw nsw i64 %i.br, -9187342685793419136
+  %4 = or disjoint i64 %i.br, -9187342685793419136
   %i.bs = shl nuw nsw i64 %i.bo, 3                ; 2 uses
   %i.bt = shl nuw nsw i64 %i.bq, %i.bs
   %i.bu = xor i64 %i.bt, %4
