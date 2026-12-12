@@ -1,0 +1,394 @@
+diff --git a/llvm/lib/Transforms/Scalar/LoopIdiomRecognize.cpp b/llvm/lib/Transforms/Scalar/LoopIdiomRecognize.cpp
+index 565699c383b8e..4dbc0bc7fc85d 100644
+--- a/llvm/lib/Transforms/Scalar/LoopIdiomRecognize.cpp
++++ b/llvm/lib/Transforms/Scalar/LoopIdiomRecognize.cpp
+@@ -246,7 +246,7 @@ class LoopIdiomRecognize {
+                                   Instruction *TheLoad,
+                                   const SCEVAddRecExpr *StoreEv,
+                                   const SCEVAddRecExpr *LoadEv,
+-                                  const SCEV *BECount);
++                                  const SCEV *BECount, bool IsNegStride);
+   bool avoidLIRForMultiBlockLoop(bool IsMemset = false,
+                                  bool IsLoopMemset = false);
+   bool optimizeCRCLoop(const PolynomialInfo &Info);
+@@ -812,8 +812,8 @@ bool LoopIdiomRecognize::processLoopMemIntrinsic(
+ /// processLoopMemCpy - See if this memcpy can be promoted to a large memcpy
+ bool LoopIdiomRecognize::processLoopMemCpy(MemCpyInst *MCI,
+                                            const SCEV *BECount) {
+-  // We can only handle non-volatile memcpys with a constant size.
+-  if (MCI->isVolatile() || !isa<ConstantInt>(MCI->getLength()))
++  // We can only handle non-volatile memcpys.
++  if (MCI->isVolatile())
+     return false;
+ 
+   // If we're not allowed to hack on memcpy, we fail. We don't mess with the
+@@ -832,46 +832,74 @@ bool LoopIdiomRecognize::processLoopMemCpy(MemCpyInst *MCI,
+   // something else, it's a random load or store we can't handle.
+   const SCEV *StoreEv = SE->getSCEV(Dest);
+   const SCEV *LoadEv = SE->getSCEV(Source);
+-  const APInt *StoreStrideValue, *LoadStrideValue;
+-  if (!match(StoreEv,
+-             m_scev_AffineAddRec(m_SCEV(), m_scev_APInt(StoreStrideValue),
+-                                 m_SpecificLoop(CurLoop))) ||
+-      !match(LoadEv,
+-             m_scev_AffineAddRec(m_SCEV(), m_scev_APInt(LoadStrideValue),
+-                                 m_SpecificLoop(CurLoop))))
+-    return false;
++  const SCEV *StoreStrideEv, *LoadStrideEv;
++  if (!match(StoreEv, m_scev_AffineAddRec(m_SCEV(), m_SCEV(StoreStrideEv),
++                                          m_SpecificLoop(CurLoop))) ||
++      !match(LoadEv, m_scev_AffineAddRec(m_SCEV(), m_SCEV(LoadStrideEv),
++                                         m_SpecificLoop(CurLoop))))
++    return false;
++
++  const SCEV *SizeEv;
++  bool IsNegStride;
++  if (auto *CI = dyn_cast<ConstantInt>(MCI->getLength())) {
++    const APInt *StoreStrideValue, *LoadStrideValue;
++    if (!match(StoreStrideEv, m_scev_APInt(StoreStrideValue)) ||
++        !match(LoadStrideEv, m_scev_APInt(LoadStrideValue)))
++      return false;
+ 
+-  // Reject memcpys that are so large that they overflow an unsigned.
+-  uint64_t SizeInBytes = cast<ConstantInt>(MCI->getLength())->getZExtValue();
+-  if ((SizeInBytes >> 32) != 0)
+-    return false;
++    // Reject memcpys that are so large that they overflow an unsigned.
++    uint64_t SizeInBytes = CI->getZExtValue();
++    if ((SizeInBytes >> 32) != 0)
++      return false;
+ 
+-  // Huge stride value - give up
+-  if (StoreStrideValue->getBitWidth() > 64 ||
+-      LoadStrideValue->getBitWidth() > 64)
+-    return false;
++    // Huge stride value - give up
++    if (StoreStrideValue->getBitWidth() > 64 ||
++        LoadStrideValue->getBitWidth() > 64)
++      return false;
+ 
+-  if (SizeInBytes != *StoreStrideValue && SizeInBytes != -*StoreStrideValue) {
+-    ORE.emit([&]() {
+-      return OptimizationRemarkMissed(DEBUG_TYPE, "SizeStrideUnequal", MCI)
+-             << ore::NV("Inst", "memcpy") << " in "
+-             << ore::NV("Function", MCI->getFunction())
+-             << " function will not be hoisted: "
+-             << ore::NV("Reason", "memcpy size is not equal to stride");
+-    });
+-    return false;
+-  }
++    if (SizeInBytes != *StoreStrideValue && SizeInBytes != -*StoreStrideValue) {
++      ORE.emit([&]() {
++        return OptimizationRemarkMissed(DEBUG_TYPE, "SizeStrideUnequal", MCI)
++               << ore::NV("Inst", "memcpy") << " in "
++               << ore::NV("Function", MCI->getFunction())
++               << " function will not be hoisted: "
++               << ore::NV("Reason", "memcpy size is not equal to stride");
++      });
++      return false;
++    }
+ 
+-  int64_t StoreStrideInt = StoreStrideValue->getSExtValue();
+-  int64_t LoadStrideInt = LoadStrideValue->getSExtValue();
+-  // Check if the load stride matches the store stride.
+-  if (StoreStrideInt != LoadStrideInt)
+-    return false;
++    // Check if the load stride matches the store stride. The strides can have
++    // different types when the pointers have different index widths, so
++    // compare the values.
++    if (StoreStrideValue->getSExtValue() != LoadStrideValue->getSExtValue())
++      return false;
++
++    SizeEv = SE->getConstant(Dest->getType(), SizeInBytes);
++    IsNegStride = SizeInBytes == -*StoreStrideValue;
++  } else {
++    // Same rules as processLoopMemSet.
++    if (Dest->getType()->getPointerAddressSpace() != 0 ||
++        Source->getType()->getPointerAddressSpace() != 0)
++      return false;
++    // Both pointers are in address space 0, so the strides have the same type.
++    if (StoreStrideEv != LoadStrideEv)
++      return false;
++    SizeEv = SE->getSCEV(MCI->getLength());
++    if (!SE->isLoopInvariant(SizeEv, CurLoop))
++      return false;
++    IsNegStride = StoreStrideEv->isNonConstantNegative();
++    const SCEV *PositiveStride =
++        IsNegStride ? SE->getNegativeSCEV(StoreStrideEv) : StoreStrideEv;
++    if (PositiveStride != SizeEv &&
++        SE->applyLoopGuards(PositiveStride, CurLoop) !=
++            SE->applyLoopGuards(SizeEv, CurLoop))
++      return false;
++  }
+ 
+   return processLoopStoreOfLoopLoad(
+-      Dest, Source, SE->getConstant(Dest->getType(), SizeInBytes),
+-      MCI->getDestAlign(), MCI->getSourceAlign(), MCI, MCI,
+-      cast<SCEVAddRecExpr>(StoreEv), cast<SCEVAddRecExpr>(LoadEv), BECount);
++      Dest, Source, SizeEv, MCI->getDestAlign(), MCI->getSourceAlign(), MCI,
++      MCI, cast<SCEVAddRecExpr>(StoreEv), cast<SCEVAddRecExpr>(LoadEv), BECount,
++      IsNegStride);
+ }
+ 
+ /// processLoopMemSet - See if this memset can be promoted to a large memset.
+@@ -1334,9 +1362,10 @@ bool LoopIdiomRecognize::processLoopStoreOfLoopLoad(StoreInst *SI,
+   const SCEVAddRecExpr *LoadEv = cast<SCEVAddRecExpr>(SE->getSCEV(LoadPtr));
+ 
+   const SCEV *StoreSizeSCEV = SE->getConstant(StorePtr->getType(), StoreSize);
++  bool IsNegStride = StoreSize == -getStoreStride(StoreEv);
+   return processLoopStoreOfLoopLoad(StorePtr, LoadPtr, StoreSizeSCEV,
+                                     SI->getAlign(), LI->getAlign(), SI, LI,
+-                                    StoreEv, LoadEv, BECount);
++                                    StoreEv, LoadEv, BECount, IsNegStride);
+ }
+ 
+ namespace {
+@@ -1393,7 +1422,7 @@ bool LoopIdiomRecognize::processLoopStoreOfLoopLoad(
+     Value *DestPtr, Value *SourcePtr, const SCEV *StoreSizeSCEV,
+     MaybeAlign StoreAlign, MaybeAlign LoadAlign, Instruction *TheStore,
+     Instruction *TheLoad, const SCEVAddRecExpr *StoreEv,
+-    const SCEVAddRecExpr *LoadEv, const SCEV *BECount) {
++    const SCEVAddRecExpr *LoadEv, const SCEV *BECount, bool IsNegStride) {
+   // We currently don't convert inline intrinsics into larger ones, to avoid
+   // code size increase. `processLoopMemCpy` checks that the intrinsic is not
+   // inline before calling this function.
+@@ -1415,14 +1444,14 @@ bool LoopIdiomRecognize::processLoopStoreOfLoopLoad(
+   unsigned StrAS = DestPtr->getType()->getPointerAddressSpace();
+   Type *IntIdxTy = Builder.getIntNTy(DL->getIndexSizeInBits(StrAS));
+ 
+-  APInt Stride = getStoreStride(StoreEv);
++  // The size is constant except when the store is a memcpy with a
++  // loop-invariant non-constant length. The size is only used on paths that
++  // require a constant size (atomics, load/store memmove, the range attribute).
+   const SCEVConstant *ConstStoreSize = dyn_cast<SCEVConstant>(StoreSizeSCEV);
+-
+-  // TODO: Deal with non-constant size; Currently expect constant store size
+-  assert(ConstStoreSize && "store size is expected to be a constant");
+-
+-  int64_t StoreSize = ConstStoreSize->getValue()->getZExtValue();
+-  bool IsNegStride = StoreSize == -Stride;
++  assert((ConstStoreSize || isa<MemCpyInst>(TheStore)) &&
++         "only memcpy can have a non-constant size");
++  int64_t StoreSize =
++      ConstStoreSize ? ConstStoreSize->getValue()->getZExtValue() : 0;
+ 
+   // Handle negative strided loops.
+   if (IsNegStride)
+@@ -1512,6 +1541,8 @@ bool LoopIdiomRecognize::processLoopStoreOfLoopLoad(
+   bool UseMemMove = IsMemCpy ? Verifier.IsSameObject : LoopAccessStore;
+ 
+   if (IsAtomic) {
++    assert(ConstStoreSize && "atomic store size is expected to be a constant");
++
+     // For now don't support unordered atomic memmove.
+     if (UseMemMove)
+       return Changed;
+@@ -1573,7 +1604,8 @@ bool LoopIdiomRecognize::processLoopStoreOfLoopLoad(
+         StoreBasePtr, *StoreAlign, LoadBasePtr, *LoadAlign, NumBytes, StoreSize,
+         AATags);
+   }
+-  addRangeAttrFromTripCount(NewCall, StoreSize, CurLoop, SE);
++  if (ConstStoreSize)
++    addRangeAttrFromTripCount(NewCall, StoreSize, CurLoop, SE);
+   NewCall->setDebugLoc(TheStore->getDebugLoc());
+ 
+   if (MSSAU) {
+diff --git a/llvm/test/Transforms/LoopIdiom/memcpy-runtime-size.ll b/llvm/test/Transforms/LoopIdiom/memcpy-runtime-size.ll
+new file mode 100644
+index 0000000000000..8b1736224f7e3
+--- /dev/null
++++ b/llvm/test/Transforms/LoopIdiom/memcpy-runtime-size.ll
+@@ -0,0 +1,193 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 6
++; RUN: opt -passes=loop-idiom -S < %s | FileCheck %s
++
++target datalayout = "p1:32:32"
++
++; The goal is to optimize the following loop:
++;
++;   for (x = 0; x < n; x++)
++;     for (c = 0; c < m; c++)
++;       dst[m*x + c] = src[m*x + c];
++;
++; Both loops together copy n*m contiguous i16s. Turn the inner loop into
++; `memcpy(dst + 2*m*x, src + 2*m*x, 2*m)` and then widen that into one memcpy
++; over the outer loop.
++define void @copy_nested(ptr noalias %dst, ptr noalias %src, i64 %n, i64 %m) {
++; CHECK-LABEL: define void @copy_nested(
++; CHECK-SAME: ptr noalias [[DST:%.*]], ptr noalias [[SRC:%.*]], i64 [[N:%.*]], i64 [[M:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*:]]
++; CHECK-NEXT:    [[N_ZERO:%.*]] = icmp eq i64 [[N]], 0
++; CHECK-NEXT:    [[M_ZERO:%.*]] = icmp eq i64 [[M]], 0
++; CHECK-NEXT:    [[SKIP:%.*]] = or i1 [[N_ZERO]], [[M_ZERO]]
++; CHECK-NEXT:    br i1 [[SKIP]], label %[[EXIT:.*]], label %[[OUTER_PREHEADER:.*]]
++; CHECK:       [[OUTER_PREHEADER]]:
++; CHECK-NEXT:    [[TMP0:%.*]] = shl i64 [[M]], 1
++; CHECK-NEXT:    [[TMP1:%.*]] = shl nuw i64 [[M]], 1
++; CHECK-NEXT:    [[TMP2:%.*]] = mul i64 [[M]], [[N]]
++; CHECK-NEXT:    [[TMP3:%.*]] = shl i64 [[TMP2]], 1
++; CHECK-NEXT:    call void @llvm.memcpy.p0.p0.i64(ptr align 2 [[DST]], ptr align 2 [[SRC]], i64 [[TMP3]], i1 false)
++; CHECK-NEXT:    br label %[[OUTER:.*]]
++; CHECK:       [[OUTER]]:
++; CHECK-NEXT:    [[X:%.*]] = phi i64 [ [[X_NEXT:%.*]], %[[OUTER_LATCH:.*]] ], [ 0, %[[OUTER_PREHEADER]] ]
++; CHECK-NEXT:    [[TMP4:%.*]] = mul i64 [[TMP0]], [[X]]
++; CHECK-NEXT:    [[SCEVGEP:%.*]] = getelementptr i8, ptr [[DST]], i64 [[TMP4]]
++; CHECK-NEXT:    [[SCEVGEP1:%.*]] = getelementptr i8, ptr [[SRC]], i64 [[TMP4]]
++; CHECK-NEXT:    [[BASE:%.*]] = mul nuw i64 [[X]], [[M]]
++; CHECK-NEXT:    br label %[[INNER:.*]]
++; CHECK:       [[INNER]]:
++; CHECK-NEXT:    [[C:%.*]] = phi i64 [ 0, %[[OUTER]] ], [ [[C_NEXT:%.*]], %[[INNER]] ]
++; CHECK-NEXT:    [[IDX:%.*]] = add nuw i64 [[BASE]], [[C]]
++; CHECK-NEXT:    [[S:%.*]] = getelementptr inbounds nuw i16, ptr [[SRC]], i64 [[IDX]]
++; CHECK-NEXT:    [[V:%.*]] = load i16, ptr [[S]], align 2
++; CHECK-NEXT:    [[D:%.*]] = getelementptr inbounds nuw i16, ptr [[DST]], i64 [[IDX]]
++; CHECK-NEXT:    [[C_NEXT]] = add nuw i64 [[C]], 1
++; CHECK-NEXT:    [[C_DONE:%.*]] = icmp eq i64 [[C_NEXT]], [[M]]
++; CHECK-NEXT:    br i1 [[C_DONE]], label %[[OUTER_LATCH]], label %[[INNER]]
++; CHECK:       [[OUTER_LATCH]]:
++; CHECK-NEXT:    [[X_NEXT]] = add nuw i64 [[X]], 1
++; CHECK-NEXT:    [[X_DONE:%.*]] = icmp eq i64 [[X_NEXT]], [[N]]
++; CHECK-NEXT:    br i1 [[X_DONE]], label %[[EXIT_LOOPEXIT:.*]], label %[[OUTER]]
++; CHECK:       [[EXIT_LOOPEXIT]]:
++; CHECK-NEXT:    br label %[[EXIT]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret void
++;
++entry:
++  %n.zero = icmp eq i64 %n, 0
++  %m.zero = icmp eq i64 %m, 0
++  %skip = or i1 %n.zero, %m.zero
++  br i1 %skip, label %exit, label %outer
++
++outer:
++  %x = phi i64 [ 0, %entry ], [ %x.next, %outer.latch ]
++  %base = mul nuw i64 %x, %m
++  br label %inner
++
++inner:
++  %c = phi i64 [ 0, %outer ], [ %c.next, %inner ]
++  %idx = add nuw i64 %base, %c
++  %s = getelementptr inbounds nuw i16, ptr %src, i64 %idx
++  %v = load i16, ptr %s, align 2
++  %d = getelementptr inbounds nuw i16, ptr %dst, i64 %idx
++  store i16 %v, ptr %d, align 2
++  %c.next = add nuw i64 %c, 1
++  %c.done = icmp eq i64 %c.next, %m
++  br i1 %c.done, label %outer.latch, label %inner
++
++outer.latch:
++  %x.next = add nuw i64 %x, 1
++  %x.done = icmp eq i64 %x.next, %n
++  br i1 %x.done, label %exit, label %outer
++
++exit:
++  ret void
++}
++
++; memcpy with a loop-invariant non-constant length equal to the stride.
++define void @memcpy_invariant(ptr noalias %dst, ptr noalias %src, i64 %n, i64 %size) {
++; CHECK-LABEL: define void @memcpy_invariant(
++; CHECK-SAME: ptr noalias [[DST:%.*]], ptr noalias [[SRC:%.*]], i64 [[N:%.*]], i64 [[SIZE:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*]]:
++; CHECK-NEXT:    [[TMP0:%.*]] = mul nuw i64 [[SIZE]], [[N]]
++; CHECK-NEXT:    call void @llvm.memcpy.p0.p0.i64(ptr [[DST]], ptr [[SRC]], i64 [[TMP0]], i1 false)
++; CHECK-NEXT:    br label %[[LOOP:.*]]
++; CHECK:       [[LOOP]]:
++; CHECK-NEXT:    [[X:%.*]] = phi i64 [ 0, %[[ENTRY]] ], [ [[X_NEXT:%.*]], %[[LOOP]] ]
++; CHECK-NEXT:    [[OFF:%.*]] = mul nuw i64 [[X]], [[SIZE]]
++; CHECK-NEXT:    [[D:%.*]] = getelementptr inbounds nuw i8, ptr [[DST]], i64 [[OFF]]
++; CHECK-NEXT:    [[S:%.*]] = getelementptr inbounds nuw i8, ptr [[SRC]], i64 [[OFF]]
++; CHECK-NEXT:    [[X_NEXT]] = add nuw i64 [[X]], 1
++; CHECK-NEXT:    [[DONE:%.*]] = icmp eq i64 [[X_NEXT]], [[N]]
++; CHECK-NEXT:    br i1 [[DONE]], label %[[EXIT:.*]], label %[[LOOP]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %loop
++
++loop:
++  %x = phi i64 [ 0, %entry ], [ %x.next, %loop ]
++  %off = mul nuw i64 %x, %size
++  %d = getelementptr inbounds nuw i8, ptr %dst, i64 %off
++  %s = getelementptr inbounds nuw i8, ptr %src, i64 %off
++  call void @llvm.memcpy.p0.p0.i64(ptr %d, ptr %s, i64 %size, i1 false)
++  %x.next = add nuw i64 %x, 1
++  %done = icmp eq i64 %x.next, %n
++  br i1 %done, label %exit, label %loop
++
++exit:
++  ret void
++}
++
++; Same loop, constant length.
++define void @memcpy_constant(ptr noalias %dst, ptr noalias %src, i64 %n) {
++; CHECK-LABEL: define void @memcpy_constant(
++; CHECK-SAME: ptr noalias [[DST:%.*]], ptr noalias [[SRC:%.*]], i64 [[N:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*]]:
++; CHECK-NEXT:    [[TMP0:%.*]] = shl nuw i64 [[N]], 2
++; CHECK-NEXT:    call void @llvm.memcpy.p0.p0.i64(ptr [[DST]], ptr [[SRC]], i64 [[TMP0]], i1 false)
++; CHECK-NEXT:    br label %[[LOOP:.*]]
++; CHECK:       [[LOOP]]:
++; CHECK-NEXT:    [[X:%.*]] = phi i64 [ 0, %[[ENTRY]] ], [ [[X_NEXT:%.*]], %[[LOOP]] ]
++; CHECK-NEXT:    [[OFF:%.*]] = mul nuw i64 [[X]], 4
++; CHECK-NEXT:    [[D:%.*]] = getelementptr inbounds nuw i8, ptr [[DST]], i64 [[OFF]]
++; CHECK-NEXT:    [[S:%.*]] = getelementptr inbounds nuw i8, ptr [[SRC]], i64 [[OFF]]
++; CHECK-NEXT:    [[X_NEXT]] = add nuw i64 [[X]], 1
++; CHECK-NEXT:    [[DONE:%.*]] = icmp eq i64 [[X_NEXT]], [[N]]
++; CHECK-NEXT:    br i1 [[DONE]], label %[[EXIT:.*]], label %[[LOOP]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %loop
++
++loop:
++  %x = phi i64 [ 0, %entry ], [ %x.next, %loop ]
++  %off = mul nuw i64 %x, 4
++  %d = getelementptr inbounds nuw i8, ptr %dst, i64 %off
++  %s = getelementptr inbounds nuw i8, ptr %src, i64 %off
++  call void @llvm.memcpy.p0.p0.i64(ptr %d, ptr %s, i64 4, i1 false)
++  %x.next = add nuw i64 %x, 1
++  %done = icmp eq i64 %x.next, %n
++  br i1 %done, label %exit, label %loop
++
++exit:
++  ret void
++}
++
++; Constant length, but the source has a 32-bit index type, so the strides are
++; `i64 4` and `i32 4`. They are still equal.
++define void @memcpy_constant_mixed_index_width(ptr noalias %dst, ptr addrspace(1) noalias %src, i64 %n) {
++; CHECK-LABEL: define void @memcpy_constant_mixed_index_width(
++; CHECK-SAME: ptr noalias [[DST:%.*]], ptr addrspace(1) noalias [[SRC:%.*]], i64 [[N:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*]]:
++; CHECK-NEXT:    [[TMP0:%.*]] = shl nuw i64 [[N]], 2
++; CHECK-NEXT:    call void @llvm.memcpy.p0.p1.i64(ptr [[DST]], ptr addrspace(1) [[SRC]], i64 [[TMP0]], i1 false)
++; CHECK-NEXT:    br label %[[LOOP:.*]]
++; CHECK:       [[LOOP]]:
++; CHECK-NEXT:    [[X:%.*]] = phi i64 [ 0, %[[ENTRY]] ], [ [[X_NEXT:%.*]], %[[LOOP]] ]
++; CHECK-NEXT:    [[OFF:%.*]] = mul nuw i64 [[X]], 4
++; CHECK-NEXT:    [[D:%.*]] = getelementptr inbounds nuw i8, ptr [[DST]], i64 [[OFF]]
++; CHECK-NEXT:    [[S:%.*]] = getelementptr inbounds nuw i8, ptr addrspace(1) [[SRC]], i64 [[OFF]]
++; CHECK-NEXT:    [[X_NEXT]] = add nuw i64 [[X]], 1
++; CHECK-NEXT:    [[DONE:%.*]] = icmp eq i64 [[X_NEXT]], [[N]]
++; CHECK-NEXT:    br i1 [[DONE]], label %[[EXIT:.*]], label %[[LOOP]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %loop
++
++loop:
++  %x = phi i64 [ 0, %entry ], [ %x.next, %loop ]
++  %off = mul nuw i64 %x, 4
++  %d = getelementptr inbounds nuw i8, ptr %dst, i64 %off
++  %s = getelementptr inbounds nuw i8, ptr addrspace(1) %src, i64 %off
++  call void @llvm.memcpy.p0.p1.i64(ptr %d, ptr addrspace(1) %s, i64 4, i1 false)
++  %x.next = add nuw i64 %x, 1
++  %done = icmp eq i64 %x.next, %n
++  br i1 %done, label %exit, label %loop
++
++exit:
++  ret void
++}
