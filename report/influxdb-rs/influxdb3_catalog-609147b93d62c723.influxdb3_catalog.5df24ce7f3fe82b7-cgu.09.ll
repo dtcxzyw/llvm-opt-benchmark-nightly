@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.e = load i16, ptr %i.d, align 2, !alias.scope !4140, !noalias !4141, !noundef !24
   %i.f = zext i16 %i.e to i64
-  %i.g = add nsw i64 %i.c, %i.f
+  %i.g = add nuw nsw i64 %i.c, %i.f
   %i.h = mul i64 %i.g, -1065810590584100411
   br label %.sink.split.i.i
 

@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.m
 _RINvXs3_NtNtCshzWfHUSfYae_4core4hash5implsRNtNtNtCs6oosyzwIepl_6ide_db14syntax_helpers9tree_diff17TreeDiffInsertPosNtB8_4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherEBL_.exit: ; preds = %bb.e, %bb.f, %bb.h, %bb.i, %bb.k, %bb.l, %bb.n, %bb.o
   %.sroa.01.0.i7.sink.i.i = phi i32 [ %i.m, %bb.f ], [ %i.s, %bb.l ], [ %i.v, %bb.o ], [ %i.r, %bb.k ], [ %i.u, %bb.n ], [ %i.l, %bb.e ], [ %i.o, %bb.h ], [ %i.p, %bb.i ]
   %i.w = mul nuw nsw i64 %i.a, -1065810590584100411
-  %i.x = add nsw i64 %i.w, %i.d
+  %i.x = add nuw nsw i64 %i.w, %i.d
   %i.y = mul i64 %i.x, -1065810590584100411
   %i.z = ptrtoint ptr %.sroa.0.0.i6.i.i to i64
   %i.aa = add i64 %i.y, %i.z
@@ -608,13 +608,13 @@ _RINvXs8G_CsileJQcQObtj_7hir_defNtB7_12GenericDefIdNtNtCshzWfHUSfYae_4core4hash4
 
 bb.b:                                             ; preds = %bb.a
   %i.o = zext nneg i32 %i.e to i64
-  %i.p = add nsw i64 %i.c, %i.o
+  %i.p = add nuw nsw i64 %i.c, %i.o
   %i.q = mul i64 %i.p, -1065810590584100411
   br label %_RINvXs3_NtNtCshzWfHUSfYae_4core4hash5implsRNtCs8Xq8PKFYOms_3hir5LocalNtB8_4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherECs6oosyzwIepl_6ide_db.exit
 
 bb.c:                                             ; preds = %bb.a
   %i.r = zext nneg i32 %i.e to i64
-  %i.s = add nsw i64 %i.c, %i.r
+  %i.s = add nuw nsw i64 %i.c, %i.r
   %i.t = mul i64 %i.s, -1065810590584100411
   br label %_RINvXs3_NtNtCshzWfHUSfYae_4core4hash5implsRNtCs8Xq8PKFYOms_3hir5LocalNtB8_4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherECs6oosyzwIepl_6ide_db.exit
 

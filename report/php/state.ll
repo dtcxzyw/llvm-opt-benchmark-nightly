@@ -62,12 +62,12 @@ bb.c:                                             ; preds = %bb.b
   %.0.copyload.i = load i64, ptr %.0.i, align 1   ; 2 uses
   %i.c = insertelement <4 x i64> poison, i64 %.0.copyload.i, i64 0
   %i.d = shufflevector <4 x i64> %i.c, <4 x i64> poison, <4 x i32> zeroinitializer
-  %i.e = xor <4 x i64> %i.d, <i64 940422246894996749, i64 0, i64 2748926567846913574, i64 4340410370284600380>
-  %3 = xor i64 %.0.copyload.i, -1
+  %i.e = xor <4 x i64> %i.d, <i64 2748926567846913574, i64 0, i64 4340410370284600380, i64 940422246894996749>
   %i.f = add <4 x i64> %i.e, splat (i64 -72340172838076673)
   %i.g = tail call i64 @llvm.vector.reduce.or.v4i64(<4 x i64> %i.f)
-  %i.h = and i64 %i.g, %3
-  %i.i = and i64 %i.h, -9187201950435737472       ; 2 uses
+  %i.h = and i64 %.0.copyload.i, -9187201950435737472
+  %3 = xor i64 %i.h, -9187201950435737472
+  %i.i = and i64 %i.g, %3                         ; 2 uses
   %.not25.i = icmp eq i64 %i.i, 0
   br i1 %.not25.i, label %bb.b, label %bb.d, !llvm.loop !0
 
@@ -470,12 +470,12 @@ bb.f:                                             ; preds = %bb.e
   %.0.copyload.i = load i64, ptr %.0.i, align 1   ; 2 uses
   %i.p = insertelement <4 x i64> poison, i64 %.0.copyload.i, i64 0
   %i.q = shufflevector <4 x i64> %i.p, <4 x i64> poison, <4 x i32> zeroinitializer
-  %i.r = xor <4 x i64> %i.q, <i64 940422246894996749, i64 0, i64 2748926567846913574, i64 2459565876494606882>
-  %3 = xor i64 %.0.copyload.i, -1
+  %i.r = xor <4 x i64> %i.q, <i64 2748926567846913574, i64 0, i64 2459565876494606882, i64 940422246894996749>
   %i.s = add <4 x i64> %i.r, splat (i64 -72340172838076673)
   %i.t = tail call i64 @llvm.vector.reduce.or.v4i64(<4 x i64> %i.s)
-  %i.u = and i64 %i.t, %3
-  %i.v = and i64 %i.u, -9187201950435737472       ; 2 uses
+  %i.u = and i64 %.0.copyload.i, -9187201950435737472
+  %3 = xor i64 %i.u, -9187201950435737472
+  %i.v = and i64 %i.t, %3                         ; 2 uses
   %.not25.i = icmp eq i64 %i.v, 0
   br i1 %.not25.i, label %bb.e, label %bb.g, !llvm.loop !0
 

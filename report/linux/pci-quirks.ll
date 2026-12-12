@@ -204,9 +204,9 @@ bb.v:                                             ; preds = %bb.u
   %i.bj = load i32, ptr %i.b, align 4
   %i.bk = and i32 %i.bj, -4634
   %i.bl = mul nuw nsw i32 %i.c, 4104
-  %1 = add nuw nsw i32 %i.bk, %i.bl
+  %1 = or disjoint i32 %i.bk, %i.bl
   %i.bm = mul nuw nsw i32 %0, 528
-  %2 = add nuw nsw i32 %1, %i.bm
+  %2 = or disjoint i32 %1, %i.bm
   %i.bn = or disjoint i32 %2, %i.c                ; 2 uses
   store i32 %i.bn, ptr %i.b, align 4
   %i.bo = load ptr, ptr @amd_chipset, align 8
