@@ -202,7 +202,7 @@ bb.a:
   %i.d = alloca [48 x i8], align 8                ; 8 uses
   %i.e = alloca [40 x i8], align 8                ; 8 uses
   %i.f = alloca [376 x i8], align 8               ; 14 uses
-  %i.g = alloca [88 x i8], align 8                ; 16 uses
+  %i.g = alloca [88 x i8], align 8                ; 15 uses
   %i.h = alloca [16 x i8], align 8                ; 5 uses
   %i.i = alloca [24 x i8], align 8                ; 4 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
@@ -269,11 +269,11 @@ _RNvXs4_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterNtCs2w2nn1AeeqK_9ls
   %i.ah = getelementptr inbounds nuw i8, ptr %i.t, i64 64
   %i.ai = getelementptr inbounds nuw i8, ptr %i.g, i64 64
   %i.aj = getelementptr inbounds nuw i8, ptr %i.t, i64 40
-  %2 = load i16, ptr %i.aj, align 8, !range !45, !alias.scope !3905 ; 2 uses
-  %3 = trunc nuw i16 %2 to i1
-  %4 = getelementptr inbounds nuw i8, ptr %i.t, i64 42
-  %5 = load i16, ptr %4, align 2, !alias.scope !3905
-  %.sroa.5.0.i.i = select i1 %3, i16 %5, i16 undef
+  %2 = getelementptr inbounds nuw i8, ptr %i.t, i64 42
+  %3 = load i16, ptr %2, align 2, !alias.scope !3905
+  %4 = load i16, ptr %i.aj, align 8, !range !45, !alias.scope !3905 ; 2 uses
+  %5 = trunc nuw i16 %4 to i1
+  %.sroa.5.0.i.i = select i1 %5, i16 %3, i16 undef
   %i.ak = getelementptr inbounds nuw i8, ptr %i.t, i64 60
   %i.al = load i32, ptr %i.ak, align 4, !alias.scope !3905
   %i.am = getelementptr inbounds nuw i8, ptr %i.t, i64 24
@@ -290,7 +290,6 @@ _RNvXs4_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterNtCs2w2nn1AeeqK_9ls
   %.sroa.54.0.i.i = select i1 %i.at, i32 %i.av, i32 undef
   %i.aw = getelementptr inbounds nuw i8, ptr %i.g, i64 44
   %i.ax = getelementptr inbounds nuw i8, ptr %i.g, i64 40
-  %6 = getelementptr inbounds nuw i8, ptr %i.g, i64 42
   %i.ay = getelementptr inbounds nuw i8, ptr %i.g, i64 60
   %i.az = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.ba = getelementptr inbounds nuw i8, ptr %i.g, i64 28
@@ -315,6 +314,8 @@ _RNvXs4_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterNtCs2w2nn1AeeqK_9ls
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 296
   %.sroa.1278.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 368
   %i.bh = getelementptr inbounds nuw i8, ptr %.sroa.7.i, i64 208
+  %6 = insertelement <2 x i16> poison, i16 %4, i64 0
+  %7 = insertelement <2 x i16> %6, i16 %.sroa.5.0.i.i, i64 1
   br label %_RNvXs4_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterNtCs2w2nn1AeeqK_9lsp_types10DiagnosticENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs4KzxGwe94yc_9yara_x_ls.exit.i
 
 bb.b:                                             ; preds = %.body.i, %bb.c
@@ -505,8 +506,7 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionReE11map_or_elseNtNtCsexYYUdYSQU6
 bb.r:                                             ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionReE11map_or_elseNtNtCsexYYUdYSQU6_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECs4KzxGwe94yc_9yara_x_ls.exit.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(17) %i.ai, ptr noundef nonnull readonly align 8 dereferenceable(17) %i.ah, i64 17, i1 false), !alias.scope !3916, !noalias !3907
   store <4 x i32> %i.ag, ptr %i.aw, align 4, !alias.scope !3917, !noalias !3906
-  store i16 %2, ptr %i.ax, align 8, !alias.scope !3917, !noalias !3906
-  store i16 %.sroa.5.0.i.i, ptr %6, align 2, !alias.scope !3917, !noalias !3906
+  store <2 x i16> %7, ptr %i.ax, align 8, !alias.scope !3917, !noalias !3906
   store i32 %i.al, ptr %i.ay, align 4, !alias.scope !3917, !noalias !3906
   store i32 %i.an, ptr %i.az, align 8, !alias.scope !3917, !noalias !3906
   store i32 %.sroa.52.0.i.i, ptr %i.ba, align 4, !alias.scope !3917, !noalias !3906

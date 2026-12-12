@@ -202,7 +202,7 @@ _ZNK5Ipopt6Vector4AsumEv.exit106:                 ; preds = %._crit_edge.i103, %
   %i.nn = phi double [ %.pre.i105, %._crit_edge.i103 ], [ %i.nk, %bb.o ]
   %i.no = fadd double %i.nb, %i.nn
   %i.np = getelementptr inbounds nuw i8, ptr %0, i64 256
-  %22 = load <2 x i32>, ptr %i.np, align 8
+  %22 = load i32, ptr %i.np, align 8, !tbaa !73
   %i.nq = getelementptr inbounds nuw i8, ptr %0, i64 260
   %i.nr = load i32, ptr %i.nq, align 4, !tbaa !74 ; 2 uses
   %i.ns = icmp sgt i32 %i.nr, 0
@@ -210,11 +210,11 @@ _ZNK5Ipopt6Vector4AsumEv.exit106:                 ; preds = %._crit_edge.i103, %
   %i.nu = fdiv double %i.lp, %i.nt
   %.078 = select i1 %i.ns, double %i.nu, double %i.lp
   %i.nv = getelementptr inbounds nuw i8, ptr %0, i64 264
-  %23 = load i32, ptr %i.nv, align 8, !tbaa !75
-  %i.nw = insertelement <2 x i32> %22, i32 %23, i64 1
+  %23 = load <2 x i32>, ptr %i.nv, align 8
+  %i.nw = insertelement <2 x i32> %23, i32 %22, i64 1
   %i.nx = sitofp <2 x i32> %i.nw to <2 x double>
-  %i.ny = insertelement <2 x double> poison, double %i.li, i64 0
-  %i.nz = insertelement <2 x double> %i.ny, double %i.no, i64 1
+  %i.ny = insertelement <2 x double> poison, double %i.no, i64 0
+  %i.nz = insertelement <2 x double> %i.ny, double %i.li, i64 1
   %i.oa = fdiv <2 x double> %i.nz, %i.nx
   br label %bb.ae
 
@@ -351,7 +351,7 @@ _ZNK5Ipopt6Vector4Nrm2Ev.exit125:                 ; preds = %._crit_edge.i122, %
   %i.qw = tail call noundef double @pow(double noundef %i.qv, double noundef 2.000000e+00) #12
   %i.qx = fadd double %i.qj, %i.qw
   %i.qy = getelementptr inbounds nuw i8, ptr %0, i64 256
-  %24 = load <2 x i32>, ptr %i.qy, align 8
+  %24 = load i32, ptr %i.qy, align 8, !tbaa !73
   %i.qz = getelementptr inbounds nuw i8, ptr %0, i64 260
   %i.ra = load i32, ptr %i.qz, align 4, !tbaa !74 ; 2 uses
   %i.rb = icmp sgt i32 %i.ra, 0
@@ -359,11 +359,11 @@ _ZNK5Ipopt6Vector4Nrm2Ev.exit125:                 ; preds = %._crit_edge.i122, %
   %i.rd = fdiv double %i.ou, %i.rc
   %.179 = select i1 %i.rb, double %i.rd, double %i.ou
   %i.re = getelementptr inbounds nuw i8, ptr %0, i64 264
-  %25 = load i32, ptr %i.re, align 8, !tbaa !75
-  %i.rf = insertelement <2 x i32> %24, i32 %25, i64 1
+  %25 = load <2 x i32>, ptr %i.re, align 8
+  %i.rf = insertelement <2 x i32> %25, i32 %24, i64 1
   %i.rg = sitofp <2 x i32> %i.rf to <2 x double>
-  %i.rh = insertelement <2 x double> poison, double %i.ok, i64 0
-  %i.ri = insertelement <2 x double> %i.rh, double %i.qx, i64 1
+  %i.rh = insertelement <2 x double> poison, double %i.qx, i64 0
+  %i.ri = insertelement <2 x double> %i.rh, double %i.ok, i64 1
   %i.rj = fdiv <2 x double> %i.ri, %i.rg
   br label %bb.ae
 
@@ -494,8 +494,8 @@ _ZNK5Ipopt6Vector4AmaxEv.exit145:                 ; preds = %._crit_edge.i142, %
   %i.tx = select i1 %i.tv, double %i.tt, double %i.th ; 2 uses
   %i.ty = fcmp olt double %i.tw, %i.tx
   %i.tz = select i1 %i.ty, double %i.tx, double %i.tw
-  %i.ua = insertelement <2 x double> poison, double %i.rq, i64 0
-  %i.ub = insertelement <2 x double> %i.ua, double %i.tz, i64 1
+  %i.ua = insertelement <2 x double> poison, double %i.tz, i64 0
+  %i.ub = insertelement <2 x double> %i.ua, double %i.rq, i64 1
   br label %bb.ae
 
 bb.z:                                             ; preds = %_ZN5Ipopt9TimedTask5StartEv.exit91
@@ -646,10 +646,10 @@ _ZNK5Ipopt6Vector4Nrm2Ev.exit165:                 ; preds = %._crit_edge.i162, %
   %i.xk = load i32, ptr %i.xj, align 8, !tbaa !75
   %i.xl = sitofp i32 %i.xk to double
   %i.xm = tail call double @sqrt(double noundef %i.xl) #12
-  %i.xn = insertelement <2 x double> poison, double %i.ul, i64 0
-  %i.xo = insertelement <2 x double> %i.xn, double %i.wz, i64 1
-  %i.xp = insertelement <2 x double> poison, double %i.xd, i64 0
-  %i.xq = insertelement <2 x double> %i.xp, double %i.xm, i64 1
+  %i.xn = insertelement <2 x double> poison, double %i.wz, i64 0
+  %i.xo = insertelement <2 x double> %i.xn, double %i.ul, i64 1
+  %i.xp = insertelement <2 x double> poison, double %i.xm, i64 0
+  %i.xq = insertelement <2 x double> %i.xp, double %i.xd, i64 1
   %i.xr = fdiv <2 x double> %i.xo, %i.xq
   br label %bb.ae
 
@@ -694,9 +694,9 @@ bb.af:                                            ; preds = %bb.ae
   br label %_ZN5Ipopt9TimedTask3EndEv.exit166
 
 _ZN5Ipopt9TimedTask3EndEv.exit166:                ; preds = %bb.ae, %bb.af
-  %i.yu = extractelement <2 x double> %i.xs, i64 0 ; 4 uses
+  %i.yu = extractelement <2 x double> %i.xs, i64 1 ; 4 uses
   %i.yv = fadd double %i.yu, %.3
-  %i.yw = extractelement <2 x double> %i.xs, i64 1 ; 6 uses
+  %i.yw = extractelement <2 x double> %i.xs, i64 0 ; 6 uses
   %i.yx = fadd double %i.yv, %i.yw                ; 5 uses
   %i.yy = getelementptr inbounds nuw i8, ptr %0, i64 84 ; 2 uses
   %i.yz = load i32, ptr %i.yy, align 4, !tbaa !57

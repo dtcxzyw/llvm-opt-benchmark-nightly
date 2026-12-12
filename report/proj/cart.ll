@@ -133,54 +133,45 @@ bb.a:
   %i.g = fmul double %i.c, %i.f                   ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.i = load double, ptr %i.h, align 8, !tbaa !52 ; 3 uses
+  %3 = fmul double %i.c, %i.i                     ; 4 uses
   %i.j = fmul double %i.g, %i.g
   %i.k = tail call double @llvm.fmuladd.f64(double %i.d, double %i.d, double %i.j)
   %sqrt71 = tail call double @llvm.sqrt.f64(double %i.k) ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 272
   %i.m = load double, ptr %i.l, align 8, !tbaa !57
   %i.n = fsub double 1.000000e+00, %i.m           ; 4 uses
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 232
-  %4 = load double, ptr %3, align 8, !tbaa !58
-  %5 = fmul double %4, %i.n
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 216
-  %7 = load double, ptr %6, align 8, !tbaa !46    ; 3 uses
-  %8 = fmul double %i.c, %i.i                     ; 3 uses
   %i.o = fmul double %i.n, %sqrt71                ; 3 uses
   %i.p = fmul double %i.o, %i.o
-  %i.q = tail call double @llvm.fmuladd.f64(double %8, double %8, double %i.p) ; 2 uses
+  %i.q = tail call double @llvm.fmuladd.f64(double %3, double %3, double %i.p) ; 2 uses
   %sqrt70 = tail call double @llvm.sqrt.f64(double %i.q)
-  %i.r = fcmp une double %i.q, 0.000000e+00
+  %i.r = fcmp une double %i.q, 0.000000e+00       ; 2 uses
   %i.s = fdiv double 1.000000e+00, %sqrt70        ; 2 uses
-  %9 = insertelement <2 x double> poison, double %i.s, i64 0
-  %10 = insertelement <2 x double> %9, double %i.o, i64 1
-  %11 = insertelement <2 x double> poison, double %8, i64 0
-  %12 = insertelement <2 x double> %11, double %i.s, i64 1 ; 2 uses
-  %13 = fmul <2 x double> %10, %12
-  %14 = insertelement <2 x i1> poison, i1 %i.r, i64 0
-  %15 = shufflevector <2 x i1> %14, <2 x i1> poison, <2 x i32> zeroinitializer
-  %16 = select <2 x i1> %15, <2 x double> %13, <2 x double> <double 0.000000e+00, double 1.000000e+00> ; 4 uses
-  %17 = insertelement <2 x double> poison, double %5, i64 0
-  %18 = insertelement <2 x double> %17, double %7, i64 1
-  %19 = fmul <2 x double> %18, %16
-  %20 = fneg <2 x double> %16
-  %21 = shufflevector <2 x double> %16, <2 x double> %20, <2 x i32> <i32 0, i32 3>
-  %22 = fmul <2 x double> %21, %19
-  %23 = insertelement <2 x double> %12, double %sqrt71, i64 1
-  %24 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %22, <2 x double> %16, <2 x double> %23) ; 3 uses
-  %25 = extractelement <2 x double> %24, i64 1    ; 4 uses
-  %i.t = fmul double %25, %25
-  %26 = extractelement <2 x double> %24, i64 0    ; 3 uses
-  %i.u = tail call double @llvm.fmuladd.f64(double %26, double %26, double %i.t) ; 2 uses
+  %4 = fmul double %i.o, %i.s
+  %5 = fmul double %3, %i.s
+  %.062 = select i1 %i.r, double %4, double 1.000000e+00 ; 3 uses
+  %.061 = select i1 %i.r, double %5, double 0.000000e+00 ; 3 uses
+  %6 = getelementptr inbounds nuw i8, ptr %2, i64 232
+  %7 = load double, ptr %6, align 8, !tbaa !58
+  %8 = fmul double %7, %i.n
+  %9 = fmul double %8, %.061
+  %10 = fmul double %.061, %9
+  %11 = tail call double @llvm.fmuladd.f64(double %10, double %.061, double %3) ; 4 uses
+  %12 = getelementptr inbounds nuw i8, ptr %2, i64 216
+  %13 = load double, ptr %12, align 8, !tbaa !46  ; 3 uses
+  %14 = fmul double %13, %.062
+  %15 = fneg double %.062
+  %16 = fmul double %14, %15
+  %17 = tail call double @llvm.fmuladd.f64(double %16, double %.062, double %sqrt71) ; 5 uses
+  %i.t = fmul double %17, %17
+  %i.u = tail call double @llvm.fmuladd.f64(double %11, double %11, double %i.t) ; 2 uses
   %sqrt = tail call double @llvm.sqrt.f64(double %i.u)
-  %i.v = fcmp une double %i.u, 0.000000e+00
-  %i.w = fdiv double 1.000000e+00, %sqrt
-  %27 = insertelement <2 x double> poison, double %i.w, i64 0
-  %28 = shufflevector <2 x double> %27, <2 x double> poison, <2 x i32> zeroinitializer
-  %29 = fmul <2 x double> %24, %28
-  %30 = insertelement <2 x i1> poison, i1 %i.v, i64 0
-  %31 = shufflevector <2 x i1> %30, <2 x i1> poison, <2 x i32> zeroinitializer
-  %32 = select <2 x i1> %31, <2 x double> %29, <2 x double> <double 0.000000e+00, double 1.000000e+00> ; 3 uses
-  %i.x = fcmp ugt double %25, 0.000000e+00
+  %i.v = fcmp une double %i.u, 0.000000e+00       ; 2 uses
+  %i.w = fdiv double 1.000000e+00, %sqrt          ; 2 uses
+  %18 = fmul double %17, %i.w
+  %19 = fmul double %11, %i.w
+  %.059 = select i1 %i.v, double %18, double 1.000000e+00 ; 3 uses
+  %.0 = select i1 %i.v, double %19, double 0.000000e+00 ; 3 uses
+  %i.x = fcmp ugt double %17, 0.000000e+00
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   br i1 %i.x, label %bb.b, label %.thread
 
@@ -191,31 +182,28 @@ bb.a:
   %i.ab = select i1 %i.z, double 1.000000e+00, double -1.000000e+00
   %i.ac = tail call double @atan2(double noundef %i.g, double noundef %i.d) #8
   store double %i.ac, ptr %0, align 8, !tbaa !48
-  %33 = insertelement <2 x double> <double poison, double 0.000000e+00>, double %i.ab, i64 0
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.ad = fdiv double %26, %25
+  %i.ad = fdiv double %11, %17
   %i.ae = tail call double @atan(double noundef %i.ad) #8
   store double %i.ae, ptr %i.y, align 8, !tbaa !44
   %i.af = tail call double @atan2(double noundef %i.g, double noundef %i.d) #8
   store double %i.af, ptr %0, align 8, !tbaa !48
-  %34 = extractelement <2 x double> %32, i64 1    ; 2 uses
-  %i.ag = fcmp olt double %34, f0x3EB0C6F7A0B5ED8D
+  %i.ag = fcmp olt double %.059, f0x3EB0C6F7A0B5ED8D
   br i1 %i.ag, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %.thread, %bb.b
-  %35 = phi <2 x double> [ %33, %.thread ], [ %32, %bb.b ] ; 4 uses
+  %.169 = phi double [ %i.ab, %.thread ], [ %.0, %bb.b ] ; 2 uses
+  %.16068 = phi double [ 0.000000e+00, %.thread ], [ %.059, %bb.b ] ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %2, i64 168
   %i.ai = load double, ptr %i.ah, align 8, !tbaa !45
-  %foldExtExtBinop = fmul <2 x double> %35, %35
-  %36 = extractelement <2 x double> %foldExtExtBinop, i64 1 ; 2 uses
-  %foldExtExtBinop76 = fmul <2 x double> %35, %35
-  %37 = extractelement <2 x double> %foldExtExtBinop76, i64 0
+  %20 = fmul double %.16068, %.16068              ; 2 uses
+  %21 = fmul double %.169, %.169
   %i.aj = fmul double %i.n, %i.n                  ; 2 uses
-  %i.ak = fmul double %i.aj, %37                  ; 2 uses
-  %i.al = tail call double @llvm.fmuladd.f64(double %i.aj, double %i.ak, double %36)
-  %i.am = fadd double %36, %i.ak
+  %i.ak = fmul double %i.aj, %21                  ; 2 uses
+  %i.al = tail call double @llvm.fmuladd.f64(double %i.aj, double %i.ak, double %20)
+  %i.am = fadd double %20, %i.ak
   %i.an = fdiv double %i.al, %i.am
   %sqrt.i = tail call double @llvm.sqrt.f64(double %i.an)
   %i.ao = fmul double %i.ai, %sqrt.i
@@ -226,14 +214,13 @@ bb.c:                                             ; preds = %.thread, %bb.b
 bb.d:                                             ; preds = %bb.b
   %i.ar = getelementptr inbounds nuw i8, ptr %2, i64 168
   %i.as = load double, ptr %i.ar, align 8, !tbaa !45 ; 3 uses
-  %i.at = fcmp oeq double %7, 0.000000e+00
+  %i.at = fcmp oeq double %13, 0.000000e+00
   br i1 %i.at, label %_ZL26normal_radius_of_curvatureddd.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %38 = extractelement <2 x double> %32, i64 0    ; 2 uses
-  %i.au = fneg double %38
-  %i.av = fmul double %7, %i.au
-  %i.aw = tail call double @llvm.fmuladd.f64(double %i.av, double %38, double 1.000000e+00)
+  %i.au = fneg double %.0
+  %i.av = fmul double %13, %i.au
+  %i.aw = tail call double @llvm.fmuladd.f64(double %i.av, double %.0, double 1.000000e+00)
   %i.ax = tail call double @sqrt(double noundef %i.aw) #8
   %i.ay = fdiv double %i.as, %i.ax
   br label %_ZL26normal_radius_of_curvatureddd.exit
@@ -241,7 +228,7 @@ bb.e:                                             ; preds = %bb.d
 _ZL26normal_radius_of_curvatureddd.exit:          ; preds = %bb.d, %bb.e
   %.0.i = phi double [ %i.ay, %bb.e ], [ %i.as, %bb.d ]
   %i.az = fmul double %sqrt71, %i.as
-  %i.ba = fdiv double %i.az, %34
+  %i.ba = fdiv double %i.az, %.059
   %i.bb = fsub double %i.ba, %.0.i
   br label %bb.f
 
@@ -335,9 +322,6 @@ declare double @llvm.fabs.f64(double) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare double @llvm.sqrt.f64(double) #7
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #7
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

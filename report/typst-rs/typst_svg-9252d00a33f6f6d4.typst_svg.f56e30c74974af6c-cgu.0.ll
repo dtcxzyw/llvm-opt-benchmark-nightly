@@ -205,44 +205,58 @@ bb.a:
   br i1 %i.u, label %_RNvCsl4q486LaARA_9typst_svg10page_bleed.exit.us, label %_RNvCsl4q486LaARA_9typst_svg10page_bleed.exit
 
 _RNvCsl4q486LaARA_9typst_svg10page_bleed.exit.us: ; preds = %.lr.ph, %_RNvCsl4q486LaARA_9typst_svg10page_bleed.exit.us
-  %.sroa.0.096.us = phi ptr [ %i.v, %_RNvCsl4q486LaARA_9typst_svg10page_bleed.exit.us ], [ %i.r, %.lr.ph ] ; 4 uses
-  %i.v = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 176 ; 2 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 136
-  %.sroa.7.0..sroa_idx5.i.us = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 152
-  %i.x = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 24
-  %4 = load <2 x double>, ptr %i.w, align 8, !alias.scope !2459
-  %5 = load <2 x double>, ptr %.sroa.7.0..sroa_idx5.i.us, align 8, !alias.scope !2459
-  %6 = fadd <2 x double> %4, %5                   ; 2 uses
-  %7 = fcmp ord <2 x double> %6, zeroinitializer
-  %8 = select <2 x i1> %7, <2 x double> %6, <2 x double> zeroinitializer
-  %9 = load <2 x double>, ptr %i.x, align 8, !alias.scope !2459
-  %10 = fadd <2 x double> %9, %8                  ; 2 uses
-  %11 = fcmp ord <2 x double> %10, zeroinitializer
-  %12 = select <2 x i1> %11, <2 x double> %10, <2 x double> zeroinitializer ; 2 uses
-  %13 = extractelement <2 x double> %12, i64 0
-  call void @_RNvMNtNtCsdaEETE4DqmE_13typst_library6layout3absNtB2_3Abs7set_max(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.j, double noundef %13)
+  %.sroa.0.096.us = phi ptr [ %4, %_RNvCsl4q486LaARA_9typst_svg10page_bleed.exit.us ], [ %i.r, %.lr.ph ] ; 7 uses
+  %4 = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 176 ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 136
+  %.sroa.0.0.copyload.i.us = load double, ptr %5, align 8, !alias.scope !2459
+  %.sroa.6.0..sroa_idx2.i.us = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 144
+  %.sroa.6.0.copyload.i.us = load double, ptr %.sroa.6.0..sroa_idx2.i.us, align 8, !alias.scope !2459
+  %i.v = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 152
+  %.sroa.7.sroa.0.0.copyload.i.us = load double, ptr %i.v, align 8, !alias.scope !2459
+  %i.w = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 160
+  %.sroa.7.sroa.5.0.copyload.i.us = load double, ptr %i.w, align 8, !alias.scope !2459
+  %6 = fadd double %.sroa.0.0.copyload.i.us, %.sroa.7.sroa.0.0.copyload.i.us ; 2 uses
+  %7 = fadd double %.sroa.6.0.copyload.i.us, %.sroa.7.sroa.5.0.copyload.i.us ; 2 uses
+  %.sroa.7.0..sroa_idx5.i.us = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 24
+  %8 = load double, ptr %.sroa.7.0..sroa_idx5.i.us, align 8, !alias.scope !2459, !noundef !12
+  %i.x = getelementptr inbounds nuw i8, ptr %.sroa.0.096.us, i64 32
+  %9 = load double, ptr %i.x, align 8, !alias.scope !2459, !noundef !12
+  %.inv.i.i.i.us = fcmp ord double %6, 0.000000e+00
+  %spec.store.select.i.i.i.us = select i1 %.inv.i.i.i.us, double %6, double 0.000000e+00
+  %.inv.i2.i.i.us = fcmp ord double %7, 0.000000e+00
+  %spec.store.select.i3.i.i.us = select i1 %.inv.i2.i.i.us, double %7, double 0.000000e+00
+  %10 = fadd double %8, %spec.store.select.i.i.i.us ; 2 uses
+  %.inv.i.us = fcmp ord double %10, 0.000000e+00
+  %spec.store.select.i.us = select i1 %.inv.i.us, double %10, double 0.000000e+00
+  %11 = fadd double %spec.store.select.i3.i.i.us, %9 ; 2 uses
+  %.inv8.i.us = fcmp ord double %11, 0.000000e+00
+  %spec.store.select1.i.us = select i1 %.inv8.i.us, double %11, double 0.000000e+00
+  call void @_RNvMNtNtCsdaEETE4DqmE_13typst_library6layout3absNtB2_3Abs7set_max(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.j, double noundef %spec.store.select.i.us)
   %i.y = load double, ptr %i.q, align 8, !noundef !12
-  %14 = extractelement <2 x double> %12, i64 1
-  %i.z = fadd double %i.y, %14                    ; 2 uses
+  %i.z = fadd double %i.y, %spec.store.select1.i.us ; 2 uses
   %.inv33.us = fcmp ord double %i.z, 0.000000e+00
   %spec.store.select1.us = select i1 %.inv33.us, double %i.z, double 0.000000e+00 ; 2 uses
   store double %spec.store.select1.us, ptr %i.q, align 8
-  %i.aa = icmp eq ptr %i.v, %i.s
+  %i.aa = icmp eq ptr %4, %i.s
   br i1 %i.aa, label %._crit_edge, label %_RNvCsl4q486LaARA_9typst_svg10page_bleed.exit.us
 
 _RNvCsl4q486LaARA_9typst_svg10page_bleed.exit:    ; preds = %.lr.ph, %_RNvCsl4q486LaARA_9typst_svg10page_bleed.exit
   %.sroa.0.096 = phi ptr [ %i.ab, %_RNvCsl4q486LaARA_9typst_svg10page_bleed.exit ], [ %i.r, %.lr.ph ] ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.096, i64 176 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.sroa.0.096, i64 24
-  %i.ad = load <2 x double>, ptr %i.ac, align 8, !alias.scope !2459 ; 2 uses
-  %i.ae = fadd <2 x double> %i.ad, zeroinitializer
-  %15 = fcmp ord <2 x double> %i.ad, zeroinitializer
-  %16 = select <2 x i1> %15, <2 x double> %i.ae, <2 x double> zeroinitializer ; 2 uses
-  %i.af = extractelement <2 x double> %16, i64 0
-  call void @_RNvMNtNtCsdaEETE4DqmE_13typst_library6layout3absNtB2_3Abs7set_max(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.j, double noundef %i.af)
+  %i.ad = load <2 x double>, ptr %i.ac, align 8, !alias.scope !2459 ; 3 uses
+  %12 = extractelement <2 x double> %i.ad, i64 0
+  %.inv.i = fcmp ord double %12, 0.000000e+00
+  %i.ae = fadd <2 x double> %i.ad, zeroinitializer ; 2 uses
+  %13 = extractelement <2 x double> %i.ae, i64 0
+  %spec.store.select.i = select i1 %.inv.i, double %13, double 0.000000e+00
+  %14 = extractelement <2 x double> %i.ad, i64 1
+  %.inv8.i = fcmp ord double %14, 0.000000e+00
+  %i.af = extractelement <2 x double> %i.ae, i64 1
+  %spec.store.select1.i = select i1 %.inv8.i, double %i.af, double 0.000000e+00
+  call void @_RNvMNtNtCsdaEETE4DqmE_13typst_library6layout3absNtB2_3Abs7set_max(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.j, double noundef %spec.store.select.i)
   %i.ag = load double, ptr %i.q, align 8, !noundef !12
-  %17 = extractelement <2 x double> %16, i64 1
-  %i.ah = fadd double %i.ag, %17                  ; 2 uses
+  %i.ah = fadd double %i.ag, %spec.store.select1.i ; 2 uses
   %.inv33 = fcmp ord double %i.ah, 0.000000e+00
   %spec.store.select1 = select i1 %.inv33, double %i.ah, double 0.000000e+00 ; 2 uses
   store double %spec.store.select1, ptr %i.q, align 8
@@ -645,13 +659,13 @@ bb.i:                                             ; preds = %bb.g
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.r, i8 0, i64 16, i1 false), !noalias !7404
   store double 1.000000e+00, ptr %i.s, align 8, !noalias !7404
   %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  %i.u = load <2 x double>, ptr %i.o, align 8     ; 3 uses
+  %5 = load <2 x double>, ptr %i.o, align 8       ; 3 uses
+  %i.u = load <2 x double>, ptr %i.n, align 8
   %i.v = load <2 x double>, ptr %.sroa.5.0..sroa_idx, align 8
-  %i.w = fadd <2 x double> %i.u, %i.v             ; 2 uses
+  %i.w = fadd <2 x double> %5, %i.v               ; 2 uses
   %i.x = fcmp ord <2 x double> %i.w, zeroinitializer
   %i.y = select <2 x i1> %i.x, <2 x double> %i.w, <2 x double> zeroinitializer
-  %5 = load <2 x double>, ptr %i.n, align 8
-  %i.z = fadd <2 x double> %5, %i.y               ; 3 uses
+  %i.z = fadd <2 x double> %i.u, %i.y             ; 3 uses
   %i.aa = extractelement <2 x double> %i.z, i64 0
   %.inv = fcmp ord double %i.aa, 0.000000e+00
   %i.ab = extractelement <2 x double> %i.z, i64 1
@@ -664,8 +678,8 @@ bb.i:                                             ; preds = %bb.g
   %i.ah = select i1 %.inv, ptr %i.ag, ptr null
   store ptr %i.ah, ptr %.sroa.5.0..sroa_idx5.i, align 8, !alias.scope !7401
   store i64 %i.ae, ptr %.sroa.6.0..sroa_idx7.i, align 8, !alias.scope !7401
-  %i.ai = fneg <2 x double> %i.u
-  %i.aj = fcmp uno <2 x double> %i.u, zeroinitializer
+  %i.ai = fneg <2 x double> %5
+  %i.aj = fcmp uno <2 x double> %5, zeroinitializer
   %i.ak = select <2 x i1> %i.aj, <2 x double> zeroinitializer, <2 x double> %i.ai
   store <2 x double> %i.ak, ptr %i.t, align 8, !noalias !7404
   call void @llvm.experimental.noalias.scope.decl(metadata !7405)
@@ -1068,33 +1082,29 @@ _RNvXs4_NtCsl4q486LaARA_9typst_svg5writeINtB5_12SvgFormatterNtNtCsakL8LGkl72C_4e
   %i.l = insertelement <2 x float> poison, float %1, i64 0
   %i.m = insertelement <2 x float> %i.l, float %2, i64 1
   %i.n = fpext <2 x float> %i.m to <2 x double>
-  %5 = fmul <2 x double> %i.n, splat (double 1.270000e+02) ; 2 uses
-  %6 = fcmp ord <2 x double> %5, zeroinitializer
-  %7 = select <2 x i1> %6, <2 x double> %5, <2 x double> zeroinitializer
-  %8 = shufflevector <2 x double> %i.k, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %9 = fcmp uno <4 x double> %8, zeroinitializer
+  %5 = fcmp uno <2 x double> %i.k, zeroinitializer
   %i.o = fneg <2 x double> %i.k
-  %10 = shufflevector <2 x double> %i.o, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
-  %11 = select <4 x i1> %9, <4 x double> zeroinitializer, <4 x double> %10
-  %12 = shufflevector <2 x double> %i.f, <2 x double> poison, <4 x i32> <i32 poison, i32 poison, i32 0, i32 1>
-  %13 = shufflevector <2 x double> %7, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %14 = shufflevector <4 x double> %13, <4 x double> %12, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
-  %15 = fadd <4 x double> %14, %11                ; 2 uses
-  %16 = fcmp ord <4 x double> %15, zeroinitializer
-  %17 = select <4 x i1> %16, <4 x double> %15, <4 x double> zeroinitializer
-  %18 = insertelement <4 x double> poison, double %i.h, i64 0
-  %19 = shufflevector <4 x double> %18, <4 x double> poison, <4 x i32> zeroinitializer
-  %20 = fmul <4 x double> %19, %17                ; 3 uses
-  %21 = fcmp ord <4 x double> %20, zeroinitializer ; 2 uses
-  %22 = shufflevector <4 x double> %20, <4 x double> poison, <2 x i32> <i32 0, i32 1>
-  %23 = fdiv <2 x double> %22, splat (double 1.270000e+02)
-  %24 = shufflevector <4 x i1> %21, <4 x i1> poison, <2 x i32> <i32 0, i32 1>
-  %i.p = select <2 x i1> %24, <2 x double> %23, <2 x double> zeroinitializer ; 2 uses
-  %25 = shufflevector <4 x double> %20, <4 x double> poison, <2 x i32> <i32 2, i32 3>
-  %26 = fdiv <2 x double> %25, splat (double 1.270000e+02)
-  %27 = shufflevector <4 x i1> %21, <4 x i1> poison, <2 x i32> <i32 2, i32 3>
-  %i.q = select <2 x i1> %27, <2 x double> %26, <2 x double> zeroinitializer ; 2 uses
-  %i.r = extractelement <2 x double> %i.p, i64 0
+  %6 = fmul <2 x double> %i.n, splat (double 1.270000e+02) ; 2 uses
+  %7 = fcmp ord <2 x double> %6, zeroinitializer
+  %8 = select <2 x i1> %7, <2 x double> %6, <2 x double> zeroinitializer
+  %9 = select <2 x i1> %5, <2 x double> zeroinitializer, <2 x double> %i.o ; 2 uses
+  %10 = fadd <2 x double> %8, %9                  ; 2 uses
+  %11 = fcmp ord <2 x double> %10, zeroinitializer
+  %12 = select <2 x i1> %11, <2 x double> %10, <2 x double> zeroinitializer
+  %13 = insertelement <2 x double> poison, double %i.h, i64 0
+  %14 = shufflevector <2 x double> %13, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
+  %15 = fmul <2 x double> %14, %12                ; 2 uses
+  %16 = fdiv <2 x double> %15, splat (double 1.270000e+02)
+  %17 = fcmp ord <2 x double> %15, zeroinitializer
+  %18 = select <2 x i1> %17, <2 x double> %16, <2 x double> zeroinitializer ; 2 uses
+  %19 = fadd <2 x double> %i.f, %9                ; 2 uses
+  %20 = fcmp ord <2 x double> %19, zeroinitializer
+  %i.p = select <2 x i1> %20, <2 x double> %19, <2 x double> zeroinitializer
+  %21 = fmul <2 x double> %14, %i.p               ; 2 uses
+  %22 = fcmp ord <2 x double> %21, zeroinitializer
+  %23 = fdiv <2 x double> %21, splat (double 1.270000e+02)
+  %i.q = select <2 x i1> %22, <2 x double> %23, <2 x double> zeroinitializer ; 2 uses
+  %i.r = extractelement <2 x double> %18, i64 0
   invoke fastcc void @_RNvYINtNtCsl4q486LaARA_9typst_svg5write12SvgFormatterNtNtCsakL8LGkl72C_4ecow6string9EcoStringENtB5_8SvgWrite8push_numB7_(ptr nonnull align 8 dereferenceable(56) %0, double noundef %i.r)
           to label %.noexc12.i unwind label %bb.b, !noalias !8762
 
@@ -1103,7 +1113,7 @@ _RNvXs4_NtCsl4q486LaARA_9typst_svg5writeINtB5_12SvgFormatterNtNtCsakL8LGkl72C_4e
           to label %.noexc13.i unwind label %bb.b, !noalias !8763
 
 .noexc13.i:                                       ; preds = %.noexc12.i
-  %i.s = extractelement <2 x double> %i.p, i64 1
+  %i.s = extractelement <2 x double> %18, i64 1
   invoke fastcc void @_RNvYINtNtCsl4q486LaARA_9typst_svg5write12SvgFormatterNtNtCsakL8LGkl72C_4ecow6string9EcoStringENtB5_8SvgWrite8push_numB7_(ptr nonnull align 8 dereferenceable(56) %0, double noundef %i.s)
           to label %.noexc14.i unwind label %bb.b, !noalias !8762
 

@@ -16,25 +16,8 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define dso_local void @_Z18ConvertUInt32ToHexjPw(i32 noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 36)) %1) local_unnamed_addr #0 !guid !11 {
 bb.a:
-  %2 = and i32 %0, 15                             ; 3 uses
-  %3 = lshr i32 %0, 4
-  %4 = icmp samesign ult i32 %2, 10
-  %5 = or disjoint i32 %2, 48
-  %6 = add nuw nsw i32 %2, 55
-  %7 = select i1 %4, i32 %5, i32 %6
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 28
-  store i32 %7, ptr %8, align 4, !tbaa !10
-  %9 = lshr i32 %0, 8
   %i.a = lshr i32 %0, 12
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 20
-  %10 = insertelement <2 x i32> poison, i32 %9, i64 0
-  %11 = insertelement <2 x i32> %10, i32 %3, i64 1
-  %12 = and <2 x i32> %11, splat (i32 15)         ; 3 uses
-  %13 = icmp samesign ult <2 x i32> %12, splat (i32 10)
-  %14 = or disjoint <2 x i32> %12, splat (i32 48)
-  %15 = add nuw nsw <2 x i32> %12, splat (i32 55)
-  %16 = select <2 x i1> %13, <2 x i32> %14, <2 x i32> %15
-  store <2 x i32> %16, ptr %i.b, align 4, !tbaa !10
   %i.c = lshr i32 %0, 16
   %i.d = lshr i32 %0, 20
   %i.e = lshr i32 %0, 24
@@ -55,8 +38,17 @@ bb.a:
   %i.s = add nuw nsw i32 %i.f, 55
   %i.t = select i1 %i.q, i32 %i.r, i32 %i.s
   store i32 %i.t, ptr %1, align 4, !tbaa !10
-  %17 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i32 0, ptr %17, align 4, !tbaa !10
+  %2 = lshr i32 %0, 4
+  %3 = lshr i32 %0, 8
+  %4 = insertelement <4 x i32> <i32 poison, i32 poison, i32 poison, i32 -1>, i32 %3, i64 0
+  %5 = insertelement <4 x i32> %4, i32 %2, i64 1
+  %6 = insertelement <4 x i32> %5, i32 %0, i64 2
+  %7 = and <4 x i32> %6, <i32 15, i32 15, i32 15, i32 0> ; 3 uses
+  %8 = icmp samesign ult <4 x i32> %7, <i32 10, i32 10, i32 10, i32 1>
+  %9 = or disjoint <4 x i32> %7, <i32 48, i32 48, i32 48, i32 0>
+  %10 = add nuw nsw <4 x i32> %7, <i32 55, i32 55, i32 55, i32 poison>
+  %11 = select <4 x i1> %8, <4 x i32> %9, <4 x i32> %10
+  store <4 x i32> %11, ptr %i.b, align 4, !tbaa !10
   ret void
 }
 

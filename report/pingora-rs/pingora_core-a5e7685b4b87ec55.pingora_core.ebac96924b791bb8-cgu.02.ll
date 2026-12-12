@@ -205,7 +205,6 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit129: ; preds
   %i.ae = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.ac
   %i.af = load float, ptr %i.ae, align 4, !noalias !1325, !noundef !4
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 276
-  %6 = load i16, ptr %i.ag, align 4, !noundef !4  ; 7 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 278
   %i.ai = load i16, ptr %i.ah, align 2, !noundef !4
   %.sroa.0.i985.sroa.16.0..sroa.0.0.2521.sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 16 ; 2 uses
@@ -218,42 +217,40 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit129: ; preds
   %i.ap = shufflevector <4 x i8> %i.ao, <4 x i8> poison, <4 x i32> zeroinitializer ; 3 uses
   %i.aq = icmp ult <4 x i8> %i.ap, <i8 80, i8 96, i8 112, i8 -1>
   %i.ar = icmp sgt <4 x i8> %i.ap, <i8 80, i8 96, i8 112, i8 -1>
-  %i.as = icmp ult <4 x i8> %i.ap, <i8 -112, i8 -96, i8 -80, i8 -64> ; 6 uses
-  %7 = icmp ult i8 %5, -48                        ; 3 uses
-  %8 = icmp ult i8 %5, -32                        ; 3 uses
-  %.not = icmp eq i8 %i.m, 15                     ; 3 uses
+  %i.as = icmp ult <4 x i8> %i.ap, <i8 -112, i8 -96, i8 -80, i8 -64> ; 2 uses
   %i.at = load <8 x i16>, ptr %i.v, align 2, !noalias !1326
   %i.au = shufflevector <4 x i1> %i.an, <4 x i1> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.av = shufflevector <4 x i1> %i.aq, <4 x i1> %i.ar, <8 x i32> <i32 0, i32 1, i32 2, i32 7, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.aw = shufflevector <8 x i1> %i.au, <8 x i1> %i.av, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 8, i32 9, i32 10, i32 11> ; 3 uses
-  %9 = insertelement <8 x i16> poison, i16 %6, i64 0
-  %10 = shufflevector <8 x i16> %9, <8 x i16> poison, <8 x i32> zeroinitializer
-  %11 = select <8 x i1> %i.aw, <8 x i16> %10, <8 x i16> zeroinitializer
-  %12 = select i1 %7, i16 %6, i16 0
-  %13 = select i1 %8, i16 %6, i16 0
-  %14 = select i1 %.not, i16 0, i16 %6
-  %15 = add <8 x i16> %11, %i.at                  ; 2 uses
-  %16 = load i16, ptr %i.ad, align 2, !noalias !1325, !noundef !4 ; 2 uses
-  %17 = load <8 x i16>, ptr %.sroa.0.i985.sroa.16.0..sroa.0.0.2521.sroa_idx, align 2, !noalias !4
-  %18 = zext i16 %16 to i64
-  %19 = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %18
-  %20 = load float, ptr %19, align 4, !noalias !1325, !noundef !4
-  %21 = insertelement <4 x i16> poison, i16 %6, i64 0
-  %22 = shufflevector <4 x i16> %21, <4 x i16> poison, <4 x i32> zeroinitializer
-  %23 = select <4 x i1> %i.as, <4 x i16> %22, <4 x i16> zeroinitializer
-  %24 = add i16 %6, %16
-  %i.ax = insertelement <8 x i16> poison, i16 %12, i64 4
-  %25 = insertelement <8 x i16> %i.ax, i16 %13, i64 5
-  %i.ay = insertelement <8 x i16> %25, i16 %14, i64 6
-  %26 = insertelement <8 x i16> %i.ay, i16 %6, i64 7
-  %27 = shufflevector <4 x i16> %23, <4 x i16> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
-  %28 = shufflevector <8 x i16> %27, <8 x i16> %26, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15>
-  %i.az = add <8 x i16> %28, %17                  ; 2 uses
-  %.not.i1037 = icmp slt i16 %24, %i.ai
+  %6 = load i16, ptr %i.ad, align 2, !noalias !1325, !noundef !4 ; 2 uses
+  %7 = load <8 x i16>, ptr %.sroa.0.i985.sroa.16.0..sroa.0.0.2521.sroa_idx, align 2, !noalias !4
+  %8 = zext i16 %6 to i64
+  %9 = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %8
+  %10 = load float, ptr %9, align 4, !noalias !1325, !noundef !4
+  %11 = load i16, ptr %i.ag, align 4, !noundef !4 ; 4 uses
+  %12 = icmp ult i8 %5, -48                       ; 2 uses
+  %13 = icmp ult i8 %5, -32                       ; 2 uses
+  %.not = icmp eq i8 %i.m, 15                     ; 2 uses
+  %14 = insertelement <8 x i16> poison, i16 %11, i64 0
+  %15 = shufflevector <8 x i16> %14, <8 x i16> poison, <8 x i32> zeroinitializer
+  %16 = select <8 x i1> %i.aw, <8 x i16> %15, <8 x i16> zeroinitializer
+  %17 = shufflevector <4 x i1> %i.as, <4 x i1> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
+  %18 = insertelement <8 x i1> %17, i1 true, i64 7
+  %19 = insertelement <8 x i1> %18, i1 %12, i64 4
+  %20 = insertelement <8 x i1> %19, i1 %13, i64 5
+  %21 = insertelement <8 x i1> %20, i1 %.not, i64 6 ; 2 uses
+  %i.ax = insertelement <8 x i16> <i16 poison, i16 0, i16 poison, i16 poison, i16 poison, i16 poison, i16 poison, i16 poison>, i16 %11, i64 0
+  %22 = shufflevector <8 x i16> %i.ax, <8 x i16> poison, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 1, i32 0>
+  %i.ay = insertelement <8 x i16> <i16 0, i16 0, i16 0, i16 0, i16 0, i16 0, i16 poison, i16 poison>, i16 %11, i64 6
+  %23 = select <8 x i1> %21, <8 x i16> %22, <8 x i16> %i.ay
+  %24 = add <8 x i16> %16, %i.at                  ; 2 uses
+  %25 = add i16 %11, %6
+  %i.az = add <8 x i16> %23, %7                   ; 2 uses
+  %.not.i1037 = icmp slt i16 %25, %i.ai
   br i1 %.not.i1037, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit1044, label %bb.d
 
 bb.d:                                             ; preds = %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit129
-  %i.ba = add <8 x i16> %15, <i16 1, i16 2, i16 3, i16 4, i16 5, i16 6, i16 7, i16 8> ; 2 uses
+  %i.ba = add <8 x i16> %24, <i16 1, i16 2, i16 3, i16 4, i16 5, i16 6, i16 7, i16 8> ; 2 uses
   %i.bb = add <8 x i16> %i.az, <i16 9, i16 10, i16 11, i16 12, i16 13, i16 14, i16 15, i16 16> ; 2 uses
   %i.bc = ashr <8 x i16> %i.ba, splat (i16 2)
   %i.bd = ashr <8 x i16> %i.bb, splat (i16 2)
@@ -262,7 +259,7 @@ bb.d:                                             ; preds = %_RNvMsa_NtNtCsiRgJJ
   br label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit1044
 
 _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit1044: ; preds = %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit129, %bb.d
-  %i.bg = phi <8 x i16> [ %15, %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit129 ], [ %i.be, %bb.d ]
+  %i.bg = phi <8 x i16> [ %24, %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit129 ], [ %i.be, %bb.d ]
   %i.bh = phi <8 x i16> [ %i.az, %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit129 ], [ %i.bf, %bb.d ]
   store <8 x i16> %i.bg, ptr %i.v, align 2, !noalias !1326
   store <8 x i16> %i.bh, ptr %.sroa.0.i985.sroa.16.0..sroa.0.0.2521.sroa_idx, align 2, !noalias !1326
@@ -296,7 +293,6 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit127: ; preds
   %i.bv = getelementptr inbounds nuw i8, ptr %i.bl, i64 30
   %i.bw = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.bu
   %i.bx = load float, ptr %i.bw, align 4, !noalias !1327, !noundef !4
-  %29 = load i16, ptr %i.aj, align 8, !noundef !4 ; 17 uses
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 274
   %i.bz = load i16, ptr %i.by, align 2, !noundef !4 ; 3 uses
   %i.ca = load <8 x i16>, ptr %i.bl, align 2, !noalias !1328
@@ -310,15 +306,16 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit127: ; preds
   %i.ch = icmp samesign ult i8 %i.bm, 13          ; 2 uses
   %i.ci = icmp samesign ult i8 %i.bm, 14          ; 2 uses
   %.not9587 = icmp eq i8 %i.bm, 15                ; 2 uses
-  %i.cj = insertelement <8 x i16> poison, i16 %29, i64 0
+  %26 = load i16, ptr %i.aj, align 8, !noundef !4 ; 11 uses
+  %i.cj = insertelement <8 x i16> poison, i16 %26, i64 0
   %i.ck = shufflevector <8 x i16> %i.cj, <8 x i16> poison, <8 x i32> zeroinitializer ; 2 uses
   %i.cl = select <8 x i1> %i.cd, <8 x i16> %i.ck, <8 x i16> zeroinitializer ; 2 uses
-  %i.cm = insertelement <4 x i16> poison, i16 %29, i64 0
+  %i.cm = insertelement <4 x i16> poison, i16 %26, i64 0
   %i.cn = shufflevector <4 x i16> %i.cm, <4 x i16> poison, <4 x i32> zeroinitializer
   %i.co = select <4 x i1> %i.cg, <4 x i16> %i.cn, <4 x i16> zeroinitializer
-  %i.cp = select i1 %i.ch, i16 %29, i16 0
-  %i.cq = select i1 %i.ci, i16 %29, i16 0
-  %i.cr = select i1 %.not9587, i16 0, i16 %29
+  %i.cp = select i1 %i.ch, i16 %26, i16 0
+  %i.cq = select i1 %i.ci, i16 %26, i16 0
+  %i.cr = select i1 %.not9587, i16 0, i16 %26
   %i.cs = add <8 x i16> %i.cl, %i.ca              ; 2 uses
   %i.ct = load i16, ptr %i.bv, align 2, !noalias !1327, !noundef !4 ; 2 uses
   %i.cu = load <8 x i16>, ptr %.sroa.0.i924.sroa.16.0..sroa.02523.0.2525.sroa_idx, align 2, !noalias !4
@@ -326,11 +323,11 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit127: ; preds
   %i.cw = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.cv
   %i.cx = load float, ptr %i.cw, align 4, !noalias !1327, !noundef !4
   %i.cy = fsub float %i.cx, %i.bx
-  %i.cz = add i16 %29, %i.ct
+  %i.cz = add i16 %26, %i.ct
   %i.da = insertelement <8 x i16> poison, i16 %i.cp, i64 4
   %i.db = insertelement <8 x i16> %i.da, i16 %i.cq, i64 5
   %i.dc = insertelement <8 x i16> %i.db, i16 %i.cr, i64 6
-  %i.dd = insertelement <8 x i16> %i.dc, i16 %29, i64 7
+  %i.dd = insertelement <8 x i16> %i.dc, i16 %26, i64 7
   %i.de = shufflevector <4 x i16> %i.co, <4 x i16> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.df = shufflevector <8 x i16> %i.de, <8 x i16> %i.dd, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15> ; 2 uses
   %i.dg = add <8 x i16> %i.df, %i.cu              ; 2 uses
@@ -488,34 +485,19 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit121: ; preds
   %i.gf = load <8 x i16>, ptr %i.fv, align 2, !noalias !1334
   %.sroa.0.i741.sroa.16.0..sroa.02535.0.2537.sroa_idx = getelementptr inbounds nuw i8, ptr %i.fv, i64 16 ; 2 uses
   %i.gg = select <8 x i1> %i.aw, <8 x i16> %i.ck, <8 x i16> zeroinitializer
-  %30 = extractelement <4 x i1> %i.as, i64 0
-  %31 = select i1 %30, i16 %29, i16 0
-  %32 = extractelement <4 x i1> %i.as, i64 1
-  %33 = select i1 %32, i16 %29, i16 0
-  %34 = extractelement <4 x i1> %i.as, i64 2
-  %35 = select i1 %34, i16 %29, i16 0
-  %36 = extractelement <4 x i1> %i.as, i64 3
-  %37 = select i1 %36, i16 %29, i16 0
-  %38 = select i1 %7, i16 %29, i16 0
-  %39 = select i1 %8, i16 %29, i16 0
-  %40 = select i1 %.not, i16 0, i16 %29
   %i.gh = add <8 x i16> %i.gg, %i.gf              ; 2 uses
   %i.gi = load i16, ptr %i.gc, align 2, !noalias !1333, !noundef !4 ; 2 uses
   %i.gj = load <8 x i16>, ptr %.sroa.0.i741.sroa.16.0..sroa.02535.0.2537.sroa_idx, align 2, !noalias !4
   %i.gk = zext i16 %i.gi to i64
   %i.gl = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.gk
   %i.gm = load float, ptr %i.gl, align 4, !noalias !1333, !noundef !4
-  %41 = add i16 %29, %i.gi
-  %42 = insertelement <8 x i16> poison, i16 %31, i64 0
-  %43 = insertelement <8 x i16> %42, i16 %33, i64 1
-  %44 = insertelement <8 x i16> %43, i16 %35, i64 2
-  %i.gn = insertelement <8 x i16> %44, i16 %37, i64 3
-  %45 = insertelement <8 x i16> %i.gn, i16 %38, i64 4
-  %i.go = insertelement <8 x i16> %45, i16 %39, i64 5
-  %46 = insertelement <8 x i16> %i.go, i16 %40, i64 6
-  %47 = insertelement <8 x i16> %46, i16 %29, i64 7
-  %i.gp = add <8 x i16> %47, %i.gj                ; 2 uses
-  %.not.i793 = icmp slt i16 %41, %i.bz
+  %i.gn = insertelement <8 x i16> <i16 poison, i16 0, i16 poison, i16 poison, i16 poison, i16 poison, i16 poison, i16 poison>, i16 %26, i64 0
+  %27 = shufflevector <8 x i16> %i.gn, <8 x i16> poison, <8 x i32> <i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 1, i32 0>
+  %i.go = insertelement <8 x i16> <i16 0, i16 0, i16 0, i16 0, i16 0, i16 0, i16 poison, i16 poison>, i16 %26, i64 6
+  %28 = select <8 x i1> %21, <8 x i16> %27, <8 x i16> %i.go
+  %29 = add i16 %26, %i.gi
+  %i.gp = add <8 x i16> %28, %i.gj                ; 2 uses
+  %.not.i793 = icmp slt i16 %29, %i.bz
   br i1 %.not.i793, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit800, label %bb.t
 
 bb.t:                                             ; preds = %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit121
@@ -562,7 +544,7 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit119: ; preds
   %i.hn = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.hm
   %i.ho = load float, ptr %i.hn, align 4, !noalias !1335, !noundef !4
   %i.hp = fsub float %i.ho, %i.hh
-  %i.hq = add i16 %29, %i.hk
+  %i.hq = add i16 %26, %i.hk
   %i.hr = add <8 x i16> %i.df, %i.hl              ; 2 uses
   %.not.i732 = icmp slt i16 %i.hq, %i.bz
   br i1 %.not.i732, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit739, label %bb.w
@@ -613,32 +595,32 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit117: ; preds
   %i.ir = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.ip
   %i.is = load float, ptr %i.ir, align 4, !noalias !1337, !noundef !4
   %i.it = getelementptr inbounds nuw i8, ptr %0, i64 284
-  %48 = load i16, ptr %i.it, align 4, !noundef !4 ; 11 uses
   %i.iu = getelementptr inbounds nuw i8, ptr %0, i64 286
   %i.iv = load i16, ptr %i.iu, align 2, !noundef !4 ; 5 uses
   %i.iw = load <8 x i16>, ptr %i.ij, align 2, !noalias !1338
   %.sroa.0.i619.sroa.16.0..sroa.02543.0.2545.sroa_idx = getelementptr inbounds nuw i8, ptr %i.ij, i64 16 ; 2 uses
   %i.ix = getelementptr inbounds nuw i8, ptr %0, i64 280
-  %i.iy = insertelement <8 x i16> poison, i16 %48, i64 0
+  %30 = load i16, ptr %i.it, align 4, !noundef !4 ; 11 uses
+  %i.iy = insertelement <8 x i16> poison, i16 %30, i64 0
   %i.iz = shufflevector <8 x i16> %i.iy, <8 x i16> poison, <8 x i32> zeroinitializer
   %i.ja = select <8 x i1> %i.aw, <8 x i16> %i.iz, <8 x i16> zeroinitializer ; 5 uses
-  %i.jb = insertelement <4 x i16> poison, i16 %48, i64 0
+  %i.jb = insertelement <4 x i16> poison, i16 %30, i64 0
   %i.jc = shufflevector <4 x i16> %i.jb, <4 x i16> poison, <4 x i32> zeroinitializer
   %i.jd = select <4 x i1> %i.as, <4 x i16> %i.jc, <4 x i16> zeroinitializer
-  %i.je = select i1 %7, i16 %48, i16 0
-  %i.jf = select i1 %8, i16 %48, i16 0
-  %i.jg = select i1 %.not, i16 0, i16 %48
+  %i.je = select i1 %12, i16 %30, i16 0
+  %i.jf = select i1 %13, i16 %30, i16 0
+  %i.jg = select i1 %.not, i16 0, i16 %30
   %i.jh = add <8 x i16> %i.ja, %i.iw              ; 2 uses
   %i.ji = load i16, ptr %i.iq, align 2, !noalias !1337, !noundef !4 ; 2 uses
   %i.jj = load <8 x i16>, ptr %.sroa.0.i619.sroa.16.0..sroa.02543.0.2545.sroa_idx, align 2, !noalias !4
   %i.jk = zext i16 %i.ji to i64
   %i.jl = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.jk
   %i.jm = load float, ptr %i.jl, align 4, !noalias !1337, !noundef !4
-  %i.jn = add i16 %48, %i.ji
+  %i.jn = add i16 %30, %i.ji
   %i.jo = insertelement <8 x i16> poison, i16 %i.je, i64 4
   %i.jp = insertelement <8 x i16> %i.jo, i16 %i.jf, i64 5
   %i.jq = insertelement <8 x i16> %i.jp, i16 %i.jg, i64 6
-  %i.jr = insertelement <8 x i16> %i.jq, i16 %48, i64 7
+  %i.jr = insertelement <8 x i16> %i.jq, i16 %30, i64 7
   %i.js = shufflevector <4 x i16> %i.jd, <4 x i16> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.jt = shufflevector <8 x i16> %i.js, <8 x i16> %i.jr, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15> ; 5 uses
   %i.ju = add <8 x i16> %i.jt, %i.jj              ; 2 uses
@@ -691,20 +673,20 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit115: ; preds
   %i.ks = getelementptr inbounds nuw i8, ptr %i.kl, i64 30
   %i.kt = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.kr
   %i.ku = load float, ptr %i.kt, align 4, !noalias !1339, !noundef !4
-  %49 = load i16, ptr %i.ix, align 8, !noundef !4 ; 11 uses
   %i.kv = getelementptr inbounds nuw i8, ptr %0, i64 282
   %i.kw = load i16, ptr %i.kv, align 2, !noundef !4 ; 5 uses
   %i.kx = load <8 x i16>, ptr %i.kl, align 2, !noalias !1340
   %.sroa.0.i558.sroa.16.0..sroa.02547.0.2549.sroa_idx = getelementptr inbounds nuw i8, ptr %i.kl, i64 16 ; 2 uses
-  %i.ky = insertelement <8 x i16> poison, i16 %49, i64 0
+  %31 = load i16, ptr %i.ix, align 8, !noundef !4 ; 11 uses
+  %i.ky = insertelement <8 x i16> poison, i16 %31, i64 0
   %i.kz = shufflevector <8 x i16> %i.ky, <8 x i16> poison, <8 x i32> zeroinitializer
   %i.la = select <8 x i1> %i.cd, <8 x i16> %i.kz, <8 x i16> zeroinitializer ; 5 uses
-  %i.lb = insertelement <4 x i16> poison, i16 %49, i64 0
+  %i.lb = insertelement <4 x i16> poison, i16 %31, i64 0
   %i.lc = shufflevector <4 x i16> %i.lb, <4 x i16> poison, <4 x i32> zeroinitializer
   %i.ld = select <4 x i1> %i.cg, <4 x i16> %i.lc, <4 x i16> zeroinitializer
-  %i.le = select i1 %i.ch, i16 %49, i16 0
-  %i.lf = select i1 %i.ci, i16 %49, i16 0
-  %i.lg = select i1 %.not9587, i16 0, i16 %49
+  %i.le = select i1 %i.ch, i16 %31, i16 0
+  %i.lf = select i1 %i.ci, i16 %31, i16 0
+  %i.lg = select i1 %.not9587, i16 0, i16 %31
   %i.lh = add <8 x i16> %i.la, %i.kx              ; 2 uses
   %i.li = load i16, ptr %i.ks, align 2, !noalias !1339, !noundef !4 ; 2 uses
   %i.lj = load <8 x i16>, ptr %.sroa.0.i558.sroa.16.0..sroa.02547.0.2549.sroa_idx, align 2, !noalias !4
@@ -712,11 +694,11 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit115: ; preds
   %i.ll = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.lk
   %i.lm = load float, ptr %i.ll, align 4, !noalias !1339, !noundef !4
   %i.ln = fsub float %i.lm, %i.ku
-  %i.lo = add i16 %49, %i.li
+  %i.lo = add i16 %31, %i.li
   %i.lp = insertelement <8 x i16> poison, i16 %i.le, i64 4
   %i.lq = insertelement <8 x i16> %i.lp, i16 %i.lf, i64 5
   %i.lr = insertelement <8 x i16> %i.lq, i16 %i.lg, i64 6
-  %i.ls = insertelement <8 x i16> %i.lr, i16 %49, i64 7
+  %i.ls = insertelement <8 x i16> %i.lr, i16 %31, i64 7
   %i.lt = shufflevector <4 x i16> %i.ld, <4 x i16> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.lu = shufflevector <8 x i16> %i.lt, <8 x i16> %i.ls, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15> ; 5 uses
   %i.lv = add <8 x i16> %i.lu, %i.lj              ; 2 uses
@@ -781,7 +763,7 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit113: ; preds
   %i.nc = zext i16 %i.na to i64
   %i.nd = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.nc
   %i.ne = load float, ptr %i.nd, align 4, !noalias !1341, !noundef !4
-  %i.nf = add i16 %48, %i.na
+  %i.nf = add i16 %30, %i.na
   %i.ng = add <8 x i16> %i.jt, %i.nb              ; 2 uses
   %.not.i549 = icmp slt i16 %i.nf, %i.iv
   br i1 %.not.i549, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit556, label %bb.ah
@@ -840,7 +822,7 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit111: ; preds
   %i.ol = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.ok
   %i.om = load float, ptr %i.ol, align 4, !noalias !1343, !noundef !4
   %i.on = fsub float %i.om, %i.of
-  %i.oo = add i16 %49, %i.oi
+  %i.oo = add i16 %31, %i.oi
   %i.op = add <8 x i16> %i.lu, %i.oj              ; 2 uses
   %.not.i488 = icmp slt i16 %i.oo, %i.kw
   br i1 %.not.i488, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit495, label %bb.al
@@ -903,7 +885,7 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit109: ; preds
   %i.pw = zext i16 %i.pu to i64
   %i.px = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.pw
   %i.py = load float, ptr %i.px, align 4, !noalias !1345, !noundef !4
-  %i.pz = add i16 %48, %i.pu
+  %i.pz = add i16 %30, %i.pu
   %i.qa = add <8 x i16> %i.jt, %i.pv              ; 2 uses
   %.not.i427 = icmp slt i16 %i.pz, %i.iv
   br i1 %.not.i427, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit434, label %bb.ap
@@ -962,7 +944,7 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit107: ; preds
   %i.rf = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.re
   %i.rg = load float, ptr %i.rf, align 4, !noalias !1347, !noundef !4
   %i.rh = fsub float %i.rg, %i.qz
-  %i.ri = add i16 %49, %i.rc
+  %i.ri = add i16 %31, %i.rc
   %i.rj = add <8 x i16> %i.lu, %i.rd              ; 2 uses
   %.not.i366 = icmp slt i16 %i.ri, %i.kw
   br i1 %.not.i366, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit373, label %bb.at
@@ -1025,7 +1007,7 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit105: ; preds
   %i.sq = zext i16 %i.so to i64
   %i.sr = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.sq
   %i.ss = load float, ptr %i.sr, align 4, !noalias !1349, !noundef !4
-  %i.st = add i16 %48, %i.so
+  %i.st = add i16 %30, %i.so
   %i.su = add <8 x i16> %i.jt, %i.sp              ; 2 uses
   %.not.i305 = icmp slt i16 %i.st, %i.iv
   br i1 %.not.i305, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit312, label %bb.ax
@@ -1084,7 +1066,7 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit103: ; preds
   %i.tz = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.ty
   %i.ua = load float, ptr %i.tz, align 4, !noalias !1351, !noundef !4
   %i.ub = fsub float %i.ua, %i.tt
-  %i.uc = add i16 %49, %i.tw
+  %i.uc = add i16 %31, %i.tw
   %i.ud = add <8 x i16> %i.lu, %i.tx              ; 2 uses
   %.not.i244 = icmp slt i16 %i.uc, %i.kw
   br i1 %.not.i244, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit251, label %bb.bb
@@ -1144,7 +1126,7 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit101: ; preds
   %i.vh = zext i16 %i.vf to i64
   %i.vi = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.vh
   %i.vj = load float, ptr %i.vi, align 4, !noalias !1353, !noundef !4
-  %i.vk = add i16 %48, %i.vf
+  %i.vk = add i16 %30, %i.vf
   %i.vl = add <8 x i16> %i.jt, %i.vg              ; 2 uses
   %.not.i183 = icmp slt i16 %i.vk, %i.iv
   br i1 %.not.i183, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit190, label %bb.bf
@@ -1201,7 +1183,7 @@ _RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF4cost.exit: ; preds = 
   %i.wo = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsiRgJJXJ4lb7_6brotli3enc4util6log64k, i64 %i.wn
   %i.wp = load float, ptr %i.wo, align 4, !noalias !1355, !noundef !4
   %i.wq = fsub float %i.wp, %i.wi
-  %i.wr = add i16 %49, %i.wl
+  %i.wr = add i16 %31, %i.wl
   %i.ws = add <8 x i16> %i.lu, %i.wm              ; 2 uses
   %.not.i = icmp slt i16 %i.wr, %i.kw
   br i1 %.not.i, label %_RNvMsa_NtNtCsiRgJJXJ4lb7_6brotli3enc10prior_evalNtB5_3CDF6update.exit, label %bb.bj
@@ -1256,7 +1238,7 @@ bb.bm:                                            ; preds = %_RNvMsa_NtNtCsiRgJJ
   unreachable
 
 bb.bn:                                            ; preds = %bb.bl
-  %i.xt = insertelement <4 x float> poison, float %20, i64 0
+  %i.xt = insertelement <4 x float> poison, float %10, i64 0
   %i.xu = insertelement <4 x float> %i.xt, float %i.vj, i64 1
   %i.xv = insertelement <4 x float> %i.xu, float %i.eh, i64 2
   %i.xw = insertelement <4 x float> %i.xv, float %i.gm, i64 3

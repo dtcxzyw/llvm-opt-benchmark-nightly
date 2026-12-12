@@ -205,9 +205,9 @@ _ZN8AngleSet3setEdd.exit:                         ; preds = %bb.e, %bb.f
   %i.cq = phi <2 x i32> [ %i.ns, %.loopexit ], [ %i.bq, %_ZN8AngleSet3setEdd.exit ] ; 7 uses
   %.03336.i.i = load i32, ptr %i.e, align 8       ; 4 uses
   %i.cr = icmp sgt i32 %.03336.i.i, -1            ; 2 uses
-  %i.cs = shufflevector <2 x i32> %i.cp, <2 x i32> poison, <2 x i32> zeroinitializer
+  %i.cs = shufflevector <2 x i32> %i.cq, <2 x i32> poison, <2 x i32> zeroinitializer
   %i.ct = shufflevector <2 x i32> %i.cp, <2 x i32> poison, <2 x i32> <i32 1, i32 1>
-  %i.cu = shufflevector <2 x i32> %i.cq, <2 x i32> poison, <2 x i32> zeroinitializer
+  %i.cu = shufflevector <2 x i32> %i.cp, <2 x i32> poison, <2 x i32> zeroinitializer
   %i.cv = shufflevector <2 x i32> %i.cq, <2 x i32> poison, <2 x i32> <i32 1, i32 1>
   br label %bb.g
 
@@ -235,7 +235,7 @@ bb.h:                                             ; preds = %bb.g
   %i.de = getelementptr inbounds nuw i8, ptr %i.dd, i64 16
   %i.df = load double, ptr %i.de, align 8, !tbaa !282 ; 3 uses
   %i.dg = fcmp ogt double %i.co, %i.df
-  %. = select i1 %i.dg, double %i.df, double %i.co ; 5 uses
+  %. = select i1 %i.dg, double %i.df, double %i.co ; 4 uses
   %i.dh = fsub double %i.co, %i.df
   %i.di = tail call double @llvm.fabs.f64(double %i.dh) ; 5 uses
   %i.dj = fcmp ogt double %i.di, %.
@@ -434,10 +434,10 @@ _ZN8AngleSet7overlapEdd.exit:                     ; preds = %bb.m, %.outer.i.i, 
   br i1 %i.fo, label %bb.ai, label %bb.as
 
 bb.ai:                                            ; preds = %_ZN8AngleSet7overlapEdd.exit
-  %i.fp = getelementptr inbounds nuw i8, ptr %i.dd, i64 64 ; 2 uses
-  %i.fq = load <4 x i32>, ptr %i.fp, align 8, !tbaa !42 ; 2 uses
+  %i.fp = getelementptr inbounds nuw i8, ptr %i.dd, i64 64
+  %i.fq = load <4 x i32>, ptr %i.fp, align 8, !tbaa !42 ; 4 uses
   %i.fr = shufflevector <4 x i32> %i.fq, <4 x i32> poison, <2 x i32> <i32 2, i32 0>
-  %i.fs = sub nsw <2 x i32> %i.cs, %i.fr
+  %i.fs = sub nsw <2 x i32> %i.cu, %i.fr
   %i.ft = sitofp <2 x i32> %i.fs to <2 x double>  ; 2 uses
   %i.fu = shufflevector <4 x i32> %i.fq, <4 x i32> poison, <2 x i32> <i32 3, i32 1>
   %i.fv = sub nsw <2 x i32> %i.ct, %i.fu
@@ -450,23 +450,28 @@ bb.ai:                                            ; preds = %_ZN8AngleSet7overla
   %i.gc = fcmp olt double %i.ga, %i.gb            ; 2 uses
   %.0250 = select i1 %i.gc, double %i.ga, double %i.gb ; 2 uses
   %.0249 = select i1 %i.gc, i32 2, i32 1
-  %9 = load <4 x i32>, ptr %i.fp, align 8, !tbaa !42 ; 2 uses
-  %10 = shufflevector <4 x i32> %9, <4 x i32> poison, <2 x i32> <i32 0, i32 2>
-  %i.gd = sub nsw <2 x i32> %i.cu, %10
+  %9 = shufflevector <4 x i32> %i.fq, <4 x i32> poison, <2 x i32> <i32 2, i32 0>
+  %i.gd = sub nsw <2 x i32> %i.cs, %9
   %i.ge = sitofp <2 x i32> %i.gd to <2 x double>  ; 2 uses
-  %11 = shufflevector <4 x i32> %9, <4 x i32> poison, <2 x i32> <i32 1, i32 3>
-  %i.gf = sub nsw <2 x i32> %i.cv, %11
+  %10 = shufflevector <4 x i32> %i.fq, <4 x i32> poison, <2 x i32> <i32 3, i32 1>
+  %i.gf = sub nsw <2 x i32> %i.cv, %10
   %i.gg = sitofp <2 x i32> %i.gf to <2 x double>  ; 2 uses
   %i.gh = fmul nnan <2 x double> %i.gg, %i.gg
   %i.gi = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ge, <2 x double> %i.ge, <2 x double> %i.gh)
-  %i.gj = tail call <2 x double> @llvm.sqrt.v2f64(<2 x double> %i.gi) ; 2 uses
-  %i.gk = extractelement <2 x double> %i.gj, i64 0 ; 2 uses
+  %i.gj = tail call <2 x double> @llvm.sqrt.v2f64(<2 x double> %i.gi) ; 4 uses
+  %i.gk = extractelement <2 x double> %i.gj, i64 1
   %i.gl = fcmp olt double %i.gk, %.0250           ; 2 uses
-  %.1251 = select i1 %i.gl, double %i.gk, double %.0250 ; 2 uses
+  %11 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %i.gl, i64 0
+  %12 = shufflevector <2 x double> %i.gj, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %13 = insertelement <2 x double> poison, double %.0250, i64 0
+  %14 = insertelement <2 x double> %13, double %i.di, i64 1
+  %15 = select <2 x i1> %11, <2 x double> %12, <2 x double> %14 ; 2 uses
   %.1 = select i1 %i.gl, i32 3, i32 %.0249
-  %i.gm = extractelement <2 x double> %i.gj, i64 1 ; 2 uses
-  %i.gn = fcmp olt double %i.gm, %.1251           ; 2 uses
-  %.2252 = select i1 %i.gn, double %i.gm, double %.1251 ; 4 uses
+  %16 = extractelement <2 x double> %15, i64 0
+  %i.gm = extractelement <2 x double> %i.gj, i64 0
+  %i.gn = fcmp olt double %i.gm, %16              ; 2 uses
+  %17 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %i.gn, i64 0
+  %18 = select <2 x i1> %17, <2 x double> %i.gj, <2 x double> %15 ; 5 uses
   %.2 = select i1 %i.gn, i32 4, i32 %.1           ; 2 uses
   %i.go = fmul double %., 5.000000e-01            ; 2 uses
   %i.gp = fcmp ugt double %i.di, %i.go
@@ -474,7 +479,8 @@ bb.ai:                                            ; preds = %_ZN8AngleSet7overla
   br i1 %i.gp, label %bb.ak, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai
-  %i.gr = fcmp ogt double %.2252, %i.gq
+  %19 = extractelement <2 x double> %18, i64 0
+  %i.gr = fcmp ogt double %19, %i.gq
   br i1 %i.gr, label %bb.as, label %bb.an
 
 bb.ak:                                            ; preds = %bb.ai
@@ -482,18 +488,24 @@ bb.ak:                                            ; preds = %bb.ai
   br i1 %i.gs, label %bb.am, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak
-  %i.gt = fcmp ogt double %.2252, %i.go
+  %20 = extractelement <2 x double> %18, i64 0
+  %i.gt = fcmp ogt double %20, %i.go
   br i1 %i.gt, label %bb.as, label %bb.an
 
 bb.am:                                            ; preds = %bb.ak
-  %12 = fcmp ugt double %i.di, %.
-  %13 = fmul double %., 2.500000e-01
-  %14 = fcmp ogt double %.2252, %13
-  %or.cond328 = select i1 %12, i1 true, i1 %14
+  %21 = insertelement <2 x double> poison, double %., i64 0
+  %22 = shufflevector <2 x double> %21, <2 x double> poison, <2 x i32> zeroinitializer
+  %23 = fmul <2 x double> %22, <double 2.500000e-01, double 1.000000e+00> ; 2 uses
+  %24 = fcmp ogt <2 x double> %18, %23
+  %25 = fcmp ugt <2 x double> %18, %23
+  %26 = extractelement <2 x i1> %24, i64 0
+  %27 = extractelement <2 x i1> %25, i64 1
+  %or.cond328 = select i1 %27, i1 true, i1 %26
   br i1 %or.cond328, label %bb.as, label %bb.an
 
 bb.an:                                            ; preds = %bb.am, %bb.al, %bb.aj
-  %i.gu = fadd double %i.di, %.2252               ; 2 uses
+  %28 = extractelement <2 x double> %18, i64 0
+  %i.gu = fadd double %i.di, %28                  ; 2 uses
   %i.gv = and i32 %.2, 6
   %or.cond = icmp eq i32 %i.gv, 2
   %i.gw = getelementptr inbounds nuw i8, ptr %i.dd, i64 56

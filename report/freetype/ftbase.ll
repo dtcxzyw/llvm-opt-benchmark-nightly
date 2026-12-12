@@ -205,8 +205,6 @@ bb.e:                                             ; preds = %bb.c
   %.021.i136 = tail call i64 @llvm.abs.i64(i64 %i.b, i1 true)
   %i.o = icmp slt i64 %2, -1
   %wide.trip.count = zext i16 %i.j to i64
-  %3 = insertelement <2 x i64> poison, i64 %i.a, i64 0
-  %4 = insertelement <2 x i64> %3, i64 %i.b, i64 1
   br label %bb.f
 
 bb.f:                                             ; preds = %.lr.ph188, %._crit_edge
@@ -512,9 +510,10 @@ bb.ab:                                            ; preds = %bb.u, %FT_MulDiv.ex
   br i1 %.not122166, label %FT_Vector_NormLen.exit.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.ab
-  %5 = insertelement <2 x i64> poison, i64 %.sroa.0.2, i64 0
-  %i.fu = insertelement <2 x i64> %5, i64 %.sroa.11.1, i64 1
-  %6 = add nsw <2 x i64> %i.fu, %4
+  %3 = add nsw i64 %.sroa.0.2, %i.a
+  %4 = add nsw i64 %.sroa.11.1, %i.b
+  %i.fu = insertelement <2 x i64> poison, i64 %3, i64 0
+  %5 = insertelement <2 x i64> %i.fu, i64 %4, i64 1
   br label %bb.ac
 
 bb.ac:                                            ; preds = %.lr.ph, %bb.ac
@@ -522,7 +521,7 @@ bb.ac:                                            ; preds = %.lr.ph, %bb.ac
   %i.fv = sext i32 %.199167 to i64
   %i.fw = getelementptr inbounds [16 x i8], ptr %i.i, i64 %i.fv ; 2 uses
   %i.fx = load <2 x i64>, ptr %i.fw, align 8, !tbaa !69
-  %i.fy = add nsw <2 x i64> %6, %i.fx
+  %i.fy = add nsw <2 x i64> %5, %i.fx
   store <2 x i64> %i.fy, ptr %i.fw, align 8, !tbaa !69
   %i.fz = icmp slt i32 %.199167, %i.s
   %i.ga = add nsw i32 %.199167, 1

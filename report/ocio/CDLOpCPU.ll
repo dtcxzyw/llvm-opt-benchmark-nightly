@@ -202,9 +202,9 @@ define hidden void @_ZN16OpenColorIO_v2_512RenderParams6updateERSt10shared_ptrIK
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !tbaa !20     ; 8 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 176
-  %i.c = load double, ptr %i.b, align 8, !tbaa !51
+  %i.c = load double, ptr %i.b, align 8, !tbaa !51 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 184
-  %i.e = load <2 x double>, ptr %i.d, align 8, !tbaa !51 ; 2 uses
+  %i.e = load <2 x double>, ptr %i.d, align 8, !tbaa !51 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 200
   %i.g = load <2 x double>, ptr %i.f, align 8, !tbaa !51 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 216
@@ -228,20 +228,22 @@ bb.a:
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 53
   %i.z = zext i1 %i.x to i8
   store i8 %i.z, ptr %i.y, align 1, !tbaa !12
-  %i.aa = fptrunc double %i.c to float            ; 3 uses
+  %i.aa = fptrunc double %i.c to float            ; 2 uses
   br i1 %i.t, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.ab = fcmp olt float %i.aa, f0x3C23D70A
-  %.sroa.speculated.i = select i1 %i.ab, float f0x3C23D70A, float %i.aa
-  %i.ac = fptrunc <2 x double> %i.e to <2 x float> ; 2 uses
-  %i.ad = fcmp olt <2 x float> %i.ac, splat (float f0x3C23D70A)
-  %2 = select <2 x i1> %i.ad, <2 x float> splat (float f0x3C23D70A), <2 x float> %i.ac
-  %i.ae = insertelement <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, float %.sroa.speculated.i, i64 0
-  %i.af = shufflevector <2 x float> %2, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %3 = shufflevector <4 x float> %i.ae, <4 x float> %i.af, <4 x i32> <i32 0, i32 4, i32 5, i32 3>
-  %i.ag = fdiv <4 x float> splat (float 1.000000e+00), %3
-  store <4 x float> %i.ag, ptr %0, align 4, !tbaa !13
+  %i.ab = fcmp olt double %i.c, f0x3F847AE130000000
+  %i.ac = fptrunc <2 x double> %i.e to <2 x float>
+  %i.ad = fcmp olt <2 x double> %i.e, splat (double f0x3F847AE130000000)
+  %2 = insertelement <4 x i1> <i1 poison, i1 poison, i1 poison, i1 true>, i1 %i.ab, i64 0
+  %3 = shufflevector <2 x i1> %i.ad, <2 x i1> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %4 = shufflevector <4 x i1> %2, <4 x i1> %3, <4 x i32> <i32 0, i32 4, i32 5, i32 3>
+  %i.ae = insertelement <4 x float> poison, float %i.aa, i64 0
+  %i.af = shufflevector <2 x float> %i.ac, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %5 = shufflevector <4 x float> %i.ae, <4 x float> %i.af, <4 x i32> <i32 0, i32 4, i32 5, i32 poison>
+  %i.ag = fdiv <4 x float> splat (float 1.000000e+00), %5
+  %6 = select <4 x i1> %4, <4 x float> <float 1.000000e+02, float 1.000000e+02, float 1.000000e+02, float 1.000000e+00>, <4 x float> %i.ag
+  store <4 x float> %6, ptr %0, align 4, !tbaa !13
   %i.ah = fptrunc <2 x double> %i.g to <2 x float>
   %i.ai = fptrunc double %i.i to float
   %i.aj = fneg float %i.ai

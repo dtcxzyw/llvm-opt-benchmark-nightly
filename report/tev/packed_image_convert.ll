@@ -205,11 +205,12 @@ _ZN3jxl21Rec2408ToneMapperBase7InvEOTFEf.exit11:  ; preds = %_ZN3jxl21Rec2408Ton
   %i.cn = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.co = fsub float 1.000000e+00, %i.cm          ; 2 uses
   %i.cp = fcmp ogt float %i.co, f0x358637BD
-  %.sroa.speculated = select i1 %i.cp, float %i.co, float f0x358637BD
-  %i.cq = insertelement <2 x float> <float 1.000000e+00, float poison>, float %i.r, i64 1
-  %i.cr = insertelement <2 x float> poison, float %.sroa.speculated, i64 0
-  %i.cs = insertelement <2 x float> %i.cr, float %i.w, i64 1
-  %i.ct = fdiv <2 x float> %i.cq, %i.cs
+  %4 = insertelement <2 x i1> <i1 poison, i1 true>, i1 %i.cp, i64 0
+  %i.cq = insertelement <2 x float> poison, float %i.co, i64 0
+  %i.cr = insertelement <2 x float> %i.cq, float %i.w, i64 1
+  %5 = select <2 x i1> %4, <2 x float> %i.cr, <2 x float> <float f0x358637BD, float poison>
+  %i.cs = insertelement <2 x float> <float 1.000000e+00, float poison>, float %i.r, i64 1
+  %i.ct = fdiv <2 x float> %i.cs, %5
   store <2 x float> %i.ct, ptr %i.cn, align 4, !tbaa !183
   %i.cu = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.cv = fdiv float 1.000000e+00, %i.w

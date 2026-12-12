@@ -205,12 +205,15 @@ nsvg__pathHLineTo.exit.i:                         ; preds = %bb.aa, %bb.aa
   %.val.i = load float, ptr %i.a, align 16        ; 2 uses
   %i.ei = extractelement <4 x float> %i.bj, i64 0
   %i.ej = fadd float %i.ei, %.val.i
-  %storemerge.i130.i = select i1 %.not218.i, float %i.ej, float %.val.i ; 2 uses
-  %3 = extractelement <4 x float> %i.bj, i64 1
-  call fastcc void @nsvg__lineTo(ptr noundef %0, float noundef %storemerge.i130.i, float noundef %3)
+  %3 = insertelement <2 x i1> <i1 poison, i1 true>, i1 %.not218.i, i64 0
   %4 = shufflevector <4 x float> %i.bj, <4 x float> poison, <2 x i32> <i32 poison, i32 1>
-  %5 = insertelement <2 x float> %4, float %storemerge.i130.i, i64 0
-  %i.ek = shufflevector <2 x float> %5, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
+  %5 = insertelement <2 x float> %4, float %i.ej, i64 0
+  %6 = insertelement <2 x float> poison, float %.val.i, i64 0
+  %7 = select <2 x i1> %3, <2 x float> %5, <2 x float> %6 ; 2 uses
+  %i.ek = shufflevector <2 x float> %7, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
+  %8 = extractelement <4 x float> %i.bj, i64 1
+  %9 = extractelement <2 x float> %7, i64 0
+  call fastcc void @nsvg__lineTo(ptr noundef %0, float noundef %9, float noundef %8)
   br label %nsvg__pathArcTo.exit.i
 
 nsvg__pathVLineTo.exit.i:                         ; preds = %bb.aa, %bb.aa
@@ -307,15 +310,15 @@ nsvg__pathQuadBezTo.exit.i:                       ; preds = %bb.al, %bb.ak
 
 bb.am:                                            ; preds = %bb.aa, %bb.aa
   %.not213.i = icmp eq i8 %.092237.i, 116
+  %10 = fneg <4 x float> %i.bj
+  %11 = shufflevector <4 x float> %10, <4 x float> poison, <2 x i32> <i32 2, i32 3>
   %i.go = load <2 x float>, ptr %i.a, align 16    ; 2 uses
   %i.gp = shufflevector <4 x float> %i.bj, <4 x float> poison, <2 x i32> <i32 0, i32 1> ; 2 uses
   %i.gq = fadd <2 x float> %i.gp, %i.go
   %i.gr = insertelement <2 x i1> poison, i1 %.not213.i, i64 0
   %i.gs = shufflevector <2 x i1> %i.gr, <2 x i1> poison, <2 x i32> zeroinitializer
   %i.gt = select <2 x i1> %i.gs, <2 x float> %i.gq, <2 x float> %i.go ; 4 uses
-  %6 = fneg <4 x float> %i.bj
-  %7 = shufflevector <4 x float> %6, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  %i.gu = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.gp, <2 x float> splat (float 2.000000e+00), <2 x float> %7) ; 2 uses
+  %i.gu = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.gp, <2 x float> splat (float 2.000000e+00), <2 x float> %11) ; 2 uses
   %i.gv = shufflevector <2 x float> %i.gu, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   %i.gw = extractelement <2 x float> %i.gt, i64 0
   %i.gx = extractelement <2 x float> %i.gt, i64 1

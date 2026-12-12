@@ -204,32 +204,37 @@ bb.b:                                             ; preds = %.lr.ph76, %._crit_e
   %.06371 = phi ptr [ %i.bn, %.lr.ph.preheader ], [ %i.cu, %.lr.ph ] ; 2 uses
   %.06470 = phi ptr [ %i.bq, %.lr.ph.preheader ], [ %i.ct, %.lr.ph ] ; 2 uses
   %i.bu = getelementptr inbounds nuw [4 x i8], ptr %i.ay, i64 %indvars.iv
-  %4 = load float, ptr %i.bu, align 4, !tbaa !50  ; 2 uses
-  %i.bv = getelementptr inbounds nuw [4 x i8], ptr %i.au, i64 %indvars.iv
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.au, i64 %indvars.iv
+  %i.bv = getelementptr inbounds nuw [4 x i8], ptr %i.aq, i64 %indvars.iv
   %i.bw = load float, ptr %i.bv, align 4, !tbaa !50 ; 2 uses
-  %5 = getelementptr inbounds nuw [4 x i8], ptr %i.aq, i64 %indvars.iv
-  %i.bx = load float, ptr %5, align 4, !tbaa !50  ; 2 uses
-  %i.by = insertelement <2 x float> poison, float %i.bw, i64 0
-  %6 = shufflevector <2 x float> %i.by, <2 x float> poison, <2 x i32> zeroinitializer
-  %7 = fmul nsz <2 x float> %6, <float f0x3F397247, float 5.783000e-01>
-  %8 = insertelement <2 x float> poison, float %4, i64 0
-  %i.bz = shufflevector <2 x float> %8, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.ca = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.bz, <2 x float> <float 1.967000e-01, float 3.811000e-01>, <2 x float> %7)
-  %i.cb = insertelement <2 x float> poison, float %i.bx, i64 0
+  %5 = load float, ptr %i.bu, align 4, !tbaa !50
+  %i.bx = load float, ptr %4, align 4, !tbaa !50
+  %i.by = insertelement <2 x float> poison, float %5, i64 0 ; 2 uses
+  %6 = insertelement <2 x float> poison, float %i.bx, i64 0 ; 2 uses
+  %7 = shufflevector <2 x float> %6, <2 x float> poison, <2 x i32> zeroinitializer
+  %8 = fmul nsz <2 x float> %7, <float f0x3F397247, float 5.783000e-01>
+  %i.bz = shufflevector <2 x float> %i.by, <2 x float> poison, <2 x i32> zeroinitializer
+  %i.ca = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.bz, <2 x float> <float 1.967000e-01, float 3.811000e-01>, <2 x float> %8)
+  %i.cb = insertelement <2 x float> poison, float %i.bw, i64 0
   %i.cc = shufflevector <2 x float> %i.cb, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.cd = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.cc, <2 x float> <float 7.820000e-02, float 4.020000e-02>, <2 x float> %i.ca) ; 2 uses
-  %i.ce = fcmp nsz ogt <2 x float> %i.cd, zeroinitializer
-  %9 = tail call nsz <2 x float> @llvm.log.v2f32(<2 x float> %i.cd)
-  %i.cf = select <2 x i1> %i.ce, <2 x float> %9, <2 x float> splat (float -1.024000e+03)
-  %10 = insertelement <4 x float> poison, float %i.bw, i64 0
-  %11 = shufflevector <2 x float> %i.cf, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
-  %12 = shufflevector <4 x float> %10, <4 x float> %11, <4 x i32> <i32 0, i32 4, i32 4, i32 4>
-  %13 = fmul nsz <4 x float> %12, <float 1.288000e-01, float 5.774000e-01, float 4.082500e-01, float -7.070000e-01>
-  %14 = insertelement <4 x float> poison, float %4, i64 0
-  %15 = shufflevector <4 x float> %14, <4 x float> %11, <4 x i32> <i32 0, i32 5, i32 5, i32 5>
-  %i.cg = tail call nsz <4 x float> @llvm.fmuladd.v4f32(<4 x float> %15, <4 x float> <float 2.410000e-02, float 5.774000e-01, float 4.082500e-01, float 7.070000e-01>, <4 x float> %13) ; 4 uses
+  %i.cd = tail call nsz <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.cc, <2 x float> <float 7.820000e-02, float 4.020000e-02>, <2 x float> %i.ca) ; 3 uses
+  %9 = extractelement <2 x float> %i.cd, i64 1
+  %10 = tail call nsz float @llvm.log.f32(float %9)
+  %i.ce = fcmp nsz ogt <2 x float> %i.cd, zeroinitializer ; 2 uses
+  %11 = insertelement <2 x i1> %i.ce, i1 true, i64 0
+  %12 = insertelement <2 x float> %i.by, float %10, i64 1
+  %i.cf = select <2 x i1> %11, <2 x float> %12, <2 x float> <float poison, float -1.024000e+03>
+  %13 = shufflevector <2 x float> %i.cf, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 1>
+  %14 = extractelement <2 x float> %i.cd, i64 0
+  %15 = tail call nsz float @llvm.log.f32(float %14)
+  %16 = shufflevector <2 x i1> <i1 true, i1 poison>, <2 x i1> %i.ce, <2 x i32> <i32 0, i32 2>
+  %17 = insertelement <2 x float> %6, float %15, i64 1
+  %18 = select <2 x i1> %16, <2 x float> %17, <2 x float> <float poison, float -1.024000e+03>
+  %19 = shufflevector <2 x float> %18, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 1>
+  %20 = fmul nsz <4 x float> %19, <float 1.288000e-01, float 5.774000e-01, float 4.082500e-01, float -7.070000e-01>
+  %i.cg = tail call nsz <4 x float> @llvm.fmuladd.v4f32(<4 x float> %13, <4 x float> <float 2.410000e-02, float 5.774000e-01, float 4.082500e-01, float 7.070000e-01>, <4 x float> %20) ; 4 uses
   %i.ch = extractelement <4 x float> %i.cg, i64 0
-  %i.ci = tail call nsz float @llvm.fmuladd.f32(float %i.bx, float f0x3F582A99, float %i.ch) ; 2 uses
+  %i.ci = tail call nsz float @llvm.fmuladd.f32(float %i.bw, float f0x3F582A99, float %i.ch) ; 2 uses
   %i.cj = fcmp nsz ogt float %i.ci, 0.000000e+00
   %i.ck = tail call nsz float @llvm.log.f32(float %i.ci)
   %i.cl = select nsz i1 %i.cj, float %i.ck, float -1.024000e+03 ; 3 uses
@@ -617,9 +622,6 @@ declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #6
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.log.v2f32(<2 x float>) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.exp.v4f32(<4 x float>) #6

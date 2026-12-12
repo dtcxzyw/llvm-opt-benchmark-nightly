@@ -205,13 +205,13 @@ bb.a:
   %i.bm = fneg <2 x double> %i.bl                 ; 2 uses
   %i.bn = fcmp ogt double %i.bd, %.sroa.speculated23.i.v.i.i.i.i
   %.sroa.speculated23.i5.v.i.i.i.i = select i1 %i.bn, double %i.bd, double %.sroa.speculated23.i.v.i.i.i.i
-  %.sroa.speculated23.i5.i.i.i.i = fneg double %.sroa.speculated23.i5.v.i.i.i.i
+  %.sroa.speculated23.i5.i.i.i.i = fneg double %.sroa.speculated23.i5.v.i.i.i.i ; 2 uses
   %i.bo = fcmp olt double %.sroa.speculated18.i.i.i.i.i, %i.ax
-  %.sroa.speculated18.i6.i.i.i.i = select i1 %i.bo, double %i.ax, double %.sroa.speculated18.i.i.i.i.i
+  %.sroa.speculated18.i6.i.i.i.i = select i1 %i.bo, double %i.ax, double %.sroa.speculated18.i.i.i.i.i ; 2 uses
   %i.bp = fcmp olt double %.sroa.speculated13.i.i.i.i.i, %i.bb
-  %.sroa.speculated13.i7.i.i.i.i = select i1 %i.bp, double %i.bb, double %.sroa.speculated13.i.i.i.i.i
+  %.sroa.speculated13.i7.i.i.i.i = select i1 %i.bp, double %i.bb, double %.sroa.speculated13.i.i.i.i.i ; 2 uses
   %i.bq = fcmp olt double %.sroa.speculated.i.i.i.i.i, %i.bf
-  %.sroa.speculated.i8.i.i.i.i = select i1 %i.bq, double %i.bf, double %.sroa.speculated.i.i.i.i.i
+  %.sroa.speculated.i8.i.i.i.i = select i1 %i.bq, double %i.bf, double %.sroa.speculated.i.i.i.i.i ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !1977
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !1977
   call void @llvm.x86.sse.stmxcsr(ptr nonnull %i.f), !noalias !1977
@@ -224,16 +224,15 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !1977
   %.sroa.021.037 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %.not38 = icmp eq ptr %.sroa.021.037, %3
-  %4 = insertelement <4 x double> poison, double %.sroa.speculated23.i5.i.i.i.i, i64 0
-  %5 = insertelement <4 x double> %4, double %.sroa.speculated18.i6.i.i.i.i, i64 1
-  %6 = insertelement <4 x double> %5, double %.sroa.speculated13.i7.i.i.i.i, i64 2
-  %7 = insertelement <4 x double> %6, double %.sroa.speculated.i8.i.i.i.i, i64 3 ; 2 uses
   br i1 %.not38, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %.lr.ph
   %.sroa.021.045 = phi ptr [ %.sroa.021.0, %.lr.ph ], [ %.sroa.021.037, %bb.a ] ; 2 uses
-  %8 = phi <2 x double> [ %i.ef, %.lr.ph ], [ %i.bm, %bb.a ] ; 2 uses
-  %9 = phi <4 x double> [ %17, %.lr.ph ], [ %7, %bb.a ] ; 3 uses
+  %.sroa.speculated23.i3042 = phi double [ %.sroa.speculated23.i, %.lr.ph ], [ %.sroa.speculated23.i5.i.i.i.i, %bb.a ] ; 2 uses
+  %.sroa.speculated18.i3241 = phi double [ %.sroa.speculated18.i, %.lr.ph ], [ %.sroa.speculated18.i6.i.i.i.i, %bb.a ] ; 2 uses
+  %.sroa.speculated13.i3440 = phi double [ %.sroa.speculated13.i, %.lr.ph ], [ %.sroa.speculated13.i7.i.i.i.i, %bb.a ] ; 2 uses
+  %.sroa.speculated.i3639 = phi double [ %.sroa.speculated.i, %.lr.ph ], [ %.sroa.speculated.i8.i.i.i.i, %bb.a ] ; 2 uses
+  %4 = phi <2 x double> [ %i.ef, %.lr.ph ], [ %i.bm, %bb.a ] ; 2 uses
   %i.bu = load ptr, ptr %.sroa.021.045, align 8, !tbaa !401, !noalias !1981
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !1982
   call void @llvm.x86.sse.stmxcsr(ptr nonnull %i.e), !noalias !1982
@@ -298,13 +297,13 @@ bb.a:
   %i.dp = load double, ptr %i.do, align 8, !tbaa !137, !noalias !1985 ; 2 uses
   %i.dq = fcmp ogt double %i.dn, %.sroa.speculated23.i.v.i.i.i.i3
   %.sroa.speculated23.i5.v.i.i.i.i11 = select i1 %i.dq, double %i.dn, double %.sroa.speculated23.i.v.i.i.i.i3
-  %.sroa.speculated23.i5.i.i.i.i12 = fneg double %.sroa.speculated23.i5.v.i.i.i.i11
+  %.sroa.speculated23.i5.i.i.i.i12 = fneg double %.sroa.speculated23.i5.v.i.i.i.i11 ; 2 uses
   %i.dr = fcmp olt double %.sroa.speculated18.i.i.i.i.i4, %i.dh
-  %.sroa.speculated18.i6.i.i.i.i13 = select i1 %i.dr, double %i.dh, double %.sroa.speculated18.i.i.i.i.i4
+  %.sroa.speculated18.i6.i.i.i.i13 = select i1 %i.dr, double %i.dh, double %.sroa.speculated18.i.i.i.i.i4 ; 2 uses
   %i.ds = fcmp olt double %.sroa.speculated13.i.i.i.i.i5, %i.dl
-  %.sroa.speculated13.i7.i.i.i.i14 = select i1 %i.ds, double %i.dl, double %.sroa.speculated13.i.i.i.i.i5
+  %.sroa.speculated13.i7.i.i.i.i14 = select i1 %i.ds, double %i.dl, double %.sroa.speculated13.i.i.i.i.i5 ; 2 uses
   %i.dt = fcmp olt double %.sroa.speculated.i.i.i.i.i6, %i.dp
-  %.sroa.speculated.i8.i.i.i.i15 = select i1 %i.dt, double %i.dp, double %.sroa.speculated.i.i.i.i.i6
+  %.sroa.speculated.i8.i.i.i.i15 = select i1 %i.dt, double %i.dp, double %.sroa.speculated.i.i.i.i.i6 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1982
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1982
   call void @llvm.x86.sse.stmxcsr(ptr nonnull %i.a), !noalias !1982
@@ -326,26 +325,35 @@ bb.a:
   %i.eb = insertelement <2 x double> poison, double %.sroa.speculated33.i3.v.i.i.i.i7, i64 0
   %i.ec = insertelement <2 x double> %i.eb, double %.sroa.speculated28.i4.v.i.i.i.i9, i64 1
   %i.ed = fneg <2 x double> %i.ec                 ; 2 uses
-  %i.ee = fcmp ogt <2 x double> %8, %i.ed
-  %i.ef = select <2 x i1> %i.ee, <2 x double> %i.ed, <2 x double> %8 ; 2 uses
-  %10 = insertelement <4 x double> poison, double %.sroa.speculated23.i5.i.i.i.i12, i64 0
-  %11 = insertelement <4 x double> %10, double %.sroa.speculated18.i6.i.i.i.i13, i64 1
-  %12 = insertelement <4 x double> %11, double %.sroa.speculated13.i7.i.i.i.i14, i64 2
-  %13 = insertelement <4 x double> %12, double %.sroa.speculated.i8.i.i.i.i15, i64 3 ; 3 uses
-  %14 = fcmp ogt <4 x double> %9, %13
-  %15 = fcmp olt <4 x double> %9, %13
-  %16 = shufflevector <4 x i1> %14, <4 x i1> %15, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
-  %17 = select <4 x i1> %16, <4 x double> %13, <4 x double> %9 ; 2 uses
+  %i.ee = fcmp ogt <2 x double> %4, %i.ed
+  %i.ef = select <2 x i1> %i.ee, <2 x double> %i.ed, <2 x double> %4 ; 2 uses
+  %5 = fcmp ogt double %.sroa.speculated23.i3042, %.sroa.speculated23.i5.i.i.i.i12
+  %.sroa.speculated23.i = select i1 %5, double %.sroa.speculated23.i5.i.i.i.i12, double %.sroa.speculated23.i3042 ; 2 uses
+  %6 = fcmp olt double %.sroa.speculated18.i3241, %.sroa.speculated18.i6.i.i.i.i13
+  %.sroa.speculated18.i = select i1 %6, double %.sroa.speculated18.i6.i.i.i.i13, double %.sroa.speculated18.i3241 ; 2 uses
+  %7 = fcmp olt double %.sroa.speculated13.i3440, %.sroa.speculated13.i7.i.i.i.i14
+  %.sroa.speculated13.i = select i1 %7, double %.sroa.speculated13.i7.i.i.i.i14, double %.sroa.speculated13.i3440 ; 2 uses
+  %8 = fcmp olt double %.sroa.speculated.i3639, %.sroa.speculated.i8.i.i.i.i15
+  %.sroa.speculated.i = select i1 %8, double %.sroa.speculated.i8.i.i.i.i15, double %.sroa.speculated.i3639 ; 2 uses
   %.sroa.021.0 = getelementptr inbounds nuw i8, ptr %.sroa.021.045, i64 16 ; 2 uses
   %.not = icmp eq ptr %.sroa.021.0, %3
   br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1975
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
+  %.sroa.speculated.i36.lcssa = phi double [ %.sroa.speculated.i8.i.i.i.i, %bb.a ], [ %.sroa.speculated.i, %.lr.ph ]
+  %.sroa.speculated13.i34.lcssa = phi double [ %.sroa.speculated13.i7.i.i.i.i, %bb.a ], [ %.sroa.speculated13.i, %.lr.ph ]
+  %.sroa.speculated18.i32.lcssa = phi double [ %.sroa.speculated18.i6.i.i.i.i, %bb.a ], [ %.sroa.speculated18.i, %.lr.ph ]
+  %.sroa.speculated23.i30.lcssa = phi double [ %.sroa.speculated23.i5.i.i.i.i, %bb.a ], [ %.sroa.speculated23.i, %.lr.ph ]
   %i.eg = phi <2 x double> [ %i.bm, %bb.a ], [ %i.ef, %.lr.ph ]
-  %18 = phi <4 x double> [ %7, %bb.a ], [ %17, %.lr.ph ]
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.eh = getelementptr inbounds nuw i8, ptr %0, i64 16
   store <2 x double> %i.eg, ptr %0, align 8
-  store <4 x double> %18, ptr %i.eh, align 8
+  store double %.sroa.speculated23.i30.lcssa, ptr %i.eh, align 8
+  store double %.sroa.speculated18.i32.lcssa, ptr %11, align 8
+  store double %.sroa.speculated13.i34.lcssa, ptr %10, align 8
+  store double %.sroa.speculated.i36.lcssa, ptr %9, align 8
   ret void
 }
 

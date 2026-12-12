@@ -196,12 +196,12 @@ bb.m:                                             ; preds = %bb.l
   %i.bx = tail call double @dlamch_(ptr noundef nonnull @.str.8) #5
   %i.by = fmul double %i.bw, %i.bx                ; 4 uses
   %i.bz = tail call double @dlamch_(ptr noundef nonnull @.str.9) #5 ; 2 uses
-  %17 = fadd double %i.bz, %i.bz                  ; 16 uses
-  %18 = fdiv double 1.000000e+00, %17             ; 2 uses
   %i.ca = tail call double @llvm.fmuladd.f64(double %i.by, double 4.000000e+00, double 1.000000e+00)
   %i.cb = tail call double @dlange_(ptr noundef nonnull @.str.10, ptr noundef nonnull %2, ptr noundef nonnull %2, ptr noundef %3, ptr noundef nonnull %4, ptr noundef nonnull %14) #5 ; 5 uses
   store double %i.cb, ptr %i.c, align 8, !tbaa !39
   %i.cc = fcmp olt double %i.cb, 1.000000e+00
+  %17 = fadd double %i.bz, %i.bz                  ; 16 uses
+  %18 = fdiv double 1.000000e+00, %17             ; 2 uses
   %i.cd = fmul double %i.cb, %18                  ; 2 uses
   %i.ce = fcmp olt double %i.cd, 1.000000e+00
   %i.cf = select i1 %i.cc, i1 %i.ce, i1 false     ; 2 uses
@@ -604,12 +604,17 @@ scalar.ph1052:                                    ; preds = %scalar.ph1052.prol.
 .lr.ph848:                                        ; preds = %.loopexit805
   %i.uz = load double, ptr %i.c, align 8, !tbaa !39 ; 4 uses
   %i.va = load double, ptr %i.d, align 8, !tbaa !39 ; 2 uses
-  %i.vb = fmul double %i.ca, %17                  ; 8 uses
-  %19 = fdiv double %i.vb, %.0666                 ; 2 uses
-  %20 = fdiv double %i.vb, %.0664
+  %i.vb = fmul double %i.ca, %17                  ; 7 uses
+  %19 = insertelement <2 x double> poison, double %i.vb, i64 0
+  %20 = shufflevector <2 x double> %19, <2 x double> poison, <2 x i32> zeroinitializer
+  %21 = insertelement <2 x double> poison, double %.0664, i64 0
+  %22 = insertelement <2 x double> %21, double %.0666, i64 1
+  %23 = fdiv <2 x double> %20, %22                ; 2 uses
   %i.vc = zext nneg i32 %.pr to i64
   %i.vd = add nuw i32 %.pr, 1
   %wide.trip.count909 = zext i32 %i.vd to i64
+  %24 = extractelement <2 x double> %23, i64 0
+  %25 = extractelement <2 x double> %23, i64 1    ; 2 uses
   br label %bb.bg
 
 bb.bg:                                            ; preds = %.lr.ph848, %.critedge
@@ -652,7 +657,7 @@ bb.bi:                                            ; preds = %bb.bh
   %i.wh = fmul double %.0665, %i.vn               ; 2 uses
   %i.wi = fcmp oge double %i.vb, %i.wh
   %i.wj = select i1 %i.wi, double %i.vb, double %i.wh
-  %i.wk = fdiv double %19, %i.wj
+  %i.wk = fdiv double %25, %i.wj
   br label %bb.bo
 
 bb.bj:                                            ; preds = %bb.bh, %bb.bg
@@ -703,7 +708,7 @@ bb.bq:                                            ; preds = %bb.bp
   %i.xc = fmul double %.0665, %i.vi               ; 2 uses
   %i.xd = fcmp oge double %i.vb, %i.xc
   %i.xe = select i1 %i.xd, double %i.vb, double %i.xc
-  %i.xf = fdiv double %19, %i.xe                  ; 2 uses
+  %i.xf = fdiv double %25, %i.xe                  ; 2 uses
   %i.xg = fcmp oge double %.0658, %i.xf
   %i.xh = select i1 %i.xg, double %.0658, double %i.xf
   br label %bb.br
@@ -727,7 +732,7 @@ bb.bs:                                            ; preds = %bb.br
   %i.xp = fmul double %.0663, %i.vs               ; 2 uses
   %i.xq = fcmp oge double %i.vb, %i.xp
   %i.xr = select i1 %i.xq, double %i.vb, double %i.xp
-  %i.xs = fdiv double %20, %i.xr                  ; 2 uses
+  %i.xs = fdiv double %24, %i.xr                  ; 2 uses
   %i.xt = fcmp oge double %.1659, %i.xs
   %i.xu = select i1 %i.xt, double %.1659, double %i.xs
   br label %bb.bu

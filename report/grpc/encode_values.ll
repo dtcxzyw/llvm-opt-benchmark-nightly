@@ -29,24 +29,24 @@ bb.b:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 2
   store i8 %i.i, ptr %i.j, align 2, !tbaa !20
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 12
-  %i.l = load i32, ptr %i.k, align 4, !tbaa !21
+  %i.l = load i32, ptr %i.k, align 4, !tbaa !26
   %i.m = trunc i32 %i.l to i8
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 3
-  store i8 %i.m, ptr %i.n, align 1, !tbaa !22
+  store i8 %i.m, ptr %i.n, align 1, !tbaa !21
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.p = load i32, ptr %i.o, align 8, !tbaa !23
+  %i.p = load i32, ptr %i.o, align 8, !tbaa !27
   %i.q = trunc i32 %i.p to i8
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 4
-  store i8 %i.q, ptr %i.r, align 2, !tbaa !24
+  store i8 %i.q, ptr %i.r, align 2, !tbaa !22
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %i.t = load i32, ptr %i.s, align 4, !tbaa !25
+  %i.t = load i32, ptr %i.s, align 4, !tbaa !28
   %i.u = trunc i32 %i.t to i8
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 5
-  store i8 %i.u, ptr %i.v, align 1, !tbaa !26
-  %i.w = load i32, ptr %2, align 8, !tbaa !27
+  store i8 %i.u, ptr %i.v, align 1, !tbaa !23
+  %i.w = load i32, ptr %2, align 8, !tbaa !29
   %i.x = trunc i32 %i.w to i8
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 6
-  store i8 %i.x, ptr %i.y, align 2, !tbaa !28
+  store i8 %i.x, ptr %i.y, align 2, !tbaa !24
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -65,7 +65,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress uwtable
 define noundef zeroext i1 @_ZN4bssl3der26GeneralizedTimeToPosixTimeERKNS0_15GeneralizedTimeEPl(ptr nofree noundef nonnull readonly align 2 captures(none) dereferenceable(8) %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
-  %2 = alloca %struct.tm, align 8                 ; 9 uses
+  %2 = alloca %struct.tm, align 16                ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #4
   %i.a = load i16, ptr %0, align 2, !tbaa !18
   %i.b = zext i16 %i.a to i32
@@ -77,28 +77,17 @@ bb.a:
   %i.g = zext i8 %i.f to i32
   %i.h = add nsw i32 %i.g, -1
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i32 %i.h, ptr %i.i, align 8, !tbaa !19
+  store i32 %i.h, ptr %i.i, align 16, !tbaa !19
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 3
-  %3 = load i8, ptr %i.j, align 1, !tbaa !22
-  %4 = zext i8 %3 to i32
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 12
-  store i32 %4, ptr %5, align 4, !tbaa !21
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %7 = load i8, ptr %6, align 2, !tbaa !24
-  %8 = zext i8 %7 to i32
-  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i32 %8, ptr %i.k, align 8, !tbaa !23
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 5
-  %i.l = load i8, ptr %9, align 1, !tbaa !26
-  %10 = zext i8 %i.l to i32
-  %11 = getelementptr inbounds nuw i8, ptr %2, i64 4
-  store i32 %10, ptr %11, align 4, !tbaa !25
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 6
-  %13 = load i8, ptr %12, align 2, !tbaa !28      ; 2 uses
-  %14 = icmp eq i8 %13, 60
-  %narrow = select i1 %14, i8 59, i8 %13
-  %spec.select = zext i8 %narrow to i32
-  store i32 %spec.select, ptr %2, align 8, !tbaa !27
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 6
+  %3 = load <4 x i8>, ptr %i.j, align 1, !tbaa !25
+  %i.l = load i8, ptr %i.k, align 2, !tbaa !24
+  %4 = icmp eq i8 %i.l, 60
+  %5 = insertelement <4 x i1> <i1 false, i1 false, i1 false, i1 poison>, i1 %4, i64 3
+  %6 = zext <4 x i8> %3 to <4 x i32>
+  %7 = select <4 x i1> %5, <4 x i32> <i32 poison, i32 poison, i32 poison, i32 59>, <4 x i32> %6
+  %8 = shufflevector <4 x i32> %7, <4 x i32> poison, <4 x i32> <i32 3, i32 2, i32 1, i32 0>
+  store <4 x i32> %8, ptr %2, align 16, !tbaa !30
   %i.m = call i32 @OPENSSL_tm_to_posix(ptr noundef nonnull %2, ptr noundef %1)
   %i.n = icmp ne i32 %i.m, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #4
@@ -119,13 +108,13 @@ bb.b:                                             ; preds = %bb.a
   %i.d = trunc nuw nsw i16 %i.c to i8
   %i.e = or disjoint i8 %i.d, 48
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 3
-  store i8 %i.e, ptr %i.f, align 1, !tbaa !29
+  store i8 %i.e, ptr %i.f, align 1, !tbaa !25
   %i.g = udiv i16 %i.a, 10
   %i.h = urem i16 %i.g, 10
   %i.i = trunc nuw nsw i16 %i.h to i8
   %i.j = or disjoint i8 %i.i, 48
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 2
-  store i8 %i.j, ptr %i.k, align 1, !tbaa !29
+  store i8 %i.j, ptr %i.k, align 1, !tbaa !25
   %i.l = insertelement <2 x i16> poison, i16 %i.a, i64 0
   %i.m = shufflevector <2 x i16> %i.l, <2 x i16> poison, <2 x i32> zeroinitializer
   %i.n = udiv <2 x i16> %i.m, <i16 100, i16 1000> ; 2 uses
@@ -134,11 +123,11 @@ bb.b:                                             ; preds = %bb.a
   %i.p = urem i8 %.lhs.trunc.i, 10
   %i.q = or disjoint i8 %i.p, 48
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 1
-  store i8 %i.q, ptr %i.r, align 1, !tbaa !29
+  store i8 %i.q, ptr %i.r, align 1, !tbaa !25
   %i.s = bitcast <2 x i16> %i.n to <4 x i8>
   %i.t = extractelement <4 x i8> %i.s, i64 2
   %i.u = add nuw nsw i8 %i.t, 48
-  store i8 %i.u, ptr %1, align 1, !tbaa !29
+  store i8 %i.u, ptr %1, align 1, !tbaa !25
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 2
   %i.w = load i8, ptr %i.v, align 2, !tbaa !20    ; 3 uses
   %i.x = icmp ult i8 %i.w, 100
@@ -148,13 +137,13 @@ bb.c:                                             ; preds = %bb.b
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.z = udiv i8 %i.w, 10
   %i.aa = or disjoint i8 %i.z, 48
-  store i8 %i.aa, ptr %i.y, align 1, !tbaa !29
+  store i8 %i.aa, ptr %i.y, align 1, !tbaa !25
   %i.ab = urem i8 %i.w, 10
   %i.ac = or disjoint i8 %i.ab, 48
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 5
-  store i8 %i.ac, ptr %i.ad, align 1, !tbaa !29
+  store i8 %i.ac, ptr %i.ad, align 1, !tbaa !25
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 3
-  %i.af = load i8, ptr %i.ae, align 1, !tbaa !22  ; 3 uses
+  %i.af = load i8, ptr %i.ae, align 1, !tbaa !21  ; 3 uses
   %i.ag = icmp ult i8 %i.af, 100
   br i1 %i.ag, label %bb.d, label %_ZN4bssl3der12_GLOBAL__N_114WriteFourDigitEtPh.exit
 
@@ -162,13 +151,13 @@ bb.d:                                             ; preds = %bb.c
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 6
   %i.ai = udiv i8 %i.af, 10
   %i.aj = or disjoint i8 %i.ai, 48
-  store i8 %i.aj, ptr %i.ah, align 1, !tbaa !29
+  store i8 %i.aj, ptr %i.ah, align 1, !tbaa !25
   %i.ak = urem i8 %i.af, 10
   %i.al = or disjoint i8 %i.ak, 48
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 7
-  store i8 %i.al, ptr %i.am, align 1, !tbaa !29
+  store i8 %i.al, ptr %i.am, align 1, !tbaa !25
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.ao = load i8, ptr %i.an, align 2, !tbaa !24  ; 3 uses
+  %i.ao = load i8, ptr %i.an, align 2, !tbaa !22  ; 3 uses
   %i.ap = icmp ult i8 %i.ao, 100
   br i1 %i.ap, label %bb.e, label %_ZN4bssl3der12_GLOBAL__N_114WriteFourDigitEtPh.exit
 
@@ -176,13 +165,13 @@ bb.e:                                             ; preds = %bb.d
   %i.aq = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ar = udiv i8 %i.ao, 10
   %i.as = or disjoint i8 %i.ar, 48
-  store i8 %i.as, ptr %i.aq, align 1, !tbaa !29
+  store i8 %i.as, ptr %i.aq, align 1, !tbaa !25
   %i.at = urem i8 %i.ao, 10
   %i.au = or disjoint i8 %i.at, 48
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 9
-  store i8 %i.au, ptr %i.av, align 1, !tbaa !29
+  store i8 %i.au, ptr %i.av, align 1, !tbaa !25
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 5
-  %i.ax = load i8, ptr %i.aw, align 1, !tbaa !26  ; 3 uses
+  %i.ax = load i8, ptr %i.aw, align 1, !tbaa !23  ; 3 uses
   %i.ay = icmp ult i8 %i.ax, 100
   br i1 %i.ay, label %bb.f, label %_ZN4bssl3der12_GLOBAL__N_114WriteFourDigitEtPh.exit
 
@@ -190,13 +179,13 @@ bb.f:                                             ; preds = %bb.e
   %i.az = getelementptr inbounds nuw i8, ptr %1, i64 10
   %i.ba = udiv i8 %i.ax, 10
   %i.bb = or disjoint i8 %i.ba, 48
-  store i8 %i.bb, ptr %i.az, align 1, !tbaa !29
+  store i8 %i.bb, ptr %i.az, align 1, !tbaa !25
   %i.bc = urem i8 %i.ax, 10
   %i.bd = or disjoint i8 %i.bc, 48
   %i.be = getelementptr inbounds nuw i8, ptr %1, i64 11
-  store i8 %i.bd, ptr %i.be, align 1, !tbaa !29
+  store i8 %i.bd, ptr %i.be, align 1, !tbaa !25
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 6
-  %i.bg = load i8, ptr %i.bf, align 2, !tbaa !28  ; 3 uses
+  %i.bg = load i8, ptr %i.bf, align 2, !tbaa !24  ; 3 uses
   %i.bh = icmp ult i8 %i.bg, 100
   br i1 %i.bh, label %bb.g, label %_ZN4bssl3der12_GLOBAL__N_114WriteFourDigitEtPh.exit
 
@@ -204,13 +193,13 @@ bb.g:                                             ; preds = %bb.f
   %i.bi = getelementptr inbounds nuw i8, ptr %1, i64 12
   %i.bj = udiv i8 %i.bg, 10
   %i.bk = or disjoint i8 %i.bj, 48
-  store i8 %i.bk, ptr %i.bi, align 1, !tbaa !29
+  store i8 %i.bk, ptr %i.bi, align 1, !tbaa !25
   %i.bl = urem i8 %i.bg, 10
   %i.bm = or disjoint i8 %i.bl, 48
   %i.bn = getelementptr inbounds nuw i8, ptr %1, i64 13
-  store i8 %i.bm, ptr %i.bn, align 1, !tbaa !29
+  store i8 %i.bm, ptr %i.bn, align 1, !tbaa !25
   %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 14
-  store i8 90, ptr %i.bo, align 1, !tbaa !29
+  store i8 90, ptr %i.bo, align 1, !tbaa !25
   br label %_ZN4bssl3der12_GLOBAL__N_114WriteFourDigitEtPh.exit
 
 _ZN4bssl3der12_GLOBAL__N_114WriteFourDigitEtPh.exit: ; preds = %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a, %bb.g
@@ -237,11 +226,11 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.h = udiv i8 %i.f, 10
   %i.i = or disjoint i8 %i.h, 48
-  store i8 %i.i, ptr %1, align 1, !tbaa !29
+  store i8 %i.i, ptr %1, align 1, !tbaa !25
   %i.j = urem i8 %i.f, 10
   %i.k = or disjoint i8 %i.j, 48
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 1
-  store i8 %i.k, ptr %i.l, align 1, !tbaa !29
+  store i8 %i.k, ptr %i.l, align 1, !tbaa !25
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 2
   %i.n = load i8, ptr %i.m, align 2, !tbaa !20    ; 3 uses
   %i.o = icmp ult i8 %i.n, 100
@@ -251,13 +240,13 @@ bb.d:                                             ; preds = %bb.c
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.q = udiv i8 %i.n, 10
   %i.r = or disjoint i8 %i.q, 48
-  store i8 %i.r, ptr %i.p, align 1, !tbaa !29
+  store i8 %i.r, ptr %i.p, align 1, !tbaa !25
   %i.s = urem i8 %i.n, 10
   %i.t = or disjoint i8 %i.s, 48
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 3
-  store i8 %i.t, ptr %i.u, align 1, !tbaa !29
+  store i8 %i.t, ptr %i.u, align 1, !tbaa !25
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 3
-  %i.w = load i8, ptr %i.v, align 1, !tbaa !22    ; 3 uses
+  %i.w = load i8, ptr %i.v, align 1, !tbaa !21    ; 3 uses
   %i.x = icmp ult i8 %i.w, 100
   br i1 %i.x, label %bb.e, label %_ZN4bssl3der12_GLOBAL__N_113WriteTwoDigitEhPh.exit
 
@@ -265,13 +254,13 @@ bb.e:                                             ; preds = %bb.d
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.z = udiv i8 %i.w, 10
   %i.aa = or disjoint i8 %i.z, 48
-  store i8 %i.aa, ptr %i.y, align 1, !tbaa !29
+  store i8 %i.aa, ptr %i.y, align 1, !tbaa !25
   %i.ab = urem i8 %i.w, 10
   %i.ac = or disjoint i8 %i.ab, 48
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 5
-  store i8 %i.ac, ptr %i.ad, align 1, !tbaa !29
+  store i8 %i.ac, ptr %i.ad, align 1, !tbaa !25
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.af = load i8, ptr %i.ae, align 2, !tbaa !24  ; 3 uses
+  %i.af = load i8, ptr %i.ae, align 2, !tbaa !22  ; 3 uses
   %i.ag = icmp ult i8 %i.af, 100
   br i1 %i.ag, label %bb.f, label %_ZN4bssl3der12_GLOBAL__N_113WriteTwoDigitEhPh.exit
 
@@ -279,13 +268,13 @@ bb.f:                                             ; preds = %bb.e
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 6
   %i.ai = udiv i8 %i.af, 10
   %i.aj = or disjoint i8 %i.ai, 48
-  store i8 %i.aj, ptr %i.ah, align 1, !tbaa !29
+  store i8 %i.aj, ptr %i.ah, align 1, !tbaa !25
   %i.ak = urem i8 %i.af, 10
   %i.al = or disjoint i8 %i.ak, 48
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 7
-  store i8 %i.al, ptr %i.am, align 1, !tbaa !29
+  store i8 %i.al, ptr %i.am, align 1, !tbaa !25
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 5
-  %i.ao = load i8, ptr %i.an, align 1, !tbaa !26  ; 3 uses
+  %i.ao = load i8, ptr %i.an, align 1, !tbaa !23  ; 3 uses
   %i.ap = icmp ult i8 %i.ao, 100
   br i1 %i.ap, label %bb.g, label %_ZN4bssl3der12_GLOBAL__N_113WriteTwoDigitEhPh.exit
 
@@ -293,13 +282,13 @@ bb.g:                                             ; preds = %bb.f
   %i.aq = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ar = udiv i8 %i.ao, 10
   %i.as = or disjoint i8 %i.ar, 48
-  store i8 %i.as, ptr %i.aq, align 1, !tbaa !29
+  store i8 %i.as, ptr %i.aq, align 1, !tbaa !25
   %i.at = urem i8 %i.ao, 10
   %i.au = or disjoint i8 %i.at, 48
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 9
-  store i8 %i.au, ptr %i.av, align 1, !tbaa !29
+  store i8 %i.au, ptr %i.av, align 1, !tbaa !25
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 6
-  %i.ax = load i8, ptr %i.aw, align 2, !tbaa !28  ; 3 uses
+  %i.ax = load i8, ptr %i.aw, align 2, !tbaa !24  ; 3 uses
   %i.ay = icmp ult i8 %i.ax, 100
   br i1 %i.ay, label %bb.h, label %_ZN4bssl3der12_GLOBAL__N_113WriteTwoDigitEhPh.exit
 
@@ -307,13 +296,13 @@ bb.h:                                             ; preds = %bb.g
   %i.az = getelementptr inbounds nuw i8, ptr %1, i64 10
   %i.ba = udiv i8 %i.ax, 10
   %i.bb = or disjoint i8 %i.ba, 48
-  store i8 %i.bb, ptr %i.az, align 1, !tbaa !29
+  store i8 %i.bb, ptr %i.az, align 1, !tbaa !25
   %i.bc = urem i8 %i.ax, 10
   %i.bd = or disjoint i8 %i.bc, 48
   %i.be = getelementptr inbounds nuw i8, ptr %1, i64 11
-  store i8 %i.bd, ptr %i.be, align 1, !tbaa !29
+  store i8 %i.bd, ptr %i.be, align 1, !tbaa !25
   %i.bf = getelementptr inbounds nuw i8, ptr %1, i64 12
-  store i8 90, ptr %i.bf, align 1, !tbaa !29
+  store i8 90, ptr %i.bf, align 1, !tbaa !25
   br label %_ZN4bssl3der12_GLOBAL__N_113WriteTwoDigitEhPh.exit
 
 _ZN4bssl3der12_GLOBAL__N_113WriteTwoDigitEhPh.exit: ; preds = %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.h, %bb.a
@@ -354,13 +343,14 @@ attributes #4 = { nounwind }
 !18 = !{!17, !16, i64 0}
 !19 = !{!14, !8, i64 16}
 !20 = !{!17, !7, i64 2}
-!21 = !{!14, !8, i64 12}
-!22 = !{!17, !7, i64 3}
-!23 = !{!14, !8, i64 8}
-!24 = !{!17, !7, i64 4}
-!25 = !{!14, !8, i64 4}
-!26 = !{!17, !7, i64 5}
-!27 = !{!14, !8, i64 0}
-!28 = !{!17, !7, i64 6}
-!29 = !{!7, !7, i64 0}
+!21 = !{!17, !7, i64 3}
+!22 = !{!17, !7, i64 4}
+!23 = !{!17, !7, i64 5}
+!24 = !{!17, !7, i64 6}
+!25 = !{!7, !7, i64 0}
+!26 = !{!14, !8, i64 12}
+!27 = !{!14, !8, i64 8}
+!28 = !{!14, !8, i64 4}
+!29 = !{!14, !8, i64 0}
+!30 = !{!8, !8, i64 0}
 end_hunk_0

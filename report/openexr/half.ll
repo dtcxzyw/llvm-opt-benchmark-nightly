@@ -204,38 +204,17 @@ bb.i:                                             ; preds = %_ZStlsISt11char_tra
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_Z9printBitsPcN9Imath_3_24halfE(ptr nofree noundef writeonly captures(none) initializes((0, 19)) %0, i16 %1) local_unnamed_addr #2 {
 bb.a:
-  %i.a = zext i16 %1 to i32                       ; 5 uses
+  %i.a = zext i16 %1 to i32                       ; 2 uses
   %.not = icmp sgt i16 %1, -1
   %i.b = select i1 %.not, i8 48, i8 49
   store i8 %i.b, ptr %0, align 1, !tbaa !9
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 32, ptr %i.c, align 1, !tbaa !9
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 2
-  %3 = insertelement <4 x i32> poison, i32 %i.a, i64 0
-  %4 = shufflevector <4 x i32> %3, <4 x i32> poison, <4 x i32> zeroinitializer
-  %5 = and <4 x i32> %4, <i32 16384, i32 8192, i32 4096, i32 2048>
-  %6 = icmp eq <4 x i32> %5, zeroinitializer
-  %7 = select <4 x i1> %6, <4 x i8> splat (i8 48), <4 x i8> splat (i8 49)
-  store <4 x i8> %7, ptr %2, align 1, !tbaa !9
-  %8 = and i32 %i.a, 1024
-  %.not.5 = icmp eq i32 %8, 0
-  %9 = select i1 %.not.5, i8 48, i8 49
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 6
-  store i8 %9, ptr %10, align 1, !tbaa !9
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 7
-  store i8 32, ptr %11, align 1, !tbaa !9
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %13 = insertelement <8 x i32> poison, i32 %i.a, i64 0
-  %14 = shufflevector <8 x i32> %13, <8 x i32> poison, <8 x i32> zeroinitializer
-  %15 = and <8 x i32> %14, <i32 512, i32 256, i32 128, i32 64, i32 32, i32 16, i32 8, i32 4>
-  %16 = icmp eq <8 x i32> %15, zeroinitializer
-  %17 = select <8 x i1> %16, <8 x i8> splat (i8 48), <8 x i8> splat (i8 49)
-  store <8 x i8> %17, ptr %12, align 1, !tbaa !9
-  %18 = and i32 %i.a, 2
-  %.not.14 = icmp eq i32 %18, 0
-  %19 = select i1 %.not.14, i8 48, i8 49
-  %20 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i8 %19, ptr %20, align 1, !tbaa !9
+  %2 = insertelement <16 x i32> <i32 -1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 -1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>, i32 %i.a, i64 1
+  %3 = shufflevector <16 x i32> %2, <16 x i32> poison, <16 x i32> <i32 0, i32 1, i32 1, i32 1, i32 1, i32 1, i32 6, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1>
+  %4 = and <16 x i32> %3, <i32 0, i32 16384, i32 8192, i32 4096, i32 2048, i32 1024, i32 0, i32 512, i32 256, i32 128, i32 64, i32 32, i32 16, i32 8, i32 4, i32 2>
+  %5 = icmp eq <16 x i32> %4, zeroinitializer
+  %6 = select <16 x i1> %5, <16 x i8> <i8 32, i8 48, i8 48, i8 48, i8 48, i8 48, i8 32, i8 48, i8 48, i8 48, i8 48, i8 48, i8 48, i8 48, i8 48, i8 48>, <16 x i8> <i8 poison, i8 49, i8 49, i8 49, i8 49, i8 49, i8 poison, i8 49, i8 49, i8 49, i8 49, i8 49, i8 49, i8 49, i8 49, i8 49>
+  store <16 x i8> %6, ptr %i.c, align 1, !tbaa !9
   %i.d = and i32 %i.a, 1
   %.not.15 = icmp eq i32 %i.d, 0
   %i.e = select i1 %.not.15, i8 48, i8 49

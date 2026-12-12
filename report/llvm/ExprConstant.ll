@@ -205,20 +205,15 @@ define dso_local noundef zeroext i8 @_Z7GFNIMulhh(i8 noundef zeroext %0, i8 noun
   %i.y = icmp eq <4 x i16> %i.x, zeroinitializer
   %i.z = select <4 x i1> %i.y, <4 x i16> zeroinitializer, <4 x i16> <i16 18112, i16 9056, i16 4528, i16 2264>
   %i.aa = tail call i16 @llvm.vector.reduce.xor.v4i16(<4 x i16> %i.z)
-  %op.rdx = xor i16 %i.aa, %i.u                   ; 4 uses
-  %2 = and i16 %op.rdx, 1024
-  %.not17.4 = icmp eq i16 %2, 0
-  %3 = select i1 %.not17.4, i16 0, i16 108
-  %4 = and i16 %op.rdx, 512
-  %.not17.5 = icmp eq i16 %4, 0
-  %5 = select i1 %.not17.5, i16 0, i16 54
-  %6 = xor i16 %3, %5
-  %7 = and i16 %op.rdx, 256
-  %.not17.6 = icmp eq i16 %7, 0
-  %8 = select i1 %.not17.6, i16 0, i16 27
-  %9 = xor i16 %6, %8
-  %.3.6 = xor i16 %9, %op.rdx
-  %i.ab = trunc i16 %.3.6 to i8
+  %op.rdx = xor i16 %i.aa, %i.u                   ; 2 uses
+  %2 = insertelement <4 x i16> <i16 poison, i16 -1, i16 poison, i16 poison>, i16 %op.rdx, i64 0
+  %3 = shufflevector <4 x i16> %2, <4 x i16> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
+  %4 = and <4 x i16> %3, <i16 1024, i16 512, i16 256, i16 0>
+  %5 = icmp eq <4 x i16> %4, zeroinitializer
+  %6 = insertelement <4 x i16> <i16 0, i16 0, i16 0, i16 poison>, i16 %op.rdx, i64 3
+  %7 = select <4 x i1> %5, <4 x i16> %6, <4 x i16> <i16 108, i16 54, i16 27, i16 poison>
+  %8 = tail call i16 @llvm.vector.reduce.xor.v4i16(<4 x i16> %7)
+  %i.ab = trunc i16 %8 to i8
   ret i8 %i.ab
 }
 

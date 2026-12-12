@@ -205,17 +205,19 @@ _ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIfL
   br i1 %exitcond.not.i20.i.i.i.i.i.i.i22, label %.loopexit, label %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIfLi1ELi3ELi1ELi1ELi3EEEEENS2_INS_13CwiseBinaryOpINS0_13scalar_sum_opIffEEKNS_12ArrayWrapperIKNS_16PartialReduxExprIKNS3_IfLin1ELi3ELi1ELin1ELi3EEENS0_15member_maxCoeffIffEELi0EEEEEKNS_14CwiseNullaryOpINS0_18scalar_constant_opIfEEKNS_5ArrayIfLi1ELi3ELi1ELi1ELi3EEEEEEEEENS0_9assign_opIffEELi0EE11assignCoeffEl.exit.i18.i.i.i.i.i.i.i, !llvm.loop !127
 
 .loopexit:                                        ; preds = %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIfLi1ELi3ELi1ELi1ELi3EEEEENS2_INS_13CwiseBinaryOpINS0_13scalar_sum_opIffEEKNS_12ArrayWrapperIKNS_16PartialReduxExprIKNS3_IfLin1ELi3ELi1ELin1ELi3EEENS0_15member_maxCoeffIffEELi0EEEEEKNS_14CwiseNullaryOpINS0_18scalar_constant_opIfEEKNS_5ArrayIfLi1ELi3ELi1ELi1ELi3EEEEEEEEENS0_9assign_opIffEELi0EE11assignCoeffEl.exit.i18.i.i.i.i.i.i.i, %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIfLi1ELi3ELi1ELi1ELi3EEEEENS2_INS_13CwiseBinaryOpINS0_13scalar_sum_opIffEEKNS_12ArrayWrapperIKNS_16PartialReduxExprIKNS3_IfLin1ELi3ELi1ELin1ELi3EEENS0_15member_maxCoeffIffEELi0EEEEEKNS_14CwiseNullaryOpINS0_18scalar_constant_opIfEEKNS_5ArrayIfLi1ELi3ELi1ELi1ELi3EEEEEEEEENS0_9assign_opIffEELi0EE11assignCoeffEl.exit.loopexit.us.i28.i.i.i.i.i.i.i
-  %i.bf = load <3 x float>, ptr %7, align 16, !tbaa !55 ; 2 uses
+  %i.bf = load <3 x float>, ptr %7, align 16, !tbaa !55 ; 3 uses
   %i.bg = shufflevector <3 x float> %i.bf, <3 x float> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0> ; 3 uses
-  %i.bh = fcmp olt <4 x float> %i.bg, <float f0x7F7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF, float f0xFF7FFFFF>
+  %i.bh = fcmp olt <4 x float> %i.bg, <float f0x7F7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF, float f0xFF7FFFFF> ; 2 uses
   %i.bi = fcmp ogt <4 x float> %i.bg, <float f0x7F7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF, float f0xFF7FFFFF>
   %i.bj = shufflevector <4 x i1> %i.bh, <4 x i1> %i.bi, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
-  %i.bk = select <4 x i1> %i.bj, <4 x float> %i.bg, <4 x float> <float f0x7F7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF, float f0xFF7FFFFF> ; 3 uses
-  %i.bl = load <3 x float>, ptr %8, align 16, !tbaa !55 ; 2 uses
-  %i.bm = shufflevector <3 x float> %i.bl, <3 x float> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0> ; 3 uses
-  %9 = shufflevector <4 x float> %i.bm, <4 x float> %i.bk, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
-  %10 = shufflevector <4 x float> %i.bk, <4 x float> %i.bm, <4 x i32> <i32 0, i32 1, i32 2, i32 4>
-  %i.bn = fcmp olt <4 x float> %9, %10
+  %i.bk = select <4 x i1> %i.bj, <4 x float> %i.bg, <4 x float> <float f0x7F7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF, float f0xFF7FFFFF> ; 2 uses
+  %i.bl = load <3 x float>, ptr %8, align 16, !tbaa !55 ; 3 uses
+  %i.bm = shufflevector <3 x float> %i.bl, <3 x float> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0> ; 2 uses
+  %9 = insertelement <4 x i1> %i.bh, i1 true, i64 3
+  %10 = shufflevector <3 x float> %i.bf, <3 x float> %i.bl, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %11 = select <4 x i1> %9, <4 x float> %10, <4 x float> <float f0x7F7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF, float poison>
+  %12 = shufflevector <4 x float> %i.bm, <4 x float> %i.bk, <4 x i32> <i32 0, i32 1, i32 2, i32 7>
+  %i.bn = fcmp olt <4 x float> %12, %11
   %i.bo = select <4 x i1> %i.bn, <4 x float> %i.bm, <4 x float> %i.bk
   store <4 x float> %i.bo, ptr %6, align 16, !tbaa !55
   %i.bp = shufflevector <3 x float> %i.bf, <3 x float> poison, <2 x i32> <i32 1, i32 2> ; 2 uses

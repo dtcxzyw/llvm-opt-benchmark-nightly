@@ -203,12 +203,11 @@ rgb_to_cmyk.exit75:                               ; preds = %rgb_to_cmyk.exit75.
   %i.as = insertelement <2 x double> poison, double %.neg95, i64 0
   %i.at = insertelement <2 x double> %i.as, double %i.ar, i64 1
   %i.au = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.at, <2 x double> splat (double 2.550000e+02), <2 x double> splat (double 2.550000e+02))
-  %i.av = fadd <2 x double> %i.au, splat (double 5.000000e-01) ; 2 uses
-  %2 = extractelement <2 x double> %i.av, i64 0
-  %3 = select i1 %i.an, double 2.555000e+02, double %2
-  %4 = insertelement <2 x double> %i.av, double %3, i64 0
-  %5 = fptoui <2 x double> %4 to <2 x i8>
-  %i.aw = shufflevector <2 x i8> %5, <2 x i8> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
+  %i.av = fadd <2 x double> %i.au, splat (double 5.000000e-01)
+  %2 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %i.an, i64 0
+  %3 = fptoui <2 x double> %i.av to <2 x i8>
+  %4 = select <2 x i1> %2, <2 x i8> <i8 -1, i8 poison>, <2 x i8> %3
+  %i.aw = shufflevector <2 x i8> %4, <2 x i8> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
   store <4 x i8> %i.aw, ptr %.05689, align 1, !tbaa !33
   %i.ax = getelementptr inbounds nuw i8, ptr %.05689, i64 4
   %i.ay = add i32 %.05987, -1                     ; 2 uses

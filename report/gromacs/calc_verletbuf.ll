@@ -205,7 +205,7 @@ _ZNK6RmsMax13getResolutionIsEEff.exit62.thread.i: ; preds = %_ZNK6RmsMax13getRes
 _ZL14getResolutionsRK10gmx_mtop_tbb.exit:         ; preds = %_ZNK6RmsMax13getResolutionIsEEff.exit62.i
   %i.ga = fdiv float %.sroa.13.4.lcssa.i, 3.276700e+04 ; 2 uses
   %i.gb = fcmp olt float %i.ga, %i.ai
-  %.sroa.speculated.i61.i = select i1 %i.gb, float %i.ai, float %i.ga ; 2 uses
+  %.sroa.speculated.i61.i = select i1 %i.gb, float %i.ai, float %i.ga ; 3 uses
   %.sroa.048.0.vec.insert.i = insertelement <2 x float> poison, float %.sroa.speculated.i.i, i64 0
   %i.gc = fdiv float %.sroa.9.1.lcssa.i, 3.276700e+04 ; 2 uses
   %i.gd = fcmp olt float %i.gc, %i.ab
@@ -251,11 +251,12 @@ bb.p:                                             ; preds = %bb.o, %_ZL14getReso
   br label %_ZNSt6vectorI17VerletbufAtomtypeSaIS0_EE7reserveEm.exit
 
 .lr.ph388:                                        ; preds = %bb.p
-  %.sroa.0264.0.vec.extract266 = extractelement <2 x float> %spec.select.i, i64 0 ; 5 uses
-  %8 = shufflevector <2 x float> %spec.select.i, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %9 = insertelement <2 x float> %8, float %.sroa.speculated.i61.i, i64 1 ; 2 uses
-  %10 = fcmp une <2 x float> %9, zeroinitializer
-  %11 = select <2 x i1> %10, <2 x float> %9, <2 x float> splat (float 1.000000e+00) ; 5 uses
+  %.sroa.0264.0.vec.extract266 = extractelement <2 x float> %spec.select.i, i64 1
+  %8 = fcmp une float %.sroa.0264.0.vec.extract266, 0.000000e+00
+  %9 = insertelement <2 x i1> <i1 true, i1 poison>, i1 %8, i64 1
+  %10 = select <2 x i1> %9, <2 x float> %spec.select.i, <2 x float> <float poison, float 1.000000e+00> ; 5 uses
+  %11 = fcmp une float %.sroa.speculated.i61.i, 0.000000e+00
+  %12 = select i1 %11, float %.sroa.speculated.i61.i, float 1.000000e+00 ; 5 uses
   %i.gt = getelementptr inbounds nuw i8, ptr %7, i64 28
   br label %bb.r
 
@@ -335,9 +336,9 @@ _ZNSt12_Vector_baseI33AtomNonbondedAndKineticPropertiesSaIS0_EEC2EmRKS1_.exit.i:
   %.sroa.8.0..09.i.i.i.i.i.i.sroa_idx.prol = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.prol, i64 12
   store i16 0, ptr %.sroa.8.0..09.i.i.i.i.i.i.sroa_idx.prol, align 4, !tbaa !26
   %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.prol = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.prol, i64 16
-  store float %.sroa.0264.0.vec.extract266, ptr %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.prol, align 4, !tbaa !27
-  %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.prol = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.prol, i64 20
-  store <2 x float> %11, ptr %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.prol, align 4, !tbaa !27
+  store <2 x float> %10, ptr %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.prol, align 4, !tbaa !27
+  %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.prol = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.prol, i64 24
+  store float %12, ptr %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.prol, align 4, !tbaa !27
   %i.ho = add nsw i64 %.068.i.i.i.i.i.i.prol, -1  ; 2 uses
   %i.hp = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.prol, i64 28 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
@@ -363,9 +364,9 @@ _ZNSt12_Vector_baseI33AtomNonbondedAndKineticPropertiesSaIS0_EEC2EmRKS1_.exit.i:
   %.sroa.8.0..09.i.i.i.i.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 12
   store i16 0, ptr %.sroa.8.0..09.i.i.i.i.i.i.sroa_idx, align 4, !tbaa !26
   %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 16
-  store float %.sroa.0264.0.vec.extract266, ptr %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx, align 4, !tbaa !27
-  %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 20
-  store <2 x float> %11, ptr %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx, align 4, !tbaa !27
+  store <2 x float> %10, ptr %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx, align 4, !tbaa !27
+  %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 24
+  store float %12, ptr %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx, align 4, !tbaa !27
   %i.hr = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 28
   store i16 0, ptr %i.hr, align 4, !tbaa !26
   %.sroa.5244.0..09.i.i.i.i.i.i.sroa_idx.1 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 32
@@ -377,9 +378,9 @@ _ZNSt12_Vector_baseI33AtomNonbondedAndKineticPropertiesSaIS0_EEC2EmRKS1_.exit.i:
   %.sroa.8.0..09.i.i.i.i.i.i.sroa_idx.1 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 40
   store i16 0, ptr %.sroa.8.0..09.i.i.i.i.i.i.sroa_idx.1, align 4, !tbaa !26
   %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.1 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 44
-  store float %.sroa.0264.0.vec.extract266, ptr %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.1, align 4, !tbaa !27
-  %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.1 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 48
-  store <2 x float> %11, ptr %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.1, align 4, !tbaa !27
+  store <2 x float> %10, ptr %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.1, align 4, !tbaa !27
+  %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.1 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 52
+  store float %12, ptr %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.1, align 4, !tbaa !27
   %i.hs = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 56
   store i16 0, ptr %i.hs, align 4, !tbaa !26
   %.sroa.5244.0..09.i.i.i.i.i.i.sroa_idx.2 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 60
@@ -391,9 +392,9 @@ _ZNSt12_Vector_baseI33AtomNonbondedAndKineticPropertiesSaIS0_EEC2EmRKS1_.exit.i:
   %.sroa.8.0..09.i.i.i.i.i.i.sroa_idx.2 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 68
   store i16 0, ptr %.sroa.8.0..09.i.i.i.i.i.i.sroa_idx.2, align 4, !tbaa !26
   %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.2 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 72
-  store float %.sroa.0264.0.vec.extract266, ptr %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.2, align 4, !tbaa !27
-  %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.2 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 76
-  store <2 x float> %11, ptr %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.2, align 4, !tbaa !27
+  store <2 x float> %10, ptr %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.2, align 4, !tbaa !27
+  %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.2 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 80
+  store float %12, ptr %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.2, align 4, !tbaa !27
   %i.ht = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 84
   store i16 0, ptr %i.ht, align 4, !tbaa !26
   %.sroa.5244.0..09.i.i.i.i.i.i.sroa_idx.3 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 88
@@ -405,9 +406,9 @@ _ZNSt12_Vector_baseI33AtomNonbondedAndKineticPropertiesSaIS0_EEC2EmRKS1_.exit.i:
   %.sroa.8.0..09.i.i.i.i.i.i.sroa_idx.3 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 96
   store i16 0, ptr %.sroa.8.0..09.i.i.i.i.i.i.sroa_idx.3, align 4, !tbaa !26
   %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.3 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 100
-  store float %.sroa.0264.0.vec.extract266, ptr %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.3, align 4, !tbaa !27
-  %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.3 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 104
-  store <2 x float> %11, ptr %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.3, align 4, !tbaa !27
+  store <2 x float> %10, ptr %.sroa.9246.0..09.i.i.i.i.i.i.sroa_idx.3, align 4, !tbaa !27
+  %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.3 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 108
+  store float %12, ptr %.sroa.10247.0..09.i.i.i.i.i.i.sroa_idx.3, align 4, !tbaa !27
   %i.hu = add nsw i64 %.068.i.i.i.i.i.i, -4       ; 2 uses
   %i.hv = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 112
   %.not.i.i.i.i.i.i.3 = icmp eq i64 %i.hu, 0

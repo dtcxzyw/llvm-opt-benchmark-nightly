@@ -204,7 +204,7 @@ declare double @llvm.fabs.f64(double) #5
 ; Function Attrs: nounwind uwtable
 define range(i32 -22, 1) i32 @lsrkStep_RKC_CheckStabilityNorm(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, double noundef %2, ptr nofree noundef writeonly captures(none) %3) local_unnamed_addr #0 {
 bb.a:
-  %i.a = sitofp i32 %1 to double                  ; 7 uses
+  %i.a = sitofp i32 %1 to double                  ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.c = load double, ptr %i.b, align 8, !tbaa !58
   %i.d = fmul double %2, %i.c                     ; 2 uses
@@ -219,7 +219,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 144
   %i.k = load double, ptr %i.j, align 8, !tbaa !54
-  %i.l = insertelement <2 x double> poison, double %i.a, i64 0
+  %i.l = insertelement <2 x double> poison, double %i.a, i64 0 ; 2 uses
   %i.m = insertelement <2 x double> %i.l, double %i.k, i64 1 ; 2 uses
   %i.n = insertelement <2 x double> %i.m, double f0xBFC1111111111111, i64 1
   %i.o = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.m, <2 x double> %i.n, <2 x double> <double -1.000000e+00, double 1.000000e+00>) ; 2 uses
@@ -227,16 +227,21 @@ bb.b:                                             ; preds = %bb.a
   %i.q = fmul nnan double %i.p, f0x3FE5555555555555
   %i.r = extractelement <2 x double> %i.o, i64 1
   %i.s = fmul double %i.q, %i.r
-  %4 = fmul double %i.s, 5.000000e-01             ; 3 uses
-  %5 = icmp eq i32 %1, 2
-  %6 = fmul nnan double %i.a, 1.825000e+00
-  %7 = select i1 %5, double 6.000000e-01, double %6
-  %8 = fdiv double %4, %7
-  %i.t = fadd double %i.d, %4
-  %9 = fdiv double %i.t, %4                       ; 2 uses
-  %i.u = fdiv double %i.g, %8                     ; 2 uses
+  %4 = icmp eq i32 %1, 2
+  %5 = insertelement <2 x double> %i.l, double %i.s, i64 1
+  %6 = fmul <2 x double> %5, <double 1.825000e+00, double 5.000000e-01> ; 3 uses
+  %7 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %4, i64 0
+  %8 = select <2 x i1> %7, <2 x double> <double 6.000000e-01, double poison>, <2 x double> %6
+  %9 = extractelement <2 x double> %6, i64 1
+  %i.t = fadd double %i.d, %9
+  %10 = shufflevector <2 x double> %6, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %11 = insertelement <2 x double> %10, double %i.t, i64 1
+  %12 = fdiv <2 x double> %11, %8                 ; 2 uses
+  %13 = extractelement <2 x double> %12, i64 0
+  %i.u = fdiv double %i.g, %13                    ; 2 uses
   %i.v = fmul double %i.u, %i.u
-  %i.w = tail call double @llvm.fmuladd.f64(double %9, double %9, double %i.v) ; 2 uses
+  %14 = extractelement <2 x double> %12, i64 1    ; 2 uses
+  %i.w = tail call double @llvm.fmuladd.f64(double %14, double %14, double %i.v) ; 2 uses
   %i.x = fcmp ugt double %i.w, 0.000000e+00
   %sqrt = tail call double @llvm.sqrt.f64(double %i.w)
   %i.y = select i1 %i.x, double %sqrt, double 0.000000e+00

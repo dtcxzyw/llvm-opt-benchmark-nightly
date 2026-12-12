@@ -205,12 +205,12 @@ begin_hunk_0_@_ZN4absl12lts_2024011612crc_internal7CRCImpl13FillWordTableEjjiPA2
   %i.lr = getelementptr inbounds nuw i8, ptr %i.ad, i64 16
   store i32 %.sink129, ptr %i.lr, align 4, !tbaa !18
   %i.ls = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
-  store i32 %.sink131, ptr %i.ls, align 4, !tbaa !18
   %i.lt = getelementptr inbounds nuw i8, ptr %i.ad, i64 4
-  store i32 %.sink133, ptr %i.lt, align 4, !tbaa !18
   %.phi.trans.insert74 = getelementptr inbounds nuw i8, ptr %i.ad, i64 16
   %.pre75 = load i32, ptr %.phi.trans.insert74, align 4, !tbaa !18
   %.phi.trans.insert80 = getelementptr inbounds nuw i8, ptr %i.ad, i64 32
+  store i32 %.sink131, ptr %i.ls, align 4, !tbaa !18
+  store i32 %.sink133, ptr %i.lt, align 4, !tbaa !18
   %.pre81 = load i32, ptr %.phi.trans.insert80, align 4, !tbaa !18
   %.phi.trans.insert94 = getelementptr inbounds nuw i8, ptr %i.ad, i64 64
   %.pre95 = load i32, ptr %.phi.trans.insert94, align 4, !tbaa !18

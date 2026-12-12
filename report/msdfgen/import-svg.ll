@@ -86,8 +86,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.backedge, %bb.a
-  %.sroa.28.0 = phi double [ 0.000000e+00, %bb.a ], [ %i.ti, %.backedge ]
-  %.sroa.0314.0 = phi double [ 0.000000e+00, %bb.a ], [ %i.tj, %.backedge ]
+  %.sroa.28.0 = phi double [ 0.000000e+00, %bb.a ], [ %i.tj, %.backedge ]
+  %.sroa.0314.0 = phi double [ 0.000000e+00, %bb.a ], [ %i.ti, %.backedge ]
   %.0358 = phi i8 [ 0, %bb.a ], [ %.2360571, %.backedge ]
   %.0 = phi ptr [ %1, %bb.a ], [ %.2530, %.backedge ] ; 2 uses
   %.0152 = phi i1 [ false, %bb.a ], [ %.1153, %.backedge ]
@@ -136,8 +136,8 @@ _ZN7msdfgenL12readNodeTypeERcRPKc.exit:           ; preds = %bb.c
   %.0155745 = phi i1 [ %i.sy, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ true, %.critedge ] ; 3 uses
   %.2744 = phi ptr [ %.65, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ %.1, %.critedge ] ; 11 uses
   %.2360743 = phi i8 [ %.5363, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ %.1359, %.critedge ] ; 24 uses
-  %.sroa.0289.0742 = phi double [ %i.td, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ 0.000000e+00, %.critedge ]
-  %.sroa.43.0741 = phi double [ %i.te, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ 0.000000e+00, %.critedge ]
+  %.sroa.0289.0742 = phi double [ %i.te, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ 0.000000e+00, %.critedge ]
+  %.sroa.43.0741 = phi double [ %i.td, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ 0.000000e+00, %.critedge ]
   %i.am = phi <2 x double> [ %i.ss, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ %i.ad, %.critedge ] ; 34 uses
   %i.an = phi <2 x double> [ %i.st, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ zeroinitializer, %.critedge ] ; 13 uses
   %i.ao = phi <2 x double> [ %i.su, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ zeroinitializer, %.critedge ] ; 9 uses
@@ -238,8 +238,8 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i:      ; preds = %.preheader1387
 
 bb.e:                                             ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i
   %i.bb = icmp eq i8 %.2360743, 109
-  %i.bc = insertelement <2 x double> poison, double %i.at, i64 0
-  %i.bd = insertelement <2 x double> %i.bc, double %i.ay, i64 1 ; 2 uses
+  %i.bc = insertelement <2 x double> poison, double %i.ay, i64 0
+  %i.bd = insertelement <2 x double> %i.bc, double %i.at, i64 1 ; 2 uses
   %i.be = fadd <2 x double> %i.am, %i.bd
   %i.bf = insertelement <2 x i1> poison, i1 %i.bb, i64 0
   %i.bg = shufflevector <2 x i1> %i.bf, <2 x i1> poison, <2 x i32> zeroinitializer
@@ -303,8 +303,8 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i171:   ; preds = %.preheader1388
 
 bb.h:                                             ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i171
   %i.bv = icmp eq i8 %.2360743, 108
-  %i.bw = insertelement <2 x double> poison, double %i.bn, i64 0
-  %i.bx = insertelement <2 x double> %i.bw, double %i.bs, i64 1 ; 2 uses
+  %i.bw = insertelement <2 x double> poison, double %i.bs, i64 0
+  %i.bx = insertelement <2 x double> %i.bw, double %i.bn, i64 1 ; 2 uses
   %i.by = fadd <2 x double> %i.am, %i.bx
   %i.bz = insertelement <2 x i1> poison, i1 %i.bv, i64 0
   %i.ca = shufflevector <2 x i1> %i.bz, <2 x i1> poison, <2 x i32> zeroinitializer
@@ -314,7 +314,7 @@ bb.h:                                             ; preds = %_ZN7msdfgenL14skipE
   %i.cd = extractelement <2 x double> %i.am, i64 1
   %i.ce = extractelement <2 x double> %i.cb, i64 0
   %i.cf = extractelement <2 x double> %i.cb, i64 1
-  %i.cg = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %i.cc, double %i.cd, double %i.ce, double %i.cf, i32 noundef 7)
+  %i.cg = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %i.cd, double %i.cc, double %i.cf, double %i.ce, i32 noundef 7)
   store ptr %i.cg, ptr %5, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %5)
           to label %bb.i unwind label %bb.j
@@ -358,12 +358,16 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i176:      ; preds = %bb.k
 
 bb.l:                                             ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i176
   %i.cn = icmp eq i8 %.2360743, 104
-  %i.co = extractelement <2 x double> %i.am, i64 0 ; 2 uses
+  %i.co = extractelement <2 x double> %i.am, i64 1 ; 2 uses
   %i.cp = fadd double %i.co, %i.ck
-  %.sroa.0289.3 = select i1 %i.cn, double %i.cp, double %i.ck ; 2 uses
+  %13 = insertelement <2 x i1> <i1 true, i1 poison>, i1 %i.cn, i64 1
+  %14 = insertelement <2 x double> %i.ap, double %i.cp, i64 1
+  %15 = insertelement <2 x double> poison, double %i.ck, i64 1
+  %16 = select <2 x i1> %13, <2 x double> %14, <2 x double> %15 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #12
-  %i.cq = extractelement <2 x double> %i.am, i64 1
-  %i.cr = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %i.co, double %i.cq, double %.sroa.0289.3, double %.sroa.43.0741, i32 noundef 7)
+  %17 = extractelement <2 x double> %i.am, i64 0
+  %i.cq = extractelement <2 x double> %16, i64 1
+  %i.cr = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %i.co, double %17, double %i.cq, double %.sroa.43.0741, i32 noundef 7)
   store ptr %i.cr, ptr %6, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %6)
           to label %bb.m unwind label %bb.n
@@ -371,7 +375,6 @@ bb.l:                                             ; preds = %_ZN7msdfgenL14skipE
 bb.m:                                             ; preds = %bb.l
   call void @_ZN7msdfgen10EdgeHolderD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %6) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #12
-  %13 = insertelement <2 x double> %i.ap, double %.sroa.0289.3, i64 0
   br label %_ZN7msdfgenL17addArcApproximateERNS_7ContourENS_7Vector2ES2_S2_dbb.exit
 
 bb.n:                                             ; preds = %bb.l
@@ -408,12 +411,16 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i179:      ; preds = %bb.o
 
 bb.p:                                             ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i179
   %i.cy = icmp eq i8 %.2360743, 118
-  %i.cz = extractelement <2 x double> %i.am, i64 1 ; 2 uses
+  %i.cz = extractelement <2 x double> %i.am, i64 0 ; 2 uses
   %i.da = fadd double %i.cz, %i.cv
-  %.sroa.43.3 = select i1 %i.cy, double %i.da, double %i.cv ; 2 uses
+  %18 = insertelement <2 x i1> <i1 poison, i1 true>, i1 %i.cy, i64 0
+  %19 = insertelement <2 x double> %i.ap, double %i.da, i64 0
+  %20 = insertelement <2 x double> poison, double %i.cv, i64 0
+  %21 = select <2 x i1> %18, <2 x double> %19, <2 x double> %20 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #12
-  %i.db = extractelement <2 x double> %i.am, i64 0
-  %i.dc = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %i.db, double %i.cz, double %.sroa.0289.0742, double %.sroa.43.3, i32 noundef 7)
+  %22 = extractelement <2 x double> %i.am, i64 1
+  %i.db = extractelement <2 x double> %21, i64 0
+  %i.dc = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %22, double %i.cz, double %.sroa.0289.0742, double %i.db, i32 noundef 7)
   store ptr %i.dc, ptr %7, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %7)
           to label %bb.q unwind label %bb.r
@@ -421,7 +428,6 @@ bb.p:                                             ; preds = %_ZN7msdfgenL14skipE
 bb.q:                                             ; preds = %bb.p
   call void @_ZN7msdfgen10EdgeHolderD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #12
-  %14 = insertelement <2 x double> %i.ap, double %.sroa.43.3, i64 1
   br label %_ZN7msdfgenL17addArcApproximateERNS_7ContourENS_7Vector2ES2_S2_dbb.exit
 
 bb.r:                                             ; preds = %bb.p
@@ -530,10 +536,10 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i194:   ; preds = %.preheader1389
 
 bb.t:                                             ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i194
   %i.dy = icmp eq i8 %.2360743, 113               ; 2 uses
-  %i.dz = insertelement <2 x double> poison, double %i.dq, i64 0
-  %i.ea = insertelement <2 x double> %i.dz, double %i.dv, i64 1 ; 2 uses
-  %i.eb = insertelement <2 x double> poison, double %i.dg, i64 0
-  %i.ec = insertelement <2 x double> %i.eb, double %i.dl, i64 1 ; 2 uses
+  %i.dz = insertelement <2 x double> poison, double %i.dv, i64 0
+  %i.ea = insertelement <2 x double> %i.dz, double %i.dq, i64 1 ; 2 uses
+  %i.eb = insertelement <2 x double> poison, double %i.dl, i64 0
+  %i.ec = insertelement <2 x double> %i.eb, double %i.dg, i64 1 ; 2 uses
   %i.ed = fadd <2 x double> %i.am, %i.ec
   %i.ee = fadd <2 x double> %i.am, %i.ea
   %i.ef = select i1 %i.dy, <2 x double> %i.ee, <2 x double> %i.ea ; 3 uses
@@ -545,7 +551,7 @@ bb.t:                                             ; preds = %_ZN7msdfgenL14skipE
   %i.ek = extractelement <2 x double> %i.ef, i64 1
   %i.el = extractelement <2 x double> %i.eg, i64 0
   %i.em = extractelement <2 x double> %i.eg, i64 1
-  %i.en = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_S1_NS_9EdgeColorE(double %i.eh, double %i.ei, double %i.el, double %i.em, double %i.ej, double %i.ek, i32 noundef 7)
+  %i.en = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_S1_NS_9EdgeColorE(double %i.ei, double %i.eh, double %i.em, double %i.el, double %i.ek, double %i.ej, i32 noundef 7)
   store ptr %i.en, ptr %8, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %8)
           to label %bb.u unwind label %bb.v
@@ -630,8 +636,8 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i204:   ; preds = %.preheader1392
 
 bb.aa:                                            ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i204
   %i.fc = icmp eq i8 %.2360743, 116
-  %i.fd = insertelement <2 x double> poison, double %i.eu, i64 0
-  %i.fe = insertelement <2 x double> %i.fd, double %i.ez, i64 1 ; 2 uses
+  %i.fd = insertelement <2 x double> poison, double %i.ez, i64 0
+  %i.fe = insertelement <2 x double> %i.fd, double %i.eu, i64 1 ; 2 uses
   %i.ff = fadd <2 x double> %i.am, %i.fe
   %i.fg = insertelement <2 x i1> poison, i1 %i.fc, i64 0
   %i.fh = shufflevector <2 x i1> %i.fg, <2 x i1> poison, <2 x i32> zeroinitializer
@@ -643,7 +649,7 @@ bb.aa:                                            ; preds = %_ZN7msdfgenL14skipE
   %i.fm = extractelement <2 x double> %i.fi, i64 1
   %i.fn = extractelement <2 x double> %i.er, i64 0
   %i.fo = extractelement <2 x double> %i.er, i64 1
-  %i.fp = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_S1_NS_9EdgeColorE(double %i.fj, double %i.fk, double %i.fn, double %i.fo, double %i.fl, double %i.fm, i32 noundef 7)
+  %i.fp = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_S1_NS_9EdgeColorE(double %i.fk, double %i.fj, double %i.fo, double %i.fn, double %i.fm, double %i.fl, i32 noundef 7)
   store ptr %i.fp, ptr %9, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %9)
           to label %bb.ab unwind label %bb.ac
@@ -807,12 +813,12 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i228:   ; preds = %.preheader1393
 
 bb.ae:                                            ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i228
   %i.gv = icmp eq i8 %.2360743, 99                ; 3 uses
-  %i.gw = insertelement <2 x double> poison, double %i.gn, i64 0
-  %i.gx = insertelement <2 x double> %i.gw, double %i.gs, i64 1 ; 2 uses
-  %i.gy = insertelement <2 x double> poison, double %i.ft, i64 0
-  %i.gz = insertelement <2 x double> %i.gy, double %i.fy, i64 1 ; 2 uses
-  %i.ha = insertelement <2 x double> poison, double %i.gd, i64 0
-  %i.hb = insertelement <2 x double> %i.ha, double %i.gi, i64 1 ; 2 uses
+  %i.gw = insertelement <2 x double> poison, double %i.gs, i64 0
+  %i.gx = insertelement <2 x double> %i.gw, double %i.gn, i64 1 ; 2 uses
+  %i.gy = insertelement <2 x double> poison, double %i.fy, i64 0
+  %i.gz = insertelement <2 x double> %i.gy, double %i.ft, i64 1 ; 2 uses
+  %i.ha = insertelement <2 x double> poison, double %i.gi, i64 0
+  %i.hb = insertelement <2 x double> %i.ha, double %i.gd, i64 1 ; 2 uses
   %i.hc = fadd <2 x double> %i.am, %i.gz
   %i.hd = fadd <2 x double> %i.am, %i.hb
   %i.he = fadd <2 x double> %i.am, %i.gx
@@ -828,7 +834,7 @@ bb.ae:                                            ; preds = %_ZN7msdfgenL14skipE
   %i.hn = extractelement <2 x double> %i.hh, i64 1
   %i.ho = extractelement <2 x double> %i.hg, i64 0
   %i.hp = extractelement <2 x double> %i.hg, i64 1
-  %i.hq = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_S1_S1_NS_9EdgeColorE(double %i.hi, double %i.hj, double %i.ho, double %i.hp, double %i.hm, double %i.hn, double %i.hk, double %i.hl, i32 noundef 7)
+  %i.hq = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_S1_S1_NS_9EdgeColorE(double %i.hj, double %i.hi, double %i.hp, double %i.ho, double %i.hn, double %i.hm, double %i.hl, double %i.hk, i32 noundef 7)
   store ptr %i.hq, ptr %10, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %10)
           to label %bb.af unwind label %bb.ag
@@ -955,10 +961,10 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i248:   ; preds = %.preheader1398
 
 bb.aj:                                            ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i248
   %i.it = icmp eq i8 %.2360743, 115               ; 2 uses
-  %i.iu = insertelement <2 x double> poison, double %i.il, i64 0
-  %i.iv = insertelement <2 x double> %i.iu, double %i.iq, i64 1 ; 2 uses
-  %i.iw = insertelement <2 x double> poison, double %i.ib, i64 0
-  %i.ix = insertelement <2 x double> %i.iw, double %i.ig, i64 1 ; 2 uses
+  %i.iu = insertelement <2 x double> poison, double %i.iq, i64 0
+  %i.iv = insertelement <2 x double> %i.iu, double %i.il, i64 1 ; 2 uses
+  %i.iw = insertelement <2 x double> poison, double %i.ig, i64 0
+  %i.ix = insertelement <2 x double> %i.iw, double %i.ib, i64 1 ; 2 uses
   %i.iy = fadd <2 x double> %i.am, %i.ix
   %i.iz = fadd <2 x double> %i.am, %i.iv
   %i.ja = select i1 %i.it, <2 x double> %i.iz, <2 x double> %i.iv ; 3 uses
@@ -972,7 +978,7 @@ bb.aj:                                            ; preds = %_ZN7msdfgenL14skipE
   %i.jh = extractelement <2 x double> %i.hy, i64 1
   %i.ji = extractelement <2 x double> %i.jb, i64 0
   %i.jj = extractelement <2 x double> %i.jb, i64 1
-  %i.jk = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_S1_S1_NS_9EdgeColorE(double %i.jc, double %i.jd, double %i.jg, double %i.jh, double %i.ji, double %i.jj, double %i.je, double %i.jf, i32 noundef 7)
+  %i.jk = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_S1_S1_NS_9EdgeColorE(double %i.jd, double %i.jc, double %i.jh, double %i.jg, double %i.jj, double %i.ji, double %i.jf, double %i.je, i32 noundef 7)
   store ptr %i.jk, ptr %11, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %11)
           to label %bb.ak unwind label %bb.al
@@ -1162,18 +1168,18 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i275:   ; preds = %.preheader1401
 
 .critedge163:                                     ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i275
   %i.kx = icmp eq i8 %.2360743, 97
-  %i.ky = insertelement <2 x double> poison, double %i.kp, i64 0
-  %i.kz = insertelement <2 x double> %i.ky, double %i.ku, i64 1 ; 2 uses
+  %i.ky = insertelement <2 x double> poison, double %i.ku, i64 0
+  %i.kz = insertelement <2 x double> %i.ky, double %i.kp, i64 1 ; 2 uses
   %i.la = fadd <2 x double> %i.am, %i.kz
   %i.lb = insertelement <2 x i1> poison, i1 %i.kx, i64 0
   %i.lc = shufflevector <2 x i1> %i.lb, <2 x i1> poison, <2 x i32> zeroinitializer
   %i.ld = select <2 x i1> %i.lc, <2 x double> %i.la, <2 x double> %i.kz ; 9 uses
   %i.le = fmul double %i.jy, f0x3F91DF46A2529D39  ; 2 uses
-  %i.lf = extractelement <2 x double> %i.am, i64 0 ; 2 uses
-  %i.lg = extractelement <2 x double> %i.ld, i64 0 ; 2 uses
+  %i.lf = extractelement <2 x double> %i.am, i64 1 ; 2 uses
+  %i.lg = extractelement <2 x double> %i.ld, i64 1 ; 2 uses
   %i.lh = fcmp oeq double %i.lg, %i.lf
-  %i.li = extractelement <2 x double> %i.am, i64 1 ; 2 uses
-  %i.lj = extractelement <2 x double> %i.ld, i64 1 ; 2 uses
+  %i.li = extractelement <2 x double> %i.am, i64 0 ; 2 uses
+  %i.lj = extractelement <2 x double> %i.ld, i64 0 ; 2 uses
   %i.lk = fcmp oeq double %i.lj, %i.li
   %i.ll = select i1 %i.lh, i1 %i.lk, i1 false
   br i1 %i.ll, label %_ZN7msdfgenL17addArcApproximateERNS_7ContourENS_7Vector2ES2_S2_dbb.exit, label %bb.an
@@ -1212,14 +1218,14 @@ bb.ar:                                            ; preds = %bb.an
   %i.lv = fsub <2 x double> %i.am, %i.ld
   %i.lw = fmul <2 x double> %i.lv, splat (double 5.000000e-01) ; 2 uses
   %i.lx = fneg double %i.lu
-  %15 = shufflevector <2 x double> %i.lw, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %23 = shufflevector <2 x double> %i.lw, <2 x double> poison, <2 x i32> zeroinitializer
   %i.ly = insertelement <2 x double> poison, double %i.lu, i64 0
-  %i.lz = insertelement <2 x double> %i.ly, double %i.lt, i64 1 ; 3 uses
-  %i.ma = fmul <2 x double> %15, %i.lz
+  %i.lz = insertelement <2 x double> %i.ly, double %i.lt, i64 1
+  %i.ma = fmul <2 x double> %23, %i.lz
   %i.mb = insertelement <2 x double> poison, double %i.lt, i64 0 ; 3 uses
   %i.mc = insertelement <2 x double> %i.mb, double %i.lx, i64 1
-  %16 = shufflevector <2 x double> %i.lw, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.md = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.mc, <2 x double> %16, <2 x double> %i.ma) ; 6 uses
+  %24 = shufflevector <2 x double> %i.lw, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %i.md = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.mc, <2 x double> %24, <2 x double> %i.ma) ; 6 uses
   %i.me = insertelement <2 x double> poison, double %i.jo, i64 0
   %i.mf = insertelement <2 x double> %i.me, double %i.jt, i64 1 ; 2 uses
   %i.mg = fmul <2 x double> %i.mf, %i.mf          ; 3 uses
@@ -1300,8 +1306,7 @@ bb.at:                                            ; preds = %bb.as, %bb.ar
   %i.os = insertelement <2 x double> %i.nz, double %i.lu, i64 0
   %i.ot = shufflevector <2 x double> %i.np, <2 x double> %i.og, <2 x i32> <i32 1, i32 2>
   %i.ou = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.os, <2 x double> %i.ot, <2 x double> %i.or) ; 2 uses
-  %17 = shufflevector <2 x double> %i.ou, <2 x double> poison, <2 x i32> <i32 poison, i32 0>
-  %i.ov = insertelement <2 x double> %17, double %i.nu, i64 0
+  %i.ov = insertelement <2 x double> %i.ou, double %i.nu, i64 1
   %i.ow = fadd <2 x double> %i.ni, %i.ov          ; 3 uses
   %i.ox = extractelement <2 x double> %i.ou, i64 1
   %i.oy = fcmp ogt double %i.ox, 0.000000e+00
@@ -1367,11 +1372,10 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av, %bb.
   %i.ql = add nsw i32 %i.qb, -1
   %i.qm = extractelement <2 x double> %i.ms, i64 0
   %i.qn = extractelement <2 x double> %i.ms, i64 1
-  %18 = shufflevector <2 x double> %i.lz, <2 x double> poison, <2 x i32> <i32 1, i32 0>
-  %i.qo = insertelement <2 x double> poison, double %i.qk, i64 0
-  %19 = insertelement <2 x double> %i.qo, double %i.qj, i64 1
-  %i.qp = insertelement <2 x double> %i.mb, double %i.lu, i64 1 ; 3 uses
-  %20 = shufflevector <2 x double> %i.qp, <2 x double> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
+  %i.qo = insertelement <2 x double> %i.mb, double %i.lu, i64 1 ; 4 uses
+  %25 = shufflevector <2 x double> %i.qo, <2 x double> poison, <2 x i32> <i32 1, i32 0> ; 3 uses
+  %i.qp = insertelement <2 x double> poison, double %i.qk, i64 0
+  %26 = insertelement <2 x double> %i.qp, double %i.qj, i64 1
   %i.qq = insertelement <2 x double> poison, double %i.qj, i64 0
   %i.qr = insertelement <2 x double> %i.qq, double %i.qk, i64 1
   br label %.preheader.i
@@ -1385,7 +1389,7 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av, %bb.
   %i.qv = insertelement <2 x double> poison, double %i.qu, i64 0
   %i.qw = insertelement <2 x double> %i.qv, double %i.qt, i64 1 ; 2 uses
   %i.qx = shufflevector <2 x double> %i.qw, <2 x double> poison, <2 x i32> <i32 1, i32 0>
-  %i.qy = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %19, <2 x double> %i.qw, <2 x double> %i.qx) ; 2 uses
+  %i.qy = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %26, <2 x double> %i.qw, <2 x double> %i.qx) ; 2 uses
   %i.qz = fadd double %i.qd, %.0186267.i          ; 3 uses
   %i.ra = call double @cos(double noundef %i.qz) #12 ; 2 uses
   %i.rb = call double @sin(double noundef %i.qz) #12 ; 2 uses
@@ -1400,16 +1404,14 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av, %bb.
   %i.rk = fmul <2 x double> %i.of, %i.rj          ; 3 uses
   %i.rl = fneg <2 x double> %i.rk                 ; 2 uses
   %i.rm = shufflevector <2 x double> %i.rl, <2 x double> %i.rk, <2 x i32> <i32 2, i32 0>
-  %i.rn = fmul <2 x double> %i.qp, %i.rm
-  %i.ro = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %20, <2 x double> %i.ri, <2 x double> %i.rn)
-  %21 = shufflevector <2 x double> %i.ro, <2 x double> poison, <2 x i32> <i32 1, i32 0>
-  %i.rp = fadd <2 x double> %i.ow, %21            ; 2 uses
+  %i.rn = fmul <2 x double> %i.qo, %i.rm
+  %i.ro = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %25, <2 x double> %i.ri, <2 x double> %i.rn)
+  %i.rp = fadd <2 x double> %i.ow, %i.ro          ; 2 uses
   %i.rq = shufflevector <2 x double> %i.rl, <2 x double> %i.rk, <2 x i32> <i32 3, i32 1>
-  %i.rr = fmul <2 x double> %i.qp, %i.rq
+  %i.rr = fmul <2 x double> %i.qo, %i.rq
   %i.rs = shufflevector <2 x double> %i.rh, <2 x double> poison, <2 x i32> <i32 1, i32 1>
-  %i.rt = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %20, <2 x double> %i.rs, <2 x double> %i.rr)
-  %22 = shufflevector <2 x double> %i.rt, <2 x double> poison, <2 x i32> <i32 1, i32 0>
-  %i.ru = fadd <2 x double> %i.ow, %22            ; 2 uses
+  %i.rt = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %25, <2 x double> %i.rs, <2 x double> %i.rr)
+  %i.ru = fadd <2 x double> %i.ow, %i.rt          ; 2 uses
   %i.rv = icmp eq i32 %.0187266.i, %i.ql
   br i1 %i.rv, label %bb.az, label %bb.ay
 
@@ -1417,12 +1419,12 @@ bb.ay:                                            ; preds = %.preheader.i
   %i.rw = fmul double %i.qn, %i.ra
   %i.rx = fmul double %i.qm, %i.rb                ; 2 uses
   %i.ry = fneg double %i.rx
-  %i.rz = insertelement <2 x double> poison, double %i.ry, i64 0
-  %i.sa = insertelement <2 x double> %i.rz, double %i.rx, i64 1
-  %i.sb = fmul <2 x double> %i.lz, %i.sa
+  %i.rz = insertelement <2 x double> poison, double %i.rx, i64 0
+  %i.sa = insertelement <2 x double> %i.rz, double %i.ry, i64 1
+  %i.sb = fmul <2 x double> %i.qo, %i.sa
   %i.sc = insertelement <2 x double> poison, double %i.rw, i64 0
   %i.sd = shufflevector <2 x double> %i.sc, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.se = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %18, <2 x double> %i.sd, <2 x double> %i.sb)
+  %i.se = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %25, <2 x double> %i.sd, <2 x double> %i.sb)
   %i.sf = fadd <2 x double> %i.ow, %i.se
   br label %bb.az
 
@@ -1437,7 +1439,7 @@ bb.az:                                            ; preds = %bb.ay, %.preheader.
   %i.sm = extractelement <2 x double> %i.rp, i64 1
   %i.sn = extractelement <2 x double> %i.ru, i64 0
   %i.so = extractelement <2 x double> %i.ru, i64 1
-  %i.sp = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_S1_S1_NS_9EdgeColorE(double %i.sj, double %i.sk, double %i.sl, double %i.sm, double %i.sn, double %i.so, double %i.sh, double %i.si, i32 noundef 7)
+  %i.sp = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_S1_S1_NS_9EdgeColorE(double %i.sk, double %i.sj, double %i.sm, double %i.sl, double %i.so, double %i.sn, double %i.si, double %i.sh, i32 noundef 7)
   store ptr %i.sp, ptr %4, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %4)
           to label %bb.ba unwind label %bb.bb
@@ -1463,7 +1465,7 @@ common.resume:                                    ; preds = %bb.j, %bb.n, %bb.r,
 _ZN7msdfgenL17addArcApproximateERNS_7ContourENS_7Vector2ES2_S2_dbb.exit: ; preds = %bb.ba, %bb.ax, %bb.ap, %.critedge163, %bb.ak, %bb.af, %bb.ab, %bb.u, %bb.q, %bb.m, %bb.i, %bb.e
   %.3361 = phi i8 [ %i.bi, %bb.e ], [ %.2360743, %bb.i ], [ %.2360743, %bb.m ], [ %.2360743, %bb.q ], [ %.2360743, %bb.u ], [ %.2360743, %bb.ab ], [ %.2360743, %bb.af ], [ %.2360743, %bb.ak ], [ %.2360743, %.critedge163 ], [ %.2360743, %bb.ap ], [ %.2360743, %bb.ax ], [ %.2360743, %bb.ba ] ; 7 uses
   %.3 = phi ptr [ %i.az, %bb.e ], [ %i.bt, %bb.i ], [ %i.cl, %bb.m ], [ %i.cw, %bb.q ], [ %i.dw, %bb.u ], [ %i.fa, %bb.ab ], [ %i.gt, %bb.af ], [ %i.ir, %bb.ak ], [ %i.kv, %.critedge163 ], [ %i.kv, %bb.ap ], [ %i.kv, %bb.ax ], [ %i.kv, %bb.ba ]
-  %i.ss = phi <2 x double> [ %i.bh, %bb.e ], [ %i.cb, %bb.i ], [ %13, %bb.m ], [ %14, %bb.q ], [ %i.ef, %bb.u ], [ %i.fi, %bb.ab ], [ %i.hf, %bb.af ], [ %i.ja, %bb.ak ], [ %i.ld, %.critedge163 ], [ %i.ld, %bb.ap ], [ %i.ld, %bb.ax ], [ %i.ld, %bb.ba ] ; 4 uses
+  %i.ss = phi <2 x double> [ %i.bh, %bb.e ], [ %i.cb, %bb.i ], [ %16, %bb.m ], [ %21, %bb.q ], [ %i.ef, %bb.u ], [ %i.fi, %bb.ab ], [ %i.hf, %bb.af ], [ %i.ja, %bb.ak ], [ %i.ld, %.critedge163 ], [ %i.ld, %bb.ap ], [ %i.ld, %bb.ax ], [ %i.ld, %bb.ba ] ; 4 uses
   %i.st = phi <2 x double> [ %i.bh, %bb.e ], [ %i.an, %bb.i ], [ %i.an, %bb.m ], [ %i.an, %bb.q ], [ %i.an, %bb.u ], [ %i.an, %bb.ab ], [ %i.an, %bb.af ], [ %i.an, %bb.ak ], [ %i.an, %.critedge163 ], [ %i.an, %bb.ap ], [ %i.an, %bb.ax ], [ %i.an, %bb.ba ] ; 2 uses
   %i.su = phi <2 x double> [ %i.ao, %bb.e ], [ %i.ao, %bb.i ], [ %i.ao, %bb.m ], [ %i.ao, %bb.q ], [ %i.eg, %bb.u ], [ %i.er, %bb.ab ], [ %i.hg, %bb.af ], [ %i.hy, %bb.ak ], [ %i.ao, %.critedge163 ], [ %i.ao, %bb.ap ], [ %i.ao, %bb.ax ], [ %i.ao, %bb.ba ]
   %i.sv = phi <2 x double> [ %i.aq, %bb.e ], [ %i.aq, %bb.i ], [ %i.aq, %bb.m ], [ %i.aq, %bb.q ], [ %i.aq, %bb.u ], [ %i.aq, %bb.ab ], [ %i.hh, %bb.af ], [ %i.jb, %bb.ak ], [ %i.aq, %.critedge163 ], [ %i.aq, %bb.ap ], [ %i.aq, %bb.ax ], [ %i.aq, %bb.ba ]
@@ -1515,8 +1517,8 @@ _ZN7msdfgenL12readNodeTypeERcRPKc.exit283:        ; preds = %bb.bc, %bb.bc, %bb.
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit.split.loop.exit, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283, %.critedge, %bb.f
-  %.sroa.28.1735 = phi double [ %i.bk, %bb.f ], [ %.sroa.28.0, %.critedge ], [ %i.tg, %.loopexit.loopexit.split.loop.exit ], [ %i.te, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ] ; 2 uses
-  %.sroa.0314.1694 = phi double [ %i.bj, %bb.f ], [ %.sroa.0314.0, %.critedge ], [ %i.tf, %.loopexit.loopexit.split.loop.exit ], [ %i.td, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ] ; 2 uses
+  %.sroa.28.1735 = phi double [ %i.bj, %bb.f ], [ %.sroa.28.0, %.critedge ], [ %i.tf, %.loopexit.loopexit.split.loop.exit ], [ %i.td, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ] ; 2 uses
+  %.sroa.0314.1694 = phi double [ %i.bk, %bb.f ], [ %.sroa.0314.0, %.critedge ], [ %i.tg, %.loopexit.loopexit.split.loop.exit ], [ %i.te, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ] ; 2 uses
   %.2360571 = phi i8 [ %.2360743, %bb.f ], [ %.1359, %.critedge ], [ %.2360743, %.loopexit.loopexit.split.loop.exit ], [ %.5363, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ]
   %.2530 = phi ptr [ %.2744, %bb.f ], [ %.1, %.critedge ], [ %.2744, %.loopexit.loopexit.split.loop.exit ], [ %.65, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ]
   %.1153 = phi i1 [ false, %bb.f ], [ false, %.critedge ], [ true, %.loopexit.loopexit.split.loop.exit ], [ false, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ]
@@ -1530,8 +1532,8 @@ _ZN7msdfgenL12readNodeTypeERcRPKc.exit283:        ; preds = %bb.bc, %bb.bc, %bb.
   br i1 %i.tn, label %.backedge, label %bb.be
 
 bb.be:                                            ; preds = %.loopexit
-  %i.to = fcmp une double %.sroa.0314.1694, %i.tj
-  %i.tp = fcmp une double %.sroa.28.1735, %i.ti
+  %i.to = fcmp une double %.sroa.0314.1694, %i.ti
+  %i.tp = fcmp une double %.sroa.28.1735, %i.tj
   %i.tq = select i1 %i.to, i1 true, i1 %i.tp
   br i1 %i.tq, label %bb.bf, label %.backedge
 
@@ -1583,7 +1585,7 @@ bb.bg:                                            ; preds = %bb.bf
 
 bb.bh:                                            ; preds = %bb.bf
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #12
-  %i.va = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %.sroa.0314.1694, double %.sroa.28.1735, double %i.tj, double %i.ti, i32 noundef 7)
+  %i.va = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %.sroa.0314.1694, double %.sroa.28.1735, double %i.ti, double %i.tj, i32 noundef 7)
   store ptr %i.va, ptr %12, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %12)
           to label %bb.bi unwind label %bb.bj

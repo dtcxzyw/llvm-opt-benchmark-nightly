@@ -201,8 +201,6 @@ bb.h:                                             ; preds = %sampler_random_frac
 .lr.ph113.preheader:                              ; preds = %bb.h
   %i.ay = fadd double %i.s, %i.ab
   %.078 = select i1 %i.aw, double %1, double %i.ay
-  %3 = insertelement <2 x double> poison, double %i.as, i64 0
-  %4 = insertelement <2 x double> %3, double %.078, i64 1
   br label %.lr.ph113
 
 .preheader:                                       ; preds = %.lr.ph113, %bb.h
@@ -211,14 +209,13 @@ bb.h:                                             ; preds = %sampler_random_frac
 
 .lr.ph113:                                        ; preds = %.lr.ph113.preheader, %.lr.ph113
   %.077112 = phi double [ %i.ba, %.lr.ph113 ], [ %i.av, %.lr.ph113.preheader ]
-  %5 = phi <2 x double> [ %8, %.lr.ph113 ], [ %4, %.lr.ph113.preheader ] ; 3 uses
-  %6 = extractelement <2 x double> %5, i64 0
-  %7 = extractelement <2 x double> %5, i64 1
-  %i.az = fdiv double %6, %7
+  %.1111 = phi double [ %3, %.lr.ph113 ], [ %.078, %.lr.ph113.preheader ] ; 2 uses
+  %.080110 = phi double [ %4, %.lr.ph113 ], [ %i.as, %.lr.ph113.preheader ] ; 2 uses
+  %i.az = fdiv double %.080110, %.1111
   %i.ba = fmul double %.077112, %i.az             ; 2 uses
-  %8 = fadd <2 x double> %5, splat (double -1.000000e+00) ; 2 uses
-  %9 = extractelement <2 x double> %8, i64 0
-  %i.bb = fcmp ult double %9, %.079
+  %3 = fadd double %.1111, -1.000000e+00
+  %4 = fadd double %.080110, -1.000000e+00        ; 2 uses
+  %i.bb = fcmp ult double %4, %.079
   br i1 %i.bb, label %.preheader, label %.lr.ph113, !llvm.loop !10
 
 bb.i:                                             ; preds = %.preheader, %bb.i

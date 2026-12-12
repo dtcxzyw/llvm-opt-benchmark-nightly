@@ -205,7 +205,10 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %i.bg = insertelement <2 x float> poison, float %i.bf, i64 0
   %i.bh = shufflevector <2 x float> %i.bg, <2 x float> poison, <2 x i32> zeroinitializer
   %i.bi = select <2 x i1> %i.t, <2 x float> %6, <2 x float> %i.bh ; 6 uses
-  %14 = select i1 %.not78, float %7, float %i.bf  ; 5 uses
+  %14 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %.not78, i64 0
+  %15 = insertelement <2 x float> poison, float %7, i64 0
+  %16 = insertelement <2 x float> <float poison, float -0.000000e+00>, float %i.bf, i64 0
+  %17 = select <2 x i1> %14, <2 x float> %15, <2 x float> %16 ; 3 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 41
   %i.bk = load i8, ptr %i.bj, align 1, !tbaa !112, !range !188, !noundef !92
   %i.bl = trunc nuw i8 %i.bk to i1
@@ -215,7 +218,8 @@ bb.g:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #28
   store <2 x float> %i.bi, ptr %10, align 8, !tbaa !34, !alias.scope !396
   %i.bm = getelementptr inbounds nuw i8, ptr %10, i64 8
-  store float %14, ptr %i.bm, align 8, !tbaa !34, !alias.scope !396
+  %18 = extractelement <2 x float> %17, i64 0     ; 3 uses
+  store float %18, ptr %i.bm, align 8, !tbaa !34, !alias.scope !396
   %i.bn = getelementptr inbounds nuw i8, ptr %10, i64 12
   store float 0.000000e+00, ptr %i.bn, align 4, !tbaa !34, !alias.scope !396
   %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
@@ -228,7 +232,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   store <2 x float> %i.bi, ptr %i.bp, align 4, !tbaa !34
   %i.bs = getelementptr inbounds nuw i8, ptr %i.bp, i64 8
-  store float %14, ptr %i.bs, align 4, !tbaa !34
+  store float %18, ptr %i.bs, align 4, !tbaa !34
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bp, i64 12
   store float 0.000000e+00, ptr %i.bt, align 4, !tbaa !34
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bp, i64 16
@@ -254,7 +258,7 @@ bb.j:                                             ; preds = %_ZNSt6vectorIN2cv3V
   %i.cb = insertelement <2 x float> poison, float %i.ca, i64 0
   %i.cc = shufflevector <2 x float> %i.cb, <2 x float> poison, <2 x i32> zeroinitializer
   %i.cd = fmul <2 x float> %i.bi, %i.cc
-  %i.ce = fmul float %14, %i.ca
+  %i.ce = fmul float %18, %i.ca
   %i.cf = call { <2 x float>, float } @_ZNK2cv6dynafu13TSDFVolumeCPU14getNormalVoxelENS_7Point3_IfEE(ptr noundef nonnull align 8 dereferenceable(376) %i.by, <2 x float> %i.cd, float %i.ce) ; 2 uses
   %.fca.0.extract22 = extractvalue { <2 x float>, float } %i.cf, 0 ; 2 uses
   %.fca.1.extract23 = extractvalue { <2 x float>, float } %i.cf, 1 ; 2 uses
@@ -289,6 +293,7 @@ _ZNSt6vectorIN2cv3VecIfLi4EEESaIS2_EE9push_backEOS2_.exit80: ; preds = %bb.k, %b
   br label %.thread148
 
 bb.m:                                             ; preds = %bb.f
+  %19 = shufflevector <2 x float> %17, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #28
   %i.cp = getelementptr inbounds nuw i8, ptr %i.s, i64 32
   %i.cq = load <12 x float>, ptr %i.cp, align 8, !tbaa !34 ; 4 uses
@@ -303,10 +308,8 @@ bb.m:                                             ; preds = %bb.f
   %i.cz = insertelement <4 x float> %i.cy, float -0.000000e+00, i64 3
   %i.da = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.cx, <4 x float> %i.cz, <4 x float> %i.cv)
   %i.db = shufflevector <12 x float> %i.cq, <12 x float> poison, <4 x i32> <i32 2, i32 6, i32 10, i32 poison>
-  %15 = insertelement <4 x float> %i.db, float 0.000000e+00, i64 3
-  %i.dc = insertelement <4 x float> <float poison, float -0.000000e+00, float poison, float poison>, float %14, i64 0
-  %16 = shufflevector <4 x float> %i.dc, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
-  %i.dd = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %15, <4 x float> %16, <4 x float> %i.da)
+  %i.dc = insertelement <4 x float> %i.db, float 0.000000e+00, i64 3
+  %i.dd = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.dc, <4 x float> %19, <4 x float> %i.da)
   %i.de = shufflevector <12 x float> %i.cq, <12 x float> poison, <4 x i32> <i32 3, i32 7, i32 11, i32 poison>
   %i.df = insertelement <4 x float> %i.de, float 0.000000e+00, i64 3
   %i.dg = fadd <4 x float> %i.df, %i.dd           ; 2 uses
@@ -353,7 +356,8 @@ bb.p:                                             ; preds = %_ZNSt6vectorIN2cv3V
   %i.ec = insertelement <2 x float> poison, float %i.eb, i64 0
   %i.ed = shufflevector <2 x float> %i.ec, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ee = fmul <2 x float> %i.bi, %i.ed
-  %i.ef = fmul float %14, %i.eb
+  %20 = extractelement <2 x float> %17, i64 0
+  %i.ef = fmul float %20, %i.eb
   %i.eg = load <2 x float>, ptr %i.dr, align 8, !tbaa !34, !noalias !399
   %i.eh = load <2 x float>, ptr %i.du, align 8, !tbaa !34, !noalias !399
   %i.ei = load <2 x float>, ptr %i.dx, align 8, !tbaa !34, !noalias !399

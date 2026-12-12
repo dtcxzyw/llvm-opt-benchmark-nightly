@@ -205,30 +205,30 @@ bb.a:
   %i.c = load double, ptr %7, align 8, !tbaa !27  ; 2 uses
   %i.d = fcmp ogt double %i.b, %i.c
   %. = select i1 %i.d, double %i.b, double %i.c
-  %10 = tail call double @SUNRsqrt(double noundef %.) #12 ; 2 uses
-  %11 = fdiv double 1.000000e+00, %10             ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %7, i64 192
-  %12 = load ptr, ptr %i.e, align 8, !tbaa !52
-  %13 = sext i32 %4 to i64                        ; 2 uses
-  %14 = getelementptr inbounds [8 x i8], ptr %12, i64 %13
-  %15 = load double, ptr %14, align 8, !tbaa !53  ; 3 uses
-  %16 = getelementptr inbounds nuw i8, ptr %7, i64 200
-  %i.f = load ptr, ptr %16, align 8, !tbaa !54
-  %i.g = getelementptr inbounds [4 x i8], ptr %i.f, i64 %13
+  %10 = getelementptr inbounds nuw i8, ptr %7, i64 192
+  %11 = sext i32 %4 to i64                        ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %7, i64 200
+  %13 = getelementptr inbounds nuw i8, ptr %7, i64 184 ; 8 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %7, i64 424
+  %14 = tail call double @SUNRsqrt(double noundef %.) #12 ; 2 uses
+  %15 = fdiv double 1.000000e+00, %14             ; 2 uses
+  %16 = load ptr, ptr %10, align 8, !tbaa !52
+  %17 = getelementptr inbounds [8 x i8], ptr %16, i64 %11
+  %18 = load double, ptr %17, align 8, !tbaa !53  ; 3 uses
+  %i.f = load ptr, ptr %12, align 8, !tbaa !54
+  %i.g = getelementptr inbounds [4 x i8], ptr %i.f, i64 %11
   %i.h = load i32, ptr %i.g, align 4, !tbaa !42
-  %17 = getelementptr inbounds nuw i8, ptr %7, i64 184 ; 8 uses
-  %i.i = load ptr, ptr %17, align 8, !tbaa !55
+  %i.i = load ptr, ptr %13, align 8, !tbaa !55
   %i.j = sext i32 %i.h to i64                     ; 8 uses
   %i.k = getelementptr inbounds [8 x i8], ptr %i.i, i64 %i.j
   %i.l = load double, ptr %i.k, align 8, !tbaa !53 ; 7 uses
-  %18 = getelementptr inbounds nuw i8, ptr %7, i64 424
-  %i.m = load ptr, ptr %18, align 8, !tbaa !56
+  %i.m = load ptr, ptr %i.e, align 8, !tbaa !56
   %i.n = tail call double @N_VWrmsNorm(ptr noundef %5, ptr noundef %i.m) #12
-  %i.o = fmul double %15, %i.n                    ; 2 uses
-  %i.p = fcmp ogt double %i.o, %11
-  %i.q = select i1 %i.p, double %i.o, double %11
-  %i.r = fdiv double %i.q, %15                    ; 3 uses
-  %i.s = fmul double %10, %15                     ; 9 uses
+  %i.o = fmul double %18, %i.n                    ; 2 uses
+  %i.p = fcmp ogt double %i.o, %15
+  %i.q = select i1 %i.p, double %i.o, double %15
+  %i.r = fdiv double %i.q, %18                    ; 3 uses
+  %i.s = fmul double %14, %18                     ; 9 uses
   %i.t = insertelement <2 x double> poison, double %i.s, i64 0
   %i.u = insertelement <2 x double> %i.t, double %i.r, i64 1
   %i.v = fdiv <2 x double> splat (double 1.000000e+00), %i.u ; 3 uses
@@ -268,7 +268,7 @@ select.unfold:                                    ; preds = %bb.d, %bb.b
   %i.ao = fdiv double 5.000000e-01, %i.an         ; 2 uses
   tail call void @N_VLinearSum(double noundef 1.000000e+00, ptr noundef %2, double noundef %i.an, ptr noundef %5, ptr noundef %8) #12
   %i.ap = fadd double %i.l, %i.an
-  %i.aq = load ptr, ptr %17, align 8, !tbaa !55
+  %i.aq = load ptr, ptr %13, align 8, !tbaa !55
   %i.ar = getelementptr inbounds [8 x i8], ptr %i.aq, i64 %i.j
   store double %i.ap, ptr %i.ar, align 8, !tbaa !53
   %i.as = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
@@ -283,7 +283,7 @@ bb.f:                                             ; preds = %select.unfold
   %i.ax = fneg double %i.an
   tail call void @N_VLinearSum(double noundef 1.000000e+00, ptr noundef %2, double noundef %i.ax, ptr noundef %5, ptr noundef %8) #12
   %i.ay = fsub double %i.l, %i.an
-  %i.az = load ptr, ptr %17, align 8, !tbaa !55
+  %i.az = load ptr, ptr %13, align 8, !tbaa !55
   %i.ba = getelementptr inbounds [8 x i8], ptr %i.az, i64 %i.j
   store double %i.ay, ptr %i.ba, align 8, !tbaa !53
   %i.bb = load ptr, ptr %i.as, align 8, !tbaa !57
@@ -323,7 +323,7 @@ bb.j:                                             ; preds = %bb.i
   %i.br = fneg double %i.bq
   tail call void @N_VLinearSum(double noundef %i.bq, ptr noundef %6, double noundef %i.br, ptr noundef %9, ptr noundef %6) #12
   %i.bs = fadd double %i.s, %i.l
-  %i.bt = load ptr, ptr %17, align 8, !tbaa !55
+  %i.bt = load ptr, ptr %13, align 8, !tbaa !55
   %i.bu = getelementptr inbounds [8 x i8], ptr %i.bt, i64 %i.j
   store double %i.bs, ptr %i.bu, align 8, !tbaa !53
   %i.bv = load ptr, ptr %i.bh, align 8, !tbaa !57
@@ -334,7 +334,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j
   %i.by = fsub double %i.l, %i.s
-  %i.bz = load ptr, ptr %17, align 8, !tbaa !55
+  %i.bz = load ptr, ptr %13, align 8, !tbaa !55
   %i.ca = getelementptr inbounds [8 x i8], ptr %i.bz, i64 %i.j
   store double %i.by, ptr %i.ca, align 8, !tbaa !53
   %i.cb = load ptr, ptr %i.bh, align 8, !tbaa !57
@@ -355,7 +355,7 @@ bb.m:                                             ; preds = %bb.b, %bb.d
   %i.ch = select i1 %i.cg, double %i.w, double %i.s ; 3 uses
   tail call void @N_VLinearSum(double noundef 1.000000e+00, ptr noundef %2, double noundef %i.ch, ptr noundef %5, ptr noundef %8) #12
   %i.ci = fadd double %i.l, %i.ch
-  %i.cj = load ptr, ptr %17, align 8, !tbaa !55
+  %i.cj = load ptr, ptr %13, align 8, !tbaa !55
   %i.ck = getelementptr inbounds [8 x i8], ptr %i.cj, i64 %i.j
   store double %i.ci, ptr %i.ck, align 8, !tbaa !53
   %i.cl = getelementptr inbounds nuw i8, ptr %7, i64 8
@@ -386,7 +386,7 @@ bb.p:                                             ; preds = %bb.o
   %i.cx = fneg double %i.r
   tail call void @N_VLinearSum(double noundef %i.r, ptr noundef %6, double noundef %i.cx, ptr noundef %3, ptr noundef %6) #12
   %i.cy = fadd double %i.s, %i.l
-  %i.cz = load ptr, ptr %17, align 8, !tbaa !55
+  %i.cz = load ptr, ptr %13, align 8, !tbaa !55
   %i.da = getelementptr inbounds [8 x i8], ptr %i.cz, i64 %i.j
   store double %i.cy, ptr %i.da, align 8, !tbaa !53
   %i.db = load ptr, ptr %i.cs, align 8, !tbaa !57
@@ -403,7 +403,7 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %bb.q, %bb.n, %bb.l, %bb.g
   %.0 = phi i64 [ 2, %bb.q ], [ 2, %bb.g ], [ 4, %bb.l ], [ 1, %bb.n ]
-  %i.df = load ptr, ptr %17, align 8, !tbaa !55
+  %i.df = load ptr, ptr %13, align 8, !tbaa !55
   %i.dg = getelementptr inbounds [8 x i8], ptr %i.df, i64 %i.j
   store double %i.l, ptr %i.dg, align 8, !tbaa !53
   %i.dh = getelementptr inbounds nuw i8, ptr %7, i64 1464 ; 2 uses
@@ -806,33 +806,34 @@ begin_hunk_1_@cvStep:bb.a
   %i.dfq = extractelement <2 x double> %i.dez, i64 1 ; 2 uses
   store double %i.dfq, ptr %gep364.2.2.i.i, align 8, !tbaa !53
   %i.dfr = tail call double @SUNRabs(double noundef %i.dfq) #12
-  %i.dfs = insertelement <2 x double> poison, double %i.dfr, i64 0
-  %i.dft = insertelement <2 x double> %i.dfs, double %i.dfb, i64 1
-  %i.dfu = fdiv <2 x double> %i.dft, %i.dbt       ; 3 uses
-  %1 = extractelement <2 x double> %i.dfu, i64 1  ; 2 uses
-  %2 = fcmp ogt double %1, %.1290.1.i.i
-  %.1290.2.i.i = select i1 %2, double %1, double %.1290.1.i.i ; 3 uses
-  %i.dfv = insertelement <2 x double> poison, double %i.dfo, i64 0
-  %i.dfw = insertelement <2 x double> %i.dfv, double %i.dfm, i64 1
-  %i.dfx = fdiv <2 x double> %i.dfw, %i.cxy       ; 2 uses
-  %3 = insertelement <2 x double> <double 0.000000e+00, double poison>, double %.1290.1421.i.i, i64 1 ; 2 uses
+  %i.dfs = insertelement <2 x double> poison, double %i.dfo, i64 0
+  %i.dft = insertelement <2 x double> %i.dfs, double %i.dfm, i64 1
+  %i.dfu = fdiv <2 x double> %i.dft, %i.cxy       ; 2 uses
+  %1 = insertelement <2 x double> <double 0.000000e+00, double poison>, double %.1290.1421.i.i, i64 1 ; 2 uses
+  %2 = fcmp ogt <2 x double> %i.dfu, %1
+  %3 = select <2 x i1> %2, <2 x double> %i.dfu, <2 x double> %1 ; 2 uses
+  %i.dfv = insertelement <2 x double> poison, double %i.dfp, i64 0
+  %i.dfw = insertelement <2 x double> %i.dfv, double %i.dfn, i64 1
+  %i.dfx = fdiv <2 x double> %i.dfw, %i.cyk       ; 2 uses
   %i.dfy = fcmp ogt <2 x double> %i.dfx, %3
-  %i.dfz = select <2 x i1> %i.dfy, <2 x double> %i.dfx, <2 x double> %3 ; 2 uses
-  %i.dga = insertelement <2 x double> poison, double %i.dfp, i64 0
-  %i.dgb = insertelement <2 x double> %i.dga, double %i.dfn, i64 1
-  %i.dgc = fdiv <2 x double> %i.dgb, %i.cyk       ; 2 uses
-  %4 = fcmp ogt <2 x double> %i.dgc, %i.dfz
-  %5 = select <2 x i1> %4, <2 x double> %i.dgc, <2 x double> %i.dfz ; 3 uses
+  %i.dfz = select <2 x i1> %i.dfy, <2 x double> %i.dfx, <2 x double> %3 ; 3 uses
+  %i.dga = insertelement <2 x double> poison, double %i.dfb, i64 0
+  %i.dgb = insertelement <2 x double> %i.dga, double %i.dfr, i64 1
+  %i.dgc = fdiv <2 x double> %i.dgb, %i.dbt       ; 2 uses
+  %4 = extractelement <2 x double> %i.dgc, i64 0  ; 2 uses
+  %5 = fcmp ogt double %4, %.1290.1.i.i
+  %.1290.2.i.i = select i1 %5, double %4, double %.1290.1.i.i ; 3 uses
   %i.dgd = fadd double %.1290.2.i.i, 1.000000e+00 ; 2 uses
   %i.dge = fcmp olt double %.1290.2.i.i, %i.dgd   ; 2 uses
   %.2306.i.i = select i1 %i.dge, i32 1, i32 %.0304375.i.i
   %.2.i.i302 = select i1 %i.dge, double %.1290.2.i.i, double %i.dgd ; 2 uses
-  %i.dgf = insertelement <2 x double> %i.dfu, double %.2.i.i302, i64 1
-  %i.dgg = fcmp ogt <2 x double> %i.dgf, %5       ; 2 uses
+  %6 = shufflevector <2 x double> %i.dgc, <2 x double> poison, <2 x i32> <i32 1, i32 poison> ; 2 uses
+  %i.dgf = insertelement <2 x double> %6, double %.2.i.i302, i64 1
+  %i.dgg = fcmp ogt <2 x double> %i.dgf, %i.dfz   ; 2 uses
   %i.dgh = extractelement <2 x i1> %i.dgg, i64 1
   %.2306.1.i.i = select i1 %i.dgh, i32 2, i32 %.2306.i.i
-  %i.dgi = shufflevector <2 x double> %i.dfu, <2 x double> %5, <2 x i32> <i32 0, i32 3>
-  %i.dgj = insertelement <2 x double> %5, double %.2.i.i302, i64 1
+  %i.dgi = shufflevector <2 x double> %6, <2 x double> %i.dfz, <2 x i32> <i32 0, i32 3>
+  %i.dgj = insertelement <2 x double> %i.dfz, double %.2.i.i302, i64 1
   %i.dgk = select <2 x i1> %i.dgg, <2 x double> %i.dgi, <2 x double> %i.dgj ; 2 uses
   %i.dgl = extractelement <2 x double> %i.dgk, i64 0 ; 2 uses
   %i.dgm = extractelement <2 x double> %i.dgk, i64 1 ; 2 uses

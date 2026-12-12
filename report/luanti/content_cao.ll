@@ -204,9 +204,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit92: ; preds = %bb.
   %i.gh = getelementptr inbounds nuw i8, ptr %0, i64 640
   store <2 x float> %.sroa.05.0.copyload, ptr %i.gh, align 8, !tbaa !48
   %.sroa.4.0..sroa_idx6.i = getelementptr inbounds nuw i8, ptr %0, i64 648
-  store float %.sroa.26.0.copyload, ptr %.sroa.4.0..sroa_idx6.i, align 8, !tbaa !48
-  %i.gi = getelementptr inbounds nuw i8, ptr %0, i64 652
-  store <2 x float> zeroinitializer, ptr %i.gi, align 4, !tbaa !48
+  %5 = insertelement <2 x float> <float poison, float 0.000000e+00>, float %.sroa.26.0.copyload, i64 0
+  store <2 x float> %5, ptr %.sroa.4.0..sroa_idx6.i, align 8, !tbaa !48
+  %i.gi = getelementptr inbounds nuw i8, ptr %0, i64 656
+  store float 0.000000e+00, ptr %i.gi, align 8, !tbaa !51
   %i.gj = getelementptr inbounds nuw i8, ptr %0, i64 660
   store i8 1, ptr %i.gj, align 4, !tbaa !53
   %i.gk = getelementptr inbounds nuw i8, ptr %0, i64 664

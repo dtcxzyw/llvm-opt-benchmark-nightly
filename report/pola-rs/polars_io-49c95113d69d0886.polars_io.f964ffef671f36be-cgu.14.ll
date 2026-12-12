@@ -204,8 +204,8 @@ switch.lookup7:                                   ; preds = %bb.bg
   %.not.i.not = icmp eq i32 %.sroa.8114.0.copyload126, 1000000000, !dbg !37450 ; 3 uses
   %i.fd = trunc nuw i64 %.val56 to i1, !dbg !37451
   %..i = select i1 %i.fd, double %.val57, double 0.000000e+00, !dbg !37452
-  %..i70 = select i1 %.not.i.not, double %..i, double %.sroa.0113.sroa.8.0.copyload190, !dbg !37453
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !dbg !37454
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !dbg !37453
+  %..i70 = select i1 %.not.i.not, double %..i, double %.sroa.0113.sroa.8.0.copyload190, !dbg !37454
   %i.fe = bitcast i64 %.sroa.0113.sroa.0.0.copyload179 to double, !dbg !37455
   %i.ff = insertelement <2 x double> poison, double %..i70, i64 0, !dbg !37449
   %i.fg = insertelement <2 x double> %i.ff, double %i.fe, i64 1, !dbg !37449
@@ -214,7 +214,7 @@ switch.lookup7:                                   ; preds = %bb.bg
   store double %i.fi, ptr %i.k, align 8, !dbg !37449
   %i.fj = extractelement <2 x double> %i.fh, i64 1, !dbg !37455
   %i.fk = select i1 %.not.i.not, double 0.000000e+00, double %i.fj, !dbg !37455
-  store double %i.fk, ptr %i.j, align 8, !dbg !37454
+  store double %i.fk, ptr %i.j, align 8, !dbg !37453
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !dbg !37456
   br i1 %.not.i.not, label %_RINvMNtCscgRAwXFJnXP_4core6optionINtB3_6OptionNtNtNtNtCslpwjCj2YNBy_9polars_io5cloud11concurrency5model11SignalStatsE6map_oroNCNCNvMs_BM_NtBM_21ConcurrencyController18spawn_control_loop0s1_0EBQ_.exit.thread, label %bb.bi, !dbg !37457
 
@@ -617,8 +617,8 @@ begin_hunk_1_@llvm.umin.i8
 !37450 = !DILocation(line: 1164, column: 15, scope: !37210, inlinedAt: !37211)
 !37451 = !DILocation(line: 1042, column: 9, scope: !37212, inlinedAt: !37213)
 !37452 = !DILocation(line: 0, scope: !37212, inlinedAt: !37213)
-!37453 = !DILocation(line: 1629, column: 5, scope: !37214, inlinedAt: !37215)
-!37454 = !DILocation(line: 285, column: 25, scope: !37207)
+!37453 = !DILocation(line: 285, column: 25, scope: !37207)
+!37454 = !DILocation(line: 1629, column: 5, scope: !37214, inlinedAt: !37215)
 !37455 = !DILocation(line: 1229, column: 9, scope: !37216, inlinedAt: !37217)
 !37456 = !DILocation(line: 286, column: 25, scope: !37207)
 !37457 = !DILocation(line: 1229, column: 9, scope: !37218, inlinedAt: !37219)

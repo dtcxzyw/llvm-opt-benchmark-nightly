@@ -205,22 +205,17 @@ bb.d:                                             ; preds = %_RINvMs4_NtCs45bxiI
 
 _RINvMs4_NtCs45bxiIjzMqg_5salsa5tableNtB6_5Table3getINtNtB8_8interned5ValueNtNvNvMsp_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types5class14static_literalNtB1k_18StaticClassLiteral12fields_inner1__28fields_inner__Configuration_EEB1q_.exit: ; preds = %_RINvMs4_NtCs45bxiIjzMqg_5salsa5tableNtB6_5Table4pageINtNtB8_8interned5ValueNtNvNvMsp_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types5class14static_literalNtB1l_18StaticClassLiteral12fields_inner1__28fields_inner__Configuration_EEB1r_.exit.i
   %i.p = load ptr, ptr %i.h, align 8, !nonnull !110, !noundef !110
-  %i.q = getelementptr inbounds nuw [80 x i8], ptr %i.p, i64 %i.e ; 4 uses
+  %i.q = getelementptr inbounds nuw [80 x i8], ptr %i.p, i64 %i.e ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 48
   tail call void @llvm.experimental.noalias.scope.decl(metadata !12374)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !12375)
-  %4 = load <2 x i32>, ptr %i.r, align 4, !alias.scope !12375
-  store <2 x i32> %4, ptr %0, align 4, !alias.scope !12374
   %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 56
-  %.val3.i = load i32, ptr %i.s, align 4, !alias.scope !12375, !noundef !110 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.q, i64 60
-  %.val4.i = load i32, ptr %5, align 4, !alias.scope !12375
-  %.not.i.i = icmp eq i32 %.val3.i, 0
-  %spec.select.i.i = select i1 %.not.i.i, i32 undef, i32 %.val4.i
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %.val3.i, ptr %6, align 4, !alias.scope !12374
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %spec.select.i.i, ptr %7, align 4, !alias.scope !12374
+  %4 = load <4 x i32>, ptr %i.r, align 4, !alias.scope !12375
+  %.val4.i = load i32, ptr %i.s, align 4, !alias.scope !12375, !noundef !110
+  %.not.i.i = icmp eq i32 %.val4.i, 0
+  %5 = insertelement <4 x i1> <i1 false, i1 false, i1 false, i1 poison>, i1 %.not.i.i, i64 3
+  %6 = select <4 x i1> %5, <4 x i32> <i32 poison, i32 poison, i32 poison, i32 undef>, <4 x i32> %4
+  store <4 x i32> %6, ptr %0, align 4, !alias.scope !12374
   %i.t = getelementptr inbounds nuw i8, ptr %i.q, i64 64
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.u, ptr noundef nonnull readonly align 4 dereferenceable(12) %i.t, i64 12, i1 false), !alias.scope !12376
@@ -623,22 +618,17 @@ bb.d:                                             ; preds = %_RINvMs4_NtCs45bxiI
 
 _RINvMs4_NtCs45bxiIjzMqg_5salsa5tableNtB6_5Table3getINtNtB8_8interned5ValueNtNvNvMsp_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types5class14static_literalNtB1k_18StaticClassLiteral16own_fields_inner1__32own_fields_inner__Configuration_EEB1q_.exit: ; preds = %_RINvMs4_NtCs45bxiIjzMqg_5salsa5tableNtB6_5Table4pageINtNtB8_8interned5ValueNtNvNvMsp_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types5class14static_literalNtB1l_18StaticClassLiteral16own_fields_inner1__32own_fields_inner__Configuration_EEB1r_.exit.i
   %i.p = load ptr, ptr %i.h, align 8, !nonnull !110, !noundef !110
-  %i.q = getelementptr inbounds nuw [80 x i8], ptr %i.p, i64 %i.e ; 4 uses
+  %i.q = getelementptr inbounds nuw [80 x i8], ptr %i.p, i64 %i.e ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 48
   tail call void @llvm.experimental.noalias.scope.decl(metadata !12908)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !12909)
-  %4 = load <2 x i32>, ptr %i.r, align 4, !alias.scope !12909
-  store <2 x i32> %4, ptr %0, align 4, !alias.scope !12908
   %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 56
-  %.val3.i = load i32, ptr %i.s, align 4, !alias.scope !12909, !noundef !110 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.q, i64 60
-  %.val4.i = load i32, ptr %5, align 4, !alias.scope !12909
-  %.not.i.i = icmp eq i32 %.val3.i, 0
-  %spec.select.i.i = select i1 %.not.i.i, i32 undef, i32 %.val4.i
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %.val3.i, ptr %6, align 4, !alias.scope !12908
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %spec.select.i.i, ptr %7, align 4, !alias.scope !12908
+  %4 = load <4 x i32>, ptr %i.r, align 4, !alias.scope !12909
+  %.val4.i = load i32, ptr %i.s, align 4, !alias.scope !12909, !noundef !110
+  %.not.i.i = icmp eq i32 %.val4.i, 0
+  %5 = insertelement <4 x i1> <i1 false, i1 false, i1 false, i1 poison>, i1 %.not.i.i, i64 3
+  %6 = select <4 x i1> %5, <4 x i32> <i32 poison, i32 poison, i32 poison, i32 undef>, <4 x i32> %4
+  store <4 x i32> %6, ptr %0, align 4, !alias.scope !12908
   %i.t = getelementptr inbounds nuw i8, ptr %i.q, i64 64
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.u, ptr noundef nonnull readonly align 4 dereferenceable(12) %i.t, i64 12, i1 false), !alias.scope !12910
@@ -1041,22 +1031,17 @@ bb.d:                                             ; preds = %_RINvMs4_NtCs45bxiI
 
 _RINvMs4_NtCs45bxiIjzMqg_5salsa5tableNtB6_5Table3getINtNtB8_8interned5ValueNtNvNvMsp_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types5class14static_literalNtB1k_18StaticClassLiteral7try_mro1__23try_mro__Configuration_EEB1q_.exit: ; preds = %_RINvMs4_NtCs45bxiIjzMqg_5salsa5tableNtB6_5Table4pageINtNtB8_8interned5ValueNtNvNvMsp_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types5class14static_literalNtB1l_18StaticClassLiteral7try_mro1__23try_mro__Configuration_EEB1r_.exit.i
   %i.p = load ptr, ptr %i.h, align 8, !nonnull !110, !noundef !110
-  %i.q = getelementptr inbounds nuw [72 x i8], ptr %i.p, i64 %i.e ; 3 uses
+  %i.q = getelementptr inbounds nuw [72 x i8], ptr %i.p, i64 %i.e ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 32
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13037)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13038)
-  %4 = load <2 x i32>, ptr %i.r, align 4, !alias.scope !13038
-  store <2 x i32> %4, ptr %0, align 4, !alias.scope !13037
   %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 40
-  %.val2.i = load i32, ptr %i.s, align 4, !alias.scope !13038, !noundef !110 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.q, i64 44
-  %.val3.i = load i32, ptr %5, align 4, !alias.scope !13038
-  %.not.i.i = icmp eq i32 %.val2.i, 0
-  %spec.select.i.i = select i1 %.not.i.i, i32 undef, i32 %.val3.i
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %.val2.i, ptr %6, align 4, !alias.scope !13037
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %spec.select.i.i, ptr %7, align 4, !alias.scope !13037
+  %4 = load <4 x i32>, ptr %i.r, align 4, !alias.scope !13038
+  %.val3.i = load i32, ptr %i.s, align 4, !alias.scope !13038, !noundef !110
+  %.not.i.i = icmp eq i32 %.val3.i, 0
+  %5 = insertelement <4 x i1> <i1 false, i1 false, i1 false, i1 poison>, i1 %.not.i.i, i64 3
+  %6 = select <4 x i1> %5, <4 x i32> <i32 poison, i32 poison, i32 poison, i32 undef>, <4 x i32> %4
+  store <4 x i32> %6, ptr %0, align 4, !alias.scope !13037
   ret void
 }
 

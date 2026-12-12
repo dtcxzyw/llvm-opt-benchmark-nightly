@@ -158,63 +158,61 @@ declare noundef i32 @_ZNK6QColor4blueEv(ptr noundef align 4 dereferenceable_or_n
 ; Function Attrs: mustprogress nounwind null_pointer_is_valid sspstrong uwtable
 define noundef i32 @_ZN10ColorUtils10alphaBlendERK6QColorS2_d(ptr noundef align 4 dereferenceable(14) %0, ptr noundef align 4 dereferenceable(14) %1, double noundef %2) local_unnamed_addr #4 align 2 {
 bb.a:
-  %3 = alloca %class.QColor, align 4              ; 9 uses
+  %3 = alloca %class.QColor, align 4              ; 6 uses
   %i.a = fcmp ogt double %2, 1.000000e+00
   %i.b = select i1 %i.a, double 1.000000e+00, double %2 ; 2 uses
   %i.c = fcmp ogt double %i.b, 0.000000e+00
-  %.sroa.speculated = select i1 %i.c, double %i.b, double 0.000000e+00 ; 4 uses
+  %.sroa.speculated = select i1 %i.c, double %i.b, double 0.000000e+00 ; 3 uses
   %i.d = tail call noundef i32 @_ZNK6QColor3redEv(ptr noundef align 4 dereferenceable_or_null(14) %0) #10
   %i.e = sitofp i32 %i.d to double
   %i.f = fmul nnan double %.sroa.speculated, %i.e
   %i.g = fptosi double %i.f to i32
   %i.h = tail call noundef i32 @_ZNK6QColor5greenEv(ptr noundef align 4 dereferenceable_or_null(14) %0) #10
-  %4 = sitofp i32 %i.h to double
-  %5 = fmul nnan double %.sroa.speculated, %4
-  %6 = fptosi double %5 to i32
-  %7 = tail call noundef i32 @_ZNK6QColor4blueEv(ptr noundef align 4 dereferenceable_or_null(14) %0) #10
-  %8 = sitofp i32 %7 to double
-  %i.i = fmul nnan double %.sroa.speculated, %8
+  %4 = tail call noundef i32 @_ZNK6QColor4blueEv(ptr noundef align 4 dereferenceable_or_null(14) %0) #10
+  %5 = tail call noundef i32 @_ZNK6QColor3redEv(ptr noundef align 4 dereferenceable_or_null(14) %1) #10
+  %6 = sitofp i32 %5 to double
+  %7 = fsub double 1.000000e+00, %.sroa.speculated ; 2 uses
+  %i.i = fmul double %7, %6
   %i.j = fptosi double %i.i to i32
-  %i.k = tail call noundef i32 @_ZNK6QColor3redEv(ptr noundef align 4 dereferenceable_or_null(14) %1) #10
-  %9 = sitofp i32 %i.k to double
-  %10 = fsub double 1.000000e+00, %.sroa.speculated ; 3 uses
-  %11 = fmul double %10, %9
-  %12 = fptosi double %11 to i32
-  %13 = tail call noundef i32 @_ZNK6QColor5greenEv(ptr noundef align 4 dereferenceable_or_null(14) %1) #10
-  %14 = sitofp i32 %13 to double
-  %15 = fmul double %10, %14
-  %16 = fptosi double %15 to i32
-  %17 = tail call noundef i32 @_ZNK6QColor4blueEv(ptr noundef align 4 dereferenceable_or_null(14) %1) #10
-  %18 = sitofp i32 %17 to double
-  %19 = fmul double %10, %18
-  %20 = fptosi double %19 to i32
+  %i.k = tail call noundef i32 @_ZNK6QColor5greenEv(ptr noundef align 4 dereferenceable_or_null(14) %1) #10
+  %8 = tail call noundef i32 @_ZNK6QColor4blueEv(ptr noundef align 4 dereferenceable_or_null(14) %1) #10
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #10
-  %21 = add i32 %12, %i.g                         ; 2 uses
-  %22 = add i32 %16, %6                           ; 2 uses
-  %23 = add i32 %20, %i.j                         ; 2 uses
-  %24 = or i32 %22, %21
-  %25 = or i32 %24, %23
-  %26 = icmp ult i32 %25, 256                     ; 5 uses
-  %27 = zext i1 %26 to i32
-  store i32 %27, ptr %3, align 4
-  %28 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %29 = sext i1 %26 to i16
-  %30 = trunc i32 %21 to i16
-  %31 = mul i16 %30, 257
-  %32 = select i1 %26, i16 %31, i16 0
-  %33 = trunc i32 %22 to i16
-  %34 = mul i16 %33, 257
-  %35 = select i1 %26, i16 %34, i16 0
-  %36 = trunc i32 %23 to i16
-  %37 = mul i16 %36, 257
-  %38 = select i1 %26, i16 %37, i16 0
-  store i16 %29, ptr %28, align 4
-  %39 = getelementptr inbounds nuw i8, ptr %3, i64 6
-  store i16 %32, ptr %39, align 2
-  %40 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i16 %35, ptr %40, align 4
-  %41 = getelementptr inbounds nuw i8, ptr %3, i64 10
-  store i16 %38, ptr %41, align 2
+  %9 = add i32 %i.j, %i.g                         ; 2 uses
+  %10 = getelementptr inbounds nuw i8, ptr %3, i64 4
+  %11 = trunc i32 %9 to i16
+  %12 = insertelement <2 x i32> poison, i32 %i.h, i64 0
+  %13 = insertelement <2 x i32> %12, i32 %4, i64 1
+  %14 = sitofp <2 x i32> %13 to <2 x double>
+  %15 = insertelement <2 x double> poison, double %.sroa.speculated, i64 0
+  %16 = shufflevector <2 x double> %15, <2 x double> poison, <2 x i32> zeroinitializer
+  %17 = fmul nnan <2 x double> %16, %14
+  %18 = fptosi <2 x double> %17 to <2 x i32>
+  %19 = insertelement <2 x i32> poison, i32 %i.k, i64 0
+  %20 = insertelement <2 x i32> %19, i32 %8, i64 1
+  %21 = sitofp <2 x i32> %20 to <2 x double>
+  %22 = insertelement <2 x double> poison, double %7, i64 0
+  %23 = shufflevector <2 x double> %22, <2 x double> poison, <2 x i32> zeroinitializer
+  %24 = fmul <2 x double> %23, %21
+  %25 = fptosi <2 x double> %24 to <2 x i32>
+  %26 = add <2 x i32> %25, %18                    ; 3 uses
+  %27 = extractelement <2 x i32> %26, i64 0
+  %28 = trunc <2 x i32> %26 to <2 x i16>
+  %29 = extractelement <2 x i32> %26, i64 1
+  %30 = or i32 %27, %29
+  %31 = or i32 %30, %9
+  %32 = icmp ult i32 %31, 256                     ; 3 uses
+  %33 = zext i1 %32 to i32
+  store i32 %33, ptr %3, align 4
+  %34 = sext i1 %32 to i16
+  %35 = insertelement <4 x i16> poison, i16 %34, i64 0
+  %36 = insertelement <4 x i16> %35, i16 %11, i64 1
+  %37 = shufflevector <2 x i16> %28, <2 x i16> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %38 = shufflevector <4 x i16> %36, <4 x i16> %37, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %39 = mul <4 x i16> %38, <i16 1, i16 257, i16 257, i16 257>
+  %40 = insertelement <4 x i1> <i1 true, i1 poison, i1 poison, i1 poison>, i1 %32, i64 1
+  %41 = shufflevector <4 x i1> %40, <4 x i1> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 1>
+  %42 = select <4 x i1> %41, <4 x i16> %39, <4 x i16> <i16 poison, i16 0, i16 0, i16 0>
+  store <4 x i16> %42, ptr %10, align 4
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 12
   store i16 0, ptr %i.l, align 4
   %i.m = call noundef i32 @_ZNK6QColor3rgbEv(ptr noundef nonnull align 4 dereferenceable_or_null(14) %3) #10

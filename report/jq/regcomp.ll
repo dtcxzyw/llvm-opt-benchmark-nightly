@@ -205,17 +205,12 @@ bb.k:                                             ; preds = %._crit_edge, %bb.j
   store i32 %.04153, ptr %i.d, align 4, !tbaa !65
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.val = load i32, ptr %i.at, align 4, !tbaa !55
-  %3 = getelementptr i8, ptr %1, i64 12
-  %.val49 = load i32, ptr %3, align 4, !tbaa !54
-  %4 = load i32, ptr %i.as, align 4, !tbaa !55
-  %5 = and i32 %4, %.val
-  store i32 %5, ptr %i.as, align 4, !tbaa !55
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
-  %7 = load i32, ptr %6, align 4, !tbaa !54
-  %8 = and i32 %7, %.val49
-  %spec.store.select = select i1 %.not46, i32 0, i32 %8
-  store i32 %spec.store.select, ptr %6, align 4, !tbaa !54
+  %3 = load <2 x i32>, ptr %i.at, align 4, !tbaa !15
+  %4 = load <2 x i32>, ptr %i.as, align 4, !tbaa !15
+  %5 = and <2 x i32> %4, %3
+  %6 = insertelement <2 x i1> <i1 false, i1 poison>, i1 %.not46, i64 1
+  %7 = select <2 x i1> %6, <2 x i32> <i32 poison, i32 0>, <2 x i32> %5
+  store <2 x i32> %7, ptr %i.as, align 4, !tbaa !15
   br label %bb.l
 
 .sink.split:                                      ; preds = %mml_is_equal.exit, %bb.c, %bb.a, %bb.b

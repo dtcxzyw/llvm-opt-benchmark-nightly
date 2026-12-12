@@ -202,15 +202,21 @@ bb.ao:                                            ; preds = %bb.an, %bb.am
 rb_integer_type_p.exit.thread96:                  ; preds = %bb.al, %bb.ak, %bb.aj, %bb.ai, %rb_integer_type_p.exit91, %rb_integer_type_p.exit89, %rb_integer_type_p.exit87, %rb_integer_type_p.exit
   %i.dr = tail call double @rb_num2dbl(i64 noundef %1) #16
   %i.ds = tail call double @rb_num2dbl(i64 noundef %2) #16
-  %6 = fdiv double %i.dr, %i.ds
   %i.dt = tail call double @rb_num2dbl(i64 noundef %3) #16
   %i.du = tail call double @rb_num2dbl(i64 noundef %4) #16
-  %7 = fdiv double %i.dt, %i.du                   ; 2 uses
-  %8 = icmp eq i32 %5, 43
-  %i.dv = fneg double %7
-  %.p = select i1 %8, double %7, double %i.dv
-  %9 = fadd double %6, %.p                        ; 2 uses
-  %i.dw = bitcast double %9 to i64                ; 5 uses
+  %6 = icmp eq i32 %5, 43
+  %7 = insertelement <2 x double> poison, double %i.dt, i64 0
+  %8 = insertelement <2 x double> %7, double %i.dr, i64 1
+  %9 = insertelement <2 x double> poison, double %i.du, i64 0
+  %10 = insertelement <2 x double> %9, double %i.ds, i64 1
+  %11 = fdiv <2 x double> %8, %10                 ; 2 uses
+  %12 = extractelement <2 x double> %11, i64 0
+  %i.dv = fneg double %12
+  %13 = insertelement <2 x i1> <i1 poison, i1 true>, i1 %6, i64 0
+  %14 = insertelement <2 x double> poison, double %i.dv, i64 0
+  %15 = select <2 x i1> %13, <2 x double> %11, <2 x double> %14
+  %16 = tail call reassoc double @llvm.vector.reduce.fadd.v2f64(double -0.000000e+00, <2 x double> %15) ; 2 uses
+  %i.dw = bitcast double %16 to i64               ; 5 uses
   %cond.i = icmp eq i64 %i.dw, 3458764513820540928
   br i1 %cond.i, label %bb.as, label %bb.ap
 
@@ -233,7 +239,7 @@ bb.ar:                                            ; preds = %bb.ap
   br i1 %i.ef, label %rb_float_new_inline.exit, label %bb.as
 
 bb.as:                                            ; preds = %bb.ar, %rb_integer_type_p.exit.thread96
-  %i.eg = tail call i64 @rb_float_new_in_heap(double noundef %9) #16
+  %i.eg = tail call i64 @rb_float_new_in_heap(double noundef %16) #16
   br label %rb_float_new_inline.exit
 
 bb.at:                                            ; preds = %bb.ao, %bb.ah
@@ -635,6 +641,9 @@ declare i64 @llvm.umin.i64(i64, i64) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #12
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare double @llvm.vector.reduce.fadd.v2f64(double, <2 x double>) #12
 
 attributes #0 = { nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { inlinehint nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

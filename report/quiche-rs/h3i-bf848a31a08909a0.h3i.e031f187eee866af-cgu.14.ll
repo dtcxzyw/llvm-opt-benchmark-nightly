@@ -204,8 +204,8 @@ bb.a:
   %i.q = insertelement <4 x i16> <i16 poison, i16 poison, i16 0, i16 0>, i16 %i.b, i64 0, !dbg !10012
   %i.r = insertelement <4 x i16> %i.q, i16 %i.c, i64 1, !dbg !10012 ; 2 uses
   %i.s = insertelement <4 x i64> <i64 poison, i64 8317987319222330741, i64 7816392313619706465, i64 7237128888997146477>, i64 %i.n, i64 0, !dbg !10012
-  %i.t = insertelement <4 x i64> <i64 8387220255154660723, i64 poison, i64 poison, i64 poison>, i64 %i.n, i64 1, !dbg !10012
-  %1 = shufflevector <4 x i64> %i.t, <4 x i64> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 1>, !dbg !10012
+  %i.t = insertelement <4 x i64> <i64 poison, i64 8387220255154660723, i64 poison, i64 poison>, i64 %i.n, i64 0, !dbg !10012
+  %1 = shufflevector <4 x i64> %i.t, <4 x i64> poison, <4 x i32> <i32 1, i32 0, i32 0, i32 0>, !dbg !10012
   switch i64 %i.n, label %bb.b [
     i64 0, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs8Nb2mar7w9E_7inquire2ui14frame_renderer11RenderStateECsjfnSKV9Rz3v_3h3i.exit
     i64 1, label %bb.c

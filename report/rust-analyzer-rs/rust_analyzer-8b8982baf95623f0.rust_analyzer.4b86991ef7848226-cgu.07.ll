@@ -205,16 +205,11 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 4 uses
   %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [8 x i8], align 8                 ; 4 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 68
-  %3 = load i32, ptr %2, align 4, !noundef !144
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.e = load <2 x i32>, ptr %i.d, align 8
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %4 = load i32, ptr %i.f, align 8, !range !154, !noundef !144 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 60
-  %6 = load i32, ptr %5, align 4
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %i.g = load i32, ptr %7, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
+  %2 = load <4 x i32>, ptr %i.f, align 8
+  %i.g = load i32, ptr %i.f, align 8, !range !154, !noundef !144
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.i = tail call noundef nonnull ptr @_RNvXs4_NtCs39E2wp1vf7X_6intern6symbolNtB5_6SymbolNtNtCshzWfHUSfYae_4core5clone5Clone5clone(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.h) ; 2 uses
@@ -283,19 +278,14 @@ bb.l:                                             ; preds = %bb.h
 
 bb.m:                                             ; preds = %bb.l, %bb.h
   %.sroa.02.0 = phi ptr [ null, %bb.h ], [ %i.t, %bb.l ]
-  %i.u = trunc nuw i32 %4 to i1                   ; 2 uses
-  %.sroa.5.0 = select i1 %i.u, i32 %6, i32 undef
-  %.sroa.6.0 = select i1 %i.u, i32 %i.g, i32 undef
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 68
-  store i32 %3, ptr %8, align 4
+  %i.u = trunc nuw i32 %i.g to i1
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 32
   store <2 x i32> %i.e, ptr %i.v, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i32 %4, ptr %i.w, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 60
-  store i32 %.sroa.5.0, ptr %.sroa.5.0..sroa_idx, align 4
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store i32 %.sroa.6.0, ptr %.sroa.6.0..sroa_idx, align 8
+  %3 = insertelement <4 x i1> <i1 true, i1 poison, i1 poison, i1 true>, i1 %i.u, i64 1
+  %4 = shufflevector <4 x i1> %3, <4 x i1> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 3>
+  %5 = select <4 x i1> %4, <4 x i32> %2, <4 x i32> <i32 poison, i32 undef, i32 undef, i32 poison>
+  store <4 x i32> %5, ptr %i.w, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.i, ptr %i.x, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 72

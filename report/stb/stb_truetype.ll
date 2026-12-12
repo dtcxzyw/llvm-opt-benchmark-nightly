@@ -204,32 +204,36 @@ stbtt__oversample_shift.exit:                     ; preds = %bb.d, %bb.c
   %i.bo = load <2 x i8>, ptr %i.bn, align 8, !tbaa !37 ; 4 uses
   %i.bp = zext <2 x i8> %i.bo to <2 x i32>
   store <2 x i32> %i.bp, ptr %i.c, align 4, !tbaa !39
+  %6 = uitofp <2 x i8> %i.bo to <2 x float>       ; 2 uses
+  %7 = shufflevector <2 x i8> %i.bo, <2 x i8> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 0>
+  %8 = insertelement <4 x i8> %7, i8 1, i64 2
+  %9 = icmp eq <4 x i8> %8, zeroinitializer
+  %10 = zext <2 x i8> %i.bo to <2 x i16>
+  %11 = sub nsw <2 x i16> splat (i16 1), %10
+  %12 = shufflevector <2 x float> %6, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %13 = shufflevector <4 x float> %12, <4 x float> <float poison, float poison, float 1.000000e+00, float poison>, <4 x i32> <i32 0, i32 1, i32 6, i32 0>
+  %14 = fmul nnan <4 x float> %13, <float 2.000000e+00, float 2.000000e+00, float 1.000000e+00, float 2.000000e+00>
+  %15 = shufflevector <2 x i16> %11, <2 x i16> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %16 = sitofp <4 x i16> %15 to <4 x float>
+  %17 = shufflevector <4 x float> %16, <4 x float> <float poison, float poison, float -0.000000e+00, float poison>, <4 x i32> <i32 0, i32 1, i32 6, i32 0>
+  %18 = fdiv <4 x float> %17, %14
+  %19 = select <4 x i1> %9, <4 x float> <float 0.000000e+00, float 0.000000e+00, float poison, float 0.000000e+00>, <4 x float> %18 ; 2 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %i.v, i64 16 ; 2 uses
   %i.br = load i32, ptr %i.bq, align 8, !tbaa !144
   %i.bs = icmp sgt i32 %i.br, 0
   br i1 %i.bs, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %stbtt__oversample_shift.exit
-  %6 = icmp eq <2 x i8> %i.bo, zeroinitializer
-  %7 = zext <2 x i8> %i.bo to <2 x i16>
-  %8 = sub nsw <2 x i16> splat (i16 1), %7
-  %9 = sitofp <2 x i16> %8 to <2 x float>
-  %10 = uitofp <2 x i8> %i.bo to <2 x float>      ; 2 uses
-  %11 = fmul nnan <2 x float> %10, splat (float 2.000000e+00)
-  %12 = fdiv <2 x float> %9, %11
-  %13 = select <2 x i1> %6, <2 x float> zeroinitializer, <2 x float> %12 ; 2 uses
-  %i.bt = fdiv <2 x float> splat (float 1.000000e+00), %10 ; 2 uses
+  %i.bt = fdiv <2 x float> splat (float 1.000000e+00), %6 ; 2 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %i.v, i64 24 ; 2 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %i.v, i64 8
   %i.bw = getelementptr inbounds nuw i8, ptr %i.v, i64 4
   %i.bx = sext i32 %.0142226 to i64
-  %14 = shufflevector <2 x float> %13, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %i.by = extractelement <2 x float> %13, i64 1
+  %i.by = extractelement <4 x float> %19, i64 1
   %i.bz = shufflevector <2 x float> %i.bt, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.ca = extractelement <2 x float> %i.bt, i64 1
   %i.cb = insertelement <2 x float> poison, float %i.bm, i64 0
   %i.cc = shufflevector <2 x float> %i.cb, <2 x float> poison, <2 x i32> zeroinitializer
-  %15 = shufflevector <4 x float> %14, <4 x float> <float poison, float poison, float -0.000000e+00, float poison>, <4 x i32> <i32 0, i32 1, i32 6, i32 0>
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph, %.thread198
@@ -632,7 +636,7 @@ bb.x:                                             ; preds = %stbtt__v_prefilter.
   %i.vg = insertelement <4 x float> %i.vf, float %i.vc, i64 3
   %i.vh = insertelement <4 x float> %i.bz, float %i.uy, i64 2
   %i.vi = shufflevector <4 x float> %i.vh, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0>
-  %i.vj = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.vg, <4 x float> %i.vi, <4 x float> %15)
+  %i.vj = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.vg, <4 x float> %i.vi, <4 x float> %19)
   store <4 x float> %i.vj, ptr %i.uz, align 4, !tbaa !80
   %i.vk = extractelement <2 x i32> %i.hk, i64 1
   %i.vl = add nsw i32 %i.ul, %i.vk

@@ -8,7 +8,6 @@ define void @dlas2_(ptr nofree noundef readonly captures(none) %0, ptr nofree no
 bb.a:
   %i.a = load double, ptr %0, align 8, !tbaa !9   ; 3 uses
   %i.b = load double, ptr %1, align 8, !tbaa !9   ; 3 uses
-  %5 = fneg double %i.b
   %i.c = load double, ptr %2, align 8, !tbaa !9   ; 3 uses
   %i.d = fcmp ult double %i.a, 0.000000e+00
   %i.e = fneg double %i.a
@@ -17,6 +16,7 @@ bb.a:
   %i.h = fneg double %i.c
   %i.i = select i1 %i.g, double %i.h, double %i.c ; 4 uses
   %i.j = fcmp ult double %i.b, 0.000000e+00
+  %5 = fneg double %i.b
   %i.k = select i1 %i.j, double %5, double %i.b   ; 11 uses
   %i.l = fcmp ole double %i.f, %i.i
   %i.m = select i1 %i.l, double %i.f, double %i.i ; 8 uses

@@ -205,43 +205,21 @@ bb.b:                                             ; preds = %.lr.ph, %bb.d
   %.in = phi i64 [ %1, %.lr.ph ], [ %i.d, %bb.d ]
   %i.d = add i64 %.in, -1                         ; 2 uses
   %i.e = invoke noalias noundef nonnull dereferenceable(16) ptr @_Znam(i64 noundef 16) #28
-          to label %.noexc unwind label %bb.e     ; 9 uses
+          to label %.noexc unwind label %bb.e     ; 4 uses
 
 .noexc:                                           ; preds = %bb.b
   %i.f = load i8, ptr @_ZN5boost9container4test27default_init_allocator_baseILi0EE11s_ascendingE, align 1, !tbaa !163, !range !220, !noundef !127
-  %i.g = trunc nuw i8 %i.f to i1                  ; 6 uses
-  %_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE.promoted20.i = load i8, ptr @_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE, align 1 ; 7 uses
-  store i8 %_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE.promoted20.i, ptr %i.e, align 1, !tbaa !100
-  %4 = getelementptr inbounds nuw i8, ptr %i.e, i64 1
-  %5 = getelementptr inbounds nuw i8, ptr %i.e, i64 9
-  %.52 = select i1 %i.g, i8 13, i8 -13
-  %.53 = select i1 %i.g, i8 14, i8 -14
-  %.54 = select i1 %i.g, i8 15, i8 -15
+  %i.g = trunc nuw i8 %i.f to i1                  ; 2 uses
   %.55 = select i1 %i.g, i8 16, i8 -16
-  %6 = insertelement <8 x i1> poison, i1 %i.g, i64 0
-  %7 = shufflevector <8 x i1> %6, <8 x i1> poison, <8 x i32> zeroinitializer
-  %8 = select <8 x i1> %7, <8 x i8> <i8 1, i8 2, i8 3, i8 4, i8 5, i8 6, i8 7, i8 8>, <8 x i8> <i8 -1, i8 -2, i8 -3, i8 -4, i8 -5, i8 -6, i8 -7, i8 -8>
-  %9 = insertelement <8 x i8> poison, i8 %_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE.promoted20.i, i64 0
-  %10 = shufflevector <8 x i8> %9, <8 x i8> poison, <8 x i32> zeroinitializer
-  %11 = add <8 x i8> %10, %8
-  store <8 x i8> %11, ptr %4, align 1, !tbaa !100
-  %12 = add i8 %_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE.promoted20.i, %.52
-  %13 = insertelement <4 x i1> poison, i1 %i.g, i64 0
-  %14 = shufflevector <4 x i1> %13, <4 x i1> poison, <4 x i32> zeroinitializer
-  %15 = select <4 x i1> %14, <4 x i8> <i8 9, i8 10, i8 11, i8 12>, <4 x i8> <i8 -9, i8 -10, i8 -11, i8 -12>
-  %16 = insertelement <4 x i8> poison, i8 %_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE.promoted20.i, i64 0
-  %17 = shufflevector <4 x i8> %16, <4 x i8> poison, <4 x i32> zeroinitializer
-  %18 = add <4 x i8> %17, %15
-  store <4 x i8> %18, ptr %5, align 1, !tbaa !100
-  %19 = add i8 %_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE.promoted20.i, %.53
-  %20 = getelementptr inbounds nuw i8, ptr %i.e, i64 13
-  store i8 %12, ptr %20, align 1, !tbaa !100
-  %21 = add i8 %_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE.promoted20.i, %.54
-  %22 = getelementptr inbounds nuw i8, ptr %i.e, i64 14
-  store i8 %19, ptr %22, align 1, !tbaa !100
+  %_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE.promoted20.i = load i8, ptr @_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE, align 1 ; 2 uses
+  %4 = insertelement <16 x i1> <i1 true, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison, i1 poison>, i1 %i.g, i64 1
+  %5 = shufflevector <16 x i1> %4, <16 x i1> poison, <16 x i32> <i32 0, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1, i32 1>
+  %6 = select <16 x i1> %5, <16 x i8> <i8 0, i8 1, i8 2, i8 3, i8 4, i8 5, i8 6, i8 7, i8 8, i8 9, i8 10, i8 11, i8 12, i8 13, i8 14, i8 15>, <16 x i8> <i8 poison, i8 -1, i8 -2, i8 -3, i8 -4, i8 -5, i8 -6, i8 -7, i8 -8, i8 -9, i8 -10, i8 -11, i8 -12, i8 -13, i8 -14, i8 -15>
+  %7 = insertelement <16 x i8> poison, i8 %_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE.promoted20.i, i64 0
+  %8 = shufflevector <16 x i8> %7, <16 x i8> poison, <16 x i32> zeroinitializer
+  %9 = add <16 x i8> %8, %6
   %i.h = add i8 %_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE.promoted20.i, %.55
-  %23 = getelementptr inbounds nuw i8, ptr %i.e, i64 15
-  store i8 %21, ptr %23, align 1, !tbaa !100
+  store <16 x i8> %9, ptr %i.e, align 1, !tbaa !100
   store i8 %i.h, ptr @_ZN5boost9container4test27default_init_allocator_baseILi0EE9s_patternE, align 1, !tbaa !100
   %i.i = load ptr, ptr %i.b, align 8, !tbaa !119  ; 2 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.i, null

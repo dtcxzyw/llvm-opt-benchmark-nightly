@@ -202,6 +202,7 @@ bb.e:                                             ; preds = %bb.c
   tail call void @llvm.assume(i1 %.not.i)
   %i.br = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 11 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 11 uses
+  %7 = insertelement <2 x i1> <i1 false, i1 poison>, i1 %switch114, i64 1
   br label %bb.f
 
 .preheader.i:                                     ; preds = %_ZNSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE9push_backEOS1_.exit.i
@@ -213,29 +214,25 @@ bb.f:                                             ; preds = %_ZNSt6vectorIN16Ope
   %i.bv = phi ptr [ null, %.lr.ph.i ], [ %i.gi, %_ZNSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE9push_backEOS1_.exit.i ] ; 7 uses
   %i.bw = phi ptr [ null, %.lr.ph.i ], [ %.pre.i, %_ZNSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE9push_backEOS1_.exit.i ] ; 24 uses
   %i.bx = phi ptr [ null, %.lr.ph.i ], [ %i.gj, %_ZNSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE9push_backEOS1_.exit.i ] ; 5 uses
-  %i.by = phi ptr [ null, %.lr.ph.i ], [ %i.gk, %_ZNSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE9push_backEOS1_.exit.i ] ; 11 uses
+  %i.by = phi ptr [ null, %.lr.ph.i ], [ %i.gk, %_ZNSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE9push_backEOS1_.exit.i ] ; 10 uses
   %i.bz = phi i64 [ 0, %.lr.ph.i ], [ %i.gm, %_ZNSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE9push_backEOS1_.exit.i ]
   %.095166.i = phi i32 [ 0, %.lr.ph.i ], [ %i.gl, %_ZNSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE9push_backEOS1_.exit.i ]
   %i.ca = load ptr, ptr %i.b, align 8, !tbaa !30
   %i.cb = getelementptr inbounds nuw [8 x i8], ptr %i.ca, i64 %i.bz
-  %i.cc = load <2 x float>, ptr %i.cb, align 4, !tbaa !40 ; 4 uses
-  %7 = extractelement <2 x float> %i.cc, i64 1    ; 4 uses
-  %i.cd = extractelement <2 x float> %i.cc, i64 0 ; 4 uses
+  %i.cc = load <2 x float>, ptr %i.cb, align 4, !tbaa !40 ; 6 uses
+  %i.cd = extractelement <2 x float> %i.cc, i64 0 ; 3 uses
   %i.ce = fcmp olt float %i.cd, 0.000000e+00
   %or.cond.i = select i1 %switch, i1 %i.ce, i1 false
   br i1 %or.cond.i, label %bb.g, label %bb.k
 
 bb.g:                                             ; preds = %bb.f
-  %8 = fadd float %i.cd, 1.000000e+00             ; 2 uses
-  %9 = fadd float %7, 1.000000e+00
-  %10 = select i1 %switch114, float %7, float %9  ; 2 uses
+  %8 = fadd <2 x float> %i.cc, splat (float 1.000000e+00)
+  %9 = select <2 x i1> %7, <2 x float> %i.cc, <2 x float> %8 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.by, %i.bu
   br i1 %.not.i.i.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  store float %8, ptr %i.by, align 4, !tbaa !40
-  %.sroa_idx154.i = getelementptr inbounds nuw i8, ptr %i.by, i64 4
-  store float %10, ptr %.sroa_idx154.i, align 4, !tbaa !40
+  store <2 x float> %9, ptr %i.by, align 4, !tbaa !40
   %i.cf = getelementptr inbounds nuw i8, ptr %i.by, i64 8 ; 2 uses
   store ptr %i.cf, ptr %i.br, align 8, !tbaa !32
   br label %_ZNSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE9push_backEOS1_.exit.i
@@ -261,10 +258,8 @@ _ZNKSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE12_M_check_lenEmP
           to label %.noexc116 unwind label %.loopexit.split-lp343.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 9 uses
 
 .noexc116:                                        ; preds = %_ZNKSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE12_M_check_lenEmPKc.exit.i.i.i.i
-  %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 %i.ci ; 2 uses
-  store float %8, ptr %i.cr, align 4, !tbaa !40
-  %.sroa_idx156.i = getelementptr inbounds nuw i8, ptr %i.cr, i64 4
-  store float %10, ptr %.sroa_idx156.i, align 4, !tbaa !40
+  %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 %i.ci
+  store <2 x float> %9, ptr %i.cr, align 4, !tbaa !40
   %.not10.i.i.i.i.i.i.i = icmp eq ptr %i.bw, %i.bu
   br i1 %.not10.i.i.i.i.i.i.i, label %_ZNSt6vectorIN16OpenColorIO_v2_519GradingControlPointESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.preheader
 
@@ -352,8 +347,9 @@ bb.k:                                             ; preds = %bb.f
 
 bb.l:                                             ; preds = %bb.k
   %i.do = fadd float %i.cd, -1.000000e+00         ; 2 uses
-  %i.dp = fadd float %7, -1.000000e+00
-  %i.dq = select i1 %switch114, float %7, float %i.dp ; 2 uses
+  %10 = extractelement <2 x float> %i.cc, i64 1   ; 2 uses
+  %i.dp = fadd float %10, -1.000000e+00
+  %i.dq = select i1 %switch114, float %10, float %i.dp ; 2 uses
   %.not.i.i104.i = icmp eq ptr %i.by, %i.bv
   br i1 %.not.i.i104.i, label %bb.n, label %bb.m
 
@@ -756,10 +752,10 @@ bb.da:                                            ; preds = %.lr.ph.i145
   %i.afc = fneg float %i.acr                      ; 2 uses
   %i.afd = fneg float %i.acm
   %.085.i.i = select i1 %i.afa, float %i.afd, float %i.acm ; 6 uses
-  %.084.i.i = select i1 %i.afa, float %i.afb, float %i.acp ; 4 uses
-  %.083.i.i = select i1 %i.afa, float %i.afc, float %i.acr ; 4 uses
   %11 = call float @llvm.fmuladd.f32(float %i.acg, float 5.000000e-01, float %i.acf) ; 3 uses
   %12 = fneg float %i.acg
+  %.084.i.i = select i1 %i.afa, float %i.afb, float %i.acp ; 4 uses
+  %.083.i.i = select i1 %i.afa, float %i.afc, float %i.acr ; 4 uses
   %i.afe = insertelement <2 x float> poison, float %12, i64 0
   %i.aff = insertelement <2 x float> %i.afe, float %i.acg, i64 1
   %i.afg = insertelement <2 x float> poison, float %i.ace, i64 0

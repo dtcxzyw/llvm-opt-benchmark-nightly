@@ -205,8 +205,8 @@ bb.i:                                             ; preds = %bb.h, %.lr.ph.i.i.i
   %i.cq = uitofp i32 %.1.i.i.i to float
   %i.cr = fmul nnan float %i.cq, f0x2F800000      ; 2 uses
   %i.cs = fcmp ogt float %i.cr, f0x3F7FFFFF
-  %.sroa.speculated.i.i.i21 = select i1 %i.cs, float f0x3F7FFFFF, float %i.cr
   %3 = uitofp i32 %.1.i12.i.i to float
+  %.sroa.speculated.i.i.i21 = select i1 %i.cs, float f0x3F7FFFFF, float %i.cr
   %i.ct = fmul nnan float %3, f0x2F800000
   br label %_ZZN4pbrt7Sampler10GetPixel2DEvENKUlT_E_clIPNS_12SobolSamplerEEEDaS1_.exit
 
@@ -235,11 +235,11 @@ _ZZN4pbrt7Sampler10GetPixel2DEvENKUlT_E_clIPNS_12SobolSamplerEEEDaS1_.exit: ; pr
   %.sroa.speculated.i29.i.i = phi float [ 0.000000e+00, %bb.g ], [ %.sroa.speculated.i.i.i21, %._crit_edge.loopexit.i15.i.i ]
   %.09.lcssa.i16.i.i = phi float [ 0.000000e+00, %bb.g ], [ %i.ct, %._crit_edge.loopexit.i15.i.i ] ; 2 uses
   %i.cz = fcmp ogt float %.09.lcssa.i16.i.i, f0x3F7FFFFF
-  %.sroa.speculated.i17.i.i = select i1 %i.cz, float f0x3F7FFFFF, float %.09.lcssa.i16.i.i
   %i.da = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.db = load i32, ptr %i.da, align 4, !tbaa !646
   %i.dc = sitofp i32 %i.db to float
   %i.dd = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %.sroa.speculated.i17.i.i = select i1 %i.cz, float f0x3F7FFFFF, float %.09.lcssa.i16.i.i
   %i.de = insertelement <2 x float> poison, float %.sroa.speculated.i29.i.i, i64 0
   %i.df = insertelement <2 x float> %i.de, float %.sroa.speculated.i17.i.i, i64 1
   %i.dg = insertelement <2 x float> poison, float %i.dc, i64 0
@@ -642,37 +642,35 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.k
 
 bb.j:                                             ; preds = %bb.h
-  %i.ff = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.fg = getelementptr inbounds nuw i8, ptr %3, i64 24
-  %.sroa.0.4.vec.extract.i81 = extractelement <2 x float> %4, i64 1
-  %11 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %12 = load float, ptr %11, align 4, !tbaa !188
-  %13 = fsub float %.sroa.0.4.vec.extract.i81, %12
-  %14 = getelementptr inbounds nuw i8, ptr %3, i64 20
-  %15 = load float, ptr %14, align 4, !tbaa !188
-  %16 = fsub float %13, %15                       ; 2 uses
-  %17 = fcmp ogt float %16, 0.000000e+00
-  %.sroa.speculated.1.i = select i1 %17, float %16, float 0.000000e+00
-  %18 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %19 = load ptr, ptr %18, align 8, !tbaa !3437, !nonnull !135, !align !637 ; 2 uses
-  %20 = load <2 x float>, ptr %i.ff, align 8, !tbaa !188
-  %21 = fsub <2 x float> %5, %20
-  %22 = load <2 x float>, ptr %i.fg, align 8, !tbaa !188
-  %23 = fsub <2 x float> %21, %22                 ; 2 uses
-  %24 = fcmp ogt <2 x float> %23, zeroinitializer
-  %25 = select <2 x i1> %24, <2 x float> %23, <2 x float> zeroinitializer
+  %11 = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %i.ff = getelementptr inbounds nuw i8, ptr %3, i64 4
+  %i.fg = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %12 = load ptr, ptr %i.fg, align 8, !tbaa !3437, !nonnull !135, !align !637 ; 2 uses
+  %13 = load <2 x float>, ptr %11, align 8, !tbaa !188
+  %14 = call <5 x float> @llvm.masked.load.v5f32.p0(ptr nonnull align 4 %i.ff, <5 x i1> <i1 true, i1 true, i1 true, i1 false, i1 true>, <5 x float> poison), !tbaa !188 ; 2 uses
+  %15 = shufflevector <2 x float> %4, <2 x float> %5, <4 x i32> <i32 poison, i32 1, i32 2, i32 3>
+  %16 = shufflevector <5 x float> %14, <5 x float> poison, <4 x i32> <i32 poison, i32 0, i32 1, i32 2>
+  %17 = fsub <4 x float> %15, %16
+  %18 = shufflevector <2 x float> %13, <2 x float> poison, <5 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison>
+  %19 = shufflevector <5 x float> %14, <5 x float> %18, <4 x i32> <i32 poison, i32 4, i32 5, i32 6>
+  %20 = fsub <4 x float> %17, %19                 ; 3 uses
+  %21 = shufflevector <4 x float> %20, <4 x float> poison, <2 x i32> <i32 2, i32 3>
+  %22 = fcmp ogt <2 x float> %21, zeroinitializer
+  %23 = extractelement <4 x float> %20, i64 1
+  %24 = fcmp ogt float %23, 0.000000e+00
+  %25 = insertelement <4 x i1> <i1 false, i1 poison, i1 poison, i1 poison>, i1 %24, i64 1
+  %26 = shufflevector <2 x i1> %22, <2 x i1> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %27 = shufflevector <4 x i1> %25, <4 x i1> %26, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %28 = select <4 x i1> %27, <4 x float> %20, <4 x float> <float 1.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>
   %i.fh = shufflevector <2 x float> %6, <2 x float> %7, <4 x i32> <i32 poison, i32 1, i32 2, i32 3>
   %i.fi = insertelement <4 x float> poison, float %i.fa, i64 0
-  %26 = insertelement <4 x float> %i.fh, float %i.fa, i64 0
-  %i.fj = insertelement <4 x float> <float 1.000000e+00, float poison, float poison, float poison>, float %.sroa.speculated.1.i, i64 1
-  %27 = shufflevector <2 x float> %25, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %28 = shufflevector <4 x float> %i.fj, <4 x float> %27, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  %i.fk = fmul <4 x float> %26, %28
+  %i.fj = insertelement <4 x float> %i.fh, float %i.fa, i64 0
+  %i.fk = fmul <4 x float> %i.fj, %28
   %i.fl = shufflevector <4 x float> %i.fi, <4 x float> poison, <4 x i32> zeroinitializer
   %i.fm = fdiv <4 x float> %i.fk, %i.fl
-  %i.fn = load <4 x float>, ptr %19, align 4, !tbaa !188
+  %i.fn = load <4 x float>, ptr %12, align 4, !tbaa !188
   %i.fo = fmul <4 x float> %i.fn, %i.fm           ; 2 uses
-  store <4 x float> %i.fo, ptr %19, align 4, !tbaa !188
+  store <4 x float> %i.fo, ptr %12, align 4, !tbaa !188
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i

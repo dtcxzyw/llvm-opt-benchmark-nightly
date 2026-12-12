@@ -202,22 +202,12 @@ bb.a:
   store i8 %i.d, ptr %i.a, align 1, !tbaa !21
   call void @_ZN4cvc58internal13symfpuLiteral6traits12preconditionERKb(ptr noundef nonnull align 1 dereferenceable(1) %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #18
-  %3 = load i8, ptr %2, align 8, !tbaa !25, !range !28, !noundef !29 ; 2 uses
-  store i8 %3, ptr %0, align 8, !tbaa !25
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 1
-  %6 = load i8, ptr %5, align 1, !tbaa !26, !range !28, !noundef !29
-  store i8 %6, ptr %4, align 1, !tbaa !26
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 2
-  %8 = getelementptr inbounds nuw i8, ptr %2, i64 2
-  %i.e = load i8, ptr %8, align 2, !tbaa !27, !range !28, !noundef !29
-  store i8 %i.e, ptr %7, align 2, !tbaa !27
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 3
-  %10 = getelementptr inbounds nuw i8, ptr %2, i64 3
-  %i.f = trunc nuw i8 %3 to i1
-  %.val.i.i = load i8, ptr %10, align 1, !range !28
-  %11 = select i1 %i.f, i8 %.val.i.i, i8 0
-  store i8 %11, ptr %9, align 1, !tbaa !30
+  %3 = load <4 x i8>, ptr %2, align 8
+  %i.e = load i8, ptr %2, align 8, !tbaa !25, !range !28, !noundef !29
+  %i.f = trunc nuw i8 %i.e to i1
+  %4 = insertelement <4 x i1> <i1 true, i1 true, i1 true, i1 poison>, i1 %i.f, i64 3
+  %5 = select <4 x i1> %4, <4 x i8> %3, <4 x i8> <i8 poison, i8 poison, i8 poison, i8 0>
+  store <4 x i8> %5, ptr %0, align 8, !tbaa !21
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.i = load i32, ptr %i.h, align 8, !tbaa !13

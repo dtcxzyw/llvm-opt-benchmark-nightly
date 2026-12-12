@@ -205,11 +205,11 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_ZN10ImDrawList12PushClipRectE6ImVec2S0_b(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(196) %0, <2 x float> %1, <2 x float> %2, i1 noundef zeroext %3) local_unnamed_addr #0 align 2 {
 bb.a:
+  %.sroa.05.0.vec.extract = extractelement <2 x float> %2, i64 0 ; 3 uses
+  %.sroa.05.4.vec.extract = extractelement <2 x float> %2, i64 1 ; 3 uses
   br i1 %3, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
-  %.sroa.05.4.vec.extract = extractelement <2 x float> %2, i64 1
-  %.sroa.05.0.vec.extract = extractelement <2 x float> %2, i64 0 ; 2 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 136
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 144
   %.sroa.7.0.copyload = load float, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !15 ; 2 uses
@@ -221,17 +221,15 @@ bb.b:                                             ; preds = %bb.a
   %i.e = fcmp ogt float %.sroa.05.0.vec.extract, %.sroa.7.0.copyload
   %.sroa.12.0 = select i1 %i.e, float %.sroa.7.0.copyload, float %.sroa.05.0.vec.extract ; 2 uses
   %i.f = fcmp ogt float %.sroa.05.4.vec.extract, %.sroa.9.0.copyload
-  %4 = insertelement <2 x float> %2, float %.sroa.12.0, i64 0
   br i1 %i.f, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %5 = insertelement <2 x float> poison, float %.sroa.12.0, i64 0
-  %6 = insertelement <2 x float> %5, float %.sroa.9.0.copyload, i64 1
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
-  %7 = phi <2 x float> [ %i.d, %bb.c ], [ %i.d, %bb.b ], [ %1, %bb.a ] ; 4 uses
-  %i.g = phi <2 x float> [ %6, %bb.c ], [ %4, %bb.b ], [ %2, %bb.a ] ; 2 uses
+  %.sroa.17.0 = phi float [ %.sroa.9.0.copyload, %bb.c ], [ %.sroa.05.4.vec.extract, %bb.b ], [ %.sroa.05.4.vec.extract, %bb.a ] ; 2 uses
+  %.sroa.12.1 = phi float [ %.sroa.12.0, %bb.c ], [ %.sroa.12.0, %bb.b ], [ %.sroa.05.0.vec.extract, %bb.a ] ; 2 uses
+  %i.g = phi <2 x float> [ %i.d, %bb.c ], [ %i.d, %bb.b ], [ %1, %bb.a ] ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 5 uses
   %i.i = load i32, ptr %i.h, align 8, !tbaa !61   ; 6 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 2 uses
@@ -283,19 +281,32 @@ bb.h:                                             ; preds = %bb.g, %_ZNK8ImVecto
 _ZN8ImVectorI6ImVec4E9push_backERKS0_.exit:       ; preds = %._ZN8ImVectorI6ImVec4E7reserveEi.exit_crit_edge.i, %bb.h
   %i.aa = phi i32 [ %i.i, %._ZN8ImVectorI6ImVec4E7reserveEi.exit_crit_edge.i ], [ %.pre3.i, %bb.h ]
   %i.ab = phi ptr [ %.pre.i, %._ZN8ImVectorI6ImVec4E7reserveEi.exit_crit_edge.i ], [ %i.t, %bb.h ]
-  %8 = fcmp oge <2 x float> %7, %i.g
+  %4 = extractelement <2 x float> %i.g, i64 1     ; 2 uses
+  %5 = fcmp oge float %4, %.sroa.17.0
+  %6 = select i1 %5, float %4, float %.sroa.17.0  ; 2 uses
+  %7 = extractelement <2 x float> %i.g, i64 0     ; 2 uses
+  %8 = fcmp oge float %7, %.sroa.12.1
   %i.ac = sext i32 %i.aa to i64
-  %i.ad = getelementptr inbounds [16 x i8], ptr %i.ab, i64 %i.ac
+  %i.ad = getelementptr inbounds [16 x i8], ptr %i.ab, i64 %i.ac ; 3 uses
+  store <2 x float> %i.g, ptr %i.ad, align 4
+  %.sroa.12.0..sroa_idx13 = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
+  %.sroa.17.0..sroa_idx16 = getelementptr inbounds nuw i8, ptr %i.ad, i64 12
+  store float %6, ptr %.sroa.17.0..sroa_idx16, align 4
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 136
-  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 144
-  %i.af = select <2 x i1> %8, <2 x float> %7, <2 x float> %i.g ; 2 uses
-  %9 = shufflevector <2 x float> %7, <2 x float> %i.af, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  store <4 x float> %9, ptr %i.ad, align 4
+  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 140
+  %9 = insertelement <2 x i1> <i1 poison, i1 true>, i1 %8, i64 0
+  %10 = insertelement <2 x float> poison, float %.sroa.12.1, i64 0
+  %i.af = select <2 x i1> %9, <2 x float> %i.g, <2 x float> %10 ; 2 uses
+  %11 = extractelement <2 x float> %i.af, i64 0
+  store float %11, ptr %.sroa.12.0..sroa_idx13, align 4
   %i.ag = load i32, ptr %i.h, align 8, !tbaa !61
   %i.ah = add nsw i32 %i.ag, 1
   store i32 %i.ah, ptr %i.h, align 8, !tbaa !61
-  store <2 x float> %7, ptr %i.ae, align 8, !tbaa !15
-  store <2 x float> %i.af, ptr %.sroa.12.0..sroa_idx, align 8, !tbaa !15
+  store float %7, ptr %i.ae, align 8, !tbaa !15
+  %12 = shufflevector <2 x float> %i.af, <2 x float> poison, <2 x i32> <i32 1, i32 0>
+  store <2 x float> %12, ptr %.sroa.12.0..sroa_idx, align 4, !tbaa !15
+  %.sroa.17.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 148
+  store float %6, ptr %.sroa.17.0..sroa_idx, align 4, !tbaa !15
   tail call void @_ZN10ImDrawList18_OnChangedClipRectEv(ptr noundef nonnull align 8 dereferenceable(196) %0)
   ret void
 }
@@ -698,24 +709,30 @@ bb.gy:                                            ; preds = %bb.gw
 
 _ZL23stbtt__oversample_shifti.exit.i:             ; preds = %bb.gy, %bb.gx
   %i.azv = phi float [ %i.azi, %bb.gx ], [ %i.azu, %bb.gy ] ; 2 uses
+  %8 = load <2 x i8>, ptr %i.aya, align 8, !tbaa !26 ; 5 uses
+  %9 = uitofp <2 x i8> %8 to <2 x float>          ; 3 uses
+  %10 = shufflevector <2 x i8> %8, <2 x i8> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 0>
+  %11 = insertelement <4 x i8> %10, i8 1, i64 2
+  %12 = icmp eq <4 x i8> %11, zeroinitializer
+  %13 = zext <2 x i8> %8 to <2 x i16>             ; 3 uses
+  %14 = sub nsw <2 x i16> splat (i16 1), %13
+  %15 = shufflevector <2 x float> %9, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %16 = shufflevector <4 x float> %15, <4 x float> <float poison, float poison, float 1.000000e+00, float poison>, <4 x i32> <i32 0, i32 1, i32 6, i32 0>
+  %17 = fmul nnan <4 x float> %16, <float 2.000000e+00, float 2.000000e+00, float 1.000000e+00, float 2.000000e+00>
+  %18 = shufflevector <2 x i16> %14, <2 x i16> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %19 = sitofp <4 x i16> %18 to <4 x float>
+  %20 = shufflevector <4 x float> %19, <4 x float> <float poison, float poison, float -0.000000e+00, float poison>, <4 x i32> <i32 0, i32 1, i32 6, i32 0>
+  %21 = fdiv <4 x float> %20, %17
+  %22 = select <4 x i1> %12, <4 x float> <float 0.000000e+00, float 0.000000e+00, float poison, float 0.000000e+00>, <4 x float> %21 ; 2 uses
   %i.azw = load i32, ptr %i.ayb, align 8, !tbaa !483 ; 2 uses
   %i.azx = icmp sgt i32 %i.azw, 0
   br i1 %i.azx, label %.lr.ph.i409.preheader, label %_ZL35stbtt_PackFontRangesRenderIntoRectsP18stbtt_pack_contextPK14stbtt_fontinfoP16stbtt_pack_rangeiP10stbrp_rect.exit
 
 .lr.ph.i409.preheader:                            ; preds = %_ZL23stbtt__oversample_shifti.exit.i
-  %8 = load <2 x i8>, ptr %i.aya, align 8, !tbaa !26 ; 5 uses
-  %9 = icmp eq <2 x i8> %8, zeroinitializer
-  %10 = zext <2 x i8> %8 to <2 x i16>             ; 3 uses
-  %11 = sub nsw <2 x i16> splat (i16 1), %10
-  %12 = sitofp <2 x i16> %11 to <2 x float>
-  %13 = uitofp <2 x i8> %8 to <2 x float>         ; 3 uses
-  %14 = fmul nnan <2 x float> %13, splat (float 2.000000e+00)
-  %15 = fdiv <2 x float> %12, %14
-  %16 = select <2 x i1> %9, <2 x float> zeroinitializer, <2 x float> %15 ; 2 uses
-  %i.azy = fdiv <2 x float> splat (float 1.000000e+00), %13 ; 2 uses
+  %i.azy = fdiv <2 x float> splat (float 1.000000e+00), %9 ; 2 uses
   %i.azz = insertelement <2 x float> poison, float %i.azv, i64 0
   %i.baa = shufflevector <2 x float> %i.azz, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bab = fmul <2 x float> %i.baa, %13           ; 4 uses
+  %i.bab = fmul <2 x float> %i.baa, %9            ; 4 uses
   %i.bac = extractelement <2 x float> %i.bab, i64 0 ; 3 uses
   %i.bad = extractelement <2 x float> %i.bab, i64 1 ; 4 uses
   %i.bae = fcmp ogt float %i.bac, %i.bad
@@ -729,12 +746,11 @@ _ZL23stbtt__oversample_shifti.exit.i:             ; preds = %bb.gy, %bb.gx
   %i.bam = extractelement <2 x i8> %8, i64 1      ; 3 uses
   %i.ban = icmp ugt i8 %i.bam, 1
   %i.bao = zext i8 %i.bam to i64
-  %17 = shufflevector <2 x float> %16, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %i.bap = extractelement <2 x float> %16, i64 1
+  %i.bap = extractelement <4 x float> %22, i64 1
   %i.baq = shufflevector <2 x float> %i.azy, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.bar = extractelement <2 x float> %i.azy, i64 1
-  %i.bas = extractelement <2 x i16> %10, i64 0    ; 6 uses
-  %i.bat = extractelement <2 x i16> %10, i64 1    ; 7 uses
+  %i.bas = extractelement <2 x i16> %13, i64 0    ; 6 uses
+  %i.bat = extractelement <2 x i16> %13, i64 1    ; 7 uses
   %i.bau = zext nneg i16 %i.bas to i32
   %i.bav = zext nneg i16 %i.bat to i32
   %i.baw = shufflevector <2 x float> %i.bab, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
@@ -751,7 +767,6 @@ _ZL23stbtt__oversample_shifti.exit.i:             ; preds = %bb.gy, %bb.gx
   %i.bbh = zext nneg i16 %i.bat to i32
   %i.bbi = zext nneg i16 %i.bat to i32
   %i.bbj = insertelement <4 x float> poison, float %i.azv, i64 2
-  %18 = shufflevector <4 x float> %17, <4 x float> <float poison, float poison, float -0.000000e+00, float poison>, <4 x i32> <i32 0, i32 1, i32 6, i32 0>
   br label %.lr.ph.i409
 
 .lr.ph.i409:                                      ; preds = %.lr.ph.i409.preheader, %bb.qz
@@ -1154,7 +1169,7 @@ bb.qy:                                            ; preds = %_ZL18stbtt__v_prefi
   %i.dnc = insertelement <4 x float> %i.dnb, float %i.dmz, i64 3
   %i.dnd = insertelement <4 x float> %i.baq, float %i.dmr, i64 2
   %i.dne = shufflevector <4 x float> %i.dnd, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0>
-  %i.dnf = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.dnc, <4 x float> %i.dne, <4 x float> %18)
+  %i.dnf = call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.dnc, <4 x float> %i.dne, <4 x float> %22)
   store <4 x float> %i.dnf, ptr %i.dmu, align 4, !tbaa !15
   %i.dng = zext i16 %i.dmi to i32
   %i.dnh = add nsw i32 %i.dmv, %i.dng

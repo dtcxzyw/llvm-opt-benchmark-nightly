@@ -205,7 +205,7 @@ bb.a:
   %i.o = alloca [4 x float], align 16             ; 6 uses
   %i.p = alloca ptr, align 8                      ; 6 uses
   %i.q = alloca [4 x float], align 16             ; 6 uses
-  %i.r = alloca [4 x float], align 16             ; 4 uses
+  %i.r = alloca [4 x float], align 16             ; 6 uses
   %i.s = alloca [4 x float], align 16             ; 4 uses
   %i.t = alloca [4 x float], align 16             ; 4 uses
   %i.u = alloca [4 x float], align 16             ; 4 uses
@@ -388,16 +388,15 @@ compute_wb_factors.exit.i.i:                      ; preds = %bb.j, %bb.i, %.preh
   %i.ed = phi float [ %i.dv, %.preheader.i.i.i ], [ %spec.select, %bb.j ], [ 1.000000e+00, %bb.i ] ; 2 uses
   %i.ee = phi <2 x float> [ %i.dr, %.preheader.i.i.i ], [ %spec.select282, %bb.j ], [ splat (float 1.000000e+00), %bb.i ] ; 2 uses
   %i.ef = getelementptr inbounds nuw i8, ptr %i.w, i64 12
-  %i.eg = load float, ptr %i.ef, align 4, !tbaa !305 ; 3 uses
+  %i.eg = load float, ptr %i.ef, align 4, !tbaa !305 ; 2 uses
   %i.eh = insertelement <2 x float> poison, float %i.am, i64 0
   %i.ei = shufflevector <2 x float> %i.eh, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ej = fdiv reassoc nsz arcp contract afn <2 x float> %i.ei, %i.ee
   %i.ek = fdiv reassoc nsz arcp contract afn float %i.am, %i.ed
   %i.el = call reassoc nsz arcp contract afn float @llvm.log.f32(float %i.ek)
-  %7 = fmul reassoc nsz arcp contract afn float %i.el, 1.000000e-01
-  %8 = fadd reassoc nsz arcp contract afn float %7, %i.eg ; 2 uses
-  %9 = fcmp reassoc nsz arcp contract afn ogt float %8, 0.000000e+00
-  %10 = select reassoc nsz arcp contract afn i1 %9, float %8, float 0.000000e+00 ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.r, i64 8
+  %8 = getelementptr inbounds nuw i8, ptr %i.r, i64 12
+  store float 0.000000e+00, ptr %8, align 4, !tbaa !12
   %i.em = getelementptr inbounds nuw i8, ptr %i.w, i64 8
   %i.en = getelementptr inbounds nuw i8, ptr %i.w, i64 36 ; 2 uses
   %i.eo = getelementptr inbounds nuw i8, ptr %i.w, i64 48 ; 2 uses
@@ -406,16 +405,22 @@ compute_wb_factors.exit.i.i:                      ; preds = %bb.j, %bb.i, %.preh
   %i.er = load float, ptr %i.en, align 4, !tbaa !12 ; 2 uses
   %i.es = load float, ptr %i.eo, align 8, !tbaa !12 ; 3 uses
   %i.et = call reassoc nsz arcp contract afn <2 x float> @llvm.log.v2f32(<2 x float> %i.ej)
-  %11 = fmul reassoc nsz arcp contract afn <2 x float> %i.et, splat (float 1.000000e-01)
-  %12 = insertelement <2 x float> poison, float %i.eg, i64 0
-  %13 = shufflevector <2 x float> %12, <2 x float> poison, <2 x i32> zeroinitializer
-  %14 = fadd reassoc nsz arcp contract afn <2 x float> %11, %13 ; 2 uses
-  %15 = fcmp reassoc nsz arcp contract afn ogt <2 x float> %14, zeroinitializer
-  %16 = select <2 x i1> %15, <2 x float> %14, <2 x float> zeroinitializer ; 2 uses
-  %17 = shufflevector <2 x float> %16, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %18 = insertelement <4 x float> %17, float 0.000000e+00, i64 3
-  %19 = insertelement <4 x float> %18, float %10, i64 2 ; 2 uses
-  store <4 x float> %19, ptr %i.r, align 16, !tbaa !12
+  %9 = shufflevector <2 x float> %i.et, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %10 = insertelement <4 x float> %9, float %i.el, i64 2
+  %11 = fmul reassoc nsz arcp contract afn <4 x float> %10, <float 1.000000e-01, float 1.000000e-01, float 1.000000e-01, float poison>
+  %12 = insertelement <4 x float> poison, float %i.eg, i64 0
+  %13 = shufflevector <4 x float> %12, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 poison>
+  %14 = fadd reassoc nsz arcp contract afn <4 x float> %11, %13 ; 3 uses
+  %15 = extractelement <4 x float> %14, i64 2     ; 2 uses
+  %16 = fcmp reassoc nsz arcp contract afn ogt float %15, 0.000000e+00 ; 2 uses
+  %17 = select reassoc nsz arcp contract afn i1 %16, float %15, float 0.000000e+00 ; 2 uses
+  %18 = insertelement <4 x i1> <i1 poison, i1 poison, i1 poison, i1 false>, i1 %16, i64 2
+  %19 = fcmp reassoc nsz arcp contract afn ogt <4 x float> %14, zeroinitializer
+  %20 = shufflevector <4 x i1> %19, <4 x i1> %18, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %21 = select <4 x i1> %20, <4 x float> %14, <4 x float> zeroinitializer ; 2 uses
+  %22 = shufflevector <4 x float> %21, <4 x float> poison, <2 x i32> <i32 0, i32 1> ; 2 uses
+  store <2 x float> %22, ptr %i.r, align 16, !tbaa !12
+  store float %17, ptr %7, align 8, !tbaa !12
   %i.eu = insertelement <2 x float> poison, float %i.eq, i64 0
   %i.ev = shufflevector <2 x float> %i.eu, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ew = fmul reassoc nsz arcp contract afn <2 x float> %i.ev, %i.ee ; 3 uses
@@ -592,9 +597,9 @@ middle.block261:                                  ; preds = %vector.body252
 bb.l:                                             ; preds = %compute_wb_factors.exit.i.i
   %i.ix = sext i32 %i.fn to i64
   %i.iy = sext i32 %i.fp to i64
-  %i.iz = fmul reassoc nsz arcp contract afn <2 x float> %16, splat (float 5.000000e-01)
+  %i.iz = fmul reassoc nsz arcp contract afn <2 x float> %22, splat (float 5.000000e-01)
   %i.ja = fsub reassoc nsz arcp contract afn <2 x float> splat (float 1.000000e+00), %i.iz
-  %i.jb = fmul reassoc nsz arcp contract afn float %10, 5.000000e-01
+  %i.jb = fmul reassoc nsz arcp contract afn float %17, 5.000000e-01
   %i.jc = fsub reassoc nsz arcp contract afn float 1.000000e+00, %i.jb
   %i.jd = shl nsw i64 %i.ix, 2
   %i.je = mul i64 %i.jd, %i.iy                    ; 2 uses
@@ -604,7 +609,7 @@ bb.l:                                             ; preds = %compute_wb_factors.
 .lr.ph.preheader.i.i.i:                           ; preds = %bb.l
   %i.jf = fmul reassoc nsz arcp contract afn float %i.er, %i.fj
   %i.jg = call reassoc nsz arcp contract afn float @llvm.sqrt.f32(float %i.jf)
-  %i.jh = fsub reassoc nsz arcp contract afn <4 x float> <float 2.000000e+00, float 2.000000e+00, float 2.000000e+00, float poison>, %19
+  %i.jh = fsub reassoc nsz arcp contract afn <4 x float> <float 2.000000e+00, float 2.000000e+00, float 2.000000e+00, float poison>, %21
   %i.ji = insertelement <4 x float> poison, float %i.jg, i64 0
   %i.jj = shufflevector <4 x float> %i.ji, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 poison>
   %i.jk = fmul reassoc nsz arcp contract afn <4 x float> %i.jj, %i.jh
@@ -1007,33 +1012,35 @@ compute_wb_factors.exit.i34:                      ; preds = %bb.ba, %bb.az, %.pr
   %i.art = phi <2 x float> [ %i.ari, %.preheader.i.i44 ], [ splat (float 1.000000e+00), %bb.az ], [ %spec.select284, %bb.ba ] ; 2 uses
   %i.aru = getelementptr inbounds nuw i8, ptr %i.w, i64 12
   %i.arv = load float, ptr %i.aru, align 4, !tbaa !305 ; 2 uses
-  %i.arw = fpext reassoc nsz arcp contract afn float %i.arv to double ; 2 uses
+  %i.arw = fpext reassoc nsz arcp contract afn float %i.arv to double
   %i.arx = call reassoc nsz arcp contract afn <2 x float> @llvm.log.v2f32(<2 x float> %i.art)
   %i.ary = call reassoc nsz arcp contract afn float @llvm.log.f32(float %.sroa.18.0.i)
-  %20 = fpext reassoc nsz arcp contract afn float %i.ary to double
-  %21 = fmul reassoc nsz arcp contract afn double %20, 1.000000e-01
-  %22 = fsub reassoc nsz arcp contract afn double %i.arw, %21 ; 2 uses
-  %23 = fcmp reassoc nsz arcp contract afn ogt double %22, 0.000000e+00
-  %24 = fptrunc reassoc nsz arcp contract afn double %22 to float
-  %25 = select i1 %23, float %24, float 0.000000e+00 ; 2 uses
-  %26 = load i32, ptr %i.aqj, align 4, !tbaa !307
-  %27 = load i32, ptr %i.aql, align 4, !tbaa !308
-  %28 = sext i32 %26 to i64
-  %29 = sext i32 %27 to i64
-  %30 = fpext reassoc nsz arcp contract afn <2 x float> %i.arx to <2 x double>
-  %31 = fmul reassoc nsz arcp contract afn <2 x double> %30, splat (double 1.000000e-01)
-  %32 = insertelement <2 x double> poison, double %i.arw, i64 0
-  %33 = shufflevector <2 x double> %32, <2 x double> poison, <2 x i32> zeroinitializer
-  %34 = fsub reassoc nsz arcp contract afn <2 x double> %33, %31 ; 2 uses
-  %35 = fcmp reassoc nsz arcp contract afn ogt <2 x double> %34, zeroinitializer
-  %36 = fptrunc reassoc nsz arcp contract afn <2 x double> %34 to <2 x float>
-  %37 = select <2 x i1> %35, <2 x float> %36, <2 x float> zeroinitializer ; 2 uses
-  %i.arz = fmul reassoc nsz arcp contract afn <2 x float> %37, splat (float 5.000000e-01)
+  %23 = load i32, ptr %i.aqj, align 4, !tbaa !307
+  %24 = load i32, ptr %i.aql, align 4, !tbaa !308
+  %25 = sext i32 %23 to i64
+  %26 = sext i32 %24 to i64
+  %27 = shufflevector <2 x float> %i.arx, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %28 = insertelement <4 x float> %27, float %i.ary, i64 2
+  %29 = fpext reassoc nsz arcp contract afn <4 x float> %28 to <4 x double>
+  %30 = fmul reassoc nsz arcp contract afn <4 x double> %29, <double 1.000000e-01, double 1.000000e-01, double 1.000000e-01, double poison>
+  %31 = insertelement <4 x double> poison, double %i.arw, i64 0
+  %32 = shufflevector <4 x double> %31, <4 x double> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 poison>
+  %33 = fsub reassoc nsz arcp contract afn <4 x double> %32, %30 ; 3 uses
+  %34 = extractelement <4 x double> %33, i64 2
+  %35 = fcmp reassoc nsz arcp contract afn ogt double %34, 0.000000e+00
+  %36 = fptrunc reassoc nsz arcp contract afn <4 x double> %33 to <4 x float>
+  %37 = insertelement <4 x i1> <i1 poison, i1 poison, i1 poison, i1 false>, i1 %35, i64 2
+  %38 = fcmp reassoc nsz arcp contract afn ogt <4 x double> %33, zeroinitializer
+  %39 = shufflevector <4 x i1> %38, <4 x i1> %37, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %40 = select <4 x i1> %39, <4 x float> %36, <4 x float> zeroinitializer ; 3 uses
+  %41 = shufflevector <4 x float> %40, <4 x float> poison, <2 x i32> <i32 0, i32 1>
+  %i.arz = fmul reassoc nsz arcp contract afn <2 x float> %41, splat (float 5.000000e-01)
   %i.asa = fsub reassoc nsz arcp contract afn <2 x float> splat (float 1.000000e+00), %i.arz
-  %i.asb = fmul reassoc nsz arcp contract afn float %25, 5.000000e-01
+  %42 = extractelement <4 x float> %40, i64 2
+  %i.asb = fmul reassoc nsz arcp contract afn float %42, 5.000000e-01
   %i.asc = fsub reassoc nsz arcp contract afn float 1.000000e+00, %i.asb
-  %i.asd = shl nsw i64 %28, 2
-  %i.ase = mul i64 %i.asd, %29                    ; 2 uses
+  %i.asd = shl nsw i64 %25, 2
+  %i.ase = mul i64 %i.asd, %26                    ; 2 uses
   %.not.i66.i = icmp eq i64 %i.ase, 0
   br i1 %.not.i66.i, label %precondition_v2.exit.i, label %.lr.ph.preheader.i.i36
 
@@ -1054,9 +1061,7 @@ compute_wb_factors.exit.i34:                      ; preds = %bb.ba, %bb.az, %.pr
   %i.ass = call reassoc nsz arcp contract afn float @llvm.pow.f32(float 5.000000e-02, float %i.asr)
   %i.ast = fmul reassoc nsz arcp contract afn float %i.asq, %i.ass
   %i.asu = call reassoc nsz arcp contract afn float @llvm.sqrt.f32(float %i.ast)
-  %38 = shufflevector <2 x float> %37, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %39 = insertelement <4 x float> %38, float %25, i64 2
-  %i.asv = fsub reassoc nsz arcp contract afn <4 x float> <float 2.000000e+00, float 2.000000e+00, float 2.000000e+00, float poison>, %39
+  %i.asv = fsub reassoc nsz arcp contract afn <4 x float> <float 2.000000e+00, float 2.000000e+00, float 2.000000e+00, float poison>, %40
   %i.asw = insertelement <4 x float> poison, float %i.asu, i64 0
   %i.asx = shufflevector <4 x float> %i.asw, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 poison>
   %i.asy = fmul reassoc nsz arcp contract afn <4 x float> %i.asx, %i.asv
@@ -1459,10 +1464,10 @@ declare <8 x float> @llvm.masked.load.v8f32.p0(ptr captures(none), <8 x i1>, <8 
 declare <2 x float> @llvm.sqrt.v2f32(<2 x float>) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.log.v2f32(<2 x float>) #8
+declare <2 x float> @llvm.pow.v2f32(<2 x float>, <2 x float>) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.pow.v2f32(<2 x float>, <2 x float>) #8
+declare <2 x float> @llvm.log.v2f32(<2 x float>) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.pow.v4f32(<4 x float>, <4 x float>) #8

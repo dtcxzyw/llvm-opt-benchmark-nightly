@@ -205,9 +205,10 @@ bb.f:                                             ; preds = %._crit_edge271, %bb
   %i.rn = fcmp reassoc nsz arcp contract afn une float %.0214, 0.000000e+00
   %i.ro = tail call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %.8, float 0.000000e+00)
   %i.rp = fdiv reassoc nsz arcp contract afn float %i.ro, %.0214
-  %6 = select reassoc nsz arcp contract afn i1 %i.rn, float %i.rp, float 0.000000e+00
-  %7 = insertelement <4 x float> <float poison, float 0.000000e+00, float poison, float poison>, float %6, i64 0
-  %i.rq = shufflevector <4 x float> %7, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
+  %6 = insertelement <2 x i1> <i1 poison, i1 false>, i1 %i.rn, i64 0
+  %7 = insertelement <2 x float> poison, float %i.rp, i64 0
+  %8 = select <2 x i1> %6, <2 x float> %7, <2 x float> zeroinitializer
+  %i.rq = shufflevector <2 x float> %8, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 1>
   store <4 x float> %i.rq, ptr %.0217286, align 4, !tbaa !17
   %i.rr = getelementptr inbounds nuw i8, ptr %.0217286, i64 16
   %i.rs = add nuw nsw i32 %.0216287, 1            ; 2 uses

@@ -205,7 +205,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
   %i.e = load <2 x float>, ptr %i.d, align 4, !tbaa !79
   %i.f = insertelement <2 x float> poison, float %1, i64 0
-  %i.g = shufflevector <2 x float> %i.f, <2 x float> poison, <2 x i32> zeroinitializer ; 16 uses
+  %i.g = shufflevector <2 x float> %i.f, <2 x float> poison, <2 x i32> zeroinitializer ; 14 uses
   %i.h = fmul <2 x float> %i.g, %i.e
   %i.i = fptosi <2 x float> %i.h to <2 x i32>
   %i.j = sitofp <2 x i32> %i.i to <2 x float>
@@ -231,7 +231,7 @@ bb.a:
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 60 ; 2 uses
   %i.aa = load <4 x float>, ptr %i.z, align 4, !tbaa !79
   %i.ab = insertelement <4 x float> poison, float %1, i64 0
-  %i.ac = shufflevector <4 x float> %i.ab, <4 x float> poison, <4 x i32> zeroinitializer ; 6 uses
+  %i.ac = shufflevector <4 x float> %i.ab, <4 x float> poison, <4 x i32> zeroinitializer ; 7 uses
   %i.ad = fmul <4 x float> %i.ac, %i.aa
   %i.ae = fptosi <4 x float> %i.ad to <4 x i32>
   %i.af = sitofp <4 x i32> %i.ae to <4 x float>
@@ -291,21 +291,18 @@ bb.a:
   %i.by = sitofp <4 x i32> %i.bx to <4 x float>
   store <4 x float> %i.by, ptr %i.bu, align 4, !tbaa !79
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 172 ; 2 uses
-  %2 = load <2 x float>, ptr %i.bz, align 4, !tbaa !79
-  %3 = fmul <2 x float> %i.g, %2
-  %4 = fptosi <2 x float> %3 to <2 x i32>
-  %5 = sitofp <2 x i32> %4 to <2 x float>
-  store <2 x float> %5, ptr %i.bz, align 4, !tbaa !79
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 180 ; 2 uses
-  %7 = load <2 x float>, ptr %6, align 4, !tbaa !79 ; 4 uses
-  %8 = fcmp ogt <2 x float> %7, zeroinitializer
-  %9 = fcmp une <2 x float> %7, splat (float f0x7F7FFFFF)
-  %10 = and <2 x i1> %8, %9
-  %11 = fmul <2 x float> %i.g, %7
-  %12 = fptosi <2 x float> %11 to <2 x i32>
-  %13 = sitofp <2 x i32> %12 to <2 x float>
-  %14 = select <2 x i1> %10, <2 x float> %13, <2 x float> %7
-  store <2 x float> %14, ptr %6, align 4, !tbaa !79
+  %2 = load <4 x float>, ptr %i.bz, align 4, !tbaa !79 ; 3 uses
+  %3 = shufflevector <4 x float> %2, <4 x float> poison, <2 x i32> <i32 2, i32 3> ; 2 uses
+  %4 = fcmp ogt <2 x float> %3, zeroinitializer
+  %5 = fcmp une <2 x float> %3, splat (float f0x7F7FFFFF)
+  %6 = and <2 x i1> %4, %5
+  %7 = fmul <4 x float> %i.ac, %2
+  %8 = fptosi <4 x float> %7 to <4 x i32>
+  %9 = sitofp <4 x i32> %8 to <4 x float>
+  %10 = shufflevector <2 x i1> %6, <2 x i1> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %11 = shufflevector <4 x i1> <i1 true, i1 true, i1 poison, i1 poison>, <4 x i1> %10, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %12 = select <4 x i1> %11, <4 x float> %9, <4 x float> %2
+  store <4 x float> %12, ptr %i.bz, align 4, !tbaa !79
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 188 ; 2 uses
   %i.cb = load <2 x float>, ptr %i.ca, align 4, !tbaa !79
   %i.cc = fmul <2 x float> %i.g, %i.cb
@@ -708,7 +705,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
 _ZL17CalcWindowMinSizeP11ImGuiWindow.exit:        ; preds = %bb.n, %bb.q
   %.sroa.071.09397 = phi <2 x float> [ splat (float f0x7F7FFFFF), %bb.n ], [ %i.av, %bb.q ] ; 4 uses
   %.sroa.0.0.i = phi <2 x float> [ %.sroa.0.4.vec.insert.i60, %bb.n ], [ %.sroa.0.4.vec.insert23.i, %bb.q ] ; 2 uses
-  %.sroa.0.4.vec.extract.i = extractelement <2 x float> %.sroa.0.0.i, i64 1 ; 2 uses
+  %.sroa.0.4.vec.extract.i = extractelement <2 x float> %.sroa.0.0.i, i64 1
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.bt = load float, ptr %i.bs, align 8, !tbaa !736
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 108
@@ -721,10 +718,11 @@ _ZL17CalcWindowMinSizeP11ImGuiWindow.exit:        ; preds = %bb.n, %bb.q
   %i.cb = select i1 %i.ca, float 0.000000e+00, float %i.bz
   %i.cc = fadd float %i.bw, %i.cb                 ; 2 uses
   %i.cd = fcmp oge float %.sroa.0.4.vec.extract.i, %i.cc
-  %3 = select i1 %i.cd, float %.sroa.0.4.vec.extract.i, float %i.cc
-  %i.ce = insertelement <2 x float> %.sroa.0.0.i, float %3, i64 1 ; 2 uses
-  %i.cf = fcmp olt <2 x float> %i.ce, %.sroa.071.09397
-  %i.cg = select <2 x i1> %i.cf, <2 x float> %i.ce, <2 x float> %.sroa.071.09397 ; 2 uses
+  %3 = insertelement <2 x i1> <i1 true, i1 poison>, i1 %i.cd, i64 1
+  %i.ce = insertelement <2 x float> poison, float %i.cc, i64 1
+  %4 = select <2 x i1> %3, <2 x float> %.sroa.0.0.i, <2 x float> %i.ce ; 2 uses
+  %i.cf = fcmp olt <2 x float> %4, %.sroa.071.09397
+  %i.cg = select <2 x i1> %i.cf, <2 x float> %4, <2 x float> %.sroa.071.09397 ; 2 uses
   %i.ch = insertelement <2 x float> poison, float %i.aa, i64 0
   %i.ci = insertelement <2 x float> %i.ch, float %i.ai, i64 1 ; 3 uses
   %i.cj = fcmp olt <2 x float> %i.ci, %i.cg

@@ -204,37 +204,42 @@ bb.ah:                                            ; preds = %bb.ag
 bb.ai:                                            ; preds = %bb.ah
   %.fca.0.extract = extractvalue { i64, i8 } %i.ep, 0 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #19
-  %.sroa.0.0.extract.trunc = trunc i64 %.fca.0.extract to i32 ; 2 uses
-  %i.er = and i32 %.sroa.0.0.extract.trunc, 2
+  %.sroa.0.0.extract.trunc = trunc i64 %.fca.0.extract to i32 ; 3 uses
+  %12 = and i32 %.sroa.0.0.extract.trunc, 2
+  %.not = icmp eq i32 %12, 0
+  %13 = select i1 %.not, i8 45, i8 114
+  %i.er = and i32 %.sroa.0.0.extract.trunc, 1
   %.not.a = icmp eq i32 %i.er, 0
-  %i.es = select i1 %.not.a, i8 45, i8 114
-  %i.et = and i32 %.sroa.0.0.extract.trunc, 1
+  %i.es = select i1 %.not.a, i8 45, i8 119
+  %i.et = and i32 %.sroa.0.0.extract.trunc, 4
   %.not40 = icmp eq i32 %i.et, 0
-  %i.eu = select i1 %.not40, i8 45, i8 119
-  %12 = getelementptr inbounds nuw i8, ptr %10, i64 40 ; 2 uses
+  %i.eu = select i1 %.not40, i8 45, i8 120
+  %.sroa.0.4.extract.shift = lshr i64 %.fca.0.extract, 32
+  %.sroa.0.4.extract.trunc = trunc nuw i64 %.sroa.0.4.extract.shift to i32
+  %.sroa.22.0..sroa_idx.i.i.i.i74.a = getelementptr inbounds nuw i8, ptr %10, i64 40 ; 2 uses
   store ptr @.str.156, ptr %10, align 8, !tbaa !224, !alias.scope !695
-  %.sroa.22.0..sroa_idx.i.i.i.i74.a = getelementptr inbounds nuw i8, ptr %10, i64 8
-  store i64 34, ptr %.sroa.22.0..sroa_idx.i.i.i.i74.a, align 8, !tbaa !86, !alias.scope !695
-  %i.ev = getelementptr inbounds nuw i8, ptr %10, i64 16
-  store ptr %12, ptr %i.ev, align 8, !tbaa !243, !alias.scope !695
-  %.sroa.2.0..sroa_idx.i.i.i.i75.a = getelementptr inbounds nuw i8, ptr %10, i64 24
-  store i64 6, ptr %.sroa.2.0..sroa_idx.i.i.i.i75.a, align 8, !tbaa !86, !alias.scope !695
-  %i.ew = getelementptr inbounds nuw i8, ptr %10, i64 32
-  store i8 1, ptr %i.ew, align 8, !tbaa !246, !alias.scope !695
-  %i.ex = getelementptr inbounds nuw i8, ptr %10, i64 33 ; 2 uses
-  %i.ey = getelementptr inbounds nuw i8, ptr %10, i64 34
-  %i.ez = getelementptr inbounds nuw i8, ptr %10, i64 35
-  %i.fa = getelementptr inbounds nuw i8, ptr %10, i64 36
-  %13 = bitcast i64 %.fca.0.extract to <2 x i32>
-  %14 = shufflevector <2 x i32> %13, <2 x i32> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 0>
-  %i.fb = and <4 x i32> %14, <i32 4, i32 1, i32 2, i32 4>
+  %i.ev = getelementptr inbounds nuw i8, ptr %10, i64 8
+  store i64 34, ptr %i.ev, align 8, !tbaa !86, !alias.scope !695
+  %.sroa.2.0..sroa_idx.i.i.i.i75.a = getelementptr inbounds nuw i8, ptr %10, i64 16
+  store ptr %.sroa.22.0..sroa_idx.i.i.i.i74.a, ptr %.sroa.2.0..sroa_idx.i.i.i.i75.a, align 8, !tbaa !243, !alias.scope !695
+  %i.ew = getelementptr inbounds nuw i8, ptr %10, i64 24
+  store i64 6, ptr %i.ew, align 8, !tbaa !86, !alias.scope !695
+  %i.ex = getelementptr inbounds nuw i8, ptr %10, i64 32
+  %i.ey = getelementptr inbounds nuw i8, ptr %10, i64 33
+  %i.ez = getelementptr inbounds nuw i8, ptr %10, i64 34
+  %i.fa = getelementptr inbounds nuw i8, ptr %10, i64 35
+  %14 = insertelement <4 x i32> <i32 -1, i32 poison, i32 poison, i32 poison>, i32 %.sroa.0.4.extract.trunc, i64 1
+  %15 = shufflevector <4 x i32> %14, <4 x i32> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 1>
+  %i.fb = and <4 x i32> %15, <i32 0, i32 4, i32 1, i32 2>
   %i.fc = icmp eq <4 x i32> %i.fb, zeroinitializer
-  %i.fd = select <4 x i1> %i.fc, <4 x i8> splat (i8 45), <4 x i8> <i8 120, i8 119, i8 114, i8 120>
-  store <4 x i8> %i.fd, ptr %i.ex, align 1, !tbaa !44, !alias.scope !695
+  %i.fd = select <4 x i1> %i.fc, <4 x i8> <i8 1, i8 45, i8 45, i8 45>, <4 x i8> <i8 poison, i8 120, i8 119, i8 114>
+  store <4 x i8> %i.fd, ptr %i.ex, align 8, !tbaa !44, !alias.scope !695
+  %16 = getelementptr inbounds nuw i8, ptr %10, i64 36 ; 2 uses
+  store i8 %i.eu, ptr %16, align 4, !tbaa !44, !alias.scope !695
   %i.fe = getelementptr inbounds nuw i8, ptr %10, i64 37 ; 2 uses
-  store i8 %i.eu, ptr %i.fe, align 1, !tbaa !44, !alias.scope !695
+  store i8 %i.es, ptr %i.fe, align 1, !tbaa !44, !alias.scope !695
   %i.ff = getelementptr inbounds nuw i8, ptr %10, i64 38 ; 2 uses
-  store i8 %i.es, ptr %i.ff, align 2, !tbaa !44, !alias.scope !695
+  store i8 %13, ptr %i.ff, align 2, !tbaa !44, !alias.scope !695
   %.ptr.1.i.i.i.i = getelementptr inbounds nuw i8, ptr %10, i64 56
   %.ptr.2.i.i.i.i = getelementptr inbounds nuw i8, ptr %10, i64 72
   %.ptr.3.i.i.i.i = getelementptr inbounds nuw i8, ptr %10, i64 88
@@ -242,11 +247,11 @@ bb.ai:                                            ; preds = %bb.ah
   %.ptr.5.i.i.i.i = getelementptr inbounds nuw i8, ptr %10, i64 120
   %i.fg = ptrtoint ptr %i.ff to i64
   %i.fh = ptrtoint ptr %i.fe to i64
-  %i.fi = ptrtoint ptr %i.fa to i64
-  %i.fj = ptrtoint ptr %i.ez to i64
-  %i.fk = ptrtoint ptr %i.ey to i64
-  %i.fl = ptrtoint ptr %i.ex to i64
-  store ptr @_ZN4llvm12function_refIFvRNS_11raw_ostreamENS_9StringRefEEE11callback_fnINS_7support6detail13FormatFunctorIcEEEEvlS2_S3_, ptr %12, align 8, !tbaa !44, !alias.scope !695
+  %i.fi = ptrtoint ptr %16 to i64
+  %i.fj = ptrtoint ptr %i.fa to i64
+  %i.fk = ptrtoint ptr %i.ez to i64
+  %i.fl = ptrtoint ptr %i.ey to i64
+  store ptr @_ZN4llvm12function_refIFvRNS_11raw_ostreamENS_9StringRefEEE11callback_fnINS_7support6detail13FormatFunctorIcEEEEvlS2_S3_, ptr %.sroa.22.0..sroa_idx.i.i.i.i74.a, align 8, !tbaa !44, !alias.scope !695
   %.sroa.4.0..sroa_idx.i.i.i76 = getelementptr inbounds nuw i8, ptr %10, i64 48
   store i64 %i.fg, ptr %.sroa.4.0..sroa_idx.i.i.i76, align 8, !tbaa !44, !alias.scope !695
   store ptr @_ZN4llvm12function_refIFvRNS_11raw_ostreamENS_9StringRefEEE11callback_fnINS_7support6detail13FormatFunctorIcEEEEvlS2_S3_, ptr %.ptr.1.i.i.i.i, align 8, !tbaa !44, !alias.scope !695
