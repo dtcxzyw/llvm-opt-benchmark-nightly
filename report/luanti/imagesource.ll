@@ -205,44 +205,54 @@ define internal fastcc noundef ptr @_ZL24createInventoryCubeImagePN5video6IImage
   %.sroa.410.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 16
   %.sroa.410.0.copyload = load i32, ptr %.sroa.410.0..sroa_idx, align 4, !tbaa !107 ; 2 uses
   %i.d = tail call i32 @llvm.umax.i32(i32 %.sroa.013.0.copyload, i32 %.sroa.414.0.copyload) ; 2 uses
-  %9 = icmp ult i32 %i.d, %.sroa.011.0.copyload
   %i.e = tail call i32 @llvm.umax.i32(i32 %i.d, i32 %.sroa.011.0.copyload) ; 2 uses
-  %10 = icmp ult i32 %i.e, %.sroa.412.0.copyload
   %i.f = tail call i32 @llvm.umax.i32(i32 %i.e, i32 %.sroa.412.0.copyload) ; 2 uses
-  %11 = icmp ult i32 %i.f, %.sroa.09.0.copyload
   %i.g = tail call i32 @llvm.umax.i32(i32 %i.f, i32 %.sroa.09.0.copyload)
   %i.h = icmp ult i32 %i.g, %.sroa.410.0.copyload
-  %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated = tail call i32 @llvm.umax.i32(i32 %.sroa.013.0.copyload, i32 %.sroa.414.0.copyload)
-  %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated = select i1 %9, i32 %.sroa.011.0.copyload, i32 %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated
-  %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated = select i1 %10, i32 %.sroa.412.0.copyload, i32 %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated
-  %.sroa.speculate.load.false.sroa.speculated = select i1 %11, i32 %.sroa.09.0.copyload, i32 %.sroa.speculate.load.false.sroa.speculate.load.false.sroa.speculated
-  %.sroa.speculated = select i1 %i.h, i32 %.sroa.410.0.copyload, i32 %.sroa.speculate.load.false.sroa.speculated
-  %12 = add i32 %.sroa.speculated, -1             ; 2 uses
-  %13 = lshr i32 %12, 1
-  %14 = or i32 %13, %12                           ; 2 uses
-  %15 = lshr i32 %14, 2
+  br i1 %i.h, label %.lr.ph.i.i.cont, label %.lr.ph.i.i.else
+
+.lr.ph.i.i.else:                                  ; preds = %.lr.ph.i.i
+  %9 = icmp ult i32 %i.e, %.sroa.412.0.copyload   ; 2 uses
+  %10 = icmp ult i32 %i.d, %.sroa.011.0.copyload
+  %11 = icmp ult i32 %i.f, %.sroa.09.0.copyload   ; 2 uses
+  %12 = or i1 %9, %10
+  %brmerge51 = or i1 %12, %11
+  %.sroa.09.0.copyload.mux = select i1 %9, i32 %.sroa.412.0.copyload, i32 %.sroa.011.0.copyload
+  %.sroa.09.0.copyload.mux.mux = select i1 %11, i32 %.sroa.09.0.copyload, i32 %.sroa.09.0.copyload.mux
+  br i1 %brmerge51, label %.lr.ph.i.i.cont, label %.lr.ph.i.i.else.else.else.else
+
+.lr.ph.i.i.else.else.else.else:                   ; preds = %.lr.ph.i.i.else
+  %.else.val.else.val.else.val.else.val.sroa.speculated = tail call i32 @llvm.umax.i32(i32 %.sroa.013.0.copyload, i32 %.sroa.414.0.copyload)
+  br label %.lr.ph.i.i.cont
+
+.lr.ph.i.i.cont:                                  ; preds = %.lr.ph.i.i.else, %.lr.ph.i.i.else.else.else.else, %.lr.ph.i.i
+  %13 = phi i32 [ %.sroa.410.0.copyload, %.lr.ph.i.i ], [ %.sroa.09.0.copyload.mux.mux, %.lr.ph.i.i.else ], [ %.else.val.else.val.else.val.else.val.sroa.speculated, %.lr.ph.i.i.else.else.else.else ]
+  %14 = add i32 %13, -1                           ; 2 uses
+  %15 = lshr i32 %14, 1
   %16 = or i32 %15, %14                           ; 2 uses
-  %17 = lshr i32 %16, 4
+  %17 = lshr i32 %16, 2
   %18 = or i32 %17, %16                           ; 2 uses
-  %19 = lshr i32 %18, 8
+  %19 = lshr i32 %18, 4
   %20 = or i32 %19, %18                           ; 2 uses
-  %21 = lshr i32 %20, 16
-  %22 = or i32 %21, %20
-  %23 = add i32 %22, 1
-  %24 = tail call i32 @llvm.umax.i32(i32 %23, i32 4)
-  %25 = tail call noundef i32 @llvm.umin.i32(i32 %24, i32 64) ; 6 uses
-  %26 = mul nuw nsw i32 %25, 9                    ; 3 uses
-  %27 = load ptr, ptr @_ZN15RenderingEngine11s_singletonE, align 8, !tbaa !46 ; 2 uses
-  %.not.i = icmp eq ptr %27, null
+  %21 = lshr i32 %20, 8
+  %22 = or i32 %21, %20                           ; 2 uses
+  %23 = lshr i32 %22, 16
+  %24 = or i32 %23, %22
+  %25 = add i32 %24, 1
+  %26 = tail call i32 @llvm.umax.i32(i32 %25, i32 4)
+  %27 = tail call noundef i32 @llvm.umin.i32(i32 %26, i32 64) ; 6 uses
+  %28 = mul nuw nsw i32 %27, 9                    ; 3 uses
+  %29 = load ptr, ptr @_ZN15RenderingEngine11s_singletonE, align 8, !tbaa !46 ; 2 uses
+  %.not.i = icmp eq ptr %29, null
   br i1 %.not.i, label %bb.b, label %bb.a
 
-bb.a:                                             ; preds = %.lr.ph.i.i
-  %i.i = getelementptr inbounds nuw i8, ptr %27, i64 16
+bb.a:                                             ; preds = %.lr.ph.i.i.cont
+  %i.i = getelementptr inbounds nuw i8, ptr %29, i64 16
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !59   ; 3 uses
   %.not2.i = icmp eq ptr %i.j, null
   br i1 %.not2.i, label %bb.b, label %_ZN15RenderingEngine16get_video_driverEv.exit
 
-bb.b:                                             ; preds = %bb.a, %.lr.ph.i.i
+bb.b:                                             ; preds = %bb.a, %.lr.ph.i.i.cont
   tail call void @_Z15sanity_check_fnPKcS0_jS0_(ptr noundef nonnull @.str.84, ptr noundef nonnull @.str.85, i32 noundef 106, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN15RenderingEngine16get_video_driverEv) #25
   unreachable
 
@@ -252,9 +262,9 @@ _ZN15RenderingEngine16get_video_driverEv.exit:    ; preds = %bb.a
   %i.m = load ptr, ptr %i.l, align 8
   %i.n = tail call noundef ptr %i.m(ptr noundef nonnull align 8 dereferenceable(8) %i.j), !inline_history !1 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #23
-  store i32 %26, ptr %3, align 4, !tbaa !100
+  store i32 %28, ptr %3, align 4, !tbaa !100
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i32 %26, ptr %i.o, align 4, !tbaa !101
+  store i32 %28, ptr %i.o, align 4, !tbaa !101
   %i.p = load ptr, ptr %i.n, align 8, !tbaa !40
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 600
   %i.r = load ptr, ptr %i.q, align 8
@@ -262,7 +272,7 @@ _ZN15RenderingEngine16get_video_driverEv.exit:    ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 36
   %i.u = load i32, ptr %i.t, align 4, !tbaa !122
-  %i.v = mul nuw nsw i32 %25, 36
+  %i.v = mul nuw nsw i32 %27, 36
   %i.w = icmp eq i32 %i.u, %i.v
   br i1 %i.w, label %bb.d, label %bb.c
 
@@ -271,7 +281,7 @@ bb.c:                                             ; preds = %_ZN15RenderingEngin
   unreachable
 
 bb.d:                                             ; preds = %_ZN15RenderingEngine16get_video_driverEv.exit
-  %i.x = lshr i32 %25, 1
+  %i.x = lshr i32 %27, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #23
   store i32 0, ptr %4, align 4, !tbaa !103
   %i.y = load ptr, ptr %i.s, align 8, !tbaa !40
@@ -282,18 +292,18 @@ bb.d:                                             ; preds = %_ZN15RenderingEngin
   %i.ab = getelementptr inbounds nuw i8, ptr %i.s, i64 24
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !123
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #23
-  store i32 %25, ptr %5, align 8, !tbaa !107
+  store i32 %27, ptr %5, align 8, !tbaa !107
   %.sroa.45.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 8
   store ptr %i.n, ptr %.sroa.45.0..sroa_idx, align 8, !tbaa !197
   %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store i32 %25, ptr %i.ad, align 8, !tbaa !127
+  store i32 %27, ptr %i.ad, align 8, !tbaa !127
   %i.ae = getelementptr inbounds nuw i8, ptr %5, i64 24
   store ptr %i.ac, ptr %i.ae, align 8, !tbaa !128
   %i.af = getelementptr inbounds nuw i8, ptr %5, i64 32
-  store i32 %26, ptr %i.af, align 8, !tbaa !129
+  store i32 %28, ptr %i.af, align 8, !tbaa !129
   %i.ag = getelementptr inbounds nuw i8, ptr %5, i64 36
   store i32 %i.x, ptr %i.ag, align 4, !tbaa !130
-  %.tr = trunc nuw nsw i32 %25 to i16             ; 2 uses
+  %.tr = trunc nuw nsw i32 %27 to i16             ; 2 uses
   %i.ah = shl nuw nsw i16 %.tr, 2                 ; 3 uses
   %i.ai = add nsw i16 %i.ah, -4
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #23

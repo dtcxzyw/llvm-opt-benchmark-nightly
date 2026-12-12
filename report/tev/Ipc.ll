@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #32, !noalias !1441
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #32, !noalias !1441
   %i.s = sub i64 %3, %2                           ; 4 uses

@@ -205,30 +205,28 @@ bb.jc:                                            ; preds = %_ZNK4llvm3MVT19getS
   %unroll_iter = and i64 %i.bpz, 9223372036854775806
   br label %.lr.ph3149
 
-._crit_edge3150.unr-lcssa:                        ; preds = %258
+._crit_edge3150.unr-lcssa:                        ; preds = %.lr.ph3149
   %i.bqb = and i64 %i.bpx, 1
   %lcmp.mod.not.not = icmp eq i64 %i.bqb, 0
   br i1 %lcmp.mod.not.not, label %.lr.ph3149.epil.preheader, label %._crit_edge3150
 
 .lr.ph3149.epil.preheader:                        ; preds = %._crit_edge3150.unr-lcssa, %.lr.ph3149.preheader
-  %.017233147.epil.init = phi i32 [ 0, %.lr.ph3149.preheader ], [ %.11724.1, %._crit_edge3150.unr-lcssa ] ; 3 uses
+  %.017233147.epil.init = phi i32 [ 0, %.lr.ph3149.preheader ], [ %.11724.1, %._crit_edge3150.unr-lcssa ] ; 2 uses
   %.sroa.72495.03146.epil.init = phi i32 [ 0, %.lr.ph3149.preheader ], [ %259, %._crit_edge3150.unr-lcssa ] ; 2 uses
   %.sroa.02492.03145.epil.init = phi ptr [ %i.ale, %.lr.ph3149.preheader ], [ %260, %._crit_edge3150.unr-lcssa ]
   %lcmp.mod3656 = trunc i64 %i.bpz to i1
   call void @llvm.assume(i1 %lcmp.mod3656)
   %i.bqc = load i32, ptr %.sroa.02492.03145.epil.init, align 4, !tbaa !222 ; 3 uses
   %i.bqd = icmp eq i32 %i.bqc, -1
-  br i1 %i.bqd, label %._crit_edge3150, label %.lr.ph.i.i2288.epil
-
-.lr.ph.i.i2288.epil:                              ; preds = %.lr.ph3149.epil.preheader
   %248 = call i32 @llvm.umax.i32(i32 %.sroa.72495.03146.epil.init, i32 %i.bqc)
   %249 = icmp ult i32 %248, %.017233147.epil.init
-  %.sroa.speculate.load.false.sroa.speculated.epil = call i32 @llvm.umax.i32(i32 %.sroa.72495.03146.epil.init, i32 %i.bqc)
-  %.sroa.speculated.epil = select i1 %249, i32 %.017233147.epil.init, i32 %.sroa.speculate.load.false.sroa.speculated.epil
+  %or.cond3432.epil = select i1 %i.bqd, i1 true, i1 %249
+  %.else.val.sroa.speculated.epil = call i32 @llvm.umax.i32(i32 %.sroa.72495.03146.epil.init, i32 %i.bqc)
+  %.11724.epil = select i1 %or.cond3432.epil, i32 %.017233147.epil.init, i32 %.else.val.sroa.speculated.epil
   br label %._crit_edge3150
 
-._crit_edge3150:                                  ; preds = %.lr.ph3149.epil.preheader, %.lr.ph.i.i2288.epil, %._crit_edge3150.unr-lcssa
-  %.11724.lcssa = phi i32 [ %.11724.1, %._crit_edge3150.unr-lcssa ], [ %.sroa.speculated.epil, %.lr.ph.i.i2288.epil ], [ %.017233147.epil.init, %.lr.ph3149.epil.preheader ]
+._crit_edge3150:                                  ; preds = %._crit_edge3150.unr-lcssa, %.lr.ph3149.epil.preheader
+  %.11724.lcssa = phi i32 [ %.11724.1, %._crit_edge3150.unr-lcssa ], [ %.11724.epil, %.lr.ph3149.epil.preheader ]
   %i.bqe = add i32 %.11724.lcssa, 1               ; 2 uses
   %or.cond.i2284 = icmp eq i32 %i.bqe, 0
   br i1 %or.cond.i2284, label %_ZN4llvm12PowerOf2CeilEm.exit, label %._crit_edge3150.thread
@@ -250,44 +248,32 @@ _ZN4llvm12PowerOf2CeilEm.exit:                    ; preds = %._crit_edge3150, %.
   %.not1751 = icmp eq i32 %.pre-phi, %i.ah
   br i1 %.not1751, label %.critedge1807, label %bb.jd
 
-.lr.ph3149:                                       ; preds = %258, %.lr.ph3149.preheader.new
-  %.017233147 = phi i32 [ 0, %.lr.ph3149.preheader.new ], [ %.11724.1, %258 ] ; 3 uses
-  %.sroa.72495.03146 = phi i32 [ 0, %.lr.ph3149.preheader.new ], [ %259, %258 ] ; 4 uses
-  %.sroa.02492.03145 = phi ptr [ %i.ale, %.lr.ph3149.preheader.new ], [ %260, %258 ] ; 3 uses
-  %niter = phi i64 [ 0, %.lr.ph3149.preheader.new ], [ %niter.next.1, %258 ]
-  %i.bql = load i32, ptr %.sroa.02492.03145, align 4, !tbaa !222 ; 3 uses
-  %i.bqm = icmp eq i32 %i.bql, -1
-  br i1 %i.bqm, label %.lr.ph3149.1, label %.lr.ph.i.i2288
-
-.lr.ph.i.i2288:                                   ; preds = %.lr.ph3149
-  %250 = call i32 @llvm.umax.i32(i32 %.sroa.72495.03146, i32 %i.bql)
-  %251 = icmp ult i32 %250, %.017233147
-  %.sroa.speculate.load.false.sroa.speculated = call i32 @llvm.umax.i32(i32 %.sroa.72495.03146, i32 %i.bql)
-  %.sroa.speculated = select i1 %251, i32 %.017233147, i32 %.sroa.speculate.load.false.sroa.speculated
-  br label %.lr.ph3149.1
-
-.lr.ph3149.1:                                     ; preds = %.lr.ph3149, %.lr.ph.i.i2288
-  %.11724 = phi i32 [ %.sroa.speculated, %.lr.ph.i.i2288 ], [ %.017233147, %.lr.ph3149 ] ; 3 uses
-  %252 = getelementptr inbounds nuw i8, ptr %.sroa.02492.03145, i64 4
-  %253 = load i32, ptr %252, align 4, !tbaa !222  ; 3 uses
-  %254 = icmp eq i32 %253, -1
-  br i1 %254, label %258, label %.lr.ph.i.i2288.1
-
-.lr.ph.i.i2288.1:                                 ; preds = %.lr.ph3149.1
-  %255 = or disjoint i32 %.sroa.72495.03146, 1    ; 2 uses
-  %256 = call i32 @llvm.umax.i32(i32 %255, i32 %253)
-  %257 = icmp ult i32 %256, %.11724
-  %.sroa.speculate.load.false.sroa.speculated.1 = call i32 @llvm.umax.i32(i32 %255, i32 %253)
-  %.sroa.speculated.1 = select i1 %257, i32 %.11724, i32 %.sroa.speculate.load.false.sroa.speculated.1
-  br label %258
-
-258:                                              ; preds = %.lr.ph.i.i2288.1, %.lr.ph3149.1
-  %.11724.1 = phi i32 [ %.sroa.speculated.1, %.lr.ph.i.i2288.1 ], [ %.11724, %.lr.ph3149.1 ] ; 3 uses
+.lr.ph3149:                                       ; preds = %.lr.ph3149, %.lr.ph3149.preheader.new
+  %.017233147 = phi i32 [ 0, %.lr.ph3149.preheader.new ], [ %.11724.1, %.lr.ph3149 ] ; 2 uses
+  %.sroa.72495.03146 = phi i32 [ 0, %.lr.ph3149.preheader.new ], [ %259, %.lr.ph3149 ] ; 4 uses
+  %.sroa.02492.03145 = phi ptr [ %i.ale, %.lr.ph3149.preheader.new ], [ %260, %.lr.ph3149 ] ; 3 uses
+  %niter = phi i64 [ 0, %.lr.ph3149.preheader.new ], [ %niter.next.1, %.lr.ph3149 ]
+  %250 = load i32, ptr %.sroa.02492.03145, align 4, !tbaa !222 ; 3 uses
+  %251 = icmp eq i32 %250, -1
+  %252 = call i32 @llvm.umax.i32(i32 %.sroa.72495.03146, i32 %250)
+  %253 = icmp ult i32 %252, %.017233147
+  %or.cond3432 = select i1 %251, i1 true, i1 %253
+  %.else.val.sroa.speculated = call i32 @llvm.umax.i32(i32 %.sroa.72495.03146, i32 %250)
+  %.11724 = select i1 %or.cond3432, i32 %.017233147, i32 %.else.val.sroa.speculated ; 2 uses
+  %254 = or disjoint i32 %.sroa.72495.03146, 1    ; 2 uses
+  %255 = getelementptr inbounds nuw i8, ptr %.sroa.02492.03145, i64 4
+  %i.bql = load i32, ptr %255, align 4, !tbaa !222 ; 3 uses
+  %256 = icmp eq i32 %i.bql, -1
+  %257 = call i32 @llvm.umax.i32(i32 %254, i32 %i.bql)
+  %258 = icmp ult i32 %257, %.11724
+  %or.cond3432.1 = select i1 %256, i1 true, i1 %258
+  %.else.val.sroa.speculated.1 = call i32 @llvm.umax.i32(i32 %254, i32 %i.bql)
+  %.11724.1 = select i1 %or.cond3432.1, i32 %.11724, i32 %.else.val.sroa.speculated.1 ; 3 uses
   %259 = add nuw i32 %.sroa.72495.03146, 2        ; 2 uses
   %260 = getelementptr inbounds nuw i8, ptr %.sroa.02492.03145, i64 8 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
-  %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %._crit_edge3150.unr-lcssa, label %.lr.ph3149
+  %i.bqm = icmp eq i64 %niter.next.1, %unroll_iter
+  br i1 %i.bqm, label %._crit_edge3150.unr-lcssa, label %.lr.ph3149
 
 bb.jd:                                            ; preds = %_ZN4llvm12PowerOf2CeilEm.exit
   %i.bqn = zext i16 %i.bpl to i64

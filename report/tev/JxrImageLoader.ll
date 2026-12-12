@@ -205,10 +205,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !1875
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !1875
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -611,10 +611,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !2054
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !2054
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -1017,10 +1017,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !2155
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !2155
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -1423,10 +1423,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !2256
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !2256
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -1829,10 +1829,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !2357
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !2357
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -2235,10 +2235,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !2456
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !2456
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -2641,7 +2641,7 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !2543
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !2543
   %i.s = sub i64 %3, %2                           ; 4 uses
@@ -3044,7 +3044,7 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !2612
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !2612
   %i.s = sub i64 %3, %2                           ; 4 uses
@@ -3447,10 +3447,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !2798
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !2798
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -3853,10 +3853,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !2897
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !2897
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -4259,10 +4259,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !2997
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !2997
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -4665,10 +4665,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !3097
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !3097
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -5071,10 +5071,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !3197
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !3197
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -5477,10 +5477,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !3297
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !3297
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -5883,10 +5883,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !3428
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !3428
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -6289,10 +6289,10 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !3527
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !3527
-  %i.s = sub i32 %3, %2                           ; 4 uses
+  %i.s = sub nsw i32 %3, %2                       ; 4 uses
   %i.t = add i64 %4, 65535
   %i.u = lshr i64 %i.t, 16
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -6695,7 +6695,7 @@ bb.d:                                             ; preds = %bb.a
           cleanup
   br label %.body
 
-bb.e:                                             ; preds = %bb.b, %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.b
   call void @_ZNSt3__16futureIvED1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %7) #39, !noalias !3613
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39, !noalias !3613
   %i.s = sub i64 %3, %2                           ; 4 uses

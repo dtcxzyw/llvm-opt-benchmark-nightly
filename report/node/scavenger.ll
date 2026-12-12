@@ -205,7 +205,7 @@ declare void @_ZN2v88internal17SemiSpaceNewSpace14SwapSemiSpacesEv(ptr noundef n
 declare void @_ZN2v88internal19NewLargeObjectSpace4FlipEv(ptr noundef nonnull align 8 dereferenceable(280)) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden noundef range(i32 1, -2147483648) i32 @_ZN2v88internal18ScavengerCollector21NumberOfScavengeTasksEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(96) %0) local_unnamed_addr #0 align 2 !guid !320 {
+define hidden noundef range(i32 1, 9) i32 @_ZN2v88internal18ScavengerCollector21NumberOfScavengeTasksEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(96) %0) local_unnamed_addr #0 align 2 !guid !320 {
 bb.a:
   %i.a = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN2v88internal8v8_flagsE, i64 1102), align 2, !range !140, !noundef !141
   %i.b = trunc nuw i8 %i.a to i1
