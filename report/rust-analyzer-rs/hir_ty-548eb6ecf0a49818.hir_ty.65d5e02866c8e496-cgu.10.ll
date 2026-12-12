@@ -205,13 +205,13 @@ _RINvXs8G_CsileJQcQObtj_7hir_defNtB7_12GenericDefIdNtNtCshzWfHUSfYae_4core4hash4
 
 bb.b:                                             ; preds = %bb.a
   %i.o = zext nneg i32 %i.e to i64
-  %i.p = add nsw i64 %i.c, %i.o
+  %i.p = add nuw nsw i64 %i.c, %i.o
   %i.q = mul i64 %i.p, -1065810590584100411
   br label %_RINvXs3_NtNtCshzWfHUSfYae_4core4hash5implsRINtNvNtCs8K4cjrcxBsw_6hir_ty2dbs2_1__9StructKeyNtBK_12AnonConstLocENtB8_4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherEBM_.exit
 
 bb.c:                                             ; preds = %bb.a
   %i.r = zext nneg i32 %i.e to i64
-  %i.s = add nsw i64 %i.c, %i.r
+  %i.s = add nuw nsw i64 %i.c, %i.r
   %i.t = mul i64 %i.s, -1065810590584100411
   br label %_RINvXs3_NtNtCshzWfHUSfYae_4core4hash5implsRINtNvNtCs8K4cjrcxBsw_6hir_ty2dbs2_1__9StructKeyNtBK_12AnonConstLocENtB8_4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherEBM_.exit
 
@@ -614,13 +614,13 @@ _RINvXs8G_CsileJQcQObtj_7hir_defNtB7_12GenericDefIdNtNtCshzWfHUSfYae_4core4hash4
 
 bb.b:                                             ; preds = %bb.a
   %i.o = zext nneg i32 %i.e to i64
-  %i.p = add nsw i64 %i.c, %i.o
+  %i.p = add nuw nsw i64 %i.c, %i.o
   %i.q = mul i64 %i.p, -1065810590584100411
   br label %_RINvXs3_NtNtCshzWfHUSfYae_4core4hash5implsRTNtNtCs8K4cjrcxBsw_6hir_ty2db12AnonConstLocENtB8_4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherEBK_.exit
 
 bb.c:                                             ; preds = %bb.a
   %i.r = zext nneg i32 %i.e to i64
-  %i.s = add nsw i64 %i.c, %i.r
+  %i.s = add nuw nsw i64 %i.c, %i.r
   %i.t = mul i64 %i.s, -1065810590584100411
   br label %_RINvXs3_NtNtCshzWfHUSfYae_4core4hash5implsRTNtNtCs8K4cjrcxBsw_6hir_ty2db12AnonConstLocENtB8_4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherEBK_.exit
 
