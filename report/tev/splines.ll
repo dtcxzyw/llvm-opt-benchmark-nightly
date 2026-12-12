@@ -205,6 +205,54 @@ begin_hunk_0_@_ZNK3jxl15QuantizedSpline10DequantizeERKNS_6Spline5PointEiffmPmRS1
   store <4 x float> %i.lq, ptr %i.lp, align 8, !tbaa !27
   br label %.preheader
 
+.preheader.1:                                     ; preds = %.preheader, %.preheader.1
+  %indvars.iv229.1 = phi i64 [ %indvars.iv.next230.1.1, %.preheader.1 ], [ 0, %.preheader ] ; 3 uses
+  %8 = phi i64 [ %25, %.preheader.1 ], [ 0, %.preheader ]
+  %9 = getelementptr inbounds nuw [4 x i8], ptr %i.gk, i64 %indvars.iv229.1
+  %10 = load i32, ptr %9, align 8, !tbaa !36
+  %11 = tail call i32 @llvm.abs.i32(i32 %10, i1 true)
+  %12 = uitofp nneg i32 %11 to float
+  %13 = fmul float %i.ek, %12
+  %14 = tail call noundef float @llvm.ceil.f32(float %13)
+  %15 = fptoui float %14 to i64
+  %16 = add i64 %8, %15
+  %17 = getelementptr inbounds nuw [4 x i8], ptr %i.gk, i64 %indvars.iv229.1
+  %18 = getelementptr inbounds nuw i8, ptr %17, i64 4
+  %19 = load i32, ptr %18, align 4, !tbaa !36
+  %20 = tail call i32 @llvm.abs.i32(i32 %19, i1 true)
+  %21 = uitofp nneg i32 %20 to float
+  %22 = fmul float %i.ek, %21
+  %23 = tail call noundef float @llvm.ceil.f32(float %22)
+  %24 = fptoui float %23 to i64
+  %25 = add i64 %16, %24                          ; 5 uses
+  %indvars.iv.next230.1.1 = add nuw nsw i64 %indvars.iv229.1, 2 ; 2 uses
+  %exitcond232.1.not.1 = icmp eq i64 %indvars.iv.next230.1.1, 32
+  br i1 %exitcond232.1.not.1, label %.preheader.2, label %.preheader.1, !llvm.loop !151
+
+.preheader.2:                                     ; preds = %.preheader.1, %.preheader.2
+  %indvars.iv229.2 = phi i64 [ %indvars.iv.next230.2.1, %.preheader.2 ], [ 0, %.preheader.1 ] ; 3 uses
+  %26 = phi i64 [ %43, %.preheader.2 ], [ 0, %.preheader.1 ]
+  %27 = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %indvars.iv229.2
+  %28 = load i32, ptr %27, align 8, !tbaa !36
+  %29 = tail call i32 @llvm.abs.i32(i32 %28, i1 true)
+  %30 = uitofp nneg i32 %29 to float
+  %31 = fmul float %i.ek, %30
+  %32 = tail call noundef float @llvm.ceil.f32(float %31)
+  %33 = fptoui float %32 to i64
+  %34 = add i64 %26, %33
+  %35 = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %indvars.iv229.2
+  %36 = getelementptr inbounds nuw i8, ptr %35, i64 4
+  %37 = load i32, ptr %36, align 4, !tbaa !36
+  %38 = tail call i32 @llvm.abs.i32(i32 %37, i1 true)
+  %39 = uitofp nneg i32 %38 to float
+  %40 = fmul float %i.ek, %39
+  %41 = tail call noundef float @llvm.ceil.f32(float %40)
+  %42 = fptoui float %41 to i64
+  %43 = add i64 %34, %42                          ; 2 uses
+  %indvars.iv.next230.2.1 = add nuw nsw i64 %indvars.iv229.2, 2 ; 2 uses
+  %exitcond232.2.not.1 = icmp eq i64 %indvars.iv.next230.2.1, 32
+  br i1 %exitcond232.2.not.1, label %.peel.next242, label %.preheader.2, !llvm.loop !151
+
 .peel.next242:                                    ; preds = %.preheader.2
   %i.lr = tail call noundef float @llvm.fabs.f32(float %3)
   %i.ls = tail call noundef float @llvm.ceil.f32(float %i.lr)
@@ -309,55 +357,7 @@ vector.body308:                                   ; preds = %vector.body308, %.p
   %i.oq = add <2 x i64> %i.oo, %vec.phi310        ; 2 uses
   %index.next313 = add nuw i64 %index309, 4       ; 2 uses
   %i.or = icmp eq i64 %index.next313, 28
-  br i1 %i.or, label %.loopexit244, label %vector.body308, !llvm.loop !151
-
-.preheader.1:                                     ; preds = %.preheader, %.preheader.1
-  %indvars.iv229.1 = phi i64 [ %indvars.iv.next230.1.1, %.preheader.1 ], [ 0, %.preheader ] ; 3 uses
-  %8 = phi i64 [ %25, %.preheader.1 ], [ 0, %.preheader ]
-  %9 = getelementptr inbounds nuw [4 x i8], ptr %i.gk, i64 %indvars.iv229.1
-  %10 = load i32, ptr %9, align 8, !tbaa !36
-  %11 = tail call i32 @llvm.abs.i32(i32 %10, i1 true)
-  %12 = uitofp nneg i32 %11 to float
-  %13 = fmul float %i.ek, %12
-  %14 = tail call noundef float @llvm.ceil.f32(float %13)
-  %15 = fptoui float %14 to i64
-  %16 = add i64 %8, %15
-  %17 = getelementptr inbounds nuw [4 x i8], ptr %i.gk, i64 %indvars.iv229.1
-  %18 = getelementptr inbounds nuw i8, ptr %17, i64 4
-  %19 = load i32, ptr %18, align 4, !tbaa !36
-  %20 = tail call i32 @llvm.abs.i32(i32 %19, i1 true)
-  %21 = uitofp nneg i32 %20 to float
-  %22 = fmul float %i.ek, %21
-  %23 = tail call noundef float @llvm.ceil.f32(float %22)
-  %24 = fptoui float %23 to i64
-  %25 = add i64 %16, %24                          ; 5 uses
-  %indvars.iv.next230.1.1 = add nuw nsw i64 %indvars.iv229.1, 2 ; 2 uses
-  %exitcond232.1.not.1 = icmp eq i64 %indvars.iv.next230.1.1, 32
-  br i1 %exitcond232.1.not.1, label %.preheader.2, label %.preheader.1, !llvm.loop !152
-
-.preheader.2:                                     ; preds = %.preheader.1, %.preheader.2
-  %indvars.iv229.2 = phi i64 [ %indvars.iv.next230.2.1, %.preheader.2 ], [ 0, %.preheader.1 ] ; 3 uses
-  %26 = phi i64 [ %43, %.preheader.2 ], [ 0, %.preheader.1 ]
-  %27 = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %indvars.iv229.2
-  %28 = load i32, ptr %27, align 8, !tbaa !36
-  %29 = tail call i32 @llvm.abs.i32(i32 %28, i1 true)
-  %30 = uitofp nneg i32 %29 to float
-  %31 = fmul float %i.ek, %30
-  %32 = tail call noundef float @llvm.ceil.f32(float %31)
-  %33 = fptoui float %32 to i64
-  %34 = add i64 %26, %33
-  %35 = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %indvars.iv229.2
-  %36 = getelementptr inbounds nuw i8, ptr %35, i64 4
-  %37 = load i32, ptr %36, align 4, !tbaa !36
-  %38 = tail call i32 @llvm.abs.i32(i32 %37, i1 true)
-  %39 = uitofp nneg i32 %38 to float
-  %40 = fmul float %i.ek, %39
-  %41 = tail call noundef float @llvm.ceil.f32(float %40)
-  %42 = fptoui float %41 to i64
-  %43 = add i64 %34, %42                          ; 2 uses
-  %indvars.iv.next230.2.1 = add nuw nsw i64 %indvars.iv229.2, 2 ; 2 uses
-  %exitcond232.2.not.1 = icmp eq i64 %indvars.iv.next230.2.1, 32
-  br i1 %exitcond232.2.not.1, label %.peel.next242, label %.preheader.2, !llvm.loop !152
+  br i1 %i.or, label %.loopexit244, label %vector.body308, !llvm.loop !152
 
 .preheader:                                       ; preds = %.preheader, %.preheader187
   %indvars.iv229 = phi i64 [ 0, %.preheader187 ], [ %indvars.iv.next230.1328, %.preheader ] ; 3 uses
@@ -381,7 +381,7 @@ vector.body308:                                   ; preds = %vector.body308, %.p
   %i.pj = add i64 %i.pa, %i.pi                    ; 2 uses
   %indvars.iv.next230.1328 = add nuw nsw i64 %indvars.iv229, 2 ; 2 uses
   %exitcond232.not.1 = icmp eq i64 %indvars.iv.next230.1328, 32
-  br i1 %exitcond232.not.1, label %.preheader.1, label %.preheader, !llvm.loop !152
+  br i1 %exitcond232.not.1, label %.preheader.1, label %.preheader, !llvm.loop !151
 
 .loopexit244:                                     ; preds = %vector.body308
   %bin.rdx = add <2 x i64> %i.oq, %i.op
@@ -784,8 +784,8 @@ attributes #28 = { noreturn nounwind "no-builtin-fread" "no-builtin-fwrite" }
 !148 = distinct !{!148, !147, !"_ZNSt3__121__unwrap_and_dispatchB8nn180100INS_10__overloadINS_11__move_loopINS_17_ClassicAlgPolicyEEENS_14__move_trivialEEENS_16reverse_iteratorIPN3jxl6Spline5PointEEESC_SC_TnNS_9enable_ifIXsr12__can_rewrapIT0_T1_T2_EE5valueEiE4typeELi0EEENS_4pairISE_SG_EESE_SF_SG_: argument 0"}
 !149 = distinct !{!149, i1 true, !"_ZNKSt3__111__move_loopINS_17_ClassicAlgPolicyEEclB8nn180100INS_16reverse_iteratorIPN3jxl6Spline5PointEEES9_S9_EENS_4pairIT_T1_EESB_T0_SC_"}
 !150 = distinct !{!150, !149, !"_ZNKSt3__111__move_loopINS_17_ClassicAlgPolicyEEclB8nn180100INS_16reverse_iteratorIPN3jxl6Spline5PointEEES9_S9_EENS_4pairIT_T1_EESB_T0_SC_: argument 0"}
-!151 = distinct !{!151, !31, !156, !157, !158}
-!152 = distinct !{!152, !31}
+!151 = distinct !{!151, !31}
+!152 = distinct !{!152, !31, !156, !157, !158}
 !153 = !{!134, !132, !130, !128}
 !154 = !{!142, !140, !138, !136}
 !155 = !{!150, !148, !146, !144}

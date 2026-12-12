@@ -204,7 +204,7 @@ bb.dm:                                            ; preds = %bb.dl
 
 _ZN12_GLOBAL__N_115DataSendContext10FlushBytesEv.exit.i: ; preds = %bb.dm, %bb.dl, %bb.dk, %bb.dj
   %i.zk = phi i1 [ false, %bb.dk ], [ false, %bb.dj ], [ false, %bb.dl ], [ %i.zj, %bb.dm ] ; 3 uses
-  %i.zl = call i64 @llvm.umin.i64(i64 %.sroa.speculated.i16.i, i64 %i.yy) ; 4 uses
+  %i.zl = call i64 @llvm.umin.i64(i64 %i.yy, i64 %.sroa.speculated.i16.i) ; 4 uses
   %i.zm = trunc nuw i64 %i.zl to i32
   %i.zn = load i32, ptr %i.xe, align 8, !tbaa !453
   %i.zo = zext i1 %i.zk to i32
