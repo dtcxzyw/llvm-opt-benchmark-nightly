@@ -204,6 +204,7 @@ bb.a:
   %i.e = load i32, ptr @default_utf8, align 4
   %.not14 = icmp eq i32 %i.e, 0
   %i.f = select i1 %.not14, i16 0, i16 12288
+  %invariant.op28 = or disjoint i16 %invariant.op, %i.f
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.b
@@ -211,8 +212,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   %i.g = getelementptr [5 x i8], ptr @kbd_table, i64 %indvars.iv ; 4 uses
   %i.h = getelementptr i8, ptr %i.g, i64 2        ; 2 uses
   %i.i = load i16, ptr %i.h, align 1
-  %i.j = and i16 %i.i, -3872
-  %.reass = add nuw nsw i16 %i.j, %invariant.op
+  %i.j = and i16 %i.i, -32544
   store i8 0, ptr %i.g, align 1
   %i.k = getelementptr i8, ptr %i.g, i64 1
   store i8 0, ptr %i.k, align 1
@@ -221,8 +221,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   %i.n = and i8 %i.m, -32
   %i.o = or disjoint i8 %i.n, 20
   store i8 %i.o, ptr %i.l, align 1
-  %0 = and i16 %.reass, -32028
-  %i.p = or disjoint i16 %i.f, %0
+  %i.p = or disjoint i16 %i.j, %invariant.op28
   store i16 %i.p, ptr %i.h, align 1
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 63
