@@ -205,21 +205,17 @@ bb.an:                                            ; preds = %bb.ag
   call fastcc void @_RNvXsbx_NtCskLngH8kgpZI_15ruff_python_ast9generatedNtB6_4ExprNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone(ptr noalias noundef align 8 captures(none) dereferenceable(72) %i.i, ptr noundef nonnull align 8 %i.eb), !noalias !7719
   %i.ez = add nsw i64 %i.ed, -1                   ; 2 uses
   %i.fa = getelementptr inbounds nuw i8, ptr %i.eb, i64 72 ; 2 uses
-  %.idx = mul i64 %i.ed, 72                       ; 2 uses
-  %2 = icmp eq i64 %.idx, 72
-  br i1 %2, label %.loopexit22.i, label %.lr.ph
-
-.lr.ph:                                           ; preds = %bb.an
-  %3 = getelementptr i8, ptr %i.eb, i64 %.idx
+  %.idx = mul i64 %i.ed, 72
+  %2 = getelementptr i8, ptr %i.eb, i64 %.idx
   br label %bb.ap
 
 bb.ao:                                            ; preds = %bb.ap
   %i.fb = icmp eq ptr %i.fa, %i.fd
   br i1 %i.fb, label %.loopexit22.i, label %bb.ap
 
-bb.ap:                                            ; preds = %.lr.ph, %bb.ao
-  %.sroa.03.0.i.i.i59 = phi i64 [ %i.ez, %.lr.ph ], [ %i.fe, %bb.ao ] ; 2 uses
-  %i.fc = phi ptr [ %3, %.lr.ph ], [ %i.fd, %bb.ao ]
+bb.ap:                                            ; preds = %bb.an, %bb.ao
+  %.sroa.03.0.i.i.i59 = phi i64 [ %i.ez, %bb.an ], [ %i.fe, %bb.ao ] ; 2 uses
+  %i.fc = phi ptr [ %2, %bb.an ], [ %i.fd, %bb.ao ]
   %i.fd = getelementptr inbounds i8, ptr %i.fc, i64 -72 ; 3 uses
   %i.fe = add nsw i64 %.sroa.03.0.i.i.i59, -1     ; 2 uses
   %.val.i.i.i = load i32, ptr %i.fd, align 8, !range !38, !noalias !7720, !noundef !27
@@ -231,9 +227,9 @@ _RNvXs8_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range14RangeInclusivej
   call void @llvm.assume(i1 %i.ff)
   br label %.loopexit22.i
 
-.loopexit22.i:                                    ; preds = %bb.ao, %bb.an, %_RNvXs8_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range14RangeInclusivejEINtB5_10SliceIndexSNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprE5indexCsEhZmuQNqkz_11ruff_linter.exit.i.i
-  %.sroa.3.0.i.i = phi i64 [ %.sroa.03.0.i.i.i59, %_RNvXs8_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range14RangeInclusivejEINtB5_10SliceIndexSNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprE5indexCsEhZmuQNqkz_11ruff_linter.exit.i.i ], [ 0, %bb.an ], [ 0, %bb.ao ]
-  %.sroa.0.0.i.i = phi ptr [ %i.fa, %_RNvXs8_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range14RangeInclusivejEINtB5_10SliceIndexSNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprE5indexCsEhZmuQNqkz_11ruff_linter.exit.i.i ], [ inttoptr (i64 8 to ptr), %bb.an ], [ inttoptr (i64 8 to ptr), %bb.ao ] ; 2 uses
+.loopexit22.i:                                    ; preds = %bb.ao, %_RNvXs8_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range14RangeInclusivejEINtB5_10SliceIndexSNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprE5indexCsEhZmuQNqkz_11ruff_linter.exit.i.i
+  %.sroa.3.0.i.i = phi i64 [ %.sroa.03.0.i.i.i59, %_RNvXs8_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range14RangeInclusivejEINtB5_10SliceIndexSNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprE5indexCsEhZmuQNqkz_11ruff_linter.exit.i.i ], [ 0, %bb.ao ]
+  %.sroa.0.0.i.i = phi ptr [ %i.fa, %_RNvXs8_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range14RangeInclusivejEINtB5_10SliceIndexSNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprE5indexCsEhZmuQNqkz_11ruff_linter.exit.i.i ], [ inttoptr (i64 8 to ptr), %bb.ao ] ; 2 uses
   %i.fg = getelementptr inbounds nuw [72 x i8], ptr %.sroa.0.0.i.i, i64 %.sroa.3.0.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !7721)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %i.j, ptr noundef nonnull readonly align 8 dereferenceable(72) %i.i, i64 72, i1 false), !alias.scope !7722, !noalias !7719

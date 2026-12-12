@@ -205,8 +205,8 @@ _RINvNtCs7TFy6xBzIN2_9atoi_simd8fallback12parse_fb_posKyffffffff_Kb1_ECskY9G75ZW
   %i.cq = lshr exact i64 %i.cp, 16, !dbg !112294
   %i.cr = mul i64 %i.cq, 42949672960001, !dbg !112295 ; 2 uses
   %i.cs = lshr exact i64 %i.cr, 32, !dbg !112296
-  %i.ct = trunc nuw i64 %i.cs to i32, !dbg !112297
-  %i.cu = icmp ugt i64 %i.cr, 55834574847, !dbg !112298
+  %i.ct = trunc nuw nsw i64 %i.cs to i32, !dbg !112297
+  %i.cu = icmp samesign ugt i64 %i.cr, 55834574847, !dbg !112298
   br i1 %i.cu, label %bb.an, label %.thread266, !dbg !112298
 
 bb.n:                                             ; preds = %bb.e
@@ -300,7 +300,7 @@ _RINvNtCs7TFy6xBzIN2_9atoi_simd8fallback12parse_fb_posKyffffffff_Kb1_ECskY9G75ZW
   %i.ef = lshr exact i64 %i.ee, 16, !dbg !112335
   %i.eg = mul i64 %i.ef, 42949672960001, !dbg !112336
   %i.eh = lshr exact i64 %i.eg, 32, !dbg !112337
-  %i.ei = trunc nuw i64 %i.eh to i32, !dbg !112338
+  %i.ei = trunc nuw nsw i64 %i.eh to i32, !dbg !112338
   br label %.thread266, !dbg !112339
 
 bb.y:                                             ; preds = %bb.e
@@ -332,7 +332,7 @@ _RINvNtCs7TFy6xBzIN2_9atoi_simd8fallback12parse_fb_posKyffffffff_Kb1_ECskY9G75ZW
   %i.ey = lshr exact i64 %i.ex, 16, !dbg !112356
   %i.ez = mul i64 %i.ey, 42949672960001, !dbg !112357
   %i.fa = lshr exact i64 %i.ez, 32, !dbg !112358
-  %i.fb = trunc nuw i64 %i.fa to i32, !dbg !112359
+  %i.fb = trunc nuw nsw i64 %i.fa to i32, !dbg !112359
   br label %.thread266, !dbg !112360
 
 bb.aa:                                            ; preds = %bb.e
@@ -364,7 +364,7 @@ _RINvNtCs7TFy6xBzIN2_9atoi_simd8fallback12parse_fb_posKyffffffff_Kb1_ECskY9G75ZW
   %i.fr = lshr exact i64 %i.fq, 16, !dbg !112377
   %i.fs = mul i64 %i.fr, 42949672960001, !dbg !112378
   %i.ft = lshr exact i64 %i.fs, 32, !dbg !112379
-  %i.fu = trunc nuw i64 %i.ft to i32, !dbg !112380
+  %i.fu = trunc nuw nsw i64 %i.ft to i32, !dbg !112380
   br label %.thread266, !dbg !112381
 
 bb.ac:                                            ; preds = %bb.e
@@ -396,7 +396,7 @@ _RINvNtCs7TFy6xBzIN2_9atoi_simd8fallback12parse_fb_posKyffffffff_Kb1_ECskY9G75ZW
   %i.gk = lshr exact i64 %i.gj, 16, !dbg !112398
   %i.gl = mul i64 %i.gk, 42949672960001, !dbg !112399
   %i.gm = lshr exact i64 %i.gl, 32, !dbg !112400
-  %i.gn = trunc nuw i64 %i.gm to i32, !dbg !112401
+  %i.gn = trunc nuw nsw i64 %i.gm to i32, !dbg !112401
   br label %.thread266, !dbg !112402
 
 bb.ae:                                            ; preds = %bb.e
@@ -609,10 +609,9 @@ bb.as:                                            ; preds = %_RNvNtCs7TFy6xBzIN2
   %i.kj = and i64 %i.ki, 71776119061217280, !dbg !112485
   %i.kk = mul i64 %i.kj, 6553601, !dbg !112486
   %i.kl = lshr exact i64 %i.kk, 16, !dbg !112487
-  %i.km = mul i64 %i.kl, 42949672960001, !dbg !112488 ; 2 uses
+  %i.km = mul i64 %i.kl, 42949672960001, !dbg !112488
   %i.kn = lshr exact i64 %i.km, 32, !dbg !112489
-  %5 = icmp ugt i64 %i.km, 9223372032559808512, !dbg !112479
-  br i1 %5, label %_RINvNtCs7TFy6xBzIN2_9atoi_simd6linker29atoi_simd_parse_prefix_signedlKb1_Kb0_ECskY9G75ZWc4U_11polars_expr.exit.thread248, label %bb.au, !dbg !112479
+  br label %bb.au, !dbg !112479
 
 _RNvNtCs7TFy6xBzIN2_9atoi_simd8fallback6load_8.exit168: ; preds = %bb.ar
   %i.ko = getelementptr inbounds nuw i8, ptr %i.jr, i64 1, !dbg !112490
@@ -636,7 +635,7 @@ bb.at:                                            ; preds = %bb.ae
   store i32 0, ptr %0, align 4, !dbg !112499
   br label %_RNvMNtNtCs9o5SvTbM2BP_6chrono5naive4dateNtB2_9NaiveDate16and_hms_nano_opt.exit, !dbg !112500
 
-_RINvNtCs7TFy6xBzIN2_9atoi_simd6linker29atoi_simd_parse_prefix_signedlKb1_Kb0_ECskY9G75ZWc4U_11polars_expr.exit.thread248: ; preds = %_RNvNtCs7TFy6xBzIN2_9atoi_simd8fallback6load_8.exit168, %_RNvNtCs7TFy6xBzIN2_9atoi_simd8fallback6load_8.exit244, %bb.as
+_RINvNtCs7TFy6xBzIN2_9atoi_simd6linker29atoi_simd_parse_prefix_signedlKb1_Kb0_ECskY9G75ZWc4U_11polars_expr.exit.thread248: ; preds = %_RNvNtCs7TFy6xBzIN2_9atoi_simd8fallback6load_8.exit168, %_RNvNtCs7TFy6xBzIN2_9atoi_simd8fallback6load_8.exit244
   store i32 0, ptr %0, align 4, !dbg !112501
   br label %_RNvMNtNtCs9o5SvTbM2BP_6chrono5naive4dateNtB2_9NaiveDate16and_hms_nano_opt.exit, !dbg !112502
 
