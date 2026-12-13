@@ -205,7 +205,7 @@ bb.cb:                                            ; preds = %yyjson_mut_ptr_addx
 ; Function Attrs: nounwind uwtable
 define ptr @yyjson_merge_patch(ptr nofree noundef captures(address_is_null) %0, ptr nofree noundef readonly captures(address) %1, ptr nofree noundef readonly captures(address) %2) local_unnamed_addr #10 {
 bb.a:
-  %3 = alloca %struct.yyjson_val, align 8         ; 8 uses
+  %3 = alloca %struct.yyjson_val, align 16        ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #33
   %.not.i76 = icmp eq ptr %2, null
   %.058.sroa.gep = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
@@ -252,7 +252,7 @@ unsafe_yyjson_mut_val.exit.i:                     ; preds = %.unsafe_yyjson_mut_
 
 bb.e:                                             ; preds = %unsafe_yyjson_mut_val.exit.i
   store i64 7, ptr %i.l, align 8, !tbaa !102
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, i8 0, i64 16, i1 false)
   %.not.i75 = icmp eq ptr %1, null
   br i1 %.not.i75, label %.thread107, label %yyjson_is_obj.exit
 
@@ -263,11 +263,8 @@ yyjson_is_obj.exit:                               ; preds = %bb.e
   br i1 %i.p, label %bb.f, label %.thread107
 
 .thread107:                                       ; preds = %yyjson_is_obj.exit, %bb.e
-  store i64 7, ptr %3, align 8, !tbaa !99
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %5 = getelementptr inbounds nuw i8, ptr %i.l, i64 8
-  %6 = load i64, ptr %5, align 8, !tbaa !100
-  store i64 %6, ptr %4, align 8, !tbaa !100
+  %4 = load <2 x i64>, ptr %i.l, align 8
+  store <2 x i64> %4, ptr %3, align 16
   br label %yyjson_is_obj.exit.i
 
 bb.f:                                             ; preds = %yyjson_is_obj.exit
@@ -533,12 +530,11 @@ yyjson_mut_obj.exit.thread:                       ; preds = %yyjson_mut_is_obj.e
 ; Function Attrs: nounwind uwtable
 define ptr @yyjson_mut_merge_patch(ptr noundef %0, ptr nofree noundef readonly captures(address_is_null) %1, ptr nofree noundef readonly captures(address_is_null) %2) local_unnamed_addr #10 {
 bb.a:
-  %.sroa.0 = alloca i64, align 8                  ; 5 uses
-  %.sroa.5 = alloca i64, align 8                  ; 5 uses
+  %.sroa.0 = alloca <2 x i64>, align 16           ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5)
   %.not.i80 = icmp eq ptr %2, null
   %.060.sroa.gep115 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
+  %.sroa.0.8.gep116.sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0, i64 8
   br i1 %.not.i80, label %yyjson_mut_val_mut_copy.exit, label %yyjson_mut_is_obj.exit81, !prof !169
 
 yyjson_mut_is_obj.exit81:                         ; preds = %bb.a
@@ -584,8 +580,7 @@ unsafe_yyjson_mut_val.exit.i:                     ; preds = %.unsafe_yyjson_mut_
 
 bb.g:                                             ; preds = %unsafe_yyjson_mut_val.exit.i
   store i64 7, ptr %i.l, align 8, !tbaa !102
-  store i64 0, ptr %.sroa.0, align 8
-  store i64 0, ptr %.sroa.5, align 8
+  store <2 x i64> zeroinitializer, ptr %.sroa.0, align 16
   %.not.i78 = icmp eq ptr %1, null
   br i1 %.not.i78, label %.thread127, label %yyjson_mut_is_obj.exit79
 
@@ -596,10 +591,8 @@ yyjson_mut_is_obj.exit79:                         ; preds = %bb.g
   br i1 %i.p, label %yyjson_mut_obj_size.exit87, label %.thread127
 
 .thread127:                                       ; preds = %yyjson_mut_is_obj.exit79, %bb.g
-  store i64 7, ptr %.sroa.0, align 8, !tbaa !102
-  %3 = getelementptr inbounds nuw i8, ptr %i.l, i64 8
-  %4 = load i64, ptr %3, align 8, !tbaa !100
-  store i64 %4, ptr %.sroa.5, align 8, !tbaa !100
+  %3 = load <2 x i64>, ptr %i.l, align 8
+  store <2 x i64> %3, ptr %.sroa.0, align 16
   br label %yyjson_mut_is_obj.exit.i
 
 yyjson_mut_obj_size.exit87:                       ; preds = %yyjson_mut_is_obj.exit79
@@ -744,7 +737,7 @@ bb.p:                                             ; preds = %yyjson_mut_obj_add.
   br i1 %exitcond.not, label %yyjson_mut_is_obj.exit.i, label %yyjson_mut_is_obj.exit.i.i91, !llvm.loop !456
 
 yyjson_mut_is_obj.exit.i:                         ; preds = %bb.p, %yyjson_mut_obj_size.exit87, %.thread127
-  %.060.sroa.phi114132173 = phi ptr [ %.sroa.5, %.thread127 ], [ %.060.sroa.gep115, %yyjson_mut_obj_size.exit87 ], [ %.060.sroa.gep115, %bb.p ]
+  %.060.sroa.phi114132173 = phi ptr [ %.sroa.0.8.gep116.sroa_idx, %.thread127 ], [ %.060.sroa.gep115, %yyjson_mut_obj_size.exit87 ], [ %.060.sroa.gep115, %bb.p ]
   %.060133171 = phi ptr [ %.sroa.0, %.thread127 ], [ %1, %yyjson_mut_obj_size.exit87 ], [ %1, %bb.p ]
   %i.bu = load i64, ptr %2, align 8, !tbaa !99    ; 2 uses
   %i.bv = and i64 %i.bu, 7
@@ -901,7 +894,6 @@ bb.ab:                                            ; preds = %yyjson_mut_obj_add.
 yyjson_mut_val_mut_copy.exit:                     ; preds = %yyjson_mut_is_obj.exit, %bb.m, %bb.ab, %bb.y, %yyjson_mut_is_obj.exit77, %yyjson_mut_is_obj.exit.i, %yyjson_mut_obj_size.exit, %bb.f, %unsafe_yyjson_mut_val.exit.i, %bb.d, %bb.a, %bb.c, %bb.b
   %.059 = phi ptr [ null, %unsafe_yyjson_mut_val.exit.i ], [ %i.l, %yyjson_mut_is_obj.exit.i ], [ null, %bb.a ], [ null, %bb.f ], [ %i.d, %bb.c ], [ null, %bb.b ], [ null, %bb.d ], [ null, %yyjson_mut_is_obj.exit77 ], [ %i.l, %yyjson_mut_obj_size.exit ], [ %i.l, %bb.ab ], [ null, %bb.y ], [ null, %bb.m ], [ null, %yyjson_mut_is_obj.exit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5)
   ret ptr %.059
 }
 

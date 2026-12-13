@@ -204,7 +204,6 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not22, label %bb.e, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  call void @llvm.experimental.noalias.scope.decl(metadata !153)
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #21, !noalias !153
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !42, !noalias !153
   %i.j = load ptr, ptr %i.i, align 8, !noalias !153
@@ -217,8 +216,8 @@ _ZN16OpenColorIO_v2_511ConfigUtils15invertTransformERKSt10shared_ptrIKNS_9Transf
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   %i.n = load ptr, ptr %i.m, align 8, !noalias !153
   call void %i.n(ptr noundef nonnull align 8 dereferenceable(8) %i.k, i32 noundef 1) #21, !noalias !153, !inline_history !80
-  %i.o = load <2 x ptr>, ptr %3, align 16, !tbaa !55, !noalias !153
-  store <2 x ptr> %i.o, ptr %0, align 8, !tbaa !55, !alias.scope !153
+  %i.o = load <2 x ptr>, ptr %3, align 16
+  store <2 x ptr> %i.o, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #21, !noalias !153
   br label %bb.n
 
@@ -621,7 +620,7 @@ bb.m:                                             ; preds = %_ZNSt12__shared_ptr
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN16OpenColorIO_v2_511ConfigUtils25updateReferenceColorspaceERSt10shared_ptrINS_10ColorSpaceEERKS1_IKNS_9TransformEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %1) local_unnamed_addr #2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::shared_ptr.19", align 16 ; 6 uses
+  %2 = alloca %"class.std::shared_ptr.19", align 16 ; 5 uses
   %3 = alloca %"class.std::__cxx11::basic_ostringstream", align 8 ; 6 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %5 = alloca %"class.std::shared_ptr.4", align 8 ; 9 uses
@@ -1020,7 +1019,6 @@ bb.av:                                            ; preds = %_ZNSt12__shared_ptr
 
 bb.aw:                                            ; preds = %bb.av
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #21
-  call void @llvm.experimental.noalias.scope.decl(metadata !170)
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21, !noalias !170
   %i.dj = load ptr, ptr %1, align 8, !tbaa !54, !noalias !170 ; 2 uses
   %i.dk = load ptr, ptr %i.dj, align 8, !tbaa !42, !noalias !170
@@ -1034,16 +1032,16 @@ bb.ax:                                            ; preds = %bb.aw
   %i.do = getelementptr inbounds nuw i8, ptr %i.dn, i64 16
   %i.dp = load ptr, ptr %i.do, align 8, !noalias !170
   call void %i.dp(ptr noundef nonnull align 8 dereferenceable(8) %i.dm, i32 noundef 1) #21, !noalias !170, !inline_history !80
+  %i.dq = load <2 x ptr>, ptr %2, align 16        ; 2 uses
   %19 = getelementptr inbounds nuw i8, ptr %11, i64 8
-  %i.dq = load <2 x ptr>, ptr %2, align 16, !tbaa !55, !noalias !170
-  %20 = load ptr, ptr %2, align 16, !tbaa !72, !noalias !170 ; 2 uses
-  store <2 x ptr> %i.dq, ptr %11, align 16, !tbaa !55, !alias.scope !170
+  store <2 x ptr> %i.dq, ptr %11, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21, !noalias !170
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #21
   invoke void @_ZN16OpenColorIO_v2_514GroupTransform6CreateEv(ptr dead_on_unwind nonnull writable sret(%"class.std::shared_ptr.16") align 8 %12)
           to label %bb.ay unwind label %bb.ck
 
 bb.ay:                                            ; preds = %bb.ax
+  %20 = extractelement <2 x ptr> %i.dq, i64 0     ; 2 uses
   %i.dr = load ptr, ptr %12, align 16, !tbaa !70  ; 2 uses
   %i.ds = load ptr, ptr %20, align 8, !tbaa !42
   %i.dt = load ptr, ptr %i.ds, align 8
@@ -1446,8 +1444,8 @@ _ZNSt12_Vector_baseIN16OpenColorIO_v2_511ConfigUtils11FingerprintESaIS2_EE11_M_a
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.012.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(40) %.0911.i.i.i.i, i64 12, i1 false), !alias.scope !194
   %i.aq = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 16
   %i.ar = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 16 ; 2 uses
-  %i.as = load <2 x ptr>, ptr %i.ar, align 8, !tbaa !82, !alias.scope !193
-  store <2 x ptr> %i.as, ptr %i.aq, align 8, !tbaa !82, !alias.scope !192
+  %i.as = load <2 x ptr>, ptr %i.ar, align 8, !alias.scope !193
+  store <2 x ptr> %i.as, ptr %i.aq, align 8, !alias.scope !192
   %i.at = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 32
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !75, !alias.scope !193
@@ -1850,8 +1848,8 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.012.i.i.i, ptr noundef nonnull align 8 dereferenceable(40) %.0911.i.i.i, i64 12, i1 false), !alias.scope !207
   %i.al = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16
   %i.am = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16 ; 2 uses
-  %i.an = load <2 x ptr>, ptr %i.am, align 8, !tbaa !82, !alias.scope !206
-  store <2 x ptr> %i.an, ptr %i.al, align 8, !tbaa !82, !alias.scope !205
+  %i.an = load <2 x ptr>, ptr %i.am, align 8, !alias.scope !206
+  store <2 x ptr> %i.an, ptr %i.al, align 8, !alias.scope !205
   %i.ao = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 32
   %i.ap = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 32
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !75, !alias.scope !206
@@ -1876,8 +1874,8 @@ _ZNSt6vectorIN16OpenColorIO_v2_511ConfigUtils11FingerprintESaIS2_EE11_S_relocate
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.012.i.i.i29, ptr noundef nonnull align 8 dereferenceable(40) %.0911.i.i.i30, i64 12, i1 false), !alias.scope !210
   %i.au = getelementptr inbounds nuw i8, ptr %.012.i.i.i29, i64 16
   %i.av = getelementptr inbounds nuw i8, ptr %.0911.i.i.i30, i64 16 ; 2 uses
-  %i.aw = load <2 x ptr>, ptr %i.av, align 8, !tbaa !82, !alias.scope !209
-  store <2 x ptr> %i.aw, ptr %i.au, align 8, !tbaa !82, !alias.scope !208
+  %i.aw = load <2 x ptr>, ptr %i.av, align 8, !alias.scope !209
+  store <2 x ptr> %i.aw, ptr %i.au, align 8, !alias.scope !208
   %i.ax = getelementptr inbounds nuw i8, ptr %.012.i.i.i29, i64 32
   %i.ay = getelementptr inbounds nuw i8, ptr %.0911.i.i.i30, i64 32
   %i.az = load ptr, ptr %i.ay, align 8, !tbaa !75, !alias.scope !209

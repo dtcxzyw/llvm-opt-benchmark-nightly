@@ -205,7 +205,7 @@ bb.a:
   %4 = alloca %"class.tbb::detail::d1::auto_partitioner", align 1 ; 3 uses
   %5 = alloca %"class.std::vector.311", align 8   ; 11 uses
   %6 = alloca %class.anon.316, align 8            ; 6 uses
-  %7 = alloca %"class.std::vector.274", align 8   ; 14 uses
+  %7 = alloca %"class.std::vector.274", align 16  ; 15 uses
   %i.a = alloca i64, align 8                      ; 4 uses
   %8 = alloca %"class.mold::Error", align 8       ; 13 uses
   %9 = alloca %"class.mold::Warn", align 8        ; 14 uses
@@ -296,11 +296,11 @@ _ZN3tbb6detail2d112parallel_forIlZN4mold13OutputSectionINS3_6X86_64EE20scan_abs_
   br i1 %i.ab, label %.thread.i, label %.lr.ph.i
 
 .thread.i:                                        ; preds = %_ZN3tbb6detail2d112parallel_forIlZN4mold13OutputSectionINS3_6X86_64EE20scan_abs_relocationsERNS3_7ContextIS5_EEEUllE_EEvT_SB_RKT0_.exit
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !495, !alias.scope !1273
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !495, !alias.scope !1273
   br label %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE7reserveEm.exit.i
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !495, !alias.scope !1273
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !495, !alias.scope !1273
   %i.ac = icmp ugt i64 %i.au, 230584300921369395
   br i1 %i.ac, label %bb.d, label %bb.e
 
@@ -316,27 +316,24 @@ _ZNSt12_Vector_baseIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE13_M_deallocateEPS3_m.ex
   %i.ad = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.ae = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.af = mul nuw nsw i64 %i.au, 40
-  %i.ag = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.af) #34, !noalias !1273 ; 4 uses
+  %i.ag = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.af) #34, !noalias !1273 ; 3 uses
   %.pre22.pre.i = load ptr, ptr %i.o, align 8, !tbaa !1272, !noalias !1273
   %.pre.pre.i = load ptr, ptr %5, align 8, !tbaa !1272, !noalias !1273
-  store ptr %i.ag, ptr %7, align 8, !tbaa !443, !alias.scope !1273
+  store ptr %i.ag, ptr %7, align 16, !tbaa !443, !alias.scope !1273
   store ptr %i.ag, ptr %i.ae, align 8, !tbaa !442, !alias.scope !1273
   %i.ah = getelementptr inbounds nuw [40 x i8], ptr %i.ag, i64 %i.au ; 2 uses
-  store ptr %i.ah, ptr %i.ad, align 8, !tbaa !540, !alias.scope !1273
+  store ptr %i.ah, ptr %i.ad, align 16, !tbaa !540, !alias.scope !1273
   br label %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE7reserveEm.exit.i
 
 _ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE7reserveEm.exit.i: ; preds = %_ZNSt12_Vector_baseIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE13_M_deallocateEPS3_m.exit.i.i, %bb.e, %.thread.i
   %i.ai = phi ptr [ null, %bb.e ], [ %i.ah, %_ZNSt12_Vector_baseIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE13_M_deallocateEPS3_m.exit.i.i ], [ null, %.thread.i ]
-  %10 = phi ptr [ null, %bb.e ], [ %i.ag, %_ZNSt12_Vector_baseIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE13_M_deallocateEPS3_m.exit.i.i ], [ null, %.thread.i ] ; 2 uses
   %i.aj = phi ptr [ %i.z, %bb.e ], [ %.pre22.pre.i, %_ZNSt12_Vector_baseIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE13_M_deallocateEPS3_m.exit.i.i ], [ %i.z, %.thread.i ] ; 2 uses
   %i.ak = phi ptr [ %i.aa, %bb.e ], [ %.pre.pre.i, %_ZNSt12_Vector_baseIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE13_M_deallocateEPS3_m.exit.i.i ], [ %i.aa, %.thread.i ] ; 2 uses
   %i.al = icmp eq ptr %i.ak, %i.aj
-  %11 = insertelement <2 x ptr> poison, ptr %10, i64 0
-  %12 = insertelement <2 x ptr> %11, ptr %i.ai, i64 1
   br i1 %i.al, label %_ZN4mold7flattenINS_6AbsRelINS_6X86_64EEEEESt6vectorIT_SaIS5_EERS4_IS7_SaIS7_EE.exit, label %.lr.ph20.i
 
 .lr.ph20.i:                                       ; preds = %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE7reserveEm.exit.i
-  %i.am = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
+  %i.am = getelementptr inbounds nuw i8, ptr %7, i64 8
   br label %bb.f
 
 .lr.ph.i:                                         ; preds = %_ZN3tbb6detail2d112parallel_forIlZN4mold13OutputSectionINS3_6X86_64EE20scan_abs_relocationsERNS3_7ContextIS5_EEEUllE_EEvT_SB_RKT0_.exit, %.lr.ph.i
@@ -360,7 +357,7 @@ bb.f:                                             ; preds = %bb.f, %.lr.ph20.i
   %i.ay = load ptr, ptr %.sroa.010.019.i, align 8, !tbaa !495
   %i.az = getelementptr inbounds nuw i8, ptr %.sroa.010.019.i, i64 8
   %i.ba = load ptr, ptr %i.az, align 8, !tbaa !495
-  %i.bb = load ptr, ptr %7, align 8, !tbaa !495, !alias.scope !1273 ; 2 uses
+  %i.bb = load ptr, ptr %7, align 16, !tbaa !495, !alias.scope !1273 ; 2 uses
   %i.bc = ptrtoint ptr %i.ax to i64
   %i.bd = ptrtoint ptr %i.bb to i64
   %i.be = sub i64 %i.bc, %i.bd
@@ -371,23 +368,23 @@ bb.f:                                             ; preds = %bb.f, %.lr.ph20.i
   br i1 %i.bh, label %_ZN4mold7flattenINS_6AbsRelINS_6X86_64EEEEESt6vectorIT_SaIS5_EERS4_IS7_SaIS7_EE.exit.loopexit, label %bb.f
 
 _ZN4mold7flattenINS_6AbsRelINS_6X86_64EEEEESt6vectorIT_SaIS5_EERS4_IS7_SaIS7_EE.exit.loopexit: ; preds = %bb.f
-  %.pre79 = load ptr, ptr %7, align 8, !tbaa !443
-  %13 = load <2 x ptr>, ptr %i.am, align 8, !tbaa !495
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %7, i64 16
+  %.pre79 = load ptr, ptr %.phi.trans.insert, align 16, !tbaa !540
   br label %_ZN4mold7flattenINS_6AbsRelINS_6X86_64EEEEESt6vectorIT_SaIS5_EERS4_IS7_SaIS7_EE.exit
 
 _ZN4mold7flattenINS_6AbsRelINS_6X86_64EEEEESt6vectorIT_SaIS5_EERS4_IS7_SaIS7_EE.exit: ; preds = %_ZN4mold7flattenINS_6AbsRelINS_6X86_64EEEEESt6vectorIT_SaIS5_EERS4_IS7_SaIS7_EE.exit.loopexit, %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE7reserveEm.exit.i
-  %i.bi = phi ptr [ %.pre79, %_ZN4mold7flattenINS_6AbsRelINS_6X86_64EEEEESt6vectorIT_SaIS5_EERS4_IS7_SaIS7_EE.exit.loopexit ], [ %10, %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE7reserveEm.exit.i ]
-  %14 = phi <2 x ptr> [ %13, %_ZN4mold7flattenINS_6AbsRelINS_6X86_64EEEEESt6vectorIT_SaIS5_EERS4_IS7_SaIS7_EE.exit.loopexit ], [ %12, %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE7reserveEm.exit.i ]
+  %i.bi = phi ptr [ %.pre79, %_ZN4mold7flattenINS_6AbsRelINS_6X86_64EEEEESt6vectorIT_SaIS5_EERS4_IS7_SaIS7_EE.exit.loopexit ], [ %i.ai, %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EE7reserveEm.exit.i ]
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 240 ; 5 uses
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !443 ; 3 uses
-  %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 248 ; 4 uses
-  %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 256
+  %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 248 ; 3 uses
+  %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
   %i.bn = load ptr, ptr %i.bm, align 8, !tbaa !540
-  store ptr %i.bi, ptr %i.bj, align 8, !tbaa !443
+  %10 = load <2 x ptr>, ptr %7, align 16
+  store <2 x ptr> %10, ptr %i.bj, align 8
   %i.bo = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store <2 x ptr> %14, ptr %i.bl, align 8, !tbaa !495
+  store ptr %i.bi, ptr %i.bm, align 8, !tbaa !540
   %.not.i.i.i.i.i = icmp eq ptr %i.bk, null
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !495
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !495
   br i1 %.not.i.i.i.i.i, label %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EED2Ev.exit, label %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EEaSEOS5_.exit
 
 _ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EEaSEOS5_.exit: ; preds = %_ZN4mold7flattenINS_6AbsRelINS_6X86_64EEEEESt6vectorIT_SaIS5_EERS4_IS7_SaIS7_EE.exit
@@ -395,12 +392,12 @@ _ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EEaSEOS5_.exit: ; preds = %_ZN4mo
   %i.bq = ptrtoint ptr %i.bk to i64
   %i.br = sub i64 %i.bp, %i.bq
   call void @_ZdlPvm(ptr noundef nonnull %i.bk, i64 noundef %i.br) #31
-  %.pr = load ptr, ptr %7, align 8, !tbaa !443    ; 3 uses
+  %.pr = load ptr, ptr %7, align 16, !tbaa !443   ; 3 uses
   %.not.i.i.i = icmp eq ptr %.pr, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EED2Ev.exit, label %bb.g
 
 bb.g:                                             ; preds = %_ZNSt6vectorIN4mold6AbsRelINS0_6X86_64EEESaIS3_EEaSEOS5_.exit
-  %i.bs = load ptr, ptr %i.bo, align 8, !tbaa !540
+  %i.bs = load ptr, ptr %i.bo, align 16, !tbaa !540
   %i.bt = ptrtoint ptr %i.bs to i64
   %i.bu = ptrtoint ptr %.pr to i64
   %i.bv = sub i64 %i.bt, %i.bu

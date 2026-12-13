@@ -202,8 +202,8 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d
   %.0911.i.i.i = phi ptr [ %i.an, %.lr.ph.i.i.i ], [ %i.c, %bb.g ] ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !245)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !246)
-  %i.aj = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !tbaa !64, !alias.scope !246
-  store <2 x ptr> %i.aj, ptr %.012.i.i.i, align 8, !tbaa !64, !alias.scope !245
+  %i.aj = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !alias.scope !246
+  store <2 x ptr> %i.aj, ptr %.012.i.i.i, align 8, !alias.scope !245
   %i.ak = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16
   %i.al = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !81, !alias.scope !246
@@ -225,8 +225,8 @@ _ZNSt6vectorIS_IiSaIiEESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit: ; preds = %.lr
   %.0911.i.i.i30 = phi ptr [ %i.au, %.lr.ph.i.i.i28 ], [ %1, %_ZNSt6vectorIS_IiSaIiEESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit ] ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !247)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !248)
-  %i.aq = load <2 x ptr>, ptr %.0911.i.i.i30, align 8, !tbaa !64, !alias.scope !248
-  store <2 x ptr> %i.aq, ptr %.012.i.i.i29, align 8, !tbaa !64, !alias.scope !247
+  %i.aq = load <2 x ptr>, ptr %.0911.i.i.i30, align 8, !alias.scope !248
+  store <2 x ptr> %i.aq, ptr %.012.i.i.i29, align 8, !alias.scope !247
   %i.ar = getelementptr inbounds nuw i8, ptr %.012.i.i.i29, i64 16
   %i.as = getelementptr inbounds nuw i8, ptr %.0911.i.i.i30, i64 16
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !81, !alias.scope !248
@@ -629,12 +629,12 @@ bb.a:
   %i.f = getelementptr inbounds [24 x i8], ptr %0, i64 %i.e ; 2 uses
   %i.g = or disjoint i64 %i.d, 1                  ; 2 uses
   %i.h = getelementptr inbounds [24 x i8], ptr %0, i64 %i.g ; 2 uses
-  %i.i = load ptr, ptr %i.f, align 8, !tbaa !64   ; 6 uses
+  %i.i = load ptr, ptr %i.f, align 8, !tbaa !64   ; 4 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !64   ; 4 uses
-  %i.l = load ptr, ptr %i.h, align 8, !tbaa !64   ; 4 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !64   ; 2 uses
+  %i.l = load ptr, ptr %i.h, align 8, !tbaa !64   ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !64   ; 3 uses
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !64   ; 2 uses
   %i.o = ptrtoint ptr %i.k to i64
   %i.p = ptrtoint ptr %i.i to i64
   %i.q = sub i64 %i.o, %i.p
@@ -675,17 +675,14 @@ _ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiE
   br label %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiEES4_IS6_SaIS6_EEEESA_EEbT_T0_.exit.thread40
 
 _ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiEES4_IS6_SaIS6_EEEESA_EEbT_T0_.exit.thread40: ; preds = %bb.b, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiEES4_IS6_SaIS6_EEEESA_EEbT_T0_.exit, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiEES4_IS6_SaIS6_EEEESA_EEbT_T0_.exit.thread
-  %6 = phi ptr [ %i.n, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiEES4_IS6_SaIS6_EEEESA_EEbT_T0_.exit.thread ], [ %i.k, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiEES4_IS6_SaIS6_EEEESA_EEbT_T0_.exit ], [ %i.k, %bb.b ]
-  %7 = phi ptr [ %i.l, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiEES4_IS6_SaIS6_EEEESA_EEbT_T0_.exit.thread ], [ %i.i, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiEES4_IS6_SaIS6_EEEESA_EEbT_T0_.exit ], [ %i.i, %bb.b ]
   %i.ae = phi i64 [ %i.g, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiEES4_IS6_SaIS6_EEEESA_EEbT_T0_.exit.thread ], [ %i.e, %_ZNK9__gnu_cxx5__ops15_Iter_less_iterclINS_17__normal_iteratorIPSt6vectorIiSaIiEES4_IS6_SaIS6_EEEESA_EEbT_T0_.exit ], [ %i.e, %bb.b ] ; 4 uses
-  %i.af = getelementptr inbounds [24 x i8], ptr %0, i64 %i.ae ; 2 uses
-  %i.ag = getelementptr inbounds [24 x i8], ptr %0, i64 %.043 ; 4 uses
+  %i.af = getelementptr inbounds [24 x i8], ptr %0, i64 %i.ae ; 3 uses
+  %i.ag = getelementptr inbounds [24 x i8], ptr %0, i64 %.043 ; 3 uses
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !62 ; 3 uses
-  %8 = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ag, i64 16 ; 2 uses
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !81
-  store ptr %7, ptr %i.ag, align 8, !tbaa !62
-  store ptr %6, ptr %8, align 8, !tbaa !63
+  %6 = load <2 x ptr>, ptr %i.af, align 8
+  store <2 x ptr> %6, ptr %i.ag, align 8
   %i.ak = getelementptr inbounds nuw i8, ptr %i.af, i64 16
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !81
   store ptr %i.al, ptr %i.ai, align 8, !tbaa !81
@@ -743,8 +740,8 @@ bb.g:                                             ; preds = %bb.f
 _ZNSt6vectorIiSaIiEEaSEOS1_.exit26:               ; preds = %bb.g, %bb.f, %bb.e, %._crit_edge
   %.1 = phi i64 [ %.0.lcssa, %._crit_edge ], [ %.0.lcssa, %bb.e ], [ %i.aw, %bb.f ], [ %i.aw, %bb.g ]
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #22
-  %i.bi = load <2 x ptr>, ptr %3, align 8, !tbaa !64
-  store <2 x ptr> %i.bi, ptr %5, align 16, !tbaa !64
+  %i.bi = load <2 x ptr>, ptr %3, align 8
+  store <2 x ptr> %i.bi, ptr %5, align 16
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !81

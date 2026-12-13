@@ -202,16 +202,16 @@ _ZNSt3mapIPN3g2o10HyperGraph6VertexENS0_13HyperDijkstra17AdjacencyMapEntryESt4le
   br i1 %.not.i.i, label %_ZNSt5dequeIPN3g2o10HyperGraph6VertexESaIS3_EED2Ev.exit, label %bb.ah
 
 bb.ah:                                            ; preds = %._crit_edge
-  %i.fm = getelementptr inbounds nuw i8, ptr %3, i64 72
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 40
-  %5 = load ptr, ptr %4, align 8, !tbaa !64       ; 2 uses
-  %i.fn = load ptr, ptr %i.fm, align 8, !tbaa !74 ; 2 uses
+  %i.fm = getelementptr inbounds nuw i8, ptr %3, i64 40
+  %4 = load ptr, ptr %i.fm, align 8, !tbaa !64    ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %i.fn = load ptr, ptr %5, align 8, !tbaa !74    ; 2 uses
   %i.fo = getelementptr inbounds nuw i8, ptr %i.fn, i64 8
-  %i.fp = icmp ult ptr %5, %i.fo
+  %i.fp = icmp ult ptr %4, %i.fo
   br i1 %i.fp, label %.lr.ph.i.i.i39, label %_ZNSt11_Deque_baseIPN3g2o10HyperGraph6VertexESaIS3_EE16_M_destroy_nodesEPPS3_S7_.exit.i.i
 
 .lr.ph.i.i.i39:                                   ; preds = %bb.ah, %.lr.ph.i.i.i39
-  %.06.i.i.i = phi ptr [ %i.fr, %.lr.ph.i.i.i39 ], [ %5, %bb.ah ] ; 3 uses
+  %.06.i.i.i = phi ptr [ %i.fr, %.lr.ph.i.i.i39 ], [ %4, %bb.ah ] ; 3 uses
   %i.fq = load ptr, ptr %.06.i.i.i, align 8, !tbaa !66
   call void @_ZdlPvm(ptr noundef %i.fq, i64 noundef 512) #23
   %i.fr = getelementptr inbounds nuw i8, ptr %.06.i.i.i, i64 8
@@ -243,16 +243,16 @@ bb.a:
   br i1 %.not.i, label %_ZNSt11_Deque_baseIPN3g2o10HyperGraph6VertexESaIS3_EED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 72
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %2 = load ptr, ptr %1, align 8, !tbaa !64       ; 2 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !74   ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %1 = load ptr, ptr %i.b, align 8, !tbaa !64     ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  %i.c = load ptr, ptr %2, align 8, !tbaa !74     ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %i.e = icmp ult ptr %2, %i.d
+  %i.e = icmp ult ptr %1, %i.d
   br i1 %i.e, label %.lr.ph.i.i, label %_ZNSt11_Deque_baseIPN3g2o10HyperGraph6VertexESaIS3_EE16_M_destroy_nodesEPPS3_S7_.exit.i
 
 .lr.ph.i.i:                                       ; preds = %bb.b, %.lr.ph.i.i
-  %.06.i.i = phi ptr [ %i.g, %.lr.ph.i.i ], [ %2, %bb.b ] ; 3 uses
+  %.06.i.i = phi ptr [ %i.g, %.lr.ph.i.i ], [ %1, %bb.b ] ; 3 uses
   %i.f = load ptr, ptr %.06.i.i, align 8, !tbaa !66
   tail call void @_ZdlPvm(ptr noundef %i.f, i64 noundef 512) #23
   %i.g = getelementptr inbounds nuw i8, ptr %.06.i.i, i64 8
@@ -617,7 +617,7 @@ bb.a:
   %3 = alloca %"struct.std::_Rb_tree<g2o::HyperGraph::Vertex *, std::pair<g2o::HyperGraph::Vertex *const, g2o::HyperDijkstra::AdjacencyMapEntry>, std::_Select1st<std::pair<g2o::HyperGraph::Vertex *const, g2o::HyperDijkstra::AdjacencyMapEntry>>, std::less<g2o::HyperGraph::Vertex *>>::_Auto_node", align 8 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   store ptr %0, ptr %3, align 8, !tbaa !123
-  %i.a = tail call noalias noundef nonnull dereferenceable(120) ptr @_Znwm(i64 noundef 120) #22 ; 14 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(120) ptr @_Znwm(i64 noundef 120) #22 ; 15 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 3 uses
   %i.c = load ptr, ptr %2, align 8, !tbaa !46
   store ptr %i.c, ptr %i.b, align 8, !tbaa !48
@@ -636,9 +636,10 @@ bb.b:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 88
   store ptr %i.h, ptr %i.k, align 8, !tbaa !36
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 64 ; 2 uses
-  %4 = load ptr, ptr %i.l, align 8, !tbaa !37
-  %i.m = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 2 uses
-  %5 = load ptr, ptr %i.m, align 8, !tbaa !38
+  %4 = load <2 x ptr>, ptr %i.l, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 96
+  %i.m = getelementptr inbounds nuw i8, ptr %2, i64 72
+  store <2 x ptr> %4, ptr %5, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   store ptr %i.f, ptr %i.n, align 8, !tbaa !49
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 80 ; 2 uses
@@ -652,22 +653,20 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 88
   store ptr null, ptr %i.q, align 8, !tbaa !36
+  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 96
+  store ptr %i.f, ptr %6, align 8, !tbaa !37
+  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 104
+  store ptr %i.f, ptr %7, align 8, !tbaa !38
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink5.i.i = phi ptr [ %i.f, %bb.c ], [ %4, %bb.b ]
-  %.sink4.i.i = phi ptr [ %i.f, %bb.c ], [ %5, %bb.b ]
   %.sink.i.i = phi i64 [ 0, %bb.c ], [ %i.p, %bb.b ]
   %.sink.i.i.i.i.i.i.i.i.i = phi i32 [ 0, %bb.c ], [ %i.j, %bb.b ]
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  store ptr %.sink5.i.i, ptr %7, align 8, !tbaa !37
-  %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 104
-  store ptr %.sink4.i.i, ptr %i.r, align 8, !tbaa !38
+  %i.r = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 112
   store i64 %.sink.i.i, ptr %i.s, align 8, !tbaa !39
   store i32 %.sink.i.i.i.i.i.i.i.i.i, ptr %i.f, align 8, !tbaa !35
-  store ptr %i.a, ptr %6, align 8, !tbaa !78
+  store ptr %i.a, ptr %i.r, align 8, !tbaa !78
   %i.t = invoke { ptr, ptr } @_ZNSt8_Rb_treeIPN3g2o10HyperGraph6VertexESt4pairIKS3_NS0_13HyperDijkstra17AdjacencyMapEntryEESt10_Select1stIS8_ESt4lessIS3_ESaIS8_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS8_ERS5_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr %1, ptr noundef nonnull align 8 dereferenceable(8) %i.b)
           to label %bb.e unwind label %bb.h       ; 2 uses
 

@@ -201,10 +201,10 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.a, i8 0, i64 48, i1 false), !tbaa !14
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %1 = load <2 x ptr>, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 24 ; 3 uses
-  %1 = load <2 x ptr>, ptr %i.c, align 8, !tbaa !52
-  store <2 x ptr> %1, ptr %i.d, align 8, !tbaa !52
+  store <2 x ptr> %1, ptr %i.d, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !33
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 32
@@ -216,7 +216,7 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 40 ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
-  %i.l = load ptr, ptr %i.d, align 8, !tbaa !53   ; 2 uses
+  %i.l = load ptr, ptr %i.d, align 8, !tbaa !52   ; 2 uses
   %.not28 = icmp eq ptr %i.l, null
   br label %bb.c
 
@@ -349,7 +349,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @listSearchKey(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) local_unnamed_addr #0 !guid !56 {
+define dso_local ptr @listSearchKey(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) local_unnamed_addr #0 !guid !55 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !20     ; 3 uses
   %.not.i15 = icmp eq ptr %i.a, null
@@ -372,7 +372,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us
   %i.h = getelementptr inbounds nuw i8, ptr %.sroa.0.016.us, i64 8
   %.sink.i.us = load ptr, ptr %i.h, align 8, !tbaa !26 ; 2 uses
   %.not.i.us = icmp eq ptr %.sink.i.us, null
-  br i1 %.not.i.us, label %listNext.exit.thread, label %.lr.ph.split.us, !llvm.loop !54
+  br i1 %.not.i.us, label %listNext.exit.thread, label %.lr.ph.split.us, !llvm.loop !53
 
 .lr.ph.splitthread-pre-split:                     ; preds = %bb.e
   %.pr = load ptr, ptr %i.b, align 8, !tbaa !33
@@ -399,7 +399,7 @@ bb.d:                                             ; preds = %.lr.ph.split
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %.not.i = icmp eq ptr %.sink.i, null
-  br i1 %.not.i, label %listNext.exit.thread, label %.lr.ph.splitthread-pre-split, !llvm.loop !55
+  br i1 %.not.i, label %listNext.exit.thread, label %.lr.ph.splitthread-pre-split, !llvm.loop !54
 
 listNext.exit.thread:                             ; preds = %bb.c, %bb.d, %bb.e, %.lr.ph.split.us, %bb.b, %bb.a
   %.sroa.0.0.lcssa = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ %.sroa.0.016.us, %.lr.ph.split.us ], [ %.sroa.0.016, %bb.c ], [ null, %bb.e ], [ %.sroa.0.016, %bb.d ]
@@ -407,7 +407,7 @@ listNext.exit.thread:                             ; preds = %bb.c, %bb.d, %bb.e,
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local ptr @listIndex(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) local_unnamed_addr #6 !guid !60 {
+define dso_local ptr @listIndex(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) local_unnamed_addr #6 !guid !59 {
 bb.a:
   %i.a = icmp slt i64 %1, 0
   br i1 %i.a, label %bb.b, label %.preheader
@@ -432,7 +432,7 @@ bb.c:                                             ; preds = %bb.c, %bb.b
   %i.h = icmp ne ptr %.0, null
   %i.i = select i1 %i.g, i1 %i.h, i1 false
   %i.j = add nsw i64 %.010, -1
-  br i1 %i.i, label %bb.c, label %.loopexit, !llvm.loop !58
+  br i1 %i.i, label %bb.c, label %.loopexit, !llvm.loop !57
 
 .lr.ph:                                           ; preds = %.preheader, %.lr.ph
   %.117 = phi ptr [ %.1, %.lr.ph ], [ %.115, %.preheader ]
@@ -443,7 +443,7 @@ bb.c:                                             ; preds = %bb.c, %bb.b
   %i.m = icmp ne i64 %i.k, 0
   %i.n = icmp ne ptr %.1, null
   %i.o = select i1 %i.m, i1 %i.n, i1 false
-  br i1 %i.o, label %.lr.ph, label %.loopexit, !llvm.loop !59
+  br i1 %i.o, label %.lr.ph, label %.loopexit, !llvm.loop !58
 
 .loopexit:                                        ; preds = %.lr.ph, %bb.c, %.preheader
   %.2 = phi ptr [ %.0, %bb.c ], [ %.115, %.preheader ], [ %.1, %.lr.ph ]
@@ -451,7 +451,7 @@ bb.c:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local void @listRotateTailToHead(ptr nofree noundef captures(none) %0) local_unnamed_addr #7 !guid !61 {
+define dso_local void @listRotateTailToHead(ptr nofree noundef captures(none) %0) local_unnamed_addr #7 !guid !60 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.b = load i64, ptr %i.a, align 8, !tbaa !19
@@ -478,7 +478,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local void @listRotateHeadToTail(ptr nofree noundef captures(none) %0) local_unnamed_addr #7 !guid !62 {
+define dso_local void @listRotateHeadToTail(ptr nofree noundef captures(none) %0) local_unnamed_addr #7 !guid !61 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.b = load i64, ptr %i.a, align 8, !tbaa !19
@@ -505,7 +505,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local void @listJoin(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #3 !guid !63 {
+define dso_local void @listJoin(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #3 !guid !62 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !19   ; 2 uses
@@ -546,7 +546,7 @@ bb.f:                                             ; preds = %bb.a, %bb.e
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define dso_local void @listInitNode(ptr nofree noundef writeonly captures(none) initializes((0, 24)) %0, ptr noundef %1) local_unnamed_addr #8 !guid !64 {
+define dso_local void @listInitNode(ptr nofree noundef writeonly captures(none) initializes((0, 24)) %0, ptr noundef %1) local_unnamed_addr #8 !guid !63 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !26
@@ -626,17 +626,16 @@ attributes #11 = { nounwind }
 !49 = !{i64 -7211187871188888843}
 !50 = distinct !{!50, !25}
 !51 = !{i64 -2894539114352365472}
-!52 = !{!15, !15, i64 0}
-!53 = !{!18, !15, i64 16}
-!54 = distinct !{!54, !25}
-!55 = distinct !{!55, !25, !57}
-!56 = !{i64 1720356732847922275}
-!57 = !{!"llvm.loop.unswitch.partial.disable"}
+!52 = !{!18, !15, i64 16}
+!53 = distinct !{!53, !25}
+!54 = distinct !{!54, !25, !56}
+!55 = !{i64 1720356732847922275}
+!56 = !{!"llvm.loop.unswitch.partial.disable"}
+!57 = distinct !{!57, !25}
 !58 = distinct !{!58, !25}
-!59 = distinct !{!59, !25}
-!60 = !{i64 -4439249784048938824}
-!61 = !{i64 5333425328888585745}
-!62 = !{i64 -3111974844161220688}
-!63 = !{i64 -1705963000574796244}
-!64 = !{i64 -3245874128860249559}
+!59 = !{i64 -4439249784048938824}
+!60 = !{i64 5333425328888585745}
+!61 = !{i64 -3111974844161220688}
+!62 = !{i64 -1705963000574796244}
+!63 = !{i64 -3245874128860249559}
 end_hunk_0

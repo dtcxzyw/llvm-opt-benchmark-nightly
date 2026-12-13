@@ -205,12 +205,7 @@ bb.q:                                             ; preds = %bb.p
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit
 
 _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %bb.p, %bb.q
-  %4 = load ptr, ptr %2, align 8, !tbaa !19       ; 4 uses
-  br i1 %.0.i22, label %bb.t, label %5
-
-5:                                                ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit
-  %6 = load <2 x ptr>, ptr %2, align 8, !tbaa !16
-  br label %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge
+  br i1 %.0.i22, label %bb.t, label %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge
 
 bb.r:                                             ; preds = %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i.i, %.noexc.i.i.i
   %i.ak = landingpad { ptr, i32 }
@@ -230,10 +225,10 @@ _ZNSt6vectorIiSaIiEED2Ev.exit25:                  ; preds = %.body, %bb.s
   resume { ptr, i32 } %eh.lpad-body
 
 bb.t:                                             ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit
-  %i.al = load ptr, ptr %i.a, align 8, !tbaa !18  ; 2 uses
-  %7 = load <2 x ptr>, ptr %2, align 8, !tbaa !16
-  %i.am = ptrtoint ptr %i.al to i64
-  %i.an = ptrtoint ptr %4 to i64
+  %i.al = load ptr, ptr %2, align 8, !tbaa !19    ; 4 uses
+  %4 = load ptr, ptr %i.a, align 8, !tbaa !18     ; 2 uses
+  %i.am = ptrtoint ptr %4 to i64
+  %i.an = ptrtoint ptr %i.al to i64
   %i.ao = sub i64 %i.am, %i.an
   %i.ap = ashr exact i64 %i.ao, 2                 ; 4 uses
   %i.aq = trunc i64 %i.ap to i32
@@ -253,7 +248,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
   %vec.phi = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.ay, %vector.body ]
   %vec.phi56 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.az, %vector.body ]
-  %i.as = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %index ; 2 uses
+  %i.as = getelementptr inbounds nuw [4 x i8], ptr %i.al, i64 %index ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 8
   %wide.load = load <2 x i32>, ptr %i.as, align 4, !tbaa !20
   %wide.load57 = load <2 x i32>, ptr %i.at, align 4, !tbaa !20
@@ -281,7 +276,7 @@ middle.block:                                     ; preds = %vector.body
 .lr.ph:                                           ; preds = %.lr.ph.preheader58, %.lr.ph
   %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %indvars.iv.ph, %.lr.ph.preheader58 ] ; 2 uses
   %.06.i29 = phi i64 [ %i.bg, %.lr.ph ], [ %.06.i29.ph, %.lr.ph.preheader58 ]
-  %i.bc = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %indvars.iv
+  %i.bc = getelementptr inbounds nuw [4 x i8], ptr %i.al, i64 %indvars.iv
   %i.bd = load i32, ptr %i.bc, align 4, !tbaa !20
   %i.be = zext nneg i32 %i.bd to i64
   %i.bf = shl nuw i64 1, %i.be
@@ -307,12 +302,8 @@ bb.u:                                             ; preds = %bb.u, %_Z10getBitMa
   br i1 %.not.i18, label %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader, label %bb.u, !llvm.loop !140
 
 _Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader: ; preds = %bb.u
-  %.not31 = icmp eq ptr %i.al, %4
+  %.not31 = icmp eq ptr %4, %i.al
   br i1 %.not31, label %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge, label %.lr.ph34
-
-_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge.loopexit: ; preds = %_Z27getIndOfNextLeftmostZeroBitxi.exit
-  %8 = load <2 x ptr>, ptr %2, align 8, !tbaa !16
-  br label %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge
 
 .lr.ph34:                                         ; preds = %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader, %_Z27getIndOfNextLeftmostZeroBitxi.exit
   %.in = phi i64 [ %i.bn, %_Z27getIndOfNextLeftmostZeroBitxi.exit ], [ %i.ap, %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader ]
@@ -350,11 +341,11 @@ _Z27getIndOfNextLeftmostZeroBitxi.exit:           ; preds = %bb.w, %.lr.ph34
   %.114 = phi i64 [ %.01332, %.lr.ph34 ], [ %i.bz, %bb.w ]
   %.1 = phi i32 [ %.01233, %.lr.ph34 ], [ %.0.i15, %bb.w ]
   %.not = icmp eq i64 %i.bn, 0
-  br i1 %.not, label %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge.loopexit, label %.lr.ph34
+  br i1 %.not, label %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge, label %.lr.ph34
 
-_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge: ; preds = %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader, %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge.loopexit, %5
-  %storemerge = phi <2 x ptr> [ %6, %5 ], [ %8, %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge.loopexit ], [ %7, %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader ]
-  store <2 x ptr> %storemerge, ptr %0, align 8, !tbaa !16
+_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge: ; preds = %_Z27getIndOfNextLeftmostZeroBitxi.exit, %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader, %_ZNSt6vectorIiSaIiEED2Ev.exit
+  %5 = load <2 x ptr>, ptr %2, align 8
+  store <2 x ptr> %5, ptr %0, align 8
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ce = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !21

@@ -202,9 +202,9 @@ spl_ptr_heap_clone.exit:                          ; preds = %.lr.ph.i, %bb.d, %b
   %i.bf = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   store i32 %i.be, ptr %i.bf, align 8, !tbaa !70
   %i.bg = getelementptr inbounds i8, ptr %1, i64 -16
-  %3 = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  %4 = load <2 x ptr>, ptr %i.bg, align 8, !tbaa !128
-  store <2 x ptr> %4, ptr %3, align 8, !tbaa !128
+  %3 = load <2 x ptr>, ptr %i.bg, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.k, i64 16
+  store <2 x ptr> %3, ptr %4, align 8
   br label %bb.j
 
 .peel.next:                                       ; preds = %bb.c, %bb.g
@@ -284,7 +284,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not.i, label %zend_hash_str_find_ptr.exit, label %bb.h
 
 bb.h:                                             ; preds = %.loopexit.thread
-  %i.cj = load ptr, ptr %i.ci, align 8, !tbaa !12, !nonnull !130, !noundef !130
+  %i.cj = load ptr, ptr %i.ci, align 8, !tbaa !12, !nonnull !129, !noundef !129
   br label %zend_hash_str_find_ptr.exit
 
 zend_hash_str_find_ptr.exit:                      ; preds = %.loopexit.thread, %bb.h
@@ -296,15 +296,15 @@ zend_hash_str_find_ptr.exit:                      ; preds = %.loopexit.thread, %
   %i.cn = icmp eq ptr %i.cm, %.0456389
   %spec.store.select = select i1 %i.cn, ptr null, ptr %.0.i
   store ptr %spec.store.select, ptr %i.ck, align 8, !tbaa !68
-  %i.co = load ptr, ptr @zend_known_strings, align 8, !tbaa !132
+  %i.co = load ptr, ptr @zend_known_strings, align 8, !tbaa !131
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 600
-  %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !133
+  %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !132
   %i.cr = tail call ptr @zend_hash_find(ptr noundef nonnull %i.ch, ptr noundef %i.cq) #14 ; 2 uses
   %.not.i55 = icmp eq ptr %i.cr, null
   br i1 %.not.i55, label %zend_hash_find_ptr.exit, label %bb.i
 
 bb.i:                                             ; preds = %zend_hash_str_find_ptr.exit
-  %i.cs = load ptr, ptr %i.cr, align 8, !tbaa !12, !nonnull !130, !noundef !130
+  %i.cs = load ptr, ptr %i.cr, align 8, !tbaa !12, !nonnull !129, !noundef !129
   br label %zend_hash_find_ptr.exit
 
 zend_hash_find_ptr.exit:                          ; preds = %zend_hash_str_find_ptr.exit, %bb.i
@@ -707,15 +707,14 @@ attributes #16 = { nounwind allocsize(0,1) }
 !120 = distinct !{!120, !35}
 !121 = distinct !{null}
 !122 = distinct !{!122, !35}
-!123 = distinct !{!123, !35, !129}
+!123 = distinct !{!123, !35, !128}
 !124 = !{!83, !9, i64 32}
 !125 = !{!83, !9, i64 28}
 !126 = !{!22, !19, i64 56}
 !127 = !{!25, !14, i64 8}
-!128 = !{!16, !16, i64 0}
-!129 = !{!"llvm.loop.peeled.count", i32 1}
-!130 = !{}
-!131 = !{!"p2 _ZTS12_zend_string", !37, i64 0}
-!132 = !{!131, !131, i64 0}
-!133 = !{!60, !60, i64 0}
+!128 = !{!"llvm.loop.peeled.count", i32 1}
+!129 = !{}
+!130 = !{!"p2 _ZTS12_zend_string", !37, i64 0}
+!131 = !{!130, !130, i64 0}
+!132 = !{!60, !60, i64 0}
 end_hunk_1

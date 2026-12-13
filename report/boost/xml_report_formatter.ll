@@ -117,7 +117,7 @@ bb.a:
   %i.k = alloca i8, align 1                       ; 4 uses
   %i.l = alloca i8, align 1                       ; 4 uses
   %i.m = alloca i8, align 1                       ; 4 uses
-  %3 = alloca %"class.boost::unit_test::basic_cstring", align 8 ; 5 uses
+  %3 = alloca %"class.boost::unit_test::basic_cstring", align 16 ; 4 uses
   %i.n = alloca i8, align 1                       ; 4 uses
   %4 = alloca %"class.boost::unit_test::basic_cstring", align 8 ; 5 uses
   %i.o = alloca i8, align 1                       ; 4 uses
@@ -143,14 +143,12 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.aa = getelementptr inbounds nuw i8, ptr %i.s, i64 104
   %i.ab = load i8, ptr %i.aa, align 8, !tbaa !94, !range !95, !noundef !90
-  %i.ac = trunc nuw i8 %i.ab to i1                ; 2 uses
-  %spec.select = select i1 %i.ac, ptr @.str.5, ptr @.str.6
-  %spec.select117 = select i1 %i.ac, ptr getelementptr inbounds nuw (i8, ptr @.str.5, i64 7), ptr getelementptr inbounds nuw (i8, ptr @.str.6, i64 6)
+  %i.ac = trunc nuw i8 %i.ab to i1
+  %spec.select = select i1 %i.ac, <2 x ptr> <ptr @.str.5, ptr getelementptr inbounds nuw (i8, ptr @.str.5, i64 7)>, <2 x ptr> <ptr @.str.6, ptr getelementptr inbounds nuw (i8, ptr @.str.6, i64 6)>
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b, %bb.a
-  %.sroa.0116.0 = phi ptr [ %spec.select, %bb.d ], [ @.str.2, %bb.a ], [ @.str.3, %bb.b ], [ @.str.4, %bb.c ]
-  %.sroa.9.0 = phi ptr [ %spec.select117, %bb.d ], [ getelementptr inbounds nuw (i8, ptr @.str.2, i64 6), %bb.a ], [ getelementptr inbounds nuw (i8, ptr @.str.3, i64 7), %bb.b ], [ getelementptr inbounds nuw (i8, ptr @.str.4, i64 9), %bb.c ]
+  %.sroa.0116.0 = phi <2 x ptr> [ %spec.select, %bb.d ], [ <ptr @.str.2, ptr getelementptr inbounds nuw (i8, ptr @.str.2, i64 6)>, %bb.a ], [ <ptr @.str.3, ptr getelementptr inbounds nuw (i8, ptr @.str.3, i64 7)>, %bb.b ], [ <ptr @.str.4, ptr getelementptr inbounds nuw (i8, ptr @.str.4, i64 9)>, %bb.c ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o)
   store i8 60, ptr %i.o, align 1, !tbaa !12
   %i.ad = load ptr, ptr %2, align 8, !tbaa !14
@@ -215,9 +213,7 @@ _ZN5boost9unit_test5utilslsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
   %i.bg = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %.0.i, ptr noundef nonnull @.str.10, i64 noundef 7) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   %i.bh = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %.0.i, ptr noundef nonnull @.str.23, i64 noundef 2) ; 0 uses
-  store ptr %.sroa.0116.0, ptr %3, align 8, !tbaa !81
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store ptr %.sroa.9.0, ptr %5, align 8, !tbaa !82
+  store <2 x ptr> %.sroa.0116.0, ptr %3, align 16
   call void @_ZN5boost9unit_test5utils13print_escapedERSoNS0_13basic_cstringIKcEE(ptr noundef nonnull align 8 dereferenceable(8) %.0.i, ptr noundef nonnull align 8 dead_on_return %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
   store i8 34, ptr %i.m, align 1, !tbaa !12
