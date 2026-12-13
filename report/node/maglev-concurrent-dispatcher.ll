@@ -204,9 +204,9 @@ define hidden noundef range(i32 0, 2) i32 @_ZN2v88internal6maglev20MaglevCompila
 bb.a:
   %2 = alloca %"class.v8::internal::detail::TaggedOperatorArrowRef", align 8 ; 5 uses
   %3 = alloca %"class.v8::internal::detail::TaggedOperatorArrowRef", align 8 ; 4 uses
-  %4 = alloca %"class.v8::internal::GlobalHandleVector", align 8 ; 8 uses
+  %4 = alloca %"class.v8::internal::GlobalHandleVector", align 8 ; 9 uses
   %5 = alloca %"class.v8::internal::compiler::NativeContextRef", align 8 ; 4 uses
-  %6 = alloca %"class.v8::internal::GlobalHandleVector", align 8 ; 5 uses
+  %6 = alloca %"class.v8::internal::GlobalHandleVector", align 8 ; 6 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 144 ; 3 uses
   %i.b = load ptr, ptr %i.a, align 8              ; 2 uses
   %.not.i.i = icmp eq ptr %i.b, null
@@ -324,12 +324,13 @@ _ZNK2v88internal8compiler12JSHeapBroker21target_native_contextEv.exit: ; preds =
   store i64 %i.an, ptr %6, align 8
   %i.ao = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
-  %7 = load <2 x ptr>, ptr %i.ap, align 8
-  store <2 x ptr> %7, ptr %i.ao, align 8
-  %i.aq = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 2 uses
-  %i.ar = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
-  %8 = load ptr, ptr %i.ar, align 8
-  store ptr %8, ptr %i.aq, align 8
+  %7 = load ptr, ptr %i.ap, align 8
+  store ptr %7, ptr %i.ao, align 8
+  %i.aq = getelementptr inbounds nuw i8, ptr %6, i64 16
+  %i.ar = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %8 = load <2 x ptr>, ptr %i.ar, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store <2 x ptr> %8, ptr %i.aq, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ap, i8 0, i64 24, i1 false)
   call void @_ZN2v88internal23OptimizedCompilationJob34RegisterWeakObjectsInOptimizedCodeEPNS0_7IsolateENS0_12DirectHandleINS0_13NativeContextEEENS4_INS0_4CodeEEENS0_18GlobalHandleVectorINS0_3MapEEE(ptr noundef nonnull align 8 dereferenceable(56) %0, ptr noundef %1, ptr %i.am, ptr nonnull %.fca.0.extract, ptr noundef nonnull %6) #15
   %i.as = load ptr, ptr %i.ao, align 8            ; 3 uses
@@ -337,7 +338,8 @@ _ZNK2v88internal8compiler12JSHeapBroker21target_native_contextEv.exit: ; preds =
   br i1 %.not.i.i.i.i, label %_ZN2v88internal18GlobalHandleVectorINS0_3MapEED2Ev.exit, label %bb.l
 
 bb.l:                                             ; preds = %_ZNK2v88internal8compiler12JSHeapBroker21target_native_contextEv.exit
-  %i.at = load ptr, ptr %i.aq, align 8
+  %10 = getelementptr inbounds nuw i8, ptr %6, i64 24
+  %i.at = load ptr, ptr %10, align 8
   %i.au = ptrtoint ptr %i.at to i64
   %i.av = ptrtoint ptr %i.as to i64
   %i.aw = sub i64 %i.au, %i.av
@@ -361,7 +363,7 @@ _ZN2v88internal6maglev20MaglevCompilationJob12EndPhaseKindEv.exit14: ; preds = %
   br i1 %.not.i.i.i.i15, label %_ZN2v88internal18GlobalHandleVectorINS0_3MapEED2Ev.exit16, label %bb.n
 
 bb.n:                                             ; preds = %_ZN2v88internal6maglev20MaglevCompilationJob12EndPhaseKindEv.exit14
-  %i.ba = load ptr, ptr %i.ar, align 8
+  %i.ba = load ptr, ptr %9, align 8
   %i.bb = ptrtoint ptr %i.ba to i64
   %i.bc = ptrtoint ptr %i.az to i64
   %i.bd = sub i64 %i.bb, %i.bc

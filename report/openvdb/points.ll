@@ -205,7 +205,7 @@ bb.a:
   %2 = alloca %"class.tbb::detail::d1::auto_partitioner", align 1 ; 3 uses
   %3 = alloca %"class.tbb::detail::d1::auto_partitioner", align 1 ; 3 uses
   %i.a = alloca ptr, align 8                      ; 4 uses
-  %4 = alloca %"class.std::deque", align 8        ; 32 uses
+  %4 = alloca %"class.std::deque", align 8        ; 31 uses
   %5 = alloca %"class.std::vector.613", align 8   ; 20 uses
   %6 = alloca %"class.tbb::detail::d1::blocked_range", align 8 ; 7 uses
   %7 = alloca %class.anon.802, align 8            ; 6 uses
@@ -384,7 +384,7 @@ _ZNK7openvdb5v13_04tree4TreeINS1_8RootNodeINS1_12InternalNodeINS4_INS0_6points17
   %i.bc = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %4, i64 72 ; 2 uses
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !998 ; 3 uses
-  %i.bf = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 3 uses
+  %i.bf = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 2 uses
   %i.bg = load ptr, ptr %i.bf, align 8, !tbaa !998
   %i.bh = ptrtoint ptr %i.be to i64
   %i.bi = ptrtoint ptr %i.bg to i64
@@ -404,7 +404,7 @@ _ZNK7openvdb5v13_04tree4TreeINS1_8RootNodeINS1_12InternalNodeINS4_INS0_6points17
   %i.bv = add nsw i64 %i.bn, %i.bu
   %i.bw = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 3 uses
   %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !1001
-  %i.by = load ptr, ptr %i.bc, align 8, !tbaa !999 ; 2 uses
+  %i.by = load ptr, ptr %i.bc, align 8, !tbaa !999
   %i.bz = ptrtoint ptr %i.bx to i64
   %i.ca = ptrtoint ptr %i.by to i64
   %i.cb = sub i64 %i.bz, %i.ca
@@ -456,21 +456,20 @@ _ZNSt12_Vector_baseImSaImEE13_M_deallocateEPmm.exit.i: ; preds = %bb.p, %_ZNSt6v
   store ptr %i.ci, ptr %i.cg, align 8, !tbaa !732
   %i.cs = getelementptr inbounds nuw [8 x i8], ptr %i.ci, i64 %i.cd ; 2 uses
   store ptr %i.cs, ptr %i.cf, align 8, !tbaa !731
-  %.pre123 = load ptr, ptr %i.bc, align 8, !tbaa !999, !noalias !2865
-  %.pre124 = load ptr, ptr %i.bb, align 8, !tbaa !999, !noalias !2866
+  %.pre124 = load ptr, ptr %i.bb, align 8, !noalias !2865
   br label %_ZNSt6vectorImSaImEE7reserveEm.exit
 
 _ZNSt6vectorImSaImEE7reserveEm.exit:              ; preds = %_ZNSt12_Vector_baseImSaImEE13_M_deallocateEPmm.exit.i, %bb.n
   %i.ct = phi ptr [ %i.cs, %_ZNSt12_Vector_baseImSaImEE13_M_deallocateEPmm.exit.i ], [ null, %bb.n ]
   %i.cu = phi ptr [ %i.ci, %_ZNSt12_Vector_baseImSaImEE13_M_deallocateEPmm.exit.i ], [ null, %bb.n ] ; 4 uses
   %i.cv = phi ptr [ %.pre124, %_ZNSt12_Vector_baseImSaImEE13_M_deallocateEPmm.exit.i ], [ %i.bo, %bb.n ] ; 2 uses
-  %11 = phi ptr [ %.pre123, %_ZNSt12_Vector_baseImSaImEE13_M_deallocateEPmm.exit.i ], [ %i.by, %bb.n ] ; 2 uses
-  %.not7589 = icmp eq ptr %11, %i.cv
+  %11 = load <2 x ptr>, ptr %i.bc, align 8, !noalias !2866 ; 2 uses
+  %.sroa.070.0.vec.extract99 = extractelement <2 x ptr> %11, i64 0 ; 2 uses
+  %.not7589 = icmp eq ptr %.sroa.070.0.vec.extract99, %i.cv
   br i1 %.not7589, label %.loopexit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZNSt6vectorImSaImEE7reserveEm.exit
-  %12 = load ptr, ptr %i.bf, align 8, !tbaa !998, !noalias !2865
-  %13 = load ptr, ptr %i.bw, align 8, !tbaa !1001, !noalias !2865
+  %12 = load <2 x ptr>, ptr %i.bw, align 8, !noalias !2866
   %i.cw = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
   br label %vector.ph
 
@@ -483,9 +482,9 @@ vector.ph:                                        ; preds = %.lr.ph, %_ZNSt15_De
   %i.cy = phi ptr [ %i.cu, %.lr.ph ], [ %i.ei, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit ] ; 5 uses
   %i.cz = phi ptr [ %i.ct, %.lr.ph ], [ %i.ej, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit ] ; 3 uses
   %i.da = phi ptr [ %i.cu, %.lr.ph ], [ %i.ek, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit ] ; 3 uses
-  %.sroa.065.092 = phi ptr [ %11, %.lr.ph ], [ %.sroa.065.1, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit ] ; 2 uses
-  %.sroa.1169.091 = phi ptr [ %13, %.lr.ph ], [ %.sroa.1169.1, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit ] ; 2 uses
-  %.sroa.1470.090 = phi ptr [ %12, %.lr.ph ], [ %.sroa.1470.1, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit ] ; 2 uses
+  %.sroa.065.092 = phi ptr [ %.sroa.070.0.vec.extract99, %.lr.ph ], [ %.sroa.070.0.vec.extract, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit ] ; 2 uses
+  %.sroa.070.0102 = phi <2 x ptr> [ %11, %.lr.ph ], [ %.sroa.070.1, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit ]
+  %.sroa.1078.0101 = phi <2 x ptr> [ %12, %.lr.ph ], [ %.sroa.1078.1, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit ] ; 3 uses
   %i.db = load ptr, ptr %.sroa.065.092, align 8, !tbaa !882
   %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 32768
   br label %vector.body
@@ -584,20 +583,27 @@ _ZNSt6vectorImSaImEE9push_backEOm.exit:           ; preds = %_ZNSt6vectorImSaImE
   %i.ej = phi ptr [ %i.eh, %_ZNSt6vectorImSaImEE17_M_realloc_insertIJmEEEvN9__gnu_cxx17__normal_iteratorIPmS1_EEDpOT_.exit.i.i ], [ %i.cz, %bb.r ]
   %i.ek = phi ptr [ %i.ed, %_ZNSt6vectorImSaImEE17_M_realloc_insertIJmEEEvN9__gnu_cxx17__normal_iteratorIPmS1_EEDpOT_.exit.i.i ], [ %i.do, %bb.r ] ; 2 uses
   %i.el = getelementptr inbounds nuw i8, ptr %.sroa.065.092, i64 8 ; 2 uses
-  %i.em = icmp eq ptr %i.el, %.sroa.1169.091
+  %.sroa.070.0.vec.insert = insertelement <2 x ptr> %.sroa.070.0102, ptr %i.el, i64 0
+  %.sroa.1078.16.vec.extract = extractelement <2 x ptr> %.sroa.1078.0101, i64 0
+  %i.em = icmp eq ptr %i.el, %.sroa.1078.16.vec.extract
   br i1 %i.em, label %bb.v, label %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit
 
 bb.v:                                             ; preds = %_ZNSt6vectorImSaImEE9push_backEOm.exit
-  %i.en = getelementptr inbounds nuw i8, ptr %.sroa.1470.090, i64 8 ; 2 uses
+  %.sroa.1078.24.vec.extract = extractelement <2 x ptr> %.sroa.1078.0101, i64 1
+  %i.en = getelementptr inbounds nuw i8, ptr %.sroa.1078.24.vec.extract, i64 8 ; 2 uses
   %i.eo = load ptr, ptr %i.en, align 8, !tbaa !748 ; 2 uses
   %i.ep = getelementptr inbounds nuw i8, ptr %i.eo, i64 512
+  %13 = insertelement <2 x ptr> poison, ptr %i.ep, i64 0
+  %.sroa.1078.16.vec.insert = insertelement <2 x ptr> %13, ptr %i.en, i64 1
+  %14 = insertelement <2 x ptr> poison, ptr %i.eo, i64 0
+  %.sroa.070.0.vec.insert77 = shufflevector <2 x ptr> %14, <2 x ptr> poison, <2 x i32> zeroinitializer
   br label %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit
 
 _ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit: ; preds = %_ZNSt6vectorImSaImEE9push_backEOm.exit, %bb.v
-  %.sroa.1470.1 = phi ptr [ %i.en, %bb.v ], [ %.sroa.1470.090, %_ZNSt6vectorImSaImEE9push_backEOm.exit ]
-  %.sroa.1169.1 = phi ptr [ %i.ep, %bb.v ], [ %.sroa.1169.091, %_ZNSt6vectorImSaImEE9push_backEOm.exit ]
-  %.sroa.065.1 = phi ptr [ %i.eo, %bb.v ], [ %i.el, %_ZNSt6vectorImSaImEE9push_backEOm.exit ] ; 2 uses
-  %.not75 = icmp eq ptr %.sroa.065.1, %i.cv
+  %.sroa.1078.1 = phi <2 x ptr> [ %.sroa.1078.16.vec.insert, %bb.v ], [ %.sroa.1078.0101, %_ZNSt6vectorImSaImEE9push_backEOm.exit ]
+  %.sroa.070.1 = phi <2 x ptr> [ %.sroa.070.0.vec.insert77, %bb.v ], [ %.sroa.070.0.vec.insert, %_ZNSt6vectorImSaImEE9push_backEOm.exit ] ; 2 uses
+  %.sroa.070.0.vec.extract = extractelement <2 x ptr> %.sroa.070.1, i64 0 ; 2 uses
+  %.not75 = icmp eq ptr %.sroa.070.0.vec.extract, %i.cv
   br i1 %.not75, label %.loopexit, label %vector.ph
 
 bb.w:                                             ; preds = %_ZNK7openvdb5v13_04tree4TreeINS1_8RootNodeINS1_12InternalNodeINS4_INS0_6points17PointDataLeafNodeINS0_10PointIndexIjLj1EEELj3EEELj4EEELj5EEEEEE8getNodesISt5dequeIPKSA_SaISH_EEEEvRT_.exit
@@ -843,17 +849,16 @@ bb.af:                                            ; preds = %bb.ae
 
 bb.ag:                                            ; preds = %bb.af
   %i.hi = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %14 = load ptr, ptr %i.hi, align 8, !tbaa !999, !noalias !2867 ; 2 uses
+  %15 = load <2 x ptr>, ptr %i.hi, align 8, !noalias !2867 ; 2 uses
   %i.hj = getelementptr inbounds nuw i8, ptr %4, i64 48
-  %i.hk = load ptr, ptr %i.hj, align 8, !tbaa !999, !noalias !2868 ; 2 uses
-  %.not76102 = icmp eq ptr %14, %i.hk
+  %i.hk = load ptr, ptr %i.hj, align 8, !noalias !2868 ; 2 uses
+  %.sroa.057.0.vec.extract113 = extractelement <2 x ptr> %15, i64 0 ; 2 uses
+  %.not76102 = icmp eq ptr %.sroa.057.0.vec.extract113, %i.hk
   br i1 %.not76102, label %.thread74, label %.lr.ph108
 
 .lr.ph108:                                        ; preds = %bb.ag
-  %15 = getelementptr inbounds nuw i8, ptr %4, i64 40
-  %16 = load ptr, ptr %15, align 8, !tbaa !998, !noalias !2867
   %i.hl = getelementptr inbounds nuw i8, ptr %4, i64 32
-  %17 = load ptr, ptr %i.hl, align 8, !tbaa !1001, !noalias !2867
+  %16 = load <2 x ptr>, ptr %i.hl, align 8, !noalias !2867
   %i.hm = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.hn = load ptr, ptr %i.hm, align 8, !tbaa !990
   %i.ho = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 3 uses
@@ -861,11 +866,11 @@ bb.ag:                                            ; preds = %bb.af
   br label %bb.ah
 
 bb.ah:                                            ; preds = %.lr.ph108, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44
-  %.0106 = phi ptr [ %i.hn, %.lr.ph108 ], [ %.1.lcssa, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44 ] ; 2 uses
-  %.sroa.057.0105 = phi ptr [ %14, %.lr.ph108 ], [ %.sroa.057.1, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44 ] ; 2 uses
-  %.sroa.11.0104 = phi ptr [ %17, %.lr.ph108 ], [ %.sroa.11.1, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44 ] ; 2 uses
-  %.sroa.14.0103 = phi ptr [ %16, %.lr.ph108 ], [ %.sroa.14.1, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44 ] ; 2 uses
-  %i.hp = load ptr, ptr %.sroa.057.0105, align 8, !tbaa !882 ; 2 uses
+  %.0106 = phi ptr [ %.sroa.057.0.vec.extract113, %.lr.ph108 ], [ %.sroa.057.0.vec.extract, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44 ] ; 2 uses
+  %.sroa.057.0105 = phi ptr [ %i.hn, %.lr.ph108 ], [ %.1.lcssa, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44 ] ; 2 uses
+  %.sroa.057.0116 = phi <2 x ptr> [ %15, %.lr.ph108 ], [ %.sroa.057.1, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44 ]
+  %.sroa.10.0115 = phi <2 x ptr> [ %16, %.lr.ph108 ], [ %.sroa.10.1, %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44 ] ; 3 uses
+  %i.hp = load ptr, ptr %.0106, align 8, !tbaa !882 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #19
   call void @llvm.experimental.noalias.scope.decl(metadata !2869)
   call void @llvm.experimental.noalias.scope.decl(metadata !2870)
@@ -878,23 +883,30 @@ bb.ah:                                            ; preds = %.lr.ph108, %_ZNSt15
   br i1 %.not7796, label %._crit_edge100, label %.lr.ph99
 
 ._crit_edge100:                                   ; preds = %bb.ak, %_ZN7openvdb5v13_04tree12IteratorBaseINS0_4util14OnMaskIteratorINS3_8NodeMaskILj4EEEEEKNS1_12InternalNodeINS0_6points17PointDataLeafNodeINS0_10PointIndexIjLj1EEELj3EEELj4EEEEppEv.exit, %.lr.ph.i.i.i.i.preheader, %.lr.ph.i.i.i.i, %bb.ah
-  %.1.lcssa = phi ptr [ %.0106, %bb.ah ], [ %i.id, %.lr.ph.i.i.i.i ], [ %i.id, %.lr.ph.i.i.i.i.preheader ], [ %i.id, %_ZN7openvdb5v13_04tree12IteratorBaseINS0_4util14OnMaskIteratorINS3_8NodeMaskILj4EEEEEKNS1_12InternalNodeINS0_6points17PointDataLeafNodeINS0_10PointIndexIjLj1EEELj3EEELj4EEEEppEv.exit ], [ %i.id, %bb.ak ]
+  %.1.lcssa = phi ptr [ %.sroa.057.0105, %bb.ah ], [ %i.id, %.lr.ph.i.i.i.i ], [ %i.id, %.lr.ph.i.i.i.i.preheader ], [ %i.id, %_ZN7openvdb5v13_04tree12IteratorBaseINS0_4util14OnMaskIteratorINS3_8NodeMaskILj4EEEEEKNS1_12InternalNodeINS0_6points17PointDataLeafNodeINS0_10PointIndexIjLj1EEELj3EEELj4EEEEppEv.exit ], [ %i.id, %bb.ak ]
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #19
-  %i.hs = getelementptr inbounds nuw i8, ptr %.sroa.057.0105, i64 8 ; 2 uses
-  %i.ht = icmp eq ptr %i.hs, %.sroa.11.0104
+  %i.hs = getelementptr inbounds nuw i8, ptr %.0106, i64 8 ; 2 uses
+  %.sroa.057.0.vec.insert = insertelement <2 x ptr> %.sroa.057.0116, ptr %i.hs, i64 0
+  %.sroa.10.16.vec.extract = extractelement <2 x ptr> %.sroa.10.0115, i64 0
+  %i.ht = icmp eq ptr %i.hs, %.sroa.10.16.vec.extract
   br i1 %i.ht, label %bb.ai, label %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44
 
 bb.ai:                                            ; preds = %._crit_edge100
-  %i.hu = getelementptr inbounds nuw i8, ptr %.sroa.14.0103, i64 8 ; 2 uses
+  %.sroa.10.24.vec.extract = extractelement <2 x ptr> %.sroa.10.0115, i64 1
+  %i.hu = getelementptr inbounds nuw i8, ptr %.sroa.10.24.vec.extract, i64 8 ; 2 uses
   %i.hv = load ptr, ptr %i.hu, align 8, !tbaa !748 ; 2 uses
   %i.hw = getelementptr inbounds nuw i8, ptr %i.hv, i64 512
+  %17 = insertelement <2 x ptr> poison, ptr %i.hw, i64 0
+  %.sroa.10.16.vec.insert = insertelement <2 x ptr> %17, ptr %i.hu, i64 1
+  %18 = insertelement <2 x ptr> poison, ptr %i.hv, i64 0
+  %.sroa.057.0.vec.insert64 = shufflevector <2 x ptr> %18, <2 x ptr> poison, <2 x i32> zeroinitializer
   br label %_ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44
 
 _ZNSt15_Deque_iteratorIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEERSB_PSB_EppEv.exit44: ; preds = %._crit_edge100, %bb.ai
-  %.sroa.14.1 = phi ptr [ %i.hu, %bb.ai ], [ %.sroa.14.0103, %._crit_edge100 ]
-  %.sroa.11.1 = phi ptr [ %i.hw, %bb.ai ], [ %.sroa.11.0104, %._crit_edge100 ]
-  %.sroa.057.1 = phi ptr [ %i.hv, %bb.ai ], [ %i.hs, %._crit_edge100 ] ; 2 uses
-  %.not76 = icmp eq ptr %.sroa.057.1, %i.hk
+  %.sroa.10.1 = phi <2 x ptr> [ %.sroa.10.16.vec.insert, %bb.ai ], [ %.sroa.10.0115, %._crit_edge100 ]
+  %.sroa.057.1 = phi <2 x ptr> [ %.sroa.057.0.vec.insert64, %bb.ai ], [ %.sroa.057.0.vec.insert, %._crit_edge100 ] ; 2 uses
+  %.sroa.057.0.vec.extract = extractelement <2 x ptr> %.sroa.057.1, i64 0 ; 2 uses
+  %.not76 = icmp eq ptr %.sroa.057.0.vec.extract, %i.hk
   br i1 %.not76, label %.thread74, label %bb.ah
 
 bb.aj:                                            ; preds = %.lr.ph99
@@ -904,7 +916,7 @@ bb.aj:                                            ; preds = %.lr.ph99
   br label %.loopexit.split-lp
 
 .lr.ph99:                                         ; preds = %bb.ah, %_ZN7openvdb5v13_04tree12IteratorBaseINS0_4util14OnMaskIteratorINS3_8NodeMaskILj4EEEEEKNS1_12InternalNodeINS0_6points17PointDataLeafNodeINS0_10PointIndexIjLj1EEELj3EEELj4EEEEppEv.exit
-  %.197 = phi ptr [ %i.id, %_ZN7openvdb5v13_04tree12IteratorBaseINS0_4util14OnMaskIteratorINS3_8NodeMaskILj4EEEEEKNS1_12InternalNodeINS0_6points17PointDataLeafNodeINS0_10PointIndexIjLj1EEELj3EEELj4EEEEppEv.exit ], [ %.0106, %bb.ah ] ; 2 uses
+  %.197 = phi ptr [ %i.id, %_ZN7openvdb5v13_04tree12IteratorBaseINS0_4util14OnMaskIteratorINS3_8NodeMaskILj4EEEEEKNS1_12InternalNodeINS0_6points17PointDataLeafNodeINS0_10PointIndexIjLj1EEELj3EEELj4EEEEppEv.exit ], [ %.sroa.057.0105, %bb.ah ] ; 2 uses
   %i.hy = phi i32 [ %.118.i.i.i.i, %_ZN7openvdb5v13_04tree12IteratorBaseINS0_4util14OnMaskIteratorINS3_8NodeMaskILj4EEEEEKNS1_12InternalNodeINS0_6points17PointDataLeafNodeINS0_10PointIndexIjLj1EEELj3EEELj4EEEEppEv.exit ], [ %i.hr, %bb.ah ]
   %i.hz = invoke noundef nonnull align 8 dereferenceable(33808) ptr @_ZNK7openvdb5v13_04tree12IteratorBaseINS0_4util14OnMaskIteratorINS3_8NodeMaskILj4EEEEEKNS1_12InternalNodeINS0_6points17PointDataLeafNodeINS0_10PointIndexIjLj1EEELj3EEELj4EEEE6parentEv(ptr noundef nonnull align 8 dereferenceable(24) %8)
           to label %bb.ak unwind label %bb.aj
@@ -1055,10 +1067,10 @@ _ZNSt6vectorImSaImEED2Ev.exit:                    ; preds = %.thread74, %bb.aq
   br i1 %.not.i.i50, label %_ZNSt5dequeIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EED2Ev.exit, label %bb.ar
 
 bb.ar:                                            ; preds = %_ZNSt6vectorImSaImEED2Ev.exit
-  %i.ko = getelementptr inbounds nuw i8, ptr %4, i64 72
-  %18 = getelementptr inbounds nuw i8, ptr %4, i64 40
-  %19 = load ptr, ptr %18, align 8, !tbaa !1009   ; 2 uses
-  %i.kp = load ptr, ptr %i.ko, align 8, !tbaa !1010 ; 2 uses
+  %i.ko = getelementptr inbounds nuw i8, ptr %4, i64 40
+  %19 = load ptr, ptr %i.ko, align 8, !tbaa !1009 ; 2 uses
+  %20 = getelementptr inbounds nuw i8, ptr %4, i64 72
+  %i.kp = load ptr, ptr %20, align 8, !tbaa !1010 ; 2 uses
   %i.kq = getelementptr inbounds nuw i8, ptr %i.kp, i64 8
   %i.kr = icmp ult ptr %19, %i.kq
   br i1 %i.kr, label %.lr.ph.i.i.i51, label %_ZNSt11_Deque_baseIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EE16_M_destroy_nodesEPPSB_SF_.exit.i.i
@@ -1326,16 +1338,16 @@ bb.a:
   br i1 %.not.i, label %_ZNSt11_Deque_baseIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 72
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %2 = load ptr, ptr %1, align 8, !tbaa !1009     ; 2 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !1010 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %1 = load ptr, ptr %i.b, align 8, !tbaa !1009   ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  %i.c = load ptr, ptr %2, align 8, !tbaa !1010   ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %i.e = icmp ult ptr %2, %i.d
+  %i.e = icmp ult ptr %1, %i.d
   br i1 %i.e, label %.lr.ph.i.i, label %_ZNSt11_Deque_baseIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EE16_M_destroy_nodesEPPSB_SF_.exit.i
 
 .lr.ph.i.i:                                       ; preds = %bb.b, %.lr.ph.i.i
-  %.06.i.i = phi ptr [ %i.g, %.lr.ph.i.i ], [ %2, %bb.b ] ; 3 uses
+  %.06.i.i = phi ptr [ %i.g, %.lr.ph.i.i ], [ %1, %bb.b ] ; 3 uses
   %i.f = load ptr, ptr %.06.i.i, align 8, !tbaa !748
   tail call void @_ZdlPvm(ptr noundef %i.f, i64 noundef 512) #29
   %i.g = getelementptr inbounds nuw i8, ptr %.06.i.i, i64 8
@@ -1738,10 +1750,10 @@ begin_hunk_1_@llvm.vector.reduce.and.v2i64
 !2845 = distinct !{!2845, !2844, !"_ZNK7openvdb5v13_04tree12InternalNodeINS2_INS0_6points17PointDataLeafNodeINS0_10PointIndexIjLj1EEELj3EEELj4EEELj5EE13cbeginChildOnEv: argument 0"}
 !2846 = distinct !{!2846, !232}
 !2847 = distinct !{!2847, !232}
-!2848 = distinct !{!2848, i1 true, !"_ZNSt5dequeIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EE5beginEv"}
-!2849 = distinct !{!2849, !2848, !"_ZNSt5dequeIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EE5beginEv: argument 0"}
-!2850 = distinct !{!2850, i1 true, !"_ZNSt5dequeIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EE3endEv"}
-!2851 = distinct !{!2851, !2850, !"_ZNSt5dequeIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EE3endEv: argument 0"}
+!2848 = distinct !{!2848, i1 true, !"_ZNSt5dequeIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EE3endEv"}
+!2849 = distinct !{!2849, !2848, !"_ZNSt5dequeIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EE3endEv: argument 0"}
+!2850 = distinct !{!2850, i1 true, !"_ZNSt5dequeIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EE5beginEv"}
+!2851 = distinct !{!2851, !2850, !"_ZNSt5dequeIPKN7openvdb5v13_04tree12InternalNodeINS1_6points17PointDataLeafNodeINS1_10PointIndexIjLj1EEELj3EEELj4EEESaISB_EE5beginEv: argument 0"}
 !2852 = distinct !{!2852, !232, !273, !274}
 !2853 = distinct !{!2853, !231}
 !2854 = distinct !{!2854, !232}

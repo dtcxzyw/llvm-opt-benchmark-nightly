@@ -204,9 +204,9 @@ pmix_bfrops_base_tma_populate_pstats.exit:        ; preds = %bb.d, %bb.e
   %i.ac = getelementptr inbounds nuw i8, ptr %calloc.i, i64 332
   store i16 %i.ab, ptr %i.ac, align 4, !tbaa !149
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 336
-  %2 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 336
-  %3 = load <2 x i64>, ptr %i.ad, align 8, !tbaa !103
-  store <2 x i64> %3, ptr %2, align 8, !tbaa !103
+  %2 = load <2 x i64>, ptr %i.ad, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 336
+  store <2 x i64> %2, ptr %3, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.a, %pmix_bfrops_base_tma_populate_pstats.exit
@@ -234,29 +234,29 @@ bb.c:                                             ; preds = %bb.b
 
 pmix_bfrops_base_tma_populate_dkstats.exit:       ; preds = %bb.b, %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %2 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 8
-  %3 = load <2 x i64>, ptr %i.d, align 8, !tbaa !103
-  store <2 x i64> %3, ptr %2, align 8, !tbaa !103
-  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %4 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 24
-  %5 = load <2 x i64>, ptr %i.e, align 8, !tbaa !103
-  store <2 x i64> %5, ptr %4, align 8, !tbaa !103
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %6 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 40
-  %7 = load <2 x i64>, ptr %i.f, align 8, !tbaa !103
-  store <2 x i64> %7, ptr %6, align 8, !tbaa !103
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %8 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 56
-  %9 = load <2 x i64>, ptr %i.g, align 8, !tbaa !103
-  store <2 x i64> %9, ptr %8, align 8, !tbaa !103
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %10 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 72
-  %11 = load <2 x i64>, ptr %i.h, align 8, !tbaa !103
-  store <2 x i64> %11, ptr %10, align 8, !tbaa !103
-  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 88
-  %12 = load i64, ptr %i.i, align 8, !tbaa !150
-  %i.j = getelementptr inbounds nuw i8, ptr %calloc.i, i64 88
-  store i64 %12, ptr %i.j, align 8, !tbaa !150
+  %2 = load i64, ptr %i.d, align 8, !tbaa !275
+  %3 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 8
+  store i64 %2, ptr %3, align 8, !tbaa !275
+  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %4 = load <2 x i64>, ptr %i.e, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 16
+  store <2 x i64> %4, ptr %5, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %6 = load <2 x i64>, ptr %i.f, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 32
+  store <2 x i64> %6, ptr %7, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %8 = load <2 x i64>, ptr %i.g, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 48
+  store <2 x i64> %8, ptr %9, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 64
+  %10 = load <2 x i64>, ptr %i.h, align 8
+  %11 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 64
+  store <2 x i64> %10, ptr %11, align 8
+  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 80
+  %12 = load <2 x i64>, ptr %i.i, align 8
+  %i.j = getelementptr inbounds nuw i8, ptr %calloc.i, i64 80
+  store <2 x i64> %12, ptr %i.j, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %pmix_bfrops_base_tma_populate_dkstats.exit
@@ -267,7 +267,7 @@ bb.d:                                             ; preds = %bb.a, %pmix_bfrops_
 ; Function Attrs: inlinehint mustprogress nofree nounwind willreturn memory(readwrite, target_mem: none) uwtable
 define internal fastcc range(i32 -32, 1) i32 @pmix_bfrops_base_tma_copy_netstats(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #34 {
 bb.a:
-  %calloc.i = tail call dereferenceable_or_null(56) ptr @calloc(i64 1, i64 56) ; 6 uses
+  %calloc.i = tail call dereferenceable_or_null(56) ptr @calloc(i64 1, i64 56) ; 7 uses
   %i.a = icmp eq ptr %calloc.i, null
   br i1 %i.a, label %bb.d, label %bb.b, !prof !90
 
@@ -284,17 +284,21 @@ bb.c:                                             ; preds = %bb.b
 
 pmix_bfrops_base_tma_populate_netstats.exit:      ; preds = %bb.b, %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %2 = load i64, ptr %i.d, align 8, !tbaa !276
   %i.e = getelementptr inbounds nuw i8, ptr %calloc.i, i64 8
-  %i.f = load <2 x i64>, ptr %i.d, align 8, !tbaa !103
-  store <2 x i64> %i.f, ptr %i.e, align 8, !tbaa !103
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %2 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 24
-  %3 = load <2 x i64>, ptr %i.g, align 8, !tbaa !103
-  store <2 x i64> %3, ptr %2, align 8, !tbaa !103
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %4 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 40
-  %5 = load <2 x i64>, ptr %i.h, align 8, !tbaa !103
-  store <2 x i64> %5, ptr %4, align 8, !tbaa !103
+  store i64 %2, ptr %i.e, align 8, !tbaa !276
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %i.f = load <2 x i64>, ptr %3, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 16
+  store <2 x i64> %i.f, ptr %4, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %5 = load <2 x i64>, ptr %i.g, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 32
+  store <2 x i64> %5, ptr %6, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %7 = load i64, ptr %i.h, align 8, !tbaa !277
+  %8 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 48
+  store i64 %7, ptr %8, align 8, !tbaa !277
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %pmix_bfrops_base_tma_populate_netstats.exit
@@ -353,9 +357,9 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.k = load <2 x float>, ptr %i.i, align 8, !tbaa !148
   store <2 x float> %i.k, ptr %i.j, align 8, !tbaa !148
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %i.m = load float, ptr %i.l, align 8, !tbaa !277
+  %i.m = load float, ptr %i.l, align 8, !tbaa !280
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store float %i.m, ptr %i.n, align 8, !tbaa !277
+  store float %i.m, ptr %i.n, align 8, !tbaa !280
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.q = load <2 x i64>, ptr %i.o, align 8, !tbaa !103
@@ -416,7 +420,7 @@ pmix_bfrops_base_tma_populate_dkstats.exit:       ; preds = %bb.d, %bb.e
   store i64 %i.as, ptr %i.at, align 8, !tbaa !150
   %i.au = add nuw i64 %.0572, 1                   ; 2 uses
   %exitcond.not = icmp eq i64 %i.au, %i.s
-  br i1 %exitcond.not, label %.loopexit1, label %bb.d, !llvm.loop !275
+  br i1 %exitcond.not, label %.loopexit1, label %bb.d, !llvm.loop !278
 
 .loopexit1:                                       ; preds = %pmix_bfrops_base_tma_populate_dkstats.exit, %bb.c
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 96
@@ -463,7 +467,7 @@ pmix_bfrops_base_tma_populate_netstats.exit:      ; preds = %bb.f, %bb.g
   store <2 x i64> %i.bo, ptr %i.bn, align 8, !tbaa !103
   %i.bp = add nuw i64 %.03, 1                     ; 2 uses
   %exitcond4.not = icmp eq i64 %i.bp, %i.aw
-  br i1 %exitcond4.not, label %.loopexit, label %bb.f, !llvm.loop !276
+  br i1 %exitcond4.not, label %.loopexit, label %bb.f, !llvm.loop !279
 
 .loopexit:                                        ; preds = %pmix_bfrops_base_tma_populate_netstats.exit, %.loopexit1
   ret void
@@ -821,7 +825,10 @@ attributes #44 = { nounwind allocsize(0,1) }
 !272 = !{!271, !271, i64 0}
 !273 = !{!"p1 _ZTS15pmix_proc_stats", !40, i64 0}
 !274 = !{!273, !273, i64 0}
-!275 = distinct !{!275, !37}
-!276 = distinct !{!276, !37}
-!277 = !{!104, !79, i64 48}
+!275 = !{!83, !53, i64 8}
+!276 = !{!85, !53, i64 8}
+!277 = !{!85, !53, i64 48}
+!278 = distinct !{!278, !37}
+!279 = distinct !{!279, !37}
+!280 = !{!104, !79, i64 48}
 end_hunk_0

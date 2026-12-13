@@ -204,20 +204,26 @@ declare noundef ptr @_ZN4Luau11emplaceTypeINS_9Unifiable5BoundIPKNS_4TypeEEEJRS5
 define linkonce_odr dso_local noundef ptr @_ZN4Luau9TypeArena7addTypeINS_16IntersectionTypeEEEPKNS_4TypeET_(ptr noundef nonnull align 8 dereferenceable(184) %0, ptr noundef align 8 %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"struct.Luau::Type", align 8       ; 14 uses
-  %3 = alloca %"class.Luau::Variant.72", align 8  ; 7 uses
+  %3 = alloca %"class.Luau::Variant.72", align 8  ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #20
   store i32 14, ptr %3, align 8, !tbaa !29
-  %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !68
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 4 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16
   %4 = load <2 x ptr>, ptr %1, align 8, !tbaa !92
+  %i.c = load ptr, ptr %1, align 8, !tbaa !67
+  store <2 x ptr> %4, ptr %i.a, align 8, !tbaa !92
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %6 = load ptr, ptr %i.d, align 8, !tbaa !68
+  store ptr %6, ptr %5, align 8, !tbaa !68
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !92
   store i32 14, ptr %2, align 8, !tbaa !29
-  store <2 x ptr> %4, ptr %i.d, align 8, !tbaa !92
-  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store ptr %i.c, ptr %i.e, align 8, !tbaa !68
+  %7 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
+  store ptr %i.c, ptr %7, align 8, !tbaa !67
+  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %8 = load <2 x ptr>, ptr %i.b, align 8
+  store <2 x ptr> %8, ptr %i.e, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false), !tbaa !92
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 336
   store i8 0, ptr %i.f, align 8, !tbaa !99
@@ -252,7 +258,7 @@ _ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb
   %i.s = sext i32 %i.r to i64
   %i.t = getelementptr inbounds [8 x i8], ptr @_ZN4Luau7VariantIJNS_9Unifiable5BoundIPKNS_4TypeEEENS1_5ErrorIS5_EENS_8FreeTypeENS_11GenericTypeENS_13PrimitiveTypeENS_13SingletonTypeENS_11BlockedTypeENS_20PendingExpansionTypeENS_12FunctionTypeENS_9TableTypeENS_13MetatableTypeENS_10ExternTypeENS_7AnyTypeENS_9UnionTypeENS_16IntersectionTypeENS_8LazyTypeENS_11UnknownTypeENS_9NeverTypeENS_12NegationTypeENS_12NoRefineTypeENS_24TypeFunctionInstanceTypeEEE9tableDtorE, i64 %i.s
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !86
-  invoke void %i.u(ptr noundef nonnull %i.d)
+  invoke void %i.u(ptr noundef nonnull %7)
           to label %_ZN4Luau4TypeD2Ev.exit unwind label %bb.d, !inline_history !0
 
 bb.d:                                             ; preds = %_ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb0EED2Ev.exit.i
@@ -655,20 +661,26 @@ bb.a:
 define linkonce_odr dso_local noundef ptr @_ZN4Luau9TypeArena7addTypeINS_9UnionTypeEEEPKNS_4TypeET_(ptr noundef nonnull align 8 dereferenceable(184) %0, ptr noundef align 8 %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"struct.Luau::Type", align 8       ; 14 uses
-  %3 = alloca %"class.Luau::Variant.72", align 8  ; 7 uses
+  %3 = alloca %"class.Luau::Variant.72", align 8  ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #20
   store i32 13, ptr %3, align 8, !tbaa !29
-  %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !68
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 4 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16
   %4 = load <2 x ptr>, ptr %1, align 8, !tbaa !92
+  %i.c = load ptr, ptr %1, align 8, !tbaa !67
+  store <2 x ptr> %4, ptr %i.a, align 8, !tbaa !92
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %6 = load ptr, ptr %i.d, align 8, !tbaa !68
+  store ptr %6, ptr %5, align 8, !tbaa !68
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !92
   store i32 13, ptr %2, align 8, !tbaa !29
-  store <2 x ptr> %4, ptr %i.d, align 8, !tbaa !92
-  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store ptr %i.c, ptr %i.e, align 8, !tbaa !68
+  %7 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
+  store ptr %i.c, ptr %7, align 8, !tbaa !67
+  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %8 = load <2 x ptr>, ptr %i.b, align 8
+  store <2 x ptr> %8, ptr %i.e, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false), !tbaa !92
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 336
   store i8 0, ptr %i.f, align 8, !tbaa !99
@@ -703,7 +715,7 @@ _ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb
   %i.s = sext i32 %i.r to i64
   %i.t = getelementptr inbounds [8 x i8], ptr @_ZN4Luau7VariantIJNS_9Unifiable5BoundIPKNS_4TypeEEENS1_5ErrorIS5_EENS_8FreeTypeENS_11GenericTypeENS_13PrimitiveTypeENS_13SingletonTypeENS_11BlockedTypeENS_20PendingExpansionTypeENS_12FunctionTypeENS_9TableTypeENS_13MetatableTypeENS_10ExternTypeENS_7AnyTypeENS_9UnionTypeENS_16IntersectionTypeENS_8LazyTypeENS_11UnknownTypeENS_9NeverTypeENS_12NegationTypeENS_12NoRefineTypeENS_24TypeFunctionInstanceTypeEEE9tableDtorE, i64 %i.s
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !86
-  invoke void %i.u(ptr noundef nonnull %i.d)
+  invoke void %i.u(ptr noundef nonnull %7)
           to label %_ZN4Luau4TypeD2Ev.exit unwind label %bb.d, !inline_history !0
 
 bb.d:                                             ; preds = %_ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb0EED2Ev.exit.i

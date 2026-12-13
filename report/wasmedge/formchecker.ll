@@ -205,7 +205,7 @@ bb.a:
   %19 = alloca %"class.cxx20::expected.155", align 8 ; 9 uses
   %20 = alloca %"class.cxx20::expected", align 4  ; 7 uses
   %21 = alloca %"class.cxx20::expected.155", align 8 ; 9 uses
-  %22 = alloca %"struct.WasmEdge::Validator::FormChecker::CtrlFrame", align 8 ; 13 uses
+  %22 = alloca %"struct.WasmEdge::Validator::FormChecker::CtrlFrame", align 16 ; 13 uses
   %23 = alloca %"class.cxx20::expected", align 4  ; 6 uses
   %24 = alloca %"class.cxx20::expected.168", align 8 ; 7 uses
   %25 = alloca %"class.std::vector.20", align 8   ; 10 uses
@@ -608,28 +608,26 @@ bb.bm:                                            ; preds = %bb.bk
           to label %bb.bn unwind label %bb.bp     ; 9 uses
 
 bb.bn:                                            ; preds = %bb.bm
-  %487 = load ptr, ptr %i.hz, align 8, !tbaa !31  ; 3 uses
-  store ptr %487, ptr %22, align 8, !tbaa !31
-  %i.ia = getelementptr inbounds nuw i8, ptr %22, i64 8
-  %i.ib = getelementptr inbounds nuw i8, ptr %i.hz, i64 8 ; 2 uses
-  %488 = load <2 x ptr>, ptr %i.ib, align 8, !tbaa !165
-  %i.ic = load ptr, ptr %i.ib, align 8, !tbaa !38
-  store <2 x ptr> %488, ptr %i.ia, align 8, !tbaa !165
+  %487 = load <2 x ptr>, ptr %i.hz, align 8       ; 3 uses
+  store <2 x ptr> %487, ptr %22, align 16
+  %i.ia = getelementptr inbounds nuw i8, ptr %22, i64 16
+  %i.ib = getelementptr inbounds nuw i8, ptr %i.hz, i64 16
+  %i.ic = load ptr, ptr %i.ib, align 8, !tbaa !32
+  store ptr %i.ic, ptr %i.ia, align 16, !tbaa !32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.hz, i8 0, i64 24, i1 false), !tbaa !165
   %i.id = getelementptr inbounds nuw i8, ptr %22, i64 24
   %i.ie = getelementptr inbounds nuw i8, ptr %i.hz, i64 24 ; 2 uses
   %i.if = load ptr, ptr %i.ie, align 8, !tbaa !31 ; 3 uses
   store ptr %i.if, ptr %i.id, align 8, !tbaa !31
   %i.ig = getelementptr inbounds nuw i8, ptr %22, i64 32
-  %i.ih = getelementptr inbounds nuw i8, ptr %i.hz, i64 32 ; 2 uses
-  %i.ii = load <2 x ptr>, ptr %i.ih, align 8, !tbaa !165
-  %489 = load ptr, ptr %i.ih, align 8, !tbaa !38
-  store <2 x ptr> %i.ii, ptr %i.ig, align 8, !tbaa !165
+  %i.ih = getelementptr inbounds nuw i8, ptr %i.hz, i64 32
+  %i.ii = load <2 x ptr>, ptr %i.ih, align 8      ; 2 uses
+  store <2 x ptr> %i.ii, ptr %i.ig, align 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ie, i8 0, i64 24, i1 false), !tbaa !165
   %i.ij = getelementptr inbounds nuw i8, ptr %22, i64 48
   %i.ik = getelementptr inbounds nuw i8, ptr %i.hz, i64 48
   %i.il = load ptr, ptr %i.ik, align 8, !tbaa !169 ; 2 uses
-  store ptr %i.il, ptr %i.ij, align 8, !tbaa !169
+  store ptr %i.il, ptr %i.ij, align 16, !tbaa !169
   %i.im = getelementptr inbounds nuw i8, ptr %22, i64 56
   %i.in = getelementptr inbounds nuw i8, ptr %i.hz, i64 56
   %i.io = load <2 x i64>, ptr %i.in, align 8, !tbaa !106
@@ -642,16 +640,21 @@ bb.bn:                                            ; preds = %bb.bm
   %i.it = getelementptr inbounds nuw i8, ptr %i.hz, i64 76
   %i.iu = load i32, ptr %i.it, align 4, !tbaa !164
   store i32 %i.iu, ptr %i.is, align 4, !tbaa !164
-  %490 = ptrtoint ptr %i.ic to i64
-  %491 = ptrtoint ptr %487 to i64
-  %492 = sub i64 %490, %491
+  %488 = ptrtoint <2 x ptr> %487 to <2 x i64>     ; 2 uses
+  %489 = extractelement <2 x i64> %488, i64 0
+  %490 = inttoptr i64 %489 to ptr
+  %491 = shufflevector <2 x ptr> %487, <2 x ptr> poison, <2 x i32> <i32 1, i32 poison>
+  %shift = ptrtoint <2 x ptr> %491 to <2 x i64>
+  %foldExtExtBinop = sub <2 x i64> %shift, %488
+  %492 = extractelement <2 x i64> %foldExtExtBinop, i64 0
   %i.iv = ashr exact i64 %492, 3
-  %i.iw = ptrtoint ptr %489 to i64
+  %493 = extractelement <2 x ptr> %i.ii, i64 0
+  %i.iw = ptrtoint ptr %493 to i64
   %i.ix = ptrtoint ptr %i.if to i64
   %i.iy = sub i64 %i.iw, %i.ix
   %i.iz = ashr exact i64 %i.iy, 3
   %i.ja = load i32, ptr %i.ar, align 4, !tbaa !143
-  invoke void @_ZN8WasmEdge9Validator11FormChecker8pushCtrlEN5cxx204spanIKNS_7ValTypeELm18446744073709551615EEES6_PKNS_3AST11InstructionENS_6OpCodeE(ptr noundef nonnull align 8 dereferenceable(376) %1, ptr %487, i64 %i.iv, ptr %i.if, i64 %i.iz, ptr noundef %i.il, i32 noundef %i.ja)
+  invoke void @_ZN8WasmEdge9Validator11FormChecker8pushCtrlEN5cxx204spanIKNS_7ValTypeELm18446744073709551615EEES6_PKNS_3AST11InstructionENS_6OpCodeE(ptr noundef nonnull align 8 dereferenceable(376) %1, ptr %490, i64 %i.iv, ptr %i.if, i64 %i.iz, ptr noundef %i.il, i32 noundef %i.ja)
           to label %bb.bo unwind label %bb.bq
 
 bb.bo:                                            ; preds = %bb.bn
@@ -859,8 +862,8 @@ bb.ck:                                            ; preds = %bb.ci
           to label %bb.cl unwind label %bb.cn     ; 9 uses
 
 bb.cl:                                            ; preds = %bb.ck
-  %i.lk = load <2 x ptr>, ptr %i.lj, align 8, !tbaa !165
-  store <2 x ptr> %i.lk, ptr %29, align 16, !tbaa !165
+  %i.lk = load <2 x ptr>, ptr %i.lj, align 8
+  store <2 x ptr> %i.lk, ptr %29, align 16
   %i.ll = getelementptr inbounds nuw i8, ptr %29, i64 16
   %i.lm = getelementptr inbounds nuw i8, ptr %i.lj, i64 16
   %i.ln = load ptr, ptr %i.lm, align 8, !tbaa !32
@@ -871,10 +874,9 @@ bb.cl:                                            ; preds = %bb.ck
   %i.lq = load ptr, ptr %i.lp, align 8, !tbaa !31 ; 3 uses
   store ptr %i.lq, ptr %i.lo, align 8, !tbaa !31
   %i.lr = getelementptr inbounds nuw i8, ptr %29, i64 32
-  %i.ls = getelementptr inbounds nuw i8, ptr %i.lj, i64 32 ; 2 uses
-  %i.lt = load <2 x ptr>, ptr %i.ls, align 8, !tbaa !165
-  %493 = load ptr, ptr %i.ls, align 8, !tbaa !38
-  store <2 x ptr> %i.lt, ptr %i.lr, align 16, !tbaa !165
+  %i.ls = getelementptr inbounds nuw i8, ptr %i.lj, i64 32
+  %i.lt = load <2 x ptr>, ptr %i.ls, align 8      ; 2 uses
+  store <2 x ptr> %i.lt, ptr %i.lr, align 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.lp, i8 0, i64 24, i1 false), !tbaa !165
   %i.lu = getelementptr inbounds nuw i8, ptr %29, i64 48
   %i.lv = getelementptr inbounds nuw i8, ptr %i.lj, i64 48
@@ -892,7 +894,8 @@ bb.cl:                                            ; preds = %bb.ck
   %i.me = getelementptr inbounds nuw i8, ptr %i.lj, i64 76
   %i.mf = load i32, ptr %i.me, align 4, !tbaa !164
   store i32 %i.mf, ptr %i.md, align 4, !tbaa !164
-  %i.mg = ptrtoint ptr %493 to i64
+  %494 = extractelement <2 x ptr> %i.lt, i64 0
+  %i.mg = ptrtoint ptr %494 to i64
   %i.mh = ptrtoint ptr %i.lq to i64
   %i.mi = sub i64 %i.mg, %i.mh
   %i.mj = ashr exact i64 %i.mi, 3
@@ -1295,39 +1298,39 @@ _ZSt8_DestroyIPjjEvT_S1_RSaIT0_E.exit.i.i.i:      ; preds = %._crit_edge
 
 _ZN8WasmEdge9Validator11FormChecker9CtrlFrameD2Ev.exit: ; preds = %_ZSt8_DestroyIPjjEvT_S1_RSaIT0_E.exit.i.i.i, %._crit_edge
   %i.cs = getelementptr inbounds i8, ptr %i.af, i64 -80 ; 3 uses
-  %9 = getelementptr inbounds i8, ptr %i.af, i64 -64
-  %i.ct = getelementptr inbounds i8, ptr %i.af, i64 -56 ; 2 uses
-  %10 = getelementptr inbounds i8, ptr %i.af, i64 -48
-  %11 = getelementptr inbounds i8, ptr %i.af, i64 -32
-  %i.cu = getelementptr inbounds i8, ptr %i.af, i64 -8
-  %12 = getelementptr inbounds i8, ptr %i.af, i64 -4
-  %i.cv = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.cw = load <2 x ptr>, ptr %i.cs, align 8, !tbaa !165
-  %13 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %14 = load ptr, ptr %9, align 8, !tbaa !32
+  %9 = load <2 x ptr>, ptr %i.cs, align 8
+  %i.ct = getelementptr inbounds i8, ptr %i.af, i64 -64
+  %10 = load ptr, ptr %i.ct, align 8, !tbaa !32
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.cs, i8 0, i64 24, i1 false), !tbaa !165
-  %15 = load ptr, ptr %i.ct, align 8, !tbaa !31
-  %16 = load <2 x ptr>, ptr %10, align 8, !tbaa !165
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ct, i8 0, i64 24, i1 false), !tbaa !165
-  %17 = load ptr, ptr %11, align 8, !tbaa !169
-  %18 = load i8, ptr %i.cu, align 8, !tbaa !170, !range !139, !noundef !140
-  %i.cx = load i32, ptr %12, align 4, !tbaa !164
+  %i.cu = getelementptr inbounds i8, ptr %i.af, i64 -56 ; 2 uses
+  %11 = load ptr, ptr %i.cu, align 8, !tbaa !31
+  %i.cv = getelementptr inbounds i8, ptr %i.af, i64 -48
+  %i.cw = load <2 x ptr>, ptr %i.cv, align 8
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.cu, i8 0, i64 24, i1 false), !tbaa !165
+  %12 = getelementptr inbounds i8, ptr %i.af, i64 -32
+  %13 = load ptr, ptr %12, align 8, !tbaa !169
+  %14 = getelementptr inbounds i8, ptr %i.af, i64 -8
+  %15 = load i8, ptr %14, align 8, !tbaa !170, !range !139, !noundef !140
+  %16 = getelementptr inbounds i8, ptr %i.af, i64 -4
+  %i.cx = load i32, ptr %16, align 4, !tbaa !164
   store ptr %i.cs, ptr %i.e, align 8, !tbaa !28
   store i8 1, ptr %0, align 8, !tbaa !167
-  store <2 x ptr> %i.cw, ptr %i.cv, align 8, !tbaa !165
-  %19 = insertelement <4 x ptr> poison, ptr %14, i64 0
-  %20 = insertelement <4 x ptr> %19, ptr %15, i64 1
-  %21 = shufflevector <2 x ptr> %16, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %22 = shufflevector <4 x ptr> %20, <4 x ptr> %21, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %22, ptr %13, align 8, !tbaa !165
+  %17 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store <2 x ptr> %9, ptr %17, align 8, !tbaa !165
+  %18 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store ptr %10, ptr %18, align 8, !tbaa !32
+  %19 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store ptr %11, ptr %19, align 8, !tbaa !31
+  %20 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  store <2 x ptr> %i.cw, ptr %20, align 8, !tbaa !165
   %i.cy = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store ptr %17, ptr %i.cy, align 8, !tbaa !169
+  store ptr %13, ptr %i.cy, align 8, !tbaa !169
   %i.cz = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i64 %i.an, ptr %i.cz, align 8, !tbaa !168
   %i.da = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i64 %i.bc, ptr %i.da, align 8, !tbaa !197
   %i.db = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i8 %18, ptr %i.db, align 8, !tbaa !170
+  store i8 %15, ptr %i.db, align 8, !tbaa !170
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.e, %_ZN8WasmEdge9Validator11FormChecker9CtrlFrameD2Ev.exit, %_ZN6spdlog5errorISt17basic_string_viewIcSt11char_traitsIcEEEEvRKT_.exit8, %_ZN6spdlog5errorISt17basic_string_viewIcSt11char_traitsIcEEEEvRKT_.exit

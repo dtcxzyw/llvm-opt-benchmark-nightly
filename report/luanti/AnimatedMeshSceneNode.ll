@@ -205,14 +205,13 @@ bb.h:                                             ; preds = %._crit_edge21, %_ZN
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.z, ptr noundef nonnull align 4 dereferenceable(24) %i.y, i64 24, i1 false), !tbaa.struct !101
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 224 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #31
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 232 ; 8 uses
-  %i.ac = load <2 x ptr>, ptr %i.aa, align 8, !tbaa !102
-  store <2 x ptr> %i.ac, ptr %2, align 16, !tbaa !102
+  %i.ab = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %i.ac = load <2 x ptr>, ptr %i.aa, align 8
+  store <2 x ptr> %i.ac, ptr %2, align 16
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 240 ; 5 uses
-  %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !103
-  store ptr %i.ae, ptr %4, align 16, !tbaa !103
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %i.aa, i8 0, i64 24, i1 false), !tbaa !102
+  %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !102
+  store ptr %i.ae, ptr %i.ab, align 16, !tbaa !102
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %i.aa, i8 0, i64 24, i1 false), !tbaa !103
   call void @_ZNSt6vectorIN5video9SMaterialESaIS1_EED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %2) #31
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #31
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 248 ; 3 uses
@@ -221,7 +220,7 @@ bb.h:                                             ; preds = %._crit_edge21, %_ZN
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !25
   %i.ai = load ptr, ptr %i.ah, align 8
   %i.aj = call noundef i32 %i.ai(ptr noundef nonnull align 8 dereferenceable(8) %i.ag)
-  %i.ak = load ptr, ptr %i.ad, align 8, !tbaa !103 ; 2 uses
+  %i.ak = load ptr, ptr %i.ad, align 8, !tbaa !102 ; 2 uses
   %i.al = load ptr, ptr %i.aa, align 8, !tbaa !104
   %i.am = ptrtoint ptr %i.ak to i64
   %i.an = ptrtoint ptr %i.al to i64               ; 2 uses
@@ -232,7 +231,8 @@ bb.h:                                             ; preds = %._crit_edge21, %_ZN
   br i1 %i.ar, label %bb.i, label %bb.m
 
 bb.i:                                             ; preds = %bb.h
-  %i.as = load ptr, ptr %i.ab, align 8, !tbaa !105 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 232 ; 2 uses
+  %i.as = load ptr, ptr %4, align 8, !tbaa !105   ; 2 uses
   %i.at = ptrtoint ptr %i.as to i64
   %i.au = sub i64 %i.at, %i.an
   %i.av = ashr exact i64 %i.au, 7
@@ -241,8 +241,8 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.i
   call void @_ZNSt6vectorIN5video9SMaterialESaIS1_EE6resizeEm(ptr noundef nonnull align 8 dereferenceable(25) %i.aa, i64 noundef %i.aq)
-  %.pre.i = load ptr, ptr %i.ad, align 8, !tbaa !103
-  %.pre6.i = load ptr, ptr %i.ab, align 8, !tbaa !105
+  %.pre.i = load ptr, ptr %i.ad, align 8, !tbaa !102
+  %.pre6.i = load ptr, ptr %4, align 8, !tbaa !105
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
@@ -268,6 +268,7 @@ _ZN4core5arrayIN5video9SMaterialEE10reallocateEjb.exit: ; preds = %bb.k, %bb.l, 
   br i1 %.not20, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN4core5arrayIN5video9SMaterialEE10reallocateEjb.exit
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 232 ; 6 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.bg = getelementptr inbounds nuw i8, ptr %3, i64 10
   %i.bh = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
@@ -302,16 +303,16 @@ bb.o:                                             ; preds = %bb.n
   %i.bz = load ptr, ptr %i.by, align 8, !tbaa !25
   %i.ca = load ptr, ptr %i.bz, align 8
   %i.cb = call noundef nonnull align 8 dereferenceable(127) ptr %i.ca(ptr noundef nonnull align 8 dereferenceable(8) %i.by) ; 2 uses
-  %i.cc = load ptr, ptr %i.ab, align 8, !tbaa !105 ; 3 uses
-  %i.cd = load ptr, ptr %i.ad, align 8, !tbaa !103
+  %i.cc = load ptr, ptr %5, align 8, !tbaa !105   ; 3 uses
+  %i.cd = load ptr, ptr %i.ad, align 8, !tbaa !102
   %.not.i.i = icmp eq ptr %i.cc, %i.cd
   br i1 %.not.i.i, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
   call void @_ZN5video9SMaterialC2ERKS0_(ptr noundef nonnull align 8 dereferenceable(127) %i.cc, ptr noundef nonnull align 8 dereferenceable(127) %i.cb)
-  %i.ce = load ptr, ptr %i.ab, align 8, !tbaa !105
+  %i.ce = load ptr, ptr %5, align 8, !tbaa !105
   %i.cf = getelementptr inbounds nuw i8, ptr %i.ce, i64 128
-  store ptr %i.cf, ptr %i.ab, align 8, !tbaa !105
+  store ptr %i.cf, ptr %5, align 8, !tbaa !105
   br label %_ZN4core5arrayIN5video9SMaterialEE9push_backERKS2_.exit
 
 bb.q:                                             ; preds = %bb.o
@@ -337,8 +338,8 @@ bb.r:                                             ; preds = %bb.n
   store <4 x float> <float 1.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, ptr %i.bo, align 4, !tbaa !30
   store i16 3857, ptr %i.bp, align 4
   store i8 -108, ptr %i.bq, align 2
-  %i.cg = load ptr, ptr %i.ab, align 8, !tbaa !105 ; 3 uses
-  %i.ch = load ptr, ptr %i.ad, align 8, !tbaa !103
+  %i.cg = load ptr, ptr %5, align 8, !tbaa !105   ; 3 uses
+  %i.ch = load ptr, ptr %i.ad, align 8, !tbaa !102
   %.not.i.i.i = icmp eq ptr %i.cg, %i.ch
   br i1 %.not.i.i.i, label %bb.t, label %bb.s
 
@@ -347,9 +348,9 @@ bb.s:                                             ; preds = %bb.r
           to label %.noexc unwind label %bb.z
 
 .noexc:                                           ; preds = %bb.s
-  %i.ci = load ptr, ptr %i.ab, align 8, !tbaa !105
+  %i.ci = load ptr, ptr %5, align 8, !tbaa !105
   %i.cj = getelementptr inbounds nuw i8, ptr %i.ci, i64 128
-  store ptr %i.cj, ptr %i.ab, align 8, !tbaa !105
+  store ptr %i.cj, ptr %5, align 8, !tbaa !105
   br label %bb.u
 
 bb.t:                                             ; preds = %bb.r
@@ -752,7 +753,7 @@ _ZSt8_DestroyIPN5video9SMaterialES1_EvT_S3_RSaIT0_E.exit: ; preds = %_ZSt8_Destr
 
 bb.f:                                             ; preds = %_ZSt8_DestroyIPN5video9SMaterialES1_EvT_S3_RSaIT0_E.exit
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !103
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !102
   %i.p = ptrtoint ptr %i.o to i64
   %i.q = ptrtoint ptr %i.m to i64
   %i.r = sub i64 %i.p, %i.q
@@ -1155,7 +1156,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !103
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !102
   %i.d = load ptr, ptr %0, align 8, !tbaa !104    ; 2 uses
   %i.e = ptrtoint ptr %i.c to i64
   %i.f = ptrtoint ptr %i.d to i64                 ; 2 uses
@@ -1231,7 +1232,7 @@ _ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit:    ; preds = %_ZSt8_DestroyIPN5vi
   br i1 %.not.i, label %_ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit, label %bb.i
 
 bb.i:                                             ; preds = %_ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit
-  %i.aa = load ptr, ptr %i.b, align 8, !tbaa !103
+  %i.aa = load ptr, ptr %i.b, align 8, !tbaa !102
   %i.ab = ptrtoint ptr %i.aa to i64
   %i.ac = ptrtoint ptr %i.z to i64
   %i.ad = sub i64 %i.ab, %i.ac
@@ -1243,7 +1244,7 @@ _ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit: ; pred
   %i.ae = getelementptr inbounds nuw i8, ptr %i.n, i64 %i.m
   store ptr %i.ae, ptr %i.j, align 8, !tbaa !105
   %i.af = getelementptr inbounds nuw [128 x i8], ptr %i.n, i64 %1
-  store ptr %i.af, ptr %i.b, align 8, !tbaa !103
+  store ptr %i.af, ptr %i.b, align 8, !tbaa !102
   br label %bb.j
 
 bb.j:                                             ; preds = %_ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit, %bb.c
@@ -1265,7 +1266,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = sub i64 %i.d, %i.e                       ; 2 uses
   %i.g = ashr exact i64 %i.f, 7                   ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !103
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !102
   %i.j = ptrtoint ptr %i.i to i64
   %i.k = sub i64 %i.j, %i.d
   %i.l = ashr exact i64 %i.k, 7                   ; 2 uses
@@ -1508,7 +1509,7 @@ _ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit:    ; preds = %_ZSt8_DestroyIN5vid
   br i1 %.not.i48, label %_ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit49, label %bb.p
 
 bb.p:                                             ; preds = %_ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit
-  %i.co = load ptr, ptr %i.h, align 8, !tbaa !103
+  %i.co = load ptr, ptr %i.h, align 8, !tbaa !102
   %i.cp = ptrtoint ptr %i.co to i64
   %i.cq = sub i64 %i.cp, %i.e
   tail call void @_ZdlPvm(ptr noundef nonnull %i.c, i64 noundef %i.cq) #30
@@ -1519,7 +1520,7 @@ _ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit49: ; pr
   %i.cr = getelementptr inbounds nuw [128 x i8], ptr %i.at, i64 %1
   store ptr %i.cr, ptr %i.a, align 8, !tbaa !105
   %i.cs = getelementptr inbounds nuw [128 x i8], ptr %i.as, i64 %i.aq
-  store ptr %i.cs, ptr %i.h, align 8, !tbaa !103
+  store ptr %i.cs, ptr %i.h, align 8, !tbaa !102
   br label %bb.q
 
 bb.q:                                             ; preds = %_ZSt27__uninitialized_default_n_aIPN5video9SMaterialEmS1_ET_S3_T0_RSaIT1_E.exit, %_ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit49, %bb.a
@@ -1774,10 +1775,10 @@ define linkonce_odr noundef zeroext i1 @_ZNSt19__shrink_to_fit_auxISt6vectorIN5v
 bb.a:
   %1 = alloca %"class.std::vector", align 16      ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #31
-  %i.a = load ptr, ptr %0, align 8, !tbaa !102
+  %i.a = load ptr, ptr %0, align 8, !tbaa !103
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !102
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !102
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !103
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !103
   invoke void @_ZNSt6vectorIN5video9SMaterialESaIS1_EE19_M_range_initializeIN9__gnu_cxx17__normal_iteratorIPS1_S3_EEEEvT_S9_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %1, ptr %i.a, ptr %i.c)
           to label %_ZNSt6vectorIN5video9SMaterialESaIS1_EEC2IN9__gnu_cxx17__normal_iteratorIPS1_S3_EEvEET_S9_RKS2_.exit unwind label %bb.b
 
@@ -1790,7 +1791,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.g = load ptr, ptr %i.f, align 16, !tbaa !103
+  %i.g = load ptr, ptr %i.f, align 16, !tbaa !102
   %i.h = ptrtoint ptr %i.g to i64
   %i.i = ptrtoint ptr %i.e to i64
   %i.j = sub i64 %i.h, %i.i
@@ -1799,15 +1800,15 @@ bb.c:                                             ; preds = %bb.b
 
 _ZNSt6vectorIN5video9SMaterialESaIS1_EEC2IN9__gnu_cxx17__normal_iteratorIPS1_S3_EEvEET_S9_RKS2_.exit: ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.l = load ptr, ptr %i.k, align 16, !tbaa !103
-  %i.m = load <2 x ptr>, ptr %0, align 8, !tbaa !102
+  %i.l = load ptr, ptr %i.k, align 16, !tbaa !102
+  %i.m = load <2 x ptr>, ptr %0, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !103
-  store ptr %i.o, ptr %i.k, align 16, !tbaa !103
-  %i.p = load <2 x ptr>, ptr %1, align 16, !tbaa !102
-  store <2 x ptr> %i.m, ptr %1, align 16, !tbaa !102
-  store <2 x ptr> %i.p, ptr %0, align 8, !tbaa !102
-  store ptr %i.l, ptr %i.n, align 8, !tbaa !103
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !102
+  store ptr %i.o, ptr %i.k, align 16, !tbaa !102
+  %i.p = load <2 x ptr>, ptr %1, align 16, !tbaa !103
+  store <2 x ptr> %i.m, ptr %1, align 16
+  store <2 x ptr> %i.p, ptr %0, align 8, !tbaa !103
+  store ptr %i.l, ptr %i.n, align 8, !tbaa !102
   call void @_ZNSt6vectorIN5video9SMaterialESaIS1_EED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %1) #31
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #31
   br label %bb.d
@@ -1852,7 +1853,7 @@ _ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE11_M_allocateEm.exit.thread: ; pre
   store ptr null, ptr %0, align 8, !tbaa !104
   %i.e = getelementptr inbounds nuw i8, ptr null, i64 %i.c
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.e, ptr %i.f, align 8, !tbaa !103
+  store ptr %i.e, ptr %i.f, align 8, !tbaa !102
   br label %_ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPN5video9SMaterialESt6vectorIS3_SaIS3_EEEES4_S3_ET0_T_SA_S9_RSaIT1_E.exit
 
 .lr.ph.i.i.i.i.preheader:                         ; preds = %_ZNSt6vectorIN5video9SMaterialESaIS1_EE17_S_check_init_lenEmRKS2_.exit
@@ -1860,7 +1861,7 @@ _ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE11_M_allocateEm.exit.thread: ; pre
   store ptr %i.g, ptr %0, align 8, !tbaa !104
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.c
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.h, ptr %i.i, align 8, !tbaa !103
+  store ptr %i.h, ptr %i.i, align 8, !tbaa !102
   br label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i.i.i.preheader, %_ZSt10_ConstructIN5video9SMaterialEJRS1_EEvPT_DpOT0_.exit.i.i.i.i
@@ -2203,7 +2204,7 @@ _ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit:    ; preds = %_ZSt8_DestroyIN5vid
   br i1 %.not.i40, label %_ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit, label %bb.q
 
 bb.q:                                             ; preds = %_ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit
-  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !103
+  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !102
   %i.at = ptrtoint ptr %i.as to i64
   %i.au = sub i64 %i.at, %i.e
   tail call void @_ZdlPvm(ptr noundef nonnull %i.c, i64 noundef %i.au) #30
@@ -2213,7 +2214,7 @@ _ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit: ; pred
   store ptr %i.p, ptr %0, align 8, !tbaa !104
   store ptr %.0.lcssa.i.i.i.i.i34, ptr %i.a, align 8, !tbaa !105
   %i.av = getelementptr inbounds nuw [128 x i8], ptr %i.p, i64 %i.l
-  store ptr %i.av, ptr %i.ar, align 8, !tbaa !103
+  store ptr %i.av, ptr %i.ar, align 8, !tbaa !102
   ret void
 
 bb.r:                                             ; preds = %_ZNKSt6vectorIN5video9SMaterialESaIS1_EE12_M_check_lenEmPKc.exit
@@ -2440,7 +2441,7 @@ _ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit:    ; preds = %_ZSt8_DestroyIN5vid
   br i1 %.not.i40, label %_ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit, label %bb.q
 
 bb.q:                                             ; preds = %_ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit
-  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !103
+  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !102
   %i.at = ptrtoint ptr %i.as to i64
   %i.au = sub i64 %i.at, %i.e
   tail call void @_ZdlPvm(ptr noundef nonnull %i.c, i64 noundef %i.au) #30
@@ -2450,7 +2451,7 @@ _ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit: ; pred
   store ptr %i.p, ptr %0, align 8, !tbaa !104
   store ptr %.0.lcssa.i.i.i.i.i34, ptr %i.a, align 8, !tbaa !105
   %i.av = getelementptr inbounds nuw [128 x i8], ptr %i.p, i64 %i.l
-  store ptr %i.av, ptr %i.ar, align 8, !tbaa !103
+  store ptr %i.av, ptr %i.ar, align 8, !tbaa !102
   ret void
 
 bb.r:                                             ; preds = %_ZNKSt6vectorIN5video9SMaterialESaIS1_EE12_M_check_lenEmPKc.exit
@@ -2748,7 +2749,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = sub i64 %i.d, %i.e                       ; 5 uses
   %i.g = ashr exact i64 %i.f, 7                   ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !103
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !102
   %i.j = load ptr, ptr %0, align 8, !tbaa !104    ; 5 uses
   %i.k = ptrtoint ptr %i.i to i64
   %i.l = ptrtoint ptr %i.j to i64                 ; 4 uses
@@ -2820,7 +2821,7 @@ _ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit:    ; preds = %_ZSt8_DestroyIPN5vi
   br i1 %.not.i, label %_ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit, label %bb.h
 
 bb.h:                                             ; preds = %_ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit
-  %i.ac = load ptr, ptr %i.h, align 8, !tbaa !103
+  %i.ac = load ptr, ptr %i.h, align 8, !tbaa !102
   %i.ad = ptrtoint ptr %i.ac to i64
   %i.ae = ptrtoint ptr %i.ab to i64
   %i.af = sub i64 %i.ad, %i.ae
@@ -2830,7 +2831,7 @@ bb.h:                                             ; preds = %_ZSt8_DestroyIPN5vi
 _ZNSt12_Vector_baseIN5video9SMaterialESaIS1_EE13_M_deallocateEPS1_m.exit: ; preds = %_ZSt8_DestroyIPN5video9SMaterialEEvT_S3_.exit, %bb.h
   store ptr %i.o, ptr %0, align 8, !tbaa !104
   %i.ag = getelementptr inbounds nuw i8, ptr %i.o, i64 %i.f
-  store ptr %i.ag, ptr %i.h, align 8, !tbaa !103
+  store ptr %i.ag, ptr %i.h, align 8, !tbaa !102
   br label %_ZSt8_DestroyIN9__gnu_cxx17__normal_iteratorIPN5video9SMaterialESt6vectorIS3_SaIS3_EEEEEvT_S9_.exit
 
 bb.i:                                             ; preds = %bb.b
@@ -2857,7 +2858,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.aq, label %.lr.ph.i.i.i.i.i, label %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN5video9SMaterialESt6vectorIS3_SaIS3_EEEENS1_IPS3_S8_EEET0_T_SD_SC_.exit.loopexit, !llvm.loop !339
 
 _ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN5video9SMaterialESt6vectorIS3_SaIS3_EEEENS1_IPS3_S8_EEET0_T_SD_SC_.exit.loopexit: ; preds = %.lr.ph.i.i.i.i.i
-  %.pre = load ptr, ptr %i.ah, align 8, !tbaa !102
+  %.pre = load ptr, ptr %i.ah, align 8, !tbaa !103
   %.pre54 = ptrtoint ptr %i.ao to i64
   br label %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPKN5video9SMaterialESt6vectorIS3_SaIS3_EEEENS1_IPS3_S8_EEET0_T_SD_SC_.exit
 
@@ -3260,8 +3261,8 @@ attributes #34 = { builtin allocsize(0) }
 !99 = !{!"_ZTS17IReferenceCounted", !21, i64 8}
 !100 = !{!99, !21, i64 8}
 !101 = !{i64 0, i64 4, !30, i64 4, i64 4, !30, i64 8, i64 4, !30, i64 12, i64 4, !30, i64 16, i64 4, !30, i64 20, i64 4, !30}
-!102 = !{!66, !66, i64 0}
-!103 = !{!67, !66, i64 16}
+!102 = !{!67, !66, i64 16}
+!103 = !{!66, !66, i64 0}
 !104 = !{!67, !66, i64 0}
 !105 = !{!67, !66, i64 8}
 !106 = !{!94, !26, i64 320}

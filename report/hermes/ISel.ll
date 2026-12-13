@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i, %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i.i.i.i.i
   %i.ag = phi ptr [ %i.as, %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i.i.i.i.i ], [ %i.ae, %.lr.ph.i.i.i.i ]
-  %.0919.i.i.i.i.i = phi ptr [ %.020.i.i.i.i.i, %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i.i.i.i.i ], [ %.08.i.i.i.i, %.lr.ph.i.i.i.i ] ; 9 uses
+  %.0919.i.i.i.i.i = phi ptr [ %.020.i.i.i.i.i, %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i.i.i.i.i ], [ %.08.i.i.i.i, %.lr.ph.i.i.i.i ] ; 10 uses
   %.020.i.i.i.i.i = getelementptr inbounds i8, ptr %.0919.i.i.i.i.i, i64 -48 ; 3 uses
   %i.ah = load ptr, ptr %.020.i.i.i.i.i, align 8, !tbaa !135
   store ptr %i.ah, ptr %.0919.i.i.i.i.i, align 8, !tbaa !154
@@ -214,13 +214,14 @@ bb.d:                                             ; preds = %bb.c
   %i.aj = getelementptr inbounds nuw i8, ptr %.0919.i.i.i.i.i, i64 24 ; 2 uses
   %i.ak = getelementptr inbounds i8, ptr %.0919.i.i.i.i.i, i64 -24 ; 3 uses
   %i.al = load ptr, ptr %i.aj, align 8, !tbaa !158 ; 3 uses
-  %i.am = getelementptr inbounds nuw i8, ptr %.0919.i.i.i.i.i, i64 40 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %.0919.i.i.i.i.i, i64 32
+  %i.am = getelementptr inbounds nuw i8, ptr %.0919.i.i.i.i.i, i64 40
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !156
-  %3 = load <2 x ptr>, ptr %i.ak, align 8, !tbaa !155
-  store <2 x ptr> %3, ptr %i.aj, align 8, !tbaa !155
-  %i.ao = getelementptr inbounds i8, ptr %.0919.i.i.i.i.i, i64 -8
-  %4 = load ptr, ptr %i.ao, align 8, !tbaa !156
-  store ptr %4, ptr %i.am, align 8, !tbaa !156
+  %4 = load ptr, ptr %i.ak, align 8, !tbaa !158
+  store ptr %4, ptr %i.aj, align 8, !tbaa !158
+  %i.ao = getelementptr inbounds i8, ptr %.0919.i.i.i.i.i, i64 -16
+  %5 = load <2 x ptr>, ptr %i.ao, align 8
+  store <2 x ptr> %5, ptr %3, align 8
   %.not.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.al, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ak, i8 0, i64 24, i1 false), !tbaa !155
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i, label %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i.i.i.i.i, label %bb.e
@@ -239,9 +240,9 @@ _ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchI
   br i1 %i.at, label %.lr.ph.i.i.i.i.i, label %._crit_edge.loopexit.i.i.i.i.i, !llvm.loop !5
 
 ._crit_edge.loopexit.i.i.i.i.i:                   ; preds = %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i.i.i.i.i
-  %5 = getelementptr inbounds i8, ptr %.0919.i.i.i.i.i, i64 -8
   %.pre.i.i.i.i.i = load ptr, ptr %i.ak, align 8, !tbaa !158
-  %.pre22.i.i.i.i.i = load ptr, ptr %5, align 8, !tbaa !156
+  %.phi.trans.insert21.i.i.i.i.i = getelementptr inbounds i8, ptr %.0919.i.i.i.i.i, i64 -8
+  %.pre22.i.i.i.i.i = load ptr, ptr %.phi.trans.insert21.i.i.i.i.i, align 8, !tbaa !156
   %i.au = ptrtoint ptr %.pre22.i.i.i.i.i to i64
   br label %._crit_edge.i.i.i.i.i
 
@@ -644,8 +645,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZN4l
 bb.t:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.s
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.de = load ptr, ptr %i.dd, align 8, !tbaa !118
-  %i.df = load <2 x ptr>, ptr %3, align 16, !tbaa !263
-  store <2 x ptr> %i.df, ptr %8, align 16, !tbaa !263
+  %i.df = load <2 x ptr>, ptr %3, align 16
+  store <2 x ptr> %i.df, ptr %8, align 16
   %i.dg = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
   %i.dh = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
   %i.di = load ptr, ptr %i.dh, align 16, !tbaa !309
@@ -1048,9 +1049,11 @@ bb.a:
   %i.f = getelementptr i8, ptr %0, i64 56         ; 5 uses
   %i.g = getelementptr i8, ptr %0, i64 8          ; 14 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 18 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 13 uses
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 4 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 9 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 4 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 4 uses
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
   %i.l = icmp eq i64 %2, 0
   br i1 %i.l, label %._crit_edge, label %.lr.ph51
 
@@ -1159,7 +1162,7 @@ bb.f:                                             ; preds = %bb.e
   %i.bc = phi i64 [ %i.dt, %bb.b ], [ %i.c, %.lr.ph ]
   %i.bd = add nsw i64 %.0172850, -1               ; 3 uses
   %i.be = udiv i64 %i.bc, 96
-  %i.bf = getelementptr inbounds nuw [48 x i8], ptr %0, i64 %i.be ; 9 uses
+  %i.bf = getelementptr inbounds nuw [48 x i8], ptr %0, i64 %i.be ; 11 uses
   %i.bg = getelementptr inbounds i8, ptr %.02949, i64 -48 ; 4 uses
   %.val29.i.i = load i32, ptr %i.f, align 8, !tbaa !157 ; 3 uses
   %i.bh = getelementptr i8, ptr %i.bf, i64 8      ; 5 uses
@@ -1179,16 +1182,17 @@ bb.h:                                             ; preds = %bb.g
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.4.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %i.g, i64 16, i1 false)
   %i.bm = load ptr, ptr %i.i, align 8, !tbaa !156
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bf, i64 24 ; 2 uses
-  %i.bo = getelementptr inbounds nuw i8, ptr %i.bf, i64 40 ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.bf, i64 32
+  %i.bo = getelementptr inbounds nuw i8, ptr %i.bf, i64 40
   %i.bp = load <2 x ptr>, ptr %i.h, align 8, !tbaa !155
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.h, i8 0, i64 24, i1 false), !tbaa !155
   %i.bq = load ptr, ptr %i.bf, align 8, !tbaa !135
   store ptr %i.bq, ptr %0, align 8, !tbaa !154
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.g, ptr noundef nonnull align 8 dereferenceable(40) %i.bh, i64 16, i1 false)
-  %5 = load <2 x ptr>, ptr %i.bn, align 8, !tbaa !155
-  store <2 x ptr> %5, ptr %i.h, align 8, !tbaa !155
-  %6 = load ptr, ptr %i.bo, align 8, !tbaa !156
-  store ptr %6, ptr %i.i, align 8, !tbaa !156
+  %8 = load ptr, ptr %i.bn, align 8, !tbaa !158
+  store ptr %8, ptr %i.h, align 8, !tbaa !158
+  %9 = load <2 x ptr>, ptr %7, align 8
+  store <2 x ptr> %9, ptr %5, align 8
   store ptr %i.bl, ptr %i.bf, align 8, !tbaa !154
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bh, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.4.i.i.i.i, i64 16, i1 false)
   store <2 x ptr> %i.bp, ptr %i.bn, align 8, !tbaa !155
@@ -1231,13 +1235,13 @@ bb.k:                                             ; preds = %bb.i
   %i.cc = load ptr, ptr %i.e, align 8, !tbaa !135
   store ptr %i.cc, ptr %0, align 8, !tbaa !154
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.g, ptr noundef nonnull align 8 dereferenceable(40) %i.f, i64 16, i1 false)
-  %7 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !155
-  %i.cd = load ptr, ptr %i.k, align 8, !tbaa !156
-  store ptr %i.cd, ptr %i.i, align 8, !tbaa !156
+  %i.cd = load ptr, ptr %i.j, align 8, !tbaa !158
+  %10 = load <2 x ptr>, ptr %6, align 8
   store ptr %i.ca, ptr %i.e, align 8, !tbaa !154
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.4.i.i32.i.i, i64 16, i1 false)
   %i.ce = load <2 x ptr>, ptr %i.h, align 8, !tbaa !155
-  store <2 x ptr> %7, ptr %i.h, align 8, !tbaa !155
+  store ptr %i.cd, ptr %i.h, align 8, !tbaa !158
+  store <2 x ptr> %10, ptr %5, align 8
   store <2 x ptr> %i.ce, ptr %i.j, align 8, !tbaa !155
   store ptr %i.cb, ptr %i.k, align 8, !tbaa !156
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4.i.i32.i.i)
@@ -1255,13 +1259,13 @@ bb.m:                                             ; preds = %bb.l
   %i.ci = load ptr, ptr %i.e, align 8, !tbaa !135
   store ptr %i.ci, ptr %0, align 8, !tbaa !154
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.g, ptr noundef nonnull align 8 dereferenceable(40) %i.f, i64 16, i1 false)
-  %8 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !155
-  %i.cj = load ptr, ptr %i.k, align 8, !tbaa !156
-  store ptr %i.cj, ptr %i.i, align 8, !tbaa !156
+  %i.cj = load ptr, ptr %i.j, align 8, !tbaa !158
+  %11 = load <2 x ptr>, ptr %6, align 8
   store ptr %i.cg, ptr %i.e, align 8, !tbaa !154
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.4.i.i33.i.i, i64 16, i1 false)
   %i.ck = load <2 x ptr>, ptr %i.h, align 8, !tbaa !155
-  store <2 x ptr> %8, ptr %i.h, align 8, !tbaa !155
+  store ptr %i.cj, ptr %i.h, align 8, !tbaa !158
+  store <2 x ptr> %11, ptr %5, align 8
   store <2 x ptr> %i.ck, ptr %i.j, align 8, !tbaa !155
   store ptr %i.ch, ptr %i.k, align 8, !tbaa !156
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4.i.i33.i.i)
@@ -1300,16 +1304,17 @@ bb.p:                                             ; preds = %bb.n
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.4.i.i35.i.i, ptr noundef nonnull align 8 dereferenceable(16) %i.g, i64 16, i1 false)
   %i.cv = load ptr, ptr %i.i, align 8, !tbaa !156
   %i.cw = getelementptr inbounds nuw i8, ptr %i.bf, i64 24 ; 2 uses
-  %i.cx = getelementptr inbounds nuw i8, ptr %i.bf, i64 40 ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %i.bf, i64 32
+  %i.cx = getelementptr inbounds nuw i8, ptr %i.bf, i64 40
   %i.cy = load <2 x ptr>, ptr %i.h, align 8, !tbaa !155
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.h, i8 0, i64 24, i1 false), !tbaa !155
   %i.cz = load ptr, ptr %i.bf, align 8, !tbaa !135
   store ptr %i.cz, ptr %0, align 8, !tbaa !154
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.g, ptr noundef nonnull align 8 dereferenceable(40) %i.bh, i64 16, i1 false)
-  %9 = load <2 x ptr>, ptr %i.cw, align 8, !tbaa !155
-  store <2 x ptr> %9, ptr %i.h, align 8, !tbaa !155
-  %10 = load ptr, ptr %i.cx, align 8, !tbaa !156
-  store ptr %10, ptr %i.i, align 8, !tbaa !156
+  %13 = load ptr, ptr %i.cw, align 8, !tbaa !158
+  store ptr %13, ptr %i.h, align 8, !tbaa !158
+  %14 = load <2 x ptr>, ptr %12, align 8
+  store <2 x ptr> %14, ptr %5, align 8
   store ptr %i.cu, ptr %i.bf, align 8, !tbaa !154
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bh, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.4.i.i35.i.i, i64 16, i1 false)
   store <2 x ptr> %i.cy, ptr %i.cw, align 8, !tbaa !155
@@ -1410,7 +1415,7 @@ bb.a:
   %i.k = or disjoint i64 %i.d, 1
   %spec.select = select i1 %i.j, i64 %i.k, i64 %i.e ; 4 uses
   %i.l = getelementptr inbounds nuw [48 x i8], ptr %0, i64 %spec.select ; 4 uses
-  %i.m = getelementptr inbounds nuw [48 x i8], ptr %0, i64 %.037 ; 4 uses
+  %i.m = getelementptr inbounds nuw [48 x i8], ptr %0, i64 %.037 ; 5 uses
   %i.n = load ptr, ptr %i.l, align 8, !tbaa !135
   store ptr %i.n, ptr %i.m, align 8, !tbaa !154
   %i.o = getelementptr inbounds nuw i8, ptr %i.l, i64 8
@@ -1419,13 +1424,14 @@ bb.a:
   %i.q = getelementptr inbounds nuw i8, ptr %i.m, i64 24 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.l, i64 24 ; 2 uses
   %i.s = load ptr, ptr %i.q, align 8, !tbaa !158  ; 3 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %i.m, i64 40 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.m, i64 32
+  %i.t = getelementptr inbounds nuw i8, ptr %i.m, i64 40
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !156
-  %4 = load <2 x ptr>, ptr %i.r, align 8, !tbaa !155
-  store <2 x ptr> %4, ptr %i.q, align 8, !tbaa !155
-  %i.v = getelementptr inbounds nuw i8, ptr %i.l, i64 40
-  %5 = load ptr, ptr %i.v, align 8, !tbaa !156
-  store ptr %5, ptr %i.t, align 8, !tbaa !156
+  %5 = load ptr, ptr %i.r, align 8, !tbaa !158
+  store ptr %5, ptr %i.q, align 8, !tbaa !158
+  %i.v = getelementptr inbounds nuw i8, ptr %i.l, i64 32
+  %6 = load <2 x ptr>, ptr %i.v, align 8
+  store <2 x ptr> %6, ptr %4, align 8
   %.not.i.i.i.i.i.i.i.i = icmp eq ptr %i.s, null
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.r, i8 0, i64 24, i1 false), !tbaa !155
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit, label %bb.b
@@ -1457,7 +1463,7 @@ bb.d:                                             ; preds = %bb.c
   %i.af = shl nuw nsw i64 %.0.lcssa, 1
   %i.ag = or disjoint i64 %i.af, 1                ; 3 uses
   %i.ah = getelementptr inbounds nuw [48 x i8], ptr %0, i64 %i.ag ; 4 uses
-  %i.ai = getelementptr inbounds nuw [48 x i8], ptr %0, i64 %.0.lcssa ; 4 uses
+  %i.ai = getelementptr inbounds nuw [48 x i8], ptr %0, i64 %.0.lcssa ; 5 uses
   %i.aj = load ptr, ptr %i.ah, align 8, !tbaa !135
   store ptr %i.aj, ptr %i.ai, align 8, !tbaa !154
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
@@ -1466,13 +1472,14 @@ bb.d:                                             ; preds = %bb.c
   %i.am = getelementptr inbounds nuw i8, ptr %i.ai, i64 24 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.ah, i64 24 ; 2 uses
   %i.ao = load ptr, ptr %i.am, align 8, !tbaa !158 ; 3 uses
-  %i.ap = getelementptr inbounds nuw i8, ptr %i.ai, i64 40 ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.ai, i64 32
+  %i.ap = getelementptr inbounds nuw i8, ptr %i.ai, i64 40
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !156
-  %6 = load <2 x ptr>, ptr %i.an, align 8, !tbaa !155
-  store <2 x ptr> %6, ptr %i.am, align 8, !tbaa !155
-  %i.ar = getelementptr inbounds nuw i8, ptr %i.ah, i64 40
-  %7 = load ptr, ptr %i.ar, align 8, !tbaa !156
-  store ptr %7, ptr %i.ap, align 8, !tbaa !156
+  %8 = load ptr, ptr %i.an, align 8, !tbaa !158
+  store ptr %8, ptr %i.am, align 8, !tbaa !158
+  %i.ar = getelementptr inbounds nuw i8, ptr %i.ah, i64 32
+  %9 = load <2 x ptr>, ptr %i.ar, align 8
+  store <2 x ptr> %9, ptr %7, align 8
   %.not.i.i.i.i.i.i.i.i29 = icmp eq ptr %i.ao, null
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.an, i8 0, i64 24, i1 false), !tbaa !155
   br i1 %.not.i.i.i.i.i.i.i.i29, label %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit30, label %bb.e
@@ -1510,7 +1517,7 @@ _ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchI
   br i1 %i.be, label %bb.f, label %.critedge.i
 
 bb.f:                                             ; preds = %.lr.ph.i
-  %i.bf = getelementptr inbounds nuw [48 x i8], ptr %0, i64 %.0133.i ; 4 uses
+  %i.bf = getelementptr inbounds nuw [48 x i8], ptr %0, i64 %.0133.i ; 5 uses
   %i.bg = load ptr, ptr %i.bc, align 8, !tbaa !135
   store ptr %i.bg, ptr %i.bf, align 8, !tbaa !154
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bf, i64 8
@@ -1518,13 +1525,14 @@ bb.f:                                             ; preds = %.lr.ph.i
   %i.bi = getelementptr inbounds nuw i8, ptr %i.bf, i64 24 ; 2 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bc, i64 24 ; 2 uses
   %i.bk = load ptr, ptr %i.bi, align 8, !tbaa !158 ; 3 uses
-  %i.bl = getelementptr inbounds nuw i8, ptr %i.bf, i64 40 ; 2 uses
+  %10 = getelementptr inbounds nuw i8, ptr %i.bf, i64 32
+  %i.bl = getelementptr inbounds nuw i8, ptr %i.bf, i64 40
   %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !156
-  %8 = load <2 x ptr>, ptr %i.bj, align 8, !tbaa !155
-  store <2 x ptr> %8, ptr %i.bi, align 8, !tbaa !155
-  %i.bn = getelementptr inbounds nuw i8, ptr %i.bc, i64 40
-  %9 = load ptr, ptr %i.bn, align 8, !tbaa !156
-  store ptr %9, ptr %i.bl, align 8, !tbaa !156
+  %11 = load ptr, ptr %i.bj, align 8, !tbaa !158
+  store ptr %11, ptr %i.bi, align 8, !tbaa !158
+  %i.bn = getelementptr inbounds nuw i8, ptr %i.bc, i64 32
+  %12 = load <2 x ptr>, ptr %i.bn, align 8
+  store <2 x ptr> %12, ptr %10, align 8
   %.not.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.bk, null
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bj, i8 0, i64 24, i1 false), !tbaa !155
   br i1 %.not.i.i.i.i.i.i.i.i.i, label %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i, label %bb.g
@@ -1694,7 +1702,7 @@ bb.f:                                             ; preds = %bb.b
 
 .lr.ph.i:                                         ; preds = %bb.f, %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i
   %i.av = phi ptr [ %i.bh, %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i ], [ %i.at, %bb.f ]
-  %.0919.i = phi ptr [ %.020.i, %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i ], [ %.022, %bb.f ] ; 9 uses
+  %.0919.i = phi ptr [ %.020.i, %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i ], [ %.022, %bb.f ] ; 10 uses
   %.020.i = getelementptr inbounds i8, ptr %.0919.i, i64 -48 ; 3 uses
   %i.aw = load ptr, ptr %.020.i, align 8, !tbaa !135
   store ptr %i.aw, ptr %.0919.i, align 8, !tbaa !154
@@ -1703,13 +1711,14 @@ bb.f:                                             ; preds = %bb.b
   %i.ay = getelementptr inbounds nuw i8, ptr %.0919.i, i64 24 ; 2 uses
   %i.az = getelementptr inbounds i8, ptr %.0919.i, i64 -24 ; 3 uses
   %i.ba = load ptr, ptr %i.ay, align 8, !tbaa !158 ; 3 uses
-  %i.bb = getelementptr inbounds nuw i8, ptr %.0919.i, i64 40 ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %.0919.i, i64 32
+  %i.bb = getelementptr inbounds nuw i8, ptr %.0919.i, i64 40
   %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !156
-  %2 = load <2 x ptr>, ptr %i.az, align 8, !tbaa !155
-  store <2 x ptr> %2, ptr %i.ay, align 8, !tbaa !155
-  %i.bd = getelementptr inbounds i8, ptr %.0919.i, i64 -8
-  %3 = load ptr, ptr %i.bd, align 8, !tbaa !156
-  store ptr %3, ptr %i.bb, align 8, !tbaa !156
+  %3 = load ptr, ptr %i.az, align 8, !tbaa !158
+  store ptr %3, ptr %i.ay, align 8, !tbaa !158
+  %i.bd = getelementptr inbounds i8, ptr %.0919.i, i64 -16
+  %4 = load <2 x ptr>, ptr %i.bd, align 8
+  store <2 x ptr> %4, ptr %2, align 8
   %.not.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.ba, null
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.az, i8 0, i64 24, i1 false), !tbaa !155
   br i1 %.not.i.i.i.i.i.i.i.i.i, label %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i, label %bb.g
@@ -1728,9 +1737,9 @@ _ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchI
   br i1 %i.bi, label %.lr.ph.i, label %._crit_edge.loopexit.i, !llvm.loop !5
 
 ._crit_edge.loopexit.i:                           ; preds = %_ZN4llvh6detail12DenseMapPairIPN6hermes13SwitchImmInstENS2_3hbc7HBCISel13SwitchImmInfoEEaSEOS8_.exit.i
-  %4 = getelementptr inbounds i8, ptr %.0919.i, i64 -8
   %.pre.i = load ptr, ptr %i.az, align 8, !tbaa !158
-  %.pre22.i = load ptr, ptr %4, align 8, !tbaa !156
+  %.phi.trans.insert21.i = getelementptr inbounds i8, ptr %.0919.i, i64 -8
+  %.pre22.i = load ptr, ptr %.phi.trans.insert21.i, align 8, !tbaa !156
   %i.bj = ptrtoint ptr %.pre22.i to i64
   br label %._crit_edge.i
 

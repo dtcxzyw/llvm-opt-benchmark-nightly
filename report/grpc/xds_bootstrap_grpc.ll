@@ -204,7 +204,7 @@ _ZNKSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE12_M_check_lenEmPKc.exit: ; pre
   br i1 %.not10.i.i.i, label %_ZNSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNKSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE12_M_check_lenEmPKc.exit, %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i
-  %.012.i.i.i = phi ptr [ %i.ap, %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i ], [ %i.p, %_ZNKSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE12_M_check_lenEmPKc.exit ] ; 8 uses
+  %.012.i.i.i = phi ptr [ %i.ap, %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i ], [ %i.p, %_ZNKSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE12_M_check_lenEmPKc.exit ] ; 9 uses
   %.0911.i.i.i = phi ptr [ %i.ao, %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i ], [ %i.c, %_ZNKSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE12_M_check_lenEmPKc.exit ] ; 8 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !258)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !259)
@@ -220,15 +220,16 @@ _ZNKSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE12_M_check_lenEmPKc.exit: ; pre
   %i.ad = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 40 ; 2 uses
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !66, !alias.scope !259 ; 3 uses
   %.not.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.ae, null
-  br i1 %.not.i.i.i.i.i.i.i.i.i, label %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i, label %bb.c
+  br i1 %.not.i.i.i.i.i.i.i.i.i, label %4, label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i
   %i.af = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 32 ; 3 uses
   %i.ag = load i32, ptr %i.af, align 8, !tbaa !65, !alias.scope !259
   %i.ah = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 48 ; 2 uses
-  %2 = load ptr, ptr %i.ah, align 8, !tbaa !67, !alias.scope !259
-  %i.ai = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 56 ; 2 uses
-  %3 = load ptr, ptr %i.ai, align 8, !tbaa !68, !alias.scope !259
+  %2 = load <2 x ptr>, ptr %i.ah, align 8, !alias.scope !259
+  %3 = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 48
+  %i.ai = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 56
+  store <2 x ptr> %2, ptr %3, align 8, !alias.scope !258
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
   store ptr %i.ac, ptr %i.aj, align 8, !tbaa !112, !noalias !263
   %i.ak = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 64 ; 2 uses
@@ -239,17 +240,18 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i
   store i64 0, ptr %i.ak, align 8, !tbaa !38, !alias.scope !259
   br label %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i
 
-_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i: ; preds = %bb.c, %.lr.ph.i.i.i
-  %.sink6.i.i.i.i = phi ptr [ %2, %bb.c ], [ %i.ac, %.lr.ph.i.i.i ]
-  %.sink5.i.i.i.i = phi ptr [ %3, %bb.c ], [ %i.ac, %.lr.ph.i.i.i ]
-  %.sink.i.i.i.i = phi i64 [ %i.al, %bb.c ], [ 0, %.lr.ph.i.i.i ]
-  %.sink.i.i.i.i.i.i.i.i.i = phi i32 [ %i.ag, %bb.c ], [ 0, %.lr.ph.i.i.i ]
+4:                                                ; preds = %.lr.ph.i.i.i
+  %5 = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 48
+  store ptr %i.ac, ptr %5, align 8, !tbaa !67, !alias.scope !258
+  %6 = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 56
+  store ptr %i.ac, ptr %6, align 8, !tbaa !68, !alias.scope !258
+  br label %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i
+
+_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i: ; preds = %4, %bb.c
+  %.sink.i.i.i.i = phi i64 [ 0, %4 ], [ %i.al, %bb.c ]
+  %.sink.i.i.i.i.i.i.i.i.i = phi i32 [ 0, %4 ], [ %i.ag, %bb.c ]
   %i.am = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 40
   store ptr %i.ae, ptr %i.am, align 8, !tbaa !66, !alias.scope !258
-  %4 = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 48
-  store ptr %.sink6.i.i.i.i, ptr %4, align 8, !tbaa !67, !alias.scope !258
-  %5 = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 56
-  store ptr %.sink5.i.i.i.i, ptr %5, align 8, !tbaa !68, !alias.scope !258
   %i.an = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 64
   store i64 %.sink.i.i.i.i, ptr %i.an, align 8, !tbaa !38, !alias.scope !258
   store i32 %.sink.i.i.i.i.i.i.i.i.i, ptr %i.ac, align 8, !tbaa !65, !alias.scope !258
@@ -265,7 +267,7 @@ _ZNSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exi
   br i1 %.not10.i.i.i15, label %_ZNSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit27, label %.lr.ph.i.i.i16
 
 .lr.ph.i.i.i16:                                   ; preds = %_ZNSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit, %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i20
-  %.012.i.i.i17 = phi ptr [ %i.bi, %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i20 ], [ %i.aq, %_ZNSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit ] ; 8 uses
+  %.012.i.i.i17 = phi ptr [ %i.bi, %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i20 ], [ %i.aq, %_ZNSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit ] ; 9 uses
   %.0911.i.i.i18 = phi ptr [ %i.bh, %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i20 ], [ %1, %_ZNSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit ] ; 8 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !264)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !265)
@@ -281,15 +283,16 @@ _ZNSt6vectorIN9grpc_core13GrpcXdsServerESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exi
   %i.aw = getelementptr inbounds nuw i8, ptr %.0911.i.i.i18, i64 40 ; 2 uses
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !66, !alias.scope !265 ; 3 uses
   %.not.i.i.i.i.i.i.i.i.i19 = icmp eq ptr %i.ax, null
-  br i1 %.not.i.i.i.i.i.i.i.i.i19, label %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i20, label %bb.d
+  br i1 %.not.i.i.i.i.i.i.i.i.i19, label %9, label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph.i.i.i16
   %i.ay = getelementptr inbounds nuw i8, ptr %.0911.i.i.i18, i64 32 ; 3 uses
   %i.az = load i32, ptr %i.ay, align 8, !tbaa !65, !alias.scope !265
   %i.ba = getelementptr inbounds nuw i8, ptr %.0911.i.i.i18, i64 48 ; 2 uses
-  %6 = load ptr, ptr %i.ba, align 8, !tbaa !67, !alias.scope !265
-  %i.bb = getelementptr inbounds nuw i8, ptr %.0911.i.i.i18, i64 56 ; 2 uses
-  %7 = load ptr, ptr %i.bb, align 8, !tbaa !68, !alias.scope !265
+  %7 = load <2 x ptr>, ptr %i.ba, align 8, !alias.scope !265
+  %8 = getelementptr inbounds nuw i8, ptr %.012.i.i.i17, i64 48
+  %i.bb = getelementptr inbounds nuw i8, ptr %.0911.i.i.i18, i64 56
+  store <2 x ptr> %7, ptr %8, align 8, !alias.scope !264
   %i.bc = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
   store ptr %i.av, ptr %i.bc, align 8, !tbaa !112, !noalias !266
   %i.bd = getelementptr inbounds nuw i8, ptr %.0911.i.i.i18, i64 64 ; 2 uses
@@ -300,17 +303,18 @@ bb.d:                                             ; preds = %.lr.ph.i.i.i16
   store i64 0, ptr %i.bd, align 8, !tbaa !38, !alias.scope !265
   br label %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i20
 
-_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i20: ; preds = %bb.d, %.lr.ph.i.i.i16
-  %.sink6.i.i.i.i21 = phi ptr [ %6, %bb.d ], [ %i.av, %.lr.ph.i.i.i16 ]
-  %.sink5.i.i.i.i22 = phi ptr [ %7, %bb.d ], [ %i.av, %.lr.ph.i.i.i16 ]
-  %.sink.i.i.i.i23 = phi i64 [ %i.be, %bb.d ], [ 0, %.lr.ph.i.i.i16 ]
-  %.sink.i.i.i.i.i.i.i.i.i24 = phi i32 [ %i.az, %bb.d ], [ 0, %.lr.ph.i.i.i16 ]
+9:                                                ; preds = %.lr.ph.i.i.i16
+  %10 = getelementptr inbounds nuw i8, ptr %.012.i.i.i17, i64 48
+  store ptr %i.av, ptr %10, align 8, !tbaa !67, !alias.scope !264
+  %11 = getelementptr inbounds nuw i8, ptr %.012.i.i.i17, i64 56
+  store ptr %i.av, ptr %11, align 8, !tbaa !68, !alias.scope !264
+  br label %_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i20
+
+_ZSt19__relocate_object_aIN9grpc_core13GrpcXdsServerES1_SaIS1_EEvPT_PT0_RT1_.exit.i.i.i20: ; preds = %9, %bb.d
+  %.sink.i.i.i.i23 = phi i64 [ 0, %9 ], [ %i.be, %bb.d ]
+  %.sink.i.i.i.i.i.i.i.i.i24 = phi i32 [ 0, %9 ], [ %i.az, %bb.d ]
   %i.bf = getelementptr inbounds nuw i8, ptr %.012.i.i.i17, i64 40
   store ptr %i.ax, ptr %i.bf, align 8, !tbaa !66, !alias.scope !264
-  %8 = getelementptr inbounds nuw i8, ptr %.012.i.i.i17, i64 48
-  store ptr %.sink6.i.i.i.i21, ptr %8, align 8, !tbaa !67, !alias.scope !264
-  %9 = getelementptr inbounds nuw i8, ptr %.012.i.i.i17, i64 56
-  store ptr %.sink5.i.i.i.i22, ptr %9, align 8, !tbaa !68, !alias.scope !264
   %i.bg = getelementptr inbounds nuw i8, ptr %.012.i.i.i17, i64 64
   store i64 %.sink.i.i.i.i23, ptr %i.bg, align 8, !tbaa !38, !alias.scope !264
   store i32 %.sink.i.i.i.i.i.i.i.i.i24, ptr %i.av, align 8, !tbaa !65, !alias.scope !264

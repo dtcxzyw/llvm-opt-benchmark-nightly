@@ -205,20 +205,21 @@ bb.a:
   store i64 %.sroa.0.0.insert.ext.i.i, ptr %2, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !138
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 24
-  %7 = load ptr, ptr %6, align 8, !tbaa !138
-  store ptr %7, ptr %i.d, align 8, !tbaa !138
+  %7 = load ptr, ptr %6, align 8, !tbaa !137
+  %8 = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %9 = load <2 x ptr>, ptr %8, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.g = load <2 x ptr>, ptr %i.b, align 8, !tbaa !139
   %i.h = load ptr, ptr %i.b, align 8, !tbaa !137  ; 2 uses
-  %8 = load <2 x ptr>, ptr %i.c, align 8, !tbaa !139
-  store <2 x ptr> %8, ptr %i.b, align 8, !tbaa !139
+  store ptr %7, ptr %i.b, align 8, !tbaa !137
+  store <2 x ptr> %9, ptr %i.c, align 8
   store <2 x ptr> %i.g, ptr %i.a, align 8, !tbaa !139
   store ptr %i.e, ptr %i.f, align 8, !tbaa !138
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, i8 0, i64 24, i1 false), !tbaa !139
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %6, i8 0, i64 24, i1 false), !tbaa !139
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %3, i64 5, i1 false)
   %.not.i.i.i.i.i = icmp eq ptr %i.h, null
   br i1 %.not.i.i.i.i.i, label %_ZNSt6vectorIN3gmx11BasicVectorIfEENS0_9AllocatorIS2_NS0_20HostAllocationPolicyEEEEaSEOS6_.exit.thread, label %_ZNSt6vectorIN3gmx11BasicVectorIfEENS0_9AllocatorIS2_NS0_20HostAllocationPolicyEEEEaSEOS6_.exit
@@ -229,7 +230,7 @@ _ZNSt6vectorIN3gmx11BasicVectorIfEENS0_9AllocatorIS2_NS0_20HostAllocationPolicyE
 
 _ZNSt6vectorIN3gmx11BasicVectorIfEENS0_9AllocatorIS2_NS0_20HostAllocationPolicyEEEEaSEOS6_.exit: ; preds = %bb.a
   call void @_ZNK3gmx20HostAllocationPolicy4freeEPv(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull %i.h) #9
-  %.pr = load ptr, ptr %i.c, align 8, !tbaa !137  ; 2 uses
+  %.pr = load ptr, ptr %6, align 8, !tbaa !137    ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   %.not.i.i.i = icmp eq ptr %.pr, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIN3gmx11BasicVectorIfEENS0_9AllocatorIS2_NS0_20HostAllocationPolicyEEEED2Ev.exit, label %bb.b

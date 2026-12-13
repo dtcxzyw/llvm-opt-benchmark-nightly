@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %bb.b
 bb.l:                                             ; preds = %bb.b
   %i.aj = load i32, ptr @globalUtilOptind, align 4, !tbaa !56 ; 2 uses
   %i.ak = sext i32 %i.aj to i64
-  %i.al = getelementptr inbounds [8 x i8], ptr %2, i64 %i.ak ; 3 uses
+  %i.al = getelementptr inbounds [8 x i8], ptr %2, i64 %i.ak ; 2 uses
   %i.am = sub nsw i32 %1, %i.aj                   ; 3 uses
   %i.an = icmp sgt i32 %i.am, 2
   br i1 %i.an, label %bb.m, label %bb.n
@@ -221,13 +221,16 @@ bb.n:                                             ; preds = %bb.l
 bb.o:                                             ; preds = %bb.n
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6)
-  %3 = load ptr, ptr %i.al, align 8, !tbaa !95    ; 5 uses
-  %4 = getelementptr inbounds nuw i8, ptr %i.al, i64 8
-  %5 = load ptr, ptr %4, align 8, !tbaa !95       ; 5 uses
+  %3 = load <2 x ptr>, ptr %i.al, align 8
+  %4 = ptrtoint <2 x ptr> %3 to <2 x i64>         ; 2 uses
+  %5 = extractelement <2 x i64> %4, i64 0
+  %6 = inttoptr i64 %5 to ptr                     ; 5 uses
+  %7 = extractelement <2 x i64> %4, i64 1
+  %8 = inttoptr i64 %7 to ptr                     ; 5 uses
   br label %bb.t
 
 .preheader:                                       ; preds = %bb.aa, %bb.s
-  %.071.1 = phi ptr [ %i.aw, %bb.s ], [ %5, %bb.aa ] ; 3 uses
+  %.071.1 = phi ptr [ %i.aw, %bb.s ], [ %8, %bb.aa ] ; 3 uses
   %i.ap = load i8, ptr %.071.1, align 1, !tbaa !99
   switch i8 %i.ap, label %bb.s [
     i8 0, label %bb.q
@@ -239,13 +242,13 @@ bb.p:                                             ; preds = %.preheader
   br label %bb.s
 
 bb.q:                                             ; preds = %.preheader
-  %i.aq = tail call noalias ptr @fopen(ptr noundef %5, ptr noundef nonnull @.str.1797) ; 2 uses
+  %i.aq = tail call noalias ptr @fopen(ptr noundef %8, ptr noundef nonnull @.str.1797) ; 2 uses
   %i.ar = icmp eq ptr %i.aq, null
   br i1 %i.ar, label %bb.x, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   %i.as = tail call i32 @fclose(ptr noundef nonnull %i.aq) ; 0 uses
-  %i.at = tail call ptr @Gia_AigerRead(ptr noundef %5, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 3 uses
+  %i.at = tail call ptr @Gia_AigerRead(ptr noundef %8, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 3 uses
   %i.au = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr %i.at, ptr %i.au, align 8, !tbaa !272
   %i.av = icmp eq ptr %i.at, null
@@ -261,7 +264,7 @@ bb.s:                                             ; preds = %bb.p, %.preheader
   br label %.preheader, !llvm.loop !1081
 
 bb.t:                                             ; preds = %bb.v, %bb.o
-  %.071 = phi ptr [ %3, %bb.o ], [ %i.ay, %bb.v ] ; 3 uses
+  %.071 = phi ptr [ %6, %bb.o ], [ %i.ay, %bb.v ] ; 3 uses
   %i.ax = load i8, ptr %.071, align 1, !tbaa !99
   switch i8 %i.ax, label %bb.v [
     i8 0, label %bb.w
@@ -277,13 +280,13 @@ bb.v:                                             ; preds = %bb.t, %bb.u
   br label %bb.t, !llvm.loop !1081
 
 bb.w:                                             ; preds = %bb.t
-  %i.az = tail call noalias ptr @fopen(ptr noundef %3, ptr noundef nonnull @.str.1797) ; 2 uses
+  %i.az = tail call noalias ptr @fopen(ptr noundef %6, ptr noundef nonnull @.str.1797) ; 2 uses
   %i.ba = icmp eq ptr %i.az, null
   br i1 %i.ba, label %bb.x, label %bb.aa
 
 bb.x:                                             ; preds = %bb.q, %bb.w
   %.lcssa163.sroa.phi = phi ptr [ %.sroa.0, %bb.w ], [ %.sroa.6, %bb.q ]
-  %.lcssa = phi ptr [ %3, %bb.w ], [ %5, %bb.q ]  ; 2 uses
+  %.lcssa = phi ptr [ %6, %bb.w ], [ %8, %bb.q ]  ; 2 uses
   tail call void (i32, ptr, ...) @Abc_Print(i32 noundef -1, ptr noundef nonnull @.str.1912, ptr noundef %.lcssa)
   %i.bb = tail call ptr @Extra_FileGetSimilarName(ptr noundef %.lcssa, ptr noundef nonnull @.str.2330, ptr noundef null, ptr noundef null, ptr noundef null, ptr noundef null) #37 ; 3 uses
   store ptr %i.bb, ptr %.lcssa163.sroa.phi, align 8, !tbaa !95
@@ -300,13 +303,13 @@ bb.z:                                             ; preds = %bb.y, %bb.x
 
 bb.aa:                                            ; preds = %bb.w
   %i.bc = tail call i32 @fclose(ptr noundef nonnull %i.az) ; 0 uses
-  %i.bd = tail call ptr @Gia_AigerRead(ptr noundef %3, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 3 uses
+  %i.bd = tail call ptr @Gia_AigerRead(ptr noundef %6, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 3 uses
   store ptr %i.bd, ptr %i.a, align 16, !tbaa !272
   %i.be = icmp eq ptr %i.bd, null
   br i1 %i.be, label %bb.ab, label %.preheader
 
 bb.ab:                                            ; preds = %bb.r, %bb.aa
-  %.lcssa161 = phi ptr [ %3, %bb.aa ], [ %5, %bb.r ]
+  %.lcssa161 = phi ptr [ %6, %bb.aa ], [ %8, %bb.r ]
   tail call void (i32, ptr, ...) @Abc_Print(i32 noundef -1, ptr noundef nonnull @.str.3765, ptr noundef %.lcssa161)
   br label %bb.ac
 
@@ -709,7 +712,7 @@ bb.bi:                                            ; preds = %bb.bg
 bb.bj:                                            ; preds = %bb.bi, %bb.bf
   %i.ei = load i32, ptr @globalUtilOptind, align 4, !tbaa !56 ; 3 uses
   %i.ej = sext i32 %i.ei to i64
-  %i.ek = getelementptr inbounds [8 x i8], ptr %2, i64 %i.ej ; 3 uses
+  %i.ek = getelementptr inbounds [8 x i8], ptr %2, i64 %i.ej ; 2 uses
   %i.el = sub nsw i32 %1, %i.ei                   ; 3 uses
   %.not320 = icmp eq i32 %.0270, 0
   br i1 %.not320, label %bb.cf, label %bb.bk
@@ -927,15 +930,15 @@ bb.ch:                                            ; preds = %bb.cf
   br i1 %i.gx, label %bb.ci, label %bb.cl
 
 bb.ci:                                            ; preds = %bb.ch
-  %5 = load ptr, ptr %i.ek, align 8, !tbaa !95
-  %6 = getelementptr inbounds nuw i8, ptr %i.ek, i64 8
-  %7 = load ptr, ptr %6, align 8, !tbaa !95
-  %i.gy = call fastcc ptr @Abc_ReadAigerOrVerilogFile(ptr noundef %5, ptr noundef %.0279, ptr noundef %.0281, ptr noundef %calloc, ptr noundef %calloc663, ptr noundef %calloc664, ptr noundef %i.a) ; 2 uses
+  %5 = load <2 x ptr>, ptr %i.ek, align 8         ; 2 uses
+  %.sroa.0.0.vec.extract = extractelement <2 x ptr> %5, i64 0
+  %i.gy = call fastcc ptr @Abc_ReadAigerOrVerilogFile(ptr noundef %.sroa.0.0.vec.extract, ptr noundef %.0279, ptr noundef %.0281, ptr noundef %calloc, ptr noundef %calloc663, ptr noundef %calloc664, ptr noundef %i.a) ; 2 uses
   %i.gz = icmp eq ptr %i.gy, null
   br i1 %i.gz, label %bb.ck, label %bb.cj
 
 bb.cj:                                            ; preds = %bb.ci
-  %i.ha = call fastcc ptr @Abc_ReadAigerOrVerilogFile(ptr noundef %7, ptr noundef %.0279, ptr noundef %.0281, ptr noundef %calloc, ptr noundef %calloc663, ptr noundef %calloc664, ptr noundef %i.a) ; 2 uses
+  %.sroa.0.8.vec.extract = extractelement <2 x ptr> %5, i64 1
+  %i.ha = call fastcc ptr @Abc_ReadAigerOrVerilogFile(ptr noundef %.sroa.0.8.vec.extract, ptr noundef %.0279, ptr noundef %.0281, ptr noundef %calloc, ptr noundef %calloc663, ptr noundef %calloc664, ptr noundef %i.a) ; 2 uses
   %i.hb = icmp eq ptr %i.ha, null
   br i1 %i.hb, label %bb.ck, label %thread-pre-split.thread
 
@@ -1338,7 +1341,7 @@ bb.j:                                             ; preds = %bb.b
 bb.k:                                             ; preds = %bb.b
   %i.ac = load i32, ptr @globalUtilOptind, align 4, !tbaa !56 ; 2 uses
   %i.ad = sext i32 %i.ac to i64
-  %i.ae = getelementptr inbounds [8 x i8], ptr %2, i64 %i.ad ; 3 uses
+  %i.ae = getelementptr inbounds [8 x i8], ptr %2, i64 %i.ad ; 2 uses
   %i.af = sub nsw i32 %1, %i.ac                   ; 3 uses
   %i.ag = icmp sgt i32 %i.af, 2
   br i1 %i.ag, label %bb.l, label %bb.m
@@ -1354,13 +1357,16 @@ bb.m:                                             ; preds = %bb.k
 bb.n:                                             ; preds = %bb.m
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6)
-  %4 = load ptr, ptr %i.ae, align 8, !tbaa !95    ; 5 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
-  %6 = load ptr, ptr %5, align 8, !tbaa !95       ; 5 uses
+  %4 = load <2 x ptr>, ptr %i.ae, align 8
+  %5 = ptrtoint <2 x ptr> %4 to <2 x i64>         ; 2 uses
+  %6 = extractelement <2 x i64> %5, i64 0
+  %7 = inttoptr i64 %6 to ptr                     ; 5 uses
+  %8 = extractelement <2 x i64> %5, i64 1
+  %9 = inttoptr i64 %8 to ptr                     ; 5 uses
   br label %bb.s
 
 .preheader:                                       ; preds = %bb.z, %bb.r
-  %.085.1 = phi ptr [ %i.ao, %bb.r ], [ %6, %bb.z ] ; 3 uses
+  %.085.1 = phi ptr [ %i.ao, %bb.r ], [ %9, %bb.z ] ; 3 uses
   %i.ai = load i8, ptr %.085.1, align 1, !tbaa !99
   switch i8 %i.ai, label %bb.r [
     i8 0, label %bb.p
@@ -1372,13 +1378,13 @@ bb.o:                                             ; preds = %.preheader
   br label %bb.r
 
 bb.p:                                             ; preds = %.preheader
-  %i.aj = call noalias ptr @fopen(ptr noundef %6, ptr noundef nonnull @.str.1797) ; 2 uses
+  %i.aj = call noalias ptr @fopen(ptr noundef %9, ptr noundef nonnull @.str.1797) ; 2 uses
   %i.ak = icmp eq ptr %i.aj, null
   br i1 %i.ak, label %bb.w, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.al = call i32 @fclose(ptr noundef nonnull %i.aj) ; 0 uses
-  %i.am = call ptr @Gia_AigerRead(ptr noundef %6, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 2 uses
+  %i.am = call ptr @Gia_AigerRead(ptr noundef %9, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 2 uses
   %i.an = icmp eq ptr %i.am, null
   br i1 %i.an, label %bb.aa, label %.thread
 
@@ -1392,7 +1398,7 @@ bb.r:                                             ; preds = %bb.o, %.preheader
   br label %.preheader, !llvm.loop !1233
 
 bb.s:                                             ; preds = %bb.u, %bb.n
-  %.085 = phi ptr [ %4, %bb.n ], [ %i.aq, %bb.u ] ; 3 uses
+  %.085 = phi ptr [ %7, %bb.n ], [ %i.aq, %bb.u ] ; 3 uses
   %i.ap = load i8, ptr %.085, align 1, !tbaa !99
   switch i8 %i.ap, label %bb.u [
     i8 0, label %bb.v
@@ -1408,13 +1414,13 @@ bb.u:                                             ; preds = %bb.s, %bb.t
   br label %bb.s, !llvm.loop !1233
 
 bb.v:                                             ; preds = %bb.s
-  %i.ar = call noalias ptr @fopen(ptr noundef %4, ptr noundef nonnull @.str.1797) ; 2 uses
+  %i.ar = call noalias ptr @fopen(ptr noundef %7, ptr noundef nonnull @.str.1797) ; 2 uses
   %i.as = icmp eq ptr %i.ar, null
   br i1 %i.as, label %bb.w, label %bb.z
 
 bb.w:                                             ; preds = %bb.p, %bb.v
   %.lcssa140.sroa.phi = phi ptr [ %.sroa.0, %bb.v ], [ %.sroa.6, %bb.p ]
-  %.lcssa = phi ptr [ %4, %bb.v ], [ %6, %bb.p ]  ; 2 uses
+  %.lcssa = phi ptr [ %7, %bb.v ], [ %9, %bb.p ]  ; 2 uses
   call void (i32, ptr, ...) @Abc_Print(i32 noundef -1, ptr noundef nonnull @.str.1912, ptr noundef %.lcssa)
   %i.at = call ptr @Extra_FileGetSimilarName(ptr noundef %.lcssa, ptr noundef nonnull @.str.2330, ptr noundef null, ptr noundef null, ptr noundef null, ptr noundef null) #37 ; 3 uses
   store ptr %i.at, ptr %.lcssa140.sroa.phi, align 8, !tbaa !95
@@ -1431,12 +1437,12 @@ bb.y:                                             ; preds = %bb.x, %bb.w
 
 bb.z:                                             ; preds = %bb.v
   %i.au = call i32 @fclose(ptr noundef nonnull %i.ar) ; 0 uses
-  %i.av = call ptr @Gia_AigerRead(ptr noundef %4, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 2 uses
+  %i.av = call ptr @Gia_AigerRead(ptr noundef %7, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 2 uses
   %i.aw = icmp eq ptr %i.av, null
   br i1 %i.aw, label %bb.aa, label %.preheader
 
 bb.aa:                                            ; preds = %bb.q, %bb.z
-  %.lcssa138 = phi ptr [ %4, %bb.z ], [ %6, %bb.q ]
+  %.lcssa138 = phi ptr [ %7, %bb.z ], [ %9, %bb.q ]
   call void (i32, ptr, ...) @Abc_Print(i32 noundef -1, ptr noundef nonnull @.str.3765, ptr noundef %.lcssa138)
   br label %bb.ab
 
@@ -1839,7 +1845,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.y, %bb.s
 bb.ah:                                            ; preds = %bb.l
   %i.ca = load i32, ptr @globalUtilOptind, align 4, !tbaa !56 ; 3 uses
   %i.cb = sext i32 %i.ca to i64
-  %i.cc = getelementptr inbounds [8 x i8], ptr %2, i64 %i.cb ; 3 uses
+  %i.cc = getelementptr inbounds [8 x i8], ptr %2, i64 %i.cb ; 2 uses
   %i.cd = sub nsw i32 %1, %i.ca                   ; 2 uses
   %i.ce = icmp eq i32 %1, %i.ca                   ; 2 uses
   %i.cf = icmp eq i32 %i.cd, 1
@@ -1933,13 +1939,16 @@ bb.ax:                                            ; preds = %bb.ah
 bb.ay:                                            ; preds = %bb.ax
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6)
-  %4 = load ptr, ptr %i.cc, align 8, !tbaa !95    ; 4 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.cc, i64 8
-  %6 = load ptr, ptr %5, align 8, !tbaa !95       ; 4 uses
+  %4 = load <2 x ptr>, ptr %i.cc, align 8
+  %5 = ptrtoint <2 x ptr> %4 to <2 x i64>         ; 2 uses
+  %6 = extractelement <2 x i64> %5, i64 0
+  %7 = inttoptr i64 %6 to ptr                     ; 4 uses
+  %8 = extractelement <2 x i64> %5, i64 1
+  %9 = inttoptr i64 %8 to ptr                     ; 4 uses
   br label %bb.bd
 
 .preheader:                                       ; preds = %bb.bk, %bb.bc
-  %.0.1 = phi ptr [ %i.dk, %bb.bc ], [ %6, %bb.bk ] ; 3 uses
+  %.0.1 = phi ptr [ %i.dk, %bb.bc ], [ %9, %bb.bk ] ; 3 uses
   %i.db = load i8, ptr %.0.1, align 1, !tbaa !99
   switch i8 %i.db, label %bb.bc [
     i8 0, label %bb.ba
@@ -1951,13 +1960,13 @@ bb.az:                                            ; preds = %.preheader
   br label %bb.bc
 
 bb.ba:                                            ; preds = %.preheader
-  %i.dc = call noalias ptr @fopen(ptr noundef %6, ptr noundef nonnull @.str.1797) ; 2 uses
+  %i.dc = call noalias ptr @fopen(ptr noundef %9, ptr noundef nonnull @.str.1797) ; 2 uses
   %i.dd = icmp eq ptr %i.dc, null
   br i1 %i.dd, label %bb.bh, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
   %i.de = call i32 @fclose(ptr noundef nonnull %i.dc) ; 0 uses
-  %i.df = call ptr @Gia_AigerRead(ptr noundef %6, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 3 uses
+  %i.df = call ptr @Gia_AigerRead(ptr noundef %9, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 3 uses
   %i.dg = icmp eq ptr %i.df, null
   br i1 %i.dg, label %bb.bl, label %.thread146
 
@@ -1978,7 +1987,7 @@ bb.bc:                                            ; preds = %bb.az, %.preheader
   br label %.preheader, !llvm.loop !1438
 
 bb.bd:                                            ; preds = %bb.bf, %bb.ay
-  %.0 = phi ptr [ %4, %bb.ay ], [ %i.dm, %bb.bf ] ; 3 uses
+  %.0 = phi ptr [ %7, %bb.ay ], [ %i.dm, %bb.bf ] ; 3 uses
   %i.dl = load i8, ptr %.0, align 1, !tbaa !99
   switch i8 %i.dl, label %bb.bf [
     i8 0, label %bb.bg
@@ -1994,13 +2003,13 @@ bb.bf:                                            ; preds = %bb.bd, %bb.be
   br label %bb.bd, !llvm.loop !1438
 
 bb.bg:                                            ; preds = %bb.bd
-  %i.dn = call noalias ptr @fopen(ptr noundef %4, ptr noundef nonnull @.str.1797) ; 2 uses
+  %i.dn = call noalias ptr @fopen(ptr noundef %7, ptr noundef nonnull @.str.1797) ; 2 uses
   %i.do = icmp eq ptr %i.dn, null
   br i1 %i.do, label %bb.bh, label %bb.bk
 
 bb.bh:                                            ; preds = %bb.ba, %bb.bg
   %.lcssa155.sroa.phi = phi ptr [ %.sroa.0, %bb.bg ], [ %.sroa.6, %bb.ba ]
-  %.lcssa = phi ptr [ %4, %bb.bg ], [ %6, %bb.ba ] ; 2 uses
+  %.lcssa = phi ptr [ %7, %bb.bg ], [ %9, %bb.ba ] ; 2 uses
   call void (i32, ptr, ...) @Abc_Print(i32 noundef -1, ptr noundef nonnull @.str.1912, ptr noundef %.lcssa)
   %i.dp = call ptr @Extra_FileGetSimilarName(ptr noundef %.lcssa, ptr noundef nonnull @.str.2330, ptr noundef null, ptr noundef null, ptr noundef null, ptr noundef null) #37 ; 3 uses
   store ptr %i.dp, ptr %.lcssa155.sroa.phi, align 8, !tbaa !95
@@ -2017,7 +2026,7 @@ bb.bj:                                            ; preds = %bb.bi, %bb.bh
 
 bb.bk:                                            ; preds = %bb.bg
   %i.dq = call i32 @fclose(ptr noundef nonnull %i.dn) ; 0 uses
-  %i.dr = call ptr @Gia_AigerRead(ptr noundef %4, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 4 uses
+  %i.dr = call ptr @Gia_AigerRead(ptr noundef %7, i32 noundef 0, i32 noundef 0, i32 noundef 0) #37 ; 4 uses
   %i.ds = icmp eq ptr %i.dr, null
   br i1 %i.ds, label %bb.bl, label %.preheader
 

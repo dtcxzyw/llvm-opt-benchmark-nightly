@@ -205,8 +205,8 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define internal void @_ZN7rocksdb12_GLOBAL__N_130BuiltinLZ4CompressorV2WithDict13CompressBlockENS_5SliceEPcPmPNS_15CompressionTypeEPNS_10ManagedPtrINS_10Compressor11WorkingAreaES8_XadL_ZNS8_18ReleaseWorkingAreaEPS9_EEEE(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.rocksdb::Status") align 8 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(96) %1, ptr %2, i64 %3, ptr noundef %4, ptr nofree noundef captures(none) %5, ptr nofree noundef writeonly captures(none) %6, ptr nofree noundef readonly captures(address_is_null) %7) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %8 = alloca %"class.rocksdb::ManagedPtr.265", align 8 ; 7 uses
-  %9 = alloca %"class.rocksdb::ManagedPtr.265", align 8 ; 6 uses
+  %8 = alloca %"class.rocksdb::ManagedPtr.265", align 16 ; 6 uses
+  %9 = alloca %"class.rocksdb::ManagedPtr.265", align 16 ; 5 uses
   %i.a = load i64, ptr %5, align 8, !tbaa !44     ; 2 uses
   %i.b = icmp ugt i64 %3, 4294967295
   %i.c = icmp ult i64 %i.a, 6
@@ -233,7 +233,7 @@ _ZN7rocksdb12_GLOBAL__N_120StartCompressBlockV2ENS_5SliceEPcm.exit.thread: ; pre
 
 bb.b:                                             ; preds = %_ZN7rocksdb12_GLOBAL__N_120StartCompressBlockV2ENS_5SliceEPcm.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #34
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %8, i8 0, i64 16, i1 false), !tbaa !58
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %8, i8 0, i64 16, i1 false), !tbaa !58
   %.not = icmp eq ptr %7, null
   br i1 %.not, label %bb.e, label %bb.c
 
@@ -257,13 +257,14 @@ bb.e:                                             ; preds = %bb.c, %bb.b
           to label %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit unwind label %bb.f
 
 _ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit: ; preds = %bb.e
-  %10 = load ptr, ptr %9, align 8, !tbaa !190     ; 3 uses
-  store ptr %10, ptr %8, align 8, !tbaa !190
-  %11 = getelementptr inbounds nuw i8, ptr %9, i64 8
-  %12 = load ptr, ptr %11, align 8, !tbaa !191    ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store ptr %12, ptr %13, align 8, !tbaa !191
+  %10 = load <2 x ptr>, ptr %9, align 16          ; 2 uses
+  store <2 x ptr> %10, ptr %8, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #34
+  %11 = ptrtoint <2 x ptr> %10 to <2 x i64>       ; 2 uses
+  %12 = extractelement <2 x i64> %11, i64 0
+  %13 = inttoptr i64 %12 to ptr                   ; 2 uses
+  %14 = extractelement <2 x i64> %11, i64 1
+  %15 = inttoptr i64 %14 to ptr
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.e
@@ -273,9 +274,9 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.n
 
 bb.g:                                             ; preds = %bb.d, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit
-  %i.s = phi ptr [ null, %bb.d ], [ %12, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ] ; 3 uses
-  %i.t = phi ptr [ null, %bb.d ], [ %10, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ] ; 2 uses
-  %.027 = phi ptr [ %i.n, %bb.d ], [ %10, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ] ; 2 uses
+  %i.s = phi ptr [ null, %bb.d ], [ %15, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ] ; 3 uses
+  %i.t = phi ptr [ null, %bb.d ], [ %13, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ] ; 2 uses
+  %.027 = phi ptr [ %i.n, %bb.d ], [ %13, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ] ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 72
   %i.v = load i64, ptr %i.u, align 8, !tbaa !30   ; 2 uses
   %i.w = icmp eq i64 %i.v, 0
@@ -678,8 +679,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i.
 bb.f:                                             ; preds = %.noexc
   store ptr %i.v, ptr %i.q, align 8, !tbaa !32, !noalias !652
   %i.ad = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.ae = load <2 x i64>, ptr %i.ad, align 8, !tbaa !31, !noalias !652
-  store <2 x i64> %i.ae, ptr %i.s, align 8, !tbaa !31, !noalias !652
+  %i.ae = load <2 x i64>, ptr %i.ad, align 8, !noalias !652
+  store <2 x i64> %i.ae, ptr %i.s, align 8, !noalias !652
   store ptr %i.w, ptr %i.u, align 8, !tbaa !32, !noalias !652
   br label %_ZNSt10unique_ptrIN7rocksdb12_GLOBAL__N_123BuiltinZSTDCompressorV2ESt14default_deleteIS2_EED2Ev.exit
 
@@ -1082,8 +1083,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i.i.
 bb.an:                                            ; preds = %.noexc
   store ptr %i.de, ptr %i.cz, align 8, !tbaa !32, !noalias !656
   %i.dm = getelementptr inbounds nuw i8, ptr %7, i64 16
-  %i.dn = load <2 x i64>, ptr %i.dm, align 8, !tbaa !31, !noalias !656
-  store <2 x i64> %i.dn, ptr %i.db, align 8, !tbaa !31, !noalias !656
+  %i.dn = load <2 x i64>, ptr %i.dm, align 8, !noalias !656
+  store <2 x i64> %i.dn, ptr %i.db, align 8, !noalias !656
   store ptr %i.df, ptr %i.dd, align 8, !tbaa !32, !noalias !656
   br label %_ZNSt10unique_ptrIN7rocksdb12_GLOBAL__N_123BuiltinZSTDCompressorV2ESt14default_deleteIS2_EED2Ev.exit
 
@@ -1246,8 +1247,8 @@ bb.h:                                             ; preds = %bb.f, %bb.g, %bb.e
 ; Function Attrs: mustprogress uwtable
 define internal void @_ZN7rocksdb12_GLOBAL__N_123BuiltinZSTDCompressorV213CompressBlockENS_5SliceEPcPmPNS_15CompressionTypeEPNS_10ManagedPtrINS_10Compressor11WorkingAreaES8_XadL_ZNS8_18ReleaseWorkingAreaEPS9_EEEE(ptr dead_on_unwind noalias writable sret(%"class.rocksdb::Status") align 8 %0, ptr noundef nonnull align 8 dereferenceable(104) %1, ptr %2, i64 %3, ptr noundef %4, ptr nofree noundef captures(none) %5, ptr nofree noundef writeonly captures(none) %6, ptr nofree noundef readonly captures(address_is_null) %7) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %8 = alloca %"class.rocksdb::ManagedPtr.265", align 8 ; 7 uses
-  %9 = alloca %"class.rocksdb::ManagedPtr.265", align 8 ; 6 uses
+  %8 = alloca %"class.rocksdb::ManagedPtr.265", align 16 ; 6 uses
+  %9 = alloca %"class.rocksdb::ManagedPtr.265", align 16 ; 5 uses
   %10 = alloca %"class.rocksdb::Slice", align 8   ; 6 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
@@ -1278,7 +1279,7 @@ _ZN7rocksdb12_GLOBAL__N_120StartCompressBlockV2ENS_5SliceEPcm.exit.thread: ; pre
 
 bb.b:                                             ; preds = %_ZN7rocksdb12_GLOBAL__N_120StartCompressBlockV2ENS_5SliceEPcm.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #34
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %8, i8 0, i64 16, i1 false), !tbaa !58
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %8, i8 0, i64 16, i1 false), !tbaa !58
   %i.k = icmp eq ptr %7, null
   br i1 %i.k, label %bb.d, label %bb.c
 
@@ -1298,13 +1299,14 @@ bb.d:                                             ; preds = %bb.c, %bb.b
           to label %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit unwind label %bb.e
 
 _ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit: ; preds = %bb.d
-  %14 = load ptr, ptr %9, align 8, !tbaa !190     ; 3 uses
-  store ptr %14, ptr %8, align 8, !tbaa !190
-  %15 = getelementptr inbounds nuw i8, ptr %9, i64 8
-  %16 = load ptr, ptr %15, align 8, !tbaa !191    ; 2 uses
-  %17 = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store ptr %16, ptr %17, align 8, !tbaa !191
+  %14 = load <2 x ptr>, ptr %9, align 16          ; 2 uses
+  store <2 x ptr> %14, ptr %8, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #34
+  %15 = ptrtoint <2 x ptr> %14 to <2 x i64>       ; 2 uses
+  %16 = extractelement <2 x i64> %15, i64 0
+  %17 = inttoptr i64 %16 to ptr                   ; 2 uses
+  %18 = extractelement <2 x i64> %15, i64 1
+  %19 = inttoptr i64 %18 to ptr
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.d
@@ -1314,9 +1316,9 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.ag
 
 bb.f:                                             ; preds = %._crit_edge, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit
-  %i.o = phi ptr [ %16, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ], [ null, %._crit_edge ] ; 3 uses
-  %i.p = phi ptr [ %14, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ], [ null, %._crit_edge ] ; 2 uses
-  %i.q = phi ptr [ %14, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ], [ %.pre, %._crit_edge ] ; 3 uses
+  %i.o = phi ptr [ %19, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ], [ null, %._crit_edge ] ; 3 uses
+  %i.p = phi ptr [ %17, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ], [ null, %._crit_edge ] ; 2 uses
+  %i.q = phi ptr [ %17, %_ZN7rocksdb10ManagedPtrINS_10Compressor11WorkingAreaES1_XadL_ZNS1_18ReleaseWorkingAreaEPS2_EEED2Ev.exit ], [ %.pre, %._crit_edge ] ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !143  ; 2 uses
   %.not34 = icmp eq ptr %i.s, null

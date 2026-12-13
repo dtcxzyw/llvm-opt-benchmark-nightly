@@ -204,9 +204,7 @@ bb.n:                                             ; preds = %write16_internal.ex
   br i1 %.not130, label %bb.q, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %4 = load ptr, ptr %2, align 8, !tbaa !59
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %6 = load ptr, ptr %5, align 8, !tbaa !59
+  %4 = load <2 x ptr>, ptr %2, align 8
   %i.ef = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.eg = load ptr, ptr %i.ef, align 8, !tbaa !59
   %i.eh = load i32, ptr %i.bj, align 4, !tbaa !49 ; 2 uses
@@ -228,27 +226,30 @@ bb.o:                                             ; preds = %bb.n
   %i.eo = phi i32 [ %i.eh, %.preheader30.preheader.i ], [ %i.eq, %.preheader.i ]
   %i.ep = phi i32 [ %i.ek, %.preheader30.preheader.i ], [ %i.er, %.preheader.i ] ; 2 uses
   %.sroa.16.1.i = phi ptr [ %i.eg, %.preheader30.preheader.i ], [ %i.fa, %.preheader.i ] ; 3 uses
-  %.sroa.9.1.i = phi ptr [ %6, %.preheader30.preheader.i ], [ %i.ex, %.preheader.i ] ; 3 uses
-  %.sroa.0.1.i.a = phi ptr [ %4, %.preheader30.preheader.i ], [ %i.eu, %.preheader.i ] ; 2 uses
+  %.sroa.0.1.i = phi <2 x ptr> [ %4, %.preheader30.preheader.i ], [ %.sroa.0.8.vec.insert60.i, %.preheader.i ] ; 2 uses
   %.02635.i = phi i32 [ 0, %.preheader30.preheader.i ], [ %i.fb, %.preheader.i ]
-  %.02834.i = phi ptr [ %i.ed, %.preheader30.preheader.i ], [ %.1.lcssa.i, %.preheader.i ] ; 2 uses
-  %7 = icmp sgt i32 %i.ep, 0
-  br i1 %7, label %.lr.ph.i, label %.preheader.i
+  %.sroa.0.1.i.a = phi ptr [ %i.ed, %.preheader30.preheader.i ], [ %.1.lcssa.i, %.preheader.i ] ; 2 uses
+  %5 = icmp sgt i32 %i.ep, 0
+  %.sroa.0.0.vec.extract.i = extractelement <2 x ptr> %.sroa.0.1.i, i64 0 ; 2 uses
+  %.sroa.0.8.vec.extract53.i = extractelement <2 x ptr> %.sroa.0.1.i, i64 1 ; 3 uses
+  br i1 %5, label %.lr.ph.i, label %.preheader.i
 
 .preheader.loopexit.i:                            ; preds = %write32_internal.exit.i
   %.pre55.i = load i32, ptr %i.bj, align 4, !tbaa !49
   br label %.preheader.i
 
-.preheader.i:                                     ; preds = %.preheader.loopexit.i, %.preheader30.i
-  %i.eq = phi i32 [ %i.eo, %.preheader30.i ], [ %.pre55.i, %.preheader.loopexit.i ] ; 2 uses
-  %i.er = phi i32 [ %i.ep, %.preheader30.i ], [ %i.gk, %.preheader.loopexit.i ]
-  %.1.lcssa.i = phi ptr [ %.02834.i, %.preheader30.i ], [ %i.gj, %.preheader.loopexit.i ]
+.preheader.i:                                     ; preds = %.preheader30.i, %.preheader.loopexit.i
+  %i.eq = phi i32 [ %.pre55.i, %.preheader.loopexit.i ], [ %i.eo, %.preheader30.i ] ; 2 uses
+  %i.er = phi i32 [ %i.gk, %.preheader.loopexit.i ], [ %i.ep, %.preheader30.i ]
+  %.1.lcssa.i = phi ptr [ %i.gj, %.preheader.loopexit.i ], [ %.sroa.0.1.i.a, %.preheader30.i ]
   %i.es = load i32, ptr %i.ej, align 8, !tbaa !60
   %i.et = sext i32 %i.es to i64
-  %i.eu = getelementptr inbounds i8, ptr %.sroa.0.1.i.a, i64 %i.et
+  %i.eu = getelementptr inbounds i8, ptr %.sroa.0.0.vec.extract.i, i64 %i.et
+  %.sroa.0.0.vec.insert51.i = insertelement <2 x ptr> poison, ptr %i.eu, i64 0
   %i.ev = load i32, ptr %i.em, align 4, !tbaa !60
   %i.ew = sext i32 %i.ev to i64
-  %i.ex = getelementptr inbounds i8, ptr %.sroa.9.1.i, i64 %i.ew
+  %i.ex = getelementptr inbounds i8, ptr %.sroa.0.8.vec.extract53.i, i64 %i.ew
+  %.sroa.0.8.vec.insert60.i = insertelement <2 x ptr> %.sroa.0.0.vec.insert51.i, ptr %i.ex, i64 1
   %i.ey = load i32, ptr %i.en, align 8, !tbaa !60
   %i.ez = sext i32 %i.ey to i64
   %i.fa = getelementptr inbounds i8, ptr %.sroa.16.1.i, i64 %i.ez
@@ -258,18 +259,18 @@ bb.o:                                             ; preds = %bb.n
 
 .lr.ph.i:                                         ; preds = %.preheader30.i, %write32_internal.exit.i
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %write32_internal.exit.i ], [ 0, %.preheader30.i ] ; 2 uses
-  %.131.i = phi ptr [ %i.gj, %write32_internal.exit.i ], [ %.02834.i, %.preheader30.i ] ; 2 uses
+  %.131.i = phi ptr [ %i.gj, %write32_internal.exit.i ], [ %.sroa.0.1.i.a, %.preheader30.i ] ; 2 uses
   %i.fd = load i32, ptr %i.ee, align 4, !tbaa !31
   %.not.i170 = icmp eq i32 %i.fd, 0
   %i.fe = shl nuw nsw i64 %indvars.iv.i, 1        ; 5 uses
-  %i.ff = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i.a, i64 %i.fe
+  %i.ff = getelementptr inbounds nuw i8, ptr %.sroa.0.0.vec.extract.i, i64 %i.fe
   %i.fg = load i16, ptr %i.ff, align 1, !tbaa !53 ; 2 uses
   br i1 %.not.i170, label %.thread.i, label %bb.p
 
 .thread.i:                                        ; preds = %.lr.ph.i
   %i.fh = zext i16 %i.fg to i32
   %i.fi = shl nuw nsw i32 %i.fh, 12
-  %i.fj = getelementptr inbounds nuw i8, ptr %.sroa.9.1.i, i64 %i.fe
+  %i.fj = getelementptr inbounds nuw i8, ptr %.sroa.0.8.vec.extract53.i, i64 %i.fe
   %i.fk = load i16, ptr %i.fj, align 1, !tbaa !53
   %i.fl = zext i16 %i.fk to i32
   %i.fm = shl nuw nsw i32 %i.fl, 2
@@ -285,7 +286,7 @@ bb.p:                                             ; preds = %.lr.ph.i
   %i.ft = tail call i16 @llvm.bswap.i16(i16 %i.fg)
   %i.fu = zext i16 %i.ft to i32
   %i.fv = shl nuw nsw i32 %i.fu, 12
-  %i.fw = getelementptr inbounds nuw i8, ptr %.sroa.9.1.i, i64 %i.fe
+  %i.fw = getelementptr inbounds nuw i8, ptr %.sroa.0.8.vec.extract53.i, i64 %i.fe
   %i.fx = load i16, ptr %i.fw, align 1, !tbaa !53
   %i.fy = tail call i16 @llvm.bswap.i16(i16 %i.fx)
   %i.fz = zext i16 %i.fy to i32
@@ -423,10 +424,8 @@ bb.s:                                             ; preds = %write16_internal.ex
   %i.ja = sub nsw i32 %i.iz, %i.ix
   %i.jb = ashr exact i32 %i.ja, 1                 ; 3 uses
   %i.jc = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %8 = load ptr, ptr %i.jc, align 8, !tbaa !59
-  %9 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.jd = load ptr, ptr %9, align 8, !tbaa !59
-  %10 = load ptr, ptr %2, align 8, !tbaa !59
+  %i.jd = load ptr, ptr %i.jc, align 8, !tbaa !59
+  %6 = load <2 x ptr>, ptr %2, align 8
   %i.je = icmp sgt i32 %i.jb, 0
   %i.jf = getelementptr inbounds nuw i8, ptr %2, i64 64
   %i.jg = zext nneg i32 %i.jb to i64
@@ -438,14 +437,18 @@ bb.s:                                             ; preds = %write16_internal.ex
   br label %.preheader41.i
 
 .preheader41.i:                                   ; preds = %.preheader.i184, %.preheader41.lr.ph.i
-  %.sroa.12.0.i = phi ptr [ %8, %.preheader41.lr.ph.i ], [ %i.kz, %.preheader.i184 ] ; 3 uses
-  %.sroa.762.0.i = phi ptr [ %i.jd, %.preheader41.lr.ph.i ], [ %i.kw, %.preheader.i184 ] ; 3 uses
-  %.sroa.059.0.i = phi ptr [ %10, %.preheader41.lr.ph.i ], [ %i.kr, %.preheader.i184 ] ; 2 uses
+  %.sroa.762.0.i = phi ptr [ %i.jd, %.preheader41.lr.ph.i ], [ %i.kz, %.preheader.i184 ] ; 3 uses
+  %.sroa.059.0.i = phi <2 x ptr> [ %6, %.preheader41.lr.ph.i ], [ %.sroa.059.8.vec.insert.i, %.preheader.i184 ] ; 4 uses
   %.03552.i = phi i32 [ 0, %.preheader41.lr.ph.i ], [ %i.la, %.preheader.i184 ]
   %.03751.i = phi ptr [ %i.iv, %.preheader41.lr.ph.i ], [ %.3.lcssa.i, %.preheader.i184 ] ; 2 uses
   %i.jm = load i32, ptr %i.be, align 8, !tbaa !50
   %i.jn = icmp sgt i32 %i.jm, 0
-  br i1 %i.jn, label %.lr.ph.i185, label %.preheader40.i
+  br i1 %i.jn, label %.lr.ph.preheader.i185, label %.preheader40.i
+
+.lr.ph.preheader.i185:                            ; preds = %.preheader41.i
+  %.sroa.059.0.vec.extract.i = extractelement <2 x ptr> %.sroa.059.0.i, i64 0
+  %.sroa.059.8.vec.extract66.i = extractelement <2 x ptr> %.sroa.059.0.i, i64 1 ; 2 uses
+  br label %.lr.ph.i185
 
 .preheader40.i:                                   ; preds = %write16_internal.exit.i, %.preheader41.i
   %.138.lcssa.i = phi ptr [ %.03751.i, %.preheader41.i ], [ %i.kk, %write16_internal.exit.i ] ; 3 uses
@@ -457,29 +460,29 @@ bb.s:                                             ; preds = %write16_internal.ex
   %scevgep.i = getelementptr i8, ptr %i.jo, i64 2
   br label %.preheader.i184
 
-.lr.ph.i185:                                      ; preds = %.preheader41.i, %write16_internal.exit.i
-  %indvars.iv.i186 = phi i64 [ %indvars.iv.next.i189, %write16_internal.exit.i ], [ 0, %.preheader41.i ] ; 6 uses
-  %.13844.i = phi ptr [ %i.kk, %write16_internal.exit.i ], [ %.03751.i, %.preheader41.i ] ; 4 uses
+.lr.ph.i185:                                      ; preds = %write16_internal.exit.i, %.lr.ph.preheader.i185
+  %indvars.iv.i186 = phi i64 [ 0, %.lr.ph.preheader.i185 ], [ %indvars.iv.next.i189, %write16_internal.exit.i ] ; 6 uses
+  %.13844.i = phi ptr [ %.03751.i, %.lr.ph.preheader.i185 ], [ %i.kk, %write16_internal.exit.i ] ; 4 uses
   %i.jp = load i32, ptr %i.is, align 4, !tbaa !31
   %.not.i187 = icmp eq i32 %i.jp, 0               ; 2 uses
-  %i.jq = getelementptr inbounds nuw [2 x i8], ptr %.sroa.059.0.i, i64 %indvars.iv.i186
+  %i.jq = getelementptr inbounds nuw [2 x i8], ptr %.sroa.059.0.vec.extract.i, i64 %indvars.iv.i186
   %i.jr = load i16, ptr %i.jq, align 1, !tbaa !53 ; 2 uses
   br i1 %.not.i187, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %.lr.ph.i185
   %i.js = tail call i16 @llvm.bswap.i16(i16 %i.jr)
-  %i.jt = getelementptr inbounds nuw [2 x i8], ptr %.sroa.762.0.i, i64 %indvars.iv.i186
+  %i.jt = getelementptr inbounds nuw [2 x i8], ptr %.sroa.059.8.vec.extract66.i, i64 %indvars.iv.i186
   %i.ju = load i16, ptr %i.jt, align 1, !tbaa !53
   %i.jv = tail call i16 @llvm.bswap.i16(i16 %i.ju)
-  %i.jw = getelementptr inbounds nuw [2 x i8], ptr %.sroa.12.0.i, i64 %indvars.iv.i186
+  %i.jw = getelementptr inbounds nuw [2 x i8], ptr %.sroa.762.0.i, i64 %indvars.iv.i186
   %i.jx = load i16, ptr %i.jw, align 1, !tbaa !53
   %i.jy = tail call i16 @llvm.bswap.i16(i16 %i.jx)
   br label %write16_internal.exit.i
 
 bb.u:                                             ; preds = %.lr.ph.i185
-  %i.jz = getelementptr inbounds nuw [2 x i8], ptr %.sroa.762.0.i, i64 %indvars.iv.i186
+  %i.jz = getelementptr inbounds nuw [2 x i8], ptr %.sroa.059.8.vec.extract66.i, i64 %indvars.iv.i186
   %i.ka = load i16, ptr %i.jz, align 1, !tbaa !53
-  %i.kb = getelementptr inbounds nuw [2 x i8], ptr %.sroa.12.0.i, i64 %indvars.iv.i186
+  %i.kb = getelementptr inbounds nuw [2 x i8], ptr %.sroa.762.0.i, i64 %indvars.iv.i186
   %i.kc = load i16, ptr %i.kb, align 1, !tbaa !53
   br label %write16_internal.exit.i
 
@@ -516,16 +519,20 @@ write16_internal.exit.i:                          ; preds = %bb.u, %bb.t
   %.3.lcssa.i = phi ptr [ %.138.lcssa.i, %.preheader40.i ], [ %scevgep.i, %.lr.ph48.preheader.i ]
   %i.ko = load i32, ptr %i.jf, align 8, !tbaa !60
   %i.kp = sdiv i32 %i.ko, 2
+  %.sroa.059.0.vec.extract63.i = extractelement <2 x ptr> %.sroa.059.0.i, i64 0
   %i.kq = sext i32 %i.kp to i64
-  %i.kr = getelementptr inbounds [2 x i8], ptr %.sroa.059.0.i, i64 %i.kq
+  %i.kr = getelementptr inbounds [2 x i8], ptr %.sroa.059.0.vec.extract63.i, i64 %i.kq
+  %.sroa.059.0.vec.insert.i = insertelement <2 x ptr> poison, ptr %i.kr, i64 0
+  %.sroa.059.8.vec.extract68.i = extractelement <2 x ptr> %.sroa.059.0.i, i64 1
   %i.ks = load <2 x i32>, ptr %i.jl, align 4, !tbaa !60
   %i.kt = sdiv <2 x i32> %i.ks, splat (i32 2)     ; 2 uses
   %i.ku = extractelement <2 x i32> %i.kt, i64 0
   %i.kv = sext i32 %i.ku to i64
-  %i.kw = getelementptr inbounds [2 x i8], ptr %.sroa.762.0.i, i64 %i.kv
+  %i.kw = getelementptr inbounds [2 x i8], ptr %.sroa.059.8.vec.extract68.i, i64 %i.kv
+  %.sroa.059.8.vec.insert.i = insertelement <2 x ptr> %.sroa.059.0.vec.insert.i, ptr %i.kw, i64 1
   %i.kx = extractelement <2 x i32> %i.kt, i64 1
   %i.ky = sext i32 %i.kx to i64
-  %i.kz = getelementptr inbounds [2 x i8], ptr %.sroa.12.0.i, i64 %i.ky
+  %i.kz = getelementptr inbounds [2 x i8], ptr %.sroa.762.0.i, i64 %i.ky
   %i.la = add nuw nsw i32 %.03552.i, 1            ; 2 uses
   %i.lb = load i32, ptr %i.bj, align 4, !tbaa !49
   %i.lc = icmp slt i32 %i.la, %i.lb

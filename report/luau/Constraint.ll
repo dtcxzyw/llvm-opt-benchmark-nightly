@@ -202,7 +202,7 @@ _ZN4Luau3getINS_8FreeTypeEEEPKT_PKNS_4TypeE.exit: ; preds = %bb.b, %bb.b, %bb.b,
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_ZNK4Luau10Constraint20getMaybeMutatedTypesEv(ptr dead_on_unwind noalias nofree writable writeonly sret(%"struct.std::pair") align 8 captures(none) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(168) %1) local_unnamed_addr #7 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.Luau::TypeIds", align 8     ; 14 uses
+  %2 = alloca %"class.Luau::TypeIds", align 8     ; 15 uses
   %3 = alloca %"struct.Luau::OrderedSet", align 16 ; 13 uses
   %4 = alloca %"struct.Luau::ReferenceCountInitializer", align 8 ; 24 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
@@ -421,12 +421,13 @@ bb.ac:                                            ; preds = %bb.q
   store ptr %i.az, ptr %i.ax, align 8, !tbaa !191
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %2, i8 0, i64 24, i1 false), !tbaa !39
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %5 = load <2 x ptr>, ptr %i.a, align 8, !tbaa !113
-  store <2 x ptr> %5, ptr %i.ba, align 8, !tbaa !113
-  %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.bc = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 2 uses
-  %6 = load ptr, ptr %i.bc, align 8, !tbaa !132
-  store ptr %6, ptr %i.bb, align 8, !tbaa !132
+  %5 = load ptr, ptr %i.a, align 8, !tbaa !132
+  store ptr %5, ptr %i.ba, align 8, !tbaa !132
+  %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %i.bc = getelementptr inbounds nuw i8, ptr %2, i64 48
+  %6 = load <2 x ptr>, ptr %i.bc, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %2, i64 56
+  store <2 x ptr> %6, ptr %i.bb, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false), !tbaa !113
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.be = getelementptr inbounds nuw i8, ptr %2, i64 64
@@ -501,12 +502,12 @@ bb.af:                                            ; preds = %_ZN4Luau12DenseHash
 
 _ZN4Luau10OrderedSetIPKNS_11TypePackVarEED2Ev.exit: ; preds = %_ZN4Luau12DenseHashSetIPKNS_11TypePackVarENS_16DenseHashPointerESt8equal_toIS3_EED2Ev.exit.i, %bb.af
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
-  %i.ci = load ptr, ptr %i.a, align 8, !tbaa !136 ; 3 uses
+  %i.ci = load ptr, ptr %i.a, align 8, !tbaa !132 ; 3 uses
   %.not.i.i.i.i141 = icmp eq ptr %i.ci, null
   br i1 %.not.i.i.i.i141, label %_ZNSt6vectorIPKN4Luau4TypeESaIS3_EED2Ev.exit.i, label %bb.ag
 
 bb.ag:                                            ; preds = %_ZN4Luau10OrderedSetIPKNS_11TypePackVarEED2Ev.exit
-  %i.cj = load ptr, ptr %i.bc, align 8, !tbaa !132
+  %i.cj = load ptr, ptr %7, align 8, !tbaa !136
   %i.ck = ptrtoint ptr %i.cj to i64
   %i.cl = ptrtoint ptr %i.ci to i64
   %i.cm = sub i64 %i.ck, %i.cl
@@ -909,13 +910,13 @@ _ZNSt6vectorIPKN4Luau11TypePackVarESaIS3_EED2Ev.exit: ; preds = %_ZN4Luau12Dense
 define linkonce_odr dso_local void @_ZN4Luau7TypeIdsD2Ev(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %0) unnamed_addr #6 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !136  ; 3 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !132  ; 3 uses
   %.not.i.i.i = icmp eq ptr %i.b, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIPKN4Luau4TypeESaIS3_EED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !132
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !136
   %i.e = ptrtoint ptr %i.d to i64
   %i.f = ptrtoint ptr %i.b to i64
   %i.g = sub i64 %i.e, %i.f
@@ -1318,8 +1319,8 @@ _ZN4Luau14NameConstraintC2EOS0_.exit:             ; preds = %bb.b, %_ZNKSt7__cxx
   store <2 x ptr> %i.u, ptr %i.s, align 8, !tbaa !113
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !132
-  store ptr %i.x, ptr %i.v, align 8, !tbaa !132
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !136
+  store ptr %i.x, ptr %i.v, align 8, !tbaa !136
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.t, i8 0, i64 24, i1 false), !tbaa !113
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
@@ -1360,8 +1361,8 @@ bb.a:
   store <2 x ptr> %i.i, ptr %i.g, align 8, !tbaa !113
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %i.l = load ptr, ptr %i.k, align 8, !tbaa !132
-  store ptr %i.l, ptr %i.j, align 8, !tbaa !132
+  %i.l = load ptr, ptr %i.k, align 8, !tbaa !136
+  store ptr %i.l, ptr %i.j, align 8, !tbaa !136
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.h, i8 0, i64 24, i1 false), !tbaa !113
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
@@ -1498,8 +1499,8 @@ bb.a:
   store <2 x ptr> %i.a, ptr %0, align 8, !tbaa !113
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !132
-  store ptr %i.d, ptr %i.b, align 8, !tbaa !132
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !136
+  store ptr %i.d, ptr %i.b, align 8, !tbaa !136
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 24, i1 false), !tbaa !113
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -1563,8 +1564,8 @@ bb.a:
   store <2 x ptr> %i.c, ptr %i.a, align 8, !tbaa !113
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !132
-  store ptr %i.f, ptr %i.d, align 8, !tbaa !132
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !136
+  store ptr %i.f, ptr %i.d, align 8, !tbaa !136
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false), !tbaa !113
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
@@ -1967,11 +1968,11 @@ attributes #29 = { allocsize(0) }
 !129 = !{!"_ZTSSt8equal_toIPKN4Luau4TypeEE"}
 !130 = !{!"_ZTSN4Luau6detail14DenseHashTableIPKNS_4TypeESt4pairIS4_bES5_IKS4_bENS0_16ItemInterfaceMapIS4_bEENS_16DenseHashPointerESt8equal_toIS4_EEE", !128, i64 0, !35, i64 8, !35, i64 16, !112, i64 24, !45, i64 32, !129, i64 33}
 !131 = !{!130, !128, i64 0}
-!132 = !{!79, !78, i64 16}
+!132 = !{!79, !78, i64 0}
 !133 = !{!83, !83, i64 0}
 !134 = !{!47, !44, i64 0}
 !135 = !{ptr @_ZN4Luau18GenericTypeVisitorINS_12DenseHashSetIPvNS_16DenseHashPointerESt8equal_toIS2_EEEED2Ev}
-!136 = !{!79, !78, i64 0}
+!136 = !{!79, !78, i64 16}
 !137 = !{i64 0, i64 8, !114, i64 8, i64 8, !114}
 !138 = !{!23, !23, i64 0}
 !139 = !{!118, !118, i64 0}

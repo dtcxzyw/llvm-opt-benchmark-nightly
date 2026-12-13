@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %._crit_edge109, %bb
   %i.he = getelementptr inbounds nuw i8, ptr %1, i64 608
   store <2 x double> splat (double +qnan), ptr %i.he, align 8, !tbaa !48
   %i.hf = getelementptr inbounds nuw i8, ptr %1, i64 640
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.hf, i8 0, i64 64, i1 false), !tbaa !16
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.hf, i8 0, i64 64, i1 false)
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.a, %bb.v
@@ -250,7 +250,9 @@ bb.a:
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 608
   store <2 x double> splat (double +qnan), ptr %i.m, align 8, !tbaa !48
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 640
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.n, i8 0, i64 64, i1 false), !tbaa !16
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.n, i8 0, i64 48, i1 false), !tbaa !16
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 688
+  store <2 x i64> zeroinitializer, ptr %2, align 8
   ret void
 }
 
@@ -285,7 +287,7 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 608
   store <2 x double> splat (double +qnan), ptr %i.m, align 8, !tbaa !48
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 640
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.n, i8 0, i64 64, i1 false), !tbaa !16
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.n, i8 0, i64 64, i1 false)
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -688,9 +690,9 @@ bb.a:
   %i.f = load <2 x i64>, ptr %i.d, align 8, !tbaa !16
   store <2 x i64> %i.f, ptr %i.e, align 8, !tbaa !16
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 640
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 688
-  %3 = load <2 x i64>, ptr %i.g, align 8, !tbaa !16
-  store <2 x i64> %3, ptr %2, align 8, !tbaa !16
+  %2 = load <2 x i64>, ptr %i.g, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 688
+  store <2 x i64> %2, ptr %3, align 8
   ret void
 }
 

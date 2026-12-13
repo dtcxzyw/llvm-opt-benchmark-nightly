@@ -204,8 +204,8 @@ bb.b:                                             ; preds = %bb.a
 
 _ZNSt6vectorISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEESaIS7_EED2Ev.exit: ; preds = %bb.b
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.d = load <2 x ptr>, ptr %3, align 16, !tbaa !332
-  store <2 x ptr> %i.d, ptr %0, align 8, !tbaa !332
+  %i.d = load <2 x ptr>, ptr %3, align 16
+  store <2 x ptr> %i.d, ptr %0, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.f = load ptr, ptr %i.e, align 16, !tbaa !334
   store ptr %i.f, ptr %i.c, align 8, !tbaa !334
@@ -608,7 +608,7 @@ _ZNSt3mapIN4cvc58internal12NodeTemplateILb1EEENS1_6theory11quantifiers10MQuantIn
 ; Function Attrs: mustprogress uwtable
 define hidden noundef zeroext i1 @_ZN4cvc58internal6theory11quantifiers8MbqiEnum22constructInstantiationERKNS0_12NodeTemplateILb1EEES7_RKSt6vectorIS5_SaIS5_EERSA_RKSt3mapIS5_S5_St4lessIS5_ESaISt4pairIS6_S5_EEERS8_ISH_IS5_NS1_11InferenceIdEESaISO_EE(ptr noundef nonnull align 8 dereferenceable(480) %0, ptr noundef nonnull align 8 dereferenceable(8) %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %2, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %3, ptr noundef nonnull align 8 dereferenceable(24) %4, ptr noundef nonnull align 8 dereferenceable(48) %5, ptr noundef nonnull align 8 dereferenceable(24) %6) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 .critedge297:
-  %7 = alloca %"class.std::vector.509", align 8   ; 6 uses
+  %7 = alloca %"class.std::vector.509", align 16  ; 6 uses
   %8 = alloca %"class.std::tuple.668", align 8    ; 4 uses
   %9 = alloca %"class.std::tuple.651", align 1    ; 3 uses
   %10 = alloca %"struct.cvc5::internal::theory::SubsolverSetupInfo", align 8 ; 8 uses
@@ -645,7 +645,7 @@ define hidden noundef zeroext i1 @_ZN4cvc58internal6theory11quantifiers8MbqiEnum
   %41 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %42 = alloca %"class.cvc5::internal::NodeTemplate", align 8 ; 7 uses
   %43 = alloca %"class.cvc5::internal::NodeTemplate", align 8 ; 5 uses
-  %44 = alloca %"class.std::vector.509", align 8  ; 10 uses
+  %44 = alloca %"class.std::vector.509", align 16 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #18
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !356, !nonnull !211, !align !212
@@ -1048,10 +1048,10 @@ bb.cp:                                            ; preds = %bb.co
 
 _ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit850.lr.ph: ; preds = %.loopexit
   %i.lk = getelementptr inbounds nuw i8, ptr %.sroa.011.0.i11.i, i64 48
-  %i.ll = getelementptr inbounds nuw i8, ptr %44, i64 8 ; 2 uses
-  %i.lm = getelementptr inbounds nuw i8, ptr %44, i64 16
-  %i.ln = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
-  %i.lo = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.ll = getelementptr inbounds nuw i8, ptr %44, i64 16 ; 2 uses
+  %i.lm = getelementptr inbounds nuw i8, ptr %7, i64 16
+  %i.ln = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.lo = getelementptr inbounds nuw i8, ptr %44, i64 8
   br label %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit850
 
 bb.cq:                                            ; preds = %bb.by
@@ -1454,7 +1454,7 @@ _ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit850: ; preds = %_ZN4cvc58internal
   call void @llvm.lifetime.start.p0(ptr nonnull %44) #18
   %i.ahm = load ptr, ptr %4, align 8, !tbaa !269
   call void @llvm.experimental.noalias.scope.decl(metadata !550)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %44, i8 0, i64 24, i1 false), !tbaa !332, !alias.scope !550
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %44, i8 0, i64 24, i1 false), !tbaa !332, !alias.scope !550
   %i.ahn = getelementptr inbounds nuw i8, ptr %i.ahl, i64 8
   %i.aho = load ptr, ptr %i.ahn, align 8, !tbaa !307, !noalias !550 ; 2 uses
   %.not.i851 = icmp eq ptr %i.aho, null
@@ -1467,12 +1467,16 @@ bb.kg:                                            ; preds = %_ZN4cvc58internal11
           to label %_ZNSt6vectorISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEESaIS7_EED2Ev.exit.i unwind label %bb.kh, !noalias !550
 
 _ZNSt6vectorISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEESaIS7_EED2Ev.exit.i: ; preds = %bb.kg
-  %i.ahq = load ptr, ptr %7, align 8, !tbaa !340, !noalias !550 ; 2 uses
-  store ptr %i.ahq, ptr %44, align 8, !tbaa !340, !alias.scope !550
-  %45 = load <2 x ptr>, ptr %i.ln, align 8, !tbaa !332, !noalias !550
-  %46 = load ptr, ptr %i.ln, align 8, !tbaa !337, !noalias !550
-  store <2 x ptr> %45, ptr %i.ll, align 8, !tbaa !332, !alias.scope !550
+  %45 = load <2 x ptr>, ptr %7, align 16, !noalias !550 ; 2 uses
+  store <2 x ptr> %45, ptr %44, align 16, !alias.scope !550
+  %i.ahq = load ptr, ptr %i.lm, align 16, !tbaa !334, !noalias !550
+  store ptr %i.ahq, ptr %i.ll, align 16, !tbaa !334, !alias.scope !550
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #18, !noalias !550
+  %46 = ptrtoint <2 x ptr> %45 to <2 x i64>       ; 2 uses
+  %47 = extractelement <2 x i64> %46, i64 0
+  %48 = inttoptr i64 %47 to ptr
+  %49 = extractelement <2 x i64> %46, i64 1
+  %50 = inttoptr i64 %49 to ptr
   br label %_ZN4cvc58internal6theory11quantifiers8MVarInfo19getEnumeratedLemmasERKNS0_12NodeTemplateILb1EEE.exit
 
 bb.kh:                                            ; preds = %bb.kg
@@ -1482,9 +1486,9 @@ bb.kh:                                            ; preds = %bb.kg
   br label %.body852
 
 _ZN4cvc58internal6theory11quantifiers8MVarInfo19getEnumeratedLemmasERKNS0_12NodeTemplateILb1EEE.exit: ; preds = %_ZNSt6vectorISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEESaIS7_EED2Ev.exit.i, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit850
-  %i.ahs = phi ptr [ %46, %_ZNSt6vectorISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEESaIS7_EED2Ev.exit.i ], [ null, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit850 ]
-  %i.aht = phi ptr [ %i.ahq, %_ZNSt6vectorISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEESaIS7_EED2Ev.exit.i ], [ null, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit850 ]
-  %i.ahu = load ptr, ptr %i.lo, align 8, !tbaa !332
+  %i.ahs = phi ptr [ %50, %_ZNSt6vectorISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEESaIS7_EED2Ev.exit.i ], [ null, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit850 ]
+  %i.aht = phi ptr [ %48, %_ZNSt6vectorISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEESaIS7_EED2Ev.exit.i ], [ null, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit850 ]
+  %i.ahu = load ptr, ptr %i.ln, align 8, !tbaa !332
   %i.ahv = load ptr, ptr %6, align 8, !tbaa !332  ; 2 uses
   %i.ahw = ptrtoint ptr %i.ahu to i64
   %i.ahx = ptrtoint ptr %i.ahv to i64
@@ -1494,8 +1498,8 @@ _ZN4cvc58internal6theory11quantifiers8MVarInfo19getEnumeratedLemmasERKNS0_12Node
           to label %bb.ki unwind label %bb.kn
 
 bb.ki:                                            ; preds = %_ZN4cvc58internal6theory11quantifiers8MVarInfo19getEnumeratedLemmasERKNS0_12NodeTemplateILb1EEE.exit
-  %i.aia = load ptr, ptr %44, align 8, !tbaa !340 ; 3 uses
-  %i.aib = load ptr, ptr %i.ll, align 8, !tbaa !337 ; 2 uses
+  %i.aia = load ptr, ptr %44, align 16, !tbaa !340 ; 3 uses
+  %i.aib = load ptr, ptr %i.lo, align 8, !tbaa !337 ; 2 uses
   %.not4.i.i.i = icmp eq ptr %i.aia, %i.aib
   br i1 %.not4.i.i.i, label %_ZSt8_DestroyIPSt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEES7_EvT_S9_RSaIT0_E.exit.i, label %.lr.ph.i.i.i
 
@@ -1533,7 +1537,7 @@ _ZSt8_DestroyISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11Inference
   br i1 %.not.i.i.i, label %_ZSt8_DestroyIPSt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEES7_EvT_S9_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !5
 
 _ZSt8_DestroyIPSt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEES7_EvT_S9_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEEEvPT_.exit.i.i.i
-  %.pr.i = load ptr, ptr %44, align 8, !tbaa !340
+  %.pr.i = load ptr, ptr %44, align 16, !tbaa !340
   br label %_ZSt8_DestroyIPSt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEES7_EvT_S9_RSaIT0_E.exit.i
 
 _ZSt8_DestroyIPSt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEES7_EvT_S9_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPSt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEES7_EvT_S9_RSaIT0_E.exitthread-pre-split.i, %bb.ki
@@ -1542,7 +1546,7 @@ _ZSt8_DestroyIPSt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11Inferenc
   br i1 %.not.i.i1.i, label %_ZNSt6vectorISt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEESaIS7_EED2Ev.exit, label %bb.km
 
 bb.km:                                            ; preds = %_ZSt8_DestroyIPSt4pairIN4cvc58internal12NodeTemplateILb1EEENS2_6theory11InferenceIdEES7_EvT_S9_RSaIT0_E.exit.i
-  %i.aio = load ptr, ptr %i.lm, align 8, !tbaa !334
+  %i.aio = load ptr, ptr %i.ll, align 16, !tbaa !334
   %i.aip = ptrtoint ptr %i.aio to i64
   %i.aiq = ptrtoint ptr %i.ain to i64
   %i.air = sub i64 %i.aip, %i.aiq

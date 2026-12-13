@@ -204,12 +204,14 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   %.sroa.038.0.copyload39 = load <4 x i32>, ptr %i.c, align 1
   %.sroa.841.0..sroa_idx42 = getelementptr inbounds nuw i8, ptr %i.b, i64 24
-  %.sroa.841.0.copyload43 = load i64, ptr %.sroa.841.0..sroa_idx42, align 1
-  %.sroa.13.0..sroa_idx47 = getelementptr inbounds nuw i8, ptr %i.b, i64 32
+  %.sroa.841.0.copyload43 = load <2 x i64>, ptr %.sroa.841.0..sroa_idx42, align 1 ; 2 uses
+  %.sroa.13.0..sroa_idx47 = getelementptr inbounds nuw i8, ptr %i.b, i64 40
   %.sroa.13.0.copyload48 = load <2 x i64>, ptr %.sroa.13.0..sroa_idx47, align 1
-  %.sroa.14.0..sroa_idx51 = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  %.sroa.14.0.copyload52 = load <2 x i64>, ptr %.sroa.14.0..sroa_idx51, align 1
-  %i.d = and i64 %.sroa.841.0.copyload43, -6
+  %.sroa.14.0..sroa_idx51 = getelementptr inbounds nuw i8, ptr %i.b, i64 56
+  %.sroa.16.0.copyload52 = load i64, ptr %.sroa.14.0..sroa_idx51, align 1
+  %.sroa.841.0.vec.extract69 = extractelement <2 x i64> %.sroa.841.0.copyload43, i64 0
+  %i.d = and i64 %.sroa.841.0.vec.extract69, -6
+  %.sroa.841.0.vec.insert71 = insertelement <2 x i64> %.sroa.841.0.copyload43, i64 %i.d, i64 0
   br label %.critedge
 
 bb.b:                                             ; preds = %bb.a
@@ -222,32 +224,37 @@ bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   %.sroa.038.0.copyload = load <4 x i32>, ptr %i.g, align 8
   %.sroa.841.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
-  %.sroa.841.0.copyload = load i64, ptr %.sroa.841.0..sroa_idx, align 8 ; 2 uses
-  %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 32
+  %.sroa.841.0.copyload = load <2 x i64>, ptr %.sroa.841.0..sroa_idx, align 8 ; 2 uses
+  %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 40
   %.sroa.13.0.copyload = load <2 x i64>, ptr %.sroa.13.0..sroa_idx, align 8
-  %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  %.sroa.14.0.copyload = load <2 x i64>, ptr %.sroa.14.0..sroa_idx, align 8
-  %i.h = and i64 %.sroa.841.0.copyload, -6
-  %i.i = or disjoint i64 %i.h, 1                  ; 2 uses
+  %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 56
+  %.sroa.16.0.copyload = load i64, ptr %.sroa.14.0..sroa_idx, align 8
+  %.sroa.841.0.vec.extract = extractelement <2 x i64> %.sroa.841.0.copyload, i64 0 ; 2 uses
+  %i.h = and i64 %.sroa.841.0.vec.extract, -6
+  %i.i = or disjoint i64 %i.h, 1
+  %.sroa.841.0.vec.insert67 = insertelement <2 x i64> %.sroa.841.0.copyload, i64 %i.i, i64 0 ; 3 uses
   %.not.i = icmp eq ptr %2, null
   br i1 %.not.i, label %qed_fmt_is_raw.exit.thread, label %qed_fmt_is_raw.exit
 
 qed_fmt_is_raw.exit:                              ; preds = %bb.c
   %i.j = tail call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(1) %2, ptr noundef nonnull dereferenceable(4) @.str.30) #20
   %i.k = icmp eq i32 %i.j, 0
-  %3 = or i64 %.sroa.841.0.copyload, 5
-  %spec.select = select i1 %i.k, i64 %3, i64 %i.i
+  br i1 %i.k, label %3, label %qed_fmt_is_raw.exit.thread
+
+3:                                                ; preds = %qed_fmt_is_raw.exit
+  %4 = or i64 %.sroa.841.0.vec.extract, 5
+  %.sroa.841.0.vec.insert = insertelement <2 x i64> %.sroa.841.0.vec.insert67, i64 %4, i64 0
   br label %qed_fmt_is_raw.exit.thread
 
-qed_fmt_is_raw.exit.thread:                       ; preds = %qed_fmt_is_raw.exit, %bb.c
-  %4 = phi i64 [ %i.i, %bb.c ], [ %spec.select, %qed_fmt_is_raw.exit ]
+qed_fmt_is_raw.exit.thread:                       ; preds = %bb.c, %3, %qed_fmt_is_raw.exit
+  %.sroa.841.0 = phi <2 x i64> [ %.sroa.841.0.vec.insert67, %bb.c ], [ %.sroa.841.0.vec.insert, %3 ], [ %.sroa.841.0.vec.insert67, %qed_fmt_is_raw.exit ]
   %i.l = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #20
   br label %.critedge
 
 .critedge:                                        ; preds = %.thread, %qed_fmt_is_raw.exit.thread
-  %.sroa.14.0 = phi <2 x i64> [ %.sroa.14.0.copyload52, %.thread ], [ %.sroa.14.0.copyload, %qed_fmt_is_raw.exit.thread ] ; 2 uses
-  %.sroa.13.0 = phi <2 x i64> [ %.sroa.13.0.copyload48, %.thread ], [ %.sroa.13.0.copyload, %qed_fmt_is_raw.exit.thread ] ; 2 uses
-  %.sroa.841.1 = phi i64 [ %i.d, %.thread ], [ %4, %qed_fmt_is_raw.exit.thread ] ; 2 uses
+  %.sroa.14.0 = phi <2 x i64> [ %.sroa.841.0.vec.insert71, %.thread ], [ %.sroa.841.0, %qed_fmt_is_raw.exit.thread ] ; 2 uses
+  %.sroa.16.0 = phi i64 [ %.sroa.16.0.copyload52, %.thread ], [ %.sroa.16.0.copyload, %qed_fmt_is_raw.exit.thread ] ; 2 uses
+  %.sroa.15.0 = phi <2 x i64> [ %.sroa.13.0.copyload48, %.thread ], [ %.sroa.13.0.copyload, %qed_fmt_is_raw.exit.thread ] ; 2 uses
   %.sroa.038.0 = phi <4 x i32> [ %.sroa.038.0.copyload39, %.thread ], [ %.sroa.038.0.copyload, %qed_fmt_is_raw.exit.thread ] ; 4 uses
   %i.m = phi ptr [ %i.c, %.thread ], [ %i.g, %qed_fmt_is_raw.exit.thread ]
   %.0 = phi i64 [ 0, %.thread ], [ %i.l, %qed_fmt_is_raw.exit.thread ] ; 3 uses
@@ -264,11 +271,11 @@ bb.d:                                             ; preds = %.critedge
   %i.s = tail call noalias ptr @g_malloc(i64 noundef %i.o) #21 ; 9 uses
   store <4 x i32> %.sroa.038.0, ptr %i.s, align 1
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 16
-  store i64 %.sroa.841.1, ptr %.sroa.4.0..sroa_idx, align 1
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 24
-  store <2 x i64> %.sroa.13.0, ptr %.sroa.5.0..sroa_idx, align 1
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 40
-  store <2 x i64> %.sroa.14.0, ptr %.sroa.6.0..sroa_idx, align 1
+  store <2 x i64> %.sroa.14.0, ptr %.sroa.4.0..sroa_idx, align 1
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 32
+  store <2 x i64> %.sroa.15.0, ptr %.sroa.5.0..sroa_idx, align 1
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 48
+  store i64 %.sroa.16.0, ptr %.sroa.6.0..sroa_idx, align 1
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 56
   store i32 64, ptr %.sroa.7.0..sroa_idx, align 1
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 60
@@ -292,11 +299,11 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 bb.g:                                             ; preds = %bb.f
   store <4 x i32> %.sroa.038.0, ptr %i.m, align 1
   %.sroa.841.0..sroa_idx44 = getelementptr inbounds nuw i8, ptr %i.b, i64 24
-  store i64 %.sroa.841.1, ptr %.sroa.841.0..sroa_idx44, align 1
-  %.sroa.13.0..sroa_idx49 = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  store <2 x i64> %.sroa.13.0, ptr %.sroa.13.0..sroa_idx49, align 1
-  %.sroa.14.0..sroa_idx53 = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  store <2 x i64> %.sroa.14.0, ptr %.sroa.14.0..sroa_idx53, align 1
+  store <2 x i64> %.sroa.14.0, ptr %.sroa.841.0..sroa_idx44, align 1
+  %.sroa.13.0..sroa_idx49 = getelementptr inbounds nuw i8, ptr %i.b, i64 40
+  store <2 x i64> %.sroa.15.0, ptr %.sroa.13.0..sroa_idx49, align 1
+  %.sroa.14.0..sroa_idx53 = getelementptr inbounds nuw i8, ptr %i.b, i64 56
+  store i64 %.sroa.16.0, ptr %.sroa.14.0..sroa_idx53, align 1
   %.sroa.15.0..sroa_idx57 = getelementptr inbounds nuw i8, ptr %i.b, i64 64
   store i32 64, ptr %.sroa.15.0..sroa_idx57, align 1
   %.sroa.16.0..sroa_idx61 = getelementptr inbounds nuw i8, ptr %i.b, i64 68

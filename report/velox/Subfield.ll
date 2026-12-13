@@ -205,7 +205,7 @@ bb.a:
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %i.a = alloca i32, align 4                      ; 5 uses
   %i.b = alloca i32, align 4                      ; 5 uses
-  %10 = alloca %"class.std::vector", align 8      ; 12 uses
+  %10 = alloca %"class.std::vector", align 16     ; 14 uses
   %11 = alloca %"class.std::unique_ptr", align 8  ; 9 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !153
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #29
@@ -409,9 +409,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit25: ; preds = %bb.
 
 _ZNKSt6vectorISt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS5_EESaIS8_EE12_M_check_lenEmPKc.exit.i: ; preds = %bb.r
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #29
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %10, i8 0, i64 24, i1 false), !tbaa !153
-  %i.bc = getelementptr inbounds nuw i8, ptr %10, i64 8 ; 5 uses
-  %i.bd = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 5 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %10, i8 0, i64 24, i1 false), !tbaa !153
+  %i.bc = getelementptr inbounds nuw i8, ptr %10, i64 8 ; 6 uses
+  %i.bd = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 6 uses
   %i.be = invoke noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #32
           to label %_ZNSt6vectorISt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS5_EESaIS8_EE11_S_relocateEPS8_SB_SB_RS9_.exit.i unwind label %.loopexit.split-lp ; 4 uses
 
@@ -420,14 +420,14 @@ _ZNSt6vectorISt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14de
   store i64 %i.bf, ptr %i.be, align 8, !tbaa !164
   store ptr null, ptr %8, align 8, !tbaa !164
   %i.bg = getelementptr inbounds nuw i8, ptr %i.be, i64 8 ; 4 uses
-  store ptr %i.be, ptr %10, align 8, !tbaa !168
+  store ptr %i.be, ptr %10, align 16, !tbaa !168
   store ptr %i.bg, ptr %i.bc, align 8, !tbaa !169
-  store ptr %i.bg, ptr %i.bd, align 8, !tbaa !170
+  store ptr %i.bg, ptr %i.bd, align 16, !tbaa !170
   br label %bb.y
 
 bb.y:                                             ; preds = %_ZNSt6vectorISt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS5_EESaIS8_EE11_S_relocateEPS8_SB_SB_RS9_.exit.i, %_ZNSt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS4_EED2Ev.exit
   %i.bh = phi ptr [ %i.be, %_ZNSt6vectorISt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS5_EESaIS8_EE11_S_relocateEPS8_SB_SB_RS9_.exit.i ], [ %i.dj, %_ZNSt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS4_EED2Ev.exit ] ; 17 uses
-  %i.bi = phi ptr [ %i.bg, %_ZNSt6vectorISt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS5_EESaIS8_EE11_S_relocateEPS8_SB_SB_RS9_.exit.i ], [ %i.dk, %_ZNSt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS4_EED2Ev.exit ] ; 10 uses
+  %i.bi = phi ptr [ %i.bg, %_ZNSt6vectorISt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS5_EESaIS8_EE11_S_relocateEPS8_SB_SB_RS9_.exit.i ], [ %i.dk, %_ZNSt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS4_EED2Ev.exit ] ; 11 uses
   %i.bj = phi ptr [ %i.bg, %_ZNSt6vectorISt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS5_EESaIS8_EE11_S_relocateEPS8_SB_SB_RS9_.exit.i ], [ %i.dl, %_ZNSt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS4_EED2Ev.exit ] ; 8 uses
   %i.bk = invoke noundef zeroext i1 @_ZN8facebook5velox6common9Tokenizer7hasNextEv(ptr noundef nonnull align 8 dereferenceable(72) %5)
           to label %bb.z unwind label %.loopexit
@@ -459,8 +459,8 @@ bb.ac:                                            ; preds = %bb.ab
 
 bb.ad:                                            ; preds = %bb.ac
   store ptr %i.bj, ptr %i.bc, align 8
-  store ptr %i.bi, ptr %i.bd, align 8
-  store ptr %i.bh, ptr %10, align 8
+  store ptr %i.bi, ptr %i.bd, align 16
+  store ptr %i.bh, ptr %10, align 16
   invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.36) #30
           to label %.noexc63 unwind label %.loopexit.split-lp72
 
@@ -628,8 +628,8 @@ _ZNSt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_dele
   %lpad.loopexit = landingpad { ptr, i32 }
           cleanup
   store ptr %i.bj, ptr %i.bc, align 8
-  store ptr %i.bi, ptr %i.bd, align 8
-  store ptr %i.bh, ptr %10, align 8
+  store ptr %i.bi, ptr %i.bd, align 16
+  store ptr %i.bh, ptr %10, align 16
   br label %bb.ao
 
 .loopexit.split-lp:                               ; preds = %_ZNKSt6vectorISt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS5_EESaIS8_EE12_M_check_lenEmPKc.exit.i
@@ -641,16 +641,16 @@ bb.ae:                                            ; preds = %bb.aa
   %i.dm = landingpad { ptr, i32 }
           cleanup
   store ptr %i.bj, ptr %i.bc, align 8
-  store ptr %i.bi, ptr %i.bd, align 8
-  store ptr %i.bh, ptr %10, align 8
+  store ptr %i.bi, ptr %i.bd, align 16
+  store ptr %i.bh, ptr %10, align 16
   br label %_ZNSt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS4_EED2Ev.exit32
 
 .loopexit71:                                      ; preds = %_ZNKSt6vectorISt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS5_EESaIS8_EE12_M_check_lenEmPKc.exit.i46
   %lpad.loopexit73 = landingpad { ptr, i32 }
           cleanup
   store ptr %i.bj, ptr %i.bc, align 8
-  store ptr %i.bi, ptr %i.bd, align 8
-  store ptr %i.bh, ptr %10, align 8
+  store ptr %i.bi, ptr %i.bd, align 16
+  store ptr %i.bh, ptr %10, align 16
   br label %bb.af
 
 .loopexit.split-lp72:                             ; preds = %bb.ad
@@ -677,13 +677,16 @@ _ZNSt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_dele
   br label %bb.ao
 
 bb.ag:                                            ; preds = %bb.z
+  store ptr %i.bj, ptr %i.bc, align 8
+  store ptr %i.bi, ptr %i.bd, align 16
+  store ptr %i.bh, ptr %10, align 16
   %i.dr = load ptr, ptr %0, align 8, !tbaa !168   ; 5 uses
-  %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.dt = load ptr, ptr %i.ds, align 8, !tbaa !169 ; 2 uses
   %i.du = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.dv = load ptr, ptr %i.du, align 8, !tbaa !170
-  store ptr %i.bh, ptr %0, align 8, !tbaa !168
-  store ptr %i.bj, ptr %i.ds, align 8, !tbaa !169
+  %12 = load <2 x ptr>, ptr %10, align 16
+  store <2 x ptr> %12, ptr %0, align 8
   store ptr %i.bi, ptr %i.du, align 8, !tbaa !170
   %.not4.i.i.i.i.i = icmp eq ptr %i.dr, %i.dt
   br i1 %.not4.i.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIN8facebook5velox6common8Subfield11PathElementESt14default_deleteIS5_EES8_EvT_SA_RSaIT0_E.exit.i.i.i, label %.lr.ph.i.i.i.i.i

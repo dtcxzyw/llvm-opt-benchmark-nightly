@@ -204,11 +204,12 @@ bb.ds:                                            ; preds = %bb.dr, %bb.dq
   store ptr %5, ptr %35, align 8, !tbaa !45, !alias.scope !223
   %i.ly = getelementptr inbounds nuw i8, ptr %35, i64 40 ; 2 uses
   store ptr %i.lt, ptr %i.ly, align 8, !tbaa !54, !alias.scope !223
-  %i.lz = getelementptr inbounds nuw i8, ptr %35, i64 48
+  %i.lz = getelementptr inbounds nuw i8, ptr %35, i64 48 ; 3 uses
   store ptr null, ptr %i.lz, align 8, !tbaa !75, !alias.scope !223
-  %i.ma = getelementptr inbounds nuw i8, ptr %35, i64 56 ; 2 uses
+  %i.ma = getelementptr inbounds nuw i8, ptr %35, i64 56
   store ptr @_ZN4entt8meta_any12basic_vtableITkNS_17cvref_unqualifiedEN10MetaHandle5clazzEEEvNS_8internal11meta_traitsERKS0_Pv, ptr %i.ma, align 8, !tbaa !56, !alias.scope !223
   call void @llvm.lifetime.start.p0(ptr nonnull %36) #24
+  call void @llvm.experimental.noalias.scope.decl(metadata !224)
   %i.mb = getelementptr inbounds nuw i8, ptr %36, i64 16 ; 3 uses
   store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEN10MetaHandle5clazzEEEPKvNS_8internal11any_requestERKS1_S6_, ptr %i.mb, align 8, !tbaa !43, !alias.scope !224
   %i.mc = getelementptr inbounds nuw i8, ptr %36, i64 24 ; 2 uses
@@ -221,9 +222,8 @@ bb.ds:                                            ; preds = %bb.dr, %bb.dq
   %i.mf = getelementptr inbounds nuw i8, ptr %36, i64 40 ; 2 uses
   store ptr %i.lt, ptr %i.mf, align 8, !tbaa !54, !alias.scope !224
   %i.mg = getelementptr inbounds nuw i8, ptr %36, i64 48 ; 2 uses
-  store ptr null, ptr %i.mg, align 8, !tbaa !75, !alias.scope !224
-  %51 = getelementptr inbounds nuw i8, ptr %36, i64 56 ; 3 uses
-  store ptr @_ZN4entt8meta_any12basic_vtableITkNS_17cvref_unqualifiedEN10MetaHandle5clazzEEEvNS_8internal11meta_traitsERKS0_Pv, ptr %51, align 8, !tbaa !56, !alias.scope !224
+  %51 = load <2 x ptr>, ptr %i.lz, align 8, !noalias !224
+  store <2 x ptr> %51, ptr %i.mg, align 8, !alias.scope !224
   %i.mh = load ptr, ptr %i.d, align 8, !tbaa !51  ; 2 uses
   %.not.i.i.i.i306 = icmp eq ptr %i.mh, null
   br i1 %.not.i.i.i.i306, label %_ZN4entt9basic_anyILm16ELm8EE24invoke_deleter_if_existsEv.exit.i.i.i307.thread, label %bb.dt
@@ -273,8 +273,9 @@ _ZN4entt11meta_handleaSEOS0_.exit308:             ; preds = %._ZN4entt11meta_han
   %i.ms = load <2 x ptr>, ptr %i.mf, align 8, !tbaa !55
   store ptr null, ptr %i.mg, align 8, !tbaa !76
   store <2 x ptr> %i.ms, ptr %i.p, align 8, !tbaa !55
-  %i.mt = load ptr, ptr %51, align 8, !tbaa !55
-  store ptr null, ptr %51, align 8, !tbaa !55
+  %52 = getelementptr inbounds nuw i8, ptr %36, i64 56 ; 2 uses
+  %i.mt = load ptr, ptr %52, align 8, !tbaa !55
+  store ptr null, ptr %52, align 8, !tbaa !55
   store ptr %i.mt, ptr %i.bn, align 8, !tbaa !56
   %.not.i.i.i.i309 = icmp eq ptr %i.mp, null
   br i1 %.not.i.i.i.i309, label %bb.dy, label %bb.dw
@@ -309,13 +310,12 @@ bb.dy:                                            ; preds = %bb.dw, %_ZN4entt11m
   %i.nf = getelementptr inbounds nuw i8, ptr %37, i64 36 ; 3 uses
   store i8 4, ptr %i.nf, align 4, !tbaa !74, !alias.scope !225
   store ptr %i.mz, ptr %37, align 8, !tbaa !45, !alias.scope !225
-  %52 = getelementptr inbounds nuw i8, ptr %37, i64 40 ; 2 uses
-  %i.ng = getelementptr inbounds nuw i8, ptr %37, i64 48 ; 2 uses
-  %53 = load <2 x ptr>, ptr %i.ly, align 8, !tbaa !55, !noalias !225
-  store <2 x ptr> %53, ptr %52, align 8, !tbaa !55, !alias.scope !225
-  %i.nh = getelementptr inbounds nuw i8, ptr %37, i64 56 ; 3 uses
-  %54 = load ptr, ptr %i.ma, align 8, !tbaa !56, !noalias !225
-  store ptr %54, ptr %i.nh, align 8, !tbaa !56, !alias.scope !225
+  %i.ng = getelementptr inbounds nuw i8, ptr %37, i64 40 ; 2 uses
+  %53 = load ptr, ptr %i.ly, align 8, !tbaa !54, !noalias !225
+  store ptr %53, ptr %i.ng, align 8, !tbaa !54, !alias.scope !225
+  %i.nh = getelementptr inbounds nuw i8, ptr %37, i64 48 ; 3 uses
+  %54 = load <2 x ptr>, ptr %i.lz, align 8, !noalias !225
+  store <2 x ptr> %54, ptr %i.nh, align 8, !alias.scope !225
   %i.ni = load ptr, ptr %i.s, align 8, !tbaa !51  ; 2 uses
   %.not.i.i.i.i312 = icmp eq ptr %i.ni, null
   br i1 %.not.i.i.i.i312, label %_ZN4entt9basic_anyILm16ELm8EE24invoke_deleter_if_existsEv.exit.i.i.i313.thread, label %bb.dz
@@ -362,13 +362,14 @@ _ZN4entt11meta_handleaSEOS0_.exit314:             ; preds = %._ZN4entt11meta_han
   %i.ns = load i32, ptr %i.ne, align 8, !tbaa !44
   store i32 %i.ns, ptr %i.t, align 8, !tbaa !44
   store i8 %i.np, ptr %i.u, align 4, !tbaa !74
-  %i.nt = load ptr, ptr %52, align 8, !tbaa !54
+  %i.nt = load ptr, ptr %i.ng, align 8, !tbaa !54
   store ptr %i.nt, ptr %i.bp, align 8, !tbaa !54
-  %i.nu = load ptr, ptr %i.ng, align 8, !tbaa !76
-  store ptr null, ptr %i.ng, align 8, !tbaa !76
+  %i.nu = load ptr, ptr %i.nh, align 8, !tbaa !76
+  store ptr null, ptr %i.nh, align 8, !tbaa !76
   store ptr %i.nu, ptr %i.bo, align 8, !tbaa !75
-  %i.nv = load ptr, ptr %i.nh, align 8, !tbaa !55
-  store ptr null, ptr %i.nh, align 8, !tbaa !55
+  %55 = getelementptr inbounds nuw i8, ptr %37, i64 56 ; 2 uses
+  %i.nv = load ptr, ptr %55, align 8, !tbaa !55
+  store ptr null, ptr %55, align 8, !tbaa !55
   store ptr %i.nv, ptr %i.bq, align 8, !tbaa !56
   %.not.i.i.i.i315 = icmp eq ptr %i.nq, null
   br i1 %.not.i.i.i.i315, label %_ZN4entt11meta_handleD2Ev.exit316, label %bb.ec
@@ -771,7 +772,7 @@ define hidden void @_ZN23MetaHandle_MetaAny_Test8TestBodyEv(ptr nofree nonnull r
 bb.a:
   %1 = alloca %"class.entt::meta_any", align 8    ; 16 uses
   %2 = alloca %"class.entt::meta_handle", align 8 ; 18 uses
-  %3 = alloca %"class.entt::meta_handle", align 8 ; 23 uses
+  %3 = alloca %"class.entt::meta_handle", align 8 ; 24 uses
   %4 = alloca %"class.testing::AssertionResult", align 8 ; 9 uses
   %5 = alloca %"class.testing::Message", align 8  ; 7 uses
   %6 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -823,11 +824,12 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   store i32 2, ptr %1, align 8, !tbaa !78
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 40
   store ptr %i.m, ptr %i.r, align 8, !tbaa !54
-  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   store ptr null, ptr %i.s, align 8, !tbaa !75
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 56
   store ptr @_ZN4entt8meta_any12basic_vtableITkNS_17cvref_unqualifiedEiEEvNS_8internal11meta_traitsERKS0_Pv, ptr %i.t, align 8, !tbaa !56
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #24
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !252)
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 16
   store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEiEEPKvNS_8internal11any_requestERKS1_S4_, ptr %i.u, align 8, !tbaa !43, !alias.scope !252
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
@@ -840,9 +842,8 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 3 uses
   store ptr %i.m, ptr %i.y, align 8, !tbaa !54, !alias.scope !252
   %i.z = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 3 uses
-  store ptr null, ptr %i.z, align 8, !tbaa !75, !alias.scope !252
-  %22 = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 2 uses
-  store ptr @_ZN4entt8meta_any12basic_vtableITkNS_17cvref_unqualifiedEiEEvNS_8internal11meta_traitsERKS0_Pv, ptr %22, align 8, !tbaa !56, !alias.scope !252
+  %22 = load <2 x ptr>, ptr %i.s, align 8, !noalias !252 ; 2 uses
+  store <2 x ptr> %22, ptr %i.z, align 8, !alias.scope !252
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
   %i.aa = getelementptr inbounds nuw i8, ptr %3, i64 16
   store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEiEEPKvNS_8internal11any_requestERKS1_S4_, ptr %i.aa, align 8, !tbaa !43, !alias.scope !253
@@ -853,12 +854,10 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 36 ; 5 uses
   store i8 4, ptr %i.ad, align 4, !tbaa !74, !alias.scope !253
   store ptr %1, ptr %3, align 8, !tbaa !45, !alias.scope !253
-  %23 = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 4 uses
-  store ptr %i.m, ptr %23, align 8, !tbaa !54, !alias.scope !253
-  %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 5 uses
-  store ptr null, ptr %i.ae, align 8, !tbaa !75, !alias.scope !253
-  %i.af = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 3 uses
-  store ptr @_ZN4entt8meta_any12basic_vtableITkNS_17cvref_unqualifiedEiEEvNS_8internal11meta_traitsERKS0_Pv, ptr %i.af, align 8, !tbaa !56, !alias.scope !253
+  %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 4 uses
+  store ptr %i.m, ptr %i.ae, align 8, !tbaa !54, !alias.scope !253
+  %i.af = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 5 uses
+  store <2 x ptr> %22, ptr %i.af, align 8, !alias.scope !253
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #24
   invoke void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %4)
           to label %_ZN7testing8internal11CmpHelperNEIPiDnEENS_15AssertionResultEPKcS5_RKT_RKT0_.exit unwind label %bb.d
@@ -1017,7 +1016,8 @@ _ZN4entt8meta_any8try_castIKiEEPT_v.exit.thread239: ; preds = %bb.p
   br label %bb.t
 
 bb.q:                                             ; preds = %bb.p
-  %i.bq = load ptr, ptr %22, align 8, !tbaa !56   ; 2 uses
+  %23 = getelementptr inbounds nuw i8, ptr %2, i64 56
+  %i.bq = load ptr, ptr %23, align 8, !tbaa !56   ; 2 uses
   %.not4.i.i100 = icmp eq ptr %i.bq, null
   br i1 %.not4.i.i100, label %_ZN4entt8meta_any8try_castIKiEEPT_v.exit.thread, label %bb.r
 
@@ -1240,13 +1240,14 @@ _ZN4entt8meta_any8try_castIiEEPT_v.exit135.thread241: ; preds = %bb.al
   br label %bb.aq
 
 bb.am:                                            ; preds = %bb.al
-  %i.dn = load ptr, ptr %i.af, align 8, !tbaa !56 ; 2 uses
+  %24 = getelementptr inbounds nuw i8, ptr %3, i64 56
+  %i.dn = load ptr, ptr %24, align 8, !tbaa !56   ; 2 uses
   %.not4.i.i129 = icmp eq ptr %i.dn, null
   br i1 %.not4.i.i129, label %_ZN4entt8meta_any8try_castIiEEPT_v.exit135.thread, label %bb.an
 
 bb.an:                                            ; preds = %bb.am
-  %i.do = load ptr, ptr %23, align 8, !tbaa !54
-  %i.dp = load ptr, ptr %i.ae, align 8, !tbaa !75 ; 2 uses
+  %i.do = load ptr, ptr %i.ae, align 8, !tbaa !54
+  %i.dp = load ptr, ptr %i.af, align 8, !tbaa !75 ; 2 uses
   %i.dq = icmp eq ptr %i.dp, null
   br i1 %i.dq, label %bb.ao, label %_ZN4entt8meta_any8try_castIiEEPT_v.exit135
 
@@ -1255,7 +1256,7 @@ bb.ao:                                            ; preds = %bb.an
           to label %.noexc134 unwind label %bb.as, !inline_history !3
 
 .noexc134:                                        ; preds = %bb.ao
-  %.pre.i.i.i131 = load ptr, ptr %i.ae, align 8, !tbaa !75
+  %.pre.i.i.i131 = load ptr, ptr %i.af, align 8, !tbaa !75
   %.pre.i.i132 = load i8, ptr %i.ad, align 4, !tbaa !74
   %.pre5.i.i133 = load ptr, ptr %3, align 8
   br label %_ZN4entt8meta_any8try_castIiEEPT_v.exit135
@@ -1459,7 +1460,8 @@ _ZN4entt8meta_any8try_castIKiEEPT_v.exit164.thread243: ; preds = %bb.bg
   br label %bb.bk
 
 bb.bh:                                            ; preds = %bb.bg
-  %i.fk = load ptr, ptr %i.af, align 8, !tbaa !56 ; 2 uses
+  %25 = getelementptr inbounds nuw i8, ptr %3, i64 56
+  %i.fk = load ptr, ptr %25, align 8, !tbaa !56   ; 2 uses
   %.not4.i.i158 = icmp eq ptr %i.fk, null
   br i1 %.not4.i.i158, label %_ZN4entt8meta_any8try_castIKiEEPT_v.exit164.thread, label %bb.bi
 
@@ -1470,8 +1472,8 @@ _ZN4entt8meta_any8try_castIKiEEPT_v.exit164.thread: ; preds = %bb.bh
   br label %bb.bl
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.fl = load ptr, ptr %23, align 8, !tbaa !54
-  %i.fm = load ptr, ptr %i.ae, align 8, !tbaa !75 ; 2 uses
+  %i.fl = load ptr, ptr %i.ae, align 8, !tbaa !54
+  %i.fm = load ptr, ptr %i.af, align 8, !tbaa !75 ; 2 uses
   %i.fn = icmp eq ptr %i.fm, null
   br i1 %i.fn, label %bb.bj, label %_ZN4entt8meta_any8try_castIKiEEPT_v.exit164
 
@@ -1480,7 +1482,7 @@ bb.bj:                                            ; preds = %bb.bi
           to label %.noexc163 unwind label %bb.bn, !inline_history !4
 
 .noexc163:                                        ; preds = %bb.bj
-  %.pre.i.i.i160 = load ptr, ptr %i.ae, align 8, !tbaa !75
+  %.pre.i.i.i160 = load ptr, ptr %i.af, align 8, !tbaa !75
   %.pre.i.i161 = load i8, ptr %i.ad, align 4, !tbaa !74
   %.pre5.i.i162 = load ptr, ptr %3, align 8
   br label %_ZN4entt8meta_any8try_castIKiEEPT_v.exit164
@@ -1837,7 +1839,7 @@ bb.cs:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #24
-  %i.il = load ptr, ptr %23, align 8, !tbaa !54   ; 2 uses
+  %i.il = load ptr, ptr %i.ae, align 8, !tbaa !54 ; 2 uses
   store ptr %i.il, ptr %i.i, align 8, !tbaa !84
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #24
   %i.im = load ptr, ptr @_ZN4entt7locatorINS_8meta_ctxEE7serviceE, align 8, !tbaa !50 ; 2 uses
@@ -2112,7 +2114,7 @@ bb.a:
   %1 = alloca %"struct.entt::meta_ctx", align 8   ; 22 uses
   %2 = alloca %"class.entt::meta_any", align 8    ; 16 uses
   %3 = alloca %"class.entt::meta_handle", align 8 ; 18 uses
-  %4 = alloca %"class.entt::meta_handle", align 8 ; 23 uses
+  %4 = alloca %"class.entt::meta_handle", align 8 ; 24 uses
   %5 = alloca %"class.testing::AssertionResult", align 8 ; 9 uses
   %6 = alloca %"class.testing::Message", align 8  ; 7 uses
   %7 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -2184,11 +2186,12 @@ bb.d:                                             ; preds = %bb.a
   store i32 2, ptr %2, align 8, !tbaa !78
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 40
   store ptr %1, ptr %i.x, align 8, !tbaa !54
-  %i.y = getelementptr inbounds nuw i8, ptr %2, i64 48
+  %i.y = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 2 uses
   store ptr null, ptr %i.y, align 8, !tbaa !75
   %i.z = getelementptr inbounds nuw i8, ptr %2, i64 56
   store ptr @_ZN4entt8meta_any12basic_vtableITkNS_17cvref_unqualifiedEiEEvNS_8internal11meta_traitsERKS0_Pv, ptr %i.z, align 8, !tbaa !56
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
+  call void @llvm.experimental.noalias.scope.decl(metadata !260)
   %i.aa = getelementptr inbounds nuw i8, ptr %3, i64 16
   store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEiEEPKvNS_8internal11any_requestERKS1_S4_, ptr %i.aa, align 8, !tbaa !43, !alias.scope !260
   %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 3 uses
@@ -2201,9 +2204,8 @@ bb.d:                                             ; preds = %bb.a
   %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 3 uses
   store ptr %1, ptr %i.ae, align 8, !tbaa !54, !alias.scope !260
   %i.af = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 3 uses
-  store ptr null, ptr %i.af, align 8, !tbaa !75, !alias.scope !260
-  %23 = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 2 uses
-  store ptr @_ZN4entt8meta_any12basic_vtableITkNS_17cvref_unqualifiedEiEEvNS_8internal11meta_traitsERKS0_Pv, ptr %23, align 8, !tbaa !56, !alias.scope !260
+  %23 = load <2 x ptr>, ptr %i.y, align 8, !noalias !260 ; 2 uses
+  store <2 x ptr> %23, ptr %i.af, align 8, !alias.scope !260
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #24
   %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEiEEPKvNS_8internal11any_requestERKS1_S4_, ptr %i.ag, align 8, !tbaa !43, !alias.scope !261
@@ -2214,12 +2216,10 @@ bb.d:                                             ; preds = %bb.a
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 36 ; 5 uses
   store i8 4, ptr %i.aj, align 4, !tbaa !74, !alias.scope !261
   store ptr %2, ptr %4, align 8, !tbaa !45, !alias.scope !261
-  %24 = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 4 uses
-  store ptr %1, ptr %24, align 8, !tbaa !54, !alias.scope !261
-  %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 5 uses
-  store ptr null, ptr %i.ak, align 8, !tbaa !75, !alias.scope !261
-  %i.al = getelementptr inbounds nuw i8, ptr %4, i64 56 ; 3 uses
-  store ptr @_ZN4entt8meta_any12basic_vtableITkNS_17cvref_unqualifiedEiEEvNS_8internal11meta_traitsERKS0_Pv, ptr %i.al, align 8, !tbaa !56, !alias.scope !261
+  %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 4 uses
+  store ptr %1, ptr %i.ak, align 8, !tbaa !54, !alias.scope !261
+  %i.al = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 5 uses
+  store <2 x ptr> %23, ptr %i.al, align 8, !alias.scope !261
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #24
   invoke void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %5)
           to label %_ZN7testing8internal11CmpHelperNEIPiDnEENS_15AssertionResultEPKcS5_RKT_RKT0_.exit unwind label %bb.e
@@ -2378,7 +2378,8 @@ _ZN4entt8meta_any8try_castIKiEEPT_v.exit.thread235: ; preds = %bb.q
   br label %bb.u
 
 bb.r:                                             ; preds = %bb.q
-  %i.bw = load ptr, ptr %23, align 8, !tbaa !56   ; 2 uses
+  %24 = getelementptr inbounds nuw i8, ptr %3, i64 56
+  %i.bw = load ptr, ptr %24, align 8, !tbaa !56   ; 2 uses
   %.not4.i.i101 = icmp eq ptr %i.bw, null
   br i1 %.not4.i.i101, label %_ZN4entt8meta_any8try_castIKiEEPT_v.exit.thread, label %bb.s
 
@@ -2601,13 +2602,14 @@ _ZN4entt8meta_any8try_castIiEEPT_v.exit136.thread237: ; preds = %bb.am
   br label %bb.ar
 
 bb.an:                                            ; preds = %bb.am
-  %i.dt = load ptr, ptr %i.al, align 8, !tbaa !56 ; 2 uses
+  %25 = getelementptr inbounds nuw i8, ptr %4, i64 56
+  %i.dt = load ptr, ptr %25, align 8, !tbaa !56   ; 2 uses
   %.not4.i.i130 = icmp eq ptr %i.dt, null
   br i1 %.not4.i.i130, label %_ZN4entt8meta_any8try_castIiEEPT_v.exit136.thread, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
-  %i.du = load ptr, ptr %24, align 8, !tbaa !54
-  %i.dv = load ptr, ptr %i.ak, align 8, !tbaa !75 ; 2 uses
+  %i.du = load ptr, ptr %i.ak, align 8, !tbaa !54
+  %i.dv = load ptr, ptr %i.al, align 8, !tbaa !75 ; 2 uses
   %i.dw = icmp eq ptr %i.dv, null
   br i1 %i.dw, label %bb.ap, label %_ZN4entt8meta_any8try_castIiEEPT_v.exit136
 
@@ -2616,7 +2618,7 @@ bb.ap:                                            ; preds = %bb.ao
           to label %.noexc135 unwind label %bb.at, !inline_history !3
 
 .noexc135:                                        ; preds = %bb.ap
-  %.pre.i.i.i132 = load ptr, ptr %i.ak, align 8, !tbaa !75
+  %.pre.i.i.i132 = load ptr, ptr %i.al, align 8, !tbaa !75
   %.pre.i.i133 = load i8, ptr %i.aj, align 4, !tbaa !74
   %.pre5.i.i134 = load ptr, ptr %4, align 8
   br label %_ZN4entt8meta_any8try_castIiEEPT_v.exit136
@@ -2820,7 +2822,8 @@ _ZN4entt8meta_any8try_castIKiEEPT_v.exit165.thread239: ; preds = %bb.bh
   br label %bb.bl
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.fq = load ptr, ptr %i.al, align 8, !tbaa !56 ; 2 uses
+  %26 = getelementptr inbounds nuw i8, ptr %4, i64 56
+  %i.fq = load ptr, ptr %26, align 8, !tbaa !56   ; 2 uses
   %.not4.i.i159 = icmp eq ptr %i.fq, null
   br i1 %.not4.i.i159, label %_ZN4entt8meta_any8try_castIKiEEPT_v.exit165.thread, label %bb.bj
 
@@ -2831,8 +2834,8 @@ _ZN4entt8meta_any8try_castIKiEEPT_v.exit165.thread: ; preds = %bb.bi
   br label %bb.bm
 
 bb.bj:                                            ; preds = %bb.bi
-  %i.fr = load ptr, ptr %24, align 8, !tbaa !54
-  %i.fs = load ptr, ptr %i.ak, align 8, !tbaa !75 ; 2 uses
+  %i.fr = load ptr, ptr %i.ak, align 8, !tbaa !54
+  %i.fs = load ptr, ptr %i.al, align 8, !tbaa !75 ; 2 uses
   %i.ft = icmp eq ptr %i.fs, null
   br i1 %i.ft, label %bb.bk, label %_ZN4entt8meta_any8try_castIKiEEPT_v.exit165
 
@@ -2841,7 +2844,7 @@ bb.bk:                                            ; preds = %bb.bj
           to label %.noexc164 unwind label %bb.bo, !inline_history !4
 
 .noexc164:                                        ; preds = %bb.bk
-  %.pre.i.i.i161 = load ptr, ptr %i.ak, align 8, !tbaa !75
+  %.pre.i.i.i161 = load ptr, ptr %i.al, align 8, !tbaa !75
   %.pre.i.i162 = load i8, ptr %i.aj, align 4, !tbaa !74
   %.pre5.i.i163 = load ptr, ptr %4, align 8
   br label %_ZN4entt8meta_any8try_castIKiEEPT_v.exit165
@@ -3183,7 +3186,7 @@ bb.cs:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #24
-  %i.in = load ptr, ptr %24, align 8, !tbaa !54   ; 2 uses
+  %i.in = load ptr, ptr %i.ak, align 8, !tbaa !54 ; 2 uses
   store ptr %i.in, ptr %i.i, align 8, !tbaa !84
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #24
   store ptr %1, ptr %i.j, align 8, !tbaa !84
@@ -3586,9 +3589,7 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 40
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !54, !noalias !377
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 48
-  %7 = load ptr, ptr %i.l, align 8, !tbaa !75, !noalias !377
-  %8 = getelementptr inbounds nuw i8, ptr %3, i64 56
-  %9 = load ptr, ptr %8, align 8, !tbaa !56, !noalias !377 ; 2 uses
+  %7 = load <2 x ptr>, ptr %i.l, align 8, !noalias !377
   store ptr null, ptr %4, align 8, !tbaa !45
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr %i.f, ptr %i.m, align 8, !tbaa !43
@@ -3608,14 +3609,19 @@ bb.b:                                             ; preds = %bb.a
 
 _ZN4entt11meta_handleC2INS_8meta_anyEEERKNS_8meta_ctxERT_Qntsr3stlE7same_asINSt12remove_cvrefIDtfp0_EE4typeES0_E.exit: ; preds = %bb.a, %bb.b
   %i.s = phi ptr [ null, %bb.a ], [ %i.r, %bb.b ]
+  %8 = ptrtoint <2 x ptr> %7 to <2 x i64>         ; 2 uses
+  %9 = extractelement <2 x i64> %8, i64 1
+  %10 = inttoptr i64 %9 to ptr                    ; 2 uses
+  %11 = extractelement <2 x i64> %8, i64 0
+  %12 = inttoptr i64 %11 to ptr
   %i.t = getelementptr inbounds nuw i8, ptr %4, i64 40
   store ptr %i.b, ptr %i.t, align 8, !tbaa !54
   %i.u = icmp eq ptr %i.b, %i.k
-  %spec.select.i.i = select i1 %i.u, ptr %7, ptr null ; 2 uses
+  %spec.select.i.i = select i1 %i.u, ptr %12, ptr null ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 2 uses
   store ptr %spec.select.i.i, ptr %i.v, align 8, !tbaa !75
   %i.w = getelementptr inbounds nuw i8, ptr %4, i64 56 ; 2 uses
-  store ptr %9, ptr %i.w, align 8, !tbaa !56
+  store ptr %10, ptr %i.w, align 8, !tbaa !56
   %i.x = load ptr, ptr %1, align 8, !tbaa !378    ; 2 uses
   %i.y = icmp eq ptr %i.x, null
   br i1 %i.y, label %bb.c, label %_ZNK4entt9meta_type10fetch_nodeEv.exit
@@ -3760,7 +3766,7 @@ _ZN4entt11meta_handleC2EOS0_.exit:                ; preds = %bb.k, %bb.l
   store ptr %spec.select.i.i, ptr %i.bm, align 8, !tbaa !75
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 56
   store ptr null, ptr %i.w, align 8, !tbaa !55
-  store ptr %9, ptr %i.bn, align 8, !tbaa !56
+  store ptr %10, ptr %i.bn, align 8, !tbaa !56
   invoke void %i.bg(ptr dead_on_unwind writable sret(%"class.entt::meta_any") align 8 %0, ptr nofreeobj noundef nonnull align 8 dereferenceable(64) %5, ptr noundef null)
           to label %bb.m unwind label %bb.p
 

@@ -105,7 +105,7 @@ $_ZNSt3__126__throw_bad_variant_accessB8ne180100Ev = comdat any
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZNK12Decoder_JPEG33read_bitstream_configuration_dataEv(ptr dead_on_unwind noalias nofree writable writeonly sret(%class.Result) align 8 captures(none) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(148) %1) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::__1::vector", align 8  ; 5 uses
+  %2 = alloca %"class.std::__1::vector", align 16 ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 112
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !38   ; 3 uses
   %.not = icmp eq ptr %i.b, null
@@ -113,9 +113,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 160
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false), !tbaa !13
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %2, i8 0, i64 24, i1 false), !tbaa !13
   %i.f = load ptr, ptr %i.c, align 8, !tbaa !17   ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 168
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !18   ; 2 uses
@@ -141,20 +141,23 @@ bb.e:                                             ; preds = %bb.c
           to label %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPhS5_EEvT_T0_m.exit.i.i unwind label %bb.f ; 3 uses
 
 _ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPhS5_EEvT_T0_m.exit.i.i: ; preds = %bb.e
-  %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.k
+  store ptr %i.m, ptr %2, align 16, !tbaa !17
+  %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.k ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.m, ptr align 1 %i.f, i64 %i.k, i1 false)
+  store ptr %i.n, ptr %i.d, align 8, !tbaa !18
+  %.pre = load <2 x ptr>, ptr %2, align 16
   br label %_ZNSt3__16vectorIhNS_9allocatorIhEEED2B8ne180100Ev.exit
 
 bb.f:                                             ; preds = %bb.e, %bb.d
   %i.o = landingpad { ptr, i32 }
           cleanup
-  %i.p = load ptr, ptr %2, align 8, !tbaa !17     ; 4 uses
+  %i.p = load ptr, ptr %2, align 16, !tbaa !17    ; 4 uses
   %.not.i.i.i.i = icmp eq ptr %i.p, null
   br i1 %.not.i.i.i.i, label %_ZNSt3__128__exception_guard_exceptionsINS_6vectorIhNS_9allocatorIhEEE16__destroy_vectorEED2B8ne180100Ev.exit.i.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   store ptr %i.p, ptr %i.d, align 8, !tbaa !18
-  %i.q = load ptr, ptr %i.e, align 8, !tbaa !13
+  %i.q = load ptr, ptr %i.e, align 16, !tbaa !13
   %i.r = ptrtoint ptr %i.q to i64
   %i.s = ptrtoint ptr %i.p to i64
   %i.t = sub i64 %i.r, %i.s
@@ -165,12 +168,10 @@ _ZNSt3__128__exception_guard_exceptionsINS_6vectorIhNS_9allocatorIhEEE16__destro
   resume { ptr, i32 } %i.o
 
 _ZNSt3__16vectorIhNS_9allocatorIhEEED2B8ne180100Ev.exit: ; preds = %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPhS5_EEvT_T0_m.exit.i.i, %bb.b
-  %i.u = phi ptr [ %i.n, %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPhS5_EEvT_T0_m.exit.i.i ], [ null, %bb.b ] ; 2 uses
-  %3 = phi ptr [ %i.m, %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPhS5_EEvT_T0_m.exit.i.i ], [ null, %bb.b ]
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %i.u = phi ptr [ %i.n, %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPhS5_EEvT_T0_m.exit.i.i ], [ null, %bb.b ]
+  %3 = phi <2 x ptr> [ %.pre, %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPhS5_EEvT_T0_m.exit.i.i ], [ splat (ptr null), %bb.b ]
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %3, ptr %0, align 8, !tbaa !17
-  store ptr %i.u, ptr %4, align 8, !tbaa !18
+  store <2 x ptr> %3, ptr %0, align 8
   store ptr %i.u, ptr %i.v, align 8, !tbaa !13
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 0, ptr %i.w, align 8, !tbaa !20

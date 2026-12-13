@@ -202,9 +202,7 @@ _ZN4llvm16DenseMapIteratorINS_13SymbolsMapKeyEPNS_5MachO6SymbolENS_12DenseMapInf
 define linkonce_odr hidden noundef ptr @_ZNK4llvm12DenseMapBaseINS_8DenseMapINS_13SymbolsMapKeyEPNS_5MachO6SymbolENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S5_EEEES2_S5_S7_SA_E6doFindIS2_EEPKSA_RKT_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 8 dereferenceable(24) %1) local_unnamed_addr #0 comdat align 2 {
 bb.a:
   %2 = alloca %"struct.std::array", align 8       ; 5 uses
-  %3 = load ptr, ptr %0, align 8, !tbaa !140, !noalias !435
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %5 = load ptr, ptr %4, align 8, !tbaa !141, !noalias !435 ; 2 uses
+  %3 = load <2 x ptr>, ptr %0, align 8, !noalias !435 ; 2 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 20
   %i.b = load i32, ptr %i.a, align 4, !tbaa !142, !noalias !435 ; 2 uses
   %i.c = icmp eq i32 %i.b, 0
@@ -234,32 +232,37 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21
   %i.r = trunc i64 %i.q to i32
   %i.s = xor i32 %i.r, -313160499
+  %.sroa.0.8.vec.extract = extractelement <2 x ptr> %3, i64 1 ; 2 uses
   %.017 = and i32 %i.s, %i.d                      ; 3 uses
   %i.t = zext i32 %.017 to i64                    ; 2 uses
   %i.u = lshr i64 %i.t, 5
-  %i.v = getelementptr inbounds nuw [4 x i8], ptr %5, i64 %i.u
+  %i.v = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0.8.vec.extract, i64 %i.u
   %i.w = load i32, ptr %i.v, align 4, !tbaa !54
   %i.x = and i32 %.017, 31
   %i.y = lshr i32 %i.w, %i.x
   %i.z = trunc i32 %i.y to i1
-  br i1 %i.z, label %.lr.ph.a, label %.thread, !prof !437
+  br i1 %i.z, label %.lr.ph, label %.thread, !prof !437
+
+.lr.ph:                                           ; preds = %bb.b
+  %.sroa.0.0.vec.extract = extractelement <2 x ptr> %3, i64 0
+  br label %.lr.ph.a
 
 bb.c:                                             ; preds = %.lr.ph.a
   %i.aa = add nuw i32 %.018, 1
   %.0 = and i32 %i.aa, %i.d                       ; 3 uses
   %i.ab = zext i32 %.0 to i64                     ; 2 uses
   %i.ac = lshr i64 %i.ab, 5
-  %i.ad = getelementptr inbounds nuw [4 x i8], ptr %5, i64 %i.ac
+  %i.ad = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0.8.vec.extract, i64 %i.ac
   %i.ae = load i32, ptr %i.ad, align 4, !tbaa !54
   %i.af = and i32 %.0, 31
   %i.ag = lshr i32 %i.ae, %i.af
   %i.ah = trunc i32 %i.ag to i1
   br i1 %i.ah, label %.lr.ph.a, label %.thread, !prof !438
 
-.lr.ph.a:                                         ; preds = %bb.b, %bb.c
-  %i.ai = phi i64 [ %i.ab, %bb.c ], [ %i.t, %bb.b ]
-  %.018 = phi i32 [ %.0, %bb.c ], [ %.017, %bb.b ]
-  %i.aj = getelementptr inbounds nuw [32 x i8], ptr %3, i64 %i.ai ; 2 uses
+.lr.ph.a:                                         ; preds = %.lr.ph, %bb.c
+  %i.ai = phi i64 [ %i.t, %.lr.ph ], [ %i.ab, %bb.c ]
+  %.018 = phi i32 [ %.017, %.lr.ph ], [ %.0, %bb.c ]
+  %i.aj = getelementptr inbounds nuw [32 x i8], ptr %.sroa.0.0.vec.extract, i64 %i.ai ; 2 uses
   %i.ak = call noundef zeroext i1 @_ZN4llvm12DenseMapInfoINS_13SymbolsMapKeyEvE7isEqualERKS1_S4_(ptr noundef nonnull align 8 dereferenceable(24) %1, ptr noundef nonnull align 8 dereferenceable(24) %i.aj)
   br i1 %i.ak, label %.thread, label %bb.c, !prof !161
 

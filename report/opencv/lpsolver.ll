@@ -204,14 +204,14 @@ bb.a:
   %i.o = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 6 uses
   %i.p = getelementptr inbounds nuw i8, ptr %11, i64 8
   %i.q = getelementptr inbounds nuw i8, ptr %16, i64 8 ; 4 uses
-  %i.r = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 2 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 4 uses
   %i.s = getelementptr inbounds nuw i8, ptr %11, i64 24
   %i.t = getelementptr inbounds nuw i8, ptr %16, i64 24 ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %11, i64 32
   %i.v = getelementptr inbounds nuw i8, ptr %16, i64 32 ; 4 uses
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %10, i64 8
-  %i.y = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 4 uses
   %i.z = getelementptr inbounds nuw i8, ptr %10, i64 24
   %i.aa = getelementptr inbounds nuw i8, ptr %10, i64 32
   %i.ab = getelementptr inbounds nuw i8, ptr %15, i64 8
@@ -230,18 +230,18 @@ bb.c:                                             ; preds = %bb.b
   call void @_ZN2cv16MatConstIteratorC2EPKNS_3MatE(ptr noundef nonnull align 8 dereferenceable(40) %13, ptr noundef nonnull align 8 dereferenceable(208) %0)
   %.pre = load ptr, ptr %13, align 8, !tbaa !40
   %.pre112 = load i64, ptr %i.a, align 8, !tbaa !42
-  %i.af = load <2 x ptr>, ptr %i.c, align 8, !tbaa !43
+  %i.af = load <2 x ptr>, ptr %i.c, align 8
   %.pre115 = load ptr, ptr %i.e, align 8, !tbaa !41
   br label %_ZN2cv4Mat_IdE5beginEv.exit
 
 _ZN2cv4Mat_IdE5beginEv.exit:                      ; preds = %bb.b, %bb.c
   %i.ag = phi ptr [ %.pre115, %bb.c ], [ null, %bb.b ]
+  %18 = phi <2 x ptr> [ %i.af, %bb.c ], [ splat (ptr null), %bb.b ]
   %i.ah = phi i64 [ %.pre112, %bb.c ], [ 0, %bb.b ]
   %i.ai = phi ptr [ %.pre, %bb.c ], [ null, %bb.b ]
-  %18 = phi <2 x ptr> [ %i.af, %bb.c ], [ splat (ptr null), %bb.b ]
   store ptr %i.ai, ptr %12, align 8, !tbaa !40
   store i64 %i.ah, ptr %i.b, align 8, !tbaa !42
-  store <2 x ptr> %18, ptr %i.d, align 8, !tbaa !43
+  store <2 x ptr> %18, ptr %i.d, align 8
   store ptr %i.ag, ptr %i.f, align 8, !tbaa !41
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #15
   br label %bb.d
@@ -576,6 +576,7 @@ bb.ah:                                            ; preds = %_ZN2cv4Mat_IdE3endE
   store ptr %.val61, ptr %11, align 8, !tbaa !40, !noalias !189
   %i.ed = load i64, ptr %i.q, align 8, !tbaa !42, !noalias !189 ; 2 uses
   store i64 %i.ed, ptr %i.p, align 8, !tbaa !42, !noalias !189
+  store ptr %.val62, ptr %i.r, align 8, !tbaa !39, !noalias !189
   %i.ee = load ptr, ptr %i.t, align 8, !tbaa !44, !noalias !189 ; 2 uses
   store ptr %i.ee, ptr %i.s, align 8, !tbaa !44, !noalias !189
   %i.ef = load ptr, ptr %i.v, align 8, !tbaa !41, !noalias !189 ; 2 uses
@@ -587,6 +588,7 @@ bb.ah:                                            ; preds = %_ZN2cv4Mat_IdE3endE
 bb.ai:                                            ; preds = %bb.ah
   %i.eh = mul i64 %i.ed, %i.cm
   %i.ei = getelementptr inbounds i8, ptr %.val62, i64 %i.eh ; 3 uses
+  store ptr %i.ei, ptr %i.r, align 8, !tbaa !39, !noalias !189
   %i.ej = icmp uge ptr %i.ei, %i.ee
   %.not.i.i.i.i77 = icmp ugt ptr %i.ef, %i.ei
   %or.cond9.i.i.i.i78 = select i1 %i.ej, i1 %.not.i.i.i.i77, i1 false
@@ -595,13 +597,13 @@ bb.ai:                                            ; preds = %bb.ah
 bb.aj:                                            ; preds = %bb.ai
   store ptr %.val62, ptr %i.r, align 8, !tbaa !39, !noalias !189
   call void @_ZN2cv16MatConstIterator4seekElb(ptr noundef nonnull align 8 dereferenceable(40) %11, i64 noundef %i.cm, i1 noundef zeroext true), !noalias !189
-  %.pre2.i.i.i = load ptr, ptr %i.r, align 8, !tbaa !39, !noalias !189
   br label %_ZNK2cv12MatIterator_IdEixEl.exit
 
 _ZNK2cv12MatIterator_IdEixEl.exit:                ; preds = %bb.ah, %bb.ai, %bb.aj
-  %19 = phi ptr [ %.val62, %bb.ah ], [ %i.ei, %bb.ai ], [ %.pre2.i.i.i, %bb.aj ]
+  %19 = load <2 x ptr>, ptr %i.r, align 8, !noalias !189
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #15, !noalias !189
-  %i.ek = load double, ptr %19, align 8, !tbaa !28 ; 2 uses
+  %.sroa.6.16.vec.extract.i.i = extractelement <2 x ptr> %19, i64 0
+  %i.ek = load double, ptr %.sroa.6.16.vec.extract.i.i, align 8, !tbaa !28 ; 2 uses
   %i.el = fcmp ogt double %i.ek, 0.000000e+00
   br i1 %i.el, label %bb.ak, label %bb.aq
 
@@ -615,6 +617,7 @@ bb.ak:                                            ; preds = %_ZNK2cv12MatIterato
   %i.eq = load i64, ptr %i.q, align 8, !tbaa !42, !noalias !190 ; 2 uses
   store i64 %i.eq, ptr %i.x, align 8, !tbaa !42, !noalias !190
   %i.er = load ptr, ptr %i.o, align 8, !tbaa !39, !noalias !190 ; 3 uses
+  store ptr %i.er, ptr %i.y, align 8, !tbaa !39, !noalias !190
   %i.es = load ptr, ptr %i.t, align 8, !tbaa !44, !noalias !190 ; 2 uses
   store ptr %i.es, ptr %i.z, align 8, !tbaa !44, !noalias !190
   %i.et = load ptr, ptr %i.v, align 8, !tbaa !41, !noalias !190 ; 2 uses
@@ -627,6 +630,7 @@ bb.ak:                                            ; preds = %_ZNK2cv12MatIterato
 bb.al:                                            ; preds = %bb.ak
   %i.ew = mul i64 %i.eq, %i.eo
   %i.ex = getelementptr inbounds i8, ptr %i.er, i64 %i.ew ; 3 uses
+  store ptr %i.ex, ptr %i.y, align 8, !tbaa !39, !noalias !190
   %i.ey = icmp uge ptr %i.ex, %i.es
   %.not.i.i.i.i80 = icmp ugt ptr %i.et, %i.ex
   %or.cond9.i.i.i.i81 = select i1 %i.ey, i1 %.not.i.i.i.i80, i1 false
@@ -635,13 +639,13 @@ bb.al:                                            ; preds = %bb.ak
 bb.am:                                            ; preds = %bb.al
   store ptr %i.er, ptr %i.y, align 8, !tbaa !39, !noalias !190
   call void @_ZN2cv16MatConstIterator4seekElb(ptr noundef nonnull align 8 dereferenceable(40) %10, i64 noundef %i.eo, i1 noundef zeroext true), !noalias !190
-  %.pre2.i.i.i82 = load ptr, ptr %i.y, align 8, !tbaa !39, !noalias !190
   br label %_ZNK2cv12MatIterator_IdEixEl.exit83
 
 _ZNK2cv12MatIterator_IdEixEl.exit83:              ; preds = %bb.ak, %bb.al, %bb.am
-  %20 = phi ptr [ %i.er, %bb.ak ], [ %i.ex, %bb.al ], [ %.pre2.i.i.i82, %bb.am ]
+  %20 = load <2 x ptr>, ptr %i.y, align 8, !noalias !190
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #15, !noalias !190
-  %i.ez = load double, ptr %20, align 8, !tbaa !28
+  %.sroa.6.16.vec.extract.i.i82 = extractelement <2 x ptr> %20, i64 0
+  %i.ez = load double, ptr %.sroa.6.16.vec.extract.i.i82, align 8, !tbaa !28
   %i.fa = fdiv double %i.ez, %i.ek                ; 3 uses
   %i.fb = fcmp olt double %i.fa, %.040
   br i1 %i.fb, label %_ZNK2cv12MatIterator_IdEixEl.exit83._crit_edge, label %bb.an
@@ -669,8 +673,8 @@ bb.ap:                                            ; preds = %_ZNK2cv12MatIterato
   store ptr %i.fi, ptr %15, align 8, !tbaa !40
   %i.fj = load i64, ptr %i.q, align 8, !tbaa !42
   store i64 %i.fj, ptr %i.ab, align 8, !tbaa !42
-  %i.fk = load <2 x ptr>, ptr %i.o, align 8, !tbaa !43
-  store <2 x ptr> %i.fk, ptr %i.ac, align 8, !tbaa !43
+  %i.fk = load <2 x ptr>, ptr %i.o, align 8
+  store <2 x ptr> %i.fk, ptr %i.ac, align 8
   %i.fl = load ptr, ptr %i.v, align 8, !tbaa !41
   store ptr %i.fl, ptr %i.ad, align 8, !tbaa !41
   %i.fm = trunc nuw nsw i64 %indvars.iv109 to i32

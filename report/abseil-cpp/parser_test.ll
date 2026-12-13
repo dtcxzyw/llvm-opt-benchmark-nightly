@@ -204,14 +204,14 @@ _ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5v
 
 _ZNSt10unique_ptrIA_cSt14default_deleteIS0_EEaSEOS3_.exit.i: ; preds = %_ZNKSt14default_deleteIA_cEclIcEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i.i.i.i, %bb.aj
   %i.cy = getelementptr inbounds nuw i8, ptr %12, i64 16 ; 3 uses
-  %i.cz = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
+  %i.cz = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
   %i.da = load ptr, ptr %i.cz, align 8, !tbaa !131 ; 3 uses
-  %i.db = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 4 uses
-  %i.dc = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 3 uses
+  %i.db = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
+  %i.dc = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 5 uses
   %i.dd = load ptr, ptr %i.dc, align 8, !tbaa !132
-  %36 = getelementptr inbounds nuw i8, ptr %12, i64 24 ; 2 uses
-  %37 = load <2 x ptr>, ptr %i.cy, align 8, !tbaa !133
-  store <2 x ptr> %37, ptr %i.cz, align 8, !tbaa !133
+  %36 = load <2 x ptr>, ptr %i.cy, align 8
+  %37 = getelementptr inbounds nuw i8, ptr %12, i64 24 ; 2 uses
+  store <2 x ptr> %36, ptr %i.cz, align 8
   %i.de = getelementptr inbounds nuw i8, ptr %12, i64 32 ; 2 uses
   %i.df = load ptr, ptr %i.de, align 8, !tbaa !132
   store ptr %i.df, ptr %i.dc, align 8, !tbaa !132
@@ -225,12 +225,12 @@ _ZNSt6vectorIN4absl12lts_2026052619str_format_internal16ParsedFormatBase14Conver
   %i.di = sub i64 %i.dg, %i.dh
   call void @_ZdlPvm(ptr noundef nonnull %i.da, i64 noundef %i.di) #23
   %.pre.i = load ptr, ptr %i.cy, align 8, !tbaa !131 ; 5 uses
-  %.pre8.i = load ptr, ptr %36, align 8, !tbaa !134
+  %.pre8.i = load ptr, ptr %37, align 8, !tbaa !134
   %i.dj = icmp eq ptr %.pre8.i, %.pre.i
   br i1 %i.dj, label %_ZN4absl12lts_2026052619str_format_internal16ParsedFormatBaseaSEOS2_.exit, label %_ZSt8_DestroyIPN4absl12lts_2026052619str_format_internal16ParsedFormatBase14ConversionItemES4_EvT_S6_RSaIT0_E.exit.i.i.i
 
 _ZSt8_DestroyIPN4absl12lts_2026052619str_format_internal16ParsedFormatBase14ConversionItemES4_EvT_S6_RSaIT0_E.exit.i.i.i: ; preds = %_ZNSt6vectorIN4absl12lts_2026052619str_format_internal16ParsedFormatBase14ConversionItemESaIS4_EEaSEOS6_.exit.i
-  store ptr %.pre.i, ptr %36, align 8, !tbaa !134
+  store ptr %.pre.i, ptr %37, align 8, !tbaa !134
   br label %_ZN4absl12lts_2026052619str_format_internal16ParsedFormatBaseaSEOS2_.exit
 
 _ZN4absl12lts_2026052619str_format_internal16ParsedFormatBaseaSEOS2_.exit: ; preds = %_ZNSt6vectorIN4absl12lts_2026052619str_format_internal16ParsedFormatBase14ConversionItemESaIS4_EEaSEOS6_.exit.i, %_ZSt8_DestroyIPN4absl12lts_2026052619str_format_internal16ParsedFormatBase14ConversionItemES4_EvT_S6_RSaIT0_E.exit.i.i.i
@@ -633,17 +633,19 @@ _ZSt4swapIN4absl12lts_2026052619str_format_internal16ParsedFormatBaseEENSt9enabl
   %i.ht = load i8, ptr %6, align 8, !tbaa !130, !range !41, !noundef !42
   store i8 %i.ht, ptr %1, align 8, !tbaa !130
   %i.hu = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 8 uses
-  %i.hv = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
-  %i.hw = load <2 x ptr>, ptr %i.hu, align 8, !tbaa !135
-  %i.hx = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 5 uses
-  %i.hy = getelementptr inbounds nuw i8, ptr %6, i64 32
-  %38 = load <2 x ptr>, ptr %i.hx, align 8, !tbaa !133
+  %38 = load ptr, ptr %i.hu, align 8, !tbaa !54
+  %i.hv = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 5 uses
+  %i.hw = load <2 x ptr>, ptr %i.hv, align 8
+  %i.hx = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 3 uses
+  %i.hy = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 3 uses
+  %39 = load ptr, ptr %i.hy, align 8, !tbaa !132
   store i8 %i.hs, ptr %6, align 8, !tbaa !130
   %i.hz = load <2 x ptr>, ptr %i.cv, align 8, !tbaa !135
-  store <2 x ptr> %i.hw, ptr %i.cv, align 8, !tbaa !135
+  store ptr %38, ptr %i.cv, align 8, !tbaa !54
   store <2 x ptr> %i.hz, ptr %i.hu, align 8, !tbaa !135
   %i.ia = load <2 x ptr>, ptr %i.db, align 8, !tbaa !133
-  store <2 x ptr> %38, ptr %i.db, align 8, !tbaa !133
+  store ptr %39, ptr %i.dc, align 8, !tbaa !132
+  store <2 x ptr> %i.hw, ptr %i.cz, align 8
   store <2 x ptr> %i.ia, ptr %i.hx, align 8, !tbaa !133
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %24) #21
@@ -1003,13 +1005,15 @@ _ZSt4swapIN4absl12lts_2026052619str_format_internal16ParsedFormatBaseEENSt9enabl
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #21
   %i.lm = load i8, ptr %6, align 8, !tbaa !130, !range !41, !noundef !42 ; 2 uses
   store i8 %i.lm, ptr %1, align 8, !tbaa !130
-  %i.ln = load <2 x ptr>, ptr %i.hu, align 8, !tbaa !135
-  %39 = load <2 x ptr>, ptr %i.hx, align 8, !tbaa !133
+  %40 = load ptr, ptr %i.hu, align 8, !tbaa !54
+  %i.ln = load <2 x ptr>, ptr %i.hv, align 8
+  %41 = load ptr, ptr %i.hy, align 8, !tbaa !132
   %i.lo = load <2 x ptr>, ptr %i.cv, align 8, !tbaa !135
-  store <2 x ptr> %i.ln, ptr %i.cv, align 8, !tbaa !135
+  store ptr %40, ptr %i.cv, align 8, !tbaa !54
   store <2 x ptr> %i.lo, ptr %i.hu, align 8, !tbaa !135
   %i.lp = load <2 x ptr>, ptr %i.db, align 8, !tbaa !133
-  store <2 x ptr> %39, ptr %i.db, align 8, !tbaa !133
+  store ptr %41, ptr %i.dc, align 8, !tbaa !132
+  store <2 x ptr> %i.ln, ptr %i.cz, align 8
   store <2 x ptr> %i.lp, ptr %i.hx, align 8, !tbaa !133
   store i8 %i.lm, ptr %6, align 8, !tbaa !130
   %i.lq = invoke noundef nonnull align 8 dereferenceable(24) ptr @_ZNSt6vectorIN4absl12lts_2026052619str_format_internal16ParsedFormatBase14ConversionItemESaIS4_EEaSERKS6_(ptr noundef nonnull align 8 dereferenceable(24) %i.hv, ptr noundef nonnull align 8 dereferenceable(24) %i.cz)

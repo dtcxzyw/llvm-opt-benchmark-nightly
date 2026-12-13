@@ -202,7 +202,7 @@ declare ptr @g_array_append_vals(ptr noundef, ptr noundef, i32 noundef) local_un
 ; Function Attrs: mustprogress null_pointer_is_valid sspstrong uwtable
 define void @_ZN23InterfaceTreeCacheModel4saveEv(ptr noundef align 8 dereferenceable_or_null(104) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %class.QString, align 8             ; 6 uses
+  %1 = alloca %class.QString, align 16            ; 5 uses
   %2 = alloca %class.QString, align 16            ; 5 uses
   %3 = alloca %class.QMetaType, align 8           ; 4 uses
   %4 = alloca %"struct.QVariant::Private", align 8 ; 4 uses
@@ -605,7 +605,6 @@ _ZNK4QMapIPPc5QListI7QStringEE10constBeginEv.exit: ; preds = %bb.p, %._crit_edge
   br i1 %.not589605, label %._crit_edge608, label %.lr.ph607
 
 .lr.ph607:                                        ; preds = %_ZNK4QMapIPPc5QListI7QStringEE10constBeginEv.exit
-  %72 = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ri = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.rj = getelementptr inbounds nuw i8, ptr %70, i64 8
   br label %bb.gm
@@ -635,12 +634,12 @@ bb.gp:                                            ; preds = %bb.go
 
 bb.gq:                                            ; preds = %bb.gp
   %i.rp = getelementptr i8, ptr %.sroa.0544.0606, i64 40
-  %73 = load ptr, ptr %1, align 8                 ; 6 uses
-  %74 = load ptr, ptr %72, align 8                ; 2 uses
-  %i.rq = load i64, ptr %i.ri, align 8
+  %72 = load <2 x ptr>, ptr %1, align 16          ; 3 uses
+  %i.rq = load i64, ptr %i.ri, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #22
-  %.not.i.i.i513 = icmp eq ptr %74, null
-  %spec.select.i.i.i = select i1 %.not.i.i.i513, ptr @_ZN7QString6_emptyE, ptr %74
+  %.sroa.0.8.vec.extract = extractelement <2 x ptr> %72, i64 1 ; 2 uses
+  %.not.i.i.i513 = icmp eq ptr %.sroa.0.8.vec.extract, null
+  %spec.select.i.i.i = select i1 %.not.i.i.i513, ptr @_ZN7QString6_emptyE, ptr %.sroa.0.8.vec.extract
   invoke void @_ZN9QtPrivate16QStringList_joinEPK5QListI7QStringEPK5QCharx(ptr dead_on_unwind nonnull writable sret(%class.QString) align 8 %71, ptr noundef align 1 dereferenceable_or_null(1) %i.rp, ptr noundef nonnull %spec.select.i.i.i, i64 noundef %i.rq)
           to label %_ZNK19QListSpecialMethodsI7QStringE4joinERKS0_.exit unwind label %bb.gw
 
@@ -687,16 +686,17 @@ bb.gt:                                            ; preds = %_ZN17QArrayDataPoin
   br label %_ZN7QStringD2Ev.exit522
 
 _ZN7QStringD2Ev.exit522:                          ; preds = %_ZN10QByteArrayD2Ev.exit, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i520, %bb.gt
-  %.not.i.i.i523 = icmp eq ptr %73, null
+  %.sroa.0.0.vec.extract = extractelement <2 x ptr> %72, i64 0 ; 3 uses
+  %.not.i.i.i523 = icmp eq ptr %.sroa.0.0.vec.extract, null
   br i1 %.not.i.i.i523, label %_ZN7QStringD2Ev.exit526, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i524
 
 _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i524:   ; preds = %_ZN7QStringD2Ev.exit522
-  %i.rz = atomicrmw add ptr %73, i32 -1 acq_rel, align 4
+  %i.rz = atomicrmw add ptr %.sroa.0.0.vec.extract, i32 -1 acq_rel, align 4
   %.not.i.i525 = icmp eq i32 %i.rz, 1
   br i1 %.not.i.i525, label %bb.gu, label %_ZN7QStringD2Ev.exit526
 
 bb.gu:                                            ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i524
-  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %73, i64 noundef 2, i64 noundef 8) #22
+  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %.sroa.0.0.vec.extract, i64 noundef 2, i64 noundef 8) #22
   br label %_ZN7QStringD2Ev.exit526
 
 _ZN7QStringD2Ev.exit526:                          ; preds = %_ZN7QStringD2Ev.exit522, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i524, %bb.gu
@@ -765,16 +765,17 @@ bb.ha:                                            ; preds = %_ZN17QArrayDataPoin
 
 _ZN7QStringD2Ev.exit534:                          ; preds = %bb.ha, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i532, %_ZN10QByteArrayD2Ev.exit530, %bb.gw
   %.pn101.pn = phi { ptr, i32 } [ %i.se, %bb.gw ], [ %.pn101, %_ZN10QByteArrayD2Ev.exit530 ], [ %.pn101, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i532 ], [ %.pn101, %bb.ha ] ; 3 uses
-  %.not.i.i.i535 = icmp eq ptr %73, null
+  %.sroa.0.0.vec.extract543 = extractelement <2 x ptr> %72, i64 0 ; 3 uses
+  %.not.i.i.i535 = icmp eq ptr %.sroa.0.0.vec.extract543, null
   br i1 %.not.i.i.i535, label %_ZN7QStringD2Ev.exit538, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i536
 
 _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i536:   ; preds = %_ZN7QStringD2Ev.exit534
-  %i.sn = atomicrmw add ptr %73, i32 -1 acq_rel, align 4
+  %i.sn = atomicrmw add ptr %.sroa.0.0.vec.extract543, i32 -1 acq_rel, align 4
   %.not.i.i537 = icmp eq i32 %i.sn, 1
   br i1 %.not.i.i537, label %bb.hb, label %_ZN7QStringD2Ev.exit538
 
 bb.hb:                                            ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i536
-  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %73, i64 noundef 2, i64 noundef 8) #22
+  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %.sroa.0.0.vec.extract543, i64 noundef 2, i64 noundef 8) #22
   br label %_ZN7QStringD2Ev.exit538
 
 _ZN7QStringD2Ev.exit538:                          ; preds = %bb.hb, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i536, %_ZN7QStringD2Ev.exit534, %bb.gv

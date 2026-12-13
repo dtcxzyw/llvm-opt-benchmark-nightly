@@ -202,13 +202,13 @@ define void @_ZNK6duckdb16SetOperationNode18SerializeChildNodeERNS_10SerializerE
 bb.a:
   %4 = alloca %"class.duckdb::unique_ptr", align 8 ; 6 uses
   %5 = alloca %"class.duckdb::unique_ptr", align 8 ; 6 uses
-  %6 = alloca %"class.duckdb::vector.100", align 8 ; 8 uses
+  %6 = alloca %"class.duckdb::vector.100", align 16 ; 9 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %8 = alloca %"class.std::allocator", align 1    ; 5 uses
-  %9 = alloca %"class.duckdb::vector.100", align 8 ; 18 uses
+  %9 = alloca %"class.duckdb::vector.100", align 16 ; 18 uses
   %10 = alloca %"class.duckdb::unique_ptr", align 8 ; 9 uses
-  %11 = alloca %"class.duckdb::vector.100", align 8 ; 15 uses
-  %12 = alloca %"class.duckdb::vector.100", align 8 ; 8 uses
+  %11 = alloca %"class.duckdb::vector.100", align 16 ; 17 uses
+  %12 = alloca %"class.duckdb::vector.100", align 16 ; 9 uses
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.b = tail call noundef zeroext i1 @_ZNK6duckdb26SerializationCompatibility7CompareEm(ptr noundef nonnull align 8 dereferenceable(41) %i.a, i64 noundef 7)
   br i1 %i.b, label %bb.b, label %bb.c
@@ -282,7 +282,7 @@ bb.i:                                             ; preds = %_ZNKSt7__cxx1112bas
 
 bb.j:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #20
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %9, i8 0, i64 24, i1 false), !tbaa !237
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %9, i8 0, i64 24, i1 false), !tbaa !237
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 128 ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 136 ; 2 uses
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !238
@@ -300,13 +300,13 @@ bb.j:                                             ; preds = %bb.c
 
 .preheader.split.loopexit:                        ; preds = %_ZNSt10unique_ptrIN6duckdb9QueryNodeESt14default_deleteIS1_EED2Ev.exit
   %.pre = load ptr, ptr %i.w, align 8, !tbaa !238
-  %.pre221 = load ptr, ptr %9, align 8, !tbaa !239
+  %.pre221 = load ptr, ptr %9, align 16, !tbaa !239
   br label %.preheader.split
 
 .preheader.split:                                 ; preds = %.preheader.split.loopexit, %bb.j
   %i.y = phi ptr [ %.pre221, %.preheader.split.loopexit ], [ null, %bb.j ] ; 2 uses
   %.pre222 = phi ptr [ %.pre, %.preheader.split.loopexit ], [ null, %bb.j ] ; 2 uses
-  %i.z = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 4 uses
+  %i.z = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 3 uses
   %i.aa = ptrtoint ptr %.pre222 to i64
   %i.ab = ptrtoint ptr %i.y to i64
   %i.ac = sub i64 %i.aa, %i.ab
@@ -316,10 +316,11 @@ bb.j:                                             ; preds = %bb.c
 .split.lr.ph:                                     ; preds = %.preheader.split
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 120
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 121
+  %13 = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.ag = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %i.ah = getelementptr inbounds nuw i8, ptr %12, i64 8
-  %i.ai = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 6 uses
-  %i.aj = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 3 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 6 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 3 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %12, i64 8
   %i.ak = getelementptr inbounds nuw i8, ptr %9, i64 16
   br label %.split
 
@@ -342,7 +343,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.m
   %i.aq = load ptr, ptr %i.w, align 8, !tbaa !238 ; 6 uses
-  %i.ar = load ptr, ptr %i.x, align 8, !tbaa !242
+  %i.ar = load ptr, ptr %i.x, align 16, !tbaa !242
   %.not.i.i = icmp eq ptr %i.aq, %i.ar
   br i1 %.not.i.i, label %bb.o, label %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit.thread
 
@@ -354,7 +355,7 @@ _ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESa
   br label %_ZNSt10unique_ptrIN6duckdb9QueryNodeESt14default_deleteIS1_EED2Ev.exit
 
 bb.o:                                             ; preds = %bb.n
-  %i.au = load ptr, ptr %9, align 8, !tbaa !239   ; 10 uses
+  %i.au = load ptr, ptr %9, align 16, !tbaa !239  ; 10 uses
   %i.av = ptrtoint ptr %i.aq to i64               ; 2 uses
   %i.aw = ptrtoint ptr %i.au to i64               ; 2 uses
   %i.ax = sub i64 %i.av, %i.aw                    ; 3 uses
@@ -466,10 +467,10 @@ bb.q:                                             ; preds = %_ZNSt6vectorIN6duck
   br label %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit
 
 _ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit: ; preds = %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit22.i.i.i, %bb.q
-  store ptr %i.bf, ptr %9, align 8, !tbaa !239
+  store ptr %i.bf, ptr %9, align 16, !tbaa !239
   store ptr %i.ca, ptr %i.w, align 8, !tbaa !238
   %i.cb = getelementptr inbounds nuw [8 x i8], ptr %i.bf, i64 %i.bd
-  store ptr %i.cb, ptr %i.x, align 8, !tbaa !242
+  store ptr %i.cb, ptr %i.x, align 16, !tbaa !242
   %.pr = load ptr, ptr %10, align 8, !tbaa !149   ; 3 uses
   %.not.i = icmp eq ptr %.pr, null
   br i1 %.not.i, label %_ZNSt10unique_ptrIN6duckdb9QueryNodeESt14default_deleteIS1_EED2Ev.exit, label %_ZNKSt14default_deleteIN6duckdb9QueryNodeEEclEPS1_.exit.i
@@ -521,7 +522,7 @@ _ZNSt10unique_ptrIN6duckdb9QueryNodeESt14default_deleteIS1_EED2Ev.exit39: ; pred
   %i.cs = phi ptr [ %i.y, %.split.lr.ph ], [ %i.dl, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit ] ; 5 uses
   %i.ct = phi ptr [ %.pre222, %.split.lr.ph ], [ %i.dk, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #20
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false), !tbaa !237
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %11, i8 0, i64 24, i1 false), !tbaa !237
   %.not = icmp eq ptr %i.ct, %i.cs
   br i1 %.not, label %._crit_edge, label %.lr.ph198.preheader
 
@@ -534,19 +535,19 @@ _ZNSt10unique_ptrIN6duckdb9QueryNodeESt14default_deleteIS1_EED2Ev.exit39: ; pred
 
 ._crit_edge:                                      ; preds = %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56, %.split
   %i.cy = phi ptr [ null, %.split ], [ %i.im, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56 ]
-  %i.cz = phi ptr [ null, %.split ], [ %i.io, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56 ]
-  %.lcssa190 = phi ptr [ null, %.split ], [ %i.ip, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56 ]
-  %.lcssa172 = phi ptr [ %i.cs, %.split ], [ %i.ir, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56 ] ; 2 uses
-  %.lcssa164 = phi ptr [ %i.cs, %.split ], [ %i.is, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56 ] ; 4 uses
-  store ptr %.lcssa190, ptr %9, align 8, !tbaa !239
-  store ptr %i.cz, ptr %i.z, align 8, !tbaa !238
-  store ptr %i.cy, ptr %i.ak, align 8, !tbaa !242
-  %.not4.i.i.i.i.i.i = icmp eq ptr %.lcssa164, %.lcssa172
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false), !tbaa !237
+  %i.cz = phi ptr [ null, %.split ], [ %i.ip, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56 ]
+  %.lcssa190 = phi ptr [ %i.cs, %.split ], [ %i.ir, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56 ] ; 2 uses
+  %.lcssa172 = phi ptr [ %i.cs, %.split ], [ %i.is, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56 ] ; 4 uses
+  store ptr %i.cz, ptr %11, align 16
+  %14 = load <2 x ptr>, ptr %11, align 16
+  store <2 x ptr> %14, ptr %9, align 16
+  store ptr %i.cy, ptr %i.ak, align 16, !tbaa !242
+  %.not4.i.i.i.i.i.i = icmp eq ptr %.lcssa172, %.lcssa190
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %11, i8 0, i64 24, i1 false), !tbaa !237
   br i1 %.not4.i.i.i.i.i.i, label %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i.i.i.i, label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %._crit_edge, %_ZSt8_DestroyIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEEEvPT_.exit.i.i.i.i.i.i
-  %.05.i.i.i.i.i.i = phi ptr [ %i.de, %_ZSt8_DestroyIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEEEvPT_.exit.i.i.i.i.i.i ], [ %.lcssa164, %._crit_edge ] ; 2 uses
+  %.05.i.i.i.i.i.i = phi ptr [ %i.de, %_ZSt8_DestroyIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEEEvPT_.exit.i.i.i.i.i.i ], [ %.lcssa172, %._crit_edge ] ; 2 uses
   %i.da = load ptr, ptr %.05.i.i.i.i.i.i, align 8, !tbaa !149 ; 3 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq ptr %i.da, null
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZSt8_DestroyIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEEEvPT_.exit.i.i.i.i.i.i, label %_ZNKSt14default_deleteIN6duckdb9QueryNodeEEclEPS1_.exit.i.i.i.i.i.i.i.i
@@ -560,17 +561,17 @@ _ZNKSt14default_deleteIN6duckdb9QueryNodeEEclEPS1_.exit.i.i.i.i.i.i.i.i: ; preds
 
 _ZSt8_DestroyIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEEEvPT_.exit.i.i.i.i.i.i: ; preds = %_ZNKSt14default_deleteIN6duckdb9QueryNodeEEclEPS1_.exit.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i
   %i.de = getelementptr inbounds nuw i8, ptr %.05.i.i.i.i.i.i, i64 8 ; 2 uses
-  %.not.i.i.i.i.i.i = icmp eq ptr %i.de, %.lcssa172
+  %.not.i.i.i.i.i.i = icmp eq ptr %i.de, %.lcssa190
   br i1 %.not.i.i.i.i.i.i, label %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i.i.i.i, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !4
 
 _ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i.i.i.i: ; preds = %_ZSt8_DestroyIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEEEvPT_.exit.i.i.i.i.i.i, %._crit_edge
-  %.not.i.i1.i.i.i.i = icmp eq ptr %.lcssa164, null
+  %.not.i.i1.i.i.i.i = icmp eq ptr %.lcssa172, null
   br i1 %.not.i.i1.i.i.i.i, label %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit, label %_ZN6duckdb6vectorINS_10unique_ptrINS_9QueryNodeESt14default_deleteIS2_ELb1EEELb1ESaIS5_EEaSEOS7_.exit
 
 _ZN6duckdb6vectorINS_10unique_ptrINS_9QueryNodeESt14default_deleteIS2_ELb1EEELb1ESaIS5_EEaSEOS7_.exit: ; preds = %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i.i.i.i
-  call void @_ZdlPv(ptr noundef nonnull %.lcssa164) #21
-  %.pre225 = load ptr, ptr %11, align 8, !tbaa !239 ; 4 uses
-  %.pre226 = load ptr, ptr %i.ai, align 8, !tbaa !238 ; 2 uses
+  call void @_ZdlPv(ptr noundef nonnull %.lcssa172) #21
+  %.pre225 = load ptr, ptr %11, align 16, !tbaa !239 ; 4 uses
+  %.pre226 = load ptr, ptr %i.ah, align 8, !tbaa !238 ; 2 uses
   %.not4.i.i.i = icmp eq ptr %.pre225, %.pre226
   br i1 %.not4.i.i.i, label %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i, label %.lr.ph.i.i.i
 
@@ -603,7 +604,7 @@ bb.s:                                             ; preds = %_ZSt8_DestroyIPN6du
 _ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit: ; preds = %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i.i.i.i, %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i, %bb.s
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #20
   %i.dk = load ptr, ptr %i.z, align 8, !tbaa !238 ; 2 uses
-  %i.dl = load ptr, ptr %9, align 8, !tbaa !239   ; 2 uses
+  %i.dl = load ptr, ptr %9, align 16, !tbaa !239  ; 2 uses
   %i.dm = ptrtoint ptr %i.dk to i64
   %i.dn = ptrtoint ptr %i.dl to i64
   %i.do = sub i64 %i.dm, %i.dn
@@ -632,7 +633,7 @@ bb.u:                                             ; preds = %bb.t
   store i64 %i.dz, ptr %i.ds, align 8, !tbaa !149
   store ptr null, ptr %i.dy, align 8, !tbaa !149
   %i.ea = getelementptr inbounds nuw i8, ptr %i.ds, i64 8 ; 2 uses
-  store ptr %i.ea, ptr %i.ai, align 8, !tbaa !238
+  store ptr %i.ea, ptr %i.ah, align 8, !tbaa !238
   br label %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56
 
 bb.v:                                             ; preds = %bb.t
@@ -643,7 +644,7 @@ bb.v:                                             ; preds = %bb.t
   br i1 %i.ee, label %bb.w, label %_ZNKSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE12_M_check_lenEmPKc.exit.i.i.i42
 
 bb.w:                                             ; preds = %bb.v
-  store ptr %i.dv, ptr %11, align 8
+  store ptr %i.dv, ptr %11, align 16
   invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.43) #22
           to label %.noexc54 unwind label %.body.loopexit.split-lp
 
@@ -748,15 +749,15 @@ bb.x:                                             ; preds = %_ZNSt6vectorIN6duck
   br label %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.i.i53
 
 _ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.i.i53: ; preds = %bb.x, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit22.i.i.i50
-  store ptr %i.fg, ptr %i.ai, align 8, !tbaa !238
+  store ptr %i.fg, ptr %i.ah, align 8, !tbaa !238
   %i.fh = getelementptr inbounds nuw [8 x i8], ptr %i.el, i64 %i.ej ; 3 uses
-  store ptr %i.fh, ptr %i.aj, align 8, !tbaa !242
+  store ptr %i.fh, ptr %i.ai, align 16, !tbaa !242
   br label %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56
 
 .body.loopexit:                                   ; preds = %_ZNKSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE12_M_check_lenEmPKc.exit.i.i.i42
   %lpad.loopexit154 = landingpad { ptr, i32 }
           cleanup
-  store ptr %i.dv, ptr %11, align 8
+  store ptr %i.dv, ptr %11, align 16
   br label %.body
 
 .body.loopexit.split-lp:                          ; preds = %bb.w
@@ -766,7 +767,7 @@ _ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESa
 
 bb.y:                                             ; preds = %.lr.ph198
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #20
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %12, i8 0, i64 24, i1 false), !tbaa !237
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %12, i8 0, i64 24, i1 false), !tbaa !237
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
@@ -783,15 +784,17 @@ bb.y:                                             ; preds = %.lr.ph198
   %i.fn = load i64, ptr %i.fk, align 8, !tbaa !149, !noalias !521
   store i64 %i.fn, ptr %5, align 8, !tbaa !149, !noalias !521
   store ptr null, ptr %i.fk, align 8, !tbaa !149, !noalias !521
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %6, i8 0, i64 24, i1 false), !tbaa !237, !noalias !521
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %12, i8 0, i64 24, i1 false), !tbaa !237, !noalias !521
+  %15 = load <2 x ptr>, ptr %12, align 16, !noalias !521
+  store <2 x ptr> %15, ptr %6, align 16, !noalias !521
+  store ptr null, ptr %13, align 16, !tbaa !242, !noalias !521
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %12, i8 0, i64 24, i1 false), !tbaa !237, !noalias !521
   %i.fo = load i8, ptr %i.af, align 1, !tbaa !523, !range !147, !noalias !521, !noundef !148
   %i.fp = trunc nuw i8 %i.fo to i1
   invoke void @_ZN6duckdb16SetOperationNodeC1ENS_16SetOperationTypeENS_10unique_ptrINS_9QueryNodeESt14default_deleteIS3_ELb1EEES6_NS_6vectorIS6_Lb1ESaIS6_EEEb(ptr noundef nonnull align 8 dereferenceable(152) %i.fi, i8 noundef zeroext %i.fl, ptr noundef nonnull %4, ptr noundef nonnull %5, ptr noundef nonnull %6, i1 noundef zeroext %i.fp)
           to label %bb.z unwind label %bb.ab, !noalias !521
 
 bb.z:                                             ; preds = %.noexc80
-  %i.fq = load ptr, ptr %6, align 8, !tbaa !239, !noalias !521 ; 3 uses
+  %i.fq = load ptr, ptr %6, align 16, !tbaa !239, !noalias !521 ; 3 uses
   %i.fr = load ptr, ptr %i.ag, align 8, !tbaa !238, !noalias !521 ; 2 uses
   %.not4.i.i.i.i = icmp eq ptr %i.fq, %i.fr
   br i1 %.not4.i.i.i.i, label %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i.i, label %.lr.ph.i.i.i.i
@@ -815,7 +818,7 @@ _ZSt8_DestroyIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEEE
   br i1 %.not.i.i.i.i78, label %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !4
 
 _ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i.i: ; preds = %_ZSt8_DestroyIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEEEvPT_.exit.i.i.i.i
-  %.pr.i.i = load ptr, ptr %6, align 8, !tbaa !239, !noalias !521
+  %.pr.i.i = load ptr, ptr %6, align 16, !tbaa !239, !noalias !521
   br label %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i.i
 
 _ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i.i: ; preds = %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i.i, %bb.z
@@ -854,7 +857,7 @@ _ZNKSt14default_deleteIN6duckdb9QueryNodeEEclEPS1_.exit.i8.i: ; preds = %_ZNSt10
 bb.ab:                                            ; preds = %.noexc80
   %i.gg = landingpad { ptr, i32 }
           cleanup
-  store ptr %i.dv, ptr %11, align 8
+  store ptr %i.dv, ptr %11, align 16
   call void @_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev(ptr noundef nonnull align 8 dereferenceable(24) %6) #20, !noalias !521
   %i.gh = load ptr, ptr %5, align 8, !tbaa !149, !noalias !521 ; 3 uses
   %.not.i10.i = icmp eq ptr %i.gh, null
@@ -894,7 +897,7 @@ _ZNSt10unique_ptrIN6duckdb16SetOperationNodeESt14default_deleteIS1_EED2Ev.exit.t
   %i.gp = ptrtoint ptr %i.fi to i64
   store i64 %i.gp, ptr %i.ds, align 8, !tbaa !149
   %i.gq = getelementptr inbounds nuw i8, ptr %i.ds, i64 8 ; 2 uses
-  store ptr %i.gq, ptr %i.ai, align 8, !tbaa !238
+  store ptr %i.gq, ptr %i.ah, align 8, !tbaa !238
   br label %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit114
 
 bb.ad:                                            ; preds = %bb.ac
@@ -905,7 +908,7 @@ bb.ad:                                            ; preds = %bb.ac
   br i1 %i.gu, label %bb.ae, label %_ZNKSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE12_M_check_lenEmPKc.exit.i.i.i84
 
 bb.ae:                                            ; preds = %bb.ad
-  store ptr %i.dv, ptr %11, align 8
+  store ptr %i.dv, ptr %11, align 16
   invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.43) #22
           to label %.noexc96 unwind label %_ZNSt10unique_ptrIN6duckdb16SetOperationNodeESt14default_deleteIS1_EED2Ev.exit120.loopexit.split-lp
 
@@ -1005,18 +1008,18 @@ _ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESa
   br i1 %.not.i23.i.i.i94, label %_ZNSt10unique_ptrIN6duckdb16SetOperationNodeESt14default_deleteIS1_EED2Ev.exit.thread282, label %_ZNSt10unique_ptrIN6duckdb16SetOperationNodeESt14default_deleteIS1_EED2Ev.exit
 
 _ZNSt10unique_ptrIN6duckdb16SetOperationNodeESt14default_deleteIS1_EED2Ev.exit.thread282: ; preds = %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit22.i.i.i92
-  store ptr %i.hw, ptr %i.ai, align 8, !tbaa !238
+  store ptr %i.hw, ptr %i.ah, align 8, !tbaa !238
   %i.hx = getelementptr inbounds nuw [8 x i8], ptr %i.hb, i64 %i.gz ; 3 uses
-  store ptr %i.hx, ptr %i.aj, align 8, !tbaa !242
+  store ptr %i.hx, ptr %i.ai, align 16, !tbaa !242
   br label %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit114
 
 _ZNSt10unique_ptrIN6duckdb16SetOperationNodeESt14default_deleteIS1_EED2Ev.exit: ; preds = %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit22.i.i.i92
   call void @_ZdlPv(ptr noundef nonnull %i.dv) #21
-  %.pre223.pre = load ptr, ptr %12, align 8, !tbaa !239 ; 4 uses
-  %.pre224.pre = load ptr, ptr %i.ah, align 8, !tbaa !238 ; 2 uses
-  store ptr %i.hw, ptr %i.ai, align 8, !tbaa !238
+  %.pre223.pre = load ptr, ptr %12, align 16, !tbaa !239 ; 4 uses
+  %.pre224.pre = load ptr, ptr %i.aj, align 8, !tbaa !238 ; 2 uses
+  store ptr %i.hw, ptr %i.ah, align 8, !tbaa !238
   %i.hy = getelementptr inbounds nuw [8 x i8], ptr %i.hb, i64 %i.gz ; 5 uses
-  store ptr %i.hy, ptr %i.aj, align 8, !tbaa !242
+  store ptr %i.hy, ptr %i.ai, align 16, !tbaa !242
   %.not4.i.i.i103 = icmp eq ptr %.pre223.pre, %.pre224.pre
   br i1 %.not4.i.i.i103, label %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i112, label %.lr.ph.i.i.i104
 
@@ -1057,13 +1060,13 @@ _ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESa
 bb.ag:                                            ; preds = %bb.y
   %i.ii = landingpad { ptr, i32 }
           cleanup
-  store ptr %i.dv, ptr %11, align 8
+  store ptr %i.dv, ptr %11, align 16
   br label %.body64
 
 _ZNSt10unique_ptrIN6duckdb16SetOperationNodeESt14default_deleteIS1_EED2Ev.exit120.loopexit: ; preds = %_ZNKSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE12_M_check_lenEmPKc.exit.i.i.i84
   %lpad.loopexit = landingpad { ptr, i32 }
           cleanup
-  store ptr %i.dv, ptr %11, align 8
+  store ptr %i.dv, ptr %11, align 16
   br label %_ZNSt10unique_ptrIN6duckdb16SetOperationNodeESt14default_deleteIS1_EED2Ev.exit120
 
 _ZNSt10unique_ptrIN6duckdb16SetOperationNodeESt14default_deleteIS1_EED2Ev.exit120.loopexit.split-lp: ; preds = %bb.ae
@@ -1088,11 +1091,11 @@ _ZNSt10unique_ptrIN6duckdb16SetOperationNodeESt14default_deleteIS1_EED2Ev.exit12
 _ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE9push_backEOS5_.exit56: ; preds = %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.i.i53, %bb.u, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit114
   %i.im = phi ptr [ %i.fh, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.i.i53 ], [ %i.dq, %bb.u ], [ %i.ie, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit114 ] ; 2 uses
   %i.in = phi ptr [ %i.fh, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.i.i53 ], [ %i.dq, %bb.u ], [ %i.if, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit114 ]
-  %i.io = phi ptr [ %i.fg, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.i.i53 ], [ %i.ea, %bb.u ], [ %i.ig, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit114 ] ; 2 uses
+  %i.io = phi ptr [ %i.fg, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.i.i53 ], [ %i.ea, %bb.u ], [ %i.ig, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit114 ]
   %i.ip = phi ptr [ %i.el, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EE17_M_realloc_insertIJS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_.exit.i.i53 ], [ %i.dv, %bb.u ], [ %i.ih, %_ZNSt6vectorIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEESaIS5_EED2Ev.exit114 ] ; 2 uses
   %i.iq = add i64 %.0197, 2                       ; 2 uses
   %i.ir = load ptr, ptr %i.z, align 8, !tbaa !238 ; 2 uses
-  %i.is = load ptr, ptr %9, align 8, !tbaa !239   ; 3 uses
+  %i.is = load ptr, ptr %9, align 16, !tbaa !239  ; 3 uses
   %i.it = ptrtoint ptr %i.ir to i64
   %i.iu = ptrtoint ptr %i.is to i64
   %i.iv = sub i64 %i.it, %i.iu
@@ -1114,7 +1117,7 @@ bb.ah:                                            ; preds = %._crit_edge201
   %i.iz = load i64, ptr %i.iy, align 8, !tbaa !149
   store i64 %i.iz, ptr %0, align 8, !tbaa !149
   store ptr null, ptr %i.iy, align 8, !tbaa !149
-  %i.ja = load ptr, ptr %9, align 8, !tbaa !239   ; 3 uses
+  %i.ja = load ptr, ptr %9, align 16, !tbaa !239  ; 3 uses
   %i.jb = load ptr, ptr %i.z, align 8, !tbaa !238 ; 2 uses
   %.not4.i.i.i121 = icmp eq ptr %i.ja, %i.jb
   br i1 %.not4.i.i.i121, label %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i130, label %.lr.ph.i.i.i122
@@ -1138,7 +1141,7 @@ _ZSt8_DestroyIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEEE
   br i1 %.not.i.i.i127, label %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i128, label %.lr.ph.i.i.i122, !llvm.loop !4
 
 _ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i128: ; preds = %_ZSt8_DestroyIN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEEEvPT_.exit.i.i.i126
-  %.pr.i129 = load ptr, ptr %9, align 8, !tbaa !239
+  %.pr.i129 = load ptr, ptr %9, align 16, !tbaa !239
   br label %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i130
 
 _ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exit.i130: ; preds = %_ZSt8_DestroyIPN6duckdb10unique_ptrINS0_9QueryNodeESt14default_deleteIS2_ELb1EEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i128, %bb.ah

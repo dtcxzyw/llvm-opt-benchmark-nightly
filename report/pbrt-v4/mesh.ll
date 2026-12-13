@@ -205,7 +205,7 @@ define dso_local void @_ZN4pbrt11TriQuadMesh7ReadPLYERKNSt7__cxx1112basic_string
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca i64, align 8                      ; 6 uses
-  %2 = alloca %"struct.pbrt::FaceCallbackContext", align 8 ; 11 uses
+  %2 = alloca %"struct.pbrt::FaceCallbackContext", align 8 ; 12 uses
   %i.c = alloca i32, align 4                      ; 5 uses
   %i.d = alloca i32, align 4                      ; 4 uses
   %i.e = alloca i32, align 4                      ; 5 uses
@@ -591,7 +591,7 @@ _ZNSt6vectorIiSaIiEE7reserveEm.exit:              ; preds = %_ZNSt6vectorIiSaIiE
   br i1 %i.dl, label %.invoke169, label %bb.ba
 
 bb.ba:                                            ; preds = %_ZNSt6vectorIiSaIiEE7reserveEm.exit
-  %i.dm = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 5 uses
+  %i.dm = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 4 uses
   %i.dn = load ptr, ptr %i.dm, align 8, !tbaa !122
   %i.do = load ptr, ptr %i.dj, align 8, !tbaa !17
   %i.dp = ptrtoint ptr %i.dn to i64
@@ -748,8 +748,8 @@ bb.bm:                                            ; preds = %bb.bl
   %i.fu = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.fv = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
   %i.fw = load ptr, ptr %i.fv, align 8, !tbaa !122
-  %i.fx = load <2 x ptr>, ptr %i.cs, align 8, !tbaa !55
-  store <2 x ptr> %i.fx, ptr %i.fs, align 8, !tbaa !55
+  %i.fx = load <2 x ptr>, ptr %i.cs, align 8
+  store <2 x ptr> %i.fx, ptr %i.fs, align 8
   %i.fy = load ptr, ptr %i.cv, align 8, !tbaa !122
   store ptr %i.fy, ptr %i.fv, align 8, !tbaa !122
   %.not.i.i.i.i.i = icmp eq ptr %i.ft, null
@@ -766,13 +766,14 @@ bb.bn:                                            ; preds = %bb.bm
 _ZNSt6vectorIiSaIiEEaSEOS1_.exit:                 ; preds = %bb.bm, %bb.bn
   %i.gc = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 3 uses
   %i.gd = load ptr, ptr %i.gc, align 8, !tbaa !17 ; 3 uses
-  %i.ge = getelementptr inbounds nuw i8, ptr %0, i64 128
-  %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 136 ; 2 uses
+  %i.ge = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 2 uses
+  %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 136
   %i.gg = load ptr, ptr %i.gf, align 8, !tbaa !122
-  %3 = load <2 x ptr>, ptr %i.dj, align 8, !tbaa !55
-  store <2 x ptr> %3, ptr %i.gc, align 8, !tbaa !55
-  %4 = load ptr, ptr %i.dm, align 8, !tbaa !122
-  store ptr %4, ptr %i.gf, align 8, !tbaa !122
+  %3 = load ptr, ptr %i.dj, align 8, !tbaa !17
+  store ptr %3, ptr %i.gc, align 8, !tbaa !17
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 48
+  %5 = load <2 x ptr>, ptr %4, align 8
+  store <2 x ptr> %5, ptr %i.ge, align 8
   %.not.i.i.i.i.i100 = icmp eq ptr %i.gd, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dj, i8 0, i64 24, i1 false), !tbaa !55
   br i1 %.not.i.i.i.i.i100, label %_ZNSt6vectorIiSaIiEEaSEOS1_.exit101, label %bb.bo

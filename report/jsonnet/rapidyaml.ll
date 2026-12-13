@@ -205,11 +205,11 @@ bb.o:                                             ; preds = %bb.n
   br label %_ZN2c43yml4Tree14_free_list_remEm.exit
 
 _ZN2c43yml4Tree14_free_list_remEm.exit:           ; preds = %bb.n, %bb.o
-  %i.aq = getelementptr inbounds nuw [144 x i8], ptr %.pre.i, i64 %2 ; 7 uses
-  %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 104 ; 3 uses
+  %i.aq = getelementptr inbounds nuw [144 x i8], ptr %.pre.i, i64 %2 ; 4 uses
+  %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 104 ; 2 uses
   %i.as = load i64, ptr %i.ar, align 8, !tbaa !132
   %i.at = getelementptr inbounds nuw [144 x i8], ptr %.pre.i, i64 %i.as ; 2 uses
-  %i.au = getelementptr inbounds nuw i8, ptr %i.aq, i64 112
+  %i.au = getelementptr inbounds nuw i8, ptr %i.aq, i64 112 ; 2 uses
   %.036.i = load i64, ptr %i.au, align 8, !tbaa !102 ; 2 uses
   %.not37.i = icmp eq i64 %.036.i, -1
   br i1 %.not37.i, label %._crit_edge.i, label %.lr.ph.i
@@ -269,20 +269,22 @@ bb.v:                                             ; preds = %bb.u
   br label %_ZN2c43yml4Tree15_copy_hierarchyEmm.exit
 
 _ZN2c43yml4Tree15_copy_hierarchyEmm.exit:         ; preds = %bb.u, %bb.v
-  %5 = load <2 x i64>, ptr %i.ar, align 8, !tbaa !102
-  store <2 x i64> %5, ptr %i.s, align 8, !tbaa !102
-  %6 = getelementptr inbounds nuw i8, ptr %i.aq, i64 120
-  %7 = load i64, ptr %6, align 8, !tbaa !141
-  %i.bm = getelementptr inbounds nuw i8, ptr %i.r, i64 120
-  store i64 %7, ptr %i.bm, align 8, !tbaa !141
+  %5 = load i64, ptr %i.ar, align 8, !tbaa !132
+  store i64 %5, ptr %i.s, align 8, !tbaa !132
+  %6 = load <2 x i64>, ptr %i.au, align 8
+  %i.bm = getelementptr inbounds nuw i8, ptr %i.r, i64 112
+  store <2 x i64> %6, ptr %i.bm, align 8
   %i.bn = load i64, ptr %i.av, align 8, !tbaa !127
   store i64 %i.bn, ptr %i.af, align 8, !tbaa !127
   %i.bo = getelementptr inbounds nuw i8, ptr %i.r, i64 128
   store i64 %i.bd, ptr %i.bo, align 8, !tbaa !128
-  store i32 0, ptr %i.aq, align 8, !tbaa !126
-  %i.bp = getelementptr inbounds nuw i8, ptr %i.aq, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.bp, i8 0, i64 96, i1 false), !tbaa !85
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ar, i8 -1, i64 24, i1 false), !tbaa !102
+  %7 = load ptr, ptr %0, align 8, !tbaa !120
+  %8 = getelementptr inbounds nuw [144 x i8], ptr %7, i64 %2 ; 3 uses
+  store i32 0, ptr %8, align 8, !tbaa !126
+  %9 = getelementptr inbounds nuw i8, ptr %8, i64 8
+  %i.bp = getelementptr inbounds nuw i8, ptr %8, i64 104
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %9, i8 0, i64 96, i1 false), !tbaa !85
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bp, i8 -1, i64 24, i1 false), !tbaa !102
   %i.bq = load ptr, ptr %0, align 8, !tbaa !120   ; 2 uses
   %i.br = getelementptr inbounds nuw [144 x i8], ptr %i.bq, i64 %2 ; 3 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 104
@@ -398,11 +400,11 @@ bb.aj:                                            ; preds = %bb.ai
   br label %_ZN2c43yml4Tree14_free_list_remEm.exit32
 
 _ZN2c43yml4Tree14_free_list_remEm.exit32:         ; preds = %bb.ai, %bb.aj
-  %i.dk = getelementptr inbounds nuw [144 x i8], ptr %.pre.i25, i64 %1 ; 7 uses
-  %i.dl = getelementptr inbounds nuw i8, ptr %i.dk, i64 104 ; 3 uses
+  %i.dk = getelementptr inbounds nuw [144 x i8], ptr %.pre.i25, i64 %1 ; 4 uses
+  %i.dl = getelementptr inbounds nuw i8, ptr %i.dk, i64 104 ; 2 uses
   %i.dm = load i64, ptr %i.dl, align 8, !tbaa !132
   %i.dn = getelementptr inbounds nuw [144 x i8], ptr %.pre.i25, i64 %i.dm ; 2 uses
-  %i.do = getelementptr inbounds nuw i8, ptr %i.dk, i64 112
+  %i.do = getelementptr inbounds nuw i8, ptr %i.dk, i64 112 ; 2 uses
   %.036.i33 = load i64, ptr %i.do, align 8, !tbaa !102 ; 2 uses
   %.not37.i34 = icmp eq i64 %.036.i33, -1
   br i1 %.not37.i34, label %._crit_edge.i39, label %.lr.ph.i35
@@ -462,20 +464,22 @@ bb.aq:                                            ; preds = %bb.ap
   br label %_ZN2c43yml4Tree15_copy_hierarchyEmm.exit42
 
 _ZN2c43yml4Tree15_copy_hierarchyEmm.exit42:       ; preds = %bb.ap, %bb.aq
-  %8 = load <2 x i64>, ptr %i.dl, align 8, !tbaa !102
-  store <2 x i64> %8, ptr %i.cm, align 8, !tbaa !102
-  %9 = getelementptr inbounds nuw i8, ptr %i.dk, i64 120
-  %10 = load i64, ptr %9, align 8, !tbaa !141
-  %i.eg = getelementptr inbounds nuw i8, ptr %i.cl, i64 120
-  store i64 %10, ptr %i.eg, align 8, !tbaa !141
+  %10 = load i64, ptr %i.dl, align 8, !tbaa !132
+  store i64 %10, ptr %i.cm, align 8, !tbaa !132
+  %11 = load <2 x i64>, ptr %i.do, align 8
+  %i.eg = getelementptr inbounds nuw i8, ptr %i.cl, i64 112
+  store <2 x i64> %11, ptr %i.eg, align 8
   %i.eh = load i64, ptr %i.dp, align 8, !tbaa !127
   store i64 %i.eh, ptr %i.cz, align 8, !tbaa !127
   %i.ei = getelementptr inbounds nuw i8, ptr %i.cl, i64 128
   store i64 %i.dx, ptr %i.ei, align 8, !tbaa !128
-  store i32 0, ptr %i.dk, align 8, !tbaa !126
-  %i.ej = getelementptr inbounds nuw i8, ptr %i.dk, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.ej, i8 0, i64 96, i1 false), !tbaa !85
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dl, i8 -1, i64 24, i1 false), !tbaa !102
+  %12 = load ptr, ptr %0, align 8, !tbaa !120
+  %13 = getelementptr inbounds nuw [144 x i8], ptr %12, i64 %1 ; 3 uses
+  store i32 0, ptr %13, align 8, !tbaa !126
+  %14 = getelementptr inbounds nuw i8, ptr %13, i64 8
+  %i.ej = getelementptr inbounds nuw i8, ptr %13, i64 104
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %14, i8 0, i64 96, i1 false), !tbaa !85
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ej, i8 -1, i64 24, i1 false), !tbaa !102
   %i.ek = load ptr, ptr %0, align 8, !tbaa !120   ; 2 uses
   %i.el = getelementptr inbounds nuw [144 x i8], ptr %i.ek, i64 %1 ; 3 uses
   %i.em = getelementptr inbounds nuw i8, ptr %i.el, i64 104
@@ -878,11 +882,11 @@ bb.bb:                                            ; preds = %bb.ax, %bb.ba, %bb.
 define dso_local void @_ZN2c43yml4Tree15_copy_hierarchyEmm(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(256) %0, i64 noundef %1, i64 noundef %2) local_unnamed_addr #34 align 2 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !120    ; 6 uses
-  %i.b = getelementptr inbounds nuw [144 x i8], ptr %i.a, i64 %2 ; 5 uses
+  %i.b = getelementptr inbounds nuw [144 x i8], ptr %i.a, i64 %2 ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 104 ; 2 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !132
   %i.e = getelementptr inbounds nuw [144 x i8], ptr %i.a, i64 %i.d ; 2 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 112
+  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 112 ; 2 uses
   %.036 = load i64, ptr %i.f, align 8, !tbaa !102 ; 2 uses
   %.not37 = icmp eq i64 %.036, -1
   br i1 %.not37, label %._crit_edge, label %.lr.ph
@@ -943,13 +947,12 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %i.x = getelementptr inbounds nuw [144 x i8], ptr %i.a, i64 %1 ; 4 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.x, i64 104
-  %4 = load <2 x i64>, ptr %i.c, align 8, !tbaa !102
-  store <2 x i64> %4, ptr %3, align 8, !tbaa !102
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 120
-  %6 = load i64, ptr %5, align 8, !tbaa !141
-  %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 120
-  store i64 %6, ptr %i.y, align 8, !tbaa !141
+  %3 = load i64, ptr %i.c, align 8, !tbaa !132
+  %4 = getelementptr inbounds nuw i8, ptr %i.x, i64 104
+  store i64 %3, ptr %4, align 8, !tbaa !132
+  %5 = load <2 x i64>, ptr %i.f, align 8
+  %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 112
+  store <2 x i64> %5, ptr %i.y, align 8
   %i.z = load i64, ptr %i.g, align 8, !tbaa !127
   %i.aa = getelementptr inbounds nuw i8, ptr %i.x, i64 136
   store i64 %i.z, ptr %i.aa, align 8, !tbaa !127

@@ -202,10 +202,10 @@ _ZN3pro2v45proxyIN23proxy_rtti_tests_detail10TestFacadeEED2EvQooeqsrT_15destruct
 define dso_local void @_ZN49ProxyRttiTests_TestIndirectCast_Move_Succeed_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %1 = alloca %"struct.pro::v4::detail::proxy_cast_context", align 8 ; 7 uses
-  %2 = alloca %"class.std::optional.113", align 8 ; 9 uses
+  %2 = alloca %"class.std::optional.113", align 16 ; 9 uses
   %3 = alloca %"class.std::vector", align 8       ; 11 uses
   %4 = alloca %"class.pro::v4::proxy", align 8    ; 11 uses
-  %5 = alloca %"class.std::vector", align 8       ; 9 uses
+  %5 = alloca %"class.std::vector", align 16      ; 8 uses
   %6 = alloca %"class.testing::AssertionResult", align 8 ; 10 uses
   %7 = alloca %"class.testing::Message", align 8  ; 7 uses
   %8 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -315,13 +315,13 @@ bb.g:                                             ; preds = %bb.e, %bb.f
 
 bb.h:                                             ; preds = %bb.g
   store i8 0, ptr %i.q, align 8, !tbaa !67, !noalias !118
-  %i.x = load ptr, ptr %2, align 8, !tbaa !59, !noalias !118 ; 3 uses
+  %i.x = load ptr, ptr %2, align 16, !tbaa !59, !noalias !118 ; 3 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq ptr %i.x, null
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZNSt14_Optional_baseISt6vectorIiSaIiEELb0ELb0EED2Ev.exit.i, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.z = load ptr, ptr %i.y, align 8, !tbaa !60, !noalias !118
+  %i.z = load ptr, ptr %i.y, align 16, !tbaa !60, !noalias !118
   %i.aa = ptrtoint ptr %i.z to i64
   %i.ab = ptrtoint ptr %i.x to i64
   %i.ac = sub i64 %i.aa, %i.ab
@@ -336,19 +336,19 @@ bb.j:                                             ; preds = %bb.f
   unreachable
 
 bb.k:                                             ; preds = %_ZN3pro2v46invokeINS0_6detail19proxy_cast_dispatchEFvNS2_18proxy_cast_contextEOEJRS4_EEENS2_15overload_traitsIT0_E11return_typeEONS0_23proxy_indirect_accessorIN23proxy_rtti_tests_detail10TestFacadeEEEDpOT1_.exit.i
-  %13 = load ptr, ptr %2, align 8, !tbaa !59, !noalias !118 ; 4 uses
-  store ptr %13, ptr %5, align 8, !tbaa !59, !alias.scope !118
-  %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.ae = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %14 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %15 = load <2 x ptr>, ptr %i.ae, align 8, !tbaa !25, !noalias !118
-  %16 = load ptr, ptr %i.ae, align 8, !tbaa !61, !noalias !118 ; 2 uses
-  store <2 x ptr> %15, ptr %i.ad, align 8, !tbaa !25, !alias.scope !118
+  %13 = load <2 x ptr>, ptr %2, align 16, !noalias !118 ; 2 uses
+  store <2 x ptr> %13, ptr %5, align 16, !alias.scope !118
+  %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %14 = load ptr, ptr %i.ae, align 16, !tbaa !60, !noalias !118
+  store ptr %14, ptr %i.ad, align 16, !tbaa !60, !alias.scope !118
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21, !noalias !118
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #21
-  %17 = ptrtoint ptr %16 to i64
-  %18 = ptrtoint ptr %13 to i64
-  %i.af = sub i64 %17, %18                        ; 2 uses
+  %15 = ptrtoint <2 x ptr> %13 to <2 x i64>       ; 2 uses
+  %16 = extractelement <2 x i64> %15, i64 1       ; 2 uses
+  %17 = extractelement <2 x i64> %15, i64 0       ; 3 uses
+  %18 = inttoptr i64 %17 to ptr
+  %i.af = sub i64 %16, %17                        ; 2 uses
   %i.ag = load ptr, ptr %i.d, align 8, !tbaa !61, !noalias !119
   %i.ah = load ptr, ptr %3, align 8, !tbaa !59, !noalias !119 ; 2 uses
   %i.ai = ptrtoint ptr %i.ag to i64
@@ -358,11 +358,11 @@ bb.k:                                             ; preds = %_ZN3pro2v46invokeIN
   br i1 %i.al, label %bb.l, label %_ZSteqIiSaIiEEbRKSt6vectorIT_T0_ES6_.exit.thread6.i.i
 
 bb.l:                                             ; preds = %bb.k
-  %.not.not.i.i.i.i.i.i.i = icmp eq ptr %16, %13
+  %.not.not.i.i.i.i.i.i.i = icmp eq i64 %16, %17
   br i1 %.not.not.i.i.i.i.i.i.i, label %_ZSteqIiSaIiEEbRKSt6vectorIT_T0_ES6_.exit.thread.i.i, label %_ZSteqIiSaIiEEbRKSt6vectorIT_T0_ES6_.exit.i.i
 
 _ZSteqIiSaIiEEbRKSt6vectorIT_T0_ES6_.exit.i.i:    ; preds = %bb.l
-  %bcmp.i.i.i.i.i.i.i = call i32 @bcmp(ptr %13, ptr %i.ah, i64 %i.af), !noalias !119
+  %bcmp.i.i.i.i.i.i.i = call i32 @bcmp(ptr %18, ptr %i.ah, i64 %i.af), !noalias !119
   %.not9.i.i.i.i.i.i.i = icmp eq i32 %bcmp.i.i.i.i.i.i.i, 0
   br i1 %.not9.i.i.i.i.i.i.i, label %_ZSteqIiSaIiEEbRKSt6vectorIT_T0_ES6_.exit.thread.i.i, label %_ZSteqIiSaIiEEbRKSt6vectorIT_T0_ES6_.exit.thread6.i.i
 
@@ -658,12 +658,12 @@ _ZN7testing15AssertionResultD2Ev.exit55:          ; preds = %bb.z, %bb.al, %_ZNK
   br label %bb.an
 
 bb.an:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit, %_ZN7testing15AssertionResultD2Ev.exit55
-  %i.cx = load ptr, ptr %5, align 8, !tbaa !59    ; 3 uses
+  %i.cx = load ptr, ptr %5, align 16, !tbaa !59   ; 3 uses
   %.not.i.i.i56 = icmp eq ptr %i.cx, null
   br i1 %.not.i.i.i56, label %_ZNSt6vectorIiSaIiEED2Ev.exit, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
-  %i.cy = load ptr, ptr %14, align 8, !tbaa !60
+  %i.cy = load ptr, ptr %i.ad, align 16, !tbaa !60
   %i.cz = ptrtoint ptr %i.cy to i64
   %i.da = ptrtoint ptr %i.cx to i64
   %i.db = sub i64 %i.cz, %i.da
@@ -701,12 +701,12 @@ _ZNSt6vectorIiSaIiEED2Ev.exit61:                  ; preds = %_ZN3pro2v45proxyIN2
 
 bb.ar:                                            ; preds = %_ZN7testing7MessageD2Ev.exit50, %bb.aa
   %.pn19.pn.pn.pn = phi { ptr, i32 } [ %.pn19.pn.pn, %_ZN7testing7MessageD2Ev.exit50 ], [ %.pn.pn.pn, %bb.aa ] ; 2 uses
-  %i.dj = load ptr, ptr %5, align 8, !tbaa !59    ; 3 uses
+  %i.dj = load ptr, ptr %5, align 16, !tbaa !59   ; 3 uses
   %.not.i.i.i62 = icmp eq ptr %i.dj, null
   br i1 %.not.i.i.i62, label %.body29, label %bb.as
 
 bb.as:                                            ; preds = %bb.ar
-  %i.dk = load ptr, ptr %14, align 8, !tbaa !60
+  %i.dk = load ptr, ptr %i.ad, align 16, !tbaa !60
   %i.dl = ptrtoint ptr %i.dk to i64
   %i.dm = ptrtoint ptr %i.dj to i64
   %i.dn = sub i64 %i.dl, %i.dm
@@ -749,7 +749,7 @@ bb.au:                                            ; preds = %.body27
 define dso_local void @_ZN46ProxyRttiTests_TestIndirectCast_Move_Fail_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %1 = alloca %"struct.pro::v4::detail::proxy_cast_context", align 8 ; 7 uses
-  %2 = alloca %"class.std::optional.162", align 8 ; 9 uses
+  %2 = alloca %"class.std::optional.162", align 16 ; 9 uses
   %3 = alloca %"class.pro::v4::proxy", align 8    ; 10 uses
   %4 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %5 = alloca %"class.testing::Message", align 8  ; 7 uses
@@ -766,14 +766,14 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !129)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !130)
   %i.b = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #24
-          to label %_ZNSt6vectorIiSaIiEED2Ev.exit unwind label %_ZNSt6vectorIiSaIiEED2Ev.exit24, !noalias !131 ; 4 uses
+          to label %_ZNSt6vectorIiSaIiEED2Ev.exit unwind label %_ZNSt6vectorIiSaIiEED2Ev.exit24, !noalias !131 ; 3 uses
 
 _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %.sroa.037.0.vec.insert = insertelement <2 x ptr> poison, ptr %i.a, i64 0
   %8 = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 2 uses
-  store ptr %i.a, ptr %i.b, align 8, !tbaa !59, !noalias !131
-  %9 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store ptr %8, ptr %9, align 8, !tbaa !61, !noalias !131
+  %.sroa.037.8.vec.insert = insertelement <2 x ptr> %.sroa.037.0.vec.insert, ptr %8, i64 1
+  store <2 x ptr> %.sroa.037.8.vec.insert, ptr %i.b, align 8, !noalias !131
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store ptr %8, ptr %i.d, align 8, !tbaa !60, !noalias !131
   store ptr %i.b, ptr %i.c, align 8, !tbaa !65, !alias.scope !131
@@ -814,13 +814,13 @@ bb.c:                                             ; preds = %_ZNSt6vectorIiSaIiE
 
 bb.d:                                             ; preds = %bb.c
   store i8 0, ptr %i.e, align 8, !tbaa !134, !noalias !132
-  %i.l = load ptr, ptr %2, align 8, !tbaa !136, !noalias !132 ; 3 uses
+  %i.l = load ptr, ptr %2, align 16, !tbaa !136, !noalias !132 ; 3 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq ptr %i.l, null
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZNSt14_Optional_baseISt6vectorIdSaIdEELb0ELb0EED2Ev.exit.i, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !137, !noalias !132
+  %i.n = load ptr, ptr %i.m, align 16, !tbaa !137, !noalias !132
   %i.o = ptrtoint ptr %i.n to i64
   %i.p = ptrtoint ptr %i.l to i64
   %i.q = sub i64 %i.o, %i.p
@@ -838,18 +838,19 @@ bb.f:                                             ; preds = %bb.b
   unreachable
 
 bb.g:                                             ; preds = %_ZN3pro2v46invokeINS0_6detail19proxy_cast_dispatchEFvNS2_18proxy_cast_contextEOEJRS4_EEENS2_15overload_traitsIT0_E11return_typeEONS0_23proxy_indirect_accessorIN23proxy_rtti_tests_detail10TestFacadeEEEDpOT1_.exit.i
-  %10 = load ptr, ptr %2, align 8, !tbaa !136, !noalias !132 ; 3 uses
+  %9 = load <2 x ptr>, ptr %2, align 16, !noalias !132
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.v = load ptr, ptr %i.u, align 8, !tbaa !137, !noalias !132
+  %i.v = load ptr, ptr %i.u, align 16, !tbaa !137, !noalias !132
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21, !noalias !132
-  %.not.i.i.i21 = icmp eq ptr %10, null
+  %.sroa.0.0.vec.extract = extractelement <2 x ptr> %9, i64 0 ; 3 uses
+  %.not.i.i.i21 = icmp eq ptr %.sroa.0.0.vec.extract, null
   br i1 %.not.i.i.i21, label %bb.k, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.w = ptrtoint ptr %i.v to i64
-  %i.x = ptrtoint ptr %10 to i64
+  %i.x = ptrtoint ptr %.sroa.0.0.vec.extract to i64
   %i.y = sub i64 %i.w, %i.x
-  call void @_ZdlPvm(ptr noundef nonnull %10, i64 noundef %i.y) #22
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0.0.vec.extract, i64 noundef %i.y) #22
   br label %bb.k
 
 _ZNSt6vectorIiSaIiEED2Ev.exit24:                  ; preds = %bb.a

@@ -89,7 +89,7 @@ bb.a:
   %0 = alloca %"struct.struct_pack::serialize_buffer_size", align 8 ; 5 uses
   %1 = alloca %"struct.struct_pack::detail::memory_reader", align 8 ; 5 uses
   %2 = alloca %"class.struct_pack::detail::unpacker", align 8 ; 4 uses
-  %3 = alloca %"class.tl::expected", align 8      ; 12 uses
+  %3 = alloca %"class.tl::expected", align 16     ; 11 uses
   %4 = alloca %"class.tl::unexpected", align 4    ; 4 uses
   %5 = alloca %"class.std::vector", align 8       ; 15 uses
   %i.a = alloca i32, align 4                      ; 5 uses
@@ -174,7 +174,7 @@ bb.d:                                             ; preds = %_ZNSt6vectorIN13my_
 _ZN11struct_pack9serializeITkNS_6detail18struct_pack_bufferESt6vectorIcSaIcEEJS2_IN13my_name_space7array2DESaIS6_EEEEET_DpRKT0_.exit: ; preds = %_ZNSt6vectorIN13my_name_space7array2DESaIS1_EE12emplace_backIJiiEEERS1_DpOT_.exit14
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16, !noalias !71
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %3, i8 0, i64 24, i1 false), !noalias !71
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(25) %3, i8 0, i64 24, i1 false), !noalias !71
   store i8 1, ptr %i.ad, align 8, !tbaa !29, !noalias !71
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #16, !noalias !71
   %i.ae = load ptr, ptr %6, align 8, !tbaa !26, !noalias !71 ; 3 uses
@@ -225,33 +225,35 @@ bb.h:                                             ; preds = %bb.g
   br label %_ZN2tl6detail21expected_storage_baseISt6vectorIN13my_name_space7array2DESaIS4_EEN11struct_pack8err_codeELb0ELb1EED2Ev.exit
 
 bb.i:                                             ; preds = %bb.g
-  %10 = load ptr, ptr %3, align 8, !tbaa !23, !noalias !71 ; 5 uses
-  %i.at = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.au = load ptr, ptr %i.at, align 8, !tbaa !20, !noalias !71 ; 2 uses
-  %11 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %12 = load ptr, ptr %11, align 8, !tbaa !21, !noalias !71
+  %10 = load <2 x ptr>, ptr %3, align 16, !noalias !71
+  %i.at = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %i.au = load ptr, ptr %i.at, align 16, !tbaa !21, !noalias !71
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #16, !noalias !71
-  %.not4.i.i.i.i = icmp eq ptr %10, %i.au
+  %11 = ptrtoint <2 x ptr> %10 to <2 x i64>       ; 2 uses
+  %12 = extractelement <2 x i64> %11, i64 0       ; 4 uses
+  %13 = inttoptr i64 %12 to ptr                   ; 2 uses
+  %14 = extractelement <2 x i64> %11, i64 1       ; 2 uses
+  %15 = inttoptr i64 %14 to ptr
+  %.not4.i.i.i.i = icmp eq i64 %12, %14
   br i1 %.not4.i.i.i.i, label %_ZSt8_DestroyIPN13my_name_space7array2DES1_EvT_S3_RSaIT0_E.exit.i.i, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.i, %.lr.ph.i.i.i.i
-  %.05.i.i.i.i = phi ptr [ %i.ax, %.lr.ph.i.i.i.i ], [ %10, %bb.i ] ; 2 uses
+  %.05.i.i.i.i = phi ptr [ %i.ax, %.lr.ph.i.i.i.i ], [ %13, %bb.i ] ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %.05.i.i.i.i, i64 8
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !22
   call void @free(ptr noundef %i.aw) #16
   %i.ax = getelementptr inbounds nuw i8, ptr %.05.i.i.i.i, i64 16 ; 2 uses
-  %.not.i.i.i.i18 = icmp eq ptr %i.ax, %i.au
+  %.not.i.i.i.i18 = icmp eq ptr %i.ax, %15
   br i1 %.not.i.i.i.i18, label %_ZSt8_DestroyIPN13my_name_space7array2DES1_EvT_S3_RSaIT0_E.exit.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !0
 
 _ZSt8_DestroyIPN13my_name_space7array2DES1_EvT_S3_RSaIT0_E.exit.i.i: ; preds = %.lr.ph.i.i.i.i, %bb.i
-  %.not.i.i1.i.i = icmp eq ptr %10, null
+  %.not.i.i1.i.i = icmp eq i64 %12, 0
   br i1 %.not.i.i1.i.i, label %_ZN2tl6detail21expected_storage_baseISt6vectorIN13my_name_space7array2DESaIS4_EEN11struct_pack8err_codeELb0ELb1EED2Ev.exit, label %bb.j
 
 bb.j:                                             ; preds = %_ZSt8_DestroyIPN13my_name_space7array2DES1_EvT_S3_RSaIT0_E.exit.i.i
-  %13 = ptrtoint ptr %12 to i64
-  %i.ay = ptrtoint ptr %10 to i64
-  %i.az = sub i64 %13, %i.ay
-  call void @_ZdlPvm(ptr noundef nonnull %10, i64 noundef %i.az) #18
+  %i.ay = ptrtoint ptr %i.au to i64
+  %i.az = sub i64 %i.ay, %12
+  call void @_ZdlPvm(ptr noundef nonnull %13, i64 noundef %i.az) #18
   br label %_ZN2tl6detail21expected_storage_baseISt6vectorIN13my_name_space7array2DESaIS4_EEN11struct_pack8err_codeELb0ELb1EED2Ev.exit
 
 _ZN2tl6detail21expected_storage_baseISt6vectorIN13my_name_space7array2DESaIS4_EEN11struct_pack8err_codeELb0ELb1EED2Ev.exit: ; preds = %bb.h, %_ZSt8_DestroyIPN13my_name_space7array2DES1_EvT_S3_RSaIT0_E.exit.i.i, %bb.j
@@ -609,8 +611,8 @@ _ZN2tl8expectedISt6vectorIN13my_name_space7array2DESaIS3_EEN11struct_pack8err_co
   br label %_ZN2tl6detail21expected_storage_baseISt6vectorIN13my_name_space7array2DESaIS4_EEN11struct_pack8err_codeELb0ELb1EED2Ev.exit
 
 _ZSt8_DestroyIPN13my_name_space7array2DES1_EvT_S3_RSaIT0_E.exit.i.i: ; preds = %bb.f
-  %i.t = load <2 x ptr>, ptr %3, align 16, !tbaa !17
-  store <2 x ptr> %i.t, ptr %0, align 8, !tbaa !17
+  %i.t = load <2 x ptr>, ptr %3, align 16
+  store <2 x ptr> %i.t, ptr %0, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.v = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.w = load ptr, ptr %i.v, align 16, !tbaa !21

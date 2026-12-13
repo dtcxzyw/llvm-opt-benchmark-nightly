@@ -204,7 +204,7 @@ _ZN12lldb_private23OptionValueFileSpecList18AppendCurrentValueERKNS_8FileSpecE.e
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local void @_ZNK12lldb_private11OptionValue20GetFileSpecListValueEv(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::optional.78") align 8 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(104) %1) local_unnamed_addr #0 align 2 {
 bb.a:
-  %2 = alloca %"class.lldb_private::FileSpecList", align 8 ; 4 uses
+  %2 = alloca %"class.lldb_private::FileSpecList", align 16 ; 8 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
   %i.b = tail call noundef i32 @pthread_mutex_lock(ptr noundef nonnull align 8 dereferenceable(40) %i.a) #17 ; 2 uses
   %.not.i.i = icmp eq i32 %i.b, 0
@@ -224,6 +224,7 @@ _ZNSt10lock_guardISt5mutexEC2ERS0_.exit:          ; preds = %bb.a
 
 bb.c:                                             ; preds = %_ZNSt10lock_guardISt5mutexEC2ERS0_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !132)
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 104 ; 2 uses
   %i.h = tail call noundef i32 @pthread_mutex_lock(ptr noundef nonnull align 8 dereferenceable(40) %i.g) #17, !noalias !132 ; 2 uses
   %.not.i.i.i = icmp eq i32 %i.h, 0
@@ -263,7 +264,10 @@ _ZNSt12_Vector_baseIN12lldb_private8FileSpecESaIS1_EEC2EmRKS2_.exit.i.i.i: ; pre
   %i.s = phi ptr [ %.pre1.i, %_ZNSt15__new_allocatorIN12lldb_private8FileSpecEE8allocateEmPKv.exit.i.i.i.i.i.i ], [ %i.k, %_ZNSt10lock_guardISt15recursive_mutexEC2ERS0_.exit.i ] ; 2 uses
   %i.t = phi ptr [ %.pre.i, %_ZNSt15__new_allocatorIN12lldb_private8FileSpecEE8allocateEmPKv.exit.i.i.i.i.i.i ], [ %i.l, %_ZNSt10lock_guardISt15recursive_mutexEC2ERS0_.exit.i ] ; 2 uses
   %i.u = phi ptr [ %i.r, %_ZNSt15__new_allocatorIN12lldb_private8FileSpecEE8allocateEmPKv.exit.i.i.i.i.i.i ], [ null, %_ZNSt10lock_guardISt15recursive_mutexEC2ERS0_.exit.i ] ; 4 uses
-  %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 %i.o
+  store ptr %i.u, ptr %2, align 16, !tbaa !136, !alias.scope !132
+  %3 = getelementptr inbounds nuw i8, ptr %i.u, i64 %i.o ; 2 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store ptr %3, ptr %i.v, align 16, !tbaa !138, !alias.scope !132
   %.not7.i.i.i.i.i.i.i = icmp eq ptr %i.t, %i.s
   br i1 %.not7.i.i.i.i.i.i.i, label %_ZNK12lldb_private23OptionValueFileSpecList15GetCurrentValueEv.exit, label %.lr.ph.i.i.i.i.i.i.i
 
@@ -278,13 +282,14 @@ _ZNSt12_Vector_baseIN12lldb_private8FileSpecESaIS1_EEC2EmRKS2_.exit.i.i.i: ; pre
 
 _ZNK12lldb_private23OptionValueFileSpecList15GetCurrentValueEv.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i, %_ZNSt12_Vector_baseIN12lldb_private8FileSpecESaIS1_EEC2EmRKS2_.exit.i.i.i
   %.0.lcssa.i.i.i.i.i.i.i = phi ptr [ %i.u, %_ZNSt12_Vector_baseIN12lldb_private8FileSpecESaIS1_EEC2EmRKS2_.exit.i.i.i ], [ %i.x, %.lr.ph.i.i.i.i.i.i.i ]
-  %3 = tail call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.g) #17, !noalias !132 ; 0 uses
-  store ptr %i.u, ptr %0, align 8, !tbaa !136
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.0.lcssa.i.i.i.i.i.i.i, ptr %4, align 8, !tbaa !135
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store ptr %.0.lcssa.i.i.i.i.i.i.i, ptr %4, align 8, !tbaa !135, !alias.scope !132
+  %5 = tail call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.g) #17, !noalias !132 ; 0 uses
+  %6 = load <2 x ptr>, ptr %2, align 16
+  store <2 x ptr> %6, ptr %0, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.v, ptr %i.y, align 8, !tbaa !138
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false), !tbaa !137
+  store ptr %3, ptr %i.y, align 8, !tbaa !138
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %2, i8 0, i64 24, i1 false), !tbaa !137
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 1, ptr %i.z, align 8, !tbaa !140
   call void @_ZN12lldb_private12FileSpecListD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %2) #17

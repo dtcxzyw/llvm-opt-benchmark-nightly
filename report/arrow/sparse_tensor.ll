@@ -204,7 +204,7 @@ bb.v:                                             ; preds = %_ZN5arrow6StatusD2E
 define internal fastcc noundef zeroext i1 @_ZN5arrow12_GLOBAL__N_132DetectSparseCOOIndexCanonicalityERKSt10shared_ptrINS_6TensorEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0) unnamed_addr #0 personality ptr @__gxx_personality_v0 !guid !280 {
 bb.a:
   %1 = alloca %"class.std::vector", align 16      ; 16 uses
-  %2 = alloca %"class.std::vector", align 16      ; 17 uses
+  %2 = alloca %"class.std::vector", align 16      ; 18 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !118
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !123  ; 2 uses
@@ -225,10 +225,10 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph53:                                         ; preds = %bb.b
   %i.h = icmp sgt i64 %.fr69, 0
-  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.l = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.l = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   br i1 %i.h, label %.lr.ph53.split.us, label %.lr.ph53.split
 
 .lr.ph53.split.us:                                ; preds = %.lr.ph53, %.critedge.us
@@ -259,11 +259,12 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not, label %.critedge33thread-pre-split, label %.critedge.us
 
 .critedge.us:                                     ; preds = %._crit_edge.us
-  store ptr %i.w, ptr %1, align 16, !tbaa !123
-  %3 = load <2 x ptr>, ptr %i.k, align 8, !tbaa !88
+  %3 = load <2 x ptr>, ptr %2, align 16
+  %4 = load ptr, ptr %i.l, align 16, !tbaa !148
   store ptr %i.v, ptr %2, align 16, !tbaa !123
   %i.t = load <2 x ptr>, ptr %i.i, align 8, !tbaa !88
-  store <2 x ptr> %3, ptr %i.i, align 8, !tbaa !88
+  store <2 x ptr> %3, ptr %1, align 16
+  store ptr %4, ptr %i.j, align 16, !tbaa !148
   store <2 x ptr> %i.t, ptr %i.k, align 8, !tbaa !88
   %i.u = add nuw nsw i64 %.02451.us, 1            ; 2 uses
   %exitcond76.not = icmp eq i64 %i.u, %i.d
@@ -271,7 +272,7 @@ bb.e:                                             ; preds = %bb.d
 
 .preheader.us:                                    ; preds = %.lr.ph53.split.us
   %i.v = load ptr, ptr %1, align 16, !tbaa !123   ; 3 uses
-  %i.w = load ptr, ptr %2, align 16, !tbaa !123   ; 3 uses
+  %i.w = load ptr, ptr %2, align 16, !tbaa !123   ; 2 uses
   br label %bb.c
 
 .lr.ph53.split:                                   ; preds = %.lr.ph53
@@ -289,12 +290,12 @@ bb.e:                                             ; preds = %bb.d
 
 .preheader:                                       ; preds = %.lr.ph53.split.split
   %i.y = load ptr, ptr %i.j, align 16, !tbaa !148
-  %i.z = load <2 x ptr>, ptr %2, align 16, !tbaa !88
+  %i.z = load <2 x ptr>, ptr %2, align 16
   %i.aa = load ptr, ptr %i.l, align 16, !tbaa !148
   store ptr %i.aa, ptr %i.j, align 16, !tbaa !148
   %i.ab = load <2 x ptr>, ptr %1, align 16, !tbaa !88
   %i.ac = load ptr, ptr %1, align 16, !tbaa !123
-  store <2 x ptr> %i.z, ptr %1, align 16, !tbaa !88
+  store <2 x ptr> %i.z, ptr %1, align 16
   store <2 x ptr> %i.ab, ptr %2, align 16, !tbaa !88
   store ptr %i.y, ptr %i.l, align 16, !tbaa !148
   %i.ad = add nuw nsw i64 %.02451, 1              ; 2 uses

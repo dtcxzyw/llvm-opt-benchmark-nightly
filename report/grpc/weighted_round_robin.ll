@@ -204,7 +204,7 @@ bb.a:
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %9 = alloca %"class.absl::lts_20250512::AlphaNum", align 8 ; 6 uses
   %10 = alloca %"class.absl::lts_20250512::AlphaNum", align 8 ; 6 uses
-  %11 = alloca %"class.std::vector.24", align 8   ; 12 uses
+  %11 = alloca %"class.std::vector.24", align 16  ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #36
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #36
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #36
@@ -279,7 +279,7 @@ bb.d:                                             ; preds = %_ZNSt7__cxx1112basi
 bb.e:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #36
   %i.t = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %11, i8 0, i64 24, i1 false)
   %i.u = load i64, ptr %i.t, align 8, !tbaa !83
   %i.v = load ptr, ptr @_ZN9grpc_core19NoDestructSingletonINS_11json_detail10AutoLoaderISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS9_EEEEE6value_E, align 8, !tbaa !25
   %i.w = load ptr, ptr %i.v, align 8
@@ -289,7 +289,6 @@ bb.e:                                             ; preds = %bb.b
 bb.f:                                             ; preds = %bb.e
   %i.x = load i64, ptr %i.t, align 8, !tbaa !83
   %i.y = icmp ugt i64 %i.x, %i.u
-  %.pre = load ptr, ptr %11, align 8, !tbaa !74   ; 4 uses
   br i1 %i.y, label %bb.h, label %.thread45
 
 bb.g:                                             ; preds = %bb.e
@@ -300,17 +299,19 @@ bb.g:                                             ; preds = %bb.e
   br label %bb.m
 
 .thread45:                                        ; preds = %bb.f
-  store ptr %.pre, ptr %0, align 8, !tbaa !74
-  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.ab = getelementptr inbounds nuw i8, ptr %11, i64 8
-  %12 = load <2 x ptr>, ptr %i.ab, align 8, !tbaa !59
-  store <2 x ptr> %12, ptr %i.aa, align 8, !tbaa !59
+  %12 = load <2 x ptr>, ptr %11, align 16
+  store <2 x ptr> %12, ptr %0, align 8
+  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.ab = getelementptr inbounds nuw i8, ptr %11, i64 16
+  %13 = load ptr, ptr %i.ab, align 16, !tbaa !77
+  store ptr %13, ptr %i.aa, align 8, !tbaa !77
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 1, ptr %i.ac, align 8, !tbaa !55
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #36
   br label %bb.k
 
 bb.h:                                             ; preds = %bb.f
+  %.pre = load ptr, ptr %11, align 16, !tbaa !74  ; 3 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %11, i64 8
   %.pre26 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !75 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -337,7 +338,7 @@ _ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit.i.i
   br i1 %.not.i.i.i, label %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !0
 
 _ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit.i.i.i
-  %.pr.i = load ptr, ptr %11, align 8, !tbaa !74
+  %.pr.i = load ptr, ptr %11, align 16, !tbaa !74
   br label %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i
 
 _ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i, %bb.h
@@ -347,7 +348,7 @@ _ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSa
 
 bb.i:                                             ; preds = %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i
   %i.al = getelementptr inbounds nuw i8, ptr %11, i64 16
-  %i.am = load ptr, ptr %i.al, align 8, !tbaa !77
+  %i.am = load ptr, ptr %i.al, align 16, !tbaa !77
   %i.an = ptrtoint ptr %i.am to i64
   %i.ao = ptrtoint ptr %i.ak to i64
   %i.ap = sub i64 %i.an, %i.ao
@@ -750,16 +751,16 @@ _ZNSt12__shared_ptrIN9grpc_core21StaticStrideSchedulerELN9__gnu_cxx12_Lock_polic
   %i.iu = getelementptr inbounds nuw i8, ptr %25, i64 16 ; 3 uses
   %i.iv = load ptr, ptr %i.iu, align 16, !tbaa !261, !noalias !619
   call void %i.iv(i1 noundef zeroext false, ptr noundef nonnull align 16 dereferenceable(64) %25, ptr noundef nonnull align 16 dereferenceable(64) %i.it) #36, !noalias !619, !inline_history !601
-  %36 = getelementptr inbounds nuw i8, ptr %i.iq, i64 32
-  %i.iw = getelementptr inbounds nuw i8, ptr %25, i64 24
-  %37 = load <2 x ptr>, ptr %i.iu, align 16, !tbaa !88, !noalias !619
-  store <2 x ptr> %37, ptr %36, align 16, !tbaa !88, !noalias !619
+  %36 = load <2 x ptr>, ptr %i.iu, align 16, !noalias !619
+  %i.iw = getelementptr inbounds nuw i8, ptr %i.iq, i64 32
+  %37 = getelementptr inbounds nuw i8, ptr %25, i64 24
+  store <2 x ptr> %36, ptr %i.iw, align 16, !noalias !619
   store ptr @_ZN4absl12lts_2025051222internal_any_invocable12EmptyManagerENS1_14FunctionToCallEPNS1_15TypeErasedStateES4_, ptr %i.iu, align 16, !tbaa !261, !noalias !619
-  store ptr null, ptr %i.iw, align 8, !tbaa !617, !noalias !619
+  store ptr null, ptr %37, align 8, !tbaa !617, !noalias !619
   %i.ix = getelementptr inbounds nuw i8, ptr %i.iq, i64 48
   %i.iy = getelementptr inbounds nuw i8, ptr %25, i64 32 ; 2 uses
-  %i.iz = load <2 x ptr>, ptr %i.iy, align 16, !tbaa !620, !noalias !619
-  store <2 x ptr> %i.iz, ptr %i.ix, align 16, !tbaa !620, !noalias !619
+  %i.iz = load <2 x ptr>, ptr %i.iy, align 16, !noalias !619
+  store <2 x ptr> %i.iz, ptr %i.ix, align 16, !noalias !619
   %i.ja = getelementptr inbounds nuw i8, ptr %i.iq, i64 64
   %i.jb = getelementptr inbounds nuw i8, ptr %25, i64 48
   %i.jc = load ptr, ptr %i.jb, align 16, !tbaa !266, !noalias !619

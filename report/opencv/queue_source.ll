@@ -202,17 +202,17 @@ declare void @_ZNSt18condition_variableD1Ev(ptr noundef nonnull align 8 dead_on_
 define linkonce_odr hidden void @_ZNSt5dequeIN2cv7GRunArgESaIS1_EED2Ev(ptr noundef nonnull align 8 dead_on_return(80) dereferenceable(80) %0) unnamed_addr #6 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %1 = load ptr, ptr %i.a, align 8, !tbaa !65, !noalias !185 ; 2 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !67, !noalias !185
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !64, !noalias !185 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %i.f = load ptr, ptr %2, align 8, !tbaa !65, !noalias !186
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %.sroa.05.0.vec.extract = load ptr, ptr %i.a, align 8, !noalias !185 ; 2 uses
+  %i.c = load ptr, ptr %1, align 8, !noalias !185
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.e = load ptr, ptr %i.d, align 8, !noalias !185 ; 2 uses
+  %i.f = load ptr, ptr %i.b, align 8, !noalias !186
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !66, !noalias !186
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !64, !noalias !186 ; 3 uses
+  %i.h = load ptr, ptr %i.g, align 8, !noalias !186
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 72
+  %i.j = load ptr, ptr %i.i, align 8, !noalias !186 ; 3 uses
   %.06.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 2 uses
   %i.k = icmp ult ptr %.06.i.i, %i.j
   br i1 %i.k, label %.lr.ph.i.i, label %._crit_edge.i.i
@@ -234,11 +234,11 @@ bb.a:
   br i1 %i.n, label %.lr.ph.i.i, label %._crit_edge.i.i, !llvm.loop !184
 
 bb.b:                                             ; preds = %._crit_edge.i.i
-  invoke void @_ZNSt12_Destroy_auxILb0EE9__destroyIPN2cv7GRunArgEEEvT_S5_(ptr noundef %1, ptr noundef %i.c)
+  invoke void @_ZNSt12_Destroy_auxILb0EE9__destroyIPN2cv7GRunArgEEEvT_S5_(ptr noundef %.sroa.05.0.vec.extract, ptr noundef %i.c)
           to label %_ZNSt5dequeIN2cv7GRunArgESaIS1_EE19_M_destroy_data_auxESt15_Deque_iteratorIS1_RS1_PS1_ES7_.exit.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZNSt5dequeIN2cv7GRunArgESaIS1_EE19_M_destroy_data_auxESt15_Deque_iteratorIS1_RS1_PS1_ES7_.exit.i: ; preds = %bb.b, %._crit_edge.i.i
-  %.sink.i.i = phi ptr [ %1, %._crit_edge.i.i ], [ %i.h, %bb.b ]
+  %.sink.i.i = phi ptr [ %.sroa.05.0.vec.extract, %._crit_edge.i.i ], [ %i.h, %bb.b ]
   invoke void @_ZNSt12_Destroy_auxILb0EE9__destroyIPN2cv7GRunArgEEEvT_S5_(ptr noundef %.sink.i.i, ptr noundef %i.f)
           to label %_ZNSt5dequeIN2cv7GRunArgESaIS1_EE15_M_destroy_dataESt15_Deque_iteratorIS1_RS1_PS1_ES7_RKS2_.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -248,8 +248,10 @@ _ZNSt5dequeIN2cv7GRunArgESaIS1_EE15_M_destroy_dataESt15_Deque_iteratorIS1_RS1_PS
   br i1 %.not.i, label %_ZNSt11_Deque_baseIN2cv7GRunArgESaIS1_EED2Ev.exit, label %bb.c
 
 bb.c:                                             ; preds = %_ZNSt5dequeIN2cv7GRunArgESaIS1_EE15_M_destroy_dataESt15_Deque_iteratorIS1_RS1_PS1_ES7_RKS2_.exit
-  %i.p = load ptr, ptr %i.d, align 8, !tbaa !122  ; 2 uses
-  %i.q = load ptr, ptr %i.i, align 8, !tbaa !123  ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.p = load ptr, ptr %2, align 8, !tbaa !122    ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  %i.q = load ptr, ptr %3, align 8, !tbaa !123    ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 8
   %i.s = icmp ult ptr %i.p, %i.r
   br i1 %i.s, label %.lr.ph.i.i3, label %_ZNSt11_Deque_baseIN2cv7GRunArgESaIS1_EE16_M_destroy_nodesEPPS1_S5_.exit.i

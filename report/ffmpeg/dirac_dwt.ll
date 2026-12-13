@@ -205,9 +205,7 @@ bb.a:
   %i.g = getelementptr inbounds [72 x i8], ptr %i.e, i64 %i.f ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 64 ; 3 uses
   %i.i = load i32, ptr %i.h, align 8, !tbaa !19   ; 4 uses
-  %5 = load ptr, ptr %i.g, align 8, !tbaa !20     ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
-  %7 = load ptr, ptr %6, align 8, !tbaa !20       ; 3 uses
+  %5 = load <2 x ptr>, ptr %i.g, align 8          ; 5 uses
   %i.j = load ptr, ptr %0, align 8, !tbaa !13     ; 3 uses
   %i.k = add nsw i32 %i.i, 1                      ; 4 uses
   %i.l = add nsw i32 %3, -1                       ; 7 uses
@@ -261,7 +259,8 @@ avpriv_mirror.exit:                               ; preds = %bb.c, %bb.a, %avpri
   br i1 %i.ac, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %avpriv_mirror.exit
-  tail call void %i.b(ptr noundef %7, ptr noundef %i.y, ptr noundef %i.ab, i32 noundef %2) #6
+  %.sroa.0.8.vec.extract53 = extractelement <2 x ptr> %5, i64 1
+  tail call void %i.b(ptr noundef %.sroa.0.8.vec.extract53, ptr noundef %i.y, ptr noundef %i.ab, i32 noundef %2) #6
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %avpriv_mirror.exit
@@ -269,7 +268,9 @@ bb.e:                                             ; preds = %bb.d, %avpriv_mirro
   br i1 %i.ad, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  tail call void %i.d(ptr noundef %5, ptr noundef %7, ptr noundef %i.y, i32 noundef %2) #6
+  %.sroa.0.0.vec.extract = extractelement <2 x ptr> %5, i64 0
+  %.sroa.0.8.vec.extract51 = extractelement <2 x ptr> %5, i64 1
+  tail call void %i.d(ptr noundef %.sroa.0.0.vec.extract, ptr noundef %.sroa.0.8.vec.extract51, ptr noundef %i.y, i32 noundef %2) #6
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -280,9 +281,10 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 bb.h:                                             ; preds = %bb.g
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !27
+  %.sroa.0.0.vec.extract49 = extractelement <2 x ptr> %5, i64 0
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !16
-  tail call void %i.ah(ptr noundef %5, ptr noundef %i.aj, i32 noundef %2) #6
+  tail call void %i.ah(ptr noundef %.sroa.0.0.vec.extract49, ptr noundef %i.aj, i32 noundef %2) #6
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
@@ -291,12 +293,14 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 bb.j:                                             ; preds = %bb.i
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !27
+  %.sroa.0.8.vec.extract = extractelement <2 x ptr> %5, i64 1
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !16
-  tail call void %i.al(ptr noundef %7, ptr noundef %i.an, i32 noundef %2) #6
+  tail call void %i.al(ptr noundef %.sroa.0.8.vec.extract, ptr noundef %i.an, i32 noundef %2) #6
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
+  %6 = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   store ptr %i.y, ptr %i.g, align 8, !tbaa !20
   store ptr %i.ab, ptr %6, align 8, !tbaa !20
   %i.ao = load i32, ptr %i.h, align 8, !tbaa !19
@@ -699,9 +703,7 @@ bb.a:
   %i.g = getelementptr inbounds [72 x i8], ptr %i.e, i64 %i.f ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 64 ; 3 uses
   %i.i = load i32, ptr %i.h, align 8, !tbaa !19   ; 4 uses
-  %5 = load ptr, ptr %i.g, align 8, !tbaa !20     ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
-  %7 = load ptr, ptr %6, align 8, !tbaa !20       ; 3 uses
+  %5 = load <2 x ptr>, ptr %i.g, align 8          ; 5 uses
   %i.j = load ptr, ptr %0, align 8, !tbaa !13     ; 3 uses
   %i.k = add nsw i32 %i.i, 1                      ; 4 uses
   %i.l = add nsw i32 %3, -1                       ; 7 uses
@@ -755,7 +757,8 @@ avpriv_mirror.exit:                               ; preds = %bb.c, %bb.a, %avpri
   br i1 %i.ac, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %avpriv_mirror.exit
-  tail call void %i.b(ptr noundef %7, ptr noundef %i.y, ptr noundef %i.ab, i32 noundef %2) #6
+  %.sroa.0.8.vec.extract53 = extractelement <2 x ptr> %5, i64 1
+  tail call void %i.b(ptr noundef %.sroa.0.8.vec.extract53, ptr noundef %i.y, ptr noundef %i.ab, i32 noundef %2) #6
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %avpriv_mirror.exit
@@ -763,7 +766,9 @@ bb.e:                                             ; preds = %bb.d, %avpriv_mirro
   br i1 %i.ad, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  tail call void %i.d(ptr noundef %5, ptr noundef %7, ptr noundef %i.y, i32 noundef %2) #6
+  %.sroa.0.0.vec.extract = extractelement <2 x ptr> %5, i64 0
+  %.sroa.0.8.vec.extract51 = extractelement <2 x ptr> %5, i64 1
+  tail call void %i.d(ptr noundef %.sroa.0.0.vec.extract, ptr noundef %.sroa.0.8.vec.extract51, ptr noundef %i.y, i32 noundef %2) #6
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -774,9 +779,10 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 bb.h:                                             ; preds = %bb.g
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !27
+  %.sroa.0.0.vec.extract49 = extractelement <2 x ptr> %5, i64 0
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !16
-  tail call void %i.ah(ptr noundef %5, ptr noundef %i.aj, i32 noundef %2) #6
+  tail call void %i.ah(ptr noundef %.sroa.0.0.vec.extract49, ptr noundef %i.aj, i32 noundef %2) #6
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
@@ -785,12 +791,14 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 bb.j:                                             ; preds = %bb.i
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !27
+  %.sroa.0.8.vec.extract = extractelement <2 x ptr> %5, i64 1
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !16
-  tail call void %i.al(ptr noundef %7, ptr noundef %i.an, i32 noundef %2) #6
+  tail call void %i.al(ptr noundef %.sroa.0.8.vec.extract, ptr noundef %i.an, i32 noundef %2) #6
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
+  %6 = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   store ptr %i.y, ptr %i.g, align 8, !tbaa !20
   store ptr %i.ab, ptr %6, align 8, !tbaa !20
   %i.ao = load i32, ptr %i.h, align 8, !tbaa !19
@@ -1193,9 +1201,7 @@ bb.a:
   %i.g = getelementptr inbounds [72 x i8], ptr %i.e, i64 %i.f ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 64 ; 3 uses
   %i.i = load i32, ptr %i.h, align 8, !tbaa !19   ; 4 uses
-  %5 = load ptr, ptr %i.g, align 8, !tbaa !20     ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
-  %7 = load ptr, ptr %6, align 8, !tbaa !20       ; 3 uses
+  %5 = load <2 x ptr>, ptr %i.g, align 8          ; 5 uses
   %i.j = load ptr, ptr %0, align 8, !tbaa !13     ; 3 uses
   %i.k = add nsw i32 %i.i, 1                      ; 4 uses
   %i.l = add nsw i32 %3, -1                       ; 7 uses
@@ -1249,7 +1255,8 @@ avpriv_mirror.exit:                               ; preds = %bb.c, %bb.a, %avpri
   br i1 %i.ac, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %avpriv_mirror.exit
-  tail call void %i.b(ptr noundef %7, ptr noundef %i.y, ptr noundef %i.ab, i32 noundef %2) #6
+  %.sroa.0.8.vec.extract53 = extractelement <2 x ptr> %5, i64 1
+  tail call void %i.b(ptr noundef %.sroa.0.8.vec.extract53, ptr noundef %i.y, ptr noundef %i.ab, i32 noundef %2) #6
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %avpriv_mirror.exit
@@ -1257,7 +1264,9 @@ bb.e:                                             ; preds = %bb.d, %avpriv_mirro
   br i1 %i.ad, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  tail call void %i.d(ptr noundef %5, ptr noundef %7, ptr noundef %i.y, i32 noundef %2) #6
+  %.sroa.0.0.vec.extract = extractelement <2 x ptr> %5, i64 0
+  %.sroa.0.8.vec.extract51 = extractelement <2 x ptr> %5, i64 1
+  tail call void %i.d(ptr noundef %.sroa.0.0.vec.extract, ptr noundef %.sroa.0.8.vec.extract51, ptr noundef %i.y, i32 noundef %2) #6
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -1268,9 +1277,10 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 bb.h:                                             ; preds = %bb.g
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !27
+  %.sroa.0.0.vec.extract49 = extractelement <2 x ptr> %5, i64 0
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !16
-  tail call void %i.ah(ptr noundef %5, ptr noundef %i.aj, i32 noundef %2) #6
+  tail call void %i.ah(ptr noundef %.sroa.0.0.vec.extract49, ptr noundef %i.aj, i32 noundef %2) #6
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
@@ -1279,12 +1289,14 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 bb.j:                                             ; preds = %bb.i
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !27
+  %.sroa.0.8.vec.extract = extractelement <2 x ptr> %5, i64 1
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !16
-  tail call void %i.al(ptr noundef %7, ptr noundef %i.an, i32 noundef %2) #6
+  tail call void %i.al(ptr noundef %.sroa.0.8.vec.extract, ptr noundef %i.an, i32 noundef %2) #6
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
+  %6 = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   store ptr %i.y, ptr %i.g, align 8, !tbaa !20
   store ptr %i.ab, ptr %6, align 8, !tbaa !20
   %i.ao = load i32, ptr %i.h, align 8, !tbaa !19

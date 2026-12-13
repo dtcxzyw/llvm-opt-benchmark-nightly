@@ -202,22 +202,26 @@ _ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE
 ; Function Attrs: mustprogress uwtable
 define void @_ZN3gmx27splitAndTrimDelimitedStringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEc(ptr dead_on_unwind noalias writable sret(%"class.std::vector.2") align 8 initializes((0, 24)) %0, ptr noundef nonnull align 8 dereferenceable(32) %1, i8 noundef signext %2) local_unnamed_addr #7 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %3 = alloca %"class.std::vector.2", align 8     ; 6 uses
+  %3 = alloca %"class.std::vector.2", align 16    ; 6 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !27
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
   invoke void @_ZN3gmx20splitDelimitedStringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEc(ptr dead_on_unwind nonnull writable sret(%"class.std::vector.2") align 8 %3, ptr noundef nonnull align 8 dereferenceable(32) %1, i8 noundef signext %2)
           to label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit unwind label %bb.b
 
 _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit: ; preds = %bb.a
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %3, align 8, !tbaa !32     ; 3 uses
-  store ptr %i.b, ptr %0, align 8, !tbaa !32
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
-  %5 = load <2 x ptr>, ptr %4, align 8, !tbaa !27
-  %6 = load ptr, ptr %4, align 8, !tbaa !30
-  store <2 x ptr> %5, ptr %i.a, align 8, !tbaa !27
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %5 = load <2 x ptr>, ptr %3, align 16           ; 2 uses
+  store <2 x ptr> %5, ptr %0, align 8
+  %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %i.b = load ptr, ptr %i.a, align 16, !tbaa !31
+  store ptr %i.b, ptr %4, align 8, !tbaa !31
+  %6 = ptrtoint <2 x ptr> %5 to <2 x i64>         ; 2 uses
+  %7 = extractelement <2 x i64> %6, i64 0
+  %8 = inttoptr i64 %7 to ptr                     ; 2 uses
+  %9 = extractelement <2 x i64> %6, i64 1
+  %10 = inttoptr i64 %9 to ptr
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #24
-  %i.c = invoke ptr @_ZSt9transformIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEESC_PFS7_RKS7_EET0_T_SI_SH_T1_(ptr %i.b, ptr %6, ptr %i.b, ptr noundef nonnull @_ZN3gmx11stripStringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE)
+  %i.c = invoke ptr @_ZSt9transformIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEESC_PFS7_RKS7_EET0_T_SI_SH_T1_(ptr %8, ptr %10, ptr %8, ptr noundef nonnull @_ZN3gmx11stripStringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE)
           to label %bb.d unwind label %bb.c       ; 0 uses
 
 bb.b:                                             ; preds = %bb.a

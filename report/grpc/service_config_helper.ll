@@ -204,12 +204,12 @@ _ZNKSt6vectorIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceESaIS2_EE12_M_check_
   br i1 %i.s, label %_ZNSt6vectorIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit31.i.i, label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %_ZNKSt6vectorIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceESaIS2_EE12_M_check_lenEmPKc.exit.i.i, %_ZSt19__relocate_object_aIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i.i
-  %.03.i.i.i.i.i = phi ptr [ %i.bh, %_ZSt19__relocate_object_aIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i.i ], [ %i.y, %_ZNKSt6vectorIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceESaIS2_EE12_M_check_lenEmPKc.exit.i.i ] ; 11 uses
+  %.03.i.i.i.i.i = phi ptr [ %i.bh, %_ZSt19__relocate_object_aIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i.i ], [ %i.y, %_ZNKSt6vectorIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceESaIS2_EE12_M_check_lenEmPKc.exit.i.i ] ; 12 uses
   %.092.i.i.i.i.i = phi ptr [ %i.bg, %_ZSt19__relocate_object_aIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i.i ], [ %.val15.i.i, %_ZNKSt6vectorIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceESaIS2_EE12_M_check_lenEmPKc.exit.i.i ] ; 13 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !161)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !162)
-  %i.ah = load <2 x ptr>, ptr %.092.i.i.i.i.i, align 8, !tbaa !53, !alias.scope !162
-  store <2 x ptr> %i.ah, ptr %.03.i.i.i.i.i, align 8, !tbaa !53, !alias.scope !161
+  %i.ah = load <2 x ptr>, ptr %.092.i.i.i.i.i, align 8, !alias.scope !162
+  store <2 x ptr> %i.ah, ptr %.03.i.i.i.i.i, align 8, !alias.scope !161
   %i.ai = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i, i64 16
   %i.aj = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i, i64 16
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !52, !alias.scope !162
@@ -221,8 +221,8 @@ _ZNKSt6vectorIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceESaIS2_EE12_M_check_
   store i32 %i.an, ptr %i.al, align 8, !tbaa !61, !alias.scope !161
   %i.ao = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i, i64 32
   %i.ap = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i, i64 32 ; 2 uses
-  %i.aq = load <2 x ptr>, ptr %i.ap, align 8, !tbaa !53, !alias.scope !162
-  store <2 x ptr> %i.aq, ptr %i.ao, align 8, !tbaa !53, !alias.scope !161
+  %i.aq = load <2 x ptr>, ptr %i.ap, align 8, !alias.scope !162
+  store <2 x ptr> %i.aq, ptr %i.ao, align 8, !alias.scope !161
   %i.ar = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i, i64 48
   %i.as = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i, i64 48
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !52, !alias.scope !162
@@ -232,15 +232,16 @@ _ZNKSt6vectorIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceESaIS2_EE12_M_check_
   %i.av = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i, i64 72 ; 2 uses
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !27, !alias.scope !162 ; 3 uses
   %.not.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.aw, null
-  br i1 %.not.i.i.i.i.i.i.i.i.i.i.i, label %_ZSt19__relocate_object_aIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i.i, label %bb.e
+  br i1 %.not.i.i.i.i.i.i.i.i.i.i.i, label %4, label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
   %i.ax = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i, i64 64 ; 3 uses
   %i.ay = load i32, ptr %i.ax, align 8, !tbaa !26, !alias.scope !162
   %i.az = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i, i64 80 ; 2 uses
-  %2 = load ptr, ptr %i.az, align 8, !tbaa !28, !alias.scope !162
-  %i.ba = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i, i64 88 ; 2 uses
-  %3 = load ptr, ptr %i.ba, align 8, !tbaa !29, !alias.scope !162
+  %2 = load <2 x ptr>, ptr %i.az, align 8, !alias.scope !162
+  %3 = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i, i64 80
+  %i.ba = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i, i64 88
+  store <2 x ptr> %2, ptr %3, align 8, !alias.scope !161
   %i.bb = getelementptr inbounds nuw i8, ptr %i.aw, i64 8
   store ptr %i.au, ptr %i.bb, align 8, !tbaa !70, !noalias !163
   %i.bc = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i, i64 96 ; 2 uses
@@ -251,17 +252,18 @@ bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
   store i64 0, ptr %i.bc, align 8, !tbaa !38, !alias.scope !162
   br label %_ZSt19__relocate_object_aIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i.i
 
-_ZSt19__relocate_object_aIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i.i: ; preds = %bb.e, %.lr.ph.i.i.i.i.i
-  %.sink2.i.i.i.i.i.i = phi ptr [ %2, %bb.e ], [ %i.au, %.lr.ph.i.i.i.i.i ]
-  %.sink1.i.i.i.i.i.i = phi ptr [ %3, %bb.e ], [ %i.au, %.lr.ph.i.i.i.i.i ]
-  %.sink.i.i.i.i.i.i = phi i64 [ %i.bd, %bb.e ], [ 0, %.lr.ph.i.i.i.i.i ]
-  %.sink.i.i.i.i.i.i.i.i.i.i.i = phi i32 [ %i.ay, %bb.e ], [ 0, %.lr.ph.i.i.i.i.i ]
+4:                                                ; preds = %.lr.ph.i.i.i.i.i
+  %5 = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i, i64 80
+  store ptr %i.au, ptr %5, align 8, !tbaa !28, !alias.scope !161
+  %6 = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i, i64 88
+  store ptr %i.au, ptr %6, align 8, !tbaa !29, !alias.scope !161
+  br label %_ZSt19__relocate_object_aIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i.i
+
+_ZSt19__relocate_object_aIN9grpc_core12_GLOBAL__N_119ServiceConfigChoiceES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i.i: ; preds = %4, %bb.e
+  %.sink.i.i.i.i.i.i = phi i64 [ 0, %4 ], [ %i.bd, %bb.e ]
+  %.sink.i.i.i.i.i.i.i.i.i.i.i = phi i32 [ 0, %4 ], [ %i.ay, %bb.e ]
   %i.be = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i, i64 72
   store ptr %i.aw, ptr %i.be, align 8, !tbaa !27, !alias.scope !161
-  %4 = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i, i64 80
-  store ptr %.sink2.i.i.i.i.i.i, ptr %4, align 8, !tbaa !28, !alias.scope !161
-  %5 = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i, i64 88
-  store ptr %.sink1.i.i.i.i.i.i, ptr %5, align 8, !tbaa !29, !alias.scope !161
   %i.bf = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i, i64 96
   store i64 %.sink.i.i.i.i.i.i, ptr %i.bf, align 8, !tbaa !38, !alias.scope !161
   store i32 %.sink.i.i.i.i.i.i.i.i.i.i.i, ptr %i.au, align 8, !tbaa !26, !alias.scope !161

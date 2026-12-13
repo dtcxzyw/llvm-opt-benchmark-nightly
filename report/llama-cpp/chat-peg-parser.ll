@@ -204,7 +204,7 @@ bb.a:
   %4 = alloca %"class.std::function", align 8     ; 12 uses
   %i.a = alloca i64, align 8                      ; 6 uses
   %5 = alloca %struct.common_peg_parse_context, align 8 ; 16 uses
-  %6 = alloca %struct.common_peg_parse_result, align 8 ; 10 uses
+  %6 = alloca %struct.common_peg_parse_result, align 8 ; 11 uses
   %7 = alloca %class.tag_based_peg_mapper, align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #25
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 88
@@ -331,12 +331,13 @@ bb.k:                                             ; preds = %bb.f, %bb.e
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %6, i64 24, i1 false)
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.ao = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 3 uses
-  %8 = load <2 x ptr>, ptr %i.ao, align 8, !tbaa !71
-  store <2 x ptr> %8, ptr %i.an, align 8, !tbaa !71
-  %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.aq = getelementptr inbounds nuw i8, ptr %6, i64 40 ; 2 uses
-  %9 = load ptr, ptr %i.aq, align 8, !tbaa !72
-  store ptr %9, ptr %i.ap, align 8, !tbaa !72
+  %8 = load ptr, ptr %i.ao, align 8, !tbaa !70
+  store ptr %8, ptr %i.an, align 8, !tbaa !70
+  %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %i.aq = getelementptr inbounds nuw i8, ptr %6, i64 32
+  %9 = load <2 x ptr>, ptr %i.aq, align 8
+  %10 = getelementptr inbounds nuw i8, ptr %6, i64 40
+  store <2 x ptr> %9, ptr %i.ap, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ao, i8 0, i64 24, i1 false), !tbaa !71
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 4 uses
   %i.as = load ptr, ptr %i.u, align 8, !tbaa !64  ; 3 uses
@@ -350,7 +351,7 @@ bb.l:                                             ; preds = %bb.k
   %i.av = load ptr, ptr %i.v, align 8, !tbaa !65
   %i.aw = load ptr, ptr %i.w, align 8, !tbaa !66
   %i.ax = getelementptr inbounds nuw i8, ptr %i.as, i64 8
-  store ptr %i.ar, ptr %i.ax, align 8, !tbaa !73
+  store ptr %i.ar, ptr %i.ax, align 8, !tbaa !72
   %i.ay = load i64, ptr %i.x, align 8, !tbaa !67
   store ptr null, ptr %i.u, align 8, !tbaa !64
   store ptr %i.t, ptr %i.v, align 8, !tbaa !65
@@ -392,7 +393,7 @@ _ZN20tag_based_peg_mapperD2Ev.exit:               ; preds = %_ZNSt3mapINSt7__cxx
   br i1 %.not.i.i.i.i6, label %_ZN23common_peg_parse_resultD2Ev.exit, label %bb.o
 
 bb.o:                                             ; preds = %_ZN20tag_based_peg_mapperD2Ev.exit
-  %i.bg = load ptr, ptr %i.aq, align 8, !tbaa !72
+  %i.bg = load ptr, ptr %10, align 8, !tbaa !73
   %i.bh = ptrtoint ptr %i.bg to i64
   %i.bi = ptrtoint ptr %i.bf to i64
   %i.bj = sub i64 %i.bh, %i.bi
@@ -416,7 +417,7 @@ _ZN23common_peg_parse_resultD2Ev.exit:            ; preds = %_ZN20tag_based_peg_
 
 bb.p:                                             ; preds = %.lr.ph.i.i.i
   %i.bp = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 120
-  %i.bq = load ptr, ptr %i.bp, align 8, !tbaa !72
+  %i.bq = load ptr, ptr %i.bp, align 8, !tbaa !73
   %i.br = ptrtoint ptr %i.bq to i64
   %i.bs = ptrtoint ptr %i.bo to i64
   %i.bt = sub i64 %i.br, %i.bs
@@ -494,7 +495,7 @@ bb.r:                                             ; preds = %_ZN24common_peg_par
 
 bb.s:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit5.i
   %i.cs = getelementptr inbounds nuw i8, ptr %6, i64 40
-  %i.ct = load ptr, ptr %i.cs, align 8, !tbaa !72
+  %i.ct = load ptr, ptr %i.cs, align 8, !tbaa !73
   %i.cu = ptrtoint ptr %i.ct to i64
   %i.cv = ptrtoint ptr %i.am to i64
   %i.cw = sub i64 %i.cu, %i.cv
@@ -556,7 +557,7 @@ bb.a:
   %3 = alloca %"class.std::function", align 8     ; 12 uses
   %i.a = alloca i64, align 8                      ; 6 uses
   %4 = alloca %struct.common_peg_parse_context, align 8 ; 18 uses
-  %5 = alloca %struct.common_peg_parse_result, align 8 ; 10 uses
+  %5 = alloca %struct.common_peg_parse_result, align 8 ; 11 uses
   %6 = alloca %class.tag_based_peg_mapper, align 8 ; 11 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   %i.c = load i64, ptr %i.b, align 8, !tbaa !48   ; 2 uses
@@ -570,7 +571,7 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 32
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 6 uses
   %i.j = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 5 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 4 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 56 ; 2 uses
   br label %bb.c
@@ -706,11 +707,12 @@ _ZNSt14_Function_baseD2Ev.exit5.i:                ; preds = %bb.m, %bb.l
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #25
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %5, i64 24, i1 false)
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %7 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !71
-  store <2 x ptr> %7, ptr %i.aw, align 8, !tbaa !71
-  %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %8 = load ptr, ptr %i.k, align 8, !tbaa !72
-  store ptr %8, ptr %i.ax, align 8, !tbaa !72
+  %7 = load ptr, ptr %i.j, align 8, !tbaa !70
+  store ptr %7, ptr %i.aw, align 8, !tbaa !70
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %i.ax = getelementptr inbounds nuw i8, ptr %5, i64 32
+  %9 = load <2 x ptr>, ptr %i.ax, align 8
+  store <2 x ptr> %9, ptr %8, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 0, i64 24, i1 false), !tbaa !71
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 4 uses
   %i.az = load ptr, ptr %i.ae, align 8, !tbaa !64 ; 3 uses
@@ -724,7 +726,7 @@ bb.o:                                             ; preds = %.critedge
   %i.bc = load ptr, ptr %i.af, align 8, !tbaa !65
   %i.bd = load ptr, ptr %i.ag, align 8, !tbaa !66
   %i.be = getelementptr inbounds nuw i8, ptr %i.az, i64 8
-  store ptr %i.ay, ptr %i.be, align 8, !tbaa !73
+  store ptr %i.ay, ptr %i.be, align 8, !tbaa !72
   %i.bf = load i64, ptr %i.ah, align 8, !tbaa !67
   store ptr null, ptr %i.ae, align 8, !tbaa !64
   store ptr %i.ad, ptr %i.af, align 8, !tbaa !65
@@ -766,7 +768,7 @@ _ZN20tag_based_peg_mapperD2Ev.exit:               ; preds = %_ZNSt3mapINSt7__cxx
   br i1 %.not.i.i.i.i17, label %_ZN23common_peg_parse_resultD2Ev.exit, label %bb.r
 
 bb.r:                                             ; preds = %_ZN20tag_based_peg_mapperD2Ev.exit
-  %i.bn = load ptr, ptr %i.k, align 8, !tbaa !72
+  %i.bn = load ptr, ptr %i.k, align 8, !tbaa !73
   %i.bo = ptrtoint ptr %i.bn to i64
   %i.bp = ptrtoint ptr %i.bm to i64
   %i.bq = sub i64 %i.bo, %i.bp
@@ -789,7 +791,7 @@ _ZN23common_peg_parse_resultD2Ev.exit:            ; preds = %_ZN20tag_based_peg_
 
 bb.s:                                             ; preds = %.lr.ph.i.i.i
   %i.bv = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 120
-  %i.bw = load ptr, ptr %i.bv, align 8, !tbaa !72
+  %i.bw = load ptr, ptr %i.bv, align 8, !tbaa !73
   %i.bx = ptrtoint ptr %i.bw to i64
   %i.by = ptrtoint ptr %i.bu to i64
   %i.bz = sub i64 %i.bx, %i.by
@@ -861,7 +863,7 @@ bb.u:                                             ; preds = %_ZN24common_peg_par
   br label %_ZN23common_peg_parse_resultD2Ev.exit19
 
 bb.v:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit5.i
-  %i.cx = load ptr, ptr %i.k, align 8, !tbaa !72
+  %i.cx = load ptr, ptr %i.k, align 8, !tbaa !73
   %i.cy = ptrtoint ptr %i.cx to i64
   %i.cz = ptrtoint ptr %i.av to i64
   %i.da = sub i64 %i.cy, %i.cz
@@ -874,7 +876,7 @@ bb.w:                                             ; preds = %bb.g
   br i1 %.not.i.i.i.i20, label %_ZN23common_peg_parse_resultD2Ev.exit21, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %i.dc = load ptr, ptr %i.k, align 8, !tbaa !72
+  %i.dc = load ptr, ptr %i.k, align 8, !tbaa !73
   %i.dd = ptrtoint ptr %i.dc to i64
   %i.de = ptrtoint ptr %i.db to i64
   %i.df = sub i64 %i.dd, %i.de
@@ -897,7 +899,7 @@ _ZN23common_peg_parse_resultD2Ev.exit21:          ; preds = %bb.w, %bb.x
 
 bb.y:                                             ; preds = %.lr.ph.i.i.i26
   %i.dk = getelementptr inbounds nuw i8, ptr %.05.i.i.i27, i64 120
-  %i.dl = load ptr, ptr %i.dk, align 8, !tbaa !72
+  %i.dl = load ptr, ptr %i.dk, align 8, !tbaa !73
   %i.dm = ptrtoint ptr %i.dl to i64
   %i.dn = ptrtoint ptr %i.dj to i64
   %i.do = sub i64 %i.dm, %i.dn
@@ -1300,7 +1302,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit68: ; preds = %_
 
 bb.at:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit68
   %i.hd = getelementptr inbounds nuw i8, ptr %11, i64 16
-  %i.he = load ptr, ptr %i.hd, align 8, !tbaa !72
+  %i.he = load ptr, ptr %i.hd, align 8, !tbaa !73
   %i.hf = ptrtoint ptr %i.he to i64
   %i.hg = ptrtoint ptr %i.i to i64
   %i.hh = sub i64 %i.hf, %i.hg
@@ -1331,7 +1333,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit71: ; preds = %bb.
 
 bb.au:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit71
   %i.hn = getelementptr inbounds nuw i8, ptr %11, i64 16
-  %i.ho = load ptr, ptr %i.hn, align 8, !tbaa !72
+  %i.ho = load ptr, ptr %i.hn, align 8, !tbaa !73
   %i.hp = ptrtoint ptr %i.ho to i64
   %i.hq = ptrtoint ptr %i.hm to i64
   %i.hr = sub i64 %i.hp, %i.hq
@@ -1703,7 +1705,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph.i.i
   %i.f = getelementptr inbounds nuw i8, ptr %.05.i.i, i64 120
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !72
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !73
   %i.h = ptrtoint ptr %i.g to i64
   %i.i = ptrtoint ptr %i.e to i64
   %i.j = sub i64 %i.h, %i.i
@@ -1948,7 +1950,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !72
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !73
   %i.d = ptrtoint ptr %i.c to i64
   %i.e = ptrtoint ptr %i.a to i64
   %i.f = sub i64 %i.d, %i.e
@@ -1968,7 +1970,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !72
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !73
   %i.d = ptrtoint ptr %i.c to i64
   %i.e = ptrtoint ptr %i.a to i64
   %i.f = sub i64 %i.d, %i.e
@@ -2371,7 +2373,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit:
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread: ; preds = %bb.d, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit
   %i.z = load ptr, ptr %i.g, align 8, !tbaa !692  ; 4 uses
-  %i.aa = load ptr, ptr %i.h, align 8, !tbaa !72
+  %i.aa = load ptr, ptr %i.h, align 8, !tbaa !73
   %.not.i = icmp eq ptr %i.z, %i.aa
   br i1 %.not.i, label %bb.f, label %bb.e
 
@@ -2426,7 +2428,7 @@ _ZNSt6vectorImSaImEE17_M_realloc_insertIJRKmEEEvN9__gnu_cxx17__normal_iteratorIP
   store ptr %i.an, ptr %3, align 8, !tbaa !70
   store ptr %i.aq, ptr %i.g, align 8, !tbaa !692
   %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %i.al
-  store ptr %i.ar, ptr %i.h, align 8, !tbaa !72
+  store ptr %i.ar, ptr %i.h, align 8, !tbaa !73
   br label %_ZNSt6vectorImSaImEE9push_backERKm.exit
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread16: ; preds = %_ZNK20common_peg_ast_arena3getEm.exit, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit
@@ -2829,8 +2831,8 @@ attributes #30 = { nounwind willreturn memory(read) }
 !69 = !{!"_ZTSNSt12_Vector_baseImSaImEE17_Vector_impl_dataE", !68, i64 0, !68, i64 8, !68, i64 16}
 !70 = !{!69, !68, i64 0}
 !71 = !{!68, !68, i64 0}
-!72 = !{!69, !68, i64 16}
-!73 = !{!61, !60, i64 8}
+!72 = !{!61, !60, i64 8}
+!73 = !{!69, !68, i64 16}
 !74 = !{!52, !51, i64 0}
 !75 = !{!52, !51, i64 8}
 !76 = !{!"llvm.loop.mustprogress"}

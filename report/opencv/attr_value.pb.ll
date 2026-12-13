@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit10: ; preds = %bb.
 define linkonce_odr hidden noundef zeroext i1 @_ZN6google8protobuf8internal8MapFieldIN17opencv_tensorflow31NameAttrList_AttrEntry_DoNotUseENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS3_9AttrValueELNS1_14WireFormatLite9FieldTypeE9ELSD_11EE22InsertOrLookupMapValueERKNS0_6MapKeyEPNS0_11MapValueRefE(ptr noundef nonnull align 8 dereferenceable(120) %0, ptr noundef nonnull align 8 dereferenceable(36) %1, ptr noundef %2) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %3 = alloca %"struct.std::pair.55", align 8     ; 4 uses
-  %4 = alloca %"struct.std::pair.59", align 8     ; 4 uses
+  %4 = alloca %"struct.std::pair.59", align 16    ; 4 uses
   %i.a = alloca i64, align 8                      ; 6 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
   %i.b = load ptr, ptr %0, align 8, !tbaa !56
@@ -261,9 +261,10 @@ _ZN6google8protobuf8internal12UnwrapMapKeyINSt7__cxx1112basic_stringIcSt11char_t
           to label %bb.d unwind label %bb.g, !noalias !322
 
 bb.d:                                             ; preds = %_ZN6google8protobuf8internal12UnwrapMapKeyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEET_RKNS0_6MapKeyE.exit
-  %6 = load ptr, ptr %4, align 8, !tbaa !161, !noalias !322 ; 2 uses
+  %6 = load <2 x ptr>, ptr %4, align 16, !noalias !322
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #27, !noalias !322
-  %i.t = icmp eq ptr %6, null                     ; 2 uses
+  %.sroa.017.0.vec.extract = extractelement <2 x ptr> %6, i64 0 ; 2 uses
+  %i.t = icmp eq ptr %.sroa.017.0.vec.extract, null ; 2 uses
   br i1 %i.t, label %bb.e, label %bb.h
 
 bb.e:                                             ; preds = %bb.d
@@ -284,7 +285,7 @@ bb.g:                                             ; preds = %bb.e, %_ZN6google8p
   br i1 %i.x, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit16, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i14
 
 bb.h:                                             ; preds = %bb.d, %bb.f
-  %.pn = phi ptr [ %i.u, %bb.f ], [ %6, %bb.d ]
+  %.pn = phi ptr [ %i.u, %bb.f ], [ %.sroa.017.0.vec.extract, %bb.d ]
   %storemerge = getelementptr inbounds nuw i8, ptr %.pn, i64 32
   store ptr %storemerge, ptr %2, align 8, !tbaa !169
   %i.y = load ptr, ptr %5, align 8, !tbaa !85     ; 2 uses
@@ -419,7 +420,7 @@ define linkonce_odr hidden noundef zeroext i1 @_ZN6google8protobuf8internal8MapF
 bb.a:
   %2 = alloca %"class.google::protobuf::Map<std::__cxx11::basic_string<char>, opencv_tensorflow::AttrValue>::InnerMap::iterator_base.57", align 8 ; 4 uses
   %3 = alloca %"class.google::protobuf::Map<std::__cxx11::basic_string<char>, opencv_tensorflow::AttrValue>::iterator", align 16 ; 6 uses
-  %4 = alloca %"struct.std::pair.59", align 16    ; 6 uses
+  %4 = alloca %"struct.std::pair.59", align 16    ; 5 uses
   %i.a = alloca i64, align 8                      ; 6 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
@@ -478,12 +479,12 @@ bb.d:                                             ; preds = %_ZN6google8protobuf
           to label %.noexc unwind label %bb.f, !noalias !345, !inline_history !346
 
 .noexc:                                           ; preds = %bb.d
-  %i.t = load <2 x ptr>, ptr %4, align 16, !tbaa !50, !noalias !345
-  %6 = load ptr, ptr %4, align 16, !tbaa !161, !noalias !345
+  %i.t = load <2 x ptr>, ptr %4, align 16, !noalias !345 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.v = load i64, ptr %i.u, align 16, !tbaa !170, !noalias !345
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #27, !noalias !345
-  %i.w = icmp ne ptr %6, null                     ; 2 uses
+  %.sroa.04.0.vec.extract.i = extractelement <2 x ptr> %i.t, i64 0
+  %i.w = icmp ne ptr %.sroa.04.0.vec.extract.i, null ; 2 uses
   br i1 %i.w, label %bb.e, label %_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE5eraseIS7_EEmRKT_.exit
 
 bb.e:                                             ; preds = %.noexc
@@ -886,15 +887,15 @@ define linkonce_odr hidden noundef i64 @_ZN6google8protobuf3MapINSt7__cxx1112bas
 bb.a:
   %2 = alloca %"class.google::protobuf::Map<std::__cxx11::basic_string<char>, opencv_tensorflow::AttrValue>::InnerMap::iterator_base.57", align 8 ; 4 uses
   %3 = alloca %"class.google::protobuf::Map<std::__cxx11::basic_string<char>, opencv_tensorflow::AttrValue>::iterator", align 16 ; 6 uses
-  %4 = alloca %"struct.std::pair.59", align 16    ; 6 uses
+  %4 = alloca %"struct.std::pair.59", align 16    ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #27, !noalias !451
   call void @_ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap10FindHelperIS7_EESt4pairINSB_13iterator_baseIKNS0_7MapPairIS7_S9_EEEEmERKT_PSt17_Rb_tree_iteratorISD_IKSt17reference_wrapperIKS7_EPvEE(ptr dead_on_unwind nonnull writable sret(%"struct.std::pair.59") align 8 %4, ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef null), !noalias !451
-  %i.a = load <2 x ptr>, ptr %4, align 16, !tbaa !50, !noalias !451
-  %5 = load ptr, ptr %4, align 16, !tbaa !161, !noalias !451
+  %i.a = load <2 x ptr>, ptr %4, align 16, !noalias !451 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.c = load i64, ptr %i.b, align 16, !tbaa !170, !noalias !451
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #27, !noalias !451
-  %i.d = icmp eq ptr %5, null
+  %.sroa.04.0.vec.extract = extractelement <2 x ptr> %i.a, i64 0
+  %i.d = icmp eq ptr %.sroa.04.0.vec.extract, null
   br i1 %i.d, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -1297,7 +1298,7 @@ bb.l:                                             ; preds = %_ZN6google8protobuf
 define linkonce_odr hidden void @_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEEC2ERKSA_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %1) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"struct.std::pair.55", align 8     ; 4 uses
-  %3 = alloca %"struct.std::pair.59", align 8     ; 4 uses
+  %3 = alloca %"struct.std::pair.59", align 16    ; 4 uses
   %4 = alloca %"class.google::protobuf::Map<std::__cxx11::basic_string<char>, opencv_tensorflow::AttrValue>::const_iterator", align 8 ; 13 uses
   store i64 0, ptr %0, align 8, !tbaa !136
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1379,9 +1380,10 @@ _ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17
           to label %.noexc unwind label %bb.f, !noalias !505, !inline_history !31
 
 .noexc:                                           ; preds = %.lr.ph.i
-  %5 = load ptr, ptr %3, align 8, !tbaa !161, !noalias !505
+  %5 = load <2 x ptr>, ptr %3, align 16, !noalias !505
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #27, !noalias !505
-  %i.x = icmp eq ptr %5, null
+  %.sroa.01.0.vec.extract.i = extractelement <2 x ptr> %5, i64 0
+  %i.x = icmp eq ptr %.sroa.01.0.vec.extract.i, null
   br i1 %i.x, label %bb.c, label %_ZN17opencv_tensorflow9AttrValueaSERKS0_.exit.i
 
 bb.c:                                             ; preds = %.noexc
@@ -1440,7 +1442,7 @@ bb.f:                                             ; preds = %_ZN17opencv_tensorf
 define linkonce_odr hidden noundef nonnull align 8 dereferenceable(48) ptr @_ZN6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEEaSERKSA_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %1) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"struct.std::pair.55", align 8     ; 4 uses
-  %3 = alloca %"struct.std::pair.59", align 8     ; 4 uses
+  %3 = alloca %"struct.std::pair.59", align 16    ; 4 uses
   %4 = alloca %"class.google::protobuf::Map<std::__cxx11::basic_string<char>, opencv_tensorflow::AttrValue>::const_iterator", align 8 ; 13 uses
   %.not = icmp eq ptr %0, %1
   br i1 %.not, label %bb.g, label %bb.b
@@ -1513,9 +1515,10 @@ _ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17
   %i.r = phi ptr [ %i.ac, %_ZN17opencv_tensorflow9AttrValueaSERKS0_.exit.i ], [ %.ph, %.lr.ph.i.preheader ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #27, !noalias !515
   call void @_ZNK6google8protobuf3MapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17opencv_tensorflow9AttrValueEE8InnerMap10FindHelperIS7_EESt4pairINSB_13iterator_baseIKNS0_7MapPairIS7_S9_EEEEmERKT_PSt17_Rb_tree_iteratorISD_IKSt17reference_wrapperIKS7_EPvEE(ptr dead_on_unwind nonnull writable sret(%"struct.std::pair.59") align 8 %3, ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.r, ptr noundef null), !noalias !515, !inline_history !31
-  %5 = load ptr, ptr %3, align 8, !tbaa !161, !noalias !515
+  %5 = load <2 x ptr>, ptr %3, align 16, !noalias !515
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #27, !noalias !515
-  %i.s = icmp eq ptr %5, null
+  %.sroa.01.0.vec.extract.i = extractelement <2 x ptr> %5, i64 0
+  %i.s = icmp eq ptr %.sroa.01.0.vec.extract.i, null
   br i1 %i.s, label %bb.d, label %_ZN17opencv_tensorflow9AttrValueaSERKS0_.exit.i
 
 bb.d:                                             ; preds = %.lr.ph.i

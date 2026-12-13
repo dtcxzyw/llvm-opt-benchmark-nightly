@@ -202,7 +202,7 @@ _ZNK4llvm20iterator_facade_baseINS_8codeview24BinaryAnnotationIteratorESt20forwa
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local void @_ZNK4llvm3pdb22NativeInlineSiteSymbol20findInlineeLinesByVAEmj(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::unique_ptr.216") align 8 captures(none) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(80) %1, i64 noundef %2, i32 noundef %3) unnamed_addr #0 align 2 {
 bb.a:
-  %4 = alloca %"class.std::vector.255", align 8   ; 8 uses
+  %4 = alloca %"class.std::vector.255", align 16  ; 8 uses
   %5 = alloca %"class.llvm::Error", align 8       ; 3 uses
   %6 = alloca %"class.llvm::Error", align 8       ; 5 uses
   %7 = alloca %class.anon.269, align 1            ; 3 uses
@@ -605,17 +605,18 @@ bb.bl:                                            ; preds = %bb.bk
   %i.jc = getelementptr inbounds nuw i8, ptr %i.ja, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %i.jc, ptr noundef nonnull align 8 dereferenceable(36) %i.iy, i64 36, i1 false)
   call void @_ZN4llvm3pdb14IPDBLineNumberD2Ev(ptr noundef nonnull align 8 dead_on_return(44) dereferenceable(44) %29) #14
+  %.sroa.039.0.vec.insert = insertelement <2 x ptr> poison, ptr %i.ja, i64 0
+  %.sroa.039.8.vec.insert = insertelement <2 x ptr> %.sroa.039.0.vec.insert, ptr %i.jb, i64 1
   call void @llvm.lifetime.end.p0(ptr nonnull %29) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   %i.jd = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #16, !noalias !233 ; 2 uses
-  store ptr %i.ja, ptr %4, align 8, !tbaa !236, !noalias !233
-  %i.je = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  store ptr %i.jb, ptr %i.je, align 8, !tbaa !237, !noalias !233
+  %i.je = getelementptr inbounds nuw i8, ptr %4, i64 8
+  store <2 x ptr> %.sroa.039.8.vec.insert, ptr %4, align 16, !noalias !233
   %i.jf = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  store ptr %i.jb, ptr %i.jf, align 8, !tbaa !238, !noalias !233
+  store ptr %i.jb, ptr %i.jf, align 16, !tbaa !236, !noalias !233
   call void @_ZN4llvm3pdb21NativeEnumLineNumbersC1ESt6vectorINS0_16NativeLineNumberESaIS3_EE(ptr noundef nonnull align 8 dereferenceable(36) %i.jd, ptr nofree noundef nonnull align 8 dereferenceable(24) %4) #14, !noalias !233
-  %i.jg = load ptr, ptr %4, align 8, !tbaa !236, !noalias !233 ; 3 uses
-  %i.jh = load ptr, ptr %i.je, align 8, !tbaa !237, !noalias !233 ; 2 uses
+  %i.jg = load ptr, ptr %4, align 16, !tbaa !237, !noalias !233 ; 3 uses
+  %i.jh = load ptr, ptr %i.je, align 8, !tbaa !238, !noalias !233 ; 2 uses
   %.not4.i.i.i.i = icmp eq ptr %i.jg, %i.jh
   br i1 %.not4.i.i.i.i, label %_ZSt8_DestroyIPN4llvm3pdb16NativeLineNumberEEvT_S4_.exit.i.i, label %.lr.ph.i.i.i.i
 
@@ -629,7 +630,7 @@ bb.bl:                                            ; preds = %bb.bk
   br i1 %.not.i.i.i.i18, label %_ZSt8_DestroyIPN4llvm3pdb16NativeLineNumberEEvT_S4_.exitthread-pre-split.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !205
 
 _ZSt8_DestroyIPN4llvm3pdb16NativeLineNumberEEvT_S4_.exitthread-pre-split.i.i: ; preds = %.lr.ph.i.i.i.i
-  %.pr.i.i = load ptr, ptr %4, align 8, !tbaa !236, !noalias !233
+  %.pr.i.i = load ptr, ptr %4, align 16, !tbaa !237, !noalias !233
   br label %_ZSt8_DestroyIPN4llvm3pdb16NativeLineNumberEEvT_S4_.exit.i.i
 
 _ZSt8_DestroyIPN4llvm3pdb16NativeLineNumberEEvT_S4_.exit.i.i: ; preds = %_ZSt8_DestroyIPN4llvm3pdb16NativeLineNumberEEvT_S4_.exitthread-pre-split.i.i, %.lr.ph.i.i.i.i.i.i
@@ -638,7 +639,7 @@ _ZSt8_DestroyIPN4llvm3pdb16NativeLineNumberEEvT_S4_.exit.i.i: ; preds = %_ZSt8_D
   br i1 %.not.i.i1.i.i, label %_ZNSt6vectorIN4llvm3pdb16NativeLineNumberESaIS2_EED2Ev.exit, label %bb.bm
 
 bb.bm:                                            ; preds = %_ZSt8_DestroyIPN4llvm3pdb16NativeLineNumberEEvT_S4_.exit.i.i
-  %i.jm = load ptr, ptr %i.jf, align 8, !tbaa !238, !noalias !233
+  %i.jm = load ptr, ptr %i.jf, align 16, !tbaa !236, !noalias !233
   %i.jn = ptrtoint ptr %i.jm to i64
   %i.jo = ptrtoint ptr %i.jl to i64
   %i.jp = sub i64 %i.jn, %i.jo
@@ -1041,9 +1042,9 @@ begin_hunk_2_@llvm.umin.i64
 !233 = !{!203}
 !234 = !{!"p1 _ZTSN4llvm3pdb16NativeLineNumberE", !20, i64 0}
 !235 = !{!"_ZTSNSt12_Vector_baseIN4llvm3pdb16NativeLineNumberESaIS2_EE17_Vector_impl_dataE", !234, i64 0, !234, i64 8, !234, i64 16}
-!236 = !{!235, !234, i64 0}
-!237 = !{!235, !234, i64 8}
-!238 = !{!235, !234, i64 16}
+!236 = !{!235, !234, i64 16}
+!237 = !{!235, !234, i64 0}
+!238 = !{!235, !234, i64 8}
 !239 = !{!"p1 _ZTSN4llvm3pdb14IPDBSourceFileE", !20, i64 0}
 !240 = !{!239, !239, i64 0}
 !241 = distinct !{!241, i1 true, !"_ZN4llvm5Error11takePayloadEv"}
