@@ -202,11 +202,12 @@ bb.a:
   store ptr %2, ptr %0, align 8, !tbaa !34
   %i.a = load ptr, ptr %1, align 8, !tbaa !28
   store ptr %i.a, ptr %3, align 8, !tbaa !40
-  %i.b = call noundef i32 @_ZNK4cvc58internal6theory2eq14EqualityEngine9getNodeIdENS0_12NodeTemplateILb0EEE(ptr noundef nonnull align 8 dereferenceable(1784) %2, ptr noundef nonnull align 8 %3) ; 2 uses
+  %i.b = call noundef i32 @_ZNK4cvc58internal6theory2eq14EqualityEngine9getNodeIdENS0_12NodeTemplateILb0EEE(ptr noundef nonnull align 8 dereferenceable(1784) %2, ptr noundef nonnull align 8 %3)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %i.b, ptr %i.c, align 8, !tbaa !35
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %i.b, ptr %4, align 4, !tbaa !36
+  %4 = zext i32 %i.b to i64                       ; 2 uses
+  %5 = shl nuw i64 %4, 32
+  %6 = or disjoint i64 %5, %4
+  store i64 %6, ptr %i.c, align 8
   ret void
 }
 

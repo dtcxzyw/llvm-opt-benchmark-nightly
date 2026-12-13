@@ -205,8 +205,9 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %.sroa.speculated = tail call i32 @llvm.umax.i32(i32 %i.k, i32 4)
   %i.l = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.sroa.speculated, i1 true) ; 2 uses
   %narrow.i = sub nuw nsw i32 32, %i.l            ; 3 uses
-  %i.m = shl nuw i32 1, %narrow.i                 ; 2 uses
-  %i.n = zext i32 %i.m to i64
+  %i.m = shl nuw i32 1, %narrow.i
+  %.fr = freeze i32 %i.m                          ; 2 uses
+  %i.n = zext i32 %.fr to i64
   %i.o = shl nuw nsw i64 %i.n, 5                  ; 2 uses
   %i.p = tail call noundef ptr @hb_malloc(i64 noundef %i.o) #17 ; 3 uses
   %.not37.not = icmp eq ptr %i.p, null
@@ -217,8 +218,8 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.i
 
 ._crit_edge:                                      ; preds = %bb.d
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.p, i8 0, i64 %i.o, i1 false)
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
+  tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.p, i8 0, i64 %i.o, i1 false)
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 28
   %i.r = load i32, ptr %i.q, align 4, !tbaa !87   ; 2 uses
   %.not.i40 = icmp eq i32 %i.r, 0
   %i.s = add i32 %i.r, 1
@@ -226,10 +227,11 @@ bb.e:                                             ; preds = %bb.d
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !30   ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 0, ptr %i.v, align 8, !tbaa !86
   store i32 0, ptr %i.i, align 4, !tbaa !88
-  %2 = add i32 %i.m, -1
-  store i32 %2, ptr %i.q, align 4, !tbaa !87
+  %2 = add i32 %.fr, -1
+  %3 = zext i32 %2 to i64
+  %4 = shl nuw i64 %3, 32
+  store i64 %4, ptr %i.v, align 8
   %i.w = icmp eq i32 %i.l, 0
   br i1 %i.w, label %_ZN12hb_hashmap_tIj6TripleLb0EE9prime_forEj.exit, label %bb.f, !prof !47
 

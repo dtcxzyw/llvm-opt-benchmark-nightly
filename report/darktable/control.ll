@@ -204,11 +204,12 @@ declare i32 @g_source_remove(i32 noundef) local_unnamed_addr #3
 ; Function Attrs: nounwind uwtable
 define void @dt_control_button_pressed(double noundef %0, double noundef %1, double noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef %5) local_unnamed_addr #0 {
 bb.a:
-  %i.a = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 88), align 8, !tbaa !62 ; 13 uses
+  %i.a = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 88), align 8, !tbaa !62 ; 12 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 624
-  store i32 1, ptr %i.b, align 8, !tbaa !85
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 628
-  store i32 %3, ptr %6, align 4, !tbaa !86
+  %6 = zext i32 %3 to i64
+  %7 = shl nuw i64 %6, 32
+  %8 = or disjoint i64 %7, 1
+  store i64 %8, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 632
   store i32 %4, ptr %i.c, align 8, !tbaa !163
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 640

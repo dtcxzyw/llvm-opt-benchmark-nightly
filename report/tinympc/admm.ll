@@ -204,10 +204,11 @@ bb.aw:                                            ; preds = %_ZN5Eigen6MatrixIdL
   store i32 1, ptr %i.vm, align 8, !tbaa !702
   %i.vn = getelementptr inbounds nuw i8, ptr %i.vl, i64 1324
   %i.vo = load i32, ptr %i.vn, align 4, !tbaa !95
-  %i.vp = load ptr, ptr %0, align 8, !tbaa !698   ; 5 uses
-  store i32 %i.vo, ptr %i.vp, align 8, !tbaa !701
-  %5 = getelementptr inbounds nuw i8, ptr %i.vp, i64 4
-  store i32 1, ptr %5, align 4, !tbaa !700
+  %i.vp = load ptr, ptr %0, align 8, !tbaa !698   ; 4 uses
+  %5 = freeze i32 %i.vo
+  %6 = zext i32 %5 to i64
+  %7 = or disjoint i64 %6, 4294967296
+  store i64 %7, ptr %i.vp, align 8
   %i.vq = getelementptr inbounds nuw i8, ptr %i.vl, i64 184
   %i.vr = getelementptr inbounds nuw i8, ptr %i.vp, i64 8 ; 2 uses
   %i.vs = load ptr, ptr %i.vq, align 8, !tbaa !34 ; 8 uses
@@ -610,10 +611,10 @@ _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSERKS1_.exit357: ; preds = %.lr.ph.i
   %i.agh = load ptr, ptr %i.c, align 8, !tbaa !17 ; 4 uses
   %i.agi = getelementptr inbounds nuw i8, ptr %i.agh, i64 1324
   %i.agj = load i32, ptr %i.agi, align 4, !tbaa !95
-  %i.agk = load ptr, ptr %0, align 8, !tbaa !698  ; 5 uses
-  store i32 %i.agj, ptr %i.agk, align 8, !tbaa !701
-  %6 = getelementptr inbounds nuw i8, ptr %i.agk, i64 4
-  store i32 0, ptr %6, align 4, !tbaa !700
+  %i.agk = load ptr, ptr %0, align 8, !tbaa !698  ; 4 uses
+  %8 = freeze i32 %i.agj
+  %9 = zext i32 %8 to i64
+  store i64 %9, ptr %i.agk, align 8
   %i.agl = getelementptr inbounds nuw i8, ptr %i.agh, i64 184
   %i.agm = getelementptr inbounds nuw i8, ptr %i.agk, i64 8 ; 2 uses
   %i.agn = load ptr, ptr %i.agl, align 8, !tbaa !34 ; 8 uses

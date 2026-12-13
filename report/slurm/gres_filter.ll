@@ -32,9 +32,10 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8
   %i.c = load i32, ptr %i.b, align 4
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 128
-  store i32 %i.c, ptr %i.d, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 132 ; 3 uses
-  store i32 0, ptr %3, align 4
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 132 ; 2 uses
+  %4 = freeze i32 %i.c
+  %5 = zext i32 %4 to i64
+  store i64 %5, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 3 uses
   %i.f = load ptr, ptr %i.e, align 8
   store i32 -2, ptr %i.f, align 4

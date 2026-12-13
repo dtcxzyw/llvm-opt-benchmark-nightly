@@ -165,9 +165,17 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 %i.a, ptr %i.b, align 4, !tbaa !22
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 20
+  %2 = load i32, ptr %i.c, align 4, !tbaa !20
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %2 = load <2 x i32>, ptr %i.c, align 4, !tbaa !16
-  store <2 x i32> %2, ptr %i.d, align 8, !tbaa !16
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %4 = load i32, ptr %3, align 8, !tbaa !21
+  %5 = freeze i32 %2
+  %6 = zext i32 %5 to i64
+  %7 = freeze i32 %4
+  %8 = zext i32 %7 to i64
+  %9 = shl nuw i64 %8, 32
+  %10 = or disjoint i64 %9, %6
+  store i64 %10, ptr %i.d, align 8
   ret void
 }
 
@@ -474,10 +482,11 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(argmem: write) uwtable
 define hidden void @FLAC__bitreader_set_limit(ptr nofree noundef writeonly captures(none) initializes((40, 48)) %0, i32 noundef %1) local_unnamed_addr #7 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 %1, ptr %i.a, align 4, !tbaa !14
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 1, ptr %2, align 8, !tbaa !12
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %2 = zext i32 %1 to i64
+  %3 = shl nuw i64 %2, 32
+  %4 = or disjoint i64 %3, 1
+  store i64 %4, ptr %i.a, align 8
   ret void
 }
 

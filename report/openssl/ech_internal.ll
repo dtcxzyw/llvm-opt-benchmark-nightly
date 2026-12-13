@@ -123,7 +123,7 @@ bb.a:
   br i1 %i.a, label %bb.p, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 104, ptr noundef nonnull @.str, i32 noundef 82) #10 ; 18 uses
+  %i.b = tail call noalias ptr @CRYPTO_zalloc(i64 noundef 104, ptr noundef nonnull @.str, i32 noundef 82) #10 ; 17 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.p, label %bb.c
 
@@ -178,11 +178,15 @@ bb.h:                                             ; preds = %bb.g
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ac = load i8, ptr %i.ab, align 8, !tbaa !30
   %i.ad = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  store i8 %i.ac, ptr %i.ad, align 8, !tbaa !30
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 49
   %i.af = load i8, ptr %i.ae, align 1, !tbaa !31
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 49
-  store i8 %i.af, ptr %1, align 1, !tbaa !31
+  %1 = freeze i8 %i.ac
+  %2 = zext i8 %1 to i16
+  %3 = freeze i8 %i.af
+  %4 = zext i8 %3 to i16
+  %5 = shl nuw i16 %4, 8
+  %6 = or disjoint i16 %5, %2
+  store i16 %6, ptr %i.ad, align 8
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !162 ; 2 uses
   %.not54 = icmp eq ptr %i.ah, null

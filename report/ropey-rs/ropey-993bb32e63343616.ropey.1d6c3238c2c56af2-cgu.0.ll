@@ -205,9 +205,11 @@ bb.j:                                             ; preds = %bb.f
   br i1 %i.ao, label %bb.l, label %bb.m
 
 bb.k:                                             ; preds = %bb.l, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCs2wCc12Mnjqg_5ropey4tree9text_info8TextInfoINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtBG_4node4NodeEEEBI_.exit
-  store i8 %i.ae, ptr %0, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %i.ag, ptr %5, align 1
+  %5 = zext nneg i8 %i.ae to i16
+  %6 = zext nneg i8 %i.ag to i16
+  %7 = shl nuw nsw i16 %6, 8
+  %8 = or disjoint i16 %7, %5
+  store i16 %8, ptr %0, align 8
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.0.0.copyload, ptr %i.ap, align 8
   %.sroa.6.0..sroa_idx3 = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -610,7 +612,7 @@ bb.am:                                            ; preds = %bb.aj
   unreachable
 
 bb.an:                                            ; preds = %bb.ak, %bb.al, %bb.ap
-  %.sroa.0.0 = phi i8 [ 1, %bb.al ], [ %5, %bb.ap ], [ 0, %bb.ak ] ; 2 uses
+  %.sroa.0.0 = phi i16 [ 1, %bb.al ], [ %5, %bb.ap ], [ 0, %bb.ak ] ; 2 uses
   %i.io = tail call { ptr, i64 } @_RNvXs5_NtNtCs2wCc12Mnjqg_5ropey4tree9node_textNtB5_8NodeTextNtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5deref(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1000) %i.n)
   %i.ip = extractvalue { ptr, i64 } %i.io, 1
   %i.iq = sub i64 %i.ip, %.sroa.0.0.i
@@ -629,7 +631,7 @@ bb.ap:                                            ; preds = %bb.ao
   %i.ix = getelementptr inbounds nuw i8, ptr %i.iw, i64 %i.iu
   %i.iy = load i8, ptr %i.ix, align 1, !noundef !5
   %i.iz = icmp eq i8 %i.iy, 13
-  %5 = zext i1 %i.iz to i8
+  %5 = zext i1 %i.iz to i16
   br label %bb.an
 
 bb.aq:                                            ; preds = %bb.ao
@@ -643,9 +645,7 @@ bb.ar:                                            ; preds = %bb.an
   %i.jc = extractvalue { ptr, i64 } %i.ja, 1
   tail call fastcc void @_RNvMNtNtCs2wCc12Mnjqg_5ropey4tree9text_infoNtB2_8TextInfo8from_str(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.jb, i64 noundef %i.jc) #15
   %i.jd = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i8 %.sroa.0.0, ptr %i.jd, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 33
-  store i8 0, ptr %6, align 1
+  store i16 %.sroa.0.0, ptr %i.jd, align 8
   br label %bb.bo
 
 bb.as:                                            ; preds = %bb.an
@@ -757,9 +757,7 @@ bb.be:                                            ; preds = %bb.bm, %bb.bj, %bb.
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %.sroa.4.1, ptr %.sroa.4.0..sroa_idx, align 8
   %i.ky = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i8 %.sroa.0.0, ptr %i.ky, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 33
-  store i8 0, ptr %7, align 1
+  store i16 %.sroa.0.0, ptr %i.ky, align 8
   br label %bb.bo
 
 bb.bf:                                            ; preds = %bb.ay
@@ -1003,7 +1001,8 @@ bb.cg:                                            ; preds = %bb.cf
 bb.ch:                                            ; preds = %bb.cf
   %i.os = getelementptr inbounds nuw i8, ptr %i.ol, i64 24
   %i.ot = call { ptr, i64 } @_RNvXs5_NtNtCs2wCc12Mnjqg_5ropey4tree9node_textNtB5_8NodeTextNtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5deref(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1000) %i.os)
-  %i.ou = extractvalue { ptr, i64 } %i.ot, 1
+  %.fr585 = freeze { ptr, i64 } %i.ot
+  %i.ou = extractvalue { ptr, i64 } %.fr585, 1
   %i.ov = icmp ult i64 %i.ou, 462
   br label %_RNvMNtNtCs2wCc12Mnjqg_5ropey4tree4nodeNtB2_4Node13is_undersized.exit
 
@@ -1020,9 +1019,11 @@ bb.cj:                                            ; preds = %bb.ct, %bb.by
   %.sink = phi i8 [ %i.pf, %bb.ct ], [ %i.mu, %bb.by ]
   %.sroa.07.0.sink = phi i8 [ %.sroa.07.0, %bb.ct ], [ %.sroa.015.1, %bb.by ]
   %i.ow = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i8 %.sink, ptr %i.ow, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 33
-  store i8 %.sroa.07.0.sink, ptr %8, align 1
+  %6 = zext nneg i8 %.sink to i16
+  %7 = zext nneg i8 %.sroa.07.0.sink to i16
+  %8 = shl nuw nsw i16 %7, 8
+  %9 = or disjoint i16 %8, %6
+  store i16 %9, ptr %i.ow, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
   br label %bb.bo
 
@@ -1144,7 +1145,8 @@ bb.cv:                                            ; preds = %bb.cu
 bb.cw:                                            ; preds = %bb.cu
   %i.rd = getelementptr inbounds nuw i8, ptr %i.qw, i64 24
   %i.re = call { ptr, i64 } @_RNvXs5_NtNtCs2wCc12Mnjqg_5ropey4tree9node_textNtB5_8NodeTextNtNtNtCskKLDkoKarTP_4core3ops5deref5Deref5deref(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1000) %i.rd)
-  %i.rf = extractvalue { ptr, i64 } %i.re, 1
+  %.fr586 = freeze { ptr, i64 } %i.re
+  %i.rf = extractvalue { ptr, i64 } %.fr586, 1
   %i.rg = icmp ult i64 %i.rf, 462
   br label %_RNvMNtNtCs2wCc12Mnjqg_5ropey4tree4nodeNtB2_4Node13is_undersized.exit211
 

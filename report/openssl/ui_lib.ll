@@ -202,7 +202,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define internal fastcc range(i32 1, 0) i32 @general_allocate_string(ptr nofree noundef captures(none) %0, ptr noundef %1, i32 noundef range(i32 0, 2) %2, i32 noundef range(i32 1, 6) %3, i32 noundef %4, ptr noundef %5, i32 noundef %6, i32 noundef %7, ptr noundef %8) unnamed_addr #0 {
 bb.a:
-  %i.a = tail call fastcc ptr @general_allocate_prompt(ptr noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4, ptr noundef %5) ; 15 uses
+  %i.a = tail call fastcc ptr @general_allocate_prompt(ptr noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4, ptr noundef %5) ; 14 uses
   %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %bb.j, label %bb.b
 
@@ -222,9 +222,11 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.b, %bb.c
   %i.h = phi ptr [ %i.c, %bb.b ], [ %i.f, %bb.c ]
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40 ; 2 uses
-  store i32 %6, ptr %i.i, align 8, !tbaa !28
-  %9 = getelementptr inbounds nuw i8, ptr %i.a, i64 44
-  store i32 %7, ptr %9, align 4, !tbaa !28
+  %9 = zext i32 %6 to i64
+  %10 = zext i32 %7 to i64
+  %11 = shl nuw i64 %10, 32
+  %12 = or disjoint i64 %11, %9
+  store i64 %12, ptr %i.i, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 48 ; 2 uses
   store ptr %8, ptr %i.j, align 8, !tbaa !28
   %i.k = tail call i32 @OPENSSL_sk_push(ptr noundef nonnull %i.h, ptr noundef nonnull %i.a) #8 ; 3 uses

@@ -44,7 +44,9 @@ _ZN5clang4StmtC2ENS0_9StmtClassE.exit:            ; preds = %bb.a, %bb.b
   store ptr %2, ptr %i.i, align 8, !tbaa !14
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %3, ptr %i.j, align 8, !tbaa !14
-  store i32 %4, ptr %i.f, align 8, !tbaa !15
+  %6 = freeze i32 %4
+  %7 = zext i32 %6 to i64
+  store i64 %7, ptr %i.f, align 8
   store i32 %5, ptr %i.g, align 4, !tbaa !15
   ret void
 }

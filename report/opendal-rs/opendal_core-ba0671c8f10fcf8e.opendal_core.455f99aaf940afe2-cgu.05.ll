@@ -204,15 +204,18 @@ _RNvMNtCs6i54tJFfzR_5alloc5boxedINtB2_3BoxINtNtCselJpgKOOZlr_6anyhow5error9Error
 ; Function Attrs: cold nonlazybind uwtable
 define internal fastcc noalias noundef nonnull ptr @_RINvMNtCselJpgKOOZlr_6anyhow5errorNtB5_5Error9constructNtNtCs76KlaVGnJsc_4http5error5ErrorECs5XgW7KoffLW_12opendal_core(i8 noundef range(i8 0, 7) %0, i8 %1, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dead_on_return dereferenceable(48) %2) unnamed_addr #0 personality ptr @rust_eh_personality !guid !57 {
 bb.a:
-  %i.a = alloca [64 x i8], align 8                ; 8 uses
+  %i.a = alloca [64 x i8], align 8                ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store ptr @2, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.b, ptr noundef nonnull align 8 dereferenceable(48) %2, i64 48, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 56
-  store i8 %0, ptr %i.c, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 57
-  store i8 %1, ptr %3, align 1
+  %3 = zext nneg i8 %0 to i16
+  %4 = freeze i8 %1
+  %5 = zext i8 %4 to i16
+  %6 = shl nuw i16 %5, 8
+  %7 = or disjoint i16 %6, %3
+  store i16 %7, ptr %i.c, align 8
   tail call void @_RNvCs1njKG4L9aB3_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #27, !noalias !58
   %i.d = tail call noundef align 8 dereferenceable_or_null(64) ptr @_RNvCs1njKG4L9aB3_7___rustc12___rust_alloc(i64 noundef range(i64 0, 105) 64, i64 noundef range(i64 1, 9) 8) #27, !noalias !58 ; 3 uses
   %i.e = icmp eq ptr %i.d, null

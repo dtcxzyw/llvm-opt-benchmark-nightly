@@ -202,9 +202,10 @@ bb.c:                                             ; preds = %bb.a
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 2 uses
   %.sroa.620.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %.sroa.622.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 104 ; 2 uses
-  %3 = load <2 x i32>, ptr %.sroa.622.0..sroa_idx, align 8
-  %.sroa.622.0.copyload.a = load i32, ptr %.sroa.622.0..sroa_idx, align 8 ; 3 uses
+  %.sroa.622.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 104
+  %.sroa.622.0.copyload = load i32, ptr %.sroa.622.0..sroa_idx, align 8 ; 4 uses
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 108
+  %.sroa.622.0.copyload.a = load i32, ptr %.sroa.7.0..sroa_idx, align 4
   tail call void @llvm.experimental.noalias.scope.decl(metadata !539)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !540)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.2.i)
@@ -214,7 +215,7 @@ bb.c:                                             ; preds = %bb.a
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 928
   %i.af = load i8, ptr %i.ae, align 8, !range !15, !alias.scope !540, !noundef !6
   %i.ag = trunc nuw i8 %i.af to i1                ; 3 uses
-  %i.ah = invoke noundef i64 @_RNvMs7_NtNtCsi68uqYEhoRA_5gimli4read3strNtNtB9_6common19DebugStrOffsetsBase29default_for_encoding_and_fileCsaN7cMqnSAH7_6simple(i32 noundef %.sroa.622.0.copyload.a, i1 noundef zeroext %i.ag)
+  %i.ah = invoke noundef i64 @_RNvMs7_NtNtCsi68uqYEhoRA_5gimli4read3strNtNtB9_6common19DebugStrOffsetsBase29default_for_encoding_and_fileCsaN7cMqnSAH7_6simple(i32 noundef %.sroa.622.0.copyload, i1 noundef zeroext %i.ag)
           to label %bb.f unwind label %bb.e, !noalias !541
 
 bb.d:                                             ; preds = %bb.e
@@ -230,11 +231,11 @@ bb.e:                                             ; preds = %bb.g, %bb.f, %bb.c
   br i1 %i.ak, label %bb.d, label %common.resume.i
 
 bb.f:                                             ; preds = %bb.c
-  %i.al = invoke noundef i64 @_RNvMs6_NtNtCsi68uqYEhoRA_5gimli4read8loclistsNtNtB9_6common17DebugLocListsBase29default_for_encoding_and_fileCsaN7cMqnSAH7_6simple(i32 noundef %.sroa.622.0.copyload.a, i1 noundef zeroext %i.ag)
+  %i.al = invoke noundef i64 @_RNvMs6_NtNtCsi68uqYEhoRA_5gimli4read8loclistsNtNtB9_6common17DebugLocListsBase29default_for_encoding_and_fileCsaN7cMqnSAH7_6simple(i32 noundef %.sroa.622.0.copyload, i1 noundef zeroext %i.ag)
           to label %bb.g unwind label %bb.e, !noalias !542
 
 bb.g:                                             ; preds = %bb.f
-  %i.am = invoke noundef i64 @_RNvMs6_NtNtCsi68uqYEhoRA_5gimli4read8rnglistsNtNtB9_6common17DebugRngListsBase29default_for_encoding_and_fileCsaN7cMqnSAH7_6simple(i32 noundef %.sroa.622.0.copyload.a, i1 noundef zeroext %i.ag)
+  %i.am = invoke noundef i64 @_RNvMs6_NtNtCsi68uqYEhoRA_5gimli4read8rnglistsNtNtB9_6common17DebugRngListsBase29default_for_encoding_and_fileCsaN7cMqnSAH7_6simple(i32 noundef %.sroa.622.0.copyload, i1 noundef zeroext %i.ag)
           to label %bb.h unwind label %bb.e, !noalias !542
 
 bb.h:                                             ; preds = %bb.g
@@ -249,7 +250,12 @@ bb.h:                                             ; preds = %bb.g
   %.sroa.620.0..sroa_idx21 = getelementptr inbounds nuw i8, ptr %i.v, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(88) %.sroa.620.0..sroa_idx21, ptr noundef nonnull align 8 dereferenceable(88) %.sroa.620.0..sroa_idx, i64 88, i1 false)
   %.sroa.622.0..sroa_idx23 = getelementptr inbounds nuw i8, ptr %i.v, i64 120 ; 2 uses
-  store <2 x i32> %3, ptr %.sroa.622.0..sroa_idx23, align 8, !noalias !544
+  %3 = zext i32 %.sroa.622.0.copyload to i64
+  %4 = freeze i32 %.sroa.622.0.copyload.a
+  %5 = zext i32 %4 to i64
+  %6 = shl nuw i64 %5, 32
+  %7 = or disjoint i64 %6, %3
+  store i64 %7, ptr %.sroa.622.0..sroa_idx23, align 8, !noalias !544
   %i.ao = getelementptr inbounds nuw i8, ptr %i.v, i64 720 ; 5 uses
   store ptr %i.ad, ptr %i.ao, align 16, !noalias !541
   %i.ap = getelementptr inbounds nuw i8, ptr %i.v, i64 608 ; 2 uses

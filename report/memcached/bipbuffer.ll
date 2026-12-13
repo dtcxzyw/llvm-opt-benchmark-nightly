@@ -202,7 +202,7 @@ define dso_local ptr @bipbuf_poll(ptr nofree noundef captures(ret: address, prov
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.b = load i32, ptr %i.a, align 8, !tbaa !12   ; 3 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
   %i.d = load i32, ptr %i.c, align 4, !tbaa !12   ; 3 uses
   %.not = icmp eq i32 %i.b, %i.d
   br i1 %.not, label %__check_for_switch_to_b.exit, label %bb.b
@@ -229,10 +229,12 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.o, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  store i32 0, ptr %i.a, align 8, !tbaa !12
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.q = load i32, ptr %i.p, align 8, !tbaa !12   ; 2 uses
-  store i32 %i.q, ptr %i.c, align 4, !tbaa !12
+  %i.q = load i32, ptr %i.p, align 8, !tbaa !12
+  %2 = freeze i32 %i.q                            ; 2 uses
+  %3 = zext i32 %2 to i64
+  %4 = shl nuw i64 %3, 32
+  store i64 %4, ptr %i.a, align 8
   store i32 0, ptr %i.m, align 4, !tbaa !12
   store i32 0, ptr %i.p, align 8, !tbaa !12
   br label %bb.g
@@ -244,7 +246,7 @@ bb.f:                                             ; preds = %bb.d
 
 bb.g:                                             ; preds = %bb.e, %bb.f, %bb.c
   %i.r = phi i32 [ 0, %bb.e ], [ 0, %bb.f ], [ %i.f, %bb.c ]
-  %i.s = phi i32 [ %i.q, %bb.e ], [ 0, %bb.f ], [ %i.d, %bb.c ]
+  %i.s = phi i32 [ %2, %bb.e ], [ 0, %bb.f ], [ %i.d, %bb.c ]
   %i.t = zext i32 %i.s to i64
   %i.u = sub i64 %i.e, %i.t
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 16

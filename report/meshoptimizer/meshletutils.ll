@@ -205,6 +205,8 @@ bb.f:                                             ; preds = %bb.d, %bb.f
 bb.g:                                             ; preds = %bb.e
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 40
   store float 1.000000e+00, ptr %i.df, align 4, !tbaa !22
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 47
+  store i8 127, ptr %7, align 1, !tbaa !23
   br label %bb.i
 
 bb.h:                                             ; preds = %.preheader
@@ -247,7 +249,6 @@ bb.h:                                             ; preds = %.preheader
   %i.el = extractelement <4 x float> %i.ej, i64 1
   %i.em = tail call float @sqrtf(float noundef %i.el) #7 ; 2 uses
   store float %i.em, ptr %i.dp, align 4, !tbaa !22
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 45
   %i.en = fcmp oge float %i.cj, 0.000000e+00
   %i.eo = select i1 %i.en, float 5.000000e-01, float -5.000000e-01
   %i.ep = fcmp oge float %i.cj, -1.000000e+00
@@ -255,23 +256,28 @@ bb.h:                                             ; preds = %.preheader
   %i.er = fcmp ole float %i.eq, 1.000000e+00
   %i.es = select i1 %i.er, float %i.eq, float 1.000000e+00
   %i.et = tail call float @llvm.fmuladd.f32(float %i.es, float 1.270000e+02, float %i.eo)
-  %i.eu = fptosi float %i.et to i32               ; 2 uses
-  %8 = trunc i32 %i.eu to i8
+  %i.eu = fptosi float %i.et to i32
+  %.fr154 = freeze i32 %i.eu                      ; 2 uses
+  %8 = trunc i32 %.fr154 to i16
   %i.ev = getelementptr inbounds nuw i8, ptr %0, i64 46
-  store i8 %8, ptr %i.ev, align 2, !tbaa !13
   %9 = shufflevector <4 x float> %i.ej, <4 x float> poison, <2 x i32> <i32 2, i32 3>
   %10 = fptosi <2 x float> %9 to <2 x i32>
-  %i.ew = trunc <2 x i32> %10 to <2 x i8>         ; 3 uses
-  %11 = extractelement <2 x i8> %i.ew, i64 0
-  store i8 %11, ptr %i.dq, align 4, !tbaa !13
-  %12 = extractelement <2 x i8> %i.ew, i64 1
-  store i8 %12, ptr %7, align 1, !tbaa !13
+  %11 = freeze <2 x i32> %10                      ; 3 uses
+  %i.ew = trunc <2 x i32> %11 to <2 x i8>
+  %12 = bitcast <2 x i32> %11 to <4 x i16>
+  %13 = extractelement <4 x i16> %12, i64 0
+  %14 = and i16 %13, 255
+  %15 = bitcast <2 x i32> %11 to <4 x i16>
+  %16 = extractelement <4 x i16> %15, i64 2
+  %17 = shl i16 %16, 8
+  %18 = or disjoint i16 %17, %14
+  store i16 %18, ptr %i.dq, align 4
   %i.ex = sitofp <2 x i8> %i.ew to <2 x float>    ; 2 uses
   %i.ey = extractelement <2 x float> %i.ex, i64 0
   %i.ez = fdiv float %i.ey, 1.270000e+02
   %i.fa = fsub float %i.ez, %i.ck
   %i.fb = tail call float @llvm.fabs.f32(float %i.fa)
-  %sext = shl i32 %i.eu, 24
+  %sext = shl i32 %.fr154, 24
   %i.fc = ashr exact i32 %sext, 24
   %i.fd = sitofp i32 %i.fc to float
   %i.fe = shufflevector <2 x float> %i.ex, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
@@ -288,8 +294,13 @@ bb.h:                                             ; preds = %.preheader
   %i.fp = fadd float %i.fo, %i.fn
   %i.fq = tail call float @llvm.fmuladd.f32(float %i.fp, float 1.270000e+02, float 1.000000e+00)
   %i.fr = fptosi float %i.fq to i32
-  %i.fs = tail call i32 @llvm.smin.i32(i32 %i.fr, i32 127)
-  %13 = trunc i32 %i.fs to i8
+  %.fr156 = freeze i32 %i.fr
+  %i.fs = tail call i32 @llvm.smin.i32(i32 %.fr156, i32 127)
+  %19 = trunc i32 %i.fs to i16
+  %20 = and i16 %8, 255
+  %21 = shl i16 %19, 8
+  %22 = or disjoint i16 %21, %20
+  store i16 %22, ptr %i.ev, align 2
   br label %bb.i
 
 .preheader:                                       ; preds = %.preheader.preheader, %.preheader
@@ -318,9 +329,6 @@ bb.h:                                             ; preds = %.preheader
   br i1 %exitcond154.not, label %bb.h, label %.preheader, !llvm.loop !19
 
 bb.i:                                             ; preds = %bb.h, %bb.g
-  %.sink = phi i8 [ %13, %bb.h ], [ 127, %bb.g ]
-  %14 = getelementptr inbounds nuw i8, ptr %0, i64 47
-  store i8 %.sink, ptr %14, align 1, !tbaa !23
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7

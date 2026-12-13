@@ -98,8 +98,11 @@ bb.c:                                             ; preds = %bb.f, %bb.a
 
 .lr.ph:                                           ; preds = %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
+  %2 = zext nneg i8 %.val13 to i16
+  %3 = shl nuw nsw i16 %2, 8
+  %4 = or disjoint i16 %3, 1
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %.promoted = load ptr, ptr %i.g, align 8        ; 6 uses
+  %.promoted = load ptr, ptr %i.g, align 8        ; 5 uses
   %.promoted20 = load i64, ptr %i.h, align 8
   %.not12.peel = icmp eq ptr %.promoted, null
   br i1 %.not12.peel, label %.loopexit, label %bb.d
@@ -115,9 +118,7 @@ bb.d:                                             ; preds = %.lr.ph
 
 _RNvXsb_NtCs3iPtYnXk70z_14event_listener6notifyINtB5_13GenericNotifyNCNvMs0_NtB7_3sysINtB1b_5InneruE6remove0ENtB5_19NotificationPrivate8next_tagCsbDLrNlwBX3H_4smol.exit.peel: ; preds = %bb.d
   %.sroa.0.0.copyload = load i8, ptr %.promoted, align 8
-  store i8 1, ptr %.promoted, align 8
-  %.sroa.4.0..sroa_idx.peel = getelementptr inbounds nuw i8, ptr %.promoted, i64 1
-  store i8 %.val13, ptr %.sroa.4.0..sroa_idx.peel, align 1
+  store i16 %4, ptr %.promoted, align 8
   %i.m = icmp eq i8 %.sroa.0.0.copyload, 2
   br i1 %i.m, label %bb.e, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit.peel
 
@@ -520,7 +521,7 @@ _RNvXs8_NtCsexYYUdYSQU6_5alloc5boxedINtB5_3BoxDNtNtCskKLDkoKarTP_4core3any3AnyNt
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvMs0_NtCs3iPtYnXk70z_14event_listener3sysINtB5_5InneruE6removeCsbDLrNlwBX3H_4smol(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %1, ptr nofree noundef nonnull align 8 captures(address) %2, i1 noundef zeroext %3) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [16 x i8], align 8                ; 6 uses
+  %i.a = alloca [16 x i8], align 8                ; 5 uses
   %i.b = alloca [24 x i8], align 8                ; 10 uses
   %i.c = alloca [24 x i8], align 8                ; 9 uses
   %i.d = alloca [40 x i8], align 8                ; 8 uses
@@ -668,9 +669,9 @@ bb.u:                                             ; preds = %bb.t
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i64 1, ptr %i.a, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i8 %i.ak, ptr %i.al, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 9
-  store i8 1, ptr %4, align 1
+  %4 = zext nneg i8 %i.ak to i16
+  %5 = or disjoint i16 %4, 256
+  store i16 %5, ptr %i.al, align 8
   invoke fastcc void @_RINvMs0_NtCs3iPtYnXk70z_14event_listener3sysINtB6_5InneruE6notifyINtNtB8_6notify13GenericNotifyNCNvB2_6remove0EECsbDLrNlwBX3H_4smol(ptr noalias nofree noundef align 8 dereferenceable(40) %1, ptr noalias nofree noundef align 8 captures(address) dereferenceable(16) %i.a)
           to label %bb.x unwind label %bb.w
 

@@ -40,12 +40,12 @@ _RNvMss_NtCsldpiDtalS19_7tendril7tendrilINtB5_7TendrilNtNtB7_3fmt4UTF8E10assume_
   %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 12
   %.sroa.0.0.in.i.i = select i1 %i.i, ptr %i.j, ptr %i.k
-  %.sroa.0.0.i.i = load i32, ptr %.sroa.0.0.in.i.i, align 4, !noalias !12, !noundef !4 ; 2 uses
+  %.sroa.0.0.i.i = load i32, ptr %.sroa.0.0.in.i.i, align 4, !noalias !12, !noundef !4
+  %1 = zext i32 %.sroa.0.0.i.i to i64             ; 2 uses
   br i1 %i.i, label %bb.e, label %bb.b
 
 bb.b:                                             ; preds = %_RNvMss_NtCsldpiDtalS19_7tendril7tendrilINtB5_7TendrilNtNtB7_3fmt4UTF8E10assume_bufCsbmOI1VUejFP_9html5ever.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !11
-  %1 = zext i32 %.sroa.0.0.i.i to i64
   %i.l = add nuw nsw i64 %1, 15
   %i.m = lshr i64 %i.l, 4
   %i.n = add nuw nsw i64 %i.m, 1
@@ -88,8 +88,7 @@ bb.e:                                             ; preds = %_RNvMss_NtCsldpiDta
 
 bb.f:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !11
-  %2 = zext i32 %.sroa.0.0.i.i to i64
-  %i.v = add nuw nsw i64 %2, 15
+  %i.v = add nuw nsw i64 %1, 15
   %i.w = lshr i64 %i.v, 4
   %i.x = add nuw nsw i64 %i.w, 1
   store i64 %i.x, ptr %i.b, align 8, !noalias !11
@@ -492,12 +491,16 @@ bb.w:                                             ; preds = %bb.r
 _RNvNtCsldpiDtalS19_7tendril4futf6decode.exit97:  ; preds = %bb.w, %bb.v, %bb.u
   %.sroa.14.0 = phi i32 [ undef, %bb.v ], [ undef, %bb.u ], [ %.sroa.0.0.i90, %bb.w ]
   %.sroa.12.0 = phi i16 [ %i.bm, %bb.v ], [ %i.bk, %bb.u ], [ undef, %bb.w ]
-  %.sroa.0.0 = phi i16 [ 2, %bb.v ], [ 1, %bb.u ], [ 0, %bb.w ]
-  store i16 %.sroa.0.0, ptr %0, align 8
-  %.sroa.016.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i16 %.sroa.12.0, ptr %.sroa.016.sroa.4.0..sroa_idx, align 2
-  %.sroa.016.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %.sroa.14.0, ptr %.sroa.016.sroa.5.0..sroa_idx, align 4
+  %.sroa.0.0 = phi i64 [ 2, %bb.v ], [ 1, %bb.u ], [ 0, %bb.w ]
+  %4 = freeze i16 %.sroa.12.0
+  %5 = zext i16 %4 to i64
+  %6 = shl nuw nsw i64 %5, 16
+  %7 = or disjoint i64 %6, %.sroa.0.0
+  %8 = freeze i32 %.sroa.14.0
+  %9 = zext i32 %8 to i64
+  %10 = shl nuw i64 %9, 32
+  %11 = or disjoint i64 %7, %10
+  store i64 %11, ptr %0, align 8
   %.sroa.417.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.a, ptr %.sroa.417.0..sroa_idx, align 8
   %.sroa.518.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -730,13 +733,17 @@ _RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterhENtNtNtNtBb_4iter6traits
 _RNvNtCsldpiDtalS19_7tendril4futf6decode.exit:    ; preds = %bb.av, %bb.au, %bb.at
   %.sroa.14104.0 = phi i32 [ undef, %bb.au ], [ undef, %bb.at ], [ %.sroa.0.0.i, %bb.av ]
   %.sroa.12103.0 = phi i16 [ %i.eq, %bb.au ], [ %i.eo, %bb.at ], [ undef, %bb.av ]
-  %.sroa.0102.0 = phi i16 [ 2, %bb.au ], [ 1, %bb.at ], [ 0, %bb.av ]
+  %.sroa.0102.0 = phi i64 [ 2, %bb.au ], [ 1, %bb.at ], [ 0, %bb.av ]
   %i.es = sub nuw nsw i64 %3, %.lcssa161
-  store i16 %.sroa.0102.0, ptr %0, align 8
-  %.sroa.060.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i16 %.sroa.12103.0, ptr %.sroa.060.sroa.4.0..sroa_idx, align 2
-  %.sroa.060.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %.sroa.14104.0, ptr %.sroa.060.sroa.5.0..sroa_idx, align 4
+  %12 = freeze i16 %.sroa.12103.0
+  %13 = zext i16 %12 to i64
+  %14 = shl nuw nsw i64 %13, 16
+  %15 = or disjoint i64 %14, %.sroa.0102.0
+  %16 = freeze i32 %.sroa.14104.0
+  %17 = zext i32 %16 to i64
+  %18 = shl nuw i64 %17, 32
+  %19 = or disjoint i64 %15, %18
+  store i64 %19, ptr %0, align 8
   %.sroa.461.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.bu, ptr %.sroa.461.0..sroa_idx, align 8
   %.sroa.562.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24

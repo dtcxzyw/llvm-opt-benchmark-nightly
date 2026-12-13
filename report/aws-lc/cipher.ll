@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.f, label %bb.r, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 1 ; 4 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 1 ; 3 uses
   %i.h = load i8, ptr %i.g, align 1, !tbaa !13
   %i.i = icmp eq i8 %i.h, 0
   %i.j = icmp slt i32 %2, 1
@@ -290,9 +290,12 @@ bb.l:                                             ; preds = %bb.j
 bb.m:                                             ; preds = %bb.l
   %i.ap = load ptr, ptr %i.d, align 8, !tbaa !11
   %i.aq = call i32 @EVP_DecryptFinal_ex(ptr noundef %i.ap, ptr noundef nonnull %i.r, ptr noundef nonnull %i.o) #5
-  %i.ar = trunc i32 %i.aq to i8                   ; 2 uses
-  store i8 %i.ar, ptr %i.g, align 1, !tbaa !13
-  store i8 1, ptr %i.b, align 8, !tbaa !12
+  %.fr97 = freeze i32 %i.aq                       ; 2 uses
+  %i.ar = trunc i32 %.fr97 to i8
+  %3 = trunc i32 %.fr97 to i16
+  %4 = shl i16 %3, 8
+  %5 = or disjoint i16 %4, 1
+  store i16 %5, ptr %i.b, align 8
   br label %bb.p
 
 .split.us:                                        ; preds = %bb.l

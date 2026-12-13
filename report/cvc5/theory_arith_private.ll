@@ -205,10 +205,12 @@ bb.e:                                             ; preds = %bb.d
 
 _ZN4cvc58internal8RationalC2ERKS1_.exit:          ; preds = %.noexc7
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 296
-  store i32 -1, ptr %i.p, align 8, !tbaa !839
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 300
-  %3 = load i32, ptr @_ZN4cvc58internal6theory5arith6linear17ARITHVAR_SENTINELE, align 4, !tbaa !455
-  store i32 %3, ptr %2, align 4, !tbaa !949
+  %2 = load i32, ptr @_ZN4cvc58internal6theory5arith6linear17ARITHVAR_SENTINELE, align 4, !tbaa !455
+  %3 = freeze i32 %2
+  %4 = zext i32 %3 to i64
+  %5 = shl nuw i64 %4, 32
+  %6 = or disjoint i64 %5, 4294967295
+  store i64 %6, ptr %i.p, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 304
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 320 ; 3 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.q, i8 -1, i64 16, i1 false), !tbaa !455

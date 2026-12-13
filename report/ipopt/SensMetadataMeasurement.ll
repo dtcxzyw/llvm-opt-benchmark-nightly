@@ -204,7 +204,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i85
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit87: ; preds = %bb.ab, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i85
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #20
   %i.dr = invoke noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #23
-          to label %bb.ac unwind label %_ZN5Ipopt8SmartPtrINS_11DenseVectorEED2Ev.exit.thread162 ; 27 uses
+          to label %bb.ac unwind label %_ZN5Ipopt8SmartPtrINS_11DenseVectorEED2Ev.exit.thread162 ; 26 uses
 
 _ZN5Ipopt8SmartPtrINS_11DenseVectorEED2Ev.exit.thread162: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit87
   %i.ds = landingpad { ptr, i32 }
@@ -214,9 +214,10 @@ _ZN5Ipopt8SmartPtrINS_11DenseVectorEED2Ev.exit.thread162: ; preds = %_ZNSt7__cxx
 bb.ac:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit87
   %i.dt = getelementptr inbounds nuw i8, ptr %1, i64 84
   %i.du = load i32, ptr %i.dt, align 4, !tbaa !81
-  %i.dv = getelementptr inbounds nuw i8, ptr %i.dr, i64 8 ; 11 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.dr, i64 12
-  store i32 %i.du, ptr %7, align 4, !tbaa !83
+  %i.dv = getelementptr inbounds nuw i8, ptr %i.dr, i64 8 ; 12 uses
+  %7 = zext i32 %i.du to i64
+  %8 = shl nuw i64 %7, 32
+  store i64 %8, ptr %i.dv, align 8
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5Ipopt16DenseVectorSpaceE, i64 16), ptr %i.dr, align 8, !tbaa !17
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dr, i64 24 ; 3 uses
   store i32 0, ptr %i.dw, align 8, !tbaa !242

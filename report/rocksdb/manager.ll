@@ -202,10 +202,11 @@ bb.j:                                             ; preds = %bb.i
   %i.as = getelementptr inbounds nuw [24 x i8], ptr %i.aq, i64 %i.ar
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 8
   %i.au = load i32, ptr %i.at, align 8, !tbaa !56
+  %2 = freeze i32 %i.au
   br label %_ZN4toku3omtIPNS_8locktreeES2_Lb0EE16convert_to_arrayEv.exit
 
 _ZN4toku3omtIPNS_8locktreeES2_Lb0EE16convert_to_arrayEv.exit: ; preds = %bb.i, %bb.j
-  %.0.i.i = phi i32 [ 0, %bb.i ], [ %i.au, %bb.j ] ; 2 uses
+  %.0.i.i = phi i32 [ 0, %bb.i ], [ %2, %bb.j ]   ; 2 uses
   %i.av = shl i32 %.0.i.i, 1
   %i.aw = tail call i32 @llvm.umax.i32(i32 %i.av, i32 4) ; 2 uses
   %i.ax = zext i32 %i.aw to i64
@@ -217,10 +218,10 @@ _ZN4toku3omtIPNS_8locktreeES2_Lb0EE16convert_to_arrayEv.exit: ; preds = %bb.i, %
   tail call void @_Z9toku_freePv(ptr noundef %i.bb)
   store i8 1, ptr %0, align 8, !tbaa !39
   store i32 %i.aw, ptr %i.ai, align 4, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %.0.i.i, ptr %2, align 4, !tbaa !18
   store ptr %i.az, ptr %i.ba, align 8, !tbaa !18
-  store i32 0, ptr %i.z, align 8, !tbaa !18
+  %3 = zext i32 %.0.i.i to i64
+  %4 = shl nuw i64 %3, 32
+  store i64 %4, ptr %i.z, align 8
   br label %_ZN4toku3omtIPNS_8locktreeES2_Lb0EE18maybe_resize_arrayEj.exit
 
 _ZN4toku3omtIPNS_8locktreeES2_Lb0EE18maybe_resize_arrayEj.exit: ; preds = %bb.h, %bb.e, %bb.b, %_ZN4toku3omtIPNS_8locktreeES2_Lb0EE16convert_to_arrayEv.exit
@@ -444,10 +445,11 @@ bb.d:                                             ; preds = %bb.c
   %i.k = getelementptr inbounds nuw [24 x i8], ptr %i.i, i64 %i.j
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   %i.m = load i32, ptr %i.l, align 8, !tbaa !56
+  %2 = freeze i32 %i.m
   br label %_ZNK4toku3omtIPNS_8locktreeES2_Lb0EE4sizeEv.exit.i
 
 _ZNK4toku3omtIPNS_8locktreeES2_Lb0EE4sizeEv.exit.i: ; preds = %bb.d, %bb.c
-  %.0.i.i = phi i32 [ 0, %bb.c ], [ %i.m, %bb.d ] ; 2 uses
+  %.0.i.i = phi i32 [ 0, %bb.c ], [ %2, %bb.d ]   ; 2 uses
   %i.n = shl i32 %.0.i.i, 1
   %i.o = tail call i32 @llvm.umax.i32(i32 %i.n, i32 4) ; 2 uses
   %i.p = zext i32 %i.o to i64
@@ -460,10 +462,10 @@ _ZNK4toku3omtIPNS_8locktreeES2_Lb0EE4sizeEv.exit.i: ; preds = %bb.d, %bb.c
   store i8 1, ptr %0, align 8, !tbaa !39
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 %i.o, ptr %i.u, align 4, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %.0.i.i, ptr %2, align 4, !tbaa !18
   store ptr %i.r, ptr %i.s, align 8, !tbaa !18
-  store i32 0, ptr %i.b, align 8, !tbaa !18
+  %3 = zext i32 %.0.i.i to i64
+  %4 = shl nuw i64 %3, 32
+  store i64 %4, ptr %i.b, align 8
   br label %_ZN4toku3omtIPNS_8locktreeES2_Lb0EE16convert_to_arrayEv.exit
 
 bb.e:                                             ; preds = %bb.a

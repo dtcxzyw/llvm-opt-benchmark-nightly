@@ -204,15 +204,15 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   store i8 0, ptr %i.x, align 1, !tbaa !44
   %i.y = getelementptr inbounds nuw i8, ptr %i.f, i64 168
   store i64 0, ptr %i.y, align 8, !tbaa !45
-  store <4 x i32> zeroinitializer, ptr %i.p, align 8, !tbaa !46
+  store <4 x i32> zeroinitializer, ptr %i.p, align 8, !tbaa !57
   %i.z = getelementptr inbounds nuw i8, ptr %i.f, i64 112
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.z, i8 0, i64 16, i1 false), !tbaa !47
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.z, i8 0, i64 16, i1 false), !tbaa !46
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 196
   %i.ab = load volatile i32, ptr %i.aa, align 4, !tbaa !42
   store volatile i32 %i.ab, ptr %i.s, align 4, !tbaa !42
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 188
-  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !57 ; 2 uses
-  store i32 %i.ad, ptr %i.t, align 4, !tbaa !57
+  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !47 ; 2 uses
+  store i32 %i.ad, ptr %i.t, align 4, !tbaa !47
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 160
   %i.af = load volatile ptr, ptr %i.ae, align 8, !tbaa !41
   store volatile ptr %i.af, ptr %i.r, align 8, !tbaa !41
@@ -606,7 +606,7 @@ declare hidden void @luaD_throwbaselevel(ptr noundef, i8 noundef zeroext) local_
 ; Function Attrs: nounwind uwtable
 define dso_local ptr @lua_newstate(ptr noundef %0, ptr noundef %1, i32 noundef %2) local_unnamed_addr #2 {
 bb.a:
-  %i.a = tail call ptr %0(ptr noundef %1, ptr noundef null, i64 noundef 8, i64 noundef 1624) #8 ; 39 uses
+  %i.a = tail call ptr %0(ptr noundef %1, ptr noundef null, i64 noundef 8, i64 noundef 1624) #8 ; 41 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.d, label %bb.b
 
@@ -620,6 +620,8 @@ bb.b:                                             ; preds = %bb.a
   store ptr null, ptr %i.g, align 8, !tbaa !34
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 1448
   store ptr null, ptr %i.h, align 8, !tbaa !31
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 1600
+  store i32 0, ptr %3, align 8, !tbaa !35
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 1496
   store ptr %i.c, ptr %i.i, align 8, !tbaa !39
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 1592
@@ -629,6 +631,8 @@ bb.b:                                             ; preds = %bb.a
   store volatile ptr null, ptr %i.l, align 8, !tbaa !41
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 1612
   store volatile i32 0, ptr %i.m, align 4, !tbaa !42
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 1604
+  store i32 0, ptr %4, align 4, !tbaa !47
   %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 1608
   store i32 0, ptr %i.n, align 8, !tbaa !48
   %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 1472
@@ -637,11 +641,11 @@ bb.b:                                             ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 1584
   store i64 0, ptr %i.p, align 8, !tbaa !45
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 1528
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.q, i8 0, i64 16, i1 false), !tbaa !47
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.q, i8 0, i64 16, i1 false), !tbaa !46
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 112
   store ptr %i.c, ptr %i.r, align 8, !tbaa !58
   store ptr null, ptr %i.c, align 8, !tbaa !59
-  store <4 x i32> <i32 65536, i32 0, i32 0, i32 0>, ptr %i.j, align 8, !tbaa !46
+  store i64 65536, ptr %i.j, align 8
   store ptr %0, ptr %i.a, align 8, !tbaa !50
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr %1, ptr %i.s, align 8, !tbaa !51
@@ -1044,8 +1048,8 @@ attributes #9 = { noreturn nounwind }
 !43 = !{!25, !21, i64 56}
 !44 = !{!25, !5, i64 11}
 !45 = !{!25, !10, i64 168}
-!46 = !{!6, !6, i64 0}
-!47 = !{!20, !20, i64 0}
+!46 = !{!20, !20, i64 0}
+!47 = !{!25, !6, i64 188}
 !48 = !{!25, !6, i64 192}
 !49 = !{!23, !6, i64 60}
 !50 = !{!27, !9, i64 0}
@@ -1055,7 +1059,7 @@ attributes #9 = { noreturn nounwind }
 !54 = !{!27, !9, i64 1392}
 !55 = !{!27, !9, i64 1400}
 !56 = !{!25, !5, i64 10}
-!57 = !{!25, !6, i64 188}
+!57 = !{!6, !6, i64 0}
 !58 = !{!27, !15, i64 112}
 !59 = !{!25, !15, i64 0}
 !60 = !{!9, !9, i64 0}

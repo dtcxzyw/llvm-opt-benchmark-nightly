@@ -204,12 +204,13 @@ bb.v:                                             ; preds = %bb.u
   br i1 %.not188, label %bb.w, label %.lr.ph180
 
 .lr.ph180:                                        ; preds = %._crit_edge177
-  %i.cx = load i32, ptr %i.c, align 4, !tbaa !114 ; 2 uses
-  %i.cy = zext i32 %i.cx to i64
-  %4 = getelementptr inbounds nuw i8, ptr %i.n, i64 48
-  %5 = getelementptr inbounds nuw i8, ptr %i.n, i64 56
-  %6 = insertelement <2 x i32> poison, i32 %i.cx, i64 0
-  %7 = shufflevector <2 x i32> %6, <2 x i32> poison, <2 x i32> zeroinitializer
+  %i.cx = load i32, ptr %i.c, align 4, !tbaa !114
+  %4 = freeze i32 %i.cx
+  %i.cy = zext i32 %4 to i64                      ; 3 uses
+  %5 = shl nuw i64 %i.cy, 32
+  %6 = or disjoint i64 %5, %i.cy
+  %7 = getelementptr inbounds nuw i8, ptr %i.n, i64 48
+  %8 = getelementptr inbounds nuw i8, ptr %i.n, i64 56
   br label %wbuf_new.exit
 
 wbuf_new.exit:                                    ; preds = %.lr.ph180, %wbuf_new.exit
@@ -225,7 +226,7 @@ wbuf_new.exit:                                    ; preds = %.lr.ph180, %wbuf_ne
   %i.de = getelementptr inbounds nuw i8, ptr %i.db, i64 16
   store ptr %i.dc, ptr %i.de, align 8, !tbaa !70
   %i.df = getelementptr inbounds nuw i8, ptr %i.db, i64 24
-  store <2 x i32> %7, ptr %i.df, align 8, !tbaa !62
+  store i64 %6, ptr %i.df, align 8
   %i.dg = call noalias dereferenceable_or_null(64) ptr @calloc(i64 noundef 1, i64 noundef 64) #15 ; 3 uses
   store ptr %i.da, ptr %i.db, align 8, !tbaa !71
   %i.dh = getelementptr inbounds nuw i8, ptr %i.dg, i64 8
@@ -235,8 +236,8 @@ wbuf_new.exit:                                    ; preds = %.lr.ph180, %wbuf_ne
   br i1 %exitcond199.not, label %._crit_edge181, label %wbuf_new.exit, !llvm.loop !110
 
 ._crit_edge181:                                   ; preds = %wbuf_new.exit
-  store ptr %i.db, ptr %4, align 8, !tbaa !75
-  store ptr %i.dg, ptr %5, align 8, !tbaa !76
+  store ptr %i.db, ptr %7, align 8, !tbaa !75
+  store ptr %i.dg, ptr %8, align 8, !tbaa !76
   br label %bb.w
 
 bb.w:                                             ; preds = %._crit_edge181, %._crit_edge177

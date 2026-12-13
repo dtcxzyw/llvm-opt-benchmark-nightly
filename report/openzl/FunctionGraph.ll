@@ -202,7 +202,7 @@ bb.a:
 define void @_ZN6openzl4Edge17runMultiInputNodeENS_4poly4impl4spanIS0_Lm18446744073709551615EEE9ZL_NodeIDRKSt8optionalINS_14NodeParametersEE(ptr dead_on_unwind noalias writable sret(%"class.std::vector") align 8 %0, ptr nofree readonly captures(address) %1, i64 %2, i32 %3, ptr noundef nonnull align 8 dereferenceable(256) %4) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
-  %5 = alloca %"class.openzl::ExceptionBuilder", align 8 ; 8 uses
+  %5 = alloca %"class.openzl::ExceptionBuilder", align 8 ; 7 uses
   %6 = alloca %"class.std::vector.3", align 8     ; 8 uses
   %7 = alloca %union.ZL_Result_ZL_EdgeList_u, align 8 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 248
@@ -227,12 +227,13 @@ bb.a:
           to label %bb.b unwind label %bb.m
 
 bb.b:                                             ; preds = %bb.a
-  %.sroa.0.0.copyload = load i32, ptr %7, align 8 ; 2 uses
+  %.sroa.0.0.copyload = load i32, ptr %7, align 8
+  %8 = freeze i32 %.sroa.0.0.copyload             ; 2 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8
   %.sroa.5.0.copyload = load ptr, ptr %.sroa.5.0..sroa_idx, align 8 ; 3 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 16
   %.sroa.6.0.copyload = load i64, ptr %.sroa.6.0..sroa_idx, align 8 ; 5 uses
-  %.not.i = icmp eq i32 %.sroa.0.0.copyload, 0
+  %.not.i = icmp eq i32 %8, 0
   br i1 %.not.i, label %bb.c, label %_ZNO6openzl16ExceptionBuilder10withResultI23ZL_Result_ZL_EdgeList_uEEOS0_T_.exit.i
 
 _ZNO6openzl16ExceptionBuilder10withResultI23ZL_Result_ZL_EdgeList_uEEOS0_T_.exit.i: ; preds = %bb.b
@@ -244,10 +245,13 @@ _ZNO6openzl16ExceptionBuilder10withResultI23ZL_Result_ZL_EdgeList_uEEOS0_T_.exit
   %i.s = getelementptr inbounds nuw i8, ptr %5, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.s, i8 0, i64 16, i1 false), !tbaa !75
   %i.t = getelementptr inbounds nuw i8, ptr %5, i64 24
+  %9 = zext i32 %8 to i64
+  %10 = freeze i32 %.sroa.4.0.copyload
+  %11 = zext i32 %10 to i64
+  %12 = shl nuw i64 %11, 32
+  %13 = or disjoint i64 %12, %9
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, i8 0, i64 16, i1 false), !tbaa !75
-  store i32 %.sroa.0.0.copyload, ptr %i.t, align 8
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %5, i64 28
-  store i32 %.sroa.4.0.copyload, ptr %.sroa.5.0..sroa_idx.i, align 4
+  store i64 %13, ptr %i.t, align 8
   %.sroa.5.4..sroa.5.0..sroa_idx.i.sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 32
   store ptr %.sroa.5.0.copyload, ptr %.sroa.5.4..sroa.5.0..sroa_idx.i.sroa_idx, align 8
   store i8 1, ptr %i.r, align 8, !tbaa !77

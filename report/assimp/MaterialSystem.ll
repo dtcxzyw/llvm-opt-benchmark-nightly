@@ -204,7 +204,7 @@ bb.a:
 ._crit_edge:                                      ; preds = %bb.g, %.preheader
   %.037.lcssa = phi i32 [ -1, %.preheader ], [ %.138, %bb.g ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #26
-  %i.d = tail call noalias noundef nonnull dereferenceable(1056) ptr @_Znwm(i64 noundef 1056) #28 ; 13 uses
+  %i.d = tail call noalias noundef nonnull dereferenceable(1056) ptr @_Znwm(i64 noundef 1056) #28 ; 12 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 1040
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1056) %i.d, i8 0, i64 1032, i1 false)
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 1048 ; 2 uses
@@ -214,10 +214,11 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 1028
   store i32 %4, ptr %i.g, align 4
   %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 1032
-  store i32 %5, ptr %i.h, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %i.d, i64 1036
-  store i32 %2, ptr %8, align 4
-  %9 = zext i32 %2 to i64                         ; 2 uses
+  %8 = zext i32 %5 to i64
+  %9 = zext i32 %2 to i64                         ; 3 uses
+  %10 = shl nuw i64 %9, 32
+  %11 = or disjoint i64 %10, %8
+  store i64 %11, ptr %i.h, align 8
   %i.i = invoke noalias noundef nonnull ptr @_Znam(i64 noundef %9) #28
           to label %bb.h unwind label %bb.o       ; 2 uses
 
