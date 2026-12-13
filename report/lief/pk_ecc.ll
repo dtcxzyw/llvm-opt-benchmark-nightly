@@ -109,7 +109,7 @@ define hidden i32 @mbedtls_pk_ecc_set_pubkey(ptr noundef %0, ptr noundef %1, i64
 bb.a:
   %3 = alloca %struct.mbedtls_ecp_keypair, align 8 ; 10 uses
   %i.a = alloca i32, align 4                      ; 5 uses
-  %4 = alloca %struct.psa_key_attributes_s, align 4 ; 6 uses
+  %4 = alloca %struct.psa_key_attributes_s, align 4 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 568 ; 2 uses
   %i.c = load i8, ptr %i.b, align 8, !tbaa !12    ; 2 uses
   %i.d = icmp ult i8 %i.c, 64
@@ -174,16 +174,19 @@ bb.g:                                             ; preds = %pk_ecc_set_pubkey_p
   %i.t = getelementptr inbounds nuw i8, ptr %4, i64 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(20) %i.t, i8 0, i64 20, i1 false)
   %i.u = load i8, ptr %i.b, align 8, !tbaa !12
-  %5 = zext i8 %i.u to i16
-  %6 = or disjoint i16 %5, 16640
-  store i16 %6, ptr %4, align 4, !tbaa !17
+  %.fr24 = freeze i8 %i.u
+  %5 = zext i8 %.fr24 to i32
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 560
   %i.w = load i64, ptr %i.v, align 8, !tbaa !13   ; 2 uses
   %i.x = icmp ugt i64 %i.w, 65528
   %i.y = trunc nuw i64 %i.w to i16
   %spec.select.i = select i1 %i.x, i16 -1, i16 %i.y
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 2
-  store i16 %spec.select.i, ptr %7, align 2, !tbaa !24
+  %6 = freeze i16 %spec.select.i
+  %7 = zext i16 %6 to i32
+  %8 = shl nuw i32 %7, 16
+  %9 = or disjoint i32 %8, %5
+  %10 = or disjoint i32 %9, 16640
+  store i32 %10, ptr %4, align 4
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 20
   %i.aa = call i32 @psa_import_key(ptr noundef nonnull %4, ptr noundef nonnull %i.z, i64 noundef %i.s, ptr noundef nonnull %i.a) #4
   %.not20 = icmp eq i32 %i.aa, 0
@@ -258,5 +261,4 @@ attributes #4 = { nounwind }
 !21 = !{!4, !4, i64 0}
 !22 = !{!11, !10, i64 552}
 !23 = !{!5, !5, i64 0}
-!24 = !{!16, !14, i64 2}
 end_hunk_0

@@ -111,6 +111,9 @@ bb.c:                                             ; preds = %bb.d, %bb.a
 
 .lr.ph:                                           ; preds = %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %2 = zext nneg i8 %.val13 to i16
+  %3 = shl nuw nsw i16 %2, 8
+  %4 = or disjoint i16 %3, 1
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %.promoted = load ptr, ptr %i.g, align 8
   %.promoted18 = load i64, ptr %i.h, align 8
@@ -122,7 +125,7 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %.lr.ph, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtCseKAYRfgxGTE_14event_listener5StateuEECsgO8S5jLFugx_23deltalake_catalog_unity.exit
   %i.j = phi i64 [ %.promoted18, %.lr.ph ], [ %i.q, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtCseKAYRfgxGTE_14event_listener5StateuEECsgO8S5jLFugx_23deltalake_catalog_unity.exit ]
-  %i.k = phi ptr [ %.promoted, %.lr.ph ], [ %i.n, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtCseKAYRfgxGTE_14event_listener5StateuEECsgO8S5jLFugx_23deltalake_catalog_unity.exit ] ; 6 uses
+  %i.k = phi ptr [ %.promoted, %.lr.ph ], [ %i.n, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtCseKAYRfgxGTE_14event_listener5StateuEECsgO8S5jLFugx_23deltalake_catalog_unity.exit ] ; 5 uses
   %.sroa.01.117 = phi i64 [ %.sroa.01.0, %.lr.ph ], [ %i.l, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtCseKAYRfgxGTE_14event_listener5StateuEECsgO8S5jLFugx_23deltalake_catalog_unity.exit ]
   %i.l = add i64 %.sroa.01.117, -1                ; 2 uses
   %.not11 = icmp eq ptr %i.k, null
@@ -137,9 +140,7 @@ bb.f:                                             ; preds = %bb.e
   store ptr %i.n, ptr %i.g, align 8
   tail call void @_RNvXsb_NtCseKAYRfgxGTE_14event_listener6notifyINtB5_13GenericNotifyNCNvMs0_NtB7_3sysINtB1b_5InneruE6remove0ENtB5_19NotificationPrivate8next_tagCsgO8S5jLFugx_23deltalake_catalog_unity(ptr noalias noundef nonnull align 8 dereferenceable(16) %1)
   %.sroa.0.0.copyload = load i8, ptr %i.k, align 8
-  store i8 1, ptr %i.k, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 1
-  store i8 %.val13, ptr %.sroa.4.0..sroa_idx, align 1
+  store i16 %4, ptr %i.k, align 8
   %i.o = icmp eq i8 %.sroa.0.0.copyload, 2
   br i1 %i.o, label %bb.g, label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtCseKAYRfgxGTE_14event_listener5StateuEECsgO8S5jLFugx_23deltalake_catalog_unity.exit
 
@@ -542,7 +543,7 @@ bb.e:                                             ; preds = %bb.c, %._crit_edge
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvMs0_NtCseKAYRfgxGTE_14event_listener3sysINtB5_5InneruE6removeCsgO8S5jLFugx_23deltalake_catalog_unity(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %1, ptr nofree noundef nonnull align 8 captures(address) %2, i1 noundef zeroext %3) unnamed_addr #1 personality ptr @rust_eh_personality !guid !498 {
 bb.a:
-  %i.a = alloca [16 x i8], align 8                ; 6 uses
+  %i.a = alloca [16 x i8], align 8                ; 5 uses
   %i.b = alloca [24 x i8], align 8                ; 10 uses
   %i.c = alloca [24 x i8], align 8                ; 9 uses
   %i.d = alloca [40 x i8], align 8                ; 8 uses
@@ -690,9 +691,9 @@ bb.u:                                             ; preds = %bb.t
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i64 1, ptr %i.a, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i8 %i.ak, ptr %i.al, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 9
-  store i8 1, ptr %4, align 1
+  %4 = zext nneg i8 %i.ak to i16
+  %5 = or disjoint i16 %4, 256
+  store i16 %5, ptr %i.al, align 8
   invoke fastcc void @_RINvMs0_NtCseKAYRfgxGTE_14event_listener3sysINtB6_5InneruE6notifyINtNtB8_6notify13GenericNotifyNCNvB2_6remove0EECsgO8S5jLFugx_23deltalake_catalog_unity(ptr noalias noundef align 8 dereferenceable(40) %1, ptr noalias noundef align 8 captures(address) dereferenceable(16) %i.a)
           to label %bb.x unwind label %bb.w
 
@@ -1095,9 +1096,10 @@ bb.bc:                                            ; preds = %_RNvMNtNtCs2pqxYH9Z
 bb.bd:                                            ; preds = %bb.ax
   %i.gs = getelementptr inbounds nuw i8, ptr %i.gc, i64 104
   %i.gt = load i8, ptr %i.gs, align 8, !range !8, !noalias !1022, !noundef !7
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %i.gt, ptr %2, align 1, !alias.scope !1022
-  store i8 2, ptr %0, align 8, !alias.scope !1022
+  %2 = zext nneg i8 %i.gt to i16
+  %3 = shl nuw nsw i16 %2, 8
+  %4 = or disjoint i16 %3, 2
+  store i16 %4, ptr %0, align 8, !alias.scope !1022
   %i.gu = getelementptr inbounds nuw i8, ptr %i.gc, i64 4
   br i1 %i.gf, label %_RNvMNtNtCs2pqxYH9ZEk8_3std4sync6poisonNtB2_4Flag4done.exit.i.i14.i, label %bb.bp
 

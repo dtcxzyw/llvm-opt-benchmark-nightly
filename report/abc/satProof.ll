@@ -204,6 +204,7 @@ Vec_PtrAlloc.exit:                                ; preds = %Proof_MarkUsedRec.e
   br i1 %.not126, label %.preheader, label %.preheader121
 
 .preheader121:                                    ; preds = %Vec_PtrAlloc.exit, %.critedge
+  %.val102153 = phi i32 [ %.val102150, %.critedge ], [ 0, %Vec_PtrAlloc.exit ] ; 2 uses
   %i.ad = phi i32 [ %i.dz, %.critedge ], [ %i.ac, %Vec_PtrAlloc.exit ]
   %i.ae = phi ptr [ %i.ea, %.critedge ], [ %i.p, %Vec_PtrAlloc.exit ] ; 2 uses
   %i.af = phi ptr [ %i.eb, %.critedge ], [ %i.p, %Vec_PtrAlloc.exit ] ; 2 uses
@@ -224,7 +225,7 @@ Vec_PtrAlloc.exit:                                ; preds = %Proof_MarkUsedRec.e
 
 .preheader:                                       ; preds = %.preheader.loopexit, %Vec_PtrAlloc.exit
   %i.an = phi ptr [ %i.ea, %.preheader.loopexit ], [ %i.p, %Vec_PtrAlloc.exit ] ; 3 uses
-  %.val102 = phi i32 [ %i.ed, %.preheader.loopexit ], [ 0, %Vec_PtrAlloc.exit ] ; 4 uses
+  %.val102 = phi i32 [ %.val102150, %.preheader.loopexit ], [ 0, %Vec_PtrAlloc.exit ] ; 4 uses
   %i.ao = phi ptr [ %i.ee, %.preheader.loopexit ], [ %i.t, %Vec_PtrAlloc.exit ] ; 3 uses
   %.val128 = phi i32 [ %.val128.pre, %.preheader.loopexit ], [ %.val128149, %Vec_PtrAlloc.exit ]
   %i.ap = icmp sgt i32 %.val128, 1
@@ -236,6 +237,7 @@ Vec_PtrAlloc.exit:                                ; preds = %Proof_MarkUsedRec.e
   br label %bb.r
 
 .lr.ph125:                                        ; preds = %.preheader121, %.critedge2
+  %.val102152 = phi i32 [ %.val102151, %.critedge2 ], [ %.val102153, %.preheader121 ]
   %i.ar = phi ptr [ %i.dp, %.critedge2 ], [ %i.ae, %.preheader121 ] ; 3 uses
   %i.as = phi ptr [ %i.dq, %.critedge2 ], [ %i.af, %.preheader121 ] ; 5 uses
   %i.at = phi i32 [ %i.dr, %.critedge2 ], [ %i.ag, %.preheader121 ] ; 8 uses
@@ -334,7 +336,7 @@ bb.n:                                             ; preds = %bb.l
 Vec_PtrPush.exit:                                 ; preds = %bb.j, %bb.i, %bb.n, %bb.m, %Vec_SetAppendS.exit, %bb.k
   %i.co = phi ptr [ %i.ar, %Vec_SetAppendS.exit ], [ %i.ar, %bb.k ], [ %i.ch, %bb.j ], [ %i.cg, %bb.i ], [ %i.cm, %bb.m ], [ %i.cn, %bb.n ] ; 5 uses
   %i.cp = phi i32 [ %i.at, %Vec_SetAppendS.exit ], [ %i.at, %bb.k ], [ 16, %bb.j ], [ 16, %bb.i ], [ %spec.select.i, %bb.m ], [ %spec.select.i, %bb.n ] ; 2 uses
-  %i.cq = add nsw i32 %i.au, 1                    ; 2 uses
+  %i.cq = add nsw i32 %i.au, 1                    ; 4 uses
   %i.cr = sext i32 %i.au to i64
   %i.cs = getelementptr inbounds [8 x i8], ptr %i.co, i64 %i.cr
   store ptr %i.ay, ptr %i.cs, align 8, !tbaa !45
@@ -382,6 +384,7 @@ bb.q:                                             ; preds = %bb.o, %bb.p
   br i1 %i.do, label %bb.o, label %.critedge2, !llvm.loop !34
 
 .critedge2:                                       ; preds = %bb.q, %Vec_PtrPush.exit, %.lr.ph125
+  %.val102151 = phi i32 [ %.val102152, %.lr.ph125 ], [ %i.cq, %Vec_PtrPush.exit ], [ %i.cq, %bb.q ] ; 2 uses
   %i.dp = phi ptr [ %i.ar, %.lr.ph125 ], [ %i.co, %Vec_PtrPush.exit ], [ %i.co, %bb.q ] ; 2 uses
   %i.dq = phi ptr [ %i.as, %.lr.ph125 ], [ %i.co, %Vec_PtrPush.exit ], [ %i.co, %bb.q ] ; 2 uses
   %i.dr = phi i32 [ %i.at, %.lr.ph125 ], [ %i.cp, %Vec_PtrPush.exit ], [ %i.cp, %bb.q ] ; 2 uses
@@ -400,11 +403,12 @@ bb.q:                                             ; preds = %bb.o, %bb.p
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedge.loopexit, %.preheader121
+  %.val102150 = phi i32 [ %.val102151, %.critedge.loopexit ], [ %.val102153, %.preheader121 ] ; 2 uses
   %i.dz = phi i32 [ %.pre, %.critedge.loopexit ], [ %i.ad, %.preheader121 ] ; 2 uses
   %i.ea = phi ptr [ %i.dp, %.critedge.loopexit ], [ %i.ae, %.preheader121 ] ; 2 uses
   %i.eb = phi ptr [ %i.dq, %.critedge.loopexit ], [ %i.af, %.preheader121 ]
   %i.ec = phi i32 [ %i.dr, %.critedge.loopexit ], [ %i.ag, %.preheader121 ]
-  %i.ed = phi i32 [ %i.ds, %.critedge.loopexit ], [ %i.ah, %.preheader121 ] ; 2 uses
+  %i.ed = phi i32 [ %i.ds, %.critedge.loopexit ], [ %i.ah, %.preheader121 ]
   %i.ee = phi ptr [ %i.du, %.critedge.loopexit ], [ %i.ai, %.preheader121 ] ; 2 uses
   %indvars.iv.next140 = add nuw nsw i64 %indvars.iv139, 1
   %i.ef = sext i32 %i.dz to i64

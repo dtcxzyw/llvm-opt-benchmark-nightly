@@ -202,10 +202,12 @@ bb.d:                                             ; preds = %_ZN14QAnyStringView
   %i.u = load ptr, ptr %0, align 8
   %i.v = load ptr, ptr %i.t, align 8
   call void @_ZN10QBoxLayout9addLayoutEP7QLayouti(ptr noundef align 8 dereferenceable_or_null(28) %i.u, ptr noundef %i.v, i32 noundef 0)
-  %i.w = call noalias noundef dereferenceable_or_null(40) ptr @_Znwm(i64 noundef 40) #23 ; 5 uses
+  %i.w = call noalias noundef dereferenceable_or_null(40) ptr @_Znwm(i64 noundef 40) #23 ; 6 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 136) (i8, ptr @_ZTV11QSpacerItem, i64 16), ptr %i.w, align 8
-  store <4 x i32> <i32 0, i32 40, i32 5, i32 1507328>, ptr %i.x, align 8
+  store i64 171798691840, ptr %i.x, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.w, i64 16
+  store i64 6473924464345093, ptr %4, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %i.w, i64 24
   store <4 x i32> <i32 0, i32 0, i32 -1, i32 -1>, ptr %i.y, align 8
   %i.z = getelementptr i8, ptr %0, i64 32

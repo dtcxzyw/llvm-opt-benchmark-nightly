@@ -204,9 +204,11 @@ bb.c:                                             ; preds = %_ZNKSt7__cxx1112bas
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr null, ptr %i.m, align 8, !tbaa !205
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i8 1, ptr %i.n, align 8, !tbaa !27
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 %2, ptr %.sroa.4.0..sroa_idx, align 1, !tbaa !27
+  %5 = freeze i8 %2
+  %6 = zext i8 %5 to i16
+  %7 = shl nuw i16 %6, 8
+  %8 = or disjoint i16 %7, 1
+  store i16 %8, ptr %i.n, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 18
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(62) %.sroa.5.0..sroa_idx, i8 -1, i64 62, i1 false), !tbaa.struct !206
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses

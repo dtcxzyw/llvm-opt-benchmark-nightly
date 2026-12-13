@@ -205,7 +205,7 @@ float_fromhex_impl.exit:                          ; preds = %bb.a, %PyFloat_From
 define internal ptr @float_hex(ptr noundef %0, ptr nofree readnone captures(none) %1) #1 !guid !406 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 6 uses
-  %i.b = alloca [16 x i8], align 16               ; 20 uses
+  %i.b = alloca [16 x i8], align 16               ; 18 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17
   %i.c = getelementptr i8, ptr %0, i64 8          ; 2 uses
@@ -311,11 +311,12 @@ bb.n:                                             ; preds = %bb.l
   %i.ak = sext i32 %i.ai to i64
   %i.al = getelementptr i8, ptr %i.aj, i64 %i.ak
   %i.am = load i8, ptr %i.al, align 1, !tbaa !127
-  store i8 %i.am, ptr %i.b, align 16, !tbaa !127
   %2 = sitofp i32 %i.ai to double
   %3 = fsub double %i.ag, %2
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 1
-  store i8 46, ptr %4, align 1, !tbaa !127
+  %4 = freeze i8 %i.am
+  %5 = zext i8 %4 to i16
+  %6 = or disjoint i16 %5, 11776
+  store i16 %6, ptr %i.b, align 16
   %i.an = fmul double %3, 1.600000e+01            ; 2 uses
   %i.ao = fptosi double %i.an to i32              ; 2 uses
   %i.ap = sext i32 %i.ao to i64
@@ -430,9 +431,9 @@ bb.n:                                             ; preds = %bb.l
   %i.ei = getelementptr i8, ptr %i.aj, i64 %i.eh
   %i.ej = load i8, ptr %i.ei, align 1, !tbaa !127
   %i.ek = getelementptr inbounds nuw i8, ptr %i.b, i64 14
-  store i8 %i.ej, ptr %i.ek, align 2, !tbaa !127
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 15
-  store i8 0, ptr %5, align 1, !tbaa !127
+  %7 = freeze i8 %i.ej
+  %8 = zext i8 %7 to i16
+  store i16 %8, ptr %i.ek, align 2
   %i.el = icmp slt i32 %i.ah, 0                   ; 2 uses
   %i.em = sub i32 0, %i.ah
   %.pre = load i32, ptr %i.a, align 4

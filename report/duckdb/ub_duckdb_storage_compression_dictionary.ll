@@ -204,8 +204,9 @@ _ZNSt6vectorIjSaIjEE17_M_realloc_insertIJjEEEvN9__gnu_cxx17__normal_iteratorIPjS
   br label %_ZNSt6vectorIjSaIjEE9push_backEOj.exit
 
 _ZNSt6vectorIjSaIjEE9push_backEOj.exit:           ; preds = %bb.i, %_ZNSt6vectorIjSaIjEE17_M_realloc_insertIJjEEEvN9__gnu_cxx17__normal_iteratorIPjS1_EEDpOT_.exit.i.i
-  %i.cd = load i32, ptr %3, align 8, !tbaa !128   ; 2 uses
-  %i.ce = icmp ult i32 %i.cd, 13
+  %i.cd = load i32, ptr %3, align 8, !tbaa !128
+  %4 = freeze i32 %i.cd                           ; 2 uses
+  %i.ce = icmp ult i32 %4, 13
   br i1 %i.ce, label %bb.n, label %_ZN6duckdb8string_tC2EPKcj.exit
 
 bb.n:                                             ; preds = %_ZNSt6vectorIjSaIjEE9push_backEOj.exit
@@ -301,9 +302,10 @@ bb.v:                                             ; preds = %_ZNK6duckdb19Primit
   br label %_ZN6duckdb19PrimitiveDictionaryINS_8string_tES1_NS_21PrimitiveCastOperatorEE6InsertILb0EEEvS1_.exit
 
 _ZN6duckdb8string_tC2EPKcj.exit:                  ; preds = %_ZNSt6vectorIjSaIjEE9push_backEOj.exit
-  %.sroa.0.sroa.0.0.insert.ext = zext i32 %i.cd to i64 ; 2 uses
-  %4 = load i32, ptr %i.q, align 1
-  %.sroa.0.sroa.0.4.insert.ext = zext i32 %4 to i64
+  %5 = load i32, ptr %i.q, align 1
+  %.sroa.0.sroa.0.0.insert.ext = zext i32 %4 to i64 ; 2 uses
+  %6 = freeze i32 %5
+  %.sroa.0.sroa.0.4.insert.ext = zext i32 %6 to i64
   %.sroa.0.sroa.0.4.insert.shift = shl nuw i64 %.sroa.0.sroa.0.4.insert.ext, 32
   %.sroa.0.sroa.0.4.insert.insert = or disjoint i64 %.sroa.0.sroa.0.4.insert.shift, %.sroa.0.sroa.0.0.insert.ext ; 3 uses
   %i.dq = getelementptr inbounds nuw i8, ptr %0, i64 232 ; 2 uses

@@ -204,12 +204,20 @@ bb.j:                                             ; preds = %bb.i
   %i.am = insertelement <2 x float> poison, float %i.ag, i64 0
   %i.an = insertelement <2 x float> %i.am, float %i.ai, i64 1
   %i.ao = fdiv <2 x float> %i.al, %i.an
-  %i.ap = bitcast <2 x float> %i.ao to <2 x i32>
+  %.fr108 = freeze <2 x float> %i.ao              ; 2 uses
+  %bc = bitcast <2 x float> %.fr108 to <2 x i32>
+  %0 = extractelement <2 x i32> %bc, i64 0
+  %i.ap = bitcast <2 x float> %.fr108 to <2 x i32>
+  %1 = extractelement <2 x i32> %i.ap, i64 1
+  %2 = zext i32 %0 to i64
+  %3 = zext i32 %1 to i64
+  %4 = shl nuw i64 %3, 32
+  %5 = or disjoint i64 %4, %2
   br label %_ZL47ImGui_ImplSDL2_GetWindowSizeAndFramebufferScaleP10SDL_WindowP12SDL_RendererP6ImVec2S4_.exit
 
 _ZL47ImGui_ImplSDL2_GetWindowSizeAndFramebufferScaleP10SDL_WindowP12SDL_RendererP6ImVec2S4_.exit: ; preds = %bb.i, %bb.j
-  %0 = phi <2 x i32> [ %i.ap, %bb.j ], [ splat (i32 1065353216), %bb.i ]
-  store <2 x i32> %0, ptr %i.s, align 8, !tbaa !55
+  %6 = phi i64 [ %5, %bb.j ], [ 4575657222473777152, %bb.i ]
+  store i64 %6, ptr %i.s, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #10

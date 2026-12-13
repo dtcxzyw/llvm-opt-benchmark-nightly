@@ -205,7 +205,7 @@ bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %3 = alloca %"class.std::istream_iterator", align 8 ; 8 uses
   %4 = alloca %"class.gsl::dyn_array", align 8    ; 11 uses
-  %5 = alloca %"class.std::istream_iterator", align 8 ; 4 uses
+  %5 = alloca %"class.std::istream_iterator", align 8 ; 3 uses
   %6 = alloca %"class.std::istream_iterator", align 8 ; 4 uses
   %7 = alloca %"class.std::allocator", align 1    ; 4 uses
   %8 = alloca %"class.testing::AssertionResult", align 8 ; 10 uses
@@ -276,6 +276,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.b,
 .noexc57._ZNSt16istream_iteratorIccSt11char_traitsIcElEC2ERSi.exit_crit_edge: ; preds = %.noexc57
   %.pre = load ptr, ptr %3, align 8
   %.pre144 = load i8, ptr %i.n, align 1, !range !7
+  %23 = zext nneg i8 %.pre144 to i16
+  %24 = shl nuw nsw i16 %23, 8
   br label %_ZNSt16istream_iteratorIccSt11char_traitsIcElEC2ERSi.exit
 
 bb.c:                                             ; preds = %.noexc57
@@ -284,15 +286,16 @@ bb.c:                                             ; preds = %.noexc57
   br label %_ZNSt16istream_iteratorIccSt11char_traitsIcElEC2ERSi.exit
 
 _ZNSt16istream_iteratorIccSt11char_traitsIcElEC2ERSi.exit: ; preds = %.noexc57._ZNSt16istream_iteratorIccSt11char_traitsIcElEC2ERSi.exit_crit_edge, %bb.c
-  %23 = phi i8 [ %.pre144, %.noexc57._ZNSt16istream_iteratorIccSt11char_traitsIcElEC2ERSi.exit_crit_edge ], [ 0, %bb.c ]
+  %25 = phi i16 [ %24, %.noexc57._ZNSt16istream_iteratorIccSt11char_traitsIcElEC2ERSi.exit_crit_edge ], [ 0, %bb.c ]
   %i.x = phi ptr [ %.pre, %.noexc57._ZNSt16istream_iteratorIccSt11char_traitsIcElEC2ERSi.exit_crit_edge ], [ null, %bb.c ]
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #28
   store ptr %i.x, ptr %5, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.z = load i8, ptr %i.o, align 8
-  store i8 %i.z, ptr %i.y, align 8
-  %24 = getelementptr inbounds nuw i8, ptr %5, i64 9
-  store i8 %23, ptr %24, align 1
+  %26 = freeze i8 %i.z
+  %27 = zext i8 %26 to i16
+  %28 = or disjoint i16 %25, %27
+  store i16 %28, ptr %i.y, align 8
   store ptr null, ptr %6, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i8 0, ptr %i.aa, align 8
@@ -695,8 +698,8 @@ declare void @_ZNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEC1ERKN
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN3gsl9dyn_arrayIcSaIcEEC2ISt16istream_iteratorIccSt11char_traitsIcElETnNSt9enable_ifIXaantsr7details15is_fwd_iteratorIT_EE5valuesr7details11is_iteratorIS9_EE5valueEbE4typeELb1EEES9_S9_RKS1_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr nofreeobj noundef align 8 dead_on_return dereferenceable(16) %1, ptr nofreeobj noundef align 8 dead_on_return dereferenceable(16) %2, ptr noundef nonnull align 1 dereferenceable(1) %3) unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca %"class.std::istream_iterator", align 8 ; 6 uses
-  %5 = alloca %"class.std::istream_iterator", align 8 ; 6 uses
+  %4 = alloca %"class.std::istream_iterator", align 8 ; 5 uses
+  %5 = alloca %"class.std::istream_iterator", align 8 ; 5 uses
   %6 = alloca %"class.std::vector", align 8       ; 11 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #28
@@ -715,14 +718,20 @@ bb.a:
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %6, i8 0, i64 24, i1 false)
   store ptr %i.a, ptr %4, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i8 %i.c, ptr %i.k, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 9
-  store i8 %i.e, ptr %7, align 1
+  %7 = freeze i8 %i.c
+  %8 = zext i8 %7 to i16
+  %9 = zext nneg i8 %i.e to i16
+  %10 = shl nuw nsw i16 %9, 8
+  %11 = or disjoint i16 %10, %8
+  store i16 %11, ptr %i.k, align 8
   store ptr %i.f, ptr %5, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i8 %i.h, ptr %i.l, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 9
-  store i8 %i.j, ptr %8, align 1
+  %12 = freeze i8 %i.h
+  %13 = zext i8 %12 to i16
+  %14 = zext nneg i8 %i.j to i16
+  %15 = shl nuw nsw i16 %14, 8
+  %16 = or disjoint i16 %15, %13
+  store i16 %16, ptr %i.l, align 8
   invoke void @_ZNSt6vectorIcSaIcEE19_M_range_initializeISt16istream_iteratorIccSt11char_traitsIcElEEEvT_S7_St18input_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %6, ptr nofreeobj noundef nonnull align 8 dead_on_return dereferenceable(16) %4, ptr nofreeobj noundef nonnull align 8 dead_on_return dereferenceable(16) %5)
           to label %bb.c unwind label %bb.b
 

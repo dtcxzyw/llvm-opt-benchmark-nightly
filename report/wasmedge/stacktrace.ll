@@ -205,15 +205,13 @@ declare void @_ZN3fmt3v116detail10vformat_toIcEEvRNS1_6bufferIT_EENS0_17basic_st
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN3fmt3v116detail5valueINS0_7contextEE17format_custom_argINS0_9join_viewIPKjS8_cEENS0_9formatterIS9_cvEEEEvPvRNS0_26basic_format_parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #8 comdat align 2 {
 bb.a:
-  %3 = alloca %"struct.fmt::v11::formatter", align 8 ; 12 uses
+  %3 = alloca %"struct.fmt::v11::formatter", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #21
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %3, i8 0, i64 64, i1 false)
   store i32 -1, ptr %i.a, align 4, !tbaa !88
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 9
-  store i16 0, ptr %4, align 1
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 11
-  store i8 32, ptr %i.b, align 1, !tbaa !89
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i32 536870912, ptr %i.b, align 8
   %scevgep.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(3) %scevgep.i.i.i.i.i.i, i8 0, i64 3, i1 false), !tbaa !89
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 15
@@ -616,10 +614,11 @@ bb.a:
   %i.d = alloca [10 x i8], align 1                ; 5 uses
   %5 = alloca %class.anon.259, align 8            ; 7 uses
   %6 = alloca %class.anon.258, align 8            ; 7 uses
-  %7 = alloca %class.anon.257, align 8            ; 11 uses
+  %7 = alloca %class.anon.257, align 8            ; 10 uses
   %8 = alloca %class.anon.255, align 8            ; 7 uses
-  %.sroa.042.0.extract.trunc.i = trunc i64 %1 to i32 ; 15 uses
-  %.sroa.243.0.extract.shift.i = lshr i64 %1, 32  ; 5 uses
+  %.fr = freeze i64 %1                            ; 7 uses
+  %.sroa.042.0.extract.trunc.i = trunc i64 %.fr to i32 ; 14 uses
+  %.sroa.243.0.extract.shift.i = lshr i64 %.fr, 32 ; 5 uses
   %.sroa.243.0.extract.trunc.i = trunc nuw i64 %.sroa.243.0.extract.shift.i to i32 ; 10 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.f = load i8, ptr %i.e, align 4, !tbaa !109
@@ -637,7 +636,7 @@ bb.b:                                             ; preds = %bb.a
   %i.j = zext nneg i32 %i.i to i64
   %i.k = getelementptr inbounds nuw [8 x i8], ptr @_ZZN3fmt3v116detail15do_count_digitsEjE5table, i64 %i.j
   %i.l = load i64, ptr %i.k, align 8, !tbaa !74
-  %i.m = and i64 %1, 4294967295                   ; 2 uses
+  %i.m = and i64 %.fr, 4294967295                 ; 2 uses
   %i.n = add i64 %i.l, %i.m                       ; 3 uses
   %i.o = lshr i64 %i.n, 32
   %i.p = trunc nuw i64 %i.o to i32                ; 3 uses
@@ -994,9 +993,11 @@ _ZN3fmt3v116detail14write_int_dataIcEC2EijRKNS0_12format_specsE.exit31: ; preds 
   %.sroa.794.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 16
   store i64 %.sroa.794.0, ptr %.sroa.794.0..sroa_idx, align 8, !tbaa !74
   %i.fe = getelementptr inbounds nuw i8, ptr %7, i64 24
-  store i32 %.sroa.042.0.extract.trunc.i, ptr %i.fe, align 8, !tbaa !64
-  %.sroa.591.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 28
-  store i32 %i.cp, ptr %.sroa.591.0..sroa_idx, align 4, !tbaa !64
+  %9 = and i64 %.fr, 4294967295
+  %10 = zext nneg i32 %i.cp to i64
+  %11 = shl nuw nsw i64 %10, 32
+  %12 = or disjoint i64 %11, %9
+  store i64 %12, ptr %i.fe, align 8
   %.sroa.792.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) %.sroa.792.0..sroa_idx, ptr noundef nonnull align 4 dereferenceable(9) %2, i64 9, i1 false)
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 41
@@ -1073,7 +1074,7 @@ bb.ai:                                            ; preds = %bb.a
 bb.aj:                                            ; preds = %bb.ai
   %i.gm = icmp sle i32 %.pre, %i.gi
   %i.gn = icmp ne i32 %.sroa.042.0.extract.trunc.i, 0
-  %or.cond.i = select i1 %i.gm, i1 %i.gn, i1 false
+  %or.cond.i = and i1 %i.gm, %i.gn
   br i1 %or.cond.i, label %bb.ak, label %._crit_edge
 
 bb.ak:                                            ; preds = %bb.aj
@@ -1247,7 +1248,7 @@ _ZN3fmt3v116detail14write_int_dataIcEC2EijRKNS0_12format_specsE.exit47: ; preds 
   %.sroa.798.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 16
   store i64 %.sroa.798.0, ptr %.sroa.798.0..sroa_idx, align 8, !tbaa !74
   %i.iz = getelementptr inbounds nuw i8, ptr %6, i64 24
-  %.sroa.0101.0.insert.ext = and i64 %1, 4294967295
+  %.sroa.0101.0.insert.ext = and i64 %.fr, 4294967295
   %.sroa.0101.0.insert.insert = or disjoint i64 %.sroa.26.0.insert.shift.i, %.sroa.0101.0.insert.ext
   store i64 %.sroa.0101.0.insert.insert, ptr %i.iz, align 8, !tbaa !64
   %i.ja = zext i32 %i.gr to i64
@@ -1489,7 +1490,7 @@ _ZN3fmt3v116detail14write_int_dataIcEC2EijRKNS0_12format_specsE.exit72: ; preds 
   %.sroa.7104.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 16
   store i64 %.sroa.7104.0, ptr %.sroa.7104.0..sroa_idx, align 8, !tbaa !74
   %i.mw = getelementptr inbounds nuw i8, ptr %5, i64 24
-  %.sroa.0107.0.insert.ext = and i64 %1, 4294967295
+  %.sroa.0107.0.insert.ext = and i64 %.fr, 4294967295
   %.sroa.0107.0.insert.insert = or disjoint i64 %.sroa.2.0.insert.shift.i, %.sroa.0107.0.insert.ext
   store i64 %.sroa.0107.0.insert.insert, ptr %i.mw, align 8, !tbaa !64
   %i.mx = zext i32 %i.km to i64
@@ -1545,7 +1546,7 @@ _ZN3fmt3v116detail12write_paddedIcLNS0_5align4typeE2ENS0_14basic_appenderIcEEZNS
   br label %_ZN3fmt3v116detail9write_intIcNS0_14basic_appenderIcEEjEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsENS1_10locale_refE.exit
 
 bb.bw:                                            ; preds = %bb.a
-  %i.nx = trunc i64 %1 to i8
+  %i.nx = trunc i64 %.fr to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #21
   store i8 0, ptr %4, align 1, !tbaa !129
   %i.ny = getelementptr inbounds nuw i8, ptr %4, i64 1

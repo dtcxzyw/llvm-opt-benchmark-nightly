@@ -205,7 +205,8 @@ _ZN5boost9container4test23alloc_propagate_wrapperIcNS1_26propagation_test_alloca
   store i32 223, ptr @_ZN5boost9container4test26propagation_test_allocatorIcLb0ELb0ELb0ELb0ELb1EE10unique_id_E, align 4, !tbaa !367
   %i.bk = tail call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.69, ptr noundef nonnull @.str.63, i32 noundef 236, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost9container4test24test_propagate_allocatorI24boost_container_flat_setEEbv, i1 noundef zeroext true) ; 0 uses
   %i.bl = load i32, ptr @_ZN5boost9container4test26propagation_test_allocatorIcLb0ELb0ELb0ELb0ELb1EE10unique_id_E, align 4, !tbaa !367, !noalias !4193
-  %i.bm = add i32 %i.bl, 1                        ; 2 uses
+  %.fr.i.i.i.i.i73 = freeze i32 %i.bl
+  %i.bm = add i32 %.fr.i.i.i.i.i73, 1             ; 2 uses
   store i32 %i.bm, ptr @_ZN5boost9container4test26propagation_test_allocatorIcLb0ELb0ELb0ELb0ELb1EE10unique_id_E, align 4, !tbaa !367, !noalias !4193
   %i.bn = icmp eq i32 %i.bm, 224
   %i.bo = tail call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.92, ptr noundef nonnull @.str.63, i32 noundef 238, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost9container4test24test_propagate_allocatorI24boost_container_flat_setEEbv, i1 noundef zeroext %i.bn) ; 0 uses
@@ -335,7 +336,8 @@ _ZN5boost9container4test23alloc_propagate_wrapperIcNS1_26propagation_test_alloca
   store i32 223, ptr @_ZN5boost9container4test26propagation_test_allocatorIcLb0ELb0ELb0ELb0ELb1EE10unique_id_E, align 4, !tbaa !367
   %i.bk = tail call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.69, ptr noundef nonnull @.str.63, i32 noundef 236, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost9container4test24test_propagate_allocatorI29boost_container_flat_multisetEEbv, i1 noundef zeroext true) ; 0 uses
   %i.bl = load i32, ptr @_ZN5boost9container4test26propagation_test_allocatorIcLb0ELb0ELb0ELb0ELb1EE10unique_id_E, align 4, !tbaa !367, !noalias !4200
-  %i.bm = add i32 %i.bl, 1                        ; 2 uses
+  %.fr.i.i.i.i.i73 = freeze i32 %i.bl
+  %i.bm = add i32 %.fr.i.i.i.i.i73, 1             ; 2 uses
   store i32 %i.bm, ptr @_ZN5boost9container4test26propagation_test_allocatorIcLb0ELb0ELb0ELb0ELb1EE10unique_id_E, align 4, !tbaa !367, !noalias !4200
   %i.bn = icmp eq i32 %i.bm, 224
   %i.bo = tail call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.92, ptr noundef nonnull @.str.63, i32 noundef 238, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost9container4test24test_propagate_allocatorI29boost_container_flat_multisetEEbv, i1 noundef zeroext %i.bn) ; 0 uses

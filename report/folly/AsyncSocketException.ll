@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %_ZN5folly7sformatIJ
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr void @_ZN5folly7sformatIJRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_5RangeIPKcEERiS6_EEES6_SC_DpOT_(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr %1, ptr %2, ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 4 dereferenceable(4) %5, ptr noundef nonnull align 8 dereferenceable(32) %6) local_unnamed_addr #3 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [5 x i32], align 16               ; 8 uses
+  %i.a = alloca [5 x i32], align 16               ; 7 uses
   %7 = alloca %"struct.folly::detail::BaseFormatterAppendToString", align 8 ; 4 uses
   %8 = alloca %"class.folly::Formatter", align 8  ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #23
@@ -267,9 +267,10 @@ _ZN5folly9FormatterILb0EJRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN
   store i32 -1, ptr %i.u, align 4, !tbaa !13, !noalias !73
   %i.v = load i32, ptr %5, align 4, !tbaa !13
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i32 %i.v, ptr %i.w, align 8, !tbaa !13, !noalias !73
-  %9 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i32 -1, ptr %9, align 4, !tbaa !13, !noalias !73
+  %9 = freeze i32 %i.v
+  %10 = zext i32 %9 to i64
+  %11 = or disjoint i64 %10, -4294967296
+  store i64 %11, ptr %i.w, align 8, !noalias !73
   invoke void @_ZN5folly6detail21baseFormatterCallImplILb0ELb0ENS0_27BaseFormatterAppendToStringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEvRT1_mPKiPFSt17integral_constantIbXT0_EERKNS0_17BaseFormatterBaseEmEPKPFvSI_RNS_9FormatArgESB_ESI_(ptr noundef nonnull align 8 dereferenceable(8) %7, i64 noundef 4, ptr noundef nonnull %i.a, ptr noundef nonnull @_ZN5folly6detail17BaseFormatterBase13recordUsedArgERKS1_m, ptr noundef nonnull @_ZZNK5folly17BaseFormatterImplINS_9FormatterILb0EJRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_5RangeIPKcEERiS7_EEELb0ESt16integer_sequenceImJLm0ELm1ELm2ELm3EEEJS9_SD_SE_S7_EEclINS_6detail27BaseFormatterAppendToStringIS7_EEEEvRT_E4funsB5cxx11, ptr noundef nonnull align 8 dereferenceable(80) %8)
           to label %bb.d unwind label %bb.c
 

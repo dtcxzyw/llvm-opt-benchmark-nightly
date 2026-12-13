@@ -204,7 +204,7 @@ define hidden void @b3StartRecordingIntoBuffer(ptr noundef %0, ptr noundef %1) l
 bb.a:
   %2 = alloca %struct.b3RecHeader, align 8        ; 12 uses
   %3 = alloca %struct.b3RecBuffer, align 8        ; 9 uses
-  %4 = alloca %struct.b3RecArgs_StateHash, align 8 ; 7 uses
+  %4 = alloca %struct.b3RecArgs_StateHash, align 8 ; 5 uses
   %i.a = icmp ne ptr %1, null, !nosanitize !10
   %i.b = ptrtoint ptr %1 to i64, !nosanitize !10  ; 2 uses
   %i.c = and i64 %i.b, 7, !nosanitize !10
@@ -343,14 +343,16 @@ b3RecBufFree.exit:                                ; preds = %bb.k, %bb.l
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 4488
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 4760
   %i.bf = load i16, ptr %i.be, align 8, !tbaa !360
-  %i.bg = add i16 %i.bf, 1
+  %.fr = freeze i16 %i.bf
+  %i.bg = add i16 %.fr, 1
   %i.bh = load i16, ptr %i.bd, align 8, !tbaa !361
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #13
-  store i16 %i.bg, ptr %4, align 8, !tbaa !70
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 2
-  store i16 %i.bh, ptr %.sroa.4.0..sroa_idx, align 2, !tbaa !70
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 4
-  store i32 0, ptr %5, align 4
+  %5 = zext i16 %i.bg to i64
+  %6 = freeze i16 %i.bh
+  %7 = zext i16 %6 to i64
+  %8 = shl nuw nsw i64 %7, 16
+  %9 = or disjoint i64 %8, %5
+  store i64 %9, ptr %4, align 8
   %i.bi = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.bj = call i64 @b3HashWorldState(ptr noundef nonnull %0)
   store i64 %i.bj, ptr %i.bi, align 8, !tbaa !288

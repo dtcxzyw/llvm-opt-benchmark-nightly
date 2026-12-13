@@ -205,7 +205,7 @@ bb.a:
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %10 = alloca %"class.proj_nlohmann::basic_json", align 8 ; 2 uses
   %11 = alloca %"class.proj_nlohmann::basic_json", align 8 ; 2 uses
-  %12 = alloca %"class.proj_nlohmann::detail::json_sax_dom_parser", align 8 ; 11 uses
+  %12 = alloca %"class.proj_nlohmann::detail::json_sax_dom_parser", align 8 ; 10 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %14 = alloca %"class.proj_nlohmann::detail::parse_error", align 8 ; 12 uses
   %15 = alloca %"struct.proj_nlohmann::detail::position_t", align 8 ; 5 uses
@@ -538,9 +538,11 @@ bb.af:                                            ; preds = %bb.a
   %i.ck = load i8, ptr %i.cj, align 8, !tbaa !229, !range !94, !noundef !95
   store ptr %2, ptr %12, align 8, !tbaa !59
   %i.cl = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 3 uses
-  %i.cm = getelementptr inbounds nuw i8, ptr %12, i64 41 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.cl, i8 0, i64 33, i1 false)
-  store i8 %i.ck, ptr %i.cm, align 1, !tbaa !251
+  %i.cm = getelementptr inbounds nuw i8, ptr %12, i64 40 ; 3 uses
+  %19 = zext nneg i8 %i.ck to i16
+  %20 = shl nuw nsw i16 %19, 8
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.cl, i8 0, i64 32, i1 false)
+  store i16 %20, ptr %i.cm, align 8
   %i.cn = invoke noundef zeroext i1 @_ZN13proj_nlohmann6detail6parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEENS0_22iterator_input_adapterIN9__gnu_cxx17__normal_iteratorIPKcSA_EEEEE18sax_parse_internalINS0_19json_sax_dom_parserISE_EEEEbPT_(ptr noundef nonnull align 8 dereferenceable(193) %0, ptr noundef %12)
           to label %bb.ag unwind label %bb.ao     ; 0 uses
 
@@ -585,9 +587,9 @@ bb.al:                                            ; preds = %bb.ak
           to label %bb.am unwind label %bb.ar
 
 bb.am:                                            ; preds = %bb.al
-  %19 = getelementptr inbounds nuw i8, ptr %12, i64 40
-  store i8 1, ptr %19, align 8, !tbaa !252
-  %i.cv = load i8, ptr %i.cm, align 1, !tbaa !251, !range !94, !noundef !95
+  store i8 1, ptr %i.cm, align 8, !tbaa !251
+  %21 = getelementptr inbounds nuw i8, ptr %12, i64 41
+  %i.cv = load i8, ptr %21, align 1, !tbaa !252, !range !94, !noundef !95
   %i.cw = trunc nuw i8 %i.cv to i1
   br i1 %i.cw, label %bb.an, label %_ZN13proj_nlohmann6detail19json_sax_dom_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE11parse_errorINS0_11parse_errorEEEbmRKSA_RKT_.exit
 
@@ -734,8 +736,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit85: ; preds = %_ZN
   br label %bb.ay
 
 bb.au:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit76, %bb.ai, %bb.ag
-  %20 = getelementptr inbounds nuw i8, ptr %12, i64 40
-  %i.eo = load i8, ptr %20, align 8, !tbaa !252, !range !94, !noundef !95
+  %i.eo = load i8, ptr %i.cm, align 8, !tbaa !251, !range !94, !noundef !95
   %i.ep = trunc nuw i8 %i.eo to i1
   br i1 %i.ep, label %bb.av, label %bb.aw
 
@@ -1138,9 +1139,9 @@ bb.bw:                                            ; preds = %bb.bv
 
 bb.bx:                                            ; preds = %bb.bw
   %i.gt = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i8 1, ptr %i.gt, align 8, !tbaa !252
+  store i8 1, ptr %i.gt, align 8, !tbaa !251
   %i.gu = getelementptr inbounds nuw i8, ptr %1, i64 41
-  %i.gv = load i8, ptr %i.gu, align 1, !tbaa !251, !range !94, !noundef !95
+  %i.gv = load i8, ptr %i.gu, align 1, !tbaa !252, !range !94, !noundef !95
   %i.gw = trunc nuw i8 %i.gv to i1
   br i1 %i.gw, label %bb.by, label %_ZN13proj_nlohmann6detail19json_sax_dom_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE11parse_errorINS0_11parse_errorEEEbmRKSA_RKT_.exit
 
@@ -1309,9 +1310,9 @@ bb.cg:                                            ; preds = %bb.cf
 
 bb.ch:                                            ; preds = %bb.cg
   %i.ir = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i8 1, ptr %i.ir, align 8, !tbaa !252
+  store i8 1, ptr %i.ir, align 8, !tbaa !251
   %i.is = getelementptr inbounds nuw i8, ptr %1, i64 41
-  %i.it = load i8, ptr %i.is, align 1, !tbaa !251, !range !94, !noundef !95
+  %i.it = load i8, ptr %i.is, align 1, !tbaa !252, !range !94, !noundef !95
   %i.iu = trunc nuw i8 %i.it to i1
   br i1 %i.iu, label %bb.ci, label %_ZN13proj_nlohmann6detail19json_sax_dom_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE11parse_errorINS0_11parse_errorEEEbmRKSA_RKT_.exit229
 
@@ -1714,9 +1715,9 @@ _ZNSt13_Bvector_baseISaIbEED2Ev.exit337:          ; preds = %bb.ez, %bb.fa
 define linkonce_odr hidden noundef zeroext i1 @_ZN13proj_nlohmann6detail19json_sax_dom_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE11parse_errorINS0_11parse_errorEEEbmRKSA_RKT_(ptr noundef nonnull align 8 dereferenceable(42) %0, i64 noundef %1, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(40) %3) local_unnamed_addr #5 comdat align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i8 1, ptr %i.a, align 8, !tbaa !252
+  store i8 1, ptr %i.a, align 8, !tbaa !251
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 41
-  %i.c = load i8, ptr %i.b, align 1, !tbaa !251, !range !94, !noundef !95
+  %i.c = load i8, ptr %i.b, align 1, !tbaa !252, !range !94, !noundef !95
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %bb.b, label %bb.c
 
@@ -2119,9 +2120,9 @@ bb.o:                                             ; preds = %bb.k
 define linkonce_odr hidden noundef zeroext i1 @_ZN13proj_nlohmann6detail19json_sax_dom_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEE11parse_errorINS0_12out_of_rangeEEEbmRKSA_RKT_(ptr noundef nonnull align 8 dereferenceable(42) %0, i64 noundef %1, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %3) local_unnamed_addr #5 comdat align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i8 1, ptr %i.a, align 8, !tbaa !252
+  store i8 1, ptr %i.a, align 8, !tbaa !251
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 41
-  %i.c = load i8, ptr %i.b, align 1, !tbaa !251, !range !94, !noundef !95
+  %i.c = load i8, ptr %i.b, align 1, !tbaa !252, !range !94, !noundef !95
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %bb.b, label %bb.c
 
@@ -2524,8 +2525,8 @@ begin_hunk_4_@llvm.fmuladd.v2f64
 !248 = !{!"_ZTSN13proj_nlohmann6detail11parse_errorE", !199, i64 0, !27, i64 32}
 !249 = !{!248, !27, i64 32}
 !250 = !{!"_ZTSN13proj_nlohmann6detail19json_sax_dom_parserINS_10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS_14adl_serializerES4_IhSaIhEEEEEE", !50, i64 0, !237, i64 8, !50, i64 32, !128, i64 40, !128, i64 41}
-!251 = !{!250, !128, i64 41}
-!252 = !{!250, !128, i64 40}
+!251 = !{!250, !128, i64 40}
+!252 = !{!250, !128, i64 41}
 !253 = !{!234, !233, i64 0}
 !254 = !{!234, !233, i64 16}
 !255 = !{!227, !128, i64 16}

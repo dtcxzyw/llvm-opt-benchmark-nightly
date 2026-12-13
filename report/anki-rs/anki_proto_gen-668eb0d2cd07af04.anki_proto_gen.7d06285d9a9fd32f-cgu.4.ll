@@ -202,7 +202,7 @@ bb.ad:                                            ; preds = %bb.d, %.body
 define hidden void @"_ZN111_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter_nested..SpecFromIterNested$LT$T$C$I$GT$$GT$9from_iter17h86216717830d3d34E"(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef readonly align 8 captures(none) dead_on_return dereferenceable(16) %1) unnamed_addr #1 personality ptr @rust_eh_personality !guid !112 {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
-  %i.b = alloca [16 x i8], align 8                ; 6 uses
+  %i.b = alloca [16 x i8], align 8                ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 6 uses
   %i.d = alloca [24 x i8], align 8                ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -240,9 +240,11 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !115
   store i64 %.sroa.05.0.copyload, ptr %i.b, align 8, !noalias !116
   %.sroa.4.0..sroa_idx7 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i32 %.val, ptr %.sroa.4.0..sroa_idx7, align 8, !noalias !116
-  %.sroa.59.0..sroa_idx10 = getelementptr inbounds nuw i8, ptr %i.b, i64 12
-  store i32 %.val3, ptr %.sroa.59.0..sroa_idx10, align 4, !noalias !116
+  %2 = zext i32 %.val to i64
+  %3 = zext i32 %.val3 to i64
+  %4 = shl nuw i64 %3, 32
+  %5 = or disjoint i64 %4, %2
+  store i64 %5, ptr %.sroa.4.0..sroa_idx7, align 8, !noalias !116
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !117
   store ptr %i.p, ptr %i.a, align 8, !noalias !118
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8

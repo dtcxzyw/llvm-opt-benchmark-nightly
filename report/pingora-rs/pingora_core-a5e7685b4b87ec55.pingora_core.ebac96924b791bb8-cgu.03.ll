@@ -205,14 +205,15 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %.not = icmp eq i64 %i.b, -2                    ; 2 uses
-  %.sroa.0.0 = select i1 %.not, i8 0, i8 %i.d
+  %.fr = freeze i8 %i.d
   %.sroa.5.0 = select i1 %.not, i8 0, i8 %i.f
   %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 88
   %i.l = atomicrmw add ptr %i.k, i64 1 monotonic, align 8 ; 0 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i8 0, ptr %i.m, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  store i8 %.sroa.0.0, ptr %4, align 1
+  %4 = zext i8 %.fr to i16
+  %5 = shl nuw i16 %4, 8
+  %6 = select i1 %.not, i16 0, i16 %5
+  store i16 %6, ptr %i.m, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 42
   store i8 %.sroa.5.0, ptr %i.n, align 2
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %i.a, i64 24, i1 false)

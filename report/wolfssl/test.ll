@@ -204,7 +204,7 @@ bb.a:
   br i1 %.not.not, label %.preheader, label %.thread160
 
 .preheader:                                       ; preds = %bb.a
-  %i.r = getelementptr inbounds nuw i8, ptr %i.i, i64 1 ; 6 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %i.i, i64 1 ; 3 uses
   %i.s = call i32 @wc_MlKemKey_Init(ptr noundef nonnull %2, i32 noundef 0, ptr noundef null, i32 noundef -2) #19
   %.not67.peel.not = icmp eq i32 %i.s, 0
   br i1 %.not67.peel.not, label %bb.b, label %.thread276
@@ -296,10 +296,13 @@ bb.p:                                             ; preds = %bb.o
   br i1 %.not84.peel, label %bb.q, label %.thread
 
 bb.q:                                             ; preds = %bb.p
-  store i8 -1, ptr %i.i, align 16, !tbaa !18
   %3 = load i8, ptr %i.r, align 1, !tbaa !18
-  %i.ar = or i8 %3, 15
-  store i8 %i.ar, ptr %i.r, align 1, !tbaa !18
+  %.fr.peel = freeze i8 %3
+  %i.ar = or i8 %.fr.peel, 15
+  %4 = zext i8 %i.ar to i16
+  %5 = shl nuw i16 %4, 8
+  %6 = or disjoint i16 %5, 255
+  store i16 %6, ptr %i.i, align 16
   %i.as = call i32 @wc_MlKemKey_DecodePrivateKey(ptr noundef nonnull %2, ptr noundef nonnull %i.i, i32 noundef 1632) #19
   %.not85.peel = icmp eq i32 %i.as, -134
   br i1 %.not85.peel, label %bb.r, label %.thread
@@ -414,10 +417,13 @@ bb.ah:                                            ; preds = %bb.ag
   br i1 %.not84, label %bb.ai, label %.thread
 
 bb.ai:                                            ; preds = %bb.ah
-  store i8 -1, ptr %i.i, align 16, !tbaa !18
-  %4 = load i8, ptr %i.r, align 1, !tbaa !18
-  %i.by = or i8 %4, 15
-  store i8 %i.by, ptr %i.r, align 1, !tbaa !18
+  %7 = load i8, ptr %i.r, align 1, !tbaa !18
+  %.fr = freeze i8 %7
+  %i.by = or i8 %.fr, 15
+  %8 = zext i8 %i.by to i16
+  %9 = shl nuw i16 %8, 8
+  %10 = or disjoint i16 %9, 255
+  store i16 %10, ptr %i.i, align 16
   %i.bz = call i32 @wc_MlKemKey_DecodePrivateKey(ptr noundef nonnull %2, ptr noundef nonnull %i.i, i32 noundef 2400) #19
   %.not85 = icmp eq i32 %i.bz, -134
   br i1 %.not85, label %bb.aj, label %.thread
@@ -525,10 +531,13 @@ bb.az:                                            ; preds = %bb.ay
   br i1 %.not84.1, label %bb.ba, label %.thread
 
 bb.ba:                                            ; preds = %bb.az
-  store i8 -1, ptr %i.i, align 16, !tbaa !18
-  %5 = load i8, ptr %i.r, align 1, !tbaa !18
-  %i.dc = or i8 %5, 15
-  store i8 %i.dc, ptr %i.r, align 1, !tbaa !18
+  %11 = load i8, ptr %i.r, align 1, !tbaa !18
+  %.fr.1 = freeze i8 %11
+  %i.dc = or i8 %.fr.1, 15
+  %12 = zext i8 %i.dc to i16
+  %13 = shl nuw i16 %12, 8
+  %14 = or disjoint i16 %13, 255
+  store i16 %14, ptr %i.i, align 16
   %i.dd = call i32 @wc_MlKemKey_DecodePrivateKey(ptr noundef nonnull %2, ptr noundef nonnull %i.i, i32 noundef 3168) #19
   %.not85.1 = icmp eq i32 %i.dd, -134
   br i1 %.not85.1, label %bb.bb, label %.thread

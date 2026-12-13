@@ -204,7 +204,7 @@ bb.a:
   %i.b = alloca i64, align 8                      ; 6 uses
   %i.c = alloca i32, align 4                      ; 3 uses
   %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
-  %2 = alloca %struct.table_key, align 8          ; 20 uses
+  %2 = alloca %struct.table_key, align 8          ; 19 uses
   store i32 %0, ptr %i.c, align 4, !tbaa !55
   %i.d = icmp eq i32 %0, 0
   br i1 %i.d, label %.loopexit, label %bb.b
@@ -276,10 +276,12 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %._cri
   store i8 0, ptr %i.v, align 1, !tbaa !21
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #26
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
-  store i32 256, ptr %i.w, align 8, !tbaa !58
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 36
-  %4 = load i32, ptr %i.c, align 4, !tbaa !55
-  store i32 %4, ptr %3, align 4, !tbaa !59
+  %3 = load i32, ptr %i.c, align 4, !tbaa !55
+  %4 = freeze i32 %3
+  %5 = zext i32 %4 to i64
+  %6 = shl nuw i64 %5, 32
+  %7 = or disjoint i64 %6, 256
+  store i64 %7, ptr %i.w, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 7 uses
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 10 uses
   store ptr %i.y, ptr %i.x, align 8, !tbaa !16

@@ -202,7 +202,8 @@ bb.b:                                             ; preds = %bb.a
   %i.i = insertelement <2 x i32> poison, i32 %.val.val, i64 0
   %i.j = shufflevector <2 x i32> %i.i, <2 x i32> poison, <2 x i32> zeroinitializer
   %i.k = srem <2 x i32> %i.h, %i.j
-  store <2 x i32> %i.k, ptr getelementptr inbounds nuw (i8, ptr @comm_world_detector, i64 16), align 8, !tbaa !22
+  %.fr = freeze <2 x i32> %i.k
+  store <2 x i32> %.fr, ptr getelementptr inbounds nuw (i8, ptr @comm_world_detector, i64 16), align 8
   %i.l = load double, ptr @comm_heartbeat_period, align 8, !tbaa !18 ; 2 uses
   store double %i.l, ptr getelementptr inbounds nuw (i8, ptr @comm_world_detector, i64 48), align 8, !tbaa !107
   %i.m = load double, ptr @comm_heartbeat_timeout, align 8, !tbaa !18 ; 3 uses

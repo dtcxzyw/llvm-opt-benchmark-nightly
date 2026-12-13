@@ -204,15 +204,15 @@ bb.a:
   %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !109
   %i.as = getelementptr i8, ptr %i.ar, i64 -24
   %i.at = load i64, ptr %i.as, align 8
-  %i.au = getelementptr inbounds i8, ptr %i.aq, i64 %i.at ; 3 uses
-  %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 225 ; 2 uses
+  %i.au = getelementptr inbounds i8, ptr %i.aq, i64 %i.at ; 4 uses
+  %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 225
   %i.aw = load i8, ptr %i.av, align 1, !tbaa !129, !range !171, !noundef !172
   %i.ax = trunc nuw i8 %i.aw to i1
   br i1 %i.ax, label %_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_St8_SetfillIS3_E.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.ay = getelementptr inbounds nuw i8, ptr %i.au, i64 240
-  %i.az = load ptr, ptr %i.ay, align 8, !tbaa !142 ; 5 uses
+  %i.az = load ptr, ptr %i.ay, align 8, !tbaa !142 ; 6 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.az, null
   br i1 %.not.i.i.i.i.i, label %bb.c, label %_ZSt13__check_facetISt5ctypeIcEERKT_PS3_.exit.i.i.i.i
 
@@ -224,18 +224,28 @@ _ZSt13__check_facetISt5ctypeIcEERKT_PS3_.exit.i.i.i.i: ; preds = %bb.b
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 56
   %i.bb = load i8, ptr %i.ba, align 8, !tbaa !148
   %.not.i1.i.i.i.i = icmp eq i8 %i.bb, 0
-  br i1 %.not.i1.i.i.i.i, label %bb.d, label %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i
+  br i1 %.not.i1.i.i.i.i, label %bb.d, label %2
+
+2:                                                ; preds = %_ZSt13__check_facetISt5ctypeIcEERKT_PS3_.exit.i.i.i.i
+  %3 = getelementptr inbounds nuw i8, ptr %i.az, i64 89
+  %4 = load i8, ptr %3, align 1, !tbaa !141
+  %5 = freeze i8 %4
+  br label %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i
 
 bb.d:                                             ; preds = %_ZSt13__check_facetISt5ctypeIcEERKT_PS3_.exit.i.i.i.i
   call void @_ZNKSt5ctypeIcE13_M_widen_initEv(ptr noundef nonnull align 8 dereferenceable(570) %i.az) #23
   %i.bc = load ptr, ptr %i.az, align 8, !tbaa !109
   %i.bd = getelementptr inbounds nuw i8, ptr %i.bc, i64 48
   %i.be = load ptr, ptr %i.bd, align 8
-  %i.bf = call noundef signext i8 %i.be(ptr noundef nonnull align 8 dereferenceable(570) %i.az, i8 noundef signext 32) #23, !inline_history !163 ; 0 uses
+  %i.bf = call noundef signext i8 %i.be(ptr noundef nonnull align 8 dereferenceable(570) %i.az, i8 noundef signext 32) #23, !inline_history !163
   br label %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i
 
-_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i: ; preds = %bb.d, %_ZSt13__check_facetISt5ctypeIcEERKT_PS3_.exit.i.i.i.i
-  store i8 1, ptr %i.av, align 1, !tbaa !129
+_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i: ; preds = %bb.d, %2
+  %.0.i.i.i.i.i = phi i8 [ %5, %2 ], [ %i.bf, %bb.d ]
+  %6 = getelementptr inbounds nuw i8, ptr %i.au, i64 224
+  %7 = zext i8 %.0.i.i.i.i.i to i16
+  %8 = or disjoint i16 %7, 256
+  store i16 %8, ptr %6, align 8
   br label %_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_St8_SetfillIS3_E.exit
 
 _ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_St8_SetfillIS3_E.exit: ; preds = %bb.a, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i.i

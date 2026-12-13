@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %bb.p
   %i.bx = getelementptr inbounds nuw i8, ptr %.pre82, i64 248
   %i.by = load ptr, ptr %i.bx, align 8, !tbaa !32
   %i.bz = load ptr, ptr %i.by, align 8, !tbaa !35 ; 2 uses
-  %i.ca = call noalias ptr @H5FL_reg_malloc(ptr noundef nonnull @H5_H5B_t_reg_free_list) #5 ; 13 uses
+  %i.ca = call noalias ptr @H5FL_reg_malloc(ptr noundef nonnull @H5_H5B_t_reg_free_list) #5 ; 12 uses
   %i.cb = icmp eq ptr %i.ca, null
   br i1 %i.cb, label %bb.r, label %bb.s
 
@@ -304,12 +304,13 @@ bb.aa:                                            ; preds = %bb.y
   %i.ed = or i32 %i.ec, 2
   store i32 %i.ed, ptr %i.eb, align 8, !tbaa !58
   %i.ee = getelementptr inbounds nuw i8, ptr %i.ca, i64 264
-  %i.ef = add i32 %i.ak, 1
+  %.fr = freeze i32 %i.ak
+  %i.ef = add i32 %.fr, 1
   %i.eg = getelementptr inbounds nuw i8, ptr %i.ca, i64 256
+  %7 = zext i32 %i.ef to i64
+  %8 = or disjoint i64 %7, 8589934592
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ee, i8 -1, i64 16, i1 false), !tbaa !28
-  store i32 %i.ef, ptr %i.eg, align 8, !tbaa !27
-  %7 = getelementptr inbounds nuw i8, ptr %i.ca, i64 260
-  store i32 2, ptr %7, align 4, !tbaa !29
+  store i64 %8, ptr %i.eg, align 8
   %i.eh = load ptr, ptr %i.co, align 8, !tbaa !41
   store i64 %i.bm, ptr %i.eh, align 8, !tbaa !28
   %i.ei = load ptr, ptr %i.ci, align 8, !tbaa !39

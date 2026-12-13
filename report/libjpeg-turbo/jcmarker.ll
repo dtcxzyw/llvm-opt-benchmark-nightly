@@ -205,11 +205,12 @@ bb.a:
   br i1 %i.e, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.f = load ptr, ptr %0, align 8, !tbaa !40     ; 2 uses
+  %i.f = load ptr, ptr %0, align 8, !tbaa !40
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 40
-  store i32 52, ptr %i.g, align 8, !tbaa !44
-  %2 = getelementptr inbounds nuw i8, ptr %i.f, i64 44
-  store i32 %1, ptr %2, align 4, !tbaa !37
+  %2 = zext i32 %1 to i64
+  %3 = shl nuw i64 %2, 32
+  %4 = or disjoint i64 %3, 52
+  store i64 %4, ptr %i.g, align 8
   %i.h = load ptr, ptr %0, align 8, !tbaa !40
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !45
   tail call void %i.i(ptr noundef nonnull %0) #5
@@ -612,7 +613,7 @@ define internal fastcc void @emit_dht(ptr noundef %0, i32 noundef %1, i32 nounde
 bb.a:
   %.not = icmp eq i32 %2, 0                       ; 2 uses
   %i.a = sext i32 %1 to i64
-  %i.b = add nsw i32 %1, 16
+  %i.b = add i32 %1, 16
   %.036 = select i1 %.not, i32 %1, i32 %i.b       ; 2 uses
   %.035.in.v.v = select i1 %.not, i64 128, i64 160
   %.035.in.v = getelementptr inbounds nuw i8, ptr %0, i64 %.035.in.v.v
@@ -622,11 +623,12 @@ bb.a:
   br i1 %i.c, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = load ptr, ptr %0, align 8, !tbaa !40     ; 2 uses
+  %i.d = load ptr, ptr %0, align 8, !tbaa !40
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 40
-  store i32 50, ptr %i.e, align 8, !tbaa !44
-  %3 = getelementptr inbounds nuw i8, ptr %i.d, i64 44
-  store i32 %.036, ptr %3, align 4, !tbaa !37
+  %3 = zext i32 %.036 to i64
+  %4 = shl nuw i64 %3, 32
+  %5 = or disjoint i64 %4, 50
+  store i64 %5, ptr %i.e, align 8
   %i.f = load ptr, ptr %0, align 8, !tbaa !40
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !45
   tail call void %i.g(ptr noundef nonnull %0) #5

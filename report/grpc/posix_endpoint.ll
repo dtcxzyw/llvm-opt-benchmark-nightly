@@ -205,9 +205,10 @@ define linkonce_odr void @_ZN17grpc_event_engine12experimental18TcpZerocopySendC
 bb.a:
   %4 = alloca %"class.absl::lts_20250512::log_internal::LogMessage", align 8 ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  store i32 %2, ptr %i.a, align 8, !tbaa !246
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i32 %2, ptr %5, align 4, !tbaa !240
+  %5 = zext i32 %2 to i64                         ; 2 uses
+  %6 = shl nuw i64 %5, 32
+  %7 = or disjoint i64 %6, %5
+  store i64 %7, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.b, i8 0, i64 14, i1 false), !tbaa !167

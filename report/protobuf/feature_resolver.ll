@@ -204,7 +204,7 @@ bb.a:
   %15 = alloca %"class.absl::lts_20250512::log_internal::LogMessageFatal", align 8 ; 6 uses
   %16 = alloca %"class.absl::lts_20250512::Status", align 8 ; 8 uses
   %17 = alloca %"class.absl::lts_20250512::Status", align 8 ; 7 uses
-  %18 = alloca %"class.google::protobuf::FeatureSetDefaults", align 8 ; 12 uses
+  %18 = alloca %"class.google::protobuf::FeatureSetDefaults", align 8 ; 11 uses
   %19 = alloca %"class.std::unique_ptr.9", align 8 ; 8 uses
   %20 = alloca %"class.absl::lts_20250512::Status", align 8 ; 9 uses
   %21 = alloca %"class.absl::lts_20250512::Status", align 8 ; 11 uses
@@ -607,14 +607,16 @@ bb.bh:                                            ; preds = %bb.ba
           to label %bb.bi unwind label %bb.bk
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.dr = getelementptr inbounds nuw i8, ptr %18, i64 40
-  store i32 %4, ptr %i.dr, align 8, !tbaa !110
-  %24 = getelementptr inbounds nuw i8, ptr %18, i64 16 ; 4 uses
-  %25 = load i32, ptr %24, align 8, !tbaa !12
-  %26 = getelementptr inbounds nuw i8, ptr %18, i64 44
-  store i32 %5, ptr %26, align 4, !tbaa !110
+  %24 = getelementptr inbounds nuw i8, ptr %18, i64 40
+  %i.dr = getelementptr inbounds nuw i8, ptr %18, i64 16 ; 4 uses
+  %25 = load i32, ptr %i.dr, align 8, !tbaa !12
+  %26 = zext nneg i32 %4 to i64
+  %27 = zext i32 %5 to i64
+  %28 = shl nuw i64 %27, 32
+  %29 = or disjoint i64 %28, %26
+  store i64 %29, ptr %24, align 8
   %i.ds = or i32 %25, 6
-  store i32 %i.ds, ptr %24, align 8, !tbaa !12
+  store i32 %i.ds, ptr %i.dr, align 8, !tbaa !12
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #22
   invoke void @_ZSt11make_uniqueIN6google8protobuf21DynamicMessageFactoryEJEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.9") align 8 %19)
           to label %bb.bj unwind label %bb.bl
@@ -779,9 +781,9 @@ bb.ce:                                            ; preds = %bb.cc
   br label %_ZNSt10unique_ptrIN6google8protobuf7MessageESt14default_deleteIS2_EED2Ev.exit240
 
 ._crit_edge355:                                   ; preds = %bb.cd, %bb.bv
-  %i.fr = load i32, ptr %24, align 8, !tbaa !12
+  %i.fr = load i32, ptr %i.dr, align 8, !tbaa !12
   %i.fs = or i32 %i.fr, 1
-  store i32 %i.fs, ptr %24, align 8, !tbaa !12
+  store i32 %i.fs, ptr %i.dr, align 8, !tbaa !12
   %i.ft = load i32, ptr %i.ec, align 4, !tbaa !193 ; 2 uses
   %i.fu = icmp eq i32 %i.ft, 0
   br i1 %i.fu, label %.noexc, label %bb.cf

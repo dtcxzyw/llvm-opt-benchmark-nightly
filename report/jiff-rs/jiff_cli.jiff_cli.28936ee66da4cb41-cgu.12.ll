@@ -204,7 +204,7 @@ bb.a:
   %i.r = alloca [32 x i8], align 8                ; 7 uses
   %i.s = alloca [24 x i8], align 8                ; 6 uses
   %i.t = alloca [24 x i8], align 8                ; 4 uses
-  %i.u = alloca [32 x i8], align 8                ; 6 uses
+  %i.u = alloca [32 x i8], align 8                ; 5 uses
   %i.v = alloca [24 x i8], align 8                ; 5 uses
   %i.w = alloca [32 x i8], align 8                ; 6 uses
   %i.x = alloca [24 x i8], align 8                ; 13 uses
@@ -540,7 +540,6 @@ bb.v:                                             ; preds = %bb.u
   %i.dx = getelementptr inbounds nuw i8, ptr %i.x, i64 8
   %i.dy = getelementptr inbounds nuw i8, ptr %i.x, i64 16
   %i.dz = getelementptr inbounds nuw i8, ptr %i.u, i64 24
-  %1 = getelementptr inbounds nuw i8, ptr %i.u, i64 28
   %i.ea = getelementptr inbounds nuw i8, ptr %i.am, i64 16 ; 2 uses
   %i.eb = getelementptr inbounds nuw i8, ptr %i.am, i64 8
   br label %bb.w
@@ -943,6 +942,8 @@ bb.ck:                                            ; preds = %bb.ci
   store ptr %i.hk, ptr %.sroa.0139.sroa.7.sroa.5.0..sroa.0139.sroa.7.0..sroa_idx.sroa_idx, align 8
   store i64 %.sroa.0137.sroa.5.sroa.6.0, ptr %.sroa.0139.sroa.7.sroa.6.0..sroa.0139.sroa.7.0..sroa_idx.sroa_idx, align 8
   store i64 %.sroa.5138.0, ptr %.sroa.5140.0..sroa_idx, align 8
+  %1 = zext i32 %i.hj to i64
+  %2 = shl nuw i64 %1, 32
   br label %bb.cl
 
 bb.cl:                                            ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs1xwejQucwHj_5alloc6string6StringECs3tZ2SXJA1qv_8jiff_cli.exit286, %bb.ck
@@ -1092,8 +1093,9 @@ bb.cz:                                            ; preds = %bb.cn
 bb.da:                                            ; preds = %bb.cz
   %i.ih = load i32, ptr %i.aj, align 4, !noundef !6
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.u, ptr noundef nonnull align 8 dereferenceable(24) %i.t, i64 24, i1 false)
-  store i32 %i.ih, ptr %i.dz, align 8
-  store i32 %i.hj, ptr %1, align 4
+  %3 = zext i32 %i.ih to i64
+  %4 = or disjoint i64 %2, %3
+  store i64 %4, ptr %i.dz, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t)
   invoke void @_RNvMsi_NtNtNtCs1xwejQucwHj_5alloc11collections5btree3mapINtB5_8BTreeMapNtNtBb_6string6StringTB17_INtNtNtCs3oUPovFnLWP_4core3ops5range5RangemEEE6insertCs3tZ2SXJA1qv_8jiff_cli(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(none) dereferenceable(32) %i.w, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.ai, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.v, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.u)
           to label %bb.db unwind label %.loopexit.split-lp354.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp

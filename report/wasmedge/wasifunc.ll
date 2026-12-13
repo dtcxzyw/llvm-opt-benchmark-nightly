@@ -204,8 +204,12 @@ bb.e:                                             ; preds = %bb.c
   %i.j = load i32, ptr %i.g, align 4, !tbaa !104, !noalias !732
   %i.k = load i32, ptr %i.f, align 4, !tbaa !104, !noalias !732
   %i.l = load i32, ptr %3, align 4, !tbaa !104, !noalias !732
+  %7 = freeze i32 %i.i
+  %8 = freeze i32 %i.j
+  %9 = freeze i32 %i.k
+  %10 = freeze i32 %i.l
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #23, !noalias !731
-  call void @_ZN8WasmEdge4Host14WasiPollOneoffILNS0_4WASI11TriggerTypeE0EE4bodyERKNS_7Runtime12CallingFrameEjjjj(ptr dead_on_unwind nonnull writable sret(%"class.cxx20::expected") align 4 %6, ptr noundef nonnull align 8 dereferenceable(168) %1, ptr noundef nonnull align 8 dereferenceable(16) %2, i32 noundef %i.l, i32 noundef %i.k, i32 noundef %i.j, i32 noundef %i.i), !noalias !731, !inline_history !730
+  call void @_ZN8WasmEdge4Host14WasiPollOneoffILNS0_4WASI11TriggerTypeE0EE4bodyERKNS_7Runtime12CallingFrameEjjjj(ptr dead_on_unwind nonnull writable sret(%"class.cxx20::expected") align 4 %6, ptr noundef nonnull align 8 dereferenceable(168) %1, ptr noundef nonnull align 8 dereferenceable(16) %2, i32 noundef %10, i32 noundef %9, i32 noundef %8, i32 noundef %7), !noalias !731, !inline_history !730
   %i.m = load i8, ptr %6, align 4, !tbaa !35, !range !90, !noalias !731, !noundef !86
   %i.n = trunc nuw i8 %i.m to i1
   %i.o = getelementptr inbounds nuw i8, ptr %6, i64 4
@@ -315,8 +319,12 @@ bb.e:                                             ; preds = %bb.c
   %i.j = load i32, ptr %i.g, align 4, !tbaa !104, !noalias !739
   %i.k = load i32, ptr %i.f, align 4, !tbaa !104, !noalias !739
   %i.l = load i32, ptr %3, align 4, !tbaa !104, !noalias !739
+  %7 = freeze i32 %i.i
+  %8 = freeze i32 %i.j
+  %9 = freeze i32 %i.k
+  %10 = freeze i32 %i.l
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #23, !noalias !738
-  call void @_ZN8WasmEdge4Host14WasiPollOneoffILNS0_4WASI11TriggerTypeE1EE4bodyERKNS_7Runtime12CallingFrameEjjjj(ptr dead_on_unwind nonnull writable sret(%"class.cxx20::expected") align 4 %6, ptr noundef nonnull align 8 dereferenceable(168) %1, ptr noundef nonnull align 8 dereferenceable(16) %2, i32 noundef %i.l, i32 noundef %i.k, i32 noundef %i.j, i32 noundef %i.i), !noalias !738, !inline_history !737
+  call void @_ZN8WasmEdge4Host14WasiPollOneoffILNS0_4WASI11TriggerTypeE1EE4bodyERKNS_7Runtime12CallingFrameEjjjj(ptr dead_on_unwind nonnull writable sret(%"class.cxx20::expected") align 4 %6, ptr noundef nonnull align 8 dereferenceable(168) %1, ptr noundef nonnull align 8 dereferenceable(16) %2, i32 noundef %10, i32 noundef %9, i32 noundef %8, i32 noundef %7), !noalias !738, !inline_history !737
   %i.m = load i8, ptr %6, align 4, !tbaa !35, !range !90, !noalias !738, !noundef !86
   %i.n = trunc nuw i8 %i.m to i1
   %i.o = getelementptr inbounds nuw i8, ptr %6, i64 4

@@ -204,11 +204,13 @@ bb.z:                                             ; preds = %bb.x
   %i.bc = getelementptr inbounds nuw i8, ptr %i.as, i64 16
   store i16 %i.bb, ptr %i.bc, align 8, !tbaa !47
   %i.bd = getelementptr inbounds nuw i8, ptr %i.as, i64 52
-  %i.be = getelementptr inbounds nuw i8, ptr %i.as, i64 54 ; 2 uses
+  %i.be = getelementptr inbounds nuw i8, ptr %i.as, i64 54
   %i.bf = load i16, ptr %i.be, align 2, !tbaa !47
-  %i.bg = or i16 %i.bf, 256                       ; 2 uses
-  store i16 %i.bg, ptr %i.be, align 2, !tbaa !47
-  store i16 %i.bg, ptr %i.bd, align 4, !tbaa !47
+  %.fr.i = freeze i16 %i.bf
+  %i.bg = or i16 %.fr.i, 256
+  %4 = zext i16 %i.bg to i32
+  %5 = mul nuw i32 %4, 65537
+  store i32 %5, ptr %i.bd, align 4
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 400 ; 2 uses
   %i.bi = load i16, ptr %i.bh, align 8, !tbaa !111
   %i.bj = icmp ult i16 %i.bi, %i.bb

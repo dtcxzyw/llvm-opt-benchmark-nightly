@@ -204,7 +204,8 @@ bb.d:                                             ; preds = %bb.c
   %i.cj = load i32, ptr %i.ci, align 8
   %.not235.i = icmp eq i32 %i.cj, 0               ; 3 uses
   %i.ck = load i32, ptr %i.g, align 8
-  %i.cl = add i32 %i.ck, 65535                    ; 2 uses
+  %.fr237.i = freeze i32 %i.ck
+  %i.cl = add i32 %.fr237.i, 65535                ; 2 uses
   %i.cm = and i32 %i.cl, 65535                    ; 11 uses
   %i.cn = add nsw i32 %i.cm, -1                   ; 3 uses
   %i.co = zext nneg i32 %i.cm to i64              ; 12 uses
@@ -607,7 +608,7 @@ bb.am:                                            ; preds = %bb.at, %bb.al
   %i.io = load i64, ptr %i.in, align 8
   %i.ip = inttoptr i64 %i.io to ptr
   %i.iq = call ptr @pg_detoast_datum(ptr noundef %i.ip) #8 ; 4 uses
-  %3 = icmp sgt i32 %.sroa.35.1.lcssa.i, %i.ii
+  %3 = icmp slt i32 %i.ii, %.sroa.35.1.lcssa.i
   br i1 %3, label %bb.an, label %bb.aq
 
 bb.an:                                            ; preds = %bb.am

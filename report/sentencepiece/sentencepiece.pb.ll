@@ -204,9 +204,9 @@ define void @_ZN13sentencepiece31SentencePieceText_SentencePieceC2ERKS0_(ptr nou
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 3 uses
   %i.h = load i32, ptr %i.g, align 8, !tbaa !31
-  store i32 %i.h, ptr %i.f, align 8, !tbaa !31
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %2, align 4, !tbaa !51
+  %2 = freeze i32 %i.h
+  %3 = zext i32 %2 to i64
+  store i64 %3, ptr %i.f, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !28
   %i.k = ptrtoint ptr %i.j to i64                 ; 2 uses
@@ -609,12 +609,13 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.h = load i32, ptr %i.g, align 8, !tbaa !31
-  store i32 %i.h, ptr %i.f, align 8, !tbaa !31
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 56
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %2, i8 0, i64 28, i1 false), !tbaa !31
-  %i.j = load i32, ptr %3, align 8, !tbaa !95     ; 6 uses
+  %2 = freeze i32 %i.h
+  %3 = zext i32 %2 to i64
+  store i64 %3, ptr %i.f, align 8
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 4 uses
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.i, i8 0, i64 24, i1 false), !tbaa !31
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 56
+  %i.j = load i32, ptr %4, align 8, !tbaa !95     ; 6 uses
   %i.k = icmp eq i32 %i.j, 0
   br i1 %i.k, label %.noexc, label %.noexc.i
 

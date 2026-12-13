@@ -202,10 +202,11 @@ bb.e:                                             ; preds = %bb.d
   %spec.store.select = select i1 %i.j, float 0.000000e+00, float %1
   %i.k = fmul float %spec.store.select, 3.276700e+04
   %i.l = fptosi float %i.k to i16
+  %3 = freeze i16 %i.l
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.d, %bb.e
-  %.022 = phi i16 [ %i.l, %bb.e ], [ 32767, %bb.d ] ; 3 uses
+  %.022 = phi i16 [ %3, %bb.e ], [ 32767, %bb.d ] ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.n = load i16, ptr %i.m, align 8
   switch i16 %i.n, label %bb.i [
@@ -220,9 +221,10 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store i16 %.022, ptr %i.p, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 66
-  store i16 %.022, ptr %3, align 2
+  %4 = zext i16 %.022 to i32                      ; 2 uses
+  %5 = shl nuw i32 %4, 16
+  %6 = or disjoint i32 %5, %4
+  store i32 %6, ptr %i.p, align 8
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.g, %bb.h

@@ -202,7 +202,8 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   %i.ap = getelementptr i8, ptr %i.ac, i64 %i.z
   %i.aq = getelementptr i8, ptr %i.ap, i64 -1
   %i.ar = load i8, ptr %i.aq, align 1, !noalias !98
-  %.not.i = icmp eq i8 %i.ar, 62
+  %11 = freeze i8 %i.ar
+  %.not.i = icmp eq i8 %11, 62
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #23, !noalias !98
   br i1 %.not.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i30.i, label %.critedge19.thread.i
 
@@ -605,7 +606,8 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   %i.ir = getelementptr i8, ptr %i.ie, i64 %i.ib
   %i.is = getelementptr i8, ptr %i.ir, i64 -1
   %i.it = load i8, ptr %i.is, align 1, !noalias !161
-  %.not.i235 = icmp eq i8 %i.it, 62
+  %35 = freeze i8 %i.it
+  %.not.i235 = icmp eq i8 %35, 62
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #23, !noalias !161
   br i1 %.not.i235, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i30.i, label %.critedge19.thread.i
 

@@ -202,14 +202,15 @@ _ZNK12lldb_private6Thread10GetProcessEv.exit:     ; preds = %_ZNKSt14__shared_co
 
 _ZN12lldb_private12ProcessModIDD2Ev.exit:         ; preds = %_ZNK12lldb_private6Thread10GetProcessEv.exit
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 344
-  %i.aa = load i32, ptr %i.z, align 8, !tbaa !72, !noalias !73 ; 2 uses
+  %i.aa = load i32, ptr %i.z, align 8, !tbaa !72, !noalias !73
+  %5 = freeze i32 %i.aa                           ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
   %i.ac = load i32, ptr %i.ab, align 8, !tbaa !43
-  %.not = icmp eq i32 %i.ac, %i.aa
+  %.not = icmp eq i32 %i.ac, %5
   br i1 %.not, label %_ZNSt12__shared_ptrIN12lldb_private15RegisterContextELN9__gnu_cxx12_Lock_policyE2EE5resetEv.exit, label %bb.j
 
 bb.j:                                             ; preds = %_ZN12lldb_private12ProcessModIDD2Ev.exit
-  store i32 %i.aa, ptr %i.ab, align 8, !tbaa !43
+  store i32 %5, ptr %i.ab, align 8, !tbaa !43
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 56
   store ptr null, ptr %i.ad, align 8, !tbaa !74
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses

@@ -202,10 +202,12 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n, %bb.m
   tail call void @mca_btl_tcp_endpoint_close(ptr noundef nonnull %2)
-  %i.be = getelementptr inbounds nuw i8, ptr %2, i64 68 ; 2 uses
+  %i.be = getelementptr inbounds nuw i8, ptr %2, i64 68
   %i.bf = load i32, ptr %i.be, align 4, !tbaa !35
-  store i32 %i.bf, ptr %i.ax, align 8, !tbaa !34
-  store i32 -1, ptr %i.be, align 4, !tbaa !35
+  %5 = freeze i32 %i.bf
+  %6 = zext i32 %5 to i64
+  %7 = or disjoint i64 %6, -4294967296
+  store i64 %7, ptr %i.ax, align 8
   %i.bg = tail call ptr @opal_proc_local_get() #11
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bg, i64 40
   %i.bi = load i64, ptr %i.bh, align 8, !tbaa !39

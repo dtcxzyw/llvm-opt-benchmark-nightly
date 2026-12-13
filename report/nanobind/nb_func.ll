@@ -205,14 +205,20 @@ bb.g:                                             ; preds = %_ZN3tsl17detail_rob
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   %i.bm = load i8, ptr %i.bk, align 8, !range !7, !noundef !8
   %i.bn = load i8, ptr %i.bl, align 8, !range !7, !noundef !8
-  store i8 %i.bn, ptr %i.bk, align 8
-  store i8 %i.bm, ptr %i.bl, align 8
-  %i.bo = getelementptr inbounds nuw i8, ptr %2, i64 73 ; 2 uses
-  %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 73 ; 2 uses
+  %i.bo = getelementptr inbounds nuw i8, ptr %2, i64 73
+  %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 73
   %i.bq = load i8, ptr %i.bo, align 1, !range !7, !noundef !8
   %i.br = load i8, ptr %i.bp, align 1, !range !7, !noundef !8
-  store i8 %i.br, ptr %i.bo, align 1
-  store i8 %i.bq, ptr %i.bp, align 1
+  %4 = zext nneg i8 %i.bn to i16
+  %5 = zext nneg i8 %i.br to i16
+  %6 = shl nuw nsw i16 %5, 8
+  %7 = or disjoint i16 %6, %4
+  store i16 %7, ptr %i.bk, align 8
+  %8 = zext nneg i8 %i.bm to i16
+  %9 = zext nneg i8 %i.bq to i16
+  %10 = shl nuw nsw i16 %9, 8
+  %11 = or disjoint i16 %10, %8
+  store i16 %11, ptr %i.bl, align 8
   %.not.i.i.i.i = icmp eq ptr %i.au, null
   br i1 %.not.i.i.i.i, label %_ZN3tsl17detail_robin_hash10robin_hashISt4pairIPvS3_ENS_9robin_mapIS3_S3_N8nanobind6detail8ptr_hashESt8equal_toIS3_ESaIS4_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSF_11ValueSelectES8_SA_SB_Lb0ESE_ED2Ev.exit, label %bb.h
 

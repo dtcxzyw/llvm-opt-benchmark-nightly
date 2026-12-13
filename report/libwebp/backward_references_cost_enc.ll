@@ -205,14 +205,16 @@ UpdateCost.exit.i43.1:                            ; preds = %bb.m, %UpdateCost.e
   br i1 %exitcond.not.i45.1, label %UpdateCostPerInterval.exit, label %.lr.ph.i40.new, !llvm.loop !81
 
 bb.n:                                             ; preds = %bb.i, %bb.j, %bb.g
-  %.0 = phi ptr [ %i.al, %bb.g ], [ %i.ap, %bb.i ], [ %i.as, %bb.j ] ; 11 uses
+  %.0 = phi ptr [ %i.al, %bb.g ], [ %i.ap, %bb.i ], [ %i.as, %bb.j ] ; 10 uses
   store i64 %2, ptr %.0, align 8, !tbaa !34
   %i.cb = getelementptr inbounds nuw i8, ptr %.0, i64 16
   store i32 %3, ptr %i.cb, align 8, !tbaa !35
   %i.cc = getelementptr inbounds nuw i8, ptr %.0, i64 8
-  store i32 %4, ptr %i.cc, align 8, !tbaa !32
-  %6 = getelementptr inbounds nuw i8, ptr %.0, i64 12
-  store i32 %5, ptr %6, align 4, !tbaa !33
+  %6 = zext i32 %4 to i64
+  %7 = zext i32 %5 to i64
+  %8 = shl nuw i64 %7, 32
+  %9 = or disjoint i64 %8, %6
+  store i64 %9, ptr %i.cc, align 8
   %i.cd = icmp eq ptr %1, null
   br i1 %i.cd, label %bb.o, label %.lr.ph.i47.preheader
 
