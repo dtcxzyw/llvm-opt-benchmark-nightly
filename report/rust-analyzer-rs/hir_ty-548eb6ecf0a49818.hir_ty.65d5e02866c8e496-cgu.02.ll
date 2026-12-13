@@ -204,10 +204,10 @@ bb.s:                                             ; preds = %bb.r
 .cont324:                                         ; preds = %.invoke323
   unreachable
 
-.invoke:                                          ; preds = %.noexc69, %6, %bb.s, %bb.q
-  %3 = phi ptr [ @679, %bb.q ], [ @679, %bb.s ], [ @161, %6 ], [ @161, %.noexc69 ]
-  %4 = phi ptr [ inttoptr (i64 167 to ptr), %bb.q ], [ inttoptr (i64 167 to ptr), %bb.s ], [ inttoptr (i64 121 to ptr), %6 ], [ inttoptr (i64 121 to ptr), %.noexc69 ]
-  %5 = phi ptr [ @221, %bb.q ], [ @221, %bb.s ], [ @162, %6 ], [ @162, %.noexc69 ]
+.invoke:                                          ; preds = %.noexc69, %bb.s, %bb.q
+  %3 = phi ptr [ @679, %bb.q ], [ @679, %bb.s ], [ @161, %.noexc69 ]
+  %4 = phi ptr [ inttoptr (i64 167 to ptr), %bb.q ], [ inttoptr (i64 167 to ptr), %bb.s ], [ inttoptr (i64 121 to ptr), %.noexc69 ]
+  %5 = phi ptr [ @221, %bb.q ], [ @221, %bb.s ], [ @162, %.noexc69 ]
   invoke void @_RNvNtCshzWfHUSfYae_4core9panicking9panic_fmt(ptr noundef nonnull %3, ptr noundef nonnull %4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %5) #47
           to label %.cont unwind label %bb.b, !noalias !13733, !inline_history !13515
 
@@ -610,22 +610,17 @@ bb.df:                                            ; preds = %bb.cx
           to label %.noexc69 unwind label %bb.b, !noalias !13713, !inline_history !13505
 
 .noexc69:                                         ; preds = %bb.df
-  %i.ty = load i32, ptr %i.by, align 4, !range !181, !noalias !13713, !noundef !139 ; 2 uses
-  %.not40.i = icmp eq i32 %i.ty, -1
-  br i1 %.not40.i, label %.invoke, label %6, !prof !144
-
-6:                                                ; preds = %.noexc69
-  %narrow257 = call i32 @llvm.usub.sat.i32(i32 %i.ty, i32 2)
-  switch i32 %narrow257, label %.invoke [
-    i32 2, label %bb.dh
-    i32 6, label %bb.dg
+  %i.ty = load i32, ptr %i.by, align 4, !range !181, !noalias !13713, !noundef !139
+  switch i32 %i.ty, label %.invoke [
+    i32 8, label %bb.dg
+    i32 4, label %bb.dh
   ], !prof !13782
 
-bb.dg:                                            ; preds = %6
+bb.dg:                                            ; preds = %.noexc69
   br label %bb.dh
 
-bb.dh:                                            ; preds = %6, %bb.dg
-  %storemerge.i = phi i32 [ 1, %bb.dg ], [ 0, %6 ]
+bb.dh:                                            ; preds = %.noexc69, %bb.dg
+  %storemerge.i = phi i32 [ 1, %bb.dg ], [ 0, %.noexc69 ]
   %i.tz = getelementptr inbounds nuw i8, ptr %i.by, i64 4
   %i.ua = getelementptr inbounds nuw i8, ptr %i.bz, i64 4
   %i.ub = load <2 x i32>, ptr %i.tz, align 4, !noalias !13713
@@ -1027,9 +1022,6 @@ declare i64 @llvm.usub.sat.i64(i64, i64) #43
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #44
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.usub.sat.i32(i32, i32) #43
 
 attributes #0 = { alwaysinline mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
@@ -1433,7 +1425,7 @@ begin_hunk_3_@llvm.usub.sat.i32/@llvm.experimental.noalias.scope.decl
 !13779 = !{!13606, !13607, !13503, !13504}
 !13780 = !{!13609, !13503, !13504}
 !13781 = !{!13504}
-!13782 = !{!"branch_weights", i32 1, i32 2000, i32 2000}
+!13782 = !{!"branch_weights", i32 6001, i32 4000000, i32 4000000}
 !13783 = !{!13613, !13611, !13503, !13504}
 !13784 = !{!13615, !13613, !13611, !13503, !13504}
 !13785 = !{!13611, !13503, !13504}

@@ -204,12 +204,11 @@ bb.a:
   %i.c = alloca [72 x i8], align 8                ; 2 uses
   %i.d = alloca [32 x i8], align 8                ; 2 uses
   %i.e = load i64, ptr %1, align 16, !range !106, !noundef !68
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.e, i64 -9223372036854775744)
-  switch i64 %2, label %bb.b [
-    i64 1, label %bb.f
-    i64 2, label %bb.g
-    i64 3, label %bb.h
-    i64 14, label %bb.i
+  switch i64 %i.e, label %bb.b [
+    i64 -9223372036854775743, label %bb.f
+    i64 -9223372036854775742, label %bb.g
+    i64 -9223372036854775741, label %bb.h
+    i64 -9223372036854775730, label %bb.i
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -267,12 +266,11 @@ bb.i:                                             ; preds = %bb.a
 
 bb.j:                                             ; preds = %bb.h, %bb.g, %bb.f, %bb.i
   %i.p = load i64, ptr %1, align 16, !range !106, !noundef !68
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.p, i64 -9223372036854775744)
-  switch i64 %3, label %bb.k [
-    i64 1, label %bb.l
-    i64 2, label %bb.l
-    i64 3, label %bb.l
-    i64 14, label %bb.l
+  switch i64 %i.p, label %bb.k [
+    i64 -9223372036854775743, label %bb.l
+    i64 -9223372036854775742, label %bb.l
+    i64 -9223372036854775741, label %bb.l
+    i64 -9223372036854775730, label %bb.l
   ]
 
 bb.k:                                             ; preds = %bb.j
@@ -300,12 +298,11 @@ bb.n:                                             ; preds = %bb.f, %bb.g, %bb.h
   %i.s = landingpad { ptr, i32 }
           cleanup                                 ; 5 uses
   %i.t = load i64, ptr %1, align 16, !range !106, !noundef !68
-  %4 = call i64 @llvm.usub.sat.i64(i64 %i.t, i64 -9223372036854775744)
-  switch i64 %4, label %bb.o [
-    i64 1, label %.body
-    i64 2, label %.body
-    i64 3, label %.body
-    i64 14, label %.body
+  switch i64 %i.t, label %bb.o [
+    i64 -9223372036854775743, label %.body
+    i64 -9223372036854775742, label %.body
+    i64 -9223372036854775741, label %.body
+    i64 -9223372036854775730, label %.body
   ]
 
 bb.o:                                             ; preds = %bb.n

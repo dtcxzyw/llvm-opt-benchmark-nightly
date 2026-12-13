@@ -205,24 +205,26 @@ bb.r:                                             ; preds = %bb.q
   ]
 
 bb.s:                                             ; preds = %bb.r
-  %i.dw = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.dw, i64 1)
-  switch i64 %3, label %bb.t [
-    i64 14, label %bb.u
-    i64 16, label %bb.v
+  %i.dw = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
+  switch i64 %i.dw, label %3 [
+    i64 15, label %bb.u
+    i64 17, label %bb.v
   ]
 
-bb.t:                                             ; preds = %bb.r, %bb.ws, %bb.wr, %bb.wq, %bb.wp, %bb.wo, %bb.wn, %bb.wm, %bb.wl, %bb.wk, %bb.wj, %bb.wi, %bb.wh, %bb.wg, %bb.wf, %bb.we, %bb.wd, %bb.wc, %bb.wb, %bb.wa, %bb.vz, %bb.vy, %bb.vx, %bb.vv, %bb.vu, %bb.vt, %bb.vs, %bb.vq, %bb.vp, %bb.vo, %bb.vn, %bb.vm, %bb.vl, %bb.vk, %bb.vj, %bb.vi, %bb.vh, %bb.vg, %bb.vf, %bb.ve, %bb.vd, %bb.vc, %bb.vb, %bb.va, %bb.uy, %bb.ux, %bb.uw, %bb.uv, %bb.uu, %bb.ut, %bb.us, %bb.ur, %bb.uq, %bb.up, %bb.uo, %bb.un, %bb.um, %bb.ul, %bb.uk, %bb.uj, %bb.ui, %bb.uh, %bb.ug, %bb.uf, %bb.ue, %bb.uc, %bb.ub, %bb.ua, %bb.tz, %bb.ty, %bb.tx, %bb.tw, %bb.tv, %bb.tu, %bb.tt, %bb.ts, %bb.tr, %bb.tq, %bb.tp, %bb.to, %bb.tn, %bb.tl, %bb.tk, %bb.tj, %bb.ti, %bb.th, %bb.tg, %bb.tf, %bb.td, %bb.tc, %bb.tb, %bb.ta, %bb.sz, %bb.sy, %bb.sx, %bb.sw, %bb.sv, %bb.su, %bb.st, %bb.ss, %bb.sr, %bb.sq, %bb.sp, %bb.sl, %bb.sk, %bb.sj, %bb.si, %bb.sh, %bb.sg, %bb.sf, %bb.se, %bb.sd, %bb.sc, %bb.sb, %bb.sa, %bb.rz, %bb.ry, %bb.rx, %bb.rw, %bb.rv, %bb.ru, %bb.rs, %bb.rr, %bb.rq, %bb.rp, %bb.ro, %bb.rn, %bb.rm, %bb.rl, %bb.rk, %bb.rj, %bb.ri, %bb.rh, %bb.rg, %bb.re, %bb.rd, %bb.rc, %bb.rb, %bb.ra, %bb.qz, %bb.qy, %bb.qx, %bb.qw, %bb.qv, %bb.qu, %bb.qt, %bb.qs, %bb.qq, %bb.qp, %bb.qo, %bb.qn, %bb.qm, %bb.ql, %bb.qk, %bb.qj, %bb.qi, %bb.qh, %bb.qg, %bb.qf, %bb.qe, %bb.qc, %bb.qb, %bb.qa, %bb.pz, %bb.py, %bb.px, %bb.pw, %bb.pv, %bb.pu, %bb.pt, %bb.ps, %bb.pr, %bb.pq, %bb.pp, %bb.po, %bb.pn, %bb.pm, %bb.pl, %bb.pj, %bb.pi, %bb.ph, %bb.pg, %bb.pf, %bb.pe, %bb.pd, %bb.pc, %bb.pb, %bb.pa, %bb.oz, %bb.oy, %bb.ox, %bb.ow, %bb.ov, %bb.ou, %bb.ot, %bb.os, %bb.oq, %bb.op, %bb.oo, %bb.on, %bb.om, %bb.ol, %bb.ok, %bb.oj, %bb.oi, %bb.oh, %bb.og, %bb.of, %bb.oe, %bb.od, %bb.oc, %bb.ob, %bb.oa, %bb.ny, %bb.nx, %bb.nw, %bb.nv, %bb.nu, %bb.nt, %bb.ns, %bb.nr, %bb.nq, %bb.np, %bb.no, %bb.nn, %bb.nm, %bb.nl, %bb.nk, %bb.nj, %bb.ni, %bb.nd, %bb.nc, %bb.nb, %bb.na, %bb.mz, %bb.my, %bb.mx, %bb.mw, %bb.mv, %bb.mu, %bb.mt, %bb.ms, %bb.mr, %bb.mq, %bb.mp, %bb.mo, %bb.mn, %bb.mj, %bb.mi, %bb.mh, %bb.mg, %bb.mf, %bb.me, %bb.md, %bb.mc, %bb.mb, %bb.ma, %bb.lz, %bb.ly, %bb.lx, %bb.lw, %bb.lv, %bb.lu, %bb.lt, %bb.ls, %bb.lr, %bb.lq, %bb.lp, %bb.lo, %bb.lm, %bb.ll, %bb.lk, %bb.lj, %bb.li, %bb.lh, %bb.lf, %bb.le, %bb.ld, %bb.lc, %bb.lb, %bb.la, %bb.kw, %bb.kv, %bb.ku, %bb.kt, %bb.ks, %bb.kr, %bb.kn, %bb.km, %bb.kl, %bb.kk, %bb.kj, %bb.ki, %bb.kg, %bb.kf, %bb.ke, %bb.kd, %bb.kc, %bb.kb, %bb.ka, %bb.jz, %bb.jy, %bb.jx, %bb.jw, %bb.jv, %bb.jt, %bb.js, %bb.jr, %bb.jq, %bb.jp, %bb.jo, %bb.jn, %bb.jl, %bb.jk, %bb.jj, %bb.ji, %bb.jh, %bb.jg, %bb.jf, %bb.je, %bb.jd, %bb.iz, %bb.iy, %bb.ix, %bb.iw, %bb.iv, %bb.iu, %bb.it, %bb.is, %bb.io, %bb.in, %bb.im, %bb.il, %bb.ik, %bb.ij, %bb.ii, %bb.ih, %bb.if, %bb.ie, %bb.id, %bb.ic, %bb.ib, %bb.ia, %bb.hz, %bb.hy, %bb.hx, %bb.hw, %bb.hv, %bb.hu, %bb.ht, %bb.hr, %bb.hq, %bb.hp, %bb.ho, %bb.hn, %bb.hm, %bb.hl, %bb.hk, %bb.hj, %bb.hi, %bb.hh, %bb.hg, %bb.he, %bb.hd, %bb.hc, %bb.hb, %bb.ha, %bb.gz, %bb.gy, %bb.gx, %bb.gw, %bb.gv, %bb.gu, %bb.gt, %bb.gs, %bb.gr, %bb.gq, %bb.go, %bb.gn, %bb.gm, %bb.gl, %bb.gk, %bb.gj, %bb.gi, %bb.gh, %bb.gg, %bb.gd, %bb.gc, %bb.gb, %bb.ga, %bb.fz, %bb.fy, %bb.fx, %bb.fw, %bb.fv, %bb.ft, %bb.fs, %bb.fr, %bb.fq, %bb.fp, %bb.fo, %bb.fn, %bb.fm, %bb.fl, %bb.fk, %bb.fj, %bb.fi, %bb.fh, %bb.ff, %bb.fe, %bb.fd, %bb.fc, %bb.fb, %bb.fa, %bb.ez, %bb.ey, %bb.ex, %bb.ew, %bb.ev, %bb.eu, %bb.es, %bb.er, %bb.eq, %bb.ep, %bb.eo, %bb.en, %bb.el, %bb.ek, %bb.ej, %bb.ei, %bb.eh, %bb.ef, %bb.ee, %bb.ed, %bb.ec, %bb.eb, %bb.ea, %bb.dz, %bb.dx, %bb.dw, %bb.dv, %bb.du, %bb.dt, %bb.ds, %bb.dq, %bb.dp, %bb.do, %bb.dn, %bb.dm, %bb.dl, %bb.dk, %bb.dj, %bb.di, %bb.dh, %bb.dd, %bb.dc, %bb.db, %bb.da, %bb.cz, %bb.cy, %bb.cu, %bb.ct, %bb.cs, %bb.cr, %bb.cq, %bb.cp, %bb.co, %bb.cn, %bb.cl, %bb.ck, %bb.cj, %bb.ci, %bb.ch, %bb.cg, %bb.cf, %bb.cb, %bb.ca, %bb.bz, %bb.by, %bb.bx, %bb.bw, %bb.bv, %bb.bu, %bb.bt, %bb.bs, %bb.br, %bb.bq, %bb.bo, %bb.bn, %bb.bm, %bb.bl, %bb.bh, %bb.bg, %bb.bf, %bb.be, %bb.bc, %bb.bb, %bb.ba, %bb.az, %bb.ay, %bb.ax, %bb.aw, %bb.av, %bb.at, %bb.as, %bb.ar, %bb.an, %bb.am, %bb.ai, %bb.ah, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.s
-  %i.dx = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
-  %4 = call i64 @llvm.usub.sat.i64(i64 %i.dx, i64 1)
+bb.t:                                             ; preds = %bb.w, %bb.x, %bb.y, %bb.z, %bb.aa, %bb.ah, %bb.ai, %bb.am, %bb.an, %bb.ar, %bb.as, %bb.at, %bb.az, %bb.ba, %bb.bb, %bb.bc, %bb.be, %bb.bf, %bb.bg, %bb.bh, %bb.bl, %bb.bm, %bb.bn, %bb.bo, %bb.bv, %bb.bw, %bb.bx, %bb.by, %bb.bz, %bb.ca, %bb.cb, %bb.cf, %bb.cg, %bb.ch, %bb.ci, %bb.cj, %bb.ck, %bb.cl, %bb.cn, %bb.co, %bb.cp, %bb.cq, %bb.cr, %bb.cs, %bb.ct, %bb.cu, %bb.cy, %bb.cz, %bb.da, %bb.db, %bb.dc, %bb.dd, %bb.dh, %bb.di, %bb.dj, %bb.dk, %bb.dl, %bb.dm, %bb.dn, %bb.do, %bb.dp, %bb.dq, %bb.ds, %bb.dt, %bb.du, %bb.dv, %bb.dw, %bb.dx, %bb.dz, %bb.ea, %bb.eb, %bb.ec, %bb.ed, %bb.ee, %bb.ef, %bb.eh, %bb.ei, %bb.ej, %bb.ek, %bb.el, %bb.en, %bb.eo, %bb.ep, %bb.eq, %bb.er, %bb.es, %bb.ew, %bb.ex, %bb.ey, %bb.ez, %bb.fa, %bb.fb, %bb.fc, %bb.fd, %bb.fe, %bb.ff, %bb.fl, %bb.fm, %bb.fn, %bb.fo, %bb.fp, %bb.fq, %bb.fr, %bb.fs, %bb.ft, %bb.fv, %bb.fw, %bb.fx, %bb.fy, %bb.fz, %bb.ga, %bb.gb, %bb.gc, %bb.gd, %bb.gg, %bb.gh, %bb.gi, %bb.gj, %bb.gk, %bb.gl, %bb.gm, %bb.gn, %bb.go, %bb.gt, %bb.gu, %bb.gv, %bb.gw, %bb.gx, %bb.gy, %bb.gz, %bb.ha, %bb.hb, %bb.hc, %bb.hd, %bb.he, %bb.hg, %bb.hh, %bb.hi, %bb.hj, %bb.hk, %bb.hl, %bb.hm, %bb.hn, %bb.ho, %bb.hp, %bb.hq, %bb.hr, %bb.hy, %bb.hz, %bb.ia, %bb.ib, %bb.ic, %bb.id, %bb.ie, %bb.if, %bb.ih, %bb.ii, %bb.ij, %bb.ik, %bb.il, %bb.im, %bb.in, %bb.io, %bb.is, %bb.it, %bb.iu, %bb.iv, %bb.iw, %bb.ix, %bb.iy, %bb.iz, %bb.jd, %bb.je, %bb.jf, %bb.jg, %bb.jh, %bb.ji, %bb.jj, %bb.jk, %bb.jl, %bb.jn, %bb.jo, %bb.jp, %bb.jq, %bb.jr, %bb.js, %bb.jt, %bb.kb, %bb.kc, %bb.kd, %bb.ke, %bb.kf, %bb.kg, %bb.ki, %bb.kj, %bb.kk, %bb.kl, %bb.km, %bb.kn, %bb.kr, %bb.ks, %bb.kt, %bb.ku, %bb.kv, %bb.kw, %bb.la, %bb.lb, %bb.lc, %bb.ld, %bb.le, %bb.lf, %bb.lh, %bb.li, %bb.lj, %bb.lk, %bb.ll, %bb.lm, %bb.lt, %bb.lu, %bb.lv, %bb.lw, %bb.lx, %bb.ly, %bb.lz, %bb.ma, %bb.mb, %bb.mc, %bb.md, %bb.me, %bb.mf, %bb.mg, %bb.mh, %bb.mi, %bb.mj, %bb.mn, %bb.mo, %bb.mp, %bb.mq, %bb.mr, %bb.ms, %bb.mt, %bb.mu, %bb.mv, %bb.mw, %bb.mx, %bb.my, %bb.mz, %bb.na, %bb.nb, %bb.nc, %bb.nd, %bb.ni, %bb.nj, %bb.nk, %bb.nl, %bb.nm, %bb.nn, %bb.no, %bb.np, %bb.nq, %bb.nr, %bb.ns, %bb.nt, %bb.nu, %bb.nv, %bb.nw, %bb.nx, %bb.ny, %bb.oa, %bb.ob, %bb.oc, %bb.od, %bb.oe, %bb.of, %bb.og, %bb.oh, %bb.oi, %bb.oj, %bb.ok, %bb.ol, %bb.om, %bb.on, %bb.oo, %bb.op, %bb.oq, %bb.ou, %bb.ov, %bb.ow, %bb.ox, %bb.oy, %bb.oz, %bb.pa, %bb.pb, %bb.pc, %bb.pd, %bb.pe, %bb.pf, %bb.pg, %bb.ph, %bb.pi, %bb.pj, %bb.pq, %bb.pr, %bb.ps, %bb.pt, %bb.pu, %bb.pv, %bb.pw, %bb.px, %bb.py, %bb.pz, %bb.qa, %bb.qb, %bb.qc, %bb.qe, %bb.qf, %bb.qg, %bb.qh, %bb.qi, %bb.qj, %bb.qk, %bb.ql, %bb.qm, %bb.qn, %bb.qo, %bb.qp, %bb.qq, %bb.qs, %bb.qt, %bb.qu, %bb.qv, %bb.qw, %bb.qx, %bb.qy, %bb.qz, %bb.ra, %bb.rb, %bb.rc, %bb.rd, %bb.re, %bb.rg, %bb.rh, %bb.ri, %bb.rj, %bb.rk, %bb.rl, %bb.rm, %bb.rn, %bb.ro, %bb.rp, %bb.rq, %bb.rr, %bb.rs, %bb.rx, %bb.ry, %bb.rz, %bb.sa, %bb.sb, %bb.sc, %bb.sd, %bb.se, %bb.sf, %bb.sg, %bb.sh, %bb.si, %bb.sj, %bb.sk, %bb.sl, %bb.sp, %bb.sq, %bb.sr, %bb.ss, %bb.st, %bb.su, %bb.sv, %bb.sw, %bb.sx, %bb.sy, %bb.sz, %bb.ta, %bb.tb, %bb.tc, %bb.td, %bb.th, %bb.ti, %bb.tj, %bb.tk, %bb.tl, %bb.tp, %bb.tq, %bb.tr, %bb.ts, %bb.tt, %bb.tu, %bb.tv, %bb.tw, %bb.tx, %bb.ty, %bb.tz, %bb.ua, %bb.ub, %bb.uc, %bb.ug, %bb.uh, %bb.ui, %bb.uj, %bb.uk, %bb.ul, %bb.um, %bb.un, %bb.uo, %bb.up, %bb.uq, %bb.ur, %bb.us, %bb.ut, %bb.uu, %bb.uv, %bb.uw, %bb.ux, %bb.uy, %bb.va, %bb.vb, %bb.vc, %bb.vd, %bb.ve, %bb.vf, %bb.vg, %bb.vh, %bb.vi, %bb.vj, %bb.vk, %bb.vl, %bb.vm, %bb.vn, %bb.vo, %bb.vp, %bb.vq, %bb.vu, %bb.vv, %bb.vz, %bb.wa, %bb.wb, %bb.wc, %bb.wd, %bb.we, %bb.wf, %bb.wg, %bb.wh, %bb.wi, %bb.wj, %bb.wk, %bb.wl, %bb.wm, %bb.wn, %bb.wo, %bb.wp, %bb.wq, %bb.wr, %bb.ws, %bb.r
+  %i.dx = load i64, ptr %i.ak, align 8
+  br label %3
+
+3:                                                ; preds = %bb.t, %bb.vx, %bb.vs, %bb.ue, %bb.tn, %bb.tf, %bb.ru, %bb.pl, %bb.os, %bb.lo, %bb.jv, %bb.ht, %bb.gq, %bb.fh, %bb.eu, %bb.bu, %bb.bt, %bb.bs, %bb.br, %bb.bq, %bb.av, %bb.s
+  %4 = phi i64 [ %i.dx, %bb.t ], [ %i.xn, %bb.ht ], [ %i.biz, %bb.vx ], [ %i.hu, %bb.bt ], [ %i.bio, %bb.vs ], [ %i.agv, %bb.lo ], [ %i.bef, %bb.ue ], [ %i.hu, %bb.bs ], [ %i.bck, %bb.tn ], [ %i.uo, %bb.gq ], [ %i.bbq, %bb.tf ], [ %i.hu, %bb.br ], [ %i.hu, %bb.bq ], [ %i.axv, %bb.ru ], [ %i.dw, %bb.s ], [ %i.acs, %bb.jv ], [ %i.rb, %bb.fh ], [ %i.hu, %bb.bu ], [ %i.arj, %bb.pl ], [ %i.fz, %bb.av ], [ %i.api, %bb.os ], [ %i.pt, %bb.eu ]
   switch i64 %4, label %bb.ww [
-    i64 1, label %bb.wx
-    i64 13, label %bb.wx
+    i64 2, label %bb.wx
+    i64 14, label %bb.wx
   ]
 
 bb.u:                                             ; preds = %bb.s
   %i.dy = load i8, ptr %i.du, align 1, !noundef !5
-  switch i8 %i.dy, label %bb.t [
+  switch i8 %i.dy, label %bb.ww [
     i8 116, label %bb.w
     i8 110, label %bb.x
     i8 118, label %bb.y
@@ -231,7 +233,7 @@ bb.u:                                             ; preds = %bb.s
 bb.v:                                             ; preds = %bb.s
   %i.dz = load i8, ptr %i.du, align 1, !noundef !5
   %i.ea = icmp eq i8 %i.dz, 110
-  br i1 %i.ea, label %bb.ar, label %bb.t
+  br i1 %i.ea, label %bb.ar, label %bb.ww
 
 bb.w:                                             ; preds = %bb.u
   %i.eb = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -432,28 +434,27 @@ bb.au:                                            ; preds = %bb.at
   br label %bb.af
 
 bb.av:                                            ; preds = %bb.r
-  %i.fz = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
-  %5 = call i64 @llvm.usub.sat.i64(i64 %i.fz, i64 1)
-  switch i64 %5, label %bb.t [
-    i64 12, label %bb.aw
-    i64 14, label %bb.ax
-    i64 16, label %bb.ay
+  %i.fz = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
+  switch i64 %i.fz, label %3 [
+    i64 13, label %bb.aw
+    i64 15, label %bb.ax
+    i64 17, label %bb.ay
   ]
 
 bb.aw:                                            ; preds = %bb.av
   %i.ga = load i8, ptr %i.du, align 1, !noundef !5
   %i.gb = icmp eq i8 %i.ga, 116
-  br i1 %i.gb, label %bb.az, label %bb.t
+  br i1 %i.gb, label %bb.az, label %bb.ww
 
 bb.ax:                                            ; preds = %bb.av
   %i.gc = load i8, ptr %i.du, align 1, !noundef !5
   %i.gd = icmp eq i8 %i.gc, 111
-  br i1 %i.gd, label %bb.be, label %bb.t
+  br i1 %i.gd, label %bb.be, label %bb.ww
 
 bb.ay:                                            ; preds = %bb.av
   %i.ge = load i8, ptr %i.du, align 1, !noundef !5
   %i.gf = icmp eq i8 %i.ge, 102
-  br i1 %i.gf, label %bb.bl, label %bb.t
+  br i1 %i.gf, label %bb.bl, label %bb.ww
 
 bb.az:                                            ; preds = %bb.aw
   %i.gg = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -561,9 +562,9 @@ bb.bp:                                            ; preds = %bb.bo
   br label %bb.af
 
 bb.bq:                                            ; preds = %bb.r
-  %i.hu = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
+  %i.hu = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 6 uses
   %i.hv = call i64 @llvm.usub.sat.i64(i64 %i.hu, i64 1)
-  switch i64 %i.hv, label %bb.t [
+  switch i64 %i.hv, label %3 [
     i64 0, label %bb.br
     i64 13, label %bb.bs
     i64 14, label %bb.bt
@@ -573,23 +574,23 @@ bb.bq:                                            ; preds = %bb.r
 bb.br:                                            ; preds = %bb.bq
   %i.hw = load i8, ptr %i.du, align 1, !noundef !5
   %i.hx = icmp eq i8 %i.hw, 99
-  br i1 %i.hx, label %bb.bv, label %bb.t
+  br i1 %i.hx, label %bb.bv, label %3
 
 bb.bs:                                            ; preds = %bb.bq
   %i.hy = load i8, ptr %i.du, align 1, !noundef !5
   %i.hz = icmp eq i8 %i.hy, 116
-  br i1 %i.hz, label %bb.cf, label %bb.t
+  br i1 %i.hz, label %bb.cf, label %3
 
 bb.bt:                                            ; preds = %bb.bq
   %i.ia = load i8, ptr %i.du, align 1, !noundef !5
-  switch i8 %i.ia, label %bb.t [
+  switch i8 %i.ia, label %3 [
     i8 99, label %bb.cn
     i8 115, label %bb.co
   ]
 
 bb.bu:                                            ; preds = %bb.bq
   %i.ib = load i8, ptr %i.du, align 1, !noundef !5
-  switch i8 %i.ib, label %bb.t [
+  switch i8 %i.ib, label %3 [
     i8 120, label %bb.dh
     i8 108, label %bb.di
     i8 97, label %bb.dj
@@ -992,14 +993,14 @@ bb.et:                                            ; preds = %bb.es
   br label %bb.af
 
 bb.eu:                                            ; preds = %bb.r
-  %i.pt = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
+  %i.pt = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
   %i.pu = icmp eq i64 %i.pt, 3
-  br i1 %i.pu, label %bb.ev, label %bb.t
+  br i1 %i.pu, label %bb.ev, label %3
 
 bb.ev:                                            ; preds = %bb.eu
   %i.pv = load i8, ptr %i.du, align 1, !noundef !5
   %i.pw = icmp eq i8 %i.pv, 99
-  br i1 %i.pw, label %bb.ew, label %bb.t
+  br i1 %i.pw, label %bb.ew, label %bb.ww
 
 bb.ew:                                            ; preds = %bb.ev
   %i.px = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -1070,28 +1071,27 @@ bb.fg:                                            ; preds = %bb.ff
   br label %bb.af
 
 bb.fh:                                            ; preds = %bb.r
-  %i.rb = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
-  %6 = call i64 @llvm.usub.sat.i64(i64 %i.rb, i64 1)
-  switch i64 %6, label %bb.t [
-    i64 7, label %bb.fi
-    i64 17, label %bb.fj
-    i64 18, label %bb.fk
+  %i.rb = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
+  switch i64 %i.rb, label %3 [
+    i64 8, label %bb.fi
+    i64 18, label %bb.fj
+    i64 19, label %bb.fk
   ]
 
 bb.fi:                                            ; preds = %bb.fh
   %i.rc = load i8, ptr %i.du, align 1, !noundef !5
   %i.rd = icmp eq i8 %i.rc, 119
-  br i1 %i.rd, label %bb.fl, label %bb.t
+  br i1 %i.rd, label %bb.fl, label %bb.ww
 
 bb.fj:                                            ; preds = %bb.fh
   %i.re = load i8, ptr %i.du, align 1, !noundef !5
   %i.rf = icmp eq i8 %i.re, 99
-  br i1 %i.rf, label %bb.fv, label %bb.t
+  br i1 %i.rf, label %bb.fv, label %bb.ww
 
 bb.fk:                                            ; preds = %bb.fh
   %i.rg = load i8, ptr %i.du, align 1, !noundef !5
   %i.rh = icmp eq i8 %i.rg, 100
-  br i1 %i.rh, label %bb.gg, label %bb.t
+  br i1 %i.rh, label %bb.gg, label %bb.ww
 
 bb.fl:                                            ; preds = %bb.fi
   %i.ri = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -1277,22 +1277,21 @@ bb.gp:                                            ; preds = %bb.go
   br label %bb.af
 
 bb.gq:                                            ; preds = %bb.r
-  %i.uo = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
-  %7 = call i64 @llvm.usub.sat.i64(i64 %i.uo, i64 1)
-  switch i64 %7, label %bb.t [
-    i64 7, label %bb.gr
-    i64 18, label %bb.gs
+  %i.uo = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
+  switch i64 %i.uo, label %3 [
+    i64 8, label %bb.gr
+    i64 19, label %bb.gs
   ]
 
 bb.gr:                                            ; preds = %bb.gq
   %i.up = load i8, ptr %i.du, align 1, !noundef !5
   %i.uq = icmp eq i8 %i.up, 119
-  br i1 %i.uq, label %bb.gt, label %bb.t
+  br i1 %i.uq, label %bb.gt, label %bb.ww
 
 bb.gs:                                            ; preds = %bb.gq
   %i.ur = load i8, ptr %i.du, align 1, !noundef !5
   %i.us = icmp eq i8 %i.ur, 100
-  br i1 %i.us, label %bb.hg, label %bb.t
+  br i1 %i.us, label %bb.hg, label %bb.ww
 
 bb.gt:                                            ; preds = %bb.gr
   %i.ut = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -1448,33 +1447,32 @@ bb.hs:                                            ; preds = %bb.hr
   br label %bb.af
 
 bb.ht:                                            ; preds = %bb.r
-  %i.xn = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
-  %8 = call i64 @llvm.usub.sat.i64(i64 %i.xn, i64 1)
-  switch i64 %8, label %bb.t [
-    i64 5, label %bb.hu
-    i64 11, label %bb.hv
-    i64 14, label %bb.hw
-    i64 16, label %bb.hx
+  %i.xn = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
+  switch i64 %i.xn, label %3 [
+    i64 6, label %bb.hu
+    i64 12, label %bb.hv
+    i64 15, label %bb.hw
+    i64 17, label %bb.hx
   ]
 
 bb.hu:                                            ; preds = %bb.ht
   %i.xo = load i8, ptr %i.du, align 1, !noundef !5
   %i.xp = icmp eq i8 %i.xo, 108
-  br i1 %i.xp, label %bb.hy, label %bb.t
+  br i1 %i.xp, label %bb.hy, label %bb.ww
 
 bb.hv:                                            ; preds = %bb.ht
   %i.xq = load i8, ptr %i.du, align 1, !noundef !5
   %i.xr = icmp eq i8 %i.xq, 109
-  br i1 %i.xr, label %bb.ih, label %bb.t
+  br i1 %i.xr, label %bb.ih, label %bb.ww
 
 bb.hw:                                            ; preds = %bb.ht
   %i.xs = load i8, ptr %i.du, align 1, !noundef !5
   %i.xt = icmp eq i8 %i.xs, 119
-  br i1 %i.xt, label %bb.is, label %bb.t
+  br i1 %i.xt, label %bb.is, label %bb.ww
 
 bb.hx:                                            ; preds = %bb.ht
   %i.xu = load i8, ptr %i.du, align 1, !noundef !5
-  switch i8 %i.xu, label %bb.t [
+  switch i8 %i.xu, label %bb.ww [
     i8 117, label %bb.jd
     i8 108, label %bb.je
   ]
@@ -1769,40 +1767,39 @@ bb.ju:                                            ; preds = %bb.jt
   br label %bb.af
 
 bb.jv:                                            ; preds = %bb.r
-  %i.acs = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
-  %9 = call i64 @llvm.usub.sat.i64(i64 %i.acs, i64 1)
-  switch i64 %9, label %bb.t [
-    i64 4, label %bb.jw
-    i64 8, label %bb.jx
-    i64 14, label %bb.jy
-    i64 16, label %bb.jz
-    i64 17, label %bb.ka
+  %i.acs = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
+  switch i64 %i.acs, label %3 [
+    i64 5, label %bb.jw
+    i64 9, label %bb.jx
+    i64 15, label %bb.jy
+    i64 17, label %bb.jz
+    i64 18, label %bb.ka
   ]
 
 bb.jw:                                            ; preds = %bb.jv
   %i.act = load i8, ptr %i.du, align 1, !noundef !5
   %i.acu = icmp eq i8 %i.act, 107
-  br i1 %i.acu, label %bb.kb, label %bb.t
+  br i1 %i.acu, label %bb.kb, label %bb.ww
 
 bb.jx:                                            ; preds = %bb.jv
   %i.acv = load i8, ptr %i.du, align 1, !noundef !5
   %i.acw = icmp eq i8 %i.acv, 112
-  br i1 %i.acw, label %bb.ki, label %bb.t
+  br i1 %i.acw, label %bb.ki, label %bb.ww
 
 bb.jy:                                            ; preds = %bb.jv
   %i.acx = load i8, ptr %i.du, align 1, !noundef !5
   %i.acy = icmp eq i8 %i.acx, 99
-  br i1 %i.acy, label %bb.kr, label %bb.t
+  br i1 %i.acy, label %bb.kr, label %bb.ww
 
 bb.jz:                                            ; preds = %bb.jv
   %i.acz = load i8, ptr %i.du, align 1, !noundef !5
   %i.ada = icmp eq i8 %i.acz, 101
-  br i1 %i.ada, label %bb.la, label %bb.t
+  br i1 %i.ada, label %bb.la, label %bb.ww
 
 bb.ka:                                            ; preds = %bb.jv
   %i.adb = load i8, ptr %i.du, align 1, !noundef !5
   %i.adc = icmp eq i8 %i.adb, 118
-  br i1 %i.adc, label %bb.lh, label %bb.t
+  br i1 %i.adc, label %bb.lh, label %bb.ww
 
 bb.kb:                                            ; preds = %bb.jw
   %i.add = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -2033,34 +2030,33 @@ bb.ln:                                            ; preds = %bb.lm
   br label %bb.af
 
 bb.lo:                                            ; preds = %bb.r
-  %i.agv = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
-  %10 = call i64 @llvm.usub.sat.i64(i64 %i.agv, i64 1)
-  switch i64 %10, label %bb.t [
-    i64 14, label %bb.lp
-    i64 17, label %bb.lq
-    i64 18, label %bb.lr
-    i64 21, label %bb.ls
+  %i.agv = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
+  switch i64 %i.agv, label %3 [
+    i64 15, label %bb.lp
+    i64 18, label %bb.lq
+    i64 19, label %bb.lr
+    i64 22, label %bb.ls
   ]
 
 bb.lp:                                            ; preds = %bb.lo
   %i.agw = load i8, ptr %i.du, align 1, !noundef !5
   %i.agx = icmp eq i8 %i.agw, 114
-  br i1 %i.agx, label %bb.lt, label %bb.t
+  br i1 %i.agx, label %bb.lt, label %bb.ww
 
 bb.lq:                                            ; preds = %bb.lo
   %i.agy = load i8, ptr %i.du, align 1, !noundef !5
   %i.agz = icmp eq i8 %i.agy, 109
-  br i1 %i.agz, label %bb.mn, label %bb.t
+  br i1 %i.agz, label %bb.mn, label %bb.ww
 
 bb.lr:                                            ; preds = %bb.lo
   %i.aha = load i8, ptr %i.du, align 1, !noundef !5
   %i.ahb = icmp eq i8 %i.aha, 111
-  br i1 %i.ahb, label %bb.ni, label %bb.t
+  br i1 %i.ahb, label %bb.ni, label %bb.ww
 
 bb.ls:                                            ; preds = %bb.lo
   %i.ahc = load i8, ptr %i.du, align 1, !noundef !5
   %i.ahd = icmp eq i8 %i.ahc, 115
-  br i1 %i.ahd, label %bb.oa, label %bb.t
+  br i1 %i.ahd, label %bb.oa, label %bb.ww
 
 bb.lt:                                            ; preds = %bb.lp
   %i.ahe = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -2463,14 +2459,14 @@ bb.or:                                            ; preds = %bb.oq
   br label %bb.af
 
 bb.os:                                            ; preds = %bb.r
-  %i.api = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
+  %i.api = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
   %i.apj = icmp eq i64 %i.api, 17
-  br i1 %i.apj, label %bb.ot, label %bb.t
+  br i1 %i.apj, label %bb.ot, label %3
 
 bb.ot:                                            ; preds = %bb.os
   %i.apk = load i8, ptr %i.du, align 1, !noundef !5
   %i.apl = icmp eq i8 %i.apk, 115
-  br i1 %i.apl, label %bb.ou, label %bb.t
+  br i1 %i.apl, label %bb.ou, label %bb.ww
 
 bb.ou:                                            ; preds = %bb.ot
   %i.apm = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -2574,34 +2570,33 @@ bb.pk:                                            ; preds = %bb.pj
   br label %bb.af
 
 bb.pl:                                            ; preds = %bb.r
-  %i.arj = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
-  %11 = call i64 @llvm.usub.sat.i64(i64 %i.arj, i64 1)
-  switch i64 %11, label %bb.t [
-    i64 1, label %bb.pm
-    i64 9, label %bb.pn
-    i64 16, label %bb.po
-    i64 21, label %bb.pp
+  %i.arj = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
+  switch i64 %i.arj, label %3 [
+    i64 2, label %bb.pm
+    i64 10, label %bb.pn
+    i64 17, label %bb.po
+    i64 22, label %bb.pp
   ]
 
 bb.pm:                                            ; preds = %bb.pl
   %i.ark = load i8, ptr %i.du, align 1, !noundef !5
   %i.arl = icmp eq i8 %i.ark, 99
-  br i1 %i.arl, label %bb.pq, label %bb.t
+  br i1 %i.arl, label %bb.pq, label %bb.wx
 
 bb.pn:                                            ; preds = %bb.pl
   %i.arm = load i8, ptr %i.du, align 1, !noundef !5
   %i.arn = icmp eq i8 %i.arm, 100
-  br i1 %i.arn, label %bb.qe, label %bb.t
+  br i1 %i.arn, label %bb.qe, label %bb.ww
 
 bb.po:                                            ; preds = %bb.pl
   %i.aro = load i8, ptr %i.du, align 1, !noundef !5
   %i.arp = icmp eq i8 %i.aro, 119
-  br i1 %i.arp, label %bb.qs, label %bb.t
+  br i1 %i.arp, label %bb.qs, label %bb.ww
 
 bb.pp:                                            ; preds = %bb.pl
   %i.arq = load i8, ptr %i.du, align 1, !noundef !5
   %i.arr = icmp eq i8 %i.arq, 97
-  br i1 %i.arr, label %bb.rg, label %bb.t
+  br i1 %i.arr, label %bb.rg, label %bb.ww
 
 bb.pq:                                            ; preds = %bb.pm
   %i.ars = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -2939,22 +2934,21 @@ bb.rt:                                            ; preds = %bb.rs
   br label %bb.af
 
 bb.ru:                                            ; preds = %bb.r
-  %i.axv = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
-  %12 = call i64 @llvm.usub.sat.i64(i64 %i.axv, i64 1)
-  switch i64 %12, label %bb.t [
-    i64 14, label %bb.rv
-    i64 16, label %bb.rw
+  %i.axv = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
+  switch i64 %i.axv, label %3 [
+    i64 15, label %bb.rv
+    i64 17, label %bb.rw
   ]
 
 bb.rv:                                            ; preds = %bb.ru
   %i.axw = load i8, ptr %i.du, align 1, !noundef !5
   %i.axx = icmp eq i8 %i.axw, 108
-  br i1 %i.axx, label %bb.rx, label %bb.t
+  br i1 %i.axx, label %bb.rx, label %bb.ww
 
 bb.rw:                                            ; preds = %bb.ru
   %i.axy = load i8, ptr %i.du, align 1, !noundef !5
   %i.axz = icmp eq i8 %i.axy, 112
-  br i1 %i.axz, label %bb.sp, label %bb.t
+  br i1 %i.axz, label %bb.sp, label %bb.ww
 
 bb.rx:                                            ; preds = %bb.rv
   %i.aya = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -3161,14 +3155,14 @@ bb.te:                                            ; preds = %bb.td
   br label %bb.af
 
 bb.tf:                                            ; preds = %bb.r
-  %i.bbq = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
+  %i.bbq = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
   %i.bbr = icmp eq i64 %i.bbq, 4
-  br i1 %i.bbr, label %bb.tg, label %bb.t
+  br i1 %i.bbr, label %bb.tg, label %3
 
 bb.tg:                                            ; preds = %bb.tf
   %i.bbs = load i8, ptr %i.du, align 1, !noundef !5
   %i.bbt = icmp eq i8 %i.bbs, 101
-  br i1 %i.bbt, label %bb.th, label %bb.t
+  br i1 %i.bbt, label %bb.th, label %bb.ww
 
 bb.th:                                            ; preds = %bb.tg
   %i.bbu = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -3206,14 +3200,14 @@ bb.tm:                                            ; preds = %bb.tl
   br label %bb.af
 
 bb.tn:                                            ; preds = %bb.r
-  %i.bck = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
+  %i.bck = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
   %i.bcl = icmp eq i64 %i.bck, 10
-  br i1 %i.bcl, label %bb.to, label %bb.t
+  br i1 %i.bcl, label %bb.to, label %3
 
 bb.to:                                            ; preds = %bb.tn
   %i.bcm = load i8, ptr %i.du, align 1, !noundef !5
   %i.bcn = icmp eq i8 %i.bcm, 102
-  br i1 %i.bcn, label %bb.tp, label %bb.t
+  br i1 %i.bcn, label %bb.tp, label %bb.ww
 
 bb.tp:                                            ; preds = %bb.to
   %i.bco = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -3306,13 +3300,13 @@ bb.ud:                                            ; preds = %bb.uc
   br label %bb.af
 
 bb.ue:                                            ; preds = %bb.r
-  %i.bef = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
+  %i.bef = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
   %i.beg = icmp eq i64 %i.bef, 17
-  br i1 %i.beg, label %bb.uf, label %bb.t
+  br i1 %i.beg, label %bb.uf, label %3
 
 bb.uf:                                            ; preds = %bb.ue
   %i.beh = load i8, ptr %i.du, align 1, !noundef !5
-  switch i8 %i.beh, label %bb.t [
+  switch i8 %i.beh, label %bb.ww [
     i8 100, label %bb.ug
     i8 102, label %bb.uh
   ]
@@ -3544,14 +3538,14 @@ bb.vr:                                            ; preds = %bb.vq
   br label %bb.af
 
 bb.vs:                                            ; preds = %bb.r
-  %i.bio = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
+  %i.bio = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
   %i.bip = icmp eq i64 %i.bio, 17
-  br i1 %i.bip, label %bb.vt, label %bb.t
+  br i1 %i.bip, label %bb.vt, label %3
 
 bb.vt:                                            ; preds = %bb.vs
   %i.biq = load i8, ptr %i.du, align 1, !noundef !5
   %i.bir = icmp eq i8 %i.biq, 102
-  br i1 %i.bir, label %bb.vu, label %bb.t
+  br i1 %i.bir, label %bb.vu, label %bb.ww
 
 bb.vu:                                            ; preds = %bb.vt
   %i.bis = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -3572,14 +3566,14 @@ bb.vw:                                            ; preds = %bb.vv
   br label %bb.af
 
 bb.vx:                                            ; preds = %bb.r
-  %i.biz = load i64, ptr %i.ak, align 8, !range !6, !noundef !5
+  %i.biz = load i64, ptr %i.ak, align 8, !range !6, !noundef !5 ; 2 uses
   %i.bja = icmp eq i64 %i.biz, 17
-  br i1 %i.bja, label %bb.vy, label %bb.t
+  br i1 %i.bja, label %bb.vy, label %3
 
 bb.vy:                                            ; preds = %bb.vx
   %i.bjb = load i8, ptr %i.du, align 1, !noundef !5
   %i.bjc = icmp eq i8 %i.bjb, 102
-  br i1 %i.bjc, label %bb.vz, label %bb.t
+  br i1 %i.bjc, label %bb.vz, label %bb.ww
 
 bb.vz:                                            ; preds = %bb.vy
   %i.bjd = getelementptr inbounds nuw i8, ptr %i.du, i64 1
@@ -3722,7 +3716,7 @@ bb.wv:                                            ; preds = %_RINvNtCsj6eKBz9Db1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x)
   br label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextECsa5QsYiPB8Gl_5image.exit522
 
-bb.ww:                                            ; preds = %bb.t
+bb.ww:                                            ; preds = %bb.u, %bb.v, %bb.aw, %bb.ax, %bb.ay, %bb.ev, %bb.fi, %bb.fj, %bb.fk, %bb.gr, %bb.gs, %bb.hu, %bb.hv, %bb.hw, %bb.hx, %bb.jw, %bb.jx, %bb.jy, %bb.jz, %bb.ka, %bb.lp, %bb.lq, %bb.lr, %bb.ls, %bb.ot, %bb.pn, %bb.po, %bb.pp, %bb.rv, %bb.rw, %bb.tg, %bb.to, %bb.uf, %bb.vt, %bb.vy, %3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(352) %i.o, ptr noundef nonnull align 8 dereferenceable(352) %i.v, i64 352, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n)
@@ -3731,7 +3725,7 @@ bb.ww:                                            ; preds = %bb.t
   invoke void @_RNvMs1_NtCs37Y8JGf013z_9hashbrown3mapINtB5_7HashMapNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextNtBP_14AttributeValueNtNtNtCsaKJjC64KgbL_3std4hash6random11RandomStateE6insertCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull sret([352 x i8]) align 8 captures(none) dereferenceable(352) %i.n, ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.cn, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(40) %i.m, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(352) %i.o)
           to label %bb.xa unwind label %.thread163
 
-bb.wx:                                            ; preds = %bb.t, %bb.t
+bb.wx:                                            ; preds = %bb.pm, %3, %3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(352) %i.r, ptr noundef nonnull align 8 dereferenceable(352) %i.v, i64 352, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q)
