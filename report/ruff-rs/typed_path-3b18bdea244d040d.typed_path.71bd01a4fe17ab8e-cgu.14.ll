@@ -204,22 +204,21 @@ _RNvXs_NtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf8NtB4_15WindowsEncodingNtNt
   %i.bi = getelementptr inbounds nuw i8, ptr %i.l, i64 8 ; 4 uses
   br label %bb.m
 
-bb.m:                                             ; preds = %.backedge, %_RNvXs_NtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf8NtB4_15WindowsEncodingNtNtNtB8_6common8non_utf88Encoding10components.exit
+bb.m:                                             ; preds = %bb.o, %_RNvXs_NtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf8NtB4_15WindowsEncodingNtNtNtB8_6common8non_utf88Encoding10components.exit
   invoke void @_RNvXs5_NtNtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf810componentsNtB5_17WindowsComponentsNtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4next(ptr noalias noundef nonnull sret([56 x i8]) align 8 captures(none) dereferenceable(56) %i.h, ptr noalias noundef nonnull align 8 dereferenceable(80) %i.i)
           to label %bb.n unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.n:                                             ; preds = %bb.m
-  %i.bj = load i8, ptr %i.h, align 8, !range !9, !noundef !5 ; 4 uses
-  %.not22 = icmp eq i8 %i.bj, -1
-  br i1 %.not22, label %bb.p, label %bb.o
-
-bb.o:                                             ; preds = %bb.n
-  %narrow72 = call i8 @llvm.usub.sat.i8(i8 %i.bj, i8 5)
-  switch i8 %narrow72, label %bb.ao [
-    i8 1, label %bb.aq
-    i8 2, label %.backedge
-    i8 3, label %bb.ar
+  %i.bj = load i8, ptr %i.h, align 8, !range !9, !noundef !5 ; 2 uses
+  switch i8 %i.bj, label %bb.ao [
+    i8 -1, label %bb.p
+    i8 6, label %bb.aq
+    i8 7, label %bb.o
+    i8 8, label %bb.ar
   ]
+
+bb.o:                                             ; preds = %bb.n, %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf810components9component16WindowsComponentE8push_mutBO_.exit44, %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf810components9component16WindowsComponentE8push_mutBO_.exit, %bb.au, %bb.av, %bb.ar
+  br label %bb.m
 
 bb.p:                                             ; preds = %bb.n
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
@@ -433,7 +432,7 @@ bb.an:                                            ; preds = %bb.s, %bb.q
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VechEECs9LqqPKWwQFK_10typed_path(ptr noalias noundef align 8 dereferenceable(24) %i.g) #10
           to label %.thread unwind label %bb.am
 
-bb.ao:                                            ; preds = %bb.o
+bb.ao:                                            ; preds = %bb.n
   %i.cw = load i64, ptr %i.bh, align 8, !alias.scope !73, !noundef !5 ; 3 uses
   %i.cx = load i64, ptr %i.l, align 8, !range !68, !alias.scope !73, !noundef !5
   %i.cy = icmp eq i64 %i.cw, %i.cx
@@ -451,16 +450,16 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtNtCs9LqqPKWwQFK_10typed_path7
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(55) %.sroa.6.0..sroa_idx48, ptr noundef nonnull align 1 dereferenceable(55) %.sroa.6.0..sroa_idx47, i64 55, i1 false)
   %i.db = add i64 %i.cw, 1
   store i64 %i.db, ptr %i.bh, align 8, !alias.scope !73
-  br label %.backedge
+  br label %bb.o
 
-bb.aq:                                            ; preds = %bb.o
+bb.aq:                                            ; preds = %bb.n
   invoke void @_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf810components9component16WindowsComponentE8truncateBN_(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.l, i64 noundef 1)
           to label %bb.as unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-bb.ar:                                            ; preds = %bb.o
+bb.ar:                                            ; preds = %bb.n
   %i.dc = load i64, ptr %i.bh, align 8, !noundef !5 ; 3 uses
   %.not25 = icmp eq i64 %i.dc, 0
-  br i1 %.not25, label %.backedge, label %bb.au
+  br i1 %.not25, label %bb.o, label %bb.au
 
 bb.as:                                            ; preds = %bb.aq
   %i.dd = load i64, ptr %i.bh, align 8, !alias.scope !75, !noundef !5 ; 3 uses
@@ -475,15 +474,12 @@ bb.at:                                            ; preds = %bb.as
 _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf810components9component16WindowsComponentE8push_mutBO_.exit44: ; preds = %bb.at, %bb.as
   %i.dg = load ptr, ptr %i.bi, align 8, !alias.scope !75, !nonnull !5, !noundef !5
   %i.dh = getelementptr inbounds nuw [56 x i8], ptr %i.dg, i64 %i.dd ; 2 uses
-  store i8 %i.bj, ptr %i.dh, align 8
+  store i8 6, ptr %i.dh, align 8
   %.sroa.6.0..sroa_idx49 = getelementptr inbounds nuw i8, ptr %i.dh, i64 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(55) %.sroa.6.0..sroa_idx49, ptr noundef nonnull align 1 dereferenceable(55) %.sroa.6.0..sroa_idx47, i64 55, i1 false)
   %i.di = add i64 %i.dd, 1
   store i64 %i.di, ptr %i.bh, align 8, !alias.scope !75
-  br label %.backedge
-
-.backedge:                                        ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf810components9component16WindowsComponentE8push_mutBO_.exit44, %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf810components9component16WindowsComponentE8push_mutBO_.exit, %bb.au, %bb.av, %bb.ar, %bb.o
-  br label %bb.m
+  br label %bb.o
 
 bb.au:                                            ; preds = %bb.ar
   %i.dj = load ptr, ptr %i.bi, align 8, !nonnull !5, !noundef !5
@@ -491,7 +487,7 @@ bb.au:                                            ; preds = %bb.ar
   %i.dl = getelementptr inbounds nuw [56 x i8], ptr %i.dj, i64 %i.dk
   %i.dm = load i8, ptr %i.dl, align 8, !range !8, !noundef !5
   %.not2627 = icmp eq i8 %i.dm, 9
-  br i1 %.not2627, label %bb.av, label %.backedge
+  br i1 %.not2627, label %bb.av, label %bb.o
 
 bb.av:                                            ; preds = %bb.au
   store i64 %i.dk, ptr %i.bh, align 8
@@ -500,7 +496,7 @@ bb.av:                                            ; preds = %bb.au
   call void @llvm.assume(i1 %i.do)
   %i.dp = icmp ult i64 %i.dc, 164703072086692427
   call void @llvm.assume(i1 %i.dp)
-  br label %.backedge
+  br label %bb.o
 
 .thread:                                          ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCscdodAO9FK5_5alloc3vec9into_iter8IntoIterNtNtNtNtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf810components9component16WindowsComponentEEB1y_.exit, %bb.an, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
   %.pn2861 = phi { ptr, i32 } [ %lpad.loopexit.split-lp80, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %eh.lpad-body, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCscdodAO9FK5_5alloc3vec9into_iter8IntoIterNtNtNtNtNtCs9LqqPKWwQFK_10typed_path7windows8non_utf810components9component16WindowsComponentEEB1y_.exit ], [ %.pn.ph, %bb.an ]

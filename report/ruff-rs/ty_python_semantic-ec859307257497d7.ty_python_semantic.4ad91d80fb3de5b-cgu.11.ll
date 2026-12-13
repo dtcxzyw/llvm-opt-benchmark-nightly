@@ -205,8 +205,8 @@ bb.d:                                             ; preds = %_RNCINvNvXs_NtNtNtC
 bb.e:                                             ; preds = %bb.f, %.lr.ph.us.i.i.i.i.i.i
   %.sroa.05.06.us.us.i.i.i.i.i.i = phi ptr [ %.sroa.05.0.ph17.us.i.i.i.i.i.i, %.lr.ph.us.i.i.i.i.i.i ], [ %i.aa, %bb.f ] ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %.sroa.05.06.us.us.i.i.i.i.i.i, i64 144 ; 4 uses
-  %i.ab = load i64, ptr %.sroa.05.06.us.us.i.i.i.i.i.i, align 8, !range !3372, !noalias !3371, !noundef !119
-  %i.ac = call i64 @llvm.usub.sat.i64(i64 %i.ab, i64 1) ; 2 uses
+  %i.ab = load i64, ptr %.sroa.05.06.us.us.i.i.i.i.i.i, align 8, !range !3372, !noalias !3371, !noundef !119 ; 2 uses
+  %i.ac = call i64 @llvm.usub.sat.i64(i64 %i.ab, i64 1)
   switch i64 %i.ac, label %bb.f [
     i64 0, label %.split.us.us.i.i.i.i.i.i
     i64 1, label %.split.us.us.i.i.i.i.i.i
@@ -224,8 +224,8 @@ bb.f:                                             ; preds = %bb.e
 
 .split.us.us.i.i.i.i.i.i:                         ; preds = %bb.e, %bb.e, %bb.e, %bb.e, %bb.e, %bb.e, %bb.e, %bb.e
   %i.ae = add i32 %.sroa.0.0.ph19.us.i.i.i.i.i.i, 1 ; 2 uses
-  %.off.us.i.i.i.i.i.i = add nsw i64 %i.ac, -3
-  %switch.us.i.i.i.i.i.i = icmp ult i64 %.off.us.i.i.i.i.i.i, 2
+  %3 = and i64 %i.ab, 30
+  %switch.us.i.i.i.i.i.i = icmp eq i64 %3, 4
   %i.af = zext i1 %switch.us.i.i.i.i.i.i to i32
   %spec.select.us.i.i.i.i.i.i = add i32 %.sroa.03.0.ph18.us.i.i.i.i.i.i, %i.af ; 2 uses
   %i.ag = icmp eq ptr %i.aa, %i.w
@@ -240,8 +240,8 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.h, %.lr.ph.i.i.i.i.i.i
   %.sroa.05.06.i.i.i.i.i.i = phi ptr [ %.sroa.05.0.ph17.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i ], [ %i.ah, %bb.h ] ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.05.06.i.i.i.i.i.i, i64 144 ; 4 uses
-  %i.ai = load i64, ptr %.sroa.05.06.i.i.i.i.i.i, align 8, !range !3372, !noalias !3371, !noundef !119
-  %i.aj = call i64 @llvm.usub.sat.i64(i64 %i.ai, i64 1) ; 2 uses
+  %i.ai = load i64, ptr %.sroa.05.06.i.i.i.i.i.i, align 8, !range !3372, !noalias !3371, !noundef !119 ; 2 uses
+  %i.aj = call i64 @llvm.usub.sat.i64(i64 %i.ai, i64 1)
   switch i64 %i.aj, label %default.unreachable [
     i64 0, label %.split.i.i.i.i.i.i
     i64 1, label %.split.i.i.i.i.i.i
@@ -275,8 +275,8 @@ default.unreachable:                              ; preds = %bb.g
 
 .split.i.i.i.i.i.i:                               ; preds = %bb.g, %bb.g, %bb.g, %bb.g, %bb.g, %bb.g, %bb.g, %bb.g, %bb.g, %bb.g
   %i.al = add i32 %.sroa.0.0.ph19.i.i.i.i.i.i, 1  ; 2 uses
-  %.off.i.i.i.i.i.i = add nsw i64 %i.aj, -3
-  %switch.i.i.i.i.i.i = icmp ult i64 %.off.i.i.i.i.i.i, 2
+  %4 = and i64 %i.ai, 30
+  %switch.i.i.i.i.i.i = icmp eq i64 %4, 4
   %i.am = zext i1 %switch.i.i.i.i.i.i to i32
   %spec.select.i.i.i.i.i.i = add i32 %.sroa.03.0.ph18.i.i.i.i.i.i, %i.am ; 2 uses
   %i.an = icmp eq ptr %i.ah, %i.w

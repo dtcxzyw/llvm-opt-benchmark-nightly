@@ -202,8 +202,7 @@ bb.aw:                                            ; preds = %bb.av, %.noexc100
   %.pn.i = phi ptr [ %i.gd, %.noexc100 ], [ %i.ge, %bb.av ]
   %i.gf = load ptr, ptr %i.t, align 8, !nonnull !5, !noundef !5
   %i.gg = load i64, ptr %i.gf, align 8, !range !19, !noundef !5
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.gg, i64 1)
-  %switch.tableidx = add nsw i64 %3, -1           ; 2 uses
+  %switch.tableidx = add nsw i64 %i.gg, -2        ; 2 uses
   %i.gh = icmp ult i64 %switch.tableidx, 8
   br i1 %i.gh, label %switch.lookup, label %bb.ax
 

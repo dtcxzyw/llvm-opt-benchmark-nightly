@@ -204,11 +204,10 @@ bb.a:
   %i.m = alloca [320 x i8], align 16              ; 18 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
   %i.n = load i64, ptr %2, align 8, !range !128, !alias.scope !30671, !noundef !47
-  %4 = tail call i64 @llvm.usub.sat.i64(i64 %i.n, i64 2)
-  switch i64 %4, label %.thread64 [
-    i64 1, label %bb.c
-    i64 3, label %bb.b
-    i64 4, label %.thread
+  switch i64 %i.n, label %.thread64 [
+    i64 3, label %bb.c
+    i64 5, label %bb.b
+    i64 6, label %.thread
   ]
 
 bb.b:                                             ; preds = %bb.a

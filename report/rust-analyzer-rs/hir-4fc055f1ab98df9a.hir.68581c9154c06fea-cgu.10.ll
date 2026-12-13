@@ -204,12 +204,11 @@ bb.co:                                            ; preds = %bb.cn, %bb.ck
   br label %bb.dj
 
 bb.cp:                                            ; preds = %bb.cn
-  %narrow192.i = call i32 @llvm.usub.sat.i32(i32 %i.ff, i32 2)
-  switch i32 %narrow192.i, label %bb.da [
-    i32 1, label %bb.cq
-    i32 2, label %bb.cr
-    i32 5, label %bb.cs
-    i32 6, label %bb.ct
+  switch i32 %i.ff, label %bb.da [
+    i32 3, label %bb.cq
+    i32 4, label %bb.cr
+    i32 7, label %bb.cs
+    i32 8, label %bb.ct
   ]
 
 bb.cq:                                            ; preds = %bb.cp
@@ -611,9 +610,6 @@ declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly 
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #19
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.usub.sat.i32(i32, i32) #19
 
 attributes #0 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { nofree norecurse nosync nounwind nonlazybind memory(argmem: readwrite) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }

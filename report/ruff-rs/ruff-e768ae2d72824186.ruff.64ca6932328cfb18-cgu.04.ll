@@ -205,11 +205,10 @@ bb.b:                                             ; preds = %bb.a
   %i.v = getelementptr inbounds nuw i8, ptr %i.q, i64 16 ; 21 uses
   store i64 0, ptr %i.v, align 8
   %i.w = icmp samesign ugt i8 %i.t, 5
-  %narrow183 = call i8 @llvm.usub.sat.i8(i8 %i.t, i8 5)
-  switch i8 %narrow183, label %bb.au [
-    i8 1, label %bb.d
-    i8 2, label %bb.f
-    i8 3, label %bb.v
+  switch i8 %i.t, label %bb.au [
+    i8 6, label %bb.d
+    i8 7, label %bb.f
+    i8 8, label %bb.v
   ]
 
 bb.c:                                             ; preds = %bb.a
@@ -612,10 +611,9 @@ bb.br:                                            ; preds = %bb.bq
   %.sroa.6158.0.copyload = load i64, ptr %.sroa.6158.0..sroa_idx, align 8
   %.sroa.7160.0.copyload = load ptr, ptr %.sroa.7160.0..sroa_idx, align 8 ; 2 uses
   %.sroa.8161.0.copyload = load i64, ptr %.sroa.8161.0..sroa_idx, align 8
-  %narrow184 = call i8 @llvm.usub.sat.i8(i8 %i.dq, i8 5)
-  switch i8 %narrow184, label %bb.cv [
-    i8 2, label %bb.dc
-    i8 3, label %bb.db
+  switch i8 %i.dq, label %bb.cv [
+    i8 7, label %bb.dc
+    i8 8, label %bb.db
   ]
 
 bb.bs:                                            ; preds = %bb.bq
@@ -1016,9 +1014,6 @@ declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_add
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #27
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i8 @llvm.usub.sat.i8(i8, i8) #20
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.usub.sat.i64(i64, i64) #20

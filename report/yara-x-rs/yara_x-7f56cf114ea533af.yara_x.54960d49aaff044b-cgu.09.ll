@@ -205,10 +205,9 @@ bb.an:                                            ; preds = %bb.am
 bb.ao:                                            ; preds = %bb.an
   %.sroa.410.0.copyload = load ptr, ptr %.sroa.410.0..sroa_idx, align 8 ; 3 uses
   %.sroa.511.0.copyload = load i64, ptr %.sroa.511.0..sroa_idx, align 8 ; 2 uses
-  %narrow79 = call i8 @llvm.usub.sat.i8(i8 %i.dt, i8 5)
-  switch i8 %narrow79, label %bb.bo [
-    i8 3, label %bb.bi
-    i8 4, label %bb.bj
+  switch i8 %i.dt, label %bb.bo [
+    i8 8, label %bb.bi
+    i8 9, label %bb.bj
   ]
 
 bb.ap:                                            ; preds = %bb.an
@@ -609,9 +608,6 @@ declare i64 @llvm.umax.i64(i64, i64) #36
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #42
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i8 @llvm.usub.sat.i8(i8, i8) #36
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.vector.reduce.or.v4i64(<4 x i64>) #36

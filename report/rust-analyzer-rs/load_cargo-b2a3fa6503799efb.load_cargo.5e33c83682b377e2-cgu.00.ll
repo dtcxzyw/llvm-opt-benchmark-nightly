@@ -204,8 +204,8 @@ bb.fu:                                            ; preds = %bb.fn
 .thread111.i:                                     ; preds = %.thread115.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterTNtCs9R0CJ7nmiec_5paths10AbsPathBufINtNtB4_6option6OptionINtBG_3VechEEEEECs85r3Sry2XhC_10load_cargo.exit.i, %bb.ez
   %.pn.pn.pn114.i = phi { ptr, i32 } [ %lpad.thr_comm.split-lp122.i, %bb.ez ], [ %eh.lpad-body118.i, %.thread115.i ], [ %.pn.pn.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterTNtCs9R0CJ7nmiec_5paths10AbsPathBufINtNtB4_6option6OptionINtBG_3VechEEEEECs85r3Sry2XhC_10load_cargo.exit.i ] ; 2 uses
   %i.mx = load i64, ptr %i.x, align 8, !range !31, !noalias !606, !noundef !22
-  %.not145.i = icmp samesign ult i64 %i.mx, 3
-  br i1 %.not145.i, label %bb.fv, label %.thread.i
+  %5 = icmp samesign ugt i64 %i.mx, 2
+  br i1 %5, label %.thread.i, label %bb.fv
 
 .thread115.i:                                     ; preds = %bb.fj, %.thread123.i
   %eh.lpad-body118.i = phi { ptr, i32 } [ %lpad.thr_comm121.i, %.thread123.i ], [ %i.me, %bb.fj ]
