@@ -202,7 +202,7 @@ declare void @_ZN2v88internal11HandleScope16DeleteExtensionsEPNS0_7IsolateE(ptr 
 define internal fastcc noundef zeroext i1 @_ZN2v88internal12_GLOBAL__N_19FormatterEPNS0_7IsolateERNS0_16BuiltinArgumentsEi(ptr noundef %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %1, i32 noundef range(i32 1, 3) %2) unnamed_addr #0 !guid !70 {
 bb.a:
   %3 = alloca %"class.v8::internal::SharedStringAccessGuardIfNeeded", align 8 ; 7 uses
-  %4 = alloca %"class.std::stack", align 8        ; 15 uses
+  %4 = alloca %"class.std::stack", align 8        ; 17 uses
   %5 = alloca %struct.State, align 8              ; 5 uses
   %6 = alloca [2 x %"class.v8::internal::DirectHandle.467"], align 16 ; 5 uses
   %7 = alloca [1 x %"class.v8::internal::DirectHandle.467"], align 8 ; 5 uses
@@ -256,8 +256,8 @@ bb.b:                                             ; preds = %_ZN2v88internal8IsS
   %i.af = getelementptr inbounds nuw i8, ptr %i.ab, i64 512 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 32
   store ptr %i.af, ptr %i.ag, align 8
-  %i.ah = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 4 uses
-  %i.ai = getelementptr inbounds nuw i8, ptr %4, i64 72 ; 5 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 5 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %4, i64 72 ; 4 uses
   store ptr %i.aa, ptr %i.ai, align 8
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 56 ; 3 uses
   store ptr %i.ab, ptr %i.aj, align 8
@@ -309,10 +309,12 @@ _ZNK2v88internal16BuiltinArguments2atINS0_6StringEEENS0_6HandleIT_EEi.exit: ; pr
   %i.bh = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.bi = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 1936
+  %9 = getelementptr inbounds nuw i8, ptr %4, i64 56
+  %10 = getelementptr inbounds nuw i8, ptr %4, i64 72
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph, %bb.ap
-  %.val101224 = phi ptr [ %.val101222, %.lr.ph ], [ %.val101, %bb.ap ] ; 3 uses
+  %.val101224 = phi ptr [ %.val101222, %.lr.ph ], [ %.val101, %bb.ap ] ; 2 uses
   %.087223 = phi i32 [ %i.bd, %.lr.ph ], [ %.289, %bb.ap ] ; 8 uses
   %i.bk = load i64, ptr %1, align 8
   %i.bl = trunc i64 %i.bk to i32
@@ -321,12 +323,12 @@ bb.d:                                             ; preds = %.lr.ph, %bb.ap
   br i1 %i.bn, label %bb.e, label %.critedge
 
 bb.e:                                             ; preds = %bb.d
-  %i.bo = load ptr, ptr %i.aj, align 8, !noalias !71 ; 2 uses
-  %i.bp = icmp eq ptr %.val101224, %i.bo          ; 2 uses
+  %i.bo = load ptr, ptr %9, align 8, !noalias !71
+  %i.bp = icmp eq ptr %.val101224, %i.bo
   br i1 %i.bp, label %bb.f, label %_ZNSt5stackIZN2v88internal12_GLOBAL__N_19FormatterEPNS1_7IsolateERNS1_16BuiltinArgumentsEiE5StateSt5dequeIS7_SaIS7_EEE3topEv.exit
 
 bb.f:                                             ; preds = %bb.e
-  %i.bq = load ptr, ptr %i.ai, align 8, !noalias !71
+  %i.bq = load ptr, ptr %10, align 8, !noalias !71
   %i.br = getelementptr inbounds i8, ptr %i.bq, i64 -8
   %i.bs = load ptr, ptr %i.br, align 8
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bs, i64 512
@@ -355,14 +357,17 @@ bb.g:                                             ; preds = %_ZNSt5stackIZN2v88i
   br i1 %i.ch, label %.critedge3, label %bb.j
 
 .critedge3:                                       ; preds = %_ZNSt5stackIZN2v88internal12_GLOBAL__N_19FormatterEPNS1_7IsolateERNS1_16BuiltinArgumentsEiE5StateSt5dequeIS7_SaIS7_EEE3topEv.exit, %bb.g
-  br i1 %i.bp, label %bb.i, label %bb.h
+  %11 = load ptr, ptr %i.ah, align 8              ; 2 uses
+  %12 = load ptr, ptr %i.aj, align 8              ; 2 uses
+  %.not.i.i = icmp eq ptr %11, %12
+  br i1 %.not.i.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %.critedge3
-  %i.ci = getelementptr inbounds i8, ptr %.val101224, i64 -16
+  %i.ci = getelementptr inbounds i8, ptr %11, i64 -16
   br label %_ZNSt5stackIZN2v88internal12_GLOBAL__N_19FormatterEPNS1_7IsolateERNS1_16BuiltinArgumentsEiE5StateSt5dequeIS7_SaIS7_EEE3popEv.exit
 
 bb.i:                                             ; preds = %.critedge3
-  call void @_ZdlPvm(ptr noundef %i.bo, i64 noundef 512) #11
+  call void @_ZdlPvm(ptr noundef %12, i64 noundef 512) #11
   %i.cj = load ptr, ptr %i.ai, align 8
   %i.ck = getelementptr inbounds i8, ptr %i.cj, i64 -8 ; 2 uses
   store ptr %i.ck, ptr %i.ai, align 8

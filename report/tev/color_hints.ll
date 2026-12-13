@@ -22,8 +22,8 @@ define range(i32 0, 2) i32 @_ZN3jxl6extras15ApplyColorHintsERKNS0_10ColorHintsEb
 bb.a:
   %4 = alloca %struct.JxlColorEncoding, align 8   ; 5 uses
   %5 = alloca %"class.std::__1::vector.8", align 8 ; 4 uses
-  %6 = alloca %"class.std::__1::vector.8", align 8 ; 4 uses
-  %7 = alloca %"class.std::__1::vector.8", align 8 ; 4 uses
+  %6 = alloca %"class.std::__1::vector.8", align 16 ; 7 uses
+  %7 = alloca %"class.std::__1::vector.8", align 16 ; 7 uses
   %8 = alloca %"class.std::__1::vector.8", align 8 ; 4 uses
   %.val = load ptr, ptr %0, align 8, !tbaa !14    ; 2 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -32,14 +32,16 @@ bb.a:
   br i1 %.not9.i, label %.loopexit, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %bb.a
+  %9 = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %10 = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 536 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 544 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 552 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 464 ; 2 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 472 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 472
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 480 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 560 ; 2 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 568 ; 2 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 568
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 576 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 344 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 352 ; 2 uses
@@ -48,9 +50,9 @@ bb.a:
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 240 ; 2 uses
   br label %.lr.ph.i
 
-.lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.critedge.i
-  %.0 = phi i1 [ %.1, %.critedge.i ], [ %1, %.lr.ph.i.preheader ] ; 10 uses
-  %.sroa.03.010.i = phi ptr [ %i.go, %.critedge.i ], [ %.val, %.lr.ph.i.preheader ] ; 29 uses
+.lr.ph.i:                                         ; preds = %.critedge.i, %.lr.ph.i.preheader
+  %.0 = phi i1 [ %1, %.lr.ph.i.preheader ], [ %.1, %.critedge.i ] ; 10 uses
+  %.sroa.03.010.i = phi ptr [ %.val, %.lr.ph.i.preheader ], [ %i.go, %.critedge.i ] ; 29 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.sroa.03.010.i, i64 24 ; 5 uses
   %.pre.i.i = load i8, ptr %.sroa.03.010.i, align 8 ; 3 uses
   %i.q = lshr i8 %.pre.i.i, 1
@@ -247,7 +249,7 @@ bb.j:                                             ; preds = %_ZNSt3__1eqB8nn1801
   %i.dq = zext nneg i8 %i.dp to i64
   %i.dr = select i1 %i.di, i64 %i.do, i64 %i.dq   ; 5 uses
   %.not.i.i47.i.i = icmp samesign eq i64 %i.dr, 0
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %6, i8 0, i64 24, i1 false), !tbaa !60
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %6, i8 0, i64 24, i1 false), !tbaa !60
   br i1 %.not.i.i47.i.i, label %_ZNSt3__16vectorIhNS_9allocatorIhEEEC2IPKhTnNS_9enable_ifIXaasr31__has_forward_iterator_categoryIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS8_E9referenceEEE5valueEiE4typeELi0EEES8_S8_.exit49.i.i, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
@@ -260,13 +262,14 @@ bb.l:                                             ; preds = %bb.k
 
 _ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPKhS6_EEvT_T0_m.exit.i.i48.i.i: ; preds = %bb.k
   %i.dt = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.dr) #12 ; 3 uses
-  %i.du = getelementptr inbounds nuw i8, ptr %i.dt, i64 %i.dr
+  store ptr %i.dt, ptr %6, align 16, !tbaa !61
+  %i.du = getelementptr inbounds nuw i8, ptr %i.dt, i64 %i.dr ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.dt, ptr align 1 %i.dm, i64 %i.dr, i1 false)
+  store ptr %i.du, ptr %9, align 8, !tbaa !62
   br label %_ZNSt3__16vectorIhNS_9allocatorIhEEEC2IPKhTnNS_9enable_ifIXaasr31__has_forward_iterator_categoryIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS8_E9referenceEEE5valueEiE4typeELi0EEES8_S8_.exit49.i.i
 
 _ZNSt3__16vectorIhNS_9allocatorIhEEEC2IPKhTnNS_9enable_ifIXaasr31__has_forward_iterator_categoryIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS8_E9referenceEEE5valueEiE4typeELi0EEES8_S8_.exit49.i.i: ; preds = %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPKhS6_EEvT_T0_m.exit.i.i48.i.i, %bb.j
-  %i.dv = phi ptr [ null, %bb.j ], [ %i.du, %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPKhS6_EEvT_T0_m.exit.i.i48.i.i ] ; 2 uses
-  %9 = phi ptr [ null, %bb.j ], [ %i.dt, %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPKhS6_EEvT_T0_m.exit.i.i48.i.i ]
+  %i.dv = phi ptr [ null, %bb.j ], [ %i.du, %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPKhS6_EEvT_T0_m.exit.i.i48.i.i ]
   %i.dw = load ptr, ptr %i.e, align 8, !tbaa !61  ; 4 uses
   %.not.i.i.i50.i.i = icmp eq ptr %i.dw, null
   br i1 %.not.i.i.i50.i.i, label %_ZNSt3__16vectorIhNS_9allocatorIhEEED2B8nn180100Ev.exit53.i.i, label %bb.m
@@ -281,8 +284,8 @@ bb.m:                                             ; preds = %_ZNSt3__16vectorIhN
   br label %_ZNSt3__16vectorIhNS_9allocatorIhEEED2B8nn180100Ev.exit53.i.i
 
 _ZNSt3__16vectorIhNS_9allocatorIhEEED2B8nn180100Ev.exit53.i.i: ; preds = %bb.m, %_ZNSt3__16vectorIhNS_9allocatorIhEEEC2IPKhTnNS_9enable_ifIXaasr31__has_forward_iterator_categoryIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS8_E9referenceEEE5valueEiE4typeELi0EEES8_S8_.exit49.i.i
-  store ptr %9, ptr %i.e, align 8, !tbaa !61
-  store ptr %i.dv, ptr %i.f, align 8, !tbaa !62
+  %11 = load <2 x ptr>, ptr %6, align 16
+  store <2 x ptr> %11, ptr %i.e, align 8
   store ptr %i.dv, ptr %i.g, align 8, !tbaa !60
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #9
   br label %.critedge.i
@@ -314,7 +317,7 @@ bb.n:                                             ; preds = %_ZNSt3__1eqB8nn1801
   %i.eu = zext nneg i8 %i.et to i64
   %i.ev = select i1 %i.em, i64 %i.es, i64 %i.eu   ; 5 uses
   %.not.i.i59.i.i = icmp samesign eq i64 %i.ev, 0
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !60
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !60
   br i1 %.not.i.i59.i.i, label %_ZNSt3__16vectorIhNS_9allocatorIhEEEC2IPKhTnNS_9enable_ifIXaasr31__has_forward_iterator_categoryIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS8_E9referenceEEE5valueEiE4typeELi0EEES8_S8_.exit61.i.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -327,13 +330,14 @@ bb.p:                                             ; preds = %bb.o
 
 _ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPKhS6_EEvT_T0_m.exit.i.i60.i.i: ; preds = %bb.o
   %i.ex = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ev) #12 ; 3 uses
-  %i.ey = getelementptr inbounds nuw i8, ptr %i.ex, i64 %i.ev
+  store ptr %i.ex, ptr %7, align 16, !tbaa !61
+  %i.ey = getelementptr inbounds nuw i8, ptr %i.ex, i64 %i.ev ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ex, ptr align 1 %i.eq, i64 %i.ev, i1 false)
+  store ptr %i.ey, ptr %10, align 8, !tbaa !62
   br label %_ZNSt3__16vectorIhNS_9allocatorIhEEEC2IPKhTnNS_9enable_ifIXaasr31__has_forward_iterator_categoryIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS8_E9referenceEEE5valueEiE4typeELi0EEES8_S8_.exit61.i.i
 
 _ZNSt3__16vectorIhNS_9allocatorIhEEEC2IPKhTnNS_9enable_ifIXaasr31__has_forward_iterator_categoryIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS8_E9referenceEEE5valueEiE4typeELi0EEES8_S8_.exit61.i.i: ; preds = %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPKhS6_EEvT_T0_m.exit.i.i60.i.i, %bb.n
-  %i.ez = phi ptr [ null, %bb.n ], [ %i.ey, %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPKhS6_EEvT_T0_m.exit.i.i60.i.i ] ; 2 uses
-  %10 = phi ptr [ null, %bb.n ], [ %i.ex, %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPKhS6_EEvT_T0_m.exit.i.i60.i.i ]
+  %i.ez = phi ptr [ null, %bb.n ], [ %i.ey, %_ZNSt3__16vectorIhNS_9allocatorIhEEE18__construct_at_endIPKhS6_EEvT_T0_m.exit.i.i60.i.i ]
   %i.fa = load ptr, ptr %i.h, align 8, !tbaa !61  ; 4 uses
   %.not.i.i.i62.i.i = icmp eq ptr %i.fa, null
   br i1 %.not.i.i.i62.i.i, label %_ZNSt3__16vectorIhNS_9allocatorIhEEED2B8nn180100Ev.exit65.i.i, label %bb.q
@@ -348,8 +352,8 @@ bb.q:                                             ; preds = %_ZNSt3__16vectorIhN
   br label %_ZNSt3__16vectorIhNS_9allocatorIhEEED2B8nn180100Ev.exit65.i.i
 
 _ZNSt3__16vectorIhNS_9allocatorIhEEED2B8nn180100Ev.exit65.i.i: ; preds = %bb.q, %_ZNSt3__16vectorIhNS_9allocatorIhEEEC2IPKhTnNS_9enable_ifIXaasr31__has_forward_iterator_categoryIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS8_E9referenceEEE5valueEiE4typeELi0EEES8_S8_.exit61.i.i
-  store ptr %10, ptr %i.h, align 8, !tbaa !61
-  store ptr %i.ez, ptr %i.i, align 8, !tbaa !62
+  %12 = load <2 x ptr>, ptr %7, align 16
+  store <2 x ptr> %12, ptr %i.h, align 8
   store ptr %i.ez, ptr %i.j, align 8, !tbaa !60
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #9
   br label %.critedge.i

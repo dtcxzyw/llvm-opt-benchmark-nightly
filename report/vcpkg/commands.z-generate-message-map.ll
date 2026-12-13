@@ -205,7 +205,7 @@ bb.a:
   %46 = alloca %"struct.vcpkg::FileContents", align 8 ; 6 uses
   %47 = alloca %"struct.vcpkg::ExpectedT", align 8 ; 6 uses
   %48 = alloca %"struct.vcpkg::LineInfo", align 8 ; 6 uses
-  %49 = alloca %"struct.vcpkg::Json::Object", align 8 ; 5 uses
+  %49 = alloca %"struct.vcpkg::Json::Object", align 16 ; 5 uses
   %50 = alloca %"struct.vcpkg::ExpectedT.72", align 8 ; 6 uses
   %51 = alloca %"struct.vcpkg::StringView", align 8 ; 3 uses
   %52 = alloca %"struct.vcpkg::StringView", align 8 ; 3 uses
@@ -608,21 +608,25 @@ bb.cv:                                            ; preds = %bb.cu
   %i.pj = getelementptr inbounds nuw i8, ptr %53, i64 16
   store ptr @__func__._ZN5vcpkg47command_z_generate_default_message_map_and_exitERKNS_17VcpkgCmdArgumentsERKNS_10FilesystemE, ptr %i.pj, align 8, !tbaa !58
   %i.pk = call noundef nonnull align 8 dereferenceable(24) ptr @_ZNO5vcpkg9ExpectedTINS_4Json6ObjectENS_15LocalizedStringEE13value_or_exitERKNS_8LineInfoE(ptr noundef nonnull align 8 dereferenceable(33) %50, ptr noundef nonnull align 8 dereferenceable(24) %53) ; 3 uses
-  %63 = load ptr, ptr %i.pk, align 8, !tbaa !63   ; 3 uses
-  store ptr %63, ptr %49, align 8, !tbaa !63
-  %i.pl = getelementptr inbounds nuw i8, ptr %49, i64 8
-  %i.pm = getelementptr inbounds nuw i8, ptr %i.pk, i64 8 ; 2 uses
-  %64 = load <2 x ptr>, ptr %i.pm, align 8, !tbaa !199
-  %i.pn = load ptr, ptr %i.pm, align 8, !tbaa !64 ; 2 uses
-  store <2 x ptr> %64, ptr %i.pl, align 8, !tbaa !199
+  %63 = load <2 x ptr>, ptr %i.pk, align 8        ; 2 uses
+  store <2 x ptr> %63, ptr %49, align 16
+  %i.pl = getelementptr inbounds nuw i8, ptr %49, i64 16
+  %i.pm = getelementptr inbounds nuw i8, ptr %i.pk, i64 16
+  %i.pn = load ptr, ptr %i.pm, align 8, !tbaa !63
+  store ptr %i.pn, ptr %i.pl, align 16, !tbaa !63
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.pk, i8 0, i64 24, i1 false), !tbaa !199
   call void @llvm.lifetime.end.p0(ptr nonnull %53) #21
   call void @_ZN5vcpkg9ExpectedTINS_4Json6ObjectENS_15LocalizedStringEED2Ev(ptr noundef nonnull align 8 dead_on_return(33) dereferenceable(33) %50) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %50) #21
-  %.not351417 = icmp eq ptr %63, %i.pn
+  %64 = ptrtoint <2 x ptr> %63 to <2 x i64>       ; 2 uses
+  %65 = extractelement <2 x i64> %64, i64 0       ; 2 uses
+  %66 = extractelement <2 x i64> %64, i64 1       ; 2 uses
+  %67 = inttoptr i64 %66 to ptr
+  %.not351417 = icmp eq i64 %65, %66
   br i1 %.not351417, label %._crit_edge421, label %.lr.ph420
 
 .lr.ph420:                                        ; preds = %bb.cv
+  %68 = inttoptr i64 %65 to ptr
   %i.po = getelementptr inbounds nuw i8, ptr %54, i64 16
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %54, i64 8
   br label %bb.cz
@@ -650,7 +654,7 @@ bb.cy:                                            ; preds = %bb.cu
   br label %bb.do
 
 bb.cz:                                            ; preds = %.lr.ph420, %bb.da
-  %.sroa.0.0418 = phi ptr [ %63, %.lr.ph420 ], [ %i.pu, %bb.da ] ; 3 uses
+  %.sroa.0.0418 = phi ptr [ %68, %.lr.ph420 ], [ %i.pu, %bb.da ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %54) #21
   call void @_ZN5vcpkg10StringViewC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(24) %54, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.0.0418) #21
   %i.ps = getelementptr inbounds nuw i8, ptr %.sroa.0.0418, i64 32 ; 2 uses
@@ -663,7 +667,7 @@ bb.cz:                                            ; preds = %.lr.ph420, %bb.da
 bb.da:                                            ; preds = %bb.cz
   call void @llvm.lifetime.end.p0(ptr nonnull %54) #21
   %i.pu = getelementptr inbounds nuw i8, ptr %.sroa.0.0418, i64 40 ; 2 uses
-  %.not351 = icmp eq ptr %i.pu, %i.pn
+  %.not351 = icmp eq ptr %i.pu, %67
   br i1 %.not351, label %._crit_edge421, label %bb.cz
 
 bb.db:                                            ; preds = %bb.cz
@@ -840,9 +844,9 @@ _ZNSt6vectorIN12_GLOBAL__N_113BadPrefixTestESaIS1_EED2Ev.exit: ; preds = %_ZN5vc
 
 bb.dq:                                            ; preds = %_ZNSt6vectorIN12_GLOBAL__N_113BadPrefixTestESaIS1_EED2Ev.exit, %_ZNSt12_Vector_baseIN12_GLOBAL__N_113BadPrefixTestESaIS1_EED2Ev.exit.i
   %.pn126.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn126.pn.pn.pn.pn, %_ZNSt6vectorIN12_GLOBAL__N_113BadPrefixTestESaIS1_EED2Ev.exit ], [ %i.k, %_ZNSt12_Vector_baseIN12_GLOBAL__N_113BadPrefixTestESaIS1_EED2Ev.exit.i ] ; 2 uses
-  %i.rn = load ptr, ptr %14, align 8, !tbaa !63   ; 3 uses
+  %i.rn = load ptr, ptr %14, align 8, !tbaa !64   ; 3 uses
   %i.ro = getelementptr inbounds nuw i8, ptr %14, i64 8
-  %i.rp = load ptr, ptr %i.ro, align 8, !tbaa !64 ; 2 uses
+  %i.rp = load ptr, ptr %i.ro, align 8, !tbaa !65 ; 2 uses
   %.not4.i.i.i.i = icmp eq ptr %i.rn, %i.rp
   br i1 %.not4.i.i.i.i, label %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i.i, label %.lr.ph.i.i.i.i295
 
@@ -867,7 +871,7 @@ _ZSt8_DestroyISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpk
   br i1 %.not.i.i.i.i296, label %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exitthread-pre-split.i.i, label %.lr.ph.i.i.i.i295, !llvm.loop !2
 
 _ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exitthread-pre-split.i.i: ; preds = %_ZSt8_DestroyISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEEEvPT_.exit.i.i.i.i
-  %.pr.i.i = load ptr, ptr %14, align 8, !tbaa !63
+  %.pr.i.i = load ptr, ptr %14, align 8, !tbaa !64
   br label %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i.i
 
 _ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i.i: ; preds = %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exitthread-pre-split.i.i, %bb.dq
@@ -877,7 +881,7 @@ _ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcp
 
 bb.dr:                                            ; preds = %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i.i
   %i.ry = getelementptr inbounds nuw i8, ptr %14, i64 16
-  %i.rz = load ptr, ptr %i.ry, align 8, !tbaa !65
+  %i.rz = load ptr, ptr %i.ry, align 8, !tbaa !63
   %i.sa = ptrtoint ptr %i.rz to i64
   %i.sb = ptrtoint ptr %i.rx to i64
   %i.sc = sub i64 %i.sa, %i.sb
@@ -1173,7 +1177,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 bb.c:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !64   ; 2 uses
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !65   ; 2 uses
   %.not4.i.i.i.i.i = icmp eq ptr %i.d, %i.j
   br i1 %.not4.i.i.i.i.i, label %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i.i.i, label %.lr.ph.i.i.i.i.i
 
@@ -1198,7 +1202,7 @@ _ZSt8_DestroyISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpk
   br i1 %.not.i.i.i.i.i, label %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exitthread-pre-split.i.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !2
 
 _ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exitthread-pre-split.i.i.i: ; preds = %_ZSt8_DestroyISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEEEvPT_.exit.i.i.i.i.i
-  %.pr.i.i.i = load ptr, ptr %0, align 8, !tbaa !63
+  %.pr.i.i.i = load ptr, ptr %0, align 8, !tbaa !64
   br label %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i.i.i
 
 _ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i.i.i: ; preds = %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exitthread-pre-split.i.i.i, %bb.c
@@ -1208,7 +1212,7 @@ _ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcp
 
 bb.d:                                             ; preds = %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i.i.i
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.t = load ptr, ptr %i.s, align 8, !tbaa !65
+  %i.t = load ptr, ptr %i.s, align 8, !tbaa !63
   %i.u = ptrtoint ptr %i.t to i64
   %i.v = ptrtoint ptr %i.r to i64
   %i.w = sub i64 %i.u, %i.v
@@ -1235,9 +1239,9 @@ declare void @_ZN5vcpkg6Checks12exit_successERKNS_8LineInfoE(ptr noundef nonnull
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr dso_local void @_ZN5vcpkg4Json6ObjectD2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %0) unnamed_addr #8 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !63     ; 3 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !64     ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !64   ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !65   ; 2 uses
   %.not4.i.i.i = icmp eq ptr %i.a, %i.c
   br i1 %.not4.i.i.i, label %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i, label %.lr.ph.i.i.i
 
@@ -1262,7 +1266,7 @@ _ZSt8_DestroyISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpk
   br i1 %.not.i.i.i, label %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !2
 
 _ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEEEvPT_.exit.i.i.i
-  %.pr.i = load ptr, ptr %0, align 8, !tbaa !63
+  %.pr.i = load ptr, ptr %0, align 8, !tbaa !64
   br label %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i
 
 _ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exitthread-pre-split.i, %bb.a
@@ -1272,7 +1276,7 @@ _ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcp
 
 bb.b:                                             ; preds = %_ZSt8_DestroyIPSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESA_EvT_SC_RSaIT0_E.exit.i
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !65
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !63
   %i.n = ptrtoint ptr %i.m to i64
   %i.o = ptrtoint ptr %i.k to i64
   %i.p = sub i64 %i.n, %i.o
@@ -1675,9 +1679,9 @@ attributes #25 = { noreturn nounwind }
 !60 = !{!"_ZTSNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_Vector_impl_dataE", !59, i64 0, !59, i64 8, !59, i64 16}
 !61 = !{!60, !59, i64 0}
 !62 = !{!"_ZTSNSt12_Vector_baseISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN5vcpkg4Json5ValueEESaISA_EE17_Vector_impl_dataE", !54, i64 0, !54, i64 8, !54, i64 16}
-!63 = !{!62, !54, i64 0}
-!64 = !{!62, !54, i64 8}
-!65 = !{!62, !54, i64 16}
+!63 = !{!62, !54, i64 16}
+!64 = !{!62, !54, i64 0}
+!65 = !{!62, !54, i64 8}
 !66 = !{!"bool", !18, i64 0}
 !67 = !{!"_ZTSN5vcpkg9ExpectedTINS_12FileContentsENS_15LocalizedStringEEE", !18, i64 0, !66, i64 64}
 !68 = !{!67, !66, i64 64}

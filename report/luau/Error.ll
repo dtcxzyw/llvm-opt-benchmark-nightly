@@ -205,15 +205,15 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN4Luau9copyErrorINS_30IncorrectGenericParameterCountEEEvRT_RNS_9TypeArenaERNS_10CloneStateE(ptr noundef nonnull align 8 dereferenceable(128) %0, ptr noundef nonnull align 8 dereferenceable(184) %1, ptr noundef nonnull align 8 dereferenceable(120) %2) local_unnamed_addr #8 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %3 = alloca %"struct.Luau::TypeFun", align 16   ; 11 uses
+  %3 = alloca %"struct.Luau::TypeFun", align 16   ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #32
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   call void @_ZN4Luau5cloneERKNS_7TypeFunERNS_9TypeArenaERNS_10CloneStateE(ptr dead_on_unwind nonnull writable sret(%"struct.Luau::TypeFun") align 8 %3, ptr noundef nonnull align 8 dereferenceable(76) %i.a, ptr noundef nonnull align 8 dereferenceable(184) %1, ptr noundef nonnull align 8 dereferenceable(120) %2)
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !134  ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !352
-  %i.e = load <2 x ptr>, ptr %3, align 16, !tbaa !311
-  store <2 x ptr> %i.e, ptr %i.a, align 8, !tbaa !311
+  %i.e = load <2 x ptr>, ptr %3, align 16
+  store <2 x ptr> %i.e, ptr %i.a, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 16, !tbaa !352
   store ptr %i.g, ptr %i.c, align 8, !tbaa !352
@@ -232,13 +232,15 @@ _ZNSt6vectorIN4Luau21GenericTypeDefinitionESaIS1_EEaSEOS3_.exit.i: ; preds = %bb
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 3 uses
   %i.m = load ptr, ptr %i.k, align 8, !tbaa !136  ; 3 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 64
+  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !353
-  %4 = load <2 x ptr>, ptr %i.l, align 8, !tbaa !312
-  store <2 x ptr> %4, ptr %i.k, align 8, !tbaa !312
-  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 2 uses
-  %5 = load ptr, ptr %i.p, align 8, !tbaa !353
-  store ptr %5, ptr %i.n, align 8, !tbaa !353
+  %5 = load ptr, ptr %i.l, align 8, !tbaa !136
+  store ptr %5, ptr %i.k, align 8, !tbaa !136
+  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 32
+  %6 = load <2 x ptr>, ptr %i.p, align 16
+  %7 = getelementptr inbounds nuw i8, ptr %3, i64 40
+  store <2 x ptr> %6, ptr %4, align 8
   %.not.i.i.i.i.i4.i = icmp eq ptr %i.m, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.l, i8 0, i64 24, i1 false), !tbaa !312
   br i1 %.not.i.i.i.i.i4.i, label %_ZN4Luau7TypeFunaSEOS0_.exit.thread, label %_ZN4Luau7TypeFunaSEOS0_.exit
@@ -262,7 +264,7 @@ _ZN4Luau7TypeFunaSEOS0_.exit:                     ; preds = %_ZNSt6vectorIN4Luau
   br i1 %.not.i.i.i.i, label %_ZNSt6vectorIN4Luau25GenericTypePackDefinitionESaIS1_EED2Ev.exit.i, label %bb.c
 
 bb.c:                                             ; preds = %_ZN4Luau7TypeFunaSEOS0_.exit
-  %i.x = load ptr, ptr %i.p, align 8, !tbaa !353
+  %i.x = load ptr, ptr %7, align 8, !tbaa !353
   %i.y = ptrtoint ptr %i.x to i64
   %i.z = ptrtoint ptr %.pr to i64
   %i.aa = sub i64 %i.y, %i.z

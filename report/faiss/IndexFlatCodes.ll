@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr noundef nonnull align 8 dereferenceable(80) ptr @_ZN5faiss16MaybeOwnedVectorIhEaSEOS1_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 8 dereferenceable(80) %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"struct.faiss::MaybeOwnedVector", align 8 ; 11 uses
+  %2 = alloca %"struct.faiss::MaybeOwnedVector", align 8 ; 13 uses
   %i.a = icmp eq ptr %0, %1
   br i1 %i.a, label %bb.j, label %bb.b
 
@@ -217,17 +217,23 @@ bb.b:                                             ; preds = %bb.a
   store i8 %i.c, ptr %0, align 8, !tbaa !446
   store i8 %i.b, ptr %2, align 8, !tbaa !446
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.g = load <2 x ptr>, ptr %i.e, align 8, !tbaa !131
-  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %4 = load ptr, ptr %3, align 8, !tbaa !73
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %i.g = load <2 x ptr>, ptr %5, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   %i.i = load <2 x ptr>, ptr %i.d, align 8, !tbaa !131
-  store <2 x ptr> %i.g, ptr %i.d, align 8, !tbaa !131
-  store <2 x ptr> %i.i, ptr %i.e, align 8, !tbaa !131
-  %i.j = load <2 x ptr>, ptr %i.h, align 8, !tbaa !131
-  %3 = load <2 x ptr>, ptr %i.f, align 8, !tbaa !131
-  store <2 x ptr> %i.j, ptr %i.f, align 8, !tbaa !131
-  store <2 x ptr> %3, ptr %i.h, align 8, !tbaa !131
+  store ptr %4, ptr %i.d, align 8, !tbaa !73
+  store <2 x ptr> %i.i, ptr %3, align 8, !tbaa !131
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %7 = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %8 = load ptr, ptr %7, align 8, !tbaa !131
+  %i.j = load <2 x ptr>, ptr %i.f, align 8, !tbaa !131
+  store <2 x ptr> %i.g, ptr %i.e, align 8
+  store ptr %8, ptr %6, align 8, !tbaa !131
+  store <2 x ptr> %i.j, ptr %i.h, align 8, !tbaa !131
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
   %i.m = load i64, ptr %i.k, align 8, !tbaa !111
@@ -237,11 +243,11 @@ bb.b:                                             ; preds = %bb.a
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %4 = load <2 x ptr>, ptr %i.p, align 8, !tbaa !132
-  %5 = load ptr, ptr %i.q, align 8, !tbaa !64     ; 8 uses
-  %i.r = load <2 x ptr>, ptr %i.o, align 8, !tbaa !132
-  store <2 x ptr> %i.r, ptr %i.p, align 8, !tbaa !132
-  store <2 x ptr> %4, ptr %i.o, align 8, !tbaa !132
+  %9 = load ptr, ptr %i.q, align 8, !tbaa !64     ; 8 uses
+  %10 = load <2 x ptr>, ptr %i.o, align 8, !tbaa !132
+  %i.r = load <2 x ptr>, ptr %i.p, align 8, !tbaa !132
+  store <2 x ptr> %10, ptr %i.p, align 8, !tbaa !132
+  store <2 x ptr> %i.r, ptr %i.o, align 8, !tbaa !132
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 64 ; 2 uses
   %i.u = load ptr, ptr %i.s, align 8, !tbaa !131
@@ -254,11 +260,11 @@ bb.b:                                             ; preds = %bb.a
   %i.z = load i64, ptr %i.x, align 8, !tbaa !111
   store i64 %i.z, ptr %i.w, align 8, !tbaa !111
   store i64 %i.y, ptr %i.x, align 8, !tbaa !111
-  %.not.i.i.i = icmp eq ptr %5, null
+  %.not.i.i.i = icmp eq ptr %9, null
   br i1 %.not.i.i.i, label %_ZNSt12__shared_ptrIN5faiss21MaybeOwnedVectorOwnerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.aa = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 4 uses
   %i.ab = load atomic i64, ptr %i.aa acquire, align 8 ; 2 uses
   %i.ac = icmp eq i64 %i.ab, 4294967297
   %i.ad = trunc i64 %i.ab to i32                  ; 2 uses
@@ -266,16 +272,16 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   store i32 0, ptr %i.aa, align 8, !tbaa !66
-  %i.ae = getelementptr inbounds nuw i8, ptr %5, i64 12
+  %i.ae = getelementptr inbounds nuw i8, ptr %9, i64 12
   store i32 0, ptr %i.ae, align 4, !tbaa !67
-  %i.af = load ptr, ptr %5, align 8, !tbaa !60
+  %i.af = load ptr, ptr %9, align 8, !tbaa !60
   %i.ag = getelementptr inbounds nuw i8, ptr %i.af, i64 16
   %i.ah = load ptr, ptr %i.ag, align 8
-  call void %i.ah(ptr noundef nonnull align 8 dereferenceable(16) %5) #24, !inline_history !0
-  %i.ai = load ptr, ptr %5, align 8, !tbaa !60
+  call void %i.ah(ptr noundef nonnull align 8 dereferenceable(16) %9) #24, !inline_history !0
+  %i.ai = load ptr, ptr %9, align 8, !tbaa !60
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 24
   %i.ak = load ptr, ptr %i.aj, align 8
-  call void %i.ak(ptr noundef nonnull align 8 dereferenceable(16) %5) #24, !inline_history !0
+  call void %i.ak(ptr noundef nonnull align 8 dereferenceable(16) %9) #24, !inline_history !0
   br label %_ZNSt12__shared_ptrIN5faiss21MaybeOwnedVectorOwnerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i
 
 bb.e:                                             ; preds = %bb.c
@@ -298,11 +304,11 @@ _ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i: ; preds = %bb.g, %b
   br i1 %i.ao, label %bb.h, label %_ZNSt12__shared_ptrIN5faiss21MaybeOwnedVectorOwnerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i, !prof !70
 
 bb.h:                                             ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i
-  call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %5) #24
+  call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %9) #24
   br label %_ZNSt12__shared_ptrIN5faiss21MaybeOwnedVectorOwnerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i
 
 _ZNSt12__shared_ptrIN5faiss21MaybeOwnedVectorOwnerELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i: ; preds = %bb.h, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i, %bb.d, %bb.b
-  %i.ap = load ptr, ptr %i.e, align 8, !tbaa !73  ; 3 uses
+  %i.ap = load ptr, ptr %3, align 8, !tbaa !73    ; 3 uses
   %.not.i.i.i1.i = icmp eq ptr %i.ap, null
   br i1 %.not.i.i.i1.i, label %_ZN5faiss16MaybeOwnedVectorIhED2Ev.exit, label %bb.i
 

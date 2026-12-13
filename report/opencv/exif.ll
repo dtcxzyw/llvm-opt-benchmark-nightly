@@ -205,8 +205,8 @@ bb.bt:                                            ; preds = %bb.bs
   %i.jf = load ptr, ptr %0, align 8, !tbaa !54    ; 3 uses
   %i.jg = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.jh = load ptr, ptr %i.jg, align 8, !tbaa !55
-  %i.ji = load <2 x ptr>, ptr %8, align 16, !tbaa !10
-  store <2 x ptr> %i.ji, ptr %0, align 8, !tbaa !10
+  %i.ji = load <2 x ptr>, ptr %8, align 16
+  store <2 x ptr> %i.ji, ptr %0, align 8
   %i.jj = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.jk = load ptr, ptr %i.jj, align 16, !tbaa !55
   store ptr %i.jk, ptr %i.jg, align 8, !tbaa !55
@@ -239,8 +239,8 @@ bb.bx:                                            ; preds = %bb.bw
   %i.jp = load ptr, ptr %0, align 8, !tbaa !54    ; 3 uses
   %i.jq = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.jr = load ptr, ptr %i.jq, align 8, !tbaa !55
-  %i.js = load <2 x ptr>, ptr %9, align 16, !tbaa !10
-  store <2 x ptr> %i.js, ptr %0, align 8, !tbaa !10
+  %i.js = load <2 x ptr>, ptr %9, align 16
+  store <2 x ptr> %i.js, ptr %0, align 8
   %i.jt = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.ju = load ptr, ptr %i.jt, align 16, !tbaa !55
   store ptr %i.ju, ptr %i.jq, align 8, !tbaa !55
@@ -273,8 +273,8 @@ bb.cb:                                            ; preds = %bb.ca
   %i.jz = load ptr, ptr %0, align 8, !tbaa !54    ; 3 uses
   %i.ka = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.kb = load ptr, ptr %i.ka, align 8, !tbaa !55
-  %i.kc = load <2 x ptr>, ptr %10, align 16, !tbaa !10
-  store <2 x ptr> %i.kc, ptr %0, align 8, !tbaa !10
+  %i.kc = load <2 x ptr>, ptr %10, align 16
+  store <2 x ptr> %i.kc, ptr %0, align 8
   %i.kd = getelementptr inbounds nuw i8, ptr %10, i64 16
   %i.ke = load ptr, ptr %i.kd, align 16, !tbaa !55
   store ptr %i.ke, ptr %i.ka, align 8, !tbaa !55
@@ -339,8 +339,8 @@ bb.cj:                                            ; preds = %bb.ci
   %i.kx = load ptr, ptr %0, align 8, !tbaa !54    ; 3 uses
   %i.ky = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.kz = load ptr, ptr %i.ky, align 8, !tbaa !55
-  %i.la = load <2 x ptr>, ptr %11, align 16, !tbaa !10
-  store <2 x ptr> %i.la, ptr %0, align 8, !tbaa !10
+  %i.la = load <2 x ptr>, ptr %11, align 16
+  store <2 x ptr> %i.la, ptr %0, align 8
   %i.lb = getelementptr inbounds nuw i8, ptr %11, i64 16
   %i.lc = load ptr, ptr %i.lb, align 16, !tbaa !55
   store ptr %i.lc, ptr %i.ky, align 8, !tbaa !55
@@ -743,19 +743,19 @@ bb.a:
   %3 = alloca %"struct.std::_Rb_tree<int, std::pair<const int, cv::ExifEntry_t>, std::_Select1st<std::pair<const int, cv::ExifEntry_t>>, std::less<int>>::_Auto_node", align 8 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
   store ptr %0, ptr %3, align 8, !tbaa !223
-  %i.a = tail call noalias noundef nonnull dereferenceable(128) ptr @_Znwm(i64 noundef 128) #26 ; 11 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(128) ptr @_Znwm(i64 noundef 128) #26 ; 12 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 3 uses
   %i.c = load i16, ptr %2, align 8, !tbaa !57
   %i.d = zext i16 %i.c to i32
   store i32 %i.d, ptr %i.b, align 8, !tbaa !225
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 40 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %4 = load <2 x ptr>, ptr %i.f, align 8, !tbaa !10
-  store <2 x ptr> %4, ptr %i.e, align 8, !tbaa !10
-  %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 56 ; 2 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %5 = load ptr, ptr %i.h, align 8, !tbaa !55
-  store ptr %5, ptr %i.g, align 8, !tbaa !55
+  %4 = load ptr, ptr %i.f, align 8, !tbaa !54
+  store ptr %4, ptr %i.e, align 8, !tbaa !54
+  %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 48
+  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %5 = load <2 x ptr>, ptr %i.h, align 8
+  store <2 x ptr> %5, ptr %i.g, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %i.f, i8 0, i64 24, i1 false), !tbaa !10
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 64 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
@@ -852,7 +852,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i: ; pred
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZNSt8_Rb_treeIiSt4pairIKiN2cv11ExifEntry_tEESt10_Select1stIS4_ESt4lessIiESaIS4_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS4_E.exit.i, label %bb.i
 
 bb.i:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i
-  %i.as = load ptr, ptr %i.g, align 8, !tbaa !55
+  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 56
+  %i.as = load ptr, ptr %6, align 8, !tbaa !55
   %i.at = ptrtoint ptr %i.as to i64
   %i.au = ptrtoint ptr %i.ar to i64
   %i.av = sub i64 %i.at, %i.au

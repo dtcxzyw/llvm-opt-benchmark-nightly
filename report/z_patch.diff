@@ -1,0 +1,711 @@
+diff --git a/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp b/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
+index 3e3588c294695..496738e435f26 100644
+--- a/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
++++ b/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
+@@ -36,6 +36,7 @@
+ #include "llvm/ProfileData/InstrProf.h"
+ #include "llvm/Support/Casting.h"
+ #include "llvm/Support/CommandLine.h"
++#include "llvm/Support/MathExtras.h"
+ #include "llvm/Transforms/Utils/BasicBlockUtils.h"
+ #include "llvm/Transforms/Utils/BuildLibCalls.h"
+ #include "llvm/Transforms/Utils/Local.h"
+@@ -59,6 +60,33 @@ STATISTIC(NumMemSetsGuarded, "Number of memsets guarded for a zero length");
+ STATISTIC(NumTableBasedLowBitsMask,
+           "Number of low-bits mask table loads folded to (1 << i) - 1");
+ 
++// Count each single-use load/store/load/store pattern once, at the first
++// failed check or at the selected transform.
++STATISTIC(NumCopyCandidates,
++          "Number of single-use scalar copy pairs considered");
++STATISTIC(NumCopyNonAdjacent, "Number of copy pairs without proven adjacency");
++STATISTIC(NumCopyOffsetMismatch,
++          "Number of copy pairs rejected by the 16-byte offset heuristic");
++STATISTIC(NumCopyUnsupportedMetadata,
++          "Number of copy pairs with unsupported metadata");
++STATISTIC(NumCopyMayAlias,
++          "Number of copy pairs that may have a store-to-load dependence");
++STATISTIC(NumWideCopies, "Number of adjacent copies widened");
++STATISTIC(NumReorderedCopies, "Number of adjacent copies reordered");
++
++// Each reordered pair has exactly one reason for keeping the scalar accesses.
++STATISTIC(NumCopyIllegalType,
++          "Number of copies reordered due to an illegal vector type");
++STATISTIC(NumCopyIllegalAccess,
++          "Number of copies reordered due to illegal vector accesses");
++STATISTIC(
++    NumCopySlowAccess,
++    "Number of copies reordered due to slow or illegal misaligned access");
++STATISTIC(NumCopyInvalidCost,
++          "Number of copies reordered due to an invalid cost");
++STATISTIC(NumCopyNoCostGain,
++          "Number of copies reordered because widening was not cheaper");
++
+ static cl::opt<unsigned> MaxInstrsToScan(
+     "aggressive-instcombine-max-scan-instrs", cl::init(64), cl::Hidden,
+     cl::desc("Max number of instructions to scan for aggressive instcombine."));
+@@ -1639,6 +1667,206 @@ static bool foldConsecutiveLoads(Instruction &I, const DataLayout &DL,
+   return true;
+ }
+ 
++namespace {
++
++struct CopyPair {
++  LoadInst *L0;
++  StoreInst *S0;
++  LoadInst *L1;
++  StoreInst *S1;
++
++  bool shouldWiden(FixedVectorType *VT, const DataLayout &DL,
++                   TargetTransformInfo &TTI) const;
++  void apply(const DataLayout &DL, TargetTransformInfo &TTI) const;
++};
++
++} // end anonymous namespace
++
++static bool canCombineCopies(const Function &F) {
++  return !F.hasOptSize() && !F.hasFnAttribute(Attribute::NoImplicitFloat) &&
++         !F.hasFnAttribute(Attribute::Naked) &&
++         !F.hasFnAttribute(Attribute::SanitizeThread) &&
++         !F.hasFnAttribute(Attribute::SanitizeAddress) &&
++         !F.hasFnAttribute(Attribute::SanitizeMemory);
++}
++
++// The two lanes may have different AA tags. Drop them on the vector access
++// and leave accesses with other metadata (e.g. !nontemporal) alone.
++static bool hasOnlyAATags(const Instruction &I) {
++  if (!I.hasMetadataOtherThanDebugLoc())
++    return true;
++  SmallVector<std::pair<unsigned, MDNode *>, 4> MDs;
++  I.getAllMetadataOtherThanDebugLoc(MDs);
++  return llvm::all_of(MDs, [](const auto &MD) {
++    return MD.first == LLVMContext::MD_tbaa ||
++           MD.first == LLVMContext::MD_alias_scope ||
++           MD.first == LLVMContext::MD_noalias;
++  });
++}
++
++static bool getAdjacentCopyOffset(Value *P0, Value *P1, const DataLayout &DL,
++                                  int64_t &Offset0) {
++  if (P0->getType() != P1->getType())
++    return false;
++  int64_t Offset1, Distance;
++  Value *Base0 = GetPointerBaseWithConstantOffset(P0, Offset0, DL,
++                                                  /*AllowNonInbounds=*/false);
++  Value *Base1 = GetPointerBaseWithConstantOffset(P1, Offset1, DL,
++                                                  /*AllowNonInbounds=*/false);
++  return Base0 == Base1 && Base0->getType() == P0->getType() &&
++         !SubOverflow(Offset1, Offset0, Distance) && Distance == 8;
++}
++
++/// Match two direct copies in load, store, load, store order. By requiring
++/// consecutive memory operations, the only dependence we need to disprove
++/// is the one between the first store and the second load.
++static std::optional<CopyPair> matchCopyPair(StoreInst &S1,
++                                             const DataLayout &DL,
++                                             BatchAAResults &AA,
++                                             unsigned MaxDistance) {
++  auto *L1 = dyn_cast<LoadInst>(S1.getValueOperand());
++  if (!L1 || !L1->hasOneUse() || !L1->isSimple() || !S1.isSimple())
++    return std::nullopt;
++  Type *Ty = L1->getType();
++  if (!Ty->isIntegerTy(64) &&
++      !(Ty->isPointerTy() && DL.getTypeSizeInBits(Ty) == 64 &&
++        !DL.isNonIntegralPointerType(Ty)))
++    return std::nullopt;
++
++  auto It = S1.getIterator();
++  auto Begin = S1.getParent()->begin();
++  auto PreviousAccess = [&]() -> Instruction * {
++    while (It != Begin && MaxDistance) {
++      --MaxDistance;
++      Instruction &I = *--It;
++      if (isa<CallBase>(I) || I.isAtomic() ||
++          !isGuaranteedToTransferExecutionToSuccessor(&I))
++        return nullptr;
++      if (I.mayReadOrWriteMemory())
++        return &I;
++    }
++    return nullptr;
++  };
++
++  if (PreviousAccess() != L1)
++    return std::nullopt;
++  auto *S0 = dyn_cast_or_null<StoreInst>(PreviousAccess());
++  if (!S0 || !S0->isSimple())
++    return std::nullopt;
++  auto *L0 = dyn_cast<LoadInst>(S0->getValueOperand());
++  if (!L0 || L0->getType() != Ty || !L0->hasOneUse() || !L0->isSimple() ||
++      PreviousAccess() != L0)
++    return std::nullopt;
++
++  ++NumCopyCandidates;
++  int64_t SrcOffset, DstOffset;
++  if (!getAdjacentCopyOffset(L0->getPointerOperand(), L1->getPointerOperand(),
++                             DL, SrcOffset) ||
++      !getAdjacentCopyOffset(S0->getPointerOperand(), S1.getPointerOperand(),
++                             DL, DstOffset)) {
++    ++NumCopyNonAdjacent;
++    return std::nullopt;
++  }
++
++  // Avoid taking the middle two lanes of adjacent 16-byte groups. These
++  // relative offsets do not imply a stronger access alignment.
++  if (SrcOffset % 16 || DstOffset % 16) {
++    ++NumCopyOffsetMismatch;
++    return std::nullopt;
++  }
++  if (!hasOnlyAATags(*L0) || !hasOnlyAATags(*S0) || !hasOnlyAATags(*L1) ||
++      !hasOnlyAATags(S1)) {
++    ++NumCopyUnsupportedMetadata;
++    return std::nullopt;
++  }
++  if (!AA.isNoAlias(MemoryLocation::get(S0).getWithoutAATags(),
++                    MemoryLocation::get(L1).getWithoutAATags())) {
++    ++NumCopyMayAlias;
++    return std::nullopt;
++  }
++  return CopyPair{L0, S0, L1, &S1};
++}
++
++bool CopyPair::shouldWiden(FixedVectorType *VT, const DataLayout &DL,
++                           TargetTransformInfo &TTI) const {
++  if (!TTI.isTypeLegal(VT)) {
++    ++NumCopyIllegalType;
++    return false;
++  }
++  if (!TTI.isLegalToVectorizeLoad(L0) || !TTI.isLegalToVectorizeLoad(L1) ||
++      !TTI.isLegalToVectorizeStore(S0) || !TTI.isLegalToVectorizeStore(S1)) {
++    ++NumCopyIllegalAccess;
++    return false;
++  }
++
++  unsigned Bytes = DL.getTypeStoreSize(VT).getFixedValue();
++  auto IsFast = [&](Instruction *I) {
++    Align A = getLoadStoreAlignment(I);
++    if (A >= DL.getABITypeAlign(VT))
++      return true;
++    unsigned Fast = 0;
++    return TTI.allowsMisalignedMemoryAccesses(VT->getContext(), Bytes * 8,
++                                              getLoadStoreAddressSpace(I), A,
++                                              &Fast) &&
++           Fast;
++  };
++  if (!IsFast(L0) || !IsFast(S0)) {
++    ++NumCopySlowAccess;
++    return false;
++  }
++  if (!TTI.isLegalToVectorizeLoadChain(Bytes, L0->getAlign(),
++                                       L0->getPointerAddressSpace()) ||
++      !TTI.isLegalToVectorizeStoreChain(Bytes, S0->getAlign(),
++                                        S0->getPointerAddressSpace())) {
++    ++NumCopyIllegalAccess;
++    return false;
++  }
++
++  // A single-use copy needs no inserts or extracts.
++  auto Cost = [&](Instruction *I, Type *Ty) {
++    return TTI.getMemoryOpCost(I->getOpcode(), Ty, getLoadStoreAlignment(I),
++                               getLoadStoreAddressSpace(I),
++                               TTI::TCK_RecipThroughput);
++  };
++  Type *Ty = L0->getType();
++  InstructionCost Scalar =
++      Cost(L0, Ty) + Cost(S0, Ty) + Cost(L1, Ty) + Cost(S1, Ty);
++  InstructionCost Vector = Cost(L0, VT) + Cost(S0, VT);
++  if (!Scalar.isValid() || !Vector.isValid()) {
++    ++NumCopyInvalidCost;
++    return false;
++  }
++  if (Vector >= Scalar) {
++    ++NumCopyNoCostGain;
++    return false;
++  }
++  return true;
++}
++
++void CopyPair::apply(const DataLayout &DL, TargetTransformInfo &TTI) const {
++  auto *VT = FixedVectorType::get(L0->getType(), 2);
++  if (!shouldWiden(VT, DL, TTI)) {
++    // Group the loads and stores for the backend without introducing a vector.
++    S0->moveAfter(L1);
++    ++NumReorderedCopies;
++    return;
++  }
++
++  IRBuilder<> B(L0);
++  B.SetCurrentDebugLocation(
++      DebugLoc::getMergedLocation(L0->getDebugLoc(), L1->getDebugLoc()));
++  Value *V = B.CreateAlignedLoad(VT, L0->getPointerOperand(), L0->getAlign());
++  B.SetInsertPoint(S1);
++  B.SetCurrentDebugLocation(
++      DebugLoc::getMergedLocation(S0->getDebugLoc(), S1->getDebugLoc()));
++  B.CreateAlignedStore(V, S0->getPointerOperand(), S0->getAlign());
++  S0->eraseFromParent();
++  S1->eraseFromParent();
++  L0->eraseFromParent();
++  L1->eraseFromParent();
++  ++NumWideCopies;
++}
++
+ /// ValWidth bits starting at ValOffset of Val stored at PtrBase+PtrOffset.
+ struct PartStore {
+   Value *PtrBase;
+@@ -1771,15 +1999,24 @@ static bool mergePartStores(SmallVectorImpl<PartStore> &Parts,
+ }
+ 
+ static bool foldConsecutiveStores(BasicBlock &BB, const DataLayout &DL,
+-                                  TargetTransformInfo &TTI, AliasAnalysis &AA) {
++                                  TargetTransformInfo &TTI, AliasAnalysis &AA,
++                                  bool TryCopies) {
+   // FIXME: Add big endian support.
+   if (DL.isBigEndian())
+     return false;
+ 
+   BatchAAResults BatchAA(AA);
++  SmallVector<CopyPair, 4> Copies;
+   SmallVector<PartStore, 8> Parts;
+   bool MadeChange = false;
+   for (Instruction &I : make_early_inc_range(BB)) {
++    // A copy stores a load directly, so it cannot be a part store.
++    if (TryCopies && isa<StoreInst>(I)) {
++      if (auto Pair =
++              matchCopyPair(cast<StoreInst>(I), DL, BatchAA, MaxInstrsToScan))
++        Copies.push_back(*Pair);
++    }
++
+     if (std::optional<PartStore> Part = matchPartStore(I, DL)) {
+       if (Parts.empty() || Part->isCompatibleWith(Parts[0])) {
+         Parts.push_back(std::move(*Part));
+@@ -1806,7 +2043,12 @@ static bool foldConsecutiveStores(BasicBlock &BB, const DataLayout &DL,
+   }
+ 
+   MadeChange |= mergePartStores(Parts, DL, TTI);
+-  return MadeChange;
++
++  // The second lane of a pair cannot start another pair. Defer changes
++  // until after the scan so no AA queries see reordered memory operations.
++  for (const CopyPair &Pair : Copies)
++    Pair.apply(DL, TTI);
++  return MadeChange || !Copies.empty();
+ }
+ 
+ /// Combine away instructions providing they are still equivalent when compared
+@@ -2666,6 +2908,7 @@ static bool foldUnusualPatterns(Function &F, DominatorTree &DT,
+                                 TargetTransformInfo &TTI,
+                                 TargetLibraryInfo &TLI, AliasAnalysis &AA,
+                                 AssumptionCache &AC, bool &MadeCFGChange) {
++  const bool TryCopies = canCombineCopies(F);
+   bool MadeChange = false;
+   for (BasicBlock &BB : F) {
+     // Ignore unreachable basic blocks.
+@@ -2727,7 +2970,7 @@ static bool foldUnusualPatterns(Function &F, DominatorTree &DT,
+     }
+ 
+     // Do this separately to avoid redundantly scanning stores multiple times.
+-    MadeChange |= foldConsecutiveStores(BB, DL, TTI, AA);
++    MadeChange |= foldConsecutiveStores(BB, DL, TTI, AA, TryCopies);
+   }
+ 
+   // We're done with transforms, so remove dead instructions.
+diff --git a/llvm/test/Transforms/AggressiveInstCombine/RISCV/adjacent-copies.ll b/llvm/test/Transforms/AggressiveInstCombine/RISCV/adjacent-copies.ll
+new file mode 100644
+index 0000000000000..63e81ddf58359
+--- /dev/null
++++ b/llvm/test/Transforms/AggressiveInstCombine/RISCV/adjacent-copies.ll
+@@ -0,0 +1,57 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 6
++; RUN: opt -S -passes=aggressive-instcombine -mtriple=riscv64 -mattr=+m,+a,+f,+d,+c < %s | FileCheck %s
++; RUN: %if asserts %{ opt -passes=aggressive-instcombine -mtriple=riscv64 -mattr=+m,+a,+f,+d,+c \
++; RUN:   -disable-output -stats -stats-json < %s 2>&1 | FileCheck %s --check-prefix=SCALAR %}
++; RUN: %if asserts %{ opt -passes=aggressive-instcombine -mtriple=riscv64 -mattr=+m,+a,+f,+d,+c,+v \
++; RUN:   -disable-output -stats -stats-json < %s 2>&1 | FileCheck %s --check-prefix=RVV %}
++
++; SCALAR-DAG: "aggressive-instcombine.NumCopyCandidates": 2{{(,|$)}}
++; SCALAR-DAG: "aggressive-instcombine.NumCopyIllegalType": 2{{(,|$)}}
++; SCALAR-DAG: "aggressive-instcombine.NumReorderedCopies": 2{{(,|$)}}
++
++; RVV-DAG: "aggressive-instcombine.NumCopyCandidates": 2{{(,|$)}}
++; RVV-DAG: "aggressive-instcombine.NumCopySlowAccess": 2{{(,|$)}}
++; RVV-DAG: "aggressive-instcombine.NumReorderedCopies": 2{{(,|$)}}
++
++; Without V, keep the accesses scalar and group the two loads.
++define void @copy_i64(ptr %p) {
++; CHECK-LABEL: define void @copy_i64(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0:[0-9]+]] {
++; CHECK-NEXT:    [[S1:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 1
++; CHECK-NEXT:    [[DST:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 2
++; CHECK-NEXT:    [[D1:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 3
++; CHECK-NEXT:    [[A:%.*]] = load i64, ptr [[P]], align 8
++; CHECK-NEXT:    [[B:%.*]] = load i64, ptr [[S1]], align 8
++; CHECK-NEXT:    store i64 [[A]], ptr [[DST]], align 8
++; CHECK-NEXT:    store i64 [[B]], ptr [[D1]], align 8
++; CHECK-NEXT:    ret void
++;
++  %s1 = getelementptr inbounds i64, ptr %p, i64 1
++  %dst = getelementptr inbounds i64, ptr %p, i64 2
++  %d1 = getelementptr inbounds i64, ptr %p, i64 3
++  %a = load i64, ptr %p, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++define void @copy_ptr(ptr noalias %dst, ptr %src) {
++; CHECK-LABEL: define void @copy_ptr(
++; CHECK-SAME: ptr noalias [[DST:%.*]], ptr [[SRC:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[A:%.*]] = load ptr, ptr [[SRC]], align 8
++; CHECK-NEXT:    [[S1:%.*]] = getelementptr inbounds ptr, ptr [[SRC]], i64 1
++; CHECK-NEXT:    [[B:%.*]] = load ptr, ptr [[S1]], align 8
++; CHECK-NEXT:    store ptr [[A]], ptr [[DST]], align 8
++; CHECK-NEXT:    [[D1:%.*]] = getelementptr inbounds ptr, ptr [[DST]], i64 1
++; CHECK-NEXT:    store ptr [[B]], ptr [[D1]], align 8
++; CHECK-NEXT:    ret void
++;
++  %a = load ptr, ptr %src, align 8
++  store ptr %a, ptr %dst, align 8
++  %s1 = getelementptr inbounds ptr, ptr %src, i64 1
++  %b = load ptr, ptr %s1, align 8
++  %d1 = getelementptr inbounds ptr, ptr %dst, i64 1
++  store ptr %b, ptr %d1, align 8
++  ret void
++}
+diff --git a/llvm/test/Transforms/AggressiveInstCombine/X86/adjacent-copies-negative.ll b/llvm/test/Transforms/AggressiveInstCombine/X86/adjacent-copies-negative.ll
+new file mode 100644
+index 0000000000000..46081885f55e3
+--- /dev/null
++++ b/llvm/test/Transforms/AggressiveInstCombine/X86/adjacent-copies-negative.ll
+@@ -0,0 +1,213 @@
++; RUN: opt -S -passes=verify -mtriple=x86_64 -mcpu=x86-64 < %s -o %t.before
++; RUN: opt -S -passes=aggressive-instcombine -mtriple=x86_64 -mcpu=x86-64 < %s -o %t.after
++; RUN: diff %t.before %t.after
++; RUN: %if asserts %{ opt -passes=aggressive-instcombine -mtriple=x86_64 -mcpu=x86-64 \
++; RUN:   -disable-output -stats -stats-json < %s 2>&1 | FileCheck %s --check-prefix=STATS %}
++
++; STATS-DAG: "aggressive-instcombine.NumCopyCandidates": 6{{(,|$)}}
++; STATS-DAG: "aggressive-instcombine.NumCopyMayAlias": 2{{(,|$)}}
++; STATS-DAG: "aggressive-instcombine.NumCopyNonAdjacent": 1{{(,|$)}}
++; STATS-DAG: "aggressive-instcombine.NumCopyOffsetMismatch": 2{{(,|$)}}
++; STATS-DAG: "aggressive-instcombine.NumCopyUnsupportedMetadata": 1{{(,|$)}}
++
++; Neither widening nor scalar reordering is expected in these cases.
++
++target datalayout = "e-p:64:64-p1:64:64-p2:32:32-i64:64-ni:1"
++
++declare void @barrier() nounwind willreturn memory(none)
++
++define void @may_alias(ptr %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++; Metadata alone must not establish independence for motion.
++define void @aa_tags_only(ptr %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8, !alias.scope !0
++  %b = load i64, ptr %s1, align 8, !noalias !0
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++define i64 @shared_load(ptr noalias %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret i64 %a
++}
++
++define i64 @shared_second_load(ptr noalias %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret i64 %b
++}
++
++define void @shifted_source(ptr noalias %dst, ptr %src) {
++  %s0 = getelementptr inbounds i8, ptr %src, i64 8
++  %s1 = getelementptr inbounds i8, ptr %src, i64 16
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %s0, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++define void @shifted_destination(ptr noalias %dst, ptr %src) {
++  %d0 = getelementptr inbounds i8, ptr %dst, i64 8
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 16
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %d0, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++define void @non_inbounds(ptr noalias %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++define i64 @intervening_read(ptr noalias %dst, ptr %src, ptr noalias %other) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8
++  %c = load i64, ptr %other, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret i64 %c
++}
++
++define void @intervening_call(ptr noalias %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8
++  call void @barrier()
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++define void @volatile_store(ptr noalias %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store volatile i64 %b, ptr %d1, align 8
++  ret void
++}
++
++define void @atomic_load(ptr noalias %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load atomic i64, ptr %src unordered, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++define void @nontemporal(ptr noalias %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8, !nontemporal !3
++  ret void
++}
++
++define void @nonintegral_pointer(ptr noalias %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load ptr addrspace(1), ptr %src, align 8
++  store ptr addrspace(1) %a, ptr %dst, align 8
++  %b = load ptr addrspace(1), ptr %s1, align 8
++  store ptr addrspace(1) %b, ptr %d1, align 8
++  ret void
++}
++
++define void @narrow_pointer(ptr noalias %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load ptr addrspace(2), ptr %src, align 8
++  store ptr addrspace(2) %a, ptr %dst, align 8
++  %b = load ptr addrspace(2), ptr %s1, align 8
++  store ptr addrspace(2) %b, ptr %d1, align 8
++  ret void
++}
++
++define void @optsize(ptr noalias %dst, ptr %src) optsize {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++define void @no_implicit_float(ptr noalias %dst, ptr %src) noimplicitfloat {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++define void @already_grouped(ptr noalias %dst, ptr %src) {
++  %s1 = getelementptr inbounds i8, ptr %src, i64 8
++  %d1 = getelementptr inbounds i8, ptr %dst, i64 8
++  %a = load i64, ptr %src, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %a, ptr %dst, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++; Individual load or store pairs are outside the copy transform.
++define i64 @just_loads(ptr %src) {
++  %s1 = getelementptr inbounds i64, ptr %src, i64 1
++  %a = load i64, ptr %src, align 8
++  %b = load i64, ptr %s1, align 8
++  %sum = add i64 %a, %b
++  ret i64 %sum
++}
++
++define void @just_stores(ptr %dst, i64 %a, i64 %b) {
++  %d1 = getelementptr inbounds i64, ptr %dst, i64 1
++  store i64 %a, ptr %dst, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++!0 = !{!1}
++!1 = distinct !{!1, !2}
++!2 = distinct !{!2}
++!3 = !{i32 1}
+diff --git a/llvm/test/Transforms/AggressiveInstCombine/X86/adjacent-copies.ll b/llvm/test/Transforms/AggressiveInstCombine/X86/adjacent-copies.ll
+new file mode 100644
+index 0000000000000..dc1af5dc7a0a1
+--- /dev/null
++++ b/llvm/test/Transforms/AggressiveInstCombine/X86/adjacent-copies.ll
+@@ -0,0 +1,113 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 6
++; RUN: opt -S -passes=aggressive-instcombine -mtriple=x86_64 -mcpu=x86-64 < %s | FileCheck %s
++; RUN: opt -S -passes=aggressive-instcombine -mtriple=x86_64 -mcpu=x86-64 -aggressive-instcombine-max-scan-instrs=0 < %s | FileCheck %s --check-prefix=NOSCAN
++; RUN: %if asserts %{ opt -passes=aggressive-instcombine -mtriple=x86_64 -mcpu=x86-64 \
++; RUN:   -disable-output -stats -stats-json < %s 2>&1 | FileCheck %s --check-prefix=STATS %}
++
++; STATS-DAG: "aggressive-instcombine.NumCopyCandidates": 5{{(,|$)}}
++; STATS-DAG: "aggressive-instcombine.NumCopyOffsetMismatch": 1{{(,|$)}}
++; STATS-DAG: "aggressive-instcombine.NumWideCopies": 4{{(,|$)}}
++
++; The relative offsets do not imply 16-byte alignment.
++define void @copy_ptr(ptr noalias %dst, ptr %src) {
++; CHECK-LABEL: define void @copy_ptr(
++; CHECK-SAME: ptr noalias [[DST:%.*]], ptr [[SRC:%.*]]) #[[ATTR0:[0-9]+]] {
++; CHECK-NEXT:    [[TMP1:%.*]] = load <2 x ptr>, ptr [[SRC]], align 8
++; CHECK-NEXT:    store <2 x ptr> [[TMP1]], ptr [[DST]], align 8
++; CHECK-NEXT:    ret void
++;
++; NOSCAN-LABEL: define void @copy_ptr(
++; NOSCAN-SAME: ptr noalias [[DST:%.*]], ptr [[SRC:%.*]]) #[[ATTR0:[0-9]+]] {
++; NOSCAN-NEXT:    [[A:%.*]] = load ptr, ptr [[SRC]], align 8
++; NOSCAN-NEXT:    store ptr [[A]], ptr [[DST]], align 8
++; NOSCAN-NEXT:    [[S1:%.*]] = getelementptr inbounds ptr, ptr [[SRC]], i64 1
++; NOSCAN-NEXT:    [[B:%.*]] = load ptr, ptr [[S1]], align 8
++; NOSCAN-NEXT:    [[D1:%.*]] = getelementptr inbounds ptr, ptr [[DST]], i64 1
++; NOSCAN-NEXT:    store ptr [[B]], ptr [[D1]], align 8
++; NOSCAN-NEXT:    ret void
++;
++  %a = load ptr, ptr %src, align 8
++  store ptr %a, ptr %dst, align 8
++  %s1 = getelementptr inbounds ptr, ptr %src, i64 1
++  %b = load ptr, ptr %s1, align 8
++  %d1 = getelementptr inbounds ptr, ptr %dst, i64 1
++  store ptr %b, ptr %d1, align 8
++  ret void
++}
++
++; A shared base is fine when the first store and second load are disjoint.
++define void @copy_i64(ptr %p) {
++; CHECK-LABEL: define void @copy_i64(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[DST:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 2
++; CHECK-NEXT:    [[TMP1:%.*]] = load <2 x i64>, ptr [[P]], align 8
++; CHECK-NEXT:    store <2 x i64> [[TMP1]], ptr [[DST]], align 8
++; CHECK-NEXT:    ret void
++;
++; NOSCAN-LABEL: define void @copy_i64(
++; NOSCAN-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; NOSCAN-NEXT:    [[S1:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 1
++; NOSCAN-NEXT:    [[DST:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 2
++; NOSCAN-NEXT:    [[D1:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 3
++; NOSCAN-NEXT:    [[A:%.*]] = load i64, ptr [[P]], align 8
++; NOSCAN-NEXT:    store i64 [[A]], ptr [[DST]], align 8
++; NOSCAN-NEXT:    [[B:%.*]] = load i64, ptr [[S1]], align 8
++; NOSCAN-NEXT:    store i64 [[B]], ptr [[D1]], align 8
++; NOSCAN-NEXT:    ret void
++;
++  %s1 = getelementptr inbounds i64, ptr %p, i64 1
++  %dst = getelementptr inbounds i64, ptr %p, i64 2
++  %d1 = getelementptr inbounds i64, ptr %p, i64 3
++  %a = load i64, ptr %p, align 8
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  ret void
++}
++
++; Only form the two pairs starting at offsets 0 and 16.
++define void @two_pairs(ptr noalias %dst, ptr %src) {
++; CHECK-LABEL: define void @two_pairs(
++; CHECK-SAME: ptr noalias [[DST:%.*]], ptr [[SRC:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[S2:%.*]] = getelementptr inbounds i64, ptr [[SRC]], i64 2
++; CHECK-NEXT:    [[D2:%.*]] = getelementptr inbounds i64, ptr [[DST]], i64 2
++; CHECK-NEXT:    [[TMP1:%.*]] = load <2 x i64>, ptr [[SRC]], align 16
++; CHECK-NEXT:    store <2 x i64> [[TMP1]], ptr [[DST]], align 8
++; CHECK-NEXT:    [[TMP2:%.*]] = load <2 x i64>, ptr [[S2]], align 16
++; CHECK-NEXT:    store <2 x i64> [[TMP2]], ptr [[D2]], align 8
++; CHECK-NEXT:    ret void
++;
++; NOSCAN-LABEL: define void @two_pairs(
++; NOSCAN-SAME: ptr noalias [[DST:%.*]], ptr [[SRC:%.*]]) #[[ATTR0]] {
++; NOSCAN-NEXT:    [[S1:%.*]] = getelementptr inbounds i64, ptr [[SRC]], i64 1
++; NOSCAN-NEXT:    [[S2:%.*]] = getelementptr inbounds i64, ptr [[SRC]], i64 2
++; NOSCAN-NEXT:    [[S3:%.*]] = getelementptr inbounds i64, ptr [[SRC]], i64 3
++; NOSCAN-NEXT:    [[D1:%.*]] = getelementptr inbounds i64, ptr [[DST]], i64 1
++; NOSCAN-NEXT:    [[D2:%.*]] = getelementptr inbounds i64, ptr [[DST]], i64 2
++; NOSCAN-NEXT:    [[D3:%.*]] = getelementptr inbounds i64, ptr [[DST]], i64 3
++; NOSCAN-NEXT:    [[A:%.*]] = load i64, ptr [[SRC]], align 16
++; NOSCAN-NEXT:    store i64 [[A]], ptr [[DST]], align 8
++; NOSCAN-NEXT:    [[B:%.*]] = load i64, ptr [[S1]], align 8
++; NOSCAN-NEXT:    store i64 [[B]], ptr [[D1]], align 8
++; NOSCAN-NEXT:    [[C:%.*]] = load i64, ptr [[S2]], align 16
++; NOSCAN-NEXT:    store i64 [[C]], ptr [[D2]], align 8
++; NOSCAN-NEXT:    [[D:%.*]] = load i64, ptr [[S3]], align 8
++; NOSCAN-NEXT:    store i64 [[D]], ptr [[D3]], align 8
++; NOSCAN-NEXT:    ret void
++;
++  %s1 = getelementptr inbounds i64, ptr %src, i64 1
++  %s2 = getelementptr inbounds i64, ptr %src, i64 2
++  %s3 = getelementptr inbounds i64, ptr %src, i64 3
++  %d1 = getelementptr inbounds i64, ptr %dst, i64 1
++  %d2 = getelementptr inbounds i64, ptr %dst, i64 2
++  %d3 = getelementptr inbounds i64, ptr %dst, i64 3
++  %a = load i64, ptr %src, align 16
++  store i64 %a, ptr %dst, align 8
++  %b = load i64, ptr %s1, align 8
++  store i64 %b, ptr %d1, align 8
++  %c = load i64, ptr %s2, align 16
++  store i64 %c, ptr %d2, align 8
++  %d = load i64, ptr %s3, align 8
++  store i64 %d, ptr %d3, align 8
++  ret void
++}

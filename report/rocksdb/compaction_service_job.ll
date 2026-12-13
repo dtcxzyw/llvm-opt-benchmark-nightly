@@ -204,7 +204,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit393: ; preds = %bb
   %i.yl = getelementptr inbounds nuw i8, ptr %45, i64 8 ; 3 uses
   %i.ym = getelementptr inbounds nuw i8, ptr %48, i64 16 ; 2 uses
   %i.yn = getelementptr inbounds nuw i8, ptr %48, i64 24
-  %i.yo = getelementptr inbounds nuw i8, ptr %48, i64 32
+  %i.yo = getelementptr inbounds nuw i8, ptr %48, i64 32 ; 2 uses
   %i.yp = getelementptr inbounds nuw i8, ptr %48, i64 40
   %i.yq = getelementptr inbounds nuw i8, ptr %48, i64 48 ; 2 uses
   %i.yr = getelementptr inbounds nuw i8, ptr %48, i64 64 ; 2 uses
@@ -252,7 +252,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit393: ; preds = %bb
   %i.aag = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
   %i.aah = getelementptr inbounds nuw i8, ptr %52, i64 16 ; 2 uses
   %i.aai = getelementptr inbounds nuw i8, ptr %52, i64 24
-  %i.aaj = getelementptr inbounds nuw i8, ptr %52, i64 32
+  %i.aaj = getelementptr inbounds nuw i8, ptr %52, i64 32 ; 2 uses
   %i.aak = getelementptr inbounds nuw i8, ptr %48, i64 200
   %i.aal = getelementptr inbounds nuw i8, ptr %48, i64 216
   %i.aam = getelementptr inbounds nuw i8, ptr %48, i64 190
@@ -655,8 +655,10 @@ bb.go:                                            ; preds = %bb.gn
           to label %bb.gp unwind label %bb.gu     ; 0 uses
 
 bb.gp:                                            ; preds = %bb.go
-  %53 = load <4 x i64>, ptr %i.aah, align 8, !tbaa !416
-  store <4 x i64> %53, ptr %i.ym, align 8, !tbaa !416
+  %53 = load <2 x i64>, ptr %i.aah, align 8
+  store <2 x i64> %53, ptr %i.ym, align 8
+  %54 = load <2 x i64>, ptr %i.aaj, align 8
+  store <2 x i64> %54, ptr %i.yo, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %52) #27
   %i.air = getelementptr inbounds nuw i8, ptr %.sroa.0560.0647, i64 56
   %i.ais = load ptr, ptr %i.air, align 8, !tbaa !41

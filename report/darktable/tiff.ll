@@ -204,7 +204,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define void @gui_init(ptr noundef %0) local_unnamed_addr #8 {
 bb.a:
-  %i.a = alloca [6 x ptr], align 8                ; 4 uses
+  %i.a = alloca [6 x ptr], align 16               ; 5 uses
   %i.b = tail call noalias dereferenceable_or_null(40) ptr @malloc(i64 noundef 40) #16 ; 10 uses
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.c, label %bb.b
@@ -236,7 +236,7 @@ bb.b:                                             ; preds = %bb.a
   %i.u = load ptr, ptr %i.p, align 8, !tbaa !75
   tail call void @gtk_widget_set_no_show_all(ptr noundef %i.u, i32 noundef 1) #15
   %i.v = tail call ptr @dt_bauhaus_combobox_new_full(ptr noundef %0, ptr noundef null, ptr noundef nonnull @.str.27, ptr noundef null, i32 noundef %i.g, ptr noundef nonnull @compress_combobox_changed, ptr noundef nonnull %i.b, ptr noundef nonnull @gui_init.texts.23) #15 ; 2 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  %i.w = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
   store ptr %i.v, ptr %i.w, align 8, !tbaa !76
   %i.x = tail call i32 @dt_confgen_get_int(ptr noundef nonnull @.str.7, i32 noundef 0) #15
   tail call void @dt_bauhaus_combobox_set_default(ptr noundef %i.v, i32 noundef %i.x) #15
@@ -268,16 +268,19 @@ bb.b:                                             ; preds = %bb.a
   %i.as = tail call i32 @dt_confgen_get_bool(ptr noundef nonnull @.str.9, i32 noundef 0) #15
   tail call void @dt_bauhaus_combobox_set_default(ptr noundef %i.aq, i32 noundef %i.as) #15
   %i.at = tail call ptr @gtk_box_new(i32 noundef 1, i32 noundef 0) #15
-  %1 = load <4 x ptr>, ptr %i.b, align 8, !tbaa !142
-  store <4 x ptr> %1, ptr %i.a, align 8, !tbaa !66
+  %1 = load <2 x ptr>, ptr %i.b, align 8
+  store <2 x ptr> %1, ptr %i.a, align 16
+  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  %3 = load <2 x ptr>, ptr %i.w, align 8
+  store <2 x ptr> %3, ptr %2, align 16
   %i.au = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %i.av = load ptr, ptr %i.ar, align 8, !tbaa !78
-  store ptr %i.av, ptr %i.au, align 8, !tbaa !66
+  store ptr %i.av, ptr %i.au, align 16, !tbaa !66
   %i.aw = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   store ptr inttoptr (i64 -1 to ptr), ptr %i.aw, align 8, !tbaa !66
   %i.ax = call ptr @dt_gui_box_add(ptr noundef nonnull @.str.35, i32 noundef 925, ptr noundef nonnull @__FUNCTION__.gui_init, ptr noundef %i.at, ptr noundef nonnull %i.a) #15
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 344
-  store ptr %i.ax, ptr %i.ay, align 8, !tbaa !143
+  store ptr %i.ax, ptr %i.ay, align 8, !tbaa !142
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -587,6 +590,5 @@ attributes #17 = { nounwind allocsize(0,1) }
 !139 = !{!71, !12, i64 112}
 !140 = !{!65, !50, i64 3136}
 !141 = !{!71, !70, i64 360}
-!142 = !{!63, !63, i64 0}
-!143 = !{!71, !63, i64 344}
+!142 = !{!71, !63, i64 344}
 end_hunk_0

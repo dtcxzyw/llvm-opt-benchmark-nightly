@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %bb.g, %bb.a
 ; Function Attrs: nounwind uwtable
 define void @gui_init(ptr noundef initializes((288, 296)) %0) local_unnamed_addr #1 {
 bb.a:
-  %i.a = alloca [6 x ptr], align 8                ; 4 uses
+  %i.a = alloca [6 x ptr], align 16               ; 5 uses
   %i.b = alloca [4 x ptr], align 16               ; 4 uses
   %i.c = tail call noalias dereferenceable_or_null(88) ptr @g_malloc0(i64 noundef 88) #8 ; 21 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 288
@@ -326,7 +326,7 @@ bb.l:                                             ; preds = %.thread82, %bb.k, %
   %i.bf = load ptr, ptr %i.bc, align 8, !tbaa !90
   %i.bg = tail call i64 @g_signal_connect_data(ptr noundef %i.bf, ptr noundef nonnull @.str.13, ptr noundef nonnull @_lib_lighttable_layout_btn_release, ptr noundef nonnull %0, ptr noundef null, i32 noundef 0) #7 ; 0 uses
   %i.bh = tail call ptr @dtgtk_togglebutton_new(ptr noundef nonnull @dtgtk_cairo_paint_lt_mode_culling_dynamic, i32 noundef 0, ptr noundef null) #7 ; 2 uses
-  %i.bi = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 3 uses
+  %i.bi = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 4 uses
   store ptr %i.bh, ptr %i.bi, align 8, !tbaa !91
   %i.bj = tail call ptr @dt_action_define(ptr noundef %i.ai, ptr noundef null, ptr noundef nonnull @.str.19, ptr noundef %i.bh, ptr noundef null) #7
   %i.bk = tail call ptr @dt_action_register(ptr noundef %i.bj, ptr noundef null, ptr noundef nonnull @_lib_lighttable_key_accel_toggle_culling_dynamic_mode, i32 noundef 120, i32 noundef 4) #7 ; 0 uses
@@ -347,12 +347,15 @@ bb.l:                                             ; preds = %.thread82, %bb.k, %
   %i.bs = load ptr, ptr %i.bp, align 8, !tbaa !92
   %i.bt = tail call i64 @g_signal_connect_data(ptr noundef %i.bs, ptr noundef nonnull @.str.13, ptr noundef nonnull @_lib_lighttable_layout_btn_release, ptr noundef nonnull %0, ptr noundef null, i32 noundef 0) #7 ; 0 uses
   %i.bu = tail call ptr @gtk_box_new(i32 noundef 0, i32 noundef 0) #7
-  %1 = load <4 x ptr>, ptr %i.ak, align 8, !tbaa !93
-  %2 = shufflevector <4 x ptr> %1, <4 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 3, i32 2>
-  store <4 x ptr> %2, ptr %i.a, align 8, !tbaa !101
+  %1 = load <2 x ptr>, ptr %i.ak, align 8
+  store <2 x ptr> %1, ptr %i.a, align 16
+  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  %3 = load <2 x ptr>, ptr %i.bi, align 8, !tbaa !93
+  %4 = shufflevector <2 x ptr> %3, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
+  store <2 x ptr> %4, ptr %2, align 16, !tbaa !101
   %i.bv = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %i.bw = load ptr, ptr %i.bp, align 8, !tbaa !92
-  store ptr %i.bw, ptr %i.bv, align 8, !tbaa !101
+  store ptr %i.bw, ptr %i.bv, align 16, !tbaa !101
   %i.bx = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   store ptr inttoptr (i64 -1 to ptr), ptr %i.bx, align 8, !tbaa !101
   %i.by = call ptr @dt_gui_box_add(ptr noundef nonnull @.str.21, i32 noundef 502, ptr noundef nonnull @__FUNCTION__.gui_init, ptr noundef %i.bu, ptr noundef nonnull %i.a) #7 ; 2 uses

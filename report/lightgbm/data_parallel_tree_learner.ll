@@ -204,9 +204,9 @@ bb.ak:                                            ; preds = %_ZNSt6vectorIaSaIaE
   br label %bb.al
 
 bb.al:                                            ; preds = %.noexc81, %_ZNSt12_Vector_baseIaSaIaEEC2EmRKS0_.exit.thread.i
-  %i.fp = phi ptr [ null, %_ZNSt12_Vector_baseIaSaIaEEC2EmRKS0_.exit.thread.i ], [ %i.fl, %.noexc81 ] ; 2 uses
+  %i.fp = phi ptr [ null, %_ZNSt12_Vector_baseIaSaIaEEC2EmRKS0_.exit.thread.i ], [ %i.fl, %.noexc81 ]
   %i.fq = phi ptr [ %i.fk, %_ZNSt12_Vector_baseIaSaIaEEC2EmRKS0_.exit.thread.i ], [ %i.fm, %.noexc81 ]
-  %.0.i.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIaSaIaEEC2EmRKS0_.exit.thread.i ], [ %i.fn, %.noexc81 ] ; 3 uses
+  %.0.i.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIaSaIaEEC2EmRKS0_.exit.thread.i ], [ %i.fn, %.noexc81 ] ; 2 uses
   store ptr %.0.i.i.i.i.i.i.i, ptr %i.fq, align 8, !tbaa !402
   %i.fr = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.fs = load double, ptr %i.fr, align 8, !tbaa !403 ; 3 uses
@@ -271,8 +271,6 @@ bb.ar:                                            ; preds = %bb.ap, %bb.ao
 bb.as:                                            ; preds = %bb.am
   %i.gj = load ptr, ptr %i.j, align 8, !tbaa !316 ; 2 uses
   %.not255293 = icmp eq ptr %i.gj, null
-  %13 = insertelement <2 x ptr> poison, ptr %i.fp, i64 0
-  %14 = insertelement <2 x ptr> %13, ptr %.0.i.i.i.i.i.i.i, i64 1
   br i1 %.not255293, label %._crit_edge297, label %.lr.ph296.preheader
 
 .lr.ph296.preheader:                              ; preds = %bb.as
@@ -280,15 +278,14 @@ bb.as:                                            ; preds = %bb.am
   br label %.lr.ph296
 
 ._crit_edge297.loopexit:                          ; preds = %bb.au
-  %15 = load <2 x ptr>, ptr %8, align 16, !tbaa !401
   %.phi.trans.insert333 = getelementptr inbounds nuw i8, ptr %8, i64 16
   %.pre334 = load ptr, ptr %.phi.trans.insert333, align 16, !tbaa !282
   br label %._crit_edge297
 
 ._crit_edge297:                                   ; preds = %._crit_edge297.loopexit, %bb.as
   %i.gk = phi ptr [ %.pre334, %._crit_edge297.loopexit ], [ %.0.i.i.i.i.i.i.i, %bb.as ]
-  %16 = phi <2 x ptr> [ %15, %._crit_edge297.loopexit ], [ %14, %bb.as ]
-  store <2 x ptr> %16, ptr %0, align 8, !tbaa !401
+  %13 = load <2 x ptr>, ptr %8, align 16
+  store <2 x ptr> %13, ptr %0, align 8
   %i.gl = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.gk, ptr %i.gl, align 8, !tbaa !282
   br label %_ZNSt6vectorIaSaIaEED2Ev.exit
@@ -691,8 +688,8 @@ _ZNSt6vectorIiSaIiEED2Ev.exit148:                 ; preds = %.loopexit.split-lp2
   br label %bb.cy
 
 bb.cu:                                            ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit146, %_ZNSt6vectorIiSaIiEED2Ev.exit111
-  %i.pv = load <2 x ptr>, ptr %8, align 16, !tbaa !401
-  store <2 x ptr> %i.pv, ptr %0, align 8, !tbaa !401
+  %i.pv = load <2 x ptr>, ptr %8, align 16
+  store <2 x ptr> %i.pv, ptr %0, align 8
   %i.pw = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.px = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.py = load ptr, ptr %i.px, align 16, !tbaa !282

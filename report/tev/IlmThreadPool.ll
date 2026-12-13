@@ -202,11 +202,11 @@ bb.g:                                             ; preds = %bb.a
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN13IlmThread_3_410ThreadPool4Data11setProviderENSt3__110shared_ptrINS_18ThreadPoolProviderEEE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr nofree noundef align 8 dereferenceable(16) %1) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::__1::shared_ptr", align 8 ; 6 uses
-  %3 = alloca %"class.std::__1::shared_ptr", align 8 ; 4 uses
+  %2 = alloca %"class.std::__1::shared_ptr", align 16 ; 5 uses
+  %3 = alloca %"class.std::__1::shared_ptr", align 16 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
   %i.a = load ptr, ptr %1, align 8, !tbaa !23     ; 2 uses
-  store ptr %i.a, ptr %3, align 8, !tbaa !23
+  store ptr %i.a, ptr %3, align 16, !tbaa !23
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !28   ; 4 uses
@@ -226,29 +226,32 @@ _ZNSt3__110shared_ptrIN13IlmThread_3_418ThreadPoolProviderEEC2B8ne180100ERKS3_.e
 
 _ZNSt3__110shared_ptrIN13IlmThread_3_418ThreadPoolProviderEED2B8ne180100Ev.exit: ; preds = %_ZNSt3__110shared_ptrIN13IlmThread_3_418ThreadPoolProviderEEC2B8ne180100ERKS3_.exit
   tail call void @_ZNSt3__18__sp_mut4lockEv(ptr noundef nonnull align 8 dereferenceable(8) %i.g) #25, !noalias !72
-  %4 = load ptr, ptr %0, align 8, !tbaa !29, !noalias !72 ; 5 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %5 = load <2 x ptr>, ptr %0, align 8, !tbaa !19, !noalias !72 ; 3 uses
   store ptr %i.a, ptr %0, align 8, !tbaa !29, !noalias !72
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %6 = load ptr, ptr %5, align 8, !tbaa !73, !noalias !72 ; 6 uses
-  store ptr %i.d, ptr %5, align 8, !tbaa !73, !noalias !72
+  store ptr %i.d, ptr %4, align 8, !tbaa !73, !noalias !72
+  store <2 x ptr> %5, ptr %3, align 16, !tbaa !19, !noalias !72
   tail call void @_ZNSt3__18__sp_mut6unlockEv(ptr noundef nonnull align 8 dereferenceable(8) %i.g) #25, !noalias !72
-  store ptr %4, ptr %2, align 8, !tbaa !23, !alias.scope !72
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store ptr %6, ptr %7, align 8, !tbaa !28, !alias.scope !72
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, i8 0, i64 16, i1 false), !tbaa !19, !noalias !72
-  %.not = icmp eq ptr %4, null
+  store <2 x ptr> %5, ptr %2, align 16, !alias.scope !72
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, i8 0, i64 16, i1 false), !tbaa !19, !noalias !72
+  %6 = ptrtoint <2 x ptr> %5 to <2 x i64>         ; 2 uses
+  %7 = extractelement <2 x i64> %6, i64 0         ; 2 uses
+  %8 = inttoptr i64 %7 to ptr                     ; 3 uses
+  %.not = icmp eq i64 %7, 0
+  %9 = extractelement <2 x i64> %6, i64 1         ; 2 uses
+  %10 = inttoptr i64 %9 to ptr                    ; 4 uses
   br i1 %.not, label %bb.g, label %bb.c
 
 bb.c:                                             ; preds = %_ZNSt3__110shared_ptrIN13IlmThread_3_418ThreadPoolProviderEED2B8ne180100Ev.exit
   %i.h = load ptr, ptr %1, align 8, !tbaa !23
-  %i.i = icmp eq ptr %4, %i.h
+  %i.i = icmp eq ptr %i.h, %8
   br i1 %i.i, label %bb.g, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.j = load ptr, ptr %4, align 8, !tbaa !25
+  %i.j = load ptr, ptr %8, align 8, !tbaa !25
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 40
   %i.l = load ptr, ptr %i.k, align 8
-  invoke void %i.l(ptr noundef nonnull align 8 dereferenceable(8) %4)
+  invoke void %i.l(ptr noundef nonnull align 8 dereferenceable(8) %8)
           to label %bb.g unwind label %bb.f
 
 bb.e:                                             ; preds = %_ZNSt3__110shared_ptrIN13IlmThread_3_418ThreadPoolProviderEEC2B8ne180100ERKS3_.exit
@@ -262,21 +265,21 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.j
 
 bb.g:                                             ; preds = %bb.d, %bb.c, %_ZNSt3__110shared_ptrIN13IlmThread_3_418ThreadPoolProviderEED2B8ne180100Ev.exit
-  %.not.i5 = icmp eq ptr %6, null
+  %.not.i5 = icmp eq i64 %9, 0
   br i1 %.not.i5, label %_ZNSt3__110shared_ptrIN13IlmThread_3_418ThreadPoolProviderEED2B8ne180100Ev.exit6, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.o = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.o = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.p = atomicrmw add ptr %i.o, i64 -1 acq_rel, align 8
   %i.q = icmp eq i64 %i.p, 0
   br i1 %i.q, label %bb.i, label %_ZNSt3__110shared_ptrIN13IlmThread_3_418ThreadPoolProviderEED2B8ne180100Ev.exit6
 
 bb.i:                                             ; preds = %bb.h
-  %i.r = load ptr, ptr %6, align 8, !tbaa !25
+  %i.r = load ptr, ptr %10, align 8, !tbaa !25
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 16
   %i.t = load ptr, ptr %i.s, align 8
-  tail call void %i.t(ptr noundef nonnull align 8 dereferenceable(24) %6) #25, !inline_history !2
-  tail call void @_ZNSt3__119__shared_weak_count14__release_weakEv(ptr noundef nonnull align 8 dereferenceable(24) %6) #25
+  tail call void %i.t(ptr noundef nonnull align 8 dereferenceable(24) %10) #25, !inline_history !2
+  tail call void @_ZNSt3__119__shared_weak_count14__release_weakEv(ptr noundef nonnull align 8 dereferenceable(24) %10) #25
   br label %_ZNSt3__110shared_ptrIN13IlmThread_3_418ThreadPoolProviderEED2B8ne180100Ev.exit6
 
 _ZNSt3__110shared_ptrIN13IlmThread_3_418ThreadPoolProviderEED2B8ne180100Ev.exit6: ; preds = %bb.g, %bb.h, %bb.i
@@ -679,8 +682,8 @@ bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN13IlmThread_3_410ThreadPoolE, i64 16), ptr %0, align 8, !tbaa !25
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = tail call noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #26 ; 2 uses
-  %i.c = load <2 x ptr>, ptr %1, align 8, !tbaa !19
-  store <2 x ptr> %i.c, ptr %i.b, align 8, !tbaa !19
+  %i.c = load <2 x ptr>, ptr %1, align 8
+  store <2 x ptr> %i.c, ptr %i.b, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false), !tbaa !19
   store ptr %i.b, ptr %i.a, align 8, !tbaa !38
   ret void
@@ -1083,16 +1086,15 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.p = phi ptr [ %i.n, %bb.c ], [ %i.o, %bb.d ]
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %4 = load <2 x ptr>, ptr %i.g, align 8, !tbaa !19
-  store <2 x ptr> %4, ptr %1, align 16, !tbaa !19
+  %3 = load <2 x ptr>, ptr %i.g, align 8
+  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  store <2 x ptr> %3, ptr %1, align 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false), !tbaa !19
   invoke void %i.p(ptr noundef nonnull align 8 dereferenceable(24) %i.i, ptr nofree noundef nonnull align 8 dereferenceable(16) %1)
           to label %bb.f unwind label %bb.i, !inline_history !144
 
 bb.f:                                             ; preds = %bb.e
-  %.val6.i.i = load ptr, ptr %3, align 8, !tbaa !42 ; 5 uses
+  %.val6.i.i = load ptr, ptr %i.q, align 8, !tbaa !42 ; 5 uses
   %.not.i.i.i = icmp eq ptr %.val6.i.i, null
   br i1 %.not.i.i.i, label %bb.j, label %bb.g
 
@@ -1113,13 +1115,14 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %bb.e
   %i.x = landingpad { ptr, i32 }
           cleanup
-  %.val.i.i = load ptr, ptr %3, align 8, !tbaa !42
+  %.val.i.i = load ptr, ptr %i.q, align 8, !tbaa !42
   call fastcc void @_ZNSt3__110shared_ptrIN13IlmThread_3_412_GLOBAL__N_121DefaultThreadPoolDataEED2B8ne180100Ev(ptr %.val.i.i) #25
   br label %.body
 
 bb.j:                                             ; preds = %bb.f, %bb.g, %bb.h
   call void @llvm.lifetime.end.p0(ptr nonnull %1)
-  %.val.i.i.i.i.i = load ptr, ptr %i.q, align 8, !tbaa !42 ; 5 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %.val.i.i.i.i.i = load ptr, ptr %4, align 8, !tbaa !42 ; 5 uses
   %.not.i.i.i.i.i.i.i = icmp eq ptr %.val.i.i.i.i.i, null
   br i1 %.not.i.i.i.i.i.i.i, label %_ZNSt3__112__tuple_leafILm3ENS_10shared_ptrIN13IlmThread_3_412_GLOBAL__N_121DefaultThreadPoolDataEEELb0EED2Ev.exit.i.i.i.i.i, label %bb.k
 

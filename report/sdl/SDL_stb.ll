@@ -205,7 +205,7 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 4
   store i32 0, ptr %i.h, align 4
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 92 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 37 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 36 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 44 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 26 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 26 uses
@@ -608,16 +608,18 @@ stbi__get8.exit.i.i:                              ; preds = %stbi__refill_buffer
   br i1 %.not.i.i, label %bb.b, label %bb.nx
 
 bb.aw:                                            ; preds = %stbi__get8.exit.i.7.i
-  %11 = load ptr, ptr %i.p, align 8               ; 4 uses
-  store ptr %11, ptr %i.i, align 8
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 216
-  %13 = load ptr, ptr %12, align 8                ; 3 uses
-  store ptr %13, ptr %i.j, align 8
+  %11 = load <2 x ptr>, ptr %i.p, align 8         ; 2 uses
+  store <2 x ptr> %11, ptr %i.i, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #13
   store ptr %0, ptr %10, align 8
   %i.gk = icmp ne ptr %6, null                    ; 5 uses
   %i.gl = icmp ne i32 %4, 1                       ; 2 uses
   %or.cond.i.i = and i1 %i.gl, %i.gk
+  %12 = ptrtoint <2 x ptr> %11 to <2 x i64>       ; 2 uses
+  %13 = extractelement <2 x i64> %12, i64 0       ; 2 uses
+  %14 = inttoptr i64 %13 to ptr                   ; 2 uses
+  %15 = extractelement <2 x i64> %12, i64 1       ; 2 uses
+  %16 = inttoptr i64 %15 to ptr
   br i1 %or.cond.i.i, label %bb.ax, label %bb.ay
 
 bb.ax:                                            ; preds = %bb.aw
@@ -654,7 +656,7 @@ bb.bd:                                            ; preds = %bb.bb, %bb.ay
   %i.gr = getelementptr inbounds nuw i8, ptr %10, i64 8 ; 35 uses
   %i.gs = getelementptr inbounds nuw i8, ptr %10, i64 24 ; 6 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.gr, i8 0, i64 24, i1 false)
-  %i.gt = icmp ult ptr %11, %13
+  %i.gt = icmp ult i64 %13, %15
   br i1 %i.gt, label %bb.cu, label %bb.cv
 
 bb.be:                                            ; preds = %stbi__get8.exit.i.i.i.i
@@ -1057,9 +1059,9 @@ stbi__check_png_header.exit.preheader.i.i.i:      ; preds = %stbi__get8.exit.i.7
   br label %stbi__check_png_header.exit.i.i.i
 
 bb.cu:                                            ; preds = %bb.bd
-  %i.mu = getelementptr inbounds nuw i8, ptr %11, i64 1 ; 2 uses
+  %i.mu = getelementptr inbounds nuw i8, ptr %14, i64 1 ; 2 uses
   store ptr %i.mu, ptr %i.i, align 8
-  %i.mv = load i8, ptr %11, align 1
+  %i.mv = load i8, ptr %14, align 1
   br label %stbi__get8.exit.i.i.i.i
 
 bb.cv:                                            ; preds = %bb.bd
@@ -1103,7 +1105,7 @@ stbi__refill_buffer.exit.i.i.i.i.i:               ; preds = %bb.cy, %bb.cx
   br label %stbi__get8.exit.i.i.i.i
 
 stbi__get8.exit.i.i.i.i:                          ; preds = %stbi__refill_buffer.exit.i.i.i.i.i, %bb.cu
-  %i.nn = phi ptr [ %13, %bb.cu ], [ %.sink.i.i.i.i.i.i, %stbi__refill_buffer.exit.i.i.i.i.i ] ; 2 uses
+  %i.nn = phi ptr [ %16, %bb.cu ], [ %.sink.i.i.i.i.i.i, %stbi__refill_buffer.exit.i.i.i.i.i ] ; 2 uses
   %i.no = phi ptr [ %i.mu, %bb.cu ], [ %i.r, %stbi__refill_buffer.exit.i.i.i.i.i ] ; 3 uses
   %.0.i.i.i.i.i = phi i8 [ %i.mv, %bb.cu ], [ %i.nm, %stbi__refill_buffer.exit.i.i.i.i.i ]
   %.not.i.i.i.i = icmp eq i8 %.0.i.i.i.i.i, -119

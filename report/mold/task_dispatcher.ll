@@ -205,43 +205,54 @@ _ZN3tbb6detail2d15mutex8try_lockEv.exit.i:        ; preds = %bb.c
   br i1 %i.r, label %_ZN3tbb6detail2d118unique_scoped_lockINS1_5mutexEED2Ev.exit._crit_edge, label %bb.d
 
 bb.d:                                             ; preds = %_ZN3tbb6detail2d15mutex8try_lockEv.exit.i
-  %i.s = getelementptr inbounds nuw i8, ptr %i.m, i64 48 ; 2 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %i.m, i64 48 ; 3 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.m, i64 16 ; 2 uses
-  %i.u = load ptr, ptr %i.s, align 8, !tbaa !213  ; 5 uses
-  %i.v = load ptr, ptr %i.t, align 8, !tbaa !213  ; 3 uses
+  %i.u = load ptr, ptr %i.s, align 8, !tbaa !213
+  %i.v = load ptr, ptr %i.t, align 8, !tbaa !213  ; 5 uses
   %i.w = icmp eq ptr %i.u, %i.v
   br i1 %i.w, label %_ZN3tbb6detail2d118unique_scoped_lockINS1_5mutexEE11try_acquireERS3_.exit.thread, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.x = getelementptr inbounds nuw i8, ptr %i.m, i64 56 ; 2 uses
-  %3 = load ptr, ptr %i.x, align 8, !tbaa !214, !noalias !342 ; 4 uses
-  %4 = getelementptr inbounds nuw i8, ptr %i.m, i64 64 ; 2 uses
-  %5 = load ptr, ptr %4, align 8, !tbaa !215, !noalias !342
-  %6 = getelementptr inbounds nuw i8, ptr %i.m, i64 72 ; 3 uses
-  %7 = load ptr, ptr %6, align 8, !tbaa !212, !noalias !342 ; 3 uses
+  %3 = load <2 x ptr>, ptr %i.s, align 8, !noalias !342 ; 2 uses
+  %i.x = getelementptr inbounds nuw i8, ptr %i.m, i64 64 ; 2 uses
+  %4 = load <2 x ptr>, ptr %i.x, align 8, !noalias !342 ; 2 uses
+  %5 = extractelement <2 x ptr> %4, i64 1         ; 2 uses
+  %6 = ptrtoint ptr %5 to i64
+  %7 = ptrtoint <2 x ptr> %3 to <2 x i64>         ; 3 uses
+  %8 = extractelement <2 x i64> %7, i64 0         ; 3 uses
+  %9 = inttoptr i64 %8 to ptr
+  %10 = extractelement <2 x i64> %7, i64 1        ; 3 uses
+  %11 = inttoptr i64 %10 to ptr
+  %12 = extractelement <2 x i64> %7, i64 0
+  %13 = inttoptr i64 %12 to ptr                   ; 2 uses
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.o, %bb.e
-  %.sroa.014.0.i = phi ptr [ %i.u, %bb.e ], [ %10, %bb.o ] ; 2 uses
-  %.sroa.9.0.i = phi ptr [ %3, %bb.e ], [ %.sroa.9.1.i, %bb.o ] ; 2 uses
-  %.sroa.12.0.i = phi ptr [ %5, %bb.e ], [ %.sroa.12.1.i, %bb.o ]
-  %.sroa.15.0.i = phi ptr [ %7, %bb.e ], [ %.sroa.15.1.i, %bb.o ] ; 2 uses
-  %8 = icmp eq ptr %.sroa.014.0.i, %.sroa.9.0.i
-  br i1 %8, label %bb.g, label %_ZNSt15_Deque_iteratorIPN3tbb6detail2d14taskERS4_PS4_EmmEv.exit.i
+  %.sroa.012.0.i = phi <2 x ptr> [ %3, %bb.e ], [ %.sroa.012.0.vec.insert.i, %bb.o ] ; 5 uses
+  %.sroa.11.0.i = phi <2 x ptr> [ %4, %bb.e ], [ %.sroa.11.1.i, %bb.o ] ; 2 uses
+  %.sroa.012.0.vec.extract.i = extractelement <2 x ptr> %.sroa.012.0.i, i64 0
+  %shift = shufflevector <2 x ptr> %.sroa.012.0.i, <2 x ptr> poison, <2 x i32> <i32 1, i32 poison>
+  %14 = icmp eq <2 x ptr> %.sroa.012.0.i, %shift
+  %15 = extractelement <2 x i1> %14, i64 0
+  br i1 %15, label %bb.g, label %_ZNSt15_Deque_iteratorIPN3tbb6detail2d14taskERS4_PS4_EmmEv.exit.i
 
 bb.g:                                             ; preds = %bb.f
-  %i.y = getelementptr inbounds i8, ptr %.sroa.15.0.i, i64 -8 ; 2 uses
+  %.sroa.11.24.vec.extract.i = extractelement <2 x ptr> %.sroa.11.0.i, i64 1
+  %i.y = getelementptr inbounds i8, ptr %.sroa.11.24.vec.extract.i, i64 -8 ; 2 uses
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !219  ; 2 uses
+  %.sroa.012.8.vec.insert.i = insertelement <2 x ptr> %.sroa.012.0.i, ptr %i.z, i64 1
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 512 ; 2 uses
+  %16 = insertelement <2 x ptr> poison, ptr %i.aa, i64 0
+  %.sroa.11.16.vec.insert.i = insertelement <2 x ptr> %16, ptr %i.y, i64 1
   br label %_ZNSt15_Deque_iteratorIPN3tbb6detail2d14taskERS4_PS4_EmmEv.exit.i
 
 _ZNSt15_Deque_iteratorIPN3tbb6detail2d14taskERS4_PS4_EmmEv.exit.i: ; preds = %bb.g, %bb.f
-  %.sroa.9.1.i = phi ptr [ %i.z, %bb.g ], [ %.sroa.9.0.i, %bb.f ]
-  %.sroa.12.1.i = phi ptr [ %i.aa, %bb.g ], [ %.sroa.12.0.i, %bb.f ] ; 2 uses
-  %.sroa.15.1.i = phi ptr [ %i.y, %bb.g ], [ %.sroa.15.0.i, %bb.f ] ; 2 uses
-  %9 = phi ptr [ %i.aa, %bb.g ], [ %.sroa.014.0.i, %bb.f ]
-  %10 = getelementptr inbounds i8, ptr %9, i64 -8 ; 5 uses
-  %i.ab = load ptr, ptr %10, align 8, !tbaa !163  ; 5 uses
+  %.sroa.012.1.i = phi <2 x ptr> [ %.sroa.012.8.vec.insert.i, %bb.g ], [ %.sroa.012.0.i, %bb.f ]
+  %.sroa.11.1.i = phi <2 x ptr> [ %.sroa.11.16.vec.insert.i, %bb.g ], [ %.sroa.11.0.i, %bb.f ] ; 3 uses
+  %.sroa.15.1.i = phi ptr [ %i.aa, %bb.g ], [ %.sroa.012.0.vec.extract.i, %bb.f ]
+  %17 = getelementptr inbounds i8, ptr %.sroa.15.1.i, i64 -8 ; 5 uses
+  %.sroa.012.0.vec.insert.i = insertelement <2 x ptr> %.sroa.012.1.i, ptr %17, i64 0
+  %i.ab = load ptr, ptr %17, align 8, !tbaa !163  ; 4 uses
   %.not.i = icmp eq ptr %i.ab, null
   br i1 %.not.i, label %bb.o, label %bb.h
 
@@ -252,37 +263,37 @@ bb.h:                                             ; preds = %_ZNSt15_Deque_itera
   br i1 %i.ae, label %bb.i, label %bb.o
 
 bb.i:                                             ; preds = %bb.h
-  %11 = ptrtoint ptr %7 to i64
-  %i.af = ptrtoint ptr %.sroa.15.1.i to i64
-  %i.ag = sub i64 %11, %i.af
+  %.sroa.11.24.vec.extract26.i = extractelement <2 x ptr> %.sroa.11.1.i, i64 1
+  %i.af = ptrtoint ptr %.sroa.11.24.vec.extract26.i to i64
+  %i.ag = sub i64 %6, %i.af
   %i.ah = ashr exact i64 %i.ag, 3
-  %i.ai = icmp ne ptr %7, null
+  %i.ai = icmp ne ptr %5, null
   %.neg.i.i = sext i1 %i.ai to i64
   %i.aj = add nsw i64 %i.ah, %.neg.i.i
   %i.ak = shl nsw i64 %i.aj, 6
-  %12 = ptrtoint ptr %i.u to i64
-  %13 = ptrtoint ptr %3 to i64
-  %14 = sub i64 %12, %13
-  %15 = ashr exact i64 %14, 3
-  %i.al = ptrtoint ptr %.sroa.12.1.i to i64
-  %i.am = ptrtoint ptr %10 to i64
+  %18 = sub i64 %8, %10
+  %19 = ashr exact i64 %18, 3
+  %.sroa.11.16.vec.extract.i = extractelement <2 x ptr> %.sroa.11.1.i, i64 0
+  %i.al = ptrtoint ptr %.sroa.11.16.vec.extract.i to i64
+  %i.am = ptrtoint ptr %17 to i64
   %i.an = sub i64 %i.al, %i.am
   %i.ao = ashr exact i64 %i.an, 3
-  %i.ap = add nsw i64 %i.ao, %15
+  %i.ap = add nsw i64 %i.ao, %19
   %i.aq = add i64 %i.ap, %i.ak
   %i.ar = icmp eq i64 %i.aq, 1
   br i1 %i.ar, label %bb.j, label %bb.n
 
 bb.j:                                             ; preds = %bb.i
-  %.not.i.i = icmp eq ptr %i.u, %3
+  %20 = getelementptr inbounds nuw i8, ptr %i.m, i64 56
+  %.not.i.i = icmp eq i64 %8, %10
   br i1 %.not.i.i, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.as = getelementptr inbounds i8, ptr %i.u, i64 -8
-  br label %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit
+  %i.as = getelementptr inbounds i8, ptr %9, i64 -8
+  br label %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE8pop_backEv.exit.i
 
 bb.l:                                             ; preds = %bb.j
-  invoke void @_ZN3tbb6detail2r124cache_aligned_deallocateEPv(ptr noundef %3)
+  invoke void @_ZN3tbb6detail2r124cache_aligned_deallocateEPv(ptr noundef %11)
           to label %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE15_M_pop_back_auxEv.exit.i.i unwind label %bb.m
 
 bb.m:                                             ; preds = %bb.l
@@ -293,30 +304,37 @@ bb.m:                                             ; preds = %bb.l
   unreachable
 
 _ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE15_M_pop_back_auxEv.exit.i.i: ; preds = %bb.l
-  %i.av = load ptr, ptr %6, align 8, !tbaa !217
+  %21 = getelementptr inbounds nuw i8, ptr %i.m, i64 72 ; 2 uses
+  %i.av = load ptr, ptr %21, align 8, !tbaa !217
   %i.aw = getelementptr inbounds i8, ptr %i.av, i64 -8 ; 2 uses
-  store ptr %i.aw, ptr %6, align 8, !tbaa !212
+  store ptr %i.aw, ptr %21, align 8, !tbaa !212
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !219 ; 3 uses
-  store ptr %i.ax, ptr %i.x, align 8, !tbaa !214
+  store ptr %i.ax, ptr %20, align 8, !tbaa !214
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 512
-  store ptr %i.ay, ptr %4, align 8, !tbaa !215
+  store ptr %i.ay, ptr %i.x, align 8, !tbaa !215
   %i.az = getelementptr inbounds nuw i8, ptr %i.ax, i64 504
   %.pre.pre = load ptr, ptr %i.t, align 8, !tbaa !213
-  br label %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit
+  br label %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE8pop_backEv.exit.i
 
-bb.n:                                             ; preds = %bb.i
-  store ptr null, ptr %10, align 8, !tbaa !163
-  br label %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit.thread
-
-bb.o:                                             ; preds = %bb.h, %_ZNSt15_Deque_iteratorIPN3tbb6detail2d14taskERS4_PS4_EmmEv.exit.i
-  %.not23.i = icmp eq ptr %10, %i.v
-  br i1 %.not23.i, label %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit.thread, label %bb.f, !llvm.loop !340
-
-_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit: ; preds = %bb.k, %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE15_M_pop_back_auxEv.exit.i.i
+_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE8pop_backEv.exit.i: ; preds = %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE15_M_pop_back_auxEv.exit.i.i, %bb.k
   %.pre = phi ptr [ %i.v, %bb.k ], [ %.pre.pre, %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE15_M_pop_back_auxEv.exit.i.i ]
   %storemerge.i.i = phi ptr [ %i.as, %bb.k ], [ %i.az, %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE15_M_pop_back_auxEv.exit.i.i ] ; 2 uses
   store ptr %storemerge.i.i, ptr %i.s, align 8, !tbaa !191
-  %i.ba = icmp eq ptr %storemerge.i.i, %.pre
+  br label %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit
+
+bb.n:                                             ; preds = %bb.i
+  store ptr null, ptr %17, align 8, !tbaa !163
+  br label %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit
+
+bb.o:                                             ; preds = %bb.h, %_ZNSt15_Deque_iteratorIPN3tbb6detail2d14taskERS4_PS4_EmmEv.exit.i
+  %.not23.i = icmp eq ptr %17, %i.v
+  br i1 %.not23.i, label %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit, label %bb.f, !llvm.loop !340
+
+_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit: ; preds = %bb.o, %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE8pop_backEv.exit.i, %bb.n
+  %22 = phi ptr [ %i.v, %bb.n ], [ %.pre, %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE8pop_backEv.exit.i ], [ %i.v, %bb.o ]
+  %23 = phi ptr [ %13, %bb.n ], [ %storemerge.i.i, %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE8pop_backEv.exit.i ], [ %13, %bb.o ]
+  %.2.i = phi ptr [ %i.ab, %bb.n ], [ %i.ab, %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE8pop_backEv.exit.i ], [ null, %bb.o ] ; 2 uses
+  %i.ba = icmp eq ptr %23, %22
   br i1 %i.ba, label %bb.p, label %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit.thread
 
 bb.p:                                             ; preds = %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit
@@ -324,13 +342,12 @@ bb.p:                                             ; preds = %_ZN3tbb6detail2r111
   %i.bc = atomicrmw and ptr %0, i64 %i.bb seq_cst, align 8 ; 0 uses
   br label %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit.thread
 
-_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit.thread: ; preds = %bb.o, %bb.n, %bb.p, %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit
-  %.2.i50 = phi ptr [ %i.ab, %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit ], [ %i.ab, %bb.p ], [ %i.ab, %bb.n ], [ null, %bb.o ] ; 2 uses
-  %.not = icmp eq ptr %.2.i50, null
+_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit.thread: ; preds = %bb.p, %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit
+  %.not = icmp eq ptr %.2.i, null
   br label %_ZN3tbb6detail2d118unique_scoped_lockINS1_5mutexEE11try_acquireERS3_.exit.thread
 
 _ZN3tbb6detail2d118unique_scoped_lockINS1_5mutexEE11try_acquireERS3_.exit.thread: ; preds = %bb.d, %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit.thread
-  %.2 = phi ptr [ %.019, %bb.d ], [ %.2.i50, %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit.thread ] ; 2 uses
+  %.2 = phi ptr [ %.019, %bb.d ], [ %.2.i, %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit.thread ] ; 2 uses
   %.0 = phi i1 [ true, %bb.d ], [ %.not, %_ZN3tbb6detail2r111task_streamILNS1_25task_stream_accessor_typeE1EE13look_specificERSt5dequeIPNS0_2d14taskENS6_23cache_aligned_allocatorIS8_EEEl.exit.thread ]
   %i.bd = atomicrmw xchg ptr %i.n, i8 0 seq_cst, align 1 ; 0 uses
   invoke void @_ZN3tbb6detail2r121notify_by_address_oneEPv(ptr noundef nonnull align 1 dereferenceable(1) %i.n)
@@ -409,7 +426,7 @@ bb.d:                                             ; preds = %bb.c
   %i.r = getelementptr inbounds nuw i8, ptr %i.g, i64 56 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.g, i64 72 ; 3 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.g, i64 64
-  %.pre5.i = load ptr, ptr %i.r, align 8, !tbaa !214, !noalias !346
+  %.pre5.i = load ptr, ptr %i.r, align 8, !noalias !346
   br label %bb.e
 
 bb.e:                                             ; preds = %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE8pop_backEv.exit.i, %bb.d
@@ -425,7 +442,7 @@ bb.f:                                             ; preds = %bb.e
   br label %_ZNSt5dequeIPN3tbb6detail2d14taskENS2_23cache_aligned_allocatorIS4_EEE8pop_backEv.exit.i
 
 bb.g:                                             ; preds = %bb.e
-  %i.z = load ptr, ptr %i.s, align 8, !tbaa !212, !noalias !346
+  %i.z = load ptr, ptr %i.s, align 8, !noalias !346
   %i.aa = getelementptr inbounds i8, ptr %i.z, i64 -8
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !219
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 504

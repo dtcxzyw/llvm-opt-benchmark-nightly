@@ -161,7 +161,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define dso_local void @_ZN5clang17IncrementalAction17CreateASTConsumerERNS_16CompilerInstanceEN4llvm9StringRefE(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::unique_ptr") align 8 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(152) %1, ptr nofree nonnull readnone align 8 captures(none) %2, ptr %3, i64 %4) unnamed_addr #0 align 2 {
 bb.a:
   %5 = alloca %"class.std::unique_ptr", align 8   ; 5 uses
-  %6 = alloca %"class.std::vector.187", align 8   ; 8 uses
+  %6 = alloca %"class.std::vector.187", align 16  ; 8 uses
   %7 = alloca %"class.std::unique_ptr", align 8   ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #13
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 128
@@ -187,16 +187,17 @@ _ZNSt6vectorISt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EESaIS5_E
   store ptr null, ptr %i.e, align 8, !tbaa !71, !alias.scope !155
   %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 16 ; 2 uses
   call void @_ZdlPvm(ptr noundef nonnull %i.e, i64 noundef 8) #15
+  %8 = insertelement <2 x ptr> poison, ptr %i.g, i64 0
+  %.sroa.032.8.vec.insert56 = insertelement <2 x ptr> %8, ptr %i.j, i64 1
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   %i.k = call noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #14, !noalias !156 ; 2 uses
-  store ptr %i.g, ptr %6, align 8, !tbaa !157, !noalias !156
-  %i.l = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
-  store ptr %i.j, ptr %i.l, align 8, !tbaa !158, !noalias !156
+  %i.l = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store <2 x ptr> %.sroa.032.8.vec.insert56, ptr %6, align 16, !noalias !156
   %i.m = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
-  store ptr %i.j, ptr %i.m, align 8, !tbaa !159, !noalias !156
+  store ptr %i.j, ptr %i.m, align 16, !tbaa !157, !noalias !156
   call void @_ZN5clang17MultiplexConsumerC1ESt6vectorISt10unique_ptrINS_11ASTConsumerESt14default_deleteIS3_EESaIS6_EE(ptr noundef nonnull align 8 dereferenceable(56) %i.k, ptr nofree noundef nonnull align 8 dereferenceable(24) %6) #13, !noalias !156
-  %i.n = load ptr, ptr %6, align 8, !tbaa !157, !noalias !156 ; 3 uses
-  %i.o = load ptr, ptr %i.l, align 8, !tbaa !158, !noalias !156 ; 2 uses
+  %i.n = load ptr, ptr %6, align 16, !tbaa !158, !noalias !156 ; 3 uses
+  %i.o = load ptr, ptr %i.l, align 8, !tbaa !159, !noalias !156 ; 2 uses
   %.not4.i.i.i.i = icmp eq ptr %i.n, %i.o
   br i1 %.not4.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EEEvT_S7_.exit.i.i, label %.lr.ph.i.i.i.i
 
@@ -219,7 +220,7 @@ _ZSt8_DestroyISt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EEEvPT_.
   br i1 %.not.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EEEvT_S7_.exitthread-pre-split.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !149
 
 _ZSt8_DestroyIPSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EEEvT_S7_.exitthread-pre-split.i.i: ; preds = %_ZSt8_DestroyISt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i
-  %.pr.i.i = load ptr, ptr %6, align 8, !tbaa !157, !noalias !156
+  %.pr.i.i = load ptr, ptr %6, align 16, !tbaa !158, !noalias !156
   br label %_ZSt8_DestroyIPSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EEEvT_S7_.exit.i.i
 
 _ZSt8_DestroyIPSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EEEvT_S7_.exit.i.i: ; preds = %_ZSt8_DestroyIPSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EEEvT_S7_.exitthread-pre-split.i.i, %_ZNSt6vectorISt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EESaIS5_EE9push_backEOS5_.exit
@@ -228,7 +229,7 @@ _ZSt8_DestroyIPSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EEEvT_S
   br i1 %.not.i.i1.i.i, label %_ZNSt6vectorISt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EESaIS5_EED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %_ZSt8_DestroyIPSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS2_EEEvT_S7_.exit.i.i
-  %i.v = load ptr, ptr %i.m, align 8, !tbaa !159, !noalias !156
+  %i.v = load ptr, ptr %i.m, align 16, !tbaa !157, !noalias !156
   %i.w = ptrtoint ptr %i.v to i64
   %i.x = ptrtoint ptr %i.u to i64
   %i.y = sub i64 %i.w, %i.x
@@ -631,9 +632,9 @@ attributes #16 = { nounwind willreturn memory(none) }
 !154 = !{!144}
 !155 = !{!145}
 !156 = !{!147}
-!157 = !{!76, !75, i64 0}
-!158 = !{!76, !75, i64 8}
-!159 = !{!76, !75, i64 16}
+!157 = !{!76, !75, i64 16}
+!158 = !{!76, !75, i64 0}
+!159 = !{!76, !75, i64 8}
 !160 = !{!68, !53, i64 120}
 !161 = !{!151}
 !162 = !{!55, !54, i64 0}

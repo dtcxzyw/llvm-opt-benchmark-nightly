@@ -205,7 +205,7 @@ bb.a:
   store ptr @_ZZN5folly3f146detail20getF14EmptyTagVectorEvE8instance, ptr %i.ad, align 8, !tbaa !19700
   %i.ae = getelementptr inbounds nuw i8, ptr %9, i64 56 ; 4 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ae, i8 0, i64 16, i1 false)
-  %10 = load ptr, ptr %0, align 8, !tbaa !19716, !noalias !21945 ; 3 uses
+  %10 = load <2 x ptr>, ptr %0, align 8, !noalias !21945
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !20318, !noalias !21945
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %0, i8 0, i64 24, i1 false), !tbaa !19778, !noalias !21945
@@ -260,14 +260,15 @@ bb.c:                                             ; preds = %_ZN5folly3f146detai
   br label %_ZN5folly3f146detail11F14BasicMapINS1_20ValueContainerPolicyIPKNS_18RegexMatchCacheKeyEmvvvEEED2Ev.exit.i
 
 _ZN5folly3f146detail11F14BasicMapINS1_20ValueContainerPolicyIPKNS_18RegexMatchCacheKeyEmvvvEEED2Ev.exit.i: ; preds = %bb.c, %_ZN5folly3f146detail11F14BasicMapINS1_20ValueContainerPolicyImPKNS_18RegexMatchCacheKeyEvvvEEED2Ev.exit.i
-  %.not.i.i.i.i = icmp eq ptr %10, null
+  %.sroa.0.0.vec.extract = extractelement <2 x ptr> %10, i64 0 ; 3 uses
+  %.not.i.i.i.i = icmp eq ptr %.sroa.0.0.vec.extract, null
   br i1 %.not.i.i.i.i, label %_ZN5folly28RegexMatchCacheIndexedVectorIPKNS_18RegexMatchCacheKeyEED2Ev.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZN5folly3f146detail11F14BasicMapINS1_20ValueContainerPolicyIPKNS_18RegexMatchCacheKeyEmvvvEEED2Ev.exit.i
   %i.bk = ptrtoint ptr %i.ag to i64
-  %i.bl = ptrtoint ptr %10 to i64
+  %i.bl = ptrtoint ptr %.sroa.0.0.vec.extract to i64
   %i.bm = sub i64 %i.bk, %i.bl
-  call void @_ZdlPvm(ptr noundef nonnull %10, i64 noundef %i.bm) #40
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0.0.vec.extract, i64 noundef %i.bm) #40
   br label %_ZN5folly28RegexMatchCacheIndexedVectorIPKNS_18RegexMatchCacheKeyEED2Ev.exit
 
 _ZN5folly28RegexMatchCacheIndexedVectorIPKNS_18RegexMatchCacheKeyEED2Ev.exit: ; preds = %_ZN5folly3f146detail11F14BasicMapINS1_20ValueContainerPolicyIPKNS_18RegexMatchCacheKeyEmvvvEEED2Ev.exit.i, %bb.d

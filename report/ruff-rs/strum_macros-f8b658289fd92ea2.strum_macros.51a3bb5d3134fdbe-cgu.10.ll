@@ -205,7 +205,7 @@ bb.a:
   %i.x = alloca [32 x i8], align 8                ; 3 uses
   %i.y = alloca [32 x i8], align 8                ; 3 uses
   %i.z = alloca [32 x i8], align 8                ; 2 uses
-  %i.aa = alloca [160 x i8], align 8              ; 10 uses
+  %i.aa = alloca [160 x i8], align 8              ; 11 uses
   %i.ab = alloca [24 x i8], align 8               ; 2 uses
   %i.ac = alloca [24 x i8], align 8               ; 3 uses
   %i.ad = alloca [160 x i8], align 8              ; 19 uses
@@ -235,16 +235,18 @@ bb.c:                                             ; preds = %bb.a
   %i.ap = load <2 x i32>, ptr %i.am, align 8
   store <2 x i32> %i.ap, ptr %i.an, align 8
   %i.aq = getelementptr inbounds nuw i8, ptr %i.aa, i64 120
+  %2 = load ptr, ptr %i.aq, align 8
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ad, i64 120 ; 4 uses
+  store ptr %2, ptr %i.ar, align 8
   %i.as = getelementptr inbounds nuw i8, ptr %i.aa, i64 152
   %i.at = load i8, ptr %i.as, align 8
   %i.au = getelementptr inbounds nuw i8, ptr %i.ad, i64 152 ; 2 uses
   store i8 %i.at, ptr %i.au, align 8
-  %i.av = getelementptr inbounds nuw i8, ptr %i.ad, i64 128 ; 3 uses
-  %i.aw = load <2 x ptr>, ptr %i.aq, align 8
-  store <2 x ptr> %i.aw, ptr %i.ar, align 8
-  %i.ax = getelementptr inbounds nuw i8, ptr %i.aa, i64 136
-  %2 = getelementptr inbounds nuw i8, ptr %i.ad, i64 136 ; 4 uses
+  %i.av = getelementptr inbounds nuw i8, ptr %i.aa, i64 128
+  %i.aw = load <2 x ptr>, ptr %i.av, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %i.ad, i64 128 ; 4 uses
+  %i.ax = getelementptr inbounds nuw i8, ptr %i.ad, i64 136 ; 3 uses
+  store <2 x ptr> %i.aw, ptr %3, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ad, ptr noundef nonnull align 8 dereferenceable(24) %i.aa, i64 24, i1 false)
   %i.ay = getelementptr inbounds nuw i8, ptr %i.aa, i64 24
   %i.az = getelementptr inbounds nuw i8, ptr %i.ad, i64 24 ; 2 uses
@@ -252,9 +254,10 @@ bb.c:                                             ; preds = %bb.a
   %i.ba = getelementptr inbounds nuw i8, ptr %i.aa, i64 48
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ad, i64 48 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bb, ptr noundef nonnull align 8 dereferenceable(24) %i.ba, i64 24, i1 false)
-  %i.bc = getelementptr inbounds nuw i8, ptr %i.ad, i64 144 ; 3 uses
-  %3 = load <2 x ptr>, ptr %i.ax, align 8
-  store <2 x ptr> %3, ptr %2, align 8
+  %i.bc = getelementptr inbounds nuw i8, ptr %i.aa, i64 144
+  %4 = load ptr, ptr %i.bc, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.ad, i64 144 ; 4 uses
+  store ptr %4, ptr %5, align 8
   %i.bd = getelementptr inbounds nuw i8, ptr %i.ad, i64 96
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bd, ptr noundef nonnull align 8 dereferenceable(24) %i.ac, i64 24, i1 false)
   %i.be = getelementptr inbounds nuw i8, ptr %i.aa, i64 96
@@ -539,7 +542,7 @@ bb.ai:                                            ; preds = %bb.y
           to label %.invoke668 unwind label %bb.an
 
 bb.aj:                                            ; preds = %bb.y
-  invoke void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCslNEiUQgeYIG_3syn3lit6LitStrEEB11_(ptr nonnull align 8 %i.av)
+  invoke void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCslNEiUQgeYIG_3syn3lit6LitStrEEB11_(ptr nonnull align 8 %3)
           to label %bb.am unwind label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
@@ -549,7 +552,7 @@ bb.ak:                                            ; preds = %bb.aj
   store ptr %.sroa.325.0.copyload235, ptr %i.q, align 8
   store ptr %.sroa.325.0.copyload252, ptr %i.s, align 8
   store ptr %.sroa.325.0.copyload, ptr %i.u, align 8
-  store ptr %.sroa.325.0.copyload, ptr %i.av, align 8
+  store ptr %.sroa.325.0.copyload, ptr %3, align 8
   br label %bb.r
 
 .invoke668:                                       ; preds = %bb.ai, %bb.bf, %bb.au, %bb.ap
@@ -573,7 +576,7 @@ bb.al:                                            ; preds = %.sink.split, %.invo
           to label %bb.bm unwind label %bb.d
 
 bb.am:                                            ; preds = %bb.aj
-  store ptr %.sroa.325.0.copyload, ptr %i.av, align 8
+  store ptr %.sroa.325.0.copyload, ptr %3, align 8
   br label %.backedge.backedge
 
 bb.an:                                            ; preds = %bb.ai
@@ -597,7 +600,7 @@ bb.ap:                                            ; preds = %bb.z
           to label %.invoke668 unwind label %bb.at
 
 bb.aq:                                            ; preds = %bb.z
-  invoke void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCslNEiUQgeYIG_3syn3lit6LitStrEEB11_(ptr nonnull align 8 %2)
+  invoke void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCslNEiUQgeYIG_3syn3lit6LitStrEEB11_(ptr nonnull align 8 %i.ax)
           to label %bb.as unwind label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq
@@ -607,11 +610,11 @@ bb.ar:                                            ; preds = %bb.aq
   store ptr %.sroa.325.0.copyload235, ptr %i.q, align 8
   store ptr %.sroa.325.0.copyload, ptr %i.s, align 8
   store ptr %.sroa.325.0.copyload269, ptr %i.u, align 8
-  store ptr %.sroa.325.0.copyload, ptr %2, align 8
+  store ptr %.sroa.325.0.copyload, ptr %i.ax, align 8
   br label %bb.r
 
 bb.as:                                            ; preds = %bb.aq
-  store ptr %.sroa.325.0.copyload, ptr %2, align 8
+  store ptr %.sroa.325.0.copyload, ptr %i.ax, align 8
   br label %.backedge.backedge
 
 bb.at:                                            ; preds = %bb.ap
@@ -629,7 +632,7 @@ bb.au:                                            ; preds = %bb.ab
           to label %.invoke668 unwind label %bb.ay
 
 bb.av:                                            ; preds = %bb.ab
-  invoke void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCslNEiUQgeYIG_3syn3lit6LitStrEEB11_(ptr nonnull align 8 %i.bc)
+  invoke void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCslNEiUQgeYIG_3syn3lit6LitStrEEB11_(ptr nonnull align 8 %5)
           to label %bb.ax unwind label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
@@ -639,11 +642,11 @@ bb.aw:                                            ; preds = %bb.av
   store ptr %.sroa.325.0.copyload, ptr %i.q, align 8
   store ptr %.sroa.325.0.copyload252, ptr %i.s, align 8
   store ptr %.sroa.325.0.copyload269, ptr %i.u, align 8
-  store ptr %.sroa.325.0.copyload, ptr %i.bc, align 8
+  store ptr %.sroa.325.0.copyload, ptr %5, align 8
   br label %bb.r
 
 bb.ax:                                            ; preds = %bb.av
-  store ptr %.sroa.325.0.copyload, ptr %i.bc, align 8
+  store ptr %.sroa.325.0.copyload, ptr %5, align 8
   br label %.backedge.backedge
 
 bb.ay:                                            ; preds = %bb.au

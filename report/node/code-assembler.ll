@@ -205,16 +205,16 @@ bb.e:                                             ; preds = %bb.c
 define linkonce_odr hidden void @_ZNSt5dequeISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EESaIS6_EED2Ev(ptr noundef nonnull align 8 dereferenceable(80) %0) unnamed_addr #0 comdat align 2 !guid !178 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %1 = load ptr, ptr %i.a, align 8, !noalias !179 ; 4 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.c = load ptr, ptr %i.b, align 8, !noalias !179 ; 2 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %.sroa.02.0.vec.extract = load ptr, ptr %i.a, align 8, !noalias !179 ; 4 uses
+  %i.c = load ptr, ptr %1, align 8, !noalias !179 ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.e = load ptr, ptr %i.d, align 8, !noalias !179 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %i.f = load ptr, ptr %2, align 8, !noalias !180 ; 4 uses
+  %i.f = load ptr, ptr %i.b, align 8, !noalias !180 ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.h = load ptr, ptr %i.g, align 8, !noalias !180 ; 2 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.j = load ptr, ptr %i.i, align 8, !noalias !180 ; 3 uses
   %.030.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 2 uses
   %i.k = icmp ult ptr %.030.i.i, %i.j
@@ -254,11 +254,11 @@ _ZSt8_DestroyIPSt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_
   br i1 %i.q, label %.lr.ph.i.i, label %._crit_edge.i.i, !llvm.loop !176
 
 bb.b:                                             ; preds = %._crit_edge.i.i
-  %.not4.i.i.i.i = icmp eq ptr %1, %i.c
+  %.not4.i.i.i.i = icmp eq ptr %.sroa.02.0.vec.extract, %i.c
   br i1 %.not4.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EEEvT_S8_.exit12.i.i, label %.lr.ph.i.i6.i.i
 
 .lr.ph.i.i6.i.i:                                  ; preds = %bb.b, %_ZSt8_DestroyISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EEEvPT_.exit.i.i10.i.i
-  %.05.i.i7.i.i = phi ptr [ %i.v, %_ZSt8_DestroyISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EEEvPT_.exit.i.i10.i.i ], [ %1, %bb.b ] ; 2 uses
+  %.05.i.i7.i.i = phi ptr [ %i.v, %_ZSt8_DestroyISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EEEvPT_.exit.i.i10.i.i ], [ %.sroa.02.0.vec.extract, %bb.b ] ; 2 uses
   %i.r = load ptr, ptr %.05.i.i7.i.i, align 8     ; 3 uses
   %.not.i.i.i.i.i8.i.i = icmp eq ptr %i.r, null
   br i1 %.not.i.i.i.i.i8.i.i, label %_ZSt8_DestroyISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EEEvPT_.exit.i.i10.i.i, label %_ZNKSt14default_deleteIN2v88internal22TurbofanCompilationJobEEclEPS2_.exit.i.i.i.i.i9.i.i
@@ -298,11 +298,11 @@ _ZSt8_DestroyISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_d
   br i1 %.not.i.i19.i.i, label %_ZNSt5dequeISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EESaIS6_EE15_M_destroy_dataESt15_Deque_iteratorIS6_RS6_PS6_ESC_RKS7_.exit, label %.lr.ph.i.i14.i.i, !llvm.loop !175
 
 bb.c:                                             ; preds = %._crit_edge.i.i
-  %.not4.i.i21.i.i = icmp eq ptr %1, %i.f
+  %.not4.i.i21.i.i = icmp eq ptr %.sroa.02.0.vec.extract, %i.f
   br i1 %.not4.i.i21.i.i, label %_ZNSt5dequeISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EESaIS6_EE15_M_destroy_dataESt15_Deque_iteratorIS6_RS6_PS6_ESC_RKS7_.exit, label %.lr.ph.i.i22.i.i
 
 .lr.ph.i.i22.i.i:                                 ; preds = %bb.c, %_ZSt8_DestroyISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EEEvPT_.exit.i.i26.i.i
-  %.05.i.i23.i.i = phi ptr [ %i.af, %_ZSt8_DestroyISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EEEvPT_.exit.i.i26.i.i ], [ %1, %bb.c ] ; 2 uses
+  %.05.i.i23.i.i = phi ptr [ %i.af, %_ZSt8_DestroyISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EEEvPT_.exit.i.i26.i.i ], [ %.sroa.02.0.vec.extract, %bb.c ] ; 2 uses
   %i.ab = load ptr, ptr %.05.i.i23.i.i, align 8   ; 3 uses
   %.not.i.i.i.i.i24.i.i = icmp eq ptr %i.ab, null
   br i1 %.not.i.i.i.i.i24.i.i, label %_ZSt8_DestroyISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EEEvPT_.exit.i.i26.i.i, label %_ZNKSt14default_deleteIN2v88internal22TurbofanCompilationJobEEclEPS2_.exit.i.i.i.i.i25.i.i
@@ -325,8 +325,10 @@ _ZNSt5dequeISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_del
   br i1 %.not.i, label %_ZNSt11_Deque_baseISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EESaIS6_EED2Ev.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZNSt5dequeISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EESaIS6_EE15_M_destroy_dataESt15_Deque_iteratorIS6_RS6_PS6_ESC_RKS7_.exit
-  %i.ah = load ptr, ptr %i.d, align 8             ; 2 uses
-  %i.ai = load ptr, ptr %i.i, align 8             ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.ah = load ptr, ptr %2, align 8               ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  %i.ai = load ptr, ptr %3, align 8               ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 8
   %i.ak = icmp ult ptr %i.ah, %i.aj
   br i1 %i.ak, label %.lr.ph.i.i1, label %_ZNSt11_Deque_baseISt10unique_ptrIN2v88internal22TurbofanCompilationJobESt14default_deleteIS3_EESaIS6_EE16_M_destroy_nodesEPPS6_SA_.exit.i

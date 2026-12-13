@@ -204,7 +204,7 @@ bb.hs:                                            ; preds = %.lr.ph1772, %_ZNSt6
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #15
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %17, i8 0, i64 24, i1 false), !tbaa !83
   %i.yz = invoke noalias noundef nonnull dereferenceable(144) ptr @_Znwm(i64 noundef 144) #17
-          to label %.noexc1159 unwind label %bb.it ; 15 uses
+          to label %.noexc1159 unwind label %bb.it ; 16 uses
 
 .noexc1159:                                       ; preds = %bb.hs
   store ptr %i.yz, ptr %17, align 8, !tbaa !34
@@ -259,12 +259,14 @@ bb.hy:                                            ; preds = %bb.hx
   br label %.noexc515
 
 .noexc515:                                        ; preds = %.noexc1159, %bb.hy, %bb.hx, %bb.hw, %bb.ht, %bb.hu
+  %36 = getelementptr inbounds nuw i8, ptr %i.yz, i64 8
   %i.zp = getelementptr inbounds nuw i8, ptr %i.yz, i64 16
   %i.zq = getelementptr inbounds nuw i8, ptr %i.yz, i64 24
   %i.zr = getelementptr inbounds nuw i8, ptr %i.yz, i64 40
   %i.zs = getelementptr inbounds nuw i8, ptr %i.yz, i64 56
-  %i.zt = load <2 x ptr>, ptr %15, align 16, !tbaa !76
-  store <2 x ptr> %i.zt, ptr %i.yz, align 8, !tbaa !76
+  store ptr null, ptr %36, align 8, !tbaa !41
+  %i.zt = load <2 x ptr>, ptr %15, align 16
+  store <2 x ptr> %i.zt, ptr %i.yz, align 8
   %i.zu = load i64, ptr %i.yf, align 16, !tbaa !74
   store i64 %i.zu, ptr %i.zp, align 8, !tbaa !74
   %i.zv = load i32, ptr %i.yg, align 8, !tbaa !77

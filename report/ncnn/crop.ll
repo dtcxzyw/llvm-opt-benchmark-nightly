@@ -204,7 +204,7 @@ bb.ff:                                            ; preds = %_ZN4ncnn3MatD2Ev.ex
 }
 
 ; Function Attrs: mustprogress uwtable
-define hidden noundef i32 @_ZNK4ncnn4Crop7forwardERKNS_3MatERS1_RKNS_6OptionE(ptr noundef nonnull align 8 dereferenceable(568) %0, ptr nofree noundef nonnull readonly align 8 dereferenceable(72) %1, ptr noundef nonnull align 8 dereferenceable(72) %2, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(64) %3) unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 {
+define hidden noundef i32 @_ZNK4ncnn4Crop7forwardERKNS_3MatERS1_RKNS_6OptionE(ptr noundef nonnull align 8 dereferenceable(568) %0, ptr nofree noundef nonnull readonly align 8 captures(address) dereferenceable(72) %1, ptr noundef nonnull align 8 dereferenceable(72) %2, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(64) %3) unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 16 uses
   %i.b = alloca i32, align 4                      ; 13 uses
@@ -261,7 +261,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #12
   %i.ac = invoke noalias noundef nonnull dereferenceable(72) ptr @_Znwm(i64 noundef 72) #22
-          to label %.noexc232 unwind label %bb.s  ; 13 uses
+          to label %.noexc232 unwind label %bb.s  ; 14 uses
 
 .noexc232:                                        ; preds = %bb.c
   store ptr %i.ac, ptr %4, align 8, !tbaa !66
@@ -318,12 +318,14 @@ bb.j:                                             ; preds = %bb.i
   br label %_ZN4ncnn3Mat7releaseEv.exit.i221
 
 _ZN4ncnn3Mat7releaseEv.exit.i221:                 ; preds = %bb.d, %bb.i, %bb.j, %bb.h, %bb.f, %bb.e
+  %10 = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
   %i.at = getelementptr inbounds nuw i8, ptr %i.ac, i64 16
   %i.au = getelementptr inbounds nuw i8, ptr %i.ac, i64 24
   %i.av = getelementptr inbounds nuw i8, ptr %i.ac, i64 40
   %i.aw = getelementptr inbounds nuw i8, ptr %i.ac, i64 56
-  %i.ax = load <2 x ptr>, ptr %1, align 8, !tbaa !59
-  store <2 x ptr> %i.ax, ptr %i.ac, align 8, !tbaa !59
+  store ptr null, ptr %10, align 8, !tbaa !30
+  %i.ax = load <2 x ptr>, ptr %1, align 8
+  store <2 x ptr> %i.ax, ptr %i.ac, align 8
   %i.ay = load i64, ptr %i.u, align 8, !tbaa !60
   store i64 %i.ay, ptr %i.at, align 8, !tbaa !60
   %i.az = getelementptr inbounds nuw i8, ptr %1, i64 24

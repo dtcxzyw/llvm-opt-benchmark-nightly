@@ -205,9 +205,9 @@ stbi__png_info.exit.thread:                       ; preds = %bb.g, %bb.f
 bb.h:                                             ; preds = %bb.a
   %i.j = load ptr, ptr %5, align 8                ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 208
-  %6 = getelementptr inbounds nuw i8, ptr %i.j, i64 192
-  %7 = load <2 x ptr>, ptr %i.k, align 8
-  store <2 x ptr> %7, ptr %6, align 8
+  %6 = load <2 x ptr>, ptr %i.k, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %i.j, i64 192
+  store <2 x ptr> %6, ptr %7, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #52
   %i.l = tail call noalias noundef dereferenceable_or_null(34928) ptr @malloc(i64 noundef 34928) #53 ; 6 uses
   %.not.i.i14 = icmp eq ptr %i.l, null
@@ -225,9 +225,9 @@ bb.j:                                             ; preds = %bb.h
 bb.k:                                             ; preds = %bb.j
   tail call void @free(ptr noundef nonnull %i.l) #52
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 192
-  %9 = load <2 x ptr>, ptr %i.n, align 8
-  store <2 x ptr> %9, ptr %8, align 8
+  %8 = load <2 x ptr>, ptr %i.n, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 192
+  store <2 x ptr> %8, ptr %9, align 8
   br label %bb.p
 
 bb.l:                                             ; preds = %bb.j
@@ -303,9 +303,9 @@ stbi__bmp_info.exit.thread:                       ; preds = %stbi__bmp_info.exit
 
 bb.v:                                             ; preds = %bb.p
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 192
-  %11 = load <2 x ptr>, ptr %i.ad, align 8
-  store <2 x ptr> %11, ptr %10, align 8
+  %10 = load <2 x ptr>, ptr %i.ad, align 8
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 192
+  store <2 x ptr> %10, ptr %11, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #52
   store ptr @.str.83, ptr @stbi__g_failure_reason, align 8
   br label %bb.w
@@ -403,9 +403,9 @@ stbi__start_file.exit:                            ; preds = %bb.b, %bb.c
 bb.d:                                             ; preds = %stbi__start_file.exit
   %i.ac = load ptr, ptr %1, align 8               ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 208
-  %3 = getelementptr inbounds nuw i8, ptr %i.ac, i64 192
-  %4 = load <2 x ptr>, ptr %i.ad, align 8
-  store <2 x ptr> %4, ptr %3, align 8
+  %3 = load <2 x ptr>, ptr %i.ad, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.ac, i64 192
+  store <2 x ptr> %3, ptr %4, align 8
   br label %stbi__is_16_main.exit
 
 stbi__is_16_main.exit:                            ; preds = %stbi__start_file.exit, %bb.d
@@ -534,9 +534,9 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.m = load ptr, ptr %2, align 8                ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 208
-  %4 = getelementptr inbounds nuw i8, ptr %i.m, i64 192
-  %5 = load <2 x ptr>, ptr %i.n, align 8
-  store <2 x ptr> %5, ptr %4, align 8
+  %4 = load <2 x ptr>, ptr %i.n, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.m, i64 192
+  store <2 x ptr> %4, ptr %5, align 8
   br label %stbi__is_16_main.exit
 
 stbi__is_16_main.exit:                            ; preds = %bb.a, %bb.b
@@ -612,9 +612,9 @@ stbi__start_callbacks.exit:                       ; preds = %bb.b, %bb.c
 bb.d:                                             ; preds = %stbi__start_callbacks.exit
   %i.ab = load ptr, ptr %2, align 8               ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 208
-  %4 = getelementptr inbounds nuw i8, ptr %i.ab, i64 192
-  %5 = load <2 x ptr>, ptr %i.ac, align 8
-  store <2 x ptr> %5, ptr %4, align 8
+  %4 = load <2 x ptr>, ptr %i.ac, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.ab, i64 192
+  store <2 x ptr> %4, ptr %5, align 8
   br label %stbi__is_16_main.exit
 
 stbi__is_16_main.exit:                            ; preds = %stbi__start_callbacks.exit, %bb.d
@@ -1017,13 +1017,13 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 4
   store i32 0, ptr %i.c, align 4
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 90 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 32 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 30 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 44 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 26 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 26 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 86 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 52 ; 22 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 27 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 28 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 45 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 57 ; 69 uses
   %.pre.i.i = load ptr, ptr %i.d, align 8         ; 3 uses
@@ -1426,18 +1426,20 @@ stbi__png_load.exit:                              ; preds = %bb.av, %bb.az, %stb
 
 bb.bi:                                            ; preds = %bb.c, %stbi__get8.exit.i.1.i, %bb.i, %stbi__get8.exit.i.2.i, %bb.o, %stbi__get8.exit.i.3.i, %bb.u, %stbi__get8.exit.i.4.i, %bb.aa, %stbi__get8.exit.i.5.i, %bb.ag, %stbi__get8.exit.i.6.i, %bb.am, %stbi__get8.exit.i.7.i, %bb.aq, %stbi__get8.exit.i.i, %stbi__get8.exit.i.7.i.thread
   store ptr @.str.84, ptr @stbi__g_failure_reason, align 8
-  %9 = load ptr, ptr %i.k, align 8                ; 6 uses
-  store ptr %9, ptr %i.d, align 8
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 2 uses
-  %11 = load ptr, ptr %10, align 8                ; 3 uses
-  store ptr %11, ptr %i.e, align 8
-  %i.xw = icmp ult ptr %9, %11
+  %9 = load <2 x ptr>, ptr %i.k, align 8          ; 2 uses
+  store <2 x ptr> %9, ptr %i.d, align 8
+  %10 = ptrtoint <2 x ptr> %9 to <2 x i64>        ; 2 uses
+  %11 = extractelement <2 x i64> %10, i64 0       ; 2 uses
+  %12 = extractelement <2 x i64> %10, i64 1       ; 2 uses
+  %i.xw = icmp ult i64 %11, %12
   br i1 %i.xw, label %bb.bj, label %bb.bk
 
 bb.bj:                                            ; preds = %bb.bi
-  %i.xx = getelementptr inbounds nuw i8, ptr %9, i64 1 ; 2 uses
+  %13 = inttoptr i64 %12 to ptr
+  %14 = inttoptr i64 %11 to ptr                   ; 2 uses
+  %i.xx = getelementptr inbounds nuw i8, ptr %14, i64 1 ; 2 uses
   store ptr %i.xx, ptr %i.d, align 8
-  %i.xy = load i8, ptr %9, align 1
+  %i.xy = load i8, ptr %14, align 1
   br label %stbi__get8.exit.i.i33
 
 bb.bk:                                            ; preds = %bb.bi
@@ -1451,7 +1453,7 @@ bb.bl:                                            ; preds = %bb.bk
   %i.yc = load i32, ptr %i.j, align 4
   %i.yd = tail call i32 %i.ya(ptr noundef %i.yb, ptr noundef nonnull %i.i, i32 noundef %i.yc) #52, !inline_history !159 ; 2 uses
   %i.ye = load ptr, ptr %i.d, align 8
-  %i.yf = load ptr, ptr %i.k, align 8             ; 2 uses
+  %i.yf = load ptr, ptr %i.k, align 8
   %i.yg = ptrtoint ptr %i.ye to i64
   %i.yh = ptrtoint ptr %i.yf to i64
   %i.yi = sub i64 %i.yg, %i.yh
@@ -1481,8 +1483,7 @@ stbi__refill_buffer.exit.i.i.i31:                 ; preds = %bb.bn, %bb.bm
   br label %stbi__get8.exit.i.i33
 
 stbi__get8.exit.i.i33:                            ; preds = %stbi__refill_buffer.exit.i.i.i31, %bb.bj
-  %12 = phi ptr [ %9, %bb.bj ], [ %i.yf, %stbi__refill_buffer.exit.i.i.i31 ] ; 3 uses
-  %i.yq = phi ptr [ %11, %bb.bj ], [ %.sink.i.i.i.i32, %stbi__refill_buffer.exit.i.i.i31 ]
+  %i.yq = phi ptr [ %13, %bb.bj ], [ %.sink.i.i.i.i32, %stbi__refill_buffer.exit.i.i.i31 ]
   %i.yr = phi ptr [ %i.xx, %bb.bj ], [ %i.m, %stbi__refill_buffer.exit.i.i.i31 ] ; 3 uses
   %.0.i.i.i34 = phi i8 [ %i.xy, %bb.bj ], [ %i.yp, %stbi__refill_buffer.exit.i.i.i31 ]
   %.not.i.i35 = icmp eq i8 %.0.i.i.i34, 66
@@ -1509,7 +1510,7 @@ bb.br:                                            ; preds = %bb.bq
   %i.yy = load i32, ptr %i.j, align 4
   %i.yz = tail call i32 %i.yw(ptr noundef %i.yx, ptr noundef nonnull %i.i, i32 noundef %i.yy) #52, !inline_history !159 ; 2 uses
   %i.za = load ptr, ptr %i.d, align 8
-  %i.zb = load ptr, ptr %i.k, align 8             ; 2 uses
+  %i.zb = load ptr, ptr %i.k, align 8
   %i.zc = ptrtoint ptr %i.za to i64
   %i.zd = ptrtoint ptr %i.zb to i64
   %i.ze = sub i64 %i.zc, %i.zd
@@ -1539,7 +1540,6 @@ stbi__refill_buffer.exit.i22.i.i:                 ; preds = %bb.bt, %bb.bs
   br label %stbi__get8.exit25.i.i
 
 stbi__get8.exit25.i.i:                            ; preds = %stbi__refill_buffer.exit.i22.i.i, %bb.bp
-  %13 = phi ptr [ %12, %bb.bp ], [ %i.zb, %stbi__refill_buffer.exit.i22.i.i ]
   %.0.i24.i.i = phi i8 [ %i.yu, %bb.bp ], [ %i.zl, %stbi__refill_buffer.exit.i22.i.i ]
   %.not19.i.i = icmp eq i8 %.0.i24.i.i, 77
   br i1 %.not19.i.i, label %bb.bu, label %stbi__bmp_test.exit.thread
@@ -1565,10 +1565,8 @@ bb.bu:                                            ; preds = %stbi__get8.exit25.i
   ]
 
 stbi__bmp_test.exit.thread:                       ; preds = %stbi__get8.exit25.i.i, %stbi__get8.exit.i.i33, %bb.bk, %bb.bq
-  %14 = phi ptr [ %13, %stbi__get8.exit25.i.i ], [ %12, %stbi__get8.exit.i.i33 ], [ %9, %bb.bk ], [ %12, %bb.bq ]
-  store ptr %14, ptr %i.d, align 8
-  %15 = load ptr, ptr %10, align 8
-  store ptr %15, ptr %i.e, align 8
+  %15 = load <2 x ptr>, ptr %i.k, align 8
+  store <2 x ptr> %15, ptr %i.d, align 8
   br label %bb.ha
 
 stbi__bmp_test.exit.thread50:                     ; preds = %bb.bu, %bb.bu, %bb.bu, %bb.bu

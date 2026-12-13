@@ -205,7 +205,7 @@ _ZN5vcpkg9ExpectedTINS_4UnitENS_15LocalizedStringEED2Ev.exit66: ; preds = %_ZN12
   %i.hr = load i16, ptr %i.hq, align 2, !tbaa !198, !noalias !199 ; 2 uses
   %i.hs = getelementptr inbounds nuw i8, ptr %18, i64 384 ; 6 uses
   %i.ht = zext i16 %i.hr to i64                   ; 4 uses
-  %i.hu = getelementptr inbounds nuw i8, ptr %18, i64 392 ; 4 uses
+  %i.hu = getelementptr inbounds nuw i8, ptr %18, i64 392 ; 3 uses
   %i.hv = load ptr, ptr %i.hu, align 8, !tbaa !94, !noalias !199 ; 2 uses
   %i.hw = load ptr, ptr %i.hs, align 8, !tbaa !81, !noalias !199 ; 5 uses
   %i.hx = ptrtoint ptr %i.hv to i64
@@ -295,7 +295,7 @@ _ZN5vcpkg9ExpectedTINS_4UnitENS_15LocalizedStringEED2Ev.exit81: ; preds = %_ZN12
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #22
   call void @llvm.experimental.noalias.scope.decl(metadata !200)
   %i.iy = getelementptr inbounds nuw i8, ptr %18, i64 360 ; 3 uses
-  %i.iz = getelementptr inbounds nuw i8, ptr %18, i64 368
+  %i.iz = getelementptr inbounds nuw i8, ptr %18, i64 368 ; 2 uses
   %i.ja = load ptr, ptr %i.iz, align 8, !tbaa !51, !noalias !200
   %i.jb = load ptr, ptr %i.iy, align 8, !tbaa !52, !noalias !200 ; 3 uses
   %i.jc = ptrtoint ptr %i.ja to i64
@@ -657,19 +657,19 @@ bb.by:                                            ; preds = %_ZN5vcpkg9ExpectedT
   store i8 1, ptr %0, align 8, !tbaa !70
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(400) %i.nh, ptr noundef nonnull align 8 dereferenceable(400) %i.d, i64 352, i1 false)
   %i.nk = getelementptr inbounds nuw i8, ptr %0, i64 360
-  %24 = load <2 x ptr>, ptr %i.iy, align 8, !tbaa !99
-  store <2 x ptr> %24, ptr %i.nk, align 8, !tbaa !99
-  %i.nl = getelementptr inbounds nuw i8, ptr %0, i64 376
-  %25 = getelementptr inbounds nuw i8, ptr %18, i64 376
-  %26 = load ptr, ptr %25, align 8, !tbaa !83
+  %24 = load ptr, ptr %i.iy, align 8, !tbaa !52
+  store ptr %24, ptr %i.nk, align 8, !tbaa !52
+  %i.nl = getelementptr inbounds nuw i8, ptr %0, i64 368
+  %25 = load <2 x ptr>, ptr %i.iz, align 8
+  store <2 x ptr> %25, ptr %i.nl, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.iy, i8 0, i64 24, i1 false), !tbaa !99
-  %27 = load ptr, ptr %i.hs, align 8, !tbaa !81
-  %i.nm = load <2 x ptr>, ptr %i.hu, align 8, !tbaa !95
-  %28 = insertelement <4 x ptr> poison, ptr %26, i64 0
-  %29 = insertelement <4 x ptr> %28, ptr %27, i64 1
-  %30 = shufflevector <2 x ptr> %i.nm, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %31 = shufflevector <4 x ptr> %29, <4 x ptr> %30, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %31, ptr %i.nl, align 8, !tbaa !100
+  %26 = getelementptr inbounds nuw i8, ptr %0, i64 384
+  %i.nm = load <2 x ptr>, ptr %i.hs, align 8
+  store <2 x ptr> %i.nm, ptr %26, align 8
+  %27 = getelementptr inbounds nuw i8, ptr %0, i64 400
+  %28 = getelementptr inbounds nuw i8, ptr %18, i64 400
+  %29 = load ptr, ptr %28, align 8, !tbaa !82
+  store ptr %29, ptr %27, align 8, !tbaa !82
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.hs, i8 0, i64 24, i1 false), !tbaa !95
   br label %_ZN5vcpkg9ExpectedTINS_8OptionalINS_11DllMetadataEEENS_15LocalizedStringEEC2IS3_TnNSt9enable_ifIXaasr3stdE16is_convertible_vIT_S3_Entsr3stdE9is_same_vINSt16remove_referenceIS8_E4typeES4_EEiE4typeELi0EEEOS8_.exit
 
@@ -1072,8 +1072,8 @@ bb.j:                                             ; preds = %bb.i
           to label %bb.k unwind label %bb.l
 
 bb.k:                                             ; preds = %bb.j
-  %i.bg = load <2 x ptr>, ptr %9, align 16, !tbaa !56, !noalias !285
-  store <2 x ptr> %i.bg, ptr %0, align 8, !tbaa !56, !alias.scope !285
+  %i.bg = load <2 x ptr>, ptr %9, align 16, !noalias !285
+  store <2 x ptr> %i.bg, ptr %0, align 8, !alias.scope !285
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.bi = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.bj = load ptr, ptr %i.bi, align 16, !tbaa !65, !noalias !285
@@ -1476,8 +1476,8 @@ _ZN5vcpkg9ExpectedTINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15Loc
 .critedge.i.i.i.i.i:                              ; preds = %bb.aa, %.thread.i.i.i.i.i, %bb.m
   %.sroa.069.282249.i.i.i.i.i = phi ptr [ null, %bb.m ], [ %.sroa.069.282.i.i.i.i.i, %.thread.i.i.i.i.i ], [ %.sroa.069.282.i.i.i.i.i, %bb.aa ]
   %.sroa.13.289246.i.i.i.i.i = phi ptr [ null, %bb.m ], [ %.sroa.13.289.i.i.i.i.i, %.thread.i.i.i.i.i ], [ %.sroa.13.289.i.i.i.i.i, %bb.aa ]
-  %i.ih = load <2 x ptr>, ptr %9, align 16, !tbaa !56, !noalias !285
-  store <2 x ptr> %i.ih, ptr %0, align 8, !tbaa !56, !alias.scope !285
+  %i.ih = load <2 x ptr>, ptr %9, align 16, !noalias !285
+  store <2 x ptr> %i.ih, ptr %0, align 8, !alias.scope !285
   %i.ii = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ij = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.ik = load ptr, ptr %i.ij, align 16, !tbaa !65, !noalias !285
@@ -1880,7 +1880,7 @@ bb.a:
   %14 = alloca %"struct.vcpkg::ExpectedT.21", align 8 ; 9 uses
   %15 = alloca %"struct.vcpkg::StringView", align 8 ; 7 uses
   %16 = alloca %"class.std::vector.6", align 8    ; 10 uses
-  %17 = alloca %"struct.vcpkg::LibInformation", align 8 ; 5 uses
+  %17 = alloca %"struct.vcpkg::LibInformation", align 8 ; 7 uses
   %i.b = alloca [11 x i8], align 1                ; 5 uses
   %18 = alloca %"struct.vcpkg::ArchiveMemberHeader", align 1 ; 8 uses
   %19 = alloca %"struct.vcpkg::ExpectedT.21", align 8 ; 9 uses
@@ -2283,6 +2283,10 @@ _ZNSt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIvESaIS5_EE
   %i.abq = phi ptr [ %i.abg, %bb.fa ], [ %i.abl, %bb.ez ]
   %i.abr = phi i64 [ 0, %bb.fa ], [ %i.abn, %bb.ez ]
   %i.abs = phi i32 [ 0, %bb.fa ], [ %i.abi, %bb.ez ]
+  %40 = getelementptr inbounds nuw i8, ptr %17, i64 48 ; 2 uses
+  store ptr %i.abp, ptr %40, align 8, !tbaa !121, !noalias !372
+  %41 = getelementptr inbounds nuw i8, ptr %17, i64 56
+  store ptr %i.abq, ptr %41, align 8, !tbaa !374, !noalias !372
   store ptr %i.abc, ptr %0, align 8, !tbaa !124, !alias.scope !372
   %i.abt = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.abd, ptr %i.abt, align 8, !tbaa !126, !alias.scope !372
@@ -2294,23 +2298,24 @@ _ZNSt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIvESaIS5_EE
 
 bb.fb:                                            ; preds = %_ZNSt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIvESaIS5_EEC2EOS9_.exit.i
   store ptr %i.abh, ptr %i.abw, align 8, !tbaa !120, !alias.scope !372
+  %42 = load <2 x ptr>, ptr %40, align 8, !noalias !372
+  %43 = getelementptr inbounds nuw i8, ptr %0, i64 48
+  store <2 x ptr> %42, ptr %43, align 8, !alias.scope !372
   %i.abx = getelementptr inbounds nuw i8, ptr %i.abh, i64 8
   store ptr %i.abv, ptr %i.abx, align 8, !tbaa !385
   br label %_ZN5vcpkg14LibInformationD2Ev.exit.i
 
 bb.fc:                                            ; preds = %_ZNSt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIvESaIS5_EEC2EOS9_.exit.i
   store ptr null, ptr %i.abw, align 8, !tbaa !120, !alias.scope !372
+  %44 = getelementptr inbounds nuw i8, ptr %0, i64 48
+  store ptr %i.abv, ptr %44, align 8, !tbaa !121, !alias.scope !372
+  %45 = getelementptr inbounds nuw i8, ptr %0, i64 56
+  store ptr %i.abv, ptr %45, align 8, !tbaa !374, !alias.scope !372
   br label %_ZN5vcpkg14LibInformationD2Ev.exit.i
 
 _ZN5vcpkg14LibInformationD2Ev.exit.i:             ; preds = %bb.fc, %bb.fb
-  %.sink56.i = phi ptr [ %i.abv, %bb.fc ], [ %i.abp, %bb.fb ]
-  %.sink55.i = phi ptr [ %i.abv, %bb.fc ], [ %i.abq, %bb.fb ]
   %.sink54.i = phi i64 [ 0, %bb.fc ], [ %i.abr, %bb.fb ]
   %.sink.i.i.i.i.i.i.i.i = phi i32 [ 0, %bb.fc ], [ %i.abs, %bb.fb ]
-  %40 = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store ptr %.sink56.i, ptr %40, align 8, !tbaa !121, !alias.scope !372
-  %41 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store ptr %.sink55.i, ptr %41, align 8, !tbaa !374, !alias.scope !372
   %i.aby = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i64 %.sink54.i, ptr %i.aby, align 8, !tbaa !122, !alias.scope !372
   store i32 %.sink.i.i.i.i.i.i.i.i, ptr %i.abv, align 8, !tbaa !373, !alias.scope !372

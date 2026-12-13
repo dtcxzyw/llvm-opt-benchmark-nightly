@@ -205,8 +205,8 @@ bb.a:
   %i.i = sub i64 %i.g, %i.h
   %i.j = getelementptr inbounds i8, ptr %i.f, i64 %i.i
   tail call void @_ZNSt6vectorIiSaIiEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPiS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %1, ptr %i.j, ptr %i.c, ptr %i.e)
-  %i.k = load <2 x ptr>, ptr %1, align 8, !tbaa !34
-  store <2 x ptr> %i.k, ptr %0, align 8, !tbaa !34
+  %i.k = load <2 x ptr>, ptr %1, align 8
+  store <2 x ptr> %i.k, ptr %0, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !40
@@ -609,7 +609,7 @@ declare i64 @llvm.ctlz.i64(i64, i1 immarg) #10
 define void @_Z14util_getSortedSt6vectorIiSaIiEES1_(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::vector") align 8 captures(none) %0, ptr nofree noundef readonly align 8 captures(none) dereferenceable(24) %1, ptr nofree noundef readonly align 8 captures(none) dereferenceable(24) %2) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
   %3 = alloca %"class.std::vector", align 16      ; 3 uses
-  %4 = alloca %"class.std::vector", align 16      ; 9 uses
+  %4 = alloca %"class.std::vector", align 16      ; 8 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !38   ; 2 uses
   %i.c = load ptr, ptr %1, align 8, !tbaa !39     ; 3 uses
@@ -725,13 +725,14 @@ bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
           to label %bb.l unwind label %bb.r, !noalias !146
 
 bb.l:                                             ; preds = %bb.k
-  %i.ah = load <2 x ptr>, ptr %4, align 16, !tbaa !34, !noalias !146
-  %5 = load ptr, ptr %4, align 16, !tbaa !34, !noalias !146 ; 6 uses
-  store <2 x ptr> %i.ah, ptr %3, align 16, !tbaa !34, !alias.scope !146
+  %i.ah = load <2 x ptr>, ptr %4, align 16, !noalias !146 ; 2 uses
+  store <2 x ptr> %i.ah, ptr %3, align 16, !alias.scope !146
   %i.ai = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.aj = load ptr, ptr %i.m, align 16, !tbaa !40, !noalias !146 ; 3 uses
   store ptr %i.aj, ptr %i.ai, align 16, !tbaa !40, !alias.scope !146
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %4, i8 0, i64 24, i1 false), !tbaa !34, !noalias !146
+  %5 = extractelement <2 x ptr> %i.ah, i64 0      ; 5 uses
+  %6 = ptrtoint ptr %5 to i64                     ; 2 uses
   invoke void @_Z14util_getSortedSt6vectorIiSaIiEE(ptr dead_on_unwind writable sret(%"class.std::vector") align 8 %0, ptr nofree noundef nonnull align 8 dereferenceable(24) %3)
           to label %bb.m unwind label %bb.s
 
@@ -741,7 +742,6 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.m
   %i.ak = ptrtoint ptr %i.aj to i64
-  %6 = ptrtoint ptr %5 to i64
   %i.al = sub i64 %i.ak, %6
   call void @_ZdlPvm(ptr noundef nonnull %5, i64 noundef %i.al) #31
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit
@@ -788,8 +788,7 @@ bb.s:                                             ; preds = %bb.l
 
 bb.t:                                             ; preds = %bb.s
   %i.au = ptrtoint ptr %i.aj to i64
-  %7 = ptrtoint ptr %5 to i64
-  %i.av = sub i64 %i.au, %7
+  %i.av = sub i64 %i.au, %6
   call void @_ZdlPvm(ptr noundef nonnull %5, i64 noundef %i.av) #31
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit16
 
@@ -976,8 +975,8 @@ _Z10getBitMaskPiS_i.exit:                         ; preds = %.lr.ph.epil.prehead
 ; Function Attrs: mustprogress uwtable
 define noundef i64 @_Z15util_getBitMaskSt6vectorIiSaIiEES1_S1_S1_(ptr nofree noundef readonly align 8 captures(none) dereferenceable(24) %0, ptr nofree noundef readonly align 8 captures(none) dereferenceable(24) %1, ptr nofree noundef readonly align 8 captures(none) dereferenceable(24) %2, ptr nofree noundef readonly align 8 captures(none) dereferenceable(24) %3) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca %"class.std::vector", align 8       ; 9 uses
-  %5 = alloca %"class.std::vector", align 8       ; 10 uses
+  %4 = alloca %"class.std::vector", align 16      ; 9 uses
+  %5 = alloca %"class.std::vector", align 16      ; 10 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !38   ; 2 uses
   %i.c = load ptr, ptr %0, align 8, !tbaa !39     ; 3 uses
@@ -1008,11 +1007,11 @@ bb.c:                                             ; preds = %_ZNSt15__new_alloca
   %.pre-phi = phi i64 [ %.pre133.a, %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i ], [ %i.d, %bb.a ]
   %i.i = phi ptr [ %.pre, %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i ], [ %i.c, %bb.a ] ; 2 uses
   %i.j = phi ptr [ %i.h, %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i ], [ null, %bb.a ] ; 5 uses
-  store ptr %i.j, ptr %4, align 8, !tbaa !39
-  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
+  store ptr %i.j, ptr %4, align 16, !tbaa !39
+  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.f
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
-  store ptr %i.l, ptr %i.m, align 8, !tbaa !40
+  store ptr %i.l, ptr %i.m, align 16, !tbaa !40
   %i.n = sub i64 %.pre-phi, %.pre-phi135          ; 4 uses
   %i.o = icmp sgt i64 %i.n, 4
   br i1 %i.o, label %bb.d, label %bb.e, !prof !42
@@ -1089,7 +1088,7 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
   %i.ag = getelementptr inbounds i8, ptr %i.ab, i64 %i.ac
   %i.ah = load ptr, ptr %i.k, align 8, !tbaa !34, !noalias !153
-  %i.ai = load ptr, ptr %4, align 8, !tbaa !34, !noalias !153 ; 2 uses
+  %i.ai = load ptr, ptr %4, align 16, !tbaa !34, !noalias !153 ; 2 uses
   %i.aj = ptrtoint ptr %i.ah to i64
   %i.ak = ptrtoint ptr %i.ai to i64
   %i.al = sub i64 %i.aj, %i.ak
@@ -1098,21 +1097,20 @@ bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
           to label %bb.l unwind label %bb.ak, !noalias !153
 
 bb.l:                                             ; preds = %bb.k
-  %6 = load ptr, ptr %4, align 8, !tbaa !34, !noalias !153 ; 8 uses
-  %7 = load ptr, ptr %i.k, align 8, !tbaa !38, !noalias !153 ; 2 uses
-  %i.an = load ptr, ptr %i.m, align 8, !tbaa !40, !noalias !153 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false), !tbaa !34, !noalias !153
+  %6 = load <2 x ptr>, ptr %4, align 16, !noalias !153 ; 3 uses
+  %i.an = load ptr, ptr %i.m, align 16, !tbaa !40, !noalias !153 ; 2 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %4, i8 0, i64 24, i1 false), !tbaa !34, !noalias !153
   %.not.i.i.i = icmp eq ptr %i.ab, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIiSaIiEED2Ev.exit22, label %_ZNSt6vectorIiSaIiEED2Ev.exit
 
 _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %bb.l
   call void @_ZdlPvm(ptr noundef nonnull %i.ab, i64 noundef %i.x) #31
-  %.pr = load ptr, ptr %4, align 8, !tbaa !39     ; 3 uses
+  %.pr = load ptr, ptr %4, align 16, !tbaa !39    ; 3 uses
   %.not.i.i.i21 = icmp eq ptr %.pr, null
   br i1 %.not.i.i.i21, label %_ZNSt6vectorIiSaIiEED2Ev.exit22, label %bb.m
 
 bb.m:                                             ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit
-  %i.ao = load ptr, ptr %i.m, align 8, !tbaa !40
+  %i.ao = load ptr, ptr %i.m, align 16, !tbaa !40
   %i.ap = ptrtoint ptr %i.ao to i64
   %i.aq = ptrtoint ptr %.pr to i64
   %i.ar = sub i64 %i.ap, %i.aq
@@ -1126,7 +1124,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit22:                  ; preds = %bb.l, %_ZNSt6vector
   %i.av = ptrtoint ptr %i.at to i64               ; 2 uses
   %i.aw = ptrtoint ptr %i.au to i64               ; 2 uses
   %i.ax = sub i64 %i.av, %i.aw                    ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false), !tbaa !34
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %5, i8 0, i64 24, i1 false), !tbaa !34
   %.not.i.i.i.i23 = icmp eq ptr %i.at, %i.au
   br i1 %.not.i.i.i.i23, label %.noexc27, label %bb.n
 
@@ -1157,12 +1155,12 @@ _ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i24..noexc27_crit_edge: ; pre
   %.pre-phi141 = phi i64 [ %.pre140, %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i24..noexc27_crit_edge ], [ %i.av, %_ZNSt6vectorIiSaIiEED2Ev.exit22 ]
   %i.ba = phi ptr [ %.pre129, %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i24..noexc27_crit_edge ], [ %i.au, %_ZNSt6vectorIiSaIiEED2Ev.exit22 ] ; 2 uses
   %i.bb = phi ptr [ %i.az, %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i24..noexc27_crit_edge ], [ null, %_ZNSt6vectorIiSaIiEED2Ev.exit22 ] ; 6 uses
-  store ptr %i.bb, ptr %5, align 8, !tbaa !39
-  %i.bc = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
+  store ptr %i.bb, ptr %5, align 16, !tbaa !39
+  %i.bc = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   store ptr %i.bb, ptr %i.bc, align 8, !tbaa !38
   %i.bd = getelementptr inbounds nuw i8, ptr %i.bb, i64 %i.ax
   %i.be = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 4 uses
-  store ptr %i.bd, ptr %i.be, align 8, !tbaa !40
+  store ptr %i.bd, ptr %i.be, align 16, !tbaa !40
   %i.bf = sub i64 %.pre-phi141, %.pre-phi143      ; 4 uses
   %i.bg = icmp sgt i64 %i.bf, 4
   br i1 %i.bg, label %bb.o, label %bb.p, !prof !42
@@ -1239,7 +1237,7 @@ bb.v:                                             ; preds = %bb.u
 bb.w:                                             ; preds = %bb.v, %bb.u, %bb.t
   %i.by = getelementptr inbounds i8, ptr %i.bt, i64 %i.bu
   %i.bz = load ptr, ptr %i.bc, align 8, !tbaa !34, !noalias !154
-  %i.ca = load ptr, ptr %5, align 8, !tbaa !34, !noalias !154 ; 2 uses
+  %i.ca = load ptr, ptr %5, align 16, !tbaa !34, !noalias !154 ; 2 uses
   %i.cb = ptrtoint ptr %i.bz to i64
   %i.cc = ptrtoint ptr %i.ca to i64
   %i.cd = sub i64 %i.cb, %i.cc
@@ -1248,21 +1246,20 @@ bb.w:                                             ; preds = %bb.v, %bb.u, %bb.t
           to label %bb.x unwind label %bb.ap, !noalias !154
 
 bb.x:                                             ; preds = %bb.w
-  %8 = load ptr, ptr %5, align 8, !tbaa !34, !noalias !154 ; 9 uses
-  %9 = load ptr, ptr %i.bc, align 8, !tbaa !38, !noalias !154 ; 2 uses
-  %i.cf = load ptr, ptr %i.be, align 8, !tbaa !40, !noalias !154 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false), !tbaa !34, !noalias !154
+  %7 = load <2 x ptr>, ptr %5, align 16, !noalias !154 ; 3 uses
+  %i.cf = load ptr, ptr %i.be, align 16, !tbaa !40, !noalias !154 ; 2 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %5, i8 0, i64 24, i1 false), !tbaa !34, !noalias !154
   %.not.i.i.i37 = icmp eq ptr %i.bt, null
   br i1 %.not.i.i.i37, label %_ZNSt6vectorIiSaIiEED2Ev.exit40, label %_ZNSt6vectorIiSaIiEED2Ev.exit38
 
 _ZNSt6vectorIiSaIiEED2Ev.exit38:                  ; preds = %bb.x
   call void @_ZdlPvm(ptr noundef nonnull %i.bt, i64 noundef %i.bp) #31
-  %.pr112 = load ptr, ptr %5, align 8, !tbaa !39  ; 3 uses
+  %.pr112 = load ptr, ptr %5, align 16, !tbaa !39 ; 3 uses
   %.not.i.i.i39 = icmp eq ptr %.pr112, null
   br i1 %.not.i.i.i39, label %_ZNSt6vectorIiSaIiEED2Ev.exit40, label %bb.y
 
 bb.y:                                             ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit38
-  %i.cg = load ptr, ptr %i.be, align 8, !tbaa !40
+  %i.cg = load ptr, ptr %i.be, align 16, !tbaa !40
   %i.ch = ptrtoint ptr %i.cg to i64
   %i.ci = ptrtoint ptr %.pr112 to i64
   %i.cj = sub i64 %i.ch, %i.ci
@@ -1270,10 +1267,12 @@ bb.y:                                             ; preds = %_ZNSt6vectorIiSaIiE
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit40
 
 _ZNSt6vectorIiSaIiEED2Ev.exit40:                  ; preds = %bb.x, %_ZNSt6vectorIiSaIiEED2Ev.exit38, %bb.y
-  %i.ck = ptrtoint ptr %7 to i64
-  %i.cl = ptrtoint ptr %6 to i64                  ; 2 uses
+  %.sroa.0107.8.vec.extract = extractelement <2 x ptr> %6, i64 1 ; 2 uses
+  %.sroa.0107.0.vec.extract = extractelement <2 x ptr> %6, i64 0 ; 6 uses
+  %i.ck = ptrtoint ptr %.sroa.0107.8.vec.extract to i64
+  %i.cl = ptrtoint ptr %.sroa.0107.0.vec.extract to i64 ; 2 uses
   %i.cm = sub i64 %i.ck, %i.cl                    ; 7 uses
-  %.not.i.i.i.i41 = icmp eq ptr %7, %6
+  %.not.i.i.i.i41 = icmp eq ptr %.sroa.0107.8.vec.extract, %.sroa.0107.0.vec.extract
   br i1 %.not.i.i.i.i41, label %.thread, label %bb.z
 
 .thread:                                          ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit40
@@ -1301,7 +1300,7 @@ _ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i42: ; preds = %bb.z
   br i1 %i.cr, label %bb.aa, label %bb.ab, !prof !47
 
 bb.aa:                                            ; preds = %.noexc45
-  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.cp, ptr align 4 %6, i64 %i.cm, i1 false)
+  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.cp, ptr align 4 %.sroa.0107.0.vec.extract, i64 %i.cm, i1 false)
   br label %_ZNSt6vectorIiSaIiEEC2ERKS1_.exit46
 
 bb.ab:                                            ; preds = %.noexc45
@@ -1309,17 +1308,19 @@ bb.ab:                                            ; preds = %.noexc45
   br i1 %i.cs, label %bb.ac, label %_ZNSt6vectorIiSaIiEEC2ERKS1_.exit46
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.ct = load i32, ptr %6, align 4, !tbaa !36
+  %i.ct = load i32, ptr %.sroa.0107.0.vec.extract, align 4, !tbaa !36
   store i32 %i.ct, ptr %i.cp, align 4, !tbaa !36
   br label %_ZNSt6vectorIiSaIiEEC2ERKS1_.exit46
 
 _ZNSt6vectorIiSaIiEEC2ERKS1_.exit46:              ; preds = %bb.ac, %bb.ab, %bb.aa, %.thread
   %i.cu = phi ptr [ %i.cq, %bb.aa ], [ %i.cq, %bb.ab ], [ %i.cq, %bb.ac ], [ %i.cn, %.thread ] ; 2 uses
   %i.cv = phi ptr [ %i.cp, %bb.aa ], [ %i.cp, %bb.ab ], [ %i.cp, %bb.ac ], [ null, %.thread ] ; 9 uses
-  %i.cw = ptrtoint ptr %9 to i64
-  %i.cx = ptrtoint ptr %8 to i64                  ; 2 uses
+  %.sroa.091.8.vec.extract = extractelement <2 x ptr> %7, i64 1 ; 2 uses
+  %.sroa.091.0.vec.extract = extractelement <2 x ptr> %7, i64 0 ; 8 uses
+  %i.cw = ptrtoint ptr %.sroa.091.8.vec.extract to i64
+  %i.cx = ptrtoint ptr %.sroa.091.0.vec.extract to i64 ; 2 uses
   %i.cy = sub i64 %i.cw, %i.cx                    ; 7 uses
-  %.not.i.i.i.i47 = icmp eq ptr %9, %8
+  %.not.i.i.i.i47 = icmp eq ptr %.sroa.091.8.vec.extract, %.sroa.091.0.vec.extract
   br i1 %.not.i.i.i.i47, label %_ZNSt6vectorIiSaIiEED2Ev.exit54, label %bb.ad
 
 bb.ad:                                            ; preds = %_ZNSt6vectorIiSaIiEEC2ERKS1_.exit46
@@ -1342,7 +1343,7 @@ _ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i48: ; preds = %bb.ad
   br i1 %i.db, label %bb.ae, label %bb.af, !prof !47
 
 bb.ae:                                            ; preds = %.noexc51
-  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.da, ptr align 4 %8, i64 %i.cy, i1 false)
+  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.da, ptr align 4 %.sroa.091.0.vec.extract, i64 %i.cy, i1 false)
   br label %_ZNSt6vectorIiSaIiEEC2ERKS1_.exit52
 
 bb.af:                                            ; preds = %.noexc51
@@ -1350,7 +1351,7 @@ bb.af:                                            ; preds = %.noexc51
   br i1 %i.dc, label %_ZNSt6vectorIiSaIiEEC2ERKS1_.exit52.thread185, label %_ZNSt6vectorIiSaIiEEC2ERKS1_.exit52
 
 _ZNSt6vectorIiSaIiEEC2ERKS1_.exit52.thread185:    ; preds = %bb.af
-  %i.dd = load i32, ptr %8, align 4, !tbaa !36
+  %i.dd = load i32, ptr %.sroa.091.0.vec.extract, align 4, !tbaa !36
   store i32 %i.dd, ptr %i.da, align 4, !tbaa !36
   br label %.lr.ph.preheader.i
 
@@ -1443,23 +1444,23 @@ bb.ag:                                            ; preds = %_ZNSt6vectorIiSaIiE
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit56
 
 _ZNSt6vectorIiSaIiEED2Ev.exit56:                  ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit54, %bb.ag
-  %.not.i.i.i57 = icmp eq ptr %8, null
+  %.not.i.i.i57 = icmp eq ptr %.sroa.091.0.vec.extract, null
   br i1 %.not.i.i.i57, label %_ZNSt6vectorIiSaIiEED2Ev.exit58, label %bb.ah
 
 bb.ah:                                            ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit56
   %i.et = ptrtoint ptr %i.cf to i64
   %i.eu = sub i64 %i.et, %i.cx
-  call void @_ZdlPvm(ptr noundef nonnull %8, i64 noundef %i.eu) #31
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.091.0.vec.extract, i64 noundef %i.eu) #31
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit58
 
 _ZNSt6vectorIiSaIiEED2Ev.exit58:                  ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit56, %bb.ah
-  %.not.i.i.i59 = icmp eq ptr %6, null
+  %.not.i.i.i59 = icmp eq ptr %.sroa.0107.0.vec.extract, null
   br i1 %.not.i.i.i59, label %_ZNSt6vectorIiSaIiEED2Ev.exit60, label %bb.ai
 
 bb.ai:                                            ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit58
   %i.ev = ptrtoint ptr %i.an to i64
   %i.ew = sub i64 %i.ev, %i.cl
-  call void @_ZdlPvm(ptr noundef nonnull %6, i64 noundef %i.ew) #31
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0107.0.vec.extract, i64 noundef %i.ew) #31
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit60
 
 _ZNSt6vectorIiSaIiEED2Ev.exit60:                  ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit58, %bb.ai
@@ -1482,12 +1483,12 @@ bb.al:                                            ; preds = %bb.ak
 
 _ZNSt6vectorIiSaIiEED2Ev.exit62:                  ; preds = %bb.al, %bb.ak, %bb.aj
   %.pn = phi { ptr, i32 } [ %i.ex, %bb.aj ], [ %i.ey, %bb.ak ], [ %i.ey, %bb.al ] ; 2 uses
-  %i.ez = load ptr, ptr %4, align 8, !tbaa !39    ; 2 uses
+  %i.ez = load ptr, ptr %4, align 16, !tbaa !39   ; 2 uses
   %.not.i.i.i63 = icmp eq ptr %i.ez, null
   br i1 %.not.i.i.i63, label %_ZNSt6vectorIiSaIiEED2Ev.exit64, label %bb.am
 
 bb.am:                                            ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit62
-  %i.fa = load ptr, ptr %i.m, align 8, !tbaa !40
+  %i.fa = load ptr, ptr %i.m, align 16, !tbaa !40
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit64.sink.split
 
 bb.an:                                            ; preds = %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i24, %.noexc.i.i25
@@ -1512,12 +1513,12 @@ bb.aq:                                            ; preds = %bb.ap
 
 _ZNSt6vectorIiSaIiEED2Ev.exit66:                  ; preds = %bb.aq, %bb.ap, %bb.ao
   %.pn8 = phi { ptr, i32 } [ %i.fc, %bb.ao ], [ %i.fd, %bb.ap ], [ %i.fd, %bb.aq ] ; 2 uses
-  %i.fe = load ptr, ptr %5, align 8, !tbaa !39    ; 3 uses
+  %i.fe = load ptr, ptr %5, align 16, !tbaa !39   ; 3 uses
   %.not.i.i.i67 = icmp eq ptr %i.fe, null
   br i1 %.not.i.i.i67, label %_ZNSt6vectorIiSaIiEED2Ev.exit68, label %bb.ar
 
 bb.ar:                                            ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit66
-  %i.ff = load ptr, ptr %i.be, align 8, !tbaa !40
+  %i.ff = load ptr, ptr %i.be, align 16, !tbaa !40
   %i.fg = ptrtoint ptr %i.ff to i64
   %i.fh = ptrtoint ptr %i.fe to i64
   %i.fi = sub i64 %i.fg, %i.fh
@@ -1527,6 +1528,7 @@ bb.ar:                                            ; preds = %_ZNSt6vectorIiSaIiE
 bb.as:                                            ; preds = %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i42, %.noexc.i.i43
   %i.fj = landingpad { ptr, i32 }
           cleanup
+  %.pre154 = extractelement <2 x ptr> %7, i64 0
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit72
 
 bb.at:                                            ; preds = %.noexc.i.i49, %_ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i48
@@ -1543,25 +1545,27 @@ bb.at:                                            ; preds = %.noexc.i.i49, %_ZNS
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit72
 
 _ZNSt6vectorIiSaIiEED2Ev.exit72:                  ; preds = %.thread121, %bb.at, %bb.as
-  %.pn10.pn = phi { ptr, i32 } [ %i.fj, %bb.as ], [ %i.fk, %bb.at ], [ %i.fk, %.thread121 ] ; 2 uses
-  %.not.i.i.i73 = icmp eq ptr %8, null
+  %.sroa.091.0.vec.extract97.pre-phi = phi ptr [ %.sroa.091.0.vec.extract, %.thread121 ], [ %.sroa.091.0.vec.extract, %bb.at ], [ %.pre154, %bb.as ] ; 3 uses
+  %.pn10.pn = phi { ptr, i32 } [ %i.fk, %.thread121 ], [ %i.fk, %bb.at ], [ %i.fj, %bb.as ] ; 2 uses
+  %.not.i.i.i73 = icmp eq ptr %.sroa.091.0.vec.extract97.pre-phi, null
   br i1 %.not.i.i.i73, label %_ZNSt6vectorIiSaIiEED2Ev.exit68, label %bb.au
 
 bb.au:                                            ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit72
   %i.fo = ptrtoint ptr %i.cf to i64
-  %i.fp = ptrtoint ptr %8 to i64
+  %i.fp = ptrtoint ptr %.sroa.091.0.vec.extract97.pre-phi to i64
   %i.fq = sub i64 %i.fo, %i.fp
-  call void @_ZdlPvm(ptr noundef nonnull %8, i64 noundef %i.fq) #31
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.091.0.vec.extract97.pre-phi, i64 noundef %i.fq) #31
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit68
 
 _ZNSt6vectorIiSaIiEED2Ev.exit68:                  ; preds = %bb.au, %_ZNSt6vectorIiSaIiEED2Ev.exit72, %bb.ar, %_ZNSt6vectorIiSaIiEED2Ev.exit66, %bb.an
   %.pn10.pn.pn = phi { ptr, i32 } [ %.pn8, %bb.ar ], [ %i.fb, %bb.an ], [ %.pn8, %_ZNSt6vectorIiSaIiEED2Ev.exit66 ], [ %.pn10.pn, %_ZNSt6vectorIiSaIiEED2Ev.exit72 ], [ %.pn10.pn, %bb.au ] ; 2 uses
-  %.not.i.i.i75 = icmp eq ptr %6, null
+  %.sroa.0107.0.vec.extract113 = extractelement <2 x ptr> %6, i64 0 ; 2 uses
+  %.not.i.i.i75 = icmp eq ptr %.sroa.0107.0.vec.extract113, null
   br i1 %.not.i.i.i75, label %_ZNSt6vectorIiSaIiEED2Ev.exit64, label %_ZNSt6vectorIiSaIiEED2Ev.exit64.sink.split
 
 _ZNSt6vectorIiSaIiEED2Ev.exit64.sink.split:       ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit68, %bb.am
   %.sink190 = phi ptr [ %i.fa, %bb.am ], [ %i.an, %_ZNSt6vectorIiSaIiEED2Ev.exit68 ]
-  %.sink189 = phi ptr [ %i.ez, %bb.am ], [ %6, %_ZNSt6vectorIiSaIiEED2Ev.exit68 ] ; 2 uses
+  %.sink189 = phi ptr [ %i.ez, %bb.am ], [ %.sroa.0107.0.vec.extract113, %_ZNSt6vectorIiSaIiEED2Ev.exit68 ] ; 2 uses
   %.pn10.pn.pn.pn.ph = phi { ptr, i32 } [ %.pn, %bb.am ], [ %.pn10.pn.pn, %_ZNSt6vectorIiSaIiEED2Ev.exit68 ]
   %i.fr = ptrtoint ptr %.sink190 to i64
   %i.fs = ptrtoint ptr %.sink189 to i64
@@ -1964,8 +1968,8 @@ _ZNKSt6vectorIS_ISt7complexIdESaIS1_EESaIS3_EE12_M_check_lenEmPKc.exit: ; preds 
   %.0911.i.i.i = phi ptr [ %i.ab, %.lr.ph.i.i.i ], [ %i.c, %_ZNKSt6vectorIS_ISt7complexIdESaIS1_EESaIS3_EE12_M_check_lenEmPKc.exit ] ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !275)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !276)
-  %i.x = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !tbaa !53, !alias.scope !276
-  store <2 x ptr> %i.x, ptr %.012.i.i.i, align 8, !tbaa !53, !alias.scope !275
+  %i.x = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !alias.scope !276
+  store <2 x ptr> %i.x, ptr %.012.i.i.i, align 8, !alias.scope !275
   %i.y = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16
   %i.z = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !95, !alias.scope !276

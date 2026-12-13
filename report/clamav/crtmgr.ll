@@ -202,13 +202,13 @@ bb.r:                                             ; preds = %bb.p, %bb.q
   %i.ca = getelementptr inbounds nuw i8, ptr %i.ar, i64 260
   store i32 %i.bz, ptr %i.ca, align 4, !tbaa !21
   %i.cb = getelementptr inbounds nuw i8, ptr %1, i64 352
-  %2 = getelementptr inbounds nuw i8, ptr %i.ar, i64 352
-  %3 = load <2 x i64>, ptr %i.cb, align 8, !tbaa !33
-  store <2 x i64> %3, ptr %2, align 8, !tbaa !33
+  %2 = load <2 x i64>, ptr %i.cb, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %i.ar, i64 352
+  store <2 x i64> %2, ptr %3, align 8
   %i.cc = getelementptr inbounds nuw i8, ptr %1, i64 368
   %i.cd = getelementptr inbounds nuw i8, ptr %i.ar, i64 368
-  %i.ce = load <4 x i32>, ptr %i.cc, align 8, !tbaa !34
-  store <4 x i32> %i.ce, ptr %i.cd, align 8, !tbaa !34
+  %i.ce = load <4 x i32>, ptr %i.cc, align 8, !tbaa !33
+  store <4 x i32> %i.ce, ptr %i.cd, align 8, !tbaa !33
   %i.cf = load i32, ptr %i.a, align 8, !tbaa !19
   %i.cg = getelementptr inbounds nuw i8, ptr %i.ar, i64 384
   store i32 %i.cf, ptr %i.cg, align 8, !tbaa !19
@@ -494,7 +494,7 @@ switch.lookup:                                    ; preds = %bb.a
   %i.h = sdiv i32 %i.g, 8
   %i.i = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.crtmgr_rsa_verify, i64 %i.i
-  %switch.load = load i8, ptr %switch.gep, align 1, !range !35 ; 3 uses
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !34 ; 3 uses
   %switch.ext = zext nneg i8 %switch.load to i32  ; 2 uses
   %sub = add nsw i32 %i.h, -2
   %i.j = add nsw i32 %sub, %.neg
@@ -555,7 +555,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.ab, label %bb.m, label %bb.o
 
 bb.m:                                             ; preds = %bb.l
-  %i.ac = load i8, ptr %i.s, align 1, !tbaa !36
+  %i.ac = load i8, ptr %i.s, align 1, !tbaa !35
   %.not.i.i = icmp eq i8 %i.ac, 0
   br i1 %.not.i.i, label %bb.n, label %.sink.split.i
 
@@ -572,7 +572,7 @@ bb.o:                                             ; preds = %bb.n, %bb.l
   br i1 %.not35.i.i, label %bb.p, label %.sink.split.i
 
 bb.p:                                             ; preds = %bb.o
-  %i.ag = load i8, ptr %.0.i.i, align 1, !tbaa !36
+  %i.ag = load i8, ptr %.0.i.i, align 1, !tbaa !35
   %.not36.i.i = icmp eq i8 %i.ag, 1
   br i1 %.not36.i.i, label %bb.q, label %.sink.split.i
 
@@ -585,7 +585,7 @@ bb.q:                                             ; preds = %bb.p
   %.0.pn47.i.i = phi ptr [ %.148.i.i, %bb.r ], [ %.0.i.i, %bb.q ] ; 2 uses
   %.02746.i.i = phi i32 [ %i.ak, %bb.r ], [ 0, %bb.q ] ; 3 uses
   %.148.i.i = getelementptr inbounds nuw i8, ptr %.0.pn47.i.i, i64 1 ; 2 uses
-  %i.aj = load i8, ptr %.148.i.i, align 1, !tbaa !36
+  %i.aj = load i8, ptr %.148.i.i, align 1, !tbaa !35
   switch i8 %i.aj, label %.sink.split.i [
     i8 -1, label %bb.r
     i8 0, label %.loopexit.i.i
@@ -643,13 +643,13 @@ bb.v:                                             ; preds = %bb.u
   br label %bb.bb
 
 bb.w:                                             ; preds = %bb.u
-  %i.ap = load i8, ptr %.087, align 1, !tbaa !36
+  %i.ap = load i8, ptr %.087, align 1, !tbaa !35
   %.not58 = icmp eq i8 %i.ap, 48
   br i1 %.not58, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
   %i.aq = getelementptr inbounds nuw i8, ptr %.087, i64 1
-  %i.ar = load i8, ptr %i.aq, align 1, !tbaa !36
+  %i.ar = load i8, ptr %i.aq, align 1, !tbaa !35
   %i.as = zext i8 %i.ar to i32
   %i.at = add nsw i32 %.085, -2
   %.not59 = icmp eq i32 %i.at, %i.as
@@ -661,7 +661,7 @@ bb.y:                                             ; preds = %bb.x, %bb.w
 
 bb.z:                                             ; preds = %bb.x
   %i.au = getelementptr inbounds nuw i8, ptr %.087, i64 2
-  %i.av = load i8, ptr %i.au, align 1, !tbaa !36
+  %i.av = load i8, ptr %i.au, align 1, !tbaa !35
   %.not60 = icmp eq i8 %i.av, 48
   br i1 %.not60, label %bb.ab, label %bb.aa
 
@@ -671,7 +671,7 @@ bb.aa:                                            ; preds = %bb.z
 
 bb.ab:                                            ; preds = %bb.z
   %i.aw = getelementptr inbounds nuw i8, ptr %.087, i64 3
-  %i.ax = load i8, ptr %i.aw, align 1, !tbaa !36  ; 3 uses
+  %i.ax = load i8, ptr %i.aw, align 1, !tbaa !35  ; 3 uses
   %i.ay = zext i8 %i.ax to i32                    ; 2 uses
   %i.az = add nsw i32 %.085, -4                   ; 2 uses
   %i.ba = icmp slt i32 %i.az, %i.ay
@@ -806,13 +806,13 @@ bb.au:                                            ; preds = %bb.at
   %i.cx = zext nneg i8 %i.ax to i64
   %i.cy = getelementptr inbounds nuw i8, ptr %.087, i64 %i.cx ; 3 uses
   %i.cz = getelementptr inbounds nuw i8, ptr %i.cy, i64 4
-  %i.da = load i8, ptr %i.cz, align 1, !tbaa !36
+  %i.da = load i8, ptr %i.cz, align 1, !tbaa !35
   %.not69 = icmp eq i8 %i.da, 4
   br i1 %.not69, label %bb.av, label %bb.aw
 
 bb.av:                                            ; preds = %bb.au
   %i.db = getelementptr inbounds nuw i8, ptr %i.cy, i64 5
-  %i.dc = load i8, ptr %i.db, align 1, !tbaa !36
+  %i.dc = load i8, ptr %i.db, align 1, !tbaa !35
   %.not70 = icmp eq i8 %switch.load, %i.dc
   br i1 %.not70, label %bb.ax, label %bb.aw
 
@@ -1087,8 +1087,7 @@ attributes #11 = { nounwind allocsize(0) }
 !30 = !{!26, !5, i64 8}
 !31 = !{!13, !11, i64 352}
 !32 = !{!13, !11, i64 360}
-!33 = !{!11, !11, i64 0}
-!34 = !{!5, !5, i64 0}
-!35 = !{i8 16, i8 65}
-!36 = !{!4, !4, i64 0}
+!33 = !{!5, !5, i64 0}
+!34 = !{i8 16, i8 65}
+!35 = !{!4, !4, i64 0}
 end_hunk_0

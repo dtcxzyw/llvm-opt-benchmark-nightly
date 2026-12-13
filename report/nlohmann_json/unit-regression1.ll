@@ -205,8 +205,8 @@ bb.fbt:                                           ; preds = %_ZNSt7__cxx1112basi
 bb.fbu:                                           ; preds = %bb.fbt
   call void @llvm.experimental.noalias.scope.decl(metadata !1190)
   %i.ibl = load i32, ptr %1118, align 4, !tbaa !93, !noalias !1190
-  %i.ibm = load <2 x ptr>, ptr %1119, align 16, !tbaa !103, !noalias !1190
-  store <2 x ptr> %i.ibm, ptr %1117, align 16, !tbaa !103, !alias.scope !1190
+  %i.ibm = load <2 x ptr>, ptr %1119, align 16, !noalias !1190
+  store <2 x ptr> %i.ibm, ptr %1117, align 16, !alias.scope !1190
   %i.ibn = getelementptr inbounds nuw i8, ptr %1117, i64 16
   %i.ibo = getelementptr inbounds nuw i8, ptr %1119, i64 16
   %i.ibp = load ptr, ptr %i.ibo, align 16, !tbaa !204, !noalias !1190
@@ -609,7 +609,9 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %bb.b
-  %i.j = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.h) #35 ; 5 uses
+  %i.j = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.h) #35 ; 6 uses
+  %.sroa.0.0.vec.insert = insertelement <2 x ptr> poison, ptr %i.j, i64 0
+  %.sroa.0.8.vec.insert = shufflevector <2 x ptr> %.sroa.0.0.vec.insert, <2 x ptr> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.h ; 2 uses
   %i.l = icmp samesign ugt i64 %i.h, 1
   br i1 %i.l, label %bb.d, label %bb.f, !prof !332
@@ -629,15 +631,15 @@ bb.f:                                             ; preds = %bb.c
 
 _ZN8nlohmann16json_abi_v3_12_027byte_container_with_subtypeISt6vectorIhSaIhEEEC2ERKS5_.exit: ; preds = %bb.e, %bb.d, %bb.f
   %i.o = phi ptr [ %i.k, %bb.d ], [ %i.m, %bb.e ], [ %i.k, %bb.f ] ; 2 uses
-  %i.p = phi ptr [ %i.j, %bb.d ], [ null, %bb.e ], [ %i.j, %bb.f ] ; 3 uses
+  %.sroa.0.8.vec.insert19 = phi <2 x ptr> [ %.sroa.0.8.vec.insert, %bb.d ], [ splat (ptr null), %bb.e ], [ %.sroa.0.8.vec.insert, %bb.f ]
+  %i.p = phi ptr [ %i.j, %bb.d ], [ null, %bb.e ], [ %i.j, %bb.f ] ; 2 uses
   %i.q = invoke noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #35
-          to label %_ZNSt6vectorIhSaIhEED2Ev.exit unwind label %bb.g ; 5 uses
+          to label %_ZNSt6vectorIhSaIhEED2Ev.exit unwind label %bb.g ; 4 uses
 
 _ZNSt6vectorIhSaIhEED2Ev.exit:                    ; preds = %_ZN8nlohmann16json_abi_v3_12_027byte_container_with_subtypeISt6vectorIhSaIhEEEC2ERKS5_.exit
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store ptr %i.p, ptr %i.q, align 8, !tbaa !203
-  %2 = getelementptr inbounds nuw i8, ptr %i.q, i64 8
-  store ptr %i.o, ptr %2, align 8, !tbaa !205
+  %.sroa.0.8.vec.insert15 = insertelement <2 x ptr> %.sroa.0.8.vec.insert19, ptr %i.o, i64 1
+  store <2 x ptr> %.sroa.0.8.vec.insert15, ptr %i.q, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   store ptr %i.o, ptr %i.s, align 8, !tbaa !204
   %i.t = getelementptr inbounds nuw i8, ptr %i.q, i64 24
@@ -1040,8 +1042,8 @@ bb.f:                                             ; preds = %bb.e, %_ZNK8nlohman
 bb.g:                                             ; preds = %bb.f
   %i.be = load ptr, ptr %1, align 8, !tbaa !208   ; 2 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.bg = load <2 x ptr>, ptr %2, align 16, !tbaa !596
-  store <2 x ptr> %i.bg, ptr %1, align 8, !tbaa !596
+  %i.bg = load <2 x ptr>, ptr %2, align 16
+  store <2 x ptr> %i.bg, ptr %1, align 8
   %i.bh = load ptr, ptr %i.bb, align 8, !tbaa !646
   store ptr %i.bh, ptr %i.bf, align 8, !tbaa !646
   %.not.i.i.i.i.i = icmp eq ptr %i.be, null
@@ -1444,7 +1446,9 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %bb.b
-  %i.j = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.h) #35 ; 5 uses
+  %i.j = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.h) #35 ; 6 uses
+  %.sroa.0.0.vec.insert = insertelement <2 x ptr> poison, ptr %i.j, i64 0
+  %.sroa.0.8.vec.insert = shufflevector <2 x ptr> %.sroa.0.0.vec.insert, <2 x ptr> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.h ; 2 uses
   %i.l = icmp samesign ugt i64 %i.h, 1
   br i1 %i.l, label %bb.d, label %bb.f, !prof !332
@@ -1464,15 +1468,15 @@ bb.f:                                             ; preds = %bb.c
 
 _ZN8nlohmann16json_abi_v3_12_027byte_container_with_subtypeISt6vectorIhSaIhEEEC2ERKS5_.exit: ; preds = %bb.e, %bb.d, %bb.f
   %i.o = phi ptr [ %i.k, %bb.d ], [ %i.m, %bb.e ], [ %i.k, %bb.f ] ; 2 uses
-  %i.p = phi ptr [ %i.j, %bb.d ], [ null, %bb.e ], [ %i.j, %bb.f ] ; 3 uses
+  %.sroa.0.8.vec.insert19 = phi <2 x ptr> [ %.sroa.0.8.vec.insert, %bb.d ], [ splat (ptr null), %bb.e ], [ %.sroa.0.8.vec.insert, %bb.f ]
+  %i.p = phi ptr [ %i.j, %bb.d ], [ null, %bb.e ], [ %i.j, %bb.f ] ; 2 uses
   %i.q = invoke noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #35
-          to label %_ZNSt6vectorIhSaIhEED2Ev.exit unwind label %bb.g ; 5 uses
+          to label %_ZNSt6vectorIhSaIhEED2Ev.exit unwind label %bb.g ; 4 uses
 
 _ZNSt6vectorIhSaIhEED2Ev.exit:                    ; preds = %_ZN8nlohmann16json_abi_v3_12_027byte_container_with_subtypeISt6vectorIhSaIhEEEC2ERKS5_.exit
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store ptr %i.p, ptr %i.q, align 8, !tbaa !203
-  %2 = getelementptr inbounds nuw i8, ptr %i.q, i64 8
-  store ptr %i.o, ptr %2, align 8, !tbaa !205
+  %.sroa.0.8.vec.insert15 = insertelement <2 x ptr> %.sroa.0.8.vec.insert19, ptr %i.o, i64 1
+  store <2 x ptr> %.sroa.0.8.vec.insert15, ptr %i.q, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   store ptr %i.o, ptr %i.s, align 8, !tbaa !204
   %i.t = getelementptr inbounds nuw i8, ptr %i.q, i64 24

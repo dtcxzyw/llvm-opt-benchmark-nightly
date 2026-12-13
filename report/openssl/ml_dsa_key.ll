@@ -202,9 +202,9 @@ bb.x:                                             ; preds = %bb.m, %bb.w, %bb.u,
   %i.cm = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.cn = load ptr, ptr %i.cm, align 8, !tbaa !27
   %i.co = tail call i32 @EVP_MD_up_ref(ptr noundef %i.cn) #7 ; 0 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.i, i64 16
-  %3 = load <2 x ptr>, ptr %i.cj, align 8, !tbaa !41
-  store <2 x ptr> %3, ptr %2, align 8, !tbaa !41
+  %2 = load <2 x ptr>, ptr %i.cj, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %i.i, i64 16
+  store <2 x ptr> %2, ptr %3, align 8
   br label %bb.y
 
 ossl_ml_dsa_key_free.exit:                        ; preds = %bb.q, %bb.p, %bb.j, %bb.i, %bb.v, %bb.s, %bb.l
@@ -495,10 +495,10 @@ bb.b:                                             ; preds = %bb.a
   store i64 %i.p, ptr %i.q, align 8, !tbaa !31
   %i.r = getelementptr inbounds nuw [1024 x i8], ptr %i.o, i64 %i.p
   %i.s = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 %i.m, ptr %i.s, align 8, !tbaa !49
+  store i64 %i.m, ptr %i.s, align 8, !tbaa !48
   %i.t = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i64 %i.p, ptr %i.t, align 8, !tbaa !50
-  store ptr %i.r, ptr %4, align 8, !tbaa !51
+  store i64 %i.p, ptr %i.t, align 8, !tbaa !49
+  store ptr %i.r, ptr %4, align 8, !tbaa !50
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !26
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -522,7 +522,7 @@ bb.c:                                             ; preds = %bb.b
   call void @ossl_ml_dsa_poly_ntt(ptr noundef nonnull %i.ab) #7
   %i.ac = add nuw i64 %.04.i, 1                   ; 2 uses
   %exitcond.not = icmp eq i64 %i.ac, %i.p
-  br i1 %exitcond.not, label %vector_ntt.exit, label %.lr.ph.i, !llvm.loop !42
+  br i1 %exitcond.not, label %vector_ntt.exit, label %.lr.ph.i, !llvm.loop !41
 
 vector_ntt.exit:                                  ; preds = %.lr.ph.i, %bb.c
   call void @ossl_ml_dsa_matrix_mult_vector(ptr noundef nonnull %4, ptr noundef nonnull %5, ptr noundef nonnull %6) #7
@@ -538,7 +538,7 @@ vector_ntt.exit:                                  ; preds = %.lr.ph.i, %bb.c
   %i.ag = add nuw i64 %.04.i35, 1                 ; 2 uses
   %i.ah = load i64, ptr %i.n, align 8             ; 3 uses
   %i.ai = icmp ult i64 %i.ag, %i.ah
-  br i1 %i.ai, label %.lr.ph.i34, label %vector_ntt_inverse.exit, !llvm.loop !43
+  br i1 %i.ai, label %.lr.ph.i34, label %vector_ntt_inverse.exit, !llvm.loop !42
 
 vector_ntt_inverse.exit:                          ; preds = %.lr.ph.i34
   %.val28 = load ptr, ptr %6, align 8
@@ -559,29 +559,29 @@ bb.d:                                             ; preds = %poly_add.exit.i, %.
 bb.e:                                             ; preds = %bb.e, %bb.d
   %indvars.iv.i.i = phi i64 [ 0, %bb.d ], [ %indvars.iv.next.i.i, %bb.e ] ; 3 uses
   %i.an = getelementptr inbounds nuw [4 x i8], ptr %i.al, i64 %indvars.iv.i.i ; 2 uses
-  %i.ao = load i32, ptr %i.an, align 4, !tbaa !52
+  %i.ao = load i32, ptr %i.an, align 4, !tbaa !51
   %i.ap = getelementptr inbounds nuw [4 x i8], ptr %i.am, i64 %indvars.iv.i.i
-  %i.aq = load i32, ptr %i.ap, align 4, !tbaa !52
+  %i.aq = load i32, ptr %i.ap, align 4, !tbaa !51
   %i.ar = add i32 %i.aq, %i.ao                    ; 3 uses
   %i.as = add i32 %i.ar, -8380417                 ; 2 uses
   %i.at = xor i32 %i.ar, -1
   %i.au = and i32 %i.as, %i.at
   %.neg.i.i.i.i.i = ashr i32 %i.au, 31            ; 2 uses
-  %i.av = call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %.neg.i.i.i.i.i) #8, !srcloc !53
+  %i.av = call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %.neg.i.i.i.i.i) #8, !srcloc !52
   %i.aw = and i32 %i.av, %i.ar
   %i.ax = xor i32 %.neg.i.i.i.i.i, -1
-  %i.ay = call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %i.ax) #8, !srcloc !53
+  %i.ay = call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 range(i32 -1, 1) %i.ax) #8, !srcloc !52
   %i.az = and i32 %i.ay, %i.as
   %i.ba = or i32 %i.az, %i.aw
-  store i32 %i.ba, ptr %i.an, align 4, !tbaa !52
+  store i32 %i.ba, ptr %i.an, align 4, !tbaa !51
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
   %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i, 256
-  br i1 %exitcond.not.i.i, label %poly_add.exit.i, label %bb.e, !llvm.loop !44
+  br i1 %exitcond.not.i.i, label %poly_add.exit.i, label %bb.e, !llvm.loop !43
 
 poly_add.exit.i:                                  ; preds = %bb.e
   %i.bb = add nuw i64 %.03.i, 1                   ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.bb, %i.ah
-  br i1 %exitcond.not.i, label %.lr.ph.i39, label %bb.d, !llvm.loop !45
+  br i1 %exitcond.not.i, label %.lr.ph.i39, label %bb.d, !llvm.loop !44
 
 .lr.ph.i39:                                       ; preds = %poly_add.exit.i, %poly_power2_round.exit.i
   %.08.i = phi i64 [ %i.bm, %poly_power2_round.exit.i ], [ 0, %poly_add.exit.i ] ; 4 uses
@@ -596,19 +596,19 @@ poly_add.exit.i:                                  ; preds = %bb.e
 bb.f:                                             ; preds = %bb.f, %.lr.ph.i39
   %indvars.iv.i.i40 = phi i64 [ 0, %.lr.ph.i39 ], [ %indvars.iv.next.i.i41, %bb.f ] ; 4 uses
   %i.bi = getelementptr inbounds nuw [4 x i8], ptr %i.bd, i64 %indvars.iv.i.i40
-  %i.bj = load i32, ptr %i.bi, align 4, !tbaa !52
+  %i.bj = load i32, ptr %i.bi, align 4, !tbaa !51
   %i.bk = getelementptr inbounds nuw [4 x i8], ptr %i.bf, i64 %indvars.iv.i.i40
   %i.bl = getelementptr inbounds nuw [4 x i8], ptr %i.bh, i64 %indvars.iv.i.i40
   call void @ossl_ml_dsa_key_compress_power2_round(i32 noundef %i.bj, ptr noundef %i.bk, ptr noundef %i.bl) #7
   %indvars.iv.next.i.i41 = add nuw nsw i64 %indvars.iv.i.i40, 1 ; 2 uses
   %exitcond.not.i.i42 = icmp eq i64 %indvars.iv.next.i.i41, 256
-  br i1 %exitcond.not.i.i42, label %poly_power2_round.exit.i, label %bb.f, !llvm.loop !46
+  br i1 %exitcond.not.i.i42, label %poly_power2_round.exit.i, label %bb.f, !llvm.loop !45
 
 poly_power2_round.exit.i:                         ; preds = %bb.f
   %i.bm = add nuw i64 %.08.i, 1                   ; 2 uses
   %i.bn = load i64, ptr %i.n, align 8, !tbaa !31
   %i.bo = icmp ult i64 %i.bm, %i.bn
-  br i1 %i.bo, label %.lr.ph.i39, label %vector_power2_round.exit, !llvm.loop !47
+  br i1 %i.bo, label %.lr.ph.i39, label %vector_power2_round.exit, !llvm.loop !46
 
 vector_power2_round.exit:                         ; preds = %poly_power2_round.exit.i, %vector_ntt.exit, %vector_ntt_inverse.exit
   %.val31 = load ptr, ptr %5, align 8, !tbaa !30  ; 2 uses
@@ -933,7 +933,7 @@ bb.i:                                             ; preds = %shake_xof.exit
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.bc, ptr noundef nonnull align 16 dereferenceable(32) %i.d, i64 32, i1 false)
   %i.bd = load ptr, ptr %i.au, align 8, !tbaa !27
   %i.be = getelementptr inbounds nuw i8, ptr %i.f, i64 48
-  %i.bf = load i32, ptr %i.be, align 8, !tbaa !54
+  %i.bf = load i32, ptr %i.be, align 8, !tbaa !53
   %i.bg = call i32 @ossl_ml_dsa_vector_expand_S(ptr noundef nonnull %i.j, ptr noundef %i.bd, i32 noundef %i.bf, ptr noundef nonnull %i.c, ptr noundef nonnull %i.y, ptr noundef nonnull %i.af) #7
   %.not36 = icmp eq i32 %i.bg, 0
   br i1 %.not36, label %ossl_ml_dsa_key_pub_alloc.exit.thread, label %bb.j
@@ -999,7 +999,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !18
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !55
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !54
   %i.e = icmp eq i32 %i.d, %1
   %i.f = zext i1 %i.e to i32
   ret i32 %i.f
@@ -1021,7 +1021,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !18
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !56
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !55
   %i.e = sext i32 %i.d to i64
   ret i64 %i.e
 }
@@ -1032,7 +1032,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !18
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 60
-  %i.d = load i32, ptr %i.c, align 4, !tbaa !57
+  %i.d = load i32, ptr %i.c, align 4, !tbaa !56
   ret i32 %i.d
 }
 
@@ -1052,7 +1052,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !18
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 80
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !58
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !57
   ret i64 %i.d
 }
 
@@ -1163,22 +1163,21 @@ attributes #8 = { nounwind memory(none) }
 !38 = !{!23, !13, i64 0}
 !39 = !{!13, !13, i64 0}
 !40 = !{!9, !9, i64 0}
-!41 = !{!12, !12, i64 0}
+!41 = distinct !{!41, !37}
 !42 = distinct !{!42, !37}
 !43 = distinct !{!43, !37}
 !44 = distinct !{!44, !37}
 !45 = distinct !{!45, !37}
 !46 = distinct !{!46, !37}
-!47 = distinct !{!47, !37}
-!48 = !{!"matrix_st", !14, i64 0, !15, i64 8, !15, i64 16}
-!49 = !{!48, !15, i64 8}
-!50 = !{!48, !15, i64 16}
-!51 = !{!48, !14, i64 0}
-!52 = !{!6, !6, i64 0}
-!53 = !{i64 1867686}
-!54 = !{!23, !6, i64 48}
-!55 = !{!23, !6, i64 8}
-!56 = !{!23, !6, i64 16}
-!57 = !{!23, !6, i64 60}
-!58 = !{!23, !15, i64 80}
+!47 = !{!"matrix_st", !14, i64 0, !15, i64 8, !15, i64 16}
+!48 = !{!47, !15, i64 8}
+!49 = !{!47, !15, i64 16}
+!50 = !{!47, !14, i64 0}
+!51 = !{!6, !6, i64 0}
+!52 = !{i64 1867686}
+!53 = !{!23, !6, i64 48}
+!54 = !{!23, !6, i64 8}
+!55 = !{!23, !6, i64 16}
+!56 = !{!23, !6, i64 60}
+!57 = !{!23, !15, i64 80}
 end_hunk_0

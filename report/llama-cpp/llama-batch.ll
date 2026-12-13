@@ -205,7 +205,7 @@ split:                                            ; preds = %.lr.ph, %._crit_edg
 
 .thread:                                          ; preds = %bb.g, %bb.e
   %i.v = phi i32 [ %i.g, %bb.e ], [ %i.q, %bb.g ] ; 7 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 9 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 8 uses
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !105  ; 3 uses
   %.not286 = icmp ne ptr %i.x, null
   %i.y = icmp sgt i32 %i.v, 0
@@ -255,7 +255,7 @@ bb.j:                                             ; preds = %bb.h
   br label %.critedge316.thread
 
 .thread390:                                       ; preds = %._crit_edge.split, %.thread
-  %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 7 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 8 uses
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !106
   %.not290 = icmp eq ptr %i.ak, null
   br i1 %.not290, label %bb.k, label %bb.o
@@ -408,7 +408,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 bb.t:                                             ; preds = %._crit_edge493, %bb.o
   %i.cf = phi i32 [ %i.bw, %._crit_edge493 ], [ %i.bf, %bb.o ] ; 2 uses
-  %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
+  %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !110
   %.not292 = icmp eq ptr %i.ch, null
   br i1 %.not292, label %bb.u, label %bb.ab
@@ -811,14 +811,15 @@ bb.br:                                            ; preds = %._crit_edge527
   %i.qs = load i32, ptr %i.qr, align 8, !tbaa !67
   store i32 %i.qs, ptr %i.qq, align 4, !tbaa !134
   %i.qt = getelementptr inbounds nuw i8, ptr %9, i64 24
-  %14 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !70
-  store <2 x ptr> %14, ptr %i.qt, align 8, !tbaa !70
-  %i.qu = getelementptr inbounds nuw i8, ptr %9, i64 40
-  %i.qv = load <2 x ptr>, ptr %i.cg, align 8, !tbaa !101
-  store <2 x ptr> %i.qv, ptr %i.qu, align 8, !tbaa !101
-  %i.qw = getelementptr inbounds nuw i8, ptr %9, i64 56
-  %15 = load ptr, ptr %i.w, align 8, !tbaa !105
-  store ptr %15, ptr %i.qw, align 8, !tbaa !135
+  %14 = load ptr, ptr %i.j, align 8, !tbaa !104
+  store ptr %14, ptr %i.qt, align 8, !tbaa !135
+  %15 = getelementptr inbounds nuw i8, ptr %9, i64 32
+  %i.qu = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.qv = load <2 x ptr>, ptr %i.qu, align 8
+  store <2 x ptr> %i.qv, ptr %15, align 8
+  %i.qw = getelementptr inbounds nuw i8, ptr %9, i64 48
+  %16 = load <2 x ptr>, ptr %i.aj, align 8
+  store <2 x ptr> %16, ptr %i.qw, align 8
   %i.qx = getelementptr inbounds nuw i8, ptr %9, i64 64
   store ptr %i.qk, ptr %i.qx, align 8, !tbaa !136
   %i.qy = getelementptr inbounds nuw i8, ptr %9, i64 72
@@ -1221,31 +1222,31 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit111: ; preds = %bb.g
 
 _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit113: ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit111
   %i.al = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %i.am = load ptr, ptr %i.al, align 8, !tbaa !153
+  %i.am = load ptr, ptr %i.al, align 8, !tbaa !135
   invoke void (i32, ptr, ...) @_Z18llama_log_internal14ggml_log_levelPKcz(i32 noundef 1, ptr noundef nonnull @.str.33, ptr noundef nonnull @__func__._ZN18llama_batch_allocr12ubatch_printERK12llama_ubatchi, ptr noundef %i.am)
           to label %bb.k unwind label %.loopexit.split-lp192.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.k:                                             ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit113
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.ao = load ptr, ptr %i.an, align 8, !tbaa !154
+  %i.ao = load ptr, ptr %i.an, align 8, !tbaa !153
   invoke void (i32, ptr, ...) @_Z18llama_log_internal14ggml_log_levelPKcz(i32 noundef 1, ptr noundef nonnull @.str.34, ptr noundef nonnull @__func__._ZN18llama_batch_allocr12ubatch_printERK12llama_ubatchi, ptr noundef %i.ao)
           to label %bb.l unwind label %.loopexit.split-lp192.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.l:                                             ; preds = %bb.k
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 3 uses
-  %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !155
+  %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !154
   invoke void (i32, ptr, ...) @_Z18llama_log_internal14ggml_log_levelPKcz(i32 noundef 1, ptr noundef nonnull @.str.35, ptr noundef nonnull @__func__._ZN18llama_batch_allocr12ubatch_printERK12llama_ubatchi, ptr noundef %i.aq)
           to label %bb.m unwind label %.loopexit.split-lp192.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.m:                                             ; preds = %bb.l
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 5 uses
-  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !156
+  %i.as = load ptr, ptr %i.ar, align 8, !tbaa !155
   invoke void (i32, ptr, ...) @_Z18llama_log_internal14ggml_log_levelPKcz(i32 noundef 1, ptr noundef nonnull @.str.36, ptr noundef nonnull @__func__._ZN18llama_batch_allocr12ubatch_printERK12llama_ubatchi, ptr noundef %i.as)
           to label %bb.n unwind label %.loopexit.split-lp192.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.n:                                             ; preds = %bb.m
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 3 uses
-  %i.au = load ptr, ptr %i.at, align 8, !tbaa !135
+  %i.au = load ptr, ptr %i.at, align 8, !tbaa !156
   invoke void (i32, ptr, ...) @_Z18llama_log_internal14ggml_log_levelPKcz(i32 noundef 1, ptr noundef nonnull @.str.37, ptr noundef nonnull @__func__._ZN18llama_batch_allocr12ubatch_printERK12llama_ubatchi, ptr noundef %i.au)
           to label %bb.o unwind label %.loopexit.split-lp192.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -1383,7 +1384,7 @@ bb.x:                                             ; preds = %_ZNSt7__cxx1112basi
   br i1 %.not259, label %._crit_edge, label %.preheader197.lr.ph
 
 .preheader197.lr.ph:                              ; preds = %.preheader198
-  %i.cs = load ptr, ptr %i.ar, align 8, !tbaa !156
+  %i.cs = load ptr, ptr %i.ar, align 8, !tbaa !155
   %wide.trip.count303 = zext i32 %i.cr to i64
   br label %.preheader197
 
@@ -1396,7 +1397,7 @@ bb.x:                                             ; preds = %_ZNSt7__cxx1112basi
   br i1 %i.cv, label %.preheader196.lr.ph, label %._crit_edge243.split.us
 
 .preheader196.lr.ph:                              ; preds = %.preheader197
-  %i.cw = load ptr, ptr %i.at, align 8, !tbaa !135
+  %i.cw = load ptr, ptr %i.at, align 8, !tbaa !156
   %i.cx = getelementptr inbounds nuw [8 x i8], ptr %i.cw, i64 %indvars.iv300
   %i.cy = load ptr, ptr %i.cx, align 8, !tbaa !101 ; 2 uses
   %wide.trip.count = zext nneg i32 %i.cu to i64   ; 3 uses
@@ -1563,14 +1564,14 @@ bb.ab:                                            ; preds = %.noexc133
   br label %_ZNSt6vectorIaSaIaEEC2EmRKS0_.exit
 
 _ZNSt6vectorIaSaIaEEC2EmRKS0_.exit:               ; preds = %bb.ab, %.noexc133
-  %i.ev = load ptr, ptr %i.ar, align 8, !tbaa !156
+  %i.ev = load ptr, ptr %i.ar, align 8, !tbaa !155
   %i.ew = getelementptr inbounds nuw [4 x i8], ptr %i.ev, i64 %indvars.iv313 ; 2 uses
   %i.ex = load i32, ptr %i.ew, align 4, !tbaa !68
   %i.ey = icmp sgt i32 %i.ex, 0
   br i1 %i.ey, label %.lr.ph248, label %._crit_edge249
 
 .lr.ph248:                                        ; preds = %_ZNSt6vectorIaSaIaEEC2EmRKS0_.exit
-  %i.ez = load ptr, ptr %i.at, align 8, !tbaa !135
+  %i.ez = load ptr, ptr %i.at, align 8, !tbaa !156
   %i.fa = getelementptr inbounds nuw [8 x i8], ptr %i.ez, i64 %indvars.iv313
   br label %bb.ac
 
@@ -1599,7 +1600,7 @@ bb.ac:                                            ; preds = %.lr.ph248, %bb.ac
   br i1 %i.fi, label %bb.ac, label %._crit_edge249, !llvm.loop !262
 
 ._crit_edge254:                                   ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit135
-  %i.fj = load ptr, ptr %i.al, align 8, !tbaa !153 ; 2 uses
+  %i.fj = load ptr, ptr %i.al, align 8, !tbaa !135 ; 2 uses
   %.not = icmp eq ptr %i.fj, null
   br i1 %.not, label %bb.an, label %bb.ag
 
@@ -1639,10 +1640,10 @@ bb.ag:                                            ; preds = %._crit_edge254
 
 bb.ah:                                            ; preds = %bb.ag
   %i.fv = load ptr, ptr %i.fu, align 8, !tbaa !148
-  %i.fw = load ptr, ptr %i.ap, align 8, !tbaa !155
+  %i.fw = load ptr, ptr %i.ap, align 8, !tbaa !154
   %i.fx = getelementptr inbounds nuw [4 x i8], ptr %i.fw, i64 %indvars.iv313
   %i.fy = load i32, ptr %i.fx, align 4, !tbaa !68
-  %i.fz = load ptr, ptr %i.ar, align 8, !tbaa !156
+  %i.fz = load ptr, ptr %i.ar, align 8, !tbaa !155
   %i.ga = getelementptr inbounds nuw [4 x i8], ptr %i.fz, i64 %indvars.iv313
   %i.gb = load i32, ptr %i.ga, align 4, !tbaa !68
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #28
@@ -1730,10 +1731,10 @@ bb.am:                                            ; preds = %_ZNKSt7__cxx1118bas
   br label %bb.au
 
 bb.an:                                            ; preds = %._crit_edge254
-  %i.hc = load ptr, ptr %i.ap, align 8, !tbaa !155
+  %i.hc = load ptr, ptr %i.ap, align 8, !tbaa !154
   %i.hd = getelementptr inbounds nuw [4 x i8], ptr %i.hc, i64 %indvars.iv313
   %i.he = load i32, ptr %i.hd, align 4, !tbaa !68
-  %i.hf = load ptr, ptr %i.ar, align 8, !tbaa !156
+  %i.hf = load ptr, ptr %i.ar, align 8, !tbaa !155
   %i.hg = getelementptr inbounds nuw [4 x i8], ptr %i.hf, i64 %indvars.iv313
   %i.hh = load i32, ptr %i.hg, align 4, !tbaa !68
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #28
@@ -2136,18 +2137,18 @@ _ZNSt12__shared_ptrIN12llama_ubatch6data_tELN9__gnu_cxx12_Lock_policyE2EED2Ev.ex
   store i32 %i.cf, ptr %i.ce, align 4, !tbaa !134
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.ch = load ptr, ptr %i.t, align 8, !tbaa !89
-  store ptr %i.ch, ptr %i.cg, align 8, !tbaa !153
+  store ptr %i.ch, ptr %i.cg, align 8, !tbaa !135
   %i.ci = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store ptr null, ptr %i.ci, align 8, !tbaa !154
+  store ptr null, ptr %i.ci, align 8, !tbaa !153
   %i.cj = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ck = load ptr, ptr %i.z, align 8, !tbaa !89
-  store ptr %i.ck, ptr %i.cj, align 8, !tbaa !155
+  store ptr %i.ck, ptr %i.cj, align 8, !tbaa !154
   %i.cl = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.cm = load ptr, ptr %i.al, align 8, !tbaa !89
-  store ptr %i.cm, ptr %i.cl, align 8, !tbaa !156
+  store ptr %i.cm, ptr %i.cl, align 8, !tbaa !155
   %i.cn = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.co = load ptr, ptr %i.ax, align 8, !tbaa !95
-  store ptr %i.co, ptr %i.cn, align 8, !tbaa !135
+  store ptr %i.co, ptr %i.cn, align 8, !tbaa !156
   %i.cp = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.cq = load ptr, ptr %i.bj, align 8, !tbaa !89
   store ptr %i.cq, ptr %i.cp, align 8, !tbaa !136
@@ -2550,7 +2551,7 @@ bb.au:                                            ; preds = %._crit_edge157
 
 bb.av:                                            ; preds = %._crit_edge157, %bb.au
   %i.mf = phi ptr [ %i.me, %bb.au ], [ null, %._crit_edge157 ]
-  store ptr %i.mf, ptr %i.ks, align 8, !tbaa !153
+  store ptr %i.mf, ptr %i.ks, align 8, !tbaa !135
   %i.mg = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.mh = load ptr, ptr %i.o, align 8, !tbaa !307
   %.not76 = icmp eq ptr %i.mh, null
@@ -2563,19 +2564,19 @@ bb.aw:                                            ; preds = %bb.av
 
 bb.ax:                                            ; preds = %bb.av, %bb.aw
   %i.mk = phi ptr [ %i.mj, %bb.aw ], [ null, %bb.av ]
-  store ptr %i.mk, ptr %i.mg, align 8, !tbaa !154
+  store ptr %i.mk, ptr %i.mg, align 8, !tbaa !153
   %i.ml = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.mm = getelementptr inbounds nuw i8, ptr %.pre186, i64 48
   %i.mn = load ptr, ptr %i.mm, align 8, !tbaa !89
-  store ptr %i.mn, ptr %i.ml, align 8, !tbaa !155
+  store ptr %i.mn, ptr %i.ml, align 8, !tbaa !154
   %i.mo = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.mp = getelementptr inbounds nuw i8, ptr %.pre186, i64 72
   %i.mq = load ptr, ptr %i.mp, align 8, !tbaa !89
-  store ptr %i.mq, ptr %i.mo, align 8, !tbaa !156
+  store ptr %i.mq, ptr %i.mo, align 8, !tbaa !155
   %i.mr = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.ms = getelementptr inbounds nuw i8, ptr %.pre186, i64 96
   %i.mt = load ptr, ptr %i.ms, align 8, !tbaa !95
-  store ptr %i.mt, ptr %i.mr, align 8, !tbaa !135
+  store ptr %i.mt, ptr %i.mr, align 8, !tbaa !156
   %i.mu = getelementptr inbounds nuw i8, ptr %0, i64 64
   store ptr %i.kk, ptr %i.mu, align 8, !tbaa !136
   %i.mv = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -2978,7 +2979,7 @@ attributes #34 = { nounwind allocsize(0) }
 !132 = !{!128, !11, i64 12}
 !133 = !{!128, !11, i64 16}
 !134 = !{!128, !11, i64 20}
-!135 = !{!128, !18, i64 56}
+!135 = !{!128, !15, i64 24}
 !136 = !{!128, !15, i64 64}
 !137 = !{!128, !15, i64 72}
 !138 = !{!128, !19, i64 80}
@@ -2996,10 +2997,10 @@ attributes #34 = { nounwind allocsize(0) }
 !150 = !{!149, !52, i64 8}
 !151 = !{!66, !11, i64 392}
 !152 = !{!82, !80, i64 24}
-!153 = !{!128, !15, i64 24}
-!154 = !{!128, !16, i64 32}
-!155 = !{!128, !15, i64 40}
-!156 = !{!128, !15, i64 48}
+!153 = !{!128, !16, i64 32}
+!154 = !{!128, !15, i64 40}
+!155 = !{!128, !15, i64 48}
+!156 = !{!128, !18, i64 56}
 !157 = !{!125, !124, i64 0}
 !158 = !{!"_ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE", !11, i64 8, !11, i64 12}
 !159 = !{!158, !11, i64 8}

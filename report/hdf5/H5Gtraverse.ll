@@ -202,7 +202,7 @@ declare void @H5AC_tag(i64 noundef, ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define internal fastcc range(i32 -1, 1) i32 @H5G__traverse_real(ptr nofree noundef nonnull readonly captures(none) %0, ptr noundef %1, i32 noundef %2, ptr nofree noundef readonly captures(none) %3, ptr noundef %4) unnamed_addr #0 {
 bb.a:
-  %5 = alloca %struct.H5G_loc_t, align 8          ; 5 uses
+  %5 = alloca %struct.H5G_loc_t, align 16         ; 6 uses
   %6 = alloca %struct.H5O_loc_t, align 8          ; 4 uses
   %7 = alloca %struct.H5G_name_t, align 8         ; 3 uses
   %8 = alloca %struct.H5G_loc_t, align 8          ; 20 uses
@@ -246,27 +246,25 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.l = load i8, ptr %1, align 1, !tbaa !26
   %i.m = icmp eq i8 %i.l, 47
-  %21 = load ptr, ptr %0, align 8, !tbaa !19      ; 2 uses
   br i1 %i.m, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
+  %21 = load ptr, ptr %0, align 8, !tbaa !19
   %i.n = load ptr, ptr %21, align 8, !tbaa !30
   %i.o = tail call ptr @H5G_rootof(ptr noundef %i.n) #5 ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 8
-  %i.q = getelementptr inbounds nuw i8, ptr %i.o, i64 32
+  %22 = getelementptr inbounds nuw i8, ptr %i.o, i64 8
+  store ptr %22, ptr %5, align 16, !tbaa !19
+  %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 32
+  %i.q = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store ptr %i.p, ptr %i.q, align 8, !tbaa !20
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
-  %22 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %23 = load ptr, ptr %22, align 8, !tbaa !20
+  %23 = load <2 x ptr>, ptr %0, align 8
+  store <2 x ptr> %23, ptr %5, align 16
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %.sink215 = phi ptr [ %i.p, %bb.c ], [ %21, %bb.d ]
-  %.sink = phi ptr [ %i.q, %bb.c ], [ %23, %bb.d ]
-  store ptr %.sink215, ptr %5, align 8, !tbaa !19
-  %24 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store ptr %.sink, ptr %24, align 8, !tbaa !20
   store ptr %6, ptr %8, align 8, !tbaa !19
   %i.r = getelementptr inbounds nuw i8, ptr %8, i64 8
   store ptr %7, ptr %i.r, align 8, !tbaa !20

@@ -205,20 +205,23 @@ _ZSt27__uninitialized_default_n_aIPN6Assimp7Blender11MDeformVertEmS2_ET_S4_T0_RS
   br i1 %.not10.i.i.i, label %_ZNSt6vectorIN6Assimp7Blender11MDeformVertESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit, label %.lr.ph.i.i.i37
 
 .lr.ph.i.i.i37:                                   ; preds = %_ZSt27__uninitialized_default_n_aIPN6Assimp7Blender11MDeformVertEmS2_ET_S4_T0_RSaIT1_E.exit35, %.lr.ph.i.i.i37
-  %.012.i.i.i = phi ptr [ %i.bp, %.lr.ph.i.i.i37 ], [ %i.al, %_ZSt27__uninitialized_default_n_aIPN6Assimp7Blender11MDeformVertEmS2_ET_S4_T0_RSaIT1_E.exit35 ] ; 5 uses
+  %.012.i.i.i = phi ptr [ %i.bp, %.lr.ph.i.i.i37 ], [ %i.al, %_ZSt27__uninitialized_default_n_aIPN6Assimp7Blender11MDeformVertEmS2_ET_S4_T0_RSaIT1_E.exit35 ] ; 6 uses
   %.0911.i.i.i = phi ptr [ %i.bo, %.lr.ph.i.i.i37 ], [ %i.c, %_ZSt27__uninitialized_default_n_aIPN6Assimp7Blender11MDeformVertEmS2_ET_S4_T0_RSaIT1_E.exit35 ] ; 5 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1383)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1384)
   %i.bf = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 8
   %i.bg = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 8
+  %2 = load ptr, ptr %i.bg, align 8, !alias.scope !1384
+  store ptr %2, ptr %i.bf, align 8, !alias.scope !1383
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN6Assimp7Blender11MDeformVertE, i64 16), ptr %.012.i.i.i, align 8, !alias.scope !1383
-  %i.bh = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16
-  %i.bi = load <2 x ptr>, ptr %i.bg, align 8, !alias.scope !1384
-  store <2 x ptr> %i.bi, ptr %i.bf, align 8, !alias.scope !1383
-  %i.bj = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 24
-  %i.bk = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 24
-  %2 = load <2 x ptr>, ptr %i.bk, align 8, !alias.scope !1384
-  store <2 x ptr> %2, ptr %i.bj, align 8, !alias.scope !1383
+  %3 = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16
+  %i.bh = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16 ; 2 uses
+  %i.bi = load <2 x ptr>, ptr %i.bh, align 8, !alias.scope !1384
+  store <2 x ptr> %i.bi, ptr %3, align 8, !alias.scope !1383
+  %i.bj = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 32
+  %i.bk = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 32
+  %4 = load ptr, ptr %i.bk, align 8, !alias.scope !1384
+  store ptr %4, ptr %i.bj, align 8, !alias.scope !1383
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bh, i8 0, i64 24, i1 false), !alias.scope !1384
   %i.bl = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 40
   %i.bm = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 40

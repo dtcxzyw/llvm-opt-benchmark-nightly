@@ -205,8 +205,8 @@ bb.b:                                             ; preds = %bb.a
           to label %bb.c unwind label %bb.f, !noalias !7337
 
 bb.c:                                             ; preds = %bb.b
-  %i.g = load <2 x ptr>, ptr %i.e, align 8, !tbaa !277, !noalias !7337
-  store <2 x ptr> %i.g, ptr %0, align 8, !tbaa !277, !alias.scope !7337
+  %i.g = load <2 x ptr>, ptr %i.e, align 8, !noalias !7337
+  store <2 x ptr> %i.g, ptr %0, align 8, !alias.scope !7337
   invoke void @_ZN3fmt3v126detail15iterator_bufferISt16ostream_iteratorIccSt11char_traitsIcEEcNS1_13buffer_traitsEE5flushEv(ptr noundef nonnull align 8 dereferenceable(304) %6)
           to label %_ZN3fmt3v126detail15iterator_bufferISt16ostream_iteratorIccSt11char_traitsIcEEcNS1_13buffer_traitsEED2Ev.exit unwind label %bb.d
 
@@ -289,7 +289,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.c ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !382  ; 10 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !383
   %.fr = freeze ptr %i.i                          ; 4 uses
   %.not3.i = icmp samesign eq i64 %i.c, 0
@@ -358,8 +358,9 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.exit.i.i: ; preds = %bb.e,
   br i1 %.not.i, label %_ZN3fmt3v126detail4copyIcPKcSt16ostream_iteratorIccSt11char_traitsIcEETnNSt9enable_ifIXoontcvNS1_23is_back_insert_iteratorIT1_St17integral_constantIbLb1EEEE_EntoocvNS1_10has_appendISB_T0_vEE_EcvNS1_10has_insertISB_SG_vEE_EEiE4typeELi0EEESB_SG_SG_SB_.exit, label %.lr.ph.i, !llvm.loop !7340
 
 _ZN3fmt3v126detail4copyIcPKcSt16ostream_iteratorIccSt11char_traitsIcEETnNSt9enable_ifIXoontcvNS1_23is_back_insert_iteratorIT1_St17integral_constantIbLb1EEEE_EntoocvNS1_10has_appendISB_T0_vEE_EcvNS1_10has_insertISB_SG_vEE_EEiE4typeELi0EEESB_SG_SG_SB_.exit: ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.exit.i.i, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.exit.i.i.us, %bb.a
-  store ptr %i.g, ptr %i.f, align 8
-  store ptr %.fr, ptr %i.h, align 8
+  %.sroa.0.0.vec.insert = insertelement <2 x ptr> poison, ptr %i.g, i64 0
+  %.sroa.0.8.vec.insert = insertelement <2 x ptr> %.sroa.0.0.vec.insert, ptr %.fr, i64 1
+  store <2 x ptr> %.sroa.0.8.vec.insert, ptr %i.f, align 8
   ret void
 }
 

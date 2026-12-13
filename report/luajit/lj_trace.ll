@@ -205,16 +205,16 @@ bb.p:                                             ; preds = %trace_findfree.exit
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.by, ptr %i.bz, align 8, !tbaa !167
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 352
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %2 = load <2 x ptr>, ptr %i.ca, align 8, !tbaa !168
-  store <2 x ptr> %2, ptr %1, align 8, !tbaa !168
+  %1 = load <2 x ptr>, ptr %i.ca, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 48
+  store <2 x ptr> %1, ptr %2, align 8
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 180
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 372
   store i32 0, ptr %i.cc, align 4, !tbaa !89
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 376
-  store i8 0, ptr %i.cd, align 8, !tbaa !169
+  store i8 0, ptr %i.cd, align 8, !tbaa !168
   %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 400
-  store i16 0, ptr %i.ce, align 8, !tbaa !170
+  store i16 0, ptr %i.ce, align 8, !tbaa !169
   %i.cf = ptrtoint ptr %i.bo to i64
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i32 0, ptr %i.cb, align 4
@@ -556,7 +556,6 @@ attributes #15 = { nounwind willreturn memory(none) }
 !165 = distinct !{!165, !59}
 !166 = !{!"branch_weights", !"expected", i32 0, i32 -2147483648}
 !167 = !{!30, !16, i64 32}
-!168 = !{!15, !15, i64 0}
-!169 = !{!30, !7, i64 376}
-!170 = !{!30, !14, i64 400}
+!168 = !{!30, !7, i64 376}
+!169 = !{!30, !14, i64 400}
 end_hunk_0

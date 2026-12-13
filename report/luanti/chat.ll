@@ -204,8 +204,8 @@ _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEaSEOS4_.exit.i: ; preds = %
   store i32 0, ptr %i.hw, align 4, !tbaa !81
   %i.hx = load ptr, ptr %i.bh, align 8, !tbaa !72 ; 3 uses
   %i.hy = load ptr, ptr %i.bk, align 8, !tbaa !73
-  %i.hz = load <2 x ptr>, ptr %i.bi, align 8, !tbaa !86
-  store <2 x ptr> %i.hz, ptr %i.bh, align 8, !tbaa !86
+  %i.hz = load <2 x ptr>, ptr %i.bi, align 8
+  store <2 x ptr> %i.hz, ptr %i.bh, align 8
   %i.ia = load ptr, ptr %i.bl, align 8, !tbaa !73
   store ptr %i.ia, ptr %i.bk, align 8, !tbaa !73
   %.not.i.i.i.i.i.i = icmp eq ptr %i.hx, null
@@ -608,8 +608,8 @@ _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEaSEOS4_.exit.i202: ; preds 
   store i32 0, ptr %i.ve, align 4, !tbaa !81
   %i.vf = load ptr, ptr %i.bh, align 8, !tbaa !72 ; 3 uses
   %i.vg = load ptr, ptr %i.bk, align 8, !tbaa !73
-  %i.vh = load <2 x ptr>, ptr %i.ca, align 8, !tbaa !86
-  store <2 x ptr> %i.vh, ptr %i.bh, align 8, !tbaa !86
+  %i.vh = load <2 x ptr>, ptr %i.ca, align 8
+  store <2 x ptr> %i.vh, ptr %i.bh, align 8
   %i.vi = load ptr, ptr %i.cb, align 8, !tbaa !73
   store ptr %i.vi, ptr %i.bk, align 8, !tbaa !73
   %.not.i.i.i.i.i.i203 = icmp eq ptr %i.vf, null
@@ -743,8 +743,8 @@ _ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEaSEOS4_.exit.i221: ; preds 
   store i32 0, ptr %i.wp, align 4, !tbaa !81
   %i.wq = load ptr, ptr %i.bh, align 8, !tbaa !72 ; 3 uses
   %i.wr = load ptr, ptr %i.bk, align 8, !tbaa !73
-  %i.ws = load <2 x ptr>, ptr %i.cf, align 8, !tbaa !86
-  store <2 x ptr> %i.ws, ptr %i.bh, align 8, !tbaa !86
+  %i.ws = load <2 x ptr>, ptr %i.cf, align 8
+  store <2 x ptr> %i.ws, ptr %i.bh, align 8
   %i.wt = load ptr, ptr %i.cg, align 8, !tbaa !73
   store ptr %i.wt, ptr %i.bk, align 8, !tbaa !73
   %.not.i.i.i.i.i.i222 = icmp eq ptr %i.wq, null
@@ -1147,12 +1147,13 @@ _ZN14EnrichedStringC2EOS_.exit.i:                 ; preds = %_ZNKSt7__cxx1112bas
   store i32 0, ptr %i.f, align 8, !tbaa !81
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 3 uses
-  %3 = load <2 x ptr>, ptr %i.r, align 8, !tbaa !86
-  store <2 x ptr> %3, ptr %i.q, align 8, !tbaa !86
-  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
-  %4 = load ptr, ptr %i.t, align 8, !tbaa !73
-  store ptr %4, ptr %i.s, align 8, !tbaa !73
+  %3 = load ptr, ptr %i.r, align 8, !tbaa !72
+  store ptr %3, ptr %i.q, align 8, !tbaa !72
+  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %4 = load <2 x ptr>, ptr %i.t, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 56
+  store <2 x ptr> %4, ptr %i.s, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.r, i8 0, i64 24, i1 false), !tbaa !86
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 64
@@ -1191,12 +1192,12 @@ _ZN14EnrichedStringD2Ev.exit.i:                   ; preds = %_ZNKSt7__cxx1112bas
   store i32 0, ptr %i.aa, align 8, !tbaa !81
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 120 ; 2 uses
-  %5 = load <2 x ptr>, ptr %i.am, align 8, !tbaa !86
-  store <2 x ptr> %5, ptr %i.al, align 8, !tbaa !86
-  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 136
-  %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 136
-  %6 = load ptr, ptr %i.ao, align 8, !tbaa !73
-  store ptr %6, ptr %i.an, align 8, !tbaa !73
+  %6 = load ptr, ptr %i.am, align 8, !tbaa !72
+  store ptr %6, ptr %i.al, align 8, !tbaa !72
+  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 128
+  %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 128
+  %7 = load <2 x ptr>, ptr %i.ao, align 8
+  store <2 x ptr> %7, ptr %i.an, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.am, i8 0, i64 24, i1 false), !tbaa !86
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 144
   %i.aq = getelementptr inbounds nuw i8, ptr %1, i64 144
@@ -1206,7 +1207,7 @@ _ZN14EnrichedStringD2Ev.exit.i:                   ; preds = %_ZNKSt7__cxx1112bas
   br i1 %.not.i.i.i.i1.i, label %_ZNSt6vectorIN5video6SColorESaIS1_EED2Ev.exit.i2.i, label %bb.d
 
 bb.d:                                             ; preds = %_ZN14EnrichedStringD2Ev.exit.i
-  %i.ar = load ptr, ptr %i.t, align 8, !tbaa !73
+  %i.ar = load ptr, ptr %5, align 8, !tbaa !73
   %i.as = ptrtoint ptr %i.ar to i64
   %i.at = ptrtoint ptr %.pre to i64
   %i.au = sub i64 %i.as, %i.at
@@ -1609,8 +1610,8 @@ _ZN14EnrichedStringC2EOS_.exit.i.i.i.i.i:         ; preds = %_ZNKSt7__cxx1112bas
   store i32 0, ptr %i.an, align 8, !tbaa !81, !alias.scope !199
   %i.ay = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 32
   %i.az = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 32 ; 2 uses
-  %i.ba = load <2 x ptr>, ptr %i.az, align 8, !tbaa !86, !alias.scope !199
-  store <2 x ptr> %i.ba, ptr %i.ay, align 8, !tbaa !86, !alias.scope !198
+  %i.ba = load <2 x ptr>, ptr %i.az, align 8, !alias.scope !199
+  store <2 x ptr> %i.ba, ptr %i.ay, align 8, !alias.scope !198
   %i.bb = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 48
   %i.bc = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 48
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !73, !alias.scope !199
@@ -1705,8 +1706,8 @@ _ZN14EnrichedStringC2EOS_.exit.i.i.i.i.i31:       ; preds = %_ZNKSt7__cxx1112bas
   store i32 0, ptr %i.cc, align 8, !tbaa !81, !alias.scope !202
   %i.cn = getelementptr inbounds nuw i8, ptr %.012.i.i.i28, i64 32
   %i.co = getelementptr inbounds nuw i8, ptr %.0911.i.i.i29, i64 32 ; 2 uses
-  %i.cp = load <2 x ptr>, ptr %i.co, align 8, !tbaa !86, !alias.scope !202
-  store <2 x ptr> %i.cp, ptr %i.cn, align 8, !tbaa !86, !alias.scope !201
+  %i.cp = load <2 x ptr>, ptr %i.co, align 8, !alias.scope !202
+  store <2 x ptr> %i.cp, ptr %i.cn, align 8, !alias.scope !201
   %i.cq = getelementptr inbounds nuw i8, ptr %.012.i.i.i28, i64 48
   %i.cr = getelementptr inbounds nuw i8, ptr %.0911.i.i.i29, i64 48
   %i.cs = load ptr, ptr %i.cr, align 8, !tbaa !73, !alias.scope !202
@@ -2109,8 +2110,8 @@ bb.f:                                             ; preds = %.noexc26
   %.0911.i.i.i = phi ptr [ %i.ax, %.lr.ph.i.i.i ], [ %i.c, %bb.f ] ; 6 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !211)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !212)
-  %i.aq = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !tbaa !75, !alias.scope !212
-  store <2 x ptr> %i.aq, ptr %.012.i.i.i, align 8, !tbaa !75, !alias.scope !211
+  %i.aq = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !alias.scope !212
+  store <2 x ptr> %i.aq, ptr %.012.i.i.i, align 8, !alias.scope !211
   %i.ar = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16
   %i.as = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !84, !alias.scope !212
@@ -2137,8 +2138,8 @@ _ZNSt6vectorI17ChatFormattedLineSaIS0_EE11_S_relocateEPS0_S3_S3_RS1_.exit: ; pre
   %.0911.i.i.i30 = phi ptr [ %i.bh, %.lr.ph.i.i.i28 ], [ %1, %_ZNSt6vectorI17ChatFormattedLineSaIS0_EE11_S_relocateEPS0_S3_S3_RS1_.exit ] ; 6 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !213)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !214)
-  %i.ba = load <2 x ptr>, ptr %.0911.i.i.i30, align 8, !tbaa !75, !alias.scope !214
-  store <2 x ptr> %i.ba, ptr %.012.i.i.i29, align 8, !tbaa !75, !alias.scope !213
+  %i.ba = load <2 x ptr>, ptr %.0911.i.i.i30, align 8, !alias.scope !214
+  store <2 x ptr> %i.ba, ptr %.012.i.i.i29, align 8, !alias.scope !213
   %i.bb = getelementptr inbounds nuw i8, ptr %.012.i.i.i29, i64 16
   %i.bc = getelementptr inbounds nuw i8, ptr %.0911.i.i.i30, i64 16
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !84, !alias.scope !214

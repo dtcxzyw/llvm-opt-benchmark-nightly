@@ -204,13 +204,13 @@ _ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit.i.i: ; preds = %bb.l, %bb.j
 
 _ZNSt3mapIN4bssl3der5InputESt6vectorIS2_SaIS2_EESt4lessIS2_ESaISt4pairIKS2_S5_EEE4findERS9_.exit: ; preds = %bb.k, %_ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit.i.i
   %i.bb = getelementptr inbounds nuw i8, ptr %.08.lcssa.i.i.i, i64 48 ; 2 uses
+  %8 = load <2 x ptr>, ptr %i.bb, align 8, !tbaa !223
   %i.bc = getelementptr inbounds nuw i8, ptr %.08.lcssa.i.i.i, i64 64
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !228
-  %8 = load <2 x ptr>, ptr %i.bb, align 8, !tbaa !223
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i8 0, i64 24, i1 false), !tbaa !223
   %.val34 = load ptr, ptr %i.s, align 8, !tbaa !26
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
-  store <2 x ptr> %8, ptr %6, align 16, !tbaa !223
+  store <2 x ptr> %8, ptr %6, align 16
   store ptr %i.bd, ptr %i.t, align 16, !tbaa !228
   %i.be = invoke fastcc ptr @_ZN4bssl12_GLOBAL__N_116ValidPolicyGraph24AddNodeReturningIteratorENS_3der5InputESt6vectorIS3_SaIS3_EE(ptr %.val34, ptr %.sroa.075.0.copyload, i64 %.sroa.2.0.copyload.i.fr.i.i.i, ptr noundef align 8 %6)
           to label %bb.m unwind label %bb.o       ; 0 uses
@@ -275,7 +275,7 @@ _ZNSt3mapIN4bssl3der5InputESt6vectorIS2_SaIS2_EESt4lessIS2_ESaISt4pairIKS2_S5_EE
 bb.r:                                             ; preds = %_ZNSt3mapIN4bssl3der5InputESt6vectorIS2_SaIS2_EESt4lessIS2_ESaISt4pairIKS2_S5_EEE4findERS9_.exit.thread
   %.val35 = load ptr, ptr %i.s, align 8, !tbaa !26
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false), !tbaa !223
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false)
   %i.cc = invoke fastcc ptr @_ZN4bssl12_GLOBAL__N_116ValidPolicyGraph24AddNodeReturningIteratorENS_3der5InputESt6vectorIS3_SaIS3_EE(ptr %.val35, ptr %.sroa.075.0.copyload, i64 %.sroa.2.0.copyload.i.fr.i.i.i, ptr noundef align 8 %5)
           to label %bb.s unwind label %bb.u       ; 0 uses
 
@@ -372,14 +372,14 @@ bb.aa:                                            ; preds = %.lr.ph102, %_ZNSt6v
   %.sroa.0.0.copyload = load ptr, ptr %i.dg, align 8
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.060.0100, i64 40
   %.sroa.2.0.copyload = load i64, ptr %.sroa.2.0..sroa_idx, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %.sroa.060.0100, i64 64
-  %10 = load ptr, ptr %9, align 8, !tbaa !228
-  %11 = load <2 x ptr>, ptr %i.dh, align 8, !tbaa !223
+  %9 = load <2 x ptr>, ptr %i.dh, align 8, !tbaa !223
+  %10 = getelementptr inbounds nuw i8, ptr %.sroa.060.0100, i64 64
+  %11 = load ptr, ptr %10, align 8, !tbaa !228
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dh, i8 0, i64 24, i1 false), !tbaa !223
   %.val = load ptr, ptr %i.s, align 8, !tbaa !26
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
-  store <2 x ptr> %11, ptr %4, align 16, !tbaa !223
-  store ptr %10, ptr %i.dd, align 16, !tbaa !228
+  store <2 x ptr> %9, ptr %4, align 16
+  store ptr %11, ptr %i.dd, align 16, !tbaa !228
   %i.di = invoke fastcc ptr @_ZN4bssl12_GLOBAL__N_116ValidPolicyGraph24AddNodeReturningIteratorENS_3der5InputESt6vectorIS3_SaIS3_EE(ptr %.val, ptr %.sroa.0.0.copyload, i64 %.sroa.2.0.copyload, ptr noundef align 8 %4)
           to label %bb.ab unwind label %bb.ad     ; 0 uses
 
@@ -782,10 +782,10 @@ _ZN4bssl12_GLOBAL__N_116ValidPolicyGraph10DeleteNodeENS_3der5InputE.exit: ; pred
 define internal fastcc ptr @_ZN4bssl12_GLOBAL__N_116ValidPolicyGraph24AddNodeReturningIteratorENS_3der5InputESt6vectorIS3_SaIS3_EE(ptr %.8.val, ptr %0, i64 %1, ptr nofree noundef nonnull align 8 captures(none) %2) unnamed_addr #3 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %.8.val.fr.i.i.i.i = freeze i64 %1              ; 13 uses
-  %i.a = load <2 x ptr>, ptr %2, align 8, !tbaa !223
-  %i.b = load ptr, ptr %2, align 8, !tbaa !227    ; 9 uses
+  %i.a = load <2 x ptr>, ptr %2, align 8, !tbaa !223 ; 3 uses
+  %i.b = load ptr, ptr %2, align 8, !tbaa !227    ; 6 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !228  ; 4 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !228  ; 5 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false), !tbaa !223
   %i.e = getelementptr inbounds i8, ptr %.8.val, i64 -32 ; 2 uses
   %.val.i.i.i = load ptr, ptr %i.e, align 8, !tbaa !33 ; 3 uses
@@ -901,11 +901,12 @@ _ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit.i: ; preds = %bb.f, %bb.d
   %.sroa.6.0..sroa_idx3 = getelementptr inbounds nuw i8, ptr %i.aj, i64 40
   store i64 %.8.val.fr.i.i.i.i, ptr %.sroa.6.0..sroa_idx3, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %i.aj, i64 48
-  store <2 x ptr> %i.a, ptr %i.al, align 8, !tbaa !223
+  store <2 x ptr> %i.a, ptr %i.al, align 8
   %i.am = getelementptr inbounds nuw i8, ptr %i.aj, i64 64
   store ptr %i.d, ptr %i.am, align 8, !tbaa !228
   %i.an = getelementptr inbounds nuw i8, ptr %i.aj, i64 72
   store i16 0, ptr %i.an, align 8
+  %3 = ptrtoint ptr %i.b to i64
   br i1 %i.ai, label %bb.g, label %bb.k
 
 bb.g:                                             ; preds = %.noexc
@@ -1282,7 +1283,7 @@ bb.ad:                                            ; preds = %bb.ac
   %i.fp = load i64, ptr %i.fo, align 8, !tbaa !36
   %i.fq = add i64 %i.fp, 1
   store i64 %i.fq, ptr %i.fo, align 8, !tbaa !36
-  br label %_ZN4bssl12_GLOBAL__N_116ValidPolicyGraph4NodeD2Ev.exit
+  br label %.loopexit
 
 .thread.i.i.i:                                    ; preds = %bb.q, %bb.z, %.loopexit36.i.i.i, %_ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit24.i.i.i, %_ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit51.i.i.i.i
   %.sroa.011.0.ph.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i, %.loopexit36.i.i.i ], [ %.08.lcssa.i.i.i29.i, %_ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit51.i.i.i.i ], [ %.sroa.01.0.i.i.i, %bb.z ], [ %.sroa.01.0.i.i.i, %_ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit24.i.i.i ], [ %.08.lcssa.i.i.i29.i, %bb.q ]
@@ -1291,29 +1292,31 @@ bb.ad:                                            ; preds = %bb.ac
 
 bb.ae:                                            ; preds = %.thread.i.i.i
   %i.fr = ptrtoint ptr %i.d to i64
-  %3 = ptrtoint ptr %i.b to i64
   %i.fs = sub i64 %i.fr, %3
   tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef %i.fs) #24
   br label %_ZNSt8_Rb_treeIN4bssl3der5InputESt4pairIKS2_NS0_12_GLOBAL__N_116ValidPolicyGraph4NodeEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit.i.i.i.i
 
 _ZNSt8_Rb_treeIN4bssl3der5InputESt4pairIKS2_NS0_12_GLOBAL__N_116ValidPolicyGraph4NodeEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit.i.i.i.i: ; preds = %bb.ae, %.thread.i.i.i
   tail call void @_ZdlPvm(ptr noundef nonnull %i.aj, i64 noundef 80) #24
-  br label %_ZN4bssl12_GLOBAL__N_116ValidPolicyGraph4NodeD2Ev.exit
+  br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.e, %_ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit.i
-  %.not.i.i.i.i.i12 = icmp eq ptr %i.b, null
+.loopexit:                                        ; preds = %bb.e, %_ZNSt8_Rb_treeIN4bssl3der5InputESt4pairIKS2_NS0_12_GLOBAL__N_116ValidPolicyGraph4NodeEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit.i.i.i.i, %.loopexit.i.i.i, %_ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit.i
+  %.sroa.13.0 = phi ptr [ null, %.loopexit.i.i.i ], [ null, %_ZNSt8_Rb_treeIN4bssl3der5InputESt4pairIKS2_NS0_12_GLOBAL__N_116ValidPolicyGraph4NodeEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit.i.i.i.i ], [ %i.d, %_ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit.i ], [ %i.d, %bb.e ]
+  %.sroa.7.0 = phi <2 x ptr> [ splat (ptr null), %.loopexit.i.i.i ], [ splat (ptr null), %_ZNSt8_Rb_treeIN4bssl3der5InputESt4pairIKS2_NS0_12_GLOBAL__N_116ValidPolicyGraph4NodeEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit.i.i.i.i ], [ %i.a, %_ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit.i ], [ %i.a, %bb.e ]
+  %.sroa.027.0.i = phi ptr [ %i.aj, %.loopexit.i.i.i ], [ %.sroa.011.0.ph.i.i.i, %_ZNSt8_Rb_treeIN4bssl3der5InputESt4pairIKS2_NS0_12_GLOBAL__N_116ValidPolicyGraph4NodeEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit.i.i.i.i ], [ %.08.lcssa.i.i.i.i, %_ZNKSt4lessIN4bssl3der5InputEEclERKS2_S5_.exit.i ], [ %.08.lcssa.i.i.i.i, %bb.e ]
+  %.sroa.7.16.vec.extract7 = extractelement <2 x ptr> %.sroa.7.0, i64 0 ; 3 uses
+  %.not.i.i.i.i.i12 = icmp eq ptr %.sroa.7.16.vec.extract7, null
   br i1 %.not.i.i.i.i.i12, label %_ZN4bssl12_GLOBAL__N_116ValidPolicyGraph4NodeD2Ev.exit, label %bb.af
 
 bb.af:                                            ; preds = %.loopexit
-  %i.ft = ptrtoint ptr %i.d to i64
-  %i.fu = ptrtoint ptr %i.b to i64
+  %i.ft = ptrtoint ptr %.sroa.13.0 to i64
+  %i.fu = ptrtoint ptr %.sroa.7.16.vec.extract7 to i64
   %i.fv = sub i64 %i.ft, %i.fu
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef %i.fv) #24
+  tail call void @_ZdlPvm(ptr noundef nonnull %.sroa.7.16.vec.extract7, i64 noundef %i.fv) #24
   br label %_ZN4bssl12_GLOBAL__N_116ValidPolicyGraph4NodeD2Ev.exit
 
-_ZN4bssl12_GLOBAL__N_116ValidPolicyGraph4NodeD2Ev.exit: ; preds = %_ZNSt8_Rb_treeIN4bssl3der5InputESt4pairIKS2_NS0_12_GLOBAL__N_116ValidPolicyGraph4NodeEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit.i.i.i.i, %.loopexit.i.i.i, %bb.af, %.loopexit
-  %.sroa.027.0.i16 = phi ptr [ %.08.lcssa.i.i.i.i, %bb.af ], [ %.08.lcssa.i.i.i.i, %.loopexit ], [ %i.aj, %.loopexit.i.i.i ], [ %.sroa.011.0.ph.i.i.i, %_ZNSt8_Rb_treeIN4bssl3der5InputESt4pairIKS2_NS0_12_GLOBAL__N_116ValidPolicyGraph4NodeEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit.i.i.i.i ]
-  ret ptr %.sroa.027.0.i16
+_ZN4bssl12_GLOBAL__N_116ValidPolicyGraph4NodeD2Ev.exit: ; preds = %bb.af, %.loopexit
+  ret ptr %.sroa.027.0.i
 
 bb.ag:                                            ; preds = %.critedge.i
   %i.fw = landingpad { ptr, i32 }

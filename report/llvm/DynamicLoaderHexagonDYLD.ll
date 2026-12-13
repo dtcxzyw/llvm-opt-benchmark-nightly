@@ -202,13 +202,12 @@ bb.a:
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr ptr @_ZNSt8_Rb_treeISt8weak_ptrIN12lldb_private6ModuleEESt4pairIKS3_mESt10_Select1stIS6_ESt10owner_lessIS3_ESaIS6_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJOS3_EESH_IJEEEEESt17_Rb_tree_iteratorIS6_ESt23_Rb_tree_const_iteratorIS6_EDpOT_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr %1, ptr noundef nonnull align 1 dereferenceable(1) %2, ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef nonnull align 1 dereferenceable(1) %4) local_unnamed_addr #0 comdat align 2 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #20 ; 6 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #20 ; 7 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 2 uses
   %i.c = load i64, ptr %3, align 8, !tbaa !105
   %i.d = inttoptr i64 %i.c to ptr                 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 40 ; 2 uses
-  %i.e = load <2 x ptr>, ptr %i.d, align 8, !tbaa !96
-  store <2 x ptr> %i.e, ptr %i.b, align 8, !tbaa !96
+  %i.e = load <2 x ptr>, ptr %i.d, align 8
+  store <2 x ptr> %i.e, ptr %i.b, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !tbaa !96
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 48
   store i64 0, ptr %i.f, align 8, !tbaa !165
@@ -226,6 +225,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond.i.i, label %.thread, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   %i.l = getelementptr inbounds nuw i8, ptr %i.i, i64 40
   %i.m = load ptr, ptr %5, align 8, !tbaa !21
   %i.n = load ptr, ptr %i.l, align 8, !tbaa !21
@@ -242,7 +242,8 @@ bb.c:                                             ; preds = %bb.b
   br label %_ZNSt8_Rb_treeISt8weak_ptrIN12lldb_private6ModuleEESt4pairIKS3_mESt10_Select1stIS6_ESt10owner_lessIS3_ESaIS6_EE10_Auto_nodeD2Ev.exit
 
 bb.d:                                             ; preds = %bb.a
-  %i.t = load ptr, ptr %5, align 8, !tbaa !21     ; 4 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 40
+  %i.t = load ptr, ptr %6, align 8, !tbaa !21     ; 4 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.t, null
   br i1 %.not.i.i.i.i.i.i, label %_ZNSt8_Rb_treeISt8weak_ptrIN12lldb_private6ModuleEESt4pairIKS3_mESt10_Select1stIS6_ESt10owner_lessIS3_ESaIS6_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS6_E.exit.i, label %bb.e
 

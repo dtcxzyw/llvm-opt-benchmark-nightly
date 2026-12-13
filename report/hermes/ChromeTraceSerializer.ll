@@ -202,7 +202,7 @@ bb.a:
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %5 = alloca %"class.std::function", align 8     ; 9 uses
   %6 = alloca %"class.hermes::JSONEmitter", align 8 ; 13 uses
-  %7 = alloca %"class.hermes::vm::(anonymous namespace)::ProfilerProfileSerializer", align 8 ; 12 uses
+  %7 = alloca %"class.hermes::vm::(anonymous namespace)::ProfilerProfileSerializer", align 8 ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
   %i.a = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
   store ptr %i.a, ptr %6, align 8, !tbaa !162
@@ -270,25 +270,30 @@ _ZN6hermes2vm12_GLOBAL__N_125ProfilerProfileSerializerC2ERKNS0_16SamplingProfile
   %i.ad = phi ptr [ %6, %bb.a ], [ %6, %bb.c ], [ %.pre, %bb.d ] ; 4 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %7, i64 64 ; 4 uses
   %i.af = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 2 uses
-  %8 = load ptr, ptr %i.af, align 8, !tbaa !139   ; 3 uses
-  store ptr %8, ptr %i.ae, align 8, !tbaa !139
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 72 ; 4 uses
-  %i.ag = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 2 uses
-  %10 = load <2 x ptr>, ptr %i.ag, align 8, !tbaa !115
-  %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !129 ; 2 uses
-  store <2 x ptr> %10, ptr %9, align 8, !tbaa !115
+  %8 = load <2 x ptr>, ptr %i.af, align 8         ; 2 uses
+  %9 = getelementptr inbounds nuw i8, ptr %7, i64 72 ; 3 uses
+  store <2 x ptr> %8, ptr %i.ae, align 8
+  %i.ag = getelementptr inbounds nuw i8, ptr %7, i64 80
+  %10 = getelementptr inbounds nuw i8, ptr %2, i64 64
+  %i.ah = load ptr, ptr %10, align 8, !tbaa !130
+  store ptr %i.ah, ptr %i.ag, align 8, !tbaa !130
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.af, i8 0, i64 24, i1 false), !tbaa !115
   call void @_ZN6hermes11JSONEmitter8openDictEv(ptr noundef nonnull align 8 dereferenceable(72) %i.ad) #17
-  %i.ai = icmp eq ptr %8, %i.ah
+  %11 = ptrtoint <2 x ptr> %8 to <2 x i64>        ; 2 uses
+  %12 = extractelement <2 x i64> %11, i64 0       ; 2 uses
+  %13 = extractelement <2 x i64> %11, i64 1       ; 2 uses
+  %14 = inttoptr i64 %13 to ptr
+  %i.ai = icmp eq i64 %12, %13
   br i1 %i.ai, label %bb.n, label %.lr.ph.i.i.preheader
 
 .lr.ph.i.i.preheader:                             ; preds = %_ZN6hermes2vm12_GLOBAL__N_125ProfilerProfileSerializerC2ERKNS0_16SamplingProfilerERNS_11JSONEmitterEONS0_17ChromeTraceFormatE.exit
+  %15 = inttoptr i64 %12 to ptr
   call void @_ZN6hermes11JSONEmitter7emitKeyEN4llvh9StringRefE(ptr noundef nonnull align 8 dereferenceable(72) %i.ad, ptr nonnull @.str.18, i64 7) #17
   call void @_ZN6hermes11JSONEmitter9openArrayEv(ptr noundef nonnull align 8 dereferenceable(72) %i.ad) #17
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.preheader, %_ZNSt12__shared_ptrIN6hermes2vm20ChromeStackFrameNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i
-  %.sroa.06.011.i.i = phi ptr [ %i.bk, %_ZNSt12__shared_ptrIN6hermes2vm20ChromeStackFrameNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i ], [ %8, %.lr.ph.i.i.preheader ] ; 3 uses
+  %.sroa.06.011.i.i = phi ptr [ %i.bk, %_ZNSt12__shared_ptrIN6hermes2vm20ChromeStackFrameNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i ], [ %15, %.lr.ph.i.i.preheader ] ; 3 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %.sroa.06.011.i.i, i64 24
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !87, !noalias !355 ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %.sroa.06.011.i.i, i64 32
@@ -365,7 +370,7 @@ _ZNSt12__shared_ptrIN6hermes2vm20ChromeStackFrameNodeELN9__gnu_cxx12_Lock_policy
   %i.bj = load ptr, ptr %i.g, align 8, !tbaa !176, !nonnull !153, !align !154 ; 2 uses
   call void @_ZN6hermes11JSONEmitter9emitValueEj(ptr noundef nonnull align 8 dereferenceable(72) %i.bj, i32 noundef %i.bi) #17
   %i.bk = getelementptr inbounds nuw i8, ptr %.sroa.06.011.i.i, i64 40 ; 2 uses
-  %.not.i.i = icmp eq ptr %i.bk, %i.ah
+  %.not.i.i = icmp eq ptr %i.bk, %14
   br i1 %.not.i.i, label %_ZNK6hermes2vm12_GLOBAL__N_125ProfilerProfileSerializer11emitSamplesEv.exit.i, label %.lr.ph.i.i
 
 _ZNK6hermes2vm12_GLOBAL__N_125ProfilerProfileSerializer11emitSamplesEv.exit.i: ; preds = %_ZNSt12__shared_ptrIN6hermes2vm20ChromeStackFrameNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i

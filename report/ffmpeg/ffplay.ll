@@ -205,7 +205,6 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 3 uses
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %.backedge, %bb.a
@@ -289,6 +288,7 @@ bb.k:                                             ; preds = %bb.i
   br i1 %.not104, label %.thread119, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.ap = load i64, ptr %4, align 8
   %.sroa.6.0.insert.ext7 = zext i32 %i.ah to i64
   %.sroa.6.0.insert.shift8 = shl nuw i64 %.sroa.6.0.insert.ext7, 32
@@ -308,7 +308,8 @@ bb.m:                                             ; preds = %thread-pre-split
   %i.at = sext i32 %i.as to i64
   %i.au = add nsw i64 %.sink, %i.at
   store i64 %i.au, ptr %i.j, align 8, !tbaa !410
-  store i32 1, ptr %4, align 8, !tbaa !14
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  store i32 1, ptr %5, align 8, !tbaa !14
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 76
   store i32 %i.ah, ptr %.sroa.6.0..sroa_idx, align 4, !tbaa !14
   br label %.thread119
@@ -423,8 +424,8 @@ bb.z:                                             ; preds = %bb.y
   %i.co = load ptr, ptr %i.d, align 8, !tbaa !222
   call void @avcodec_flush_buffers(ptr noundef %i.co) #18
   store i32 0, ptr %i.h, align 4, !tbaa !411
-  %i.cp = load <2 x i64>, ptr %i.i, align 8, !tbaa !136
-  store <2 x i64> %i.cp, ptr %i.j, align 8, !tbaa !136
+  %i.cp = load <2 x i64>, ptr %i.i, align 8
+  store <2 x i64> %i.cp, ptr %i.j, align 8
   br label %.thread123
 
 .loopexit:                                        ; preds = %bb.v, %bb.x

@@ -204,7 +204,7 @@ bb.a:
   %8 = alloca %struct.gmx_enerdata_t, align 8     ; 15 uses
   %9 = alloca %"class.std::vector", align 8       ; 13 uses
   %10 = alloca %"class.std::vector", align 8      ; 13 uses
-  %11 = alloca %"class.gmx::ListOfLists", align 16 ; 10 uses
+  %11 = alloca %"class.gmx::ListOfLists", align 16 ; 11 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %0, i8 0, i64 24, i1 false), !tbaa !199
   %i.a = invoke noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #21
           to label %_ZN3gmx11ListOfListsIiEC2Ev.exit unwind label %bb.b ; 3 uses
@@ -397,8 +397,8 @@ bb.m:                                             ; preds = %bb.l
   %i.bj = load ptr, ptr %i.bh, align 8, !tbaa !208 ; 3 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 1488 ; 2 uses
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !209
-  %i.bm = load <2 x ptr>, ptr %i.bi, align 8, !tbaa !257
-  store <2 x ptr> %i.bm, ptr %i.bh, align 8, !tbaa !257
+  %i.bm = load <2 x ptr>, ptr %i.bi, align 8
+  store <2 x ptr> %i.bm, ptr %i.bh, align 8
   %i.bn = getelementptr inbounds nuw i8, ptr %8, i64 656
   %i.bo = load ptr, ptr %i.bn, align 8, !tbaa !209
   store ptr %i.bo, ptr %i.bk, align 8, !tbaa !209
@@ -417,13 +417,14 @@ _ZNSt6vectorIdSaIdEEaSEOS1_.exit.i.i:             ; preds = %bb.n, %bb.m
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 1496 ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %8, i64 664 ; 2 uses
   %i.bu = load ptr, ptr %i.bs, align 8, !tbaa !210 ; 3 uses
-  %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 1512 ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %0, i64 1504
+  %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 1512
   %i.bw = load ptr, ptr %i.bv, align 8, !tbaa !211
-  %12 = load <2 x ptr>, ptr %i.bt, align 8, !tbaa !258
-  store <2 x ptr> %12, ptr %i.bs, align 8, !tbaa !258
-  %i.bx = getelementptr inbounds nuw i8, ptr %8, i64 680
-  %13 = load ptr, ptr %i.bx, align 8, !tbaa !211
-  store ptr %13, ptr %i.bv, align 8, !tbaa !211
+  %13 = load ptr, ptr %i.bt, align 8, !tbaa !210
+  store ptr %13, ptr %i.bs, align 8, !tbaa !210
+  %i.bx = getelementptr inbounds nuw i8, ptr %8, i64 672
+  %14 = load <2 x ptr>, ptr %i.bx, align 8
+  store <2 x ptr> %14, ptr %12, align 8
   %.not.i.i.i.i.i5.i.i = icmp eq ptr %i.bu, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bt, i8 0, i64 24, i1 false), !tbaa !258
   br i1 %.not.i.i.i.i.i5.i.i, label %_ZN14gmx_enerdata_taSEOS_.exit, label %bb.o
@@ -544,8 +545,8 @@ bb.u:                                             ; preds = %.noexc5.i27, %_ZNSt
 bb.v:                                             ; preds = %bb.u
   %i.db = load ptr, ptr %0, align 8, !tbaa !194   ; 3 uses
   %i.dc = load ptr, ptr %i.j, align 8, !tbaa !195
-  %i.dd = load <2 x ptr>, ptr %11, align 16, !tbaa !199
-  store <2 x ptr> %i.dd, ptr %0, align 8, !tbaa !199
+  %i.dd = load <2 x ptr>, ptr %11, align 16
+  store <2 x ptr> %i.dd, ptr %0, align 8
   %i.de = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 2 uses
   %i.df = load ptr, ptr %i.de, align 16, !tbaa !195
   store ptr %i.df, ptr %i.j, align 8, !tbaa !195
@@ -563,13 +564,15 @@ bb.w:                                             ; preds = %bb.v
 _ZNSt6vectorIiSaIiEEaSEOS1_.exit.i:               ; preds = %bb.w, %bb.v
   %i.dj = getelementptr inbounds nuw i8, ptr %11, i64 24 ; 3 uses
   %i.dk = load ptr, ptr %i.l, align 8, !tbaa !194 ; 3 uses
-  %i.dl = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %15 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %i.dl = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.dm = load ptr, ptr %i.dl, align 8, !tbaa !195
-  %14 = load <2 x ptr>, ptr %i.dj, align 8, !tbaa !199
-  store <2 x ptr> %14, ptr %i.l, align 8, !tbaa !199
-  %i.dn = getelementptr inbounds nuw i8, ptr %11, i64 40 ; 2 uses
-  %15 = load ptr, ptr %i.dn, align 8, !tbaa !195
-  store ptr %15, ptr %i.dl, align 8, !tbaa !195
+  %16 = load ptr, ptr %i.dj, align 8, !tbaa !194
+  store ptr %16, ptr %i.l, align 8, !tbaa !194
+  %i.dn = getelementptr inbounds nuw i8, ptr %11, i64 32
+  %17 = load <2 x ptr>, ptr %i.dn, align 16
+  %18 = getelementptr inbounds nuw i8, ptr %11, i64 40
+  store <2 x ptr> %17, ptr %15, align 8
   %.not.i.i.i.i.i3.i = icmp eq ptr %i.dk, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dj, i8 0, i64 24, i1 false), !tbaa !199
   br i1 %.not.i.i.i.i.i3.i, label %_ZNSt6vectorIiSaIiEED2Ev.exit.i, label %_ZN3gmx11ListOfListsIiEaSEOS1_.exit
@@ -584,7 +587,7 @@ _ZN3gmx11ListOfListsIiEaSEOS1_.exit:              ; preds = %_ZNSt6vectorIiSaIiE
   br i1 %.not.i.i.i.i, label %_ZNSt6vectorIiSaIiEED2Ev.exit.i, label %bb.x
 
 bb.x:                                             ; preds = %_ZN3gmx11ListOfListsIiEaSEOS1_.exit
-  %i.dr = load ptr, ptr %i.dn, align 8, !tbaa !195
+  %i.dr = load ptr, ptr %18, align 8, !tbaa !195
   %i.ds = ptrtoint ptr %i.dr to i64
   %i.dt = ptrtoint ptr %.pr48 to i64
   %i.du = sub i64 %i.ds, %i.dt

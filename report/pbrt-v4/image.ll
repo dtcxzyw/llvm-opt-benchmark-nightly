@@ -205,8 +205,8 @@ bb.e:                                             ; preds = %bb.c
 
 _ZNSt6vectorIN4pbrt14ResampleWeightESaIS1_EED2Ev.exit: ; preds = %bb.e
   %i.p = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
-  %i.q = load <2 x ptr>, ptr %8, align 16, !tbaa !135
-  store <2 x ptr> %i.q, ptr %6, align 16, !tbaa !135
+  %i.q = load <2 x ptr>, ptr %8, align 16
+  store <2 x ptr> %i.q, ptr %6, align 16
   %i.r = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.s = load ptr, ptr %i.r, align 16, !tbaa !134
   store ptr %i.s, ptr %i.p, align 16, !tbaa !134
@@ -218,8 +218,8 @@ _ZNSt6vectorIN4pbrt14ResampleWeightESaIS1_EED2Ev.exit: ; preds = %bb.e
 
 bb.f:                                             ; preds = %_ZNSt6vectorIN4pbrt14ResampleWeightESaIS1_EED2Ev.exit
   %i.t = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
-  %i.u = load <2 x ptr>, ptr %9, align 16, !tbaa !135
-  store <2 x ptr> %i.u, ptr %7, align 16, !tbaa !135
+  %i.u = load <2 x ptr>, ptr %9, align 16
+  store <2 x ptr> %i.u, ptr %7, align 16
   %i.v = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.w = load ptr, ptr %i.v, align 16, !tbaa !134
   store ptr %i.w, ptr %i.t, align 16, !tbaa !134
@@ -622,7 +622,7 @@ bb.cg:                                            ; preds = %bb.cf
   store ptr null, ptr %i.on, align 8, !tbaa !116, !alias.scope !750, !noalias !738
   %i.oo = getelementptr inbounds nuw i8, ptr %79, i64 32 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.oo, i8 0, i64 16, i1 false), !tbaa !48, !alias.scope !750, !noalias !738
-  %i.op = getelementptr inbounds nuw i8, ptr %76, i64 40 ; 3 uses
+  %i.op = getelementptr inbounds nuw i8, ptr %76, i64 40 ; 2 uses
   %i.oq = load i64, ptr %i.op, align 8, !tbaa !76, !noalias !751 ; 3 uses
   %i.or = shl i64 %i.oq, 32                       ; 4 uses
   %i.os = ashr exact i64 %i.or, 32                ; 3 uses
@@ -869,20 +869,17 @@ bb.ct:                                            ; preds = %_ZN4pbrt3LogIJRKNSt
   store i64 %i.ra, ptr %i.qy, align 8, !tbaa !142, !alias.scope !738
   %i.rb = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.rc = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %123 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %124 = load i64, ptr %i.op, align 8, !tbaa !76, !noalias !738
-  store i64 %124, ptr %123, align 8, !tbaa !76, !alias.scope !738
   %i.rd = getelementptr inbounds nuw i8, ptr %76, i64 32
-  %125 = load i64, ptr %i.rd, align 8, !tbaa !129, !noalias !738
-  store i64 %125, ptr %i.rc, align 8, !tbaa !129, !alias.scope !738
+  %123 = load <2 x i64>, ptr %i.rd, align 8, !tbaa !48, !noalias !738
+  store <2 x i64> %123, ptr %i.rc, align 8, !tbaa !48, !alias.scope !738
   %i.re = getelementptr inbounds nuw i8, ptr %76, i64 24 ; 2 uses
   %i.rf = load ptr, ptr %i.re, align 8, !tbaa !117, !noalias !738
   store ptr %i.rf, ptr %i.rb, align 8, !tbaa !117, !alias.scope !738
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.re, i8 0, i64 24, i1 false), !tbaa !39, !noalias !738
   %i.rg = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.rh = getelementptr inbounds nuw i8, ptr %76, i64 48
-  %i.ri = load <2 x i64>, ptr %i.rh, align 8, !tbaa !39, !noalias !738
-  store <2 x i64> %i.ri, ptr %i.rg, align 8, !tbaa !39, !alias.scope !738
+  %i.ri = load <2 x i64>, ptr %i.rh, align 8, !noalias !738
+  store <2 x i64> %i.ri, ptr %i.rg, align 8, !alias.scope !738
   %i.rj = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.rk = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.rl = getelementptr inbounds nuw i8, ptr %76, i64 72

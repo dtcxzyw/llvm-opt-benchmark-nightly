@@ -205,7 +205,7 @@ _ZNSt5stackIN4CGAL30Triangulation_data_structure_3INS0_26Surface_mesh_vertex_bas
   ret ptr %.sroa.0155.3189
 
 bb.ad:                                            ; preds = %.lr.ph190
-  %i.go = load ptr, ptr %i.at, align 8, !tbaa !618, !noalias !1924 ; 2 uses
+  %i.go = load ptr, ptr %i.at, align 8, !noalias !1924 ; 2 uses
   %i.gp = icmp eq ptr %i.fy, %i.go
   br i1 %i.gp, label %bb.af, label %bb.ae
 
@@ -225,7 +225,7 @@ bb.ae:                                            ; preds = %bb.ad
   br label %bb.ag
 
 bb.af:                                            ; preds = %bb.ad
-  %i.hc = load ptr, ptr %i.au, align 8, !tbaa !619, !noalias !1924
+  %i.hc = load ptr, ptr %i.au, align 8, !noalias !1924
   %i.hd = getelementptr inbounds i8, ptr %i.hc, i64 -8
   %i.he = load ptr, ptr %i.hd, align 8, !tbaa !616 ; 6 uses
   %i.hf = getelementptr inbounds nuw i8, ptr %i.he, i64 440
@@ -243,9 +243,9 @@ bb.af:                                            ; preds = %bb.ad
   call void @_ZdlPvm(ptr noundef %i.go, i64 noundef 480) #43
   %i.hr = load ptr, ptr %i.au, align 8, !tbaa !615
   %i.hs = getelementptr inbounds i8, ptr %i.hr, i64 -8 ; 2 uses
-  store ptr %i.hs, ptr %i.au, align 8, !tbaa !619
+  store ptr %i.hs, ptr %i.au, align 8, !tbaa !618
   %i.ht = load ptr, ptr %i.hs, align 8, !tbaa !616 ; 3 uses
-  store ptr %i.ht, ptr %i.at, align 8, !tbaa !618
+  store ptr %i.ht, ptr %i.at, align 8, !tbaa !619
   %i.hu = getelementptr inbounds nuw i8, ptr %i.ht, i64 480
   store ptr %i.hu, ptr %i.aq, align 8, !tbaa !620
   %i.hv = getelementptr inbounds nuw i8, ptr %i.ht, i64 440
@@ -290,16 +290,16 @@ bb.a:
   br i1 %.not.i.i, label %_ZNSt5dequeIN4CGAL30Triangulation_data_structure_3INS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS5_NS0_30Triangulation_ds_vertex_base_3IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS5_NS0_24Surface_mesh_cell_base_3IS5_NS0_34Delaunay_triangulation_cell_base_3IS5_NS0_25Triangulation_cell_base_3IS5_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEE15iAdjacency_infoESaISN_EED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 72
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %2 = load ptr, ptr %1, align 8, !tbaa !614      ; 2 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !615  ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %1 = load ptr, ptr %i.b, align 8, !tbaa !614    ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  %i.c = load ptr, ptr %2, align 8, !tbaa !615    ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %i.e = icmp ult ptr %2, %i.d
+  %i.e = icmp ult ptr %1, %i.d
   br i1 %i.e, label %.lr.ph.i.i.i, label %_ZNSt11_Deque_baseIN4CGAL30Triangulation_data_structure_3INS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS5_NS0_30Triangulation_ds_vertex_base_3IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS5_NS0_24Surface_mesh_cell_base_3IS5_NS0_34Delaunay_triangulation_cell_base_3IS5_NS0_25Triangulation_cell_base_3IS5_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEE15iAdjacency_infoESaISN_EE16_M_destroy_nodesEPPSN_SR_.exit.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.b, %.lr.ph.i.i.i
-  %.06.i.i.i = phi ptr [ %i.g, %.lr.ph.i.i.i ], [ %2, %bb.b ] ; 3 uses
+  %.06.i.i.i = phi ptr [ %i.g, %.lr.ph.i.i.i ], [ %1, %bb.b ] ; 3 uses
   %i.f = load ptr, ptr %.06.i.i.i, align 8, !tbaa !616
   tail call void @_ZdlPvm(ptr noundef %i.f, i64 noundef 480) #43
   %i.g = getelementptr inbounds nuw i8, ptr %.06.i.i.i, i64 8
@@ -421,20 +421,20 @@ bb.g:                                             ; preds = %bb.f
 _ZNSt11_Deque_baseIN4CGAL30Triangulation_data_structure_3INS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS5_NS0_30Triangulation_ds_vertex_base_3IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS5_NS0_24Surface_mesh_cell_base_3IS5_NS0_34Delaunay_triangulation_cell_base_3IS5_NS0_25Triangulation_cell_base_3IS5_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEE15iAdjacency_infoESaISN_EE15_M_create_nodesEPPSN_SR_.exit: ; preds = %_ZNSt11_Deque_baseIN4CGAL30Triangulation_data_structure_3INS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS5_NS0_30Triangulation_ds_vertex_base_3IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS5_NS0_24Surface_mesh_cell_base_3IS5_NS0_34Delaunay_triangulation_cell_base_3IS5_NS0_25Triangulation_cell_base_3IS5_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEE15iAdjacency_infoESaISN_EE16_M_allocate_nodeEv.exit.i
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr %i.l, ptr %i.ah, align 8, !tbaa !619
+  store ptr %i.l, ptr %i.ah, align 8, !tbaa !618
   %i.ai = load ptr, ptr %i.l, align 8, !tbaa !616 ; 3 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %i.ai, ptr %i.aj, align 8, !tbaa !618
+  store ptr %i.ai, ptr %i.aj, align 8, !tbaa !619
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ai, i64 480
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.ak, ptr %i.al, align 8, !tbaa !620
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.an = getelementptr inbounds i8, ptr %i.m, i64 -8 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store ptr %i.an, ptr %i.ao, align 8, !tbaa !619
+  store ptr %i.an, ptr %i.ao, align 8, !tbaa !618
   %i.ap = load ptr, ptr %i.an, align 8, !tbaa !616 ; 3 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store ptr %i.ap, ptr %i.aq, align 8, !tbaa !618
+  store ptr %i.ap, ptr %i.aq, align 8, !tbaa !619
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ap, i64 480
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 64
   store ptr %i.ar, ptr %i.as, align 8, !tbaa !620
@@ -460,9 +460,9 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 4 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !619  ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !618  ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !619
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !618
   %i.g = ptrtoint ptr %i.d to i64                 ; 2 uses
   %i.h = ptrtoint ptr %i.f to i64
   %i.i = sub i64 %i.g, %i.h
@@ -473,7 +473,7 @@ bb.a:
   %i.m = mul nsw i64 %i.l, 12
   %i.n = load ptr, ptr %i.a, align 8, !tbaa !612
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !618
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !619
   %i.q = ptrtoint ptr %i.n to i64
   %i.r = ptrtoint ptr %i.p to i64
   %i.s = sub i64 %i.q, %i.r
@@ -518,9 +518,9 @@ _ZNSt5dequeIN4CGAL30Triangulation_data_structure_3INS0_26Surface_mesh_vertex_bas
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.ap, ptr noundef nonnull align 8 dereferenceable(40) %1, i64 40, i1 false), !tbaa.struct !611
   %i.aq = load ptr, ptr %i.c, align 8, !tbaa !615
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 8 ; 2 uses
-  store ptr %i.ar, ptr %i.c, align 8, !tbaa !619
+  store ptr %i.ar, ptr %i.c, align 8, !tbaa !618
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !616 ; 3 uses
-  store ptr %i.as, ptr %i.o, align 8, !tbaa !618
+  store ptr %i.as, ptr %i.o, align 8, !tbaa !619
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 480
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 64
   store ptr %i.at, ptr %i.au, align 8, !tbaa !620
@@ -661,19 +661,19 @@ _ZSt4copyIPPN4CGAL30Triangulation_data_structure_3INS0_26Surface_mesh_vertex_bas
 
 _ZSt4copyIPPN4CGAL30Triangulation_data_structure_3INS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS5_NS0_30Triangulation_ds_vertex_base_3IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS5_NS0_24Surface_mesh_cell_base_3IS5_NS0_34Delaunay_triangulation_cell_base_3IS5_NS0_25Triangulation_cell_base_3IS5_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEE15iAdjacency_infoESP_ET0_T_SR_SQ_.exit: ; preds = %bb.j, %bb.i, %bb.h, %bb.f, %bb.e, %bb.d, %_ZSt4copyIPPN4CGAL30Triangulation_data_structure_3INS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS5_NS0_30Triangulation_ds_vertex_base_3IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS5_NS0_24Surface_mesh_cell_base_3IS5_NS0_34Delaunay_triangulation_cell_base_3IS5_NS0_25Triangulation_cell_base_3IS5_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEE15iAdjacency_infoESP_ET0_T_SR_SQ_.exit24
   %.0 = phi ptr [ %i.av, %_ZSt4copyIPPN4CGAL30Triangulation_data_structure_3INS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS5_NS0_30Triangulation_ds_vertex_base_3IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS5_NS0_24Surface_mesh_cell_base_3IS5_NS0_34Delaunay_triangulation_cell_base_3IS5_NS0_25Triangulation_cell_base_3IS5_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEE15iAdjacency_infoESP_ET0_T_SR_SQ_.exit24 ], [ %i.t, %bb.f ], [ %i.t, %bb.d ], [ %i.t, %bb.e ], [ %i.t, %bb.h ], [ %i.t, %bb.i ], [ %i.t, %bb.j ] ; 3 uses
-  store ptr %.0, ptr %i.c, align 8, !tbaa !619
+  store ptr %.0, ptr %i.c, align 8, !tbaa !618
   %i.bi = load ptr, ptr %.0, align 8, !tbaa !616  ; 2 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %i.bi, ptr %i.bj, align 8, !tbaa !618
+  store ptr %i.bi, ptr %i.bj, align 8, !tbaa !619
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bi, i64 480
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.bk, ptr %i.bl, align 8, !tbaa !620
   %i.bm = getelementptr inbounds nuw [8 x i8], ptr %.0, i64 %i.i
   %i.bn = getelementptr inbounds i8, ptr %i.bm, i64 -8 ; 2 uses
-  store ptr %i.bn, ptr %i.a, align 8, !tbaa !619
+  store ptr %i.bn, ptr %i.a, align 8, !tbaa !618
   %i.bo = load ptr, ptr %i.bn, align 8, !tbaa !616 ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store ptr %i.bo, ptr %i.bp, align 8, !tbaa !618
+  store ptr %i.bo, ptr %i.bp, align 8, !tbaa !619
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bo, i64 480
   %i.br = getelementptr inbounds nuw i8, ptr %0, i64 64
   store ptr %i.bq, ptr %i.br, align 8, !tbaa !620
@@ -1076,7 +1076,10 @@ bb.i:                                             ; preds = %.lr.ph, %bb.j
   %.sroa.044.068 = phi ptr [ %.sroa.044.066, %.lr.ph ], [ %.sroa.044.0, %bb.j ] ; 7 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %.sroa.044.068, i64 24
   %i.al = getelementptr inbounds nuw i8, ptr %.sroa.044.068, i64 32
-  %i.am = ptrtoint ptr %.sroa.044.068 to i64
+  %i.am = ptrtoint ptr %.sroa.044.068 to i64      ; 3 uses
+  %.sroa.0.0.vec.insert57 = insertelement <2 x i64> poison, i64 %i.am, i64 1
+  %.sroa.0.0.vec.insert = insertelement <2 x i64> poison, i64 %i.am, i64 1
+  %6 = insertelement <2 x i64> poison, i64 %i.am, i64 1
   br label %bb.k
 
 bb.j:                                             ; preds = %_ZN4CGAL10Union_findISt4pairINS_8internal11CC_iteratorINS_17Compact_containerINS_52Delaunay_triangulation_cell_base_with_circumcenter_3INS_28Robust_circumcenter_traits_3INS_5EpickEEENS_24Surface_mesh_cell_base_3IS8_NS_34Delaunay_triangulation_cell_base_3IS8_NS_25Triangulation_cell_base_3IS8_NS_28Triangulation_ds_cell_base_3INS_30Triangulation_data_structure_3INS_26Surface_mesh_vertex_base_3IS8_NS_27Triangulation_vertex_base_3IS8_NS_30Triangulation_ds_vertex_base_3IvEEEEEENS5_IS8_NS9_IS8_NSA_IS8_NSB_IS8_NSC_IvEEEEEEEEEENS_14Sequential_tagEEEEEEEEEEEEENS_7DefaultESW_SW_EELb0EEEiESaISZ_EE10unify_setsENS2_19UF_forward_iteratorIPNS11_17Union_find_structESZ_RSZ_PSZ_EES17_.exit
@@ -1098,14 +1101,19 @@ bb.k:                                             ; preds = %bb.i, %_ZN4CGAL10Un
   %i.au = getelementptr inbounds nuw i8, ptr %i.ao, i64 32
   %i.av = zext nneg i32 %i.at to i64
   %i.aw = getelementptr inbounds nuw [8 x i8], ptr %i.au, i64 %i.av
-  %.sroa.0.0.copyload.i = load ptr, ptr %i.aw, align 8, !tbaa !188 ; 6 uses
+  %.sroa.0.0.copyload.i = load ptr, ptr %i.aw, align 8, !tbaa !188 ; 7 uses
   %.not59 = icmp eq ptr %.sroa.0.0.copyload.i, %1
   br i1 %.not59, label %_ZN4CGAL10Union_findISt4pairINS_8internal11CC_iteratorINS_17Compact_containerINS_52Delaunay_triangulation_cell_base_with_circumcenter_3INS_28Robust_circumcenter_traits_3INS_5EpickEEENS_24Surface_mesh_cell_base_3IS8_NS_34Delaunay_triangulation_cell_base_3IS8_NS_25Triangulation_cell_base_3IS8_NS_28Triangulation_ds_cell_base_3INS_30Triangulation_data_structure_3INS_26Surface_mesh_vertex_base_3IS8_NS_27Triangulation_vertex_base_3IS8_NS_30Triangulation_ds_vertex_base_3IvEEEEEENS5_IS8_NS9_IS8_NSA_IS8_NSB_IS8_NSC_IvEEEEEEEEEENS_14Sequential_tagEEEEEEEEEEEEENS_7DefaultESW_SW_EELb0EEEiESaISZ_EE10unify_setsENS2_19UF_forward_iteratorIPNS11_17Union_find_structESZ_RSZ_PSZ_EES17_.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.ax = load ptr, ptr %i.p, align 8, !tbaa !194 ; 3 uses
   %.not10.i.i.i = icmp eq ptr %i.ax, null
-  br i1 %.not10.i.i.i, label %.critedge.i, label %.lr.ph.i.i.i
+  br i1 %.not10.i.i.i, label %.thread61, label %.lr.ph.i.i.i
+
+.thread61:                                        ; preds = %bb.l
+  %7 = ptrtoint ptr %.sroa.0.0.copyload.i to i64
+  %8 = insertelement <2 x i64> %6, i64 %7, i64 0
+  br label %.critedge.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.l, %.lr.ph.i.i.i
   %.012.i.i.i = phi ptr [ %.1.i.i.i, %.lr.ph.i.i.i ], [ %i.ax, %bb.l ] ; 4 uses
@@ -1122,17 +1130,14 @@ bb.l:                                             ; preds = %bb.k
 
 _ZNSt8_Rb_treeIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEESt4pairIKSV_NS1_19UF_forward_iteratorIPNS0_10Union_findISW_INS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS17_EE17Union_find_structES17_RS17_PS17_EEESt10_Select1stIS1F_ESt4lessISV_ESaIS1F_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS1F_EPSt18_Rb_tree_node_baseRSX_.exit.i.i: ; preds = %.lr.ph.i.i.i
   %i.bb = icmp eq ptr %.19.i.i.i, %i.o
-  br i1 %i.bb, label %.lr.ph.i.i.i.i.preheader, label %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE4findERS1G_.exit
+  br i1 %i.bb, label %.lr.ph.i.i.i.i, label %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE4findERS1G_.exit
 
 _ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE4findERS1G_.exit: ; preds = %_ZNSt8_Rb_treeIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEESt4pairIKSV_NS1_19UF_forward_iteratorIPNS0_10Union_findISW_INS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS17_EE17Union_find_structES17_RS17_PS17_EEESt10_Select1stIS1F_ESt4lessISV_ESaIS1F_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS1F_EPSt18_Rb_tree_node_baseRSX_.exit.i.i
   %.19.i.i.i.sroa.sel.v.sroa.sel.v.sroa.sel.v = select i1 %i.ba, ptr %.0811.i.i.i, ptr %.012.i.i.i
   %.19.i.i.i.sroa.sel.v.sroa.sel.v.sroa.sel = getelementptr inbounds nuw i8, ptr %.19.i.i.i.sroa.sel.v.sroa.sel.v.sroa.sel.v, i64 32
   %i.bc = load ptr, ptr %.19.i.i.i.sroa.sel.v.sroa.sel.v.sroa.sel, align 8, !tbaa !187
   %i.bd = icmp ult ptr %.sroa.0.0.copyload.i, %i.bc
-  br i1 %i.bd, label %.lr.ph.i.i.i.i.preheader, label %bb.m
-
-.lr.ph.i.i.i.i.preheader:                         ; preds = %_ZNSt8_Rb_treeIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEESt4pairIKSV_NS1_19UF_forward_iteratorIPNS0_10Union_findISW_INS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS17_EE17Union_find_structES17_RS17_PS17_EEESt10_Select1stIS1F_ESt4lessISV_ESaIS1F_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS1F_EPSt18_Rb_tree_node_baseRSX_.exit.i.i, %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE4findERS1G_.exit
-  br label %.lr.ph.i.i.i.i.a
+  br i1 %i.bd, label %.lr.ph.i.i.i.i, label %bb.m
 
 bb.m:                                             ; preds = %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE4findERS1G_.exit
   %i.be = getelementptr inbounds nuw i8, ptr %.19.i.i.i, i64 40
@@ -1204,9 +1209,15 @@ bb.o:                                             ; preds = %_ZNK4CGAL10Union_fi
   store i64 %i.bz, ptr %i.t, align 8, !tbaa !2626
   br label %_ZN4CGAL10Union_findISt4pairINS_8internal11CC_iteratorINS_17Compact_containerINS_52Delaunay_triangulation_cell_base_with_circumcenter_3INS_28Robust_circumcenter_traits_3INS_5EpickEEENS_24Surface_mesh_cell_base_3IS8_NS_34Delaunay_triangulation_cell_base_3IS8_NS_25Triangulation_cell_base_3IS8_NS_28Triangulation_ds_cell_base_3INS_30Triangulation_data_structure_3INS_26Surface_mesh_vertex_base_3IS8_NS_27Triangulation_vertex_base_3IS8_NS_30Triangulation_ds_vertex_base_3IvEEEEEENS5_IS8_NS9_IS8_NSA_IS8_NSB_IS8_NSC_IvEEEEEEEEEENS_14Sequential_tagEEEEEEEEEEEEENS_7DefaultESW_SW_EELb0EEEiESaISZ_EE10unify_setsENS2_19UF_forward_iteratorIPNS11_17Union_find_structESZ_RSZ_PSZ_EES17_.exit
 
-.lr.ph.i.i.i.i.a:                                 ; preds = %.lr.ph.i.i.i.i.preheader, %.lr.ph.i.i.i.i.a
-  %.012.i.i.i.i = phi ptr [ %.1.i.i.i.i, %.lr.ph.i.i.i.i.a ], [ %i.ax, %.lr.ph.i.i.i.i.preheader ] ; 4 uses
-  %.0811.i.i.i.i = phi ptr [ %.19.i.i.i.i, %.lr.ph.i.i.i.i.a ], [ %i.o, %.lr.ph.i.i.i.i.preheader ] ; 2 uses
+.lr.ph.i.i.i.i:                                   ; preds = %_ZNSt8_Rb_treeIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEESt4pairIKSV_NS1_19UF_forward_iteratorIPNS0_10Union_findISW_INS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS17_EE17Union_find_structES17_RS17_PS17_EEESt10_Select1stIS1F_ESt4lessISV_ESaIS1F_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS1F_EPSt18_Rb_tree_node_baseRSX_.exit.i.i, %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE4findERS1G_.exit
+  %.sroa.0.0.vec.insert.sink = phi <2 x i64> [ %.sroa.0.0.vec.insert57, %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE4findERS1G_.exit ], [ %.sroa.0.0.vec.insert, %_ZNSt8_Rb_treeIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEESt4pairIKSV_NS1_19UF_forward_iteratorIPNS0_10Union_findISW_INS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS17_EE17Union_find_structES17_RS17_PS17_EEESt10_Select1stIS1F_ESt4lessISV_ESaIS1F_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS1F_EPSt18_Rb_tree_node_baseRSX_.exit.i.i ]
+  %9 = ptrtoint ptr %.sroa.0.0.copyload.i to i64
+  %10 = insertelement <2 x i64> %.sroa.0.0.vec.insert.sink, i64 %9, i64 0 ; 2 uses
+  br label %.lr.ph.i.i.i.i.a
+
+.lr.ph.i.i.i.i.a:                                 ; preds = %.lr.ph.i.i.i.i.a, %.lr.ph.i.i.i.i
+  %.012.i.i.i.i = phi ptr [ %i.ax, %.lr.ph.i.i.i.i ], [ %.1.i.i.i.i, %.lr.ph.i.i.i.i.a ] ; 4 uses
+  %.0811.i.i.i.i = phi ptr [ %i.o, %.lr.ph.i.i.i.i ], [ %.19.i.i.i.i, %.lr.ph.i.i.i.i.a ] ; 2 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 32
   %i.cb = load ptr, ptr %i.ca, align 8, !tbaa !187
   %i.cc = icmp ult ptr %i.cb, %.sroa.0.0.copyload.i ; 3 uses
@@ -1228,17 +1239,15 @@ bb.p:                                             ; preds = %_ZNSt3mapIN4CGAL8in
   %i.cf = icmp ult ptr %.sroa.0.0.copyload.i, %i.ce
   br i1 %i.cf, label %.critedge.i, label %_ZN4CGAL10Union_findISt4pairINS_8internal11CC_iteratorINS_17Compact_containerINS_52Delaunay_triangulation_cell_base_with_circumcenter_3INS_28Robust_circumcenter_traits_3INS_5EpickEEENS_24Surface_mesh_cell_base_3IS8_NS_34Delaunay_triangulation_cell_base_3IS8_NS_25Triangulation_cell_base_3IS8_NS_28Triangulation_ds_cell_base_3INS_30Triangulation_data_structure_3INS_26Surface_mesh_vertex_base_3IS8_NS_27Triangulation_vertex_base_3IS8_NS_30Triangulation_ds_vertex_base_3IvEEEEEENS5_IS8_NS9_IS8_NSA_IS8_NSB_IS8_NSC_IvEEEEEEEEEENS_14Sequential_tagEEEEEEEEEEEEENS_7DefaultESW_SW_EELb0EEEiESaISZ_EE10unify_setsENS2_19UF_forward_iteratorIPNS11_17Union_find_structESZ_RSZ_PSZ_EES17_.exit
 
-.critedge.i:                                      ; preds = %bb.l, %bb.p, %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE11lower_boundERS1G_.exit.i
-  %.08.lcssa.i.i.i14.i = phi ptr [ %.19.i.i.i.i, %bb.p ], [ %.19.i.i.i.i, %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE11lower_boundERS1G_.exit.i ], [ %i.o, %bb.l ]
+.critedge.i:                                      ; preds = %.thread61, %bb.p, %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE11lower_boundERS1G_.exit.i
+  %.sroa.0.8.vec.insert60 = phi <2 x i64> [ %10, %bb.p ], [ %10, %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE11lower_boundERS1G_.exit.i ], [ %8, %.thread61 ]
+  %.08.lcssa.i.i.i14.i = phi ptr [ %.19.i.i.i.i, %bb.p ], [ %.19.i.i.i.i, %_ZNSt3mapIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEENS1_19UF_forward_iteratorIPNS0_10Union_findISt4pairINS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS16_EE17Union_find_structES16_RS16_PS16_EESt4lessISV_ESaISY_IKSV_S1D_EEE11lower_boundERS1G_.exit.i ], [ %i.o, %.thread61 ]
   %i.cg = invoke noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #47
-          to label %.noexc37 unwind label %bb.u   ; 5 uses
+          to label %.noexc37 unwind label %bb.u   ; 4 uses
 
 .noexc37:                                         ; preds = %.critedge.i
-  %6 = ptrtoint ptr %.sroa.0.0.copyload.i to i64
   %i.ch = getelementptr inbounds nuw i8, ptr %i.cg, i64 32 ; 3 uses
-  store i64 %6, ptr %i.ch, align 8, !tbaa !188
-  %7 = getelementptr inbounds nuw i8, ptr %i.cg, i64 40
-  store i64 %i.am, ptr %7, align 8, !tbaa !2624
+  store <2 x i64> %.sroa.0.8.vec.insert60, ptr %i.ch, align 8
   %i.ci = invoke { ptr, ptr } @_ZNSt8_Rb_treeIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEESt4pairIKSV_NS1_19UF_forward_iteratorIPNS0_10Union_findISW_INS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS17_EE17Union_find_structES17_RS17_PS17_EEESt10_Select1stIS1F_ESt4lessISV_ESaIS1F_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS1F_ERSX_(ptr noundef nonnull align 8 dereferenceable(48) %5, ptr %.08.lcssa.i.i.i14.i, ptr noundef nonnull align 8 dereferenceable(8) %i.ch)
           to label %bb.q unwind label %_ZNSt8_Rb_treeIN4CGAL8internal11CC_iteratorINS0_17Compact_containerINS0_26Surface_mesh_vertex_base_3INS0_28Robust_circumcenter_traits_3INS0_5EpickEEENS0_27Triangulation_vertex_base_3IS7_NS0_30Triangulation_ds_vertex_base_3INS0_30Triangulation_data_structure_3INS4_IS7_NS8_IS7_NS9_IvEEEEEENS0_52Delaunay_triangulation_cell_base_with_circumcenter_3IS7_NS0_24Surface_mesh_cell_base_3IS7_NS0_34Delaunay_triangulation_cell_base_3IS7_NS0_25Triangulation_cell_base_3IS7_NS0_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS0_14Sequential_tagEEEEEEEEENS0_7DefaultEST_ST_EELb0EEESt4pairIKSV_NS1_19UF_forward_iteratorIPNS0_10Union_findISW_INS2_INS3_INSE_IS7_NSF_IS7_NSG_IS7_NSH_IS7_NSI_ISP_EEEEEEEEEEST_ST_ST_EELb0EEEiESaIS17_EE17Union_find_structES17_RS17_PS17_EEESt10_Select1stIS1F_ESt4lessISV_ESaIS1F_EE10_Auto_nodeD2Ev.exit.i ; 2 uses
 
@@ -1284,7 +1293,7 @@ bb.u:                                             ; preds = %.critedge.i
           cleanup
   br label %.body
 
-_ZN4CGAL10Union_findISt4pairINS_8internal11CC_iteratorINS_17Compact_containerINS_52Delaunay_triangulation_cell_base_with_circumcenter_3INS_28Robust_circumcenter_traits_3INS_5EpickEEENS_24Surface_mesh_cell_base_3IS8_NS_34Delaunay_triangulation_cell_base_3IS8_NS_25Triangulation_cell_base_3IS8_NS_28Triangulation_ds_cell_base_3INS_30Triangulation_data_structure_3INS_26Surface_mesh_vertex_base_3IS8_NS_27Triangulation_vertex_base_3IS8_NS_30Triangulation_ds_vertex_base_3IvEEEEEENS5_IS8_NS9_IS8_NSA_IS8_NSB_IS8_NSC_IvEEEEEEEEEENS_14Sequential_tagEEEEEEEEEEEEENS_7DefaultESW_SW_EELb0EEEiESaISZ_EE10unify_setsENS2_19UF_forward_iteratorIPNS11_17Union_find_structESZ_RSZ_PSZ_EES17_.exit: ; preds = %.thread.i, %bb.t, %bb.p, %_ZNK4CGAL10Union_findISt4pairINS_8internal11CC_iteratorINS_17Compact_containerINS_52Delaunay_triangulation_cell_base_with_circumcenter_3INS_28Robust_circumcenter_traits_3INS_5EpickEEENS_24Surface_mesh_cell_base_3IS8_NS_34Delaunay_triangulation_cell_base_3IS8_NS_25Triangulation_cell_base_3IS8_NS_28Triangulation_ds_cell_base_3INS_30Triangulation_data_structure_3INS_26Surface_mesh_vertex_base_3IS8_NS_27Triangulation_vertex_base_3IS8_NS_30Triangulation_ds_vertex_base_3IvEEEEEENS5_IS8_NS9_IS8_NSA_IS8_NSB_IS8_NSC_IvEEEEEEEEEENS_14Sequential_tagEEEEEEEEEEEEENS_7DefaultESW_SW_EELb0EEEiESaISZ_EE4findEPNS11_17Union_find_structE.exit10.i, %bb.o, %bb.k
+_ZN4CGAL10Union_findISt4pairINS_8internal11CC_iteratorINS_17Compact_containerINS_52Delaunay_triangulation_cell_base_with_circumcenter_3INS_28Robust_circumcenter_traits_3INS_5EpickEEENS_24Surface_mesh_cell_base_3IS8_NS_34Delaunay_triangulation_cell_base_3IS8_NS_25Triangulation_cell_base_3IS8_NS_28Triangulation_ds_cell_base_3INS_30Triangulation_data_structure_3INS_26Surface_mesh_vertex_base_3IS8_NS_27Triangulation_vertex_base_3IS8_NS_30Triangulation_ds_vertex_base_3IvEEEEEENS5_IS8_NS9_IS8_NSA_IS8_NSB_IS8_NSC_IvEEEEEEEEEENS_14Sequential_tagEEEEEEEEEEEEENS_7DefaultESW_SW_EELb0EEEiESaISZ_EE10unify_setsENS2_19UF_forward_iteratorIPNS11_17Union_find_structESZ_RSZ_PSZ_EES17_.exit: ; preds = %bb.p, %.thread.i, %bb.t, %_ZNK4CGAL10Union_findISt4pairINS_8internal11CC_iteratorINS_17Compact_containerINS_52Delaunay_triangulation_cell_base_with_circumcenter_3INS_28Robust_circumcenter_traits_3INS_5EpickEEENS_24Surface_mesh_cell_base_3IS8_NS_34Delaunay_triangulation_cell_base_3IS8_NS_25Triangulation_cell_base_3IS8_NS_28Triangulation_ds_cell_base_3INS_30Triangulation_data_structure_3INS_26Surface_mesh_vertex_base_3IS8_NS_27Triangulation_vertex_base_3IS8_NS_30Triangulation_ds_vertex_base_3IvEEEEEENS5_IS8_NS9_IS8_NSA_IS8_NSB_IS8_NSC_IvEEEEEEEEEENS_14Sequential_tagEEEEEEEEEEEEENS_7DefaultESW_SW_EELb0EEEiESaISZ_EE4findEPNS11_17Union_find_structE.exit10.i, %bb.o, %bb.k
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 3
   br i1 %exitcond.not, label %bb.j, label %bb.k, !llvm.loop !2622
@@ -1687,8 +1696,8 @@ begin_hunk_2_@llvm.ctpop.i4
 !615 = !{!609, !606, i64 72}
 !616 = !{!607, !607, i64 0}
 !617 = !{!609, !94, i64 8}
-!618 = !{!608, !607, i64 8}
-!619 = !{!608, !606, i64 24}
+!618 = !{!608, !606, i64 24}
+!619 = !{!608, !607, i64 8}
 !620 = !{!608, !607, i64 16}
 !621 = !{!"_ZTSN4CGAL15Triangulation_3INS_28Robust_circumcenter_traits_3INS_5EpickEEENS_30Triangulation_data_structure_3INS_26Surface_mesh_vertex_base_3IS3_NS_27Triangulation_vertex_base_3IS3_NS_30Triangulation_ds_vertex_base_3IvEEEEEENS_52Delaunay_triangulation_cell_base_with_circumcenter_3IS3_NS_24Surface_mesh_cell_base_3IS3_NS_34Delaunay_triangulation_cell_base_3IS3_NS_25Triangulation_cell_base_3IS3_NS_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS_14Sequential_tagEEENS_7DefaultEE37Conflict_tester_outside_convex_hull_2E", !327, i64 0, !516, i64 8}
 !622 = !{!621, !516, i64 8}

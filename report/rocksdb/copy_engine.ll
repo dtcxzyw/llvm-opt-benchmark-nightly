@@ -204,11 +204,11 @@ bb.c:                                             ; preds = %_ZZN7rocksdb7channe
   br i1 %i.l, label %.loopexit, label %_ZZN7rocksdb7channelINS_8WorkItemEE4readERS1_ENKUlvE_clEv.exit.i, !llvm.loop !387
 
 _ZNSt18condition_variable4waitIZN7rocksdb7channelINS1_8WorkItemEE4readERS3_EUlvE_EEvRSt11unique_lockISt5mutexET_.exit: ; preds = %_ZZN7rocksdb7channelINS_8WorkItemEE4readERS1_ENKUlvE_clEv.exit.i
-  %.pre = load ptr, ptr %i.e, align 8, !tbaa !164
+  %.pre = load ptr, ptr %i.e, align 8
   br label %bb.g
 
 .loopexit:                                        ; preds = %.noexc, %_ZNSt11unique_lockISt5mutexEC2ERS0_.exit
-  %.pre10 = load ptr, ptr %i.e, align 8, !tbaa !164 ; 2 uses
+  %.pre10 = load ptr, ptr %i.e, align 8           ; 2 uses
   %i.m = load ptr, ptr %i.d, align 8, !tbaa !164
   %i.n = icmp eq ptr %i.m, %.pre10
   br i1 %i.n, label %bb.j, label %bb.g
@@ -611,17 +611,17 @@ declare void @_ZNSt18condition_variableD1Ev(ptr noundef nonnull align 8 dead_on_
 define linkonce_odr void @_ZNSt5dequeIN7rocksdb8WorkItemESaIS1_EED2Ev(ptr noundef nonnull align 8 dead_on_return(80) dereferenceable(80) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %1 = load ptr, ptr %i.a, align 8, !tbaa !164, !noalias !492 ; 4 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !170, !noalias !492 ; 2 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !167, !noalias !492 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %i.f = load ptr, ptr %2, align 8, !tbaa !164, !noalias !493 ; 4 uses
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %.sroa.02.0.vec.extract = load ptr, ptr %i.a, align 8, !noalias !492 ; 4 uses
+  %i.c = load ptr, ptr %1, align 8, !noalias !492 ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.e = load ptr, ptr %i.d, align 8, !noalias !492 ; 2 uses
+  %i.f = load ptr, ptr %i.b, align 8, !noalias !493 ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !169, !noalias !493 ; 2 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !167, !noalias !493 ; 3 uses
+  %i.h = load ptr, ptr %i.g, align 8, !noalias !493 ; 2 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 72
+  %i.j = load ptr, ptr %i.i, align 8, !noalias !493 ; 3 uses
   %.021.i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 2 uses
   %i.k = icmp ult ptr %.021.i.i, %i.j
   br i1 %i.k, label %.lr.ph.i.i, label %._crit_edge.i.i
@@ -639,11 +639,11 @@ bb.a:
   br i1 %i.m, label %.lr.ph.i.i, label %._crit_edge.i.i, !llvm.loop !490
 
 bb.b:                                             ; preds = %._crit_edge.i.i
-  %.not4.i.i.i.i = icmp eq ptr %1, %i.c
+  %.not4.i.i.i.i = icmp eq ptr %.sroa.02.0.vec.extract, %i.c
   br i1 %.not4.i.i.i.i, label %_ZSt8_DestroyIPN7rocksdb8WorkItemEEvT_S3_.exit9.i.i, label %.lr.ph.i.i6.i.i
 
 .lr.ph.i.i6.i.i:                                  ; preds = %bb.b, %.lr.ph.i.i6.i.i
-  %.05.i.i7.i.i = phi ptr [ %i.n, %.lr.ph.i.i6.i.i ], [ %1, %bb.b ] ; 2 uses
+  %.05.i.i7.i.i = phi ptr [ %i.n, %.lr.ph.i.i6.i.i ], [ %.sroa.02.0.vec.extract, %bb.b ] ; 2 uses
   tail call void @_ZN7rocksdb8WorkItemD2Ev(ptr noundef nonnull align 8 dead_on_return(392) dereferenceable(392) %.05.i.i7.i.i) #30
   %i.n = getelementptr inbounds nuw i8, ptr %.05.i.i7.i.i, i64 392 ; 2 uses
   %.not.i.i8.i.i = icmp eq ptr %i.n, %i.c
@@ -661,11 +661,11 @@ _ZSt8_DestroyIPN7rocksdb8WorkItemEEvT_S3_.exit9.i.i: ; preds = %.lr.ph.i.i6.i.i,
   br i1 %.not.i.i13.i.i, label %_ZNSt5dequeIN7rocksdb8WorkItemESaIS1_EE15_M_destroy_dataESt15_Deque_iteratorIS1_RS1_PS1_ES7_RKS2_.exit, label %.lr.ph.i.i11.i.i, !llvm.loop !491
 
 bb.c:                                             ; preds = %._crit_edge.i.i
-  %.not4.i.i15.i.i = icmp eq ptr %1, %i.f
+  %.not4.i.i15.i.i = icmp eq ptr %.sroa.02.0.vec.extract, %i.f
   br i1 %.not4.i.i15.i.i, label %_ZNSt5dequeIN7rocksdb8WorkItemESaIS1_EE15_M_destroy_dataESt15_Deque_iteratorIS1_RS1_PS1_ES7_RKS2_.exit, label %.lr.ph.i.i16.i.i
 
 .lr.ph.i.i16.i.i:                                 ; preds = %bb.c, %.lr.ph.i.i16.i.i
-  %.05.i.i17.i.i = phi ptr [ %i.p, %.lr.ph.i.i16.i.i ], [ %1, %bb.c ] ; 2 uses
+  %.05.i.i17.i.i = phi ptr [ %i.p, %.lr.ph.i.i16.i.i ], [ %.sroa.02.0.vec.extract, %bb.c ] ; 2 uses
   tail call void @_ZN7rocksdb8WorkItemD2Ev(ptr noundef nonnull align 8 dead_on_return(392) dereferenceable(392) %.05.i.i17.i.i) #30
   %i.p = getelementptr inbounds nuw i8, ptr %.05.i.i17.i.i, i64 392 ; 2 uses
   %.not.i.i18.i.i = icmp eq ptr %i.p, %i.f
@@ -677,8 +677,10 @@ _ZNSt5dequeIN7rocksdb8WorkItemESaIS1_EE15_M_destroy_dataESt15_Deque_iteratorIS1_
   br i1 %.not.i, label %_ZNSt11_Deque_baseIN7rocksdb8WorkItemESaIS1_EED2Ev.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZNSt5dequeIN7rocksdb8WorkItemESaIS1_EE15_M_destroy_dataESt15_Deque_iteratorIS1_RS1_PS1_ES7_RKS2_.exit
-  %i.r = load ptr, ptr %i.d, align 8, !tbaa !166  ; 2 uses
-  %i.s = load ptr, ptr %i.i, align 8, !tbaa !272  ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.r = load ptr, ptr %2, align 8, !tbaa !166    ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  %i.s = load ptr, ptr %3, align 8, !tbaa !272    ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   %i.u = icmp ult ptr %i.r, %i.t
   br i1 %i.u, label %.lr.ph.i.i1, label %_ZNSt11_Deque_baseIN7rocksdb8WorkItemESaIS1_EE16_M_destroy_nodesEPPS1_S5_.exit.i

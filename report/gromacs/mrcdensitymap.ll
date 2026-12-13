@@ -136,7 +136,7 @@ bb.a:
   %2 = alloca %"class.gmx::InternalError", align 8 ; 4 uses
   %3 = alloca %"class.gmx::ExceptionInitializer", align 8 ; 7 uses
   %4 = alloca %"class.gmx::ExceptionInfo", align 8 ; 8 uses
-  %5 = alloca %"struct.gmx::MrcDensityMapHeader", align 8 ; 7 uses
+  %5 = alloca %"struct.gmx::MrcDensityMapHeader", align 8 ; 8 uses
   store i32 1, ptr %0, align 8, !tbaa !83
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 2, ptr %i.a, align 4, !tbaa !84
@@ -237,13 +237,15 @@ bb.j:                                             ; preds = %bb.i
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 1016 ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %5, i64 1016 ; 3 uses
   %i.w = load ptr, ptr %i.u, align 8, !tbaa !20   ; 3 uses
-  %i.x = getelementptr inbounds nuw i8, ptr %0, i64 1032 ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 1024
+  %i.x = getelementptr inbounds nuw i8, ptr %0, i64 1032
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !21
-  %6 = load <2 x ptr>, ptr %i.v, align 8, !tbaa !19
-  store <2 x ptr> %6, ptr %i.u, align 8, !tbaa !19
-  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 1032 ; 2 uses
-  %7 = load ptr, ptr %i.z, align 8, !tbaa !21
-  store ptr %7, ptr %i.x, align 8, !tbaa !21
+  %7 = load ptr, ptr %i.v, align 8, !tbaa !20
+  store ptr %7, ptr %i.u, align 8, !tbaa !20
+  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 1024
+  %8 = load <2 x ptr>, ptr %i.z, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %5, i64 1032
+  store <2 x ptr> %8, ptr %6, align 8
   %.not.i.i.i.i.i.i = icmp eq ptr %i.w, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.v, i8 0, i64 24, i1 false), !tbaa !19
   br i1 %.not.i.i.i.i.i.i, label %_ZN3gmx19MrcDensityMapHeaderD2Ev.exit, label %_ZN3gmx19MrcDensityMapHeaderaSEOS0_.exit
@@ -258,7 +260,7 @@ _ZN3gmx19MrcDensityMapHeaderaSEOS0_.exit:         ; preds = %bb.j
   br i1 %.not.i.i.i.i, label %_ZN3gmx19MrcDensityMapHeaderD2Ev.exit, label %bb.k
 
 bb.k:                                             ; preds = %_ZN3gmx19MrcDensityMapHeaderaSEOS0_.exit
-  %i.ad = load ptr, ptr %i.z, align 8, !tbaa !21
+  %i.ad = load ptr, ptr %9, align 8, !tbaa !21
   %i.ae = ptrtoint ptr %i.ad to i64
   %i.af = ptrtoint ptr %.pr to i64
   %i.ag = sub i64 %i.ae, %i.af

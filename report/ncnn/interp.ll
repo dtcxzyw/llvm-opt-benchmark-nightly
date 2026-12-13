@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 .noexc63:                                         ; preds = %bb.a, %bb.b
   %i.s = phi <2 x i32> [ %i.r, %bb.b ], [ %i.b, %bb.a ]
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #12
-  %i.t = tail call noalias noundef nonnull dereferenceable(144) ptr @_Znwm(i64 noundef 144) #21 ; 17 uses
+  %i.t = tail call noalias noundef nonnull dereferenceable(144) ptr @_Znwm(i64 noundef 144) #21 ; 18 uses
   store ptr %i.t, ptr %4, align 8, !tbaa !43
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 144
   %i.v = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
@@ -265,12 +265,14 @@ bb.i:                                             ; preds = %bb.h
   br label %.noexc33
 
 .noexc33:                                         ; preds = %bb.c, %bb.e, %bb.d, %bb.g, %bb.h, %bb.i
+  %6 = getelementptr inbounds nuw i8, ptr %i.t, i64 8
   %i.an = getelementptr inbounds nuw i8, ptr %i.t, i64 16
   %i.ao = getelementptr inbounds nuw i8, ptr %i.t, i64 24
   %i.ap = getelementptr inbounds nuw i8, ptr %i.t, i64 40
   %i.aq = getelementptr inbounds nuw i8, ptr %i.t, i64 56
-  %i.ar = load <2 x ptr>, ptr %1, align 8, !tbaa !59
-  store <2 x ptr> %i.ar, ptr %i.t, align 8, !tbaa !59
+  store ptr null, ptr %6, align 8, !tbaa !57
+  %i.ar = load <2 x ptr>, ptr %1, align 8
+  store <2 x ptr> %i.ar, ptr %i.t, align 8
   %i.as = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.at = load i64, ptr %i.as, align 8, !tbaa !51
   store i64 %i.at, ptr %i.an, align 8, !tbaa !51

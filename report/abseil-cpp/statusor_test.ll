@@ -205,18 +205,18 @@ bb.a:
   %5 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #28
   %i.a = tail call noalias noundef nonnull dereferenceable(12) ptr @_Znwm(i64 noundef 12) #31 ; 5 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 12
   store i32 10, ptr %i.a, align 4
   %.sroa.529.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   store i32 20, ptr %.sroa.529.0..sroa_idx, align 4
   %.sroa.630.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i32 30, ptr %.sroa.630.0..sroa_idx, align 4
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  store ptr %i.a, ptr %6, align 8, !tbaa !363, !alias.scope !3064
-  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store ptr %i.b, ptr %i.c, align 8, !tbaa !365, !alias.scope !3064
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  store ptr %i.b, ptr %i.d, align 8, !tbaa !364, !alias.scope !3064
+  %.sroa.8.16.vec.insert = insertelement <2 x ptr> poison, ptr %i.b, i64 0
+  %.sroa.8.24.vec.insert = shufflevector <2 x ptr> %.sroa.8.16.vec.insert, <2 x ptr> poison, <2 x i32> zeroinitializer
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  store ptr %i.a, ptr %i.c, align 8, !tbaa !363, !alias.scope !3064
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store <2 x ptr> %.sroa.8.24.vec.insert, ptr %i.d, align 8, !alias.scope !3064
   store i64 1, ptr %1, align 8, !tbaa !182, !alias.scope !3064
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #28
@@ -348,12 +348,13 @@ _ZN7testing15AssertionResultD2Ev.exit:            ; preds = %bb.m, %_ZNKSt14defa
   br i1 %i.ae, label %_ZN4absl12lts_202605266StatusD2Ev.exit.i21, label %bb.p
 
 _ZN4absl12lts_202605266StatusD2Ev.exit.i21:       ; preds = %_ZN7testing15AssertionResultD2Ev.exit
-  %i.af = load ptr, ptr %6, align 8, !tbaa !363   ; 3 uses
+  %i.af = load ptr, ptr %i.c, align 8, !tbaa !363 ; 3 uses
   %.not.i.i.i.i22 = icmp eq ptr %i.af, null
   br i1 %.not.i.i.i.i22, label %_ZN4absl12lts_2026052617internal_statusor12StatusOrDataISt6vectorIiSaIiEEED2Ev.exit23, label %bb.o
 
 bb.o:                                             ; preds = %_ZN4absl12lts_202605266StatusD2Ev.exit.i21
-  %i.ag = load ptr, ptr %i.d, align 8, !tbaa !364
+  %6 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %i.ag = load ptr, ptr %6, align 8, !tbaa !364
   %i.ah = ptrtoint ptr %i.ag to i64
   %i.ai = ptrtoint ptr %i.af to i64
   %i.aj = sub i64 %i.ah, %i.ai
@@ -756,13 +757,13 @@ _ZNSt12_Vector_baseIN4absl12lts_202605268StatusOrISt6vectorISt10unique_ptrIiSt14
 _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i
   %i.o = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 8 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 8
-  %2 = load <2 x ptr>, ptr %i.o, align 8, !tbaa !716, !alias.scope !3923
-  store <2 x ptr> %2, ptr %i.p, align 8, !tbaa !716, !alias.scope !3922
-  %i.q = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 24
-  %i.r = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 24
-  %3 = load ptr, ptr %i.r, align 8, !tbaa !718, !alias.scope !3923
-  store ptr %3, ptr %i.q, align 8, !tbaa !718, !alias.scope !3922
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false), !tbaa !716, !alias.scope !3923
+  %2 = load ptr, ptr %i.o, align 8, !tbaa !717, !alias.scope !3923
+  store ptr %2, ptr %i.p, align 8, !tbaa !717, !alias.scope !3922
+  %i.q = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 16
+  %i.r = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 16
+  %3 = load <2 x ptr>, ptr %i.r, align 8, !alias.scope !3923
+  store <2 x ptr> %3, ptr %i.q, align 8, !alias.scope !3922
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false), !tbaa !718, !alias.scope !3923
   br label %_ZSt19__relocate_object_aIN4absl12lts_202605268StatusOrISt6vectorISt10unique_ptrIiSt14default_deleteIiEESaIS7_EEEESA_SaISA_EEvPT_PT0_RT1_.exit.i.i.i.i
 
 _ZSt19__relocate_object_aIN4absl12lts_202605268StatusOrISt6vectorISt10unique_ptrIiSt14default_deleteIiEESaIS7_EEEESA_SaISA_EEvPT_PT0_RT1_.exit.i.i.i.i: ; preds = %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i.i.i, %.thread.i.i.i.i.i
@@ -845,9 +846,9 @@ bb.d:                                             ; preds = %bb.c
 
 _ZN4absl12lts_202605266StatusD2Ev.exit.i.i.i.i.i: ; preds = %.lr.ph.i.i.i
   %i.n = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 8 ; 2 uses
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !719  ; 3 uses
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !717  ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 16
-  %i.q = load ptr, ptr %i.p, align 8, !tbaa !720  ; 2 uses
+  %i.q = load ptr, ptr %i.p, align 8, !tbaa !719  ; 2 uses
   %.not4.i.i.i.i.i.i.i.i = icmp eq ptr %i.o, %i.q
   br i1 %.not4.i.i.i.i.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i
 
@@ -867,7 +868,7 @@ _ZSt8_DestroyISt10unique_ptrIiSt14default_deleteIiEEEvPT_.exit.i.i.i.i.i.i.i.i: 
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i, !llvm.loop !140
 
 _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i.i.i.i.i: ; preds = %_ZSt8_DestroyISt10unique_ptrIiSt14default_deleteIiEEEvPT_.exit.i.i.i.i.i.i.i.i
-  %.pr.i.i.i.i.i.i = load ptr, ptr %i.n, align 8, !tbaa !719
+  %.pr.i.i.i.i.i.i = load ptr, ptr %i.n, align 8, !tbaa !717
   br label %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i.i
 
 _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i.i: ; preds = %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i.i.i.i.i, %_ZN4absl12lts_202605266StatusD2Ev.exit.i.i.i.i.i
@@ -877,7 +878,7 @@ _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i
 
 bb.e:                                             ; preds = %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i.i
   %i.u = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 24
-  %i.v = load ptr, ptr %i.u, align 8, !tbaa !718
+  %i.v = load ptr, ptr %i.u, align 8, !tbaa !720
   %i.w = ptrtoint ptr %i.v to i64
   %i.x = ptrtoint ptr %i.t to i64
   %i.y = sub i64 %i.w, %i.x
@@ -930,9 +931,9 @@ bb.a:
 
 _ZN4absl12lts_202605266StatusD2Ev.exit.i.i.i.i:   ; preds = %.lr.ph.i.i
   %i.f = getelementptr inbounds nuw i8, ptr %.05.i.i, i64 8 ; 2 uses
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !719  ; 3 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !717  ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %.05.i.i, i64 16
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !720  ; 2 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !719  ; 2 uses
   %.not4.i.i.i.i.i.i.i = icmp eq ptr %i.g, %i.i
   br i1 %.not4.i.i.i.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i
 
@@ -952,7 +953,7 @@ _ZSt8_DestroyISt10unique_ptrIiSt14default_deleteIiEEEvPT_.exit.i.i.i.i.i.i.i: ; 
   br i1 %.not.i.i.i.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i, !llvm.loop !140
 
 _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i.i.i.i: ; preds = %_ZSt8_DestroyISt10unique_ptrIiSt14default_deleteIiEEEvPT_.exit.i.i.i.i.i.i.i
-  %.pr.i.i.i.i.i = load ptr, ptr %i.f, align 8, !tbaa !719
+  %.pr.i.i.i.i.i = load ptr, ptr %i.f, align 8, !tbaa !717
   br label %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i
 
 _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i: ; preds = %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i.i.i.i, %_ZN4absl12lts_202605266StatusD2Ev.exit.i.i.i.i
@@ -962,7 +963,7 @@ _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i
 
 bb.b:                                             ; preds = %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i
   %i.m = getelementptr inbounds nuw i8, ptr %.05.i.i, i64 24
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !718
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !720
   %i.o = ptrtoint ptr %i.n to i64
   %i.p = ptrtoint ptr %i.l to i64
   %i.q = sub i64 %i.o, %i.p
@@ -1105,9 +1106,9 @@ bb.a:
 
 _ZN4absl12lts_202605266StatusD2Ev.exit.i.i.i:     ; preds = %.lr.ph.i
   %i.c = getelementptr inbounds nuw i8, ptr %.05.i, i64 8 ; 2 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !719  ; 3 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !717  ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %.05.i, i64 16
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !720  ; 2 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !719  ; 2 uses
   %.not4.i.i.i.i.i.i = icmp eq ptr %i.d, %i.f
   br i1 %.not4.i.i.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i, label %.lr.ph.i.i.i.i.i.i
 
@@ -1127,7 +1128,7 @@ _ZSt8_DestroyISt10unique_ptrIiSt14default_deleteIiEEEvPT_.exit.i.i.i.i.i.i: ; pr
   br i1 %.not.i.i.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i.i.i, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !140
 
 _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i.i.i: ; preds = %_ZSt8_DestroyISt10unique_ptrIiSt14default_deleteIiEEEvPT_.exit.i.i.i.i.i.i
-  %.pr.i.i.i.i = load ptr, ptr %i.c, align 8, !tbaa !719
+  %.pr.i.i.i.i = load ptr, ptr %i.c, align 8, !tbaa !717
   br label %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i
 
 _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i: ; preds = %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i.i.i, %_ZN4absl12lts_202605266StatusD2Ev.exit.i.i.i
@@ -1137,7 +1138,7 @@ _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i
 
 bb.b:                                             ; preds = %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i
   %i.j = getelementptr inbounds nuw i8, ptr %.05.i, i64 24
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !718
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !720
   %i.l = ptrtoint ptr %i.k to i64
   %i.m = ptrtoint ptr %i.i to i64
   %i.n = sub i64 %i.l, %i.m
@@ -1257,13 +1258,13 @@ _ZSt27__uninitialized_default_n_aIPN4absl12lts_202605268StatusOrISt6vectorISt10u
 _ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i
   %i.ad = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 8 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 8
-  %2 = load <2 x ptr>, ptr %i.ad, align 8, !tbaa !716, !alias.scope !3929
-  store <2 x ptr> %2, ptr %i.ae, align 8, !tbaa !716, !alias.scope !3928
-  %i.af = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 24
-  %i.ag = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 24
-  %3 = load ptr, ptr %i.ag, align 8, !tbaa !718, !alias.scope !3929
-  store ptr %3, ptr %i.af, align 8, !tbaa !718, !alias.scope !3928
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ad, i8 0, i64 24, i1 false), !tbaa !716, !alias.scope !3929
+  %2 = load ptr, ptr %i.ad, align 8, !tbaa !717, !alias.scope !3929
+  store ptr %2, ptr %i.ae, align 8, !tbaa !717, !alias.scope !3928
+  %i.af = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16
+  %i.ag = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16
+  %3 = load <2 x ptr>, ptr %i.ag, align 8, !alias.scope !3929
+  store <2 x ptr> %3, ptr %i.af, align 8, !alias.scope !3928
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ad, i8 0, i64 24, i1 false), !tbaa !718, !alias.scope !3929
   br label %_ZSt19__relocate_object_aIN4absl12lts_202605268StatusOrISt6vectorISt10unique_ptrIiSt14default_deleteIiEESaIS7_EEEESA_SaISA_EEvPT_PT0_RT1_.exit.i.i.i
 
 _ZSt19__relocate_object_aIN4absl12lts_202605268StatusOrISt6vectorISt10unique_ptrIiSt14default_deleteIiEESaIS7_EEEESA_SaISA_EEvPT_PT0_RT1_.exit.i.i.i: ; preds = %_ZSt8_DestroyIPSt10unique_ptrIiSt14default_deleteIiEES3_EvT_S5_RSaIT0_E.exit.i.i.i.i.i.i, %.thread.i.i.i.i
@@ -1666,11 +1667,11 @@ begin_hunk_2_@llvm.fabs.v2f64
 !713 = !{!711, !710, i64 16}
 !714 = !{!711, !710, i64 8}
 !715 = !{!"p1 _ZTSSt10unique_ptrIiSt14default_deleteIiEE", !170, i64 0}
-!716 = !{!715, !715, i64 0}
-!717 = !{!"_ZTSNSt12_Vector_baseISt10unique_ptrIiSt14default_deleteIiEESaIS3_EE17_Vector_impl_dataE", !715, i64 0, !715, i64 8, !715, i64 16}
-!718 = !{!717, !715, i64 16}
-!719 = !{!717, !715, i64 0}
-!720 = !{!717, !715, i64 8}
+!716 = !{!"_ZTSNSt12_Vector_baseISt10unique_ptrIiSt14default_deleteIiEESaIS3_EE17_Vector_impl_dataE", !715, i64 0, !715, i64 8, !715, i64 16}
+!717 = !{!716, !715, i64 0}
+!718 = !{!715, !715, i64 0}
+!719 = !{!716, !715, i64 8}
+!720 = !{!716, !715, i64 16}
 !721 = !{!"_ZTSSt14_Rb_tree_color", !161, i64 0}
 !722 = !{!"p1 _ZTSSt18_Rb_tree_node_base", !170, i64 0}
 !723 = !{!"_ZTSSt18_Rb_tree_node_base", !721, i64 0, !722, i64 8, !722, i64 16, !722, i64 24}

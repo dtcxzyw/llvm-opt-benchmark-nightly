@@ -14,8 +14,8 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress uwtable
 define noundef range(i32 -2147483647, -2147483648) i32 @_ZN4absl12lts_2025051224synchronization_internal11FutexWaiter9WaitUntilEPSt6atomicIiEiNS1_13KernelTimeoutE(ptr noundef %0, i32 noundef %1, i64 %2) local_unnamed_addr #0 align 2 !guid !11 {
 bb.a:
-  %3 = alloca %"struct.absl::lts_20250512::synchronization_internal::FutexTimespec", align 8 ; 5 uses
-  %4 = alloca %"struct.absl::lts_20250512::synchronization_internal::FutexTimespec", align 8 ; 5 uses
+  %3 = alloca %"struct.absl::lts_20250512::synchronization_internal::FutexTimespec", align 16 ; 4 uses
+  %4 = alloca %"struct.absl::lts_20250512::synchronization_internal::FutexTimespec", align 16 ; 4 uses
   %5 = alloca %"class.absl::lts_20250512::synchronization_internal::KernelTimeout", align 8 ; 3 uses
   store i64 %2, ptr %5, align 8
   %.not = icmp eq i64 %2, -1
@@ -39,11 +39,11 @@ bb.d:                                             ; preds = %bb.a
 bb.e:                                             ; preds = %bb.d
   %i.f = call { i64, i64 } @_ZNK4absl12lts_2025051224synchronization_internal13KernelTimeout20MakeRelativeTimespecEv(ptr noundef nonnull align 8 dereferenceable(8) %5) ; 2 uses
   %i.g = extractvalue { i64, i64 } %i.f, 0
+  %.sroa.011.0.vec.insert = insertelement <2 x i64> poison, i64 %i.g, i64 0
   %6 = extractvalue { i64, i64 } %i.f, 1
+  %.sroa.011.8.vec.insert = insertelement <2 x i64> %.sroa.011.0.vec.insert, i64 %6, i64 1
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #5
-  store i64 %i.g, ptr %4, align 8, !tbaa !14
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 %6, ptr %7, align 8, !tbaa !15
+  store <2 x i64> %.sroa.011.8.vec.insert, ptr %4, align 16
   %i.h = call i64 (i64, ...) @syscall(i64 noundef 202, ptr noundef %0, i32 noundef 128, i32 noundef %1, ptr noundef nonnull %4) #5
   %.not.i = icmp eq i64 %i.h, 0
   br i1 %.not.i, label %_ZN4absl12lts_2025051224synchronization_internal9FutexImpl19WaitRelativeTimeoutEPSt6atomicIiEiPK8timespec.exit, label %bb.f
@@ -62,11 +62,11 @@ _ZN4absl12lts_2025051224synchronization_internal9FutexImpl19WaitRelativeTimeoutE
 bb.g:                                             ; preds = %bb.d
   %i.l = call { i64, i64 } @_ZNK4absl12lts_2025051224synchronization_internal13KernelTimeout15MakeAbsTimespecEv(ptr noundef nonnull align 8 dereferenceable(8) %5) ; 2 uses
   %i.m = extractvalue { i64, i64 } %i.l, 0
-  %8 = extractvalue { i64, i64 } %i.l, 1
+  %.sroa.0.0.vec.insert = insertelement <2 x i64> poison, i64 %i.m, i64 0
+  %7 = extractvalue { i64, i64 } %i.l, 1
+  %.sroa.0.8.vec.insert = insertelement <2 x i64> %.sroa.0.0.vec.insert, i64 %7, i64 1
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #5
-  store i64 %i.m, ptr %3, align 8, !tbaa !14
-  %9 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 %8, ptr %9, align 8, !tbaa !15
+  store <2 x i64> %.sroa.0.8.vec.insert, ptr %3, align 16
   %i.n = call i64 (i64, ...) @syscall(i64 noundef 202, ptr noundef %0, i32 noundef 393, i32 noundef %1, ptr noundef nonnull %3, ptr noundef null, i32 noundef -1) #5
   %.not.i8 = icmp eq i64 %i.n, 0
   br i1 %.not.i8, label %_ZN4absl12lts_2025051224synchronization_internal9FutexImpl19WaitAbsoluteTimeoutEPSt6atomicIiEiPK8timespec.exit, label %bb.h
@@ -98,7 +98,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 declare { i64, i64 } @_ZNK4absl12lts_2025051224synchronization_internal13KernelTimeout15MakeAbsTimespecEv(ptr noundef nonnull align 8 dereferenceable(8)) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress uwtable
-define noundef zeroext i1 @_ZN4absl12lts_2025051224synchronization_internal11FutexWaiter4WaitENS1_13KernelTimeoutE(ptr noundef nonnull align 4 dereferenceable(4) %0, i64 %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !17 {
+define noundef zeroext i1 @_ZN4absl12lts_2025051224synchronization_internal11FutexWaiter4WaitENS1_13KernelTimeoutE(ptr noundef nonnull align 4 dereferenceable(4) %0, i64 %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !13 {
 bb.a:
   br label %bb.b
 
@@ -137,7 +137,7 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge
   ]
 
 .backedge:                                        ; preds = %bb.d, %bb.d, %bb.d
-  br label %bb.b, !llvm.loop !16
+  br label %bb.b, !llvm.loop !12
 
 bb.e:                                             ; preds = %bb.d
   tail call void (i32, ptr, i32, ptr, ...) @_ZN4absl12lts_2025051216raw_log_internal6RawLogENS0_11LogSeverityEPKciS4_z(i32 noundef 3, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @.str, i64 85), i32 noundef 81, ptr noundef nonnull @.str.1, i32 noundef %i.f)
@@ -153,7 +153,7 @@ declare void @_ZN4absl12lts_2025051224synchronization_internal10WaiterBase15Mayb
 declare void @_ZN4absl12lts_2025051216raw_log_internal6RawLogENS0_11LogSeverityEPKciS4_z(i32 noundef, ptr noundef, i32 noundef, ptr noundef, ...) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZN4absl12lts_2025051224synchronization_internal11FutexWaiter4PostEv(ptr noundef nonnull align 4 dereferenceable(4) %0) local_unnamed_addr #0 align 2 !guid !19 {
+define void @_ZN4absl12lts_2025051224synchronization_internal11FutexWaiter4PostEv(ptr noundef nonnull align 4 dereferenceable(4) %0) local_unnamed_addr #0 align 2 !guid !15 {
 bb.a:
   %i.a = atomicrmw add ptr %0, i32 1 release, align 4
   %i.b = icmp eq i32 %i.a, 0
@@ -180,7 +180,7 @@ _ZN4absl12lts_2025051224synchronization_internal11FutexWaiter4PokeEv.exit: ; pre
 }
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZN4absl12lts_2025051224synchronization_internal11FutexWaiter4PokeEv(ptr noundef nonnull align 4 dereferenceable(4) %0) local_unnamed_addr #0 align 2 !guid !20 {
+define void @_ZN4absl12lts_2025051224synchronization_internal11FutexWaiter4PokeEv(ptr noundef nonnull align 4 dereferenceable(4) %0) local_unnamed_addr #0 align 2 !guid !16 {
 bb.a:
   %i.a = tail call i64 (i64, ...) @syscall(i64 noundef 202, ptr noundef nonnull %0, i32 noundef 129, i32 noundef 1) #5
   %i.b = icmp slt i64 %i.a, 0
@@ -233,13 +233,9 @@ attributes #6 = { nounwind willreturn memory(none) }
 !9 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !10 = !{!"branch_weights", !"expected", i32 2001, i32 2147481647}
 !11 = !{i64 6309014291240346020}
-!12 = !{!"long", !4, i64 0}
-!13 = !{!"_ZTSN4absl12lts_2025051224synchronization_internal13FutexTimespecE", !12, i64 0, !12, i64 8}
-!14 = !{!13, !12, i64 0}
-!15 = !{!13, !12, i64 8}
-!16 = distinct !{!16, !18}
-!17 = !{i64 -3007555187045601555}
-!18 = !{!"llvm.loop.mustprogress"}
-!19 = !{i64 -5649606398733211760}
-!20 = !{i64 7781947135854639496}
+!12 = distinct !{!12, !14}
+!13 = !{i64 -3007555187045601555}
+!14 = !{!"llvm.loop.mustprogress"}
+!15 = !{i64 -5649606398733211760}
+!16 = !{i64 7781947135854639496}
 end_hunk_0

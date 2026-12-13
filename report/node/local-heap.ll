@@ -204,18 +204,18 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 ; Function Attrs: mustprogress nounwind uwtable
 define hidden void @_ZN2v88internal9LocalHeap22WeakenDescriptorArraysENS0_18GlobalHandleVectorINS0_15DescriptorArrayEEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(1944) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #2 align 2 !guid !241 {
 bb.a:
-  %2 = alloca %"class.v8::internal::GlobalHandleVector", align 8 ; 5 uses
+  %2 = alloca %"class.v8::internal::GlobalHandleVector", align 8 ; 6 uses
   %i.a = load ptr, ptr %0, align 8
   %i.b = load i64, ptr %1, align 8
   store i64 %i.b, ptr %2, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %3 = load <2 x ptr>, ptr %i.d, align 8
-  store <2 x ptr> %3, ptr %i.c, align 8
-  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %4 = load ptr, ptr %i.f, align 8
-  store ptr %4, ptr %i.e, align 8
+  %3 = load ptr, ptr %i.d, align 8
+  store ptr %3, ptr %i.c, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %4 = load <2 x ptr>, ptr %i.f, align 8
+  store <2 x ptr> %4, ptr %i.e, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false)
   call void @_ZN2v88internal4Heap22WeakenDescriptorArraysENS0_18GlobalHandleVectorINS0_15DescriptorArrayEEE(ptr noundef nonnull align 8 dereferenceable(2992) %i.a, ptr noundef nonnull %2) #21
   %i.g = load ptr, ptr %i.c, align 8              ; 3 uses
@@ -223,7 +223,8 @@ bb.a:
   br i1 %.not.i.i.i.i, label %_ZN2v88internal18GlobalHandleVectorINS0_15DescriptorArrayEED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.h = load ptr, ptr %i.e, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 24
+  %i.h = load ptr, ptr %5, align 8
   %i.i = ptrtoint ptr %i.h to i64
   %i.j = ptrtoint ptr %i.g to i64
   %i.k = sub i64 %i.i, %i.j

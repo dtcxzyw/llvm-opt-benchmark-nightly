@@ -204,10 +204,10 @@ bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
 ; Function Attrs: mustprogress uwtable
 define void @_ZN8facebook4yoga4Node5resetEv(ptr noundef nonnull align 8 dereferenceable(744) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.facebook::yoga::Node", align 8 ; 10 uses
+  %1 = alloca %"class.facebook::yoga::Node", align 8 ; 11 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 696 ; 3 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !88
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 704
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 704 ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !88
   %i.e = icmp eq ptr %i.b, %i.d
   tail call void @_ZN8facebook4yoga19assertFatalWithNodeEPKNS0_4NodeEbPKc(ptr noundef nonnull %0, i1 noundef zeroext %i.e, ptr noundef nonnull @.str.6)
@@ -228,13 +228,14 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(360) %i.n, ptr noundef nonnull align 8 dereferenceable(360) %i.o, i64 360, i1 false)
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 696 ; 3 uses
   %i.q = load ptr, ptr %i.a, align 8, !tbaa !70   ; 3 uses
-  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 712 ; 2 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 712
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !71
-  %2 = load <2 x ptr>, ptr %i.p, align 8, !tbaa !88
-  store <2 x ptr> %2, ptr %i.a, align 8, !tbaa !88
-  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 712 ; 2 uses
-  %3 = load ptr, ptr %i.t, align 8, !tbaa !71
-  store ptr %3, ptr %i.r, align 8, !tbaa !71
+  %2 = load ptr, ptr %i.p, align 8, !tbaa !70
+  store ptr %2, ptr %i.a, align 8, !tbaa !70
+  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 704
+  %3 = load <2 x ptr>, ptr %i.t, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 712
+  store <2 x ptr> %3, ptr %i.c, align 8
   %.not.i.i.i.i.i.i = icmp eq ptr %i.q, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.p, i8 0, i64 24, i1 false), !tbaa !88
   br i1 %.not.i.i.i.i.i.i, label %_ZN8facebook4yoga4NodeaSEOS1_.exit.thread, label %_ZN8facebook4yoga4NodeaSEOS1_.exit
@@ -256,7 +257,7 @@ _ZN8facebook4yoga4NodeaSEOS1_.exit:               ; preds = %bb.a
   br i1 %.not.i.i.i.i, label %_ZN8facebook4yoga4NodeD2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %_ZN8facebook4yoga4NodeaSEOS1_.exit
-  %i.z = load ptr, ptr %i.t, align 8, !tbaa !71
+  %i.z = load ptr, ptr %4, align 8, !tbaa !71
   %i.aa = ptrtoint ptr %i.z to i64
   %i.ab = ptrtoint ptr %.pr to i64
   %i.ac = sub i64 %i.aa, %i.ab

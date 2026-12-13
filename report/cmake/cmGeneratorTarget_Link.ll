@@ -205,7 +205,7 @@ _ZN29cmLinkImplementationLibrariesD2Ev.exit:      ; preds = %_ZSt8_DestroyIP10cm
 define dso_local void @_ZNK17cmGeneratorTarget34ComputeLinkImplementationLibrariesERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEER28cmOptionalLinkImplementationNS_5UseToE(ptr noundef nonnull align 8 dereferenceable(3187) %0, ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(141) %2, i32 noundef %3) local_unnamed_addr #5 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
-  %4 = alloca %"class.std::vector.239", align 8   ; 8 uses
+  %4 = alloca %"class.std::vector.239", align 16  ; 8 uses
   %5 = alloca %"class.(anonymous namespace)::TransitiveLinkImpl", align 8 ; 27 uses
   %i.b = alloca i64, align 8                      ; 6 uses
   %i.c = alloca i64, align 8                      ; 6 uses
@@ -608,21 +608,25 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit214: ; preds = %bb
   %i.abo = getelementptr inbounds nuw i8, ptr %5, i64 168
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.abo, i8 0, i64 16, i1 false), !tbaa !35
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #23
-  %36 = load ptr, ptr %2, align 8, !tbaa !277     ; 4 uses
-  store ptr %36, ptr %4, align 8, !tbaa !277
-  %i.abp = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  %37 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.abq = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %38 = load <2 x ptr>, ptr %37, align 8, !tbaa !223
-  %i.abr = load ptr, ptr %37, align 8, !tbaa !278 ; 3 uses
-  store <2 x ptr> %38, ptr %i.abp, align 8, !tbaa !223
+  %36 = load <2 x ptr>, ptr %2, align 8           ; 2 uses
+  %i.abp = getelementptr inbounds nuw i8, ptr %4, i64 8
+  store <2 x ptr> %36, ptr %4, align 16
+  %i.abq = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
+  %37 = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %i.abr = load ptr, ptr %37, align 8, !tbaa !279
+  store ptr %i.abr, ptr %i.abq, align 16, !tbaa !279
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(137) %2, i8 0, i64 24, i1 false), !tbaa !223
   %i.abs = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 2 uses
-  invoke void @_ZNSt3setI10cmLinkItemSt4lessIS0_ESaIS0_EE6insertIN9__gnu_cxx17__normal_iteratorIPKS0_St6vectorIS0_S3_EEEEEvT_SD_(ptr noundef nonnull align 8 dereferenceable(48) %i.abs, ptr %36, ptr %i.abr)
+  %38 = ptrtoint <2 x ptr> %36 to <2 x i64>       ; 2 uses
+  %39 = extractelement <2 x i64> %38, i64 0       ; 2 uses
+  %40 = inttoptr i64 %39 to ptr                   ; 2 uses
+  %41 = extractelement <2 x i64> %38, i64 1       ; 2 uses
+  %42 = inttoptr i64 %41 to ptr                   ; 2 uses
+  invoke void @_ZNSt3setI10cmLinkItemSt4lessIS0_ESaIS0_EE6insertIN9__gnu_cxx17__normal_iteratorIPKS0_St6vectorIS0_S3_EEEEEvT_SD_(ptr noundef nonnull align 8 dereferenceable(48) %i.abs, ptr %40, ptr %42)
           to label %bb.gh unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexi1294
 
 bb.gh:                                            ; preds = %.thread471
-  %.not69.i.i = icmp eq ptr %36, %i.abr
+  %.not69.i.i = icmp eq i64 %39, %41
   br i1 %.not69.i.i, label %._crit_edge.i.i362, label %.lr.ph.i.i
 
 ._crit_edge.i.i362:                               ; preds = %_ZNSt6vectorI10cmLinkItemSaIS0_EE12emplace_backIJS0_EEERS0_DpOT_.exit.i.i, %bb.gh
@@ -977,7 +981,7 @@ bb.gl:                                            ; preds = %"_ZN9__gnu_cxx5__op
   br i1 %.not.i.i.i.i364, label %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP10cmLinkItemSt6vectorIS2_SaIS2_EEEEZN12_GLOBAL__N_118TransitiveLinkImpl7ComputeEvE3$_0ET_SB_SB_T0_.exit.i.i", label %.lr.ph.i.i.i.i363, !llvm.loop !619
 
 .lr.ph.i.i:                                       ; preds = %bb.gh, %_ZNSt6vectorI10cmLinkItemSaIS0_EE12emplace_backIJS0_EEERS0_DpOT_.exit.i.i
-  %.sroa.041.070.i.i = phi ptr [ %i.afu, %_ZNSt6vectorI10cmLinkItemSaIS0_EE12emplace_backIJS0_EEERS0_DpOT_.exit.i.i ], [ %36, %bb.gh ] ; 15 uses
+  %.sroa.041.070.i.i = phi ptr [ %i.afu, %_ZNSt6vectorI10cmLinkItemSaIS0_EE12emplace_backIJS0_EEERS0_DpOT_.exit.i.i ], [ %40, %bb.gh ] ; 15 uses
   %i.aed = getelementptr inbounds nuw i8, ptr %.sroa.041.070.i.i, i64 32 ; 2 uses
   %i.aee = load ptr, ptr %i.aed, align 8, !tbaa !287
   invoke fastcc void @_ZN12_GLOBAL__N_118TransitiveLinkImpl6FollowEPK17cmGeneratorTarget(ptr noundef nonnull align 8 dereferenceable(184) %5, ptr noundef %i.aee)
@@ -1080,7 +1084,7 @@ bb.gq:                                            ; preds = %bb.gm
 
 _ZNSt6vectorI10cmLinkItemSaIS0_EE12emplace_backIJS0_EEERS0_DpOT_.exit.i.i: ; preds = %bb.gq, %_ZN10cmLinkItemC2EOS_.exit.i.i.i
   %i.afu = getelementptr inbounds nuw i8, ptr %.sroa.041.070.i.i, i64 112 ; 2 uses
-  %.not.i.i = icmp eq ptr %i.afu, %i.abr
+  %.not.i.i = icmp eq ptr %i.afu, %42
   br i1 %.not.i.i, label %._crit_edge.i.i362, label %.lr.ph.i.i
 
 "_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP10cmLinkItemSt6vectorIS2_SaIS2_EEEEZN12_GLOBAL__N_118TransitiveLinkImpl7ComputeEvE3$_0ET_SB_SB_T0_.exit.i.i": ; preds = %bb.gl, %.preheader.i.i.i.i, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIP10cmLinkItemSt6vectorIS2_SaIS2_EEEENS0_5__ops10_Iter_predIZN12_GLOBAL__N_118TransitiveLinkImpl7ComputeEvE3$_0EEET_SE_SE_T0_.exit.i.i.i.i", %.noexc28.i.i, %_ZNSt8_Rb_treeI10cmLinkItemS0_St9_IdentityIS0_ESt4lessIS0_ESaIS0_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS0_EPSt18_Rb_tree_node_baseRKS0_.exit.i.i.i.i96.i.i.i.i.i.i, %bb.gk, %._crit_edge.i.i.i.i.i.i
@@ -1153,7 +1157,7 @@ bb.gu:                                            ; preds = %bb.gt
   unreachable
 
 _ZNSt6vectorI10cmLinkItemSaIS0_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS0_S2_EES7_.exit.i.i: ; preds = %_ZSt8_DestroyIP10cmLinkItemS0_EvT_S2_RSaIT0_E.exit.i.i.i.i.i, %_ZSt4moveIN9__gnu_cxx17__normal_iteratorIP10cmLinkItemSt6vectorIS2_SaIS2_EEEES7_ET0_T_S9_S8_.exit.i.i.i.i, %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP10cmLinkItemSt6vectorIS2_SaIS2_EEEEZN12_GLOBAL__N_118TransitiveLinkImpl7ComputeEvE3$_0ET_SB_SB_T0_.exit.i.i"
-  %i.agw = load ptr, ptr %4, align 8, !tbaa !277  ; 4 uses
+  %i.agw = load ptr, ptr %4, align 16, !tbaa !277 ; 4 uses
   %i.agx = load ptr, ptr %i.abp, align 8, !tbaa !278
   invoke void @_ZNSt12_Destroy_auxILb0EE9__destroyIP10cmLinkItemEEvT_S4_(ptr noundef %i.agw, ptr noundef %i.agx)
           to label %_ZSt8_DestroyIP10cmLinkItemS0_EvT_S2_RSaIT0_E.exit.i.i.i unwind label %bb.gw
@@ -1163,7 +1167,7 @@ _ZSt8_DestroyIP10cmLinkItemS0_EvT_S2_RSaIT0_E.exit.i.i.i: ; preds = %_ZNSt6vecto
   br i1 %.not.i.i.i36.i.i, label %bb.gx, label %bb.gv
 
 bb.gv:                                            ; preds = %_ZSt8_DestroyIP10cmLinkItemS0_EvT_S2_RSaIT0_E.exit.i.i.i
-  %i.agy = load ptr, ptr %i.abq, align 8, !tbaa !279
+  %i.agy = load ptr, ptr %i.abq, align 16, !tbaa !279
   %i.agz = ptrtoint ptr %i.agy to i64
   %i.aha = ptrtoint ptr %i.agw to i64
   %i.ahb = sub i64 %i.agz, %i.aha

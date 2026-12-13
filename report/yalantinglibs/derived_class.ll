@@ -204,7 +204,7 @@ define dso_local void @_Z26virtual_base_class_examplev() local_unnamed_addr #1 p
 bb.a:
   %0 = alloca %"struct.struct_pack::detail::memory_reader", align 8 ; 5 uses
   %1 = alloca %"class.struct_pack::detail::unpacker", align 8 ; 4 uses
-  %2 = alloca %"class.tl::expected", align 8      ; 12 uses
+  %2 = alloca %"class.tl::expected", align 16     ; 11 uses
   %3 = alloca %"class.tl::unexpected", align 4    ; 4 uses
   %4 = alloca %"class.std::vector", align 8       ; 13 uses
   %5 = alloca %"class.std::vector.31", align 8    ; 12 uses
@@ -297,7 +297,7 @@ bb.c:                                             ; preds = %bb.b
 _ZN11struct_pack9serializeITkNS_6detail18struct_pack_bufferESt6vectorIcSaIcEEJS2_ISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS7_EESaISA_EEEEET_DpRKT0_.exit: ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #18, !noalias !153
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %2, i8 0, i64 24, i1 false), !noalias !153
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(25) %2, i8 0, i64 24, i1 false), !noalias !153
   store i8 1, ptr %i.x, align 8, !tbaa !45, !noalias !153
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #18, !noalias !153
   %i.y = load ptr, ptr %5, align 8, !tbaa !42, !noalias !153 ; 3 uses
@@ -348,18 +348,21 @@ _ZN11struct_pack11deserializeIJSt6vectorISt10unique_ptrIN18virtual_base_class4ba
   br label %_ZN2tl6detail21expected_storage_baseISt6vectorISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS5_EESaIS8_EEN11struct_pack8err_codeELb0ELb1EED2Ev.exit
 
 bb.g:                                             ; preds = %bb.f
-  %6 = load ptr, ptr %2, align 8, !tbaa !33, !noalias !153 ; 5 uses
-  %i.an = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.ao = load ptr, ptr %i.an, align 8, !tbaa !34, !noalias !153 ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %8 = load ptr, ptr %7, align 8, !tbaa !35, !noalias !153
-  %i.ap = ptrtoint ptr %8 to i64
+  %6 = load <2 x ptr>, ptr %2, align 16, !noalias !153
+  %i.an = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %i.ao = load ptr, ptr %i.an, align 16, !tbaa !35, !noalias !153
+  %7 = ptrtoint <2 x ptr> %6 to <2 x i64>         ; 2 uses
+  %8 = extractelement <2 x i64> %7, i64 1         ; 2 uses
+  %9 = inttoptr i64 %8 to ptr
+  %10 = extractelement <2 x i64> %7, i64 0        ; 4 uses
+  %11 = inttoptr i64 %10 to ptr                   ; 2 uses
+  %i.ap = ptrtoint ptr %i.ao to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #18, !noalias !153
-  %.not4.i.i.i.i = icmp eq ptr %6, %i.ao
+  %.not4.i.i.i.i = icmp eq i64 %10, %8
   br i1 %.not4.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.i, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.g, %_ZSt8_DestroyISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i
-  %.05.i.i.i.i = phi ptr [ %i.au, %_ZSt8_DestroyISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i ], [ %6, %bb.g ] ; 2 uses
+  %.05.i.i.i.i = phi ptr [ %i.au, %_ZSt8_DestroyISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i ], [ %11, %bb.g ] ; 2 uses
   %i.aq = load ptr, ptr %.05.i.i.i.i, align 8, !tbaa !39 ; 3 uses
   %.not.i.i.i.i.i.i.i = icmp eq ptr %i.aq, null
   br i1 %.not.i.i.i.i.i.i.i, label %_ZSt8_DestroyISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i, label %_ZNKSt14default_deleteIN18virtual_base_class4baseEEclEPS1_.exit.i.i.i.i.i.i.i
@@ -373,17 +376,16 @@ _ZNKSt14default_deleteIN18virtual_base_class4baseEEclEPS1_.exit.i.i.i.i.i.i.i: ;
 
 _ZSt8_DestroyISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i: ; preds = %_ZNKSt14default_deleteIN18virtual_base_class4baseEEclEPS1_.exit.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i
   %i.au = getelementptr inbounds nuw i8, ptr %.05.i.i.i.i, i64 8 ; 2 uses
-  %.not.i.i.i.i36 = icmp eq ptr %i.au, %i.ao
+  %.not.i.i.i.i36 = icmp eq ptr %i.au, %9
   br i1 %.not.i.i.i.i36, label %_ZSt8_DestroyIPSt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !0
 
 _ZSt8_DestroyIPSt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.i: ; preds = %_ZSt8_DestroyISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i, %bb.g
-  %.not.i.i1.i.i = icmp eq ptr %6, null
+  %.not.i.i1.i.i = icmp eq i64 %10, 0
   br i1 %.not.i.i1.i.i, label %_ZN2tl6detail21expected_storage_baseISt6vectorISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS5_EESaIS8_EEN11struct_pack8err_codeELb0ELb1EED2Ev.exit, label %bb.h
 
 bb.h:                                             ; preds = %_ZSt8_DestroyIPSt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.i
-  %9 = ptrtoint ptr %6 to i64
-  %i.av = sub i64 %i.ap, %9
-  call void @_ZdlPvm(ptr noundef nonnull %6, i64 noundef %i.av) #20
+  %i.av = sub i64 %i.ap, %10
+  call void @_ZdlPvm(ptr noundef nonnull %11, i64 noundef %i.av) #20
   br label %_ZN2tl6detail21expected_storage_baseISt6vectorISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS5_EESaIS8_EEN11struct_pack8err_codeELb0ELb1EED2Ev.exit
 
 _ZN2tl6detail21expected_storage_baseISt6vectorISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS5_EESaIS8_EEN11struct_pack8err_codeELb0ELb1EED2Ev.exit: ; preds = %_ZN11struct_pack11deserializeIJSt6vectorISt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS4_EESaIS7_EEETkNS_6detail16deserialize_viewES1_IcSaIcEEEEDaRKT0_.exit, %_ZSt8_DestroyIPSt10unique_ptrIN18virtual_base_class4baseESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.i, %bb.h
@@ -674,7 +676,7 @@ define dso_local void @_Z18base_class_examplev() local_unnamed_addr #1 personali
 bb.a:
   %0 = alloca %"struct.struct_pack::detail::memory_reader", align 8 ; 5 uses
   %1 = alloca %"class.struct_pack::detail::unpacker", align 8 ; 4 uses
-  %2 = alloca %"class.tl::expected.73", align 8   ; 12 uses
+  %2 = alloca %"class.tl::expected.73", align 16  ; 11 uses
   %3 = alloca %"class.tl::unexpected", align 4    ; 4 uses
   %4 = alloca %"class.std::vector.36", align 8    ; 13 uses
   %5 = alloca %"class.std::vector.31", align 8    ; 12 uses
@@ -777,7 +779,7 @@ bb.c:                                             ; preds = %_ZN11struct_pack9se
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.z, ptr noundef nonnull align 8 dereferenceable(32) @constinit.4, i64 32, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #18, !noalias !186
   %i.aa = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %2, i8 0, i64 24, i1 false), !noalias !186
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(25) %2, i8 0, i64 24, i1 false), !noalias !186
   store i8 1, ptr %i.aa, align 8, !tbaa !70, !noalias !186
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #18, !noalias !186
   %i.ab = load ptr, ptr %5, align 8, !tbaa !42, !noalias !186 ; 3 uses
@@ -827,18 +829,21 @@ _ZN11struct_pack11deserializeIJSt6vectorISt10unique_ptrIN10base_class4baseESt14d
   br label %_ZNSt6vectorIPKcSaIS1_EED2Ev.exit
 
 bb.g:                                             ; preds = %bb.f
-  %6 = load ptr, ptr %2, align 8, !tbaa !65, !noalias !186 ; 5 uses
-  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !66, !noalias !186 ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %8 = load ptr, ptr %7, align 8, !tbaa !67, !noalias !186
-  %i.ar = ptrtoint ptr %8 to i64
+  %6 = load <2 x ptr>, ptr %2, align 16, !noalias !186
+  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %i.aq = load ptr, ptr %i.ap, align 16, !tbaa !67, !noalias !186
+  %7 = ptrtoint <2 x ptr> %6 to <2 x i64>         ; 2 uses
+  %8 = extractelement <2 x i64> %7, i64 1         ; 2 uses
+  %9 = inttoptr i64 %8 to ptr
+  %10 = extractelement <2 x i64> %7, i64 0        ; 4 uses
+  %11 = inttoptr i64 %10 to ptr                   ; 2 uses
+  %i.ar = ptrtoint ptr %i.aq to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #18, !noalias !186
-  %.not4.i.i.i.i = icmp eq ptr %6, %i.aq
+  %.not4.i.i.i.i = icmp eq i64 %10, %8
   br i1 %.not4.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.i, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.g, %_ZSt8_DestroyISt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i
-  %.05.i.i.i.i = phi ptr [ %i.aw, %_ZSt8_DestroyISt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i ], [ %6, %bb.g ] ; 2 uses
+  %.05.i.i.i.i = phi ptr [ %i.aw, %_ZSt8_DestroyISt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i ], [ %11, %bb.g ] ; 2 uses
   %i.as = load ptr, ptr %.05.i.i.i.i, align 8, !tbaa !68 ; 3 uses
   %.not.i.i.i.i.i.i.i = icmp eq ptr %i.as, null
   br i1 %.not.i.i.i.i.i.i.i, label %_ZSt8_DestroyISt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i, label %_ZNKSt14default_deleteIN10base_class4baseEEclEPS1_.exit.i.i.i.i.i.i.i
@@ -852,17 +857,16 @@ _ZNKSt14default_deleteIN10base_class4baseEEclEPS1_.exit.i.i.i.i.i.i.i: ; preds =
 
 _ZSt8_DestroyISt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i: ; preds = %_ZNKSt14default_deleteIN10base_class4baseEEclEPS1_.exit.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i
   %i.aw = getelementptr inbounds nuw i8, ptr %.05.i.i.i.i, i64 8 ; 2 uses
-  %.not.i.i.i.i44 = icmp eq ptr %i.aw, %i.aq
+  %.not.i.i.i.i44 = icmp eq ptr %i.aw, %9
   br i1 %.not.i.i.i.i44, label %_ZSt8_DestroyIPSt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !2
 
 _ZSt8_DestroyIPSt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.i: ; preds = %_ZSt8_DestroyISt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EEEvPT_.exit.i.i.i.i, %bb.g
-  %.not.i.i1.i.i = icmp eq ptr %6, null
+  %.not.i.i1.i.i = icmp eq i64 %10, 0
   br i1 %.not.i.i1.i.i, label %_ZNSt6vectorIPKcSaIS1_EED2Ev.exit, label %bb.h
 
 bb.h:                                             ; preds = %_ZSt8_DestroyIPSt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.i
-  %9 = ptrtoint ptr %6 to i64
-  %i.ax = sub i64 %i.ar, %9
-  call void @_ZdlPvm(ptr noundef nonnull %6, i64 noundef %i.ax) #20
+  %i.ax = sub i64 %i.ar, %10
+  call void @_ZdlPvm(ptr noundef nonnull %11, i64 noundef %i.ax) #20
   br label %_ZNSt6vectorIPKcSaIS1_EED2Ev.exit
 
 _ZNSt6vectorIPKcSaIS1_EED2Ev.exit:                ; preds = %_ZN11struct_pack11deserializeIJSt6vectorISt10unique_ptrIN10base_class4baseESt14default_deleteIS4_EESaIS7_EEETkNS_6detail16deserialize_viewES1_IcSaIcEEEEDaRKT0_.exit, %_ZSt8_DestroyIPSt10unique_ptrIN10base_class4baseESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.i, %bb.h

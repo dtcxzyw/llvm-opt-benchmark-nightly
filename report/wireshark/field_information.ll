@@ -102,7 +102,7 @@ declare void @_ZN7QObjectD2Ev(ptr noundef align 8 dead_on_return(16) dereference
 ; Function Attrs: mustprogress null_pointer_is_valid sspstrong uwtable
 define noundef zeroext i1 @_ZNK16FieldInformation7isValidEv(ptr nofree noundef readonly align 8 captures(none) dereferenceable_or_null(40) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %class.QString, align 8             ; 5 uses
+  %1 = alloca %class.QString, align 16            ; 5 uses
   %i.a = getelementptr i8, ptr %0, i64 24
   %i.b = load ptr, ptr %i.a, align 8              ; 2 uses
   %.not = icmp eq ptr %i.b, null
@@ -137,21 +137,22 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 _ZN7QStringC2EPKc.exit:                           ; preds = %bb.e, %.split.i.i
   %.sink5.i.i = phi i64 [ %i.h, %.split.i.i ], [ 0, %bb.e ]
   call void @_ZN7QString8fromUtf8E14QByteArrayView(ptr dead_on_unwind nonnull writable sret(%class.QString) align 8 %1, i64 %.sink5.i.i, ptr %i.g)
-  %2 = load ptr, ptr %1, align 8                  ; 3 uses
+  %2 = load <2 x ptr>, ptr %1, align 16
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.j = load i64, ptr %i.i, align 8
+  %i.j = load i64, ptr %i.i, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #14
   %i.k = icmp sgt i64 %i.j, 0                     ; 3 uses
-  %.not.i.i.i = icmp eq ptr %2, null
+  %.sroa.0.0.vec.extract = extractelement <2 x ptr> %2, i64 0 ; 3 uses
+  %.not.i.i.i = icmp eq ptr %.sroa.0.0.vec.extract, null
   br i1 %.not.i.i.i, label %_ZN7QStringD2Ev.exit, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i
 
 _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i:      ; preds = %_ZN7QStringC2EPKc.exit
-  %i.l = atomicrmw add ptr %2, i32 -1 acq_rel, align 4
+  %i.l = atomicrmw add ptr %.sroa.0.0.vec.extract, i32 -1 acq_rel, align 4
   %.not.i.i7 = icmp eq i32 %i.l, 1
   br i1 %.not.i.i7, label %bb.f, label %_ZN7QStringD2Ev.exit
 
 bb.f:                                             ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i
-  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %2, i64 noundef 2, i64 noundef 8) #14
+  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %.sroa.0.0.vec.extract, i64 noundef 2, i64 noundef 8) #14
   br label %_ZN7QStringD2Ev.exit
 
 _ZN7QStringD2Ev.exit:                             ; preds = %bb.f, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i, %_ZN7QStringC2EPKc.exit, %bb.d, %bb.b, %bb.a
@@ -554,7 +555,7 @@ define void @_ZN16FieldInformation10moduleNameEv(ptr dead_on_unwind noalias writ
 bb.a:
   %2 = alloca %class.QString, align 16            ; 7 uses
   %3 = alloca %class.QString, align 16            ; 7 uses
-  %4 = alloca %class.QString, align 8             ; 5 uses
+  %4 = alloca %class.QString, align 16            ; 5 uses
   %5 = alloca %"struct.FieldInformation::HeaderInfo", align 8 ; 9 uses
   %6 = alloca %"struct.FieldInformation::HeaderInfo", align 8 ; 10 uses
   tail call void @llvm.memset.p0.i64(ptr noundef align 8 dereferenceable(24) dereferenceable_or_null(24) %0, i8 0, i64 24, i1 false)
@@ -595,21 +596,22 @@ _ZN7QStringC2EPKc.exit.i:                         ; preds = %.split.i.i.i, %bb.e
           to label %.noexc unwind label %bb.l
 
 .noexc:                                           ; preds = %_ZN7QStringC2EPKc.exit.i
-  %7 = load ptr, ptr %4, align 8                  ; 3 uses
+  %7 = load <2 x ptr>, ptr %4, align 16
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.j = load i64, ptr %i.i, align 8
+  %i.j = load i64, ptr %i.i, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
   %i.k = icmp sgt i64 %i.j, 0                     ; 2 uses
-  %.not.i.i.i.i = icmp eq ptr %7, null
+  %.sroa.0.0.vec.extract.i = extractelement <2 x ptr> %7, i64 0 ; 3 uses
+  %.not.i.i.i.i = icmp eq ptr %.sroa.0.0.vec.extract.i, null
   br i1 %.not.i.i.i.i, label %_ZNK16FieldInformation7isValidEv.exit, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i.i
 
 _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i.i:    ; preds = %.noexc
-  %i.l = atomicrmw add ptr %7, i32 -1 acq_rel, align 4
+  %i.l = atomicrmw add ptr %.sroa.0.0.vec.extract.i, i32 -1 acq_rel, align 4
   %.not.i.i7.i = icmp eq i32 %i.l, 1
   br i1 %.not.i.i7.i, label %.split, label %_ZNK16FieldInformation7isValidEv.exit
 
 .split:                                           ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i.i
-  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %7, i64 noundef 2, i64 noundef 8) #14
+  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %.sroa.0.0.vec.extract.i, i64 noundef 2, i64 noundef 8) #14
   br i1 %i.k, label %_ZNK16FieldInformation7isValidEv.exit.thread40, label %_ZNK16FieldInformation7isValidEv.exit.thread
 
 _ZNK16FieldInformation7isValidEv.exit:            ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i.i, %.noexc

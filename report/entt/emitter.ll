@@ -204,7 +204,7 @@ declare ptr @llvm.invariant.start.p0(i64 immarg, ptr captures(none)) #1
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN17Emitter_Move_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"struct.test::emitter", align 8    ; 20 uses
+  %1 = alloca %"struct.test::emitter", align 8    ; 19 uses
   %2 = alloca %"class.std::function", align 8     ; 8 uses
   %3 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %4 = alloca %"class.testing::Message", align 8  ; 7 uses
@@ -453,16 +453,16 @@ _ZN7testing7MessageD2Ev.exit109:                  ; preds = %_ZNKSt14default_del
 bb.u:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #24
-  %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !75 ; 2 uses
-  %i.bi = load ptr, ptr %i.b, align 8, !tbaa !49  ; 3 uses
+  %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
+  %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !75
+  %i.bi = load ptr, ptr %i.b, align 8, !tbaa !49  ; 4 uses
   %i.bj = ptrtoint ptr %i.bh to i64
-  %i.bk = ptrtoint ptr %i.bi to i64
+  %i.bk = ptrtoint ptr %i.bi to i64               ; 2 uses
   %i.bl = sub i64 %i.bj, %i.bk
   %i.bm = lshr exact i64 %i.bl, 3
   %i.bn = add nuw nsw i64 %i.bm, 2147483647
   %i.bo = and i64 %i.bn, 2043183307
-  %i.bp = getelementptr inbounds nuw [8 x i8], ptr %i.bi, i64 %i.bo ; 2 uses
+  %i.bp = getelementptr inbounds nuw [8 x i8], ptr %i.bi, i64 %i.bo
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.w, %bb.u
@@ -629,11 +629,9 @@ bb.aj:                                            ; preds = %_ZNK4entt9dense_map
   %i.de = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 3 uses
   store ptr %i.bi, ptr %i.de, align 8, !tbaa !49
   %i.df = getelementptr inbounds nuw i8, ptr %11, i64 16
-  store ptr %i.bh, ptr %i.df, align 8, !tbaa !75
-  %28 = getelementptr inbounds nuw i8, ptr %11, i64 24 ; 2 uses
-  %i.dg = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %29 = load ptr, ptr %i.dg, align 8, !tbaa !50
-  store ptr %29, ptr %28, align 8, !tbaa !50
+  %28 = load <2 x ptr>, ptr %i.bg, align 8        ; 2 uses
+  %i.dg = getelementptr inbounds nuw i8, ptr %11, i64 24
+  store <2 x ptr> %28, ptr %i.df, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.b, i8 0, i64 24, i1 false), !tbaa !79
   %i.dh = getelementptr inbounds nuw i8, ptr %11, i64 32 ; 4 uses
   store ptr %i.s, ptr %i.dh, align 8, !tbaa !80
@@ -648,11 +646,18 @@ bb.aj:                                            ; preds = %_ZNK4entt9dense_map
   %i.dn = load float, ptr %i.c, align 8, !tbaa !48
   store float %i.dn, ptr %i.dm, align 8, !tbaa !48
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN4test7emitterE, i64 16), ptr %11, align 8, !tbaa !19
+  %29 = extractelement <2 x ptr> %28, i64 0
+  %30 = ptrtoint ptr %29 to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #24
+  %31 = sub i64 %30, %i.bk
+  %32 = lshr exact i64 %31, 3
+  %33 = add nuw nsw i64 %32, 2147483647
+  %34 = and i64 %33, 2043183307
+  %35 = getelementptr inbounds nuw [8 x i8], ptr %i.bi, i64 %34
   br label %bb.ak
 
 bb.ak:                                            ; preds = %bb.al, %bb.aj
-  %.07.in.i.i.i.i159 = phi ptr [ %i.bp, %bb.aj ], [ %i.do, %bb.al ]
+  %.07.in.i.i.i.i159 = phi ptr [ %35, %bb.aj ], [ %i.do, %bb.al ]
   %.07.i.i.i.i160 = load i64, ptr %.07.in.i.i.i.i159, align 8, !tbaa !76 ; 2 uses
   %.not.i.i.i.i161 = icmp eq i64 %.07.i.i.i.i160, -1
   br i1 %.not.i.i.i.i161, label %bb.am, label %bb.al
@@ -1055,7 +1060,7 @@ _ZN4entt8internal23compressed_pair_elementISt6vectorINS0_14dense_map_nodeIjSt8fu
   br i1 %.not.i.i.i.i1.i.i.i, label %_ZN4entt7emitterIN4test7emitterESaIvEED2Ev.exit, label %bb.cq
 
 bb.cq:                                            ; preds = %_ZN4entt8internal23compressed_pair_elementISt6vectorINS0_14dense_map_nodeIjSt8functionIFvPvEEEESaIS8_EELm0EED2Ev.exit.i.i.i
-  %i.kd = load ptr, ptr %28, align 8, !tbaa !50
+  %i.kd = load ptr, ptr %i.dg, align 8, !tbaa !50
   %i.ke = ptrtoint ptr %i.kd to i64
   %i.kf = ptrtoint ptr %i.kc to i64
   %i.kg = sub i64 %i.ke, %i.kf

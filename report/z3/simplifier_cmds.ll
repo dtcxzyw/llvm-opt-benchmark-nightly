@@ -202,7 +202,7 @@ bb.a:
   %13 = alloca %"class.std::allocator", align 1   ; 4 uses
   %14 = alloca %"class.std::vector.104", align 8  ; 14 uses
   %15 = alloca %"class.std::function", align 8    ; 12 uses
-  %16 = alloca %class.anon, align 8               ; 7 uses
+  %16 = alloca %class.anon, align 16              ; 8 uses
   %17 = alloca %class.symbol, align 8             ; 4 uses
   %18 = alloca %class.symbol, align 8             ; 4 uses
   %19 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
@@ -602,13 +602,13 @@ _ZNSt15__new_allocatorISt8functionIFP25dependent_expr_simplifierR11ast_managerRK
 .noexc77:                                         ; preds = %_ZNSt15__new_allocatorISt8functionIFP25dependent_expr_simplifierR11ast_managerRK10params_refR20dependent_expr_stateEEE8allocateEmPKv.exit.i.i.i.i..noexc77_crit_edge, %._crit_edge
   %i.di = phi ptr [ %.pre127, %._crit_edge ], [ %.pre130, %_ZNSt15__new_allocatorISt8functionIFP25dependent_expr_simplifierR11ast_managerRK10params_refR20dependent_expr_stateEEE8allocateEmPKv.exit.i.i.i.i..noexc77_crit_edge ]
   %i.dj = phi ptr [ %.pre128, %._crit_edge ], [ %.pre129, %_ZNSt15__new_allocatorISt8functionIFP25dependent_expr_simplifierR11ast_managerRK10params_refR20dependent_expr_stateEEE8allocateEmPKv.exit.i.i.i.i..noexc77_crit_edge ]
-  %i.dk = phi ptr [ null, %._crit_edge ], [ %i.dh, %_ZNSt15__new_allocatorISt8functionIFP25dependent_expr_simplifierR11ast_managerRK10params_refR20dependent_expr_stateEEE8allocateEmPKv.exit.i.i.i.i..noexc77_crit_edge ] ; 6 uses
-  store ptr %i.dk, ptr %16, align 8, !tbaa !32, !noalias !171
+  %i.dk = phi ptr [ null, %._crit_edge ], [ %i.dh, %_ZNSt15__new_allocatorISt8functionIFP25dependent_expr_simplifierR11ast_managerRK10params_refR20dependent_expr_stateEEE8allocateEmPKv.exit.i.i.i.i..noexc77_crit_edge ] ; 5 uses
+  store ptr %i.dk, ptr %16, align 16, !tbaa !32, !noalias !171
   %i.dl = getelementptr inbounds nuw i8, ptr %i.dk, i64 %i.df ; 2 uses
   %i.dm = getelementptr inbounds nuw i8, ptr %16, i64 16
-  store ptr %i.dl, ptr %i.dm, align 8, !tbaa !35, !noalias !171
+  store ptr %i.dl, ptr %i.dm, align 16, !tbaa !35, !noalias !171
   %i.dn = invoke noundef ptr @_ZSt16__do_uninit_copyIN9__gnu_cxx17__normal_iteratorIPKSt8functionIFP25dependent_expr_simplifierR11ast_managerRK10params_refR20dependent_expr_stateEESt6vectorISD_SaISD_EEEEPSD_ET0_T_SM_SL_(ptr %i.dj, ptr %i.di, ptr noundef %i.dk)
-          to label %bb.ax unwind label %bb.aj, !noalias !171 ; 2 uses
+          to label %bb.ax unwind label %bb.aj, !noalias !171
 
 bb.aj:                                            ; preds = %.noexc77
   %i.do = landingpad { ptr, i32 }
@@ -718,7 +718,7 @@ bb.ax:                                            ; preds = %.noexc77
   %i.ek = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, i8 0, i64 32, i1 false)
   %i.el = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #26
-          to label %"_ZZL11mk_and_thenR11cmd_contextP5sexprEN3$_0D2Ev.exit" unwind label %bb.ay ; 4 uses
+          to label %"_ZZL11mk_and_thenR11cmd_contextP5sexprEN3$_0D2Ev.exit" unwind label %bb.ay ; 3 uses
 
 bb.ay:                                            ; preds = %bb.ax
   %i.em = landingpad { ptr, i32 }
@@ -740,9 +740,8 @@ bb.ba:                                            ; preds = %bb.az
 
 "_ZZL11mk_and_thenR11cmd_contextP5sexprEN3$_0D2Ev.exit": ; preds = %bb.ax
   %i.er = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %i.dk, ptr %i.el, align 8, !tbaa !32
-  %26 = getelementptr inbounds nuw i8, ptr %i.el, i64 8
-  store ptr %i.dn, ptr %26, align 8, !tbaa !33
+  %26 = load <2 x ptr>, ptr %16, align 16
+  store <2 x ptr> %26, ptr %i.el, align 8
   %i.es = getelementptr inbounds nuw i8, ptr %i.el, i64 16
   store ptr %i.dl, ptr %i.es, align 8, !tbaa !35
   store ptr %i.el, ptr %0, align 8, !tbaa !17
