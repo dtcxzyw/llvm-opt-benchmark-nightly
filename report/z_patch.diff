@@ -1,0 +1,21 @@
+diff --git a/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp b/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
+index b2ba341c03323..8c7a22560cf9d 100644
+--- a/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
+@@ -4497,6 +4497,16 @@ Instruction *InstCombinerImpl::visitSwitchInst(SwitchInst &SI) {
+       // Prevent creation of large case values by excluding extremes.
+       return [](const APInt &Case, const APInt &C) { return Case ^ C; };
+ 
++    if (match(Cond, m_Intrinsic<Intrinsic::usub_sat>(m_Value(Op0),
++                                                     m_APInt(CondOpC))) &&
++        all_of(SI.cases(), [&](const auto &Case) {
++          const APInt &CaseVal = Case.getCaseValue()->getValue();
++          return CaseVal.ule(~*CondOpC) &&
++                 (!CaseVal.isZero() ||
++                  Case.getCaseSuccessor() == SI.getDefaultDest());
++        }))
++      return [](const APInt &Case, const APInt &C) { return Case + C; };
++
+     return nullptr;
+   };
+ 
