@@ -205,7 +205,6 @@ _ZNSt13_Bvector_baseISaIbEED2Ev.exit.i.i:         ; preds = %bb.t
 
 .lr.ph362:                                        ; preds = %bb.t
   %i.iz = lshr i64 %i.iu, 6                       ; 2 uses
-  %10 = getelementptr inbounds nuw [8 x i8], ptr %i.ix, i64 %i.iz
   %.idx.i.i = shl nuw nsw i64 %i.iz, 3
   call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.ix, i8 0, i64 %.idx.i.i, i1 false)
   %i.ja = load ptr, ptr %i.ax, align 8, !tbaa !22
@@ -321,11 +320,15 @@ bb.z:                                             ; preds = %bb.x, %bb.y
   store double %i.ly, ptr %i.lu, align 8, !tbaa !39
   %i.lz = add nuw i64 %.091361, 1                 ; 2 uses
   %exitcond382.not = icmp eq i64 %i.lz, %i.be
-  br i1 %exitcond382.not, label %._crit_edge, label %bb.u, !llvm.loop !79
+  br i1 %exitcond382.not, label %._crit_edge.loopexit, label %bb.u, !llvm.loop !79
 
-._crit_edge:                                      ; preds = %bb.z, %_ZNSt6vectorIbSaIbEEC2EmRKS0_.exit.thread
-  %.sroa.0197.0417 = phi ptr [ null, %_ZNSt6vectorIbSaIbEEC2EmRKS0_.exit.thread ], [ %i.ix, %bb.z ] ; 5 uses
-  %.sroa.18205.0416 = phi ptr [ null, %_ZNSt6vectorIbSaIbEEC2EmRKS0_.exit.thread ], [ %10, %bb.z ] ; 4 uses
+._crit_edge.loopexit:                             ; preds = %bb.z
+  %10 = getelementptr inbounds nuw [8 x i8], ptr %i.ix, i64 %i.iz
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %_ZNSt6vectorIbSaIbEEC2EmRKS0_.exit.thread
+  %.sroa.0197.0417 = phi ptr [ null, %_ZNSt6vectorIbSaIbEEC2EmRKS0_.exit.thread ], [ %i.ix, %._crit_edge.loopexit ] ; 5 uses
+  %.sroa.18205.0416 = phi ptr [ null, %_ZNSt6vectorIbSaIbEEC2EmRKS0_.exit.thread ], [ %10, %._crit_edge.loopexit ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #21
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %9, i8 0, i64 16, i1 false), !tbaa !41
   invoke void @_ZN3igl11sort_anglesIN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEENS2_IiLin1ELi1ELi0ELin1ELi1EEEEEvRKNS1_10MatrixBaseIT_EERNS1_15PlainObjectBaseIT0_EE(ptr noundef nonnull align 1 dereferenceable(1) %8, ptr noundef nonnull align 8 dereferenceable(16) %9)
@@ -705,8 +708,8 @@ bb.k:                                             ; preds = %_ZNSt6vectorIbSaIbE
 
 _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc92
   %.idx.i.i.i.i.i.i.i = shl nuw nsw i64 %i.cd, 2  ; 2 uses
-  call void @llvm.memset.p0.i64(ptr align 4 %i.cc, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !36
   %8 = getelementptr inbounds nuw i8, ptr %i.cc, i64 %.idx.i.i.i.i.i.i.i
+  call void @llvm.memset.p0.i64(ptr align 4 %i.cc, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !36
   br label %.lr.ph
 
 bb.l:                                             ; preds = %bb.i
@@ -1109,8 +1112,8 @@ bb.k:                                             ; preds = %_ZNSt6vectorIbSaIbE
 
 _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc92
   %.idx.i.i.i.i.i.i.i = shl nuw nsw i64 %i.cd, 2  ; 2 uses
-  call void @llvm.memset.p0.i64(ptr align 4 %i.cc, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !36
   %8 = getelementptr inbounds nuw i8, ptr %i.cc, i64 %.idx.i.i.i.i.i.i.i
+  call void @llvm.memset.p0.i64(ptr align 4 %i.cc, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !36
   br label %.lr.ph
 
 bb.l:                                             ; preds = %bb.i
@@ -1513,8 +1516,8 @@ bb.k:                                             ; preds = %_ZNSt6vectorIbSaIbE
 
 _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc92
   %.idx.i.i.i.i.i.i.i = shl nuw nsw i64 %i.cd, 2  ; 2 uses
-  call void @llvm.memset.p0.i64(ptr align 4 %i.cc, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !36
   %8 = getelementptr inbounds nuw i8, ptr %i.cc, i64 %.idx.i.i.i.i.i.i.i
+  call void @llvm.memset.p0.i64(ptr align 4 %i.cc, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !36
   br label %.lr.ph
 
 bb.l:                                             ; preds = %bb.i
@@ -1917,8 +1920,8 @@ bb.k:                                             ; preds = %_ZNSt6vectorIbSaIbE
 
 _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc92
   %.idx.i.i.i.i.i.i.i = shl nuw nsw i64 %i.cd, 2  ; 2 uses
-  call void @llvm.memset.p0.i64(ptr align 4 %i.cc, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !36
   %8 = getelementptr inbounds nuw i8, ptr %i.cc, i64 %.idx.i.i.i.i.i.i.i
+  call void @llvm.memset.p0.i64(ptr align 4 %i.cc, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !36
   br label %.lr.ph
 
 bb.l:                                             ; preds = %bb.i
@@ -2321,8 +2324,8 @@ bb.k:                                             ; preds = %_ZNSt6vectorIbSaIbE
 
 _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc92
   %.idx.i.i.i.i.i.i.i = shl nuw nsw i64 %i.cd, 2  ; 2 uses
-  call void @llvm.memset.p0.i64(ptr align 4 %i.cc, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !36
   %8 = getelementptr inbounds nuw i8, ptr %i.cc, i64 %.idx.i.i.i.i.i.i.i
+  call void @llvm.memset.p0.i64(ptr align 4 %i.cc, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !36
   br label %.lr.ph
 
 bb.l:                                             ; preds = %bb.i
@@ -2725,8 +2728,8 @@ bb.c:                                             ; preds = %bb.b
 
 _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i: ; preds = %bb.c
   %.idx.i.i.i.i.i = shl nuw nsw i64 %i.q, 2       ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 4 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !36
   %2 = getelementptr inbounds nuw i8, ptr %i.p, i64 %.idx.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 4 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !36
   br label %_ZSt27__uninitialized_default_n_aIPimiET_S1_T0_RSaIT1_E.exit
 
 _ZSt27__uninitialized_default_n_aIPimiET_S1_T0_RSaIT1_E.exit: ; preds = %bb.c, %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i
@@ -3129,8 +3132,8 @@ bb.c:                                             ; preds = %bb.b
 
 _ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i: ; preds = %bb.c
   %.idx.i.i.i.i.i = shl nuw nsw i64 %i.q, 3       ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !47
   %2 = getelementptr inbounds nuw i8, ptr %i.p, i64 %.idx.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !47
   br label %_ZSt27__uninitialized_default_n_aIPlmlET_S1_T0_RSaIT1_E.exit
 
 _ZSt27__uninitialized_default_n_aIPlmlET_S1_T0_RSaIT1_E.exit: ; preds = %bb.c, %_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i

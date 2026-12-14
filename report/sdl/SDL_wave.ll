@@ -205,7 +205,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.preheader
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.ag, -8                      ; 2 uses
-  %3 = and i64 %i.ag, 7
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -242,6 +241,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.bt, label %middle.block, label %vector.body, !llvm.loop !12
 
 middle.block:                                     ; preds = %vector.body
+  %3 = and i64 %i.ag, 7
   %cmp.n = icmp eq i64 %i.ag, %n.vec
   br i1 %cmp.n, label %.loopexit, label %.lr.ph.preheader140
 
@@ -268,7 +268,6 @@ vector.memcheck124:                               ; preds = %.lr.ph104.preheader
 
 vector.ph128:                                     ; preds = %vector.memcheck124
   %n.vec129 = and i64 %i.ag, -8                   ; 2 uses
-  %4 = and i64 %i.ag, 7
   br label %vector.body130
 
 vector.body130:                                   ; preds = %vector.body130, %vector.ph128
@@ -308,6 +307,7 @@ vector.body130:                                   ; preds = %vector.body130, %ve
   br i1 %i.cy, label %middle.block136, label %vector.body130, !llvm.loop !16
 
 middle.block136:                                  ; preds = %vector.body130
+  %4 = and i64 %i.ag, 7
   %cmp.n137 = icmp eq i64 %i.ag, %n.vec129
   br i1 %cmp.n137, label %.loopexit, label %.lr.ph104.preheader139
 
@@ -710,7 +710,6 @@ bb.m:                                             ; preds = %bb.k
   br i1 %min.iters.check, label %.lr.ph.i.preheader146, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
-  %3 = add i64 %.sroa.68.0111, %n.vec
   %i.at = getelementptr [2 x i8], ptr %i.ad, i64 %.sroa.68.0111
   br label %vector.body
 
@@ -744,11 +743,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x i8> %i.bo, ptr %i.bp, align 1
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.bq = icmp eq i64 %index.next, %n.vec
-  br i1 %i.bq, label %.lr.ph.i.preheader146, label %vector.body, !llvm.loop !27
+  br i1 %i.bq, label %.lr.ph.i.preheader146.loopexit, label %vector.body, !llvm.loop !27
 
-.lr.ph.i.preheader146:                            ; preds = %vector.body, %.lr.ph.i.preheader
-  %.sroa.68.2.ph = phi i64 [ %.sroa.68.0111, %.lr.ph.i.preheader ], [ %3, %vector.body ]
-  %indvars.iv.i.ph = phi i64 [ 0, %.lr.ph.i.preheader ], [ %n.vec, %vector.body ]
+.lr.ph.i.preheader146.loopexit:                   ; preds = %vector.body
+  %3 = add i64 %.sroa.68.0111, %n.vec
+  br label %.lr.ph.i.preheader146
+
+.lr.ph.i.preheader146:                            ; preds = %.lr.ph.i.preheader146.loopexit, %.lr.ph.i.preheader
+  %.sroa.68.2.ph = phi i64 [ %.sroa.68.0111, %.lr.ph.i.preheader ], [ %3, %.lr.ph.i.preheader146.loopexit ]
+  %indvars.iv.i.ph = phi i64 [ 0, %.lr.ph.i.preheader ], [ %n.vec, %.lr.ph.i.preheader146.loopexit ]
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader146, %.lr.ph.i

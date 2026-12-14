@@ -205,15 +205,15 @@ bb.p:                                             ; preds = %bb.o, %bb.n
   br label %.loopexit.split-lp
 
 _ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit.loopexit: ; preds = %bb.m
-  %21 = add nsw i32 %.0313666, 1
-  %22 = trunc nsw i64 %indvars.iv.next to i32
+  %21 = trunc nsw i64 %indvars.iv.next to i32
+  %22 = add nsw i32 %.0313666, 1
   %.pre876 = load i32, ptr %i.g, align 4, !tbaa !47
   br label %_ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit
 
 _ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit:          ; preds = %_ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit.loopexit, %bb.k
   %i.dx = phi i32 [ %i.df, %bb.k ], [ %.pre876, %_ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit.loopexit ] ; 2 uses
-  %.1314 = phi i32 [ %.0313666, %bb.k ], [ %21, %_ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit.loopexit ] ; 8 uses
-  %.2310 = phi i32 [ %.0308667, %bb.k ], [ %22, %_ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit.loopexit ]
+  %.1314 = phi i32 [ %.0313666, %bb.k ], [ %22, %_ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit.loopexit ] ; 8 uses
+  %.2310 = phi i32 [ %.0308667, %bb.k ], [ %21, %_ZL13gmx_snew_implIiEvPKcS1_iRPT_m.exit.loopexit ]
   %indvars.iv.next749 = add nuw nsw i64 %indvars.iv748, 1 ; 3 uses
   %i.dy = sext i32 %i.dx to i64
   %i.dz = icmp slt i64 %indvars.iv.next749, %i.dy
@@ -616,7 +616,6 @@ vector.ph1139:                                    ; preds = %.preheader637
   %i.acr = icmp eq i64 %i.acq, 0
   %i.acs = select i1 %i.acr, i64 4, i64 %i.acq
   %n.vec1140 = sub i64 %i.acp, %i.acs             ; 2 uses
-  %23 = shl i64 %n.vec1140, 1
   %broadcast.splatinsert1141 = insertelement <4 x float> poison, float %i.ace, i64 0
   %broadcast.splat1142 = shufflevector <4 x float> %broadcast.splatinsert1141, <4 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splatinsert1143 = insertelement <4 x float> poison, float %i.acg, i64 0
@@ -653,10 +652,14 @@ vector.body1147:                                  ; preds = %vector.body1147, %v
   %index.next1156 = add nuw i64 %index1148, 4     ; 2 uses
   %vec.ind.next = add nuw nsw <4 x i64> %vec.ind, splat (i64 8)
   %i.adc = icmp eq i64 %index.next1156, %n.vec1140
-  br i1 %i.adc, label %scalar.ph1137.preheader, label %vector.body1147, !llvm.loop !37
+  br i1 %i.adc, label %scalar.ph1137.preheader.loopexit, label %vector.body1147, !llvm.loop !37
 
-scalar.ph1137.preheader:                          ; preds = %vector.body1147, %.preheader637
-  %indvars.iv801.ph = phi i64 [ 0, %.preheader637 ], [ %23, %vector.body1147 ]
+scalar.ph1137.preheader.loopexit:                 ; preds = %vector.body1147
+  %23 = shl i64 %n.vec1140, 1
+  br label %scalar.ph1137.preheader
+
+scalar.ph1137.preheader:                          ; preds = %scalar.ph1137.preheader.loopexit, %.preheader637
+  %indvars.iv801.ph = phi i64 [ 0, %.preheader637 ], [ %23, %scalar.ph1137.preheader.loopexit ]
   br label %scalar.ph1137
 
 scalar.ph1137:                                    ; preds = %scalar.ph1137.preheader, %scalar.ph1137

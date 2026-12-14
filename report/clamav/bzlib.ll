@@ -205,10 +205,6 @@ vector.ph:                                        ; preds = %.lr.ph.i35.preheade
   %i.ho = icmp eq i64 %i.hn, 0
   %i.hp = select i1 %i.ho, i64 32, i64 %i.hn
   %n.vec = sub nsw i64 %i.hm, %i.hp               ; 3 uses
-  %1 = trunc i64 %n.vec to i32                    ; 2 uses
-  %2 = sub i32 %.0107.i.fr, %1
-  %3 = getelementptr i8, ptr %.0108.i, i64 %n.vec
-  %4 = sub i32 %.0125.i, %1
   %broadcast.splatinsert = insertelement <16 x i8> poison, i8 %.0128.i, i64 0
   %broadcast.splat = shufflevector <16 x i8> %broadcast.splatinsert, <16 x i8> poison, <16 x i32> zeroinitializer ; 2 uses
   br label %vector.body
@@ -221,12 +217,19 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <16 x i8> %broadcast.splat, ptr %i.hq, align 1, !tbaa !53
   %index.next = add nuw i64 %index, 32            ; 2 uses
   %i.hr = icmp eq i64 %index.next, %n.vec
-  br i1 %i.hr, label %.lr.ph.i35.preheader711, label %vector.body, !llvm.loop !34
+  br i1 %i.hr, label %.lr.ph.i35.preheader711.loopexit, label %vector.body, !llvm.loop !34
 
-.lr.ph.i35.preheader711:                          ; preds = %vector.body, %.lr.ph.i35.preheader
-  %.1172.i.ph = phi i32 [ %.0107.i.fr, %.lr.ph.i35.preheader ], [ %2, %vector.body ]
-  %.1109171.i.ph = phi ptr [ %.0108.i, %.lr.ph.i35.preheader ], [ %3, %vector.body ]
-  %.1126170.i.ph = phi i32 [ %.0125.i, %.lr.ph.i35.preheader ], [ %4, %vector.body ]
+.lr.ph.i35.preheader711.loopexit:                 ; preds = %vector.body
+  %1 = trunc i64 %n.vec to i32                    ; 2 uses
+  %2 = sub i32 %.0107.i.fr, %1
+  %3 = getelementptr i8, ptr %.0108.i, i64 %n.vec
+  %4 = sub i32 %.0125.i, %1
+  br label %.lr.ph.i35.preheader711
+
+.lr.ph.i35.preheader711:                          ; preds = %.lr.ph.i35.preheader711.loopexit, %.lr.ph.i35.preheader
+  %.1172.i.ph = phi i32 [ %.0107.i.fr, %.lr.ph.i35.preheader ], [ %2, %.lr.ph.i35.preheader711.loopexit ]
+  %.1109171.i.ph = phi ptr [ %.0108.i, %.lr.ph.i35.preheader ], [ %3, %.lr.ph.i35.preheader711.loopexit ]
+  %.1126170.i.ph = phi i32 [ %.0125.i, %.lr.ph.i35.preheader ], [ %4, %.lr.ph.i35.preheader711.loopexit ]
   br label %.lr.ph.i35
 
 .lr.ph.i35:                                       ; preds = %.lr.ph.i35.preheader711, %bb.u
@@ -629,7 +632,6 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check515, label %vec.epilog.ph, label %vector.ph516
 
 vector.ph516:                                     ; preds = %vector.main.loop.iter.check
-  %5 = and i64 %wide.trip.count.i, 24
   %n.vec517 = and i64 %wide.trip.count.i, 2147483616 ; 4 uses
   br label %vector.body518
 
@@ -647,6 +649,7 @@ vector.body518:                                   ; preds = %vector.ph516, %vect
   br i1 %i.ahx, label %middle.block521, label %vector.body518, !llvm.loop !37
 
 middle.block521:                                  ; preds = %vector.body518
+  %5 = and i64 %wide.trip.count.i, 24
   %cmp.n = icmp eq i64 %n.vec517, %wide.trip.count.i
   br i1 %cmp.n, label %.preheader1419.i, label %vec.epilog.iter.check
 
@@ -1049,7 +1052,6 @@ begin_hunk_2_@nsis_BZ2_bzDecompress:bb.a
 
 vector.ph533:                                     ; preds = %.lr.ph85.preheader.i.i
   %n.vec534 = and i64 %i.axe, -8                  ; 3 uses
-  %6 = add nsw i64 %n.vec534, %i.axd
   br label %vector.body535
 
 vector.body535:                                   ; preds = %vector.body535, %vector.ph533
@@ -1077,6 +1079,7 @@ vector.body535:                                   ; preds = %vector.body535, %ve
   br i1 %i.axr, label %middle.block541, label %vector.body535, !llvm.loop !43
 
 middle.block541:                                  ; preds = %vector.body535
+  %6 = add nsw i64 %n.vec534, %i.axd
   %cmp.n542 = icmp eq i64 %i.axe, %n.vec534
   br i1 %cmp.n542, label %CreateDecodeTables.exit.i, label %.lr.ph85.i.i.preheader
 
@@ -1479,9 +1482,7 @@ vector.main.loop.iter.check563:                   ; preds = %vector.memcheck
   br i1 %min.iters.check564, label %vec.epilog.ph578, label %vector.ph565
 
 vector.ph565:                                     ; preds = %vector.main.loop.iter.check563
-  %7 = and i64 %i.bjc, 28
   %n.vec566 = and i64 %i.bjc, 8589934560          ; 4 uses
-  %8 = sub nsw i64 %i.biz, %n.vec566
   br label %vector.body567
 
 vector.body567:                                   ; preds = %vector.ph565, %vector.body567
@@ -1507,6 +1508,8 @@ vector.body567:                                   ; preds = %vector.ph565, %vect
   br i1 %i.bka, label %middle.block572, label %vector.body567, !llvm.loop !46
 
 middle.block572:                                  ; preds = %vector.body567
+  %7 = and i64 %i.bjc, 28
+  %8 = sub nsw i64 %i.biz, %n.vec566
   %cmp.n573 = icmp eq i64 %i.bjc, %n.vec566
   br i1 %cmp.n573, label %._crit_edge1589.i, label %vec.epilog.iter.check575
 
@@ -1517,7 +1520,6 @@ vec.epilog.iter.check575:                         ; preds = %middle.block572
 vec.epilog.ph578:                                 ; preds = %vector.main.loop.iter.check563, %vec.epilog.iter.check575
   %vec.epilog.resume.val579 = phi i64 [ %n.vec566, %vec.epilog.iter.check575 ], [ 0, %vector.main.loop.iter.check563 ]
   %n.vec580 = and i64 %i.bjc, 8589934588          ; 3 uses
-  %9 = sub nsw i64 %i.biz, %n.vec580
   br label %vec.epilog.vector.body581
 
 vec.epilog.vector.body581:                        ; preds = %vec.epilog.vector.body581, %vec.epilog.ph578
@@ -1539,6 +1541,7 @@ vec.epilog.vector.body581:                        ; preds = %vec.epilog.vector.b
   br i1 %i.bkl, label %vec.epilog.middle.block585, label %vec.epilog.vector.body581, !llvm.loop !47
 
 vec.epilog.middle.block585:                       ; preds = %vec.epilog.vector.body581
+  %9 = sub nsw i64 %i.biz, %n.vec580
   %cmp.n586 = icmp eq i64 %i.bjc, %n.vec580
   br i1 %cmp.n586, label %._crit_edge1589.i, label %.lr.ph1588.i.preheader
 

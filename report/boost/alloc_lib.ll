@@ -205,7 +205,6 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.h, label %bb.f, label %has_segment_link.exit.thread61
 
 bb.f:                                             ; preds = %bb.e
-  %2 = load i64, ptr getelementptr inbounds nuw (i8, ptr @mparams, i64 16), align 8, !tbaa !35 ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 888 ; 2 uses
   br label %bb.g
 
@@ -229,6 +228,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 
 segment_holding.exit:                             ; preds = %bb.h
   %i.q = getelementptr inbounds nuw i8, ptr %.0.i, i64 8 ; 2 uses
+  %2 = load i64, ptr getelementptr inbounds nuw (i8, ptr @mparams, i64 16), align 8, !tbaa !35 ; 3 uses
   %reass.sub = sub i64 %i.g, %1
   %i.r = add i64 %reass.sub, -81
   %i.s = add i64 %i.r, %2
@@ -240,7 +240,7 @@ segment_holding.exit:                             ; preds = %bb.h
   %i.y = and i32 %i.x, 9
   %or.cond.not = icmp ne i32 %i.y, 1
   %.not52 = icmp ult i64 %i.l, %i.v
-  %or.cond = select i1 %or.cond.not, i1 true, i1 %.not52
+  %or.cond = or i1 %or.cond.not, %.not52
   br i1 %or.cond, label %has_segment_link.exit.thread61, label %.preheader
 
 .preheader:                                       ; preds = %segment_holding.exit, %bb.j
@@ -643,7 +643,6 @@ bb.o:                                             ; preds = %.thread5.i
   %i.av = add i64 %i.au, %i.at
   store i64 %i.av, ptr @s_allocated_memory, align 8, !tbaa !40
   %i.aw = load ptr, ptr %i.r, align 8, !tbaa !72  ; 3 uses
-  %5 = sub i64 %.511.i, %.010549.i
   %.211240.i = add i64 %.010549.i, 1              ; 3 uses
   %.not13641.i = icmp eq i64 %.211240.i, %.511.i
   br i1 %.not13641.i, label %._crit_edge.i, label %.lr.ph.i.preheader
@@ -726,6 +725,7 @@ bb.o:                                             ; preds = %.thread5.i
   %.0120.lcssa.i = phi ptr [ %i.ag, %bb.o ], [ %.lcssa81.unr, %.lr.ph.i.prol.loopexit ], [ %i.cl, %.lr.ph.i ] ; 2 uses
   %.0119.lcssa.i = phi ptr [ %i.aq, %bb.o ], [ %.lcssa82.unr, %.lr.ph.i.prol.loopexit ], [ %i.ck, %.lr.ph.i ]
   %.0118.lcssa.i = phi i64 [ %i.at, %bb.o ], [ %.lcssa83.unr, %.lr.ph.i.prol.loopexit ], [ %i.ch, %.lr.ph.i ]
+  %5 = sub i64 %.511.i, %.010549.i
   %i.cm = or disjoint i64 %.0118.lcssa.i, 3
   %i.cn = getelementptr inbounds nuw i8, ptr %.0119.lcssa.i, i64 8
   store i64 %i.cm, ptr %i.cn, align 8, !tbaa !28
@@ -1128,8 +1128,6 @@ bb.o:                                             ; preds = %.lr.ph
   %i.av = add i64 %i.au, %i.at
   store i64 %i.av, ptr @s_allocated_memory, align 8, !tbaa !40
   %i.aw = add i64 %i.ad, -1                       ; 6 uses
-  %4 = mul i64 %i.aw, %i.n
-  %5 = sub i64 %i.at, %4
   %.not963.i = icmp eq i64 %i.aw, 0
   %.pre.i = load ptr, ptr %i.o, align 8, !tbaa !72 ; 3 uses
   %.pre21.i = load i64, ptr %3, align 8, !tbaa !73 ; 2 uses
@@ -1214,6 +1212,8 @@ bb.p:                                             ; preds = %._crit_edge.i, %bb.
   %i.bu = phi ptr [ %.0836.i.lcssa, %._crit_edge.i ], [ %.pre.i, %bb.o ]
   %.084.lcssa.i = phi ptr [ %.lcssa30, %._crit_edge.i ], [ %i.aq, %bb.o ]
   %.083.lcssa.i = phi ptr [ %.lcssa, %._crit_edge.i ], [ %i.ah, %bb.o ] ; 3 uses
+  %4 = mul i64 %i.aw, %i.n
+  %5 = sub i64 %i.at, %4
   %i.bv = or disjoint i64 %5, 3
   %i.bw = getelementptr inbounds nuw i8, ptr %.084.lcssa.i, i64 8
   store i64 %i.bv, ptr %i.bw, align 8, !tbaa !28
@@ -1460,7 +1460,6 @@ spin_acquire_lock.exit.i:                         ; preds = %bb.e, %bb.d, %bb.c
   br i1 %.not40.i, label %.loopexit.i.a, label %bb.g
 
 bb.g:                                             ; preds = %spin_acquire_lock.exit.i
-  %1 = load i64, ptr getelementptr inbounds nuw (i8, ptr @_gm_, i64 864), align 8, !tbaa !51, !noalias !118
   %i.l = load i64, ptr getelementptr inbounds nuw (i8, ptr @_gm_, i64 856), align 8, !tbaa !50, !noalias !118 ; 2 uses
   %i.m = load i64, ptr getelementptr inbounds nuw (i8, ptr @_gm_, i64 16), align 8, !tbaa !33, !noalias !118
   %.neg1.i = add i64 %i.l, -80
@@ -1511,12 +1510,16 @@ bb.i:                                             ; preds = %.lr.ph.i
   %i.ag = getelementptr inbounds nuw i8, ptr %.0319.i, i64 16
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !60, !noalias !118 ; 2 uses
   %.not41.i = icmp eq ptr %i.ah, null
-  br i1 %.not41.i, label %.loopexit.i.a, label %bb.h, !llvm.loop !117
+  br i1 %.not41.i, label %.loopexit.i, label %bb.h, !llvm.loop !117
 
-.loopexit.i.a:                                    ; preds = %.critedge.i, %spin_acquire_lock.exit.i
-  %.034.i = phi i64 [ 0, %spin_acquire_lock.exit.i ], [ %1, %.critedge.i ]
-  %.033.i = phi i64 [ 0, %spin_acquire_lock.exit.i ], [ %i.l, %.critedge.i ]
-  %.3.i = phi i64 [ 0, %spin_acquire_lock.exit.i ], [ %.1.lcssa.i, %.critedge.i ]
+.loopexit.i:                                      ; preds = %.critedge.i
+  %1 = load i64, ptr getelementptr inbounds nuw (i8, ptr @_gm_, i64 864), align 8, !tbaa !51, !noalias !118
+  br label %.loopexit.i.a
+
+.loopexit.i.a:                                    ; preds = %.loopexit.i, %spin_acquire_lock.exit.i
+  %.034.i = phi i64 [ 0, %spin_acquire_lock.exit.i ], [ %1, %.loopexit.i ]
+  %.033.i = phi i64 [ 0, %spin_acquire_lock.exit.i ], [ %i.l, %.loopexit.i ]
+  %.3.i = phi i64 [ 0, %spin_acquire_lock.exit.i ], [ %.1.lcssa.i, %.loopexit.i ]
   store i64 %.034.i, ptr %0, align 8, !tbaa !120, !alias.scope !118
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.033.i, ptr %i.ai, align 8, !tbaa !121, !alias.scope !118

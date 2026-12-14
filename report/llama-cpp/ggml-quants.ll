@@ -205,8 +205,6 @@ bb.g:                                             ; preds = %bb.e
   %i.ik = fsub float %.1206.i.us.us, %spec.store.select.i.us.us
   %i.il = fdiv float 1.500000e+01, %i.ik          ; 2 uses
   %i.im = fdiv float 1.000000e+00, %i.il          ; 2 uses
-  %5 = insertelement <2 x float> poison, float %i.im, i64 0
-  %6 = insertelement <2 x float> %5, float %spec.store.select.i.us.us, i64 1
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.h, %bb.g
@@ -236,6 +234,8 @@ bb.h:                                             ; preds = %bb.h, %bb.g
   br i1 %exitcond256.not.i.us.us, label %.preheader226.i.us.us.preheader, label %bb.h, !llvm.loop !9
 
 .preheader226.i.us.us.preheader:                  ; preds = %bb.h
+  %5 = insertelement <2 x float> poison, float %i.im, i64 0
+  %6 = insertelement <2 x float> %5, float %spec.store.select.i.us.us, i64 1
   %i.jf = insertelement <2 x float> poison, float %i.if, i64 0
   %i.jg = insertelement <2 x float> %i.jf, float %i.ig, i64 1
   br label %.preheader226.i.us.us
@@ -638,8 +638,6 @@ bb.g:                                             ; preds = %bb.e
   %i.ig = fsub float %.1206.i.i.us.us, %spec.store.select.i.i.us.us
   %i.ih = fdiv float 3.100000e+01, %i.ig          ; 2 uses
   %i.ii = fdiv float 1.000000e+00, %i.ih          ; 2 uses
-  %5 = insertelement <2 x float> poison, float %i.ii, i64 0
-  %6 = insertelement <2 x float> %5, float %spec.store.select.i.i.us.us, i64 1
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.h, %bb.g
@@ -669,6 +667,8 @@ bb.h:                                             ; preds = %bb.h, %bb.g
   br i1 %exitcond256.not.i.i.us.us, label %.preheader226.i.i.us.us.preheader, label %bb.h, !llvm.loop !9
 
 .preheader226.i.i.us.us.preheader:                ; preds = %bb.h
+  %5 = insertelement <2 x float> poison, float %i.ii, i64 0
+  %6 = insertelement <2 x float> %5, float %spec.store.select.i.i.us.us, i64 1
   %i.jb = insertelement <2 x float> poison, float %i.ib, i64 0
   %i.jc = insertelement <2 x float> %i.jb, float %i.ic, i64 1
   br label %.preheader226.i.i.us.us
@@ -1049,7 +1049,6 @@ bb.b:                                             ; preds = %bb.b, %.preheader97
 
 .preheader96:                                     ; preds = %.preheader91
   %i.ca = getelementptr inbounds nuw i8, ptr %.0113, i64 640
-  %3 = getelementptr i8, ptr %.0113, i64 960
   %i.cb = getelementptr inbounds nuw i8, ptr %i.w, i64 32
   br label %.preheader
 
@@ -1103,6 +1102,7 @@ bb.b:                                             ; preds = %bb.b, %.preheader97
   br i1 %exitcond122.not, label %.preheader95, label %.preheader, !llvm.loop !468
 
 .preheader95:                                     ; preds = %.preheader
+  %3 = getelementptr i8, ptr %.0113, i64 960
   %i.dt = getelementptr inbounds nuw i8, ptr %i.w, i64 48
   %i.du = load float, ptr %3, align 4, !tbaa !36
   %i.dv = fmul float %i.e, %i.du
@@ -1505,7 +1505,6 @@ bb.a:
   br i1 %found.conflict, label %scalar.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader
-  %3 = getelementptr i8, ptr %.01216, i64 1024
   %broadcast.splatinsert = insertelement <4 x float> poison, float %i.f, i64 0
   %broadcast.splat = shufflevector <4 x float> %broadcast.splatinsert, <4 x float> poison, <4 x i32> zeroinitializer ; 4 uses
   br label %vector.body
@@ -1541,13 +1540,17 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x float> %i.w, ptr %i.x, align 4, !tbaa !36, !alias.scope !505, !noalias !504
   %index.next.1 = add nuw nsw i64 %index, 16      ; 2 uses
   %i.y = icmp eq i64 %index.next.1, 256
-  br i1 %i.y, label %middle.block, label %vector.body, !llvm.loop !501
+  br i1 %i.y, label %middle.block.loopexit27, label %vector.body, !llvm.loop !501
 
 ._crit_edge:                                      ; preds = %middle.block, %bb.a
   ret void
 
-middle.block:                                     ; preds = %vector.body, %scalar.ph
-  %.lcssa = phi ptr [ %i.av, %scalar.ph ], [ %3, %vector.body ]
+middle.block.loopexit27:                          ; preds = %vector.body
+  %3 = getelementptr i8, ptr %.01216, i64 1024
+  br label %middle.block
+
+middle.block:                                     ; preds = %scalar.ph, %middle.block.loopexit27
+  %.lcssa = phi ptr [ %3, %middle.block.loopexit27 ], [ %i.av, %scalar.ph ]
   %indvars.iv.next20 = add nuw nsw i64 %indvars.iv19, 1 ; 2 uses
   %exitcond22.not = icmp eq i64 %indvars.iv.next20, %i.a
   br i1 %exitcond22.not, label %._crit_edge, label %.preheader, !llvm.loop !502
@@ -1939,6 +1942,7 @@ bb.d:                                             ; preds = %.lr.ph90
   br label %bb.i
 
 .preheader:                                       ; preds = %.lr.ph90
+  %10 = add nsw i32 %i.s, 1
   %.tr = trunc i64 %indvars.iv116 to i32
   %i.aa = shl i32 %.tr, 1
   %i.ab = and i32 %i.aa, 6
@@ -1967,7 +1971,6 @@ bb.d:                                             ; preds = %.lr.ph90
   %i.as = lshr i32 %i.ar, 13
   %i.at = and i32 %i.as, 6
   %.neg135 = xor i32 %i.at, -1
-  %10 = add nsw i32 %i.s, 1
   %i.au = load i32, ptr %2, align 4, !tbaa !47, !llvm.access.group !511 ; 3 uses
   %i.av = icmp sgt i32 %i.au, 0
   br i1 %i.av, label %.lr.ph, label %._crit_edge
@@ -2370,6 +2373,7 @@ bb.d:                                             ; preds = %.lr.ph90
   br label %bb.i
 
 .preheader:                                       ; preds = %.lr.ph90
+  %10 = add nsw i32 %i.s, 1
   %.tr = trunc i64 %indvars.iv116 to i32
   %i.aa = shl i32 %.tr, 1
   %i.ab = and i32 %i.aa, 14
@@ -2386,7 +2390,6 @@ bb.d:                                             ; preds = %.lr.ph90
   %i.aj = lshr i32 %i.ai, 8
   %i.ak = and i32 %i.aj, 14
   %.neg127 = xor i32 %i.ak, -1
-  %10 = add nsw i32 %i.s, 1
   %i.al = load i32, ptr %2, align 4, !tbaa !47, !llvm.access.group !561 ; 3 uses
   %i.am = icmp sgt i32 %i.al, 0
   br i1 %i.am, label %.lr.ph, label %._crit_edge
@@ -2789,7 +2792,7 @@ bb.o:                                             ; preds = %bb.q
   %.0355..30 = select i1 %i.sf, float %.0355..29, float %i.se ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.d, i8 0, i64 32, i1 false)
   %i.sg = fcmp olt float %.0355..30, f0x322BCC77
-  br i1 %i.sg, label %bb.r, label %.preheader431.preheader
+  br i1 %i.sg, label %.preheader431.preheader, label %bb.r
 
 bb.p:                                             ; preds = %.preheader427
   %i.sh = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.on
@@ -2868,14 +2871,14 @@ bb.q:                                             ; preds = %bb.p, %.preheader42
   br i1 %exitcond525.not, label %bb.o, label %.preheader427, !llvm.loop !573
 
 bb.r:                                             ; preds = %bb.o
-  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv585
-  store float 0.000000e+00, ptr %4, align 4, !tbaa !36
-  br label %bb.al
+  store i64 72340172838076673, ptr %i.g, align 8
+  %4 = fdiv float %.0355..30, 1.500000e+01
+  br label %.preheader431
 
 .preheader431.preheader:                          ; preds = %bb.o
-  store i64 72340172838076673, ptr %i.g, align 8
-  %5 = fdiv float %.0355..30, 1.500000e+01
-  br label %.preheader431
+  %5 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv585
+  store float 0.000000e+00, ptr %5, align 4, !tbaa !36
+  br label %bb.al
 
 .preheader430:                                    ; preds = %.loopexit425
   store i64 %i.yn, ptr %i.g, align 8
@@ -2902,11 +2905,11 @@ bb.r:                                             ; preds = %bb.o
   %or.cond = select i1 %i.ur, i1 %i.us, i1 false
   br i1 %or.cond, label %bb.z, label %bb.ag
 
-.preheader431:                                    ; preds = %.preheader431.preheader, %.loopexit425
-  %i.ut = phi i64 [ %i.yn, %.loopexit425 ], [ 72340172838076673, %.preheader431.preheader ] ; 4 uses
-  %.0347471 = phi i32 [ %i.yo, %.loopexit425 ], [ -15, %.preheader431.preheader ] ; 2 uses
-  %.0349470 = phi float [ %.1350, %.loopexit425 ], [ %5, %.preheader431.preheader ] ; 2 uses
-  %.0352469 = phi float [ %.1353, %.loopexit425 ], [ 0.000000e+00, %.preheader431.preheader ] ; 3 uses
+.preheader431:                                    ; preds = %bb.r, %.loopexit425
+  %i.ut = phi i64 [ 72340172838076673, %bb.r ], [ %i.yn, %.loopexit425 ] ; 4 uses
+  %.0347471 = phi i32 [ -15, %bb.r ], [ %i.yo, %.loopexit425 ] ; 2 uses
+  %.0349470 = phi float [ %4, %bb.r ], [ %.1350, %.loopexit425 ] ; 2 uses
+  %.0352469 = phi float [ 0.000000e+00, %bb.r ], [ %.1353, %.loopexit425 ] ; 3 uses
   %i.uu = sitofp i32 %.0347471 to float
   %i.uv = tail call float @llvm.fmuladd.f32(float %i.uu, float 2.000000e-01, float 1.500000e+01)
   %i.uw = fdiv float %i.uv, %.0355..30            ; 2 uses
@@ -3309,8 +3312,8 @@ bb.ak:                                            ; preds = %bb.ai
   %i.aka = select i1 %i.ajz, float %.0374485, float %.4
   br label %bb.al
 
-bb.al:                                            ; preds = %bb.ak, %bb.r
-  %.1375 = phi float [ %.0374485, %bb.r ], [ %i.aka, %bb.ak ] ; 3 uses
+bb.al:                                            ; preds = %bb.ak, %.preheader431.preheader
+  %.1375 = phi float [ %.0374485, %.preheader431.preheader ], [ %i.aka, %bb.ak ] ; 3 uses
   %indvars.iv.next586 = add nuw nsw i64 %indvars.iv585, 1 ; 2 uses
   %exitcond588.not = icmp eq i64 %indvars.iv.next586, 8
   br i1 %exitcond588.not, label %bb.m, label %bb.n, !llvm.loop !591
@@ -3713,7 +3716,6 @@ bb.a:
   %wide.trip.count = zext nneg i32 %i.c to i64    ; 2 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %.pre = load float, ptr %.phi.trans.insert, align 4, !tbaa !36
-  %.phi.trans.insert160 = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.phi.trans.insert162 = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
   %.phi.trans.insert168 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %.phi.trans.insert170 = getelementptr inbounds nuw i8, ptr %3, i64 20 ; 2 uses
@@ -3736,6 +3738,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %.preheader118
+  %.phi.trans.insert160 = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.p = icmp slt i32 %.195, 0
   br i1 %i.p, label %.preheader.preheader, label %.thread109

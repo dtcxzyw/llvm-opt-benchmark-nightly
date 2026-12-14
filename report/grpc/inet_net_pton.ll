@@ -204,9 +204,7 @@ vector.main.loop.iter.check:                      ; preds = %vector.memcheck
   br i1 %min.iters.check182, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %4 = and i64 %i.be, 24
   %n.vec = and i64 %i.be, -32                     ; 4 uses
-  %5 = or disjoint i64 %n.vec, 1
   %i.bl = getelementptr i8, ptr %.074145.i.i, i64 %i.bc
   br label %vector.body
 
@@ -231,6 +229,8 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.bt, label %middle.block, label %vector.body, !llvm.loop !16
 
 middle.block:                                     ; preds = %vector.body
+  %4 = and i64 %i.be, 24
+  %5 = or disjoint i64 %n.vec, 1
   %cmp.n = icmp eq i64 %i.be, %n.vec
   br i1 %cmp.n, label %.loopexit45.i, label %vec.epilog.iter.check
 
@@ -241,7 +241,6 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec184 = and i64 %i.be, -8                   ; 3 uses
-  %6 = or disjoint i64 %n.vec184, 1
   %i.bu = getelementptr i8, ptr %.074145.i.i, i64 %i.bc
   br label %vec.epilog.vector.body
 
@@ -261,6 +260,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.ca, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !17
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %6 = or disjoint i64 %n.vec184, 1
   %cmp.n188 = icmp eq i64 %i.be, %n.vec184
   br i1 %cmp.n188, label %.loopexit45.i, label %.lr.ph161.i.i.preheader
 
@@ -663,9 +663,7 @@ vector.ph:                                        ; preds = %.lr.ph244.preheader
   %i.cs = and i64 %i.cr, 31                       ; 2 uses
   %i.ct = icmp eq i64 %i.cs, 0
   %i.cu = select i1 %i.ct, i64 32, i64 %i.cs
-  %n.vec = sub nsw i64 %i.cr, %i.cu               ; 3 uses
-  %i.cv = sub i64 %.3121, %n.vec
-  %3 = getelementptr i8, ptr %.3126, i64 %n.vec
+  %i.cv = sub nsw i64 %i.cr, %i.cu                ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -675,12 +673,17 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <16 x i8> zeroinitializer, ptr %next.gep, align 1, !tbaa !9
   store <16 x i8> zeroinitializer, ptr %i.cw, align 1, !tbaa !9
   %index.next = add nuw i64 %index, 32            ; 2 uses
-  %i.cx = icmp eq i64 %index.next, %n.vec
-  br i1 %i.cx, label %.lr.ph244.preheader322, label %vector.body, !llvm.loop !23
+  %i.cx = icmp eq i64 %index.next, %i.cv
+  br i1 %i.cx, label %.lr.ph244.preheader322.loopexit, label %vector.body, !llvm.loop !23
 
-.lr.ph244.preheader322:                           ; preds = %vector.body, %.lr.ph244.preheader
-  %.4122243.ph = phi i64 [ %.3121, %.lr.ph244.preheader ], [ %i.cv, %vector.body ]
-  %.4127242.ph = phi ptr [ %.3126, %.lr.ph244.preheader ], [ %3, %vector.body ]
+.lr.ph244.preheader322.loopexit:                  ; preds = %vector.body
+  %3 = sub i64 %.3121, %i.cv
+  %4 = getelementptr i8, ptr %.3126, i64 %i.cv
+  br label %.lr.ph244.preheader322
+
+.lr.ph244.preheader322:                           ; preds = %.lr.ph244.preheader322.loopexit, %.lr.ph244.preheader
+  %.4122243.ph = phi i64 [ %.3121, %.lr.ph244.preheader ], [ %3, %.lr.ph244.preheader322.loopexit ]
+  %.4127242.ph = phi ptr [ %.3126, %.lr.ph244.preheader ], [ %4, %.lr.ph244.preheader322.loopexit ]
   br label %.lr.ph244
 
 .lr.ph244:                                        ; preds = %.lr.ph244.preheader322, %bb.aa

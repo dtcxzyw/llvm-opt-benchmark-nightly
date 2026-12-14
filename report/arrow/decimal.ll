@@ -205,15 +205,6 @@ bb.e:                                             ; preds = %bb.c
 .lr.ph45.split.preheader:                         ; preds = %._crit_edge
   %i.ak = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %i.m
   %i.al = load i64, ptr %i.ak, align 8, !tbaa !114
-  %7 = sub nsw i32 64, %i.c
-  %8 = zext nneg i32 %7 to i64
-  %9 = shl i64 %i.al, %8
-  %10 = icmp ne i64 %.033.lcssa, 0
-  %11 = zext i1 %10 to i64
-  %12 = zext nneg i32 %i.c to i64
-  %13 = lshr i64 %.033.lcssa, %12
-  %14 = or i64 %13, %11
-  %15 = or i64 %14, %9
   %i.am = zext nneg i32 %i.c to i64
   %i.an = sub nsw i32 64, %i.c
   %i.ao = zext nneg i32 %i.an to i64
@@ -234,8 +225,20 @@ bb.e:                                             ; preds = %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %4, ptr noundef nonnull align 8 dereferenceable(1) %scevgep, i64 %i.av, i1 false), !tbaa !114
   br label %._crit_edge46
 
-._crit_edge46:                                    ; preds = %bb.g, %.lr.ph45.split.us.preheader
-  %.160 = phi i64 [ %.033.lcssa, %.lr.ph45.split.us.preheader ], [ %15, %bb.g ] ; 2 uses
+._crit_edge46.loopexit:                           ; preds = %bb.g
+  %7 = sub nsw i32 64, %i.c
+  %8 = zext nneg i32 %7 to i64
+  %9 = shl i64 %i.al, %8
+  %10 = icmp ne i64 %.033.lcssa, 0
+  %11 = zext i1 %10 to i64
+  %12 = zext nneg i32 %i.c to i64
+  %13 = lshr i64 %.033.lcssa, %12
+  %14 = or i64 %13, %11
+  %15 = or i64 %14, %9
+  br label %._crit_edge46
+
+._crit_edge46:                                    ; preds = %._crit_edge46.loopexit, %.lr.ph45.split.us.preheader
+  %.160 = phi i64 [ %.033.lcssa, %.lr.ph45.split.us.preheader ], [ %15, %._crit_edge46.loopexit ] ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %4, i64 32, i1 false)
   %i.aw = icmp ugt i64 %.160, -9223372036854775808
   br i1 %i.aw, label %bb.h, label %bb.i
@@ -262,7 +265,7 @@ bb.f:                                             ; preds = %.lr.ph45.split
 bb.g:                                             ; preds = %.lr.ph45.split, %bb.f
   %indvars.iv.next50 = add nsw i64 %indvars.iv49, 1 ; 2 uses
   %exitcond53.not = icmp eq i64 %indvars.iv.next50, %wide.trip.count52
-  br i1 %exitcond53.not, label %._crit_edge46, label %.lr.ph45.split, !llvm.loop !623
+  br i1 %exitcond53.not, label %._crit_edge46.loopexit, label %.lr.ph45.split, !llvm.loop !623
 
 bb.h:                                             ; preds = %._crit_edge46
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #26

@@ -202,12 +202,12 @@ bb.j:                                             ; preds = %hasher_merge_cv_sta
   %i.dl = getelementptr inbounds nuw i8, ptr %5, i64 105
   %i.dm = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.dn = getelementptr inbounds nuw i8, ptr %0, i64 145 ; 3 uses
-  %i.do = getelementptr inbounds nuw i8, ptr %i.k, i64 32
-  %i.dp = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 2 uses
-  %i.dq = getelementptr inbounds nuw i8, ptr %4, i64 104
-  %i.dr = getelementptr inbounds nuw i8, ptr %4, i64 32
-  %i.ds = getelementptr inbounds nuw i8, ptr %4, i64 105
-  %i.dt = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  %i.do = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 2 uses
+  %i.dp = getelementptr inbounds nuw i8, ptr %4, i64 104
+  %i.dq = getelementptr inbounds nuw i8, ptr %4, i64 32
+  %i.dr = getelementptr inbounds nuw i8, ptr %4, i64 105
+  %i.ds = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  %i.dt = getelementptr inbounds nuw i8, ptr %i.k, i64 32
   %i.du = getelementptr inbounds nuw i8, ptr %9, i64 32 ; 4 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %9, i64 40 ; 2 uses
   %i.dw = getelementptr inbounds nuw i8, ptr %9, i64 104 ; 3 uses
@@ -391,8 +391,8 @@ bb.o:                                             ; preds = %bb.m
   %.0.i81148 = phi i64 [ %i.gr, %.lr.ph150 ], [ %.018.i, %compress_parents_parallel.exit ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %i.gv = add nsw i64 %.0.i81148, -2              ; 3 uses
-  %i.gw = lshr i64 %i.gv, 1                       ; 3 uses
-  %i.gx = add nuw i64 %i.gw, 1                    ; 6 uses
+  %i.gw = lshr i64 %i.gv, 1                       ; 4 uses
+  %i.gx = add nuw i64 %i.gw, 1                    ; 2 uses
   %min.iters.check = icmp ult i64 %i.gv, 6
   br i1 %min.iters.check, label %.lr.ph145.preheader267, label %vector.ph
 
@@ -437,22 +437,23 @@ middle.block:                                     ; preds = %vector.body
 
 ._crit_edge:                                      ; preds = %.lr.ph145, %middle.block
   %i.hh = and i64 %i.gv, -2
-  %i.hi = add nuw nsw i64 %i.hh, 2
-  call void @blake3_hash_many(ptr noundef nonnull %i.a, i64 noundef %i.gx, i64 noundef 1, ptr noundef %0, i64 noundef 0, i1 noundef zeroext false, i8 noundef zeroext %i.gu, i8 noundef zeroext 0, i8 noundef zeroext 0, ptr noundef nonnull %i.h) #9
-  %i.hj = icmp samesign ugt i64 %.0.i81148, %i.hi
+  %11 = add nuw nsw i64 %i.hh, 2
+  %i.hi = add nuw nsw i64 %i.gw, 1                ; 4 uses
+  call void @blake3_hash_many(ptr noundef nonnull %i.a, i64 noundef %i.hi, i64 noundef 1, ptr noundef %0, i64 noundef 0, i1 noundef zeroext false, i8 noundef zeroext %i.gu, i8 noundef zeroext 0, i8 noundef zeroext 0, ptr noundef nonnull %i.h) #9
+  %i.hj = icmp samesign ugt i64 %.0.i81148, %11
   br i1 %i.hj, label %bb.p, label %compress_parents_parallel.exit
 
 bb.p:                                             ; preds = %._crit_edge
-  %i.hk = shl nuw nsw i64 %i.gx, 5
+  %i.hk = shl nuw nsw i64 %i.hi, 5
   %i.hl = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.hk
-  %i.hm = shl nuw nsw i64 %i.gx, 6
+  %i.hm = shl nuw nsw i64 %i.hi, 6
   %i.hn = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.hm
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.hl, ptr noundef nonnull align 16 dereferenceable(32) %i.hn, i64 32, i1 false)
   %i.ho = add nuw nsw i64 %i.gw, 2
   br label %compress_parents_parallel.exit
 
 compress_parents_parallel.exit:                   ; preds = %._crit_edge, %bb.p
-  %.018.i = phi i64 [ %i.ho, %bb.p ], [ %i.gx, %._crit_edge ] ; 3 uses
+  %.018.i = phi i64 [ %i.ho, %bb.p ], [ %i.hi, %._crit_edge ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   %i.hp = shl nuw nsw i64 %.018.i, 5
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.g, ptr noundef nonnull align 16 dereferenceable(1) %i.h, i64 %i.hp, i1 false)
@@ -540,17 +541,17 @@ hasher_merge_cv_stack.exit83:                     ; preds = %hasher_merge_cv_sta
   %i.ja = load i8, ptr %i.dg, align 2, !tbaa !23
   %i.jb = or i8 %i.ja, 4                          ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 32, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.dp, ptr noundef nonnull align 1 dereferenceable(64) %i.iz, i64 64, i1 false)
-  store i8 64, ptr %i.dq, align 8, !tbaa !19, !alias.scope !61
-  store i64 0, ptr %i.dr, align 8, !tbaa !20, !alias.scope !61
-  store i8 %i.jb, ptr %i.ds, align 1, !tbaa !21, !alias.scope !61
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.do, ptr noundef nonnull align 1 dereferenceable(64) %i.iz, i64 64, i1 false)
+  store i8 64, ptr %i.dp, align 8, !tbaa !19, !alias.scope !61
+  store i64 0, ptr %i.dq, align 8, !tbaa !20, !alias.scope !61
+  store i8 %i.jb, ptr %i.dr, align 1, !tbaa !21, !alias.scope !61
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #9
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.c, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 32, i1 false)
-  call void @blake3_compress_in_place(ptr noundef nonnull %i.c, ptr noundef nonnull %i.dp, i8 noundef zeroext 64, i64 noundef 0, i8 noundef zeroext %i.jb) #9
+  call void @blake3_compress_in_place(ptr noundef nonnull %i.c, ptr noundef nonnull %i.do, i8 noundef zeroext 64, i64 noundef 0, i8 noundef zeroext %i.jb) #9
   %i.jc = load <4 x i32>, ptr %i.c, align 16, !tbaa !22
   store <4 x i32> %i.jc, ptr %i.iz, align 1
   %i.jd = getelementptr i8, ptr %i.iy, i64 97
-  %i.je = load <4 x i32>, ptr %i.dt, align 16, !tbaa !22
+  %i.je = load <4 x i32>, ptr %i.ds, align 16, !tbaa !22
   store <4 x i32> %i.je, ptr %i.jd, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #9
   %i.jf = load i8, ptr %i.dh, align 8, !tbaa !12
@@ -569,7 +570,7 @@ hasher_merge_cv_stack.exit84:                     ; preds = %hasher_merge_cv_sta
   %.lcssa133 = phi i8 [ %i.jg, %hasher_merge_cv_stack.exit84.loopexit ], [ %i.io, %hasher_merge_cv_stack.exit83 ]
   %i.ji = shl nuw nsw i64 %.pre-phi206, 5
   %i.jj = getelementptr inbounds nuw i8, ptr %i.dn, i64 %i.ji
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(32) %i.jj, ptr noundef nonnull align 16 dereferenceable(32) %i.do, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(32) %i.jj, ptr noundef nonnull align 16 dereferenceable(32) %i.dt, i64 32, i1 false)
   %i.jk = add i8 %.lcssa133, 1
   store i8 %i.jk, ptr %i.dh, align 8, !tbaa !12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k)
@@ -972,14 +973,13 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph.preheader:                                 ; preds = %bb.b
   %i.h = add i64 %1, -1024                        ; 2 uses
-  %i.i = lshr i64 %i.h, 10                        ; 2 uses
-  %i.j = add nuw nsw i64 %i.i, 1                  ; 3 uses
+  %i.i = lshr i64 %i.h, 10                        ; 3 uses
+  %i.j = add nuw nsw i64 %i.i, 1                  ; 2 uses
   %min.iters.check = icmp ult i64 %i.h, 3072
   br i1 %min.iters.check, label %.lr.ph.preheader103, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader
   %n.vec = and i64 %i.j, 36028797018963964        ; 4 uses
-  %8 = shl i64 %n.vec, 10                         ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -998,6 +998,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.m, label %middle.block, label %vector.body, !llvm.loop !79
 
 middle.block:                                     ; preds = %vector.body
+  %8 = shl i64 %n.vec, 10                         ; 2 uses
   %cmp.n = icmp eq i64 %i.j, %n.vec
   br i1 %cmp.n, label %._crit_edge.loopexit, label %.lr.ph.preheader103
 
@@ -1019,12 +1020,13 @@ middle.block:                                     ; preds = %vector.body
 
 ._crit_edge.loopexit:                             ; preds = %.lr.ph, %middle.block
   %.lcssa81 = phi i64 [ %8, %middle.block ], [ %i.p, %.lr.ph ] ; 2 uses
+  %9 = add nuw nsw i64 %i.i, 1
   %i.r = sub i64 %1, %.lcssa81
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.b
   %.028.i.lcssa = phi i64 [ 0, %bb.b ], [ %.lcssa81, %._crit_edge.loopexit ] ; 2 uses
-  %.027.i.lcssa = phi i64 [ 0, %bb.b ], [ %i.j, %._crit_edge.loopexit ] ; 5 uses
+  %.027.i.lcssa = phi i64 [ 0, %bb.b ], [ %9, %._crit_edge.loopexit ] ; 5 uses
   %.lcssa41 = phi i64 [ %1, %bb.b ], [ %i.r, %._crit_edge.loopexit ] ; 3 uses
   call void @blake3_hash_many(ptr noundef nonnull %i.b, i64 noundef %.027.i.lcssa, i64 noundef 16, ptr noundef %2, i64 noundef %3, i1 noundef zeroext true, i8 noundef zeroext %4, i8 noundef zeroext 1, i8 noundef zeroext 2, ptr noundef nonnull %5) #9
   %i.s = icmp ugt i64 %1, %.028.i.lcssa
@@ -1157,8 +1159,8 @@ bb.f:                                             ; preds = %bb.d
 
 .lr.ph54.preheader:                               ; preds = %bb.f
   %i.ce = add i64 %i.cc, -2                       ; 2 uses
-  %i.cf = lshr i64 %i.ce, 1                       ; 2 uses
-  %i.cg = add nuw i64 %i.cf, 1                    ; 3 uses
+  %i.cf = lshr i64 %i.ce, 1                       ; 3 uses
+  %i.cg = add nuw i64 %i.cf, 1                    ; 2 uses
   %min.iters.check85 = icmp ult i64 %i.ce, 6
   br i1 %min.iters.check85, label %.lr.ph54.preheader99, label %vector.ph86
 
@@ -1203,11 +1205,12 @@ middle.block96:                                   ; preds = %vector.body88
 
 ._crit_edge55.loopexit:                           ; preds = %.lr.ph54, %middle.block96
   %.lcssa78 = phi i64 [ %n.vec87, %middle.block96 ], [ %i.cp, %.lr.ph54 ]
+  %10 = add nuw nsw i64 %i.cf, 1
   %i.cq = shl nuw i64 %.lcssa78, 1
   br label %._crit_edge55
 
 ._crit_edge55:                                    ; preds = %._crit_edge55.loopexit, %bb.f
-  %.0.i.lcssa = phi i64 [ 0, %bb.f ], [ %i.cg, %._crit_edge55.loopexit ] ; 5 uses
+  %.0.i.lcssa = phi i64 [ 0, %bb.f ], [ %10, %._crit_edge55.loopexit ] ; 5 uses
   %.lcssa = phi i64 [ 0, %bb.f ], [ %i.cq, %._crit_edge55.loopexit ]
   %i.cr = or i8 %4, 4
   call void @blake3_hash_many(ptr noundef nonnull %i.c, i64 noundef %.0.i.lcssa, i64 noundef 1, ptr noundef %2, i64 noundef 0, i1 noundef zeroext false, i8 noundef zeroext %i.cr, i8 noundef zeroext 0, i8 noundef zeroext 0, ptr noundef nonnull %5) #9

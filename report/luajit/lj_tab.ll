@@ -204,7 +204,6 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   br i1 %.not3541.i, label %._crit_edge.i, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %bb.m
-  %3 = add nuw nsw i32 %.0.i127, 1                ; 3 uses
   %i.az = add i32 %.0.i127, 1
   %i.ba = sub i32 %i.az, %.02547.i                ; 3 uses
   %min.iters.check = icmp ult i32 %i.ba, 4
@@ -212,7 +211,6 @@ bb.m:                                             ; preds = %bb.l, %bb.k
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
   %n.vec = and i32 %i.ba, -4                      ; 3 uses
-  %4 = add i32 %.02547.i, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -236,14 +234,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.bl, label %middle.block, label %vector.body, !llvm.loop !72
 
 middle.block:                                     ; preds = %vector.body
+  %3 = add i32 %.02547.i, %n.vec
   %bin.rdx = add <2 x i32> %i.bk, %i.bj
   %i.bm = tail call i32 @llvm.vector.reduce.add.v2i32(<2 x i32> %bin.rdx) ; 2 uses
   %cmp.n = icmp eq i32 %i.ba, %n.vec
-  br i1 %cmp.n, label %._crit_edge.i, label %.lr.ph.i129.preheader
+  br i1 %cmp.n, label %._crit_edge.i.loopexit, label %.lr.ph.i129.preheader
 
 .lr.ph.i129.preheader:                            ; preds = %.lr.ph.preheader.i, %middle.block
   %.02343.i.ph = phi i32 [ 0, %.lr.ph.preheader.i ], [ %i.bm, %middle.block ] ; 2 uses
-  %.12642.i.ph = phi i32 [ %.02547.i, %.lr.ph.preheader.i ], [ %4, %middle.block ] ; 4 uses
+  %.12642.i.ph = phi i32 [ %.02547.i, %.lr.ph.preheader.i ], [ %3, %middle.block ] ; 4 uses
   %i.bn = add i32 %.0.i127, 1
   %i.bo = sub i32 %i.bn, %.12642.i.ph
   %i.bp = sub i32 %.0.i127, %.12642.i.ph
@@ -271,7 +270,7 @@ middle.block:                                     ; preds = %vector.body
   %.02343.i.unr = phi i32 [ %.02343.i.ph, %.lr.ph.i129.preheader ], [ %spec.select.i.prol, %.lr.ph.i129.prol ]
   %.12642.i.unr = phi i32 [ %.12642.i.ph, %.lr.ph.i129.preheader ], [ %i.bv, %.lr.ph.i129.prol ]
   %i.bw = icmp ult i32 %i.bp, 3
-  br i1 %i.bw, label %._crit_edge.i, label %.lr.ph.i129
+  br i1 %i.bw, label %._crit_edge.i.loopexit, label %.lr.ph.i129
 
 .lr.ph.i129:                                      ; preds = %.lr.ph.i129.prol.loopexit, %.lr.ph.i129
   %.02343.i = phi i32 [ %spec.select.i.3, %.lr.ph.i129 ], [ %.02343.i.unr, %.lr.ph.i129.prol.loopexit ]
@@ -305,11 +304,16 @@ middle.block:                                     ; preds = %vector.body
   %spec.select.i.3 = add i32 %spec.select.i.2, %i.ct ; 2 uses
   %i.cu = add i32 %.12642.i, 4
   %exitcond.i130.3 = icmp eq i32 %i.co, %.0.i127
-  br i1 %exitcond.i130.3, label %._crit_edge.i, label %.lr.ph.i129, !llvm.loop !74
+  br i1 %exitcond.i130.3, label %._crit_edge.i.loopexit, label %.lr.ph.i129, !llvm.loop !74
 
-._crit_edge.i:                                    ; preds = %.lr.ph.i129.prol.loopexit, %.lr.ph.i129, %middle.block, %bb.m
-  %.126.lcssa.i = phi i32 [ %.02547.i, %bb.m ], [ %3, %middle.block ], [ %3, %.lr.ph.i129 ], [ %3, %.lr.ph.i129.prol.loopexit ]
-  %.023.lcssa.i = phi i32 [ 0, %bb.m ], [ %i.bm, %middle.block ], [ %spec.select.i.lcssa.unr, %.lr.ph.i129.prol.loopexit ], [ %spec.select.i.3, %.lr.ph.i129 ] ; 2 uses
+._crit_edge.i.loopexit:                           ; preds = %.lr.ph.i129.prol.loopexit, %.lr.ph.i129, %middle.block
+  %spec.select.i.lcssa = phi i32 [ %i.bm, %middle.block ], [ %spec.select.i.lcssa.unr, %.lr.ph.i129.prol.loopexit ], [ %spec.select.i.3, %.lr.ph.i129 ]
+  %4 = add nuw nsw i32 %.0.i127, 1
+  br label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %._crit_edge.i.loopexit, %bb.m
+  %.126.lcssa.i = phi i32 [ %.02547.i, %bb.m ], [ %4, %._crit_edge.i.loopexit ]
+  %.023.lcssa.i = phi i32 [ 0, %bb.m ], [ %spec.select.i.lcssa, %._crit_edge.i.loopexit ] ; 2 uses
   %i.cv = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv.i125 ; 2 uses
   %i.cw = load i32, ptr %i.cv, align 4, !tbaa !82
   %i.cx = add i32 %i.cw, %.023.lcssa.i

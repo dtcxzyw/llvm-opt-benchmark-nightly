@@ -205,8 +205,6 @@ vector.ph:                                        ; preds = %.lr.ph679.preheader
   %i.xb = icmp eq i64 %i.xa, 0
   %i.xc = select i1 %i.xb, i64 4, i64 %i.xa
   %n.vec = sub nsw i64 %i.wz, %i.xc               ; 2 uses
-  %3 = mul i64 %n.vec, 12
-  %4 = getelementptr i8, ptr %i.ta, i64 %3
   %broadcast.splat = shufflevector <2 x float> %i.wl, <2 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splat860 = shufflevector <2 x float> %i.wk, <2 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splat862 = shufflevector <2 x float> %i.wm, <2 x float> poison, <4 x i32> zeroinitializer
@@ -267,10 +265,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <12 x float> %interleaved.vec, ptr %next.gep, align 4
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.yn = icmp eq i64 %index.next, %n.vec
-  br i1 %i.yn, label %.lr.ph679.preheader885, label %vector.body, !llvm.loop !72
+  br i1 %i.yn, label %.lr.ph679.preheader885.loopexit, label %vector.body, !llvm.loop !72
 
-.lr.ph679.preheader885:                           ; preds = %vector.body, %.lr.ph679.preheader
-  %.0205677.ph = phi ptr [ %i.ta, %.lr.ph679.preheader ], [ %4, %vector.body ]
+.lr.ph679.preheader885.loopexit:                  ; preds = %vector.body
+  %3 = mul i64 %n.vec, 12
+  %4 = getelementptr i8, ptr %i.ta, i64 %3
+  br label %.lr.ph679.preheader885
+
+.lr.ph679.preheader885:                           ; preds = %.lr.ph679.preheader885.loopexit, %.lr.ph679.preheader
+  %.0205677.ph = phi ptr [ %i.ta, %.lr.ph679.preheader ], [ %4, %.lr.ph679.preheader885.loopexit ]
   br label %.lr.ph679
 
 .lr.ph679:                                        ; preds = %.lr.ph679.preheader885, %.lr.ph679

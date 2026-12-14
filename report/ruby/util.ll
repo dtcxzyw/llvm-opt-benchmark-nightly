@@ -204,7 +204,6 @@ bb.ab:                                            ; preds = %bb.aa
   br i1 %.not687, label %bb.ag, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
-  %2 = add i32 %i.do, %.1547                      ; 3 uses
   %i.dr = icmp sgt i32 %i.do, 1
   br i1 %i.dr, label %.lr.ph1102.preheader, label %._crit_edge1103
 
@@ -272,6 +271,7 @@ bb.ac:                                            ; preds = %bb.ab
   %.4561.lcssa = phi i32 [ %.3560, %bb.ac ], [ %i.el, %._crit_edge1103.loopexit ] ; 2 uses
   %.4505.lcssa = phi i32 [ %.3504, %bb.ac ], [ %.5506.lcssa, %._crit_edge1103.loopexit ] ; 3 uses
   %.4.lcssa = phi i32 [ %.3, %bb.ac ], [ %.5.lcssa, %._crit_edge1103.loopexit ] ; 3 uses
+  %2 = add i32 %i.do, %.1547                      ; 3 uses
   %i.em = add i32 %.4561.lcssa, 1                 ; 4 uses
   %i.en = icmp slt i32 %.4561.lcssa, 9
   br i1 %i.en, label %bb.ad, label %bb.ae
@@ -613,9 +613,6 @@ bb.bo:                                            ; preds = %bb.bn
   br i1 %i.jd, label %.thread830, label %bb.bp
 
 bb.bp:                                            ; preds = %bb.bo
-  %3 = and i32 %i.iw, 256
-  %.not651 = icmp eq i32 %3, 0                    ; 2 uses
-  %spec.select710 = select i1 %.not651, i32 0, i32 106
   %i.je = icmp sgt i32 %i.jc, 0
   br i1 %i.je, label %.lr.ph1122, label %._crit_edge1123
 
@@ -642,6 +639,9 @@ bb.br:                                            ; preds = %.lr.ph1122, %bb.bq
 
 ._crit_edge1123:                                  ; preds = %bb.br, %bb.bp
   %.sroa.067.6.lcssa = phi double [ %.sroa.067.5, %bb.bp ], [ %.sroa.067.7, %bb.br ] ; 3 uses
+  %3 = and i32 %i.iw, 256
+  %.not651 = icmp eq i32 %3, 0                    ; 2 uses
+  %spec.select710 = select i1 %.not651, i32 0, i32 106
   br i1 %.not651, label %bb.bx, label %bb.bs
 
 bb.bs:                                            ; preds = %._crit_edge1123
@@ -1044,7 +1044,7 @@ bb.aa:                                            ; preds = %bb.u, %bb.u, %bb.z,
   %.2397 = phi i32 [ %.1396, %bb.z ], [ %.0395, %bb.w ], [ 1, %bb.u ], [ 1, %bb.u ] ; 2 uses
   %i.bm = add nuw i32 %.1428, 1
   %i.bn = sext i32 %i.bm to i64
-  %i.bo = tail call noalias ptr @malloc(i64 noundef %i.bn) #26 ; 17 uses
+  %i.bo = tail call noalias ptr @malloc(i64 noundef %i.bn) #26 ; 18 uses
   %i.bp = ptrtoaddr ptr %i.bo to i64              ; 4 uses
   %.not493 = icmp eq ptr %i.bo, null
   br i1 %.not493, label %Bclear.exit596, label %bb.ab
@@ -1071,10 +1071,8 @@ bb.ad:                                            ; preds = %bb.ac
   %i.bw = and i32 %.2401, 256
   %.not497 = icmp eq i32 %i.bw, 0                 ; 3 uses
   %i.bx = and i32 %i.bv, 15
-  %6 = fdiv double %.sroa.090.0, 1.000000e+256
   %.0420 = select i1 %.not497, i32 2, i32 3       ; 2 uses
   %.0410 = select i1 %.not497, i32 %i.bv, i32 %i.bx ; 2 uses
-  %.sroa.090.1 = select i1 %.not497, double %.sroa.090.0, double %6
   %.not498937 = icmp eq i32 %.0410, 0
   br i1 %.not498937, label %._crit_edge, label %.lr.ph942
 
@@ -1105,6 +1103,8 @@ bb.af:                                            ; preds = %.lr.ph942, %bb.ae
 ._crit_edge:                                      ; preds = %bb.af, %bb.ad
   %.1421.lcssa = phi i32 [ %.0420, %bb.ad ], [ %.2422, %bb.af ]
   %.0379.lcssa = phi double [ %i.bu, %bb.ad ], [ %.1380, %bb.af ]
+  %6 = fdiv double %.sroa.090.0, 1.000000e+256
+  %.sroa.090.1 = select i1 %.not497, double %.sroa.090.0, double %6
   %i.ce = fdiv double %.sroa.090.1, %.0379.lcssa
   br label %.loopexit832
 
@@ -1169,7 +1169,7 @@ bb.al:                                            ; preds = %bb.ak
 
 bb.am:                                            ; preds = %bb.al, %.loopexit832
   %.6426 = phi i32 [ %i.cz, %bb.al ], [ %.5425, %.loopexit832 ]
-  %.1415 = phi i32 [ %.0413, %bb.al ], [ %.0414, %.loopexit832 ] ; 5 uses
+  %.1415 = phi i32 [ %.0413, %bb.al ], [ %.0414, %.loopexit832 ] ; 6 uses
   %.3402 = phi i32 [ %i.cx, %bb.al ], [ %.2401, %.loopexit832 ] ; 7 uses
   %.sroa.090.5 = phi double [ %i.cy, %bb.al ], [ %.sroa.090.4, %.loopexit832 ] ; 6 uses
   %i.da = sitofp i32 %.6426 to double
@@ -1195,14 +1195,13 @@ bb.ao:                                            ; preds = %bb.an
 
 bb.ap:                                            ; preds = %bb.am
   %.not499 = icmp eq i32 %.2397, 0
-  %7 = zext nneg i32 %.1415 to i64
-  %8 = getelementptr [8 x i8], ptr @tens, i64 %7
-  %9 = getelementptr i8, ptr %8, i64 -8
-  %10 = load double, ptr %9, align 8, !tbaa !31   ; 2 uses
-  %11 = getelementptr i8, ptr %i.bo, i64 1        ; 4 uses
   br i1 %.not499, label %bb.at, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
+  %7 = zext nneg i32 %.1415 to i64
+  %8 = getelementptr [8 x i8], ptr @tens, i64 %7
+  %9 = getelementptr i8, ptr %8, i64 -8
+  %10 = load double, ptr %9, align 8, !tbaa !31
   %i.dk = fdiv double 5.000000e-01, %10
   %i.dl = fsub double %i.dk, %i.de                ; 2 uses
   %i.dm = fptosi double %.sroa.090.5 to i32       ; 2 uses
@@ -1210,6 +1209,7 @@ bb.aq:                                            ; preds = %bb.ap
   %i.do = fsub double %.sroa.090.5, %i.dn         ; 2 uses
   %i.dp = trunc i32 %i.dm to i8
   %i.dq = add i8 %i.dp, 48
+  %11 = getelementptr i8, ptr %i.bo, i64 1        ; 2 uses
   store i8 %i.dq, ptr %i.bo, align 1, !tbaa !23
   %i.dr = fcmp olt double %i.do, %i.dl
   br i1 %i.dr, label %Bclear.exit649, label %.lr.ph948.preheader
@@ -1246,13 +1246,13 @@ bb.as:                                            ; preds = %bb.ar
   br i1 %i.eg, label %Bclear.exit649, label %.lr.ph948
 
 bb.at:                                            ; preds = %bb.ap
-  %12 = fmul double %10, %i.de                    ; 2 uses
   %i.eh = fptosi double %.sroa.090.5 to i32       ; 2 uses
   %i.ei = sitofp i32 %i.eh to double
   %i.ej = fsub double %.sroa.090.5, %i.ei         ; 3 uses
   %i.ek = fcmp oeq double %i.ej, 0.000000e+00
   %i.el = trunc i32 %i.eh to i8                   ; 2 uses
   %i.em = add i8 %i.el, 48
+  %12 = getelementptr i8, ptr %i.bo, i64 1        ; 2 uses
   store i8 %i.em, ptr %i.bo, align 1, !tbaa !23
   %i.en = icmp eq i32 %.1415, 1
   %i.eo = or i1 %i.ek, %i.en
@@ -1261,13 +1261,18 @@ bb.at:                                            ; preds = %bb.ap
 ._crit_edge955:                                   ; preds = %.lr.ph954, %bb.at
   %.lcssa926 = phi double [ %i.ej, %bb.at ], [ %i.fd, %.lr.ph954 ] ; 2 uses
   %.lcssa925 = phi i8 [ %i.el, %bb.at ], [ %i.ff, %.lr.ph954 ]
-  %.lcssa924 = phi ptr [ %11, %bb.at ], [ %i.fh, %.lr.ph954 ] ; 3 uses
-  %i.ep = fadd double %12, 5.000000e-01
+  %.lcssa924 = phi ptr [ %12, %bb.at ], [ %i.fh, %.lr.ph954 ] ; 3 uses
+  %13 = zext nneg i32 %.1415 to i64
+  %14 = getelementptr [8 x i8], ptr @tens, i64 %13
+  %15 = getelementptr i8, ptr %14, i64 -8
+  %16 = load double, ptr %15, align 8, !tbaa !31
+  %17 = fmul double %16, %i.de                    ; 2 uses
+  %i.ep = fadd double %17, 5.000000e-01
   %i.eq = fcmp ogt double %.lcssa926, %i.ep
   br i1 %i.eq, label %.loopexit830, label %bb.au
 
 bb.au:                                            ; preds = %._crit_edge955
-  %i.er = fsub double 5.000000e-01, %12
+  %i.er = fsub double 5.000000e-01, %17
   %i.es = fcmp olt double %.lcssa926, %i.er
   br i1 %i.es, label %.preheader827, label %bb.av
 
@@ -1284,7 +1289,7 @@ bb.av:                                            ; preds = %bb.au
   br i1 %.not500, label %.loopexit831.thread, label %.loopexit830
 
 .lr.ph954:                                        ; preds = %bb.at, %.lr.ph954
-  %i.ex = phi ptr [ %i.fh, %.lr.ph954 ], [ %11, %bb.at ] ; 2 uses
+  %i.ex = phi ptr [ %i.fh, %.lr.ph954 ], [ %12, %bb.at ] ; 2 uses
   %spec.select561952 = phi i32 [ %spec.select561, %.lr.ph954 ], [ %.1415, %bb.at ]
   %i.ey = phi double [ %i.fd, %.lr.ph954 ], [ %i.ej, %bb.at ]
   %.5432951 = phi i32 [ %i.ez, %.lr.ph954 ], [ 1, %bb.at ]

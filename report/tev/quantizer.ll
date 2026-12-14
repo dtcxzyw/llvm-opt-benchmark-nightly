@@ -205,8 +205,7 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 .lr.ph60:                                         ; preds = %bb.e
-  %i.am = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.af) #21 ; 6 uses
-  %8 = getelementptr i8, ptr %i.am, i64 %i.af     ; 2 uses
+  %i.am = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.af) #21 ; 5 uses
   call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.am, i8 0, i64 %i.af, i1 false), !tbaa !17
   %min.iters.check82 = icmp ult i64 %i.ag, 8
   br i1 %min.iters.check82, label %scalar.ph81.preheader, label %vector.ph83
@@ -237,7 +236,7 @@ vector.body85:                                    ; preds = %vector.body85, %vec
 
 middle.block90:                                   ; preds = %vector.body85
   %cmp.n91 = icmp eq i64 %i.ag, %n.vec84
-  br i1 %cmp.n91, label %._crit_edge61, label %scalar.ph81.preheader
+  br i1 %cmp.n91, label %._crit_edge61.loopexit, label %scalar.ph81.preheader
 
 scalar.ph81.preheader:                            ; preds = %.lr.ph60, %middle.block90
   %.03759.ph = phi i64 [ 0, %.lr.ph60 ], [ %n.vec84, %middle.block90 ]
@@ -322,9 +321,13 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %exitcond.not.3 = icmp eq i64 %i.cb, %i.v
   br i1 %exitcond.not.3, label %._crit_edge, label %scalar.ph, !llvm.loop !49
 
-._crit_edge61:                                    ; preds = %scalar.ph81, %middle.block90, %_ZNSt3__111nth_elementB8nn180100INS_11__wrap_iterIPfEEEEvT_S4_S4_.exit
-  %9 = phi ptr [ null, %_ZNSt3__111nth_elementB8nn180100INS_11__wrap_iterIPfEEEEvT_S4_S4_.exit ], [ %i.am, %middle.block90 ], [ %i.am, %scalar.ph81 ] ; 5 uses
-  %10 = phi ptr [ null, %_ZNSt3__111nth_elementB8nn180100INS_11__wrap_iterIPfEEEEvT_S4_S4_.exit ], [ %8, %middle.block90 ], [ %8, %scalar.ph81 ] ; 3 uses
+._crit_edge61.loopexit:                           ; preds = %scalar.ph81, %middle.block90
+  %8 = getelementptr i8, ptr %i.am, i64 %i.af
+  br label %._crit_edge61
+
+._crit_edge61:                                    ; preds = %._crit_edge61.loopexit, %_ZNSt3__111nth_elementB8nn180100INS_11__wrap_iterIPfEEEEvT_S4_S4_.exit
+  %9 = phi ptr [ null, %_ZNSt3__111nth_elementB8nn180100INS_11__wrap_iterIPfEEEEvT_S4_S4_.exit ], [ %i.am, %._crit_edge61.loopexit ] ; 5 uses
+  %10 = phi ptr [ null, %_ZNSt3__111nth_elementB8nn180100INS_11__wrap_iterIPfEEEEvT_S4_S4_.exit ], [ %8, %._crit_edge61.loopexit ] ; 3 uses
   %i.cc = ptrtoint ptr %10 to i64
   %i.cd = ptrtoint ptr %9 to i64
   %i.ce = sub i64 %i.cc, %i.cd                    ; 2 uses
@@ -453,7 +456,7 @@ scalar.ph81:                                      ; preds = %scalar.ph81.prehead
   store float %i.fi, ptr %i.fj, align 4, !tbaa !17
   %i.fk = add nuw i64 %.03759, 1                  ; 2 uses
   %exitcond66.not = icmp eq i64 %i.fk, %i.ag
-  br i1 %exitcond66.not, label %._crit_edge61, label %scalar.ph81, !llvm.loop !50
+  br i1 %exitcond66.not, label %._crit_edge61.loopexit, label %scalar.ph81, !llvm.loop !50
 
 bb.h:                                             ; preds = %_ZNSt3__111nth_elementB8nn180100INS_11__wrap_iterIPfEEEEvT_S4_S4_.exit42
   %i.fl = load i32, ptr %3, align 8, !tbaa !31    ; 4 uses

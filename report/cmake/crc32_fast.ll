@@ -48,9 +48,8 @@ bb.a:
   %.0.lcssa.i = phi ptr [ %0, %.preheader.i ], [ %i.e, %.lr.ph.i ] ; 3 uses
   %i.r = and i64 %.034.lcssa.i, -8                ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %.0.lcssa.i, i64 %i.r
-  %3 = and i64 %.034.lcssa.i, 7                   ; 2 uses
   %.not60.i = icmp eq i64 %i.r, 0
-  br i1 %.not60.i, label %.loopexit.i.a, label %.lr.ph49.i
+  br i1 %.not60.i, label %.loopexit.i, label %.lr.ph49.i
 
 .lr.ph49.i:                                       ; preds = %._crit_edge.i, %.lr.ph49.i
   %.147.i = phi ptr [ %i.an, %.lr.ph49.i ], [ %.0.lcssa.i, %._crit_edge.i ] ; 3 uses
@@ -104,12 +103,18 @@ bb.a:
   %i.bl = xor i32 %i.bk, %i.bb
   %i.bm = xor i32 %i.bl, %i.bf                    ; 2 uses
   %i.bn = icmp ult ptr %i.an, %i.s
-  br i1 %i.bn, label %.lr.ph49.i, label %.loopexit.i.a, !llvm.loop !10
+  br i1 %i.bn, label %.lr.ph49.i, label %.loopexit.i, !llvm.loop !10
 
-.loopexit.i.a:                                    ; preds = %.lr.ph49.i, %._crit_edge.i, %bb.a
-  %.135.i = phi i64 [ %1, %bb.a ], [ %3, %._crit_edge.i ], [ %3, %.lr.ph49.i ] ; 5 uses
-  %.232.i = phi i32 [ %i.a, %bb.a ], [ %.030.lcssa.i, %._crit_edge.i ], [ %i.bm, %.lr.ph49.i ] ; 4 uses
-  %.2.i = phi ptr [ %0, %bb.a ], [ %.0.lcssa.i, %._crit_edge.i ], [ %i.an, %.lr.ph49.i ] ; 3 uses
+.loopexit.i:                                      ; preds = %.lr.ph49.i, %._crit_edge.i
+  %.131.lcssa.i = phi i32 [ %.030.lcssa.i, %._crit_edge.i ], [ %i.bm, %.lr.ph49.i ]
+  %.1.lcssa.i = phi ptr [ %.0.lcssa.i, %._crit_edge.i ], [ %i.an, %.lr.ph49.i ]
+  %3 = and i64 %.034.lcssa.i, 7
+  br label %.loopexit.i.a
+
+.loopexit.i.a:                                    ; preds = %.loopexit.i, %bb.a
+  %.135.i = phi i64 [ %1, %bb.a ], [ %3, %.loopexit.i ] ; 5 uses
+  %.232.i = phi i32 [ %i.a, %bb.a ], [ %.131.lcssa.i, %.loopexit.i ] ; 4 uses
+  %.2.i = phi ptr [ %0, %bb.a ], [ %.1.lcssa.i, %.loopexit.i ] ; 3 uses
   %.not3952.i = icmp eq i64 %.135.i, 0
   br i1 %.not3952.i, label %crc32_generic.exit, label %.lr.ph57.i.preheader
 

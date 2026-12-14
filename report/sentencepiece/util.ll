@@ -204,8 +204,6 @@ _ZN4absl12lts_2026052623inlined_vector_internal13MallocAdapterISaIjELb0EE8Alloca
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
   %n.vec = and i64 %.sink1.i, 9223372036854775800 ; 4 uses
-  %2 = shl i64 %n.vec, 2
-  %3 = getelementptr i8, ptr %.sink2.i, i64 %2
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -224,6 +222,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.s, label %middle.block, label %vector.body, !llvm.loop !195
 
 middle.block:                                     ; preds = %vector.body
+  %2 = shl i64 %n.vec, 2
+  %3 = getelementptr i8, ptr %.sink2.i, i64 %2
   %cmp.n = icmp eq i64 %.sink1.i, %n.vec
   br i1 %cmp.n, label %_ZN4absl12lts_2026052623inlined_vector_internal17ConstructElementsISaIjENS1_20IteratorValueAdapterIS3_St13move_iteratorIPjEEEEEvRNS0_13type_identityIT_E4typeENSt16allocator_traitsISA_E7pointerERT0_NSF_9size_typeE.exit, label %.lr.ph.i.preheader32
 
@@ -578,16 +578,14 @@ bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d,
   %i.z = phi i64 [ 11, %.lr.ph.i.i.i.preheader ], [ 7, %bb.b ], [ %i.y, %bb.d ], [ 5, %bb.c ] ; 2 uses
   %i.aa = sub i64 %i.k, %i.z
   %i.ab = lshr i64 %i.aa, 1                       ; 5 uses
-  %3 = add nuw i64 %i.ab, %i.z                    ; 4 uses
-  %i.ac = add nsw i64 %i.r, 1                     ; 4 uses
-  %.sroa.speculated = tail call i64 @llvm.umax.i64(i64 %i.ac, i64 %i.k) ; 4 uses
+  %i.ac = add nuw i64 %i.ab, %i.z                 ; 4 uses
   %i.ad = trunc i64 %i.r to i32
   %i.ae = add i32 %i.ad, 1371501266               ; 2 uses
   %i.af = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.ab ; 2 uses
   %i.ag = load i32, ptr %i.af, align 4, !tbaa !22
   %i.ah = add i32 %i.ag, 1371501266
   store i32 %i.ah, ptr %i.af, align 4, !tbaa !22
-  %i.ai = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %3 ; 2 uses
+  %i.ai = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.ac ; 2 uses
   %i.aj = load i32, ptr %i.ai, align 4, !tbaa !22
   %i.ak = add i32 %i.aj, %i.ae
   store i32 %i.ak, ptr %i.ai, align 4, !tbaa !22
@@ -596,11 +594,14 @@ bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d,
   br i1 %.not130, label %.preheader129, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.e
-  %umax = tail call i64 @llvm.umax.i64(i64 %i.ac, i64 2)
+  %3 = add nsw i64 %i.r, 1                        ; 2 uses
+  %umax = tail call i64 @llvm.umax.i64(i64 %3, i64 2)
   br label %.lr.ph
 
 .preheader129:                                    ; preds = %.lr.ph, %bb.e
-  %i.al = icmp ugt i64 %i.k, %i.ac
+  %.pre-phi = phi i64 [ 1, %bb.e ], [ %3, %.lr.ph ] ; 3 uses
+  %.sroa.speculated = tail call i64 @llvm.umax.i64(i64 %.pre-phi, i64 %i.k) ; 4 uses
+  %i.al = icmp ugt i64 %i.k, %.pre-phi
   br i1 %i.al, label %.lr.ph133, label %.preheader
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
@@ -608,7 +609,7 @@ bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d,
   %i.am = urem i64 %.0131, %i.k                   ; 2 uses
   %i.an = add i64 %.0131, %i.ab
   %i.ao = urem i64 %i.an, %i.k
-  %i.ap = add i64 %.0131, %3
+  %i.ap = add i64 %.0131, %i.ac
   %i.aq = urem i64 %i.ap, %i.k
   %i.ar = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.am ; 2 uses
   %i.as = load i32, ptr %i.ar, align 4, !tbaa !22
@@ -645,11 +646,11 @@ bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d,
   br i1 %i.bp, label %.lr.ph135, label %.loopexit
 
 .lr.ph133:                                        ; preds = %.preheader129, %.lr.ph133
-  %.0115132 = phi i64 [ %i.co, %.lr.ph133 ], [ %i.ac, %.preheader129 ] ; 5 uses
+  %.0115132 = phi i64 [ %i.co, %.lr.ph133 ], [ %.pre-phi, %.preheader129 ] ; 5 uses
   %i.bq = urem i64 %.0115132, %i.k                ; 2 uses
   %i.br = add i64 %.0115132, %i.ab
   %i.bs = urem i64 %i.br, %i.k
-  %i.bt = add i64 %.0115132, %3
+  %i.bt = add i64 %.0115132, %i.ac
   %i.bu = urem i64 %i.bt, %i.k
   %i.bv = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.bq ; 2 uses
   %i.bw = load i32, ptr %i.bv, align 4, !tbaa !22
@@ -682,7 +683,7 @@ bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d,
   %i.cp = urem i64 %.0114134, %i.k                ; 2 uses
   %i.cq = add i64 %.0114134, %i.ab
   %i.cr = urem i64 %i.cq, %i.k
-  %i.cs = add i64 %.0114134, %3
+  %i.cs = add i64 %.0114134, %i.ac
   %i.ct = urem i64 %i.cs, %i.k
   %i.cu = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.cp ; 2 uses
   %i.cv = load i32, ptr %i.cu, align 4, !tbaa !22
@@ -1045,9 +1046,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.i21.pr
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.aq, 4611686018427387900     ; 3 uses
-  %4 = shl i64 %n.vec, 3                          ; 2 uses
-  %5 = getelementptr i8, ptr %i.ak, i64 %4        ; 2 uses
-  %6 = getelementptr i8, ptr %i.z, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1070,6 +1068,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ay, label %middle.block, label %vector.body, !llvm.loop !222
 
 middle.block:                                     ; preds = %vector.body
+  %4 = shl i64 %n.vec, 3                          ; 2 uses
+  %5 = getelementptr i8, ptr %i.ak, i64 %4        ; 2 uses
+  %6 = getelementptr i8, ptr %i.z, i64 %4
   %cmp.n = icmp eq i64 %i.aq, %n.vec
   br i1 %cmp.n, label %_ZNSt6vectorISt6threadSaIS0_EE11_S_relocateEPS0_S3_S3_RS1_.exit22.i, label %.lr.ph.i.i.i.i21.preheader55
 

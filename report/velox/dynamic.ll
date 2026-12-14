@@ -205,9 +205,8 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a, %._crit_edge
   %i.j = phi i64 [ %i.c, %bb.a ], [ %i.bf, %._crit_edge ]
-  %.pn48 = phi ptr [ %i.h, %bb.a ], [ %.038, %._crit_edge ] ; 4 uses
-  %.pn49 = phi ptr [ %i.i, %bb.a ], [ %.037, %._crit_edge ] ; 4 uses
-  %.037 = getelementptr i8, ptr %.pn49, i64 -128  ; 2 uses
+  %.pn48 = phi ptr [ %i.h, %bb.a ], [ %.038, %._crit_edge ] ; 5 uses
+  %.pn49 = phi ptr [ %i.i, %bb.a ], [ %.037103, %._crit_edge ] ; 5 uses
   %.038 = getelementptr i8, ptr %.pn48, i64 -128  ; 4 uses
   %i.k = getelementptr i8, ptr %.pn48, i64 -114
   %i.l = load i8, ptr %i.k, align 2, !tbaa !226
@@ -226,15 +225,21 @@ bb.b:                                             ; preds = %bb.a, %._crit_edge
   %i.w = and i16 %i.v, 16383                      ; 2 uses
   %.sroa.070.0.extract.trunc = zext nneg i16 %i.w to i32 ; 2 uses
   %cond = icmp eq i16 %i.w, 0
-  br i1 %cond, label %._crit_edge, label %.lr.ph
+  br i1 %cond, label %.preheader.thread, label %.lr.ph
+
+.preheader.thread:                                ; preds = %bb.b
+  %.037102 = getelementptr i8, ptr %.pn49, i64 -128
+  br label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.b
-  %i.x = getelementptr i8, ptr %.pn48, i64 -112   ; 2 uses
+  %i.x = getelementptr i8, ptr %.pn48, i64 -112
   br label %bb.c
 
 .lr.ph98:                                         ; preds = %_ZN5folly3f146detail13DenseMaskIter4nextEv.exit
+  %.037 = getelementptr i8, ptr %.pn49, i64 -128  ; 2 uses
   %i.y = icmp ne ptr %.038, @_ZZN5folly3f146detail20getF14EmptyTagVectorEvE8instance
   tail call void @llvm.assume(i1 %i.y)
+  %2 = getelementptr i8, ptr %.pn48, i64 -112
   %i.z = getelementptr i8, ptr %.pn49, i64 -112   ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.z) ]
   br label %bb.e
@@ -284,7 +289,7 @@ _ZN5folly3f146detail13DenseMaskIter4nextEv.exit65: ; preds = %bb.e, %bb.f
   %.sroa.070.1 = lshr i32 %.sroa.070.096, %.pn    ; 2 uses
   %.sroa.872.1 = add i32 %.sroa.872.1.in, 1
   %i.al = zext i32 %.sroa.872.1.in to i64         ; 2 uses
-  %i.am = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %i.al
+  %i.am = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.al
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !214 ; 2 uses
   %i.ao = getelementptr inbounds nuw [8 x i8], ptr %i.z, i64 %.097
   %i.ap = tail call noalias noundef nonnull dereferenceable(80) ptr @_Znwm(i64 noundef 80) #38, !inline_history !514 ; 5 uses
@@ -338,8 +343,9 @@ _ZN5folly3f146detail8F14ChunkIPSt4pairIKNS_7dynamicES4_EE6setTagEmm.exit: ; pred
   %.not87 = icmp eq i32 %.sroa.070.1, 0
   br i1 %.not87, label %._crit_edge, label %bb.e, !llvm.loop !517
 
-._crit_edge:                                      ; preds = %_ZN5folly3f146detail8F14ChunkIPSt4pairIKNS_7dynamicES4_EE6setTagEmm.exit, %bb.b
-  %i.bf = phi i64 [ %i.j, %bb.b ], [ %i.bd, %_ZN5folly3f146detail8F14ChunkIPSt4pairIKNS_7dynamicES4_EE6setTagEmm.exit ] ; 2 uses
+._crit_edge:                                      ; preds = %_ZN5folly3f146detail8F14ChunkIPSt4pairIKNS_7dynamicES4_EE6setTagEmm.exit, %.preheader.thread
+  %.037103 = phi ptr [ %.037102, %.preheader.thread ], [ %.037, %_ZN5folly3f146detail8F14ChunkIPSt4pairIKNS_7dynamicES4_EE6setTagEmm.exit ]
+  %i.bf = phi i64 [ %i.j, %.preheader.thread ], [ %i.bd, %_ZN5folly3f146detail8F14ChunkIPSt4pairIKNS_7dynamicES4_EE6setTagEmm.exit ] ; 2 uses
   %i.bg = load i64, ptr %i.a, align 8, !tbaa !210
   %.not.unshifted = xor i64 %i.bg, %i.bf
   %.not = icmp ult i64 %.not.unshifted, 256

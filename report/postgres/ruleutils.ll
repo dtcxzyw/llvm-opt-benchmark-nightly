@@ -202,7 +202,7 @@ bb.a:
   %2 = alloca %struct.StringInfoData, align 8     ; 33 uses
   %3 = alloca [1 x %struct.ScanKeyData], align 16 ; 4 uses
   %4 = alloca %struct.deparse_context, align 8    ; 11 uses
-  %5 = alloca %struct.deparse_namespace, align 8  ; 10 uses
+  %5 = alloca %struct.deparse_namespace, align 8  ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
   %i.a = tail call ptr @table_open(i32 noundef 2620, i32 noundef 1) #11 ; 4 uses
@@ -605,13 +605,13 @@ bb.bm:                                            ; preds = %bb.bj, %bb.bl, %bb.
   %i.hs = getelementptr inbounds nuw i8, ptr %5, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.hs, i8 0, i64 24, i1 false)
   call fastcc void @set_rtable_names(ptr noundef nonnull %5, ptr noundef null, ptr noundef null)
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   %i.ht = load ptr, ptr %5, align 8               ; 3 uses
   %.not.i28.i = icmp eq ptr %i.ht, null
   %i.hu = getelementptr inbounds nuw i8, ptr %i.ht, i64 4 ; 2 uses
   br i1 %.not.i28.i, label %.preheader.i.thread, label %.split
 
 .preheader.i.thread:                              ; preds = %bb.bm
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 16
   store ptr null, ptr %6, align 8
   br label %set_simple_column_names.exit
 
@@ -632,7 +632,8 @@ list_length.exit.i:                               ; preds = %bb.bn, %.split
   br i1 %i.hz, label %bb.bo, label %.preheader.i
 
 .preheader.i:                                     ; preds = %list_length.exit.i
-  store ptr %storemerge.i, ptr %6, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %5, i64 16
+  store ptr %storemerge.i, ptr %7, align 8
   %i.ia = getelementptr inbounds nuw i8, ptr %storemerge.i, i64 4
   %i.ib = getelementptr inbounds nuw i8, ptr %i.ht, i64 16
   %i.ic = getelementptr inbounds nuw i8, ptr %storemerge.i, i64 16

@@ -202,9 +202,14 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %.noex
   %min.iters.check = icmp samesign ult i64 %i.as, 28
   br i1 %min.iters.check, label %.lr.ph.i.preheader43, label %vector.memcheck
 
-.lr.ph.i.preheader43:                             ; preds = %vector.body, %vector.memcheck, %.lr.ph.i.preheader
-  %.ph = phi ptr [ %i.ag, %vector.memcheck ], [ %i.ag, %.lr.ph.i.preheader ], [ %3, %vector.body ]
-  %.ph44 = phi i64 [ 0, %vector.memcheck ], [ 0, %.lr.ph.i.preheader ], [ %n.vec, %vector.body ]
+.lr.ph.i.preheader43.loopexit:                    ; preds = %vector.body
+  %2 = shl nuw i64 %n.vec, 4
+  %3 = getelementptr i8, ptr %i.ag, i64 %2
+  br label %.lr.ph.i.preheader43
+
+.lr.ph.i.preheader43:                             ; preds = %.lr.ph.i.preheader43.loopexit, %vector.memcheck, %.lr.ph.i.preheader
+  %.ph = phi ptr [ %i.ag, %vector.memcheck ], [ %i.ag, %.lr.ph.i.preheader ], [ %3, %.lr.ph.i.preheader43.loopexit ]
+  %.ph44 = phi i64 [ 0, %vector.memcheck ], [ 0, %.lr.ph.i.preheader ], [ %n.vec, %.lr.ph.i.preheader43.loopexit ]
   br label %.lr.ph.i
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.preheader
@@ -234,8 +239,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.preheader
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.as, 1152921504606846974     ; 3 uses
-  %2 = shl nuw i64 %n.vec, 4
-  %3 = getelementptr i8, ptr %i.ag, i64 %2
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -260,7 +263,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x float> %i.bl, ptr %i.br, align 4, !alias.scope !532, !noalias !528
   %index.next = add nuw i64 %index, 2             ; 2 uses
   %i.bs = icmp eq i64 %index.next, %n.vec
-  br i1 %i.bs, label %.lr.ph.i.preheader43, label %vector.body, !llvm.loop !518
+  br i1 %i.bs, label %.lr.ph.i.preheader43.loopexit, label %vector.body, !llvm.loop !518
 
 bb.k:                                             ; preds = %.invoke.i
   %i.bt = landingpad { ptr, i32 }

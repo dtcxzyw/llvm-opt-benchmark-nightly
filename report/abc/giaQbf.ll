@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.t, %Vec_IntAlloc
   %.val77120 = phi ptr [ %i.v, %Vec_IntAlloc.exit ], [ %.val77128, %bb.t ] ; 5 uses
   %.promoted96 = phi i32 [ %spec.store.select.i, %Vec_IntAlloc.exit ], [ %.promoted96116132, %bb.t ] ; 3 uses
   %.055 = phi i32 [ 1, %Vec_IntAlloc.exit ], [ %i.bv, %bb.t ] ; 3 uses
-  %.053 = phi i32 [ 0, %Vec_IntAlloc.exit ], [ %8, %bb.t ] ; 3 uses
+  %.053 = phi i32 [ 0, %Vec_IntAlloc.exit ], [ %11, %bb.t ] ; 4 uses
   %i.ac = call i32 @sat_solver_solve(ptr noundef %i.j, ptr noundef null, ptr noundef null, i64 noundef %i.w, i64 noundef 0, i64 noundef 0, i64 noundef 0) #28 ; 2 uses
   switch i32 %i.ac, label %bb.e [
     i32 -1, label %.loopexit.loopexit
@@ -213,7 +213,6 @@ bb.d:                                             ; preds = %bb.t, %Vec_IntAlloc
   ]
 
 bb.e:                                             ; preds = %bb.d
-  %8 = add nuw nsw i32 %.053, 1                   ; 3 uses
   %.val7092 = load i32, ptr %i.m, align 8, !tbaa !39
   %.val7193 = load ptr, ptr %i.n, align 8, !tbaa !41
   %i.ad = getelementptr i8, ptr %.val7193, i64 4
@@ -295,9 +294,11 @@ Vec_IntPush.exit:                                 ; preds = %bb.i, %bb.h, %bb.m,
   br i1 %i.bc, label %.lr.ph, label %bb.n, !llvm.loop !136
 
 bb.n:                                             ; preds = %Vec_IntPush.exit
+  %8 = add nuw nsw i32 %.053, 1                   ; 2 uses
   br i1 %.not, label %bb.p, label %.lr.ph104
 
 .thread:                                          ; preds = %bb.e
+  %9 = add nuw nsw i32 %.053, 1                   ; 2 uses
   br i1 %.not, label %bb.p, label %.thread133
 
 .thread133:                                       ; preds = %.thread
@@ -324,10 +325,12 @@ bb.o:                                             ; preds = %.lr.ph104, %bb.o
   %.val77127139 = phi ptr [ %.val77120, %.thread133 ], [ %storemerge101, %bb.o ]
   %.val129138 = phi i64 [ 0, %.thread133 ], [ %indvars.iv.next, %bb.o ]
   %.promoted96116131137 = phi i32 [ %.promoted96, %.thread133 ], [ %spec.select.sink.i97, %bb.o ]
+  %10 = phi i32 [ %9, %.thread133 ], [ %8, %bb.o ]
   %putchar = call i32 @putchar(i32 10)            ; 0 uses
   br label %bb.p
 
 bb.p:                                             ; preds = %.thread, %.critedge, %bb.n
+  %11 = phi i32 [ %9, %.thread ], [ %10, %.critedge ], [ %8, %bb.n ] ; 3 uses
   %.promoted96116132 = phi i32 [ %.promoted96, %.thread ], [ %.promoted96116131137, %.critedge ], [ %spec.select.sink.i97, %bb.n ]
   %.val130 = phi i64 [ 0, %.thread ], [ %.val129138, %.critedge ], [ %indvars.iv.next, %bb.n ]
   %.val77128 = phi ptr [ %.val77120, %.thread ], [ %.val77127139, %.critedge ], [ %storemerge101, %bb.n ] ; 5 uses
@@ -370,7 +373,7 @@ bb.t:                                             ; preds = %Abc_Clock.exit80, %
 
 .loopexit:                                        ; preds = %bb.p, %Abc_Clock.exit80, %bb.d, %.loopexit.loopexit
   %i.bw = phi ptr [ %.val77120, %bb.d ], [ %.val77128, %bb.p ], [ %.val77128, %Abc_Clock.exit80 ], [ %.val77120, %.loopexit.loopexit ] ; 2 uses
-  %.154.ph = phi i32 [ %.053, %bb.d ], [ %8, %bb.p ], [ %8, %Abc_Clock.exit80 ], [ %.053, %.loopexit.loopexit ] ; 3 uses
+  %.154.ph = phi i32 [ %.053, %bb.d ], [ %11, %bb.p ], [ %11, %Abc_Clock.exit80 ], [ %.053, %.loopexit.loopexit ] ; 3 uses
   %i.bx = phi i1 [ false, %bb.d ], [ true, %bb.p ], [ false, %Abc_Clock.exit80 ], [ true, %.loopexit.loopexit ]
   %.1.ph = phi i32 [ %i.ac, %bb.d ], [ 1, %bb.p ], [ 0, %Abc_Clock.exit80 ], [ 1, %.loopexit.loopexit ]
   call void @sat_solver_delete(ptr noundef %i.j) #28

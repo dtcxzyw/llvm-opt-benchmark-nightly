@@ -205,12 +205,10 @@ _ZN6icu_7812LocalPointerINS_15ConditionalCE32EED2Ev.exit.i: ; preds = %bb.ad, %b
 
 _ZN6icu_7820CollationDataBuilder18addConditionalCE32ERKNS_13UnicodeStringEjR10UErrorCode.exit: ; preds = %bb.y, %bb.aa, %_ZN6icu_7812LocalPointerINS_15ConditionalCE32EED2Ev.exit.i
   %.2.i = phi i32 [ -1, %bb.y ], [ -1, %bb.aa ], [ %..i, %_ZN6icu_7812LocalPointerINS_15ConditionalCE32EED2Ev.exit.i ] ; 2 uses
-  %3 = shl i32 %.2.i, 13
-  %4 = or disjoint i32 %3, 199                    ; 2 uses
   %i.fq = getelementptr inbounds nuw i8, ptr %i.et, i64 88
   %i.fr = load i32, ptr %i.fq, align 8            ; 2 uses
   %i.fs = icmp sgt i32 %i.fr, -1
-  br i1 %i.fs, label %.lr.ph, label %.loopexit112.a
+  br i1 %i.fs, label %.lr.ph, label %.loopexit112
 
 .lr.ph:                                           ; preds = %_ZN6icu_7820CollationDataBuilder18addConditionalCE32ERKNS_13UnicodeStringEjR10UErrorCode.exit, %_ZNK6icu_7815ConditionalCE3212prefixLengthEv.exit
   %i.ft = phi i32 [ %i.hp, %_ZNK6icu_7815ConditionalCE3212prefixLengthEv.exit ], [ %i.fr, %_ZN6icu_7820CollationDataBuilder18addConditionalCE32ERKNS_13UnicodeStringEjR10UErrorCode.exit ]
@@ -310,10 +308,15 @@ _ZNK6icu_7815ConditionalCE3212prefixLengthEv.exit: ; preds = %_ZN6icu_7820Collat
   %i.ho = getelementptr inbounds nuw i8, ptr %i.fw, i64 88
   %i.hp = load i32, ptr %i.ho, align 8            ; 2 uses
   %i.hq = icmp sgt i32 %i.hp, -1
-  br i1 %i.hq, label %.lr.ph, label %.loopexit112.a, !llvm.loop !126
+  br i1 %i.hq, label %.lr.ph, label %.loopexit112, !llvm.loop !126
 
-.loopexit112.a:                                   ; preds = %_ZNK6icu_7815ConditionalCE3212prefixLengthEv.exit, %_ZN6icu_7820CollationDataBuilder18addConditionalCE32ERKNS_13UnicodeStringEjR10UErrorCode.exit, %._crit_edge127.thread, %bb.r, %._crit_edge.thread, %bb.x, %bb.d, %bb.b, %bb.c
-  %.4 = phi i32 [ %1, %bb.b ], [ %i.l, %bb.c ], [ %1, %bb.d ], [ %i.ch, %._crit_edge127.thread ], [ %i.ep, %._crit_edge.thread ], [ %i.cd, %bb.r ], [ %i.el, %bb.x ], [ %4, %_ZN6icu_7820CollationDataBuilder18addConditionalCE32ERKNS_13UnicodeStringEjR10UErrorCode.exit ], [ %4, %_ZNK6icu_7815ConditionalCE3212prefixLengthEv.exit ]
+.loopexit112:                                     ; preds = %_ZNK6icu_7815ConditionalCE3212prefixLengthEv.exit, %_ZN6icu_7820CollationDataBuilder18addConditionalCE32ERKNS_13UnicodeStringEjR10UErrorCode.exit
+  %3 = shl i32 %.2.i, 13
+  %4 = or disjoint i32 %3, 199
+  br label %.loopexit112.a
+
+.loopexit112.a:                                   ; preds = %.loopexit112, %._crit_edge127.thread, %bb.r, %._crit_edge.thread, %bb.x, %bb.d, %bb.b, %bb.c
+  %.4 = phi i32 [ %1, %bb.b ], [ %i.l, %bb.c ], [ %1, %bb.d ], [ %i.ch, %._crit_edge127.thread ], [ %i.ep, %._crit_edge.thread ], [ %i.cd, %bb.r ], [ %i.el, %bb.x ], [ %4, %.loopexit112 ]
   ret i32 %.4
 }
 

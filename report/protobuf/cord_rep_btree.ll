@@ -205,7 +205,6 @@ bb.f:                                             ; preds = %_ZNK4absl12lts_2025
   %i.br = extractvalue { ptr, i32 } %i.bq, 0      ; 2 uses
   %i.bs = extractvalue { ptr, i32 } %i.bq, 1      ; 2 uses
   %i.bt = tail call { ptr, i32 } @_ZN4absl12lts_2025051213cord_internal12CordRepBtree10CopyPrefixEmb(ptr noundef nonnull align 8 dereferenceable(64) %i.bp, i64 noundef %.09.lcssa.i, i1 noundef zeroext true) ; 2 uses
-  %3 = extractvalue { ptr, i32 } %i.bt, 0         ; 2 uses
   %i.bu = extractvalue { ptr, i32 } %i.bt, 1      ; 2 uses
   %i.bv = add i64 %.sroa.043.0.lcssa, 1
   %i.bw = icmp eq i64 %i.bv, %.0.lcssa.i95
@@ -218,6 +217,7 @@ bb.f:                                             ; preds = %_ZNK4absl12lts_2025
 
 .preheader:                                       ; preds = %_ZN4absl12lts_2025051213cord_internal12CordRepBtree3NewEPNS1_7CordRepE.exit, %bb.f
   %.sroa.0120.0.lcssa = phi ptr [ %i.br, %bb.f ], [ %i.ca, %_ZN4absl12lts_2025051213cord_internal12CordRepBtree3NewEPNS1_7CordRepE.exit ] ; 2 uses
+  %3 = extractvalue { ptr, i32 } %i.bt, 0         ; 2 uses
   %.080159 = add nsw i32 %i.bu, 1                 ; 2 uses
   %i.bz = icmp slt i32 %.080159, %.178
   br i1 %i.bz, label %.lr.ph162, label %_ZN4absl12lts_2025051213cord_internal12_GLOBAL__N_113MakeSubstringEPNS1_7CordRepEmm.exit111
@@ -620,9 +620,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.i49
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.dc, 4611686018427387900     ; 4 uses
-  %3 = add nuw nsw i64 %n.vec, %i.cv              ; 2 uses
-  %4 = shl i64 %n.vec, 3
-  %5 = getelementptr i8, ptr %i.ca, i64 %4
   %invariant.gep = getelementptr [8 x i8], ptr %i.cw, i64 %i.cv
   br label %vector.body
 
@@ -642,6 +639,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.dl, label %middle.block, label %vector.body, !llvm.loop !183
 
 middle.block:                                     ; preds = %vector.body
+  %3 = add nuw nsw i64 %n.vec, %i.cv              ; 2 uses
+  %4 = shl i64 %n.vec, 3
+  %5 = getelementptr i8, ptr %i.ca, i64 %4
   %cmp.n = icmp eq i64 %i.dc, %n.vec
   br i1 %cmp.n, label %._crit_edge.loopexit.i, label %scalar.ph.preheader
 
@@ -1006,9 +1006,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.i48
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.dc, 4611686018427387900     ; 4 uses
-  %3 = add nsw i64 %i.ct, %n.vec
-  %4 = shl i64 %n.vec, 3
-  %5 = getelementptr i8, ptr %i.cb, i64 %4
   %i.di = getelementptr [8 x i8], ptr %i.cw, i64 %i.ct
   br label %vector.body
 
@@ -1028,6 +1025,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.dn, label %middle.block, label %vector.body, !llvm.loop !186
 
 middle.block:                                     ; preds = %vector.body
+  %3 = add nsw i64 %i.ct, %n.vec
+  %4 = shl i64 %n.vec, 3
+  %5 = getelementptr i8, ptr %i.cb, i64 %4
   %cmp.n = icmp eq i64 %i.dc, %n.vec
   br i1 %cmp.n, label %_ZN4absl12lts_2025051213cord_internal12CordRepBtree3AddILNS2_8EdgeTypeE0EEEvNS0_4SpanIKPNS1_7CordRepEEE.exit, label %scalar.ph.preheader
 
@@ -1430,15 +1430,13 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.ai = sub i64 %i.af, %i.ag
-  %.sroa.speculated = tail call i64 @llvm.umin.i64(i64 %i.ai, i64 %1) ; 10 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.s, i64 13
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 %i.ag ; 3 uses
+  %.sroa.speculated = tail call i64 @llvm.umin.i64(i64 %i.ai, i64 %1) ; 8 uses
   %i.aj = add i64 %.sroa.speculated, %i.ag
   store i64 %i.aj, ptr %i.s, align 8, !tbaa !64
   %i.ak = load i64, ptr %0, align 8, !tbaa !64
   %i.al = add i64 %i.ak, %.sroa.speculated
   store i64 %i.al, ptr %0, align 8, !tbaa !64
-  br i1 %.not33.not, label %.thread, label %.lr.ph38.preheader
+  br i1 %.not33.not, label %.thread.loopexit, label %.lr.ph38.preheader
 
 .lr.ph38.preheader:                               ; preds = %bb.e
   %wide.trip.count46 = zext i8 %i.c to i64        ; 2 uses
@@ -1483,7 +1481,7 @@ bb.e:                                             ; preds = %bb.d
 
 .thread.loopexit.unr-lcssa:                       ; preds = %.lr.ph38
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %.thread, label %.lr.ph38.epil.preheader
+  br i1 %lcmp.mod.not, label %.thread.loopexit, label %.lr.ph38.epil.preheader
 
 .lr.ph38.epil.preheader:                          ; preds = %.thread.loopexit.unr-lcssa, %.lr.ph38.preheader
   %indvars.iv43.epil.init = phi i64 [ 0, %.lr.ph38.preheader ], [ %indvars.iv.next44.3, %.thread.loopexit.unr-lcssa ]
@@ -1502,11 +1500,16 @@ bb.e:                                             ; preds = %bb.d
   %indvars.iv.next44.epil = add nuw nsw i64 %indvars.iv43.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.thread, label %.lr.ph38.epil, !llvm.loop !196
+  br i1 %epil.iter.cmp.not, label %.thread.loopexit, label %.lr.ph38.epil, !llvm.loop !196
 
-.thread:                                          ; preds = %.lr.ph, %.thread.loopexit.unr-lcssa, %.lr.ph38.epil, %bb.e, %bb.d, %._crit_edge, %bb.c
-  %.sroa.5.2 = phi i64 [ 0, %bb.d ], [ 0, %._crit_edge ], [ 0, %bb.c ], [ %.sroa.speculated, %bb.e ], [ %.sroa.speculated, %.thread.loopexit.unr-lcssa ], [ %.sroa.speculated, %.lr.ph38.epil ], [ 0, %.lr.ph ]
-  %.sroa.0.2 = phi ptr [ null, %bb.d ], [ null, %._crit_edge ], [ null, %bb.c ], [ %3, %bb.e ], [ %3, %.thread.loopexit.unr-lcssa ], [ %3, %.lr.ph38.epil ], [ null, %.lr.ph ]
+.thread.loopexit:                                 ; preds = %.thread.loopexit.unr-lcssa, %.lr.ph38.epil, %bb.e
+  %2 = getelementptr inbounds nuw i8, ptr %i.s, i64 13
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 %i.ag
+  br label %.thread
+
+.thread:                                          ; preds = %.lr.ph, %.thread.loopexit, %bb.d, %._crit_edge, %bb.c
+  %.sroa.5.2 = phi i64 [ 0, %bb.d ], [ 0, %._crit_edge ], [ 0, %bb.c ], [ %.sroa.speculated, %.thread.loopexit ], [ 0, %.lr.ph ]
+  %.sroa.0.2 = phi ptr [ null, %bb.d ], [ null, %._crit_edge ], [ null, %bb.c ], [ %3, %.thread.loopexit ], [ null, %.lr.ph ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
   %.fca.0.insert = insertvalue { ptr, i64 } poison, ptr %.sroa.0.2, 0
   %.fca.1.insert = insertvalue { ptr, i64 } %.fca.0.insert, i64 %.sroa.5.2, 1

@@ -203,7 +203,7 @@ tailrecurse.backedge.i.i:                         ; preds = %select.unfold.i.i, 
   br i1 %i.al, label %.loopexit, label %.lr.ph.split.i.i
 
 opal_interval_tree_find_node.exit:                ; preds = %bb.e, %bb.b
-  %.1.i.i = phi ptr [ %.tr2529.us.i.i, %bb.b ], [ %.tr2529.i.i, %bb.e ] ; 17 uses
+  %.1.i.i = phi ptr [ %.tr2529.us.i.i, %bb.b ], [ %.tr2529.i.i, %bb.e ] ; 19 uses
   %i.am = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 72 ; 2 uses
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !66 ; 4 uses
   %i.ao = icmp eq ptr %i.an, %i.l
@@ -211,15 +211,15 @@ opal_interval_tree_find_node.exit:                ; preds = %bb.e, %bb.b
   %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !69 ; 5 uses
   %i.ap = icmp eq ptr %.pre, %i.l
   %or.cond = select i1 %i.ao, i1 true, i1 %i.ap
-  %4 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 64 ; 3 uses
-  %5 = load ptr, ptr %4, align 8, !tbaa !68       ; 5 uses
-  %6 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 56 ; 2 uses
-  %7 = load i32, ptr %6, align 8, !tbaa !67       ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 3 uses
-  %9 = load ptr, ptr %8, align 8, !tbaa !69       ; 2 uses
   br i1 %or.cond, label %opal_interval_tree_find_node.exit._crit_edge, label %.preheader22.i.i
 
 opal_interval_tree_find_node.exit._crit_edge:     ; preds = %opal_interval_tree_find_node.exit
+  %4 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 64
+  %5 = load ptr, ptr %4, align 8, !tbaa !68       ; 4 uses
+  %6 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 56
+  %7 = load i32, ptr %6, align 8, !tbaa !67
+  %8 = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 2 uses
+  %9 = load ptr, ptr %8, align 8, !tbaa !69
   %i.aq = icmp eq ptr %9, %.1.i.i
   %i.ar = getelementptr inbounds nuw i8, ptr %5, i64 72
   %i.as = select i1 %i.aq, ptr %8, ptr %i.ar
@@ -270,9 +270,14 @@ bb.k:                                             ; preds = %bb.i
 
 opal_interval_tree_next.exit.i:                   ; preds = %.preheader22.i.i
   %i.bl = getelementptr inbounds nuw i8, ptr %.1.i.i19, i64 72 ; 2 uses
-  %i.bm = icmp eq ptr %9, %.1.i.i
-  %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 72
-  %i.bo = select i1 %i.bm, ptr %8, ptr %i.bn      ; 2 uses
+  %10 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 64 ; 3 uses
+  %11 = load ptr, ptr %10, align 8, !tbaa !68     ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 56 ; 2 uses
+  %13 = getelementptr inbounds nuw i8, ptr %11, i64 80 ; 2 uses
+  %14 = load ptr, ptr %13, align 8, !tbaa !69
+  %i.bm = icmp eq ptr %14, %.1.i.i
+  %i.bn = getelementptr inbounds nuw i8, ptr %11, i64 72
+  %i.bo = select i1 %i.bm, ptr %13, ptr %i.bn     ; 2 uses
   %.not.i = icmp eq ptr %.1.i.i19, %.pre
   br i1 %.not.i, label %bb.ah, label %bb.l
 
@@ -504,7 +509,7 @@ opal_interval_tree_node_copy.exit.i:              ; preds = %bb.w, %bb.r, %.thre
   %i.eh = getelementptr inbounds nuw i8, ptr %.lcssa36.i.i.i, i64 56 ; 2 uses
   %i.ei = getelementptr inbounds nuw i8, ptr %.1.i.i19, i64 56 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(72) %i.eh, ptr noundef nonnull readonly align 1 dereferenceable(72) %i.ei, i64 72, i1 false)
-  %i.ej = load i32, ptr %6, align 8, !tbaa !67
+  %i.ej = load i32, ptr %12, align 8, !tbaa !67
   store i32 %i.ej, ptr %i.eh, align 8, !tbaa !67
   %i.ek = load ptr, ptr %i.am, align 8, !tbaa !66 ; 2 uses
   %i.el = getelementptr inbounds nuw i8, ptr %.lcssa36.i.i.i, i64 72
@@ -516,7 +521,7 @@ opal_interval_tree_node_copy.exit.i:              ; preds = %bb.w, %bb.r, %.thre
   store ptr %i.en, ptr %i.eo, align 8, !tbaa !69
   %i.ep = getelementptr inbounds nuw i8, ptr %i.en, i64 64
   store ptr %.lcssa36.i.i.i, ptr %i.ep, align 8, !tbaa !68
-  %i.eq = load ptr, ptr %4, align 8, !tbaa !68
+  %i.eq = load ptr, ptr %10, align 8, !tbaa !68
   %i.er = getelementptr inbounds nuw i8, ptr %.lcssa36.i.i.i, i64 64
   store ptr %i.eq, ptr %i.er, align 8, !tbaa !68
   fence release
@@ -642,13 +647,14 @@ bb.ag:                                            ; preds = %bb.ae
   br label %opal_interval_tree_delete_leaf.exit
 
 bb.ah:                                            ; preds = %opal_interval_tree_next.exit.i
+  %15 = load i32, ptr %12, align 8, !tbaa !67
   %i.gx = getelementptr inbounds nuw i8, ptr %.1.i.i19, i64 56 ; 2 uses
   %i.gy = load i32, ptr %i.gx, align 8, !tbaa !67
-  store i32 %7, ptr %i.gx, align 8, !tbaa !67
+  store i32 %15, ptr %i.gx, align 8, !tbaa !67
   store ptr %i.an, ptr %i.bl, align 8, !tbaa !66
   %i.gz = getelementptr inbounds nuw i8, ptr %i.an, i64 64
   store ptr %.1.i.i19, ptr %i.gz, align 8, !tbaa !68
-  %i.ha = load ptr, ptr %4, align 8, !tbaa !68
+  %i.ha = load ptr, ptr %10, align 8, !tbaa !68
   %i.hb = getelementptr inbounds nuw i8, ptr %.1.i.i19, i64 64
   store ptr %i.ha, ptr %i.hb, align 8, !tbaa !68
   fence release
