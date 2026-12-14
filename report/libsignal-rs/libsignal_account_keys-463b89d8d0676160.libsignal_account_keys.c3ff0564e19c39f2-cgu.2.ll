@@ -204,13 +204,15 @@ bb.f:                                             ; preds = %bb.c
   unreachable
 
 bb.g:                                             ; preds = %bb.e, %_RNvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsgPhy1OgDtny_22libsignal_account_keys.exit12.i, %_RNvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsgPhy1OgDtny_22libsignal_account_keys.exit16.i, %_RNvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsgPhy1OgDtny_22libsignal_account_keys.exit14.i
-  %.sroa.4.0.i.ph = phi i32 [ %i.bi, %_RNvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsgPhy1OgDtny_22libsignal_account_keys.exit14.i ], [ %i.bt, %_RNvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsgPhy1OgDtny_22libsignal_account_keys.exit16.i ], [ %i.ax, %_RNvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsgPhy1OgDtny_22libsignal_account_keys.exit12.i ], [ %i.az, %bb.e ] ; 2 uses
-  %i.bu = icmp samesign ult i32 %.sroa.4.0.i.ph, 1114112
+  %.sroa.4.0.i.ph = phi i32 [ %i.bi, %_RNvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsgPhy1OgDtny_22libsignal_account_keys.exit14.i ], [ %i.bt, %_RNvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsgPhy1OgDtny_22libsignal_account_keys.exit16.i ], [ %i.ax, %_RNvXs2J_NtNtCsgxBkk5gSRhY_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCsgPhy1OgDtny_22libsignal_account_keys.exit12.i ], [ %i.az, %bb.e ]
+  %3 = freeze i32 %.sroa.4.0.i.ph                 ; 2 uses
+  %i.bu = icmp samesign ult i32 %3, 1114112
   tail call void @llvm.assume(i1 %i.bu)
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 1, ptr %i.bv, align 8
-  %.sroa.47.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %.sroa.4.0.i.ph, ptr %.sroa.47.0..sroa_idx, align 4
+  %4 = zext nneg i32 %3 to i64
+  %5 = shl nuw nsw i64 %4, 32
+  %6 = or disjoint i64 %5, 1
+  store i64 %6, ptr %i.bv, align 8
   store i8 1, ptr %0, align 8
   br label %bb.h
 

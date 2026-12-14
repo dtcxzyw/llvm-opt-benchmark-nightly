@@ -202,9 +202,10 @@ define dso_local void @_ZN4i18n12phonenumbers11PhoneNumberC2ERKS1_(ptr noundef n
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !35
-  store i32 %i.d, ptr %i.b, align 8, !tbaa !35
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 20
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  %2 = freeze i32 %i.d
+  %3 = zext i32 %2 to i64
+  store i64 %3, ptr %i.b, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -212,7 +213,7 @@ define dso_local void @_ZN4i18n12phonenumbers11PhoneNumberC2ERKS1_(ptr noundef n
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 68
   store i32 0, ptr %i.i, align 4, !tbaa !33
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(41) %2, i8 0, i64 41, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(37) %i.e, i8 0, i64 37, i1 false)
   %i.k = load i64, ptr %i.j, align 8, !tbaa !22   ; 2 uses
   %i.l = trunc i64 %i.k to i1
   br i1 %i.l, label %.noexc17, label %bb.a

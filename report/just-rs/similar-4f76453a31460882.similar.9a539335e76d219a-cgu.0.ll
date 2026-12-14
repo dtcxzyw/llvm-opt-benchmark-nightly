@@ -205,9 +205,11 @@ bb.ho:                                            ; preds = %_RINvNtCsdftwklc2oB
   %i.amu = getelementptr inbounds nuw i8, ptr %0, i64 64
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.amu, ptr noundef nonnull align 8 dereferenceable(24) %i.az, i64 24, i1 false)
   %i.amv = getelementptr inbounds nuw i8, ptr %0, i64 88
-  store i8 %spec.select, ptr %i.amv, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 89
-  store i8 %i.amt, ptr %4, align 1
+  %4 = zext nneg i8 %spec.select to i16
+  %5 = zext nneg i8 %i.amt to i16
+  %6 = shl nuw nsw i16 %5, 8
+  %7 = or disjoint i16 %6, %4
+  store i16 %7, ptr %i.amv, align 8
   ret void
 
 ._crit_edge:                                      ; preds = %bb.e, %bb.f
@@ -610,7 +612,7 @@ bb.j:                                             ; preds = %_RNvXs2J_NtNtCsj6eK
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 77 ; 5 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 78 ; 8 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 9 uses
-  %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 79 ; 5 uses
+  %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 79 ; 4 uses
   %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
@@ -650,10 +652,12 @@ bb.p:                                             ; preds = %bb.o, %bb.n, %bb.l
   %.sroa.01.0.i = phi i64 [ 2, %bb.n ], [ %..i, %bb.o ], [ 1, %bb.l ]
   %i.bz = tail call i64 @llvm.uadd.sat.i64(i64 %i.bu, i64 %.sroa.01.0.i)
   store i64 %i.bz, ptr %i.c, align 8, !alias.scope !10749
-  store i8 2, ptr %i.bj, align 2, !alias.scope !10749
   %i.ca = load i8, ptr %i.bk, align 8, !range !10754, !alias.scope !10749, !noundef !5 ; 3 uses
   store i8 -1, ptr %i.bk, align 8, !alias.scope !10749
-  store i8 %i.ca, ptr %i.bl, align 1, !alias.scope !10749
+  %1 = zext i8 %i.ca to i16
+  %2 = shl nuw i16 %1, 8
+  %3 = or disjoint i16 %2, 2
+  store i16 %3, ptr %i.bj, align 2, !alias.scope !10749
   %.not26.i = icmp eq i8 %i.ca, -1
   br i1 %.not26.i, label %bb.r, label %bb.q
 

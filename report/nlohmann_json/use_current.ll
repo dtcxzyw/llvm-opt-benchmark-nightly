@@ -204,9 +204,9 @@ define linkonce_odr dso_local void @_ZN8nlohmann16json_abi_v3_12_06detail10seria
 bb.a:
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
-  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
-  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
+  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !30
   %.not166 = icmp eq i64 %i.b, 0
@@ -388,13 +388,17 @@ bb.q:                                             ; preds = %.loopexit279
   %i.bn = zext nneg i32 %i.bm to i64
   %i.bo = getelementptr inbounds nuw i8, ptr @.str.79, i64 %i.bn
   %i.bp = load i8, ptr %i.bo, align 1, !tbaa !23, !noalias !306
-  store i8 %i.bp, ptr %i.bi, align 8, !tbaa !23, !alias.scope !306
   %i.bq = and i32 %i.bl, 15
   %i.br = zext nneg i32 %i.bq to i64
   %i.bs = getelementptr inbounds nuw i8, ptr @.str.79, i64 %i.br
   %i.bt = load i8, ptr %i.bs, align 1, !tbaa !23, !noalias !306
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 17
-  store i8 %i.bt, ptr %8, align 1, !tbaa !23, !alias.scope !306
+  %8 = freeze i8 %i.bp
+  %9 = zext i8 %8 to i16
+  %10 = freeze i8 %i.bt
+  %11 = zext i8 %10 to i16
+  %12 = shl nuw i16 %11, 8
+  %13 = or disjoint i16 %12, %9
+  store i16 %13, ptr %i.bi, align 8, !alias.scope !306
   invoke void @_ZN8nlohmann16json_abi_v3_12_06detail6concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJRA29_KcS8_RA5_S9_S8_EEET_DpOT0_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %3, ptr noundef nonnull align 1 dereferenceable(29) @.str.73, ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull align 1 dereferenceable(5) @.str.74, ptr noundef nonnull align 8 dereferenceable(32) %5)
           to label %bb.r unwind label %bb.t
 
@@ -649,13 +653,17 @@ bb.ai:                                            ; preds = %._crit_edge.thread1
   %i.fa = zext nneg i32 %i.ez to i64
   %i.fb = getelementptr inbounds nuw i8, ptr @.str.79, i64 %i.fa
   %i.fc = load i8, ptr %i.fb, align 1, !tbaa !23, !noalias !308
-  store i8 %i.fc, ptr %i.ev, align 8, !tbaa !23, !alias.scope !308
   %i.fd = and i32 %i.ey, 15
   %i.fe = zext nneg i32 %i.fd to i64
   %i.ff = getelementptr inbounds nuw i8, ptr @.str.79, i64 %i.fe
   %i.fg = load i8, ptr %i.ff, align 1, !tbaa !23, !noalias !308
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 17
-  store i8 %i.fg, ptr %9, align 1, !tbaa !23, !alias.scope !308
+  %14 = freeze i8 %i.fc
+  %15 = zext i8 %14 to i16
+  %16 = freeze i8 %i.fg
+  %17 = zext i8 %16 to i16
+  %18 = shl nuw i16 %17, 8
+  %19 = or disjoint i16 %18, %15
+  store i16 %19, ptr %i.ev, align 8, !alias.scope !308
   invoke void @_ZN8nlohmann16json_abi_v3_12_06detail6concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJRA39_KcS8_EEET_DpOT0_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %6, ptr noundef nonnull align 1 dereferenceable(39) @.str.75, ptr noundef nonnull align 8 dereferenceable(32) %7)
           to label %bb.aj unwind label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit112.thread
 

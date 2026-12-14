@@ -204,7 +204,7 @@ bb.a:
   br i1 %i.a, label %bb.g, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = add i64 %1, -2                           ; 2 uses
+  %i.b = add i64 %1, -2                           ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 %i.b
   %i.d = load i8, ptr %i.c, align 1, !tbaa !42
   %.not = icmp eq i8 %i.d, 0
@@ -218,7 +218,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not26, label %bb.d, label %bb.g
 
 bb.d:                                             ; preds = %bb.c
-  %i.h = tail call ptr @jv_mem_alloc(i64 noundef 64) #18 ; 13 uses
+  %i.h = tail call ptr @jv_mem_alloc(i64 noundef 64) #18 ; 12 uses
   %.not27 = icmp eq ptr %i.h, null
   br i1 %.not27, label %bb.e, label %bb.f
 
@@ -227,9 +227,7 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 bb.f:                                             ; preds = %bb.d
-  %3 = trunc i64 %i.b to i32                      ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24
-  store i32 %3, ptr %i.i, align 8, !tbaa !33
   %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   store ptr %0, ptr %i.j, align 8, !tbaa !34
   %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 16
@@ -237,8 +235,10 @@ bb.f:                                             ; preds = %bb.d
   %i.l = getelementptr inbounds nuw i8, ptr %i.h, i64 32
   store i32 0, ptr %i.l, align 8, !tbaa !35
   store ptr null, ptr %i.h, align 8, !tbaa !41
-  %4 = getelementptr inbounds nuw i8, ptr %i.h, i64 28
-  store i32 %3, ptr %4, align 4, !tbaa !36
+  %3 = and i64 %i.b, 4294967295
+  %4 = shl i64 %i.b, 32
+  %5 = or disjoint i64 %4, %3
+  store i64 %5, ptr %i.i, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %i.h, i64 36
   store i32 0, ptr %i.m, align 4, !tbaa !52
   %i.n = getelementptr inbounds nuw i8, ptr %i.h, i64 40
@@ -269,7 +269,7 @@ define dso_local nonnull ptr @jq_yy_scan_bytes(ptr nofree noundef readonly captu
 bb.a:
   %i.a = ptrtoaddr ptr %0 to i64
   %i.b = add nsw i32 %1, 2
-  %i.c = sext i32 %i.b to i64
+  %i.c = sext i32 %i.b to i64                     ; 2 uses
   %i.d = tail call ptr @jv_mem_alloc(i64 noundef %i.c) #18 ; 13 uses
   %i.e = ptrtoaddr ptr %i.d to i64
   %.not = icmp eq ptr %i.d, null
@@ -408,7 +408,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.an, label %bb.e, label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge.thread, %._crit_edge
-  %i.ao = tail call ptr @jv_mem_alloc(i64 noundef 64) #18 ; 13 uses
+  %i.ao = tail call ptr @jv_mem_alloc(i64 noundef 64) #18 ; 12 uses
   %.not27.i = icmp eq ptr %i.ao, null
   br i1 %.not27.i, label %bb.d, label %bb.f
 
@@ -421,8 +421,8 @@ bb.e:                                             ; preds = %._crit_edge
   unreachable
 
 bb.f:                                             ; preds = %bb.c
-  %3 = getelementptr inbounds nuw i8, ptr %i.ao, i64 24
-  store i32 %1, ptr %3, align 8, !tbaa !33
+  %3 = add nsw i64 %i.c, -2                       ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.ao, i64 24
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 8
   store ptr %i.d, ptr %i.ap, align 8, !tbaa !34
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ao, i64 16
@@ -430,8 +430,10 @@ bb.f:                                             ; preds = %bb.c
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ao, i64 32 ; 2 uses
   store i32 0, ptr %i.ar, align 8, !tbaa !35
   store ptr null, ptr %i.ao, align 8, !tbaa !41
-  %4 = getelementptr inbounds nuw i8, ptr %i.ao, i64 28
-  store i32 %1, ptr %4, align 4, !tbaa !36
+  %5 = and i64 %3, 4294967295
+  %6 = shl nsw i64 %3, 32
+  %7 = or disjoint i64 %6, %5
+  store i64 %7, ptr %4, align 8
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 36
   store i32 0, ptr %i.as, align 4, !tbaa !52
   %i.at = getelementptr inbounds nuw i8, ptr %i.ao, i64 40

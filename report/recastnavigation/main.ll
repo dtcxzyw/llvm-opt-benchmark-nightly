@@ -204,7 +204,8 @@ bb.v:                                             ; preds = %bb.u
   store i8 1, ptr getelementptr inbounds nuw (i8, ptr @app, i64 772), align 4, !tbaa !366
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @app, i64 773), align 1, !tbaa !367
   %i.fh = load <2 x i32>, ptr getelementptr inbounds nuw (i8, ptr @app, i64 696), align 8, !tbaa !368
-  store <2 x i32> %i.fh, ptr getelementptr inbounds nuw (i8, ptr @app, i64 704), align 8, !tbaa !368
+  %37 = freeze <2 x i32> %i.fh
+  store <2 x i32> %37, ptr getelementptr inbounds nuw (i8, ptr @app, i64 704), align 8
   %i.fi = load <2 x float>, ptr getelementptr inbounds nuw (i8, ptr @app, i64 712), align 8, !tbaa !86
   store <2 x float> %i.fi, ptr getelementptr inbounds nuw (i8, ptr @app, i64 736), align 8, !tbaa !86
   br label %bb.af
@@ -240,22 +241,27 @@ bb.z:                                             ; preds = %bb.y
   br label %bb.af
 
 bb.aa:                                            ; preds = %.lr.ph
-  %i.fv = load i32, ptr %i.bk, align 4, !tbaa !23 ; 2 uses
-  store i32 %i.fv, ptr getelementptr inbounds nuw (i8, ptr @app, i64 696), align 8, !tbaa !368
+  %i.fv = load i32, ptr %i.bk, align 4, !tbaa !23
+  %38 = freeze i32 %i.fv                          ; 2 uses
   %i.fw = load i32, ptr getelementptr inbounds nuw (i8, ptr @app, i64 164), align 4, !tbaa !369
   %i.fx = load i32, ptr %i.bl, align 8, !tbaa !23
   %i.fy = xor i32 %i.fx, -1
-  %i.fz = add i32 %i.fw, %i.fy                    ; 2 uses
-  store i32 %i.fz, ptr getelementptr inbounds nuw (i8, ptr @app, i64 700), align 4, !tbaa !368
+  %i.fz = add i32 %i.fw, %i.fy
+  %39 = freeze i32 %i.fz                          ; 2 uses
+  %40 = zext i32 %38 to i64
+  %41 = zext i32 %39 to i64
+  %42 = shl nuw i64 %41, 32
+  %43 = or disjoint i64 %42, %40
+  store i64 %43, ptr getelementptr inbounds nuw (i8, ptr @app, i64 696), align 8
   %i.ga = load i8, ptr getelementptr inbounds nuw (i8, ptr @app, i64 772), align 4, !tbaa !366, !range !307, !noundef !308
   %i.gb = trunc nuw i8 %i.ga to i1
   br i1 %i.gb, label %bb.ab, label %bb.af
 
 bb.ab:                                            ; preds = %bb.aa
   %i.gc = load i32, ptr getelementptr inbounds nuw (i8, ptr @app, i64 704), align 8, !tbaa !368
-  %i.gd = sub nsw i32 %i.fv, %i.gc                ; 3 uses
+  %i.gd = sub nsw i32 %38, %i.gc                  ; 3 uses
   %i.ge = load i32, ptr getelementptr inbounds nuw (i8, ptr @app, i64 708), align 4, !tbaa !368
-  %i.gf = sub nsw i32 %i.fz, %i.ge                ; 3 uses
+  %i.gf = sub nsw i32 %39, %i.ge                  ; 3 uses
   %i.gg = sitofp i32 %i.gf to float
   %i.gh = fneg float %i.gg
   %i.gi = sitofp i32 %i.gd to float

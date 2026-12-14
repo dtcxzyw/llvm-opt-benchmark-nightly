@@ -205,7 +205,7 @@ define linkonce_odr dso_local void @_ZN9pb_sample12create_rectsEm(ptr dead_on_un
 bb.a:
   %2 = alloca %"class.std::basic_string_view", align 8 ; 5 uses
   %3 = alloca %class.anon.1090, align 1           ; 3 uses
-  %4 = alloca %"struct.pb_sample::rect", align 8  ; 8 uses
+  %4 = alloca %"struct.pb_sample::rect", align 8  ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #28
   store ptr getelementptr inbounds nuw inrange(-16, 112) (i8, ptr @_ZTVN6iguana9base_implIN9pb_sample4rectELh8EEE, i64 16), ptr %4, align 8, !tbaa !131
   %i.a = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
@@ -249,8 +249,10 @@ bb.e:                                             ; preds = %bb.c
 
 _ZN9pb_sample4rectC2Eiiii.exit:                   ; preds = %bb.a, %bb.b, %bb.d
   store ptr getelementptr inbounds nuw inrange(-16, 112) (i8, ptr @_ZTVN9pb_sample4rectE, i64 16), ptr %4, align 8, !tbaa !131
-  %i.i = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  store <4 x i32> <i32 1, i32 0, i32 11, i32 1>, ptr %i.i, align 8, !tbaa !168
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
+  store i64 1, ptr %5, align 8
+  %i.i = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store i64 4294967307, ptr %i.i, align 8
   %.not = icmp eq i64 %1, 0
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
   br i1 %.not, label %._crit_edge, label %.lr.ph
@@ -273,7 +275,7 @@ bb.g:                                             ; preds = %bb.f
   store i64 %i.o, ptr %i.n, align 8, !tbaa !190
   store ptr getelementptr inbounds nuw inrange(-16, 112) (i8, ptr @_ZTVN9pb_sample4rectE, i64 16), ptr %i.l, align 8, !tbaa !131
   %i.p = getelementptr inbounds nuw i8, ptr %i.l, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.p, ptr noundef nonnull align 8 dereferenceable(16) %i.i, i64 16, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.p, ptr noundef nonnull align 8 dereferenceable(16) %5, i64 16, i1 false)
   %i.q = load ptr, ptr %i.j, align 8, !tbaa !193
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 32
   store ptr %i.r, ptr %i.j, align 8, !tbaa !193

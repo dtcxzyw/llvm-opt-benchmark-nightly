@@ -205,10 +205,14 @@ bb.d:                                             ; preds = %bb.g, %bb.c
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %2, ptr %.sroa.5.0..sroa_idx, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 %3, ptr %i.n, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  %5 = load i32, ptr %i.l, align 4
-  store i32 %5, ptr %4, align 4
+  %4 = load i32, ptr %i.l, align 4
+  %5 = freeze i32 %3
+  %6 = zext i32 %5 to i64
+  %7 = freeze i32 %4
+  %8 = zext i32 %7 to i64
+  %9 = shl nuw i64 %8, 32
+  %10 = or disjoint i64 %9, %6
+  store i64 %10, ptr %i.n, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i8 0, ptr %i.o, align 8
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsarFSTFZzLuM_11xet_runtime(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.b)

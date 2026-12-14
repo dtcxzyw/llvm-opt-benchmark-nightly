@@ -204,11 +204,12 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   %i.n = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.m) #10
+  %.fr.i = freeze i64 %i.n
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #12
   store i64 0, ptr %i.e, align 8, !annotation !11
   store ptr %i.i, ptr %3, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(15) %i.f, i8 0, i64 7, i1 false)
-  %i.o = and i64 %i.n, 4294967295                 ; 2 uses
+  %i.o = and i64 %.fr.i, 4294967295               ; 2 uses
   store i64 %i.o, ptr %i.d, align 8
   %i.p = call ptr @kmemdup_nul(ptr noundef nonnull %i.m, i64 noundef %i.o, i32 noundef 3264) #10 ; 2 uses
   store ptr %i.p, ptr %i.g, align 8
@@ -309,11 +310,12 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   %i.n = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.m) #10
+  %.fr.i.i = freeze i64 %i.n
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #12
   store i64 0, ptr %i.e, align 8, !annotation !11
   store ptr %i.i, ptr %2, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(15) %i.f, i8 0, i64 7, i1 false)
-  %i.o = and i64 %i.n, 4294967295                 ; 2 uses
+  %i.o = and i64 %.fr.i.i, 4294967295             ; 2 uses
   store i64 %i.o, ptr %i.d, align 8
   %i.p = call ptr @kmemdup_nul(ptr noundef nonnull %i.m, i64 noundef %i.o, i32 noundef 3264) #10 ; 2 uses
   store ptr %i.p, ptr %i.g, align 8

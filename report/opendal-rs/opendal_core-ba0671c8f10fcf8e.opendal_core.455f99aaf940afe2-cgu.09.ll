@@ -202,7 +202,7 @@ bb.a:
     i8 3, label %bb.d
   ]
 
-default.unreachable37:                            ; preds = %bb.d, %bb.a
+default.unreachable37:                            ; preds = %bb.a
   unreachable
 
 .thread:                                          ; preds = %bb.a
@@ -225,6 +225,8 @@ default.unreachable37:                            ; preds = %bb.d, %bb.a
   store i64 %i.u, ptr %i.v, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 161
   %i.x = load i8, ptr %i.w, align 1, !range !23, !noundef !10
+  %3 = zext nneg i8 %i.x to i16
+  %4 = shl nuw nsw i16 %3, 8
   %.sroa.716.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 88
   store ptr %i.m, ptr %.sroa.716.0..sroa_idx, align 8
   %.sroa.817.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 96
@@ -239,9 +241,7 @@ default.unreachable37:                            ; preds = %bb.d, %bb.a
   store ptr %i.z, ptr %i.j, align 8, !captures !21
   store <2 x ptr> %i.y, ptr %.sroa.1120.0..sroa_idx, align 8
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 136
-  store i8 0, ptr %.sroa.13.0..sroa_idx, align 8
-  %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 137
-  store i8 %i.x, ptr %.sroa.14.0..sroa_idx, align 1
+  store i16 %4, ptr %.sroa.13.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 72
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 136
@@ -267,12 +267,15 @@ bb.d:                                             ; preds = %bb.a
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !945)
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 136 ; 2 uses
-  switch i8 %.pre, label %default.unreachable37 [
+  switch i8 %.pre, label %default.unreachable11.i [
     i8 0, label %bb.e
     i8 1, label %bb.g
     i8 2, label %bb.h
     i8 3, label %bb.i
   ]
+
+default.unreachable11.i:                          ; preds = %bb.d
+  unreachable
 
 bb.e:                                             ; preds = %.thread, %bb.d
   %i.ae = phi ptr [ %i.ab, %.thread ], [ %i.ad, %bb.d ] ; 2 uses
@@ -676,7 +679,7 @@ bb.h:                                             ; preds = %_RNvMNtCs6i54tJFfzR
 ; Function Attrs: nonlazybind uwtable
 define internal { ptr, ptr } @_RNvXs0_NtNtCs5XgW7KoffLW_12opendal_core3raw8accessorNtNtNtB9_6layers13error_context19ErrorContextServiceNtB5_10ServiceDyn10rename_dynB9_(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(16) %0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef %3, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5, i1 noundef zeroext %6) unnamed_addr #0 personality ptr @rust_eh_personality !guid !1730 {
 bb.a:
-  %i.a = alloca [168 x i8], align 8               ; 12 uses
+  %i.a = alloca [168 x i8], align 8               ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 144
   store ptr %0, ptr %i.b, align 8, !alias.scope !1731
@@ -690,11 +693,9 @@ bb.a:
   store ptr %4, ptr %i.f, align 8, !alias.scope !1731
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 56
   store i64 %5, ptr %i.g, align 8, !alias.scope !1731
-  %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 161
-  %7 = zext i1 %6 to i8
-  store i8 %7, ptr %i.h, align 1, !alias.scope !1731
-  %8 = getelementptr inbounds nuw i8, ptr %i.a, i64 160
-  store i8 0, ptr %8, align 8, !alias.scope !1731
+  %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 160
+  %7 = select i1 %6, i16 256, i16 0
+  store i16 %7, ptr %i.h, align 8, !alias.scope !1731
   tail call void @_RNvCs1njKG4L9aB3_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #17, !noalias !1732
   %i.i = tail call noundef align 8 dereferenceable_or_null(168) ptr @_RNvCs1njKG4L9aB3_7___rustc12___rust_alloc(i64 noundef range(i64 16, 233) 168, i64 noundef 8) #17, !noalias !1732 ; 3 uses
   %i.j = icmp eq ptr %i.i, null

@@ -204,7 +204,7 @@ declare noundef i32 @_ZNK4ncnn5Layer7forwardERKSt6vectorINS_3MatESaIS2_EERS4_RKN
 ; Function Attrs: mustprogress uwtable
 define hidden noundef range(i32 -100, 1) i32 @_ZNK4ncnn11Spectrogram7forwardERKNS_3MatERS1_RKNS_6OptionE(ptr noundef nonnull align 8 dereferenceable(320) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef nonnull align 8 dereferenceable(72) %2, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(64) %3) unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca %"class.ncnn::Mat", align 16        ; 18 uses
+  %4 = alloca %"class.ncnn::Mat", align 16        ; 19 uses
   %5 = alloca %"class.ncnn::Option", align 8      ; 8 uses
   %i.a = alloca i32, align 4                      ; 6 uses
   %i.b = alloca i32, align 4                      ; 6 uses
@@ -229,9 +229,15 @@ bb.a:
   store ptr %i.p, ptr %i.n, align 16, !tbaa !18
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 40
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %i.s = getelementptr inbounds nuw i8, ptr %4, i64 44
-  %6 = load <4 x i32>, ptr %i.r, align 8, !tbaa !22
-  store <4 x i32> %6, ptr %i.q, align 8, !tbaa !22
+  %6 = getelementptr inbounds nuw i8, ptr %4, i64 44
+  %7 = load <2 x i32>, ptr %i.r, align 8, !tbaa !22
+  %8 = freeze <2 x i32> %7
+  store <2 x i32> %8, ptr %i.q, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %4, i64 48
+  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %10 = load <2 x i32>, ptr %i.s, align 8, !tbaa !22
+  %11 = freeze <2 x i32> %10
+  store <2 x i32> %11, ptr %9, align 16
   %i.t = getelementptr inbounds nuw i8, ptr %4, i64 56
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.v = load i32, ptr %i.u, align 8, !tbaa !67
@@ -315,7 +321,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %_ZN4ncnn3Mat6addrefEv.exit
-  %i.ax = load i32, ptr %i.s, align 4, !tbaa !51
+  %i.ax = load i32, ptr %6, align 4, !tbaa !51
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 208
   %i.az = load i32, ptr %i.ay, align 8, !tbaa !38 ; 3 uses

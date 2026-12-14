@@ -204,7 +204,7 @@ define hidden range(i32 -1, 1) i32 @binary_writer_finalize(ptr nofree noundef ca
 bb.a:
   %i.a = alloca [10 x i8], align 1                ; 13 uses
   %i.b = alloca [64 x i8], align 16               ; 19 uses
-  %i.c = alloca [32 x i8], align 16               ; 7 uses
+  %i.c = alloca [32 x i8], align 16               ; 6 uses
   %i.d = alloca [56 x i8], align 16               ; 14 uses
   %i.e = getelementptr i8, ptr %0, i64 176        ; 3 uses
   %i.f = load i64, ptr %i.e, align 8, !tbaa !57   ; 2 uses
@@ -607,12 +607,13 @@ bb.af:                                            ; preds = %.critedge120
   %i.jr = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.jr, i8 0, i64 16, i1 false)
   %i.js = load i64, ptr %i.ae, align 8, !tbaa !54
-  %1 = trunc i64 %i.js to i32
+  %.fr = freeze i64 %i.js
   %i.jt = load i64, ptr %i.cd, align 8, !tbaa !63
-  %2 = trunc i64 %i.jt to i32
-  store i32 %1, ptr %i.c, align 16
-  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 4
-  store i32 %2, ptr %3, align 4
+  %.fr196 = freeze i64 %i.jt
+  %1 = and i64 %.fr, 4294967295
+  %2 = shl i64 %.fr196, 32
+  %3 = or disjoint i64 %2, %1
+  store i64 %3, ptr %i.c, align 16
   %i.ju = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store i64 %i.jq, ptr %i.ju, align 8
   %i.jv = load ptr, ptr %0, align 8, !tbaa !44

@@ -202,9 +202,12 @@ declare void @zend_objects_destroy_object(ptr noundef) #11
 define internal fastcc void @gc_call_destructors_in_fiber() unnamed_addr #7 {
 bb.a:
   %i.a = load ptr, ptr getelementptr inbounds nuw (i8, ptr @gc_globals, i64 80), align 8, !tbaa !27 ; 3 uses
-  store i32 1, ptr getelementptr inbounds nuw (i8, ptr @gc_globals, i64 72), align 8, !tbaa !25
   %0 = load i32, ptr getelementptr inbounds nuw (i8, ptr @gc_globals, i64 16), align 8, !tbaa !29
-  store i32 %0, ptr getelementptr inbounds nuw (i8, ptr @gc_globals, i64 76), align 4, !tbaa !26
+  %1 = freeze i32 %0
+  %2 = zext i32 %1 to i64
+  %3 = shl nuw i64 %2, 32
+  %4 = or disjoint i64 %3, 1
+  store i64 %4, ptr getelementptr inbounds nuw (i8, ptr @gc_globals, i64 72), align 8
   %i.b = load ptr, ptr getelementptr inbounds nuw (i8, ptr @executor_globals, i64 960), align 8, !tbaa !175 ; 3 uses
   %.not.i = icmp eq ptr %i.b, null                ; 2 uses
   br i1 %.not.i, label %remember_prev_exception.exit, label %bb.b

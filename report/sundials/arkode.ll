@@ -204,7 +204,8 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %bb.e
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 1000
   %i.h = load i32, ptr %i.g, align 8, !tbaa !51
-  %.not = icmp ne i32 %i.h, 0
+  %.fr = freeze i32 %i.h
+  %.not = icmp ne i32 %.fr, 0
   %spec.select = zext i1 %.not to i32
   br label %bb.g
 
@@ -399,9 +400,9 @@ bb.ac:                                            ; preds = %bb.ab, %bb.x
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 988
   store i32 1, ptr %i.ca, align 4, !tbaa !41
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 992
-  store i32 %.0, ptr %i.cb, align 8, !tbaa !42
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 996
-  store i32 1, ptr %4, align 4, !tbaa !43
+  %4 = zext i32 %.0 to i64
+  %5 = or disjoint i64 %4, 4294967296
+  store i64 %5, ptr %i.cb, align 8
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac, %bb.aa, %bb.v, %arkCheckNvectorRequired.exit.thread, %arkCheckTimestepper.exit.thread, %bb.d, %bb.b

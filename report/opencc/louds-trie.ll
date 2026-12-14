@@ -205,7 +205,8 @@ bb.a:
   %i.f = load i64, ptr %3, align 8, !tbaa !44
   store i64 %i.f, ptr %4, align 8, !tbaa !44
   %i.g = load <2 x i32>, ptr %i.c, align 8, !tbaa !27
-  store <2 x i32> %i.g, ptr %i.a, align 8, !tbaa !27
+  %6 = freeze <2 x i32> %i.g
+  store <2 x i32> %6, ptr %i.a, align 8
   %i.h = load i32, ptr %i.e, align 8, !tbaa !56
   store i32 %i.h, ptr %i.b, align 8, !tbaa !56
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #21
@@ -608,7 +609,8 @@ _ZN6marisa8grimoire6vector6VectorINS0_4trie5CacheEE3mapERNS0_2io6MapperE.exit: ;
   store i64 %i.bm, ptr %i.bi, align 8, !tbaa !44
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 1080
   %i.bo = load <2 x i32>, ptr %i.bj, align 8, !tbaa !27
-  store <2 x i32> %i.bo, ptr %i.bn, align 8, !tbaa !27
+  %5 = freeze <2 x i32> %i.bo
+  store <2 x i32> %5, ptr %i.bn, align 8
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 1088
   %i.bq = load i32, ptr %i.bl, align 8, !tbaa !56
   store i32 %i.bq, ptr %i.bp, align 8, !tbaa !56
@@ -880,7 +882,8 @@ _ZN6marisa8grimoire6vector6VectorINS0_4trie5CacheEE4readERNS0_2io6ReaderE.exit: 
   store i64 %i.bm, ptr %i.bh, align 8, !tbaa !44
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 1080
   %i.bo = load <2 x i32>, ptr %i.bj, align 8, !tbaa !27
-  store <2 x i32> %i.bo, ptr %i.bn, align 8, !tbaa !27
+  %5 = freeze <2 x i32> %i.bo
+  store <2 x i32> %5, ptr %i.bn, align 8
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 1088
   %i.bq = load i32, ptr %i.bl, align 8, !tbaa !56
   store i32 %i.bq, ptr %i.bp, align 8, !tbaa !56
@@ -1283,13 +1286,14 @@ _ZSt7reverseIN9__gnu_cxx17__normal_iteratorIPcSt6vectorIcSaIcEEEEEvT_S7_.exit45:
   %i.ho = sub i64 %i.hm, %i.hn
   %i.hp = getelementptr inbounds nuw i8, ptr %1, i64 24
   store ptr %.sink65, ptr %i.hp, align 8, !tbaa !65
-  %2 = trunc i64 %i.ho to i32
+  %.fr = freeze i64 %i.ho
   %i.hq = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i32 %2, ptr %i.hq, align 8, !tbaa !66
-  %3 = load i64, ptr %i.a, align 8, !tbaa !253
-  %4 = trunc i64 %3 to i32
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 36
-  store i32 %4, ptr %5, align 4, !tbaa !27
+  %2 = load i64, ptr %i.a, align 8, !tbaa !253
+  %.fr48 = freeze i64 %2
+  %3 = and i64 %.fr, 4294967295
+  %4 = shl i64 %.fr48, 32
+  %5 = or disjoint i64 %4, %3
+  store i64 %5, ptr %i.hq, align 8
   ret void
 }
 
@@ -1692,7 +1696,8 @@ _ZN6marisa8grimoire4trie6Config5parseEi.exit:     ; preds = %bb.d
   store i64 %i.t, ptr %i.s, align 8, !tbaa !44
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 1080
   %i.v = load <2 x i32>, ptr %i.p, align 8, !tbaa !27
-  store <2 x i32> %i.v, ptr %i.u, align 8, !tbaa !27
+  %8 = freeze <2 x i32> %i.v
+  store <2 x i32> %8, ptr %i.u, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 1088
   %i.x = load i32, ptr %i.r, align 8, !tbaa !56
   store i32 %i.x, ptr %i.w, align 8, !tbaa !56
@@ -1728,7 +1733,8 @@ _ZN6marisa8grimoire4trie6Config5parseEi.exit27:   ; preds = %bb.e
   store i64 %i.an, ptr %i.am, align 8, !tbaa !44
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 1080
   %i.ap = load <2 x i32>, ptr %i.aj, align 8, !tbaa !27
-  store <2 x i32> %i.ap, ptr %i.ao, align 8, !tbaa !27
+  %9 = freeze <2 x i32> %i.ap
+  store <2 x i32> %9, ptr %i.ao, align 8
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 1088
   %i.ar = load i32, ptr %i.al, align 8, !tbaa !56
   store i32 %i.ar, ptr %i.aq, align 8, !tbaa !56
@@ -2131,7 +2137,8 @@ _ZN6marisa8grimoire4trie6Config5parseEi.exit:     ; preds = %bb.d
   store i64 %i.t, ptr %i.s, align 8, !tbaa !44
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 1080
   %i.v = load <2 x i32>, ptr %i.p, align 8, !tbaa !27
-  store <2 x i32> %i.v, ptr %i.u, align 8, !tbaa !27
+  %8 = freeze <2 x i32> %i.v
+  store <2 x i32> %8, ptr %i.u, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 1088
   %i.x = load i32, ptr %i.r, align 8, !tbaa !56
   store i32 %i.x, ptr %i.w, align 8, !tbaa !56
@@ -2167,7 +2174,8 @@ _ZN6marisa8grimoire4trie6Config5parseEi.exit27:   ; preds = %bb.e
   store i64 %i.an, ptr %i.am, align 8, !tbaa !44
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 1080
   %i.ap = load <2 x i32>, ptr %i.aj, align 8, !tbaa !27
-  store <2 x i32> %i.ap, ptr %i.ao, align 8, !tbaa !27
+  %9 = freeze <2 x i32> %i.ap
+  store <2 x i32> %9, ptr %i.ao, align 8
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 1088
   %i.ar = load i32, ptr %i.al, align 8, !tbaa !56
   store i32 %i.ar, ptr %i.aq, align 8, !tbaa !56

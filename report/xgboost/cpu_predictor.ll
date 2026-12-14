@@ -205,9 +205,12 @@ bb.a:
   %10 = alloca %"class.dmlc::LogMessageFatal", align 1 ; 7 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !563
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
-  store i32 %3, ptr %i.e, align 8, !tbaa !199
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 4 uses
-  store i32 %4, ptr %11, align 4, !tbaa !200
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 3 uses
+  %12 = zext i32 %3 to i64
+  %13 = zext i32 %4 to i64
+  %14 = shl nuw i64 %13, 32
+  %15 = or disjoint i64 %14, %12
+  store i64 %15, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, i8 0, i64 16, i1 false), !tbaa !49
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 48

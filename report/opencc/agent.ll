@@ -202,9 +202,11 @@ bb.b:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.m = load <2 x i32>, ptr %i.l, align 8, !tbaa !24
+  %2 = freeze <2 x i32> %i.m
   %i.n = load <2 x i32>, ptr %i.k, align 8, !tbaa !24
-  store <2 x i32> %i.m, ptr %i.k, align 8, !tbaa !24
-  store <2 x i32> %i.n, ptr %i.l, align 8, !tbaa !24
+  store <2 x i32> %2, ptr %i.k, align 8
+  %3 = freeze <2 x i32> %i.n
+  store <2 x i32> %3, ptr %i.l, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.q = load ptr, ptr %i.o, align 8, !tbaa !11

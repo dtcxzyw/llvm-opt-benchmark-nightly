@@ -202,11 +202,13 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   store i32 0, ptr %i.a, align 8, !tbaa !314
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 3 uses
-  store i8 0, ptr %i.b, align 4, !tbaa !315
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 37 ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 37
   %i.d = load i8, ptr %i.c, align 1
-  %i.e = and i8 %i.d, -128
-  store i8 %i.e, ptr %i.c, align 1
+  %.fr.i = freeze i8 %i.d
+  %i.e = and i8 %.fr.i, -128
+  %5 = zext i8 %i.e to i16
+  %6 = shl nuw i16 %5, 8
+  store i16 %6, ptr %i.b, align 4
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, i8 0, i64 16, i1 false), !tbaa !86
   invoke void @_ZN8V3Number4initEP7AstNodeib(ptr noundef nonnull align 8 dereferenceable(56) %0, ptr noundef %1, i32 noundef %2, i1 noundef zeroext %4)

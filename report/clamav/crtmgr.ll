@@ -202,7 +202,7 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.v
 
 crtmgr_block_list_lookup.exit.thread:             ; preds = %bb.h, %bb.b, %bb.i
-  %i.ar = tail call noalias dereferenceable_or_null(408) ptr @malloc(i64 noundef 408) #11 ; 22 uses
+  %i.ar = tail call noalias dereferenceable_or_null(408) ptr @malloc(i64 noundef 408) #11 ; 23 uses
   %i.as = icmp eq ptr %i.ar, null
   br i1 %i.as, label %bb.v, label %bb.k
 
@@ -299,8 +299,14 @@ bb.r:                                             ; preds = %bb.p, %bb.q
   store <2 x i64> %i.cd, ptr %i.cc, align 8, !tbaa !33
   %i.ce = getelementptr inbounds nuw i8, ptr %1, i64 368
   %i.cf = getelementptr inbounds nuw i8, ptr %i.ar, i64 368
-  %2 = load <4 x i32>, ptr %i.ce, align 8, !tbaa !34
-  store <4 x i32> %2, ptr %i.cf, align 8, !tbaa !34
+  %2 = load <2 x i32>, ptr %i.ce, align 8, !tbaa !34
+  %3 = freeze <2 x i32> %2
+  store <2 x i32> %3, ptr %i.cf, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 376
+  %5 = getelementptr inbounds nuw i8, ptr %i.ar, i64 376
+  %6 = load <2 x i32>, ptr %4, align 8, !tbaa !34
+  %7 = freeze <2 x i32> %6
+  store <2 x i32> %7, ptr %5, align 8
   %i.cg = load i32, ptr %i.a, align 8, !tbaa !19
   %i.ch = getelementptr inbounds nuw i8, ptr %i.ar, i64 384
   store i32 %i.cg, ptr %i.ch, align 8, !tbaa !19

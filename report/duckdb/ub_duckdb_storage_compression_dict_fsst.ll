@@ -204,10 +204,11 @@ bb.aa:                                            ; preds = %_ZNSt10unique_ptrIA
   %i.ei = sub nuw nsw i8 32, %i.eh
   %i.ej = icmp ugt i32 %.086.lcssa, 268435455
   %..i.i.i = select i1 %i.ej, i8 32, i8 %i.ei
+  %4 = freeze i8 %..i.i.i
   br label %_ZN6duckdb20BitpackingPrimitives15MinimumBitWidthIjLb0EEEhT_.exit
 
 _ZN6duckdb20BitpackingPrimitives15MinimumBitWidthIjLb0EEEhT_.exit: ; preds = %.preheader.preheader.i.i, %bb.aa
-  %.09.i.i = phi i8 [ %..i.i.i, %.preheader.preheader.i.i ], [ 0, %bb.aa ] ; 3 uses
+  %.09.i.i = phi i8 [ %4, %.preheader.preheader.i.i ], [ 0, %bb.aa ] ; 2 uses
   %i.ek = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.el = load i32, ptr %i.ek, align 8, !tbaa !232 ; 2 uses
   %i.em = zext i32 %i.el to i64                   ; 2 uses
@@ -610,11 +611,12 @@ bb.bs:                                            ; preds = %bb.bk
 .loopexit:                                        ; preds = %_ZN6duckdb19PrimitiveDictionaryINS_8string_tES1_NS_21PrimitiveCastOperatorEE6InsertILb0EEEvS1_.exit180, %bb.bb, %.preheader, %bb.am
   store i64 %.092.lcssa, ptr %i.a, align 8, !tbaa !233
   %i.kt = getelementptr inbounds nuw i8, ptr %0, i64 108
-  store i8 %.09.i.i, ptr %i.kt, align 4, !tbaa !224
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i64 %i.ev, ptr %4, align 8, !tbaa !227
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 109
-  store i8 %.09.i.i, ptr %5, align 1, !tbaa !225
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  store i64 %i.ev, ptr %5, align 8, !tbaa !227
+  %6 = zext i8 %.09.i.i to i16                    ; 2 uses
+  %7 = shl nuw i16 %6, 8
+  %8 = or disjoint i16 %7, %6
+  store i16 %8, ptr %i.kt, align 4
   br label %bb.bt
 
 bb.bt:                                            ; preds = %.loopexit, %bb.ag

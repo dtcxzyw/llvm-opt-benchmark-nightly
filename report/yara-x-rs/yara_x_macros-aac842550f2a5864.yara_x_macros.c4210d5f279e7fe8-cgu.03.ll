@@ -202,9 +202,12 @@ bb.t:                                             ; preds = %_RNvXs6_NtNtCsgi6IS
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.as, ptr noundef nonnull align 8 dereferenceable(48) %i.e, i64 48, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %i.d, i64 24, i1 false)
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i32 %.val, ptr %i.at, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 76
-  store i32 %spec.select.i, ptr %2, align 4
+  %2 = zext nneg i32 %.val to i64
+  %3 = freeze i32 %spec.select.i
+  %4 = zext i32 %3 to i64
+  %5 = shl nuw i64 %4, 32
+  %6 = or disjoint i64 %5, %2
+  store i64 %6, ptr %i.at, align 8
   ret void
 
 bb.u:                                             ; preds = %bb.s

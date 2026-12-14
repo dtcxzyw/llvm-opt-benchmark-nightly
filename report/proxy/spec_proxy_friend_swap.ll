@@ -49,8 +49,8 @@ $_ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE
 define dso_local noundef i32 @main() local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 _Z8ToStringB5cxx11RN3pro2v423proxy_indirect_accessorI10StringableEE.exit:
   %.sroa.0.i.i.i.i = alloca %"struct.pro::v4::detail::composite_meta", align 8 ; 4 uses
-  %0 = alloca %"class.pro::v4::proxy", align 8    ; 13 uses
-  %1 = alloca %"class.pro::v4::proxy", align 8    ; 14 uses
+  %0 = alloca %"class.pro::v4::proxy", align 8    ; 16 uses
+  %1 = alloca %"class.pro::v4::proxy", align 8    ; 17 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
@@ -128,10 +128,36 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit22: ; preds = %_ZS
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.i.i.i.i, i64 16, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i.i.i)
-  %6 = load <16 x i8>, ptr %i.b, align 8, !tbaa !17
-  %7 = load <16 x i8>, ptr %i.a, align 8, !tbaa !17
-  store <16 x i8> %6, ptr %i.a, align 8, !tbaa !17
-  store <16 x i8> %7, ptr %i.b, align 8, !tbaa !17
+  %6 = load <4 x i8>, ptr %i.b, align 8, !tbaa !17
+  %7 = freeze <4 x i8> %6
+  %8 = load <4 x i8>, ptr %i.a, align 8, !tbaa !17
+  store <4 x i8> %7, ptr %i.a, align 8
+  %9 = freeze <4 x i8> %8
+  store <4 x i8> %9, ptr %i.b, align 8
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
+  %11 = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
+  %12 = load <4 x i8>, ptr %11, align 4, !tbaa !17
+  %13 = freeze <4 x i8> %12
+  %14 = load <4 x i8>, ptr %10, align 4, !tbaa !17
+  store <4 x i8> %13, ptr %10, align 4
+  %15 = freeze <4 x i8> %14
+  store <4 x i8> %15, ptr %11, align 4
+  %16 = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  %17 = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
+  %18 = load <4 x i8>, ptr %17, align 8, !tbaa !17
+  %19 = freeze <4 x i8> %18
+  %20 = load <4 x i8>, ptr %16, align 8, !tbaa !17
+  store <4 x i8> %19, ptr %16, align 8
+  %21 = freeze <4 x i8> %20
+  store <4 x i8> %21, ptr %17, align 8
+  %22 = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
+  %23 = getelementptr inbounds nuw i8, ptr %1, i64 28 ; 2 uses
+  %24 = load <4 x i8>, ptr %23, align 4, !tbaa !17
+  %25 = freeze <4 x i8> %24
+  %26 = load <4 x i8>, ptr %22, align 4, !tbaa !17
+  store <4 x i8> %25, ptr %22, align 4
+  %27 = freeze <4 x i8> %26
+  store <4 x i8> %27, ptr %23, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #17
   %i.x = load ptr, ptr %.sroa.4.0..sroa_idx.i.i.i.i, align 8, !tbaa !54, !noalias !56
   invoke void %i.x(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %4, ptr noundef nonnull align 1 dereferenceable(1) %0)

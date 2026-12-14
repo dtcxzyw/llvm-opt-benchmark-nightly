@@ -204,9 +204,11 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.k, label %bb.g, label %.loopexit
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  store i32 %5, ptr %0, align 8, !tbaa !200
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %6, ptr %7, align 4, !tbaa !201
+  %7 = zext i32 %5 to i64
+  %8 = zext i32 %6 to i64
+  %9 = shl nuw i64 %8, 32
+  %10 = or disjoint i64 %9, %7
+  store i64 %10, ptr %0, align 8
   %i.l = tail call noundef i32 @_ZNK13llama_hparams7n_layerEv(ptr noundef nonnull align 8 dereferenceable(36056) %i.a)
   %i.m = icmp ugt i32 %i.l, 1
   br i1 %i.m, label %.lr.ph, label %.loopexit

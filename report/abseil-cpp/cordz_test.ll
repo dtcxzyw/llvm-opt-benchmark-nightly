@@ -202,11 +202,16 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !635)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !636)
   %i.a = tail call noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #33, !noalias !637 ; 3 uses
+  %14 = getelementptr inbounds nuw i8, ptr %1, i64 4
+  %15 = load i32, ptr %14, align 4, !tbaa !128, !noalias !637
+  %16 = load i32, ptr %1, align 4, !tbaa !168, !noalias !637
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4absl12lts_2026052627CordzMethodCountEqMatcherP2INS0_13cord_internal18CordzUpdateTracker16MethodIdentifierEiE10gmock_ImplIRKNS0_4CordEEE, i64 16), ptr %i.a, align 8, !tbaa !46, !noalias !637
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %14 = load <2 x i32>, ptr %1, align 4, !tbaa !51, !noalias !637
-  %15 = shufflevector <2 x i32> %14, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
-  store <2 x i32> %15, ptr %i.b, align 8, !tbaa !51, !noalias !637
+  %17 = zext i32 %15 to i64
+  %18 = zext i32 %16 to i64
+  %19 = shl nuw i64 %18, 32
+  %20 = or disjoint i64 %19, %17
+  store i64 %20, ptr %i.b, align 8, !noalias !637
   %i.c = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 6 uses
   %i.d = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 3 uses
   store ptr @_ZZN7testing8internal11MatcherBaseIRKN4absl12lts_202605264CordEE9GetVTableINS7_11ValuePolicyIPKNS_16MatcherInterfaceIS6_EELb1EEEEEPKNS7_6VTableEvE7kVTable, ptr %i.c, align 8, !tbaa !135, !alias.scope !637

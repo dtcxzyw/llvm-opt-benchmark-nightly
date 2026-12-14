@@ -204,12 +204,14 @@ bb.m:                                             ; preds = %_ZNKSt3__18function
   br i1 %i.dh, label %bb.n, label %bb.p
 
 bb.n:                                             ; preds = %bb.m
-  %i.di = call noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #20 ; 5 uses
+  %i.di = call noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #20 ; 6 uses
   %i.dj = getelementptr inbounds nuw i8, ptr %i.di, i64 8
   store i64 1, ptr %i.dj, align 8, !tbaa !209
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN7nanogui11GroupLayoutE, i64 16), ptr %i.di, align 8, !tbaa !17
-  %i.dk = getelementptr inbounds nuw i8, ptr %i.di, i64 16
-  store <4 x i32> <i32 5, i32 3, i32 14, i32 20>, ptr %i.dk, align 8, !tbaa !19
+  %8 = getelementptr inbounds nuw i8, ptr %i.di, i64 16
+  store i64 12884901893, ptr %8, align 8
+  %i.dk = getelementptr inbounds nuw i8, ptr %i.di, i64 24
+  store i64 85899345934, ptr %i.dk, align 8
   call void @_ZNK7nanogui6Object7inc_refEv(ptr noundef nonnull align 8 dereferenceable(16) %i.di) #22
   %i.dl = load ptr, ptr %i.df, align 8, !tbaa !208 ; 2 uses
   %.not5.i.i = icmp eq ptr %i.dl, null

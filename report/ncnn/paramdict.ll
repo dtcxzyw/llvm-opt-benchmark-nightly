@@ -204,7 +204,7 @@ bb.a:
   %i.e = load i32, ptr %i.d, align 8, !tbaa !28
   %.not = icmp eq i32 %i.e, 0
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %i.g = select i1 %.not, ptr %3, ptr %i.f        ; 8 uses
+  %i.g = select i1 %.not, ptr %3, ptr %i.f        ; 9 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !30   ; 2 uses
   %i.j = load <2 x ptr>, ptr %i.g, align 8, !tbaa !40
@@ -222,9 +222,15 @@ bb.a:
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !31
   store ptr %i.s, ptr %i.q, align 8, !tbaa !31
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.u = getelementptr inbounds nuw i8, ptr %i.g, i64 40
-  %4 = load <4 x i32>, ptr %i.u, align 8, !tbaa !39
-  store <4 x i32> %4, ptr %i.t, align 8, !tbaa !39
+  %4 = getelementptr inbounds nuw i8, ptr %i.g, i64 40
+  %5 = load <2 x i32>, ptr %4, align 8, !tbaa !39
+  %6 = freeze <2 x i32> %5
+  store <2 x i32> %6, ptr %i.t, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %i.u = getelementptr inbounds nuw i8, ptr %i.g, i64 48
+  %8 = load <2 x i32>, ptr %i.u, align 8, !tbaa !39
+  %9 = freeze <2 x i32> %8
+  store <2 x i32> %9, ptr %7, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.w = getelementptr inbounds nuw i8, ptr %i.g, i64 56
   %i.x = load i32, ptr %i.w, align 8, !tbaa !43
@@ -311,10 +317,11 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !19
   %i.c = sext i32 %1 to i64
-  %i.d = getelementptr inbounds [112 x i8], ptr %i.b, i64 %i.c ; 2 uses
-  store i32 2, ptr %i.d, align 8, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %i.d, i64 4
-  store i32 %2, ptr %3, align 4, !tbaa !29
+  %i.d = getelementptr inbounds [112 x i8], ptr %i.b, i64 %i.c
+  %3 = zext i32 %2 to i64
+  %4 = shl nuw i64 %3, 32
+  %5 = or disjoint i64 %4, 2
+  store i64 %5, ptr %i.d, align 8
   ret void
 }
 

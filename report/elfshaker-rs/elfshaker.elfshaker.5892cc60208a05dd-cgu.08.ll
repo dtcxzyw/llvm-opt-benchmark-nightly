@@ -204,8 +204,8 @@ bb.a:
   switch i64 %i.l, label %default.unreachable [
     i64 2, label %bb.b
     i64 3, label %.split23
-    i64 0, label %.split24
-    i64 1, label %.split
+    i64 0, label %.split
+    i64 1, label %_RINvNtNtNtCs3oUPovFnLWP_4core2io5error4repr11decode_reprRNtB4_6CustomNCNvMs0_B2_NtB2_4Repr4data0ECs7BtpbLEd5q3_9elfshaker.exit.thread20.i
   ], !prof !7
 
 default.unreachable:                              ; preds = %.lr.ph
@@ -223,6 +223,12 @@ bb.b:                                             ; preds = %.lr.ph
   %i.r = invoke noundef zeroext i1 %i.q(i32 noundef %i.o)
           to label %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit unwind label %bb.k, !inline_history !35
 
+_RINvNtNtNtCs3oUPovFnLWP_4core2io5error4repr11decode_reprRNtB4_6CustomNCNvMs0_B2_NtB2_4Repr4data0ECs7BtpbLEd5q3_9elfshaker.exit.thread20.i: ; preds = %.lr.ph
+  %2 = getelementptr i8, ptr %i.j, i64 31
+  %3 = load i8, ptr %2, align 8, !range !38, !noundef !5
+  %4 = icmp eq i8 %3, 35
+  br i1 %4, label %bb.h, label %.loopexit
+
 .split23:                                         ; preds = %.lr.ph
   %i.s = lshr i64 %i.k, 32
   %i.t = icmp ult ptr %i.j, inttoptr (i64 188978561024 to ptr) ; 2 uses
@@ -233,17 +239,11 @@ bb.b:                                             ; preds = %.lr.ph
   %i.v = icmp eq i8 %spec.select.i.i.i, 35
   br i1 %i.v, label %bb.g, label %.loopexit
 
-.split24:                                         ; preds = %.lr.ph
-  %2 = getelementptr inbounds nuw i8, ptr %i.j, i64 16
-  %3 = load i8, ptr %2, align 8, !range !38, !noundef !5
-  %4 = icmp eq i8 %3, 35
-  br i1 %4, label %.thread26, label %.loopexit
-
 .split:                                           ; preds = %.lr.ph
-  %i.w = getelementptr i8, ptr %i.j, i64 31
+  %i.w = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.x = load i8, ptr %i.w, align 8, !range !38, !noundef !5
   %i.y = icmp eq i8 %i.x, 35
-  br i1 %i.y, label %bb.h, label %.loopexit
+  br i1 %i.y, label %.thread26, label %.loopexit
 
 ._crit_edge:                                      ; preds = %bb.i, %.outer
   %i.z = load i64, ptr %i.e, align 8, !noundef !5 ; 3 uses
@@ -275,8 +275,8 @@ bb.f:                                             ; preds = %bb.d
   %.pre = load ptr, ptr %i.b, align 8
   br label %.outer
 
-.loopexit:                                        ; preds = %bb.d, %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit, %.split, %.split23, %.split24
-  %.sroa.4.1.in = phi ptr [ %i.j, %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit ], [ %i.j, %.split24 ], [ %i.j, %.split23 ], [ %i.j, %.split ], [ %i.ad, %bb.d ]
+.loopexit:                                        ; preds = %bb.d, %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit, %_RINvNtNtNtCs3oUPovFnLWP_4core2io5error4repr11decode_reprRNtB4_6CustomNCNvMs0_B2_NtB2_4Repr4data0ECs7BtpbLEd5q3_9elfshaker.exit.thread20.i, %.split23, %.split
+  %.sroa.4.1.in = phi ptr [ %i.j, %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit ], [ %i.j, %.split ], [ %i.j, %.split23 ], [ %i.j, %_RINvNtNtNtCs3oUPovFnLWP_4core2io5error4repr11decode_reprRNtB4_6CustomNCNvMs0_B2_NtB2_4Repr4data0ECs7BtpbLEd5q3_9elfshaker.exit.thread20.i ], [ %i.ad, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   br label %bb.e
@@ -284,7 +284,7 @@ bb.f:                                             ; preds = %bb.d
 _RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit: ; preds = %.noexc
   br i1 %i.r, label %.thread26, label %.loopexit
 
-.thread26:                                        ; preds = %.split24, %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit
+.thread26:                                        ; preds = %.split, %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   br label %bb.i
 
@@ -296,7 +296,7 @@ bb.g:                                             ; preds = %.split23
   call void @llvm.assume(i1 %i.ai)
   br label %bb.i
 
-bb.h:                                             ; preds = %.split
+bb.h:                                             ; preds = %_RINvNtNtNtCs3oUPovFnLWP_4core2io5error4repr11decode_reprRNtB4_6CustomNCNvMs0_B2_NtB2_4Repr4data0ECs7BtpbLEd5q3_9elfshaker.exit.thread20.i
   %i.aj = getelementptr i8, ptr %i.j, i64 -1      ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.aj) ]
@@ -699,7 +699,7 @@ define internal fastcc noundef ptr @_RNvMNtCskfBPnJUU6aB_12clap_builder5errorNtB
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 4 uses
   %i.b = alloca [24 x i8], align 8                ; 5 uses
-  %i.c = alloca [32 x i8], align 8                ; 9 uses
+  %i.c = alloca [32 x i8], align 8                ; 8 uses
   %i.d = alloca [32 x i8], align 8                ; 8 uses
   %i.e = alloca [24 x i8], align 8                ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
@@ -730,11 +730,12 @@ _RNvMNtCskfBPnJUU6aB_12clap_builder5errorNtB2_5Error9formattedCs7BtpbLEd5q3_9elf
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   %i.l = and i8 %i.j, 29
   %switch.selectcmp = icmp ne i8 %i.l, 12
-  %1 = zext i1 %switch.selectcmp to i8
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  store i8 %1, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 25
-  store i8 %.sroa.0.0, ptr %3, align 1
+  %1 = getelementptr inbounds nuw i8, ptr %i.c, i64 24
+  %2 = zext i1 %switch.selectcmp to i16
+  %3 = zext nneg i8 %.sroa.0.0 to i16
+  %4 = shl nuw nsw i16 %3, 8
+  %5 = or disjoint i16 %4, %2
+  store i16 %5, ptr %1, align 8
   store i64 0, ptr %i.c, align 8
   %.sroa.48.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.48.0..sroa_idx, align 8

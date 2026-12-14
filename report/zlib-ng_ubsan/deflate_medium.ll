@@ -202,7 +202,9 @@ bb.v:                                             ; preds = %bb.u
 
 bb.w:                                             ; preds = %bb.u, %bb.v
   %i.at = load i32, ptr %i.n, align 4, !tbaa !33
-  %i.au = trunc i32 %i.at to i16                  ; 7 uses
+  %.fr = freeze i32 %i.at                         ; 2 uses
+  %.sroa.23.sroa.0.0.extract.trunc180 = trunc i32 %.fr to i16 ; 4 uses
+  %i.au = trunc i32 %.fr to i16                   ; 3 uses
   br i1 %i.e, label %bb.y, label %bb.x, !prof !16, !nosanitize !15
 
 bb.x:                                             ; preds = %bb.w
@@ -286,31 +288,32 @@ bb.al:                                            ; preds = %bb.ak
 
 bb.am:                                            ; preds = %bb.ak, %bb.al
   %.sroa.10137.0 = phi i16 [ 1, %bb.al ], [ %i.br, %bb.ak ]
-  %.not91 = icmp ugt i16 %i.au, %i.bt
+  %.not91 = icmp ugt i16 %.sroa.23.sroa.0.0.extract.trunc180, %i.bt
   br i1 %.not91, label %bb.ao, label %bb.an, !prof !39
 
 bb.an:                                            ; preds = %bb.am
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.ae, %bb.o, %bb.an, %bb.am
-  %.sroa.28.0 = phi i16 [ %i.au, %bb.am ], [ %i.au, %bb.an ], [ %.sroa.25.0, %bb.o ], [ %i.au, %bb.ae ] ; 4 uses
-  %.sroa.23.0 = phi i16 [ %i.au, %bb.am ], [ %i.au, %bb.an ], [ %.sroa.19.0, %bb.o ], [ %i.au, %bb.ae ] ; 4 uses
+  %.sroa.28.0 = phi i16 [ %i.au, %bb.am ], [ %i.au, %bb.an ], [ %.sroa.25.0, %bb.o ], [ %i.au, %bb.ae ]
+  %.sroa.23.0 = phi i16 [ %.sroa.23.sroa.0.0.extract.trunc180, %bb.am ], [ %.sroa.23.sroa.0.0.extract.trunc180, %bb.an ], [ %.sroa.19.0, %bb.o ], [ %.sroa.23.sroa.0.0.extract.trunc180, %bb.ae ] ; 5 uses
   %.sroa.10137.1 = phi i16 [ %.sroa.10137.0, %bb.am ], [ 1, %bb.an ], [ %.sroa.10.0, %bb.o ], [ 1, %bb.ae ] ; 13 uses
   %.sroa.0127.0 = phi i16 [ %i.bt, %bb.am ], [ %i.bt, %bb.an ], [ %.sroa.0.0, %bb.o ], [ 0, %bb.ae ] ; 2 uses
-  %.sroa.28.0.insert.ext = zext i16 %.sroa.28.0 to i64
-  %.sroa.28.0.insert.shift = shl nuw i64 %.sroa.28.0.insert.ext, 48
-  %.sroa.23.0.insert.ext = zext i16 %.sroa.23.0 to i64
-  %.sroa.23.0.insert.shift = shl nuw nsw i64 %.sroa.23.0.insert.ext, 32
-  %.sroa.23.0.insert.insert = or disjoint i64 %.sroa.28.0.insert.shift, %.sroa.23.0.insert.shift ; 2 uses
+  %.sroa.23.sroa.13.0.insert.ext = zext i16 %.sroa.28.0 to i32
+  %.sroa.23.sroa.13.0.insert.shift = shl nuw i32 %.sroa.23.sroa.13.0.insert.ext, 16
+  %.sroa.23.sroa.0.0.insert.ext = zext i16 %.sroa.23.0 to i32 ; 9 uses
+  %.sroa.23.sroa.0.0.insert.insert = or disjoint i32 %.sroa.23.sroa.13.0.insert.shift, %.sroa.23.sroa.0.0.insert.ext
+  %.sroa.23.0.insert.ext = zext i32 %.sroa.23.sroa.0.0.insert.insert to i64 ; 5 uses
+  %.sroa.23.0.insert.shift = shl nuw i64 %.sroa.23.0.insert.ext, 32
   %.sroa.10137.0.insert.ext = zext i16 %.sroa.10137.1 to i64 ; 9 uses
   %.sroa.10137.0.insert.shift = shl nuw nsw i64 %.sroa.10137.0.insert.ext, 16
-  %.sroa.10137.0.insert.insert = or disjoint i64 %.sroa.23.0.insert.insert, %.sroa.10137.0.insert.shift ; 2 uses
+  %.sroa.10137.0.insert.insert = or disjoint i64 %.sroa.23.0.insert.shift, %.sroa.10137.0.insert.shift ; 2 uses
   %.sroa.0127.0.insert.ext = zext i16 %.sroa.0127.0 to i64
   %.sroa.0127.0.insert.insert = or disjoint i64 %.sroa.10137.0.insert.insert, %.sroa.0127.0.insert.ext ; 3 uses
   %.sroa.1.0.extract.shift.i = lshr exact i64 %.sroa.10137.0.insert.insert, 16 ; 5 uses
   %.sroa.1.0.extract.trunc.i = trunc i64 %.sroa.1.0.extract.shift.i to i16 ; 8 uses
-  %.sroa.21.0.extract.shift.i = lshr exact i64 %.sroa.23.0.insert.insert, 32 ; 4 uses
-  %.sroa.21.0.extract.trunc.i = trunc i64 %.sroa.21.0.extract.shift.i to i16 ; 3 uses
+  %.sroa.21.0.extract.shift.i = lshr i64 %.sroa.23.0.insert.ext, 16 ; 2 uses
+  %.sroa.21.0.extract.trunc.i = trunc nuw i64 %.sroa.21.0.extract.shift.i to i16 ; 2 uses
   br i1 %i.e, label %bb.aq, label %bb.ap, !prof !16, !nosanitize !15
 
 bb.ap:                                            ; preds = %bb.ao
@@ -330,13 +333,13 @@ bb.ar:                                            ; preds = %bb.aq
   br i1 %i.bz, label %bb.as, label %bb.av, !prof !39
 
 bb.as:                                            ; preds = %bb.ar
-  %i.ca = add i16 %.sroa.21.0.extract.trunc.i, 1  ; 2 uses
+  %i.ca = add i16 %.sroa.23.0, 1                  ; 2 uses
   %i.cb = add nsw i16 %.sroa.1.0.extract.trunc.i, -1 ; 2 uses
   %.not13.i = icmp eq i16 %i.cb, 0
   br i1 %.not13.i, label %insert_match.exit, label %bb.at, !prof !39
 
 bb.at:                                            ; preds = %bb.as
-  %.not14.i = icmp ult i16 %i.ca, %.sroa.28.0
+  %.not14.i = icmp ult i16 %i.ca, %.sroa.21.0.extract.trunc.i
   br i1 %.not14.i, label %insert_match.exit, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
@@ -381,8 +384,8 @@ bb.bc:                                            ; preds = %bb.ba, %bb.bb
 
 bb.bd:                                            ; preds = %bb.bc
   %i.ck = add i16 %.sroa.1.0.extract.trunc.i, -1  ; 2 uses
-  %i.cl = add i16 %.sroa.21.0.extract.trunc.i, 1  ; 3 uses
-  %.not11.i = icmp ult i16 %i.cl, %.sroa.28.0
+  %i.cl = add i16 %.sroa.23.0, 1                  ; 3 uses
+  %.not11.i = icmp ult i16 %i.cl, %.sroa.21.0.extract.trunc.i
   br i1 %.not11.i, label %bb.bf, label %bb.be, !prof !32
 
 bb.be:                                            ; preds = %bb.bd
@@ -392,7 +395,7 @@ bb.be:                                            ; preds = %bb.bd
   br label %insert_match.exit
 
 bb.bf:                                            ; preds = %bb.bd
-  %2 = zext i16 %.sroa.28.0 to i32                ; 3 uses
+  %2 = trunc nuw nsw i64 %.sroa.21.0.extract.shift.i to i32 ; 3 uses
   %i.co = zext i16 %i.cl to i32
   %i.cp = zext i16 %i.ck to i32
   %i.cq = add nuw nsw i32 %i.co, %i.cp            ; 2 uses
@@ -405,7 +408,7 @@ bb.bg:                                            ; preds = %bb.bf
   br label %insert_match.exit
 
 bb.bh:                                            ; preds = %bb.bc, %bb.az
-  %i.ct = add i16 %.sroa.21.0.extract.trunc.i, %.sroa.1.0.extract.trunc.i ; 2 uses
+  %i.ct = add i16 %.sroa.23.0, %.sroa.1.0.extract.trunc.i ; 2 uses
   %.not10.i = icmp eq i16 %i.ct, 0
   br i1 %.not10.i, label %insert_match.exit, label %bb.bi
 
@@ -431,9 +434,8 @@ bb.bl:                                            ; preds = %bb.bj, %bb.bk
   br i1 %i.cy, label %bb.bm, label %.critedge, !prof !39
 
 bb.bm:                                            ; preds = %bb.bl
-  %3 = zext i16 %.sroa.23.0 to i32                ; 8 uses
   %i.cz = zext i16 %.sroa.10137.1 to i32          ; 3 uses
-  %i.da = add nuw nsw i32 %i.cz, %3               ; 3 uses
+  %i.da = add nuw nsw i32 %i.cz, %.sroa.23.sroa.0.0.insert.ext ; 3 uses
   br i1 %i.e, label %bb.bo, label %bb.bn, !prof !16, !nosanitize !15
 
 bb.bn:                                            ; preds = %bb.bm
@@ -836,7 +838,7 @@ bb.em:                                            ; preds = %bb.el
   br label %fizzle_matches.exit
 
 fizzle_matches.exit:                              ; preds = %bb.cd, %bb.cj, %bb.em, %bb.el, %bb.dd, %bb.cm, %bb.cl, %bb.ck
-  %.pre-phi = phi i32 [ %.pre197.a, %bb.em ], [ %3, %bb.el ], [ %3, %bb.dd ], [ %3, %bb.cm ], [ %3, %bb.cl ], [ %3, %bb.ck ], [ %3, %bb.cd ], [ %3, %bb.cj ]
+  %.pre-phi = phi i32 [ %.pre197.a, %bb.em ], [ %.sroa.23.sroa.0.0.insert.ext, %bb.el ], [ %.sroa.23.sroa.0.0.insert.ext, %bb.dd ], [ %.sroa.23.sroa.0.0.insert.ext, %bb.cm ], [ %.sroa.23.sroa.0.0.insert.ext, %bb.cl ], [ %.sroa.23.sroa.0.0.insert.ext, %bb.ck ], [ %.sroa.23.sroa.0.0.insert.ext, %bb.cd ], [ %.sroa.23.sroa.0.0.insert.ext, %bb.cj ] ; 2 uses
   %.sroa.10137.2 = phi i16 [ %.sroa.4.0.i, %bb.em ], [ %.sroa.10137.1, %bb.el ], [ %.sroa.10137.1, %bb.dd ], [ %.sroa.10137.1, %bb.cm ], [ %.sroa.10137.1, %bb.cl ], [ %.sroa.10137.1, %bb.ck ], [ %.sroa.10137.1, %bb.cd ], [ %.sroa.10137.1, %bb.cj ] ; 2 uses
   %.sroa.25.1 = phi i16 [ %.sroa.25.0.extract.trunc, %bb.em ], [ %i.dk, %bb.el ], [ %i.dk, %bb.dd ], [ %i.dk, %bb.cm ], [ %i.dk, %bb.cl ], [ %i.dk, %bb.ck ], [ %i.dk, %bb.cd ], [ %i.dk, %bb.cj ]
   %.sroa.19.1 = phi i16 [ %.sroa.13.1.i, %bb.em ], [ %i.dk, %bb.el ], [ %i.dk, %bb.dd ], [ %i.dk, %bb.cm ], [ %i.dk, %bb.cl ], [ %i.dk, %bb.ck ], [ %i.dk, %bb.cd ], [ %i.dk, %bb.cj ]
@@ -850,7 +852,7 @@ bb.en:                                            ; preds = %fizzle_matches.exit
 
 bb.eo:                                            ; preds = %fizzle_matches.exit, %bb.en
   store i32 %.pre-phi, ptr %i.n, align 4, !tbaa !33
-  %.pre186 = zext i16 %.sroa.23.0 to i64          ; 2 uses
+  %.pre186 = zext nneg i32 %.pre-phi to i64       ; 2 uses
   %.pre187 = shl nuw nsw i64 %.pre186, 32
   %.pre189 = zext i16 %.sroa.10137.2 to i64       ; 2 uses
   %.pre190 = shl nuw nsw i64 %.pre189, 16
@@ -862,7 +864,7 @@ bb.eo:                                            ; preds = %fizzle_matches.exit
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.bq, %insert_match.exit, %bb.bl, %bb.eo
-  %.sroa.8.0.extract.shift.i.pre-phi = phi i64 [ %.pre186, %bb.eo ], [ %.sroa.21.0.extract.shift.i, %bb.bl ], [ %.sroa.21.0.extract.shift.i, %insert_match.exit ], [ %.sroa.21.0.extract.shift.i, %bb.bq ] ; 2 uses
+  %.sroa.8.0.extract.shift.i.pre-phi = phi i64 [ %.pre186, %bb.eo ], [ %.sroa.23.0.insert.ext, %bb.bl ], [ %.sroa.23.0.insert.ext, %insert_match.exit ], [ %.sroa.23.0.insert.ext, %bb.bq ] ; 2 uses
   %.sroa.2.0.extract.trunc.i.pre-phi = phi i16 [ %.pre195, %bb.eo ], [ %.sroa.1.0.extract.trunc.i, %bb.bl ], [ %.sroa.1.0.extract.trunc.i, %insert_match.exit ], [ %.sroa.1.0.extract.trunc.i, %bb.bq ] ; 3 uses
   %.sroa.2.0.extract.shift.i.pre-phi = phi i64 [ %.pre194, %bb.eo ], [ %.sroa.1.0.extract.shift.i, %bb.bl ], [ %.sroa.1.0.extract.shift.i, %insert_match.exit ], [ %.sroa.1.0.extract.shift.i, %bb.bq ] ; 2 uses
   %.sroa.0127.0.insert.insert131.pre-phi = phi i64 [ %.pre193, %bb.eo ], [ %.sroa.0127.0.insert.insert, %bb.bl ], [ %.sroa.0127.0.insert.insert, %insert_match.exit ], [ %.sroa.0127.0.insert.insert, %bb.bq ]

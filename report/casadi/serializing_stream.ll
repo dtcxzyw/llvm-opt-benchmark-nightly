@@ -204,7 +204,7 @@ bb.a:
   %26 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %27 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %28 = alloca %"class.std::vector.3", align 8    ; 5 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 41 ; 2 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 41
   %i.f = load i8, ptr %i.e, align 1, !tbaa !26, !range !49, !noundef !50
   %i.g = trunc nuw i8 %i.f to i1
   br i1 %i.g, label %bb.bf, label %bb.b
@@ -607,11 +607,12 @@ bb.be:                                            ; preds = %bb.ac
   %i.fw = add i8 %i.fu, -113
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #22
   %i.fx = icmp ne i8 %i.fw, %.neg.i
-  %29 = zext i1 %i.fx to i8
+  %.fr = freeze i1 %i.fx
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #22
   %i.fy = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i8 %29, ptr %i.fy, align 8, !tbaa !25
-  store i8 1, ptr %i.e, align 1, !tbaa !26
+  %29 = zext i1 %.fr to i16
+  %30 = or disjoint i16 %29, 256
+  store i16 %30, ptr %i.fy, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #22
   br label %bb.bf

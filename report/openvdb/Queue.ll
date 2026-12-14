@@ -205,7 +205,7 @@ bb.a:
   %9 = alloca %"class.std::__cxx11::basic_ostringstream", align 8 ; 9 uses
   %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %11 = alloca %"class.std::function", align 8    ; 13 uses
-  %12 = alloca %"class.tbb::detail::d1::task_arena", align 8 ; 14 uses
+  %12 = alloca %"class.tbb::detail::d1::task_arena", align 8 ; 15 uses
   %13 = alloca %class.anon, align 8               ; 7 uses
   %14 = alloca %"class.openvdb::v13_0::io::(anonymous namespace)::OutputTask", align 8 ; 16 uses
   %i.b = load ptr, ptr %0, align 8, !tbaa !54
@@ -608,12 +608,14 @@ bb.as:                                            ; preds = %bb.an, %bb.am, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #24
   store i64 1, ptr %12, align 8, !tbaa !161
-  %i.dx = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 11 uses
-  store i32 0, ptr %i.dx, align 8, !tbaa !162
-  %i.dy = getelementptr inbounds nuw i8, ptr %12, i64 16
-  store ptr null, ptr %i.dy, align 8, !tbaa !163
-  %i.dz = getelementptr inbounds nuw i8, ptr %12, i64 24
-  store <4 x i32> <i32 -1, i32 1, i32 1073741822, i32 -1>, ptr %i.dz, align 8, !tbaa !47
+  %15 = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 11 uses
+  store i32 0, ptr %15, align 8, !tbaa !162
+  %i.dx = getelementptr inbounds nuw i8, ptr %12, i64 16
+  store ptr null, ptr %i.dx, align 8, !tbaa !163
+  %i.dy = getelementptr inbounds nuw i8, ptr %12, i64 24
+  store i64 8589934591, ptr %i.dy, align 8
+  %i.dz = getelementptr inbounds nuw i8, ptr %12, i64 32
+  store i64 -3221225474, ptr %i.dz, align 8
   %i.ea = getelementptr inbounds nuw i8, ptr %12, i64 40
   store i32 -1, ptr %i.ea, align 8, !tbaa !164
   %i.eb = getelementptr inbounds nuw i8, ptr %12, i64 44
@@ -625,7 +627,7 @@ bb.as:                                            ; preds = %bb.an, %bb.am, %bb.
   br i1 %i.ec, label %bb.at, label %_ZN3tbb6detail2d110task_arenaC2ENS2_6attachE.exit.i
 
 bb.at:                                            ; preds = %.noexc.i9
-  store atomic i32 2, ptr %i.dx release, align 8
+  store atomic i32 2, ptr %15 release, align 8
   br label %_ZN3tbb6detail2d110task_arenaC2ENS2_6attachE.exit.i
 
 _ZN3tbb6detail2d110task_arenaC2ENS2_6attachE.exit.i: ; preds = %bb.at, %.noexc.i9
@@ -634,17 +636,17 @@ _ZN3tbb6detail2d110task_arenaC2ENS2_6attachE.exit.i: ; preds = %bb.at, %.noexc.i
           to label %bb.au unwind label %bb.bf
 
 bb.au:                                            ; preds = %_ZN3tbb6detail2d110task_arenaC2ENS2_6attachE.exit.i
-  %i.ed = load atomic i32, ptr %i.dx acquire, align 8
+  %i.ed = load atomic i32, ptr %15 acquire, align 8
   %.not9.i.i.i.i = icmp eq i32 %i.ed, 2
   br i1 %.not9.i.i.i.i, label %_ZN3tbb6detail2d110task_arena10initializeEv.exit.i.i, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.au, %_ZN3tbb6detail2d015spin_wait_whileINS1_13do_once_stateEZNS1_18spin_wait_while_eqIS3_S3_EET_RKSt6atomicIS5_ET0_St12memory_orderEUlS3_E_EES5_S9_SA_SB_.exit.i.i.i.i
-  %i.ee = load atomic i32, ptr %i.dx monotonic, align 8
+  %i.ee = load atomic i32, ptr %15 monotonic, align 8
   %i.ef = icmp eq i32 %i.ee, 0
   br i1 %i.ef, label %bb.av, label %_ZNSt6atomicIN3tbb6detail2d013do_once_stateEE23compare_exchange_strongERS3_S3_St12memory_orderS6_.exit.i.i.i.i
 
 bb.av:                                            ; preds = %.lr.ph.i.i.i.i
-  %i.eg = cmpxchg ptr %i.dx, i32 0, i32 1 seq_cst seq_cst, align 4
+  %i.eg = cmpxchg ptr %15, i32 0, i32 1 seq_cst seq_cst, align 4
   %i.eh = extractvalue { i32, i1 } %i.eg, 1
   br i1 %i.eh, label %bb.aw, label %_ZNSt6atomicIN3tbb6detail2d013do_once_stateEE23compare_exchange_strongERS3_S3_St12memory_orderS6_.exit.i.i.i.i
 
@@ -653,11 +655,11 @@ bb.aw:                                            ; preds = %bb.av
           to label %.noexc24.i unwind label %bb.bg
 
 .noexc24.i:                                       ; preds = %bb.aw
-  store atomic i32 2, ptr %i.dx release, align 8
+  store atomic i32 2, ptr %15 release, align 8
   br label %_ZN3tbb6detail2d110task_arena10initializeEv.exit.i.i
 
 _ZNSt6atomicIN3tbb6detail2d013do_once_stateEE23compare_exchange_strongERS3_S3_St12memory_orderS6_.exit.i.i.i.i: ; preds = %bb.av, %.lr.ph.i.i.i.i
-  %i.ei = load atomic i32, ptr %i.dx acquire, align 8
+  %i.ei = load atomic i32, ptr %15 acquire, align 8
   %i.ej = icmp eq i32 %i.ei, 1
   br i1 %i.ej, label %.lr.ph.i.i.i.i.i, label %_ZN3tbb6detail2d015spin_wait_whileINS1_13do_once_stateEZNS1_18spin_wait_while_eqIS3_S3_EET_RKSt6atomicIS5_ET0_St12memory_orderEUlS3_E_EES5_S9_SA_SB_.exit.i.i.i.i
 
@@ -713,12 +715,12 @@ _ZN3tbb6detail2d0L13machine_pauseEi.exit.i.us.i.i.i.i.i: ; preds = %.lr.ph.i.i.u
 
 _ZN3tbb6detail2d014atomic_backoff5pauseEv.exit.us.i.i.i.i.i: ; preds = %_ZN3tbb6detail2d0L13machine_pauseEi.exit.i.us.i.i.i.i.i, %bb.ax
   %.sroa.0.1.us.i.i.i.i.i = phi i32 [ %i.er, %_ZN3tbb6detail2d0L13machine_pauseEi.exit.i.us.i.i.i.i.i ], [ %.sroa.0.09.us.i.i.i.i.i, %bb.ax ]
-  %i.es = load atomic i32, ptr %i.dx acquire, align 8
+  %i.es = load atomic i32, ptr %15 acquire, align 8
   %i.et = icmp eq i32 %i.es, 1
   br i1 %i.et, label %.lr.ph.i.i.i.i.i, label %_ZN3tbb6detail2d015spin_wait_whileINS1_13do_once_stateEZNS1_18spin_wait_while_eqIS3_S3_EET_RKSt6atomicIS5_ET0_St12memory_orderEUlS3_E_EES5_S9_SA_SB_.exit.i.i.i.i, !llvm.loop !146
 
 _ZN3tbb6detail2d015spin_wait_whileINS1_13do_once_stateEZNS1_18spin_wait_while_eqIS3_S3_EET_RKSt6atomicIS5_ET0_St12memory_orderEUlS3_E_EES5_S9_SA_SB_.exit.i.i.i.i: ; preds = %_ZN3tbb6detail2d014atomic_backoff5pauseEv.exit.us.i.i.i.i.i, %_ZNSt6atomicIN3tbb6detail2d013do_once_stateEE23compare_exchange_strongERS3_S3_St12memory_orderS6_.exit.i.i.i.i
-  %i.eu = load atomic i32, ptr %i.dx acquire, align 8
+  %i.eu = load atomic i32, ptr %15 acquire, align 8
   %.not.i.i.i23.i = icmp eq i32 %i.eu, 2
   br i1 %.not.i.i.i23.i, label %_ZN3tbb6detail2d110task_arena10initializeEv.exit.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !147
 
@@ -748,7 +750,7 @@ bb.az:                                            ; preds = %.noexc26.i
   call void @_ZN7openvdb5v13_02io12_GLOBAL__N_110OutputTaskD2Ev(ptr noundef nonnull align 8 dead_on_return(144) dereferenceable(144) %13) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #24
   %i.ez = atomicrmw add ptr %i.aq, i32 1 seq_cst, align 4 ; 0 uses
-  %i.fa = load atomic i32, ptr %i.dx acquire, align 8
+  %i.fa = load atomic i32, ptr %15 acquire, align 8
   %i.fb = icmp eq i32 %i.fa, 2
   br i1 %i.fb, label %bb.ba, label %_ZN3tbb6detail2d110task_arenaD2Ev.exit.i
 
@@ -757,7 +759,7 @@ bb.ba:                                            ; preds = %bb.az
           to label %.noexc.i.i unwind label %bb.bb
 
 .noexc.i.i:                                       ; preds = %bb.ba
-  store atomic i32 0, ptr %i.dx monotonic, align 8
+  store atomic i32 0, ptr %15 monotonic, align 8
   br label %_ZN3tbb6detail2d110task_arenaD2Ev.exit.i
 
 bb.bb:                                            ; preds = %bb.ba

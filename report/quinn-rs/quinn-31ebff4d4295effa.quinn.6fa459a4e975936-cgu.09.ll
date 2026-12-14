@@ -202,9 +202,13 @@ bb.bk:                                            ; preds = %.thread, %bb.bi, %b
   %.sroa.58.sroa.0.0 = phi i8 [ undef, %bb.bi ], [ %.sroa.14.sroa.0.2, %bb.bj ], [ undef, %.thread ], !dbg !5835
   store i64 %.sroa.06.0, ptr %0, align 8, !dbg !6234
   %.sroa.58.0..sroa_idx9 = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !6234
-  store i8 %.sroa.58.sroa.0.0, ptr %.sroa.58.0..sroa_idx9, align 8, !dbg !6234
-  %.sroa.58.sroa.4.0..sroa.58.0..sroa_idx9.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 9, !dbg !6234
-  store i56 %.sroa.58.sroa.4.sroa.0.0, ptr %.sroa.58.sroa.4.0..sroa.58.0..sroa_idx9.sroa_idx, align 1, !dbg !6234
+  %4 = freeze i8 %.sroa.58.sroa.0.0, !dbg !6234
+  %5 = zext i8 %4 to i64, !dbg !6234
+  %6 = freeze i56 %.sroa.58.sroa.4.sroa.0.0, !dbg !6234
+  %7 = zext i56 %6 to i64, !dbg !6234
+  %8 = shl nuw i64 %7, 8, !dbg !6234
+  %9 = or disjoint i64 %8, %5, !dbg !6234
+  store i64 %9, ptr %.sroa.58.0..sroa_idx9, align 8, !dbg !6234
   %.sroa.58.sroa.4.sroa.4.0..sroa.58.sroa.4.0..sroa.58.0..sroa_idx9.sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !6234
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.58.sroa.4.sroa.4.0..sroa.58.sroa.4.0..sroa.58.0..sroa_idx9.sroa_idx.sroa_idx, ptr noundef nonnull align 1 dereferenceable(40) %.sroa.58.sroa.4.sroa.4, i64 40, i1 false), !dbg !6234
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.58.sroa.4.sroa.4), !dbg !6235

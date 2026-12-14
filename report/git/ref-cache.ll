@@ -202,7 +202,7 @@ bb.l:                                             ; preds = %._crit_edge, %st_mu
   %i.ba = phi i64 [ %i.aq, %._crit_edge ], [ %.pre80, %st_mult.exit ]
   %i.bb = phi ptr [ %.pre79, %._crit_edge ], [ %i.az, %st_mult.exit ]
   store i64 %.pre-phi, ptr %i.a, align 8, !tbaa !45
-  %i.bc = getelementptr inbounds nuw [16 x i8], ptr %i.bb, i64 %i.ba ; 3 uses
+  %i.bc = getelementptr inbounds nuw [16 x i8], ptr %i.bb, i64 %i.ba ; 2 uses
   %i.bd = load i8, ptr %i.z, align 8, !tbaa !24
   %i.be = zext i8 %i.bd to i32                    ; 2 uses
   %i.bf = and i32 %i.be, 16
@@ -244,9 +244,10 @@ bb.q:                                             ; preds = %bb.o
 get_ref_dir.exit:                                 ; preds = %bb.n, %bb.q
   store ptr %i.bg, ptr %i.bc, align 8, !tbaa !49
   %i.br = getelementptr inbounds nuw i8, ptr %i.bc, i64 8
-  store i32 %.0, ptr %i.br, align 8, !tbaa !51
-  %1 = getelementptr inbounds nuw i8, ptr %i.bc, i64 12
-  store i32 -1, ptr %1, align 4, !tbaa !48
+  %1 = freeze i32 %.0
+  %2 = zext i32 %1 to i64
+  %3 = or disjoint i64 %2, -4294967296
+  store i64 %3, ptr %i.br, align 8
   br label %overlaps_prefix.exit.thread62
 
 bb.r:                                             ; preds = %overlaps_prefix.exit.thread

@@ -202,11 +202,11 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %i.b, i64 24, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i32 %i.c, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, ptr noundef nonnull align 8 dereferenceable(24) %i.a, i64 24, i1 false)
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 52
-  store i32 0, ptr %1, align 4
+  %1 = freeze i32 %i.c
+  %2 = zext i32 %1 to i64
+  store i64 %2, ptr %i.e, align 8
   ret void
 
 bb.e:                                             ; preds = %bb.b
@@ -609,9 +609,10 @@ bb.a:
   %i.b = tail call i32 @"_ZN106_$LT$anki_proto..notetypes..notetype..config..card_requirement..Kind$u20$as$u20$core..default..Default$GT$7default17h970a7292e9b24d5fE"()
   call void @"_ZN5alloc3vec12Vec$LT$T$GT$3new17ha5ff1380a01de455E"(ptr nonnull sret([24 x i8]) align 8 %i.a)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 0, ptr %i.c, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 %i.b, ptr %1, align 4
+  %1 = freeze i32 %i.b
+  %2 = zext i32 %1 to i64
+  %3 = shl nuw i64 %2, 32
+  store i64 %3, ptr %i.c, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %i.a, i64 24, i1 false)
   ret void
 }

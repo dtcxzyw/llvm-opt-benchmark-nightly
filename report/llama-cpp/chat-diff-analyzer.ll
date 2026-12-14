@@ -204,14 +204,16 @@ _ZNSt7variantIJ25common_peg_epsilon_parser23common_peg_start_parser21common_peg_
   %5 = alloca %class.anon.223, align 1            ; 3 uses
   %6 = alloca %class.anon.223, align 1            ; 3 uses
   %7 = alloca %"class.std::variant", align 8      ; 8 uses
-  %8 = alloca %"class.std::variant", align 8      ; 10 uses
+  %8 = alloca %"class.std::variant", align 8      ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #27
   %i.a = load i64, ptr %2, align 8, !tbaa !171
   store i64 %i.a, ptr %8, align 8, !tbaa !23
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store i32 %3, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !44
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 12
-  store i32 %4, ptr %.sroa.6.0..sroa_idx, align 4, !tbaa !44
+  %9 = zext i32 %3 to i64
+  %10 = zext i32 %4 to i64
+  %11 = shl nuw i64 %10, 32
+  %12 = or disjoint i64 %11, %9
+  store i64 %12, ptr %.sroa.5.0..sroa_idx, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %8, i64 72 ; 2 uses
   store i8 6, ptr %i.b, align 8, !tbaa !166
   tail call void @llvm.experimental.noalias.scope.decl(metadata !524)

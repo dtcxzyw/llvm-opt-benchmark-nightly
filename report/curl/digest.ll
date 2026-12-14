@@ -205,11 +205,13 @@ bb.a:
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
   store i32 0, ptr %i.y, align 8, !tbaa !27
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 68 ; 8 uses
-  store i8 0, ptr %i.z, align 4, !tbaa !28
-  %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 69 ; 7 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 69 ; 6 uses
   %i.ab = load i8, ptr %i.aa, align 1
-  %i.ac = and i8 %i.ab, -4
-  store i8 %i.ac, ptr %i.aa, align 1
+  %.fr.i = freeze i8 %i.ab
+  %i.ac = and i8 %.fr.i, -4
+  %3 = zext i8 %i.ac to i16
+  %4 = shl nuw i16 %3, 8
+  store i16 %4, ptr %i.z, align 4
   br label %bb.b
 
 bb.b:                                             ; preds = %.loopexit, %bb.a
@@ -597,11 +599,13 @@ bb.a:
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i32 0, ptr %i.t, align 8, !tbaa !27
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 68
-  store i8 0, ptr %i.u, align 4, !tbaa !28
-  %i.v = getelementptr inbounds nuw i8, ptr %0, i64 69 ; 2 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %0, i64 69
   %i.w = load i8, ptr %i.v, align 1
-  %i.x = and i8 %i.w, -4
-  store i8 %i.x, ptr %i.v, align 1
+  %.fr = freeze i8 %i.w
+  %i.x = and i8 %.fr, -4
+  %1 = zext i8 %i.x to i16
+  %2 = shl nuw i16 %1, 8
+  store i16 %2, ptr %i.u, align 4
   ret void
 }
 

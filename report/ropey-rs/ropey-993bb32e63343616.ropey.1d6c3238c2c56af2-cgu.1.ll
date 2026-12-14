@@ -205,19 +205,17 @@ bb.ae:                                            ; preds = %.split, %bb.ad
 .split._crit_edge:                                ; preds = %bb.ad, %bb.ae, %.split, %.noexc6
   %.sroa.0.0.i.lcssa = phi i64 [ 0, %.noexc6 ], [ %2, %.split ], [ 0, %bb.ae ], [ %.sroa.0.0.i414, %bb.ad ]
   %..i197 = tail call noundef i64 @llvm.umin.i64(i64 %4, i64 %3)
-  %5 = icmp uge i64 %3, %4
+  %.not420 = icmp ult i64 %3, %4
   store i64 -1, ptr %0, align 8
   %i.ev = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i8 0, ptr %i.ev, align 8
   %i.ew = getelementptr inbounds nuw i8, ptr %0, i64 40
   store ptr %1, ptr %i.ew, align 8
   %i.ex = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 %2, ptr %i.ex, align 8
   %i.ey = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 %.sroa.0.0.i.lcssa, ptr %i.ey, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 81
-  %7 = zext i1 %5 to i8
-  store i8 %7, ptr %6, align 1
+  %5 = select i1 %.not420, i16 0, i16 256
+  store i16 %5, ptr %i.ev, align 8
   %i.ez = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i64 %..i197, ptr %i.ez, align 8
   %i.fa = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -372,19 +370,19 @@ bb.k:                                             ; preds = %.noexc
   %i.aw = add i64 %i.at, %.sroa.0.0.i497          ; 4 uses
   %i.ax = add i64 %i.av, %.sroa.9.0.i496          ; 3 uses
   %.not.i221 = icmp ult i64 %i.aw, %.sroa.0439.0508
-  br i1 %.not.i221, label %bb.l, label %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit
+  br i1 %.not.i221, label %bb.l, label %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit.loopexit
 
 bb.l:                                             ; preds = %.lr.ph
   %.not1.i = icmp ule i64 %.sroa.0435.0509, %i.ax
   %i.ay = icmp ugt i64 %i.aw, %.sroa.0.0445510
   %or.cond = select i1 %.not1.i, i1 %i.ay, i1 false
-  br i1 %or.cond, label %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit, label %.noexc20.thread451
+  br i1 %or.cond, label %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit.loopexit, label %.noexc20.thread451
 
 .noexc20.thread451:                               ; preds = %bb.l
   %i.az = getelementptr inbounds nuw i8, ptr %.sroa.017.0.i494, i64 32 ; 2 uses
   %i.ba = add nuw nsw i64 %.sroa.015.0.i495, 1
   %i.bb = icmp eq ptr %i.az, %i.ao
-  br i1 %i.bb, label %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit, label %.lr.ph
+  br i1 %i.bb, label %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit.loopexit, label %.lr.ph
 
 ._crit_edge:                                      ; preds = %bb.bg, %bb.d
   %.sroa.0439.0.lcssa = phi i64 [ %4, %bb.d ], [ %i.if, %bb.bg ] ; 9 uses
@@ -787,19 +785,17 @@ bb.at:                                            ; preds = %bb.as
           to label %bb.av unwind label %bb.ar     ; 2 uses
 
 bb.au:                                            ; preds = %bb.as, %bb.ba
-  %.sroa.07.0 = phi i8 [ %8, %bb.ba ], [ 0, %bb.as ]
+  %.sroa.07.0 = phi i16 [ %7, %bb.ba ], [ 0, %bb.as ]
   %i.hn = sub i64 %2, %5
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull align 8 dereferenceable(40) %i.a, i64 40, i1 false)
   %i.ho = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i8 0, ptr %i.ho, align 8
   %i.hp = getelementptr inbounds nuw i8, ptr %0, i64 40
   store ptr %i.hi, ptr %i.hp, align 8
   %i.hq = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 %i.hj, ptr %i.hq, align 8
   %i.hr = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 %i.hl, ptr %i.hr, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 81
-  store i8 %.sroa.07.0, ptr %7, align 1
+  store i16 %.sroa.07.0, ptr %i.ho, align 8
   %i.hs = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i64 %i.hn, ptr %i.hs, align 8
   %i.ht = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -847,7 +843,7 @@ bb.az:                                            ; preds = %bb.bh, %.thread458
 
 bb.ba:                                            ; preds = %.thread461
   %i.ic = icmp ugt i64 %.sroa.0435.0.lcssa, %i.ib
-  %8 = zext i1 %i.ic to i8
+  %7 = select i1 %i.ic, i16 256, i16 0
   br label %bb.au
 
 bb.bb:                                            ; preds = %_RNvNtNtCskKLDkoKarTP_4core3str6traits11check_range.exit.thread, %bb.au, %bb.c
@@ -859,10 +855,17 @@ bb.bc:                                            ; preds = %.loopexit.split-lp.
   call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #15
   unreachable
 
-_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit: ; preds = %.noexc20.thread451, %.lr.ph, %bb.l, %bb.j
-  %.sroa.015.0.i.lcssa = phi i64 [ 0, %bb.j ], [ %.sroa.015.0.i495, %bb.l ], [ %.sroa.015.0.i495, %.lr.ph ], [ %i.as, %.noexc20.thread451 ] ; 4 uses
-  %.sroa.9.0.i.lcssa = phi i64 [ 0, %bb.j ], [ %.sroa.9.0.i496, %bb.l ], [ %.sroa.9.0.i496, %.lr.ph ], [ %i.ax, %.noexc20.thread451 ]
-  %.sroa.0.0.i.lcssa = phi i64 [ 0, %bb.j ], [ %.sroa.0.0.i497, %bb.l ], [ %.sroa.0.0.i497, %.lr.ph ], [ %i.aw, %.noexc20.thread451 ] ; 3 uses
+_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit.loopexit: ; preds = %bb.l, %.lr.ph, %.noexc20.thread451
+  %.sroa.015.0.i.lcssa.ph = phi i64 [ %i.as, %.noexc20.thread451 ], [ %.sroa.015.0.i495, %.lr.ph ], [ %.sroa.015.0.i495, %bb.l ]
+  %.sroa.9.0.i.lcssa.ph = phi i64 [ %i.ax, %.noexc20.thread451 ], [ %.sroa.9.0.i496, %.lr.ph ], [ %.sroa.9.0.i496, %bb.l ]
+  %.sroa.0.0.i.lcssa.ph = phi i64 [ %i.aw, %.noexc20.thread451 ], [ %.sroa.0.0.i497, %.lr.ph ], [ %.sroa.0.0.i497, %bb.l ]
+  %8 = freeze i64 %.sroa.9.0.i.lcssa.ph
+  br label %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit
+
+_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit: ; preds = %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit.loopexit, %bb.j
+  %.sroa.015.0.i.lcssa = phi i64 [ 0, %bb.j ], [ %.sroa.015.0.i.lcssa.ph, %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit.loopexit ] ; 4 uses
+  %.sroa.9.0.i.lcssa = phi i64 [ 0, %bb.j ], [ %8, %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit.loopexit ]
+  %.sroa.0.0.i.lcssa = phi i64 [ 0, %bb.j ], [ %.sroa.0.0.i.lcssa.ph, %_RINvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB3_12NodeChildren9search_byNCNvMs4_NtB7_4iterNtB1m_5Lines17new_with_range_at0EB7_.exit.loopexit ] ; 3 uses
   %i.ie = call i64 @llvm.usub.sat.i64(i64 %.sroa.0.0445510, i64 %.sroa.0.0.i.lcssa) ; 2 uses
   %i.if = sub i64 %.sroa.0439.0508, %.sroa.0.0.i.lcssa ; 2 uses
   %i.ig = sub i64 %.sroa.0435.0509, %.sroa.9.0.i.lcssa ; 2 uses

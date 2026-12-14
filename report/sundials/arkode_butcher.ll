@@ -205,16 +205,18 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %.not = icmp ne ptr %6, null                    ; 2 uses
   %i.d = zext i1 %.not to i32
-  %i.e = tail call ptr @ARKodeButcherTable_Alloc(i32 noundef %0, i32 noundef %i.d) ; 12 uses
+  %i.e = tail call ptr @ARKodeButcherTable_Alloc(i32 noundef %0, i32 noundef %i.d) ; 11 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %.loopexit, label %.lr.ph49
 
 .lr.ph49:                                         ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store i32 %0, ptr %i.g, align 8, !tbaa !13
-  store i32 %1, ptr %i.e, align 8, !tbaa !19
-  %7 = getelementptr inbounds nuw i8, ptr %i.e, i64 4
-  store i32 %2, ptr %7, align 4, !tbaa !20
+  %7 = zext i32 %1 to i64
+  %8 = zext i32 %2 to i64
+  %9 = shl nuw i64 %8, 32
+  %10 = or disjoint i64 %9, %7
+  store i64 %10, ptr %i.e, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !17
   %i.j = getelementptr inbounds nuw i8, ptr %i.e, i64 32
@@ -436,7 +438,8 @@ bb.c:                                             ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   store i32 %i.i, ptr %i.j, align 8, !tbaa !13
   %i.k = load <2 x i32>, ptr %0, align 8, !tbaa !26
-  store <2 x i32> %i.k, ptr %i.g, align 8, !tbaa !26
+  %1 = freeze <2 x i32> %i.k
+  store <2 x i32> %1, ptr %i.g, align 8
   %i.l = icmp sgt i32 %i.c, 0
   br i1 %i.l, label %.lr.ph50, label %.loopexit
 
