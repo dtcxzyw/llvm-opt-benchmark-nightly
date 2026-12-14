@@ -204,7 +204,7 @@ _ZNSt6vectorIN7rocksdb14FileDescriptorESaIS1_EE5clearEv.exit: ; preds = %bb.cf, 
   %i.pj = getelementptr inbounds nuw i8, ptr %41, i64 16 ; 4 uses
   %i.pk = getelementptr inbounds nuw i8, ptr %42, i64 16 ; 5 uses
   %i.pl = getelementptr inbounds nuw i8, ptr %42, i64 24 ; 2 uses
-  %i.pm = getelementptr inbounds nuw i8, ptr %42, i64 32
+  %i.pm = getelementptr inbounds nuw i8, ptr %42, i64 32 ; 2 uses
   %i.pn = getelementptr inbounds nuw i8, ptr %42, i64 40
   %i.po = getelementptr inbounds nuw i8, ptr %42, i64 48 ; 2 uses
   %i.pp = getelementptr inbounds nuw i8, ptr %42, i64 64 ; 4 uses
@@ -235,7 +235,7 @@ _ZNSt6vectorIN7rocksdb14FileDescriptorESaIS1_EE5clearEv.exit: ; preds = %bb.cf, 
   %i.qo = getelementptr inbounds nuw i8, ptr %1, i64 6576 ; 2 uses
   %i.qp = getelementptr inbounds nuw i8, ptr %43, i64 16 ; 2 uses
   %i.qq = getelementptr inbounds nuw i8, ptr %43, i64 24
-  %i.qr = getelementptr inbounds nuw i8, ptr %43, i64 32
+  %i.qr = getelementptr inbounds nuw i8, ptr %43, i64 32 ; 2 uses
   %i.qs = getelementptr inbounds nuw i8, ptr %43, i64 40
   %i.qt = getelementptr inbounds nuw i8, ptr %44, i64 44
   %i.qu = getelementptr inbounds nuw i8, ptr %44, i64 48
@@ -638,8 +638,10 @@ bb.eu:                                            ; preds = %bb.et
           to label %bb.ev unwind label %bb.fd     ; 0 uses
 
 bb.ev:                                            ; preds = %bb.eu
-  %76 = load <4 x i64>, ptr %i.qp, align 8, !tbaa !365, !noalias !713
-  store <4 x i64> %76, ptr %i.pk, align 8, !tbaa !365, !noalias !713
+  %76 = load <2 x i64>, ptr %i.qp, align 8, !noalias !713
+  store <2 x i64> %76, ptr %i.pk, align 8, !noalias !713
+  %77 = load <2 x i64>, ptr %i.qr, align 8, !noalias !713
+  store <2 x i64> %77, ptr %i.pm, align 8, !noalias !713
   call void @llvm.lifetime.end.p0(ptr nonnull %43) #27, !noalias !713
   call void @llvm.lifetime.start.p0(ptr nonnull %44) #27, !noalias !713
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(192) %44, i8 0, i64 44, i1 false), !noalias !713
@@ -1042,7 +1044,7 @@ bb.a:
   %22 = alloca %"class.std::function.698", align 8 ; 10 uses
   %23 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %i.a = alloca i64, align 8                      ; 6 uses
-  %24 = alloca %"struct.rocksdb::FileDescriptor", align 8 ; 6 uses
+  %24 = alloca %"struct.rocksdb::FileDescriptor", align 8 ; 7 uses
   %25 = alloca %"class.std::shared_ptr.552", align 8 ; 13 uses
   %26 = alloca %"struct.rocksdb::ReadOptions", align 8 ; 19 uses
   %27 = alloca %"class.rocksdb::Status", align 8  ; 9 uses
@@ -1082,7 +1084,7 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %49, i64 16 ; 11 uses
   %i.h = getelementptr inbounds nuw i8, ptr %49, i64 24
-  %i.i = getelementptr inbounds nuw i8, ptr %49, i64 32
+  %i.i = getelementptr inbounds nuw i8, ptr %49, i64 32 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %49, i64 40
   %i.k = getelementptr inbounds nuw i8, ptr %49, i64 48
   %i.l = getelementptr inbounds nuw i8, ptr %49, i64 64 ; 2 uses
@@ -1115,7 +1117,8 @@ bb.a:
   %i.am = getelementptr inbounds nuw i8, ptr %49, i64 440
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 416 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
-  %i.ap = getelementptr inbounds nuw i8, ptr %24, i64 16 ; 2 uses
+  %53 = getelementptr inbounds nuw i8, ptr %24, i64 16 ; 2 uses
+  %i.ap = getelementptr inbounds nuw i8, ptr %24, i64 32
   %i.aq = getelementptr inbounds nuw i8, ptr %26, i64 44
   %i.ar = getelementptr inbounds nuw i8, ptr %26, i64 48
   %i.as = getelementptr inbounds nuw i8, ptr %26, i64 64
@@ -1416,13 +1419,15 @@ bb.d:                                             ; preds = %.noexc
 bb.e:                                             ; preds = %bb.d
   %i.jp = insertelement <4 x i64> <i64 poison, i64 poison, i64 72057594037927935, i64 0>, i64 %i.jo, i64 0
   %i.jq = insertelement <4 x i64> %i.jp, i64 %i.jn, i64 1
-  store <4 x i64> %i.jq, ptr %i.ap, align 8, !tbaa !365, !noalias !1103
+  store <4 x i64> %i.jq, ptr %53, align 8, !tbaa !365, !noalias !1103
   %i.jr = invoke noundef nonnull align 8 dereferenceable(16) ptr @_ZN7rocksdb17PinnedTableReaderaSERKS0_(ptr noundef nonnull align 8 dereferenceable(48) %49, ptr noundef nonnull align 8 dereferenceable(48) %24)
           to label %bb.f unwind label %bb.l       ; 0 uses
 
 bb.f:                                             ; preds = %bb.e
-  %53 = load <4 x i64>, ptr %i.ap, align 8, !tbaa !365, !noalias !1103
-  store <4 x i64> %53, ptr %i.g, align 8, !tbaa !365, !noalias !1103
+  %54 = load <2 x i64>, ptr %53, align 8, !noalias !1103
+  store <2 x i64> %54, ptr %i.g, align 8, !noalias !1103
+  %55 = load <2 x i64>, ptr %i.ap, align 8, !noalias !1103
+  store <2 x i64> %55, ptr %i.i, align 8, !noalias !1103
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #27, !noalias !1103
   call void @llvm.lifetime.start.p0(ptr nonnull %25) #27, !noalias !1103
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %25, i8 0, i64 16, i1 false), !tbaa !356, !noalias !1103
@@ -1825,16 +1830,20 @@ _ZNKSt6vectorIN7rocksdb14FileDescriptorESaIS1_EE12_M_check_lenEmPKc.exit: ; pred
   tail call void @llvm.assume(i1 %.not.i)
   %i.o = mul nuw nsw i64 %i.l, 48                 ; 2 uses
   %i.p = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.o) #30 ; 6 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.n ; 3 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.n ; 4 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.q, i8 0, i64 16, i1 false), !tbaa !356
   %i.r = invoke noundef nonnull align 8 dereferenceable(16) ptr @_ZN7rocksdb17PinnedTableReaderaSERKS0_(ptr noundef nonnull align 8 dereferenceable(48) %i.q, ptr noundef nonnull align 8 dereferenceable(48) %2)
           to label %bb.c unwind label %bb.o       ; 0 uses
 
 bb.c:                                             ; preds = %_ZNKSt6vectorIN7rocksdb14FileDescriptorESaIS1_EE12_M_check_lenEmPKc.exit
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %3 = load <2 x i64>, ptr %i.s, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  %3 = load <4 x i64>, ptr %i.s, align 8, !tbaa !365
-  store <4 x i64> %3, ptr %i.t, align 8, !tbaa !365
+  store <2 x i64> %3, ptr %i.t, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %5 = load <2 x i64>, ptr %4, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %i.q, i64 32
+  store <2 x i64> %5, ptr %6, align 8
   %.not14.i.i.i.i.i = icmp eq ptr %i.c, %1
   br i1 %.not14.i.i.i.i.i, label %_ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb14FileDescriptorES2_SaIS1_EET0_T_S5_S4_RT1_.exit, label %.lr.ph.i.i.i.i.i
 
@@ -1886,17 +1895,21 @@ _ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb14FileDescriptorES2_SaIS1_EET
   br i1 %.not14.i.i.i.i.i28, label %_ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb14FileDescriptorES2_SaIS1_EET0_T_S5_S4_RT1_.exit37, label %.lr.ph.i.i.i.i.i29
 
 .lr.ph.i.i.i.i.i29:                               ; preds = %_ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb14FileDescriptorES2_SaIS1_EET0_T_S5_S4_RT1_.exit, %bb.i
-  %.016.i.i.i.i.i30 = phi ptr [ %i.al, %bb.i ], [ %i.ag, %_ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb14FileDescriptorES2_SaIS1_EET0_T_S5_S4_RT1_.exit ] ; 4 uses
-  %.01215.i.i.i.i.i31 = phi ptr [ %i.ak, %bb.i ], [ %1, %_ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb14FileDescriptorES2_SaIS1_EET0_T_S5_S4_RT1_.exit ] ; 3 uses
+  %.016.i.i.i.i.i30 = phi ptr [ %i.al, %bb.i ], [ %i.ag, %_ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb14FileDescriptorES2_SaIS1_EET0_T_S5_S4_RT1_.exit ] ; 5 uses
+  %.01215.i.i.i.i.i31 = phi ptr [ %i.ak, %bb.i ], [ %1, %_ZSt34__uninitialized_move_if_noexcept_aIPN7rocksdb14FileDescriptorES2_SaIS1_EET0_T_S5_S4_RT1_.exit ] ; 4 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.016.i.i.i.i.i30, i8 0, i64 16, i1 false), !tbaa !356
   %i.ah = invoke noundef nonnull align 8 dereferenceable(16) ptr @_ZN7rocksdb17PinnedTableReaderaSERKS0_(ptr noundef nonnull align 8 dereferenceable(48) %.016.i.i.i.i.i30, ptr noundef nonnull align 8 dereferenceable(48) %.01215.i.i.i.i.i31)
           to label %bb.i unwind label %bb.j       ; 0 uses
 
 bb.i:                                             ; preds = %.lr.ph.i.i.i.i.i29
   %i.ai = getelementptr inbounds nuw i8, ptr %.01215.i.i.i.i.i31, i64 16
+  %7 = load <2 x i64>, ptr %i.ai, align 8
   %i.aj = getelementptr inbounds nuw i8, ptr %.016.i.i.i.i.i30, i64 16
-  %4 = load <4 x i64>, ptr %i.ai, align 8, !tbaa !365
-  store <4 x i64> %4, ptr %i.aj, align 8, !tbaa !365
+  store <2 x i64> %7, ptr %i.aj, align 8
+  %8 = getelementptr inbounds nuw i8, ptr %.01215.i.i.i.i.i31, i64 32
+  %9 = load <2 x i64>, ptr %8, align 8
+  %10 = getelementptr inbounds nuw i8, ptr %.016.i.i.i.i.i30, i64 32
+  store <2 x i64> %9, ptr %10, align 8
   %i.ak = getelementptr inbounds nuw i8, ptr %.01215.i.i.i.i.i31, i64 48 ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %.016.i.i.i.i.i30, i64 48 ; 2 uses
   %.not.i.i.i.i.i32 = icmp eq ptr %i.ak, %i.b

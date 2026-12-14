@@ -204,7 +204,7 @@ bb.a:
   %i.w = getelementptr inbounds nuw i8, ptr %11, i64 40
   %i.x = getelementptr inbounds nuw i8, ptr %11, i64 56
   %i.y = getelementptr inbounds nuw i8, ptr %11, i64 72
-  %i.z = getelementptr inbounds nuw i8, ptr %11, i64 88
+  %i.z = getelementptr inbounds nuw i8, ptr %11, i64 80
   %i.aa = getelementptr inbounds nuw i8, ptr %11, i64 96
   %i.ab = getelementptr inbounds nuw i8, ptr %10, i64 8 ; 8 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -220,7 +220,7 @@ bb.a:
   %i.am = getelementptr inbounds nuw i8, ptr %17, i64 40
   %i.an = getelementptr inbounds nuw i8, ptr %17, i64 56
   %i.ao = getelementptr inbounds nuw i8, ptr %17, i64 72
-  %i.ap = getelementptr inbounds nuw i8, ptr %17, i64 88
+  %i.ap = getelementptr inbounds nuw i8, ptr %17, i64 80
   %i.aq = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 4 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 4 uses
   %i.as = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 4 uses
@@ -623,11 +623,11 @@ bb.bm:                                            ; preds = %.body.i177
   %i.jj = load <2 x double>, ptr %i.ji, align 8, !tbaa !143
   store <2 x double> %i.jj, ptr %i.x, align 8, !tbaa !143
   %i.jk = getelementptr inbounds nuw i8, ptr %i.fx, i64 72
-  %18 = load <2 x i64>, ptr %i.jk, align 8, !tbaa !142
-  store <2 x i64> %18, ptr %i.y, align 8, !tbaa !142
-  %i.jl = getelementptr inbounds nuw i8, ptr %i.fx, i64 88
-  %19 = load i64, ptr %i.jl, align 8, !tbaa !142
-  store i64 %19, ptr %i.z, align 8, !tbaa !142
+  %18 = load i64, ptr %i.jk, align 8, !tbaa !142
+  store i64 %18, ptr %i.y, align 8, !tbaa !142
+  %i.jl = getelementptr inbounds nuw i8, ptr %i.fx, i64 80
+  %19 = load <2 x i64>, ptr %i.jl, align 8
+  store <2 x i64> %19, ptr %i.z, align 8
   store i64 %.0, ptr %i.aa, align 8, !tbaa !1299
   invoke void %i.bk(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %10, ptr noundef nonnull align 8 dereferenceable(104) %11)
           to label %bb.bn unwind label %bb.bu
@@ -1030,11 +1030,11 @@ bb.dy:                                            ; preds = %.body.i223
   %i.uu = load <2 x double>, ptr %i.ut, align 8, !tbaa !143
   store <2 x double> %i.uu, ptr %i.an, align 8, !tbaa !143
   %i.uv = getelementptr inbounds nuw i8, ptr %i.ri, i64 72
-  %20 = load <2 x i64>, ptr %i.uv, align 8, !tbaa !142
-  store <2 x i64> %20, ptr %i.ao, align 8, !tbaa !142
-  %i.uw = getelementptr inbounds nuw i8, ptr %i.ri, i64 88
-  %21 = load i64, ptr %i.uw, align 8, !tbaa !142
-  store i64 %21, ptr %i.ap, align 8, !tbaa !142
+  %20 = load i64, ptr %i.uv, align 8, !tbaa !142
+  store i64 %20, ptr %i.ao, align 8, !tbaa !142
+  %i.uw = getelementptr inbounds nuw i8, ptr %i.ri, i64 80
+  %21 = load <2 x i64>, ptr %i.uw, align 8
+  store <2 x i64> %21, ptr %i.ap, align 8
   %i.ux = load ptr, ptr %i.re, align 8, !tbaa !92
   %i.uy = getelementptr inbounds nuw i8, ptr %i.ux, i64 16
   %i.uz = load ptr, ptr %i.uy, align 8
@@ -1437,7 +1437,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden noundef ptr @_ZN7testing8internal15TestMetaFactoryIN11opencv_test53RenderTestLines_RenderLinesPerformanceBGROCVTest_TestEE17CreateTestFactoryESt5tupleIJN2cv5Size_IiEENS6_6Point_IiEESA_NS6_7Scalar_IdEEiiiSt6vectorINS6_11GCompileArgESaISE_EEEE(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef align 8 %1) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::tuple.186", align 8    ; 13 uses
+  %2 = alloca %"class.std::tuple.186", align 8    ; 14 uses
   %i.a = tail call noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #30 ; 10 uses
   invoke void @_ZNSt6vectorIN2cv11GCompileArgESaIS1_EEC2ERKS3_(ptr noundef nonnull align 8 dereferenceable(96) %2, ptr noundef nonnull align 8 dereferenceable(96) %1)
           to label %bb.b unwind label %bb.g
@@ -1461,18 +1461,19 @@ bb.b:                                             ; preds = %bb.a
   store <2 x double> %i.m, ptr %i.l, align 8, !tbaa !143
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %3 = load <2 x i64>, ptr %i.o, align 8, !tbaa !142
-  store <2 x i64> %3, ptr %i.n, align 8, !tbaa !142
-  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 88 ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 88
-  %4 = load i64, ptr %i.q, align 8, !tbaa !142
-  store i64 %4, ptr %i.p, align 8, !tbaa !142
+  %3 = load i64, ptr %i.o, align 8, !tbaa !142
+  store i64 %3, ptr %i.n, align 8, !tbaa !142
+  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 80
+  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 80
+  %4 = load <2 x i64>, ptr %i.q, align 8
+  store <2 x i64> %4, ptr %i.p, align 8
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN7testing12_GLOBAL__N_124ParameterizedTestFactoryIN11opencv_test53RenderTestLines_RenderLinesPerformanceBGROCVTest_TestEEE, i64 16), ptr %i.a, align 8, !tbaa !92
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   invoke void @_ZNSt6vectorIN2cv11GCompileArgESaIS1_EEC2ERKS3_(ptr noundef nonnull align 8 dereferenceable(96) %i.r, ptr noundef nonnull align 8 dereferenceable(96) %2)
           to label %bb.c unwind label %bb.h
 
 bb.c:                                             ; preds = %bb.b
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 88
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %i.t = load <2 x i32>, ptr %i.b, align 8, !tbaa !142
   store <2 x i32> %i.t, ptr %i.s, align 8, !tbaa !142
@@ -1489,7 +1490,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ab = load <2 x i64>, ptr %i.n, align 8, !tbaa !142
   store <2 x i64> %i.ab, ptr %i.aa, align 8, !tbaa !142
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  %i.ad = load i64, ptr %i.p, align 8, !tbaa !142
+  %i.ad = load i64, ptr %5, align 8, !tbaa !142
   store i64 %i.ad, ptr %i.ac, align 8, !tbaa !142
   %i.ae = load ptr, ptr %2, align 8, !tbaa !192   ; 3 uses
   %i.af = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -1800,7 +1801,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden noundef ptr @_ZN7testing8internal15TestMetaFactoryIN11opencv_test54RenderTestLines_RenderLinesPerformanceNV12OCVTest_TestEE17CreateTestFactoryESt5tupleIJN2cv5Size_IiEENS6_6Point_IiEESA_NS6_7Scalar_IdEEiiiSt6vectorINS6_11GCompileArgESaISE_EEEE(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef align 8 %1) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::tuple.186", align 8    ; 13 uses
+  %2 = alloca %"class.std::tuple.186", align 8    ; 14 uses
   %i.a = tail call noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #30 ; 10 uses
   invoke void @_ZNSt6vectorIN2cv11GCompileArgESaIS1_EEC2ERKS3_(ptr noundef nonnull align 8 dereferenceable(96) %2, ptr noundef nonnull align 8 dereferenceable(96) %1)
           to label %bb.b unwind label %bb.g
@@ -1824,18 +1825,19 @@ bb.b:                                             ; preds = %bb.a
   store <2 x double> %i.m, ptr %i.l, align 8, !tbaa !143
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %3 = load <2 x i64>, ptr %i.o, align 8, !tbaa !142
-  store <2 x i64> %3, ptr %i.n, align 8, !tbaa !142
-  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 88 ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 88
-  %4 = load i64, ptr %i.q, align 8, !tbaa !142
-  store i64 %4, ptr %i.p, align 8, !tbaa !142
+  %3 = load i64, ptr %i.o, align 8, !tbaa !142
+  store i64 %3, ptr %i.n, align 8, !tbaa !142
+  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 80
+  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 80
+  %4 = load <2 x i64>, ptr %i.q, align 8
+  store <2 x i64> %4, ptr %i.p, align 8
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN7testing12_GLOBAL__N_124ParameterizedTestFactoryIN11opencv_test54RenderTestLines_RenderLinesPerformanceNV12OCVTest_TestEEE, i64 16), ptr %i.a, align 8, !tbaa !92
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   invoke void @_ZNSt6vectorIN2cv11GCompileArgESaIS1_EEC2ERKS3_(ptr noundef nonnull align 8 dereferenceable(96) %i.r, ptr noundef nonnull align 8 dereferenceable(96) %2)
           to label %bb.c unwind label %bb.h
 
 bb.c:                                             ; preds = %bb.b
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 88
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %i.t = load <2 x i32>, ptr %i.b, align 8, !tbaa !142
   store <2 x i32> %i.t, ptr %i.s, align 8, !tbaa !142
@@ -1852,7 +1854,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ab = load <2 x i64>, ptr %i.n, align 8, !tbaa !142
   store <2 x i64> %i.ab, ptr %i.aa, align 8, !tbaa !142
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  %i.ad = load i64, ptr %i.p, align 8, !tbaa !142
+  %i.ad = load i64, ptr %5, align 8, !tbaa !142
   store i64 %i.ad, ptr %i.ac, align 8, !tbaa !142
   %i.ae = load ptr, ptr %2, align 8, !tbaa !192   ; 3 uses
   %i.af = getelementptr inbounds nuw i8, ptr %2, i64 8

@@ -205,7 +205,7 @@ _ZN8ImVectorIjE6resizeEi.exit:                    ; preds = %_ZN5ImGuiL14UpdateS
   %i.dl = select i1 %i.dh, float %i.dk, float f0x7F7FFFFF
   %i.dm = getelementptr inbounds nuw i8, ptr %i.c, i64 924
   store float %i.dl, ptr %i.dm, align 4, !tbaa !952
-  %i.dn = getelementptr inbounds nuw i8, ptr %i.co, i64 7672
+  %i.dn = getelementptr inbounds nuw i8, ptr %i.co, i64 7672 ; 2 uses
   %i.do = getelementptr inbounds nuw i8, ptr %i.co, i64 7680
   %i.dp = load ptr, ptr %i.do, align 8, !tbaa !401 ; 2 uses
   %i.dq = load ptr, ptr %i.dp, align 8, !tbaa !403 ; 4 uses
@@ -218,50 +218,40 @@ _ZN8ImVectorIjE6resizeEi.exit:                    ; preds = %_ZN5ImGuiL14UpdateS
   %i.dt = getelementptr inbounds nuw i8, ptr %i.dq, i64 12
   %i.du = load i64, ptr %i.ds, align 8, !tbaa !77
   store i64 %i.du, ptr %i.dt, align 4, !tbaa !77
-  %i.dv = load i32, ptr %i.dn, align 8, !tbaa !542 ; 2 uses
+  %i.dv = load i32, ptr %i.dn, align 8, !tbaa !542
   %i.dw = icmp sgt i32 %i.dv, 0
-  br i1 %i.dw, label %.lr.ph.preheader.i, label %_ZN5ImGuiL23UpdateViewportsNewFrameEv.exit
+  br i1 %i.dw, label %.lr.ph.i234, label %_ZN5ImGuiL23UpdateViewportsNewFrameEv.exit
 
-.lr.ph.preheader.i:                               ; preds = %_ZN8ImVectorIjE6resizeEi.exit
-  %wide.trip.count.i = zext nneg i32 %i.dv to i64
-  br label %.lr.ph.i234
-
-.lr.ph.i234:                                      ; preds = %.lr.ph.i234, %.lr.ph.preheader.i
-  %indvars.iv.i235 = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i236, %.lr.ph.i234 ] ; 2 uses
+.lr.ph.i234:                                      ; preds = %_ZN8ImVectorIjE6resizeEi.exit, %.lr.ph.i234
+  %indvars.iv.i235 = phi i64 [ %indvars.iv.next.i236, %.lr.ph.i234 ], [ 0, %_ZN8ImVectorIjE6resizeEi.exit ] ; 2 uses
   %i.dx = getelementptr inbounds nuw [8 x i8], ptr %i.dp, i64 %indvars.iv.i235
-  %i.dy = load ptr, ptr %i.dx, align 8, !tbaa !403 ; 8 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.dy, i64 160 ; 3 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.dy, i64 144
-  %3 = getelementptr inbounds nuw i8, ptr %i.dy, i64 168
-  %4 = getelementptr inbounds nuw i8, ptr %i.dy, i64 152
-  %5 = getelementptr inbounds nuw i8, ptr %i.dy, i64 4
-  %i.dz = getelementptr inbounds nuw i8, ptr %i.dy, i64 20
-  %i.ea = getelementptr inbounds nuw i8, ptr %i.dy, i64 12
-  %i.eb = load <2 x i64>, ptr %1, align 8, !tbaa !77
-  %6 = load i64, ptr %3, align 8, !tbaa !77       ; 2 uses
-  %7 = load i64, ptr %1, align 8, !tbaa !77       ; 2 uses
-  store i64 %7, ptr %2, align 8, !tbaa !77
-  store i64 %6, ptr %4, align 8, !tbaa !77
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %1, i8 0, i64 16, i1 false), !tbaa !77
-  %8 = lshr i64 %7, 32
-  %i.ec = load <2 x float>, ptr %5, align 4, !tbaa !77
-  %9 = trunc <2 x i64> %i.eb to <2 x i32>
-  %10 = trunc nuw i64 %8 to i32
-  %11 = insertelement <2 x i32> %9, i32 %10, i64 1
-  %12 = bitcast <2 x i32> %11 to <2 x float>      ; 2 uses
-  %13 = fadd <2 x float> %i.ec, %12
-  store <2 x float> %13, ptr %i.dz, align 4, !tbaa !77
-  %i.ed = load <2 x float>, ptr %i.ea, align 4, !tbaa !77
-  %i.ee = fsub <2 x float> %i.ed, %12
-  %14 = bitcast i64 %6 to <2 x float>
-  %i.ef = fadd <2 x float> %i.ee, %14             ; 2 uses
+  %i.dy = load ptr, ptr %i.dx, align 8, !tbaa !403 ; 6 uses
+  %i.dz = getelementptr inbounds nuw i8, ptr %i.dy, i64 160 ; 2 uses
+  %i.ea = getelementptr inbounds nuw i8, ptr %i.dy, i64 144
+  %i.eb = load <2 x i64>, ptr %i.dz, align 8      ; 2 uses
+  store <2 x i64> %i.eb, ptr %i.ea, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %i.dy, i64 4
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dz, i8 0, i64 16, i1 false), !tbaa !77
+  %bc26.i = bitcast <2 x i64> %i.eb to <4 x float> ; 2 uses
+  %i.ec = load <2 x float>, ptr %1, align 4, !tbaa !77
+  %2 = shufflevector <4 x float> %bc26.i, <4 x float> poison, <2 x i32> <i32 0, i32 1> ; 2 uses
+  %3 = fadd <2 x float> %2, %i.ec
+  %4 = getelementptr inbounds nuw i8, ptr %i.dy, i64 20
+  store <2 x float> %3, ptr %4, align 4, !tbaa !77
+  %5 = getelementptr inbounds nuw i8, ptr %i.dy, i64 12
+  %i.ed = load <2 x float>, ptr %5, align 4, !tbaa !77
+  %i.ee = fsub <2 x float> %i.ed, %2
+  %6 = shufflevector <4 x float> %bc26.i, <4 x float> poison, <2 x i32> <i32 2, i32 3>
+  %i.ef = fadd <2 x float> %6, %i.ee              ; 2 uses
   %i.eg = fcmp ole <2 x float> %i.ef, zeroinitializer
   %i.eh = select <2 x i1> %i.eg, <2 x float> zeroinitializer, <2 x float> %i.ef
   %i.ei = getelementptr inbounds nuw i8, ptr %i.dy, i64 28
   store <2 x float> %i.eh, ptr %i.ei, align 4, !tbaa !77
   %indvars.iv.next.i236 = add nuw nsw i64 %indvars.iv.i235, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i236, %wide.trip.count.i
-  br i1 %exitcond.not.i, label %_ZN5ImGuiL23UpdateViewportsNewFrameEv.exit, label %.lr.ph.i234, !llvm.loop !924
+  %7 = load i32, ptr %i.dn, align 8, !tbaa !542
+  %8 = sext i32 %7 to i64
+  %9 = icmp slt i64 %indvars.iv.next.i236, %8
+  br i1 %9, label %.lr.ph.i234, label %_ZN5ImGuiL23UpdateViewportsNewFrameEv.exit, !llvm.loop !924
 
 _ZN5ImGuiL23UpdateViewportsNewFrameEv.exit:       ; preds = %.lr.ph.i234, %_ZN8ImVectorIjE6resizeEi.exit
   %i.ej = getelementptr inbounds nuw i8, ptr %i.c, i64 168

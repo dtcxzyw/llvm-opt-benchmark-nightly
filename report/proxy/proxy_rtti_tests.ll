@@ -202,13 +202,13 @@ bb.j:                                             ; preds = %bb.f
 
 bb.k:                                             ; preds = %_ZN3pro2v46invokeINS0_6detail19proxy_cast_dispatchEFvNS2_18proxy_cast_contextEOEJRS4_EEENS2_15overload_traitsIT0_E11return_typeEONS0_23proxy_indirect_accessorIN23proxy_rtti_tests_detail10TestFacadeEEEDpOT1_.exit.i
   %i.ad = load ptr, ptr %2, align 8, !tbaa !59, !noalias !118 ; 4 uses
+  %13 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %i.ae = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store ptr %i.ad, ptr %5, align 8, !tbaa !59, !alias.scope !118
-  %i.ae = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %13 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %i.ag = load <2 x ptr>, ptr %13, align 8, !tbaa !25, !noalias !118
-  %i.ah = load ptr, ptr %13, align 8, !tbaa !61, !noalias !118 ; 2 uses
-  store <2 x ptr> %i.ag, ptr %i.ae, align 8, !tbaa !25, !alias.scope !118
+  %i.ag = load <2 x ptr>, ptr %i.ae, align 8, !tbaa !25, !noalias !118
+  %i.ah = load ptr, ptr %i.ae, align 8, !tbaa !61, !noalias !118 ; 2 uses
+  store <2 x ptr> %i.ag, ptr %13, align 8, !tbaa !25, !alias.scope !118
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21, !noalias !118
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #21
   %i.ai = ptrtoint ptr %i.ah to i64
@@ -611,8 +611,8 @@ bb.a:
 _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 2 uses
-  store ptr %i.a, ptr %i.b, align 8, !tbaa !59, !noalias !131
   %8 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  store ptr %i.a, ptr %i.b, align 8, !tbaa !59, !noalias !131
   store ptr %i.d, ptr %8, align 8, !tbaa !61, !noalias !131
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store ptr %i.d, ptr %i.e, align 8, !tbaa !60, !noalias !131

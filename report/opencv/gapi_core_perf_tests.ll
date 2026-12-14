@@ -205,7 +205,7 @@ bb.a:
   %i.s = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 3 uses
   %i.t = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %11, i64 24
-  %i.v = getelementptr inbounds nuw i8, ptr %11, i64 40
+  %i.v = getelementptr inbounds nuw i8, ptr %11, i64 32
   %i.w = getelementptr inbounds nuw i8, ptr %11, i64 48
   %i.x = getelementptr inbounds nuw i8, ptr %11, i64 56 ; 6 uses
   %i.y = getelementptr inbounds nuw i8, ptr %11, i64 72 ; 3 uses
@@ -220,7 +220,7 @@ bb.a:
   %i.ah = getelementptr inbounds nuw i8, ptr %17, i64 8 ; 4 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %17, i64 16 ; 4 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %17, i64 24
-  %i.ak = getelementptr inbounds nuw i8, ptr %17, i64 40
+  %i.ak = getelementptr inbounds nuw i8, ptr %17, i64 32
   %i.al = getelementptr inbounds nuw i8, ptr %17, i64 48
   %i.am = getelementptr inbounds nuw i8, ptr %17, i64 56 ; 8 uses
   %i.an = getelementptr inbounds nuw i8, ptr %17, i64 72 ; 4 uses
@@ -623,11 +623,11 @@ bb.bm:                                            ; preds = %.body.i187
   %.0.lcssa.i.i.i.i.i = phi ptr [ %i.gf, %.noexc192 ], [ %i.hx, %_ZSt10_ConstructIN2cv11GCompileArgEJRKS1_EEvPT_DpOT0_.exit.i.i.i.i.i ]
   store ptr %.0.lcssa.i.i.i.i.i, ptr %i.s, align 8, !tbaa !452
   %i.ja = getelementptr inbounds nuw i8, ptr %i.fv, i64 24
-  %18 = load <2 x i64>, ptr %i.ja, align 8, !tbaa !458
-  store <2 x i64> %18, ptr %i.u, align 8, !tbaa !458
-  %i.jb = getelementptr inbounds nuw i8, ptr %i.fv, i64 40
-  %19 = load i64, ptr %i.jb, align 8, !tbaa !397
-  store i64 %19, ptr %i.v, align 8, !tbaa !397
+  %18 = load i64, ptr %i.ja, align 8, !tbaa !458
+  store i64 %18, ptr %i.u, align 8, !tbaa !458
+  %i.jb = getelementptr inbounds nuw i8, ptr %i.fv, i64 32
+  %19 = load <2 x i64>, ptr %i.jb, align 8
+  store <2 x i64> %19, ptr %i.v, align 8
   %i.jc = getelementptr inbounds nuw i8, ptr %i.fv, i64 48
   %i.jd = load <2 x i32>, ptr %i.jc, align 8, !tbaa !397
   store <2 x i32> %i.jd, ptr %i.w, align 8, !tbaa !397
@@ -1030,11 +1030,11 @@ bb.eg:                                            ; preds = %.body.i233
   %.0.lcssa.i.i.i.i.i238 = phi ptr [ %i.ry, %.noexc241 ], [ %i.tq, %_ZSt10_ConstructIN2cv11GCompileArgEJRKS1_EEvPT_DpOT0_.exit.i.i.i.i.i236 ]
   store ptr %.0.lcssa.i.i.i.i.i238, ptr %i.ah, align 8, !tbaa !452
   %i.ut = getelementptr inbounds nuw i8, ptr %i.ro, i64 24
-  %20 = load <2 x i64>, ptr %i.ut, align 8, !tbaa !458
-  store <2 x i64> %20, ptr %i.aj, align 8, !tbaa !458
-  %i.uu = getelementptr inbounds nuw i8, ptr %i.ro, i64 40
-  %21 = load i64, ptr %i.uu, align 8, !tbaa !397
-  store i64 %21, ptr %i.ak, align 8, !tbaa !397
+  %20 = load i64, ptr %i.ut, align 8, !tbaa !458
+  store i64 %20, ptr %i.aj, align 8, !tbaa !458
+  %i.uu = getelementptr inbounds nuw i8, ptr %i.ro, i64 32
+  %21 = load <2 x i64>, ptr %i.uu, align 8
+  store <2 x i64> %21, ptr %i.ak, align 8
   %i.uv = getelementptr inbounds nuw i8, ptr %i.ro, i64 48
   %i.uw = load <2 x i32>, ptr %i.uv, align 8, !tbaa !397
   store <2 x i32> %i.uw, ptr %i.al, align 8, !tbaa !397
@@ -1437,7 +1437,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden noundef ptr @_ZN7testing8internal15TestMetaFactoryIN11opencv_test38ConvertToPerfTest_TestPerformance_TestEE17CreateTestFactoryESt5tupleIJSt8functionIFbRKN2cv3MatESA_EEN4perf7MatTypeEiNS7_5Size_IiEEddSt6vectorINS7_11GCompileArgESaISI_EEEE(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef align 8 %1) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::tuple.274", align 8    ; 13 uses
+  %2 = alloca %"class.std::tuple.274", align 8    ; 14 uses
   %i.a = tail call noalias noundef nonnull dereferenceable(96) ptr @_Znwm(i64 noundef 96) #33 ; 9 uses
   invoke void @_ZNSt6vectorIN2cv11GCompileArgESaIS1_EEC2ERKS3_(ptr noundef nonnull align 8 dereferenceable(88) %2, ptr noundef nonnull align 8 dereferenceable(88) %1)
           to label %.noexc unwind label %bb.p
@@ -1445,12 +1445,13 @@ bb.a:
 .noexc:                                           ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %3 = load <2 x i64>, ptr %i.c, align 8, !tbaa !458
-  store <2 x i64> %3, ptr %i.b, align 8, !tbaa !458
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %4 = load i64, ptr %i.e, align 8, !tbaa !397
-  store i64 %4, ptr %i.d, align 8, !tbaa !397
+  %3 = load i64, ptr %i.c, align 8, !tbaa !458
+  store i64 %3, ptr %i.b, align 8, !tbaa !458
+  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %4 = load <2 x i64>, ptr %i.e, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 40
+  store <2 x i64> %4, ptr %i.d, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.h = load <2 x i32>, ptr %i.g, align 8, !tbaa !397
@@ -1506,7 +1507,7 @@ _ZNSt5tupleIJSt8functionIFbRKN2cv3MatES4_EEN4perf7MatTypeEiNS1_5Size_IiEEddSt6ve
   %i.w = load <2 x i64>, ptr %i.b, align 8, !tbaa !458
   store <2 x i64> %i.w, ptr %i.v, align 8, !tbaa !458
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 48
-  %i.y = load i64, ptr %i.d, align 8, !tbaa !397
+  %i.y = load i64, ptr %5, align 8, !tbaa !397
   store i64 %i.y, ptr %i.x, align 8, !tbaa !397
   %i.z = getelementptr inbounds nuw i8, ptr %i.a, i64 56
   %i.aa = load <2 x i32>, ptr %i.f, align 8, !tbaa !397

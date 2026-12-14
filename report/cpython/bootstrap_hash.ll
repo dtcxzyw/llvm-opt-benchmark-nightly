@@ -204,8 +204,8 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.v
   store i32 %i.bg, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 1256), align 8, !tbaa !192
-  %i.br = load <2 x i64>, ptr %4, align 16, !tbaa !207
-  store <2 x i64> %i.br, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 1264), align 8, !tbaa !207
+  %i.br = load <2 x i64>, ptr %4, align 16
+  store <2 x i64> %i.br, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 1264), align 8
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %bb.u, %bb.q
@@ -285,14 +285,14 @@ py_getrandom.exit:                                ; preds = %.split.split.us.us.
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i32 -1, 1) i32 @_PyOS_URandomNonblock(ptr noundef %0, i64 noundef %1) local_unnamed_addr #0 !guid !208 {
+define dso_local range(i32 -1, 1) i32 @_PyOS_URandomNonblock(ptr noundef %0, i64 noundef %1) local_unnamed_addr #0 !guid !207 {
 bb.a:
   %i.a = tail call fastcc i32 @pyurandom(ptr noundef %0, i64 noundef %1, i32 noundef 0, i32 noundef 1)
   ret i32 %i.a
 }
 
 ; Function Attrs: nounwind uwtable
-define hidden void @_Py_HashRandomization_Init(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.PyStatus) align 8 captures(none) initializes((0, 32)) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 !guid !209 {
+define hidden void @_Py_HashRandomization_Init(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.PyStatus) align 8 captures(none) initializes((0, 32)) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 !guid !208 {
 bb.a:
   %.b = load i1, ptr @_Py_HashSecret_Initialized, align 4
   br i1 %.b, label %bb.b, label %bb.c
@@ -304,13 +304,13 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   store i1 true, ptr @_Py_HashSecret_Initialized, align 4
   %i.a = getelementptr i8, ptr %1, i64 20
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !210
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !209
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.g, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.c = getelementptr i8, ptr %1, i64 24
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !211  ; 2 uses
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !210  ; 2 uses
   %i.e = icmp eq i64 %i.d, 0
   br i1 %i.e, label %bb.e, label %bb.f
 
@@ -324,122 +324,122 @@ bb.f:                                             ; preds = %bb.d
   %i.h = add i32 %i.g, 2531011                    ; 2 uses
   %i.i = lshr i32 %i.h, 16
   %i.j = trunc i32 %i.i to i8
-  store i8 %i.j, ptr @_Py_HashSecret, align 8, !tbaa !212
+  store i8 %i.j, ptr @_Py_HashSecret, align 8, !tbaa !211
   %i.k = mul i32 %i.h, 214013
   %i.l = add i32 %i.k, 2531011                    ; 2 uses
   %i.m = lshr i32 %i.l, 16
   %i.n = trunc i32 %i.m to i8
-  store i8 %i.n, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 1), align 1, !tbaa !212
+  store i8 %i.n, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 1), align 1, !tbaa !211
   %i.o = mul i32 %i.l, 214013
   %i.p = add i32 %i.o, 2531011                    ; 2 uses
   %i.q = lshr i32 %i.p, 16
   %i.r = trunc i32 %i.q to i8
-  store i8 %i.r, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 2), align 2, !tbaa !212
+  store i8 %i.r, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 2), align 2, !tbaa !211
   %i.s = mul i32 %i.p, 214013
   %i.t = add i32 %i.s, 2531011                    ; 2 uses
   %i.u = lshr i32 %i.t, 16
   %i.v = trunc i32 %i.u to i8
-  store i8 %i.v, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 3), align 1, !tbaa !212
+  store i8 %i.v, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 3), align 1, !tbaa !211
   %i.w = mul i32 %i.t, 214013
   %i.x = add i32 %i.w, 2531011                    ; 2 uses
   %i.y = lshr i32 %i.x, 16
   %i.z = trunc i32 %i.y to i8
-  store i8 %i.z, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 4), align 4, !tbaa !212
+  store i8 %i.z, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 4), align 4, !tbaa !211
   %i.aa = mul i32 %i.x, 214013
   %i.ab = add i32 %i.aa, 2531011                  ; 2 uses
   %i.ac = lshr i32 %i.ab, 16
   %i.ad = trunc i32 %i.ac to i8
-  store i8 %i.ad, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 5), align 1, !tbaa !212
+  store i8 %i.ad, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 5), align 1, !tbaa !211
   %i.ae = mul i32 %i.ab, 214013
   %i.af = add i32 %i.ae, 2531011                  ; 2 uses
   %i.ag = lshr i32 %i.af, 16
   %i.ah = trunc i32 %i.ag to i8
-  store i8 %i.ah, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 6), align 2, !tbaa !212
+  store i8 %i.ah, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 6), align 2, !tbaa !211
   %i.ai = mul i32 %i.af, 214013
   %i.aj = add i32 %i.ai, 2531011                  ; 2 uses
   %i.ak = lshr i32 %i.aj, 16
   %i.al = trunc i32 %i.ak to i8
-  store i8 %i.al, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 7), align 1, !tbaa !212
+  store i8 %i.al, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 7), align 1, !tbaa !211
   %i.am = mul i32 %i.aj, 214013
   %i.an = add i32 %i.am, 2531011                  ; 2 uses
   %i.ao = lshr i32 %i.an, 16
   %i.ap = trunc i32 %i.ao to i8
-  store i8 %i.ap, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 8), align 8, !tbaa !212
+  store i8 %i.ap, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 8), align 8, !tbaa !211
   %i.aq = mul i32 %i.an, 214013
   %i.ar = add i32 %i.aq, 2531011                  ; 2 uses
   %i.as = lshr i32 %i.ar, 16
   %i.at = trunc i32 %i.as to i8
-  store i8 %i.at, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 9), align 1, !tbaa !212
+  store i8 %i.at, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 9), align 1, !tbaa !211
   %i.au = mul i32 %i.ar, 214013
   %i.av = add i32 %i.au, 2531011                  ; 2 uses
   %i.aw = lshr i32 %i.av, 16
   %i.ax = trunc i32 %i.aw to i8
-  store i8 %i.ax, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 10), align 2, !tbaa !212
+  store i8 %i.ax, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 10), align 2, !tbaa !211
   %i.ay = mul i32 %i.av, 214013
   %i.az = add i32 %i.ay, 2531011                  ; 2 uses
   %i.ba = lshr i32 %i.az, 16
   %i.bb = trunc i32 %i.ba to i8
-  store i8 %i.bb, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 11), align 1, !tbaa !212
+  store i8 %i.bb, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 11), align 1, !tbaa !211
   %i.bc = mul i32 %i.az, 214013
   %i.bd = add i32 %i.bc, 2531011                  ; 2 uses
   %i.be = lshr i32 %i.bd, 16
   %i.bf = trunc i32 %i.be to i8
-  store i8 %i.bf, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 12), align 4, !tbaa !212
+  store i8 %i.bf, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 12), align 4, !tbaa !211
   %i.bg = mul i32 %i.bd, 214013
   %i.bh = add i32 %i.bg, 2531011                  ; 2 uses
   %i.bi = lshr i32 %i.bh, 16
   %i.bj = trunc i32 %i.bi to i8
-  store i8 %i.bj, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 13), align 1, !tbaa !212
+  store i8 %i.bj, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 13), align 1, !tbaa !211
   %i.bk = mul i32 %i.bh, 214013
   %i.bl = add i32 %i.bk, 2531011                  ; 2 uses
   %i.bm = lshr i32 %i.bl, 16
   %i.bn = trunc i32 %i.bm to i8
-  store i8 %i.bn, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 14), align 2, !tbaa !212
+  store i8 %i.bn, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 14), align 2, !tbaa !211
   %i.bo = mul i32 %i.bl, 214013
   %i.bp = add i32 %i.bo, 2531011                  ; 2 uses
   %i.bq = lshr i32 %i.bp, 16
   %i.br = trunc i32 %i.bq to i8
-  store i8 %i.br, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 15), align 1, !tbaa !212
+  store i8 %i.br, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 15), align 1, !tbaa !211
   %i.bs = mul i32 %i.bp, 214013
   %i.bt = add i32 %i.bs, 2531011                  ; 2 uses
   %i.bu = lshr i32 %i.bt, 16
   %i.bv = trunc i32 %i.bu to i8
-  store i8 %i.bv, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 16), align 8, !tbaa !212
+  store i8 %i.bv, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 16), align 8, !tbaa !211
   %i.bw = mul i32 %i.bt, 214013
   %i.bx = add i32 %i.bw, 2531011                  ; 2 uses
   %i.by = lshr i32 %i.bx, 16
   %i.bz = trunc i32 %i.by to i8
-  store i8 %i.bz, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 17), align 1, !tbaa !212
+  store i8 %i.bz, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 17), align 1, !tbaa !211
   %i.ca = mul i32 %i.bx, 214013
   %i.cb = add i32 %i.ca, 2531011                  ; 2 uses
   %i.cc = lshr i32 %i.cb, 16
   %i.cd = trunc i32 %i.cc to i8
-  store i8 %i.cd, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 18), align 2, !tbaa !212
+  store i8 %i.cd, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 18), align 2, !tbaa !211
   %i.ce = mul i32 %i.cb, 214013
   %i.cf = add i32 %i.ce, 2531011                  ; 2 uses
   %i.cg = lshr i32 %i.cf, 16
   %i.ch = trunc i32 %i.cg to i8
-  store i8 %i.ch, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 19), align 1, !tbaa !212
+  store i8 %i.ch, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 19), align 1, !tbaa !211
   %i.ci = mul i32 %i.cf, 214013
   %i.cj = add i32 %i.ci, 2531011                  ; 2 uses
   %i.ck = lshr i32 %i.cj, 16
   %i.cl = trunc i32 %i.ck to i8
-  store i8 %i.cl, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 20), align 4, !tbaa !212
+  store i8 %i.cl, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 20), align 4, !tbaa !211
   %i.cm = mul i32 %i.cj, 214013
   %i.cn = add i32 %i.cm, 2531011                  ; 2 uses
   %i.co = lshr i32 %i.cn, 16
   %i.cp = trunc i32 %i.co to i8
-  store i8 %i.cp, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 21), align 1, !tbaa !212
+  store i8 %i.cp, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 21), align 1, !tbaa !211
   %i.cq = mul i32 %i.cn, 214013
   %i.cr = add i32 %i.cq, 2531011                  ; 2 uses
   %i.cs = lshr i32 %i.cr, 16
   %i.ct = trunc i32 %i.cs to i8
-  store i8 %i.ct, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 22), align 2, !tbaa !212
+  store i8 %i.ct, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 22), align 2, !tbaa !211
   %i.cu = mul i32 %i.cr, 214013
   %i.cv = add i32 %i.cu, 2531011
   %i.cw = lshr i32 %i.cv, 16
   %i.cx = trunc i32 %i.cw to i8
-  store i8 %i.cx, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 23), align 1, !tbaa !212
+  store i8 %i.cx, ptr getelementptr inbounds nuw (i8, ptr @_Py_HashSecret, i64 23), align 1, !tbaa !211
   br label %.critedge
 
 bb.g:                                             ; preds = %bb.c
@@ -448,15 +448,15 @@ bb.g:                                             ; preds = %bb.c
   br i1 %i.cz, label %.critedge, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  store i32 1, ptr %0, align 8, !tbaa !214
+  store i32 1, ptr %0, align 8, !tbaa !213
   %i.da = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 0, ptr %i.da, align 4
   %i.db = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr @__func__._Py_HashRandomization_Init, ptr %i.db, align 8, !tbaa !215
+  store ptr @__func__._Py_HashRandomization_Init, ptr %i.db, align 8, !tbaa !214
   %i.dc = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr @.str, ptr %i.dc, align 8, !tbaa !216
+  store ptr @.str, ptr %i.dc, align 8, !tbaa !215
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 0, ptr %i.dd, align 8, !tbaa !217
+  store i32 0, ptr %i.dd, align 8, !tbaa !216
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 0, ptr %i.de, align 4
   br label %bb.i
@@ -479,7 +479,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: nounwind uwtable
-define hidden void @_Py_HashRandomization_Fini() local_unnamed_addr #0 !guid !218 {
+define hidden void @_Py_HashRandomization_Fini() local_unnamed_addr #0 !guid !217 {
 bb.a:
   %i.a = load i32, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 1256), align 8, !tbaa !192 ; 2 uses
   %i.b = icmp sgt i32 %i.a, -1
@@ -746,16 +746,15 @@ attributes #7 = { nounwind willreturn memory(none) }
 !204 = !{!191, !19, i64 1264}
 !205 = !{!202, !19, i64 8}
 !206 = !{!191, !19, i64 1272}
-!207 = !{!19, !19, i64 0}
-!208 = !{i64 3098441481991163682}
-!209 = !{i64 1051173400355351242}
-!210 = !{!138, !9, i64 20}
-!211 = !{!138, !19, i64 24}
-!212 = !{!8, !8, i64 0}
-!213 = !{!"", !9, i64 0, !74, i64 8, !74, i64 16, !9, i64 24}
-!214 = !{!213, !9, i64 0}
-!215 = !{!213, !74, i64 8}
-!216 = !{!213, !74, i64 16}
-!217 = !{!213, !9, i64 24}
-!218 = !{i64 7122226901334402196}
+!207 = !{i64 3098441481991163682}
+!208 = !{i64 1051173400355351242}
+!209 = !{!138, !9, i64 20}
+!210 = !{!138, !19, i64 24}
+!211 = !{!8, !8, i64 0}
+!212 = !{!"", !9, i64 0, !74, i64 8, !74, i64 16, !9, i64 24}
+!213 = !{!212, !9, i64 0}
+!214 = !{!212, !74, i64 8}
+!215 = !{!212, !74, i64 16}
+!216 = !{!212, !9, i64 24}
+!217 = !{i64 7122226901334402196}
 end_hunk_0

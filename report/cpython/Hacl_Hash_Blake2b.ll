@@ -202,17 +202,17 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %i.w = getelementptr inbounds nuw i8, ptr %i.d, i64 32
-  %i.x = load <2 x i64>, ptr %i.d, align 16, !tbaa !12
+  %i.x = load <2 x i64>, ptr %i.d, align 16
   store <2 x i64> %i.x, ptr %i.a, align 16
   %i.y = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.z = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  %i.aa = load <2 x i64>, ptr %i.z, align 16, !tbaa !12
+  %i.aa = load <2 x i64>, ptr %i.z, align 16
   store <2 x i64> %i.aa, ptr %i.y, align 16
-  %i.ab = load <2 x i64>, ptr %i.w, align 16, !tbaa !12
+  %i.ab = load <2 x i64>, ptr %i.w, align 16
   store <2 x i64> %i.ab, ptr %i.v, align 16
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 48
   %i.ad = getelementptr inbounds nuw i8, ptr %i.d, i64 48
-  %i.ae = load <2 x i64>, ptr %i.ad, align 16, !tbaa !12
+  %i.ae = load <2 x i64>, ptr %i.ad, align 16
   store <2 x i64> %i.ae, ptr %i.ac, align 16
   %i.af = zext i8 %.sroa.460.0.copyload to i64
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %1, ptr nonnull align 16 %i.a, i64 %i.af, i1 false)
@@ -458,15 +458,15 @@ update_blocks.exit:                               ; preds = %.lr.ph.i.i, %bb.d
 update.exit:                                      ; preds = %bb.b, %bb.c, %update_blocks.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
   %i.ax = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  %i.ay = load <2 x i64>, ptr %i.d, align 16, !tbaa !12
+  %i.ay = load <2 x i64>, ptr %i.d, align 16
   store <2 x i64> %i.ay, ptr %i.b, align 16
   %i.az = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %i.ba = load <2 x i64>, ptr %i.w, align 16, !tbaa !12
+  %i.ba = load <2 x i64>, ptr %i.w, align 16
   store <2 x i64> %i.ba, ptr %i.az, align 16
-  %i.bb = load <2 x i64>, ptr %i.f, align 16, !tbaa !12
+  %i.bb = load <2 x i64>, ptr %i.f, align 16
   store <2 x i64> %i.bb, ptr %i.ax, align 16
   %i.bc = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  %i.bd = load <2 x i64>, ptr %i.z, align 16, !tbaa !12
+  %i.bd = load <2 x i64>, ptr %i.z, align 16
   store <2 x i64> %i.bd, ptr %i.bc, align 16
   %i.be = zext i32 %1 to i64
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr nonnull align 16 %i.b, i64 %i.be, i1 false)
@@ -598,15 +598,15 @@ update.exit:                                      ; preds = %bb.b, %bb.c, %updat
   %i.be = getelementptr inbounds nuw i8, ptr %i.d, i64 32
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
   %i.bf = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  %i.bg = load <2 x i64>, ptr %i.d, align 16, !tbaa !12
+  %i.bg = load <2 x i64>, ptr %i.d, align 16
   store <2 x i64> %i.bg, ptr %i.b, align 16
   %i.bh = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %i.bi = load <2 x i64>, ptr %i.z, align 16, !tbaa !12
+  %i.bi = load <2 x i64>, ptr %i.z, align 16
   store <2 x i64> %i.bi, ptr %i.bh, align 16
-  %i.bj = load <2 x i64>, ptr %i.be, align 16, !tbaa !12
+  %i.bj = load <2 x i64>, ptr %i.be, align 16
   store <2 x i64> %i.bj, ptr %i.bf, align 16
   %i.bk = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  %i.bl = load <2 x i64>, ptr %i.af, align 16, !tbaa !12
+  %i.bl = load <2 x i64>, ptr %i.af, align 16
   store <2 x i64> %i.bl, ptr %i.bk, align 16
   %i.bm = and i64 %i.v, 255
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr nonnull align 16 %i.b, i64 %i.bm, i1 false)

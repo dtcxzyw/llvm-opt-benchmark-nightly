@@ -205,12 +205,12 @@ bb.bm:                                            ; preds = %bb.bk
 
 bb.bn:                                            ; preds = %bb.bm
   %i.ia = load ptr, ptr %i.hz, align 8, !tbaa !31 ; 3 uses
+  %487 = getelementptr inbounds nuw i8, ptr %22, i64 8
+  %i.ib = getelementptr inbounds nuw i8, ptr %i.hz, i64 8 ; 2 uses
   store ptr %i.ia, ptr %22, align 8, !tbaa !31
-  %i.ib = getelementptr inbounds nuw i8, ptr %22, i64 8
-  %487 = getelementptr inbounds nuw i8, ptr %i.hz, i64 8 ; 2 uses
-  %i.ic = load <2 x ptr>, ptr %487, align 8, !tbaa !165
-  %i.id = load ptr, ptr %487, align 8, !tbaa !38
-  store <2 x ptr> %i.ic, ptr %i.ib, align 8, !tbaa !165
+  %i.ic = load <2 x ptr>, ptr %i.ib, align 8, !tbaa !165
+  %i.id = load ptr, ptr %i.ib, align 8, !tbaa !38
+  store <2 x ptr> %i.ic, ptr %487, align 8, !tbaa !165
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.hz, i8 0, i64 24, i1 false), !tbaa !165
   %i.ie = getelementptr inbounds nuw i8, ptr %22, i64 24
   %i.if = getelementptr inbounds nuw i8, ptr %i.hz, i64 24 ; 2 uses

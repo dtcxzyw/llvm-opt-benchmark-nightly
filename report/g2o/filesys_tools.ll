@@ -205,12 +205,12 @@ _ZNSt15__new_allocatorINSt7__cxx119sub_matchIN9__gnu_cxx17__normal_iteratorIPKcN
   store i64 %i.ak, ptr %.012.i.i.i, align 8, !tbaa !123, !alias.scope !303
   %i.al = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 8
   %i.am = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 8 ; 2 uses
-  %4 = load <2 x ptr>, ptr %i.am, align 8, !tbaa !110, !alias.scope !304
-  store <2 x ptr> %4, ptr %i.al, align 8, !tbaa !110, !alias.scope !303
-  %5 = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 24
-  %6 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 24
-  %7 = load ptr, ptr %6, align 8, !tbaa !43, !alias.scope !304
-  store ptr %7, ptr %5, align 8, !tbaa !43, !alias.scope !303
+  %4 = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 24
+  %5 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 24
+  %6 = load ptr, ptr %5, align 8, !tbaa !43, !alias.scope !304
+  %7 = load <2 x ptr>, ptr %i.am, align 8, !tbaa !110, !alias.scope !304
+  store <2 x ptr> %7, ptr %i.al, align 8, !tbaa !110, !alias.scope !303
+  store ptr %6, ptr %4, align 8, !tbaa !43, !alias.scope !303
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.am, i8 0, i64 24, i1 false), !tbaa !110, !alias.scope !304
   %i.an = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 32 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 32 ; 2 uses
@@ -232,12 +232,12 @@ _ZNSt6vectorISt4pairIlS_INSt7__cxx119sub_matchIN9__gnu_cxx17__normal_iteratorIPK
   store i64 %i.aq, ptr %.012.i.i.i30, align 8, !tbaa !123, !alias.scope !305
   %i.ar = getelementptr inbounds nuw i8, ptr %.012.i.i.i30, i64 8
   %i.as = getelementptr inbounds nuw i8, ptr %.0911.i.i.i31, i64 8 ; 2 uses
-  %8 = load <2 x ptr>, ptr %i.as, align 8, !tbaa !110, !alias.scope !306
-  store <2 x ptr> %8, ptr %i.ar, align 8, !tbaa !110, !alias.scope !305
-  %9 = getelementptr inbounds nuw i8, ptr %.012.i.i.i30, i64 24
-  %10 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i31, i64 24
-  %11 = load ptr, ptr %10, align 8, !tbaa !43, !alias.scope !306
-  store ptr %11, ptr %9, align 8, !tbaa !43, !alias.scope !305
+  %8 = getelementptr inbounds nuw i8, ptr %.012.i.i.i30, i64 24
+  %9 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i31, i64 24
+  %10 = load ptr, ptr %9, align 8, !tbaa !43, !alias.scope !306
+  %11 = load <2 x ptr>, ptr %i.as, align 8, !tbaa !110, !alias.scope !306
+  store <2 x ptr> %11, ptr %i.ar, align 8, !tbaa !110, !alias.scope !305
+  store ptr %10, ptr %8, align 8, !tbaa !43, !alias.scope !305
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.as, i8 0, i64 24, i1 false), !tbaa !110, !alias.scope !306
   %i.at = getelementptr inbounds nuw i8, ptr %.0911.i.i.i31, i64 32 ; 2 uses
   %i.au = getelementptr inbounds nuw i8, ptr %.012.i.i.i30, i64 32 ; 2 uses

@@ -205,8 +205,8 @@ bb.r:                                             ; preds = %_ZN7testing15Assert
   %i.bo = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %2), !noalias !677
-  store ptr %i.bo, ptr %2, align 8, !tbaa !142, !noalias !678
   %19 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store ptr %i.bo, ptr %2, align 8, !tbaa !142, !noalias !678
   store ptr null, ptr %19, align 8, !tbaa !143, !noalias !678
   invoke void @_ZN3fmt3v126detail5writeIcSt16ostream_iteratorIccSt11char_traitsIcEEiTnNSt9enable_ifIXaaaasr11is_integralIT1_EE5valuentsr3std7is_sameIS8_bEE5valuentsr3std7is_sameIS8_T_EE5valueEiE4typeELi0EEET0_SC_S8_(ptr dead_on_unwind nonnull writable sret(%"class.std::ostream_iterator") align 8 %9, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(16) %2, i32 noundef 42)
           to label %bb.s unwind label %bb.y
@@ -609,8 +609,8 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.exit.i.i: ; preds = %bb.e,
   br i1 %.not.i, label %_ZN3fmt3v126detail4copyIcPcSt16ostream_iteratorIccSt11char_traitsIcEETnNSt9enable_ifIXoontcvNS1_23is_back_insert_iteratorIT1_St17integral_constantIbLb1EEEE_EntoocvNS1_10has_appendISA_T0_vEE_EcvNS1_10has_insertISA_SF_vEE_EEiE4typeELi0EEESA_SF_SF_SA_.exit, label %.lr.ph.i, !llvm.loop !774
 
 _ZN3fmt3v126detail4copyIcPcSt16ostream_iteratorIccSt11char_traitsIcEETnNSt9enable_ifIXoontcvNS1_23is_back_insert_iteratorIT1_St17integral_constantIbLb1EEEE_EntoocvNS1_10has_appendISA_T0_vEE_EcvNS1_10has_insertISA_SF_vEE_EEiE4typeELi0EEESA_SF_SF_SA_.exit: ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.exit.i.i, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.exit.i.i.us, %bb.a
-  store ptr %i.b, ptr %0, align 8, !tbaa !142, !alias.scope !775
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %i.b, ptr %0, align 8, !tbaa !142, !alias.scope !775
   store ptr %.fr, ptr %4, align 8, !tbaa !143, !alias.scope !775
   ret void
 }

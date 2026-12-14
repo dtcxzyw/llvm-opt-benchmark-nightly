@@ -57,39 +57,39 @@ _ZN3jxlL13ApplyOverrideENS_8OverrideEb.exit.thread: ; preds = %bb.a, %_ZN3jxlL13
   store i64 100, ptr %i.g, align 16, !tbaa !66
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #5
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %i.m = load <2 x i64>, ptr %i.l, align 8, !tbaa !67
-  store <2 x i64> %i.m, ptr %7, align 16, !tbaa !67
+  %i.m = load <2 x i64>, ptr %i.l, align 8
+  store <2 x i64> %i.m, ptr %7, align 16
   %i.n = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store i64 2, ptr %i.n, align 16, !tbaa !71
+  store i64 2, ptr %i.n, align 16, !tbaa !70
   %i.o = getelementptr inbounds nuw i8, ptr %7, i64 24
   store <2 x double> <double 1.000000e-01, double 3.100000e+00>, ptr %i.o, align 8, !tbaa !60
   %i.p = getelementptr inbounds nuw i8, ptr %7, i64 40
-  store i64 16, ptr %i.p, align 8, !tbaa !72
+  store i64 16, ptr %i.p, align 8, !tbaa !71
   %i.q = getelementptr inbounds nuw i8, ptr %7, i64 48
-  store i64 8, ptr %i.q, align 16, !tbaa !73
+  store i64 8, ptr %i.q, align 16, !tbaa !72
   %i.r = getelementptr inbounds nuw i8, ptr %7, i64 56
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.r, ptr noundef nonnull align 8 dereferenceable(24) @_ZN3jxl12_GLOBAL__N_120kEllipseMinIntensityE, i64 24, i1 false), !tbaa.struct !75
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.r, ptr noundef nonnull align 8 dereferenceable(24) @_ZN3jxl12_GLOBAL__N_120kEllipseMinIntensityE, i64 24, i1 false), !tbaa.struct !74
   %i.s = getelementptr inbounds nuw i8, ptr %7, i64 80
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.s, ptr noundef nonnull align 8 dereferenceable(24) @_ZN3jxl12_GLOBAL__N_120kEllipseMaxIntensityE, i64 24, i1 false), !tbaa.struct !75
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.s, ptr noundef nonnull align 8 dereferenceable(24) @_ZN3jxl12_GLOBAL__N_120kEllipseMaxIntensityE, i64 24, i1 false), !tbaa.struct !74
   %i.t = getelementptr inbounds nuw i8, ptr %7, i64 104
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.t, ptr noundef nonnull align 8 dereferenceable(24) @_ZN3jxl12_GLOBAL__N_118kEllipseIntensityQE, i64 24, i1 false), !tbaa.struct !75
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.t, ptr noundef nonnull align 8 dereferenceable(24) @_ZN3jxl12_GLOBAL__N_118kEllipseIntensityQE, i64 24, i1 false), !tbaa.struct !74
   %i.u = getelementptr inbounds nuw i8, ptr %7, i64 128
-  store i8 1, ptr %i.u, align 16, !tbaa !76
+  store i8 1, ptr %i.u, align 16, !tbaa !75
   %i.v = getelementptr inbounds nuw i8, ptr %7, i64 132
   %i.w = getelementptr inbounds nuw i8, ptr %4, i64 24
   %i.x = getelementptr inbounds nuw i8, ptr %4, i64 20
   %i.y = load <1 x float>, ptr %i.x, align 4
-  %i.z = load <2 x float>, ptr %i.w, align 4, !tbaa !77
+  %i.z = load <2 x float>, ptr %i.w, align 4, !tbaa !76
   %i.aa = shufflevector <1 x float> %i.y, <1 x float> poison, <2 x i32> zeroinitializer
   %i.ab = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.aa, <2 x float> zeroinitializer, <2 x float> %i.z)
-  store <2 x float> %i.ab, ptr %i.v, align 4, !tbaa !77
+  store <2 x float> %i.ab, ptr %i.v, align 4, !tbaa !76
   call void @_ZN3jxl22DetectGaussianEllipsesERKNS_6Image3IfEERKNS_5RectTImEERKNS_20GaussianDetectParamsERKNS_18EllipseQuantParamsEPNS_10ThreadPoolE(ptr dead_on_unwind writable sret(%"class.jxl::StatusOr") align 8 %0, ptr noundef nonnull align 8 dereferenceable(168) %2, ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(88) %6, ptr noundef nonnull align 8 dereferenceable(144) %7, ptr noundef %5) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #5
   br label %bb.b
 
 _ZNSt3__16vectorINS_4pairIN3jxl14QuantizedPatchENS0_INS1_IjjEENS_9allocatorIS4_EEEEEENS5_IS8_EEED2B8nn180100Ev.exit: ; preds = %bb.a, %_ZN3jxlL13ApplyOverrideENS_8OverrideEb.exit
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %0, i8 0, i64 28, i1 false), !tbaa !74
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %0, i8 0, i64 28, i1 false), !tbaa !73
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZNSt3__16vectorINS_4pairIN3jxl14QuantizedPatchENS0_INS1_IjjEENS_9allocatorIS4_EEEEEENS5_IS8_EEED2B8nn180100Ev.exit, %_ZN3jxlL13ApplyOverrideENS_8OverrideEb.exit.thread
@@ -192,15 +192,14 @@ attributes #6 = { nounwind "no-builtin-fread" "no-builtin-fwrite" }
 !64 = !{!61, !17, i64 64}
 !65 = !{!61, !17, i64 72}
 !66 = !{!61, !17, i64 80}
-!67 = !{!17, !17, i64 0}
-!68 = !{!"_ZTSNSt3__15arrayIdLm3EEE", !5, i64 0}
-!69 = !{!"_ZTSNSt3__15arrayImLm3EEE", !5, i64 0}
-!70 = !{!"_ZTSN3jxl18EllipseQuantParamsE", !17, i64 0, !17, i64 8, !17, i64 16, !59, i64 24, !59, i64 32, !17, i64 40, !17, i64 48, !68, i64 56, !68, i64 80, !69, i64 104, !15, i64 128, !9, i64 132, !9, i64 136}
-!71 = !{!70, !17, i64 16}
-!72 = !{!70, !17, i64 40}
-!73 = !{!70, !17, i64 48}
-!74 = !{!5, !5, i64 0}
-!75 = !{i64 0, i64 24, !74}
-!76 = !{!70, !15, i64 128}
-!77 = !{!9, !9, i64 0}
+!67 = !{!"_ZTSNSt3__15arrayIdLm3EEE", !5, i64 0}
+!68 = !{!"_ZTSNSt3__15arrayImLm3EEE", !5, i64 0}
+!69 = !{!"_ZTSN3jxl18EllipseQuantParamsE", !17, i64 0, !17, i64 8, !17, i64 16, !59, i64 24, !59, i64 32, !17, i64 40, !17, i64 48, !67, i64 56, !67, i64 80, !68, i64 104, !15, i64 128, !9, i64 132, !9, i64 136}
+!70 = !{!69, !17, i64 16}
+!71 = !{!69, !17, i64 40}
+!72 = !{!69, !17, i64 48}
+!73 = !{!5, !5, i64 0}
+!74 = !{i64 0, i64 24, !73}
+!75 = !{!69, !15, i64 128}
+!76 = !{!9, !9, i64 0}
 end_hunk_0

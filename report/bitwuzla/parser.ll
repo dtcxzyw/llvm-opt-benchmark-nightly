@@ -205,10 +205,10 @@ _ZN4bzla6parser4smt26Parser10ParsedItemC2EOS3_.exit: ; preds = %bb.a, %bb.b, %bb
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 96 ; 2 uses
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !296
-  store ptr %i.an, ptr %i.al, align 8, !tbaa !296
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 104
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !298
+  store ptr %i.an, ptr %i.al, align 8, !tbaa !296
   store ptr %i.aq, ptr %i.ao, align 8, !tbaa !298
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.as = getelementptr inbounds nuw i8, ptr %1, i64 112
@@ -217,11 +217,11 @@ _ZN4bzla6parser4smt26Parser10ParsedItemC2EOS3_.exit: ; preds = %bb.a, %bb.b, %bb
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.am, i8 0, i64 24, i1 false), !tbaa !295
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 120 ; 2 uses
-  %3 = load <2 x ptr>, ptr %i.av, align 8, !tbaa !354
-  store <2 x ptr> %3, ptr %i.au, align 8, !tbaa !354
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 136
   %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 136
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !343
+  %3 = load <2 x ptr>, ptr %i.av, align 8, !tbaa !354
+  store <2 x ptr> %3, ptr %i.au, align 8, !tbaa !354
   store ptr %i.ay, ptr %i.aw, align 8, !tbaa !343
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.av, i8 0, i64 24, i1 false), !tbaa !354
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 144

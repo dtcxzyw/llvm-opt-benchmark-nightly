@@ -204,12 +204,12 @@ _ZN9grpc_core12SingleSetPtrINS_8ActivityENS_16OrphanableDeleteEE5ResetEv.exit: ;
 define void @_ZN9grpc_core18LegacyMaxAgeFilter8PostInitEv(ptr noundef nonnull align 8 dereferenceable(72) %0) unnamed_addr #4 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %1 = alloca %"class.grpc_core::Activity::ScopedActivity", align 8 ; 6 uses
-  %2 = alloca %"class.grpc_core::promise_detail::PromiseLike.310", align 8 ; 8 uses
+  %2 = alloca %"class.grpc_core::promise_detail::PromiseLike.310", align 8 ; 7 uses
   %3 = alloca %"class.grpc_core::latent_see::Appender", align 8 ; 4 uses
   %4 = alloca %"class.std::optional.311", align 8 ; 8 uses
-  %5 = alloca %"class.grpc_core::promise_detail::OncePromiseFactory.321", align 8 ; 11 uses
+  %5 = alloca %"class.grpc_core::promise_detail::OncePromiseFactory.321", align 8 ; 10 uses
   %6 = alloca %"class.absl::lts_20250512::Status", align 8 ; 4 uses
-  %7 = alloca %"class.grpc_core::promise_detail::TrySeq", align 8 ; 11 uses
+  %7 = alloca %"class.grpc_core::promise_detail::TrySeq", align 8 ; 10 uses
   %8 = alloca %"class.grpc_core::DebugLocation", align 1 ; 4 uses
   %9 = alloca %"class.absl::lts_20250512::Status", align 8 ; 4 uses
   %10 = alloca %"class.grpc_core::RefCountedPtr.24", align 8 ; 7 uses
@@ -455,7 +455,7 @@ _ZN9grpc_core13RefCountedPtrI18grpc_channel_stackEC2ERKS2_.exit: ; preds = %_ZN9
   %i.cg = atomicrmw add ptr %i.bb, i64 1 monotonic, align 8 ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   %i.ch = invoke noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #37
-          to label %.noexc34 unwind label %bb.bx, !noalias !323 ; 24 uses
+          to label %.noexc34 unwind label %bb.bx, !noalias !323 ; 23 uses
 
 .noexc34:                                         ; preds = %_ZN9grpc_core13RefCountedPtrI18grpc_channel_stackEC2ERKS2_.exit
   %i.ci = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 3 uses
@@ -468,8 +468,8 @@ _ZN9grpc_core13RefCountedPtrI18grpc_channel_stackEC2ERKS2_.exit: ; preds = %_ZN9
   store ptr null, ptr %i.ca, align 8, !tbaa !104, !noalias !323
   store ptr %i.cm, ptr %i.cl, align 8, !tbaa !107, !noalias !323
   %i.cn = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
-  %i.co = load <2 x i64>, ptr %i.cd, align 8, !tbaa !71, !noalias !323
-  store <2 x i64> %i.co, ptr %i.cn, align 8, !tbaa !71, !noalias !323
+  %i.co = load <2 x i64>, ptr %i.cd, align 8, !noalias !323
+  store <2 x i64> %i.co, ptr %i.cn, align 8, !noalias !323
   call void @llvm.lifetime.start.p0(ptr nonnull %5), !noalias !323
   call void @llvm.lifetime.start.p0(ptr nonnull %6), !noalias !323
   %i.cp = getelementptr inbounds nuw i8, ptr %i.ch, i64 24
@@ -500,7 +500,6 @@ _ZN9grpc_core13RefCountedPtrI18grpc_channel_stackEC2ERKS2_.exit: ; preds = %_ZN9
           to label %bb.ab unwind label %bb.at, !noalias !323
 
 bb.ab:                                            ; preds = %.noexc34
-  %16 = getelementptr inbounds nuw i8, ptr %7, i64 24
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #35, !noalias !323
   %i.db = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 3 uses
   %i.dc = load i8, ptr %i.ci, align 8, !tbaa !102, !noalias !323 ; 2 uses
@@ -511,12 +510,9 @@ bb.ab:                                            ; preds = %.noexc34
   %i.df = load ptr, ptr %i.cl, align 8, !tbaa !104, !noalias !323 ; 2 uses
   store ptr null, ptr %i.cl, align 8, !tbaa !104, !noalias !323
   store ptr %i.df, ptr %i.de, align 8, !tbaa !107, !noalias !323
-  %17 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %18 = load i64, ptr %i.cn, align 8, !tbaa !71, !noalias !323 ; 2 uses
-  store i64 %18, ptr %17, align 8, !tbaa !71, !noalias !323
-  %i.dg = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
-  %19 = load i64, ptr %16, align 8, !tbaa !71, !noalias !323 ; 2 uses
-  store i64 %19, ptr %i.dg, align 8, !tbaa !71, !noalias !323
+  %i.dg = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
+  %16 = load <2 x i64>, ptr %i.cn, align 8, !noalias !323 ; 2 uses
+  store <2 x i64> %16, ptr %i.dg, align 8, !noalias !323
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #35, !noalias !324
   %.not.i.i.i.i.i.i.i = icmp eq ptr @_ZTHN9grpc_core8Activity19g_current_activity_E, null ; 2 uses
   br i1 %.not.i.i.i.i.i.i.i, label %_ZN9grpc_core8Activity7currentEv.exit.thread.i.i.i.i, label %bb.ac
@@ -542,18 +538,16 @@ bb.ac:                                            ; preds = %bb.ab
   %.pre.i.i = load i8, ptr %i.db, align 8, !tbaa !102, !noalias !324
   %.pre15.i.i = load i64, ptr %5, align 8, !tbaa !54, !noalias !324
   %.pre16.i.i = load ptr, ptr %i.de, align 8, !tbaa !104, !noalias !324
-  %.pre17.i.i = load i64, ptr %17, align 8, !tbaa !71, !noalias !324
-  %.pre18.i.i = load i64, ptr %i.dg, align 8, !tbaa !71, !noalias !324
+  %17 = load <2 x i64>, ptr %i.dg, align 8, !tbaa !71, !noalias !324
   br label %.noexc13.i.i
 
 .noexc13.i.i:                                     ; preds = %.noexc..noexc13_crit_edge.i.i, %_ZN9grpc_core8Activity7currentEv.exit.thread.i.i.i.i
-  %20 = phi i64 [ %19, %_ZN9grpc_core8Activity7currentEv.exit.thread.i.i.i.i ], [ %.pre18.i.i, %.noexc..noexc13_crit_edge.i.i ] ; 2 uses
-  %21 = phi i64 [ %18, %_ZN9grpc_core8Activity7currentEv.exit.thread.i.i.i.i ], [ %.pre17.i.i, %.noexc..noexc13_crit_edge.i.i ] ; 2 uses
   %i.dl = phi ptr [ %i.df, %_ZN9grpc_core8Activity7currentEv.exit.thread.i.i.i.i ], [ %.pre16.i.i, %.noexc..noexc13_crit_edge.i.i ]
   %i.dm = phi i64 [ %i.dd, %_ZN9grpc_core8Activity7currentEv.exit.thread.i.i.i.i ], [ %.pre15.i.i, %.noexc..noexc13_crit_edge.i.i ] ; 4 uses
   %i.dn = phi i8 [ %i.dc, %_ZN9grpc_core8Activity7currentEv.exit.thread.i.i.i.i ], [ %.pre.i.i, %.noexc..noexc13_crit_edge.i.i ] ; 3 uses
   %i.do = phi ptr [ %i.di, %_ZN9grpc_core8Activity7currentEv.exit.thread.i.i.i.i ], [ %i.dk, %.noexc..noexc13_crit_edge.i.i ]
   %i.dp = phi ptr [ %i.dh, %_ZN9grpc_core8Activity7currentEv.exit.thread.i.i.i.i ], [ %i.dj, %.noexc..noexc13_crit_edge.i.i ]
+  %18 = phi <2 x i64> [ %16, %_ZN9grpc_core8Activity7currentEv.exit.thread.i.i.i.i ], [ %17, %.noexc..noexc13_crit_edge.i.i ] ; 2 uses
   store ptr %i.ch, ptr %i.dp, align 8, !tbaa !134, !noalias !324
   %i.dq = load ptr, ptr %i.ct, align 8, !tbaa !92, !noalias !324
   %i.dr = call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @_ZN9grpc_core14promise_detail18ThreadLocalContextINS_5ArenaEE8current_E) ; 4 uses
@@ -565,10 +559,8 @@ bb.ac:                                            ; preds = %bb.ab
   store i64 %i.dm, ptr %2, align 8, !tbaa !54, !noalias !324
   %i.du = getelementptr inbounds nuw i8, ptr %2, i64 8
   store ptr null, ptr %i.de, align 8, !tbaa !104, !noalias !324
-  %22 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 %21, ptr %22, align 8, !tbaa !71, !noalias !324
-  %i.dv = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i64 %20, ptr %i.dv, align 8, !tbaa !71, !noalias !324
+  %i.dv = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store <2 x i64> %18, ptr %i.dv, align 8, !tbaa !71, !noalias !324
   %i.dw = getelementptr inbounds nuw i8, ptr %i.ch, i64 104
   %i.dx = getelementptr inbounds nuw i8, ptr %i.ch, i64 136
   store i8 %i.dn, ptr %i.dx, align 8, !tbaa !102, !noalias !324
@@ -577,9 +569,7 @@ bb.ac:                                            ; preds = %bb.ab
   store ptr null, ptr %i.du, align 8, !tbaa !104, !noalias !324
   store ptr %i.dl, ptr %i.dy, align 8, !tbaa !107, !noalias !324
   %i.dz = getelementptr inbounds nuw i8, ptr %i.ch, i64 120
-  store i64 %21, ptr %i.dz, align 8, !tbaa !71, !noalias !324
-  %23 = getelementptr inbounds nuw i8, ptr %i.ch, i64 128
-  store i64 %20, ptr %23, align 8, !tbaa !71, !noalias !324
+  store <2 x i64> %18, ptr %i.dz, align 8, !tbaa !71, !noalias !324
   switch i8 %i.dn, label %"_ZN9grpc_core14promise_detail11PromiseLikeINS0_6TrySeqINS_5SleepEJZNS_18LegacyMaxAgeFilter8PostInitEvE3$_0ZNS4_8PostInitEvE3$_1EEEvED2Ev.exit.i.i.i" [
     i8 0, label %"_ZN9grpc_core14promise_detail8SeqStateINS0_12TrySeqTraitsENS_5SleepEJZNS_18LegacyMaxAgeFilter8PostInitEvE3$_0ZNS4_8PostInitEvE3$_1EED2Ev.exit.sink.split.i.i.i.i.i"
     i8 1, label %bb.ad

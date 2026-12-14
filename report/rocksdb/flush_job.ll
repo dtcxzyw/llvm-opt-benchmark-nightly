@@ -204,15 +204,18 @@ _ZN7rocksdb8FlushJob20ReportFlushInputSizeERKNS_10autovectorIPNS_16ReadOnlyMemTa
   store i64 %i.bj, ptr %i.bi, align 8, !tbaa !162
   %i.bk = getelementptr inbounds nuw i8, ptr %1, i64 24
   store i64 0, ptr %i.bk, align 8, !tbaa !163
-  %i.bl = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %i.bl = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   store i64 72057594037927935, ptr %i.bl, align 8, !tbaa !164
   %i.bm = getelementptr inbounds nuw i8, ptr %1, i64 40
   store i64 0, ptr %i.bm, align 8, !tbaa !165
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 1232
   %i.bo = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN7rocksdb17PinnedTableReaderaSERKS0_(ptr noundef nonnull align 8 dereferenceable(48) %i.bn, ptr noundef nonnull align 8 dereferenceable(48) %1) ; 0 uses
+  %2 = load <2 x i64>, ptr %i.bi, align 8
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 1248
-  %2 = load <4 x i64>, ptr %i.bi, align 8, !tbaa !140
-  store <4 x i64> %2, ptr %i.bp, align 8, !tbaa !140
+  store <2 x i64> %2, ptr %i.bp, align 8
+  %3 = load <2 x i64>, ptr %i.bl, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 1264
+  store <2 x i64> %3, ptr %4, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #29
   %i.bq = load ptr, ptr %i.e, align 8, !tbaa !132
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 3024

@@ -204,7 +204,7 @@ bb.a:
   %6 = alloca %"struct.std::_Deque_iterator", align 16 ; 3 uses
   %7 = alloca %"struct.std::_Deque_iterator", align 8 ; 2 uses
   %8 = alloca %"struct.std::_Deque_iterator", align 16 ; 3 uses
-  %9 = alloca %"struct.std::_Deque_iterator", align 8 ; 2 uses
+  %9 = alloca %"struct.std::_Deque_iterator", align 16 ; 3 uses
   %10 = alloca %"struct.std::_Deque_iterator", align 16 ; 3 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !171    ; 3 uses
   %i.b = load ptr, ptr %1, align 8, !tbaa !171    ; 2 uses
@@ -215,7 +215,7 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   store ptr %i.a, ptr %3, align 8, !tbaa !171
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !173
   %i.h = load <2 x ptr>, ptr %i.e, align 8, !tbaa !170
@@ -336,18 +336,14 @@ bb.j:                                             ; preds = %bb.b
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.bv = load ptr, ptr %i.bu, align 8, !tbaa !189 ; 2 uses
   %i.bw = icmp eq ptr %i.bv, null
-  %11 = load ptr, ptr %0, align 8, !tbaa !171     ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   br i1 %i.bw, label %bb.k, label %bb.l, !prof !103
 
 bb.k:                                             ; preds = %bb.j
-  %12 = load ptr, ptr %i.e, align 8, !tbaa !185
+  %11 = load <2 x ptr>, ptr %0, align 8, !tbaa !170
   %i.by = load <2 x ptr>, ptr %i.f, align 8, !tbaa !21
-  %13 = insertelement <4 x ptr> poison, ptr %11, i64 0
-  %14 = insertelement <4 x ptr> %13, ptr %12, i64 1
-  %15 = shufflevector <2 x ptr> %i.by, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %16 = shufflevector <4 x ptr> %14, <4 x ptr> %15, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %16, ptr %7, align 8, !tbaa !21
+  %12 = shufflevector <2 x ptr> %11, <2 x ptr> %i.by, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  store <4 x ptr> %12, ptr %7, align 8, !tbaa !21
   %i.bz = load <2 x ptr>, ptr %1, align 8, !tbaa !170
   store <2 x ptr> %i.bz, ptr %8, align 16, !tbaa !170
   %i.ca = getelementptr inbounds nuw i8, ptr %8, i64 16
@@ -357,13 +353,11 @@ bb.k:                                             ; preds = %bb.j
           to label %bb.m unwind label %bb.i
 
 bb.l:                                             ; preds = %bb.j
-  %17 = load ptr, ptr %i.e, align 8, !tbaa !185
-  %i.cc = load <2 x ptr>, ptr %i.f, align 8, !tbaa !21
-  %18 = insertelement <4 x ptr> poison, ptr %11, i64 0
-  %19 = insertelement <4 x ptr> %18, ptr %17, i64 1
-  %20 = shufflevector <2 x ptr> %i.cc, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %21 = shufflevector <4 x ptr> %19, <4 x ptr> %20, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %21, ptr %9, align 8, !tbaa !21
+  %i.cc = load <2 x ptr>, ptr %0, align 8, !tbaa !170
+  store <2 x ptr> %i.cc, ptr %9, align 16, !tbaa !170
+  %13 = getelementptr inbounds nuw i8, ptr %9, i64 16
+  %14 = load <2 x ptr>, ptr %i.f, align 8, !tbaa !21
+  store <2 x ptr> %14, ptr %13, align 16, !tbaa !21
   %i.cd = load <2 x ptr>, ptr %1, align 8, !tbaa !170
   store <2 x ptr> %i.cd, ptr %10, align 16, !tbaa !170
   %i.ce = getelementptr inbounds nuw i8, ptr %10, i64 16
@@ -766,8 +760,8 @@ _ZNSt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_P
 ._crit_edge:                                      ; preds = %_ZNSt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_PS5_EmIEl.exit, %.._crit_edge_crit_edge
   %i.by = phi ptr [ %.pre, %.._crit_edge_crit_edge ], [ %i.bv, %_ZNSt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_PS5_EmIEl.exit ]
   %i.bz = phi ptr [ %.pre22, %.._crit_edge_crit_edge ], [ %storemerge.i.i, %_ZNSt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_PS5_EmIEl.exit ]
-  store ptr %i.bz, ptr %0, align 8, !tbaa !171
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %i.bz, ptr %0, align 8, !tbaa !171
   store ptr %i.by, ptr %4, align 8, !tbaa !185
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.cb = getelementptr inbounds nuw i8, ptr %3, i64 16
@@ -1048,18 +1042,18 @@ _ZNSt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_P
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !172
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   call void @llvm.lifetime.start.p0(ptr nonnull %8)
+  %9 = getelementptr inbounds nuw i8, ptr %7, i64 8
   store ptr %.lcssa34, ptr %7, align 8, !tbaa !171
-  %i.cg = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %i.cg = getelementptr inbounds nuw i8, ptr %7, i64 24
   %i.ch = load <2 x ptr>, ptr %i.ca, align 8, !tbaa !170
-  store <2 x ptr> %i.ch, ptr %i.cg, align 8, !tbaa !170
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 24
-  store ptr %i.cc, ptr %9, align 8, !tbaa !172
+  store <2 x ptr> %i.ch, ptr %9, align 8, !tbaa !170
+  store ptr %i.cc, ptr %i.cg, align 8, !tbaa !172
+  %10 = getelementptr inbounds nuw i8, ptr %8, i64 8
   store ptr %.lcssa, ptr %8, align 8, !tbaa !171
-  %i.ci = getelementptr inbounds nuw i8, ptr %8, i64 8
+  %i.ci = getelementptr inbounds nuw i8, ptr %8, i64 24
   %i.cj = load <2 x ptr>, ptr %i.cd, align 8, !tbaa !170
-  store <2 x ptr> %i.cj, ptr %i.ci, align 8, !tbaa !170
-  %10 = getelementptr inbounds nuw i8, ptr %8, i64 24
-  store ptr %i.cf, ptr %10, align 8, !tbaa !172
+  store <2 x ptr> %i.cj, ptr %10, align 8, !tbaa !170
+  store ptr %i.cf, ptr %i.ci, align 8, !tbaa !172
   %i.ck = load <2 x ptr>, ptr %2, align 8, !tbaa !170
   %i.cl = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.cm = load <2 x ptr>, ptr %i.by, align 8, !tbaa !21
@@ -1462,12 +1456,12 @@ _ZNSt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_P
   %i.bs = load ptr, ptr %i.br, align 8, !tbaa !172
   call void @llvm.lifetime.start.p0(ptr nonnull %8), !noalias !426
   call void @llvm.lifetime.start.p0(ptr nonnull %9), !noalias !426
-  store ptr %i.bo, ptr %9, align 8, !tbaa !171, !alias.scope !427, !noalias !428
   %10 = getelementptr inbounds nuw i8, ptr %9, i64 8
+  store ptr %i.bo, ptr %9, align 8, !tbaa !171, !alias.scope !427, !noalias !428
   store ptr %i.bq, ptr %10, align 8, !tbaa !185, !alias.scope !427, !noalias !428
   %i.bt = getelementptr inbounds nuw i8, ptr %9, i64 16
-  store ptr %i.bn, ptr %i.bt, align 8, !tbaa !173, !alias.scope !427, !noalias !428
   %11 = getelementptr inbounds nuw i8, ptr %9, i64 24
+  store ptr %i.bn, ptr %i.bt, align 8, !tbaa !173, !alias.scope !427, !noalias !428
   store ptr %i.bs, ptr %11, align 8, !tbaa !172, !alias.scope !427, !noalias !428
   call void @_ZSt14__copy_move_a1ILb1EPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RSB_PSB_EE6__typeES9_S9_SE_(ptr dead_on_unwind nonnull writable sret(%"struct.std::_Deque_iterator") align 8 %8, ptr noundef %.0.lcssa, ptr noundef %2, ptr noundef nonnull align 8 dead_on_return %9), !noalias !428
   %i.bu = getelementptr inbounds nuw i8, ptr %8, i64 16
@@ -1681,8 +1675,8 @@ _ZNSt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_P
 ._crit_edge:                                      ; preds = %_ZNSt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_PS5_EpLEl.exit, %.._crit_edge_crit_edge
   %i.bp = phi ptr [ %.pre, %.._crit_edge_crit_edge ], [ %i.bm, %_ZNSt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_PS5_EpLEl.exit ]
   %i.bq = phi ptr [ %.pre15, %.._crit_edge_crit_edge ], [ %storemerge.i, %_ZNSt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_PS5_EpLEl.exit ]
-  store ptr %i.bq, ptr %0, align 8, !tbaa !171
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %i.bq, ptr %0, align 8, !tbaa !171
   store ptr %i.bp, ptr %4, align 8, !tbaa !185
   %i.br = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.bs = getelementptr inbounds nuw i8, ptr %3, i64 16
@@ -2085,26 +2079,26 @@ bb.r:                                             ; preds = %_ZSt9__advanceISt15
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  store ptr %.sroa.068.0, ptr %5, align 8, !tbaa !171, !noalias !468
   %i.du = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store ptr %.sroa.068.0, ptr %5, align 8, !tbaa !171, !noalias !468
   store ptr %.sroa.1274.0, ptr %i.du, align 8, !tbaa !185, !noalias !468
   %21 = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store ptr %.sroa.2078.0, ptr %21, align 8, !tbaa !173, !noalias !468
   %i.dv = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store ptr %.sroa.2078.0, ptr %21, align 8, !tbaa !173, !noalias !468
   store ptr %.sroa.2882.0, ptr %i.dv, align 8, !tbaa !172, !noalias !468
-  store ptr %i.ds, ptr %6, align 8, !tbaa !171, !noalias !468
   %i.dw = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store ptr %i.ds, ptr %6, align 8, !tbaa !171, !noalias !468
   store ptr %i.dt, ptr %i.dw, align 8, !tbaa !185, !noalias !468
   %22 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store ptr %i.dr, ptr %22, align 8, !tbaa !173, !noalias !468
   %i.dx = getelementptr inbounds nuw i8, ptr %6, i64 24
+  store ptr %i.dr, ptr %22, align 8, !tbaa !173, !noalias !468
   store ptr %i.dq, ptr %i.dx, align 8, !tbaa !172, !noalias !468
-  store ptr %.sroa.051.0, ptr %7, align 8, !tbaa !171, !noalias !468
   %i.dy = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store ptr %.sroa.051.0, ptr %7, align 8, !tbaa !171, !noalias !468
   store ptr %.sroa.12.0, ptr %i.dy, align 8, !tbaa !185, !noalias !468
   %i.dz = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store ptr %.sroa.20.0, ptr %i.dz, align 8, !tbaa !173, !noalias !468
   %23 = getelementptr inbounds nuw i8, ptr %7, i64 24
+  store ptr %.sroa.20.0, ptr %i.dz, align 8, !tbaa !173, !noalias !468
   store ptr %.sroa.28.0, ptr %23, align 8, !tbaa !172, !noalias !468
   call void @_ZNSt3_V28__rotateISt15_Deque_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS7_PS7_EEET_SB_SB_SB_St26random_access_iterator_tag(ptr dead_on_unwind nonnull writable sret(%"struct.std::_Deque_iterator") align 8 %14, ptr noundef nonnull align 8 dead_on_return %5, ptr noundef nonnull align 8 dead_on_return %6, ptr noundef nonnull align 8 dead_on_return %7)
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
@@ -2311,12 +2305,12 @@ bb.j:                                             ; preds = %_ZNK9__gnu_cxx5__op
   %i.bx = phi ptr [ %i.d, %bb.a ], [ %i.bt, %bb.j ]
   %i.by = phi ptr [ %.pre, %bb.a ], [ %i.bu, %bb.j ]
   %i.bz = phi ptr [ %i.a, %bb.a ], [ %.sroa.06.027, %bb.j ]
-  store ptr %i.bz, ptr %0, align 8, !tbaa !171
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %i.bz, ptr %0, align 8, !tbaa !171
   store ptr %i.by, ptr %4, align 8, !tbaa !185
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.bx, ptr %i.ca, align 8, !tbaa !173
   %5 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store ptr %i.bx, ptr %i.ca, align 8, !tbaa !173
   store ptr %i.bw, ptr %5, align 8, !tbaa !172
   ret void
 }
@@ -2475,12 +2469,12 @@ bb.j:                                             ; preds = %_ZNK9__gnu_cxx5__op
   %i.bx = phi ptr [ %i.d, %bb.a ], [ %i.bt, %bb.j ]
   %i.by = phi ptr [ %.pre, %bb.a ], [ %i.bu, %bb.j ]
   %i.bz = phi ptr [ %i.a, %bb.a ], [ %.sroa.06.027, %bb.j ]
-  store ptr %i.bz, ptr %0, align 8, !tbaa !171
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %i.bz, ptr %0, align 8, !tbaa !171
   store ptr %i.by, ptr %4, align 8, !tbaa !185
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.bx, ptr %i.ca, align 8, !tbaa !173
   %5 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store ptr %i.bx, ptr %i.ca, align 8, !tbaa !173
   store ptr %i.bw, ptr %5, align 8, !tbaa !172
   ret void
 }
@@ -2514,11 +2508,11 @@ bb.d:                                             ; preds = %bb.c
   store ptr %i.a, ptr %0, align 8, !tbaa !171
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %4 = load <2 x ptr>, ptr %i.k, align 8, !tbaa !170
-  store <2 x ptr> %4, ptr %i.j, align 8, !tbaa !170
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !172
+  %4 = load <2 x ptr>, ptr %i.k, align 8, !tbaa !170
+  store <2 x ptr> %4, ptr %i.j, align 8, !tbaa !170
   store ptr %i.n, ptr %i.l, align 8, !tbaa !172
   br label %.critedge
 
@@ -2921,13 +2915,13 @@ bb.p:                                             ; preds = %_ZSt9__advanceISt15
   store ptr %.sroa.2078.0, ptr %i.du, align 8, !tbaa !173
   %i.dv = getelementptr inbounds nuw i8, ptr %17, i64 24
   store ptr %.sroa.2882.0, ptr %i.dv, align 8, !tbaa !172
-  store ptr %i.ds, ptr %18, align 8, !tbaa !171
   %i.dw = getelementptr inbounds nuw i8, ptr %18, i64 8
   %i.dx = load ptr, ptr %i.y, align 8, !tbaa !185
+  store ptr %i.ds, ptr %18, align 8, !tbaa !171
   store ptr %i.dx, ptr %i.dw, align 8, !tbaa !185
   %i.dy = getelementptr inbounds nuw i8, ptr %18, i64 16
-  store ptr %i.dr, ptr %i.dy, align 8, !tbaa !173
   %26 = getelementptr inbounds nuw i8, ptr %18, i64 24
+  store ptr %i.dr, ptr %i.dy, align 8, !tbaa !173
   store ptr %i.dq, ptr %26, align 8, !tbaa !172
   store ptr %.sroa.051.0, ptr %19, align 8, !tbaa !171
   %i.dz = getelementptr inbounds nuw i8, ptr %19, i64 8

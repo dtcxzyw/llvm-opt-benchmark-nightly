@@ -204,14 +204,14 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #26
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %3 = load <2 x ptr>, ptr %i.b, align 8, !tbaa !222
-  store <2 x ptr> %3, ptr %i.a, align 8, !tbaa !222
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %5 = load <2 x ptr>, ptr %i.b, align 8, !tbaa !222
+  store <2 x ptr> %5, ptr %i.a, align 8, !tbaa !222
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.f = load ptr, ptr %5, align 8, !tbaa !229
+  %i.f = load ptr, ptr %4, align 8, !tbaa !229
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false), !tbaa !222
   %i.g = load ptr, ptr %i.c, align 8, !tbaa !225
   %i.h = load <2 x ptr>, ptr %i.e, align 8, !tbaa !162
@@ -219,7 +219,7 @@ bb.a:
   %i.j = insertelement <4 x ptr> %i.i, ptr %i.g, i64 1
   %i.k = shufflevector <2 x ptr> %i.h, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.l = shufflevector <4 x ptr> %i.j, <4 x ptr> %i.k, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %i.l, ptr %4, align 8, !tbaa !162
+  store <4 x ptr> %i.l, ptr %3, align 8, !tbaa !162
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, i8 0, i64 24, i1 false), !tbaa !162
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -293,9 +293,9 @@ bb.a:
   store <2 x ptr> %i.bh, ptr %i.a, align 8, !tbaa !222
   %i.bj = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.bk = load <2 x ptr>, ptr %i.bg, align 8, !tbaa !162
-  %i.bl = load <2 x ptr>, ptr %4, align 8, !tbaa !162
+  %i.bl = load <2 x ptr>, ptr %3, align 8, !tbaa !162
   store <2 x ptr> %i.bl, ptr %i.bg, align 8, !tbaa !162
-  store <2 x ptr> %i.bk, ptr %4, align 8, !tbaa !162
+  store <2 x ptr> %i.bk, ptr %3, align 8, !tbaa !162
   %i.bm = load <2 x ptr>, ptr %i.bj, align 8, !tbaa !162
   %i.bn = load <2 x ptr>, ptr %i.d, align 8, !tbaa !162
   store <2 x ptr> %i.bn, ptr %i.bj, align 8, !tbaa !162
@@ -698,7 +698,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden ptr @_ZN4entt14basic_registryINS_6entityESaIS1_EE5groupIJiEJKcEJEEENS_11basic_groupINS_7owned_tIJDpNS_11storage_forIT_S1_SaINSt12remove_constIS9_E4typeEEE4typeEEEENS_5get_tIJDpNS8_IT0_S1_SaINSA_ISJ_E4typeEEE4typeEEEENS_9exclude_tIJDpNS8_IT1_S1_SaINSA_ISS_E4typeEEE4typeEEEEEENSI_IJDpSJ_EEENSR_IJDpSS_EEE(ptr noundef nonnull align 8 dereferenceable(336) %0) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.std::tuple.337", align 8    ; 5 uses
+  %1 = alloca %"class.std::tuple.337", align 16   ; 4 uses
   %2 = alloca %"class.std::shared_ptr.330", align 8 ; 9 uses
   %i.a = alloca i32, align 4                      ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
@@ -831,19 +831,18 @@ bb.q:                                             ; preds = %bb.p
           to label %.noexc unwind label %bb.ae, !noalias !774 ; 6 uses
 
 .noexc:                                           ; preds = %bb.q
-  %3 = getelementptr inbounds nuw i8, ptr %i.az, i64 8
-  store i32 1, ptr %3, align 8, !tbaa !236, !noalias !775
-  %4 = getelementptr inbounds nuw i8, ptr %i.az, i64 12
-  store i32 1, ptr %4, align 4, !tbaa !237, !noalias !775
+  %3 = insertelement <2 x ptr> poison, ptr %i.ay, i64 0
+  %4 = insertelement <2 x ptr> %3, ptr %i.ax, i64 1
+  %5 = ptrtoint <2 x ptr> %4 to <2 x i64>
+  %6 = getelementptr inbounds nuw i8, ptr %i.az, i64 8
+  store i32 1, ptr %6, align 8, !tbaa !236, !noalias !775
+  %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 12
+  store i32 1, ptr %i.ba, align 4, !tbaa !237, !noalias !775
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt23_Sp_counted_ptr_inplaceIN4entt8internal13group_handlerINS0_16basic_sparse_setINS0_6entityESaIS4_EEELm1ELm1ELm0EEES5_LN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.az, align 8, !tbaa !64, !noalias !775
-  %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 16 ; 2 uses
+  %i.bb = getelementptr inbounds nuw i8, ptr %i.az, i64 16 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1), !noalias !775
-  %5 = ptrtoint ptr %i.ay to i64
-  store i64 %5, ptr %1, align 8, !tbaa !195, !noalias !775
-  %i.bb = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %6 = ptrtoint ptr %i.ax to i64
-  store i64 %6, ptr %i.bb, align 8, !tbaa !188, !noalias !775
-  invoke void @_ZN4entt8internal13group_handlerINS_16basic_sparse_setINS_6entityESaIS3_EEELm1ELm1ELm0EEC2IJNS_16basic_sigh_mixinINS_13basic_storageIiS3_SaIiEEENS_14basic_registryIS3_S4_EEEENS8_INS9_IcS3_SaIcEEESD_EEEJEEESt5tupleIJDpRT_EESI_IJDpRT0_EE(ptr noundef nonnull align 8 dereferenceable(40) %i.ba, ptr nofreeobj noundef nonnull align 8 dead_on_return dereferenceable(16) %1)
+  store <2 x i64> %5, ptr %1, align 16, !noalias !775
+  invoke void @_ZN4entt8internal13group_handlerINS_16basic_sparse_setINS_6entityESaIS3_EEELm1ELm1ELm0EEC2IJNS_16basic_sigh_mixinINS_13basic_storageIiS3_SaIiEEENS_14basic_registryIS3_S4_EEEENS8_INS9_IcS3_SaIcEEESD_EEEJEEESt5tupleIJDpRT_EESI_IJDpRT0_EE(ptr noundef nonnull align 8 dereferenceable(40) %i.bb, ptr nofreeobj noundef nonnull align 8 dead_on_return dereferenceable(16) %1)
           to label %bb.r unwind label %_ZNSt15__allocated_ptrISaISt23_Sp_counted_ptr_inplaceIN4entt8internal13group_handlerINS1_16basic_sparse_setINS1_6entityESaIS5_EEELm1ELm1ELm0EEES6_LN9__gnu_cxx12_Lock_policyE2EEEED2Ev.exit11.i.i.i.i, !noalias !775
 
 _ZNSt15__allocated_ptrISaISt23_Sp_counted_ptr_inplaceIN4entt8internal13group_handlerINS1_16basic_sparse_setINS1_6entityESaIS5_EEELm1ELm1ELm0EEES6_LN9__gnu_cxx12_Lock_policyE2EEEED2Ev.exit11.i.i.i.i: ; preds = %.noexc
@@ -854,7 +853,7 @@ _ZNSt15__allocated_ptrISaISt23_Sp_counted_ptr_inplaceIN4entt8internal13group_han
 
 bb.r:                                             ; preds = %.noexc
   call void @llvm.lifetime.end.p0(ptr nonnull %1), !noalias !775
-  store ptr %i.ba, ptr %2, align 8, !tbaa !777
+  store ptr %i.bb, ptr %2, align 8, !tbaa !777
   %i.bd = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !234 ; 8 uses
   store ptr %i.az, ptr %i.bd, align 8, !tbaa !234

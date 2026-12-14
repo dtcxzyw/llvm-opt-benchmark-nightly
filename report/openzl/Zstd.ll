@@ -202,13 +202,13 @@ bb.i:                                             ; preds = %bb.g, %bb.h
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 152
   store ptr %i.t, ptr %i.bx, align 8, !tbaa !6680
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 160
-  store ptr %i.w, ptr %i.by, align 8, !tbaa !6710
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 168
+  store ptr %i.w, ptr %i.by, align 8, !tbaa !6710
   store ptr %i.z, ptr %4, align 8, !tbaa !6681
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.r, i8 0, i64 24, i1 false), !tbaa !6708
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 176
-  store ptr %i.ac, ptr %i.bz, align 8, !tbaa !6683
   %5 = getelementptr inbounds nuw i8, ptr %0, i64 184
+  store ptr %i.ac, ptr %i.bz, align 8, !tbaa !6683
   store ptr %i.af, ptr %5, align 8, !tbaa !6711
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 192
   store ptr %i.ai, ptr %i.ca, align 8, !tbaa !6684
@@ -264,8 +264,8 @@ _ZNSt14_Optional_baseIN6openzl11LocalParamsELb0ELb0EED2Ev.exit.i: ; preds = %bb.
   %i.ct = getelementptr inbounds nuw i8, ptr %0, i64 280
   store ptr %i.bk, ptr %i.ct, align 8, !tbaa !6691
   %i.cu = getelementptr inbounds nuw i8, ptr %0, i64 288
-  store ptr %i.bn, ptr %i.cu, align 8, !tbaa !6692
   %6 = getelementptr inbounds nuw i8, ptr %0, i64 296
+  store ptr %i.bn, ptr %i.cu, align 8, !tbaa !6692
   store ptr %i.bq, ptr %6, align 8, !tbaa !6693
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false), !tbaa !6714
   store i8 1, ptr %i.bv, align 8, !tbaa !6695

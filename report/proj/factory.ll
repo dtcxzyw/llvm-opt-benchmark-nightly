@@ -205,11 +205,11 @@ _ZZN5osgeo4proj2io15DatabaseContext7Private20attachExtraDatabasesERKSt6vectorINS
   store i64 0, ptr %i.bf, align 8, !tbaa !168
   store i8 0, ptr %i.be, align 8, !tbaa !166
   %i.ht = getelementptr inbounds nuw i8, ptr %i.gx, i64 72
-  %40 = load <2 x ptr>, ptr %i.bg, align 8, !tbaa !201
-  store <2 x ptr> %40, ptr %i.ht, align 8, !tbaa !201
-  %41 = getelementptr inbounds nuw i8, ptr %i.gx, i64 88
-  %42 = load ptr, ptr %i.bv, align 8, !tbaa !191
-  store ptr %42, ptr %41, align 8, !tbaa !191
+  %40 = getelementptr inbounds nuw i8, ptr %i.gx, i64 88
+  %41 = load ptr, ptr %i.bv, align 8, !tbaa !191
+  %42 = load <2 x ptr>, ptr %i.bg, align 8, !tbaa !201
+  store <2 x ptr> %42, ptr %i.ht, align 8, !tbaa !201
+  store ptr %41, ptr %40, align 8, !tbaa !191
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bg, i8 0, i64 24, i1 false), !tbaa !201
   br i1 %i.gq, label %_ZNSt6vectorIZN5osgeo4proj2io15DatabaseContext7Private20attachExtraDatabasesERKS_INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISA_EEE14TableStructureSaISF_EE11_S_relocateEPSF_SI_SI_RSG_.exit34.i.i.i, label %.lr.ph.i.i.i.i.i.i
 
@@ -290,11 +290,11 @@ _ZSt19__relocate_object_aIZN5osgeo4proj2io15DatabaseContext7Private20attachExtra
   store i8 0, ptr %i.in, align 8, !tbaa !166, !alias.scope !870
   %i.ix = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i.i, i64 72
   %i.iy = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i.i, i64 72 ; 2 uses
-  %43 = load <2 x ptr>, ptr %i.iy, align 8, !tbaa !201, !alias.scope !870
-  store <2 x ptr> %43, ptr %i.ix, align 8, !tbaa !201, !alias.scope !869
   %i.iz = getelementptr inbounds nuw i8, ptr %.03.i.i.i.i.i.i, i64 88
   %i.ja = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i.i, i64 88
   %i.jb = load ptr, ptr %i.ja, align 8, !tbaa !191, !alias.scope !870
+  %43 = load <2 x ptr>, ptr %i.iy, align 8, !tbaa !201, !alias.scope !870
+  store <2 x ptr> %43, ptr %i.ix, align 8, !tbaa !201, !alias.scope !869
   store ptr %i.jb, ptr %i.iz, align 8, !tbaa !191, !alias.scope !869
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.iy, i8 0, i64 24, i1 false), !tbaa !201, !alias.scope !870
   %i.jc = getelementptr inbounds nuw i8, ptr %.092.i.i.i.i.i.i, i64 96 ; 2 uses
@@ -697,8 +697,8 @@ bb.ag:                                            ; preds = %_ZNSt12_Vector_base
 
 _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit: ; preds = %bb.ag
   %i.jq = getelementptr inbounds nuw i8, ptr %i.jp, i64 16
-  store ptr %i.jh, ptr %i.jq, align 8, !tbaa !188
   %16 = getelementptr inbounds nuw i8, ptr %i.jp, i64 24
+  store ptr %i.jh, ptr %i.jq, align 8, !tbaa !188
   store ptr %i.jm, ptr %16, align 8, !tbaa !189
   %i.jr = getelementptr inbounds nuw i8, ptr %i.jp, i64 32
   store ptr %i.jk, ptr %i.jr, align 8, !tbaa !191

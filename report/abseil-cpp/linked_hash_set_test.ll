@@ -205,7 +205,7 @@ bb.bd:                                            ; preds = %bb.bc, %.body
 define linkonce_odr dso_local noundef nonnull align 8 dereferenceable(80) ptr @_ZN4absl12lts_2026052615linked_hash_setIiNS0_18container_internal19StatefulTestingHashENS2_20StatefulTestingEqualENS2_5AllocIiEEEaSERKS7_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 8 dereferenceable(80) %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %class.anon.903, align 8            ; 4 uses
-  %3 = alloca %"class.absl::lts_20260526::flat_hash_set.887", align 8 ; 9 uses
+  %3 = alloca %"class.absl::lts_20260526::flat_hash_set.887", align 8 ; 10 uses
   %4 = alloca %"class.std::__cxx11::list.897", align 8 ; 7 uses
   %.not = icmp eq ptr %0, %1
   br i1 %.not, label %bb.g, label %bb.b
@@ -227,10 +227,11 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   %i.j = load i64, ptr %i.i, align 8, !tbaa !602, !noalias !7568
   store i64 1, ptr %3, align 8
-  %i.k = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %3, i64 32
   %i.l = load <2 x i64>, ptr %i.h, align 8, !tbaa !117, !noalias !110
-  store <2 x i64> %i.l, ptr %i.k, align 8, !tbaa !117
-  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 2 uses
+  store <2 x i64> %i.l, ptr %5, align 8, !tbaa !117
+  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 40
   store i64 %i.j, ptr %i.m, align 8, !tbaa !600
   %i.n = icmp samesign ult i64 %notmask.i.i.i.i.i, -2
   br i1 %i.n, label %bb.c, label %_ZN4absl12lts_2026052613flat_hash_setISt14_List_iteratorIiENS0_15linked_hash_setIiNS0_18container_internal19StatefulTestingHashENS5_20StatefulTestingEqualENS5_5AllocIiEEE7WrappedIS6_EENSB_IS7_EES9_ECI2NS5_12raw_hash_setINS5_17FlatHashSetPolicyIS3_EEJSC_SD_S9_EEEEmRKSC_RKSD_RKS9_.exit
@@ -280,11 +281,11 @@ bb.d:                                             ; preds = %_ZN4absl12lts_20260
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashSetPolicyISt14_List_iteratorIiEEEJNS0_15linked_hash_setIiNS1_19StatefulTestingHashENS1_20StatefulTestingEqualENS1_5AllocIiEEE7WrappedIS8_EENSD_IS9_EESB_EED2Ev.exit: ; preds = %.noexc13, %_ZN4absl12lts_2026052613flat_hash_setISt14_List_iteratorIiENS0_15linked_hash_setIiNS0_18container_internal19StatefulTestingHashENS5_20StatefulTestingEqualENS5_5AllocIiEEE7WrappedIS6_EENSB_IS7_EES9_ECI2NS5_12raw_hash_setINS5_17FlatHashSetPolicyIS3_EEJSC_SD_S9_EEEEmRKSC_RKSD_RKS9_.exit
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %3, i64 24, i1 false)
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %5 = load <2 x i64>, ptr %i.k, align 8, !tbaa !117
-  store <2 x i64> %5, ptr %i.af, align 8, !tbaa !117
-  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %6 = load i64, ptr %i.m, align 8
-  store i64 %6, ptr %i.ag, align 8
+  %6 = load i64, ptr %5, align 8, !tbaa !473
+  store i64 %6, ptr %i.af, align 8, !tbaa !473
+  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %7 = load <2 x i64>, ptr %i.k, align 8
+  store <2 x i64> %7, ptr %i.ag, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #36
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #36
   %i.ah = load i64, ptr %i.i, align 8, !tbaa !602, !noalias !7569
@@ -687,7 +688,7 @@ bb.a:
   %3 = alloca %"struct.std::_List_iterator.322", align 8 ; 5 uses
   %4 = alloca %"struct.std::pair.1197", align 8   ; 3 uses
   %5 = alloca %class.anon.960, align 8            ; 4 uses
-  %6 = alloca %"class.absl::lts_20260526::flat_hash_set.946", align 8 ; 9 uses
+  %6 = alloca %"class.absl::lts_20260526::flat_hash_set.946", align 8 ; 10 uses
   %7 = alloca %"class.std::__cxx11::list.955", align 8 ; 7 uses
   %.not = icmp eq ptr %0, %1
   br i1 %.not, label %_ZN4absl12lts_2026052615linked_hash_setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS0_18container_internal19StatefulTestingHashENS8_20StatefulTestingEqualENS8_5AllocIS7_EEE8CopyFromIRKSD_EEvOT_.exit, label %bb.b
@@ -709,10 +710,11 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   %i.j = load i64, ptr %i.i, align 8, !tbaa !604, !noalias !7626
   store i64 1, ptr %6, align 8
-  %i.k = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.l = load <2 x i64>, ptr %i.h, align 8, !tbaa !117, !noalias !110
-  store <2 x i64> %i.l, ptr %i.k, align 8, !tbaa !117
-  %i.m = getelementptr inbounds nuw i8, ptr %6, i64 40 ; 2 uses
+  store <2 x i64> %i.l, ptr %8, align 8, !tbaa !117
+  %i.m = getelementptr inbounds nuw i8, ptr %6, i64 40
   store i64 %i.j, ptr %i.m, align 8, !tbaa !600
   %i.n = icmp samesign ult i64 %notmask.i.i.i.i.i, -2
   br i1 %i.n, label %bb.c, label %_ZN4absl12lts_2026052613flat_hash_setISt14_List_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENS0_15linked_hash_setIS8_NS0_18container_internal19StatefulTestingHashENSB_20StatefulTestingEqualENSB_5AllocIS8_EEE7WrappedISC_EENSH_ISD_EESF_ECI2NSB_12raw_hash_setINSB_17FlatHashSetPolicyIS9_EEJSI_SJ_SF_EEEEmRKSI_RKSJ_RKSF_.exit
@@ -762,11 +764,11 @@ bb.d:                                             ; preds = %_ZN4absl12lts_20260
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashSetPolicyISt14_List_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJNS0_15linked_hash_setISA_NS1_19StatefulTestingHashENS1_20StatefulTestingEqualENS1_5AllocISA_EEE7WrappedISE_EENSJ_ISF_EESH_EED2Ev.exit: ; preds = %.noexc13, %_ZN4absl12lts_2026052613flat_hash_setISt14_List_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEENS0_15linked_hash_setIS8_NS0_18container_internal19StatefulTestingHashENSB_20StatefulTestingEqualENSB_5AllocIS8_EEE7WrappedISC_EENSH_ISD_EESF_ECI2NSB_12raw_hash_setINSB_17FlatHashSetPolicyIS9_EEJSI_SJ_SF_EEEEmRKSI_RKSJ_RKSF_.exit
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %6, i64 24, i1 false)
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %8 = load <2 x i64>, ptr %i.k, align 8, !tbaa !117
-  store <2 x i64> %8, ptr %i.af, align 8, !tbaa !117
-  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %9 = load i64, ptr %i.m, align 8
-  store i64 %9, ptr %i.ag, align 8
+  %9 = load i64, ptr %8, align 8, !tbaa !473
+  store i64 %9, ptr %i.af, align 8, !tbaa !473
+  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %10 = load <2 x i64>, ptr %i.k, align 8
+  store <2 x i64> %10, ptr %i.ag, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #36
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #36
   %i.ah = load i64, ptr %i.i, align 8, !tbaa !604, !noalias !7627
@@ -1169,7 +1171,7 @@ bb.bd:                                            ; preds = %bb.bc, %.body
 define linkonce_odr dso_local noundef nonnull align 8 dereferenceable(80) ptr @_ZN4absl12lts_2026052615linked_hash_setINS0_18container_internal4EnumENS2_19StatefulTestingHashENS2_20StatefulTestingEqualENS2_5AllocIS3_EEEaSERKS8_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 8 dereferenceable(80) %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %class.anon.1010, align 8           ; 4 uses
-  %3 = alloca %"class.absl::lts_20260526::flat_hash_set.987", align 8 ; 9 uses
+  %3 = alloca %"class.absl::lts_20260526::flat_hash_set.987", align 8 ; 10 uses
   %4 = alloca %"class.std::__cxx11::list.996", align 8 ; 7 uses
   %.not = icmp eq ptr %0, %1
   br i1 %.not, label %bb.g, label %bb.b
@@ -1191,10 +1193,11 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   %i.j = load i64, ptr %i.i, align 8, !tbaa !606, !noalias !7681
   store i64 1, ptr %3, align 8
-  %i.k = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %3, i64 32
   %i.l = load <2 x i64>, ptr %i.h, align 8, !tbaa !117, !noalias !110
-  store <2 x i64> %i.l, ptr %i.k, align 8, !tbaa !117
-  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 2 uses
+  store <2 x i64> %i.l, ptr %5, align 8, !tbaa !117
+  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 40
   store i64 %i.j, ptr %i.m, align 8, !tbaa !600
   %i.n = icmp samesign ult i64 %notmask.i.i.i.i.i, -2
   br i1 %i.n, label %bb.c, label %_ZN4absl12lts_2026052613flat_hash_setISt14_List_iteratorINS0_18container_internal4EnumEENS0_15linked_hash_setIS4_NS3_19StatefulTestingHashENS3_20StatefulTestingEqualENS3_5AllocIS4_EEE7WrappedIS7_EENSC_IS8_EESA_ECI2NS3_12raw_hash_setINS3_17FlatHashSetPolicyIS5_EEJSD_SE_SA_EEEEmRKSD_RKSE_RKSA_.exit
@@ -1244,11 +1247,11 @@ bb.d:                                             ; preds = %_ZN4absl12lts_20260
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashSetPolicyISt14_List_iteratorINS1_4EnumEEEEJNS0_15linked_hash_setIS5_NS1_19StatefulTestingHashENS1_20StatefulTestingEqualENS1_5AllocIS5_EEE7WrappedIS9_EENSE_ISA_EESC_EED2Ev.exit: ; preds = %.noexc13, %_ZN4absl12lts_2026052613flat_hash_setISt14_List_iteratorINS0_18container_internal4EnumEENS0_15linked_hash_setIS4_NS3_19StatefulTestingHashENS3_20StatefulTestingEqualENS3_5AllocIS4_EEE7WrappedIS7_EENSC_IS8_EESA_ECI2NS3_12raw_hash_setINS3_17FlatHashSetPolicyIS5_EEJSD_SE_SA_EEEEmRKSD_RKSE_RKSA_.exit
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %3, i64 24, i1 false)
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %5 = load <2 x i64>, ptr %i.k, align 8, !tbaa !117
-  store <2 x i64> %5, ptr %i.af, align 8, !tbaa !117
-  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %6 = load i64, ptr %i.m, align 8
-  store i64 %6, ptr %i.ag, align 8
+  %6 = load i64, ptr %5, align 8, !tbaa !473
+  store i64 %6, ptr %i.af, align 8, !tbaa !473
+  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %7 = load <2 x i64>, ptr %i.k, align 8
+  store <2 x i64> %7, ptr %i.ag, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #36
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #36
   %i.ah = load i64, ptr %i.i, align 8, !tbaa !606, !noalias !7682
@@ -1651,7 +1654,7 @@ bb.bd:                                            ; preds = %bb.bc, %.body
 define linkonce_odr dso_local noundef nonnull align 8 dereferenceable(80) ptr @_ZN4absl12lts_2026052615linked_hash_setINS0_18container_internal9EnumClassENS2_19StatefulTestingHashENS2_20StatefulTestingEqualENS2_5AllocIS3_EEEaSERKS8_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 8 dereferenceable(80) %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %class.anon.1075, align 8           ; 4 uses
-  %3 = alloca %"class.absl::lts_20260526::flat_hash_set.1052", align 8 ; 9 uses
+  %3 = alloca %"class.absl::lts_20260526::flat_hash_set.1052", align 8 ; 10 uses
   %4 = alloca %"class.std::__cxx11::list.1061", align 8 ; 7 uses
   %.not = icmp eq ptr %0, %1
   br i1 %.not, label %bb.g, label %bb.b
@@ -1673,10 +1676,11 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   %i.j = load i64, ptr %i.i, align 8, !tbaa !608, !noalias !7720
   store i64 1, ptr %3, align 8
-  %i.k = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %3, i64 32
   %i.l = load <2 x i64>, ptr %i.h, align 8, !tbaa !117, !noalias !110
-  store <2 x i64> %i.l, ptr %i.k, align 8, !tbaa !117
-  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 2 uses
+  store <2 x i64> %i.l, ptr %5, align 8, !tbaa !117
+  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 40
   store i64 %i.j, ptr %i.m, align 8, !tbaa !600
   %i.n = icmp samesign ult i64 %notmask.i.i.i.i.i, -2
   br i1 %i.n, label %bb.c, label %_ZN4absl12lts_2026052613flat_hash_setISt14_List_iteratorINS0_18container_internal9EnumClassEENS0_15linked_hash_setIS4_NS3_19StatefulTestingHashENS3_20StatefulTestingEqualENS3_5AllocIS4_EEE7WrappedIS7_EENSC_IS8_EESA_ECI2NS3_12raw_hash_setINS3_17FlatHashSetPolicyIS5_EEJSD_SE_SA_EEEEmRKSD_RKSE_RKSA_.exit
@@ -1726,11 +1730,11 @@ bb.d:                                             ; preds = %_ZN4absl12lts_20260
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashSetPolicyISt14_List_iteratorINS1_9EnumClassEEEEJNS0_15linked_hash_setIS5_NS1_19StatefulTestingHashENS1_20StatefulTestingEqualENS1_5AllocIS5_EEE7WrappedIS9_EENSE_ISA_EESC_EED2Ev.exit: ; preds = %.noexc13, %_ZN4absl12lts_2026052613flat_hash_setISt14_List_iteratorINS0_18container_internal9EnumClassEENS0_15linked_hash_setIS4_NS3_19StatefulTestingHashENS3_20StatefulTestingEqualENS3_5AllocIS4_EEE7WrappedIS7_EENSC_IS8_EESA_ECI2NS3_12raw_hash_setINS3_17FlatHashSetPolicyIS5_EEJSD_SE_SA_EEEEmRKSD_RKSE_RKSA_.exit
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %3, i64 24, i1 false)
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %5 = load <2 x i64>, ptr %i.k, align 8, !tbaa !117
-  store <2 x i64> %5, ptr %i.af, align 8, !tbaa !117
-  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %6 = load i64, ptr %i.m, align 8
-  store i64 %6, ptr %i.ag, align 8
+  %6 = load i64, ptr %5, align 8, !tbaa !473
+  store i64 %6, ptr %i.af, align 8, !tbaa !473
+  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %7 = load <2 x i64>, ptr %i.k, align 8
+  store <2 x i64> %7, ptr %i.ag, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #36
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #36
   %i.ah = load i64, ptr %i.i, align 8, !tbaa !608, !noalias !7721

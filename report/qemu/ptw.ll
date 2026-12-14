@@ -204,7 +204,7 @@ define internal fastcc noundef zeroext i1 @arm_cpu_get_phys_addr(ptr noundef %0,
 bb.a:
   %4 = alloca %struct.ARMGranuleProtectionConfig, align 8 ; 9 uses
   %5 = alloca %struct.S1Translate, align 8        ; 8 uses
-  %6 = alloca %struct.GetPhysAddrResult, align 8  ; 9 uses
+  %6 = alloca %struct.GetPhysAddrResult, align 8  ; 8 uses
   %7 = alloca %struct.ARMMMUFaultInfo, align 8    ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %5, i8 0, i64 56, i1 false)
@@ -270,14 +270,13 @@ bb.c:                                             ; preds = %bb.b
 
 get_phys_addr_gpc.exit.thread:                    ; preds = %bb.c, %bb.b
   %i.ai = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %8 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.aj = getelementptr inbounds nuw i8, ptr %6, i64 24
-  %9 = load i64, ptr %i.aj, align 8
-  %10 = load <2 x i64>, ptr %i.ai, align 8
-  store <2 x i64> %10, ptr %2, align 8
-  %11 = trunc i64 %9 to i32
-  %i.ak = or i32 %11, 32
-  store i32 %i.ak, ptr %8, align 8
+  %8 = load <2 x i64>, ptr %i.ai, align 8         ; 2 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store <2 x i64> %8, ptr %2, align 8
+  %bc = bitcast <2 x i64> %8 to <4 x i32>
+  %9 = extractelement <4 x i32> %bc, i64 2
+  %i.ak = or i32 %9, 32
+  store i32 %i.ak, ptr %i.aj, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %6, i64 33
   %i.am = load i8, ptr %i.al, align 1
   %i.an = getelementptr inbounds nuw i8, ptr %2, i64 16

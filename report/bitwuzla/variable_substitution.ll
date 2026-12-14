@@ -204,12 +204,12 @@ bb.u:                                             ; preds = %bb.k
   store ptr %i.e, ptr %4, align 8, !tbaa !180
   %i.cq = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.cr = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %5 = load <2 x ptr>, ptr %i.cr, align 8, !tbaa !177
-  store <2 x ptr> %5, ptr %i.cq, align 8, !tbaa !177
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 24
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %8 = load ptr, ptr %7, align 8, !tbaa !184
-  store ptr %8, ptr %6, align 8, !tbaa !184
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 24
+  %6 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %7 = load ptr, ptr %6, align 8, !tbaa !184
+  %8 = load <2 x ptr>, ptr %i.cr, align 8, !tbaa !177
+  store <2 x ptr> %8, ptr %i.cq, align 8, !tbaa !177
+  store ptr %7, ptr %5, align 8, !tbaa !184
   call void @_ZNSt5dequeISt17reference_wrapperIKN4bzla4NodeEESaIS4_EE13_M_insert_auxIPS3_EEvSt15_Deque_iteratorIS4_RS4_PS4_ET_SD_m(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 8 dead_on_return %4, ptr noundef %2, ptr noundef %3, i64 noundef %i.d)
   br label %bb.v
 
@@ -487,24 +487,24 @@ _ZSt22__uninitialized_move_aISt15_Deque_iteratorISt17reference_wrapperIKN4bzla4N
   call void @llvm.lifetime.start.p0(ptr nonnull %9), !noalias !752
   call void @llvm.lifetime.start.p0(ptr nonnull %10), !noalias !752
   call void @llvm.lifetime.start.p0(ptr nonnull %11), !noalias !752
-  store ptr %storemerge.i.i44, ptr %9, align 8, !tbaa !180, !noalias !753
   %13 = getelementptr inbounds nuw i8, ptr %9, i64 8
+  store ptr %storemerge.i.i44, ptr %9, align 8, !tbaa !180, !noalias !753
   store ptr %.sroa.6322.0, ptr %13, align 8, !tbaa !185, !noalias !753
   %i.dy = getelementptr inbounds nuw i8, ptr %9, i64 16
-  store ptr %.sroa.10324.0, ptr %i.dy, align 8, !tbaa !186, !noalias !753
   %14 = getelementptr inbounds nuw i8, ptr %9, i64 24
+  store ptr %.sroa.10324.0, ptr %i.dy, align 8, !tbaa !186, !noalias !753
   store ptr %.sroa.14326.0, ptr %14, align 8, !tbaa !184, !noalias !753
   %i.dz = load <2 x ptr>, ptr %1, align 8, !tbaa !177
   store <2 x ptr> %i.dz, ptr %10, align 16, !tbaa !177, !noalias !753
   %i.ea = getelementptr inbounds nuw i8, ptr %10, i64 16
   %i.eb = load <2 x ptr>, ptr %.sroa.6330.0..sroa_idx, align 8, !tbaa !754
   store <2 x ptr> %i.eb, ptr %i.ea, align 16, !tbaa !754, !noalias !753
-  store ptr %i.bg, ptr %11, align 8, !tbaa !180, !noalias !753
   %15 = getelementptr inbounds nuw i8, ptr %11, i64 8
+  store ptr %i.bg, ptr %11, align 8, !tbaa !180, !noalias !753
   store ptr %i.bf, ptr %15, align 8, !tbaa !185, !noalias !753
   %i.ec = getelementptr inbounds nuw i8, ptr %11, i64 16
-  store ptr %i.be, ptr %i.ec, align 8, !tbaa !186, !noalias !753
   %16 = getelementptr inbounds nuw i8, ptr %11, i64 24
+  store ptr %i.be, ptr %i.ec, align 8, !tbaa !186, !noalias !753
   store ptr %i.bd, ptr %16, align 8, !tbaa !184, !noalias !753
   invoke void @_ZSt15__copy_move_ditILb1ESt17reference_wrapperIKN4bzla4NodeEERS4_PS4_St15_Deque_iteratorIS4_S5_S6_EET3_S7_IT0_T1_T2_ESD_S9_(ptr dead_on_unwind nonnull writable sret(%"struct.std::_Deque_iterator") align 8 %12, ptr noundef nonnull align 8 dead_on_return %9, ptr noundef nonnull align 8 dead_on_return %10, ptr noundef nonnull align 8 dead_on_return %11)
           to label %bb.w unwind label %bb.ah, !noalias !752
@@ -907,19 +907,19 @@ _ZSt22__uninitialized_move_aISt15_Deque_iteratorISt17reference_wrapperIKN4bzla4N
   %i.nq = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.nr = load <2 x ptr>, ptr %.sroa.6238.0..sroa_idx, align 8, !tbaa !754
   store <2 x ptr> %i.nr, ptr %i.nq, align 16, !tbaa !754, !noalias !767
-  store ptr %storemerge.i.i.i80, ptr %6, align 8, !tbaa !180, !noalias !767
   %i.ns = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store ptr %storemerge.i.i.i80, ptr %6, align 8, !tbaa !180, !noalias !767
   store ptr %.sroa.6232.0, ptr %i.ns, align 8, !tbaa !185, !noalias !767
   %17 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store ptr %.sroa.10.0, ptr %17, align 8, !tbaa !186, !noalias !767
   %i.nt = getelementptr inbounds nuw i8, ptr %6, i64 24
+  store ptr %.sroa.10.0, ptr %17, align 8, !tbaa !186, !noalias !767
   store ptr %.sroa.14.0, ptr %i.nt, align 8, !tbaa !184, !noalias !767
-  store ptr %i.kv, ptr %7, align 8, !tbaa !180, !noalias !767
   %i.nu = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store ptr %i.kv, ptr %7, align 8, !tbaa !180, !noalias !767
   store ptr %i.kt, ptr %i.nu, align 8, !tbaa !185, !noalias !767
   %i.nv = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store ptr %i.ku, ptr %i.nv, align 8, !tbaa !186, !noalias !767
   %18 = getelementptr inbounds nuw i8, ptr %7, i64 24
+  store ptr %i.ku, ptr %i.nv, align 8, !tbaa !186, !noalias !767
   store ptr %i.ks, ptr %18, align 8, !tbaa !184, !noalias !767
   invoke void @_ZSt24__copy_move_backward_ditILb1ESt17reference_wrapperIKN4bzla4NodeEERS4_PS4_St15_Deque_iteratorIS4_S5_S6_EET3_S7_IT0_T1_T2_ESD_S9_(ptr dead_on_unwind nonnull writable sret(%"struct.std::_Deque_iterator") align 8 %8, ptr noundef nonnull align 8 dead_on_return %5, ptr noundef nonnull align 8 dead_on_return %6, ptr noundef nonnull align 8 dead_on_return %7)
           to label %bb.bm unwind label %bb.bs, !noalias !766
@@ -1322,12 +1322,12 @@ _ZSt14__copy_move_a1ILb1EPSt17reference_wrapperIKN4bzla4NodeEES4_EN9__gnu_cxx11_
   %.sink = phi ptr [ %.sroa.4.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EpLEl.exit.i40 ], [ %i.az, %._crit_edge ], [ %i.ds, %bb.ab ], [ %.sroa.447.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EpLEl.exit.i14 ]
   %.sroa.8.2.sink = phi ptr [ %.sroa.8.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EpLEl.exit.i40 ], [ %i.ay, %._crit_edge ], [ %i.du, %bb.ab ], [ %.sroa.848.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EpLEl.exit.i14 ]
   %.sroa.12.2.sink = phi ptr [ %.sroa.12.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EpLEl.exit.i40 ], [ %i.ax, %._crit_edge ], [ %i.dw, %bb.ab ], [ %.sroa.1250.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EpLEl.exit.i14 ]
-  store ptr %.sink86, ptr %0, align 8, !tbaa !180
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %.sink86, ptr %0, align 8, !tbaa !180
   store ptr %.sink, ptr %4, align 8, !tbaa !185
   %i.fb = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.8.2.sink, ptr %i.fb, align 8, !tbaa !186
   %5 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store ptr %.sroa.8.2.sink, ptr %i.fb, align 8, !tbaa !186
   store ptr %.sroa.12.2.sink, ptr %5, align 8, !tbaa !184
   ret void
 }
@@ -1730,12 +1730,12 @@ _ZSt23__copy_move_backward_a1ILb1EPSt17reference_wrapperIKN4bzla4NodeEES4_EN9__g
   %.sink = phi ptr [ %.sroa.4.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EmIEl.exit.i49 ], [ %i.bd, %._crit_edge ], [ %i.eg, %bb.ah ], [ %.sroa.456.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EmIEl.exit.i17 ]
   %.sroa.9.2.sink = phi ptr [ %.sroa.9.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EmIEl.exit.i49 ], [ %i.bc, %._crit_edge ], [ %i.ei, %bb.ah ], [ %.sroa.957.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EmIEl.exit.i17 ]
   %.sroa.12.2.sink = phi ptr [ %.sroa.12.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EmIEl.exit.i49 ], [ %i.bb, %._crit_edge ], [ %i.ek, %bb.ah ], [ %.sroa.1258.1, %_ZNSt15_Deque_iteratorISt17reference_wrapperIKN4bzla4NodeEERS4_PS4_EmIEl.exit.i17 ]
-  store ptr %.sink95, ptr %0, align 8, !tbaa !180
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %.sink95, ptr %0, align 8, !tbaa !180
   store ptr %.sink, ptr %4, align 8, !tbaa !185
   %i.fu = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.9.2.sink, ptr %i.fu, align 8, !tbaa !186
   %5 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store ptr %.sroa.9.2.sink, ptr %i.fu, align 8, !tbaa !186
   store ptr %.sroa.12.2.sink, ptr %5, align 8, !tbaa !184
   ret void
 }

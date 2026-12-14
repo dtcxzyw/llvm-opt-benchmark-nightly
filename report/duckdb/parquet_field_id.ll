@@ -202,7 +202,7 @@ bb.a:
   %5 = alloca %"class.std::allocator.4", align 1  ; 5 uses
   %i.b = alloca i64, align 8                      ; 6 uses
   %6 = alloca %"struct.std::pair.12", align 8     ; 14 uses
-  %7 = alloca %"struct.duckdb::FieldID", align 8  ; 8 uses
+  %7 = alloca %"struct.duckdb::FieldID", align 16 ; 8 uses
   %8 = alloca %"class.duckdb::vector", align 8    ; 14 uses
   %9 = alloca %"class.duckdb::vector.14", align 8 ; 13 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
@@ -217,7 +217,7 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 4 uses
   %i.i = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.j = getelementptr inbounds nuw i8, ptr %6, i64 32
-  %i.k = getelementptr inbounds nuw i8, ptr %6, i64 40 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %6, i64 40
   %i.l = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 6 uses
   %i.m = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 11 uses
@@ -237,10 +237,10 @@ bb.b:                                             ; preds = %.lr.ph, %bb.ah
   %i.s = add i64 %i.r, 1
   store i64 %i.s, ptr %1, align 8, !tbaa !87
   %i.t = trunc i64 %i.r to i32
-  store i8 1, ptr %7, align 8, !tbaa !73
+  store i8 1, ptr %7, align 16, !tbaa !73
   store i32 %i.t, ptr %i.f, align 4, !tbaa !76
   call void @llvm.experimental.noalias.scope.decl(metadata !187)
-  %i.u = call noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #17, !noalias !187 ; 8 uses
+  %i.u = call noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #17, !noalias !187 ; 7 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 32 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.v, i8 0, i64 16, i1 false), !noalias !187
   %i.w = getelementptr inbounds nuw i8, ptr %i.u, i64 48
@@ -261,7 +261,6 @@ bb.b:                                             ; preds = %.lr.ph, %bb.ah
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #18, !noalias !188
   store i64 %i.ac, ptr %i.b, align 8, !tbaa !87, !noalias !188
   %i.ad = icmp ugt i64 %i.ac, 15
-  %10 = ptrtoint ptr %i.u to i64
   br i1 %i.ad, label %.noexc.i.i.i, label %._crit_edge.i.i.i.i
 
 .noexc.i.i.i:                                     ; preds = %bb.b
@@ -297,9 +296,8 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %._cri
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 %i.ai
   store i8 0, ptr %i.ak, align 1, !tbaa !58
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #18, !noalias !188
-  %11 = load i64, ptr %7, align 8, !noalias !188
-  store i64 %11, ptr %i.j, align 8, !alias.scope !188
-  store i64 %10, ptr %i.k, align 8, !tbaa !61, !alias.scope !188
+  %10 = load <2 x i64>, ptr %7, align 16, !noalias !188
+  store <2 x i64> %10, ptr %i.j, align 8, !alias.scope !188
   store ptr null, ptr %i.g, align 8, !tbaa !61, !noalias !188
   %i.al = invoke { ptr, i8 } @_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N6duckdb7FieldIDEESaISA_ENSt8__detail10_Select1stENS8_29CaseInsensitiveStringEqualityENS8_33CaseInsensitiveStringHashFunctionENSC_18_Mod_range_hashingENSC_20_Default_ranged_hashENSC_20_Prime_rehash_policyENSC_17_Hashtable_traitsILb1ELb0ELb1EEEE10_M_emplaceIJS6_IS5_S9_EEEES6_INSC_14_Node_iteratorISA_Lb0ELb1EEEbESt17integral_constantIbLb1EEDpOT_(ptr noundef nonnull align 8 dereferenceable(56) %i.q, ptr noundef nonnull align 8 dereferenceable(48) %6)
           to label %_ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN6duckdb7FieldIDENS6_33CaseInsensitiveStringHashFunctionENS6_29CaseInsensitiveStringEqualityESaISt4pairIKS5_S7_EEE6insertISA_IS5_S7_EEENSt9enable_ifIXsr16is_constructibleISC_OT_EE5valueESA_INSt8__detail14_Node_iteratorISC_Lb0ELb1EEEbEE4typeESJ_.exit unwind label %bb.j
@@ -702,7 +700,7 @@ bb.a:
   %15 = alloca %"class.std::allocator.4", align 1 ; 5 uses
   %16 = alloca %"class.duckdb::optional_ptr", align 8 ; 9 uses
   %17 = alloca %"class.duckdb::optional_ptr", align 8 ; 8 uses
-  %18 = alloca %"struct.duckdb::FieldID", align 8 ; 8 uses
+  %18 = alloca %"struct.duckdb::FieldID", align 16 ; 8 uses
   %19 = alloca %"class.duckdb::Value", align 8    ; 8 uses
   %20 = alloca %"struct.duckdb::LogicalType", align 8 ; 7 uses
   %i.e = alloca i32, align 4                      ; 7 uses
@@ -782,7 +780,7 @@ bb.g:                                             ; preds = %bb.a
   %i.v = getelementptr inbounds nuw i8, ptr %24, i64 16 ; 4 uses
   %i.w = getelementptr inbounds nuw i8, ptr %24, i64 8
   %i.x = getelementptr inbounds nuw i8, ptr %24, i64 32
-  %i.y = getelementptr inbounds nuw i8, ptr %24, i64 40 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %24, i64 40
   %i.z = getelementptr inbounds nuw i8, ptr %28, i64 48 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %28, i64 8 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %28, i64 16 ; 3 uses
@@ -1175,10 +1173,10 @@ bb.ag:                                            ; preds = %bb.u
 
 .loopexit229:                                     ; preds = %bb.af, %.preheader, %bb.ag
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #18
-  store i8 0, ptr %18, align 8, !tbaa !73
+  store i8 0, ptr %18, align 16, !tbaa !73
   call void @llvm.experimental.noalias.scope.decl(metadata !209)
   %i.ed = invoke noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #17
-          to label %bb.ah unwind label %bb.as, !noalias !209 ; 12 uses
+          to label %bb.ah unwind label %bb.as, !noalias !209 ; 11 uses
 
 bb.ah:                                            ; preds = %.loopexit229
   %i.ee = getelementptr inbounds nuw i8, ptr %i.ed, i64 32 ; 2 uses
@@ -1341,7 +1339,7 @@ bb.ay:                                            ; preds = %.sink.split, %_ZNKS
 bb.az:                                            ; preds = %bb.an
   %i.ff = load i32, ptr %i.e, align 4, !tbaa !22
   %i.fg = invoke noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #17
-          to label %bb.ba unwind label %bb.bd, !noalias !212 ; 8 uses
+          to label %bb.ba unwind label %bb.bd, !noalias !212 ; 7 uses
 
 bb.ba:                                            ; preds = %bb.az
   %.sroa.0171.4.insert.ext = zext i32 %i.ff to i64
@@ -1358,7 +1356,7 @@ bb.ba:                                            ; preds = %bb.az
   store float 1.000000e+00, ptr %i.fh, align 16, !tbaa !59, !noalias !212
   %i.fl = getelementptr inbounds nuw i8, ptr %i.fg, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.fl, i8 0, i64 16, i1 false), !tbaa !58, !noalias !212
-  store i64 %.sroa.0171.4.insert.insert, ptr %18, align 8
+  store i64 %.sroa.0171.4.insert.insert, ptr %18, align 16
   store ptr %i.fg, ptr %i.u, align 8, !tbaa !61
   %i.fm = load ptr, ptr %i.eh, align 16, !tbaa !77
   invoke void @_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN6duckdb7FieldIDEELb1EEEEE19_M_deallocate_nodesEPSD_(ptr noundef nonnull align 8 dereferenceable(56) %i.ed, ptr noundef %i.fm)
@@ -1409,8 +1407,6 @@ bb.bf:                                            ; preds = %bb.be, %bb.aw, %bb.
   br label %bb.cw
 
 bb.bg:                                            ; preds = %_ZN6duckdb7FieldIDD2Ev.exit, %bb.ah
-  %.in = phi ptr [ %i.fg, %_ZN6duckdb7FieldIDD2Ev.exit ], [ %i.ed, %bb.ah ]
-  %29 = ptrtoint ptr %.in to i64
   %i.fv = invoke noundef ptr @_ZNK6duckdb10unique_ptrISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_7FieldIDENS_33CaseInsensitiveStringHashFunctionENS_29CaseInsensitiveStringEqualityESaISt4pairIKS7_S8_EEESt14default_deleteISF_ELb1EEptEv(ptr noundef nonnull align 8 dereferenceable(8) %1)
           to label %bb.bh unwind label %bb.bw
 
@@ -1458,9 +1454,8 @@ bb.bk:                                            ; preds = %bb.bj, %bb.bi, %._c
   %i.gf = getelementptr inbounds nuw i8, ptr %i.ge, i64 %i.gd
   store i8 0, ptr %i.gf, align 1, !tbaa !58
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #18, !noalias !213
-  %30 = load i64, ptr %18, align 8, !noalias !213
-  store i64 %30, ptr %i.x, align 8, !alias.scope !213
-  store i64 %29, ptr %i.y, align 8, !tbaa !61, !alias.scope !213
+  %29 = load <2 x i64>, ptr %18, align 16, !noalias !213
+  store <2 x i64> %29, ptr %i.x, align 8, !alias.scope !213
   store ptr null, ptr %i.u, align 8, !tbaa !61, !noalias !213
   %i.gg = invoke { ptr, i8 } @_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N6duckdb7FieldIDEESaISA_ENSt8__detail10_Select1stENS8_29CaseInsensitiveStringEqualityENS8_33CaseInsensitiveStringHashFunctionENSC_18_Mod_range_hashingENSC_20_Default_ranged_hashENSC_20_Prime_rehash_policyENSC_17_Hashtable_traitsILb1ELb0ELb1EEEE10_M_emplaceIJS6_IS5_S9_EEEES6_INSC_14_Node_iteratorISA_Lb0ELb1EEEbESt17integral_constantIbLb1EEDpOT_(ptr noundef nonnull align 8 dereferenceable(56) %i.fv, ptr noundef nonnull align 8 dereferenceable(48) %24)
           to label %_ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN6duckdb7FieldIDENS6_33CaseInsensitiveStringHashFunctionENS6_29CaseInsensitiveStringEqualityESaISt4pairIKS5_S7_EEE6insertISA_IS5_S7_EEENSt9enable_ifIXsr16is_constructibleISC_OT_EE5valueESA_INSt8__detail14_Node_iteratorISC_Lb0ELb1EEEbEE4typeESJ_.exit unwind label %bb.bu

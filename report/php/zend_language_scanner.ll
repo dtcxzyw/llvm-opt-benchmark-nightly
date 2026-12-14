@@ -204,11 +204,11 @@ bb.a:
   %i.c = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 24), align 8, !tbaa !52
   store <2 x ptr> %i.c, ptr %i.b, align 8, !tbaa !52
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %3 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !52
-  store <2 x ptr> %3, ptr %i.d, align 8, !tbaa !52
-  %4 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 56), align 8, !tbaa !53
+  %3 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 56), align 8, !tbaa !53
+  %4 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !52
+  store <2 x ptr> %4, ptr %i.d, align 8, !tbaa !52
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store ptr %4, ptr %i.e, align 8, !tbaa !54
+  store ptr %3, ptr %i.e, align 8, !tbaa !54
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 56
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, ptr noundef nonnull align 8 dereferenceable(24) getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), i64 24, i1 false), !tbaa.struct !56
   tail call void @zend_stack_init(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), i32 noundef 4) #16
@@ -425,11 +425,11 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.j = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 24), align 8, !tbaa !52
   store <2 x ptr> %i.j, ptr %i.i, align 8, !tbaa !52
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 24
-  %5 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !52
-  store <2 x ptr> %5, ptr %i.k, align 8, !tbaa !52
-  %6 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 56), align 8, !tbaa !53
+  %5 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 56), align 8, !tbaa !53
+  %6 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !52
+  store <2 x ptr> %6, ptr %i.k, align 8, !tbaa !52
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 40
-  store ptr %6, ptr %i.l, align 8, !tbaa !54
+  store ptr %5, ptr %i.l, align 8, !tbaa !54
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 56
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.m, ptr noundef nonnull align 8 dereferenceable(24) getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), i64 24, i1 false), !tbaa.struct !56
   tail call void @zend_stack_init(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), i32 noundef 4) #16
@@ -832,11 +832,11 @@ zend_string_alloc.exit:                           ; preds = %bb.b, %bb.c
   %i.l = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 24), align 8, !tbaa !52
   store <2 x ptr> %i.l, ptr %i.k, align 8, !tbaa !52
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 24
-  %5 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !52
-  store <2 x ptr> %5, ptr %i.m, align 8, !tbaa !52
-  %6 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 56), align 8, !tbaa !53
+  %5 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 56), align 8, !tbaa !53
+  %6 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !52
+  store <2 x ptr> %6, ptr %i.m, align 8, !tbaa !52
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store ptr %6, ptr %i.n, align 8, !tbaa !54
+  store ptr %5, ptr %i.n, align 8, !tbaa !54
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 56
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, ptr noundef nonnull align 8 dereferenceable(24) getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), i64 24, i1 false), !tbaa.struct !56
   tail call void @zend_stack_init(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), i32 noundef 4) #16
@@ -970,11 +970,11 @@ bb.a:
   %i.c = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 24), align 8, !tbaa !52
   store <2 x ptr> %i.c, ptr %i.b, align 8, !tbaa !52
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %4 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !52
-  store <2 x ptr> %4, ptr %i.d, align 8, !tbaa !52
-  %5 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 56), align 8, !tbaa !53
+  %4 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 56), align 8, !tbaa !53
+  %5 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !52
+  store <2 x ptr> %5, ptr %i.d, align 8, !tbaa !52
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store ptr %5, ptr %i.e, align 8, !tbaa !54
+  store ptr %4, ptr %i.e, align 8, !tbaa !54
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 56
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, ptr noundef nonnull align 8 dereferenceable(24) getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), i64 24, i1 false), !tbaa.struct !56
   call void @zend_stack_init(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), i32 noundef 4) #16
@@ -1098,11 +1098,11 @@ bb.b:                                             ; preds = %zend_string_alloc.e
   %i.r = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 24), align 8, !tbaa !52
   store <2 x ptr> %i.r, ptr %i.q, align 8, !tbaa !52
   %i.s = getelementptr inbounds nuw i8, ptr %3, i64 24
-  %5 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !52
-  store <2 x ptr> %5, ptr %i.s, align 8, !tbaa !52
-  %6 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 56), align 8, !tbaa !53
+  %5 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 56), align 8, !tbaa !53
+  %6 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !52
+  store <2 x ptr> %6, ptr %i.s, align 8, !tbaa !52
   %i.t = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store ptr %6, ptr %i.t, align 8, !tbaa !54
+  store ptr %5, ptr %i.t, align 8, !tbaa !54
   %i.u = getelementptr inbounds nuw i8, ptr %3, i64 56
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.u, ptr noundef nonnull align 8 dereferenceable(24) getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), i64 24, i1 false), !tbaa.struct !56
   tail call void @zend_stack_init(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), i32 noundef 4) #16

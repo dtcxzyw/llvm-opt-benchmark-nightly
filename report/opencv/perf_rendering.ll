@@ -204,7 +204,7 @@ bb.a:
   %2 = alloca %"class.testing::internal::ParamGenerator.57", align 8 ; 11 uses
   %3 = alloca %"class.testing::internal::ParamGenerator.59", align 8 ; 11 uses
   %4 = alloca %"class.testing::internal::ParamGenerator.61", align 8 ; 11 uses
-  %5 = alloca %"class.testing::internal::CartesianProductHolder4", align 16 ; 21 uses
+  %5 = alloca %"class.testing::internal::CartesianProductHolder4", align 16 ; 20 uses
   %6 = alloca %"class.testing::internal::ParamGenerator.57", align 8 ; 8 uses
   %7 = alloca %"class.testing::internal::ParamGenerator.59", align 8 ; 8 uses
   %8 = alloca %"class.testing::internal::ParamGenerator.61", align 8 ; 8 uses
@@ -315,9 +315,7 @@ bb.c:                                             ; preds = %.noexc11
   %i.x = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 8 uses
   store ptr %i.x, ptr %i.x, align 8, !tbaa !61, !alias.scope !334
   call void @llvm.experimental.noalias.scope.decl(metadata !339)
-  store i64 8246337209400, ptr %5, align 16, !alias.scope !339
-  %9 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i64 4398046511872, ptr %9, align 8, !alias.scope !339
+  store <2 x i64> <i64 8246337209400, i64 4398046511872>, ptr %5, align 16, !alias.scope !339
   %i.y = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   store i64 2748779069920, ptr %i.y, align 16, !alias.scope !339
   %i.z = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 3 uses

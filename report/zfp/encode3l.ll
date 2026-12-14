@@ -205,36 +205,36 @@ pad_block_int64.exit60.us.3.i:                    ; preds = %bb.t, %pad_block_in
   ]
 
 .split.us.thread151.i:                            ; preds = %.preheader67.i
-  %i.dk = load <2 x i64>, ptr %i.a, align 256, !tbaa !10
-  store <2 x i64> %i.dk, ptr %scevgep125.i, align 128, !tbaa !10
+  %i.dk = load <2 x i64>, ptr %i.a, align 256
+  store <2 x i64> %i.dk, ptr %scevgep125.i, align 128
   %i.dl = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %8 = getelementptr inbounds nuw i8, ptr %i.a, i64 400
-  %9 = load <2 x i64>, ptr %i.dl, align 16, !tbaa !10
-  store <2 x i64> %9, ptr %8, align 16, !tbaa !10
+  %8 = load <2 x i64>, ptr %i.dl, align 16
+  %9 = getelementptr inbounds nuw i8, ptr %i.a, i64 400
+  store <2 x i64> %8, ptr %9, align 16
   %i.dm = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  %10 = getelementptr inbounds nuw i8, ptr %i.a, i64 416
-  %11 = load <2 x i64>, ptr %i.dm, align 32, !tbaa !10
-  store <2 x i64> %11, ptr %10, align 32, !tbaa !10
+  %10 = load <2 x i64>, ptr %i.dm, align 32
+  %11 = getelementptr inbounds nuw i8, ptr %i.a, i64 416
+  store <2 x i64> %10, ptr %11, align 32
   %i.dn = getelementptr inbounds nuw i8, ptr %i.a, i64 48
-  %12 = getelementptr inbounds nuw i8, ptr %i.a, i64 432
-  %13 = load <2 x i64>, ptr %i.dn, align 16, !tbaa !10
-  store <2 x i64> %13, ptr %12, align 16, !tbaa !10
+  %12 = load <2 x i64>, ptr %i.dn, align 16
+  %13 = getelementptr inbounds nuw i8, ptr %i.a, i64 432
+  store <2 x i64> %12, ptr %13, align 16
   %i.do = getelementptr inbounds nuw i8, ptr %i.a, i64 64
-  %14 = getelementptr inbounds nuw i8, ptr %i.a, i64 448
-  %15 = load <2 x i64>, ptr %i.do, align 64, !tbaa !10
-  store <2 x i64> %15, ptr %14, align 64, !tbaa !10
+  %14 = load <2 x i64>, ptr %i.do, align 64
+  %15 = getelementptr inbounds nuw i8, ptr %i.a, i64 448
+  store <2 x i64> %14, ptr %15, align 64
   %i.dp = getelementptr inbounds nuw i8, ptr %i.a, i64 80
-  %16 = getelementptr inbounds nuw i8, ptr %i.a, i64 464
-  %17 = load <2 x i64>, ptr %i.dp, align 16, !tbaa !10
-  store <2 x i64> %17, ptr %16, align 16, !tbaa !10
+  %16 = load <2 x i64>, ptr %i.dp, align 16
+  %17 = getelementptr inbounds nuw i8, ptr %i.a, i64 464
+  store <2 x i64> %16, ptr %17, align 16
   %i.dq = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  %18 = getelementptr inbounds nuw i8, ptr %i.a, i64 480
-  %19 = load <2 x i64>, ptr %i.dq, align 32, !tbaa !10
-  store <2 x i64> %19, ptr %18, align 32, !tbaa !10
+  %18 = load <2 x i64>, ptr %i.dq, align 32
+  %19 = getelementptr inbounds nuw i8, ptr %i.a, i64 480
+  store <2 x i64> %18, ptr %19, align 32
   %i.dr = getelementptr inbounds nuw i8, ptr %i.a, i64 112
-  %20 = getelementptr inbounds nuw i8, ptr %i.a, i64 496
-  %21 = load <2 x i64>, ptr %i.dr, align 16, !tbaa !10
-  store <2 x i64> %21, ptr %20, align 16, !tbaa !10
+  %20 = load <2 x i64>, ptr %i.dr, align 16
+  %21 = getelementptr inbounds nuw i8, ptr %i.a, i64 496
+  store <2 x i64> %20, ptr %21, align 16
   br label %gather_partial_int64_3.exit
 
 .split.us.thread150.i:                            ; preds = %.preheader67.i

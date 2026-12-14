@@ -205,8 +205,8 @@ bb.a:
   call void @_ZN5Eigen8internal17product_evaluatorINS_7ProductINS_9TransposeINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEES5_Li0EEELi8ENS_10DenseShapeES8_ddEC2ERKS7_(ptr noundef nonnull align 8 dereferenceable(64) %i.a, ptr noundef nonnull align 8 dereferenceable(145) %0)
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.d = load <2 x i64>, ptr %i.c, align 8, !tbaa !92
-  store <2 x i64> %i.d, ptr %i.b, align 8, !tbaa !92
+  %i.d = load <2 x i64>, ptr %i.c, align 8
+  store <2 x i64> %i.d, ptr %i.b, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 72
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 48
   invoke void @_ZN5Eigen8internal15unary_evaluatorINS_5BlockIKNS_13CwiseBinaryOpINS0_20scalar_difference_opIddEEKNS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEKNS_7ProductIS7_S7_Li0EEEEELin1ELi1ELb1EEENS0_10IndexBasedEdEC2ERKSE_(ptr noundef nonnull align 8 dereferenceable(112) %i.e, ptr noundef nonnull align 8 dereferenceable(89) %i.f)
@@ -609,8 +609,8 @@ bb.a:
   call void @_ZN5Eigen8internal17product_evaluatorINS_7ProductINS_9TransposeINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEES5_Li0EEELi8ENS_10DenseShapeES8_ddEC2ERKS7_(ptr noundef nonnull align 8 dereferenceable(88) %i.a, ptr noundef nonnull align 8 dereferenceable(145) %0)
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.d = load <2 x i64>, ptr %i.c, align 8, !tbaa !92
-  store <2 x i64> %i.d, ptr %i.b, align 8, !tbaa !92
+  %i.d = load <2 x i64>, ptr %i.c, align 8
+  store <2 x i64> %i.d, ptr %i.b, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 80
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.g = load i64, ptr %i.f, align 8, !tbaa !92   ; 2 uses

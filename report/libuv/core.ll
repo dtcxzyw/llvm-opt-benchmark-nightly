@@ -202,37 +202,37 @@ bb.c:                                             ; preds = %bb.a
   %i.e = load <2 x i64>, ptr %1, align 16
   store <2 x i64> %i.e, ptr %0, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %3 = load <2 x i64>, ptr %i.f, align 16
-  store <2 x i64> %3, ptr %2, align 8
+  %2 = load <2 x i64>, ptr %i.f, align 16
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store <2 x i64> %2, ptr %3, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %5 = load <2 x i64>, ptr %i.g, align 16
-  store <2 x i64> %5, ptr %4, align 8
+  %4 = load <2 x i64>, ptr %i.g, align 16
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store <2 x i64> %4, ptr %5, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %7 = load <2 x i64>, ptr %i.h, align 16
-  store <2 x i64> %7, ptr %6, align 8
+  %6 = load <2 x i64>, ptr %i.h, align 16
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 48
+  store <2 x i64> %6, ptr %7, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 64
-  %9 = load <2 x i64>, ptr %i.i, align 16
-  store <2 x i64> %9, ptr %8, align 8
+  %8 = load <2 x i64>, ptr %i.i, align 16
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 64
+  store <2 x i64> %8, ptr %9, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 80
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %11 = load <2 x i64>, ptr %i.j, align 16
-  store <2 x i64> %11, ptr %10, align 8
+  %10 = load <2 x i64>, ptr %i.j, align 16
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 80
+  store <2 x i64> %10, ptr %11, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 96
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 96
-  %13 = load <2 x i64>, ptr %i.k, align 16
-  store <2 x i64> %13, ptr %12, align 8
+  %12 = load <2 x i64>, ptr %i.k, align 16
+  %13 = getelementptr inbounds nuw i8, ptr %0, i64 96
+  store <2 x i64> %12, ptr %13, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 112
-  %14 = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %15 = load <2 x i64>, ptr %i.l, align 16
-  store <2 x i64> %15, ptr %14, align 8
+  %14 = load <2 x i64>, ptr %i.l, align 16
+  %15 = getelementptr inbounds nuw i8, ptr %0, i64 112
+  store <2 x i64> %14, ptr %15, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 128
-  %16 = getelementptr inbounds nuw i8, ptr %0, i64 128
-  %17 = load <2 x i64>, ptr %i.m, align 16
-  store <2 x i64> %17, ptr %16, align 8
+  %16 = load <2 x i64>, ptr %i.m, align 16
+  %17 = getelementptr inbounds nuw i8, ptr %0, i64 128
+  store <2 x i64> %16, ptr %17, align 8
   br label %uv__getrusage.exit
 
 uv__getrusage.exit:                               ; preds = %bb.b, %bb.c
@@ -260,37 +260,37 @@ bb.c:                                             ; preds = %bb.a
   %i.e = load <2 x i64>, ptr %1, align 16
   store <2 x i64> %i.e, ptr %0, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %3 = load <2 x i64>, ptr %i.f, align 16
-  store <2 x i64> %3, ptr %2, align 8
+  %2 = load <2 x i64>, ptr %i.f, align 16
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store <2 x i64> %2, ptr %3, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %5 = load <2 x i64>, ptr %i.g, align 16
-  store <2 x i64> %5, ptr %4, align 8
+  %4 = load <2 x i64>, ptr %i.g, align 16
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store <2 x i64> %4, ptr %5, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %7 = load <2 x i64>, ptr %i.h, align 16
-  store <2 x i64> %7, ptr %6, align 8
+  %6 = load <2 x i64>, ptr %i.h, align 16
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 48
+  store <2 x i64> %6, ptr %7, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 64
-  %9 = load <2 x i64>, ptr %i.i, align 16
-  store <2 x i64> %9, ptr %8, align 8
+  %8 = load <2 x i64>, ptr %i.i, align 16
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 64
+  store <2 x i64> %8, ptr %9, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 80
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %11 = load <2 x i64>, ptr %i.j, align 16
-  store <2 x i64> %11, ptr %10, align 8
+  %10 = load <2 x i64>, ptr %i.j, align 16
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 80
+  store <2 x i64> %10, ptr %11, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 96
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 96
-  %13 = load <2 x i64>, ptr %i.k, align 16
-  store <2 x i64> %13, ptr %12, align 8
+  %12 = load <2 x i64>, ptr %i.k, align 16
+  %13 = getelementptr inbounds nuw i8, ptr %0, i64 96
+  store <2 x i64> %12, ptr %13, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 112
-  %14 = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %15 = load <2 x i64>, ptr %i.l, align 16
-  store <2 x i64> %15, ptr %14, align 8
+  %14 = load <2 x i64>, ptr %i.l, align 16
+  %15 = getelementptr inbounds nuw i8, ptr %0, i64 112
+  store <2 x i64> %14, ptr %15, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 128
-  %16 = getelementptr inbounds nuw i8, ptr %0, i64 128
-  %17 = load <2 x i64>, ptr %i.m, align 16
-  store <2 x i64> %17, ptr %16, align 8
+  %16 = load <2 x i64>, ptr %i.m, align 16
+  %17 = getelementptr inbounds nuw i8, ptr %0, i64 128
+  store <2 x i64> %16, ptr %17, align 8
   br label %uv__getrusage.exit
 
 uv__getrusage.exit:                               ; preds = %bb.b, %bb.c

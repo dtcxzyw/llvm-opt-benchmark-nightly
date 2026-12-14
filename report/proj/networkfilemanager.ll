@@ -202,11 +202,11 @@ bb.af:                                            ; preds = %bb.ae
 
 _ZL16nfm_getDBcontextP6pj_ctx.exit:               ; preds = %bb.aa
   %i.dt = load ptr, ptr %5, align 8, !tbaa !299, !noalias !296 ; 3 uses
+  %20 = getelementptr inbounds nuw i8, ptr %10, i64 8
+  %i.du = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %21 = load ptr, ptr %i.du, align 8, !tbaa !114, !noalias !296 ; 9 uses
   store ptr %i.dt, ptr %10, align 8, !tbaa !299, !alias.scope !296
-  %i.du = getelementptr inbounds nuw i8, ptr %10, i64 8
-  %20 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %21 = load ptr, ptr %20, align 8, !tbaa !114, !noalias !296 ; 9 uses
-  store ptr %21, ptr %i.du, align 8, !tbaa !114, !alias.scope !296
+  store ptr %21, ptr %20, align 8, !tbaa !114, !alias.scope !296
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #29, !noalias !296
   %.not361 = icmp eq ptr %i.dt, null
   br i1 %.not361, label %bb.ao, label %bb.ag

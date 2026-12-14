@@ -205,19 +205,18 @@ declare void @_ZN6duckdb20ColumnDataCollectionC1ERNS_9AllocatorENS_6vectorINS_11
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr { ptr, i8 } @_ZNSt8_Rb_treeImSt4pairIKmN6duckdb10unique_ptrINS2_20ColumnDataCollectionESt14default_deleteIS4_ELb1EEEESt10_Select1stIS8_ESt4lessImESaIS8_EE17_M_emplace_uniqueIJS0_ImS7_EEEES0_ISt17_Rb_tree_iteratorIS8_EbEDpOT_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(16) %1) local_unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 !guid !6375 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #48 ; 5 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #48 ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  %2 = load i64, ptr %1, align 8, !tbaa !853      ; 4 uses
-  store i64 %2, ptr %i.b, align 8, !tbaa !879
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 40
-  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %4 = load i64, ptr %i.c, align 8, !tbaa !834    ; 3 uses
-  store i64 %4, ptr %3, align 8, !tbaa !834
+  %2 = load <2 x i64>, ptr %1, align 8            ; 3 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store <2 x i64> %2, ptr %i.b, align 8
   store ptr null, ptr %i.c, align 8, !tbaa !834
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %.02022.i = load ptr, ptr %i.d, align 8, !tbaa !832 ; 2 uses
   %.not23.i = icmp eq ptr %.02022.i, null
+  %3 = extractelement <2 x i64> %2, i64 0         ; 3 uses
+  %4 = extractelement <2 x i64> %2, i64 1         ; 2 uses
   %i.f = inttoptr i64 %4 to ptr                   ; 2 uses
   br i1 %.not23.i, label %._crit_edge.thread.i, label %.lr.ph.i
 
@@ -225,7 +224,7 @@ bb.a:
   %.02024.i = phi ptr [ %.020.i, %.lr.ph.i ], [ %.02022.i, %bb.a ] ; 5 uses
   %i.g = getelementptr inbounds nuw i8, ptr %.02024.i, i64 32
   %i.h = load i64, ptr %i.g, align 8, !tbaa !853  ; 2 uses
-  %i.i = icmp ult i64 %2, %i.h                    ; 2 uses
+  %i.i = icmp ult i64 %3, %i.h                    ; 2 uses
   %.in.v.i = select i1 %i.i, i64 16, i64 24
   %.in.i = getelementptr inbounds nuw i8, ptr %.02024.i, i64 %.in.v.i
   %.020.i = load ptr, ptr %.in.i, align 8, !tbaa !832 ; 2 uses
@@ -252,7 +251,7 @@ bb.c:                                             ; preds = %bb.b, %._crit_edge.
   %i.n = phi i64 [ %.pre, %bb.b ], [ %i.h, %._crit_edge.i ]
   %.019.lcssa28.i = phi ptr [ %.019.lcssa29.i, %bb.b ], [ %.02024.i, %._crit_edge.i ]
   %.sroa.05.0.i = phi ptr [ %i.m, %bb.b ], [ %.02024.i, %._crit_edge.i ]
-  %i.o = icmp ult i64 %i.n, %2
+  %i.o = icmp ult i64 %i.n, %3
   br i1 %i.o, label %select.unfold, label %bb.e
 
 select.unfold:                                    ; preds = %bb.c, %._crit_edge.thread.i
@@ -263,7 +262,7 @@ select.unfold:                                    ; preds = %bb.c, %._crit_edge.
 bb.d:                                             ; preds = %select.unfold
   %i.q = getelementptr inbounds nuw i8, ptr %.sroa.4.0.i.ph, i64 32
   %i.r = load i64, ptr %i.q, align 8, !tbaa !853
-  %i.s = icmp ult i64 %2, %i.r
+  %i.s = icmp ult i64 %3, %i.r
   br label %.thread18
 
 .thread18:                                        ; preds = %select.unfold, %bb.d

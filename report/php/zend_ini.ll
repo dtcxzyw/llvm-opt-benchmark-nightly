@@ -202,12 +202,12 @@ bb.b:                                             ; preds = %.lr.ph, %bb.q
   %i.m = getelementptr inbounds nuw i8, ptr %.05772, i64 8
   %i.n = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 3 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
-  %4 = load <2 x ptr>, ptr %i.m, align 8, !tbaa !50
-  store <2 x ptr> %4, ptr %i.n, align 8, !tbaa !50
-  %5 = getelementptr inbounds nuw i8, ptr %.05772, i64 24
+  %4 = getelementptr inbounds nuw i8, ptr %.05772, i64 24
+  %5 = load <2 x ptr>, ptr %i.m, align 8, !tbaa !50
+  store <2 x ptr> %5, ptr %i.n, align 8, !tbaa !50
   %i.p = getelementptr inbounds nuw i8, ptr %i.e, i64 24 ; 3 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.e, i64 32 ; 2 uses
-  %i.r = load <2 x ptr>, ptr %5, align 8, !tbaa !50
+  %i.r = load <2 x ptr>, ptr %4, align 8, !tbaa !50
   store <2 x ptr> %i.r, ptr %i.p, align 8, !tbaa !50
   %i.s = getelementptr inbounds nuw i8, ptr %i.e, i64 40 ; 5 uses
   %i.t = getelementptr inbounds nuw i8, ptr %.05772, i64 48

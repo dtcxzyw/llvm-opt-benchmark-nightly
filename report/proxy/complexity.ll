@@ -204,9 +204,9 @@ bb.ah:                                            ; preds = %bb.ag
 _ZN9benchmark13BenchmarkNameaSERKS0_.exit:        ; preds = %.noexc101
   %i.hh = load ptr, ptr %1, align 8, !tbaa !23    ; 3 uses
   %i.hi = getelementptr inbounds nuw i8, ptr %i.hh, i64 256
-  %11 = getelementptr inbounds nuw i8, ptr %9, i64 256
-  %12 = load <2 x i64>, ptr %i.hi, align 8, !tbaa !50
-  store <2 x i64> %12, ptr %11, align 8, !tbaa !50
+  %11 = load <2 x i64>, ptr %i.hi, align 8
+  %12 = getelementptr inbounds nuw i8, ptr %9, i64 256
+  store <2 x i64> %11, ptr %12, align 8
   %i.hj = getelementptr inbounds nuw i8, ptr %9, i64 272
   store i32 1, ptr %i.hj, align 8, !tbaa !57
   %i.hk = getelementptr inbounds nuw i8, ptr %i.hh, i64 416
@@ -297,9 +297,9 @@ bb.ai:                                            ; preds = %_ZNSt7__cxx1112basi
 _ZN9benchmark13BenchmarkNameaSERKS0_.exit113:     ; preds = %.noexc111
   %i.ip = load ptr, ptr %1, align 8, !tbaa !23
   %i.iq = getelementptr inbounds nuw i8, ptr %i.ip, i64 256
-  %13 = getelementptr inbounds nuw i8, ptr %10, i64 256
-  %14 = load <2 x i64>, ptr %i.iq, align 8, !tbaa !50
-  store <2 x i64> %14, ptr %13, align 8, !tbaa !50
+  %13 = load <2 x i64>, ptr %i.iq, align 8
+  %14 = getelementptr inbounds nuw i8, ptr %10, i64 256
+  store <2 x i64> %13, ptr %14, align 8
   %i.ir = getelementptr inbounds nuw i8, ptr %10, i64 272
   store i32 1, ptr %i.ir, align 8, !tbaa !57
   %i.is = getelementptr inbounds nuw i8, ptr %10, i64 280 ; 2 uses

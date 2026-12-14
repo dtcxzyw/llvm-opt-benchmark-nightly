@@ -204,9 +204,9 @@ bb.cn:                                            ; preds = %bb.cm, %bb.cf
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #26
   %i.qe = getelementptr inbounds nuw i8, ptr %4, i64 856 ; 2 uses
   %i.qf = load ptr, ptr %i.qe, align 8, !tbaa !511
-  %27 = load <2 x ptr>, ptr %i.qd, align 8, !tbaa !512
   %i.qg = getelementptr inbounds nuw i8, ptr %0, i64 200
   %i.qh = load ptr, ptr %i.qg, align 8, !tbaa !511
+  %27 = load <2 x ptr>, ptr %i.qd, align 8, !tbaa !512
   store ptr %i.qh, ptr %i.qe, align 8, !tbaa !511
   %i.qi = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.qj = load <2 x ptr>, ptr %i.ch, align 8, !tbaa !512

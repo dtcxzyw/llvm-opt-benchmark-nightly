@@ -204,9 +204,9 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.ex
   %i.gv = getelementptr inbounds nuw i8, ptr %24, i64 8 ; 10 uses
   %i.gw = getelementptr inbounds nuw i8, ptr %24, i64 16 ; 8 uses
   %i.gx = load ptr, ptr %25, align 8, !tbaa !64   ; 6 uses
-  store ptr %i.gx, ptr %24, align 8, !tbaa !64
   %76 = getelementptr inbounds nuw i8, ptr %25, i64 8
   %77 = load ptr, ptr %76, align 8, !tbaa !65     ; 3 uses
+  store ptr %i.gx, ptr %24, align 8, !tbaa !64
   store ptr %77, ptr %i.gv, align 8, !tbaa !65
   %i.gy = getelementptr inbounds nuw i8, ptr %25, i64 16
   %i.gz = load ptr, ptr %i.gy, align 8, !tbaa !66 ; 2 uses
@@ -240,9 +240,9 @@ bb.ak:                                            ; preds = %_ZNSt7__cxx1112basi
 
 bb.al:                                            ; preds = %bb.ak
   %i.hh = load ptr, ptr %27, align 8, !tbaa !64   ; 6 uses
-  store ptr %i.hh, ptr %24, align 8, !tbaa !64
   %78 = getelementptr inbounds nuw i8, ptr %27, i64 8
   %79 = load ptr, ptr %78, align 8, !tbaa !65     ; 3 uses
+  store ptr %i.hh, ptr %24, align 8, !tbaa !64
   store ptr %79, ptr %i.gv, align 8, !tbaa !65
   %i.hi = getelementptr inbounds nuw i8, ptr %27, i64 16
   %i.hj = load ptr, ptr %i.hi, align 8, !tbaa !66 ; 2 uses
@@ -302,9 +302,9 @@ bb.am:                                            ; preds = %_ZNSt7__cxx1112basi
 
 bb.an:                                            ; preds = %bb.am
   %i.ia = load ptr, ptr %29, align 8, !tbaa !64   ; 6 uses
-  store ptr %i.ia, ptr %24, align 8, !tbaa !64
   %80 = getelementptr inbounds nuw i8, ptr %29, i64 8
   %81 = load ptr, ptr %80, align 8, !tbaa !65     ; 3 uses
+  store ptr %i.ia, ptr %24, align 8, !tbaa !64
   store ptr %81, ptr %i.gv, align 8, !tbaa !65
   %i.ib = getelementptr inbounds nuw i8, ptr %29, i64 16
   %i.ic = load ptr, ptr %i.ib, align 8, !tbaa !66 ; 2 uses
@@ -368,9 +368,9 @@ bb.ao:                                            ; preds = %_ZNSt7__cxx1112basi
 
 bb.ap:                                            ; preds = %bb.ao
   %i.it = load ptr, ptr %31, align 8, !tbaa !64   ; 11 uses
-  store ptr %i.it, ptr %24, align 8, !tbaa !64
   %82 = getelementptr inbounds nuw i8, ptr %31, i64 8
   %83 = load ptr, ptr %82, align 8, !tbaa !65     ; 3 uses
+  store ptr %i.it, ptr %24, align 8, !tbaa !64
   store ptr %83, ptr %i.gv, align 8, !tbaa !65
   %i.iu = getelementptr inbounds nuw i8, ptr %31, i64 16
   %i.iv = load ptr, ptr %i.iu, align 8, !tbaa !66 ; 2 uses
@@ -627,9 +627,9 @@ bb.bj:                                            ; preds = %bb.as
 
 bb.bk:                                            ; preds = %bb.bj
   %i.lm = load ptr, ptr %35, align 8, !tbaa !64   ; 11 uses
-  store ptr %i.lm, ptr %24, align 8, !tbaa !64
   %84 = getelementptr inbounds nuw i8, ptr %35, i64 8
   %85 = load ptr, ptr %84, align 8, !tbaa !65     ; 3 uses
+  store ptr %i.lm, ptr %24, align 8, !tbaa !64
   store ptr %85, ptr %i.gv, align 8, !tbaa !65
   %i.ln = getelementptr inbounds nuw i8, ptr %35, i64 16
   %i.lo = load ptr, ptr %i.ln, align 8, !tbaa !66 ; 2 uses
@@ -834,9 +834,9 @@ bb.cb:                                            ; preds = %bb.bn
 
 bb.cc:                                            ; preds = %bb.cb
   %i.np = load ptr, ptr %39, align 8, !tbaa !64   ; 8 uses
-  store ptr %i.np, ptr %24, align 8, !tbaa !64
   %86 = getelementptr inbounds nuw i8, ptr %39, i64 8
   %87 = load ptr, ptr %86, align 8, !tbaa !65     ; 3 uses
+  store ptr %i.np, ptr %24, align 8, !tbaa !64
   store ptr %87, ptr %i.gv, align 8, !tbaa !65
   %i.nq = getelementptr inbounds nuw i8, ptr %39, i64 16
   %i.nr = load ptr, ptr %i.nq, align 8, !tbaa !66 ; 2 uses
@@ -1018,9 +1018,9 @@ bb.cr:                                            ; preds = %bb.cd
 
 bb.cs:                                            ; preds = %bb.cr
   %i.pi = load ptr, ptr %43, align 8, !tbaa !64   ; 8 uses
-  store ptr %i.pi, ptr %24, align 8, !tbaa !64
   %88 = getelementptr inbounds nuw i8, ptr %43, i64 8
   %89 = load ptr, ptr %88, align 8, !tbaa !65     ; 3 uses
+  store ptr %i.pi, ptr %24, align 8, !tbaa !64
   store ptr %89, ptr %i.gv, align 8, !tbaa !65
   %i.pj = getelementptr inbounds nuw i8, ptr %43, i64 16
   %i.pk = load ptr, ptr %i.pj, align 8, !tbaa !66 ; 2 uses
@@ -1395,8 +1395,8 @@ bb.dx:                                            ; preds = %_ZNKSt7__cxx1112bas
 
 bb.dy:                                            ; preds = %bb.dx
   %i.tb = load ptr, ptr %50, align 8, !tbaa !64   ; 4 uses
-  store ptr %i.tb, ptr %24, align 8, !tbaa !64
   %90 = getelementptr inbounds nuw i8, ptr %50, i64 8 ; 2 uses
+  store ptr %i.tb, ptr %24, align 8, !tbaa !64
   %i.tc = load <2 x ptr>, ptr %90, align 8, !tbaa !62
   %i.td = load ptr, ptr %90, align 8, !tbaa !65   ; 3 uses
   store <2 x ptr> %i.tc, ptr %i.gv, align 8, !tbaa !62

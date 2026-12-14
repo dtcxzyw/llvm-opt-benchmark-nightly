@@ -205,11 +205,11 @@ bb.aa:                                            ; preds = %bb.t, %_ZNKSt7__cxx
   store i64 0, ptr %i.i, align 8, !tbaa !50
   store i16 0, ptr %i.h, align 8, !tbaa !52
   %i.ev = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %7 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !53
-  store <2 x ptr> %7, ptr %i.ev, align 8, !tbaa !53
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %9 = load ptr, ptr %i.cx, align 8, !tbaa !262
-  store ptr %9, ptr %8, align 8, !tbaa !262
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 56
+  %8 = load ptr, ptr %i.cx, align 8, !tbaa !262
+  %9 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !53
+  store <2 x ptr> %9, ptr %i.ev, align 8, !tbaa !53
+  store ptr %8, ptr %7, align 8, !tbaa !262
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 0, i64 24, i1 false), !tbaa !53
   %i.ew = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i8 1, ptr %i.ew, align 8, !tbaa !257
@@ -253,12 +253,12 @@ _ZN4LIEF6resultINS_2PE11ResourceVarEECI2N2tl8expectedIS2_11lief_errorsEEIS2_TnPN
   store i64 0, ptr %i.i, align 8, !tbaa !50
   store i16 0, ptr %i.h, align 8, !tbaa !52
   %i.fk = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %10 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !53
-  store <2 x ptr> %10, ptr %i.fk, align 8, !tbaa !53
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %12 = getelementptr inbounds nuw i8, ptr %3, i64 56
-  %13 = load ptr, ptr %12, align 8, !tbaa !262
-  store ptr %13, ptr %11, align 8, !tbaa !262
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 56
+  %11 = getelementptr inbounds nuw i8, ptr %3, i64 56
+  %12 = load ptr, ptr %11, align 8, !tbaa !262
+  %13 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !53
+  store <2 x ptr> %13, ptr %i.fk, align 8, !tbaa !53
+  store ptr %12, ptr %10, align 8, !tbaa !262
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 0, i64 24, i1 false), !tbaa !53
   %i.fl = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i8 1, ptr %i.fl, align 8, !tbaa !257

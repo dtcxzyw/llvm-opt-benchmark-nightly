@@ -202,13 +202,13 @@ _ZSt19__relocate_object_aIN6openzl10visualizer18CompressChunkTraceES2_SaIS2_EEvP
   store i32 %.sink.i.i.i.i8.i.i.i.i, ptr %i.q, align 8, !tbaa !43, !alias.scope !169
   %i.ah = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 120
   %i.ai = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 120 ; 2 uses
-  %4 = load <2 x ptr>, ptr %i.ai, align 8, !tbaa !172, !alias.scope !170
-  store <2 x ptr> %4, ptr %i.ah, align 8, !tbaa !172, !alias.scope !169
-  %5 = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 136
-  %6 = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 136
+  %4 = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 136
+  %5 = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 136
+  %6 = load <2 x ptr>, ptr %i.ai, align 8, !tbaa !172, !alias.scope !170
+  store <2 x ptr> %6, ptr %i.ah, align 8, !tbaa !172, !alias.scope !169
   %i.aj = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 144 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 152
-  %i.al = load ptr, ptr %6, align 8, !tbaa !105, !alias.scope !170
+  %i.al = load ptr, ptr %5, align 8, !tbaa !105, !alias.scope !170
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ai, i8 0, i64 24, i1 false), !tbaa !172, !alias.scope !170
   %i.am = load ptr, ptr %i.aj, align 8, !tbaa !106, !alias.scope !170
   %i.an = load <2 x ptr>, ptr %i.ak, align 8, !tbaa !173, !alias.scope !170
@@ -216,7 +216,7 @@ _ZSt19__relocate_object_aIN6openzl10visualizer18CompressChunkTraceES2_SaIS2_EEvP
   %i.ap = insertelement <4 x ptr> %i.ao, ptr %i.am, i64 1
   %i.aq = shufflevector <2 x ptr> %i.an, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.ar = shufflevector <4 x ptr> %i.ap, <4 x ptr> %i.aq, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %i.ar, ptr %5, align 8, !tbaa !107, !alias.scope !169
+  store <4 x ptr> %i.ar, ptr %4, align 8, !tbaa !107, !alias.scope !169
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, i8 0, i64 24, i1 false), !tbaa !173, !alias.scope !170
   %i.as = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 168
   %i.at = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 168

@@ -206,8 +206,8 @@ bb.av:                                            ; preds = %unixEnterMutex.exit
   br label %bb.bi
 
 bb.aw:                                            ; preds = %unixEnterMutex.exit.i
-  %i.et = load <2 x i64>, ptr %6, align 16, !tbaa !761
-  store <2 x i64> %i.et, ptr %5, align 16, !tbaa !730
+  %i.et = load <2 x i64>, ptr %6, align 16
+  store <2 x i64> %i.et, ptr %5, align 16
   %.035.i.i = load ptr, ptr @inodeList, align 8, !tbaa !849 ; 2 uses
   %cond36.i.i = icmp eq ptr %.035.i.i, null
   br i1 %cond36.i.i, label %._crit_edge.i.i, label %.lr.ph.i.i

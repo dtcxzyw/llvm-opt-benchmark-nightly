@@ -205,13 +205,13 @@ bb.p:                                             ; preds = %bb.m
 bb.q:                                             ; preds = %bb.p
   store i64 1, ptr %i.ag, align 8
   %i.ah = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %6 = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
-  %7 = load <2 x i64>, ptr %i.ah, align 8
-  store <2 x i64> %7, ptr %6, align 8
-  %i.ai = getelementptr inbounds nuw i8, ptr %5, i64 24
-  %8 = load i64, ptr %i.ai, align 8
-  %i.aj = getelementptr inbounds nuw i8, ptr %i.ag, i64 24
-  store i64 %8, ptr %i.aj, align 8
+  %6 = load i64, ptr %i.ah, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
+  store i64 %6, ptr %7, align 8
+  %i.ai = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %8 = load <2 x i64>, ptr %i.ai, align 8
+  %i.aj = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
+  store <2 x i64> %8, ptr %i.aj, align 8
   br label %bb.s
 
 bb.r:                                             ; preds = %bb.m

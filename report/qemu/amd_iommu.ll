@@ -202,7 +202,7 @@ amdvi_as_to_dte.exit.thread:                      ; preds = %.lr.ph, %bb.b, %bb.
 ; Function Attrs: nounwind sspstrong uwtable
 define internal fastcc void @amdvi_sync_shadow_page_table_range(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1, i64 noundef range(i64 0, -4095) %2, i64 noundef %3, i1 noundef zeroext %4) unnamed_addr #2 {
 bb.a:
-  %5 = alloca %struct.DMAMap, align 8             ; 11 uses
+  %5 = alloca %struct.DMAMap, align 16            ; 10 uses
   %6 = alloca %struct.IOMMUTLBEvent, align 8      ; 10 uses
   %i.a = alloca i64, align 8                      ; 5 uses
   %i.b = alloca i64, align 8                      ; 5 uses
@@ -213,12 +213,11 @@ bb.a:
   %i.d = add i64 %i.c, %3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #12
   store i64 0, ptr %i.b, align 8, !annotation !10
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %i.e = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %i.f = getelementptr inbounds nuw i8, ptr %6, i64 24
-  %i.g = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 2 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %6, i64 40
-  %i.i = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %i.e = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.f = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %6, i64 24
+  %i.h = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 2 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %6, i64 40
   %i.j = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 1320 ; 3 uses
@@ -259,18 +258,18 @@ bb.h:                                             ; preds = %bb.f
 bb.i:                                             ; preds = %bb.h
   %i.u = add i64 %i.r, -1                         ; 2 uses
   %i.v = sub i64 0, %i.r                          ; 2 uses
-  store ptr @address_space_memory, ptr %7, align 8
-  %i.w = and i64 %.0, %i.v                        ; 2 uses
-  store i64 %i.w, ptr %i.e, align 8
+  store ptr @address_space_memory, ptr %i.e, align 8
+  %i.w = and i64 %.0, %i.v
+  store i64 %i.w, ptr %i.f, align 8
   %i.x = load i64, ptr %i.b, align 8              ; 3 uses
   %i.y = and i64 %i.v, 4503599627366400
-  %i.z = and i64 %i.y, %i.x                       ; 2 uses
-  store i64 %i.z, ptr %i.f, align 8
-  store i64 %i.u, ptr %i.g, align 8
+  %i.z = and i64 %i.y, %i.x
+  store i64 %i.z, ptr %i.g, align 8
+  store i64 %i.u, ptr %i.h, align 8
   %i.aa = lshr i64 %i.x, 61
   %i.ab = and i64 %i.aa, 3                        ; 2 uses
   %i.ac = trunc nuw nsw i64 %i.ab to i32          ; 2 uses
-  store i32 %i.ac, ptr %i.h, align 8
+  store i32 %i.ac, ptr %i.i, align 8
   %i.ad = trunc i64 %i.x to i1
   %i.ae = icmp ne i64 %i.ab, 0
   %or.cond.not27 = and i1 %i.ae, %i.ad            ; 3 uses
@@ -281,9 +280,9 @@ bb.j:                                             ; preds = %bb.i
   %.mux = select i1 %or.cond.not27, i32 2, i32 1
   store i32 %.mux, ptr %6, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #12
-  store i64 %i.w, ptr %5, align 8
-  store i64 %i.z, ptr %i.i, align 8
-  store i64 %i.u, ptr %i.j, align 8
+  %7 = load <2 x i64>, ptr %i.f, align 8
+  store <2 x i64> %7, ptr %5, align 16
+  store i64 %i.u, ptr %i.j, align 16
   store i32 %i.ac, ptr %i.k, align 8
   %i.af = load ptr, ptr %i.l, align 8
   %i.ag = call ptr @iova_tree_find(ptr noundef %i.af, ptr noundef nonnull %5) #12 ; 4 uses
@@ -296,7 +295,7 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.k
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 16 ; 2 uses
   %i.ai = load i64, ptr %i.ah, align 1            ; 3 uses
-  %i.aj = load i64, ptr %i.j, align 8             ; 2 uses
+  %i.aj = load i64, ptr %i.j, align 16            ; 2 uses
   %.not23.i = icmp eq i64 %i.ai, %i.aj
   br i1 %.not23.i, label %bb.p, label %bb.m
 
@@ -309,9 +308,9 @@ bb.n:                                             ; preds = %bb.m
   unreachable
 
 bb.o:                                             ; preds = %bb.m
-  store i64 %i.ai, ptr %i.j, align 8
+  store i64 %i.ai, ptr %i.j, align 16
   %i.al = load i64, ptr %i.ah, align 1            ; 2 uses
-  store i64 %i.al, ptr %i.g, align 8
+  store i64 %i.al, ptr %i.h, align 8
   %i.am = add i64 %i.al, 1
   br label %bb.p
 
@@ -326,7 +325,7 @@ bb.q:                                             ; preds = %bb.j
 
 bb.r:                                             ; preds = %bb.q
   %i.ap = load i128, ptr %i.ag, align 1
-  %i.aq = load i128, ptr %5, align 8
+  %i.aq = load i128, ptr %5, align 16
   %i.ar = xor i128 %i.ap, %i.aq
   %i.as = getelementptr i8, ptr %i.ag, i64 12
   %i.at = getelementptr i8, ptr %5, i64 12

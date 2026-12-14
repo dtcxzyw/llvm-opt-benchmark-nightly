@@ -202,8 +202,8 @@ _ZN2v88internal8compiler13CodeAssembler4BindIJEEEvPNS1_31CodeAssemblerParameteri
   %i.ic = getelementptr inbounds nuw i8, ptr %20, i64 8
   store i64 0, ptr %i.ic, align 8
   %i.id = call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #12 ; 4 uses
-  store ptr %0, ptr %i.id, align 8
   %99 = getelementptr inbounds nuw i8, ptr %i.id, i64 8
+  store ptr %0, ptr %i.id, align 8
   store ptr %i.hz, ptr %99, align 8
   %i.ie = getelementptr inbounds nuw i8, ptr %i.id, i64 16
   store ptr %i.ia, ptr %i.ie, align 8
@@ -510,8 +510,8 @@ _ZN2v88internal8compiler13CodeAssembler4BindIJEEEvPNS1_31CodeAssemblerParameteri
   %i.lu = getelementptr inbounds nuw i8, ptr %11, i64 8
   store i64 0, ptr %i.lu, align 8
   %i.lv = call noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #12 ; 3 uses
-  store ptr %0, ptr %i.lv, align 8
   %100 = getelementptr inbounds nuw i8, ptr %i.lv, i64 8
+  store ptr %0, ptr %i.lv, align 8
   store ptr %i.ls, ptr %100, align 8
   store ptr %i.lv, ptr %11, align 16
   %.sroa.0.i.i.i111.sroa.0.0.copyload = load <2 x i64>, ptr %11, align 16
@@ -914,14 +914,10 @@ bb.c:                                             ; preds = %bb.a
   br label %"_ZNSt14_Function_base13_Base_managerIZN2v88internal30TestCreateLazyNodeFromTorque_0EPNS2_8compiler18CodeAssemblerStateEE3$_2E10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation.exit"
 
 bb.d:                                             ; preds = %bb.a
-  %.val5 = load ptr, ptr %1, align 8              ; 3 uses
-  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #12 ; 4 uses
-  %3 = load ptr, ptr %.val5, align 8
-  store ptr %3, ptr %i.a, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %5 = getelementptr inbounds nuw i8, ptr %.val5, i64 8
-  %6 = load ptr, ptr %5, align 8
-  store ptr %6, ptr %4, align 8
+  %.val5 = load ptr, ptr %1, align 8              ; 2 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #12 ; 3 uses
+  %3 = load <2 x ptr>, ptr %.val5, align 8
+  store <2 x ptr> %3, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = getelementptr inbounds nuw i8, ptr %.val5, i64 16
   %i.d = load ptr, ptr %i.c, align 8
@@ -978,14 +974,10 @@ bb.c:                                             ; preds = %bb.a
   br label %"_ZNSt14_Function_base13_Base_managerIZN2v88internal30TestCreateLazyNodeFromTorque_0EPNS2_8compiler18CodeAssemblerStateEE3$_3E10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation.exit"
 
 bb.d:                                             ; preds = %bb.a
-  %.val5 = load ptr, ptr %1, align 8              ; 2 uses
-  %i.a = tail call noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #12 ; 3 uses
-  %3 = load ptr, ptr %.val5, align 8
-  store ptr %3, ptr %i.a, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %5 = getelementptr inbounds nuw i8, ptr %.val5, i64 8
-  %6 = load ptr, ptr %5, align 8
-  store ptr %6, ptr %4, align 8
+  %.val5 = load ptr, ptr %1, align 8
+  %i.a = tail call noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #12 ; 2 uses
+  %3 = load <2 x ptr>, ptr %.val5, align 8
+  store <2 x ptr> %3, ptr %i.a, align 8
   store ptr %i.a, ptr %0, align 8
   br label %"_ZNSt14_Function_base13_Base_managerIZN2v88internal30TestCreateLazyNodeFromTorque_0EPNS2_8compiler18CodeAssemblerStateEE3$_3E10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation.exit"
 

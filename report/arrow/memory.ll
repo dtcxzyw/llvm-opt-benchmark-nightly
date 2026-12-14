@@ -202,7 +202,7 @@ bb.a:
   %12 = alloca %"class.arrow::Status", align 8    ; 10 uses
   %13 = alloca %"class.arrow::Status", align 8    ; 7 uses
   %14 = alloca %"class.arrow::internal::FnOnce", align 8 ; 4 uses
-  %15 = alloca %"class.std::_Bind", align 8       ; 6 uses
+  %15 = alloca %"class.std::_Bind", align 8       ; 8 uses
   %16 = alloca %"class.arrow::StopToken", align 16 ; 4 uses
   %17 = alloca %"class.arrow::internal::FnOnce.27", align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #20
@@ -277,13 +277,13 @@ _ZN5arrow6FutureIPvE4MakeEv.exit:                 ; preds = %bb.c, %_ZNKSt14defa
   %i.p = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 2 uses
   %i.q = load i64, ptr %7, align 8, !tbaa !43, !noalias !161
   store i64 %i.q, ptr %i.p, align 8, !tbaa !163, !alias.scope !161
-  %i.r = getelementptr inbounds nuw i8, ptr %11, i64 16
+  %i.r = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 2 uses
   %i.s = load ptr, ptr %6, align 8, !tbaa !47, !noalias !161
   store ptr %i.s, ptr %i.r, align 8, !tbaa !165, !alias.scope !161
-  %i.t = getelementptr inbounds nuw i8, ptr %11, i64 24 ; 2 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %11, i64 24
   %i.u = load ptr, ptr %5, align 8, !tbaa !47, !noalias !161
   store ptr %i.u, ptr %i.t, align 8, !tbaa !167, !alias.scope !161
-  %i.v = getelementptr inbounds nuw i8, ptr %11, i64 32
+  %i.v = getelementptr inbounds nuw i8, ptr %11, i64 32 ; 2 uses
   store ptr %4, ptr %i.v, align 8, !tbaa !169, !alias.scope !161
   %i.w = getelementptr inbounds nuw i8, ptr %11, i64 40 ; 3 uses
   store ptr %i.o, ptr %i.w, align 8, !tbaa !65, !alias.scope !161
@@ -334,12 +334,15 @@ _ZN5arrow10WeakFutureIPvEC2ERKNS_6FutureIS1_EE.exit: ; preds = %_ZN5arrow6Future
   %i.ak = phi ptr [ %.pr89, %bb.i ], [ null, %_ZSt4bindIN5arrow6detail14ContinueFutureEJRNS0_6FutureIPvEERFS4_S4_PKvmEPhSB_RmEENSt12_Bind_helperIXsr15__is_socketlikeIT_EE5valueESE_JDpT0_EE4typeEOSE_DpOSF_.exit ], [ %.pr89, %bb.h ], [ null, %_ZN5arrow6FutureIPvE4MakeEv.exit ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #20
-  %i.al = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 2 uses
-  %i.am = load <2 x i64>, ptr %i.p, align 8, !tbaa !56
-  store <2 x i64> %i.am, ptr %i.al, align 8, !tbaa !56
-  %i.an = getelementptr inbounds nuw i8, ptr %15, i64 24 ; 2 uses
-  %18 = load <2 x i64>, ptr %i.t, align 8, !tbaa !62
-  store <2 x i64> %18, ptr %i.an, align 8, !tbaa !62
+  %18 = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 2 uses
+  %19 = load i64, ptr %i.p, align 8, !tbaa !43
+  store i64 %19, ptr %18, align 8, !tbaa !43
+  %i.al = getelementptr inbounds nuw i8, ptr %15, i64 16
+  %i.am = load <2 x i64>, ptr %i.r, align 8
+  store <2 x i64> %i.am, ptr %i.al, align 8
+  %i.an = getelementptr inbounds nuw i8, ptr %15, i64 32
+  %20 = load i64, ptr %i.v, align 8, !tbaa !62
+  store i64 %20, ptr %i.an, align 8, !tbaa !62
   %i.ao = getelementptr inbounds nuw i8, ptr %15, i64 40 ; 3 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %15, i64 48
   %i.aq = load <2 x ptr>, ptr %i.w, align 8, !tbaa !62
@@ -350,15 +353,16 @@ _ZN5arrow10WeakFutureIPvEC2ERKNS_6FutureIS1_EE.exit: ; preds = %_ZN5arrow6Future
           to label %bb.j unwind label %_ZN5arrow8internal6FnOnceIFvvEED2Ev.exit35 ; 5 uses
 
 bb.j:                                             ; preds = %_ZN5arrow10WeakFutureIPvEC2ERKNS_6FutureIS1_EE.exit
+  %21 = getelementptr inbounds nuw i8, ptr %15, i64 24
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 16
   %i.at = getelementptr inbounds nuw i8, ptr %i.ar, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %i.ar, i64 48
   %i.av = load <2 x ptr>, ptr %i.ao, align 8, !tbaa !62
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ao, i8 0, i64 16, i1 false), !tbaa !62
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5arrow8internal6FnOnceIFvvEE6FnImplISt5_BindIFNS_6detail14ContinueFutureENS_6FutureIPvEEPFS9_S9_PKvmEPhSF_mEEEE, i64 16), ptr %i.ar, align 8, !tbaa !55
-  %i.aw = load <2 x i64>, ptr %i.al, align 8, !tbaa !56
+  %i.aw = load <2 x i64>, ptr %18, align 8, !tbaa !56
   store <2 x i64> %i.aw, ptr %i.as, align 8, !tbaa !56
-  %i.ax = load <2 x i64>, ptr %i.an, align 8, !tbaa !62
+  %i.ax = load <2 x i64>, ptr %21, align 8, !tbaa !62
   store <2 x i64> %i.ax, ptr %i.at, align 8, !tbaa !62
   store <2 x ptr> %i.av, ptr %i.au, align 8, !tbaa !62
   store ptr %i.ar, ptr %14, align 8, !tbaa !171

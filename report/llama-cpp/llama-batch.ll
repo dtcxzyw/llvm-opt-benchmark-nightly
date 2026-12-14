@@ -205,15 +205,15 @@ bb.br:                                            ; preds = %._crit_edge527
   %i.qr = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.qs = load i32, ptr %i.qr, align 8, !tbaa !67
   store i32 %i.qs, ptr %i.qq, align 4, !tbaa !134
-  %i.qt = getelementptr inbounds nuw i8, ptr %9, i64 24
+  %14 = getelementptr inbounds nuw i8, ptr %9, i64 24
+  %i.qt = getelementptr inbounds nuw i8, ptr %9, i64 40
   %i.qu = load <2 x ptr>, ptr %i.j, align 8, !tbaa !70
-  store <2 x ptr> %i.qu, ptr %i.qt, align 8, !tbaa !70
-  %i.qv = getelementptr inbounds nuw i8, ptr %9, i64 40
-  %i.qw = load <2 x ptr>, ptr %i.cg, align 8, !tbaa !101
-  store <2 x ptr> %i.qw, ptr %i.qv, align 8, !tbaa !101
-  %14 = getelementptr inbounds nuw i8, ptr %9, i64 56
+  store <2 x ptr> %i.qu, ptr %14, align 8, !tbaa !70
+  %i.qv = getelementptr inbounds nuw i8, ptr %9, i64 56
   %15 = load ptr, ptr %i.w, align 8, !tbaa !105
-  store ptr %15, ptr %14, align 8, !tbaa !135
+  %i.qw = load <2 x ptr>, ptr %i.cg, align 8, !tbaa !101
+  store <2 x ptr> %i.qw, ptr %i.qt, align 8, !tbaa !101
+  store ptr %15, ptr %i.qv, align 8, !tbaa !135
   %i.qx = getelementptr inbounds nuw i8, ptr %9, i64 64
   store ptr %i.qk, ptr %i.qx, align 8, !tbaa !136
   %i.qy = getelementptr inbounds nuw i8, ptr %9, i64 72

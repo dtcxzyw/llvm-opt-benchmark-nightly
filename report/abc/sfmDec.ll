@@ -205,10 +205,10 @@ bb.ba:                                            ; preds = %bb.az
   br i1 %i.do, label %bb.bb, label %bb.bc
 
 bb.bb:                                            ; preds = %.critedge
-  %i.dq = load <2 x i64>, ptr %i.db, align 8, !tbaa !80
-  store <2 x i64> %i.dq, ptr %i.as, align 8, !tbaa !80
-  %i.dr = load <2 x i64>, ptr %i.dp, align 8, !tbaa !80
-  store <2 x i64> %i.dr, ptr %i.at, align 8, !tbaa !80
+  %i.dq = load <2 x i64>, ptr %i.db, align 8
+  store <2 x i64> %i.dq, ptr %i.as, align 8
+  %i.dr = load <2 x i64>, ptr %i.dp, align 8
+  store <2 x i64> %i.dr, ptr %i.at, align 8
   %i.ds = load ptr, ptr %i.au, align 8, !tbaa !58
   %i.dt = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.du = getelementptr inbounds nuw i8, ptr %0, i64 240
@@ -228,10 +228,10 @@ bb.bb:                                            ; preds = %.critedge
   br label %bb.bw
 
 bb.bc:                                            ; preds = %.critedge
-  %i.eg = load <2 x i64>, ptr %i.db, align 16, !tbaa !80
-  store <2 x i64> %i.eg, ptr %i.as, align 8, !tbaa !80
-  %i.eh = load <2 x i64>, ptr %i.dp, align 16, !tbaa !80
-  store <2 x i64> %i.eh, ptr %i.at, align 8, !tbaa !80
+  %i.eg = load <2 x i64>, ptr %i.db, align 16
+  store <2 x i64> %i.eg, ptr %i.as, align 8
+  %i.eh = load <2 x i64>, ptr %i.dp, align 16
+  store <2 x i64> %i.eh, ptr %i.at, align 8
   %i.ei = load ptr, ptr %i.au, align 8, !tbaa !58
   %i.ej = call i32 @Sfm_LibFindAreaMatch(ptr noundef %i.ei, ptr noundef nonnull %i.db, i32 noundef %i.dd, ptr noundef nonnull %i.f) #27 ; 4 uses
   %i.ek = icmp eq i32 %i.ej, -1
@@ -634,9 +634,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.be = getelementptr i8, ptr %0, i64 936       ; 2 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 1024 ; 2 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 992 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 1000
-  %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 1008
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 1016
+  %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 1008 ; 2 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 352
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 368
@@ -987,7 +985,7 @@ bb.ay:                                            ; preds = %bb.ax
 Abc_TtMask.exit293:                               ; preds = %bb.aw, %bb.ax, %.thread44.sink.split.i274, %bb.ay
   %.sink57.i271 = phi i64 [ %i.dy, %bb.ay ], [ -1, %bb.aw ], [ 0, %.thread44.sink.split.i274 ], [ 0, %bb.ax ]
   store i64 %.sink57.i271, ptr %i.aw, align 8, !tbaa !80
-  %i.dz = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %indvars.iv362 ; 11 uses
+  %i.dz = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %indvars.iv362 ; 10 uses
   %i.ea = getelementptr inbounds nuw [64 x i8], ptr %i.c, i64 %indvars.iv362 ; 6 uses
   %i.eb = call i32 @Sfm_DecPeformDec_rec(ptr noundef nonnull %0, ptr noundef nonnull %i.dz, ptr noundef nonnull %i.ea, ptr noundef nonnull %i.e, i32 noundef 0, ptr noundef nonnull %i.b, i32 noundef 1, i32 noundef 0) ; 14 uses
   %i.ec = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %indvars.iv362
@@ -1056,7 +1054,7 @@ bb.bh:                                            ; preds = %Sfm_ManReadObjDelay
   br i1 %or.cond323, label %bb.bi, label %bb.bk
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.ex = load i64, ptr %i.dz, align 16, !tbaa !80 ; 2 uses
+  %i.ex = load i64, ptr %i.dz, align 16, !tbaa !80
   %i.ey = icmp eq i64 %i.ex, 6148914691236517205
   br i1 %i.ey, label %bb.bj, label %.thread304
 
@@ -1065,22 +1063,15 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %bb.bh
   %i.ez = icmp slt i32 %i.eb, 2
-  br i1 %i.ez, label %..thread304_crit_edge, label %bb.bl
+  br i1 %i.ez, label %.thread304, label %bb.bl
 
-..thread304_crit_edge:                            ; preds = %bb.bk
-  %.pre = load i64, ptr %i.dz, align 8, !tbaa !80
-  br label %.thread304
-
-.thread304:                                       ; preds = %bb.bi, %..thread304_crit_edge
-  %7 = phi i64 [ %.pre, %..thread304_crit_edge ], [ %i.ex, %bb.bi ]
+.thread304:                                       ; preds = %bb.bi, %bb.bk
   store i32 %i.eb, ptr %i.bf, align 8, !tbaa !125
-  store i64 %7, ptr %i.bg, align 8, !tbaa !80
-  %8 = getelementptr inbounds nuw i8, ptr %i.dz, i64 8
-  %i.fa = load <2 x i64>, ptr %8, align 8, !tbaa !80
-  store <2 x i64> %i.fa, ptr %5, align 8, !tbaa !80
-  %i.fb = getelementptr inbounds nuw i8, ptr %i.dz, i64 24
-  %9 = load i64, ptr %i.fb, align 8, !tbaa !80
-  store i64 %9, ptr %6, align 8, !tbaa !80
+  %i.fa = load <2 x i64>, ptr %i.dz, align 8
+  store <2 x i64> %i.fa, ptr %i.bg, align 8
+  %i.fb = getelementptr inbounds nuw i8, ptr %i.dz, i64 16
+  %5 = load <2 x i64>, ptr %i.fb, align 8
+  store <2 x i64> %5, ptr %i.bh, align 8
   %i.fc = load ptr, ptr %i.bi, align 8, !tbaa !58
   %i.fd = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.fe = getelementptr inbounds nuw i8, ptr %0, i64 240
@@ -1184,11 +1175,11 @@ bb.br:                                            ; preds = %bb.bq, %bb.bp
 
 Sfm_DecMffcAreaReal.exit:                         ; preds = %bb.br, %.critedge.i
   store i32 %i.eb, ptr %i.bf, align 8, !tbaa !125
-  %i.gv = load <2 x i64>, ptr %i.dz, align 16, !tbaa !80
-  store <2 x i64> %i.gv, ptr %i.bg, align 8, !tbaa !80
+  %i.gv = load <2 x i64>, ptr %i.dz, align 16
+  store <2 x i64> %i.gv, ptr %i.bg, align 8
   %i.gw = getelementptr inbounds nuw i8, ptr %i.dz, i64 16
-  %i.gx = load <2 x i64>, ptr %i.gw, align 16, !tbaa !80
-  store <2 x i64> %i.gx, ptr %i.bh, align 8, !tbaa !80
+  %i.gx = load <2 x i64>, ptr %i.gw, align 16
+  store <2 x i64> %i.gx, ptr %i.bh, align 8
   %i.gy = load ptr, ptr %i.bi, align 8, !tbaa !58
   %i.gz = call i32 @Sfm_LibFindDelayMatches(ptr noundef %i.gy, ptr noundef nonnull %i.dz, ptr noundef nonnull %i.ea, i32 noundef %i.eb, ptr noundef nonnull %i.bj, ptr noundef nonnull %i.bk) #27 ; 2 uses
   %i.ha = icmp sgt i32 %i.gz, 0

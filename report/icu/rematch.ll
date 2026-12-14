@@ -204,7 +204,6 @@ bb.g:                                             ; preds = %.preheader.i, %.lr.
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 10 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.br = getelementptr inbounds nuw i8, ptr %0, i64 96
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 6 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 9 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 169 ; 8 uses
@@ -212,6 +211,7 @@ bb.g:                                             ; preds = %.preheader.i, %.lr.
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 130 ; 3 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 144 ; 3 uses
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 320 ; 3 uses
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 5 uses
   %.not1040 = icmp eq i8 %2, 0
   br label %bb.h
@@ -614,8 +614,8 @@ bb.rv:                                            ; preds = %bb.h
   %i.chx = load i64, ptr %i.bm, align 8, !tbaa !68
   %i.chy = getelementptr inbounds nuw i8, ptr %i.chs, i64 24
   store i64 %i.chx, ptr %i.chy, align 8, !tbaa !28
-  %i.chz = load <2 x i64>, ptr %i.br, align 8, !tbaa !28
-  store <2 x i64> %i.chz, ptr %i.bp, align 8, !tbaa !28
+  %i.chz = load <2 x i64>, ptr %i.br, align 8
+  store <2 x i64> %i.chz, ptr %i.bp, align 8
   br label %.critedge1063
 
 bb.rw:                                            ; preds = %bb.h
@@ -1018,13 +1018,13 @@ bb.g:                                             ; preds = %.preheader.i, %.lr.
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 96
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 6 uses
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 169 ; 8 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 328 ; 3 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 130 ; 3 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 144 ; 3 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 320 ; 3 uses
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 6 uses
   %.not1067 = icmp eq i8 %2, 0
   br label %bb.h
@@ -1427,8 +1427,8 @@ bb.ji:                                            ; preds = %bb.h
   %i.bej = load i64, ptr %i.bq, align 8, !tbaa !68
   %i.bek = getelementptr inbounds nuw i8, ptr %i.bee, i64 24
   store i64 %i.bej, ptr %i.bek, align 8, !tbaa !28
-  %i.bel = load <2 x i64>, ptr %i.bw, align 8, !tbaa !28
-  store <2 x i64> %i.bel, ptr %i.bt, align 8, !tbaa !28
+  %i.bel = load <2 x i64>, ptr %i.bw, align 8
+  store <2 x i64> %i.bel, ptr %i.bt, align 8
   br label %.critedge1082
 
 bb.jj:                                            ; preds = %bb.h

@@ -205,11 +205,11 @@ _ZN11flatbuffers12_GLOBAL__N_117IsPrintableRegionEmmPKh.exit.thread: ; preds = %
   store i64 0, ptr %i.nq, align 8, !tbaa !89
   store i8 0, ptr %i.np, align 8, !tbaa !66
   %i.nr = load ptr, ptr %2, align 8, !tbaa !106   ; 2 uses
+  %20 = getelementptr inbounds nuw i8, ptr %19, i64 8
+  %i.ns = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %21 = load ptr, ptr %i.ns, align 8, !tbaa !107  ; 2 uses
   store ptr %i.nr, ptr %19, align 8, !tbaa !106
-  %i.ns = getelementptr inbounds nuw i8, ptr %19, i64 8
-  %20 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %21 = load ptr, ptr %20, align 8, !tbaa !107    ; 2 uses
-  store ptr %21, ptr %i.ns, align 8, !tbaa !107
+  store ptr %21, ptr %20, align 8, !tbaa !107
   %i.nt = getelementptr inbounds nuw i8, ptr %19, i64 16
   %i.nu = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.nv = load ptr, ptr %i.nu, align 8, !tbaa !108 ; 2 uses
@@ -612,9 +612,9 @@ bb.ih:                                            ; preds = %bb.ig, %bb.if, %._c
   store i8 0, ptr %i.bxs, align 1, !tbaa !66
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #30, !noalias !346
   %i.bxt = load ptr, ptr %18, align 8, !tbaa !106 ; 2 uses
-  store ptr %i.bxt, ptr %78, align 8, !tbaa !106
   %i.bxu = getelementptr inbounds nuw i8, ptr %78, i64 8
   %i.bxv = load ptr, ptr %i.abi, align 8, !tbaa !107 ; 2 uses
+  store ptr %i.bxt, ptr %78, align 8, !tbaa !106
   store ptr %i.bxv, ptr %i.bxu, align 8, !tbaa !107
   %i.bxw = getelementptr inbounds nuw i8, ptr %78, i64 16
   %i.bxx = getelementptr inbounds nuw i8, ptr %18, i64 16
@@ -1017,11 +1017,11 @@ bb.al:                                            ; preds = %_ZNKSt7__cxx1112bas
   store i64 0, ptr %i.pr, align 8, !tbaa !89
   store i8 0, ptr %i.pj, align 8, !tbaa !66
   %i.pt = load ptr, ptr %4, align 8, !tbaa !106   ; 2 uses
+  %25 = getelementptr inbounds nuw i8, ptr %24, i64 8
+  %i.pu = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
+  %26 = load ptr, ptr %i.pu, align 8, !tbaa !107  ; 2 uses
   store ptr %i.pt, ptr %24, align 8, !tbaa !106
-  %i.pu = getelementptr inbounds nuw i8, ptr %24, i64 8
-  %25 = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  %26 = load ptr, ptr %25, align 8, !tbaa !107    ; 2 uses
-  store ptr %26, ptr %i.pu, align 8, !tbaa !107
+  store ptr %26, ptr %25, align 8, !tbaa !107
   %i.pv = getelementptr inbounds nuw i8, ptr %24, i64 16
   %i.pw = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   %i.px = load ptr, ptr %i.pw, align 8, !tbaa !108 ; 2 uses
@@ -1265,7 +1265,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i4.
 _ZN11flatbuffers19BinaryRegionCommentD2Ev.exit217: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit3.i212, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i4.i213
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #30
   %i.te = load ptr, ptr %4, align 8, !tbaa !106   ; 3 uses
-  %i.tf = load ptr, ptr %25, align 8, !tbaa !107  ; 2 uses
+  %i.tf = load ptr, ptr %i.pu, align 8, !tbaa !107 ; 2 uses
   %.not4.i.i.i218 = icmp eq ptr %i.te, %i.tf
   br i1 %.not4.i.i.i218, label %_ZSt8_DestroyIPN11flatbuffers12BinaryRegionES1_EvT_S3_RSaIT0_E.exit.i230, label %.lr.ph.i.i.i219
 
@@ -1668,11 +1668,11 @@ bb.gs:                                            ; preds = %_ZNKSt7__cxx1112bas
   store i64 0, ptr %i.buf, align 8, !tbaa !89
   store i8 0, ptr %i.btx, align 8, !tbaa !66
   %i.buh = load ptr, ptr %21, align 8, !tbaa !106 ; 2 uses
+  %82 = getelementptr inbounds nuw i8, ptr %81, i64 8
+  %i.bui = getelementptr inbounds nuw i8, ptr %21, i64 8 ; 2 uses
+  %83 = load ptr, ptr %i.bui, align 8, !tbaa !107 ; 2 uses
   store ptr %i.buh, ptr %81, align 8, !tbaa !106
-  %i.bui = getelementptr inbounds nuw i8, ptr %81, i64 8
-  %82 = getelementptr inbounds nuw i8, ptr %21, i64 8 ; 2 uses
-  %83 = load ptr, ptr %82, align 8, !tbaa !107    ; 2 uses
-  store ptr %83, ptr %i.bui, align 8, !tbaa !107
+  store ptr %83, ptr %82, align 8, !tbaa !107
   %i.buj = getelementptr inbounds nuw i8, ptr %81, i64 16
   %i.buk = getelementptr inbounds nuw i8, ptr %21, i64 16 ; 2 uses
   %i.bul = load ptr, ptr %i.buk, align 8, !tbaa !108 ; 2 uses
@@ -1882,7 +1882,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1134: ; preds = %_
   call void @llvm.lifetime.end.p0(ptr nonnull %78) #30
   call void @llvm.lifetime.end.p0(ptr nonnull %77) #30
   %i.bxg = load ptr, ptr %21, align 8, !tbaa !106 ; 3 uses
-  %i.bxh = load ptr, ptr %82, align 8, !tbaa !107 ; 2 uses
+  %i.bxh = load ptr, ptr %i.bui, align 8, !tbaa !107 ; 2 uses
   %.not4.i.i.i1135 = icmp eq ptr %i.bxg, %i.bxh
   br i1 %.not4.i.i.i1135, label %_ZSt8_DestroyIPN11flatbuffers12BinaryRegionES1_EvT_S3_RSaIT0_E.exit.i1147, label %.lr.ph.i.i.i1136
 
@@ -2285,11 +2285,11 @@ bb.x:                                             ; preds = %_ZNKSt7__cxx1112bas
   store i64 0, ptr %i.jd, align 8, !tbaa !89
   store i8 0, ptr %i.iv, align 8, !tbaa !66
   %i.jf = load ptr, ptr %5, align 8, !tbaa !106   ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %11, i64 8
+  %i.jg = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  %13 = load ptr, ptr %i.jg, align 8, !tbaa !107  ; 2 uses
   store ptr %i.jf, ptr %11, align 8, !tbaa !106
-  %i.jg = getelementptr inbounds nuw i8, ptr %11, i64 8
-  %12 = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
-  %13 = load ptr, ptr %12, align 8, !tbaa !107    ; 2 uses
-  store ptr %13, ptr %i.jg, align 8, !tbaa !107
+  store ptr %13, ptr %12, align 8, !tbaa !107
   %i.jh = getelementptr inbounds nuw i8, ptr %11, i64 16
   %i.ji = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   %i.jj = load ptr, ptr %i.ji, align 8, !tbaa !108 ; 2 uses
@@ -2499,7 +2499,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit92: ; preds = %_ZN
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #30
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #30
   %i.me = load ptr, ptr %5, align 8, !tbaa !106   ; 3 uses
-  %i.mf = load ptr, ptr %12, align 8, !tbaa !107  ; 2 uses
+  %i.mf = load ptr, ptr %i.jg, align 8, !tbaa !107 ; 2 uses
   %.not4.i.i.i93 = icmp eq ptr %i.me, %i.mf
   br i1 %.not4.i.i.i93, label %_ZSt8_DestroyIPN11flatbuffers12BinaryRegionES1_EvT_S3_RSaIT0_E.exit.i105, label %.lr.ph.i.i.i94
 
@@ -2902,11 +2902,11 @@ _ZN11flatbuffers13BinarySectionC2EOS0_.exit:      ; preds = %bb.c, %_ZNKSt7__cxx
   store i32 %i.af, ptr %i.ad, align 8, !tbaa !114
   %i.ag = getelementptr inbounds nuw i8, ptr %i.q, i64 40
   %i.ah = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
-  %3 = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !83
-  store <2 x ptr> %3, ptr %i.ag, align 8, !tbaa !83
   %i.ai = getelementptr inbounds nuw i8, ptr %i.q, i64 56
   %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !108
+  %3 = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !83
+  store <2 x ptr> %3, ptr %i.ag, align 8, !tbaa !83
   store ptr %i.ak, ptr %i.ai, align 8, !tbaa !108
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, i8 0, i64 24, i1 false), !tbaa !83
   %.not10.i.i.i = icmp eq ptr %i.c, %1
@@ -2955,11 +2955,11 @@ _ZN11flatbuffers13BinarySectionC2EOS0_.exit.i.i.i.i: ; preds = %_ZNKSt7__cxx1112
   store i32 %i.az, ptr %i.ax, align 8, !tbaa !114, !alias.scope !782
   %i.ba = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 40
   %i.bb = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 40 ; 3 uses
-  %4 = load <2 x ptr>, ptr %i.bb, align 8, !tbaa !83, !alias.scope !783
-  store <2 x ptr> %4, ptr %i.ba, align 8, !tbaa !83, !alias.scope !782
   %i.bc = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 56
   %i.bd = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 56
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !108, !alias.scope !783
+  %4 = load <2 x ptr>, ptr %i.bb, align 8, !tbaa !83, !alias.scope !783
+  store <2 x ptr> %4, ptr %i.ba, align 8, !tbaa !83, !alias.scope !782
   store ptr %i.be, ptr %i.bc, align 8, !tbaa !108, !alias.scope !782
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i8 0, i64 24, i1 false), !tbaa !83, !alias.scope !783
   tail call void @_ZNSt6vectorIN11flatbuffers12BinaryRegionESaIS1_EED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.bb) #30
@@ -3028,11 +3028,11 @@ _ZN11flatbuffers13BinarySectionC2EOS0_.exit.i.i.i.i23: ; preds = %_ZNKSt7__cxx11
   store i32 %i.ca, ptr %i.by, align 8, !tbaa !114, !alias.scope !785
   %i.cb = getelementptr inbounds nuw i8, ptr %.012.i.i.i18, i64 40
   %i.cc = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 40 ; 3 uses
-  %5 = load <2 x ptr>, ptr %i.cc, align 8, !tbaa !83, !alias.scope !786
-  store <2 x ptr> %5, ptr %i.cb, align 8, !tbaa !83, !alias.scope !785
   %i.cd = getelementptr inbounds nuw i8, ptr %.012.i.i.i18, i64 56
   %i.ce = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 56
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !108, !alias.scope !786
+  %5 = load <2 x ptr>, ptr %i.cc, align 8, !tbaa !83, !alias.scope !786
+  store <2 x ptr> %5, ptr %i.cb, align 8, !tbaa !83, !alias.scope !785
   store ptr %i.cf, ptr %i.cd, align 8, !tbaa !108, !alias.scope !785
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.cc, i8 0, i64 24, i1 false), !tbaa !83, !alias.scope !786
   tail call void @_ZNSt6vectorIN11flatbuffers12BinaryRegionESaIS1_EED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %i.cc) #30

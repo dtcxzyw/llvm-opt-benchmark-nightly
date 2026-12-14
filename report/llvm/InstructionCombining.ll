@@ -205,27 +205,27 @@ bb.a:
   %.sroa.36.0.copyload = load ptr, ptr %.sroa.36.0..sroa_idx, align 8, !tbaa !239
   %.sroa.47.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24
   %.sroa.47.0.copyload = load ptr, ptr %.sroa.47.0..sroa_idx, align 8, !tbaa !315 ; 6 uses
-  %i.h = icmp ne ptr %i.b, %i.e
-  %i.i = icmp ne ptr %i.c, %i.g
+  %i.h = icmp ne ptr %i.e, %i.b
+  %i.i = icmp ne ptr %i.g, %i.c
   %.not3.i1.i.i.i.i = select i1 %i.h, i1 %i.i, i1 false
   br i1 %.not3.i1.i.i.i.i, label %.lr.ph.i.i.i.i, label %"_ZSt6all_ofIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0EbT_SA_T0_.exit"
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.a
-  %2 = ptrtoint ptr %i.b to i64
-  %3 = ptrtoint ptr %i.c to i64
+  %2 = insertelement <2 x ptr> poison, ptr %i.c, i64 0
+  %3 = insertelement <2 x ptr> %2, ptr %i.b, i64 1
+  %4 = ptrtoint <2 x ptr> %3 to <2 x i64>
   %i.j = getelementptr inbounds nuw i8, ptr %.sroa.47.0.copyload, i64 8 ; 6 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.sroa.47.0.copyload, i64 12 ; 2 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.k, %.lr.ph.i.i.i.i
-  %.sroa.4.0.i.i.i = phi ptr [ %i.b, %.lr.ph.i.i.i.i ], [ %6, %bb.k ] ; 3 uses
-  %.sroa.04.0.i.i.i.a = phi ptr [ %i.c, %.lr.ph.i.i.i.i ], [ %7, %bb.k ] ; 3 uses
-  %4 = phi i64 [ %2, %.lr.ph.i.i.i.i ], [ %10, %bb.k ] ; 2 uses
-  %5 = phi i64 [ %3, %.lr.ph.i.i.i.i ], [ %9, %bb.k ] ; 2 uses
+  %.sroa.04.0.i.i.i = phi <2 x i64> [ %4, %.lr.ph.i.i.i.i ], [ %8, %bb.k ] ; 3 uses
+  %.sroa.04.0.i.i.i.a = phi ptr [ %i.c, %.lr.ph.i.i.i.i ], [ %10, %bb.k ] ; 2 uses
+  %5 = phi ptr [ %i.b, %.lr.ph.i.i.i.i ], [ %9, %bb.k ] ; 2 uses
   %i.l = load ptr, ptr %.sroa.04.0.copyload, align 8, !tbaa !311, !noalias !739 ; 2 uses
   %i.m = getelementptr inbounds i8, ptr %i.l, i64 -8
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !147, !noalias !739 ; 2 uses
-  %i.o = ptrtoint ptr %.sroa.4.0.i.i.i to i64
+  %i.o = ptrtoint ptr %5 to i64
   %i.p = ptrtoint ptr %i.n to i64
   %i.q = sub i64 %i.o, %i.p
   %i.r = lshr exact i64 %i.q, 5
@@ -254,7 +254,7 @@ bb.b:                                             ; preds = %bb.k, %.lr.ph.i.i.i
   br i1 %.not.i.i.i.i.i.i, label %bb.c, label %"_ZSt11find_if_notIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0ET_SA_SA_T0_.exit.loopexit.i"
 
 bb.c:                                             ; preds = %bb.b
-  %i.an = load ptr, ptr %.sroa.4.0.i.i.i, align 8, !tbaa !115, !noalias !739 ; 3 uses
+  %i.an = load ptr, ptr %5, align 8, !tbaa !115, !noalias !739 ; 3 uses
   %i.ao = load ptr, ptr %.sroa.04.0.i.i.i.a, align 8, !tbaa !115, !noalias !739 ; 3 uses
   %i.ap = load ptr, ptr %.sroa.36.0.copyload, align 8, !tbaa !202, !noalias !739 ; 2 uses
   %i.aq = icmp eq ptr %i.an, %i.ap
@@ -305,27 +305,29 @@ bb.j:                                             ; preds = %bb.h
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i, %bb.f, %bb.e
-  %6 = getelementptr inbounds nuw i8, ptr %.sroa.4.0.i.i.i, i64 32 ; 3 uses
-  %7 = getelementptr inbounds nuw i8, ptr %.sroa.04.0.i.i.i.a, i64 32 ; 3 uses
-  %8 = icmp ne ptr %6, %i.e
-  %i.bg = icmp ne ptr %7, %i.g
-  %.not3.i.i.i.i.i = select i1 %8, i1 %i.bg, i1 false
-  %9 = ptrtoint ptr %7 to i64                     ; 2 uses
-  %10 = ptrtoint ptr %6 to i64                    ; 2 uses
+  %6 = inttoptr <2 x i64> %.sroa.04.0.i.i.i to <2 x ptr>
+  %7 = getelementptr inbounds nuw i8, <2 x ptr> %6, i64 32 ; 3 uses
+  %8 = ptrtoint <2 x ptr> %7 to <2 x i64>         ; 2 uses
+  %9 = extractelement <2 x ptr> %7, i64 1         ; 2 uses
+  %i.bg = icmp ne ptr %9, %i.e
+  %10 = extractelement <2 x ptr> %7, i64 0        ; 2 uses
+  %11 = icmp ne ptr %10, %i.g
+  %.not3.i.i.i.i.i = select i1 %i.bg, i1 %11, i1 false
   br i1 %.not3.i.i.i.i.i, label %bb.b, label %"_ZSt11find_if_notIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0ET_SA_SA_T0_.exit.loopexit.i", !llvm.loop !733
 
 "_ZSt11find_if_notIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0ET_SA_SA_T0_.exit.loopexit.i": ; preds = %bb.k, %bb.g, %bb.b
-  %.ph.i = phi i64 [ %10, %bb.k ], [ %4, %bb.b ], [ %4, %bb.g ]
-  %.ph10.i = phi i64 [ %9, %bb.k ], [ %5, %bb.b ], [ %5, %bb.g ]
-  %i.bh = inttoptr i64 %.ph10.i to ptr
-  %i.bi = inttoptr i64 %.ph.i to ptr
+  %.sroa.04.1.i.i.ph.i = phi <2 x i64> [ %8, %bb.k ], [ %.sroa.04.0.i.i.i, %bb.g ], [ %.sroa.04.0.i.i.i, %bb.b ] ; 2 uses
+  %.pre8.i = extractelement <2 x i64> %.sroa.04.1.i.i.ph.i, i64 1
+  %i.bh = inttoptr i64 %.pre8.i to ptr
+  %.pre10.i = extractelement <2 x i64> %.sroa.04.1.i.i.ph.i, i64 0
+  %i.bi = inttoptr i64 %.pre10.i to ptr
   br label %"_ZSt6all_ofIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0EbT_SA_T0_.exit"
 
 "_ZSt6all_ofIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0EbT_SA_T0_.exit": ; preds = %bb.a, %"_ZSt11find_if_notIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0ET_SA_SA_T0_.exit.loopexit.i"
-  %i.bj = phi ptr [ %i.b, %bb.a ], [ %i.bi, %"_ZSt11find_if_notIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0ET_SA_SA_T0_.exit.loopexit.i" ]
-  %i.bk = phi ptr [ %i.c, %bb.a ], [ %i.bh, %"_ZSt11find_if_notIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0ET_SA_SA_T0_.exit.loopexit.i" ]
-  %i.bl = icmp eq ptr %i.e, %i.bj
-  %i.bm = icmp eq ptr %i.g, %i.bk
+  %i.bj = phi ptr [ %i.bi, %"_ZSt11find_if_notIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0ET_SA_SA_T0_.exit.loopexit.i" ], [ %i.c, %bb.a ]
+  %i.bk = phi ptr [ %i.bh, %"_ZSt11find_if_notIN4llvm6detail12zip_shortestIJPNS0_3UseES4_EEEZNS0_16InstCombinerImpl24foldBinopWithPhiOperandsERNS0_14BinaryOperatorEE3$_0ET_SA_SA_T0_.exit.loopexit.i" ], [ %i.b, %bb.a ]
+  %i.bl = icmp eq ptr %i.e, %i.bk
+  %i.bm = icmp eq ptr %i.g, %i.bj
   %i.bn = select i1 %i.bl, i1 true, i1 %i.bm
   ret i1 %i.bn
 }

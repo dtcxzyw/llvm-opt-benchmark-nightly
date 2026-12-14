@@ -204,8 +204,8 @@ define dso_local ptr @RM_CreateStringFromStreamID(ptr nofree noundef captures(ad
 bb.a:
   %2 = alloca %struct.streamID, align 16          ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #31
-  %i.a = load <2 x i64>, ptr %1, align 8, !tbaa !673
-  store <2 x i64> %i.a, ptr %2, align 16, !tbaa !673
+  %i.a = load <2 x i64>, ptr %1, align 8
+  store <2 x i64> %i.a, ptr %2, align 16
   %i.b = call ptr @createObjectFromStreamID(ptr noundef nonnull %2) #31 ; 2 uses
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %autoMemoryAdd.exit, label %bb.b
@@ -608,8 +608,8 @@ bb.a:
   br i1 %i.b, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = load <2 x i64>, ptr %2, align 16, !tbaa !673
-  store <2 x i64> %i.c, ptr %1, align 8, !tbaa !673
+  %i.c = load <2 x i64>, ptr %2, align 16
+  store <2 x i64> %i.c, ptr %1, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -1012,8 +1012,8 @@ bb.s:                                             ; preds = %bb.q, %bb.p
   br i1 %i.c, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %i.af = load <2 x i64>, ptr %2, align 8, !tbaa !673
-  store <2 x i64> %i.af, ptr %6, align 16, !tbaa !673
+  %i.af = load <2 x i64>, ptr %2, align 8
+  store <2 x i64> %i.af, ptr %6, align 16
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %bb.s
@@ -1060,8 +1060,8 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z
   br i1 %i.d, label %bb.ac, label %bb.ad
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.av = load <2 x i64>, ptr %5, align 16, !tbaa !673
-  store <2 x i64> %i.av, ptr %2, align 8, !tbaa !673
+  %i.av = load <2 x i64>, ptr %5, align 16
+  store <2 x i64> %i.av, ptr %2, align 8
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ab, %bb.ac, %bb.v, %bb.w
@@ -1131,8 +1131,8 @@ bb.i:                                             ; preds = %bb.g
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !874
   %i.q = tail call i64 @kvobjAllocSize(ptr noundef nonnull %i.e) #31
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #31
-  %i.r = load <2 x i64>, ptr %1, align 8, !tbaa !673
-  store <2 x i64> %i.r, ptr %2, align 16, !tbaa !673
+  %i.r = load <2 x i64>, ptr %1, align 8
+  store <2 x i64> %i.r, ptr %2, align 16
   %i.s = call i32 @streamDeleteItem(ptr noundef %i.p, ptr noundef nonnull %2) #31
   %.not23 = icmp eq i32 %i.s, 0
   br i1 %.not23, label %bb.l, label %bb.j
@@ -1535,8 +1535,8 @@ modulePopulateReplicationInfoStructure.exit.thread: ; preds = %bb.q
   %i.cy = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7448), align 8, !tbaa !895
   store i32 %i.cy, ptr %i.aa, align 8, !tbaa !896
   store <2 x ptr> <ptr getelementptr inbounds nuw (i8, ptr @server, i64 7148), ptr getelementptr inbounds nuw (i8, ptr @server, i64 7189)>, ptr %i.ab, align 8, !tbaa !804
-  %i.cz = load <2 x i64>, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7232), align 8, !tbaa !818
-  store <2 x i64> %i.cz, ptr %i.ac, align 8, !tbaa !673
+  %i.cz = load <2 x i64>, ptr getelementptr inbounds nuw (i8, ptr @server, i64 7232), align 8
+  store <2 x i64> %i.cz, ptr %i.ac, align 8
   br label %moduleInitKey.exit
 
 modulePopulateReplicationInfoStructure.exit:      ; preds = %bb.q

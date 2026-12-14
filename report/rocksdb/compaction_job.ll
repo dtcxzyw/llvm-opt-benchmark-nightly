@@ -205,7 +205,7 @@ bb.bp:                                            ; preds = %.noexc200, %bb.bo
           to label %.thread428 unwind label %bb.as
 
 .thread428:                                       ; preds = %bb.aq, %bb.bp, %bb.bk, %bb.bj
-  %.0430 = phi ptr [ %.0, %bb.bj ], [ %.0, %bb.bp ], [ %.0, %bb.bk ], [ %i.c, %bb.aq ] ; 5 uses
+  %.0430 = phi ptr [ %.0, %bb.bj ], [ %.0, %bb.bp ], [ %.0, %bb.bk ], [ %i.c, %bb.aq ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %31) #37
   %i.kt = getelementptr inbounds nuw i8, ptr %31, i64 16 ; 8 uses
   store ptr %i.kt, ptr %31, align 8, !tbaa !385
@@ -222,7 +222,7 @@ bb.bq:                                            ; preds = %.thread428
   store i64 %i.kw, ptr %i.kv, align 8, !tbaa !634
   %i.kx = getelementptr inbounds nuw i8, ptr %32, i64 24
   store i64 0, ptr %i.kx, align 8, !tbaa !607
-  %i.ky = getelementptr inbounds nuw i8, ptr %32, i64 32
+  %i.ky = getelementptr inbounds nuw i8, ptr %32, i64 32 ; 2 uses
   store i64 72057594037927935, ptr %i.ky, align 8, !tbaa !1094
   %i.kz = getelementptr inbounds nuw i8, ptr %32, i64 40
   store i64 0, ptr %i.kz, align 8, !tbaa !1095
@@ -381,8 +381,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit223: ; preds = %_Z
           to label %bb.cc unwind label %bb.cr     ; 0 uses
 
 bb.cc:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit223
-  %43 = load <4 x i64>, ptr %i.lk, align 8, !tbaa !423
-  store <4 x i64> %43, ptr %i.kv, align 8, !tbaa !423
+  %43 = load <2 x i64>, ptr %i.lk, align 8
+  store <2 x i64> %43, ptr %i.kv, align 8
+  %44 = getelementptr inbounds nuw i8, ptr %.0430, i64 32
+  %45 = load <2 x i64>, ptr %44, align 8
+  store <2 x i64> %45, ptr %i.ky, align 8
   %i.mp = getelementptr inbounds nuw i8, ptr %.0430, i64 192
   %i.mq = load i64, ptr %i.mp, align 8, !tbaa !1712
   br label %bb.cj
@@ -785,8 +788,8 @@ bb.a:
 
 .noexc:                                           ; preds = %bb.a
   %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 1552
-  %i.aq = load <2 x i64>, ptr %i.ap, align 8, !tbaa !423
-  store <2 x i64> %i.aq, ptr %i.ae, align 8, !tbaa !423
+  %i.aq = load <2 x i64>, ptr %i.ap, align 8
+  store <2 x i64> %i.aq, ptr %i.ae, align 8
   %i.ar = getelementptr inbounds nuw i8, ptr %3, i64 448
   %i.as = getelementptr inbounds nuw i8, ptr %2, i64 1568 ; 2 uses
   %i.at = invoke noundef nonnull align 8 dereferenceable(3432) ptr @_ZN7rocksdb10autovectorINS_12FileMetaDataELm8EE6assignERKS2_(ptr noundef nonnull align 8 dereferenceable(3432) %i.ar, ptr noundef nonnull align 8 dereferenceable(3432) %i.as)
@@ -1189,7 +1192,7 @@ bb.bb:                                            ; preds = %bb.ba
   store i64 %i.ja, ptr %i.iz, align 8, !tbaa !634
   %i.jb = getelementptr inbounds nuw i8, ptr %21, i64 24
   store i64 0, ptr %i.jb, align 8, !tbaa !607
-  %i.jc = getelementptr inbounds nuw i8, ptr %21, i64 32
+  %i.jc = getelementptr inbounds nuw i8, ptr %21, i64 32 ; 2 uses
   store i64 72057594037927935, ptr %i.jc, align 8, !tbaa !1094
   %i.jd = getelementptr inbounds nuw i8, ptr %21, i64 40
   store i64 0, ptr %i.jd, align 8, !tbaa !1095
@@ -1259,7 +1262,7 @@ bb.bc:                                            ; preds = %bb.bb
   store i64 %i.kj, ptr %i.kh, align 8, !tbaa !634
   %i.kk = getelementptr inbounds nuw i8, ptr %22, i64 24
   store i64 0, ptr %i.kk, align 8, !tbaa !607
-  %i.kl = getelementptr inbounds nuw i8, ptr %22, i64 32
+  %i.kl = getelementptr inbounds nuw i8, ptr %22, i64 32 ; 2 uses
   store i64 72057594037927935, ptr %i.kl, align 8, !tbaa !1094
   %i.km = getelementptr inbounds nuw i8, ptr %22, i64 40
   store i64 0, ptr %i.km, align 8, !tbaa !1095
@@ -1267,9 +1270,11 @@ bb.bc:                                            ; preds = %bb.bb
           to label %bb.bd unwind label %bb.bl     ; 0 uses
 
 bb.bd:                                            ; preds = %bb.bc
-  %28 = load <4 x i64>, ptr %i.kh, align 8, !tbaa !423
+  %28 = load <2 x i64>, ptr %i.kh, align 8, !tbaa !423
   %i.ko = load i64, ptr %i.kh, align 8, !tbaa !634
-  store <4 x i64> %28, ptr %i.iz, align 8, !tbaa !423
+  store <2 x i64> %28, ptr %i.iz, align 8, !tbaa !423
+  %29 = load <2 x i64>, ptr %i.kl, align 8
+  store <2 x i64> %29, ptr %i.jc, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %22) #37
   %i.kp = getelementptr inbounds nuw i8, ptr %21, i64 200
   store i64 %spec.select, ptr %i.kp, align 8, !tbaa !1085

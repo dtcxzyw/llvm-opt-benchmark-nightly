@@ -205,6 +205,7 @@ bb.u:                                             ; preds = %bb.t
   %i.ku = ptrtoint ptr %scevgep21.i.i to i64
   %.idx = shl nuw nsw i64 %i.ks, 4                ; 2 uses
   %i.kv = getelementptr inbounds nuw i8, ptr %i.km, i64 %.idx ; 2 uses
+  %.sroa.0706.8.vec.insert = insertelement <2 x i64> <i64 poison, i64 1>, i64 %i.ku, i64 0 ; 2 uses
   store ptr %i.dd, ptr %i.dc, align 8, !tbaa !56
   store i32 0, ptr %i.de, align 8, !tbaa !139
   store i32 3, ptr %i.df, align 4, !tbaa !140
@@ -474,8 +475,8 @@ bb.ac:                                            ; preds = %"_ZN9__gnu_cxx5__op
   br label %bb.ad
 
 bb.ad:                                            ; preds = %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i", %.lr.ph.i.i.i.i.i
-  %67 = phi i64 [ %i.ku, %.lr.ph.i.i.i.i.i ], [ %69, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i" ] ; 3 uses
-  %.sroa.2.0.copyload.i.i.i.i.i = phi i32 [ 1, %.lr.ph.i.i.i.i.i ], [ %68, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i" ] ; 2 uses
+  %.sroa.04.0.i.i.i.i = phi <2 x i64> [ %.sroa.0706.8.vec.insert, %.lr.ph.i.i.i.i.i ], [ %.sroa.04.0.vec.insert.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i" ] ; 3 uses
+  %.sroa.2.0.copyload.i.i.i.i.i = phi i64 [ 1, %.lr.ph.i.i.i.i.i ], [ %68, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i" ] ; 2 uses
   %i.mc = phi ptr [ %scevgep21.i.i, %.lr.ph.i.i.i.i.i ], [ %i.mt, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i" ] ; 3 uses
   %i.md = load ptr, ptr %i.mc, align 8, !tbaa !343, !noalias !894 ; 5 uses
   %.not.i.i.i.i3.i.i.i = icmp eq ptr %i.md, null
@@ -486,7 +487,7 @@ bb.ae:                                            ; preds = %bb.ad
   %i.mf = load ptr, ptr %i.me, align 8, !tbaa !176, !noalias !894
   %i.mg = load ptr, ptr %i.mb, align 8, !tbaa !176, !noalias !894
   %i.mh = icmp eq ptr %i.mf, %i.mg
-  br i1 %i.mh, label %bb.af, label %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.loopexit.i.i"
+  br i1 %i.mh, label %bb.af, label %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.i.i"
 
 bb.af:                                            ; preds = %bb.ae
   %i.mi = load i8, ptr %i.md, align 8, !tbaa !181, !noalias !894
@@ -518,29 +519,26 @@ _ZL19peekThroughBitcastsPN4llvm5ValueE.exit.i.i.i.i.i.i.i.i: ; preds = %.lr.ph.i
 "_ZZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEENK3$_6clEPNS1_5ValueES6_.exit.i.i.i.i.i.i.i": ; preds = %.lr.ph.i6.i.i.i.i.i.i.i.i, %_ZL19peekThroughBitcastsPN4llvm5ValueE.exit.i.i.i.i.i.i.i.i
   %.04.lcssa.i5.i.i.i.i.i.i.i.i = phi ptr [ %.val.val.i.i.i.i.i, %_ZL19peekThroughBitcastsPN4llvm5ValueE.exit.i.i.i.i.i.i.i.i ], [ %i.mo, %.lr.ph.i6.i.i.i.i.i.i.i.i ]
   %i.mq = icmp eq ptr %.04.lcssa.i.i.i.i.i.i.i.i.i, %.04.lcssa.i5.i.i.i.i.i.i.i.i
-  br i1 %i.mq, label %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.i.i.i.i.i", label %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.loopexit.i.i"
+  br i1 %i.mq, label %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.i.i.i.i.i", label %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.i.i"
 
 "_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.i.i.i.i.i": ; preds = %"_ZZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEENK3$_6clEPNS1_5ValueES6_.exit.i.i.i.i.i.i.i"
   %i.mr = getelementptr inbounds nuw i8, ptr %i.mc, i64 8
   %i.ms = load i32, ptr %i.mr, align 8, !tbaa !344, !noalias !894
-  %.not2.i.i.i.i.i = icmp eq i32 %i.ms, %.sroa.2.0.copyload.i.i.i.i.i
-  br i1 %.not2.i.i.i.i.i, label %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i", label %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.loopexit.i.i"
+  %67 = trunc i64 %.sroa.2.0.copyload.i.i.i.i.i to i32
+  %.not2.i.i.i.i.i = icmp eq i32 %i.ms, %67
+  br i1 %.not2.i.i.i.i.i, label %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i", label %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.i.i"
 
 "_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.i.i.i.i.i", %bb.ad
-  %68 = add i32 %.sroa.2.0.copyload.i.i.i.i.i, 1
+  %68 = add nuw nsw i64 %.sroa.2.0.copyload.i.i.i.i.i, 1 ; 2 uses
   %i.mt = getelementptr inbounds nuw i8, ptr %i.mc, i64 16 ; 3 uses
+  %69 = ptrtoint ptr %i.mt to i64
+  %70 = insertelement <2 x i64> poison, i64 %69, i64 0
+  %.sroa.04.0.vec.insert.i.i.i.i = insertelement <2 x i64> %70, i64 %68, i64 1 ; 2 uses
   %.not.i.i.i3.i.i = icmp eq ptr %i.mt, %i.kv
-  %69 = ptrtoint ptr %i.mt to i64                 ; 2 uses
-  br i1 %.not.i.i.i3.i.i, label %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.loopexit.i.i", label %bb.ad, !llvm.loop !816
+  br i1 %.not.i.i.i3.i.i, label %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.i.i", label %bb.ad, !llvm.loop !816
 
-"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.loopexit.i.i": ; preds = %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i", %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.i.i.i.i.i", %"_ZZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEENK3$_6clEPNS1_5ValueES6_.exit.i.i.i.i.i.i.i", %bb.ae
-  %.ph.i.i = phi i64 [ %67, %bb.ae ], [ %67, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.i.i.i.i.i" ], [ %69, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i" ], [ %67, %"_ZZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEENK3$_6clEPNS1_5ValueES6_.exit.i.i.i.i.i.i.i" ]
-  %70 = inttoptr i64 %.ph.i.i to ptr
-  %71 = icmp eq ptr %i.kv, %70
-  br label %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.i.i"
-
-"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.i.i": ; preds = %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.loopexit.i.i", %"_ZN9__gnu_cxx5__ops8__negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EENS0_12_Iter_negateIT_EENS0_10_Iter_predIS9_EE.exit.i.i.i.i"
-  %72 = phi i1 [ true, %"_ZN9__gnu_cxx5__ops8__negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EENS0_12_Iter_negateIT_EENS0_10_Iter_predIS9_EE.exit.i.i.i.i" ], [ %71, %"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.loopexit.i.i" ] ; 2 uses
+"_ZSt9__find_ifIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EEET_SJ_SJ_T0_St18input_iterator_tag.exit.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i", %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.i.i.i.i.i", %"_ZZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEENK3$_6clEPNS1_5ValueES6_.exit.i.i.i.i.i.i.i", %bb.ae, %"_ZN9__gnu_cxx5__ops8__negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EENS0_12_Iter_negateIT_EENS0_10_Iter_predIS9_EE.exit.i.i.i.i"
+  %.sroa.04.1.i.i.i.i = phi <2 x i64> [ %.sroa.0706.8.vec.insert, %"_ZN9__gnu_cxx5__ops8__negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EENS0_12_Iter_negateIT_EENS0_10_Iter_predIS9_EE.exit.i.i.i.i" ], [ %.sroa.04.0.i.i.i.i, %bb.ae ], [ %.sroa.04.0.i.i.i.i, %"_ZZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEENK3$_6clEPNS1_5ValueES6_.exit.i.i.i.i.i.i.i" ], [ %.sroa.04.0.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.i.i.i.i.i" ], [ %.sroa.04.0.vec.insert.i.i.i.i, %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0EclINS4_6detail14zip_enumeratorIJNSA_14index_iteratorEPSt4pairIPNS4_5ValueEiEEEEEEbT_.exit.thread1.i.i.i.i.i" ]
   %i.mu = icmp eq ptr %.val1.i.i.i.i, %i.ej
   br i1 %i.mu, label %"_ZN9__gnu_cxx5__ops12_Iter_negateIZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERN4llvm11InstructionEE3$_0ED2Ev.exit.i.i.i.i", label %bb.ag
 
@@ -599,6 +597,9 @@ bb.al:                                            ; preds = %"_ZSt6all_ofIN4llvm
   br label %bb.am
 
 bb.am:                                            ; preds = %"_ZSt6all_ofIN4llvm6detail14zip_enumeratorIJNS1_14index_iteratorEPSt4pairIPNS0_5ValueEiEEEEZN12_GLOBAL__N_113VectorCombine21foldShuffleToIdentityERNS0_11InstructionEE3$_0EbT_SF_T0_.exit.i", %bb.al
+  %.sroa.05.0.vec.extract.i.i = extractelement <2 x i64> %.sroa.04.1.i.i.i.i, i64 0
+  %71 = inttoptr i64 %.sroa.05.0.vec.extract.i.i to ptr
+  %72 = icmp eq ptr %i.kv, %71                    ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %38)
   %i.nf = load ptr, ptr %i.dc, align 8, !tbaa !56 ; 2 uses
   %i.ng = icmp eq ptr %i.nf, %i.dd

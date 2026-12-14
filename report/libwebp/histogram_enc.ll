@@ -205,11 +205,11 @@ bb.x:                                             ; preds = %DivRound.exit.us.i
   %i.ph = getelementptr inbounds nuw i8, ptr %.07079.us.i, i64 3256
   store i64 %i.pg, ptr %i.ph, align 8, !tbaa !71
   %i.pi = getelementptr inbounds nuw i8, ptr %.07079.us.i, i64 3264
-  %i.pj = load <2 x i64>, ptr %i.b, align 16, !tbaa !42
-  store <2 x i64> %i.pj, ptr %i.pi, align 8, !tbaa !42
-  %29 = getelementptr inbounds nuw i8, ptr %.07079.us.i, i64 3280
-  %30 = load <2 x i64>, ptr %i.od, align 16, !tbaa !42
-  store <2 x i64> %30, ptr %29, align 8, !tbaa !42
+  %i.pj = load <2 x i64>, ptr %i.b, align 16
+  store <2 x i64> %i.pj, ptr %i.pi, align 8
+  %29 = load <2 x i64>, ptr %i.od, align 16
+  %30 = getelementptr inbounds nuw i8, ptr %.07079.us.i, i64 3280
+  store <2 x i64> %29, ptr %30, align 8
   %i.pk = load i64, ptr %i.oe, align 16, !tbaa !42
   %i.pl = getelementptr inbounds nuw i8, ptr %.07079.us.i, i64 3296
   store i64 %i.pk, ptr %i.pl, align 8, !tbaa !42

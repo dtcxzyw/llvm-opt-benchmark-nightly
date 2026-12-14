@@ -55,18 +55,18 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.lcssa, i64 16
-  %1 = load ptr, ptr %i.j, align 8, !tbaa !92
-  %2 = load <2 x ptr>, ptr %i.h, align 8, !tbaa !93
-  store <2 x ptr> %2, ptr %i.i, align 8, !tbaa !93
-  %3 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 24
-  %4 = load ptr, ptr %3, align 8, !tbaa !94
+  %1 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 24
+  %2 = load ptr, ptr %1, align 8, !tbaa !92
+  %3 = load ptr, ptr %i.j, align 8, !tbaa !93
+  %4 = load <2 x ptr>, ptr %i.h, align 8, !tbaa !94
+  store <2 x ptr> %4, ptr %i.i, align 8, !tbaa !94
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 40
-  store ptr %4, ptr %i.k, align 8, !tbaa !30
+  store ptr %2, ptr %i.k, align 8, !tbaa !30
   %i.l = getelementptr inbounds nuw i8, ptr %.lcssa, i64 32
   %i.m = load i64, ptr %i.l, align 8, !tbaa !95   ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   store i64 %i.m, ptr %i.n, align 8, !tbaa !31
-  %.not = icmp eq ptr %1, null
+  %.not = icmp eq ptr %3, null
   %.not45 = icmp eq i64 %i.m, 0
   %or.cond = select i1 %.not, i1 true, i1 %.not45
   br i1 %or.cond, label %bb.b, label %bb.c
@@ -469,9 +469,9 @@ attributes #13 = { noreturn nounwind }
 !89 = !{i64 0, i64 8, !88, i64 8, i64 8, !88, i64 16, i64 4, !49, i64 20, i64 4, !49, i64 24, i64 8, !88, i64 32, i64 8, !44}
 !90 = !{!21, !6, i64 4}
 !91 = !{!"", !6, i64 0, !9, i64 8, !9, i64 16, !9, i64 24, !19, i64 32}
-!92 = !{!91, !9, i64 16}
-!93 = !{!9, !9, i64 0}
-!94 = !{!91, !9, i64 24}
+!92 = !{!91, !9, i64 24}
+!93 = !{!91, !9, i64 16}
+!94 = !{!9, !9, i64 0}
 !95 = !{!91, !19, i64 32}
 !96 = !{!29, !9, i64 24}
 !97 = !{!21, !6, i64 24}

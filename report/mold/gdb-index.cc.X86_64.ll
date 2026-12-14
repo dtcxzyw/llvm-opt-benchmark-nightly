@@ -205,12 +205,12 @@ _ZNKSt6vectorIN4mold8CompunitESaIS1_EE12_M_check_lenEmPKc.exit.i.i: ; preds = %b
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dx, i8 0, i64 24, i1 false), !tbaa !129
   %i.ec = getelementptr inbounds nuw i8, ptr %i.dv, i64 56
   %i.ed = getelementptr inbounds nuw i8, ptr %.sroa.016.030.i, i64 56 ; 2 uses
-  %19 = load <2 x ptr>, ptr %i.ed, align 8, !tbaa !133
-  store <2 x ptr> %19, ptr %i.ec, align 8, !tbaa !133
-  %20 = getelementptr inbounds nuw i8, ptr %i.dv, i64 72
-  %21 = getelementptr inbounds nuw i8, ptr %.sroa.016.030.i, i64 72
-  %22 = load ptr, ptr %21, align 8, !tbaa !135
-  store ptr %22, ptr %20, align 8, !tbaa !135
+  %19 = getelementptr inbounds nuw i8, ptr %i.dv, i64 72
+  %20 = getelementptr inbounds nuw i8, ptr %.sroa.016.030.i, i64 72
+  %21 = load ptr, ptr %20, align 8, !tbaa !135
+  %22 = load <2 x ptr>, ptr %i.ed, align 8, !tbaa !133
+  store <2 x ptr> %22, ptr %i.ec, align 8, !tbaa !133
+  store ptr %21, ptr %19, align 8, !tbaa !135
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ed, i8 0, i64 24, i1 false), !tbaa !133
   %.not10.i.i.i.i.i = icmp eq ptr %.sroa.034.1, %i.cw
   br i1 %.not10.i.i.i.i.i, label %_ZNSt6vectorIN4mold8CompunitESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i, label %.lr.ph.i.i.i.i.i
@@ -613,11 +613,11 @@ _ZNSt6vectorISt4pairImmESaIS1_EEaSEOS3_.exit.i:   ; preds = %bb.b, %.lr.ph
   %i.ad = load ptr, ptr %i.ab, align 8, !tbaa !136 ; 3 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %i.p, i64 72 ; 2 uses
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !135
-  %8 = load <2 x ptr>, ptr %i.ac, align 8, !tbaa !133
-  store <2 x ptr> %8, ptr %i.ab, align 8, !tbaa !133
-  %9 = getelementptr inbounds nuw i8, ptr %i.o, i64 72
-  %10 = load ptr, ptr %9, align 8, !tbaa !135
-  store ptr %10, ptr %i.ae, align 8, !tbaa !135
+  %8 = getelementptr inbounds nuw i8, ptr %i.o, i64 72
+  %9 = load ptr, ptr %8, align 8, !tbaa !135
+  %10 = load <2 x ptr>, ptr %i.ac, align 8, !tbaa !133
+  store <2 x ptr> %10, ptr %i.ab, align 8, !tbaa !133
+  store ptr %9, ptr %i.ae, align 8, !tbaa !135
   %.not.i.i.i.i.i4.i = icmp eq ptr %i.ad, null
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ac, i8 0, i64 24, i1 false), !tbaa !133
   br i1 %.not.i.i.i.i.i4.i, label %_ZN4mold8CompunitaSEOS0_.exit, label %bb.c
@@ -678,11 +678,11 @@ _ZNSt6vectorISt4pairImmESaIS1_EEaSEOS3_.exit.i25: ; preds = %bb.f, %bb.e
   %i.bg = load ptr, ptr %i.be, align 8, !tbaa !136 ; 3 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %i.as, i64 72 ; 2 uses
   %i.bi = load ptr, ptr %i.bh, align 8, !tbaa !135
-  %11 = load <2 x ptr>, ptr %i.bf, align 8, !tbaa !133
-  store <2 x ptr> %11, ptr %i.be, align 8, !tbaa !133
-  %12 = getelementptr inbounds nuw i8, ptr %i.ar, i64 72
-  %13 = load ptr, ptr %12, align 8, !tbaa !135
-  store ptr %13, ptr %i.bh, align 8, !tbaa !135
+  %11 = getelementptr inbounds nuw i8, ptr %i.ar, i64 72
+  %12 = load ptr, ptr %11, align 8, !tbaa !135
+  %13 = load <2 x ptr>, ptr %i.bf, align 8, !tbaa !133
+  store <2 x ptr> %13, ptr %i.be, align 8, !tbaa !133
+  store ptr %12, ptr %i.bh, align 8, !tbaa !135
   %.not.i.i.i.i.i4.i26 = icmp eq ptr %i.bg, null
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bf, i8 0, i64 24, i1 false), !tbaa !133
   br i1 %.not.i.i.i.i.i4.i26, label %_ZN4mold8CompunitaSEOS0_.exit27, label %bb.g
@@ -806,11 +806,11 @@ _ZNSt6vectorISt4pairImmESaIS1_EEaSEOS3_.exit.i:   ; preds = %bb.d, %bb.c
   %i.y = load ptr, ptr %i.w, align 8, !tbaa !136  ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.k, i64 72 ; 2 uses
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !135
-  %5 = load <2 x ptr>, ptr %i.x, align 8, !tbaa !133
-  store <2 x ptr> %5, ptr %i.w, align 8, !tbaa !133
-  %6 = getelementptr inbounds nuw i8, ptr %i.c, i64 72
-  %7 = load ptr, ptr %6, align 8, !tbaa !135
-  store ptr %7, ptr %i.z, align 8, !tbaa !135
+  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 72
+  %6 = load ptr, ptr %5, align 8, !tbaa !135
+  %7 = load <2 x ptr>, ptr %i.x, align 8, !tbaa !133
+  store <2 x ptr> %7, ptr %i.w, align 8, !tbaa !133
+  store ptr %6, ptr %i.z, align 8, !tbaa !135
   %.not.i.i.i.i.i4.i = icmp eq ptr %i.y, null
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.x, i8 0, i64 24, i1 false), !tbaa !133
   br i1 %.not.i.i.i.i.i4.i, label %_ZN4mold8CompunitaSEOS0_.exit, label %bb.e
@@ -1213,11 +1213,11 @@ _ZNSt6vectorISt4pairImmESaIS1_EEaSEOS3_.exit.i:   ; preds = %bb.b, %.lr.ph
   %i.aj = load ptr, ptr %i.ah, align 8, !tbaa !136 ; 3 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %.sroa.08.012, i64 72 ; 2 uses
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !135
-  %4 = load <2 x ptr>, ptr %i.ai, align 8, !tbaa !133
-  store <2 x ptr> %4, ptr %i.ah, align 8, !tbaa !133
-  %5 = getelementptr inbounds i8, ptr %.sroa.08.012, i64 -8
-  %6 = load ptr, ptr %5, align 8, !tbaa !135
-  store ptr %6, ptr %i.ak, align 8, !tbaa !135
+  %4 = getelementptr inbounds i8, ptr %.sroa.08.012, i64 -8
+  %5 = load ptr, ptr %4, align 8, !tbaa !135
+  %6 = load <2 x ptr>, ptr %i.ai, align 8, !tbaa !133
+  store <2 x ptr> %6, ptr %i.ah, align 8, !tbaa !133
+  store ptr %5, ptr %i.ak, align 8, !tbaa !135
   %.not.i.i.i.i.i4.i = icmp eq ptr %i.aj, null
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ai, i8 0, i64 24, i1 false), !tbaa !133
   br i1 %.not.i.i.i.i.i4.i, label %_ZN4mold8CompunitaSEOS0_.exit, label %bb.c
@@ -1270,16 +1270,16 @@ _ZNSt6vectorISt4pairImmESaIS1_EEaSEOS3_.exit.i2:  ; preds = %bb.d, %._crit_edge
   %i.bd = getelementptr inbounds nuw i8, ptr %.sroa.08.0.lcssa, i64 56 ; 2 uses
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !136 ; 3 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %.sroa.08.0.lcssa, i64 72 ; 2 uses
-  %i.bg = load ptr, ptr %i.bf, align 8, !tbaa !135
+  %7 = load ptr, ptr %i.bf, align 8, !tbaa !135
+  %i.bg = load ptr, ptr %i.i, align 8, !tbaa !135
   %i.bh = load <2 x ptr>, ptr %i.f, align 8, !tbaa !133
   store <2 x ptr> %i.bh, ptr %i.bd, align 8, !tbaa !133
-  %7 = load ptr, ptr %i.i, align 8, !tbaa !135
-  store ptr %7, ptr %i.bf, align 8, !tbaa !135
+  store ptr %i.bg, ptr %i.bf, align 8, !tbaa !135
   %.not.i.i.i.i.i4.i3 = icmp eq ptr %i.be, null
   br i1 %.not.i.i.i.i.i4.i3, label %_ZN4mold8CompunitD2Ev.exit, label %bb.e
 
 bb.e:                                             ; preds = %_ZNSt6vectorISt4pairImmESaIS1_EEaSEOS3_.exit.i2
-  %i.bi = ptrtoint ptr %i.bg to i64
+  %i.bi = ptrtoint ptr %7 to i64
   %i.bj = ptrtoint ptr %i.be to i64
   %i.bk = sub i64 %i.bi, %i.bj
   tail call void @_ZdlPvm(ptr noundef nonnull %i.be, i64 noundef %i.bk) #24

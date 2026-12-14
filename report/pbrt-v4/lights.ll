@@ -205,7 +205,7 @@ define linkonce_odr dso_local void @_ZN4pstd3pmr21polymorphic_allocatorISt4byteE
 bb.a:
   %9 = alloca %"class.pbrt::Transform", align 8   ; 2 uses
   %10 = alloca %"struct.pbrt::MediumInterface", align 8 ; 3 uses
-  %11 = alloca %"class.pbrt::Image", align 8      ; 17 uses
+  %11 = alloca %"class.pbrt::Image", align 8      ; 16 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %9, ptr noundef nonnull align 4 dereferenceable(128) %2, i64 128, i1 false), !tbaa.struct !48
   %i.a = load i64, ptr %3, align 8, !tbaa !49     ; 2 uses
   store i64 %i.a, ptr %10, align 8, !tbaa !49
@@ -216,23 +216,19 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.e = load i64, ptr %i.d, align 8, !tbaa !63
   store i64 %i.e, ptr %i.c, align 8, !tbaa !63
-  %12 = getelementptr inbounds nuw i8, ptr %11, i64 24
-  %13 = getelementptr inbounds nuw i8, ptr %11, i64 32
-  %i.f = getelementptr inbounds nuw i8, ptr %11, i64 40
-  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 40
-  %14 = load i64, ptr %i.g, align 8, !tbaa !182
-  store i64 %14, ptr %i.f, align 8, !tbaa !182
+  %i.f = getelementptr inbounds nuw i8, ptr %11, i64 24
+  %i.g = getelementptr inbounds nuw i8, ptr %11, i64 32
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 32
-  %15 = load i64, ptr %i.h, align 8, !tbaa !183
-  store i64 %15, ptr %13, align 8, !tbaa !183
+  %12 = load <2 x i64>, ptr %i.h, align 8, !tbaa !39
+  store <2 x i64> %12, ptr %i.g, align 8, !tbaa !39
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !122
-  store ptr %i.j, ptr %12, align 8, !tbaa !122
+  store ptr %i.j, ptr %i.f, align 8, !tbaa !122
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.i, i8 0, i64 24, i1 false), !tbaa !37
   %i.k = getelementptr inbounds nuw i8, ptr %11, i64 48
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 48
-  %i.m = load <2 x i64>, ptr %i.l, align 8, !tbaa !37
-  store <2 x i64> %i.m, ptr %i.k, align 8, !tbaa !37
+  %i.m = load <2 x i64>, ptr %i.l, align 8
+  store <2 x i64> %i.m, ptr %i.k, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %11, i64 64
   %i.o = getelementptr inbounds nuw i8, ptr %11, i64 72
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 72
@@ -635,7 +631,7 @@ define linkonce_odr dso_local void @_ZN4pstd3pmr21polymorphic_allocatorISt4byteE
 bb.a:
   %8 = alloca %"struct.pbrt::MediumInterface", align 8 ; 6 uses
   %9 = alloca %"class.pbrt::Spectrum", align 8    ; 2 uses
-  %10 = alloca %"class.pbrt::Image", align 8      ; 17 uses
+  %10 = alloca %"class.pbrt::Image", align 8      ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #37
   %i.a = load i64, ptr %3, align 8, !tbaa !49     ; 2 uses
   store i64 %i.a, ptr %8, align 8, !tbaa !49
@@ -649,23 +645,19 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.g = load i64, ptr %i.f, align 8, !tbaa !63
   store i64 %i.g, ptr %i.e, align 8, !tbaa !63
-  %11 = getelementptr inbounds nuw i8, ptr %10, i64 24
-  %12 = getelementptr inbounds nuw i8, ptr %10, i64 32
-  %i.h = getelementptr inbounds nuw i8, ptr %10, i64 40
-  %i.i = getelementptr inbounds nuw i8, ptr %6, i64 40
-  %13 = load i64, ptr %i.i, align 8, !tbaa !182
-  store i64 %13, ptr %i.h, align 8, !tbaa !182
+  %i.h = getelementptr inbounds nuw i8, ptr %10, i64 24
+  %i.i = getelementptr inbounds nuw i8, ptr %10, i64 32
   %i.j = getelementptr inbounds nuw i8, ptr %6, i64 32
-  %14 = load i64, ptr %i.j, align 8, !tbaa !183
-  store i64 %14, ptr %12, align 8, !tbaa !183
+  %11 = load <2 x i64>, ptr %i.j, align 8, !tbaa !39
+  store <2 x i64> %11, ptr %i.i, align 8, !tbaa !39
   %i.k = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 2 uses
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !122
-  store ptr %i.l, ptr %11, align 8, !tbaa !122
+  store ptr %i.l, ptr %i.h, align 8, !tbaa !122
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.k, i8 0, i64 24, i1 false), !tbaa !37
   %i.m = getelementptr inbounds nuw i8, ptr %10, i64 48
   %i.n = getelementptr inbounds nuw i8, ptr %6, i64 48
-  %i.o = load <2 x i64>, ptr %i.n, align 8, !tbaa !37
-  store <2 x i64> %i.o, ptr %i.m, align 8, !tbaa !37
+  %i.o = load <2 x i64>, ptr %i.n, align 8
+  store <2 x i64> %i.o, ptr %i.m, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %10, i64 64
   %i.q = getelementptr inbounds nuw i8, ptr %10, i64 72
   %i.r = getelementptr inbounds nuw i8, ptr %6, i64 72
@@ -1068,7 +1060,7 @@ bb.a:
   %12 = alloca %"class.pbrt::Spectrum", align 8   ; 2 uses
   %13 = alloca %"class.pbrt::Shape", align 8      ; 2 uses
   %14 = alloca %"class.pbrt::FloatTexture", align 8 ; 2 uses
-  %15 = alloca %"class.pbrt::Image", align 8      ; 17 uses
+  %15 = alloca %"class.pbrt::Image", align 8      ; 16 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #37
   %i.a = load i64, ptr %3, align 8, !tbaa !49     ; 2 uses
   store i64 %i.a, ptr %11, align 8, !tbaa !49
@@ -1086,23 +1078,19 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.i = load i64, ptr %i.h, align 8, !tbaa !63
   store i64 %i.i, ptr %i.g, align 8, !tbaa !63
-  %16 = getelementptr inbounds nuw i8, ptr %15, i64 24
-  %17 = getelementptr inbounds nuw i8, ptr %15, i64 32
-  %i.j = getelementptr inbounds nuw i8, ptr %15, i64 40
-  %i.k = getelementptr inbounds nuw i8, ptr %8, i64 40
-  %18 = load i64, ptr %i.k, align 8, !tbaa !182
-  store i64 %18, ptr %i.j, align 8, !tbaa !182
+  %i.j = getelementptr inbounds nuw i8, ptr %15, i64 24
+  %i.k = getelementptr inbounds nuw i8, ptr %15, i64 32
   %i.l = getelementptr inbounds nuw i8, ptr %8, i64 32
-  %19 = load i64, ptr %i.l, align 8, !tbaa !183
-  store i64 %19, ptr %17, align 8, !tbaa !183
+  %16 = load <2 x i64>, ptr %i.l, align 8, !tbaa !39
+  store <2 x i64> %16, ptr %i.k, align 8, !tbaa !39
   %i.m = getelementptr inbounds nuw i8, ptr %8, i64 24 ; 2 uses
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !122
-  store ptr %i.n, ptr %16, align 8, !tbaa !122
+  store ptr %i.n, ptr %i.j, align 8, !tbaa !122
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.m, i8 0, i64 24, i1 false), !tbaa !37
   %i.o = getelementptr inbounds nuw i8, ptr %15, i64 48
   %i.p = getelementptr inbounds nuw i8, ptr %8, i64 48
-  %i.q = load <2 x i64>, ptr %i.p, align 8, !tbaa !37
-  store <2 x i64> %i.q, ptr %i.o, align 8, !tbaa !37
+  %i.q = load <2 x i64>, ptr %i.p, align 8
+  store <2 x i64> %i.q, ptr %i.o, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %15, i64 64
   %i.s = getelementptr inbounds nuw i8, ptr %15, i64 72
   %i.t = getelementptr inbounds nuw i8, ptr %8, i64 72
@@ -1505,30 +1493,26 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit61: ; preds = %bb.
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN4pstd3pmr21polymorphic_allocatorISt4byteE9constructIN4pbrt24PortalImageInfiniteLightEJRKNS5_9TransformENS5_5ImageERPKNS5_13RGBColorSpaceERfRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSt6vectorINS5_6Point3IfEESaISP_EERS3_EEEvPT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %1, ptr noundef nonnull align 4 dereferenceable(128) %2, ptr noundef nonnull align 8 dereferenceable(152) %3, ptr noundef nonnull align 8 dereferenceable(8) %4, ptr noundef nonnull align 4 dereferenceable(4) %5, ptr noundef nonnull align 8 dereferenceable(32) %6, ptr noundef nonnull align 8 dereferenceable(24) %7, ptr noundef nonnull align 8 dereferenceable(8) %8) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %9 = alloca %"class.pbrt::Image", align 8       ; 17 uses
+  %9 = alloca %"class.pbrt::Image", align 8       ; 16 uses
   %10 = alloca %"class.std::vector", align 8      ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(152) %9, ptr noundef nonnull align 8 dereferenceable(152) %3, i64 12, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.c = load i64, ptr %i.b, align 8, !tbaa !63
   store i64 %i.c, ptr %i.a, align 8, !tbaa !63
-  %11 = getelementptr inbounds nuw i8, ptr %9, i64 24
-  %12 = getelementptr inbounds nuw i8, ptr %9, i64 32
-  %i.d = getelementptr inbounds nuw i8, ptr %9, i64 40
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 40
-  %13 = load i64, ptr %i.e, align 8, !tbaa !182
-  store i64 %13, ptr %i.d, align 8, !tbaa !182
+  %i.d = getelementptr inbounds nuw i8, ptr %9, i64 24
+  %i.e = getelementptr inbounds nuw i8, ptr %9, i64 32
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 32
-  %14 = load i64, ptr %i.f, align 8, !tbaa !183
-  store i64 %14, ptr %12, align 8, !tbaa !183
+  %11 = load <2 x i64>, ptr %i.f, align 8, !tbaa !39
+  store <2 x i64> %11, ptr %i.e, align 8, !tbaa !39
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !122
-  store ptr %i.h, ptr %11, align 8, !tbaa !122
+  store ptr %i.h, ptr %i.d, align 8, !tbaa !122
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false), !tbaa !37
   %i.i = getelementptr inbounds nuw i8, ptr %9, i64 48
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 48
-  %i.k = load <2 x i64>, ptr %i.j, align 8, !tbaa !37
-  store <2 x i64> %i.k, ptr %i.i, align 8, !tbaa !37
+  %i.k = load <2 x i64>, ptr %i.j, align 8
+  store <2 x i64> %i.k, ptr %i.i, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %9, i64 64
   %i.m = getelementptr inbounds nuw i8, ptr %9, i64 72
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 72
@@ -1666,7 +1650,7 @@ define linkonce_odr dso_local void @_ZN4pstd3pmr21polymorphic_allocatorISt4byteE
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %8 = alloca %"class.pbrt::Transform", align 8   ; 2 uses
-  %9 = alloca %"class.pbrt::Image", align 8       ; 17 uses
+  %9 = alloca %"class.pbrt::Image", align 8       ; 16 uses
   %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %8, ptr noundef nonnull align 4 dereferenceable(128) %2, i64 128, i1 false), !tbaa.struct !48
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(152) %9, ptr noundef nonnull align 8 dereferenceable(152) %3, i64 12, i1 false)
@@ -1674,23 +1658,19 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.d = load i64, ptr %i.c, align 8, !tbaa !63
   store i64 %i.d, ptr %i.b, align 8, !tbaa !63
-  %11 = getelementptr inbounds nuw i8, ptr %9, i64 24
-  %12 = getelementptr inbounds nuw i8, ptr %9, i64 32
-  %i.e = getelementptr inbounds nuw i8, ptr %9, i64 40
-  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 40
-  %13 = load i64, ptr %i.f, align 8, !tbaa !182
-  store i64 %13, ptr %i.e, align 8, !tbaa !182
+  %i.e = getelementptr inbounds nuw i8, ptr %9, i64 24
+  %i.f = getelementptr inbounds nuw i8, ptr %9, i64 32
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 32
-  %14 = load i64, ptr %i.g, align 8, !tbaa !183
-  store i64 %14, ptr %12, align 8, !tbaa !183
+  %11 = load <2 x i64>, ptr %i.g, align 8, !tbaa !39
+  store <2 x i64> %11, ptr %i.f, align 8, !tbaa !39
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !122
-  store ptr %i.i, ptr %11, align 8, !tbaa !122
+  store ptr %i.i, ptr %i.e, align 8, !tbaa !122
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.h, i8 0, i64 24, i1 false), !tbaa !37
   %i.j = getelementptr inbounds nuw i8, ptr %9, i64 48
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 48
-  %i.l = load <2 x i64>, ptr %i.k, align 8, !tbaa !37
-  store <2 x i64> %i.l, ptr %i.j, align 8, !tbaa !37
+  %i.l = load <2 x i64>, ptr %i.k, align 8
+  store <2 x i64> %i.l, ptr %i.j, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %9, i64 64
   %i.n = getelementptr inbounds nuw i8, ptr %9, i64 72
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 72

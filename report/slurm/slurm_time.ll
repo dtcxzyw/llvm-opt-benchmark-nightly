@@ -98,14 +98,14 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %4 = load i64, ptr %1, align 16
-  %5 = sub nsw i64 %4, %i.b
-  %6 = load i64, ptr %3, align 8
-  %i.e = load i64, ptr %2, align 8
-  %i.f = sub i64 %6, %i.e
-  %i.g = mul i64 %5, 1000000
+  %2 = load i64, ptr %1, align 16
+  %3 = sub nsw i64 %2, %i.b
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %5 = load i64, ptr %4, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %i.e = load i64, ptr %6, align 8
+  %i.f = sub i64 %5, %i.e
+  %i.g = mul i64 %3, 1000000
   %i.h = add i64 %i.f, %i.g
   %i.i = trunc i64 %i.h to i32
   br label %bb.e

@@ -205,14 +205,12 @@ bb.r:                                             ; preds = %bb.h
   br label %bb.s
 
 bb.s:                                             ; preds = %_ZN6duckdb10shared_ptrINS_15CSVBufferHandleELb1EED2Ev.exit._crit_edge, %bb.r
-  %i.bf = phi i64 [ %.pre, %_ZN6duckdb10shared_ptrINS_15CSVBufferHandleELb1EED2Ev.exit._crit_edge ], [ %i.be, %bb.r ] ; 2 uses
+  %i.bf = phi i64 [ %.pre, %_ZN6duckdb10shared_ptrINS_15CSVBufferHandleELb1EED2Ev.exit._crit_edge ], [ %i.be, %bb.r ]
   %i.bg = add i64 %i.bf, %.0.i
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 %i.bg, ptr %i.bh, align 8, !tbaa !373
-  %5 = load i64, ptr %i.l, align 8, !tbaa !472
-  store i64 %5, ptr %0, align 8, !tbaa !252
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %i.bf, ptr %6, align 8, !tbaa !317
+  %5 = load <2 x i64>, ptr %i.l, align 8
+  store <2 x i64> %5, ptr %0, align 8
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.e, %_ZN6duckdb10shared_ptrINS_15CSVBufferHandleELb1EED2Ev.exit, %bb.s
@@ -285,8 +283,8 @@ bb.ab:                                            ; preds = %bb.a, %_ZN6duckdb10
 define void @_ZN6duckdb11CSVIterator28SetCurrentPositionToBoundaryEv(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(65) initializes((0, 16)) %0) local_unnamed_addr #8 align 2 !guid !1169 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.b = load <2 x i64>, ptr %i.a, align 8, !tbaa !202
-  store <2 x i64> %i.b, ptr %0, align 8, !tbaa !202
+  %i.b = load <2 x i64>, ptr %i.a, align 8
+  store <2 x i64> %i.b, ptr %0, align 8
   ret void
 }
 

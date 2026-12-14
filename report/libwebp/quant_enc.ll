@@ -205,9 +205,9 @@ bb.a:
   %i.a = alloca [16 x i16], align 16              ; 6 uses
   %i.b = alloca i32, align 4                      ; 8 uses
   %i.c = alloca [16 x i16], align 16              ; 6 uses
-  %3 = alloca %struct.VP8ModeScore, align 8       ; 31 uses
+  %3 = alloca %struct.VP8ModeScore, align 16      ; 35 uses
   %i.d = alloca [16 x i16], align 16              ; 6 uses
-  %4 = alloca %struct.VP8ModeScore, align 16      ; 12 uses
+  %4 = alloca %struct.VP8ModeScore, align 16      ; 11 uses
   %i.e = alloca [16 x i16], align 16              ; 18 uses
   %i.f = alloca i32, align 4                      ; 7 uses
   %5 = alloca %struct.VP8ModeScore, align 8       ; 17 uses
@@ -226,7 +226,7 @@ bb.a:
   %.163.1.i.sroa.gep60 = getelementptr inbounds nuw i8, ptr %1, i64 840 ; 4 uses
   %.163.1.i.sroa.gep62 = getelementptr inbounds nuw i8, ptr %5, i64 864 ; 2 uses
   %.163.1.i.sroa.gep65 = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 5 uses
-  %.163.1.i.sroa.gep66 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 8 uses
+  %.163.1.i.sroa.gep66 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 6 uses
   %.163.1.i.sroa.gep68 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
   %.163.1.i.sroa.gep69 = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 7 uses
   %.163.1.i.sroa.gep71 = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
@@ -629,7 +629,6 @@ bb.at:                                            ; preds = %bb.as
   %i.jd = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   %i.je = sext i32 %i.jc to i64
   %i.jf = mul nsw i64 %i.je, 211
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   store i64 %i.jf, ptr %i.iz, align 16, !tbaa !158, !noalias !173
   call void @VP8IteratorStartI4(ptr noundef nonnull %0) #11, !noalias !172
   %i.jg = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 7 uses
@@ -718,13 +717,12 @@ bb.az:                                            ; preds = %bb.br, %GetCostMode
   %indvars.iv.i = phi i64 [ 0, %GetCostModeI4.exit.i ], [ %indvars.iv.next.i, %bb.br ] ; 5 uses
   %.0134.i = phi i32 [ -1, %GetCostModeI4.exit.i ], [ %.2.i, %bb.br ] ; 3 uses
   %.sroa.0100.0132.i = phi i64 [ 0, %GetCostModeI4.exit.i ], [ %.sroa.0100.1.i, %bb.br ] ; 2 uses
-  %.sroa.7.0131.i = phi i64 [ 0, %GetCostModeI4.exit.i ], [ %.sroa.7.1.i, %bb.br ] ; 2 uses
+  %.sroa.22115.0133.i = phi i32 [ 0, %GetCostModeI4.exit.i ], [ %.sroa.22115.1.i, %bb.br ] ; 2 uses
   %.0116130.i = phi ptr [ %i.lc, %GetCostModeI4.exit.i ], [ %.1.i, %bb.br ] ; 6 uses
   %.0117129.i = phi ptr [ %i.la, %GetCostModeI4.exit.i ], [ %.1118.i, %bb.br ] ; 3 uses
-  %.sroa.14106.0128.i = phi i64 [ 0, %GetCostModeI4.exit.i ], [ %.sroa.14106.1.i, %bb.br ] ; 2 uses
-  %.sroa.17.0127.i = phi i64 [ 36028797018963967, %GetCostModeI4.exit.i ], [ %.sroa.17.1.i, %bb.br ] ; 4 uses
-  %.sroa.10103.0126.i = phi i64 [ 0, %GetCostModeI4.exit.i ], [ %.sroa.10103.1.i, %bb.br ] ; 2 uses
-  %.sroa.23110.0125.i = phi i32 [ 0, %GetCostModeI4.exit.i ], [ %.sroa.23110.1.i, %bb.br ] ; 2 uses
+  %.sroa.0103.0130.i = phi <2 x i64> [ zeroinitializer, %GetCostModeI4.exit.i ], [ %.sroa.0103.1.i, %bb.br ] ; 2 uses
+  %.sroa.17.0127.i = phi i64 [ 0, %GetCostModeI4.exit.i ], [ %.sroa.17.1.i, %bb.br ] ; 2 uses
+  %.sroa.10103.0126.i = phi i64 [ 36028797018963967, %GetCostModeI4.exit.i ], [ %.sroa.10103.1.i, %bb.br ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #11, !noalias !173
   call void @llvm.experimental.noalias.scope.decl(metadata !182)
   %i.le = load ptr, ptr %i.g, align 8, !tbaa !56, !alias.scope !183 ; 2 uses
@@ -778,6 +776,7 @@ ReconstructIntra4.exit.i:                         ; preds = %bb.bb, %bb.ba
   %i.ml = load ptr, ptr @VP8SSE4x4, align 8, !tbaa !52, !noalias !173
   %i.mm = call i32 %i.ml(ptr noundef %i.kf, ptr noundef %.0116130.i) #11, !noalias !172, !inline_history !114
   %i.mn = sext i32 %i.mm to i64                   ; 2 uses
+  %.sroa.0.0.vec.insert.i = insertelement <2 x i64> poison, i64 %i.mn, i64 0
   br i1 %.not77.i, label %bb.bd, label %bb.bc
 
 bb.bc:                                            ; preds = %ReconstructIntra4.exit.i
@@ -791,6 +790,7 @@ bb.bc:                                            ; preds = %ReconstructIntra4.e
 
 bb.bd:                                            ; preds = %bb.bc, %ReconstructIntra4.exit.i
   %i.mu = phi i64 [ %i.mt, %bb.bc ], [ 0, %ReconstructIntra4.exit.i ] ; 2 uses
+  %.sroa.0.8.vec.insert.i = insertelement <2 x i64> %.sroa.0.0.vec.insert.i, i64 %i.mu, i64 1
   %i.mv = getelementptr inbounds nuw [2 x i8], ptr %i.kz, i64 %indvars.iv.i
   %i.mw = load i16, ptr %i.mv, align 2, !tbaa !30, !noalias !173
   %i.mx = zext i16 %i.mw to i64                   ; 3 uses
@@ -903,7 +903,7 @@ IsFlat_C.exit.i:                                  ; preds = %bb.bo, %bb.bn, %bb.
   %i.pk = shl nsw i64 %i.pj, 8                    ; 2 uses
   %i.pl = add nsw i64 %i.pi, %i.pk
   %i.pm = icmp slt i32 %.0134.i, 0                ; 2 uses
-  %.not80.i = icmp slt i64 %i.pl, %.sroa.17.0127.i
+  %.not80.i = icmp slt i64 %i.pl, %.sroa.10103.0126.i
   %or.cond.i = select i1 %i.pm, i1 true, i1 %.not80.i
   br i1 %or.cond.i, label %bb.bp, label %bb.br
 
@@ -914,7 +914,7 @@ bb.bp:                                            ; preds = %IsFlat_C.exit.i
   %i.pq = add nsw i64 %i.pp, %i.mx
   %i.pr = mul nsw i64 %i.pq, %i.jm
   %i.ps = add nsw i64 %i.pr, %i.pk                ; 2 uses
-  %i.pt = icmp slt i64 %i.ps, %.sroa.17.0127.i
+  %i.pt = icmp slt i64 %i.ps, %.sroa.10103.0126.i
   %or.cond121.i = select i1 %i.pm, i1 true, i1 %i.pt
   br i1 %or.cond121.i, label %bb.bq, label %bb.br
 
@@ -927,14 +927,13 @@ bb.bq:                                            ; preds = %bb.bp
   br label %bb.br
 
 bb.br:                                            ; preds = %bb.bq, %bb.bp, %IsFlat_C.exit.i
-  %.sroa.23110.1.i = phi i32 [ %i.mk, %bb.bq ], [ %.sroa.23110.0125.i, %bb.bp ], [ %.sroa.23110.0125.i, %IsFlat_C.exit.i ] ; 3 uses
-  %.sroa.10103.1.i = phi i64 [ %i.mx, %bb.bq ], [ %.sroa.10103.0126.i, %bb.bp ], [ %.sroa.10103.0126.i, %IsFlat_C.exit.i ] ; 4 uses
-  %.sroa.17.1.i = phi i64 [ %i.ps, %bb.bq ], [ %.sroa.17.0127.i, %bb.bp ], [ %.sroa.17.0127.i, %IsFlat_C.exit.i ]
-  %.sroa.14106.1.i = phi i64 [ %i.pp, %bb.bq ], [ %.sroa.14106.0128.i, %bb.bp ], [ %.sroa.14106.0128.i, %IsFlat_C.exit.i ] ; 3 uses
+  %.sroa.10103.1.i = phi i64 [ %i.ps, %bb.bq ], [ %.sroa.10103.0126.i, %bb.bp ], [ %.sroa.10103.0126.i, %IsFlat_C.exit.i ]
+  %.sroa.17.1.i = phi i64 [ %i.pp, %bb.bq ], [ %.sroa.17.0127.i, %bb.bp ], [ %.sroa.17.0127.i, %IsFlat_C.exit.i ] ; 3 uses
+  %.sroa.0103.1.i = phi <2 x i64> [ %.sroa.0.8.vec.insert.i, %bb.bq ], [ %.sroa.0103.0130.i, %bb.bp ], [ %.sroa.0103.0130.i, %IsFlat_C.exit.i ] ; 3 uses
   %.1118.i = phi ptr [ %.0116130.i, %bb.bq ], [ %.0117129.i, %bb.bp ], [ %.0117129.i, %IsFlat_C.exit.i ] ; 3 uses
   %.1.i = phi ptr [ %.0117129.i, %bb.bq ], [ %.0116130.i, %bb.bp ], [ %.0116130.i, %IsFlat_C.exit.i ]
-  %.sroa.7.1.i = phi i64 [ %i.mu, %bb.bq ], [ %.sroa.7.0131.i, %bb.bp ], [ %.sroa.7.0131.i, %IsFlat_C.exit.i ] ; 3 uses
-  %.sroa.0100.1.i = phi i64 [ %i.mn, %bb.bq ], [ %.sroa.0100.0132.i, %bb.bp ], [ %.sroa.0100.0132.i, %IsFlat_C.exit.i ] ; 3 uses
+  %.sroa.22115.1.i = phi i32 [ %i.mk, %bb.bq ], [ %.sroa.22115.0133.i, %bb.bp ], [ %.sroa.22115.0133.i, %IsFlat_C.exit.i ] ; 3 uses
+  %.sroa.0100.1.i = phi i64 [ %i.mx, %bb.bq ], [ %.sroa.0100.0132.i, %bb.bp ], [ %.sroa.0100.0132.i, %IsFlat_C.exit.i ] ; 4 uses
   %.2.i = phi i32 [ %i.px, %bb.bq ], [ %.0134.i, %bb.bp ], [ %.0134.i, %IsFlat_C.exit.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #11, !noalias !173
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
@@ -943,36 +942,33 @@ bb.br:                                            ; preds = %bb.bq, %bb.bp, %IsF
 
 bb.bs:                                            ; preds = %bb.br
   %i.py = load i32, ptr %i.jb, align 4, !tbaa !38, !noalias !172
-  %i.pz = add nsw i64 %.sroa.14106.1.i, %.sroa.10103.1.i
+  %i.pz = add nsw i64 %.sroa.0100.1.i, %.sroa.17.1.i
   %i.qa = sext i32 %i.py to i64
   %i.qb = mul nsw i64 %i.pz, %i.qa
-  %7 = add nsw i64 %.sroa.0100.1.i, %.sroa.7.1.i
-  %i.qc = shl nsw i64 %7, 8
-  %8 = add nsw i64 %i.qb, %i.qc
-  %9 = load i64, ptr %4, align 16, !tbaa !166, !alias.scope !188, !noalias !173
-  %i.qd = add nsw i64 %9, %.sroa.0100.1.i
-  store i64 %i.qd, ptr %4, align 16, !tbaa !166, !alias.scope !188, !noalias !173
-  %10 = load i64, ptr %6, align 8, !tbaa !167, !alias.scope !188, !noalias !173
-  %11 = add nsw i64 %10, %.sroa.7.1.i
-  store i64 %11, ptr %6, align 8, !tbaa !167, !alias.scope !188, !noalias !173
+  %6 = call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %.sroa.0103.1.i)
+  %i.qc = shl nsw i64 %6, 8
+  %i.qd = add nsw i64 %i.qb, %i.qc
+  %7 = load <2 x i64>, ptr %4, align 16, !tbaa !33, !alias.scope !188, !noalias !173
+  %8 = add nsw <2 x i64> %7, %.sroa.0103.1.i
+  store <2 x i64> %8, ptr %4, align 16, !tbaa !33, !alias.scope !188, !noalias !173
   %i.qe = load i64, ptr %i.jd, align 8, !tbaa !169, !alias.scope !188, !noalias !173
-  %i.qf = add nsw i64 %i.qe, %.sroa.14106.1.i
+  %i.qf = add nsw i64 %i.qe, %.sroa.17.1.i
   store i64 %i.qf, ptr %i.jd, align 8, !tbaa !169, !alias.scope !188, !noalias !173
   %i.qg = load i64, ptr %i.ja, align 16, !tbaa !168, !alias.scope !188, !noalias !173
-  %i.qh = add nsw i64 %i.qg, %.sroa.10103.1.i
+  %i.qh = add nsw i64 %i.qg, %.sroa.0100.1.i
   store i64 %i.qh, ptr %i.ja, align 16, !tbaa !168, !alias.scope !188, !noalias !173
   %i.qi = load i32, ptr %i.iy, align 16, !tbaa !157, !alias.scope !188, !noalias !173
-  %i.qj = or i32 %i.qi, %.sroa.23110.1.i
+  %i.qj = or i32 %i.qi, %.sroa.22115.1.i
   store i32 %i.qj, ptr %i.iy, align 16, !tbaa !157, !alias.scope !188, !noalias !173
   %i.qk = load i64, ptr %i.iz, align 16, !tbaa !158, !alias.scope !188, !noalias !173
-  %i.ql = add nsw i64 %8, %i.qk                   ; 2 uses
+  %i.ql = add nsw i64 %i.qd, %i.qk                ; 2 uses
   store i64 %i.ql, ptr %i.iz, align 16, !tbaa !158, !alias.scope !188, !noalias !173
   %i.qm = load i64, ptr %i.l, align 8, !tbaa !158, !alias.scope !172
   %.not.i29 = icmp slt i64 %i.ql, %i.qm
   br i1 %.not.i29, label %bb.bt, label %PickBestIntra4.exit.loopexit
 
 bb.bt:                                            ; preds = %bb.bs
-  %i.qn = trunc nuw nsw i64 %.sroa.10103.1.i to i32
+  %i.qn = trunc nuw nsw i64 %.sroa.0100.1.i to i32
   %i.qo = add nuw nsw i32 %.064.i, %i.qn          ; 2 uses
   %i.qp = load i32, ptr %i.iv, align 8, !tbaa !174, !noalias !172
   %i.qq = icmp sgt i32 %i.qo, %i.qp
@@ -1001,7 +997,7 @@ bb.bw:                                            ; preds = %bb.bv, %bb.bu
   %i.qz = trunc i32 %.2.i to i8
   %i.ra = getelementptr inbounds i8, ptr %i.jh, i64 %.pre-phi138.i
   store i8 %i.qz, ptr %i.ra, align 1, !tbaa !32, !alias.scope !172
-  %.not75.i = icmp ne i32 %.sroa.23110.1.i, 0
+  %.not75.i = icmp ne i32 %.sroa.22115.1.i, 0
   %i.rb = zext i1 %.not75.i to i32                ; 2 uses
   %i.rc = ashr i32 %i.qy, 2
   %i.rd = sext i32 %i.rc to i64
@@ -1019,8 +1015,8 @@ bb.bw:                                            ; preds = %bb.bv, %bb.bu
 bb.bx:                                            ; preds = %bb.bw
   call void @llvm.experimental.noalias.scope.decl(metadata !189)
   call void @llvm.experimental.noalias.scope.decl(metadata !190)
-  %i.rk = load <2 x i64>, ptr %4, align 16, !tbaa !33, !alias.scope !190, !noalias !173
-  store <2 x i64> %i.rk, ptr %1, align 8, !tbaa !33, !alias.scope !191
+  %i.rk = load <2 x i64>, ptr %4, align 16, !alias.scope !190, !noalias !173
+  store <2 x i64> %i.rk, ptr %1, align 8, !alias.scope !191
   %i.rl = load <2 x i64>, ptr %i.ja, align 16, !tbaa !33, !alias.scope !190, !noalias !173
   store <2 x i64> %i.rl, ptr %.163.1.i.sroa.gep69, align 8, !tbaa !33, !alias.scope !191
   %i.rm = load i32, ptr %i.iy, align 16, !tbaa !157, !alias.scope !190, !noalias !173
@@ -1079,28 +1075,29 @@ bb.by:                                            ; preds = %PickBestIntra4.exit
   %i.sq = getelementptr inbounds nuw i8, ptr %3, i64 868 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11, !noalias !194
   %i.sr = call fastcc i32 @ReconstructUV(ptr noundef nonnull %0, ptr noundef nonnull %3, ptr noundef nonnull %i.sc, i32 noundef 0), !noalias !193
-  store i32 %i.sr, ptr %i.sg, align 8, !tbaa !157, !noalias !194
+  store i32 %i.sr, ptr %i.sg, align 16, !tbaa !157, !noalias !194
   %i.ss = load ptr, ptr @VP8SSE16x8, align 8, !tbaa !52, !noalias !194
   %i.st = call i32 %i.ss(ptr noundef nonnull %i.sb, ptr noundef nonnull %i.sc) #11, !noalias !194, !inline_history !125
   %i.su = sext i32 %i.st to i64
-  store i64 %i.su, ptr %3, align 8, !tbaa !166, !noalias !194
+  store i64 %i.su, ptr %3, align 16, !tbaa !166, !noalias !194
   store i64 0, ptr %i.sh, align 8, !tbaa !167, !noalias !194
   %i.sv = load i16, ptr @VP8FixedCostsUV, align 2, !tbaa !30, !noalias !194
   %i.sw = zext i16 %i.sv to i64
-  store i64 %i.sw, ptr %i.si, align 8, !tbaa !168, !noalias !194
+  store i64 %i.sw, ptr %i.si, align 16, !tbaa !168, !noalias !194
   %i.sx = call i32 @VP8GetCostUV(ptr noundef nonnull %0, ptr noundef nonnull %3) #11, !noalias !193
   %i.sy = sext i32 %i.sx to i64                   ; 3 uses
   store i64 %i.sy, ptr %i.sj, align 8, !tbaa !169, !noalias !194
-  %i.sz = load i64, ptr %i.si, align 8, !tbaa !168, !noalias !194 ; 2 uses
+  %i.sz = load i64, ptr %i.si, align 16, !tbaa !168, !noalias !194 ; 2 uses
   %i.ta = add nsw i64 %i.sz, %i.sy
   %i.tb = mul nsw i64 %i.ta, %i.sl
-  %i.tc = load i64, ptr %3, align 8, !tbaa !166, !noalias !194 ; 2 uses
-  %i.td = load i64, ptr %i.sh, align 8, !tbaa !167, !noalias !194 ; 2 uses
+  %i.tc = load i64, ptr %3, align 16, !tbaa !166, !noalias !194
+  %i.td = load i64, ptr %i.sh, align 8, !tbaa !167, !noalias !194
   %i.te = add nsw i64 %i.td, %i.tc
   %i.tf = shl nsw i64 %i.te, 8
   %i.tg = add nsw i64 %i.tf, %i.tb                ; 3 uses
-  store i64 %i.tg, ptr %i.sm, align 8, !tbaa !158, !noalias !194
-  %i.th = load i32, ptr %i.sg, align 8, !tbaa !157, !alias.scope !196, !noalias !194
+  store i64 %i.tg, ptr %i.sm, align 16, !tbaa !158, !noalias !194
+  %9 = load <2 x i64>, ptr %3, align 16, !alias.scope !196, !noalias !194
+  %i.th = load i32, ptr %i.sg, align 16, !tbaa !157, !alias.scope !196, !noalias !194
   store i32 0, ptr %i.sf, align 4, !tbaa !197, !alias.scope !193
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(256) %i.sn, ptr noundef nonnull align 8 dereferenceable(256) %i.sk, i64 256, i1 false), !noalias !192
   %i.ti = load ptr, ptr %i.so, align 8, !tbaa !60, !alias.scope !192
@@ -1115,15 +1112,15 @@ bb.ca:                                            ; preds = %bb.bz, %bb.by
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #11, !noalias !194
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11, !noalias !194
   %i.tj = call fastcc i32 @ReconstructUV(ptr noundef nonnull %0, ptr noundef nonnull %3, ptr noundef nonnull %i.se, i32 noundef 1), !noalias !193
-  store i32 %i.tj, ptr %i.sg, align 8, !tbaa !157, !noalias !194
+  store i32 %i.tj, ptr %i.sg, align 16, !tbaa !157, !noalias !194
   %i.tk = load ptr, ptr @VP8SSE16x8, align 8, !tbaa !52, !noalias !194
   %i.tl = call i32 %i.tk(ptr noundef nonnull %i.sb, ptr noundef nonnull %i.se) #11, !noalias !193, !inline_history !125
   %i.tm = sext i32 %i.tl to i64
-  store i64 %i.tm, ptr %3, align 8, !tbaa !166, !noalias !194
+  store i64 %i.tm, ptr %3, align 16, !tbaa !166, !noalias !194
   store i64 0, ptr %i.sh, align 8, !tbaa !167, !noalias !194
   %i.tn = load i16, ptr getelementptr inbounds nuw (i8, ptr @VP8FixedCostsUV, i64 2), align 2, !tbaa !30, !noalias !194
   %i.to = zext i16 %i.tn to i64
-  store i64 %i.to, ptr %i.si, align 8, !tbaa !168, !noalias !194
+  store i64 %i.to, ptr %i.si, align 16, !tbaa !168, !noalias !194
   %i.tp = call i32 @VP8GetCostUV(ptr noundef nonnull %0, ptr noundef nonnull %3) #11, !noalias !193
   %i.tq = sext i32 %i.tp to i64                   ; 3 uses
   store i64 %i.tq, ptr %i.sj, align 8, !tbaa !169, !noalias !194
@@ -1131,11 +1128,11 @@ bb.ca:                                            ; preds = %bb.bz, %bb.by
   %.not34.1.i = icmp eq i32 %i.tr, 0
   %i.ts = add nsw i64 %i.tq, 1120
   %spec.select.i31 = select i1 %.not34.1.i, i64 %i.tq, i64 %i.ts ; 3 uses
-  %i.tt = load i64, ptr %i.si, align 8, !tbaa !168, !noalias !194 ; 3 uses
+  %i.tt = load i64, ptr %i.si, align 16, !tbaa !168, !noalias !194 ; 3 uses
   %i.tu = add nsw i64 %spec.select.i31, %i.tt
   %i.tv = mul nsw i64 %i.tu, %i.sl
-  %i.tw = load i64, ptr %3, align 8, !tbaa !166, !noalias !194 ; 3 uses
-  %i.tx = load i64, ptr %i.sh, align 8, !tbaa !167, !noalias !194 ; 3 uses
+  %i.tw = load i64, ptr %3, align 16, !tbaa !166, !noalias !194
+  %i.tx = load i64, ptr %i.sh, align 8, !tbaa !167, !noalias !194
   %i.ty = add nsw i64 %i.tx, %i.tw
   %i.tz = shl nsw i64 %i.ty, 8
   %i.ua = add nsw i64 %i.tz, %i.tv                ; 3 uses
@@ -1143,7 +1140,8 @@ bb.ca:                                            ; preds = %bb.bz, %bb.by
   br i1 %i.ub, label %bb.cb, label %bb.cd
 
 bb.cb:                                            ; preds = %bb.ca
-  %i.uc = load i32, ptr %i.sg, align 8, !tbaa !157, !alias.scope !196, !noalias !194 ; 2 uses
+  %10 = load <2 x i64>, ptr %3, align 16, !alias.scope !196, !noalias !194 ; 2 uses
+  %i.uc = load i32, ptr %i.sg, align 16, !tbaa !157, !alias.scope !196, !noalias !194 ; 2 uses
   store i32 1, ptr %i.sf, align 4, !tbaa !197, !alias.scope !193
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(256) %i.sn, ptr noundef nonnull align 8 dereferenceable(256) %i.sk, i64 256, i1 false), !noalias !192
   %i.ud = load ptr, ptr %i.so, align 8, !tbaa !60, !alias.scope !192
@@ -1156,26 +1154,25 @@ bb.cc:                                            ; preds = %bb.cb
 
 bb.cd:                                            ; preds = %bb.cc, %bb.cb, %bb.ca
   %.pre.i3292 = phi i32 [ 0, %bb.ca ], [ 1, %bb.cc ], [ 1, %bb.cb ]
-  %.sroa.0.1.1.i = phi i64 [ %i.tc, %bb.ca ], [ %i.tw, %bb.cc ], [ %i.tw, %bb.cb ]
-  %.sroa.5.1.1.i = phi i64 [ %i.td, %bb.ca ], [ %i.tx, %bb.cc ], [ %i.tx, %bb.cb ]
   %.sroa.7.1.1.i = phi i64 [ %i.sz, %bb.ca ], [ %i.tt, %bb.cc ], [ %i.tt, %bb.cb ]
   %.144.1.i = phi ptr [ %i.sc, %bb.ca ], [ %i.se, %bb.cc ], [ %i.se, %bb.cb ] ; 3 uses
   %.sroa.1537.1.1.i = phi i32 [ %i.th, %bb.ca ], [ %i.uc, %bb.cc ], [ %i.uc, %bb.cb ]
   %.1.1.i = phi ptr [ %i.se, %bb.ca ], [ %i.sc, %bb.cc ], [ %i.sc, %bb.cb ] ; 5 uses
   %.sroa.11.1.1.i = phi i64 [ %i.tg, %bb.ca ], [ %i.ua, %bb.cc ], [ %i.ua, %bb.cb ] ; 2 uses
   %.sroa.9.1.1.i = phi i64 [ %i.sy, %bb.ca ], [ %spec.select.i31, %bb.cc ], [ %spec.select.i31, %bb.cb ]
+  %.sroa.0.1.1.i = phi <2 x i64> [ %9, %bb.ca ], [ %10, %bb.cc ], [ %10, %bb.cb ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #11, !noalias !194
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11, !noalias !194
   %i.ue = call fastcc i32 @ReconstructUV(ptr noundef nonnull %0, ptr noundef nonnull %3, ptr noundef nonnull %.1.1.i, i32 noundef 2), !noalias !193
-  store i32 %i.ue, ptr %i.sg, align 8, !tbaa !157, !noalias !194
+  store i32 %i.ue, ptr %i.sg, align 16, !tbaa !157, !noalias !194
   %i.uf = load ptr, ptr @VP8SSE16x8, align 8, !tbaa !52, !noalias !194
   %i.ug = call i32 %i.uf(ptr noundef nonnull %i.sb, ptr noundef nonnull %.1.1.i) #11, !noalias !193, !inline_history !125
   %i.uh = sext i32 %i.ug to i64
-  store i64 %i.uh, ptr %3, align 8, !tbaa !166, !noalias !194
+  store i64 %i.uh, ptr %3, align 16, !tbaa !166, !noalias !194
   store i64 0, ptr %i.sh, align 8, !tbaa !167, !noalias !194
   %i.ui = load i16, ptr getelementptr inbounds nuw (i8, ptr @VP8FixedCostsUV, i64 4), align 2, !tbaa !30, !noalias !194
   %i.uj = zext i16 %i.ui to i64
-  store i64 %i.uj, ptr %i.si, align 8, !tbaa !168, !noalias !194
+  store i64 %i.uj, ptr %i.si, align 16, !tbaa !168, !noalias !194
   %i.uk = call i32 @VP8GetCostUV(ptr noundef nonnull %0, ptr noundef nonnull %3) #11, !noalias !193
   %i.ul = sext i32 %i.uk to i64                   ; 3 uses
   store i64 %i.ul, ptr %i.sj, align 8, !tbaa !169, !noalias !194
@@ -1183,11 +1180,11 @@ bb.cd:                                            ; preds = %bb.cc, %bb.cb, %bb.
   %.not34.2.i = icmp eq i32 %i.um, 0
   %i.un = add nsw i64 %i.ul, 1120
   %spec.select65.i.a = select i1 %.not34.2.i, i64 %i.ul, i64 %i.un ; 3 uses
-  %i.uo = load i64, ptr %i.si, align 8, !tbaa !168, !noalias !194 ; 3 uses
+  %i.uo = load i64, ptr %i.si, align 16, !tbaa !168, !noalias !194 ; 3 uses
   %i.up = add nsw i64 %spec.select65.i.a, %i.uo
   %i.uq = mul nsw i64 %i.up, %i.sl
-  %i.ur = load i64, ptr %3, align 8, !tbaa !166, !noalias !194 ; 3 uses
-  %i.us = load i64, ptr %i.sh, align 8, !tbaa !167, !noalias !194 ; 3 uses
+  %i.ur = load i64, ptr %3, align 16, !tbaa !166, !noalias !194
+  %i.us = load i64, ptr %i.sh, align 8, !tbaa !167, !noalias !194
   %i.ut = add nsw i64 %i.us, %i.ur
   %i.uu = shl nsw i64 %i.ut, 8
   %i.uv = add nsw i64 %i.uu, %i.uq                ; 3 uses
@@ -1195,7 +1192,8 @@ bb.cd:                                            ; preds = %bb.cc, %bb.cb, %bb.
   br i1 %i.uw, label %bb.ce, label %bb.cg
 
 bb.ce:                                            ; preds = %bb.cd
-  %i.ux = load i32, ptr %i.sg, align 8, !tbaa !157, !alias.scope !196, !noalias !194 ; 2 uses
+  %11 = load <2 x i64>, ptr %3, align 16, !alias.scope !196, !noalias !194 ; 2 uses
+  %i.ux = load i32, ptr %i.sg, align 16, !tbaa !157, !alias.scope !196, !noalias !194 ; 2 uses
   store i32 2, ptr %i.sf, align 4, !tbaa !197, !alias.scope !193
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(256) %i.sn, ptr noundef nonnull align 8 dereferenceable(256) %i.sk, i64 256, i1 false), !noalias !192
   %i.uy = load ptr, ptr %i.so, align 8, !tbaa !60, !alias.scope !192
@@ -1208,26 +1206,25 @@ bb.cf:                                            ; preds = %bb.ce
 
 bb.cg:                                            ; preds = %bb.cf, %bb.ce, %bb.cd
   %.pre.i32 = phi i32 [ %.pre.i3292, %bb.cd ], [ 2, %bb.cf ], [ 2, %bb.ce ]
-  %.sroa.0.1.2.i = phi i64 [ %.sroa.0.1.1.i, %bb.cd ], [ %i.ur, %bb.cf ], [ %i.ur, %bb.ce ]
-  %.sroa.5.1.2.i = phi i64 [ %.sroa.5.1.1.i, %bb.cd ], [ %i.us, %bb.cf ], [ %i.us, %bb.ce ]
   %.sroa.7.1.2.i = phi i64 [ %.sroa.7.1.1.i, %bb.cd ], [ %i.uo, %bb.cf ], [ %i.uo, %bb.ce ]
   %.144.2.i = phi ptr [ %.144.1.i, %bb.cd ], [ %.1.1.i, %bb.cf ], [ %.1.1.i, %bb.ce ]
   %.sroa.1537.1.2.i = phi i32 [ %.sroa.1537.1.1.i, %bb.cd ], [ %i.ux, %bb.cf ], [ %i.ux, %bb.ce ]
   %.1.2.i = phi ptr [ %.1.1.i, %bb.cd ], [ %.144.1.i, %bb.cf ], [ %.144.1.i, %bb.ce ] ; 4 uses
   %.sroa.11.1.2.i = phi i64 [ %.sroa.11.1.1.i, %bb.cd ], [ %i.uv, %bb.cf ], [ %i.uv, %bb.ce ] ; 2 uses
   %.sroa.9.1.2.i = phi i64 [ %.sroa.9.1.1.i, %bb.cd ], [ %spec.select65.i.a, %bb.cf ], [ %spec.select65.i.a, %bb.ce ]
+  %.sroa.0.1.2.i = phi <2 x i64> [ %.sroa.0.1.1.i, %bb.cd ], [ %11, %bb.cf ], [ %11, %bb.ce ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #11, !noalias !194
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11, !noalias !194
   %i.uz = call fastcc i32 @ReconstructUV(ptr noundef nonnull %0, ptr noundef nonnull %3, ptr noundef nonnull %.1.2.i, i32 noundef 3), !noalias !193
-  store i32 %i.uz, ptr %i.sg, align 8, !tbaa !157, !noalias !194
+  store i32 %i.uz, ptr %i.sg, align 16, !tbaa !157, !noalias !194
   %i.va = load ptr, ptr @VP8SSE16x8, align 8, !tbaa !52, !noalias !194
   %i.vb = call i32 %i.va(ptr noundef nonnull %i.sb, ptr noundef nonnull %.1.2.i) #11, !noalias !193, !inline_history !125
   %i.vc = sext i32 %i.vb to i64
-  store i64 %i.vc, ptr %3, align 8, !tbaa !166, !noalias !194
+  store i64 %i.vc, ptr %3, align 16, !tbaa !166, !noalias !194
   store i64 0, ptr %i.sh, align 8, !tbaa !167, !noalias !194
   %i.vd = load i16, ptr getelementptr inbounds nuw (i8, ptr @VP8FixedCostsUV, i64 6), align 2, !tbaa !30, !noalias !194
   %i.ve = zext i16 %i.vd to i64
-  store i64 %i.ve, ptr %i.si, align 8, !tbaa !168, !noalias !194
+  store i64 %i.ve, ptr %i.si, align 16, !tbaa !168, !noalias !194
   %i.vf = call i32 @VP8GetCostUV(ptr noundef nonnull %0, ptr noundef nonnull %3) #11, !noalias !193
   %i.vg = sext i32 %i.vf to i64                   ; 3 uses
   store i64 %i.vg, ptr %i.sj, align 8, !tbaa !169, !noalias !194
@@ -1235,11 +1232,11 @@ bb.cg:                                            ; preds = %bb.cf, %bb.ce, %bb.
   %.not34.3.i = icmp eq i32 %i.vh, 0
   %i.vi = add nsw i64 %i.vg, 1120
   %spec.select66.i = select i1 %.not34.3.i, i64 %i.vg, i64 %i.vi ; 3 uses
-  %i.vj = load i64, ptr %i.si, align 8, !tbaa !168, !noalias !194 ; 3 uses
+  %i.vj = load i64, ptr %i.si, align 16, !tbaa !168, !noalias !194 ; 3 uses
   %i.vk = add nsw i64 %spec.select66.i, %i.vj
   %i.vl = mul nsw i64 %i.vk, %i.sl
-  %i.vm = load i64, ptr %3, align 8, !tbaa !166, !noalias !194 ; 3 uses
-  %i.vn = load i64, ptr %i.sh, align 8, !tbaa !167, !noalias !194 ; 3 uses
+  %i.vm = load i64, ptr %3, align 16, !tbaa !166, !noalias !194
+  %i.vn = load i64, ptr %i.sh, align 8, !tbaa !167, !noalias !194
   %i.vo = add nsw i64 %i.vn, %i.vm
   %i.vp = shl nsw i64 %i.vo, 8
   %i.vq = add nsw i64 %i.vp, %i.vl                ; 3 uses
@@ -1247,7 +1244,8 @@ bb.cg:                                            ; preds = %bb.cf, %bb.ce, %bb.
   br i1 %i.vr, label %bb.ch, label %._crit_edge59.i
 
 bb.ch:                                            ; preds = %bb.cg
-  %i.vs = load i32, ptr %i.sg, align 8, !tbaa !157, !alias.scope !196, !noalias !194 ; 2 uses
+  %12 = load <2 x i64>, ptr %3, align 16, !alias.scope !196, !noalias !194 ; 2 uses
+  %i.vs = load i32, ptr %i.sg, align 16, !tbaa !157, !alias.scope !196, !noalias !194 ; 2 uses
   store i32 3, ptr %i.sf, align 4, !tbaa !197, !alias.scope !193
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(256) %i.sn, ptr noundef nonnull align 8 dereferenceable(256) %i.sk, i64 256, i1 false), !noalias !192
   %i.vt = load ptr, ptr %i.so, align 8, !tbaa !60, !alias.scope !192
@@ -1260,21 +1258,17 @@ bb.ci:                                            ; preds = %bb.ch
 
 ._crit_edge59.i:                                  ; preds = %bb.cg, %bb.ci, %bb.ch
   %i.vu = phi i32 [ 3, %bb.ch ], [ 3, %bb.ci ], [ %.pre.i32, %bb.cg ]
-  %.sroa.0.1.3.i = phi i64 [ %i.vm, %bb.ch ], [ %i.vm, %bb.ci ], [ %.sroa.0.1.2.i, %bb.cg ]
-  %.sroa.5.1.3.i = phi i64 [ %i.vn, %bb.ch ], [ %i.vn, %bb.ci ], [ %.sroa.5.1.2.i, %bb.cg ]
   %.sroa.7.1.3.i = phi i64 [ %i.vj, %bb.ch ], [ %i.vj, %bb.ci ], [ %.sroa.7.1.2.i, %bb.cg ]
   %.144.3.i = phi ptr [ %.1.2.i, %bb.ch ], [ %.1.2.i, %bb.ci ], [ %.144.2.i, %bb.cg ] ; 2 uses
   %.sroa.1537.1.3.i = phi i32 [ %i.vs, %bb.ch ], [ %i.vs, %bb.ci ], [ %.sroa.1537.1.2.i, %bb.cg ]
   %.sroa.11.1.3.i = phi i64 [ %i.vq, %bb.ch ], [ %i.vq, %bb.ci ], [ %.sroa.11.1.2.i, %bb.cg ]
   %.sroa.9.1.3.i = phi i64 [ %spec.select66.i, %bb.ch ], [ %spec.select66.i, %bb.ci ], [ %.sroa.9.1.2.i, %bb.cg ]
+  %.sroa.0.1.3.i = phi <2 x i64> [ %12, %bb.ch ], [ %12, %bb.ci ], [ %.sroa.0.1.2.i, %bb.cg ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #11, !noalias !194
   call void @VP8SetIntraUVMode(ptr noundef nonnull %0, i32 noundef %i.vu) #11, !noalias !193
-  %12 = load i64, ptr %1, align 8, !tbaa !166, !alias.scope !198
-  %13 = add nsw i64 %12, %.sroa.0.1.3.i
-  store i64 %13, ptr %1, align 8, !tbaa !166, !alias.scope !198
-  %14 = load i64, ptr %.163.1.i.sroa.gep66, align 8, !tbaa !167, !alias.scope !198
-  %15 = add nsw i64 %14, %.sroa.5.1.3.i
-  store i64 %15, ptr %.163.1.i.sroa.gep66, align 8, !tbaa !167, !alias.scope !198
+  %13 = load <2 x i64>, ptr %1, align 8, !tbaa !33, !alias.scope !198
+  %14 = add nsw <2 x i64> %13, %.sroa.0.1.3.i
+  store <2 x i64> %14, ptr %1, align 8, !tbaa !33, !alias.scope !198
   %i.vv = load i64, ptr %.163.1.i.sroa.gep72, align 8, !tbaa !169, !alias.scope !198
   %i.vw = add nsw i64 %i.vv, %.sroa.9.1.3.i
   store i64 %i.vw, ptr %.163.1.i.sroa.gep72, align 8, !tbaa !169, !alias.scope !198
@@ -1675,6 +1669,9 @@ declare void @llvm.experimental.noalias.scope.decl(metadata) #10
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.vector.reduce.add.v2i64(<2 x i64>) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i4 @llvm.ctpop.i4(i4) #2
