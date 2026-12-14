@@ -205,14 +205,15 @@ bb.b:                                             ; preds = %._crit_edge
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 32
   %i.ae = load i64, ptr %i.ad, align 16, !tbaa !114
   store i64 %i.ae, ptr %i.ac, align 8, !tbaa !114
+  store <2 x ptr> splat (ptr null), ptr %i.aa, align 8, !tbaa !114
   %i.af = getelementptr inbounds nuw i8, ptr %.lcssa, i64 40
-  %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 40
+  %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 2 uses
   %i.ah = load i64, ptr %i.ag, align 8, !tbaa !114
   store i64 %i.ah, ptr %i.af, align 8, !tbaa !114
   %i.ai = getelementptr inbounds nuw i8, ptr %.lcssa, i64 48
   %i.aj = getelementptr inbounds nuw i8, ptr %3, i64 48
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.ai, ptr noundef nonnull align 16 dereferenceable(40) %i.aj, i64 40, i1 false)
-  store <4 x ptr> splat (ptr null), ptr %i.aa, align 8
+  store <2 x ptr> splat (ptr null), ptr %i.ag, align 8
   %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 56
   store i32 0, ptr %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i.i, align 8
   %.sroa.51.0..sroa_idx.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 64
@@ -615,12 +616,14 @@ _ZNKSt6vectorIN8k_d_tree6KdTreeILh3EftEESaIS2_EE12_M_check_lenEmPKc.exit: ; pred
   store <2 x i64> %i.w, ptr %i.t, align 8, !tbaa !77
   %i.x = getelementptr inbounds nuw i8, ptr %i.q, i64 32
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.z = load <2 x i64>, ptr %i.y, align 8, !tbaa !114
+  store <2 x ptr> splat (ptr null), ptr %i.v, align 8, !tbaa !114
   store <2 x i64> %i.z, ptr %i.x, align 8, !tbaa !114
   %i.aa = getelementptr inbounds nuw i8, ptr %i.q, i64 48
   %i.ab = getelementptr inbounds nuw i8, ptr %2, i64 48
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.aa, ptr noundef nonnull align 8 dereferenceable(40) %i.ab, i64 40, i1 false)
-  store <4 x ptr> splat (ptr null), ptr %i.v, align 8
+  store <2 x ptr> splat (ptr null), ptr %3, align 8
   %.sroa.4.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %2, i64 56
   store i32 0, ptr %.sroa.4.0..sroa_idx.i.i.i.i.i.i, align 8
   %.sroa.51.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %2, i64 64
@@ -646,12 +649,11 @@ _ZNKSt6vectorIN8k_d_tree6KdTreeILh3EftEESaIS2_EE12_M_check_lenEmPKc.exit: ; pred
   %i.ag = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 24
   %i.ah = load <2 x i64>, ptr %i.af, align 8, !tbaa !77, !alias.scope !294
   store <2 x i64> %i.ah, ptr %i.ae, align 8, !tbaa !77, !alias.scope !293
-  store ptr null, ptr %i.ag, align 8, !tbaa !114, !alias.scope !294
   %i.ai = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 32
-  %i.aj = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 32 ; 2 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 32
   %i.ak = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 40
   %i.al = load <2 x i64>, ptr %i.aj, align 8, !tbaa !114, !alias.scope !294
-  store ptr null, ptr %i.aj, align 8, !tbaa !114, !alias.scope !294
+  store <2 x ptr> splat (ptr null), ptr %i.ag, align 8, !tbaa !114, !alias.scope !294
   store <2 x i64> %i.al, ptr %i.ai, align 8, !tbaa !114, !alias.scope !293
   store ptr null, ptr %i.ak, align 8, !tbaa !114, !alias.scope !294
   %i.am = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 48
@@ -679,7 +681,7 @@ _ZNSt6vectorIN8k_d_tree6KdTreeILh3EftEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit
 
 .lr.ph.i.i.i17:                                   ; preds = %_ZNSt6vectorIN8k_d_tree6KdTreeILh3EftEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit, %.lr.ph.i.i.i17
   %.012.i.i.i18 = phi ptr [ %i.bd, %.lr.ph.i.i.i17 ], [ %i.aq, %_ZNSt6vectorIN8k_d_tree6KdTreeILh3EftEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit ] ; 5 uses
-  %.0911.i.i.i19 = phi ptr [ %i.bc, %.lr.ph.i.i.i17 ], [ %1, %_ZNSt6vectorIN8k_d_tree6KdTreeILh3EftEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit ] ; 11 uses
+  %.0911.i.i.i19 = phi ptr [ %i.bc, %.lr.ph.i.i.i17 ], [ %1, %_ZNSt6vectorIN8k_d_tree6KdTreeILh3EftEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit ] ; 12 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !296)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !297)
   %i.ar = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 8
@@ -691,14 +693,16 @@ _ZNSt6vectorIN8k_d_tree6KdTreeILh3EftEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit
   %i.av = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 24
   %i.aw = load <2 x i64>, ptr %i.au, align 8, !tbaa !77, !alias.scope !297
   store <2 x i64> %i.aw, ptr %i.at, align 8, !tbaa !77, !alias.scope !296
-  %i.ax = getelementptr inbounds nuw i8, ptr %.012.i.i.i18, i64 32
-  %i.ay = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 32
-  %i.az = load <2 x i64>, ptr %i.ay, align 8, !tbaa !114, !alias.scope !297
-  store <2 x i64> %i.az, ptr %i.ax, align 8, !tbaa !114, !alias.scope !296
+  %4 = getelementptr inbounds nuw i8, ptr %.012.i.i.i18, i64 32
+  %i.ax = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 32
+  %i.ay = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 40
+  %i.az = load <2 x i64>, ptr %i.ax, align 8, !tbaa !114, !alias.scope !297
+  store <2 x ptr> splat (ptr null), ptr %i.av, align 8, !tbaa !114, !alias.scope !297
+  store <2 x i64> %i.az, ptr %4, align 8, !tbaa !114, !alias.scope !296
   %i.ba = getelementptr inbounds nuw i8, ptr %.012.i.i.i18, i64 48
   %i.bb = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 48
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.ba, ptr noundef nonnull align 8 dereferenceable(40) %i.bb, i64 40, i1 false), !alias.scope !298
-  store <4 x ptr> splat (ptr null), ptr %i.av, align 8, !alias.scope !297
+  store <2 x ptr> splat (ptr null), ptr %i.ay, align 8, !alias.scope !297
   %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i.i.i.i20 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 56
   store i32 0, ptr %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i.i.i.i20, align 8, !alias.scope !297
   %.sroa.51.0..sroa_idx.i.i.i.i.i.i.i.i.i.i21 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 64

@@ -205,7 +205,7 @@ bb.a:
   %i.u = alloca i64, align 8                      ; 6 uses
   %i.v = alloca ptr, align 8                      ; 4 uses
   %i.w = alloca ptr, align 8                      ; 4 uses
-  %12 = alloca %"class.std::shared_ptr", align 8  ; 9 uses
+  %12 = alloca %"class.std::shared_ptr", align 16 ; 9 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 16 uses
@@ -242,8 +242,8 @@ bb.a:
           to label %_ZN6Assimp8IOSystem4OpenERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_.exit unwind label %bb.k, !inline_history !317 ; 7 uses
 
 _ZN6Assimp8IOSystem4OpenERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_.exit: ; preds = %bb.a
-  store ptr %i.aj, ptr %12, align 8
-  %i.ak = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 5 uses
+  store ptr %i.aj, ptr %12, align 16
+  %i.ak = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 4 uses
   %i.al = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #29
           to label %bb.h unwind label %bb.b       ; 11 uses
 
@@ -646,7 +646,7 @@ bb.bg:                                            ; preds = %bb.bf
   store i64 0, ptr %i.he, align 8, !noalias !352
   %i.hf = getelementptr inbounds nuw i8, ptr %i.gx, i64 48
   store i8 1, ptr %i.hf, align 8, !noalias !352
-  store ptr %i.ha, ptr %12, align 8
+  store ptr %i.ha, ptr %12, align 16
   store ptr %i.gx, ptr %i.ak, align 8
   %i.hg = load atomic i64, ptr %i.aw acquire, align 8 ; 2 uses
   %i.hh = icmp eq i64 %i.hg, 4294967297
@@ -767,7 +767,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i17
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit181: ; preds = %bb.bt, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i179
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #28
-  %.pre596 = load ptr, ptr %12, align 8
+  %.pre596 = load ptr, ptr %12, align 16
   %.pre597 = load ptr, ptr %i.ak, align 8
   br label %bb.bu
 
@@ -794,9 +794,8 @@ bb.bu:                                            ; preds = %_ZNSt7__cxx1112basi
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #28
   store ptr %i.ij, ptr %21, align 8
   %i.ik = getelementptr inbounds nuw i8, ptr %21, i64 8 ; 2 uses
-  store ptr null, ptr %i.ak, align 8
   store ptr %i.ii, ptr %i.ik, align 8
-  store ptr null, ptr %12, align 8
+  store <2 x ptr> splat (ptr null), ptr %12, align 16
   %i.il = invoke noundef ptr @_ZN6Assimp4STEP14ReadFileHeaderESt10shared_ptrINS_8IOStreamEE(ptr noundef nonnull %21)
           to label %bb.bv unwind label %bb.ci
 
@@ -1199,11 +1198,12 @@ _ZNSt16allocator_traitsISaIN6Assimp3IFC11TempOpeningEEE9constructIS2_JRKS2_EEEvR
   %i.s = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 32 ; 2 uses
   %i.t = load <2 x ptr>, ptr %i.s, align 8, !alias.scope !713
   store <2 x ptr> %i.t, ptr %i.r, align 8, !alias.scope !712
+  store <2 x ptr> splat (ptr null), ptr %i.s, align 8, !alias.scope !713
   %i.u = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 48
-  %i.v = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 48
+  %i.v = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 48 ; 2 uses
   %i.w = load <2 x ptr>, ptr %i.v, align 8, !alias.scope !713
   store <2 x ptr> %i.w, ptr %i.u, align 8, !alias.scope !712
-  store <4 x ptr> splat (ptr null), ptr %i.s, align 8, !alias.scope !713
+  store <2 x ptr> splat (ptr null), ptr %i.v, align 8, !alias.scope !713
   %i.x = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 64
   %i.y = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 64 ; 2 uses
   %i.z = load <2 x ptr>, ptr %i.y, align 8, !alias.scope !713
@@ -1235,11 +1235,12 @@ _ZNSt6vectorIN6Assimp3IFC11TempOpeningESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit
   %i.ah = getelementptr inbounds nuw i8, ptr %.0911.i.i.i29, i64 32 ; 2 uses
   %i.ai = load <2 x ptr>, ptr %i.ah, align 8, !alias.scope !716
   store <2 x ptr> %i.ai, ptr %i.ag, align 8, !alias.scope !715
+  store <2 x ptr> splat (ptr null), ptr %i.ah, align 8, !alias.scope !716
   %i.aj = getelementptr inbounds nuw i8, ptr %.012.i.i.i28, i64 48
-  %i.ak = getelementptr inbounds nuw i8, ptr %.0911.i.i.i29, i64 48
+  %i.ak = getelementptr inbounds nuw i8, ptr %.0911.i.i.i29, i64 48 ; 2 uses
   %i.al = load <2 x ptr>, ptr %i.ak, align 8, !alias.scope !716
   store <2 x ptr> %i.al, ptr %i.aj, align 8, !alias.scope !715
-  store <4 x ptr> splat (ptr null), ptr %i.ah, align 8, !alias.scope !716
+  store <2 x ptr> splat (ptr null), ptr %i.ak, align 8, !alias.scope !716
   %i.am = getelementptr inbounds nuw i8, ptr %.012.i.i.i28, i64 64
   %i.an = getelementptr inbounds nuw i8, ptr %.0911.i.i.i29, i64 64 ; 2 uses
   %i.ao = load <2 x ptr>, ptr %i.an, align 8, !alias.scope !716

@@ -205,7 +205,9 @@ bb.a:
   %i.n = or i16 %i.m, 3
   store i16 %i.n, ptr %i.a, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 376
-  store <4 x i64> splat (i64 4), ptr %i.o, align 8, !tbaa !787
+  store <2 x i64> splat (i64 4), ptr %i.o, align 8, !tbaa !787
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 392
+  store <2 x i64> splat (i64 4), ptr %1, align 8, !tbaa !787
   %i.p = tail call i64 @rb_ary_new() #29
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 408
   store i64 %i.p, ptr %i.q, align 8, !tbaa !830
