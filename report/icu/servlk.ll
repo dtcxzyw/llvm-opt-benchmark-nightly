@@ -34,7 +34,7 @@ bb.a:
   br i1 %or.cond.i, label %bb.b, label %_ZN6icu_789LocaleKey27createWithCanonicalFallbackEPKNS_13UnicodeStringES3_iR10UErrorCode.exit
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #7
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN6icu_7813UnicodeStringE, i64 16), ptr %3, align 8, !tbaa !9
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i16 2, ptr %i.d, align 8, !tbaa !10
@@ -42,7 +42,7 @@ bb.b:                                             ; preds = %bb.a
           to label %bb.c unwind label %bb.f       ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = call noundef ptr @_ZN6icu_787UMemorynwEm(i64 noundef 272) #8 ; 4 uses
+  %i.f = call noundef ptr @_ZN6icu_787UMemorynwEm(i64 noundef 272) #7 ; 4 uses
   %i.g = icmp eq ptr %i.f, null
   br i1 %i.g, label %bb.e, label %bb.d
 
@@ -51,8 +51,8 @@ bb.d:                                             ; preds = %bb.c
           to label %bb.e unwind label %bb.g
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %3) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #8
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %3) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #7
   br label %_ZN6icu_789LocaleKey27createWithCanonicalFallbackEPKNS_13UnicodeStringES3_iR10UErrorCode.exit
 
 bb.f:                                             ; preds = %bb.b
@@ -63,13 +63,13 @@ bb.f:                                             ; preds = %bb.b
 bb.g:                                             ; preds = %bb.d
   %i.i = landingpad { ptr, i32 }
           cleanup
-  call void @_ZN6icu_787UMemorydlEPv(ptr noundef nonnull %i.f) #8
+  call void @_ZN6icu_787UMemorydlEPv(ptr noundef nonnull %i.f) #7
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
   %.pn.i = phi { ptr, i32 } [ %i.i, %bb.g ], [ %i.h, %bb.f ]
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %3) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #8
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %3) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #7
   resume { ptr, i32 } %.pn.i
 
 _ZN6icu_789LocaleKey27createWithCanonicalFallbackEPKNS_13UnicodeStringES3_iR10UErrorCode.exit: ; preds = %bb.a, %bb.e
@@ -88,7 +88,7 @@ bb.a:
   br i1 %or.cond, label %bb.b, label %bb.i
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #7
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN6icu_7813UnicodeStringE, i64 16), ptr %4, align 8, !tbaa !9
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i16 2, ptr %i.d, align 8, !tbaa !10
@@ -96,7 +96,7 @@ bb.b:                                             ; preds = %bb.a
           to label %bb.c unwind label %bb.f       ; 0 uses
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = call noundef ptr @_ZN6icu_787UMemorynwEm(i64 noundef 272) #8 ; 4 uses
+  %i.f = call noundef ptr @_ZN6icu_787UMemorynwEm(i64 noundef 272) #7 ; 4 uses
   %i.g = icmp eq ptr %i.f, null
   br i1 %i.g, label %bb.e, label %bb.d
 
@@ -105,8 +105,8 @@ bb.d:                                             ; preds = %bb.c
           to label %bb.e unwind label %bb.g
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %4) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #8
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %4) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #7
   br label %bb.i
 
 bb.f:                                             ; preds = %bb.b
@@ -117,13 +117,13 @@ bb.f:                                             ; preds = %bb.b
 bb.g:                                             ; preds = %bb.d
   %i.i = landingpad { ptr, i32 }
           cleanup
-  call void @_ZN6icu_787UMemorydlEPv(ptr noundef nonnull %i.f) #8
+  call void @_ZN6icu_787UMemorydlEPv(ptr noundef nonnull %i.f) #7
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
   %.pn = phi { ptr, i32 } [ %i.i, %bb.g ], [ %i.h, %bb.f ]
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %4) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #8
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %4) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #7
   resume { ptr, i32 } %.pn
 
 bb.i:                                             ; preds = %bb.a, %bb.e
@@ -237,9 +237,9 @@ bb.h:                                             ; preds = %bb.a
 bb.i:                                             ; preds = %bb.f, %bb.j, %.thread, %bb.b
   %i.ak = landingpad { ptr, i32 }
           cleanup
-  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.e) #8
-  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.c) #8
-  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.b) #8
+  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.e) #7
+  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.c) #7
+  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.b) #7
   br label %bb.l
 
 bb.j:                                             ; preds = %.split, %bb.g, %.thread, %bb.c
@@ -251,7 +251,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.i, %bb.h
   %.pn.pn.pn = phi { ptr, i32 } [ %i.ak, %bb.i ], [ %i.aj, %bb.h ]
-  tail call void @_ZN6icu_7813ICUServiceKeyD2Ev(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %0) #8
+  tail call void @_ZN6icu_7813ICUServiceKeyD2Ev(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %0) #7
   resume { ptr, i32 } %.pn.pn.pn
 }
 
@@ -271,20 +271,20 @@ define void @_ZN6icu_789LocaleKeyD2Ev(ptr noundef nonnull align 8 dead_on_return
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 104) (i8, ptr @_ZTVN6icu_789LocaleKeyE, i64 16), ptr %0, align 8, !tbaa !9
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 208
-  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.a) #8
+  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.a) #7
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 144
-  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.b) #8
+  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.b) #7
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 80
-  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.c) #8
-  tail call void @_ZN6icu_7813ICUServiceKeyD2Ev(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %0) #8
+  tail call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %i.c) #7
+  tail call void @_ZN6icu_7813ICUServiceKeyD2Ev(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %0) #7
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
 define void @_ZN6icu_789LocaleKeyD0Ev(ptr noundef nonnull align 8 dereferenceable(272) %0) unnamed_addr #4 align 2 {
 bb.a:
-  tail call void @_ZN6icu_789LocaleKeyD1Ev(ptr noundef nonnull align 8 dead_on_return(272) dereferenceable(272) %0) #8
-  tail call void @_ZN6icu_787UMemorydlEPv(ptr noundef nonnull %0) #8
+  tail call void @_ZN6icu_789LocaleKeyD1Ev(ptr noundef nonnull align 8 dead_on_return(272) dereferenceable(272) %0) #7
+  tail call void @_ZN6icu_787UMemorydlEPv(ptr noundef nonnull %0) #7
   ret void
 }
 
@@ -299,9 +299,9 @@ bb.a:
   br i1 %.not, label %bb.g, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   %i.d = call i32 @uprv_itou_78(ptr noundef nonnull %i.a, i32 noundef 64, i32 noundef %i.c, i32 noundef 10, i32 noundef 0) ; 0 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #7
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN6icu_7813UnicodeStringE, i64 16), ptr %2, align 8, !tbaa !9
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store i16 2, ptr %i.e, align 8, !tbaa !10
@@ -326,7 +326,7 @@ common.resume:                                    ; preds = %bb.f, %bb.e
 bb.e:                                             ; preds = %bb.d
   %i.k = landingpad { ptr, i32 }
           cleanup
-  call void @_ZN6icu_7811ReplaceableD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(64) %2) #8
+  call void @_ZN6icu_7811ReplaceableD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(64) %2) #7
   br label %common.resume
 
 _ZN6icu_7813UnicodeStringC2IA64_DsvEERKT_.exit:   ; preds = %bb.d
@@ -341,17 +341,17 @@ _ZN6icu_7813UnicodeStringC2IA64_DsvEERKT_.exit:   ; preds = %bb.d
           to label %_ZN6icu_7813UnicodeString6appendERKS0_.exit unwind label %bb.f ; 0 uses
 
 _ZN6icu_7813UnicodeString6appendERKS0_.exit:      ; preds = %_ZN6icu_7813UnicodeStringC2IA64_DsvEERKT_.exit
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   br label %bb.g
 
 bb.f:                                             ; preds = %_ZN6icu_7813UnicodeStringC2IA64_DsvEERKT_.exit
   %i.t = landingpad { ptr, i32 }
           cleanup
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   br label %common.resume
 
 bb.g:                                             ; preds = %_ZN6icu_7813UnicodeString6appendERKS0_.exit, %bb.a
@@ -547,7 +547,7 @@ _ZN6icu_7813UnicodeString6removeEii.exit.thread:  ; preds = %bb.e, %bb.d, %bb.i,
 define noundef signext range(i8 0, 2) i8 @_ZNK6icu_789LocaleKey12isFallbackOfERKNS_13UnicodeStringE(ptr noundef nonnull align 8 dereferenceable(272) %0, ptr noundef nonnull align 8 dereferenceable(64) %1) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"class.icu_78::UnicodeString", align 8 ; 12 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #7
   call void @_ZN6icu_7813UnicodeStringC1ERKS0_(ptr noundef nonnull align 8 dereferenceable(64) %2, ptr noundef nonnull align 8 dereferenceable(64) %1)
   %i.a = invoke noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813ICUServiceKey11parseSuffixERNS_13UnicodeStringE(ptr noundef nonnull align 8 dereferenceable(64) %2)
           to label %bb.b unwind label %bb.g       ; 0 uses
@@ -560,38 +560,28 @@ bb.b:                                             ; preds = %bb.a
   %i.f = sext i16 %i.e to i32
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 2 uses
   %i.h = load i32, ptr %i.g, align 4
-  %i.i = select i1 %i.d, i32 %i.h, i32 %i.f       ; 4 uses
+  %i.i = select i1 %i.d, i32 %i.h, i32 %i.f       ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
+  %.not.i.i = trunc i16 %i.c to i1
+  %or.cond.i = icmp slt i32 %i.i, 1
+  %or.cond = select i1 %.not.i.i, i1 true, i1 %or.cond.i
+  br i1 %or.cond, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread, label %bb.c
+
+bb.c:                                             ; preds = %bb.b
   %3 = load i16, ptr %i.j, align 8, !tbaa !10     ; 2 uses
   %4 = icmp slt i16 %3, 0
-  %5 = ashr i16 %3, 5
-  %6 = sext i16 %5 to i32
-  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
-  %7 = load i32, ptr %i.k, align 4
-  %8 = select i1 %4, i32 %7, i32 %6
-  %9 = and i16 %i.c, 1
-  %.not.i.i = icmp eq i16 %9, 0
-  br i1 %.not.i.i, label %.sink.split.i.i.i, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread
-
-.sink.split.i.i.i:                                ; preds = %bb.b
-  %spec.select.i.i = call i32 @llvm.smin.i32(i32 %i.i, i32 0) ; 2 uses
-  %10 = icmp slt i32 %i.i, 0
-  br i1 %10, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread, label %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i
-
-_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i: ; preds = %.sink.split.i.i.i
-  %11 = sub nuw nsw i32 %i.i, %spec.select.i.i
-  %12 = call i32 @llvm.umin.i32(i32 %i.i, i32 %11) ; 2 uses
-  %.not.i = icmp eq i32 %12, 0
-  br i1 %.not.i, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread, label %bb.c
-
-bb.c:                                             ; preds = %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i
+  %5 = load i32, ptr %i.k, align 4
+  %6 = ashr i16 %3, 5
+  %7 = sext i16 %6 to i32
+  %8 = select i1 %4, i32 %5, i32 %7
   %i.l = and i16 %i.c, 2
   %.not.i.i.i = icmp eq i16 %i.l, 0
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 90
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.o = load ptr, ptr %i.n, align 8
   %i.p = select i1 %.not.i.i.i, ptr %i.o, ptr %i.m
-  %i.q = invoke noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %2, ptr noundef %i.p, i32 noundef %spec.select.i.i, i32 noundef %12, i32 noundef 0, i32 noundef %8)
+  %i.q = invoke noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %2, ptr noundef %i.p, i32 noundef 0, i32 noundef %i.i, i32 noundef 0, i32 noundef %8)
           to label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit unwind label %bb.g
 
 _ZNK6icu_7813UnicodeString7indexOfERKS0_.exit:    ; preds = %bb.c
@@ -632,17 +622,17 @@ bb.f:                                             ; preds = %bb.e
   %i.ap = zext i1 %i.ao to i8
   br label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread
 
-_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread: ; preds = %bb.e, %bb.f, %bb.b, %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i, %.sink.split.i.i.i, %bb.d, %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit
-  %13 = phi i8 [ 0, %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit ], [ 1, %bb.d ], [ 0, %bb.b ], [ 0, %.sink.split.i.i.i ], [ 0, %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i ], [ %i.ap, %bb.f ], [ 0, %bb.e ]
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
-  ret i8 %13
+_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread: ; preds = %bb.e, %bb.f, %bb.b, %bb.d, %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit
+  %9 = phi i8 [ 0, %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit ], [ 1, %bb.d ], [ 0, %bb.b ], [ %i.ap, %bb.f ], [ 0, %bb.e ]
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
+  ret i8 %9
 
 bb.g:                                             ; preds = %bb.c, %bb.a
   %i.aq = landingpad { ptr, i32 }
           cleanup
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #8
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
   resume { ptr, i32 } %i.aq
 }
 
@@ -679,12 +669,6 @@ declare noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeStri
 ; Function Attrs: nounwind
 declare void @_ZN6icu_7811ReplaceableD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8)) unnamed_addr #3
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smin.i32(i32, i32) #7
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #7
-
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -692,8 +676,7 @@ attributes #3 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-siz
 attributes #4 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #8 = { nounwind }
+attributes #7 = { nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

@@ -1,0 +1,131 @@
+diff --git a/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp b/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp
+index 46ad33c832dd3..ab5f6302d7559 100644
+--- a/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp
++++ b/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp
+@@ -2194,22 +2194,20 @@ static RowTy getDecompositionLinkRow(Value *V, const ConstraintTy &C,
+ /// expression.
+ static constexpr unsigned MaxMinMaxSplitsPerQuery = 4;
+ 
+-/// Checks the relation \p A \p Pred \p B, splitting min/max results of the
+-/// same signedness as \p Pred across their respective operands.
++/// Checks the relation \p A \p Pred \p B, splitting min/max results across
++/// their respective operands.
+ static bool isMinMaxCmpKnownTrue(CmpInst::Predicate Pred, Value *A, Value *B,
+                                  ConstraintInfo &Info) {
+-  if (!A->getType()->isIntegerTy())
++  if (!A->getType()->isIntOrPtrTy())
+     return false;
+ 
+   // Canonicalize to "<" and "<=".
+-  if (Pred == CmpInst::ICMP_SGT || Pred == CmpInst::ICMP_SGE ||
+-      Pred == CmpInst::ICMP_UGT || Pred == CmpInst::ICMP_UGE) {
++  if (ICmpInst::isGT(Pred) || ICmpInst::isGE(Pred)) {
+     Pred = CmpInst::getSwappedPredicate(Pred);
+     std::swap(A, B);
+   }
+ 
+-  if (Pred != CmpInst::ICMP_SLT && Pred != CmpInst::ICMP_SLE &&
+-      Pred != CmpInst::ICMP_ULT && Pred != CmpInst::ICMP_ULE)
++  if (!ICmpInst::isLT(Pred) && !ICmpInst::isLE(Pred))
+     return false;
+   const bool IsSigned = CmpInst::isSigned(Pred);
+   const bool IsStrict = Pred == CmpInst::ICMP_SLT || Pred == CmpInst::ICMP_ULT;
+@@ -2224,7 +2222,7 @@ static bool isMinMaxCmpKnownTrue(CmpInst::Predicate Pred, Value *A, Value *B,
+   SmallPtrSet<Value *, 4> TriedMinMax;
+   for (const DecompEntry &E : D.Vars) {
+     auto *MM = dyn_cast<MinMaxIntrinsic>(E.Variable);
+-    if (!MM || MM->isSigned() != IsSigned || !TriedMinMax.insert(MM).second)
++    if (!MM || !TriedMinMax.insert(MM).second)
+       continue;
+     if (TriedMinMax.size() > MaxMinMaxSplitsPerQuery)
+       return false;
+@@ -2248,8 +2246,14 @@ static bool isMinMaxCmpKnownTrue(CmpInst::Predicate Pred, Value *A, Value *B,
+       return !R.empty() && R.back().Id <= Value2Index.size() &&
+              Info.getCS(IsSigned).isConditionImpliedInSubSystem(R);
+     };
+-    if ((MM->isMax() == (Coefficient > 0)) ? all_of(MM->args(), IsKnown)
+-                                           : any_of(MM->args(), IsKnown))
++    // The intrinsic's result is always one of the operands: if the min/max is
++    // ordered like the query and its smaller/larger operand (respectively)
++    // is the one that helps prove the relation, then that one operand suffices.
++    // Otherwise the result cold be any operand, thus every operand must satisfy
++    // the relation.
++    if ((MM->isSigned() != IsSigned || MM->isMax() == (Coefficient > 0))
++            ? all_of(MM->args(), IsKnown)
++            : any_of(MM->args(), IsKnown))
+       return true;
+   }
+ 
+diff --git a/llvm/test/Transforms/ConstraintElimination/minmax.ll b/llvm/test/Transforms/ConstraintElimination/minmax.ll
+index a1f7739cbb534..7497da7a469cd 100644
+--- a/llvm/test/Transforms/ConstraintElimination/minmax.ll
++++ b/llvm/test/Transforms/ConstraintElimination/minmax.ll
+@@ -1122,8 +1122,8 @@ entry:
+   ret i1 %r
+ }
+ 
+-define i1 @smax_unsigned_query_not_split(i32 %a, i32 %b, i32 %c) {
+-; CHECK-LABEL: define i1 @smax_unsigned_query_not_split
++define i1 @smax_unsigned_query_all_operands(i32 %a, i32 %b, i32 %c) {
++; CHECK-LABEL: define i1 @smax_unsigned_query_all_operands
+ ; CHECK-SAME: (i32 [[A:%.*]], i32 [[B:%.*]], i32 [[C:%.*]]) {
+ ; CHECK-NEXT:  entry:
+ ; CHECK-NEXT:    [[AC:%.*]] = icmp ule i32 [[A]], [[C]]
+@@ -1131,8 +1131,7 @@ define i1 @smax_unsigned_query_not_split(i32 %a, i32 %b, i32 %c) {
+ ; CHECK-NEXT:    [[BC:%.*]] = icmp ule i32 [[B]], [[C]]
+ ; CHECK-NEXT:    call void @llvm.assume(i1 [[BC]])
+ ; CHECK-NEXT:    [[M:%.*]] = call i32 @llvm.smax.i32(i32 [[A]], i32 [[B]])
+-; CHECK-NEXT:    [[R:%.*]] = icmp ule i32 [[M]], [[C]]
+-; CHECK-NEXT:    ret i1 [[R]]
++; CHECK-NEXT:    ret i1 true
+ ;
+ entry:
+   %ac = icmp ule i32 %a, %c
+@@ -1534,10 +1533,8 @@ entry:
+   ret i1 %r
+ }
+ 
+-; An smax is not the maximum in the unsigned order, so an unsigned query must
+-; not split it.
+-define i1 @smax_plus_umax_unsigned_query_not_split(i32 noundef %a, i32 noundef %b, i32 noundef %c, i32 noundef %d, i32 noundef %e) {
+-; CHECK-LABEL: define i1 @smax_plus_umax_unsigned_query_not_split
++define i1 @smax_plus_umax_unsigned_query_all_operands(i32 noundef %a, i32 noundef %b, i32 noundef %c, i32 noundef %d, i32 noundef %e) {
++; CHECK-LABEL: define i1 @smax_plus_umax_unsigned_query_all_operands
+ ; CHECK-SAME: (i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]], i32 noundef [[D:%.*]], i32 noundef [[E:%.*]]) {
+ ; CHECK-NEXT:  entry:
+ ; CHECK-NEXT:    [[M1:%.*]] = call i32 @llvm.umax.i32(i32 [[A]], i32 [[B]])
+@@ -1549,8 +1546,7 @@ define i1 @smax_plus_umax_unsigned_query_not_split(i32 noundef %a, i32 noundef %
+ ; CHECK-NEXT:    call void @llvm.assume(i1 [[DM_E]])
+ ; CHECK-NEXT:    [[M2:%.*]] = call i32 @llvm.smax.i32(i32 [[C]], i32 [[D]])
+ ; CHECK-NEXT:    [[S:%.*]] = add nuw i32 [[M1]], [[M2]]
+-; CHECK-NEXT:    [[R:%.*]] = icmp ule i32 [[S]], [[E]]
+-; CHECK-NEXT:    ret i1 [[R]]
++; CHECK-NEXT:    ret i1 true
+ ;
+ entry:
+   %m1 = call i32 @llvm.umax.i32(i32 %a, i32 %b)
+@@ -1876,3 +1872,24 @@ entry:
+   %r = icmp sle i32 %s4, %e
+   ret i1 %r
+ }
++
++define i1 @umin_gep_idx_ult_ptr(ptr %p, i64 %x, i64 %y, ptr %e) {
++; CHECK-LABEL: define i1 @umin_gep_idx_ult_ptr
++; CHECK-SAME: (ptr [[P:%.*]], i64 [[X:%.*]], i64 [[Y:%.*]], ptr [[E:%.*]]) {
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[CX:%.*]] = getelementptr nuw i8, ptr [[P]], i64 [[X]]
++; CHECK-NEXT:    [[C_X:%.*]] = icmp ule ptr [[CX]], [[E]]
++; CHECK-NEXT:    call void @llvm.assume(i1 [[C_X]])
++; CHECK-NEXT:    [[M:%.*]] = call i64 @llvm.umin.i64(i64 [[X]], i64 [[Y]])
++; CHECK-NEXT:    [[G:%.*]] = getelementptr nuw i8, ptr [[P]], i64 [[M]]
++; CHECK-NEXT:    ret i1 true
++;
++entry:
++  %cx = getelementptr nuw i8, ptr %p, i64 %x
++  %c.x = icmp ule ptr %cx, %e
++  call void @llvm.assume(i1 %c.x)
++  %m = call i64 @llvm.umin.i64(i64 %x, i64 %y)
++  %g = getelementptr nuw i8, ptr %p, i64 %m
++  %r = icmp ule ptr %g, %e
++  ret i1 %r
++}
