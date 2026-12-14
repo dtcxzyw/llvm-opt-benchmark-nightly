@@ -205,44 +205,40 @@ bb.g:                                             ; preds = %bb.e
   %i.cc = tail call noundef float @llvm.fma.f32(float %i.ca, float %i.cb, float 1.000000e+00) ; 2 uses
   %i.cd = fcmp olt float %i.cc, f0x00800000
   %.sroa.speculated.i.i = select i1 %i.cd, float f0x00800000, float %i.cc
-  %i.ce = tail call float @llvm.log.f32(float %.sroa.speculated.i.i) ; 19 uses
-  %2 = fcmp uno float %i.ce, 0.000000e+00
-  br i1 %2, label %bb.h, label %3
+  %2 = tail call float @llvm.log.f32(float %.sroa.speculated.i.i) ; 18 uses
+  %i.ce = tail call float @llvm.fabs.f32(float %2) ; 2 uses
+  %3 = fcmp oeq float %i.ce, +inf
+  br i1 %3, label %bb.h, label %bb.i
 
-3:                                                ; preds = %bb.g
-  %4 = tail call float @llvm.fabs.f32(float %i.ce) ; 2 uses
-  %5 = fcmp oeq float %4, +inf
-  br i1 %5, label %bb.h, label %bb.i
-
-bb.h:                                             ; preds = %3, %bb.g
+bb.h:                                             ; preds = %bb.g
   tail call void @_ZN4pbrt8LogFatalIJRA23_KcEEEvNS_8LogLevelEPS1_iS5_DpOT_(i32 noundef 2, ptr noundef nonnull @.str.71, i32 noundef 765, ptr noundef nonnull @.str.19, ptr noundef nonnull align 1 dereferenceable(23) @.str.72) #27
   unreachable
 
-bb.i:                                             ; preds = %3
-  %i.cf = fcmp ogt float %4, 6.125000e+00
+bb.i:                                             ; preds = %bb.g
+  %i.cf = fcmp ogt float %i.ce, 6.125000e+00
   br i1 %i.cf, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  %i.cg = tail call noundef float @llvm.fma.f32(float %i.ce, float f0x2FA6F5A2, float f0x32FBE4D7)
-  %i.ch = tail call noundef float @llvm.fma.f32(float %i.cg, float %i.ce, float f0x35A3F289)
-  %i.ci = tail call noundef float @llvm.fma.f32(float %i.ch, float %i.ce, float f0x37EE53EF)
-  %i.cj = tail call noundef float @llvm.fma.f32(float %i.ci, float %i.ce, float f0x39CE55C9)
-  %i.ck = tail call noundef float @llvm.fma.f32(float %i.cj, float %i.ce, float f0x3B46606F)
-  %i.cl = tail call noundef float @llvm.fma.f32(float %i.ck, float %i.ce, float f0x3B9E5490)
-  %i.cm = tail call noundef float @llvm.fma.f32(float %i.cl, float %i.ce, float f0xBE877FB3)
-  %i.cn = tail call noundef float @llvm.fma.f32(float %i.cm, float %i.ce, float f0x3F570B52)
+  %i.cg = tail call noundef float @llvm.fma.f32(float %2, float f0x2FA6F5A2, float f0x32FBE4D7)
+  %i.ch = tail call noundef float @llvm.fma.f32(float %i.cg, float %2, float f0x35A3F289)
+  %i.ci = tail call noundef float @llvm.fma.f32(float %i.ch, float %2, float f0x37EE53EF)
+  %i.cj = tail call noundef float @llvm.fma.f32(float %i.ci, float %2, float f0x39CE55C9)
+  %i.ck = tail call noundef float @llvm.fma.f32(float %i.cj, float %2, float f0x3B46606F)
+  %i.cl = tail call noundef float @llvm.fma.f32(float %i.ck, float %2, float f0x3B9E5490)
+  %i.cm = tail call noundef float @llvm.fma.f32(float %i.cl, float %2, float f0xBE877FB3)
+  %i.cn = tail call noundef float @llvm.fma.f32(float %i.cm, float %2, float f0x3F570B52)
   br label %_ZN4pbrt12SampleNormalEfff.exit
 
 bb.k:                                             ; preds = %bb.i
-  %i.co = tail call noundef float @llvm.fma.f32(float %i.ce, float f0x31BAE000, float f0x3419DA2C)
-  %i.cp = tail call noundef float @llvm.fma.f32(float %i.co, float %i.ce, float f0x35A4C94E)
-  %i.cq = tail call noundef float @llvm.fma.f32(float %i.cp, float %i.ce, float f0x33F295DD)
-  %i.cr = tail call noundef float @llvm.fma.f32(float %i.cq, float %i.ce, float f0xB86B8609)
-  %i.cs = tail call noundef float @llvm.fma.f32(float %i.cr, float %i.ce, float f0xB91ADF4D)
-  %i.ct = tail call noundef float @llvm.fma.f32(float %i.cs, float %i.ce, float f0x3B17B201)
-  %i.cu = tail call noundef float @llvm.fma.f32(float %i.ct, float %i.ce, float f0x3C3D0F26)
-  %i.cv = tail call noundef float @llvm.fma.f32(float %i.cu, float %i.ce, float f0xBE6D9577)
-  %i.cw = tail call noundef float @llvm.fma.f32(float %i.cv, float %i.ce, float f0x3F62DFC4)
+  %i.co = tail call noundef float @llvm.fma.f32(float %2, float f0x31BAE000, float f0x3419DA2C)
+  %i.cp = tail call noundef float @llvm.fma.f32(float %i.co, float %2, float f0x35A4C94E)
+  %i.cq = tail call noundef float @llvm.fma.f32(float %i.cp, float %2, float f0x33F295DD)
+  %i.cr = tail call noundef float @llvm.fma.f32(float %i.cq, float %2, float f0xB86B8609)
+  %i.cs = tail call noundef float @llvm.fma.f32(float %i.cr, float %2, float f0xB91ADF4D)
+  %i.ct = tail call noundef float @llvm.fma.f32(float %i.cs, float %2, float f0x3B17B201)
+  %i.cu = tail call noundef float @llvm.fma.f32(float %i.ct, float %2, float f0x3C3D0F26)
+  %i.cv = tail call noundef float @llvm.fma.f32(float %i.cu, float %2, float f0xBE6D9577)
+  %i.cw = tail call noundef float @llvm.fma.f32(float %i.cv, float %2, float f0x3F62DFC4)
   br label %_ZN4pbrt12SampleNormalEfff.exit
 
 _ZN4pbrt12SampleNormalEfff.exit:                  ; preds = %bb.j, %bb.k
