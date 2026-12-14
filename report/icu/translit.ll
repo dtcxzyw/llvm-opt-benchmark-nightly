@@ -204,34 +204,24 @@ bb.r:                                             ; preds = %bb.q
   %i.ap = ashr i16 %i.an, 5
   %i.aq = sext i16 %i.ap to i32
   %i.ar = load i32, ptr %i.aa, align 4
-  %i.as = select i1 %i.ao, i32 %i.ar, i32 %i.aq   ; 4 uses
+  %i.as = select i1 %i.ao, i32 %i.ar, i32 %i.aq   ; 2 uses
+  %.not.i.i = trunc i16 %i.an to i1
+  %i.at = icmp slt i32 %i.as, 1
+  %or.cond189 = select i1 %.not.i.i, i1 true, i1 %i.at
+  br i1 %or.cond189, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread, label %bb.s
+
+bb.s:                                             ; preds = %bb.r
   %22 = load i16, ptr %i.ab, align 8, !tbaa !21   ; 2 uses
-  %i.at = icmp slt i16 %22, 0
-  %23 = ashr i16 %22, 5
-  %24 = sext i16 %23 to i32
-  %25 = load i32, ptr %i.ac, align 4
-  %26 = select i1 %i.at, i32 %25, i32 %24
-  %27 = and i16 %i.an, 1
-  %.not.i.i = icmp eq i16 %27, 0
-  br i1 %.not.i.i, label %.sink.split.i.i.i, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread
-
-.sink.split.i.i.i:                                ; preds = %bb.r
-  %spec.select.i.i = call i32 @llvm.smin.i32(i32 %i.as, i32 0) ; 2 uses
-  %28 = icmp slt i32 %i.as, 0
-  br i1 %28, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread, label %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i
-
-_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i: ; preds = %.sink.split.i.i.i
-  %29 = sub nuw nsw i32 %i.as, %spec.select.i.i
-  %30 = call i32 @llvm.umin.i32(i32 %i.as, i32 %29) ; 2 uses
-  %.not.i = icmp eq i32 %30, 0
-  br i1 %.not.i, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread, label %bb.s
-
-bb.s:                                             ; preds = %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i
+  %23 = icmp slt i16 %22, 0
+  %24 = load i32, ptr %i.ac, align 4
+  %25 = ashr i16 %22, 5
+  %26 = sext i16 %25 to i32
+  %27 = select i1 %23, i32 %24, i32 %26
   %i.au = and i16 %i.an, 2
   %.not.i.i.i = icmp eq i16 %i.au, 0
   %i.av = load ptr, ptr %i.ae, align 8
   %i.aw = select i1 %.not.i.i.i, ptr %i.av, ptr %i.ad
-  %i.ax = invoke noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %4, ptr noundef %i.aw, i32 noundef %spec.select.i.i, i32 noundef %30, i32 noundef 0, i32 noundef %26)
+  %i.ax = invoke noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %4, ptr noundef %i.aw, i32 noundef 0, i32 noundef %i.as, i32 noundef 0, i32 noundef %27)
           to label %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit unwind label %bb.z
 
 _ZNK6icu_7813UnicodeString7indexOfERKS0_.exit:    ; preds = %bb.s
@@ -247,7 +237,7 @@ bb.u:                                             ; preds = %bb.q, %bb.p
           cleanup
   br label %bb.be
 
-_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread: ; preds = %bb.r, %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i, %.sink.split.i.i.i, %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit
+_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit.thread: ; preds = %bb.r, %_ZNK6icu_7813UnicodeString7indexOfERKS0_.exit
   %i.az = invoke ptr @ures_getNextResource_78(ptr noundef %i.aj, ptr noundef null, ptr noundef nonnull %i.e)
           to label %bb.v unwind label %bb.z       ; 5 uses
 
@@ -650,17 +640,11 @@ declare void @_ZN6icu_7811ReplaceableD2Ev(ptr noundef nonnull align 8 dead_on_re
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #7
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smin.i32(i32, i32) #15
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #15
-
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #16
+declare void @llvm.experimental.noalias.scope.decl(metadata) #15
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smax.i32(i32, i32) #15
+declare i32 @llvm.smax.i32(i32, i32) #16
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -677,8 +661,8 @@ attributes #11 = { mustprogress nofree nounwind willreturn memory(read) }
 attributes #12 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #13 = { noinline noreturn nounwind uwtable "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #14 = { cold nofree noreturn }
-attributes #15 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #16 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #15 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #16 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #17 = { nounwind }
 attributes #18 = { noreturn nounwind }
 

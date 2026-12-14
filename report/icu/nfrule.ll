@@ -204,33 +204,23 @@ _ZNK6icu_7813UnicodeString8pinIndexERi.exit.i70:  ; preds = %bb.x, %._ZNK6icu_78
   %i.dl = ashr i16 %i.dj, 5
   %i.dm = sext i16 %i.dl to i32
   %i.dn = load i32, ptr %i.cy, align 4
-  %9 = select i1 %i.dk, i32 %i.dn, i32 %i.dm      ; 4 uses
-  %10 = icmp slt i16 %.pre.i68, 0
-  %i.do = select i1 %10, i32 %i.di, i32 %.pre-phi9.i
-  %11 = sub nsw i32 %i.do, %.0.i71
-  %12 = and i16 %i.dj, 1
-  %.not.i.i72 = icmp eq i16 %12, 0
-  br i1 %.not.i.i72, label %.sink.split.i.i.i74, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit
+  %i.do = select i1 %i.dk, i32 %i.dn, i32 %i.dm   ; 2 uses
+  %.not.i.i72 = trunc i16 %i.dj to i1
+  %or.cond.i = icmp slt i32 %i.do, 1
+  %or.cond = select i1 %.not.i.i72, i1 true, i1 %or.cond.i
+  br i1 %or.cond, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit, label %bb.y
 
-.sink.split.i.i.i74:                              ; preds = %_ZNK6icu_7813UnicodeString8pinIndexERi.exit.i70
-  %spec.select.i.i75 = tail call i32 @llvm.smin.i32(i32 %9, i32 0) ; 2 uses
-  %13 = icmp slt i32 %9, 0
-  br i1 %13, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit, label %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i
-
-_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i: ; preds = %.sink.split.i.i.i74
-  %14 = sub nuw nsw i32 %9, %spec.select.i.i75
-  %15 = tail call i32 @llvm.umin.i32(i32 %9, i32 %14) ; 2 uses
-  %.not.i = icmp eq i32 %15, 0
-  br i1 %.not.i, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit, label %bb.y
-
-bb.y:                                             ; preds = %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i
+bb.y:                                             ; preds = %_ZNK6icu_7813UnicodeString8pinIndexERi.exit.i70
+  %9 = icmp slt i16 %.pre.i68, 0
+  %10 = select i1 %9, i32 %i.di, i32 %.pre-phi9.i
+  %11 = sub nsw i32 %10, %.0.i71
   %i.dp = and i16 %i.dj, 2
   %.not.i.i.i76 = icmp eq i16 %i.dp, 0
   %i.dq = getelementptr inbounds nuw i8, ptr %2, i64 10
   %i.dr = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.ds = load ptr, ptr %i.dr, align 8
   %i.dt = select i1 %.not.i.i.i76, ptr %i.ds, ptr %i.dq
-  %i.du = tail call noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef %i.dt, i32 noundef %spec.select.i.i75, i32 noundef %15, i32 noundef %.0.i71, i32 noundef %11)
+  %i.du = tail call noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef %i.dt, i32 noundef 0, i32 noundef %i.do, i32 noundef %.0.i71, i32 noundef %11)
   br label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit
 
 bb.z:                                             ; preds = %bb.v
@@ -262,42 +252,32 @@ _ZNK6icu_7813UnicodeString8pinIndexERi.exit.i83:  ; preds = %bb.aa, %._ZNK6icu_7
   %i.ee = ashr i16 %i.ec, 5
   %i.ef = sext i16 %i.ee to i32
   %i.eg = load i32, ptr %i.cy, align 4
-  %16 = select i1 %i.ed, i32 %i.eg, i32 %i.ef     ; 4 uses
-  %17 = icmp slt i16 %.pre.i68, 0
-  %i.eh = select i1 %17, i32 %i.eb, i32 %.pre-phi9.i84
-  %18 = sub nsw i32 %i.eh, %.0.i85
-  %19 = and i16 %i.ec, 1
-  %.not.i.i86 = icmp eq i16 %19, 0
-  br i1 %.not.i.i86, label %.sink.split.i.i.i88, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread
+  %i.eh = select i1 %i.ed, i32 %i.eg, i32 %i.ef   ; 2 uses
+  %.not.i.i85 = trunc i16 %i.ec to i1
+  %or.cond.i88 = icmp slt i32 %i.eh, 1
+  %or.cond97 = select i1 %.not.i.i85, i1 true, i1 %or.cond.i88
+  br i1 %or.cond97, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98
 
-.sink.split.i.i.i88:                              ; preds = %_ZNK6icu_7813UnicodeString8pinIndexERi.exit.i83
-  %spec.select.i.i89 = tail call i32 @llvm.smin.i32(i32 %16, i32 0) ; 2 uses
-  %20 = icmp slt i32 %16, 0
-  br i1 %20, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread, label %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i90
-
-_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i90: ; preds = %.sink.split.i.i.i88
-  %21 = sub nuw nsw i32 %16, %spec.select.i.i89
-  %22 = tail call i32 @llvm.umin.i32(i32 %16, i32 %21) ; 2 uses
-  %.not.i91 = icmp eq i32 %22, 0
-  br i1 %.not.i91, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98
-
-_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98: ; preds = %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i90
+_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98: ; preds = %_ZNK6icu_7813UnicodeString8pinIndexERi.exit.i83
+  %12 = icmp slt i16 %.pre.i68, 0
+  %13 = select i1 %12, i32 %i.eb, i32 %.pre-phi9.i84
+  %14 = sub nsw i32 %13, %.0.i85
   %i.ei = and i16 %i.ec, 2
   %.not.i.i.i92 = icmp eq i16 %i.ei, 0
   %i.ej = getelementptr inbounds nuw i8, ptr %2, i64 10
   %i.ek = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.el = load ptr, ptr %i.ek, align 8
   %i.em = select i1 %.not.i.i.i92, ptr %i.el, ptr %i.ej
-  %i.en = tail call noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef %i.em, i32 noundef %spec.select.i.i89, i32 noundef %22, i32 noundef %.0.i85, i32 noundef %18) ; 2 uses
+  %i.en = tail call noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef %i.em, i32 noundef 0, i32 noundef %i.eh, i32 noundef %.0.i85, i32 noundef %14) ; 2 uses
   %i.eo = icmp sgt i32 %i.en, -1
   br i1 %i.eo, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread
 
-_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread: ; preds = %.sink.split.i.i.i88, %_ZNK6icu_7813UnicodeString8pinIndexERi.exit.i83, %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i90, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98
+_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread: ; preds = %_ZNK6icu_7813UnicodeString8pinIndexERi.exit.i83, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98
   %i.ep = tail call noundef i32 @_ZNK6icu_786NFRule15findTextLenientERKNS_13UnicodeStringES3_iPi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef nonnull align 8 dereferenceable(64) %2, i32 noundef %3, ptr noundef nonnull %4)
   br label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit
 
-_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit:   ; preds = %bb.y, %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i, %.sink.split.i.i.i74, %_ZNK6icu_7813UnicodeString8pinIndexERi.exit.i70, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98, %bb.t
-  %.345 = phi i32 [ %.143, %bb.t ], [ %i.en, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98 ], [ %i.ep, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread ], [ %i.du, %bb.y ], [ -1, %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i ], [ -1, %_ZNK6icu_7813UnicodeString8pinIndexERi.exit.i70 ], [ -1, %.sink.split.i.i.i74 ]
+_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit:   ; preds = %bb.y, %_ZNK6icu_7813UnicodeString8pinIndexERi.exit.i70, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98, %bb.t
+  %.345 = phi i32 [ %.143, %bb.t ], [ %i.en, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98 ], [ %i.ep, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit98.thread ], [ %i.du, %bb.y ], [ -1, %_ZNK6icu_7813UnicodeString8pinIndexERi.exit.i70 ]
   ret i32 %.345
 }
 
@@ -486,9 +466,6 @@ declare i32 @llvm.smin.i32(i32, i32) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #8
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #8
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

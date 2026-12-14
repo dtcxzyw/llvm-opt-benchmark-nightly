@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.g = load i32, ptr %i.e, align 4, !tbaa !48
-  %spec.store.select = tail call i32 @llvm.smax.i32(i32 %i.g, i32 0) ; 2 uses
+  %spec.store.select = tail call i32 @llvm.smax.i32(i32 %i.g, i32 0) ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #12
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN6icu_7813UnicodeStringE, i64 16), ptr %5, align 8, !tbaa !9
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 8
@@ -218,17 +218,17 @@ bb.c:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %bb.c
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 216
   %.not63 = icmp eq ptr %2, null
-  %.phi.trans.insert.i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.m = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %i.n = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %7, i64 12 ; 2 uses
+  %.phi.trans.insert.i.a = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %7, i64 12 ; 2 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %7, i64 10 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %7, i64 24 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %6, i64 12
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph, %bb.t
-  %.092 = phi i32 [ -1, %.lr.ph ], [ %.4, %bb.t ] ; 9 uses
+  %.092 = phi i32 [ -1, %.lr.ph ], [ %.4, %bb.t ] ; 7 uses
   %.05691 = phi i32 [ 0, %.lr.ph ], [ %.258, %bb.t ] ; 4 uses
   %i.s = add nsw i32 %.05691, 1                   ; 2 uses
   %i.t = load ptr, ptr %i.l, align 8, !tbaa !38   ; 3 uses
@@ -269,44 +269,34 @@ bb.g:                                             ; preds = %bb.f
           to label %bb.h unwind label %bb.j
 
 bb.h:                                             ; preds = %bb.g
-  %.pre.i72.a = load i16, ptr %.phi.trans.insert.i.a, align 8, !tbaa !10 ; 2 uses
+  %.pre.i72.a = load i16, ptr %.phi.trans.insert.i.a, align 8, !tbaa !10 ; 5 uses
   %i.ao = icmp slt i16 %.pre.i72.a, 0
   %i.ap = ashr i16 %.pre.i72.a, 5
   %i.aq = sext i16 %i.ap to i32
   %i.ar = load i32, ptr %i.m, align 4
-  %i.as = select i1 %i.ao, i32 %i.ar, i32 %i.aq   ; 2 uses
-  %spec.select.i73 = call i32 @llvm.smin.i32(i32 %spec.store.select, i32 %i.as) ; 3 uses
-  %9 = load i16, ptr %i.n, align 8, !tbaa !10     ; 5 uses
-  %i.at = icmp slt i16 %9, 0
-  %10 = ashr i16 %9, 5
-  %11 = sext i16 %10 to i32
-  %12 = load i32, ptr %i.o, align 4
-  %13 = select i1 %i.at, i32 %12, i32 %11         ; 8 uses
-  %14 = sub nsw i32 %i.as, %spec.select.i73       ; 2 uses
-  %15 = and i16 %9, 1
-  %.not.i.i74 = icmp eq i16 %15, 0                ; 2 uses
-  br i1 %.not63, label %20, label %16
+  %i.as = select i1 %i.ao, i32 %i.ar, i32 %i.aq   ; 3 uses
+  %.not.i.i74 = trunc i16 %.pre.i72.a to i1
+  %i.at = icmp slt i32 %i.as, 1
+  %or.cond86 = select i1 %.not.i.i74, i1 true, i1 %i.at ; 2 uses
+  br i1 %.not63, label %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i78, label %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i
 
-16:                                               ; preds = %bb.h
-  br i1 %.not.i.i74, label %.sink.split.i.i.i, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit.thread
-
-.sink.split.i.i.i:                                ; preds = %16
-  %spec.select.i.i = call i32 @llvm.smin.i32(i32 %13, i32 0) ; 2 uses
-  %17 = icmp slt i32 %13, 0
-  br i1 %17, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit.thread, label %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i
-
-_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i: ; preds = %.sink.split.i.i.i
-  %18 = sub nuw nsw i32 %13, %spec.select.i.i
-  %19 = call i32 @llvm.umin.i32(i32 %13, i32 %18) ; 2 uses
-  %.not.i = icmp eq i32 %19, 0
-  br i1 %.not.i, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit.thread, label %bb.i
+_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i: ; preds = %bb.h
+  br i1 %or.cond86, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit.thread, label %bb.i
 
 bb.i:                                             ; preds = %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i
-  %i.au = and i16 %9, 2
+  %.pre.i = load i16, ptr %i.n, align 8, !tbaa !10 ; 2 uses
+  %9 = icmp slt i16 %.pre.i, 0
+  %10 = load i32, ptr %i.o, align 4
+  %11 = ashr i16 %.pre.i, 5
+  %12 = sext i16 %11 to i32
+  %13 = select i1 %9, i32 %10, i32 %12            ; 2 uses
+  %spec.select.i = call i32 @llvm.smin.i32(i32 %spec.store.select, i32 %13) ; 2 uses
+  %14 = sub nsw i32 %13, %spec.select.i
+  %i.au = and i16 %.pre.i72.a, 2
   %.not.i.i.i = icmp eq i16 %i.au, 0
   %i.av = load ptr, ptr %i.q, align 8
   %i.aw = select i1 %.not.i.i.i, ptr %i.av, ptr %i.p
-  %i.ax = invoke noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef %i.aw, i32 noundef %spec.select.i.i, i32 noundef %19, i32 noundef %spec.select.i73, i32 noundef %14)
+  %i.ax = invoke noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef %i.aw, i32 noundef 0, i32 noundef %i.as, i32 noundef %spec.select.i, i32 noundef %14)
           to label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit unwind label %bb.k ; 2 uses
 
 _ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit:   ; preds = %bb.i
@@ -323,7 +313,7 @@ bb.k:                                             ; preds = %bb.n, %bb.i, %bb.p
           cleanup
   br label %bb.u
 
-_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit.thread: ; preds = %16, %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i, %.sink.split.i.i.i, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit
+_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit.thread: ; preds = %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   store i32 -1, ptr %i.a, align 4, !tbaa !76
   %i.bb = invoke noundef i32 @_ZNK6icu_786NFRule15findTextLenientERKNS_13UnicodeStringES3_iPi(ptr noundef nonnull align 8 dereferenceable(112) %2, ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef nonnull align 8 dereferenceable(64) %7, i32 noundef %spec.store.select, ptr noundef nonnull %i.a)
@@ -339,26 +329,23 @@ bb.m:                                             ; preds = %_ZNK6icu_7813Unicod
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   br label %bb.u
 
-20:                                               ; preds = %bb.h
-  br i1 %.not.i.i74, label %.sink.split.i.i.i76, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82.thread
-
-.sink.split.i.i.i76:                              ; preds = %20
-  %spec.select.i.i77 = call i32 @llvm.smin.i32(i32 %13, i32 0) ; 2 uses
-  %21 = icmp slt i32 %13, 0
-  br i1 %21, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82.thread, label %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i78
-
-_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i78: ; preds = %.sink.split.i.i.i76
-  %22 = sub nuw nsw i32 %13, %spec.select.i.i77
-  %23 = call i32 @llvm.umin.i32(i32 %13, i32 %22) ; 2 uses
-  %.not.i79 = icmp eq i32 %23, 0
-  br i1 %.not.i79, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82.thread, label %bb.n
+_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i78: ; preds = %bb.h
+  br i1 %or.cond86, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82.thread, label %bb.n
 
 bb.n:                                             ; preds = %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i78
-  %i.bd = and i16 %9, 2
+  %.pre.i72 = load i16, ptr %i.n, align 8, !tbaa !10 ; 2 uses
+  %15 = icmp slt i16 %.pre.i72, 0
+  %16 = load i32, ptr %i.o, align 4
+  %17 = ashr i16 %.pre.i72, 5
+  %18 = sext i16 %17 to i32
+  %19 = select i1 %15, i32 %16, i32 %18           ; 2 uses
+  %spec.select.i73 = call i32 @llvm.smin.i32(i32 %spec.store.select, i32 %19) ; 2 uses
+  %20 = sub nsw i32 %19, %spec.select.i73
+  %i.bd = and i16 %.pre.i72.a, 2
   %.not.i.i.i80 = icmp eq i16 %i.bd, 0
   %i.be = load ptr, ptr %i.q, align 8
   %i.bf = select i1 %.not.i.i.i80, ptr %i.be, ptr %i.p
-  %i.bg = invoke noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef %i.bf, i32 noundef %spec.select.i.i77, i32 noundef %23, i32 noundef %spec.select.i73, i32 noundef %14)
+  %i.bg = invoke noundef i32 @_ZNK6icu_7813UnicodeString7indexOfEPKDsiiii(ptr noundef nonnull align 8 dereferenceable(64) %1, ptr noundef %i.bf, i32 noundef 0, i32 noundef %i.as, i32 noundef %spec.select.i73, i32 noundef %20)
           to label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82 unwind label %bb.k
 
 _ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82: ; preds = %bb.n, %bb.l, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit
@@ -369,11 +356,11 @@ _ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82: ; preds = %bb.n, %bb.l, %_ZNK6
   br i1 %or.cond, label %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82.thread, label %bb.o
 
 bb.o:                                             ; preds = %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82
-  %i.bi = load i16, ptr %i.n, align 8, !tbaa !10  ; 2 uses
+  %i.bi = load i16, ptr %.phi.trans.insert.i.a, align 8, !tbaa !10 ; 2 uses
   %i.bj = icmp slt i16 %i.bi, 0
   %i.bk = ashr i16 %i.bi, 5
   %i.bl = sext i16 %i.bk to i32
-  %i.bm = load i32, ptr %i.o, align 4
+  %i.bm = load i32, ptr %i.m, align 4
   %i.bn = select i1 %i.bj, i32 %i.bm, i32 %i.bl
   %i.bo = load i16, ptr %i.i, align 8, !tbaa !10  ; 2 uses
   %i.bp = icmp slt i16 %i.bo, 0
@@ -411,8 +398,8 @@ bb.s:                                             ; preds = %bb.q
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #12
   br label %bb.u
 
-_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82.thread: ; preds = %20, %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i78, %.sink.split.i.i.i76, %bb.r, %bb.o, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82
-  %.1 = phi i32 [ %.155, %bb.r ], [ %.092, %bb.o ], [ %.092, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82 ], [ %.092, %.sink.split.i.i.i76 ], [ %.092, %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i78 ], [ %.092, %20 ]
+_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82.thread: ; preds = %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i78, %bb.r, %bb.o, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82
+  %.1 = phi i32 [ %.155, %bb.r ], [ %.092, %bb.o ], [ %.092, %_ZNK6icu_7813UnicodeString7indexOfERKS0_i.exit82 ], [ %.092, %_ZNK6icu_7813UnicodeString10pinIndicesERiS1_.exit.i.i78 ]
   call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %7) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #12
   br label %bb.t
@@ -575,9 +562,6 @@ declare i32 @llvm.smax.i32(i32, i32) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #11
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #11
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
