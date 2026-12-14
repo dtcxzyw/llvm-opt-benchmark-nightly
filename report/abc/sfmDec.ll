@@ -121,7 +121,7 @@ bb.a:
   %3 = alloca %struct.timespec, align 8           ; 5 uses
   %4 = alloca %struct.timespec, align 8           ; 5 uses
   %5 = alloca %struct.timespec, align 8           ; 5 uses
-  %i.a = tail call noalias dereferenceable_or_null(1296) ptr @calloc(i64 noundef 1, i64 noundef 1296) #26 ; 43 uses
+  %i.a = tail call noalias dereferenceable_or_null(1296) ptr @calloc(i64 noundef 1, i64 noundef 1296) #26 ; 44 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
   %i.b = call i32 @clock_gettime(i32 noundef 1, ptr noundef nonnull %5) #27
   %i.c = icmp slt i32 %i.b, 0
@@ -321,16 +321,18 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.co, i8 -86, i64 32, i1 false), !tbaa !80
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.cq, i8 -52, i64 32, i1 false), !tbaa !80
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.cs, i8 -16, i64 32, i1 false), !tbaa !80
-  store <4 x i64> splat (i64 -71777214294589696), ptr %i.cu, align 8, !tbaa !80
-  store <4 x i64> splat (i64 -281470681808896), ptr %i.cw, align 8, !tbaa !80
-  store <4 x i64> splat (i64 -4294967296), ptr %i.cy, align 8, !tbaa !80
-  store i64 0, ptr %i.da, align 8, !tbaa !80
-  %i.de = getelementptr inbounds nuw i8, ptr %i.a, i64 696
-  store i64 -1, ptr %i.de, align 8, !tbaa !80
-  %i.df = getelementptr inbounds nuw i8, ptr %i.a, i64 704
-  store i64 0, ptr %i.df, align 8, !tbaa !80
-  %i.dg = getelementptr inbounds nuw i8, ptr %i.a, i64 712
-  store i64 -1, ptr %i.dg, align 8, !tbaa !80
+  store <2 x i64> splat (i64 -71777214294589696), ptr %i.cu, align 8, !tbaa !80
+  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 608
+  store <2 x i64> splat (i64 -71777214294589696), ptr %6, align 8, !tbaa !80
+  store <2 x i64> splat (i64 -281470681808896), ptr %i.cw, align 8, !tbaa !80
+  %i.de = getelementptr inbounds nuw i8, ptr %i.a, i64 640
+  store <2 x i64> splat (i64 -281470681808896), ptr %i.de, align 8, !tbaa !80
+  store <2 x i64> splat (i64 -4294967296), ptr %i.cy, align 8, !tbaa !80
+  %i.df = getelementptr inbounds nuw i8, ptr %i.a, i64 672
+  store <2 x i64> splat (i64 -4294967296), ptr %i.df, align 8, !tbaa !80
+  store <2 x i64> <i64 0, i64 -1>, ptr %i.da, align 8, !tbaa !80
+  %i.dg = getelementptr inbounds nuw i8, ptr %i.a, i64 704
+  store <2 x i64> <i64 0, i64 -1>, ptr %i.dg, align 8, !tbaa !80
   %i.dh = getelementptr inbounds nuw i8, ptr %i.a, i64 736
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dc, i8 0, i64 16, i1 false), !tbaa !80
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dh, i8 -1, i64 16, i1 false), !tbaa !80

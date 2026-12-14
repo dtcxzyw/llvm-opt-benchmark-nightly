@@ -202,6 +202,7 @@ _ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205.peel1055: ; preds = %bb.z, %bb
   br i1 %i.ct, label %.peel.next.peel.newph, label %.loopexit
 
 .peel.next.peel.newph:                            ; preds = %_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205.peel1055, %_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205
+  %.sroa.0.0 = phi <16 x i8> [ %.sroa.0.1, %_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205 ], [ <i8 0, i8 0, i8 67, i8 12, i8 0, i8 0, i8 0, i8 0, i8 1, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0>, %_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205.peel1055 ]
   %indvars.iv822 = phi i64 [ %indvars.iv.next823, %_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205 ], [ 4, %_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205.peel1055 ] ; 6 uses
   %i.cu = load i32, ptr %i.u, align 4
   %i.cv = sext i32 %i.cu to i64
@@ -222,24 +223,38 @@ bb.ab:                                            ; preds = %.peel.next.peel.new
   call void @_ZN2v88internal9Assembler13arithmetic_opEhNS0_8RegisterES2_i(ptr noundef nonnull align 8 dereferenceable(408) %i.b, i8 noundef zeroext 3, i8 0, i8 1, i32 noundef 8) #13
   %i.cz = load i32, ptr %i.ad, align 8
   %i.da = icmp eq i32 %i.cz, 2
-  br i1 %i.da, label %bb.ac, label %_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205
+  br i1 %i.da, label %bb.ac, label %14
 
 bb.ac:                                            ; preds = %bb.ab
   call void @_ZN2v88internal9Assembler5shiftENS0_8RegisterENS0_9ImmediateEii(ptr noundef nonnull align 8 dereferenceable(408) %i.b, i8 0, i64 1, i32 noundef 7, i32 noundef 8) #13
+  br label %14
+
+14:                                               ; preds = %bb.ab, %bb.ac
+  %15 = shl nuw nsw i64 %indvars.iv822, 2         ; 2 uses
+  %.sroa.0.0.vecblend = shufflevector <16 x i8> %.sroa.0.0, <16 x i8> <i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 0, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison>, <16 x i32> <i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15> ; 2 uses
+  %16 = icmp samesign ult i64 %indvars.iv822, 32
+  br i1 %16, label %17, label %19
+
+17:                                               ; preds = %14
+  %.sroa.0.2.vec.insert = insertelement <16 x i8> %.sroa.0.0.vecblend, i8 67, i64 2
+  %18 = trunc nuw nsw i64 %15 to i8
+  %.sroa.0.3.vec.insert = insertelement <16 x i8> %.sroa.0.2.vec.insert, i8 %18, i64 3
   br label %_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205
 
-_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205: ; preds = %bb.ab, %bb.ac
-  %14 = shl nuw nsw i64 %indvars.iv822, 2         ; 2 uses
-  %15 = icmp samesign ult i64 %indvars.iv822, 32  ; 3 uses
-  %.sroa.19.sroa.18.0.extract.shift = and i64 %14, 4294967040
-  %.sroa.19.sroa.18.sroa.0.0 = select i1 %15, i64 0, i64 %.sroa.19.sroa.18.0.extract.shift
-  %.sroa.10.0 = select i1 %15, i64 4390912, i64 8585216
-  %16 = select i1 %15, ptr inttoptr (i64 2 to ptr), ptr inttoptr (i64 5 to ptr)
-  %.sroa.19.sroa.0.0.insert.ext = and i64 %14, 252
-  %.sroa.19.sroa.0.0.insert.insert = or disjoint i64 %.sroa.19.sroa.18.sroa.0.0, %.sroa.19.sroa.0.0.insert.ext
-  %.sroa.19.0.insert.shift = shl nuw nsw i64 %.sroa.19.sroa.0.0.insert.insert, 24
-  %.sroa.10.0.insert.insert = or disjoint i64 %.sroa.19.0.insert.shift, %.sroa.10.0
-  call void @_ZN2v88internal9Assembler8emit_movENS0_7OperandENS0_8RegisterEi(ptr noundef nonnull align 8 dereferenceable(408) %i.b, i64 %.sroa.10.0.insert.insert, ptr nonnull %16, i8 0, i32 noundef 4) #13
+19:                                               ; preds = %14
+  %.sroa.0.2.vec.insert1076 = insertelement <16 x i8> %.sroa.0.0.vecblend, i8 -125, i64 2
+  %20 = trunc nuw i64 %15 to i32
+  %21 = bitcast i32 %20 to <4 x i8>
+  %.sroa.0.3.vec.expand = shufflevector <4 x i8> %21, <4 x i8> poison, <16 x i32> <i32 poison, i32 poison, i32 poison, i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
+  %.sroa.0.3.vecblend = shufflevector <16 x i8> %.sroa.0.2.vec.insert1076, <16 x i8> %.sroa.0.3.vec.expand, <16 x i32> <i32 0, i32 1, i32 2, i32 19, i32 20, i32 21, i32 22, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
+  br label %_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205
+
+_ZN2v88internal7OperandC2ENS0_8RegisterEi.exit205: ; preds = %17, %19
+  %.sroa.0.1 = phi <16 x i8> [ %.sroa.0.3.vec.insert, %17 ], [ %.sroa.0.3.vecblend, %19 ] ; 2 uses
+  %22 = phi ptr [ inttoptr (i64 2 to ptr), %17 ], [ inttoptr (i64 5 to ptr), %19 ]
+  %.sroa.0.0.vec.extract.bc = bitcast <16 x i8> %.sroa.0.1 to <2 x i64>
+  %.sroa.0.0.vec.extract.extract = extractelement <2 x i64> %.sroa.0.0.vec.extract.bc, i64 0
+  call void @_ZN2v88internal9Assembler8emit_movENS0_7OperandENS0_8RegisterEi(ptr noundef nonnull align 8 dereferenceable(408) %i.b, i64 %.sroa.0.0.vec.extract.extract, ptr nonnull %22, i8 0, i32 noundef 4) #13
   %indvars.iv.next823 = add nuw nsw i64 %indvars.iv822, 1 ; 2 uses
   %i.db = load i32, ptr %i.am, align 8
   %i.dc = sext i32 %i.db to i64

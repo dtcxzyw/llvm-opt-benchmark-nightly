@@ -204,19 +204,17 @@ bb.q:                                             ; preds = %_ZSt11make_uniqueIN
   %i.dl = add nsw i64 %.idx.i.i58, -16            ; 2 uses
   %i.dm = lshr exact i64 %i.dl, 4
   %i.dn = add nuw nsw i64 %i.dm, 1
-  %xtraiter = and i64 %i.dn, 3                    ; 2 uses
+  %xtraiter = and i64 %i.dn, 7                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.prol
 
 .lr.ph.i.i.i.i.i.i.i.prol:                        ; preds = %.lr.ph.i.i.i.i.i.i.i.preheader, %.lr.ph.i.i.i.i.i.i.i.prol
   %.09.i.i.i.i.i.i.i.prol = phi ptr [ %i.dq, %.lr.ph.i.i.i.i.i.i.i.prol ], [ %i.dc, %.lr.ph.i.i.i.i.i.i.i.preheader ] ; 2 uses
-  %.sroa.04.08.i.i.i.i.i.i.i.prol = phi ptr [ %i.dp, %.lr.ph.i.i.i.i.i.i.i.prol ], [ %i.dj, %.lr.ph.i.i.i.i.i.i.i.preheader ] ; 4 uses
+  %.sroa.04.08.i.i.i.i.i.i.i.prol = phi ptr [ %i.dp, %.lr.ph.i.i.i.i.i.i.i.prol ], [ %i.dj, %.lr.ph.i.i.i.i.i.i.i.preheader ] ; 3 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.i.i.i.i.i.i.i.prol ], [ 0, %.lr.ph.i.i.i.i.i.i.i.preheader ]
-  %13 = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i.prol, i64 8
   %i.do = load <2 x i64>, ptr %.sroa.04.08.i.i.i.i.i.i.i.prol, align 8, !tbaa !67
   store <2 x i64> %i.do, ptr %.09.i.i.i.i.i.i.i.prol, align 8, !tbaa !67
-  store ptr null, ptr %.sroa.04.08.i.i.i.i.i.i.i.prol, align 8, !tbaa !39
-  store ptr null, ptr %13, align 8, !tbaa !63
+  store <2 x ptr> splat (ptr null), ptr %.sroa.04.08.i.i.i.i.i.i.i.prol, align 8, !tbaa !67
   %i.dp = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i.prol, i64 16 ; 2 uses
   %i.dq = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i.prol, i64 16 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
@@ -226,40 +224,52 @@ bb.q:                                             ; preds = %_ZSt11make_uniqueIN
 .lr.ph.i.i.i.i.i.i.i.prol.loopexit:               ; preds = %.lr.ph.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.preheader
   %.09.i.i.i.i.i.i.i.unr = phi ptr [ %i.dc, %.lr.ph.i.i.i.i.i.i.i.preheader ], [ %i.dq, %.lr.ph.i.i.i.i.i.i.i.prol ]
   %.sroa.04.08.i.i.i.i.i.i.i.unr = phi ptr [ %i.dj, %.lr.ph.i.i.i.i.i.i.i.preheader ], [ %i.dp, %.lr.ph.i.i.i.i.i.i.i.prol ]
-  %i.dr = icmp ult i64 %i.dl, 48
+  %i.dr = icmp ult i64 %i.dl, 112
   br i1 %i.dr, label %.lr.ph.i.i.i59.preheader, label %.lr.ph.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i:                             ; preds = %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i
-  %.09.i.i.i.i.i.i.i = phi ptr [ %i.ed, %.lr.ph.i.i.i.i.i.i.i ], [ %.09.i.i.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ] ; 5 uses
+  %.09.i.i.i.i.i.i.i = phi ptr [ %i.ed, %.lr.ph.i.i.i.i.i.i.i ], [ %.09.i.i.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ] ; 9 uses
   %.sroa.04.08.i.i.i.i.i.i.i = phi ptr [ %i.ec, %.lr.ph.i.i.i.i.i.i.i ], [ %.sroa.04.08.i.i.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ] ; 10 uses
-  %i.ds = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 8
-  %i.dt = load <2 x i64>, ptr %.sroa.04.08.i.i.i.i.i.i.i, align 8, !tbaa !67
-  store <2 x i64> %i.dt, ptr %.09.i.i.i.i.i.i.i, align 8, !tbaa !67
-  store ptr null, ptr %.sroa.04.08.i.i.i.i.i.i.i, align 8, !tbaa !39
-  store ptr null, ptr %i.ds, align 8, !tbaa !63
+  %13 = load <2 x i64>, ptr %.sroa.04.08.i.i.i.i.i.i.i, align 8, !tbaa !67
+  store <2 x i64> %13, ptr %.09.i.i.i.i.i.i.i, align 8, !tbaa !67
+  store <2 x ptr> splat (ptr null), ptr %.sroa.04.08.i.i.i.i.i.i.i, align 8, !tbaa !67
   %14 = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 16 ; 2 uses
-  %i.du = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 16
-  %i.dv = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 24
-  %i.dw = load <2 x i64>, ptr %14, align 8, !tbaa !67
-  store <2 x i64> %i.dw, ptr %i.du, align 8, !tbaa !67
-  store ptr null, ptr %14, align 8, !tbaa !39
-  store ptr null, ptr %i.dv, align 8, !tbaa !63
+  %i.ds = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 16
+  %i.dt = load <2 x i64>, ptr %14, align 8, !tbaa !67
+  store <2 x i64> %i.dt, ptr %i.ds, align 8, !tbaa !67
+  store <2 x ptr> splat (ptr null), ptr %14, align 8, !tbaa !67
   %15 = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 32 ; 2 uses
-  %i.dx = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 32
-  %i.dy = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 40
-  %i.dz = load <2 x i64>, ptr %15, align 8, !tbaa !67
-  store <2 x i64> %i.dz, ptr %i.dx, align 8, !tbaa !67
-  store ptr null, ptr %15, align 8, !tbaa !39
-  store ptr null, ptr %i.dy, align 8, !tbaa !63
-  %i.ea = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 48 ; 2 uses
-  %16 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 48
-  %i.eb = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 56
-  %17 = load <2 x i64>, ptr %i.ea, align 8, !tbaa !67
+  %16 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 32
+  %17 = load <2 x i64>, ptr %15, align 8, !tbaa !67
   store <2 x i64> %17, ptr %16, align 8, !tbaa !67
-  store ptr null, ptr %i.ea, align 8, !tbaa !39
-  store ptr null, ptr %i.eb, align 8, !tbaa !63
-  %i.ec = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 64 ; 2 uses
-  %i.ed = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 64
+  store <2 x ptr> splat (ptr null), ptr %15, align 8, !tbaa !67
+  %i.du = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 48 ; 2 uses
+  %i.dv = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 48
+  %i.dw = load <2 x i64>, ptr %i.du, align 8, !tbaa !67
+  store <2 x i64> %i.dw, ptr %i.dv, align 8, !tbaa !67
+  store <2 x ptr> splat (ptr null), ptr %i.du, align 8, !tbaa !67
+  %18 = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 64 ; 2 uses
+  %19 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 64
+  %20 = load <2 x i64>, ptr %18, align 8, !tbaa !67
+  store <2 x i64> %20, ptr %19, align 8, !tbaa !67
+  store <2 x ptr> splat (ptr null), ptr %18, align 8, !tbaa !67
+  %i.dx = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 80 ; 2 uses
+  %i.dy = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 80
+  %i.dz = load <2 x i64>, ptr %i.dx, align 8, !tbaa !67
+  store <2 x i64> %i.dz, ptr %i.dy, align 8, !tbaa !67
+  store <2 x ptr> splat (ptr null), ptr %i.dx, align 8, !tbaa !67
+  %21 = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 96 ; 2 uses
+  %i.ea = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 96
+  %22 = load <2 x i64>, ptr %21, align 8, !tbaa !67
+  store <2 x i64> %22, ptr %i.ea, align 8, !tbaa !67
+  store <2 x ptr> splat (ptr null), ptr %21, align 8, !tbaa !67
+  %i.eb = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 112 ; 2 uses
+  %23 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 112
+  %24 = load <2 x i64>, ptr %i.eb, align 8, !tbaa !67
+  store <2 x i64> %24, ptr %23, align 8, !tbaa !67
+  store <2 x ptr> splat (ptr null), ptr %i.eb, align 8, !tbaa !67
+  %i.ec = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.i, i64 128 ; 2 uses
+  %i.ed = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.i, i64 128
   %.not.i.i.i.i.i.i.i.3 = icmp eq ptr %i.ec, %i.dk
   br i1 %.not.i.i.i.i.i.i.i.3, label %.lr.ph.i.i.i59.preheader, label %.lr.ph.i.i.i.i.i.i.i, !llvm.loop !357
 

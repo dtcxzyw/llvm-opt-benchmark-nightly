@@ -204,7 +204,9 @@ gicv5_logical_domain.exit:                        ; preds = %bb.a, %bb.a, %bb.a
 define internal void @gic_icc_cr0_el1_reset(ptr nofree noundef writeonly captures(none) initializes((3352, 3384)) %0, ptr nofree readnone captures(none) %1) #7 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 3352
-  store <4 x i64> splat (i64 6), ptr %i.a, align 8
+  store <2 x i64> splat (i64 6), ptr %i.a, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 3368
+  store <2 x i64> splat (i64 6), ptr %2, align 8
   ret void
 }
 

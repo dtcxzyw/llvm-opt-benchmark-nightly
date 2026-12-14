@@ -205,7 +205,7 @@ _ZNK6embree4sse27GridSOA15calculateBoundsEmRKNS_9GridRangeE.exit: ; preds = %._c
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %bb.a
   %i.bb = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.bc = load i64, ptr %3, align 8               ; 2 uses
-  %i.bd = getelementptr inbounds nuw i8, ptr %i.bb, i64 %i.bc ; 9 uses
+  %i.bd = getelementptr inbounds nuw i8, ptr %i.bb, i64 %i.bc ; 10 uses
   %i.be = add i64 %i.bc, 128
   store i64 %i.be, ptr %3, align 8
   %i.bf = getelementptr inbounds nuw i8, ptr %i.bd, i64 96 ; 2 uses
@@ -220,7 +220,9 @@ _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %bb.a
   store <4 x float> splat (float -inf), ptr %i.bj, align 16
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bd, i64 48 ; 2 uses
   store <4 x float> splat (float -inf), ptr %i.bk, align 16
-  store <4 x i64> splat (i64 8), ptr %i.bd, align 16
+  store <2 x i64> splat (i64 8), ptr %i.bd, align 16
+  %6 = getelementptr inbounds nuw i8, ptr %i.bd, i64 16
+  store <2 x i64> splat (i64 8), ptr %6, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #13
   %i.bl = load i32, ptr %i.a, align 4             ; 8 uses
   %i.bm = load i32, ptr %2, align 16              ; 8 uses
@@ -569,7 +571,7 @@ _ZNK6embree4sse27GridSOA15calculateBoundsEmRKNS_9GridRangeE.exit: ; preds = %._c
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %bb.a
   %i.cb = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.cc = load i64, ptr %4, align 8               ; 2 uses
-  %i.cd = getelementptr inbounds nuw i8, ptr %i.cb, i64 %i.cc ; 15 uses
+  %i.cd = getelementptr inbounds nuw i8, ptr %i.cb, i64 %i.cc ; 16 uses
   %i.ce = add i64 %i.cc, 224
   store i64 %i.ce, ptr %4, align 8
   %i.cf = getelementptr inbounds nuw i8, ptr %i.cd, i64 96 ; 2 uses
@@ -591,7 +593,9 @@ _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %bb.a
   %i.cp = getelementptr inbounds nuw i8, ptr %i.cd, i64 176
   %i.cq = getelementptr inbounds nuw i8, ptr %i.cd, i64 144
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(96) %i.cn, i8 0, i64 96, i1 false)
-  store <4 x i64> splat (i64 8), ptr %i.cd, align 16
+  store <2 x i64> splat (i64 8), ptr %i.cd, align 16
+  %7 = getelementptr inbounds nuw i8, ptr %i.cd, i64 16
+  store <2 x i64> splat (i64 8), ptr %7, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #13
   %i.cr = load i32, ptr %i.a, align 4             ; 8 uses
   %i.cs = load i32, ptr %3, align 16              ; 8 uses
@@ -936,7 +940,7 @@ bb.b:                                             ; preds = %bb.a
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader: ; preds = %bb.a
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.ak = load i64, ptr %3, align 8               ; 2 uses
-  %i.al = getelementptr inbounds nuw i8, ptr %i.aj, i64 %i.ak ; 17 uses
+  %i.al = getelementptr inbounds nuw i8, ptr %i.aj, i64 %i.ak ; 18 uses
   %i.am = add i64 %i.ak, 256
   store i64 %i.am, ptr %3, align 8
   %i.an = getelementptr inbounds nuw i8, ptr %i.al, i64 224 ; 2 uses
@@ -962,7 +966,9 @@ _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader: ; pre
   %i.az = getelementptr inbounds nuw i8, ptr %i.al, i64 176
   %i.ba = getelementptr inbounds nuw i8, ptr %i.al, i64 144
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(96) %i.ax, i8 0, i64 96, i1 false)
-  store <4 x i64> splat (i64 8), ptr %i.al, align 16
+  store <2 x i64> splat (i64 8), ptr %i.al, align 16
+  %8 = getelementptr inbounds nuw i8, ptr %i.al, i64 16
+  store <2 x i64> splat (i64 8), ptr %8, align 16
   %i.bb = getelementptr inbounds nuw i8, ptr %7, i64 4
   %i.bc = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.bd = getelementptr inbounds nuw i8, ptr %6, i64 16

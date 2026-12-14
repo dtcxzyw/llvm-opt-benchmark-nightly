@@ -204,12 +204,13 @@ bb.dg:                                            ; preds = %bb.df, %bb.de, %_ZS
   %i.vs = getelementptr inbounds nuw i8, ptr %21, i64 48 ; 2 uses
   %i.vt = getelementptr inbounds nuw i8, ptr %21, i64 56
   %i.vu = load <2 x i64>, ptr %i.tt, align 8, !tbaa !74
+  store <2 x i64> zeroinitializer, ptr %i.tt, align 8, !tbaa !74
   store <2 x i64> %i.vu, ptr %i.vs, align 8, !tbaa !74
   %i.vv = getelementptr inbounds nuw i8, ptr %21, i64 64
-  %i.vw = getelementptr inbounds nuw i8, ptr %18, i64 64 ; 2 uses
+  %i.vw = getelementptr inbounds nuw i8, ptr %18, i64 64 ; 3 uses
   %i.vx = getelementptr inbounds nuw i8, ptr %21, i64 72
   %i.vy = load <2 x i64>, ptr %i.vw, align 8, !tbaa !74
-  store <4 x i64> zeroinitializer, ptr %i.tt, align 8, !tbaa !74
+  store <2 x i64> zeroinitializer, ptr %i.vw, align 8, !tbaa !74
   store <2 x i64> %i.vy, ptr %i.vv, align 8, !tbaa !74
   %i.vz = load ptr, ptr %i.ts, align 8, !tbaa !210
   %i.wa = icmp eq ptr %i.vz, %i.tq
@@ -612,7 +613,7 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %29, i64 16 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %29, i64 32
   %i.k = getelementptr inbounds nuw i8, ptr %29, i64 24
-  %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %28, i64 48 ; 12 uses
+  %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %28, i64 48 ; 13 uses
   %i.l = getelementptr inbounds nuw i8, ptr %28, i64 56 ; 7 uses
   %i.m = getelementptr inbounds nuw i8, ptr %30, i64 8 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %30, i64 16 ; 2 uses
@@ -1015,9 +1016,10 @@ _ZN5boost5beast18basic_multi_bufferISaIcEED2Ev.exit158: ; preds = %.lr.ph.i.i155
   store i64 %i.mp, ptr %i.aj, align 8, !tbaa !167
   %i.mq = load <2 x i64>, ptr %i.u, align 8, !tbaa !74
   %i.mr = load i64, ptr %i.u, align 8, !tbaa !74  ; 5 uses
+  store <2 x i64> zeroinitializer, ptr %i.g, align 8, !tbaa !74
   store <2 x i64> %i.mq, ptr %i.ak, align 8, !tbaa !74
   %i.ms = load i64, ptr %i.l, align 8, !tbaa !74  ; 3 uses
-  store <4 x i64> zeroinitializer, ptr %i.g, align 8, !tbaa !74
+  store <2 x i64> zeroinitializer, ptr %.phi.trans.insert.i, align 8, !tbaa !74
   store i64 %i.ms, ptr %i.al, align 8, !tbaa !170
   %i.mt = load ptr, ptr %i.f, align 8, !tbaa !166 ; 3 uses
   %i.mu = icmp eq ptr %i.mt, %i.d                 ; 2 uses
@@ -1420,12 +1422,13 @@ _ZN5boost5beast18basic_multi_bufferISaIcEEC2ERKS3_.exit177: ; preds = %_ZN5boost
   %i.ru = getelementptr inbounds nuw i8, ptr %26, i64 40
   %i.rv = load <2 x i64>, ptr %i.ro, align 8, !tbaa !74
   %i.rw = load i64, ptr %i.ro, align 8, !tbaa !74
+  store <2 x i64> zeroinitializer, ptr %i.ro, align 8, !tbaa !74
   store <2 x i64> %i.rv, ptr %i.rt, align 8, !tbaa !74
   %i.rx = getelementptr inbounds nuw i8, ptr %26, i64 48
-  %i.ry = getelementptr inbounds nuw i8, ptr %25, i64 48
+  %i.ry = getelementptr inbounds nuw i8, ptr %25, i64 48 ; 2 uses
   %i.rz = getelementptr inbounds nuw i8, ptr %26, i64 56
   %i.sa = load <2 x i64>, ptr %i.ry, align 8, !tbaa !74
-  store <4 x i64> zeroinitializer, ptr %i.ro, align 8, !tbaa !74
+  store <2 x i64> zeroinitializer, ptr %i.ry, align 8, !tbaa !74
   store <2 x i64> %i.sa, ptr %i.rx, align 8, !tbaa !74
   %i.sb = load ptr, ptr %i.rn, align 8, !tbaa !166 ; 2 uses
   %i.sc = icmp eq ptr %i.sb, %i.rl
