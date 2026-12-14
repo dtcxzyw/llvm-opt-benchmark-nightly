@@ -205,9 +205,9 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g, %bb.c
   tail call fastcc void @Abc_Tt7IsopCover(ptr noundef %0, ptr noundef %1, ptr noundef %3, ptr noundef %4, ptr noundef %5)
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %7 = load <2 x i64>, ptr %3, align 8, !tbaa !19
-  store <2 x i64> %7, ptr %6, align 8, !tbaa !19
+  %6 = load <2 x i64>, ptr %3, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store <2 x i64> %6, ptr %7, align 8
   br label %bb.j
 
 bb.i:                                             ; preds = %._crit_edge82, %bb.g, %bb.f, %bb.e
@@ -610,7 +610,7 @@ bb.i:                                             ; preds = %middle.block
 }
 
 ; Function Attrs: inlinehint nofree nosync nounwind memory(argmem: readwrite) uwtable
-define internal fastcc i32 @Abc_Tt8Isop(ptr nofree noundef nonnull readonly captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1, i32 noundef range(i32 0, 32) %2, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 32)) %3) unnamed_addr #17 {
+define internal fastcc i32 @Abc_Tt8Isop(ptr nofree noundef nonnull readonly captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1, i32 noundef range(i32 0, 32) %2, ptr nofree noundef nonnull captures(none) initializes((0, 32)) %3) unnamed_addr #17 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 8 uses
   %i.b = alloca i32, align 4                      ; 8 uses
@@ -702,7 +702,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %i.ah, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  %i.ai = call fastcc i64 @Abc_Tt6Isop(i64 noundef %.val50.pre, i64 noundef %i.ae, i32 noundef 6, ptr noundef %i.d) ; 4 uses
+  %i.ai = call fastcc i64 @Abc_Tt6Isop(i64 noundef %.val50.pre, i64 noundef %i.ae, i32 noundef 6, ptr noundef %i.d) ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 %i.ai, ptr %i.aj, align 8, !tbaa !19
   store i64 %i.ai, ptr %3, align 8, !tbaa !19
@@ -724,22 +724,19 @@ bb.k:                                             ; preds = %bb.i, %._crit_edge.
   %i.aw = or i64 %i.av, %i.at
   %i.ax = and i64 %i.al, %i.ak
   %i.ay = call fastcc i64 @Abc_Tt6Isop(i64 noundef %i.aw, i64 noundef %i.ax, i32 noundef 6, ptr noundef %i.d) ; 2 uses
-  %i.az = or i64 %i.ay, %i.ao                     ; 2 uses
+  %i.az = or i64 %i.ay, %i.ao
   store i64 %i.az, ptr %3, align 8, !tbaa !19
-  %i.ba = or i64 %i.ay, %i.ar                     ; 2 uses
+  %i.ba = or i64 %i.ay, %i.ar
   %i.bb = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 %i.ba, ptr %i.bb, align 8, !tbaa !19
   br label %Abc_Tt7Isop.exit
 
 Abc_Tt7Isop.exit:                                 ; preds = %bb.j, %bb.k
-  %4 = phi i64 [ %i.ai, %bb.j ], [ %i.ba, %bb.k ]
-  %5 = phi i64 [ %i.ai, %bb.j ], [ %i.az, %bb.k ]
   %i.bc = load i32, ptr %i.d, align 4, !tbaa !24
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #30
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 %5, ptr %6, align 8, !tbaa !19
-  %i.bd = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i64 %4, ptr %i.bd, align 8, !tbaa !19
+  %4 = load <2 x i64>, ptr %3, align 8
+  %i.bd = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store <2 x i64> %4, ptr %i.bd, align 8
   br label %bb.p
 
 bb.l:                                             ; preds = %._crit_edge, %bb.g, %bb.f, %bb.e

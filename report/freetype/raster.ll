@@ -204,11 +204,10 @@ bb.a:
   %5 = alloca [65 x %struct.TPoint_], align 16    ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #10
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 32
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
-  %7 = load i64, ptr %i.b, align 8, !tbaa !84
-  %8 = load <2 x i64>, ptr %i.a, align 8, !tbaa !93
-  store <2 x i64> %8, ptr %6, align 16, !tbaa !93
+  %6 = load <2 x i64>, ptr %i.a, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %5, i64 32
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  store <2 x i64> %6, ptr %i.b, align 16
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 16
   store i64 %1, ptr %i.c, align 16, !tbaa !99
   %i.d = getelementptr inbounds nuw i8, ptr %5, i64 24
@@ -241,10 +240,10 @@ bb.b:                                             ; preds = %bb.ar, %bb.a
   %i.x = phi i64 [ %3, %bb.a ], [ %.pre104, %bb.ar ] ; 2 uses
   %i.y = phi i64 [ %4, %bb.a ], [ %.pre103, %bb.ar ] ; 6 uses
   %i.z = phi i64 [ %2, %bb.a ], [ %.pre101.a, %bb.ar ] ; 4 uses
-  %9 = phi i64 [ %7, %bb.a ], [ %.pre, %bb.ar ]   ; 6 uses
   %.0 = phi ptr [ %5, %bb.a ], [ %.1, %bb.ar ]    ; 13 uses
-  %i.aa = getelementptr inbounds nuw i8, ptr %.0, i64 32 ; 3 uses
-  %10 = getelementptr inbounds nuw i8, ptr %.0, i64 40 ; 4 uses
+  %8 = getelementptr inbounds nuw i8, ptr %.0, i64 32 ; 3 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %.0, i64 40 ; 5 uses
+  %9 = load i64, ptr %i.aa, align 8, !tbaa !100   ; 6 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.0, i64 24 ; 3 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.0, i64 8 ; 6 uses
   %. = call i64 @llvm.smin.i64(i64 %9, i64 %i.y)
@@ -264,7 +263,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.al, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %i.am = load i64, ptr %i.aa, align 8, !tbaa !99 ; 2 uses
+  %i.am = load i64, ptr %8, align 8, !tbaa !99    ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %.0, i64 64
   store i64 %i.am, ptr %i.an, align 8, !tbaa !99
   %i.ao = getelementptr inbounds nuw i8, ptr %.0, i64 16 ; 2 uses
@@ -276,7 +275,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   store i64 %i.as, ptr %i.at, align 8, !tbaa !99
   %i.au = add nsw i64 %i.aq, %i.ar
   %i.av = ashr i64 %i.au, 2                       ; 2 uses
-  store i64 %i.av, ptr %i.aa, align 8, !tbaa !99
+  store i64 %i.av, ptr %8, align 8, !tbaa !99
   %i.aw = ashr i64 %i.aq, 1
   store i64 %i.aw, ptr %i.ao, align 8, !tbaa !99
   %i.ax = getelementptr inbounds nuw i8, ptr %.0, i64 72
@@ -288,7 +287,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   store i64 %i.ba, ptr %i.bb, align 8, !tbaa !100
   %i.bc = add nsw i64 %i.ay, %i.az
   %i.bd = ashr i64 %i.bc, 2
-  store i64 %i.bd, ptr %10, align 8, !tbaa !100
+  store i64 %i.bd, ptr %i.aa, align 8, !tbaa !100
   %i.be = ashr i64 %i.ay, 1
   store i64 %i.be, ptr %i.ab, align 8, !tbaa !100
   br label %bb.ar
@@ -336,7 +335,7 @@ bb.j:                                             ; preds = %bb.i, %bb.f
   br i1 %i.bf, label %bb.k, label %bb.ab
 
 bb.k:                                             ; preds = %bb.j
-  %i.bx = load i64, ptr %10, align 8, !tbaa !100  ; 5 uses
+  %i.bx = load i64, ptr %i.aa, align 8, !tbaa !100 ; 5 uses
   %i.by = load i64, ptr %i.ac, align 8, !tbaa !100 ; 3 uses
   %i.bz = icmp slt i64 %i.by, %i.bv
   %i.ca = icmp sgt i64 %i.bx, %i.bw
@@ -557,9 +556,9 @@ bb.ab:                                            ; preds = %bb.j
   %i.gy = load i64, ptr %i.ab, align 8, !tbaa !100
   %i.gz = sub nsw i64 0, %i.gy
   store i64 %i.gz, ptr %i.ab, align 8, !tbaa !100
-  %i.ha = load i64, ptr %10, align 8, !tbaa !100  ; 5 uses
+  %i.ha = load i64, ptr %i.aa, align 8, !tbaa !100 ; 5 uses
   %i.hb = sub nsw i64 0, %i.ha                    ; 2 uses
-  store i64 %i.hb, ptr %10, align 8, !tbaa !100
+  store i64 %i.hb, ptr %i.aa, align 8, !tbaa !100
   %i.hc = icmp slt i64 %i.bw, %i.gw
   %i.hd = icmp sgt i64 %i.bv, %i.ha
   %or.cond.i75 = select i1 %i.hc, i1 true, i1 %i.hd
@@ -764,7 +763,7 @@ Bezier_Up.exit.thread:                            ; preds = %bb.r, %bb.k, %bb.aa
   %i.ln = phi i32 [ %i.dk, %bb.r ], [ %i.bt, %bb.k ], [ %i.gt, %bb.aa ], [ %i.la, %Bezier_Up.exit91.thread ], [ %i.v, %bb.e ]
   %i.lo = phi i32 [ %i.dl, %bb.r ], [ %i.bu, %bb.k ], [ %i.gu, %bb.aa ], [ %i.lb, %Bezier_Up.exit91.thread ], [ %i.w, %bb.e ]
   store i64 %i.x, ptr %i.a, align 8, !tbaa !83
-  store i64 %i.y, ptr %i.b, align 8, !tbaa !84
+  store i64 %i.y, ptr %7, align 8, !tbaa !84
   %i.lp = icmp eq ptr %.0, %5
   br i1 %i.lp, label %.loopexit, label %bb.aq
 
@@ -786,9 +785,7 @@ bb.ar:                                            ; preds = %bb.aq, %bb.d
   %i.lz = phi i32 [ %i.u, %bb.d ], [ %i.lm, %bb.aq ]
   %i.ma = phi i32 [ %i.v, %bb.d ], [ %i.ln, %bb.aq ]
   %i.mb = phi i32 [ %i.w, %bb.d ], [ %i.lo, %bb.aq ]
-  %.1 = phi ptr [ %i.aa, %bb.d ], [ %i.lq, %bb.aq ] ; 4 uses
-  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.1, i64 40
-  %.pre = load i64, ptr %.phi.trans.insert, align 8, !tbaa !100
+  %.1 = phi ptr [ %8, %bb.d ], [ %i.lq, %bb.aq ]  ; 3 uses
   %.phi.trans.insert100.a = getelementptr inbounds nuw i8, ptr %.1, i64 24
   %.pre101.a = load i64, ptr %.phi.trans.insert100.a, align 8, !tbaa !100
   %.phi.trans.insert102 = getelementptr inbounds nuw i8, ptr %.1, i64 8
@@ -807,11 +804,10 @@ bb.a:
   %7 = alloca [97 x %struct.TPoint_], align 16    ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #10
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 48
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
-  %9 = load i64, ptr %i.b, align 8, !tbaa !84
-  %10 = load <2 x i64>, ptr %i.a, align 8, !tbaa !93
-  store <2 x i64> %10, ptr %8, align 16, !tbaa !93
+  %8 = load <2 x i64>, ptr %i.a, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %7, i64 48
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  store <2 x i64> %8, ptr %i.b, align 16
   %i.c = getelementptr inbounds nuw i8, ptr %7, i64 32
   store i64 %1, ptr %i.c, align 16, !tbaa !99
   %i.d = getelementptr inbounds nuw i8, ptr %7, i64 40
@@ -834,10 +830,10 @@ bb.b:                                             ; preds = %bb.o, %bb.a
   %i.m = phi i64 [ %6, %bb.a ], [ %.pre97, %bb.o ] ; 6 uses
   %i.n = phi i64 [ %4, %bb.a ], [ %.pre95.a, %bb.o ] ; 4 uses
   %i.o = phi i64 [ %2, %bb.a ], [ %.pre93.a, %bb.o ] ; 4 uses
-  %11 = phi i64 [ %9, %bb.a ], [ %.pre, %bb.o ]   ; 6 uses
   %.0 = phi ptr [ %7, %bb.a ], [ %.1, %bb.o ]     ; 17 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %.0, i64 48 ; 3 uses
-  %12 = getelementptr inbounds nuw i8, ptr %.0, i64 56 ; 3 uses
+  %10 = getelementptr inbounds nuw i8, ptr %.0, i64 48 ; 3 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %.0, i64 56 ; 4 uses
+  %11 = load i64, ptr %i.p, align 8, !tbaa !100   ; 6 uses
   %i.q = getelementptr inbounds nuw i8, ptr %.0, i64 40 ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %.0, i64 24 ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %.0, i64 8 ; 4 uses
@@ -861,7 +857,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.ac, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %i.ad = load i64, ptr %i.p, align 8, !tbaa !99  ; 2 uses
+  %i.ad = load i64, ptr %10, align 8, !tbaa !99   ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %.0, i64 96
   store i64 %i.ad, ptr %i.ae, align 8, !tbaa !99
   %i.af = getelementptr inbounds nuw i8, ptr %.0, i64 16 ; 2 uses
@@ -885,7 +881,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   store i64 %i.at, ptr %i.ai, align 8, !tbaa !99
   %i.au = add nsw i64 %i.as, %i.ao
   %i.av = ashr i64 %i.au, 3                       ; 2 uses
-  store i64 %i.av, ptr %i.p, align 8, !tbaa !99
+  store i64 %i.av, ptr %10, align 8, !tbaa !99
   %i.aw = getelementptr inbounds nuw i8, ptr %.0, i64 104
   store i64 %11, ptr %i.aw, align 8, !tbaa !100
   %i.ax = add nsw i64 %i.m, %i.n                  ; 2 uses
@@ -905,7 +901,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   store i64 %i.bh, ptr %i.q, align 8, !tbaa !100
   %i.bi = add nsw i64 %i.bg, %i.bc
   %i.bj = ashr i64 %i.bi, 3
-  store i64 %i.bj, ptr %12, align 8, !tbaa !100
+  store i64 %i.bj, ptr %i.p, align 8, !tbaa !100
   br label %bb.o
 
 bb.e:                                             ; preds = %bb.c
@@ -953,9 +949,9 @@ bb.l:                                             ; preds = %bb.j
   %i.bw = load i64, ptr %i.q, align 8, !tbaa !100
   %i.bx = sub nsw i64 0, %i.bw
   store i64 %i.bx, ptr %i.q, align 8, !tbaa !100
-  %i.by = load i64, ptr %12, align 8, !tbaa !100
+  %i.by = load i64, ptr %i.p, align 8, !tbaa !100
   %i.bz = sub nsw i64 0, %i.by
-  store i64 %i.bz, ptr %12, align 8, !tbaa !100
+  store i64 %i.bz, ptr %i.p, align 8, !tbaa !100
   %i.ca = sub nsw i64 0, %i.bq
   %i.cb = sub nsw i64 0, %i.bp
   %i.cc = call fastcc signext range(i8 0, 2) i8 @Bezier_Up(ptr noundef nonnull %0, i32 noundef 3, ptr noundef nonnull %.0, ptr noundef nonnull @Split_Cubic, i64 noundef %i.ca, i64 noundef %i.cb)
@@ -967,7 +963,7 @@ bb.l:                                             ; preds = %bb.j
 
 bb.m:                                             ; preds = %bb.e, %bb.l, %bb.k
   store i64 %i.l, ptr %i.a, align 8, !tbaa !83
-  store i64 %i.m, ptr %i.b, align 8, !tbaa !84
+  store i64 %i.m, ptr %9, align 8, !tbaa !84
   %i.cf = icmp eq ptr %.0, %7
   br i1 %i.cf, label %bb.p, label %bb.n
 
@@ -978,9 +974,7 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n, %bb.d
   %.pre98 = phi i64 [ %i.av, %bb.d ], [ %.pre98.pre, %bb.n ]
-  %.1 = phi ptr [ %i.p, %bb.d ], [ %i.cg, %bb.n ] ; 5 uses
-  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.1, i64 56
-  %.pre = load i64, ptr %.phi.trans.insert, align 8, !tbaa !100
+  %.1 = phi ptr [ %10, %bb.d ], [ %i.cg, %bb.n ]  ; 4 uses
   %.phi.trans.insert92.a = getelementptr inbounds nuw i8, ptr %.1, i64 40
   %.pre93.a = load i64, ptr %.phi.trans.insert92.a, align 8, !tbaa !100
   %.phi.trans.insert94.a = getelementptr inbounds nuw i8, ptr %.1, i64 24

@@ -205,20 +205,17 @@ _ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIxxESt6vectorIS3_SaIS
 
 bb.c:                                             ; preds = %bb.b
   %i.at = getelementptr inbounds nuw i8, ptr %.pn19.i, i64 8
-  %i.au = load i64, ptr %i.at, align 8, !tbaa !78 ; 2 uses
+  %i.au = load i64, ptr %i.at, align 8, !tbaa !78
   %i.av = icmp slt i64 %i.h, %i.au
   br i1 %i.av, label %.lr.ph.i.i, label %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIxxESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIZN6casadi16einstein_processINSB_6MatrixIdEEEExRKT_SH_SH_RKS5_IxSaIxEESL_SL_SL_SL_SL_RSJ_SM_SM_SM_EUlRKS3_SO_E_EEEvSF_T0_.exit.i
 
 .lr.ph.i.i:                                       ; preds = %bb.c, %.lr.ph.i.i
-  %2 = phi i64 [ %i.ax, %.lr.ph.i.i ], [ %i.au, %bb.c ]
-  %.sroa.05.08.i.i = phi ptr [ %.sroa.0.0.i.i, %.lr.ph.i.i ], [ %.sroa.08.020.i.ptr, %bb.c ] ; 4 uses
+  %.sroa.05.08.i.i = phi ptr [ %.sroa.0.0.i.i, %.lr.ph.i.i ], [ %.sroa.08.020.i.ptr, %bb.c ] ; 3 uses
   %.sroa.0.0.i.i = getelementptr inbounds i8, ptr %.sroa.05.08.i.i, i64 -16 ; 3 uses
-  %3 = load i64, ptr %.sroa.0.0.i.i, align 8, !tbaa !61
-  store i64 %3, ptr %.sroa.05.08.i.i, align 8, !tbaa !77
-  %4 = getelementptr inbounds nuw i8, ptr %.sroa.05.08.i.i, i64 8
-  store i64 %2, ptr %4, align 8, !tbaa !78
+  %2 = load <2 x i64>, ptr %.sroa.0.0.i.i, align 8
+  store <2 x i64> %2, ptr %.sroa.05.08.i.i, align 8
   %i.aw = getelementptr inbounds i8, ptr %.sroa.05.08.i.i, i64 -24
-  %i.ax = load i64, ptr %i.aw, align 8, !tbaa !78 ; 2 uses
+  %i.ax = load i64, ptr %i.aw, align 8, !tbaa !78
   %i.ay = icmp slt i64 %i.h, %i.ax
   br i1 %i.ay, label %.lr.ph.i.i, label %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIxxESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIZN6casadi16einstein_processINSB_6MatrixIdEEEExRKT_SH_SH_RKS5_IxSaIxEESL_SL_SL_SL_SL_RSJ_SM_SM_SM_EUlRKS3_SO_E_EEEvSF_T0_.exit.i, !llvm.loop !2203
 
@@ -248,20 +245,17 @@ _ZSt16__insertion_sortIN9__gnu_cxx17__normal_iteratorIPSt4pairIxxESt6vectorIS3_S
   %.sroa.4.0.copyload.i.i = load i64, ptr %.sroa.4.0..sroa_idx.i.i, align 8 ; 2 uses
   %i.bc = load <2 x i64>, ptr %.sroa.0.07.i, align 8
   %i.bd = getelementptr inbounds i8, ptr %.sroa.0.07.i, i64 -8
-  %i.be = load i64, ptr %i.bd, align 8, !tbaa !78 ; 2 uses
+  %i.be = load i64, ptr %i.bd, align 8, !tbaa !78
   %i.bf = icmp slt i64 %.sroa.4.0.copyload.i.i, %i.be
   br i1 %i.bf, label %.lr.ph.i.i16, label %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIxxESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIZN6casadi16einstein_processINSB_6MatrixIdEEEExRKT_SH_SH_RKS5_IxSaIxEESL_SL_SL_SL_SL_RSJ_SM_SM_SM_EUlRKS3_SO_E_EEEvSF_T0_.exit.i13
 
 .lr.ph.i.i16:                                     ; preds = %.lr.ph.i12, %.lr.ph.i.i16
-  %5 = phi i64 [ %i.bh, %.lr.ph.i.i16 ], [ %i.be, %.lr.ph.i12 ]
-  %.sroa.05.08.i.i17 = phi ptr [ %.sroa.0.0.i.i18, %.lr.ph.i.i16 ], [ %.sroa.0.07.i, %.lr.ph.i12 ] ; 4 uses
+  %.sroa.05.08.i.i17 = phi ptr [ %.sroa.0.0.i.i18, %.lr.ph.i.i16 ], [ %.sroa.0.07.i, %.lr.ph.i12 ] ; 3 uses
   %.sroa.0.0.i.i18 = getelementptr inbounds i8, ptr %.sroa.05.08.i.i17, i64 -16 ; 3 uses
-  %6 = load i64, ptr %.sroa.0.0.i.i18, align 8, !tbaa !61
-  store i64 %6, ptr %.sroa.05.08.i.i17, align 8, !tbaa !77
-  %7 = getelementptr inbounds nuw i8, ptr %.sroa.05.08.i.i17, i64 8
-  store i64 %5, ptr %7, align 8, !tbaa !78
+  %3 = load <2 x i64>, ptr %.sroa.0.0.i.i18, align 8
+  store <2 x i64> %3, ptr %.sroa.05.08.i.i17, align 8
   %i.bg = getelementptr inbounds i8, ptr %.sroa.05.08.i.i17, i64 -24
-  %i.bh = load i64, ptr %i.bg, align 8, !tbaa !78 ; 2 uses
+  %i.bh = load i64, ptr %i.bg, align 8, !tbaa !78
   %i.bi = icmp slt i64 %.sroa.4.0.copyload.i.i, %i.bh
   br i1 %i.bi, label %.lr.ph.i.i16, label %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIxxESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIZN6casadi16einstein_processINSB_6MatrixIdEEEExRKT_SH_SH_RKS5_IxSaIxEESL_SL_SL_SL_SL_RSJ_SM_SM_SM_EUlRKS3_SO_E_EEEvSF_T0_.exit.i13, !llvm.loop !2203
 
@@ -381,20 +375,17 @@ _ZSt13move_backwardIN9__gnu_cxx17__normal_iteratorIPSt4pairIxxESt6vectorIS3_SaIS
 
 bb.h:                                             ; preds = %bb.f
   %i.dd = getelementptr inbounds nuw i8, ptr %.pn19.i25, i64 8
-  %i.de = load i64, ptr %i.dd, align 8, !tbaa !78 ; 2 uses
+  %i.de = load i64, ptr %i.dd, align 8, !tbaa !78
   %i.df = icmp slt i64 %i.bo, %i.de
   br i1 %i.df, label %.lr.ph.i.i32, label %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIxxESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIZN6casadi16einstein_processINSB_6MatrixIdEEEExRKT_SH_SH_RKS5_IxSaIxEESL_SL_SL_SL_SL_RSJ_SM_SM_SM_EUlRKS3_SO_E_EEEvSF_T0_.exit.i27
 
 .lr.ph.i.i32:                                     ; preds = %bb.h, %.lr.ph.i.i32
-  %8 = phi i64 [ %i.dh, %.lr.ph.i.i32 ], [ %i.de, %bb.h ]
-  %.sroa.05.08.i.i33 = phi ptr [ %.sroa.0.0.i.i34, %.lr.ph.i.i32 ], [ %.sroa.08.020.i24, %bb.h ] ; 4 uses
+  %.sroa.05.08.i.i33 = phi ptr [ %.sroa.0.0.i.i34, %.lr.ph.i.i32 ], [ %.sroa.08.020.i24, %bb.h ] ; 3 uses
   %.sroa.0.0.i.i34 = getelementptr inbounds i8, ptr %.sroa.05.08.i.i33, i64 -16 ; 3 uses
-  %9 = load i64, ptr %.sroa.0.0.i.i34, align 8, !tbaa !61
-  store i64 %9, ptr %.sroa.05.08.i.i33, align 8, !tbaa !77
-  %10 = getelementptr inbounds nuw i8, ptr %.sroa.05.08.i.i33, i64 8
-  store i64 %8, ptr %10, align 8, !tbaa !78
+  %4 = load <2 x i64>, ptr %.sroa.0.0.i.i34, align 8
+  store <2 x i64> %4, ptr %.sroa.05.08.i.i33, align 8
   %i.dg = getelementptr inbounds i8, ptr %.sroa.05.08.i.i33, i64 -24
-  %i.dh = load i64, ptr %i.dg, align 8, !tbaa !78 ; 2 uses
+  %i.dh = load i64, ptr %i.dg, align 8, !tbaa !78
   %i.di = icmp slt i64 %i.bo, %i.dh
   br i1 %i.di, label %.lr.ph.i.i32, label %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt4pairIxxESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_comp_iterIZN6casadi16einstein_processINSB_6MatrixIdEEEExRKT_SH_SH_RKS5_IxSaIxEESL_SL_SL_SL_SL_RSJ_SM_SM_SM_EUlRKS3_SO_E_EEEvSF_T0_.exit.i27, !llvm.loop !2203
 
@@ -608,8 +599,8 @@ bb.b:                                             ; preds = %.lr.ph, %_ZSt10__po
   %spec.select.i.i = select i1 %i.y, i64 %i.s, i64 %i.q ; 4 uses
   %i.z = getelementptr inbounds [16 x i8], ptr %0, i64 %spec.select.i.i
   %i.aa = getelementptr inbounds [16 x i8], ptr %0, i64 %.037.i.i
-  %i.ab = load <2 x i64>, ptr %i.z, align 8, !tbaa !61
-  store <2 x i64> %i.ab, ptr %i.aa, align 8, !tbaa !61
+  %i.ab = load <2 x i64>, ptr %i.z, align 8
+  store <2 x i64> %i.ab, ptr %i.aa, align 8
   %i.ac = icmp slt i64 %spec.select.i.i, %i.n
   br i1 %i.ac, label %.lr.ph.i.i, label %._crit_edge.i.i, !llvm.loop !15
 
@@ -630,8 +621,8 @@ bb.c:                                             ; preds = %._crit_edge.i.i
   %i.aj = or disjoint i64 %i.ai, 1                ; 2 uses
   %i.ak = getelementptr inbounds nuw [16 x i8], ptr %0, i64 %i.aj
   %i.al = getelementptr inbounds nuw [16 x i8], ptr %0, i64 %.0.lcssa.i.i
-  %i.am = load <2 x i64>, ptr %i.ak, align 8, !tbaa !61
-  store <2 x i64> %i.am, ptr %i.al, align 8, !tbaa !61
+  %i.am = load <2 x i64>, ptr %i.ak, align 8
+  store <2 x i64> %i.am, ptr %i.al, align 8
   br label %.lr.ph.i.i.i.preheader
 
 bb.d:                                             ; preds = %bb.c, %._crit_edge.i.i
@@ -719,8 +710,8 @@ bb.c:                                             ; preds = %_ZSt13__adjust_heap
   %spec.select.i = select i1 %i.ab, i64 %i.v, i64 %i.t ; 4 uses
   %i.ac = getelementptr inbounds [16 x i8], ptr %0, i64 %spec.select.i
   %i.ad = getelementptr inbounds [16 x i8], ptr %0, i64 %.037.i
-  %i.ae = load <2 x i64>, ptr %i.ac, align 8, !tbaa !61
-  store <2 x i64> %i.ae, ptr %i.ad, align 8, !tbaa !61
+  %i.ae = load <2 x i64>, ptr %i.ac, align 8
+  store <2 x i64> %i.ae, ptr %i.ad, align 8
   %i.af = icmp slt i64 %spec.select.i, %i.i
   br i1 %i.af, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !15
 
@@ -731,8 +722,8 @@ bb.c:                                             ; preds = %_ZSt13__adjust_heap
   br i1 %or.cond, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %._crit_edge.i
-  %i.ah = load <2 x i64>, ptr %i.n, align 8, !tbaa !61
-  store <2 x i64> %i.ah, ptr %i.o, align 8, !tbaa !61
+  %i.ah = load <2 x i64>, ptr %i.n, align 8
+  store <2 x i64> %i.ah, ptr %i.o, align 8
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %._crit_edge.i

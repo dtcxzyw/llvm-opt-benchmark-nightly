@@ -202,22 +202,14 @@ bb.c:                                             ; preds = %bb.a
   br label %"_ZNSt14_Function_base13_Base_managerIZN2v88internal32CallWithSpread_BaselineAssembler35GenerateCallWithSpread_BaselineImplEvE3$_0E10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation.exit"
 
 bb.d:                                             ; preds = %bb.a
-  %.val5 = load ptr, ptr %1, align 8              ; 4 uses
-  %i.a = tail call noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #17 ; 5 uses
-  %3 = load ptr, ptr %.val5, align 8
-  store ptr %3, ptr %i.a, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %5 = getelementptr inbounds nuw i8, ptr %.val5, i64 8
-  %6 = load ptr, ptr %5, align 8
-  store ptr %6, ptr %4, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %8 = getelementptr inbounds nuw i8, ptr %.val5, i64 16
-  %9 = load ptr, ptr %8, align 8
-  store ptr %9, ptr %7, align 8
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  %i.c = getelementptr inbounds nuw i8, ptr %.val5, i64 24
-  %10 = load ptr, ptr %i.c, align 8
-  store ptr %10, ptr %i.b, align 8
+  %.val5 = load ptr, ptr %1, align 8              ; 2 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #17 ; 3 uses
+  %3 = load <2 x ptr>, ptr %.val5, align 8
+  store <2 x ptr> %3, ptr %i.a, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  %i.c = getelementptr inbounds nuw i8, ptr %.val5, i64 16
+  %4 = load <2 x ptr>, ptr %i.c, align 8
+  store <2 x ptr> %4, ptr %i.b, align 8
   store ptr %i.a, ptr %0, align 8
   br label %"_ZNSt14_Function_base13_Base_managerIZN2v88internal32CallWithSpread_BaselineAssembler35GenerateCallWithSpread_BaselineImplEvE3$_0E10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation.exit"
 

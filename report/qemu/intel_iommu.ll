@@ -204,7 +204,7 @@ declare void @memory_region_notify_iommu(ptr noundef, i32 noundef, ptr noundef b
 ; Function Attrs: nounwind sspstrong uwtable
 define internal fastcc range(i32 -2147483648, 1) i32 @vtd_page_walk_level(i64 noundef range(i64 0, -4095) %0, i64 noundef %1, i64 noundef %2, i32 noundef %3, i1 noundef zeroext %4, i1 noundef zeroext %5, ptr nofree noundef nonnull readonly captures(none) %6) unnamed_addr #0 {
 bb.a:
-  %7 = alloca %struct.DMAMap, align 8             ; 12 uses
+  %7 = alloca %struct.DMAMap, align 16            ; 11 uses
   %i.a = alloca i64, align 8                      ; 10 uses
   %8 = alloca %struct.IOMMUTLBEvent, align 8      ; 14 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #17
@@ -252,7 +252,7 @@ vtd_iova_level_offset.exit.lr.ph:                 ; preds = %vtd_pt_level_page_m
   %i.m = zext nneg i32 %3 to i64
   %i.n = icmp ne i32 %3, 1
   %i.o = getelementptr inbounds nuw i8, ptr %8, i64 8
-  %i.p = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 6 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 7 uses
   %i.q = getelementptr inbounds nuw i8, ptr %8, i64 40 ; 5 uses
   %i.r = xor i64 %notmask.i, -1                   ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %8, i64 32 ; 6 uses
@@ -260,7 +260,6 @@ vtd_iova_level_offset.exit.lr.ph:                 ; preds = %vtd_pt_level_page_m
   %i.u = getelementptr inbounds nuw i8, ptr %8, i64 24 ; 4 uses
   %i.v = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.w = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.x = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.y = getelementptr inbounds nuw i8, ptr %7, i64 24
   %i.z = getelementptr inbounds nuw i8, ptr %6, i64 26 ; 2 uses
@@ -270,7 +269,7 @@ vtd_iova_level_offset.exit.lr.ph:                 ; preds = %vtd_pt_level_page_m
 
 vtd_iova_level_offset.exit.us:                    ; preds = %vtd_iova_level_offset.exit.lr.ph, %trace_vtd_page_walk_skip_read.exit.us
   %.05979.us = phi i64 [ %i.ad, %trace_vtd_page_walk_skip_read.exit.us ], [ %1, %vtd_iova_level_offset.exit.lr.ph ] ; 4 uses
-  %i.ac = and i64 %.05979.us, %notmask.i          ; 3 uses
+  %i.ac = and i64 %.05979.us, %notmask.i          ; 2 uses
   %i.ad = add i64 %i.ac, %i.i                     ; 4 uses
   %i.ae = lshr i64 %.05979.us, %i.h
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
@@ -339,7 +338,7 @@ bb.j:                                             ; preds = %bb.i
   %notmask.i72.us = shl nsw i64 -1, %i.bd
   %i.be = and i64 %notmask.i72.us, 9223372036854771712
   %i.bf = xor i64 %i.be, 9223372036854771712
-  %i.bg = and i64 %i.bf, %i.aj                    ; 2 uses
+  %i.bg = and i64 %i.bf, %i.aj
   store i64 %i.bg, ptr %i.u, align 8
   %.not62.us = icmp eq i32 %i.bb, 0
   %i.bh = select i1 %.not62.us, i32 1, i32 2
@@ -348,9 +347,9 @@ bb.j:                                             ; preds = %bb.i
   %i.bj = load ptr, ptr %i.v, align 8             ; 4 uses
   %i.bk = load ptr, ptr %i.w, align 8             ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
-  store i64 %i.ac, ptr %7, align 8
-  store i64 %i.bg, ptr %9, align 8
-  store i64 %i.r, ptr %i.x, align 8
+  %9 = load <2 x i64>, ptr %i.p, align 8
+  store <2 x i64> %9, ptr %7, align 16
+  store i64 %i.r, ptr %i.x, align 16
   store i32 %i.bb, ptr %i.y, align 8
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bi, i64 1704 ; 4 uses
   %i.bm = load ptr, ptr %i.bl, align 8
@@ -373,7 +372,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.m
   %i.br = load i128, ptr %i.bn, align 1
-  %i.bs = load i128, ptr %7, align 8
+  %i.bs = load i128, ptr %7, align 16
   %i.bt = xor i128 %i.br, %i.bs
   %i.bu = getelementptr i8, ptr %i.bn, i64 12
   %i.bv = getelementptr i8, ptr %7, i64 12

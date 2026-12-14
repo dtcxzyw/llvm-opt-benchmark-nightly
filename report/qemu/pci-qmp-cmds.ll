@@ -158,13 +158,13 @@ bb.e:                                             ; preds = %bb.h, %bb.d
   %indvars.iv.i = phi i64 [ 0, %bb.d ], [ %indvars.iv.next.i, %bb.h ] ; 3 uses
   %.02328.i = phi ptr [ %i.a, %bb.d ], [ %.1.i, %bb.h ] ; 3 uses
   %i.an = getelementptr inbounds nuw [40 x i8], ptr %i.am, i64 %indvars.iv.i ; 3 uses
-  %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 8 ; 2 uses
+  %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 8
   %i.ap = load i64, ptr %i.ao, align 8
   %.not.i14 = icmp eq i64 %i.ap, 0
   br i1 %.not.i14, label %bb.h, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.aq = tail call noalias dereferenceable_or_null(40) ptr @g_malloc0(i64 noundef 40) #4 ; 9 uses
+  %i.aq = tail call noalias dereferenceable_or_null(40) ptr @g_malloc0(i64 noundef 40) #4 ; 8 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.an, i64 16 ; 2 uses
   %i.as = load i8, ptr %i.ar, align 8
   %i.at = and i8 %i.as, 1
@@ -199,12 +199,9 @@ bb.g:                                             ; preds = %g_strdup_inline.exi
   %i.bd = getelementptr inbounds nuw i8, ptr %i.aq, i64 8
   store ptr %.sink.i, ptr %i.bd, align 8
   store i64 %indvars.iv.i, ptr %i.aq, align 8
-  %2 = load i64, ptr %i.an, align 8
+  %2 = load <2 x i64>, ptr %i.an, align 8
   %i.be = getelementptr inbounds nuw i8, ptr %i.aq, i64 16
-  store i64 %2, ptr %i.be, align 8
-  %3 = load i64, ptr %i.ao, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.aq, i64 24
-  store i64 %3, ptr %4, align 8
+  store <2 x i64> %2, ptr %i.be, align 8
   %i.bf = tail call noalias dereferenceable_or_null(16) ptr @g_malloc0(i64 noundef 16) #4 ; 2 uses
   store ptr %i.bf, ptr %.02328.i, align 8
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bf, i64 8

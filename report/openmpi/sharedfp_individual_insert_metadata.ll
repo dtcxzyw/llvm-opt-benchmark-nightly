@@ -161,8 +161,8 @@ bb.d:                                             ; preds = %.lr.ph, %bb.g
   %i.r = load double, ptr %i.q, align 8, !tbaa !32
   store double %i.r, ptr %i.k, align 8, !tbaa !45
   %i.s = getelementptr inbounds nuw i8, ptr %.02228, i64 16
-  %i.t = load <2 x i64>, ptr %i.s, align 8, !tbaa !46
-  store <2 x i64> %i.t, ptr %i.l, align 8, !tbaa !46
+  %i.t = load <2 x i64>, ptr %i.s, align 8
+  store <2 x i64> %i.t, ptr %i.l, align 8
   %i.u = load i32, ptr @mca_sharedfp_individual_verbose, align 4, !tbaa !12
   %.not25 = icmp eq i32 %i.u, 0
   br i1 %.not25, label %bb.f, label %bb.e
@@ -174,10 +174,10 @@ bb.e:                                             ; preds = %bb.d
   %i.x = load double, ptr %i.k, align 8, !tbaa !45
   call void (i32, ptr, ...) @opal_output(i32 noundef %i.w, ptr noundef nonnull @.str.4, double noundef %i.x) #5
   %i.y = load i32, ptr getelementptr inbounds nuw (i8, ptr @ompi_sharedfp_base_framework, i64 76), align 4, !tbaa !23
-  %i.z = load i64, ptr %i.l, align 8, !tbaa !47
+  %i.z = load i64, ptr %i.l, align 8, !tbaa !46
   call void (i32, ptr, ...) @opal_output(i32 noundef %i.y, ptr noundef nonnull @.str.5, i64 noundef %i.z) #5
   %i.aa = load i32, ptr getelementptr inbounds nuw (i8, ptr @ompi_sharedfp_base_framework, i64 76), align 4, !tbaa !23
-  %i.ab = load i64, ptr %i.m, align 8, !tbaa !48
+  %i.ab = load i64, ptr %i.m, align 8, !tbaa !47
   call void (i32, ptr, ...) @opal_output(i32 noundef %i.aa, ptr noundef nonnull @.str.6, i64 noundef %i.ab) #5
   %i.ac = load i32, ptr getelementptr inbounds nuw (i8, ptr @ompi_sharedfp_base_framework, i64 76), align 4, !tbaa !23
   call void (i32, ptr, ...) @opal_output(i32 noundef %i.ac, ptr noundef nonnull @.str.7, i64 noundef 32) #5
@@ -189,7 +189,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   store ptr %i.ae, ptr %i.i, align 8, !tbaa !28
   call void @free(ptr noundef nonnull %.02228) #5
   %i.af = load ptr, ptr %i.i, align 8, !tbaa !28  ; 2 uses
-  %i.ag = load ptr, ptr %i.n, align 8, !tbaa !49
+  %i.ag = load ptr, ptr %i.n, align 8, !tbaa !48
   %i.ah = load i64, ptr %i.o, align 8, !tbaa !42
   %i.ai = call i32 @mca_common_ompio_file_write_at(ptr noundef %i.ag, i64 noundef %i.ah, ptr noundef nonnull %1, i32 noundef 32, ptr noundef nonnull @ompi_mpi_byte, ptr noundef nonnull %2) #5 ; 2 uses
   %.not26 = icmp eq i32 %i.ai, 0
@@ -287,8 +287,7 @@ attributes #6 = { nounwind allocsize(0) }
 !43 = !{!"mca_sharedfp_individual_record2", !20, i64 0, !29, i64 8, !8, i64 16, !20, i64 24}
 !44 = !{!43, !20, i64 0}
 !45 = !{!43, !29, i64 8}
-!46 = !{!4, !4, i64 0}
-!47 = !{!43, !8, i64 16}
-!48 = !{!43, !20, i64 24}
-!49 = !{!26, !24, i64 32}
+!46 = !{!43, !8, i64 16}
+!47 = !{!43, !20, i64 24}
+!48 = !{!26, !24, i64 32}
 end_hunk_0

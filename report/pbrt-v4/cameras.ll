@@ -205,8 +205,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit87: ; preds = %bb.
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(848) %6, ptr noundef nonnull align 8 dereferenceable(848) %8, i64 832, i1 false)
   %i.dp = getelementptr inbounds nuw i8, ptr %6, i64 832
   %i.dq = getelementptr inbounds nuw i8, ptr %8, i64 832
-  %i.dr = load <2 x i64>, ptr %i.dq, align 8, !tbaa !51
-  store <2 x i64> %i.dr, ptr %i.dp, align 8, !tbaa !51
+  %i.dr = load <2 x i64>, ptr %i.dq, align 8
+  store <2 x i64> %i.dr, ptr %i.dp, align 8
   invoke void @_ZN4pbrt17PerspectiveCameraC2ENS_20CameraBaseParametersEfNS_7Bounds2IfEEff(ptr noundef nonnull align 8 dereferenceable(1448) %i.do, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(848) %6, float noundef %i.dg, <2 x float> %.sroa.096.1, <2 x float> %.sroa.12.1, float noundef %i.g, float noundef %i.o)
           to label %bb.y unwind label %bb.ab
 
@@ -609,7 +609,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit86: ; preds = %bb.
 define linkonce_odr dso_local void @_ZN4pstd3pmr21polymorphic_allocatorISt4byteE9constructIN4pbrt15RealisticCameraEJRNS5_20CameraBaseParametersERSt6vectorIfSaIfEERfSD_NS5_5ImageERS3_EEEvPT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %1, ptr noundef nonnull align 8 dereferenceable(848) %2, ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull align 4 dereferenceable(4) %4, ptr noundef nonnull align 4 dereferenceable(4) %5, ptr noundef nonnull align 8 dereferenceable(152) %6, ptr noundef nonnull align 8 dereferenceable(8) %7) local_unnamed_addr #5 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %8 = alloca %"struct.pbrt::CameraBaseParameters", align 8 ; 3 uses
-  %9 = alloca %"class.pbrt::Image", align 8       ; 17 uses
+  %9 = alloca %"class.pbrt::Image", align 8       ; 16 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(848) %8, ptr noundef nonnull align 8 dereferenceable(848) %2, i64 832, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %8, i64 832
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 832
@@ -622,23 +622,19 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.h = load i64, ptr %i.g, align 8, !tbaa !97
   store i64 %i.h, ptr %i.f, align 8, !tbaa !97
-  %10 = getelementptr inbounds nuw i8, ptr %9, i64 24
-  %11 = getelementptr inbounds nuw i8, ptr %9, i64 32
-  %i.i = getelementptr inbounds nuw i8, ptr %9, i64 40
-  %i.j = getelementptr inbounds nuw i8, ptr %6, i64 40
-  %12 = load i64, ptr %i.j, align 8, !tbaa !99
-  store i64 %12, ptr %i.i, align 8, !tbaa !99
+  %i.i = getelementptr inbounds nuw i8, ptr %9, i64 24
+  %i.j = getelementptr inbounds nuw i8, ptr %9, i64 32
   %i.k = getelementptr inbounds nuw i8, ptr %6, i64 32
-  %13 = load i64, ptr %i.k, align 8, !tbaa !168
-  store i64 %13, ptr %11, align 8, !tbaa !168
+  %10 = load <2 x i64>, ptr %i.k, align 8, !tbaa !51
+  store <2 x i64> %10, ptr %i.j, align 8, !tbaa !51
   %i.l = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 2 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !125
-  store ptr %i.m, ptr %10, align 8, !tbaa !125
+  store ptr %i.m, ptr %i.i, align 8, !tbaa !125
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.l, i8 0, i64 24, i1 false), !tbaa !24
   %i.n = getelementptr inbounds nuw i8, ptr %9, i64 48
   %i.o = getelementptr inbounds nuw i8, ptr %6, i64 48
-  %i.p = load <2 x i64>, ptr %i.o, align 8, !tbaa !24
-  store <2 x i64> %i.p, ptr %i.n, align 8, !tbaa !24
+  %i.p = load <2 x i64>, ptr %i.o, align 8
+  store <2 x i64> %i.p, ptr %i.n, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %9, i64 64
   %i.r = getelementptr inbounds nuw i8, ptr %9, i64 72
   %i.s = getelementptr inbounds nuw i8, ptr %6, i64 72

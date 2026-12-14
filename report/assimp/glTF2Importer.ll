@@ -205,8 +205,8 @@ define linkonce_odr hidden void @_ZN9rapidjson22GenericSchemaValidatorINS_21Gene
 bb.a:
   %3 = alloca %"class.rapidjson::GenericValue.406", align 8 ; 8 uses
   %4 = alloca %"class.rapidjson::GenericStringBuffer", align 8 ; 12 uses
-  %5 = alloca %"class.rapidjson::GenericPointer", align 8 ; 18 uses
-  %6 = alloca %"class.rapidjson::GenericPointer", align 8 ; 21 uses
+  %5 = alloca %"class.rapidjson::GenericPointer", align 8 ; 17 uses
+  %6 = alloca %"class.rapidjson::GenericPointer", align 8 ; 20 uses
   %7 = alloca %"class.rapidjson::GenericValue.406", align 8 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #34
   %i.a = getelementptr inbounds nuw i8, ptr %4, i64 8
@@ -236,11 +236,11 @@ bb.c:                                             ; preds = %bb.a
 
 _ZNK9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E25GetInvalidDocumentPointerEv.exit: ; preds = %bb.b, %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #34
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 32
-  %9 = load i64, ptr %8, align 8                  ; 3 uses
   br i1 %2, label %bb.d, label %_ZNK9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E25GetInvalidDocumentPointerEv.exit._crit_edge
 
 bb.d:                                             ; preds = %_ZNK9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E25GetInvalidDocumentPointerEv.exit
+  %8 = getelementptr inbounds nuw i8, ptr %5, i64 32
+  %9 = load i64, ptr %8, align 8                  ; 2 uses
   %.not = icmp eq i64 %9, 0
   br i1 %.not, label %_ZNK9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E25GetInvalidDocumentPointerEv.exit._crit_edge, label %bb.e
 
@@ -259,22 +259,18 @@ bb.e:                                             ; preds = %bb.d
   store i32 0, ptr %i.q, align 8
   br label %_ZN9rapidjson14GenericPointerINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES5_EC2ERKS8_.exit
 
-_ZNK9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E25GetInvalidDocumentPointerEv.exit._crit_edge: ; preds = %_ZNK9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E25GetInvalidDocumentPointerEv.exit, %bb.d
-  %10 = phi i64 [ 0, %bb.d ], [ %9, %_ZNK9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E25GetInvalidDocumentPointerEv.exit ]
+_ZNK9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E25GetInvalidDocumentPointerEv.exit._crit_edge: ; preds = %bb.d, %_ZNK9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E25GetInvalidDocumentPointerEv.exit
   %i.r = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(52) %6, i8 0, i64 32, i1 false)
-  %11 = getelementptr inbounds nuw i8, ptr %6, i64 48
-  %12 = getelementptr inbounds nuw i8, ptr %6, i64 40
-  %i.t = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 2 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 2 uses
-  store i64 %10, ptr %i.t, align 8
-  %i.v = getelementptr inbounds nuw i8, ptr %5, i64 40
-  %13 = load i64, ptr %i.v, align 8
-  store i64 %13, ptr %12, align 8
+  %i.t = getelementptr inbounds nuw i8, ptr %6, i64 48
+  %i.u = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 2 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 3 uses
+  %10 = load <2 x i64>, ptr %i.v, align 8
+  store <2 x i64> %10, ptr %i.u, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %5, i64 48
   %i.x = load i32, ptr %i.w, align 8
-  store i32 %i.x, ptr %11, align 8
+  store i32 %i.x, ptr %i.t, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
   %i.z = load ptr, ptr %i.y, align 8
   %.not10.i.i = icmp eq ptr %i.z, null
@@ -288,7 +284,7 @@ bb.g:                                             ; preds = %bb.f
   store ptr %i.aa, ptr %6, align 8
   %i.ab = getelementptr inbounds nuw i8, ptr %6, i64 8
   store ptr %i.aa, ptr %i.ab, align 8
-  %i.ac = load i64, ptr %i.u, align 8             ; 6 uses
+  %i.ac = load i64, ptr %i.v, align 8             ; 6 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
   %i.ae = load ptr, ptr %i.ad, align 8            ; 4 uses
   %.idx.i = shl i64 %i.ac, 4                      ; 4 uses
@@ -326,7 +322,7 @@ bb.g:                                             ; preds = %bb.f
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i.prol.loopexit, %.lr.ph.i, %bb.g
   %.0.lcssa.i = phi i64 [ 0, %bb.g ], [ %.lcssa.unr, %.lr.ph.i.prol.loopexit ], [ %i.bx, %.lr.ph.i ] ; 3 uses
-  store i64 %i.ac, ptr %i.t, align 8
+  store i64 %i.ac, ptr %i.u, align 8
   %i.ap = add i64 %.0.lcssa.i, %.idx.i            ; 2 uses
   %.not.i.i = icmp eq i64 %i.ap, 0
   br i1 %.not.i.i, label %_ZN9rapidjson12CrtAllocator6MallocEm.exit.i, label %bb.h
@@ -412,7 +408,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.ck = getelementptr inbounds nuw [16 x i8], ptr %i.cj, i64 %.02736.i
   store ptr %i.ci, ptr %i.ck, align 8
   %i.cl = add nuw i64 %.02736.i, 1                ; 2 uses
-  %i.cm = load i64, ptr %i.u, align 8
+  %i.cm = load i64, ptr %i.v, align 8
   %i.cn = icmp ult i64 %i.cl, %i.cm
   br i1 %i.cn, label %.lr.ph38.i, label %_ZN9rapidjson14GenericPointerINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES5_EC2ERKS8_.exit, !llvm.loop !27
 
@@ -815,8 +811,8 @@ bb.bb:                                            ; preds = %bb.ba
   %i.nb = getelementptr inbounds nuw i8, ptr %4, i64 48
   %i.nc = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
   %i.nd = getelementptr inbounds nuw i8, ptr %.0610.i, i64 32 ; 4 uses
-  %i.ne = load <2 x i64>, ptr %i.nd, align 8, !noalias !1828
-  store <2 x i64> %i.ne, ptr %i.nc, align 8, !alias.scope !1828
+  %i.ne = load <2 x i64>, ptr %i.nd, align 8
+  store <2 x i64> %i.ne, ptr %i.nc, align 8
   %i.nf = getelementptr inbounds nuw i8, ptr %.0610.i, i64 48
   %i.ng = load i32, ptr %i.nf, align 8, !noalias !1828
   store i32 %i.ng, ptr %i.nb, align 8, !alias.scope !1828
@@ -1219,8 +1215,8 @@ _ZN5glTF212_GLOBAL__N_110ReadExtrasERN9rapidjson12GenericValueINS1_4UTF8IcEENS1_
   %i.be = load ptr, ptr %i.bd, align 8            ; 2 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
   %i.bg = load ptr, ptr %i.bf, align 8
-  store ptr %i.ba, ptr %i.bb, align 8
   %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store ptr %i.ba, ptr %i.bb, align 8
   store ptr %i.az, ptr %i.bd, align 8
   store ptr %i.ay, ptr %i.bf, align 8
   %.not.i1.i.i.i.i = icmp eq ptr %i.bc, %i.be
@@ -1623,13 +1619,13 @@ bb.a:
   store i32 %i.a, ptr %.012, align 8, !alias.scope !2120
   %i.b = getelementptr inbounds nuw i8, ptr %.012, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %.0911, i64 8 ; 3 uses
-  %4 = load <2 x ptr>, ptr %i.c, align 8, !alias.scope !2121
-  store <2 x ptr> %4, ptr %i.b, align 8, !alias.scope !2120
-  %5 = getelementptr inbounds nuw i8, ptr %.012, i64 24
-  %6 = getelementptr inbounds nuw i8, ptr %.0911, i64 24
+  %4 = getelementptr inbounds nuw i8, ptr %.012, i64 24
+  %5 = getelementptr inbounds nuw i8, ptr %.0911, i64 24
+  %6 = load <2 x ptr>, ptr %i.c, align 8, !alias.scope !2121
+  store <2 x ptr> %6, ptr %i.b, align 8, !alias.scope !2120
   %i.d = getelementptr inbounds nuw i8, ptr %.0911, i64 32 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %.0911, i64 40
-  %i.f = load ptr, ptr %6, align 8, !alias.scope !2121
+  %i.f = load ptr, ptr %5, align 8, !alias.scope !2121
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(192) %i.c, i8 0, i64 24, i1 false), !alias.scope !2121
   %i.g = load ptr, ptr %i.d, align 8, !alias.scope !2121
   %i.h = load <2 x ptr>, ptr %i.e, align 8, !alias.scope !2121
@@ -1637,7 +1633,7 @@ bb.a:
   %i.j = insertelement <4 x ptr> %i.i, ptr %i.g, i64 1
   %i.k = shufflevector <2 x ptr> %i.h, <2 x ptr> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.l = shufflevector <4 x ptr> %i.j, <4 x ptr> %i.k, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  store <4 x ptr> %i.l, ptr %5, align 8, !alias.scope !2120
+  store <4 x ptr> %i.l, ptr %4, align 8, !alias.scope !2120
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false), !alias.scope !2121
   %i.m = getelementptr inbounds nuw i8, ptr %.012, i64 56
   %i.n = getelementptr inbounds nuw i8, ptr %.0911, i64 56 ; 2 uses
@@ -1646,11 +1642,11 @@ bb.a:
   %i.p = getelementptr inbounds nuw i8, ptr %.012, i64 64
   %i.q = getelementptr inbounds nuw i8, ptr %.0911, i64 64
   %i.r = load ptr, ptr %i.q, align 8, !alias.scope !2121
+  %7 = getelementptr inbounds nuw i8, ptr %.012, i64 72
+  %i.s = getelementptr inbounds nuw i8, ptr %.0911, i64 72
+  %8 = load ptr, ptr %i.s, align 8, !alias.scope !2121
   store ptr %i.r, ptr %i.p, align 8, !alias.scope !2120
-  %i.s = getelementptr inbounds nuw i8, ptr %.012, i64 72
-  %7 = getelementptr inbounds nuw i8, ptr %.0911, i64 72
-  %8 = load ptr, ptr %7, align 8, !alias.scope !2121
-  store ptr %8, ptr %i.s, align 8, !alias.scope !2120
+  store ptr %8, ptr %7, align 8, !alias.scope !2120
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, i8 0, i64 24, i1 false), !alias.scope !2121
   %i.t = getelementptr inbounds nuw i8, ptr %.012, i64 80
   %i.u = getelementptr inbounds nuw i8, ptr %.0911, i64 80 ; 2 uses
@@ -1663,12 +1659,12 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.u, i8 0, i64 24, i1 false), !alias.scope !2121
   %i.z = getelementptr inbounds nuw i8, ptr %.012, i64 104
   %i.aa = getelementptr inbounds nuw i8, ptr %.0911, i64 104 ; 2 uses
-  %9 = load <2 x ptr>, ptr %i.aa, align 8, !alias.scope !2121
-  store <2 x ptr> %9, ptr %i.z, align 8, !alias.scope !2120
-  %10 = getelementptr inbounds nuw i8, ptr %.012, i64 120
-  %11 = getelementptr inbounds nuw i8, ptr %.0911, i64 120
-  %12 = load ptr, ptr %11, align 8, !alias.scope !2121
-  store ptr %12, ptr %10, align 8, !alias.scope !2120
+  %9 = getelementptr inbounds nuw i8, ptr %.012, i64 120
+  %10 = getelementptr inbounds nuw i8, ptr %.0911, i64 120
+  %11 = load ptr, ptr %10, align 8, !alias.scope !2121
+  %12 = load <2 x ptr>, ptr %i.aa, align 8, !alias.scope !2121
+  store <2 x ptr> %12, ptr %i.z, align 8, !alias.scope !2120
+  store ptr %11, ptr %9, align 8, !alias.scope !2120
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.aa, i8 0, i64 24, i1 false), !alias.scope !2121
   %i.ab = getelementptr inbounds nuw i8, ptr %.012, i64 128
   %i.ac = getelementptr inbounds nuw i8, ptr %.0911, i64 128 ; 2 uses
@@ -1681,12 +1677,12 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ac, i8 0, i64 24, i1 false), !alias.scope !2121
   %i.ah = getelementptr inbounds nuw i8, ptr %.012, i64 152
   %i.ai = getelementptr inbounds nuw i8, ptr %.0911, i64 152 ; 2 uses
-  %13 = load <2 x ptr>, ptr %i.ai, align 8, !alias.scope !2121
-  store <2 x ptr> %13, ptr %i.ah, align 8, !alias.scope !2120
-  %14 = getelementptr inbounds nuw i8, ptr %.012, i64 168
-  %15 = getelementptr inbounds nuw i8, ptr %.0911, i64 168
-  %16 = load ptr, ptr %15, align 8, !alias.scope !2121
-  store ptr %16, ptr %14, align 8, !alias.scope !2120
+  %13 = getelementptr inbounds nuw i8, ptr %.012, i64 168
+  %14 = getelementptr inbounds nuw i8, ptr %.0911, i64 168
+  %15 = load ptr, ptr %14, align 8, !alias.scope !2121
+  %16 = load <2 x ptr>, ptr %i.ai, align 8, !alias.scope !2121
+  store <2 x ptr> %16, ptr %i.ah, align 8, !alias.scope !2120
+  store ptr %15, ptr %13, align 8, !alias.scope !2120
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ai, i8 0, i64 24, i1 false), !alias.scope !2121
   %i.aj = getelementptr inbounds nuw i8, ptr %.012, i64 176
   %i.ak = getelementptr inbounds nuw i8, ptr %.0911, i64 176 ; 2 uses
@@ -1702,12 +1698,12 @@ bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ap, ptr noundef nonnull align 8 dereferenceable(28) %i.aq, i64 28, i1 false), !alias.scope !2122
   %i.ar = getelementptr inbounds nuw i8, ptr %.012, i64 232
   %i.as = getelementptr inbounds nuw i8, ptr %.0911, i64 232 ; 3 uses
-  %17 = load <2 x ptr>, ptr %i.as, align 8, !alias.scope !2121
-  store <2 x ptr> %17, ptr %i.ar, align 8, !alias.scope !2120
-  %18 = getelementptr inbounds nuw i8, ptr %.012, i64 248
-  %19 = getelementptr inbounds nuw i8, ptr %.0911, i64 248
-  %20 = load ptr, ptr %19, align 8, !alias.scope !2121
-  store ptr %20, ptr %18, align 8, !alias.scope !2120
+  %17 = getelementptr inbounds nuw i8, ptr %.012, i64 248
+  %18 = getelementptr inbounds nuw i8, ptr %.0911, i64 248
+  %19 = load ptr, ptr %18, align 8, !alias.scope !2121
+  %20 = load <2 x ptr>, ptr %i.as, align 8, !alias.scope !2121
+  store <2 x ptr> %20, ptr %i.ar, align 8, !alias.scope !2120
+  store ptr %19, ptr %17, align 8, !alias.scope !2120
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.as, i8 0, i64 24, i1 false), !alias.scope !2121
   %i.at = getelementptr inbounds nuw i8, ptr %.012, i64 256
   %i.au = getelementptr inbounds nuw i8, ptr %.0911, i64 256

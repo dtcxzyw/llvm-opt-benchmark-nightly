@@ -63,8 +63,8 @@ bb.c:                                             ; preds = %bb.b
           to label %_ZN3upb7DefPoolD2Ev.exit.i unwind label %common.resume
 
 _ZN3upb7DefPoolD2Ev.exit.i:                       ; preds = %bb.c
-  %i.g = load <2 x i64>, ptr %3, align 16, !tbaa !11
-  store <2 x i64> %i.g, ptr @_ZZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEvE8def_pool, align 16, !tbaa !11
+  %i.g = load <2 x i64>, ptr %3, align 16
+  store <2 x i64> %i.g, ptr @_ZZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEvE8def_pool, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #9
   tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEvE8def_pool) #9
   br label %_ZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEv.exit
@@ -77,7 +77,7 @@ common.resume:                                    ; preds = %bb.c
   resume { ptr, i32 } %i.h
 
 _ZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEv.exit: ; preds = %bb.a, %bb.b, %_ZN3upb7DefPoolD2Ev.exit.i
-  %i.i = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEvE8def_pool, i64 8), align 8, !tbaa !12 ; 3 uses
+  %i.i = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEvE8def_pool, i64 8), align 8, !tbaa !11 ; 3 uses
   %i.j = tail call noundef ptr %2(ptr noundef %i.i) ; 2 uses
   %i.k = call i64 @upb_TextEncode(ptr noundef %1, ptr noundef %i.j, ptr noundef %i.i, i32 noundef 0, ptr noundef nonnull %i.c, i64 noundef 10240) ; 9 uses
   %i.l = icmp ult i64 %i.k, 10240
@@ -85,17 +85,17 @@ _ZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEv.exit: ; preds = %bb.a, %bb.b, %_Z
 
 bb.d:                                             ; preds = %_ZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEv.exit
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  store ptr %i.m, ptr %0, align 8, !tbaa !15
+  store ptr %i.m, ptr %0, align 8, !tbaa !14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
-  store i64 %i.k, ptr %i.b, align 8, !tbaa !17
+  store i64 %i.k, ptr %i.b, align 8, !tbaa !16
   %i.n = icmp samesign ugt i64 %i.k, 15
   br i1 %i.n, label %.noexc.i, label %._crit_edge.i.i
 
 .noexc.i:                                         ; preds = %bb.d
   %i.o = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0) ; 2 uses
-  store ptr %i.o, ptr %0, align 8, !tbaa !19
-  %i.p = load i64, ptr %i.b, align 8, !tbaa !17
-  store i64 %i.p, ptr %i.m, align 8, !tbaa !20
+  store ptr %i.o, ptr %0, align 8, !tbaa !18
+  %i.p = load i64, ptr %i.b, align 8, !tbaa !16
+  store i64 %i.p, ptr %i.m, align 8, !tbaa !19
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %.noexc.i, %bb.d
@@ -106,8 +106,8 @@ bb.d:                                             ; preds = %_ZN9grpc_core8chann
   ]
 
 bb.e:                                             ; preds = %._crit_edge.i.i
-  %i.r = load i8, ptr %i.c, align 16, !tbaa !20
-  store i8 %i.r, ptr %i.q, align 1, !tbaa !20
+  %i.r = load i8, ptr %i.c, align 16, !tbaa !19
+  store i8 %i.r, ptr %i.q, align 1, !tbaa !19
   br label %bb.g
 
 bb.f:                                             ; preds = %._crit_edge.i.i
@@ -115,12 +115,12 @@ bb.f:                                             ; preds = %._crit_edge.i.i
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e, %._crit_edge.i.i
-  %i.s = load i64, ptr %i.b, align 8, !tbaa !17   ; 2 uses
+  %i.s = load i64, ptr %i.b, align 8, !tbaa !16   ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %i.s, ptr %i.t, align 8, !tbaa !21
-  %i.u = load ptr, ptr %0, align 8, !tbaa !19
+  store i64 %i.s, ptr %i.t, align 8, !tbaa !20
+  %i.u = load ptr, ptr %0, align 8, !tbaa !18
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 %i.s
-  store i8 0, ptr %i.v, align 1, !tbaa !20
+  store i8 0, ptr %i.v, align 1, !tbaa !19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
   br label %bb.h
 
@@ -128,20 +128,20 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %._cri
   %i.w = call noalias noundef nonnull ptr @_Znam(i64 noundef %i.k) #10 ; 3 uses
   %i.x = call i64 @upb_TextEncode(ptr noundef %1, ptr noundef %i.j, ptr noundef %i.i, i32 noundef 0, ptr noundef nonnull %i.w, i64 noundef %i.k) ; 0 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  store ptr %i.y, ptr %0, align 8, !tbaa !15
+  store ptr %i.y, ptr %0, align 8, !tbaa !14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
-  store i64 %i.k, ptr %i.a, align 8, !tbaa !17
+  store i64 %i.k, ptr %i.a, align 8, !tbaa !16
   %i.z = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
-  store ptr %i.z, ptr %0, align 8, !tbaa !19
-  %i.aa = load i64, ptr %i.a, align 8, !tbaa !17
-  store i64 %i.aa, ptr %i.y, align 8, !tbaa !20
+  store ptr %i.z, ptr %0, align 8, !tbaa !18
+  %i.aa = load i64, ptr %i.a, align 8, !tbaa !16
+  store i64 %i.aa, ptr %i.y, align 8, !tbaa !19
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.z, ptr nonnull align 1 %i.w, i64 %i.k, i1 false)
-  %i.ab = load i64, ptr %i.a, align 8, !tbaa !17  ; 2 uses
+  %i.ab = load i64, ptr %i.a, align 8, !tbaa !16  ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %i.ab, ptr %i.ac, align 8, !tbaa !21
-  %i.ad = load ptr, ptr %0, align 8, !tbaa !19
+  store i64 %i.ab, ptr %i.ac, align 8, !tbaa !20
+  %i.ad = load ptr, ptr %0, align 8, !tbaa !18
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 %i.ab
-  store i8 0, ptr %i.ae, align 1, !tbaa !20
+  store i8 0, ptr %i.ae, align 1, !tbaa !19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   call void @_ZdaPv(ptr noundef nonnull %i.w) #11
   br label %bb.h
@@ -174,9 +174,9 @@ declare i32 @__cxa_guard_acquire(ptr) local_unnamed_addr #5
 define internal fastcc void @"_ZZN9grpc_core8channelz12_GLOBAL__N_17DefPoolEvENK3$_0clEv"(ptr dead_on_unwind noalias nofree nonnull writable writeonly align 8 captures(none) initializes((0, 16)) %0) unnamed_addr #6 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = tail call ptr @upb_DefPool_New()         ; 25 uses
-  store ptr @upb_DefPool_Free, ptr %0, align 8, !tbaa !24
+  store ptr @upb_DefPool_Free, ptr %0, align 8, !tbaa !23
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %i.a, ptr %i.b, align 8, !tbaa !26
+  store ptr %i.a, ptr %i.b, align 8, !tbaa !25
   %i.c = invoke zeroext i1 @_upb_DefPool_LoadDefInit(ptr noundef %i.a, ptr noundef nonnull @src_proto_grpc_channelz_v2_channelz_proto_upbdefinit)
           to label %.noexc unwind label %bb.b     ; 0 uses
 
@@ -272,7 +272,7 @@ bb.b:                                             ; preds = %.noexc21, %grpc_cha
 
 bb.c:                                             ; preds = %bb.b
   invoke void @upb_DefPool_Free(ptr noundef nonnull %i.a)
-          to label %_ZN3upb7DefPoolD2Ev.exit unwind label %bb.d, !inline_history !22
+          to label %_ZN3upb7DefPoolD2Ev.exit unwind label %bb.d, !inline_history !21
 
 bb.d:                                             ; preds = %bb.c
   %i.z = landingpad { ptr, i32 }
@@ -349,20 +349,19 @@ attributes #12 = { noreturn nounwind }
 !8 = !{!"any pointer", !4, i64 0}
 !9 = !{!"p1 _ZTS11upb_DefPool", !8, i64 0}
 !10 = !{!"branch_weights", i32 1, i32 1048575}
-!11 = !{!8, !8, i64 0}
-!12 = !{!9, !9, i64 0}
-!13 = !{!"p1 omnipotent char", !8, i64 0}
-!14 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderE", !13, i64 0}
-!15 = !{!14, !13, i64 0}
-!16 = !{!"long", !4, i64 0}
-!17 = !{!16, !16, i64 0}
-!18 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !14, i64 0, !16, i64 8, !4, i64 16}
-!19 = !{!18, !13, i64 0}
-!20 = !{!4, !4, i64 0}
-!21 = !{!18, !16, i64 8}
-!22 = distinct !{null, null}
-!23 = !{!"_ZTSSt10_Head_baseILm1EPFvP11upb_DefPoolELb0EE", !8, i64 0}
-!24 = !{!23, !8, i64 0}
-!25 = !{!"_ZTSSt10_Head_baseILm0EP11upb_DefPoolLb0EE", !9, i64 0}
-!26 = !{!25, !9, i64 0}
+!11 = !{!9, !9, i64 0}
+!12 = !{!"p1 omnipotent char", !8, i64 0}
+!13 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderE", !12, i64 0}
+!14 = !{!13, !12, i64 0}
+!15 = !{!"long", !4, i64 0}
+!16 = !{!15, !15, i64 0}
+!17 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !13, i64 0, !15, i64 8, !4, i64 16}
+!18 = !{!17, !12, i64 0}
+!19 = !{!4, !4, i64 0}
+!20 = !{!17, !15, i64 8}
+!21 = distinct !{null, null}
+!22 = !{!"_ZTSSt10_Head_baseILm1EPFvP11upb_DefPoolELb0EE", !8, i64 0}
+!23 = !{!22, !8, i64 0}
+!24 = !{!"_ZTSSt10_Head_baseILm0EP11upb_DefPoolLb0EE", !9, i64 0}
+!25 = !{!24, !9, i64 0}
 end_hunk_0

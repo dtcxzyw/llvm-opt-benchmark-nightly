@@ -204,7 +204,7 @@ bb.a:
   %i.h = alloca i32, align 4                      ; 6 uses
   %4 = alloca %"class.cmsys::Glob", align 8       ; 10 uses
   %5 = alloca %class.cmArgumentParser.1076, align 8 ; 10 uses
-  %6 = alloca %"class.std::vector", align 8       ; 15 uses
+  %6 = alloca %"class.std::vector", align 8       ; 14 uses
   %7 = alloca %struct.Arguments.1077, align 8     ; 20 uses
   %8 = alloca %class.cmRange, align 16            ; 5 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
@@ -565,13 +565,13 @@ bb.af:                                            ; preds = %.thread, %bb.ad, %b
 bb.ag:                                            ; preds = %bb.ae
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #27
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false), !tbaa !38
+  %15 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
   br i1 %1, label %bb.ah, label %bb.bb
 
 bb.ah:                                            ; preds = %bb.ag
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #27
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %12, i8 0, i64 24, i1 false), !tbaa !38
   %i.ct = load ptr, ptr %6, align 8, !tbaa !38    ; 2 uses
-  %15 = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.cu = load ptr, ptr %15, align 8, !tbaa !38   ; 2 uses
   %.not193205 = icmp eq ptr %i.ct, %i.cu
   br i1 %.not193205, label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit, label %.lr.ph
@@ -880,9 +880,8 @@ bb.bb:                                            ; preds = %bb.ag
   %i.gd = getelementptr inbounds nuw i8, ptr %11, i64 8
   %i.ge = load ptr, ptr %6, align 8, !tbaa !42    ; 2 uses
   store ptr %i.ge, ptr %11, align 8, !tbaa !42
-  %16 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
-  %i.gf = load <2 x ptr>, ptr %16, align 8, !tbaa !38
-  %i.gg = load ptr, ptr %16, align 8, !tbaa !43
+  %i.gf = load <2 x ptr>, ptr %15, align 8, !tbaa !38
+  %i.gg = load ptr, ptr %15, align 8, !tbaa !43
   store <2 x ptr> %i.gf, ptr %i.gd, align 8, !tbaa !38
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %6, i8 0, i64 24, i1 false), !tbaa !38
   br label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEaSEOS7_.exit

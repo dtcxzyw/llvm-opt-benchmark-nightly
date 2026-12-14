@@ -204,8 +204,8 @@ bb.bt:                                            ; preds = %bb.br
 _ZN5boost4asio6detail12bind_handlerINS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS4_22basic_resolver_resultsIS5_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamIS9_E10connect_opENS1_13composed_workIFvvEEENSF_INSH_19sentinel_resolve_opIS9_EENSL_IFvS9_EEENSF_INSH_6run_opIS9_EESR_NS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSG_16basic_connectionIS9_EEEEvRS6_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS13_EEEEJS17_EEEJS17_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1E_EES9_EEJFvS13_NS4_14basic_endpointIS5_EEEEEEJS1L_EEEEES13_EENS1_7binder1INSt5decayIS10_E4typeET0_EEOS10_RKS1T_.exit.i: ; preds = %bb.bt, %bb.bs, %_ZNK5boost6system10error_codecvbEv.exit.i.thread
   %i.hs = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.ht = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.hu = load <2 x i64>, ptr %i.ht, align 8, !tbaa !128, !noalias !3051
-  store <2 x i64> %i.hu, ptr %i.hs, align 8, !tbaa !128, !alias.scope !3051
+  %i.hu = load <2 x i64>, ptr %i.ht, align 8, !noalias !3051
+  store <2 x i64> %i.hu, ptr %i.hs, align 8, !alias.scope !3051
   %i.hv = getelementptr inbounds nuw i8, ptr %6, i64 48
   %i.hw = load i32, ptr %i.ay, align 8, !tbaa !966, !noalias !3051
   store i32 %i.hw, ptr %i.hv, align 8, !tbaa !966, !alias.scope !3051
@@ -608,8 +608,8 @@ bb.ec:                                            ; preds = %bb.ea
 bb.ed:                                            ; preds = %bb.ec, %bb.eb, %bb.dz
   %i.sv = getelementptr inbounds nuw i8, ptr %11, i64 32
   %i.sw = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.sx = load <2 x i64>, ptr %i.sw, align 8, !tbaa !128, !noalias !3063
-  store <2 x i64> %i.sx, ptr %i.sv, align 8, !tbaa !128, !alias.scope !3063
+  %i.sx = load <2 x i64>, ptr %i.sw, align 8, !noalias !3063
+  store <2 x i64> %i.sx, ptr %i.sv, align 8, !alias.scope !3063
   %i.sy = getelementptr inbounds nuw i8, ptr %11, i64 48
   %i.sz = load i32, ptr %i.ay, align 8, !tbaa !966, !noalias !3063
   store i32 %i.sz, ptr %i.sy, align 8, !tbaa !966, !alias.scope !3063
@@ -1012,8 +1012,8 @@ bb.d:                                             ; preds = %bb.b
 bb.e:                                             ; preds = %bb.d, %bb.c, %bb.a
   %i.u = getelementptr inbounds nuw i8, ptr %9, i64 32 ; 3 uses
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 112
-  %i.w = load <2 x i64>, ptr %i.v, align 8, !tbaa !128
-  store <2 x i64> %i.w, ptr %i.u, align 8, !tbaa !128
+  %i.w = load <2 x i64>, ptr %i.v, align 8
+  store <2 x i64> %i.w, ptr %i.u, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %9, i64 48 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 128
   %i.z = load i32, ptr %i.y, align 8, !tbaa !966
@@ -1125,8 +1125,8 @@ bb.m:                                             ; preds = %bb.k
 
 _ZN5boost4asio6detail7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS4_22basic_resolver_resultsIS5_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamIS9_E10connect_opENS1_13composed_workIFvvEEENSF_INSH_19sentinel_resolve_opIS9_EENSL_IFvS9_EEENSF_INSH_6run_opIS9_EESR_NS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSG_16basic_connectionIS9_EEEEvRS6_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS13_EEEEJS17_EEEJS17_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1E_EES9_EEJFvS13_NS4_14basic_endpointIS5_EEEEEEJS1L_EEEEES13_EC2EOS1P_.exit.i.i.i: ; preds = %bb.m, %bb.l, %bb.j
   %i.bi = getelementptr inbounds nuw i8, ptr %4, i64 32
-  %i.bj = load <2 x i64>, ptr %i.u, align 8, !tbaa !128
-  store <2 x i64> %i.bj, ptr %i.bi, align 8, !tbaa !128
+  %i.bj = load <2 x i64>, ptr %i.u, align 8
+  store <2 x i64> %i.bj, ptr %i.bi, align 8
   %i.bk = getelementptr inbounds nuw i8, ptr %4, i64 48
   %i.bl = load i32, ptr %i.x, align 8, !tbaa !966
   store i32 %i.bl, ptr %i.bk, align 8, !tbaa !966
@@ -1529,10 +1529,10 @@ _ZN5boost4asio6detail7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_contex
 ; Function Attrs: mustprogress uwtable
 define internal fastcc void @_ZN5boost4asio6detail15work_dispatcherINS1_19empty_work_functionENS1_7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS6_22basic_resolver_resultsIS7_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamISB_E10connect_opENS1_13composed_workIFvvEEENSH_INSJ_19sentinel_resolve_opISB_EENSN_IFvSB_EEENSH_INSJ_6run_opISB_EEST_NS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSI_16basic_connectionISB_EEEEvRS8_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS15_EEEEJS19_EEEJS19_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1G_EESB_EEJFvS15_NS6_14basic_endpointIS7_EEEEEEJS1N_EEEEES15_EENS9_ISA_Lm4EEEvEclEv(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(96) %0) unnamed_addr #11 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.boost::asio::detail::binder0.387", align 8 ; 14 uses
+  %1 = alloca %"class.boost::asio::detail::binder0.387", align 8 ; 13 uses
   %2 = alloca %"struct.boost::asio::detail::executor_op<boost::asio::detail::binder0<boost::asio::detail::binder1<boost::asio::detail::range_connect_op<boost::asio::ip::tcp, boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>, boost::asio::ip::basic_resolver_results<boost::asio::ip::tcp>, boost::asio::detail::default_connect_condition, boost::asio::detail::timed_cancel_op_handler<boost::asio::detail::timed_cancel_op<boost::asio::detail::composed_op<boost::redis::detail::redis_stream<boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>>::connect_op, boost::asio::detail::composed_work<void ()>, boost::asio::detail::composed_op<boost::redis::detail::sentinel_resolve_op<boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>>, boost::asio::detail::composed_work<void (boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>)>, boost::asio::detail::composed_op<boost::redis::detail::run_op<boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>>, boost::asio::detail::composed_work<void (boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>)>, boost::asio::cancellation_slot_binder<(lambda at /opt-bench/work/boost/boost/libs/redis/test/test_conn_logging.cpp:37:24), boost::asio::cancellation_slot>, void (boost::system::error_code)>, void (boost::system::error_code)>, void (boost::system::error_code)>, boost::asio::basic_waitable_timer<std::chrono::_V2::steady_clock, boost::asio::wait_traits<std::chrono::_V2::steady_clock>, boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>> &, void (boost::system::error_code, boost::asio::ip::basic_endpoint<boost::asio::ip::tcp>)>, void (boost::system::error_code, boost::asio::ip::basic_endpoint<boost::asio::ip::tcp>)>>, boost::system::error_code>>, std::allocator<void>>::ptr", align 8 ; 11 uses
   %3 = alloca %"class.boost::asio::io_context::basic_executor_type.62", align 8 ; 11 uses
-  %4 = alloca %"class.boost::asio::detail::binder0.387", align 8 ; 13 uses
+  %4 = alloca %"class.boost::asio::detail::binder0.387", align 8 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #40
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 88
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3154)
@@ -1591,12 +1591,8 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %bb.e, %bb.d, %_ZNK14asio_prefer_fn4implclIRN5boost4asio10io_context19basic_executor_typeISaIvELm4EEENS3_9execution11allocator_tIS6_EEEENSt9enable_ifIXeqsr11call_traitsIS0_T_FvT0_EEE8overloadLNS_13overload_typeE1EENS_11call_traitsIS0_SD_SF_vvvvvvvE11result_typeEE4typeEOSD_OSE_.exit
   %i.x = getelementptr inbounds nuw i8, ptr %4, i64 32
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %5 = load i64, ptr %i.y, align 8, !tbaa !932, !noalias !3159 ; 3 uses
-  store i64 %5, ptr %i.x, align 8, !tbaa !932, !alias.scope !3159
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 40
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %8 = load i64, ptr %7, align 8, !tbaa !965, !noalias !3159 ; 3 uses
-  store i64 %8, ptr %6, align 8, !tbaa !965, !alias.scope !3159
+  %5 = load <2 x i64>, ptr %i.y, align 8, !noalias !3159 ; 3 uses
+  store <2 x i64> %5, ptr %i.x, align 8, !alias.scope !3159
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 48
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ab = load i32, ptr %i.aa, align 8, !tbaa !966, !noalias !3159 ; 3 uses
@@ -1680,10 +1676,8 @@ bb.l:                                             ; preds = %bb.j
   br label %_ZN5boost4asio6detail7binder0INS1_7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS5_22basic_resolver_resultsIS6_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamISA_E10connect_opENS1_13composed_workIFvvEEENSG_INSI_19sentinel_resolve_opISA_EENSM_IFvSA_EEENSG_INSI_6run_opISA_EESS_NS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSH_16basic_connectionISA_EEEEvRS7_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS14_EEEEJS18_EEEJS18_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1F_EESA_EEJFvS14_NS5_14basic_endpointIS6_EEEEEEJS1M_EEEEES14_EEEC2EOS1R_.exit
 
 _ZN5boost4asio6detail7binder0INS1_7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS5_22basic_resolver_resultsIS6_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamISA_E10connect_opENS1_13composed_workIFvvEEENSG_INSI_19sentinel_resolve_opISA_EENSM_IFvSA_EEENSG_INSI_6run_opISA_EESS_NS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSH_16basic_connectionISA_EEEEvRS7_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS14_EEEEJS18_EEEJS18_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1F_EESA_EEJFvS14_NS5_14basic_endpointIS6_EEEEEEJS1M_EEEEES14_EEEC2EOS1R_.exit: ; preds = %bb.i, %bb.k, %bb.l
-  %9 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 %5, ptr %9, align 8, !tbaa !932
-  %i.bd = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i64 %8, ptr %i.bd, align 8, !tbaa !965
+  %i.bd = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store <2 x i64> %5, ptr %i.bd, align 8
   %i.be = getelementptr inbounds nuw i8, ptr %1, i64 48
   store i32 %i.ab, ptr %i.be, align 8, !tbaa !966
   %i.bf = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
@@ -1814,7 +1808,7 @@ _ZN5boost4asio6detail19recycling_allocatorINS1_11executor_opINS1_7binder0INS1_7b
   %i.ck = phi ptr [ %i.ch, %bb.aa ], [ %i.ch, %.noexc.thread ], [ %i.ap, %.noexc.thread.thread ] ; 2 uses
   %i.cl = phi ptr [ %i.cj, %bb.aa ], [ null, %.noexc.thread ], [ null, %.noexc.thread.thread ]
   %i.cm = invoke noundef ptr @_ZN5boost4asio6detail16thread_info_base8allocateINS2_11default_tagEEEPvT_PS2_mm(ptr noundef %i.cl, i64 noundef 120, i64 noundef 8)
-          to label %.noexc4 unwind label %bb.aq   ; 15 uses
+          to label %.noexc4 unwind label %bb.aq   ; 14 uses
 
 .noexc4:                                          ; preds = %_ZN5boost4asio6detail19recycling_allocatorINS1_11executor_opINS1_7binder0INS1_7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS7_22basic_resolver_resultsIS8_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamISC_E10connect_opENS1_13composed_workIFvvEEENSI_INSK_19sentinel_resolve_opISC_EENSO_IFvSC_EEENSI_INSK_6run_opISC_EESU_NS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSJ_16basic_connectionISC_EEEEvRS9_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS16_EEEEJS1A_EEEJS1A_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1H_EESC_EEJFvS16_NS7_14basic_endpointIS8_EEEEEEJS1O_EEEEES16_EEEESB_NS1_19scheduler_operationEEENS1_16thread_info_base11default_tagEE8allocateEm.exit.i
   store ptr %i.cm, ptr %i.ck, align 8, !tbaa !999
@@ -1852,9 +1846,7 @@ bb.ad:                                            ; preds = %bb.ab
 
 bb.ae:                                            ; preds = %bb.ad, %bb.ac, %.noexc4
   %i.cz = getelementptr inbounds nuw i8, ptr %i.cm, i64 56
-  store i64 %5, ptr %i.cz, align 8, !tbaa !932
-  %10 = getelementptr inbounds nuw i8, ptr %i.cm, i64 64
-  store i64 %8, ptr %10, align 8, !tbaa !965
+  store <2 x i64> %5, ptr %i.cz, align 8, !tbaa !128
   %i.da = getelementptr inbounds nuw i8, ptr %i.cm, i64 72
   store i32 %i.ab, ptr %i.da, align 8, !tbaa !966
   %i.db = getelementptr inbounds nuw i8, ptr %i.cm, i64 80
@@ -2257,8 +2249,8 @@ bb.h:                                             ; preds = %_ZN5boost4asio6deta
   %i.dg = getelementptr inbounds nuw i8, ptr %4, i64 104
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dg, ptr noundef nonnull align 8 dereferenceable(24) %i.ag, i64 24, i1 false), !tbaa.struct !297
   %i.dh = getelementptr inbounds nuw i8, ptr %4, i64 128
-  %i.di = load <2 x i64>, ptr %i.ai, align 8, !tbaa !131
-  store <2 x i64> %i.di, ptr %i.dh, align 8, !tbaa !131
+  %i.di = load <2 x i64>, ptr %i.ai, align 8
+  store <2 x i64> %i.di, ptr %i.dh, align 8
   %i.dj = getelementptr inbounds nuw i8, ptr %4, i64 144
   %i.dk = load ptr, ptr %i.al, align 8, !tbaa !1080, !nonnull !226, !align !227
   store ptr %i.dk, ptr %i.dj, align 8, !tbaa !694
@@ -2661,8 +2653,8 @@ bb.h:                                             ; preds = %_ZN5boost4asio6deta
   %i.cv = getelementptr inbounds nuw i8, ptr %4, i64 104
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.cv, ptr noundef nonnull align 8 dereferenceable(24) %i.ag, i64 24, i1 false), !tbaa.struct !297
   %i.cw = getelementptr inbounds nuw i8, ptr %4, i64 128
-  %i.cx = load <2 x i64>, ptr %i.ai, align 8, !tbaa !131
-  store <2 x i64> %i.cx, ptr %i.cw, align 8, !tbaa !131
+  %i.cx = load <2 x i64>, ptr %i.ai, align 8
+  store <2 x i64> %i.cx, ptr %i.cw, align 8
   %i.cy = getelementptr inbounds nuw i8, ptr %4, i64 144
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %i.cy, ptr noundef nonnull align 8 dereferenceable(144) %i.al, i64 16, i1 false)
   %i.cz = getelementptr inbounds nuw i8, ptr %4, i64 160
@@ -3065,8 +3057,8 @@ bb.bt:                                            ; preds = %bb.br
 _ZN5boost4asio6detail12bind_handlerINS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS4_22basic_resolver_resultsIS5_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamIS9_E10connect_opENS1_13composed_workIFvvEEENSF_INSH_6run_opIS9_EENSL_IFvS9_EEENS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSG_16basic_connectionIS9_EEEEvRS6_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS11_EEEEJS15_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1B_EES9_EEJFvS11_NS4_14basic_endpointIS5_EEEEEEJS1I_EEEEES11_EENS1_7binder1INSt5decayISY_E4typeET0_EEOSY_RKS1Q_.exit.i: ; preds = %bb.bt, %bb.bs, %_ZNK5boost6system10error_codecvbEv.exit.i.thread
   %i.hs = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.ht = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.hu = load <2 x i64>, ptr %i.ht, align 8, !tbaa !128, !noalias !4254
-  store <2 x i64> %i.hu, ptr %i.hs, align 8, !tbaa !128, !alias.scope !4254
+  %i.hu = load <2 x i64>, ptr %i.ht, align 8, !noalias !4254
+  store <2 x i64> %i.hu, ptr %i.hs, align 8, !alias.scope !4254
   %i.hv = getelementptr inbounds nuw i8, ptr %6, i64 48
   %i.hw = load i32, ptr %i.ay, align 8, !tbaa !1325, !noalias !4254
   store i32 %i.hw, ptr %i.hv, align 8, !tbaa !1325, !alias.scope !4254
@@ -3469,8 +3461,8 @@ bb.dz:                                            ; preds = %bb.dx
 bb.ea:                                            ; preds = %bb.dz, %bb.dy, %bb.dw
   %i.sg = getelementptr inbounds nuw i8, ptr %11, i64 32
   %i.sh = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.si = load <2 x i64>, ptr %i.sh, align 8, !tbaa !128, !noalias !4264
-  store <2 x i64> %i.si, ptr %i.sg, align 8, !tbaa !128, !alias.scope !4264
+  %i.si = load <2 x i64>, ptr %i.sh, align 8, !noalias !4264
+  store <2 x i64> %i.si, ptr %i.sg, align 8, !alias.scope !4264
   %i.sj = getelementptr inbounds nuw i8, ptr %11, i64 48
   %i.sk = load i32, ptr %i.ay, align 8, !tbaa !1325, !noalias !4264
   store i32 %i.sk, ptr %i.sj, align 8, !tbaa !1325, !alias.scope !4264
@@ -3873,8 +3865,8 @@ bb.d:                                             ; preds = %bb.b
 bb.e:                                             ; preds = %bb.d, %bb.c, %bb.a
   %i.u = getelementptr inbounds nuw i8, ptr %9, i64 32 ; 3 uses
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 112
-  %i.w = load <2 x i64>, ptr %i.v, align 8, !tbaa !128
-  store <2 x i64> %i.w, ptr %i.u, align 8, !tbaa !128
+  %i.w = load <2 x i64>, ptr %i.v, align 8
+  store <2 x i64> %i.w, ptr %i.u, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %9, i64 48 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 128
   %i.z = load i32, ptr %i.y, align 8, !tbaa !1325
@@ -3986,8 +3978,8 @@ bb.m:                                             ; preds = %bb.k
 
 _ZN5boost4asio6detail7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS4_22basic_resolver_resultsIS5_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamIS9_E10connect_opENS1_13composed_workIFvvEEENSF_INSH_6run_opIS9_EENSL_IFvS9_EEENS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSG_16basic_connectionIS9_EEEEvRS6_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS11_EEEEJS15_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1B_EES9_EEJFvS11_NS4_14basic_endpointIS5_EEEEEEJS1I_EEEEES11_EC2EOS1M_.exit.i.i.i: ; preds = %bb.m, %bb.l, %bb.j
   %i.bi = getelementptr inbounds nuw i8, ptr %4, i64 32
-  %i.bj = load <2 x i64>, ptr %i.u, align 8, !tbaa !128
-  store <2 x i64> %i.bj, ptr %i.bi, align 8, !tbaa !128
+  %i.bj = load <2 x i64>, ptr %i.u, align 8
+  store <2 x i64> %i.bj, ptr %i.bi, align 8
   %i.bk = getelementptr inbounds nuw i8, ptr %4, i64 48
   %i.bl = load i32, ptr %i.x, align 8, !tbaa !1325
   store i32 %i.bl, ptr %i.bk, align 8, !tbaa !1325
@@ -4390,10 +4382,10 @@ _ZN5boost4asio6detail7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_contex
 ; Function Attrs: mustprogress uwtable
 define internal fastcc void @_ZN5boost4asio6detail15work_dispatcherINS1_19empty_work_functionENS1_7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS6_22basic_resolver_resultsIS7_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamISB_E10connect_opENS1_13composed_workIFvvEEENSH_INSJ_6run_opISB_EENSN_IFvSB_EEENS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSI_16basic_connectionISB_EEEEvRS8_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS13_EEEEJS17_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1D_EESB_EEJFvS13_NS6_14basic_endpointIS7_EEEEEEJS1K_EEEEES13_EENS9_ISA_Lm4EEEvEclEv(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(96) %0) unnamed_addr #11 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.boost::asio::detail::binder0.655", align 8 ; 14 uses
+  %1 = alloca %"class.boost::asio::detail::binder0.655", align 8 ; 13 uses
   %2 = alloca %"struct.boost::asio::detail::executor_op<boost::asio::detail::binder0<boost::asio::detail::binder1<boost::asio::detail::range_connect_op<boost::asio::ip::tcp, boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>, boost::asio::ip::basic_resolver_results<boost::asio::ip::tcp>, boost::asio::detail::default_connect_condition, boost::asio::detail::timed_cancel_op_handler<boost::asio::detail::timed_cancel_op<boost::asio::detail::composed_op<boost::redis::detail::redis_stream<boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>>::connect_op, boost::asio::detail::composed_work<void ()>, boost::asio::detail::composed_op<boost::redis::detail::run_op<boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>>, boost::asio::detail::composed_work<void (boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>)>, boost::asio::cancellation_slot_binder<(lambda at /opt-bench/work/boost/boost/libs/redis/test/test_conn_logging.cpp:37:24), boost::asio::cancellation_slot>, void (boost::system::error_code)>, void (boost::system::error_code)>, boost::asio::basic_waitable_timer<std::chrono::_V2::steady_clock, boost::asio::wait_traits<std::chrono::_V2::steady_clock>, boost::asio::io_context::basic_executor_type<std::allocator<void>, 0>> &, void (boost::system::error_code, boost::asio::ip::basic_endpoint<boost::asio::ip::tcp>)>, void (boost::system::error_code, boost::asio::ip::basic_endpoint<boost::asio::ip::tcp>)>>, boost::system::error_code>>, std::allocator<void>>::ptr", align 8 ; 11 uses
   %3 = alloca %"class.boost::asio::io_context::basic_executor_type.62", align 8 ; 11 uses
-  %4 = alloca %"class.boost::asio::detail::binder0.655", align 8 ; 13 uses
+  %4 = alloca %"class.boost::asio::detail::binder0.655", align 8 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #40
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 88
   tail call void @llvm.experimental.noalias.scope.decl(metadata !4337)
@@ -4452,12 +4444,8 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %bb.e, %bb.d, %_ZNK14asio_prefer_fn4implclIRN5boost4asio10io_context19basic_executor_typeISaIvELm4EEENS3_9execution11allocator_tIS6_EEEENSt9enable_ifIXeqsr11call_traitsIS0_T_FvT0_EEE8overloadLNS_13overload_typeE1EENS_11call_traitsIS0_SD_SF_vvvvvvvE11result_typeEE4typeEOSD_OSE_.exit
   %i.x = getelementptr inbounds nuw i8, ptr %4, i64 32
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %5 = load i64, ptr %i.y, align 8, !tbaa !932, !noalias !4342 ; 3 uses
-  store i64 %5, ptr %i.x, align 8, !tbaa !932, !alias.scope !4342
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 40
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %8 = load i64, ptr %7, align 8, !tbaa !1324, !noalias !4342 ; 3 uses
-  store i64 %8, ptr %6, align 8, !tbaa !1324, !alias.scope !4342
+  %5 = load <2 x i64>, ptr %i.y, align 8, !noalias !4342 ; 3 uses
+  store <2 x i64> %5, ptr %i.x, align 8, !alias.scope !4342
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 48
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ab = load i32, ptr %i.aa, align 8, !tbaa !1325, !noalias !4342 ; 3 uses
@@ -4541,10 +4529,8 @@ bb.l:                                             ; preds = %bb.j
   br label %_ZN5boost4asio6detail7binder0INS1_7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS5_22basic_resolver_resultsIS6_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamISA_E10connect_opENS1_13composed_workIFvvEEENSG_INSI_6run_opISA_EENSM_IFvSA_EEENS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSH_16basic_connectionISA_EEEEvRS7_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS12_EEEEJS16_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1C_EESA_EEJFvS12_NS5_14basic_endpointIS6_EEEEEEJS1J_EEEEES12_EEEC2EOS1O_.exit
 
 _ZN5boost4asio6detail7binder0INS1_7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS5_22basic_resolver_resultsIS6_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamISA_E10connect_opENS1_13composed_workIFvvEEENSG_INSI_6run_opISA_EENSM_IFvSA_EEENS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSH_16basic_connectionISA_EEEEvRS7_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS12_EEEEJS16_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1C_EESA_EEJFvS12_NS5_14basic_endpointIS6_EEEEEEJS1J_EEEEES12_EEEC2EOS1O_.exit: ; preds = %bb.i, %bb.k, %bb.l
-  %9 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 %5, ptr %9, align 8, !tbaa !932
-  %i.bd = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i64 %8, ptr %i.bd, align 8, !tbaa !1324
+  %i.bd = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store <2 x i64> %5, ptr %i.bd, align 8
   %i.be = getelementptr inbounds nuw i8, ptr %1, i64 48
   store i32 %i.ab, ptr %i.be, align 8, !tbaa !1325
   %i.bf = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
@@ -4675,7 +4661,7 @@ _ZN5boost4asio6detail19recycling_allocatorINS1_11executor_opINS1_7binder0INS1_7b
   %i.ck = phi ptr [ %i.ch, %bb.aa ], [ %i.ch, %.noexc.thread ], [ %i.ap, %.noexc.thread.thread ] ; 2 uses
   %i.cl = phi ptr [ %i.cj, %bb.aa ], [ null, %.noexc.thread ], [ null, %.noexc.thread.thread ]
   %i.cm = invoke noundef ptr @_ZN5boost4asio6detail16thread_info_base8allocateINS2_11default_tagEEEPvT_PS2_mm(ptr noundef %i.cl, i64 noundef 120, i64 noundef 8)
-          to label %.noexc4 unwind label %bb.aq   ; 15 uses
+          to label %.noexc4 unwind label %bb.aq   ; 14 uses
 
 .noexc4:                                          ; preds = %_ZN5boost4asio6detail19recycling_allocatorINS1_11executor_opINS1_7binder0INS1_7binder1INS1_16range_connect_opINS0_2ip3tcpENS0_10io_context19basic_executor_typeISaIvELm0EEENS7_22basic_resolver_resultsIS8_EENS1_25default_connect_conditionENS1_23timed_cancel_op_handlerINS1_15timed_cancel_opINS1_11composed_opINS_5redis6detail12redis_streamISC_E10connect_opENS1_13composed_workIFvvEEENSI_INSK_6run_opISC_EENSO_IFvSC_EEENS0_24cancellation_slot_binderIZN12_GLOBAL__N_123run_with_invalid_configINSJ_16basic_connectionISC_EEEEvRS9_RT_EUlNS_6system10error_codeEE_NS0_17cancellation_slotEEEJFvS14_EEEEJS18_EEERNS0_20basic_waitable_timerINSt6chrono3_V212steady_clockENS0_11wait_traitsIS1E_EESC_EEJFvS14_NS7_14basic_endpointIS8_EEEEEEJS1L_EEEEES14_EEEESB_NS1_19scheduler_operationEEENS1_16thread_info_base11default_tagEE8allocateEm.exit.i
   store ptr %i.cm, ptr %i.ck, align 8, !tbaa !1352
@@ -4713,9 +4699,7 @@ bb.ad:                                            ; preds = %bb.ab
 
 bb.ae:                                            ; preds = %bb.ad, %bb.ac, %.noexc4
   %i.cz = getelementptr inbounds nuw i8, ptr %i.cm, i64 56
-  store i64 %5, ptr %i.cz, align 8, !tbaa !932
-  %10 = getelementptr inbounds nuw i8, ptr %i.cm, i64 64
-  store i64 %8, ptr %10, align 8, !tbaa !1324
+  store <2 x i64> %5, ptr %i.cz, align 8, !tbaa !128
   %i.da = getelementptr inbounds nuw i8, ptr %i.cm, i64 72
   store i32 %i.ab, ptr %i.da, align 8, !tbaa !1325
   %i.db = getelementptr inbounds nuw i8, ptr %i.cm, i64 80

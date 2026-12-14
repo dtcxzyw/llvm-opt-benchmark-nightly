@@ -202,8 +202,8 @@ begin_hunk_0_@_ZN2v88internal27ArrayPrototypePushAssembler30GenerateArrayPrototy
   %i.aj = getelementptr inbounds nuw i8, ptr %83, i64 8
   store i64 0, ptr %i.aj, align 8
   %i.ak = call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #17 ; 4 uses
-  store ptr %0, ptr %i.ak, align 8
   %90 = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
+  store ptr %0, ptr %i.ak, align 8
   store ptr %i.g, ptr %90, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 16
   store ptr %i.ag, ptr %i.al, align 8
@@ -606,14 +606,10 @@ bb.c:                                             ; preds = %bb.a
   br label %"_ZNSt14_Function_base13_Base_managerIZN2v88internal27ArrayPrototypePushAssembler30GenerateArrayPrototypePushImplEvE3$_0E10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation.exit"
 
 bb.d:                                             ; preds = %bb.a
-  %.val5 = load ptr, ptr %1, align 8              ; 3 uses
-  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #17 ; 4 uses
-  %3 = load ptr, ptr %.val5, align 8
-  store ptr %3, ptr %i.a, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %5 = getelementptr inbounds nuw i8, ptr %.val5, i64 8
-  %6 = load ptr, ptr %5, align 8
-  store ptr %6, ptr %4, align 8
+  %.val5 = load ptr, ptr %1, align 8              ; 2 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #17 ; 3 uses
+  %3 = load <2 x ptr>, ptr %.val5, align 8
+  store <2 x ptr> %3, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = getelementptr inbounds nuw i8, ptr %.val5, i64 16
   %i.d = load ptr, ptr %i.c, align 8

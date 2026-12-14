@@ -204,7 +204,7 @@ define dso_local void @_ZNK4absl12lts_2026052614flags_internal8FlagImpl8TryParse
 bb.a:
   %5 = alloca [7 x %"class.std::basic_string_view"], align 8 ; 17 uses
   %6 = alloca %"class.std::basic_string_view", align 8 ; 5 uses
-  %7 = alloca %"class.std::unique_ptr", align 8   ; 7 uses
+  %7 = alloca %"class.std::unique_ptr", align 16  ; 8 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 15 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #22
@@ -240,10 +240,10 @@ bb.d:                                             ; preds = %bb.a
   br label %_ZNK4absl12lts_2026052614flags_internal8FlagImpl13MakeInitValueEv.exit
 
 _ZNK4absl12lts_2026052614flags_internal8FlagImpl13MakeInitValueEv.exit: ; preds = %bb.b, %bb.c, %bb.d
-  %.0.i = phi ptr [ %i.n, %bb.d ], [ %i.h, %bb.b ], [ %i.j, %bb.c ] ; 3 uses
+  %.0.i = phi ptr [ %i.n, %bb.d ], [ %i.h, %bb.b ], [ %i.j, %bb.c ] ; 2 uses
   %i.p = load ptr, ptr %i.d, align 8, !tbaa !52, !noalias !144 ; 2 uses
-  %i.q = ptrtoint ptr %i.p to i64                 ; 2 uses
-  store i64 %i.q, ptr %7, align 8, !tbaa !62, !alias.scope !144
+  %i.q = ptrtoint ptr %i.p to i64
+  store i64 %i.q, ptr %7, align 16, !tbaa !62, !alias.scope !144
   %i.r = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 3 uses
   store ptr %.0.i, ptr %i.r, align 8, !tbaa !64, !alias.scope !144
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #22
@@ -256,7 +256,6 @@ _ZNK4absl12lts_2026052614flags_internal8FlagImpl13MakeInitValueEv.exit: ; preds 
   store i64 %2, ptr %6, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %6, i64 8
   store ptr %3, ptr %i.u, align 8
-  %10 = ptrtoint ptr %.0.i to i64
   %i.v = invoke noundef ptr %i.p(i32 noundef 7, ptr noundef nonnull %6, ptr noundef %.0.i, ptr noundef nonnull %8)
           to label %bb.e unwind label %bb.m, !inline_history !16
 
@@ -411,9 +410,8 @@ bb.n:                                             ; preds = %bb.f
   br label %bb.t
 
 bb.o:                                             ; preds = %bb.e
-  store i64 %i.q, ptr %0, align 8, !tbaa !62
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %10, ptr %11, align 8, !tbaa !62
+  %10 = load <2 x i64>, ptr %7, align 16
+  store <2 x i64> %10, ptr %0, align 8
   store ptr null, ptr %i.r, align 8, !tbaa !62
   br label %bb.p
 
@@ -435,7 +433,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit19: ; preds = %bb.
   br i1 %.not.i20, label %_ZNSt10unique_ptrIvN4absl12lts_2026052614flags_internal15DynValueDeleterEED2Ev.exit, label %bb.q
 
 bb.q:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit19
-  %i.ca = load ptr, ptr %7, align 8, !tbaa !38    ; 2 uses
+  %i.ca = load ptr, ptr %7, align 16, !tbaa !38   ; 2 uses
   %i.cb = icmp eq ptr %i.ca, null
   br i1 %i.cb, label %_ZNSt10unique_ptrIvN4absl12lts_2026052614flags_internal15DynValueDeleterEED2Ev.exit, label %bb.r
 

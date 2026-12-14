@@ -205,7 +205,7 @@ _ZSt4copyIPdSt15_Deque_iteratorIdRdS0_EET0_T_S5_S4_.exit: ; preds = %_ZSt4copyIP
   %i.ba = getelementptr inbounds nuw i8, ptr %7, i64 64
   %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !37, !noalias !100 ; 2 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %7, i64 72 ; 2 uses
-  %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !38, !noalias !100 ; 5 uses
+  %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !38, !noalias !100 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
@@ -260,19 +260,19 @@ bb.l:                                             ; preds = %_ZSt4copyIPdSt15_De
           to label %.noexc10 unwind label %bb.w
 
 .noexc10:                                         ; preds = %bb.l
-  store ptr %i.av, ptr %5, align 8, !tbaa !35
   %i.ce = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store ptr %i.av, ptr %5, align 8, !tbaa !35
   store ptr %i.au, ptr %i.ce, align 8, !tbaa !36
   %8 = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store ptr %i.at, ptr %8, align 8, !tbaa !37
   %i.cf = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store ptr %i.at, ptr %8, align 8, !tbaa !37
   store ptr %i.as, ptr %i.cf, align 8, !tbaa !38
-  store ptr %i.ax, ptr %6, align 8, !tbaa !35
   %i.cg = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store ptr %i.ax, ptr %6, align 8, !tbaa !35
   store ptr %i.az, ptr %i.cg, align 8, !tbaa !36
   %i.ch = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store ptr %i.bb, ptr %i.ch, align 8, !tbaa !37
   %9 = getelementptr inbounds nuw i8, ptr %6, i64 24
+  store ptr %i.bb, ptr %i.ch, align 8, !tbaa !37
   store ptr %i.bd, ptr %9, align 8, !tbaa !38
   invoke void @_ZSt22__final_insertion_sortISt15_Deque_iteratorIdRdPdEN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S7_T0_(ptr noundef nonnull dead_on_return %5, ptr noundef nonnull dead_on_return %6)
           to label %bb.m unwind label %bb.w
@@ -282,7 +282,6 @@ bb.m:                                             ; preds = %.noexc10
   %.pre65.a = load ptr, ptr %i.l, align 8, !tbaa !37, !noalias !101
   %.pre66 = load ptr, ptr %i.n, align 8, !tbaa !38, !noalias !101 ; 4 uses
   %.pre67 = load ptr, ptr %i.aw, align 8, !tbaa !35, !noalias !102 ; 3 uses
-  %.pre68 = load ptr, ptr %i.bc, align 8, !tbaa !38, !noalias !102 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
@@ -388,12 +387,12 @@ _ZNSt15_Deque_iteratorIdRdPdEppEv.exit2.i.i:      ; preds = %bb.t, %bb.s
 
 _ZSt6uniqueISt15_Deque_iteratorIdRdPdEET_S4_S4_.exit: ; preds = %_ZNSt15_Deque_iteratorIdRdPdEppEv.exit.i.i.i, %_ZNSt15_Deque_iteratorIdRdPdEppEv.exit1.i.i, %.thread, %bb.m
   %i.dp = phi ptr [ %i.as, %.thread ], [ %.pre66, %_ZNSt15_Deque_iteratorIdRdPdEppEv.exit1.i.i ], [ %.pre66, %bb.m ], [ %.pre66, %_ZNSt15_Deque_iteratorIdRdPdEppEv.exit.i.i.i ] ; 2 uses
-  %10 = phi ptr [ %i.bd, %.thread ], [ %.pre68, %_ZNSt15_Deque_iteratorIdRdPdEppEv.exit1.i.i ], [ %.pre68, %bb.m ], [ %.pre68, %_ZNSt15_Deque_iteratorIdRdPdEppEv.exit.i.i.i ] ; 2 uses
   %i.dq = load ptr, ptr %7, align 8, !tbaa !42    ; 2 uses
   %.not.i.i13 = icmp eq ptr %i.dq, null
   br i1 %.not.i.i13, label %_ZNSt5dequeIdSaIdEED2Ev.exit, label %bb.u
 
 bb.u:                                             ; preds = %_ZSt6uniqueISt15_Deque_iteratorIdRdPdEET_S4_S4_.exit
+  %10 = load ptr, ptr %i.bc, align 8, !tbaa !43   ; 2 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.ds = icmp ult ptr %i.dp, %i.dr
   br i1 %i.ds, label %.lr.ph.i.i.i14, label %_ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.i.i
@@ -413,7 +412,7 @@ _ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.loopexit.i.i: ; preds =
 _ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.i.i: ; preds = %_ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.loopexit.i.i, %bb.u
   %i.dw = phi ptr [ %.pre.i.i, %_ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.loopexit.i.i ], [ %i.dq, %bb.u ]
   %i.dx = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %i.dy = load i64, ptr %i.dx, align 8, !tbaa !43
+  %i.dy = load i64, ptr %i.dx, align 8, !tbaa !44
   %i.dz = shl i64 %i.dy, 3
   call void @_ZdlPvm(ptr noundef %i.dw, i64 noundef %i.dz) #21
   br label %_ZNSt5dequeIdSaIdEED2Ev.exit
@@ -454,8 +453,8 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !44   ; 2 uses
-  %i.e = load ptr, ptr %i.b, align 8, !tbaa !45   ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !45   ; 2 uses
+  %i.e = load ptr, ptr %i.b, align 8, !tbaa !43   ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.g = icmp ult ptr %i.d, %i.f
   br i1 %i.g, label %.lr.ph.i.i, label %_ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.i
@@ -475,7 +474,7 @@ _ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.loopexit.i: ; preds = %
 _ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.i: ; preds = %_ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.loopexit.i, %bb.b
   %i.k = phi ptr [ %.pre.i, %_ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.loopexit.i ], [ %i.a, %bb.b ]
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.m = load i64, ptr %i.l, align 8, !tbaa !43
+  %i.m = load i64, ptr %i.l, align 8, !tbaa !44
   %i.n = shl i64 %i.m, 3
   tail call void @_ZdlPvm(ptr noundef %i.k, i64 noundef %i.n) #21
   br label %_ZNSt11_Deque_baseIdSaIdEED2Ev.exit
@@ -878,9 +877,9 @@ _ZSt13__adjust_heapIN9__gnu_cxx17__normal_iteratorIPdSt6vectorIdSaIdEEEEldNS0_5_
 define linkonce_odr dso_local void @_ZNSt5dequeIdSaIdEE18_M_fill_initializeERKd(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 !guid !168 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !44   ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !45   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 72
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !45   ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !43   ; 2 uses
   %i.e = icmp ult ptr %i.b, %i.d
   br i1 %i.e, label %.lr.ph, label %._crit_edge
 
@@ -954,9 +953,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !44   ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !45   ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 72
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !45   ; 2 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !43   ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.g = icmp ult ptr %i.c, %i.f
   br i1 %i.g, label %.lr.ph.i, label %_ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit
@@ -976,7 +975,7 @@ _ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.loopexit: ; preds = %.l
 _ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit: ; preds = %_ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.loopexit, %bb.b
   %i.k = phi ptr [ %.pre, %_ZNSt11_Deque_baseIdSaIdEE16_M_destroy_nodesEPPdS3_.exit.loopexit ], [ %i.a, %bb.b ]
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.m = load i64, ptr %i.l, align 8, !tbaa !43
+  %i.m = load i64, ptr %i.l, align 8, !tbaa !44
   %i.n = shl i64 %i.m, 3
   tail call void @_ZdlPvm(ptr noundef %i.k, i64 noundef %i.n) #21
   br label %bb.c
@@ -993,11 +992,11 @@ _ZNSt11_Deque_baseIdSaIdEE15_M_allocate_mapEm.exit:
   %i.c = tail call i64 @llvm.umax.i64(i64 %i.a, i64 5)
   %.sroa.speculated = add nuw nsw i64 %i.c, 3     ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  store i64 %.sroa.speculated, ptr %i.d, align 8, !tbaa !43
+  store i64 %.sroa.speculated, ptr %i.d, align 8, !tbaa !44
   %i.e = shl nuw nsw i64 %.sroa.speculated, 3
   %i.f = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.e) #22 ; 2 uses
   store ptr %i.f, ptr %0, align 8, !tbaa !42
-  %i.g = load i64, ptr %i.d, align 8, !tbaa !43
+  %i.g = load i64, ptr %i.d, align 8, !tbaa !44
   %i.h = sub i64 %i.g, %i.b
   %i.i = lshr i64 %i.h, 1
   %i.j = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %i.i ; 6 uses
@@ -1056,7 +1055,7 @@ bb.d:                                             ; preds = %_ZNSt11_Deque_baseI
   %i.y = extractvalue { ptr, i32 } %i.v, 0
   %i.z = tail call ptr @__cxa_begin_catch(ptr %i.y) #24 ; 0 uses
   %i.aa = load ptr, ptr %0, align 8, !tbaa !42
-  %i.ab = load i64, ptr %i.d, align 8, !tbaa !43
+  %i.ab = load i64, ptr %i.d, align 8, !tbaa !44
   %i.ac = shl i64 %i.ab, 3
   tail call void @_ZdlPvm(ptr noundef %i.aa, i64 noundef %i.ac) #21
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !31
@@ -1459,12 +1458,12 @@ _ZSt23__copy_move_backward_a1ILb1EPddEN9__gnu_cxx11__enable_ifIXsr23__is_random_
   %.sink = phi ptr [ %i.fz, %_ZNSt15_Deque_iteratorIdRdPdEmIEl.exit.i64 ], [ %i.bf, %._crit_edge ], [ %i.em, %bb.ah ], [ %i.cs, %_ZNSt15_Deque_iteratorIdRdPdEmIEl.exit.i18 ]
   %.sroa.9.2.sink = phi ptr [ %.sroa.9.1, %_ZNSt15_Deque_iteratorIdRdPdEmIEl.exit.i64 ], [ %i.be, %._crit_edge ], [ %i.eo, %bb.ah ], [ %.sroa.978.1, %_ZNSt15_Deque_iteratorIdRdPdEmIEl.exit.i18 ]
   %.sroa.12.2.sink = phi ptr [ %.sroa.12.1, %_ZNSt15_Deque_iteratorIdRdPdEmIEl.exit.i64 ], [ %i.bd, %._crit_edge ], [ %i.eq, %bb.ah ], [ %.sroa.1279.1, %_ZNSt15_Deque_iteratorIdRdPdEmIEl.exit.i18 ]
-  store ptr %.sink125, ptr %0, align 8, !tbaa !35
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %.sink125, ptr %0, align 8, !tbaa !35
   store ptr %.sink, ptr %4, align 8, !tbaa !36
   %i.gc = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.9.2.sink, ptr %i.gc, align 8, !tbaa !37
   %5 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store ptr %.sroa.9.2.sink, ptr %i.gc, align 8, !tbaa !37
   store ptr %.sroa.12.2.sink, ptr %5, align 8, !tbaa !38
   ret void
 }
@@ -1789,9 +1788,9 @@ attributes #26 = { nounwind willreturn memory(read) }
 !40 = !{!"long", !15, i64 0}
 !41 = !{!"_ZTSNSt11_Deque_baseIdSaIdEE16_Deque_impl_dataE", !33, i64 0, !40, i64 8, !34, i64 16, !34, i64 48}
 !42 = !{!41, !33, i64 0}
-!43 = !{!41, !40, i64 8}
-!44 = !{!41, !33, i64 40}
-!45 = !{!41, !33, i64 72}
+!43 = !{!41, !33, i64 72}
+!44 = !{!41, !40, i64 8}
+!45 = !{!41, !33, i64 40}
 !46 = !{!"p1 _ZTSNSt8__detail15_List_node_baseE", !22, i64 0}
 !47 = !{!"_ZTSNSt8__detail15_List_node_baseE", !46, i64 0, !46, i64 8}
 !48 = !{!47, !46, i64 8}

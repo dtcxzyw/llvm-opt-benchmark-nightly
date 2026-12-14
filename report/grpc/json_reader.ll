@@ -202,7 +202,7 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %27, i64 128 ; 11 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.h, i8 0, i64 24, i1 false), !tbaa !48, !noalias !140
   %i.i = getelementptr inbounds nuw i8, ptr %27, i64 152 ; 16 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %27, i64 168 ; 10 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %27, i64 168 ; 8 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) %i.e, i8 0, i64 6, i1 false), !tbaa !49, !noalias !140
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(27) %i.f, i8 0, i64 27, i1 false), !tbaa !49, !noalias !140
   store ptr %i.j, ptr %i.i, align 8, !tbaa !50, !noalias !140
@@ -210,9 +210,9 @@ bb.a:
   store i64 0, ptr %i.k, align 8, !tbaa !51, !noalias !140
   store i8 0, ptr %i.j, align 8, !tbaa !49, !noalias !140
   %i.l = getelementptr inbounds nuw i8, ptr %27, i64 184 ; 22 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %27, i64 200 ; 14 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %27, i64 200 ; 12 uses
   store ptr %i.m, ptr %i.l, align 8, !tbaa !50, !noalias !140
-  %i.n = getelementptr inbounds nuw i8, ptr %27, i64 192 ; 13 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %27, i64 192 ; 15 uses
   store i64 0, ptr %i.n, align 8, !tbaa !51, !noalias !140
   store i8 0, ptr %i.m, align 8, !tbaa !49, !noalias !140
   %i.o = icmp eq i64 %1, 0
@@ -615,7 +615,6 @@ bb.bx:                                            ; preds = %bb.bw
   %i.gq = icmp eq ptr %i.gp, %i.j
   %i.gr = load ptr, ptr %i.l, align 8, !tbaa !54, !noalias !140 ; 5 uses
   %i.gs = icmp eq ptr %i.gr, %i.m                 ; 2 uses
-  %.pre233.i = load i64, ptr %i.n, align 8, !tbaa !51, !noalias !140 ; 5 uses
   br i1 %i.gq, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i172.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i159.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i172.i.i: ; preds = %bb.bx
@@ -625,9 +624,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   br i1 %i.gs, label %bb.by, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i160.i.i
 
 bb.by:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i159.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i172.i.i
-  %i.gt = icmp ult i64 %.pre233.i, 16
+  %38 = load i64, ptr %i.n, align 8, !tbaa !51, !noalias !140 ; 3 uses
+  %i.gt = icmp ult i64 %38, 16
   call void @llvm.assume(i1 %i.gt)
-  switch i64 %.pre233.i, label %bb.ca [
+  switch i64 %38, label %bb.ca [
     i64 0, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i170.i.i
     i64 1, label %bb.bz
   ]
@@ -638,7 +638,7 @@ bb.bz:                                            ; preds = %bb.by
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i170.i.i
 
 bb.ca:                                            ; preds = %bb.by
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.gp, ptr align 1 %i.gr, i64 %.pre233.i, i1 false), !noalias !140
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.gp, ptr align 1 %i.gr, i64 %38, i1 false), !noalias !140
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i170.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i170.i.i: ; preds = %bb.ca, %bb.bz, %bb.by
@@ -652,17 +652,15 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i170
 
 .thread.i.i173.i.i:                               ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i172.i.i
   store ptr %i.gr, ptr %i.i, align 8, !tbaa !54, !noalias !140
-  store i64 %.pre233.i, ptr %i.k, align 8, !tbaa !51, !noalias !140
-  %38 = load i64, ptr %i.m, align 8, !tbaa !49, !noalias !140
-  store i64 %38, ptr %i.j, align 8, !tbaa !49, !noalias !140
+  %39 = load <2 x i64>, ptr %i.n, align 8, !noalias !140
+  store <2 x i64> %39, ptr %i.k, align 8, !noalias !140
   br label %bb.cc
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i160.i.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i159.i.i
   %i.gy = load i64, ptr %i.j, align 8, !tbaa !49, !noalias !140
   store ptr %i.gr, ptr %i.i, align 8, !tbaa !54, !noalias !140
-  store i64 %.pre233.i, ptr %i.k, align 8, !tbaa !51, !noalias !140
-  %39 = load i64, ptr %i.m, align 8, !tbaa !49, !noalias !140
-  store i64 %39, ptr %i.j, align 8, !tbaa !49, !noalias !140
+  %40 = load <2 x i64>, ptr %i.n, align 8, !noalias !140
+  store <2 x i64> %40, ptr %i.k, align 8, !noalias !140
   %.not.i.i161.i.i = icmp eq ptr %i.gp, null
   br i1 %.not.i.i161.i.i, label %bb.cc, label %bb.cb
 
@@ -1065,11 +1063,11 @@ _ZNSt8__detail9__variant17__gen_vtable_implINS0_12_Multi_arrayIPFNS0_20__variant
   br label %_ZNSt7variantIJSt9monostatebN9grpc_core12experimental4Json11NumberValueENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt3mapISA_S3_St4lessISA_ESaISt4pairIKSA_S3_EEESt6vectorIS3_SaIS3_EEEEC2EOSM_.exit.i.i.i.i.thread335.i
 
 bb.io:                                            ; preds = %bb.ih
-  %40 = load <2 x ptr>, ptr %i.ua, align 8, !tbaa !70, !noalias !140
-  store <2 x ptr> %40, ptr %i.ub, align 8, !tbaa !70, !alias.scope !140
   %41 = getelementptr inbounds nuw i8, ptr %0, i64 24
   %42 = getelementptr inbounds nuw i8, ptr %27, i64 88
   %43 = load ptr, ptr %42, align 8, !tbaa !72, !noalias !140
+  %44 = load <2 x ptr>, ptr %i.ua, align 8, !tbaa !70, !noalias !140
+  store <2 x ptr> %44, ptr %i.ub, align 8, !tbaa !70, !alias.scope !140
   store ptr %43, ptr %41, align 8, !tbaa !72, !alias.scope !140
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.ua, i8 0, i64 24, i1 false), !tbaa !70, !noalias !140
   br label %_ZNSt7variantIJSt9monostatebN9grpc_core12experimental4Json11NumberValueENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt3mapISA_S3_St4lessISA_ESaISt4pairIKSA_S3_EEESt6vectorIS3_SaIS3_EEEEC2EOSM_.exit.i.i.i.i.thread335.i

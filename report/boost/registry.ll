@@ -205,7 +205,7 @@ declare noundef nonnull ptr @_Znwm(i64 noundef) local_unnamed_addr #14
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr hidden void @_ZN5boost9unordered6detail5tableINS1_3setISaINS_9typeindex15ctti_type_indexEES5_NS_4hashIS5_EESt8equal_toIS5_EEEE11rehash_implEm(ptr noundef nonnull align 8 dereferenceable(64) %0, i64 noundef %1) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.boost::unordered::detail::grouped_bucket_array", align 16 ; 13 uses
+  %2 = alloca %"class.boost::unordered::detail::grouped_bucket_array", align 16 ; 12 uses
   %3 = alloca %"class.std::allocator.4", align 1  ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
@@ -502,21 +502,20 @@ bb.o:                                             ; preds = %bb.n
   br label %_ZN5boost9unordered6detail20grouped_bucket_arrayINS1_6bucketINS1_4nodeINS_9typeindex15ctti_type_indexEPvEES7_EESaIS6_ENS1_15prime_fmod_sizeIvEEEaSEOSD_.exit
 
 _ZN5boost9unordered6detail20grouped_bucket_arrayINS1_6bucketINS1_4nodeINS_9typeindex15ctti_type_indexEPvEES7_EESaIS6_ENS1_15prime_fmod_sizeIvEEEaSEOSD_.exit: ; preds = %bb.n, %bb.o
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %5 = load i64, ptr %4, align 8, !tbaa !25       ; 2 uses
-  %i.ek = load <2 x i64>, ptr %2, align 16, !tbaa !72
-  store <2 x i64> %i.ek, ptr %i.a, align 8, !tbaa !72
+  %i.ek = load <2 x i64>, ptr %2, align 16        ; 2 uses
+  store <2 x i64> %i.ek, ptr %i.a, align 8
   %i.el = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.em = load <2 x ptr>, ptr %i.el, align 16, !tbaa !77
   store <2 x ptr> %i.em, ptr %i.b, align 8, !tbaa !77
-  %i.en = icmp eq i64 %5, 0
+  %4 = extractelement <2 x i64> %i.ek, i64 1      ; 2 uses
+  %i.en = icmp eq i64 %4, 0
   br i1 %i.en, label %_ZN5boost9unordered6detail20grouped_bucket_arrayINS1_6bucketINS1_4nodeINS_9typeindex15ctti_type_indexEPvEES7_EESaIS6_ENS1_15prime_fmod_sizeIvEEED2Ev.exit, label %bb.p
 
 bb.p:                                             ; preds = %_ZN5boost9unordered6detail20grouped_bucket_arrayINS1_6bucketINS1_4nodeINS_9typeindex15ctti_type_indexEPvEES7_EESaIS6_ENS1_15prime_fmod_sizeIvEEEaSEOSD_.exit
   %i.eo = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.ep = load float, ptr %i.eo, align 8, !tbaa !20
   %i.eq = fpext float %i.ep to double
-  %i.er = uitofp i64 %5 to double
+  %i.er = uitofp i64 %4 to double
   %i.es = fmul double %i.er, %i.eq                ; 2 uses
   %i.et = fcmp ult double %i.es, f0x43F0000000000000
   %i.eu = fptoui double %i.es to i64

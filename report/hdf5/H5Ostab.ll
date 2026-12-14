@@ -200,9 +200,9 @@ bb.h:                                             ; preds = %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #5
   %i.ab = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i32 1, ptr %i.ab, align 8, !tbaa !25
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %8 = load <2 x i64>, ptr %i.i, align 8, !tbaa !17
-  store <2 x i64> %8, ptr %7, align 8, !tbaa !26
+  %7 = load <2 x i64>, ptr %i.i, align 8
+  %8 = getelementptr inbounds nuw i8, ptr %6, i64 16
+  store <2 x i64> %7, ptr %8, align 8
   br label %.thread26
 
 bb.i:                                             ; preds = %bb.e, %bb.g
@@ -230,18 +230,18 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 20
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !32   ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !31   ; 2 uses
   %i.i = icmp sgt i32 %i.h, -1
   br i1 %i.i, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.k = load i32, ptr %i.j, align 8, !tbaa !33
+  %i.k = load i32, ptr %i.j, align 8, !tbaa !32
   %.not = icmp slt i32 %i.k, %i.h
   br i1 %.not, label %bb.d, label %.thread
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %i.l = load ptr, ptr %0, align 8, !tbaa !35
+  %i.l = load ptr, ptr %0, align 8, !tbaa !34
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.n = load i64, ptr %i.m, align 8, !tbaa !20
   %i.o = tail call ptr @H5HL_protect(ptr noundef %i.l, i64 noundef %i.n, i32 noundef 128) #5 ; 4 uses
@@ -255,20 +255,20 @@ bb.e:                                             ; preds = %bb.d
   br label %.thread
 
 bb.f:                                             ; preds = %bb.d
-  store ptr %0, ptr %6, align 8, !tbaa !41
+  store ptr %0, ptr %6, align 8, !tbaa !40
   %i.t = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store ptr %i.o, ptr %i.t, align 8, !tbaa !42
+  store ptr %i.o, ptr %i.t, align 8, !tbaa !41
   %i.u = tail call i64 @H5HL_heap_get_size(ptr noundef nonnull %i.o) #5
   %i.v = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store i64 %i.u, ptr %i.v, align 8, !tbaa !43
-  %i.w = load ptr, ptr %2, align 8, !tbaa !35
+  store i64 %i.u, ptr %i.v, align 8, !tbaa !42
+  %i.w = load ptr, ptr %2, align 8, !tbaa !34
   %i.x = getelementptr inbounds nuw i8, ptr %6, i64 24
-  store ptr %i.w, ptr %i.x, align 8, !tbaa !44
+  store ptr %i.w, ptr %i.x, align 8, !tbaa !43
   %i.y = getelementptr inbounds nuw i8, ptr %6, i64 32
-  store ptr %3, ptr %i.y, align 8, !tbaa !45
+  store ptr %3, ptr %i.y, align 8, !tbaa !44
   %i.z = getelementptr inbounds nuw i8, ptr %6, i64 40
-  store ptr %5, ptr %i.z, align 8, !tbaa !46
-  %i.aa = load ptr, ptr %0, align 8, !tbaa !35
+  store ptr %5, ptr %i.z, align 8, !tbaa !45
+  %i.aa = load ptr, ptr %0, align 8, !tbaa !34
   %i.ab = load i64, ptr %1, align 8, !tbaa !19
   %i.ac = call i32 @H5B_iterate(ptr noundef %i.aa, ptr noundef nonnull @H5B_SNODE, i64 noundef %i.ab, ptr noundef nonnull @H5G__node_copy, ptr noundef nonnull %6) #5
   %i.ad = icmp slt i32 %i.ac, 0
@@ -402,25 +402,24 @@ attributes #5 = { nounwind }
 !23 = !{!"H5O_copy_file_ud_common_t", !22, i64 0}
 !24 = !{!"H5G_copy_file_ud_t", !23, i64 0, !5, i64 8, !4, i64 16}
 !25 = !{!24, !5, i64 8}
-!26 = !{!4, !4, i64 0}
-!27 = !{!"p1 _ZTS27H5O_copy_dtype_merge_list_t", !8, i64 0}
-!28 = !{!"p1 _ZTS6H5SL_t", !8, i64 0}
-!29 = !{!"p1 _ZTS5H5O_t", !8, i64 0}
-!30 = !{!"p1 _ZTS5H5F_t", !8, i64 0}
-!31 = !{!"H5O_copy_t", !11, i64 0, !11, i64 1, !11, i64 2, !11, i64 3, !11, i64 4, !11, i64 5, !11, i64 6, !27, i64 8, !5, i64 16, !5, i64 20, !28, i64 24, !28, i64 32, !11, i64 40, !29, i64 48, !30, i64 56, !8, i64 64, !8, i64 72, !8, i64 80, !16, i64 88}
-!32 = !{!31, !5, i64 20}
-!33 = !{!31, !5, i64 16}
-!34 = !{!"H5O_loc_t", !30, i64 0, !16, i64 8, !11, i64 16}
-!35 = !{!34, !30, i64 0}
-!36 = !{!"p1 _ZTS9H5O_loc_t", !8, i64 0}
-!37 = !{!"p1 _ZTS6H5HL_t", !8, i64 0}
-!38 = !{!"p1 _ZTS10H5O_stab_t", !8, i64 0}
-!39 = !{!"p1 _ZTS10H5O_copy_t", !8, i64 0}
-!40 = !{!"H5G_bt_it_cpy_t", !36, i64 0, !37, i64 8, !16, i64 16, !30, i64 24, !38, i64 32, !39, i64 40}
-!41 = !{!40, !36, i64 0}
-!42 = !{!40, !37, i64 8}
-!43 = !{!40, !16, i64 16}
-!44 = !{!40, !30, i64 24}
-!45 = !{!40, !38, i64 32}
-!46 = !{!40, !39, i64 40}
+!26 = !{!"p1 _ZTS27H5O_copy_dtype_merge_list_t", !8, i64 0}
+!27 = !{!"p1 _ZTS6H5SL_t", !8, i64 0}
+!28 = !{!"p1 _ZTS5H5O_t", !8, i64 0}
+!29 = !{!"p1 _ZTS5H5F_t", !8, i64 0}
+!30 = !{!"H5O_copy_t", !11, i64 0, !11, i64 1, !11, i64 2, !11, i64 3, !11, i64 4, !11, i64 5, !11, i64 6, !26, i64 8, !5, i64 16, !5, i64 20, !27, i64 24, !27, i64 32, !11, i64 40, !28, i64 48, !29, i64 56, !8, i64 64, !8, i64 72, !8, i64 80, !16, i64 88}
+!31 = !{!30, !5, i64 20}
+!32 = !{!30, !5, i64 16}
+!33 = !{!"H5O_loc_t", !29, i64 0, !16, i64 8, !11, i64 16}
+!34 = !{!33, !29, i64 0}
+!35 = !{!"p1 _ZTS9H5O_loc_t", !8, i64 0}
+!36 = !{!"p1 _ZTS6H5HL_t", !8, i64 0}
+!37 = !{!"p1 _ZTS10H5O_stab_t", !8, i64 0}
+!38 = !{!"p1 _ZTS10H5O_copy_t", !8, i64 0}
+!39 = !{!"H5G_bt_it_cpy_t", !35, i64 0, !36, i64 8, !16, i64 16, !29, i64 24, !37, i64 32, !38, i64 40}
+!40 = !{!39, !35, i64 0}
+!41 = !{!39, !36, i64 8}
+!42 = !{!39, !16, i64 16}
+!43 = !{!39, !29, i64 24}
+!44 = !{!39, !37, i64 32}
+!45 = !{!39, !38, i64 40}
 end_hunk_0

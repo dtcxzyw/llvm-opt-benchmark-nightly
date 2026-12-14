@@ -204,15 +204,13 @@ _ZN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test25Size_Source_Fl_f
 ; Function Attrs: mustprogress uwtable
 define internal void @_ZN11opencv_testL46gtest_Size_Source_Fl_floodFill1_EvalGenerator_B5cxx11Ev(ptr dead_on_unwind noalias writable sret(%"class.testing::internal::ParamGenerator") align 8 %0) #1 {
 bb.a:
-  %1 = alloca %"class.testing::internal::CartesianProductHolder6", align 8 ; 11 uses
+  %1 = alloca %"class.testing::internal::CartesianProductHolder6", align 8 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #28
-  store ptr @.str.36, ptr %1, align 8, !tbaa !86, !alias.scope !238
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store ptr @.str.36, ptr %1, align 8, !tbaa !86, !alias.scope !238
   store ptr @.str.37, ptr %i.a, align 8, !tbaa !87, !alias.scope !238
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 352187318392, ptr %2, align 8, !tbaa !88, !alias.scope !238
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 601295421640, ptr %i.b, align 8, !tbaa !88, !alias.scope !238
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store <2 x i64> <i64 352187318392, i64 601295421640>, ptr %i.b, align 8, !alias.scope !238
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 32
   store <4 x i32> <i32 4, i32 8, i32 1, i32 0>, ptr %i.c, align 8, !tbaa !88, !alias.scope !238
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 48

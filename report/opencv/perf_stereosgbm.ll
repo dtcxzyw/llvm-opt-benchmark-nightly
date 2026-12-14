@@ -204,13 +204,11 @@ _ZN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test22TestStereoCorres
 ; Function Attrs: mustprogress uwtable
 define internal void @_ZN11opencv_testL43gtest_TestStereoCorrespBM_BM_EvalGenerator_Ev(ptr dead_on_unwind noalias writable sret(%"class.testing::internal::ParamGenerator.44") align 8 %0) #1 {
 bb.a:
-  %1 = alloca %"class.testing::internal::CartesianProductHolder2", align 8 ; 7 uses
+  %1 = alloca %"class.testing::internal::CartesianProductHolder2", align 16 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #32
-  store i64 3092376454400, ptr %1, align 8, !tbaa !114, !alias.scope !381
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 2061584302720, ptr %2, align 8, !tbaa !114, !alias.scope !381
+  store <2 x i64> <i64 3092376454400, i64 2061584302720>, ptr %1, align 16, !alias.scope !381
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i32 256, ptr %i.a, align 8, !tbaa !119, !alias.scope !381
+  store i32 256, ptr %i.a, align 16, !tbaa !119, !alias.scope !381
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 20
   store i32 128, ptr %i.b, align 4, !tbaa !120, !alias.scope !381
   call void @_ZNK7testing8internal23CartesianProductHolder2INS0_11ValueArray2IN2cv5Size_IiEES5_EENS2_IiiEEEcvNS0_14ParamGeneratorISt5tupleIJT_T0_EEEEIS5_iEEv(ptr dead_on_unwind writable sret(%"class.testing::internal::ParamGenerator.44") align 8 %0, ptr noundef nonnull align 4 dereferenceable(24) %1)

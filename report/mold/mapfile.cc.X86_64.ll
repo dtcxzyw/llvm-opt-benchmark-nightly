@@ -205,7 +205,7 @@ bb.a:
   store i64 %i.f, ptr %i.d, align 8, !tbaa !102
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 3 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.j = load <2 x ptr>, ptr %i.h, align 8, !tbaa !64
   store <2 x ptr> %i.j, ptr %i.g, align 8, !tbaa !64
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 3 uses
@@ -221,11 +221,11 @@ bb.a:
   %i.r = load i64, ptr %i.q, align 8, !tbaa !102  ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   store i64 %i.r, ptr %i.s, align 8, !tbaa !102
-  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 3 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !231  ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.u, ptr %i.v, align 8, !tbaa !231
-  %i.w = getelementptr inbounds nuw i8, ptr %1, i64 88 ; 2 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %1, i64 88
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !97   ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.x, ptr %i.y, align 8, !tbaa !97
@@ -321,8 +321,8 @@ bb.g:                                             ; preds = %bb.a
   store i64 %i.z, ptr %i.br, align 8, !tbaa !102
   %i.bs = load ptr, ptr %i.g, align 8, !tbaa !231
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store ptr %i.bs, ptr %i.bt, align 8, !tbaa !231
   %2 = load ptr, ptr %i.bp, align 8, !tbaa !97
+  store ptr %i.bs, ptr %i.bt, align 8, !tbaa !231
   br label %_ZNK3tbb6detail2d214hash_map_rangeINS1_17hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSectionINS5_6X86_64EEESt6vectorIPNS5_6SymbolIS7_EESaISD_EENS0_2d116tbb_hash_compareIS9_EENSG_13tbb_allocatorISt4pairIKS9_SF_EEEEESM_EEE12set_midpointEv.exit
 
 _ZNK3tbb6detail2d214hash_map_rangeINS1_17hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSectionINS5_6X86_64EEESt6vectorIPNS5_6SymbolIS7_EESaISD_EENS0_2d116tbb_hash_compareIS9_EENSG_13tbb_allocatorISt4pairIKS9_SF_EEEEESM_EEE12set_midpointEv.exit: ; preds = %_ZN3tbb6detail2d217hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSectionINS4_6X86_64EEESt6vectorIPNS4_6SymbolIS6_EESaISC_EENS0_2d116tbb_hash_compareIS8_EENSF_13tbb_allocatorISt4pairIKS8_SE_EEEEESL_EC2ERKSN_mPKNS1_13hash_map_baseISM_NSF_13spin_rw_mutexEE6bucketEPNS1_18hash_map_node_baseISS_EE.exit.i, %bb.g
@@ -405,21 +405,20 @@ _ZN3tbb6detail2d217hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSec
   %.sroa.5.0.i17 = phi i64 [ %i.cc, %bb.h ], [ %.010.i.i.i10, %.preheader.i.i8 ], [ %.010.i.i.i10, %bb.l ]
   store ptr %i.co, ptr %i.o, align 8, !tbaa !101
   store i64 %.sroa.5.0.i17, ptr %i.q, align 8, !tbaa !102
-  store ptr %.sroa.8.1.i15, ptr %i.t, align 8, !tbaa !231
+  %3 = insertelement <2 x ptr> poison, ptr %.sroa.8.1.i15, i64 0
+  %4 = insertelement <2 x ptr> %3, ptr %.sroa.12.1.i16, i64 1
   br label %_ZNK3tbb6detail2d214hash_map_rangeINS1_17hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSectionINS5_6X86_64EEESt6vectorIPNS5_6SymbolIS7_EESaISD_EENS0_2d116tbb_hash_compareIS9_EENSG_13tbb_allocatorISt4pairIKS9_SF_EEEEESM_EEE12set_midpointEv.exit18
 
 bb.m:                                             ; preds = %_ZNK3tbb6detail2d214hash_map_rangeINS1_17hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSectionINS5_6X86_64EEESt6vectorIPNS5_6SymbolIS7_EESaISD_EENS0_2d116tbb_hash_compareIS9_EENSG_13tbb_allocatorISt4pairIKS9_SF_EEEEESM_EEE12set_midpointEv.exit
   %i.dl = load ptr, ptr %i.b, align 8, !tbaa !101
   store ptr %i.dl, ptr %i.o, align 8, !tbaa !101
   store i64 %i.bw, ptr %i.q, align 8, !tbaa !102
-  %3 = load ptr, ptr %i.h, align 8, !tbaa !231
-  store ptr %3, ptr %i.t, align 8, !tbaa !231
-  %4 = load ptr, ptr %i.i, align 8, !tbaa !97
+  %5 = load <2 x ptr>, ptr %i.h, align 8, !tbaa !64
   br label %_ZNK3tbb6detail2d214hash_map_rangeINS1_17hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSectionINS5_6X86_64EEESt6vectorIPNS5_6SymbolIS7_EESaISD_EENS0_2d116tbb_hash_compareIS9_EENSG_13tbb_allocatorISt4pairIKS9_SF_EEEEESM_EEE12set_midpointEv.exit18
 
 _ZNK3tbb6detail2d214hash_map_rangeINS1_17hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSectionINS5_6X86_64EEESt6vectorIPNS5_6SymbolIS7_EESaISD_EENS0_2d116tbb_hash_compareIS9_EENSG_13tbb_allocatorISt4pairIKS9_SF_EEEEESM_EEE12set_midpointEv.exit18: ; preds = %_ZN3tbb6detail2d217hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSectionINS4_6X86_64EEESt6vectorIPNS4_6SymbolIS6_EESaISC_EENS0_2d116tbb_hash_compareIS8_EENSF_13tbb_allocatorISt4pairIKS8_SE_EEEEESL_EC2ERKSN_mPKNS1_13hash_map_baseISM_NSF_13spin_rw_mutexEE6bucketEPNS1_18hash_map_node_baseISS_EE.exit.i14, %bb.m
-  %.sink.i6 = phi ptr [ %4, %bb.m ], [ %.sroa.12.1.i16, %_ZN3tbb6detail2d217hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSectionINS4_6X86_64EEESt6vectorIPNS4_6SymbolIS6_EESaISC_EENS0_2d116tbb_hash_compareIS8_EENSF_13tbb_allocatorISt4pairIKS8_SE_EEEEESL_EC2ERKSN_mPKNS1_13hash_map_baseISM_NSF_13spin_rw_mutexEE6bucketEPNS1_18hash_map_node_baseISS_EE.exit.i14 ]
-  store ptr %.sink.i6, ptr %i.w, align 8, !tbaa !97
+  %6 = phi <2 x ptr> [ %5, %bb.m ], [ %4, %_ZN3tbb6detail2d217hash_map_iteratorINS1_19concurrent_hash_mapIPN4mold12InputSectionINS4_6X86_64EEESt6vectorIPNS4_6SymbolIS6_EESaISC_EENS0_2d116tbb_hash_compareIS8_EENSF_13tbb_allocatorISt4pairIKS8_SE_EEEEESL_EC2ERKSN_mPKNS1_13hash_map_baseISM_NSF_13spin_rw_mutexEE6bucketEPNS1_18hash_map_node_baseISS_EE.exit.i14 ]
+  store <2 x ptr> %6, ptr %i.t, align 8, !tbaa !64
   ret void
 }
 
@@ -822,8 +821,8 @@ bb.c:                                             ; preds = %_ZN3tbb6detail2d112
   %i.ak = getelementptr inbounds nuw i8, ptr %i.y, i64 48
   %i.al = getelementptr inbounds nuw i8, ptr %i.k, i64 48
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !231
-  store ptr %i.am, ptr %i.ak, align 8, !tbaa !231
   %2 = getelementptr inbounds nuw i8, ptr %i.y, i64 56
+  store ptr %i.am, ptr %i.ak, align 8, !tbaa !231
   store ptr %i.q, ptr %2, align 8, !tbaa !97
   %i.an = getelementptr inbounds nuw i8, ptr %i.y, i64 64
   store ptr %i.r, ptr %i.an, align 8, !tbaa !101
@@ -834,8 +833,8 @@ bb.c:                                             ; preds = %_ZN3tbb6detail2d112
   %i.ar = getelementptr inbounds nuw i8, ptr %i.y, i64 80
   %i.as = getelementptr inbounds nuw i8, ptr %i.k, i64 80
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !231
-  store ptr %i.at, ptr %i.ar, align 8, !tbaa !231
   %3 = getelementptr inbounds nuw i8, ptr %i.y, i64 88
+  store ptr %i.at, ptr %i.ar, align 8, !tbaa !231
   store ptr %i.o, ptr %3, align 8, !tbaa !97
   %i.au = getelementptr inbounds nuw i8, ptr %i.y, i64 96
   %i.av = getelementptr inbounds nuw i8, ptr %i.k, i64 96
