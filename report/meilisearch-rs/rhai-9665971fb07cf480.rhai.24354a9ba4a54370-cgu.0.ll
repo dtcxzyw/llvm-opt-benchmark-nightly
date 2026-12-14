@@ -205,8 +205,8 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 8 uses
   %i.c = alloca [40 x i8], align 8                ; 6 uses
   %i.d = alloca [24 x i8], align 8                ; 8 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
-  %i.f = load i64, ptr %i.e, align 8, !noundef !64 ; 15 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
+  %i.f = load i64, ptr %i.e, align 8, !noundef !64 ; 14 uses
   %i.g = icmp sgt i64 %i.f, -1
   tail call void @llvm.assume(i1 %i.g)
   %i.h = icmp eq i64 %i.f, 0
@@ -236,16 +236,16 @@ bb.e:                                             ; preds = %bb.c
 _ZN4rhai4eval6target15calc_offset_len17h407217cb2a84fe50E.exit: ; preds = %bb.d, %bb.e
   %.sroa.01.0.i = phi i64 [ %i.m, %bb.e ], [ %2, %bb.d ] ; 6 uses
   %i.n = sub i64 %i.f, %.sroa.01.0.i              ; 13 uses
-  %spec.select.i = tail call i64 @llvm.umin.i64(i64 %i.n, i64 9223372036854775807) ; 7 uses
+  %spec.select.i = tail call i64 @llvm.umin.i64(i64 %i.n, i64 9223372036854775807) ; 6 uses
   %.not = icmp samesign ult i64 %.sroa.01.0.i, %i.f
   br i1 %.not, label %bb.g, label %_ZN4rhai4eval6target15calc_offset_len17h407217cb2a84fe50E.exit.thread
 
-bb.f:                                             ; preds = %5, %.loopexit, %.loopexit39, %_ZN4rhai4eval6target15calc_offset_len17h407217cb2a84fe50E.exit.thread, %bb.b
+bb.f:                                             ; preds = %.loopexit, %.loopexit39, %_ZN4rhai4eval6target15calc_offset_len17h407217cb2a84fe50E.exit.thread, %bb.b
   ret void
 
 bb.g:                                             ; preds = %_ZN4rhai4eval6target15calc_offset_len17h407217cb2a84fe50E.exit
   %i.o = icmp eq i64 %.sroa.01.0.i, 0
-  br i1 %i.o, label %3, label %bb.k
+  br i1 %i.o, label %bb.h, label %bb.k
 
 _ZN4rhai4eval6target15calc_offset_len17h407217cb2a84fe50E.exit.thread: ; preds = %bb.d, %_ZN4rhai4eval6target15calc_offset_len17h407217cb2a84fe50E.exit
   store i64 0, ptr %0, align 8
@@ -255,11 +255,7 @@ _ZN4rhai4eval6target15calc_offset_len17h407217cb2a84fe50E.exit.thread: ; preds =
   store i64 0, ptr %i.q, align 8
   br label %bb.f
 
-3:                                                ; preds = %bb.g
-  %4 = icmp samesign ugt i64 %spec.select.i, %i.f
-  br i1 %4, label %5, label %bb.h
-
-bb.h:                                             ; preds = %3
+bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   store i64 0, ptr %i.d, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 3 uses
@@ -287,14 +283,6 @@ bb.h:                                             ; preds = %3
   tail call void @llvm.experimental.noalias.scope.decl(metadata !46426)
   invoke fastcc void @"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$7reserve21do_reserve_and_handle17h25b6962618db29e9E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.d, i64 noundef 0, i64 noundef %spec.select.i, i64 noundef 1, i64 noundef 1)
           to label %iter.check71 unwind label %.body, !noalias !46427
-
-5:                                                ; preds = %3
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %1, i64 24, i1 false)
-  store i64 0, ptr %1, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store ptr inttoptr (i64 1 to ptr), ptr %.sroa.4.0..sroa_idx, align 8
-  store i64 0, ptr %i.e, align 8
-  br label %bb.f
 
 bb.i:                                             ; preds = %.body
   %.val1.i = load ptr, ptr %i.r, align 8, !alias.scope !46428, !nonnull !64, !noundef !64
