@@ -1,0 +1,1112 @@
+diff --git a/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp b/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
+index 3e3588c294695..09aae8752da28 100644
+--- a/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
++++ b/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
+@@ -14,6 +14,7 @@
+ 
+ #include "llvm/Transforms/AggressiveInstCombine/AggressiveInstCombine.h"
+ #include "AggressiveInstCombineInternal.h"
++#include "llvm/ADT/MapVector.h"
+ #include "llvm/ADT/Statistic.h"
+ #include "llvm/Analysis/AliasAnalysis.h"
+ #include "llvm/Analysis/AssumptionCache.h"
+@@ -58,6 +59,8 @@ STATISTIC(NumSelectCTLZFolded,
+ STATISTIC(NumMemSetsGuarded, "Number of memsets guarded for a zero length");
+ STATISTIC(NumTableBasedLowBitsMask,
+           "Number of low-bits mask table loads folded to (1 << i) - 1");
++STATISTIC(NumStorePacks, "Number of adjacent integer store packs formed");
++STATISTIC(NumStoresPackedAway, "Net number of stores removed by packing");
+ 
+ static cl::opt<unsigned> MaxInstrsToScan(
+     "aggressive-instcombine-max-scan-instrs", cl::init(64), cl::Hidden,
+@@ -1685,6 +1688,29 @@ static std::optional<PartStore> matchPartStore(Instruction &I,
+   return {{PtrBase, PtrOffset, Val, ValOffset, ValWidth, Store}};
+ }
+ 
++template <typename PartT>
++static void replacePartStores(ArrayRef<PartT> Parts, StoreInst *Store) {
++  // Merge the metadata of the original stores in address order.
++  const PartT &First = Parts.front();
++  AAMDNodes AATags = First.Store->getAAMetadata();
++  SmallVector<Instruction *> Stores = {First.Store};
++  Stores.reserve(Parts.size());
++  SmallVector<DebugLoc> DbgLocs = {First.Store->getDebugLoc()};
++  DbgLocs.reserve(Parts.size());
++  for (const PartT &Part : drop_begin(Parts)) {
++    AATags = AATags.concat(Part.Store->getAAMetadata());
++    Stores.push_back(Part.Store);
++    DbgLocs.push_back(Part.Store->getDebugLoc());
++  }
++  Store->setAAMetadata(AATags);
++  Store->mergeDIAssignID(Stores);
++  Store->setDebugLoc(DebugLoc::getMergedLocations(DbgLocs));
++
++  // Remove the old stores.
++  for (const PartT &Part : Parts)
++    Part.Store->eraseFromParent();
++}
++
+ static bool mergeConsecutivePartStores(ArrayRef<PartStore> Parts,
+                                        unsigned Width, const DataLayout &DL,
+                                        TargetTransformInfo &TTI) {
+@@ -1715,25 +1741,7 @@ static bool mergeConsecutivePartStores(ArrayRef<PartStore> Parts,
+   StoreInst *Store = Builder.CreateAlignedStore(
+       Val, First.Store->getPointerOperand(), First.Store->getAlign());
+ 
+-  // Merge various metadata onto the new store.
+-  AAMDNodes AATags = First.Store->getAAMetadata();
+-  SmallVector<Instruction *> Stores = {First.Store};
+-  Stores.reserve(Parts.size());
+-  SmallVector<DebugLoc> DbgLocs = {First.Store->getDebugLoc()};
+-  DbgLocs.reserve(Parts.size());
+-  for (const PartStore &Part : drop_begin(Parts)) {
+-    AATags = AATags.concat(Part.Store->getAAMetadata());
+-    Stores.push_back(Part.Store);
+-    DbgLocs.push_back(Part.Store->getDebugLoc());
+-  }
+-  Store->setAAMetadata(AATags);
+-  Store->mergeDIAssignID(Stores);
+-  Store->setDebugLoc(DebugLoc::getMergedLocations(DbgLocs));
+-
+-  // Remove the old stores.
+-  for (const PartStore &Part : Parts)
+-    Part.Store->eraseFromParent();
+-
++  replacePartStores(Parts, Store);
+   return true;
+ }
+ 
+@@ -1809,6 +1817,205 @@ static bool foldConsecutiveStores(BasicBlock &BB, const DataLayout &DL,
+   return MadeChange;
+ }
+ 
++namespace {
++/// A simple integer store and its byte offset from the common base.
++struct StoreAtOffset {
++  StoreInst *Store;
++  int64_t Offset;
++
++  unsigned sizeInBytes(const DataLayout &DL) const {
++    return DL.getTypeStoreSize(Store->getValueOperand()->getType())
++        .getFixedValue();
++  }
++};
++
++struct StorePack {
++  ArrayRef<StoreAtOffset> Parts;
++  StoreInst *Last;
++  unsigned Bytes;
++  Type *StoreTy;
++  FixedVectorType *Lanes;
++};
++} // namespace
++
++// Sink each earlier write to Last. A read of a field that has not been
++// written yet is harmless, so check only the location being moved.
++static bool canSinkStores(ArrayRef<StoreAtOffset> Parts, StoreInst *Last,
++                          BatchAAResults &AA) {
++  unsigned Scanned = 0;
++  for (const StoreAtOffset &Part : Parts) {
++    if (Part.Store == Last)
++      continue;
++    MemoryLocation Loc = MemoryLocation::get(Part.Store).getWithoutAATags();
++    for (Instruction &I : make_range(std::next(Part.Store->getIterator()),
++                                     Last->getIterator())) {
++      if (isa<DbgInfoIntrinsic>(I))
++        continue;
++      if (++Scanned > MaxInstrsToScan || I.isAtomic() || I.maySynchronize() ||
++          I.isLifetimeStartOrEnd() ||
++          !isGuaranteedToTransferExecutionToSuccessor(&I) ||
++          (I.mayReadOrWriteMemory() &&
++           isModOrRefSet(AA.getModRefInfo(&I, Loc))))
++        return false;
++    }
++  }
++  return true;
++}
++
++// Take the widest legal aligned prefix at each address. Naturally aligned
++// power-of-two stores cannot straddle the end of a larger aligned store.
++static void selectStorePacks(MutableArrayRef<StoreAtOffset> Stores,
++                             const DataLayout &DL, TargetTransformInfo &TTI,
++                             BatchAAResults &AA, AssumptionCache &AC,
++                             DominatorTree &DT,
++                             SmallVectorImpl<StorePack> &Packs) {
++  llvm::stable_sort(
++      Stores, [](const auto &A, const auto &B) { return A.Offset < B.Offset; });
++  ArrayRef<StoreAtOffset> Remaining = Stores;
++  while (Remaining.size() > 1) {
++    const StoreAtOffset &First = Remaining.front();
++    StoreInst *Last = First.Store;
++    unsigned AS = First.Store->getPointerAddressSpace();
++    auto *FirstLoad = dyn_cast<LoadInst>(First.Store->getValueOperand());
++    bool ConsecutiveLoads = FirstLoad && FirstLoad->isSimple();
++    unsigned MaxVecBytes =
++        ConsecutiveLoads ? TTI.getLoadStoreVecRegBitWidth(AS) / 8 : 0;
++    unsigned Bytes = First.sizeInBytes(DL);
++    bool AllConstants = isa<ConstantInt>(Last->getValueOperand());
++    StorePack Best{};
++    for (unsigned I = 1; I < Remaining.size(); ++I) {
++      const StoreAtOffset &Part = Remaining[I];
++      // Use unsigned subtraction so even distant signed offsets are safe.
++      if (uint64_t(Part.Offset) - uint64_t(First.Offset) != Bytes)
++        break;
++      // Match the source offsets in destination address order. The loads
++      // themselves stay in place, even if the stores execute out of order.
++      if (ConsecutiveLoads) {
++        auto *LI = dyn_cast<LoadInst>(Part.Store->getValueOperand());
++        ConsecutiveLoads = LI && LI->isSimple() &&
++                           LI->getType() == FirstLoad->getType() &&
++                           LI->getPointerAddressSpace() ==
++                               FirstLoad->getPointerAddressSpace() &&
++                           LI->getPointerOperand()->getPointerOffsetFrom(
++                               FirstLoad->getPointerOperand(), DL) == Bytes;
++      }
++      Bytes += Part.sizeInBytes(DL);
++      bool FitsInteger = Bytes <= 8 && DL.fitsInLegalInteger(8 * Bytes);
++      bool CanUseLanes = ConsecutiveLoads && Bytes <= MaxVecBytes;
++      if (!FitsInteger && !CanUseLanes)
++        break;
++      if (Last->comesBefore(Part.Store))
++        Last = Part.Store;
++      // Leave constant-only runs to the backend, but keep looking for a
++      // larger pack that includes a variable field.
++      AllConstants &= isa<ConstantInt>(Part.Store->getValueOperand());
++      if (AllConstants || !isPowerOf2_32(Bytes))
++        continue;
++      Align Alignment(Bytes);
++      if (First.Store->getAlign() < Alignment &&
++          getKnownAlignment(First.Store->getPointerOperand(), DL, First.Store,
++                            &AC, &DT) < Alignment)
++        break;
++      auto Parts = Remaining.take_front(I + 1);
++      auto *Lanes = CanUseLanes
++                        ? FixedVectorType::get(FirstLoad->getType(), I + 1)
++                        : nullptr;
++      // Keep a native integer store when possible. Wider packs need a
++      // legal vector store.
++      Type *StoreTy = Lanes;
++      if (FitsInteger)
++        StoreTy = IntegerType::get(Last->getContext(), 8 * Bytes);
++      else if (!TTI.isTypeLegal(Lanes) ||
++               !TTI.isLegalToVectorizeStoreChain(Bytes, Alignment, AS) ||
++               !llvm::all_of(Parts, [&](const StoreAtOffset &P) {
++                 return TTI.isLegalToVectorizeStore(P.Store);
++               }))
++        continue;
++      if (TTI.getMemoryOpCost(Instruction::Store, StoreTy, Alignment, AS,
++                              TTI::TCK_RecipThroughput) > TTI::TCC_Basic)
++        continue;
++      if (!canSinkStores(Parts, Last, AA))
++        break;
++      Best = {Parts, Last, Bytes, StoreTy, Lanes};
++    }
++    if (Best.Last)
++      Packs.push_back(Best);
++    Remaining = Remaining.drop_front(Best.Last ? Best.Parts.size() : 1);
++  }
++}
++
++static void emitStorePack(const StorePack &Pack, const DataLayout &DL,
++                          AssumptionCache &AC, DominatorTree &DT) {
++  const StoreAtOffset &First = Pack.Parts.front();
++  IRBuilder<> B(Pack.Last);
++  Value *Packed = Pack.Lanes ? PoisonValue::get(Pack.Lanes) : nullptr;
++  unsigned Lane = 0;
++  for (const StoreAtOffset &Part : Pack.Parts) {
++    Value *V = Part.Store->getValueOperand();
++    // Poison in one field must not propagate to the other fields.
++    if (!isGuaranteedNotToBeUndefOrPoison(V, &AC, Part.Store, &DT))
++      V = B.CreateFreeze(V);
++    if (Pack.Lanes) {
++      Packed = B.CreateInsertElement(Packed, V, B.getInt32(Lane++));
++      continue;
++    }
++    V = B.CreateZExt(V, Pack.StoreTy);
++    unsigned Offset = Part.Offset - First.Offset;
++    if (DL.isBigEndian())
++      Offset = Pack.Bytes - Offset - Part.sizeInBytes(DL);
++    if (Offset)
++      V = B.CreateShl(V, 8 * Offset);
++    Packed = Packed ? B.CreateOr(Packed, V, "", /*IsDisjoint=*/true) : V;
++  }
++  if (Pack.Lanes && Pack.StoreTy->isIntegerTy())
++    Packed = B.CreateBitCast(Packed, Pack.StoreTy);
++  auto *Store = B.CreateAlignedStore(
++      Packed, First.Store->getPointerOperand(),
++      std::max(First.Store->getAlign(), Align(Pack.Bytes)));
++  replacePartStores(Pack.Parts, Store);
++  ++NumStorePacks;
++  NumStoresPackedAway += Pack.Parts.size() - 1;
++}
++
++/// Pack adjacent integer stores into wider stores.
++static bool packAdjacentStores(BasicBlock &BB, const DataLayout &DL,
++                               TargetTransformInfo &TTI, AliasAnalysis &AA,
++                               AssumptionCache &AC, DominatorTree &DT) {
++  // Independent fields can require extra shifts and ORs to save a store.
++  if (BB.getParent()->hasOptSize())
++    return false;
++
++  SmallMapVector<Value *, SmallVector<StoreAtOffset, 4>, 4> StoresByBase;
++  for (Instruction &I : BB) {
++    auto *Store = dyn_cast<StoreInst>(&I);
++    if (!Store || !Store->isSimple() ||
++        Store->getMetadata(LLVMContext::MD_nontemporal))
++      continue;
++
++    Type *Ty = Store->getValueOperand()->getType();
++    if (!Ty->isIntegerTy() || !DL.typeSizeEqualsStoreSize(Ty) ||
++        Ty->getIntegerBitWidth() >= 64)
++      continue;
++
++    Value *Ptr = Store->getPointerOperand();
++    int64_t Offset;
++    Value *Base = GetPointerBaseWithConstantOffset(Ptr, Offset, DL,
++                                                   /*AllowNonInbounds=*/false);
++    if (Base->getType() == Ptr->getType() && !Base->isSwiftError())
++      StoresByBase[Base].push_back({Store, Offset});
++  }
++
++  // Finish alias queries on the original accesses before replacing any pack.
++  BatchAAResults PackAA(AA);
++  SmallVector<StorePack, 4> Packs;
++  for (auto &[Base, Stores] : StoresByBase)
++    if (Stores.size() > 1)
++      selectStorePacks(Stores, DL, TTI, PackAA, AC, DT, Packs);
++  for (const auto &Pack : Packs)
++    emitStorePack(Pack, DL, AC, DT);
++  return !Packs.empty();
++}
++
+ /// Combine away instructions providing they are still equivalent when compared
+ /// against 0. i.e do they have any bits set.
+ static Value *optimizeShiftInOrChain(Value *V, IRBuilder<> &Builder) {
+@@ -2726,8 +2933,9 @@ static bool foldUnusualPatterns(Function &F, DominatorTree &DT,
+       }
+     }
+ 
+-    // Do this separately to avoid redundantly scanning stores multiple times.
++    // Recombine slices of a single value before packing adjacent fields.
+     MadeChange |= foldConsecutiveStores(BB, DL, TTI, AA);
++    MadeChange |= packAdjacentStores(BB, DL, TTI, AA, AC, DT);
+   }
+ 
+   // We're done with transforms, so remove dead instructions.
+diff --git a/llvm/test/Transforms/AggressiveInstCombine/X86/consecutive-integer-stores.ll b/llvm/test/Transforms/AggressiveInstCombine/X86/consecutive-integer-stores.ll
+new file mode 100644
+index 0000000000000..67ad43e89c8c5
+--- /dev/null
++++ b/llvm/test/Transforms/AggressiveInstCombine/X86/consecutive-integer-stores.ll
+@@ -0,0 +1,811 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 5
++; RUN: opt -S -passes=aggressive-instcombine < %s | FileCheck %s --check-prefixes=CHECK,LE
++; RUN: opt -S -passes=aggressive-instcombine -data-layout=E-i64:64-n8:16:32:64 < %s | FileCheck %s --check-prefixes=CHECK,BE
++; REQUIRES: x86-registered-target
++
++target datalayout = "e-i64:64-n8:16:32:64"
++target triple = "x86_64-unknown-linux-gnu"
++
++; Store addresses are contiguous even when the middle field is written last.
++define void @fill_middle_last(ptr %p, i8 noundef %a, i16 noundef %b, i8 noundef %c) {
++; LE-LABEL: define void @fill_middle_last(
++; LE-SAME: ptr [[P:%.*]], i8 noundef [[A:%.*]], i16 noundef [[B:%.*]], i8 noundef [[C:%.*]]) {
++; LE-NEXT:    [[TMP1:%.*]] = zext i8 [[A]] to i32
++; LE-NEXT:    [[TMP2:%.*]] = zext i16 [[B]] to i32
++; LE-NEXT:    [[TMP3:%.*]] = shl i32 [[TMP2]], 8
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i32 [[TMP1]], [[TMP3]]
++; LE-NEXT:    [[TMP5:%.*]] = zext i8 [[C]] to i32
++; LE-NEXT:    [[TMP6:%.*]] = shl i32 [[TMP5]], 24
++; LE-NEXT:    [[TMP7:%.*]] = or disjoint i32 [[TMP4]], [[TMP6]]
++; LE-NEXT:    store i32 [[TMP7]], ptr [[P]], align 4
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @fill_middle_last(
++; BE-SAME: ptr [[P:%.*]], i8 noundef [[A:%.*]], i16 noundef [[B:%.*]], i8 noundef [[C:%.*]]) {
++; BE-NEXT:    [[TMP1:%.*]] = zext i8 [[A]] to i32
++; BE-NEXT:    [[TMP2:%.*]] = shl i32 [[TMP1]], 24
++; BE-NEXT:    [[TMP3:%.*]] = zext i16 [[B]] to i32
++; BE-NEXT:    [[TMP4:%.*]] = shl i32 [[TMP3]], 8
++; BE-NEXT:    [[TMP5:%.*]] = or disjoint i32 [[TMP2]], [[TMP4]]
++; BE-NEXT:    [[TMP6:%.*]] = zext i8 [[C]] to i32
++; BE-NEXT:    [[TMP7:%.*]] = or disjoint i32 [[TMP5]], [[TMP6]]
++; BE-NEXT:    store i32 [[TMP7]], ptr [[P]], align 4
++; BE-NEXT:    ret void
++;
++  %p3 = getelementptr inbounds i8, ptr %p, i64 3
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 %a, ptr %p, align 4
++  store i8 %c, ptr %p3, align 1
++  store i16 %b, ptr %p1, align 1
++  ret void
++}
++
++; Partition at existing store boundaries.
++define void @stores_12_bytes(ptr align 8 %p, i32 noundef %a, i32 noundef %b, i32 noundef %c) {
++; LE-LABEL: define void @stores_12_bytes(
++; LE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]]) {
++; LE-NEXT:    [[P8:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 8
++; LE-NEXT:    [[TMP1:%.*]] = zext i32 [[A]] to i64
++; LE-NEXT:    [[TMP2:%.*]] = zext i32 [[B]] to i64
++; LE-NEXT:    [[TMP3:%.*]] = shl i64 [[TMP2]], 32
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i64 [[TMP1]], [[TMP3]]
++; LE-NEXT:    store i64 [[TMP4]], ptr [[P]], align 8
++; LE-NEXT:    store i32 [[C]], ptr [[P8]], align 8
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @stores_12_bytes(
++; BE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]]) {
++; BE-NEXT:    [[P8:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 8
++; BE-NEXT:    [[TMP1:%.*]] = zext i32 [[A]] to i64
++; BE-NEXT:    [[TMP2:%.*]] = shl i64 [[TMP1]], 32
++; BE-NEXT:    [[TMP3:%.*]] = zext i32 [[B]] to i64
++; BE-NEXT:    [[TMP4:%.*]] = or disjoint i64 [[TMP2]], [[TMP3]]
++; BE-NEXT:    store i64 [[TMP4]], ptr [[P]], align 8
++; BE-NEXT:    store i32 [[C]], ptr [[P8]], align 8
++; BE-NEXT:    ret void
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  %p8 = getelementptr inbounds i8, ptr %p, i64 8
++  store i32 %a, ptr %p, align 8
++  store i32 %b, ptr %p4, align 4
++  store i32 %c, ptr %p8, align 8
++  ret void
++}
++
++define void @stores_16_bytes(ptr align 8 %p, i32 noundef %a, i32 noundef %b, i32 noundef %c, i32 noundef %d) {
++; LE-LABEL: define void @stores_16_bytes(
++; LE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]], i32 noundef [[D:%.*]]) {
++; LE-NEXT:    [[P8:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 8
++; LE-NEXT:    [[TMP1:%.*]] = zext i32 [[A]] to i64
++; LE-NEXT:    [[TMP2:%.*]] = zext i32 [[B]] to i64
++; LE-NEXT:    [[TMP3:%.*]] = shl i64 [[TMP2]], 32
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i64 [[TMP1]], [[TMP3]]
++; LE-NEXT:    store i64 [[TMP4]], ptr [[P]], align 8
++; LE-NEXT:    [[TMP5:%.*]] = zext i32 [[C]] to i64
++; LE-NEXT:    [[TMP6:%.*]] = zext i32 [[D]] to i64
++; LE-NEXT:    [[TMP7:%.*]] = shl i64 [[TMP6]], 32
++; LE-NEXT:    [[TMP8:%.*]] = or disjoint i64 [[TMP5]], [[TMP7]]
++; LE-NEXT:    store i64 [[TMP8]], ptr [[P8]], align 8
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @stores_16_bytes(
++; BE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]], i32 noundef [[D:%.*]]) {
++; BE-NEXT:    [[P8:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 8
++; BE-NEXT:    [[TMP1:%.*]] = zext i32 [[A]] to i64
++; BE-NEXT:    [[TMP2:%.*]] = shl i64 [[TMP1]], 32
++; BE-NEXT:    [[TMP3:%.*]] = zext i32 [[B]] to i64
++; BE-NEXT:    [[TMP4:%.*]] = or disjoint i64 [[TMP2]], [[TMP3]]
++; BE-NEXT:    store i64 [[TMP4]], ptr [[P]], align 8
++; BE-NEXT:    [[TMP5:%.*]] = zext i32 [[C]] to i64
++; BE-NEXT:    [[TMP6:%.*]] = shl i64 [[TMP5]], 32
++; BE-NEXT:    [[TMP7:%.*]] = zext i32 [[D]] to i64
++; BE-NEXT:    [[TMP8:%.*]] = or disjoint i64 [[TMP6]], [[TMP7]]
++; BE-NEXT:    store i64 [[TMP8]], ptr [[P8]], align 8
++; BE-NEXT:    ret void
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  %p8 = getelementptr inbounds i8, ptr %p, i64 8
++  %p12 = getelementptr inbounds i8, ptr %p, i64 12
++  store i32 %a, ptr %p, align 8
++  store i32 %b, ptr %p4, align 4
++  store i32 %c, ptr %p8, align 8
++  store i32 %d, ptr %p12, align 4
++  ret void
++}
++
++; Build the vector in address order even when the stores execute out of order.
++define void @consecutive_loads(ptr %src, ptr %dst) {
++; CHECK-LABEL: define void @consecutive_loads(
++; CHECK-SAME: ptr [[SRC:%.*]], ptr [[DST:%.*]]) {
++; CHECK-NEXT:    [[S1:%.*]] = getelementptr inbounds i32, ptr [[SRC]], i64 1
++; CHECK-NEXT:    [[S2:%.*]] = getelementptr inbounds i32, ptr [[SRC]], i64 2
++; CHECK-NEXT:    [[S3:%.*]] = getelementptr inbounds i32, ptr [[SRC]], i64 3
++; CHECK-NEXT:    [[A:%.*]] = load i32, ptr [[SRC]], align 1
++; CHECK-NEXT:    [[B:%.*]] = load i32, ptr [[S1]], align 1
++; CHECK-NEXT:    [[C:%.*]] = load i32, ptr [[S2]], align 1
++; CHECK-NEXT:    [[D:%.*]] = load i32, ptr [[S3]], align 1
++; CHECK-NEXT:    [[TMP1:%.*]] = freeze i32 [[A]]
++; CHECK-NEXT:    [[TMP2:%.*]] = insertelement <4 x i32> poison, i32 [[TMP1]], i32 0
++; CHECK-NEXT:    [[TMP3:%.*]] = freeze i32 [[B]]
++; CHECK-NEXT:    [[TMP4:%.*]] = insertelement <4 x i32> [[TMP2]], i32 [[TMP3]], i32 1
++; CHECK-NEXT:    [[TMP5:%.*]] = freeze i32 [[C]]
++; CHECK-NEXT:    [[TMP6:%.*]] = insertelement <4 x i32> [[TMP4]], i32 [[TMP5]], i32 2
++; CHECK-NEXT:    [[TMP7:%.*]] = freeze i32 [[D]]
++; CHECK-NEXT:    [[TMP8:%.*]] = insertelement <4 x i32> [[TMP6]], i32 [[TMP7]], i32 3
++; CHECK-NEXT:    store <4 x i32> [[TMP8]], ptr [[DST]], align 16
++; CHECK-NEXT:    ret void
++;
++  %s1 = getelementptr inbounds i32, ptr %src, i64 1
++  %s2 = getelementptr inbounds i32, ptr %src, i64 2
++  %s3 = getelementptr inbounds i32, ptr %src, i64 3
++  %a = load i32, ptr %src, align 1
++  %b = load i32, ptr %s1, align 1
++  %c = load i32, ptr %s2, align 1
++  %d = load i32, ptr %s3, align 1
++  %d1 = getelementptr inbounds i32, ptr %dst, i64 1
++  %d2 = getelementptr inbounds i32, ptr %dst, i64 2
++  %d3 = getelementptr inbounds i32, ptr %dst, i64 3
++  store i32 %d, ptr %d3, align 4
++  store i32 %a, ptr %dst, align 16
++  store i32 %c, ptr %d2, align 8
++  store i32 %b, ptr %d1, align 4
++  ret void
++}
++
++; A gap between the two pairs of loads prevents a four-lane store.
++define void @gap_in_loads(ptr %src, ptr %dst) {
++; CHECK-LABEL: define void @gap_in_loads(
++; CHECK-SAME: ptr [[SRC:%.*]], ptr [[DST:%.*]]) {
++; CHECK-NEXT:    [[S1:%.*]] = getelementptr inbounds i32, ptr [[SRC]], i64 1
++; CHECK-NEXT:    [[S3:%.*]] = getelementptr inbounds i32, ptr [[SRC]], i64 3
++; CHECK-NEXT:    [[S4:%.*]] = getelementptr inbounds i32, ptr [[SRC]], i64 4
++; CHECK-NEXT:    [[A:%.*]] = load i32, ptr [[SRC]], align 4
++; CHECK-NEXT:    [[B:%.*]] = load i32, ptr [[S1]], align 4
++; CHECK-NEXT:    [[C:%.*]] = load i32, ptr [[S3]], align 4
++; CHECK-NEXT:    [[D:%.*]] = load i32, ptr [[S4]], align 4
++; CHECK-NEXT:    [[D2:%.*]] = getelementptr inbounds i32, ptr [[DST]], i64 2
++; CHECK-NEXT:    [[TMP1:%.*]] = freeze i32 [[A]]
++; CHECK-NEXT:    [[TMP2:%.*]] = insertelement <2 x i32> poison, i32 [[TMP1]], i32 0
++; CHECK-NEXT:    [[TMP3:%.*]] = freeze i32 [[B]]
++; CHECK-NEXT:    [[TMP4:%.*]] = insertelement <2 x i32> [[TMP2]], i32 [[TMP3]], i32 1
++; CHECK-NEXT:    [[TMP5:%.*]] = bitcast <2 x i32> [[TMP4]] to i64
++; CHECK-NEXT:    store i64 [[TMP5]], ptr [[DST]], align 16
++; CHECK-NEXT:    [[TMP6:%.*]] = freeze i32 [[C]]
++; CHECK-NEXT:    [[TMP7:%.*]] = insertelement <2 x i32> poison, i32 [[TMP6]], i32 0
++; CHECK-NEXT:    [[TMP8:%.*]] = freeze i32 [[D]]
++; CHECK-NEXT:    [[TMP9:%.*]] = insertelement <2 x i32> [[TMP7]], i32 [[TMP8]], i32 1
++; CHECK-NEXT:    [[TMP10:%.*]] = bitcast <2 x i32> [[TMP9]] to i64
++; CHECK-NEXT:    store i64 [[TMP10]], ptr [[D2]], align 8
++; CHECK-NEXT:    ret void
++;
++  %s1 = getelementptr inbounds i32, ptr %src, i64 1
++  %s3 = getelementptr inbounds i32, ptr %src, i64 3
++  %s4 = getelementptr inbounds i32, ptr %src, i64 4
++  %a = load i32, ptr %src, align 4
++  %b = load i32, ptr %s1, align 4
++  %c = load i32, ptr %s3, align 4
++  %d = load i32, ptr %s4, align 4
++  %d1 = getelementptr inbounds i32, ptr %dst, i64 1
++  %d2 = getelementptr inbounds i32, ptr %dst, i64 2
++  %d3 = getelementptr inbounds i32, ptr %dst, i64 3
++  store i32 %a, ptr %dst, align 16
++  store i32 %b, ptr %d1, align 4
++  store i32 %c, ptr %d2, align 8
++  store i32 %d, ptr %d3, align 4
++  ret void
++}
++
++define void @reverse_mixed_width(ptr align 4 %p, i32 noundef %word, i8 noundef %a, i16 noundef %b) {
++; LE-LABEL: define void @reverse_mixed_width(
++; LE-SAME: ptr align 4 [[P:%.*]], i32 noundef [[WORD:%.*]], i8 noundef [[A:%.*]], i16 noundef [[B:%.*]]) {
++; LE-NEXT:    [[C:%.*]] = trunc i32 [[WORD]] to i8
++; LE-NEXT:    [[TMP1:%.*]] = zext i8 [[C]] to i32
++; LE-NEXT:    [[TMP2:%.*]] = zext i8 [[A]] to i32
++; LE-NEXT:    [[TMP3:%.*]] = shl i32 [[TMP2]], 8
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i32 [[TMP1]], [[TMP3]]
++; LE-NEXT:    [[TMP5:%.*]] = zext i16 [[B]] to i32
++; LE-NEXT:    [[TMP6:%.*]] = shl i32 [[TMP5]], 16
++; LE-NEXT:    [[TMP7:%.*]] = or disjoint i32 [[TMP4]], [[TMP6]]
++; LE-NEXT:    store i32 [[TMP7]], ptr [[P]], align 4
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @reverse_mixed_width(
++; BE-SAME: ptr align 4 [[P:%.*]], i32 noundef [[WORD:%.*]], i8 noundef [[A:%.*]], i16 noundef [[B:%.*]]) {
++; BE-NEXT:    [[C:%.*]] = trunc i32 [[WORD]] to i8
++; BE-NEXT:    [[TMP1:%.*]] = zext i8 [[C]] to i32
++; BE-NEXT:    [[TMP2:%.*]] = shl i32 [[TMP1]], 24
++; BE-NEXT:    [[TMP3:%.*]] = zext i8 [[A]] to i32
++; BE-NEXT:    [[TMP4:%.*]] = shl i32 [[TMP3]], 16
++; BE-NEXT:    [[TMP5:%.*]] = or disjoint i32 [[TMP2]], [[TMP4]]
++; BE-NEXT:    [[TMP6:%.*]] = zext i16 [[B]] to i32
++; BE-NEXT:    [[TMP7:%.*]] = or disjoint i32 [[TMP5]], [[TMP6]]
++; BE-NEXT:    store i32 [[TMP7]], ptr [[P]], align 4
++; BE-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  %p2 = getelementptr inbounds i8, ptr %p, i64 2
++  %c = trunc i32 %word to i8
++  store i16 %b, ptr %p2, align 2
++  store i8 %a, ptr %p1, align 1
++  store i8 %c, ptr %p, align 4
++  ret void
++}
++
++define void @two_bytes(ptr align 2 %p, i8 noundef %a, i8 noundef %b) {
++; LE-LABEL: define void @two_bytes(
++; LE-SAME: ptr align 2 [[P:%.*]], i8 noundef [[A:%.*]], i8 noundef [[B:%.*]]) {
++; LE-NEXT:    [[TMP1:%.*]] = zext i8 [[A]] to i16
++; LE-NEXT:    [[TMP2:%.*]] = zext i8 [[B]] to i16
++; LE-NEXT:    [[TMP3:%.*]] = shl i16 [[TMP2]], 8
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i16 [[TMP1]], [[TMP3]]
++; LE-NEXT:    store i16 [[TMP4]], ptr [[P]], align 2
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @two_bytes(
++; BE-SAME: ptr align 2 [[P:%.*]], i8 noundef [[A:%.*]], i8 noundef [[B:%.*]]) {
++; BE-NEXT:    [[TMP1:%.*]] = zext i8 [[A]] to i16
++; BE-NEXT:    [[TMP2:%.*]] = shl i16 [[TMP1]], 8
++; BE-NEXT:    [[TMP3:%.*]] = zext i8 [[B]] to i16
++; BE-NEXT:    [[TMP4:%.*]] = or disjoint i16 [[TMP2]], [[TMP3]]
++; BE-NEXT:    store i16 [[TMP4]], ptr [[P]], align 2
++; BE-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 %a, ptr %p, align 1
++  store i8 %b, ptr %p1, align 1
++  ret void
++}
++
++define i32 @read_between_pairs(ptr align 8 %p, i32 noundef %a, i32 noundef %b, i32 noundef %c, i32 noundef %d) {
++; LE-LABEL: define i32 @read_between_pairs(
++; LE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]], i32 noundef [[D:%.*]]) {
++; LE-NEXT:    [[P8:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 8
++; LE-NEXT:    [[TMP1:%.*]] = zext i32 [[A]] to i64
++; LE-NEXT:    [[TMP2:%.*]] = zext i32 [[B]] to i64
++; LE-NEXT:    [[TMP3:%.*]] = shl i64 [[TMP2]], 32
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i64 [[TMP1]], [[TMP3]]
++; LE-NEXT:    store i64 [[TMP4]], ptr [[P]], align 8
++; LE-NEXT:    [[VALUE:%.*]] = load i32, ptr [[P]], align 8
++; LE-NEXT:    [[TMP5:%.*]] = zext i32 [[C]] to i64
++; LE-NEXT:    [[TMP6:%.*]] = zext i32 [[D]] to i64
++; LE-NEXT:    [[TMP7:%.*]] = shl i64 [[TMP6]], 32
++; LE-NEXT:    [[TMP8:%.*]] = or disjoint i64 [[TMP5]], [[TMP7]]
++; LE-NEXT:    store i64 [[TMP8]], ptr [[P8]], align 8
++; LE-NEXT:    ret i32 [[VALUE]]
++;
++; BE-LABEL: define i32 @read_between_pairs(
++; BE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]], i32 noundef [[D:%.*]]) {
++; BE-NEXT:    [[P8:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 8
++; BE-NEXT:    [[TMP1:%.*]] = zext i32 [[A]] to i64
++; BE-NEXT:    [[TMP2:%.*]] = shl i64 [[TMP1]], 32
++; BE-NEXT:    [[TMP3:%.*]] = zext i32 [[B]] to i64
++; BE-NEXT:    [[TMP4:%.*]] = or disjoint i64 [[TMP2]], [[TMP3]]
++; BE-NEXT:    store i64 [[TMP4]], ptr [[P]], align 8
++; BE-NEXT:    [[VALUE:%.*]] = load i32, ptr [[P]], align 8
++; BE-NEXT:    [[TMP5:%.*]] = zext i32 [[C]] to i64
++; BE-NEXT:    [[TMP6:%.*]] = shl i64 [[TMP5]], 32
++; BE-NEXT:    [[TMP7:%.*]] = zext i32 [[D]] to i64
++; BE-NEXT:    [[TMP8:%.*]] = or disjoint i64 [[TMP6]], [[TMP7]]
++; BE-NEXT:    store i64 [[TMP8]], ptr [[P8]], align 8
++; BE-NEXT:    ret i32 [[VALUE]]
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  %p8 = getelementptr inbounds i8, ptr %p, i64 8
++  %p12 = getelementptr inbounds i8, ptr %p, i64 12
++  store i32 %a, ptr %p, align 8
++  store i32 %b, ptr %p4, align 4
++  %value = load i32, ptr %p, align 8
++  store i32 %c, ptr %p8, align 8
++  store i32 %d, ptr %p12, align 4
++  ret i32 %value
++}
++
++; The read stops the first pair from merging. The second pair can still merge.
++define i32 @read_inside_first_pair(ptr align 8 %p, i32 noundef %a, i32 noundef %b, i32 noundef %c, i32 noundef %d) {
++; LE-LABEL: define i32 @read_inside_first_pair(
++; LE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]], i32 noundef [[D:%.*]]) {
++; LE-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; LE-NEXT:    [[P8:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 8
++; LE-NEXT:    store i32 [[A]], ptr [[P]], align 8
++; LE-NEXT:    [[VALUE:%.*]] = load i32, ptr [[P]], align 8
++; LE-NEXT:    store i32 [[B]], ptr [[P4]], align 4
++; LE-NEXT:    [[TMP1:%.*]] = zext i32 [[C]] to i64
++; LE-NEXT:    [[TMP2:%.*]] = zext i32 [[D]] to i64
++; LE-NEXT:    [[TMP3:%.*]] = shl i64 [[TMP2]], 32
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i64 [[TMP1]], [[TMP3]]
++; LE-NEXT:    store i64 [[TMP4]], ptr [[P8]], align 8
++; LE-NEXT:    ret i32 [[VALUE]]
++;
++; BE-LABEL: define i32 @read_inside_first_pair(
++; BE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]], i32 noundef [[D:%.*]]) {
++; BE-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; BE-NEXT:    [[P8:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 8
++; BE-NEXT:    store i32 [[A]], ptr [[P]], align 8
++; BE-NEXT:    [[VALUE:%.*]] = load i32, ptr [[P]], align 8
++; BE-NEXT:    store i32 [[B]], ptr [[P4]], align 4
++; BE-NEXT:    [[TMP1:%.*]] = zext i32 [[C]] to i64
++; BE-NEXT:    [[TMP2:%.*]] = shl i64 [[TMP1]], 32
++; BE-NEXT:    [[TMP3:%.*]] = zext i32 [[D]] to i64
++; BE-NEXT:    [[TMP4:%.*]] = or disjoint i64 [[TMP2]], [[TMP3]]
++; BE-NEXT:    store i64 [[TMP4]], ptr [[P8]], align 8
++; BE-NEXT:    ret i32 [[VALUE]]
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  %p8 = getelementptr inbounds i8, ptr %p, i64 8
++  %p12 = getelementptr inbounds i8, ptr %p, i64 12
++  store i32 %a, ptr %p, align 8
++  %value = load i32, ptr %p, align 8
++  store i32 %b, ptr %p4, align 4
++  store i32 %c, ptr %p8, align 8
++  store i32 %d, ptr %p12, align 4
++  ret i32 %value
++}
++
++define void @noalias_store(ptr align 8 %p, ptr noalias %q, i32 noundef %a, i32 noundef %b, i32 noundef %c) {
++; LE-LABEL: define void @noalias_store(
++; LE-SAME: ptr align 8 [[P:%.*]], ptr noalias [[Q:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]]) {
++; LE-NEXT:    store i32 [[C]], ptr [[Q]], align 4
++; LE-NEXT:    [[TMP1:%.*]] = zext i32 [[A]] to i64
++; LE-NEXT:    [[TMP2:%.*]] = zext i32 [[B]] to i64
++; LE-NEXT:    [[TMP3:%.*]] = shl i64 [[TMP2]], 32
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i64 [[TMP1]], [[TMP3]]
++; LE-NEXT:    store i64 [[TMP4]], ptr [[P]], align 8
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @noalias_store(
++; BE-SAME: ptr align 8 [[P:%.*]], ptr noalias [[Q:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]]) {
++; BE-NEXT:    store i32 [[C]], ptr [[Q]], align 4
++; BE-NEXT:    [[TMP1:%.*]] = zext i32 [[A]] to i64
++; BE-NEXT:    [[TMP2:%.*]] = shl i64 [[TMP1]], 32
++; BE-NEXT:    [[TMP3:%.*]] = zext i32 [[B]] to i64
++; BE-NEXT:    [[TMP4:%.*]] = or disjoint i64 [[TMP2]], [[TMP3]]
++; BE-NEXT:    store i64 [[TMP4]], ptr [[P]], align 8
++; BE-NEXT:    ret void
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  store i32 %a, ptr %p, align 8
++  store i32 %c, ptr %q, align 4
++  store i32 %b, ptr %p4, align 4
++  ret void
++}
++
++; Only the first stored value is known to be defined.
++define void @possibly_poison(ptr align 8 %p, i32 noundef %a, i32 %b) {
++; LE-LABEL: define void @possibly_poison(
++; LE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i32 [[B:%.*]]) {
++; LE-NEXT:    [[TMP1:%.*]] = zext i32 [[A]] to i64
++; LE-NEXT:    [[TMP2:%.*]] = freeze i32 [[B]]
++; LE-NEXT:    [[TMP3:%.*]] = zext i32 [[TMP2]] to i64
++; LE-NEXT:    [[TMP4:%.*]] = shl i64 [[TMP3]], 32
++; LE-NEXT:    [[TMP5:%.*]] = or disjoint i64 [[TMP1]], [[TMP4]]
++; LE-NEXT:    store i64 [[TMP5]], ptr [[P]], align 8
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @possibly_poison(
++; BE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i32 [[B:%.*]]) {
++; BE-NEXT:    [[TMP1:%.*]] = zext i32 [[A]] to i64
++; BE-NEXT:    [[TMP2:%.*]] = shl i64 [[TMP1]], 32
++; BE-NEXT:    [[TMP3:%.*]] = freeze i32 [[B]]
++; BE-NEXT:    [[TMP4:%.*]] = zext i32 [[TMP3]] to i64
++; BE-NEXT:    [[TMP5:%.*]] = or disjoint i64 [[TMP2]], [[TMP4]]
++; BE-NEXT:    store i64 [[TMP5]], ptr [[P]], align 8
++; BE-NEXT:    ret void
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  store i32 %a, ptr %p, align 8
++  store i32 %b, ptr %p4, align 4
++  ret void
++}
++
++; The tag and the first three zero bytes fill an aligned word.
++define void @tag_and_zero_bytes(ptr align 16 %p, i8 %tag) {
++; LE-LABEL: define void @tag_and_zero_bytes(
++; LE-SAME: ptr align 16 [[P:%.*]], i8 [[TAG:%.*]]) {
++; LE-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; LE-NEXT:    store i8 0, ptr [[P4]], align 4
++; LE-NEXT:    [[TMP1:%.*]] = freeze i8 [[TAG]]
++; LE-NEXT:    [[TMP2:%.*]] = zext i8 [[TMP1]] to i32
++; LE-NEXT:    store i32 [[TMP2]], ptr [[P]], align 16
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @tag_and_zero_bytes(
++; BE-SAME: ptr align 16 [[P:%.*]], i8 [[TAG:%.*]]) {
++; BE-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; BE-NEXT:    store i8 0, ptr [[P4]], align 4
++; BE-NEXT:    [[TMP1:%.*]] = freeze i8 [[TAG]]
++; BE-NEXT:    [[TMP2:%.*]] = zext i8 [[TMP1]] to i32
++; BE-NEXT:    [[TMP3:%.*]] = shl i32 [[TMP2]], 24
++; BE-NEXT:    store i32 [[TMP3]], ptr [[P]], align 16
++; BE-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 0, ptr %p1, align 1
++  %p2 = getelementptr inbounds i8, ptr %p, i64 2
++  store i16 0, ptr %p2, align 2
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  store i8 0, ptr %p4, align 4
++  store i8 %tag, ptr %p, align 16
++  ret void
++}
++
++; The load sees the old contents of the later field. Only the earlier store
++; moves, and it writes a different byte.
++define i8 @read_later_byte(ptr %p, i8 noundef %x) {
++; LE-LABEL: define i8 @read_later_byte(
++; LE-SAME: ptr [[P:%.*]], i8 noundef [[X:%.*]]) {
++; LE-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; LE-NEXT:    [[OLD:%.*]] = load i8, ptr [[P1]], align 1
++; LE-NEXT:    [[TMP1:%.*]] = zext i8 [[X]] to i16
++; LE-NEXT:    store i16 [[TMP1]], ptr [[P]], align 2
++; LE-NEXT:    ret i8 [[OLD]]
++;
++; BE-LABEL: define i8 @read_later_byte(
++; BE-SAME: ptr [[P:%.*]], i8 noundef [[X:%.*]]) {
++; BE-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; BE-NEXT:    [[OLD:%.*]] = load i8, ptr [[P1]], align 1
++; BE-NEXT:    [[TMP1:%.*]] = zext i8 [[X]] to i16
++; BE-NEXT:    [[TMP2:%.*]] = shl i16 [[TMP1]], 8
++; BE-NEXT:    store i16 [[TMP2]], ptr [[P]], align 2
++; BE-NEXT:    ret i8 [[OLD]]
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 %x, ptr %p, align 2
++  %old = load i8, ptr %p1, align 1
++  store i8 0, ptr %p1, align 1
++  ret i8 %old
++}
++
++; The read observes the first byte and prevents sinking its store.
++define i8 @read_earlier_byte(ptr %p, i8 noundef %x) {
++; CHECK-LABEL: define i8 @read_earlier_byte(
++; CHECK-SAME: ptr [[P:%.*]], i8 noundef [[X:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store i8 [[X]], ptr [[P]], align 2
++; CHECK-NEXT:    [[OLD:%.*]] = load i8, ptr [[P]], align 1
++; CHECK-NEXT:    store i8 0, ptr [[P1]], align 1
++; CHECK-NEXT:    ret i8 [[OLD]]
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 %x, ptr %p, align 2
++  %old = load i8, ptr %p, align 1
++  store i8 0, ptr %p1, align 1
++  ret i8 %old
++}
++
++; A call can exit even when it does not touch memory.
++declare void @may_exit() memory(none) nosync
++define void @implicit_exit(ptr %p, i8 %x) {
++; CHECK-LABEL: define void @implicit_exit(
++; CHECK-SAME: ptr [[P:%.*]], i8 [[X:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store i8 [[X]], ptr [[P]], align 2
++; CHECK-NEXT:    call void @may_exit()
++; CHECK-NEXT:    store i8 2, ptr [[P1]], align 1
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 %x, ptr %p, align 2
++  call void @may_exit()
++  store i8 2, ptr %p1, align 1
++  ret void
++}
++
++define void @padded_integer(ptr %p, i4 %a, i8 %b) {
++; CHECK-LABEL: define void @padded_integer(
++; CHECK-SAME: ptr [[P:%.*]], i4 [[A:%.*]], i8 [[B:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store i4 [[A]], ptr [[P]], align 2
++; CHECK-NEXT:    store i8 [[B]], ptr [[P1]], align 1
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i4 %a, ptr %p, align 2
++  store i8 %b, ptr %p1, align 1
++  ret void
++}
++
++define void @volatile_store(ptr %p, i8 %x) {
++; CHECK-LABEL: define void @volatile_store(
++; CHECK-SAME: ptr [[P:%.*]], i8 [[X:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store volatile i8 [[X]], ptr [[P]], align 2
++; CHECK-NEXT:    store i8 0, ptr [[P1]], align 1
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store volatile i8 %x, ptr %p, align 2
++  store i8 0, ptr %p1, align 1
++  ret void
++}
++
++; A wrapping GEP does not prove that both bytes belong to one object.
++define void @non_inbounds(ptr %p, i8 %x) {
++; CHECK-LABEL: define void @non_inbounds(
++; CHECK-SAME: ptr [[P:%.*]], i8 [[X:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store i8 [[X]], ptr [[P]], align 2
++; CHECK-NEXT:    store i8 0, ptr [[P1]], align 1
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr i8, ptr %p, i64 1
++  store i8 %x, ptr %p, align 2
++  store i8 0, ptr %p1, align 1
++  ret void
++}
++
++define void @mayalias_store(ptr align 8 %p, ptr %q, i32 noundef %a, i32 noundef %b, i32 noundef %c) {
++; CHECK-LABEL: define void @mayalias_store(
++; CHECK-SAME: ptr align 8 [[P:%.*]], ptr [[Q:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]], i32 noundef [[C:%.*]]) {
++; CHECK-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; CHECK-NEXT:    store i32 [[A]], ptr [[P]], align 8
++; CHECK-NEXT:    store i32 [[C]], ptr [[Q]], align 4
++; CHECK-NEXT:    store i32 [[B]], ptr [[P4]], align 4
++; CHECK-NEXT:    ret void
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  store i32 %a, ptr %p, align 8
++  store i32 %c, ptr %q, align 4
++  store i32 %b, ptr %p4, align 4
++  ret void
++}
++
++; Only the last two stores are adjacent. Leave the earlier overlapping store in place.
++define void @overlapping_stores(ptr align 8 %p, i32 noundef %a, i16 noundef %b, i16 noundef %c) {
++; LE-LABEL: define void @overlapping_stores(
++; LE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i16 noundef [[B:%.*]], i16 noundef [[C:%.*]]) {
++; LE-NEXT:    [[P2:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 2
++; LE-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; LE-NEXT:    store i32 [[A]], ptr [[P2]], align 2
++; LE-NEXT:    [[TMP1:%.*]] = zext i16 [[B]] to i32
++; LE-NEXT:    [[TMP2:%.*]] = zext i16 [[C]] to i32
++; LE-NEXT:    [[TMP3:%.*]] = shl i32 [[TMP2]], 16
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i32 [[TMP1]], [[TMP3]]
++; LE-NEXT:    store i32 [[TMP4]], ptr [[P4]], align 4
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @overlapping_stores(
++; BE-SAME: ptr align 8 [[P:%.*]], i32 noundef [[A:%.*]], i16 noundef [[B:%.*]], i16 noundef [[C:%.*]]) {
++; BE-NEXT:    [[P2:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 2
++; BE-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; BE-NEXT:    store i32 [[A]], ptr [[P2]], align 2
++; BE-NEXT:    [[TMP1:%.*]] = zext i16 [[B]] to i32
++; BE-NEXT:    [[TMP2:%.*]] = shl i32 [[TMP1]], 16
++; BE-NEXT:    [[TMP3:%.*]] = zext i16 [[C]] to i32
++; BE-NEXT:    [[TMP4:%.*]] = or disjoint i32 [[TMP2]], [[TMP3]]
++; BE-NEXT:    store i32 [[TMP4]], ptr [[P4]], align 4
++; BE-NEXT:    ret void
++;
++  %p2 = getelementptr inbounds i8, ptr %p, i64 2
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  %p6 = getelementptr inbounds i8, ptr %p, i64 6
++  store i32 %a, ptr %p2, align 2
++  store i16 %b, ptr %p4, align 4
++  store i16 %c, ptr %p6, align 2
++  ret void
++}
++
++define void @gap(ptr align 8 %p, i16 noundef %a, i16 noundef %b) {
++; CHECK-LABEL: define void @gap(
++; CHECK-SAME: ptr align 8 [[P:%.*]], i16 noundef [[A:%.*]], i16 noundef [[B:%.*]]) {
++; CHECK-NEXT:    [[P6:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 6
++; CHECK-NEXT:    store i16 [[A]], ptr [[P]], align 8
++; CHECK-NEXT:    store i16 [[B]], ptr [[P6]], align 2
++; CHECK-NEXT:    ret void
++;
++  %p6 = getelementptr inbounds i8, ptr %p, i64 6
++  store i16 %a, ptr %p, align 8
++  store i16 %b, ptr %p6, align 2
++  ret void
++}
++
++define void @insufficient_alignment(ptr align 4 %p, i32 noundef %a, i32 noundef %b) {
++; CHECK-LABEL: define void @insufficient_alignment(
++; CHECK-SAME: ptr align 4 [[P:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]]) {
++; CHECK-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; CHECK-NEXT:    store i32 [[A]], ptr [[P]], align 4
++; CHECK-NEXT:    store i32 [[B]], ptr [[P4]], align 4
++; CHECK-NEXT:    ret void
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  store i32 %a, ptr %p, align 4
++  store i32 %b, ptr %p4, align 4
++  ret void
++}
++
++define void @volatile_between(ptr align 8 %p, ptr noalias %q, i32 noundef %a, i32 noundef %b) {
++; CHECK-LABEL: define void @volatile_between(
++; CHECK-SAME: ptr align 8 [[P:%.*]], ptr noalias [[Q:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]]) {
++; CHECK-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; CHECK-NEXT:    store i32 [[A]], ptr [[P]], align 8
++; CHECK-NEXT:    [[V:%.*]] = load volatile i32, ptr [[Q]], align 4
++; CHECK-NEXT:    store i32 [[B]], ptr [[P4]], align 4
++; CHECK-NEXT:    ret void
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  store i32 %a, ptr %p, align 8
++  %v = load volatile i32, ptr %q, align 4
++  store i32 %b, ptr %p4, align 4
++  ret void
++}
++
++define void @atomic_between(ptr align 8 %p, ptr noalias %q, i32 noundef %a, i32 noundef %b) {
++; CHECK-LABEL: define void @atomic_between(
++; CHECK-SAME: ptr align 8 [[P:%.*]], ptr noalias [[Q:%.*]], i32 noundef [[A:%.*]], i32 noundef [[B:%.*]]) {
++; CHECK-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; CHECK-NEXT:    store i32 [[A]], ptr [[P]], align 8
++; CHECK-NEXT:    [[V:%.*]] = load atomic i32, ptr [[Q]] monotonic, align 4
++; CHECK-NEXT:    store i32 [[B]], ptr [[P4]], align 4
++; CHECK-NEXT:    ret void
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  store i32 %a, ptr %p, align 8
++  %v = load atomic i32, ptr %q monotonic, align 4
++  store i32 %b, ptr %p4, align 4
++  ret void
++}
++
++define i32 @lifetime_boundary(i32 noundef %a, i32 noundef %b) {
++; CHECK-LABEL: define i32 @lifetime_boundary(
++; CHECK-SAME: i32 noundef [[A:%.*]], i32 noundef [[B:%.*]]) {
++; CHECK-NEXT:    [[P:%.*]] = alloca i64, align 8
++; CHECK-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[P]])
++; CHECK-NEXT:    store i32 [[A]], ptr [[P]], align 8
++; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[P]])
++; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[P]])
++; CHECK-NEXT:    store i32 [[B]], ptr [[P4]], align 4
++; CHECK-NEXT:    [[VALUE:%.*]] = load i32, ptr [[P4]], align 4
++; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[P]])
++; CHECK-NEXT:    ret i32 [[VALUE]]
++;
++  %p = alloca i64, align 8
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  call void @llvm.lifetime.start.p0(ptr %p)
++  store i32 %a, ptr %p, align 8
++  call void @llvm.lifetime.end.p0(ptr %p)
++  call void @llvm.lifetime.start.p0(ptr %p)
++  store i32 %b, ptr %p4, align 4
++  %value = load i32, ptr %p4, align 4
++  call void @llvm.lifetime.end.p0(ptr %p)
++  ret i32 %value
++}
++
++declare void @llvm.lifetime.start.p0(ptr)
++declare void @llvm.lifetime.end.p0(ptr)
++
++; Preserve the existing single-value fold while packing two other fields.
++define void @two_kinds_of_stores(ptr noalias %p, ptr noalias %q, i16 %x, i8 noundef %a, i8 noundef %b) {
++; LE-LABEL: define void @two_kinds_of_stores(
++; LE-SAME: ptr noalias [[P:%.*]], ptr noalias [[Q:%.*]], i16 [[X:%.*]], i8 noundef [[A:%.*]], i8 noundef [[B:%.*]]) {
++; LE-NEXT:    store i16 [[X]], ptr [[P]], align 2
++; LE-NEXT:    [[TMP1:%.*]] = zext i8 [[A]] to i16
++; LE-NEXT:    [[TMP2:%.*]] = zext i8 [[B]] to i16
++; LE-NEXT:    [[TMP3:%.*]] = shl i16 [[TMP2]], 8
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i16 [[TMP1]], [[TMP3]]
++; LE-NEXT:    store i16 [[TMP4]], ptr [[Q]], align 2
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @two_kinds_of_stores(
++; BE-SAME: ptr noalias [[P:%.*]], ptr noalias [[Q:%.*]], i16 [[X:%.*]], i8 noundef [[A:%.*]], i8 noundef [[B:%.*]]) {
++; BE-NEXT:    [[LO:%.*]] = trunc i16 [[X]] to i8
++; BE-NEXT:    [[SHR:%.*]] = lshr i16 [[X]], 8
++; BE-NEXT:    [[HI:%.*]] = trunc i16 [[SHR]] to i8
++; BE-NEXT:    [[TMP1:%.*]] = freeze i8 [[LO]]
++; BE-NEXT:    [[TMP2:%.*]] = zext i8 [[TMP1]] to i16
++; BE-NEXT:    [[TMP3:%.*]] = shl i16 [[TMP2]], 8
++; BE-NEXT:    [[TMP4:%.*]] = freeze i8 [[HI]]
++; BE-NEXT:    [[TMP5:%.*]] = zext i8 [[TMP4]] to i16
++; BE-NEXT:    [[TMP6:%.*]] = or disjoint i16 [[TMP3]], [[TMP5]]
++; BE-NEXT:    store i16 [[TMP6]], ptr [[P]], align 2
++; BE-NEXT:    [[TMP7:%.*]] = zext i8 [[A]] to i16
++; BE-NEXT:    [[TMP8:%.*]] = shl i16 [[TMP7]], 8
++; BE-NEXT:    [[TMP9:%.*]] = zext i8 [[B]] to i16
++; BE-NEXT:    [[TMP10:%.*]] = or disjoint i16 [[TMP8]], [[TMP9]]
++; BE-NEXT:    store i16 [[TMP10]], ptr [[Q]], align 2
++; BE-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  %q1 = getelementptr inbounds i8, ptr %q, i64 1
++  %lo = trunc i16 %x to i8
++  store i8 %lo, ptr %p, align 2
++  store i8 %a, ptr %q, align 2
++  %shr = lshr i16 %x, 8
++  %hi = trunc i16 %shr to i8
++  store i8 %hi, ptr %p1, align 1
++  store i8 %b, ptr %q1, align 1
++  ret void
++}
++
++; Two fields in the same object, one at a negative offset.
++define void @negative_offset(ptr %p, i8 noundef %a, i8 noundef %b) {
++; LE-LABEL: define void @negative_offset(
++; LE-SAME: ptr [[P:%.*]], i8 noundef [[A:%.*]], i8 noundef [[B:%.*]]) {
++; LE-NEXT:    [[PREV:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 -1
++; LE-NEXT:    [[TMP1:%.*]] = zext i8 [[A]] to i16
++; LE-NEXT:    [[TMP2:%.*]] = zext i8 [[B]] to i16
++; LE-NEXT:    [[TMP3:%.*]] = shl i16 [[TMP2]], 8
++; LE-NEXT:    [[TMP4:%.*]] = or disjoint i16 [[TMP1]], [[TMP3]]
++; LE-NEXT:    store i16 [[TMP4]], ptr [[PREV]], align 2
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @negative_offset(
++; BE-SAME: ptr [[P:%.*]], i8 noundef [[A:%.*]], i8 noundef [[B:%.*]]) {
++; BE-NEXT:    [[PREV:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 -1
++; BE-NEXT:    [[TMP1:%.*]] = zext i8 [[A]] to i16
++; BE-NEXT:    [[TMP2:%.*]] = shl i16 [[TMP1]], 8
++; BE-NEXT:    [[TMP3:%.*]] = zext i8 [[B]] to i16
++; BE-NEXT:    [[TMP4:%.*]] = or disjoint i16 [[TMP2]], [[TMP3]]
++; BE-NEXT:    store i16 [[TMP4]], ptr [[PREV]], align 2
++; BE-NEXT:    ret void
++;
++  %prev = getelementptr inbounds i8, ptr %p, i64 -1
++  store i8 %b, ptr %p, align 1
++  store i8 %a, ptr %prev, align 2
++  ret void
++}
++
++; A non-temporal store cannot participate in an ordinary pack.
++define void @nontemporal_store(ptr %p, i8 %a, i8 %b) {
++; CHECK-LABEL: define void @nontemporal_store(
++; CHECK-SAME: ptr [[P:%.*]], i8 [[A:%.*]], i8 [[B:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store i8 [[A]], ptr [[P]], align 2, !nontemporal [[META0:![0-9]+]]
++; CHECK-NEXT:    store i8 [[B]], ptr [[P1]], align 1
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 %a, ptr %p, align 2, !nontemporal !0
++  store i8 %b, ptr %p1, align 1
++  ret void
++}
++
++; The two stores share a byte.
++define void @partial_overlap(ptr %p, i16 %a, i16 %b) {
++; CHECK-LABEL: define void @partial_overlap(
++; CHECK-SAME: ptr [[P:%.*]], i16 [[A:%.*]], i16 [[B:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store i16 [[A]], ptr [[P]], align 4
++; CHECK-NEXT:    store i16 [[B]], ptr [[P1]], align 1
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i16 %a, ptr %p, align 4
++  store i16 %b, ptr %p1, align 1
++  ret void
++}
++
++; When both fields are constants leave the stores for the backend.
++define void @all_constants(ptr %p) {
++; CHECK-LABEL: define void @all_constants(
++; CHECK-SAME: ptr [[P:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store i8 1, ptr [[P]], align 2
++; CHECK-NEXT:    store i8 3, ptr [[P1]], align 1
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 1, ptr %p, align 2
++  store i8 3, ptr %p1, align 1
++  ret void
++}
++
++define void @opt_size(ptr %p, i32 %a, i32 %b) optsize {
++; CHECK-LABEL: define void @opt_size(
++; CHECK-SAME: ptr [[P:%.*]], i32 [[A:%.*]], i32 [[B:%.*]]) #[[ATTR2:[0-9]+]] {
++; CHECK-NEXT:    [[P4:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
++; CHECK-NEXT:    store i32 [[A]], ptr [[P]], align 8
++; CHECK-NEXT:    store i32 [[B]], ptr [[P4]], align 4
++; CHECK-NEXT:    ret void
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  store i32 %a, ptr %p, align 8
++  store i32 %b, ptr %p4, align 4
++  ret void
++}
++
++!0 = !{i32 1}
++;.
++; LE: [[META0]] = !{i32 1}
++;.
++; BE: [[META0]] = !{i32 1}
++;.
