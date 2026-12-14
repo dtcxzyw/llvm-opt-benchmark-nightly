@@ -202,7 +202,7 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   %i.bg = call fast <32 x float> @llvm.sqrt.v32f32(<32 x float> %i.bf)
   %i.bh = bitcast <32 x float> %i.bg to <32 x i32>
   %i.bi = lshr <32 x i32> %i.bh, splat (i32 16)
-  %i.bj = trunc nuw nsw <32 x i32> %i.bi to <32 x i16>
+  %i.bj = trunc nuw <32 x i32> %i.bi to <32 x i16>
   store <32 x i16> %i.bj, ptr %next.gep, align 2, !tbaa !21
   %index.next = add nuw i64 %index, 32            ; 2 uses
   %i.bk = icmp eq i64 %index.next, %n.vec
@@ -236,7 +236,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %i.bt = call fast <4 x float> @llvm.sqrt.v4f32(<4 x float> %i.bs)
   %i.bu = bitcast <4 x float> %i.bt to <4 x i32>
   %i.bv = lshr <4 x i32> %i.bu, splat (i32 16)
-  %i.bw = trunc nuw nsw <4 x i32> %i.bv to <4 x i16>
+  %i.bw = trunc nuw <4 x i32> %i.bv to <4 x i16>
   store <4 x i16> %i.bw, ptr %next.gep83, align 2, !tbaa !21
   %index.next85 = add nuw i64 %index82, 4         ; 2 uses
   %i.bx = icmp eq i64 %index.next85, %n.vec81
@@ -261,7 +261,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.cc = call fast noundef nofpclass(nan inf) float @llvm.sqrt.f32(float %i.cb)
   %i.cd = bitcast float %i.cc to i32
   %i.ce = lshr i32 %i.cd, 16
-  %i.cf = trunc nuw nsw i32 %i.ce to i16
+  %i.cf = trunc nuw i32 %i.ce to i16
   store i16 %i.cf, ptr %.13557, align 2, !tbaa !21
   %i.cg = getelementptr inbounds nuw i8, ptr %.13557, i64 2
   %i.ch = add nuw nsw i32 %.258, 1                ; 2 uses
@@ -664,9 +664,9 @@ bb.b:                                             ; preds = %bb.a
   %.059 = phi i32 [ %i.ay, %.lr.ph ], [ 0, %.noexc ]
   %.03458 = phi ptr [ %i.ax, %.lr.ph ], [ %i.u, %.noexc ] ; 3 uses
   %i.w = load <16 x bfloat>, ptr %.03458, align 1, !tbaa !18 ; 2 uses
-  %i.x = fpext fast <16 x bfloat> %i.w to <16 x float> ; 3 uses
+  %i.x = fpext fast <16 x bfloat> %i.w to <16 x float> ; 2 uses
   %i.y = bitcast <16 x float> %i.x to <16 x i32>
-  %i.z = and <16 x i32> %i.y, splat (i32 -2147483648)
+  %i.z = and <16 x i32> %i.y, splat (i32 -2147483648) ; 2 uses
   %i.aa = call <16 x float> @llvm.fabs.v16f32(<16 x float> %i.x) ; 3 uses
   %i.ab = fcmp fast ole <16 x float> %i.aa, splat (float 5.000000e-01) ; 2 uses
   %i.ac = fmul fast <16 x float> %i.aa, splat (float 5.000000e-01)
@@ -681,8 +681,10 @@ bb.b:                                             ; preds = %bb.a
   %i.al = call fast noundef nofpclass(nan inf) <16 x float> @llvm.fma.v16f32(<16 x float> nofpclass(nan inf) %i.ah, <16 x float> nofpclass(nan inf) %i.ak, <16 x float> splat (float 1.000000e+00))
   %i.am = call fast noundef nofpclass(nan inf) <16 x float> @llvm.fma.v16f32(<16 x float> nofpclass(nan inf) %i.ag, <16 x float> nofpclass(nan inf) %i.aj, <16 x float> nofpclass(nan inf) %i.al)
   %i.an = fmul fast <16 x float> %i.am, %i.af     ; 2 uses
-  %6 = call <16 x float> @llvm.copysign.v16f32(<16 x float> %i.an, <16 x float> %i.x)
-  %i.ao = fsub fast <16 x float> splat (float f0x3FC90FDB), %6
+  %6 = bitcast <16 x float> %i.an to <16 x i32>
+  %7 = or <16 x i32> %i.z, %6
+  %8 = bitcast <16 x i32> %7 to <16 x float>
+  %i.ao = fsub fast <16 x float> splat (float f0x3FC90FDB), %8
   %i.ap = fcmp fast olt <16 x bfloat> %i.w, zeroinitializer
   %i.aq = select fast <16 x i1> %i.ap, <16 x float> splat (float f0x40490FDB), <16 x float> zeroinitializer
   %factor57 = fmul fast <16 x float> %i.an, splat (float 2.000000e+00)
@@ -715,9 +717,9 @@ bb.c:                                             ; preds = %._crit_edge
   %i.bh = bitcast i16 %i.bg to <16 x i1>          ; 2 uses
   %i.bi = call <16 x i16> @llvm.masked.load.v16i16.p0(ptr align 1 %.034.lcssa, <16 x i1> %i.bh, <16 x i16> zeroinitializer)
   %i.bj = bitcast <16 x i16> %i.bi to <16 x bfloat> ; 2 uses
-  %i.bk = fpext fast <16 x bfloat> %i.bj to <16 x float> ; 3 uses
+  %i.bk = fpext fast <16 x bfloat> %i.bj to <16 x float> ; 2 uses
   %i.bl = bitcast <16 x float> %i.bk to <16 x i32>
-  %i.bm = and <16 x i32> %i.bl, splat (i32 -2147483648)
+  %i.bm = and <16 x i32> %i.bl, splat (i32 -2147483648) ; 2 uses
   %i.bn = call <16 x float> @llvm.fabs.v16f32(<16 x float> %i.bk) ; 3 uses
   %i.bo = fcmp fast ole <16 x float> %i.bn, splat (float 5.000000e-01) ; 2 uses
   %i.bp = fmul fast <16 x float> %i.bn, splat (float 5.000000e-01)
@@ -732,8 +734,10 @@ bb.c:                                             ; preds = %._crit_edge
   %i.by = call fast noundef nofpclass(nan inf) <16 x float> @llvm.fma.v16f32(<16 x float> nofpclass(nan inf) %i.bu, <16 x float> nofpclass(nan inf) %i.bx, <16 x float> splat (float 1.000000e+00))
   %i.bz = call fast noundef nofpclass(nan inf) <16 x float> @llvm.fma.v16f32(<16 x float> nofpclass(nan inf) %i.bt, <16 x float> nofpclass(nan inf) %i.bw, <16 x float> nofpclass(nan inf) %i.by)
   %i.ca = fmul fast <16 x float> %i.bz, %i.bs     ; 2 uses
-  %7 = call <16 x float> @llvm.copysign.v16f32(<16 x float> %i.ca, <16 x float> %i.bk)
-  %i.cb = fsub fast <16 x float> splat (float f0x3FC90FDB), %7
+  %9 = bitcast <16 x float> %i.ca to <16 x i32>
+  %10 = or <16 x i32> %i.bm, %9
+  %11 = bitcast <16 x i32> %10 to <16 x float>
+  %i.cb = fsub fast <16 x float> splat (float f0x3FC90FDB), %11
   %i.cc = fcmp fast olt <16 x bfloat> %i.bj, zeroinitializer
   %i.cd = select fast <16 x i1> %i.cc, <16 x float> splat (float f0x40490FDB), <16 x float> zeroinitializer
   %factor = fmul fast <16 x float> %i.ca, splat (float 2.000000e+00)
@@ -1134,9 +1138,6 @@ declare <16 x float> @llvm.fabs.v16f32(<16 x float>) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <16 x bfloat> @llvm.fabs.v16bf16(<16 x bfloat>) #9
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <16 x float> @llvm.copysign.v16f32(<16 x float>, <16 x float>) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <16 x float> @llvm.maxnum.v16f32(<16 x float>, <16 x float>) #9

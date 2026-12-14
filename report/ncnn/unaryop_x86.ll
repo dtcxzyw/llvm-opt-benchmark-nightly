@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.ab = call fast noundef nofpclass(nan inf) float @llvm.sqrt.f32(float %i.aa)
   %i.ac = bitcast float %i.ab to i32
   %i.ad = lshr i32 %i.ac, 16
-  %i.ae = trunc nuw nsw i32 %i.ad to i16
+  %i.ae = trunc nuw i32 %i.ad to i16
   store i16 %i.ae, ptr %i.w, align 2, !tbaa !51
   br i1 %exitcond.not, label %._crit_edge.us, label %bb.c
 
@@ -217,7 +217,7 @@ bb.c:                                             ; preds = %.noexc.us
   %i.ak = call fast noundef nofpclass(nan inf) float @llvm.sqrt.f32(float %i.aj)
   %i.al = bitcast float %i.ak to i32
   %i.am = lshr i32 %i.al, 16
-  %i.an = trunc nuw nsw i32 %i.am to i16
+  %i.an = trunc nuw i32 %i.am to i16
   store i16 %i.an, ptr %i.af, align 2, !tbaa !51
   br i1 %exitcond.not.1, label %._crit_edge.us, label %bb.d
 
@@ -230,7 +230,7 @@ bb.d:                                             ; preds = %bb.c
   %i.at = call fast noundef nofpclass(nan inf) float @llvm.sqrt.f32(float %i.as)
   %i.au = bitcast float %i.at to i32
   %i.av = lshr i32 %i.au, 16
-  %i.aw = trunc nuw nsw i32 %i.av to i16
+  %i.aw = trunc nuw i32 %i.av to i16
   store i16 %i.aw, ptr %i.ao, align 2, !tbaa !51
   br label %._crit_edge.us
 
@@ -295,7 +295,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.bw = call fast <8 x float> @llvm.sqrt.v8f32(<8 x float> %i.bv)
   %i.bx = bitcast <8 x float> %i.bw to <8 x i32>
   %i.by = lshr <8 x i32> %i.bx, splat (i32 16)
-  %i.bz = trunc nuw nsw <8 x i32> %i.by to <8 x i16>
+  %i.bz = trunc nuw <8 x i32> %i.by to <8 x i16>
   store <8 x i16> %i.bz, ptr %next.gep, align 2, !tbaa !51
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.ca = icmp eq i64 %index.next, %n.vec
@@ -343,7 +343,7 @@ middle.block:                                     ; preds = %vector.body
   %i.cw = call fast noundef nofpclass(nan inf) float @llvm.sqrt.f32(float %i.cv)
   %i.cx = bitcast float %i.cw to i32
   %i.cy = lshr i32 %i.cx, 16
-  %i.cz = trunc nuw nsw i32 %i.cy to i16
+  %i.cz = trunc nuw i32 %i.cy to i16
   store i16 %i.cz, ptr %.12642, align 2, !tbaa !51
   %i.da = getelementptr inbounds nuw i8, ptr %.12642, i64 2
   %i.db = add nuw nsw i32 %.143, 1                ; 2 uses
