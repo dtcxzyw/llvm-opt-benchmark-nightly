@@ -205,65 +205,72 @@ _ZN4llvm9StringMapIN5clang12dependencies22PrebuiltModuleASTAttrsENS_15MallocAllo
   store ptr null, ptr %2, align 8, !tbaa !590
   %i.bl = load <2 x ptr>, ptr %5, align 8, !tbaa !205
   store <2 x ptr> %i.bl, ptr %8, align 16, !tbaa !205
-  %i.bm = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
-  %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 16
+  store <2 x ptr> splat (ptr null), ptr %5, align 8, !tbaa !205
+  %i.bm = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 3 uses
+  %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   %i.bo = load <2 x ptr>, ptr %i.bn, align 8, !tbaa !205
   store <2 x ptr> %i.bo, ptr %i.bm, align 16, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %5, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.bn, align 8, !tbaa !205
   %i.bp = getelementptr inbounds nuw i8, ptr %8, i64 32 ; 4 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 2 uses
   %i.br = load <2 x ptr>, ptr %i.bq, align 8, !tbaa !205
   store <2 x ptr> %i.br, ptr %i.bp, align 16, !tbaa !205
-  %i.bs = getelementptr inbounds nuw i8, ptr %8, i64 48 ; 14 uses
-  %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 48
+  store <2 x ptr> splat (ptr null), ptr %i.bq, align 8, !tbaa !205
+  %i.bs = getelementptr inbounds nuw i8, ptr %8, i64 48 ; 15 uses
+  %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 2 uses
   %i.bu = load <2 x ptr>, ptr %i.bt, align 8, !tbaa !205
   store <2 x ptr> %i.bu, ptr %i.bs, align 16, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.bq, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.bt, align 8, !tbaa !205
   %i.bv = getelementptr inbounds nuw i8, ptr %8, i64 64 ; 3 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %5, i64 64 ; 2 uses
   %i.bx = load <2 x ptr>, ptr %i.bw, align 8, !tbaa !205
   store <2 x ptr> %i.bx, ptr %i.bv, align 16, !tbaa !205
-  %i.by = getelementptr inbounds nuw i8, ptr %8, i64 80
-  %i.bz = getelementptr inbounds nuw i8, ptr %5, i64 80
+  store <2 x ptr> splat (ptr null), ptr %i.bw, align 8, !tbaa !205
+  %i.by = getelementptr inbounds nuw i8, ptr %8, i64 80 ; 2 uses
+  %i.bz = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 2 uses
   %i.ca = load <2 x ptr>, ptr %i.bz, align 8, !tbaa !205
   store <2 x ptr> %i.ca, ptr %i.by, align 16, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.bw, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.bz, align 8, !tbaa !205
   %i.cb = getelementptr inbounds nuw i8, ptr %8, i64 96 ; 2 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %5, i64 96 ; 2 uses
   %i.cd = load <2 x ptr>, ptr %i.cc, align 8, !tbaa !205
   store <2 x ptr> %i.cd, ptr %i.cb, align 16, !tbaa !205
-  %i.ce = getelementptr inbounds nuw i8, ptr %8, i64 112
-  %i.cf = getelementptr inbounds nuw i8, ptr %5, i64 112
+  store <2 x ptr> splat (ptr null), ptr %i.cc, align 8, !tbaa !205
+  %i.ce = getelementptr inbounds nuw i8, ptr %8, i64 112 ; 2 uses
+  %i.cf = getelementptr inbounds nuw i8, ptr %5, i64 112 ; 2 uses
   %i.cg = load <2 x ptr>, ptr %i.cf, align 8, !tbaa !205
   store <2 x ptr> %i.cg, ptr %i.ce, align 16, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.cc, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.cf, align 8, !tbaa !205
   %i.ch = getelementptr inbounds nuw i8, ptr %8, i64 128 ; 4 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %5, i64 128 ; 2 uses
   %i.cj = load <2 x ptr>, ptr %i.ci, align 8, !tbaa !205
   store <2 x ptr> %i.cj, ptr %i.ch, align 16, !tbaa !205
-  %i.ck = getelementptr inbounds nuw i8, ptr %8, i64 144
-  %i.cl = getelementptr inbounds nuw i8, ptr %5, i64 144
+  store <2 x ptr> splat (ptr null), ptr %i.ci, align 8, !tbaa !205
+  %i.ck = getelementptr inbounds nuw i8, ptr %8, i64 144 ; 2 uses
+  %i.cl = getelementptr inbounds nuw i8, ptr %5, i64 144 ; 2 uses
   %i.cm = load <2 x ptr>, ptr %i.cl, align 8, !tbaa !205
   store <2 x ptr> %i.cm, ptr %i.ck, align 16, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.ci, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.cl, align 8, !tbaa !205
   %i.cn = getelementptr inbounds nuw i8, ptr %8, i64 160 ; 8 uses
   %i.co = getelementptr inbounds nuw i8, ptr %5, i64 160 ; 2 uses
   %i.cp = load <2 x ptr>, ptr %i.co, align 8, !tbaa !205
   store <2 x ptr> %i.cp, ptr %i.cn, align 16, !tbaa !205
-  %i.cq = getelementptr inbounds nuw i8, ptr %8, i64 176 ; 4 uses
-  %i.cr = getelementptr inbounds nuw i8, ptr %5, i64 176
+  store <2 x ptr> splat (ptr null), ptr %i.co, align 8, !tbaa !205
+  %i.cq = getelementptr inbounds nuw i8, ptr %8, i64 176 ; 5 uses
+  %i.cr = getelementptr inbounds nuw i8, ptr %5, i64 176 ; 2 uses
   %i.cs = load <2 x ptr>, ptr %i.cr, align 8, !tbaa !205
   store <2 x ptr> %i.cs, ptr %i.cq, align 16, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.co, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.cr, align 8, !tbaa !205
   %i.ct = getelementptr inbounds nuw i8, ptr %8, i64 192 ; 2 uses
   %i.cu = getelementptr inbounds nuw i8, ptr %5, i64 192 ; 2 uses
   %i.cv = load <2 x ptr>, ptr %i.cu, align 8, !tbaa !205
   store <2 x ptr> %i.cv, ptr %i.ct, align 16, !tbaa !205
-  %i.cw = getelementptr inbounds nuw i8, ptr %8, i64 208
-  %i.cx = getelementptr inbounds nuw i8, ptr %5, i64 208
+  store <2 x ptr> splat (ptr null), ptr %i.cu, align 8, !tbaa !205
+  %i.cw = getelementptr inbounds nuw i8, ptr %8, i64 208 ; 2 uses
+  %i.cx = getelementptr inbounds nuw i8, ptr %5, i64 208 ; 2 uses
   %i.cy = load <2 x ptr>, ptr %i.cx, align 8, !tbaa !205
   store <2 x ptr> %i.cy, ptr %i.cw, align 16, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.cu, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.cx, align 8, !tbaa !205
   call void @_ZN5clang18CompilerInvocation22resetNonModularOptionsEv(ptr noundef nonnull align 8 dereferenceable(224) %8) #22, !noalias !999
   call void @_ZN5clang18CompilerInvocation31clearImplicitModuleBuildOptionsEv(ptr noundef nonnull align 8 dereferenceable(224) %8) #22, !noalias !999
   %i.cz = load ptr, ptr %i.bs, align 16, !tbaa !274, !noalias !999
@@ -666,54 +673,61 @@ _ZL34makeCommonInvocationForModuleBuildN5clang18CompilerInvocationE.exit: ; pred
   %i.kt = getelementptr inbounds nuw i8, ptr %0, i64 632
   %i.ku = load <2 x ptr>, ptr %8, align 16, !tbaa !205
   store <2 x ptr> %i.ku, ptr %i.kt, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %8, align 16, !tbaa !205
   %i.kv = getelementptr inbounds nuw i8, ptr %0, i64 648
   %i.kw = load <2 x ptr>, ptr %i.bm, align 16, !tbaa !205
   store <2 x ptr> %i.kw, ptr %i.kv, align 8, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %8, align 16, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.bm, align 16, !tbaa !205
   %i.kx = getelementptr inbounds nuw i8, ptr %0, i64 664
   %i.ky = load <2 x ptr>, ptr %i.bp, align 16, !tbaa !205
   store <2 x ptr> %i.ky, ptr %i.kx, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.bp, align 16, !tbaa !205
   %i.kz = getelementptr inbounds nuw i8, ptr %0, i64 680
   store ptr %i.kh, ptr %i.kz, align 8, !tbaa !274
   %i.la = getelementptr inbounds nuw i8, ptr %0, i64 688
   %i.lb = load <2 x ptr>, ptr %i.ks, align 8, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.bp, align 16, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.bs, align 16, !tbaa !205
   store <2 x ptr> %i.lb, ptr %i.la, align 8, !tbaa !205
   %i.lc = getelementptr inbounds nuw i8, ptr %0, i64 704
   %i.ld = load <2 x ptr>, ptr %i.kr, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.bv, align 16, !tbaa !205
   store <2 x ptr> %i.ld, ptr %i.lc, align 8, !tbaa !205
   %i.le = getelementptr inbounds nuw i8, ptr %0, i64 720
   %i.lf = load <2 x ptr>, ptr %i.kq, align 8, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.bv, align 16, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.by, align 16, !tbaa !205
   store <2 x ptr> %i.lf, ptr %i.le, align 8, !tbaa !205
   %i.lg = getelementptr inbounds nuw i8, ptr %0, i64 736
   %i.lh = load <2 x ptr>, ptr %i.kp, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.cb, align 16, !tbaa !205
   store <2 x ptr> %i.lh, ptr %i.lg, align 8, !tbaa !205
   %i.li = getelementptr inbounds nuw i8, ptr %0, i64 752
   %i.lj = load <2 x ptr>, ptr %i.ko, align 8, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.cb, align 16, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.ce, align 16, !tbaa !205
   store <2 x ptr> %i.lj, ptr %i.li, align 8, !tbaa !205
   %i.lk = getelementptr inbounds nuw i8, ptr %0, i64 768
   %i.ll = load <2 x ptr>, ptr %i.kn, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.ch, align 16, !tbaa !205
   store <2 x ptr> %i.ll, ptr %i.lk, align 8, !tbaa !205
   %i.lm = getelementptr inbounds nuw i8, ptr %0, i64 784
   %i.ln = load <2 x ptr>, ptr %i.km, align 8, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.ch, align 16, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.ck, align 16, !tbaa !205
   store <2 x ptr> %i.ln, ptr %i.lm, align 8, !tbaa !205
   %i.lo = getelementptr inbounds nuw i8, ptr %0, i64 800
   %i.lp = load <2 x ptr>, ptr %i.kl, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.cn, align 16, !tbaa !205
   store <2 x ptr> %i.lp, ptr %i.lo, align 8, !tbaa !205
   %i.lq = getelementptr inbounds nuw i8, ptr %0, i64 816
   %i.lr = load <2 x ptr>, ptr %i.kk, align 8, !tbaa !205
-  store <4 x ptr> splat (ptr null), ptr %i.cn, align 16, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.cq, align 16, !tbaa !205
   store <2 x ptr> %i.lr, ptr %i.lq, align 8, !tbaa !205
   %i.ls = getelementptr inbounds nuw i8, ptr %0, i64 832
   %i.lt = load <2 x ptr>, ptr %i.kj, align 8, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.ct, align 16, !tbaa !205
   store <2 x ptr> %i.lt, ptr %i.ls, align 8, !tbaa !205
   %i.lu = getelementptr inbounds nuw i8, ptr %0, i64 848
   %i.lv = load ptr, ptr %i.ki, align 8, !tbaa !626
   store ptr %i.lv, ptr %i.lu, align 8, !tbaa !626
-  store <4 x ptr> splat (ptr null), ptr %i.ct, align 16, !tbaa !205
+  store <2 x ptr> splat (ptr null), ptr %i.cw, align 16, !tbaa !205
   call void @_ZN5clang22CompilerInvocationBaseD2Ev(ptr noundef nonnull align 8 dead_on_return(224) dereferenceable(224) %8) #22
   %i.lw = getelementptr inbounds nuw i8, ptr %0, i64 928
   store i8 0, ptr %i.lw, align 8, !tbaa !587

@@ -204,16 +204,14 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueTINtNtCs4wP2HXfJTCR_5alloc2rc2RcINtNtB4_
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs9_NtCsgbWeKYPjk8w_3syn5parseNtB5_11ParseBuffer4fork(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr nofree noundef nonnull readonly align 8 captures(none) %1) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 7 uses
+  %i.a = alloca [32 x i8], align 16               ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.c = load i32, ptr %i.b, align 8, !noundef !4
   %i.d = load <2 x ptr>, ptr %1, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  store i64 1, ptr %i.a, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 16
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i8 0, ptr %i.e, align 8
+  store i8 0, ptr %i.e, align 16
   tail call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #18, !noalias !583
   %i.f = tail call noundef align 8 dereferenceable_or_null(32) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef 32, i64 noundef 8) #18, !noalias !583 ; 3 uses
   %i.g = icmp eq ptr %i.f, null
@@ -242,7 +240,7 @@ bb.e:                                             ; preds = %bb.c
   resume { ptr, i32 } %i.h
 
 _RNvMNtCs4wP2HXfJTCR_5alloc5boxedINtB2_3BoxINtNtB4_2rc7RcInnerINtNtCsj6eKBz9Db1c_4core4cell4CellNtNtCsgbWeKYPjk8w_3syn5parse10UnexpectedEEE3newB1z_.exit: ; preds = %bb.a
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.f, ptr noundef nonnull align 8 dereferenceable(32) %i.a, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.f, ptr noundef nonnull align 16 dereferenceable(32) %i.a, i64 32, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 %i.c, ptr %i.j, align 8
@@ -645,7 +643,7 @@ switch.lookup:
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvNtCsgbWeKYPjk8w_3syn5parse22tokens_to_parse_buffer(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(16) %1) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 7 uses
+  %i.a = alloca [32 x i8], align 16               ; 6 uses
   %i.b = tail call noundef i32 @_RNvMsi_Cs6et67aoV1xO_11proc_macro2NtB5_4Span9call_site()
   %i.c = load ptr, ptr %1, align 8, !nonnull !4, !noundef !4 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -665,11 +663,9 @@ bb.b:                                             ; preds = %bb.b, %bb.a
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  store i64 1, ptr %i.a, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 16
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i8 0, ptr %i.l, align 8
+  store i8 0, ptr %i.l, align 16
   tail call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #18, !noalias !639
   %i.m = tail call noundef align 8 dereferenceable_or_null(32) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef 32, i64 noundef 8) #18, !noalias !639 ; 3 uses
   %i.n = icmp eq ptr %i.m, null
@@ -698,7 +694,7 @@ bb.g:                                             ; preds = %bb.e
   resume { ptr, i32 } %i.o
 
 _RNvMNtCs4wP2HXfJTCR_5alloc5boxedINtB2_3BoxINtNtB4_2rc7RcInnerINtNtCsj6eKBz9Db1c_4core4cell4CellNtNtCsgbWeKYPjk8w_3syn5parse10UnexpectedEEE3newB1z_.exit: ; preds = %bb.c
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.m, ptr noundef nonnull align 8 dereferenceable(32) %i.a, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.m, ptr noundef nonnull align 16 dereferenceable(32) %i.a, i64 32, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 %i.b, ptr %i.q, align 8
@@ -1101,7 +1097,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc2rc2RcINtNtB4_4
 define void @_RNvXNtNtCsgbWeKYPjk8w_3syn5parse11discouragedNtB4_11ParseBufferNtB2_11Speculative10advance_to(ptr nofree noundef nonnull align 8 captures(none) %0, ptr nofree noundef nonnull align 8 captures(none) %1) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
-  %i.b = alloca [32 x i8], align 8                ; 7 uses
+  %i.b = alloca [32 x i8], align 16               ; 6 uses
   %i.c = alloca [16 x i8], align 8                ; 5 uses
   %i.d = alloca [16 x i8], align 8                ; 5 uses
   %i.e = alloca [16 x i8], align 8                ; 6 uses
@@ -1242,11 +1238,9 @@ bb.p:                                             ; preds = %.body
 _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCsgbWeKYPjk8w_3syn5parse10UnexpectedEBF_.exit: ; preds = %bb.m, %bb.l, %bb.n
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  store i64 1, ptr %i.b, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %i.b, align 16
   %i.ar = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i8 0, ptr %i.ar, align 8
+  store i8 0, ptr %i.ar, align 16
   call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #18, !noalias !770
   %i.as = call noundef align 8 dereferenceable_or_null(32) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef 32, i64 noundef 8) #18, !noalias !770 ; 3 uses
   %i.at = icmp eq ptr %i.as, null
@@ -1272,7 +1266,7 @@ bb.s:                                             ; preds = %bb.r
   unreachable
 
 bb.t:                                             ; preds = %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCsgbWeKYPjk8w_3syn5parse10UnexpectedEBF_.exit
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.as, ptr noundef nonnull align 8 dereferenceable(32) %i.b, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.as, ptr noundef nonnull align 16 dereferenceable(32) %i.b, i64 32, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.aw = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
@@ -1675,7 +1669,7 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvYNvYNtNtCsgbWeKYPjk8w_3syn4expr5IndexNtNtB9_5parse5Parse5parseNtBE_6Parser9parse_strB9_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 7 uses
+  %i.a = alloca [32 x i8], align 16               ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 4 uses
   %i.c = alloca [24 x i8], align 8                ; 6 uses
   %i.d = alloca [24 x i8], align 8                ; 8 uses
@@ -1731,11 +1725,9 @@ bb.d:                                             ; preds = %bb.d, %.noexc.i
 
 bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !862
-  store i64 1, ptr %i.a, align 8, !noalias !862
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %3, align 8, !noalias !862
+  store <2 x i64> splat (i64 1), ptr %i.a, align 16, !noalias !862
   %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i8 0, ptr %i.v, align 8, !noalias !862
+  store i8 0, ptr %i.v, align 16, !noalias !862
   call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #18, !noalias !863
   %i.w = call noundef align 8 dereferenceable_or_null(32) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef 32, i64 noundef 8) #18, !noalias !863 ; 3 uses
   %i.x = icmp eq ptr %i.w, null
@@ -1772,7 +1764,7 @@ bb.i:                                             ; preds = %bb.ak, %bb.y, %bb.c
   br label %.body.i
 
 bb.j:                                             ; preds = %bb.e
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.w, ptr noundef nonnull align 8 dereferenceable(32) %i.a, i64 32, i1 false), !noalias !862
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.w, ptr noundef nonnull align 16 dereferenceable(32) %i.a, i64 32, i1 false), !noalias !862
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !862
   %i.ab = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   store i32 %i.o, ptr %i.ab, align 8, !alias.scope !861, !noalias !860

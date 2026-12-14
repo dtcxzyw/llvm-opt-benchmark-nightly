@@ -202,7 +202,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define ptr @lean_option_get_or_block(ptr noundef %0) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %struct.timespec, align 8           ; 6 uses
+  %1 = alloca %struct.timespec, align 16          ; 5 uses
   %2 = alloca %"class.lean::option_ref", align 8  ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #30
   store ptr %0, ptr %2, align 8, !tbaa !31
@@ -267,16 +267,11 @@ _ZN4lean10object_refD2Ev.exit8:                   ; preds = %bb.g, %bb.h, %bb.i
 
 bb.k:                                             ; preds = %bb.a
   invoke void @lean_panic(ptr noundef nonnull @.str.26, i1 noundef zeroext true)
-          to label %.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.l unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-.preheader:                                       ; preds = %bb.k
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  br label %bb.l
-
-bb.l:                                             ; preds = %.preheader, %bb.o
+bb.l:                                             ; preds = %bb.k, %bb.o
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #30
-  store i64 9223372036854775807, ptr %1, align 8, !tbaa !133
-  store i64 0, ptr %3, align 8, !tbaa !134
+  store <2 x i64> <i64 9223372036854775807, i64 0>, ptr %1, align 16, !tbaa !32
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.n, %bb.l
@@ -350,7 +345,7 @@ define hidden void @_ZN4lean13initialize_ioEv() local_unnamed_addr #0 personalit
 bb.a:
   %i.a = tail call ptr @lean_register_external_class(ptr noundef nonnull @_ZN4leanL19io_handle_finalizerEPv, ptr noundef nonnull @_ZN4leanL17io_handle_foreachEPvP11lean_object) ; 2 uses
   store ptr %i.a, ptr @_ZN4leanL26g_io_handle_external_classE, align 8, !tbaa !9
-  %i.b = load ptr, ptr @stdout, align 8, !tbaa !135
+  %i.b = load ptr, ptr @stdout, align 8, !tbaa !132
   tail call void @lean_inc_heartbeat()
   %i.c = tail call noalias ptr @mi_malloc_small(i64 noundef 24) #30 ; 6 uses
   %i.d = icmp eq ptr %i.c, null
@@ -371,7 +366,7 @@ _ZN4lean14io_wrap_handleEP8_IO_FILE.exit:         ; preds = %bb.a
   %i.h = tail call ptr @lean_stream_of_handle(ptr noundef nonnull %i.c) ; 2 uses
   store ptr %i.h, ptr @_ZN4leanL15g_stream_stdoutE, align 8, !tbaa !9
   tail call void @lean_mark_persistent(ptr noundef %i.h)
-  %i.i = load ptr, ptr @stderr, align 8, !tbaa !135
+  %i.i = load ptr, ptr @stderr, align 8, !tbaa !132
   %i.j = load ptr, ptr @_ZN4leanL26g_io_handle_external_classE, align 8, !tbaa !9
   tail call void @lean_inc_heartbeat()
   %i.k = tail call noalias ptr @mi_malloc_small(i64 noundef 24) #30 ; 6 uses
@@ -393,7 +388,7 @@ _ZN4lean14io_wrap_handleEP8_IO_FILE.exit1:        ; preds = %_ZN4lean14io_wrap_h
   %i.p = tail call ptr @lean_stream_of_handle(ptr noundef nonnull %i.k) ; 2 uses
   store ptr %i.p, ptr @_ZN4leanL15g_stream_stderrE, align 8, !tbaa !9
   tail call void @lean_mark_persistent(ptr noundef %i.p)
-  %i.q = load ptr, ptr @stdin, align 8, !tbaa !135
+  %i.q = load ptr, ptr @stdin, align 8, !tbaa !132
   %i.r = load ptr, ptr @_ZN4leanL26g_io_handle_external_classE, align 8, !tbaa !9
   tail call void @lean_inc_heartbeat()
   %i.s = tail call noalias ptr @mi_malloc_small(i64 noundef 24) #30 ; 6 uses
@@ -796,8 +791,5 @@ attributes #37 = { cold }
 !129 = distinct !{!129, !43}
 !130 = distinct !{!130, !43}
 !131 = !{!128}
-!132 = !{!"_ZTS8timespec", !15, i64 0, !15, i64 8}
-!133 = !{!132, !15, i64 0}
-!134 = !{!132, !15, i64 8}
-!135 = !{!39, !39, i64 0}
+!132 = !{!39, !39, i64 0}
 end_hunk_1

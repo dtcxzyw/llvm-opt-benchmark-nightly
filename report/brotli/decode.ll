@@ -205,7 +205,7 @@ define internal fastcc range(i32 -31, 3) i32 @ReadHuffmanCode(i64 noundef %0, i6
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 14 uses
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 6 uses
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 904 ; 11 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %4, i64 896 ; 9 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %4, i64 896 ; 8 uses
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 2634 ; 8 uses
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 2616 ; 3 uses
   switch i32 %.promoted197, label %.critedge [
@@ -608,13 +608,8 @@ ReadCodeLengthCodeLengths.exit:                   ; preds = %._crit_edge.i101
   %i.fa = getelementptr inbounds nuw i8, ptr %4, i64 2536
   store <4 x i32> <i32 -4, i32 -3, i32 -2, i32 -1>, ptr %i.fa, align 8, !tbaa !44
   store <8 x i16> splat (i16 -1), ptr %i.ez, align 2, !tbaa !98
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 888
-  store i64 0, ptr %5, align 8, !tbaa !156
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 880
-  store i64 8, ptr %6, align 8, !tbaa !159
-  store i64 0, ptr %i.h, align 8, !tbaa !158
   %i.fb = getelementptr inbounds nuw i8, ptr %4, i64 872
-  store i64 0, ptr %i.fb, align 8, !tbaa !160
+  store <4 x i64> <i64 0, i64 8, i64 0, i64 0>, ptr %i.fb, align 8, !tbaa !36
   store i64 32768, ptr %i.g, align 8, !tbaa !157
   store i32 5, ptr %i.b, align 8, !tbaa !66
   br label %.loopexit162

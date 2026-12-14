@@ -205,7 +205,7 @@ _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12co
   %i.df = getelementptr inbounds nuw i8, ptr %i.dd, i64 216 ; 2 uses
   %i.dg = load i64, ptr %i.df, align 8, !tbaa !39 ; 2 uses
   %.not.i.i.i.i.i.i.i.i56 = icmp eq i64 %i.dg, 12
-  %i.dh = getelementptr inbounds nuw i8, ptr %i.dd, i64 224 ; 2 uses
+  %i.dh = getelementptr inbounds nuw i8, ptr %i.dd, i64 224
   %i.di = load i64, ptr %i.dh, align 8            ; 2 uses
   %.not8.i.i.i.i.i.i.i.i57 = icmp eq i64 %i.di, 12
   %or.cond.i.i.i.i.i.i.i.i58 = select i1 %.not.i.i.i.i.i.i.i.i56, i1 %.not8.i.i.i.i.i.i.i.i57, i1 false
@@ -234,8 +234,7 @@ bb.q:                                             ; preds = %bb.p
   br label %_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i61
 
 _ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i61: ; preds = %.sink.split.i.i.i.i.i.i.i.i.i60, %bb.p
-  store i64 12, ptr %i.df, align 8, !tbaa !39
-  store i64 12, ptr %i.dh, align 8, !tbaa !40
+  store <2 x i64> splat (i64 12), ptr %i.df, align 8, !tbaa !23
   br label %.lr.ph.i.preheader.i.i.i.i.i.i.i
 
 .lr.ph.i.preheader.i.i.i.i.i.i.i:                 ; preds = %_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i61, %_ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12core_cast_opIfdEEKNS_3MapIKNS0_IfLi4ELi12ELi0ELi4ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEERS1_RKNS_9DenseBaseIT_EE.exit
@@ -279,7 +278,7 @@ _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12co
   %i.ef = getelementptr inbounds nuw i8, ptr %i.ed, i64 240 ; 2 uses
   %i.eg = load i64, ptr %i.ef, align 8, !tbaa !39 ; 2 uses
   %.not.i.i.i.i.i.i.i.i63 = icmp eq i64 %i.eg, 4
-  %i.eh = getelementptr inbounds nuw i8, ptr %i.ed, i64 248 ; 2 uses
+  %i.eh = getelementptr inbounds nuw i8, ptr %i.ed, i64 248
   %i.ei = load i64, ptr %i.eh, align 8            ; 2 uses
   %.not8.i.i.i.i.i.i.i.i64 = icmp eq i64 %i.ei, 4
   %or.cond.i.i.i.i.i.i.i.i65 = select i1 %.not.i.i.i.i.i.i.i.i63, i1 %.not8.i.i.i.i.i.i.i.i64, i1 false
@@ -308,8 +307,7 @@ bb.t:                                             ; preds = %bb.s
   br label %_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i68
 
 _ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i68: ; preds = %.sink.split.i.i.i.i.i.i.i.i.i67, %bb.s
-  store i64 4, ptr %i.ef, align 8, !tbaa !39
-  store i64 4, ptr %i.eh, align 8, !tbaa !40
+  store <2 x i64> splat (i64 4), ptr %i.ef, align 8, !tbaa !23
   br label %_ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12core_cast_opIfdEEKNS_3MapIKNS0_IfLi4ELi4ELi0ELi4ELi4EEELi0ENS_6StrideILi0ELi0EEEEEEEEERS1_RKNS_9DenseBaseIT_EE.exit
 
 _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12core_cast_opIfdEEKNS_3MapIKNS0_IfLi4ELi4ELi0ELi4ELi4EEELi0ENS_6StrideILi0ELi0EEEEEEEEERS1_RKNS_9DenseBaseIT_EE.exit: ; preds = %_ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12core_cast_opIfdEEKNS_3MapIKNS0_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEERS1_RKNS_9DenseBaseIT_EE.exit, %_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i68
@@ -334,7 +332,7 @@ _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12co
   %i.ey = getelementptr inbounds nuw i8, ptr %i.ew, i64 264 ; 2 uses
   %i.ez = load i64, ptr %i.ey, align 8, !tbaa !39 ; 2 uses
   %.not.i.i.i.i.i.i.i.i71 = icmp eq i64 %i.ez, 12
-  %i.fa = getelementptr inbounds nuw i8, ptr %i.ew, i64 272 ; 2 uses
+  %i.fa = getelementptr inbounds nuw i8, ptr %i.ew, i64 272
   %i.fb = load i64, ptr %i.fa, align 8            ; 2 uses
   %.not8.i.i.i.i.i.i.i.i72 = icmp eq i64 %i.fb, 12
   %or.cond.i.i.i.i.i.i.i.i73 = select i1 %.not.i.i.i.i.i.i.i.i71, i1 %.not8.i.i.i.i.i.i.i.i72, i1 false
@@ -363,8 +361,7 @@ bb.v:                                             ; preds = %bb.u
   br label %_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i76
 
 _ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i76: ; preds = %.sink.split.i.i.i.i.i.i.i.i.i75, %bb.u
-  store i64 12, ptr %i.ey, align 8, !tbaa !39
-  store i64 12, ptr %i.fa, align 8, !tbaa !40
+  store <2 x i64> splat (i64 12), ptr %i.ey, align 8, !tbaa !23
   br label %.lr.ph.i.preheader.i.i.i.i.i.i.i77
 
 .lr.ph.i.preheader.i.i.i.i.i.i.i77:               ; preds = %_ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i76, %_ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12core_cast_opIfdEEKNS_3MapIKNS0_IfLi4ELi4ELi0ELi4ELi4EEELi0ENS_6StrideILi0ELi0EEEEEEEEERS1_RKNS_9DenseBaseIT_EE.exit

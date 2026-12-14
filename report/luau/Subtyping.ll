@@ -205,13 +205,14 @@ _ZN4Luau12TypeMismatchC2EOS0_.exit:               ; preds = %bb.b, %_ZNKSt7__cxx
   store i8 0, ptr %i.e, align 8, !tbaa !108
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 64
+  %2 = load ptr, ptr %i.p, align 8, !tbaa !888
+  store ptr %2, ptr %i.o, align 8, !tbaa !888
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   store ptr null, ptr %i.q, align 8, !tbaa !391
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %2 = load <2 x ptr>, ptr %i.p, align 8, !tbaa !84
-  store ptr null, ptr %i.r, align 8, !tbaa !391
-  store <2 x ptr> %2, ptr %i.o, align 8, !tbaa !84
-  store ptr null, ptr %i.p, align 8, !tbaa !888
+  %3 = load ptr, ptr %i.r, align 8, !tbaa !391
+  store <2 x ptr> splat (ptr null), ptr %i.p, align 8, !tbaa !84
+  store ptr %3, ptr %i.q, align 8, !tbaa !391
   ret void
 }
 

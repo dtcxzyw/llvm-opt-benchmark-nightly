@@ -204,15 +204,13 @@ bb.a:
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !36
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !38   ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 72
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !20   ; 34 uses
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !20   ; 33 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 76
   %i.j = load i32, ptr %i.i, align 4, !tbaa !51   ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
   store ptr null, ptr %i.a, align 8, !tbaa !57
-  %1 = getelementptr inbounds nuw i8, ptr %i.h, i64 80
-  store i64 4294967296, ptr %1, align 8, !tbaa !48
-  %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 88
-  store i64 4294967296, ptr %i.k, align 8, !tbaa !48
+  %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 80
+  store <2 x i64> splat (i64 4294967296), ptr %i.k, align 8, !tbaa !48
   %i.l = getelementptr inbounds nuw i8, ptr %i.h, i64 144
   %i.m = load i32, ptr %i.l, align 8, !tbaa !28
   %.not = icmp eq i32 %i.m, 0

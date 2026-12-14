@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %.tail17.thread
 
 bb.o:                                             ; preds = %.tail17.thread, %.tail17
   %i.bo = load ptr, ptr %i.m, align 8, !tbaa !71
-  %i.bp = call ptr @mpool_calloc(ptr noundef %i.bo, i64 noundef 1, i64 noundef 128) #20 ; 26 uses
+  %i.bp = call ptr @mpool_calloc(ptr noundef %i.bo, i64 noundef 1, i64 noundef 128) #20 ; 25 uses
   %.not99 = icmp eq ptr %i.bp, null
   br i1 %.not99, label %.loopexit, label %bb.p
 
@@ -315,9 +315,7 @@ bb.w:                                             ; preds = %.tail25.thread
 
 sub_030:                                          ; preds = %.tail25.thread, %.tail25
   %i.db = getelementptr inbounds nuw i8, ptr %i.bp, i64 48
-  %6 = getelementptr inbounds nuw i8, ptr %i.bp, i64 56
-  store i64 4294967295, ptr %6, align 8, !tbaa !135
-  store i64 4294967295, ptr %i.db, align 8, !tbaa !135
+  store <2 x i64> splat (i64 4294967295), ptr %i.db, align 8, !tbaa !135
   %i.dc = load ptr, ptr %i.h, align 8, !tbaa !49  ; 3 uses
   %i.dd = load i8, ptr %i.dc, align 1
   %.not142 = icmp eq i8 %i.dd, 42
@@ -720,7 +718,7 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %bb.m, %bb.o, %bb.i
   %i.bc = load ptr, ptr %i.k, align 8, !tbaa !71
-  %i.bd = call ptr @mpool_calloc(ptr noundef %i.bc, i64 noundef 1, i64 noundef 128) #20 ; 47 uses
+  %i.bd = call ptr @mpool_calloc(ptr noundef %i.bc, i64 noundef 1, i64 noundef 128) #20 ; 44 uses
   %.not147 = icmp eq ptr %i.bd, null
   br i1 %.not147, label %.loopexit, label %bb.q
 
@@ -889,9 +887,7 @@ bb.ae:                                            ; preds = %.critedge
 
 bb.af:                                            ; preds = %.tail201
   %i.dl = getelementptr inbounds nuw i8, ptr %i.bd, i64 48
-  %5 = getelementptr inbounds nuw i8, ptr %i.bd, i64 56
-  store i64 4294967295, ptr %5, align 8, !tbaa !135
-  store i64 4294967295, ptr %i.dl, align 8, !tbaa !135
+  store <2 x i64> splat (i64 4294967295), ptr %i.dl, align 8, !tbaa !135
   br label %sub_0206
 
 sub_0206:                                         ; preds = %bb.ab, %bb.ad, %bb.af
@@ -957,9 +953,7 @@ bb.ak:                                            ; preds = %.critedge192
 
 bb.al:                                            ; preds = %.tail205
   %i.ej = getelementptr inbounds nuw i8, ptr %i.bd, i64 64
-  %6 = getelementptr inbounds nuw i8, ptr %i.bd, i64 72
-  store i64 4294967295, ptr %6, align 8, !tbaa !135
-  store i64 4294967295, ptr %i.ej, align 8, !tbaa !135
+  store <2 x i64> splat (i64 4294967295), ptr %i.ej, align 8, !tbaa !135
   br label %sub_0210
 
 sub_0210:                                         ; preds = %bb.ah, %bb.aj, %bb.al
@@ -1025,9 +1019,7 @@ bb.aq:                                            ; preds = %.critedge194
 
 bb.ar:                                            ; preds = %.tail209
   %i.fh = getelementptr inbounds nuw i8, ptr %i.bd, i64 80
-  %7 = getelementptr inbounds nuw i8, ptr %i.bd, i64 88
-  store i64 4294967295, ptr %7, align 8, !tbaa !135
-  store i64 4294967295, ptr %i.fh, align 8, !tbaa !135
+  store <2 x i64> splat (i64 4294967295), ptr %i.fh, align 8, !tbaa !135
   br label %sub_0214
 
 sub_0214:                                         ; preds = %bb.an, %bb.ap, %bb.ar

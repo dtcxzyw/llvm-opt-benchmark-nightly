@@ -204,7 +204,7 @@ bb.dw:                                            ; preds = %bb.du
   %i.ve = add nsw i64 %i.vd, 4
   %i.vf = and i64 %i.ve, -8
   %i.vg = add i64 %i.vf, %.1.lcssa                ; 3 uses
-  %i.vh = call ptr @b3Alloc(i64 noundef %i.vg) #13 ; 24 uses
+  %i.vh = call ptr @b3Alloc(i64 noundef %i.vg) #13 ; 25 uses
   %.not = icmp eq ptr %i.vh, null, !nosanitize !9
   br i1 %.not, label %bb.eb, label %bb.ec, !prof !20, !nosanitize !9
 
@@ -286,7 +286,9 @@ bb.ee:                                            ; preds = %bb.ec
   %i.wj = getelementptr inbounds nuw i8, ptr %i.vh, i64 48
   store i32 0, ptr %i.wj, align 8, !tbaa !193
   %i.wk = getelementptr inbounds nuw i8, ptr %i.vh, i64 56
-  store <4 x ptr> splat (ptr null), ptr %i.wk, align 8, !tbaa !82
+  store <2 x ptr> splat (ptr null), ptr %i.wk, align 8, !tbaa !82
+  %15 = getelementptr inbounds nuw i8, ptr %i.vh, i64 72
+  store <2 x ptr> splat (ptr null), ptr %15, align 8, !tbaa !82
   %i.wl = getelementptr inbounds nuw i8, ptr %i.vh, i64 88
   store i32 0, ptr %i.wl, align 8, !tbaa !194
   %i.wm = getelementptr inbounds nuw i8, ptr %i.vh, i64 24 ; 2 uses

@@ -14,7 +14,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
   store ptr null, ptr %i.b, align 8, !tbaa !12
   store ptr null, ptr %1, align 8, !tbaa !14
-  %i.c = tail call noalias dereferenceable_or_null(56) ptr @malloc(i64 noundef 56) #10 ; 11 uses
+  %i.c = tail call noalias dereferenceable_or_null(56) ptr @malloc(i64 noundef 56) #10 ; 10 uses
   %.not = icmp eq ptr %i.c, null
   br i1 %.not, label %bb.f, label %bb.b
 
@@ -35,7 +35,6 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
-  store ptr null, ptr %i.c, align 8, !tbaa !23
   %i.g = load ptr, ptr %i.a, align 8, !tbaa !10   ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   store ptr %i.g, ptr %i.h, align 8, !tbaa !17
@@ -43,17 +42,16 @@ bb.e:                                             ; preds = %bb.c
   %i.j = zext i1 %i.i to i32
   %i.k = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   store i32 %i.j, ptr %i.k, align 8, !tbaa !18
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store ptr null, ptr %2, align 8, !tbaa !24
+  store <2 x ptr> splat (ptr null), ptr %i.c, align 8, !tbaa !23
   %i.l = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  store i32 0, ptr %i.l, align 8, !tbaa !25
+  store i32 0, ptr %i.l, align 8, !tbaa !24
   %i.m = getelementptr inbounds nuw i8, ptr %i.c, i64 36
   store i32 0, ptr %i.m, align 4, !tbaa !19
   %i.n = load ptr, ptr %i.b, align 8, !tbaa !12
   %i.o = getelementptr inbounds nuw i8, ptr %i.c, i64 40
   store ptr %i.n, ptr %i.o, align 8, !tbaa !20
   %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 48
-  store i32 %0, ptr %i.p, align 8, !tbaa !26
+  store i32 %0, ptr %i.p, align 8, !tbaa !25
   store ptr %i.c, ptr %1, align 8, !tbaa !14
   br label %bb.f
 
@@ -218,7 +216,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  store ptr null, ptr %1, align 8, !tbaa !27
+  store ptr null, ptr %1, align 8, !tbaa !26
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -387,9 +385,8 @@ attributes #10 = { nounwind allocsize(0) }
 !20 = !{!16, !11, i64 40}
 !21 = !{!"SUNErrHandler_", !11, i64 0, !8, i64 8, !8, i64 16}
 !22 = !{!21, !11, i64 0}
-!23 = !{!16, !8, i64 0}
-!24 = !{!16, !15, i64 8}
-!25 = !{!16, !5, i64 16}
-!26 = !{!16, !5, i64 48}
-!27 = !{!15, !15, i64 0}
+!23 = !{!8, !8, i64 0}
+!24 = !{!16, !5, i64 16}
+!25 = !{!16, !5, i64 48}
+!26 = !{!15, !15, i64 0}
 end_hunk_0

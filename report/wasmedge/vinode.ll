@@ -202,7 +202,7 @@ bb.a:
   %i.z = getelementptr inbounds nuw i8, ptr %15, i64 168
   %i.aa = getelementptr inbounds nuw i8, ptr %13, i64 176 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %17, i64 8 ; 3 uses
-  %i.ac = getelementptr inbounds nuw i8, ptr %16, i64 8 ; 3 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %16, i64 8 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %15, i64 176 ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %15, i64 192 ; 2 uses
@@ -605,9 +605,8 @@ bb.db:                                            ; preds = %_ZSt8exchangeISt10s
   %i.lp = getelementptr inbounds nuw i8, ptr %i.ln, i64 8 ; 2 uses
   store ptr null, ptr %i.lp, align 8, !tbaa !68
   %i.lq = load ptr, ptr %i.ac, align 8, !tbaa !68
-  store ptr null, ptr %i.ac, align 8, !tbaa !68
+  store <2 x ptr> splat (ptr null), ptr %16, align 16, !tbaa !12
   store ptr %i.lq, ptr %i.lp, align 8, !tbaa !68
-  store ptr null, ptr %16, align 16, !tbaa !67
   %i.lr = getelementptr inbounds nuw i8, ptr %i.ln, i64 16
   store ptr %i.lr, ptr %i.h, align 8, !tbaa !78
   br label %_ZNSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE9push_backEOS5_.exit
@@ -1010,7 +1009,7 @@ bb.a:
   %4 = alloca %"class.cxx20::expected.4", align 8 ; 18 uses
   %5 = alloca %"class.WasmEdge::Host::WASI::INode", align 8 ; 14 uses
   %i.a = alloca i64, align 8                      ; 6 uses
-  %6 = alloca %"class.std::shared_ptr", align 16  ; 7 uses
+  %6 = alloca %"class.std::shared_ptr", align 16  ; 6 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
@@ -1072,11 +1071,9 @@ _ZNSt12__shared_ptrIN8WasmEdge4Host4WASI6VINodeELN9__gnu_cxx12_Lock_policyE2EED2
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19, !noalias !157
   store i8 1, ptr %0, align 8, !tbaa !58
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.aa = load <2 x ptr>, ptr %6, align 16, !tbaa !12
-  store ptr null, ptr %8, align 8, !tbaa !68
   store <2 x ptr> %i.aa, ptr %i.z, align 8, !tbaa !12
-  store ptr null, ptr %6, align 16, !tbaa !67
+  store <2 x ptr> splat (ptr null), ptr %6, align 16, !tbaa !12
   %i.ab = load ptr, ptr %7, align 8, !tbaa !46    ; 2 uses
   %i.ac = icmp eq ptr %i.ab, %i.x
   br i1 %i.ac, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
@@ -1479,25 +1476,21 @@ _ZNKSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE12_M_check_len
   tail call void @llvm.assume(i1 %.not.i)
   %i.o = shl nuw nsw i64 %i.l, 4
   %i.p = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.o) #21 ; 5 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.n
-  %i.q = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.n
   %i.r = load <2 x ptr>, ptr %2, align 8, !tbaa !12
-  store ptr null, ptr %i.q, align 8, !tbaa !68
-  store <2 x ptr> %i.r, ptr %3, align 8, !tbaa !12
-  store ptr null, ptr %2, align 8, !tbaa !67
+  store <2 x ptr> %i.r, ptr %i.q, align 8, !tbaa !12
+  store <2 x ptr> splat (ptr null), ptr %2, align 8, !tbaa !12
   %.not10.i.i.i = icmp eq ptr %i.c, %1
   br i1 %.not10.i.i.i, label %_ZNSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNKSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE12_M_check_lenEmPKc.exit, %.lr.ph.i.i.i
   %.012.i.i.i = phi ptr [ %i.u, %.lr.ph.i.i.i ], [ %i.p, %_ZNKSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE12_M_check_lenEmPKc.exit ] ; 2 uses
-  %.0911.i.i.i = phi ptr [ %i.t, %.lr.ph.i.i.i ], [ %i.c, %_ZNKSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE12_M_check_lenEmPKc.exit ] ; 4 uses
+  %.0911.i.i.i = phi ptr [ %i.t, %.lr.ph.i.i.i ], [ %i.c, %_ZNKSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE12_M_check_lenEmPKc.exit ] ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !178)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !179)
-  %4 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 8
   %i.s = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !tbaa !12, !alias.scope !179
-  store ptr null, ptr %4, align 8, !tbaa !68, !alias.scope !179
   store <2 x ptr> %i.s, ptr %.012.i.i.i, align 8, !tbaa !12, !alias.scope !178
-  store ptr null, ptr %.0911.i.i.i, align 8, !tbaa !67, !alias.scope !179
+  store <2 x ptr> splat (ptr null), ptr %.0911.i.i.i, align 8, !tbaa !12, !alias.scope !179
   %i.t = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.t, %1
@@ -1511,14 +1504,12 @@ _ZNSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE11_S_relocateEP
 
 .lr.ph.i.i.i17:                                   ; preds = %_ZNSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit, %.lr.ph.i.i.i17
   %.012.i.i.i18 = phi ptr [ %i.y, %.lr.ph.i.i.i17 ], [ %i.v, %_ZNSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit ] ; 2 uses
-  %.0911.i.i.i19 = phi ptr [ %i.x, %.lr.ph.i.i.i17 ], [ %1, %_ZNSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit ] ; 4 uses
+  %.0911.i.i.i19 = phi ptr [ %i.x, %.lr.ph.i.i.i17 ], [ %1, %_ZNSt6vectorISt10shared_ptrIN8WasmEdge4Host4WASI6VINodeEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit ] ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !180)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !181)
-  %5 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 8
   %i.w = load <2 x ptr>, ptr %.0911.i.i.i19, align 8, !tbaa !12, !alias.scope !181
-  store ptr null, ptr %5, align 8, !tbaa !68, !alias.scope !181
   store <2 x ptr> %i.w, ptr %.012.i.i.i18, align 8, !tbaa !12, !alias.scope !180
-  store ptr null, ptr %.0911.i.i.i19, align 8, !tbaa !67, !alias.scope !181
+  store <2 x ptr> splat (ptr null), ptr %.0911.i.i.i19, align 8, !tbaa !12, !alias.scope !181
   %i.x = getelementptr inbounds nuw i8, ptr %.0911.i.i.i19, i64 16 ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %.012.i.i.i18, i64 16 ; 2 uses
   %.not.i.i.i20 = icmp eq ptr %i.x, %i.b

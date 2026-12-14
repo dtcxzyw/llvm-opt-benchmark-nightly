@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %.body13
 define linkonce_odr hidden void @_ZN8WasmEdge5AsyncIN5cxx208expectedISt6vectorISt4pairINS_7VariantIJjimlfdonDv2_mDv2_lDv4_jDv4_iDv8_tDv8_sDv16_hDv16_aDv4_fDv2_dNS_10RefVariantEEEENS_7ValTypeEESaISJ_EENS_7ErrCodeEEEEC2INS_8Executor8ExecutorEJPKNS_7Runtime8Instance16FunctionInstanceENS1_4spanIKSH_Lm18446744073709551615EEENSX_IKSI_Lm18446744073709551615EEEEJRSW_S3_ISH_SaISH_EES3_ISI_SaISI_EEEEEMT_FSN_DpT0_ERS17_DpOT1_(ptr noundef nonnull align 8 dereferenceable(56) %0, i64 %1, i64 %2, ptr noundef nonnull align 8 dereferenceable(328) %3, ptr noundef nonnull align 8 dereferenceable(8) %4, ptr noundef nonnull align 8 dereferenceable(24) %5, ptr noundef nonnull align 8 dereferenceable(24) %6) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %7 = alloca %"class.std::unique_ptr.729", align 8 ; 6 uses
-  %8 = alloca %"class.std::promise", align 8      ; 12 uses
+  %8 = alloca %"class.std::promise", align 16     ; 12 uses
   %9 = alloca %"class.std::future", align 16      ; 9 uses
   %10 = alloca %"class.std::thread", align 8      ; 7 uses
   %11 = alloca %class.anon.707, align 8           ; 17 uses
@@ -220,7 +220,7 @@ bb.a:
   store ptr @_ZNSt17_Function_handlerIFvvEZN8WasmEdge5AsyncIN5cxx208expectedISt6vectorISt4pairINS1_7VariantIJjimlfdonDv2_mDv2_lDv4_jDv4_iDv8_tDv8_sDv16_hDv16_aDv4_fDv2_dNS1_10RefVariantEEEENS1_7ValTypeEESaISL_EENS1_7ErrCodeEEEEC1INS1_8Executor8ExecutorEJPKNS1_7Runtime8Instance16FunctionInstanceENS3_4spanIKSJ_Lm18446744073709551615EEENSZ_IKSK_Lm18446744073709551615EEEEJRSY_S5_ISJ_SaISJ_EES5_ISK_SaISK_EEEEEMT_FSP_DpT0_ERS19_DpOT1_EUlvE_E10_M_managerERSt9_Any_dataRKS1K_St18_Manager_operation, ptr %i.c, align 8, !tbaa !97
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #24
   tail call void @llvm.experimental.noalias.scope.decl(metadata !437)
-  %i.f = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 4 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 3 uses
   %i.g = invoke noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #28
           to label %.noexc unwind label %bb.ab, !noalias !438 ; 9 uses
 
@@ -241,7 +241,7 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %i.g, i64 40
   store i32 0, ptr %i.n, align 8, !tbaa !443, !noalias !437
   store ptr %i.g, ptr %i.f, align 8, !tbaa !182, !alias.scope !437
-  store ptr %i.j, ptr %8, align 8, !tbaa !184, !alias.scope !437
+  store ptr %i.j, ptr %8, align 16, !tbaa !184, !alias.scope !437
   %i.o = invoke noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #28
           to label %bb.b unwind label %bb.d       ; 4 uses
 
@@ -267,10 +267,10 @@ bb.e:                                             ; preds = %bb.b
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVNSt13__future_base7_ResultIN5cxx208expectedISt6vectorISt4pairIN8WasmEdge7VariantIJjimlfdonDv2_mDv2_lDv4_jDv4_iDv8_tDv8_sDv16_hDv16_aDv4_fDv2_dNS5_10RefVariantEEEENS5_7ValTypeEESaISK_EENS5_7ErrCodeEEEEE, i64 16), ptr %i.o, align 8, !tbaa !78
   %i.t = getelementptr inbounds nuw i8, ptr %i.o, i64 48
   store i8 0, ptr %i.t, align 8, !tbaa !189
-  store ptr %i.o, ptr %i.s, align 8, !tbaa !191
+  store ptr %i.o, ptr %i.s, align 16, !tbaa !191
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #24
   tail call void @llvm.experimental.noalias.scope.decl(metadata !444)
-  %i.u = load ptr, ptr %8, align 8, !tbaa !193, !noalias !444 ; 3 uses
+  %i.u = load ptr, ptr %8, align 16, !tbaa !193, !noalias !444 ; 3 uses
   store ptr %i.u, ptr %9, align 16, !tbaa !193, !alias.scope !444
   %i.v = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 2 uses
   %i.w = load ptr, ptr %i.f, align 8, !tbaa !182, !noalias !444 ; 3 uses
@@ -431,17 +431,16 @@ _ZNSt14__basic_futureIN5cxx208expectedISt6vectorISt4pairIN8WasmEdge7VariantIJjim
   %.fca.1.gep = getelementptr inbounds nuw i8, ptr %11, i64 8
   store i64 %2, ptr %.fca.1.gep, align 8
   %i.bp = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 3 uses
-  %i.bq = load ptr, ptr %8, align 8, !tbaa !193   ; 2 uses
+  %i.bq = load ptr, ptr %8, align 16, !tbaa !193  ; 2 uses
   store ptr %i.bq, ptr %i.bp, align 8, !tbaa !193
-  %i.br = getelementptr inbounds nuw i8, ptr %11, i64 24 ; 2 uses
+  %i.br = getelementptr inbounds nuw i8, ptr %11, i64 24
   %i.bs = load ptr, ptr %i.f, align 8, !tbaa !182 ; 2 uses
-  store ptr null, ptr %i.f, align 8, !tbaa !182
   store ptr %i.bs, ptr %i.br, align 8, !tbaa !182
-  store ptr null, ptr %8, align 8, !tbaa !193
+  store <2 x ptr> splat (ptr null), ptr %8, align 16, !tbaa !98
   %i.bt = getelementptr inbounds nuw i8, ptr %11, i64 32 ; 2 uses
-  %i.bu = load i64, ptr %i.s, align 8, !tbaa !191 ; 2 uses
+  %i.bu = load i64, ptr %i.s, align 16, !tbaa !191 ; 2 uses
   store i64 %i.bu, ptr %i.bt, align 8, !tbaa !191
-  store ptr null, ptr %i.s, align 8, !tbaa !191
+  store ptr null, ptr %i.s, align 16, !tbaa !191
   %i.bv = getelementptr inbounds nuw i8, ptr %11, i64 40 ; 3 uses
   %i.bw = load ptr, ptr %6, align 8, !tbaa !122   ; 2 uses
   store ptr %i.bw, ptr %i.bv, align 8, !tbaa !122
@@ -486,9 +485,8 @@ _ZNSt14__basic_futureIN5cxx208expectedISt6vectorISt4pairIN8WasmEdge7VariantIJjim
   %i.cr = getelementptr inbounds nuw i8, ptr %i.co, i64 24
   store ptr %i.bq, ptr %i.cr, align 8, !tbaa !193
   %i.cs = getelementptr inbounds nuw i8, ptr %i.co, i64 32
-  store ptr null, ptr %i.br, align 8, !tbaa !182
   store ptr %i.bs, ptr %i.cs, align 8, !tbaa !182
-  store ptr null, ptr %i.bp, align 8, !tbaa !193
+  store <2 x ptr> splat (ptr null), ptr %i.bp, align 8, !tbaa !98
   %i.ct = getelementptr inbounds nuw i8, ptr %i.co, i64 40
   store i64 %i.bu, ptr %i.ct, align 8, !tbaa !191
   store ptr null, ptr %i.bt, align 8, !tbaa !191

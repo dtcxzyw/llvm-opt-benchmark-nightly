@@ -182,7 +182,7 @@ bb.a:
   %i.b = alloca ptr, align 8                      ; 6 uses
   %0 = alloca %"class.Eigen::Matrix.25", align 8  ; 10 uses
   %1 = alloca %"class.Eigen::Matrix.25", align 8  ; 10 uses
-  %2 = alloca %"class.Eigen::Matrix", align 8     ; 6 uses
+  %2 = alloca %"class.Eigen::Matrix", align 8     ; 5 uses
   %3 = alloca %"class.Eigen::Matrix", align 8     ; 6 uses
   %4 = alloca %"class.Eigen::Matrix", align 8     ; 8 uses
   %5 = alloca %"class.Eigen::Matrix", align 8     ; 4 uses
@@ -482,10 +482,8 @@ bb.w:                                             ; preds = %_ZN5Eigen8internal2
 
 _ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i97: ; preds = %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i
   store ptr %i.bz, ptr %2, align 8, !tbaa !30
-  %15 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 4, ptr %15, align 8, !tbaa !31
-  %i.cc = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 4, ptr %i.cc, align 8, !tbaa !32
+  %i.cc = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store <2 x i64> splat (i64 4), ptr %i.cc, align 8, !tbaa !14
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %i.bz, ptr noundef nonnull align 8 dereferenceable(128) %i.c, i64 128, i1 false)
   %i.cd = tail call noalias dereferenceable_or_null(32) ptr @malloc(i64 noundef 32) #22 ; 3 uses
   %i.ce = icmp eq ptr %i.cd, null

@@ -205,7 +205,7 @@ _ZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_T_.exit: ; preds = %bb
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden ptr @_ZN3fmt3v116detail21default_arg_formatterIcEclIfEENS0_14basic_appenderIcEET_(ptr noundef nonnull align 8 dereferenceable(32) %0, float noundef %1) local_unnamed_addr #6 comdat align 2 {
 bb.a:
-  %2 = alloca %"struct.fmt::v11::format_specs", align 8 ; 5 uses
+  %2 = alloca %"struct.fmt::v11::format_specs", align 16 ; 4 uses
   %3 = alloca %class.anon.34, align 8             ; 5 uses
   %4 = alloca %"struct.fmt::v11::format_specs", align 4 ; 4 uses
   %5 = alloca %"struct.fmt::v11::detail::dragonbox::decimal_fp", align 8 ; 4 uses
@@ -221,9 +221,7 @@ bb.a:
 _ZN3fmt3v116detail15write_nonfiniteIcNS0_14basic_appenderIcEEEET0_S5_bNS0_12format_specsENS0_4sign4typeE.exit.i: ; preds = %bb.a
   %.0.i = trunc nuw nsw i32 %.lobit.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  store i64 -4294967296, ptr %2, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 72057594574798848, ptr %6, align 8
+  store <2 x i64> <i64 -4294967296, i64 72057594574798848>, ptr %2, align 16
   %i.d = fcmp uno float %1, 0.000000e+00
   %i.e = select i1 %i.d, ptr @.str.23, ptr @.str.25
   %.not8.not.i.i = icmp sgt i32 %i.a, -1
@@ -256,7 +254,7 @@ _ZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEfTnNSt9enable_ifIXsr13is_fast_
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden ptr @_ZN3fmt3v116detail21default_arg_formatterIcEclIdEENS0_14basic_appenderIcEET_(ptr noundef nonnull align 8 dereferenceable(32) %0, double noundef %1) local_unnamed_addr #6 comdat align 2 {
 bb.a:
-  %2 = alloca %"struct.fmt::v11::format_specs", align 8 ; 5 uses
+  %2 = alloca %"struct.fmt::v11::format_specs", align 16 ; 4 uses
   %3 = alloca %class.anon.34, align 8             ; 5 uses
   %4 = alloca %"struct.fmt::v11::format_specs", align 4 ; 4 uses
   %5 = alloca %"struct.fmt::v11::detail::dragonbox::decimal_fp.14", align 8 ; 5 uses
@@ -272,9 +270,7 @@ bb.a:
 _ZN3fmt3v116detail15write_nonfiniteIcNS0_14basic_appenderIcEEEET0_S5_bNS0_12format_specsENS0_4sign4typeE.exit.i: ; preds = %bb.a
   %.0.i = trunc nuw nsw i64 %.lobit.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  store i64 -4294967296, ptr %2, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 72057594574798848, ptr %6, align 8
+  store <2 x i64> <i64 -4294967296, i64 72057594574798848>, ptr %2, align 16
   %i.d = fcmp uno double %1, 0.000000e+00
   %i.e = select i1 %i.d, ptr @.str.23, ptr @.str.25
   %.not8.not.i.i = icmp sgt i64 %i.a, -1
@@ -677,11 +673,11 @@ bb.a:
   %6 = alloca %"class.fmt::v11::context", align 8 ; 7 uses
   %7 = alloca %class.anon.73, align 8             ; 5 uses
   %8 = alloca %"struct.fmt::v11::format_specs", align 4 ; 10 uses
-  %9 = alloca %"struct.fmt::v11::format_specs", align 8 ; 5 uses
+  %9 = alloca %"struct.fmt::v11::format_specs", align 16 ; 4 uses
   %10 = alloca %class.anon.34, align 8            ; 5 uses
   %11 = alloca %"struct.fmt::v11::format_specs", align 4 ; 4 uses
   %12 = alloca %"struct.fmt::v11::detail::dragonbox::decimal_fp.14", align 8 ; 5 uses
-  %13 = alloca %"struct.fmt::v11::format_specs", align 8 ; 5 uses
+  %13 = alloca %"struct.fmt::v11::format_specs", align 16 ; 4 uses
   %14 = alloca %class.anon.34, align 8            ; 5 uses
   %15 = alloca %"struct.fmt::v11::format_specs", align 4 ; 4 uses
   %16 = alloca %"struct.fmt::v11::detail::dragonbox::decimal_fp", align 8 ; 4 uses
@@ -904,9 +900,7 @@ bb.r:                                             ; preds = %_ZN3fmt3v116detail7
 _ZN3fmt3v116detail15write_nonfiniteIcNS0_14basic_appenderIcEEEET0_S5_bNS0_12format_specsENS0_4sign4typeE.exit.i.i: ; preds = %bb.r
   %.0.i.i = trunc nuw nsw i32 %.lobit.i.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %13)
-  store i64 -4294967296, ptr %13, align 8
-  %21 = getelementptr inbounds nuw i8, ptr %13, i64 8
-  store i64 72057594574798848, ptr %21, align 8
+  store <2 x i64> <i64 -4294967296, i64 72057594574798848>, ptr %13, align 16
   %i.bt = fcmp uno float %.sroa.0122.0..sroa.0122.0..sroa.0122.0.131, 0.000000e+00
   %i.bu = select i1 %i.bt, ptr @.str.23, ptr @.str.25
   %.not8.not.i.i.i = icmp sgt i32 %.sroa.0122.0..sroa.0122.0..sroa.0122.0.133, -1
@@ -945,9 +939,7 @@ bb.t:                                             ; preds = %_ZN3fmt3v116detail7
 _ZN3fmt3v116detail15write_nonfiniteIcNS0_14basic_appenderIcEEEET0_S5_bNS0_12format_specsENS0_4sign4typeE.exit.i.i59: ; preds = %bb.t
   %.0.i.i60 = trunc nuw nsw i64 %.lobit.i.i56 to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %9)
-  store i64 -4294967296, ptr %9, align 8
-  %22 = getelementptr inbounds nuw i8, ptr %9, i64 8
-  store i64 72057594574798848, ptr %22, align 8
+  store <2 x i64> <i64 -4294967296, i64 72057594574798848>, ptr %9, align 16
   %i.cd = fcmp uno double %.sroa.0122.0..sroa.0122.0..sroa.0122.0.128, 0.000000e+00
   %i.ce = select i1 %i.cd, ptr @.str.23, ptr @.str.25
   %.not8.not.i.i.i61 = icmp sgt i64 %.sroa.0122.0..sroa.0122.0..sroa.0122.0.130, -1

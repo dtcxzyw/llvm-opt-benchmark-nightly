@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %.split46
   br label %_ZN6embree13FastAllocator5Block18blockAlignedMallocEPNS_6DeviceEbmm.exit59
 
 _ZN6embree13FastAllocator5Block18blockAlignedMallocEPNS_6DeviceEbmm.exit59: ; preds = %bb.e, %bb.d, %.split
-  %phi.call = phi ptr [ %i.k, %.split ], [ %i.s, %bb.e ], [ %i.r, %bb.d ] ; 9 uses
+  %phi.call = phi ptr [ %i.k, %.split ], [ %i.s, %bb.e ], [ %i.r, %bb.d ] ; 8 uses
   %i.t = ptrtoint ptr %phi.call to i64
   %i.u = and i64 %i.t, -2097152                   ; 3 uses
   %i.v = inttoptr i64 %i.u to ptr
@@ -217,10 +217,8 @@ _ZN6embree13FastAllocator5Block18blockAlignedMallocEPNS_6DeviceEbmm.exit59: ; pr
   %i.z = inttoptr i64 %i.y to ptr
   tail call void @_ZN6embree9os_adviseEPvm(ptr noundef %i.z, i64 noundef 2097152)
   store i64 0, ptr %phi.call, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %phi.call, i64 8
-  store i64 4194240, ptr %6, align 8
-  %i.aa = getelementptr inbounds nuw i8, ptr %phi.call, i64 16
-  store i64 4194240, ptr %i.aa, align 8
+  %i.aa = getelementptr inbounds nuw i8, ptr %phi.call, i64 8
+  store <2 x i64> splat (i64 4194240), ptr %i.aa, align 8
   %i.ab = getelementptr inbounds nuw i8, ptr %phi.call, i64 24
   store ptr %4, ptr %i.ab, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %phi.call, i64 32
@@ -623,7 +621,7 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av, %bb.
   br label %_ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit
 
 _ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit: ; preds = %bb.ap, %bb.ar, %bb.ax
-  %.1.i.i = phi ptr [ %i.mx, %bb.ap ], [ %i.nc, %bb.ar ], [ %.0.i.i, %bb.ax ] ; 20 uses
+  %.1.i.i = phi ptr [ %i.mx, %bb.ap ], [ %i.nc, %bb.ar ], [ %.0.i.i, %bb.ax ] ; 21 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.nu = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 96 ; 2 uses
   store <4 x float> splat (float +inf), ptr %i.nu, align 16
@@ -637,7 +635,9 @@ _ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit: ; preds = %bb.ap, %
   store <4 x float> splat (float -inf), ptr %i.ny, align 16
   %i.nz = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 48 ; 2 uses
   store <4 x float> splat (float -inf), ptr %i.nz, align 16
-  store <4 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  %19 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 16
+  store <2 x i64> splat (i64 8), ptr %19, align 16
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %_ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit, %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
@@ -1040,7 +1040,7 @@ bb.an:                                            ; preds = %bb.am, %bb.al, %bb.
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139: ; preds = %bb.an, %bb.ah, %bb.af
-  %.1.i.i = phi ptr [ %i.mv, %bb.af ], [ %i.na, %bb.ah ], [ %.0.i.i, %bb.an ] ; 14 uses
+  %.1.i.i = phi ptr [ %i.mv, %bb.af ], [ %i.na, %bb.ah ], [ %.0.i.i, %bb.an ] ; 15 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.ns = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 96 ; 2 uses
   store <4 x float> splat (float +inf), ptr %i.ns, align 16
@@ -1054,7 +1054,9 @@ _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139: ; 
   store <4 x float> splat (float -inf), ptr %i.nw, align 16
   %i.nx = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 48 ; 2 uses
   store <4 x float> splat (float -inf), ptr %i.nx, align 16
-  store <4 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  %11 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 16
+  store <2 x i64> splat (i64 8), ptr %11, align 16
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139, %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
@@ -1457,7 +1459,7 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av, %bb.
   br label %_ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit
 
 _ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit: ; preds = %bb.ap, %bb.ar, %bb.ax
-  %.1.i.i = phi ptr [ %i.mx, %bb.ap ], [ %i.nc, %bb.ar ], [ %.0.i.i, %bb.ax ] ; 20 uses
+  %.1.i.i = phi ptr [ %i.mx, %bb.ap ], [ %i.nc, %bb.ar ], [ %.0.i.i, %bb.ax ] ; 21 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.nu = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 96 ; 2 uses
   store <4 x float> splat (float +inf), ptr %i.nu, align 16
@@ -1471,7 +1473,9 @@ _ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit: ; preds = %bb.ap, %
   store <4 x float> splat (float -inf), ptr %i.ny, align 16
   %i.nz = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 48 ; 2 uses
   store <4 x float> splat (float -inf), ptr %i.nz, align 16
-  store <4 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  %19 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 16
+  store <2 x i64> splat (i64 8), ptr %19, align 16
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %_ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit, %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
@@ -1874,7 +1878,7 @@ bb.an:                                            ; preds = %bb.am, %bb.al, %bb.
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139: ; preds = %bb.an, %bb.ah, %bb.af
-  %.1.i.i = phi ptr [ %i.mv, %bb.af ], [ %i.na, %bb.ah ], [ %.0.i.i, %bb.an ] ; 14 uses
+  %.1.i.i = phi ptr [ %i.mv, %bb.af ], [ %i.na, %bb.ah ], [ %.0.i.i, %bb.an ] ; 15 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.ns = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 96 ; 2 uses
   store <4 x float> splat (float +inf), ptr %i.ns, align 16
@@ -1888,7 +1892,9 @@ _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139: ; 
   store <4 x float> splat (float -inf), ptr %i.nw, align 16
   %i.nx = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 48 ; 2 uses
   store <4 x float> splat (float -inf), ptr %i.nx, align 16
-  store <4 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  %11 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 16
+  store <2 x i64> splat (i64 8), ptr %11, align 16
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139, %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
@@ -2291,7 +2297,7 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av, %bb.
   br label %_ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit
 
 _ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit: ; preds = %bb.ap, %bb.ar, %bb.ax
-  %.1.i.i = phi ptr [ %i.mx, %bb.ap ], [ %i.nc, %bb.ar ], [ %.0.i.i, %bb.ax ] ; 20 uses
+  %.1.i.i = phi ptr [ %i.mx, %bb.ap ], [ %i.nc, %bb.ar ], [ %.0.i.i, %bb.ax ] ; 21 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.nu = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 96 ; 2 uses
   store <4 x float> splat (float +inf), ptr %i.nu, align 16
@@ -2305,7 +2311,9 @@ _ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit: ; preds = %bb.ap, %
   store <4 x float> splat (float -inf), ptr %i.ny, align 16
   %i.nz = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 48 ; 2 uses
   store <4 x float> splat (float -inf), ptr %i.nz, align 16
-  store <4 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  %19 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 16
+  store <2 x i64> splat (i64 8), ptr %19, align 16
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %_ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit, %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
@@ -2708,7 +2716,7 @@ bb.an:                                            ; preds = %bb.am, %bb.al, %bb.
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139: ; preds = %bb.an, %bb.ah, %bb.af
-  %.1.i.i = phi ptr [ %i.mv, %bb.af ], [ %i.na, %bb.ah ], [ %.0.i.i, %bb.an ] ; 14 uses
+  %.1.i.i = phi ptr [ %i.mv, %bb.af ], [ %i.na, %bb.ah ], [ %.0.i.i, %bb.an ] ; 15 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.ns = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 96 ; 2 uses
   store <4 x float> splat (float +inf), ptr %i.ns, align 16
@@ -2722,7 +2730,9 @@ _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139: ; 
   store <4 x float> splat (float -inf), ptr %i.nw, align 16
   %i.nx = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 48 ; 2 uses
   store <4 x float> splat (float -inf), ptr %i.nx, align 16
-  store <4 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  %11 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 16
+  store <2 x i64> splat (i64 8), ptr %11, align 16
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139, %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
@@ -3125,7 +3135,7 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av, %bb.
   br label %_ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit
 
 _ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit: ; preds = %bb.ap, %bb.ar, %bb.ax
-  %.1.i.i = phi ptr [ %i.mx, %bb.ap ], [ %i.nc, %bb.ar ], [ %.0.i.i, %bb.ax ] ; 20 uses
+  %.1.i.i = phi ptr [ %i.mx, %bb.ap ], [ %i.nc, %bb.ar ], [ %.0.i.i, %bb.ax ] ; 21 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.nu = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 96 ; 2 uses
   store <4 x float> splat (float +inf), ptr %i.nu, align 16
@@ -3139,7 +3149,9 @@ _ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit: ; preds = %bb.ap, %
   store <4 x float> splat (float -inf), ptr %i.ny, align 16
   %i.nz = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 48 ; 2 uses
   store <4 x float> splat (float -inf), ptr %i.nz, align 16
-  store <4 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  %19 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 16
+  store <2 x i64> splat (i64 8), ptr %19, align 16
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %_ZNK6embree13FastAllocator15CachedAllocator7malloc0Emm.exit, %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
@@ -3542,7 +3554,7 @@ bb.an:                                            ; preds = %bb.am, %bb.al, %bb.
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139: ; preds = %bb.an, %bb.ah, %bb.af
-  %.1.i.i = phi ptr [ %i.mv, %bb.af ], [ %i.na, %bb.ah ], [ %.0.i.i, %bb.an ] ; 14 uses
+  %.1.i.i = phi ptr [ %i.mv, %bb.af ], [ %i.na, %bb.ah ], [ %.0.i.i, %bb.an ] ; 15 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.ns = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 96 ; 2 uses
   store <4 x float> splat (float +inf), ptr %i.ns, align 16
@@ -3556,7 +3568,9 @@ _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139: ; 
   store <4 x float> splat (float -inf), ptr %i.nw, align 16
   %i.nx = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 48 ; 2 uses
   store <4 x float> splat (float -inf), ptr %i.nx, align 16
-  store <4 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  %11 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 16
+  store <2 x i64> splat (i64 8), ptr %11, align 16
   br label %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit
 
 _ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit: ; preds = %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit.preheader139, %_ZN6embree10BaseNode_tINS_10NodeRefPtrILi4EEELi4EE5clearEv.exit

@@ -205,13 +205,21 @@ bb.a:
 
 .preheader:                                       ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 28808
-  store <4 x i64> splat (i64 65536), ptr %i.c, align 8
+  store <2 x i64> splat (i64 65536), ptr %i.c, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 28824
+  store <2 x i64> splat (i64 65536), ptr %1, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 28840
-  store <4 x i64> splat (i64 65536), ptr %i.d, align 8
+  store <2 x i64> splat (i64 65536), ptr %i.d, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 28856
+  store <2 x i64> splat (i64 65536), ptr %2, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 28872
-  store <4 x i64> splat (i64 65536), ptr %i.e, align 8
+  store <2 x i64> splat (i64 65536), ptr %i.e, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 28888
+  store <2 x i64> splat (i64 65536), ptr %3, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 28904
-  store <4 x i64> splat (i64 65536), ptr %i.f, align 8
+  store <2 x i64> splat (i64 65536), ptr %i.f, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 28920
+  store <2 x i64> splat (i64 65536), ptr %4, align 8
   tail call void @hyperv_x86_synic_reset(ptr noundef nonnull %0) #29
   br label %bb.b
 

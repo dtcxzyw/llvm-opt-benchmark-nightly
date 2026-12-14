@@ -205,14 +205,13 @@ bb.aj:                                            ; preds = %._crit_edge
 ._crit_edge256:                                   ; preds = %.lr.ph255, %.loopexit237
   call void @llvm.lifetime.start.p0(ptr nonnull %29)
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #19
-  %i.fs = getelementptr inbounds nuw i8, ptr %29, i64 16 ; 4 uses
+  %i.fs = getelementptr inbounds nuw i8, ptr %29, i64 16 ; 3 uses
   store ptr %i.fs, ptr %29, align 8, !tbaa !61
   %i.ft = call noalias noundef nonnull dereferenceable(17) ptr @_Znwm(i64 noundef 17) #28 ; 3 uses
   store ptr %i.ft, ptr %29, align 8, !tbaa !62
-  store i64 16, ptr %i.fs, align 8, !tbaa !65
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.ft, ptr noundef nonnull align 1 dereferenceable(16) @.str.29, i64 16, i1 false)
   %i.fu = getelementptr inbounds nuw i8, ptr %29, i64 8
-  store i64 16, ptr %i.fu, align 8, !tbaa !63
+  store <2 x i64> splat (i64 16), ptr %i.fu, align 8, !tbaa !65
   %i.fv = getelementptr inbounds nuw i8, ptr %i.ft, i64 16
   store i8 0, ptr %i.fv, align 1, !tbaa !65
   call void @_ZN4mold5TimerINS_7ContextINS_6X86_64EEEEC2ERS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPS4_(ptr noundef nonnull align 8 dereferenceable(8) %28, ptr noundef nonnull align 8 dereferenceable(14448) %39, ptr nofree noundef nonnull align 8 dereferenceable(32) %29, ptr noundef null)
@@ -615,7 +614,7 @@ bb.a:
 define internal noalias noundef ptr @_ZN3tbb6detail2d218for_each_root_taskIN9__gnu_cxx17__normal_iteratorIPN4mold9ReaderJobESt6vectorIS6_SaIS6_EEEEZNS5_L16read_input_filesINS5_6X86_64EEEvRNS5_7ContextIT_EERSA_EUlRS6_RNS0_2d16feederIS6_EEE_S6_St26random_access_iterator_tagE7executeERNSK_14execution_dataE(ptr noundef nonnull align 64 dereferenceable(136) %0, ptr nofree nonnull readnone align 8 captures(none) %1) unnamed_addr #2 align 2 {
 bb.a:
   %2 = alloca %"class.tbb::detail::d1::small_object_allocator", align 8 ; 5 uses
-  %3 = alloca %"struct.tbb::detail::d1::wait_node", align 8 ; 7 uses
+  %3 = alloca %"struct.tbb::detail::d1::wait_node", align 8 ; 6 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64
   %.sroa.02.0.copyload = load ptr, ptr %i.a, align 64, !tbaa !355 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -668,14 +667,12 @@ bb.b:                                             ; preds = %bb.a
   store i64 %i.y, ptr %i.x, align 8, !tbaa !627
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   store ptr null, ptr %3, align 8, !tbaa !629
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i32 1, ptr %4, align 8, !tbaa !545
-  %i.z = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  store i64 1, ptr %i.z, align 8, !tbaa !378
-  %i.aa = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i64 1, ptr %i.aa, align 8, !tbaa !379
+  %i.z = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i32 1, ptr %i.z, align 8, !tbaa !545
+  %i.aa = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
+  store <2 x i64> splat (i64 1), ptr %i.aa, align 8, !tbaa !45
   store ptr %3, ptr %i.p, align 16, !tbaa !623
-  call void @_ZN3tbb6detail2r116execute_and_waitERNS0_2d14taskERNS2_18task_group_contextERNS2_12wait_contextES6_(ptr noundef nonnull align 64 dereferenceable(64) %i.l, ptr noundef nonnull align 8 dereferenceable(128) %i.h, ptr noundef nonnull align 8 dereferenceable(16) %i.z, ptr noundef nonnull align 8 dereferenceable(128) %i.h) #19
+  call void @_ZN3tbb6detail2r116execute_and_waitERNS0_2d14taskERNS2_18task_group_contextERNS2_12wait_contextES6_(ptr noundef nonnull align 64 dereferenceable(64) %i.l, ptr noundef nonnull align 8 dereferenceable(128) %i.h, ptr noundef nonnull align 8 dereferenceable(16) %i.aa, ptr noundef nonnull align 8 dereferenceable(128) %i.h) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #19
   br label %_ZN3tbb6detail2d112parallel_forINS1_13blocked_rangeImEENS0_2d225parallel_for_body_wrapperIN9__gnu_cxx17__normal_iteratorIPN4mold9ReaderJobESt6vectorISA_SaISA_EEEEZNS9_L16read_input_filesINS9_6X86_64EEEvRNS9_7ContextIT_EERSE_EUlRSA_RNS1_6feederISA_EEE_SA_EEEEvRKSJ_RKT0_RNS1_18task_group_contextE.exit
@@ -1078,7 +1075,7 @@ bb.a:
 define linkonce_odr dso_local noundef ptr @_ZN3tbb6detail2d218for_each_root_taskINS0_2d115vector_iteratorINS3_17concurrent_vectorISt10unique_ptrIN4mold10MappedFileESt14default_deleteIS8_EENS3_23cache_aligned_allocatorISB_EEEESB_EEZNS7_9mold_mainINS7_6X86_64EEEiiPPcEUlRSB_E_SB_St26random_access_iterator_tagE7executeERNS3_14execution_dataE(ptr noundef nonnull align 64 dereferenceable(137) %0, ptr noundef nonnull align 8 dereferenceable(12) %1) unnamed_addr #2 comdat align 2 {
 bb.a:
   %2 = alloca %"class.tbb::detail::d1::small_object_allocator", align 8 ; 5 uses
-  %3 = alloca %"struct.tbb::detail::d1::wait_node", align 8 ; 7 uses
+  %3 = alloca %"struct.tbb::detail::d1::wait_node", align 8 ; 6 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.b = load i64, ptr %i.a, align 8, !tbaa !534  ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 96
@@ -1134,14 +1131,12 @@ bb.b:                                             ; preds = %bb.a
   store i64 %i.ad, ptr %i.ac, align 8, !tbaa !627
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   store ptr null, ptr %3, align 8, !tbaa !629
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i32 1, ptr %4, align 8, !tbaa !545
-  %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  store i64 1, ptr %i.ae, align 8, !tbaa !378
-  %i.af = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i64 1, ptr %i.af, align 8, !tbaa !379
+  %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i32 1, ptr %i.ae, align 8, !tbaa !545
+  %i.af = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
+  store <2 x i64> splat (i64 1), ptr %i.af, align 8, !tbaa !45
   store ptr %3, ptr %i.u, align 64, !tbaa !663
-  call void @_ZN3tbb6detail2r116execute_and_waitERNS0_2d14taskERNS2_18task_group_contextERNS2_12wait_contextES6_(ptr noundef nonnull align 64 dereferenceable(64) %i.n, ptr noundef nonnull align 8 dereferenceable(128) %i.g, ptr noundef nonnull align 8 dereferenceable(16) %i.ae, ptr noundef nonnull align 8 dereferenceable(128) %i.g) #19
+  call void @_ZN3tbb6detail2r116execute_and_waitERNS0_2d14taskERNS2_18task_group_contextERNS2_12wait_contextES6_(ptr noundef nonnull align 64 dereferenceable(64) %i.n, ptr noundef nonnull align 8 dereferenceable(128) %i.g, ptr noundef nonnull align 8 dereferenceable(16) %i.af, ptr noundef nonnull align 8 dereferenceable(128) %i.g) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #19
   br label %_ZN3tbb6detail2d112parallel_forINS1_13blocked_rangeImEENS0_2d225parallel_for_body_wrapperINS1_15vector_iteratorINS1_17concurrent_vectorISt10unique_ptrIN4mold10MappedFileESt14default_deleteISB_EENS1_23cache_aligned_allocatorISE_EEEESE_EEZNSA_9mold_mainINSA_6X86_64EEEiiPPcEUlRSE_E_SE_EEEEvRKT_RKT0_RNS1_18task_group_contextE.exit

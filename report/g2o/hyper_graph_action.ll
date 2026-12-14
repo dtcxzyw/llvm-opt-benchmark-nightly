@@ -202,7 +202,7 @@ define noundef zeroext i1 @_ZN3g2o23HyperGraphActionLibrary14registerActionERKSt
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %2 = alloca %"struct.std::pair.8", align 8      ; 14 uses
-  %3 = alloca %"class.std::shared_ptr", align 8   ; 7 uses
+  %3 = alloca %"class.std::shared_ptr", align 16  ; 7 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !21   ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -306,8 +306,8 @@ bb.f:                                             ; preds = %_ZN3g2o23HyperGraph
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #27
   %i.ah = load ptr, ptr %1, align 8, !tbaa !44    ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #27
-  store ptr %i.ae, ptr %3, align 8, !tbaa !44
-  %i.ai = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
+  store ptr %i.ae, ptr %3, align 16, !tbaa !44
+  %i.ai = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.aj = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #30
           to label %_ZNSt10shared_ptrIN3g2o23HyperGraphElementActionEEC2INS0_33HyperGraphElementActionCollectionEvEEPT_.exit unwind label %bb.g ; 6 uses
 
@@ -401,9 +401,8 @@ bb.m:                                             ; preds = %bb.l, %bb.k, %._cri
   %i.bk = getelementptr inbounds nuw i8, ptr %2, i64 32
   store ptr %i.ae, ptr %i.bk, align 8, !tbaa !44, !alias.scope !88
   %i.bl = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
-  store ptr null, ptr %i.ai, align 8, !tbaa !45, !noalias !88
   store ptr %i.aj, ptr %i.bl, align 8, !tbaa !45, !alias.scope !88
-  store ptr null, ptr %3, align 8, !tbaa !44, !noalias !88
+  store <2 x ptr> splat (ptr null), ptr %3, align 16, !tbaa !46, !noalias !88
   %i.bm = invoke { ptr, i8 } @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10shared_ptrIN3g2o23HyperGraphElementActionEESt4lessIS5_ESaISt4pairIKS5_S9_EEE6insertISC_IS5_S9_EEENSt9enable_ifIXsr16is_constructibleISE_T_EE5valueESC_ISt17_Rb_tree_iteratorISE_EbEE4typeEOSK_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %2)
           to label %bb.n unwind label %bb.ac      ; 0 uses
 
@@ -806,11 +805,9 @@ bb.c:                                             ; preds = %_ZNKSt7__cxx1112bas
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 64
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 72
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.s = load <2 x ptr>, ptr %i.q, align 8, !tbaa !46
-  store ptr null, ptr %4, align 8, !tbaa !45
   store <2 x ptr> %i.s, ptr %i.p, align 8, !tbaa !46
-  store ptr null, ptr %i.q, align 8, !tbaa !44
+  store <2 x ptr> splat (ptr null), ptr %i.q, align 8, !tbaa !46
   store ptr %i.a, ptr %i.m, align 8, !tbaa !74
   %i.t = invoke { ptr, ptr } @_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_St10shared_ptrIN3g2o23HyperGraphElementActionEEESt10_Select1stISC_ESt4lessIS5_ESaISC_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISC_ERS7_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr %1, ptr noundef nonnull align 8 dereferenceable(32) %i.b)
           to label %bb.d unwind label %bb.g       ; 2 uses

@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_RNCNvMs1O_NtCs1xwejQucwHj_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCsfr4kGEjnBfC_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0Cs5JB0sjZZtVB_12tokio_macros.exit.i.i
 
 _RNCNvMs1O_NtCs1xwejQucwHj_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCsfr4kGEjnBfC_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0Cs5JB0sjZZtVB_12tokio_macros.exit.i.i: ; preds = %bb.c, %bb.b
-  %.sroa.0.0.i.i.i.i.i = phi ptr [ %i.f, %bb.b ], [ %i.g, %bb.c ] ; 4 uses
+  %.sroa.0.0.i.i.i.i.i = phi ptr [ %i.f, %bb.b ], [ %i.g, %bb.c ] ; 3 uses
   %i.h = icmp eq ptr %.sroa.0.0.i.i.i.i.i, null
   br i1 %i.h, label %bb.d, label %bb.e
 
@@ -213,9 +213,7 @@ bb.d:                                             ; preds = %_RNCNvMs1O_NtCs1xwe
   unreachable
 
 bb.e:                                             ; preds = %_RNCNvMs1O_NtCs1xwejQucwHj_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCsfr4kGEjnBfC_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0Cs5JB0sjZZtVB_12tokio_macros.exit.i.i
-  store i64 1, ptr %.sroa.0.0.i.i.i.i.i, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i.i, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sroa.0.0.i.i.i.i.i, ptr %i.k, align 8
   store i64 8, ptr %0, align 8
@@ -481,13 +479,11 @@ bb.j:                                             ; preds = %bb.h
 ; Function Attrs: nonlazybind uwtable
 define hidden noalias noundef nonnull ptr @_RNvMs7_NtCs1xwejQucwHj_5alloc2rcINtB5_2RcINtNtCs3oUPovFnLWP_4core4cell4CellNtNtCscBrinq2mG3I_3syn5parse10UnexpectedEE3newCs5JB0sjZZtVB_12tokio_macros(ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(16) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 7 uses
+  %i.a = alloca [32 x i8], align 16               ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  store i64 1, ptr %i.a, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %1, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 16
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, ptr noundef nonnull align 8 dereferenceable(16) %0, i64 16, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.b, ptr noundef nonnull align 8 dereferenceable(16) %0, i64 16, i1 false)
   tail call void @_RNvCsjHpjAFo4bi0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #24, !noalias !586
   %i.c = tail call noundef align 8 dereferenceable_or_null(32) ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef 32, i64 noundef 8) #24, !noalias !586 ; 3 uses
   %i.d = icmp eq ptr %i.c, null
@@ -516,7 +512,7 @@ bb.e:                                             ; preds = %bb.c
   resume { ptr, i32 } %i.e
 
 _RNvMNtCs1xwejQucwHj_5alloc5boxedINtB2_3BoxINtNtB4_2rc7RcInnerINtNtCs3oUPovFnLWP_4core4cell4CellNtNtCscBrinq2mG3I_3syn5parse10UnexpectedEEE3newCs5JB0sjZZtVB_12tokio_macros.exit: ; preds = %bb.a
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.c, ptr noundef nonnull align 8 dereferenceable(32) %i.a, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.c, ptr noundef nonnull align 16 dereferenceable(32) %i.a, i64 32, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret ptr %i.c
 }
@@ -545,7 +541,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_RNCNvMs1O_NtCs1xwejQucwHj_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCsfr4kGEjnBfC_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0Cs5JB0sjZZtVB_12tokio_macros.exit.i.i.i
 
 _RNCNvMs1O_NtCs1xwejQucwHj_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCsfr4kGEjnBfC_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0Cs5JB0sjZZtVB_12tokio_macros.exit.i.i.i: ; preds = %bb.c, %bb.b
-  %.sroa.0.0.i.i.i.i.i.i = phi ptr [ %i.h, %bb.b ], [ %i.i, %bb.c ] ; 6 uses
+  %.sroa.0.0.i.i.i.i.i.i = phi ptr [ %i.h, %bb.b ], [ %i.i, %bb.c ] ; 5 uses
   %i.j = icmp eq ptr %.sroa.0.0.i.i.i.i.i.i, null
   br i1 %i.j, label %bb.d, label %_RNvMs1O_NtCs1xwejQucwHj_5alloc2rcINtB6_14UniqueRcUninitINtNtB8_3vec3VecNtCsfr4kGEjnBfC_11proc_macro29TokenTreeENtNtB8_5alloc6GlobalE3newCs5JB0sjZZtVB_12tokio_macros.exit
 
@@ -556,9 +552,7 @@ bb.d:                                             ; preds = %_RNCNvMs1O_NtCs1xwe
   unreachable
 
 _RNvMs1O_NtCs1xwejQucwHj_5alloc2rcINtB6_14UniqueRcUninitINtNtB8_3vec3VecNtCsfr4kGEjnBfC_11proc_macro29TokenTreeENtNtB8_5alloc6GlobalE3newCs5JB0sjZZtVB_12tokio_macros.exit: ; preds = %_RNCNvMs1O_NtCs1xwejQucwHj_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCsfr4kGEjnBfC_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0Cs5JB0sjZZtVB_12tokio_macros.exit.i.i.i
-  store i64 1, ptr %.sroa.0.0.i.i.i.i.i.i, align 8, !noalias !593
-  %1 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i.i, i64 8
-  store i64 1, ptr %1, align 8, !noalias !593
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i.i.i, align 8, !noalias !593
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store ptr %.sroa.0.0.i.i.i.i.i.i, ptr %i.m, align 8, !alias.scope !593
   store i64 8, ptr %i.b, align 8, !alias.scope !593

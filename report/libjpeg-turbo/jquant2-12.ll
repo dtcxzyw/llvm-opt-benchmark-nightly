@@ -205,7 +205,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define internal fastcc void @fill_inverse_cmap(ptr nofree noundef readonly captures(none) %0, i32 noundef range(i32 -256, 256) %1, i32 noundef range(i32 -512, 512) %2, i32 noundef range(i32 -256, 256) %3) unnamed_addr #3 {
 bb.a:
-  %i.a = alloca [128 x i64], align 16             ; 35 uses
+  %i.a = alloca [128 x i64], align 16             ; 67 uses
   %i.b = alloca [4096 x i64], align 16            ; 6 uses
   %i.c = alloca [4096 x i16], align 16            ; 6 uses
   %i.d = alloca [128 x i16], align 16             ; 35 uses
@@ -467,69 +467,133 @@ find_nearby_colors.exit:                          ; preds = %find_nearby_colors.
   %.0157.lcssa.i = phi i32 [ 0, %bb.a ], [ %.1158.i.1, %find_nearby_colors.exit.loopexit.unr-lcssa ], [ %i.dw, %bb.u ], [ %.0157187.i.epil.init, %.lr.ph188.i.epil.preheader ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #10
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  store <2 x i64> splat (i64 2147483647), ptr %i.a, align 16, !tbaa !77
   %i.dz = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store <4 x i64> splat (i64 2147483647), ptr %i.a, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %4, align 16, !tbaa !77
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 48
+  store <2 x i64> splat (i64 2147483647), ptr %i.dz, align 16, !tbaa !77
   %i.ea = getelementptr inbounds nuw i8, ptr %i.a, i64 64
-  store <4 x i64> splat (i64 2147483647), ptr %i.dz, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %5, align 16, !tbaa !77
+  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 80
+  store <2 x i64> splat (i64 2147483647), ptr %i.ea, align 16, !tbaa !77
   %i.eb = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  store <4 x i64> splat (i64 2147483647), ptr %i.ea, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %6, align 16, !tbaa !77
+  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 112
+  store <2 x i64> splat (i64 2147483647), ptr %i.eb, align 16, !tbaa !77
   %i.ec = getelementptr inbounds nuw i8, ptr %i.a, i64 128
-  store <4 x i64> splat (i64 2147483647), ptr %i.eb, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %7, align 16, !tbaa !77
+  %8 = getelementptr inbounds nuw i8, ptr %i.a, i64 144
+  store <2 x i64> splat (i64 2147483647), ptr %i.ec, align 16, !tbaa !77
   %i.ed = getelementptr inbounds nuw i8, ptr %i.a, i64 160
-  store <4 x i64> splat (i64 2147483647), ptr %i.ec, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %8, align 16, !tbaa !77
+  %9 = getelementptr inbounds nuw i8, ptr %i.a, i64 176
+  store <2 x i64> splat (i64 2147483647), ptr %i.ed, align 16, !tbaa !77
   %i.ee = getelementptr inbounds nuw i8, ptr %i.a, i64 192
-  store <4 x i64> splat (i64 2147483647), ptr %i.ed, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %9, align 16, !tbaa !77
+  %10 = getelementptr inbounds nuw i8, ptr %i.a, i64 208
+  store <2 x i64> splat (i64 2147483647), ptr %i.ee, align 16, !tbaa !77
   %i.ef = getelementptr inbounds nuw i8, ptr %i.a, i64 224
-  store <4 x i64> splat (i64 2147483647), ptr %i.ee, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %10, align 16, !tbaa !77
+  %11 = getelementptr inbounds nuw i8, ptr %i.a, i64 240
+  store <2 x i64> splat (i64 2147483647), ptr %i.ef, align 16, !tbaa !77
   %i.eg = getelementptr inbounds nuw i8, ptr %i.a, i64 256
-  store <4 x i64> splat (i64 2147483647), ptr %i.ef, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %11, align 16, !tbaa !77
+  %12 = getelementptr inbounds nuw i8, ptr %i.a, i64 272
+  store <2 x i64> splat (i64 2147483647), ptr %i.eg, align 16, !tbaa !77
   %i.eh = getelementptr inbounds nuw i8, ptr %i.a, i64 288
-  store <4 x i64> splat (i64 2147483647), ptr %i.eg, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %12, align 16, !tbaa !77
+  %13 = getelementptr inbounds nuw i8, ptr %i.a, i64 304
+  store <2 x i64> splat (i64 2147483647), ptr %i.eh, align 16, !tbaa !77
   %i.ei = getelementptr inbounds nuw i8, ptr %i.a, i64 320
-  store <4 x i64> splat (i64 2147483647), ptr %i.eh, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %13, align 16, !tbaa !77
+  %14 = getelementptr inbounds nuw i8, ptr %i.a, i64 336
+  store <2 x i64> splat (i64 2147483647), ptr %i.ei, align 16, !tbaa !77
   %i.ej = getelementptr inbounds nuw i8, ptr %i.a, i64 352
-  store <4 x i64> splat (i64 2147483647), ptr %i.ei, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %14, align 16, !tbaa !77
+  %15 = getelementptr inbounds nuw i8, ptr %i.a, i64 368
+  store <2 x i64> splat (i64 2147483647), ptr %i.ej, align 16, !tbaa !77
   %i.ek = getelementptr inbounds nuw i8, ptr %i.a, i64 384
-  store <4 x i64> splat (i64 2147483647), ptr %i.ej, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %15, align 16, !tbaa !77
+  %16 = getelementptr inbounds nuw i8, ptr %i.a, i64 400
+  store <2 x i64> splat (i64 2147483647), ptr %i.ek, align 16, !tbaa !77
   %i.el = getelementptr inbounds nuw i8, ptr %i.a, i64 416
-  store <4 x i64> splat (i64 2147483647), ptr %i.ek, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %16, align 16, !tbaa !77
+  %17 = getelementptr inbounds nuw i8, ptr %i.a, i64 432
+  store <2 x i64> splat (i64 2147483647), ptr %i.el, align 16, !tbaa !77
   %i.em = getelementptr inbounds nuw i8, ptr %i.a, i64 448
-  store <4 x i64> splat (i64 2147483647), ptr %i.el, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %17, align 16, !tbaa !77
+  %18 = getelementptr inbounds nuw i8, ptr %i.a, i64 464
+  store <2 x i64> splat (i64 2147483647), ptr %i.em, align 16, !tbaa !77
   %i.en = getelementptr inbounds nuw i8, ptr %i.a, i64 480
-  store <4 x i64> splat (i64 2147483647), ptr %i.em, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %18, align 16, !tbaa !77
+  %19 = getelementptr inbounds nuw i8, ptr %i.a, i64 496
+  store <2 x i64> splat (i64 2147483647), ptr %i.en, align 16, !tbaa !77
   %i.eo = getelementptr inbounds nuw i8, ptr %i.a, i64 512
-  store <4 x i64> splat (i64 2147483647), ptr %i.en, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %19, align 16, !tbaa !77
+  %20 = getelementptr inbounds nuw i8, ptr %i.a, i64 528
+  store <2 x i64> splat (i64 2147483647), ptr %i.eo, align 16, !tbaa !77
   %i.ep = getelementptr inbounds nuw i8, ptr %i.a, i64 544
-  store <4 x i64> splat (i64 2147483647), ptr %i.eo, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %20, align 16, !tbaa !77
+  %21 = getelementptr inbounds nuw i8, ptr %i.a, i64 560
+  store <2 x i64> splat (i64 2147483647), ptr %i.ep, align 16, !tbaa !77
   %i.eq = getelementptr inbounds nuw i8, ptr %i.a, i64 576
-  store <4 x i64> splat (i64 2147483647), ptr %i.ep, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %21, align 16, !tbaa !77
+  %22 = getelementptr inbounds nuw i8, ptr %i.a, i64 592
+  store <2 x i64> splat (i64 2147483647), ptr %i.eq, align 16, !tbaa !77
   %i.er = getelementptr inbounds nuw i8, ptr %i.a, i64 608
-  store <4 x i64> splat (i64 2147483647), ptr %i.eq, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %22, align 16, !tbaa !77
+  %23 = getelementptr inbounds nuw i8, ptr %i.a, i64 624
+  store <2 x i64> splat (i64 2147483647), ptr %i.er, align 16, !tbaa !77
   %i.es = getelementptr inbounds nuw i8, ptr %i.a, i64 640
-  store <4 x i64> splat (i64 2147483647), ptr %i.er, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %23, align 16, !tbaa !77
+  %24 = getelementptr inbounds nuw i8, ptr %i.a, i64 656
+  store <2 x i64> splat (i64 2147483647), ptr %i.es, align 16, !tbaa !77
   %i.et = getelementptr inbounds nuw i8, ptr %i.a, i64 672
-  store <4 x i64> splat (i64 2147483647), ptr %i.es, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %24, align 16, !tbaa !77
+  %25 = getelementptr inbounds nuw i8, ptr %i.a, i64 688
+  store <2 x i64> splat (i64 2147483647), ptr %i.et, align 16, !tbaa !77
   %i.eu = getelementptr inbounds nuw i8, ptr %i.a, i64 704
-  store <4 x i64> splat (i64 2147483647), ptr %i.et, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %25, align 16, !tbaa !77
+  %26 = getelementptr inbounds nuw i8, ptr %i.a, i64 720
+  store <2 x i64> splat (i64 2147483647), ptr %i.eu, align 16, !tbaa !77
   %i.ev = getelementptr inbounds nuw i8, ptr %i.a, i64 736
-  store <4 x i64> splat (i64 2147483647), ptr %i.eu, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %26, align 16, !tbaa !77
+  %27 = getelementptr inbounds nuw i8, ptr %i.a, i64 752
+  store <2 x i64> splat (i64 2147483647), ptr %i.ev, align 16, !tbaa !77
   %i.ew = getelementptr inbounds nuw i8, ptr %i.a, i64 768
-  store <4 x i64> splat (i64 2147483647), ptr %i.ev, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %27, align 16, !tbaa !77
+  %28 = getelementptr inbounds nuw i8, ptr %i.a, i64 784
+  store <2 x i64> splat (i64 2147483647), ptr %i.ew, align 16, !tbaa !77
   %i.ex = getelementptr inbounds nuw i8, ptr %i.a, i64 800
-  store <4 x i64> splat (i64 2147483647), ptr %i.ew, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %28, align 16, !tbaa !77
+  %29 = getelementptr inbounds nuw i8, ptr %i.a, i64 816
+  store <2 x i64> splat (i64 2147483647), ptr %i.ex, align 16, !tbaa !77
   %i.ey = getelementptr inbounds nuw i8, ptr %i.a, i64 832
-  store <4 x i64> splat (i64 2147483647), ptr %i.ex, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %29, align 16, !tbaa !77
+  %30 = getelementptr inbounds nuw i8, ptr %i.a, i64 848
+  store <2 x i64> splat (i64 2147483647), ptr %i.ey, align 16, !tbaa !77
   %i.ez = getelementptr inbounds nuw i8, ptr %i.a, i64 864
-  store <4 x i64> splat (i64 2147483647), ptr %i.ey, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %30, align 16, !tbaa !77
+  %31 = getelementptr inbounds nuw i8, ptr %i.a, i64 880
+  store <2 x i64> splat (i64 2147483647), ptr %i.ez, align 16, !tbaa !77
   %i.fa = getelementptr inbounds nuw i8, ptr %i.a, i64 896
-  store <4 x i64> splat (i64 2147483647), ptr %i.ez, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %31, align 16, !tbaa !77
+  %32 = getelementptr inbounds nuw i8, ptr %i.a, i64 912
+  store <2 x i64> splat (i64 2147483647), ptr %i.fa, align 16, !tbaa !77
   %i.fb = getelementptr inbounds nuw i8, ptr %i.a, i64 928
-  store <4 x i64> splat (i64 2147483647), ptr %i.fa, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %32, align 16, !tbaa !77
+  %33 = getelementptr inbounds nuw i8, ptr %i.a, i64 944
+  store <2 x i64> splat (i64 2147483647), ptr %i.fb, align 16, !tbaa !77
   %i.fc = getelementptr inbounds nuw i8, ptr %i.a, i64 960
-  store <4 x i64> splat (i64 2147483647), ptr %i.fb, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %33, align 16, !tbaa !77
+  %34 = getelementptr inbounds nuw i8, ptr %i.a, i64 976
+  store <2 x i64> splat (i64 2147483647), ptr %i.fc, align 16, !tbaa !77
   %i.fd = getelementptr inbounds nuw i8, ptr %i.a, i64 992
-  store <4 x i64> splat (i64 2147483647), ptr %i.fc, align 16, !tbaa !77
-  store <4 x i64> splat (i64 2147483647), ptr %i.fd, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %34, align 16, !tbaa !77
+  %35 = getelementptr inbounds nuw i8, ptr %i.a, i64 1008
+  store <2 x i64> splat (i64 2147483647), ptr %i.fd, align 16, !tbaa !77
+  store <2 x i64> splat (i64 2147483647), ptr %35, align 16, !tbaa !77
   %i.fe = icmp sgt i32 %.0157.lcssa.i, 0
   br i1 %i.fe, label %.lr.ph.i37, label %find_best_colors.exit
 

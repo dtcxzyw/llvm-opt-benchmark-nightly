@@ -205,7 +205,7 @@ bb.a:
   %i.bj = alloca [184 x i8], align 8              ; 6 uses
   %.sroa.7.i = alloca [176 x i8], align 8         ; 5 uses
   %i.bk = alloca [8 x i8], align 8                ; 6 uses
-  %i.bl = alloca [104 x i8], align 8              ; 12 uses
+  %i.bl = alloca [104 x i8], align 8              ; 14 uses
   %i.bm = alloca [184 x i8], align 8              ; 6 uses
   %i.bn = alloca [184 x i8], align 8              ; 5 uses
   %i.bo = alloca [24 x i8], align 8               ; 8 uses
@@ -220,8 +220,12 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bn)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bm)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bl)
-  %i.bp = getelementptr inbounds nuw i8, ptr %i.bl, i64 40
-  store <4 x i64> splat (i64 2), ptr %i.bp, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %i.bl, i64 24
+  store <2 x i64> splat (i64 2), ptr %3, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.bl, i64 40
+  store <2 x i64> splat (i64 2), ptr %4, align 8
+  %i.bp = getelementptr inbounds nuw i8, ptr %i.bl, i64 56
+  store <2 x i64> splat (i64 2), ptr %i.bp, align 8
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bl, i64 72
   store i64 1, ptr %i.bq, align 8
   %i.br = getelementptr inbounds nuw i8, ptr %i.bl, i64 80
@@ -234,7 +238,7 @@ bb.a:
   store i32 42, ptr %i.bu, align 8
   store ptr @99, ptr %i.bl, align 8
   %i.bv = getelementptr inbounds nuw i8, ptr %i.bl, i64 8
-  store <4 x i64> splat (i64 2), ptr %i.bv, align 8
+  store <2 x i64> splat (i64 2), ptr %i.bv, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bj)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bk)
   store ptr %i.bo, ptr %i.bk, align 8, !noalias !3537
@@ -262,7 +266,6 @@ bb.a:
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.546.0..sroa_idx.i.i, i8 0, i64 16, i1 false), !noalias !3536
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.448.0..sroa_idx.i.i, align 8, !noalias !3536
   %.sroa.549.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 88 ; 6 uses
-  store i64 0, ptr %.sroa.549.0..sroa_idx.i.i, align 8, !noalias !3536
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bh, i64 120 ; 13 uses
   store i64 -1, ptr %i.bx, align 8, !noalias !3536
   %i.by = getelementptr inbounds nuw i8, ptr %i.bh, i64 176 ; 4 uses
@@ -273,8 +276,8 @@ bb.a:
   store i8 0, ptr %i.ca, align 2, !noalias !3536
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bh, i64 144 ; 10 uses
   store i64 -1, ptr %i.cb, align 8, !noalias !3536
-  %i.cc = getelementptr inbounds nuw i8, ptr %i.bh, i64 96 ; 2 uses
-  store i64 0, ptr %i.cc, align 8, !noalias !3536
+  %i.cc = getelementptr inbounds nuw i8, ptr %i.bh, i64 96
+  store <2 x i64> zeroinitializer, ptr %.sroa.549.0..sroa_idx.i.i, align 8, !noalias !3536
   %.sroa.455.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 104
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.455.0..sroa_idx.i.i, align 8, !noalias !3536
   %.sroa.556.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 112
@@ -677,7 +680,7 @@ bb.a:
   %i.bu = alloca [184 x i8], align 8              ; 6 uses
   %.sroa.7.i = alloca [176 x i8], align 8         ; 5 uses
   %i.bv = alloca [8 x i8], align 8                ; 6 uses
-  %i.bw = alloca [104 x i8], align 8              ; 12 uses
+  %i.bw = alloca [104 x i8], align 8              ; 14 uses
   %i.bx = alloca [184 x i8], align 8              ; 6 uses
   %i.by = alloca [184 x i8], align 8              ; 5 uses
   %i.bz = alloca [24 x i8], align 8               ; 8 uses
@@ -694,8 +697,12 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.by)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bx)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bw)
-  %i.cb = getelementptr inbounds nuw i8, ptr %i.bw, i64 40
-  store <4 x i64> splat (i64 2), ptr %i.cb, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %i.bw, i64 24
+  store <2 x i64> splat (i64 2), ptr %6, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %i.bw, i64 40
+  store <2 x i64> splat (i64 2), ptr %7, align 8
+  %i.cb = getelementptr inbounds nuw i8, ptr %i.bw, i64 56
+  store <2 x i64> splat (i64 2), ptr %i.cb, align 8
   %i.cc = getelementptr inbounds nuw i8, ptr %i.bw, i64 72
   store i64 1, ptr %i.cc, align 8
   %i.cd = getelementptr inbounds nuw i8, ptr %i.bw, i64 80
@@ -708,7 +715,7 @@ bb.a:
   store i32 42, ptr %i.cg, align 8
   store ptr @99, ptr %i.bw, align 8
   %i.ch = getelementptr inbounds nuw i8, ptr %i.bw, i64 8
-  store <4 x i64> splat (i64 2), ptr %i.ch, align 8
+  store <2 x i64> splat (i64 2), ptr %i.ch, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bu)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bv)
   store ptr %i.bz, ptr %i.bv, align 8, !noalias !4115
@@ -736,7 +743,6 @@ bb.a:
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.546.0..sroa_idx.i.i, i8 0, i64 16, i1 false), !noalias !4114
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.448.0..sroa_idx.i.i, align 8, !noalias !4114
   %.sroa.549.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bs, i64 88 ; 6 uses
-  store i64 0, ptr %.sroa.549.0..sroa_idx.i.i, align 8, !noalias !4114
   %i.cj = getelementptr inbounds nuw i8, ptr %i.bs, i64 120 ; 13 uses
   store i64 -1, ptr %i.cj, align 8, !noalias !4114
   %i.ck = getelementptr inbounds nuw i8, ptr %i.bs, i64 176 ; 4 uses
@@ -747,8 +753,8 @@ bb.a:
   store i8 0, ptr %i.cm, align 2, !noalias !4114
   %i.cn = getelementptr inbounds nuw i8, ptr %i.bs, i64 144 ; 10 uses
   store i64 -1, ptr %i.cn, align 8, !noalias !4114
-  %i.co = getelementptr inbounds nuw i8, ptr %i.bs, i64 96 ; 2 uses
-  store i64 0, ptr %i.co, align 8, !noalias !4114
+  %i.co = getelementptr inbounds nuw i8, ptr %i.bs, i64 96
+  store <2 x i64> zeroinitializer, ptr %.sroa.549.0..sroa_idx.i.i, align 8, !noalias !4114
   %.sroa.455.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bs, i64 104
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.455.0..sroa_idx.i.i, align 8, !noalias !4114
   %.sroa.556.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bs, i64 112
