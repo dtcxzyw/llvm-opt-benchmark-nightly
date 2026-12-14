@@ -202,16 +202,16 @@ _ZN4llvm11SmallVectorI18InstrProfValueDataLj4EED2Ev.exit.i: ; preds = %bb.bw, %.
 .lr.ph.i89:                                       ; preds = %.lr.ph.i89.preheader, %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E24lookupOrInsertIntoBucketImJmEEESt4pairIPS6_bEOT_DpOT0_.exit
   %i.rv = phi ptr [ %i.vb, %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E24lookupOrInsertIntoBucketImJmEEESt4pairIPS6_bEOT_DpOT0_.exit ], [ %.pre165, %.lr.ph.i89.preheader ] ; 4 uses
   %i.rw = phi ptr [ %i.vc, %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E24lookupOrInsertIntoBucketImJmEEESt4pairIPS6_bEOT_DpOT0_.exit ], [ %.pre, %.lr.ph.i89.preheader ] ; 4 uses
-  %.0173.i = phi ptr [ %i.vd, %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E24lookupOrInsertIntoBucketImJmEEESt4pairIPS6_bEOT_DpOT0_.exit ], [ %i.rp, %.lr.ph.i89.preheader ] ; 3 uses
-  %i.rx = load <2 x i64>, ptr %.0173.i, align 8, !tbaa !30
-  %30 = load i64, ptr %.0173.i, align 8, !tbaa !30 ; 4 uses
+  %.0173.i = phi ptr [ %i.vd, %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E24lookupOrInsertIntoBucketImJmEEESt4pairIPS6_bEOT_DpOT0_.exit ], [ %i.rp, %.lr.ph.i89.preheader ] ; 2 uses
+  %i.rx = load <2 x i64>, ptr %.0173.i, align 8   ; 4 uses
   %i.ry = load i32, ptr %i.gt, align 4, !tbaa !89, !noalias !277 ; 4 uses
   %i.rz = icmp eq i32 %i.ry, 0
   br i1 %i.rz, label %.loopexit.i, label %bb.bx
 
 bb.bx:                                            ; preds = %.lr.ph.i89
   %i.sa = add i32 %i.ry, -1                       ; 2 uses
-  %i.sb = mul i64 %30, -4658895280553007687       ; 2 uses
+  %.sroa.0107.0.vec.extract = extractelement <2 x i64> %i.rx, i64 0 ; 2 uses
+  %i.sb = mul i64 %.sroa.0107.0.vec.extract, -4658895280553007687 ; 2 uses
   %i.sc = lshr i64 %i.sb, 31
   %i.sd = xor i64 %i.sc, %i.sb
   %i.se = trunc i64 %i.sd to i32
@@ -230,7 +230,7 @@ bb.bx:                                            ; preds = %.lr.ph.i89
   %i.so = phi ptr [ %i.su, %bb.by ], [ %i.sh, %bb.bx ]
   %.024.i.i = phi i32 [ %i.ss, %bb.by ], [ %i.sf, %bb.bx ]
   %i.sp = load i64, ptr %i.so, align 8, !tbaa !30, !noalias !278
-  %i.sq = icmp eq i64 %30, %i.sp
+  %i.sq = icmp eq i64 %.sroa.0107.0.vec.extract, %i.sp
   br i1 %i.sq, label %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E24lookupOrInsertIntoBucketImJmEEESt4pairIPS6_bEOT_DpOT0_.exit, label %bb.by, !prof !180
 
 bb.by:                                            ; preds = %.lr.ph.i.i
@@ -253,7 +253,11 @@ bb.by:                                            ; preds = %.lr.ph.i.i
   %i.td = add i32 %i.tc, 4
   %i.te = mul i32 %i.ry, 3
   %.not.i.i92 = icmp ult i32 %i.td, %i.te
-  br i1 %.not.i.i92, label %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i, label %bb.bz, !prof !180
+  br i1 %.not.i.i92, label %.loopexit.i._ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i_crit_edge, label %bb.bz, !prof !180
+
+.loopexit.i._ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i_crit_edge: ; preds = %.loopexit.i
+  %.pre168 = extractelement <2 x i64> %i.rx, i64 0
+  br label %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i
 
 bb.bz:                                            ; preds = %.loopexit.i
   %i.tf = shl i32 %i.ry, 1
@@ -264,7 +268,8 @@ bb.bz:                                            ; preds = %.loopexit.i
   %i.tj = icmp ne i32 %i.ti, 0
   call void @llvm.assume(i1 %i.tj)
   %i.tk = add i32 %i.ti, -1                       ; 2 uses
-  %i.tl = mul i64 %30, -4658895280553007687       ; 2 uses
+  %.sroa.0107.0.vec.extract111 = extractelement <2 x i64> %i.rx, i64 0 ; 5 uses
+  %i.tl = mul i64 %.sroa.0107.0.vec.extract111, -4658895280553007687 ; 2 uses
   %i.tm = lshr i64 %i.tl, 31
   %i.tn = xor i64 %i.tm, %i.tl
   %i.to = trunc i64 %i.tn to i32
@@ -283,7 +288,7 @@ bb.bz:                                            ; preds = %.loopexit.i
   %i.ty = phi ptr [ %i.ue, %bb.ca ], [ %i.tr, %bb.bz ] ; 2 uses
   %.024.i = phi i32 [ %i.uc, %bb.ca ], [ %i.tp, %bb.bz ]
   %i.tz = load i64, ptr %i.ty, align 8, !tbaa !30, !noalias !278
-  %i.ua = icmp eq i64 %30, %i.tz
+  %i.ua = icmp eq i64 %.sroa.0107.0.vec.extract111, %i.tz
   br i1 %i.ua, label %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i, label %bb.ca, !prof !180
 
 bb.ca:                                            ; preds = %.lr.ph.i97
@@ -299,10 +304,11 @@ bb.ca:                                            ; preds = %.lr.ph.i97
   %i.uk = trunc i32 %i.uj to i1
   br i1 %i.uk, label %.lr.ph.i97, label %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i, !prof !181, !llvm.loop !139
 
-_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i: ; preds = %bb.ca, %.lr.ph.i97, %bb.bz, %.loopexit.i
-  %i.ul = phi ptr [ %i.rv, %.loopexit.i ], [ %i.th, %bb.bz ], [ %i.th, %.lr.ph.i97 ], [ %i.th, %bb.ca ] ; 2 uses
-  %i.um = phi ptr [ %i.rw, %.loopexit.i ], [ %i.tg, %bb.bz ], [ %i.tg, %.lr.ph.i97 ], [ %i.tg, %bb.ca ] ; 2 uses
-  %i.un = phi ptr [ %.lcssa28.sink.i.ph.i, %.loopexit.i ], [ %i.tr, %bb.bz ], [ %i.ue, %bb.ca ], [ %i.ty, %.lr.ph.i97 ] ; 2 uses
+_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i: ; preds = %bb.ca, %.lr.ph.i97, %.loopexit.i._ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i_crit_edge, %bb.bz
+  %.sroa.0107.0.vec.extract109.pre-phi = phi i64 [ %.pre168, %.loopexit.i._ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i_crit_edge ], [ %.sroa.0107.0.vec.extract111, %bb.bz ], [ %.sroa.0107.0.vec.extract111, %.lr.ph.i97 ], [ %.sroa.0107.0.vec.extract111, %bb.ca ]
+  %i.ul = phi ptr [ %i.rv, %.loopexit.i._ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i_crit_edge ], [ %i.th, %bb.bz ], [ %i.th, %.lr.ph.i97 ], [ %i.th, %bb.ca ] ; 2 uses
+  %i.um = phi ptr [ %i.rw, %.loopexit.i._ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i_crit_edge ], [ %i.tg, %bb.bz ], [ %i.tg, %.lr.ph.i97 ], [ %i.tg, %bb.ca ] ; 2 uses
+  %i.un = phi ptr [ %.lcssa28.sink.i.ph.i, %.loopexit.i._ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i_crit_edge ], [ %i.tr, %bb.bz ], [ %i.ue, %bb.ca ], [ %i.ty, %.lr.ph.i97 ] ; 3 uses
   %i.uo = ptrtoint ptr %i.un to i64
   %i.up = ptrtoint ptr %i.um to i64
   %i.uq = sub i64 %i.uo, %i.up
@@ -318,7 +324,10 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMap
   %i.uz = load i32, ptr %i.gu, align 8, !tbaa !90, !noalias !278
   %i.va = add i32 %i.uz, 1
   store i32 %i.va, ptr %i.gu, align 8, !tbaa !90, !noalias !278
-  store <2 x i64> %i.rx, ptr %i.un, align 8, !tbaa !30, !noalias !278
+  store i64 %.sroa.0107.0.vec.extract109.pre-phi, ptr %i.un, align 8, !tbaa !30, !noalias !278
+  %30 = getelementptr inbounds nuw i8, ptr %i.un, i64 8
+  %.sroa.0107.8.vec.extract = extractelement <2 x i64> %i.rx, i64 1
+  store i64 %.sroa.0107.8.vec.extract, ptr %30, align 8, !tbaa !30, !noalias !278
   br label %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E24lookupOrInsertIntoBucketImJmEEESt4pairIPS6_bEOT_DpOT0_.exit
 
 _ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E24lookupOrInsertIntoBucketImJmEEESt4pairIPS6_bEOT_DpOT0_.exit: ; preds = %.lr.ph.i.i, %_ZN4llvm12DenseMapBaseINS_8DenseMapImmNS_12DenseMapInfoImvEENS_6detail12DenseMapPairImmEEEEmmS3_S6_E22findBucketForInsertionImEEPS6_RKT_SA_.exit.i

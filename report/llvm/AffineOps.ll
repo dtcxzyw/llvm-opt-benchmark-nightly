@@ -205,12 +205,13 @@ bb.q:                                             ; preds = %bb.m
 
 .lr.ph.i.i.i.i.i.i.us:                            ; preds = %bb.q
   %i.cm = ptrtoint ptr %.val.val.us to i64
+  %.sroa.03.8.vec.insert.i.us = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.cm, i64 0
   %i.cn = getelementptr inbounds nuw [16 x i8], ptr %.val.val.us, i64 %i.bi ; 2 uses
   %i.co = getelementptr inbounds nuw i8, ptr %i.cn, i64 8
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.y, %.lr.ph.i.i.i.i.i.i.us
-  %16 = phi i64 [ %i.cm, %.lr.ph.i.i.i.i.i.i.us ], [ %17, %bb.y ] ; 5 uses
+  %.sroa.02.0.i.i.i.i.i.us = phi <2 x i64> [ %.sroa.03.8.vec.insert.i.us, %.lr.ph.i.i.i.i.i.i.us ], [ %.sroa.02.0.vec.insert.i.i.i.i.i.us, %bb.y ] ; 5 uses
   %.sroa.2.0.copyload.i.i.i.i.i.i.us = phi i64 [ 0, %.lr.ph.i.i.i.i.i.i.us ], [ %i.dg, %bb.y ] ; 4 uses
   %i.cp = phi ptr [ %.val.val.us, %.lr.ph.i.i.i.i.i.i.us ], [ %i.dh, %bb.y ] ; 3 uses
   %.sroa.0.0.copyload.i.i.i.i.i.i.i.i.us = load i64, ptr %i.cp, align 8, !noalias !1775 ; 3 uses
@@ -255,15 +256,18 @@ bb.x:                                             ; preds = %bb.w
   br i1 %or.cond4.i.i.i.i.i.i.i.i.us, label %bb.y, label %"_ZN4llvm6any_ofINS_6detail5zippyINS1_14zip_enumeratorEJNS1_12index_streamERNS_11SmallVectorISt8optionalIlELj4EEEEEEZL32simplifyMinOrMaxExprWithOperandsRN4mlir9AffineMapENS_8ArrayRefINSB_5ValueEEEbE3$_0EEbOT_T0_.exit.us"
 
 bb.y:                                             ; preds = %bb.x, %bb.t, %bb.r
-  %i.dg = add nuw nsw i64 %.sroa.2.0.copyload.i.i.i.i.i.i.us, 1
+  %i.dg = add nuw nsw i64 %.sroa.2.0.copyload.i.i.i.i.i.i.us, 1 ; 2 uses
   %i.dh = getelementptr inbounds nuw i8, ptr %i.cp, i64 16 ; 3 uses
+  %16 = ptrtoint ptr %i.dh to i64
+  %17 = insertelement <2 x i64> poison, i64 %16, i64 0
+  %.sroa.02.0.vec.insert.i.i.i.i.i.us = insertelement <2 x i64> %17, i64 %i.dg, i64 1 ; 2 uses
   %.not.i.i.i.i.i.i.us = icmp eq ptr %i.dh, %i.cl
-  %17 = ptrtoint ptr %i.dh to i64                 ; 2 uses
   br i1 %.not.i.i.i.i.i.i.us, label %"_ZN4llvm6any_ofINS_6detail5zippyINS1_14zip_enumeratorEJNS1_12index_streamERNS_11SmallVectorISt8optionalIlELj4EEEEEEZL32simplifyMinOrMaxExprWithOperandsRN4mlir9AffineMapENS_8ArrayRefINSB_5ValueEEEbE3$_0EEbOT_T0_.exit.us", label %bb.r, !llvm.loop !1747
 
 "_ZN4llvm6any_ofINS_6detail5zippyINS1_14zip_enumeratorEJNS1_12index_streamERNS_11SmallVectorISt8optionalIlELj4EEEEEEZL32simplifyMinOrMaxExprWithOperandsRN4mlir9AffineMapENS_8ArrayRefINSB_5ValueEEEbE3$_0EEbOT_T0_.exit.us": ; preds = %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.s
-  %.ph.i.i.i.us = phi i64 [ %16, %bb.u ], [ %17, %bb.y ], [ %16, %bb.s ], [ %16, %bb.x ], [ %16, %bb.w ], [ %16, %bb.v ]
-  %i.di = inttoptr i64 %.ph.i.i.i.us to ptr
+  %.sroa.02.1.i.i.ph.i.i.i.us = phi <2 x i64> [ %.sroa.02.0.i.i.i.i.i.us, %bb.s ], [ %.sroa.02.0.vec.insert.i.i.i.i.i.us, %bb.y ], [ %.sroa.02.0.i.i.i.i.i.us, %bb.x ], [ %.sroa.02.0.i.i.i.i.i.us, %bb.w ], [ %.sroa.02.0.i.i.i.i.i.us, %bb.v ], [ %.sroa.02.0.i.i.i.i.i.us, %bb.u ]
+  %.pre.i.i.i.us = extractelement <2 x i64> %.sroa.02.1.i.i.ph.i.i.i.us, i64 0
+  %i.di = inttoptr i64 %.pre.i.i.i.us to ptr
   %.not141.us = icmp eq ptr %i.cl, %i.di
   br i1 %.not141.us, label %"_ZN4llvm6any_ofINS_6detail5zippyINS1_14zip_enumeratorEJNS1_12index_streamERNS_11SmallVectorISt8optionalIlELj4EEEEEEZL32simplifyMinOrMaxExprWithOperandsRN4mlir9AffineMapENS_8ArrayRefINSB_5ValueEEEbE3$_0EEbOT_T0_.exit.thread.us", label %_ZN4llvm23SmallVectorTemplateBaseIN4mlir10AffineExprELb1EE9push_backES2_.exit.us
 
@@ -584,12 +588,13 @@ bb.ax:                                            ; preds = %.thread197
 
 .lr.ph.i.i.i.i.i.i82:                             ; preds = %.thread
   %i.hu = ptrtoint ptr %.val48.val to i64
+  %.sroa.03.8.vec.insert.i84 = insertelement <2 x i64> <i64 poison, i64 0>, i64 %i.hu, i64 0
   %i.hv = getelementptr inbounds nuw [16 x i8], ptr %.val48.val, i64 %i.gr ; 2 uses
   %i.hw = getelementptr inbounds nuw i8, ptr %i.hv, i64 8
   br label %bb.ay
 
 bb.ay:                                            ; preds = %bb.bf, %.lr.ph.i.i.i.i.i.i82
-  %18 = phi i64 [ %i.hu, %.lr.ph.i.i.i.i.i.i82 ], [ %19, %bb.bf ] ; 5 uses
+  %.sroa.02.0.i.i.i.i.i85 = phi <2 x i64> [ %.sroa.03.8.vec.insert.i84, %.lr.ph.i.i.i.i.i.i82 ], [ %.sroa.02.0.vec.insert.i.i.i.i.i91, %bb.bf ] ; 5 uses
   %.sroa.2.0.copyload.i.i.i.i.i.i84 = phi i64 [ 0, %.lr.ph.i.i.i.i.i.i82 ], [ %i.io, %bb.bf ] ; 4 uses
   %i.hx = phi ptr [ %.val48.val, %.lr.ph.i.i.i.i.i.i82 ], [ %i.ip, %bb.bf ] ; 3 uses
   %.sroa.0.0.copyload.i.i.i.i.i.i.i.i85 = load i64, ptr %i.hx, align 8, !noalias !1778 ; 3 uses
@@ -634,15 +639,18 @@ bb.be:                                            ; preds = %bb.bd
   br i1 %or.cond4.i.i.i.i.i.i.i.i91, label %bb.bf, label %"_ZN4llvm6any_ofINS_6detail5zippyINS1_14zip_enumeratorEJNS1_12index_streamERNS_11SmallVectorISt8optionalIlELj4EEEEEEZL32simplifyMinOrMaxExprWithOperandsRN4mlir9AffineMapENS_8ArrayRefINSB_5ValueEEEbE3$_1EEbOT_T0_.exit"
 
 bb.bf:                                            ; preds = %bb.be, %bb.ba, %bb.ay
-  %i.io = add nuw nsw i64 %.sroa.2.0.copyload.i.i.i.i.i.i84, 1
+  %i.io = add nuw nsw i64 %.sroa.2.0.copyload.i.i.i.i.i.i84, 1 ; 2 uses
   %i.ip = getelementptr inbounds nuw i8, ptr %i.hx, i64 16 ; 3 uses
-  %.not.i.i.i.i.i.i89 = icmp eq ptr %i.ip, %i.ht
-  %19 = ptrtoint ptr %i.ip to i64                 ; 2 uses
-  br i1 %.not.i.i.i.i.i.i89, label %"_ZN4llvm6any_ofINS_6detail5zippyINS1_14zip_enumeratorEJNS1_12index_streamERNS_11SmallVectorISt8optionalIlELj4EEEEEEZL32simplifyMinOrMaxExprWithOperandsRN4mlir9AffineMapENS_8ArrayRefINSB_5ValueEEEbE3$_1EEbOT_T0_.exit", label %bb.ay, !llvm.loop !1770
+  %18 = ptrtoint ptr %i.ip to i64
+  %19 = insertelement <2 x i64> poison, i64 %18, i64 0
+  %.sroa.02.0.vec.insert.i.i.i.i.i91 = insertelement <2 x i64> %19, i64 %i.io, i64 1 ; 2 uses
+  %.not.i.i.i.i.i.i92 = icmp eq ptr %i.ip, %i.ht
+  br i1 %.not.i.i.i.i.i.i92, label %"_ZN4llvm6any_ofINS_6detail5zippyINS1_14zip_enumeratorEJNS1_12index_streamERNS_11SmallVectorISt8optionalIlELj4EEEEEEZL32simplifyMinOrMaxExprWithOperandsRN4mlir9AffineMapENS_8ArrayRefINSB_5ValueEEEbE3$_1EEbOT_T0_.exit", label %bb.ay, !llvm.loop !1770
 
 "_ZN4llvm6any_ofINS_6detail5zippyINS1_14zip_enumeratorEJNS1_12index_streamERNS_11SmallVectorISt8optionalIlELj4EEEEEEZL32simplifyMinOrMaxExprWithOperandsRN4mlir9AffineMapENS_8ArrayRefINSB_5ValueEEEbE3$_1EEbOT_T0_.exit": ; preds = %bb.az, %bb.bb, %bb.bc, %bb.bd, %bb.be, %bb.bf
-  %.ph.i.i.i90 = phi i64 [ %18, %bb.bb ], [ %19, %bb.bf ], [ %18, %bb.az ], [ %18, %bb.be ], [ %18, %bb.bd ], [ %18, %bb.bc ]
-  %i.iq = inttoptr i64 %.ph.i.i.i90 to ptr
+  %.sroa.02.1.i.i.ph.i.i.i93 = phi <2 x i64> [ %.sroa.02.0.i.i.i.i.i85, %bb.az ], [ %.sroa.02.0.vec.insert.i.i.i.i.i91, %bb.bf ], [ %.sroa.02.0.i.i.i.i.i85, %bb.be ], [ %.sroa.02.0.i.i.i.i.i85, %bb.bd ], [ %.sroa.02.0.i.i.i.i.i85, %bb.bc ], [ %.sroa.02.0.i.i.i.i.i85, %bb.bb ]
+  %.pre.i.i.i94 = extractelement <2 x i64> %.sroa.02.1.i.i.ph.i.i.i93, i64 0
+  %i.iq = inttoptr i64 %.pre.i.i.i94 to ptr
   %.not140 = icmp eq ptr %i.ht, %i.iq
   br i1 %.not140, label %"_ZN4llvm6any_ofINS_6detail5zippyINS1_14zip_enumeratorEJNS1_12index_streamERNS_11SmallVectorISt8optionalIlELj4EEEEEEZL32simplifyMinOrMaxExprWithOperandsRN4mlir9AffineMapENS_8ArrayRefINSB_5ValueEEEbE3$_1EEbOT_T0_.exit.thread", label %_ZN4llvm23SmallVectorTemplateBaseIN4mlir10AffineExprELb1EE9push_backES2_.exit
 

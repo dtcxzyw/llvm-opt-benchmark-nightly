@@ -202,7 +202,7 @@ _ZN12lldb_private13process_linux24IntelPTSingleBufferTraceD2Ev.exit: ; preds = %
   %.pn = phi i64 [ %i.bf, %_ZN12lldb_private13process_linux24IntelPTSingleBufferTraceD2Ev.exit39 ], [ %i.y, %_ZN12lldb_private13process_linux24IntelPTSingleBufferTraceD2Ev.exit ]
   %i.af = phi i32 [ %i.be, %_ZN12lldb_private13process_linux24IntelPTSingleBufferTraceD2Ev.exit39 ], [ %i.x, %_ZN12lldb_private13process_linux24IntelPTSingleBufferTraceD2Ev.exit ] ; 3 uses
   %.03343 = phi i32 [ %.2, %_ZN12lldb_private13process_linux24IntelPTSingleBufferTraceD2Ev.exit39 ], [ %i.v, %_ZN12lldb_private13process_linux24IntelPTSingleBufferTraceD2Ev.exit ] ; 3 uses
-  %i.ag = getelementptr inbounds nuw [56 x i8], ptr %i.l, i64 %.pn ; 5 uses
+  %i.ag = getelementptr inbounds nuw [56 x i8], ptr %i.l, i64 %.pn ; 7 uses
   %i.ah = load i64, ptr %i.ag, align 8, !tbaa !21 ; 2 uses
   %i.ai = mul i64 %i.ah, -4658895280553007687     ; 2 uses
   %i.aj = lshr i64 %i.ai, 31
@@ -221,19 +221,21 @@ _ZNSt10unique_ptrIvN12lldb_private13process_linux15resource_handle11MmapDeleterE
   store i64 %i.ah, ptr %i.as, align 8, !tbaa !21
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 8
   %i.au = getelementptr inbounds nuw i8, ptr %i.ag, i64 8 ; 2 uses
-  %3 = load <2 x i64>, ptr %i.au, align 8, !tbaa !29
-  store <2 x i64> %3, ptr %i.at, align 8, !tbaa !29
+  %3 = load i64, ptr %i.au, align 8, !tbaa !53
+  store i64 %3, ptr %i.at, align 8, !tbaa !53
   store ptr null, ptr %i.au, align 8, !tbaa !53
-  %i.av = getelementptr inbounds nuw i8, ptr %i.as, i64 24
-  %i.aw = getelementptr inbounds nuw i8, ptr %i.ag, i64 24 ; 2 uses
-  %i.ax = load <2 x i64>, ptr %i.aw, align 8, !tbaa !29
-  store <2 x i64> %i.ax, ptr %i.av, align 8, !tbaa !29
-  store ptr null, ptr %i.aw, align 8, !tbaa !51
-  %i.ay = getelementptr inbounds nuw i8, ptr %i.as, i64 40
-  %i.az = getelementptr inbounds nuw i8, ptr %i.ag, i64 40 ; 2 uses
-  %4 = load i64, ptr %i.az, align 8, !tbaa !51
-  store i64 %4, ptr %i.ay, align 8, !tbaa !51
-  store ptr null, ptr %i.az, align 8, !tbaa !51
+  %i.av = getelementptr inbounds nuw i8, ptr %i.as, i64 16
+  %i.aw = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
+  %i.ax = load <2 x i64>, ptr %i.aw, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.ag, i64 24
+  store <2 x i64> %i.ax, ptr %i.av, align 8
+  store ptr null, ptr %4, align 8, !tbaa !51
+  %i.ay = getelementptr inbounds nuw i8, ptr %i.as, i64 32
+  %i.az = getelementptr inbounds nuw i8, ptr %i.ag, i64 32
+  %5 = load <2 x i64>, ptr %i.az, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %i.ag, i64 40
+  store <2 x i64> %5, ptr %i.ay, align 8
+  store ptr null, ptr %6, align 8, !tbaa !51
   %i.ba = getelementptr inbounds nuw i8, ptr %i.as, i64 48
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ag, i64 48
   %i.bc = load i8, ptr %i.bb, align 8, !tbaa !74, !range !72, !noundef !73

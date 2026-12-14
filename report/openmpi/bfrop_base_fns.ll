@@ -204,9 +204,9 @@ pmix_bfrops_base_tma_populate_pstats.exit:        ; preds = %bb.d, %bb.e
   %i.ac = getelementptr inbounds nuw i8, ptr %calloc.i, i64 332
   store i16 %i.ab, ptr %i.ac, align 4, !tbaa !164
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 336
-  %2 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 336
-  %3 = load <2 x i64>, ptr %i.ad, align 8, !tbaa !46
-  store <2 x i64> %3, ptr %2, align 8, !tbaa !46
+  %2 = load <2 x i64>, ptr %i.ad, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 336
+  store <2 x i64> %2, ptr %3, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.a, %pmix_bfrops_base_tma_populate_pstats.exit
@@ -234,29 +234,29 @@ bb.c:                                             ; preds = %bb.b
 
 pmix_bfrops_base_tma_populate_dkstats.exit:       ; preds = %bb.b, %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %2 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 8
-  %3 = load <2 x i64>, ptr %i.d, align 8, !tbaa !46
-  store <2 x i64> %3, ptr %2, align 8, !tbaa !46
-  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %4 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 24
-  %5 = load <2 x i64>, ptr %i.e, align 8, !tbaa !46
-  store <2 x i64> %5, ptr %4, align 8, !tbaa !46
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %6 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 40
-  %7 = load <2 x i64>, ptr %i.f, align 8, !tbaa !46
-  store <2 x i64> %7, ptr %6, align 8, !tbaa !46
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %8 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 56
-  %9 = load <2 x i64>, ptr %i.g, align 8, !tbaa !46
-  store <2 x i64> %9, ptr %8, align 8, !tbaa !46
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %10 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 72
-  %11 = load <2 x i64>, ptr %i.h, align 8, !tbaa !46
-  store <2 x i64> %11, ptr %10, align 8, !tbaa !46
-  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 88
-  %12 = load i64, ptr %i.i, align 8, !tbaa !165
-  %i.j = getelementptr inbounds nuw i8, ptr %calloc.i, i64 88
-  store i64 %12, ptr %i.j, align 8, !tbaa !165
+  %2 = load i64, ptr %i.d, align 8, !tbaa !282
+  %3 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 8
+  store i64 %2, ptr %3, align 8, !tbaa !282
+  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %4 = load <2 x i64>, ptr %i.e, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 16
+  store <2 x i64> %4, ptr %5, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %6 = load <2 x i64>, ptr %i.f, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 32
+  store <2 x i64> %6, ptr %7, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %8 = load <2 x i64>, ptr %i.g, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 48
+  store <2 x i64> %8, ptr %9, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 64
+  %10 = load <2 x i64>, ptr %i.h, align 8
+  %11 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 64
+  store <2 x i64> %10, ptr %11, align 8
+  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 80
+  %12 = load <2 x i64>, ptr %i.i, align 8
+  %i.j = getelementptr inbounds nuw i8, ptr %calloc.i, i64 80
+  store <2 x i64> %12, ptr %i.j, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %pmix_bfrops_base_tma_populate_dkstats.exit
@@ -267,7 +267,7 @@ bb.d:                                             ; preds = %bb.a, %pmix_bfrops_
 ; Function Attrs: inlinehint mustprogress nofree nounwind willreturn memory(readwrite, target_mem: none) uwtable
 define internal fastcc range(i32 -32, 1) i32 @pmix_bfrops_base_tma_copy_netstats(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #16 {
 bb.a:
-  %calloc.i = tail call dereferenceable_or_null(56) ptr @calloc(i64 1, i64 56) ; 6 uses
+  %calloc.i = tail call dereferenceable_or_null(56) ptr @calloc(i64 1, i64 56) ; 7 uses
   %i.a = icmp eq ptr %calloc.i, null
   br i1 %i.a, label %bb.d, label %bb.b, !prof !107
 
@@ -284,17 +284,21 @@ bb.c:                                             ; preds = %bb.b
 
 pmix_bfrops_base_tma_populate_netstats.exit:      ; preds = %bb.b, %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %2 = load i64, ptr %i.d, align 8, !tbaa !283
   %i.e = getelementptr inbounds nuw i8, ptr %calloc.i, i64 8
-  %i.f = load <2 x i64>, ptr %i.d, align 8, !tbaa !46
-  store <2 x i64> %i.f, ptr %i.e, align 8, !tbaa !46
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %2 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 24
-  %3 = load <2 x i64>, ptr %i.g, align 8, !tbaa !46
-  store <2 x i64> %3, ptr %2, align 8, !tbaa !46
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %4 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 40
-  %5 = load <2 x i64>, ptr %i.h, align 8, !tbaa !46
-  store <2 x i64> %5, ptr %4, align 8, !tbaa !46
+  store i64 %2, ptr %i.e, align 8, !tbaa !283
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %i.f = load <2 x i64>, ptr %3, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 16
+  store <2 x i64> %i.f, ptr %4, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %5 = load <2 x i64>, ptr %i.g, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 32
+  store <2 x i64> %5, ptr %6, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %7 = load i64, ptr %i.h, align 8, !tbaa !284
+  %8 = getelementptr inbounds nuw i8, ptr %calloc.i, i64 48
+  store i64 %7, ptr %8, align 8, !tbaa !284
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %pmix_bfrops_base_tma_populate_netstats.exit
@@ -387,7 +391,7 @@ bb.b:                                             ; preds = %bb.a
   %i.t = add nuw i64 %.01.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.loopexit, label %.preheader.epil, !llvm.loop !282
+  br i1 %epil.iter.cmp.not, label %.loopexit, label %.preheader.epil, !llvm.loop !285
 
 .loopexit:                                        ; preds = %.loopexit.loopexit.unr-lcssa, %.preheader.epil, %bb.b, %bb.a
   %.1 = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ %i.c, %.preheader.epil ], [ %i.c, %.loopexit.loopexit.unr-lcssa ]
@@ -446,7 +450,7 @@ bb.b:                                             ; preds = %bb.a
   %i.t = add nuw i64 %.01, 8                      ; 2 uses
   %niter.next.7 = add nuw i64 %niter, 8           ; 2 uses
   %niter.ncmp.7 = icmp eq i64 %niter.next.7, %unroll_iter
-  br i1 %niter.ncmp.7, label %.loopexit.loopexit.unr-lcssa, label %.preheader, !llvm.loop !283
+  br i1 %niter.ncmp.7, label %.loopexit.loopexit.unr-lcssa, label %.preheader, !llvm.loop !286
 
 .loopexit.loopexit.unr-lcssa:                     ; preds = %.preheader
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -466,7 +470,7 @@ bb.b:                                             ; preds = %bb.a
   %i.v = add nuw i64 %.01.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.loopexit, label %.preheader.epil, !llvm.loop !284
+  br i1 %epil.iter.cmp.not, label %.loopexit, label %.preheader.epil, !llvm.loop !287
 
 .loopexit:                                        ; preds = %.loopexit.loopexit.unr-lcssa, %.preheader.epil, %bb.b, %bb.a
   %.011 = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ %i.c, %.preheader.epil ], [ %i.c, %.loopexit.loopexit.unr-lcssa ]
@@ -519,7 +523,7 @@ bb.b:                                             ; preds = %bb.a
   %i.p = add nuw i64 %.01, 4                      ; 2 uses
   %niter.next.3 = add nuw i64 %niter, 4           ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
-  br i1 %niter.ncmp.3, label %.loopexit.loopexit.unr-lcssa, label %.preheader, !llvm.loop !285
+  br i1 %niter.ncmp.3, label %.loopexit.loopexit.unr-lcssa, label %.preheader, !llvm.loop !288
 
 .loopexit.loopexit.unr-lcssa:                     ; preds = %.preheader
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -541,7 +545,7 @@ bb.b:                                             ; preds = %bb.a
   %i.s = add nuw i64 %.01.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.loopexit, label %.preheader.epil, !llvm.loop !286
+  br i1 %epil.iter.cmp.not, label %.loopexit, label %.preheader.epil, !llvm.loop !289
 
 .loopexit:                                        ; preds = %.loopexit.loopexit.unr-lcssa, %.preheader.epil, %bb.b, %bb.a
   %.011 = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ %i.c, %.preheader.epil ], [ %i.c, %.loopexit.loopexit.unr-lcssa ]
@@ -577,34 +581,34 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw [32 x i8], ptr %i.c, i64 %.01 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.e, i8 0, i64 32, i1 false)
-  store i16 -1, ptr %i.f, align 8, !tbaa !289
+  store i16 -1, ptr %i.f, align 8, !tbaa !292
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 26
-  store i16 -1, ptr %i.g, align 2, !tbaa !290
+  store i16 -1, ptr %i.g, align 2, !tbaa !293
   %i.h = getelementptr inbounds nuw [32 x i8], ptr %i.c, i64 %.01 ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 32
   %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 56
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.i, i8 0, i64 32, i1 false)
-  store i16 -1, ptr %i.j, align 8, !tbaa !289
+  store i16 -1, ptr %i.j, align 8, !tbaa !292
   %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 58
-  store i16 -1, ptr %i.k, align 2, !tbaa !290
+  store i16 -1, ptr %i.k, align 2, !tbaa !293
   %i.l = getelementptr inbounds nuw [32 x i8], ptr %i.c, i64 %.01 ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 64
   %i.n = getelementptr inbounds nuw i8, ptr %i.l, i64 88
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.m, i8 0, i64 32, i1 false)
-  store i16 -1, ptr %i.n, align 8, !tbaa !289
+  store i16 -1, ptr %i.n, align 8, !tbaa !292
   %i.o = getelementptr inbounds nuw i8, ptr %i.l, i64 90
-  store i16 -1, ptr %i.o, align 2, !tbaa !290
+  store i16 -1, ptr %i.o, align 2, !tbaa !293
   %i.p = getelementptr inbounds nuw [32 x i8], ptr %i.c, i64 %.01 ; 3 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 96
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 120
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.q, i8 0, i64 32, i1 false)
-  store i16 -1, ptr %i.r, align 8, !tbaa !289
+  store i16 -1, ptr %i.r, align 8, !tbaa !292
   %i.s = getelementptr inbounds nuw i8, ptr %i.p, i64 122
-  store i16 -1, ptr %i.s, align 2, !tbaa !290
+  store i16 -1, ptr %i.s, align 2, !tbaa !293
   %i.t = add nuw i64 %.01, 4                      ; 2 uses
   %niter.next.3 = add nuw i64 %niter, 4           ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
-  br i1 %niter.ncmp.3, label %.loopexit.loopexit.unr-lcssa, label %.preheader, !llvm.loop !287
+  br i1 %niter.ncmp.3, label %.loopexit.loopexit.unr-lcssa, label %.preheader, !llvm.loop !290
 
 .loopexit.loopexit.unr-lcssa:                     ; preds = %.preheader
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -622,13 +626,13 @@ bb.b:                                             ; preds = %bb.a
   %i.u = getelementptr inbounds nuw [32 x i8], ptr %i.c, i64 %.01.epil ; 3 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.u, i8 0, i64 32, i1 false)
-  store i16 -1, ptr %i.v, align 8, !tbaa !289
+  store i16 -1, ptr %i.v, align 8, !tbaa !292
   %i.w = getelementptr inbounds nuw i8, ptr %i.u, i64 26
-  store i16 -1, ptr %i.w, align 2, !tbaa !290
+  store i16 -1, ptr %i.w, align 2, !tbaa !293
   %i.x = add nuw i64 %.01.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.loopexit, label %.preheader.epil, !llvm.loop !288
+  br i1 %epil.iter.cmp.not, label %.loopexit, label %.preheader.epil, !llvm.loop !291
 
 .loopexit:                                        ; preds = %.loopexit.loopexit.unr-lcssa, %.preheader.epil, %bb.b, %bb.a
   %.011 = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ %i.c, %.preheader.epil ], [ %i.c, %.loopexit.loopexit.unr-lcssa ]
@@ -661,9 +665,9 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.k = load <2 x float>, ptr %i.i, align 8, !tbaa !163
   store <2 x float> %i.k, ptr %i.j, align 8, !tbaa !163
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %i.m = load float, ptr %i.l, align 8, !tbaa !293
+  %i.m = load float, ptr %i.l, align 8, !tbaa !296
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store float %i.m, ptr %i.n, align 8, !tbaa !293
+  store float %i.m, ptr %i.n, align 8, !tbaa !296
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.q = load <2 x i64>, ptr %i.o, align 8, !tbaa !46
@@ -724,7 +728,7 @@ pmix_bfrops_base_tma_populate_dkstats.exit:       ; preds = %bb.d, %bb.e
   store i64 %i.as, ptr %i.at, align 8, !tbaa !165
   %i.au = add nuw i64 %.0572, 1                   ; 2 uses
   %exitcond.not = icmp eq i64 %i.au, %i.s
-  br i1 %exitcond.not, label %.loopexit1, label %bb.d, !llvm.loop !291
+  br i1 %exitcond.not, label %.loopexit1, label %bb.d, !llvm.loop !294
 
 .loopexit1:                                       ; preds = %pmix_bfrops_base_tma_populate_dkstats.exit, %bb.c
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 96
@@ -771,7 +775,7 @@ pmix_bfrops_base_tma_populate_netstats.exit:      ; preds = %bb.f, %bb.g
   store <2 x i64> %i.bo, ptr %i.bn, align 8, !tbaa !46
   %i.bp = add nuw i64 %.03, 1                     ; 2 uses
   %exitcond4.not = icmp eq i64 %i.bp, %i.aw
-  br i1 %exitcond4.not, label %.loopexit, label %bb.f, !llvm.loop !292
+  br i1 %exitcond4.not, label %.loopexit, label %bb.f, !llvm.loop !295
 
 .loopexit:                                        ; preds = %pmix_bfrops_base_tma_populate_netstats.exit, %.loopexit1
   ret void
@@ -1129,16 +1133,19 @@ attributes #33 = { nounwind allocsize(0,1) }
 !279 = !{!278, !278, i64 0}
 !280 = !{!"p1 _ZTS15pmix_proc_stats", !30, i64 0}
 !281 = !{!280, !280, i64 0}
-!282 = distinct !{!282, !155}
-!283 = distinct !{!283, !58}
-!284 = distinct !{!284, !155}
-!285 = distinct !{!285, !58}
-!286 = distinct !{!286, !155}
-!287 = distinct !{!287, !58}
-!288 = distinct !{!288, !155}
-!289 = !{!88, !26, i64 24}
-!290 = !{!88, !26, i64 26}
-!291 = distinct !{!291, !58}
-!292 = distinct !{!292, !58}
-!293 = !{!142, !99, i64 48}
+!282 = !{!103, !32, i64 8}
+!283 = !{!105, !32, i64 8}
+!284 = !{!105, !32, i64 48}
+!285 = distinct !{!285, !155}
+!286 = distinct !{!286, !58}
+!287 = distinct !{!287, !155}
+!288 = distinct !{!288, !58}
+!289 = distinct !{!289, !155}
+!290 = distinct !{!290, !58}
+!291 = distinct !{!291, !155}
+!292 = !{!88, !26, i64 24}
+!293 = !{!88, !26, i64 26}
+!294 = distinct !{!294, !58}
+!295 = distinct !{!295, !58}
+!296 = !{!142, !99, i64 48}
 end_hunk_0

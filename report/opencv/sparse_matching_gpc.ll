@@ -204,7 +204,7 @@ declare noundef i64 @_ZNK2cv11_InputArray5totalEi(ptr noundef nonnull align 8 de
 ; Function Attrs: mustprogress uwtable
 define void @_ZN2cv7optflow10GPCDetails12dropOutliersERSt6vectorISt4pairINS_6Point_IiEES5_ESaIS6_EE(ptr noundef nonnull align 8 dereferenceable(24) %0) local_unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !119  ; 2 uses
   %i.c = load ptr, ptr %0, align 8, !tbaa !120    ; 2 uses
   %i.d = ptrtoint ptr %i.b to i64
@@ -301,21 +301,19 @@ bb.c:                                             ; preds = %._crit_edge
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !227
 
 _ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit: ; preds = %._ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit_crit_edge, %._crit_edge
-  %.pre-phi97 = phi i64 [ %.pre96, %._ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit_crit_edge ], [ %i.u, %._crit_edge ] ; 4 uses
+  %.pre-phi97 = phi i64 [ %.pre96, %._ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit_crit_edge ], [ %i.u, %._crit_edge ]
   %i.au = phi ptr [ %.pre90, %._ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit_crit_edge ], [ %i.q, %._crit_edge ] ; 4 uses
   %i.av = phi ptr [ %.pre, %._ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit_crit_edge ], [ %i.p, %._crit_edge ] ; 2 uses
   %i.aw = load float, ptr %i.ac, align 4, !tbaa !109
   %.not87 = icmp eq ptr %i.av, %i.au
-  br i1 %.not87, label %._crit_edge83.thread, label %.lr.ph82.preheader
+  br i1 %.not87, label %._crit_edge83.thread, label %.lr.ph82
 
-.lr.ph82.preheader:                               ; preds = %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit
-  %umax88 = tail call i64 @llvm.umax.i64(i64 %.pre-phi97, i64 1)
-  br label %.lr.ph82
-
-.lr.ph82:                                         ; preds = %.lr.ph82.preheader, %bb.e
-  %.081 = phi i64 [ %.1, %bb.e ], [ 0, %.lr.ph82.preheader ] ; 3 uses
-  %.03080 = phi i64 [ %i.bm, %bb.e ], [ 0, %.lr.ph82.preheader ] ; 2 uses
-  %i.ax = getelementptr inbounds nuw [16 x i8], ptr %i.au, i64 %.03080 ; 5 uses
+.lr.ph82:                                         ; preds = %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit, %bb.e
+  %1 = phi ptr [ %3, %bb.e ], [ %i.au, %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit ] ; 3 uses
+  %2 = phi ptr [ %4, %bb.e ], [ %i.av, %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit ]
+  %.081 = phi i64 [ %.1, %bb.e ], [ 0, %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit ] ; 3 uses
+  %.03080 = phi i64 [ %i.bm, %bb.e ], [ 0, %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit ] ; 2 uses
+  %i.ax = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %.03080 ; 5 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
   %.val = load i32, ptr %i.ax, align 4, !tbaa !230
   %i.az = getelementptr i8, ptr %i.ax, i64 4
@@ -333,10 +331,12 @@ _ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_
   br i1 %i.bh, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph82
-  %i.bi = getelementptr inbounds nuw [16 x i8], ptr %i.au, i64 %.081
-  %i.bj = load <2 x i64>, ptr %i.ax, align 4, !tbaa !30
-  store <2 x i64> %i.bj, ptr %i.bi, align 4, !tbaa !30
+  %i.bi = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %.081
+  %i.bj = load <2 x i64>, ptr %i.ax, align 4
+  store <2 x i64> %i.bj, ptr %i.bi, align 4
   %i.bk = add i64 %.081, 1
+  %.pre92 = load ptr, ptr %i.a, align 8, !tbaa !119
+  %.pre93 = load ptr, ptr %0, align 8, !tbaa !120
   br label %bb.e
 
 _ZNSt6vectorIfSaIfEED2Ev.exit62:                  ; preds = %bb.c, %bb.f
@@ -346,28 +346,37 @@ _ZNSt6vectorIfSaIfEED2Ev.exit62:                  ; preds = %bb.c, %bb.f
   resume { ptr, i32 } %i.bl
 
 bb.e:                                             ; preds = %bb.d, %.lr.ph82
+  %3 = phi ptr [ %.pre93, %bb.d ], [ %1, %.lr.ph82 ] ; 3 uses
+  %4 = phi ptr [ %.pre92, %bb.d ], [ %2, %.lr.ph82 ] ; 3 uses
   %.1 = phi i64 [ %i.bk, %bb.d ], [ %.081, %.lr.ph82 ] ; 4 uses
   %i.bm = add nuw i64 %.03080, 1                  ; 2 uses
-  %exitcond89.not = icmp eq i64 %i.bm, %umax88
-  br i1 %exitcond89.not, label %._crit_edge83, label %.lr.ph82, !llvm.loop !228
+  %5 = ptrtoint ptr %4 to i64
+  %6 = ptrtoint ptr %3 to i64
+  %7 = sub i64 %5, %6
+  %8 = ashr exact i64 %7, 4                       ; 4 uses
+  %9 = icmp ult i64 %i.bm, %8
+  br i1 %9, label %.lr.ph82, label %._crit_edge83, !llvm.loop !228
 
 ._crit_edge83:                                    ; preds = %bb.e
-  %i.bn = icmp ugt i64 %.1, %.pre-phi97
+  %i.bn = icmp ugt i64 %.1, %8
   br i1 %i.bn, label %bb.f, label %._crit_edge83.thread
 
 bb.f:                                             ; preds = %._crit_edge83
-  %i.bo = sub nuw i64 %.1, %.pre-phi97
+  %i.bo = sub nuw i64 %.1, %8
   invoke void @_ZNSt6vectorISt4pairIN2cv6Point_IiEES3_ESaIS4_EE17_M_default_appendEm(ptr noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.bo)
           to label %_ZNSt6vectorIfSaIfEED2Ev.exit unwind label %_ZNSt6vectorIfSaIfEED2Ev.exit62
 
 ._crit_edge83.thread:                             ; preds = %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit, %._crit_edge83
+  %.lcssa118 = phi i64 [ %8, %._crit_edge83 ], [ %.pre-phi97, %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit ]
+  %.lcssa77117 = phi ptr [ %3, %._crit_edge83 ], [ %i.au, %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit ]
+  %.lcssa78116 = phi ptr [ %4, %._crit_edge83 ], [ %i.au, %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit ]
   %.0.lcssa106 = phi i64 [ %.1, %._crit_edge83 ], [ 0, %_ZSt11nth_elementIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfSaIfEEEEEvT_S7_S7_.exit ] ; 2 uses
-  %i.bp = icmp ult i64 %.0.lcssa106, %.pre-phi97
+  %i.bp = icmp ult i64 %.0.lcssa106, %.lcssa118
   br i1 %i.bp, label %bb.g, label %_ZNSt6vectorIfSaIfEED2Ev.exit
 
 bb.g:                                             ; preds = %._crit_edge83.thread
-  %i.bq = getelementptr inbounds nuw [16 x i8], ptr %i.au, i64 %.0.lcssa106 ; 2 uses
-  %.not.i.i = icmp eq ptr %i.av, %i.bq
+  %i.bq = getelementptr inbounds nuw [16 x i8], ptr %.lcssa77117, i64 %.0.lcssa106 ; 2 uses
+  %.not.i.i = icmp eq ptr %.lcssa78116, %i.bq
   br i1 %.not.i.i, label %_ZNSt6vectorIfSaIfEED2Ev.exit, label %_ZSt8_DestroyIPSt4pairIN2cv6Point_IiEES3_ES4_EvT_S6_RSaIT0_E.exit.i.i
 
 _ZSt8_DestroyIPSt4pairIN2cv6Point_IiEES3_ES4_EvT_S6_RSaIT0_E.exit.i.i: ; preds = %bb.g

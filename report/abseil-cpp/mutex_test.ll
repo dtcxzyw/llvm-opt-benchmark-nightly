@@ -204,8 +204,12 @@ bb.c:                                             ; preds = %bb.a
   store i64 0, ptr %3, align 8, !tbaa !82
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #44
   store i32 3, ptr %i.a, align 4, !tbaa !67
+  %7 = ptrtoint ptr %3 to i64
+  %.sroa.724.16.vec.insert = insertelement <2 x i64> poison, i64 %7, i64 0
+  %8 = ptrtoint ptr %2 to i64
+  %.sroa.724.24.vec.insert = insertelement <2 x i64> %.sroa.724.16.vec.insert, i64 %8, i64 1 ; 2 uses
   %i.d = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #49
-          to label %bb.d unwind label %bb.k       ; 5 uses
+          to label %bb.d unwind label %bb.k       ; 4 uses
 
 bb.d:                                             ; preds = %bb.c
   store ptr @_ZN12_GLOBAL__N_124ReaderForReaderOnCondVarEPN4absl12lts_202605265MutexEPNS1_7CondVarEPi, ptr %i.d, align 8, !tbaa !634
@@ -213,11 +217,7 @@ bb.d:                                             ; preds = %bb.c
   %i.f = ptrtoint ptr %i.a to i64                 ; 2 uses
   store i64 %i.f, ptr %i.e, align 8, !tbaa !164
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  %7 = ptrtoint ptr %3 to i64                     ; 2 uses
-  store i64 %7, ptr %i.g, align 8, !tbaa !250
-  %8 = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  %9 = ptrtoint ptr %2 to i64                     ; 2 uses
-  store i64 %9, ptr %8, align 8, !tbaa !233
+  store <2 x i64> %.sroa.724.24.vec.insert, ptr %i.g, align 8
   store ptr %i.d, ptr %4, align 16, !tbaa !58
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 32, ptr %i.h, align 8, !tbaa !58
@@ -232,16 +232,14 @@ bb.e:                                             ; preds = %bb.d
   %i.k = load ptr, ptr %i.i, align 16, !tbaa !92
   call void %i.k(i8 noundef zeroext 0, ptr noundef nonnull align 16 dereferenceable(32) %4, ptr noundef nonnull align 16 dereferenceable(32) %4) #44, !inline_history !3
   %i.l = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #49
-          to label %bb.f unwind label %bb.k       ; 5 uses
+          to label %bb.f unwind label %bb.k       ; 4 uses
 
 bb.f:                                             ; preds = %bb.e
   store ptr @_ZN12_GLOBAL__N_124ReaderForReaderOnCondVarEPN4absl12lts_202605265MutexEPNS1_7CondVarEPi, ptr %i.l, align 8, !tbaa !634
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   store i64 %i.f, ptr %i.m, align 8, !tbaa !164
   %i.n = getelementptr inbounds nuw i8, ptr %i.l, i64 16
-  store i64 %7, ptr %i.n, align 8, !tbaa !250
-  %10 = getelementptr inbounds nuw i8, ptr %i.l, i64 24
-  store i64 %9, ptr %10, align 8, !tbaa !233
+  store <2 x i64> %.sroa.724.24.vec.insert, ptr %i.n, align 8
   store ptr %i.l, ptr %5, align 16, !tbaa !58
   %i.o = getelementptr inbounds nuw i8, ptr %5, i64 8
   store i64 32, ptr %i.o, align 8, !tbaa !58
@@ -644,9 +642,9 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %8, i64 32
   %i.j = getelementptr inbounds nuw i8, ptr %8, i64 24 ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %8, i64 40 ; 2 uses
-  %i.l = getelementptr inbounds nuw i8, ptr %8, i64 48
-  %i.m = getelementptr inbounds nuw i8, ptr %8, i64 56 ; 2 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %8, i64 64
+  %i.l = getelementptr inbounds nuw i8, ptr %8, i64 48 ; 2 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %8, i64 56
+  %i.n = getelementptr inbounds nuw i8, ptr %8, i64 64 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 3 uses
   br label %bb.b
 
@@ -695,7 +693,7 @@ bb.f:                                             ; preds = %bb.b
   store ptr %i.b, ptr %i.m, align 8, !tbaa !870, !alias.scope !854
   store ptr %i.a, ptr %i.n, align 8, !tbaa !871, !alias.scope !854
   %i.w = invoke noalias noundef nonnull dereferenceable(72) ptr @_Znwm(i64 noundef 72) #46
-          to label %.noexc unwind label %bb.n     ; 7 uses
+          to label %.noexc unwind label %bb.n     ; 8 uses
 
 .noexc:                                           ; preds = %bb.f
   %i.x = load ptr, ptr %8, align 8, !tbaa !867
@@ -718,11 +716,14 @@ bb.g:                                             ; preds = %.noexc
 
 bb.h:                                             ; preds = %bb.g, %.noexc
   %i.ad = getelementptr inbounds nuw i8, ptr %i.w, i64 40
-  %i.ae = load <2 x i64>, ptr %i.k, align 8, !tbaa !61
-  store <2 x i64> %i.ae, ptr %i.ad, align 8, !tbaa !61
-  %i.af = getelementptr inbounds nuw i8, ptr %i.w, i64 56
-  %10 = load <2 x i64>, ptr %i.m, align 8, !tbaa !164
-  store <2 x i64> %10, ptr %i.af, align 8, !tbaa !164
+  %10 = load i64, ptr %i.k, align 8, !tbaa !250
+  store i64 %10, ptr %i.ad, align 8, !tbaa !250
+  %11 = getelementptr inbounds nuw i8, ptr %i.w, i64 48
+  %i.ae = load <2 x i64>, ptr %i.l, align 8
+  store <2 x i64> %i.ae, ptr %11, align 8
+  %i.af = getelementptr inbounds nuw i8, ptr %i.w, i64 64
+  %12 = load i64, ptr %i.n, align 8, !tbaa !164
+  store i64 %12, ptr %i.af, align 8, !tbaa !164
   store ptr %i.w, ptr %7, align 16, !tbaa !58
   store <2 x ptr> <ptr @_ZN4absl12lts_2026052622internal_any_invocable23RemoteManagerNontrivialISt5_BindIFPFvPiS4_PNS0_5MutexEPNS0_7CondVarERKSt8functionIFviEEES4_S4_S6_S8_SB_EEEEvNS1_14FunctionToCallEPNS1_15TypeErasedStateESK_, ptr @_ZN4absl12lts_2026052622internal_any_invocable13RemoteInvokerILb0EvRSt5_BindIFPFvPiS4_PNS0_5MutexEPNS0_7CondVarERKSt8functionIFviEEES4_S4_S6_S8_SB_EEJEEET0_PNS1_15TypeErasedStateEDpNS1_18ForwardedParameterIT2_E4typeE>, ptr %i.o, align 16, !tbaa !61
   invoke void @_ZN4absl12lts_2026052624synchronization_internal10ThreadPool8ScheduleENS0_12AnyInvocableIFvvEEE(ptr noundef nonnull align 8 dereferenceable(112) %6, ptr noundef nonnull align 16 %7)

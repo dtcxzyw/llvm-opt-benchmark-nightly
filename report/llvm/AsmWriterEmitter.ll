@@ -205,9 +205,9 @@ _ZNSt8_Rb_treeISt4pairIN4llvm16CodeGenInstAliasEiES3_St9_IdentityIS3_EN12_GLOBAL
   %i.oa = getelementptr inbounds nuw i8, ptr %i.nn, i64 72
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.oa, ptr noundef nonnull align 8 dereferenceable(16) %i.bd, i64 16, i1 false)
   %i.ob = getelementptr inbounds nuw i8, ptr %i.nn, i64 88
+  %83 = getelementptr inbounds nuw i8, ptr %i.nn, i64 104
   %i.oc = load <2 x ptr>, ptr %i.be, align 8, !tbaa !663
   store <2 x ptr> %i.oc, ptr %i.ob, align 8, !tbaa !663
-  %83 = getelementptr inbounds nuw i8, ptr %i.nn, i64 104
   %i.od = load ptr, ptr %i.bg, align 8, !tbaa !298
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.be, i8 0, i64 24, i1 false), !tbaa !663
   %i.oe = load ptr, ptr %i.bh, align 8, !tbaa !299
@@ -610,7 +610,7 @@ _ZN4llvm15SmallVectorImplISt4pairIPKNS_4InitEPKNS_10StringInitEEE6appendINS_15ma
   br label %_ZSt4copyIN4llvm15mapped_iteratorINS0_6detail9zip_firstIJPKPKNS0_4InitEPKPKNS0_10StringInitEEEEZNKS0_7DagInit14getArgAndNamesEvEUlRKSt5tupleIJRS7_RSC_EEE_St4pairIS6_SB_EEEPSO_ET0_T_SS_SR_.exit
 
 _ZSt10__distanceIN4llvm15mapped_iteratorINS0_6detail9zip_firstIJPKPKNS0_4InitEPKPKNS0_10StringInitEEEEZNKS0_7DagInit14getArgAndNamesEvEUlRKSt5tupleIJRS7_RSC_EEE_St4pairIS6_SB_EEEENSt15iterator_traitsIT_E15difference_typeESR_SR_St18input_iterator_tag.exit: ; preds = %bb.a
-  %.sroa.270.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 5 uses
+  %.sroa.270.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
   %.sroa.270.0.copyload = load ptr, ptr %.sroa.270.0..sroa_idx, align 8 ; 2 uses
   %.sroa.264.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   %.sroa.264.0.copyload = load ptr, ptr %.sroa.264.0..sroa_idx, align 8 ; 2 uses
@@ -797,16 +797,17 @@ _ZN4llvm15SmallVectorImplISt4pairIPKNS_4InitEPKNS_10StringInitEEE6appendISt13mov
   br i1 %i.cz, label %.lr.ph.i.i.i.i.i39, label %_ZSt13move_backwardIPSt4pairIPKN4llvm4InitEPKNS1_10StringInitEES9_ET0_T_SB_SA_.exit, !llvm.loop !1047
 
 _ZSt13move_backwardIPSt4pairIPKN4llvm4InitEPKNS1_10StringInitEES9_ET0_T_SB_SA_.exit: ; preds = %.lr.ph.i.i.i.i.i39.prol.loopexit, %.lr.ph.i.i.i.i.i39, %_ZN4llvm15SmallVectorImplISt4pairIPKNS_4InitEPKNS_10StringInitEEE6appendISt13move_iteratorIPS8_EvEEvT_SE_.exit
-  %.sroa.250.0.copyload = load i64, ptr %.sroa.270.0..sroa_idx, align 8 ; 2 uses
+  %.sroa.049.0.copyload = load <2 x i64>, ptr %2, align 8 ; 2 uses
   %.sroa.147.0.copyload = load i64, ptr %.sroa.264.0..sroa_idx, align 8 ; 2 uses
+  %.sroa.06.8.vec.extract.i.i = extractelement <2 x i64> %.sroa.049.0.copyload, i64 1 ; 2 uses
   %i.da = inttoptr i64 %.sroa.147.0.copyload to ptr
-  %.not3.i.i.i.i.i = icmp eq i64 %.sroa.250.0.copyload, %.sroa.147.0.copyload
+  %.not3.i.i.i.i.i = icmp eq i64 %.sroa.06.8.vec.extract.i.i, %.sroa.147.0.copyload
   br i1 %.not3.i.i.i.i.i, label %_ZSt4copyIN4llvm15mapped_iteratorINS0_6detail9zip_firstIJPKPKNS0_4InitEPKPKNS0_10StringInitEEEEZNKS0_7DagInit14getArgAndNamesEvEUlRKSt5tupleIJRS7_RSC_EEE_St4pairIS6_SB_EEEPSO_ET0_T_SS_SR_.exit, label %.lr.ph.i.i.i.preheader.i.i
 
 .lr.ph.i.i.i.preheader.i.i:                       ; preds = %_ZSt13move_backwardIPSt4pairIPKN4llvm4InitEPKNS1_10StringInitEES9_ET0_T_SB_SA_.exit
-  %.sroa.049.0.copyload = load i64, ptr %2, align 8
-  %4 = inttoptr i64 %.sroa.250.0.copyload to ptr
-  %i.db = inttoptr i64 %.sroa.049.0.copyload to ptr
+  %4 = inttoptr i64 %.sroa.06.8.vec.extract.i.i to ptr
+  %.sroa.06.0.vec.extract.i.i = extractelement <2 x i64> %.sroa.049.0.copyload, i64 0
+  %i.db = inttoptr i64 %.sroa.06.0.vec.extract.i.i to ptr
   br label %.lr.ph.i.i.i.i.i40
 
 .lr.ph.i.i.i.i.i40:                               ; preds = %.lr.ph.i.i.i.i.i40, %.lr.ph.i.i.i.preheader.i.i

@@ -205,7 +205,7 @@ declare ptr @_ZN4mlir6vector15TransferWriteOp6createERNS_9OpBuilderENS_8Location
 declare ptr @_ZN4mlir31getValueOrCreateConstantIndexOpERNS_9OpBuilderENS_8LocationENS_12OpFoldResultE(ptr noundef nonnull align 8 dereferenceable(32), ptr, i64) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define dso_local range(i8 0, 2) i8 @_ZN4mlir6vector24isValidMaskedInputVectorEN4llvm8ArrayRefIlEES3_(ptr nofree readonly captures(address) %0, i64 %1, ptr %2, i64 %3) local_unnamed_addr #5 {
+define dso_local range(i8 0, 2) i8 @_ZN4mlir6vector24isValidMaskedInputVectorEN4llvm8ArrayRefIlEES3_(ptr %0, i64 %1, ptr %2, i64 %3) local_unnamed_addr #5 {
 bb.a:
   %.not = icmp eq i64 %3, %1
   br i1 %.not, label %bb.b, label %bb.l
@@ -306,6 +306,8 @@ _ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit: ; preds = %.lr.ph
   br i1 %.not16, label %_ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit.thread, label %bb.l
 
 _ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit.thread: ; preds = %bb.k, %._crit_edge.i.i.i.i.i.i.i, %_ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit
+  %4 = insertelement <2 x ptr> poison, ptr %2, i64 0
+  %5 = insertelement <2 x ptr> %4, ptr %0, i64 1  ; 2 uses
   %.idx.i = shl nuw nsw i64 %3, 3                 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 %.idx.i ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %2, i64 %.idx.i ; 2 uses
@@ -337,7 +339,7 @@ _ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit.thread: ; preds = 
   %i.ap = icmp ne i64 %i.ao, -9223372036854775808
   %i.aq = icmp sgt i64 %i.ao, %i.an
   %.not3.i2.i.i.i.i.i = select i1 %i.ap, i1 %i.aq, i1 false
-  br i1 %.not3.i2.i.i.i.i.i, label %"_ZN4llvm6all_ofINS_6detail5zippyINS1_12zip_shortestEJRNS_8ArrayRefIlEES6_EEEZN4mlir6vector24isValidMaskedInputVectorES5_S5_E3$_0EEbOT_T0_.exit", label %.lr.ph.i.i.i.i, !llvm.loop !280
+  br i1 %.not3.i2.i.i.i.i.i, label %"_ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit.i.i.i.i", label %.lr.ph.i.i.i.i, !llvm.loop !280
 
 .lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i.i.i.i
   %i.ar = getelementptr inbounds nuw i8, ptr %i.am, i64 8 ; 3 uses
@@ -353,14 +355,26 @@ _ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit.thread: ; preds = 
 "._ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit_crit_edge.i.i.i.i": ; preds = %".lr.ph.i.i.i.i.._ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit_crit_edge.i.i.i.i_crit_edge", %.lr.ph.i.i.i.i.preheader
   %.lcssa54 = phi ptr [ %i.ar, %".lr.ph.i.i.i.i.._ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit_crit_edge.i.i.i.i_crit_edge" ], [ %i.aj, %.lr.ph.i.i.i.i.preheader ]
   %.lcssa = phi ptr [ %i.as, %".lr.ph.i.i.i.i.._ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit_crit_edge.i.i.i.i_crit_edge" ], [ %i.ak, %.lr.ph.i.i.i.i.preheader ]
+  %6 = insertelement <2 x ptr> poison, ptr %.lcssa, i64 0
+  %7 = insertelement <2 x ptr> %6, ptr %.lcssa54, i64 1
   br label %"_ZN4llvm6all_ofINS_6detail5zippyINS1_12zip_shortestEJRNS_8ArrayRefIlEES6_EEEZN4mlir6vector24isValidMaskedInputVectorES5_S5_E3$_0EEbOT_T0_.exit", !llvm.loop !280
 
-"_ZN4llvm6all_ofINS_6detail5zippyINS1_12zip_shortestEJRNS_8ArrayRefIlEES6_EEEZN4mlir6vector24isValidMaskedInputVectorES5_S5_E3$_0EEbOT_T0_.exit": ; preds = %.lr.ph.i.i.i.i.i, %_ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit.thread, %.lr.ph.i.preheader.i.i.i.i, %"._ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit_crit_edge.i.i.i.i"
-  %.in.i.i.i.i = phi ptr [ %0, %_ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit.thread ], [ %.lcssa54, %"._ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit_crit_edge.i.i.i.i" ], [ %0, %.lr.ph.i.preheader.i.i.i.i ], [ %i.am, %.lr.ph.i.i.i.i.i ]
-  %.in10.i.i.i.i = phi ptr [ %2, %_ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit.thread ], [ %.lcssa, %"._ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit_crit_edge.i.i.i.i" ], [ %2, %.lr.ph.i.preheader.i.i.i.i ], [ %i.al, %.lr.ph.i.i.i.i.i ]
-  %4 = icmp eq ptr %i.ad, %.in.i.i.i.i
-  %5 = icmp eq ptr %i.ae, %.in10.i.i.i.i
-  %i.av = select i1 %4, i1 true, i1 %5
+"_ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit.i.i.i.i": ; preds = %.lr.ph.i.i.i.i.i
+  %8 = ptrtoint ptr %i.am to i64
+  %9 = ptrtoint ptr %i.al to i64
+  %10 = insertelement <2 x i64> poison, i64 %9, i64 0
+  %.sroa.03.0.vec.insert.le.i.i.i.i = insertelement <2 x i64> %10, i64 %8, i64 1
+  %11 = inttoptr <2 x i64> %.sroa.03.0.vec.insert.le.i.i.i.i to <2 x ptr>
+  br label %"_ZN4llvm6all_ofINS_6detail5zippyINS1_12zip_shortestEJRNS_8ArrayRefIlEES6_EEEZN4mlir6vector24isValidMaskedInputVectorES5_S5_E3$_0EEbOT_T0_.exit"
+
+"_ZN4llvm6all_ofINS_6detail5zippyINS1_12zip_shortestEJRNS_8ArrayRefIlEES6_EEEZN4mlir6vector24isValidMaskedInputVectorES5_S5_E3$_0EEbOT_T0_.exit": ; preds = %_ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit.thread, %.lr.ph.i.preheader.i.i.i.i, %"._ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit_crit_edge.i.i.i.i", %"_ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit.i.i.i.i"
+  %.sroa.03.1.i.i.i.i = phi <2 x ptr> [ %5, %_ZN4mlir10ShapedType14isDynamicShapeEN4llvm8ArrayRefIlEE.exit.thread ], [ %7, %"._ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit_crit_edge.i.i.i.i" ], [ %5, %.lr.ph.i.preheader.i.i.i.i ], [ %11, %"_ZSt9__find_ifIN4llvm6detail12zip_shortestIJPKlS4_EEEN9__gnu_cxx5__ops12_Iter_negateIZN4mlir6vector24isValidMaskedInputVectorENS0_8ArrayRefIlEESC_E3$_0EEET_SF_SF_T0_St18input_iterator_tag.exit.loopexit.i.i.i.i" ]
+  %12 = insertelement <2 x ptr> poison, ptr %i.ae, i64 0
+  %13 = insertelement <2 x ptr> %12, ptr %i.ad, i64 1
+  %14 = icmp eq <2 x ptr> %13, %.sroa.03.1.i.i.i.i ; 2 uses
+  %15 = extractelement <2 x i1> %14, i64 0
+  %16 = extractelement <2 x i1> %14, i64 1
+  %i.av = select i1 %16, i1 true, i1 %15
   %spec.select = zext i1 %i.av to i8
   br label %bb.l
 

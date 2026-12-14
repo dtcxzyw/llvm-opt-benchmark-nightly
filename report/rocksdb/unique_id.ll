@@ -204,7 +204,7 @@ bb.a:
   store i64 %i.b, ptr %i.f, align 8, !tbaa !17
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.b
   store i8 0, ptr %i.g, align 1, !tbaa !16
-  %i.h = load <2 x i64>, ptr %1, align 8, !tbaa !21
+  %i.h = load <2 x i64>, ptr %1, align 8
   store <2 x i64> %i.h, ptr %i.e, align 1
   br i1 %i.a, label %bb.b, label %bb.c
 
@@ -284,10 +284,10 @@ define linkonce_odr void @_ZN7rocksdb36GetUniqueIdFromTablePropertiesHelperISt5a
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
-  %3 = alloca %"struct.std::array", align 8       ; 8 uses
+  %3 = alloca %"struct.std::array", align 16      ; 10 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %3, i8 0, i64 24, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 304
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 336
   %i.e = load i64, ptr %1, align 8, !tbaa !46
@@ -299,26 +299,29 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11
-  %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.i = load i64, ptr %i.h, align 8, !tbaa !21
   %i.j = add i64 %i.i, -1055665268803122216
-  %i.k = load i64, ptr %3, align 8, !tbaa !21
+  %i.k = load i64, ptr %3, align 16, !tbaa !21
   %i.l = add i64 %i.k, 6417269962128484497
   invoke void @_ZN7rocksdb17BijectiveHash2x64EmmPmS0_(i64 noundef %i.j, i64 noundef %i.l, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b)
           to label %bb.c unwind label %bb.g
 
 bb.c:                                             ; preds = %bb.b
   %i.m = load i64, ptr %i.b, align 8, !tbaa !21   ; 2 uses
+  store i64 %i.m, ptr %3, align 16, !tbaa !21
   %i.n = load i64, ptr %i.a, align 8, !tbaa !21   ; 2 uses
+  store i64 %i.n, ptr %i.h, align 8, !tbaa !21
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %i.p = load i64, ptr %i.o, align 8, !tbaa !21
+  %i.p = load i64, ptr %i.o, align 16, !tbaa !21
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #11
+  call void @llvm.experimental.noalias.scope.decl(metadata !60)
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 7 uses
   store ptr %i.q, ptr %4, align 8, !tbaa !12, !alias.scope !60
   %i.r = invoke noalias noundef nonnull dereferenceable(25) ptr @_Znwm(i64 noundef 25) #10
-          to label %bb.d unwind label %bb.h       ; 6 uses
+          to label %bb.d unwind label %bb.h       ; 5 uses
 
 bb.d:                                             ; preds = %bb.c
   %i.s = add i64 %i.n, %i.m
@@ -327,9 +330,8 @@ bb.d:                                             ; preds = %bb.c
   %i.u = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.v = getelementptr inbounds nuw i8, ptr %i.r, i64 24
   store i8 0, ptr %i.v, align 1, !tbaa !16
-  store i64 %i.m, ptr %i.r, align 1
-  %5 = getelementptr inbounds nuw i8, ptr %i.r, i64 8
-  store i64 %i.n, ptr %5, align 1
+  %5 = load <2 x i64>, ptr %3, align 16, !noalias !60
+  store <2 x i64> %5, ptr %i.r, align 1
   %i.w = getelementptr inbounds nuw i8, ptr %i.r, i64 16
   store i64 %i.t, ptr %i.w, align 1
   %i.x = load ptr, ptr %2, align 8, !tbaa !15     ; 4 uses
@@ -430,10 +432,10 @@ define linkonce_odr void @_ZN7rocksdb36GetUniqueIdFromTablePropertiesHelperISt5a
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
-  %3 = alloca %"struct.std::array.5", align 8     ; 7 uses
+  %3 = alloca %"struct.std::array.5", align 16    ; 9 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, i8 0, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %3, i8 0, i64 16, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 304
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 336
   %i.e = load i64, ptr %1, align 8, !tbaa !46
@@ -445,33 +447,35 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11
-  %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.i = load i64, ptr %i.h, align 8, !tbaa !21
   %i.j = add i64 %i.i, -1055665268803122216
-  %i.k = load i64, ptr %3, align 8, !tbaa !21
+  %i.k = load i64, ptr %3, align 16, !tbaa !21
   %i.l = add i64 %i.k, 6417269962128484497
   invoke void @_ZN7rocksdb17BijectiveHash2x64EmmPmS0_(i64 noundef %i.j, i64 noundef %i.l, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b)
           to label %bb.c unwind label %bb.g
 
 bb.c:                                             ; preds = %bb.b
   %i.m = load i64, ptr %i.b, align 8, !tbaa !21
+  store i64 %i.m, ptr %3, align 16, !tbaa !21
   %i.n = load i64, ptr %i.a, align 8, !tbaa !21
+  store i64 %i.n, ptr %i.h, align 8, !tbaa !21
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #11
+  call void @llvm.experimental.noalias.scope.decl(metadata !63)
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 7 uses
   store ptr %i.o, ptr %4, align 8, !tbaa !12, !alias.scope !63
   %i.p = invoke noalias noundef nonnull dereferenceable(17) ptr @_Znwm(i64 noundef 17) #10
-          to label %bb.d unwind label %bb.h       ; 5 uses
+          to label %bb.d unwind label %bb.h       ; 4 uses
 
 bb.d:                                             ; preds = %bb.c
   store i64 16, ptr %i.o, align 8, !tbaa !16, !alias.scope !63
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   store i8 0, ptr %i.r, align 1, !tbaa !16
-  store i64 %i.m, ptr %i.p, align 1
-  %5 = getelementptr inbounds nuw i8, ptr %i.p, i64 8
-  store i64 %i.n, ptr %5, align 1
+  %5 = load <2 x i64>, ptr %3, align 16, !noalias !63
+  store <2 x i64> %5, ptr %i.p, align 1
   %i.s = load ptr, ptr %2, align 8, !tbaa !15     ; 4 uses
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
   %i.u = icmp eq ptr %i.s, %i.t

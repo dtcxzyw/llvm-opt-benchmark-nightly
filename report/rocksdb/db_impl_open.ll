@@ -205,7 +205,7 @@ bb.a:
   store i64 %i.l, ptr %i.k, align 8, !tbaa !866
   %i.m = getelementptr inbounds nuw i8, ptr %7, i64 24 ; 6 uses
   store i64 0, ptr %i.m, align 8, !tbaa !867
-  %i.n = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 2 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 3 uses
   store i64 72057594037927935, ptr %i.n, align 8, !tbaa !1011
   %i.o = getelementptr inbounds nuw i8, ptr %7, i64 40 ; 2 uses
   store i64 0, ptr %i.o, align 8, !tbaa !1012
@@ -288,7 +288,7 @@ bb.d:                                             ; preds = %bb.c
   store i64 %i.aw, ptr %i.av, align 8, !tbaa !866
   %i.ax = getelementptr inbounds nuw i8, ptr %10, i64 24
   store i64 0, ptr %i.ax, align 8, !tbaa !867
-  %i.ay = getelementptr inbounds nuw i8, ptr %10, i64 32
+  %i.ay = getelementptr inbounds nuw i8, ptr %10, i64 32 ; 2 uses
   store i64 72057594037927935, ptr %i.ay, align 8, !tbaa !1011
   %i.az = getelementptr inbounds nuw i8, ptr %10, i64 40
   store i64 0, ptr %i.az, align 8, !tbaa !1012
@@ -296,8 +296,10 @@ bb.d:                                             ; preds = %bb.c
           to label %bb.e unwind label %bb.t       ; 0 uses
 
 bb.e:                                             ; preds = %bb.d
-  %59 = load <4 x i64>, ptr %i.av, align 8, !tbaa !146
-  store <4 x i64> %59, ptr %i.k, align 8, !tbaa !146
+  %59 = load <2 x i64>, ptr %i.av, align 8
+  store <2 x i64> %59, ptr %i.k, align 8
+  %60 = load <2 x i64>, ptr %i.ay, align 8
+  store <2 x i64> %60, ptr %i.n, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #29
   %i.bb = getelementptr inbounds nuw i8, ptr %11, i64 44

@@ -205,7 +205,7 @@ _ZNSt8multimapImN6duckdb10unique_ptrINS0_12PartialBlockESt14default_deleteIS2_EL
 bb.i:                                             ; preds = %.lr.ph, %bb.y
   %.sroa.057.077 = phi ptr [ %i.j, %.lr.ph ], [ %i.cn, %bb.y ] ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %.sroa.057.077, i64 32 ; 2 uses
-  %i.aa = getelementptr inbounds nuw i8, ptr %.sroa.057.077, i64 40 ; 4 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %.sroa.057.077, i64 40 ; 3 uses
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !2497
   %.not66 = icmp eq ptr %i.ab, null
   br i1 %.not66, label %bb.j, label %bb.o
@@ -389,26 +389,27 @@ _ZN6duckdb22PartialBlockAllocationD2Ev.exit49:    ; preds = %_ZN6duckdb22Partial
   br label %_ZNSt4pairImN6duckdb10unique_ptrINS0_12PartialBlockESt14default_deleteIS2_ELb1EEEED2Ev.exit54
 
 _ZN6duckdb19PartialBlockManager18HasBlockAllocationEj.exit.thread: ; preds = %bb.p, %bb.o, %_ZN6duckdb19PartialBlockManager18HasBlockAllocationEj.exit
-  %8 = load i64, ptr %i.z, align 8, !tbaa !810, !noalias !5225 ; 2 uses
-  %9 = load i64, ptr %i.aa, align 8, !tbaa !2497, !noalias !5225 ; 3 uses
+  %8 = load <2 x i64>, ptr %i.z, align 8, !tbaa !917, !noalias !5225 ; 3 uses
   store ptr null, ptr %i.aa, align 8, !tbaa !2497, !noalias !5225
   %i.bz = invoke noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #44
-          to label %.noexc unwind label %bb.x     ; 3 uses
+          to label %.noexc unwind label %bb.x     ; 2 uses
 
 .noexc:                                           ; preds = %_ZN6duckdb19PartialBlockManager18HasBlockAllocationEj.exit.thread
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bz, i64 32
-  store i64 %8, ptr %i.ca, align 8, !tbaa !2012
-  %10 = getelementptr inbounds nuw i8, ptr %i.bz, i64 40
-  store i64 %9, ptr %10, align 8, !tbaa !2497
+  store <2 x i64> %8, ptr %i.ca, align 8
   %.078.i.i.i = load ptr, ptr %i.n, align 8, !tbaa !1012 ; 2 uses
   %.not9.i.i.i = icmp eq ptr %.078.i.i.i, null
-  br i1 %.not9.i.i.i, label %_ZNSt4pairImN6duckdb10unique_ptrINS0_12PartialBlockESt14default_deleteIS2_ELb1EEEED2Ev.exit, label %.lr.ph.i.i.i
+  br i1 %.not9.i.i.i, label %_ZNSt4pairImN6duckdb10unique_ptrINS0_12PartialBlockESt14default_deleteIS2_ELb1EEEED2Ev.exit, label %.lr.ph.i.i.i.preheader
 
-.lr.ph.i.i.i:                                     ; preds = %.noexc, %.lr.ph.i.i.i
-  %.0710.i.i.i = phi ptr [ %.07.i.i.i, %.lr.ph.i.i.i ], [ %.078.i.i.i, %.noexc ] ; 4 uses
+.lr.ph.i.i.i.preheader:                           ; preds = %.noexc
+  %9 = extractelement <2 x i64> %8, i64 0
+  br label %.lr.ph.i.i.i
+
+.lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.preheader, %.lr.ph.i.i.i
+  %.0710.i.i.i = phi ptr [ %.07.i.i.i, %.lr.ph.i.i.i ], [ %.078.i.i.i, %.lr.ph.i.i.i.preheader ] ; 4 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %.0710.i.i.i, i64 32
   %i.cc = load i64, ptr %i.cb, align 8, !tbaa !810
-  %i.cd = icmp ult i64 %8, %i.cc                  ; 2 uses
+  %i.cd = icmp ult i64 %9, %i.cc                  ; 2 uses
   %.in.v.i.i.i = select i1 %i.cd, i64 16, i64 24
   %.in.i.i.i = getelementptr inbounds nuw i8, ptr %.0710.i.i.i, i64 %.in.v.i.i.i
   %.07.i.i.i = load ptr, ptr %.in.i.i.i, align 8, !tbaa !1012 ; 2 uses
@@ -432,11 +433,12 @@ _ZNSt4pairImN6duckdb10unique_ptrINS0_12PartialBlockESt14default_deleteIS2_ELb1EE
 bb.x:                                             ; preds = %_ZN6duckdb19PartialBlockManager18HasBlockAllocationEj.exit.thread
   %i.ci = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %.not.i.i52 = icmp eq i64 %9, 0
+  %10 = extractelement <2 x i64> %8, i64 1        ; 2 uses
+  %.not.i.i52 = icmp eq i64 %10, 0
   br i1 %.not.i.i52, label %_ZNSt4pairImN6duckdb10unique_ptrINS0_12PartialBlockESt14default_deleteIS2_ELb1EEEED2Ev.exit54, label %_ZNKSt14default_deleteIN6duckdb12PartialBlockEEclEPS1_.exit.i.i53
 
 _ZNKSt14default_deleteIN6duckdb12PartialBlockEEclEPS1_.exit.i.i53: ; preds = %bb.x
-  %i.cj = inttoptr i64 %9 to ptr                  ; 2 uses
+  %i.cj = inttoptr i64 %10 to ptr                 ; 2 uses
   %i.ck = load ptr, ptr %i.cj, align 8, !tbaa !789
   %i.cl = getelementptr inbounds nuw i8, ptr %i.ck, i64 8
   %i.cm = load ptr, ptr %i.cl, align 8
@@ -839,8 +841,8 @@ bb.ad:                                            ; preds = %_ZNSt13unordered_se
 _ZNSt6vectorIN6duckdb14MetadataHandleESaIS1_EED2Ev.exit: ; preds = %bb.ad
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN6duckdb19FreeListBlockWriterE, i64 16), ptr %12, align 8, !tbaa !789
   %i.em = getelementptr inbounds nuw i8, ptr %12, i64 80 ; 3 uses
-  store ptr %i.df, ptr %i.em, align 8, !tbaa !2560
   %17 = getelementptr inbounds nuw i8, ptr %12, i64 88 ; 2 uses
+  store ptr %i.df, ptr %i.em, align 8, !tbaa !2560
   store ptr %i.dh, ptr %17, align 8, !tbaa !2558
   %i.en = getelementptr inbounds nuw i8, ptr %12, i64 96
   store ptr %i.el, ptr %i.en, align 8, !tbaa !2559
@@ -1243,13 +1245,13 @@ define linkonce_odr { ptr, i8 } @_ZNSt8_Rb_treeIlSt4pairIKlmESt10_Select1stIS2_E
 bb.a:
   %i.a = tail call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #44 ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  %i.c = load <2 x i64>, ptr %1, align 8, !tbaa !810
-  %2 = load i64, ptr %1, align 8, !tbaa !810      ; 3 uses
-  store <2 x i64> %i.c, ptr %i.b, align 8, !tbaa !810
+  %i.c = load <2 x i64>, ptr %1, align 8          ; 2 uses
+  store <2 x i64> %i.c, ptr %i.b, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %.02022.i = load ptr, ptr %i.d, align 8, !tbaa !1012 ; 2 uses
   %.not23.i = icmp eq ptr %.02022.i, null
+  %2 = extractelement <2 x i64> %i.c, i64 0       ; 3 uses
   br i1 %.not23.i, label %._crit_edge.thread.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.a, %.lr.ph.i
@@ -1652,10 +1654,10 @@ bb.d:                                             ; preds = %_ZNSt15__new_alloca
   %.0911.i.i.i.i = phi ptr [ %i.bd, %_ZSt19__relocate_object_aIN6duckdb11ReplayState15ReplayIndexInfoES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i ], [ %i.c, %bb.d ] ; 13 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !7172)
   call void @llvm.experimental.noalias.scope.decl(metadata !7173)
-  %7 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 8
-  %8 = load <2 x i64>, ptr %.0911.i.i.i.i, align 8, !alias.scope !7173
-  store <2 x i64> %8, ptr %.012.i.i.i.i, align 8, !alias.scope !7172
-  store ptr null, ptr %7, align 8, !tbaa !1339, !alias.scope !7173
+  %7 = load <2 x i64>, ptr %.0911.i.i.i.i, align 8, !alias.scope !7173
+  %8 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 8
+  store <2 x i64> %7, ptr %.012.i.i.i.i, align 8, !alias.scope !7172
+  store ptr null, ptr %8, align 8, !tbaa !1339, !alias.scope !7173
   %i.ab = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 16 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 16 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 32 ; 3 uses
@@ -1740,10 +1742,10 @@ _ZNSt6vectorIN6duckdb11ReplayState15ReplayIndexInfoESaIS2_EE11_S_relocateEPS2_S5
   %.0911.i.i.i.i36 = phi ptr [ %i.ci, %_ZSt19__relocate_object_aIN6duckdb11ReplayState15ReplayIndexInfoES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i44 ], [ %1, %_ZNSt6vectorIN6duckdb11ReplayState15ReplayIndexInfoESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit ] ; 13 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !7175)
   call void @llvm.experimental.noalias.scope.decl(metadata !7176)
-  %9 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i36, i64 8
-  %10 = load <2 x i64>, ptr %.0911.i.i.i.i36, align 8, !alias.scope !7176
-  store <2 x i64> %10, ptr %.012.i.i.i.i35, align 8, !alias.scope !7175
-  store ptr null, ptr %9, align 8, !tbaa !1339, !alias.scope !7176
+  %9 = load <2 x i64>, ptr %.0911.i.i.i.i36, align 8, !alias.scope !7176
+  %10 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i36, i64 8
+  store <2 x i64> %9, ptr %.012.i.i.i.i35, align 8, !alias.scope !7175
+  store ptr null, ptr %10, align 8, !tbaa !1339, !alias.scope !7176
   %i.bg = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i35, i64 16 ; 2 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i36, i64 16 ; 2 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i35, i64 32 ; 3 uses
@@ -2146,10 +2148,10 @@ bb.d:                                             ; preds = %_ZNSt15__new_alloca
   %.0911.i.i.i.i = phi ptr [ %i.bd, %_ZSt19__relocate_object_aIN6duckdb11ReplayState15ReplayIndexInfoES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i ], [ %i.c, %bb.d ] ; 13 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !7188)
   call void @llvm.experimental.noalias.scope.decl(metadata !7189)
-  %7 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 8
-  %8 = load <2 x i64>, ptr %.0911.i.i.i.i, align 8, !alias.scope !7189
-  store <2 x i64> %8, ptr %.012.i.i.i.i, align 8, !alias.scope !7188
-  store ptr null, ptr %7, align 8, !tbaa !1339, !alias.scope !7189
+  %7 = load <2 x i64>, ptr %.0911.i.i.i.i, align 8, !alias.scope !7189
+  %8 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 8
+  store <2 x i64> %7, ptr %.012.i.i.i.i, align 8, !alias.scope !7188
+  store ptr null, ptr %8, align 8, !tbaa !1339, !alias.scope !7189
   %i.ab = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 16 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 16 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 32 ; 3 uses
@@ -2234,10 +2236,10 @@ _ZNSt6vectorIN6duckdb11ReplayState15ReplayIndexInfoESaIS2_EE11_S_relocateEPS2_S5
   %.0911.i.i.i.i36 = phi ptr [ %i.ci, %_ZSt19__relocate_object_aIN6duckdb11ReplayState15ReplayIndexInfoES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i.i.i44 ], [ %1, %_ZNSt6vectorIN6duckdb11ReplayState15ReplayIndexInfoESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit ] ; 13 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !7191)
   call void @llvm.experimental.noalias.scope.decl(metadata !7192)
-  %9 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i36, i64 8
-  %10 = load <2 x i64>, ptr %.0911.i.i.i.i36, align 8, !alias.scope !7192
-  store <2 x i64> %10, ptr %.012.i.i.i.i35, align 8, !alias.scope !7191
-  store ptr null, ptr %9, align 8, !tbaa !1339, !alias.scope !7192
+  %9 = load <2 x i64>, ptr %.0911.i.i.i.i36, align 8, !alias.scope !7192
+  %10 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i36, i64 8
+  store <2 x i64> %9, ptr %.012.i.i.i.i35, align 8, !alias.scope !7191
+  store ptr null, ptr %10, align 8, !tbaa !1339, !alias.scope !7192
   %i.bg = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i35, i64 16 ; 2 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i36, i64 16 ; 2 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i35, i64 32 ; 3 uses

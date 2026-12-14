@@ -205,13 +205,13 @@ bb.a:
   %i.a = alloca [2000 x i8], align 16             ; 83 uses
   %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %11 = alloca %"class.std::map.850", align 8     ; 13 uses
-  %12 = alloca %"struct.rocksdb::InternalStats::CompactionStats", align 8 ; 18 uses
+  %12 = alloca %"struct.rocksdb::InternalStats::CompactionStats", align 16 ; 20 uses
   %i.b = alloca i32, align 4                      ; 8 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %i.c = alloca i32, align 4                      ; 5 uses
-  %16 = alloca %"struct.rocksdb::InternalStats::CompactionStats", align 8 ; 19 uses
+  %16 = alloca %"struct.rocksdb::InternalStats::CompactionStats", align 16 ; 21 uses
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %18 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %19 = alloca %"class.std::map.850", align 8     ; 12 uses
@@ -325,7 +325,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit: ; preds =
   %i.an = getelementptr inbounds nuw i8, ptr %11, i64 40
   store i64 0, ptr %i.an, align 8, !tbaa !40
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #36
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(224) %12, i8 0, i64 224, i1 false), !tbaa !31
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(224) %12, i8 0, i64 224, i1 false), !tbaa !31
   invoke void @_ZN7rocksdb13InternalStats14DumpCFMapStatsEPKNS_18VersionStorageInfoEPSt3mapIiS4_INS_13LevelStatTypeEdSt4lessIS5_ESaISt4pairIKS5_dEEES6_IiESaIS8_IKiSC_EEEPNS0_15CompactionStatsE(ptr noundef nonnull align 8 dereferenceable(2016) %0, ptr noundef nonnull %i.ai, ptr noundef nonnull %11, ptr noundef nonnull %12)
           to label %bb.i unwind label %bb.k
 
@@ -728,22 +728,30 @@ bb.ax:                                            ; preds = %bb.av, %bb.au, %bb.
   %i.hh = load i64, ptr %i.hg, align 8, !tbaa !1039
   %i.hi = sub i64 %i.gv, %i.hh                    ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #36
-  %24 = load <4 x i64>, ptr %12, align 8, !tbaa !277
-  store <4 x i64> %24, ptr %16, align 8, !tbaa !277
-  %i.hj = getelementptr inbounds nuw i8, ptr %16, i64 32
-  %i.hk = getelementptr inbounds nuw i8, ptr %12, i64 32 ; 2 uses
-  %i.hl = getelementptr inbounds nuw i8, ptr %16, i64 56
-  %25 = load <4 x i64>, ptr %i.hk, align 8, !tbaa !277
-  store <4 x i64> %25, ptr %i.hj, align 8, !tbaa !277
-  %i.hm = getelementptr inbounds nuw i8, ptr %16, i64 64
-  %i.hn = getelementptr inbounds nuw i8, ptr %12, i64 64 ; 2 uses
-  %i.ho = getelementptr inbounds nuw i8, ptr %16, i64 72
-  %i.hp = load <2 x i64>, ptr %i.hn, align 8, !tbaa !277
-  store <2 x i64> %i.hp, ptr %i.hm, align 8, !tbaa !277
+  %24 = load <2 x i64>, ptr %12, align 16
+  store <2 x i64> %24, ptr %16, align 16
+  %25 = getelementptr inbounds nuw i8, ptr %16, i64 16
+  %i.hj = getelementptr inbounds nuw i8, ptr %12, i64 16
+  %26 = load <2 x i64>, ptr %i.hj, align 16
+  store <2 x i64> %26, ptr %25, align 16
+  %i.hk = getelementptr inbounds nuw i8, ptr %16, i64 32
+  %i.hl = getelementptr inbounds nuw i8, ptr %12, i64 32 ; 2 uses
+  %27 = load <2 x i64>, ptr %i.hl, align 16
+  store <2 x i64> %27, ptr %i.hk, align 16
+  %28 = getelementptr inbounds nuw i8, ptr %16, i64 48
+  %29 = getelementptr inbounds nuw i8, ptr %12, i64 48
+  %30 = load <2 x i64>, ptr %29, align 16
+  %i.hm = getelementptr inbounds nuw i8, ptr %16, i64 56
+  store <2 x i64> %30, ptr %28, align 16
+  %i.hn = getelementptr inbounds nuw i8, ptr %16, i64 64
+  %i.ho = getelementptr inbounds nuw i8, ptr %12, i64 64 ; 2 uses
+  %i.hp = load <2 x i64>, ptr %i.ho, align 16
+  %31 = getelementptr inbounds nuw i8, ptr %16, i64 72
+  store <2 x i64> %i.hp, ptr %i.hn, align 16
   %i.hq = getelementptr inbounds nuw i8, ptr %16, i64 80
   %i.hr = getelementptr inbounds nuw i8, ptr %12, i64 80 ; 2 uses
-  %i.hs = load i64, ptr %i.hr, align 8, !tbaa !814
-  store i64 %i.hs, ptr %i.hq, align 8, !tbaa !814
+  %i.hs = load i64, ptr %i.hr, align 16, !tbaa !814
+  store i64 %i.hs, ptr %i.hq, align 16, !tbaa !814
   %i.ht = getelementptr inbounds nuw i8, ptr %16, i64 88
   %i.hu = getelementptr inbounds nuw i8, ptr %12, i64 88 ; 2 uses
   %i.hv = load <4 x i32>, ptr %i.hu, align 8, !tbaa !407
@@ -754,12 +762,12 @@ bb.ax:                                            ; preds = %bb.av, %bb.au, %bb.
   store <2 x i32> %i.hy, ptr %i.hw, align 8, !tbaa !407
   %i.hz = getelementptr inbounds nuw i8, ptr %16, i64 112
   %i.ia = getelementptr inbounds nuw i8, ptr %12, i64 112 ; 2 uses
-  %i.ib = load <2 x i64>, ptr %i.ia, align 8, !tbaa !277
-  store <2 x i64> %i.ib, ptr %i.hz, align 8, !tbaa !277
+  %i.ib = load <2 x i64>, ptr %i.ia, align 16
+  store <2 x i64> %i.ib, ptr %i.hz, align 16
   %i.ic = getelementptr inbounds nuw i8, ptr %16, i64 128
   %i.id = getelementptr inbounds nuw i8, ptr %12, i64 128 ; 2 uses
-  %i.ie = load i64, ptr %i.id, align 8, !tbaa !815
-  store i64 %i.ie, ptr %i.ic, align 8, !tbaa !815
+  %i.ie = load i64, ptr %i.id, align 16, !tbaa !815
+  store i64 %i.ie, ptr %i.ic, align 16, !tbaa !815
   %i.if = getelementptr inbounds nuw i8, ptr %16, i64 136
   %i.ig = getelementptr inbounds nuw i8, ptr %12, i64 136 ; 2 uses
   %i.ih = load <8 x i32>, ptr %i.ig, align 8, !tbaa !407
@@ -777,8 +785,8 @@ bb.ax:                                            ; preds = %bb.av, %bb.au, %bb.
   %i.iq = load <2 x i32>, ptr %i.io, align 8, !tbaa !407
   store <2 x i32> %i.iq, ptr %i.ip, align 8, !tbaa !407
   call void @_ZN7rocksdb13InternalStats15CompactionStats8SubtractERKS1_(ptr noundef nonnull align 8 dereferenceable(224) %16, ptr noundef nonnull align 8 dereferenceable(224) %i.hc)
-  %i.ir = load i64, ptr %i.hl, align 8, !tbaa !816
-  %i.is = load i64, ptr %i.ho, align 8, !tbaa !817
+  %i.ir = load i64, ptr %i.hm, align 8, !tbaa !816
+  %i.is = load i64, ptr %31, align 8, !tbaa !817
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #36
   %i.it = getelementptr inbounds nuw i8, ptr %17, i64 16 ; 6 uses
   store ptr %i.it, ptr %17, align 8, !tbaa !47
@@ -1181,15 +1189,15 @@ bb.ew:                                            ; preds = %bb.ev
   store i64 %i.gx, ptr %i.sh, align 8, !tbaa !1043
   store i64 %i.gz, ptr %i.sz, align 8, !tbaa !1044
   store i64 %i.hb, ptr %i.tr, align 8, !tbaa !1045
-  %i.aas = load <4 x i64>, ptr %12, align 8, !tbaa !277
+  %i.aas = load <4 x i64>, ptr %12, align 16, !tbaa !277
   store <4 x i64> %i.aas, ptr %i.hc, align 8, !tbaa !277
   %i.aat = getelementptr inbounds nuw i8, ptr %0, i64 1624
-  %i.aau = load <4 x i64>, ptr %i.hk, align 8, !tbaa !277
+  %i.aau = load <4 x i64>, ptr %i.hl, align 16, !tbaa !277
   store <4 x i64> %i.aau, ptr %i.aat, align 8, !tbaa !277
   %i.aav = getelementptr inbounds nuw i8, ptr %0, i64 1656
-  %i.aaw = load <2 x i64>, ptr %i.hn, align 8, !tbaa !277
+  %i.aaw = load <2 x i64>, ptr %i.ho, align 16, !tbaa !277
   store <2 x i64> %i.aaw, ptr %i.aav, align 8, !tbaa !277
-  %i.aax = load i64, ptr %i.hr, align 8, !tbaa !814
+  %i.aax = load i64, ptr %i.hr, align 16, !tbaa !814
   %i.aay = getelementptr inbounds nuw i8, ptr %0, i64 1672
   store i64 %i.aax, ptr %i.aay, align 8, !tbaa !814
   %i.aaz = getelementptr inbounds nuw i8, ptr %0, i64 1680
@@ -1199,9 +1207,9 @@ bb.ew:                                            ; preds = %bb.ev
   %i.abc = load <2 x i32>, ptr %i.hx, align 8, !tbaa !407
   store <2 x i32> %i.abc, ptr %i.abb, align 8, !tbaa !407
   %i.abd = getelementptr inbounds nuw i8, ptr %0, i64 1704
-  %i.abe = load <2 x i64>, ptr %i.ia, align 8, !tbaa !277
+  %i.abe = load <2 x i64>, ptr %i.ia, align 16, !tbaa !277
   store <2 x i64> %i.abe, ptr %i.abd, align 8, !tbaa !277
-  %i.abf = load i64, ptr %i.id, align 8, !tbaa !815
+  %i.abf = load i64, ptr %i.id, align 16, !tbaa !815
   %i.abg = getelementptr inbounds nuw i8, ptr %0, i64 1720
   store i64 %i.abf, ptr %i.abg, align 8, !tbaa !815
   %i.abh = getelementptr inbounds nuw i8, ptr %0, i64 1728

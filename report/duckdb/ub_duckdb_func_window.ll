@@ -205,62 +205,65 @@ bb.b:                                             ; preds = %bb.i
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(496) %8, i8 0, i64 496, i1 false), !tbaa !508
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #29
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(496) %5, i8 0, i64 496, i1 false), !tbaa !508
-  %i.aa = getelementptr inbounds nuw i8, ptr %8, i64 240
+  %i.aa = getelementptr inbounds nuw i8, ptr %8, i64 240 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %5, i64 240 ; 2 uses
   br label %bb.c
 
-bb.c:                                             ; preds = %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i, %bb.b
-  %.06375.i = phi i64 [ 0, %bb.b ], [ %13, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i ] ; 5 uses
+bb.c:                                             ; preds = %15, %bb.b
+  %.06375.i = phi i64 [ 0, %bb.b ], [ %16, %15 ]  ; 6 uses
   %.idx.i = shl nuw nsw i64 %.06375.i, 5
   %i.ac = getelementptr inbounds nuw i8, ptr %7, i64 %.idx.i ; 6 uses
-  %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 16
-  %i.ae = load i64, ptr %i.ac, align 8, !tbaa !508 ; 5 uses
-  %i.af = load i64, ptr %i.ad, align 8, !tbaa !508 ; 5 uses
+  %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 16 ; 2 uses
+  %i.ae = load i64, ptr %i.ac, align 8, !tbaa !508 ; 3 uses
+  %i.af = load i64, ptr %i.ad, align 8, !tbaa !508 ; 3 uses
   %i.ag = icmp ult i64 %i.ae, %i.af
   br i1 %i.ag, label %._ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread_crit_edge.i, label %bb.d
 
 ._ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread_crit_edge.i: ; preds = %bb.c
   %.phi.trans.insert77.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 24
   %.pre78.i = load i64, ptr %.phi.trans.insert77.i, align 8, !tbaa !832
-  br label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i
+  br label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a
 
 bb.d:                                             ; preds = %bb.c
   %i.ah = icmp ult i64 %i.af, %i.ae
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
   %.pre.i = load i64, ptr %.phi.trans.insert.i, align 8, !tbaa !832 ; 2 uses
-  br i1 %i.ah, label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a, label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i
+  br i1 %i.ah, label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i, label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i
 
 _ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i: ; preds = %bb.d
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ac, i64 24
   %i.aj = load i64, ptr %i.ai, align 8, !tbaa !832 ; 2 uses
   %i.ak = icmp ult i64 %.pre.i, %i.aj
-  br i1 %i.ak, label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i, label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a
+  br i1 %i.ak, label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a, label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i
 
-_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a: ; preds = %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i, %bb.d
-  br label %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i
+_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a: ; preds = %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i, %._ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread_crit_edge.i
+  %9 = phi i64 [ %.pre78.i, %._ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread_crit_edge.i ], [ %i.aj, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i ]
+  %10 = getelementptr inbounds nuw [16 x i8], ptr %i.aa, i64 %.06375.i ; 2 uses
+  store i64 %i.af, ptr %10, align 8, !tbaa !831
+  %11 = getelementptr inbounds nuw i8, ptr %10, i64 8
+  store i64 %9, ptr %11, align 8, !tbaa !832
+  %12 = getelementptr inbounds nuw [16 x i8], ptr %i.ab, i64 %.06375.i
+  %13 = load <2 x i64>, ptr %i.ac, align 8
+  store <2 x i64> %13, ptr %12, align 8
+  br label %15
 
-_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i: ; preds = %._ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread_crit_edge.i, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a
-  %.sink190 = phi i64 [ %i.ae, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a ], [ %i.af, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i ], [ %i.af, %._ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread_crit_edge.i ]
-  %.pre.i.sink = phi i64 [ %.pre.i, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a ], [ %i.aj, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i ], [ %.pre78.i, %._ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread_crit_edge.i ]
-  %.sink = phi i64 [ %i.af, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a ], [ %i.ae, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i ], [ %i.ae, %._ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread_crit_edge.i ]
-  %.sink.i = phi i64 [ 24, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a ], [ 8, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i ], [ 8, %._ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread_crit_edge.i ]
+_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i: ; preds = %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.i, %bb.d
   %i.al = getelementptr inbounds nuw [16 x i8], ptr %i.aa, i64 %.06375.i ; 2 uses
-  store i64 %.sink190, ptr %i.al, align 8, !tbaa !831
+  store i64 %i.ae, ptr %i.al, align 8, !tbaa !831
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 8
-  store i64 %.pre.i.sink, ptr %i.am, align 8, !tbaa !832
-  %9 = getelementptr inbounds nuw [16 x i8], ptr %i.ab, i64 %.06375.i
-  store i64 %.sink, ptr %9, align 8, !tbaa !831
+  store i64 %.pre.i, ptr %i.am, align 8, !tbaa !832
   %i.an = getelementptr inbounds nuw [16 x i8], ptr %i.ab, i64 %.06375.i
-  %10 = getelementptr inbounds nuw i8, ptr %i.ac, i64 %.sink.i
-  %11 = load i64, ptr %10, align 8, !tbaa !832
-  %12 = getelementptr inbounds nuw i8, ptr %i.an, i64 8
-  store i64 %11, ptr %12, align 8, !tbaa !832
-  %13 = add nuw nsw i64 %.06375.i, 1              ; 2 uses
-  %exitcond.not.i = icmp eq i64 %13, 16
+  %14 = load <2 x i64>, ptr %i.ad, align 8
+  store <2 x i64> %14, ptr %i.an, align 8
+  br label %15
+
+15:                                               ; preds = %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread69.i.a
+  %16 = add nuw nsw i64 %.06375.i, 1              ; 2 uses
+  %exitcond.not.i = icmp eq i64 %16, 16
   br i1 %exitcond.not.i, label %.preheader.i, label %bb.c, !llvm.loop !3185
 
-.preheader.i:                                     ; preds = %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit67.thread.i
-  %i.ao = phi i64 [ %i.bb, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit67.thread.i ], [ 14, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit.thread.i ] ; 5 uses
+.preheader.i:                                     ; preds = %15, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit67.thread.i
+  %i.ao = phi i64 [ %i.bb, %_ZN6duckdb13MergeSortTreeImmSt4lessImELm32ELm32EE15CompareElementsclERKSt4pairImmES8_.exit67.thread.i ], [ 14, %15 ] ; 5 uses
   %.idx96.i = shl nuw nsw i64 %i.ao, 5
   %i.ap = getelementptr i8, ptr %5, i64 %.idx96.i ; 6 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 16

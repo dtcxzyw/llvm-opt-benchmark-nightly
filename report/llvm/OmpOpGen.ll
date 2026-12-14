@@ -204,7 +204,9 @@ bb.e:                                             ; preds = %bb.d
 
 .lr.ph.i:                                         ; preds = %bb.e
   %i.cj = getelementptr inbounds nuw i8, ptr %i.cb, i64 48
-  %i.ck = getelementptr inbounds nuw i8, ptr %i.cb, i64 56 ; 2 uses
+  %i.ck = getelementptr inbounds nuw i8, ptr %i.cb, i64 56 ; 3 uses
+  %21 = ptrtoint ptr %i.ck to i64
+  %.sroa.03.0.vec.insert.i.i.i = insertelement <2 x i64> poison, i64 %21, i64 0
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.ab, %.lr.ph.i
@@ -274,19 +276,22 @@ _ZNK4llvm10StringInit19getAsUnquotedStringB5cxx11Ev.exit.i: ; preds = %_ZNSt7__c
   %i.da = load ptr, ptr %.sroa.0215.0235.i, align 8, !tbaa !40
   %i.db = load i32, ptr %i.cj, align 8, !tbaa !26 ; 2 uses
   %i.dc = zext i32 %i.db to i64                   ; 2 uses
-  %i.dd = getelementptr inbounds nuw [8 x i8], ptr %i.ck, i64 %i.dc ; 2 uses
+  %i.dd = getelementptr inbounds nuw [8 x i8], ptr %i.ck, i64 %i.dc ; 3 uses
   %.idx.i.i.i = shl nuw nsw i64 %i.dc, 3
-  %i.de = getelementptr inbounds nuw i8, ptr %i.dd, i64 %.idx.i.i.i ; 3 uses
+  %i.de = getelementptr inbounds nuw i8, ptr %i.dd, i64 %.idx.i.i.i ; 2 uses
   %.not3.i.i.i.i.i.i.i.i = icmp eq i32 %i.db, 0
   br i1 %.not3.i.i.i.i.i.i.i.i, label %_ZL14verifyArgumentPKN4llvm7DagInitENS_9StringRefEPKNS_4InitE.exit.i, label %.lr.ph.i.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i.i:                           ; preds = %_ZNK4llvm10StringInit19getAsUnquotedStringB5cxx11Ev.exit.i
+  %22 = ptrtoint ptr %i.dd to i64
+  %.sroa.03.8.vec.insert.i.i.i = insertelement <2 x i64> %.sroa.03.0.vec.insert.i.i.i, i64 %22, i64 1
   %.not.i11.i.i.i.i.i.i.i.i.i.i = icmp eq i64 %i.cy, 0 ; 2 uses
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.r, %.lr.ph.i.i.i.i.i.i.i.i
-  %.sroa.03.0.i.i.i.i.i.i.i.a = phi ptr [ %i.ck, %.lr.ph.i.i.i.i.i.i.i.i ], [ %22, %bb.r ] ; 2 uses
-  %.sroa.5.0.i.i.i.i.i.i.i = phi ptr [ %i.dd, %.lr.ph.i.i.i.i.i.i.i.i ], [ %21, %bb.r ] ; 4 uses
+  %.sroa.03.0.i.i.i.i.i.i.i = phi <2 x i64> [ %.sroa.03.8.vec.insert.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i ], [ %25, %bb.r ] ; 3 uses
+  %.sroa.03.0.i.i.i.i.i.i.i.a = phi ptr [ %i.ck, %.lr.ph.i.i.i.i.i.i.i.i ], [ %27, %bb.r ]
+  %.sroa.5.0.i.i.i.i.i.i.i = phi ptr [ %i.dd, %.lr.ph.i.i.i.i.i.i.i.i ], [ %26, %bb.r ]
   %i.df = load ptr, ptr %.sroa.03.0.i.i.i.i.i.i.i.a, align 8, !tbaa !40, !noalias !174
   %i.dg = load ptr, ptr %.sroa.5.0.i.i.i.i.i.i.i, align 8, !tbaa !27, !noalias !174 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16, !noalias !174
@@ -382,20 +387,25 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   br i1 %i.dx, label %"_ZSt7find_ifIN4llvm6detail9zip_firstIJPKPKNS0_10StringInitEPKPKNS0_4InitEEEEZL14verifyArgumentPKNS0_7DagInitENS0_9StringRefESA_E3$_0ET_SJ_SJ_T0_.exit.loopexit.i.i.i.i.i", label %bb.r
 
 bb.r:                                             ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZL14verifyArgumentPKN4llvm7DagInitENS2_9StringRefEPKNS2_4InitEE3$_0EclINS2_6detail9zip_firstIJPKPKNS2_10StringInitEPKS9_EEEEEbT_.exit.i.i.i.i.i.i.i.i", %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.thread.i.i.i.i.i.i.i.i
-  %21 = getelementptr inbounds nuw i8, ptr %.sroa.5.0.i.i.i.i.i.i.i, i64 8 ; 2 uses
-  %22 = getelementptr inbounds nuw i8, ptr %.sroa.03.0.i.i.i.i.i.i.i.a, i64 8
-  %.not.i.i.i.i.i.i.i.i = icmp eq ptr %21, %i.de
+  %23 = inttoptr <2 x i64> %.sroa.03.0.i.i.i.i.i.i.i to <2 x ptr>
+  %24 = getelementptr inbounds nuw i8, <2 x ptr> %23, i64 8 ; 3 uses
+  %25 = ptrtoint <2 x ptr> %24 to <2 x i64>       ; 2 uses
+  %26 = extractelement <2 x ptr> %24, i64 1       ; 2 uses
+  %.not.i.i.i.i.i.i.i.i = icmp eq ptr %26, %i.de
+  %27 = extractelement <2 x ptr> %24, i64 0
   br i1 %.not.i.i.i.i.i.i.i.i, label %"_ZSt7find_ifIN4llvm6detail9zip_firstIJPKPKNS0_10StringInitEPKPKNS0_4InitEEEEZL14verifyArgumentPKNS0_7DagInitENS0_9StringRefESA_E3$_0ET_SJ_SJ_T0_.exit.loopexit.i.i.i.i.i", label %bb.l, !llvm.loop !119
 
 "_ZSt7find_ifIN4llvm6detail9zip_firstIJPKPKNS0_10StringInitEPKPKNS0_4InitEEEEZL14verifyArgumentPKNS0_7DagInitENS0_9StringRefESA_E3$_0ET_SJ_SJ_T0_.exit.loopexit.i.i.i.i.i": ; preds = %bb.r, %"_ZN9__gnu_cxx5__ops10_Iter_predIZL14verifyArgumentPKN4llvm7DagInitENS2_9StringRefEPKNS2_4InitEE3$_0EclINS2_6detail9zip_firstIJPKPKNS2_10StringInitEPKS9_EEEEEbT_.exit.i.i.i.i.i.i.i.i", %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
-  %.in.i.i.ph.i.i.i.i.i = phi ptr [ %.sroa.5.0.i.i.i.i.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.de, %bb.r ], [ %.sroa.5.0.i.i.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZL14verifyArgumentPKN4llvm7DagInitENS2_9StringRefEPKNS2_4InitEE3$_0EclINS2_6detail9zip_firstIJPKPKNS2_10StringInitEPKS9_EEEEEbT_.exit.i.i.i.i.i.i.i.i" ]
-  %i.eb = icmp ne ptr %i.de, %.in.i.i.ph.i.i.i.i.i
+  %.sroa.03.1.i.i.ph.i.i.i.i.i = phi <2 x i64> [ %.sroa.03.0.i.i.i.i.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i ], [ %25, %bb.r ], [ %.sroa.03.0.i.i.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZL14verifyArgumentPKN4llvm7DagInitENS2_9StringRefEPKNS2_4InitEE3$_0EclINS2_6detail9zip_firstIJPKPKNS2_10StringInitEPKS9_EEEEEbT_.exit.i.i.i.i.i.i.i.i" ]
+  %.pre5.i.i.i.i.i = extractelement <2 x i64> %.sroa.03.1.i.i.ph.i.i.i.i.i, i64 1
+  %.pre6.i.i.i.i.i = inttoptr i64 %.pre5.i.i.i.i.i to ptr
+  %i.eb = icmp ne ptr %i.de, %.pre6.i.i.i.i.i
   %.pre285.i = load ptr, ptr %3, align 8, !tbaa !39
   br label %_ZL14verifyArgumentPKN4llvm7DagInitENS_9StringRefEPKNS_4InitE.exit.i
 
 _ZL14verifyArgumentPKN4llvm7DagInitENS_9StringRefEPKNS_4InitE.exit.i: ; preds = %"_ZSt7find_ifIN4llvm6detail9zip_firstIJPKPKNS0_10StringInitEPKPKNS0_4InitEEEEZL14verifyArgumentPKNS0_7DagInitENS0_9StringRefESA_E3$_0ET_SJ_SJ_T0_.exit.loopexit.i.i.i.i.i", %_ZNK4llvm10StringInit19getAsUnquotedStringB5cxx11Ev.exit.i
-  %i.ec = phi ptr [ %i.cz, %_ZNK4llvm10StringInit19getAsUnquotedStringB5cxx11Ev.exit.i ], [ %.pre285.i, %"_ZSt7find_ifIN4llvm6detail9zip_firstIJPKPKNS0_10StringInitEPKPKNS0_4InitEEEEZL14verifyArgumentPKNS0_7DagInitENS0_9StringRefESA_E3$_0ET_SJ_SJ_T0_.exit.loopexit.i.i.i.i.i" ] ; 2 uses
-  %i.ed = phi i1 [ false, %_ZNK4llvm10StringInit19getAsUnquotedStringB5cxx11Ev.exit.i ], [ %i.eb, %"_ZSt7find_ifIN4llvm6detail9zip_firstIJPKPKNS0_10StringInitEPKPKNS0_4InitEEEEZL14verifyArgumentPKNS0_7DagInitENS0_9StringRefESA_E3$_0ET_SJ_SJ_T0_.exit.loopexit.i.i.i.i.i" ]
+  %i.ec = phi ptr [ %.pre285.i, %"_ZSt7find_ifIN4llvm6detail9zip_firstIJPKPKNS0_10StringInitEPKPKNS0_4InitEEEEZL14verifyArgumentPKNS0_7DagInitENS0_9StringRefESA_E3$_0ET_SJ_SJ_T0_.exit.loopexit.i.i.i.i.i" ], [ %i.cz, %_ZNK4llvm10StringInit19getAsUnquotedStringB5cxx11Ev.exit.i ] ; 2 uses
+  %i.ed = phi i1 [ %i.eb, %"_ZSt7find_ifIN4llvm6detail9zip_firstIJPKPKNS0_10StringInitEPKPKNS0_4InitEEEEZL14verifyArgumentPKNS0_7DagInitENS0_9StringRefESA_E3$_0ET_SJ_SJ_T0_.exit.loopexit.i.i.i.i.i" ], [ false, %_ZNK4llvm10StringInit19getAsUnquotedStringB5cxx11Ev.exit.i ]
   %i.ee = icmp eq ptr %i.ec, %i.i
   br i1 %i.ee, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
