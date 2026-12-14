@@ -205,7 +205,7 @@ bb.a:
   %i.bc = getelementptr inbounds nuw i8, ptr %i.b, i64 44
   store float %.sink96, ptr %i.bc, align 4, !tbaa !83
   %i.bd = tail call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %i.bb)
-  %i.be = fmul reassoc nsz arcp contract afn float %i.bd, 2.500000e-01
+  %i.be = fmul reassoc nnan nsz arcp contract afn float %i.bd, 2.500000e-01
   %i.bf = tail call reassoc nsz arcp contract afn float @llvm.round.f32(float %i.be)
   %i.bg = fptoui float %i.bf to i16
   %i.bh = getelementptr inbounds nuw i8, ptr %i.b, i64 48
