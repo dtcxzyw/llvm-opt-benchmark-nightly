@@ -204,11 +204,11 @@ bb.a:
   %i.q = load ptr, ptr %i.a, align 8, !tbaa !70   ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 712 ; 2 uses
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !71
-  %2 = load <2 x ptr>, ptr %i.p, align 8, !tbaa !88
-  store <2 x ptr> %2, ptr %i.a, align 8, !tbaa !88
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 712 ; 2 uses
-  %4 = load ptr, ptr %3, align 8, !tbaa !71
-  store ptr %4, ptr %i.r, align 8, !tbaa !71
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 712 ; 2 uses
+  %3 = load ptr, ptr %2, align 8, !tbaa !71
+  %4 = load <2 x ptr>, ptr %i.p, align 8, !tbaa !88
+  store <2 x ptr> %4, ptr %i.a, align 8, !tbaa !88
+  store ptr %3, ptr %i.r, align 8, !tbaa !71
   %.not.i.i.i.i.i.i = icmp eq ptr %i.q, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.p, i8 0, i64 24, i1 false), !tbaa !88
   br i1 %.not.i.i.i.i.i.i, label %_ZN8facebook4yoga4NodeaSEOS1_.exit.thread, label %_ZN8facebook4yoga4NodeaSEOS1_.exit
@@ -230,7 +230,7 @@ _ZN8facebook4yoga4NodeaSEOS1_.exit:               ; preds = %bb.a
   br i1 %.not.i.i.i.i, label %_ZN8facebook4yoga4NodeD2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %_ZN8facebook4yoga4NodeaSEOS1_.exit
-  %i.y = load ptr, ptr %3, align 8, !tbaa !71
+  %i.y = load ptr, ptr %2, align 8, !tbaa !71
   %i.z = ptrtoint ptr %i.y to i64
   %i.aa = ptrtoint ptr %.pr to i64
   %i.ab = sub i64 %i.z, %i.aa

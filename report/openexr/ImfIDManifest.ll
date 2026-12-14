@@ -205,12 +205,12 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 40 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  %4 = load <2 x ptr>, ptr %i.f, align 8, !tbaa !28
-  store <2 x ptr> %4, ptr %i.e, align 8, !tbaa !28
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 56 ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %7 = load ptr, ptr %6, align 8, !tbaa !46
-  store ptr %7, ptr %5, align 8, !tbaa !46
+  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 56 ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 24
+  %6 = load ptr, ptr %5, align 8, !tbaa !46
+  %7 = load <2 x ptr>, ptr %i.f, align 8, !tbaa !28
+  store <2 x ptr> %7, ptr %i.e, align 8, !tbaa !28
+  store ptr %6, ptr %4, align 8, !tbaa !46
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, i8 0, i64 24, i1 false), !tbaa !28
   store ptr %i.b, ptr %i.a, align 8, !tbaa !81
   %i.h = invoke { ptr, ptr } @_ZNSt8_Rb_treeImSt4pairIKmSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEESt10_Select1stISB_ESt4lessImESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS1_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr %1, ptr noundef nonnull align 8 dereferenceable(8) %i.c)
@@ -286,7 +286,7 @@ _ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSa
   br i1 %.not.i.i1.i.i.i.i.i, label %_ZNSt8_Rb_treeImSt4pairIKmSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEESt10_Select1stISB_ESt4lessImESaISB_EE12_M_drop_nodeEPSt13_Rb_tree_nodeISB_E.exit.i, label %bb.g
 
 bb.g:                                             ; preds = %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i.i.i.i.i
-  %i.ae = load ptr, ptr %5, align 8, !tbaa !46
+  %i.ae = load ptr, ptr %4, align 8, !tbaa !46
   %i.af = ptrtoint ptr %i.ae to i64
   %i.ag = ptrtoint ptr %i.ad to i64
   %i.ah = sub i64 %i.af, %i.ag

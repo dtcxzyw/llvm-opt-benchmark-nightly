@@ -203,9 +203,9 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.w = getelementptr inbounds nuw i8, ptr %i.s, i64 24
-  %1 = getelementptr inbounds nuw i8, ptr %i.s, i64 32
-  %2 = load <2 x i64>, ptr %i.s, align 8
-  store <2 x i64> %2, ptr %1, align 8
+  %1 = load <2 x i64>, ptr %i.s, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %i.s, i64 32
+  store <2 x i64> %1, ptr %2, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.s, i64 16
   %i.y = load i64, ptr %i.x, align 8
   %i.z = getelementptr inbounds nuw i8, ptr %i.s, i64 48
@@ -608,9 +608,9 @@ ensure_tabstat_xact_level.exit:                   ; preds = %bb.e, %bb.f
   br i1 %i.z, label %save_truncdrop_counters.exit, label %bb.g
 
 bb.g:                                             ; preds = %ensure_tabstat_xact_level.exit
-  %1 = getelementptr inbounds nuw i8, ptr %i.w, i64 32
-  %2 = load <2 x i64>, ptr %i.w, align 8
-  store <2 x i64> %2, ptr %1, align 8
+  %1 = load <2 x i64>, ptr %i.w, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %i.w, i64 32
+  store <2 x i64> %1, ptr %2, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %i.w, i64 16
   %i.ab = load i64, ptr %i.aa, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %i.w, i64 48
@@ -842,14 +842,14 @@ bb.c:                                             ; preds = %restore_truncdrop_c
   br label %restore_truncdrop_counters.exit
 
 bb.d:                                             ; preds = %.lr.ph.split
-  %i.ax = getelementptr inbounds nuw i8, ptr %.033, i64 32 ; 2 uses
-  %i.ay = load <2 x i64>, ptr %i.ax, align 8
-  %2 = load i64, ptr %i.ax, align 8
+  %i.ax = getelementptr inbounds nuw i8, ptr %.033, i64 32
+  %i.ay = load <2 x i64>, ptr %i.ax, align 8      ; 2 uses
   store <2 x i64> %i.ay, ptr %.033, align 8
   %i.az = getelementptr inbounds nuw i8, ptr %.033, i64 48
   %i.ba = load i64, ptr %i.az, align 8
   %i.bb = getelementptr inbounds nuw i8, ptr %.033, i64 16
   store i64 %i.ba, ptr %i.bb, align 8
+  %2 = extractelement <2 x i64> %i.ay, i64 0
   br label %restore_truncdrop_counters.exit
 
 restore_truncdrop_counters.exit:                  ; preds = %.lr.ph.split.restore_truncdrop_counters.exit_crit_edge, %bb.d
@@ -951,9 +951,9 @@ bb.e:                                             ; preds = %bb.c
   br i1 %i.ag, label %save_truncdrop_counters.exit.us, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %3 = getelementptr inbounds nuw i8, ptr %i.i, i64 32
-  %4 = load <2 x i64>, ptr %i.i, align 8
-  store <2 x i64> %4, ptr %3, align 8
+  %3 = load <2 x i64>, ptr %i.i, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.i, i64 32
+  store <2 x i64> %3, ptr %4, align 8
   %i.ah = getelementptr inbounds nuw i8, ptr %i.i, i64 16
   %i.ai = load i64, ptr %i.ah, align 8
   %i.aj = getelementptr inbounds nuw i8, ptr %i.i, i64 48
@@ -1015,14 +1015,14 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   br label %restore_truncdrop_counters.exit
 
 bb.j:                                             ; preds = %.lr.ph.split
-  %i.bh = getelementptr inbounds nuw i8, ptr %.048, i64 32 ; 2 uses
-  %i.bi = load <2 x i64>, ptr %i.bh, align 8
-  %5 = load i64, ptr %i.bh, align 8
+  %i.bh = getelementptr inbounds nuw i8, ptr %.048, i64 32
+  %i.bi = load <2 x i64>, ptr %i.bh, align 8      ; 2 uses
   store <2 x i64> %i.bi, ptr %.048, align 8
   %i.bj = getelementptr inbounds nuw i8, ptr %.048, i64 48
   %i.bk = load i64, ptr %i.bj, align 8
   %i.bl = getelementptr inbounds nuw i8, ptr %.048, i64 16
   store i64 %i.bk, ptr %i.bl, align 8
+  %5 = extractelement <2 x i64> %i.bi, i64 0
   br label %restore_truncdrop_counters.exit
 
 restore_truncdrop_counters.exit:                  ; preds = %.lr.ph.split.restore_truncdrop_counters.exit_crit_edge, %bb.j

@@ -205,8 +205,8 @@ _ZNK6opencc8Segments8ToVectorB5cxx11Ev.exit:      ; preds = %_ZNK6opencc8Segment
   %i.ek = load ptr, ptr %i.ej, align 8, !tbaa !172 ; 2 uses
   %i.el = getelementptr inbounds nuw i8, ptr %4, i64 48
   %i.em = load ptr, ptr %i.el, align 8, !tbaa !173
-  store ptr %i.eg, ptr %i.ct, align 8, !tbaa !41
   %10 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store ptr %i.eg, ptr %i.ct, align 8, !tbaa !41
   store <2 x ptr> %i.eh, ptr %i.ej, align 8, !tbaa !152
   %.not4.i.i.i.i.i = icmp eq ptr %i.ei, %i.ek
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false), !tbaa !152
@@ -609,15 +609,15 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i: ;
 
 .thread.i.i:                                      ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i744
   store ptr %i.aeg, ptr %i.pg, align 8, !tbaa !45
-  %i.aeo = load <2 x i64>, ptr %i.yd, align 8, !tbaa !46
-  store <2 x i64> %i.aeo, ptr %i.pi, align 8, !tbaa !46
+  %i.aeo = load <2 x i64>, ptr %i.yd, align 8
+  store <2 x i64> %i.aeo, ptr %i.pi, align 8
   br label %bb.ct
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i743
   %i.aep = load i64, ptr %i.ph, align 8, !tbaa !46
   store ptr %i.aeg, ptr %i.pg, align 8, !tbaa !45
-  %i.aeq = load <2 x i64>, ptr %i.yd, align 8, !tbaa !46
-  store <2 x i64> %i.aeq, ptr %i.pi, align 8, !tbaa !46
+  %i.aeq = load <2 x i64>, ptr %i.yd, align 8
+  store <2 x i64> %i.aeq, ptr %i.pi, align 8
   %.not.i.i = icmp eq ptr %i.aee, null
   br i1 %.not.i.i, label %bb.ct, label %bb.cs
 
@@ -969,15 +969,15 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i775
 
 .thread.i.i778:                                   ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i777
   store ptr %i.ain, ptr getelementptr inbounds nuw (i8, ptr @_Z22measuredResultFileNameB5cxx11, i64 8), align 8, !tbaa !45
-  %i.aiv = load <2 x i64>, ptr %i.aih, align 8, !tbaa !46
-  store <2 x i64> %i.aiv, ptr getelementptr inbounds nuw (i8, ptr @_Z22measuredResultFileNameB5cxx11, i64 16), align 8, !tbaa !46
+  %i.aiv = load <2 x i64>, ptr %i.aih, align 8
+  store <2 x i64> %i.aiv, ptr getelementptr inbounds nuw (i8, ptr @_Z22measuredResultFileNameB5cxx11, i64 16), align 8
   br label %bb.do
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i773: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i772
   %i.aiw = load i64, ptr getelementptr inbounds nuw (i8, ptr @_Z22measuredResultFileNameB5cxx11, i64 24), align 8, !tbaa !46
   store ptr %i.ain, ptr getelementptr inbounds nuw (i8, ptr @_Z22measuredResultFileNameB5cxx11, i64 8), align 8, !tbaa !45
-  %i.aix = load <2 x i64>, ptr %i.aih, align 8, !tbaa !46
-  store <2 x i64> %i.aix, ptr getelementptr inbounds nuw (i8, ptr @_Z22measuredResultFileNameB5cxx11, i64 16), align 8, !tbaa !46
+  %i.aix = load <2 x i64>, ptr %i.aih, align 8
+  store <2 x i64> %i.aix, ptr getelementptr inbounds nuw (i8, ptr @_Z22measuredResultFileNameB5cxx11, i64 16), align 8
   %.not.i.i774 = icmp eq ptr %i.ail, null
   br i1 %.not.i.i774, label %bb.do, label %bb.dn
 
@@ -1192,15 +1192,15 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i803
 
 .thread.i.i806:                                   ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i805
   store ptr %i.aky, ptr getelementptr inbounds nuw (i8, ptr @_Z13inputFileNameB5cxx11, i64 8), align 8, !tbaa !45
-  %i.alg = load <2 x i64>, ptr %i.aks, align 8, !tbaa !46
-  store <2 x i64> %i.alg, ptr getelementptr inbounds nuw (i8, ptr @_Z13inputFileNameB5cxx11, i64 16), align 8, !tbaa !46
+  %i.alg = load <2 x i64>, ptr %i.aks, align 8
+  store <2 x i64> %i.alg, ptr getelementptr inbounds nuw (i8, ptr @_Z13inputFileNameB5cxx11, i64 16), align 8
   br label %bb.ed
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i801: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i800
   %i.alh = load i64, ptr getelementptr inbounds nuw (i8, ptr @_Z13inputFileNameB5cxx11, i64 24), align 8, !tbaa !46
   store ptr %i.aky, ptr getelementptr inbounds nuw (i8, ptr @_Z13inputFileNameB5cxx11, i64 8), align 8, !tbaa !45
-  %i.ali = load <2 x i64>, ptr %i.aks, align 8, !tbaa !46
-  store <2 x i64> %i.ali, ptr getelementptr inbounds nuw (i8, ptr @_Z13inputFileNameB5cxx11, i64 16), align 8, !tbaa !46
+  %i.ali = load <2 x i64>, ptr %i.aks, align 8
+  store <2 x i64> %i.ali, ptr getelementptr inbounds nuw (i8, ptr @_Z13inputFileNameB5cxx11, i64 16), align 8
   %.not.i.i802 = icmp eq ptr %i.akw, null
   br i1 %.not.i.i802, label %bb.ed, label %bb.ec
 
@@ -1415,15 +1415,15 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i831
 
 .thread.i.i834:                                   ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i833
   store ptr %i.anj, ptr getelementptr inbounds nuw (i8, ptr @_Z14outputFileNameB5cxx11, i64 8), align 8, !tbaa !45
-  %i.anr = load <2 x i64>, ptr %i.and, align 8, !tbaa !46
-  store <2 x i64> %i.anr, ptr getelementptr inbounds nuw (i8, ptr @_Z14outputFileNameB5cxx11, i64 16), align 8, !tbaa !46
+  %i.anr = load <2 x i64>, ptr %i.and, align 8
+  store <2 x i64> %i.anr, ptr getelementptr inbounds nuw (i8, ptr @_Z14outputFileNameB5cxx11, i64 16), align 8
   br label %bb.es
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit23.thread25.i.i829: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i828
   %i.ans = load i64, ptr getelementptr inbounds nuw (i8, ptr @_Z14outputFileNameB5cxx11, i64 24), align 8, !tbaa !46
   store ptr %i.anj, ptr getelementptr inbounds nuw (i8, ptr @_Z14outputFileNameB5cxx11, i64 8), align 8, !tbaa !45
-  %i.ant = load <2 x i64>, ptr %i.and, align 8, !tbaa !46
-  store <2 x i64> %i.ant, ptr getelementptr inbounds nuw (i8, ptr @_Z14outputFileNameB5cxx11, i64 16), align 8, !tbaa !46
+  %i.ant = load <2 x i64>, ptr %i.and, align 8
+  store <2 x i64> %i.ant, ptr getelementptr inbounds nuw (i8, ptr @_Z14outputFileNameB5cxx11, i64 16), align 8
   %.not.i.i830 = icmp eq ptr %i.anh, null
   br i1 %.not.i.i830, label %bb.es, label %bb.er
 

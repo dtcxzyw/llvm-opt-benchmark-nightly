@@ -205,11 +205,11 @@ bb.a:
   %i.w = getelementptr inbounds nuw i8, ptr %.012, i64 144
   %i.x = getelementptr inbounds nuw i8, ptr %.0911, i64 144 ; 2 uses
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !217, !alias.scope !1329
+  %4 = getelementptr inbounds nuw i8, ptr %.012, i64 152
+  %i.z = getelementptr inbounds nuw i8, ptr %.0911, i64 152
+  %5 = load ptr, ptr %i.z, align 8, !tbaa !216, !alias.scope !1329
   store ptr %i.y, ptr %i.w, align 8, !tbaa !217, !alias.scope !1328
-  %i.z = getelementptr inbounds nuw i8, ptr %.012, i64 152
-  %4 = getelementptr inbounds nuw i8, ptr %.0911, i64 152
-  %5 = load ptr, ptr %4, align 8, !tbaa !216, !alias.scope !1329
-  store ptr %5, ptr %i.z, align 8, !tbaa !216, !alias.scope !1328
+  store ptr %5, ptr %4, align 8, !tbaa !216, !alias.scope !1328
   %i.aa = getelementptr inbounds nuw i8, ptr %.012, i64 160
   %i.ab = getelementptr inbounds nuw i8, ptr %.0911, i64 160
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !317, !alias.scope !1329
@@ -221,12 +221,12 @@ bb.a:
   store <2 x ptr> %i.af, ptr %i.ad, align 8, !tbaa !34, !alias.scope !1328
   %i.ag = getelementptr inbounds nuw i8, ptr %.012, i64 184
   %i.ah = getelementptr inbounds nuw i8, ptr %.0911, i64 184 ; 2 uses
-  %6 = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !267, !alias.scope !1329
-  store <2 x ptr> %6, ptr %i.ag, align 8, !tbaa !267, !alias.scope !1328
-  %7 = getelementptr inbounds nuw i8, ptr %.012, i64 200
-  %8 = getelementptr inbounds nuw i8, ptr %.0911, i64 200
-  %9 = load ptr, ptr %8, align 8, !tbaa !316, !alias.scope !1329
-  store ptr %9, ptr %7, align 8, !tbaa !316, !alias.scope !1328
+  %6 = getelementptr inbounds nuw i8, ptr %.012, i64 200
+  %7 = getelementptr inbounds nuw i8, ptr %.0911, i64 200
+  %8 = load ptr, ptr %7, align 8, !tbaa !316, !alias.scope !1329
+  %9 = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !267, !alias.scope !1329
+  store <2 x ptr> %9, ptr %i.ag, align 8, !tbaa !267, !alias.scope !1328
+  store ptr %8, ptr %6, align 8, !tbaa !316, !alias.scope !1328
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, i8 0, i64 24, i1 false), !tbaa !267, !alias.scope !1329
   %i.ai = getelementptr inbounds nuw i8, ptr %.012, i64 208
   %i.aj = getelementptr inbounds nuw i8, ptr %.0911, i64 208 ; 2 uses
@@ -629,11 +629,11 @@ bb.a:
   %i.w = getelementptr inbounds nuw i8, ptr %.012, i64 144
   %i.x = getelementptr inbounds nuw i8, ptr %.0911, i64 144 ; 2 uses
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !217, !alias.scope !1340
+  %4 = getelementptr inbounds nuw i8, ptr %.012, i64 152
+  %i.z = getelementptr inbounds nuw i8, ptr %.0911, i64 152
+  %5 = load ptr, ptr %i.z, align 8, !tbaa !216, !alias.scope !1340
   store ptr %i.y, ptr %i.w, align 8, !tbaa !217, !alias.scope !1339
-  %i.z = getelementptr inbounds nuw i8, ptr %.012, i64 152
-  %4 = getelementptr inbounds nuw i8, ptr %.0911, i64 152
-  %5 = load ptr, ptr %4, align 8, !tbaa !216, !alias.scope !1340
-  store ptr %5, ptr %i.z, align 8, !tbaa !216, !alias.scope !1339
+  store ptr %5, ptr %4, align 8, !tbaa !216, !alias.scope !1339
   %i.aa = getelementptr inbounds nuw i8, ptr %.012, i64 160
   %i.ab = getelementptr inbounds nuw i8, ptr %.0911, i64 160
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !317, !alias.scope !1340
@@ -645,12 +645,12 @@ bb.a:
   store <2 x ptr> %i.af, ptr %i.ad, align 8, !tbaa !34, !alias.scope !1339
   %i.ag = getelementptr inbounds nuw i8, ptr %.012, i64 184
   %i.ah = getelementptr inbounds nuw i8, ptr %.0911, i64 184 ; 2 uses
-  %6 = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !267, !alias.scope !1340
-  store <2 x ptr> %6, ptr %i.ag, align 8, !tbaa !267, !alias.scope !1339
-  %7 = getelementptr inbounds nuw i8, ptr %.012, i64 200
-  %8 = getelementptr inbounds nuw i8, ptr %.0911, i64 200
-  %9 = load ptr, ptr %8, align 8, !tbaa !316, !alias.scope !1340
-  store ptr %9, ptr %7, align 8, !tbaa !316, !alias.scope !1339
+  %6 = getelementptr inbounds nuw i8, ptr %.012, i64 200
+  %7 = getelementptr inbounds nuw i8, ptr %.0911, i64 200
+  %8 = load ptr, ptr %7, align 8, !tbaa !316, !alias.scope !1340
+  %9 = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !267, !alias.scope !1340
+  store <2 x ptr> %9, ptr %i.ag, align 8, !tbaa !267, !alias.scope !1339
+  store ptr %8, ptr %6, align 8, !tbaa !316, !alias.scope !1339
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, i8 0, i64 24, i1 false), !tbaa !267, !alias.scope !1340
   %i.ai = getelementptr inbounds nuw i8, ptr %.012, i64 208
   %i.aj = getelementptr inbounds nuw i8, ptr %.0911, i64 208 ; 2 uses
@@ -991,11 +991,11 @@ bb.a:
   %i.w = getelementptr inbounds nuw i8, ptr %.012, i64 144
   %i.x = getelementptr inbounds nuw i8, ptr %.0911, i64 144 ; 2 uses
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !217, !alias.scope !1348
+  %4 = getelementptr inbounds nuw i8, ptr %.012, i64 152
+  %i.z = getelementptr inbounds nuw i8, ptr %.0911, i64 152
+  %5 = load ptr, ptr %i.z, align 8, !tbaa !216, !alias.scope !1348
   store ptr %i.y, ptr %i.w, align 8, !tbaa !217, !alias.scope !1347
-  %i.z = getelementptr inbounds nuw i8, ptr %.012, i64 152
-  %4 = getelementptr inbounds nuw i8, ptr %.0911, i64 152
-  %5 = load ptr, ptr %4, align 8, !tbaa !216, !alias.scope !1348
-  store ptr %5, ptr %i.z, align 8, !tbaa !216, !alias.scope !1347
+  store ptr %5, ptr %4, align 8, !tbaa !216, !alias.scope !1347
   %i.aa = getelementptr inbounds nuw i8, ptr %.012, i64 160
   %i.ab = getelementptr inbounds nuw i8, ptr %.0911, i64 160
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !317, !alias.scope !1348
@@ -1007,12 +1007,12 @@ bb.a:
   store <2 x ptr> %i.af, ptr %i.ad, align 8, !tbaa !34, !alias.scope !1347
   %i.ag = getelementptr inbounds nuw i8, ptr %.012, i64 184
   %i.ah = getelementptr inbounds nuw i8, ptr %.0911, i64 184 ; 2 uses
-  %6 = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !267, !alias.scope !1348
-  store <2 x ptr> %6, ptr %i.ag, align 8, !tbaa !267, !alias.scope !1347
-  %7 = getelementptr inbounds nuw i8, ptr %.012, i64 200
-  %8 = getelementptr inbounds nuw i8, ptr %.0911, i64 200
-  %9 = load ptr, ptr %8, align 8, !tbaa !316, !alias.scope !1348
-  store ptr %9, ptr %7, align 8, !tbaa !316, !alias.scope !1347
+  %6 = getelementptr inbounds nuw i8, ptr %.012, i64 200
+  %7 = getelementptr inbounds nuw i8, ptr %.0911, i64 200
+  %8 = load ptr, ptr %7, align 8, !tbaa !316, !alias.scope !1348
+  %9 = load <2 x ptr>, ptr %i.ah, align 8, !tbaa !267, !alias.scope !1348
+  store <2 x ptr> %9, ptr %i.ag, align 8, !tbaa !267, !alias.scope !1347
+  store ptr %8, ptr %6, align 8, !tbaa !316, !alias.scope !1347
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, i8 0, i64 24, i1 false), !tbaa !267, !alias.scope !1348
   %i.ai = getelementptr inbounds nuw i8, ptr %.012, i64 208
   %i.aj = getelementptr inbounds nuw i8, ptr %.0911, i64 208 ; 2 uses

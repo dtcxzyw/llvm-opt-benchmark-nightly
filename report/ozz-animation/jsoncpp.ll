@@ -204,12 +204,12 @@ bb.a:
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
-  store ptr %i.q, ptr %5, align 8, !tbaa !86
   %9 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store ptr %i.q, ptr %5, align 8, !tbaa !86
   store ptr %i.s, ptr %9, align 8, !tbaa !87
   %i.ab = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store ptr %i.u, ptr %i.ab, align 8, !tbaa !88
   %10 = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store ptr %i.u, ptr %i.ab, align 8, !tbaa !88
   store ptr %i.w, ptr %10, align 8, !tbaa !89
   %i.ac = load <4 x ptr>, ptr %i.x, align 8, !tbaa !51, !noalias !289
   store <4 x ptr> %i.ac, ptr %6, align 8, !tbaa !51
@@ -612,19 +612,19 @@ _ZStplRKSt15_Deque_iteratorIN4Json6Reader9ErrorInfoERS2_PS2_El.exit: ; preds = %
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !88, !noalias !356
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
-  store ptr %storemerge.i.i, ptr %2, align 8, !tbaa !86
   %i.cg = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store ptr %storemerge.i.i, ptr %2, align 8, !tbaa !86
   store ptr %.sroa.3.0, ptr %i.cg, align 8, !tbaa !87
   %4 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store ptr %.sroa.6.0, ptr %4, align 8, !tbaa !88
   %i.ch = getelementptr inbounds nuw i8, ptr %2, i64 24
+  store ptr %.sroa.6.0, ptr %4, align 8, !tbaa !88
   store ptr %.sroa.9.0, ptr %i.ch, align 8, !tbaa !89
-  store ptr %i.n, ptr %3, align 8, !tbaa !86
   %i.ci = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store ptr %i.n, ptr %3, align 8, !tbaa !86
   store ptr %i.p, ptr %i.ci, align 8, !tbaa !87
   %i.cj = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store ptr %i.cf, ptr %i.cj, align 8, !tbaa !88
   %5 = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store ptr %i.cf, ptr %i.cj, align 8, !tbaa !88
   store ptr %i.d, ptr %5, align 8, !tbaa !89
   call void @_ZNSt5dequeIN4Json6Reader9ErrorInfoESaIS2_EE19_M_destroy_data_auxESt15_Deque_iteratorIS2_RS2_PS2_ES8_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr nofreeobj noundef nonnull align 8 dead_on_return dereferenceable(32) %2, ptr nofreeobj noundef nonnull align 8 dead_on_return dereferenceable(32) %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
@@ -1027,12 +1027,12 @@ bb.a:
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
-  store ptr %i.r, ptr %5, align 8, !tbaa !160
   %10 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store ptr %i.r, ptr %5, align 8, !tbaa !160
   store ptr %i.t, ptr %10, align 8, !tbaa !161
   %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store ptr %i.v, ptr %i.ac, align 8, !tbaa !162
   %11 = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store ptr %i.v, ptr %i.ac, align 8, !tbaa !162
   store ptr %i.x, ptr %11, align 8, !tbaa !163
   %i.ad = load <4 x ptr>, ptr %i.y, align 8, !tbaa !51, !noalias !395
   store <4 x ptr> %i.ad, ptr %6, align 8, !tbaa !51
@@ -1435,19 +1435,19 @@ _ZStplRKSt15_Deque_iteratorIN4Json9OurReader9ErrorInfoERS2_PS2_El.exit: ; preds 
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !162, !noalias !496
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
-  store ptr %storemerge.i.i, ptr %2, align 8, !tbaa !160
   %i.cg = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store ptr %storemerge.i.i, ptr %2, align 8, !tbaa !160
   store ptr %.sroa.3.0, ptr %i.cg, align 8, !tbaa !161
   %4 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store ptr %.sroa.6.0, ptr %4, align 8, !tbaa !162
   %i.ch = getelementptr inbounds nuw i8, ptr %2, i64 24
+  store ptr %.sroa.6.0, ptr %4, align 8, !tbaa !162
   store ptr %.sroa.9.0, ptr %i.ch, align 8, !tbaa !163
-  store ptr %i.n, ptr %3, align 8, !tbaa !160
   %i.ci = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store ptr %i.n, ptr %3, align 8, !tbaa !160
   store ptr %i.p, ptr %i.ci, align 8, !tbaa !161
   %i.cj = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store ptr %i.cf, ptr %i.cj, align 8, !tbaa !162
   %5 = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store ptr %i.cf, ptr %i.cj, align 8, !tbaa !162
   store ptr %i.d, ptr %5, align 8, !tbaa !163
   call void @_ZNSt5dequeIN4Json9OurReader9ErrorInfoESaIS2_EE19_M_destroy_data_auxESt15_Deque_iteratorIS2_RS2_PS2_ES8_(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr nofreeobj noundef nonnull align 8 dead_on_return dereferenceable(32) %2, ptr nofreeobj noundef nonnull align 8 dead_on_return dereferenceable(32) %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %2)

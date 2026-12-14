@@ -205,9 +205,9 @@ bb.ap:                                            ; preds = %bb.ao
   %i.gd = load i64, ptr %i.eu, align 16, !tbaa !505, !noalias !3558
   store i64 %i.gd, ptr %i.gc, align 8, !tbaa !505, !noalias !3558
   %i.ge = getelementptr inbounds nuw i8, ptr %i.ft, i64 56
+  %23 = getelementptr inbounds nuw i8, ptr %i.ft, i64 72
   %i.gf = load <2 x ptr>, ptr %i.ev, align 8, !tbaa !653, !noalias !3558
   store <2 x ptr> %i.gf, ptr %i.ge, align 8, !tbaa !653, !noalias !3558
-  %23 = getelementptr inbounds nuw i8, ptr %i.ft, i64 72
   %i.gg = load ptr, ptr %i.ew, align 8, !tbaa !654, !noalias !3558
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ev, i8 0, i64 24, i1 false), !tbaa !653, !noalias !3558
   %i.gh = load ptr, ptr %i.ex, align 16, !tbaa !680, !noalias !3558

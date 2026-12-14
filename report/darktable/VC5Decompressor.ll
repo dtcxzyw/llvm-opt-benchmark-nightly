@@ -205,12 +205,12 @@ bb.d:                                             ; preds = %bb.c
 _ZN8rawspeed15VC5Decompressor8BandDataD2Ev.exit:  ; preds = %bb.d, %bb.c, %bb.b
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.at = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %5 = load <2 x ptr>, ptr %i.at, align 8, !tbaa !288
-  store <2 x ptr> %5, ptr %i.as, align 8, !tbaa !288
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 120
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %8 = load ptr, ptr %7, align 8, !tbaa !296
-  store ptr %8, ptr %6, align 8, !tbaa !296
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 120
+  %6 = getelementptr inbounds nuw i8, ptr %2, i64 24
+  %7 = load ptr, ptr %6, align 8, !tbaa !296
+  %8 = load <2 x ptr>, ptr %i.at, align 8, !tbaa !288
+  store <2 x ptr> %8, ptr %i.as, align 8, !tbaa !288
+  store ptr %7, ptr %5, align 8, !tbaa !296
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 128
   %i.av = getelementptr inbounds nuw i8, ptr %2, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.au, ptr noundef nonnull align 8 dereferenceable(32) %i.av, i64 32, i1 false), !tbaa.struct !321
@@ -484,12 +484,12 @@ bb.d:                                             ; preds = %bb.c
 _ZN8rawspeed15VC5Decompressor8BandDataD2Ev.exit:  ; preds = %bb.d, %bb.c, %_ZNSt6vectorISt10unique_ptrIN8rawspeed15VC5Decompressor7Wavelet12AbstractBandESt14default_deleteIS4_EESaIS7_EE5clearEv.exit.thread38
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.bh = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %5 = load <2 x ptr>, ptr %i.bh, align 8, !tbaa !288
-  store <2 x ptr> %5, ptr %i.bg, align 8, !tbaa !288
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %8 = load ptr, ptr %7, align 8, !tbaa !296
-  store ptr %8, ptr %6, align 8, !tbaa !296
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %6 = getelementptr inbounds nuw i8, ptr %2, i64 24
+  %7 = load ptr, ptr %6, align 8, !tbaa !296
+  %8 = load <2 x ptr>, ptr %i.bh, align 8, !tbaa !288
+  store <2 x ptr> %8, ptr %i.bg, align 8, !tbaa !288
+  store ptr %7, ptr %5, align 8, !tbaa !296
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.bj = getelementptr inbounds nuw i8, ptr %2, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.bi, ptr noundef nonnull align 8 dereferenceable(32) %i.bj, i64 32, i1 false), !tbaa.struct !321
@@ -892,11 +892,11 @@ bb.d:                                             ; preds = %bb.c
   %i.k = load ptr, ptr %i.i, align 8, !tbaa !297  ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !296
-  %6 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !288
-  store <2 x ptr> %6, ptr %i.i, align 8, !tbaa !288
-  %7 = getelementptr inbounds nuw i8, ptr %3, i64 24
-  %8 = load ptr, ptr %7, align 8, !tbaa !296
-  store ptr %8, ptr %i.l, align 8, !tbaa !296
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %7 = load ptr, ptr %6, align 8, !tbaa !296
+  %8 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !288
+  store <2 x ptr> %8, ptr %i.i, align 8, !tbaa !288
+  store ptr %7, ptr %i.l, align 8, !tbaa !296
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.j, i8 0, i64 24, i1 false), !tbaa !288
   %i.n = load i8, ptr %3, align 8
   store i8 %i.n, ptr %i.a, align 8
@@ -910,12 +910,12 @@ _ZN8rawspeed8OptionalINS_15VC5Decompressor8BandDataEEaSIS2_Qsr3stdE7same_asITL0_
   br label %_ZN8rawspeed15VC5Decompressor8BandDataD2Ev.exit
 
 _ZN8rawspeed8OptionalINS_15VC5Decompressor8BandDataEEaSIS2_Qsr3stdE7same_asITL0__T_EEERS3_OS6_.exit.thread: ; preds = %bb.c
-  %9 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !288
-  store <2 x ptr> %9, ptr %i.i, align 8, !tbaa !288
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %11 = getelementptr inbounds nuw i8, ptr %3, i64 24
-  %12 = load ptr, ptr %11, align 8, !tbaa !296
-  store ptr %12, ptr %10, align 8, !tbaa !296
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %10 = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %11 = load ptr, ptr %10, align 8, !tbaa !296
+  %12 = load <2 x ptr>, ptr %i.j, align 8, !tbaa !288
+  store <2 x ptr> %12, ptr %i.i, align 8, !tbaa !288
+  store ptr %11, ptr %9, align 8, !tbaa !296
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.q, ptr noundef nonnull align 8 dereferenceable(32) %i.r, i64 32, i1 false), !tbaa.struct !321

@@ -202,11 +202,11 @@ bb.s:                                             ; preds = %bb.r, %bb.q, %bb.p,
   br i1 %.not.i, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %1 = load <2 x ptr>, ptr %i.ad, align 8
-  store <2 x ptr> %1, ptr getelementptr inbounds nuw (i8, ptr @evthread_cond_fns_, i64 8), align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %3 = load ptr, ptr %2, align 8
-  store ptr %3, ptr getelementptr inbounds nuw (i8, ptr @evthread_cond_fns_, i64 24), align 8
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %2 = load ptr, ptr %1, align 8
+  %3 = load <2 x ptr>, ptr %i.ad, align 8
+  store <2 x ptr> %3, ptr getelementptr inbounds nuw (i8, ptr @evthread_cond_fns_, i64 8), align 8
+  store ptr %2, ptr getelementptr inbounds nuw (i8, ptr @evthread_cond_fns_, i64 24), align 8
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.s, %bb.t, %bb.l, %bb.m, %bb.f

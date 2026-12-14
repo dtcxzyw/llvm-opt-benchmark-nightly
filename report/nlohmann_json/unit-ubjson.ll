@@ -205,8 +205,8 @@ _ZN8nlohmann16json_abi_v3_12_027byte_container_with_subtypeISt6vectorIhSaIhEEEC2
 
 _ZNSt6vectorIhSaIhEED2Ev.exit:                    ; preds = %_ZN8nlohmann16json_abi_v3_12_027byte_container_with_subtypeISt6vectorIhSaIhEEEC2ERKS5_.exit
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store ptr %i.p, ptr %i.q, align 8, !tbaa !98
   %2 = getelementptr inbounds nuw i8, ptr %i.q, i64 8
+  store ptr %i.p, ptr %i.q, align 8, !tbaa !98
   store ptr %i.o, ptr %2, align 8, !tbaa !101
   %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   store ptr %i.o, ptr %i.s, align 8, !tbaa !100

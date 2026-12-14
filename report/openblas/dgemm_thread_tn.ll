@@ -205,9 +205,9 @@ bb.r:                                             ; preds = %bb.p
   %i.cb = load i64, ptr %i.g, align 8, !tbaa !37
   store <4 x i64> %i.ca, ptr %i.bv, align 16, !tbaa !12
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 80
-  %9 = load <2 x i64>, ptr %i.cc, align 8, !tbaa !12
-  store <2 x i64> %9, ptr %8, align 16, !tbaa !12
+  %8 = load <2 x i64>, ptr %i.cc, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %6, i64 80
+  store <2 x i64> %8, ptr %9, align 16
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.ce = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.cf = load <2 x ptr>, ptr %i.cd, align 8, !tbaa !40

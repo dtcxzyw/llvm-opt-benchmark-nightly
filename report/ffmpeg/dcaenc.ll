@@ -205,15 +205,15 @@ ff_dca_core_dequantize.exit.i:                    ; preds = %.split.us.preheader
 
 bb.be:                                            ; preds = %bb.bb
   %i.azv = getelementptr inbounds nuw [32 x i8], ptr %i.awi, i64 %indvars.iv.i126 ; 2 uses
-  %i.azw = getelementptr inbounds nuw i8, ptr %i.azv, i64 16 ; 2 uses
-  %i.azx = load <2 x i64>, ptr %i.azw, align 8, !tbaa !45
-  %4 = load i64, ptr %i.azw, align 8, !tbaa !45
-  store <2 x i64> %i.azx, ptr %i.azv, align 8, !tbaa !45
-  %5 = trunc i64 %4 to i32
+  %i.azw = getelementptr inbounds nuw i8, ptr %i.azv, i64 16
+  %i.azx = load <2 x i64>, ptr %i.azw, align 8    ; 2 uses
+  store <2 x i64> %i.azx, ptr %i.azv, align 8
+  %bc.i = bitcast <2 x i64> %i.azx to <4 x i32>
+  %4 = extractelement <4 x i32> %bc.i, i64 0
   br label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be, %ff_dca_core_dequantize.exit.i
-  %i.azy = phi i32 [ %5, %bb.be ], [ %i.azs, %ff_dca_core_dequantize.exit.i ]
+  %i.azy = phi i32 [ %4, %bb.be ], [ %i.azs, %ff_dca_core_dequantize.exit.i ]
   %i.azz = getelementptr inbounds nuw [32 x i8], ptr %i.awi, i64 %indvars.iv.i126 ; 3 uses
   %i.baa = shl nsw i32 %i.azy, 7
   store i32 %i.baa, ptr %i.awo, align 4, !tbaa !29

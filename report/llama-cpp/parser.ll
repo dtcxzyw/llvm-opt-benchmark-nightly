@@ -204,8 +204,8 @@ _ZNSt6vectorISt10unique_ptrIN5jinja9statementESt14default_deleteIS2_EESaIS5_EED2
   %.lcssa12 = phi ptr [ null, %bb.a ], [ %i.be, %_ZNSt10unique_ptrIN5jinja9statementESt14default_deleteIS1_EED2Ev.exit ]
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN5jinja7programE, i64 16), ptr %0, align 8, !tbaa !53
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.lcssa12, ptr %i.bw, align 8, !tbaa !54
   %4 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store ptr %.lcssa12, ptr %i.bw, align 8, !tbaa !54
   store ptr %i.bv, ptr %4, align 8, !tbaa !47
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.bu, ptr %i.bx, align 8, !tbaa !51
@@ -608,8 +608,8 @@ _ZNSt10unique_ptrIN5jinja9statementESt14default_deleteIS1_EED2Ev.exit63: ; preds
   %i.dn = load ptr, ptr %i.dm, align 16, !tbaa !51, !noalias !438
   store ptr %i.dn, ptr %i.dl, align 8, !tbaa !51, !noalias !438
   %i.do = getelementptr inbounds nuw i8, ptr %i.dg, i64 48
-  store ptr %i.y, ptr %i.do, align 8, !tbaa !54, !noalias !438
   %11 = getelementptr inbounds nuw i8, ptr %i.dg, i64 56
+  store ptr %i.y, ptr %i.do, align 8, !tbaa !54, !noalias !438
   store ptr %i.x, ptr %11, align 8, !tbaa !47, !noalias !438
   %i.dp = getelementptr inbounds nuw i8, ptr %i.dg, i64 64
   store ptr %i.w, ptr %i.dp, align 8, !tbaa !51, !noalias !438
@@ -1012,8 +1012,8 @@ bb.bc:                                            ; preds = %bb.at
 _ZNSt6vectorISt10unique_ptrIN5jinja9statementESt14default_deleteIS2_EESaIS5_EED2Ev.exit: ; preds = %bb.bc
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN5jinja13array_literalE, i64 16), ptr %i.hp, align 8, !tbaa !53, !noalias !556
   %i.hq = getelementptr inbounds nuw i8, ptr %i.hp, i64 16
-  store ptr %i.fk, ptr %i.hq, align 8, !tbaa !54, !noalias !556
   %18 = getelementptr inbounds nuw i8, ptr %i.hp, i64 24
+  store ptr %i.fk, ptr %i.hq, align 8, !tbaa !54, !noalias !556
   store ptr %i.fj, ptr %18, align 8, !tbaa !47, !noalias !556
   %i.hr = getelementptr inbounds nuw i8, ptr %i.hp, i64 32
   store ptr %i.fi, ptr %i.hr, align 8, !tbaa !51, !noalias !556
@@ -1416,8 +1416,8 @@ bb.p:                                             ; preds = %bb.o
 _ZSt8_DestroyIPSt10unique_ptrIN5jinja9statementESt14default_deleteIS2_EES5_EvT_S7_RSaIT0_E.exit.i.thread: ; preds = %bb.p
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN5jinja13tuple_literalE, i64 16), ptr %i.bq, align 8, !tbaa !53, !noalias !588
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 16
-  store ptr %.pre, ptr %i.br, align 8, !tbaa !54, !noalias !588
   %6 = getelementptr inbounds nuw i8, ptr %i.bq, i64 24
+  store ptr %.pre, ptr %i.br, align 8, !tbaa !54, !noalias !588
   store ptr %.pre109, ptr %6, align 8, !tbaa !47, !noalias !588
   %i.bs = getelementptr inbounds nuw i8, ptr %i.bq, i64 32
   store ptr %i.k, ptr %i.bs, align 8, !tbaa !51, !noalias !588

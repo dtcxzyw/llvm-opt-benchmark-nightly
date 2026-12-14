@@ -204,8 +204,8 @@ bb.h:                                             ; preds = %._crit_edge
   store i64 %i.do, ptr %3, align 8, !tbaa !68
   %i.dp = load i64, ptr %i.cy, align 4, !tbaa !68
   store i64 %i.dp, ptr %i.cs, align 8, !tbaa !68
-  %i.dq = load <2 x i64>, ptr %i.bm, align 4, !tbaa !68
-  store <2 x i64> %i.dq, ptr %i.cw, align 8, !tbaa !68
+  %i.dq = load <2 x i64>, ptr %i.bm, align 4
+  store <2 x i64> %i.dq, ptr %i.cw, align 8
   store i32 %i.j, ptr %i.dc, align 8, !tbaa !91
   %i.dr = select i1 %i.dd, i32 0, i32 %i.cf
   %i.ds = load ptr, ptr %i.dg, align 8, !tbaa !192
@@ -276,8 +276,8 @@ bb.j:                                             ; preds = %._crit_edge
   %i.fa = load <2 x i64>, ptr %i.ez, align 4, !tbaa !68
   store <2 x i64> %i.fa, ptr %4, align 16, !tbaa !68
   %i.fb = getelementptr inbounds nuw i8, ptr %i.ez, i64 16
-  %i.fc = load <2 x i64>, ptr %i.fb, align 4, !tbaa !68
-  store <2 x i64> %i.fc, ptr %i.eu, align 16, !tbaa !68
+  %i.fc = load <2 x i64>, ptr %i.fb, align 4
+  store <2 x i64> %i.fc, ptr %i.eu, align 16
   %i.fd = load ptr, ptr %i.ey, align 8, !tbaa !192
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ex, ptr noundef nonnull align 8 dereferenceable(32) %i.fd, i64 32, i1 false), !tbaa.struct !134
   %i.fe = call fastcc ptr @b2CreateShapeInternal(ptr noundef %i.c, ptr noundef nonnull %i.e, <2 x float> %i.g, <2 x float> %i.h, ptr noundef nonnull %2, ptr noundef nonnull %4, i32 noundef 4)
@@ -299,8 +299,8 @@ bb.j:                                             ; preds = %._crit_edge
   %i.fj = load <2 x i64>, ptr %i.fi, align 4, !tbaa !68
   store <2 x i64> %i.fj, ptr %4, align 16, !tbaa !68
   %i.fk = getelementptr inbounds nuw i8, ptr %i.fi, i64 16
-  %i.fl = load <2 x i64>, ptr %i.fk, align 4, !tbaa !68
-  store <2 x i64> %i.fl, ptr %i.eu, align 16, !tbaa !68
+  %i.fl = load <2 x i64>, ptr %i.fk, align 4
+  store <2 x i64> %i.fl, ptr %i.eu, align 16
   %i.fm = load ptr, ptr %i.ey, align 8, !tbaa !192
   %i.fn = getelementptr inbounds nuw [32 x i8], ptr %i.fm, i64 %indvars.iv.next190
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ex, ptr noundef nonnull align 8 dereferenceable(32) %i.fn, i64 32, i1 false), !tbaa.struct !134

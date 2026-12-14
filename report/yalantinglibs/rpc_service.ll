@@ -205,8 +205,8 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.2.8.insert.ext.i = zext i32 %i.c to i64
   %.sroa.2.8.insert.insert.i = or disjoint i64 %.sroa.4.8.insert.shift.i, %.sroa.2.8.insert.ext.i
   %i.aw = ptrtoint ptr %i.al to i64
-  store ptr %i.t, ptr %i.av, align 8, !tbaa !1381
   %6 = getelementptr inbounds nuw i8, ptr %i.av, i64 8
+  store ptr %i.t, ptr %i.av, align 8, !tbaa !1381
   store ptr %i.v, ptr %6, align 8, !tbaa !379
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %4, i8 0, i64 16, i1 false), !tbaa !434
   %i.ax = getelementptr inbounds nuw i8, ptr %i.av, i64 16
@@ -609,8 +609,8 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.2.8.insert.ext.i = zext i32 %i.c to i64
   %.sroa.2.8.insert.insert.i = or disjoint i64 %.sroa.4.8.insert.shift.i, %.sroa.2.8.insert.ext.i
   %i.aw = ptrtoint ptr %i.al to i64
-  store ptr %i.t, ptr %i.av, align 8, !tbaa !1381
   %6 = getelementptr inbounds nuw i8, ptr %i.av, i64 8
+  store ptr %i.t, ptr %i.av, align 8, !tbaa !1381
   store ptr %i.v, ptr %6, align 8, !tbaa !379
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %4, i8 0, i64 16, i1 false), !tbaa !434
   %i.ax = getelementptr inbounds nuw i8, ptr %i.av, i64 16
@@ -1013,8 +1013,8 @@ bb.c:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.ab, ptr noundef nonnull align 8 dereferenceable(16) %i.ac, i64 16, i1 false), !tbaa.struct !674
   %i.ad = getelementptr inbounds nuw i8, ptr %6, i64 48
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 144
-  %i.af = load <2 x i64>, ptr %i.ae, align 8, !tbaa !380
-  store <2 x i64> %i.af, ptr %i.ad, align 16, !tbaa !380
+  %i.af = load <2 x i64>, ptr %i.ae, align 8
+  store <2 x i64> %i.af, ptr %i.ad, align 16
   %i.ag = getelementptr inbounds nuw i8, ptr %6, i64 64 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.ag, ptr noundef nonnull align 8 dereferenceable(16) %i.s, i64 16, i1 false), !tbaa.struct !674
   %i.ah = getelementptr inbounds nuw i8, ptr %6, i64 80 ; 2 uses
@@ -1417,8 +1417,8 @@ bb.c:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.aa, ptr noundef nonnull align 8 dereferenceable(16) %i.ab, i64 16, i1 false), !tbaa.struct !674
   %i.ac = getelementptr inbounds nuw i8, ptr %6, i64 48
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 96
-  %i.ae = load <2 x i64>, ptr %i.ad, align 8, !tbaa !380
-  store <2 x i64> %i.ae, ptr %i.ac, align 16, !tbaa !380
+  %i.ae = load <2 x i64>, ptr %i.ad, align 8
+  store <2 x i64> %i.ae, ptr %i.ac, align 16
   %i.af = getelementptr inbounds nuw i8, ptr %6, i64 64 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.af, ptr noundef nonnull align 8 dereferenceable(16) %i.s, i64 16, i1 false), !tbaa.struct !674
   store ptr %6, ptr %4, align 8, !tbaa !2136
@@ -1821,10 +1821,10 @@ bb.c:                                             ; preds = %bb.a
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !890
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #49
   %i.g = load ptr, ptr %1, align 8, !tbaa !3087   ; 2 uses
-  store ptr %i.g, ptr %4, align 8, !tbaa !3087
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !491  ; 2 uses
+  store ptr %i.g, ptr %4, align 8, !tbaa !3087
   store ptr %i.j, ptr %i.h, align 8, !tbaa !491
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
@@ -2227,8 +2227,8 @@ _ZNSt23enable_shared_from_thisIN8coro_rpc15coro_connectionEE16shared_from_thisEv
 bb.f:                                             ; preds = %_ZNSt23enable_shared_from_thisIN8coro_rpc15coro_connectionEE16shared_from_thisEv.exit
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.v = load ptr, ptr %2, align 8, !tbaa !3276
-  store ptr %i.v, ptr %i.t, align 8, !tbaa !3276
   %3 = getelementptr inbounds nuw i8, ptr %i.t, i64 8
+  store ptr %i.v, ptr %i.t, align 8, !tbaa !3276
   store ptr %i.r, ptr %3, align 8, !tbaa !491
   %i.w = getelementptr inbounds nuw i8, ptr %i.t, i64 16
   %i.x = load ptr, ptr %i.g, align 8, !tbaa !409
@@ -2631,8 +2631,8 @@ bb.aq:                                            ; preds = %.from.280
   %.sroa.9.2.reload = load i64, ptr %.sroa.9.2.reload.addr, align 8, !tbaa !3321
   %.sroa.027.2.reload.addr = getelementptr inbounds nuw i8, ptr %0, i64 192
   %.sroa.027.2.reload = load i64, ptr %.sroa.027.2.reload.addr, align 8, !tbaa !3321
-  store ptr %i.hu, ptr %i.is, align 8, !tbaa !1381
   %9 = getelementptr inbounds nuw i8, ptr %i.is, i64 8
+  store ptr %i.hu, ptr %i.is, align 8, !tbaa !1381
   store ptr %i.hx, ptr %9, align 8, !tbaa !379
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %1, i8 0, i64 16, i1 false), !tbaa !434
   %i.it = getelementptr inbounds nuw i8, ptr %i.is, i64 16

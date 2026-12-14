@@ -205,16 +205,16 @@ bb.bd:                                            ; preds = %bb.bc
   %i.lo = getelementptr inbounds nuw i8, ptr %10, i64 8
   store i64 0, ptr %i.lo, align 8, !tbaa !437
   %i.lp = getelementptr inbounds nuw i8, ptr %6, i64 80 ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 2 uses
-  %13 = load <2 x i64>, ptr %i.lp, align 8, !tbaa !116
-  store <2 x i64> %13, ptr %12, align 8, !tbaa !116
+  %12 = load <2 x i64>, ptr %i.lp, align 8
+  %13 = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 2 uses
+  store <2 x i64> %12, ptr %13, align 8
   %i.lq = getelementptr inbounds nuw i8, ptr %i.li, i64 8
   %i.lr = load ptr, ptr %i.lq, align 8, !tbaa !212
   %i.ls = call i32 %i.ll(ptr noundef %i.lr, i32 noundef %.0291.i, i8 noundef zeroext 0, ptr noundef nonnull %10) #18, !inline_history !366 ; 2 uses
   %i.lt = load i64, ptr %10, align 8, !tbaa !436
   store i64 %i.lt, ptr %i.lm, align 8, !tbaa !434
-  %i.lu = load <2 x i64>, ptr %12, align 8, !tbaa !116
-  store <2 x i64> %i.lu, ptr %i.lp, align 8, !tbaa !116
+  %i.lu = load <2 x i64>, ptr %13, align 8
+  store <2 x i64> %i.lu, ptr %i.lp, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #18
   %.not346.i = icmp eq i32 %i.ls, 0
   br i1 %.not346.i, label %.thread383.i, label %cff_slot_load.exit

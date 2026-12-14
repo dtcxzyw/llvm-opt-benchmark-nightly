@@ -205,9 +205,9 @@ _ZL14stbi__png_loadP13stbi__contextPiS1_S1_iP17stbi__result_info.exit: ; preds =
 bb.bj:                                            ; preds = %bb.c, %_ZL10stbi__get8P13stbi__context.exit.i.1.i, %bb.i, %_ZL10stbi__get8P13stbi__context.exit.i.2.i, %bb.o, %_ZL10stbi__get8P13stbi__context.exit.i.3.i, %bb.u, %_ZL10stbi__get8P13stbi__context.exit.i.4.i, %bb.aa, %_ZL10stbi__get8P13stbi__context.exit.i.5.i, %bb.ag, %_ZL10stbi__get8P13stbi__context.exit.i.6.i, %bb.am, %_ZL10stbi__get8P13stbi__context.exit.i.7.i, %bb.aq, %_ZL10stbi__get8P13stbi__context.exit.i.i, %_ZL10stbi__get8P13stbi__context.exit.i.7.i.thread
   store ptr @.str.3, ptr @_ZL22stbi__g_failure_reason, align 8, !tbaa !22
   %i.he = load ptr, ptr %i.n, align 8, !tbaa !32  ; 6 uses
-  store ptr %i.he, ptr %i.g, align 8, !tbaa !33
   %i.hf = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 5 uses
   %i.hg = load ptr, ptr %i.hf, align 8, !tbaa !37 ; 3 uses
+  store ptr %i.he, ptr %i.g, align 8, !tbaa !33
   store ptr %i.hg, ptr %i.h, align 8, !tbaa !36
   %i.hh = icmp ult ptr %i.he, %i.hg
   br i1 %i.hh, label %bb.bk, label %bb.bl
@@ -344,8 +344,8 @@ bb.bv:                                            ; preds = %_ZL10stbi__get8P13s
 
 _ZL14stbi__bmp_testP13stbi__context.exit.thread:  ; preds = %_ZL10stbi__get8P13stbi__context.exit25.i.i, %_ZL10stbi__get8P13stbi__context.exit.i.i41, %bb.bl, %bb.br
   %i.jl = phi ptr [ %i.iy, %_ZL10stbi__get8P13stbi__context.exit25.i.i ], [ %i.ib, %_ZL10stbi__get8P13stbi__context.exit.i.i41 ], [ %i.he, %bb.bl ], [ %i.ib, %bb.br ] ; 2 uses
-  store ptr %i.jl, ptr %i.g, align 8, !tbaa !33
   %9 = load ptr, ptr %i.hf, align 8, !tbaa !37    ; 2 uses
+  store ptr %i.jl, ptr %i.g, align 8, !tbaa !33
   store ptr %9, ptr %i.h, align 8, !tbaa !36
   br label %bb.hb
 
@@ -357,8 +357,8 @@ _ZL14stbi__bmp_testP13stbi__context.exit.thread85: ; preds = %bb.bv, %bb.bv, %bb
 _ZL14stbi__bmp_testP13stbi__context.exit:         ; preds = %bb.bv
   %.not = icmp eq i32 %i.ji, 124
   %i.jn = load ptr, ptr %i.n, align 8, !tbaa !32  ; 2 uses
-  store ptr %i.jn, ptr %i.g, align 8, !tbaa !33
   %10 = load ptr, ptr %i.hf, align 8, !tbaa !37   ; 2 uses
+  store ptr %i.jn, ptr %i.g, align 8, !tbaa !33
   store ptr %10, ptr %i.h, align 8, !tbaa !36
   br i1 %.not, label %bb.bw, label %bb.hb
 
@@ -761,8 +761,8 @@ bb.hc:                                            ; preds = %bb.hb
 _ZL15stbi__jpeg_testP13stbi__context.exit:        ; preds = %bb.hc
   store ptr @.str.40, ptr @_ZL22stbi__g_failure_reason, align 8, !tbaa !22
   %i.and = load ptr, ptr %i.n, align 8, !tbaa !32 ; 2 uses
-  store ptr %i.and, ptr %i.g, align 8, !tbaa !33
   %11 = load ptr, ptr %i.hf, align 8, !tbaa !37   ; 2 uses
+  store ptr %i.and, ptr %i.g, align 8, !tbaa !33
   store ptr %11, ptr %i.h, align 8, !tbaa !36
   tail call void @free(ptr noundef nonnull %calloc.i) #36
   br label %bb.qf
@@ -1165,8 +1165,8 @@ bb.rh:                                            ; preds = %bb.rf
 
 bb.ri:                                            ; preds = %bb.qm, %_ZL10stbi__get8P13stbi__context.exit14.i
   %i.csp = phi ptr [ %i.cpn, %bb.qm ], [ %i.cqk, %_ZL10stbi__get8P13stbi__context.exit14.i ]
-  store ptr %i.csp, ptr %i.g, align 8, !tbaa !33
   %12 = load ptr, ptr %i.hf, align 8, !tbaa !37
+  store ptr %i.csp, ptr %i.g, align 8, !tbaa !33
   store ptr %12, ptr %i.h, align 8, !tbaa !36
   store ptr @.str.2, ptr @_ZL22stbi__g_failure_reason, align 8, !tbaa !22
   br label %_ZL15stbi__jpeg_loadP13stbi__contextPiS1_S1_iP17stbi__result_info.exit
@@ -1569,9 +1569,9 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 4 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !32   ; 7 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 11 uses
-  store ptr %i.c, ptr %i.d, align 8, !tbaa !33
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 2 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !37   ; 4 uses
+  store ptr %i.c, ptr %i.d, align 8, !tbaa !33
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 5 uses
   store ptr %i.f, ptr %i.g, align 8, !tbaa !36
   %i.h = icmp ult ptr %i.c, %i.f
@@ -1706,8 +1706,8 @@ _ZL10stbi__get8P13stbi__context.exit39:           ; preds = %bb.g, %_ZL19stbi__r
 
 _ZL10stbi__get8P13stbi__context.exit39.thread:    ; preds = %bb.h, %_ZL10stbi__get8P13stbi__context.exit39
   %i.bs = phi ptr [ %i.aj, %bb.h ], [ %i.bo, %_ZL10stbi__get8P13stbi__context.exit39 ]
-  store ptr %i.bs, ptr %i.d, align 8, !tbaa !33
   %4 = load ptr, ptr %i.e, align 8, !tbaa !37
+  store ptr %i.bs, ptr %i.d, align 8, !tbaa !33
   store ptr %4, ptr %i.g, align 8, !tbaa !36
   br label %bb.x
 

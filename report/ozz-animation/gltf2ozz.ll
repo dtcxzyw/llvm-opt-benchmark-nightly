@@ -205,10 +205,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit.i.i.i.i: ; pre
   %i.o = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 48
   %i.p = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 48 ; 2 uses
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !167, !alias.scope !3914
-  store ptr %i.q, ptr %i.o, align 8, !tbaa !167, !alias.scope !3913
   %i.r = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 56
   %i.s = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 56
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !166, !alias.scope !3914
+  store ptr %i.q, ptr %i.o, align 8, !tbaa !167, !alias.scope !3913
   store ptr %i.t, ptr %i.r, align 8, !tbaa !166, !alias.scope !3913
   %i.u = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 64
   %i.v = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 64
@@ -217,11 +217,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit.i.i.i.i: ; pre
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.p, i8 0, i64 24, i1 false), !tbaa !445, !alias.scope !3914
   %i.x = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 72
   %i.y = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 72 ; 2 uses
-  %4 = load <2 x ptr>, ptr %i.y, align 8, !tbaa !609, !alias.scope !3914
-  store <2 x ptr> %4, ptr %i.x, align 8, !tbaa !609, !alias.scope !3913
   %i.z = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 88
   %i.aa = getelementptr inbounds nuw i8, ptr %.0911.i.i, i64 88
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !610, !alias.scope !3914
+  %4 = load <2 x ptr>, ptr %i.y, align 8, !tbaa !609, !alias.scope !3914
+  store <2 x ptr> %4, ptr %i.x, align 8, !tbaa !609, !alias.scope !3913
   store ptr %i.ab, ptr %i.z, align 8, !tbaa !610, !alias.scope !3913
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.y, i8 0, i64 24, i1 false), !tbaa !609, !alias.scope !3914
   %i.ac = getelementptr inbounds nuw i8, ptr %.012.i.i, i64 104 ; 4 uses
@@ -349,10 +349,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit.i: ; preds = %
   %i.af = getelementptr inbounds nuw i8, ptr %i.q, i64 48
   %i.ag = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 2 uses
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !167
-  store ptr %i.ah, ptr %i.af, align 8, !tbaa !167
   %i.ai = getelementptr inbounds nuw i8, ptr %i.q, i64 56
   %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !166
+  store ptr %i.ah, ptr %i.af, align 8, !tbaa !167
   store ptr %i.ak, ptr %i.ai, align 8, !tbaa !166
   %i.al = getelementptr inbounds nuw i8, ptr %i.q, i64 64
   %i.am = getelementptr inbounds nuw i8, ptr %2, i64 64
@@ -361,11 +361,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit.i: ; preds = %
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, i8 0, i64 24, i1 false), !tbaa !445
   %i.ao = getelementptr inbounds nuw i8, ptr %i.q, i64 72
   %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 2 uses
-  %3 = load <2 x ptr>, ptr %i.ap, align 8, !tbaa !609
-  store <2 x ptr> %3, ptr %i.ao, align 8, !tbaa !609
   %i.aq = getelementptr inbounds nuw i8, ptr %i.q, i64 88
   %i.ar = getelementptr inbounds nuw i8, ptr %2, i64 88
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !610
+  %3 = load <2 x ptr>, ptr %i.ap, align 8, !tbaa !609
+  store <2 x ptr> %3, ptr %i.ao, align 8, !tbaa !609
   store ptr %i.as, ptr %i.aq, align 8, !tbaa !610
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ap, i8 0, i64 24, i1 false), !tbaa !609
   %i.at = getelementptr inbounds nuw i8, ptr %i.q, i64 104 ; 4 uses

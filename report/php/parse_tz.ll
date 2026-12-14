@@ -202,22 +202,22 @@ bb.a:
   %i.i = load <2 x i32>, ptr %i.g, align 8, !tbaa !72
   store <2 x i32> %i.i, ptr %i.h, align 8, !tbaa !72
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  %2 = load <2 x i64>, ptr %i.j, align 8, !tbaa !48
-  store <2 x i64> %2, ptr %1, align 8, !tbaa !48
+  %1 = load <2 x i64>, ptr %i.j, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 32
+  store <2 x i64> %1, ptr %2, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 3 uses
   %i.n = load i64, ptr %i.m, align 8, !tbaa !36   ; 2 uses
   %i.o = load <2 x i64>, ptr %i.k, align 8, !tbaa !48
   store <2 x i64> %i.o, ptr %i.l, align 8, !tbaa !48
-  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 4 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 64
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
-  %4 = load <2 x i64>, ptr %i.p, align 8, !tbaa !48
-  %5 = load i64, ptr %i.p, align 8, !tbaa !37
-  store <2 x i64> %4, ptr %3, align 8, !tbaa !48
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 3 uses
+  %3 = load <2 x i64>, ptr %i.p, align 8          ; 2 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %i.b, i64 64
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
+  store <2 x i64> %3, ptr %i.q, align 8
   %.not = icmp eq i64 %i.n, 0
+  %5 = extractelement <2 x i64> %3, i64 0
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -251,13 +251,13 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.aj = load i64, ptr %i.p, align 8, !tbaa !37
   %i.ak = mul i64 %i.aj, 20
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %i.af, ptr align 4 %i.ai, i64 %i.ak, i1 false)
-  %i.al = load i64, ptr %i.q, align 8, !tbaa !38
+  %i.al = load i64, ptr %4, align 8, !tbaa !38
   %i.am = tail call noalias ptr @_emalloc(i64 noundef %i.al) #16 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.b, i64 104
   store ptr %i.am, ptr %i.an, align 8, !tbaa !44
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !44
-  %i.aq = load i64, ptr %i.q, align 8, !tbaa !38
+  %i.aq = load i64, ptr %4, align 8, !tbaa !38
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.am, ptr align 1 %i.ap, i64 %i.aq, i1 false)
   %i.ar = load i64, ptr %i.k, align 8, !tbaa !35  ; 2 uses
   %.not233 = icmp eq i64 %i.ar, 0

@@ -204,8 +204,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit:
   %i.nu = getelementptr inbounds nuw i8, ptr %i.nr, i64 24
   store ptr %.sroa.8581.01623, ptr %i.nu, align 8, !tbaa !91
   %i.nv = getelementptr inbounds nuw i8, ptr %i.nr, i64 32
-  store ptr %.sroa.17587.01634, ptr %i.nv, align 8, !tbaa !90
   %31 = getelementptr inbounds nuw i8, ptr %i.nr, i64 40
+  store ptr %.sroa.17587.01634, ptr %i.nv, align 8, !tbaa !90
   store ptr %.sroa.17587.01634, ptr %31, align 8, !tbaa !100
   %i.nw = atomicrmw add ptr %i.ns, i32 1 monotonic, align 4 ; 0 uses
   %i.nx = load ptr, ptr %i.nq, align 8, !tbaa !266 ; 3 uses
@@ -608,8 +608,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit3
   %i.xz = getelementptr inbounds nuw i8, ptr %i.xw, i64 24
   store ptr %.sroa.8.01661, ptr %i.xz, align 8, !tbaa !71
   %i.ya = getelementptr inbounds nuw i8, ptr %i.xw, i64 32
-  store ptr %.sroa.17.01672, ptr %i.ya, align 8, !tbaa !70
   %32 = getelementptr inbounds nuw i8, ptr %i.xw, i64 40
+  store ptr %.sroa.17.01672, ptr %i.ya, align 8, !tbaa !70
   store ptr %.sroa.17.01672, ptr %32, align 8, !tbaa !102
   %i.yb = atomicrmw add ptr %i.xx, i32 1 monotonic, align 4 ; 0 uses
   %i.yc = load ptr, ptr %i.xv, align 8, !tbaa !266 ; 3 uses
@@ -674,8 +674,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit3
   %i.yu = getelementptr inbounds nuw i8, ptr %i.yr, i64 24
   store ptr %.sroa.8638.7, ptr %i.yu, align 8, !tbaa !63
   %i.yv = getelementptr inbounds nuw i8, ptr %i.yr, i64 32
-  store ptr %.sroa.18645.0, ptr %i.yv, align 8, !tbaa !62
   %33 = getelementptr inbounds nuw i8, ptr %i.yr, i64 40
+  store ptr %.sroa.18645.0, ptr %i.yv, align 8, !tbaa !62
   store ptr %.sroa.18645.0, ptr %33, align 8, !tbaa !104
   %i.yw = atomicrmw add ptr %i.ys, i32 1 monotonic, align 4 ; 0 uses
   %i.yx = load ptr, ptr %i.yq, align 8, !tbaa !266 ; 4 uses
@@ -718,8 +718,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit3
   %i.zm = getelementptr inbounds nuw i8, ptr %i.zj, i64 24
   store ptr %.sroa.8.3, ptr %i.zm, align 8, !tbaa !63
   %i.zn = getelementptr inbounds nuw i8, ptr %i.zj, i64 32
-  store ptr %.sroa.18.0, ptr %i.zn, align 8, !tbaa !62
   %34 = getelementptr inbounds nuw i8, ptr %i.zj, i64 40
+  store ptr %.sroa.18.0, ptr %i.zn, align 8, !tbaa !62
   store ptr %.sroa.18.0, ptr %34, align 8, !tbaa !104
   %i.zo = atomicrmw add ptr %i.zk, i32 1 monotonic, align 4 ; 0 uses
   %i.zp = load ptr, ptr %i.zi, align 8, !tbaa !266 ; 4 uses
@@ -762,8 +762,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit3
   %i.aae = getelementptr inbounds nuw i8, ptr %i.aab, i64 24
   store ptr %.sroa.8772.1283587610021141, ptr %i.aae, align 8, !tbaa !71
   %i.aaf = getelementptr inbounds nuw i8, ptr %i.aab, i64 32
-  store ptr %.sroa.22781.128038809981145, ptr %i.aaf, align 8, !tbaa !70
   %35 = getelementptr inbounds nuw i8, ptr %i.aab, i64 40
+  store ptr %.sroa.22781.128038809981145, ptr %i.aaf, align 8, !tbaa !70
   store ptr %.sroa.22781.128038809981145, ptr %35, align 8, !tbaa !102
   %i.aag = atomicrmw add ptr %i.aac, i32 1 monotonic, align 4 ; 0 uses
   %i.aah = load ptr, ptr %i.aaa, align 8, !tbaa !266 ; 4 uses
@@ -806,8 +806,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit3
   %i.aaw = getelementptr inbounds nuw i8, ptr %i.aat, i64 24
   store ptr %.sroa.8753.119159921151, ptr %i.aaw, align 8, !tbaa !71
   %i.aax = getelementptr inbounds nuw i8, ptr %i.aat, i64 32
-  store ptr %.sroa.22762.118849941149, ptr %i.aax, align 8, !tbaa !70
   %36 = getelementptr inbounds nuw i8, ptr %i.aat, i64 40
+  store ptr %.sroa.22762.118849941149, ptr %i.aax, align 8, !tbaa !70
   store ptr %.sroa.22762.118849941149, ptr %36, align 8, !tbaa !102
   %i.aay = atomicrmw add ptr %i.aau, i32 1 monotonic, align 4 ; 0 uses
   %i.aaz = load ptr, ptr %i.aas, align 8, !tbaa !266 ; 4 uses
@@ -850,8 +850,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit3
   %i.abo = getelementptr inbounds nuw i8, ptr %i.abl, i64 24
   store ptr %.sroa.8734.1010041139, ptr %i.abo, align 8, !tbaa !71
   %i.abp = getelementptr inbounds nuw i8, ptr %i.abl, i64 32
-  store ptr %.sroa.18741.010351137, ptr %i.abp, align 8, !tbaa !70
   %37 = getelementptr inbounds nuw i8, ptr %i.abl, i64 40
+  store ptr %.sroa.18741.010351137, ptr %i.abp, align 8, !tbaa !70
   store ptr %.sroa.18741.010351137, ptr %37, align 8, !tbaa !102
   %i.abq = atomicrmw add ptr %i.abm, i32 1 monotonic, align 4 ; 0 uses
   %i.abr = load ptr, ptr %i.abk, align 8, !tbaa !266 ; 4 uses
@@ -894,8 +894,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit3
   %i.acg = getelementptr inbounds nuw i8, ptr %i.acd, i64 24
   store ptr %.sroa.8715.91153, ptr %i.acg, align 8, !tbaa !63
   %i.ach = getelementptr inbounds nuw i8, ptr %i.acd, i64 32
-  store ptr %.sroa.22724.91185, ptr %i.ach, align 8, !tbaa !62
   %38 = getelementptr inbounds nuw i8, ptr %i.acd, i64 40
+  store ptr %.sroa.22724.91185, ptr %i.ach, align 8, !tbaa !62
   store ptr %.sroa.22724.91185, ptr %38, align 8, !tbaa !104
   %i.aci = atomicrmw add ptr %i.ace, i32 1 monotonic, align 4 ; 0 uses
   %i.acj = load ptr, ptr %i.acc, align 8, !tbaa !266 ; 4 uses
@@ -938,8 +938,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit3
   %i.acy = getelementptr inbounds nuw i8, ptr %i.acv, i64 24
   store ptr %.sroa.8696.8, ptr %i.acy, align 8, !tbaa !74
   %i.acz = getelementptr inbounds nuw i8, ptr %i.acv, i64 32
-  store ptr %.sroa.18703.0, ptr %i.acz, align 8, !tbaa !73
   %39 = getelementptr inbounds nuw i8, ptr %i.acv, i64 40
+  store ptr %.sroa.18703.0, ptr %i.acz, align 8, !tbaa !73
   store ptr %.sroa.18703.0, ptr %39, align 8, !tbaa !105
   %i.ada = atomicrmw add ptr %i.acw, i32 1 monotonic, align 4 ; 0 uses
   %i.adb = load ptr, ptr %i.acu, align 8, !tbaa !266 ; 4 uses
@@ -982,8 +982,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit3
   %i.adq = getelementptr inbounds nuw i8, ptr %i.adn, i64 24
   store ptr %.sroa.8677.61292, ptr %i.adq, align 8, !tbaa !63
   %i.adr = getelementptr inbounds nuw i8, ptr %i.adn, i64 32
-  store ptr %.sroa.22686.61319, ptr %i.adr, align 8, !tbaa !62
   %40 = getelementptr inbounds nuw i8, ptr %i.adn, i64 40
+  store ptr %.sroa.22686.61319, ptr %i.adr, align 8, !tbaa !62
   store ptr %.sroa.22686.61319, ptr %40, align 8, !tbaa !104
   %i.ads = atomicrmw add ptr %i.ado, i32 1 monotonic, align 4 ; 0 uses
   %i.adt = load ptr, ptr %i.adm, align 8, !tbaa !266 ; 4 uses
@@ -1026,8 +1026,8 @@ _ZNK7xgboost4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit3
   %i.aei = getelementptr inbounds nuw i8, ptr %i.aef, i64 24
   store ptr %.sroa.8659.0, ptr %i.aei, align 8, !tbaa !63
   %i.aej = getelementptr inbounds nuw i8, ptr %i.aef, i64 32
-  store ptr %.sroa.18666.0, ptr %i.aej, align 8, !tbaa !62
   %41 = getelementptr inbounds nuw i8, ptr %i.aef, i64 40
+  store ptr %.sroa.18666.0, ptr %i.aej, align 8, !tbaa !62
   store ptr %.sroa.18666.0, ptr %41, align 8, !tbaa !104
   %i.aek = atomicrmw add ptr %i.aeg, i32 1 monotonic, align 4 ; 0 uses
   %i.ael = load ptr, ptr %i.aee, align 8, !tbaa !266 ; 4 uses

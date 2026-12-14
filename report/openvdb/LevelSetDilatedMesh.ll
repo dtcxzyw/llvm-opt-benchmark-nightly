@@ -205,13 +205,13 @@ _ZNSt12_Vector_baseIN7openvdb5v13_05tools11TreeToMergeINS1_4tree4TreeINS4_8RootN
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store <2 x ptr> %i.a, ptr %4, align 16, !tbaa !1098
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1107
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1107
   store ptr %i.f, ptr %i.ak, align 8, !tbaa !1108
-  store ptr %i.g, ptr %5, align 8, !tbaa !1106
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1098
+  store ptr %i.g, ptr %5, align 8, !tbaa !1106
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1098
   store ptr %i.l, ptr %i.am, align 8, !tbaa !1108
   %i.an = invoke noundef ptr @_ZSt16__do_uninit_copyISt15_Deque_iteratorIN7openvdb5v13_05tools11TreeToMergeINS2_4tree4TreeINS5_8RootNodeINS5_12InternalNodeINS8_INS5_8LeafNodeINS2_9ValueMaskELj3EEELj4EEELj5EEEEEEEEERKSG_PSH_EPSG_ET0_T_SN_SM_(ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %4, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %5, ptr noundef %i.ag)
           to label %bb.c unwind label %bb.d
@@ -614,13 +614,13 @@ _ZNSt12_Vector_baseIN7openvdb5v13_05tools11TreeToMergeINS1_4tree4TreeINS4_8RootN
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store <2 x ptr> %i.a, ptr %4, align 16, !tbaa !1139
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1148
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1148
   store ptr %i.f, ptr %i.ak, align 8, !tbaa !1149
-  store ptr %i.g, ptr %5, align 8, !tbaa !1147
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1139
+  store ptr %i.g, ptr %5, align 8, !tbaa !1147
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1139
   store ptr %i.l, ptr %i.am, align 8, !tbaa !1149
   %i.an = invoke noundef ptr @_ZSt16__do_uninit_copyISt15_Deque_iteratorIN7openvdb5v13_05tools11TreeToMergeINS2_4tree4TreeINS5_8RootNodeINS5_12InternalNodeINS8_INS5_8LeafNodeIbLj3EEELj4EEELj5EEEEEEEEERKSF_PSG_EPSF_ET0_T_SM_SL_(ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %4, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %5, ptr noundef %i.ag)
           to label %bb.c unwind label %bb.d
@@ -1023,13 +1023,13 @@ _ZNSt12_Vector_baseIN7openvdb5v13_05tools11TreeToMergeINS1_4tree4TreeINS4_8RootN
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store <2 x ptr> %i.a, ptr %4, align 16, !tbaa !1167
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1177
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1177
   store ptr %i.f, ptr %i.ak, align 8, !tbaa !1178
-  store ptr %i.g, ptr %5, align 8, !tbaa !1176
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1167
+  store ptr %i.g, ptr %5, align 8, !tbaa !1176
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1167
   store ptr %i.l, ptr %i.am, align 8, !tbaa !1178
   %i.an = invoke noundef ptr @_ZSt16__do_uninit_copyISt15_Deque_iteratorIN7openvdb5v13_05tools11TreeToMergeINS2_4tree4TreeINS5_8RootNodeINS5_12InternalNodeINS8_INS5_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEEERKSF_PSG_EPSF_ET0_T_SM_SL_(ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %4, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %5, ptr noundef %i.ag)
           to label %bb.c unwind label %bb.d
@@ -1432,13 +1432,13 @@ _ZNSt12_Vector_baseIN7openvdb5v13_05tools11TreeToMergeINS1_4tree4TreeINS4_8RootN
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store <2 x ptr> %i.a, ptr %4, align 16, !tbaa !1198
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1208
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1208
   store ptr %i.f, ptr %i.ak, align 8, !tbaa !1209
-  store ptr %i.g, ptr %5, align 8, !tbaa !1207
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1198
+  store ptr %i.g, ptr %5, align 8, !tbaa !1207
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1198
   store ptr %i.l, ptr %i.am, align 8, !tbaa !1209
   %i.an = invoke noundef ptr @_ZSt16__do_uninit_copyISt15_Deque_iteratorIN7openvdb5v13_05tools11TreeToMergeINS2_4tree4TreeINS5_8RootNodeINS5_12InternalNodeINS8_INS5_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEEERKSF_PSG_EPSF_ET0_T_SM_SL_(ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %4, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %5, ptr noundef %i.ag)
           to label %bb.c unwind label %bb.d
@@ -1841,13 +1841,13 @@ _ZNSt12_Vector_baseIN7openvdb5v13_05tools11TreeToMergeINS1_4tree4TreeINS4_8RootN
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store <2 x ptr> %i.a, ptr %4, align 16, !tbaa !1228
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1237
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1237
   store ptr %i.f, ptr %i.ak, align 8, !tbaa !1238
-  store ptr %i.g, ptr %5, align 8, !tbaa !1236
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1228
+  store ptr %i.g, ptr %5, align 8, !tbaa !1236
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1228
   store ptr %i.l, ptr %i.am, align 8, !tbaa !1238
   %i.an = invoke noundef ptr @_ZSt16__do_uninit_copyISt15_Deque_iteratorIN7openvdb5v13_05tools11TreeToMergeINS2_4tree4TreeINS5_8RootNodeINS5_12InternalNodeINS8_INS5_8LeafNodeIiLj3EEELj4EEELj5EEEEEEEEERKSF_PSG_EPSF_ET0_T_SM_SL_(ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %4, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %5, ptr noundef %i.ag)
           to label %bb.c unwind label %bb.d
@@ -2250,13 +2250,13 @@ _ZNSt12_Vector_baseIN7openvdb5v13_05tools11TreeToMergeINS1_4tree4TreeINS4_8RootN
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store <2 x ptr> %i.a, ptr %4, align 16, !tbaa !1256
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1266
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1266
   store ptr %i.f, ptr %i.ak, align 8, !tbaa !1267
-  store ptr %i.g, ptr %5, align 8, !tbaa !1265
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1256
+  store ptr %i.g, ptr %5, align 8, !tbaa !1265
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1256
   store ptr %i.l, ptr %i.am, align 8, !tbaa !1267
   %i.an = invoke noundef ptr @_ZSt16__do_uninit_copyISt15_Deque_iteratorIN7openvdb5v13_05tools11TreeToMergeINS2_4tree4TreeINS5_8RootNodeINS5_12InternalNodeINS8_INS5_8LeafNodeIlLj3EEELj4EEELj5EEEEEEEEERKSF_PSG_EPSF_ET0_T_SM_SL_(ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %4, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %5, ptr noundef %i.ag)
           to label %bb.c unwind label %bb.d
@@ -2659,13 +2659,13 @@ _ZNSt12_Vector_baseIN7openvdb5v13_05tools11TreeToMergeINS1_4tree4TreeINS4_8RootN
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store <2 x ptr> %i.a, ptr %4, align 16, !tbaa !1285
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1295
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1295
   store ptr %i.f, ptr %i.ak, align 8, !tbaa !1296
-  store ptr %i.g, ptr %5, align 8, !tbaa !1294
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1285
+  store ptr %i.g, ptr %5, align 8, !tbaa !1294
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1285
   store ptr %i.l, ptr %i.am, align 8, !tbaa !1296
   %i.an = invoke noundef ptr @_ZSt16__do_uninit_copyISt15_Deque_iteratorIN7openvdb5v13_05tools11TreeToMergeINS2_4tree4TreeINS5_8RootNodeINS5_12InternalNodeINS8_INS5_8LeafNodeINS2_4math4Vec3IfEELj3EEELj4EEELj5EEEEEEEEERKSI_PSJ_EPSI_ET0_T_SP_SO_(ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %4, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %5, ptr noundef %i.ag)
           to label %bb.c unwind label %bb.d
@@ -3068,13 +3068,13 @@ _ZNSt12_Vector_baseIN7openvdb5v13_05tools11TreeToMergeINS1_4tree4TreeINS4_8RootN
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store <2 x ptr> %i.a, ptr %4, align 16, !tbaa !1308
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1318
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1318
   store ptr %i.f, ptr %i.ak, align 8, !tbaa !1319
-  store ptr %i.g, ptr %5, align 8, !tbaa !1317
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1308
+  store ptr %i.g, ptr %5, align 8, !tbaa !1317
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1308
   store ptr %i.l, ptr %i.am, align 8, !tbaa !1319
   %i.an = invoke noundef ptr @_ZSt16__do_uninit_copyISt15_Deque_iteratorIN7openvdb5v13_05tools11TreeToMergeINS2_4tree4TreeINS5_8RootNodeINS5_12InternalNodeINS8_INS5_8LeafNodeINS2_4math4Vec3IdEELj3EEELj4EEELj5EEEEEEEEERKSI_PSJ_EPSI_ET0_T_SP_SO_(ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %4, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %5, ptr noundef %i.ag)
           to label %bb.c unwind label %bb.d
@@ -3477,13 +3477,13 @@ _ZNSt12_Vector_baseIN7openvdb5v13_05tools11TreeToMergeINS1_4tree4TreeINS4_8RootN
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store <2 x ptr> %i.a, ptr %4, align 16, !tbaa !1329
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1339
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store ptr %i.d, ptr %i.aj, align 16, !tbaa !1339
   store ptr %i.f, ptr %i.ak, align 8, !tbaa !1340
-  store ptr %i.g, ptr %5, align 8, !tbaa !1338
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1329
+  store ptr %i.g, ptr %5, align 8, !tbaa !1338
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store <2 x ptr> %i.i, ptr %i.al, align 8, !tbaa !1329
   store ptr %i.l, ptr %i.am, align 8, !tbaa !1340
   %i.an = invoke noundef ptr @_ZSt16__do_uninit_copyISt15_Deque_iteratorIN7openvdb5v13_05tools11TreeToMergeINS2_4tree4TreeINS5_8RootNodeINS5_12InternalNodeINS8_INS5_8LeafNodeINS2_4math4Vec3IiEELj3EEELj4EEELj5EEEEEEEEERKSI_PSJ_EPSI_ET0_T_SP_SO_(ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %4, ptr nofree noundef nonnull align 8 dead_on_return dereferenceable(32) %5, ptr noundef %i.ag)
           to label %bb.c unwind label %bb.d
