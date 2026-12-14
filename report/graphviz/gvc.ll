@@ -200,19 +200,18 @@ bb.j:                                             ; preds = %bb.h
   %i.r = getelementptr inbounds nuw i8, ptr %i.c, i64 80 ; 2 uses
   store ptr %i.q, ptr %i.r, align 8, !tbaa !81
   %i.s = getelementptr inbounds nuw i8, ptr %i.c, i64 88
-  store i64 4096, ptr %i.s, align 8, !tbaa !82
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 96 ; 2 uses
-  store i64 0, ptr %5, align 8, !tbaa !83
+  store <2 x i64> <i64 4096, i64 0>, ptr %i.s, align 8, !tbaa !82
   %i.t = tail call i32 @gvRenderJobs(ptr noundef nonnull %0, ptr noundef %1) #10 ; 2 uses
   tail call void @gvrender_end_job(ptr noundef nonnull %i.c) #10
   %i.u = icmp eq i32 %i.t, 0
   br i1 %i.u, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
+  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 96
   %i.v = load ptr, ptr %i.r, align 8, !tbaa !81
   store ptr %i.v, ptr %3, align 8, !tbaa !68
   %i.w = load i64, ptr %5, align 8, !tbaa !83
-  store i64 %i.w, ptr %4, align 8, !tbaa !84
+  store i64 %i.w, ptr %4, align 8, !tbaa !82
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
@@ -370,7 +369,6 @@ attributes #11 = { nounwind allocsize(0) }
 !79 = !{!64, !10, i64 256}
 !80 = !{!64, !21, i64 264}
 !81 = !{!64, !14, i64 80}
-!82 = !{!64, !8, i64 88}
+!82 = !{!8, !8, i64 0}
 !83 = !{!64, !8, i64 96}
-!84 = !{!8, !8, i64 0}
 end_hunk_0

@@ -205,17 +205,16 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i.i54
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
   store i32 3, ptr %i.r, align 8, !tbaa !95
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 104
   store ptr %i.t, ptr %i.s, align 8, !tbaa !96
   %i.u = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #29
           to label %bb.c unwind label %.thread    ; 3 uses
 
 bb.c:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i.i54
   store ptr %i.u, ptr %i.s, align 8, !tbaa !99
-  store i64 31, ptr %i.t, align 8, !tbaa !98
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(31) %i.u, ptr noundef nonnull align 1 dereferenceable(31) @.str.2, i64 31, i1 false)
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 96
-  store i64 31, ptr %i.v, align 8, !tbaa !97
+  store <2 x i64> splat (i64 31), ptr %i.v, align 8, !tbaa !98
   %i.w = getelementptr inbounds nuw i8, ptr %i.u, i64 31
   store i8 0, ptr %i.w, align 1, !tbaa !98
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 2 uses
@@ -305,11 +304,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i89: ; pre
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 200
   store i32 5, ptr %i.az, align 8, !tbaa !95
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 208
-  %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 224 ; 2 uses
+  %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 224
   store ptr %i.bb, ptr %i.ba, align 8, !tbaa !96
-  store i64 7957706001752268849, ptr %i.bb, align 8
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 216
-  store i64 8, ptr %i.bc, align 8, !tbaa !97
+  store <2 x i64> <i64 8, i64 7957706001752268849>, ptr %i.bc, align 8
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 232
   store i8 0, ptr %i.bd, align 8, !tbaa !98
   %i.be = getelementptr inbounds nuw i8, ptr %0, i64 240
@@ -712,11 +710,10 @@ bb.c:                                             ; preds = %bb.b
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 120
   store i32 3, ptr %i.r, align 8, !tbaa !114
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 128
-  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 144 ; 2 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 144
   store ptr %i.t, ptr %i.s, align 8, !tbaa !96
-  store i64 7382915394978148976, ptr %i.t, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store i64 8, ptr %i.u, align 8, !tbaa !97
+  store <2 x i64> <i64 8, i64 7382915394978148976>, ptr %i.u, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 152
   store i8 0, ptr %i.v, align 8, !tbaa !98
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 160
@@ -1119,16 +1116,15 @@ _ZNSt6vectorI4rectIiESaIS1_EED2Ev.exit:           ; preds = %bb.h, %_Z12create_r
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #28, !noalias !758
   store i32 432798, ptr %1, align 8, !tbaa !245, !noalias !758
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
-  %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 5 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 4 uses
   %i.af = invoke noalias noundef nonnull dereferenceable(1025) ptr @_Znwm(i64 noundef 1025) #29
           to label %.lr.ph.i unwind label %bb.i, !noalias !758 ; 3 uses
 
 .lr.ph.i:                                         ; preds = %_ZNSt6vectorI4rectIiESaIS1_EED2Ev.exit
   store ptr %i.af, ptr %i.ad, align 8, !tbaa !99, !noalias !758
-  store i64 1024, ptr %i.ae, align 8, !tbaa !98, !noalias !758
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1024) %i.af, i8 65, i64 1024, i1 false), !noalias !758
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 1024, ptr %i.ag, align 8, !tbaa !97, !noalias !758
+  store <2 x i64> splat (i64 1024), ptr %i.ag, align 8, !tbaa !98, !noalias !758
   %i.ah = getelementptr inbounds nuw i8, ptr %i.af, i64 1024
   store i8 0, ptr %i.ah, align 1, !tbaa !98, !noalias !758
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -1531,16 +1527,15 @@ _ZN6WeaponD2Ev.exit.1:                            ; preds = %_ZN6WeaponD2Ev.exit
   %i.bg = getelementptr inbounds nuw i8, ptr %4, i64 14
   store i16 241, ptr %i.bg, align 2, !tbaa !1292
   %i.bh = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  %i.bi = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 3 uses
+  %i.bi = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
   %i.bj = invoke noalias noundef nonnull dereferenceable(17) ptr @_Znwm(i64 noundef 17) #29
           to label %bb.f unwind label %bb.k       ; 3 uses
 
 bb.f:                                             ; preds = %_ZN6WeaponD2Ev.exit.1
   store ptr %i.bj, ptr %i.bh, align 8, !tbaa !99
-  store i64 16, ptr %i.bi, align 8, !tbaa !98
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.bj, ptr noundef nonnull align 1 dereferenceable(16) @.str.54, i64 16, i1 false)
   %i.bk = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store i64 16, ptr %i.bk, align 8, !tbaa !97
+  store <2 x i64> splat (i64 16), ptr %i.bk, align 8, !tbaa !98
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bj, i64 16
   store i8 0, ptr %i.bl, align 1, !tbaa !98
   %i.bm = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 2 uses
@@ -1943,7 +1938,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 5 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 8
   br label %bb.b
 
@@ -1987,9 +1982,8 @@ bb.f:                                             ; preds = %.noexc16, %bb.d
 
 bb.g:                                             ; preds = %bb.f
   store ptr %i.s, ptr %2, align 8, !tbaa !99
-  store i64 1024, ptr %i.d, align 8, !tbaa !98
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1024) %i.s, i8 65, i64 1024, i1 false)
-  store i64 1024, ptr %i.e, align 8, !tbaa !97
+  store <2 x i64> splat (i64 1024), ptr %i.e, align 8, !tbaa !98
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 1024
   store i8 0, ptr %i.t, align 1, !tbaa !98
   %i.u = getelementptr inbounds nuw i8, ptr %.0.i.i.i.i, i64 16
@@ -2392,10 +2386,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  store i64 16, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4rectEEERKDaOT_E3arr, align 8, !tbaa !98, !alias.scope !1395
-  store i64 20, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4rectEEERKDaOT_E3arr, i64 8), align 8, !tbaa !98, !alias.scope !1395
-  store i64 24, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4rectEEERKDaOT_E3arr, i64 16), align 8, !tbaa !98, !alias.scope !1395
-  store i64 28, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4rectEEERKDaOT_E3arr, i64 24), align 8, !tbaa !98, !alias.scope !1395
+  store <2 x i64> <i64 16, i64 20>, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4rectEEERKDaOT_E3arr, align 8, !tbaa !98, !alias.scope !1395
+  store <2 x i64> <i64 24, i64 28>, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4rectEEERKDaOT_E3arr, i64 16), align 8, !tbaa !98, !alias.scope !1395
   tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4rectEEERKDaOT_E3arr) #28
   br label %bb.d
 
@@ -2544,10 +2536,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  store i64 16, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6personEEERKDaOT_E3arr, align 8, !tbaa !98, !alias.scope !1404
-  store i64 24, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6personEEERKDaOT_E3arr, i64 8), align 8, !tbaa !98, !alias.scope !1404
-  store i64 56, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6personEEERKDaOT_E3arr, i64 16), align 8, !tbaa !98, !alias.scope !1404
-  store i64 64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6personEEERKDaOT_E3arr, i64 24), align 8, !tbaa !98, !alias.scope !1404
+  store <2 x i64> <i64 16, i64 24>, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6personEEERKDaOT_E3arr, align 8, !tbaa !98, !alias.scope !1404
+  store <2 x i64> <i64 56, i64 64>, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6personEEERKDaOT_E3arr, i64 16), align 8, !tbaa !98, !alias.scope !1404
   tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6personEEERKDaOT_E3arr) #28
   br label %bb.d
 
@@ -2872,8 +2862,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  store i64 16, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4Vec3EEERKDaOT_E3arr, align 8, !tbaa !98, !alias.scope !1435
-  store i64 20, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4Vec3EEERKDaOT_E3arr, i64 8), align 8, !tbaa !98, !alias.scope !1435
+  store <2 x i64> <i64 16, i64 20>, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4Vec3EEERKDaOT_E3arr, align 8, !tbaa !98, !alias.scope !1435
   store i64 24, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4Vec3EEERKDaOT_E3arr, i64 16), align 8, !tbaa !98, !alias.scope !1435
   tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample4Vec3EEERKDaOT_E3arr) #28
   br label %bb.d
@@ -2942,8 +2931,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  store i64 16, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6WeaponEEERKDaOT_E3arr, align 8
-  store i64 48, ptr getelementptr inbounds nuw (i8, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6WeaponEEERKDaOT_E3arr, i64 8), align 8
+  store <2 x i64> <i64 16, i64 48>, ptr @_ZZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6WeaponEEERKDaOT_E3arr, align 8
   tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN3ylt10reflection8internal21get_member_offset_arrIRN9pb_sample6WeaponEEERKDaOT_E3arr) #28
   br label %bb.d
 
@@ -3346,17 +3334,16 @@ bb.a:
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #28
-  %i.a = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 9 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 8 uses
   store ptr %i.a, ptr %5, align 8, !tbaa !96
   %i.b = invoke noalias noundef nonnull dereferenceable(1025) ptr @_Znwm(i64 noundef 1025) #29
           to label %bb.b unwind label %bb.g       ; 3 uses
 
 bb.b:                                             ; preds = %bb.a
   store ptr %i.b, ptr %5, align 8, !tbaa !99
-  store i64 1024, ptr %i.a, align 8, !tbaa !98
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1024) %i.b, i8 65, i64 1024, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
-  store i64 1024, ptr %i.c, align 8, !tbaa !97
+  store <2 x i64> splat (i64 1024), ptr %i.c, align 8, !tbaa !98
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 1024
   store i8 0, ptr %i.d, align 1, !tbaa !98
   store ptr getelementptr inbounds nuw inrange(-16, 112) (i8, ptr @_ZTVN6iguana9base_implIN9pb_sample6personELh8EEE, i64 16), ptr %4, align 8, !tbaa !131
@@ -3759,17 +3746,16 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i183:
   store <2 x float> <float 1.100000e+01, float 2.200000e+01>, ptr %i.gf, align 8, !tbaa !413
   %i.gg = getelementptr inbounds nuw i8, ptr %38, i64 24
   store float 3.300000e+01, ptr %i.gg, align 8, !tbaa !1880
-  %i.gh = getelementptr inbounds nuw i8, ptr %39, i64 16 ; 6 uses
+  %i.gh = getelementptr inbounds nuw i8, ptr %39, i64 16 ; 5 uses
   store ptr %i.gh, ptr %39, align 8, !tbaa !96
   %i.gi = invoke noalias noundef nonnull dereferenceable(17) ptr @_Znwm(i64 noundef 17) #29
           to label %bb.aq unwind label %bb.bz     ; 3 uses
 
 bb.aq:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i183
   store ptr %i.gi, ptr %39, align 8, !tbaa !99
-  store i64 16, ptr %i.gh, align 8, !tbaa !98
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.gi, ptr noundef nonnull align 1 dereferenceable(16) @.str.54, i64 16, i1 false)
   %i.gj = getelementptr inbounds nuw i8, ptr %39, i64 8
-  store i64 16, ptr %i.gj, align 8, !tbaa !97
+  store <2 x i64> splat (i64 16), ptr %i.gj, align 8, !tbaa !98
   %i.gk = getelementptr inbounds nuw i8, ptr %i.gi, i64 16
   store i8 0, ptr %i.gk, align 1, !tbaa !98
   %i.gl = getelementptr inbounds nuw i8, ptr %40, i64 16 ; 6 uses

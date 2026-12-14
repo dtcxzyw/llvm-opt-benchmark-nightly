@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.54.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 4 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 5 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 6 uses
-  %.sroa.4.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 4 uses
+  %.sroa.4.0..sroa_idx.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.c, i64 96 ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !1333
@@ -229,8 +229,7 @@ bb.f:                                             ; preds = %bb.e
   call void @llvm.experimental.noalias.scope.decl(metadata !1336)
   store ptr %i.x, ptr %i.c, align 8, !alias.scope !1337, !noalias !1333
   store ptr %i.y, ptr %i.s, align 8, !alias.scope !1337, !noalias !1333
-  store i64 0, ptr %i.t, align 8, !alias.scope !1338, !noalias !1333
-  store i64 4, ptr %.sroa.4.0..sroa_idx.i.i.i.i.i.i, align 8, !alias.scope !1338, !noalias !1333
+  store <2 x i64> <i64 0, i64 4>, ptr %i.t, align 8, !alias.scope !1338, !noalias !1333
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.u, i8 0, i64 16, i1 false), !alias.scope !1337, !noalias !1333
   call void @llvm.experimental.noalias.scope.decl(metadata !1339)
   %i.z = invoke noundef align 8 ptr @_RNvXsp_NtCscBrinq2mG3I_3syn10punctuatedINtB5_4IterNtNtB7_4path11PathSegmentENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4nextCs5JB0sjZZtVB_12tokio_macros(ptr noalias nofree noundef nonnull align 8 dereferenceable(112) %i.c)
@@ -252,8 +251,7 @@ bb.f:                                             ; preds = %bb.e
   call void @llvm.experimental.noalias.scope.decl(metadata !1341)
   store ptr %i.ab, ptr %i.c, align 8, !alias.scope !1342, !noalias !1333
   store ptr %i.ac, ptr %i.s, align 8, !alias.scope !1342, !noalias !1333
-  store i64 0, ptr %i.t, align 8, !alias.scope !1343, !noalias !1333
-  store i64 4, ptr %.sroa.4.0..sroa_idx.i.i.i.i.i.i, align 8, !alias.scope !1343, !noalias !1333
+  store <2 x i64> <i64 0, i64 4>, ptr %i.t, align 8, !alias.scope !1343, !noalias !1333
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.u, i8 0, i64 16, i1 false), !alias.scope !1342, !noalias !1333
   call void @llvm.experimental.noalias.scope.decl(metadata !1344)
   %i.ad = invoke noundef align 8 ptr @_RNvXsp_NtCscBrinq2mG3I_3syn10punctuatedINtB5_4IterNtNtB7_4path11PathSegmentENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4nextCs5JB0sjZZtVB_12tokio_macros(ptr noalias nofree noundef nonnull align 8 dereferenceable(112) %i.c)

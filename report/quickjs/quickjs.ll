@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %.val.i.i.i = load ptr, ptr %0, align 8, !tbaa !215
   %i.k = getelementptr i8, ptr %0, i64 64
   %.val11.i.i.i = load ptr, ptr %i.k, align 8, !tbaa !216
-  %i.l = tail call fastcc ptr @arena_calloc_large(ptr %.val.i.i.i, ptr %.val11.i.i.i, i64 noundef 592) ; 78 uses
+  %i.l = tail call fastcc ptr @arena_calloc_large(ptr %.val.i.i.i, ptr %.val11.i.i.i, i64 noundef 592) ; 77 uses
   %.not22.i.i = icmp eq ptr %i.l, null
   br i1 %.not22.i.i, label %js_mallocz_rt.exit.thread, label %bb.c
 
@@ -399,9 +399,7 @@ bb.o:                                             ; preds = %bb.m, %bb.l, %bb.k
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 356
   store i32 0, ptr %.sroa.2.0..sroa_idx, align 4, !tbaa !218
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 360
-  store i64 3, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !241
-  %6 = getelementptr inbounds nuw i8, ptr %i.l, i64 368
-  store i64 10, ptr %6, align 8, !tbaa !218
+  store <2 x i64> <i64 3, i64 10>, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !218
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 376
   store i64 0, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !241
   %i.cm = getelementptr inbounds nuw i8, ptr %i.l, i64 552 ; 3 uses
@@ -804,9 +802,7 @@ bb.t:                                             ; preds = %bb.s
   br label %JS_NewObjectProtoList.exit.thread
 
 JS_NewObjectProtoList.exit.thread:                ; preds = %bb.r, %bb.s, %bb.t
-  store i64 0, ptr %i.bj, align 8, !tbaa !218
-  %.sroa.49.0..sroa_idx93 = getelementptr inbounds nuw i8, ptr %0, i64 440
-  store i64 6, ptr %.sroa.49.0..sroa_idx93, align 8, !tbaa !241
+  store <2 x i64> <i64 0, i64 6>, ptr %i.bj, align 8, !tbaa !218
   br label %bb.an
 
 JS_NewObjectProtoList.exit:                       ; preds = %bb.q, %JS_FreeValue.exit
@@ -1209,7 +1205,7 @@ bb.o:                                             ; preds = %.backedge
   br label %.backedge.backedge
 
 .backedge.backedge:                               ; preds = %bb.o, %bb.p, %js_dup.exit3733, %bb.s, %bb.t, %bb.u, %js_dup.exit3745, %bb.z, %bb.aa, %JS_FreeValueRT.exit4520, %bb.an, %bb.ao, %bb.ap, %js_dup.exit3755, %bb.ax, %bb.ay, %bb.bd, %bb.dc, %bb.de, %JS_FreeValueRT.exit4570, %JS_FreeValueRT.exit4571, %JS_FreeValueRT.exit4572, %js_dup.exit3791, %js_dup.exit3797, %js_dup.exit3806, %js_dup.exit3809, %js_dup.exit3812, %js_dup.exit3815, %js_dup.exit3818, %bb.ef, %bb.eg, %bb.eh, %bb.ei, %bb.ej, %bb.ek, %bb.el, %bb.em, %bb.en, %bb.eq, %._crit_edge1174, %bb.fa, %bb.ff, %bb.fh, %JS_FreeValueRT.exit4578, %bb.fu, %bb.fx, %bb.gh, %bb.gl, %JS_FreeValueRT.exit4621, %bb.iw, %JS_FreeValueRT.exit4651, %bb.jx, %JS_FreeValueRT.exit4668, %JS_FreeValueRT.exit4704, %bb.ms, %JS_SetGlobalVar.exit.thread, %find_own_property1.exit.thread, %bb.oj, %JS_FreeValueRT.exit4786, %js_dup.exit3884, %JS_FreeValue.exit4788, %JS_FreeValue.exit4790, %js_dup.exit3894, %JS_FreeValue.exit4792, %JS_FreeValue.exit4794, %js_dup.exit3906, %JS_FreeValue.exit4796, %JS_FreeValue.exit4798, %js_dup.exit3921, %js_dup.exit3924, %js_dup.exit3927, %js_dup.exit3930, %js_dup.exit3933, %JS_FreeValue.exit4800, %JS_FreeValue.exit4802, %JS_FreeValue.exit4804, %JS_FreeValue.exit4806, %JS_FreeValue.exit4808, %JS_FreeValue.exit4810, %JS_FreeValue.exit4812, %JS_FreeValue.exit4814, %js_dup.exit3972, %js_dup.exit3975, %js_dup.exit3978, %js_dup.exit3981, %JS_FreeValue.exit4816, %JS_FreeValue.exit4818, %JS_FreeValue.exit4820, %JS_FreeValue.exit4822, %JS_FreeValue.exit4824, %JS_FreeValue.exit4826, %JS_FreeValue.exit4828, %JS_FreeValue.exit4830, %js_dup.exit4020, %js_dup.exit4023, %js_dup.exit4026, %js_dup.exit4029, %JS_FreeValue.exit4832, %JS_FreeValue.exit4834, %JS_FreeValue.exit4836, %JS_FreeValue.exit4838, %JS_FreeValue.exit4840, %JS_FreeValue.exit4842, %JS_FreeValue.exit4844, %JS_FreeValue.exit4846, %js_dup.exit4068, %JS_FreeValue.exit4848, %JS_FreeValue.exit4850, %js_dup.exit4081, %JS_FreeValue.exit4852, %JS_FreeValue.exit4854, %JS_FreeValue.exit4856, %js_dup.exit4097, %JS_FreeValue.exit4858, %JS_FreeValue.exit4860, %close_lexical_var.exit, %bb.vt, %bb.wk, %js_poll_interrupts.exit4116.thread, %js_poll_interrupts.exit4118.thread, %js_poll_interrupts.exit4120.thread, %js_poll_interrupts.exit4122.thread, %js_poll_interrupts.exit4124.thread, %js_poll_interrupts.exit4126.thread, %js_poll_interrupts.exit4128.thread, %bb.xm, %bb.xn, %bb.xr, %.loopexit2928, %js_for_in_next.exit.thread, %bb.aap, %bb.aaz, %bb.abe, %js_iterator_get_value_done.exit, %bb.abq, %JS_FreeValueRT.exit4935, %bb.acf, %bb.acg, %bb.aci, %JS_FreeValueRT.exit4940, %bb.acx, %bb.acz, %bb.adh, %bb.adm, %js_op_using_check.exit, %JS_FreeValueRT.exit4953, %bb.ael, %bb.aep, %JS_FreeValueRT.exit4957, %.loopexit590, %JS_FreeValueRT.exit4960, %bb.afz, %bb.ago, %bb.ahh, %bb.ahz, %bb.aid, %JS_DefineObjectName.exit, %bb.aiq, %JS_FreeValueRT.exit5050, %js_method_set_home_object.exit, %bb.akm, %bb.amp, %JS_FreeValueRT.exit5135, %JS_FreeValueRT.exit5136, %bb.and, %js_dup.exit4260, %bb.ank, %bb.anl, %bb.anr, %JS_FreeValueRT.exit5140, %JS_FreeValueRT.exit5143, %JS_FreeValueRT.exit5144, %bb.ape, %bb.apn, %bb.aqf, %bb.aqx, %JS_FreeValueRT.exit5184, %bb.asl, %bb.asz, %JS_FreeValue.exit5186, %bb.aue, %bb.aut, %js_number.exit, %bb.avh, %bb.avi, %bb.avl, %bb.avs, %bb.avw, %bb.awa, %bb.awg, %bb.awm, %JS_FreeValue.exit5196, %JS_FreeValue.exit5198, %bb.axg, %bb.axk, %bb.axo, %bb.axu, %bb.axy, %bb.ayc, %bb.ayg, %bb.ayk, %bb.ayo, %bb.ays, %bb.ayw, %bb.aza, %bb.aze, %bb.azi, %bb.azm, %bb.bac, %bb.bav, %bb.bbc, %JS_FreeValueRT.exit5232, %bb.bcf, %JS_DeleteGlobalVar.exit.thread, %bb.bcs, %bb.bcy, %bb.bdf, %JS_FreeValueRT.exit5268, %bb.bem, %JS_FreeValueRT.exit5269, %JS_FreeValueRT.exit5270
-  %.31.be = phi ptr [ %i.jz, %bb.o ], [ %i.kc, %bb.p ], [ %i.kf, %js_dup.exit3733 ], [ %i.ku, %bb.s ], [ %i.kx, %bb.t ], [ %i.lb, %bb.u ], [ %i.lf, %js_dup.exit3745 ], [ %i.lv, %bb.z ], [ %i.mq, %bb.aa ], [ %.31, %JS_FreeValueRT.exit4520 ], [ %i.pe, %bb.an ], [ %i.pk, %bb.ao ], [ %i.pm, %bb.ap ], [ %i.qe, %js_dup.exit3755 ], [ %i.qg, %bb.ax ], [ %i.qi, %bb.ay ], [ %i.qk, %bb.bd ], [ %.13445, %bb.dc ], [ %i.ady, %bb.de ], [ %i.aei, %JS_FreeValueRT.exit4570 ], [ %i.afh, %JS_FreeValueRT.exit4571 ], [ %i.afw, %JS_FreeValueRT.exit4572 ], [ %i.agi, %js_dup.exit3791 ], [ %i.ahf, %js_dup.exit3797 ], [ %i.ain, %js_dup.exit3806 ], [ %i.aja, %js_dup.exit3809 ], [ %i.ajn, %js_dup.exit3812 ], [ %i.akb, %js_dup.exit3815 ], [ %i.akq, %js_dup.exit3818 ], [ %.31, %bb.ef ], [ %.31, %bb.eg ], [ %.31, %bb.eh ], [ %.31, %bb.ei ], [ %.31, %bb.ej ], [ %.31, %bb.ek ], [ %.31, %bb.el ], [ %.31, %bb.em ], [ %.31, %bb.en ], [ %i.ams, %bb.eq ], [ %i.aod, %._crit_edge1174 ], [ %i.apn, %bb.fa ], [ %i.aqy, %bb.ff ], [ %i.ark, %bb.fh ], [ %i.arp, %JS_FreeValueRT.exit4578 ], [ %i.atk, %bb.fu ], [ %.31, %bb.fx ], [ %i.avj, %bb.gh ], [ %.31, %bb.gl ], [ %i.avx, %JS_FreeValueRT.exit4621 ], [ %i.bhd, %bb.iw ], [ %i.bhi, %JS_FreeValueRT.exit4651 ], [ %i.bkt, %bb.jx ], [ %.31, %JS_FreeValueRT.exit4668 ], [ %i.bmy, %JS_FreeValueRT.exit4704 ], [ %i.caq, %bb.ms ], [ %i.cat, %JS_SetGlobalVar.exit.thread ], [ %.31, %find_own_property1.exit.thread ], [ %.31, %bb.oj ], [ %i.cix, %JS_FreeValueRT.exit4786 ], [ %i.ckx, %js_dup.exit3884 ], [ %i.clc, %JS_FreeValue.exit4788 ], [ %.31, %JS_FreeValue.exit4790 ], [ %i.cmv, %js_dup.exit3894 ], [ %i.cna, %JS_FreeValue.exit4792 ], [ %.31, %JS_FreeValue.exit4794 ], [ %i.coh, %js_dup.exit3906 ], [ %i.cpa, %JS_FreeValue.exit4796 ], [ %.31, %JS_FreeValue.exit4798 ], [ %i.cqr, %js_dup.exit3921 ], [ %i.crb, %js_dup.exit3924 ], [ %i.crl, %js_dup.exit3927 ], [ %i.crv, %js_dup.exit3930 ], [ %i.csf, %js_dup.exit3933 ], [ %i.csp, %JS_FreeValue.exit4800 ], [ %i.cta, %JS_FreeValue.exit4802 ], [ %i.ctl, %JS_FreeValue.exit4804 ], [ %i.ctw, %JS_FreeValue.exit4806 ], [ %.31, %JS_FreeValue.exit4808 ], [ %.31, %JS_FreeValue.exit4810 ], [ %.31, %JS_FreeValue.exit4812 ], [ %.31, %JS_FreeValue.exit4814 ], [ %i.cxf, %js_dup.exit3972 ], [ %i.cxp, %js_dup.exit3975 ], [ %i.cxz, %js_dup.exit3978 ], [ %i.cyj, %js_dup.exit3981 ], [ %i.cyt, %JS_FreeValue.exit4816 ], [ %i.cze, %JS_FreeValue.exit4818 ], [ %i.czp, %JS_FreeValue.exit4820 ], [ %i.daa, %JS_FreeValue.exit4822 ], [ %.31, %JS_FreeValue.exit4824 ], [ %.31, %JS_FreeValue.exit4826 ], [ %.31, %JS_FreeValue.exit4828 ], [ %.31, %JS_FreeValue.exit4830 ], [ %i.ddj, %js_dup.exit4020 ], [ %i.ddx, %js_dup.exit4023 ], [ %i.del, %js_dup.exit4026 ], [ %i.dez, %js_dup.exit4029 ], [ %i.dfq, %JS_FreeValue.exit4832 ], [ %i.dge, %JS_FreeValue.exit4834 ], [ %i.dgs, %JS_FreeValue.exit4836 ], [ %i.dhg, %JS_FreeValue.exit4838 ], [ %.31, %JS_FreeValue.exit4840 ], [ %.31, %JS_FreeValue.exit4842 ], [ %.31, %JS_FreeValue.exit4844 ], [ %.31, %JS_FreeValue.exit4846 ], [ %i.dln, %js_dup.exit4068 ], [ %i.dlv, %JS_FreeValue.exit4848 ], [ %.31, %JS_FreeValue.exit4850 ], [ %i.dny, %js_dup.exit4081 ], [ %i.dop, %JS_FreeValue.exit4852 ], [ %i.dpp, %JS_FreeValue.exit4854 ], [ %.31, %JS_FreeValue.exit4856 ], [ %i.dqy, %js_dup.exit4097 ], [ %i.drn, %JS_FreeValue.exit4858 ], [ %i.dsg, %JS_FreeValue.exit4860 ], [ %.31, %close_lexical_var.exit ], [ %i.dup, %bb.vt ], [ %i.dxm, %bb.wk ], [ %.31, %js_poll_interrupts.exit4116.thread ], [ %.31, %js_poll_interrupts.exit4118.thread ], [ %.31, %js_poll_interrupts.exit4120.thread ], [ %i.dyk, %js_poll_interrupts.exit4122.thread ], [ %i.dyx, %js_poll_interrupts.exit4124.thread ], [ %i.dzk, %js_poll_interrupts.exit4126.thread ], [ %i.dzx, %js_poll_interrupts.exit4128.thread ], [ %i.eaq, %bb.xm ], [ %i.eay, %bb.xn ], [ %i.ebc, %bb.xr ], [ %.31, %.loopexit2928 ], [ %i.eny, %js_for_in_next.exit.thread ], [ %i.eot, %bb.aap ], [ %i.eql, %bb.aaz ], [ %i.erg, %bb.abe ], [ %i.esp, %js_iterator_get_value_done.exit ], [ %.31, %bb.abq ], [ %i.etj, %JS_FreeValueRT.exit4935 ], [ %.23446.lcssa, %bb.acf ], [ %i.evh, %bb.acg ], [ %.31, %bb.aci ], [ %.31, %JS_FreeValueRT.exit4940 ], [ %i.exj, %bb.acx ], [ %i.exr, %bb.acz ], [ %i.ext, %bb.adh ], [ %i.eyv, %bb.adm ], [ %i.fbk, %js_op_using_check.exit ], [ %.31, %JS_FreeValueRT.exit4953 ], [ %i.fei, %bb.ael ], [ %.31, %bb.aep ], [ %.31, %JS_FreeValueRT.exit4957 ], [ %i.fiw, %.loopexit590 ], [ %i.fiz, %JS_FreeValueRT.exit4960 ], [ %i.fmg, %bb.afz ], [ %i.fmj, %bb.ago ], [ %i.fpr, %bb.ahh ], [ %i.fti, %bb.ahz ], [ %i.fwj, %bb.aid ], [ %.31, %JS_DefineObjectName.exit ], [ %.31, %bb.aiq ], [ %i.gab, %JS_FreeValueRT.exit5050 ], [ %.31, %js_method_set_home_object.exit ], [ %i.ghz, %bb.akm ], [ %.31, %bb.amp ], [ %i.gtu, %JS_FreeValueRT.exit5135 ], [ %i.gtu, %JS_FreeValueRT.exit5136 ], [ %i.gvm, %bb.and ], [ %.31, %js_dup.exit4260 ], [ %.31, %bb.ank ], [ %.31, %bb.anl ], [ %i.gzb, %bb.anr ], [ %i.gzj, %JS_FreeValueRT.exit5140 ], [ %i.hdj, %JS_FreeValueRT.exit5143 ], [ %i.hdj, %JS_FreeValueRT.exit5144 ], [ %i.hgh, %bb.ape ], [ %i.hha, %bb.apn ], [ %i.hjg, %bb.aqf ], [ %i.hnf, %bb.aqx ], [ %i.hqr, %JS_FreeValueRT.exit5184 ], [ %.31, %bb.asl ], [ %i.hxj, %bb.asz ], [ %i.hyp, %JS_FreeValue.exit5186 ], [ %i.iaz, %bb.aue ], [ %i.iby, %bb.aut ], [ %i.ida, %js_number.exit ], [ %i.iel, %bb.avh ], [ %i.iev, %bb.avi ], [ %.31, %bb.avl ], [ %.31, %bb.avs ], [ %.31, %bb.avw ], [ %.31, %bb.awa ], [ %i.igp, %bb.awg ], [ %i.ihk, %bb.awm ], [ %.31, %JS_FreeValue.exit5196 ], [ %.31, %JS_FreeValue.exit5198 ], [ %.31, %bb.axg ], [ %i.ijw, %bb.axk ], [ %i.ikf, %bb.axo ], [ %i.iks, %bb.axu ], [ %i.ilb, %bb.axy ], [ %i.ilj, %bb.ayc ], [ %i.ilr, %bb.ayg ], [ %i.ilz, %bb.ayk ], [ %i.imh, %bb.ayo ], [ %i.imp, %bb.ays ], [ %i.imx, %bb.ayw ], [ %i.inf, %bb.aza ], [ %i.inn, %bb.aze ], [ %i.inv, %bb.azi ], [ %i.ioc, %bb.azm ], [ %i.iok, %bb.bac ], [ %i.irj, %bb.bav ], [ %i.ive, %bb.bbc ], [ %.31, %JS_FreeValueRT.exit5232 ], [ %i.ixf, %bb.bcf ], [ %i.jcl, %JS_DeleteGlobalVar.exit.thread ], [ %.31, %bb.bcs ], [ %.31, %bb.bcy ], [ %.31, %bb.bdf ], [ %.24, %JS_FreeValueRT.exit5268 ], [ %.31, %bb.bem ], [ %.31, %JS_FreeValueRT.exit5269 ], [ %.31, %JS_FreeValueRT.exit5270 ]
+  %.31.be = phi ptr [ %i.jz, %bb.o ], [ %i.kc, %bb.p ], [ %i.kf, %js_dup.exit3733 ], [ %i.ku, %bb.s ], [ %i.kx, %bb.t ], [ %i.lb, %bb.u ], [ %i.lf, %js_dup.exit3745 ], [ %i.lv, %bb.z ], [ %i.mq, %bb.aa ], [ %.31, %JS_FreeValueRT.exit4520 ], [ %i.pe, %bb.an ], [ %i.pk, %bb.ao ], [ %i.pm, %bb.ap ], [ %i.qe, %js_dup.exit3755 ], [ %i.qg, %bb.ax ], [ %i.qi, %bb.ay ], [ %i.qk, %bb.bd ], [ %.13445, %bb.dc ], [ %i.ady, %bb.de ], [ %i.aei, %JS_FreeValueRT.exit4570 ], [ %i.afh, %JS_FreeValueRT.exit4571 ], [ %i.afw, %JS_FreeValueRT.exit4572 ], [ %i.agi, %js_dup.exit3791 ], [ %i.ahf, %js_dup.exit3797 ], [ %i.ain, %js_dup.exit3806 ], [ %i.aja, %js_dup.exit3809 ], [ %i.ajn, %js_dup.exit3812 ], [ %i.akb, %js_dup.exit3815 ], [ %i.akq, %js_dup.exit3818 ], [ %.31, %bb.ef ], [ %.31, %bb.eg ], [ %.31, %bb.eh ], [ %.31, %bb.ei ], [ %.31, %bb.ej ], [ %.31, %bb.ek ], [ %.31, %bb.el ], [ %.31, %bb.em ], [ %.31, %bb.en ], [ %i.ams, %bb.eq ], [ %i.aod, %._crit_edge1174 ], [ %i.apn, %bb.fa ], [ %i.aqy, %bb.ff ], [ %i.ark, %bb.fh ], [ %i.arp, %JS_FreeValueRT.exit4578 ], [ %i.atk, %bb.fu ], [ %.31, %bb.fx ], [ %i.avj, %bb.gh ], [ %.31, %bb.gl ], [ %i.avx, %JS_FreeValueRT.exit4621 ], [ %i.bhd, %bb.iw ], [ %i.bhi, %JS_FreeValueRT.exit4651 ], [ %i.bkt, %bb.jx ], [ %.31, %JS_FreeValueRT.exit4668 ], [ %i.bmy, %JS_FreeValueRT.exit4704 ], [ %i.caq, %bb.ms ], [ %i.cat, %JS_SetGlobalVar.exit.thread ], [ %.31, %find_own_property1.exit.thread ], [ %.31, %bb.oj ], [ %i.cix, %JS_FreeValueRT.exit4786 ], [ %i.ckx, %js_dup.exit3884 ], [ %i.clc, %JS_FreeValue.exit4788 ], [ %.31, %JS_FreeValue.exit4790 ], [ %i.cmv, %js_dup.exit3894 ], [ %i.cna, %JS_FreeValue.exit4792 ], [ %.31, %JS_FreeValue.exit4794 ], [ %i.coh, %js_dup.exit3906 ], [ %i.cpa, %JS_FreeValue.exit4796 ], [ %.31, %JS_FreeValue.exit4798 ], [ %i.cqr, %js_dup.exit3921 ], [ %i.crb, %js_dup.exit3924 ], [ %i.crl, %js_dup.exit3927 ], [ %i.crv, %js_dup.exit3930 ], [ %i.csf, %js_dup.exit3933 ], [ %i.csp, %JS_FreeValue.exit4800 ], [ %i.cta, %JS_FreeValue.exit4802 ], [ %i.ctl, %JS_FreeValue.exit4804 ], [ %i.ctw, %JS_FreeValue.exit4806 ], [ %.31, %JS_FreeValue.exit4808 ], [ %.31, %JS_FreeValue.exit4810 ], [ %.31, %JS_FreeValue.exit4812 ], [ %.31, %JS_FreeValue.exit4814 ], [ %i.cxf, %js_dup.exit3972 ], [ %i.cxp, %js_dup.exit3975 ], [ %i.cxz, %js_dup.exit3978 ], [ %i.cyj, %js_dup.exit3981 ], [ %i.cyt, %JS_FreeValue.exit4816 ], [ %i.cze, %JS_FreeValue.exit4818 ], [ %i.czp, %JS_FreeValue.exit4820 ], [ %i.daa, %JS_FreeValue.exit4822 ], [ %.31, %JS_FreeValue.exit4824 ], [ %.31, %JS_FreeValue.exit4826 ], [ %.31, %JS_FreeValue.exit4828 ], [ %.31, %JS_FreeValue.exit4830 ], [ %i.ddj, %js_dup.exit4020 ], [ %i.ddx, %js_dup.exit4023 ], [ %i.del, %js_dup.exit4026 ], [ %i.dez, %js_dup.exit4029 ], [ %i.dfq, %JS_FreeValue.exit4832 ], [ %i.dge, %JS_FreeValue.exit4834 ], [ %i.dgs, %JS_FreeValue.exit4836 ], [ %i.dhg, %JS_FreeValue.exit4838 ], [ %.31, %JS_FreeValue.exit4840 ], [ %.31, %JS_FreeValue.exit4842 ], [ %.31, %JS_FreeValue.exit4844 ], [ %.31, %JS_FreeValue.exit4846 ], [ %i.dln, %js_dup.exit4068 ], [ %i.dlv, %JS_FreeValue.exit4848 ], [ %.31, %JS_FreeValue.exit4850 ], [ %i.dny, %js_dup.exit4081 ], [ %i.dop, %JS_FreeValue.exit4852 ], [ %i.dpp, %JS_FreeValue.exit4854 ], [ %.31, %JS_FreeValue.exit4856 ], [ %i.dqy, %js_dup.exit4097 ], [ %i.drn, %JS_FreeValue.exit4858 ], [ %i.dsg, %JS_FreeValue.exit4860 ], [ %.31, %close_lexical_var.exit ], [ %i.dup, %bb.vt ], [ %i.dxm, %bb.wk ], [ %.31, %js_poll_interrupts.exit4116.thread ], [ %.31, %js_poll_interrupts.exit4118.thread ], [ %.31, %js_poll_interrupts.exit4120.thread ], [ %i.dyk, %js_poll_interrupts.exit4122.thread ], [ %i.dyx, %js_poll_interrupts.exit4124.thread ], [ %i.dzk, %js_poll_interrupts.exit4126.thread ], [ %i.dzx, %js_poll_interrupts.exit4128.thread ], [ %i.eaq, %bb.xm ], [ %i.eay, %bb.xn ], [ %i.ebc, %bb.xr ], [ %.31, %.loopexit2928 ], [ %i.eny, %js_for_in_next.exit.thread ], [ %.sroa.4826.0..sroa_idx, %bb.aap ], [ %i.eql, %bb.aaz ], [ %.sroa.4823.0..sroa_idx, %bb.abe ], [ %i.esp, %js_iterator_get_value_done.exit ], [ %.31, %bb.abq ], [ %i.etj, %JS_FreeValueRT.exit4935 ], [ %.23446.lcssa, %bb.acf ], [ %i.evh, %bb.acg ], [ %.31, %bb.aci ], [ %.31, %JS_FreeValueRT.exit4940 ], [ %i.exj, %bb.acx ], [ %i.exr, %bb.acz ], [ %i.ext, %bb.adh ], [ %i.eyv, %bb.adm ], [ %i.fbk, %js_op_using_check.exit ], [ %.31, %JS_FreeValueRT.exit4953 ], [ %i.fei, %bb.ael ], [ %.31, %bb.aep ], [ %.31, %JS_FreeValueRT.exit4957 ], [ %i.fiw, %.loopexit590 ], [ %i.fiz, %JS_FreeValueRT.exit4960 ], [ %i.fmg, %bb.afz ], [ %i.fmj, %bb.ago ], [ %i.fpr, %bb.ahh ], [ %i.fti, %bb.ahz ], [ %i.fwj, %bb.aid ], [ %.31, %JS_DefineObjectName.exit ], [ %.31, %bb.aiq ], [ %i.gab, %JS_FreeValueRT.exit5050 ], [ %.31, %js_method_set_home_object.exit ], [ %i.ghz, %bb.akm ], [ %.31, %bb.amp ], [ %i.gtu, %JS_FreeValueRT.exit5135 ], [ %i.gtu, %JS_FreeValueRT.exit5136 ], [ %i.gvm, %bb.and ], [ %.31, %js_dup.exit4260 ], [ %.31, %bb.ank ], [ %.31, %bb.anl ], [ %i.gzb, %bb.anr ], [ %i.gzj, %JS_FreeValueRT.exit5140 ], [ %i.hdj, %JS_FreeValueRT.exit5143 ], [ %i.hdj, %JS_FreeValueRT.exit5144 ], [ %i.hgh, %bb.ape ], [ %i.hha, %bb.apn ], [ %i.hjg, %bb.aqf ], [ %i.hnf, %bb.aqx ], [ %i.hqr, %JS_FreeValueRT.exit5184 ], [ %.31, %bb.asl ], [ %i.hxj, %bb.asz ], [ %i.hyp, %JS_FreeValue.exit5186 ], [ %i.iaz, %bb.aue ], [ %i.iby, %bb.aut ], [ %i.ida, %js_number.exit ], [ %i.iel, %bb.avh ], [ %i.iev, %bb.avi ], [ %.31, %bb.avl ], [ %.31, %bb.avs ], [ %.31, %bb.avw ], [ %.31, %bb.awa ], [ %i.igp, %bb.awg ], [ %i.ihk, %bb.awm ], [ %.31, %JS_FreeValue.exit5196 ], [ %.31, %JS_FreeValue.exit5198 ], [ %.31, %bb.axg ], [ %i.ijw, %bb.axk ], [ %i.ikf, %bb.axo ], [ %i.iks, %bb.axu ], [ %i.ilb, %bb.axy ], [ %i.ilj, %bb.ayc ], [ %i.ilr, %bb.ayg ], [ %i.ilz, %bb.ayk ], [ %i.imh, %bb.ayo ], [ %i.imp, %bb.ays ], [ %i.imx, %bb.ayw ], [ %i.inf, %bb.aza ], [ %i.inn, %bb.aze ], [ %i.inv, %bb.azi ], [ %i.ioc, %bb.azm ], [ %i.iok, %bb.bac ], [ %i.irj, %bb.bav ], [ %i.ive, %bb.bbc ], [ %.31, %JS_FreeValueRT.exit5232 ], [ %i.ixf, %bb.bcf ], [ %i.jcl, %JS_DeleteGlobalVar.exit.thread ], [ %.31, %bb.bcs ], [ %.31, %bb.bcy ], [ %.31, %bb.bdf ], [ %.24, %JS_FreeValueRT.exit5268 ], [ %.31, %bb.bem ], [ %.31, %JS_FreeValueRT.exit5269 ], [ %.31, %JS_FreeValueRT.exit5270 ]
   %.03424.in.in.be = phi ptr [ %i.ka, %bb.o ], [ %i.kd, %bb.p ], [ %i.ks, %js_dup.exit3733 ], [ %.10, %bb.s ], [ %i.kz, %bb.t ], [ %i.ld, %bb.u ], [ %i.lh, %js_dup.exit3745 ], [ %i.lx, %bb.z ], [ %.10, %bb.aa ], [ %.10, %JS_FreeValueRT.exit4520 ], [ %i.pi, %bb.an ], [ %.10, %bb.ao ], [ %.10, %bb.ap ], [ %.10, %js_dup.exit3755 ], [ %.10, %bb.ax ], [ %.10, %bb.ay ], [ %.10, %bb.bd ], [ %i.sc, %bb.dc ], [ %i.adw, %bb.de ], [ %.10, %JS_FreeValueRT.exit4570 ], [ %.10, %JS_FreeValueRT.exit4571 ], [ %.10, %JS_FreeValueRT.exit4572 ], [ %.10, %js_dup.exit3791 ], [ %.10, %js_dup.exit3797 ], [ %.10, %js_dup.exit3806 ], [ %.10, %js_dup.exit3809 ], [ %.10, %js_dup.exit3812 ], [ %.10, %js_dup.exit3815 ], [ %.10, %js_dup.exit3818 ], [ %.10, %bb.ef ], [ %.10, %bb.eg ], [ %.10, %bb.eh ], [ %.10, %bb.ei ], [ %.10, %bb.ej ], [ %.10, %bb.ek ], [ %.10, %bb.el ], [ %.10, %bb.em ], [ %.10, %bb.en ], [ %i.amr, %bb.eq ], [ %.13420, %._crit_edge1174 ], [ %i.aog, %bb.fa ], [ %i.apq, %bb.ff ], [ %i.arb, %bb.fh ], [ %i.arn, %JS_FreeValueRT.exit4578 ], [ %.10, %bb.fu ], [ %.10, %bb.fx ], [ %.10, %bb.gh ], [ %.10, %bb.gl ], [ %.10, %JS_FreeValueRT.exit4621 ], [ %i.beo, %bb.iw ], [ %i.bhh, %JS_FreeValueRT.exit4651 ], [ %.10, %bb.jx ], [ %.10, %JS_FreeValueRT.exit4668 ], [ %.10, %JS_FreeValueRT.exit4704 ], [ %i.bxs, %bb.ms ], [ %i.cas, %JS_SetGlobalVar.exit.thread ], [ %i.cfl, %find_own_property1.exit.thread ], [ %i.chr, %bb.oj ], [ %i.ciw, %JS_FreeValueRT.exit4786 ], [ %i.ckl, %js_dup.exit3884 ], [ %i.ckz, %JS_FreeValue.exit4788 ], [ %i.cln, %JS_FreeValue.exit4790 ], [ %i.cmj, %js_dup.exit3894 ], [ %i.cmx, %JS_FreeValue.exit4792 ], [ %i.cnl, %JS_FreeValue.exit4794 ], [ %i.coi, %js_dup.exit3906 ], [ %i.cow, %JS_FreeValue.exit4796 ], [ %i.cpl, %JS_FreeValue.exit4798 ], [ %.10, %js_dup.exit3921 ], [ %.10, %js_dup.exit3924 ], [ %.10, %js_dup.exit3927 ], [ %.10, %js_dup.exit3930 ], [ %.10, %js_dup.exit3933 ], [ %.10, %JS_FreeValue.exit4800 ], [ %.10, %JS_FreeValue.exit4802 ], [ %.10, %JS_FreeValue.exit4804 ], [ %.10, %JS_FreeValue.exit4806 ], [ %.10, %JS_FreeValue.exit4808 ], [ %.10, %JS_FreeValue.exit4810 ], [ %.10, %JS_FreeValue.exit4812 ], [ %.10, %JS_FreeValue.exit4814 ], [ %.10, %js_dup.exit3972 ], [ %.10, %js_dup.exit3975 ], [ %.10, %js_dup.exit3978 ], [ %.10, %js_dup.exit3981 ], [ %.10, %JS_FreeValue.exit4816 ], [ %.10, %JS_FreeValue.exit4818 ], [ %.10, %JS_FreeValue.exit4820 ], [ %.10, %JS_FreeValue.exit4822 ], [ %.10, %JS_FreeValue.exit4824 ], [ %.10, %JS_FreeValue.exit4826 ], [ %.10, %JS_FreeValue.exit4828 ], [ %.10, %JS_FreeValue.exit4830 ], [ %.10, %js_dup.exit4020 ], [ %.10, %js_dup.exit4023 ], [ %.10, %js_dup.exit4026 ], [ %.10, %js_dup.exit4029 ], [ %.10, %JS_FreeValue.exit4832 ], [ %.10, %JS_FreeValue.exit4834 ], [ %.10, %JS_FreeValue.exit4836 ], [ %.10, %JS_FreeValue.exit4838 ], [ %.10, %JS_FreeValue.exit4840 ], [ %.10, %JS_FreeValue.exit4842 ], [ %.10, %JS_FreeValue.exit4844 ], [ %.10, %JS_FreeValue.exit4846 ], [ %i.dlb, %js_dup.exit4068 ], [ %i.dlp, %JS_FreeValue.exit4848 ], [ %i.dmg, %JS_FreeValue.exit4850 ], [ %i.dnf, %js_dup.exit4081 ], [ %i.doa, %JS_FreeValue.exit4852 ], [ %i.dpa, %JS_FreeValue.exit4854 ], [ %i.dps, %JS_FreeValue.exit4856 ], [ %i.dqf, %js_dup.exit4097 ], [ %i.drb, %JS_FreeValue.exit4858 ], [ %i.dry, %JS_FreeValue.exit4860 ], [ %i.dsk, %close_lexical_var.exit ], [ %i.dtc, %bb.vt ], [ %i.duu, %bb.wk ], [ %i.dxp, %js_poll_interrupts.exit4116.thread ], [ %i.dxw, %js_poll_interrupts.exit4118.thread ], [ %i.dye, %js_poll_interrupts.exit4120.thread ], [ %.23421, %js_poll_interrupts.exit4122.thread ], [ %.33422, %js_poll_interrupts.exit4124.thread ], [ %.43423, %js_poll_interrupts.exit4126.thread ], [ %.5, %js_poll_interrupts.exit4128.thread ], [ %i.ear, %bb.xm ], [ %i.eba, %bb.xn ], [ %i.ebi, %bb.xr ], [ %.10, %.loopexit2928 ], [ %.10, %js_for_in_next.exit.thread ], [ %.10, %bb.aap ], [ %i.eoy, %bb.aaz ], [ %.10, %bb.abe ], [ %.10, %js_iterator_get_value_done.exit ], [ %.10, %bb.abq ], [ %.10, %JS_FreeValueRT.exit4935 ], [ %.10, %bb.acf ], [ %.10, %bb.acg ], [ %i.evj, %bb.aci ], [ %i.evj, %JS_FreeValueRT.exit4940 ], [ %i.exf, %bb.acx ], [ %i.exf, %bb.acz ], [ %.10, %bb.adh ], [ %.10, %bb.adm ], [ %i.ezn, %js_op_using_check.exit ], [ %.10, %JS_FreeValueRT.exit4953 ], [ %i.fcm, %bb.ael ], [ %.10, %bb.aep ], [ %i.fer, %JS_FreeValueRT.exit4957 ], [ %i.fgz, %.loopexit590 ], [ %i.fiy, %JS_FreeValueRT.exit4960 ], [ %i.flk, %bb.afz ], [ %.10, %bb.ago ], [ %.10, %bb.ahh ], [ %.10, %bb.ahz ], [ %i.fwh, %bb.aid ], [ %i.fxb, %JS_DefineObjectName.exit ], [ %.10, %bb.aiq ], [ %.10, %JS_FreeValueRT.exit5050 ], [ %.10, %js_method_set_home_object.exit ], [ %i.gci, %bb.akm ], [ %i.gid, %bb.amp ], [ %.10, %JS_FreeValueRT.exit5135 ], [ %.10, %JS_FreeValueRT.exit5136 ], [ %.10, %bb.and ], [ %.10, %js_dup.exit4260 ], [ %.10, %bb.ank ], [ %.10, %bb.anl ], [ %.10, %bb.anr ], [ %.10, %JS_FreeValueRT.exit5140 ], [ %.10, %JS_FreeValueRT.exit5143 ], [ %.10, %JS_FreeValueRT.exit5144 ], [ %.10, %bb.ape ], [ %.10, %bb.apn ], [ %.10, %bb.aqf ], [ %.10, %bb.aqx ], [ %.10, %JS_FreeValueRT.exit5184 ], [ %i.hwk, %bb.asl ], [ %.10, %bb.asz ], [ %i.hyk, %JS_FreeValue.exit5186 ], [ %.10, %bb.aue ], [ %.10, %bb.aut ], [ %.10, %js_number.exit ], [ %.10, %bb.avh ], [ %.10, %bb.avi ], [ %.10, %bb.avl ], [ %.10, %bb.avs ], [ %.10, %bb.avw ], [ %.10, %bb.awa ], [ %.10, %bb.awg ], [ %.10, %bb.awm ], [ %i.ihn, %JS_FreeValue.exit5196 ], [ %i.iip, %JS_FreeValue.exit5198 ], [ %.10, %bb.axg ], [ %.10, %bb.axk ], [ %.10, %bb.axo ], [ %.10, %bb.axu ], [ %.10, %bb.axy ], [ %.10, %bb.ayc ], [ %.10, %bb.ayg ], [ %.10, %bb.ayk ], [ %.10, %bb.ayo ], [ %.10, %bb.ays ], [ %.10, %bb.ayw ], [ %.10, %bb.aza ], [ %.10, %bb.aze ], [ %.10, %bb.azi ], [ %.10, %bb.azm ], [ %.10, %bb.bac ], [ %.10, %bb.bav ], [ %.10, %bb.bbc ], [ %.10, %JS_FreeValueRT.exit5232 ], [ %.10, %bb.bcf ], [ %i.jav, %JS_DeleteGlobalVar.exit.thread ], [ %.10, %bb.bcs ], [ %.10, %bb.bcy ], [ %.10, %bb.bdf ], [ %.7, %JS_FreeValueRT.exit5268 ], [ %.10, %bb.bem ], [ %.10, %JS_FreeValueRT.exit5269 ], [ %.10, %JS_FreeValueRT.exit5270 ]
   %.10.be = phi ptr [ %i.kb, %bb.o ], [ %i.ke, %bb.p ], [ %i.kt, %js_dup.exit3733 ], [ %i.kw, %bb.s ], [ %i.la, %bb.t ], [ %i.le, %bb.u ], [ %i.lu, %js_dup.exit3745 ], [ %i.mp, %bb.z ], [ %i.mw, %bb.aa ], [ %i.pd, %JS_FreeValueRT.exit4520 ], [ %i.pj, %bb.an ], [ %i.pl, %bb.ao ], [ %i.pn, %bb.ap ], [ %i.qf, %js_dup.exit3755 ], [ %i.qh, %bb.ax ], [ %i.qj, %bb.ay ], [ %i.sb, %bb.bd ], [ %i.adu, %bb.dc ], [ %i.aeh, %bb.de ], [ %i.aeu, %JS_FreeValueRT.exit4570 ], [ %i.afi, %JS_FreeValueRT.exit4571 ], [ %i.afx, %JS_FreeValueRT.exit4572 ], [ %i.agj, %js_dup.exit3791 ], [ %i.ahg, %js_dup.exit3797 ], [ %i.aio, %js_dup.exit3806 ], [ %i.ajb, %js_dup.exit3809 ], [ %i.ajo, %js_dup.exit3812 ], [ %i.akc, %js_dup.exit3815 ], [ %i.akr, %js_dup.exit3818 ], [ %i.aku, %bb.ef ], [ %i.aky, %bb.eg ], [ %i.ald, %bb.eh ], [ %i.alj, %bb.ei ], [ %i.aln, %bb.ej ], [ %i.alr, %bb.ek ], [ %i.alw, %bb.el ], [ %i.alz, %bb.em ], [ %i.ame, %bb.en ], [ %i.amy, %bb.eq ], [ %i.aoe, %._crit_edge1174 ], [ %i.apo, %bb.fa ], [ %i.aqz, %bb.ff ], [ %i.arl, %bb.fh ], [ %i.atf, %JS_FreeValueRT.exit4578 ], [ %i.atl, %bb.fu ], [ %i.atn, %bb.fx ], [ %i.avk, %bb.gh ], [ %i.avw, %bb.gl ], [ %i.bdo, %JS_FreeValueRT.exit4621 ], [ %i.bhe, %bb.iw ], [ %i.bkr, %JS_FreeValueRT.exit4651 ], [ %i.blc, %bb.jx ], [ %i.bmw, %JS_FreeValueRT.exit4668 ], [ %i.bxr, %JS_FreeValueRT.exit4704 ], [ %i.car, %bb.ms ], [ %i.cfi, %JS_SetGlobalVar.exit.thread ], [ %i.chn, %find_own_property1.exit.thread ], [ %i.cis, %bb.oj ], [ %i.ckk, %JS_FreeValueRT.exit4786 ], [ %i.cky, %js_dup.exit3884 ], [ %i.clm, %JS_FreeValue.exit4788 ], [ %i.cmi, %JS_FreeValue.exit4790 ], [ %i.cmw, %js_dup.exit3894 ], [ %i.cnk, %JS_FreeValue.exit4792 ], [ %i.cog, %JS_FreeValue.exit4794 ], [ %i.cov, %js_dup.exit3906 ], [ %i.cpk, %JS_FreeValue.exit4796 ], [ %i.cqh, %JS_FreeValue.exit4798 ], [ %i.cra, %js_dup.exit3921 ], [ %i.crk, %js_dup.exit3924 ], [ %i.cru, %js_dup.exit3927 ], [ %i.cse, %js_dup.exit3930 ], [ %i.cso, %js_dup.exit3933 ], [ %i.csz, %JS_FreeValue.exit4800 ], [ %i.ctk, %JS_FreeValue.exit4802 ], [ %i.ctv, %JS_FreeValue.exit4804 ], [ %i.cug, %JS_FreeValue.exit4806 ], [ %i.cuz, %JS_FreeValue.exit4808 ], [ %i.cvs, %JS_FreeValue.exit4810 ], [ %i.cwl, %JS_FreeValue.exit4812 ], [ %i.cxe, %JS_FreeValue.exit4814 ], [ %i.cxo, %js_dup.exit3972 ], [ %i.cxy, %js_dup.exit3975 ], [ %i.cyi, %js_dup.exit3978 ], [ %i.cys, %js_dup.exit3981 ], [ %i.czd, %JS_FreeValue.exit4816 ], [ %i.czo, %JS_FreeValue.exit4818 ], [ %i.czz, %JS_FreeValue.exit4820 ], [ %i.dak, %JS_FreeValue.exit4822 ], [ %i.dbd, %JS_FreeValue.exit4824 ], [ %i.dbw, %JS_FreeValue.exit4826 ], [ %i.dcp, %JS_FreeValue.exit4828 ], [ %i.ddi, %JS_FreeValue.exit4830 ], [ %i.ddw, %js_dup.exit4020 ], [ %i.dek, %js_dup.exit4023 ], [ %i.dey, %js_dup.exit4026 ], [ %i.dfm, %js_dup.exit4029 ], [ %i.dga, %JS_FreeValue.exit4832 ], [ %i.dgo, %JS_FreeValue.exit4834 ], [ %i.dhc, %JS_FreeValue.exit4836 ], [ %i.dhq, %JS_FreeValue.exit4838 ], [ %i.dim, %JS_FreeValue.exit4840 ], [ %i.dji, %JS_FreeValue.exit4842 ], [ %i.dke, %JS_FreeValue.exit4844 ], [ %i.dla, %JS_FreeValue.exit4846 ], [ %i.dlo, %js_dup.exit4068 ], [ %i.dmf, %JS_FreeValue.exit4848 ], [ %i.dne, %JS_FreeValue.exit4850 ], [ %i.dnz, %js_dup.exit4081 ], [ %i.doz, %JS_FreeValue.exit4852 ], [ %i.dpr, %JS_FreeValue.exit4854 ], [ %i.dqd, %JS_FreeValue.exit4856 ], [ %i.dqz, %js_dup.exit4097 ], [ %i.drx, %JS_FreeValue.exit4858 ], [ %i.dsi, %JS_FreeValue.exit4860 ], [ %i.dsz, %close_lexical_var.exit ], [ %i.dut, %bb.vt ], [ %i.dxn, %bb.wk ], [ %i.dxu, %js_poll_interrupts.exit4116.thread ], [ %i.dyb, %js_poll_interrupts.exit4118.thread ], [ %i.dyj, %js_poll_interrupts.exit4120.thread ], [ %i.dyw, %js_poll_interrupts.exit4122.thread ], [ %i.dzj, %js_poll_interrupts.exit4124.thread ], [ %i.dzw, %js_poll_interrupts.exit4126.thread ], [ %i.eaj, %js_poll_interrupts.exit4128.thread ], [ %i.eas, %bb.xm ], [ %i.ebb, %bb.xn ], [ %i.ebj, %bb.xr ], [ %i.elp, %.loopexit2928 ], [ %i.enz, %js_for_in_next.exit.thread ], [ %i.eou, %bb.aap ], [ %i.eqm, %bb.aaz ], [ %i.erh, %bb.abe ], [ %i.esq, %js_iterator_get_value_done.exit ], [ %i.esw, %bb.abq ], [ %i.eub, %JS_FreeValueRT.exit4935 ], [ %i.evg, %bb.acf ], [ %i.evi, %bb.acg ], [ %i.evo, %bb.aci ], [ %i.exe, %JS_FreeValueRT.exit4940 ], [ %i.exk, %bb.acx ], [ %i.exs, %bb.acz ], [ %i.eyu, %bb.adh ], [ %i.ezl, %bb.adm ], [ %i.fbl, %js_op_using_check.exit ], [ %i.fcl, %JS_FreeValueRT.exit4953 ], [ %i.fej, %bb.ael ], [ %i.feq, %bb.aep ], [ %i.fgy, %JS_FreeValueRT.exit4957 ], [ %i.fix, %.loopexit590 ], [ %i.flj, %JS_FreeValueRT.exit4960 ], [ %i.fmh, %bb.afz ], [ %i.fpq, %bb.ago ], [ %i.ftg, %bb.ahh ], [ %i.fwg, %bb.ahz ], [ %i.fxa, %bb.aid ], [ %i.fzp, %JS_DefineObjectName.exit ], [ %i.gaa, %bb.aiq ], [ %i.gap, %JS_FreeValueRT.exit5050 ], [ %i.gby, %js_method_set_home_object.exit ], [ %i.gia, %bb.akm ], [ %i.gtj, %bb.amp ], [ %i.guz, %JS_FreeValueRT.exit5135 ], [ %i.gvl, %JS_FreeValueRT.exit5136 ], [ %i.gwi, %bb.and ], [ %i.gxo, %js_dup.exit4260 ], [ %i.gxq, %bb.ank ], [ %i.gyd, %bb.anl ], [ %i.gzc, %bb.anr ], [ %i.hdb, %JS_FreeValueRT.exit5140 ], [ %i.her, %JS_FreeValueRT.exit5143 ], [ %i.hgg, %JS_FreeValueRT.exit5144 ], [ %i.hgz, %bb.ape ], [ %i.hit, %bb.apn ], [ %i.hmt, %bb.aqf ], [ %i.hqk, %bb.aqx ], [ %i.hwj, %JS_FreeValueRT.exit5184 ], [ %i.hxh, %bb.asl ], [ %i.hyi, %bb.asz ], [ %i.iax, %JS_FreeValue.exit5186 ], [ %i.ibw, %bb.aue ], [ %i.icy, %bb.aut ], [ %i.iej, %js_number.exit ], [ %i.iet, %bb.avh ], [ %i.iew, %bb.avi ], [ %i.iez, %bb.avl ], [ %i.ifh, %bb.avs ], [ %i.ifo, %bb.avw ], [ %i.ifv, %bb.awa ], [ %i.igq, %bb.awg ], [ %i.ihl, %bb.awm ], [ %i.iin, %JS_FreeValue.exit5196 ], [ %i.ijp, %JS_FreeValue.exit5198 ], [ %i.ijv, %bb.axg ], [ %i.ike, %bb.axk ], [ %i.ikq, %bb.axo ], [ %i.ila, %bb.axu ], [ %i.ili, %bb.axy ], [ %i.ilq, %bb.ayc ], [ %i.ily, %bb.ayg ], [ %i.img, %bb.ayk ], [ %i.imo, %bb.ayo ], [ %i.imw, %bb.ays ], [ %i.ine, %bb.ayw ], [ %i.inm, %bb.aza ], [ %i.inu, %bb.aze ], [ %i.iob, %bb.azi ], [ %i.ioi, %bb.azm ], [ %i.irh, %bb.bac ], [ %i.ivc, %bb.bav ], [ %i.ivy, %bb.bbc ], [ %i.ixd, %JS_FreeValueRT.exit5232 ], [ %i.jau, %bb.bcf ], [ %i.jcm, %JS_DeleteGlobalVar.exit.thread ], [ %i.jdi, %bb.bcs ], [ %i.jee, %bb.bcy ], [ %i.jfe, %bb.bdf ], [ %i.jje, %JS_FreeValueRT.exit5268 ], [ %i.jjf, %bb.bem ], [ %i.jlh, %JS_FreeValueRT.exit5269 ], [ %i.jlu, %JS_FreeValueRT.exit5270 ]
   br label %.backedge
@@ -1612,9 +1608,7 @@ find_hashed_shape_proto.exit.i:                   ; preds = %bb.bb
   br i1 %.not12.i4530, label %JS_NewObjectProtoClass.exit4531.thread, label %JS_NewObjectProtoClass.exit4531
 
 JS_NewObjectProtoClass.exit4531.thread:           ; preds = %.loopexit572
-  store i64 0, ptr %.31, align 8, !tbaa !218
-  %.sroa.41186.0..sroa_idx154 = getelementptr inbounds nuw i8, ptr %.31, i64 8
-  store i64 6, ptr %.sroa.41186.0..sroa_idx154, align 8, !tbaa !241
+  store <2 x i64> <i64 0, i64 6>, ptr %.31, align 8, !tbaa !218
   br label %JS_CheckDefineGlobalVar.exit
 
 JS_NewObjectProtoClass.exit4531:                  ; preds = %find_hashed_shape_proto.exit.i, %.loopexit572
@@ -1787,9 +1781,7 @@ bb.bn:                                            ; preds = %bb.bm
 
 js_build_arguments.exit.thread:                   ; preds = %bb.bl, %bb.bm, %bb.bn
   call void @llvm.lifetime.end.p0(ptr nonnull %36) #49
-  store i64 0, ptr %.31, align 8, !tbaa !218
-  %.sroa.41183.0..sroa_idx158 = getelementptr inbounds nuw i8, ptr %.31, i64 8
-  store i64 6, ptr %.sroa.41183.0..sroa_idx158, align 8, !tbaa !241
+  store <2 x i64> <i64 0, i64 6>, ptr %.31, align 8, !tbaa !218
   br label %JS_CheckDefineGlobalVar.exit
 
 js_build_arguments.exit:                          ; preds = %js_dup.exit4534
@@ -2119,9 +2111,7 @@ bb.cg:                                            ; preds = %bb.cf
 
 js_build_mapped_arguments.exit.thread:            ; preds = %.loopexit611, %bb.cf, %bb.cg
   call void @llvm.lifetime.end.p0(ptr nonnull %35) #49
-  store i64 0, ptr %.31, align 8, !tbaa !218
-  %.sroa.41181.0..sroa_idx170 = getelementptr inbounds nuw i8, ptr %.31, i64 8
-  store i64 6, ptr %.sroa.41181.0..sroa_idx170, align 8, !tbaa !241
+  store <2 x i64> <i64 0, i64 6>, ptr %.31, align 8, !tbaa !218
   br label %JS_CheckDefineGlobalVar.exit
 
 js_build_mapped_arguments.exit:                   ; preds = %js_dup.exit4550, %.preheader575
@@ -2241,9 +2231,7 @@ find_hashed_shape_proto.exit.i2826:               ; preds = %bb.cq
   br i1 %.not12.i2825, label %JS_NewObjectProtoClass.exit2827.thread, label %JS_NewObjectProtoClass.exit2827
 
 JS_NewObjectProtoClass.exit2827.thread:           ; preds = %.loopexit.i
-  store i64 0, ptr %.31, align 8, !tbaa !218
-  %.sroa.41166.0..sroa_idx2918 = getelementptr inbounds nuw i8, ptr %.31, i64 8
-  store i64 6, ptr %.sroa.41166.0..sroa_idx2918, align 8, !tbaa !241
+  store <2 x i64> <i64 0, i64 6>, ptr %.31, align 8, !tbaa !218
   br label %JS_CheckDefineGlobalVar.exit.loopexit608
 
 JS_NewObjectProtoClass.exit2827:                  ; preds = %find_hashed_shape_proto.exit.i2826, %.loopexit.i
@@ -2336,9 +2324,7 @@ js_find_loaded_module_by_name.exit.thread:        ; preds = %bb.cv, %bb.cw
 
 js_import_meta.exit.thread:                       ; preds = %.preheader.i2829, %bb.ct, %bb.cs, %JS_GetScriptOrModuleName.exit2833, %js_find_loaded_module_by_name.exit.thread
   %i.acm = call { i64, i64 } (ptr, ptr, ...) @JS_ThrowTypeError(ptr noundef %.0, ptr noundef nonnull @.str.166), !inline_history !1210 ; 0 uses
-  store i64 0, ptr %.31, align 8, !tbaa !218
-  %.sroa.41161.0..sroa_idx177 = getelementptr inbounds nuw i8, ptr %.31, i64 8
-  store i64 6, ptr %.sroa.41161.0..sroa_idx177, align 8, !tbaa !241
+  store <2 x i64> <i64 0, i64 6>, ptr %.31, align 8, !tbaa !218
   br label %JS_CheckDefineGlobalVar.exit
 
 js_import_meta.exit:                              ; preds = %.lr.ph.i4567
@@ -2407,9 +2393,7 @@ find_hashed_shape_proto.exit2840:                 ; preds = %bb.cz
   br i1 %.not12.i, label %JS_NewObjectProtoClass.exit.thread, label %JS_NewObjectProtoClass.exit
 
 JS_NewObjectProtoClass.exit.thread:               ; preds = %.loopexit2927
-  store i64 0, ptr %.31, align 8, !tbaa !218
-  %.sroa.41159.0..sroa_idx182 = getelementptr inbounds nuw i8, ptr %.31, i64 8
-  store i64 6, ptr %.sroa.41159.0..sroa_idx182, align 8, !tbaa !241
+  store <2 x i64> <i64 0, i64 6>, ptr %.31, align 8, !tbaa !218
   br label %JS_CheckDefineGlobalVar.exit
 
 JS_NewObjectProtoClass.exit:                      ; preds = %find_hashed_shape_proto.exit2840, %.loopexit2927
@@ -2812,10 +2796,9 @@ bb.us:                                            ; preds = %.backedge
   %i.dpt = zext i16 %.10.val3703 to i64
   %i.dpu = getelementptr inbounds nuw [16 x i8], ptr %.03439, i64 %i.dpt ; 3 uses
   %.sroa.0.0.copyload.i4090 = load i64, ptr %i.dpu, align 8, !tbaa !218 ; 2 uses
-  %.sroa.4.0..sroa_idx.i4091 = getelementptr inbounds nuw i8, ptr %i.dpu, i64 8 ; 2 uses
+  %.sroa.4.0..sroa_idx.i4091 = getelementptr inbounds nuw i8, ptr %i.dpu, i64 8
   %.sroa.4.0.copyload.i4092 = load i64, ptr %.sroa.4.0..sroa_idx.i4091, align 8, !tbaa !241 ; 2 uses
-  store i64 0, ptr %i.dpu, align 8, !tbaa !218
-  store i64 4, ptr %.sroa.4.0..sroa_idx.i4091, align 8, !tbaa !241
+  store <2 x i64> <i64 0, i64 4>, ptr %i.dpu, align 8, !tbaa !218
   %i.dpv = load ptr, ptr %i.fc, align 8, !tbaa !233
   %i.dpw = trunc i64 %.sroa.4.0.copyload.i4092 to i32
   %i.dpx = icmp ugt i32 %i.dpw, -10
@@ -3055,9 +3038,7 @@ find_hashed_shape_proto.exit.i4869:               ; preds = %bb.vm
   br i1 %.not12.i4877, label %JS_NewObjectProtoClass.exit4878.thread, label %JS_NewObjectProtoClass.exit4878
 
 JS_NewObjectProtoClass.exit4878.thread:           ; preds = %.loopexit599
-  store i64 0, ptr %.31, align 8, !tbaa !218
-  %.sroa.4867.0..sroa_idx309 = getelementptr inbounds nuw i8, ptr %.31, i64 8
-  store i64 6, ptr %.sroa.4867.0..sroa_idx309, align 8, !tbaa !241
+  store <2 x i64> <i64 0, i64 6>, ptr %.31, align 8, !tbaa !218
   br label %JS_CheckDefineGlobalVar.exit
 
 JS_NewObjectProtoClass.exit4878:                  ; preds = %find_hashed_shape_proto.exit.i4869, %.loopexit599
@@ -3460,7 +3441,7 @@ bb.xs:                                            ; preds = %.backedge
   store ptr %.10, ptr %i.fn, align 8, !tbaa !471
   %i.ebk = getelementptr inbounds i8, ptr %.31, i64 -16 ; 3 uses
   %i.ebl = load i64, ptr %i.ebk, align 8          ; 7 uses
-  %i.ebm = getelementptr inbounds i8, ptr %.31, i64 -8 ; 3 uses
+  %i.ebm = getelementptr inbounds i8, ptr %.31, i64 -8 ; 2 uses
   %i.ebn = load i64, ptr %i.ebm, align 8          ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #49
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #49
@@ -3863,8 +3844,7 @@ bb.zv:                                            ; preds = %bb.zu
 build_for_in_iterator.exit.thread:                ; preds = %bb.yk, %bb.yq, %bb.zv, %bb.yi, %bb.yj, %JS_NewObjectProtoClass.exit.i.thread, %bb.yp, %JS_FreeValueRT.exit5304, %bb.zu
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #49
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #49
-  store i64 0, ptr %i.ebk, align 8, !tbaa !218
-  store i64 6, ptr %i.ebm, align 8, !tbaa !241
+  store <2 x i64> <i64 0, i64 6>, ptr %i.ebk, align 8, !tbaa !218
   br label %JS_CheckDefineGlobalVar.exit.loopexit608
 
 .loopexit2928:                                    ; preds = %JS_FreeValue.exit5300, %bb.yr, %.thread343, %._crit_edge1114
@@ -4087,11 +4067,9 @@ bb.aap:                                           ; preds = %JS_FreeValue.exit49
   store i64 %i.eos, ptr %.31, align 8, !tbaa !218
   %.sroa.5.0..sroa_idx.i4145 = getelementptr inbounds nuw i8, ptr %.31, i64 8
   store i64 %i.eop, ptr %.sroa.5.0..sroa_idx.i4145, align 8, !tbaa !241
-  %56 = getelementptr inbounds nuw i8, ptr %.31, i64 16
-  %i.eot = getelementptr inbounds nuw i8, ptr %.31, i64 32
-  store i64 0, ptr %56, align 8, !tbaa !218
-  %.sroa.4826.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.31, i64 24
-  store i64 5, ptr %.sroa.4826.0..sroa_idx, align 8, !tbaa !241
+  %i.eot = getelementptr inbounds nuw i8, ptr %.31, i64 16
+  %.sroa.4826.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.31, i64 32
+  store <2 x i64> <i64 0, i64 5>, ptr %i.eot, align 8, !tbaa !218
   %i.eou = getelementptr inbounds nuw i8, ptr %.10, i64 1
   br label %.backedge.backedge
 
@@ -4253,11 +4231,9 @@ bb.abe:                                           ; preds = %JS_FreeValue.exit49
   store i64 %i.erf, ptr %.31, align 8, !tbaa !218
   %.sroa.5.0..sroa_idx.i4155 = getelementptr inbounds nuw i8, ptr %.31, i64 8
   store i64 %i.erc, ptr %.sroa.5.0..sroa_idx.i4155, align 8, !tbaa !241
-  %57 = getelementptr inbounds nuw i8, ptr %.31, i64 16
-  %i.erg = getelementptr inbounds nuw i8, ptr %.31, i64 32
-  store i64 0, ptr %57, align 8, !tbaa !218
-  %.sroa.4823.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.31, i64 24
-  store i64 5, ptr %.sroa.4823.0..sroa_idx, align 8, !tbaa !241
+  %i.erg = getelementptr inbounds nuw i8, ptr %.31, i64 16
+  %.sroa.4823.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.31, i64 32
+  store <2 x i64> <i64 0, i64 5>, ptr %i.erg, align 8, !tbaa !218
   %i.erh = getelementptr inbounds nuw i8, ptr %.10, i64 1
   br label %.backedge.backedge
 
@@ -4660,7 +4636,7 @@ bb.bgb:                                           ; preds = %js_poll_interrupts.
   ret { i64, i64 } %.fca.1.insert
 
 .backedge:                                        ; preds = %.backedge.backedge, %bb.n
-  %.31 = phi ptr [ %.03444, %bb.n ], [ %.31.be, %.backedge.backedge ] ; 1022 uses
+  %.31 = phi ptr [ %.03444, %bb.n ], [ %.31.be, %.backedge.backedge ] ; 1013 uses
   %.03424.in.in = phi ptr [ %.03419, %bb.n ], [ %.03424.in.in.be, %.backedge.backedge ]
   %.10 = phi ptr [ %i.fa, %bb.n ], [ %.10.be, %.backedge.backedge ] ; 682 uses
   %.03424.in = load i8, ptr %.03424.in.in, align 1, !tbaa !218 ; 11 uses
@@ -5063,7 +5039,7 @@ bb.a:
   %i.c = getelementptr inbounds i8, ptr %1, i64 -32 ; 13 uses
   %.sroa.0129.0.copyload = load double, ptr %i.c, align 8, !tbaa !218 ; 2 uses
   %i.d = bitcast double %.sroa.0129.0.copyload to i64 ; 9 uses
-  %.sroa.14.0..sroa_idx = getelementptr inbounds i8, ptr %1, i64 -24 ; 13 uses
+  %.sroa.14.0..sroa_idx = getelementptr inbounds i8, ptr %1, i64 -24 ; 12 uses
   %.sroa.14.0.copyload = load i64, ptr %.sroa.14.0..sroa_idx, align 8, !tbaa !241 ; 7 uses
   %i.e = getelementptr inbounds i8, ptr %1, i64 -16 ; 2 uses
   %.sroa.0109.0.copyload = load double, ptr %i.e, align 8, !tbaa !218 ; 2 uses
@@ -5272,8 +5248,7 @@ bb.ad:                                            ; preds = %bb.ac
   br i1 %i.bq, label %bb.ae, label %.critedge
 
 bb.ae:                                            ; preds = %bb.ad
-  store i64 -9223372036854775808, ptr %i.c, align 8, !tbaa !218
-  store i64 8, ptr %.sroa.14.0..sroa_idx, align 8, !tbaa !241
+  store <2 x i64> <i64 -9223372036854775808, i64 8>, ptr %i.c, align 8, !tbaa !218
   br label %.thread251
 
 bb.af:                                            ; preds = %bb.aa
@@ -5676,10 +5651,8 @@ js_disposable_stack_add.exit:                     ; preds = %.thread.i, %._crit_
   %i.be = phi ptr [ %.pre.i, %._crit_edge.i ], [ %i.ax, %.thread.i ]
   %i.bf = getelementptr inbounds nuw i8, ptr %i.h, i64 16 ; 2 uses
   %i.bg = sext i32 %i.bd to i64
-  %i.bh = getelementptr inbounds [40 x i8], ptr %i.be, i64 %i.bg ; 2 uses
-  store i64 0, ptr %i.bh, align 8, !tbaa !218
-  %.sroa.42.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 8
-  store i64 3, ptr %.sroa.42.0..sroa_idx.i, align 8, !tbaa !241
+  %i.bh = getelementptr inbounds [40 x i8], ptr %i.be, i64 %i.bg
+  store <2 x i64> <i64 0, i64 3>, ptr %i.bh, align 8, !tbaa !218
   %i.bi = load ptr, ptr %i.bf, align 8, !tbaa !772
   %i.bj = load i32, ptr %i.am, align 4, !tbaa !771
   %i.bk = sext i32 %i.bj to i64
@@ -6082,18 +6055,14 @@ js_disposable_stack_add.exit:                     ; preds = %._crit_edge.i, %.th
   %i.an = phi ptr [ %.pre.i, %._crit_edge.i ], [ %i.ag, %.thread.i ]
   %i.ao = getelementptr inbounds nuw i8, ptr %i.h, i64 16 ; 2 uses
   %i.ap = sext i32 %i.am to i64
-  %i.aq = getelementptr inbounds [40 x i8], ptr %i.an, i64 %i.ap ; 2 uses
-  store i64 0, ptr %i.aq, align 8, !tbaa !218
-  %.sroa.42.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aq, i64 8
-  store i64 3, ptr %.sroa.42.0..sroa_idx.i, align 8, !tbaa !241
+  %i.aq = getelementptr inbounds [40 x i8], ptr %i.an, i64 %i.ap
+  store <2 x i64> <i64 0, i64 3>, ptr %i.aq, align 8, !tbaa !218
   %i.ar = load ptr, ptr %i.ao, align 8, !tbaa !772
   %i.as = load i32, ptr %i.v, align 4, !tbaa !771
   %i.at = sext i32 %i.as to i64
-  %i.au = getelementptr inbounds [40 x i8], ptr %i.ar, i64 %i.at ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.au, i64 16
-  store i64 0, ptr %7, align 8, !tbaa !218
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.au, i64 24
-  store i64 3, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !241
+  %i.au = getelementptr inbounds [40 x i8], ptr %i.ar, i64 %i.at
+  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.au, i64 16
+  store <2 x i64> <i64 0, i64 3>, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !218
   %i.av = load ptr, ptr %i.ao, align 8, !tbaa !772
   %i.aw = load i32, ptr %i.v, align 4, !tbaa !771 ; 2 uses
   %i.ax = sext i32 %i.aw to i64
@@ -6496,10 +6465,8 @@ js_resize_array.exit.thread.i:                    ; preds = %js_resize_array.exi
   %i.dc = add nsw i32 %i.da, 1
   store i32 %i.dc, ptr %i.cv, align 8, !tbaa !877
   %i.dd = sext i32 %i.da to i64
-  %i.de = getelementptr inbounds [16 x i8], ptr %i.db, i64 %i.dd ; 2 uses
-  store i64 0, ptr %i.de, align 8, !tbaa !218
-  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.de, i64 8
-  store i64 2, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !241
+  %i.de = getelementptr inbounds [16 x i8], ptr %i.db, i64 %i.dd
+  store <2 x i64> <i64 0, i64 2>, ptr %i.de, align 8, !tbaa !218
   %i.df = load i32, ptr %i.cv, align 8, !tbaa !877
   %i.dg = add nsw i32 %i.df, -1
   br label %cpool_add.exit
@@ -6573,10 +6540,8 @@ js_resize_array.exit.thread.i:                    ; preds = %js_resize_array.exi
   %i.y = add nsw i32 %i.w, 1
   store i32 %i.y, ptr %i.r, align 8, !tbaa !877
   %i.z = sext i32 %i.w to i64
-  %i.aa = getelementptr inbounds [16 x i8], ptr %i.x, i64 %i.z ; 2 uses
-  store i64 0, ptr %i.aa, align 8, !tbaa !218
-  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
-  store i64 2, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !241
+  %i.aa = getelementptr inbounds [16 x i8], ptr %i.x, i64 %i.z
+  store <2 x i64> <i64 0, i64 2>, ptr %i.aa, align 8, !tbaa !218
   %i.ab = load i32, ptr %i.r, align 8, !tbaa !877
   %i.ac = add nsw i32 %i.ab, -1
   br label %cpool_add.exit

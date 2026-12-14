@@ -204,9 +204,8 @@ bb.o:                                             ; preds = %bb.i, %bb.k, %bb.l,
   %i.t = getelementptr inbounds nuw i8, ptr %8, i64 24 ; 5 uses
   store ptr %i.t, ptr %8, align 8, !tbaa !368
   %i.u = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 9 uses
-  store i64 0, ptr %i.u, align 8, !tbaa !369
-  %i.v = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 8 uses
-  store i64 16, ptr %i.v, align 8, !tbaa !370
+  %i.v = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 7 uses
+  store <2 x i64> <i64 0, i64 16>, ptr %i.u, align 8, !tbaa !37
   %i.w = load ptr, ptr %i.s, align 8, !tbaa !20
   %i.x = getelementptr i8, ptr %i.w, i64 8
   %.val.i.i = load i64, ptr %i.x, align 8, !tbaa !37

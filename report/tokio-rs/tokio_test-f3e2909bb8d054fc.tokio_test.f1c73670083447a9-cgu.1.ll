@@ -202,7 +202,7 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define hidden { ptr, ptr } @_RINvNtNtNtCslghKHtsL3a4_5tokio4sync4mpsc4chan7channelNtNtCskKYJnXoAH79_10tokio_test2io6ActionNtNtB4_9unbounded9SemaphoreEBT_(i64 noundef %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [512 x i8], align 128             ; 15 uses
+  %i.a = alloca [512 x i8], align 128             ; 13 uses
   %i.b = alloca [40 x i8], align 8                ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   call void @_RINvNtNtNtCslghKHtsL3a4_5tokio4sync4mpsc4list7channelNtNtCskKYJnXoAH79_10tokio_test2io6ActionEBT_(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.b)
@@ -211,23 +211,19 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 128 dereferenceable(16) %i.d, ptr noundef nonnull align 8 dereferenceable(16) %i.b, i64 16, i1 false)
   %.sroa.04.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 416
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 32 dereferenceable(24) %.sroa.04.sroa.9.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(24) %i.c, i64 24, i1 false)
-  store i64 1, ptr %i.a, align 128
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %1, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 128
   %.sroa.04.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 256
   store ptr null, ptr %.sroa.04.sroa.4.0..sroa_idx, align 128
   %.sroa.04.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 272
   store i64 0, ptr %.sroa.04.sroa.6.0..sroa_idx, align 16
   %.sroa.04.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 384
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 128 dereferenceable(32) %.sroa.04.sroa.8.0..sroa_idx, i8 0, i64 32, i1 false)
-  %.sroa.04.sroa.9.sroa.4.0..sroa.04.sroa.9.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 440
-  store i8 0, ptr %.sroa.04.sroa.9.sroa.4.0..sroa.04.sroa.9.0..sroa_idx.sroa_idx, align 8
-  %.sroa.7.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.a, i64 448
-  store i64 %0, ptr %.sroa.7.0..sroa_idx.a, align 64
-  %.sroa.8.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.a, i64 456
-  store i64 1, ptr %.sroa.8.0..sroa_idx.a, align 8
-  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 464
-  store i64 0, ptr %.sroa.9.0..sroa_idx, align 16
+  %.sroa.7.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.a, i64 440
+  store i8 0, ptr %.sroa.7.0..sroa_idx.a, align 8
+  %.sroa.8.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.a, i64 448
+  store i64 %0, ptr %.sroa.8.0..sroa_idx.a, align 64
+  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 456
+  store <2 x i64> <i64 1, i64 0>, ptr %.sroa.9.0..sroa_idx, align 8
   tail call void @_RNvCsjHpjAFo4bi0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #18, !noalias !65
   %i.e = tail call noundef align 128 dereferenceable_or_null(512) ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef 512, i64 noundef 128) #18, !noalias !65 ; 5 uses
   %i.f = icmp eq ptr %i.e, null

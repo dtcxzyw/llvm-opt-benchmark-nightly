@@ -202,13 +202,11 @@ bb.f:                                             ; preds = %bb.e, %bb.c, %bb.a,
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs0_NtCsdq8xsXUia3c_10grep_regex7matcherNtB5_12RegexMatcher16new_line_matcher(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([104 x i8]) align 8 captures(none) dereferenceable(104) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2) unnamed_addr #0 !dbg !2578 {
 bb.a:
-  %i.a = alloca [40 x i8], align 8                ; 12 uses
+  %i.a = alloca [40 x i8], align 16               ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !2581
-  store i64 104857600, ptr %i.a, align 8, !dbg !2583
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8, !dbg !2583
-  store i64 1048576000, ptr %.sroa.4.0..sroa_idx, align 8, !dbg !2583
+  store <2 x i64> <i64 104857600, i64 1048576000>, ptr %i.a, align 16, !dbg !2583
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16, !dbg !2583
-  store i32 250, ptr %.sroa.5.0..sroa_idx, align 8, !dbg !2583
+  store i32 250, ptr %.sroa.5.0..sroa_idx, align 16, !dbg !2583
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 20, !dbg !2583
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 22, !dbg !2583
   store i8 0, ptr %.sroa.8.0..sroa_idx, align 2, !dbg !2583
@@ -229,13 +227,11 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs0_NtCsdq8xsXUia3c_10grep_regex7matcherNtB5_12RegexMatcher3new(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([104 x i8]) align 8 captures(none) dereferenceable(104) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2) unnamed_addr #0 !dbg !2588 {
 bb.a:
-  %i.a = alloca [40 x i8], align 8                ; 11 uses
+  %i.a = alloca [40 x i8], align 16               ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !2590
-  store i64 104857600, ptr %i.a, align 8, !dbg !2591
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8, !dbg !2591
-  store i64 1048576000, ptr %.sroa.4.0..sroa_idx, align 8, !dbg !2591
+  store <2 x i64> <i64 104857600, i64 1048576000>, ptr %i.a, align 16, !dbg !2591
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16, !dbg !2591
-  store i32 250, ptr %.sroa.5.0..sroa_idx, align 8, !dbg !2591
+  store i32 250, ptr %.sroa.5.0..sroa_idx, align 16, !dbg !2591
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 20, !dbg !2591
   store i8 2, ptr %.sroa.6.0..sroa_idx, align 4, !dbg !2591
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 22, !dbg !2591

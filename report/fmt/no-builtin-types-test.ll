@@ -205,14 +205,13 @@ bb.a:
   %7 = alloca %class.anon.27, align 8             ; 7 uses
   store i32 %2, ptr %i.a, align 4, !tbaa !61
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #25
-  %i.b = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 4 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %6, i64 24
   %i.d = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 4 uses
-  store i64 0, ptr %i.d, align 8
   store ptr @_ZN3fmt3v1219basic_memory_bufferIcLm500ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm, ptr %i.c, align 8, !tbaa !107
   %i.e = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 6 uses
   store ptr %i.e, ptr %6, align 8, !tbaa !108
-  store i64 500, ptr %i.b, align 8, !tbaa !109
+  store <2 x i64> <i64 0, i64 500>, ptr %i.d, align 8
   %i.f = load i32, ptr %3, align 4, !tbaa !64     ; 8 uses
   %i.g = trunc i32 %i.f to i8
   %i.h = and i8 %i.g, 7
@@ -615,14 +614,13 @@ bb.a:
   %4 = alloca %"class.fmt::v12::basic_memory_buffer.35", align 8 ; 13 uses
   %i.a = trunc i64 %3 to i32                      ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #25
-  %i.b = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
   store ptr @_ZN3fmt3v1219basic_memory_bufferIiLm500ENS0_6detail9allocatorIiEEE4growERNS2_6bufferIiEEm, ptr %i.c, align 8, !tbaa !232
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 6 uses
   store ptr %i.e, ptr %4, align 8, !tbaa !132
-  store i64 500, ptr %i.b, align 8, !tbaa !133
-  store i64 1, ptr %i.d, align 8, !tbaa !134
+  store <2 x i64> <i64 1, i64 500>, ptr %i.d, align 8, !tbaa !59
   store i32 0, ptr %i.e, align 8, !tbaa !61
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   %i.g = load i64, ptr %i.f, align 8, !tbaa !42   ; 2 uses
@@ -1025,14 +1023,13 @@ bb.a:
   %7 = alloca %class.anon.41, align 8             ; 7 uses
   store i32 %2, ptr %i.a, align 4, !tbaa !61
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #25
-  %i.b = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 4 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %6, i64 24
   %i.d = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 4 uses
-  store i64 0, ptr %i.d, align 8
   store ptr @_ZN3fmt3v1219basic_memory_bufferIcLm500ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm, ptr %i.c, align 8, !tbaa !107
   %i.e = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 6 uses
   store ptr %i.e, ptr %6, align 8, !tbaa !108
-  store i64 500, ptr %i.b, align 8, !tbaa !109
+  store <2 x i64> <i64 0, i64 500>, ptr %i.d, align 8
   %i.f = load i32, ptr %3, align 4, !tbaa !64     ; 8 uses
   %i.g = trunc i32 %i.f to i8
   %i.h = and i8 %i.g, 7
@@ -1435,16 +1432,14 @@ bb.a:
   %5 = alloca %"class.fmt::v12::parse_context", align 8 ; 4 uses
   %6 = alloca %"class.fmt::v12::context", align 8 ; 5 uses
   %7 = alloca %"struct.fmt::v12::detail::format_handler", align 8 ; 10 uses
-  %8 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 14 uses
+  %8 = alloca %"class.fmt::v12::basic_memory_buffer", align 8 ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #25
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.b = getelementptr inbounds nuw i8, ptr %8, i64 24
   %i.c = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 2 uses
-  store i64 0, ptr %i.c, align 8
   store ptr @_ZN3fmt3v1219basic_memory_bufferIcLm500ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm, ptr %i.b, align 8, !tbaa !107
   %i.d = getelementptr inbounds nuw i8, ptr %8, i64 32 ; 3 uses
   store ptr %i.d, ptr %8, align 8, !tbaa !108
-  store i64 500, ptr %9, align 8, !tbaa !109
+  store <2 x i64> <i64 0, i64 500>, ptr %i.c, align 8
   %i.e = icmp eq i64 %2, 2
   br i1 %i.e, label %bb.b, label %bb.i
 

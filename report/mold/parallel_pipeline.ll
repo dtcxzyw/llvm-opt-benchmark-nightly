@@ -205,9 +205,8 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i8 0, ptr %i.c, align 8, !tbaa !93
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 3 uses
-  store i64 1, ptr %i.d, align 8, !tbaa !94
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 2 uses
-  store i64 0, ptr %i.e, align 8, !tbaa !92
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 48
+  store <2 x i64> <i64 1, i64 0>, ptr %i.d, align 8, !tbaa !34
   invoke void @_ZN3tbb6detail2r18pipeline13fill_pipelineERKNS0_2d111filter_nodeE(ptr noundef nonnull align 8 dereferenceable(56) %3, ptr noundef nonnull align 8 dereferenceable(32) %2)
           to label %bb.b unwind label %bb.e
 
@@ -274,7 +273,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 define linkonce_odr hidden void @_ZN3tbb6detail2r18pipeline13fill_pipelineERKNS0_2d111filter_nodeE(ptr noundef nonnull align 8 dereferenceable(56) %0, ptr noundef nonnull align 8 dereferenceable(32) %1) local_unnamed_addr #0 comdat align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !97   ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !96   ; 2 uses
   %.not8 = icmp eq ptr %i.b, null
   br i1 %.not8, label %._crit_edge, label %.lr.ph
 
@@ -282,15 +281,15 @@ bb.a:
   %i.c = phi ptr [ %i.h, %tailrecurse ], [ %i.b, %bb.a ]
   %.tr79 = phi ptr [ %i.f, %tailrecurse ], [ %1, %bb.a ] ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %.tr79, i64 24 ; 2 uses
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !97
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !96
   %.not6 = icmp eq ptr %i.e, null
   br i1 %.not6, label %._crit_edge, label %tailrecurse
 
 tailrecurse:                                      ; preds = %.lr.ph
   tail call void @_ZN3tbb6detail2r18pipeline13fill_pipelineERKNS0_2d111filter_nodeE(ptr noundef nonnull align 8 dereferenceable(56) %0, ptr noundef nonnull align 8 dereferenceable(32) %i.c)
-  %i.f = load ptr, ptr %i.d, align 8, !tbaa !97   ; 3 uses
+  %i.f = load ptr, ptr %i.d, align 8, !tbaa !96   ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 16
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !97   ; 2 uses
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !96   ; 2 uses
   %.not = icmp eq ptr %i.h, null
   br i1 %.not, label %._crit_edge, label %.lr.ph
 
@@ -410,7 +409,7 @@ bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   %i.g = load ptr, ptr %i.f, align 8
   invoke void %i.g(ptr noundef nonnull align 8 dereferenceable(40) %i.b, ptr noundef nonnull %i.d)
-          to label %bb.d unwind label %bb.g, !inline_history !98
+          to label %bb.d unwind label %bb.g, !inline_history !97
 
 bb.d:                                             ; preds = %bb.c
   store ptr null, ptr %i.c, align 64, !tbaa !51
@@ -428,13 +427,13 @@ bb.f:                                             ; preds = %bb.e
   %i.l = getelementptr inbounds nuw i8, ptr %i.i, i64 40
   %i.m = ptrtoint ptr %i.l to i64
   invoke void @_ZN3tbb6detail2r114notify_waitersEm(i64 noundef %i.m)
-          to label %_ZN3tbb6detail2r110stage_taskD2Ev.exit unwind label %bb.g, !inline_history !98
+          to label %_ZN3tbb6detail2r110stage_taskD2Ev.exit unwind label %bb.g, !inline_history !97
 
 bb.g:                                             ; preds = %bb.f, %bb.c
   %i.n = landingpad { ptr, i32 }
           catch ptr null
   %i.o = extractvalue { ptr, i32 } %i.n, 0
-  tail call void @__clang_call_terminate(ptr %i.o) #11, !inline_history !98
+  tail call void @__clang_call_terminate(ptr %i.o) #11, !inline_history !97
   unreachable
 
 _ZN3tbb6detail2r110stage_taskD2Ev.exit:           ; preds = %bb.e, %bb.f
@@ -624,9 +623,8 @@ attributes #12 = { builtin nounwind }
 !91 = !{!62, !62, i64 0}
 !92 = !{!63, !19, i64 0}
 !93 = !{!21, !20, i64 0}
-!94 = !{!65, !19, i64 0}
-!95 = !{!"p1 _ZTSN3tbb6detail2d111filter_nodeE", !17, i64 0}
-!96 = !{!"_ZTSN3tbb6detail2d115filter_node_ptrE", !95, i64 0}
-!97 = !{!96, !95, i64 0}
-!98 = !{ptr @_ZN3tbb6detail2r110stage_taskD2Ev}
+!94 = !{!"p1 _ZTSN3tbb6detail2d111filter_nodeE", !17, i64 0}
+!95 = !{!"_ZTSN3tbb6detail2d115filter_node_ptrE", !94, i64 0}
+!96 = !{!95, !94, i64 0}
+!97 = !{ptr @_ZN3tbb6detail2r110stage_taskD2Ev}
 end_hunk_0

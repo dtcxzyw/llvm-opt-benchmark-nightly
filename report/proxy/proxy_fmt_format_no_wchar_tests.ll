@@ -205,34 +205,31 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %0)
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
   store ptr %i.a, ptr %0, align 8, !tbaa !73
   %i.b = call noalias noundef nonnull dereferenceable(27) ptr @_Znwm(i64 noundef 27) #21 ; 3 uses
   store ptr %i.b, ptr %0, align 8, !tbaa !38
-  store i64 26, ptr %i.a, align 8, !tbaa !33
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(26) %i.b, ptr noundef nonnull align 1 dereferenceable(26) @.str, i64 26, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 26, ptr %i.c, align 8, !tbaa !37
+  store <2 x i64> splat (i64 26), ptr %i.c, align 8, !tbaa !33
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 26
   store i8 0, ptr %i.d, align 1, !tbaa !33
-  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 7 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
   store ptr %i.e, ptr %2, align 8, !tbaa !73
   %i.f = invoke noalias noundef nonnull dereferenceable(70) ptr @_Znwm(i64 noundef 70) #21
           to label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i unwind label %bb.g ; 3 uses
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i: ; preds = %bb.a
-  store i64 0, ptr %i.e, align 8, !tbaa !33
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(69) %i.f, ptr noundef nonnull align 1 dereferenceable(69) @.str.2, i64 69, i1 false)
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 69
   store i8 0, ptr %i.h, align 1, !tbaa !33
-  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 5 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   store ptr %i.f, ptr %1, align 8, !tbaa !38
-  store i64 69, ptr %i.i, align 8, !tbaa !33
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 69, ptr %i.j, align 8, !tbaa !37
+  store <2 x i64> splat (i64 69), ptr %i.j, align 8, !tbaa !33
   store ptr %i.e, ptr %2, align 8, !tbaa !38
-  store i64 0, ptr %i.g, align 8, !tbaa !37
+  store <2 x i64> zeroinitializer, ptr %i.g, align 8, !tbaa !33
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 32
   store i32 30, ptr %i.k, align 8, !tbaa !205
   %i.l = invoke noundef ptr @_ZN7testing8internal13GetTestTypeIdEv()

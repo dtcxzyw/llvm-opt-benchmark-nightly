@@ -202,7 +202,7 @@ define hidden void @_RINvXsa_NtCs6et67aoV1xO_11proc_macro28fallbackNtB6_11TokenS
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 5 uses
   %i.b = alloca [24 x i8], align 8                ; 4 uses
-  %i.c = alloca [32 x i8], align 8                ; 7 uses
+  %i.c = alloca [32 x i8], align 16               ; 6 uses
   %i.d = alloca [32 x i8], align 8                ; 8 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1067)
   %i.e = load ptr, ptr %0, align 8, !alias.scope !1067, !nonnull !6, !noundef !6 ; 9 uses
@@ -243,19 +243,15 @@ bb.e:                                             ; preds = %.noexc2
   br label %_RNCNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCs6et67aoV1xO_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0CsgbWeKYPjk8w_3syn.exit.i.i.i.i.i
 
 _RNCNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCs6et67aoV1xO_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0CsgbWeKYPjk8w_3syn.exit.i.i.i.i.i: ; preds = %bb.e, %bb.d
-  %.sroa.0.0.i.i.i.i.i.i.i.i = phi ptr [ %i.q, %bb.d ], [ %i.r, %bb.e ] ; 8 uses
+  %.sroa.0.0.i.i.i.i.i.i.i.i = phi ptr [ %i.q, %bb.d ], [ %i.r, %bb.e ] ; 7 uses
   %i.s = icmp eq ptr %.sroa.0.0.i.i.i.i.i.i.i.i, null
   br i1 %i.s, label %.invoke, label %_RNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB6_14UniqueRcUninitINtNtB8_3vec3VecNtCs6et67aoV1xO_11proc_macro29TokenTreeENtNtB8_5alloc6GlobalE3newCsgbWeKYPjk8w_3syn.exit.i.i
 
 _RNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB6_14UniqueRcUninitINtNtB8_3vec3VecNtCs6et67aoV1xO_11proc_macro29TokenTreeENtNtB8_5alloc6GlobalE3newCsgbWeKYPjk8w_3syn.exit.i.i: ; preds = %_RNCNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCs6et67aoV1xO_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0CsgbWeKYPjk8w_3syn.exit.i.i.i.i.i
-  store i64 1, ptr %.sroa.0.0.i.i.i.i.i.i.i.i, align 8, !noalias !1070
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i.i.i.i, i64 8
-  store i64 1, ptr %2, align 8, !noalias !1070
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i.i.i.i.i, align 8, !noalias !1070
   %i.t = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  store ptr %.sroa.0.0.i.i.i.i.i.i.i.i, ptr %i.t, align 8, !alias.scope !1069, !noalias !1068
-  store i64 8, ptr %i.c, align 8, !alias.scope !1069, !noalias !1068
-  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 24, ptr %3, align 8, !alias.scope !1069, !noalias !1068
+  store ptr %.sroa.0.0.i.i.i.i.i.i.i.i, ptr %i.t, align 16, !alias.scope !1069, !noalias !1068
+  store <2 x i64> <i64 8, i64 24>, ptr %i.c, align 16, !alias.scope !1069, !noalias !1068
   %i.u = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   store i8 1, ptr %i.u, align 8, !alias.scope !1069, !noalias !1068
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1071
@@ -313,7 +309,7 @@ bb.k:                                             ; preds = %.noexc5
   br label %_RNCNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCs6et67aoV1xO_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0CsgbWeKYPjk8w_3syn.exit.i.i.i.i
 
 _RNCNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCs6et67aoV1xO_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0CsgbWeKYPjk8w_3syn.exit.i.i.i.i: ; preds = %bb.k, %bb.j
-  %.sroa.0.0.i.i.i.i.i.i.i = phi ptr [ %i.ag, %bb.j ], [ %i.ah, %bb.k ] ; 5 uses
+  %.sroa.0.0.i.i.i.i.i.i.i = phi ptr [ %i.ag, %bb.j ], [ %i.ah, %bb.k ] ; 4 uses
   %i.ai = icmp eq ptr %.sroa.0.0.i.i.i.i.i.i.i, null
   br i1 %i.ai, label %.invoke, label %_RNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB6_14UniqueRcUninitINtNtB8_3vec3VecNtCs6et67aoV1xO_11proc_macro29TokenTreeENtNtB8_5alloc6GlobalE7into_rcCsgbWeKYPjk8w_3syn.exit.i
 
@@ -328,9 +324,7 @@ _RNCNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCs6e
   unreachable
 
 _RNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB6_14UniqueRcUninitINtNtB8_3vec3VecNtCs6et67aoV1xO_11proc_macro29TokenTreeENtNtB8_5alloc6GlobalE7into_rcCsgbWeKYPjk8w_3syn.exit.i: ; preds = %_RNCNvMs1O_NtCs4wP2HXfJTCR_5alloc2rcINtB8_14UniqueRcUninitINtNtBa_3vec3VecNtCs6et67aoV1xO_11proc_macro29TokenTreeENtNtBa_5alloc6GlobalE3new0CsgbWeKYPjk8w_3syn.exit.i.i.i.i
-  store i64 1, ptr %.sroa.0.0.i.i.i.i.i.i.i, align 8, !noalias !1074
-  %4 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i.i.i, i64 8
-  store i64 1, ptr %4, align 8, !noalias !1074
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i.i.i.i, align 8, !noalias !1074
   %i.al = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %i.am = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i.i.i, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.am, ptr noundef nonnull align 8 dereferenceable(24) %i.al, i64 24, i1 false), !noalias !1067

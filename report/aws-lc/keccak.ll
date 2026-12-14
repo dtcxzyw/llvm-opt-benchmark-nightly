@@ -15,11 +15,9 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   tail call void @KeccakSponge_Reset(ptr noundef nonnull %0) #3
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 200
-  store i64 136, ptr %i.b, align 8, !tbaa !10
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 208
-  store i64 32, ptr %1, align 8, !tbaa !11
+  store <2 x i64> <i64 136, i64 32>, ptr %i.b, align 8, !tbaa !9
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 392
-  store i8 1, ptr %i.c, align 8, !tbaa !12
+  store i8 1, ptr %i.c, align 8, !tbaa !11
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -47,7 +45,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 200
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !10
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !12
   %i.f = icmp eq i64 %i.e, 0
   br i1 %i.f, label %bb.e, label %bb.d
 
@@ -72,7 +70,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 208 ; 2 uses
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !11
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !13
   %i.e = icmp eq i64 %i.d, 0
   br i1 %i.e, label %bb.e, label %bb.c
 
@@ -82,14 +80,14 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.g, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.h = load i64, ptr %i.c, align 8, !tbaa !11
+  %i.h = load i64, ptr %i.c, align 8, !tbaa !13
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 200
-  %i.j = load i64, ptr %i.i, align 8, !tbaa !10
+  %i.j = load i64, ptr %i.i, align 8, !tbaa !12
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 393 ; 2 uses
-  %i.l = load i8, ptr %i.k, align 1, !tbaa !13
+  %i.l = load i8, ptr %i.k, align 1, !tbaa !14
   %i.m = zext i8 %i.l to i32
   tail call void @Keccak1600_Squeeze(ptr noundef nonnull %1, ptr noundef nonnull %0, i64 noundef %i.h, i64 noundef %i.j, i32 noundef %i.m) #3
-  store i8 2, ptr %i.k, align 1, !tbaa !13
+  store i8 2, ptr %i.k, align 1, !tbaa !14
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.c, %bb.b, %bb.a, %bb.d
@@ -108,11 +106,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #3
   call void @KeccakSponge_Reset(ptr noundef nonnull %3) #3
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 200 ; 2 uses
-  store i64 136, ptr %i.a, align 8, !tbaa !10
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 208 ; 3 uses
-  store i64 32, ptr %i.b, align 8, !tbaa !11
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 208 ; 2 uses
+  store <2 x i64> <i64 136, i64 32>, ptr %i.a, align 8, !tbaa !9
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 392
-  store i8 1, ptr %i.c, align 8, !tbaa !12
+  store i8 1, ptr %i.c, align 8, !tbaa !11
   %i.d = icmp eq ptr %0, null                     ; 2 uses
   %i.e = icmp ne i64 %1, 0                        ; 2 uses
   %.not.i = xor i1 %i.e, true
@@ -133,7 +130,7 @@ Keccak256_Update.exit:                            ; preds = %bb.a
   br i1 %or.cond11, label %.thread, label %bb.b
 
 bb.b:                                             ; preds = %Keccak256_Update.exit, %.split
-  %i.i = load i64, ptr %i.b, align 8, !tbaa !11
+  %i.i = load i64, ptr %i.b, align 8, !tbaa !13
   %i.j = icmp eq i64 %i.i, 0
   br i1 %i.j, label %.thread, label %bb.c
 
@@ -143,13 +140,13 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.l, label %.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.m = load i64, ptr %i.b, align 8, !tbaa !11
-  %i.n = load i64, ptr %i.a, align 8, !tbaa !10
+  %i.m = load i64, ptr %i.b, align 8, !tbaa !13
+  %i.n = load i64, ptr %i.a, align 8, !tbaa !12
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 393 ; 2 uses
-  %i.p = load i8, ptr %i.o, align 1, !tbaa !13
+  %i.p = load i8, ptr %i.o, align 1, !tbaa !14
   %i.q = zext i8 %i.p to i32
   call void @Keccak1600_Squeeze(ptr noundef nonnull %3, ptr noundef nonnull %2, i64 noundef %i.m, i64 noundef %i.n, i32 noundef %i.q) #3
-  store i8 2, ptr %i.o, align 1, !tbaa !13
+  store i8 2, ptr %i.o, align 1, !tbaa !14
   br label %.thread
 
 .thread:                                          ; preds = %bb.b, %bb.d, %bb.c, %Keccak256_Update.exit, %.split
@@ -185,9 +182,10 @@ attributes #3 = { nounwind }
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
 !8 = !{!"long", !4, i64 0}
-!9 = !{!"keccak_ctx_st", !4, i64 0, !8, i64 200, !8, i64 208, !8, i64 216, !4, i64 224, !4, i64 392, !4, i64 393}
-!10 = !{!9, !8, i64 200}
-!11 = !{!9, !8, i64 208}
-!12 = !{!9, !4, i64 392}
-!13 = !{!9, !4, i64 393}
+!9 = !{!8, !8, i64 0}
+!10 = !{!"keccak_ctx_st", !4, i64 0, !8, i64 200, !8, i64 208, !8, i64 216, !4, i64 224, !4, i64 392, !4, i64 393}
+!11 = !{!10, !4, i64 392}
+!12 = !{!10, !8, i64 200}
+!13 = !{!10, !8, i64 208}
+!14 = !{!10, !4, i64 393}
 end_hunk_0

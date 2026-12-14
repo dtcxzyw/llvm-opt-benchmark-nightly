@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_RNCNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB7_3ArcShE18allocate_for_slice0Csa9sSWSfjDbm_4jiff.exit.i.i
 
 _RNCNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB7_3ArcShE18allocate_for_slice0Csa9sSWSfjDbm_4jiff.exit.i.i: ; preds = %bb.c, %bb.b
-  %.sroa.0.0.i.i.i.i = phi ptr [ %i.e, %bb.b ], [ %i.f, %bb.c ] ; 5 uses
+  %.sroa.0.0.i.i.i.i = phi ptr [ %i.e, %bb.b ], [ %i.f, %bb.c ] ; 4 uses
   %i.g = icmp eq ptr %.sroa.0.0.i.i.i.i, null
   br i1 %i.g, label %bb.d, label %_RNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcShE18allocate_for_sliceCsa9sSWSfjDbm_4jiff.exit, !prof !10
 
@@ -216,9 +216,7 @@ bb.d:                                             ; preds = %_RNCNvMsq_NtCs1xwej
 _RNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcShE18allocate_for_sliceCsa9sSWSfjDbm_4jiff.exit: ; preds = %_RNCNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB7_3ArcShE18allocate_for_slice0Csa9sSWSfjDbm_4jiff.exit.i.i
   %i.h = insertvalue { ptr, i64 } poison, ptr %.sroa.0.0.i.i.i.i, 0
   %i.i = insertvalue { ptr, i64 } %i.h, i64 %1, 1
-  store i64 1, ptr %.sroa.0.0.i.i.i.i, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.j, ptr nonnull align 1 %0, i64 %1, i1 false)
   ret { ptr, i64 } %i.i
