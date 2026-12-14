@@ -1,0 +1,749 @@
+diff --git a/llvm/include/llvm/Support/KnownFPClass.h b/llvm/include/llvm/Support/KnownFPClass.h
+index 8389b9751ec03..aaa9a9c307706 100644
+--- a/llvm/include/llvm/Support/KnownFPClass.h
++++ b/llvm/include/llvm/Support/KnownFPClass.h
+@@ -670,6 +670,20 @@ class KnownFPClass {
+   LLVM_ABI static KnownFPClass powi(const KnownFPClass &Src,
+                                     const KnownBits &N);
+ 
++  /// Propagate known values for vec_reduce_fadd. This assumes that a
++  /// potentially unlimited number of elements may be added in any order.
++  LLVM_ABI static KnownFPClass
++  vec_reduce_fadd(const KnownFPClass &Src, DenormalMode Mode, bool MayBeNSZ);
++
++  /// Propagate known values for vec_reduce_seq_fadd. This assumes that the
++  /// starting element is always added first with a potentially unlimited number
++  /// of elements to be added in any order. If \p MayBeReassoc is set, the
++  /// starting element may instead be added in any position, making this
++  /// equivalent to KnownFPClass::vec_reduce_fadd.
++  LLVM_ABI static KnownFPClass
++  vec_reduce_seq_fadd(const KnownFPClass &Start, const KnownFPClass &Src,
++                      DenormalMode Mode, bool MayBeNSZ, bool MayBeReassoc);
++
+   void resetAll() { *this = KnownFPClass(); }
+ };
+ 
+diff --git a/llvm/lib/Analysis/ValueTrackingFP.cpp b/llvm/lib/Analysis/ValueTrackingFP.cpp
+index d92ffefab5d6b..9be6c6e7612f2 100644
+--- a/llvm/lib/Analysis/ValueTrackingFP.cpp
++++ b/llvm/lib/Analysis/ValueTrackingFP.cpp
+@@ -805,6 +805,23 @@ void computeKnownFPClass(const Value *V, const APInt &DemandedElts,
+       Known = KnownFPClass::canonicalize(KnownSrc, Flt, Mode);
+       break;
+     }
++    case Intrinsic::vector_reduce_fadd: {
++      KnownFPClass KnownStart =
++          computeKnownFPClass(II->getArgOperand(0), fcAllFlags, Q, Depth + 1);
++      KnownFPClass KnownSrc =
++          computeKnownFPClass(II->getArgOperand(1), fcAllFlags, Q, Depth + 1);
++
++      const Function *F = II->getFunction();
++      DenormalMode Mode =
++          F ? F->getDenormalMode(
++                  II->getType()->getScalarType()->getFltSemantics())
++            : DenormalMode::getDynamic();
++      const bool HasNSZ = II->getFastMathFlags().noSignedZeros();
++      const bool HasReassoc = II->getFastMathFlags().allowReassoc();
++      Known = KnownFPClass::vec_reduce_seq_fadd(KnownStart, KnownSrc, Mode,
++                                                HasNSZ, HasReassoc);
++      break;
++    }
+     case Intrinsic::vector_reduce_fmax:
+     case Intrinsic::vector_reduce_fmin:
+     case Intrinsic::vector_reduce_fmaximum:
+diff --git a/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp b/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp
+index 5580b25aec5ca..8f5a5b4a81512 100644
+--- a/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp
++++ b/llvm/lib/CodeGen/GlobalISel/GISelValueTracking.cpp
+@@ -1757,6 +1757,30 @@ void GISelValueTracking::computeKnownFPClass(Register R,
+     Known = KnownFPClass::canonicalize(KnownSrc, FPType, Mode);
+     break;
+   }
++  case TargetOpcode::G_VECREDUCE_FADD: {
++    KnownFPClass KnownSrc = computeKnownFPClass(
++        MI.getOperand(1).getReg(), MI.getFlags(), fcAllFlags, Depth + 1);
++
++    DenormalMode Mode =
++        MF->getDenormalMode(getFltSemanticForLLT(DstTy.getScalarType()));
++    const bool HasNSZ = MI.getFlag(MachineInstr::MIFlag::FmNsz);
++    Known = KnownFPClass::vec_reduce_fadd(KnownSrc, Mode, HasNSZ);
++    break;
++  }
++  case TargetOpcode::G_VECREDUCE_SEQ_FADD: {
++    KnownFPClass KnownStart = computeKnownFPClass(
++        MI.getOperand(1).getReg(), MI.getFlags(), fcAllFlags, Depth + 1);
++    KnownFPClass KnownSrc = computeKnownFPClass(
++        MI.getOperand(2).getReg(), MI.getFlags(), fcAllFlags, Depth + 1);
++
++    DenormalMode Mode =
++        MF->getDenormalMode(getFltSemanticForLLT(DstTy.getScalarType()));
++    const bool HasNSZ = MI.getFlag(MachineInstr::MIFlag::FmNsz);
++    const bool HasReassoc = MI.getFlag(MachineInstr::MIFlag::FmReassoc);
++    Known = KnownFPClass::vec_reduce_seq_fadd(KnownStart, KnownSrc, Mode,
++                                              HasNSZ, HasReassoc);
++    break;
++  }
+   case TargetOpcode::G_VECREDUCE_FMAX:
+   case TargetOpcode::G_VECREDUCE_FMIN:
+   case TargetOpcode::G_VECREDUCE_FMAXIMUM:
+diff --git a/llvm/lib/Support/KnownFPClass.cpp b/llvm/lib/Support/KnownFPClass.cpp
+index 071bd98535962..2a31a777c6716 100644
+--- a/llvm/lib/Support/KnownFPClass.cpp
++++ b/llvm/lib/Support/KnownFPClass.cpp
+@@ -1162,6 +1162,73 @@ KnownFPClass KnownFPClass::exp(const KnownFPClass &KnownSrc) {
+   return Known;
+ }
+ 
++KnownFPClass KnownFPClass::vec_reduce_fadd(const KnownFPClass &Src_,
++                                           DenormalMode Mode, bool MayBeNSZ) {
++  KnownFPClass Src = applyInputDenormalMode(Src_, Mode);
++
++  if (!Src.isKnownNever(fcZero) && MayBeNSZ)
++    Src |= fcZero;
++
++  // Until we pass in the rounding mode, we will assume that the rounding mode
++  // is dynamic here.
++
++  KnownFPClass Known;
++
++  Known.propagateNonSNaN(Src);
++
++  // Rule out normal/inf
++  if (Src.isKnownNever(fcPosSubnormal | fcPosNormal)) {
++    Known.knownNot(fcPosNormal);
++    if (Src.isKnownNever(fcPosInf))
++      Known.knownNot(fcPosInf);
++  }
++  if (Src.isKnownNever(fcNegSubnormal | fcNegNormal)) {
++    Known.knownNot(fcNegNormal);
++    if (Src.isKnownNever(fcNegInf))
++      Known.knownNot(fcNegInf);
++  }
++
++  // Rule out subnormal.
++  if (Src.isKnownNever(fcPosSubnormal | fcPosNormal) ||
++      Src.isKnownNever(fcSubnormal | fcNegNormal))
++    Known.knownNot(fcPosSubnormal);
++  if (Src.isKnownNever(fcSubnormal | fcPosNormal) ||
++      Src.isKnownNever(fcNegSubnormal | fcNegNormal))
++    Known.knownNot(fcNegSubnormal);
++
++  // Zero is produced from cancellation of terms, or by adding zero to zero.
++  if (Src.isKnownNever(fcPosSubnormal | fcPosNormal) ||
++      Src.isKnownNever(fcNegSubnormal | fcNegNormal)) {
++    if (Src.isKnownNever(fcNegZero))
++      Known.knownNot(fcNegZero);
++    if (Src.isKnownNever(fcPosZero))
++      Known.knownNot(fcPosZero);
++  }
++
++  // NaN is produced from adding infinities of the opposite sign. So we can
++  // rule out NaN if one sign of infinity is not possible.
++  if (Src.isKnownNever(fcNan) &&
++      (Src.isKnownNever(fcPosSubnormal | fcPosNormal | fcPosInf) ||
++       Src.isKnownNever(fcNegSubnormal | fcNegNormal | fcNegInf)))
++    Known.knownNot(fcNan);
++
++  return applyOutputDenormalMode(Known, Mode);
++}
++
++KnownFPClass KnownFPClass::vec_reduce_seq_fadd(const KnownFPClass &Start,
++                                               const KnownFPClass &Src,
++                                               DenormalMode Mode, bool MayBeNSZ,
++                                               bool MayBeReassoc) {
++  // reassoc allows the starting value to be added in any position, which is
++  // the same as vec_reduce_fadd with the starting value as another element.
++  if (MayBeReassoc)
++    return vec_reduce_fadd(Start | Src, Mode, MayBeNSZ);
++
++  // TODO: We can optimize this based on the fact that
++  // vec_reduce_seq_fadd(-1.0, positive) only adds a negative number once.
++  return vec_reduce_fadd(Start | Src, Mode, MayBeNSZ);
++}
++
+ KnownFPClass KnownFPClass::log(const KnownFPClass &KnownSrc_, DenormalMode Mode,
+                                bool IsMultiUnitFPType) {
+   KnownFPClass KnownSrc = applyInputDenormalMode(KnownSrc_, Mode);
+diff --git a/llvm/test/CodeGen/AArch64/GlobalISel/knownfpclass-ops.mir b/llvm/test/CodeGen/AArch64/GlobalISel/knownfpclass-ops.mir
+index 644fd532808e7..79ff56daea8ca 100644
+--- a/llvm/test/CodeGen/AArch64/GlobalISel/knownfpclass-ops.mir
++++ b/llvm/test/CodeGen/AArch64/GlobalISel/knownfpclass-ops.mir
+@@ -1767,3 +1767,115 @@ body:             |
+     %reduce:_(f32) = G_VECREDUCE_FMIN %vec
+     %copy:_(f32) = COPY %reduce
+ ...
++---
++name:            VecReduceFAddPos
++body:             |
++  bb.0:
++  ; CHECK-LABEL: name: @VecReduceFAddPos
++  ; CHECK-NEXT: %ptr:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %vec_load:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %vec:_ FPClasses:(pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %red:_ FPClasses:(pinf pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %copy:_ FPClasses:(pinf pzero psub pnorm) SignBitKnown:0
++    %ptr:_(p0) = G_IMPLICIT_DEF
++    %vec_load:_(<4 x f32>) = G_LOAD %ptr(p0) :: (load (<4 x f32>))
++    %vec:_(<4 x f32>) = nnan ninf G_FABS %vec_load
++    %red:_(f32) = G_VECREDUCE_FADD %vec
++    %copy:_(f32) = COPY %red
++...
++---
++name:            VecReduceSeqFAddNegStart
++body:             |
++  bb.0:
++  ; CHECK-LABEL: name: @VecReduceSeqFAddNegStart
++  ; CHECK-NEXT: %ptr:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %acc_load:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %vec_load:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %acc_abs:_ FPClasses:(pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %acc:_ FPClasses:(nzero nsub nnorm) SignBitKnown:1
++  ; CHECK-NEXT: %vec:_ FPClasses:(pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %red:_ FPClasses:(qnan inf zero sub norm) SignBitKnown:?
++  ; CHECK-NEXT: %copy:_ FPClasses:(qnan inf zero sub norm) SignBitKnown:?
++    %ptr:_(p0) = G_IMPLICIT_DEF
++    %acc_load:_(f32) = G_LOAD %ptr(p0) :: (load (f32))
++    %vec_load:_(<4 x f32>) = G_LOAD %ptr(p0) :: (load (<4 x f32>))
++    %acc_abs:_(f32) = nnan ninf G_FABS %acc_load
++    %acc:_(f32) = G_FNEG %acc_abs
++    %vec:_(<4 x f32>) = nnan ninf G_FABS %vec_load
++    %red:_(f32) = G_VECREDUCE_SEQ_FADD %acc, %vec
++    %copy:_(f32) = COPY %red
++...
++---
++name:            VecReduceSeqFAddPZeroStart
++body:             |
++  bb.0:
++  ; CHECK-LABEL: name: @VecReduceSeqFAddPZeroStart
++  ; CHECK-NEXT: %ptr:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %acc:_ FPClasses:(pzero) SignBitKnown:0
++  ; CHECK-NEXT: %vec_load:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %vec:_ FPClasses:(pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %red:_ FPClasses:(pinf pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %copy:_ FPClasses:(pinf pzero psub pnorm) SignBitKnown:0
++    %ptr:_(p0) = G_IMPLICIT_DEF
++    %acc:_(f32) = G_FCONSTANT float 0.0
++    %vec_load:_(<4 x f32>) = G_LOAD %ptr(p0) :: (load (<4 x f32>))
++    %vec:_(<4 x f32>) = nnan ninf G_FABS %vec_load
++    %red:_(f32) = G_VECREDUCE_SEQ_FADD %acc, %vec
++    %copy:_(f32) = COPY %red
++...
++---
++name:            VecReduceSeqFAddPZeroStartNSZ
++body:             |
++  bb.0:
++  ; CHECK-LABEL: name: @VecReduceSeqFAddPZeroStartNSZ
++  ; CHECK-NEXT: %ptr:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %acc:_ FPClasses:(pzero) SignBitKnown:0
++  ; CHECK-NEXT: %vec_load:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %vec:_ FPClasses:(pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %red:_ FPClasses:(pinf zero psub pnorm) SignBitKnown:?
++  ; CHECK-NEXT: %copy:_ FPClasses:(pinf zero psub pnorm) SignBitKnown:?
++    %ptr:_(p0) = G_IMPLICIT_DEF
++    %acc:_(f32) = G_FCONSTANT float 0.0
++    %vec_load:_(<4 x f32>) = G_LOAD %ptr(p0) :: (load (<4 x f32>))
++    %vec:_(<4 x f32>) = nnan ninf G_FABS %vec_load
++    %red:_(f32) = nsz G_VECREDUCE_SEQ_FADD %acc, %vec
++    %copy:_(f32) = COPY %red
++...
++---
++# Negative test: Without reassoc, -inf is added first so the result is always
++# -inf. With reassoc, the elements may overflow to +inf first, giving NaN.
++name:            VecReduceSeqFAddReassocNInfStart
++body:             |
++  bb.0:
++  ; CHECK-LABEL: name: @VecReduceSeqFAddReassocNInfStart
++  ; CHECK-NEXT: %ptr:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %acc:_ FPClasses:(ninf) SignBitKnown:1
++  ; CHECK-NEXT: %vec_load:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %vec:_ FPClasses:(pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %red:_ FPClasses:(qnan inf pzero psub pnorm) SignBitKnown:?
++  ; CHECK-NEXT: %copy:_ FPClasses:(qnan inf pzero psub pnorm) SignBitKnown:?
++    %ptr:_(p0) = G_IMPLICIT_DEF
++    %acc:_(f32) = G_FCONSTANT float -inf
++    %vec_load:_(<4 x f32>) = G_LOAD %ptr(p0) :: (load (<4 x f32>))
++    %vec:_(<4 x f32>) = nnan ninf G_FABS %vec_load
++    %red:_(f32) = reassoc G_VECREDUCE_SEQ_FADD %acc, %vec
++    %copy:_(f32) = COPY %red
++...
++---
++name:            VecReduceSeqFAddReassocNegStart
++body:             |
++  bb.0:
++  ; CHECK-LABEL: name: @VecReduceSeqFAddReassocNegStart
++  ; CHECK-NEXT: %ptr:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %acc:_ FPClasses:(nnorm) SignBitKnown:1
++  ; CHECK-NEXT: %vec_load:_ FPClasses:(all) SignBitKnown:?
++  ; CHECK-NEXT: %vec:_ FPClasses:(pinf pzero psub pnorm) SignBitKnown:0
++  ; CHECK-NEXT: %red:_ FPClasses:(qnan inf zero sub norm) SignBitKnown:?
++  ; CHECK-NEXT: %copy:_ FPClasses:(qnan inf zero sub norm) SignBitKnown:?
++    %ptr:_(p0) = G_IMPLICIT_DEF
++    %acc:_(f32) = G_FCONSTANT float -1.0
++    %vec_load:_(<4 x f32>) = G_LOAD %ptr(p0) :: (load (<4 x f32>))
++    %vec:_(<4 x f32>) = nnan G_FABS %vec_load
++    %red:_(f32) = reassoc G_VECREDUCE_SEQ_FADD %acc, %vec
++    %copy:_(f32) = COPY %red
++...
+diff --git a/llvm/test/Transforms/Attributor/nofpclass-vec-reduce-seq-fadd.ll b/llvm/test/Transforms/Attributor/nofpclass-vec-reduce-seq-fadd.ll
+new file mode 100644
+index 0000000000000..ee8428f92f5fb
+--- /dev/null
++++ b/llvm/test/Transforms/Attributor/nofpclass-vec-reduce-seq-fadd.ll
+@@ -0,0 +1,457 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 6
++; RUN: opt -S -aa-pipeline=basic-aa -passes=attributor -attributor-manifest-internal < %s | FileCheck %s
++
++;-------------------------------------------------------------------------------
++; Different starting value and elements.
++;-------------------------------------------------------------------------------
++
++define float @vec_reduce_fadd__zero__pnorm(float nofpclass(nan inf sub norm) %start, <4 x float> nofpclass(nan inf zero sub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(nan ninf sub nnorm) float @vec_reduce_fadd__zero__pnorm(
++; CHECK-SAME: float nofpclass(nan inf sub norm) [[START:%.*]], <4 x float> nofpclass(nan inf zero sub nnorm) [[ARG:%.*]]) #[[ATTR0:[0-9]+]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nan ninf sub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf sub norm) [[START]], <4 x float> nofpclass(nan inf zero sub nnorm) [[ARG]]) #[[ATTR6:[0-9]+]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__zero__nnorm(float nofpclass(nan inf sub norm) %start, <4 x float> nofpclass(nan inf zero sub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(nan pinf sub pnorm) float @vec_reduce_fadd__zero__nnorm(
++; CHECK-SAME: float nofpclass(nan inf sub norm) [[START:%.*]], <4 x float> nofpclass(nan inf zero sub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nan pinf sub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf sub norm) [[START]], <4 x float> nofpclass(nan inf zero sub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__nzero__qnan_pzero(float nofpclass(nan inf pzero sub norm) %start, <4 x float> nofpclass(snan inf nzero sub norm) %arg) {
++; CHECK-LABEL: define nofpclass(snan inf sub norm) float @vec_reduce_fadd__nzero__qnan_pzero(
++; CHECK-SAME: float nofpclass(nan inf pzero sub norm) [[START:%.*]], <4 x float> nofpclass(snan inf nzero sub norm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(snan inf sub norm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf pzero sub norm) [[START]], <4 x float> nofpclass(snan inf nzero sub norm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__pzero__qnan_nzero(float nofpclass(nan inf nzero sub norm) %start, <4 x float> nofpclass(snan inf pzero sub norm) %arg) {
++; CHECK-LABEL: define nofpclass(snan inf sub norm) float @vec_reduce_fadd__pzero__qnan_nzero(
++; CHECK-SAME: float nofpclass(nan inf nzero sub norm) [[START:%.*]], <4 x float> nofpclass(snan inf pzero sub norm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(snan inf sub norm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf nzero sub norm) [[START]], <4 x float> nofpclass(snan inf pzero sub norm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__norm__pnorm(float nofpclass(nan inf zero sub) %start, <4 x float> nofpclass(nan inf zero sub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(snan) float @vec_reduce_fadd__norm__pnorm(
++; CHECK-SAME: float nofpclass(nan inf zero sub) [[START:%.*]], <4 x float> nofpclass(nan inf zero sub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(snan) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero sub) [[START]], <4 x float> nofpclass(nan inf zero sub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__norm__nnorm(float nofpclass(nan inf zero sub) %start, <4 x float> nofpclass(nan inf zero sub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(snan) float @vec_reduce_fadd__norm__nnorm(
++; CHECK-SAME: float nofpclass(nan inf zero sub) [[START:%.*]], <4 x float> nofpclass(nan inf zero sub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(snan) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero sub) [[START]], <4 x float> nofpclass(nan inf zero sub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd_nsz__nzero__qnan_pzero(float nofpclass(nan inf pzero sub norm) %start, <4 x float> nofpclass(snan inf nzero sub norm) %arg) {
++; CHECK-LABEL: define nofpclass(snan inf sub norm) float @vec_reduce_fadd_nsz__nzero__qnan_pzero(
++; CHECK-SAME: float nofpclass(nan inf pzero sub norm) [[START:%.*]], <4 x float> nofpclass(snan inf nzero sub norm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nsz nofpclass(snan inf sub norm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf pzero sub norm) [[START]], <4 x float> nofpclass(snan inf nzero sub norm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call nsz float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd_nsz__pzero__qnan_nzero(float nofpclass(nan inf nzero sub norm) %start, <4 x float> nofpclass(snan inf pzero sub norm) %arg) {
++; CHECK-LABEL: define nofpclass(snan inf sub norm) float @vec_reduce_fadd_nsz__pzero__qnan_nzero(
++; CHECK-SAME: float nofpclass(nan inf nzero sub norm) [[START:%.*]], <4 x float> nofpclass(snan inf pzero sub norm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nsz nofpclass(snan inf sub norm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf nzero sub norm) [[START]], <4 x float> nofpclass(snan inf pzero sub norm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call nsz float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++; TODO: Rule out -inf and NaN
++define float @vec_reduce_fadd__no_nan_ninf__no_nan_ninf_nsub_nnorm(float nofpclass(nan ninf) %start, <4 x float> nofpclass(nan ninf nsub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(snan) float @vec_reduce_fadd__no_nan_ninf__no_nan_ninf_nsub_nnorm(
++; CHECK-SAME: float nofpclass(nan ninf) [[START:%.*]], <4 x float> nofpclass(nan ninf nsub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(snan) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan ninf) [[START]], <4 x float> nofpclass(nan ninf nsub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++; TODO: Rule out +inf and NaN
++define float @vec_reduce_fadd__no_nan_pinf__no_nan_pinf_psub_pnorm(float nofpclass(nan pinf) %start, <4 x float> nofpclass(nan pinf psub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(snan) float @vec_reduce_fadd__no_nan_pinf__no_nan_pinf_psub_pnorm(
++; CHECK-SAME: float nofpclass(nan pinf) [[START:%.*]], <4 x float> nofpclass(nan pinf psub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(snan) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan pinf) [[START]], <4 x float> nofpclass(nan pinf psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++; Negative test: Without reassoc, -inf is added first so the result is always
++; -inf. With reassoc, the elements may overflow to +inf first, giving NaN.
++define float @vec_reduce_fadd_reassoc__ninf__pnorm(float nofpclass(nan pinf zero sub norm) %start, <4 x float> nofpclass(nan inf zero sub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(snan zero sub nnorm) float @vec_reduce_fadd_reassoc__ninf__pnorm(
++; CHECK-SAME: float nofpclass(nan pinf zero sub norm) [[START:%.*]], <4 x float> nofpclass(nan inf zero sub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call reassoc nofpclass(snan zero sub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan pinf zero sub norm) [[START]], <4 x float> nofpclass(nan inf zero sub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call reassoc float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++; TODO: Rule out -inf and NaN
++define float @vec_reduce_fadd_reassoc__no_nan_ninf__no_nan_ninf_nsub_nnorm(float nofpclass(nan ninf) %start, <4 x float> nofpclass(nan ninf nsub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(snan) float @vec_reduce_fadd_reassoc__no_nan_ninf__no_nan_ninf_nsub_nnorm(
++; CHECK-SAME: float nofpclass(nan ninf) [[START:%.*]], <4 x float> nofpclass(nan ninf nsub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call reassoc nofpclass(snan) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan ninf) [[START]], <4 x float> nofpclass(nan ninf nsub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call reassoc float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++;-------------------------------------------------------------------------------
++; Same starting value and elements.
++;-------------------------------------------------------------------------------
++
++define float @vec_reduce_fadd__no_nan__no_nan(float nofpclass(nan) %start, <4 x float> nofpclass(nan) %arg) {
++; CHECK-LABEL: define nofpclass(snan) float @vec_reduce_fadd__no_nan__no_nan(
++; CHECK-SAME: float nofpclass(nan) [[START:%.*]], <4 x float> nofpclass(nan) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(snan) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan) [[START]], <4 x float> nofpclass(nan) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_snan__no_snan(float nofpclass(snan) %start, <4 x float> nofpclass(snan) %arg) {
++; CHECK-LABEL: define nofpclass(snan) float @vec_reduce_fadd__no_snan__no_snan(
++; CHECK-SAME: float nofpclass(snan) [[START:%.*]], <4 x float> nofpclass(snan) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(snan) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(snan) [[START]], <4 x float> nofpclass(snan) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_qnan__no_qnan(float nofpclass(qnan) %start, <4 x float> nofpclass(qnan) %arg) {
++; CHECK-LABEL: define float @vec_reduce_fadd__no_qnan__no_qnan(
++; CHECK-SAME: float nofpclass(qnan) [[START:%.*]], <4 x float> nofpclass(qnan) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call float @llvm.vector.reduce.fadd.v4f32(float nofpclass(qnan) [[START]], <4 x float> nofpclass(qnan) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_psub_pnorm__no_psub_pnorm(float nofpclass(psub pnorm) %start, <4 x float> nofpclass(psub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(psub pnorm) float @vec_reduce_fadd__no_psub_pnorm__no_psub_pnorm(
++; CHECK-SAME: float nofpclass(psub pnorm) [[START:%.*]], <4 x float> nofpclass(psub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(psub pnorm) [[START]], <4 x float> nofpclass(psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_pinf_psub_pnorm__no_pinf_psub_pnorm(float nofpclass(pinf psub pnorm) %start, <4 x float> nofpclass(pinf psub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(pinf psub pnorm) float @vec_reduce_fadd__no_pinf_psub_pnorm__no_pinf_psub_pnorm(
++; CHECK-SAME: float nofpclass(pinf psub pnorm) [[START:%.*]], <4 x float> nofpclass(pinf psub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(pinf psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(pinf psub pnorm) [[START]], <4 x float> nofpclass(pinf psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_pinf_sub_pnorm__no_pinf_sub_pnorm(float nofpclass(pinf sub pnorm) %start, <4 x float> nofpclass(pinf sub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(pinf sub pnorm) float @vec_reduce_fadd__no_pinf_sub_pnorm__no_pinf_sub_pnorm(
++; CHECK-SAME: float nofpclass(pinf sub pnorm) [[START:%.*]], <4 x float> nofpclass(pinf sub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(pinf sub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(pinf sub pnorm) [[START]], <4 x float> nofpclass(pinf sub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_sub_pnorm__no_sub_pnorm(float nofpclass(sub pnorm) %start, <4 x float> nofpclass(sub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(sub pnorm) float @vec_reduce_fadd__no_sub_pnorm__no_sub_pnorm(
++; CHECK-SAME: float nofpclass(sub pnorm) [[START:%.*]], <4 x float> nofpclass(sub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(sub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(sub pnorm) [[START]], <4 x float> nofpclass(sub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_nsub_nnorm__no_nsub_nnorm(float nofpclass(nsub nnorm) %start, <4 x float> nofpclass(nsub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(nsub nnorm) float @vec_reduce_fadd__no_nsub_nnorm__no_nsub_nnorm(
++; CHECK-SAME: float nofpclass(nsub nnorm) [[START:%.*]], <4 x float> nofpclass(nsub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nsub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nsub nnorm) [[START]], <4 x float> nofpclass(nsub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_ninf_nsub_nnorm__no_ninf_nsub_nnorm(float nofpclass(ninf nsub nnorm) %start, <4 x float> nofpclass(ninf nsub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(ninf nsub nnorm) float @vec_reduce_fadd__no_ninf_nsub_nnorm__no_ninf_nsub_nnorm(
++; CHECK-SAME: float nofpclass(ninf nsub nnorm) [[START:%.*]], <4 x float> nofpclass(ninf nsub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(ninf nsub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(ninf nsub nnorm) [[START]], <4 x float> nofpclass(ninf nsub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_ninf_sub_nnorm__no_ninf_sub_nnorm(float nofpclass(ninf sub nnorm) %start, <4 x float> nofpclass(ninf sub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(ninf sub nnorm) float @vec_reduce_fadd__no_ninf_sub_nnorm__no_ninf_sub_nnorm(
++; CHECK-SAME: float nofpclass(ninf sub nnorm) [[START:%.*]], <4 x float> nofpclass(ninf sub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(ninf sub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(ninf sub nnorm) [[START]], <4 x float> nofpclass(ninf sub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_sub_nnorm__no_sub_nnorm(float nofpclass(sub nnorm) %start, <4 x float> nofpclass(sub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(sub nnorm) float @vec_reduce_fadd__no_sub_nnorm__no_sub_nnorm(
++; CHECK-SAME: float nofpclass(sub nnorm) [[START:%.*]], <4 x float> nofpclass(sub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(sub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(sub nnorm) [[START]], <4 x float> nofpclass(sub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_pzero_psub_pnorm__no_pzero_psub_pnorm(float nofpclass(pzero psub pnorm) %start, <4 x float> nofpclass(pzero psub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(pzero psub pnorm) float @vec_reduce_fadd__no_pzero_psub_pnorm__no_pzero_psub_pnorm(
++; CHECK-SAME: float nofpclass(pzero psub pnorm) [[START:%.*]], <4 x float> nofpclass(pzero psub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(pzero psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(pzero psub pnorm) [[START]], <4 x float> nofpclass(pzero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_nzero_psub_pnorm__no_nzero_psub_pnorm(float nofpclass(nzero psub pnorm) %start, <4 x float> nofpclass(nzero psub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(nzero psub pnorm) float @vec_reduce_fadd__no_nzero_psub_pnorm__no_nzero_psub_pnorm(
++; CHECK-SAME: float nofpclass(nzero psub pnorm) [[START:%.*]], <4 x float> nofpclass(nzero psub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nzero psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nzero psub pnorm) [[START]], <4 x float> nofpclass(nzero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_pzero_nsub_nnorm__no_pzero_nsub_nnorm(float nofpclass(pzero nsub nnorm) %start, <4 x float> nofpclass(pzero nsub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(pzero nsub nnorm) float @vec_reduce_fadd__no_pzero_nsub_nnorm__no_pzero_nsub_nnorm(
++; CHECK-SAME: float nofpclass(pzero nsub nnorm) [[START:%.*]], <4 x float> nofpclass(pzero nsub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(pzero nsub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(pzero nsub nnorm) [[START]], <4 x float> nofpclass(pzero nsub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_nzero_nsub_nnorm__no_nzero_nsub_nnorm(float nofpclass(nzero nsub nnorm) %start, <4 x float> nofpclass(nzero nsub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(nzero nsub nnorm) float @vec_reduce_fadd__no_nzero_nsub_nnorm__no_nzero_nsub_nnorm(
++; CHECK-SAME: float nofpclass(nzero nsub nnorm) [[START:%.*]], <4 x float> nofpclass(nzero nsub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nzero nsub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nzero nsub nnorm) [[START]], <4 x float> nofpclass(nzero nsub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_nan_pinf_psub_pnorm__no_nan_pinf_psub_pnorm(float nofpclass(nan pinf psub pnorm) %start, <4 x float> nofpclass(nan pinf psub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(nan pinf psub pnorm) float @vec_reduce_fadd__no_nan_pinf_psub_pnorm__no_nan_pinf_psub_pnorm(
++; CHECK-SAME: float nofpclass(nan pinf psub pnorm) [[START:%.*]], <4 x float> nofpclass(nan pinf psub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nan pinf psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan pinf psub pnorm) [[START]], <4 x float> nofpclass(nan pinf psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__no_nan_ninf_nsub_nnorm__no_nan_ninf_nsub_nnorm(float nofpclass(nan ninf nsub nnorm) %start, <4 x float> nofpclass(nan ninf nsub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(nan ninf nsub nnorm) float @vec_reduce_fadd__no_nan_ninf_nsub_nnorm__no_nan_ninf_nsub_nnorm(
++; CHECK-SAME: float nofpclass(nan ninf nsub nnorm) [[START:%.*]], <4 x float> nofpclass(nan ninf nsub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nan ninf nsub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan ninf nsub nnorm) [[START]], <4 x float> nofpclass(nan ninf nsub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__psub__psub(float nofpclass(nan inf zero nsub norm) %start, <4 x float> nofpclass(nan inf zero nsub norm) %arg) {
++; CHECK-LABEL: define nofpclass(nan ninf zero nsub nnorm) float @vec_reduce_fadd__psub__psub(
++; CHECK-SAME: float nofpclass(nan inf zero nsub norm) [[START:%.*]], <4 x float> nofpclass(nan inf zero nsub norm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nan ninf zero nsub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero nsub norm) [[START]], <4 x float> nofpclass(nan inf zero nsub norm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__nsub__nsub(float nofpclass(nan inf zero psub norm) %start, <4 x float> nofpclass(nan inf zero psub norm) %arg) {
++; CHECK-LABEL: define nofpclass(nan pinf zero psub pnorm) float @vec_reduce_fadd__nsub__nsub(
++; CHECK-SAME: float nofpclass(nan inf zero psub norm) [[START:%.*]], <4 x float> nofpclass(nan inf zero psub norm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nan pinf zero psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero psub norm) [[START]], <4 x float> nofpclass(nan inf zero psub norm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++; +inf + -inf is still possible since we have no idea how the terms will be
++; added.
++define float @vec_reduce_fadd__sub__sub(float nofpclass(nan inf zero norm) %start, <4 x float> nofpclass(nan inf zero norm) %arg) {
++; CHECK-LABEL: define nofpclass(snan) float @vec_reduce_fadd__sub__sub(
++; CHECK-SAME: float nofpclass(nan inf zero norm) [[START:%.*]], <4 x float> nofpclass(nan inf zero norm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(snan) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero norm) [[START]], <4 x float> nofpclass(nan inf zero norm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd_nsz__no_zero_psub_pnorm__no_zero_psub_pnorm(float nofpclass(zero psub pnorm) %start, <4 x float> nofpclass(zero psub pnorm) %arg) {
++; CHECK-LABEL: define nofpclass(zero psub pnorm) float @vec_reduce_fadd_nsz__no_zero_psub_pnorm__no_zero_psub_pnorm(
++; CHECK-SAME: float nofpclass(zero psub pnorm) [[START:%.*]], <4 x float> nofpclass(zero psub pnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nsz nofpclass(zero psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(zero psub pnorm) [[START]], <4 x float> nofpclass(zero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call nsz float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd_nsz__no_zero_nsub_nnorm__no_zero_nsub_nnorm(float nofpclass(zero nsub nnorm) %start, <4 x float> nofpclass(zero nsub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(zero nsub nnorm) float @vec_reduce_fadd_nsz__no_zero_nsub_nnorm__no_zero_nsub_nnorm(
++; CHECK-SAME: float nofpclass(zero nsub nnorm) [[START:%.*]], <4 x float> nofpclass(zero nsub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nsz nofpclass(zero nsub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(zero nsub nnorm) [[START]], <4 x float> nofpclass(zero nsub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call nsz float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd_nsz__pzero_pnorm__pzero_pnorm(float nofpclass(nan inf nzero sub nnorm) %start, <4 x float> nofpclass(nan inf nzero sub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(nan ninf sub nnorm) float @vec_reduce_fadd_nsz__pzero_pnorm__pzero_pnorm(
++; CHECK-SAME: float nofpclass(nan inf nzero sub nnorm) [[START:%.*]], <4 x float> nofpclass(nan inf nzero sub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nsz nofpclass(nan ninf sub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf nzero sub nnorm) [[START]], <4 x float> nofpclass(nan inf nzero sub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call nsz float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd_nsz__nzero_pnorm__nzero_pnorm(float nofpclass(nan inf pzero sub nnorm) %start, <4 x float> nofpclass(nan inf pzero sub nnorm) %arg) {
++; CHECK-LABEL: define nofpclass(nan ninf sub nnorm) float @vec_reduce_fadd_nsz__nzero_pnorm__nzero_pnorm(
++; CHECK-SAME: float nofpclass(nan inf pzero sub nnorm) [[START:%.*]], <4 x float> nofpclass(nan inf pzero sub nnorm) [[ARG:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nsz nofpclass(nan ninf sub nnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf pzero sub nnorm) [[START]], <4 x float> nofpclass(nan inf pzero sub nnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call nsz float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__nsub_nnorm__nsub_nnorm__ieee_dynamic(float nofpclass(nan inf zero psub pnorm) %start, <4 x float> nofpclass(nan inf zero psub pnorm) %arg) denormal_fpenv(ieee|dynamic) {
++; CHECK-LABEL: define nofpclass(nan pinf psub pnorm) float @vec_reduce_fadd__nsub_nnorm__nsub_nnorm__ieee_dynamic(
++; CHECK-SAME: float nofpclass(nan inf zero psub pnorm) [[START:%.*]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR1:[0-9]+]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nan pinf psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero psub pnorm) [[START]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__nsub_nnorm__nsub_nnorm__ieee_dapz(float nofpclass(nan inf zero psub pnorm) %start, <4 x float> nofpclass(nan inf zero psub pnorm) %arg) denormal_fpenv(ieee|positivezero) {
++; CHECK-LABEL: define nofpclass(nan pinf nzero psub pnorm) float @vec_reduce_fadd__nsub_nnorm__nsub_nnorm__ieee_dapz(
++; CHECK-SAME: float nofpclass(nan inf zero psub pnorm) [[START:%.*]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR2:[0-9]+]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nan pinf nzero psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero psub pnorm) [[START]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__nsub_nnorm__nsub_nnorm__dynamic_ieee(float nofpclass(nan inf zero psub pnorm) %start, <4 x float> nofpclass(nan inf zero psub pnorm) %arg) denormal_fpenv(dynamic|ieee) {
++; CHECK-LABEL: define nofpclass(nan pinf psub pnorm) float @vec_reduce_fadd__nsub_nnorm__nsub_nnorm__dynamic_ieee(
++; CHECK-SAME: float nofpclass(nan inf zero psub pnorm) [[START:%.*]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR3:[0-9]+]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nan pinf psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero psub pnorm) [[START]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd__nsub_nnorm__nsub_nnorm__ftpz_ieee(float nofpclass(nan inf zero psub pnorm) %start, <4 x float> nofpclass(nan inf zero psub pnorm) %arg) denormal_fpenv(positivezero|ieee) {
++; CHECK-LABEL: define nofpclass(nan pinf nzero psub pnorm) float @vec_reduce_fadd__nsub_nnorm__nsub_nnorm__ftpz_ieee(
++; CHECK-SAME: float nofpclass(nan inf zero psub pnorm) [[START:%.*]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR4:[0-9]+]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nofpclass(nan pinf nzero psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero psub pnorm) [[START]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd_nsz__nsub_nnorm__nsub_nnorm__ieee_dynamic(float nofpclass(nan inf zero psub pnorm) %start, <4 x float> nofpclass(nan inf zero psub pnorm) %arg) denormal_fpenv(ieee|dynamic) {
++; CHECK-LABEL: define nofpclass(nan pinf psub pnorm) float @vec_reduce_fadd_nsz__nsub_nnorm__nsub_nnorm__ieee_dynamic(
++; CHECK-SAME: float nofpclass(nan inf zero psub pnorm) [[START:%.*]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR1]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nsz nofpclass(nan pinf psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero psub pnorm) [[START]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call nsz float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd_nsz__nsub_nnorm__nsub_nnorm__ieee_dapz(float nofpclass(nan inf zero psub pnorm) %start, <4 x float> nofpclass(nan inf zero psub pnorm) %arg) denormal_fpenv(ieee|positivezero) {
++; CHECK-LABEL: define nofpclass(nan pinf psub pnorm) float @vec_reduce_fadd_nsz__nsub_nnorm__nsub_nnorm__ieee_dapz(
++; CHECK-SAME: float nofpclass(nan inf zero psub pnorm) [[START:%.*]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR2]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nsz nofpclass(nan pinf psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero psub pnorm) [[START]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call nsz float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd_nsz__nsub_nnorm__nsub_nnorm__dynamic_ieee(float nofpclass(nan inf zero psub pnorm) %start, <4 x float> nofpclass(nan inf zero psub pnorm) %arg) denormal_fpenv(dynamic|ieee) {
++; CHECK-LABEL: define nofpclass(nan pinf psub pnorm) float @vec_reduce_fadd_nsz__nsub_nnorm__nsub_nnorm__dynamic_ieee(
++; CHECK-SAME: float nofpclass(nan inf zero psub pnorm) [[START:%.*]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR3]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nsz nofpclass(nan pinf psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero psub pnorm) [[START]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call nsz float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
++
++define float @vec_reduce_fadd_nsz__nsub_nnorm__nsub_nnorm__ftpz_ieee(float nofpclass(nan inf zero psub pnorm) %start, <4 x float> nofpclass(nan inf zero psub pnorm) %arg) denormal_fpenv(positivezero|ieee) {
++; CHECK-LABEL: define nofpclass(nan pinf nzero psub pnorm) float @vec_reduce_fadd_nsz__nsub_nnorm__nsub_nnorm__ftpz_ieee(
++; CHECK-SAME: float nofpclass(nan inf zero psub pnorm) [[START:%.*]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG:%.*]]) #[[ATTR4]] {
++; CHECK-NEXT:    [[CALL:%.*]] = call nsz nofpclass(nan pinf nzero psub pnorm) float @llvm.vector.reduce.fadd.v4f32(float nofpclass(nan inf zero psub pnorm) [[START]], <4 x float> nofpclass(nan inf zero psub pnorm) [[ARG]]) #[[ATTR6]]
++; CHECK-NEXT:    ret float [[CALL]]
++;
++  %call = call nsz float @llvm.vector.reduce.fadd.v4f32(float %start, <4 x float> %arg)
++  ret float %call
++}
