@@ -204,11 +204,9 @@ declare ptr @curlx_dyn_ptr(ptr noundef) local_unnamed_addr #1
 define internal noundef i32 @cr_mime_init(ptr nofree readnone captures(none) %0, ptr nofree noundef readonly captures(none) %1) #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !68   ; 3 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 40
-  store i64 -1, ptr %2, align 8, !tbaa !74
-  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  store i64 0, ptr %i.c, align 8, !tbaa !78
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !68   ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 40
+  store <2 x i64> <i64 -1, i64 0>, ptr %i.c, align 8, !tbaa !29
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 64
   tail call void @Curl_bufq_init2(ptr noundef nonnull %i.d, i64 noundef 1024, i64 noundef 1, i32 noundef 2) #17
   ret i32 0

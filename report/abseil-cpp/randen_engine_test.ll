@@ -205,26 +205,38 @@ bb.e:                                             ; preds = %bb.d
   store i64 32, ptr %i.aj, align 8, !tbaa !61
   %i.ak = ptrtoint ptr %10 to i64
   %i.al = and i64 %i.ak, 8
-  %i.am = getelementptr inbounds nuw i8, ptr %10, i64 %i.al ; 10 uses
+  %i.am = getelementptr inbounds nuw i8, ptr %10, i64 %i.al ; 16 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.am, i8 0, i64 16, i1 false), !tbaa !33
-  %.06.i.i.i5.ptr.i.i.a = getelementptr inbounds nuw i8, ptr %i.am, i64 16
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.i.i.a, align 8, !tbaa !33
-  %.06.i.i.i5.ptr.4.i.i.a = getelementptr inbounds nuw i8, ptr %i.am, i64 48
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.4.i.i.a, align 8, !tbaa !33
-  %.06.i.i.i5.ptr.8.i.i.a = getelementptr inbounds nuw i8, ptr %i.am, i64 80
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.8.i.i.a, align 8, !tbaa !33
-  %.06.i.i.i5.ptr.12.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 112
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.12.i.i, align 8, !tbaa !33
-  %.06.i.i.i5.ptr.16.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 144
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.16.i.i, align 8, !tbaa !33
-  %.06.i.i.i5.ptr.20.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 176
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.20.i.i, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 16
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.i.i, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.2.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 32
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.2.i.i, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.4.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 48
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.4.i.i, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.6.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 64
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.6.i.i, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.8.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 80
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.8.i.i, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.10.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 96
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.10.i.i, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.i.i.a = getelementptr inbounds nuw i8, ptr %i.am, i64 112
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.i.i.a, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.4.i.i.a = getelementptr inbounds nuw i8, ptr %i.am, i64 128
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.4.i.i.a, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.8.i.i.a = getelementptr inbounds nuw i8, ptr %i.am, i64 144
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.8.i.i.a, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.12.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 160
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.12.i.i, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.16.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 176
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.16.i.i, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.20.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 192
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.20.i.i, align 8, !tbaa !33
   %.06.i.i.i5.ptr.24.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 208
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.24.i.i, align 8, !tbaa !33
-  %.06.i.i.i5.ptr.28.i.i.a = getelementptr inbounds nuw i8, ptr %i.am, i64 240
-  store i64 1, ptr %.06.i.i.i5.ptr.28.i.i.a, align 8, !tbaa !33
-  %.06.i.i.i5.ptr.29.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 248
-  store i64 1, ptr %.06.i.i.i5.ptr.29.i.i, align 8, !tbaa !33
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.24.i.i, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.28.i.i.a = getelementptr inbounds nuw i8, ptr %i.am, i64 224
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.28.i.i.a, align 8, !tbaa !33
+  %.06.i.i.i5.ptr.29.i.i = getelementptr inbounds nuw i8, ptr %i.am, i64 240
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i5.ptr.29.i.i, align 8, !tbaa !33
   %i.an = getelementptr inbounds nuw i8, ptr %11, i64 272
   invoke void @_ZN4absl12lts_2026052615random_internal6RandenC1Ev(ptr noundef nonnull align 8 dereferenceable(9) %i.an)
           to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp

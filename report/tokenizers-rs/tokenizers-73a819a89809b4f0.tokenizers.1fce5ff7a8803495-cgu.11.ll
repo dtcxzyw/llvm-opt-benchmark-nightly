@@ -205,9 +205,7 @@ _RNvMs1_NtCsiTTz6JxaXqu_5ahash12random_stateNtB5_11RandomState3new.exit: ; preds
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 104
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %.sroa.10.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(64) %i.a, i64 64, i1 false)
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 168
-  store i64 0, ptr %.sroa.11.0..sroa_idx, align 8
-  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 176
-  store i64 30000, ptr %.sroa.12.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 30000>, ptr %.sroa.11.0..sroa_idx, align 8
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 184
   store i8 1, ptr %.sroa.13.0..sroa_idx, align 8
   %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 185
@@ -610,7 +608,7 @@ bb.a:
   %i.a = alloca [64 x i8], align 8                ; 5 uses
   %i.b = alloca [32 x i8], align 8                ; 4 uses
   %i.c = alloca [24 x i8], align 8                ; 7 uses
-  %i.d = alloca [192 x i8], align 8               ; 13 uses
+  %i.d = alloca [192 x i8], align 8               ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2494)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -675,9 +673,7 @@ _RNvXs1_NtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe7trainerNtB5_17BpeTrainerBuil
   %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 104
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %.sroa.10.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(64) %i.a, i64 64, i1 false)
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 168
-  store i64 0, ptr %.sroa.11.0..sroa_idx.i, align 8, !alias.scope !2494
-  %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 176
-  store i64 30000, ptr %.sroa.12.0..sroa_idx.i, align 8, !alias.scope !2494
+  store <2 x i64> <i64 0, i64 30000>, ptr %.sroa.11.0..sroa_idx.i, align 8, !alias.scope !2494
   %.sroa.13.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 184
   store i8 1, ptr %.sroa.13.0..sroa_idx.i, align 8, !alias.scope !2494
   %.sroa.14.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 185

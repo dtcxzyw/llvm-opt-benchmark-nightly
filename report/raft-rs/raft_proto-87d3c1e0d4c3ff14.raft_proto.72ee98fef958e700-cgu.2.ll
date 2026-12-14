@@ -204,19 +204,17 @@ bb.a:
   %i.c = alloca [24 x i8], align 8                ; 6 uses
   %.sroa.13 = alloca [320 x i8], align 8          ; 5 uses
   %i.d = alloca [352 x i8], align 8               ; 12 uses
-  %i.e = alloca [112 x i8], align 8               ; 18 uses
+  %i.e = alloca [112 x i8], align 8               ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   store ptr %1, ptr %i.e, align 8
-  %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 %2, ptr %.sroa.46.0..sroa_idx, align 8
-  %.sroa.57.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 0, ptr %.sroa.57.0..sroa_idx.a, align 8
-  %.sroa.68.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 24
-  store i64 %2, ptr %.sroa.68.0..sroa_idx.a, align 8
-  %.sroa.7.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 32
-  store i64 0, ptr %.sroa.7.0..sroa_idx.a, align 8
-  %.sroa.89.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 40
-  store i64 -1, ptr %.sroa.89.0..sroa_idx, align 8
+  %.sroa.57.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 8
+  store i64 %2, ptr %.sroa.57.0..sroa_idx.a, align 8
+  %.sroa.68.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 16
+  store i64 0, ptr %.sroa.68.0..sroa_idx.a, align 8
+  %.sroa.7.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 24
+  store i64 %2, ptr %.sroa.7.0..sroa_idx.a, align 8
+  %.sroa.89.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 32
+  store <2 x i64> <i64 0, i64 -1>, ptr %.sroa.89.0..sroa_idx, align 8
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 48 ; 3 uses
   store ptr %1, ptr %.sroa.9.0..sroa_idx, align 8
   %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 56 ; 5 uses

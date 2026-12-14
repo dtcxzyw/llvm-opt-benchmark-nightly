@@ -73,25 +73,21 @@ check_retval.exit:                                ; preds = %bb.a
   br label %bb.v
 
 bb.b:                                             ; preds = %bb.a
-  %i.h = call noalias dereferenceable_or_null(120) ptr @malloc(i64 noundef 120) #14 ; 14 uses
+  %i.h = call noalias dereferenceable_or_null(120) ptr @malloc(i64 noundef 120) #14 ; 12 uses
   %i.i = load ptr, ptr %i.c, align 8, !tbaa !32
   %i.j = call ptr @N_VNew_Serial(i64 noundef 800, ptr noundef %i.i) #12
   %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 112 ; 2 uses
   store ptr %i.j, ptr %i.k, align 8, !tbaa !19
   %i.l = call ptr @SUNDlsMat_newDenseMat(i64 noundef 2, i64 noundef 2) #12 ; 3 uses
-  %0 = getelementptr inbounds nuw i8, ptr %i.h, i64 56 ; 2 uses
-  store ptr %i.l, ptr %0, align 8, !tbaa !20
-  %1 = getelementptr inbounds nuw i8, ptr %i.h, i64 24
-  store i64 20, ptr %1, align 8, !tbaa !33
-  %i.m = getelementptr inbounds nuw i8, ptr %i.h, i64 32
-  store i64 20, ptr %i.m, align 8, !tbaa !34
-  %i.n = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  store i64 2, ptr %i.n, align 8, !tbaa !35
+  %i.m = getelementptr inbounds nuw i8, ptr %i.h, i64 56 ; 2 uses
+  store ptr %i.l, ptr %i.m, align 8, !tbaa !20
+  %i.n = getelementptr inbounds nuw i8, ptr %i.h, i64 32
+  store i64 20, ptr %i.n, align 8, !tbaa !33
   %i.o = getelementptr inbounds nuw i8, ptr %i.h, i64 16
-  store i64 1, ptr %i.o, align 8, !tbaa !21
+  store <2 x i64> <i64 1, i64 20>, ptr %i.o, align 8, !tbaa !21
   %i.p = getelementptr inbounds nuw i8, ptr %i.h, i64 40
   store <2 x double> splat (double f0x3FAAF286BCA1AF28), ptr %i.p, align 8, !tbaa !22
-  store i64 800, ptr %i.h, align 8, !tbaa !36
+  store <2 x i64> <i64 800, i64 2>, ptr %i.h, align 8, !tbaa !21
   %i.q = load ptr, ptr %i.l, align 8, !tbaa !24   ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !24   ; 2 uses
@@ -141,7 +137,7 @@ bb.e:                                             ; preds = %bb.d
   call fastcc void @SetInitialProfiles(ptr noundef nonnull %i.x, ptr noundef nonnull %i.ab, ptr noundef nonnull %i.af, ptr noundef nonnull %i.h)
   %i.aj = load ptr, ptr %i.c, align 8, !tbaa !32
   %i.ak = call ptr @IDACreate(ptr noundef %i.aj) #12 ; 22 uses
-  store ptr %i.ak, ptr %i.a, align 8, !tbaa !37
+  store ptr %i.ak, ptr %i.a, align 8, !tbaa !34
   %i.al = icmp eq ptr %i.ak, null
   br i1 %i.al, label %check_retval.exit73, label %bb.f
 
@@ -290,7 +286,7 @@ bb.u:                                             ; preds = %bb.t
   call void @N_VDestroy(ptr noundef nonnull %i.x) #12
   call void @N_VDestroy(ptr noundef nonnull %i.ab) #12
   call void @N_VDestroy(ptr noundef nonnull %i.af) #12
-  %i.cr = load ptr, ptr %0, align 8, !tbaa !20
+  %i.cr = load ptr, ptr %i.m, align 8, !tbaa !20
   call void @SUNDlsMat_destroyMat(ptr noundef %i.cr) #12
   %i.cs = load ptr, ptr %i.k, align 8, !tbaa !19
   call void @N_VDestroy(ptr noundef %i.cs) #12
@@ -327,7 +323,7 @@ bb.a:
   %i.b = tail call ptr @N_VGetArrayPointer(ptr noundef %1) #12 ; 20 uses
   %i.c = tail call ptr @N_VGetArrayPointer(ptr noundef %2) #12 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !21   ; 4 uses
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !25   ; 4 uses
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 48
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 40
   %i.h = icmp sgt i64 %i.e, 0
@@ -337,7 +333,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a, %bb.g
   %.062 = phi i64 [ 0, %bb.a ], [ %i.aj, %bb.g ]  ; 3 uses
   %i.j = uitofp nneg i64 %.062 to double
-  %i.k = load double, ptr %i.f, align 8, !tbaa !38
+  %i.k = load double, ptr %i.f, align 8, !tbaa !35
   %i.l = fmul double %i.k, %i.j                   ; 2 uses
   %i.m = mul nuw nsw i64 %.062, 40
   %i.n = fsub double 1.000000e+00, %i.l
@@ -346,7 +342,7 @@ bb.b:                                             ; preds = %bb.a, %bb.g
 bb.c:                                             ; preds = %bb.b, %bb.f
   %.05461 = phi i64 [ 0, %bb.b ], [ %i.ai, %bb.f ] ; 3 uses
   %i.o = uitofp nneg i64 %.05461 to double
-  %i.p = load double, ptr %i.g, align 8, !tbaa !25
+  %i.p = load double, ptr %i.g, align 8, !tbaa !26
   %i.q = fmul double %i.p, %i.o                   ; 2 uses
   %i.r = fmul double %i.q, 1.600000e+01
   %i.s = fsub double 1.000000e+00, %i.q
@@ -489,7 +485,7 @@ bb.a:
   %i.a = tail call ptr @N_VGetArrayPointer(ptr noundef %2) #12 ; 2 uses
   %i.b = tail call ptr @N_VGetArrayPointer(ptr noundef %3) #12 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !21   ; 2 uses
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !25   ; 2 uses
   tail call fastcc void @Fweb(ptr noundef %1, ptr noundef %3, ptr noundef %4)
   %i.e = icmp sgt i64 %i.d, 0
   %i.f = icmp samesign ugt i64 %i.d, 1
@@ -618,14 +614,14 @@ bb.c:                                             ; preds = %check_retval.exit14
   br label %check_retval.exit16
 
 check_retval.exit16:                              ; preds = %check_retval.exit14, %bb.c
-  %i.p = load ptr, ptr %1, align 8, !tbaa !28
+  %i.p = load ptr, ptr %1, align 8, !tbaa !29
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 16
-  %i.r = load ptr, ptr %i.q, align 8, !tbaa !30   ; 4 uses
+  %i.r = load ptr, ptr %i.q, align 8, !tbaa !31   ; 4 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 6384
   %i.t = load double, ptr %i.r, align 8, !tbaa !22
   %i.u = load double, ptr %i.s, align 8, !tbaa !22
-  %i.v = load i64, ptr %i.b, align 8, !tbaa !31
-  %i.w = load i32, ptr %i.a, align 4, !tbaa !39
+  %i.v = load i64, ptr %i.b, align 8, !tbaa !21
+  %i.w = load i32, ptr %i.a, align 4, !tbaa !36
   %i.x = load double, ptr %i.c, align 8, !tbaa !22
   %i.y = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.26, double noundef %2, double noundef %i.t, double noundef %i.u, i64 noundef %i.v, i32 noundef %i.w, double noundef %i.x) ; 0 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.r, i64 8
@@ -743,21 +739,21 @@ bb.i:                                             ; preds = %check_retval.exit20
 check_retval.exit22:                              ; preds = %check_retval.exit20, %bb.i
   %puts = call i32 @puts(ptr nonnull dereferenceable(1) @str.5) ; 0 uses
   %puts8 = call i32 @puts(ptr nonnull dereferenceable(1) @str.6) ; 0 uses
-  %i.ao = load i64, ptr %i.a, align 8, !tbaa !31
+  %i.ao = load i64, ptr %i.a, align 8, !tbaa !21
   %i.ap = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.37, i64 noundef %i.ao) ; 0 uses
-  %i.aq = load i64, ptr %i.b, align 8, !tbaa !31
-  %i.ar = load i64, ptr %i.c, align 8, !tbaa !31
+  %i.aq = load i64, ptr %i.b, align 8, !tbaa !21
+  %i.ar = load i64, ptr %i.c, align 8, !tbaa !21
   %i.as = add nsw i64 %i.ar, %i.aq
   %i.at = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.38, i64 noundef %i.as) ; 0 uses
-  %i.au = load i64, ptr %i.f, align 8, !tbaa !31
+  %i.au = load i64, ptr %i.f, align 8, !tbaa !21
   %i.av = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.39, i64 noundef %i.au) ; 0 uses
-  %i.aw = load i64, ptr %i.d, align 8, !tbaa !31
+  %i.aw = load i64, ptr %i.d, align 8, !tbaa !21
   %i.ax = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.40, i64 noundef %i.aw) ; 0 uses
-  %i.ay = load i64, ptr %i.g, align 8, !tbaa !31
+  %i.ay = load i64, ptr %i.g, align 8, !tbaa !21
   %i.az = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.41, i64 noundef %i.ay) ; 0 uses
-  %i.ba = load i64, ptr %i.e, align 8, !tbaa !31
+  %i.ba = load i64, ptr %i.e, align 8, !tbaa !21
   %i.bb = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.42, i64 noundef %i.ba) ; 0 uses
-  %i.bc = load i64, ptr %i.h, align 8, !tbaa !31
+  %i.bc = load i64, ptr %i.h, align 8, !tbaa !21
   %i.bd = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.43, i64 noundef %i.bc) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #12
@@ -794,17 +790,17 @@ declare ptr @N_VGetArrayPointer(ptr noundef) local_unnamed_addr #2
 define internal fastcc void @Fweb(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2) unnamed_addr #6 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 3 uses
-  %i.b = load ptr, ptr %0, align 8, !tbaa !28
+  %i.b = load ptr, ptr %0, align 8, !tbaa !29
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !30   ; 3 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !31   ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 112
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !19
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !28
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !29
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !30   ; 3 uses
-  %i.j = load ptr, ptr %1, align 8, !tbaa !28
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !31   ; 3 uses
+  %i.j = load ptr, ptr %1, align 8, !tbaa !29
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 16
-  %i.l = load ptr, ptr %i.k, align 8, !tbaa !30   ; 3 uses
+  %i.l = load ptr, ptr %i.k, align 8, !tbaa !31   ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !20   ; 2 uses
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !24   ; 4 uses
@@ -921,7 +917,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.peel.next, %bb.b
   %.06066 = phi i64 [ 1, %.peel.next ], [ %i.gp, %bb.b ] ; 3 uses
-  %i.dh = load double, ptr %i.a, align 8, !tbaa !25
+  %i.dh = load double, ptr %i.a, align 8, !tbaa !26
   %i.di = uitofp nneg i64 %.06066 to double
   %i.dj = fmul double %i.dh, %i.di                ; 2 uses
   %i.dk = shl nuw nsw i64 %.06066, 1
@@ -1015,10 +1011,10 @@ bb.b:                                             ; preds = %.peel.next, %bb.b
   store double %i.gn, ptr %i.go, align 8, !tbaa !22
   %i.gp = add nuw nsw i64 %.06066, 1              ; 3 uses
   %exitcond.not = icmp eq i64 %i.gp, 19
-  br i1 %exitcond.not, label %.loopexit.peel.begin, label %bb.b, !llvm.loop !40
+  br i1 %exitcond.not, label %.loopexit.peel.begin, label %bb.b, !llvm.loop !37
 
 .loopexit.peel.begin:                             ; preds = %bb.b
-  %i.gq = load double, ptr %i.a, align 8, !tbaa !25
+  %i.gq = load double, ptr %i.a, align 8, !tbaa !26
   %i.gr = uitofp nneg i64 %i.gp to double
   %i.gs = fmul double %i.gq, %i.gr                ; 2 uses
   %i.gt = add nuw nsw i64 %i.ab, 38               ; 3 uses
@@ -1198,25 +1194,22 @@ attributes #14 = { nounwind allocsize(0) }
 !18 = !{!"", !13, i64 0, !13, i64 8, !13, i64 16, !13, i64 24, !13, i64 32, !14, i64 40, !14, i64 48, !16, i64 56, !5, i64 64, !5, i64 80, !5, i64 96, !17, i64 112}
 !19 = !{!18, !17, i64 112}
 !20 = !{!18, !16, i64 56}
-!21 = !{!18, !13, i64 16}
+!21 = !{!13, !13, i64 0}
 !22 = !{!14, !14, i64 0}
 !23 = !{!"p1 double", !9, i64 0}
 !24 = !{!23, !23, i64 0}
-!25 = !{!18, !14, i64 40}
-!26 = !{!"p1 _ZTS21_generic_N_Vector_Ops", !9, i64 0}
-!27 = !{!"_generic_N_Vector", !9, i64 0, !26, i64 8, !12, i64 16}
-!28 = !{!27, !9, i64 0}
-!29 = !{!"_N_VectorContent_Serial", !13, i64 0, !6, i64 8, !23, i64 16}
-!30 = !{!29, !23, i64 16}
-!31 = !{!13, !13, i64 0}
+!25 = !{!18, !13, i64 16}
+!26 = !{!18, !14, i64 40}
+!27 = !{!"p1 _ZTS21_generic_N_Vector_Ops", !9, i64 0}
+!28 = !{!"_generic_N_Vector", !9, i64 0, !27, i64 8, !12, i64 16}
+!29 = !{!28, !9, i64 0}
+!30 = !{!"_N_VectorContent_Serial", !13, i64 0, !6, i64 8, !23, i64 16}
+!31 = !{!30, !23, i64 16}
 !32 = !{!12, !12, i64 0}
-!33 = !{!18, !13, i64 24}
-!34 = !{!18, !13, i64 32}
-!35 = !{!18, !13, i64 8}
-!36 = !{!18, !13, i64 0}
-!37 = !{!9, !9, i64 0}
-!38 = !{!18, !14, i64 48}
-!39 = !{!6, !6, i64 0}
-!40 = distinct !{!40, !41}
-!41 = !{!"llvm.loop.peeled.count", i32 2}
+!33 = !{!18, !13, i64 32}
+!34 = !{!9, !9, i64 0}
+!35 = !{!18, !14, i64 48}
+!36 = !{!6, !6, i64 0}
+!37 = distinct !{!37, !38}
+!38 = !{!"llvm.loop.peeled.count", i32 2}
 end_hunk_0

@@ -204,16 +204,14 @@ define internal fastcc void @assert_print_number(ptr noundef %0, double noundef 
 bb.a:
   %i.a = alloca [26 x i8], align 16               ; 7 uses
   %2 = alloca [1 x %struct.cJSON], align 16       ; 6 uses
-  %3 = alloca %struct.printbuffer, align 8        ; 10 uses
+  %3 = alloca %struct.printbuffer, align 8        ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #28
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 1024, ptr %4, align 8, !tbaa !58
-  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 0, ptr %i.c, align 8, !tbaa !60
+  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store <2 x i64> <i64 1024, i64 0>, ptr %i.c, align 8, !tbaa !47
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 1, ptr %i.d, align 8, !tbaa !61
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 40

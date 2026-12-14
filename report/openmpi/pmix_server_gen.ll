@@ -202,7 +202,7 @@ bb.aa:                                            ; preds = %bb.y, %bb.z
 bb.ab:                                            ; preds = %._crit_edge97.thread, %.loopexit, %bb.y, %bb.aa
   %.076 = phi i32 [ 0, %._crit_edge97.thread ], [ %i.at, %bb.aa ], [ %i.at, %bb.y ], [ 0, %.loopexit ]
   %i.av = load i64, ptr getelementptr inbounds nuw (i8, ptr @prte_pmix_server_op_caddy_t_class, i64 56), align 8, !tbaa !33
-  %i.aw = call noalias noundef ptr @malloc(i64 noundef %i.av) #15 ; 16 uses
+  %i.aw = call noalias noundef ptr @malloc(i64 noundef %i.av) #15 ; 15 uses
   %i.ax = load i32, ptr @pmix_class_init_epoch, align 4, !tbaa !34
   %i.ay = load i32, ptr getelementptr inbounds nuw (i8, ptr @prte_pmix_server_op_caddy_t_class, i64 32), align 8, !tbaa !35
   %.not.i = icmp eq i32 %i.ax, %i.ay
@@ -244,12 +244,10 @@ pmix_obj_new_tma.exit:                            ; preds = %.lr.ph.i.i, %bb.ad,
   %i.bj = getelementptr inbounds nuw i8, ptr %i.aw, i64 272
   %i.bk = load i32, ptr getelementptr inbounds nuw (i8, ptr @prte_name_wildcard, i64 256), align 4, !tbaa !83
   call void @PMIx_Load_procid(ptr noundef nonnull %i.bj, ptr noundef nonnull @prte_name_wildcard, i32 noundef %i.bk) #14
-  %11 = getelementptr inbounds nuw i8, ptr %i.aw, i64 544
-  store ptr null, ptr %11, align 8, !tbaa !55
   %i.bl = getelementptr inbounds nuw i8, ptr %i.aw, i64 248
   store i32 %.076, ptr %i.bl, align 8, !tbaa !84
   %i.bm = getelementptr inbounds nuw i8, ptr %i.aw, i64 536
-  store ptr null, ptr %i.bm, align 8, !tbaa !85
+  store <2 x ptr> splat (ptr null), ptr %i.bm, align 8, !tbaa !38
   %i.bn = getelementptr inbounds nuw i8, ptr %i.aw, i64 816
   %i.bo = getelementptr inbounds nuw i8, ptr %i.aw, i64 920
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bn, i8 0, i64 16, i1 false), !tbaa !75

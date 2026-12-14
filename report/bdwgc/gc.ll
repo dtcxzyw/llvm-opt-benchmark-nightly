@@ -205,38 +205,22 @@ GC_new_kind_inner.exit7:                          ; preds = %GC_new_free_list_in
   %i.ar = getelementptr inbounds nuw i8, ptr %i.al, i64 40
   store ptr null, ptr %i.ar, align 8
   store i32 %i.ac, ptr @GC_array_kind, align 4
-  store i64 1, ptr @GC_bm_table, align 16
-  store i64 -9223372036854775807, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 8), align 8
-  store i64 -4611686018427387903, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 16), align 16
-  store i64 -2305843009213693951, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 24), align 8
-  store i64 -1152921504606846975, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 32), align 16
-  store i64 -576460752303423487, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 40), align 8
-  store i64 -288230376151711743, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 48), align 16
-  store i64 -144115188075855871, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 56), align 8
-  store i64 -72057594037927935, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 64), align 16
-  store i64 -36028797018963967, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 72), align 8
-  store i64 -18014398509481983, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 80), align 16
-  store i64 -9007199254740991, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 88), align 8
-  store i64 -4503599627370495, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 96), align 16
-  store i64 -2251799813685247, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 104), align 8
-  store i64 -1125899906842623, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 112), align 16
-  store i64 -562949953421311, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 120), align 8
-  store i64 -281474976710655, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 128), align 16
-  store i64 -140737488355327, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 136), align 8
-  store i64 -70368744177663, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 144), align 16
-  store i64 -35184372088831, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 152), align 8
-  store i64 -17592186044415, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 160), align 16
-  store i64 -8796093022207, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 168), align 8
-  store i64 -4398046511103, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 176), align 16
-  store i64 -2199023255551, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 184), align 8
-  store i64 -1099511627775, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 192), align 16
-  store i64 -549755813887, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 200), align 8
-  store i64 -274877906943, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 208), align 16
-  store i64 -137438953471, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 216), align 8
-  store i64 -68719476735, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 224), align 16
-  store i64 -34359738367, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 232), align 8
-  store i64 -17179869183, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 240), align 16
-  store i64 -8589934591, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 248), align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775807>, ptr @GC_bm_table, align 16
+  store <2 x i64> <i64 -4611686018427387903, i64 -2305843009213693951>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 16), align 16
+  store <2 x i64> <i64 -1152921504606846975, i64 -576460752303423487>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 32), align 16
+  store <2 x i64> <i64 -288230376151711743, i64 -144115188075855871>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 48), align 16
+  store <2 x i64> <i64 -72057594037927935, i64 -36028797018963967>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 64), align 16
+  store <2 x i64> <i64 -18014398509481983, i64 -9007199254740991>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 80), align 16
+  store <2 x i64> <i64 -4503599627370495, i64 -2251799813685247>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 96), align 16
+  store <2 x i64> <i64 -1125899906842623, i64 -562949953421311>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 112), align 16
+  store <2 x i64> <i64 -281474976710655, i64 -140737488355327>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 128), align 16
+  store <2 x i64> <i64 -70368744177663, i64 -35184372088831>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 144), align 16
+  store <2 x i64> <i64 -17592186044415, i64 -8796093022207>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 160), align 16
+  store <2 x i64> <i64 -4398046511103, i64 -2199023255551>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 176), align 16
+  store <2 x i64> <i64 -1099511627775, i64 -549755813887>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 192), align 16
+  store <2 x i64> <i64 -274877906943, i64 -137438953471>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 208), align 16
+  store <2 x i64> <i64 -68719476735, i64 -34359738367>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 224), align 16
+  store <2 x i64> <i64 -17179869183, i64 -8589934591>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 240), align 16
   ret void
 }
 
@@ -639,7 +623,7 @@ bb.y:                                             ; preds = %suspend_restart_bar
 ; Function Attrs: nounwind uwtable
 define internal void @GC_suspend_self_blocked(ptr nofree noundef captures(address) initializes((32, 40), (41, 42)) %0, ptr nofree readnone captures(none) %1) #2 {
 bb.a:
-  %2 = alloca %struct.timeval, align 8            ; 5 uses
+  %2 = alloca %struct.timeval, align 16           ; 4 uses
   %i.a = alloca i32, align 4                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
@@ -657,13 +641,9 @@ bb.a:
   %i.i = load volatile i64, ptr %i.h, align 8
   %i.j = and i64 %i.i, 1
   %.not9 = icmp eq i64 %i.j, 0
-  br i1 %.not9, label %._crit_edge, label %.lr.ph
+  br i1 %.not9, label %._crit_edge, label %bb.b
 
-.lr.ph:                                           ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  br label %bb.b
-
-bb.b:                                             ; preds = %.lr.ph, %GC_lock.exit
+bb.b:                                             ; preds = %bb.a, %GC_lock.exit
   %i.k = load volatile i64, ptr %i.h, align 8     ; 2 uses
   %.b7 = load i1, ptr @GC_need_to_lock, align 4
   br i1 %.b7, label %bb.c, label %bb.d
@@ -681,8 +661,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 
 .lr.ph.i:                                         ; preds = %bb.d, %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #43
-  store i64 0, ptr %2, align 8
-  store i64 25000, ptr %3, align 8
+  store <2 x i64> <i64 0, i64 25000>, ptr %2, align 16
   %i.p = call i32 @select(i32 noundef 0, ptr noundef null, ptr noundef null, ptr noundef null, ptr noundef nonnull %2) #43 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #43
   %i.q = load atomic volatile i64, ptr %i.h acquire, align 8
@@ -1085,23 +1064,18 @@ bb.ab:                                            ; preds = %GC_lock.exit34.thre
 ; Function Attrs: nounwind uwtable
 define internal fastcc void @GC_suspend_self_inner(ptr nofree noundef captures(address) %0, i64 noundef %1) unnamed_addr #2 {
 bb.a:
-  %2 = alloca %struct.timeval, align 8            ; 5 uses
+  %2 = alloca %struct.timeval, align 16           ; 4 uses
   %i.a = alloca i32, align 4                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
   %i.b = call i32 @pthread_setcancelstate(i32 noundef 1, ptr noundef nonnull %i.a) #43 ; 0 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.d = load atomic volatile i64, ptr %i.c acquire, align 8
   %i.e = icmp eq i64 %i.d, %1
-  br i1 %i.e, label %.lr.ph, label %._crit_edge
+  br i1 %i.e, label %bb.b, label %._crit_edge
 
-.lr.ph:                                           ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  br label %bb.b
-
-bb.b:                                             ; preds = %.lr.ph, %bb.b
+bb.b:                                             ; preds = %bb.a, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #43
-  store i64 0, ptr %2, align 8
-  store i64 25000, ptr %3, align 8
+  store <2 x i64> <i64 0, i64 25000>, ptr %2, align 16
   %i.f = call i32 @select(i32 noundef 0, ptr noundef null, ptr noundef null, ptr noundef null, ptr noundef nonnull %2) #43 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #43
   %i.g = load atomic volatile i64, ptr %i.c acquire, align 8
@@ -1504,7 +1478,7 @@ bb.a:
   %.not37 = icmp eq i32 %i.t, 0
   %i.u = select i1 %.not37, i64 0, i64 %2
   %.032 = add i64 %i.u, %i.r
-  %i.v = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i64 %.032, ptr %i.v, align 8
   %i.w = lshr i64 %2, 4                           ; 6 uses
   %i.x = icmp ugt i64 %2, 2063
@@ -1688,8 +1662,7 @@ vector.body:                                      ; preds = %bb.g
   br label %bb.h
 
 .thread:                                          ; preds = %bb.c, %GC_scratch_alloc.exit.i
-  store i64 4096, ptr %i.k, align 8
-  store i64 0, ptr %i.v, align 8
+  store <2 x i64> <i64 4096, i64 0>, ptr %i.k, align 8
   %i.cy = load i8, ptr %i.o, align 1
   %i.cz = or i8 %i.cy, 32
   store i8 %i.cz, ptr %i.o, align 1

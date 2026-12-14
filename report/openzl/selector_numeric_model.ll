@@ -200,11 +200,9 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %1, ptr %i.a, align 8, !tbaa !17
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 6, ptr %i.b, align 8, !tbaa !18
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 13, ptr %2, align 8, !tbaa !19
+  store <2 x i64> <i64 6, i64 13>, ptr %i.b, align 8, !tbaa !18
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store ptr @GENERIC_NUMERIC_FEATURE_LABELS, ptr %i.c, align 8, !tbaa !20
+  store ptr @GENERIC_NUMERIC_FEATURE_LABELS, ptr %i.c, align 8, !tbaa !19
   ret void
 }
 
@@ -232,7 +230,6 @@ attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 !15 = !{!"", !11, i64 0, !11, i64 8, !12, i64 16, !12, i64 24, !14, i64 32}
 !16 = !{!15, !11, i64 0}
 !17 = !{!15, !11, i64 8}
-!18 = !{!15, !12, i64 16}
-!19 = !{!15, !12, i64 24}
-!20 = !{!15, !14, i64 32}
+!18 = !{!12, !12, i64 0}
+!19 = !{!15, !14, i64 32}
 end_hunk_0

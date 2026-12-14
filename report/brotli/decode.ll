@@ -205,8 +205,8 @@ define internal fastcc range(i32 -31, 3) i32 @ReadHuffmanCode(i64 noundef %0, i6
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 19 uses
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 14 uses
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 6 uses
-  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 904 ; 11 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %4, i64 896 ; 9 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 904 ; 10 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %4, i64 896 ; 8 uses
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 2634 ; 8 uses
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 2616 ; 3 uses
   switch i32 %.promoted197, label %.critedge [
@@ -490,15 +490,14 @@ bb.k:                                             ; preds = %bb.j, %ReadSimpleHu
   br label %.critedge
 
 .thread305:                                       ; preds = %bb.b
-  store i64 32, ptr %i.g, align 8, !tbaa !157
-  store i64 0, ptr %i.h, align 8, !tbaa !158
+  store <2 x i64> <i64 0, i64 32>, ptr %i.h, align 8, !tbaa !36
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(30) %i.j, i8 0, i64 30, i1 false)
   store i32 4, ptr %i.b, align 8, !tbaa !66
   br label %.lr.ph77.i103
 
 bb.l:                                             ; preds = %.peel.begin
-  %.pre234 = load i64, ptr %i.h, align 8, !tbaa !158 ; 2 uses
-  %.pre235 = load i64, ptr %i.g, align 8, !tbaa !157 ; 2 uses
+  %.pre234 = load i64, ptr %i.h, align 8, !tbaa !157 ; 2 uses
+  %.pre235 = load i64, ptr %i.g, align 8, !tbaa !158 ; 2 uses
   %.pre236 = load i64, ptr %i.c, align 8, !tbaa !64 ; 2 uses
   %i.cv = icmp ult i64 %.pre236, 18
   br i1 %i.cv, label %.lr.ph77.i103, label %._crit_edge.i101
@@ -573,8 +572,8 @@ bb.p:                                             ; preds = %bb.o, %bb.n
 
 .thread62.i:                                      ; preds = %bb.p
   store i64 %.03675.i, ptr %i.c, align 8, !tbaa !64
-  store i64 %.03971.i, ptr %i.h, align 8, !tbaa !158
-  store i64 %.03773.i, ptr %i.g, align 8, !tbaa !157
+  store i64 %.03971.i, ptr %i.h, align 8, !tbaa !157
+  store i64 %.03773.i, ptr %i.g, align 8, !tbaa !158
   store i32 4, ptr %i.b, align 8, !tbaa !66
   br label %.critedge
 
@@ -646,19 +645,16 @@ ReadCodeLengthCodeLengths.exit:                   ; preds = %._crit_edge.i101
   store <4 x i32> <i32 -4, i32 -3, i32 -2, i32 -1>, ptr %i.fa, align 8, !tbaa !44
   store <8 x i16> splat (i16 -1), ptr %i.ez, align 2, !tbaa !98
   %i.fb = getelementptr inbounds nuw i8, ptr %4, i64 888
-  store i64 0, ptr %i.fb, align 8, !tbaa !156
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 880
-  store i64 8, ptr %5, align 8, !tbaa !159
-  store i64 0, ptr %i.h, align 8, !tbaa !158
+  store <2 x i64> zeroinitializer, ptr %i.fb, align 8, !tbaa !36
   %i.fc = getelementptr inbounds nuw i8, ptr %4, i64 872
-  store i64 0, ptr %i.fc, align 8, !tbaa !160
-  store i64 32768, ptr %i.g, align 8, !tbaa !157
+  store <2 x i64> <i64 0, i64 8>, ptr %i.fc, align 8, !tbaa !36
+  store i64 32768, ptr %i.g, align 8, !tbaa !158
   store i32 5, ptr %i.b, align 8, !tbaa !66
   br label %.loopexit162
 
 .loopexit162.loopexit:                            ; preds = %.peel.begin
-  %.pre239.pre = load i64, ptr %i.g, align 8, !tbaa !157
-  %.pre238.pre = load i64, ptr %i.h, align 8, !tbaa !158
+  %.pre239.pre = load i64, ptr %i.g, align 8, !tbaa !158
+  %.pre238.pre = load i64, ptr %i.h, align 8, !tbaa !157
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %4, i64 888
   %.pre237 = load i64, ptr %.phi.trans.insert, align 8, !tbaa !156
   %.phi.trans.insert240 = getelementptr inbounds nuw i8, ptr %4, i64 880
@@ -687,7 +683,7 @@ ReadCodeLengthCodeLengths.exit:                   ; preds = %._crit_edge.i101
 
 .loopexit162.ReadSymbolCodeLengths.exit.thread_crit_edge: ; preds = %.loopexit162
   %.pre246 = load i64, ptr %i.fj, align 8, !tbaa !156
-  %.pr.pre.pre = load i64, ptr %i.g, align 8, !tbaa !157
+  %.pr.pre.pre = load i64, ptr %i.g, align 8, !tbaa !158
   br label %ReadSymbolCodeLengths.exit.thread
 
 .preheader.i108:                                  ; preds = %.loopexit162
@@ -904,15 +900,15 @@ ProcessRepeatedCodeLength.exit.i:                 ; preds = %.unr-lcssa, %bb.z, 
 
 ReadSymbolCodeLengths.exit.thread150:             ; preds = %.thread.i, %ProcessRepeatedCodeLength.exit.i, %.preheader.i108
   %.075106.lcssa.sink.i.ph = phi i64 [ %i.fg, %.preheader.i108 ], [ 1048575, %.thread.i ], [ %.176.i, %ProcessRepeatedCodeLength.exit.i ] ; 2 uses
-  store i64 %.075106.lcssa.sink.i.ph, ptr %i.g, align 8, !tbaa !157
+  store i64 %.075106.lcssa.sink.i.ph, ptr %i.g, align 8, !tbaa !158
   br label %thread-pre-split
 
 ReadSymbolCodeLengths.exit:                       ; preds = %bb.s
   store i64 %.082104.i, ptr %i.fj, align 8, !tbaa !156
-  store i64 %.078105.i, ptr %i.h, align 8, !tbaa !158
+  store i64 %.078105.i, ptr %i.h, align 8, !tbaa !157
   store i64 %.072107.i, ptr %i.fk, align 8, !tbaa !159
   store i64 %.0108.i, ptr %i.fl, align 8, !tbaa !160
-  store i64 %.075106.i, ptr %i.g, align 8, !tbaa !157
+  store i64 %.075106.i, ptr %i.g, align 8, !tbaa !158
   br label %ReadSymbolCodeLengths.exit.thread
 
 ReadSymbolCodeLengths.exit.thread:                ; preds = %.loopexit162.ReadSymbolCodeLengths.exit.thread_crit_edge, %ReadSymbolCodeLengths.exit
@@ -1315,8 +1311,8 @@ attributes #22 = { nounwind allocsize(0) }
 !154 = distinct !{!154, !45}
 !155 = distinct !{!155, !89}
 !156 = !{!63, !17, i64 40}
-!157 = !{!63, !17, i64 56}
-!158 = !{!63, !17, i64 48}
+!157 = !{!63, !17, i64 48}
+!158 = !{!63, !17, i64 56}
 !159 = !{!63, !17, i64 32}
 !160 = !{!63, !17, i64 24}
 !161 = !{!26, !14, i64 756}

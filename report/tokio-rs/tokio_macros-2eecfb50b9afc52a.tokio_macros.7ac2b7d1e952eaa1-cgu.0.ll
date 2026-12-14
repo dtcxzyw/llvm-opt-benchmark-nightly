@@ -202,13 +202,13 @@ bb.c:                                             ; preds = %bb.a
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvXs4_Csfr4kGEjnBfC_11proc_macro2NtB6_11TokenStreamINtNtNtNtCs3oUPovFnLWP_4core4iter6traits7collect6ExtendNtB6_9TokenTreeE6extendAB1I_j1_ECsaxs130FOtor_12tokio_macros(ptr align 8 %0, ptr nofree readonly align 8 captures(none) %1) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [48 x i8], align 8                ; 6 uses
+  %i.a = alloca [48 x i8], align 16               ; 5 uses
   %i.b = alloca [8 x i8], align 8                 ; 4 uses
   %i.c = alloca [32 x i8], align 8                ; 5 uses
   %i.d = alloca [32 x i8], align 8                ; 4 uses
   %i.e = alloca [20 x i8], align 4                ; 4 uses
   %i.f = alloca [32 x i8], align 8                ; 5 uses
-  %i.g = alloca [48 x i8], align 8                ; 8 uses
+  %i.g = alloca [48 x i8], align 16               ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
@@ -245,10 +245,8 @@ bb.d:                                             ; preds = %bb.c
 _RINvXsa_NtCsfr4kGEjnBfC_11proc_macro28fallbackNtB6_11TokenStreamINtNtNtNtCs3oUPovFnLWP_4core4iter6traits7collect6ExtendNtB8_9TokenTreeE6extendAB1T_j1_ECsaxs130FOtor_12tokio_macros.exit.i: ; preds = %bb.b
   store ptr %i.k, ptr %i.b, align 8
   %.sroa.36.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.36.0..sroa_idx.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i64 32, i1 false)
-  store i64 0, ptr %i.a, align 8, !alias.scope !84
-  %.sroa.25.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %.sroa.25.0..sroa_idx.i.i.i, align 8, !alias.scope !84
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %.sroa.36.0..sroa_idx.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i64 32, i1 false)
+  store <2 x i64> <i64 0, i64 1>, ptr %i.a, align 16, !alias.scope !84
   call void @_RINvYINtNtNtCs3oUPovFnLWP_4core5array4iter8IntoIterNtCsfr4kGEjnBfC_11proc_macro29TokenTreeKj1_ENtNtNtNtBa_4iter6traits8iterator8Iterator8for_eachNCINvXsa_NtBP_8fallbackNtB2s_11TokenStreamINtNtB1z_7collect6ExtendBN_E6extendABN_B1r_E0ECsaxs130FOtor_12tokio_macros(ptr nonnull align 8 %i.a, ptr nonnull align 8 %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
@@ -256,10 +254,8 @@ _RINvXsa_NtCsfr4kGEjnBfC_11proc_macro28fallbackNtB6_11TokenStreamINtNtNtNtCs3oUP
 
 bb.e:                                             ; preds = %bb.a
   %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.3.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 32, i1 false)
-  store i64 0, ptr %i.g, align 8
-  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  store i64 1, ptr %.sroa.2.0..sroa_idx.i, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %.sroa.3.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 32, i1 false)
+  store <2 x i64> <i64 0, i64 1>, ptr %i.g, align 16
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.k, %bb.e

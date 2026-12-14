@@ -205,10 +205,8 @@ bb.cs:                                            ; preds = %bb.cr
 
 _RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecNtNtCsdftwklc2oBO_7similar5types6DiffOpE8push_mutBJ_.exit.i.i.i.i: ; preds = %bb.cs, %bb.cr
   %i.wo = load ptr, ptr %.sroa.411.0..sroa_idx.i, align 8, !alias.scope !1129, !noalias !986, !nonnull !5, !noundef !5
-  %i.wp = getelementptr inbounds nuw [40 x i8], ptr %i.wo, i64 %i.wl ; 4 uses
-  store i64 1, ptr %i.wp, align 8, !noalias !1131
-  %.sroa.4187.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.wp, i64 8
-  store i64 0, ptr %.sroa.4187.0..sroa_idx.i.i.i.i, align 8, !noalias !1131
+  %i.wp = getelementptr inbounds nuw [40 x i8], ptr %i.wo, i64 %i.wl ; 3 uses
+  store <2 x i64> <i64 1, i64 0>, ptr %i.wp, align 8, !noalias !1131
   %.sroa.5188.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.wp, i64 16
   store i64 %.val24, ptr %.sroa.5188.0..sroa_idx.i.i.i.i, align 8, !noalias !1131
   %.sroa.6189.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.wp, i64 24
@@ -611,9 +609,7 @@ bb.at:                                            ; preds = %bb.ar
   br label %.loopexit.i
 
 .loopexit.i:                                      ; preds = %bb.at, %.sink.split.i.i
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %0, align 8, !alias.scope !10762
-  store i64 0, ptr %1, align 8, !alias.scope !10762
+  store <2 x i64> <i64 1, i64 0>, ptr %0, align 8, !alias.scope !10762
   br label %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i
 
 bb.au:                                            ; preds = %bb.as

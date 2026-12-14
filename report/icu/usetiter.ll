@@ -139,8 +139,6 @@ declare void @_ZN6icu_787UObjectD2Ev(ptr noundef nonnull align 8 dead_on_return(
 define void @_ZN6icu_7818UnicodeSetIteratorC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(64) initializes((0, 8), (16, 64)) %0) unnamed_addr #3 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN6icu_7818UnicodeSetIteratorE, i64 16), ptr %0, align 8, !tbaa !9
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr null, ptr %1, align 8, !tbaa !16
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 56
   store ptr null, ptr %i.a, align 8, !tbaa !15
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -150,7 +148,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 0, ptr %i.d, align 8, !tbaa !22
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr null, ptr %i.e, align 8, !tbaa !23
+  store <2 x ptr> splat (ptr null), ptr %i.e, align 8, !tbaa !37
   ret void
 }
 
@@ -442,7 +440,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   store ptr getelementptr inbounds nuw inrange(-16, 88) (i8, ptr @_ZTVN6icu_7813UnicodeStringE, i64 16), ptr %i.i, align 8, !tbaa !9
   %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 8
-  store i16 2, ptr %i.k, align 8, !tbaa !37
+  store i16 2, ptr %i.k, align 8, !tbaa !38
   store ptr %i.i, ptr %i.f, align 8, !tbaa !15
   %.pre = load i32, ptr %i.d, align 8, !tbaa !26
   br label %.thread
@@ -452,7 +450,7 @@ bb.d:                                             ; preds = %bb.c
   %i.m = phi ptr [ %i.i, %bb.d ], [ %i.g, %bb.b ] ; 4 uses
   tail call void @_ZN6icu_7813UnicodeString7unBogusEv(ptr noundef nonnull align 8 dereferenceable(64) %i.m)
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  %i.o = load i16, ptr %i.n, align 8, !tbaa !37   ; 2 uses
+  %i.o = load i16, ptr %i.n, align 8, !tbaa !38   ; 2 uses
   %i.p = icmp slt i16 %i.o, 0
   %i.q = ashr i16 %i.o, 5
   %i.r = sext i16 %i.q to i32
@@ -533,5 +531,6 @@ attributes #7 = { nounwind }
 !34 = !{!"p1 _ZTSN6icu_7820UnicodeSetStringSpanE", !11, i64 0}
 !35 = !{!"_ZTSN6icu_7810UnicodeSetE", !29, i64 0, !30, i64 16, !5, i64 24, !5, i64 28, !4, i64 32, !31, i64 40, !30, i64 48, !5, i64 56, !32, i64 64, !5, i64 72, !33, i64 80, !34, i64 88, !4, i64 96}
 !36 = !{!35, !33, i64 80}
-!37 = !{!4, !4, i64 0}
+!37 = !{!11, !11, i64 0}
+!38 = !{!4, !4, i64 0}
 end_hunk_0

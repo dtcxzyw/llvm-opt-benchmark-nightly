@@ -25,9 +25,7 @@ define dso_local noundef i32 @crypto_hash_sha3256_init(ptr noundef nonnull %0) l
 bb.a:
   tail call void @crypto_core_keccak1600_init(ptr noundef nonnull %0) #5
   %i.a = getelementptr i8, ptr %0, i64 224
-  store i64 0, ptr %i.a, align 16
-  %1 = getelementptr i8, ptr %0, i64 232
-  store i64 136, ptr %1, align 8
+  store <2 x i64> <i64 0, i64 136>, ptr %i.a, align 16
   %i.b = getelementptr i8, ptr %0, i64 240
   store i64 32, ptr %i.b, align 16
   %i.c = getelementptr i8, ptr %0, i64 248
@@ -172,9 +170,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #5
   call void @crypto_core_keccak1600_init(ptr noundef nonnull %3) #5
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 224 ; 4 uses
-  store i64 0, ptr %i.a, align 16
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 232 ; 3 uses
-  store i64 136, ptr %i.b, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 232 ; 2 uses
+  store <2 x i64> <i64 0, i64 136>, ptr %i.a, align 16
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 240
   store i64 32, ptr %i.c, align 16
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 248
@@ -242,9 +239,7 @@ define dso_local noundef i32 @crypto_hash_sha3512_init(ptr noundef nonnull %0) l
 bb.a:
   tail call void @crypto_core_keccak1600_init(ptr noundef nonnull %0) #5
   %i.a = getelementptr i8, ptr %0, i64 224
-  store i64 0, ptr %i.a, align 16
-  %1 = getelementptr i8, ptr %0, i64 232
-  store i64 72, ptr %1, align 8
+  store <2 x i64> <i64 0, i64 72>, ptr %i.a, align 16
   %i.b = getelementptr i8, ptr %0, i64 240
   store i64 64, ptr %i.b, align 16
   %i.c = getelementptr i8, ptr %0, i64 248
@@ -324,9 +319,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #5
   call void @crypto_core_keccak1600_init(ptr noundef nonnull %3) #5
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 224 ; 4 uses
-  store i64 0, ptr %i.a, align 16
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 232 ; 3 uses
-  store i64 72, ptr %i.b, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 232 ; 2 uses
+  store <2 x i64> <i64 0, i64 72>, ptr %i.a, align 16
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 240
   store i64 64, ptr %i.c, align 16
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 248

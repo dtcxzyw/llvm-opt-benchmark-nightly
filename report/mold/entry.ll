@@ -126,9 +126,8 @@ bb.a:
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN4mold12mold_versionB5cxx11E, i64 16), ptr @_ZN4mold12mold_versionB5cxx11E, align 8, !tbaa !20
   %i.a = tail call noalias noundef nonnull dereferenceable(79) ptr @_Znwm(i64 noundef 79) #11 ; 3 uses
   store ptr %i.a, ptr @_ZN4mold12mold_versionB5cxx11E, align 8, !tbaa !13
-  store i64 78, ptr getelementptr inbounds nuw (i8, ptr @_ZN4mold12mold_versionB5cxx11E, i64 16), align 8, !tbaa !14
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(78) %i.a, ptr noundef nonnull align 1 dereferenceable(78) @.str, i64 78, i1 false)
-  store i64 78, ptr getelementptr inbounds nuw (i8, ptr @_ZN4mold12mold_versionB5cxx11E, i64 8), align 8, !tbaa !21
+  store <2 x i64> splat (i64 78), ptr getelementptr inbounds nuw (i8, ptr @_ZN4mold12mold_versionB5cxx11E, i64 8), align 8, !tbaa !14
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 78
   store i8 0, ptr %i.b, align 1, !tbaa !14
   %i.c = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN4mold12mold_versionB5cxx11E, ptr nonnull @__dso_handle) #9 ; 0 uses
@@ -173,5 +172,4 @@ attributes #11 = { builtin nounwind allocsize(0) }
 !18 = !{!17, !16, i64 0}
 !19 = !{!17, !16, i64 16}
 !20 = !{!10, !9, i64 0}
-!21 = !{!12, !11, i64 8}
 end_hunk_0

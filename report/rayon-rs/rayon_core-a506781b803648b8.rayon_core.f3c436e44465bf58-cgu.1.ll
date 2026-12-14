@@ -55,7 +55,7 @@ define hidden void @_RINvMs4_NtCskVyUMSjkkSy_10rayon_core8registryNtB6_8Registry
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %i.b = alloca [32 x i8], align 8                ; 9 uses
-  %i.c = alloca [640 x i8], align 128             ; 19 uses
+  %i.c = alloca [640 x i8], align 128             ; 18 uses
   %i.d = alloca [104 x i8], align 8               ; 4 uses
   %i.e = alloca [104 x i8], align 8               ; 4 uses
   %i.f = alloca [384 x i8], align 128             ; 5 uses
@@ -194,9 +194,7 @@ bb.l:                                             ; preds = %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.539)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n)
-  store i64 1, ptr %i.c, align 128
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %i.c, align 128
   %i.at = getelementptr inbounds nuw i8, ptr %i.c, i64 128
   store i64 0, ptr %i.at, align 128
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 136
@@ -599,7 +597,7 @@ define internal fastcc { ptr, ptr } @_RNvMs8_NtCskVyUMSjkkSy_10rayon_core8regist
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 7 uses
   %i.b = alloca [32 x i8], align 16               ; 6 uses
-  %i.c = alloca [56 x i8], align 8                ; 10 uses
+  %i.c = alloca [56 x i8], align 8                ; 9 uses
   %i.d = alloca [1 x i8], align 1                 ; 6 uses
   %i.e = alloca [24 x i8], align 8                ; 7 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 280
@@ -668,7 +666,6 @@ bb.e:                                             ; preds = %_RNvMs8_NtCskVyUMSj
   %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %.sroa.6.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  %.sroa.7.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   %.sroa.8.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 40
   %i.z = getelementptr inbounds nuw i8, ptr %i.c, i64 48 ; 2 uses
   %.sroa.415.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
@@ -694,8 +691,7 @@ bb.f:                                             ; preds = %bb.g, %.preheader.i
   store i64 1, ptr %i.c, align 8
   store i64 %i.ak, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8
   store i64 %i.u, ptr %.sroa.5.0..sroa_idx.i.i.i, align 8
-  store i64 1, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8
-  store i64 0, ptr %.sroa.7.0..sroa_idx.i.i.i, align 8
+  store <2 x i64> <i64 1, i64 0>, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8
   store i64 %i.ak, ptr %.sroa.8.0..sroa_idx.i.i.i, align 8
   store ptr %0, ptr %i.z, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)

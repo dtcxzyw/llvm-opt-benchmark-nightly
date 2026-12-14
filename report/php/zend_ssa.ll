@@ -204,7 +204,7 @@ bb.cj:                                            ; preds = %bb.ci
   %i.os = add nsw i32 %i.or, -5                   ; 3 uses
   %i.ot = icmp eq i8 %i.eb, 37
   %i.ou = trunc nuw nsw i64 %indvars.iv.i to i32  ; 3 uses
-  %i.ov = call fastcc ptr @add_pi(ptr noundef %0, ptr noundef nonnull readonly %5, ptr noundef nonnull readonly %4, i32 noundef %i.ou, i32 noundef %.0451.i, i32 noundef %i.os) ; 14 uses
+  %i.ov = call fastcc ptr @add_pi(ptr noundef %0, ptr noundef nonnull readonly %5, ptr noundef nonnull readonly %4, i32 noundef %i.ou, i32 noundef %.0451.i, i32 noundef %i.os) ; 13 uses
   %.not516.i = icmp eq ptr %i.ov, null            ; 2 uses
   br i1 %i.ot, label %bb.ck, label %bb.co
 
@@ -253,9 +253,7 @@ bb.cp:                                            ; preds = %bb.co
   %i.pj = getelementptr inbounds nuw i8, ptr %i.ov, i64 16
   %i.pk = getelementptr inbounds nuw i8, ptr %i.ov, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.pk, i8 -1, i64 16, i1 false), !tbaa !18
-  store i64 1, ptr %i.pj, align 8, !tbaa !163
-  %6 = getelementptr inbounds nuw i8, ptr %i.ov, i64 24
-  store i64 1, ptr %6, align 8, !tbaa !164
+  store <2 x i64> splat (i64 1), ptr %i.pj, align 8, !tbaa !86
   %i.pl = getelementptr inbounds nuw i8, ptr %i.ov, i64 32
   store i8 0, ptr %i.pl, align 8, !tbaa !165
   %i.pm = getelementptr inbounds nuw i8, ptr %i.ov, i64 33
@@ -267,7 +265,7 @@ bb.cp:                                            ; preds = %bb.co
   br label %bb.cq
 
 bb.cq:                                            ; preds = %bb.cp, %bb.co
-  %i.pp = call fastcc ptr @add_pi(ptr noundef %0, ptr noundef nonnull readonly %5, ptr noundef nonnull readonly %4, i32 noundef %i.ou, i32 noundef %.0452.i, i32 noundef %i.os) ; 8 uses
+  %i.pp = call fastcc ptr @add_pi(ptr noundef %0, ptr noundef nonnull readonly %5, ptr noundef nonnull readonly %4, i32 noundef %i.ou, i32 noundef %.0452.i, i32 noundef %i.os) ; 7 uses
   %.not515.i = icmp eq ptr %i.pp, null
   br i1 %.not515.i, label %.critedge.i, label %bb.cr
 
@@ -275,9 +273,7 @@ bb.cr:                                            ; preds = %bb.cq
   %i.pq = getelementptr inbounds nuw i8, ptr %i.pp, i64 16
   %i.pr = getelementptr inbounds nuw i8, ptr %i.pp, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.pr, i8 -1, i64 16, i1 false), !tbaa !18
-  store i64 1, ptr %i.pq, align 8, !tbaa !163
-  %7 = getelementptr inbounds nuw i8, ptr %i.pp, i64 24
-  store i64 1, ptr %7, align 8, !tbaa !164
+  store <2 x i64> splat (i64 1), ptr %i.pq, align 8, !tbaa !86
   %i.ps = getelementptr inbounds nuw i8, ptr %i.pp, i64 32
   store i8 0, ptr %i.ps, align 8, !tbaa !165
   %i.pt = getelementptr inbounds nuw i8, ptr %i.pp, i64 33

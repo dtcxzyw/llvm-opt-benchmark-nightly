@@ -205,10 +205,8 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.b
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.r = sext i32 %i.n to i64
-  %i.s = getelementptr inbounds [16 x i8], ptr %i.q, i64 %i.r ; 2 uses
-  store i64 0, ptr %i.s, align 8, !tbaa !63
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.s, i64 8
-  store i64 -1, ptr %.sroa.2.0..sroa_idx, align 8, !tbaa !63
+  %i.s = getelementptr inbounds [16 x i8], ptr %i.q, i64 %i.r
+  store <2 x i64> <i64 0, i64 -1>, ptr %i.s, align 8, !tbaa !63
   %i.t = add nsw i32 %i.n, 1
   store i32 %i.t, ptr %i.m, align 8, !tbaa !93
   store i32 0, ptr %i.a, align 4, !tbaa !92

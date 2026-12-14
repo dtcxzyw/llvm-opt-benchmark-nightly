@@ -204,7 +204,7 @@ bb.a:
   %4 = alloca %struct.ZL_ErrorContext, align 8    ; 6 uses
   %i.a = alloca i32, align 4                      ; 6 uses
   %5 = alloca %struct.ZL_ErrorContext, align 8    ; 8 uses
-  %6 = alloca %struct.DTransform_s, align 8       ; 19 uses
+  %6 = alloca %struct.DTransform_s, align 8       ; 18 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #13
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false)
@@ -385,14 +385,12 @@ bb.l:                                             ; preds = %DTM_storeStreamType
   %i.ci = load i64, ptr %i.bv, align 8, !tbaa !99
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #13
   store i32 %i.bh, ptr %6, align 8, !tbaa !25
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i32 0, ptr %.sroa.5.0..sroa_idx, align 4
-  %.sroa.522.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store ptr %.sroa.522.0.ph, ptr %.sroa.522.0..sroa_idx.a, align 8, !tbaa !31
-  %.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store i64 1, ptr %.sroa.6.0..sroa_idx.a, align 8, !tbaa !44
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 24
-  store i64 0, ptr %.sroa.7.0..sroa_idx, align 8
+  %.sroa.522.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 4
+  store i32 0, ptr %.sroa.522.0..sroa_idx.a, align 4
+  %.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store ptr %.sroa.522.0.ph, ptr %.sroa.6.0..sroa_idx.a, align 8, !tbaa !31
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 16
+  store <2 x i64> <i64 1, i64 0>, ptr %.sroa.7.0..sroa_idx, align 8
   %.sroa.723.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 32
   store ptr %.sroa.723.0.ph, ptr %.sroa.723.0..sroa_idx, align 8, !tbaa !31
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 40
@@ -511,7 +509,7 @@ bb.a:
   %4 = alloca %struct.ZL_ErrorContext, align 8    ; 6 uses
   %i.a = alloca i32, align 4                      ; 6 uses
   %5 = alloca %struct.ZL_ErrorContext, align 8    ; 9 uses
-  %6 = alloca %struct.DTransform_s, align 8       ; 20 uses
+  %6 = alloca %struct.DTransform_s, align 8       ; 19 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #13
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false)
@@ -739,14 +737,12 @@ bb.p:                                             ; preds = %DTM_storeStreamType
   %i.cy = load i64, ptr %i.cl, align 8, !tbaa !110
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #13
   store i32 %i.bh, ptr %6, align 8, !tbaa !25
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i32 0, ptr %.sroa.5.0..sroa_idx, align 4
-  %.sroa.530.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store ptr %.sroa.530.0.ph, ptr %.sroa.530.0..sroa_idx.a, align 8, !tbaa !31
-  %.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store i64 1, ptr %.sroa.6.0..sroa_idx.a, align 8, !tbaa !44
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 24
-  store i64 0, ptr %.sroa.7.0..sroa_idx, align 8
+  %.sroa.530.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 4
+  store i32 0, ptr %.sroa.530.0..sroa_idx.a, align 4
+  %.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store ptr %.sroa.530.0.ph, ptr %.sroa.6.0..sroa_idx.a, align 8, !tbaa !31
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 16
+  store <2 x i64> <i64 1, i64 0>, ptr %.sroa.7.0..sroa_idx, align 8
   %.sroa.731.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 32
   store ptr %.sroa.731.0.ph, ptr %.sroa.731.0..sroa_idx, align 8, !tbaa !31
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 40

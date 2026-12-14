@@ -204,9 +204,7 @@ bb.e:                                             ; preds = %bb.c
 
 bb.f:                                             ; preds = %bb.e
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -72, ptr %i.n, align 8, !tbaa !62, !alias.scope !120
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 -2, ptr %6, align 8, !tbaa !63, !alias.scope !120
+  store <2 x i64> <i64 -72, i64 -2>, ptr %i.n, align 8, !tbaa !31, !alias.scope !120
   br label %.critedge
 
 bb.g:                                             ; preds = %bb.e
@@ -269,9 +267,7 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.l
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -72, ptr %i.ak, align 8, !tbaa !62, !alias.scope !121
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 -2, ptr %7, align 8, !tbaa !63, !alias.scope !121
+  store <2 x i64> <i64 -72, i64 -2>, ptr %i.ak, align 8, !tbaa !31, !alias.scope !121
   br label %.critedge
 
 bb.n:                                             ; preds = %bb.l
@@ -674,11 +670,9 @@ ZSTD_createDDictHashSet.exit.thread:              ; preds = %ZSTD_customMalloc.e
   br label %ZSTD_DDictHashSet_addDDict.exit.thread
 
 .thread:                                          ; preds = %ZSTD_customCalloc.exit.i, %ZSTD_customCalloc.exit.thread27.i
-  %.0.i192131.i = phi ptr [ %i.r, %ZSTD_customCalloc.exit.thread27.i ], [ %i.q, %ZSTD_customCalloc.exit.i ] ; 6 uses
-  %2 = getelementptr inbounds nuw i8, ptr %.0.i192131.i, i64 8
-  store i64 64, ptr %2, align 8, !tbaa !93
-  %i.v = getelementptr inbounds nuw i8, ptr %.0.i192131.i, i64 16
-  store i64 0, ptr %i.v, align 8, !tbaa !141
+  %.0.i192131.i = phi ptr [ %i.r, %ZSTD_customCalloc.exit.thread27.i ], [ %i.q, %ZSTD_customCalloc.exit.i ] ; 5 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %.0.i192131.i, i64 8
+  store <2 x i64> <i64 64, i64 0>, ptr %i.v, align 8, !tbaa !53
   store ptr %.0.i192131.i, ptr %i.m, align 8, !tbaa !37
   %i.w = getelementptr inbounds nuw i8, ptr %.0.i192131.i, i64 16
   %i.x = getelementptr inbounds nuw i8, ptr %.0.i192131.i, i64 8

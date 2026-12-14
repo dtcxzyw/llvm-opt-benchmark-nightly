@@ -204,7 +204,7 @@ bb.a:
   %i.b = alloca [4 x i8], align 4                 ; 5 uses
   %i.c = alloca [2058 x i8], align 16             ; 6 uses
   %3 = alloca %struct.m_area_tag, align 8         ; 7 uses
-  %4 = alloca %struct.m_area_tag, align 8         ; 7 uses
+  %4 = alloca %struct.m_area_tag, align 8         ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #13
   %.not = icmp eq ptr %0, null
@@ -607,13 +607,11 @@ bb.bc:                                            ; preds = %bb.bb
   %i.jo = getelementptr inbounds nuw i8, ptr %3, i64 16
   store i64 0, ptr %i.jo, align 8, !tbaa !95
   store ptr %i.c, ptr %4, align 8, !tbaa !93
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
-  store i64 2058, ptr %5, align 8, !tbaa !94
-  %i.jp = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i64 0, ptr %i.jp, align 8, !tbaa !95
+  %i.jp = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
+  store <2 x i64> <i64 2058, i64 0>, ptr %i.jp, align 8, !tbaa !96
   %i.jq = call i32 @encoding_normalize_toascii(ptr noundef nonnull %3, ptr noundef nonnull %i.jm, ptr noundef nonnull %4) #13
   %i.jr = icmp sgt i32 %i.jq, -1
-  %i.js = load i64, ptr %5, align 8
+  %i.js = load i64, ptr %i.jp, align 8
   %i.jt = icmp sgt i64 %i.js, 0
   %or.cond23 = select i1 %i.jr, i1 %i.jt, i1 false
   br i1 %or.cond23, label %bb.bd, label %.thread272
@@ -627,7 +625,7 @@ bb.bd:                                            ; preds = %bb.bc
   br i1 %.not224, label %bb.be, label %bb.bi
 
 bb.be:                                            ; preds = %bb.bd
-  %i.jy = load i64, ptr %5, align 8, !tbaa !94    ; 2 uses
+  %i.jy = load i64, ptr %i.jp, align 8, !tbaa !94 ; 2 uses
   %i.jz = icmp sgt i64 %i.jy, 0
   br i1 %i.jz, label %bb.bf, label %bb.bh
 
@@ -821,4 +819,5 @@ attributes #16 = { nounwind willreturn memory(none) }
 !93 = !{!92, !10, i64 0}
 !94 = !{!92, !14, i64 8}
 !95 = !{!92, !14, i64 16}
+!96 = !{!14, !14, i64 0}
 end_hunk_1

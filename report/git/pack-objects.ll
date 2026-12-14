@@ -205,10 +205,8 @@ bb.sm:                                            ; preds = %st_mult.exit.i.i.i.
   %i.cqi = phi i32 [ %i.cps, %._crit_edge.i.i.i.i ], [ %.pre8.i.i.i.i, %st_mult.exit.i.i.i.i306 ] ; 2 uses
   %i.cqj = phi ptr [ %.pre.i.i.i.i308, %._crit_edge.i.i.i.i ], [ %i.cqh, %st_mult.exit.i.i.i.i306 ]
   %i.cqk = sext i32 %i.cqi to i64
-  %i.cql = getelementptr inbounds [16 x i8], ptr %i.cqj, i64 %i.cqk ; 2 uses
-  store i64 12, ptr %i.cql, align 8, !tbaa !376
-  %32 = getelementptr inbounds nuw i8, ptr %i.cql, i64 8
-  store i64 0, ptr %32, align 8, !tbaa !375
+  %i.cql = getelementptr inbounds [16 x i8], ptr %i.cqj, i64 %i.cqk
+  store <2 x i64> <i64 12, i64 0>, ptr %i.cql, align 8, !tbaa !46
   %i.cqm = add nsw i32 %i.cqi, 1
   store i32 %i.cqm, ptr @reused_chunks_nr, align 4, !tbaa !65
   br label %record_reused_object.exit.i.i.i
@@ -306,7 +304,7 @@ bb.st:                                            ; preds = %bb.ss
   br i1 %.not49.i.i, label %bb.sy, label %bb.su
 
 bb.su:                                            ; preds = %bb.st
-  %i.cry = load ptr, ptr %i.cre, align 8, !tbaa !377 ; 3 uses
+  %i.cry = load ptr, ptr %i.cre, align 8, !tbaa !376 ; 3 uses
   %.not50.i.i = icmp eq ptr %i.cry, null
   br i1 %.not50.i.i, label %bb.sv, label %bb.sw
 
@@ -402,7 +400,7 @@ bb.te:                                            ; preds = %st_mult.exit.i.i56.
   %i.cth = phi ptr [ %.pre.i.i68.i.i, %._crit_edge.i.i67.i.i ], [ %i.ctf, %st_mult.exit.i.i56.i.i ]
   %i.cti = sext i32 %i.ctg to i64
   %i.ctj = getelementptr inbounds [16 x i8], ptr %i.cth, i64 %i.cti ; 2 uses
-  store i64 %i.csk, ptr %i.ctj, align 8, !tbaa !376
+  store i64 %i.csk, ptr %i.ctj, align 8, !tbaa !377
   %i.ctk = getelementptr inbounds nuw i8, ptr %i.ctj, i64 8
   store i64 %i.csp, ptr %i.ctk, align 8, !tbaa !375
   %i.ctl = add nsw i32 %i.ctg, 1
@@ -516,7 +514,7 @@ bb.tq:                                            ; preds = %bb.tr, %.lr.ph.i71.
   %i.cuv = add nuw nsw i32 %i.cuu, %.01730.i.i.i.i ; 3 uses
   %i.cuw = zext nneg i32 %i.cuv to i64
   %i.cux = getelementptr inbounds nuw [16 x i8], ptr %i.cus, i64 %i.cuw ; 2 uses
-  %i.cuy = load i64, ptr %i.cux, align 8, !tbaa !376 ; 2 uses
+  %i.cuy = load i64, ptr %i.cux, align 8, !tbaa !377 ; 2 uses
   %.not25.i.i.i.i = icmp eq i64 %i.csk, %i.cuy
   br i1 %.not25.i.i.i.i, label %.thread.i.i.i.i, label %bb.tr
 
@@ -559,7 +557,7 @@ bb.tt:                                            ; preds = %bb.tu, %.lr.ph.i75.
   %i.cvi = add nuw nsw i32 %i.cvh, %.01730.i77.i.i.i ; 3 uses
   %i.cvj = zext nneg i32 %i.cvi to i64
   %i.cvk = getelementptr inbounds nuw [16 x i8], ptr %i.cus, i64 %i.cvj ; 2 uses
-  %i.cvl = load i64, ptr %i.cvk, align 8, !tbaa !376 ; 2 uses
+  %i.cvl = load i64, ptr %i.cvk, align 8, !tbaa !377 ; 2 uses
   %.not25.i78.i.i.i = icmp eq i64 %i.ctp, %i.cvl
   br i1 %.not25.i78.i.i.i, label %.thread.i85.i.i.i, label %bb.tu
 
@@ -962,8 +960,8 @@ begin_hunk_1_@llvm.assume
 !373 = !{!372, !372, i64 0}
 !374 = !{!"reused_chunk", !32, i64 0, !32, i64 8}
 !375 = !{!374, !32, i64 8}
-!376 = !{!374, !32, i64 0}
-!377 = !{!361, !360, i64 16}
+!376 = !{!361, !360, i64 16}
+!377 = !{!374, !32, i64 0}
 !378 = !{!164, !32, i64 72}
 !379 = !{!"utimbuf", !32, i64 0, !32, i64 8}
 !380 = !{!379, !32, i64 0}

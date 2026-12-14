@@ -202,13 +202,14 @@ _ZNSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10shared_ptrIN9
   store i8 0, ptr %i.c, align 8, !tbaa !31
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %3 = load ptr, ptr %i.n, align 8, !tbaa !96
+  store ptr %3, ptr %i.m, align 8, !tbaa !96
+  %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   store ptr null, ptr %i.o, align 8, !tbaa !63
   %i.p = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
-  %3 = load <2 x ptr>, ptr %i.n, align 8, !tbaa !65
-  store ptr null, ptr %i.p, align 8, !tbaa !63
-  store <2 x ptr> %3, ptr %i.m, align 8, !tbaa !65
-  store ptr null, ptr %i.n, align 8, !tbaa !96
+  %4 = load ptr, ptr %i.p, align 8, !tbaa !63
+  store <2 x ptr> splat (ptr null), ptr %i.n, align 8, !tbaa !65
+  store ptr %4, ptr %i.o, align 8, !tbaa !63
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !63   ; 8 uses
   %.not.i.i.i.i = icmp eq ptr %i.q, null
   br i1 %.not.i.i.i.i, label %_ZNSt12__shared_ptrIN9grpc_core12experimental3CrlELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i, label %bb.c
@@ -611,13 +612,14 @@ _ZNSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10shared_ptrIN9
   store i8 0, ptr %i.dm, align 8, !tbaa !31
   %i.du = getelementptr inbounds nuw i8, ptr %i.dj, i64 32
   %i.dv = getelementptr inbounds nuw i8, ptr %i.x, i64 32 ; 2 uses
-  %i.dw = getelementptr inbounds nuw i8, ptr %i.dj, i64 40
+  %5 = load ptr, ptr %i.dv, align 8, !tbaa !96
+  store ptr %5, ptr %i.du, align 8, !tbaa !96
+  %i.dw = getelementptr inbounds nuw i8, ptr %i.dj, i64 40 ; 2 uses
   store ptr null, ptr %i.dw, align 8, !tbaa !63
   %i.dx = getelementptr inbounds nuw i8, ptr %i.x, i64 40 ; 2 uses
-  %5 = load <2 x ptr>, ptr %i.dv, align 8, !tbaa !65
-  store ptr null, ptr %i.dx, align 8, !tbaa !63
-  store <2 x ptr> %5, ptr %i.du, align 8, !tbaa !65
-  store ptr null, ptr %i.dv, align 8, !tbaa !96
+  %6 = load ptr, ptr %i.dx, align 8, !tbaa !63
+  store <2 x ptr> splat (ptr null), ptr %i.dv, align 8, !tbaa !65
+  store ptr %6, ptr %i.dw, align 8, !tbaa !63
   %i.dy = load ptr, ptr %i.dx, align 8, !tbaa !63 ; 8 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.dy, null
   br i1 %.not.i.i.i.i.i, label %_ZNSt12__shared_ptrIN9grpc_core12experimental3CrlELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i.i.i, label %bb.v

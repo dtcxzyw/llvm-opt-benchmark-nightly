@@ -204,7 +204,7 @@ iter.check:                                       ; preds = %pow_ii.exit381
   %wide.trip.count461 = zext nneg i32 %i.hr to i64 ; 7 uses
   %invariant.gep = getelementptr [4 x i8], ptr %i.p, i64 %.pre497 ; 11 uses
   %invariant.gep523 = getelementptr [4 x i8], ptr %i.p, i64 %.pre498 ; 11 uses
-  %min.iters.check = icmp ult i32 %.0326.lcssa513516, 7
+  %min.iters.check = icmp ult i32 %.0326.lcssa513516, 3
   br i1 %min.iters.check, label %.lr.ph404.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %iter.check
@@ -219,7 +219,7 @@ vector.main.loop.iter.check:                      ; preds = %vector.memcheck
   br i1 %min.iters.check539, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %i.hv = and i64 %wide.trip.count461, 24
+  %i.hv = and i64 %wide.trip.count461, 28
   %n.vec = and i64 %wide.trip.count461, 2147483616 ; 4 uses
   br label %vector.body
 
@@ -255,16 +255,16 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %n.vec540 = and i64 %wide.trip.count461, 2147483640 ; 3 uses
+  %n.vec540 = and i64 %wide.trip.count461, 2147483644 ; 3 uses
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index541 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next542, %vec.epilog.vector.body ] ; 3 uses
   %i.if = getelementptr [4 x i8], ptr %invariant.gep, i64 %index541
-  store <8 x i32> splat (i32 1), ptr %i.if, align 4, !tbaa !26
+  store <4 x i32> splat (i32 1), ptr %i.if, align 4, !tbaa !26
   %i.ig = getelementptr [4 x i8], ptr %invariant.gep523, i64 %index541
-  store <8 x i32> splat (i32 1), ptr %i.ig, align 4, !tbaa !26
-  %index.next542 = add nuw i64 %index541, 8       ; 2 uses
+  store <4 x i32> splat (i32 1), ptr %i.ig, align 4, !tbaa !26
+  %index.next542 = add nuw i64 %index541, 4       ; 2 uses
   %i.ih = icmp eq i64 %index.next542, %n.vec540
   br i1 %i.ih, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !14
 
@@ -273,10 +273,11 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n543, label %._crit_edge405, label %.lr.ph404.preheader
 
 .lr.ph404.preheader:                              ; preds = %iter.check, %vector.memcheck, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %indvars.iv458.ph = phi i64 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec540, %vec.epilog.middle.block ] ; 3 uses
+  %indvars.iv458.ph = phi i64 [ 0, %iter.check ], [ 0, %vector.memcheck ], [ %n.vec, %vec.epilog.iter.check ], [ %n.vec540, %vec.epilog.middle.block ] ; 4 uses
+  %12 = sub nsw i64 %wide.trip.count461, %indvars.iv458.ph
   %i.ii = zext nneg i32 %.0326.lcssa513516 to i64
   %i.ij = sub nsw i64 %i.ii, %indvars.iv458.ph
-  %xtraiter586 = and i64 %wide.trip.count461, 7   ; 2 uses
+  %xtraiter586 = and i64 %12, 7                   ; 2 uses
   %lcmp.mod587.not = icmp eq i64 %xtraiter586, 0
   br i1 %lcmp.mod587.not, label %.lr.ph404.prol.loopexit, label %.lr.ph404.prol
 
@@ -542,7 +543,7 @@ middle.block552:                                  ; preds = %vector.body549
 
 vec.epilog.iter.check555:                         ; preds = %middle.block552
   %min.epilog.iters.check557 = icmp eq i64 %i.lq, 0
-  br i1 %min.epilog.iters.check557, label %.lr.ph410.preheader, label %vec.epilog.ph558, !prof !33
+  br i1 %min.epilog.iters.check557, label %.lr.ph410.preheader, label %vec.epilog.ph558, !prof !34
 
 vec.epilog.ph558:                                 ; preds = %vector.main.loop.iter.check545, %vec.epilog.iter.check555
   %vec.epilog.resume.val559 = phi i64 [ %n.vec548, %vec.epilog.iter.check555 ], [ 0, %vector.main.loop.iter.check545 ]
@@ -945,7 +946,7 @@ attributes #6 = { nounwind }
 !18 = distinct !{!18, !28, !31, !32}
 !19 = distinct !{!19, !28, !31, !32}
 !20 = distinct !{!20, !28, !32, !31}
-!21 = distinct !{!21, !28, !34}
+!21 = distinct !{!21, !28, !35}
 !22 = distinct !{!22, !28}
 !23 = distinct !{!23, !28}
 !24 = distinct !{!24, !28}
@@ -957,6 +958,7 @@ attributes #6 = { nounwind }
 !30 = !{!29, !29, i64 0}
 !31 = !{!"llvm.loop.isvectorized", i32 1}
 !32 = !{!"llvm.loop.unroll.runtime.disable"}
-!33 = !{!"branch_weights", i32 8, i32 24}
-!34 = !{!"llvm.loop.peeled.count", i32 1}
+!33 = !{!"branch_weights", i32 4, i32 28}
+!34 = !{!"branch_weights", i32 8, i32 24}
+!35 = !{!"llvm.loop.peeled.count", i32 1}
 end_hunk_1

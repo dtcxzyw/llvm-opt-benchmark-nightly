@@ -127,16 +127,15 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define ptr @ev_token_bucket_cfg_new(i64 noundef %0, i64 noundef %1, i64 noundef %2, i64 noundef %3, ptr nofree noundef readonly captures(address_is_null) %4) local_unnamed_addr #3 {
 bb.a:
-  %5 = alloca %struct.timeval, align 8            ; 5 uses
+  %5 = alloca %struct.timeval, align 16           ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #9
   %.not = icmp eq ptr %4, null
   %.0.sroa.gep38 = getelementptr inbounds nuw i8, ptr %4, i64 8
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %.0.sroa.gep39 = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
-  store i64 1, ptr %5, align 8
-  store i64 0, ptr %.0.sroa.gep39, align 8
+  %.0.sroa.gep39 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store <2 x i64> <i64 1, i64 0>, ptr %5, align 16
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -539,9 +538,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 488
   store ptr null, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 472
-  store i64 16384, ptr %i.b, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 480
-  store i64 16384, ptr %1, align 8
+  store <2 x i64> splat (i64 16384), ptr %i.b, align 8
   ret i32 0
 }
 

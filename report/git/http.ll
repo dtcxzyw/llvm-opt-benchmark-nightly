@@ -204,7 +204,7 @@ bb.a:
   %2 = alloca %struct.fd_set, align 8             ; 5 uses
   %3 = alloca %struct.fd_set, align 8             ; 5 uses
   %i.a = alloca i32, align 4                      ; 5 uses
-  %4 = alloca %struct.timeval, align 8            ; 8 uses
+  %4 = alloca %struct.timeval, align 16           ; 8 uses
   %i.b = alloca i32, align 4                      ; 5 uses
   %i.c = alloca i64, align 8                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #22
@@ -217,7 +217,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   store ptr %i.b, ptr %i.d, align 8, !tbaa !60
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   br label %bb.b
 
 thread-pre-split.sink.split:                      ; preds = %bb.c, %.thread
@@ -246,12 +246,12 @@ bb.c:                                             ; preds = %bb.b
   ]
 
 bb.d:                                             ; preds = %bb.c
-  store i64 0, ptr %4, align 8, !tbaa !192
+  store i64 0, ptr %4, align 16, !tbaa !192
   br label %.preheader26.preheader
 
 bb.e:                                             ; preds = %bb.c
   %i.k = sdiv i64 %i.j, 1000
-  store i64 %i.k, ptr %4, align 8, !tbaa !192
+  store i64 %i.k, ptr %4, align 16, !tbaa !192
   %i.l = srem i64 %i.j, 1000
   %i.m = mul nsw i64 %i.l, 1000
   br label %.preheader26.preheader
@@ -270,7 +270,7 @@ bb.e:                                             ; preds = %bb.c
   br i1 %i.q, label %bb.f, label %.thread
 
 bb.f:                                             ; preds = %.preheader26.preheader
-  %i.r = load i64, ptr %4, align 8, !tbaa !192
+  %i.r = load i64, ptr %4, align 16, !tbaa !192
   %i.s = icmp sgt i64 %i.r, 0
   %i.t = load i64, ptr %i.f, align 8
   %i.u = icmp sgt i64 %i.t, 50000
@@ -278,8 +278,7 @@ bb.f:                                             ; preds = %.preheader26.prehea
   br i1 %or.cond, label %bb.g, label %.thread
 
 bb.g:                                             ; preds = %bb.f
-  store i64 0, ptr %4, align 8, !tbaa !192
-  store i64 50000, ptr %i.f, align 8, !tbaa !193
+  store <2 x i64> <i64 0, i64 50000>, ptr %4, align 16, !tbaa !31
   br label %.thread
 
 .thread:                                          ; preds = %.preheader26.preheader, %bb.g, %bb.f

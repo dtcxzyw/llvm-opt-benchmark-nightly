@@ -26,7 +26,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 460
   store i32 1, ptr %i.f, align 4, !tbaa !18
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 464
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false), !tbaa !20
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false), !tbaa !19
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -63,7 +63,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %1, ptr %i.c, align 8, !tbaa !19
+  store i32 %1, ptr %i.c, align 8, !tbaa !20
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -76,14 +76,14 @@ define hidden void @FLAC__ogg_encoder_aspect_set_defaults(ptr nofree noundef wri
 bb.a:
   store i64 0, ptr %0, align 8, !tbaa !16
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 0, ptr %i.a, align 8, !tbaa !19
+  store i32 0, ptr %i.a, align 8, !tbaa !20
   ret void
 }
 
 ; Function Attrs: nounwind sspstrong uwtable
 define hidden range(i32 0, 2) i32 @FLAC__ogg_encoder_aspect_write_callback_wrapper(ptr noundef %0, ptr noundef %1, i64 noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef %5, ptr nofree noundef readonly captures(none) %6, ptr noundef %7, ptr noundef %8) local_unnamed_addr #3 {
 bb.a:
-  %9 = alloca %struct.ogg_packet, align 8         ; 12 uses
+  %9 = alloca %struct.ogg_packet, align 8         ; 11 uses
   %i.a = alloca [51 x i8], align 16               ; 12 uses
   %i.b = icmp eq i32 %3, 0
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 456 ; 2 uses
@@ -123,7 +123,7 @@ bb.d:                                             ; preds = %bb.c
   store i8 0, ptr %i.q, align 2
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 7
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.t = load i32, ptr %i.s, align 8, !tbaa !19   ; 2 uses
+  %i.t = load i32, ptr %i.s, align 8, !tbaa !20   ; 2 uses
   %i.u = lshr i32 %i.t, 8
   %i.v = trunc i32 %i.u to i8
   store i8 %i.v, ptr %i.r, align 1, !tbaa !27
@@ -136,10 +136,8 @@ bb.d:                                             ; preds = %bb.c
   %i.aa = getelementptr inbounds nuw i8, ptr %i.a, i64 13
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(38) %i.aa, ptr noundef nonnull align 1 dereferenceable(38) %1, i64 noundef 38, i1 noundef false) #6
   store ptr %i.a, ptr %9, align 8, !tbaa !29
-  %10 = getelementptr inbounds nuw i8, ptr %9, i64 8
-  store i64 51, ptr %10, align 8, !tbaa !30
-  %i.ab = getelementptr inbounds nuw i8, ptr %9, i64 16
-  store i64 1, ptr %i.ab, align 8, !tbaa !31
+  %i.ab = getelementptr inbounds nuw i8, ptr %9, i64 8
+  store <2 x i64> <i64 51, i64 1>, ptr %i.ab, align 8, !tbaa !19
   store i32 0, ptr %i.j, align 4, !tbaa !18
   br label %bb.f
 
@@ -155,7 +153,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e
 
 bb.g:                                             ; preds = %bb.f
   %i.ad = getelementptr inbounds nuw i8, ptr %9, i64 24
-  store i64 1, ptr %i.ad, align 8, !tbaa !32
+  store i64 1, ptr %i.ad, align 8, !tbaa !31
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
@@ -183,23 +181,23 @@ bb.j:                                             ; preds = %.preheader
   br i1 %i.an, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.ao = load i64, ptr %i.ah, align 8, !tbaa !33
+  %i.ao = load i64, ptr %i.ah, align 8, !tbaa !32
   %i.ap = sub nsw i64 %i.am, %i.ao
   %i.aq = trunc i64 %i.ap to i32
-  store i64 %i.am, ptr %i.ah, align 8, !tbaa !33
+  store i64 %i.am, ptr %i.ah, align 8, !tbaa !32
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.j, %bb.k
   %.093 = phi i32 [ %i.aq, %bb.k ], [ 0, %bb.j ]
-  %i.ar = load ptr, ptr %i.ag, align 8, !tbaa !34
-  %i.as = load i64, ptr %i.ai, align 8, !tbaa !35
+  %i.ar = load ptr, ptr %i.ag, align 8, !tbaa !33
+  %i.as = load i64, ptr %i.ai, align 8, !tbaa !34
   %i.at = call i32 %6(ptr noundef %7, ptr noundef %i.ar, i64 noundef %i.as, i32 noundef 0, i32 noundef %4, ptr noundef %8) #6
   %.not110 = icmp eq i32 %i.at, 0
   br i1 %.not110, label %bb.m, label %.critedge
 
 bb.m:                                             ; preds = %bb.l
-  %i.au = load ptr, ptr %i.aj, align 8, !tbaa !36
-  %i.av = load i64, ptr %i.ak, align 8, !tbaa !37
+  %i.au = load ptr, ptr %i.aj, align 8, !tbaa !35
+  %i.av = load i64, ptr %i.ak, align 8, !tbaa !36
   %i.aw = call i32 %6(ptr noundef %7, ptr noundef %i.au, i64 noundef %i.av, i32 noundef %.093, i32 noundef %4, ptr noundef %8) #6
   %.not111 = icmp eq i32 %i.aw, 0
   br i1 %.not111, label %.preheader, label %.critedge, !llvm.loop !22
@@ -215,23 +213,23 @@ bb.n:                                             ; preds = %.preheader118
   br i1 %i.az, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.ba = load i64, ptr %i.ah, align 8, !tbaa !33
+  %i.ba = load i64, ptr %i.ah, align 8, !tbaa !32
   %i.bb = sub nsw i64 %i.ay, %i.ba
   %i.bc = trunc i64 %i.bb to i32
-  store i64 %i.ay, ptr %i.ah, align 8, !tbaa !33
+  store i64 %i.ay, ptr %i.ah, align 8, !tbaa !32
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.n, %bb.o
   %.0 = phi i32 [ %i.bc, %bb.o ], [ 0, %bb.n ]
-  %i.bd = load ptr, ptr %i.ag, align 8, !tbaa !34
-  %i.be = load i64, ptr %i.ai, align 8, !tbaa !35
+  %i.bd = load ptr, ptr %i.ag, align 8, !tbaa !33
+  %i.be = load i64, ptr %i.ai, align 8, !tbaa !34
   %i.bf = call i32 %6(ptr noundef %7, ptr noundef %i.bd, i64 noundef %i.be, i32 noundef 0, i32 noundef %4, ptr noundef %8) #6
   %.not107 = icmp eq i32 %i.bf, 0
   br i1 %.not107, label %bb.q, label %.critedge
 
 bb.q:                                             ; preds = %bb.p
-  %i.bg = load ptr, ptr %i.aj, align 8, !tbaa !36
-  %i.bh = load i64, ptr %i.ak, align 8, !tbaa !37
+  %i.bg = load ptr, ptr %i.aj, align 8, !tbaa !35
+  %i.bh = load i64, ptr %i.ak, align 8, !tbaa !36
   %i.bi = call i32 %6(ptr noundef %7, ptr noundef %i.bg, i64 noundef %i.bh, i32 noundef %.0, i32 noundef %4, ptr noundef %8) #6
   %.not108 = icmp eq i32 %i.bi, 0
   br i1 %.not108, label %.preheader118, label %.critedge, !llvm.loop !23
@@ -330,11 +328,11 @@ attributes #6 = { nounwind }
 !16 = !{!15, !8, i64 0}
 !17 = !{!15, !5, i64 456}
 !18 = !{!15, !5, i64 460}
-!19 = !{!15, !5, i64 8}
-!20 = !{!8, !8, i64 0}
+!19 = !{!8, !8, i64 0}
+!20 = !{!15, !5, i64 8}
 !21 = !{!5, !5, i64 0}
-!22 = distinct !{!22, !38}
-!23 = distinct !{!23, !38}
+!22 = distinct !{!22, !37}
+!23 = distinct !{!23, !37}
 !24 = !{!15, !8, i64 464}
 !25 = !{!"", !10, i64 0, !8, i64 8, !8, i64 16, !8, i64 24, !8, i64 32, !8, i64 40}
 !26 = !{!25, !8, i64 32}
@@ -342,12 +340,11 @@ attributes #6 = { nounwind }
 !28 = !{!10, !10, i64 0}
 !29 = !{!25, !10, i64 0}
 !30 = !{!25, !8, i64 8}
-!31 = !{!25, !8, i64 16}
-!32 = !{!25, !8, i64 24}
-!33 = !{!15, !8, i64 472}
-!34 = !{!15, !10, i64 424}
-!35 = !{!15, !8, i64 432}
-!36 = !{!15, !10, i64 440}
-!37 = !{!15, !8, i64 448}
-!38 = !{!"llvm.loop.mustprogress"}
+!31 = !{!25, !8, i64 24}
+!32 = !{!15, !8, i64 472}
+!33 = !{!15, !10, i64 424}
+!34 = !{!15, !8, i64 432}
+!35 = !{!15, !10, i64 440}
+!36 = !{!15, !8, i64 448}
+!37 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

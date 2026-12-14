@@ -202,9 +202,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 -1, ptr %i.g, align 8, !tbaa !24
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 2096
-  store i64 4368, ptr %i.h, align 8, !tbaa !48
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 2104
-  store i64 5, ptr %4, align 8, !tbaa !49
+  store <2 x i64> <i64 4368, i64 5>, ptr %i.h, align 8, !tbaa !48
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 64
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.i, i8 0, i64 40, i1 false)
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 712
@@ -259,7 +257,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 1528
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !50
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !49
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 1368
   %i.d = load atomic ptr, ptr %i.c seq_cst, align 8, !tbaa !35
   %i.e = tail call noalias ptr @mi_heap_zalloc(ptr noundef %i.d, i64 noundef 6464) #8 ; 3 uses
@@ -471,7 +469,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e, %bb.d
   %i.h = add nuw nsw i64 %.04154, 1               ; 2 uses
   %exitcond.not = icmp eq i64 %i.h, 160
-  br i1 %exitcond.not, label %bb.g, label %bb.d, !llvm.loop !51
+  br i1 %exitcond.not, label %bb.g, label %bb.d, !llvm.loop !50
 
 bb.g:                                             ; preds = %bb.f
   %i.i = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.c) #8 ; 0 uses
@@ -719,22 +717,22 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 24
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !52   ; 2 uses
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !51   ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 56
-  %i.g = load i16, ptr %i.f, align 8, !tbaa !53   ; 3 uses
+  %i.g = load i16, ptr %i.f, align 8, !tbaa !52   ; 3 uses
   %i.h = zext i16 %i.g to i64                     ; 2 uses
   %i.i = icmp eq i64 %i.e, %i.h
   br i1 %i.i, label %bb.j, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 58
-  %i.k = load i16, ptr %i.j, align 2, !tbaa !54
+  %i.k = load i16, ptr %i.j, align 2, !tbaa !53
   %i.l = icmp ult i16 %i.g, %i.k
   br i1 %i.l, label %bb.j, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 96
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !55
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !54
   %i.o = icmp eq ptr %i.n, null
   br i1 %i.o, label %bb.j, label %bb.f
 
@@ -863,12 +861,11 @@ attributes #9 = { "no-builtin-malloc" }
 !45 = !{!30, !27, i64 1032}
 !46 = !{!23, !13, i64 8}
 !47 = !{!23, !15, i64 40}
-!48 = !{!22, !13, i64 0}
-!49 = !{!22, !13, i64 8}
-!50 = !{!31, !12, i64 1528}
-!51 = distinct !{!51, !38}
-!52 = !{!41, !13, i64 24}
-!53 = !{!41, !40, i64 56}
-!54 = !{!41, !40, i64 58}
-!55 = !{!41, !17, i64 96}
+!48 = !{!13, !13, i64 0}
+!49 = !{!31, !12, i64 1528}
+!50 = distinct !{!50, !38}
+!51 = !{!41, !13, i64 24}
+!52 = !{!41, !40, i64 56}
+!53 = !{!41, !40, i64 58}
+!54 = !{!41, !17, i64 96}
 end_hunk_0
