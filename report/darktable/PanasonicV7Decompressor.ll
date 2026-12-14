@@ -204,9 +204,13 @@ _ZNK8rawspeed10ByteStream12getSubStreamEjj.exit:  ; preds = %bb.a
   %min.iters.check = icmp samesign ult i64 %i.an, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
-scalar.ph.preheader:                              ; preds = %vector.body, %vector.memcheck, %_ZNK8rawspeed10ByteStream12getSubStreamEjj.exit
-  %indvars.iv64.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %_ZNK8rawspeed10ByteStream12getSubStreamEjj.exit ], [ %2, %vector.body ]
-  %indvars.iv.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %_ZNK8rawspeed10ByteStream12getSubStreamEjj.exit ], [ %n.vec, %vector.body ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %2 = shl nsw i64 %n.vec, 4
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %vector.memcheck, %_ZNK8rawspeed10ByteStream12getSubStreamEjj.exit
+  %indvars.iv64.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %_ZNK8rawspeed10ByteStream12getSubStreamEjj.exit ], [ %2, %scalar.ph.preheader.loopexit ]
+  %indvars.iv.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %_ZNK8rawspeed10ByteStream12getSubStreamEjj.exit ], [ %n.vec, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 vector.memcheck:                                  ; preds = %_ZNK8rawspeed10ByteStream12getSubStreamEjj.exit
@@ -229,7 +233,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.az = icmp eq i64 %i.ay, 0
   %i.ba = select i1 %i.az, i64 8, i64 %i.ay
   %n.vec = sub nsw i64 %i.ao, %i.ba               ; 3 uses
-  %2 = shl nsw i64 %n.vec, 4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -497,7 +500,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %vec.ind.next = add nuw nsw <8 x i64> %vec.ind, splat (i64 8)
   %i.ib = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ib, label %scalar.ph.preheader, label %vector.body, !llvm.loop !133
+  br i1 %i.ib, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !133
 
 bb.b:                                             ; preds = %_ZN8rawspeed14BitStreamerLSBCI2NS_11BitStreamerIS0_NS_39BitStreamerForwardSequentialReplenisherIS0_EEEEENS_10Array1DRefIKSt4byteEE.exit.8
   ret void

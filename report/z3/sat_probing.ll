@@ -204,22 +204,25 @@ _ZN6vectorISt4pairIN3sat7literalES2_ELb0EjE3endEv.exit: ; preds = %._crit_edge19
 
 bb.ai:                                            ; preds = %.lr.ph120, %_ZN10union_findI22union_find_default_ctxE5mergeEjj.exit87
   %.030119 = phi ptr [ %i.ee, %.lr.ph120 ], [ %i.ic, %_ZN10union_findI22union_find_default_ctxE5mergeEjj.exit87 ] ; 3 uses
-  %6 = load i32, ptr %.030119, align 4, !tbaa !52 ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %.030119, i64 4
-  %i.ep = load i32, ptr %7, align 4, !tbaa !52    ; 2 uses
+  %i.ep = load i32, ptr %.030119, align 4, !tbaa !52 ; 2 uses
   %i.eq = load ptr, ptr %i.dt, align 8, !tbaa !59 ; 4 uses
   br label %bb.aj
 
 bb.aj:                                            ; preds = %bb.aj, %bb.ai
-  %.07.i.i = phi i32 [ %6, %bb.ai ], [ %i.et, %bb.aj ] ; 5 uses
+  %.07.i.i = phi i32 [ %i.ep, %bb.ai ], [ %i.et, %bb.aj ] ; 5 uses
   %i.er = zext i32 %.07.i.i to i64                ; 2 uses
   %i.es = getelementptr inbounds nuw [4 x i8], ptr %i.eq, i64 %i.er
   %i.et = load i32, ptr %i.es, align 4, !tbaa !52 ; 2 uses
   %.not.i.i67 = icmp eq i32 %i.et, %.07.i.i
-  br i1 %.not.i.i67, label %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i, label %bb.aj
+  br i1 %.not.i.i67, label %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i.preheader, label %bb.aj
 
-_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i: ; preds = %bb.aj, %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i
-  %.07.i2.i = phi i32 [ %i.ew, %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i ], [ %i.ep, %bb.aj ] ; 5 uses
+_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i.preheader: ; preds = %bb.aj
+  %6 = getelementptr inbounds nuw i8, ptr %.030119, i64 4
+  %7 = load i32, ptr %6, align 4, !tbaa !52       ; 2 uses
+  br label %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i
+
+_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i: ; preds = %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i.preheader, %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i
+  %.07.i2.i = phi i32 [ %i.ew, %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i ], [ %7, %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i.preheader ] ; 5 uses
   %i.eu = zext i32 %.07.i2.i to i64               ; 2 uses
   %i.ev = getelementptr inbounds nuw [4 x i8], ptr %i.eq, i64 %i.eu
   %i.ew = load i32, ptr %i.ev, align 4, !tbaa !52 ; 2 uses
@@ -303,7 +306,7 @@ bb.al:                                            ; preds = %.noexc69, %bb.ak
 
 _ZN10union_findI22union_find_default_ctxE5mergeEjj.exit: ; preds = %bb.al, %_ZNK10union_findI22union_find_default_ctxE4findEj.exit4.i
   %i.gi = phi ptr [ %.pre132, %bb.al ], [ %i.eq, %_ZNK10union_findI22union_find_default_ctxE4findEj.exit4.i ] ; 3 uses
-  %i.gj = xor i32 %6, 1
+  %i.gj = xor i32 %i.ep, 1
   br label %bb.am
 
 bb.am:                                            ; preds = %bb.am, %_ZN10union_findI22union_find_default_ctxE5mergeEjj.exit
@@ -315,7 +318,7 @@ bb.am:                                            ; preds = %bb.am, %_ZN10union_
   br i1 %.not.i.i71, label %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i73.preheader, label %bb.am
 
 _ZNK10union_findI22union_find_default_ctxE4findEj.exit.i73.preheader: ; preds = %bb.am
-  %i.gn = xor i32 %i.ep, 1
+  %i.gn = xor i32 %7, 1
   br label %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i73
 
 _ZNK10union_findI22union_find_default_ctxE4findEj.exit.i73: ; preds = %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i73.preheader, %_ZNK10union_findI22union_find_default_ctxE4findEj.exit.i73

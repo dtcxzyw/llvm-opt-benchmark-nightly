@@ -202,7 +202,7 @@ bb.lr:                                            ; preds = %bb.lq
   br label %bb.ls
 
 bb.ls:                                            ; preds = %bb.lr, %bb.lp
-  %.0253 = phi i8 [ %i.aje, %bb.lr ], [ 1, %bb.lp ] ; 2 uses
+  %.0253 = phi i8 [ %i.aje, %bb.lr ], [ 1, %bb.lp ] ; 3 uses
   br i1 %.not360, label %._crit_edge825.thread.a, label %bb.lt
 
 bb.lt:                                            ; preds = %bb.ls
@@ -214,12 +214,15 @@ bb.lt:                                            ; preds = %bb.ls
   br i1 %.not375, label %.critedge.thread, label %bb.lu
 
 bb.lu:                                            ; preds = %bb.lt
-  %.val397 = load i8, ptr %i.y, align 4
-  %12 = and i8 %.val397, %.0253                   ; 3 uses
+  %.val397 = load i8, ptr %i.y, align 4           ; 2 uses
   call void @_ZN6icu_7815SortKeyByteSink6AppendEj(ptr noundef nonnull align 8 dereferenceable(28) %3, i32 noundef 1)
   %.val390 = load i32, ptr %i.x, align 8          ; 2 uses
   %i.ajn = icmp sgt i32 %.val390, 1
-  br i1 %i.ajn, label %.lr.ph824, label %._crit_edge825.thread.a
+  br i1 %i.ajn, label %.lr.ph824, label %._crit_edge825.thread
+
+._crit_edge825.thread:                            ; preds = %bb.lu
+  %12 = and i8 %.val397, %.0253
+  br label %._crit_edge825.thread.a
 
 .lr.ph824:                                        ; preds = %bb.lu
   %i.ajo = add nsw i32 %.val390, -1
@@ -227,6 +230,7 @@ bb.lu:                                            ; preds = %bb.lt
   br label %bb.lv
 
 ._crit_edge825:                                   ; preds = %_ZN6icu_7815SortKeyByteSink6AppendEj.exit742
+  %13 = and i8 %.val397, %.0253                   ; 2 uses
   %.not376 = icmp eq i8 %.1, 0
   br i1 %.not376, label %._crit_edge825.thread.a, label %bb.mc
 
@@ -294,8 +298,8 @@ bb.mc:                                            ; preds = %._crit_edge825
   call void @_ZN6icu_7815SortKeyByteSink6AppendEj(ptr noundef nonnull align 8 dereferenceable(28) %3, i32 noundef %i.akk)
   br label %._crit_edge825.thread.a
 
-._crit_edge825.thread.a:                          ; preds = %bb.lu, %._crit_edge825, %bb.mc, %bb.ls
-  %.1254 = phi i8 [ %.0253, %bb.ls ], [ %12, %bb.mc ], [ %12, %._crit_edge825 ], [ %12, %bb.lu ] ; 2 uses
+._crit_edge825.thread.a:                          ; preds = %._crit_edge825.thread, %._crit_edge825, %bb.mc, %bb.ls
+  %.1254 = phi i8 [ %.0253, %bb.ls ], [ %13, %bb.mc ], [ %13, %._crit_edge825 ], [ %12, %._crit_edge825.thread ] ; 2 uses
   br i1 %.not364, label %bb.mf, label %bb.md
 
 bb.md:                                            ; preds = %._crit_edge825.thread.a

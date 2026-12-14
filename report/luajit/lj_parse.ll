@@ -205,7 +205,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.hu = icmp eq i64 %i.ht, 0
   %i.hv = select i1 %i.hu, i64 8, i64 %i.ht
   %n.vec = sub nsw i64 %i.hk, %i.hv               ; 2 uses
-  %2 = add nsw i64 %n.vec, 1
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -224,10 +223,14 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x i32> %strided.vec131, ptr %i.ib, align 4, !tbaa !64, !alias.scope !183, !noalias !182
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.ic = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ic, label %.lr.ph.i87.preheader, label %vector.body, !llvm.loop !147
+  br i1 %i.ic, label %.lr.ph.i87.preheader.loopexit, label %vector.body, !llvm.loop !147
 
-.lr.ph.i87.preheader:                             ; preds = %vector.body, %vector.memcheck, %.lr.ph.preheader.i
-  %indvars.iv.i88.ph = phi i64 [ 1, %vector.memcheck ], [ 1, %.lr.ph.preheader.i ], [ %2, %vector.body ] ; 4 uses
+.lr.ph.i87.preheader.loopexit:                    ; preds = %vector.body
+  %2 = add nsw i64 %n.vec, 1
+  br label %.lr.ph.i87.preheader
+
+.lr.ph.i87.preheader:                             ; preds = %.lr.ph.i87.preheader.loopexit, %vector.memcheck, %.lr.ph.preheader.i
+  %indvars.iv.i88.ph = phi i64 [ 1, %vector.memcheck ], [ 1, %.lr.ph.preheader.i ], [ %2, %.lr.ph.i87.preheader.loopexit ] ; 4 uses
   %i.id = sub nsw i64 %wide.trip.count.i86, %indvars.iv.i88.ph
   %xtraiter = and i64 %i.id, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0

@@ -205,7 +205,6 @@ vector.memcheck:                                  ; preds = %bb.b
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.e, 1152921504606846972      ; 4 uses
-  %3 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %i.k = getelementptr [8 x i8], ptr %.sroa.7.0.copyload, i64 %.sroa.5.0.copyload
   br label %vector.body, !dbg !6115
 
@@ -235,6 +234,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.w, label %middle.block, label %vector.body, !dbg !6121, !llvm.loop !6084
 
 middle.block:                                     ; preds = %vector.body
+  %3 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %cmp.n = icmp eq i64 %i.e, %n.vec, !dbg !6121
   br i1 %cmp.n, label %_RINvXs2J_NtNtCscgRAwXFJnXP_4core5slice4iterINtB7_4IterINtNtBb_6option6OptionPhEENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtB1m_8adapters3map8map_foldRBQ_PNtNtBb_3ffi6c_voiduNCNvMs1_NtNtCs8774dFTUdNv_12polars_arrow3ffi5arrayNtNtB38_9generated10ArrowArray3new0NCINvNvB1g_8for_each4callB2E_NCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB4X_3VecB2E_E14extend_trustedINtB26_3MapBF_B2Y_EE0E0E0EB3a_.exit, label %scalar.ph.preheader, !dbg !6121
 
@@ -637,9 +637,7 @@ vector.main.loop.iter.check:                      ; preds = %vector.memcheck
   br i1 %min.iters.check5, label %vec.epilog.ph, label %vector.ph, !dbg !9102
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %3 = and i64 %i.e, 12
   %n.vec = and i64 %i.e, 288230376151711728       ; 5 uses
-  %4 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %i.l = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %.sroa.5.0.copyload
   br label %vector.body, !dbg !9102
 
@@ -716,6 +714,8 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.bz, label %middle.block, label %vector.body, !dbg !9108, !llvm.loop !9073
 
 middle.block:                                     ; preds = %vector.body
+  %3 = and i64 %i.e, 12
+  %4 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %cmp.n = icmp eq i64 %i.e, %n.vec, !dbg !9108
   br i1 %cmp.n, label %_RINvXs2J_NtNtCscgRAwXFJnXP_4core5slice4iterINtB7_4IterNtNtNtCs8774dFTUdNv_12polars_arrow9datatypes5field5FieldENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtB1R_8adapters3map8map_foldRBQ_buNCNvNtNtNtNtBW_2io4avro4read11deserialize17deserialize_value0NCINvNvB1L_8for_each4callbNCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB4J_3VecbE14extend_trustedINtB2B_3MapBF_B3b_EE0E0E0EBW_.exit, label %vec.epilog.iter.check, !dbg !9108
 
@@ -726,7 +726,6 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec6 = and i64 %i.e, 288230376151711740      ; 4 uses
-  %5 = add i64 %.sroa.5.0.copyload, %n.vec6       ; 2 uses
   %i.ca = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %.sroa.5.0.copyload
   br label %vec.epilog.vector.body
 
@@ -755,6 +754,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.cs, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !dbg !9108, !llvm.loop !9074
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %5 = add i64 %.sroa.5.0.copyload, %n.vec6       ; 2 uses
   %cmp.n9 = icmp eq i64 %i.e, %n.vec6, !dbg !9108
   br i1 %cmp.n9, label %_RINvXs2J_NtNtCscgRAwXFJnXP_4core5slice4iterINtB7_4IterNtNtNtCs8774dFTUdNv_12polars_arrow9datatypes5field5FieldENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtB1R_8adapters3map8map_foldRBQ_buNCNvNtNtNtNtBW_2io4avro4read11deserialize17deserialize_value0NCINvNvB1L_8for_each4callbNCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB4J_3VecbE14extend_trustedINtB2B_3MapBF_B3b_EE0E0E0EBW_.exit, label %vec.epilog.scalar.ph.preheader, !dbg !9108
 
@@ -1157,7 +1157,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.n = icmp eq i64 %i.m, 0
   %i.o = select i1 %i.n, i64 8, i64 %i.m
   %n.vec = sub nsw i64 %i.e, %i.o                 ; 3 uses
-  %3 = add i64 %.sroa.5.0.copyload, %n.vec
   %i.p = getelementptr [4 x i8], ptr %.sroa.7.0.copyload, i64 %.sroa.5.0.copyload
   br label %vector.body, !dbg !9640
 
@@ -1200,11 +1199,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x i32> %i.au, ptr %i.aw, align 4, !dbg !9644, !alias.scope !9626, !noalias !9627
   %index.next = add nuw i64 %index, 8, !dbg !9640 ; 2 uses
   %i.ax = icmp eq i64 %index.next, %n.vec, !dbg !9645
-  br i1 %i.ax, label %scalar.ph.preheader, label %vector.body, !dbg !9645, !llvm.loop !9612
+  br i1 %i.ax, label %scalar.ph.preheader.loopexit, label %vector.body, !dbg !9645, !llvm.loop !9612
 
-scalar.ph.preheader:                              ; preds = %vector.body, %vector.memcheck, %bb.b
-  %.ph = phi i64 [ %.sroa.5.0.copyload, %vector.memcheck ], [ %.sroa.5.0.copyload, %bb.b ], [ %3, %vector.body ] ; 2 uses
-  %.sroa.01.0.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %bb.b ], [ %n.vec, %vector.body ] ; 4 uses
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %3 = add i64 %.sroa.5.0.copyload, %n.vec
+  br label %scalar.ph.preheader, !dbg !9645
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %vector.memcheck, %bb.b
+  %.ph = phi i64 [ %.sroa.5.0.copyload, %vector.memcheck ], [ %.sroa.5.0.copyload, %bb.b ], [ %3, %scalar.ph.preheader.loopexit ] ; 2 uses
+  %.sroa.01.0.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %bb.b ], [ %n.vec, %scalar.ph.preheader.loopexit ] ; 4 uses
   %i.ay = sub nsw i64 %i.e, %.sroa.01.0.i.ph, !dbg !9645
   %xtraiter = and i64 %i.ay, 3, !dbg !9645        ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0, !dbg !9645
@@ -1607,7 +1610,6 @@ vector.memcheck:                                  ; preds = %bb.b
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.e, 4611686018427387900      ; 4 uses
-  %3 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %i.k = getelementptr [8 x i8], ptr %.sroa.7.0.copyload, i64 %.sroa.5.0.copyload
   br label %vector.body, !dbg !14277
 
@@ -1628,6 +1630,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.r, label %middle.block, label %vector.body, !dbg !14283, !llvm.loop !14247
 
 middle.block:                                     ; preds = %vector.body
+  %3 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %cmp.n = icmp eq i64 %i.e, %n.vec, !dbg !14283
   br i1 %cmp.n, label %_RINvXs2J_NtNtCscgRAwXFJnXP_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRlxuNCNvXs7_NtCs8774dFTUdNv_12polars_arrow6offsetINtB2n_13OffsetsBufferxEINtNtBb_7convert4FromRIB2Z_lEE4from0NCINvNvBS_8for_each4callxNCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB4u_3VecxE14extend_trustedINtB1I_3MapBF_B2f_EE0E0E0EB2p_.exit, label %scalar.ph.preheader, !dbg !14283
 
@@ -1735,7 +1738,6 @@ vector.memcheck:                                  ; preds = %bb.b
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.e, 4611686018427387900      ; 4 uses
-  %3 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %i.k = getelementptr [8 x i8], ptr %.sroa.7.0.copyload, i64 %.sroa.5.0.copyload
   br label %vector.body, !dbg !14365
 
@@ -1756,6 +1758,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.r, label %middle.block, label %vector.body, !dbg !14371, !llvm.loop !14335
 
 middle.block:                                     ; preds = %vector.body
+  %3 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %cmp.n = icmp eq i64 %i.e, %n.vec, !dbg !14371
   br i1 %cmp.n, label %_RINvXs2J_NtNtCscgRAwXFJnXP_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRlxuNCNvXs9_NtCs8774dFTUdNv_12polars_arrow6offsetINtB2n_7OffsetsxEINtNtBb_7convert4FromIB2Z_lEE4from0NCINvNvBS_8for_each4callxNCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB4m_3VecxE14extend_trustedINtB1I_3MapBF_B2f_EE0E0E0EB2p_.exit, label %scalar.ph.preheader, !dbg !14371
 
@@ -2158,7 +2161,6 @@ vector.memcheck:                                  ; preds = %bb.b
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.e, 2305843009213693948      ; 4 uses
-  %3 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %i.k = getelementptr [4 x i8], ptr %.sroa.7.0.copyload, i64 %.sroa.5.0.copyload
   br label %vector.body, !dbg !18639
 
@@ -2179,6 +2181,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.r, label %middle.block, label %vector.body, !dbg !18645, !llvm.loop !18609
 
 middle.block:                                     ; preds = %vector.body
+  %3 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %cmp.n = icmp eq i64 %i.e, %n.vec, !dbg !18645
   br i1 %cmp.n, label %_RINvXs2J_NtNtCscgRAwXFJnXP_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRxluNCNvXs8_NtCs8774dFTUdNv_12polars_arrow6offsetINtB2n_13OffsetsBufferlEINtNtBb_7convert7TryFromRIB2Z_xEE8try_froms_0NCINvNvBS_8for_each4calllNCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB4D_3VeclE14extend_trustedINtB1I_3MapBF_B2f_EE0E0E0EB2p_.exit, label %scalar.ph.preheader, !dbg !18645
 
@@ -2286,7 +2289,6 @@ vector.memcheck:                                  ; preds = %bb.b
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.e, 2305843009213693948      ; 4 uses
-  %3 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %i.k = getelementptr [4 x i8], ptr %.sroa.7.0.copyload, i64 %.sroa.5.0.copyload
   br label %vector.body, !dbg !18727
 
@@ -2307,6 +2309,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.r, label %middle.block, label %vector.body, !dbg !18733, !llvm.loop !18697
 
 middle.block:                                     ; preds = %vector.body
+  %3 = add i64 %.sroa.5.0.copyload, %n.vec        ; 2 uses
   %cmp.n = icmp eq i64 %i.e, %n.vec, !dbg !18733
   br i1 %cmp.n, label %_RINvXs2J_NtNtCscgRAwXFJnXP_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRxluNCNvXsa_NtCs8774dFTUdNv_12polars_arrow6offsetINtB2n_7OffsetslEINtNtBb_7convert7TryFromIB2Z_xEE8try_froms_0NCINvNvBS_8for_each4calllNCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB4v_3VeclE14extend_trustedINtB1I_3MapBF_B2f_EE0E0E0EB2p_.exit, label %scalar.ph.preheader, !dbg !18733
 

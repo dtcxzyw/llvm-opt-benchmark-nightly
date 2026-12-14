@@ -205,7 +205,7 @@ bb.at:                                            ; preds = %._crit_edge
   %i.ga = lshr i32 %i.dv, 13
   %i.gb = and i32 %i.ga, 1
   %i.gc = zext nneg i32 %i.gb to i64
-  %spec.select251 = add nsw i64 %.0168436, %i.gc  ; 3 uses
+  %spec.select251 = add nsw i64 %.0168436, %i.gc
   %.not.i.i = icmp eq ptr %.sroa.18.0433, %.sroa.30.0434
   br i1 %.not.i.i, label %bb.av, label %bb.au
 
@@ -279,12 +279,11 @@ _ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_c
 _ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE9push_backEOS1_.exit: ; preds = %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i, %bb.au
   %.idx485.pre-phi = phi i64 [ %.pre522, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ %.idx484, %bb.au ] ; 2 uses
   %.not244428 = phi i1 [ %i.gs, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ false, %bb.au ]
-  %.sroa.0335.7 = phi ptr [ %i.gn, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ %.sroa.0335.0432, %bb.au ] ; 3 uses
+  %.sroa.0335.7 = phi ptr [ %i.gn, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ %.sroa.0335.0432, %bb.au ]
   %.0.lcssa.i.i.i.i.i.i.i.pn = phi ptr [ %.0.lcssa.i.i.i.i.i.i.i, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ %.sroa.18.0433, %bb.au ]
-  %.sroa.30.3 = phi ptr [ %i.gr, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ %.sroa.30.0434, %bb.au ] ; 3 uses
-  %.sroa.18.3 = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i.i.i.pn, i64 16 ; 3 uses
+  %.sroa.30.3 = phi ptr [ %i.gr, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE17_M_realloc_insertIJS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ], [ %.sroa.30.0434, %bb.au ]
   %i.gt = getelementptr inbounds i8, ptr %i.eh, i64 %.idx485.pre-phi
-  br i1 %.not244428, label %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363, label %.lr.ph430
+  br i1 %.not244428, label %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363.loopexit, label %.lr.ph430
 
 .lr.ph430:                                        ; preds = %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE9push_backEOS1_.exit
   %i.gu = load ptr, ptr %i.dg, align 8, !tbaa !197 ; 3 uses
@@ -308,7 +307,7 @@ _ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE9push_backEOS1_.exit: ; preds = %_ZNS
 .prol.loopexit:                                   ; preds = %.prol.loopexit.unr-lcssa, %.lr.ph430
   %.0155429.unr = phi ptr [ %i.eh, %.lr.ph430 ], [ %i.he, %.prol.loopexit.unr-lcssa ]
   %i.hf = icmp eq i64 %i.gv, 0
-  br i1 %i.hf, label %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363, label %.lr.ph430.new
+  br i1 %i.hf, label %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363.loopexit, label %.lr.ph430.new
 
 .loopexit.split-lp394.loopexit.split-lp:          ; preds = %_ZNKSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE12_M_check_lenEmPKc.exit.i.i.i, %bb.aw
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
@@ -336,13 +335,17 @@ _ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE9push_backEOS1_.exit: ; preds = %_ZNS
   store i64 %i.hu, ptr %i.hs, align 8, !tbaa !192
   %i.hv = getelementptr inbounds nuw i8, ptr %.0155429, i64 8 ; 2 uses
   %.not244.1 = icmp eq ptr %i.hv, %i.gt
-  br i1 %.not244.1, label %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363, label %.lr.ph430.new
+  br i1 %.not244.1, label %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363.loopexit, label %.lr.ph430.new
 
-_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363: ; preds = %.prol.loopexit, %.lr.ph430.new, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE9push_backEOS1_.exit, %bb.am, %._crit_edge, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit, %bb.ak, %bb.aj
-  %.sroa.0335.1 = phi ptr [ %.sroa.0335.0432, %bb.ak ], [ %.sroa.0335.0432, %._crit_edge ], [ %.sroa.0335.0432, %bb.am ], [ %.sroa.0335.0432, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit ], [ %.sroa.0335.0432, %bb.aj ], [ %.sroa.0335.7, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE9push_backEOS1_.exit ], [ %.sroa.0335.0432, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread ], [ %.sroa.0335.7, %.lr.ph430.new ], [ %.sroa.0335.7, %.prol.loopexit ] ; 9 uses
-  %.sroa.18.1 = phi ptr [ %.sroa.18.0433, %bb.ak ], [ %.sroa.18.0433, %._crit_edge ], [ %.sroa.18.0433, %bb.am ], [ %.sroa.18.0433, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit ], [ %.sroa.18.0433, %bb.aj ], [ %.sroa.18.3, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE9push_backEOS1_.exit ], [ %.sroa.18.0433, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread ], [ %.sroa.18.3, %.lr.ph430.new ], [ %.sroa.18.3, %.prol.loopexit ] ; 5 uses
-  %.sroa.30.1 = phi ptr [ %.sroa.30.0434, %bb.ak ], [ %.sroa.30.0434, %._crit_edge ], [ %.sroa.30.0434, %bb.am ], [ %.sroa.30.0434, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit ], [ %.sroa.30.0434, %bb.aj ], [ %.sroa.30.3, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE9push_backEOS1_.exit ], [ %.sroa.30.0434, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread ], [ %.sroa.30.3, %.lr.ph430.new ], [ %.sroa.30.3, %.prol.loopexit ] ; 3 uses
-  %.3171 = phi i64 [ %.0168436, %bb.ak ], [ %.0168436, %._crit_edge ], [ %.0168436, %bb.am ], [ %.0168436, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit ], [ %.0168436, %bb.aj ], [ %spec.select251, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE9push_backEOS1_.exit ], [ %.0168436, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread ], [ %spec.select251, %.lr.ph430.new ], [ %spec.select251, %.prol.loopexit ] ; 2 uses
+_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363.loopexit: ; preds = %.prol.loopexit, %.lr.ph430.new, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EE9push_backEOS1_.exit
+  %.sroa.18.3 = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i.i.i.pn, i64 16
+  br label %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363
+
+_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363: ; preds = %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363.loopexit, %bb.am, %._crit_edge, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit, %bb.ak, %bb.aj
+  %.sroa.0335.1 = phi ptr [ %.sroa.0335.0432, %bb.ak ], [ %.sroa.0335.0432, %._crit_edge ], [ %.sroa.0335.0432, %bb.am ], [ %.sroa.0335.0432, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit ], [ %.sroa.0335.0432, %bb.aj ], [ %.sroa.0335.7, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363.loopexit ], [ %.sroa.0335.0432, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread ] ; 9 uses
+  %.sroa.18.1 = phi ptr [ %.sroa.18.0433, %bb.ak ], [ %.sroa.18.0433, %._crit_edge ], [ %.sroa.18.0433, %bb.am ], [ %.sroa.18.0433, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit ], [ %.sroa.18.0433, %bb.aj ], [ %.sroa.18.3, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363.loopexit ], [ %.sroa.18.0433, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread ] ; 5 uses
+  %.sroa.30.1 = phi ptr [ %.sroa.30.0434, %bb.ak ], [ %.sroa.30.0434, %._crit_edge ], [ %.sroa.30.0434, %bb.am ], [ %.sroa.30.0434, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit ], [ %.sroa.30.0434, %bb.aj ], [ %.sroa.30.3, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363.loopexit ], [ %.sroa.30.0434, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread ] ; 3 uses
+  %.3171 = phi i64 [ %.0168436, %bb.ak ], [ %.0168436, %._crit_edge ], [ %.0168436, %bb.am ], [ %.0168436, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit ], [ %.0168436, %bb.aj ], [ %spec.select251, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363.loopexit ], [ %.0168436, %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread ] ; 2 uses
   %i.hw = getelementptr inbounds nuw i8, ptr %.sroa.0332.0435, i64 8 ; 2 uses
   %.not381 = icmp eq ptr %i.hw, %i.da
   br i1 %.not381, label %._crit_edge439, label %bb.aj

@@ -204,7 +204,6 @@ bb.d:                                             ; preds = %.lr.ph128, %._crit_
   %.sroa.7.0122 = phi ptr [ null, %.lr.ph128 ], [ %.sroa.7.3.lcssa, %._crit_edge120 ] ; 2 uses
   %.sroa.0.0121 = phi ptr [ null, %.lr.ph128 ], [ %.sroa.0.1.lcssa, %._crit_edge120 ] ; 2 uses
   %i.aa = sitofp i32 %.075125 to float            ; 6 uses
-  %7 = fadd float %i.aa, 1.000000e+00             ; 2 uses
   %i.ab = sext i32 %i.z to i64
   %i.ac = shl nsw i64 %i.ab, 2
   call void @llvm.memset.p0.i64(ptr align 4 %.080, i8 0, i64 %i.ac, i1 false)
@@ -217,6 +216,7 @@ bb.d:                                             ; preds = %.lr.ph128, %._crit_
 
 .preheader101:                                    ; preds = %bb.f, %bb.d
   %.sroa.7.1.lcssa = phi ptr [ %.sroa.7.0122, %bb.d ], [ %.sroa.7.2, %bb.f ] ; 2 uses
+  %7 = fadd float %i.aa, 1.000000e+00             ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %.0126, i64 4
   %i.ah = load float, ptr %i.ag, align 4, !tbaa !93 ; 2 uses
   %i.ai = fcmp ugt float %i.ah, %7
@@ -619,10 +619,7 @@ stbtt__sort_edges_ins_sort.exit:                  ; preds = %bb.e, %bb.a
 define void @stbtt__rasterize(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, i32 noundef %3, float noundef %4, float noundef %5, float noundef %6, float noundef %7, i32 noundef %8, i32 noundef %9, i32 noundef %10, ptr nofree readnone captures(none) %11) local_unnamed_addr #10 {
 bb.a:
   %.sroa.5.i.i = alloca { float, float, i32 }, align 8 ; 4 uses
-  %.not = icmp eq i32 %10, 0                      ; 2 uses
-  %12 = fneg float %5
-  %13 = select i1 %.not, float %5, float %12      ; 2 uses
-  %i.a = icmp sgt i32 %3, 0
+  %i.a = icmp sgt i32 %3, 0                       ; 2 uses
   br i1 %i.a, label %.lr.ph.preheader, label %._crit_edge.thread
 
 .lr.ph.preheader:                                 ; preds = %bb.a
@@ -674,16 +671,25 @@ middle.block:                                     ; preds = %vector.body
   %i.k = add nsw i32 %.lcssa, 1
   %i.l = sext i32 %i.k to i64
   %i.m = mul nsw i64 %i.l, 20
-  %14 = tail call noalias ptr @malloc(i64 noundef %i.m) #30 ; 9 uses
-  %15 = icmp eq ptr %14, null
-  br i1 %15, label %bb.h, label %.lr.ph104
+  br label %._crit_edge.thread
 
-._crit_edge.thread:                               ; preds = %bb.a
-  %i.n = tail call noalias dereferenceable_or_null(20) ptr @malloc(i64 noundef 20) #30 ; 3 uses
+._crit_edge.thread:                               ; preds = %._crit_edge.a, %bb.a
+  %.087.lcssa = phi i64 [ 20, %bb.a ], [ %i.m, %._crit_edge.a ]
+  %.not = icmp eq i32 %10, 0                      ; 2 uses
+  %12 = fneg float %5
+  %13 = select i1 %.not, float %5, float %12      ; 2 uses
+  %i.n = tail call noalias ptr @malloc(i64 noundef %.087.lcssa) #30 ; 10 uses
   %i.o = icmp eq ptr %i.n, null
-  br i1 %i.o, label %bb.h, label %._crit_edge105.thread
+  br i1 %i.o, label %bb.h, label %.preheader
 
-.lr.ph104:                                        ; preds = %._crit_edge.a
+.preheader:                                       ; preds = %._crit_edge.thread
+  br i1 %i.a, label %.lr.ph104, label %._crit_edge105.thread
+
+._crit_edge105.thread:                            ; preds = %.preheader
+  tail call void @stbtt__sort_edges_quicksort(ptr noundef nonnull %i.n, i32 noundef 0)
+  br label %stbtt__sort_edges.exit
+
+.lr.ph104:                                        ; preds = %.preheader
   %wide.trip.count133 = zext nneg i32 %3 to i64   ; 2 uses
   br i1 %.not, label %.lr.ph104.split.us.preheader, label %.lr.ph104.split.preheader
 
@@ -707,13 +713,12 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph104.split.us:                               ; preds = %.lr.ph104.split.us.preheader, %._crit_edge99.split.us.us
   %indvars.iv130 = phi i64 [ %indvars.iv.next131, %._crit_edge99.split.us.us ], [ 0, %.lr.ph104.split.us.preheader ] ; 2 uses
-  %.083103.us = phi i32 [ %16, %._crit_edge99.split.us.us ], [ 0, %.lr.ph104.split.us.preheader ] ; 2 uses
+  %.083103.us = phi i32 [ %14, %._crit_edge99.split.us.us ], [ 0, %.lr.ph104.split.us.preheader ] ; 2 uses
   %.188101.us = phi i32 [ %.2.lcssa.us, %._crit_edge99.split.us.us ], [ 0, %.lr.ph104.split.us.preheader ] ; 2 uses
   %i.ab = sext i32 %.083103.us to i64
   %i.ac = getelementptr inbounds [8 x i8], ptr %1, i64 %i.ab ; 4 uses
   %i.ad = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv130
   %i.ae = load i32, ptr %i.ad, align 4, !tbaa !39 ; 4 uses
-  %16 = add nsw i32 %i.ae, %.083103.us
   %i.af = icmp sgt i32 %i.ae, 0
   br i1 %i.af, label %.lr.ph98.us.preheader, label %._crit_edge99.split.us.us
 
@@ -738,7 +743,7 @@ middle.block:                                     ; preds = %vector.body
 
 bb.b:                                             ; preds = %.lr.ph98.us
   %i.ap = sext i32 %.294.us.us to i64
-  %i.aq = getelementptr inbounds [20 x i8], ptr %14, i64 %i.ap ; 2 uses
+  %i.aq = getelementptr inbounds [20 x i8], ptr %i.n, i64 %i.ap ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 16
   %i.as = fcmp olt float %i.ak, %i.an             ; 3 uses
   %spec.store.select = zext i1 %i.as to i32
@@ -766,19 +771,19 @@ bb.b:                                             ; preds = %.lr.ph98.us
 
 ._crit_edge99.split.us.us:                        ; preds = %.lr.ph98.us._crit_edge, %.lr.ph104.split.us
   %.2.lcssa.us = phi i32 [ %.188101.us, %.lr.ph104.split.us ], [ %.3.us.us, %.lr.ph98.us._crit_edge ] ; 2 uses
+  %14 = add nsw i32 %i.ae, %.083103.us
   %indvars.iv.next131 = add nuw nsw i64 %indvars.iv130, 1 ; 2 uses
   %exitcond134.not = icmp eq i64 %indvars.iv.next131, %wide.trip.count133
   br i1 %exitcond134.not, label %._crit_edge105, label %.lr.ph104.split.us, !llvm.loop !200
 
 .lr.ph104.split:                                  ; preds = %.lr.ph104.split.preheader, %._crit_edge99.split
   %indvars.iv120 = phi i64 [ %indvars.iv.next121, %._crit_edge99.split ], [ 0, %.lr.ph104.split.preheader ] ; 2 uses
-  %.083103 = phi i32 [ %17, %._crit_edge99.split ], [ 0, %.lr.ph104.split.preheader ] ; 2 uses
+  %.083103 = phi i32 [ %15, %._crit_edge99.split ], [ 0, %.lr.ph104.split.preheader ] ; 2 uses
   %.188101 = phi i32 [ %.2.lcssa, %._crit_edge99.split ], [ 0, %.lr.ph104.split.preheader ] ; 2 uses
   %i.be = sext i32 %.083103 to i64
   %i.bf = getelementptr inbounds [8 x i8], ptr %1, i64 %i.be ; 4 uses
   %i.bg = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv120
   %i.bh = load i32, ptr %i.bg, align 4, !tbaa !39 ; 4 uses
-  %17 = add nsw i32 %i.bh, %.083103
   %i.bi = icmp sgt i32 %i.bh, 0
   br i1 %i.bi, label %.lr.ph98.preheader, label %._crit_edge99.split
 
@@ -803,7 +808,7 @@ bb.b:                                             ; preds = %.lr.ph98.us
 
 bb.c:                                             ; preds = %.lr.ph98
   %i.bs = sext i32 %.294 to i64
-  %i.bt = getelementptr inbounds [20 x i8], ptr %14, i64 %i.bs ; 2 uses
+  %i.bt = getelementptr inbounds [20 x i8], ptr %i.n, i64 %i.bs ; 2 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 16
   %i.bv = fcmp ogt float %i.bn, %i.bq             ; 3 uses
   %spec.store.select109 = zext i1 %i.bv to i32
@@ -831,17 +836,14 @@ bb.c:                                             ; preds = %.lr.ph98
 
 ._crit_edge99.split:                              ; preds = %.lr.ph98._crit_edge, %.lr.ph104.split
   %.2.lcssa = phi i32 [ %.188101, %.lr.ph104.split ], [ %.3, %.lr.ph98._crit_edge ] ; 2 uses
+  %15 = add nsw i32 %i.bh, %.083103
   %indvars.iv.next121 = add nuw nsw i64 %indvars.iv120, 1 ; 2 uses
   %exitcond124.not = icmp eq i64 %indvars.iv.next121, %wide.trip.count133
   br i1 %exitcond124.not, label %._crit_edge105, label %.lr.ph104.split, !llvm.loop !200
 
-._crit_edge105.thread:                            ; preds = %._crit_edge.thread
-  tail call void @stbtt__sort_edges_quicksort(ptr noundef nonnull %i.n, i32 noundef 0)
-  br label %stbtt__sort_edges.exit
-
 ._crit_edge105:                                   ; preds = %._crit_edge99.split, %._crit_edge99.split.us.us
   %.188.lcssa = phi i32 [ %.2.lcssa.us, %._crit_edge99.split.us.us ], [ %.2.lcssa, %._crit_edge99.split ] ; 5 uses
-  tail call void @stbtt__sort_edges_quicksort(ptr noundef nonnull %14, i32 noundef %.188.lcssa)
+  tail call void @stbtt__sort_edges_quicksort(ptr noundef nonnull %i.n, i32 noundef %.188.lcssa)
   %i.ch = icmp sgt i32 %.188.lcssa, 1
   br i1 %i.ch, label %.lr.ph.preheader.i.i, label %stbtt__sort_edges.exit
 
@@ -852,7 +854,7 @@ bb.c:                                             ; preds = %.lr.ph98
 .lr.ph.i.i:                                       ; preds = %bb.g, %.lr.ph.preheader.i.i
   %indvars.iv.i.i = phi i64 [ 1, %.lr.ph.preheader.i.i ], [ %indvars.iv.next.i.i, %bb.g ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.i.i)
-  %i.ci = getelementptr inbounds nuw [20 x i8], ptr %14, i64 %indvars.iv.i.i ; 3 uses
+  %i.ci = getelementptr inbounds nuw [20 x i8], ptr %i.n, i64 %indvars.iv.i.i ; 3 uses
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.ci, i64 4
   %.sroa.4.0.copyload.i.i = load float, ptr %.sroa.4.0..sroa_idx.i.i, align 4, !tbaa !80
   %i.cj = load <2 x float>, ptr %i.ci, align 4, !tbaa !80
@@ -862,7 +864,7 @@ bb.c:                                             ; preds = %.lr.ph98
 
 bb.d:                                             ; preds = %bb.e, %.lr.ph.i.i
   %indvars.iv31.i.i = phi i64 [ %indvars.iv.i.i, %.lr.ph.i.i ], [ %indvars.iv.next32.i.i, %bb.e ] ; 4 uses
-  %i.ck = getelementptr [20 x i8], ptr %14, i64 %indvars.iv31.i.i ; 3 uses
+  %i.ck = getelementptr [20 x i8], ptr %i.n, i64 %indvars.iv31.i.i ; 3 uses
   %i.cl = getelementptr i8, ptr %i.ck, i64 -16
   %i.cm = load float, ptr %i.cl, align 4, !tbaa !93
   %i.cn = fcmp olt float %.sroa.4.0.copyload.i.i, %i.cm
@@ -887,7 +889,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %.thread.i.i
   %i.cs = sext i32 %.021.lcssa.i.i to i64
-  %i.ct = getelementptr inbounds [20 x i8], ptr %14, i64 %i.cs ; 2 uses
+  %i.ct = getelementptr inbounds [20 x i8], ptr %i.n, i64 %i.cs ; 2 uses
   store <2 x float> %i.cj, ptr %i.ct, align 4, !tbaa !80
   %.sroa.5.0..sroa_idx26.i.i = getelementptr inbounds nuw i8, ptr %i.ct, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %.sroa.5.0..sroa_idx26.i.i, ptr noundef nonnull align 8 dereferenceable(12) %.sroa.5.i.i, i64 12, i1 false), !tbaa.struct !109
@@ -901,12 +903,11 @@ bb.g:                                             ; preds = %bb.f, %.thread.i.i
 
 stbtt__sort_edges.exit:                           ; preds = %bb.g, %._crit_edge105.thread, %._crit_edge105
   %.188.lcssa146 = phi i32 [ 0, %._crit_edge105.thread ], [ %.188.lcssa, %._crit_edge105 ], [ %.188.lcssa, %bb.g ]
-  %18 = phi ptr [ %i.n, %._crit_edge105.thread ], [ %14, %._crit_edge105 ], [ %14, %bb.g ] ; 2 uses
-  tail call void @stbtt__rasterize_sorted_edges(ptr noundef %0, ptr noundef nonnull %18, i32 noundef %.188.lcssa146, i32 poison, i32 noundef %8, i32 noundef %9, ptr poison)
-  tail call void @free(ptr noundef nonnull %18) #29
+  tail call void @stbtt__rasterize_sorted_edges(ptr noundef %0, ptr noundef nonnull %i.n, i32 noundef %.188.lcssa146, i32 poison, i32 noundef %8, i32 noundef %9, ptr poison)
+  tail call void @free(ptr noundef nonnull %i.n) #29
   br label %bb.h
 
-bb.h:                                             ; preds = %._crit_edge.thread, %._crit_edge.a, %stbtt__sort_edges.exit
+bb.h:                                             ; preds = %._crit_edge.thread, %stbtt__sort_edges.exit
   ret void
 }
 
@@ -1116,7 +1117,6 @@ define noalias noundef ptr @stbtt_FlattenCurves(ptr nofree noundef readonly capt
 bb.a:
   %i.a = alloca i32, align 4                      ; 18 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #29
-  %6 = fmul float %2, %2                          ; 4 uses
   %i.b = icmp sgt i32 %1, 0
   br i1 %i.b, label %.lr.ph.preheader, label %._crit_edge.thread
 
@@ -1205,6 +1205,7 @@ middle.block:                                     ; preds = %vector.body
 
 ._crit_edge:                                      ; preds = %.lr.ph, %middle.block
   %spec.select.lcssa = phi i32 [ %i.ap, %middle.block ], [ %spec.select, %.lr.ph ] ; 3 uses
+  %6 = fmul float %2, %2                          ; 4 uses
   store i32 %spec.select.lcssa, ptr %4, align 4, !tbaa !39
   %i.av = icmp eq i32 %spec.select.lcssa, 0
   br i1 %i.av, label %.loopexit, label %bb.b

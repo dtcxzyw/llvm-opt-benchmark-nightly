@@ -205,7 +205,7 @@ _ZNSt6vectorIN7rocksdb8RangeOptESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i: ; pre
 
 _ZNSt12_Vector_baseIN7rocksdb8RangeOptESaIS1_EEC2EmRKS2_.exit.i: ; preds = %_ZNSt6vectorIN7rocksdb8RangeOptESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i
   %i.b = shl nuw nsw i64 %4, 5
-  %i.c = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.b) #23 ; 8 uses
+  %i.c = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.b) #23 ; 7 uses
   %xtraiter = and i64 %4, 7                       ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol
@@ -305,8 +305,6 @@ _ZNSt12_Vector_baseIN7rocksdb8RangeOptESaIS1_EEC2EmRKS2_.exit.i: ; preds = %_ZNS
   br i1 %.not.i.i.i.i.i.7, label %.lr.ph.preheader, label %.lr.ph.i.i.i.i.i, !llvm.loop !140
 
 .lr.ph.preheader:                                 ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.i.i.i.prol.loopexit
-  %6 = getelementptr inbounds nuw [32 x i8], ptr %i.c, i64 %4
-  %7 = ptrtoint ptr %6 to i64                     ; 2 uses
   %xtraiter54 = and i64 %4, 1
   %i.aq = icmp eq i64 %4, 1
   br i1 %i.aq, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
@@ -317,7 +315,7 @@ _ZNSt12_Vector_baseIN7rocksdb8RangeOptESaIS1_EEC2EmRKS2_.exit.i: ; preds = %_ZNS
 
 ._crit_edge.loopexit.unr-lcssa:                   ; preds = %bb.k
   %lcmp.mod55.not = icmp eq i64 %xtraiter54, 0
-  br i1 %lcmp.mod55.not, label %._crit_edge, label %.lr.ph.epil.preheader
+  br i1 %lcmp.mod55.not, label %._crit_edge.loopexit, label %.lr.ph.epil.preheader
 
 .lr.ph.epil.preheader:                            ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph.preheader
   %.046.epil.init = phi i64 [ 0, %.lr.ph.preheader ], [ %i.bl, %._crit_edge.loopexit.unr-lcssa ] ; 2 uses
@@ -359,11 +357,16 @@ bb.d:                                             ; preds = %bb.c
   store ptr %.sroa.0.0.i30.epil, ptr %.sroa.6.0..sroa_idx.epil, align 8, !tbaa !41
   %.sroa.7.0..sroa_idx.epil = getelementptr inbounds nuw i8, ptr %i.av, i64 24
   store i64 %.sroa.3.0.i29.epil, ptr %.sroa.7.0..sroa_idx.epil, align 8, !tbaa !42
+  br label %._crit_edge.loopexit
+
+._crit_edge.loopexit:                             ; preds = %._crit_edge.loopexit.unr-lcssa, %._crit_edge.loopexit.epilog-lcssa
+  %6 = getelementptr inbounds nuw [32 x i8], ptr %i.c, i64 %4
+  %7 = ptrtoint ptr %6 to i64
   br label %._crit_edge
 
-._crit_edge:                                      ; preds = %._crit_edge.loopexit.epilog-lcssa, %._crit_edge.loopexit.unr-lcssa, %_ZNSt6vectorIN7rocksdb8RangeOptESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i
-  %.sroa.041.053 = phi ptr [ null, %_ZNSt6vectorIN7rocksdb8RangeOptESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i ], [ %i.c, %._crit_edge.loopexit.unr-lcssa ], [ %i.c, %._crit_edge.loopexit.epilog-lcssa ] ; 7 uses
-  %.sroa.11.052 = phi i64 [ 0, %_ZNSt6vectorIN7rocksdb8RangeOptESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i ], [ %7, %._crit_edge.loopexit.unr-lcssa ], [ %7, %._crit_edge.loopexit.epilog-lcssa ] ; 2 uses
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %_ZNSt6vectorIN7rocksdb8RangeOptESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i
+  %.sroa.041.053 = phi ptr [ null, %_ZNSt6vectorIN7rocksdb8RangeOptESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i ], [ %i.c, %._crit_edge.loopexit ] ; 7 uses
+  %.sroa.11.052 = phi i64 [ 0, %_ZNSt6vectorIN7rocksdb8RangeOptESaIS1_EE17_S_check_init_lenEmRKS2_.exit.i ], [ %7, %._crit_edge.loopexit ] ; 2 uses
   %i.aw = load ptr, ptr %1, align 8, !tbaa !31, !noalias !145
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 1376
   %i.ay = load ptr, ptr %i.ax, align 8, !noalias !145
@@ -766,9 +769,6 @@ _ZSt12construct_atISt10shared_ptrIN7rocksdb13EventListenerEEJRKS3_EEDTgsnwcvPvLi
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.preheader
   %n.vec = and i64 %i.ac, 2305843009213693948     ; 3 uses
-  %3 = shl i64 %n.vec, 4                          ; 2 uses
-  %4 = getelementptr i8, ptr %i.p, i64 %3         ; 2 uses
-  %5 = getelementptr i8, ptr %i.c, i64 %3
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -792,6 +792,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.af, label %middle.block, label %vector.body, !llvm.loop !349
 
 middle.block:                                     ; preds = %vector.body
+  %3 = shl i64 %n.vec, 4                          ; 2 uses
+  %4 = getelementptr i8, ptr %i.p, i64 %3         ; 2 uses
+  %5 = getelementptr i8, ptr %i.c, i64 %3
   %cmp.n = icmp eq i64 %i.ac, %n.vec
   br i1 %cmp.n, label %_ZNSt6vectorISt10shared_ptrIN7rocksdb13EventListenerEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit, label %.lr.ph.i.i.i.preheader80
 
@@ -852,9 +855,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.i17.preh
 
 vector.ph58:                                      ; preds = %vector.memcheck
   %n.vec59 = and i64 %i.ao, 2305843009213693948   ; 3 uses
-  %6 = shl i64 %n.vec59, 4                        ; 2 uses
-  %7 = getelementptr i8, ptr %i.ak, i64 %6        ; 2 uses
-  %8 = getelementptr i8, ptr %1, i64 %6
   br label %vector.body60
 
 vector.body60:                                    ; preds = %vector.body60, %vector.ph58
@@ -878,6 +878,9 @@ vector.body60:                                    ; preds = %vector.body60, %vec
   br i1 %i.bc, label %middle.block75, label %vector.body60, !llvm.loop !354
 
 middle.block75:                                   ; preds = %vector.body60
+  %6 = shl i64 %n.vec59, 4                        ; 2 uses
+  %7 = getelementptr i8, ptr %i.ak, i64 %6        ; 2 uses
+  %8 = getelementptr i8, ptr %1, i64 %6
   %cmp.n76 = icmp eq i64 %i.ao, %n.vec59
   br i1 %cmp.n76, label %_ZNSt6vectorISt10shared_ptrIN7rocksdb13EventListenerEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit22, label %.lr.ph.i.i.i17.preheader79
 

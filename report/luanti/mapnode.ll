@@ -205,8 +205,6 @@ vector.ph:                                        ; preds = %.lr.ph.preheader
   %i.r = icmp eq i64 %i.q, 0
   %i.s = select i1 %i.r, i64 8, i64 %i.q
   %n.vec = sub nsw i64 %wide.trip.count, %i.s     ; 3 uses
-  %9 = shl nsw i64 %n.vec, 1
-  %10 = getelementptr i8, ptr %storemerge.i, i64 %9
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -248,12 +246,16 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <8 x i16> %i.az, ptr %next.gep, align 1
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.ba = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ba, label %scalar.ph, label %vector.body, !llvm.loop !151
+  br i1 %i.ba, label %scalar.ph.loopexit, label %vector.body, !llvm.loop !151
 
-scalar.ph:                                        ; preds = %vector.body, %.lr.ph.preheader
-  %bc.resume.val = phi i64 [ 0, %.lr.ph.preheader ], [ %n.vec, %vector.body ]
-  %bc.resume.val127 = phi ptr [ %storemerge.i, %.lr.ph.preheader ], [ %10, %vector.body ] ; 3 uses
-  %bc.resume.val127132 = ptrtoaddr ptr %bc.resume.val127 to i64
+scalar.ph.loopexit:                               ; preds = %vector.body
+  %9 = shl nsw i64 %n.vec, 1
+  %10 = getelementptr i8, ptr %storemerge.i, i64 %9
+  br label %scalar.ph
+
+scalar.ph:                                        ; preds = %scalar.ph.loopexit, %.lr.ph.preheader
+  %bc.resume.val = phi i64 [ 0, %.lr.ph.preheader ], [ %n.vec, %scalar.ph.loopexit ]
+  %bc.resume.val127 = phi ptr [ %storemerge.i, %.lr.ph.preheader ], [ %10, %scalar.ph.loopexit ] ; 3 uses
   br label %.lr.ph
 
 bb.l:                                             ; preds = %_ZN6BufferIhEC2Em.exit
@@ -276,11 +278,7 @@ vector.main.loop.iter.check189:                   ; preds = %iter.check198
   br i1 %min.iters.check190, label %vec.epilog.ph202, label %vector.ph191
 
 vector.ph191:                                     ; preds = %vector.main.loop.iter.check189
-  %11 = and i64 %i.bb, 12
   %n.vec192 = and i64 %i.bb, 4294967280           ; 5 uses
-  %12 = trunc nuw i64 %n.vec192 to i32
-  %13 = shl nuw nsw i64 %n.vec192, 1
-  %14 = getelementptr i8, ptr %storemerge.i, i64 %13 ; 2 uses
   %broadcast.splatinsert = insertelement <8 x i16> poison, i16 %rev.i.i, i64 0
   %broadcast.splat = shufflevector <8 x i16> %broadcast.splatinsert, <8 x i16> poison, <8 x i32> zeroinitializer ; 2 uses
   br label %vector.body193
@@ -297,6 +295,10 @@ vector.body193:                                   ; preds = %vector.ph191, %vect
   br i1 %i.be, label %middle.block197, label %vector.body193, !llvm.loop !152
 
 middle.block197:                                  ; preds = %vector.body193
+  %11 = and i64 %i.bb, 12
+  %12 = trunc nuw i64 %n.vec192 to i32
+  %13 = shl nuw nsw i64 %n.vec192, 1
+  %14 = getelementptr i8, ptr %storemerge.i, i64 %13 ; 2 uses
   %cmp.n = icmp eq i64 %n.vec192, %i.bb
   br i1 %cmp.n, label %.lr.ph95.preheader, label %vec.epilog.iter.check199
 
@@ -307,9 +309,6 @@ vec.epilog.iter.check199:                         ; preds = %middle.block197
 vec.epilog.ph202:                                 ; preds = %vector.main.loop.iter.check189, %vec.epilog.iter.check199
   %vec.epilog.resume.val203 = phi i64 [ %n.vec192, %vec.epilog.iter.check199 ], [ 0, %vector.main.loop.iter.check189 ]
   %n.vec204 = and i64 %i.bb, 4294967292           ; 4 uses
-  %15 = trunc nuw i64 %n.vec204 to i32
-  %16 = shl nuw nsw i64 %n.vec204, 1
-  %17 = getelementptr i8, ptr %storemerge.i, i64 %16 ; 2 uses
   %broadcast.splatinsert205 = insertelement <4 x i16> poison, i16 %rev.i.i, i64 0
   %broadcast.splat206 = shufflevector <4 x i16> %broadcast.splatinsert205, <4 x i16> poison, <4 x i32> zeroinitializer
   br label %vec.epilog.vector.body207
@@ -324,6 +323,9 @@ vec.epilog.vector.body207:                        ; preds = %vec.epilog.vector.b
   br i1 %i.bg, label %vec.epilog.middle.block211, label %vec.epilog.vector.body207, !llvm.loop !153
 
 vec.epilog.middle.block211:                       ; preds = %vec.epilog.vector.body207
+  %15 = trunc nuw i64 %n.vec204 to i32
+  %16 = shl nuw nsw i64 %n.vec204, 1
+  %17 = getelementptr i8, ptr %storemerge.i, i64 %16 ; 2 uses
   %cmp.n212 = icmp eq i64 %n.vec204, %i.bb
   br i1 %cmp.n212, label %.lr.ph95.preheader, label %vec.epilog.scalar.ph200.preheader
 
@@ -352,6 +354,7 @@ vec.epilog.scalar.ph200:                          ; preds = %vec.epilog.scalar.p
   br label %.loopexit
 
 iter.check:                                       ; preds = %.lr.ph
+  %bc.resume.val127132 = ptrtoaddr ptr %bc.resume.val127 to i64
   %wide.trip.count109 = zext i32 %3 to i64        ; 5 uses
   %min.iters.check134 = icmp ult i32 %3, 9
   br i1 %min.iters.check134, label %vec.epilog.scalar.ph, label %vector.memcheck
@@ -379,7 +382,6 @@ vector.ph136:                                     ; preds = %vector.main.loop.it
   %i.bu = icmp eq i64 %i.bt, 0
   %i.bv = select i1 %i.bu, i64 16, i64 %i.bt      ; 2 uses
   %n.vec137 = sub nsw i64 %wide.trip.count, %i.bv ; 4 uses
-  %18 = getelementptr i8, ptr %i.gc, i64 %n.vec137
   br label %vector.body138
 
 vector.body138:                                   ; preds = %vector.ph136, %vector.body138
@@ -455,6 +457,7 @@ vector.body138:                                   ; preds = %vector.ph136, %vect
   br i1 %i.ei, label %vec.epilog.iter.check, label %vector.body138, !llvm.loop !158
 
 vec.epilog.iter.check:                            ; preds = %vector.body138
+  %18 = getelementptr i8, ptr %i.gc, i64 %n.vec137
   %min.epilog.iters.check = icmp samesign ult i64 %i.bv, 9
   br i1 %min.epilog.iters.check, label %vec.epilog.scalar.ph, label %vec.epilog.ph, !prof !177
 
@@ -464,7 +467,6 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %i.ek = icmp eq i64 %i.ej, 0
   %i.el = select i1 %i.ek, i64 8, i64 %i.ej
   %n.vec143 = sub nsw i64 %wide.trip.count, %i.el ; 3 uses
-  %19 = getelementptr i8, ptr %i.gc, i64 %n.vec143
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -505,11 +507,15 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   store <8 x i8> %i.fr, ptr %next.gep145, align 1, !tbaa !66, !alias.scope !176, !noalias !175
   %index.next146 = add nuw i64 %index144, 8       ; 2 uses
   %i.fs = icmp eq i64 %index.next146, %n.vec143
-  br i1 %i.fs, label %vec.epilog.scalar.ph, label %vec.epilog.vector.body, !llvm.loop !159
+  br i1 %i.fs, label %vec.epilog.scalar.ph.loopexit, label %vec.epilog.vector.body, !llvm.loop !159
 
-vec.epilog.scalar.ph:                             ; preds = %vec.epilog.vector.body, %iter.check, %vector.memcheck, %vec.epilog.iter.check
-  %bc.resume.val147 = phi i64 [ 0, %iter.check ], [ %n.vec137, %vec.epilog.iter.check ], [ 0, %vector.memcheck ], [ %n.vec143, %vec.epilog.vector.body ] ; 4 uses
-  %bc.resume.val148 = phi ptr [ %i.gc, %iter.check ], [ %18, %vec.epilog.iter.check ], [ %i.gc, %vector.memcheck ], [ %19, %vec.epilog.vector.body ] ; 4 uses
+vec.epilog.scalar.ph.loopexit:                    ; preds = %vec.epilog.vector.body
+  %19 = getelementptr i8, ptr %i.gc, i64 %n.vec143
+  br label %vec.epilog.scalar.ph
+
+vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph.loopexit, %iter.check, %vector.memcheck, %vec.epilog.iter.check
+  %bc.resume.val147 = phi i64 [ 0, %iter.check ], [ %n.vec137, %vec.epilog.iter.check ], [ 0, %vector.memcheck ], [ %n.vec143, %vec.epilog.scalar.ph.loopexit ] ; 4 uses
+  %bc.resume.val148 = phi ptr [ %i.gc, %iter.check ], [ %18, %vec.epilog.iter.check ], [ %i.gc, %vector.memcheck ], [ %19, %vec.epilog.scalar.ph.loopexit ] ; 4 uses
   %bc.resume.val148157 = ptrtoaddr ptr %bc.resume.val148 to i64
   %i.ft = sub nsw i64 %wide.trip.count109, %bc.resume.val147
   %xtraiter = and i64 %i.ft, 7                    ; 2 uses
@@ -580,7 +586,6 @@ vector.ph166:                                     ; preds = %vector.main.loop.it
   %i.gn = icmp eq i64 %i.gm, 0
   %i.go = select i1 %i.gn, i64 16, i64 %i.gm      ; 2 uses
   %n.vec167 = sub nsw i64 %wide.trip.count, %i.go ; 4 uses
-  %20 = getelementptr i8, ptr %.lcssa216, i64 %n.vec167
   br label %vector.body168
 
 vector.body168:                                   ; preds = %vector.ph166, %vector.body168
@@ -656,12 +661,17 @@ vector.body168:                                   ; preds = %vector.ph166, %vect
   br i1 %i.jb, label %vec.epilog.iter.check174, label %vector.body168, !llvm.loop !165
 
 vec.epilog.iter.check174:                         ; preds = %vector.body168
+  %20 = getelementptr i8, ptr %.lcssa216, i64 %n.vec167
   %min.epilog.iters.check176 = icmp samesign ult i64 %i.go, 9
   br i1 %min.epilog.iters.check176, label %.lr.ph84.preheader, label %vec.epilog.ph177, !prof !177
 
-.lr.ph84.preheader:                               ; preds = %vec.epilog.vector.body180, %iter.check173, %vector.memcheck160, %vec.epilog.iter.check174
-  %indvars.iv111.ph = phi i64 [ 0, %iter.check173 ], [ 0, %vector.memcheck160 ], [ %n.vec167, %vec.epilog.iter.check174 ], [ %n.vec179, %vec.epilog.vector.body180 ] ; 4 uses
-  %.582.ph = phi ptr [ %.lcssa216, %iter.check173 ], [ %.lcssa216, %vector.memcheck160 ], [ %20, %vec.epilog.iter.check174 ], [ %21, %vec.epilog.vector.body180 ] ; 2 uses
+.lr.ph84.preheader.loopexit:                      ; preds = %vec.epilog.vector.body180
+  %21 = getelementptr i8, ptr %.lcssa216, i64 %n.vec179
+  br label %.lr.ph84.preheader
+
+.lr.ph84.preheader:                               ; preds = %.lr.ph84.preheader.loopexit, %iter.check173, %vector.memcheck160, %vec.epilog.iter.check174
+  %indvars.iv111.ph = phi i64 [ 0, %iter.check173 ], [ 0, %vector.memcheck160 ], [ %n.vec167, %vec.epilog.iter.check174 ], [ %n.vec179, %.lr.ph84.preheader.loopexit ] ; 4 uses
+  %.582.ph = phi ptr [ %.lcssa216, %iter.check173 ], [ %.lcssa216, %vector.memcheck160 ], [ %20, %vec.epilog.iter.check174 ], [ %21, %.lr.ph84.preheader.loopexit ] ; 2 uses
   %i.jc = sub nsw i64 %wide.trip.count109, %indvars.iv111.ph
   %xtraiter218 = and i64 %i.jc, 7                 ; 2 uses
   %lcmp.mod219.not = icmp eq i64 %xtraiter218, 0
@@ -694,7 +704,6 @@ vec.epilog.ph177:                                 ; preds = %vector.main.loop.it
   %i.jk = icmp eq i64 %i.jj, 0
   %i.jl = select i1 %i.jk, i64 8, i64 %i.jj
   %n.vec179 = sub nsw i64 %wide.trip.count, %i.jl ; 3 uses
-  %21 = getelementptr i8, ptr %.lcssa216, i64 %n.vec179
   br label %vec.epilog.vector.body180
 
 vec.epilog.vector.body180:                        ; preds = %vec.epilog.vector.body180, %vec.epilog.ph177
@@ -735,7 +744,7 @@ vec.epilog.vector.body180:                        ; preds = %vec.epilog.vector.b
   store <8 x i8> %i.kr, ptr %next.gep182, align 1, !tbaa !66, !alias.scope !179, !noalias !178
   %index.next183 = add nuw i64 %index181, 8       ; 2 uses
   %i.ks = icmp eq i64 %index.next183, %n.vec179
-  br i1 %i.ks, label %.lr.ph84.preheader, label %vec.epilog.vector.body180, !llvm.loop !167
+  br i1 %i.ks, label %.lr.ph84.preheader.loopexit, label %vec.epilog.vector.body180, !llvm.loop !167
 
 .lr.ph80:                                         ; preds = %.lr.ph80.prol.loopexit, %.lr.ph80
   %indvars.iv106 = phi i64 [ %indvars.iv.next107.7, %.lr.ph80 ], [ %indvars.iv106.unr, %.lr.ph80.prol.loopexit ] ; 9 uses

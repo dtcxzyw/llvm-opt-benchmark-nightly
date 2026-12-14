@@ -204,8 +204,6 @@ bb.au:                                            ; preds = %bb.at, %.lr.ph108.i
   %i.kj = shl nsw i64 %i.ki, 3
   %scevgep.i = getelementptr i8, ptr %4, i64 %i.kj
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %scevgep.i, i8 0, i64 %.pre-phi334, i1 false), !tbaa !12
-  %13 = sub nsw i32 %i.kf, %i.kg
-  %14 = sitofp i32 %13 to double                  ; 2 uses
   %i.kk = icmp slt i32 %i.kg, %i.kf
   br i1 %i.kk, label %.preheader.lr.ph.i, label %.preheader96.i
 
@@ -219,6 +217,8 @@ bb.au:                                            ; preds = %bb.at, %.lr.ph108.i
   br label %.preheader.i172
 
 .preheader96.i:                                   ; preds = %.loopexit, %.preheader97.i
+  %13 = sub nsw i32 %i.kf, %i.kg
+  %14 = sitofp i32 %13 to double                  ; 2 uses
   %invariant.gep177.i = getelementptr [8 x i8], ptr %4, i64 %i.ki ; 2 uses
   br i1 %min.iters.check802, label %scalar.ph801.preheader, label %vector.ph803
 
@@ -489,7 +489,6 @@ bb.bf:                                            ; preds = %bb.be
 
 vector.ph:                                        ; preds = %.lr.ph48.preheader.i
   %n.vec = and i64 %i.nr, -8                      ; 3 uses
-  %15 = add nsw i64 %n.vec, %i.nq
   %broadcast.splatinsert = insertelement <4 x i64> poison, i64 %indvars.iv57.i, i64 0
   %broadcast.splat = shufflevector <4 x i64> %broadcast.splatinsert, <4 x i64> poison, <4 x i32> zeroinitializer ; 2 uses
   %invariant.gep = getelementptr [4 x i8], ptr %i.na, i64 %i.nq
@@ -516,6 +515,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ob, label %middle.block, label %vector.body, !llvm.loop !128
 
 middle.block:                                     ; preds = %vector.body
+  %15 = add nsw i64 %n.vec, %i.nq
   %bin.rdx = add <4 x i32> %i.oa, %i.nz
   %i.oc = tail call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx) ; 2 uses
   %cmp.n = icmp eq i64 %i.nr, %n.vec
@@ -918,12 +918,8 @@ bb.dk:                                            ; preds = %._crit_edge.i212
   call void @QuadTree_get_supernodes(ptr noundef %.0.i211, double noundef 6.000000e-01, ptr noundef %i.aha, i32 noundef %i.ahb, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #22
   %i.ahc = load double, ptr %i.f, align 8, !tbaa !12
   %i.ahd = load i32, ptr %i.b, align 4, !tbaa !39 ; 3 uses
-  %16 = sitofp i32 %i.ahd to double
-  %17 = insertelement <2 x double> poison, double %16, i64 0
-  %18 = insertelement <2 x double> %17, double %i.ahc, i64 1
-  %19 = fadd <2 x double> %i.adw, %18             ; 2 uses
   %i.ahe = icmp sgt i32 %i.ahd, 0
-  br i1 %i.ahe, label %.lr.ph256.i, label %.loopexit237.i.a
+  br i1 %i.ahe, label %.lr.ph256.i, label %.loopexit237.i
 
 .lr.ph256.i:                                      ; preds = %bb.dk
   %i.ahf = load ptr, ptr %i.e, align 8, !tbaa !43
@@ -1044,7 +1040,7 @@ scalar.ph527:                                     ; preds = %scalar.ph527.prol.l
 .loopexit846:                                     ; preds = %scalar.ph527.prol.loopexit, %scalar.ph527, %middle.block548
   %indvars.iv.next302.i = add nuw nsw i64 %indvars.iv301.i, 1 ; 2 uses
   %exitcond305.not.i = icmp eq i64 %indvars.iv.next302.i, %wide.trip.count304.i
-  br i1 %exitcond305.not.i, label %.loopexit237.i.a, label %bb.dl, !llvm.loop !170
+  br i1 %exitcond305.not.i, label %.loopexit237.i, label %bb.dl, !llvm.loop !170
 
 bb.dm:                                            ; preds = %.loopexit.i213, %.lr.ph252.i
   %indvars.iv291.i = phi i64 [ 0, %.lr.ph252.i ], [ %indvars.iv.next292.i, %.loopexit.i213 ] ; 4 uses
@@ -1144,8 +1140,15 @@ scalar.ph565:                                     ; preds = %scalar.ph565.prol.l
   %exitcond295.not.i = icmp eq i64 %indvars.iv.next292.i, %wide.trip.count324.i
   br i1 %exitcond295.not.i, label %.loopexit237.i.a, label %bb.dm, !llvm.loop !177
 
-.loopexit237.i.a:                                 ; preds = %.loopexit.i213, %.loopexit846, %bb.dk
-  %20 = phi <2 x double> [ %19, %bb.dk ], [ %19, %.loopexit846 ], [ %i.adw, %.loopexit.i213 ] ; 2 uses
+.loopexit237.i:                                   ; preds = %.loopexit846, %bb.dk
+  %16 = sitofp i32 %i.ahd to double
+  %17 = insertelement <2 x double> poison, double %16, i64 0
+  %18 = insertelement <2 x double> %17, double %i.ahc, i64 1
+  %19 = fadd <2 x double> %i.adw, %18
+  br label %.loopexit237.i.a
+
+.loopexit237.i.a:                                 ; preds = %.loopexit.i213, %.loopexit237.i
+  %20 = phi <2 x double> [ %19, %.loopexit237.i ], [ %i.adw, %.loopexit.i213 ] ; 2 uses
   br i1 %i.qa, label %.epil.preheader908, label %.loopexit237.i.new
 
 .loopexit237.i.new:                               ; preds = %.loopexit237.i.a, %.loopexit237.i.new
@@ -1548,7 +1551,6 @@ bb.k:                                             ; preds = %bb.j
   %.0196 = phi double [ %i.he, %update_step.exit ], [ 0.000000e+00, %gv_calloc.exit227.preheader ] ; 2 uses
   %.0 = phi i32 [ %5, %update_step.exit ], [ 0, %gv_calloc.exit227.preheader ]
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.t, i8 0, i64 %i.cs, i1 false), !tbaa !12
-  %5 = add nuw nsw i32 %.0, 1                     ; 2 uses
   br label %.preheader244
 
 .preheader241.preheader:                          ; preds = %.loopexit470
@@ -1951,6 +1953,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %exitcond348.not, label %._crit_edge274, label %.preheader238, !llvm.loop !263
 
 ._crit_edge274:                                   ; preds = %.loopexit469
+  %5 = add nuw nsw i32 %.0, 1                     ; 2 uses
   br i1 %.not234, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %._crit_edge274

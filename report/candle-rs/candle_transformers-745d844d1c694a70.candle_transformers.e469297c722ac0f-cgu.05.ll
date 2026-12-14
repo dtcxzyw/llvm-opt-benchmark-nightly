@@ -205,9 +205,15 @@ bb.a:
   %min.iters.check = icmp samesign ult i64 %i.n, 16
   br i1 %min.iters.check, label %.lr.ph.i.preheader10, label %vector.memcheck
 
-.lr.ph.i.preheader10:                             ; preds = %vector.body, %vector.memcheck, %.lr.ph.i.preheader
-  %.ph = phi ptr [ %i.e, %vector.memcheck ], [ %i.e, %.lr.ph.i.preheader ], [ %6, %vector.body ]
-  %.ph11 = phi ptr [ %.sroa.4.0.copyload.i.i.i, %vector.memcheck ], [ %.sroa.4.0.copyload.i.i.i, %.lr.ph.i.preheader ], [ %7, %vector.body ]
+.lr.ph.i.preheader10.loopexit:                    ; preds = %vector.body
+  %5 = shl i64 %n.vec, 2                          ; 2 uses
+  %6 = getelementptr i8, ptr %i.e, i64 %5
+  %7 = getelementptr i8, ptr %.sroa.4.0.copyload.i.i.i, i64 %5
+  br label %.lr.ph.i.preheader10
+
+.lr.ph.i.preheader10:                             ; preds = %.lr.ph.i.preheader10.loopexit, %vector.memcheck, %.lr.ph.i.preheader
+  %.ph = phi ptr [ %i.e, %vector.memcheck ], [ %i.e, %.lr.ph.i.preheader ], [ %6, %.lr.ph.i.preheader10.loopexit ]
+  %.ph11 = phi ptr [ %.sroa.4.0.copyload.i.i.i, %vector.memcheck ], [ %.sroa.4.0.copyload.i.i.i, %.lr.ph.i.preheader ], [ %7, %.lr.ph.i.preheader10.loopexit ]
   br label %.lr.ph.i
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.preheader
@@ -227,9 +233,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.w = icmp eq i64 %i.v, 0
   %i.x = select i1 %i.w, i64 8, i64 %i.v
   %n.vec = sub nsw i64 %i.o, %i.x                 ; 2 uses
-  %5 = shl i64 %n.vec, 2                          ; 2 uses
-  %6 = getelementptr i8, ptr %i.e, i64 %5
-  %7 = getelementptr i8, ptr %.sroa.4.0.copyload.i.i.i, i64 %5
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -249,7 +252,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x i32> %i.ac, ptr %i.aa, align 4, !alias.scope !25579, !noalias !25580
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.ad = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ad, label %.lr.ph.i.preheader10, label %vector.body, !llvm.loop !25571
+  br i1 %i.ad, label %.lr.ph.i.preheader10.loopexit, label %vector.body, !llvm.loop !25571
 
 bb.b:                                             ; preds = %._crit_edge.i
   %i.ae = landingpad { ptr, i32 }
@@ -652,9 +655,15 @@ bb.a:
   %min.iters.check = icmp samesign ult i64 %i.o, 16
   br i1 %min.iters.check, label %.lr.ph.i.i.preheader10, label %vector.memcheck
 
-.lr.ph.i.i.preheader10:                           ; preds = %vector.body, %vector.memcheck, %.lr.ph.i.i.preheader
-  %.ph = phi ptr [ %i.f, %vector.memcheck ], [ %i.f, %.lr.ph.i.i.preheader ], [ %3, %vector.body ]
-  %.ph11 = phi ptr [ %.sroa.4.0.copyload.i.i.i.i, %vector.memcheck ], [ %.sroa.4.0.copyload.i.i.i.i, %.lr.ph.i.i.preheader ], [ %4, %vector.body ]
+.lr.ph.i.i.preheader10.loopexit:                  ; preds = %vector.body
+  %2 = shl i64 %n.vec, 2                          ; 2 uses
+  %3 = getelementptr i8, ptr %i.f, i64 %2
+  %4 = getelementptr i8, ptr %.sroa.4.0.copyload.i.i.i.i, i64 %2
+  br label %.lr.ph.i.i.preheader10
+
+.lr.ph.i.i.preheader10:                           ; preds = %.lr.ph.i.i.preheader10.loopexit, %vector.memcheck, %.lr.ph.i.i.preheader
+  %.ph = phi ptr [ %i.f, %vector.memcheck ], [ %i.f, %.lr.ph.i.i.preheader ], [ %3, %.lr.ph.i.i.preheader10.loopexit ]
+  %.ph11 = phi ptr [ %.sroa.4.0.copyload.i.i.i.i, %vector.memcheck ], [ %.sroa.4.0.copyload.i.i.i.i, %.lr.ph.i.i.preheader ], [ %4, %.lr.ph.i.i.preheader10.loopexit ]
   br label %.lr.ph.i.i
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.i.preheader
@@ -674,9 +683,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.x = icmp eq i64 %i.w, 0
   %i.y = select i1 %i.x, i64 8, i64 %i.w
   %n.vec = sub nsw i64 %i.p, %i.y                 ; 2 uses
-  %2 = shl i64 %n.vec, 2                          ; 2 uses
-  %3 = getelementptr i8, ptr %i.f, i64 %2
-  %4 = getelementptr i8, ptr %.sroa.4.0.copyload.i.i.i.i, i64 %2
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -696,7 +702,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x i32> %i.ad, ptr %i.ab, align 4, !alias.scope !26611, !noalias !26612
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.ae = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ae, label %.lr.ph.i.i.preheader10, label %vector.body, !llvm.loop !26598
+  br i1 %i.ae, label %.lr.ph.i.i.preheader10.loopexit, label %vector.body, !llvm.loop !26598
 
 bb.b:                                             ; preds = %._crit_edge.i.i
   %i.af = landingpad { ptr, i32 }

@@ -204,7 +204,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.y = icmp eq i64 %i.x, 0
   %i.z = select i1 %i.y, i64 8, i64 %i.x
   %n.vec = sub nsw i64 %2, %i.z                   ; 3 uses
-  %4 = trunc i64 %n.vec to i32
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -246,11 +245,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x i32> %i.be, ptr %i.bg, align 1, !alias.scope !17, !noalias !16
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.bh = icmp eq i64 %index.next, %n.vec
-  br i1 %i.bh, label %scalar.ph.preheader, label %vector.body, !llvm.loop !13
+  br i1 %i.bh, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !13
 
-scalar.ph.preheader:                              ; preds = %vector.body, %vector.memcheck, %vector.scevcheck, %.lr.ph
-  %.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %vector.scevcheck ], [ 0, %.lr.ph ], [ %n.vec, %vector.body ]
-  %.038.ph = phi i32 [ 0, %vector.memcheck ], [ 0, %vector.scevcheck ], [ 0, %.lr.ph ], [ %4, %vector.body ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %4 = trunc i64 %n.vec to i32
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %vector.memcheck, %vector.scevcheck, %.lr.ph
+  %.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %vector.scevcheck ], [ 0, %.lr.ph ], [ %n.vec, %scalar.ph.preheader.loopexit ]
+  %.038.ph = phi i32 [ 0, %vector.memcheck ], [ 0, %vector.scevcheck ], [ 0, %.lr.ph ], [ %4, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph

@@ -204,11 +204,10 @@ define internal fastcc void @scalar_decode_short(ptr nofree noundef writeonly ca
 .lr.ph.preheader:                                 ; preds = %.preheader
   %i.a = add i64 %2, -1                           ; 8 uses
   %umin = tail call i64 @llvm.umin.i64(i64 %i.a, i64 7)
-  %3 = add nuw nsw i64 %umin, 1                   ; 8 uses
   %i.b = load i8, ptr %1, align 1, !tbaa !11
   %i.c = zext i8 %i.b to i64                      ; 2 uses
   %exitcond.not = icmp eq i64 %i.a, 0
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.160
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph.160
 
 .lr.ph.160:                                       ; preds = %.lr.ph.preheader
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 1
@@ -217,7 +216,7 @@ define internal fastcc void @scalar_decode_short(ptr nofree noundef writeonly ca
   %i.g = shl nuw nsw i64 %i.f, 8
   %i.h = or disjoint i64 %i.g, %i.c               ; 2 uses
   %exitcond.not.1 = icmp eq i64 %i.a, 1
-  br i1 %exitcond.not.1, label %._crit_edge, label %.lr.ph.263
+  br i1 %exitcond.not.1, label %._crit_edge.loopexit, label %.lr.ph.263
 
 .lr.ph.263:                                       ; preds = %.lr.ph.160
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 2
@@ -226,7 +225,7 @@ define internal fastcc void @scalar_decode_short(ptr nofree noundef writeonly ca
   %i.l = shl nuw nsw i64 %i.k, 16
   %i.m = or disjoint i64 %i.l, %i.h               ; 2 uses
   %exitcond.not.2 = icmp eq i64 %i.a, 2
-  br i1 %exitcond.not.2, label %._crit_edge, label %.lr.ph.366
+  br i1 %exitcond.not.2, label %._crit_edge.loopexit, label %.lr.ph.366
 
 .lr.ph.366:                                       ; preds = %.lr.ph.263
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 3
@@ -235,7 +234,7 @@ define internal fastcc void @scalar_decode_short(ptr nofree noundef writeonly ca
   %i.q = shl nuw nsw i64 %i.p, 24
   %i.r = or disjoint i64 %i.q, %i.m               ; 2 uses
   %exitcond.not.3 = icmp eq i64 %i.a, 3
-  br i1 %exitcond.not.3, label %._crit_edge, label %.lr.ph.469
+  br i1 %exitcond.not.3, label %._crit_edge.loopexit, label %.lr.ph.469
 
 .lr.ph.469:                                       ; preds = %.lr.ph.366
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 4
@@ -244,7 +243,7 @@ define internal fastcc void @scalar_decode_short(ptr nofree noundef writeonly ca
   %i.v = shl nuw nsw i64 %i.u, 32
   %i.w = or disjoint i64 %i.v, %i.r               ; 2 uses
   %exitcond.not.4 = icmp eq i64 %i.a, 4
-  br i1 %exitcond.not.4, label %._crit_edge, label %.lr.ph.572
+  br i1 %exitcond.not.4, label %._crit_edge.loopexit, label %.lr.ph.572
 
 .lr.ph.572:                                       ; preds = %.lr.ph.469
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 5
@@ -253,7 +252,7 @@ define internal fastcc void @scalar_decode_short(ptr nofree noundef writeonly ca
   %i.aa = shl nuw nsw i64 %i.z, 40
   %i.ab = or i64 %i.aa, %i.w                      ; 2 uses
   %exitcond.not.5 = icmp eq i64 %i.a, 5
-  br i1 %exitcond.not.5, label %._crit_edge, label %.lr.ph.675
+  br i1 %exitcond.not.5, label %._crit_edge.loopexit, label %.lr.ph.675
 
 .lr.ph.675:                                       ; preds = %.lr.ph.572
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 6
@@ -262,7 +261,7 @@ define internal fastcc void @scalar_decode_short(ptr nofree noundef writeonly ca
   %i.af = shl nuw nsw i64 %i.ae, 48
   %i.ag = or i64 %i.af, %i.ab                     ; 2 uses
   %exitcond.not.6 = icmp eq i64 %i.a, 6
-  br i1 %exitcond.not.6, label %._crit_edge, label %.lr.ph.7
+  br i1 %exitcond.not.6, label %._crit_edge.loopexit, label %.lr.ph.7
 
 .lr.ph.7:                                         ; preds = %.lr.ph.675
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 7
@@ -270,11 +269,16 @@ define internal fastcc void @scalar_decode_short(ptr nofree noundef writeonly ca
   %i.aj = zext i8 %i.ai to i64
   %i.ak = shl nuw i64 %i.aj, 56
   %i.al = or i64 %i.ak, %i.ag
+  br label %._crit_edge.loopexit
+
+._crit_edge.loopexit:                             ; preds = %.lr.ph.7, %.lr.ph.675, %.lr.ph.572, %.lr.ph.469, %.lr.ph.366, %.lr.ph.263, %.lr.ph.160, %.lr.ph.preheader
+  %.lcssa57 = phi i64 [ %i.c, %.lr.ph.preheader ], [ %i.h, %.lr.ph.160 ], [ %i.m, %.lr.ph.263 ], [ %i.r, %.lr.ph.366 ], [ %i.w, %.lr.ph.469 ], [ %i.ab, %.lr.ph.572 ], [ %i.ag, %.lr.ph.675 ], [ %i.al, %.lr.ph.7 ]
+  %3 = add nuw nsw i64 %umin, 1
   br label %._crit_edge
 
-._crit_edge:                                      ; preds = %.lr.ph.preheader, %.lr.ph.160, %.lr.ph.263, %.lr.ph.366, %.lr.ph.469, %.lr.ph.572, %.lr.ph.675, %.lr.ph.7, %.preheader
-  %.1.lcssa = phi i64 [ 0, %.preheader ], [ %3, %.lr.ph.7 ], [ %3, %.lr.ph.675 ], [ %3, %.lr.ph.572 ], [ %3, %.lr.ph.469 ], [ %3, %.lr.ph.366 ], [ %3, %.lr.ph.263 ], [ %3, %.lr.ph.160 ], [ %3, %.lr.ph.preheader ] ; 11 uses
-  %.0.lcssa = phi i64 [ 0, %.preheader ], [ %i.c, %.lr.ph.preheader ], [ %i.h, %.lr.ph.160 ], [ %i.m, %.lr.ph.263 ], [ %i.r, %.lr.ph.366 ], [ %i.w, %.lr.ph.469 ], [ %i.ab, %.lr.ph.572 ], [ %i.ag, %.lr.ph.675 ], [ %i.al, %.lr.ph.7 ]
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader
+  %.1.lcssa = phi i64 [ 0, %.preheader ], [ %3, %._crit_edge.loopexit ] ; 11 uses
+  %.0.lcssa = phi i64 [ 0, %.preheader ], [ %.lcssa57, %._crit_edge.loopexit ]
   store i64 %.0.lcssa, ptr %0, align 8, !tbaa !9
   %i.am = icmp ult i64 %.1.lcssa, %2
   br i1 %i.am, label %.lr.ph.1, label %._crit_edge.1
@@ -677,6 +681,7 @@ define void @ossl_curve448_scalar_halve(ptr nofree noundef writeonly captures(no
   %i.bh = add nuw nsw i128 %i.be, %i.bg           ; 2 uses
   %i.bi = trunc i128 %i.bh to i64                 ; 2 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %2 = lshr i128 %i.bh, 64
   %i.bk = tail call i64 @llvm.fshl.i64(i64 %i.n, i64 %add.narrowed, i64 63)
   store i64 %i.bk, ptr %0, align 8, !tbaa !9
   %i.bl = tail call i64 @llvm.fshl.i64(i64 %i.x, i64 %i.n, i64 63)
@@ -689,7 +694,6 @@ define void @ossl_curve448_scalar_halve(ptr nofree noundef writeonly captures(no
   store i64 %i.bo, ptr %i.ar, align 8, !tbaa !9
   %i.bp = tail call i64 @llvm.fshl.i64(i64 %i.bi, i64 %i.ay, i64 63)
   store i64 %i.bp, ptr %i.az, align 8, !tbaa !9
-  %2 = lshr i128 %i.bh, 64
   %.025.tr = trunc nuw nsw i128 %2 to i64
   %i.bq = tail call i64 @llvm.fshl.i64(i64 %.025.tr, i64 %i.bi, i64 63)
   store i64 %i.bq, ptr %i.bj, align 8, !tbaa !9

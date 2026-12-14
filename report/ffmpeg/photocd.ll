@@ -205,7 +205,6 @@ vector.ph193:                                     ; preds = %.lr.ph.preheader
   %i.id = icmp eq i64 %i.ic, 0
   %i.ie = select i1 %i.id, i64 8, i64 %i.ic
   %n.vec194 = sub nsw i64 %i.ib, %i.ie            ; 2 uses
-  %4 = shl i64 %n.vec194, 1
   br label %vector.body195
 
 vector.body195:                                   ; preds = %vector.body195, %vector.ph193
@@ -285,10 +284,14 @@ vector.body195:                                   ; preds = %vector.body195, %ve
   store <16 x i8> %interleaved.vec197, ptr %i.jl, align 1, !tbaa !30, !noalias !86
   %index.next198 = add nuw i64 %index196, 8       ; 2 uses
   %i.ky = icmp eq i64 %index.next198, %n.vec194
-  br i1 %i.ky, label %.lr.ph.preheader201, label %vector.body195, !llvm.loop !75
+  br i1 %i.ky, label %.lr.ph.preheader201.loopexit, label %vector.body195, !llvm.loop !75
 
-.lr.ph.preheader201:                              ; preds = %vector.body195, %.lr.ph.preheader
-  %indvars.iv72.ph = phi i64 [ 0, %.lr.ph.preheader ], [ %4, %vector.body195 ]
+.lr.ph.preheader201.loopexit:                     ; preds = %vector.body195
+  %4 = shl i64 %n.vec194, 1
+  br label %.lr.ph.preheader201
+
+.lr.ph.preheader201:                              ; preds = %.lr.ph.preheader201.loopexit, %.lr.ph.preheader
+  %indvars.iv72.ph = phi i64 [ 0, %.lr.ph.preheader ], [ %4, %.lr.ph.preheader201.loopexit ]
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader201, %.lr.ph

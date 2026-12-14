@@ -12,7 +12,6 @@ define dso_local range(i32 -30, 1) i32 @__archive_cmdline_parse(ptr nofree nound
 bb.a:
   %2 = alloca %struct.archive_string, align 8     ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #12
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false), !tbaa !21
   br label %bb.b
 
@@ -21,11 +20,15 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.a = load i8, ptr %.024.i, align 1, !tbaa !21 ; 2 uses
   %i.b = icmp eq i8 %i.a, 32
   %i.c = getelementptr inbounds nuw i8, ptr %.024.i, i64 1
-  br i1 %i.b, label %bb.b, label %.preheader.i, !llvm.loop !18
+  br i1 %i.b, label %bb.b, label %.preheader.i.preheader, !llvm.loop !18
 
-.preheader.i:                                     ; preds = %bb.b, %bb.g
-  %i.d = phi i8 [ %.pr.i, %bb.g ], [ %i.a, %bb.b ] ; 2 uses
-  %.1.i = phi ptr [ %.3.i, %bb.g ], [ %.024.i, %bb.b ] ; 7 uses
+.preheader.i.preheader:                           ; preds = %bb.b
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
+  br label %.preheader.i
+
+.preheader.i:                                     ; preds = %.preheader.i.preheader, %bb.g
+  %i.d = phi i8 [ %.pr.i, %bb.g ], [ %i.a, %.preheader.i.preheader ] ; 2 uses
+  %.1.i = phi ptr [ %.3.i, %bb.g ], [ %.024.i, %.preheader.i.preheader ] ; 7 uses
   switch i8 %i.d, label %.sink.split.i [
     i8 0, label %get_argument.exit
     i8 32, label %get_argument.exit

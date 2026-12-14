@@ -204,7 +204,7 @@ bb.cj:                                            ; preds = %bb.ci
 
 _ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ci
   %i.mo = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ml) #22
-          to label %.noexc256 unwind label %.thread ; 10 uses
+          to label %.noexc256 unwind label %.thread ; 9 uses
 
 .noexc256:                                        ; preds = %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i
   store i64 0, ptr %i.mo, align 8, !tbaa !74
@@ -219,7 +219,6 @@ _ZSt6fill_nIPmmmET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i: ; preds = %.noexc256
   br label %.lr.ph363
 
 .lr.ph363:                                        ; preds = %_ZSt6fill_nIPmmmET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i, %.noexc256
-  %8 = getelementptr inbounds nuw i8, ptr %i.mo, i64 %i.ml ; 2 uses
   %i.ms = load ptr, ptr %6, align 8, !tbaa !73    ; 5 uses
   %xtraiter = and i64 %i.mm, 3                    ; 3 uses
   %i.mt = icmp ult i64 %i.mm, 4
@@ -269,7 +268,7 @@ bb.cl:                                            ; preds = %bb.cl, %.lr.ph363.n
 
 .critedge105.loopexit.unr-lcssa:                  ; preds = %bb.cl
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %.critedge105, label %.epil.preheader
+  br i1 %lcmp.mod.not, label %.critedge105.loopexit, label %.epil.preheader
 
 .epil.preheader:                                  ; preds = %.critedge105.loopexit.unr-lcssa, %.lr.ph363
   %.049362.epil.init = phi i64 [ 0, %.lr.ph363 ], [ %i.nj, %.critedge105.loopexit.unr-lcssa ]
@@ -287,11 +286,15 @@ bb.cm:                                            ; preds = %bb.cm, %.epil.prehe
   %i.nn = add nuw i64 %.049362.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.critedge105, label %bb.cm, !llvm.loop !104
+  br i1 %epil.iter.cmp.not, label %.critedge105.loopexit, label %bb.cm, !llvm.loop !104
 
-.critedge105:                                     ; preds = %.critedge105.loopexit.unr-lcssa, %bb.cm, %.critedge101
-  %.sroa.13.0455 = phi ptr [ null, %.critedge101 ], [ %8, %bb.cm ], [ %8, %.critedge105.loopexit.unr-lcssa ] ; 3 uses
-  %.sroa.0272.2454 = phi ptr [ null, %.critedge101 ], [ %i.mo, %bb.cm ], [ %i.mo, %.critedge105.loopexit.unr-lcssa ] ; 7 uses
+.critedge105.loopexit:                            ; preds = %bb.cm, %.critedge105.loopexit.unr-lcssa
+  %8 = getelementptr inbounds nuw i8, ptr %i.mo, i64 %i.ml
+  br label %.critedge105
+
+.critedge105:                                     ; preds = %.critedge105.loopexit, %.critedge101
+  %.sroa.13.0455 = phi ptr [ null, %.critedge101 ], [ %8, %.critedge105.loopexit ] ; 3 uses
+  %.sroa.0272.2454 = phi ptr [ null, %.critedge101 ], [ %i.mo, %.critedge105.loopexit ] ; 7 uses
   %i.no = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 3 uses
   %i.np = load ptr, ptr %i.no, align 8, !tbaa !73 ; 3 uses
   %i.nq = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 3 uses
@@ -694,8 +697,8 @@ bb.c:                                             ; preds = %bb.b
 
 _ZSt6fill_nIPmmmET_S1_T0_RKT1_.exit.loopexit.i.i.i: ; preds = %bb.c
   %.idx.i.i.i.i.i = shl nuw nsw i64 %i.q, 3       ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !74
   %2 = getelementptr inbounds nuw i8, ptr %i.p, i64 %.idx.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !74
   br label %_ZSt27__uninitialized_default_n_aIPmmmET_S1_T0_RSaIT1_E.exit
 
 _ZSt27__uninitialized_default_n_aIPmmmET_S1_T0_RSaIT1_E.exit: ; preds = %bb.c, %_ZSt6fill_nIPmmmET_S1_T0_RKT1_.exit.loopexit.i.i.i

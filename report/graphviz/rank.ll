@@ -202,7 +202,6 @@ gv_calloc.exit.i.i.preheader:                     ; preds = %bb.bf
 
 vector.ph:                                        ; preds = %gv_calloc.exit.i.i.preheader
   %n.vec = and i64 %i.nz, 2147483640              ; 3 uses
-  %1 = or disjoint i64 %n.vec, 1
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -217,6 +216,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.od, label %middle.block, label %vector.body, !llvm.loop !113
 
 middle.block:                                     ; preds = %vector.body
+  %1 = or disjoint i64 %n.vec, 1
   %cmp.n = icmp eq i64 %n.vec, %i.nz
   br i1 %cmp.n, label %.loopexit85.i.i, label %gv_calloc.exit.i.i.preheader118
 
@@ -529,12 +529,11 @@ bb.e:                                             ; preds = %.thread40.i
   %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !19 ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 233
   %i.ak = load i8, ptr %i.aj, align 1, !tbaa !92
-  %2 = icmp eq i8 %i.ak, 5                        ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %i.ai, i64 272
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !83
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !89 ; 2 uses
   %.not2327.i = icmp eq ptr %i.an, null
-  br i1 %.not2327.i, label %.loopexit26.i.a, label %.lr.ph.i13
+  br i1 %.not2327.i, label %.loopexit26.i, label %.lr.ph.i13
 
 .lr.ph.i13:                                       ; preds = %bb.e, %.lr.ph.i13
   %i.ao = phi ptr [ %i.as, %.lr.ph.i13 ], [ %i.an, %bb.e ]
@@ -548,22 +547,27 @@ bb.e:                                             ; preds = %.thread40.i
 
 .loopexit26.loopexit.i:                           ; preds = %.lr.ph.i13
   %.pre32.i.a = load ptr, ptr %i.a, align 8, !tbaa !19
+  br label %.loopexit26.i
+
+.loopexit26.i:                                    ; preds = %.loopexit26.loopexit.i, %bb.e
+  %.pre32.i = phi ptr [ %.pre32.i.a, %.loopexit26.loopexit.i ], [ %i.af, %bb.e ]
+  %2 = icmp eq i8 %i.ak, 5
+  %3 = select i1 %2, i64 4294967296, i64 0
   br label %.loopexit26.i.a
 
-.loopexit26.i.a:                                  ; preds = %.loopexit26.loopexit.i, %bb.e, %.thread40.i, %.thread.i
-  %3 = phi ptr [ %i.af, %.thread40.i ], [ %i.af, %bb.e ], [ %.pre32.i.a, %.loopexit26.loopexit.i ], [ %i.ab, %.thread.i ]
-  %.sroa.3.0.shrunk.i = phi i1 [ false, %.thread40.i ], [ %2, %bb.e ], [ %2, %.loopexit26.loopexit.i ], [ false, %.thread.i ]
-  %i.at = getelementptr inbounds nuw i8, ptr %3, i64 320
+.loopexit26.i.a:                                  ; preds = %.loopexit26.i, %.thread40.i, %.thread.i
+  %4 = phi ptr [ %i.af, %.thread40.i ], [ %.pre32.i, %.loopexit26.i ], [ %i.ab, %.thread.i ]
+  %.sroa.3.0.i = phi i64 [ 0, %.thread40.i ], [ %3, %.loopexit26.i ], [ 0, %.thread.i ] ; 2 uses
+  %i.at = getelementptr inbounds nuw i8, ptr %4, i64 320
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !91 ; 2 uses
   %.not24.i = icmp eq ptr %i.au, null
-  br i1 %.not24.i, label %.loopexit.i, label %bb.f
+  br i1 %.not24.i, label %minmax_edges.exit, label %bb.f
 
 bb.f:                                             ; preds = %.loopexit26.i.a
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 16 ; 2 uses
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !19 ; 2 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 233
   %i.ay = load i8, ptr %i.ax, align 1, !tbaa !92
-  %4 = icmp eq i8 %i.ay, 3                        ; 2 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.aw, i64 256
   %i.ba = load ptr, ptr %i.az, align 8, !tbaa !81
   %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !89 ; 2 uses
@@ -580,15 +584,14 @@ bb.f:                                             ; preds = %.loopexit26.i.a
   %.not25.i = icmp eq ptr %i.bg, null
   br i1 %.not25.i, label %.loopexit.i, label %.lr.ph29.i, !llvm.loop !127
 
-.loopexit.i:                                      ; preds = %.lr.ph29.i, %bb.f, %.loopexit26.i.a
-  %.sroa.0.0.shrunk.i = phi i1 [ false, %.loopexit26.i.a ], [ %4, %bb.f ], [ %4, %.lr.ph29.i ]
-  %.sroa.0.0.i = zext i1 %.sroa.0.0.shrunk.i to i64
-  %5 = select i1 %.sroa.3.0.shrunk.i, i64 4294967296, i64 0
-  %i.bh = or disjoint i64 %5, %.sroa.0.0.i
+.loopexit.i:                                      ; preds = %.lr.ph29.i, %bb.f
+  %5 = icmp eq i8 %i.ay, 3
+  %.sroa.0.0.i = zext i1 %5 to i64
+  %i.bh = or disjoint i64 %.sroa.3.0.i, %.sroa.0.0.i
   br label %minmax_edges.exit
 
-minmax_edges.exit:                                ; preds = %bb.c, %.loopexit.i
-  %.sroa.0.0.insert.insert.i = phi i64 [ %i.bh, %.loopexit.i ], [ 0, %bb.c ] ; 2 uses
+minmax_edges.exit:                                ; preds = %bb.c, %.loopexit26.i.a, %.loopexit.i
+  %.sroa.0.0.insert.insert.i = phi i64 [ 0, %bb.c ], [ %.sroa.3.0.i, %.loopexit26.i.a ], [ %i.bh, %.loopexit.i ] ; 2 uses
   tail call void @decompose(ptr noundef nonnull %0, i32 noundef 0) #16
   tail call void @acyclic(ptr noundef nonnull %0) #16
   %.sroa.0.0.extract.trunc.i = trunc i64 %.sroa.0.0.insert.insert.i to i32

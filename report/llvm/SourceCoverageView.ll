@@ -205,8 +205,7 @@ _ZN4llvm17InstantiationViewD2Ev.exit:             ; preds = %_ZNKSt14default_del
 bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.06.i)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.06.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.08.021, i64 16, i1 false)
-  %i.af = load i64, ptr %i.i, align 8, !tbaa !47
-  %2 = inttoptr i64 %i.af to ptr                  ; 2 uses
+  %i.af = load i64, ptr %i.i, align 8, !tbaa !47  ; 2 uses
   store ptr null, ptr %i.i, align 8, !tbaa !47
   %i.ag = getelementptr inbounds nuw i8, ptr %.pn20, i64 16
   %i.ah = load i32, ptr %i.ag, align 8, !tbaa !62
@@ -214,6 +213,7 @@ bb.d:                                             ; preds = %bb.b
   br i1 %i.ai, label %.lr.ph.i, label %._crit_edge.thread.i
 
 ._crit_edge.thread.i:                             ; preds = %bb.d
+  %2 = inttoptr i64 %i.af to ptr
   store ptr %2, ptr %i.i, align 8, !tbaa !47
   br label %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPN4llvm17InstantiationViewESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_less_iterEEvT_T0_.exit
 
@@ -246,10 +246,11 @@ _ZN4llvm17InstantiationViewaSEOS0_.exit.i:        ; preds = %_ZNKSt14default_del
 ._crit_edge.i:                                    ; preds = %_ZN4llvm17InstantiationViewaSEOS0_.exit.i
   %i.at = getelementptr inbounds i8, ptr %.sroa.011.015.i, i64 -8 ; 2 uses
   %.pre.i = load ptr, ptr %i.at, align 8, !tbaa !47 ; 3 uses
+  %3 = inttoptr i64 %i.af to ptr
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.016.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.06.i, i64 16, i1 false)
   %.sroa.4.0..sroa_idx7.i = getelementptr inbounds i8, ptr %.sroa.011.015.i, i64 -16
   store i32 %i.f, ptr %.sroa.4.0..sroa_idx7.i, align 8
-  store ptr %2, ptr %i.at, align 8, !tbaa !47
+  store ptr %3, ptr %i.at, align 8, !tbaa !47
   %.not.i.i.i.i.i1.i = icmp eq ptr %.pre.i, null
   br i1 %.not.i.i.i.i.i1.i, label %_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPN4llvm17InstantiationViewESt6vectorIS3_SaIS3_EEEENS0_5__ops14_Val_less_iterEEvT_T0_.exit, label %_ZNKSt14default_deleteIN4llvm18SourceCoverageViewEEclEPS1_.exit.i.i.i.i.i2.i
 

@@ -204,12 +204,12 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %i.an = zext nneg i32 %i.af to i64              ; 2 uses
   %min.iters.check = icmp ult i32 %i.af, 4
   %n.vec = and i64 %i.an, 2147483644              ; 4 uses
-  %10 = trunc nuw nsw i64 %n.vec to i32
   %broadcast.splatinsert172 = insertelement <4 x float> poison, float %i.ai, i64 0
   %broadcast.splat173 = shufflevector <4 x float> %broadcast.splatinsert172, <4 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splatinsert174 = insertelement <4 x float> poison, float %.sroa.speculated115, i64 0
   %broadcast.splat175 = shufflevector <4 x float> %broadcast.splatinsert174, <4 x float> poison, <4 x i32> zeroinitializer
   %i.ao = fdiv fast <4 x float> splat (float 1.000000e+00), %broadcast.splat173
+  %10 = trunc nuw nsw i64 %n.vec to i32
   %cmp.n = icmp eq i64 %n.vec, %i.an
   %i.ap = fdiv fast float 1.000000e+00, %i.ai
   br label %.lr.ph.us
@@ -243,7 +243,6 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.us
-  %11 = add i64 %.2142.us, %n.vec                 ; 2 uses
   %broadcast.splat = shufflevector <2 x float> %i.bg, <2 x float> poison, <4 x i32> zeroinitializer ; 2 uses
   %broadcast.splat165 = shufflevector <2 x float> %i.bg, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1> ; 2 uses
   %broadcast.splat167 = shufflevector <2 x i32> %i.bk, <2 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
@@ -293,6 +292,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.co, label %middle.block, label %vector.body, !llvm.loop !74
 
 middle.block:                                     ; preds = %vector.body
+  %11 = add i64 %.2142.us, %n.vec                 ; 2 uses
   br i1 %cmp.n, label %._crit_edge.us, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.lr.ph.us, %middle.block
@@ -476,12 +476,8 @@ bb.c:                                             ; preds = %.preheader147, %._c
   %i.bl = call fast nofpclass(nan inf) float @llvm.ceil.f32(float nofpclass(nan inf) %i.bk)
   %.in = select i1 %i.ai, float %i.aj, float %i.bj
   %i.bm = select fast i1 %i.ai, float %i.aj, float %i.bl
-  %i.bn = fptosi float %.in to i32                ; 3 uses
-  %i.bo = fptosi float %i.bm to i32               ; 4 uses
-  %13 = fcmp fast ole float %.sroa.speculated92, %.sroa.speculated108
-  %14 = fcmp fast ole float %.sroa.speculated, %.sroa.speculated100
-  %15 = select i1 %13, i1 true, i1 %14
-  %16 = mul i32 %i.bo, %i.bn                      ; 2 uses
+  %i.bn = fptosi float %.in to i32                ; 4 uses
+  %i.bo = fptosi float %i.bm to i32               ; 5 uses
   %i.bp = icmp sgt i32 %i.bn, 0
   %i.bq = icmp sgt i32 %i.bo, 0
   %or.cond = select i1 %i.bp, i1 %i.bq, i1 false
@@ -551,15 +547,20 @@ bb.d:                                             ; preds = %.preheader.us, %bb.
   br i1 %exitcond175.not, label %._crit_edge155.loopexit, label %.preheader.us, !llvm.loop !85
 
 ._crit_edge155.loopexit:                          ; preds = %._crit_edge.us
-  %i.dh = add i32 %.166159, %16
+  %13 = mul i32 %i.bo, %i.bn
+  %i.dh = add i32 %.166159, %13
   br label %._crit_edge155
 
 ._crit_edge155:                                   ; preds = %._crit_edge155.loopexit, %bb.c
   %.2.lcssa = phi i32 [ %.166159, %bb.c ], [ %i.dh, %._crit_edge155.loopexit ] ; 2 uses
   %.062.lcssa = phi float [ 0.000000e+00, %bb.c ], [ %i.dd, %._crit_edge155.loopexit ]
-  %i.di = sitofp fast i32 %16 to float
+  %14 = fcmp fast ole float %.sroa.speculated92, %.sroa.speculated108
+  %15 = fcmp fast ole float %.sroa.speculated, %.sroa.speculated100
+  %16 = select i1 %14, i1 true, i1 %15
+  %17 = mul nsw i32 %i.bo, %i.bn
+  %i.di = sitofp fast i32 %17 to float
   %i.dj = fdiv fast float %.062.lcssa, %i.di
-  %i.dk = select fast i1 %15, float 0.000000e+00, float %i.dj
+  %i.dk = select fast i1 %16, float 0.000000e+00, float %i.dj
   %i.dl = getelementptr inbounds nuw [4 x i8], ptr %.067162, i64 %indvars.iv176
   store float %i.dk, ptr %i.dl, align 4, !tbaa !36
   %exitcond179.not = icmp eq i64 %indvars.iv.next177, %wide.trip.count

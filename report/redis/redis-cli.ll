@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %._crit_edge
   %sext = shl i64 %i.bo, 32                       ; 2 uses
   %i.bv = ashr exact i64 %sext, 32                ; 2 uses
   %i.bw = mul nsw i64 %i.bv, 16520
-  %i.bx = tail call noalias ptr @zcalloc(i64 noundef %i.bw) #36 ; 6 uses
+  %i.bx = tail call noalias ptr @zcalloc(i64 noundef %i.bw) #36 ; 7 uses
   %i.by = ashr exact i64 %sext, 29                ; 2 uses
   %i.bz = tail call noalias ptr @zcalloc(i64 noundef %i.by) #36 ; 3 uses
   %i.ca = mul nsw i64 %i.bv, 24
@@ -399,13 +399,11 @@ clusterManagerNodeArrayAdd.exit:                  ; preds = %bb.ab
   %i.ea = phi i1 [ false, %.preheader463 ], [ false, %.preheader463.thread ], [ true, %..loopexit_crit_edge.us ]
   %.0274.lcssa747 = phi i32 [ %.1275, %.preheader463 ], [ 0, %.preheader463.thread ], [ %.1275, %..loopexit_crit_edge.us ] ; 6 uses
   %.0276.lcssa = phi i32 [ 0, %.preheader463 ], [ 0, %.preheader463.thread ], [ %.2278.us, %..loopexit_crit_edge.us ]
-  %5 = zext nneg i32 %i.bs to i64                 ; 4 uses
-  %6 = getelementptr [8 x i8], ptr %i.bx, i64 %5  ; 4 uses
-  %7 = sub nsw i32 %.0276.lcssa, %i.bs            ; 4 uses
   %i.eb = uitofp nneg i32 %i.bs to float
   %i.ec = fdiv float 1.638400e+04, %i.eb
   %i.ed = add nsw i32 %i.bs, -1
-  %i.ee = zext nneg i32 %i.ed to i64
+  %5 = zext nneg i32 %i.ed to i64
+  %i.ee = zext nneg i32 %i.bs to i64              ; 5 uses
   br label %bb.ad
 
 bb.ad:                                            ; preds = %.lr.ph552, %._crit_edge547
@@ -419,7 +417,7 @@ bb.ad:                                            ; preds = %.lr.ph552, %._crit_
   %i.ej = fpext float %i.ei to double
   %i.ek = call i64 @lround(double noundef %i.ej) #32, !tbaa !23 ; 2 uses
   %i.el = icmp sgt i64 %i.ek, 16384
-  %i.em = icmp eq i64 %indvars.iv664, %i.ee
+  %i.em = icmp eq i64 %indvars.iv664, %5
   %or.cond366 = select i1 %i.el, i1 true, i1 %i.em
   %.0262 = select i1 %or.cond366, i64 16383, i64 %i.ek
   %.1263 = call i64 @llvm.smax.i64(i64 %.0262, i64 %.0265548) ; 6 uses
@@ -493,17 +491,20 @@ bb.ad:                                            ; preds = %.lr.ph552, %._crit_
   store i32 1, ptr %i.fn, align 8, !tbaa !1052
   %i.fo = add nuw nsw i64 %.1263, 1
   %indvars.iv.next665 = add nuw nsw i64 %indvars.iv664, 1 ; 2 uses
-  %exitcond668.not = icmp eq i64 %indvars.iv.next665, %5
+  %exitcond668.not = icmp eq i64 %indvars.iv.next665, %i.ee
   br i1 %exitcond668.not, label %._crit_edge553, label %bb.ad, !llvm.loop !1206
 
 ._crit_edge553:                                   ; preds = %._crit_edge547
-  %i.fp = load ptr, ptr %6, align 8, !tbaa !1048
+  %.phi.trans.insert701 = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %i.ee
+  %i.fp = load ptr, ptr %.phi.trans.insert701, align 8, !tbaa !1048
+  %6 = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %i.ee ; 3 uses
+  %7 = sub nsw i32 %.0276.lcssa, %i.bs            ; 4 uses
   %i.fq = add nsw i32 %7, -1                      ; 2 uses
   %i.fr = icmp sgt i32 %7, 1
   br i1 %i.fr, label %.lr.ph556.preheader, label %._crit_edge557
 
 .lr.ph556.preheader:                              ; preds = %._crit_edge553
-  %i.fs = shl nuw nsw i64 %5, 3
+  %i.fs = shl nuw nsw i64 %i.ee, 3
   %i.ft = getelementptr i8, ptr %i.bx, i64 %i.fs
   %scevgep = getelementptr i8, ptr %i.ft, i64 8
   %i.fu = zext nneg i32 %i.fq to i64
@@ -635,7 +636,7 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   %.4273 = phi ptr [ %.2271, %bb.ae ], [ %i.gy, %bb.ai ], [ %.3272423, %bb.al ], [ %.2271, %._crit_edge563 ] ; 2 uses
   %.4260 = phi i32 [ %.2258, %bb.ae ], [ %.2258, %bb.ai ], [ %i.ha, %bb.al ], [ %.2258, %._crit_edge563 ] ; 3 uses
   %indvars.iv.next678 = add nuw nsw i64 %indvars.iv677, 1 ; 2 uses
-  %exitcond681.not = icmp eq i64 %indvars.iv.next678, %5
+  %exitcond681.not = icmp eq i64 %indvars.iv.next678, %i.ee
   br i1 %exitcond681.not, label %._crit_edge571, label %.lr.ph570, !llvm.loop !1208
 
 ._crit_edge571:                                   ; preds = %.thread426
@@ -1038,9 +1039,7 @@ bb.a:
   %i.a = tail call ptr @listCreate() #32          ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.c = load i64, ptr %i.b, align 8, !tbaa !1041 ; 3 uses
-  %3 = trunc i64 %i.c to i32
   %sext = shl i64 %i.c, 32                        ; 2 uses
-  %4 = ashr exact i64 %sext, 32
   %i.d = ashr exact i64 %sext, 29
   %i.e = tail call noalias ptr @zmalloc(i64 noundef %i.d) #36 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #32
@@ -1071,6 +1070,8 @@ bb.a:
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
   %.044.lcssa = phi float [ 0.000000e+00, %bb.a ], [ %i.o, %._crit_edge.loopexit ]
+  %3 = trunc i64 %i.c to i32
+  %4 = ashr exact i64 %sext, 32
   call void @qsort(ptr noundef %i.e, i64 noundef %4, i64 noundef 8, ptr noundef nonnull @clusterManagerSlotCountCompareDesc) #32
   %i.p = icmp sgt i32 %3, 0
   br i1 %i.p, label %.lr.ph60, label %._crit_edge61

@@ -204,7 +204,6 @@ vector.scevcheck258:                              ; preds = %.lr.ph.i.i.preheade
 
 vector.ph262:                                     ; preds = %vector.scevcheck258
   %n.vec263 = and i32 %i.at, -4                   ; 3 uses
-  %11 = add i32 %i.ap, %n.vec263
   br label %vector.body264
 
 vector.body264:                                   ; preds = %vector.body264, %vector.ph262
@@ -220,6 +219,7 @@ vector.body264:                                   ; preds = %vector.body264, %ve
   br i1 %i.bc, label %middle.block267, label %vector.body264, !llvm.loop !149
 
 middle.block267:                                  ; preds = %vector.body264
+  %11 = add i32 %i.ap, %n.vec263
   %cmp.n268 = icmp eq i32 %i.at, %n.vec263
   br i1 %cmp.n268, label %._crit_edge.i.i, label %.lr.ph.i.i.preheader287
 
@@ -451,7 +451,6 @@ vector.scevcheck:                                 ; preds = %.lr.ph.i.i83.prehea
 
 vector.ph:                                        ; preds = %vector.scevcheck
   %n.vec = and i32 %i.ez, -4                      ; 3 uses
-  %12 = add i32 %i.ev, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -467,6 +466,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.fi, label %middle.block, label %vector.body, !llvm.loop !151
 
 middle.block:                                     ; preds = %vector.body
+  %12 = add i32 %i.ev, %n.vec
   %cmp.n = icmp eq i32 %i.ez, %n.vec
   br i1 %cmp.n, label %._crit_edge.i.i86, label %.lr.ph.i.i83.preheader286
 
@@ -869,7 +869,6 @@ vector.scevcheck:                                 ; preds = %.lr.ph.i.i.preheade
 
 vector.ph:                                        ; preds = %vector.scevcheck
   %n.vec = and i32 %i.af, -4                      ; 3 uses
-  %4 = add i32 %i.ab, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -885,6 +884,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ao, label %middle.block, label %vector.body, !llvm.loop !169
 
 middle.block:                                     ; preds = %vector.body
+  %4 = add i32 %i.ab, %n.vec
   %cmp.n = icmp eq i32 %i.af, %n.vec
   br i1 %cmp.n, label %._crit_edge.i.i, label %.lr.ph.i.i.preheader198
 
@@ -1040,7 +1040,6 @@ vector.scevcheck184:                              ; preds = %.lr.ph.i.i102.prehe
 
 vector.ph188:                                     ; preds = %vector.scevcheck184
   %n.vec189 = and i32 %i.cs, -4                   ; 3 uses
-  %5 = add i32 %i.co, %n.vec189
   br label %vector.body190
 
 vector.body190:                                   ; preds = %vector.body190, %vector.ph188
@@ -1056,6 +1055,7 @@ vector.body190:                                   ; preds = %vector.body190, %ve
   br i1 %i.db, label %middle.block193, label %vector.body190, !llvm.loop !172
 
 middle.block193:                                  ; preds = %vector.body190
+  %5 = add i32 %i.co, %n.vec189
   %cmp.n194 = icmp eq i32 %i.cs, %n.vec189
   br i1 %cmp.n194, label %._crit_edge.i.i105, label %.lr.ph.i.i102.preheader197
 
@@ -1176,7 +1176,6 @@ vector.scevcheck172:                              ; preds = %.lr.ph.i.i114.prehe
 
 vector.ph176:                                     ; preds = %vector.scevcheck172
   %n.vec177 = and i32 %i.es, -4                   ; 3 uses
-  %6 = add i32 %i.eo, %n.vec177
   br label %vector.body178
 
 vector.body178:                                   ; preds = %vector.body178, %vector.ph176
@@ -1192,6 +1191,7 @@ vector.body178:                                   ; preds = %vector.body178, %ve
   br i1 %i.fb, label %middle.block181, label %vector.body178, !llvm.loop !175
 
 middle.block181:                                  ; preds = %vector.body178
+  %6 = add i32 %i.eo, %n.vec177
   %cmp.n182 = icmp eq i32 %i.es, %n.vec177
   br i1 %cmp.n182, label %._crit_edge.i.i117, label %.lr.ph.i.i114.preheader196
 
@@ -1594,7 +1594,6 @@ bb.x:                                             ; preds = %st_mult.exit.i
   unreachable
 
 st_add.exit.i:                                    ; preds = %st_mult.exit.i
-  %11 = extractvalue { i64, i1 } %i.gg, 0
   %i.gi = getelementptr inbounds nuw i8, ptr %8, i64 16
   store i64 %i.ge, ptr %i.gi, align 8, !tbaa !211
   %i.gj = call ptr @xcalloc(i64 noundef %i.ge, i64 noundef 36) #15 ; 2 uses
@@ -1653,7 +1652,11 @@ bb.z:                                             ; preds = %bb.y, %.lr.ph186.i
 .preheader144.i:                                  ; preds = %._crit_edge.i
   %i.hh = load i64, ptr %i.eq, align 8, !tbaa !213
   %.not199.i = icmp eq i64 %i.hh, 0
-  br i1 %.not199.i, label %.preheader.i, label %.lr.ph189.i
+  br i1 %.not199.i, label %.preheader.i, label %.lr.ph189.preheader.i
+
+.lr.ph189.preheader.i:                            ; preds = %.preheader144.i
+  %11 = extractvalue { i64, i1 } %i.gg, 0
+  br label %.lr.ph189.i
 
 bb.aa:                                            ; preds = %._crit_edge.i
   call void (ptr, i32, ptr, ...) @BUG_fl(ptr noundef nonnull @.str, i32 noundef 1211, ptr noundef nonnull @.str.37) #16
@@ -1663,9 +1666,9 @@ bb.aa:                                            ; preds = %._crit_edge.i
   %i.hi = icmp eq i64 %i.jz, 0
   br i1 %i.hi, label %.preheader.i, label %.lr.ph194.i
 
-.lr.ph189.i:                                      ; preds = %.preheader144.i, %bb.am
-  %.2188.i = phi i64 [ %i.jy, %bb.am ], [ 0, %.preheader144.i ] ; 3 uses
-  %.093187.i = phi i64 [ %.194.i, %bb.am ], [ %11, %.preheader144.i ] ; 4 uses
+.lr.ph189.i:                                      ; preds = %bb.am, %.lr.ph189.preheader.i
+  %.2188.i = phi i64 [ %i.jy, %bb.am ], [ 0, %.lr.ph189.preheader.i ] ; 3 uses
+  %.093187.i = phi i64 [ %.194.i, %bb.am ], [ %11, %.lr.ph189.preheader.i ] ; 4 uses
   %i.hj = load ptr, ptr %i.ga, align 8, !tbaa !28 ; 4 uses
   %i.hk = load ptr, ptr %8, align 8, !tbaa !212
   %i.hl = getelementptr inbounds nuw [36 x i8], ptr %i.hk, i64 %.2188.i ; 3 uses

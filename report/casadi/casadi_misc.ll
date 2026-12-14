@@ -204,8 +204,8 @@ _ZNSt6vectorIxSaIxEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %bb.a
 
 bb.b:                                             ; preds = %.noexc9
   %.idx.i.i.i.i.i.i.i = shl nuw nsw i64 %i.o, 3   ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.n, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !39
   %5 = getelementptr inbounds nuw i8, ptr %i.n, i64 %.idx.i.i.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.n, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !39
   br label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %.noexc9, %bb.b
@@ -224,10 +224,6 @@ vector.ph:                                        ; preds = %.lr.ph.preheader
   %n.vec = and i64 %i.u, 4611686018427387900      ; 4 uses
   %broadcast.splatinsert = insertelement <2 x i64> poison, i64 %3, i64 0
   %broadcast.splat = shufflevector <2 x i64> %broadcast.splatinsert, <2 x i64> poison, <2 x i32> zeroinitializer ; 2 uses
-  %6 = mul i64 %n.vec, %3
-  %7 = add i64 %.sroa.speculated17, %6
-  %8 = shl i64 %n.vec, 3
-  %9 = getelementptr i8, ptr %i.j, i64 %8
   %i.v = shl <2 x i64> %broadcast.splat, splat (i64 1) ; 3 uses
   %broadcast.splatinsert39 = insertelement <2 x i64> poison, i64 %.sroa.speculated17, i64 0
   %broadcast.splat40 = shufflevector <2 x i64> %broadcast.splatinsert39, <2 x i64> poison, <2 x i32> zeroinitializer
@@ -251,6 +247,10 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.z, label %middle.block, label %vector.body, !llvm.loop !115
 
 middle.block:                                     ; preds = %vector.body
+  %6 = mul i64 %n.vec, %3
+  %7 = add i64 %.sroa.speculated17, %6
+  %8 = shl i64 %n.vec, 3
+  %9 = getelementptr i8, ptr %i.j, i64 %8
   %cmp.n = icmp eq i64 %i.u, %n.vec
   br i1 %cmp.n, label %._crit_edge, label %.lr.ph.preheader43
 
@@ -355,8 +355,8 @@ _ZNSt6vectorIxSaIxEE17_S_check_init_lenEmRKS0_.exit.i.i: ; preds = %bb.a
 
 bb.b:                                             ; preds = %.noexc9.i
   %.idx.i.i.i.i.i.i.i.i = shl nuw nsw i64 %i.i, 3 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.h, i8 0, i64 %.idx.i.i.i.i.i.i.i.i, i1 false), !tbaa !39, !noalias !127
   %2 = getelementptr inbounds nuw i8, ptr %i.h, i64 %.idx.i.i.i.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.h, i8 0, i64 %.idx.i.i.i.i.i.i.i.i, i1 false), !tbaa !39, !noalias !127
   br label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %.noexc9.i, %bb.b
@@ -372,8 +372,6 @@ bb.b:                                             ; preds = %.noexc9.i
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
   %n.vec = and i64 %i.n, 4611686018427387900      ; 4 uses
-  %3 = shl i64 %n.vec, 3
-  %4 = getelementptr i8, ptr %i.d, i64 %3
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -391,6 +389,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.q, label %middle.block, label %vector.body, !llvm.loop !125
 
 middle.block:                                     ; preds = %vector.body
+  %3 = shl i64 %n.vec, 3
+  %4 = getelementptr i8, ptr %i.d, i64 %3
   %cmp.n = icmp eq i64 %i.n, %n.vec
   br i1 %cmp.n, label %_ZN6casadi5rangeExxxx.exit, label %.lr.ph.i.preheader
 
@@ -718,9 +718,9 @@ _ZNSt6vectorIxSaIxEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %_ZN6casadi8in_
   %i.bu = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.bt) #23 ; 3 uses
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.bu, i8 0, i64 %i.bt, i1 false), !tbaa !39
   %i.bv = getelementptr inbounds nuw [8 x i8], ptr %i.bu, i64 %2
+  %13 = ptrtoint ptr %i.bv to i64
   %.pre = load ptr, ptr %i.b, align 8, !tbaa !32
   %.pre113 = load ptr, ptr %1, align 8, !tbaa !33
-  %13 = ptrtoint ptr %i.bv to i64
   br label %_ZNSt6vectorIxSaIxEEC2EmRKxRKS0_.exit
 
 _ZNSt6vectorIxSaIxEEC2EmRKxRKS0_.exit:            ; preds = %.noexc60, %_ZNSt6vectorIxSaIxEE17_S_check_init_lenEmRKS0_.exit.i
@@ -1123,8 +1123,8 @@ _ZNSt12_Vector_baseIxSaIxEEC2EmRKS0_.exit.thread.i: ; preds = %_ZNSt6vectorIxSaI
   %i.bv = getelementptr inbounds nuw [8 x i8], ptr %i.bu, i64 %2
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.bv, ptr %i.bw, align 8, !tbaa !49
-  tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.bu, i8 -1, i64 %i.bt, i1 false), !tbaa !39
   %13 = getelementptr inbounds nuw i8, ptr %i.bu, i64 %i.bt
+  tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.bu, i8 -1, i64 %i.bt, i1 false), !tbaa !39
   %.pre = load ptr, ptr %i.b, align 8, !tbaa !32
   %.pre76 = load ptr, ptr %1, align 8, !tbaa !33
   br label %.loopexit
@@ -1527,8 +1527,8 @@ _ZNSt12_Vector_baseIxSaIxEEC2EmRKS0_.exit.thread.i: ; preds = %_ZNSt6vectorIxSaI
 
 _ZSt6fill_nIPxmxET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc55
   %.idx.i.i.i.i.i.i.i = shl nuw nsw i64 %i.ck, 3  ; 2 uses
-  call void @llvm.memset.p0.i64(ptr align 8 %i.cj, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !39
   %13 = getelementptr inbounds nuw i8, ptr %i.cj, i64 %.idx.i.i.i.i.i.i.i
+  call void @llvm.memset.p0.i64(ptr align 8 %i.cj, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !39
   br label %bb.w
 
 bb.w:                                             ; preds = %_ZSt6fill_nIPxmxET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i, %.noexc55, %_ZNSt12_Vector_baseIxSaIxEEC2EmRKS0_.exit.thread.i
@@ -1739,8 +1739,8 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %.noexc9.i.i
   %.idx.i.i.i.i.i.i.i.i.i = shl nuw nsw i64 %i.bc, 3 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.bb, i8 0, i64 %.idx.i.i.i.i.i.i.i.i.i, i1 false), !tbaa !39, !noalias !174
   %3 = getelementptr inbounds nuw i8, ptr %i.bb, i64 %.idx.i.i.i.i.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.bb, i8 0, i64 %.idx.i.i.i.i.i.i.i.i.i, i1 false), !tbaa !39, !noalias !174
   br label %.lr.ph.preheader.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.e, %.noexc9.i.i
@@ -1756,8 +1756,6 @@ bb.e:                                             ; preds = %.noexc9.i.i
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i.i
   %n.vec = and i64 %i.bh, 4611686018427387900     ; 4 uses
-  %4 = shl i64 %n.vec, 3
-  %5 = getelementptr i8, ptr %i.ax, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1775,6 +1773,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.bk, label %middle.block, label %vector.body, !llvm.loop !158
 
 middle.block:                                     ; preds = %vector.body
+  %4 = shl i64 %n.vec, 3
+  %5 = getelementptr i8, ptr %i.ax, i64 %4
   %cmp.n = icmp eq i64 %i.bh, %n.vec
   br i1 %cmp.n, label %_ZN6casadi5rangeEx.exit, label %.lr.ph.i.i.preheader
 
@@ -1818,8 +1818,8 @@ bb.f:                                             ; preds = %bb.c
 
 _ZSt6fill_nIPxmxET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.thread175
   %.idx.i.i.i.i.i.i.i = shl nuw nsw i64 %i.bu, 3  ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.bt, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !39
   %6 = getelementptr inbounds nuw i8, ptr %i.bt, i64 %.idx.i.i.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.bt, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !39
   br label %bb.g
 
 bb.g:                                             ; preds = %_ZSt6fill_nIPxmxET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i, %.thread175
@@ -2079,8 +2079,6 @@ bb.n:                                             ; preds = %.noexc95, %_ZSt6fil
   br i1 %.not.i.i.i.i.i.i.i.i.i101.7, label %.lr.ph204, label %.lr.ph.i.i.i.i.i.i.i.i.i99, !llvm.loop !161
 
 .lr.ph204:                                        ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i99, %.lr.ph.i.i.i.i.i.i.i.i.i99.prol.loopexit
-  %7 = getelementptr inbounds nuw [8 x i8], ptr %i.ex, i64 %i.dp
-  %8 = ptrtoint ptr %7 to i64                     ; 3 uses
   %i.fm = load ptr, ptr %2, align 8, !tbaa !33    ; 3 uses
   %i.fn = load ptr, ptr %1, align 8, !tbaa !33    ; 3 uses
   %xtraiter400 = and i64 %i.dp, 1
@@ -2114,6 +2112,8 @@ _ZNSt6vectorIxSaIxEE17_S_check_init_lenEmRKS0_.exit.i107.unr-lcssa: ; preds = %b
   br label %_ZNSt6vectorIxSaIxEE17_S_check_init_lenEmRKS0_.exit.i107
 
 _ZNSt6vectorIxSaIxEE17_S_check_init_lenEmRKS0_.exit.i107: ; preds = %_ZNSt6vectorIxSaIxEE17_S_check_init_lenEmRKS0_.exit.i107.unr-lcssa, %.epil.preheader
+  %7 = getelementptr inbounds nuw [8 x i8], ptr %i.ex, i64 %i.dp
+  %8 = ptrtoint ptr %7 to i64                     ; 3 uses
   %i.fz = shl nuw nsw i64 %i.dp, 3
   %i.ga = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.fz) #23
           to label %.noexc114 unwind label %_ZNSt6vectorIxSaIxEED2Ev.exit125.thread ; 5 uses
@@ -2310,10 +2310,16 @@ _ZNSt6vectorIxSaIxEED2Ev.exit125.thread:          ; preds = %_ZNSt6vectorIxSaIxE
   %min.iters.check351 = icmp ult i64 %i.in, 5
   br i1 %min.iters.check351, label %.lr.ph212.preheader380, label %vector.ph352
 
-.lr.ph212.preheader380:                           ; preds = %vector.body356, %.lr.ph212.preheader
-  %.058211.ph = phi i64 [ 0, %.lr.ph212.preheader ], [ %n.vec353, %vector.body356 ]
-  %.1210.ph = phi i64 [ %.060.lcssa, %.lr.ph212.preheader ], [ %10, %vector.body356 ]
-  %.163209.ph = phi i64 [ %.062219, %.lr.ph212.preheader ], [ %11, %vector.body356 ]
+.lr.ph213.preheader381.loopexit:                  ; preds = %vector.body356
+  %9 = mul i64 %n.vec353, %i.dl
+  %10 = add i64 %.060.lcssa, %9
+  %11 = add i64 %.062219, %n.vec353
+  br label %.lr.ph212.preheader380
+
+.lr.ph212.preheader380:                           ; preds = %.lr.ph213.preheader381.loopexit, %.lr.ph212.preheader
+  %.058211.ph = phi i64 [ 0, %.lr.ph212.preheader ], [ %n.vec353, %.lr.ph213.preheader381.loopexit ]
+  %.1210.ph = phi i64 [ %.060.lcssa, %.lr.ph212.preheader ], [ %10, %.lr.ph213.preheader381.loopexit ]
+  %.163209.ph = phi i64 [ %.062219, %.lr.ph212.preheader ], [ %11, %.lr.ph213.preheader381.loopexit ]
   br label %.lr.ph212
 
 vector.ph352:                                     ; preds = %.lr.ph212.preheader
@@ -2321,9 +2327,6 @@ vector.ph352:                                     ; preds = %.lr.ph212.preheader
   %i.ip = icmp eq i64 %i.io, 0
   %i.iq = select i1 %i.ip, i64 4, i64 %i.io
   %n.vec353 = sub i64 %i.in, %i.iq                ; 4 uses
-  %9 = mul i64 %n.vec353, %i.dl
-  %10 = add i64 %.060.lcssa, %9
-  %11 = add i64 %.062219, %n.vec353
   %broadcast.splatinsert354 = insertelement <2 x i64> poison, i64 %.060.lcssa, i64 0
   %broadcast.splat355 = shufflevector <2 x i64> %broadcast.splatinsert354, <2 x i64> poison, <2 x i32> zeroinitializer
   %induction = add nsw <2 x i64> %broadcast.splat355, %i.hl
@@ -2341,7 +2344,7 @@ vector.body356:                                   ; preds = %vector.body356, %ve
   %index.next360 = add nuw i64 %index357, 4       ; 2 uses
   %vec.ind.next361.reass = add <2 x i64> %vec.ind358, %invariant.op
   %i.iu = icmp eq i64 %index.next360, %n.vec353
-  br i1 %i.iu, label %.lr.ph212.preheader380, label %vector.body356, !llvm.loop !167
+  br i1 %i.iu, label %.lr.ph213.preheader381.loopexit, label %vector.body356, !llvm.loop !167
 
 .lr.ph207:                                        ; preds = %.lr.ph207.preheader381, %.lr.ph207
   %.059206 = phi i64 [ %i.jb, %.lr.ph207 ], [ %.059206.ph, %.lr.ph207.preheader381 ] ; 3 uses

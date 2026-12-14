@@ -204,8 +204,12 @@ bb.a:
   %min.iters.check = icmp ult i64 %i.j, 33
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
-scalar.ph.preheader:                              ; preds = %vector.body, %.lr.ph.i
-  %.sroa.02.010.i.ph = phi i64 [ %i.b, %.lr.ph.i ], [ %3, %vector.body ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %3 = add i64 %n.vec, %i.b
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %.lr.ph.i
+  %.sroa.02.010.i.ph = phi i64 [ %i.b, %.lr.ph.i ], [ %3, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i
@@ -213,7 +217,6 @@ vector.ph:                                        ; preds = %.lr.ph.i
   %i.l = icmp eq i64 %i.k, 0
   %i.m = select i1 %i.l, i64 32, i64 %i.k
   %n.vec = sub i64 %i.j, %i.m                     ; 2 uses
-  %3 = add i64 %n.vec, %i.b
   %invariant.gep = getelementptr i8, ptr %i.g, i64 %i.b
   br label %vector.body
 
@@ -229,7 +232,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <16 x i8> %wide.load10, ptr %i.p, align 1, !alias.scope !2505
   %index.next = add nuw i64 %index, 32            ; 2 uses
   %i.q = icmp eq i64 %index.next, %n.vec
-  br i1 %i.q, label %scalar.ph.preheader, label %vector.body, !llvm.loop !2503
+  br i1 %i.q, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !2503
 
 ._crit_edge.i:                                    ; preds = %bb.c, %.preheader.i
   %i.r = trunc nuw nsw i64 %i.c to i8

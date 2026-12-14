@@ -202,11 +202,14 @@ bb.b:                                             ; preds = %bb.a
 
 .thread:                                          ; preds = %bb.b
   %narrow = add nuw nsw i32 %1, 3
-  %10 = and i64 %i.f, 2147483647                  ; 2 uses
   %narrow82 = add nuw i32 %narrow, %i.g
   %i.h = zext i32 %narrow82 to i64                ; 2 uses
   %.not85.not = icmp eq i32 %i.g, 0
-  br i1 %.not85.not, label %._crit_edge, label %.lr.ph
+  br i1 %.not85.not, label %._crit_edge, label %.lr.ph.preheader
+
+.lr.ph.preheader:                                 ; preds = %.thread
+  %wide.trip.count = and i64 %i.f, 2147483647     ; 2 uses
+  br label %.lr.ph
 
 bb.c:                                             ; preds = %bb.b
   %sext = shl i64 %i.f, 32
@@ -227,17 +230,17 @@ bb.d:                                             ; preds = %bb.c
   call void @_ZN4absl12lts_2025051212log_internal15LogMessageFatalD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %8) #35
   unreachable
 
-._crit_edge:                                      ; preds = %bb.f, %.thread.thread, %.thread
+._crit_edge:                                      ; preds = %bb.f, %.thread, %.thread.thread
   %.not85107 = phi i1 [ false, %.thread ], [ false, %.thread.thread ], [ true, %bb.f ]
-  %i.l = phi i64 [ 0, %.thread ], [ 0, %.thread.thread ], [ %10, %bb.f ]
+  %i.l = phi i64 [ 0, %.thread ], [ 0, %.thread.thread ], [ %wide.trip.count, %bb.f ]
   %.054.lcssa = phi i64 [ %i.h, %.thread ], [ %i.e, %.thread.thread ], [ %.1, %bb.f ]
   %i.m = tail call noundef i32 @_Z18tsi_construct_peermP8tsi_peer(i64 noundef %.054.lcssa, ptr noundef %2) ; 2 uses
   %.not67 = icmp eq i32 %i.m, 0
   br i1 %.not67, label %bb.g, label %bb.ao
 
-.lr.ph:                                           ; preds = %.thread, %bb.f
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.f ], [ 0, %.thread ] ; 2 uses
-  %.05483 = phi i64 [ %.1, %bb.f ], [ %i.h, %.thread ] ; 2 uses
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.f
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.f ] ; 2 uses
+  %.05483 = phi i64 [ %i.h, %.lr.ph.preheader ], [ %.1, %bb.f ] ; 2 uses
   %i.n = tail call ptr @OPENSSL_sk_value(ptr noundef nonnull %i.d, i64 noundef %indvars.iv)
   %i.o = load i32, ptr %i.n, align 8, !tbaa !157
   switch i32 %i.o, label %bb.f [
@@ -254,7 +257,7 @@ bb.e:                                             ; preds = %.lr.ph, %.lr.ph, %.
 bb.f:                                             ; preds = %.lr.ph, %bb.e
   %.1 = phi i64 [ %i.p, %bb.e ], [ %.05483, %.lr.ph ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %10
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !396
 
 bb.g:                                             ; preds = %._crit_edge
