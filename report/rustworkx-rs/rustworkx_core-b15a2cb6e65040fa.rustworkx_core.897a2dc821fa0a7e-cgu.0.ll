@@ -1,0 +1,826 @@
+Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/rustworkx-rs/original/rustworkx_core-b15a2cb6e65040fa.rustworkx_core.897a2dc821fa0a7e-cgu.0?download=true
+inline.NumInlined: 863
+inline.NumDeleted: 438
+loop-unroll.NumCompletelyUnrolled: 6
+loop-unroll.NumRuntimeUnrolled: 10
+loop-unroll.NumUnrolled: 16
+begin_hunk_0_@_RNvMs0_NtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloringNtB5_26RegularBipartiteMultiGraph19clone_without_edges:bb.a
+  invoke void @_RNvNtCs87CvPiUlf0m_5alloc7raw_vec12handle_error(i64 noundef 4, i64 %i.r) #30
+          to label %.noexc unwind label %bb.g, !noalias !349
+
+.noexc:                                           ; preds = %bb.e
+  unreachable
+
+.lr.ph.preheader.i.i:                             ; preds = %bb.d
+  %i.v = getelementptr inbounds nuw [4 x i8], ptr %.val7, i64 %.val8
+  %i.w = and i64 %.val8, 4611686018427387903
+  %i.x = add i64 %.val8, -1
+  %i.y = tail call i64 @llvm.umin.i64(i64 %i.w, i64 %i.x) ; 2 uses
+  %min.iters.check = icmp samesign ult i64 %i.y, 8
+  br i1 %min.iters.check, label %.lr.ph.i.i.preheader, label %vector.ph
+
+vector.ph:                                        ; preds = %.lr.ph.preheader.i.i
+  %i.z = add nuw nsw i64 %i.y, 1                  ; 2 uses
+  %i.aa = and i64 %i.z, 7                         ; 2 uses
+  %i.ab = icmp eq i64 %i.aa, 0
+  %i.ac = select i1 %i.ab, i64 8, i64 %i.aa
+  %n.vec = sub nsw i64 %i.z, %i.ac                ; 4 uses
+  %i.ad = shl i64 %n.vec, 2
+  %i.ae = getelementptr i8, ptr %.val7, i64 %i.ad
+  %i.af = sub i64 %.val8, %n.vec
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
+  %i.ag = shl i64 %index, 2
+  %next.gep = getelementptr i8, ptr %.val7, i64 %i.ag ; 2 uses
+  %i.ah = getelementptr i8, ptr %next.gep, i64 16
+  %wide.load = load <4 x i32>, ptr %next.gep, align 4, !alias.scope !350, !noalias !351
+  %wide.load41 = load <4 x i32>, ptr %i.ah, align 4, !alias.scope !350, !noalias !351
+  %i.ai = getelementptr inbounds nuw [4 x i8], ptr %i.t, i64 %index ; 2 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 16
+  store <4 x i32> %wide.load, ptr %i.ai, align 4, !noalias !349
+  store <4 x i32> %wide.load41, ptr %i.aj, align 4, !noalias !349
+  %index.next = add nuw i64 %index, 8             ; 2 uses
+  %i.ak = icmp eq i64 %index.next, %n.vec
+  br i1 %i.ak, label %.lr.ph.i.i.preheader, label %vector.body, !llvm.loop !333
+
+.lr.ph.i.i.preheader:                             ; preds = %vector.body, %.lr.ph.preheader.i.i
+  %.sroa.016.034.i.i.ph = phi ptr [ %.val7, %.lr.ph.preheader.i.i ], [ %i.ae, %vector.body ]
+  %.sroa.7.033.i.i.ph = phi i64 [ 0, %.lr.ph.preheader.i.i ], [ %n.vec, %vector.body ]
+  %.sroa.10.032.i.i.ph = phi i64 [ %.val8, %.lr.ph.preheader.i.i ], [ %i.af, %vector.body ]
+  br label %.lr.ph.i.i
+
+.lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.preheader, %bb.f
+  %.sroa.016.034.i.i = phi ptr [ %i.ao, %bb.f ], [ %.sroa.016.034.i.i.ph, %.lr.ph.i.i.preheader ] ; 3 uses
+  %.sroa.7.033.i.i = phi i64 [ %i.an, %bb.f ], [ %.sroa.7.033.i.i.ph, %.lr.ph.i.i.preheader ] ; 2 uses
+  %.sroa.10.032.i.i = phi i64 [ %i.am, %bb.f ], [ %.sroa.10.032.i.i.ph, %.lr.ph.i.i.preheader ]
+  %i.al = icmp eq ptr %.sroa.016.034.i.i, %i.v
+  br i1 %i.al, label %_RNvXsb_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexENtNtCslwFuT2d6ECx_4core5clone5Clone5cloneCsbNMRYq9Xj9a_14rustworkx_core.exit, label %bb.f
+
+bb.f:                                             ; preds = %.lr.ph.i.i
+  %i.am = add nsw i64 %.sroa.10.032.i.i, -1       ; 2 uses
+  %i.an = add nuw nsw i64 %.sroa.7.033.i.i, 1
+  %i.ao = getelementptr inbounds nuw i8, ptr %.sroa.016.034.i.i, i64 4
+  %.val.i.i = load i32, ptr %.sroa.016.034.i.i, align 4, !alias.scope !350, !noalias !351, !noundef !5
+  %i.ap = getelementptr inbounds nuw [4 x i8], ptr %i.t, i64 %.sroa.7.033.i.i
+  store i32 %.val.i.i, ptr %i.ap, align 4, !noalias !349
+  %i.aq = icmp eq i64 %i.am, 0
+  br i1 %i.aq, label %_RNvXsb_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexENtNtCslwFuT2d6ECx_4core5clone5Clone5cloneCsbNMRYq9Xj9a_14rustworkx_core.exit, label %.lr.ph.i.i, !llvm.loop !334
+
+_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEECsbNMRYq9Xj9a_14rustworkx_core.exit: ; preds = %bb.l, %bb.k, %bb.g
+  %.pn = phi { ptr, i32 } [ %i.ar, %bb.g ], [ %i.bv, %bb.k ], [ %i.bv, %bb.l ]
+  call fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtBI_10UndirectedEEB1N_(ptr noalias nofree noundef align 8 dereferenceable(72) %i.b) #28
+  resume { ptr, i32 } %.pn
+
+bb.g:                                             ; preds = %bb.e
+  %i.ar = landingpad { ptr, i32 }
+          cleanup
+  br label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEECsbNMRYq9Xj9a_14rustworkx_core.exit
+
+_RNvXsb_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexENtNtCslwFuT2d6ECx_4core5clone5Clone5cloneCsbNMRYq9Xj9a_14rustworkx_core.exit: ; preds = %bb.f, %.lr.ph.i.i, %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE11clear_edgesB1k_.exit
+  %i.as = phi ptr [ inttoptr (i64 4 to ptr), %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE11clear_edgesB1k_.exit ], [ %i.t, %.lr.ph.i.i ], [ %i.t, %bb.f ] ; 2 uses
+  %i.at = getelementptr inbounds nuw i8, ptr %1, i64 104
+  %.val5 = load ptr, ptr %i.at, align 8, !nonnull !5, !noundef !5 ; 4 uses
+  %i.au = getelementptr inbounds nuw i8, ptr %1, i64 112
+  %.val6 = load i64, ptr %i.au, align 8, !noundef !5 ; 9 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !352)
+  %i.av = shl nuw nsw i64 %.val6, 2               ; 2 uses
+  %i.aw = icmp eq i64 %.val6, 0
+  br i1 %i.aw, label %_RNvXsb_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexENtNtCslwFuT2d6ECx_4core5clone5Clone5cloneCsbNMRYq9Xj9a_14rustworkx_core.exit18, label %bb.h
+
+bb.h:                                             ; preds = %_RNvXsb_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexENtNtCslwFuT2d6ECx_4core5clone5Clone5cloneCsbNMRYq9Xj9a_14rustworkx_core.exit
+  tail call void @_RNvCsh0WfaQiVYm0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #26, !noalias !353
+  %i.ax = tail call noundef align 4 ptr @_RNvCsh0WfaQiVYm0_7___rustc12___rust_alloc(i64 noundef range(i64 0, -9223372036854775808) %i.av, i64 noundef range(i64 1, 9) 4) #26, !noalias !353 ; 5 uses
+  %i.ay = icmp eq ptr %i.ax, null
+  br i1 %i.ay, label %bb.i, label %.lr.ph.preheader.i.i9
+
+bb.i:                                             ; preds = %bb.h
+  invoke void @_RNvNtCs87CvPiUlf0m_5alloc7raw_vec12handle_error(i64 noundef 4, i64 %i.av) #30
+          to label %.noexc17 unwind label %bb.k, !noalias !354
+
+.noexc17:                                         ; preds = %bb.i
+  unreachable
+
+.lr.ph.preheader.i.i9:                            ; preds = %bb.h
+  %i.az = getelementptr inbounds nuw [4 x i8], ptr %.val5, i64 %.val6
+  %i.ba = and i64 %.val6, 4611686018427387903
+  %i.bb = add i64 %.val6, -1
+  %i.bc = tail call i64 @llvm.umin.i64(i64 %i.ba, i64 %i.bb) ; 2 uses
+  %min.iters.check45 = icmp samesign ult i64 %i.bc, 8
+  br i1 %min.iters.check45, label %.lr.ph.i.i10.preheader, label %vector.ph46
+
+vector.ph46:                                      ; preds = %.lr.ph.preheader.i.i9
+  %i.bd = add nuw nsw i64 %i.bc, 1                ; 2 uses
+  %i.be = and i64 %i.bd, 7                        ; 2 uses
+  %i.bf = icmp eq i64 %i.be, 0
+  %i.bg = select i1 %i.bf, i64 8, i64 %i.be
+  %n.vec47 = sub nsw i64 %i.bd, %i.bg             ; 4 uses
+  %i.bh = shl i64 %n.vec47, 2
+  %i.bi = getelementptr i8, ptr %.val5, i64 %i.bh
+  %i.bj = sub i64 %.val6, %n.vec47
+  br label %vector.body48
+
+vector.body48:                                    ; preds = %vector.body48, %vector.ph46
+  %index49 = phi i64 [ 0, %vector.ph46 ], [ %index.next53, %vector.body48 ] ; 3 uses
+  %i.bk = shl i64 %index49, 2
+  %next.gep50 = getelementptr i8, ptr %.val5, i64 %i.bk ; 2 uses
+  %i.bl = getelementptr i8, ptr %next.gep50, i64 16
+  %wide.load51 = load <4 x i32>, ptr %next.gep50, align 4, !alias.scope !355, !noalias !356
+  %wide.load52 = load <4 x i32>, ptr %i.bl, align 4, !alias.scope !355, !noalias !356
+  %i.bm = getelementptr inbounds nuw [4 x i8], ptr %i.ax, i64 %index49 ; 2 uses
+  %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 16
+  store <4 x i32> %wide.load51, ptr %i.bm, align 4, !noalias !354
+  store <4 x i32> %wide.load52, ptr %i.bn, align 4, !noalias !354
+  %index.next53 = add nuw i64 %index49, 8         ; 2 uses
+  %i.bo = icmp eq i64 %index.next53, %n.vec47
+  br i1 %i.bo, label %.lr.ph.i.i10.preheader, label %vector.body48, !llvm.loop !344
+
+.lr.ph.i.i10.preheader:                           ; preds = %vector.body48, %.lr.ph.preheader.i.i9
+  %.sroa.016.034.i.i11.ph = phi ptr [ %.val5, %.lr.ph.preheader.i.i9 ], [ %i.bi, %vector.body48 ]
+  %.sroa.7.033.i.i12.ph = phi i64 [ 0, %.lr.ph.preheader.i.i9 ], [ %n.vec47, %vector.body48 ]
+  %.sroa.10.032.i.i13.ph = phi i64 [ %.val6, %.lr.ph.preheader.i.i9 ], [ %i.bj, %vector.body48 ]
+  br label %.lr.ph.i.i10
+
+.lr.ph.i.i10:                                     ; preds = %.lr.ph.i.i10.preheader, %bb.j
+  %.sroa.016.034.i.i11 = phi ptr [ %i.bs, %bb.j ], [ %.sroa.016.034.i.i11.ph, %.lr.ph.i.i10.preheader ] ; 3 uses
+  %.sroa.7.033.i.i12 = phi i64 [ %i.br, %bb.j ], [ %.sroa.7.033.i.i12.ph, %.lr.ph.i.i10.preheader ] ; 2 uses
+  %.sroa.10.032.i.i13 = phi i64 [ %i.bq, %bb.j ], [ %.sroa.10.032.i.i13.ph, %.lr.ph.i.i10.preheader ]
+  %i.bp = icmp eq ptr %.sroa.016.034.i.i11, %i.az
+  br i1 %i.bp, label %_RNvXsb_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexENtNtCslwFuT2d6ECx_4core5clone5Clone5cloneCsbNMRYq9Xj9a_14rustworkx_core.exit18, label %bb.j
+
+bb.j:                                             ; preds = %.lr.ph.i.i10
+  %i.bq = add nsw i64 %.sroa.10.032.i.i13, -1     ; 2 uses
+  %i.br = add nuw nsw i64 %.sroa.7.033.i.i12, 1
+  %i.bs = getelementptr inbounds nuw i8, ptr %.sroa.016.034.i.i11, i64 4
+  %.val.i.i14 = load i32, ptr %.sroa.016.034.i.i11, align 4, !alias.scope !355, !noalias !356, !noundef !5
+  %i.bt = getelementptr inbounds nuw [4 x i8], ptr %i.ax, i64 %.sroa.7.033.i.i12
+  store i32 %.val.i.i14, ptr %i.bt, align 4, !noalias !354
+  %i.bu = icmp eq i64 %i.bq, 0
+  br i1 %i.bu, label %_RNvXsb_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexENtNtCslwFuT2d6ECx_4core5clone5Clone5cloneCsbNMRYq9Xj9a_14rustworkx_core.exit18, label %.lr.ph.i.i10, !llvm.loop !345
+
+bb.k:                                             ; preds = %bb.i
+  %i.bv = landingpad { ptr, i32 }
+          cleanup                                 ; 2 uses
+  br i1 %i.s, label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEECsbNMRYq9Xj9a_14rustworkx_core.exit, label %bb.l
+
+bb.l:                                             ; preds = %bb.k
+  tail call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %i.as, i64 noundef range(i64 1, 0) %i.r, i64 noundef range(i64 1, 9) 4) #26
+  br label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEECsbNMRYq9Xj9a_14rustworkx_core.exit
+
+_RNvXsb_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexENtNtCslwFuT2d6ECx_4core5clone5Clone5cloneCsbNMRYq9Xj9a_14rustworkx_core.exit18: ; preds = %bb.j, %.lr.ph.i.i10, %_RNvXsb_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexENtNtCslwFuT2d6ECx_4core5clone5Clone5cloneCsbNMRYq9Xj9a_14rustworkx_core.exit
+  %i.bw = phi ptr [ inttoptr (i64 4 to ptr), %_RNvXsb_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexENtNtCslwFuT2d6ECx_4core5clone5Clone5cloneCsbNMRYq9Xj9a_14rustworkx_core.exit ], [ %i.ax, %.lr.ph.i.i10 ], [ %i.ax, %bb.j ]
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr noundef nonnull align 8 dereferenceable(72) %i.b, i64 72, i1 false)
+  %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 120
+  store i64 0, ptr %i.bx, align 8
+  %i.by = getelementptr inbounds nuw i8, ptr %0, i64 72
+  store i64 %.val8, ptr %i.by, align 8
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 80
+  store ptr %i.as, ptr %.sroa.5.0..sroa_idx, align 8
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
+  store i64 %.val8, ptr %.sroa.7.0..sroa_idx, align 8
+  %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 96
+  store i64 %.val6, ptr %i.bz, align 8
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 104
+  store ptr %i.bw, ptr %.sroa.4.0..sroa_idx, align 8
+  %.sroa.520.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 112
+  store i64 %.val6, ptr %.sroa.520.0..sroa_idx, align 8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
+  ret void
+}
+
+; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable
+define void @_RNvMs0_NtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloringNtB5_26RegularBipartiteMultiGraph3new(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([128 x i8]) align 8 captures(none) dereferenceable(128) initializes((0, 128)) %0) unnamed_addr #5 personality ptr @rust_eh_personality {
+bb.a:
+  %.sroa.5.0..sroa_idx5 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx5, i8 0, i64 16, i1 false)
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.7.0..sroa_idx, i8 0, i64 24, i1 false)
+  store i64 0, ptr %0, align 8
+  %.sroa.4.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr inttoptr (i64 4 to ptr), ptr %.sroa.4.0..sroa_idx4, align 8
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.6.0..sroa_idx, align 8
+  %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 64
+  store i32 -1, ptr %.sroa.8.0..sroa_idx, align 8
+  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 68
+  store i32 -1, ptr %.sroa.9.0..sroa_idx, align 4
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 120
+  store i64 0, ptr %1, align 8
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
+  store i64 0, ptr %i.a, align 8
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 80
+  store ptr inttoptr (i64 4 to ptr), ptr %.sroa.4.0..sroa_idx, align 8
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %.sroa.42.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 104
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx, i8 0, i64 16, i1 false)
+  store ptr inttoptr (i64 4 to ptr), ptr %.sroa.42.0..sroa_idx, align 8
+  %.sroa.53.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 112
+  store i64 0, ptr %.sroa.53.0..sroa_idx, align 8
+  ret void
+}
+
+; Function Attrs: nonlazybind uwtable
+define void @_RNvMs0_NtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloringNtB5_26RegularBipartiteMultiGraph8add_edge(ptr noalias nofree noundef align 8 captures(none) dereferenceable(128) %0, i32 noundef %1, i32 noundef %2, i64 noundef %3, i1 noundef zeroext %4) unnamed_addr #3 {
+bb.a:
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !363)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !364)
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %.val3.i.i = load i64, ptr %i.a, align 8, !alias.scope !365, !noundef !5
+  %i.b = zext i32 %1 to i64                       ; 2 uses
+  %i.c = icmp ugt i64 %.val3.i.i, %i.b
+  br i1 %i.c, label %bb.b, label %.loopexit
+
+bb.b:                                             ; preds = %bb.a
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %.val.i.i = load ptr, ptr %i.d, align 8, !alias.scope !365, !nonnull !5, !noundef !5
+  %i.e = getelementptr inbounds nuw [12 x i8], ptr %.val.i.i, i64 %i.b ; 3 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 8
+  %i.g = load i8, ptr %i.f, align 4, !range !15, !noalias !365, !noundef !5
+  %i.h = trunc nuw i8 %i.g to i1
+  br i1 %i.h, label %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE8get_nodeB1k_.exit.i.i, label %.loopexit
+
+_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE8get_nodeB1k_.exit.i.i: ; preds = %bb.b
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %.val4.i.i = load ptr, ptr %i.i, align 8, !alias.scope !365, !nonnull !5, !noundef !5 ; 3 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %.val5.i.i = load i64, ptr %i.j, align 8, !alias.scope !365 ; 2 uses
+  br label %bb.d
+
+.loopexit.i.i.i:                                  ; preds = %bb.d, %bb.c
+  %.pn.1.i.i.i = phi ptr [ %i.m, %bb.c ], [ %i.e, %bb.d ]
+  %.sroa.04.0.in.1.i.i.i = getelementptr inbounds nuw i8, ptr %.pn.1.i.i.i, i64 4
+  %.sroa.04.0.1.i.i.i = load i32, ptr %.sroa.04.0.in.1.i.i.i, align 4, !noalias !365, !noundef !5
+  %i.k = zext i32 %.sroa.04.0.1.i.i.i to i64      ; 3 uses
+  %i.l = icmp ugt i64 %.val5.i.i, %i.k
+  br i1 %i.l, label %bb.c, label %.loopexit
+
+bb.c:                                             ; preds = %.loopexit.i.i.i
+  %i.m = getelementptr inbounds nuw [32 x i8], ptr %.val4.i.i, i64 %i.k ; 2 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 8
+  %.val.1.i.i.i = load i32, ptr %i.n, align 4, !noalias !366, !noundef !5
+  %i.o = icmp eq i32 %.val.1.i.i.i, %2
+  br i1 %i.o, label %.loopexit8, label %.loopexit.i.i.i
+
+bb.d:                                             ; preds = %bb.e, %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE8get_nodeB1k_.exit.i.i
+  %.pn.i.i.i = phi ptr [ %i.e, %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE8get_nodeB1k_.exit.i.i ], [ %i.r, %bb.e ]
+  %.sroa.04.0.i.i.i = load i32, ptr %.pn.i.i.i, align 4, !noalias !365, !noundef !5
+  %i.p = zext i32 %.sroa.04.0.i.i.i to i64        ; 3 uses
+  %i.q = icmp ugt i64 %.val5.i.i, %i.p
+  br i1 %i.q, label %bb.e, label %.loopexit.i.i.i
+
+bb.e:                                             ; preds = %bb.d
+  %i.r = getelementptr inbounds nuw [32 x i8], ptr %.val4.i.i, i64 %i.p ; 2 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 12
+  %.val.i.i.i = load i32, ptr %i.s, align 4, !noalias !366, !noundef !5
+  %i.t = icmp eq i32 %.val.i.i.i, %2
+  br i1 %i.t, label %.loopexit8, label %bb.d
+
+.loopexit8:                                       ; preds = %bb.e, %bb.c
+  %.pre-phi = phi i64 [ %i.k, %bb.c ], [ %i.p, %bb.e ]
+  %i.u = getelementptr inbounds nuw [32 x i8], ptr %.val4.i.i, i64 %.pre-phi ; 2 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 24
+  %i.w = load i8, ptr %i.v, align 8, !range !18, !noundef !5
+  %.not.i = icmp eq i8 %i.w, 2
+  br i1 %.not.i, label %select.unfold, label %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE15edge_weight_mutB1k_.exit
+
+.loopexit:                                        ; preds = %.loopexit.i.i.i, %bb.a, %bb.b
+  tail call fastcc void @_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE8add_edgeB1k_(ptr noalias nofree noundef align 8 dereferenceable(72) %0, i32 noundef %1, i32 noundef %2, i64 noundef %3, i1 noundef zeroext %4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @14)
+  br label %bb.f
+
+bb.f:                                             ; preds = %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE15edge_weight_mutB1k_.exit, %.loopexit
+  ret void
+
+_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE15edge_weight_mutB1k_.exit: ; preds = %.loopexit8
+  %i.x = getelementptr inbounds nuw i8, ptr %i.u, i64 16 ; 2 uses
+  %i.y = load i64, ptr %i.x, align 8, !noundef !5
+  %i.z = add i64 %i.y, %3
+  store i64 %i.z, ptr %i.x, align 8
+  br label %bb.f
+
+select.unfold:                                    ; preds = %.loopexit8
+  tail call void @_RNvNtCslwFuT2d6ECx_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @15) #27
+  unreachable
+}
+
+; Function Attrs: nonlazybind uwtable
+define internal fastcc void @_RNvMs2_NtCsfztDQZkQYYe_8indexmap3mapINtB5_8IndexMapNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuNtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateE11insert_fullCsbNMRYq9Xj9a_14rustworkx_core(ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %0, i32 noundef %1) unnamed_addr #3 personality ptr @rust_eh_personality {
+bb.a:
+  %i.a = alloca [24 x i8], align 8                ; 6 uses
+  %i.b = alloca [24 x i8], align 8                ; 7 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 56
+  %.val = load i64, ptr %i.c, align 8, !alias.scope !409, !noundef !5
+  %i.d = load i64, ptr @_RNvNtNtCs1X8ypyHYXIB_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !noalias !410, !noundef !5
+  %i.e = zext i32 %1 to i64
+  %i.f = xor i64 %.val, %i.e
+  %i.g = zext i64 %i.f to i128
+  %i.h = zext i64 %i.d to i128
+  %i.i = mul nuw i128 %i.g, %i.h                  ; 2 uses
+  %i.j = lshr i128 %i.i, 64
+  %i.k = xor i128 %i.j, %i.i
+  %i.l = trunc i128 %i.k to i64                   ; 3 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !411)
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
+  %i.n = load ptr, ptr %i.m, align 8, !alias.scope !411, !nonnull !5, !noundef !5 ; 2 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
+  %i.p = load i64, ptr %i.o, align 8, !alias.scope !411, !noundef !5 ; 3 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 4 uses
+  %i.s = load i64, ptr %i.r, align 8, !alias.scope !412, !noundef !5
+  %i.t = icmp eq i64 %i.s, 0
+  br i1 %i.t, label %bb.b, label %_RINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB6_8RawTablejE7reserveNCINvNtCsfztDQZkQYYe_8indexmap5inner8get_hashNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE0ECsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i, !prof !6
+
+bb.b:                                             ; preds = %bb.a
+  %i.u = tail call { i64, i64 } @_RINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB6_8RawTablejE14reserve_rehashNCINvNtCsfztDQZkQYYe_8indexmap5inner8get_hashNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE0ECsbNMRYq9Xj9a_14rustworkx_core(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.q, i64 noundef 1, ptr noundef nonnull readonly align 8 %i.n, i64 noundef %i.p, i1 noundef zeroext true) #31, !noalias !413 ; 0 uses
+  br label %_RINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB6_8RawTablejE7reserveNCINvNtCsfztDQZkQYYe_8indexmap5inner8get_hashNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE0ECsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i
+
+_RINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB6_8RawTablejE7reserveNCINvNtCsfztDQZkQYYe_8indexmap5inner8get_hashNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE0ECsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i: ; preds = %bb.b, %bb.a
+  %.val.i.i.i = load ptr, ptr %i.q, align 8, !alias.scope !414, !nonnull !5, !noundef !5 ; 8 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %.val5.i.i.i = load i64, ptr %i.v, align 8, !alias.scope !414, !noundef !5 ; 4 uses
+  %i.w = lshr i64 %i.l, 57
+  %i.x = trunc nuw nsw i64 %i.w to i8             ; 3 uses
+  %i.y = insertelement <16 x i8> poison, i8 %i.x, i64 0
+  %i.z = shufflevector <16 x i8> %i.y, <16 x i8> poison, <16 x i32> zeroinitializer
+  br label %bb.c
+
+bb.c:                                             ; preds = %bb.g, %_RINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB6_8RawTablejE7reserveNCINvNtCsfztDQZkQYYe_8indexmap5inner8get_hashNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE0ECsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i
+  %.pn.i.i.i.i = phi i64 [ %i.l, %_RINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB6_8RawTablejE7reserveNCINvNtCsfztDQZkQYYe_8indexmap5inner8get_hashNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE0ECsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i ], [ %i.bb, %bb.g ]
+  %.sroa.4.0.i.i.i.i = phi i64 [ undef, %_RINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB6_8RawTablejE7reserveNCINvNtCsfztDQZkQYYe_8indexmap5inner8get_hashNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE0ECsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i ], [ %.sroa.4.124.i.i.i.i, %bb.g ]
+  %.sroa.01.0.i.i.i.i = phi i64 [ 0, %_RINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB6_8RawTablejE7reserveNCINvNtCsfztDQZkQYYe_8indexmap5inner8get_hashNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE0ECsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i ], [ %.sroa.01.126.i.i.i.i, %bb.g ]
+  %i.aa = phi i64 [ 0, %_RINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB6_8RawTablejE7reserveNCINvNtCsfztDQZkQYYe_8indexmap5inner8get_hashNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE0ECsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i ], [ %i.ba, %bb.g ]
+  %.sroa.0.021.i.i.i.i = and i64 %.pn.i.i.i.i, %.val5.i.i.i ; 4 uses
+  %i.ab = getelementptr inbounds nuw i8, ptr %.val.i.i.i, i64 %.sroa.0.021.i.i.i.i
+  %.sroa.0.0.copyload.i31.i.i.i.i = load <16 x i8>, ptr %i.ab, align 1, !noalias !415 ; 3 uses
+  %i.ac = icmp eq <16 x i8> %.sroa.0.0.copyload.i31.i.i.i.i, %i.z
+  %i.ad = bitcast <16 x i1> %i.ac to i16          ; 2 uses
+  %.not36.i.i.i.i = icmp eq i16 %i.ad, 0
+  br i1 %.not36.i.i.i.i, label %._crit_edge.i.i.i.i, label %.lr.ph.i.i.i.i
+
+.lr.ph.i.i.i.i:                                   ; preds = %bb.c, %bb.e
+  %.sroa.05.037.i.i.i.i = phi i16 [ %i.aq, %bb.e ], [ %i.ad, %bb.c ] ; 3 uses
+  %i.ae = tail call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.sroa.05.037.i.i.i.i, i1 true)
+  %i.af = zext nneg i16 %i.ae to i64
+  %i.ag = add i64 %.sroa.0.021.i.i.i.i, %i.af
+  %i.ah = and i64 %i.ag, %.val5.i.i.i
+  %i.ai = sub nsw i64 0, %i.ah
+  %i.aj = getelementptr inbounds [8 x i8], ptr %.val.i.i.i, i64 %i.ai
+  %i.ak = getelementptr inbounds i8, ptr %i.aj, i64 -8
+  %.val.i.i.i.i.i = load i64, ptr %i.ak, align 8, !noalias !416, !noundef !5 ; 5 uses
+  %i.al = icmp ult i64 %.val.i.i.i.i.i, %i.p
+  br i1 %i.al, label %_RNCINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB8_8RawTablejE25find_or_find_insert_indexNCINvNtCsfztDQZkQYYe_8indexmap5inner10equivalentNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuB26_E0NCINvB1p_8get_hashB26_uE0E0CsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i.i, label %bb.d
+
+bb.d:                                             ; preds = %.lr.ph.i.i.i.i
+  tail call void @_RNvNtCslwFuT2d6ECx_4core9panicking18panic_bounds_check(i64 noundef %.val.i.i.i.i.i, i64 noundef %i.p, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @7) #27, !noalias !417
+  unreachable
+
+_RNCINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB8_8RawTablejE25find_or_find_insert_indexNCINvNtCsfztDQZkQYYe_8indexmap5inner10equivalentNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuB26_E0NCINvB1p_8get_hashB26_uE0E0CsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i.i: ; preds = %.lr.ph.i.i.i.i
+  %i.am = getelementptr inbounds nuw [16 x i8], ptr %i.n, i64 %.val.i.i.i.i.i
+  %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 8
+  %.val2.i.i.i.i.i.i = load i32, ptr %i.an, align 4, !noalias !417, !noundef !5
+  %i.ao = icmp eq i32 %1, %.val2.i.i.i.i.i.i
+  br i1 %i.ao, label %bb.q, label %bb.e, !prof !9
+
+._crit_edge.i.i.i.i:                              ; preds = %bb.e, %bb.c
+  %.not11.i.i.i.i = icmp eq i64 %.sroa.01.0.i.i.i.i, 1
+  br i1 %.not11.i.i.i.i, label %.thread.i.i.i.i, label %bb.f, !prof !6
+
+bb.e:                                             ; preds = %_RNCINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB8_8RawTablejE25find_or_find_insert_indexNCINvNtCsfztDQZkQYYe_8indexmap5inner10equivalentNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuB26_E0NCINvB1p_8get_hashB26_uE0E0CsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i.i
+  %i.ap = add i16 %.sroa.05.037.i.i.i.i, -1
+  %i.aq = and i16 %i.ap, %.sroa.05.037.i.i.i.i    ; 2 uses
+  %.not.i.i.i.i = icmp eq i16 %i.aq, 0
+  br i1 %.not.i.i.i.i, label %._crit_edge.i.i.i.i, label %.lr.ph.i.i.i.i
+
+bb.f:                                             ; preds = %._crit_edge.i.i.i.i
+  %i.ar = icmp slt <16 x i8> %.sroa.0.0.copyload.i31.i.i.i.i, zeroinitializer
+  %i.as = bitcast <16 x i1> %i.ar to i16          ; 2 uses
+  %.not.i.i.i.i.i = icmp eq i16 %i.as, 0
+  br i1 %.not.i.i.i.i.i, label %bb.g, label %.thread28.i.i.i.i, !prof !6
+
+.thread28.i.i.i.i:                                ; preds = %bb.f
+  %i.at = tail call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %i.as, i1 true)
+  %i.au = zext nneg i16 %i.at to i64
+  %i.av = add i64 %.sroa.0.021.i.i.i.i, %i.au
+  %i.aw = and i64 %i.av, %.val5.i.i.i
+  br label %.thread.i.i.i.i
+
+.thread.i.i.i.i:                                  ; preds = %.thread28.i.i.i.i, %._crit_edge.i.i.i.i
+  %.sroa.4.125.i.i.i.i = phi i64 [ %i.aw, %.thread28.i.i.i.i ], [ %.sroa.4.0.i.i.i.i, %._crit_edge.i.i.i.i ] ; 3 uses
+  %i.ax = icmp eq <16 x i8> %.sroa.0.0.copyload.i31.i.i.i.i, splat (i8 -1)
+  %i.ay = bitcast <16 x i1> %i.ax to i16
+  %i.az = icmp eq i16 %i.ay, 0
+  br i1 %i.az, label %bb.g, label %bb.h, !prof !6
+
+bb.g:                                             ; preds = %.thread.i.i.i.i, %bb.f
+  %.sroa.01.126.i.i.i.i = phi i64 [ 1, %.thread.i.i.i.i ], [ 0, %bb.f ]
+  %.sroa.4.124.i.i.i.i = phi i64 [ %.sroa.4.125.i.i.i.i, %.thread.i.i.i.i ], [ undef, %bb.f ]
+  %i.ba = add i64 %i.aa, 16                       ; 2 uses
+  %i.bb = add i64 %i.ba, %.sroa.0.021.i.i.i.i
+  br label %bb.c
+end_hunk_0
+begin_hunk_1_@_RNvNtCsbNMRYq9Xj9a_14rustworkx_core19max_weight_matching12scan_blossom:bb.a
+
+bb.p:                                             ; preds = %bb.r, %bb.o
+  %.sroa.011.0.i.i.i = phi i64 [ 0, %bb.o ], [ %i.br, %bb.r ]
+  %.pn.i.i = phi i64 [ %i.aw, %bb.o ], [ %i.bs, %bb.r ]
+  %.sroa.01.0.i.i.i = and i64 %.pn.i.i, %i.i      ; 3 uses
+  %i.bb = getelementptr inbounds nuw i8, ptr %i.j, i64 %.sroa.01.0.i.i.i
+  %.sroa.0.0.copyload.i24.i.i = load <16 x i8>, ptr %i.bb, align 1, !noalias !1201 ; 2 uses
+  %i.bc = icmp eq <16 x i8> %.sroa.0.0.copyload.i24.i.i, %i.ba
+  %i.bd = bitcast <16 x i1> %i.bc to i16          ; 2 uses
+  %.not.i.not30.i.i = icmp eq i16 %i.bd, 0
+  br i1 %.not.i.not30.i.i, label %._crit_edge.i.i, label %.lr.ph.i.i
+
+.lr.ph.i.i:                                       ; preds = %bb.p, %bb.q
+  %.sroa.05.0.i31.i.i = phi i16 [ %i.bq, %bb.q ], [ %i.bd, %bb.p ] ; 3 uses
+  %i.be = call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.sroa.05.0.i31.i.i, i1 true)
+  %i.bf = zext nneg i16 %i.be to i64
+  %i.bg = add i64 %.sroa.01.0.i.i.i, %i.bf
+  %i.bh = and i64 %i.bg, %i.i
+  %i.bi = sub nsw i64 0, %i.bh
+  %i.bj = getelementptr inbounds [16 x i8], ptr %i.j, i64 %i.bi ; 2 uses
+  %i.bk = getelementptr inbounds i8, ptr %i.bj, i64 -16
+  %.val2.i.i.i = load i64, ptr %i.bk, align 8, !noalias !1202, !noundef !5
+  %i.bl = icmp eq i64 %i.ao, %.val2.i.i.i
+  br i1 %i.bl, label %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjjE9get_innerjECsbNMRYq9Xj9a_14rustworkx_core.exit, label %bb.q, !prof !9
+
+._crit_edge.i.i:                                  ; preds = %bb.q, %bb.p
+  %i.bm = icmp eq <16 x i8> %.sroa.0.0.copyload.i24.i.i, splat (i8 -1)
+  %i.bn = bitcast <16 x i1> %i.bm to i16
+  %i.bo = icmp eq i16 %i.bn, 0
+  br i1 %i.bo, label %bb.r, label %select.unfold, !prof !6
+
+bb.q:                                             ; preds = %.lr.ph.i.i
+  %i.bp = add i16 %.sroa.05.0.i31.i.i, -1
+  %i.bq = and i16 %i.bp, %.sroa.05.0.i31.i.i      ; 2 uses
+  %.not.i.not.i.i = icmp eq i16 %i.bq, 0
+  br i1 %.not.i.not.i.i, label %._crit_edge.i.i, label %.lr.ph.i.i
+
+bb.r:                                             ; preds = %._crit_edge.i.i
+  %i.br = add i64 %.sroa.011.0.i.i.i, 16          ; 2 uses
+  %i.bs = add i64 %.sroa.01.0.i.i.i, %i.br
+  br label %bb.p
+
+.invoke333:                                       ; preds = %bb.m, %bb.b
+  %i.bt = phi ptr [ @34, %bb.b ], [ @41, %bb.m ]
+  invoke void @_RNvNtCslwFuT2d6ECx_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.bt) #30
+          to label %.cont334 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+.cont334:                                         ; preds = %.invoke333
+  unreachable
+
+_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjjE9get_innerjECsbNMRYq9Xj9a_14rustworkx_core.exit: ; preds = %.lr.ph.i.i
+  %i.bu = getelementptr inbounds nuw [16 x i8], ptr %10, i64 %i.v ; 2 uses
+  %i.bv = load i64, ptr %i.bu, align 8, !range !13, !noundef !5
+  %i.bw = trunc nuw i64 %i.bv to i1
+  br i1 %i.bw, label %bb.s, label %.invoke331, !prof !9
+
+select.unfold:                                    ; preds = %._crit_edge.i.i, %bb.n
+  %i.bx = getelementptr inbounds nuw [16 x i8], ptr %10, i64 %i.v
+  %i.by = load i64, ptr %i.bx, align 8, !range !13, !noundef !5
+  %i.bz = trunc nuw i64 %i.by to i1
+  br i1 %i.bz, label %.invoke331, label %bb.ab, !prof !6
+
+bb.s:                                             ; preds = %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjjE9get_innerjECsbNMRYq9Xj9a_14rustworkx_core.exit
+  %i.ca = getelementptr inbounds nuw i8, ptr %i.bu, i64 8
+  %i.cb = getelementptr inbounds i8, ptr %i.bj, i64 -8
+  %i.cc = load i64, ptr %i.cb, align 8, !noundef !5
+  %i.cd = load i64, ptr %i.ca, align 8, !noundef !5
+  %i.ce = icmp eq i64 %i.cd, %i.cc
+  br i1 %i.ce, label %.thread, label %.invoke331, !prof !9
+
+.thread:                                          ; preds = %bb.s
+  %i.cf = getelementptr inbounds nuw [16 x i8], ptr %10, i64 %i.v
+  %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 8
+  %i.ch = load i64, ptr %i.cg, align 8            ; 3 uses
+  %i.ci = icmp ult i64 %i.ch, %7
+  br i1 %i.ci, label %bb.t, label %.invoke
+
+bb.t:                                             ; preds = %.thread
+  %i.cj = getelementptr inbounds nuw [8 x i8], ptr %6, i64 %i.ch
+  %i.ck = load i64, ptr %i.cj, align 8, !noundef !5 ; 3 uses
+  %i.cl = icmp ult i64 %i.ck, %3
+  br i1 %i.cl, label %bb.u, label %.invoke
+
+bb.u:                                             ; preds = %bb.t
+  %i.cm = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.ck
+  %i.cn = load i64, ptr %i.cm, align 8, !noundef !5 ; 6 uses
+  %i.co = icmp ult i64 %i.cn, %9
+  br i1 %i.co, label %bb.v, label %.invoke
+
+bb.v:                                             ; preds = %bb.u
+  %i.cp = getelementptr inbounds nuw [16 x i8], ptr %8, i64 %i.cn ; 2 uses
+  %i.cq = load i64, ptr %i.cp, align 8, !range !13, !noundef !5
+  %i.cr = trunc nuw i64 %i.cq to i1
+  br i1 %i.cr, label %bb.w, label %.invoke331, !prof !9
+
+bb.w:                                             ; preds = %bb.v
+  %i.cs = getelementptr inbounds nuw i8, ptr %i.cp, i64 8
+  %i.ct = load i64, ptr %i.cs, align 8, !noundef !5
+  %i.cu = icmp eq i64 %i.ct, 2
+  br i1 %i.cu, label %bb.x, label %.invoke331, !prof !9
+
+bb.x:                                             ; preds = %bb.w
+  %i.cv = icmp ult i64 %i.cn, %11
+  br i1 %i.cv, label %bb.y, label %.invoke
+
+bb.y:                                             ; preds = %bb.x
+  %i.cw = getelementptr inbounds nuw [16 x i8], ptr %10, i64 %i.cn ; 2 uses
+  %i.cx = load i64, ptr %i.cw, align 8, !range !13, !noundef !5
+  %.not82 = icmp eq i64 %i.cx, 0
+  br i1 %.not82, label %.invoke331, label %bb.z, !prof !6
+
+.invoke331:                                       ; preds = %bb.y, %bb.w, %bb.v, %bb.s, %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjjE9get_innerjECsbNMRYq9Xj9a_14rustworkx_core.exit, %select.unfold, %bb.h
+  %i.cy = phi ptr [ @47, %bb.w ], [ @42, %bb.s ], [ @37, %bb.h ], [ @42, %select.unfold ], [ @42, %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjjE9get_innerjECsbNMRYq9Xj9a_14rustworkx_core.exit ], [ @47, %bb.v ], [ @50, %bb.y ]
+  %i.cz = phi i64 [ 44, %bb.w ], [ 91, %bb.s ], [ 44, %bb.h ], [ 91, %select.unfold ], [ 91, %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjjE9get_innerjECsbNMRYq9Xj9a_14rustworkx_core.exit ], [ 44, %bb.v ], [ 47, %bb.y ]
+  %i.da = phi ptr [ @48, %bb.w ], [ @43, %bb.s ], [ @38, %bb.h ], [ @43, %select.unfold ], [ @43, %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjjE9get_innerjECsbNMRYq9Xj9a_14rustworkx_core.exit ], [ @48, %bb.v ], [ @51, %bb.y ]
+  invoke void @_RNvNtCslwFuT2d6ECx_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.cy, i64 noundef %i.cz, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.da) #30
+          to label %.cont332 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+.cont332:                                         ; preds = %.invoke331
+  unreachable
+
+bb.z:                                             ; preds = %bb.y
+  %i.db = getelementptr inbounds nuw i8, ptr %i.cw, i64 8
+  %i.dc = load i64, ptr %i.db, align 8            ; 3 uses
+  %i.dd = icmp ult i64 %i.dc, %7
+  br i1 %i.dd, label %bb.aa, label %.invoke
+
+bb.aa:                                            ; preds = %bb.z
+  %i.de = getelementptr inbounds nuw [8 x i8], ptr %6, i64 %i.dc
+  %i.df = load i64, ptr %i.de, align 8, !noundef !5
+  br label %bb.ab
+
+bb.ab:                                            ; preds = %select.unfold, %bb.aa
+  %.not81244 = phi i1 [ true, %bb.aa ], [ false, %select.unfold ]
+  %.sroa.9.1 = phi i64 [ %i.df, %bb.aa ], [ undef, %select.unfold ] ; 2 uses
+  %.sroa.01.1 = phi i64 [ 1, %bb.aa ], [ 0, %select.unfold ]
+  br i1 %i.l, label %bb.ad, label %bb.ac
+
+bb.ac:                                            ; preds = %bb.ad, %bb.ab
+  %.sroa.7.1 = phi i64 [ %.sroa.9.1, %bb.ad ], [ %.sroa.7.0161, %bb.ab ]
+  %.sroa.06.1 = phi i1 [ %.not81244, %bb.ad ], [ false, %bb.ab ] ; 2 uses
+  %.sroa.9.2 = phi i64 [ %.sroa.7.0161, %bb.ad ], [ %.sroa.9.1, %bb.ab ]
+  %.sroa.01.2 = phi i64 [ 1, %bb.ad ], [ %.sroa.01.1, %bb.ab ] ; 2 uses
+  %i.dg = icmp eq i64 %.sroa.01.2, 1
+  %or.cond = or i1 %.sroa.06.1, %i.dg
+  br i1 %or.cond, label %bb.b, label %.loopexit
+
+bb.ad:                                            ; preds = %bb.ab
+  br label %bb.ac
+
+bb.ae:                                            ; preds = %bb.g, %bb.f
+  %i.dh = icmp ult i64 %i.v, %5
+  br i1 %i.dh, label %bb.af, label %.invoke
+
+bb.af:                                            ; preds = %bb.ae
+  %i.di = getelementptr inbounds nuw [16 x i8], ptr %4, i64 %i.v ; 2 uses
+  %i.dj = load i64, ptr %i.di, align 8, !range !13, !noundef !5
+  %i.dk = getelementptr inbounds nuw i8, ptr %i.di, i64 8
+  %i.dl = load i64, ptr %i.dk, align 8
+  br label %.loopexit
+
+.invoke:                                          ; preds = %bb.z, %bb.x, %bb.u, %bb.t, %.thread, %bb.l, %bb.k, %bb.e, %bb.c, %bb.ae
+  %i.dm = phi i64 [ %i.v, %bb.ae ], [ %i.dc, %bb.z ], [ %i.cn, %bb.x ], [ %i.cn, %bb.u ], [ %i.ck, %bb.t ], [ %i.ch, %.thread ], [ %i.v, %bb.l ], [ %i.v, %bb.k ], [ %i.v, %bb.e ], [ %.sroa.9.0162, %bb.c ]
+  %i.dn = phi i64 [ %5, %bb.ae ], [ %7, %bb.z ], [ %11, %bb.x ], [ %9, %bb.u ], [ %3, %bb.t ], [ %7, %.thread ], [ %5, %bb.l ], [ %11, %bb.k ], [ %9, %bb.e ], [ %3, %bb.c ]
+  %i.do = phi ptr [ @53, %bb.ae ], [ @52, %bb.z ], [ @49, %bb.x ], [ @46, %bb.u ], [ @45, %bb.t ], [ @44, %.thread ], [ @40, %bb.l ], [ @39, %bb.k ], [ @36, %bb.e ], [ @35, %bb.c ]
+  invoke void @_RNvNtCslwFuT2d6ECx_4core9panicking18panic_bounds_check(i64 noundef %i.dm, i64 noundef %i.dn, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.do) #30
+          to label %.cont unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+.cont:                                            ; preds = %.invoke
+  unreachable
+
+bb.ag:                                            ; preds = %bb.aj
+  %i.dp = landingpad { ptr, i32 }
+          cleanup                                 ; 2 uses
+  %i.dq = icmp eq i64 %i.p, 0
+  br i1 %i.dq, label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecjEECsbNMRYq9Xj9a_14rustworkx_core.exit, label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecjEECsbNMRYq9Xj9a_14rustworkx_core.exit.sink.split
+
+.lr.ph:                                           ; preds = %.loopexit, %bb.ai
+  %.sroa.5.0164 = phi ptr [ %i.dx, %bb.ai ], [ %i.o, %.loopexit ] ; 2 uses
+  %i.dr = load i64, ptr %.sroa.5.0164, align 8, !noalias !1203, !noundef !5 ; 3 uses
+  %i.ds = icmp ult i64 %i.dr, %9
+  br i1 %i.ds, label %bb.ai, label %bb.aj
+
+._crit_edge:                                      ; preds = %bb.ai, %.loopexit
+  %i.dt = icmp eq i64 %i.p, 0
+  br i1 %i.dt, label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtNtCs87CvPiUlf0m_5alloc3vec9into_iter8IntoIterjEECsbNMRYq9Xj9a_14rustworkx_core.exit91, label %bb.ah
+
+bb.ah:                                            ; preds = %._crit_edge
+  %i.du = shl nuw i64 %i.p, 3
+  call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %i.o, i64 noundef range(i64 1, 0) %i.du, i64 noundef range(i64 1, 9) 8) #26, !noalias !1204
+  br label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtNtCs87CvPiUlf0m_5alloc3vec9into_iter8IntoIterjEECsbNMRYq9Xj9a_14rustworkx_core.exit91
+
+_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtNtCs87CvPiUlf0m_5alloc3vec9into_iter8IntoIterjEECsbNMRYq9Xj9a_14rustworkx_core.exit91: ; preds = %bb.ah, %._crit_edge
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
+  %i.dv = insertvalue { i64, i64 } poison, i64 %.sroa.0.0, 0
+  %i.dw = insertvalue { i64, i64 } %i.dv, i64 %.sroa.3.0, 1
+  ret { i64, i64 } %i.dw
+
+bb.ai:                                            ; preds = %.lr.ph
+  %i.dx = getelementptr inbounds nuw i8, ptr %.sroa.5.0164, i64 8 ; 2 uses
+  %i.dy = getelementptr inbounds nuw [16 x i8], ptr %8, i64 %i.dr ; 2 uses
+  store i64 1, ptr %i.dy, align 8
+  %13 = getelementptr inbounds nuw i8, ptr %i.dy, i64 8
+  store i64 1, ptr %13, align 8
+  %i.dz = icmp eq ptr %i.dx, %i.r
+  br i1 %i.dz, label %._crit_edge, label %.lr.ph
+
+bb.aj:                                            ; preds = %.lr.ph
+  invoke void @_RNvNtCslwFuT2d6ECx_4core9panicking18panic_bounds_check(i64 noundef %i.dr, i64 noundef %9, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @54) #30
+          to label %bb.d unwind label %bb.ag
+
+_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecjEECsbNMRYq9Xj9a_14rustworkx_core.exit.sink.split: ; preds = %bb.ag, %bb.ak
+  %.val88.sink = phi i64 [ %.val88, %bb.ak ], [ %i.p, %bb.ag ]
+  %.val89.sink = phi ptr [ %.val89, %bb.ak ], [ %i.o, %bb.ag ]
+  %.pn96.ph = phi { ptr, i32 } [ %lpad.loopexit.split-lp354, %bb.ak ], [ %i.dp, %bb.ag ]
+  %i.ea = shl nuw i64 %.val88.sink, 3
+  call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.val89.sink, i64 noundef range(i64 1, 0) %i.ea, i64 noundef range(i64 1, 9) 8) #26
+  br label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecjEECsbNMRYq9Xj9a_14rustworkx_core.exit
+
+_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecjEECsbNMRYq9Xj9a_14rustworkx_core.exit: ; preds = %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecjEECsbNMRYq9Xj9a_14rustworkx_core.exit.sink.split, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.ag
+  %.pn96 = phi { ptr, i32 } [ %i.dp, %bb.ag ], [ %lpad.loopexit.split-lp354, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %.pn96.ph, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecjEECsbNMRYq9Xj9a_14rustworkx_core.exit.sink.split ]
+  resume { ptr, i32 } %.pn96
+
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.j, %.invoke333, %.invoke331, %.invoke
+  %lpad.loopexit.split-lp354 = landingpad { ptr, i32 }
+          cleanup                                 ; 2 uses
+  %.val88 = load i64, ptr %i.a, align 8           ; 2 uses
+  %i.eb = icmp eq i64 %.val88, 0
+  br i1 %i.eb, label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecjEECsbNMRYq9Xj9a_14rustworkx_core.exit, label %bb.ak
+
+bb.ak:                                            ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+  %.val89 = load ptr, ptr %i.b, align 8, !nonnull !5, !noundef !5
+  br label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCs87CvPiUlf0m_5alloc3vec3VecjEECsbNMRYq9Xj9a_14rustworkx_core.exit.sink.split
+}
+
+; Function Attrs: nonlazybind uwtable
+define void @_RNvNtCsbNMRYq9Xj9a_14rustworkx_core19max_weight_matching14verify_optimum(i1 noundef zeroext %0, i64 noundef %1, i64 noundef %2, ptr noalias nofree noundef nonnull readonly align 16 captures(address) %3, i64 noundef range(i64 0, 288230376151711744) %4, ptr noalias nofree noundef nonnull readonly align 8 captures(none) %5, i64 noundef range(i64 0, 1152921504606846976) %6, ptr noalias nofree noundef nonnull readonly align 16 captures(address) %7, i64 noundef range(i64 0, 576460752303423488) %8, ptr noalias nofree noundef nonnull readonly align 8 captures(none) %9, i64 noundef range(i64 0, 576460752303423488) %10, ptr noalias nofree noundef nonnull readonly align 8 captures(none) %11, i64 noundef range(i64 0, 384307168202282326) %12, ptr noalias nofree noundef nonnull readonly align 8 captures(none) %13, i64 noundef range(i64 0, 576460752303423488) %14, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(40) %15) unnamed_addr #3 personality ptr @rust_eh_personality {
+bb.a:
+  %i.a = alloca [24 x i8], align 8                ; 9 uses
+  %i.b = alloca [24 x i8], align 8                ; 9 uses
+  %.not = icmp ugt i64 %1, %8
+  br i1 %.not, label %bb.b, label %bb.c, !prof !20
+
+bb.b:                                             ; preds = %bb.a
+  tail call void @_RNvNtNtCslwFuT2d6ECx_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %1, i64 noundef %8, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @92) #27
+  unreachable
+
+bb.c:                                             ; preds = %bb.a
+  %.idx = shl nuw nsw i64 %1, 4                   ; 4 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %7, i64 %.idx ; 5 uses
+  %i.d = icmp eq i64 %1, 0
+  br i1 %i.d, label %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread, label %bb.d
+
+bb.d:                                             ; preds = %bb.c
+  %i.e = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 3 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1355)
+  %i.f = icmp eq i64 %1, 1
+  br i1 %i.f, label %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326, label %bb.e
+
+bb.e:                                             ; preds = %bb.d
+  %gepdiff = add nsw i64 %.idx, -16               ; 3 uses
+  %i.g = lshr exact i64 %gepdiff, 4               ; 2 uses
+  %.pre.i.i = load i128, ptr %7, align 16, !alias.scope !1356 ; 2 uses
+  %i.h = icmp eq i64 %gepdiff, 16
+  br i1 %i.h, label %.epil.preheader, label %.new
+
+.new:                                             ; preds = %bb.e
+  %unroll_iter = and i64 %i.g, 1152921504606846974
+  br label %bb.f
+
+bb.f:                                             ; preds = %bb.f, %.new
+  %i.i = phi i128 [ %.pre.i.i, %.new ], [ %i.s, %bb.f ] ; 2 uses
+  %.sroa.04.0.i.i = phi i64 [ 0, %.new ], [ %i.r, %bb.f ] ; 3 uses
+  %.sroa.02.0.i.i = phi ptr [ %7, %.new ], [ %..i.i.i.i.1, %bb.f ]
+  %niter = phi i64 [ 0, %.new ], [ %niter.next.1, %bb.f ]
+  %i.j = getelementptr inbounds nuw [16 x i8], ptr %i.e, i64 %.sroa.04.0.i.i ; 2 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1357)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1358)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1359)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1360)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1361)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1362)
+  %i.k = load i128, ptr %i.j, align 16, !alias.scope !1363, !noalias !1355, !noundef !5 ; 2 uses
+  %i.l = icmp slt i128 %i.k, %i.i
+  %..i.i.i.i = select i1 %i.l, ptr %i.j, ptr %.sroa.02.0.i.i
+  %i.m = tail call i128 @llvm.smin.i128(i128 %i.k, i128 %i.i) ; 2 uses
+  %i.n = getelementptr inbounds nuw [16 x i8], ptr %i.e, i64 %.sroa.04.0.i.i
+  %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 16 ; 2 uses
+  %i.p = load i128, ptr %i.o, align 16, !alias.scope !1364, !noalias !1355, !noundef !5 ; 2 uses
+  %i.q = icmp slt i128 %i.p, %i.m
+  %..i.i.i.i.1 = select i1 %i.q, ptr %i.o, ptr %..i.i.i.i ; 3 uses
+  %i.r = add nuw nsw i64 %.sroa.04.0.i.i, 2       ; 2 uses
+  %i.s = tail call i128 @llvm.smin.i128(i128 %i.p, i128 %i.m) ; 2 uses
+  %niter.next.1 = add i64 %niter, 2               ; 2 uses
+  %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
+  br i1 %niter.ncmp.1, label %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326.loopexit.unr-lcssa, label %bb.f
+
+_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326.loopexit.unr-lcssa: ; preds = %bb.f
+  %i.t = and i64 %gepdiff, 16
+  %lcmp.mod.not = icmp eq i64 %i.t, 0
+  br i1 %lcmp.mod.not, label %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326, label %.epil.preheader
+
+.epil.preheader:                                  ; preds = %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326.loopexit.unr-lcssa, %bb.e
+  %.epil.init = phi i128 [ %.pre.i.i, %bb.e ], [ %i.s, %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326.loopexit.unr-lcssa ]
+  %.sroa.04.0.i.i.epil.init = phi i64 [ 0, %bb.e ], [ %i.r, %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326.loopexit.unr-lcssa ]
+  %.sroa.02.0.i.i.epil.init = phi ptr [ %7, %bb.e ], [ %..i.i.i.i.1, %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326.loopexit.unr-lcssa ]
+  %lcmp.mod1036 = trunc i64 %i.g to i1
+  tail call void @llvm.assume(i1 %lcmp.mod1036)
+  %i.u = getelementptr inbounds nuw [16 x i8], ptr %i.e, i64 %.sroa.04.0.i.i.epil.init ; 2 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1357)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1358)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1359)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1360)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1361)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1362)
+  %i.v = load i128, ptr %i.u, align 16, !alias.scope !1363, !noalias !1355, !noundef !5
+  %i.w = icmp slt i128 %i.v, %.epil.init
+  %..i.i.i.i.epil = select i1 %i.w, ptr %i.u, ptr %.sroa.02.0.i.i.epil.init
+  br label %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326
+
+_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326: ; preds = %.epil.preheader, %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326.loopexit.unr-lcssa, %bb.d
+  %.sroa.0.0.i329 = phi ptr [ %7, %bb.d ], [ %..i.i.i.i.1, %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326.loopexit.unr-lcssa ], [ %..i.i.i.i.epil, %.epil.preheader ]
+  %i.x = load i128, ptr %.sroa.0.0.i329, align 16, !noundef !5 ; 2 uses
+  br i1 %0, label %bb.g, label %bb.h
+
+_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread: ; preds = %bb.c
+  tail call void @_RNvNtCslwFuT2d6ECx_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @55) #27
+  unreachable
+
+bb.g:                                             ; preds = %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326
+  %i.y = sub i128 0, %i.x
+  %i.z = tail call i128 @llvm.smax.i128(i128 %i.y, i128 0)
+  br label %bb.h
+
+bb.h:                                             ; preds = %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326, %bb.g
+  %.sroa.016.0 = phi i128 [ %i.z, %bb.g ], [ 0, %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit.thread326 ] ; 2 uses
+  %i.aa = add i128 %.sroa.016.0, %i.x
+  %i.ab = icmp sgt i128 %i.aa, -1
+  br i1 %i.ab, label %bb.j, label %bb.i, !prof !9
+
+bb.i:                                             ; preds = %bb.h
+  tail call void @_RNvNtCslwFuT2d6ECx_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @56, i64 noundef 59, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @57) #27
+  unreachable
+
+bb.j:                                             ; preds = %bb.h
+  %.idx393 = shl nuw nsw i64 %8, 4                ; 3 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %7, i64 %.idx393 ; 2 uses
+  %i.ad = icmp samesign eq i64 %.idx, %.idx393
+  br i1 %i.ad, label %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit148.thread, label %bb.k
+
+bb.k:                                             ; preds = %bb.j
+  %i.ae = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 3 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1365)
+  %i.af = add nuw nsw i64 %.idx, 16
+  %i.ag = icmp samesign eq i64 %i.af, %.idx393
+  br i1 %i.ag, label %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit148.thread332, label %bb.l
+
+bb.l:                                             ; preds = %bb.k
+  %.neg = xor i64 %1, -1
+  %i.ah = add nsw i64 %8, %.neg                   ; 3 uses
+  %.pre.i.i143 = load i128, ptr %i.c, align 16, !alias.scope !1366 ; 2 uses
+  %i.ai = add nsw i64 %8, -2
+  %xtraiter1039 = and i64 %i.ah, 1
+  %i.aj = icmp eq i64 %i.ai, %1
+  br i1 %i.aj, label %.epil.preheader1038, label %.new1037
+
+.new1037:                                         ; preds = %bb.l
+  %unroll_iter1045 = and i64 %i.ah, -2
+  br label %bb.m
+
+bb.m:                                             ; preds = %bb.m, %.new1037
+  %i.ak = phi i128 [ %.pre.i.i143, %.new1037 ], [ %i.au, %bb.m ] ; 2 uses
+  %.sroa.04.0.i.i144 = phi i64 [ 0, %.new1037 ], [ %i.at, %bb.m ] ; 3 uses
+  %.sroa.02.0.i.i145 = phi ptr [ %i.c, %.new1037 ], [ %..i.i.i.i146.1, %bb.m ]
+  %niter1046 = phi i64 [ 0, %.new1037 ], [ %niter1046.next.1, %bb.m ]
+  %i.al = getelementptr inbounds nuw [16 x i8], ptr %i.ae, i64 %.sroa.04.0.i.i144 ; 2 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1367)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1368)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1369)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1370)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1371)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !1372)
+  %i.am = load i128, ptr %i.al, align 16, !alias.scope !1373, !noalias !1365, !noundef !5 ; 2 uses
+  %i.an = icmp slt i128 %i.am, %i.ak
+  %..i.i.i.i146 = select i1 %i.an, ptr %i.al, ptr %.sroa.02.0.i.i145
+  %i.ao = tail call i128 @llvm.smin.i128(i128 %i.am, i128 %i.ak) ; 2 uses
+  %i.ap = getelementptr inbounds nuw [16 x i8], ptr %i.ae, i64 %.sroa.04.0.i.i144
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 16 ; 2 uses
+  %i.ar = load i128, ptr %i.aq, align 16, !alias.scope !1374, !noalias !1365, !noundef !5 ; 2 uses
+  %i.as = icmp slt i128 %i.ar, %i.ao
+  %..i.i.i.i146.1 = select i1 %i.as, ptr %i.aq, ptr %..i.i.i.i146 ; 3 uses
+  %i.at = add nuw i64 %.sroa.04.0.i.i144, 2       ; 2 uses
+  %i.au = tail call i128 @llvm.smin.i128(i128 %i.ar, i128 %i.ao) ; 2 uses
+  %niter1046.next.1 = add i64 %niter1046, 2       ; 2 uses
+  %niter1046.ncmp.1 = icmp eq i64 %niter1046.next.1, %unroll_iter1045
+  br i1 %niter1046.ncmp.1, label %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit148.thread332.loopexit.unr-lcssa, label %bb.m
+
+_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit148.thread332.loopexit.unr-lcssa: ; preds = %bb.m
+  %lcmp.mod1042.not = icmp eq i64 %xtraiter1039, 0
+  br i1 %lcmp.mod1042.not, label %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit148.thread332, label %.epil.preheader1038
+
+.epil.preheader1038:                              ; preds = %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit148.thread332.loopexit.unr-lcssa, %bb.l
+  %.epil.init1041 = phi i128 [ %.pre.i.i143, %bb.l ], [ %i.au, %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit148.thread332.loopexit.unr-lcssa ]
+  %.sroa.04.0.i.i144.epil.init = phi i64 [ 0, %bb.l ], [ %i.at, %_RINvYINtNtNtCslwFuT2d6ECx_4core5slice4iter4IternENtNtNtNtBa_4iter6traits8iterator8Iterator6reduceNvYRnNtNtBa_3cmp3Ord3minECsbNMRYq9Xj9a_14rustworkx_core.exit148.thread332.loopexit.unr-lcssa ]
+end_hunk_1
