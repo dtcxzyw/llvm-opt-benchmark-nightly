@@ -125,6 +125,9 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 7 uses
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %5 = freeze i32 %i.e
+  %6 = zext i32 %5 to i64
+  %7 = shl nuw i64 %6, 32
   %i.m = sext i32 %i.d to i64
   br label %bb.b
 
@@ -209,7 +212,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g, %._cri
   %i.ab = load i32, ptr %i.p, align 8, !tbaa !53
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   %i.ac = invoke noalias noundef nonnull dereferenceable(328) ptr @_Znwm(i64 noundef 328) #20
-          to label %.noexc16 unwind label %bb.o, !noalias !54 ; 8 uses
+          to label %.noexc16 unwind label %bb.o, !noalias !54 ; 7 uses
 
 .noexc16:                                         ; preds = %bb.i
   invoke void @_ZN9benchmark9BenchmarkC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(328) %i.ac, ptr noundef nonnull align 8 dereferenceable(32) %4)
@@ -226,9 +229,10 @@ _ZSt11make_uniqueIN9benchmark8internal15LambdaBenchmarkIZNS0_17RegisterBenchmark
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ac, i64 304
   store ptr @_ZL12bench_decodeRN9benchmark5StateEN5faiss15ScalarQuantizer13QuantizerTypeEii, ptr %i.ae, align 8, !tbaa !55, !noalias !54
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 312
-  store i32 %i.ab, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !53, !noalias !54
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 316
-  store i32 %i.e, ptr %.sroa.5.0..sroa_idx.i, align 4, !tbaa !48, !noalias !54
+  %8 = freeze i32 %i.ab
+  %9 = zext i32 %8 to i64
+  %10 = or disjoint i64 %7, %9
+  store i64 %10, ptr %.sroa.4.0..sroa_idx.i, align 8, !noalias !54
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 320
   store i32 %i.f, ptr %.sroa.6.0..sroa_idx.i, align 8, !tbaa !48, !noalias !54
   store ptr %i.ac, ptr %2, align 8, !tbaa !58

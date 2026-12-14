@@ -202,11 +202,15 @@ _RNvXsd_NtCs4wP2HXfJTCR_5alloc5boxedINtB5_3BoxNtNtCsgbWeKYPjk8w_3syn2ty4TypeENtN
   store ptr %i.c, ptr %i.l, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.g, ptr %i.m, align 8
-  store i32 %i.h, ptr %0, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %.sroa.5.0, ptr %2, align 4
+  %2 = zext nneg i32 %i.h to i64
+  %3 = freeze i32 %.sroa.5.0
+  %4 = zext i32 %3 to i64
+  %5 = shl nuw i64 %4, 32
+  %6 = or disjoint i64 %5, %2
+  store i64 %6, ptr %0, align 8
   %i.n = load <2 x i32>, ptr %i.e, align 8
-  store <2 x i32> %i.n, ptr %i.k, align 8
+  %7 = freeze <2 x i32> %i.n
+  store <2 x i32> %7, ptr %i.k, align 8
   ret void
 }
 

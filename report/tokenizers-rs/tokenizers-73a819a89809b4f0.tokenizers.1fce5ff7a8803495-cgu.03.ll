@@ -205,15 +205,14 @@ bb.c:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailTmcENCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyINtNtBa_3cmp7ReverseB18_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB2x_14UnigramTrainer25make_seed_sentence_piecess0_0E0EB2D_.exit
   %.sroa.0.05 = phi ptr [ %i.r, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailTmcENCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyINtNtBa_3cmp7ReverseB18_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB2x_14UnigramTrainer25make_seed_sentence_piecess0_0E0EB2D_.exit ], [ %i.c, %.lr.ph.preheader ] ; 5 uses
   %i.d = getelementptr inbounds i8, ptr %.sroa.0.05, i64 -8 ; 4 uses
-  %.val11.i = load i64, ptr %.sroa.0.05, align 4  ; 3 uses
-  %4 = trunc i64 %.val11.i to i32                 ; 4 uses
-  %5 = lshr i64 %.val11.i, 32
-  %6 = trunc nuw i64 %5 to i32                    ; 2 uses
+  %4 = load <2 x i32>, ptr %.sroa.0.05, align 4   ; 3 uses
+  %5 = extractelement <2 x i32> %4, i64 0         ; 4 uses
   %.val13.i = load i32, ptr %i.d, align 4, !noundef !4 ; 2 uses
   %i.e = getelementptr i8, ptr %.sroa.0.05, i64 -4
   %.val14.i = load i32, ptr %i.e, align 4, !range !7, !noundef !4
-  %i.f = icmp eq i32 %.val13.i, %4
-  %i.g = icmp ult i32 %.val13.i, %4
+  %i.f = icmp eq i32 %.val13.i, %5
+  %i.g = icmp ult i32 %.val13.i, %5
+  %6 = extractelement <2 x i32> %4, i64 1         ; 2 uses
   %i.h = icmp samesign ult i32 %.val14.i, %6
   %.sroa.0.0.i.i.i.i = select i1 %i.f, i1 %i.h, i1 %i.g
   br i1 %.sroa.0.0.i.i.i.i, label %.preheader.preheader, label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailTmcENCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyINtNtBa_3cmp7ReverseB18_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB2x_14UnigramTrainer25make_seed_sentence_piecess0_0E0EB2D_.exit
@@ -236,15 +235,15 @@ bb.c:                                             ; preds = %bb.a
   %.val9.i = load i32, ptr %i.m, align 4, !noundef !4 ; 2 uses
   %i.n = getelementptr i8, ptr %.sroa.0.0.i8, i64 -4
   %.val10.i = load i32, ptr %i.n, align 4, !range !7, !noundef !4
-  %i.o = icmp eq i32 %.val9.i, %4
-  %i.p = icmp ult i32 %.val9.i, %4
+  %i.o = icmp eq i32 %.val9.i, %5
+  %i.p = icmp ult i32 %.val9.i, %5
   %i.q = icmp samesign ult i32 %.val10.i, %6
   %.sroa.0.0.i.i.i15.i = select i1 %i.o, i1 %i.q, i1 %i.p
   br i1 %.sroa.0.0.i.i.i15.i, label %.preheader, label %._crit_edge10
 
 ._crit_edge10:                                    ; preds = %.preheader, %.lr.ph9, %.preheader.preheader
   %.sroa.0.0.i.lcssa = phi ptr [ %0, %.preheader.preheader ], [ %0, %.preheader ], [ %.sroa.0.0.i8, %.lr.ph9 ]
-  store i64 %.val11.i, ptr %.sroa.0.0.i.lcssa, align 4, !noalias !447
+  store <2 x i32> %4, ptr %.sroa.0.0.i.lcssa, align 4, !noalias !447
   br label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailTmcENCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyINtNtBa_3cmp7ReverseB18_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB2x_14UnigramTrainer25make_seed_sentence_piecess0_0E0EB2D_.exit
 
 _RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailTmcENCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyINtNtBa_3cmp7ReverseB18_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB2x_14UnigramTrainer25make_seed_sentence_piecess0_0E0EB2D_.exit: ; preds = %.lr.ph, %._crit_edge10
@@ -647,13 +646,14 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.r = getelementptr inbounds i8, ptr %i.q, i64 -24 ; 4 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !1272)
   call void @llvm.experimental.noalias.scope.decl(metadata !1273)
-  %.sroa.0.0.copyload.i.i32.1.i = load i32, ptr %i.q, align 8, !alias.scope !1274 ; 6 uses
+  %.sroa.0.0.copyload.i.i32.1.i = load i32, ptr %i.q, align 8, !alias.scope !1274
+  %7 = freeze i32 %.sroa.0.0.copyload.i.i32.1.i   ; 6 uses
   %.sroa.02.0.copyload.i.i33.1.i = load i32, ptr %i.r, align 8, !alias.scope !1275 ; 2 uses
-  %i.s = icmp eq i32 %.sroa.02.0.copyload.i.i33.1.i, %.sroa.0.0.copyload.i.i32.1.i
+  %i.s = icmp eq i32 %.sroa.02.0.copyload.i.i33.1.i, %7
   br i1 %i.s, label %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit.i35.1.i, label %.split.i.1.i
 
 .split.i.1.i:                                     ; preds = %.lr.ph.1.i
-  %i.t = icmp ult i32 %.sroa.02.0.copyload.i.i33.1.i, %.sroa.0.0.copyload.i.i32.1.i
+  %i.t = icmp ult i32 %.sroa.02.0.copyload.i.i33.1.i, %7
   br i1 %i.t, label %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit._crit_edge.i.1.i, label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailTmRScENCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyINtNtBa_3cmp7ReverseB18_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB2z_14UnigramTrainer25make_seed_sentence_piecess2_0E0EB2F_.exit.1.i
 
 _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit.i35.1.i: ; preds = %.lr.ph.1.i
@@ -671,7 +671,8 @@ _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3
 
 _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit._crit_edge.i.1.i: ; preds = %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit.i35.1.i, %.split.i.1.i
   %.sroa.423.0..sroa_idx.i.1.i = getelementptr inbounds nuw i8, ptr %i.q, i64 4
-  %.sroa.423.0.copyload.i.1.i = load i32, ptr %.sroa.423.0..sroa_idx.i.1.i, align 4, !alias.scope !1277 ; 2 uses
+  %.sroa.423.0.copyload.i.1.i = load i32, ptr %.sroa.423.0..sroa_idx.i.1.i, align 4, !alias.scope !1277
+  %8 = freeze i32 %.sroa.423.0.copyload.i.1.i     ; 2 uses
   %.sroa.524.0..sroa_idx.i.1.i = getelementptr inbounds nuw i8, ptr %i.q, i64 8
   %.sroa.524.0.copyload.i.1.i = load ptr, ptr %.sroa.524.0..sroa_idx.i.1.i, align 8, !alias.scope !1277 ; 3 uses
   %.sroa.625.0..sroa_idx.i.1.i = getelementptr inbounds nuw i8, ptr %i.q, i64 16
@@ -685,11 +686,11 @@ _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3
   %i.x = getelementptr inbounds i8, ptr %.sroa.0.07.i.1.i, i64 -24 ; 4 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !1278)
   %.sroa.02.0.copyload.i9.i.1.i = load i32, ptr %i.x, align 8, !alias.scope !1279 ; 2 uses
-  %i.y = icmp eq i32 %.sroa.02.0.copyload.i9.i.1.i, %.sroa.0.0.copyload.i.i32.1.i
+  %i.y = icmp eq i32 %.sroa.02.0.copyload.i9.i.1.i, %7
   br i1 %i.y, label %bb.i, label %.split5.i.1.i
 
 .split5.i.1.i:                                    ; preds = %.lr.ph.i34.1.i
-  %i.z = icmp ult i32 %.sroa.02.0.copyload.i9.i.1.i, %.sroa.0.0.copyload.i.i32.1.i
+  %i.z = icmp ult i32 %.sroa.02.0.copyload.i9.i.1.i, %7
   br i1 %i.z, label %.backedge.i.1.i, label %.split5._crit_edge.i.1.i
 
 bb.i:                                             ; preds = %.lr.ph.i34.1.i
@@ -710,10 +711,10 @@ _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3
   br i1 %i.ac, label %.split5._crit_edge.i.1.i, label %.lr.ph.i34.1.i
 
 .split5._crit_edge.i.1.i:                         ; preds = %.backedge.i.1.i, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit19.i.1.i, %.split5.i.1.i, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit._crit_edge.i.1.i
-  %.sroa.0.0.lcssa.i.1.i = phi ptr [ %i.r, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit._crit_edge.i.1.i ], [ %.sroa.0.07.i.1.i, %.split5.i.1.i ], [ %.sroa.0.07.i.1.i, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit19.i.1.i ], [ %i.l, %.backedge.i.1.i ] ; 4 uses
-  store i32 %.sroa.0.0.copyload.i.i32.1.i, ptr %.sroa.0.0.lcssa.i.1.i, align 8, !alias.scope !1277, !noalias !1281
-  %.sroa.6.0..sroa.0.0.lcssa.sroa_idx.i.1.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.1.i, i64 4
-  store i32 %.sroa.423.0.copyload.i.1.i, ptr %.sroa.6.0..sroa.0.0.lcssa.sroa_idx.i.1.i, align 4, !alias.scope !1277, !noalias !1281
+  %.sroa.0.0.lcssa.i.1.i = phi ptr [ %i.r, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit._crit_edge.i.1.i ], [ %.sroa.0.07.i.1.i, %.split5.i.1.i ], [ %.sroa.0.07.i.1.i, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit19.i.1.i ], [ %i.l, %.backedge.i.1.i ] ; 3 uses
+  %9 = insertelement <2 x i32> poison, i32 %7, i64 0
+  %10 = insertelement <2 x i32> %9, i32 %8, i64 1
+  store <2 x i32> %10, ptr %.sroa.0.0.lcssa.i.1.i, align 8, !alias.scope !1277, !noalias !1281
   %.sroa.615.0..sroa.0.0.lcssa.sroa_idx.i.1.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.1.i, i64 8
   store ptr %.sroa.524.0.copyload.i.1.i, ptr %.sroa.615.0..sroa.0.0.lcssa.sroa_idx.i.1.i, align 8, !alias.scope !1277, !noalias !1281
   %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i.1.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.1.i, i64 16
@@ -872,13 +873,14 @@ bb.p:                                             ; preds = %bb.o
   %i.bq = getelementptr inbounds i8, ptr %i.bp, i64 -24 ; 4 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !1297)
   call void @llvm.experimental.noalias.scope.decl(metadata !1298)
-  %.sroa.0.0.copyload.i.i32.i = load i32, ptr %i.bp, align 8, !alias.scope !1299 ; 6 uses
+  %.sroa.0.0.copyload.i.i32.i = load i32, ptr %i.bp, align 8, !alias.scope !1299
+  %11 = freeze i32 %.sroa.0.0.copyload.i.i32.i    ; 6 uses
   %.sroa.02.0.copyload.i.i33.i = load i32, ptr %i.bq, align 8, !alias.scope !1300 ; 2 uses
-  %i.br = icmp eq i32 %.sroa.02.0.copyload.i.i33.i, %.sroa.0.0.copyload.i.i32.i
+  %i.br = icmp eq i32 %.sroa.02.0.copyload.i.i33.i, %11
   br i1 %i.br, label %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit.i35.i, label %.split.i.i
 
 .split.i.i:                                       ; preds = %.lr.ph.i
-  %i.bs = icmp ult i32 %.sroa.02.0.copyload.i.i33.i, %.sroa.0.0.copyload.i.i32.i
+  %i.bs = icmp ult i32 %.sroa.02.0.copyload.i.i33.i, %11
   br i1 %i.bs, label %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit._crit_edge.i.i, label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailTmRScENCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyINtNtBa_3cmp7ReverseB18_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB2z_14UnigramTrainer25make_seed_sentence_piecess2_0E0EB2F_.exit.i
 
 _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit.i35.i: ; preds = %.lr.ph.i
@@ -896,7 +898,8 @@ _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3
 
 _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit._crit_edge.i.i: ; preds = %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit.i35.i, %.split.i.i
   %.sroa.423.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bp, i64 4
-  %.sroa.423.0.copyload.i.i = load i32, ptr %.sroa.423.0..sroa_idx.i.i, align 4, !alias.scope !1277 ; 2 uses
+  %.sroa.423.0.copyload.i.i = load i32, ptr %.sroa.423.0..sroa_idx.i.i, align 4, !alias.scope !1277
+  %12 = freeze i32 %.sroa.423.0.copyload.i.i      ; 2 uses
   %.sroa.524.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bp, i64 8
   %.sroa.524.0.copyload.i.i = load ptr, ptr %.sroa.524.0..sroa_idx.i.i, align 8, !alias.scope !1277 ; 3 uses
   %.sroa.625.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.bp, i64 16
@@ -910,11 +913,11 @@ _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3
   %i.bw = getelementptr inbounds i8, ptr %.sroa.0.07.i.i, i64 -24 ; 4 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !1302)
   %.sroa.02.0.copyload.i9.i.i = load i32, ptr %i.bw, align 8, !alias.scope !1303 ; 2 uses
-  %i.bx = icmp eq i32 %.sroa.02.0.copyload.i9.i.i, %.sroa.0.0.copyload.i.i32.i
+  %i.bx = icmp eq i32 %.sroa.02.0.copyload.i9.i.i, %11
   br i1 %i.bx, label %bb.q, label %.split5.i.i
 
 .split5.i.i:                                      ; preds = %.lr.ph.i34.i
-  %i.by = icmp ult i32 %.sroa.02.0.copyload.i9.i.i, %.sroa.0.0.copyload.i.i32.i
+  %i.by = icmp ult i32 %.sroa.02.0.copyload.i9.i.i, %11
   br i1 %i.by, label %.backedge.i.i, label %.split5._crit_edge.i.i
 
 bb.q:                                             ; preds = %.lr.ph.i34.i
@@ -935,10 +938,10 @@ _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3
   br i1 %i.cb, label %.split5._crit_edge.i.i, label %.lr.ph.i34.i
 
 .split5._crit_edge.i.i:                           ; preds = %.backedge.i.i, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit19.i.i, %.split5.i.i, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit._crit_edge.i.i
-  %.sroa.0.0.lcssa.i.i = phi ptr [ %i.bq, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit._crit_edge.i.i ], [ %.sroa.0.07.i.i, %.split5.i.i ], [ %.sroa.0.07.i.i, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit19.i.i ], [ %2, %.backedge.i.i ] ; 4 uses
-  store i32 %.sroa.0.0.copyload.i.i32.i, ptr %.sroa.0.0.lcssa.i.i, align 8, !alias.scope !1277, !noalias !1281
-  %.sroa.6.0..sroa.0.0.lcssa.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.i, i64 4
-  store i32 %.sroa.423.0.copyload.i.i, ptr %.sroa.6.0..sroa.0.0.lcssa.sroa_idx.i.i, align 4, !alias.scope !1277, !noalias !1281
+  %.sroa.0.0.lcssa.i.i = phi ptr [ %i.bq, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit._crit_edge.i.i ], [ %.sroa.0.07.i.i, %.split5.i.i ], [ %.sroa.0.07.i.i, %_RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3cmp7ReverseBx_ENCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1B_14UnigramTrainer25make_seed_sentence_piecess2_0E0B1H_.exit19.i.i ], [ %2, %.backedge.i.i ] ; 3 uses
+  %13 = insertelement <2 x i32> poison, i32 %11, i64 0
+  %14 = insertelement <2 x i32> %13, i32 %12, i64 1
+  store <2 x i32> %14, ptr %.sroa.0.0.lcssa.i.i, align 8, !alias.scope !1277, !noalias !1281
   %.sroa.615.0..sroa.0.0.lcssa.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.i, i64 8
   store ptr %.sroa.524.0.copyload.i.i, ptr %.sroa.615.0..sroa.0.0.lcssa.sroa_idx.i.i, align 8, !alias.scope !1277, !noalias !1281
   %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.i, i64 16
@@ -956,15 +959,15 @@ _RNCINvMNtCscdodAO9FK5_5alloc5sliceSTmRScE11sort_by_keyINtNtCs4NRVxsYgnAr_4core3
   br label %bb.r
 
 bb.r:                                             ; preds = %.loopexit.split-lp18.i, %.loopexit.i
-  %.sroa.0.0.copyload.i.i32.lcssa.i = phi i32 [ %.sroa.0.0.copyload.i.i32.i, %.loopexit.i ], [ %.sroa.0.0.copyload.i.i32.1.i, %.loopexit.split-lp18.i ]
-  %.sroa.423.0.copyload.i.lcssa.i = phi i32 [ %.sroa.423.0.copyload.i.i, %.loopexit.i ], [ %.sroa.423.0.copyload.i.1.i, %.loopexit.split-lp18.i ]
+  %.sroa.0.0.copyload.i.i32.lcssa.i = phi i32 [ %11, %.loopexit.i ], [ %7, %.loopexit.split-lp18.i ]
+  %.sroa.423.0.copyload.i.lcssa.i = phi i32 [ %12, %.loopexit.i ], [ %8, %.loopexit.split-lp18.i ]
   %.sroa.524.0.copyload.i.lcssa.i = phi ptr [ %.sroa.524.0.copyload.i.i, %.loopexit.i ], [ %.sroa.524.0.copyload.i.1.i, %.loopexit.split-lp18.i ]
   %.sroa.625.0.copyload.i.lcssa.i = phi i64 [ %.sroa.625.0.copyload.i.i, %.loopexit.i ], [ %.sroa.625.0.copyload.i.1.i, %.loopexit.split-lp18.i ]
-  %.sroa.0.07.i.lcssa16.i = phi ptr [ %.sroa.0.07.i.i, %.loopexit.i ], [ %.sroa.0.07.i.1.i, %.loopexit.split-lp18.i ] ; 4 uses
+  %.sroa.0.07.i.lcssa16.i = phi ptr [ %.sroa.0.07.i.i, %.loopexit.i ], [ %.sroa.0.07.i.1.i, %.loopexit.split-lp18.i ] ; 3 uses
   %lpad.phi25.i = phi { ptr, i32 } [ %lpad.loopexit24.i, %.loopexit.i ], [ %lpad.loopexit.split-lp.i, %.loopexit.split-lp18.i ]
-  store i32 %.sroa.0.0.copyload.i.i32.lcssa.i, ptr %.sroa.0.07.i.lcssa16.i, align 8, !alias.scope !1277, !noalias !1305
-  %.sroa.6.0..sroa.0.07.lcssa10.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.07.i.lcssa16.i, i64 4
-  store i32 %.sroa.423.0.copyload.i.lcssa.i, ptr %.sroa.6.0..sroa.0.07.lcssa10.sroa_idx.i.i, align 4, !alias.scope !1277, !noalias !1305
+  %15 = insertelement <2 x i32> poison, i32 %.sroa.0.0.copyload.i.i32.lcssa.i, i64 0
+  %16 = insertelement <2 x i32> %15, i32 %.sroa.423.0.copyload.i.lcssa.i, i64 1
+  store <2 x i32> %16, ptr %.sroa.0.07.i.lcssa16.i, align 8, !alias.scope !1277, !noalias !1305
   %.sroa.615.0..sroa.0.07.lcssa10.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.07.i.lcssa16.i, i64 8
   store ptr %.sroa.524.0.copyload.i.lcssa.i, ptr %.sroa.615.0..sroa.0.07.lcssa10.sroa_idx.i.i, align 8, !alias.scope !1277, !noalias !1305
   %.sroa.7.0..sroa.0.07.lcssa10.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.07.i.lcssa16.i, i64 16

@@ -205,7 +205,8 @@ _ZN5vcpkg8OptionalINS_10StringViewEEC2ERKS2_.exit: ; preds = %bb.a, %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %7, i64 64
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 2 uses
   %i.j = load <2 x i32>, ptr %i.i, align 8, !tbaa !46, !noalias !149
-  store <2 x i32> %i.j, ptr %i.h, align 8, !tbaa !46, !alias.scope !149
+  %14 = freeze <2 x i32> %i.j
+  store <2 x i32> %14, ptr %i.h, align 8, !alias.scope !149
   %i.k = getelementptr inbounds nuw i8, ptr %5, i64 96 ; 4 uses
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !154  ; 6 uses
   %i.m = load i32, ptr %i.e, align 8, !tbaa !155  ; 2 uses
@@ -366,7 +367,8 @@ bb.q:                                             ; preds = %bb.p
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aw, ptr noundef nonnull align 8 dereferenceable(32) %i.g, i64 32, i1 false), !tbaa.struct !152
   %i.ax = getelementptr inbounds nuw i8, ptr %10, i64 64
   %i.ay = load <2 x i32>, ptr %i.i, align 8, !tbaa !46, !noalias !156
-  store <2 x i32> %i.ay, ptr %i.ax, align 8, !tbaa !46, !alias.scope !156
+  %15 = freeze <2 x i32> %i.ay
+  store <2 x i32> %15, ptr %i.ax, align 8, !alias.scope !156
   %i.az = load ptr, ptr %i.k, align 8, !tbaa !154 ; 5 uses
   %i.ba = load i32, ptr %i.e, align 8, !tbaa !155 ; 2 uses
   %.not4.i.i62 = icmp eq i32 %i.ba, -1
@@ -769,7 +771,6 @@ _ZN3fmt3v126detail11parse_alignEc.exit.thread:    ; preds = %_ZN3fmt3v126detail1
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 3 uses
   %i.r = lshr i32 3626, %4
   %i.s = trunc i32 %i.r to i1
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 5
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 6
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 5
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 6
@@ -1172,8 +1173,9 @@ _ZZN3fmt3v126detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specs
 
 bb.bj:                                            ; preds = %_ZZN3fmt3v126detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt_clENS1_5stateEb.exit78
   %i.ff = load i8, ptr %.0145, align 1, !tbaa !23
-  store i8 %i.ff, ptr %i.q, align 4, !tbaa !23
-  store i8 0, ptr %5, align 1, !tbaa !23
+  %5 = freeze i8 %i.ff
+  %6 = zext i8 %5 to i16
+  store i16 %6, ptr %i.q, align 4
   store i8 0, ptr %i.t, align 2, !tbaa !23
   br label %_ZN3fmt3v1211basic_specs8set_fillIcEEvNS0_17basic_string_viewIT_EE.exit
 

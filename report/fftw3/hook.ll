@@ -202,10 +202,11 @@ bb.ai:                                            ; preds = %bb.ah
   br i1 %.not165.i, label %bb.aj, label %fftw_problem_to_bench_problem.exit.thread
 
 bb.aj:                                            ; preds = %bb.ai, %bb.ah
-  %i.ek = tail call ptr @bench_malloc(i64 noundef 136) #5 ; 12 uses
+  %i.ek = tail call ptr @bench_malloc(i64 noundef 136) #5 ; 11 uses
   store i32 1, ptr %i.ek, align 8, !tbaa !44
   %i.el = load i32, ptr %i.dz, align 8, !tbaa !69
-  %i.em = icmp eq i32 %i.el, 0                    ; 5 uses
+  %.fr20 = freeze i32 %i.el
+  %i.em = icmp eq i32 %.fr20, 0                   ; 5 uses
   %i.en = getelementptr inbounds nuw i8, ptr %i.ek, i64 32
   %i.eo = getelementptr inbounds nuw i8, ptr %i.ek, i64 44
   store i32 1, ptr %i.eo, align 4, !tbaa !46
@@ -215,7 +216,7 @@ bb.aj:                                            ; preds = %bb.ai, %bb.ah
   %i.es = ptrtoint ptr %i.er to i64
   %i.et = and i64 %i.es, -4
   %i.eu = inttoptr i64 %i.et to ptr               ; 2 uses
-  %..i = select i1 %i.em, i32 -1, i32 1
+  %..i = select i1 %i.em, i64 4294967295, i64 1
   %.194.i = select i1 %i.em, ptr %i.ep, ptr %i.eq
   %.195.i = select i1 %i.em, ptr %i.eq, ptr %i.ep
   %.196.i = select i1 %i.em, ptr null, ptr %i.eu
@@ -226,7 +227,6 @@ bb.aj:                                            ; preds = %bb.ai, %bb.ah
   %.sink189.in.in.i = ptrtoint ptr %.194.i to i64
   %.sink189.in.i = and i64 %.sink189.in.in.i, -4
   %.sink189.i = inttoptr i64 %.sink189.in.i to ptr
-  store i32 %..i, ptr %i.en, align 8, !tbaa !45
   %i.ev = getelementptr inbounds nuw i8, ptr %i.ek, i64 48
   store ptr %.sink189.i, ptr %i.ev, align 8, !tbaa !58
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ek, i64 56
@@ -237,10 +237,11 @@ bb.aj:                                            ; preds = %bb.ai, %bb.ah
   store ptr %.197.i, ptr %i.ey, align 8, !tbaa !72
   %i.ez = getelementptr inbounds nuw i8, ptr %i.ek, i64 64
   %i.fa = icmp eq ptr %i.ep, %i.eq
-  %4 = zext i1 %i.fa to i32
-  %5 = getelementptr inbounds nuw i8, ptr %i.ek, i64 36
+  %.fr = freeze i1 %i.fa
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ez, i8 0, i64 24, i1 false), !tbaa !50
-  store i32 %4, ptr %5, align 4, !tbaa !51
+  %4 = select i1 %.fr, i64 4294967296, i64 0
+  %5 = or disjoint i64 %4, %..i
+  store i64 %5, ptr %i.en, align 8
   %i.fb = load ptr, ptr %i.do, align 8, !tbaa !64
   %i.fc = tail call fastcc ptr @fftw_tensor_to_bench_tensor(ptr noundef %i.fb) ; 2 uses
   %i.fd = getelementptr inbounds nuw i8, ptr %i.ek, i64 16

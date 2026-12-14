@@ -202,7 +202,8 @@ _ZN15combined_solverC2EP6solverS1_RK10params_ref.exit: ; preds = %bb.c
   %i.ak = getelementptr inbounds nuw i8, ptr %i.m, i64 114
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.am = load i8, ptr %i.al, align 8, !tbaa !51, !range !62, !noundef !57
-  store i8 %i.am, ptr %i.ai, align 8, !tbaa !51
+  %3 = zext nneg i8 %i.am to i16
+  store i16 %3, ptr %i.ai, align 8
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 113
   %i.ao = load i8, ptr %i.an, align 1, !tbaa !52, !range !62, !noundef !57
   store i8 %i.ao, ptr %i.aj, align 1, !tbaa !52

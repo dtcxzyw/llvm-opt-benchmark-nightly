@@ -202,7 +202,8 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   store i64 5, ptr %.sroa.530.0..sroa_idx.i, align 8, !noalias !16202
   store ptr @5, ptr %.sroa.7.0..sroa_idx.i, align 8, !noalias !16202
   store i64 13, ptr %.sroa.8.0..sroa_idx.i, align 8, !noalias !16202
-  store <2 x i32> %i.at, ptr %.sroa.9.0..sroa_idx.i, align 8, !noalias !16202
+  %1 = freeze <2 x i32> %i.at
+  store <2 x i32> %1, ptr %.sroa.9.0..sroa_idx.i, align 8, !noalias !16202
   %.sroa.13.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 80
   store ptr @3, ptr %.sroa.13.0..sroa_idx.i, align 8, !noalias !16202
   %.sroa.15.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 88
@@ -259,7 +260,8 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   store i64 5, ptr %.sroa.551.0..sroa_idx.i, align 8, !noalias !16202
   store ptr @5, ptr %.sroa.752.0..sroa_idx.i, align 8, !noalias !16202
   store i64 13, ptr %.sroa.853.0..sroa_idx.i, align 8, !noalias !16202
-  store <2 x i32> %i.bd, ptr %.sroa.954.0..sroa_idx.i, align 8, !noalias !16202
+  %2 = freeze <2 x i32> %i.bd
+  store <2 x i32> %2, ptr %.sroa.954.0..sroa_idx.i, align 8, !noalias !16202
   %.sroa.1356.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 80
   store ptr @4, ptr %.sroa.1356.0..sroa_idx.i, align 8, !noalias !16202
   %.sroa.1557.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 88
@@ -662,18 +664,13 @@ bb.a:
   %i.b = and i64 %i.a, 3
   switch i64 %i.b, label %default.unreachable [
     i64 2, label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtNtCs2pqxYH9ZEk8_3std2io5error14repr_bitpacked4ReprECs14kWLkQVSKO_14deltalake_core.exit
-    i64 3, label %0
+    i64 3, label %_RINvNtNtNtCs2pqxYH9ZEk8_3std2io5error14repr_bitpacked11decode_reprINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxNtB4_6CustomENCNvXs1_B2_NtB2_4ReprNtNtNtCsbvkFyIu7lgC_4core3ops4drop4Drop4drop0ECs14kWLkQVSKO_14deltalake_core.exit.i.i
     i64 0, label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtNtCs2pqxYH9ZEk8_3std2io5error14repr_bitpacked4ReprECs14kWLkQVSKO_14deltalake_core.exit
     i64 1, label %bb.b
   ], !prof !16698
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
-
-0:                                                ; preds = %bb.a
-  %1 = icmp ult ptr %.0.val, inttoptr (i64 180388626432 to ptr)
-  tail call void @llvm.assume(i1 %1)
-  br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtNtCs2pqxYH9ZEk8_3std2io5error14repr_bitpacked4ReprECs14kWLkQVSKO_14deltalake_core.exit
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr i8, ptr %.0.val, i64 -1    ; 4 uses
@@ -684,6 +681,11 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %.val1.i.i.i.i, align 8, !invariant.load !28 ; 2 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.e, null
   br i1 %.not.i.i.i.i.i.i, label %bb.d, label %bb.c
+
+_RINvNtNtNtCs2pqxYH9ZEk8_3std2io5error14repr_bitpacked11decode_reprINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxNtB4_6CustomENCNvXs1_B2_NtB2_4ReprNtNtNtCsbvkFyIu7lgC_4core3ops4drop4Drop4drop0ECs14kWLkQVSKO_14deltalake_core.exit.i.i: ; preds = %bb.a
+  %0 = icmp ult ptr %.0.val, inttoptr (i64 180388626432 to ptr)
+  tail call void @llvm.assume(i1 %0)
+  br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtNtCs2pqxYH9ZEk8_3std2io5error14repr_bitpacked4ReprECs14kWLkQVSKO_14deltalake_core.exit
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i.i.i.i) ]
@@ -725,7 +727,7 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc5boxed3Box
   tail call void @_RNvCs8mYq7K4qqSA_7___rustc14___rust_dealloc(ptr noundef nonnull %i.c, i64 noundef 24, i64 noundef 8) #12
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtNtCs2pqxYH9ZEk8_3std2io5error14repr_bitpacked4ReprECs14kWLkQVSKO_14deltalake_core.exit
 
-_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtNtCs2pqxYH9ZEk8_3std2io5error14repr_bitpacked4ReprECs14kWLkQVSKO_14deltalake_core.exit: ; preds = %bb.a, %bb.a, %0, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxNtNtNtCs2pqxYH9ZEk8_3std2io5error6CustomEECs14kWLkQVSKO_14deltalake_core.exit.i.i.i
+_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtNtCs2pqxYH9ZEk8_3std2io5error14repr_bitpacked4ReprECs14kWLkQVSKO_14deltalake_core.exit: ; preds = %bb.a, %bb.a, %_RINvNtNtNtCs2pqxYH9ZEk8_3std2io5error14repr_bitpacked11decode_reprINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxNtB4_6CustomENCNvXs1_B2_NtB2_4ReprNtNtNtCsbvkFyIu7lgC_4core3ops4drop4Drop4drop0ECs14kWLkQVSKO_14deltalake_core.exit.i.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxNtNtNtCs2pqxYH9ZEk8_3std2io5error6CustomEECs14kWLkQVSKO_14deltalake_core.exit.i.i.i
   ret void
 }
 

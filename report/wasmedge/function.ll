@@ -202,7 +202,8 @@ _ZNSt12_Vector_baseIN8WasmEdge3AST11InstructionESaIS2_EE11_M_allocateEm.exit: ; 
   %i.p = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16
   %i.q = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16
   %i.r = load <2 x i32>, ptr %i.q, align 16, !tbaa !19, !alias.scope !135
-  store <2 x i32> %i.r, ptr %i.p, align 16, !tbaa !19, !alias.scope !134
+  %2 = freeze <2 x i32> %i.r
+  store <2 x i32> %2, ptr %i.p, align 16, !alias.scope !134
   %i.s = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 24
   %i.t = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 24
   %i.u = load i16, ptr %i.t, align 8, !alias.scope !135 ; 2 uses
@@ -355,10 +356,12 @@ bb.h:                                             ; preds = %bb.g
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(26) %4, ptr noundef nonnull align 16 dereferenceable(26) %.0811.i.i.i.i.i, i64 16, i1 false), !tbaa.struct !67
   store i128 %.sroa.0.0.copyload.i.i.i.i.i.i.i.i, ptr %.0811.i.i.i.i.i, align 16, !tbaa !19
   %i.af = getelementptr inbounds nuw i8, ptr %.0811.i.i.i.i.i, i64 16 ; 2 uses
-  %i.ag = load <2 x i32>, ptr %i.ad, align 16, !tbaa !19
-  %i.ah = load <2 x i32>, ptr %i.af, align 16, !tbaa !19
-  store <2 x i32> %i.ah, ptr %i.ad, align 16, !tbaa !19
-  store <2 x i32> %i.ag, ptr %i.af, align 16, !tbaa !19
+  %i.ag = load <2 x i32>, ptr %i.af, align 16, !tbaa !19
+  %5 = freeze <2 x i32> %i.ag
+  %i.ah = load <2 x i32>, ptr %i.ad, align 16, !tbaa !19
+  store <2 x i32> %5, ptr %i.ad, align 16
+  %6 = freeze <2 x i32> %i.ah
+  store <2 x i32> %6, ptr %i.af, align 16
   %i.ai = getelementptr inbounds nuw i8, ptr %.0811.i.i.i.i.i, i64 24 ; 2 uses
   %i.aj = load i16, ptr %i.ae, align 8, !tbaa !19
   %i.ak = load i16, ptr %i.ai, align 8, !tbaa !19
@@ -421,10 +424,12 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(26) %3, ptr noundef nonnull align 16 dereferenceable(26) %.0811.i.i.i.i.i22, i64 16, i1 false), !tbaa.struct !67
   store i128 %.sroa.0.0.copyload.i.i.i.i.i.i.i.i25, ptr %.0811.i.i.i.i.i22, align 16, !tbaa !19
   %i.av = getelementptr inbounds nuw i8, ptr %.0811.i.i.i.i.i22, i64 16 ; 2 uses
-  %i.aw = load <2 x i32>, ptr %i.at, align 16, !tbaa !19
-  %i.ax = load <2 x i32>, ptr %i.av, align 16, !tbaa !19
-  store <2 x i32> %i.ax, ptr %i.at, align 16, !tbaa !19
-  store <2 x i32> %i.aw, ptr %i.av, align 16, !tbaa !19
+  %i.aw = load <2 x i32>, ptr %i.av, align 16, !tbaa !19
+  %7 = freeze <2 x i32> %i.aw
+  %i.ax = load <2 x i32>, ptr %i.at, align 16, !tbaa !19
+  store <2 x i32> %7, ptr %i.at, align 16
+  %8 = freeze <2 x i32> %i.ax
+  store <2 x i32> %8, ptr %i.av, align 16
   %i.ay = getelementptr inbounds nuw i8, ptr %.0811.i.i.i.i.i22, i64 24 ; 2 uses
   %i.az = load i16, ptr %i.au, align 8, !tbaa !19
   %i.ba = load i16, ptr %i.ay, align 8, !tbaa !19

@@ -87,7 +87,7 @@ bb.a:
   %i.g = trunc i64 %i.f to i32
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 44 ; 3 uses
   %i.i = load i32, ptr %i.h, align 4, !tbaa !24
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 28
   %i.k = load i32, ptr %i.j, align 4, !tbaa !25
   %i.l = add i32 %i.k, %i.i
   %i.m = add i32 %i.l, %i.g                       ; 2 uses
@@ -112,10 +112,11 @@ bb.b:                                             ; preds = %bb.a
   %i.z = load i32, ptr %i.y, align 8, !tbaa !28
   %.neg3 = sub i32 %i.z, %i.x
   %i.aa = add i32 %.neg3, %.neg5
-  store i32 %i.aa, ptr %i.y, align 8, !tbaa !28
   store ptr %i.u, ptr %i.a, align 8, !tbaa !22
   store i32 0, ptr %i.h, align 4, !tbaa !24
-  store i32 0, ptr %i.j, align 4, !tbaa !25
+  %1 = freeze i32 %i.aa
+  %2 = zext i32 %1 to i64
+  store i64 %2, ptr %i.y, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a

@@ -205,7 +205,8 @@ _ZN2v811LocalVectorINS_6StringEEC2EPNS_7IsolateESt16initializer_listINS_5LocalIS
   store ptr %.sroa.0.0.copyload.i22, ptr %i.aw, align 8
   %i.ax = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.ay = load <2 x i32>, ptr %i.at, align 8
-  store <2 x i32> %i.ay, ptr %i.ax, align 8
+  %5 = freeze <2 x i32> %i.ay
+  store <2 x i32> %5, ptr %i.ax, align 8
   %i.az = getelementptr inbounds nuw i8, ptr %4, i64 24
   %.sroa.0.0.copyload.i23 = load i32, ptr %i.au, align 8
   store i32 %.sroa.0.0.copyload.i23, ptr %i.az, align 8

@@ -205,7 +205,8 @@ bb.x:                                             ; preds = %bb.w
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %32, ptr noundef nonnull align 8 dereferenceable(32) %i.j, i64 32, i1 false), !tbaa.struct !175
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) %i.p, i64 32, i1 false), !tbaa.struct !175
   %i.cm = load <2 x i32>, ptr %i.r, align 16, !tbaa !60, !noalias !174
-  store <2 x i32> %i.cm, ptr %i.q, align 8, !tbaa !60, !alias.scope !174
+  %45 = freeze <2 x i32> %i.cm
+  store <2 x i32> %45, ptr %i.q, align 8, !alias.scope !174
   %i.cn = invoke noundef zeroext i1 @_ZN5vcpkg10ParserBase17try_match_keywordENS_10StringViewE(ptr noundef nonnull align 8 dereferenceable(152) %27, ptr nonnull @.str.2, i64 4)
           to label %bb.y unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -608,7 +609,6 @@ _ZN3fmt3v126detail11parse_alignEc.exit.thread:    ; preds = %_ZN3fmt3v126detail1
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 3 uses
   %i.r = lshr i32 3626, %4
   %i.s = trunc i32 %i.r to i1
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 5
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 6
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 5
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 6
@@ -1011,8 +1011,9 @@ _ZZN3fmt3v126detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specs
 
 bb.bj:                                            ; preds = %_ZZN3fmt3v126detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt_clENS1_5stateEb.exit78
   %i.ff = load i8, ptr %.0145, align 1, !tbaa !33
-  store i8 %i.ff, ptr %i.q, align 4, !tbaa !33
-  store i8 0, ptr %5, align 1, !tbaa !33
+  %5 = freeze i8 %i.ff
+  %6 = zext i8 %5 to i16
+  store i16 %6, ptr %i.q, align 4
   store i8 0, ptr %i.t, align 2, !tbaa !33
   br label %_ZN3fmt3v1211basic_specs8set_fillIcEEvNS0_17basic_string_viewIT_EE.exit
 

@@ -204,7 +204,7 @@ bb.bb:                                            ; preds = %bb.ba
   %.val244.i = load i64, ptr %i.ej, align 8, !tbaa !217
   %i.ek = getelementptr i8, ptr %i.ei, i64 %.val244.i ; 3 uses
   %i.el = getelementptr i8, ptr %i.ei, i64 %.2140.i ; 3 uses
-  %i.em = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 4 uses
+  %i.em = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 3 uses
   %i.en = icmp ult ptr %i.el, %i.ek
   br i1 %i.en, label %.lr.ph, label %Py_DECREF.exit199.thread277.i
 
@@ -357,8 +357,9 @@ bb.bt:                                            ; preds = %bb.bs
   store i64 %i.gi, ptr %2, align 8, !tbaa !287
   %i.gj = sub i64 %.1148.i130, %i.ey
   %i.gk = load i32, ptr %i.h, align 4, !tbaa !10
-  store i32 %i.gk, ptr %i.bn, align 8, !tbaa !290
-  store i32 0, ptr %i.em, align 4, !tbaa !289
+  %3 = freeze i32 %i.gk
+  %4 = zext i32 %3 to i64
+  store i64 %4, ptr %i.bn, align 8
   br label %bb.bu
 
 bb.bu:                                            ; preds = %bb.bt, %bb.bs
@@ -761,7 +762,8 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.d = getelementptr i8, ptr %0, i64 8
   %i.e = load <2 x i32>, ptr %i.d, align 8
-  store <2 x i32> %i.e, ptr %i.c, align 8
+  %1 = freeze <2 x i32> %i.e
+  store <2 x i32> %1, ptr %i.c, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.g = getelementptr i8, ptr %0, i64 16
   %i.h = load i32, ptr %i.g, align 8

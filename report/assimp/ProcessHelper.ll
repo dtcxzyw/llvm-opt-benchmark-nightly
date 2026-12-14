@@ -205,7 +205,7 @@ define hidden noalias noundef nonnull ptr @_ZN6Assimp11MakeSubmeshEPK6aiMeshRKSt
 bb.a:
   %i.a = tail call noalias noundef nonnull dereferenceable(1320) ptr @_Znwm(i64 noundef 1320) #16 ; 44 uses
   store i32 0, ptr %i.a, align 8
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   store i32 0, ptr %i.b, align 4
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   store i32 0, ptr %i.c, align 8
@@ -274,11 +274,13 @@ _ZN8aiStringaSERKS_.exit:                         ; preds = %._crit_edge292, %bb
   %i.ah = getelementptr inbounds nuw i8, ptr %i.a, i64 232
   store i32 %i.ag, ptr %i.ah, align 8
   %i.ai = load i32, ptr %0, align 8
-  store i32 %i.ai, ptr %i.a, align 8
   %3 = trunc nuw i64 %i.u to i32
   store i32 %3, ptr %i.c, align 8
-  %4 = trunc i64 %.0181.lcssa to i32
-  store i32 %4, ptr %i.b, align 4
+  %4 = freeze i32 %i.ai
+  %5 = zext i32 %4 to i64
+  %6 = shl i64 %.0181.lcssa, 32
+  %7 = or disjoint i64 %6, %5
+  store i64 %7, ptr %i.a, align 8
   %i.aj = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %.0181.lcssa, i64 12) ; 2 uses
   %i.ak = extractvalue { i64, i1 } %i.aj, 1
   %i.al = extractvalue { i64, i1 } %i.aj, 0       ; 6 uses

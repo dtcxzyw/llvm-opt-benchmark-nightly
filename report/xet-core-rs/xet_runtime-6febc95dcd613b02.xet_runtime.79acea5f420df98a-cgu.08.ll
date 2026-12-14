@@ -202,7 +202,7 @@ bb.a:
   %i.g = alloca [32 x i8], align 8                ; 10 uses
   %i.h = alloca [32 x i8], align 4                ; 6 uses
   %i.i = alloca [32 x i8], align 4                ; 8 uses
-  %i.j = alloca [40 x i8], align 8                ; 15 uses
+  %i.j = alloca [40 x i8], align 8                ; 14 uses
   %.sroa.6.i.i.i.i.i = alloca [24 x i8], align 8  ; 5 uses
   %i.k = alloca [40 x i8], align 8                ; 9 uses
   %i.l = alloca [32 x i8], align 8                ; 12 uses
@@ -397,9 +397,10 @@ bb.t:                                             ; preds = %_RINvNtCskKLDkoKarT
   %.sroa.8.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !1225
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.8.0..sroa_idx.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.6.i.i.i.i.i, i64 24, i1 false), !noalias !1225
-  store i32 %i.av, ptr %i.j, align 8, !noalias !1225
-  %.sroa.646.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 4
-  store i32 %.sroa.3.0.copyload.i.i.i.i.i, ptr %.sroa.646.0..sroa_idx.i.i.i.i.i, align 4, !noalias !1225
+  %1 = insertelement <2 x i32> poison, i32 %i.av, i64 0
+  %2 = freeze i32 %.sroa.3.0.copyload.i.i.i.i.i
+  %3 = insertelement <2 x i32> %1, i32 %2, i64 1
+  store <2 x i32> %3, ptr %i.j, align 8, !noalias !1225
   %.sroa.7.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 4 uses
   store ptr %.sroa.4.0.copyload.i.i.i.i.i, ptr %.sroa.7.0..sroa_idx.i.i.i.i.i, align 8, !noalias !1225
   %i.ba = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses

@@ -172,7 +172,8 @@ bb.i:                                             ; preds = %.loopexit
   %i.aq = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.ar = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.as = load <2 x i32>, ptr %i.aq, align 8, !tbaa !12, !noalias !137
-  store <2 x i32> %i.as, ptr %i.ar, align 8, !tbaa !12, !alias.scope !137
+  %9 = freeze <2 x i32> %i.as
+  store <2 x i32> %9, ptr %i.ar, align 8, !alias.scope !137
   %i.at = load ptr, ptr %6, align 8, !tbaa !22, !noalias !137
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ap, ptr align 8 %i.at, i64 %i.ao, i1 false), !noalias !137
   br label %_ZSt9make_pairIRPN6hermes8FunctionERN4llvh8DenseSetIPNS0_8CallInstENS4_12DenseMapInfoIS7_EEEEESt4pairINSt25__strip_reference_wrapperINSt5decayIT_E4typeEE6__typeENSD_INSE_IT0_E4typeEE6__typeEEOSF_OSK_.exit
@@ -575,13 +576,14 @@ bb.az:                                            ; preds = %_ZN4llvh12DenseMapB
   %i.lj = shl nuw nsw i64 %i.li, 3                ; 2 uses
   %i.lk = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.lj) #10, !noalias !150 ; 2 uses
   %i.ll = load <2 x i32>, ptr %i.cb, align 8, !tbaa !12, !noalias !150
+  %10 = freeze <2 x i32> %i.ll
   %i.lm = load ptr, ptr %8, align 8, !tbaa !34, !noalias !150
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.lk, ptr align 8 %i.lm, i64 %i.lj, i1 false), !noalias !150
   br label %_ZSt9make_pairIRPN6hermes8CallInstERN4llvh8DenseSetIPNS0_8FunctionENS4_12DenseMapInfoIS7_EEEEESt4pairINSt25__strip_reference_wrapperINSt5decayIT_E4typeEE6__typeENSD_INSE_IT0_E4typeEE6__typeEEOSF_OSK_.exit
 
 _ZSt9make_pairIRPN6hermes8CallInstERN4llvh8DenseSetIPNS0_8FunctionENS4_12DenseMapInfoIS7_EEEEESt4pairINSt25__strip_reference_wrapperINSt5decayIT_E4typeEE6__typeENSD_INSE_IT0_E4typeEE6__typeEEOSF_OSK_.exit: ; preds = %_ZN4llvh12DenseMapBaseINS_8DenseMapIPN6hermes8FunctionENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_EENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E11try_emplaceIJRS6_EEESt4pairINS_16DenseMapIteratorIS4_S6_S8_SA_Lb0EEEbERKS4_DpOT_.exit, %bb.az
   %.sroa.6.0 = phi ptr [ %i.lk, %bb.az ], [ null, %_ZN4llvh12DenseMapBaseINS_8DenseMapIPN6hermes8FunctionENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_EENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E11try_emplaceIJRS6_EEESt4pairINS_16DenseMapIteratorIS4_S6_S8_SA_Lb0EEEbERKS4_DpOT_.exit ] ; 3 uses
-  %i.ln = phi <2 x i32> [ %i.ll, %bb.az ], [ zeroinitializer, %_ZN4llvh12DenseMapBaseINS_8DenseMapIPN6hermes8FunctionENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_EENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E11try_emplaceIJRS6_EEESt4pairINS_16DenseMapIteratorIS4_S6_S8_SA_Lb0EEEbERKS4_DpOT_.exit ]
+  %i.ln = phi <2 x i32> [ %10, %bb.az ], [ zeroinitializer, %_ZN4llvh12DenseMapBaseINS_8DenseMapIPN6hermes8FunctionENS_6detail13DenseSetEmptyENS_12DenseMapInfoIS4_EENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E11try_emplaceIJRS6_EEESt4pairINS_16DenseMapIteratorIS4_S6_S8_SA_Lb0EEEbERKS4_DpOT_.exit ]
   %i.lo = load ptr, ptr %0, align 8, !tbaa !40, !noalias !151 ; 6 uses
   %i.lp = load i32, ptr %i.cd, align 8, !tbaa !41, !noalias !151 ; 8 uses
   %i.lq = icmp eq i32 %i.lp, 0

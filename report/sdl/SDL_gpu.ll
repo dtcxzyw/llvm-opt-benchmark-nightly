@@ -205,7 +205,7 @@ declare ptr @SDL_realloc_REAL(ptr noundef, i64 noundef) local_unnamed_addr #4
 ; Function Attrs: nounwind uwtable
 define hidden void @SDL_GPU_BlitCommon(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef %5, ptr noundef %6, ptr noundef %7, ptr noundef %8, ptr noundef %9, ptr nofree noundef captures(none) %10, ptr nofree noundef captures(address_is_null) %11, ptr nofree noundef captures(none) %12) local_unnamed_addr #0 {
 bb.a:
-  %13 = alloca %struct.SDL_GPUColorTargetInfo, align 8 ; 9 uses
+  %13 = alloca %struct.SDL_GPUColorTargetInfo, align 8 ; 8 uses
   %14 = alloca %struct.SDL_GPUViewport, align 16  ; 5 uses
   %15 = alloca %struct.SDL_GPUTextureSamplerBinding, align 8 ; 7 uses
   %16 = alloca %struct.BlitFragmentUniforms, align 16 ; 10 uses
@@ -224,18 +224,19 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.j = load i32, ptr %i.i, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %13, i64 32
-  store i32 %i.j, ptr %i.k, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %13, i64 16
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 68
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.l, ptr noundef nonnull align 4 dereferenceable(16) %i.m, i64 16, i1 false)
-  %17 = getelementptr inbounds nuw i8, ptr %13, i64 36
-  store i32 0, ptr %17, align 4
+  %17 = freeze i32 %i.j
+  %18 = zext i32 %17 to i64
+  store i64 %18, ptr %i.k, align 8
   %i.n = load ptr, ptr %i.b, align 8
   store ptr %i.n, ptr %13, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.p = getelementptr inbounds nuw i8, ptr %13, i64 8
   %i.q = load <2 x i32>, ptr %i.o, align 8
-  store <2 x i32> %i.q, ptr %i.p, align 8
+  %19 = freeze <2 x i32> %i.q
+  store <2 x i32> %19, ptr %i.p, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 92
   %i.s = load i8, ptr %i.r, align 4, !range !4, !noundef !5
   %i.t = getelementptr inbounds nuw i8, ptr %13, i64 56

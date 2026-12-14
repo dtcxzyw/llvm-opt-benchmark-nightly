@@ -205,8 +205,8 @@ bb.a:
   %i.d = and i64 %i.c, 15                         ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 %i.d ; 81 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(944) %i.f, i8 0, i64 944, i1 false)
+  %2 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store i64 947, ptr %2, align 8, !tbaa !32
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 40
   store ptr %0, ptr %i.g, align 8, !tbaa !28
@@ -224,12 +224,14 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %i.e, i64 72
   store i64 4095, ptr %i.n, align 8, !tbaa !60
   %i.o = load i32, ptr getelementptr inbounds nuw (i8, ptr @mparams, i64 40), align 8, !tbaa !43
+  %.fr = freeze i32 %i.o
   %i.p = getelementptr inbounds nuw i8, ptr %i.e, i64 896
   %i.q = getelementptr inbounds nuw i8, ptr %i.e, i64 936
   %i.r = getelementptr inbounds nuw i8, ptr %i.e, i64 944 ; 2 uses
-  %i.s = or i32 %i.o, 4
+  %i.s = or i32 %.fr, 4
+  %3 = zext i32 %i.s to i64
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.q, i8 0, i64 16, i1 false), !tbaa !137
-  store i32 %i.s, ptr %i.p, align 8, !tbaa !22
+  store i64 %3, ptr %i.p, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %i.e, i64 88 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.e, i64 112
   store ptr %i.t, ptr %i.u, align 8, !tbaa !30

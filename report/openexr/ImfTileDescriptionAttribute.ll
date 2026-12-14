@@ -202,21 +202,24 @@ bb.a:
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 24
   %i.r = load ptr, ptr %i.q, align 8
   %i.s = call noundef zeroext i1 %i.r(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef nonnull align 1 dereferenceable(1) %i.c, i32 noundef 1), !inline_history !28 ; 0 uses
-  %i.t = load i8, ptr %i.c, align 1, !tbaa !17    ; 2 uses
+  %i.t = load i8, ptr %i.c, align 1, !tbaa !17
+  %.fr8 = freeze i8 %i.t                          ; 2 uses
+  %4 = and i8 %.fr8, 15
+  %spec.store.select = call i8 @llvm.umin.i8(i8 %4, i8 3)
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %4 = and i8 %i.t, 15
-  %5 = lshr i8 %i.t, 4
-  %6 = insertelement <2 x i8> poison, i8 %4, i64 0
-  %7 = insertelement <2 x i8> %6, i8 %5, i64 1
-  %8 = call <2 x i8> @llvm.umin.v2i8(<2 x i8> %7, <2 x i8> <i8 3, i8 2>)
-  %9 = zext nneg <2 x i8> %8 to <2 x i32>
-  store <2 x i32> %9, ptr %i.u, align 8, !tbaa !17
+  %5 = lshr i8 %.fr8, 4
+  %spec.store.select1 = call i8 @llvm.umin.i8(i8 %5, i8 2)
+  %6 = zext nneg i8 %spec.store.select to i64
+  %7 = zext nneg i8 %spec.store.select1 to i64
+  %8 = shl nuw nsw i64 %7, 32
+  %9 = or disjoint i64 %8, %6
+  store i64 %9, ptr %i.u, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #14
   ret void
 }
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x i8> @llvm.umin.v2i8(<2 x i8>, <2 x i8>) #13
+declare i8 @llvm.umin.i8(i8, i8) #13
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   %i.s = getelementptr inbounds nuw i8, ptr %4, i64 88
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !67   ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 8 ; 2 uses
-  %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 12 ; 2 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 12
   %i.w = load i32, ptr %i.v, align 4, !tbaa !98
   %i.x = icmp eq i32 %i.w, 1
   br i1 %i.x, label %bb.g, label %bb.k
@@ -231,8 +231,9 @@ bb.j:                                             ; preds = %bb.e
   br label %bb.s
 
 bb.k:                                             ; preds = %bb.g, %bb.f
-  store i32 1, ptr %i.v, align 4, !tbaa !98
-  store i32 %2, ptr %i.u, align 8, !tbaa !72
+  %5 = zext i32 %2 to i64
+  %6 = or disjoint i64 %5, 4294967296
+  store i64 %6, ptr %i.u, align 8
   %i.ad = load ptr, ptr %i.t, align 8, !tbaa !71  ; 2 uses
   %.not = icmp eq ptr %i.ad, null
   br i1 %.not, label %bb.m, label %bb.l

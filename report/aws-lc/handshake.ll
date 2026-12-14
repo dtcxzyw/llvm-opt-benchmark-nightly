@@ -56,11 +56,13 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 1592 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %i.i, i8 0, i64 128, i1 false), !tbaa !98
   %i.k = load i32, ptr %i.j, align 8
-  %i.l = and i32 %i.k, -33554432
-  store i32 %i.l, ptr %i.j, align 8
-  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 1596
+  %.fr = freeze i32 %i.k
+  %i.l = and i32 %.fr, -33554432
+  %2 = zext i32 %i.l to i64
+  store i64 %2, ptr %i.j, align 8
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 1600
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 1636
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(47) %i.m, i8 0, i64 47, i1 false), !tbaa !98
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(43) %i.m, i8 0, i64 43, i1 false), !tbaa !98
   %i.o = tail call i32 @RAND_bytes(ptr noundef nonnull %i.n, i64 noundef 7) #11 ; 0 uses
   ret void
 }

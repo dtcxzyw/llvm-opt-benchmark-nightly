@@ -202,7 +202,7 @@ bb.a:
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !31   ; 3 uses
   %i.f = zext i16 %i.b to i64
   %i.g = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.f ; 2 uses
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 186 ; 3 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 186 ; 2 uses
   %i.i = load i16, ptr %i.h, align 2, !tbaa !11
   %i.j = zext i16 %i.i to i32                     ; 2 uses
   %i.k = and i32 %i.j, 1
@@ -288,11 +288,14 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %i.as = or disjoint i16 %i.ar, 23296
   store i16 %i.as, ptr %i.aa, align 4, !tbaa !11
   %i.at = load i16, ptr %i.ad, align 2, !tbaa !11
-  store i16 %i.at, ptr %i.a, align 8, !tbaa !11
   %1 = shl nuw nsw i32 %.075, 5
   %2 = or i32 %1, %.074
-  %3 = trunc nuw nsw i32 %2 to i16
-  store i16 %3, ptr %i.h, align 2, !tbaa !11
+  %.fr = freeze i32 %2
+  %3 = freeze i16 %i.at
+  %4 = zext i16 %3 to i32
+  %5 = shl i32 %.fr, 16
+  %6 = or disjoint i32 %5, %4
+  store i32 %6, ptr %i.a, align 8
   br label %.thread
 
 bb.j:                                             ; preds = %bb.e

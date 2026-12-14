@@ -204,7 +204,7 @@ _ZN7testing15AssertionResultD2Ev.exit33:          ; preds = %bb.ak, %.noexc.i.i2
   %i.bu = add nsw i32 %i.bt, 1
   store i32 %i.bu, ptr %i.a, align 4, !tbaa !36
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #25
-  %i.bv = add nsw i32 %.sroa.037.0.extract.trunc55, 1 ; 2 uses
+  %i.bv = add i32 %.sroa.037.0.extract.trunc55, 1 ; 2 uses
   %.sroa.037.0.insert.ext = zext i32 %i.bv to i64
   %.sroa.037.0.insert.mask = and i64 %.sroa.037.054, -4294967296 ; 2 uses
   %.sroa.037.0.insert.insert = or disjoint i64 %.sroa.037.0.insert.mask, %.sroa.037.0.insert.ext
@@ -607,7 +607,7 @@ bb.b:                                             ; preds = %_ZN7testing15Assert
   ret void
 
 bb.c:                                             ; preds = %bb.a, %_ZN7testing15AssertionResultD2Ev.exit76
-  %.sroa.080.094 = phi i32 [ 0, %bb.a ], [ %9, %_ZN7testing15AssertionResultD2Ev.exit76 ]
+  %.sroa.079.094 = phi i64 [ 429496729600, %bb.a ], [ %.sroa.079.0.insert.ext, %_ZN7testing15AssertionResultD2Ev.exit76 ]
   %.sroa.8.093 = phi i64 [ 6364136223846793006, %bb.a ], [ %i.k, %_ZN7testing15AssertionResultD2Ev.exit76 ] ; 2 uses
   %i.h = mul i64 %.sroa.8.093, 6364136223846793005
   %i.i = add i64 %i.h, 1                          ; 2 uses
@@ -1010,8 +1010,9 @@ bb.au:                                            ; preds = %bb.ar
 
 _ZN7testing15AssertionResultD2Ev.exit76:          ; preds = %bb.aq, %.noexc.i.i72, %bb.as, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i74
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #25
-  %9 = add nuw nsw i32 %.sroa.080.094, 1          ; 2 uses
-  %.not = icmp eq i32 %9, 100
+  %9 = add nuw nsw i64 %.sroa.079.094, 1
+  %.sroa.079.0.insert.ext = and i64 %9, 4294967295 ; 2 uses
+  %.not = icmp eq i64 %.sroa.079.0.insert.ext, 100
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.av:                                            ; preds = %bb.ap, %bb.u

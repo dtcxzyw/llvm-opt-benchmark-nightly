@@ -204,13 +204,17 @@ _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_N
   br label %bb.ch
 
 bb.ch:                                            ; preds = %.noexc233, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit.i222
-  %.sroa.07.0.i = phi ptr [ %.sroa.0.010.i, %.noexc233 ], [ %.19.i.i.i.i215, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit.i222 ] ; 3 uses
+  %.sroa.07.0.i = phi ptr [ %.sroa.0.010.i, %.noexc233 ], [ %.19.i.i.i.i215, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit.i222 ] ; 2 uses
   %i.sp = getelementptr inbounds nuw i8, ptr %.sroa.07.0.i, i64 64
   store double %i.qp, ptr %i.sp, align 8, !tbaa !17
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.07.0.i, i64 72
-  store i32 %i.qs, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !54
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.07.0.i, i64 76
-  store i32 %i.qv, ptr %.sroa.6.0..sroa_idx, align 4, !tbaa !56
+  %10 = freeze i32 %i.qs
+  %11 = zext i32 %10 to i64
+  %12 = freeze i32 %i.qv
+  %13 = zext i32 %12 to i64
+  %14 = shl nuw i64 %13, 32
+  %15 = or disjoint i64 %14, %11
+  store i64 %15, ptr %.sroa.5.0..sroa_idx, align 8
   %i.sq = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef %.sroa.0257.0370) #29 ; 2 uses
   %.not317 = icmp eq ptr %i.sq, %i.cc
   br i1 %.not317, label %._crit_edge374, label %.lr.ph373

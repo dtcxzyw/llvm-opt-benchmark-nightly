@@ -202,7 +202,8 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   store i64 5, ptr %.sroa.530.0..sroa_idx.i, align 8, !noalias !772
   store ptr @37, ptr %.sroa.7.0..sroa_idx.i, align 8, !noalias !772
   store i64 13, ptr %.sroa.8.0..sroa_idx.i, align 8, !noalias !772
-  store <2 x i32> %i.at, ptr %.sroa.9.0..sroa_idx.i, align 8, !noalias !772
+  %1 = freeze <2 x i32> %i.at
+  store <2 x i32> %1, ptr %.sroa.9.0..sroa_idx.i, align 8, !noalias !772
   %.sroa.13.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 80
   store ptr @28, ptr %.sroa.13.0..sroa_idx.i, align 8, !noalias !772
   %.sroa.15.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 88
@@ -259,7 +260,8 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   store i64 5, ptr %.sroa.551.0..sroa_idx.i, align 8, !noalias !772
   store ptr @37, ptr %.sroa.752.0..sroa_idx.i, align 8, !noalias !772
   store i64 13, ptr %.sroa.853.0..sroa_idx.i, align 8, !noalias !772
-  store <2 x i32> %i.bd, ptr %.sroa.954.0..sroa_idx.i, align 8, !noalias !772
+  %2 = freeze <2 x i32> %i.bd
+  store <2 x i32> %2, ptr %.sroa.954.0..sroa_idx.i, align 8, !noalias !772
   %.sroa.1356.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 80
   store ptr @36, ptr %.sroa.1356.0..sroa_idx.i, align 8, !noalias !772
   %.sroa.1557.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 88
@@ -662,7 +664,7 @@ bb.a:
   %i.s = alloca [64 x i8], align 8                ; 12 uses
   %i.t = alloca [32 x i8], align 8                ; 8 uses
   %i.u = alloca [40 x i8], align 8                ; 6 uses
-  %i.v = alloca [4736 x i8], align 8              ; 13 uses
+  %i.v = alloca [4736 x i8], align 8              ; 12 uses
   %i.w = alloca [4776 x i8], align 8              ; 7 uses
   %i.x = alloca [48 x i8], align 8                ; 6 uses
   %i.y = alloca [184 x i8], align 8               ; 6 uses
@@ -1065,6 +1067,8 @@ bb.ao:                                            ; preds = %bb.al
   %.pre81.i = load ptr, ptr %.phi.trans.insert80.i, align 8, !noalias !1658
   %.phi.trans.insert82.i = getelementptr inbounds nuw i8, ptr %1, i64 6672
   %.pre83.i = load i8, ptr %.phi.trans.insert82.i, align 8, !range !18, !noalias !1658
+  %3 = zext nneg i8 %.pre83.i to i16
+  %4 = shl nuw nsw i16 %3, 8
   br label %bb.ap
 
 bb.ap:                                            ; preds = %._crit_edge.i, %.thread.i.i
@@ -1072,7 +1076,7 @@ bb.ap:                                            ; preds = %._crit_edge.i, %.th
   %i.eu = phi ptr [ %i.en, %.thread.i.i ], [ %i.cp, %._crit_edge.i ] ; 3 uses
   %i.ev = phi ptr [ %i.ep, %.thread.i.i ], [ %.phi.trans.insert.i, %._crit_edge.i ] ; 3 uses
   %i.ew = phi ptr [ %i.eq, %.thread.i.i ], [ %i.el, %._crit_edge.i ] ; 3 uses
-  %3 = phi i8 [ 0, %.thread.i.i ], [ %.pre83.i, %._crit_edge.i ]
+  %5 = phi i16 [ 0, %.thread.i.i ], [ %4, %._crit_edge.i ]
   %i.ex = phi ptr [ %i.eo, %.thread.i.i ], [ %.pre81.i, %._crit_edge.i ]
   %i.ey = phi ptr [ %.sroa.11.0..sroa_idx.i.i, %.thread.i.i ], [ %.phi.trans.insert.i.i, %._crit_edge.i ] ; 3 uses
   %i.ez = phi ptr [ %i.er, %.thread.i.i ], [ %i.es, %._crit_edge.i ] ; 4 uses
@@ -1121,10 +1125,8 @@ bb.as:                                            ; preds = %bb.ap
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.fr, ptr noundef nonnull readonly align 8 dereferenceable(48) %i.x, i64 48, i1 false), !alias.scope !1663, !noalias !1658
   %i.fs = getelementptr inbounds nuw i8, ptr %i.v, i64 4720
   store ptr %i.ex, ptr %i.fs, align 8, !alias.scope !1662, !noalias !1658
-  %4 = getelementptr inbounds nuw i8, ptr %i.v, i64 4729
-  store i8 %3, ptr %4, align 1, !alias.scope !1662, !noalias !1658
   %i.ft = getelementptr inbounds nuw i8, ptr %i.v, i64 4728
-  store i8 0, ptr %i.ft, align 8, !alias.scope !1662, !noalias !1658
+  store i16 %5, ptr %i.ft, align 8, !alias.scope !1662, !noalias !1658
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u), !noalias !1658
   %i.fu = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !1658
   %i.fv = icmp samesign ult i64 %i.fu, 2

@@ -202,7 +202,7 @@ bb.g:                                             ; preds = %bb.e, %bb.d
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 120
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !48
   call void @ARKodeButcherTable_Free(ptr noundef %i.an) #5
-  %i.ao = load ptr, ptr %i.d, align 8, !tbaa !10  ; 6 uses
+  %i.ao = load ptr, ptr %i.d, align 8, !tbaa !10  ; 5 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 120
   store ptr null, ptr %i.ap, align 8, !tbaa !48
   %i.aq = load i64, ptr %i.f, align 8, !tbaa !45
@@ -307,9 +307,11 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.n
   %i.cc = getelementptr inbounds nuw i8, ptr %i.ao, i64 96
-  store i32 %1, ptr %i.cc, align 8, !tbaa !42
-  %5 = getelementptr inbounds nuw i8, ptr %i.ao, i64 100
-  store i32 %2, ptr %5, align 4, !tbaa !43
+  %5 = zext i32 %1 to i64
+  %6 = zext i32 %2 to i64
+  %7 = shl nuw i64 %6, 32
+  %8 = or disjoint i64 %7, %5
+  store i64 %8, ptr %i.cc, align 8
   %i.cd = call ptr @ARKodeButcherTable_Copy(ptr noundef nonnull %4) #5 ; 2 uses
   %i.ce = load ptr, ptr %i.d, align 8, !tbaa !10
   %i.cf = getelementptr inbounds nuw i8, ptr %i.ce, i64 112

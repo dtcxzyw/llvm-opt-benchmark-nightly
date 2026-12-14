@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %bb.f
   br label %_ZL9hb_memsetPvij.exit
 
 _ZL9hb_memsetPvij.exit:                           ; preds = %bb.f, %bb.g
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 28
   %i.r = load i32, ptr %i.q, align 4, !tbaa !82   ; 2 uses
   %.not.i32 = icmp eq i32 %i.r, 0
   %i.s = add i32 %i.r, 1
@@ -212,11 +212,13 @@ _ZL9hb_memsetPvij.exit:                           ; preds = %bb.f, %bb.g
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !83   ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 0, ptr %i.v, align 8, !tbaa !84
   store i32 0, ptr %i.i, align 4, !tbaa !81
   %notmask = shl nsw i32 -1, %narrow.i
-  %i.w = xor i32 %notmask, -1
-  store i32 %i.w, ptr %i.q, align 4, !tbaa !82
+  %notmask.fr = freeze i32 %notmask
+  %i.w = xor i32 %notmask.fr, -1
+  %2 = zext i32 %i.w to i64
+  %3 = shl nuw i64 %2, 32
+  store i64 %3, ptr %i.v, align 8
   %i.x = icmp eq i32 %i.l, 0
   br i1 %i.x, label %_ZN12hb_hashmap_tIjjLb0EE9prime_forEj.exit, label %bb.h, !prof !11
 

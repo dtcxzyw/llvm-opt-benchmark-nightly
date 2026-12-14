@@ -28,7 +28,7 @@ bb.a:
   %i.h = alloca [4 x i8], align 4                 ; 5 uses
   %i.i = alloca [4 x i8], align 4                 ; 5 uses
   %i.j = alloca [40 x i8], align 8                ; 4 uses
-  %i.k = alloca [80 x i8], align 8                ; 12 uses
+  %i.k = alloca [80 x i8], align 8                ; 11 uses
   %i.l = alloca [40 x i8], align 8                ; 5 uses
   %i.m = alloca [40 x i8], align 8                ; 5 uses
   %i.n = alloca [40 x i8], align 8                ; 4 uses
@@ -93,9 +93,10 @@ _RNvXsf_NtNtCseSCJ3UB48O9_10proc_macro6bridge3rpcmINtB5_6DecodeuE6decodeCsaYD8yE
 
 .noexc26.i.i:                                     ; preds = %_RNvXsf_NtNtCseSCJ3UB48O9_10proc_macro6bridge3rpcmINtB5_6DecodeuE6decodeCsaYD8yEaBVbr_12logos_derive.exit.i.i.i.i.i.i.i.i.i
   %i.aw = getelementptr inbounds nuw i8, ptr %i.as, i64 4
-  %.sroa.0.0.copyload.i.i.i.i.i.i.i.i.i.i = load i32, ptr %i.i, align 4, !noalias !29 ; 2 uses
+  %.sroa.0.0.copyload.i.i.i.i.i.i.i.i.i.i = load i32, ptr %i.i, align 4, !noalias !29
+  %2 = freeze i32 %.sroa.0.0.copyload.i.i.i.i.i.i.i.i.i.i ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !29
-  %.not.i.i.i.i.i.i.i.i.i = icmp eq i32 %.sroa.0.0.copyload.i.i.i.i.i.i.i.i.i.i, 0
+  %.not.i.i.i.i.i.i.i.i.i = icmp eq i32 %2, 0
   br i1 %.not.i.i.i.i.i.i.i.i.i, label %.invoke.i.i, label %_RNvXs9_NtNtCseSCJ3UB48O9_10proc_macro6bridge6clientNtB5_4SpanINtNtB7_3rpc6DecodeuE6decodeCsaYD8yEaBVbr_12logos_derive.exit.i.i.i.i.i.i.i
 
 _RNvXs9_NtNtCseSCJ3UB48O9_10proc_macro6bridge6clientNtB5_4SpanINtNtB7_3rpc6DecodeuE6decodeCsaYD8yEaBVbr_12logos_derive.exit.i.i.i.i.i.i.i: ; preds = %.noexc26.i.i
@@ -111,9 +112,10 @@ _RNvXsf_NtNtCseSCJ3UB48O9_10proc_macro6bridge3rpcmINtB5_6DecodeuE6decodeCsaYD8yE
 
 .noexc29.i.i:                                     ; preds = %_RNvXsf_NtNtCseSCJ3UB48O9_10proc_macro6bridge3rpcmINtB5_6DecodeuE6decodeCsaYD8yEaBVbr_12logos_derive.exit.i.i1.i.i.i.i.i.i.i
   %i.az = getelementptr inbounds nuw i8, ptr %i.as, i64 8
-  %.sroa.0.0.copyload.i.i.i2.i.i.i.i.i.i.i = load i32, ptr %i.h, align 4, !noalias !29 ; 2 uses
+  %.sroa.0.0.copyload.i.i.i2.i.i.i.i.i.i.i = load i32, ptr %i.h, align 4, !noalias !29
+  %3 = freeze i32 %.sroa.0.0.copyload.i.i.i2.i.i.i.i.i.i.i ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !29
-  %.not.i.i3.i.i.i.i.i.i.i = icmp eq i32 %.sroa.0.0.copyload.i.i.i2.i.i.i.i.i.i.i, 0
+  %.not.i.i3.i.i.i.i.i.i.i = icmp eq i32 %3, 0
   br i1 %.not.i.i3.i.i.i.i.i.i.i, label %.invoke.i.i, label %_RNvXs9_NtNtCseSCJ3UB48O9_10proc_macro6bridge6clientNtB5_4SpanINtNtB7_3rpc6DecodeuE6decodeCsaYD8yEaBVbr_12logos_derive.exit4.i.i.i.i.i.i.i
 
 _RNvXs9_NtNtCseSCJ3UB48O9_10proc_macro6bridge6clientNtB5_4SpanINtNtB7_3rpc6DecodeuE6decodeCsaYD8yEaBVbr_12logos_derive.exit4.i.i.i.i.i.i.i: ; preds = %.noexc29.i.i
@@ -179,9 +181,11 @@ _RNvXs7_NtNtCseSCJ3UB48O9_10proc_macro6bridge3rpcTINtB7_11ExpnGlobalsNtNtB7_6cli
   %i.bg = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   store <2 x ptr> %i.aq, ptr %i.bg, align 8, !noalias !28
   %.sroa.411.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.k, i64 64
-  store i32 %.sroa.0.0.copyload.i.i.i.i.i.i.i.i.i.i, ptr %.sroa.411.0..sroa_idx.i.i.i.i.i, align 8, !noalias !28
-  %.sroa.411.sroa.2.0..sroa.411.0..sroa_idx.sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.k, i64 68
-  store i32 %.sroa.0.0.copyload.i.i.i2.i.i.i.i.i.i.i, ptr %.sroa.411.sroa.2.0..sroa.411.0..sroa_idx.sroa_idx.i.i.i.i.i, align 4, !noalias !28
+  %4 = zext i32 %2 to i64
+  %5 = zext i32 %3 to i64
+  %6 = shl nuw i64 %5, 32
+  %7 = or disjoint i64 %6, %4
+  store i64 %7, ptr %.sroa.411.0..sroa_idx.i.i.i.i.i, align 8, !noalias !28
   %.sroa.411.sroa.3.0..sroa.411.0..sroa_idx.sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.k, i64 72
   store i32 %.sroa.0.0.copyload.i.i.i6.i.i.i.i.i.i.i, ptr %.sroa.411.sroa.3.0..sroa.411.0..sroa_idx.sroa_idx.i.i.i.i.i, align 8, !noalias !28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !28

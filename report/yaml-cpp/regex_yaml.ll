@@ -66,9 +66,8 @@ define void @_ZN4YAML5RegExC2Ec(ptr nofree noundef nonnull writeonly align 8 cap
 bb.a:
   store i32 1, ptr %0, align 8, !tbaa !19
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i8 %1, ptr %i.a, align 4, !tbaa !20
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 5
-  store i8 0, ptr %2, align 1, !tbaa !21
+  %2 = zext i8 %1 to i16
+  store i16 %2, ptr %i.a, align 4
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false)
   ret void
@@ -79,9 +78,11 @@ define void @_ZN4YAML5RegExC2Ecc(ptr nofree noundef nonnull writeonly align 8 ca
 bb.a:
   store i32 2, ptr %0, align 8, !tbaa !19
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i8 %1, ptr %i.a, align 4, !tbaa !20
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 5
-  store i8 %2, ptr %3, align 1, !tbaa !21
+  %3 = zext i8 %1 to i16
+  %4 = zext i8 %2 to i16
+  %5 = shl nuw i16 %4, 8
+  %6 = or disjoint i16 %5, %3
+  store i16 %6, ptr %i.a, align 4
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false)
   ret void

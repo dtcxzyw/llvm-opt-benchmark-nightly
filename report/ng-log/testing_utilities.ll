@@ -204,9 +204,9 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #5
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN5nglog14CapturedStreamC2EiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(40) initializes((0, 8)) %0, i32 noundef %1, ptr nofreeobj noundef align 8 dereferenceable(32) %2) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  store i32 %1, ptr %0, align 8, !tbaa !62
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
-  store i32 -1, ptr %3, align 4, !tbaa !63
+  %3 = zext i32 %1 to i64
+  %4 = or disjoint i64 %3, -4294967296
+  store i64 %4, ptr %0, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   store ptr %i.b, ptr %i.a, align 8, !tbaa !49
@@ -258,7 +258,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.d, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  tail call void @_ZN5nglog5tools14FileDescriptorD2Ev(ptr noundef nonnull align 4 dead_on_return(4) dereferenceable(4) %3) #31
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 4
+  tail call void @_ZN5nglog5tools14FileDescriptorD2Ev(ptr noundef nonnull align 4 dead_on_return(4) dereferenceable(4) %5) #31
   resume { ptr, i32 } %i.n
 }
 
@@ -272,9 +273,9 @@ bb.a:
   %5 = alloca %"class.nglog::LogMessageFatal", align 8 ; 6 uses
   %6 = alloca %"class.nglog::LogMessageFatal", align 8 ; 6 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 4 uses
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !63
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !61
   %.not64 = icmp eq i32 %i.b, -1
-  br i1 %.not64, label %.critedge, label %bb.b, !prof !64
+  br i1 %.not64, label %.critedge, label %bb.b, !prof !62
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #31
@@ -291,7 +292,7 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit: ; preds = %bb.c
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit54 unwind label %bb.e ; 0 uses
 
 _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit54: ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit
-  %i.f = load i32, ptr %0, align 8, !tbaa !62
+  %i.f = load i32, ptr %0, align 8, !tbaa !64
   %i.g = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) %i.c, i32 noundef %i.f)
           to label %bb.d unwind label %bb.e
 
@@ -309,9 +310,9 @@ bb.e:                                             ; preds = %bb.d, %_ZStlsISt11c
   br label %.invoke
 
 .critedge:                                        ; preds = %bb.a
-  %i.j = load i32, ptr %0, align 8, !tbaa !62
+  %i.j = load i32, ptr %0, align 8, !tbaa !64
   %i.k = tail call i32 @dup(i32 noundef %i.j) #31 ; 2 uses
-  %i.l = load i32, ptr %i.a, align 4, !tbaa !63   ; 2 uses
+  %i.l = load i32, ptr %i.a, align 4, !tbaa !61   ; 2 uses
   %.not.i.i.i.i = icmp eq i32 %i.l, -1
   br i1 %.not.i.i.i.i, label %_ZN5nglog5tools14FileDescriptor5resetEi.exit, label %bb.f
 
@@ -328,7 +329,7 @@ bb.g:                                             ; preds = %bb.f
   unreachable
 
 _ZN5nglog5tools14FileDescriptor5resetEi.exit:     ; preds = %.critedge, %bb.f
-  store i32 %i.k, ptr %i.a, align 4, !tbaa !63
+  store i32 %i.k, ptr %i.a, align 4, !tbaa !61
   %.not65 = icmp eq i32 %i.k, -1
   br i1 %.not65, label %bb.h, label %.critedge46, !prof !66
 
@@ -356,7 +357,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !51
   %i.u = tail call i32 (ptr, i32, ...) @open(ptr noundef %i.t, i32 noundef 577, i32 noundef 384) ; 4 uses
-  store i32 %i.u, ptr %3, align 4, !tbaa !63
+  store i32 %i.u, ptr %3, align 4, !tbaa !61
   %.not66 = icmp eq i32 %i.u, -1
   br i1 %.not66, label %bb.k, label %.critedge49, !prof !66
 
@@ -387,7 +388,7 @@ bb.o:                                             ; preds = %bb.m, %bb.l
 
 .critedge49:                                      ; preds = %.critedge46
   %i.y = tail call i32 @fflush(ptr noundef null)  ; 0 uses
-  %i.z = load i32, ptr %0, align 8, !tbaa !62
+  %i.z = load i32, ptr %0, align 8, !tbaa !64
   %i.aa = tail call i32 @dup2(i32 noundef %i.u, i32 noundef %i.z) #31
   %.not = icmp eq i32 %i.aa, -1
   br i1 %.not, label %bb.p, label %.critedge51, !prof !66
@@ -505,7 +506,7 @@ bb.ae:                                            ; preds = %.invoke
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden void @_ZN5nglog5tools14FileDescriptorD2Ev(ptr noundef nonnull align 4 dead_on_return(4) dereferenceable(4) %0) unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = load i32, ptr %0, align 4, !tbaa !63     ; 2 uses
+  %i.a = load i32, ptr %0, align 4, !tbaa !61     ; 2 uses
   %.not.i = icmp eq i32 %i.a, -1
   br i1 %.not.i, label %_ZN5nglog5tools14FileDescriptor10safe_closeEv.exit, label %bb.b
 
@@ -564,14 +565,14 @@ define hidden void @_ZN5nglog14CapturedStream11StopCaptureEv(ptr nofree noundef 
 bb.a:
   %1 = alloca %"class.nglog::LogMessageFatal", align 8 ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !63
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !61
   %.not7 = icmp eq i32 %i.b, -1
   br i1 %.not7, label %.critedge, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call i32 @fflush(ptr noundef null)  ; 0 uses
-  %i.d = load i32, ptr %i.a, align 4, !tbaa !63
-  %i.e = load i32, ptr %0, align 8, !tbaa !62
+  %i.d = load i32, ptr %i.a, align 4, !tbaa !61
+  %i.e = load i32, ptr %0, align 8, !tbaa !64
   %i.f = tail call i32 @dup2(i32 noundef %i.d, i32 noundef %i.e) #31
   %.not = icmp eq i32 %i.f, -1
   br i1 %.not, label %bb.c, label %.critedge, !prof !66
@@ -773,7 +774,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr @stderr, align 8, !tbaa !47
   %i.f = tail call i32 @fileno(ptr noundef %i.e) #31
   %.not = icmp eq i32 %0, %i.f
-  br i1 %.not, label %.critedge, label %bb.c, !prof !64
+  br i1 %.not, label %.critedge, label %bb.c, !prof !62
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #31
@@ -921,7 +922,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i.i: ; preds = %bb.l, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i
   %i.ao = getelementptr inbounds nuw i8, ptr %i.ah, i64 4 ; 2 uses
-  %i.ap = load i32, ptr %i.ao, align 4, !tbaa !63 ; 2 uses
+  %i.ap = load i32, ptr %i.ao, align 4, !tbaa !61 ; 2 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq i32 %i.ap, -1
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZNSt10unique_ptrIN5nglog14CapturedStreamESt14default_deleteIS1_EEaSEOS4_.exit, label %bb.m
 
@@ -958,7 +959,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i: ; preds = %bb.o, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i
   %i.az = getelementptr inbounds nuw i8, ptr %.pr, i64 4 ; 2 uses
-  %i.ba = load i32, ptr %i.az, align 4, !tbaa !63 ; 2 uses
+  %i.ba = load i32, ptr %i.az, align 4, !tbaa !61 ; 2 uses
   %.not.i.i.i.i.i = icmp eq i32 %i.ba, -1
   br i1 %.not.i.i.i.i.i, label %_ZNKSt14default_deleteIN5nglog14CapturedStreamEEclEPS1_.exit.i, label %bb.p
 
@@ -1150,7 +1151,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr @stderr, align 8, !tbaa !47
   %i.f = tail call i32 @fileno(ptr noundef %i.e) #31
   %.not = icmp eq i32 %1, %i.f
-  br i1 %.not, label %.critedge, label %bb.c, !prof !64
+  br i1 %.not, label %.critedge, label %bb.c, !prof !62
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #31
@@ -1409,7 +1410,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i: ; preds = %bb.u, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bq, i64 4 ; 2 uses
-  %i.by = load i32, ptr %i.bx, align 4, !tbaa !63 ; 2 uses
+  %i.by = load i32, ptr %i.bx, align 4, !tbaa !61 ; 2 uses
   %.not.i.i.i.i.i27 = icmp eq i32 %i.by, -1
   br i1 %.not.i.i.i.i.i27, label %_ZNKSt14default_deleteIN5nglog14CapturedStreamEEclEPS1_.exit.i, label %bb.v
 
@@ -1812,7 +1813,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i.i: ; preds = %bb.b, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i
   %i.m = getelementptr inbounds nuw i8, ptr %i.f, i64 4 ; 2 uses
-  %i.n = load i32, ptr %i.m, align 4, !tbaa !63   ; 2 uses
+  %i.n = load i32, ptr %i.m, align 4, !tbaa !61   ; 2 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq i32 %i.n, -1
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZNKSt14default_deleteIN5nglog14CapturedStreamEEclEPS1_.exit.i.i.i.i, label %bb.c
 
@@ -1863,7 +1864,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i: ; preds = %bb.b, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
-  %i.i = load i32, ptr %i.h, align 4, !tbaa !63   ; 2 uses
+  %i.i = load i32, ptr %i.h, align 4, !tbaa !61   ; 2 uses
   %.not.i.i.i.i = icmp eq i32 %i.i, -1
   br i1 %.not.i.i.i.i, label %_ZNKSt14default_deleteIN5nglog14CapturedStreamEEclEPS1_.exit, label %bb.c
 
@@ -1938,9 +1939,9 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %._cri
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 %i.m
   store i8 0, ptr %i.p, align 1, !tbaa !54
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #31
-  store i32 %i.c, ptr %i.b, align 8, !tbaa !62
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 4 ; 2 uses
-  store i32 -1, ptr %4, align 4, !tbaa !63
+  %4 = zext i32 %i.c to i64
+  %5 = or disjoint i64 %4, -4294967296
+  store i64 %5, ptr %i.b, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 5 uses
   store ptr %i.r, ptr %i.q, align 8, !tbaa !49
@@ -1987,7 +1988,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.f, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
-  call void @_ZN5nglog5tools14FileDescriptorD2Ev(ptr noundef nonnull align 4 dead_on_return(4) dereferenceable(4) %4) #31
+  %6 = getelementptr inbounds nuw i8, ptr %i.b, i64 4
+  call void @_ZN5nglog5tools14FileDescriptorD2Ev(ptr noundef nonnull align 4 dead_on_return(4) dereferenceable(4) %6) #31
   %i.af = load ptr, ptr %3, align 8, !tbaa !51    ; 2 uses
   %i.ag = icmp eq ptr %i.af, %i.d
   br i1 %i.ag, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit9, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i7
@@ -2099,7 +2101,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i.i.i: ; preds = %bb.g, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i.i
   %i.ac = getelementptr inbounds nuw i8, ptr %i.v, i64 4 ; 2 uses
-  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !63 ; 2 uses
+  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !61 ; 2 uses
   %.not.i.i.i.i.i.i.i.i.i = icmp eq i32 %i.ad, -1
   br i1 %.not.i.i.i.i.i.i.i.i.i, label %_ZNKSt14default_deleteIN5nglog14CapturedStreamEEclEPS1_.exit.i.i.i.i.i, label %bb.h
 
@@ -2371,7 +2373,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i.i: ; preds = %bb.c, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i
   %i.k = getelementptr inbounds nuw i8, ptr %i.d, i64 4 ; 2 uses
-  %i.l = load i32, ptr %i.k, align 4, !tbaa !63   ; 2 uses
+  %i.l = load i32, ptr %i.k, align 4, !tbaa !61   ; 2 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq i32 %i.l, -1
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZNKSt14default_deleteIN5nglog14CapturedStreamEEclEPS1_.exit.i.i.i.i, label %bb.d
 
@@ -2443,7 +2445,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i.i.i.i: ; preds = %bb.b, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i
   %i.k = getelementptr inbounds nuw i8, ptr %i.d, i64 4 ; 2 uses
-  %i.l = load i32, ptr %i.k, align 4, !tbaa !63   ; 2 uses
+  %i.l = load i32, ptr %i.k, align 4, !tbaa !61   ; 2 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq i32 %i.l, -1
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZNKSt14default_deleteIN5nglog14CapturedStreamEEclEPS1_.exit.i.i.i.i, label %bb.c
 
@@ -2846,7 +2848,7 @@ bb.at:                                            ; preds = %bb.ap, %bb.ao
   %i.ez = load i8, ptr %i.ey, align 1, !tbaa !54  ; 2 uses
   store i8 %i.ez, ptr %i.g, align 1, !tbaa !54
   %i.fa = icmp eq i8 %i.ez, 93
-  br i1 %i.fa, label %_ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED2Ev.exit.thread, label %bb.au, !prof !64
+  br i1 %i.fa, label %_ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED2Ev.exit.thread, label %bb.au, !prof !62
 
 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED2Ev.exit.thread: ; preds = %.critedge73
   store ptr null, ptr %14, align 8, !tbaa !45
@@ -3249,7 +3251,7 @@ _ZNSt15__new_allocatorIiE8allocateEmPKv.exit.i.i.i.i.i: ; preds = %bb.c
   %i.p = ptrtoint ptr %i.m to i64
   %i.q = sub i64 %i.o, %i.p                       ; 4 uses
   %i.r = icmp sgt i64 %i.q, 4
-  br i1 %i.r, label %bb.d, label %bb.e, !prof !64
+  br i1 %i.r, label %bb.d, label %bb.e, !prof !62
 
 bb.d:                                             ; preds = %.noexc12
   tail call void @llvm.memmove.p0.p0.i64(ptr align 4 %i.i, ptr align 4 %i.m, i64 %i.q, i1 false)
@@ -3652,10 +3654,10 @@ attributes #40 = { nounwind willreturn memory(read) }
 !58 = !{!"llvm.loop.mustprogress"}
 !59 = !{!55, !44, i64 16}
 !60 = !{!"_ZTSN5nglog5tools14FileDescriptorE", !8, i64 0}
-!61 = !{!"_ZTSN5nglog14CapturedStreamE", !8, i64 0, !60, i64 4, !50, i64 8}
-!62 = !{!61, !8, i64 0}
-!63 = !{!60, !8, i64 0}
-!64 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!61 = !{!60, !8, i64 0}
+!62 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!63 = !{!"_ZTSN5nglog14CapturedStreamE", !8, i64 0, !60, i64 4, !50, i64 8}
+!64 = !{!63, !8, i64 0}
 !65 = !{!8, !8, i64 0}
 !66 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !67 = !{!"_ZTSSt14_Rb_tree_color", !7, i64 0}
