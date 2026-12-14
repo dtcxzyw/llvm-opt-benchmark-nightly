@@ -204,14 +204,12 @@ _ZNSt10shared_ptrIN7testing8internal15ExpectationBaseEEC2ERKS3_.exit: ; preds = 
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNSt10shared_ptrIN7testing8internal15ExpectationBaseEEC2ERKS3_.exit, %.lr.ph.i.i.i
   %.012.i.i.i = phi ptr [ %i.ab, %.lr.ph.i.i.i ], [ %i.p, %_ZNSt10shared_ptrIN7testing8internal15ExpectationBaseEEC2ERKS3_.exit ] ; 2 uses
-  %.0911.i.i.i = phi ptr [ %i.aa, %.lr.ph.i.i.i ], [ %i.c, %_ZNSt10shared_ptrIN7testing8internal15ExpectationBaseEEC2ERKS3_.exit ] ; 4 uses
+  %.0911.i.i.i = phi ptr [ %i.aa, %.lr.ph.i.i.i ], [ %i.c, %_ZNSt10shared_ptrIN7testing8internal15ExpectationBaseEEC2ERKS3_.exit ] ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1062)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1063)
-  %3 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 8
   %i.z = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !tbaa !69, !alias.scope !1063
-  store ptr null, ptr %3, align 8, !tbaa !121, !alias.scope !1063
   store <2 x ptr> %i.z, ptr %.012.i.i.i, align 8, !tbaa !69, !alias.scope !1062
-  store ptr null, ptr %.0911.i.i.i, align 8, !tbaa !223, !alias.scope !1063
+  store <2 x ptr> splat (ptr null), ptr %.0911.i.i.i, align 8, !tbaa !69, !alias.scope !1063
   %i.aa = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i16 = icmp eq ptr %i.aa, %1
@@ -225,14 +223,12 @@ _ZNSt6vectorISt10shared_ptrIN7testing8internal15ExpectationBaseEESaIS4_EE11_S_re
 
 .lr.ph.i.i.i18:                                   ; preds = %_ZNSt6vectorISt10shared_ptrIN7testing8internal15ExpectationBaseEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit, %.lr.ph.i.i.i18
   %.012.i.i.i19 = phi ptr [ %i.af, %.lr.ph.i.i.i18 ], [ %i.ac, %_ZNSt6vectorISt10shared_ptrIN7testing8internal15ExpectationBaseEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit ] ; 2 uses
-  %.0911.i.i.i20 = phi ptr [ %i.ae, %.lr.ph.i.i.i18 ], [ %1, %_ZNSt6vectorISt10shared_ptrIN7testing8internal15ExpectationBaseEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit ] ; 4 uses
+  %.0911.i.i.i20 = phi ptr [ %i.ae, %.lr.ph.i.i.i18 ], [ %1, %_ZNSt6vectorISt10shared_ptrIN7testing8internal15ExpectationBaseEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit ] ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1064)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1065)
-  %4 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i20, i64 8
   %i.ad = load <2 x ptr>, ptr %.0911.i.i.i20, align 8, !tbaa !69, !alias.scope !1065
-  store ptr null, ptr %4, align 8, !tbaa !121, !alias.scope !1065
   store <2 x ptr> %i.ad, ptr %.012.i.i.i19, align 8, !tbaa !69, !alias.scope !1064
-  store ptr null, ptr %.0911.i.i.i20, align 8, !tbaa !223, !alias.scope !1065
+  store <2 x ptr> splat (ptr null), ptr %.0911.i.i.i20, align 8, !tbaa !69, !alias.scope !1065
   %i.ae = getelementptr inbounds nuw i8, ptr %.0911.i.i.i20, i64 16 ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %.012.i.i.i19, i64 16 ; 2 uses
   %.not.i.i.i21 = icmp eq ptr %i.ae, %i.b

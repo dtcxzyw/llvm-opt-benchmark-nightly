@@ -174,7 +174,7 @@ bb.a:
   %i.a = alloca [6 x ptr], align 16               ; 19 uses
   %1 = alloca %struct.decode_result, align 8      ; 14 uses
   %2 = alloca %struct.tokens, align 8             ; 10 uses
-  %3 = alloca %struct.tokens, align 8             ; 6 uses
+  %3 = alloca %struct.tokens, align 8             ; 5 uses
   %4 = alloca %struct.token, align 8              ; 7 uses
   %i.b = alloca i8, align 1                       ; 5 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 15 uses
@@ -322,10 +322,9 @@ add_token.exit:                                   ; preds = %bb.f, %bb.g
 
 .lr.ph.i:                                         ; preds = %._crit_edge, %.loopexit
   %i.at = phi i64 [ %.pre, %.loopexit ], [ %i.i, %._crit_edge ]
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %i.au = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 2 uses
-  %i.av = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.aw = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %i.au = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %i.av = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 2 uses
+  %i.aw = getelementptr inbounds nuw i8, ptr %3, i64 8
   br label %bb.h
 
 bb.h:                                             ; preds = %handle_unescape.exit.i, %.lr.ph.i
@@ -391,11 +390,10 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %bb.p, %bb.o
   %i.bx = phi ptr [ %i.bw, %bb.p ], [ null, %bb.o ]
   %i.by = call ptr @cli_unescape(ptr noundef %i.bx) #20
-  store i32 20, ptr %5, align 8, !tbaa !24
-  store i32 2, ptr %i.au, align 4, !tbaa !28
+  store i32 20, ptr %i.au, align 8, !tbaa !24
+  store i32 2, ptr %i.av, align 4, !tbaa !28
   store ptr %i.by, ptr %4, align 8, !tbaa !8
-  store i64 1, ptr %i.av, align 8, !tbaa !21
-  store i64 1, ptr %i.aw, align 8, !tbaa !26
+  store <2 x i64> splat (i64 1), ptr %i.aw, align 8, !tbaa !59
   store ptr %4, ptr %3, align 8, !tbaa !22
   %i.bz = add i64 %.020.i, 4
   %i.ca = call fastcc i32 @replace_token_range(ptr noundef nonnull %i.c, i64 noundef %.020.i, i64 noundef %i.bz, ptr noundef nonnull %3)
@@ -404,7 +402,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
 
 bb.r:                                             ; preds = %bb.q
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.13) #20
-  %i.cb = load i32, ptr %i.au, align 4, !tbaa !28
+  %i.cb = load i32, ptr %i.av, align 4, !tbaa !28
   %i.cc = icmp eq i32 %i.cb, 2
   br i1 %i.cc, label %bb.s, label %.sink.split.i.i
 
@@ -807,8 +805,8 @@ bb.ay:                                            ; preds = %.lr.ph198.i.i.4
   br i1 %or.cond11.i.i, label %bb.az, label %.loopexit.i.handle_de.exit_crit_edge.i
 
 .loopexit.i.handle_de.exit_crit_edge.i:           ; preds = %.loopexit.i.i
-  %.pre135.pre.i = load i64, ptr %i.ch, align 8, !tbaa !60
-  %.pre136.pre.i = load i64, ptr %i.ci, align 8, !tbaa !61
+  %.pre135.pre.i = load i64, ptr %i.ch, align 8, !tbaa !61
+  %.pre136.pre.i = load i64, ptr %i.ci, align 8, !tbaa !62
   br label %handle_de.exit.i
 
 bb.az:                                            ; preds = %.loopexit.i.i
@@ -816,7 +814,7 @@ bb.az:                                            ; preds = %.loopexit.i.i
   %i.ka = ptrtoint ptr %i.da to i64               ; 2 uses
   %i.kb = sub i64 %i.jz, %i.ka
   %i.kc = ashr exact i64 %i.kb, 4                 ; 3 uses
-  store i64 %i.kc, ptr %i.ci, align 8, !tbaa !61
+  store i64 %i.kc, ptr %i.ci, align 8, !tbaa !62
   %i.kd = ptrtoint ptr %.2.i.i to i64
   %i.ke = sub i64 %i.kd, %i.ka                    ; 2 uses
   %i.kf = ashr exact i64 %i.ke, 4                 ; 3 uses
@@ -853,7 +851,7 @@ bb.bd:                                            ; preds = %bb.bc, %bb.bb, %bb.
 .thread151.sink.split.i.i:                        ; preds = %bb.bd, %bb.bc
   %.sink270.i.i = phi i64 [ 4, %bb.bc ], [ 2, %bb.bd ]
   %i.kw = add nsw i64 %.sink270.i.i, %i.kf        ; 2 uses
-  store i64 %i.kw, ptr %i.ch, align 8, !tbaa !60
+  store i64 %i.kw, ptr %i.ch, align 8, !tbaa !61
   br label %handle_de.exit.i
 
 handle_de.exit.i:                                 ; preds = %.critedge7.i.i, %.critedge7.i.i.1, %.critedge7.i.i.2, %.critedge7.i.i.3, %.critedge7.i.i.4, %.thread151.sink.split.i.i, %bb.bd, %.loopexit.i.handle_de.exit_crit_edge.i, %.critedge5.i.i, %.preheader163.i.i, %._crit_edge.i.i, %bb.ad
@@ -976,7 +974,7 @@ middle.block:                                     ; preds = %vector.body
 
 vec.epilog.iter.check:                            ; preds = %middle.block
   %min.epilog.iters.check = icmp eq i64 %i.mc, 0
-  br i1 %min.epilog.iters.check, label %.lr.ph.i90.i.preheader, label %vec.epilog.ph, !prof !64
+  br i1 %min.epilog.iters.check, label %.lr.ph.i90.i.preheader, label %vec.epilog.ph, !prof !65
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
@@ -1018,11 +1016,11 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 ._crit_edge.i92.i:                                ; preds = %.lr.ph.i90.i, %middle.block, %vec.epilog.middle.block, %bb.bl
   %i.ml = call ptr @cli_unescape(ptr noundef nonnull %i.ma) #20 ; 2 uses
   call void @free(ptr noundef nonnull %i.ma) #20
-  store i64 %.073122.i, ptr %i.ci, align 8, !tbaa !61
+  store i64 %.073122.i, ptr %i.ci, align 8, !tbaa !62
   %i.mm = add i64 %.073122.i, 4
-  store ptr %i.ml, ptr %1, align 8, !tbaa !65
+  store ptr %i.ml, ptr %1, align 8, !tbaa !66
   %i.mn = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ml) #21
-  store i64 %i.mn, ptr %i.ck, align 8, !tbaa !66
+  store i64 %i.mn, ptr %i.ck, align 8, !tbaa !67
   store i8 -1, ptr %i.cj, align 8
   br label %handle_df.exit.i
 
@@ -1046,7 +1044,7 @@ bb.bo:                                            ; preds = %bb.bn
 
 bb.bp:                                            ; preds = %bb.bo
   %i.mv = load ptr, ptr %i.ms, align 8, !tbaa !8  ; 3 uses
-  store ptr %i.mv, ptr %1, align 8, !tbaa !65
+  store ptr %i.mv, ptr %1, align 8, !tbaa !66
   %i.mw = add i64 %.073122.i, 3                   ; 2 uses
   %.not19.i.i = icmp uge i64 %i.mw, %i.db
   %.not20.i.i = icmp eq ptr %i.mv, null
@@ -1063,10 +1061,10 @@ bb.bq:                                            ; preds = %bb.bp
 bb.br:                                            ; preds = %bb.bq
   store ptr null, ptr %i.ms, align 8, !tbaa !8
   %i.nb = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.mv) #21
-  store i64 %i.nb, ptr %i.ck, align 8, !tbaa !66
-  store i64 %.073122.i, ptr %i.ci, align 8, !tbaa !61
+  store i64 %i.nb, ptr %i.ck, align 8, !tbaa !67
+  store i64 %.073122.i, ptr %i.ci, align 8, !tbaa !62
   %i.nc = add i64 %.073122.i, 4                   ; 2 uses
-  store i64 %i.nc, ptr %i.ch, align 8, !tbaa !60
+  store i64 %i.nc, ptr %i.ch, align 8, !tbaa !61
   br label %handle_df.exit.i
 
 handle_df.exit.i:                                 ; preds = %bb.br, %._crit_edge.i92.i, %handle_de.exit.i
@@ -1092,7 +1090,7 @@ bb.bt:                                            ; preds = %bb.bs
 
 bb.bu:                                            ; preds = %bb.bt
   %i.nn = add nuw i64 %i.ne, 1                    ; 2 uses
-  store i64 %i.nn, ptr %i.ch, align 8, !tbaa !60
+  store i64 %i.nn, ptr %i.ch, align 8, !tbaa !61
   br label %bb.bv
 
 bb.bv:                                            ; preds = %bb.bu, %bb.bt, %bb.bs
@@ -1107,12 +1105,12 @@ bb.bv:                                            ; preds = %bb.bu, %bb.bt, %bb.
 
 bb.bw:                                            ; preds = %bb.bv
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.17) #20
-  %.pre137.i = load ptr, ptr %1, align 8, !tbaa !65
+  %.pre137.i = load ptr, ptr %1, align 8, !tbaa !66
   br label %bb.by
 
 bb.bx:                                            ; preds = %bb.bv
-  %i.ns = load ptr, ptr %1, align 8, !tbaa !65    ; 2 uses
-  %i.nt = load i64, ptr %i.ck, align 8, !tbaa !66
+  %i.ns = load ptr, ptr %1, align 8, !tbaa !66    ; 2 uses
+  %i.nt = load i64, ptr %i.ck, align 8, !tbaa !67
   call void @cli_js_process_buffer(ptr noundef nonnull %0, ptr noundef %i.ns, i64 noundef %i.nt)
   %i.nu = load i32, ptr %i.cm, align 8, !tbaa !69
   %i.nv = add i32 %i.nu, -1
@@ -1126,7 +1124,7 @@ bb.by:                                            ; preds = %bb.bx, %bb.bw
 
 bb.bz:                                            ; preds = %bb.by
   call void @free(ptr noundef nonnull %i.nw) #20
-  store ptr null, ptr %1, align 8, !tbaa !65
+  store ptr null, ptr %1, align 8, !tbaa !66
   br label %bb.ca
 
 bb.ca:                                            ; preds = %bb.bz, %bb.by
@@ -1529,19 +1527,19 @@ attributes #25 = { nounwind allocsize(0) }
 !53 = !{!52, !52, i64 0}
 !54 = !{!34, !32, i64 0}
 !55 = !{!17, !17, i64 0}
-!56 = distinct !{!56, !62, !63}
-!57 = distinct !{!57, !62, !63}
-!58 = distinct !{!58, !63, !62}
-!59 = !{!"decode_result", !18, i64 0, !9, i64 24, !9, i64 32, !5, i64 40}
-!60 = !{!59, !9, i64 32}
-!61 = !{!59, !9, i64 24}
-!62 = !{!"llvm.loop.isvectorized", i32 1}
-!63 = !{!"llvm.loop.unroll.runtime.disable"}
-!64 = !{!"branch_weights", i32 4, i32 28}
-!65 = !{!59, !17, i64 0}
-!66 = !{!59, !9, i64 8}
-!67 = !{!9, !9, i64 0}
-!68 = !{i64 0, i64 8, !29, i64 8, i64 8, !67, i64 16, i64 8, !67}
+!56 = distinct !{!56, !63, !64}
+!57 = distinct !{!57, !63, !64}
+!58 = distinct !{!58, !64, !63}
+!59 = !{!9, !9, i64 0}
+!60 = !{!"decode_result", !18, i64 0, !9, i64 24, !9, i64 32, !5, i64 40}
+!61 = !{!60, !9, i64 32}
+!62 = !{!60, !9, i64 24}
+!63 = !{!"llvm.loop.isvectorized", i32 1}
+!64 = !{!"llvm.loop.unroll.runtime.disable"}
+!65 = !{!"branch_weights", i32 4, i32 28}
+!66 = !{!60, !17, i64 0}
+!67 = !{!60, !9, i64 8}
+!68 = !{i64 0, i64 8, !29, i64 8, i64 8, !59, i64 16, i64 8, !59}
 !69 = !{!15, !5, i64 72}
 !70 = !{!19, !9, i64 64}
 !71 = !{!19, !5, i64 76}

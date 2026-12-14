@@ -205,7 +205,7 @@ read_str_opt.exit:                                ; preds = %bb.rc, %.loopexit51
   %.18787.i.ph = phi i64 [ %.16785.i, %bb.ug ], [ %.17786.i, %bb.ul ], [ %.15784.i, %read_str_opt.exit ] ; 46 uses
   %.30756.i.ph = phi ptr [ %.27753.i, %bb.ug ], [ %.29755.i, %bb.ul ], [ %.25751.i, %read_str_opt.exit ] ; 88 uses
   %.30723.i.ph = phi ptr [ %.27720.i, %bb.ug ], [ %.29722.i, %bb.ul ], [ %.25718.i, %read_str_opt.exit ] ; 46 uses
-  %.30690.i.ph = phi ptr [ %.27687.i, %bb.ug ], [ %.29689.i, %bb.ul ], [ %.25685.i, %read_str_opt.exit ] ; 60 uses
+  %.30690.i.ph = phi ptr [ %.27687.i, %bb.ug ], [ %.29689.i, %bb.ul ], [ %.25685.i, %read_str_opt.exit ] ; 58 uses
   %.30.i.ph = phi ptr [ %.27.i, %bb.ug ], [ %.29.i, %bb.ul ], [ %.25.i, %read_str_opt.exit ] ; 46 uses
   %.6766.i.ph = add i64 %.5765.i.ph, 1            ; 2 uses
   %i.dhw = load ptr, ptr %i.i, align 8, !tbaa !107 ; 3 uses
@@ -608,9 +608,7 @@ bb.ahu:                                           ; preds = %bb.aht
   br label %.preheader5101
 
 bb.ahv:                                           ; preds = %bb.aht
-  store i64 20, ptr %i.ght, align 8, !tbaa !99
-  %15 = getelementptr inbounds nuw i8, ptr %.30690.i.ph, i64 24
-  store i64 9218868437227405312, ptr %15, align 8, !tbaa !100
+  store <2 x i64> <i64 20, i64 9218868437227405312>, ptr %i.ght, align 8, !tbaa !100
   br label %.preheader5101
 
 bb.ahw:                                           ; preds = %bb.ahl, %bb.ahm, %bb.ahp, %bb.ahq, %bb.ahr, %bb.ahk, %bb.aho
@@ -650,9 +648,7 @@ bb.aia:                                           ; preds = %bb.ahz
   br label %.preheader5101
 
 bb.aib:                                           ; preds = %bb.ahz
-  store i64 20, ptr %i.ght, align 8, !tbaa !99
-  %16 = getelementptr inbounds nuw i8, ptr %.30690.i.ph, i64 24
-  store i64 9221120237041090560, ptr %16, align 8, !tbaa !100
+  store <2 x i64> <i64 20, i64 9221120237041090560>, ptr %i.ght, align 8, !tbaa !100
   br label %.preheader5101
 
 bb.aic:                                           ; preds = %bb.ahj, %bb.ahi
@@ -1055,7 +1051,7 @@ read_str_opt.exit912:                             ; preds = %bb.ayy, %.loopexit5
   %.18787.i222.ph = phi i64 [ %.16785.i259, %bb.bcc ], [ %.17786.i247, %bb.bch ], [ %.15784.i215, %read_str_opt.exit912 ] ; 46 uses
   %.30756.i224.ph = phi ptr [ %.27753.i260, %bb.bcc ], [ %.29755.i248, %bb.bch ], [ %.25751.i216, %read_str_opt.exit912 ] ; 88 uses
   %.30723.i225.ph = phi ptr [ %.27720.i261, %bb.bcc ], [ %.29722.i249, %bb.bch ], [ %.25718.i217, %read_str_opt.exit912 ] ; 46 uses
-  %.30690.i226.ph = phi ptr [ %.27687.i262, %bb.bcc ], [ %.29689.i250, %bb.bch ], [ %.25685.i218, %read_str_opt.exit912 ] ; 60 uses
+  %.30690.i226.ph = phi ptr [ %.27687.i262, %bb.bcc ], [ %.29689.i250, %bb.bch ], [ %.25685.i218, %read_str_opt.exit912 ] ; 58 uses
   %.30.i227.ph = phi ptr [ %.27.i263, %bb.bcc ], [ %.29.i251, %bb.bch ], [ %.25.i219, %read_str_opt.exit912 ] ; 46 uses
   %.6766.i223.ph = add i64 %.5765.i167.ph, 1      ; 2 uses
   %i.krm = load ptr, ptr %i.e, align 8, !tbaa !107 ; 3 uses
@@ -1458,9 +1454,7 @@ bb.bpo:                                           ; preds = %bb.bpn
   br label %.preheader5011
 
 bb.bpp:                                           ; preds = %bb.bpn
-  store i64 20, ptr %i.nrh, align 8, !tbaa !99
-  %17 = getelementptr inbounds nuw i8, ptr %.30690.i226.ph, i64 24
-  store i64 9218868437227405312, ptr %17, align 8, !tbaa !100
+  store <2 x i64> <i64 20, i64 9218868437227405312>, ptr %i.nrh, align 8, !tbaa !100
   br label %.preheader5011
 
 bb.bpq:                                           ; preds = %bb.bpf, %bb.bpg, %bb.bpj, %bb.bpk, %bb.bpl, %bb.bpe, %bb.bpi
@@ -1500,9 +1494,7 @@ bb.bpu:                                           ; preds = %bb.bpt
   br label %.preheader5011
 
 bb.bpv:                                           ; preds = %bb.bpt
-  store i64 20, ptr %i.nrh, align 8, !tbaa !99
-  %18 = getelementptr inbounds nuw i8, ptr %.30690.i226.ph, i64 24
-  store i64 9221120237041090560, ptr %18, align 8, !tbaa !100
+  store <2 x i64> <i64 20, i64 9221120237041090560>, ptr %i.nrh, align 8, !tbaa !100
   br label %.preheader5011
 
 bb.bpw:                                           ; preds = %bb.bpd, %bb.bpc
@@ -1905,11 +1897,9 @@ read_str_opt.exit1156:                            ; preds = %bb.xu, %.loopexit35
   %i.eva = getelementptr inbounds nuw i8, ptr %.8625, i64 8
   store ptr %i.ebs, ptr %i.eva, align 8, !tbaa !100
   store i8 0, ptr %.113086.lcssa.sink5690, align 1, !tbaa !100
-  %10 = getelementptr inbounds nuw i8, ptr %.113086.lcssa.sink, i64 1 ; 2 uses
-  store ptr %10, ptr %i.d, align 8, !tbaa !107
-  %i.evb = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store ptr null, ptr %i.evb, align 8, !tbaa !107
-  store ptr null, ptr %i.ah, align 8, !tbaa !107
+  %i.evb = getelementptr inbounds nuw i8, ptr %.113086.lcssa.sink, i64 1 ; 2 uses
+  store ptr %i.evb, ptr %i.d, align 8, !tbaa !107
+  store <2 x ptr> splat (ptr null), ptr %i.ah, align 8, !tbaa !107
   br label %.preheader3585
 
 bb.aaq:                                           ; preds = %bb.wy
@@ -2070,7 +2060,7 @@ read_null.exit1122:                               ; preds = %bb.aay
   br label %.preheader3585
 
 .preheader3585:                                   ; preds = %..preheader3585_crit_edge, %bb.abb, %bb.abi, %bb.asv, %read_str_opt.exit1156, %read_true.exit1118, %read_false.exit1120, %read_null.exit1122
-  %.promoted4036 = phi ptr [ %.promoted4036.pre, %..preheader3585_crit_edge ], [ %.promoted40294916, %bb.abi ], [ %i.ext, %read_null.exit1122 ], [ %i.eww, %read_false.exit1120 ], [ %i.evy, %read_true.exit1118 ], [ %10, %read_str_opt.exit1156 ], [ %i.eyj, %bb.abb ], [ %.promoted40294915, %bb.asv ] ; 3 uses
+  %.promoted4036 = phi ptr [ %.promoted4036.pre, %..preheader3585_crit_edge ], [ %.promoted40294916, %bb.abi ], [ %i.ext, %read_null.exit1122 ], [ %i.eww, %read_false.exit1120 ], [ %i.evy, %read_true.exit1118 ], [ %i.evb, %read_str_opt.exit1156 ], [ %i.eyj, %bb.abb ], [ %.promoted40294915, %bb.asv ] ; 3 uses
   %.3755.ph = phi i64 [ %i.w, %..preheader3585_crit_edge ], [ %.4756, %bb.abi ], [ %.2754, %read_null.exit1122 ], [ %.2754, %read_false.exit1120 ], [ %.2754, %read_true.exit1118 ], [ %.2754, %read_str_opt.exit1156 ], [ %.2754, %bb.abb ], [ %.10762, %bb.asv ] ; 3 uses
   %.10732.ph = phi i64 [ %i.y, %..preheader3585_crit_edge ], [ %.11733, %bb.abi ], [ %.9731, %read_null.exit1122 ], [ %.8730, %read_false.exit1120 ], [ %.7729, %read_true.exit1118 ], [ %.6728, %read_str_opt.exit1156 ], [ %.5727, %bb.abb ], [ %.19741, %bb.asv ] ; 5 uses
   %.3713.ph = phi i64 [ %i.u, %..preheader3585_crit_edge ], [ %i.ezn, %bb.abi ], [ %i.exs, %read_null.exit1122 ], [ %i.ewv, %read_false.exit1120 ], [ %i.evx, %read_true.exit1118 ], [ %i.ebr, %read_str_opt.exit1156 ], [ %i.eyi, %bb.abb ], [ %i.itm, %bb.asv ] ; 3 uses
@@ -2473,15 +2463,13 @@ read_str_opt.exit1174:                            ; preds = %bb.aci, %.loopexit3
   %i.fuy = getelementptr inbounds nuw i8, ptr %.22639, i64 8
   store ptr %i.fbq, ptr %i.fuy, align 8, !tbaa !100
   store i8 0, ptr %.113114.lcssa.sink5703, align 1, !tbaa !100
-  %11 = getelementptr inbounds nuw i8, ptr %.113114.lcssa.sink, i64 1 ; 2 uses
-  store ptr %11, ptr %i.d, align 8, !tbaa !107
-  %i.fuz = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store ptr null, ptr %i.fuz, align 8, !tbaa !107
-  store ptr null, ptr %i.ah, align 8, !tbaa !107
+  %i.fuz = getelementptr inbounds nuw i8, ptr %.113114.lcssa.sink, i64 1 ; 2 uses
+  store ptr %i.fuz, ptr %i.d, align 8, !tbaa !107
+  store <2 x ptr> splat (ptr null), ptr %i.ah, align 8, !tbaa !107
   br label %.preheader3623
 
 .preheader3623:                                   ; preds = %..preheader3623_crit_edge, %read_str_opt.exit1174
-  %.promoted3820 = phi ptr [ %.promoted3820.pre, %..preheader3623_crit_edge ], [ %11, %read_str_opt.exit1174 ] ; 3 uses
+  %.promoted3820 = phi ptr [ %.promoted3820.pre, %..preheader3623_crit_edge ], [ %i.fuz, %read_str_opt.exit1174 ] ; 3 uses
   %.7759.ph = phi i64 [ %i.w, %..preheader3623_crit_edge ], [ %.6758, %read_str_opt.exit1174 ] ; 2 uses
   %.16738.ph = phi i64 [ %i.y, %..preheader3623_crit_edge ], [ %.15737, %read_str_opt.exit1174 ] ; 4 uses
   %.7717.ph = phi i64 [ %i.u, %..preheader3623_crit_edge ], [ %i.fbp, %read_str_opt.exit1174 ] ; 2 uses
@@ -2884,11 +2872,9 @@ read_str_opt.exit1192:                            ; preds = %bb.agb, %.loopexit3
   %i.gps = getelementptr inbounds nuw i8, ptr %.24641, i64 24
   store ptr %i.fwk, ptr %i.gps, align 8, !tbaa !100
   store i8 0, ptr %.113142.lcssa.sink5715, align 1, !tbaa !100
-  %12 = getelementptr inbounds nuw i8, ptr %.113142.lcssa.sink, i64 1 ; 2 uses
-  store ptr %12, ptr %i.d, align 8, !tbaa !107
-  %i.gpt = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store ptr null, ptr %i.gpt, align 8, !tbaa !107
-  store ptr null, ptr %i.ah, align 8, !tbaa !107
+  %i.gpt = getelementptr inbounds nuw i8, ptr %.113142.lcssa.sink, i64 1 ; 2 uses
+  store ptr %i.gpt, ptr %i.d, align 8, !tbaa !107
+  store <2 x ptr> splat (ptr null), ptr %i.ah, align 8, !tbaa !107
   br label %.preheader3589
 
 .lr.ph3831:                                       ; preds = %.lr.ph3831.preheader, %.loopexit3616
@@ -3291,7 +3277,7 @@ read_null.exit:                                   ; preds = %bb.asm
   br label %.preheader3589
 
 .preheader3589:                                   ; preds = %..preheader3589_crit_edge, %bb.abi, %bb.aso, %bb.asv, %read_str_opt.exit1192, %read_true.exit, %read_false.exit, %read_null.exit
-  %.promoted4029 = phi ptr [ %i.iry, %read_null.exit ], [ %i.iru, %read_false.exit ], [ %i.irp, %read_true.exit ], [ %i.isi, %bb.aso ], [ %.promoted4029.pre, %..preheader3589_crit_edge ], [ %.promoted40294916, %bb.abi ], [ %.promoted40294915, %bb.asv ], [ %12, %read_str_opt.exit1192 ] ; 3 uses
+  %.promoted4029 = phi ptr [ %i.iry, %read_null.exit ], [ %i.iru, %read_false.exit ], [ %i.irp, %read_true.exit ], [ %i.isi, %bb.aso ], [ %.promoted4029.pre, %..preheader3589_crit_edge ], [ %.promoted40294916, %bb.abi ], [ %.promoted40294915, %bb.asv ], [ %i.gpt, %read_str_opt.exit1192 ] ; 3 uses
   %.9761.ph = phi i64 [ %.8760, %read_null.exit ], [ %.8760, %read_false.exit ], [ %.8760, %read_true.exit ], [ %.8760, %bb.aso ], [ %i.w, %..preheader3589_crit_edge ], [ %.4756, %bb.abi ], [ %.10762, %bb.asv ], [ %.8760, %read_str_opt.exit1192 ] ; 3 uses
   %.18740.ph = phi i64 [ %.17739, %read_null.exit ], [ %.17739, %read_false.exit ], [ %.17739, %read_true.exit ], [ %.17739, %bb.aso ], [ %i.y, %..preheader3589_crit_edge ], [ %.11733, %bb.abi ], [ %.19741, %bb.asv ], [ %.17739, %read_str_opt.exit1192 ] ; 5 uses
   %.9719.ph = phi i64 [ %i.irw, %read_null.exit ], [ %i.irs, %read_false.exit ], [ %i.irn, %read_true.exit ], [ %i.ish, %bb.aso ], [ %i.u, %..preheader3589_crit_edge ], [ %i.ezn, %bb.abi ], [ %i.itm, %bb.asv ], [ %i.fwj, %read_str_opt.exit1192 ] ; 3 uses

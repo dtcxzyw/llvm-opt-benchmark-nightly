@@ -205,7 +205,7 @@ declare ptr @lean_array_to_list_impl(ptr noundef, ptr noundef) local_unnamed_add
 ; Function Attrs: mustprogress uwtable
 define noundef ptr @lean_array_get_panic(ptr nofree noundef readnone returned captures(ret: address, provenance) %0) local_unnamed_addr #0 {
 _ZL22lean_usize_add_checkedmm.exit.i.i.i:
-  %i.a = tail call noalias ptr @mi_malloc(i64 noundef 59) #36 ; 11 uses
+  %i.a = tail call noalias ptr @mi_malloc(i64 noundef 59) #36 ; 10 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.a, label %lean_mk_ascii_string_unchecked.exit
 
@@ -218,9 +218,7 @@ lean_mk_ascii_string_unchecked.exit:              ; preds = %_ZL22lean_usize_add
   store i32 1, ptr %i.a, align 4, !tbaa !18
   store i32 -117440512, ptr %i.c, align 4
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 27, ptr %i.d, align 8, !tbaa !28
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 27, ptr %1, align 8, !tbaa !28
+  store <2 x i64> splat (i64 27), ptr %i.d, align 8, !tbaa !28
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   store i64 26, ptr %i.e, align 8, !tbaa !28
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 2 uses
@@ -316,7 +314,7 @@ bb.e:                                             ; preds = %bb.d
   br label %_ZL22lean_usize_add_checkedmm.exit.i.i.i
 
 _ZL22lean_usize_add_checkedmm.exit.i.i.i:         ; preds = %bb.a, %bb.c, %bb.d, %bb.e
-  %i.f = tail call noalias ptr @mi_malloc(i64 noundef 59) #36 ; 11 uses
+  %i.f = tail call noalias ptr @mi_malloc(i64 noundef 59) #36 ; 10 uses
   %i.g = icmp eq ptr %i.f, null
   br i1 %i.g, label %bb.f, label %lean_mk_ascii_string_unchecked.exit
 
@@ -329,9 +327,7 @@ lean_mk_ascii_string_unchecked.exit:              ; preds = %_ZL22lean_usize_add
   store i32 1, ptr %i.f, align 4, !tbaa !18
   store i32 -117440512, ptr %i.h, align 4
   %i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  store i64 27, ptr %i.i, align 8, !tbaa !28
-  %2 = getelementptr inbounds nuw i8, ptr %i.f, i64 16
-  store i64 27, ptr %2, align 8, !tbaa !28
+  store <2 x i64> splat (i64 27), ptr %i.i, align 8, !tbaa !28
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 24
   store i64 26, ptr %i.j, align 8, !tbaa !28
   %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 32 ; 2 uses
@@ -734,7 +730,7 @@ _ZL22lean_usize_add_checkedmm.exit.i.i.i:         ; preds = %bb.a
   store i64 3, ptr %i.c, align 8, !tbaa !57
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 19
   store i8 0, ptr %i.d, align 1, !tbaa !33
-  %i.e = call noalias ptr @mi_malloc(i64 noundef 36) #36 ; 9 uses
+  %i.e = call noalias ptr @mi_malloc(i64 noundef 36) #36 ; 8 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %bb.b, label %bb.c
 
@@ -747,9 +743,7 @@ bb.c:                                             ; preds = %_ZL22lean_usize_add
   store i32 1, ptr %i.e, align 4, !tbaa !18
   store i32 -117440512, ptr %i.g, align 4
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 4, ptr %i.h, align 8, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 4, ptr %3, align 8, !tbaa !28
+  store <2 x i64> splat (i64 4), ptr %i.h, align 8, !tbaa !28
   %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   store i64 3, ptr %i.i, align 8, !tbaa !28
   %i.j = getelementptr inbounds nuw i8, ptr %i.e, i64 32
@@ -1021,7 +1015,7 @@ _ZL22lean_usize_add_checkedmm.exit.i.i.i:         ; preds = %bb.a
   store i64 3, ptr %i.c, align 8, !tbaa !57
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 19
   store i8 0, ptr %i.d, align 1, !tbaa !33
-  %i.e = call noalias ptr @mi_malloc(i64 noundef 36) #36 ; 9 uses
+  %i.e = call noalias ptr @mi_malloc(i64 noundef 36) #36 ; 8 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %bb.b, label %bb.c
 
@@ -1034,9 +1028,7 @@ bb.c:                                             ; preds = %_ZL22lean_usize_add
   store i32 1, ptr %i.e, align 4, !tbaa !18
   store i32 -117440512, ptr %i.g, align 4
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 4, ptr %i.h, align 8, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 4, ptr %3, align 8, !tbaa !28
+  store <2 x i64> splat (i64 4), ptr %i.h, align 8, !tbaa !28
   %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   store i64 3, ptr %i.i, align 8, !tbaa !28
   %i.j = getelementptr inbounds nuw i8, ptr %i.e, i64 32
@@ -1439,7 +1431,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.g
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = tail call noalias ptr @mi_malloc(i64 noundef 77) #36 ; 11 uses
+  %i.d = tail call noalias ptr @mi_malloc(i64 noundef 77) #36 ; 10 uses
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %bb.c, label %lean_mk_ascii_string_unchecked.exit.i
 
@@ -1452,9 +1444,7 @@ lean_mk_ascii_string_unchecked.exit.i:            ; preds = %bb.b
   store i32 1, ptr %i.d, align 4, !tbaa !18
   store i32 -117440512, ptr %i.f, align 4
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 45, ptr %i.g, align 8, !tbaa !28
-  %2 = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 45, ptr %2, align 8, !tbaa !28
+  store <2 x i64> splat (i64 45), ptr %i.g, align 8, !tbaa !28
   %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store i64 44, ptr %i.h, align 8, !tbaa !28
   %i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 32 ; 2 uses
@@ -1488,7 +1478,7 @@ bb.g:                                             ; preds = %bb.a
   br i1 %.not10, label %bb.m, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.q = tail call noalias ptr @mi_malloc(i64 noundef 77) #36 ; 11 uses
+  %i.q = tail call noalias ptr @mi_malloc(i64 noundef 77) #36 ; 10 uses
   %i.r = icmp eq ptr %i.q, null
   br i1 %i.r, label %bb.i, label %lean_mk_ascii_string_unchecked.exit.i12
 
@@ -1501,9 +1491,7 @@ lean_mk_ascii_string_unchecked.exit.i12:          ; preds = %bb.h
   store i32 1, ptr %i.q, align 4, !tbaa !18
   store i32 -117440512, ptr %i.s, align 4
   %i.t = getelementptr inbounds nuw i8, ptr %i.q, i64 8
-  store i64 45, ptr %i.t, align 8, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  store i64 45, ptr %3, align 8, !tbaa !28
+  store <2 x i64> splat (i64 45), ptr %i.t, align 8, !tbaa !28
   %i.u = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   store i64 44, ptr %i.u, align 8, !tbaa !28
   %i.v = getelementptr inbounds nuw i8, ptr %i.q, i64 32 ; 2 uses
@@ -1539,7 +1527,7 @@ bb.n:                                             ; preds = %bb.m
   br label %_ZN4leanL26lean_string_utf8_get_panicEv.exit19
 
 bb.o:                                             ; preds = %bb.m
-  %i.ad = tail call noalias ptr @mi_malloc(i64 noundef 77) #36 ; 11 uses
+  %i.ad = tail call noalias ptr @mi_malloc(i64 noundef 77) #36 ; 10 uses
   %i.ae = icmp eq ptr %i.ad, null
   br i1 %i.ae, label %bb.p, label %lean_mk_ascii_string_unchecked.exit.i16
 
@@ -1552,9 +1540,7 @@ lean_mk_ascii_string_unchecked.exit.i16:          ; preds = %bb.o
   store i32 1, ptr %i.ad, align 4, !tbaa !18
   store i32 -117440512, ptr %i.af, align 4
   %i.ag = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
-  store i64 45, ptr %i.ag, align 8, !tbaa !28
-  %4 = getelementptr inbounds nuw i8, ptr %i.ad, i64 16
-  store i64 45, ptr %4, align 8, !tbaa !28
+  store <2 x i64> splat (i64 45), ptr %i.ag, align 8, !tbaa !28
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ad, i64 24
   store i64 44, ptr %i.ah, align 8, !tbaa !28
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ad, i64 32 ; 2 uses
@@ -1790,7 +1776,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %or.cond, label %bb.f, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.j = tail call noalias ptr @mi_malloc(i64 noundef 33) #36 ; 8 uses
+  %i.j = tail call noalias ptr @mi_malloc(i64 noundef 33) #36 ; 7 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %bb.e, label %lean_mk_string_unchecked.exit
 
@@ -1803,9 +1789,7 @@ lean_mk_string_unchecked.exit:                    ; preds = %bb.d
   store i32 1, ptr %i.j, align 4, !tbaa !18
   store i32 -117440512, ptr %i.l, align 4
   %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  store i64 1, ptr %i.m, align 8, !tbaa !28
-  %3 = getelementptr inbounds nuw i8, ptr %i.j, i64 16
-  store i64 1, ptr %3, align 8, !tbaa !28
+  store <2 x i64> splat (i64 1), ptr %i.m, align 8, !tbaa !28
   %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   store i64 0, ptr %i.n, align 8, !tbaa !28
   %i.o = getelementptr inbounds nuw i8, ptr %i.j, i64 32
@@ -1829,7 +1813,7 @@ bb.f:                                             ; preds = %bb.c
   br i1 %or.cond41, label %_ZN4leanL18is_utf8_first_byteEh.exit.thread, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.z = tail call noalias ptr @mi_malloc(i64 noundef 33) #36 ; 8 uses
+  %i.z = tail call noalias ptr @mi_malloc(i64 noundef 33) #36 ; 7 uses
   %i.aa = icmp eq ptr %i.z, null
   br i1 %i.aa, label %bb.h, label %lean_mk_string_unchecked.exit35
 
@@ -1842,9 +1826,7 @@ lean_mk_string_unchecked.exit35:                  ; preds = %bb.g
   store i32 1, ptr %i.z, align 4, !tbaa !18
   store i32 -117440512, ptr %i.ab, align 4
   %i.ac = getelementptr inbounds nuw i8, ptr %i.z, i64 8
-  store i64 1, ptr %i.ac, align 8, !tbaa !28
-  %4 = getelementptr inbounds nuw i8, ptr %i.z, i64 16
-  store i64 1, ptr %4, align 8, !tbaa !28
+  store <2 x i64> splat (i64 1), ptr %i.ac, align 8, !tbaa !28
   %i.ad = getelementptr inbounds nuw i8, ptr %i.z, i64 24
   store i64 0, ptr %i.ad, align 8, !tbaa !28
   %i.ae = getelementptr inbounds nuw i8, ptr %i.z, i64 32

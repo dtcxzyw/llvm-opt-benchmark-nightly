@@ -204,16 +204,14 @@ bb.k:                                             ; preds = %bb.c
   br label %bb.q
 
 bb.l:                                             ; preds = %bb.c
-  %i.bv = tail call noalias ptr @_emalloc_40() #9 ; 7 uses
+  %i.bv = tail call noalias ptr @_emalloc_40() #9 ; 6 uses
   store i32 1, ptr %i.bv, align 4, !tbaa !21
-  %2 = getelementptr inbounds nuw i8, ptr %i.bv, i64 4
-  store i32 22, ptr %2, align 4, !tbaa !22
-  %i.bw = getelementptr inbounds nuw i8, ptr %i.bv, i64 8
-  store i64 0, ptr %i.bw, align 8, !tbaa !25
-  %i.bx = getelementptr inbounds nuw i8, ptr %i.bv, i64 16
-  store i64 8, ptr %i.bx, align 8, !tbaa !26
-  %i.by = getelementptr inbounds nuw i8, ptr %i.bv, i64 24
-  store i64 8389754676499669795, ptr %i.by, align 8
+  %i.bw = getelementptr inbounds nuw i8, ptr %i.bv, i64 4
+  store i32 22, ptr %i.bw, align 4, !tbaa !22
+  %i.bx = getelementptr inbounds nuw i8, ptr %i.bv, i64 8
+  store i64 0, ptr %i.bx, align 8, !tbaa !25
+  %i.by = getelementptr inbounds nuw i8, ptr %i.bv, i64 16
+  store <2 x i64> <i64 8, i64 8389754676499669795>, ptr %i.by, align 8
   %i.bz = getelementptr inbounds nuw i8, ptr %i.bv, i64 32
   store i8 0, ptr %i.bz, align 8, !tbaa !22
   store ptr %i.bv, ptr %1, align 8, !tbaa !22

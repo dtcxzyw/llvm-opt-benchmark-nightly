@@ -202,18 +202,16 @@ bb.k:                                             ; preds = %bb.j
 shape_alloc.exit.i:                               ; preds = %bb.k
   %i.ao = load ptr, ptr @rb_shape_tree, align 8, !tbaa !34
   %i.ap = zext nneg i32 %i.aj to i64
-  %i.aq = getelementptr [40 x i8], ptr %i.ao, i64 %i.ap ; 6 uses
+  %i.aq = getelementptr [40 x i8], ptr %i.ao, i64 %i.ap ; 5 uses
   %.not.i = icmp eq ptr %i.aq, null
   br i1 %.not.i, label %rb_shape_alloc_with_parent_id.exit, label %bb.l
 
 bb.l:                                             ; preds = %shape_alloc.exit.i
-  %0 = getelementptr i8, ptr %i.aq, i64 8
-  store i64 0, ptr %0, align 8, !tbaa !60
   %i.ar = getelementptr i8, ptr %i.aq, i64 28
   store i16 0, ptr %i.ar, align 4, !tbaa !64
   %i.as = getelementptr i8, ptr %i.aq, i64 24
   store i32 -1, ptr %i.as, align 8, !tbaa !55
-  store i64 0, ptr %i.aq, align 8, !tbaa !74
+  store <2 x i64> zeroinitializer, ptr %i.aq, align 8, !tbaa !56
   br label %rb_shape_alloc_with_parent_id.exit
 
 rb_shape_alloc_with_parent_id.exit:               ; preds = %bb.j, %shape_alloc.exit.i, %bb.l

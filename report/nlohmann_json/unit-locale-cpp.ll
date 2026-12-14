@@ -205,7 +205,7 @@ _ZNSt14_Function_baseD2Ev.exit11:                 ; preds = %bb.q, %.body
 define linkonce_odr dso_local void @_ZNK8nlohmann16json_abi_v3_12_010basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS0_14adl_serializerES3_IhSaIhEEvE4dumpEicbNS0_6detail15error_handler_tE(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %2, i8 noundef signext %3, i1 noundef zeroext %4, i32 noundef %5) local_unnamed_addr #5 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %6 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::serializer", align 8 ; 17 uses
-  %7 = alloca %"class.std::shared_ptr", align 8   ; 5 uses
+  %7 = alloca %"class.std::shared_ptr", align 16  ; 5 uses
   %8 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::output_adapter", align 8 ; 6 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   store ptr %i.a, ptr %0, align 8, !tbaa !55
@@ -231,8 +231,8 @@ bb.b:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 2 uses
   store ptr %i.c, ptr %i.h, align 8, !tbaa !89
   tail call void @llvm.experimental.noalias.scope.decl(metadata !303)
-  store ptr %i.f, ptr %7, align 8, !tbaa !88, !alias.scope !303
-  %i.i = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 3 uses
+  store ptr %i.f, ptr %7, align 16, !tbaa !88, !alias.scope !303
+  %i.i = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
   store ptr %i.c, ptr %i.i, align 8, !tbaa !89, !alias.scope !303
   %i.j = load i8, ptr @__libc_single_threaded, align 1, !tbaa !57, !noalias !303
   %.not.i.i.i.i.i = icmp eq i8 %i.j, 0
@@ -244,7 +244,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   %i.k = atomicrmw volatile add ptr %i.d, i32 1 acq_rel, align 4, !noalias !303 ; 0 uses
-  %.pre = load ptr, ptr %7, align 8, !tbaa !88
+  %.pre = load ptr, ptr %7, align 16, !tbaa !88
   %.pre21 = load ptr, ptr %i.i, align 8, !tbaa !89
   br label %_ZN8nlohmann16json_abi_v3_12_06detail14output_adapterIcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEcvSt10shared_ptrINS1_23output_adapter_protocolIcEEEEv.exit
 
@@ -253,9 +253,8 @@ _ZN8nlohmann16json_abi_v3_12_06detail14output_adapterIcNSt7__cxx1112basic_string
   %i.m = phi ptr [ %i.f, %bb.c ], [ %.pre, %bb.d ]
   store ptr %i.m, ptr %6, align 8, !tbaa !88
   %i.n = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
-  store ptr null, ptr %i.i, align 8, !tbaa !89
   store ptr %i.l, ptr %i.n, align 8, !tbaa !89
-  store ptr null, ptr %7, align 8, !tbaa !88
+  store <2 x ptr> splat (ptr null), ptr %7, align 16, !tbaa !76
   %i.o = getelementptr inbounds nuw i8, ptr %6, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.o, i8 0, i64 64, i1 false)
   %i.p = getelementptr inbounds nuw i8, ptr %6, i64 80

@@ -25,7 +25,7 @@ declare noalias ptr @av_mallocz(i64 noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind uwtable
 define noalias ptr @av_dovi_metadata_alloc(ptr nofree noundef writeonly captures(address_is_null) %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call noalias ptr @av_mallocz(i64 noundef 7848) #3 ; 10 uses
+  %i.a = tail call noalias ptr @av_mallocz(i64 noundef 7848) #3 ; 7 uses
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -40,13 +40,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %.not10, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  store i64 48, ptr %i.a, align 8, !tbaa !10
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 72, ptr %.sroa.2.0..sroa_idx, align 8, !tbaa !10
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 5216, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !10
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 5412, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !10
+  store <4 x i64> <i64 48, i64 72, i64 5216, i64 5412>, ptr %i.a, align 8, !tbaa !10
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   store i64 76, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !10
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 40

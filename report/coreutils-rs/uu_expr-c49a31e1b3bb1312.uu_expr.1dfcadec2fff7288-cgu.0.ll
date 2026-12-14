@@ -205,7 +205,7 @@ _RNvYNCINvMs2_NtCs4LC5StY13t7_9once_cell3impINtBb_8OnceCellINtNtNtNtCs2vKOLqTMYj
 ; Function Attrs: nounwind nonlazybind uwtable
 define void @_RNvCs2zCsf9UsIrc_7uu_expr6uu_app(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([712 x i8]) align 8 captures(none) dereferenceable(712) initializes((0, 712)) %0) unnamed_addr #0 {
 _RINvMs0_NtNtCsgNwXemyrBWj_12clap_builder7builder7commandNtB6_7Command13help_templateNtNtB8_10styled_str9StyledStrECs2zCsf9UsIrc_7uu_expr.exit:
-  %i.a = alloca [640 x i8], align 8               ; 53 uses
+  %i.a = alloca [640 x i8], align 8               ; 50 uses
   %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [640 x i8], align 8               ; 53 uses
   %i.d = alloca [24 x i8], align 8                ; 6 uses
@@ -608,13 +608,11 @@ begin_hunk_1_@_RNvCs2zCsf9UsIrc_7uu_expr6uu_app:_RINvMs0_NtNtCsgNwXemyrBWj_12cla
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.524.0..sroa_idx.i71, i8 0, i64 16, i1 false), !alias.scope !543
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.426.0..sroa_idx.i72, align 8, !alias.scope !543
   %.sroa.527.0..sroa_idx.i73 = getelementptr inbounds nuw i8, ptr %i.a, i64 288
-  store i64 0, ptr %.sroa.527.0..sroa_idx.i73, align 8, !alias.scope !543
   %i.ad = getelementptr inbounds nuw i8, ptr %i.a, i64 624
   store i32 -1, ptr %i.ad, align 8, !alias.scope !543
   %i.ae = getelementptr inbounds nuw i8, ptr %i.a, i64 592
   store ptr null, ptr %i.ae, align 8, !alias.scope !543
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 296
-  store i64 0, ptr %1, align 8, !alias.scope !543
+  store <2 x i64> zeroinitializer, ptr %.sroa.527.0..sroa_idx.i73, align 8, !alias.scope !543
   %.sroa.429.0..sroa_idx.i74 = getelementptr inbounds nuw i8, ptr %i.a, i64 304
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.429.0..sroa_idx.i74, align 8, !alias.scope !543
   %.sroa.530.0..sroa_idx.i75 = getelementptr inbounds nuw i8, ptr %i.a, i64 312
@@ -627,13 +625,11 @@ begin_hunk_1_@_RNvCs2zCsf9UsIrc_7uu_expr6uu_app:_RINvMs0_NtNtCsgNwXemyrBWj_12cla
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.533.0..sroa_idx.i77, i8 0, i64 16, i1 false), !alias.scope !543
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.435.0..sroa_idx.i78, align 8, !alias.scope !543
   %.sroa.536.0..sroa_idx.i79 = getelementptr inbounds nuw i8, ptr %i.a, i64 360
-  store i64 0, ptr %.sroa.536.0..sroa_idx.i79, align 8, !alias.scope !543
   %i.af = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i64 0, ptr %i.af, align 8, !alias.scope !543
   %i.ag = getelementptr inbounds nuw i8, ptr %i.a, i64 628
   store i32 -1, ptr %i.ag, align 4, !alias.scope !543
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 368
-  store i64 0, ptr %2, align 8, !alias.scope !543
+  store <2 x i64> zeroinitializer, ptr %.sroa.536.0..sroa_idx.i79, align 8, !alias.scope !543
   %.sroa.440.0..sroa_idx.i80 = getelementptr inbounds nuw i8, ptr %i.a, i64 376
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.440.0..sroa_idx.i80, align 8, !alias.scope !543
   %.sroa.541.0..sroa_idx.i81 = getelementptr inbounds nuw i8, ptr %i.a, i64 384
@@ -645,7 +641,6 @@ begin_hunk_1_@_RNvCs2zCsf9UsIrc_7uu_expr6uu_app:_RINvMs0_NtNtCsgNwXemyrBWj_12cla
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.544.0..sroa_idx.i83, i8 0, i64 16, i1 false), !alias.scope !543
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.446.0..sroa_idx.i84, align 8, !alias.scope !543
   %.sroa.547.0..sroa_idx.i85 = getelementptr inbounds nuw i8, ptr %i.a, i64 432
-  store i64 0, ptr %.sroa.547.0..sroa_idx.i85, align 8, !alias.scope !543
   %.sroa.3.0..sroa_idx.i86 = getelementptr inbounds nuw i8, ptr %i.a, i64 552
   store i64 -2, ptr %.sroa.3.0..sroa_idx.i86, align 8, !alias.scope !543
   %i.ah = getelementptr inbounds nuw i8, ptr %i.a, i64 608
@@ -654,8 +649,7 @@ begin_hunk_1_@_RNvCs2zCsf9UsIrc_7uu_expr6uu_app:_RINvMs0_NtNtCsgNwXemyrBWj_12cla
   store i64 0, ptr %i.ai, align 8, !alias.scope !543
   %i.aj = getelementptr inbounds nuw i8, ptr %i.a, i64 56
   store i64 0, ptr %i.aj, align 8, !alias.scope !543
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 440
-  store i64 0, ptr %3, align 8, !alias.scope !543
+  store <2 x i64> zeroinitializer, ptr %.sroa.547.0..sroa_idx.i85, align 8, !alias.scope !543
   %.sroa.459.0..sroa_idx.i87 = getelementptr inbounds nuw i8, ptr %i.a, i64 448
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.459.0..sroa_idx.i87, align 8, !alias.scope !543
   %.sroa.560.0..sroa_idx.i88 = getelementptr inbounds nuw i8, ptr %i.a, i64 456
@@ -1058,7 +1052,7 @@ bb.a:
   %i.an = alloca [40 x i8], align 8               ; 10 uses
   %i.ao = alloca [120 x i8], align 8              ; 12 uses
   %i.ap = alloca [40 x i8], align 8               ; 5 uses
-  %i.aq = alloca [40 x i8], align 8               ; 19 uses
+  %i.aq = alloca [40 x i8], align 8               ; 18 uses
   %i.ar = alloca [80 x i8], align 8               ; 8 uses
   %i.as = alloca [40 x i8], align 8               ; 10 uses
   %i.at = alloca [40 x i8], align 8               ; 12 uses
@@ -1169,7 +1163,6 @@ _RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit: ; preds = %bb.a
   %i.ck = getelementptr inbounds nuw i8, ptr %i.aa, i64 8 ; 4 uses
   %i.cl = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 4 uses
   %.sroa.012.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.aq, i64 16 ; 2 uses
-  %.sroa.012.sroa.10.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.aq, i64 24 ; 2 uses
   %.sroa.813.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.aq, i64 32 ; 2 uses
   %.sroa.5105.0..sroa_idx106.i.i = getelementptr inbounds nuw i8, ptr %i.z, i64 8
   %.sroa.6.0..sroa_idx108.i.i = getelementptr inbounds nuw i8, ptr %i.z, i64 16
@@ -1572,8 +1565,7 @@ bb.ay:                                            ; preds = %_RINvNtCs6JMX4GRUq9
 
 bb.az:                                            ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsioiJd4mgmsb_10num_bigint6bigint6BigIntEECs2zCsf9UsIrc_7uu_expr.exit83.i.i
   store i64 -1, ptr %i.cd, align 8, !alias.scope !1382
-  store i64 1, ptr %.sroa.012.sroa.8.0..sroa_idx.i.i, align 8, !alias.scope !1382
-  store i64 1, ptr %.sroa.012.sroa.10.0..sroa_idx.i.i, align 8, !alias.scope !1382
+  store <2 x i64> splat (i64 1), ptr %.sroa.012.sroa.8.0..sroa_idx.i.i, align 8, !alias.scope !1382
   store i8 2, ptr %.sroa.813.0..sroa_idx.i.i, align 8, !alias.scope !1382
   br label %.critedge.i.i
 
@@ -1634,8 +1626,7 @@ bb.bj:                                            ; preds = %_RINvNtCs6JMX4GRUq9
 
 bb.bk:                                            ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VechEECs2zCsf9UsIrc_7uu_expr.exit70.i.i
   store i64 -1, ptr %i.cd, align 8, !alias.scope !1382
-  store i64 1, ptr %.sroa.012.sroa.8.0..sroa_idx.i.i, align 8, !alias.scope !1382
-  store i64 1, ptr %.sroa.012.sroa.10.0..sroa_idx.i.i, align 8, !alias.scope !1382
+  store <2 x i64> splat (i64 1), ptr %.sroa.012.sroa.8.0..sroa_idx.i.i, align 8, !alias.scope !1382
   store i8 2, ptr %.sroa.813.0..sroa_idx.i.i, align 8, !alias.scope !1382
   br label %bb.bi
 

@@ -204,7 +204,7 @@ bb.a:
   %i.d = alloca [40 x i8], align 8                ; 8 uses
   %i.e = alloca [16 x i8], align 8                ; 5 uses
   %i.f = alloca [32 x i8], align 8                ; 17 uses
-  %i.g = alloca [32 x i8], align 8                ; 7 uses
+  %i.g = alloca [32 x i8], align 16               ; 6 uses
   %i.h = alloca [40 x i8], align 8                ; 8 uses
   %i.i = alloca [40 x i8], align 8                ; 8 uses
   %i.j = alloca [40 x i8], align 8                ; 8 uses
@@ -283,11 +283,9 @@ bb.h:                                             ; preds = %bb.af, %bb.ad, %_RN
 
 bb.i:                                             ; preds = %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !dbg !1207
-  store i64 10, ptr %i.g, align 8, !dbg !1280
-  %3 = getelementptr inbounds nuw i8, ptr %i.g, i64 8, !dbg !1280
-  store i64 10, ptr %3, align 8, !dbg !1280
+  store <2 x i64> splat (i64 10), ptr %i.g, align 16, !dbg !1280
   %i.as = getelementptr inbounds nuw i8, ptr %i.g, i64 16, !dbg !1280
-  store i64 100, ptr %i.as, align 8, !dbg !1280
+  store i64 100, ptr %i.as, align 16, !dbg !1280
   %i.at = getelementptr inbounds nuw i8, ptr %i.g, i64 24, !dbg !1280
   store i64 64, ptr %i.at, align 8, !dbg !1280
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !dbg !1281, !noalias !1208

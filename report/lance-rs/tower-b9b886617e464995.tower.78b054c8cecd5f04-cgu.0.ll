@@ -205,7 +205,7 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc4sync3ArcINtNtB
 define noalias noundef nonnull ptr @_RNvMNtNtCsamqgnMfIDNU_5tower6buffer5errorNtB2_12ServiceError3new(ptr noundef nonnull %0, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(80) %1) unnamed_addr #0 personality ptr @rust_eh_personality !guid !84 {
 bb.a:
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #29, !noalias !85
-  %i.a = tail call noundef align 8 dereferenceable_or_null(32) ptr @_RNvCs9hJ03s5DiqP_7___rustc12___rust_alloc(i64 noundef 32, i64 noundef range(i64 1, -9223372036854775807) 8) #29, !noalias !85 ; 6 uses
+  %i.a = tail call noundef align 8 dereferenceable_or_null(32) ptr @_RNvCs9hJ03s5DiqP_7___rustc12___rust_alloc(i64 noundef 32, i64 noundef range(i64 1, -9223372036854775807) 8) #29, !noalias !85 ; 5 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.b, label %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB19_6marker4SyncNtB1G_4SendEL_EEE3newCsamqgnMfIDNU_5tower.exit, !prof !66
 
@@ -232,9 +232,7 @@ bb.e:                                             ; preds = %bb.c
   resume { ptr, i32 } %i.c
 
 _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB19_6marker4SyncNtB1G_4SendEL_EEE3newCsamqgnMfIDNU_5tower.exit: ; preds = %bb.a
-  store i64 1, ptr %i.a, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store ptr %0, ptr %.sroa.5.0..sroa_idx, align 8
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 24
@@ -637,7 +635,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5)
   call void @_RNvMNtNtCseXbohGRa9jr_5tokio4sync9semaphoreNtB2_9Semaphore3new(ptr noalias noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %.sroa.5, i64 noundef %0, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37)
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #29, !noalias !119
-  %i.a = tail call noundef align 8 dereferenceable_or_null(56) ptr @_RNvCs9hJ03s5DiqP_7___rustc12___rust_alloc(i64 noundef 56, i64 noundef range(i64 1, -9223372036854775807) 8) #29, !noalias !119 ; 5 uses
+  %i.a = tail call noundef align 8 dereferenceable_or_null(56) ptr @_RNvCs9hJ03s5DiqP_7___rustc12___rust_alloc(i64 noundef 56, i64 noundef range(i64 1, -9223372036854775807) 8) #29, !noalias !119 ; 4 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.b, label %_RNvNtCs40k4W9msRzi_5alloc5boxed14box_new_uninit.exit, !prof !66
 
@@ -646,9 +644,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 _RNvNtCs40k4W9msRzi_5alloc5boxed14box_new_uninit.exit: ; preds = %bb.a
-  store i64 1, ptr %i.a, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.5.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.5, i64 40, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5)
@@ -1051,7 +1047,7 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc4sync4WeakNtNtN
 define { ptr, ptr } @_RNvNtNtCsamqgnMfIDNU_5tower11ready_cache5cache10cancelable() unnamed_addr #0 personality ptr @rust_eh_personality !guid !168 {
 bb.a:
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #29, !noalias !169
-  %i.a = tail call noundef align 8 dereferenceable_or_null(48) ptr @_RNvCs9hJ03s5DiqP_7___rustc12___rust_alloc(i64 noundef 48, i64 noundef range(i64 1, -9223372036854775807) 8) #29, !noalias !169 ; 9 uses
+  %i.a = tail call noundef align 8 dereferenceable_or_null(48) ptr @_RNvCs9hJ03s5DiqP_7___rustc12___rust_alloc(i64 noundef 48, i64 noundef range(i64 1, -9223372036854775807) 8) #29, !noalias !169 ; 8 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %.noexc, label %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCsamqgnMfIDNU_5tower11ready_cache5cache6CancelEE3newB16_.exit, !prof !66
 
@@ -1060,9 +1056,7 @@ bb.a:
   unreachable
 
 _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCsamqgnMfIDNU_5tower11ready_cache5cache6CancelEE3newB16_.exit: ; preds = %bb.a
-  store i64 1, ptr %i.a, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store ptr null, ptr %.sroa.5.0..sroa_idx, align 8
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 32

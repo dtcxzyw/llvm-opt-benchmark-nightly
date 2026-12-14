@@ -205,8 +205,6 @@ bb.a:
   store i32 -1, ptr %.sroa.8.0..sroa_idx, align 8
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 68
   store i32 -1, ptr %.sroa.9.0..sroa_idx, align 4
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 120
-  store i64 0, ptr %1, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i64 0, ptr %i.a, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 80
@@ -216,7 +214,7 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx, i8 0, i64 16, i1 false)
   store ptr inttoptr (i64 4 to ptr), ptr %.sroa.42.0..sroa_idx, align 8
   %.sroa.53.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 112
-  store i64 0, ptr %.sroa.53.0..sroa_idx, align 8
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx, align 8
   ret void
 }
 
@@ -619,10 +617,8 @@ _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtNtCs87CvPiUlf0m_5alloc3vec9into_ite
 
 bb.ai:                                            ; preds = %.lr.ph
   %i.dx = getelementptr inbounds nuw i8, ptr %.sroa.5.0164, i64 8 ; 2 uses
-  %i.dy = getelementptr inbounds nuw [16 x i8], ptr %8, i64 %i.dr ; 2 uses
-  store i64 1, ptr %i.dy, align 8
-  %13 = getelementptr inbounds nuw i8, ptr %i.dy, i64 8
-  store i64 1, ptr %13, align 8
+  %i.dy = getelementptr inbounds nuw [16 x i8], ptr %8, i64 %i.dr
+  store <2 x i64> splat (i64 1), ptr %i.dy, align 8
   %i.dz = icmp eq ptr %i.dx, %i.r
   br i1 %i.dz, label %._crit_edge, label %.lr.ph
 

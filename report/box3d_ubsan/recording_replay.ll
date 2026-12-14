@@ -202,9 +202,8 @@ bb.j:                                             ; preds = %bb.i
   unreachable, !nosanitize !9
 
 .lr.ph:                                           ; preds = %bb.i
-  store i64 0, ptr %i.ac, align 8, !tbaa !251
-  %i.ai = getelementptr inbounds nuw i8, ptr %i.ac, i64 8 ; 2 uses
-  store i64 0, ptr %i.ai, align 8, !tbaa !109
+  %i.ai = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
+  store <2 x i64> zeroinitializer, ptr %i.ac, align 8, !tbaa !63
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ac, i64 16
   store ptr null, ptr %i.aj, align 8, !tbaa !110
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ac, i64 24
@@ -357,7 +356,7 @@ bb.ad:                                            ; preds = %bb.ac
   %.val.us.us.i = load ptr, ptr %i.am, align 8, !tbaa !237, !alias.scope !602
   %.val4.us.us.i = load ptr, ptr %i.an, align 8, !tbaa !238, !alias.scope !602
   %i.cj = icmp eq ptr %.val.us.us.i, %.val4.us.us.i
-  br i1 %i.cj, label %bb.ae, label %.loopexit, !prof !252
+  br i1 %i.cj, label %bb.ae, label %.loopexit, !prof !251
 
 bb.ae:                                            ; preds = %.split.us.split.us.i
   %i.ck = load i64, ptr %i.ai, align 8, !tbaa !109, !noalias !602 ; 2 uses
@@ -471,7 +470,7 @@ bb.g:                                             ; preds = %bb.e
   br i1 %.not, label %b3RecTagLookup_bucket_count.exit, label %bb.bg
 
 b3RecTagLookup_bucket_count.exit:                 ; preds = %bb.g
-  %i.ao = load i64, ptr %1, align 8, !tbaa !251
+  %i.ao = load i64, ptr %1, align 8, !tbaa !252
   %i.ap = add i64 %i.ao, 1
   %i.aq = uitofp i64 %i.ap to double
   %i.ar = icmp ne i64 %i.s, 0
@@ -480,7 +479,7 @@ b3RecTagLookup_bucket_count.exit:                 ; preds = %bb.g
   %i.au = uitofp i64 %i.at to double
   %i.av = fmul nnan double %i.au, 9.000000e-01
   %i.aw = fcmp olt double %i.av, %i.aq
-  br i1 %i.aw, label %bb.an, label %bb.h, !prof !252
+  br i1 %i.aw, label %bb.an, label %bb.h, !prof !251
 
 bb.h:                                             ; preds = %b3RecTagLookup_bucket_count.exit
   br i1 %i.ad, label %bb.i, label %bb.j, !prof !27, !nosanitize !9
@@ -818,9 +817,9 @@ bb.ay:                                            ; preds = %bb.ax
 
 bb.az:                                            ; preds = %bb.ax
   store i16 %i.fy, ptr %i.fz, align 2, !tbaa !95
-  %i.gf = load i64, ptr %1, align 8, !tbaa !251
+  %i.gf = load i64, ptr %1, align 8, !tbaa !252
   %i.gg = add i64 %i.gf, 1
-  store i64 %i.gg, ptr %1, align 8, !tbaa !251
+  store i64 %i.gg, ptr %1, align 8, !tbaa !252
   store ptr %i.fd, ptr %0, align 8, !tbaa !239
   br i1 %.not295, label %bb.ba, label %bb.bb, !prof !27, !nosanitize !9
 
@@ -1041,7 +1040,7 @@ bb.bz:                                            ; preds = %bb.by
 b3RecTagLookup_bucket_count.exit110:              ; preds = %bb.bm, %bb.bg
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #13
-  %i.jk = load i64, ptr %1, align 8, !tbaa !251
+  %i.jk = load i64, ptr %1, align 8, !tbaa !252
   %i.jl = add i64 %i.jk, 1
   %i.jm = uitofp i64 %i.jl to double
   %i.jn = icmp ne i64 %i.s, 0
@@ -1050,7 +1049,7 @@ b3RecTagLookup_bucket_count.exit110:              ; preds = %bb.bm, %bb.bg
   %i.jq = uitofp i64 %i.jp to double
   %i.jr = fmul nnan double %i.jq, 9.000000e-01
   %i.js = fcmp olt double %i.jr, %i.jm
-  br i1 %i.js, label %.critedge109, label %bb.ca, !prof !252
+  br i1 %i.js, label %.critedge109, label %bb.ca, !prof !251
 
 bb.ca:                                            ; preds = %b3RecTagLookup_bucket_count.exit110
   %i.jt = call fastcc zeroext i1 @b3RecTagLookup_find_first_empty(ptr noundef %1, i64 noundef %i.t, ptr noundef %i.c, ptr noundef %i.d)
@@ -1201,9 +1200,9 @@ bb.cv:                                            ; preds = %bb.ct
   %i.me = load i16, ptr %i.d, align 2, !tbaa !95
   %i.mf = or i16 %i.md, %i.me
   store i16 %i.mf, ptr %i.lg, align 2, !tbaa !95
-  %i.mg = load i64, ptr %1, align 8, !tbaa !251
+  %i.mg = load i64, ptr %1, align 8, !tbaa !252
   %i.mh = add i64 %i.mg, 1
-  store i64 %i.mh, ptr %1, align 8, !tbaa !251
+  store i64 %i.mh, ptr %1, align 8, !tbaa !252
   br i1 %.not114, label %bb.cw, label %bb.cx, !prof !27, !nosanitize !9
 
 bb.cw:                                            ; preds = %bb.cv
@@ -1417,10 +1416,10 @@ b3RecTagLookup_bucket_count.exit.us.us.us.us:     ; preds = %.b3RecTagLookup_buc
   br i1 %i.ch, label %.lr.ph.us330, label %.split.us278.us
 
 .split.us278.us:                                  ; preds = %b3RecTagLookup_bucket_count.exit.us.us.us.us, %bb.h, %.lr.ph.us.us
-  %i.ci = load i64, ptr %2, align 8, !tbaa !251
-  %i.cj = load i64, ptr %0, align 8, !tbaa !251
+  %i.ci = load i64, ptr %2, align 8, !tbaa !252
+  %i.cj = load i64, ptr %0, align 8, !tbaa !252
   %i.ck = icmp ult i64 %i.ci, %i.cj
-  br i1 %i.ck, label %b3RecTagLookup_total_alloc_size.exit.us.us, label %.split324.us, !prof !252
+  br i1 %i.ck, label %b3RecTagLookup_total_alloc_size.exit.us.us, label %.split324.us, !prof !251
 
 b3RecTagLookup_total_alloc_size.exit.us.us:       ; preds = %.split.us278.us
   %i.cl = load ptr, ptr %i.f, align 8, !tbaa !110
@@ -1615,7 +1614,7 @@ bb.f:                                             ; preds = %bb.e
   %i.aq = add i16 %i.aj, 1                        ; 4 uses
   store i16 %i.aq, ptr %3, align 2, !tbaa !95
   %i.ar = icmp eq i16 %i.aq, 2047
-  br i1 %i.ar, label %.split52.us, label %bb.d, !prof !252
+  br i1 %i.ar, label %.split52.us, label %bb.d, !prof !251
 
 bb.g:                                             ; preds = %bb.c
   tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @336, i64 %i.d) #12, !nosanitize !9
@@ -2018,8 +2017,8 @@ begin_hunk_1_@llvm.sqrt.f32
 !248 = !{!"branch_weights", i32 134217473, i32 127}
 !249 = !{!236, !20, i64 24}
 !250 = !{i64 0, i64 4, !35, i64 4, i64 4, !35, i64 8, i64 4, !35}
-!251 = !{!108, !20, i64 0}
-!252 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!251 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!252 = !{!108, !20, i64 0}
 !253 = !{!23, !16, i64 24}
 !254 = !{!23, !13, i64 16}
 !255 = !{!23, !21, i64 1128}

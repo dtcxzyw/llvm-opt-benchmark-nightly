@@ -86,7 +86,6 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   store i64 1, ptr %i.f, align 8, !tbaa !11
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 19 uses
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false), !tbaa !11
   switch i32 %1, label %bb.x [
     i32 0, label %bb.b
@@ -245,19 +244,17 @@ bb.u:                                             ; preds = %bb.a
 bb.v:                                             ; preds = %bb.a
   store i32 8, ptr %i.b, align 4, !tbaa !9
   store i32 8, ptr %i.c, align 8, !tbaa !9
-  store i64 32, ptr %i.g, align 8, !tbaa !11
   store i32 9, ptr %i.d, align 8, !tbaa !9
   store i32 8, ptr %i.e, align 4, !tbaa !9
-  store i64 32, ptr %2, align 8, !tbaa !11
+  store <2 x i64> splat (i64 32), ptr %i.g, align 8, !tbaa !11
   br label %bb.x
 
 bb.w:                                             ; preds = %bb.a
   store i32 8, ptr %i.b, align 4, !tbaa !9
   store i32 10, ptr %i.c, align 8, !tbaa !9
-  store i64 64, ptr %i.g, align 8, !tbaa !11
   store i32 9, ptr %i.d, align 8, !tbaa !9
   store i32 10, ptr %i.e, align 4, !tbaa !9
-  store i64 64, ptr %2, align 8, !tbaa !11
+  store <2 x i64> splat (i64 64), ptr %i.g, align 8, !tbaa !11
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.a, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b

@@ -204,16 +204,10 @@ declare void @suggest_compaction_segment(ptr dead_on_unwind writable sret(%struc
 ; Function Attrs: nounwind uwtable
 define dso_local void @test_reftable_stack__suggest_compaction_segment_nothing() local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [6 x i64], align 16               ; 9 uses
+  %i.a = alloca [6 x i64], align 16               ; 6 uses
   %0 = alloca %struct.segment, align 8            ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
-  store i64 64, ptr %i.a, align 16
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 32, ptr %1, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 16, ptr %2, align 16
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 8, ptr %3, align 8
+  store <4 x i64> <i64 64, i64 32, i64 16, i64 8>, ptr %i.a, align 16
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   store i64 4, ptr %i.b, align 16
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 40

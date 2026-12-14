@@ -204,7 +204,7 @@ bb.a:
   %i.e = alloca [56 x i8], align 8                ; 5 uses
   %i.f = alloca [32 x i8], align 8                ; 6 uses
   %i.g = alloca [24 x i8], align 8                ; 19 uses
-  %i.h = alloca [40 x i8], align 8                ; 8 uses
+  %i.h = alloca [40 x i8], align 16               ; 7 uses
     #dbg_value(ptr %1, !11860, !DIExpression(), !11954)
     #dbg_declare(ptr %i.h, !11861, !DIExpression(), !11955)
     #dbg_declare(ptr %i.g, !11862, !DIExpression(), !11956)
@@ -213,16 +213,14 @@ bb.a:
     #dbg_declare(ptr poison, !11978, !DIExpression(), !11983)
     #dbg_value(i8 0, !11984, !DIExpression(), !11992)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !dbg !12279
-  %2 = getelementptr inbounds nuw i8, ptr %i.h, i64 32, !dbg !12280
-  store i64 10, ptr %i.h, align 8, !dbg !12280
-  %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8, !dbg !12280
-  store i64 10, ptr %i.i, align 8, !dbg !12280
+  %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 32, !dbg !12280
+  store <2 x i64> splat (i64 10), ptr %i.h, align 16, !dbg !12280
   %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 16, !dbg !12280
-  store i64 100, ptr %i.j, align 8, !dbg !12280
+  store i64 100, ptr %i.j, align 16, !dbg !12280
   %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 24, !dbg !12280
   store i64 250, ptr %i.k, align 8, !dbg !12280
     #dbg_value(ptr %i.h, !11989, !DIExpression(), !11997)
-  store i8 0, ptr %2, align 8, !dbg !12281
+  store i8 0, ptr %i.i, align 16, !dbg !12281
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !dbg !12282
   call void @_RNvMNtNtCs3roNzt6HBWW_12regex_syntax3hir7literalNtB2_9Extractor7extract(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.g, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.h, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %1), !dbg !12283
   call void @llvm.experimental.noalias.scope.decl(metadata !11998), !dbg !12284

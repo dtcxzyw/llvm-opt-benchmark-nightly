@@ -204,11 +204,10 @@ bb.a:
   %i.a = tail call ptr @luaM_realloc_(ptr noundef %0, ptr noundef null, i64 noundef 0, i64 noundef 72) #7 ; 10 uses
   tail call void @luaC_link(ptr noundef %0, ptr noundef %i.a, i8 noundef zeroext 5) #7
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store ptr null, ptr %i.b, align 8, !tbaa !48
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 10
   store i8 -1, ptr %i.c, align 2, !tbaa !34
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 2 uses
-  store ptr null, ptr %i.d, align 8, !tbaa !29
+  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 32
+  store <2 x ptr> splat (ptr null), ptr %i.b, align 8, !tbaa !48
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 64 ; 3 uses
   store i32 0, ptr %i.e, align 8, !tbaa !25
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 16
@@ -611,7 +610,7 @@ attributes #7 = { nounwind }
 !45 = !{ptr @luaH_setnum}
 !46 = distinct !{!46, !32}
 !47 = !{i64 -5473295064666654237}
-!48 = !{!24, !21, i64 24}
+!48 = !{!19, !19, i64 0}
 !49 = !{!24, !9, i64 12}
 !50 = distinct !{!50, !28}
 !51 = distinct !{!51, !32}

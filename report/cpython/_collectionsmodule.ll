@@ -204,7 +204,7 @@ define internal ptr @deque_new(ptr noundef %0, ptr nofree readnone captures(none
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 304
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !180
-  %i.c = tail call ptr %i.b(ptr noundef %0, i64 noundef 0) #10 ; 15 uses
+  %i.c = tail call ptr %i.b(ptr noundef %0, i64 noundef 0) #10 ; 12 uses
   %i.d = icmp eq ptr %i.c, null
   br i1 %i.d, label %Py_DECREF.exit, label %bb.b
 
@@ -256,13 +256,7 @@ newblock.exit.thread23:                           ; preds = %bb.c, %newblock.exi
   %i.s = getelementptr i8, ptr %i.c, i64 32
   store ptr %.0.i25, ptr %i.s, align 8, !tbaa !162
   %i.t = getelementptr i8, ptr %i.c, i64 40
-  store i64 32, ptr %i.t, align 8, !tbaa !161
-  %3 = getelementptr i8, ptr %i.c, i64 48
-  store i64 31, ptr %3, align 8, !tbaa !163
-  %4 = getelementptr i8, ptr %i.c, i64 56
-  store i64 0, ptr %4, align 8, !tbaa !165
-  %5 = getelementptr i8, ptr %i.c, i64 64
-  store i64 -1, ptr %5, align 8, !tbaa !160
+  store <4 x i64> <i64 32, i64 31, i64 0, i64 -1>, ptr %i.t, align 8, !tbaa !168
   store i64 0, ptr %i.e, align 8, !tbaa !156
   %i.u = getelementptr i8, ptr %i.c, i64 208
   store ptr null, ptr %i.u, align 8, !tbaa !154
@@ -665,7 +659,7 @@ bb.b:                                             ; preds = %bb.a
   %.val = load i64, ptr %i.e, align 8, !tbaa !164 ; 2 uses
   %i.f = getelementptr i8, ptr %i.d, i64 304
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !180
-  %i.h = tail call ptr %i.g(ptr noundef %i.d, i64 noundef 0) #10, !inline_history !281 ; 20 uses
+  %i.h = tail call ptr %i.g(ptr noundef %i.d, i64 noundef 0) #10, !inline_history !281 ; 19 uses
   %i.i = icmp eq ptr %i.h, null
   br i1 %i.i, label %.critedge, label %bb.c
 
@@ -713,13 +707,8 @@ bb.g:                                             ; preds = %newblock.exit.i, %b
   %i.x = getelementptr i8, ptr %i.h, i64 32
   store ptr %.0.i25.i, ptr %i.x, align 8, !tbaa !162
   %i.y = getelementptr i8, ptr %i.h, i64 40       ; 2 uses
-  store i64 32, ptr %i.y, align 8, !tbaa !161
-  %1 = getelementptr i8, ptr %i.h, i64 48         ; 2 uses
-  store i64 31, ptr %1, align 8, !tbaa !163
-  %2 = getelementptr i8, ptr %i.h, i64 56
-  store i64 0, ptr %2, align 8, !tbaa !165
-  %i.z = getelementptr i8, ptr %i.h, i64 64       ; 3 uses
-  store i64 -1, ptr %i.z, align 8, !tbaa !160
+  %i.z = getelementptr i8, ptr %i.h, i64 64       ; 2 uses
+  store <4 x i64> <i64 32, i64 31, i64 0, i64 -1>, ptr %i.y, align 8, !tbaa !168
   store i64 0, ptr %i.j, align 8, !tbaa !156
   %i.aa = getelementptr i8, ptr %i.h, i64 208
   store ptr null, ptr %i.aa, align 8, !tbaa !154
@@ -730,6 +719,7 @@ bb.g:                                             ; preds = %newblock.exit.i, %b
   br i1 %i.ad, label %bb.h, label %.critedge
 
 bb.h:                                             ; preds = %bb.g
+  %1 = getelementptr i8, ptr %i.h, i64 48
   %i.ae = getelementptr i8, ptr %0, i64 24
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !155
   %i.ag = getelementptr i8, ptr %0, i64 40

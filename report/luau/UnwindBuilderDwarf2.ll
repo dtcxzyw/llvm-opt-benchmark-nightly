@@ -192,7 +192,7 @@ _ZNSt6vectorIN4Luau7CodeGen20UnwindFunctionDwarf2ESaIS2_EE17_M_realloc_insertIJR
   br label %_ZNSt6vectorIN4Luau7CodeGen20UnwindFunctionDwarf2ESaIS2_EE9push_backERKS2_.exit
 
 _ZNSt6vectorIN4Luau7CodeGen20UnwindFunctionDwarf2ESaIS2_EE9push_backERKS2_.exit: ; preds = %bb.b, %_ZNSt6vectorIN4Luau7CodeGen20UnwindFunctionDwarf2ESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i
-  %i.ag = phi ptr [ %i.b, %bb.b ], [ %.pre, %_ZNSt6vectorIN4Luau7CodeGen20UnwindFunctionDwarf2ESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i ] ; 6 uses
+  %i.ag = phi ptr [ %i.b, %bb.b ], [ %.pre, %_ZNSt6vectorIN4Luau7CodeGen20UnwindFunctionDwarf2ESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i ] ; 5 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 1072
   store ptr %i.ag, ptr %i.ah, align 8, !tbaa !27
   store i32 0, ptr %i.ag, align 1
@@ -201,10 +201,8 @@ _ZNSt6vectorIN4Luau7CodeGen20UnwindFunctionDwarf2ESaIS2_EE9push_backERKS2_.exit:
   %i.ak = sub i64 %i.aj, %i.e
   %i.al = trunc i64 %i.ak to i32
   store i32 %i.al, ptr %i.ai, align 1
-  %1 = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
-  store i64 0, ptr %1, align 1
-  %i.am = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
-  store i64 0, ptr %i.am, align 1
+  %i.am = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
+  store <2 x i64> zeroinitializer, ptr %i.am, align 1
   %i.an = getelementptr inbounds nuw i8, ptr %i.ag, i64 24
   store ptr %i.an, ptr %i.a, align 8, !tbaa !20
   ret void

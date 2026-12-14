@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [352 x i8], align 8               ; 44 uses
   %i.c = alloca [48 x i8], align 8                ; 8 uses
-  %i.d = alloca [64 x i8], align 8                ; 7 uses
+  %i.d = alloca [64 x i8], align 16               ; 6 uses
   %i.e = alloca [16 x i8], align 8                ; 4 uses
   %i.f = alloca [16 x i8], align 8                ; 5 uses
   %i.g = alloca [16 x i8], align 8                ; 4 uses
@@ -598,11 +598,9 @@ _RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtB8_7flatten7FlatMap
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !520
   %i.cd = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !533
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.cd, ptr noundef nonnull align 8 dereferenceable(48) %i.c, i64 48, i1 false), !noalias !533
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.cd, ptr noundef nonnull align 8 dereferenceable(48) %i.c, i64 48, i1 false), !noalias !533
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !516
-  store i64 1, ptr %i.d, align 8, !noalias !533
-  %0 = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 1, ptr %0, align 8, !noalias !533
+  store <2 x i64> splat (i64 1), ptr %i.d, align 16, !noalias !533
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #29, !noalias !534
   %i.ce = tail call noundef align 8 dereferenceable_or_null(64) ptr @_RNvCs9hJ03s5DiqP_7___rustc12___rust_alloc(i64 noundef 64, i64 noundef 8) #29, !noalias !534 ; 3 uses
   %i.cf = icmp eq ptr %i.ce, null
@@ -622,7 +620,7 @@ bb.n:                                             ; preds = %bb.m
   br label %common.resume.i
 
 _RINvMNtCs97bFUy425Ar_15lance_tokenizer16stop_word_filterNtB3_14StopWordFilter6removeINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtB1p_7flatten7FlatMapINtNtNtB1t_5array4iter8IntoIterRSReKj15_EINtNtB1p_6copied6CopiedINtNtNtB1t_5slice4iter4IterB34_EENCNvB3_14all_stop_words0ENvYeNtNtCs40k4W9msRzi_5alloc6borrow7ToOwned8to_ownedEEB5_.exit: ; preds = %_RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtB8_7flatten7FlatMapINtNtNtBc_5array4iter8IntoIterRSReKj15_EINtNtB8_6copied6CopiedINtNtNtBc_5slice4iter4IterB1L_EENCNvNtCs97bFUy425Ar_15lance_tokenizer16stop_word_filter14all_stop_words0ENvYeNtNtCs40k4W9msRzi_5alloc6borrow7ToOwned8to_ownedENtNtNtBa_6traits8iterator8Iterator7collectINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3set7HashSetNtNtB44_6string6StringEEB2R_.exit.i
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.ce, ptr noundef nonnull align 8 dereferenceable(64) %i.d, i64 64, i1 false), !noalias !533
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.ce, ptr noundef nonnull align 16 dereferenceable(64) %i.d, i64 64, i1 false), !noalias !533
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !533
   ret ptr %i.ce
 }
@@ -632,7 +630,7 @@ define noalias noundef nonnull ptr @_RNvMNtCs97bFUy425Ar_15lance_tokenizer16stop
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [48 x i8], align 8                ; 12 uses
-  %i.c = alloca [64 x i8], align 8                ; 7 uses
+  %i.c = alloca [64 x i8], align 16               ; 6 uses
   %i.d = alloca [16 x i8], align 8                ; 4 uses
   %i.e = alloca [16 x i8], align 8                ; 5 uses
   %i.f = alloca [16 x i8], align 8                ; 4 uses
@@ -1035,11 +1033,9 @@ common.resume.i:                                  ; preds = %bb.am, %bb.ak, %_RI
 _RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterReENCNvMNtCs97bFUy425Ar_15lance_tokenizer16stop_word_filterNtB1p_14StopWordFilter3new0ENtNtNtBa_6traits8iterator8Iterator7collectINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3set7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEEB1r_.exit.i: ; preds = %.noexc8.i.i.i, %bb.z
   %i.cs = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.cs, ptr noundef nonnull align 8 dereferenceable(48) %i.b, i64 48, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.cs, ptr noundef nonnull align 8 dereferenceable(48) %i.b, i64 48, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !604
-  store i64 1, ptr %i.c, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 1, ptr %1, align 8
+  store <2 x i64> splat (i64 1), ptr %i.c, align 16
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #29, !noalias !625
   %i.ct = tail call noundef align 8 dereferenceable_or_null(64) ptr @_RNvCs9hJ03s5DiqP_7___rustc12___rust_alloc(i64 noundef 64, i64 noundef 8) #29, !noalias !625 ; 3 uses
   %i.cu = icmp eq ptr %i.ct, null
@@ -1059,7 +1055,7 @@ bb.am:                                            ; preds = %bb.al
   br label %common.resume.i
 
 _RINvMNtCs97bFUy425Ar_15lance_tokenizer16stop_word_filterNtB3_14StopWordFilter6removeINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtB1t_5slice4iter4IterReENCNvB2_3new0EEB5_.exit: ; preds = %_RINvYINtNtNtNtCscI6d9CVNmLh_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterReENCNvMNtCs97bFUy425Ar_15lance_tokenizer16stop_word_filterNtB1p_14StopWordFilter3new0ENtNtNtBa_6traits8iterator8Iterator7collectINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3set7HashSetNtNtCs40k4W9msRzi_5alloc6string6StringEEB1r_.exit.i
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.ct, ptr noundef nonnull align 8 dereferenceable(64) %i.c, i64 64, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.ct, ptr noundef nonnull align 16 dereferenceable(64) %i.c, i64 64, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   ret ptr %i.ct
 }
@@ -1462,16 +1458,14 @@ _RNvMs4_NtCs40k4W9msRzi_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs97bFU
 ; Function Attrs: nonlazybind uwtable
 define { ptr, i1 } @_RNvXNtCs97bFUy425Ar_15lance_tokenizer13raw_tokenizerNtB2_12RawTokenizerNtNtB4_13tokenizer_api9Tokenizer12token_stream(ptr noalias noundef align 8 dereferenceable(56) initializes((16, 56)) %0, ptr noalias noundef nonnull readonly captures(none) %1, i64 noundef %2) unnamed_addr #4 !guid !974 {
 bb.a:
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 0, ptr %i.b, align 8
   store i64 1, ptr %i.d, align 8
-  store i64 0, ptr %3, align 8
   store i64 %2, ptr %i.a, align 8
-  store i64 0, ptr %i.c, align 8
+  store <2 x i64> zeroinitializer, ptr %i.c, align 8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !975)
   %i.e = load i64, ptr %0, align 8, !range !8, !alias.scope !976, !noundef !4
   %i.f = icmp ugt i64 %2, %i.e
@@ -1874,16 +1868,14 @@ bb.aa:                                            ; preds = %bb.z
 define internal { ptr, ptr } @_RNvXs1_NtCs97bFUy425Ar_15lance_tokenizer8analyzerNtNtB7_13raw_tokenizer12RawTokenizerNtB5_16BoxableTokenizer16box_token_streamB7_(ptr noalias noundef align 8 dereferenceable(56) initializes((16, 56)) %0, ptr noalias noundef nonnull readonly captures(none) %1, i64 noundef %2) unnamed_addr #4 personality ptr @rust_eh_personality !guid !1475 {
 bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1476)
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 0, ptr %i.b, align 8, !alias.scope !1476
   store i64 1, ptr %i.d, align 8, !alias.scope !1476
-  store i64 0, ptr %3, align 8, !alias.scope !1476
   store i64 %2, ptr %i.a, align 8, !alias.scope !1476
-  store i64 0, ptr %i.c, align 8, !alias.scope !1476
+  store <2 x i64> zeroinitializer, ptr %i.c, align 8, !alias.scope !1476
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1477)
   %i.e = load i64, ptr %0, align 8, !range !8, !alias.scope !1478, !noundef !4
   %i.f = icmp ugt i64 %2, %i.e

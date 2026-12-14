@@ -206,12 +206,12 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 7 uses
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.j = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 6 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 56 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 56
   %i.l = getelementptr inbounds nuw i8, ptr %5, i64 48
   %i.m = getelementptr inbounds nuw i8, ptr %5, i64 64
   %i.n = getelementptr inbounds nuw i8, ptr %5, i64 72
@@ -440,13 +440,11 @@ _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_x
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
   store ptr %i.f, ptr %5, align 8, !tbaa !24
-  store i64 9032045212365060900, ptr %i.f, align 8
-  store i64 8, ptr %i.g, align 8, !tbaa !23
+  store <2 x i64> <i64 8, i64 9032045212365060900>, ptr %i.g, align 8
   store i8 0, ptr %i.h, align 8, !tbaa !26
   store i64 %indvars.iv, ptr %i.i, align 8, !tbaa !38
   store ptr %i.k, ptr %i.j, align 8, !tbaa !24
-  store i64 9026713667698391844, ptr %i.k, align 8
-  store i64 8, ptr %i.l, align 8, !tbaa !23
+  store <2 x i64> <i64 8, i64 9026713667698391844>, ptr %i.l, align 8
   store i8 0, ptr %i.m, align 8, !tbaa !26
   %i.ch = load i32, ptr %i.z, align 4, !tbaa !56
   %i.ci = sext i32 %i.ch to i64
@@ -849,7 +847,7 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 7 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.f = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 32
@@ -1086,8 +1084,7 @@ _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_x
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
   store ptr %i.e, ptr %5, align 8, !tbaa !24
-  store i64 9032045212365060900, ptr %i.e, align 8
-  store i64 8, ptr %i.f, align 8, !tbaa !23
+  store <2 x i64> <i64 8, i64 9032045212365060900>, ptr %i.f, align 8
   store i8 0, ptr %i.g, align 8, !tbaa !26
   store i64 %indvars.iv, ptr %i.h, align 8, !tbaa !38
   store ptr %i.j, ptr %i.i, align 8, !tbaa !24
@@ -1490,11 +1487,10 @@ bb.e:                                             ; preds = %._crit_edge.i.i
   store i8 0, ptr %i.t, align 1, !tbaa !26
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #27
-  %i.u = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %8, i64 16
   store ptr %i.u, ptr %8, align 8, !tbaa !24
-  store i64 9030356362572299044, ptr %i.u, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store i64 8, ptr %i.v, align 8, !tbaa !23
+  store <2 x i64> <i64 8, i64 9030356362572299044>, ptr %i.v, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %8, i64 24
   store i8 0, ptr %i.w, align 8, !tbaa !26
   %i.x = getelementptr inbounds nuw i8, ptr %8, i64 32
@@ -1897,22 +1893,20 @@ bb.f:                                             ; preds = %._crit_edge.i.i16
   store i8 0, ptr %i.ap, align 1, !tbaa !26
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #27
-  %i.aq = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %7, i64 16
   store ptr %i.aq, ptr %7, align 8, !tbaa !24
-  store i64 9025599913975511844, ptr %i.aq, align 8
   %i.ar = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 8, ptr %i.ar, align 8, !tbaa !23
+  store <2 x i64> <i64 8, i64 9025599913975511844>, ptr %i.ar, align 8
   %i.as = getelementptr inbounds nuw i8, ptr %7, i64 24
   store i8 0, ptr %i.as, align 8, !tbaa !26
   %i.at = getelementptr inbounds nuw i8, ptr %7, i64 32
   %i.au = sext i32 %i.aa to i64
   store i64 %i.au, ptr %i.at, align 8, !tbaa !38
   %i.av = getelementptr inbounds nuw i8, ptr %7, i64 40 ; 2 uses
-  %i.aw = getelementptr inbounds nuw i8, ptr %7, i64 56 ; 2 uses
+  %i.aw = getelementptr inbounds nuw i8, ptr %7, i64 56
   store ptr %i.aw, ptr %i.av, align 8, !tbaa !24
-  store i64 9025881388952222500, ptr %i.aw, align 8
   %i.ax = getelementptr inbounds nuw i8, ptr %7, i64 48
-  store i64 8, ptr %i.ax, align 8, !tbaa !23
+  store <2 x i64> <i64 8, i64 9025881388952222500>, ptr %i.ax, align 8
   %i.ay = getelementptr inbounds nuw i8, ptr %7, i64 64
   store i8 0, ptr %i.ay, align 8, !tbaa !26
   %i.az = getelementptr inbounds nuw i8, ptr %7, i64 72
@@ -2315,22 +2309,20 @@ bb.c:                                             ; preds = %._crit_edge.i.i
   store i8 0, ptr %i.t, align 1, !tbaa !26
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #27
-  %i.u = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %6, i64 16
   store ptr %i.u, ptr %6, align 8, !tbaa !24
-  store i64 9025599913975511844, ptr %i.u, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i64 8, ptr %i.v, align 8, !tbaa !23
+  store <2 x i64> <i64 8, i64 9025599913975511844>, ptr %i.v, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %6, i64 24
   store i8 0, ptr %i.w, align 8, !tbaa !26
   %i.x = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.y = sext i32 %i.e to i64
   store i64 %i.y, ptr %i.x, align 8, !tbaa !38
   %i.z = getelementptr inbounds nuw i8, ptr %6, i64 40 ; 2 uses
-  %i.aa = getelementptr inbounds nuw i8, ptr %6, i64 56 ; 2 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %6, i64 56
   store ptr %i.aa, ptr %i.z, align 8, !tbaa !24
-  store i64 9025881388952222500, ptr %i.aa, align 8
   %i.ab = getelementptr inbounds nuw i8, ptr %6, i64 48
-  store i64 8, ptr %i.ab, align 8, !tbaa !23
+  store <2 x i64> <i64 8, i64 9025881388952222500>, ptr %i.ab, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %6, i64 64
   store i8 0, ptr %i.ac, align 8, !tbaa !26
   %i.ad = getelementptr inbounds nuw i8, ptr %6, i64 72

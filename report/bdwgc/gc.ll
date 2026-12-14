@@ -205,38 +205,22 @@ GC_new_kind_inner.exit7:                          ; preds = %GC_new_free_list_in
   %i.ar = getelementptr inbounds nuw i8, ptr %i.al, i64 40
   store ptr null, ptr %i.ar, align 8
   store i32 %i.ac, ptr @GC_array_kind, align 4
-  store i64 1, ptr @GC_bm_table, align 16
-  store i64 -9223372036854775807, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 8), align 8
-  store i64 -4611686018427387903, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 16), align 16
-  store i64 -2305843009213693951, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 24), align 8
-  store i64 -1152921504606846975, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 32), align 16
-  store i64 -576460752303423487, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 40), align 8
-  store i64 -288230376151711743, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 48), align 16
-  store i64 -144115188075855871, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 56), align 8
-  store i64 -72057594037927935, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 64), align 16
-  store i64 -36028797018963967, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 72), align 8
-  store i64 -18014398509481983, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 80), align 16
-  store i64 -9007199254740991, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 88), align 8
-  store i64 -4503599627370495, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 96), align 16
-  store i64 -2251799813685247, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 104), align 8
-  store i64 -1125899906842623, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 112), align 16
-  store i64 -562949953421311, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 120), align 8
-  store i64 -281474976710655, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 128), align 16
-  store i64 -140737488355327, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 136), align 8
-  store i64 -70368744177663, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 144), align 16
-  store i64 -35184372088831, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 152), align 8
-  store i64 -17592186044415, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 160), align 16
-  store i64 -8796093022207, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 168), align 8
-  store i64 -4398046511103, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 176), align 16
-  store i64 -2199023255551, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 184), align 8
-  store i64 -1099511627775, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 192), align 16
-  store i64 -549755813887, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 200), align 8
-  store i64 -274877906943, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 208), align 16
-  store i64 -137438953471, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 216), align 8
-  store i64 -68719476735, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 224), align 16
-  store i64 -34359738367, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 232), align 8
-  store i64 -17179869183, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 240), align 16
-  store i64 -8589934591, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 248), align 8
+  store <2 x i64> <i64 1, i64 -9223372036854775807>, ptr @GC_bm_table, align 16
+  store <2 x i64> <i64 -4611686018427387903, i64 -2305843009213693951>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 16), align 16
+  store <2 x i64> <i64 -1152921504606846975, i64 -576460752303423487>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 32), align 16
+  store <2 x i64> <i64 -288230376151711743, i64 -144115188075855871>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 48), align 16
+  store <2 x i64> <i64 -72057594037927935, i64 -36028797018963967>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 64), align 16
+  store <2 x i64> <i64 -18014398509481983, i64 -9007199254740991>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 80), align 16
+  store <2 x i64> <i64 -4503599627370495, i64 -2251799813685247>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 96), align 16
+  store <2 x i64> <i64 -1125899906842623, i64 -562949953421311>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 112), align 16
+  store <2 x i64> <i64 -281474976710655, i64 -140737488355327>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 128), align 16
+  store <2 x i64> <i64 -70368744177663, i64 -35184372088831>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 144), align 16
+  store <2 x i64> <i64 -17592186044415, i64 -8796093022207>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 160), align 16
+  store <2 x i64> <i64 -4398046511103, i64 -2199023255551>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 176), align 16
+  store <2 x i64> <i64 -1099511627775, i64 -549755813887>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 192), align 16
+  store <2 x i64> <i64 -274877906943, i64 -137438953471>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 208), align 16
+  store <2 x i64> <i64 -68719476735, i64 -34359738367>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 224), align 16
+  store <2 x i64> <i64 -17179869183, i64 -8589934591>, ptr getelementptr inbounds nuw (i8, ptr @GC_bm_table, i64 240), align 16
   ret void
 }
 

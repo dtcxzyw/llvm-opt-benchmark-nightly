@@ -204,7 +204,7 @@ bb.a:
   %i.b = alloca i64, align 8                      ; 12 uses
   %4 = alloca %struct.quic_txpim_chunk_st, align 8 ; 8 uses
   %5 = alloca %struct.ossl_quic_frame_ack_st, align 8 ; 8 uses
-  %6 = alloca [1 x %struct.ossl_quic_ack_range_st], align 16 ; 8 uses
+  %6 = alloca [1 x %struct.ossl_quic_ack_range_st], align 16 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
   store i64 0, ptr %i.a, align 8, !tbaa !26
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #10
@@ -456,7 +456,6 @@ bb.w:                                             ; preds = %bb.v
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.w, %bb.v
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %6, i8 0, i64 16, i1 false), !tbaa !26
   store ptr %6, ptr %5, align 8, !tbaa !48
   %i.ea = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
@@ -533,7 +532,7 @@ bb.ae:                                            ; preds = %bb.ad
 
 bb.af:                                            ; preds = %bb.z
   %i.fg = load ptr, ptr %i.e, align 8, !tbaa !23
-  %i.fh = call ptr @ossl_quic_txpim_pkt_alloc(ptr noundef %i.fg) #10 ; 7 uses
+  %i.fh = call ptr @ossl_quic_txpim_pkt_alloc(ptr noundef %i.fg) #10 ; 6 uses
   %i.fi = call i32 @test_ptr(ptr noundef nonnull @.str.1, i32 noundef 232, ptr noundef nonnull @.str.35, ptr noundef %i.fh) #10
   %.not86 = icmp eq i32 %i.fi, 0
   br i1 %.not86, label %.loopexit, label %bb.ag
@@ -542,21 +541,18 @@ bb.ag:                                            ; preds = %bb.af
   %i.fj = load i64, ptr @cur_time.0, align 8
   %.sroa.03.0.i.i = call i64 @llvm.uadd.sat.i64(i64 %i.fj, i64 10000000000) ; 2 uses
   store i64 %.sroa.03.0.i.i, ptr @cur_time.0, align 8, !tbaa !26
-  store i64 50, ptr %i.fh, align 8, !tbaa !43
   %i.fk = getelementptr inbounds nuw i8, ptr %i.fh, i64 32 ; 2 uses
   %i.fl = load i8, ptr %i.fk, align 8
   %i.fm = and i8 %i.fl, -16
   %i.fn = or disjoint i8 %i.fm, %i.dn
   %i.fo = getelementptr inbounds nuw i8, ptr %i.fh, i64 24
   store i64 -1, ptr %i.fo, align 8, !tbaa !44
-  %8 = getelementptr inbounds nuw i8, ptr %i.fh, i64 8
-  store i64 50, ptr %8, align 8, !tbaa !45
+  store <2 x i64> splat (i64 50), ptr %i.fh, align 8, !tbaa !26
   %i.fp = getelementptr inbounds nuw i8, ptr %i.fh, i64 16
   store i64 %.sroa.03.0.i.i, ptr %i.fp, align 8, !tbaa !26
   %i.fq = or disjoint i8 %i.fn, 12
   store i8 %i.fq, ptr %i.fk, align 8
-  store i64 50, ptr %6, align 16, !tbaa !51
-  store i64 50, ptr %7, align 8, !tbaa !52
+  store <2 x i64> splat (i64 50), ptr %6, align 16, !tbaa !26
   store ptr %6, ptr %5, align 8, !tbaa !48
   store i64 1, ptr %i.ea, align 8, !tbaa !49
   %i.fr = call i32 @ossl_quic_fifd_pkt_commit(ptr noundef nonnull %0, ptr noundef nonnull %i.fh) #10
@@ -929,7 +925,4 @@ attributes #10 = { nounwind }
 !47 = !{!"ossl_quic_frame_ack_st", !46, i64 0, !16, i64 8, !17, i64 16, !16, i64 24, !16, i64 32, !16, i64 40, !6, i64 48}
 !48 = !{!47, !46, i64 0}
 !49 = !{!47, !16, i64 8}
-!50 = !{!"ossl_quic_ack_range_st", !16, i64 0, !16, i64 8}
-!51 = !{!50, !16, i64 0}
-!52 = !{!50, !16, i64 8}
 end_hunk_0

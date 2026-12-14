@@ -159,7 +159,7 @@ bb.a:
     #dbg_declare(ptr poison, !8232, !DIExpression(DW_OP_LLVM_fragment, 8, 56), !8237)
     #dbg_declare(ptr poison, !8232, !DIExpression(DW_OP_LLVM_fragment, 128, 448), !8237)
   %i.a = alloca [72 x i8], align 8                ; 6 uses
-  %i.b = alloca [264 x i8], align 8               ; 33 uses
+  %i.b = alloca [264 x i8], align 8               ; 31 uses
   %i.c = alloca [32 x i8], align 8                ; 8 uses
     #dbg_declare(ptr poison, !8226, !DIExpression(DW_OP_LLVM_fragment, 8, 56), !8238)
     #dbg_declare(ptr poison, !8226, !DIExpression(DW_OP_LLVM_fragment, 128, 448), !8238)
@@ -275,18 +275,14 @@ _RNvMNtCs5yXxDE1DkoT_4tera4teraNtB2_4Tera17must_get_template.exit.thread: ; pred
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.521.0..sroa_idx.i, i8 0, i64 16, i1 false), !dbg !8288, !alias.scope !8263
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !8288, !alias.scope !8263
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40, !dbg !8288
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8288, !alias.scope !8263
   %i.u = getelementptr inbounds nuw i8, ptr %i.b, i64 168, !dbg !8288
   store ptr null, ptr %i.u, align 8, !dbg !8288, !alias.scope !8263
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 184, !dbg !8288
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8288, !alias.scope !8263
   %i.v = getelementptr inbounds nuw i8, ptr %i.b, i64 144, !dbg !8288
   store ptr %i.r, ptr %i.v, align 8, !dbg !8288, !alias.scope !8263
-  %6 = getelementptr inbounds nuw i8, ptr %i.b, i64 192, !dbg !8288
-  %7 = getelementptr inbounds nuw i8, ptr %i.b, i64 48, !dbg !8288
-  store i64 0, ptr %7, align 8, !dbg !8288, !alias.scope !8263
+  store <2 x i64> zeroinitializer, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8288, !alias.scope !8263
   %.sroa.45.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56, !dbg !8288
-  store i64 0, ptr %6, align 8, !dbg !8288
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8288
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.45.0..sroa_idx.i, align 8, !dbg !8288, !alias.scope !8263
   %.sroa.56.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64, !dbg !8288
   %.sroa.48.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 80, !dbg !8288
@@ -372,7 +368,7 @@ bb.a:
     #dbg_declare(ptr poison, !8372, !DIExpression(DW_OP_LLVM_fragment, 8, 56), !8377)
     #dbg_declare(ptr poison, !8372, !DIExpression(DW_OP_LLVM_fragment, 128, 448), !8377)
   %i.a = alloca [72 x i8], align 8                ; 6 uses
-  %i.b = alloca [264 x i8], align 8               ; 33 uses
+  %i.b = alloca [264 x i8], align 8               ; 31 uses
   %i.c = alloca [32 x i8], align 8                ; 8 uses
     #dbg_declare(ptr poison, !8366, !DIExpression(DW_OP_LLVM_fragment, 8, 56), !8378)
     #dbg_declare(ptr poison, !8366, !DIExpression(DW_OP_LLVM_fragment, 128, 448), !8378)
@@ -488,18 +484,14 @@ _RNvMNtCs5yXxDE1DkoT_4tera4teraNtB2_4Tera17must_get_template.exit.thread: ; pred
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.521.0..sroa_idx.i, i8 0, i64 16, i1 false), !dbg !8428, !alias.scope !8403
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !8428, !alias.scope !8403
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40, !dbg !8428
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8428, !alias.scope !8403
   %i.u = getelementptr inbounds nuw i8, ptr %i.b, i64 168, !dbg !8428
   store ptr null, ptr %i.u, align 8, !dbg !8428, !alias.scope !8403
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 184, !dbg !8428
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8428, !alias.scope !8403
   %i.v = getelementptr inbounds nuw i8, ptr %i.b, i64 144, !dbg !8428
   store ptr %i.r, ptr %i.v, align 8, !dbg !8428, !alias.scope !8403
-  %6 = getelementptr inbounds nuw i8, ptr %i.b, i64 192, !dbg !8428
-  %7 = getelementptr inbounds nuw i8, ptr %i.b, i64 48, !dbg !8428
-  store i64 0, ptr %7, align 8, !dbg !8428, !alias.scope !8403
+  store <2 x i64> zeroinitializer, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8428, !alias.scope !8403
   %.sroa.45.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56, !dbg !8428
-  store i64 0, ptr %6, align 8, !dbg !8428
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8428
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.45.0..sroa_idx.i, align 8, !dbg !8428, !alias.scope !8403
   %.sroa.56.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64, !dbg !8428
   %.sroa.48.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 80, !dbg !8428
@@ -585,7 +577,7 @@ bb.a:
     #dbg_declare(ptr poison, !8512, !DIExpression(DW_OP_LLVM_fragment, 8, 56), !8517)
     #dbg_declare(ptr poison, !8512, !DIExpression(DW_OP_LLVM_fragment, 128, 448), !8517)
   %i.a = alloca [72 x i8], align 8                ; 6 uses
-  %i.b = alloca [264 x i8], align 8               ; 33 uses
+  %i.b = alloca [264 x i8], align 8               ; 31 uses
   %i.c = alloca [32 x i8], align 8                ; 8 uses
     #dbg_declare(ptr poison, !8506, !DIExpression(DW_OP_LLVM_fragment, 8, 56), !8518)
     #dbg_declare(ptr poison, !8506, !DIExpression(DW_OP_LLVM_fragment, 128, 448), !8518)
@@ -701,18 +693,14 @@ _RNvMNtCs5yXxDE1DkoT_4tera4teraNtB2_4Tera17must_get_template.exit.thread: ; pred
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.521.0..sroa_idx.i, i8 0, i64 16, i1 false), !dbg !8568, !alias.scope !8543
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !8568, !alias.scope !8543
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40, !dbg !8568
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8568, !alias.scope !8543
   %i.u = getelementptr inbounds nuw i8, ptr %i.b, i64 168, !dbg !8568
   store ptr null, ptr %i.u, align 8, !dbg !8568, !alias.scope !8543
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 184, !dbg !8568
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8568, !alias.scope !8543
   %i.v = getelementptr inbounds nuw i8, ptr %i.b, i64 144, !dbg !8568
   store ptr %i.r, ptr %i.v, align 8, !dbg !8568, !alias.scope !8543
-  %6 = getelementptr inbounds nuw i8, ptr %i.b, i64 192, !dbg !8568
-  %7 = getelementptr inbounds nuw i8, ptr %i.b, i64 48, !dbg !8568
-  store i64 0, ptr %7, align 8, !dbg !8568, !alias.scope !8543
+  store <2 x i64> zeroinitializer, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8568, !alias.scope !8543
   %.sroa.45.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56, !dbg !8568
-  store i64 0, ptr %6, align 8, !dbg !8568
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8568
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.45.0..sroa_idx.i, align 8, !dbg !8568, !alias.scope !8543
   %.sroa.56.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64, !dbg !8568
   %.sroa.48.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 80, !dbg !8568
@@ -793,7 +781,7 @@ bb.i:                                             ; preds = %bb.c
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvMNtNtCs5yXxDE1DkoT_4tera2vm11interpreterNtB3_14VirtualMachine19render_component_toINtNtCsgCecv3eZDcN_5alloc3vec3VechEEB7_(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(72) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %2, ptr noalias nofree noundef nonnull align 8 captures(address) dead_on_return dereferenceable(24) %3, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(264) %4, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %5) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !8591 {
 bb.a:
-  %i.a = alloca [264 x i8], align 8               ; 30 uses
+  %i.a = alloca [264 x i8], align 8               ; 28 uses
   %i.b = alloca [32 x i8], align 8                ; 7 uses
   %i.c = alloca [72 x i8], align 8                ; 4 uses
     #dbg_value(ptr %1, !8619, !DIExpression(), !8628)
@@ -867,18 +855,14 @@ bb.e:                                             ; preds = %bb.a
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.521.0..sroa_idx.i, i8 0, i64 16, i1 false), !dbg !8649, !alias.scope !8633
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !8649, !alias.scope !8633
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40, !dbg !8649
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8649, !alias.scope !8633
   %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 168, !dbg !8649
   store ptr null, ptr %i.t, align 8, !dbg !8649, !alias.scope !8633
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 184, !dbg !8649
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8649, !alias.scope !8633
   %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 144, !dbg !8649
   store ptr %3, ptr %i.u, align 8, !dbg !8649, !alias.scope !8633
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 192, !dbg !8649
-  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 48, !dbg !8649
-  store i64 0, ptr %7, align 8, !dbg !8649, !alias.scope !8633
+  store <2 x i64> zeroinitializer, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8649, !alias.scope !8633
   %.sroa.45.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 56, !dbg !8649
-  store i64 0, ptr %6, align 8, !dbg !8649
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8649
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.45.0..sroa_idx.i, align 8, !dbg !8649, !alias.scope !8633
   %.sroa.56.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 64, !dbg !8649
   %.sroa.48.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 80, !dbg !8649
@@ -955,7 +939,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs5yXxDE1DkoT_4tera7context7ContextE
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvMNtNtCs5yXxDE1DkoT_4tera2vm11interpreterNtB3_14VirtualMachine19render_component_toNtNtNtCsf3Ta7LF998c_4core2io4util4SinkEB7_(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(72) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %2, ptr noalias nofree noundef nonnull align 8 captures(address) dead_on_return dereferenceable(24) %3, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(264) %4, ptr noalias nofree noundef nonnull %5) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !8670 {
 bb.a:
-  %i.a = alloca [264 x i8], align 8               ; 30 uses
+  %i.a = alloca [264 x i8], align 8               ; 28 uses
   %i.b = alloca [32 x i8], align 8                ; 7 uses
   %i.c = alloca [72 x i8], align 8                ; 4 uses
     #dbg_value(ptr %1, !8698, !DIExpression(), !8707)
@@ -1029,18 +1013,14 @@ bb.e:                                             ; preds = %bb.a
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.521.0..sroa_idx.i, i8 0, i64 16, i1 false), !dbg !8728, !alias.scope !8712
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !8728, !alias.scope !8712
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40, !dbg !8728
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8728, !alias.scope !8712
   %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 168, !dbg !8728
   store ptr null, ptr %i.t, align 8, !dbg !8728, !alias.scope !8712
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 184, !dbg !8728
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8728, !alias.scope !8712
   %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 144, !dbg !8728
   store ptr %3, ptr %i.u, align 8, !dbg !8728, !alias.scope !8712
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 192, !dbg !8728
-  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 48, !dbg !8728
-  store i64 0, ptr %7, align 8, !dbg !8728, !alias.scope !8712
+  store <2 x i64> zeroinitializer, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8728, !alias.scope !8712
   %.sroa.45.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 56, !dbg !8728
-  store i64 0, ptr %6, align 8, !dbg !8728
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8728
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.45.0..sroa_idx.i, align 8, !dbg !8728, !alias.scope !8712
   %.sroa.56.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 64, !dbg !8728
   %.sroa.48.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 80, !dbg !8728
@@ -1117,7 +1097,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs5yXxDE1DkoT_4tera7context7ContextE
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvMNtNtCs5yXxDE1DkoT_4tera2vm11interpreterNtB3_14VirtualMachine19render_component_toQINtNtCsgCecv3eZDcN_5alloc3vec3VechEEB7_(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(72) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %2, ptr noalias nofree noundef nonnull align 8 captures(address) dead_on_return dereferenceable(24) %3, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(264) %4, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %5) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !8749 {
 bb.a:
-  %i.a = alloca [264 x i8], align 8               ; 30 uses
+  %i.a = alloca [264 x i8], align 8               ; 28 uses
   %i.b = alloca [32 x i8], align 8                ; 7 uses
   %i.c = alloca [72 x i8], align 8                ; 4 uses
     #dbg_value(ptr %1, !8777, !DIExpression(), !8786)
@@ -1191,18 +1171,14 @@ bb.e:                                             ; preds = %bb.a
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.521.0..sroa_idx.i, i8 0, i64 16, i1 false), !dbg !8807, !alias.scope !8791
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !8807, !alias.scope !8791
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40, !dbg !8807
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8807, !alias.scope !8791
   %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 168, !dbg !8807
   store ptr null, ptr %i.t, align 8, !dbg !8807, !alias.scope !8791
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 184, !dbg !8807
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8807, !alias.scope !8791
   %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 144, !dbg !8807
   store ptr %3, ptr %i.u, align 8, !dbg !8807, !alias.scope !8791
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 192, !dbg !8807
-  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 48, !dbg !8807
-  store i64 0, ptr %7, align 8, !dbg !8807, !alias.scope !8791
+  store <2 x i64> zeroinitializer, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !8807, !alias.scope !8791
   %.sroa.45.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 56, !dbg !8807
-  store i64 0, ptr %6, align 8, !dbg !8807
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx.i, align 8, !dbg !8807
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.45.0..sroa_idx.i, align 8, !dbg !8807, !alias.scope !8791
   %.sroa.56.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 64, !dbg !8807
   %.sroa.48.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 80, !dbg !8807
@@ -1605,7 +1581,7 @@ bb.a:
     #dbg_declare(ptr poison, !69864, !DIExpression(DW_OP_LLVM_fragment, 128, 448), !69869)
   %i.b = alloca [72 x i8], align 8                ; 6 uses
   %i.c = alloca [72 x i8], align 8                ; 6 uses
-  %i.d = alloca [264 x i8], align 8               ; 35 uses
+  %i.d = alloca [264 x i8], align 8               ; 34 uses
     #dbg_declare(ptr poison, !69857, !DIExpression(DW_OP_LLVM_fragment, 8, 56), !69870)
     #dbg_declare(ptr poison, !69857, !DIExpression(DW_OP_LLVM_fragment, 128, 448), !69870)
     #dbg_declare(ptr poison, !69845, !DIExpression(DW_OP_LLVM_fragment, 8, 56), !69871)
@@ -1710,7 +1686,6 @@ bb.c:                                             ; preds = %bb.a, %_RNvMNtCs5yX
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.521.0..sroa_idx.i, i8 0, i64 16, i1 false), !dbg !69992, !alias.scope !69945
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !69992, !alias.scope !69945
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 40, !dbg !69992
-  store i64 0, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !69992, !alias.scope !69945
   %i.v = getelementptr inbounds nuw i8, ptr %i.d, i64 168, !dbg !69992
   store ptr null, ptr %i.v, align 8, !dbg !69992, !alias.scope !69945
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 184, !dbg !69992
@@ -1718,8 +1693,7 @@ bb.c:                                             ; preds = %bb.a, %_RNvMNtCs5yX
   %i.w = getelementptr inbounds nuw i8, ptr %i.d, i64 144, !dbg !69992
   store ptr %4, ptr %i.w, align 8, !dbg !69992, !alias.scope !69945
   %i.x = getelementptr inbounds nuw i8, ptr %i.d, i64 192, !dbg !69992
-  %7 = getelementptr inbounds nuw i8, ptr %i.d, i64 48, !dbg !69992
-  store i64 0, ptr %7, align 8, !dbg !69992, !alias.scope !69945
+  store <2 x i64> zeroinitializer, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !69992, !alias.scope !69945
   %.sroa.45.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 56, !dbg !69992
   %i.y = getelementptr inbounds nuw i8, ptr %i.d, i64 200, !dbg !69992
   store i64 0, ptr %i.y, align 8, !dbg !69992

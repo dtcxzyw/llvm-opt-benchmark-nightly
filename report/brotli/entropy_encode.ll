@@ -205,10 +205,8 @@ bb.n:                                             ; preds = %.split172, %SortHuf
 .lr.ph139:                                        ; preds = %._crit_edge130, %bb.k, %bb.b, %.preheader
   %.065.lcssa166168 = phi i64 [ 0, %bb.b ], [ %.1.lcssa, %bb.k ], [ 0, %.preheader ], [ %.1.lcssa, %._crit_edge130 ] ; 5 uses
   %i.bn = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %.065.lcssa166168
-  store i64 -1, ptr %i.bn, align 4
-  %i.bo = add i64 %.065.lcssa166168, 1            ; 2 uses
-  %5 = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %i.bo
-  store i64 -1, ptr %5, align 4
+  %i.bo = add i64 %.065.lcssa166168, 1
+  store <2 x i64> splat (i64 -1), ptr %i.bn, align 4
   %.066134 = add i64 %.065.lcssa166168, -1
   %i.bp = shl i64 %.065.lcssa166168, 1
   br label %bb.o

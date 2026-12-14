@@ -205,9 +205,7 @@ bb.r:                                             ; preds = %.lr.ph117.i
   br i1 %.not91.i, label %"_ZN4core3num21_$LT$impl$u20$i64$GT$16from_ascii_radix17h9bd37d44ea71734dE.exit", label %.lr.ph117.i
 
 bb.s:                                             ; preds = %bb.a, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i.i.i"
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %2, align 8
-  store i64 -9223372036854775803, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775803, i64 0>, ptr %0, align 8
   br label %bb.u
 
 .loopexit:                                        ; preds = %bb.m, %bb.l, %.lr.ph, %.lr.ph.i, %.lr.ph102, %bb.p, %bb.q, %.lr.ph117.i, %bb.g, %bb.g, %select.unfold
@@ -237,11 +235,9 @@ bb.t:                                             ; preds = %.loopexit
 
 "_ZN4core3num21_$LT$impl$u20$i64$GT$16from_ascii_radix17h9bd37d44ea71734dE.exit": ; preds = %.preheader99.i, %bb.n, %bb.k, %bb.r, %.preheader99.i.preheader, %.preheader95.i, %.preheader.i, %.preheader97.i
   %.sroa.1414.0 = phi i64 [ %i.co, %bb.r ], [ %i.aw, %bb.k ], [ %i.bs, %bb.n ], [ 0, %.preheader.i ], [ 0, %.preheader97.i ], [ 0, %.preheader95.i ], [ 0, %.preheader99.i.preheader ], [ %i.ax, %.preheader99.i ]
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %3, align 8
   %i.cr = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sroa.1414.0, ptr %i.cr, align 8
-  store i64 -9223372036854775803, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775803, i64 1>, ptr %0, align 8
   br label %bb.u
 
 bb.u:                                             ; preds = %"_ZN4core6option15Option$LT$T$GT$11map_or_else17h54b108591e7f5b21E.exit", %"_ZN4core3num21_$LT$impl$u20$i64$GT$16from_ascii_radix17h9bd37d44ea71734dE.exit", %bb.s
@@ -644,9 +640,7 @@ bb.l:                                             ; preds = %.lr.ph.split.us.i.i
   br i1 %.not51.us.i.i, label %"_ZN4core3num60_$LT$impl$u20$core..str..traits..FromStr$u20$for$u20$u64$GT$8from_str17h77f6b272fb025c65E.exit", label %.lr.ph.split.us.i.i
 
 bb.m:                                             ; preds = %bb.a, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i.i.i"
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %2, align 8
-  store i64 -9223372036854775803, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775803, i64 0>, ptr %0, align 8
   br label %bb.o
 
 .loopexit:                                        ; preds = %bb.j, %.lr.ph, %.lr.ph.split.us.i.i, %bb.g, %bb.g, %select.unfold
@@ -676,11 +670,9 @@ bb.n:                                             ; preds = %.loopexit
 
 "_ZN4core3num60_$LT$impl$u20$core..str..traits..FromStr$u20$for$u20$u64$GT$8from_str17h77f6b272fb025c65E.exit": ; preds = %.preheader55.split.us.i.i, %bb.l, %.preheader55.i.i
   %.sroa.1014.0 = phi i64 [ %i.bm, %bb.l ], [ 0, %.preheader55.i.i ], [ %i.bc, %.preheader55.split.us.i.i ]
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %3, align 8
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sroa.1014.0, ptr %i.bp, align 8
-  store i64 -9223372036854775803, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775803, i64 1>, ptr %0, align 8
   br label %bb.o
 
 bb.o:                                             ; preds = %"_ZN4core6option15Option$LT$T$GT$11map_or_else17h54b108591e7f5b21E.exit", %"_ZN4core3num60_$LT$impl$u20$core..str..traits..FromStr$u20$for$u20$u64$GT$8from_str17h77f6b272fb025c65E.exit", %bb.m
@@ -1083,9 +1075,7 @@ bb.c:                                             ; preds = %.split35
   br i1 %.not36, label %bb.e, label %bb.d
 
 "_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h584a56b883fe66d7E.exit42": ; preds = %"_ZN4core6option15Option$LT$T$GT$18get_or_insert_with17h034459433aa6acc8E.exit", %bb.i, %bb.h, %.split35
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %4, align 8
-  store i64 -9223372036854775803, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775803, i64 0>, ptr %0, align 8
   br label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h584a56b883fe66d7E.exit46"
 
 bb.d:                                             ; preds = %bb.c
@@ -1254,11 +1244,9 @@ bb.p:                                             ; preds = %.lr.ph.i
 
 "_ZN4core3num23_$LT$impl$u20$usize$GT$16from_ascii_radix17h7279a7f1accd3813E.exit": ; preds = %bb.m, %bb.p, %.preheader53.i
   %.sroa.9.0 = phi i64 [ %i.ay, %bb.p ], [ 0, %.preheader53.i ], [ %i.ap, %bb.m ]
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %5, align 8
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sroa.9.0, ptr %i.az, align 8
-  store i64 -9223372036854775803, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775803, i64 1>, ptr %0, align 8
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.s, %"_ZN4core3num23_$LT$impl$u20$usize$GT$16from_ascii_radix17h7279a7f1accd3813E.exit"
@@ -1661,9 +1649,7 @@ bb.j:                                             ; preds = %.noexc.i, %bb.f
   br label %bb.c
 
 bb.k:                                             ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %2, align 8
-  store i64 -9223372036854775803, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775803, i64 0>, ptr %0, align 8
   br label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h584a56b883fe66d7E.exit30"
 
 .body:                                            ; preds = %bb.u, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h584a56b883fe66d7E.exit37", %bb.o, %bb.n, %bb.d, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -1753,11 +1739,9 @@ bb.s:                                             ; preds = %bb.r
 "_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h584a56b883fe66d7E.exit27": ; preds = %bb.s, %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %3, align 8
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.be, ptr %i.bg, align 8
-  store i64 -9223372036854775803, ptr %0, align 8
+  store <2 x i64> <i64 -9223372036854775803, i64 1>, ptr %0, align 8
   %i.bh = icmp eq i64 %i.p, 0
   br i1 %i.bh, label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h584a56b883fe66d7E.exit30", label %bb.t
 
@@ -2160,9 +2144,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  store i64 -9223372036854775806, ptr %0, align 8
-  %.sroa.2150.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775808, ptr %.sroa.2150.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775806, i64 -9223372036854775808>, ptr %0, align 8
   br label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h584a56b883fe66d7E.exit257"
 
 bb.g:                                             ; preds = %bb.d
@@ -2355,9 +2337,7 @@ bb.x:                                             ; preds = %bb.l
   br i1 %.not.i, label %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11starts_with17he1d9bfabbe7bf282E.exit.thread.preheader", label %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11starts_with17he1d9bfabbe7bf282E.exit"
 
 bb.y:                                             ; preds = %bb.l
-  store i64 -9223372036854775806, ptr %0, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 -9223372036854775808, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775806, i64 -9223372036854775808>, ptr %0, align 8
   br label %bb.v
 
 "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11starts_with17he1d9bfabbe7bf282E.exit": ; preds = %bb.x
@@ -2737,9 +2717,7 @@ bb.aq:                                            ; preds = %.lr.ph.split.us.i
 
 bb.ar:                                            ; preds = %.loopexit
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(52) %i.gi, ptr noundef nonnull align 1 dereferenceable(52) @740, i64 52, i1 false), !noalias !26189
-  store i64 -9223372036854775804, ptr %0, align 8
-  %.sroa.2220.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 52, ptr %.sroa.2220.0..sroa_idx, align 8
+  store <2 x i64> <i64 -9223372036854775804, i64 52>, ptr %0, align 8
   %.sroa.3221.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.gi, ptr %.sroa.3221.0..sroa_idx, align 8
   %.sroa.3221.sroa.2.0..sroa.3221.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24

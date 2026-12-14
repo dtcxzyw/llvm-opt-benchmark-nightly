@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i
 
 _RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i: ; preds = %bb.c, %bb.b
-  %.sroa.0.0.i.i.i.i = phi ptr [ %i.e, %bb.b ], [ %i.f, %bb.c ] ; 4 uses
+  %.sroa.0.0.i.i.i.i = phi ptr [ %i.e, %bb.b ], [ %i.f, %bb.c ] ; 3 uses
   %i.g = icmp eq ptr %.sroa.0.0.i.i.i.i, null
   br i1 %i.g, label %bb.d, label %_RINvMso_NtCsexYYUdYSQU6_5alloc4syncINtB6_3ArcNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeE19allocate_for_layoutNCNvMs1m_B6_INtB6_15UniqueArcUninitBH_NtNtB8_5alloc6GlobalE3new0NCB1K_s_0EBN_.exit, !prof !11
 
@@ -213,9 +213,7 @@ bb.d:                                             ; preds = %_RNCNvMs1m_NtCsexYY
   unreachable
 
 _RINvMso_NtCsexYYUdYSQU6_5alloc4syncINtB6_3ArcNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeE19allocate_for_layoutNCNvMs1m_B6_INtB6_15UniqueArcUninitBH_NtNtB8_5alloc6GlobalE3new0NCB1K_s_0EBN_.exit: ; preds = %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i
-  store i64 1, ptr %.sroa.0.0.i.i.i.i, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sroa.0.0.i.i.i.i, ptr %i.h, align 8
   store i64 8, ptr %0, align 8
@@ -426,7 +424,7 @@ bb.h:                                             ; preds = %.noexc6
   br label %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i
 
 _RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i: ; preds = %bb.h, %bb.g
-  %.sroa.0.0.i.i.i.i.i = phi ptr [ %i.o, %bb.g ], [ %i.p, %bb.h ] ; 8 uses
+  %.sroa.0.0.i.i.i.i.i = phi ptr [ %i.o, %bb.g ], [ %i.p, %bb.h ] ; 7 uses
   %i.q = icmp eq ptr %.sroa.0.0.i.i.i.i.i, null
   br i1 %i.q, label %bb.i, label %bb.j, !prof !11
 
@@ -438,9 +436,7 @@ bb.i:                                             ; preds = %_RNCNvMs1m_NtCsexYY
   unreachable
 
 bb.j:                                             ; preds = %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i
-  store i64 1, ptr %.sroa.0.0.i.i.i.i.i, align 8, !noalias !376
-  %1 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i, i64 8
-  store i64 1, ptr %1, align 8, !noalias !376
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i.i, align 8, !noalias !376
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.s = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1008) %i.s, ptr noundef nonnull align 8 dereferenceable(1008) %i.r, i64 1008, i1 false)
@@ -508,7 +504,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i
 
 _RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i: ; preds = %bb.c, %bb.b
-  %.sroa.0.0.i.i.i.i.i = phi ptr [ %i.h, %bb.b ], [ %i.i, %bb.c ] ; 6 uses
+  %.sroa.0.0.i.i.i.i.i = phi ptr [ %i.h, %bb.b ], [ %i.i, %bb.c ] ; 5 uses
   %i.j = icmp eq ptr %.sroa.0.0.i.i.i.i.i, null
   br i1 %i.j, label %bb.d, label %_RNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB6_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtB8_5alloc6GlobalE3newB10_.exit, !prof !11
 
@@ -517,9 +513,7 @@ bb.d:                                             ; preds = %_RNCNvMs1m_NtCsexYY
   unreachable
 
 _RNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB6_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtB8_5alloc6GlobalE3newB10_.exit: ; preds = %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i
-  store i64 1, ptr %.sroa.0.0.i.i.i.i.i, align 8, !noalias !395
-  %1 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i, i64 8
-  store i64 1, ptr %1, align 8, !noalias !395
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i.i, align 8, !noalias !395
   %i.k = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store ptr %.sroa.0.0.i.i.i.i.i, ptr %i.k, align 8, !alias.scope !395
   store i64 8, ptr %i.c, align 8, !alias.scope !395

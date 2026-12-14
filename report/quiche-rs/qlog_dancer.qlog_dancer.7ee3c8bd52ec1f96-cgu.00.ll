@@ -202,9 +202,7 @@ bb.f:                                             ; preds = %tailrecurse
   %i.w = load i64, ptr %i.v, align 8, !dbg !33925, !noundef !4035
     #dbg_value(i64 %i.w, !33328, !DIExpression(), !33470)
     #dbg_value(i64 %i.w, !33471, !DIExpression(), !32902)
-  store i64 -9223372036854775806, ptr %0, align 8, !dbg !33926, !alias.scope !33477
-  %.sroa.4.0..sroa_idx.i19 = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !33926
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i19, align 8, !dbg !33926, !alias.scope !33477
+  store <2 x i64> <i64 -9223372036854775806, i64 0>, ptr %0, align 8, !dbg !33926, !alias.scope !33477
   %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !33926
   store i64 %i.w, ptr %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx.i, align 8, !dbg !33926, !alias.scope !33477
   br label %_RINvNtNtNtCsbmN5fM2HLz5_5serde7private2de7content21visit_content_seq_refNtNvXNtNtCsenfyI6F4F2A_10serde_json5value2deNtB1f_5ValueNtNtCs9xKKqPmwf7Y_10serde_core2de11Deserialize11deserialize12ValueVisitorNtNtB1h_5error5ErrorECsaTqK2fWTXJW_11qlog_dancer.exit, !dbg !33927
