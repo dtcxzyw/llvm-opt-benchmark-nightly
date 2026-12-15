@@ -202,11 +202,11 @@ bb.r:                                             ; preds = %.split.us
   br i1 %i.f, label %call.1102.us, label %call.0101.us
 
 call.0101.us:                                     ; preds = %bb.r
-  %i.aj = call fastcc i32 @ldl_le_p(ptr noundef nonnull %i.ai) #14, !callees !22
+  %i.aj = call fastcc i32 @ldl_le_p(ptr noundef nonnull %i.ai) #14
   br label %.tail99.us
 
 call.1102.us:                                     ; preds = %bb.r
-  %i.ak = call fastcc i32 @ldl_be_p(ptr noundef nonnull %i.ai) #14, !callees !22
+  %i.ak = call fastcc i32 @ldl_be_p(ptr noundef nonnull %i.ai) #14
   br label %.tail99.us
 
 .tail99.us:                                       ; preds = %call.1102.us, %call.0101.us
@@ -218,11 +218,11 @@ bb.s:                                             ; preds = %.split.us
   br i1 %i.f, label %call.1.us, label %call.0.us
 
 call.0.us:                                        ; preds = %bb.s
-  %i.an = call fastcc i32 @lduw_le_p(ptr noundef nonnull %i.ai) #14, !callees !23
+  %i.an = call fastcc i32 @lduw_le_p(ptr noundef nonnull %i.ai) #14
   br label %.tail.us
 
 call.1.us:                                        ; preds = %bb.s
-  %i.ao = call fastcc i32 @lduw_be_p(ptr noundef nonnull %i.ai) #14, !callees !23
+  %i.ao = call fastcc i32 @lduw_be_p(ptr noundef nonnull %i.ai) #14
   br label %.tail.us
 
 .tail.us:                                         ; preds = %call.1.us, %call.0.us
@@ -234,11 +234,11 @@ bb.t:                                             ; preds = %.split.us
   br i1 %i.f, label %call.1106.us, label %call.0105.us
 
 call.0105.us:                                     ; preds = %bb.t
-  %i.ar = call fastcc i64 @ldq_le_p(ptr noundef nonnull %i.ai) #14, !callees !24
+  %i.ar = call fastcc i64 @ldq_le_p(ptr noundef nonnull %i.ai) #14
   br label %.tail103.us
 
 call.1106.us:                                     ; preds = %bb.t
-  %i.as = call fastcc i64 @ldq_be_p(ptr noundef nonnull %i.ai) #14, !callees !24
+  %i.as = call fastcc i64 @ldq_be_p(ptr noundef nonnull %i.ai) #14
   br label %.tail103.us
 
 bb.u:                                             ; preds = %.split.us
@@ -641,7 +641,4 @@ attributes #18 = { nounwind willreturn memory(none) }
 !19 = !{i64 2153355304}
 !20 = distinct !{!20, !7}
 !21 = distinct !{!21, !7}
-!22 = !{ptr @ldl_be_p, ptr @ldl_le_p}
-!23 = !{ptr @lduw_be_p, ptr @lduw_le_p}
-!24 = !{ptr @ldq_be_p, ptr @ldq_le_p}
 end_hunk_1

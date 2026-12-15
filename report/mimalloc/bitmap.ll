@@ -205,7 +205,7 @@ mi_bfield_find_least_bit.exit116:                 ; preds = %mi_bfield_find_leas
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #14
   store i8 0, ptr %i.c, align 1, !tbaa !16
-  %i.ch = call zeroext i1 %4(ptr noundef nonnull %i.cg, i64 noundef %2, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #16, !callees !46
+  %i.ch = call zeroext i1 %4(ptr noundef nonnull %i.cg, i64 noundef %2, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #16
   br i1 %i.ch, label %bb.f, label %bb.h
 
 bb.f:                                             ; preds = %mi_bfield_find_least_bit.exit116
@@ -462,7 +462,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.d
   %.256.us.us = phi i64 [ %i.o, %bb.d ], [ %i.q, %bb.f ], [ %i.q, %bb.g ] ; 2 uses
   %.not.i.i.not.us.us = icmp eq i64 %.256.us.us, 0
-  br i1 %.not.i.i.not.us.us, label %.critedge71.us, label %.lr.ph.us, !llvm.loop !47
+  br i1 %.not.i.i.not.us.us, label %.critedge71.us, label %.lr.ph.us, !llvm.loop !46
 
 mi_bfield_find_least_bit.exit.split.us.us:        ; preds = %.lr.ph.us
   %.not82.us = icmp eq i64 %indvars.iv118, 7
@@ -493,7 +493,7 @@ bb.k:                                             ; preds = %bb.j
 .critedge71.us:                                   ; preds = %bb.h, %.split.us, %bb.k, %bb.j, %bb.i
   %indvars.iv.next119 = add nuw nsw i64 %indvars.iv118, 1 ; 2 uses
   %exitcond121.not = icmp eq i64 %indvars.iv.next119, 8
-  br i1 %exitcond121.not, label %.critedge74, label %.split.us, !llvm.loop !48
+  br i1 %exitcond121.not, label %.critedge74, label %.split.us, !llvm.loop !47
 
 .split:                                           ; preds = %bb.b, %.critedge71
   %indvars.iv = phi i64 [ %indvars.iv.next, %.critedge71 ], [ 0, %bb.b ] ; 5 uses
@@ -548,7 +548,7 @@ bb.p:                                             ; preds = %bb.l
 bb.q:                                             ; preds = %bb.o, %bb.n, %bb.p
   %.256 = phi i64 [ %i.aw, %bb.p ], [ %i.an, %bb.n ], [ %i.an, %bb.o ] ; 2 uses
   %.not.i.i.not = icmp eq i64 %.256, 0
-  br i1 %.not.i.i.not, label %.critedge71, label %.lr.ph, !llvm.loop !47
+  br i1 %.not.i.i.not, label %.critedge71, label %.lr.ph, !llvm.loop !46
 
 mi_bfield_find_least_bit.exit.split:              ; preds = %.lr.ph
   %.not82 = icmp eq i64 %indvars.iv, 7
@@ -579,7 +579,7 @@ bb.t:                                             ; preds = %bb.s
 .critedge71:                                      ; preds = %bb.q, %.split, %bb.s, %bb.t, %bb.r
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 8
-  br i1 %exitcond.not, label %.critedge74, label %.split, !llvm.loop !48
+  br i1 %exitcond.not, label %.critedge74, label %.split, !llvm.loop !47
 
 .critedge74.sink.split:                           ; preds = %bb.t, %bb.k, %.critedge72.critedge
   %.sink = phi i64 [ %i.at, %.critedge72.critedge ], [ %i.ac, %bb.k ], [ %i.bf, %bb.t ]
@@ -867,7 +867,7 @@ mi_bchunk_try_clearN.exit:                        ; preds = %bb.y
   %.25163 = phi i64 [ %.04995, %mi_bchunk_try_clearN.exit.thread86 ], [ %.04995, %._crit_edge ], [ %.04995, %mi_bchunk_try_clearN.exit.thread83 ], [ %i.bp, %.thread71 ], [ %.04995, %bb.c ], [ %.04995, %.split ], [ %.04995, %bb.s ], [ %.04995, %bb.u ], [ %.04995, %bb.v ], [ %.04995, %bb.w ]
   %i.cr = add nuw i64 %.25163, 1                  ; 2 uses
   %.not58 = icmp ult i64 %i.cr, %i.f
-  br i1 %.not58, label %bb.b, label %.critedge60, !llvm.loop !49
+  br i1 %.not58, label %bb.b, label %.critedge60, !llvm.loop !48
 
 .critedge60:                                      ; preds = %.thread65, %.critedge, %bb.a
   %.4 = phi i1 [ false, %bb.a ], [ true, %.critedge ], [ false, %.thread65 ]
@@ -951,7 +951,7 @@ mi_bchunk_all_are_set_relaxed.exit:               ; preds = %bb.i
   %spec.select = add nuw i64 %.032, %i.aa         ; 3 uses
   %i.ab = icmp ult i64 %spec.select, %i.d
   %or.cond = and i1 %.not.7.i, %i.ab
-  br i1 %or.cond, label %bb.c, label %.thread, !llvm.loop !50
+  br i1 %or.cond, label %bb.c, label %.thread, !llvm.loop !49
 
 .thread:                                          ; preds = %bb.c, %bb.g, %bb.d, %bb.e, %bb.h, %bb.f, %bb.i, %mi_bchunk_all_are_set_relaxed.exit
   %i.ac = phi i64 [ %spec.select, %mi_bchunk_all_are_set_relaxed.exit ], [ %.032, %bb.i ], [ %.032, %bb.f ], [ %.032, %bb.h ], [ %.032, %bb.e ], [ %.032, %bb.d ], [ %.032, %bb.g ], [ %.032, %bb.c ] ; 2 uses
@@ -1026,7 +1026,7 @@ bb.n:                                             ; preds = %.lr.ph.i
 
 mi_bbitmap_chunkmap_set.exit.i:                   ; preds = %bb.n, %.lr.ph.i
   %.not25.i = icmp eq i64 %i.au, 0
-  br i1 %.not25.i, label %mi_bchunk_try_clearN_.exit.thread49, label %.lr.ph.i, !llvm.loop !51
+  br i1 %.not25.i, label %mi_bchunk_try_clearN_.exit.thread49, label %.lr.ph.i, !llvm.loop !50
 
 mi_bchunk_try_clearN_.exit.thread:                ; preds = %bb.k, %mi_bchunk_try_clearN.exit.thread.i
   %i.bg = shl i64 %.03361, 9
@@ -1040,14 +1040,14 @@ mi_bchunk_try_clearN_.exit.thread:                ; preds = %bb.k, %mi_bchunk_tr
   tail call fastcc void @mi_bbitmap_set_chunk_bin(ptr noundef nonnull %0, i64 noundef %i.bh, i32 noundef 4) #15
   %i.bi = add nuw i64 %.064, 1                    ; 2 uses
   %exitcond.not = icmp eq i64 %i.bi, %i.d
-  br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !52
+  br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !51
 
 mi_bchunk_try_clearN_.exit.thread49:              ; preds = %mi_bbitmap_chunkmap_set.exit.i, %.preheader.i, %.thread
   %.2 = phi i64 [ %i.ac, %.thread ], [ 0, %.preheader.i ], [ 0, %mi_bbitmap_chunkmap_set.exit.i ]
   %i.bj = add i64 %.03361, 1
   %i.bk = add i64 %i.bj, %.2                      ; 2 uses
   %.not.not = icmp ugt i64 %i.bk, %i.f
-  br i1 %.not.not, label %.critedge, label %.preheader50, !llvm.loop !53
+  br i1 %.not.not, label %.critedge, label %.preheader50, !llvm.loop !52
 
 .critedge:                                        ; preds = %mi_bchunk_try_clearN_.exit.thread49, %.lr.ph, %mi_bchunk_try_clearN_.exit.thread, %bb.b, %bb.a
   %.4 = phi i1 [ false, %bb.a ], [ false, %bb.b ], [ true, %mi_bchunk_try_clearN_.exit.thread ], [ true, %.lr.ph ], [ false, %mi_bchunk_try_clearN_.exit.thread49 ]
@@ -1276,7 +1276,7 @@ bb.a:
   %i.ab = add i64 %i.y, %.03145.us                ; 2 uses
   %i.ac = sub i64 %.03442.us, %spec.select.us     ; 2 uses
   %.not.us = icmp eq i64 %i.ac, 0
-  br i1 %.not.us, label %.split49.us, label %.split.us, !llvm.loop !54
+  br i1 %.not.us, label %.split49.us, label %.split.us, !llvm.loop !53
 
 .split:                                           ; preds = %.split.preheader, %.split
   %.02947.in = phi i64 [ %.02947, %.split ], [ %i.b, %.split.preheader ]
@@ -1299,7 +1299,7 @@ bb.a:
   %i.an = select i1 %.03244, i1 %i.aj, i1 false   ; 2 uses
   %i.ao = sub i64 %.03442, %spec.select           ; 2 uses
   %.not = icmp eq i64 %i.ao, 0
-  br i1 %.not, label %.split49.us.loopexit52, label %.split, !llvm.loop !55
+  br i1 %.not, label %.split49.us.loopexit52, label %.split, !llvm.loop !54
 
 .split49.us.loopexit52:                           ; preds = %.split, %.split.preheader
   %.lcssa55 = phi i1 [ %i.n, %.split.preheader ], [ %i.am, %.split ]
@@ -1368,7 +1368,7 @@ define internal fastcc i64 @mi_bchunk_popcountNC(ptr nofree noundef captures(non
   %i.r = add i64 %i.q, %.01521                    ; 2 uses
   %i.s = sub i64 %.01620, %spec.select            ; 2 uses
   %.not = icmp eq i64 %i.s, 0
-  br i1 %.not, label %.loopexit, label %.peel.next, !llvm.loop !56
+  br i1 %.not, label %.loopexit, label %.peel.next, !llvm.loop !55
 
 .loopexit:                                        ; preds = %.peel.next, %.peel.begin
   %.lcssa = phi i64 [ %i.i, %.peel.begin ], [ %i.r, %.peel.next ]
@@ -1423,7 +1423,7 @@ bb.b:                                             ; preds = %.split.us
   %i.q = or i64 %i.o, %i.p
   %i.r = icmp eq i64 %i.q, -1
   %i.s = sub nuw i64 %.016.us, %spec.select.us
-  br i1 %i.r, label %.split.us, label %.split25.us, !llvm.loop !57
+  br i1 %i.r, label %.split.us, label %.split25.us, !llvm.loop !56
 
 .split:                                           ; preds = %.split.peel.next, %bb.c
   %.019.in = phi i64 [ %.019, %bb.c ], [ %2, %.split.peel.next ]
@@ -1443,7 +1443,7 @@ bb.c:                                             ; preds = %.split
   %i.y = and i64 %i.x, %i.v
   %i.z = icmp eq i64 %i.y, 0
   %i.aa = sub nuw i64 %.016, %spec.select
-  br i1 %i.z, label %.split, label %.split25.us, !llvm.loop !58
+  br i1 %i.z, label %.split, label %.split25.us, !llvm.loop !57
 
 .split25.us:                                      ; preds = %.split, %bb.c, %.split.us, %bb.b, %.split.preheader, %.split.us.preheader
   %.us-phi = phi i1 [ false, %.split.preheader ], [ false, %.split.us.preheader ], [ %.not.us, %.split.us ], [ %.not.us, %bb.b ], [ %.not, %bb.c ], [ %.not, %.split ]
@@ -1846,7 +1846,7 @@ bb.t:                                             ; preds = %.lr.ph108.1
 
 bb.u:                                             ; preds = %bb.t, %bb.s
   %i.bh = icmp ugt i64 %i.bc, %i.b
-  br i1 %i.bh, label %.lr.ph108, label %.loopexit, !llvm.loop !59
+  br i1 %i.bh, label %.lr.ph108, label %.loopexit, !llvm.loop !58
 
 .loopexit:                                        ; preds = %.lr.ph108.prol.loopexit, %bb.u, %.thread86.thread, %bb.g, %bb.f, %bb.e, %bb.c, %bb.m, %bb.n
   %.049 = phi i1 [ false, %bb.g ], [ true, %bb.m ], [ true, %bb.n ], [ false, %bb.c ], [ false, %bb.e ], [ false, %bb.f ], [ false, %.thread86.thread ], [ false, %bb.u ], [ false, %.lr.ph108.prol.loopexit ]
@@ -2249,18 +2249,17 @@ attributes #16 = { nounwind "no-builtin-malloc" }
 !43 = distinct !{!43, !13, !14}
 !44 = distinct !{!44, !13}
 !45 = distinct !{!45, !13}
-!46 = !{ptr @mi_bchunk_try_find_and_clear_1, ptr @mi_bchunk_try_find_and_clear_8, ptr @mi_bchunk_try_find_and_clearNX, ptr @mi_bchunk_try_find_and_clearNC}
+!46 = distinct !{!46, !13}
 !47 = distinct !{!47, !13}
 !48 = distinct !{!48, !13}
 !49 = distinct !{!49, !13}
 !50 = distinct !{!50, !13}
 !51 = distinct !{!51, !13}
 !52 = distinct !{!52, !13}
-!53 = distinct !{!53, !13}
+!53 = distinct !{!53, !13, !14}
 !54 = distinct !{!54, !13, !14}
 !55 = distinct !{!55, !13, !14}
-!56 = distinct !{!56, !13, !14}
+!56 = distinct !{!56, !14}
 !57 = distinct !{!57, !14}
-!58 = distinct !{!58, !14}
-!59 = distinct !{!59, !13}
+!58 = distinct !{!58, !13}
 end_hunk_2

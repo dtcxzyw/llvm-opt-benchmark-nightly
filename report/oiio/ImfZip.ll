@@ -202,7 +202,7 @@ _ZN27OpenImageIO_v3_1_Imf__3_3_512_GLOBAL__N_118reconstruct_scalarEPcm.exit: ; p
   %i.r = phi i64 [ %.pre8, %_ZN27OpenImageIO_v3_1_Imf__3_3_512_GLOBAL__N_118reconstruct_scalarEPcm.exit.loopexit ], [ 1, %bb.f ]
   %i.s = phi ptr [ %.pre, %_ZN27OpenImageIO_v3_1_Imf__3_3_512_GLOBAL__N_118reconstruct_scalarEPcm.exit.loopexit ], [ %i.k, %bb.f ]
   %i.t = load ptr, ptr @_ZN27OpenImageIO_v3_1_Imf__3_3_512_GLOBAL__N_110interleaveE, align 8, !tbaa !21
-  call void %i.t(ptr noundef %i.s, i64 noundef %i.r, ptr noundef %3), !callees !35
+  call void %i.t(ptr noundef %i.s, i64 noundef %i.r, ptr noundef %3)
   %i.u = load i64, ptr %i.a, align 8, !tbaa !20
   %i.v = trunc i64 %i.u to i32
   br label %bb.g
@@ -221,12 +221,12 @@ declare void @_ZN7Iex_3_38InputExcC1EPKc(ptr noundef nonnull align 8 dereference
 declare void @_ZN7Iex_3_38InputExcD1Ev(ptr noundef nonnull align 8 dereferenceable(72)) unnamed_addr #7
 
 ; Function Attrs: mustprogress uwtable
-define hidden void @_ZN27OpenImageIO_v3_1_Imf__3_3_53Zip15initializeFuncsEv() local_unnamed_addr #0 align 2 !guid !36 {
+define hidden void @_ZN27OpenImageIO_v3_1_Imf__3_3_53Zip15initializeFuncsEv() local_unnamed_addr #0 align 2 !guid !35 {
 bb.a:
   %0 = alloca %"class.OpenImageIO_v3_1_Imf__3_3_5::CpuId", align 1 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #14
   call void @_ZN27OpenImageIO_v3_1_Imf__3_3_55CpuIdC1Ev(ptr noundef nonnull align 1 dereferenceable(7) %0)
-  %i.a = load i8, ptr %0, align 1, !tbaa !39, !range !40, !noundef !41
+  %i.a = load i8, ptr %0, align 1, !tbaa !38, !range !39, !noundef !40
   %i.b = trunc nuw i8 %i.a to i1
   br i1 %i.b, label %bb.b, label %bb.c
 
@@ -242,7 +242,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 declare void @_ZN27OpenImageIO_v3_1_Imf__3_3_55CpuIdC1Ev(ptr noundef nonnull align 1 dereferenceable(7)) unnamed_addr #5
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal void @_ZN27OpenImageIO_v3_1_Imf__3_3_512_GLOBAL__N_115interleave_sse2EPKcmPc(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, ptr nofree noundef writeonly captures(none) %2) #9 !guid !44 {
+define internal void @_ZN27OpenImageIO_v3_1_Imf__3_3_512_GLOBAL__N_115interleave_sse2EPKcmPc(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, ptr nofree noundef writeonly captures(none) %2) #9 !guid !43 {
 bb.a:
   %i.a = lshr i64 %1, 5                           ; 2 uses
   %i.b = add i64 %1, 1
@@ -276,7 +276,7 @@ bb.a:
   store <16 x i8> %i.k, ptr %i.l, align 1, !tbaa !18
   %i.n = add nuw nsw i64 %.03537, 1               ; 2 uses
   %exitcond.not = icmp eq i64 %i.n, %i.a
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !42
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !41
 
 ._crit_edge49:                                    ; preds = %.lr.ph48, %._crit_edge
   ret void
@@ -297,11 +297,11 @@ bb.a:
   store i8 %i.p, ptr %.02845, align 1, !tbaa !18
   %i.r = add nuw i64 %.046, 1                     ; 2 uses
   %i.s = icmp ult i64 %i.r, %1
-  br i1 %i.s, label %.lr.ph48, label %._crit_edge49, !llvm.loop !43
+  br i1 %i.s, label %.lr.ph48, label %._crit_edge49, !llvm.loop !42
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define internal void @_ZN27OpenImageIO_v3_1_Imf__3_3_512_GLOBAL__N_117interleave_scalarEPKcmPc(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, ptr nofree noundef writeonly captures(address) %2) #10 !guid !46 {
+define internal void @_ZN27OpenImageIO_v3_1_Imf__3_3_512_GLOBAL__N_117interleave_scalarEPKcmPc(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, ptr nofree noundef writeonly captures(address) %2) #10 !guid !45 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 %1 ; 2 uses
   %.not = icmp eq i64 %1, 0
@@ -330,7 +330,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.k = getelementptr inbounds nuw i8, ptr %.019, i64 2 ; 2 uses
   store i8 %i.j, ptr %i.f, align 1, !tbaa !18
   %i.l = icmp ult ptr %i.k, %i.a
-  br i1 %i.l, label %.lr.ph, label %._crit_edge, !llvm.loop !45
+  br i1 %i.l, label %.lr.ph, label %._crit_edge, !llvm.loop !44
 
 ._crit_edge:                                      ; preds = %bb.b, %.lr.ph, %bb.a
   ret void
@@ -407,16 +407,15 @@ attributes #16 = { builtin nounwind }
 !32 = !{!"llvm.loop.unroll.runtime.disable"}
 !33 = distinct !{!33, !19}
 !34 = !{i64 5560089544594182612}
-!35 = !{ptr @_ZN27OpenImageIO_v3_1_Imf__3_3_512_GLOBAL__N_115interleave_sse2EPKcmPc, ptr @_ZN27OpenImageIO_v3_1_Imf__3_3_512_GLOBAL__N_117interleave_scalarEPKcmPc}
-!36 = !{i64 1716616622574854362}
-!37 = !{!"bool", !4, i64 0}
-!38 = !{!"_ZTSN27OpenImageIO_v3_1_Imf__3_3_55CpuIdE", !37, i64 0, !37, i64 1, !37, i64 2, !37, i64 3, !37, i64 4, !37, i64 5, !37, i64 6}
-!39 = !{!38, !37, i64 0}
-!40 = !{i8 0, i8 2}
-!41 = !{}
+!35 = !{i64 1716616622574854362}
+!36 = !{!"bool", !4, i64 0}
+!37 = !{!"_ZTSN27OpenImageIO_v3_1_Imf__3_3_55CpuIdE", !36, i64 0, !36, i64 1, !36, i64 2, !36, i64 3, !36, i64 4, !36, i64 5, !36, i64 6}
+!38 = !{!37, !36, i64 0}
+!39 = !{i8 0, i8 2}
+!40 = !{}
+!41 = distinct !{!41, !19}
 !42 = distinct !{!42, !19}
-!43 = distinct !{!43, !19}
-!44 = !{i64 -694708485772780626}
-!45 = distinct !{!45, !19}
-!46 = !{i64 -7711517371200945200}
+!43 = !{i64 -694708485772780626}
+!44 = distinct !{!44, !19}
+!45 = !{i64 -7711517371200945200}
 end_hunk_0

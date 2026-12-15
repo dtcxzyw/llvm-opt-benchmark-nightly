@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.i = sext i32 %i.d to i64
-  %i.j = tail call noundef i32 %2(ptr noundef nonnull %i.c, i64 noundef %i.i, ptr noundef nonnull %5, i64 noundef %6, i32 noundef %3) #10, !callees !64
+  %i.j = tail call noundef i32 %2(ptr noundef nonnull %i.c, i64 noundef %i.i, ptr noundef nonnull %5, i64 noundef %6, i32 noundef %3) #10
   br label %_ZL14OPENSSL_memcmpPKvS0_m.exit.thread
 
 bb.g:                                             ; preds = %bb.e
@@ -336,7 +336,7 @@ bb.w:                                             ; preds = %bb.v, %bb.t, %bb.s,
 .loopexit:                                        ; preds = %bb.w, %..loopexit_crit_edge
   %.pre-phi = phi i64 [ %.pre, %..loopexit_crit_edge ], [ %i.y, %bb.w ] ; 2 uses
   %i.aw = load ptr, ptr %i.a, align 8, !tbaa !25
-  %i.ax = call noundef i32 %2(ptr noundef %i.aw, i64 noundef %.pre-phi, ptr noundef nonnull %5, i64 noundef %6, i32 noundef %3) #10, !callees !64 ; 3 uses
+  %i.ax = call noundef i32 %2(ptr noundef %i.aw, i64 noundef %.pre-phi, ptr noundef nonnull %5, i64 noundef %6, i32 noundef %3) #10 ; 3 uses
   %i.ay = icmp sgt i32 %i.ax, 0
   %i.az = icmp ne ptr %7, null
   %or.cond3 = and i1 %i.az, %i.ay
@@ -454,7 +454,7 @@ bb.n:                                             ; preds = %bb.o
   %i.aa = add nsw i64 %.010.i41, -1               ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.011.i40, i64 1
   %.not.i = icmp eq i64 %i.aa, 0
-  br i1 %.not.i, label %bb.p, label %bb.o, !llvm.loop !65
+  br i1 %.not.i, label %bb.p, label %bb.o, !llvm.loop !64
 
 bb.o:                                             ; preds = %bb.m, %bb.n
   %.09.i42 = phi i16 [ 0, %bb.m ], [ %i.z, %bb.n ]
@@ -467,7 +467,7 @@ bb.o:                                             ; preds = %bb.m, %bb.n
   %.not15.not.i = icmp eq i32 %i.ae, 0
   %i.af = load i8, ptr %i.a, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #10
-  br i1 %.not15.not.i, label %_ZL8ipv6_hexPhPKcm.exit.thread, label %bb.n, !llvm.loop !65
+  br i1 %.not15.not.i, label %_ZL8ipv6_hexPhPKcm.exit.thread, label %bb.n, !llvm.loop !64
 
 bb.p:                                             ; preds = %bb.n
   %i.ag = lshr i16 %i.x, 8
@@ -575,6 +575,5 @@ attributes #10 = { nounwind }
 !61 = distinct !{!61, !27}
 !62 = distinct !{!62, !27}
 !63 = distinct !{!63, !27}
-!64 = !{ptr @_ZL11equal_emailPKhmS0_mj, ptr @_ZL12equal_nocasePKhmS0_mj, ptr @_ZL14equal_wildcardPKhmS0_mj, ptr @_ZL10equal_casePKhmS0_mj}
-!65 = distinct !{!65, !27}
+!64 = distinct !{!64, !27}
 end_hunk_0

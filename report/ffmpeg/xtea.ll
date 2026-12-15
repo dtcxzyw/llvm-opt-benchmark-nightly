@@ -100,7 +100,7 @@ bb.a:
   %i.i = phi i32 [ %i.l, %.lr.ph53.split.us ], [ %i.a, %.lr.ph53 ] ; 2 uses
   %.152.us = phi ptr [ %i.k, %.lr.ph53.split.us ], [ %1, %.lr.ph53 ] ; 2 uses
   %.13551.us = phi ptr [ %i.j, %.lr.ph53.split.us ], [ %2, %.lr.ph53 ] ; 2 uses
-  tail call void %6(ptr noundef %0, ptr noundef %.152.us, ptr noundef %.13551.us, i32 noundef 0, ptr noundef null) #5, !callees !14
+  tail call void %6(ptr noundef %0, ptr noundef %.152.us, ptr noundef %.13551.us, i32 noundef 0, ptr noundef null) #5
   %i.j = getelementptr inbounds nuw i8, ptr %.13551.us, i64 8
   %i.k = getelementptr inbounds nuw i8, ptr %.152.us, i64 8
   %i.l = add nsw i32 %i.i, -1
@@ -112,7 +112,7 @@ bb.a:
   %.03447 = phi ptr [ %i.n, %.lr.ph ], [ %2, %.preheader43 ] ; 2 uses
   %.03646 = phi i32 [ %i.m, %.lr.ph ], [ %3, %.preheader43 ]
   %i.m = add nsw i32 %.03646, -1                  ; 2 uses
-  tail call void %6(ptr noundef %0, ptr noundef %.03348, ptr noundef %.03447, i32 noundef %5, ptr noundef %4) #5, !callees !14
+  tail call void %6(ptr noundef %0, ptr noundef %.03348, ptr noundef %.03447, i32 noundef %5, ptr noundef %4) #5
   %i.n = getelementptr inbounds nuw i8, ptr %.03447, i64 8
   %i.o = getelementptr inbounds nuw i8, ptr %.03348, i64 8
   %.not41 = icmp eq i32 %i.m, 0
@@ -168,7 +168,7 @@ bb.a:
   %i.ba = xor i8 %i.az, %i.ay
   %i.bb = getelementptr inbounds nuw i8, ptr %.152, i64 7
   store i8 %i.ba, ptr %i.bb, align 1, !tbaa !11
-  tail call void %6(ptr noundef %0, ptr noundef nonnull %.152, ptr noundef nonnull %.152, i32 noundef 0, ptr noundef null) #5, !callees !14
+  tail call void %6(ptr noundef %0, ptr noundef nonnull %.152, ptr noundef nonnull %.152, i32 noundef 0, ptr noundef null) #5
   %i.bc = load i64, ptr %.152, align 1            ; 2 uses
   store i64 %i.bc, ptr %4, align 1
   %i.bd = getelementptr inbounds nuw i8, ptr %.13551, i64 8
@@ -571,7 +571,7 @@ bb.a:
   %i.ab = sub i32 %.05461.i.us, %i.aa             ; 2 uses
   %i.ac = add nuw nsw i32 %.05163.i.us, 1         ; 2 uses
   %exitcond.not.i.us = icmp eq i32 %i.ac, 32
-  br i1 %exitcond.not.i.us, label %xtea_le_crypt_ecb.exit13.us, label %.preheader60.i.us, !llvm.loop !15
+  br i1 %exitcond.not.i.us, label %xtea_le_crypt_ecb.exit13.us, label %.preheader60.i.us, !llvm.loop !14
 
 xtea_le_crypt_ecb.exit13.us:                      ; preds = %.preheader60.i.us
   %i.ad = add nsw i32 %.03646.i.us, -1            ; 2 uses
@@ -642,7 +642,7 @@ xtea_le_crypt_ecb.exit13.us:                      ; preds = %.preheader60.i.us
   %i.bq = add i32 %i.bp, %.266.i17                ; 2 uses
   %i.br = add nuw nsw i32 %.167.i16, 1            ; 2 uses
   %exitcond72.not.i19 = icmp eq i32 %i.br, 32
-  br i1 %exitcond72.not.i19, label %xtea_le_crypt_ecb.exit22, label %.preheader.i14, !llvm.loop !16
+  br i1 %exitcond72.not.i19, label %xtea_le_crypt_ecb.exit22, label %.preheader.i14, !llvm.loop !15
 
 xtea_le_crypt_ecb.exit22:                         ; preds = %.preheader.i14
   store i32 %i.bd, ptr %.152.us.i, align 1, !tbaa !11
@@ -694,7 +694,7 @@ xtea_le_crypt_ecb.exit22:                         ; preds = %.preheader.i14
   %i.cw = sub i32 %.05461.i, %i.cv                ; 2 uses
   %i.cx = add nuw nsw i32 %.05163.i, 1            ; 2 uses
   %exitcond.not.i = icmp eq i32 %i.cx, 32
-  br i1 %exitcond.not.i, label %xtea_le_crypt_ecb.exit13, label %.preheader60.i, !llvm.loop !15
+  br i1 %exitcond.not.i, label %xtea_le_crypt_ecb.exit13, label %.preheader60.i, !llvm.loop !14
 
 xtea_le_crypt_ecb.exit13:                         ; preds = %.preheader60.i
   %i.cy = add nsw i32 %.03646.i, -1               ; 2 uses
@@ -797,7 +797,7 @@ xtea_le_crypt_ecb.exit13:                         ; preds = %.preheader60.i
   %i.ft = add i32 %i.fs, %.266.i                  ; 2 uses
   %i.fu = add nuw nsw i32 %.167.i, 1              ; 2 uses
   %exitcond72.not.i = icmp eq i32 %i.fu, 32
-  br i1 %exitcond72.not.i, label %xtea_le_crypt_ecb.exit, label %.preheader.i5, !llvm.loop !16
+  br i1 %exitcond72.not.i, label %xtea_le_crypt_ecb.exit, label %.preheader.i5, !llvm.loop !15
 
 xtea_le_crypt_ecb.exit:                           ; preds = %.preheader.i5
   store i32 %i.fg, ptr %.152.i, align 1, !tbaa !11
@@ -843,7 +843,6 @@ attributes #5 = { nounwind }
 !11 = !{!7, !7, i64 0}
 !12 = !{!8, !8, i64 0}
 !13 = !{!"llvm.loop.mustprogress"}
-!14 = distinct !{ptr @xtea_crypt_ecb, null}
+!14 = distinct !{!14, !13}
 !15 = distinct !{!15, !13}
-!16 = distinct !{!16, !13}
 end_hunk_1

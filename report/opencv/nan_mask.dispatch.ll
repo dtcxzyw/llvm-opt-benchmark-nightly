@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.m, %bb.l, %bb.k
 bb.w:                                             ; preds = %bb.r
   %i.aq = load ptr, ptr %i.b, align 8, !tbaa !97
   invoke void %i.ah(ptr noundef %i.aq, i64 noundef %i.aa, double noundef %1)
-          to label %bb.x unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !callees !98
+          to label %bb.x unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.x:                                             ; preds = %bb.w
   %i.ar = add nuw i64 %.0, 1
@@ -247,7 +247,7 @@ define linkonce_odr hidden void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcE
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  store ptr %i.b, ptr %0, align 8, !tbaa !99
+  store ptr %i.b, ptr %0, align 8, !tbaa !98
   %i.c = icmp eq ptr %1, null
   br i1 %i.c, label %bb.b, label %bb.c
 
@@ -288,7 +288,7 @@ bb.e:                                             ; preds = %._crit_edge.i
 bb.f:                                             ; preds = %bb.e, %bb.d, %._crit_edge.i
   %i.j = load i64, ptr %i.a, align 8, !tbaa !9    ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %i.j, ptr %i.k, align 8, !tbaa !100
+  store i64 %i.j, ptr %i.k, align 8, !tbaa !99
   %i.l = load ptr, ptr %0, align 8, !tbaa !27
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.j
   store i8 0, ptr %i.m, align 1, !tbaa !21
@@ -494,7 +494,7 @@ bb.t:                                             ; preds = %bb.s
 bb.u:                                             ; preds = %bb.t
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #15
   %i.af = invoke noundef i32 @_ZNK2cv11_InputArray4kindEv(ptr noundef nonnull align 8 dereferenceable(24) %0)
-          to label %.noexc57 unwind label %bb.ah, !noalias !106
+          to label %.noexc57 unwind label %bb.ah, !noalias !105
 
 .noexc57:                                         ; preds = %bb.u
   %i.ag = icmp eq i32 %i.af, 65536
@@ -502,7 +502,7 @@ bb.u:                                             ; preds = %bb.t
 
 bb.v:                                             ; preds = %.noexc57
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !30, !noalias !106
+  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !30, !noalias !105
   invoke void @_ZN2cv3MatC1ERKS0_(ptr noundef nonnull align 8 dereferenceable(208) %8, ptr noundef nonnull align 8 dereferenceable(208) %i.ai)
           to label %_ZNK2cv11_InputArray6getMatEi.exit unwind label %bb.ah
 
@@ -513,7 +513,7 @@ bb.w:                                             ; preds = %.noexc57
 _ZNK2cv11_InputArray6getMatEi.exit:               ; preds = %bb.v, %bb.w
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #15
   %i.aj = invoke noundef i32 @_ZNK2cv11_InputArray4kindEv(ptr noundef nonnull align 8 dereferenceable(24) %1)
-          to label %.noexc60 unwind label %bb.ai, !noalias !107
+          to label %.noexc60 unwind label %bb.ai, !noalias !106
 
 .noexc60:                                         ; preds = %_ZNK2cv11_InputArray6getMatEi.exit
   %i.ak = icmp eq i32 %i.aj, 65536
@@ -521,7 +521,7 @@ _ZNK2cv11_InputArray6getMatEi.exit:               ; preds = %bb.v, %bb.w
 
 bb.x:                                             ; preds = %.noexc60
   %i.al = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.am = load ptr, ptr %i.al, align 8, !tbaa !30, !noalias !107
+  %i.am = load ptr, ptr %i.al, align 8, !tbaa !30, !noalias !106
   invoke void @_ZN2cv3MatC1ERKS0_(ptr noundef nonnull align 8 dereferenceable(208) %9, ptr noundef nonnull align 8 dereferenceable(208) %i.am)
           to label %_ZNK2cv11_InputArray6getMatEi.exit63 unwind label %bb.ai
 
@@ -588,18 +588,18 @@ _ZN2cvL17getFiniteMaskFuncEbi.exit:               ; preds = %.noexc64, %bb.ab
 bb.ad:                                            ; preds = %bb.ae
   %i.be = add i64 %.080, 1                        ; 2 uses
   %exitcond.not = icmp eq i64 %i.be, %i.ar
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !105
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !104
 
 .lr.ph:                                           ; preds = %_ZN2cvL17getFiniteMaskFuncEbi.exit, %bb.ad
   %.080 = phi i64 [ %i.be, %bb.ad ], [ 0, %_ZN2cvL17getFiniteMaskFuncEbi.exit ]
-  %i.bf = load ptr, ptr %i.bc, align 8, !tbaa !108
-  %i.bg = load ptr, ptr %i.bd, align 8, !tbaa !108
+  %i.bf = load ptr, ptr %i.bc, align 8, !tbaa !107
+  %i.bg = load ptr, ptr %i.bd, align 8, !tbaa !107
   invoke void %i.ax(ptr noundef %i.bf, ptr noundef %i.bg, i64 noundef %i.ap)
           to label %bb.ae unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ae:                                            ; preds = %.lr.ph
   %i.bh = invoke noundef nonnull align 8 dereferenceable(64) ptr @_ZN2cv15NAryMatIteratorppEv(ptr noundef nonnull align 8 dereferenceable(64) %11)
-          to label %bb.ad unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !llvm.loop !105 ; 0 uses
+          to label %bb.ad unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !llvm.loop !104 ; 0 uses
 
 bb.af:                                            ; preds = %bb.o, %bb.a, %bb.b, %bb.r, %bb.q
   %i.bi = landingpad { ptr, i32 }
@@ -908,15 +908,14 @@ attributes #19 = { builtin allocsize(0) }
 !95 = !{!36, !8, i64 40}
 !96 = !{!42, !5, i64 0}
 !97 = !{!24, !24, i64 0}
-!98 = !{ptr @_ZN2cv12cpu_baselineL13patchNaNs_64fEPhmd, ptr @_ZN2cv12cpu_baselineL13patchNaNs_32fEPhmd}
-!99 = !{!25, !24, i64 0}
-!100 = !{!26, !8, i64 8}
-!101 = distinct !{!101, i1 true, !"_ZNK2cv11_InputArray6getMatEi"}
-!102 = distinct !{!102, !101, !"_ZNK2cv11_InputArray6getMatEi: argument 0"}
-!103 = distinct !{!103, i1 true, !"_ZNK2cv11_InputArray6getMatEi"}
-!104 = distinct !{!104, !103, !"_ZNK2cv11_InputArray6getMatEi: argument 0"}
-!105 = distinct !{!105, !10}
-!106 = !{!102}
-!107 = !{!104}
-!108 = !{!42, !24, i64 24}
+!98 = !{!25, !24, i64 0}
+!99 = !{!26, !8, i64 8}
+!100 = distinct !{!100, i1 true, !"_ZNK2cv11_InputArray6getMatEi"}
+!101 = distinct !{!101, !100, !"_ZNK2cv11_InputArray6getMatEi: argument 0"}
+!102 = distinct !{!102, i1 true, !"_ZNK2cv11_InputArray6getMatEi"}
+!103 = distinct !{!103, !102, !"_ZNK2cv11_InputArray6getMatEi: argument 0"}
+!104 = distinct !{!104, !10}
+!105 = !{!101}
+!106 = !{!103}
+!107 = !{!42, !24, i64 24}
 end_hunk_0

@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %.sroa.0.4.insert.shift = shl nuw i64 %indvars.iv, 32
   %.sroa.0.4.insert.insert = or disjoint i64 %.sroa.0.4.insert.shift, %.sroa.0.0.insert.ext
   %i.e = load ptr, ptr @fill_segment, align 8
-  tail call void %i.e(ptr noundef nonnull %0, i64 %.sroa.0.4.insert.insert, i64 0) #9, !callees !15
+  tail call void %i.e(ptr noundef nonnull %0, i64 %.sroa.0.4.insert.insert, i64 0) #9
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.f = load i32, ptr %i.b, align 4              ; 2 uses
   %i.g = zext i32 %i.f to i64
@@ -220,7 +220,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %.sroa.0.4.insert.shift.1 = shl nuw i64 %indvars.iv.1, 32
   %.sroa.0.4.insert.insert.1 = or disjoint i64 %.sroa.0.4.insert.shift.1, %.sroa.0.0.insert.ext
   %i.i = load ptr, ptr @fill_segment, align 8
-  tail call void %i.i(ptr noundef nonnull %0, i64 %.sroa.0.4.insert.insert.1, i64 1) #9, !callees !15
+  tail call void %i.i(ptr noundef nonnull %0, i64 %.sroa.0.4.insert.insert.1, i64 1) #9
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv.1, 1 ; 2 uses
   %i.j = load i32, ptr %i.b, align 4              ; 2 uses
   %i.k = zext i32 %i.j to i64
@@ -236,7 +236,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %.sroa.0.4.insert.shift.2 = shl nuw i64 %indvars.iv.2, 32
   %.sroa.0.4.insert.insert.2 = or disjoint i64 %.sroa.0.4.insert.shift.2, %.sroa.0.0.insert.ext
   %i.n = load ptr, ptr @fill_segment, align 8
-  tail call void %i.n(ptr noundef nonnull %0, i64 %.sroa.0.4.insert.insert.2, i64 2) #9, !callees !15
+  tail call void %i.n(ptr noundef nonnull %0, i64 %.sroa.0.4.insert.insert.2, i64 2) #9
   %indvars.iv.next.2 = add nuw nsw i64 %indvars.iv.2, 1 ; 2 uses
   %i.o = load i32, ptr %i.b, align 4              ; 2 uses
   %i.p = zext i32 %i.o to i64
@@ -252,7 +252,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %.sroa.0.4.insert.shift.3 = shl nuw i64 %indvars.iv.3, 32
   %.sroa.0.4.insert.insert.3 = or disjoint i64 %.sroa.0.4.insert.shift.3, %.sroa.0.0.insert.ext
   %i.s = load ptr, ptr @fill_segment, align 8
-  tail call void %i.s(ptr noundef nonnull %0, i64 %.sroa.0.4.insert.insert.3, i64 3) #9, !callees !15
+  tail call void %i.s(ptr noundef nonnull %0, i64 %.sroa.0.4.insert.insert.3, i64 3) #9
   %indvars.iv.next.3 = add nuw nsw i64 %indvars.iv.3, 1 ; 2 uses
   %i.t = load i32, ptr %i.b, align 4
   %i.u = zext i32 %i.t to i64
@@ -655,7 +655,7 @@ scalar.ph32:                                      ; preds = %vector.memcheck33, 
   store i64 %i.ky, ptr %i.kz, align 8
   %indvars.iv.next.i.i.3 = add nuw nsw i64 %indvars.iv.i.i, 4 ; 2 uses
   %exitcond.not.i.i.3 = icmp eq i64 %indvars.iv.next.i.i.3, 128
-  br i1 %exitcond.not.i.i.3, label %load_block.exit.i, label %scalar.ph32, !llvm.loop !16
+  br i1 %exitcond.not.i.i.3, label %load_block.exit.i, label %scalar.ph32, !llvm.loop !15
 
 load_block.exit.i:                                ; preds = %scalar.ph32, %vector.body36
   store i32 1, ptr %i.cm, align 16
@@ -896,13 +896,13 @@ scalar.ph:                                        ; preds = %load_block.exit.i, 
   store i64 %i.om, ptr %i.on, align 8
   %indvars.iv.next.i15.i.3 = add nuw nsw i64 %indvars.iv.i14.i, 4 ; 2 uses
   %exitcond.not.i16.i.3 = icmp eq i64 %indvars.iv.next.i15.i.3, 128
-  br i1 %exitcond.not.i16.i.3, label %load_block.exit17.i, label %scalar.ph, !llvm.loop !17
+  br i1 %exitcond.not.i16.i.3, label %load_block.exit17.i, label %scalar.ph, !llvm.loop !16
 
 load_block.exit17.i:                              ; preds = %scalar.ph, %vector.body
   %i.oo = add nuw i32 %.018.i, 1                  ; 2 uses
   %i.op = load i32, ptr %i.cn, align 4
   %i.oq = icmp ult i32 %i.oo, %i.op
-  br i1 %i.oq, label %vector.memcheck33, label %argon2_fill_first_blocks.exit, !llvm.loop !18
+  br i1 %i.oq, label %vector.memcheck33, label %argon2_fill_first_blocks.exit, !llvm.loop !17
 
 argon2_fill_first_blocks.exit:                    ; preds = %load_block.exit17.i, %argon2_initial_hash.exit
   call void @sodium_memzero(ptr noundef nonnull %i.a, i64 noundef 1024) #9
@@ -1011,8 +1011,7 @@ attributes #10 = { nounwind allocsize(0) }
 !12 = !{!"llvm.loop.unroll.runtime.disable"}
 !13 = !{!10, !9}
 !14 = distinct !{!14, !4}
-!15 = !{ptr @argon2_fill_segment_ref, ptr @argon2_fill_segment_avx512f, ptr @argon2_fill_segment_avx2, ptr @argon2_fill_segment_ssse3}
+!15 = distinct !{!15, !4, !5}
 !16 = distinct !{!16, !4, !5}
-!17 = distinct !{!17, !4, !5}
-!18 = distinct !{!18, !4}
+!17 = distinct !{!17, !4}
 end_hunk_1

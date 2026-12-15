@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
-  %i.n = call i32 %3(ptr noundef nonnull %5) #18, !callees !291
+  %i.n = call i32 %3(ptr noundef nonnull %5) #18
   call void @tg3_model_free(ptr noundef nonnull %5) #18
   br label %bb.h
 
@@ -291,13 +291,13 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.l = getelementptr inbounds nuw i8, ptr %i.h, i64 48
-  %i.m = load i32, ptr %i.l, align 8, !tbaa !292
+  %i.m = load i32, ptr %i.l, align 8, !tbaa !291
   %i.n = icmp eq i32 %i.m, 2
   br i1 %i.n, label %bb.e, label %bb.j
 
 bb.e:                                             ; preds = %bb.d
   %i.o = getelementptr inbounds nuw i8, ptr %i.h, i64 40
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !293  ; 2 uses
+  %i.p = load ptr, ptr %i.o, align 8, !tbaa !292  ; 2 uses
   %i.q = load i32, ptr %i.p, align 4, !tbaa !100
   %i.r = icmp eq i32 %i.q, 1
   br i1 %i.r, label %bb.f, label %bb.j
@@ -675,7 +675,6 @@ attributes #22 = { cold }
 !288 = !{!104, !7, i64 4}
 !289 = !{!104, !7, i64 12}
 !290 = !{!104, !7, i64 8}
-!291 = !{ptr @check_empty_node_scene_material_model, ptr @check_light_lod_model}
-!292 = !{!73, !7, i64 48}
-!293 = !{!73, !68, i64 40}
+!291 = !{!73, !7, i64 48}
+!292 = !{!73, !68, i64 40}
 end_hunk_0

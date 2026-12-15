@@ -202,12 +202,12 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
   %.025.neg = phi i32 [ %i.g, %bb.c ], [ 28, %bb.a ], [ 29, %bb.b ]
   %i.h = lshr i32 %1, 6
   %i.i = and i32 %i.h, 31                         ; 2 uses
-  %i.j = tail call noundef i32 %.026(ptr noundef nonnull align 8 dereferenceable(128) %0, i32 noundef %i.i, i64 noundef %2, ptr noundef nonnull %3) #11, !callees !242
+  %i.j = tail call noundef i32 %.026(ptr noundef nonnull align 8 dereferenceable(128) %0, i32 noundef %i.i, i64 noundef %2, ptr noundef nonnull %3) #11
   %i.k = icmp eq i32 %i.j, 0
   br i1 %i.k, label %_ZN4llvm6MCInst10addOperandENS_9MCOperandE.exit30, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.l = tail call noundef i32 %.026(ptr noundef nonnull align 8 dereferenceable(128) %0, i32 noundef %i.i, i64 noundef %2, ptr noundef nonnull %3) #11, !callees !242
+  %i.l = tail call noundef i32 %.026(ptr noundef nonnull align 8 dereferenceable(128) %0, i32 noundef %i.i, i64 noundef %2, ptr noundef nonnull %3) #11
   %i.m = icmp eq i32 %i.l, 0
   br i1 %i.m, label %_ZN4llvm6MCInst10addOperandENS_9MCOperandE.exit30, label %bb.f
 
@@ -243,7 +243,7 @@ bb.h:                                             ; preds = %bb.f
 _ZN4llvm6MCInst10addOperandENS_9MCOperandE.exit:  ; preds = %bb.g, %bb.h
   %i.ab = lshr i32 %1, 11
   %i.ac = and i32 %i.ab, 31
-  %i.ad = tail call noundef i32 %.026(ptr noundef nonnull align 8 dereferenceable(128) %0, i32 noundef %i.ac, i64 noundef %2, ptr noundef nonnull %3) #11, !callees !242
+  %i.ad = tail call noundef i32 %.026(ptr noundef nonnull align 8 dereferenceable(128) %0, i32 noundef %i.ac, i64 noundef %2, ptr noundef nonnull %3) #11
   %i.ae = icmp eq i32 %i.ad, 0
   br i1 %i.ae, label %_ZN4llvm6MCInst10addOperandENS_9MCOperandE.exit30, label %bb.i
 
@@ -646,5 +646,4 @@ begin_hunk_1_@llvm.bswap.i32
 !239 = !{!9, !9, i64 0}
 !240 = distinct !{!240, !41}
 !241 = distinct !{!241, !41}
-!242 = !{ptr @_ZL26DecodeMSA128BRegisterClassRN4llvm6MCInstEjmPKNS_14MCDisassemblerE, ptr @_ZL26DecodeMSA128HRegisterClassRN4llvm6MCInstEjmPKNS_14MCDisassemblerE, ptr @_ZL26DecodeMSA128WRegisterClassRN4llvm6MCInstEjmPKNS_14MCDisassemblerE, ptr @_ZL26DecodeMSA128DRegisterClassRN4llvm6MCInstEjmPKNS_14MCDisassemblerE}
 end_hunk_1

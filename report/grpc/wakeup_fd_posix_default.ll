@@ -126,7 +126,7 @@ bb.a:
 define void @_ZN17grpc_event_engine12experimental14CreateWakeupFdEPNS0_25EventEnginePosixInterfaceE(ptr dead_on_unwind noalias writable sret(%"class.absl::lts_20250512::StatusOr") align 8 %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = load ptr, ptr @_ZN17grpc_event_engine12experimental12_GLOBAL__N_114g_wakeup_fd_fnE, align 8, !tbaa !12
-  tail call void %i.a(ptr dead_on_unwind writable sret(%"class.absl::lts_20250512::StatusOr") align 8 %0, ptr noundef %1), !callees !14
+  tail call void %i.a(ptr dead_on_unwind writable sret(%"class.absl::lts_20250512::StatusOr") align 8 %0, ptr noundef %1)
   ret void
 }
 
@@ -139,7 +139,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   store i8 1, ptr @_ZGVN9grpc_core19NoDestructSingletonINS_14promise_detail10UnwakeableEE6value_E, align 8
-  store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN9grpc_core14promise_detail10UnwakeableE, i64 16), ptr @_ZN9grpc_core19NoDestructSingletonINS_14promise_detail10UnwakeableEE6value_E, align 8, !tbaa !16
+  store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN9grpc_core14promise_detail10UnwakeableE, i64 16), ptr @_ZN9grpc_core19NoDestructSingletonINS_14promise_detail10UnwakeableEE6value_E, align 8, !tbaa !15
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -218,7 +218,6 @@ attributes #10 = { noreturn nounwind }
 !11 = !{!"any pointer", !4, i64 0}
 !12 = !{!11, !11, i64 0}
 !13 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!14 = !{ptr @_ZN17grpc_event_engine12experimental12NotSupportedEPNS0_25EventEnginePosixInterfaceE, ptr @_ZN17grpc_event_engine12experimental15EventFdWakeupFd21CreateEventFdWakeupFdEPNS0_25EventEnginePosixInterfaceE, ptr @_ZN17grpc_event_engine12experimental12PipeWakeupFd18CreatePipeWakeupFdEPNS0_25EventEnginePosixInterfaceE}
-!15 = !{!"vtable pointer", !3, i64 0}
-!16 = !{!15, !15, i64 0}
+!14 = !{!"vtable pointer", !3, i64 0}
+!15 = !{!14, !14, i64 0}
 end_hunk_0

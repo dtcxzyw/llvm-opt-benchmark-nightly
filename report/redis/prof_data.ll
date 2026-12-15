@@ -204,7 +204,7 @@ declare ptr @je_tsd_fetch_slow(ptr noundef, i1 noundef zeroext) local_unnamed_ad
 declare nonnull ptr @llvm.threadlocal.address.p0(ptr nonnull) #8
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @tdata_tree_iter_recurse(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2) unnamed_addr #0 !guid !136 {
+define internal fastcc ptr @tdata_tree_iter_recurse(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2) unnamed_addr #0 !guid !135 {
 bb.a:
   %i.a = icmp eq ptr %0, null
   br i1 %i.a, label %._crit_edge, label %.lr.ph
@@ -218,7 +218,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %._crit_edge
 
 bb.b:                                             ; preds = %.lr.ph
-  %i.e = tail call ptr %1(ptr noundef nonnull @tdatas, ptr noundef nonnull %.tr3, ptr noundef %2) #11, !callees !135 ; 2 uses
+  %i.e = tail call ptr %1(ptr noundef nonnull @tdatas, ptr noundef nonnull %.tr3, ptr noundef %2) #11 ; 2 uses
   %.not19 = icmp eq ptr %i.e, null
   br i1 %.not19, label %tailrecurse, label %._crit_edge
 
@@ -396,6 +396,5 @@ attributes #12 = { nounwind willreturn memory(read) }
 !132 = !{i64 4397916968523076349}
 !133 = !{!131}
 !134 = !{i64 -7035995969044117277}
-!135 = distinct !{ptr @prof_tdata_count_iter, null, null, null}
-!136 = !{i64 1453182725069753651}
+!135 = !{i64 1453182725069753651}
 end_hunk_0

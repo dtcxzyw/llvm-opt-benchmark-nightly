@@ -69,7 +69,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g, %bb.d,
   %.224 = phi ptr [ %.022, %bb.e ], [ %.022, %bb.d ], [ %i.k, %bb.g ], [ null, %bb.f ]
   %.2 = phi i64 [ %.021, %bb.e ], [ %.021, %bb.d ], [ %i.l, %bb.g ], [ %.021, %bb.f ]
   %.020 = phi i32 [ 0, %bb.e ], [ 15, %bb.d ], [ 15, %bb.g ], [ 15, %bb.f ]
-  %i.m = call i32 %0(ptr noundef %1, i32 noundef %.020, ptr noundef %.224, i64 noundef %.2) #4, !callees !24
+  %i.m = call i32 %0(ptr noundef %1, i32 noundef %.020, ptr noundef %.224, i64 noundef %.2) #4
   call void @CRYPTO_free(ptr noundef %.126, ptr noundef nonnull @.str, i32 noundef 123) #4
   br label %bb.i
 
@@ -79,7 +79,7 @@ bb.i:                                             ; preds = %bb.a, %bb.h
 }
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 -2, 2) i32 @x509_ctrl(ptr noundef %0, i32 noundef %1, ptr noundef %2, i64 noundef %3) #0 !guid !25 {
+define internal range(i32 -2, 2) i32 @x509_ctrl(ptr noundef %0, i32 noundef %1, ptr noundef %2, i64 noundef %3) #0 !guid !24 {
 bb.a:
   %cond = icmp eq i32 %1, 15
   br i1 %cond, label %bb.b, label %bb.g
@@ -119,14 +119,14 @@ bb.g:                                             ; preds = %bb.a, %bb.f, %mk_oc
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local i32 @x509_req_ctrl_string(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 !guid !26 {
+define dso_local i32 @x509_req_ctrl_string(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 !guid !25 {
 bb.a:
   %i.a = tail call fastcc i32 @do_x509_ctrl_string(ptr noundef nonnull @x509_req_ctrl, ptr noundef %0, ptr noundef %1)
   ret i32 %i.a
 }
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 -2, 2) i32 @x509_req_ctrl(ptr noundef %0, i32 noundef %1, ptr noundef %2, i64 noundef %3) #0 !guid !27 {
+define internal range(i32 -2, 2) i32 @x509_req_ctrl(ptr noundef %0, i32 noundef %1, ptr noundef %2, i64 noundef %3) #0 !guid !26 {
 bb.a:
   %cond = icmp eq i32 %1, 15
   br i1 %cond, label %bb.b, label %bb.g
@@ -233,8 +233,7 @@ attributes #5 = { nounwind willreturn memory(read) }
 !21 = !{!6, !6, i64 0}
 !22 = !{!"long", !6, i64 0}
 !23 = !{!22, !22, i64 0}
-!24 = !{ptr @x509_ctrl, ptr @x509_req_ctrl}
-!25 = !{i64 7802626168802923546}
-!26 = !{i64 6078667257197668090}
-!27 = !{i64 -6881883199790192834}
+!24 = !{i64 7802626168802923546}
+!25 = !{i64 6078667257197668090}
+!26 = !{i64 -6881883199790192834}
 end_hunk_0

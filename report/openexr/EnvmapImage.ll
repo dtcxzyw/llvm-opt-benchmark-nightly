@@ -204,11 +204,11 @@ bb.q:                                             ; preds = %.lr.ph.us, %.tail.u
   br i1 %.not, label %call.1.us, label %call.0.us
 
 call.0.us:                                        ; preds = %bb.q
-  call fastcc void @_ZN12_GLOBAL__N_112dirToPosCubeERKN9Imath_3_23BoxINS0_4Vec2IiEEEERKNS0_4Vec3IfEE(ptr dead_on_unwind nonnull writable sret(%"class.Imath_3_2::Vec2.0") align 4 %7, ptr noundef nonnull align 4 dereferenceable(16) %i.dk, ptr noundef nonnull align 4 dereferenceable(12) %8), !callees !77
+  call fastcc void @_ZN12_GLOBAL__N_112dirToPosCubeERKN9Imath_3_23BoxINS0_4Vec2IiEEEERKNS0_4Vec3IfEE(ptr dead_on_unwind nonnull writable sret(%"class.Imath_3_2::Vec2.0") align 4 %7, ptr noundef nonnull align 4 dereferenceable(16) %i.dk, ptr noundef nonnull align 4 dereferenceable(12) %8)
   br label %.tail.us
 
 call.1.us:                                        ; preds = %bb.q
-  call fastcc void @_ZN12_GLOBAL__N_115dirToPosLatLongERKN9Imath_3_23BoxINS0_4Vec2IiEEEERKNS0_4Vec3IfEE(ptr dead_on_unwind nonnull writable sret(%"class.Imath_3_2::Vec2.0") align 4 %7, ptr noundef nonnull align 4 dereferenceable(16) %i.dk, ptr noundef nonnull align 4 dereferenceable(12) %8), !callees !77
+  call fastcc void @_ZN12_GLOBAL__N_115dirToPosLatLongERKN9Imath_3_23BoxINS0_4Vec2IiEEEERKNS0_4Vec3IfEE(ptr dead_on_unwind nonnull writable sret(%"class.Imath_3_2::Vec2.0") align 4 %7, ptr noundef nonnull align 4 dereferenceable(16) %i.dk, ptr noundef nonnull align 4 dereferenceable(12) %8)
   br label %.tail.us
 
 .tail.us:                                         ; preds = %call.1.us, %call.0.us
@@ -596,7 +596,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
   call void @_ZN7Imf_3_47CubeMap20faceAndPixelPositionERKN9Imath_3_24Vec3IfEERKNS1_3BoxINS1_4Vec2IiEEEERNS_11CubeMapFaceERNS7_IfEE(ptr noundef nonnull align 4 dereferenceable(12) %2, ptr noundef nonnull align 4 dereferenceable(16) %1, ptr noundef nonnull align 4 dereferenceable(4) %i.a, ptr noundef nonnull align 4 dereferenceable(8) %3)
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !79
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !78
   %i.c = load <2 x float>, ptr %3, align 8, !tbaa !38
   store <2 x float> %i.c, ptr %4, align 8, !tbaa !38
   call void @_ZN7Imf_3_47CubeMap13pixelPositionENS_11CubeMapFaceERKN9Imath_3_23BoxINS2_4Vec2IiEEEENS4_IfEE(ptr dead_on_unwind writable sret(%"class.Imath_3_2::Vec2.0") align 4 %0, i32 noundef %i.b, ptr noundef nonnull align 4 dereferenceable(16) %1, ptr noundef nonnull align 4 dead_on_return %4)
@@ -608,7 +608,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
 define dso_local i64 @_ZNK11EnvmapImage6sampleERKN9Imath_3_24Vec2IfEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(48) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(8) %1) local_unnamed_addr #5 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = load float, ptr %1, align 4, !tbaa !81   ; 4 uses
+  %i.a = load float, ptr %1, align 4, !tbaa !80   ; 4 uses
   %i.b = fcmp ult float %i.a, 0.000000e+00
   br i1 %i.b, label %bb.c, label %bb.b
 
@@ -644,7 +644,7 @@ _ZN9Imath_3_25floorIfEEiT_.exit:                  ; preds = %bb.b, %bb.c
   %i.w = sub i32 %i.v, %i.n
   %i.x = select i1 %i.u, i32 0, i32 %i.w
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %i.z = load float, ptr %i.y, align 4, !tbaa !82 ; 4 uses
+  %i.z = load float, ptr %i.y, align 4, !tbaa !81 ; 4 uses
   %i.aa = fcmp ult float %i.z, 0.000000e+00
   br i1 %i.aa, label %bb.e, label %bb.d
 
@@ -1047,10 +1047,9 @@ attributes #16 = { nounwind }
 !74 = !{!59}
 !75 = !{!61}
 !76 = !{!63}
-!77 = !{ptr @_ZN12_GLOBAL__N_115dirToPosLatLongERKN9Imath_3_23BoxINS0_4Vec2IiEEEERKNS0_4Vec3IfEE, ptr @_ZN12_GLOBAL__N_112dirToPosCubeERKN9Imath_3_23BoxINS0_4Vec2IiEEEERKNS0_4Vec3IfEE}
-!78 = !{!"_ZTSN7Imf_3_411CubeMapFaceE", !6, i64 0}
-!79 = !{!78, !78, i64 0}
-!80 = !{!"_ZTSN9Imath_3_24Vec2IfEE", !34, i64 0, !34, i64 4}
-!81 = !{!80, !34, i64 0}
-!82 = !{!80, !34, i64 4}
+!77 = !{!"_ZTSN7Imf_3_411CubeMapFaceE", !6, i64 0}
+!78 = !{!77, !77, i64 0}
+!79 = !{!"_ZTSN9Imath_3_24Vec2IfEE", !34, i64 0, !34, i64 4}
+!80 = !{!79, !34, i64 0}
+!81 = !{!79, !34, i64 4}
 end_hunk_1

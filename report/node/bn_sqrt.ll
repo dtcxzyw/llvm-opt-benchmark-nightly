@@ -200,7 +200,7 @@ bb.ak:                                            ; preds = %bb.aj
   %i.bb = load i32, ptr %i.au, align 8, !tbaa !21
   %.not232 = icmp eq i32 %i.bb, 0
   %i.bc = select i1 %.not232, ptr @BN_sub, ptr @BN_add
-  %i.bd = tail call i32 %i.bc(ptr noundef nonnull %i.w, ptr noundef nonnull %i.w, ptr noundef %2) #2, !callees !22
+  %i.bd = tail call i32 %i.bc(ptr noundef nonnull %i.w, ptr noundef nonnull %i.w, ptr noundef %2) #2
   %.not233 = icmp eq i32 %i.bd, 0
   br i1 %.not233, label %.loopexit, label %bb.al
 
@@ -515,7 +515,7 @@ attributes #2 = { nounwind }
 !11 = !{i64 -4332423254714582579}
 !12 = distinct !{!12, !17}
 !13 = distinct !{!13, !17}
-!14 = distinct !{!14, !17, !23}
+!14 = distinct !{!14, !17, !22}
 !15 = distinct !{!15, !17}
 !16 = !{i64 -4632962089548700713}
 !17 = !{!"llvm.loop.mustprogress"}
@@ -523,6 +523,5 @@ attributes #2 = { nounwind }
 !19 = !{!"p1 long", !18, i64 0}
 !20 = !{!"bignum_st", !19, i64 0, !7, i64 8, !7, i64 12, !7, i64 16, !7, i64 20}
 !21 = !{!20, !7, i64 16}
-!22 = !{ptr @BN_add, ptr @BN_sub}
-!23 = !{!"llvm.loop.peeled.count", i32 1}
+!22 = !{!"llvm.loop.peeled.count", i32 1}
 end_hunk_0

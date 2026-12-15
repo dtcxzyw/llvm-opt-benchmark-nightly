@@ -202,7 +202,7 @@ bb.j:                                             ; preds = %.peel.begin
   br label %bb.k
 
 bb.k:                                             ; preds = %.critedge113.peel, %.peel.begin
-  %i.az = call noundef i32 %3(ptr noundef nonnull %0, i32 noundef %spec.select), !callees !47 ; 4 uses
+  %i.az = call noundef i32 %3(ptr noundef nonnull %0, i32 noundef %spec.select) ; 4 uses
   %i.ba = icmp slt i32 %i.az, 0
   %i.bb = icmp ne i32 %i.az, -5
   %or.cond.peel = and i1 %i.ba, %i.bb
@@ -250,7 +250,7 @@ bb.n:                                             ; preds = %.peel.next
   %i.bm = load ptr, ptr %i.k, align 8
   %i.bn = select i1 %.not103, ptr %i.bm, ptr %i.m
   store ptr %i.bn, ptr %i.o, align 8, !tbaa !41
-  %i.bo = call noundef i32 %3(ptr noundef nonnull %0, i32 noundef %spec.select), !callees !47 ; 4 uses
+  %i.bo = call noundef i32 %3(ptr noundef nonnull %0, i32 noundef %spec.select) ; 4 uses
   %i.bp = icmp slt i32 %i.bo, 0
   %i.bq = icmp ne i32 %i.bo, -5
   %or.cond = and i1 %i.bp, %i.bq
@@ -278,7 +278,7 @@ bb.p:                                             ; preds = %bb.o
 
 _ZN4absl12lts_2025051212log_internal10LogMessagelsILi13EEERS2_RAT__Kc.exit: ; preds = %bb.p
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  store i32 %.lcssa, ptr %i.a, align 4, !tbaa !48
+  store i32 %.lcssa, ptr %i.a, align 4, !tbaa !47
   %i.bv = invoke noundef nonnull align 8 dereferenceable(16) ptr @_ZN4absl12lts_2025051212log_internal10LogMessagelsIiEERS2_RKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.bu, ptr noundef nonnull align 4 dereferenceable(4) %i.a)
           to label %bb.q unwind label %bb.r       ; 2 uses
 
@@ -547,7 +547,7 @@ attributes #12 = { noreturn nounwind }
 !35 = !{!34, !34, i64 0}
 !36 = distinct !{!36, !21}
 !37 = distinct !{!37, !21}
-!38 = distinct !{!38, !21, !49}
+!38 = distinct !{!38, !21, !48}
 !39 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !40 = !{!25, !7, i64 32}
 !41 = !{!25, !23, i64 24}
@@ -556,7 +556,6 @@ attributes #12 = { noreturn nounwind }
 !44 = !{!25, !23, i64 0}
 !45 = !{!18, !18, i64 0}
 !46 = !{i64 0, i64 8, !45, i64 8, i64 24, !42}
-!47 = !{ptr @deflate, ptr @inflate}
-!48 = !{!7, !7, i64 0}
-!49 = !{!"llvm.loop.peeled.count", i32 1}
+!47 = !{!7, !7, i64 0}
+!48 = !{!"llvm.loop.peeled.count", i32 1}
 end_hunk_0

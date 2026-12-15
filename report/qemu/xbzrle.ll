@@ -204,7 +204,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define dso_local i32 @xbzrle_encode_buffer(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef %3, i32 noundef %4) local_unnamed_addr #0 {
 bb.a:
   %i.a = load ptr, ptr @accel_func, align 8
-  %i.b = tail call i32 %i.a(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef %3, i32 noundef %4) #8, !callees !16
+  %i.b = tail call i32 %i.a(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef %3, i32 noundef %4) #8
   ret i32 %i.b
 }
 
@@ -274,7 +274,7 @@ bb.g:                                             ; preds = %bb.f
   %i.af = zext i32 %i.u to i64
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.ac, ptr noundef nonnull align 1 %i.ae, i64 noundef range(i64 0, 4294967296) %i.af, i1 noundef false) #8
   %i.ag = icmp slt i32 %i.z, %1
-  br i1 %i.ag, label %.lr.ph, label %._crit_edge, !llvm.loop !17
+  br i1 %i.ag, label %.lr.ph, label %._crit_edge, !llvm.loop !16
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.c, %bb.b, %bb.d, %bb.e, %bb.f, %bb.g, %bb.a
   %.035 = phi i32 [ 0, %bb.a ], [ %i.x, %bb.g ], [ -1, %bb.c ], [ -1, %bb.d ], [ -1, %bb.e ], [ -1, %bb.f ], [ -1, %bb.b ], [ -1, %.lr.ph ]
@@ -331,6 +331,5 @@ attributes #9 = { noreturn nounwind }
 !13 = distinct !{!13, !7}
 !14 = distinct !{!14, !7}
 !15 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!16 = !{ptr @xbzrle_encode_buffer_avx512, ptr @xbzrle_encode_buffer_int}
-!17 = distinct !{!17, !7}
+!16 = distinct !{!16, !7}
 end_hunk_0

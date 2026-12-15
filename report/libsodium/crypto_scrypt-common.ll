@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %bb.k
   %i.af = select i1 %.not55, ptr @escrypt_kdf_nosse, ptr @escrypt_kdf_sse
   %i.ag = load i32, ptr %i.b, align 4
   %i.ah = load i32, ptr %i.c, align 4
-  %i.ai = call i32 %i.af(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef nonnull %i.q, i64 noundef %.0, i64 noundef %i.s, i32 noundef %i.ag, i32 noundef %i.ah, ptr noundef nonnull %i.a, i64 noundef 32) #9, !callees !5
+  %i.ai = call i32 %i.af(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef nonnull %i.q, i64 noundef %.0, i64 noundef %i.s, i32 noundef %i.ag, i32 noundef %i.ah, ptr noundef nonnull %i.a, i64 noundef 32) #9
   %.not56 = icmp eq i32 %i.ai, 0
   br i1 %.not56, label %bb.m, label %escrypt_parse_setting.exit.thread
 
@@ -607,7 +607,7 @@ bb.b:                                             ; preds = %bb.a
   %i.b = call i32 @sodium_runtime_has_sse2() #9
   %.not11 = icmp eq i32 %i.b, 0
   %i.c = select i1 %.not11, ptr @escrypt_kdf_nosse, ptr @escrypt_kdf_sse
-  %i.d = call i32 %i.c(ptr noundef nonnull %9, ptr noundef nonnull %0, i64 noundef %1, ptr noundef nonnull %2, i64 noundef %3, i64 noundef %4, i32 noundef %5, i32 noundef %6, ptr noundef nonnull %7, i64 noundef %8) #9, !callees !5
+  %i.d = call i32 %i.c(ptr noundef nonnull %9, ptr noundef nonnull %0, i64 noundef %1, ptr noundef nonnull %2, i64 noundef %3, i64 noundef %4, i32 noundef %5, i32 noundef %6, ptr noundef nonnull %7, i64 noundef %8) #9
   %i.e = call i32 @escrypt_free_local(ptr noundef nonnull %9) #9
   %.not12 = icmp eq i32 %i.e, 0
   %. = select i1 %.not12, i32 %i.d, i32 -1
@@ -647,11 +647,10 @@ attributes #10 = { nounwind willreturn memory(read) }
 !llvm.module.flags = !{!1, !2, !3}
 !llvm.ident = !{!4}
 
-!0 = distinct !{!0, !6}
+!0 = distinct !{!0, !5}
 !1 = !{i32 8, !"PIC Level", i32 2}
 !2 = !{i32 7, !"PIE Level", i32 2}
 !3 = !{i32 7, !"uwtable", i32 2}
 !4 = !{!"Ubuntu clang version 24.0.0 (++20260903081701+7ece48b9e5bb-1~exp1~20260903201841.1826)"}
-!5 = !{ptr @escrypt_kdf_sse, ptr @escrypt_kdf_nosse}
-!6 = !{!"llvm.loop.mustprogress"}
+!5 = !{!"llvm.loop.mustprogress"}
 end_hunk_1

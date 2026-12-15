@@ -204,7 +204,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %._crit_edge
 
 bb.b:                                             ; preds = %.lr.ph
-  %i.e = tail call ptr %1(ptr noundef nonnull @tdatas, ptr noundef nonnull %.tr3, ptr noundef %2) #11, !callees !101 ; 2 uses
+  %i.e = tail call ptr %1(ptr noundef nonnull @tdatas, ptr noundef nonnull %.tr3, ptr noundef %2) #11 ; 2 uses
   %.not19 = icmp eq ptr %i.e, null
   br i1 %.not19, label %tailrecurse, label %._crit_edge
 
@@ -345,5 +345,4 @@ attributes #11 = { nounwind }
 !98 = !{!92}
 !99 = !{!44, !18, i64 16}
 !100 = !{!44, !9, i64 12}
-!101 = distinct !{ptr @prof_tdata_count_iter, null, null, null}
 end_hunk_0

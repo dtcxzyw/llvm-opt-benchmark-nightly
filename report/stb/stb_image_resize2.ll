@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   br i1 %or.cond152, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
-  call void %.0135(ptr noundef nonnull %0, ptr noundef nonnull %1) #24, !callees !1032
+  call void %.0135(ptr noundef nonnull %0, ptr noundef nonnull %1) #24
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %bb.s
@@ -272,7 +272,7 @@ bb.x:                                             ; preds = %bb.w
   %i.ee = load ptr, ptr %i.ed, align 8, !tbaa !52
   %i.ef = sext i32 %.027.i to i64
   %i.eg = getelementptr inbounds [4 x i8], ptr %.0, i64 %i.ef
-  call void %i.ee(ptr noundef nonnull %i.a, ptr noundef %i.eg, ptr noundef %.sink, ptr noundef %i.ay) #24, !inline_history !1033
+  call void %i.ee(ptr noundef nonnull %i.a, ptr noundef %i.eg, ptr noundef %.sink, ptr noundef %i.ay) #24, !inline_history !1032
   %i.eh = add nsw i32 %.0.i, %.027.i
   %i.ei = sub nsw i32 %.026.i, %.0.i              ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #24
@@ -300,7 +300,7 @@ bb.z:                                             ; preds = %stbir__resample_ver
   br i1 %exitcond170.not, label %.preheader.loopexit, label %bb.j, !llvm.loop !1029
 
 .lr.ph164:                                        ; preds = %.preheader, %.lr.ph164
-  call void %.0135(ptr noundef nonnull %0, ptr noundef nonnull %1) #24, !callees !1032
+  call void %.0135(ptr noundef nonnull %0, ptr noundef nonnull %1) #24
   %i.eq = load i32, ptr %i.az, align 8, !tbaa !101
   %i.er = icmp slt i32 %i.eq, %i.y
   br i1 %i.er, label %.lr.ph164, label %._crit_edge, !llvm.loop !1030
@@ -441,12 +441,12 @@ bb.h:                                             ; preds = %bb.g, %bb.f
 
 bb.i:                                             ; preds = %bb.h
   %i.af = fdiv float 1.000000e+00, %i.ad
-  %i.ag = tail call float %i.aa(float noundef %i.af, ptr noundef %7) #24, !inline_history !1034
+  %i.ag = tail call float %i.aa(float noundef %i.af, ptr noundef %7) #24, !inline_history !1033
   %i.ah = fmul float %i.ag, 2.000000e+00
   br label %stbir__get_filter_pixel_width.exit
 
 bb.j:                                             ; preds = %bb.h
-  %i.ai = tail call float %i.aa(float noundef %i.ad, ptr noundef %7) #24, !inline_history !1034
+  %i.ai = tail call float %i.aa(float noundef %i.ad, ptr noundef %7) #24, !inline_history !1033
   %i.aj = fmul float %i.ai, 2.000000e+00
   %i.ak = fdiv float %i.aj, %i.ad
   br label %stbir__get_filter_pixel_width.exit
@@ -483,7 +483,7 @@ bb.l:                                             ; preds = %stbir__get_filter_p
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ba = load float, ptr %i.az, align 8, !tbaa !39
   %i.bb = fdiv float 1.000000e+00, %i.ba
-  %i.bc = tail call float %i.ay(float noundef %i.bb, ptr noundef %7) #24, !inline_history !1035
+  %i.bc = tail call float %i.ay(float noundef %i.bb, ptr noundef %7) #24, !inline_history !1034
   %i.bd = fmul float %i.bc, 2.000000e+00
   br label %stbir__get_coefficient_width.exit
 
@@ -492,7 +492,7 @@ bb.m:                                             ; preds = %bb.k
   %i.be = load ptr, ptr %i.x, align 8, !tbaa !40
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.bg = load float, ptr %i.bf, align 8, !tbaa !39 ; 2 uses
-  %i.bh = tail call float %i.be(float noundef %i.bg, ptr noundef %7) #24, !inline_history !1035
+  %i.bh = tail call float %i.be(float noundef %i.bg, ptr noundef %7) #24, !inline_history !1034
   %i.bi = fmul float %i.bh, 2.000000e+00
   %i.bj = fdiv float %i.bi, %i.bg
   br label %stbir__get_coefficient_width.exit
@@ -501,7 +501,7 @@ bb.n:                                             ; preds = %bb.k
   %i.bk = load ptr, ptr %i.x, align 8, !tbaa !40
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.bm = load float, ptr %i.bl, align 8, !tbaa !39
-  %i.bn = tail call float %i.bk(float noundef %i.bm, ptr noundef %7) #24, !inline_history !1035
+  %i.bn = tail call float %i.bk(float noundef %i.bm, ptr noundef %7) #24, !inline_history !1034
   %i.bo = fmul float %i.bn, 2.000000e+00
   br label %stbir__get_coefficient_width.exit
 
@@ -904,16 +904,16 @@ bb.j:                                             ; preds = %bb.i
   %i.ad = fpext float %i.u to double
   %i.ae = fpext float %i.aa to double
   %i.af = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store double %i.ad, ptr %i.af, align 8, !tbaa !1037
-  store double %i.ae, ptr %8, align 8, !tbaa !1038
+  store double %i.ad, ptr %i.af, align 8, !tbaa !1036
+  store double %i.ae, ptr %8, align 8, !tbaa !1037
   %i.ag = getelementptr inbounds nuw i8, ptr %8, i64 24
-  store i32 %.0, ptr %i.ag, align 8, !tbaa !1039
+  store i32 %.0, ptr %i.ag, align 8, !tbaa !1038
   %i.ah = getelementptr inbounds nuw i8, ptr %8, i64 20
-  store i32 %i.ac, ptr %i.ah, align 4, !tbaa !1040
+  store i32 %i.ac, ptr %i.ah, align 4, !tbaa !1039
   %i.ai = getelementptr inbounds nuw i8, ptr %8, i64 28
-  store i32 %7, ptr %i.ai, align 4, !tbaa !1041
+  store i32 %7, ptr %i.ai, align 4, !tbaa !1040
   %i.aj = getelementptr inbounds nuw i8, ptr %8, i64 16
-  %i.ak = load i32, ptr %i.aj, align 8, !tbaa !1042 ; 2 uses
+  %i.ak = load i32, ptr %i.aj, align 8, !tbaa !1041 ; 2 uses
   %.not49 = icmp eq i32 %i.ak, 0
   br i1 %.not49, label %.critedge, label %bb.k
 
@@ -1220,7 +1220,7 @@ bb.q:                                             ; preds = %.thread359, %stbir_
   %i.fd = getelementptr inbounds nuw i8, ptr %i.ey, i64 408
   store ptr %.0305, ptr %i.fd, align 8, !tbaa !133
   %i.fe = getelementptr inbounds nuw i8, ptr %i.ey, i64 504
-  store i64 %.0303, ptr %i.fe, align 8, !tbaa !1044
+  store i64 %.0303, ptr %i.fe, align 8, !tbaa !1043
   %i.ff = getelementptr inbounds nuw i8, ptr %i.ey, i64 496
   store i32 %i.w, ptr %i.ff, align 16, !tbaa !80
   %i.fg = getelementptr inbounds nuw i8, ptr %i.ey, i64 500
@@ -1230,13 +1230,13 @@ bb.q:                                             ; preds = %.thread359, %stbir_
   %i.fi = getelementptr inbounds nuw i8, ptr %i.ey, i64 488
   store i32 %7, ptr %i.fi, align 8, !tbaa !137
   %i.fj = getelementptr inbounds nuw i8, ptr %i.ey, i64 464
-  store i32 %.0300, ptr %i.fj, align 16, !tbaa !1045
+  store i32 %.0300, ptr %i.fj, align 16, !tbaa !1044
   %i.fk = getelementptr inbounds nuw i8, ptr %i.ey, i64 332
   store i32 0, ptr %i.fk, align 4, !tbaa !102
   %i.fl = getelementptr inbounds nuw i8, ptr %i.ey, i64 328
   store i32 %i.dk, ptr %i.fl, align 8, !tbaa !99
   %i.fm = getelementptr inbounds nuw i8, ptr %i.ey, i64 468
-  store i32 %5, ptr %i.fm, align 4, !tbaa !1046
+  store i32 %5, ptr %i.fm, align 4, !tbaa !1045
   %i.fn = getelementptr inbounds nuw i8, ptr %i.ey, i64 492
   store i32 %i.cj, ptr %i.fn, align 4, !tbaa !111
   %i.fo = getelementptr inbounds nuw i8, ptr %i.ey, i64 472
@@ -1325,7 +1325,7 @@ bb.ac:                                            ; preds = %bb.y, %bb.ab, %bb.a
   %i.gl = add i64 %i.gk, %i.df                    ; 3 uses
   %niter442.next.1 = add nuw nsw i32 %niter442, 2 ; 2 uses
   %niter442.ncmp.1 = icmp eq i32 %niter442.next.1, %unroll_iter441
-  br i1 %niter442.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %.thread351.us, !llvm.loop !1043
+  br i1 %niter442.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %.thread351.us, !llvm.loop !1042
 
 .lr.ph.split:                                     ; preds = %bb.ac
   %i.gm = getelementptr inbounds nuw i8, ptr %i.ey, i64 416
@@ -1354,7 +1354,7 @@ bb.ad:                                            ; preds = %.lr.ph.split, %bb.a
   %i.hb = add i64 %i.gy, %i.df                    ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %bb.ad, !llvm.loop !1043
+  br i1 %exitcond.not, label %._crit_edge, label %bb.ad, !llvm.loop !1042
 
 ._crit_edge.loopexit.unr-lcssa:                   ; preds = %.thread351.us
   br i1 %lcmp.mod438.not, label %._crit_edge, label %.thread351.us.epil.preheader
@@ -1529,7 +1529,7 @@ bb.au:                                            ; preds = %bb.at
   %.1308.le = select i1 %.not330, ptr null, ptr %i.ey ; 11 uses
   tail call void @stbir__calculate_filters(ptr noundef nonnull %0, ptr noundef null, ptr noundef %9)
   %i.kd = getelementptr inbounds [8 x i8], ptr @stbir__horizontal_gather_n_coeffs_funcs, i64 %i.ar
-  %i.ke = load ptr, ptr %i.kd, align 8, !tbaa !1048
+  %i.ke = load ptr, ptr %i.kd, align 8, !tbaa !1047
   %i.kf = getelementptr inbounds nuw i8, ptr %0, i64 124 ; 2 uses
   %i.kg = load i32, ptr %i.kf, align 4, !tbaa !70 ; 3 uses
   %i.kh = and i32 %i.kg, 3
@@ -1543,7 +1543,7 @@ bb.au:                                            ; preds = %bb.at
 
 bb.av:                                            ; preds = %bb.au
   %i.kn = getelementptr inbounds [8 x i8], ptr @stbir__horizontal_gather_channels_funcs, i64 %i.ar
-  %i.ko = load ptr, ptr %i.kn, align 8, !tbaa !1048
+  %i.ko = load ptr, ptr %i.kn, align 8, !tbaa !1047
   %i.kp = sext i32 %i.kg to i64
   %i.kq = getelementptr [8 x i8], ptr %i.ko, i64 %i.kp
   %i.kr = getelementptr i8, ptr %i.kq, i64 -8
@@ -1741,7 +1741,7 @@ stbir_simd_memcpy.exit340:                        ; preds = %bb.bc, %bb.bg
   %i.oz = getelementptr inbounds nuw i8, ptr %i.ey, i64 416
   %i.pa = load ptr, ptr %i.oz, align 8, !tbaa !135 ; 4 uses
   %i.pb = getelementptr inbounds nuw i8, ptr %i.ey, i64 468
-  %i.pc = load i32, ptr %i.pb, align 4, !tbaa !1046 ; 8 uses
+  %i.pc = load i32, ptr %i.pb, align 4, !tbaa !1045 ; 8 uses
   %i.pd = getelementptr inbounds nuw i8, ptr %i.ey, i64 280
   %i.pe = load i32, ptr %i.pd, align 8, !tbaa !140 ; 2 uses
   %i.pf = load ptr, ptr %i.lf, align 8, !tbaa !117
@@ -1754,7 +1754,7 @@ stbir_simd_memcpy.exit340:                        ; preds = %bb.bc, %bb.bg
   %i.pj = getelementptr inbounds nuw i8, ptr %i.ey, i64 252
   %i.pk = load i32, ptr %i.pj, align 4, !tbaa !125 ; 3 uses
   %i.pl = getelementptr inbounds nuw i8, ptr %i.ey, i64 188
-  %i.pm = load i32, ptr %i.pl, align 4, !tbaa !1049 ; 3 uses
+  %i.pm = load i32, ptr %i.pl, align 4, !tbaa !1048 ; 3 uses
   %.not78.i = icmp eq i32 %i.pe, 0
   %i.pn = mul nsw i32 %i.pk, 3
   %i.po = sub nsw i32 0, %i.pk                    ; 4 uses
@@ -1899,7 +1899,7 @@ bb.bk:                                            ; preds = %._crit_edge.i, %.lr
 
 .loopexit:                                        ; preds = %bb.bk, %.lr.ph76.split.us.i.epil.preheader, %.loopexit.loopexit.unr-lcssa, %stbir_simd_memcpy.exit340
   %i.rt = getelementptr inbounds nuw i8, ptr %i.ey, i64 276
-  %i.ru = load i32, ptr %i.rt, align 4, !tbaa !1050 ; 2 uses
+  %i.ru = load i32, ptr %i.rt, align 4, !tbaa !1049 ; 2 uses
   %i.rv = getelementptr inbounds nuw i8, ptr %i.ey, i64 332
   %.not334 = icmp eq i32 %i.pe, 0
   %i.rw = tail call i32 @llvm.smin.i32(i32 %i.ru, i32 %.0.lcssa.i)
@@ -1971,7 +1971,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 220
-  %i.r = load i32, ptr %i.q, align 4, !tbaa !1051
+  %i.r = load i32, ptr %i.q, align 4, !tbaa !1050
   %i.s = icmp eq i32 %i.r, 6
   %i.t = add i32 %i.b, -1
   %or.cond = icmp ult i32 %i.t, 2
@@ -2206,7 +2206,7 @@ bb.aa:                                            ; preds = %bb.y, %bb.z, %bb.w
   %i.dx = getelementptr inbounds nuw i8, ptr %0, i64 336
   store i32 %.097, ptr %i.dx, align 8, !tbaa !82
   %i.dy = getelementptr inbounds nuw i8, ptr %0, i64 340
-  store i32 %.096, ptr %i.dy, align 4, !tbaa !1052
+  store i32 %.096, ptr %i.dy, align 4, !tbaa !1051
   %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 424
   store ptr %.1100, ptr %i.dz, align 8, !tbaa !89
   %i.ea = getelementptr inbounds nuw i8, ptr %0, i64 456
@@ -2609,25 +2609,24 @@ begin_hunk_2_@llvm.vector.reduce.fadd.v4f32
 !1029 = distinct !{!1029, !25}
 !1030 = distinct !{!1030, !25}
 !1031 = distinct !{!1031, !25}
-!1032 = !{ptr @stbir__encode_first_scanline_from_scatter, ptr @stbir__horizontal_resample_and_encode_first_scanline_from_scatter}
-!1033 = !{ptr @stbir__resample_vertical_scatter}
-!1034 = !{ptr @stbir__get_filter_pixel_width}
-!1035 = !{ptr @stbir__get_coefficient_width}
-!1036 = !{!"STBIR__V_FIRST_INFO", !134, i64 0, !134, i64 8, !20, i64 16, !20, i64 20, !20, i64 24, !20, i64 28}
-!1037 = !{!1036, !134, i64 8}
-!1038 = !{!1036, !134, i64 0}
-!1039 = !{!1036, !20, i64 24}
-!1040 = !{!1036, !20, i64 20}
-!1041 = !{!1036, !20, i64 28}
-!1042 = !{!1036, !20, i64 16}
-!1043 = distinct !{!1043, !25}
-!1044 = !{!79, !63, i64 504}
-!1045 = !{!79, !20, i64 464}
-!1046 = !{!79, !20, i64 468}
-!1047 = !{!"any p2 pointer", !33, i64 0}
-!1048 = !{!1047, !1047, i64 0}
-!1049 = !{!79, !20, i64 188}
-!1050 = !{!79, !20, i64 276}
-!1051 = !{!79, !20, i64 220}
-!1052 = !{!79, !20, i64 340}
+!1032 = !{ptr @stbir__resample_vertical_scatter}
+!1033 = !{ptr @stbir__get_filter_pixel_width}
+!1034 = !{ptr @stbir__get_coefficient_width}
+!1035 = !{!"STBIR__V_FIRST_INFO", !134, i64 0, !134, i64 8, !20, i64 16, !20, i64 20, !20, i64 24, !20, i64 28}
+!1036 = !{!1035, !134, i64 8}
+!1037 = !{!1035, !134, i64 0}
+!1038 = !{!1035, !20, i64 24}
+!1039 = !{!1035, !20, i64 20}
+!1040 = !{!1035, !20, i64 28}
+!1041 = !{!1035, !20, i64 16}
+!1042 = distinct !{!1042, !25}
+!1043 = !{!79, !63, i64 504}
+!1044 = !{!79, !20, i64 464}
+!1045 = !{!79, !20, i64 468}
+!1046 = !{!"any p2 pointer", !33, i64 0}
+!1047 = !{!1046, !1046, i64 0}
+!1048 = !{!79, !20, i64 188}
+!1049 = !{!79, !20, i64 276}
+!1050 = !{!79, !20, i64 220}
+!1051 = !{!79, !20, i64 340}
 end_hunk_2

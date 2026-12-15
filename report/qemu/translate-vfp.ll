@@ -202,7 +202,7 @@ vfp_access_check.exit.thread18.i:                 ; preds = %vfp_access_check.ex
   %i.ag = load ptr, ptr @tcg_env, align 8
   %i.ah = tail call i64 @vfp_reg_offset(i1 noundef zeroext false, i32 noundef %.0.val) #9
   tail call void @tcg_gen_ld16u_i32(ptr noundef %i.af, ptr noundef %i.ag, i64 noundef %i.ah) #9
-  tail call fastcc void @gen_VSQRT_hp(ptr noundef %i.af, ptr noundef %i.af) #9, !callees !15, !inline_history !16
+  tail call fastcc void @gen_VSQRT_hp(ptr noundef %i.af, ptr noundef %i.af) #9, !inline_history !15
   %i.ai = load ptr, ptr @tcg_env, align 8
   %i.aj = tail call i64 @vfp_reg_offset(i1 noundef zeroext false, i32 noundef %.4.val) #9
   tail call void @tcg_gen_st_i32(ptr noundef %i.af, ptr noundef %i.ai, i64 noundef %i.aj) #9
@@ -605,7 +605,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k, %vfp_a
   %i.ai = load ptr, ptr @tcg_env, align 8
   %i.aj = tail call i64 @vfp_reg_offset(i1 noundef zeroext false, i32 noundef %3) #9
   tail call void @tcg_gen_ld_i32(ptr noundef %i.ag, ptr noundef %i.ai, i64 noundef %i.aj) #9
-  tail call void %1(ptr noundef %i.ah, ptr noundef %i.ag) #9, !callees !17
+  tail call void %1(ptr noundef %i.ah, ptr noundef %i.ag) #9
   %i.ak = load ptr, ptr @tcg_env, align 8
   %i.al = tail call i64 @vfp_reg_offset(i1 noundef zeroext false, i32 noundef %2) #9
   tail call void @tcg_gen_st_i32(ptr noundef %i.ah, ptr noundef %i.ak, i64 noundef %i.al) #9
@@ -632,7 +632,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k, %vfp_a
   %i.ax = load ptr, ptr @tcg_env, align 8
   %i.ay = tail call i64 @vfp_reg_offset(i1 noundef zeroext false, i32 noundef %i.aw) #9
   tail call void @tcg_gen_ld_i32(ptr noundef %i.ag, ptr noundef %i.ax, i64 noundef %i.ay) #9
-  tail call void %1(ptr noundef %i.ah, ptr noundef %i.ag) #9, !callees !17
+  tail call void %1(ptr noundef %i.ah, ptr noundef %i.ag) #9
   %i.az = load ptr, ptr @tcg_env, align 8
   %i.ba = tail call i64 @vfp_reg_offset(i1 noundef zeroext false, i32 noundef %i.as) #9
   tail call void @tcg_gen_st_i32(ptr noundef %i.ah, ptr noundef %i.az, i64 noundef %i.ba) #9
@@ -770,7 +770,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m, %vfp_a
   %i.am = load ptr, ptr @tcg_env, align 8
   %i.an = tail call i64 @vfp_reg_offset(i1 noundef zeroext true, i32 noundef %3) #9
   tail call void @tcg_gen_ld_i64(ptr noundef %i.ak, ptr noundef %i.am, i64 noundef %i.an) #9
-  tail call void %1(ptr noundef %i.al, ptr noundef %i.ak) #9, !callees !18
+  tail call void %1(ptr noundef %i.al, ptr noundef %i.ak) #9
   %i.ao = load ptr, ptr @tcg_env, align 8
   %i.ap = tail call i64 @vfp_reg_offset(i1 noundef zeroext true, i32 noundef %2) #9
   tail call void @tcg_gen_st_i64(ptr noundef %i.al, ptr noundef %i.ao, i64 noundef %i.ap) #9
@@ -791,7 +791,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m, %vfp_a
   %i.ax = load ptr, ptr @tcg_env, align 8
   %i.ay = tail call i64 @vfp_reg_offset(i1 noundef zeroext true, i32 noundef %3) #9
   tail call void @tcg_gen_ld_i64(ptr noundef %i.ak, ptr noundef %i.ax, i64 noundef %i.ay) #9
-  tail call void %1(ptr noundef %i.al, ptr noundef %i.ak) #9, !callees !18
+  tail call void %1(ptr noundef %i.al, ptr noundef %i.ak) #9
   %i.az = load ptr, ptr @tcg_env, align 8
   %i.ba = tail call i64 @vfp_reg_offset(i1 noundef zeroext true, i32 noundef %i.av) #9
   tail call void @tcg_gen_st_i64(ptr noundef %i.al, ptr noundef %i.az, i64 noundef %i.ba) #9
@@ -920,8 +920,5 @@ attributes #10 = { noreturn nounwind }
 !12 = !{!"llvm.loop.mustprogress"}
 !13 = distinct !{!13, !12}
 !14 = distinct !{!14, !12}
-!15 = distinct !{null, null, ptr @gen_VSQRT_hp}
-!16 = distinct !{null}
-!17 = distinct !{null, ptr @tcg_gen_mov_i32, null, ptr @gen_VSQRT_sp}
-!18 = distinct !{null, ptr @tcg_gen_mov_i64, null, ptr @gen_VSQRT_dp}
+!15 = distinct !{null}
 end_hunk_1

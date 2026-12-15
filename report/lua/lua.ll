@@ -202,13 +202,13 @@ createargtable.exit:                              ; preds = %.lr.ph.i39, %bb.y
   %i.bk = tail call i32 (ptr, i32, ...) @lua_gc(ptr noundef %0, i32 noundef 1) #11 ; 0 uses
   %i.bl = tail call i32 (ptr, i32, ...) @lua_gc(ptr noundef %0, i32 noundef 7) #11 ; 0 uses
   %i.bm = load ptr, ptr @l_getenv, align 8, !tbaa !15
-  %i.bn = tail call ptr %i.bm(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @.str.11, i64 1)) #11, !callees !16, !inline_history !22 ; 2 uses
+  %i.bn = tail call ptr %i.bm(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @.str.11, i64 1)) #11, !inline_history !21 ; 2 uses
   %i.bo = icmp eq ptr %i.bn, null
   br i1 %i.bo, label %bb.z, label %.thread.i
 
 bb.z:                                             ; preds = %createargtable.exit
   %i.bp = load ptr, ptr @l_getenv, align 8, !tbaa !15
-  %i.bq = tail call ptr %i.bp(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @.str.12, i64 1)) #11, !callees !16, !inline_history !22 ; 2 uses
+  %i.bq = tail call ptr %i.bp(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @.str.12, i64 1)) #11, !inline_history !21 ; 2 uses
   %i.br = icmp eq ptr %i.bq, null
   br i1 %i.br, label %handle_luainit.exit.thread, label %.thread.i
 
@@ -555,7 +555,7 @@ bb.a:
   %i.e = load ptr, ptr @progname, align 8, !tbaa !11
   store ptr null, ptr @progname, align 8, !tbaa !11
   %i.f = load ptr, ptr @l_getenv, align 8, !tbaa !15
-  %i.g = tail call ptr %i.f(ptr noundef nonnull @.str.26) #11, !callees !16, !inline_history !23 ; 2 uses
+  %i.g = tail call ptr %i.f(ptr noundef nonnull @.str.26) #11, !inline_history !22 ; 2 uses
   %i.h = icmp eq ptr %i.g, null
   %spec.store.select.i = select i1 %i.h, ptr @.str.27, ptr %i.g ; 2 uses
   %i.i = tail call ptr @dlopen(ptr noundef nonnull %spec.store.select.i, i32 noundef 2) #11 ; 4 uses
@@ -609,7 +609,7 @@ get_prompt.exit.i16:                              ; preds = %lua_initreadline.ex
   br i1 %.not.i18.i18, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %get_prompt.exit.i16
-  %i.r = call ptr %i.q(ptr noundef %.0.i.i17) #11, !inline_history !24
+  %i.r = call ptr %i.q(ptr noundef %.0.i.i17) #11, !inline_history !23
   br label %lua_readline.exit.i19
 
 bb.h:                                             ; preds = %get_prompt.exit.i16
@@ -703,7 +703,7 @@ bb.q:                                             ; preds = %bb.p
   br label %checklocal.exit.i.i
 
 checklocal.exit.i.i:                              ; preds = %bb.q, %bb.p, %bb.o
-  %i.bb = load i64, ptr %i.d, align 8, !tbaa !27
+  %i.bb = load i64, ptr %i.d, align 8, !tbaa !26
   %i.bc = call i32 @luaL_loadbufferx(ptr noundef %0, ptr noundef nonnull %i.an, i64 noundef %i.bb, ptr noundef nonnull @.str.38, ptr noundef nonnull @.str.13) #11 ; 2 uses
   %i.bd = icmp eq i32 %i.bc, 3
   br i1 %i.bd, label %.lr.ph.i.i, label %multiline.exit.i
@@ -711,7 +711,7 @@ checklocal.exit.i.i:                              ; preds = %bb.q, %bb.p, %bb.o
 .lr.ph.i.i:                                       ; preds = %checklocal.exit.i.i, %bb.aa
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #11
   %i.be = call ptr @lua_tolstring(ptr noundef %0, i32 noundef -1, ptr noundef nonnull %i.c) #11
-  %i.bf = load i64, ptr %i.c, align 8, !tbaa !27  ; 2 uses
+  %i.bf = load i64, ptr %i.c, align 8, !tbaa !26  ; 2 uses
   %i.bg = icmp ugt i64 %i.bf, 4
   br i1 %i.bg, label %incomplete.exit.i.i, label %incomplete.exit.thread21.i.i
 
@@ -746,7 +746,7 @@ get_prompt.exit.i:                                ; preds = %bb.r, %bb.s
   br i1 %.not.i18.i, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %get_prompt.exit.i
-  %i.bo = call ptr %i.bn(ptr noundef %.0.i.i) #11, !inline_history !24
+  %i.bo = call ptr %i.bn(ptr noundef %.0.i.i) #11, !inline_history !23
   br label %lua_readline.exit.i
 
 bb.u:                                             ; preds = %get_prompt.exit.i
@@ -805,7 +805,7 @@ bb.aa:                                            ; preds = %bb.y, %bb.z
   call void @lua_rotate(ptr noundef %0, i32 noundef -2, i32 noundef 1) #11
   call void @lua_concat(ptr noundef %0, i32 noundef 3) #11
   %i.cg = call ptr @lua_tolstring(ptr noundef %0, i32 noundef 1, ptr noundef nonnull %i.d) #11
-  %i.ch = load i64, ptr %i.d, align 8, !tbaa !27
+  %i.ch = load i64, ptr %i.d, align 8, !tbaa !26
   %i.ci = call i32 @luaL_loadbufferx(ptr noundef %0, ptr noundef %i.cg, i64 noundef %i.ch, ptr noundef nonnull @.str.38, ptr noundef nonnull @.str.13) #11 ; 2 uses
   %i.cj = icmp eq i32 %i.ci, 3
   br i1 %i.cj, label %.lr.ph.i.i, label %multiline.exit.i
@@ -828,7 +828,7 @@ bb.ac:                                            ; preds = %bb.ab
   br i1 %.not.i14.i, label %loadline.exit, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  call void %i.cn(ptr noundef nonnull %i.cl) #11, !inline_history !25
+  call void %i.cn(ptr noundef nonnull %i.cl) #11, !inline_history !24
   br label %loadline.exit
 
 loadline.exit:                                    ; preds = %bb.ab, %bb.ac, %bb.ad
@@ -967,11 +967,11 @@ bb.a:
   %i.b = sub nsw i32 %i.a, %1                     ; 3 uses
   tail call void @lua_pushcclosure(ptr noundef %0, ptr noundef nonnull @msghandler, i32 noundef 0) #11
   tail call void @lua_rotate(ptr noundef %0, i32 noundef %i.b, i32 noundef 1) #11
-  store ptr %0, ptr @globalL, align 8, !tbaa !18
+  store ptr %0, ptr @globalL, align 8, !tbaa !17
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #11
   store ptr @laction, ptr %4, align 8, !tbaa !14
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 136
-  store i32 0, ptr %i.c, align 8, !tbaa !21
+  store i32 0, ptr %i.c, align 8, !tbaa !20
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.e = call i32 @sigemptyset(ptr noundef nonnull %i.d) #11 ; 0 uses
   %i.f = call i32 @sigaction(i32 noundef 2, ptr noundef nonnull %4, ptr noundef null) #11 ; 0 uses
@@ -980,7 +980,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
   store ptr null, ptr %3, align 8, !tbaa !14
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 136
-  store i32 0, ptr %i.h, align 8, !tbaa !21
+  store i32 0, ptr %i.h, align 8, !tbaa !20
   %i.i = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.j = call i32 @sigemptyset(ptr noundef nonnull %i.i) #11 ; 0 uses
   %i.k = call i32 @sigaction(i32 noundef 2, ptr noundef nonnull %3, ptr noundef null) #11 ; 0 uses
@@ -1033,12 +1033,12 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #11
   store ptr null, ptr %1, align 8, !tbaa !14
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 136
-  store i32 0, ptr %i.a, align 8, !tbaa !21
+  store i32 0, ptr %i.a, align 8, !tbaa !20
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.c = call i32 @sigemptyset(ptr noundef nonnull %i.b) #11 ; 0 uses
   %i.d = call i32 @sigaction(i32 noundef %0, ptr noundef nonnull %1, ptr noundef null) #11 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #11
-  %i.e = load ptr, ptr @globalL, align 8, !tbaa !18
+  %i.e = load ptr, ptr @globalL, align 8, !tbaa !17
   call void @lua_sethook(ptr noundef %i.e, ptr noundef nonnull @lstop, i32 noundef 15, i32 noundef 1) #11
   ret void
 }
@@ -1158,16 +1158,15 @@ attributes #13 = { nounwind willreturn memory(read) }
 !13 = !{!12, !12, i64 0}
 !14 = !{!5, !5, i64 0}
 !15 = !{!9, !9, i64 0}
-!16 = !{ptr @no_getenv, ptr @getenv}
-!17 = !{!"p1 _ZTS9lua_State", !9, i64 0}
-!18 = !{!17, !17, i64 0}
-!19 = !{!"", !5, i64 0}
-!20 = !{!"sigaction", !5, i64 0, !19, i64 8, !6, i64 136, !9, i64 144}
-!21 = !{!20, !6, i64 136}
+!16 = !{!"p1 _ZTS9lua_State", !9, i64 0}
+!17 = !{!16, !16, i64 0}
+!18 = !{!"", !5, i64 0}
+!19 = !{!"sigaction", !5, i64 0, !18, i64 8, !6, i64 136, !9, i64 144}
+!20 = !{!19, !6, i64 136}
+!21 = distinct !{null}
 !22 = distinct !{null}
-!23 = distinct !{null}
+!23 = distinct !{null, null}
 !24 = distinct !{null, null}
-!25 = distinct !{null, null}
-!26 = !{!"long", !5, i64 0}
-!27 = !{!26, !26, i64 0}
+!25 = !{!"long", !5, i64 0}
+!26 = !{!25, !25, i64 0}
 end_hunk_0

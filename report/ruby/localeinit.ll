@@ -6,18 +6,18 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-pc-linux-gnu"
 
 ; Function Attrs: nounwind sspstrong uwtable
-define dso_local i64 @rb_locale_charmap(i64 noundef %0) local_unnamed_addr #0 !guid !13 {
+define dso_local i64 @rb_locale_charmap(i64 noundef %0) local_unnamed_addr #0 !guid !12 {
 bb.a:
   %i.a = tail call ptr @nl_langinfo(i32 noundef 14) #5 ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.a) ]
-  %i.b = tail call i64 @rb_usascii_str_new_cstr(ptr noundef nonnull %i.a) #5, !callees !11, !inline_history !12
+  %i.b = tail call i64 @rb_usascii_str_new_cstr(ptr noundef nonnull %i.a) #5, !inline_history !11
   ret i64 %i.b
 }
 
 declare i64 @rb_usascii_str_new_cstr(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind sspstrong uwtable
-define hidden i32 @rb_locale_charmap_index() local_unnamed_addr #0 !guid !14 {
+define hidden i32 @rb_locale_charmap_index() local_unnamed_addr #0 !guid !13 {
 bb.a:
   %i.a = tail call ptr @nl_langinfo(i32 noundef 14) #5 ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.a) ]
@@ -26,7 +26,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind sspstrong uwtable
-define hidden i32 @Init_enc_set_filesystem_encoding() local_unnamed_addr #0 !guid !15 {
+define hidden i32 @Init_enc_set_filesystem_encoding() local_unnamed_addr #0 !guid !14 {
 bb.a:
   %i.a = tail call ptr @rb_default_external_encoding() #5
   %i.b = tail call i32 @rb_enc_to_index(ptr noundef %i.a) #6
@@ -69,9 +69,8 @@ attributes #6 = { nounwind willreturn memory(read) }
 !8 = !{!"omnipotent char", !7, i64 0}
 !9 = !{!"int", !8, i64 0}
 !10 = !{!9, !9, i64 0}
-!11 = distinct !{ptr @rb_usascii_str_new_cstr, null}
-!12 = distinct !{null}
-!13 = !{i64 6726680496299025866}
-!14 = !{i64 1405468332251770001}
-!15 = !{i64 2552770134051419817}
+!11 = distinct !{null}
+!12 = !{i64 6726680496299025866}
+!13 = !{i64 1405468332251770001}
+!14 = !{i64 2552770134051419817}
 end_hunk_0

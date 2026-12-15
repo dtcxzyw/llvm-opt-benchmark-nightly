@@ -202,7 +202,7 @@ bb.a:
   br i1 %i.d, label %bb.b, label %.preheader.i
 
 bb.b:                                             ; preds = %.lr.ph.i
-  %i.e = tail call zeroext i1 @proto_disable_proto_by_name(ptr noundef %i.b), !callees !10, !inline_history !8
+  %i.e = tail call zeroext i1 @proto_disable_proto_by_name(ptr noundef %i.b), !inline_history !8
   br i1 %i.e, label %.loopexit.i, label %.loopexit.i.thread
 
 .preheader.i:                                     ; preds = %.lr.ph.i, %bb.g
@@ -220,7 +220,7 @@ bb.c:                                             ; preds = %.preheader.i
 
 bb.d:                                             ; preds = %bb.c, %.preheader.i
   %.1.i = phi i8 [ %i.f, %bb.c ], [ %.0.i, %.preheader.i ] ; 3 uses
-  %i.g = tail call zeroext i1 @proto_disable_proto_by_name(ptr noundef %.026.i), !callees !10, !inline_history !8
+  %i.g = tail call zeroext i1 @proto_disable_proto_by_name(ptr noundef %.026.i), !inline_history !8
   br i1 %i.g, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
@@ -275,7 +275,7 @@ process_enable_disable_list.exit.thread:          ; preds = %bb.a, %process_enab
   br i1 %i.r, label %bb.h, label %.preheader.i10
 
 bb.h:                                             ; preds = %.lr.ph.i7
-  %i.s = tail call zeroext i1 @proto_enable_proto_by_name(ptr noundef %i.p), !callees !10, !inline_history !8
+  %i.s = tail call zeroext i1 @proto_enable_proto_by_name(ptr noundef %i.p), !inline_history !8
   br i1 %i.s, label %.loopexit.i19, label %.loopexit.i19.thread
 
 .preheader.i10:                                   ; preds = %.lr.ph.i7, %bb.m
@@ -293,7 +293,7 @@ bb.i:                                             ; preds = %.preheader.i10
 
 bb.j:                                             ; preds = %bb.i, %.preheader.i10
   %.1.i16 = phi i8 [ %i.t, %bb.i ], [ %.0.i14, %.preheader.i10 ] ; 3 uses
-  %i.u = tail call zeroext i1 @proto_enable_proto_by_name(ptr noundef %.026.i13), !callees !10, !inline_history !8
+  %i.u = tail call zeroext i1 @proto_enable_proto_by_name(ptr noundef %.026.i13), !inline_history !8
   br i1 %i.u, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
@@ -348,7 +348,7 @@ process_enable_disable_list.exit23:               ; preds = %.loopexit.i19
   br i1 %i.af, label %bb.n, label %.preheader.i28
 
 bb.n:                                             ; preds = %.lr.ph.i25
-  %i.ag = tail call zeroext i1 @proto_enable_heuristic_by_name(ptr noundef %i.ad), !callees !10, !inline_history !8
+  %i.ag = tail call zeroext i1 @proto_enable_heuristic_by_name(ptr noundef %i.ad), !inline_history !8
   br i1 %i.ag, label %.loopexit.i37, label %.loopexit.i37.thread
 
 .preheader.i28:                                   ; preds = %.lr.ph.i25, %bb.s
@@ -366,7 +366,7 @@ bb.o:                                             ; preds = %.preheader.i28
 
 bb.p:                                             ; preds = %bb.o, %.preheader.i28
   %.1.i34 = phi i8 [ %i.ah, %bb.o ], [ %.0.i32, %.preheader.i28 ] ; 3 uses
-  %i.ai = tail call zeroext i1 @proto_enable_heuristic_by_name(ptr noundef %.026.i31), !callees !10, !inline_history !8
+  %i.ai = tail call zeroext i1 @proto_enable_heuristic_by_name(ptr noundef %.026.i31), !inline_history !8
   br i1 %i.ai, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
@@ -421,7 +421,7 @@ process_enable_disable_list.exit41.thread:        ; preds = %.critedge, %process
   br i1 %i.at, label %bb.t, label %.preheader.i46
 
 bb.t:                                             ; preds = %.lr.ph.i43
-  %i.au = tail call zeroext i1 @proto_disable_heuristic_by_name(ptr noundef %i.ar), !callees !10, !inline_history !8
+  %i.au = tail call zeroext i1 @proto_disable_heuristic_by_name(ptr noundef %i.ar), !inline_history !8
   br i1 %i.au, label %.loopexit.i55, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
@@ -443,7 +443,7 @@ bb.v:                                             ; preds = %.preheader.i46
 
 bb.w:                                             ; preds = %bb.v, %.preheader.i46
   %.1.i52 = phi i8 [ %i.av, %bb.v ], [ %.0.i50, %.preheader.i46 ] ; 3 uses
-  %i.aw = tail call zeroext i1 @proto_disable_heuristic_by_name(ptr noundef %.026.i49), !callees !10, !inline_history !8
+  %i.aw = tail call zeroext i1 @proto_disable_heuristic_by_name(ptr noundef %.026.i49), !inline_history !8
   br i1 %i.aw, label %bb.y, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
@@ -509,5 +509,4 @@ attributes #8 = { noreturn }
 !7 = distinct !{!7, !6}
 !8 = distinct !{null}
 !9 = distinct !{!9, !6}
-!10 = !{ptr @proto_disable_proto_by_name, ptr @proto_enable_proto_by_name, ptr @proto_enable_heuristic_by_name, ptr @proto_disable_heuristic_by_name}
 end_hunk_0

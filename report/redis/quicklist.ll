@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
   %spec.select78.peel = select i1 %i.s, i64 1, i64 -1
   %i.t = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !45
-  %i.v = tail call ptr %spec.select.peel(ptr noundef %i.u, ptr noundef nonnull %.pre) #22, !callees !131 ; 2 uses
+  %i.v = tail call ptr %spec.select.peel(ptr noundef %i.u, ptr noundef nonnull %.pre) #22 ; 2 uses
   store ptr %i.v, ptr %i.k, align 8, !tbaa !65
   %i.w = load i64, ptr %i.m, align 8, !tbaa !68
   %i.x = add nsw i64 %i.w, %spec.select78.peel    ; 2 uses
@@ -534,7 +534,7 @@ declare ptr @lpPrev(ptr noundef, ptr noundef) local_unnamed_addr #3
 declare ptr @lpGetValue(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define dso_local void @quicklistSetDirection(ptr nofree noundef writeonly captures(none) initializes((32, 36)) %0, i32 noundef %1) local_unnamed_addr #10 !guid !132 {
+define dso_local void @quicklistSetDirection(ptr nofree noundef writeonly captures(none) initializes((32, 36)) %0, i32 noundef %1) local_unnamed_addr #10 !guid !131 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 %1, ptr %i.a, align 8, !tbaa !66
@@ -542,7 +542,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local noundef ptr @quicklistDup(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #1 !guid !134 {
+define dso_local noundef ptr @quicklistDup(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #1 !guid !133 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
@@ -668,11 +668,11 @@ bb.e:                                             ; preds = %.sink.split, %bb.b
   %i.br = getelementptr inbounds nuw i8, ptr %.040, i64 8
   %.0 = load ptr, ptr %i.br, align 8, !tbaa !47   ; 2 uses
   %.not = icmp eq ptr %.0, null
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !133
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !132
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @quicklistRotate(ptr nofree noundef captures(none) %0) local_unnamed_addr #1 !guid !135 {
+define dso_local void @quicklistRotate(ptr nofree noundef captures(none) %0) local_unnamed_addr #1 !guid !134 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca i64, align 8                      ; 4 uses
@@ -832,7 +832,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 declare i32 @ll2string(ptr noundef, i64 noundef, i64 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i32 0, 2) i32 @quicklistPopCustom(ptr nofree noundef captures(none) %0, i32 noundef %1, ptr nofree noundef writeonly captures(address_is_null) %2, ptr nofree noundef writeonly captures(address_is_null) %3, ptr nofree noundef writeonly captures(address_is_null) %4, ptr nofree noundef readonly captures(none) %5) local_unnamed_addr #1 !guid !136 {
+define dso_local range(i32 0, 2) i32 @quicklistPopCustom(ptr nofree noundef captures(none) %0, i32 noundef %1, ptr nofree noundef writeonly captures(address_is_null) %2, ptr nofree noundef writeonly captures(address_is_null) %3, ptr nofree noundef writeonly captures(address_is_null) %4, ptr nofree noundef readonly captures(none) %5) local_unnamed_addr #1 !guid !135 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca i32, align 4                      ; 5 uses
@@ -1026,7 +1026,7 @@ quicklistDelIndex.exit:                           ; preds = %bb.i, %bb.ag, %bb.a
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local noalias ptr @_quicklistSaver(ptr nofree noundef readonly captures(address_is_null) %0, i64 noundef %1) #1 !guid !137 {
+define dso_local noalias ptr @_quicklistSaver(ptr nofree noundef readonly captures(address_is_null) %0, i64 noundef %1) #1 !guid !136 {
 bb.a:
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %bb.c, label %bb.b
@@ -1042,7 +1042,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i32 0, 2) i32 @quicklistPop(ptr nofree noundef captures(none) %0, i32 noundef %1, ptr nofree noundef writeonly captures(address_is_null) %2, ptr nofree noundef writeonly captures(address_is_null) %3, ptr nofree noundef writeonly captures(address_is_null) %4) local_unnamed_addr #1 !guid !138 {
+define dso_local range(i32 0, 2) i32 @quicklistPop(ptr nofree noundef captures(none) %0, i32 noundef %1, ptr nofree noundef writeonly captures(address_is_null) %2, ptr nofree noundef writeonly captures(address_is_null) %3, ptr nofree noundef writeonly captures(address_is_null) %4) local_unnamed_addr #1 !guid !137 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca i64, align 8                      ; 5 uses
@@ -1095,7 +1095,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g, %bb.a
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @quicklistPush(ptr nofree noundef captures(none) %0, ptr noundef %1, i64 noundef %2, i32 noundef %3) local_unnamed_addr #1 !guid !139 {
+define dso_local void @quicklistPush(ptr nofree noundef captures(none) %0, ptr noundef %1, i64 noundef %2, i32 noundef %3) local_unnamed_addr #1 !guid !138 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !47     ; 2 uses
   %.not = icmp eq ptr %i.a, null
@@ -1150,7 +1150,7 @@ bb.j:                                             ; preds = %bb.g, %bb.i, %bb.h
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @quicklistRepr(ptr nofree noundef captures(none) %0, i32 noundef %1) local_unnamed_addr #1 !guid !141 {
+define dso_local void @quicklistRepr(ptr nofree noundef captures(none) %0, i32 noundef %1) local_unnamed_addr #1 !guid !140 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = load i64, ptr %i.a, align 8, !tbaa !39
@@ -1206,7 +1206,7 @@ bb.a:
   %i.ao = getelementptr inbounds nuw i8, ptr %.040.us, i64 8
   %.0.us = load ptr, ptr %i.ao, align 8, !tbaa !47 ; 2 uses
   %.not.us = icmp eq ptr %.0.us, null
-  br i1 %.not.us, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !140
+  br i1 %.not.us, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !139
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %bb.i
   %.040 = phi ptr [ %.0, %bb.i ], [ %.037, %.lr.ph ] ; 7 uses
@@ -1307,7 +1307,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h
   %i.cn = getelementptr inbounds nuw i8, ptr %.040, i64 8
   %.0 = load ptr, ptr %i.cn, align 8, !tbaa !47   ; 2 uses
   %.not = icmp eq ptr %.0, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !140
+  br i1 %.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !139
 
 ._crit_edge:                                      ; preds = %bb.i, %.lr.ph.split.us, %bb.a
   ret void
@@ -1319,12 +1319,12 @@ declare noundef i32 @printf(ptr noundef readonly captures(none), ...) local_unna
 declare void @lpRepr(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i32 0, 2) i32 @quicklistBookmarkCreate(ptr nofree noundef captures(none) %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #1 !guid !142 {
+define dso_local range(i32 0, 2) i32 @quicklistBookmarkCreate(ptr nofree noundef captures(none) %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #1 !guid !141 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
   %i.c = alloca i64, align 8                      ; 4 uses
-  %i.d = load ptr, ptr %0, align 8, !tbaa !143    ; 3 uses
+  %i.d = load ptr, ptr %0, align 8, !tbaa !142    ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 40
   %i.f = load i64, ptr %i.e, align 8              ; 3 uses
   %i.g = and i64 %i.f, 64424509440                ; 2 uses
@@ -1366,7 +1366,7 @@ _quicklistBookmarkFindByName.exit:                ; preds = %.lr.ph.i
   %i.p = and i64 %i.o, 240
   %i.q = add nuw nsw i64 %i.p, 64
   %i.r = call ptr @zrealloc_usable(ptr noundef nonnull %i.d, i64 noundef %i.q, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #22 ; 4 uses
-  store ptr %i.r, ptr %0, align 8, !tbaa !143
+  store ptr %i.r, ptr %0, align 8, !tbaa !142
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 48 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.r, i64 40 ; 3 uses
   %i.u = load i64, ptr %i.t, align 8
@@ -1407,7 +1407,7 @@ bb.d:                                             ; preds = %_quicklistBookmarkF
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local ptr @_quicklistBookmarkFindByName(ptr nofree noundef readonly captures(ret: address, provenance) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #17 !guid !144 {
+define dso_local ptr @_quicklistBookmarkFindByName(ptr nofree noundef readonly captures(ret: address, provenance) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #17 !guid !143 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -1445,7 +1445,7 @@ declare ptr @zrealloc_usable(ptr noundef, i64 noundef, ptr noundef, ptr noundef)
 declare noalias ptr @zstrdup_usable(ptr noundef, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local ptr @quicklistBookmarkFind(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #17 !guid !145 {
+define dso_local ptr @quicklistBookmarkFind(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #17 !guid !144 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -1483,7 +1483,7 @@ _quicklistBookmarkFindByName.exit.thread:         ; preds = %bb.b, %bb.a, %_quic
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i32 0, 2) i32 @quicklistBookmarkDelete(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #1 !guid !146 {
+define dso_local range(i32 0, 2) i32 @quicklistBookmarkDelete(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #1 !guid !145 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -1726,20 +1726,19 @@ attributes #26 = { nounwind willreturn memory(read) }
 !128 = !{i64 -3736053740056361273}
 !129 = distinct !{!129, !74}
 !130 = !{i64 5628576850679094344}
-!131 = !{ptr @lpNext, ptr @lpPrev}
-!132 = !{i64 -4373661702950239735}
-!133 = distinct !{!133, !49}
-!134 = !{i64 -6497457812829613517}
-!135 = !{i64 -6113927159899355404}
-!136 = !{i64 7012496233413146134}
-!137 = !{i64 -8823890877602733777}
-!138 = !{i64 5234548603449078868}
-!139 = !{i64 1607790339537595276}
-!140 = distinct !{!140, !49}
-!141 = !{i64 -6681146811791982449}
-!142 = !{i64 7375442972151042992}
-!143 = !{!59, !59, i64 0}
-!144 = !{i64 4497775303948658718}
-!145 = !{i64 -4558435225150486240}
-!146 = !{i64 -882563849297105529}
+!131 = !{i64 -4373661702950239735}
+!132 = distinct !{!132, !49}
+!133 = !{i64 -6497457812829613517}
+!134 = !{i64 -6113927159899355404}
+!135 = !{i64 7012496233413146134}
+!136 = !{i64 -8823890877602733777}
+!137 = !{i64 5234548603449078868}
+!138 = !{i64 1607790339537595276}
+!139 = distinct !{!139, !49}
+!140 = !{i64 -6681146811791982449}
+!141 = !{i64 7375442972151042992}
+!142 = !{!59, !59, i64 0}
+!143 = !{i64 4497775303948658718}
+!144 = !{i64 -4558435225150486240}
+!145 = !{i64 -882563849297105529}
 end_hunk_0

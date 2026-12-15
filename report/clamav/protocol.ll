@@ -202,7 +202,7 @@ bb.bj:                                            ; preds = %bb.bi, %bb.bh, %bb.
   br label %.critedge
 
 .thread259:                                       ; preds = %.thread259.backedge, %.thread259.outer.peel.newph
-  %i.dk = call i32 %onas_fd_recvln.onas_recvln240(ptr noundef nonnull %13, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h, i64 noundef %6) #14, !callees !33 ; 7 uses
+  %i.dk = call i32 %onas_fd_recvln.onas_recvln240(ptr noundef nonnull %13, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h, i64 noundef %6) #14 ; 7 uses
   switch i32 %i.dk, label %bb.bl [
     i32 0, label %.critedge
     i32 -1, label %.loopexit354
@@ -235,19 +235,19 @@ bb.bo:                                            ; preds = %bb.bn
 
 bb.bp:                                            ; preds = %bb.bo
   %i.dq = getelementptr inbounds nuw i8, ptr %i.dp, i64 1
-  %i.dr = load i8, ptr %i.dq, align 1, !tbaa !34
+  %i.dr = load i8, ptr %i.dq, align 1, !tbaa !33
   %.not198 = icmp eq i8 %i.dr, 32
   br i1 %.not198, label %.thread249, label %bb.bq
 
 bb.bq:                                            ; preds = %bb.bp
-  store i8 0, ptr %i.dp, align 1, !tbaa !34
+  store i8 0, ptr %i.dp, align 1, !tbaa !33
   %i.ds = load ptr, ptr %i.g, align 8, !tbaa !20  ; 2 uses
   %i.dt = call ptr @strrchr(ptr noundef nonnull dereferenceable(1) %i.ds, i32 noundef 40) #15 ; 2 uses
   %.not199 = icmp eq ptr %i.dt, null
   br i1 %.not199, label %bb.bs, label %bb.br
 
 bb.br:                                            ; preds = %bb.bq
-  store i8 0, ptr %i.dt, align 1, !tbaa !34
+  store i8 0, ptr %i.dt, align 1, !tbaa !33
   %.pre = load ptr, ptr %i.g, align 8, !tbaa !20
   br label %bb.bs
 
@@ -309,7 +309,7 @@ bb.by:                                            ; preds = %bb.bx
 .loopexit355:                                     ; preds = %.thread249, %.thread249.peel
   %.0149252.lcssa = phi ptr [ %.0149252.peel, %.thread249.peel ], [ %.0149252, %.thread249 ] ; 2 uses
   %.lcssa = phi ptr [ %i.fp, %.thread249.peel ], [ %i.eg, %.thread249 ]
-  store i8 0, ptr %.lcssa, align 1, !tbaa !34
+  store i8 0, ptr %.lcssa, align 1, !tbaa !33
   store i32 0, ptr %7, align 4, !tbaa !19
   br i1 %.not204, label %bb.ca, label %bb.bz
 
@@ -328,7 +328,7 @@ bb.cb:                                            ; preds = %bb.ca
 bb.cc:                                            ; preds = %bb.cb
   %i.es = add nsw i32 %.0154.ph, 1
   %i.et = call ptr @strncpy(ptr noundef nonnull dereferenceable(1) @onas_dsresult.last_filename, ptr noundef nonnull dereferenceable(1) %3, i64 noundef 4096) #14 ; 0 uses
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @onas_dsresult.last_filename, i64 4096), align 16, !tbaa !34
+  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @onas_dsresult.last_filename, i64 4096), align 16, !tbaa !33
   br label %bb.cd
 
 bb.cd:                                            ; preds = %bb.ca, %bb.cb, %bb.cc, %bb.bz
@@ -340,7 +340,7 @@ bb.ce:                                            ; preds = %bb.cd
 
 bb.cf:                                            ; preds = %bb.ce
   %i.eu = call i32 (i32, ptr, ...) @logg(i32 noundef 0, ptr noundef nonnull @.str.9, ptr noundef nonnull %i.m, ptr noundef nonnull %.0149252.lcssa) #14 ; 0 uses
-  %i.ev = load ptr, ptr @action, align 8, !tbaa !35 ; 2 uses
+  %i.ev = load ptr, ptr @action, align 8, !tbaa !34 ; 2 uses
   %i.ew = icmp ne ptr %i.ev, null
   %or.cond12 = and i1 %i.i, %i.ew
   br i1 %or.cond12, label %.sink.split, label %bb.ch
@@ -348,8 +348,8 @@ bb.cf:                                            ; preds = %bb.ce
 bb.cg:                                            ; preds = %bb.ce
   %i.ex = load ptr, ptr %i.g, align 8, !tbaa !20
   %i.ey = call i32 (i32, ptr, ...) @logg(i32 noundef 0, ptr noundef nonnull @.str.10, ptr noundef %i.ex) #14 ; 0 uses
-  store i8 0, ptr %.0149252.lcssa, align 1, !tbaa !34
-  %i.ez = load ptr, ptr @action, align 8, !tbaa !35 ; 2 uses
+  store i8 0, ptr %.0149252.lcssa, align 1, !tbaa !33
+  %i.ez = load ptr, ptr @action, align 8, !tbaa !34 ; 2 uses
   %i.fa = icmp ne ptr %i.ez, null
   %or.cond14 = and i1 %i.i, %i.fa
   br i1 %or.cond14, label %.sink.split, label %bb.ch
@@ -369,7 +369,7 @@ bb.ch:                                            ; preds = %.sink.split, %bb.cf
 .thread259.outer:                                 ; preds = %.thread259.outer.backedge, %.preheader
   %.0154.ph = phi i32 [ 0, %.preheader ], [ %.0154.ph.be, %.thread259.outer.backedge ] ; 13 uses
   %.not191.ph = phi i1 [ true, %.preheader ], [ false, %.thread259.outer.backedge ]
-  %i.fb = call i32 %onas_fd_recvln.onas_recvln240(ptr noundef nonnull %13, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h, i64 noundef %6) #14, !callees !33 ; 7 uses
+  %i.fb = call i32 %onas_fd_recvln.onas_recvln240(ptr noundef nonnull %13, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h, i64 noundef %6) #14 ; 7 uses
   switch i32 %i.fb, label %bb.ci [
     i32 0, label %.loopexit
     i32 -1, label %.loopexit354
@@ -395,19 +395,19 @@ bb.cl:                                            ; preds = %bb.ck
 
 bb.cm:                                            ; preds = %bb.cl
   %i.fh = getelementptr inbounds nuw i8, ptr %i.fg, i64 1
-  %i.fi = load i8, ptr %i.fh, align 1, !tbaa !34
+  %i.fi = load i8, ptr %i.fh, align 1, !tbaa !33
   %.not198.peel = icmp eq i8 %i.fi, 32
   br i1 %.not198.peel, label %.thread249.peel, label %bb.cn
 
 bb.cn:                                            ; preds = %bb.cm
-  store i8 0, ptr %i.fg, align 1, !tbaa !34
+  store i8 0, ptr %i.fg, align 1, !tbaa !33
   %i.fj = load ptr, ptr %i.g, align 8, !tbaa !20  ; 2 uses
   %i.fk = call ptr @strrchr(ptr noundef nonnull dereferenceable(1) %i.fj, i32 noundef 40) #15 ; 2 uses
   %.not199.peel = icmp eq ptr %i.fk, null
   br i1 %.not199.peel, label %bb.cp, label %bb.co
 
 bb.co:                                            ; preds = %bb.cn
-  store i8 0, ptr %i.fk, align 1, !tbaa !34
+  store i8 0, ptr %i.fk, align 1, !tbaa !33
   %.pre.peel = load ptr, ptr %i.g, align 8, !tbaa !20
   br label %bb.cp
 
@@ -810,7 +810,7 @@ attributes #17 = { nounwind willreturn memory(none) }
 !6 = !{!"int", !5, i64 0}
 !7 = !{!"__libc_errno", !6, i64 0}
 !8 = !{!7, !6, i64 0}
-!9 = distinct !{!9, !36}
+!9 = distinct !{!9, !35}
 !10 = !{!"any pointer", !5, i64 0}
 !11 = !{!"p1 omnipotent char", !10, i64 0}
 !12 = !{!"long", !5, i64 0}
@@ -834,8 +834,7 @@ attributes #17 = { nounwind willreturn memory(none) }
 !30 = !{!27, !12, i64 24}
 !31 = !{!27, !12, i64 40}
 !32 = !{!12, !12, i64 0}
-!33 = !{ptr @onas_fd_recvln, ptr @onas_recvln}
-!34 = !{!5, !5, i64 0}
-!35 = !{!10, !10, i64 0}
-!36 = !{!"llvm.loop.peeled.count", i32 1}
+!33 = !{!5, !5, i64 0}
+!34 = !{!10, !10, i64 0}
+!35 = !{!"llvm.loop.peeled.count", i32 1}
 end_hunk_1

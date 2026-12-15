@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.d, label %bb.b, label %.thread
 
 bb.b:                                             ; preds = %bb.a
-  call void %5(ptr noundef nonnull %6) #16, !callees !159
+  call void %5(ptr noundef nonnull %6) #16
   %i.e = add i64 %1, 3
   %i.f = lshr i64 %i.e, 2                         ; 2 uses
   %i.g = ptrtoint ptr %i.b to i64
@@ -579,7 +579,7 @@ bb.t:                                             ; preds = %HUF_decodeLastSymbo
 declare i64 @llvm.cttz.i64(i64, i1 immarg) #9
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
-define internal fastcc range(i64 -20, 2) i64 @HUF_DecompressFastArgs_init(ptr nofree noundef nonnull writeonly captures(none) %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4, ptr noundef %5) unnamed_addr #13 !guid !160 {
+define internal fastcc range(i64 -20, 2) i64 @HUF_DecompressFastArgs_init(ptr nofree noundef nonnull writeonly captures(none) %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4, ptr noundef %5) unnamed_addr #13 !guid !159 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %5, i64 4
   %.val = load i32, ptr %5, align 4
@@ -734,7 +734,7 @@ bb.g:                                             ; preds = %bb.e, %bb.c, %bb.b,
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal void @HUF_decompress4X1_usingDTable_internal_fast_c_loop(ptr nofree noundef captures(none) %0) #11 !guid !162 {
+define internal void @HUF_decompress4X1_usingDTable_internal_fast_c_loop(ptr nofree noundef captures(none) %0) #11 !guid !161 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !49   ; 20 uses
@@ -770,7 +770,7 @@ bb.a:
   br label %bb.b
 
 .loopexit:                                        ; preds = %.preheader
-  br label %bb.b, !llvm.loop !161
+  br label %bb.b, !llvm.loop !160
 
 bb.b:                                             ; preds = %.loopexit, %bb.a
   %.sroa.16.0 = phi ptr [ %.sroa.16.0.copyload, %bb.a ], [ %i.hu, %.loopexit ] ; 3 uses
@@ -1049,7 +1049,7 @@ bb.b:                                             ; preds = %.loopexit, %bb.a
   %i.hv = or i64 %.val, 1
   %i.hw = shl i64 %i.hv, %i.hq                    ; 2 uses
   %i.hx = icmp ult ptr %i.hs, %i.s
-  br i1 %i.hx, label %.preheader, label %.loopexit, !llvm.loop !161
+  br i1 %i.hx, label %.preheader, label %.loopexit, !llvm.loop !160
 
 .loopexit229:                                     ; preds = %bb.b
   store i64 %.sroa.0142.0, ptr %i.g, align 8
@@ -1068,7 +1068,7 @@ bb.b:                                             ; preds = %.loopexit, %bb.a
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc range(i64 1, 0) i64 @HUF_decompress4X1_usingDTable_internal_bmi2(ptr noundef %0, i64 noundef %1, ptr noundef %2, i64 noundef %3, ptr nofree noundef readonly captures(none) %4) unnamed_addr #7 !guid !163 {
+define internal fastcc range(i64 1, 0) i64 @HUF_decompress4X1_usingDTable_internal_bmi2(ptr noundef %0, i64 noundef %1, ptr noundef %2, i64 noundef %3, ptr nofree noundef readonly captures(none) %4) unnamed_addr #7 !guid !162 {
 bb.a:
   %i.a = ptrtoaddr ptr %0 to i64                  ; 7 uses
   %5 = alloca %struct.BIT_DStream_t, align 8      ; 25 uses
@@ -1471,7 +1471,7 @@ HUF_decompress4X1_usingDTable_internal_body.exit: ; preds = %bb.a, %BIT_initDStr
 declare hidden void @HUF_decompress4X1_usingDTable_internal_fast_asm_loop(ptr noundef) #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc i64 @HUF_decompress4X1_usingDTable_internal_fast(ptr noundef %0, i64 noundef %1, ptr noundef %2, i64 noundef %3, ptr noundef %4, ptr nofree noundef readonly captures(none) %5) unnamed_addr #12 !guid !165 {
+define internal fastcc i64 @HUF_decompress4X1_usingDTable_internal_fast(ptr noundef %0, i64 noundef %1, ptr noundef %2, i64 noundef %3, ptr noundef %4, ptr nofree noundef readonly captures(none) %5) unnamed_addr #12 !guid !164 {
 bb.a:
   %6 = alloca %struct.HUF_DecompressFastArgs, align 8 ; 9 uses
   %i.a = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 7 uses
@@ -1483,7 +1483,7 @@ bb.a:
   br i1 %i.d, label %bb.b, label %.thread
 
 bb.b:                                             ; preds = %bb.a
-  call void %5(ptr noundef nonnull %6) #16, !callees !166
+  call void %5(ptr noundef nonnull %6) #16
   %i.e = add i64 %1, 3
   %i.f = lshr i64 %i.e, 2                         ; 2 uses
   %i.g = ptrtoint ptr %i.b to i64
@@ -1496,7 +1496,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %._crit_edge
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond125 = icmp eq i64 %indvars.iv.next, 4
-  br i1 %exitcond125, label %.thread, label %bb.d, !llvm.loop !164
+  br i1 %exitcond125, label %.thread, label %bb.d, !llvm.loop !163
 
 bb.d:                                             ; preds = %bb.b, %bb.c
   %indvars.iv = phi i64 [ 0, %bb.b ], [ %indvars.iv.next, %bb.c ] ; 5 uses
@@ -1899,12 +1899,10 @@ attributes #16 = { nounwind }
 !156 = !{i64 -4635941756966033260}
 !157 = distinct !{!157, !20}
 !158 = !{i64 -5780260200949459760}
-!159 = !{ptr @HUF_decompress4X2_usingDTable_internal_fast_c_loop, ptr @HUF_decompress4X2_usingDTable_internal_fast_asm_loop}
-!160 = !{i64 1727562638089441082}
-!161 = distinct !{!161, !20}
-!162 = !{i64 -4374952466092200874}
-!163 = !{i64 1872918917076080931}
-!164 = distinct !{!164, !20}
-!165 = !{i64 7561584136403713465}
-!166 = !{ptr @HUF_decompress4X1_usingDTable_internal_fast_c_loop, ptr @HUF_decompress4X1_usingDTable_internal_fast_asm_loop}
+!159 = !{i64 1727562638089441082}
+!160 = distinct !{!160, !20}
+!161 = !{i64 -4374952466092200874}
+!162 = !{i64 1872918917076080931}
+!163 = distinct !{!163, !20}
+!164 = !{i64 7561584136403713465}
 end_hunk_2

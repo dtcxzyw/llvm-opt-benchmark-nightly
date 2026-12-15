@@ -204,7 +204,7 @@ exif_tag_get_name_in_ifd.exit:                    ; preds = %bb.ag, %bb.ah, %bb.
   br i1 %.not.3.i, label %exif_tag_get_name_in_ifd.exit.thread, label %exif_tag_get_stuff.exit
 
 exif_tag_get_name_in_ifd.exit.thread:             ; preds = %bb.ae, %.lr.ph.i, %exif_tag_table_first.exit.i, %exif_tag_get_name_in_ifd.exit
-  %i.eo = tail call ptr @exif_tag_get_name_in_ifd(i32 noundef %0, i32 noundef 3) #5, !callees !24, !inline_history !5
+  %i.eo = tail call ptr @exif_tag_get_name_in_ifd(i32 noundef %0, i32 noundef 3) #5, !inline_history !5
   br label %exif_tag_get_stuff.exit
 
 exif_tag_get_stuff.exit:                          ; preds = %exif_tag_get_name_in_ifd.exit76, %exif_tag_get_name_in_ifd.exit51, %exif_tag_get_name_in_ifd.exit26, %exif_tag_get_name_in_ifd.exit, %exif_tag_get_name_in_ifd.exit.thread
@@ -607,7 +607,7 @@ exif_tag_get_title_in_ifd.exit:                   ; preds = %bb.ag, %bb.ah, %bb.
   br i1 %.not.3.i, label %exif_tag_get_title_in_ifd.exit.thread, label %exif_tag_get_stuff.exit
 
 exif_tag_get_title_in_ifd.exit.thread:            ; preds = %bb.ae, %.lr.ph.i, %exif_tag_table_first.exit.i, %exif_tag_get_title_in_ifd.exit
-  %i.eo = tail call ptr @exif_tag_get_title_in_ifd(i32 noundef %0, i32 noundef 3) #5, !callees !24, !inline_history !5
+  %i.eo = tail call ptr @exif_tag_get_title_in_ifd(i32 noundef %0, i32 noundef 3) #5, !inline_history !5
   br label %exif_tag_get_stuff.exit
 
 exif_tag_get_stuff.exit:                          ; preds = %exif_tag_get_title_in_ifd.exit76, %exif_tag_get_title_in_ifd.exit51, %exif_tag_get_title_in_ifd.exit26, %exif_tag_get_title_in_ifd.exit, %exif_tag_get_title_in_ifd.exit.thread
@@ -1010,7 +1010,7 @@ exif_tag_get_description_in_ifd.exit:             ; preds = %bb.al, %bb.am, %bb.
   br label %exif_tag_get_stuff.exit
 
 exif_tag_get_description_in_ifd.exit.thread:      ; preds = %bb.ah, %bb.ak, %exif_tag_table_first.exit.i
-  %i.ek = tail call ptr @exif_tag_get_description_in_ifd(i32 noundef %0, i32 noundef 3) #5, !callees !24, !inline_history !5
+  %i.ek = tail call ptr @exif_tag_get_description_in_ifd(i32 noundef %0, i32 noundef 3) #5, !inline_history !5
   br label %exif_tag_get_stuff.exit
 
 exif_tag_get_stuff.exit:                          ; preds = %bb.f, %bb.p, %bb.z, %bb.aj, %exif_tag_get_description_in_ifd.exit, %exif_tag_get_description_in_ifd.exit26, %exif_tag_get_description_in_ifd.exit51, %exif_tag_get_description_in_ifd.exit76, %.preheader.i, %.preheader.i24, %.preheader.i49, %.preheader.i74, %exif_tag_get_description_in_ifd.exit.thread
@@ -1027,7 +1027,7 @@ bb.a:
 bb.b:                                             ; preds = %.preheader
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %.not11 = icmp eq i64 %indvars.iv.next, 167
-  br i1 %.not11, label %.loopexit, label %.preheader, !llvm.loop !25
+  br i1 %.not11, label %.loopexit, label %.preheader, !llvm.loop !24
 
 .preheader:                                       ; preds = %bb.a, %bb.b
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %bb.a ] ; 2 uses
@@ -1155,7 +1155,7 @@ bb.h:                                             ; preds = %bb.g
 .thread.i:                                        ; preds = %.preheader.3.i, %.preheader.2.i, %.preheader.1.i, %bb.h
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %.not.i = icmp eq i64 %indvars.iv.next.i, 167
-  br i1 %.not.i, label %get_support_level_any_type.exit, label %bb.g, !llvm.loop !26
+  br i1 %.not.i, label %get_support_level_any_type.exit, label %bb.g, !llvm.loop !25
 
 .lr.ph.i.i.i10:                                   ; preds = %bb.b, %bb.k
   %.021.i.i.i11 = phi i64 [ %.1.i.i.i15, %bb.k ], [ 167, %bb.b ] ; 2 uses
@@ -1221,7 +1221,7 @@ exif_tag_table_first.exit.i17:                    ; preds = %bsearch.exit.i.i16
 bb.m:                                             ; preds = %bb.o
   %indvars.iv.next.i20 = add nuw nsw i64 %indvars.iv.i19, 1 ; 2 uses
   %.not.i21 = icmp eq i64 %indvars.iv.next.i20, 167
-  br i1 %.not.i21, label %get_support_level_any_type.exit, label %bb.n, !llvm.loop !27
+  br i1 %.not.i21, label %get_support_level_any_type.exit, label %bb.n, !llvm.loop !26
 
 bb.n:                                             ; preds = %bb.m, %.lr.ph.i18
   %indvars.iv.i19 = phi i64 [ %i.bg, %.lr.ph.i18 ], [ %indvars.iv.next.i20, %bb.m ] ; 2 uses
@@ -1279,8 +1279,7 @@ attributes #6 = { nounwind willreturn memory(read) }
 !21 = !{!16, !15, i64 16}
 !22 = !{!16, !15, i64 24}
 !23 = !{!10, !10, i64 0}
-!24 = !{ptr @exif_tag_get_name_in_ifd, ptr @exif_tag_get_title_in_ifd, ptr @exif_tag_get_description_in_ifd}
+!24 = distinct !{!24, !19}
 !25 = distinct !{!25, !19}
 !26 = distinct !{!26, !19}
-!27 = distinct !{!27, !19}
 end_hunk_2

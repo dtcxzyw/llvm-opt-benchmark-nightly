@@ -204,16 +204,16 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !81
-  %i.o = tail call ptr %i.j(ptr noundef nonnull %0, ptr noundef %i.k, ptr noundef nonnull %i.l, ptr noundef %i.n) #9, !callees !126 ; 2 uses
+  %i.o = tail call ptr %i.j(ptr noundef nonnull %0, ptr noundef %i.k, ptr noundef nonnull %i.l, ptr noundef %i.n) #9 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 112 ; 3 uses
-  %i.q = load i8, ptr %i.p, align 8, !tbaa !127
+  %i.q = load i8, ptr %i.p, align 8, !tbaa !126
   %i.r = zext i8 %i.q to i32
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !16
   %i.u = tail call ptr @luaF_newLclosure(ptr noundef nonnull %0, i32 noundef %i.r, ptr noundef %i.t) #9 ; 3 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 32
   store ptr %i.o, ptr %i.v, align 8, !tbaa !16
-  %i.w = load i8, ptr %i.p, align 8, !tbaa !127
+  %i.w = load i8, ptr %i.p, align 8, !tbaa !126
   %.not29 = icmp eq i8 %i.w, 0
   br i1 %.not29, label %._crit_edge, label %.lr.ph
 
@@ -227,7 +227,7 @@ bb.d:                                             ; preds = %.lr.ph, %bb.d
   %i.z = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %indvars.iv
   store ptr %i.y, ptr %i.z, align 8, !tbaa !16
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.aa = load i8, ptr %i.p, align 8, !tbaa !127
+  %i.aa = load i8, ptr %i.p, align 8, !tbaa !126
   %i.ab = zext i8 %i.aa to i64
   %i.ac = icmp samesign ult i64 %indvars.iv.next, %i.ab
   br i1 %i.ac, label %bb.d, label %._crit_edge, !llvm.loop !124
@@ -435,6 +435,5 @@ attributes #12 = { nounwind returns_twice }
 !123 = !{!79, !26, i64 24}
 !124 = distinct !{!124, !56}
 !125 = !{i64 -4944979571035490708}
-!126 = !{ptr @luaU_undump, ptr @luaY_parser}
-!127 = !{!70, !5, i64 112}
+!126 = !{!70, !5, i64 112}
 end_hunk_0

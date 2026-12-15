@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.d
   br label %.thread
 
 bb.f:                                             ; preds = %bb.d
-  %i.l = call i32 %2(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %i.a, i32 noundef %i.j) #8, !callees !88
+  %i.l = call i32 %2(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %i.a, i32 noundef %i.j) #8
   %i.m = icmp slt i32 %i.l, 0
   br i1 %i.m, label %bb.g, label %bb.h
 
@@ -605,7 +605,7 @@ bb.aq:                                            ; preds = %var_read_int.exit10
   %i.dw = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.dx = load ptr, ptr %i.dw, align 8, !tbaa !35
   %i.dy = getelementptr inbounds nuw i8, ptr %i.dx, i64 16
-  %i.dz = load ptr, ptr %i.dy, align 8, !tbaa !89
+  %i.dz = load ptr, ptr %i.dy, align 8, !tbaa !88
   %.not76 = icmp eq ptr %i.dz, null
   br i1 %.not76, label %bb.ar, label %.critedge
 
@@ -613,13 +613,13 @@ bb.ar:                                            ; preds = %bb.aq
   %i.ea = tail call noalias ptr @av_strdup(ptr noundef nonnull @.str.42) #8 ; 2 uses
   %i.eb = load ptr, ptr %i.dw, align 8, !tbaa !35 ; 2 uses
   %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 16
-  store ptr %i.ea, ptr %i.ec, align 8, !tbaa !89
+  store ptr %i.ea, ptr %i.ec, align 8, !tbaa !88
   %.not77 = icmp eq ptr %i.ea, null
   br i1 %.not77, label %.critedge, label %bb.as
 
 bb.as:                                            ; preds = %bb.ar
   %i.ed = getelementptr inbounds nuw i8, ptr %i.eb, i64 24
-  store i32 9, ptr %i.ed, align 8, !tbaa !90
+  store i32 9, ptr %i.ed, align 8, !tbaa !89
   br label %.critedge
 
 bb.at:                                            ; preds = %bb.al
@@ -724,7 +724,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.t = load i64, ptr %i.a, align 8, !tbaa !39
   %i.u = icmp sgt i64 %i.t, %indvars.iv.next
-  br i1 %i.u, label %bb.b, label %.critedge, !llvm.loop !91
+  br i1 %i.u, label %bb.b, label %.critedge, !llvm.loop !90
 
 .critedge:                                        ; preds = %bb.e, %bb.b, %bb.a
   ret void
@@ -867,8 +867,7 @@ attributes #10 = { nounwind willreturn memory(read) }
 !85 = !{!48, !6, i64 8}
 !86 = distinct !{!86, !46}
 !87 = distinct !{!87, !46}
-!88 = !{ptr @parse_global_var, ptr @parse_audio_var, ptr @parse_video_var}
-!89 = !{!37, !10, i64 16}
-!90 = !{!37, !6, i64 24}
-!91 = distinct !{!91, !46}
+!88 = !{!37, !10, i64 16}
+!89 = !{!37, !6, i64 24}
+!90 = distinct !{!90, !46}
 end_hunk_1

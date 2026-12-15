@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %bb.f
 }
 
 ; Function Attrs: nounwind uwtable
-define internal i64 @ossl_x509revoked_to_der(i64 noundef %0) #0 !guid !73 {
+define internal i64 @ossl_x509revoked_to_der(i64 noundef %0) #0 !guid !72 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
@@ -274,7 +274,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   %i.z = zext nneg i32 %i.w to i64
-  %i.aa = tail call i64 @rb_str_new(ptr noundef null, i64 noundef %i.z) #6, !callees !72 ; 3 uses
+  %i.aa = tail call i64 @rb_str_new(ptr noundef null, i64 noundef %i.z) #6 ; 3 uses
   %i.ab = inttoptr i64 %i.aa to ptr               ; 3 uses
   %i.ac = load i64, ptr %i.ab, align 8, !tbaa !41
   %i.ad = and i64 %i.ac, 8192
@@ -288,7 +288,7 @@ bb.i:                                             ; preds = %bb.h
 
 RSTRING_PTR.exit:                                 ; preds = %bb.h, %bb.i
   %i.ag = phi ptr [ %i.af, %bb.i ], [ %i.ae, %bb.h ]
-  store ptr %i.ag, ptr %i.a, align 8, !tbaa !74
+  store ptr %i.ag, ptr %i.a, align 8, !tbaa !73
   %i.ah = call i32 @i2d_X509_REVOKED(ptr noundef nonnull %.1.i, ptr noundef nonnull %i.a) #6
   %i.ai = icmp slt i32 %i.ah, 1
   br i1 %i.ai, label %bb.j, label %bb.k
@@ -299,7 +299,7 @@ bb.j:                                             ; preds = %RSTRING_PTR.exit
   unreachable
 
 bb.k:                                             ; preds = %RSTRING_PTR.exit
-  %i.ak = load ptr, ptr %i.a, align 8, !tbaa !74
+  %i.ak = load ptr, ptr %i.a, align 8, !tbaa !73
   %i.al = load i64, ptr %i.ab, align 8, !tbaa !41
   %i.am = and i64 %i.al, 8192
   %.not.i13 = icmp eq i64 %i.am, 0
@@ -320,7 +320,7 @@ RSTRING_PTR.exit14:                               ; preds = %bb.k, %bb.l
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @ossl_x509rev_free(ptr noundef %0) #0 !guid !75 {
+define internal void @ossl_x509rev_free(ptr noundef %0) #0 !guid !74 {
 bb.a:
   tail call void @X509_REVOKED_free(ptr noundef %0) #6
   ret void
@@ -474,8 +474,7 @@ attributes #8 = { cold noreturn nounwind }
 !69 = distinct !{!69, !50}
 !70 = !{i64 2370772491850811139}
 !71 = !{i64 -2536274517318698629}
-!72 = distinct !{null, ptr @rb_str_new}
-!73 = !{i64 5536232771467038181}
-!74 = !{!45, !45, i64 0}
-!75 = !{i64 1022874777599528307}
+!72 = !{i64 5536232771467038181}
+!73 = !{!45, !45, i64 0}
+!74 = !{i64 1022874777599528307}
 end_hunk_0

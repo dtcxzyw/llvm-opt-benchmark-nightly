@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %.1 = phi ptr [ @_ZN5boost7atomics6detail20find_address_genericEPVKvPKS3_m, %bb.a ], [ %spec.select7, %bb.b ] ; 2 uses
   %i.h = ptrtoint ptr %.1 to i64
   store atomic volatile i64 %i.h, ptr @_ZN5boost7atomics6detail9lock_pool12_GLOBAL__N_114g_find_addressE monotonic, align 8
-  %i.i = tail call noundef i64 %.1(ptr noundef %0, ptr noundef %1, i64 noundef %2), !callees !56
+  %i.i = tail call noundef i64 %.1(ptr noundef %0, ptr noundef %1, i64 noundef %2)
   ret i64 %i.i
 }
 
@@ -295,5 +295,4 @@ attributes #21 = { builtin nounwind }
 !53 = !{!"_ZTSN5boost7atomics6detail9lock_pool12_GLOBAL__N_110lock_stateE", !7, i64 0, !16, i64 8}
 !54 = !{!53, !15, i64 16}
 !55 = !{i64 2071582, i64 2071590}
-!56 = !{ptr @_ZN5boost7atomics6detail20find_address_genericEPVKvPKS3_m, ptr @_ZN5boost7atomics6detail17find_address_sse2EPVKvPKS3_m, ptr @_ZN5boost7atomics6detail18find_address_sse41EPVKvPKS3_m}
 end_hunk_0

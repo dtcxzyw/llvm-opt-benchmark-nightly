@@ -205,14 +205,14 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.w = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.v) #8
-  %i.x = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull %i.v, i64 noundef %i.w) #7, !callees !102 ; 2 uses
+  %i.x = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull %i.v, i64 noundef %i.w) #7 ; 2 uses
   %i.y = load ptr, ptr @Curl_cfree, align 8, !tbaa !17
   call void %i.y(ptr noundef nonnull %i.v) #7
   %.not179 = icmp eq i32 %i.x, 0
   br i1 %.not179, label %bb.j, label %.thread228
 
 bb.j:                                             ; preds = %bb.i
-  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.e) #7, !callees !103
+  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.e) #7
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.g
@@ -226,14 +226,14 @@ bb.k:                                             ; preds = %bb.j, %bb.g
 
 bb.l:                                             ; preds = %bb.k
   %i.ac = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ab) #8
-  %i.ad = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull %i.ab, i64 noundef %i.ac) #7, !callees !102 ; 2 uses
+  %i.ad = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull %i.ab, i64 noundef %i.ac) #7 ; 2 uses
   %i.ae = load ptr, ptr @Curl_cfree, align 8, !tbaa !17
   call void %i.ae(ptr noundef nonnull %i.ab) #7
   %.not182 = icmp eq i32 %i.ad, 0
   br i1 %.not182, label %bb.m, label %.thread228
 
 bb.m:                                             ; preds = %bb.l
-  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c) #7, !callees !103
+  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c) #7
   %i.af = getelementptr inbounds nuw i8, ptr %5, i64 52
   %i.ag = load i8, ptr %i.af, align 4, !tbaa !25
   %i.ah = and i8 %i.ag, 1
@@ -249,14 +249,14 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n
   %i.al = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ak) #8
-  %i.am = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull %i.ak, i64 noundef %i.al) #7, !callees !102 ; 2 uses
+  %i.am = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull %i.ak, i64 noundef %i.al) #7 ; 2 uses
   %i.an = load ptr, ptr @Curl_cfree, align 8, !tbaa !17
   call void %i.an(ptr noundef nonnull %i.ak) #7
   %.not185 = icmp eq i32 %i.am, 0
   br i1 %.not185, label %bb.p, label %.thread228
 
 bb.p:                                             ; preds = %bb.o
-  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c) #7, !callees !103
+  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c) #7
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.m
@@ -268,7 +268,7 @@ bb.q:                                             ; preds = %bb.p, %bb.m
 
 bb.r:                                             ; preds = %bb.q
   %i.ap = load ptr, ptr @Curl_cstrdup, align 8, !tbaa !17
-  %i.aq = call ptr %i.ap(ptr noundef nonnull @.str.21) #7, !inline_history !104
+  %i.aq = call ptr %i.ap(ptr noundef nonnull @.str.21) #7, !inline_history !102
   br label %auth_digest_string_quoted.exit
 
 thread-pre-split.i:                               ; preds = %bb.t
@@ -327,7 +327,7 @@ bb.x:                                             ; preds = %bb.w
 
 bb.y:                                             ; preds = %bb.x
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #7
-  %i.ba = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.21, i64 noundef 0) #7, !callees !102 ; 2 uses
+  %i.ba = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.21, i64 noundef 0) #7 ; 2 uses
   %.not190 = icmp eq i32 %i.ba, 0
   br i1 %.not190, label %bb.aa, label %bb.z
 
@@ -337,7 +337,7 @@ bb.z:                                             ; preds = %bb.y
   br label %.thread238
 
 bb.aa:                                            ; preds = %bb.y
-  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.i) #7, !callees !103
+  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.i) #7
   %i.bc = call ptr (ptr, ...) @curl_maprintf(ptr noundef nonnull @.str.23, ptr noundef nonnull %i.aw, ptr noundef nonnull %i.i) #7 ; 2 uses
   %i.bd = load ptr, ptr @Curl_cfree, align 8, !tbaa !17
   call void %i.bd(ptr noundef nonnull %i.aw) #7
@@ -356,14 +356,14 @@ bb.ab:                                            ; preds = %bb.aa
 bb.ac:                                            ; preds = %bb.ab, %bb.x, %bb.w
   %.1124 = phi ptr [ %i.bc, %bb.ab ], [ %i.aw, %bb.x ], [ %i.aw, %bb.w ] ; 3 uses
   %i.be = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.1124) #8
-  %i.bf = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull %.1124, i64 noundef %i.be) #7, !callees !102 ; 2 uses
+  %i.bf = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull %.1124, i64 noundef %i.be) #7 ; 2 uses
   %i.bg = load ptr, ptr @Curl_cfree, align 8, !tbaa !17
   call void %i.bg(ptr noundef nonnull %.1124) #7
   %.not192 = icmp eq i32 %i.bf, 0
   br i1 %.not192, label %bb.ad, label %.thread228
 
 bb.ad:                                            ; preds = %bb.ac
-  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.d) #7, !callees !103
+  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.d) #7
   %i.bh = load ptr, ptr %i.ax, align 8, !tbaa !22 ; 2 uses
   %.not193 = icmp eq ptr %i.bh, null
   %i.bi = load ptr, ptr %5, align 8, !tbaa !18    ; 2 uses
@@ -386,14 +386,14 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
 
 bb.ah:                                            ; preds = %bb.ag
   %i.bn = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.2125) #8
-  %i.bo = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull %.2125, i64 noundef %i.bn) #7, !callees !102 ; 2 uses
+  %i.bo = call i32 %9(ptr noundef nonnull %i.a, ptr noundef nonnull %.2125, i64 noundef %i.bn) #7 ; 2 uses
   %i.bp = load ptr, ptr @Curl_cfree, align 8, !tbaa !17
   call void %i.bp(ptr noundef nonnull %.2125) #7
   %.not195 = icmp eq i32 %i.bo, 0
   br i1 %.not195, label %bb.ai, label %.thread228
 
 bb.ai:                                            ; preds = %bb.ah
-  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #7, !callees !103
+  call void %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #7
   %i.bq = load i8, ptr %i.q, align 1
   %i.br = and i8 %i.bq, 2
   %.not196 = icmp eq i8 %i.br, 0
@@ -796,8 +796,8 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %i.i = load i64, ptr %i.h, align 8, !tbaa !107  ; 4 uses
-  %i.j = load ptr, ptr %4, align 8, !tbaa !108    ; 2 uses
+  %i.i = load i64, ptr %i.h, align 8, !tbaa !105  ; 4 uses
+  %i.j = load ptr, ptr %4, align 8, !tbaa !106    ; 2 uses
   %.not35 = icmp ult i64 %i.i, %3
   br i1 %.not35, label %.preheader, label %.thread
 
@@ -822,7 +822,7 @@ bb.f:                                             ; preds = %bb.e
   store i8 %i.r, ptr %i.t, align 1, !tbaa !10
   %i.u = add nuw i64 %.1, 1                       ; 2 uses
   %i.v = icmp ult i64 %i.u, %i.i
-  br i1 %i.v, label %.lr.ph46, label %._crit_edge47, !llvm.loop !105
+  br i1 %i.v, label %.lr.ph46, label %._crit_edge47, !llvm.loop !103
 
 ._crit_edge47:                                    ; preds = %.lr.ph46, %.preheader
   %.0.lcssa = phi i64 [ 0, %.preheader ], [ %i.s, %.lr.ph46 ]
@@ -995,11 +995,9 @@ attributes #8 = { nounwind willreturn memory(read) }
 !99 = distinct !{!99, !11}
 !100 = !{ptr @Curl_auth_digest_cleanup}
 !101 = !{!15, !15, i64 0}
-!102 = !{ptr @Curl_md5it, ptr @Curl_sha256it, ptr @Curl_sha512_256it}
-!103 = !{ptr @auth_digest_md5_to_ascii, ptr @auth_digest_sha256_to_ascii}
-!104 = !{ptr @auth_digest_string_quoted}
-!105 = distinct !{!105, !11}
-!106 = !{!"Curl_str", !13, i64 0, !15, i64 8}
-!107 = !{!106, !15, i64 8}
-!108 = !{!106, !13, i64 0}
+!102 = !{ptr @auth_digest_string_quoted}
+!103 = distinct !{!103, !11}
+!104 = !{!"Curl_str", !13, i64 0, !15, i64 8}
+!105 = !{!104, !15, i64 8}
+!106 = !{!104, !13, i64 0}
 end_hunk_1

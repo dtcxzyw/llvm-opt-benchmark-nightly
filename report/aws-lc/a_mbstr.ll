@@ -88,7 +88,7 @@ bb.g:                                             ; preds = %.lr.ph, %bb.r
   %.091160 = phi i64 [ 0, %.lr.ph ], [ %i.ao, %bb.r ]
   %.0100159 = phi i64 [ %spec.store.select, %.lr.ph ], [ %.4104, %bb.r ] ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #4
-  %i.o = call i32 %switch.load(ptr noundef nonnull %7, ptr noundef nonnull %i.a) #4, !callees !10
+  %i.o = call i32 %switch.load(ptr noundef nonnull %7, ptr noundef nonnull %i.a) #4
   %.not130 = icmp eq i32 %i.o, 0
   br i1 %.not130, label %bb.h, label %bb.i
 
@@ -116,7 +116,7 @@ bb.l:                                             ; preds = %bb.j, %bb.i
   br i1 %.not131, label %asn1_is_printable.exit.thread, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.t = load i32, ptr %i.a, align 4, !tbaa !11   ; 4 uses
+  %i.t = load i32, ptr %i.a, align 4, !tbaa !10   ; 4 uses
   %i.u = icmp ugt i32 %i.t, 127
   br i1 %i.u, label %asn1_is_printable.exit.thread140, label %bb.n
 
@@ -263,7 +263,7 @@ bb.ac:                                            ; preds = %bb.aa, %bb.v, %bb.u
   br i1 %.not120, label %bb.at, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  %i.ba = load ptr, ptr %0, align 8, !tbaa !15    ; 2 uses
+  %i.ba = load ptr, ptr %0, align 8, !tbaa !14    ; 2 uses
   %.not121.not = icmp eq ptr %i.ba, null          ; 2 uses
   br i1 %.not121.not, label %bb.ae, label %bb.af
 
@@ -286,8 +286,8 @@ bb.ag:                                            ; preds = %bb.af
 
 bb.ah:                                            ; preds = %bb.ag
   %i.be = getelementptr inbounds nuw i8, ptr %.0, i64 4
-  store i32 %.089, ptr %i.be, align 4, !tbaa !19
-  store ptr %.0, ptr %0, align 8, !tbaa !15
+  store i32 %.089, ptr %i.be, align 4, !tbaa !18
+  store ptr %.0, ptr %0, align 8, !tbaa !14
   br label %bb.as
 
 bb.ai:                                            ; preds = %bb.af
@@ -304,13 +304,13 @@ bb.aj:                                            ; preds = %bb.ai
 
 .lr.ph166:                                        ; preds = %bb.aj, %bb.al
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #4
-  %i.bi = call i32 %switch.load(ptr noundef nonnull %7, ptr noundef nonnull %i.b) #4, !callees !10
+  %i.bi = call i32 %switch.load(ptr noundef nonnull %7, ptr noundef nonnull %i.b) #4
   %.not126 = icmp eq i32 %i.bi, 0
   br i1 %.not126, label %.thread, label %bb.ak
 
 bb.ak:                                            ; preds = %.lr.ph166
-  %i.bj = load i32, ptr %i.b, align 4, !tbaa !11
-  %i.bk = call i32 %.088(ptr noundef nonnull %8, i32 noundef %i.bj) #4, !callees !20
+  %i.bj = load i32, ptr %i.b, align 4, !tbaa !10
+  %i.bk = call i32 %.088(ptr noundef nonnull %8, i32 noundef %i.bj) #4
   %.not127 = icmp eq i32 %i.bk, 0
   br i1 %.not127, label %.thread, label %bb.al
 
@@ -326,7 +326,7 @@ bb.al:                                            ; preds = %bb.ak
   br i1 %.not124, label %._crit_edge167, label %.lr.ph166
 
 ._crit_edge167:                                   ; preds = %bb.al, %bb.aj
-  store ptr null, ptr %i.c, align 8, !tbaa !21
+  store ptr null, ptr %i.c, align 8, !tbaa !19
   %i.bm = call i32 @CBB_add_u8(ptr noundef nonnull %8, i8 noundef zeroext 0) #4
   %.not125 = icmp eq i32 %i.bm, 0
   br i1 %.not125, label %bb.an, label %bb.am
@@ -342,18 +342,18 @@ bb.am:                                            ; preds = %._crit_edge167
 
 bb.an:                                            ; preds = %bb.am, %._crit_edge167
   call void @ERR_put_error(i32 noundef 12, i32 noundef 0, i32 noundef 68, ptr noundef nonnull @.str, i32 noundef 213) #4
-  %i.bs = load ptr, ptr %i.c, align 8, !tbaa !21
+  %i.bs = load ptr, ptr %i.c, align 8, !tbaa !19
   call void @OPENSSL_free(ptr noundef %i.bs) #4
   br label %bb.ap
 
 bb.ao:                                            ; preds = %bb.am
   %i.bt = getelementptr inbounds nuw i8, ptr %.0, i64 4
-  store i32 %.089, ptr %i.bt, align 4, !tbaa !19
-  %i.bu = load ptr, ptr %i.c, align 8, !tbaa !21
+  store i32 %.089, ptr %i.bt, align 4, !tbaa !18
+  %i.bu = load ptr, ptr %i.c, align 8, !tbaa !19
   %i.bv = trunc nuw nsw i64 %i.bp to i32
   %i.bw = add nsw i32 %i.bv, -1
   call void @ASN1_STRING_set0(ptr noundef nonnull %.0, ptr noundef %i.bu, i32 noundef %i.bw) #4
-  store ptr %.0, ptr %0, align 8, !tbaa !15
+  store ptr %.0, ptr %0, align 8, !tbaa !14
   br label %bb.as
 
 bb.ap:                                            ; preds = %.thread, %bb.ai, %bb.ag, %bb.an
@@ -492,18 +492,16 @@ attributes #5 = { nounwind willreturn memory(read) }
 !5 = !{!"int", !4, i64 0}
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
-!8 = distinct !{!8, !12}
+!8 = distinct !{!8, !11}
 !9 = !{i8 68, i8 -105}
-!10 = !{ptr @cbs_get_ucs2_be, ptr @cbs_get_utf32_be, ptr @cbs_get_utf8, ptr @cbs_get_latin1}
-!11 = !{!5, !5, i64 0}
-!12 = !{!"llvm.loop.mustprogress"}
-!13 = !{!"any pointer", !4, i64 0}
-!14 = !{!"p1 _ZTS14asn1_string_st", !13, i64 0}
-!15 = !{!14, !14, i64 0}
-!16 = !{!"p1 omnipotent char", !13, i64 0}
-!17 = !{!"long", !4, i64 0}
-!18 = !{!"asn1_string_st", !5, i64 0, !5, i64 4, !16, i64 8, !17, i64 16}
-!19 = !{!18, !5, i64 4}
-!20 = !{ptr @cbb_add_latin1, ptr @cbb_add_ucs2_be, ptr @cbb_add_utf32_be, ptr @cbb_add_utf8}
-!21 = !{!16, !16, i64 0}
+!10 = !{!5, !5, i64 0}
+!11 = !{!"llvm.loop.mustprogress"}
+!12 = !{!"any pointer", !4, i64 0}
+!13 = !{!"p1 _ZTS14asn1_string_st", !12, i64 0}
+!14 = !{!13, !13, i64 0}
+!15 = !{!"p1 omnipotent char", !12, i64 0}
+!16 = !{!"long", !4, i64 0}
+!17 = !{!"asn1_string_st", !5, i64 0, !5, i64 4, !15, i64 8, !16, i64 16}
+!18 = !{!17, !5, i64 4}
+!19 = !{!15, !15, i64 0}
 end_hunk_0

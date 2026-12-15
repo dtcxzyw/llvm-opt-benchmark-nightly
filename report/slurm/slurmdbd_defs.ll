@@ -201,7 +201,7 @@ bb.d:                                             ; preds = %switch.lookup
   %i.e = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.slurmdbd_free_msg, i64 %i.e
   %switch.load = load ptr, ptr %switch.gep, align 8
-  tail call void %switch.load(ptr noundef nonnull %i.d) #6, !callees !8
+  tail call void %switch.load(ptr noundef nonnull %i.d) #6
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %switch.lookup
@@ -604,7 +604,7 @@ bb.r:                                             ; preds = %switch.lookup
   %i.ai = zext nneg i16 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.slurmdbd_free_msg, i64 %i.ai
   %switch.load = load ptr, ptr %switch.gep, align 8
-  tail call void %switch.load(ptr noundef nonnull %i.ah) #6, !callees !8, !inline_history !9
+  tail call void %switch.load(ptr noundef nonnull %i.ah) #6, !inline_history !8
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.r, %switch.lookup
@@ -1007,6 +1007,5 @@ attributes #7 = { noreturn nounwind }
 !5 = !{i32 7, !"frame-pointer", i32 2}
 !6 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !7 = !{!"Ubuntu clang version 24.0.0 (++20260804081852+44c6aed9bd9b-1~exp1~20260804202019.1766)"}
-!8 = !{ptr @slurmdb_destroy_assoc_rec, ptr @slurmdb_destroy_cluster_rec, ptr @slurmdb_destroy_wckey_rec}
-!9 = !{ptr @slurmdbd_free_usage_msg}
+!8 = !{ptr @slurmdbd_free_usage_msg}
 end_hunk_2

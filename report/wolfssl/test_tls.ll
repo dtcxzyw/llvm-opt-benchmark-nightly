@@ -204,9 +204,9 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #10
   store ptr null, ptr %i.d, align 8, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #10
-  %i.e = tail call ptr %0() #10, !callees !73, !inline_history !72
+  %i.e = tail call ptr %0() #10, !inline_history !72
   %i.f = tail call ptr @wolfSSL_CTX_new(ptr noundef %i.e) #10 ; 3 uses
-  %i.g = tail call ptr %1() #10, !callees !74, !inline_history !72
+  %i.g = tail call ptr %1() #10, !inline_history !72
   %i.h = tail call ptr @wolfSSL_CTX_new(ptr noundef %i.g) #10 ; 3 uses
   %i.i = icmp ne ptr %i.f, null                   ; 2 uses
   %i.j = icmp ne ptr %i.h, null                   ; 2 uses
@@ -245,9 +245,9 @@ record_size_cipher_selectable.exit:               ; preds = %bb.e, %bb.f
 bb.g:                                             ; preds = %record_size_cipher_selectable.exit
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(131384) %3, i8 0, i64 131384, i1 false)
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 131096
-  store ptr %2, ptr %i.p, align 8, !tbaa !75
+  store ptr %2, ptr %i.p, align 8, !tbaa !73
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 65544
-  store ptr %2, ptr %i.q, align 8, !tbaa !76
+  store ptr %2, ptr %i.q, align 8, !tbaa !74
   %i.r = call i32 @test_memio_setup(ptr noundef nonnull %3, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef %0, ptr noundef %1) #10 ; 2 uses
   %i.s = icmp eq i32 %i.r, 0
   br i1 %i.s, label %.critedge, label %bb.h
@@ -363,7 +363,7 @@ bb.b:                                             ; preds = %bb.a, %.thread111
   %i.b = getelementptr inbounds nuw [4 x i8], ptr @record_size_check_ssl.payloads, i64 %.0131
   %i.c = load i32, ptr %i.b, align 4, !tbaa !19   ; 3 uses
   %i.d = tail call i32 @BuildMessage(ptr noundef %0, ptr noundef null, i32 noundef 0, ptr noundef null, i32 noundef %i.c, i32 noundef 23, i32 noundef 0, i32 noundef 1, i32 noundef 0, i32 noundef 0) #10 ; 3 uses
-  store i32 0, ptr %i.a, align 4, !tbaa !78
+  store i32 0, ptr %i.a, align 4, !tbaa !76
   %i.e = tail call i32 @wolfssl_local_GetRecordSize(ptr noundef %0, i32 noundef %i.c, i32 noundef 1) #10 ; 2 uses
   %i.f = tail call i32 @wolfssl_local_GetRecordSize(ptr noundef %0, i32 noundef %i.c, i32 noundef 1) #10
   %i.g = add nsw i32 %.080129, -1
@@ -374,7 +374,7 @@ bb.c:                                             ; preds = %.thread111.jt0
   %i.i = getelementptr inbounds nuw [4 x i8], ptr @record_size_check_ssl.payloads, i64 %i.ak
   %i.j = load i32, ptr %i.i, align 4, !tbaa !19   ; 3 uses
   %i.k = tail call i32 @BuildMessage(ptr noundef nonnull %0, ptr noundef null, i32 noundef 0, ptr noundef null, i32 noundef %i.j, i32 noundef 23, i32 noundef 0, i32 noundef 1, i32 noundef 0, i32 noundef 0) #10 ; 3 uses
-  store i32 0, ptr %i.a, align 4, !tbaa !78
+  store i32 0, ptr %i.a, align 4, !tbaa !76
   %i.l = tail call i32 @wolfssl_local_GetRecordSize(ptr noundef nonnull %0, i32 noundef %i.j, i32 noundef 1) #10 ; 2 uses
   %i.m = tail call i32 @wolfssl_local_GetRecordSize(ptr noundef nonnull %0, i32 noundef %i.j, i32 noundef 1) #10
   %i.n = add nsw i32 %.484.jt0, -1
@@ -424,7 +424,7 @@ bb.f:                                             ; preds = %.thread.thread
   %.0131137 = phi i64 [ %.0131, %bb.b ], [ %i.ak, %bb.c ]
   %i.ag = add nuw nsw i64 %.0131137, 1            ; 2 uses
   %exitcond.not = icmp eq i64 %i.ag, 5
-  br i1 %exitcond.not, label %bb.g, label %bb.b, !llvm.loop !77
+  br i1 %exitcond.not, label %bb.g, label %bb.b, !llvm.loop !75
 
 .thread111.jt0.sink.split:                        ; preds = %.thread.thread121, %bb.f
   %.0131140.ph = phi i64 [ %.0131139, %.thread.thread121 ], [ %.0131138, %bb.f ]
@@ -439,7 +439,7 @@ bb.f:                                             ; preds = %.thread.thread
   %.484.jt0 = phi i32 [ 0, %.thread111.jt0.sink.split ], [ 1, %.thread.thread ] ; 2 uses
   %i.ak = add nuw nsw i64 %.0131140, 1            ; 5 uses
   %exitcond.not.jt0 = icmp eq i64 %i.ak, 5
-  br i1 %exitcond.not.jt0, label %bb.g, label %bb.c, !llvm.loop !77
+  br i1 %exitcond.not.jt0, label %bb.g, label %bb.c, !llvm.loop !75
 
 bb.g:                                             ; preds = %.thread111.jt0, %.thread111
   %.484136 = phi i32 [ %.484.jt0, %.thread111.jt0 ], [ %.484, %.thread111 ]
@@ -548,10 +548,8 @@ attributes #11 = { nounwind willreturn memory(read) }
 !70 = !{!69, !16, i64 0}
 !71 = !{!"llvm.loop.peeled.count", i32 1}
 !72 = distinct !{null}
-!73 = !{ptr @wolfTLSv1_2_client_method, ptr @wolfTLSv1_3_client_method}
-!74 = !{ptr @wolfTLSv1_2_server_method, ptr @wolfTLSv1_3_server_method}
-!75 = !{!17, !16, i64 131096}
-!76 = !{!17, !16, i64 65544}
-!77 = distinct !{!77, !21}
-!78 = !{!55, !6, i64 1396}
+!73 = !{!17, !16, i64 131096}
+!74 = !{!17, !16, i64 65544}
+!75 = distinct !{!75, !21}
+!76 = !{!55, !6, i64 1396}
 end_hunk_0

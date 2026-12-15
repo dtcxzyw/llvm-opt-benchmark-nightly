@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.d
   %i.r = load ptr, ptr %.04354, align 8, !tbaa !27
   %i.s = ptrtoint ptr %i.r to i64
   %i.t = trunc i64 %i.s to i32
-  %i.u = call i32 %1(i32 noundef %i.t, i32 noundef %i.i) #17, !callees !271
+  %i.u = call i32 %1(i32 noundef %i.t, i32 noundef %i.i) #17
   %.not48 = icmp ne i32 %i.u, -1                  ; 2 uses
   %i.v = select i1 %.not48, i32 %.057, i32 0      ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %.04354, i64 8
@@ -608,7 +608,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   tail call void @dt_lua_lock_internal(ptr noundef nonnull @__FUNCTION__._apply_lua_filter, ptr noundef nonnull @.str.51, i32 noundef 2954, i32 noundef 0) #17
-  %i.j = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3136), align 8, !tbaa !272 ; 10 uses
+  %i.j = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 3136), align 8, !tbaa !271 ; 10 uses
   tail call void @lua_createtable(ptr noundef %i.j, i32 noundef 0, i32 noundef 0) #17
   %.not29.i = icmp eq ptr %.pre, null
   br i1 %.not29.i, label %._crit_edge.i, label %.lr.ph.i
@@ -827,16 +827,16 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.p
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
-  %i.cc = load i64, ptr %i.af, align 8, !tbaa !275
+  %i.cc = load i64, ptr %i.af, align 8, !tbaa !274
   store i64 %i.cc, ptr %7, align 16, !tbaa !100
-  %i.cd = load i64, ptr %i.ae, align 8, !tbaa !276
+  %i.cd = load i64, ptr %i.ae, align 8, !tbaa !275
   store i64 %i.cd, ptr %i.ag, align 16, !tbaa !100
-  %i.ce = load i64, ptr %i.ah, align 8, !tbaa !277
+  %i.ce = load i64, ptr %i.ah, align 8, !tbaa !276
   %i.cf = sitofp reassoc nsz arcp contract afn i64 %i.ce to double
   %i.cg = fmul reassoc nnan nsz arcp contract afn double %i.cf, 1.000000e-03
   %i.ch = fptosi double %i.cg to i64
   store i64 %i.ch, ptr %i.ai, align 8, !tbaa !101
-  %i.ci = load i64, ptr %i.aj, align 8, !tbaa !278
+  %i.ci = load i64, ptr %i.aj, align 8, !tbaa !277
   %i.cj = sitofp reassoc nsz arcp contract afn i64 %i.ci to double
   %i.ck = fmul reassoc nnan nsz arcp contract afn double %i.cj, 1.000000e-03
   %i.cl = fptosi double %i.ck to i64
@@ -1239,12 +1239,11 @@ begin_hunk_2_@llvm.umax.v2i32
 !268 = !{!"llvm.loop.peeled.count", i32 1}
 !269 = !{!"_GError", !8, i64 0, !8, i64 4, !36, i64 8}
 !270 = !{!269, !36, i64 8}
-!271 = !{ptr @dt_image_move, ptr @dt_image_copy}
-!272 = !{!85, !68, i64 3136}
-!273 = !{!"timespec", !78, i64 0, !78, i64 8}
-!274 = !{!"stat", !78, i64 0, !78, i64 8, !78, i64 16, !8, i64 24, !8, i64 28, !8, i64 32, !8, i64 36, !78, i64 40, !78, i64 48, !78, i64 56, !78, i64 64, !273, i64 72, !273, i64 88, !273, i64 104, !7, i64 120}
-!275 = !{!274, !78, i64 72}
-!276 = !{!274, !78, i64 88}
-!277 = !{!274, !78, i64 80}
-!278 = !{!274, !78, i64 96}
+!271 = !{!85, !68, i64 3136}
+!272 = !{!"timespec", !78, i64 0, !78, i64 8}
+!273 = !{!"stat", !78, i64 0, !78, i64 8, !78, i64 16, !8, i64 24, !8, i64 28, !8, i64 32, !8, i64 36, !78, i64 40, !78, i64 48, !78, i64 56, !78, i64 64, !272, i64 72, !272, i64 88, !272, i64 104, !7, i64 120}
+!274 = !{!273, !78, i64 72}
+!275 = !{!273, !78, i64 88}
+!276 = !{!273, !78, i64 80}
+!277 = !{!273, !78, i64 96}
 end_hunk_2

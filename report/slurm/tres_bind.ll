@@ -202,7 +202,7 @@ bb.x:                                             ; preds = %bb.w
   %indvars.iv71.i.i = phi i64 [ %indvars.iv.next72.i.i, %bb.y ], [ 0, %.lr.ph51.split.us.i.i ]
   %i.bw = phi i8 [ %i.ca, %bb.y ], [ %i.bv, %.lr.ph51.split.us.i.i ] ; 2 uses
   %i.bx = sext i8 %i.bw to i32                    ; 2 uses
-  %i.by = call i32 @isxdigit(i32 noundef %i.bx) #7, !callees !10, !inline_history !11
+  %i.by = call i32 @isxdigit(i32 noundef %i.bx) #7, !inline_history !10
   %.not40.us.i.i = icmp ne i32 %i.by, 0
   %.not41.us.i.i = icmp eq i8 %i.bw, 42
   %or.cond122.i = or i1 %.not41.us.i.i, %.not40.us.i.i
@@ -293,7 +293,7 @@ bb.ae:                                            ; preds = %bb.ad
   %indvars.iv71.i62.i = phi i64 [ %indvars.iv.next72.i64.i, %bb.af ], [ 0, %.lr.ph51.split.us.i55.i ]
   %i.cq = phi i8 [ %i.cu, %bb.af ], [ %i.cp, %.lr.ph51.split.us.i55.i ] ; 2 uses
   %i.cr = sext i8 %i.cq to i32                    ; 2 uses
-  %i.cs = call i32 @isxdigit(i32 noundef %i.cr) #7, !callees !10, !inline_history !11
+  %i.cs = call i32 @isxdigit(i32 noundef %i.cr) #7, !inline_history !10
   %.not40.us.i63.i = icmp ne i32 %i.cs, 0
   %.not41.us.i74.i = icmp eq i8 %i.cq, 42
   %or.cond123.i = or i1 %.not41.us.i74.i, %.not40.us.i63.i
@@ -389,7 +389,7 @@ _valid_gres_bind.exit:                            ; preds = %_valid_num_list.exi
 _valid_shared_gres_bind.exit.thread:              ; preds = %bb.h, %bb.ak, %bb.f, %_valid_shared_gres_bind.exit, %_valid_gres_bind.exit
   %i.dl = call ptr @strtok_r(ptr noundef null, ptr noundef nonnull @.str, ptr noundef nonnull %i.m) #7 ; 2 uses
   %.not = icmp eq ptr %i.dl, null
-  br i1 %.not, label %_valid_shared_gres_bind.exit.thread28, label %.lr.ph, !llvm.loop !12
+  br i1 %.not, label %_valid_shared_gres_bind.exit.thread28, label %.lr.ph, !llvm.loop !11
 
 _valid_shared_gres_bind.exit.thread28:            ; preds = %_valid_shared_gres_bind.exit.thread, %.lr.ph, %_valid_shared_gres_bind.exit, %_valid_gres_bind.exit, %bb.d, %bb.g, %bb.an, %bb.c
   %.0 = phi i32 [ 0, %bb.c ], [ -1, %bb.d ], [ -1, %_valid_shared_gres_bind.exit ], [ -1, %_valid_gres_bind.exit ], [ -1, %.lr.ph ], [ -1, %bb.g ], [ -1, %bb.an ], [ 0, %_valid_shared_gres_bind.exit.thread ]
@@ -457,11 +457,10 @@ attributes #8 = { nounwind willreturn memory(read) }
 !5 = !{i32 7, !"frame-pointer", i32 2}
 !6 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !7 = !{!"Ubuntu clang version 24.0.0 (++20260804081852+44c6aed9bd9b-1~exp1~20260804202019.1766)"}
-!8 = distinct !{!8, !13, !14}
-!9 = distinct !{!9, !13, !14}
-!10 = distinct !{null, ptr @isxdigit}
-!11 = distinct !{null}
-!12 = distinct !{!12, !13, !14}
-!13 = !{!"llvm.loop.mustprogress"}
-!14 = !{!"llvm.loop.unroll.disable"}
+!8 = distinct !{!8, !12, !13}
+!9 = distinct !{!9, !12, !13}
+!10 = distinct !{null}
+!11 = distinct !{!11, !12, !13}
+!12 = !{!"llvm.loop.mustprogress"}
+!13 = !{!"llvm.loop.unroll.disable"}
 end_hunk_0

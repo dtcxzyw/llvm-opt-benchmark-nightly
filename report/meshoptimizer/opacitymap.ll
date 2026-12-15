@@ -205,7 +205,7 @@ _ZN7meshoptL13sampleTextureERKNS_7TextureEff.exit54: ; preds = %bb.o, %bb.p
   store float %.0.i50, ptr %i.hp, align 8, !tbaa !24
   %i.hx = icmp eq i32 %2, 2
   %i.hy = select i1 %i.hx, ptr @_ZN7meshoptL19rasterizeOpacityRecILi2EEEvPhmiiPKfS3_S3_RKNS_7TextureE, ptr @_ZN7meshoptL19rasterizeOpacityRecILi4EEEvPhmiiPKfS3_S3_RKNS_7TextureE
-  call void %i.hy(ptr noundef %0, i64 noundef 0, i32 noundef %1, i32 noundef %i.hw, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c, ptr noundef nonnull align 8 dereferenceable(40) %11), !callees !40
+  call void %i.hy(ptr noundef %0, i64 noundef 0, i32 noundef %1, i32 noundef %i.hw, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c, ptr noundef nonnull align 8 dereferenceable(40) %11)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #15
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #15
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
@@ -608,7 +608,7 @@ _ZN7meshoptL13rasterizeEdgeEffffiRKNS_7TextureE.exit.i: ; preds = %_ZN7meshoptL1
   store i32 %i.io, ptr %i.ip, align 4, !tbaa !22
   %i.iq = add nuw nsw i64 %.056.i, 1              ; 2 uses
   %exitcond.not.i104 = icmp eq i64 %i.iq, 9
-  br i1 %exitcond.not.i104, label %_ZN7meshoptL17rasterizeOpacity1ILi2EEEvPhmiPKfS3_S3_RKNS_7TextureE.exit, label %bb.k, !llvm.loop !41
+  br i1 %exitcond.not.i104, label %_ZN7meshoptL17rasterizeOpacity1ILi2EEEvPhmiPKfS3_S3_RKNS_7TextureE.exit, label %bb.k, !llvm.loop !40
 
 _ZN7meshoptL17rasterizeOpacity1ILi2EEEvPhmiPKfS3_S3_RKNS_7TextureE.exit: ; preds = %_ZN7meshoptL13rasterizeEdgeEffffiRKNS_7TextureE.exit.i
   %i.ir = shl i64 %1, 2                           ; 2 uses
@@ -1011,7 +1011,7 @@ _ZN7meshoptL13rasterizeEdgeEffffiRKNS_7TextureE.exit.i: ; preds = %_ZN7meshoptL1
   store i32 %i.jq, ptr %i.jr, align 4, !tbaa !22
   %i.js = add nuw nsw i64 %.056.i, 1              ; 2 uses
   %exitcond.not.i104 = icmp eq i64 %i.js, 9
-  br i1 %exitcond.not.i104, label %.preheader.i, label %bb.m, !llvm.loop !42
+  br i1 %exitcond.not.i104, label %.preheader.i, label %bb.m, !llvm.loop !41
 
 bb.t:                                             ; preds = %_ZN7meshoptL17rasterizeOpacity0ILi4EEEvPhmffffiiii.exit.i, %.preheader.i
   %.05357.i = phi i64 [ 0, %.preheader.i ], [ %i.nl, %_ZN7meshoptL17rasterizeOpacity0ILi4EEEvPhmffffiiii.exit.i ] ; 3 uses
@@ -1122,7 +1122,7 @@ _ZN7meshoptL17rasterizeOpacity0ILi4EEEvPhmffffiiii.exit.i: ; preds = %bb.u, %bb.
   store i8 %i.nk, ptr %i.gf, align 1, !tbaa !25
   %i.nl = add nuw nsw i64 %.05357.i, 1            ; 2 uses
   %exitcond59.not.i = icmp eq i64 %i.nl, 4
-  br i1 %exitcond59.not.i, label %_ZN7meshoptL17rasterizeOpacity1ILi4EEEvPhmiPKfS3_S3_RKNS_7TextureE.exit, label %bb.t, !llvm.loop !43
+  br i1 %exitcond59.not.i, label %_ZN7meshoptL17rasterizeOpacity1ILi4EEEvPhmiPKfS3_S3_RKNS_7TextureE.exit, label %bb.t, !llvm.loop !42
 
 _ZN7meshoptL17rasterizeOpacity1ILi4EEEvPhmiPKfS3_S3_RKNS_7TextureE.exit: ; preds = %_ZN7meshoptL17rasterizeOpacity0ILi4EEEvPhmffffiiii.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #15
@@ -1198,7 +1198,7 @@ bb.a:
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(200) %8, i8 0, i64 200, i1 false)
   %i.a = load ptr, ptr @_ZZN17meshopt_Allocator7storageEvE1s, align 8, !tbaa !15
   %i.b = invoke noundef ptr %i.a(i64 noundef %1)
-          to label %bb.b unwind label %bb.f, !inline_history !44 ; 3 uses
+          to label %bb.b unwind label %bb.f, !inline_history !43 ; 3 uses
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %8, i64 192 ; 2 uses
@@ -1233,7 +1233,7 @@ bb.d:                                             ; preds = %_ZN7meshoptL12hashB
   %i.p = shl nuw i64 %4, 2
   %i.q = select i1 %i.o, i64 -1, i64 %i.p
   %i.r = invoke noundef ptr %i.n(i64 noundef %i.q)
-          to label %_ZN17meshopt_Allocator8allocateIiEEPT_m.exit unwind label %bb.f, !inline_history !45 ; 5 uses
+          to label %_ZN17meshopt_Allocator8allocateIiEEPT_m.exit unwind label %bb.f, !inline_history !44 ; 5 uses
 
 _ZN17meshopt_Allocator8allocateIiEEPT_m.exit:     ; preds = %bb.d
   %i.s = getelementptr inbounds nuw i8, ptr %8, i64 16
@@ -1337,7 +1337,7 @@ bb.j:                                             ; preds = %bb.h
 bb.k:                                             ; preds = %.lr.ph.i
   %i.be = add nuw i64 %.028.i, 1                  ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.be, %i.as
-  br i1 %exitcond.not.i, label %select.unfold, label %.lr.ph.i, !llvm.loop !46
+  br i1 %exitcond.not.i, label %select.unfold, label %.lr.ph.i, !llvm.loop !45
 
 .lr.ph.i:                                         ; preds = %bb.j, %bb.k
   %.028.i = phi i64 [ %i.be, %bb.k ], [ 0, %bb.j ] ; 2 uses
@@ -1432,7 +1432,7 @@ bb.l:                                             ; preds = %_ZN7meshoptL15getSp
   %i.di = getelementptr inbounds nuw i8, ptr %.01213.i.i.i, i64 8
   %i.dj = add i64 %.01114.i.i.i, -8               ; 2 uses
   %i.dk = icmp ugt i64 %i.dj, 3
-  br i1 %i.dk, label %.preheader.i.i, label %_ZNK7meshopt9OMMHasher4hashEj.exit.i, !llvm.loop !47
+  br i1 %i.dk, label %.preheader.i.i, label %_ZNK7meshopt9OMMHasher4hashEj.exit.i, !llvm.loop !46
 
 _ZNK7meshopt9OMMHasher4hashEj.exit.i:             ; preds = %.preheader.i.i.prol.loopexit, %.preheader.i.i, %bb.l
   %.0.i.i = phi i32 [ %i.cu, %bb.l ], [ %.lcssa.unr, %.preheader.i.i.prol.loopexit ], [ %i.dh, %.preheader.i.i ] ; 2 uses
@@ -1494,7 +1494,7 @@ select.unfold:                                    ; preds = %bb.k, %_ZNK7meshopt
   store i32 %.sink, ptr %i.en, align 4, !tbaa !22
   %i.eo = add nuw i64 %.066101, 1                 ; 2 uses
   %exitcond.not = icmp eq i64 %i.eo, %4
-  br i1 %exitcond.not, label %.preheader, label %bb.g, !llvm.loop !48
+  br i1 %exitcond.not, label %.preheader, label %bb.g, !llvm.loop !47
 
 .lr.ph.i85:                                       ; preds = %.preheader, %.lr.ph.i85.preheader.loopexit.unr-lcssa, %.lr.ph.i85.preheader.loopexit.epilog-lcssa
   %i.ep = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZN17meshopt_Allocator7storageEvE1s, i64 8), align 8, !tbaa !20
@@ -1562,7 +1562,7 @@ bb.p:                                             ; preds = %bb.o, %.lr.ph105.1
   %i.fo = add nuw i64 %.0104, 2                   ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %.lr.ph.i85.preheader.loopexit.unr-lcssa, label %.lr.ph105, !llvm.loop !49
+  br i1 %niter.ncmp.1, label %.lr.ph.i85.preheader.loopexit.unr-lcssa, label %.lr.ph105, !llvm.loop !48
 }
 
 ; Function Attrs: noinline noreturn nounwind uwtable
@@ -1676,14 +1676,13 @@ attributes #16 = { noreturn nounwind }
 !37 = !{!"_ZTSN7meshopt11TriangleOMME", !8, i64 0, !9, i64 24}
 !38 = !{!37, !9, i64 24}
 !39 = distinct !{!39, !12}
-!40 = !{ptr @_ZN7meshoptL19rasterizeOpacityRecILi2EEEvPhmiiPKfS3_S3_RKNS_7TextureE, ptr @_ZN7meshoptL19rasterizeOpacityRecILi4EEEvPhmiiPKfS3_S3_RKNS_7TextureE}
+!40 = distinct !{!40, !12}
 !41 = distinct !{!41, !12}
 !42 = distinct !{!42, !12}
-!43 = distinct !{!43, !12}
+!43 = distinct !{null}
 !44 = distinct !{null}
-!45 = distinct !{null}
+!45 = distinct !{!45, !12}
 !46 = distinct !{!46, !12}
 !47 = distinct !{!47, !12}
 !48 = distinct !{!48, !12}
-!49 = distinct !{!49, !12}
 end_hunk_2

@@ -202,7 +202,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.f
   %i.h = sext i32 %i.e to i64
   %i.i = load ptr, ptr %i.a, align 8
-  call void %1(i64 noundef %i.h, ptr noundef %i.i, ptr noundef nonnull %2) #15, !callees !23
+  call void %1(i64 noundef %i.h, ptr noundef %i.i, ptr noundef nonnull %2) #15
   %i.j = load ptr, ptr %i.a, align 8
   call void @PQfreemem(ptr noundef %i.j) #15
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
@@ -345,12 +345,12 @@ bb.p:                                             ; preds = %bb.o
   %i.z = load ptr, ptr %i.y, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 8
   %i.ab = load ptr, ptr %i.aa, align 8
-  tail call void %i.ab(ptr noundef nonnull %i.y) #15, !inline_history !24
+  tail call void %i.ab(ptr noundef nonnull %i.y) #15, !inline_history !23
   %i.ac = load ptr, ptr %i.x, align 8             ; 2 uses
   %i.ad = load ptr, ptr %i.ac, align 8
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 16
   %i.af = load ptr, ptr %i.ae, align 8
-  tail call void %i.af(ptr noundef nonnull %i.ac) #15, !inline_history !25
+  tail call void %i.af(ptr noundef nonnull %i.ac) #15, !inline_history !24
   store ptr null, ptr %i.x, align 8
   br label %bb.q
 
@@ -753,7 +753,6 @@ attributes #19 = { nounwind willreturn memory(none) }
 !20 = !{!"llvm.loop.peeled.count", i32 1}
 !21 = !{i8 0, i8 2}
 !22 = !{}
-!23 = !{ptr @ReceiveArchiveStreamChunk, ptr @ReceiveTarCopyChunk, ptr @ReceiveBackupManifestInMemoryChunk, ptr @ReceiveBackupManifestChunk}
+!23 = distinct !{null}
 !24 = distinct !{null}
-!25 = distinct !{null}
 end_hunk_1

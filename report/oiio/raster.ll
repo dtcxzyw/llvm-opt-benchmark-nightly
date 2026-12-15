@@ -204,7 +204,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %.not109, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  tail call void %3(ptr noundef nonnull %.097) #8, !callees !193
+  tail call void %3(ptr noundef nonnull %.097) #8
   br label %bb.s
 
 bb.o:                                             ; preds = %bb.m
@@ -263,7 +263,7 @@ bb.t:                                             ; preds = %.loopexit, %bb.k
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
-define internal void @Split_Cubic(ptr nofree noundef captures(none) initializes((64, 112)) %0) #4 !guid !194 {
+define internal void @Split_Cubic(ptr nofree noundef captures(none) initializes((64, 112)) %0) #4 !guid !193 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !102  ; 2 uses
@@ -557,6 +557,5 @@ attributes #8 = { nounwind }
 !190 = !{i64 6912846362570568487}
 !191 = distinct !{!191, !98}
 !192 = !{i64 -151870481850463289}
-!193 = !{ptr @Split_Conic, ptr @Split_Cubic}
-!194 = !{i64 -1652634340285701988}
+!193 = !{i64 -1652634340285701988}
 end_hunk_0

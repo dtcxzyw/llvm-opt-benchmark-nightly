@@ -80,7 +80,7 @@ bb.a:
   %i.d = add nsw i32 %3, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store volatile i32 0, ptr %i.a, align 4, !tbaa !9
-  %i.e = tail call noundef i32 %.0(ptr noundef %0, ptr noundef %1, i32 noundef %2, i32 noundef %i.d, ptr noundef %4, ptr noundef %5), !callees !24
+  %i.e = tail call noundef i32 %.0(ptr noundef %0, ptr noundef %1, i32 noundef %2, i32 noundef %i.d, ptr noundef %4, ptr noundef %5)
   store volatile i32 1, ptr %i.a, align 4, !tbaa !9
   %.0..0..0..0. = load volatile i32, ptr %i.a, align 4, !tbaa !9 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -91,7 +91,7 @@ bb.a:
 declare void @llvm.lifetime.start.p0(ptr captures(none)) #4
 
 ; Function Attrs: mustprogress nofree noinline nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal noundef i32 @_ZL10UnwindImplILb0ELb0EEiPPvPiiiPKvS2_(ptr nofree noundef writeonly captures(none) %0, ptr nofree readnone captures(none) %1, i32 noundef %2, i32 noundef %3, ptr nofree readnone captures(none) %4, ptr nofree noundef writeonly captures(address_is_null) %5) unnamed_addr #5 !guid !27 {
+define internal noundef i32 @_ZL10UnwindImplILb0ELb0EEiPPvPiiiPKvS2_(ptr nofree noundef writeonly captures(none) %0, ptr nofree readnone captures(none) %1, i32 noundef %2, i32 noundef %3, ptr nofree readnone captures(none) %4, ptr nofree noundef writeonly captures(address_is_null) %5) unnamed_addr #5 !guid !26 {
 bb.a:
   %i.a = tail call ptr @llvm.frameaddress.p0(i32 0) ; 3 uses
   %i.b = tail call i32 @getpagesize() #11
@@ -160,7 +160,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.y = icmp ne ptr %.0.i, null
   %i.z = icmp slt i32 %.132, %2
   %i.aa = select i1 %i.y, i1 %i.z, i1 false
-  br i1 %i.aa, label %.lr.ph, label %._crit_edge, !llvm.loop !25
+  br i1 %i.aa, label %.lr.ph, label %._crit_edge, !llvm.loop !24
 
 ._crit_edge:                                      ; preds = %bb.h, %.lr.ph, %bb.a
   %.033.lcssa = phi i32 [ %3, %bb.a ], [ %.03344, %.lr.ph ], [ %.134, %bb.h ]
@@ -218,14 +218,14 @@ _ZL14NextStackFrameILb1ELb0EEPPvS1_PKvmm.exit43:  ; preds = %bb.i, %bb.j
   %i.aq = and i1 %.not28.i39, %i.ap
   %i.ar = icmp samesign ult i32 %.056, 999
   %i.as = select i1 %i.aq, i1 %i.ar, i1 false
-  br i1 %i.as, label %.lr.ph57, label %._crit_edge58, !llvm.loop !26
+  br i1 %i.as, label %.lr.ph57, label %._crit_edge58, !llvm.loop !25
 
 bb.k:                                             ; preds = %._crit_edge58, %._crit_edge
   ret i32 %.031.lcssa
 }
 
 ; Function Attrs: mustprogress nofree noinline nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal noundef i32 @_ZL10UnwindImplILb0ELb1EEiPPvPiiiPKvS2_(ptr nofree noundef writeonly captures(none) %0, ptr nofree readnone captures(none) %1, i32 noundef %2, i32 noundef %3, ptr nofree noundef readonly captures(address_is_null) %4, ptr nofree noundef writeonly captures(address_is_null) %5) unnamed_addr #5 !guid !30 {
+define internal noundef i32 @_ZL10UnwindImplILb0ELb1EEiPPvPiiiPKvS2_(ptr nofree noundef writeonly captures(none) %0, ptr nofree readnone captures(none) %1, i32 noundef %2, i32 noundef %3, ptr nofree noundef readonly captures(address_is_null) %4, ptr nofree noundef writeonly captures(address_is_null) %5) unnamed_addr #5 !guid !29 {
 bb.a:
   %i.a = tail call ptr @llvm.frameaddress.p0(i32 0) ; 4 uses
   %i.b = tail call i32 @getpagesize() #11
@@ -300,7 +300,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.ab = icmp ne ptr %.0.i.us, null
   %i.ac = icmp slt i32 %.132.us, %2
   %i.ad = select i1 %i.ab, i1 %i.ac, i1 false
-  br i1 %i.ad, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !28
+  br i1 %i.ad, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !27
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %bb.q
   %.02953 = phi ptr [ %.0.i, %bb.q ], [ %i.a, %.lr.ph ] ; 7 uses
@@ -315,8 +315,8 @@ bb.i:                                             ; preds = %.lr.ph.split
   %i.ah = load ptr, ptr %.02953, align 8, !tbaa !11 ; 6 uses
   %i.ai = ptrtoint ptr %.02953 to i64             ; 2 uses
   %i.aj = ptrtoint ptr %i.ah to i64               ; 4 uses
-  %.val.i = load i64, ptr %i.h, align 8, !tbaa !32 ; 3 uses
-  %.val42.i = load i64, ptr %i.i, align 8, !tbaa !32 ; 3 uses
+  %.val.i = load i64, ptr %i.h, align 8, !tbaa !31 ; 3 uses
+  %.val42.i = load i64, ptr %i.i, align 8, !tbaa !31 ; 3 uses
   %.not.i.i = icmp sge i64 %.val.i, %.val42.i
   %i.ak = sub nsw i64 %.val.i, %.val42.i
   %i.al = icmp slt i64 %i.ak, 100001
@@ -378,7 +378,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   %i.ba = icmp ne ptr %.0.i, null
   %i.bb = icmp slt i32 %.132, %2
   %i.bc = select i1 %i.ba, i1 %i.bb, i1 false
-  br i1 %i.bc, label %.lr.ph.split, label %._crit_edge, !llvm.loop !28
+  br i1 %i.bc, label %.lr.ph.split, label %._crit_edge, !llvm.loop !27
 
 ._crit_edge:                                      ; preds = %bb.q, %.lr.ph.split, %bb.h, %.lr.ph.split.us, %bb.a
   %.033.lcssa = phi i32 [ %3, %bb.a ], [ %.03351.us, %.lr.ph.split.us ], [ %.134.us, %bb.h ], [ %.03351, %.lr.ph.split ], [ %.134, %bb.q ] ; 2 uses
@@ -435,13 +435,13 @@ _ZL14NextStackFrameILb1ELb1EEPPvS1_PKvmm.exit50.us: ; preds = %bb.r, %bb.s
   %i.bt = and i1 %.not37.i45.us, %i.bs
   %i.bu = icmp samesign ult i32 %.068.us, 999
   %i.bv = select i1 %i.bt, i1 %i.bu, i1 false
-  br i1 %i.bv, label %.lr.ph69.split.us, label %._crit_edge70, !llvm.loop !29
+  br i1 %i.bv, label %.lr.ph69.split.us, label %._crit_edge70, !llvm.loop !28
 
 .lr.ph69.split:                                   ; preds = %.lr.ph69
   %i.bw = getelementptr i8, ptr %4, i64 160
   %i.bx = getelementptr i8, ptr %4, i64 120
-  %.val.i36 = load i64, ptr %i.bx, align 8, !tbaa !32 ; 3 uses
-  %.val42.i37 = load i64, ptr %i.bw, align 8, !tbaa !32 ; 3 uses
+  %.val.i36 = load i64, ptr %i.bx, align 8, !tbaa !31 ; 3 uses
+  %.val42.i37 = load i64, ptr %i.bw, align 8, !tbaa !31 ; 3 uses
   %.not.i.i38 = icmp sge i64 %.val.i36, %.val42.i37
   %i.by = sub nsw i64 %.val.i36, %.val42.i37
   %i.bz = icmp slt i64 %i.by, 100001
@@ -504,14 +504,14 @@ _ZL14NextStackFrameILb1ELb1EEPPvS1_PKvmm.exit50:  ; preds = %bb.v, %bb.w, %bb.x
   %i.cr = and i1 %.not37.i45, %i.cq
   %i.cs = icmp samesign ult i32 %.068, 999
   %i.ct = select i1 %i.cr, i1 %i.cs, i1 false
-  br i1 %i.ct, label %bb.t, label %._crit_edge70, !llvm.loop !29
+  br i1 %i.ct, label %bb.t, label %._crit_edge70, !llvm.loop !28
 
 bb.y:                                             ; preds = %._crit_edge70, %._crit_edge
   ret i32 %.031.lcssa
 }
 
 ; Function Attrs: mustprogress noinline uwtable
-define internal noundef i32 @_ZL10UnwindImplILb1ELb0EEiPPvPiiiPKvS2_(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2, i32 noundef %3, ptr nofree readnone captures(none) %4, ptr nofree noundef writeonly captures(address_is_null) %5) unnamed_addr #6 !guid !35 {
+define internal noundef i32 @_ZL10UnwindImplILb1ELb0EEiPPvPiiiPKvS2_(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2, i32 noundef %3, ptr nofree readnone captures(none) %4, ptr nofree noundef writeonly captures(address_is_null) %5) unnamed_addr #6 !guid !34 {
 bb.a:
   %i.a = tail call ptr @llvm.frameaddress.p0(i32 0) ; 3 uses
   %i.b = icmp ne ptr %i.a, null
@@ -575,7 +575,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %i.z = icmp ne ptr %.0.i, null
   %i.aa = icmp slt i32 %.140, %2
   %i.ab = select i1 %i.z, i1 %i.aa, i1 false
-  br i1 %i.ab, label %.lr.ph, label %._crit_edge, !llvm.loop !33
+  br i1 %i.ab, label %.lr.ph, label %._crit_edge, !llvm.loop !32
 
 ._crit_edge:                                      ; preds = %bb.f, %.lr.ph, %bb.a
   %.041.lcssa = phi i32 [ %3, %bb.a ], [ %.04151, %.lr.ph ], [ %.142, %bb.f ]
@@ -619,14 +619,14 @@ _ZL14NextStackFrameILb0ELb0EEPPvS1_PKvmm.exit50:  ; preds = %.lr.ph64
   %i.al = add nuw nsw i32 %.063, 1
   %i.am = icmp samesign ult i32 %.063, 999
   %i.an = select i1 %i.ak, i1 %i.am, i1 false
-  br i1 %i.an, label %.lr.ph64, label %._crit_edge65, !llvm.loop !34
+  br i1 %i.an, label %.lr.ph64, label %._crit_edge65, !llvm.loop !33
 
 bb.g:                                             ; preds = %._crit_edge65, %._crit_edge
   ret i32 %.039.lcssa
 }
 
 ; Function Attrs: mustprogress noinline uwtable
-define internal noundef i32 @_ZL10UnwindImplILb1ELb1EEiPPvPiiiPKvS2_(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2, i32 noundef %3, ptr nofree readnone captures(none) %4, ptr nofree noundef writeonly captures(address_is_null) %5) unnamed_addr #6 !guid !38 {
+define internal noundef i32 @_ZL10UnwindImplILb1ELb1EEiPPvPiiiPKvS2_(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2, i32 noundef %3, ptr nofree readnone captures(none) %4, ptr nofree noundef writeonly captures(address_is_null) %5) unnamed_addr #6 !guid !37 {
 bb.a:
   %i.a = tail call ptr @llvm.frameaddress.p0(i32 0) ; 3 uses
   %i.b = icmp ne ptr %i.a, null
@@ -690,7 +690,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %i.z = icmp ne ptr %.0.i, null
   %i.aa = icmp slt i32 %.140, %2
   %i.ab = select i1 %i.z, i1 %i.aa, i1 false
-  br i1 %i.ab, label %.lr.ph, label %._crit_edge, !llvm.loop !36
+  br i1 %i.ab, label %.lr.ph, label %._crit_edge, !llvm.loop !35
 
 ._crit_edge:                                      ; preds = %bb.f, %.lr.ph, %bb.a
   %.041.lcssa = phi i32 [ %3, %bb.a ], [ %.04151, %.lr.ph ], [ %.142, %bb.f ]
@@ -734,7 +734,7 @@ _ZL14NextStackFrameILb0ELb1EEPPvS1_PKvmm.exit50:  ; preds = %.lr.ph64
   %i.al = add nuw nsw i32 %.063, 1
   %i.am = icmp samesign ult i32 %.063, 999
   %i.an = select i1 %i.ak, i1 %i.am, i1 false
-  br i1 %i.an, label %.lr.ph64, label %._crit_edge65, !llvm.loop !37
+  br i1 %i.an, label %.lr.ph64, label %._crit_edge65, !llvm.loop !36
 
 bb.g:                                             ; preds = %._crit_edge65, %._crit_edge
   ret i32 %.039.lcssa
@@ -794,19 +794,18 @@ attributes #11 = { nounwind willreturn memory(none) }
 !21 = !{i64 -3552929110033526948}
 !22 = !{i64 -997740475463497549}
 !23 = !{i64 7056599998818211539}
-!24 = !{ptr @_ZL10UnwindImplILb0ELb0EEiPPvPiiiPKvS2_, ptr @_ZL10UnwindImplILb0ELb1EEiPPvPiiiPKvS2_, ptr @_ZL10UnwindImplILb1ELb0EEiPPvPiiiPKvS2_, ptr @_ZL10UnwindImplILb1ELb1EEiPPvPiiiPKvS2_}
+!24 = distinct !{!24, !12}
 !25 = distinct !{!25, !12}
-!26 = distinct !{!26, !12}
-!27 = !{i64 -6646745335503132345}
+!26 = !{i64 -6646745335503132345}
+!27 = distinct !{!27, !12}
 !28 = distinct !{!28, !12}
-!29 = distinct !{!29, !12}
-!30 = !{i64 -7964466567651688144}
-!31 = !{!"long long", !4, i64 0}
-!32 = !{!31, !31, i64 0}
+!29 = !{i64 -7964466567651688144}
+!30 = !{!"long long", !4, i64 0}
+!31 = !{!30, !30, i64 0}
+!32 = distinct !{!32, !12}
 !33 = distinct !{!33, !12}
-!34 = distinct !{!34, !12}
-!35 = !{i64 2161795764796596753}
+!34 = !{i64 2161795764796596753}
+!35 = distinct !{!35, !12}
 !36 = distinct !{!36, !12}
-!37 = distinct !{!37, !12}
-!38 = !{i64 -6557051822749242536}
+!37 = !{i64 -6557051822749242536}
 end_hunk_0

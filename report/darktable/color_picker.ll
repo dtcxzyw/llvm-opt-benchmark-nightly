@@ -205,7 +205,7 @@ bb.a:
   %.0291 = phi i64 [ %i.ai, %.lr.ph ], [ %i.s, %.lr.ph.preheader ] ; 2 uses
   %i.ah = mul i64 %.0291, %i.o
   %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %i.ah
-  call void %4(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c, ptr noundef %gep, i64 noundef %i.m, ptr noundef %3) #16, !callees !166
+  call void %4(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c, ptr noundef %gep, i64 noundef %i.m, ptr noundef %3) #16
   %i.ai = add nuw i64 %.0291, 1                   ; 2 uses
   %i.aj = load i32, ptr %i.d, align 4, !tbaa !49
   %i.ak = sext i32 %i.aj to i64
@@ -217,16 +217,16 @@ bb.a:
 define internal fastcc void @_color_picker_nomat(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef writeonly captures(none) %3, ptr noundef nonnull %4) unnamed_addr #0 {
 bb.a:
   %i.a = alloca [4 x float], align 16             ; 7 uses
-  %i.b = load i32, ptr %4, align 64, !tbaa !167
+  %i.b = load i32, ptr %4, align 64, !tbaa !166
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 4
   %i.d = tail call ptr @dt_colorspaces_get_profile(i32 noundef %i.b, ptr noundef nonnull %i.c, i32 noundef 1) #16
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 1032
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !169
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !168
   %i.g = tail call ptr @dt_colorspaces_get_profile(i32 noundef 6, ptr noundef nonnull @.str.5, i32 noundef 63) #16
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 1032
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !169
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !168
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 516
-  %i.k = load i32, ptr %i.j, align 4, !tbaa !170
+  %i.k = load i32, ptr %i.j, align 4, !tbaa !169
   %i.l = tail call ptr @cmsCreateTransform(ptr noundef %i.f, i32 noundef 4456604, ptr noundef %i.i, i32 noundef 4849820, i32 noundef %i.k, i32 noundef 0) #16 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
   %i.n = load i32, ptr %i.m, align 4, !tbaa !49   ; 3 uses
@@ -496,17 +496,17 @@ bb.b:                                             ; preds = %.lr.ph, %rgb_to_JzC
   br i1 %.not.i, label %bb.q, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.ae = load i32, ptr %i.c, align 4, !tbaa !171
+  %i.ae = load i32, ptr %i.c, align 4, !tbaa !170
   %.not.i.i = icmp eq i32 %i.ae, 0
   br i1 %.not.i.i, label %bb.p, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.af = load i32, ptr %i.e, align 64, !tbaa !172 ; 2 uses
+  %i.af = load i32, ptr %i.e, align 64, !tbaa !171 ; 2 uses
   %i.ag = add nsw i32 %i.af, -1
   %i.ah = sitofp reassoc nsz arcp contract afn i32 %i.ag to float ; 9 uses
   %i.ai = add nsw i32 %i.af, -2
   %i.aj = sitofp reassoc nsz arcp contract afn i32 %i.ai to float ; 6 uses
-  %i.ak = load ptr, ptr %i.d, align 8, !tbaa !174 ; 2 uses
+  %i.ak = load ptr, ptr %i.d, align 8, !tbaa !173 ; 2 uses
   %i.al = load float, ptr %i.ak, align 4, !tbaa !50
   %i.am = fcmp reassoc nsz arcp contract afn ult float %i.al, 0.000000e+00
   %i.an = load float, ptr %i.ad, align 4, !tbaa !50 ; 4 uses
@@ -548,7 +548,7 @@ bb.g:                                             ; preds = %bb.e
 
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.d
   %i.bm = phi reassoc nsz arcp contract afn float [ %i.bl, %bb.g ], [ %i.bf, %bb.f ], [ %i.an, %bb.d ] ; 2 uses
-  %i.bn = load ptr, ptr %i.h, align 16, !tbaa !174 ; 2 uses
+  %i.bn = load ptr, ptr %i.h, align 16, !tbaa !173 ; 2 uses
   %i.bo = load float, ptr %i.bn, align 4, !tbaa !50
   %i.bp = fcmp reassoc nsz arcp contract afn ult float %i.bo, 0.000000e+00
   %i.bq = getelementptr inbounds nuw i8, ptr %i.ad, i64 4
@@ -591,7 +591,7 @@ bb.k:                                             ; preds = %bb.i
 
 bb.l:                                             ; preds = %bb.k, %bb.j, %bb.h
   %i.cq = phi reassoc nsz arcp contract afn float [ %i.by, %bb.j ], [ %i.cp, %bb.k ], [ %i.br, %bb.h ] ; 2 uses
-  %i.cr = load ptr, ptr %i.l, align 8, !tbaa !174 ; 2 uses
+  %i.cr = load ptr, ptr %i.l, align 8, !tbaa !173 ; 2 uses
   %i.cs = load float, ptr %i.cr, align 4, !tbaa !50
   %i.ct = fcmp reassoc nsz arcp contract afn ult float %i.cs, 0.000000e+00
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
@@ -994,13 +994,12 @@ attributes #17 = { nounwind willreturn memory(none) }
 !163 = !{!139, !138}
 !164 = !{!142, !141}
 !165 = !{!7, !7, i64 0}
-!166 = distinct !{null, null, ptr @_color_picker_jzczhz, ptr @_color_picker_rgb_or_lab}
-!167 = !{!95, !8, i64 0}
-!168 = !{!"dt_colorspaces_color_profile_t", !8, i64 0, !7, i64 4, !7, i64 516, !11, i64 1032, !8, i64 1040, !8, i64 1044, !8, i64 1048, !8, i64 1052, !8, i64 1056, !8, i64 1060}
-!169 = !{!168, !11, i64 1032}
-!170 = !{!95, !8, i64 516}
-!171 = !{!95, !8, i64 852}
-!172 = !{!95, !8, i64 704}
-!173 = !{!"p1 float", !11, i64 0}
-!174 = !{!173, !173, i64 0}
+!166 = !{!95, !8, i64 0}
+!167 = !{!"dt_colorspaces_color_profile_t", !8, i64 0, !7, i64 4, !7, i64 516, !11, i64 1032, !8, i64 1040, !8, i64 1044, !8, i64 1048, !8, i64 1052, !8, i64 1056, !8, i64 1060}
+!168 = !{!167, !11, i64 1032}
+!169 = !{!95, !8, i64 516}
+!170 = !{!95, !8, i64 852}
+!171 = !{!95, !8, i64 704}
+!172 = !{!"p1 float", !11, i64 0}
+!173 = !{!172, !172, i64 0}
 end_hunk_1

@@ -204,7 +204,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %.thread
 
 bb.b:                                             ; preds = %bb.a
-  %i.j = tail call zeroext i1 %2(ptr noundef %0, i32 noundef 0) #8, !callees !199
+  %i.j = tail call zeroext i1 %2(ptr noundef %0, i32 noundef 0) #8
   br i1 %i.j, label %bb.d, label %.thread
 
 .thread:                                          ; preds = %bb.a, %bb.b
@@ -222,7 +222,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.1, label %bb.c, label %.thread.1
 
 bb.c:                                             ; preds = %.thread
-  %i.r = tail call zeroext i1 %2(ptr noundef %0, i32 noundef 1) #8, !callees !199
+  %i.r = tail call zeroext i1 %2(ptr noundef %0, i32 noundef 1) #8
   br i1 %i.r, label %bb.d, label %.thread.1
 
 .thread.1:                                        ; preds = %bb.c, %.thread
@@ -586,5 +586,4 @@ attributes #12 = { nounwind memory(none) }
 !196 = !{i64 2161386318}
 !197 = !{i64 39485}
 !198 = !{i64 39538}
-!199 = distinct !{ptr @pps_has_pp_on, ptr @pps_has_vdd_on, null}
 end_hunk_0
