@@ -205,7 +205,7 @@ bb.dv:                                            ; preds = %.epil.preheader1026
   %i.tf = load i32, ptr %i.lq, align 8, !tbaa !433
   %i.tg = and i32 %i.tf, 1                        ; 2 uses
   store i32 %i.tg, ptr %i.te, align 4, !tbaa !434
-  %i.th = load i32, ptr %i.e, align 8, !tbaa !379 ; 6 uses
+  %i.th = load i32, ptr %i.e, align 8, !tbaa !379 ; 7 uses
   %i.ti = getelementptr inbounds nuw i8, ptr %i.te, i64 4
   store i32 %i.th, ptr %i.ti, align 4, !tbaa !435
   %i.tj = load i32, ptr %i.i, align 4, !tbaa !380 ; 2 uses
@@ -279,7 +279,8 @@ bb.dx:                                            ; preds = %opj_int_floorlog2.e
 .lr.ph794:                                        ; preds = %.preheader743
   %i.ul = getelementptr inbounds nuw i8, ptr %i.te, i64 812 ; 2 uses
   %i.um = getelementptr inbounds nuw i8, ptr %i.te, i64 944
-  %i.un = zext nneg i32 %i.th to i64              ; 2 uses
+  %4 = zext nneg i32 %i.th to i64
+  %i.un = zext nneg i32 %i.th to i64
   br label %bb.dy
 
 .preheader:                                       ; preds = %bb.dx
@@ -317,7 +318,7 @@ scalar.ph.preheader:                              ; preds = %.lr.ph796, %middle.
 
 bb.dy:                                            ; preds = %.lr.ph794, %opj_int_floorlog2.exit717
   %indvars.iv854 = phi i64 [ 0, %.lr.ph794 ], [ %indvars.iv.next855, %opj_int_floorlog2.exit717 ] ; 5 uses
-  %indvars.iv852 = phi i64 [ %i.un, %.lr.ph794 ], [ %indvars.iv.next853, %opj_int_floorlog2.exit717 ]
+  %indvars.iv852 = phi i64 [ %4, %.lr.ph794 ], [ %indvars.iv.next853, %opj_int_floorlog2.exit717 ]
   %indvars.iv.next853 = add nsw i64 %indvars.iv852, -1 ; 4 uses
   %i.uu = load i32, ptr %i.ma, align 4, !tbaa !448 ; 2 uses
   %i.uv = sext i32 %i.uu to i64

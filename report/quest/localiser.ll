@@ -205,15 +205,15 @@ _Z10getBitMaskPii.exit.preheader:                 ; preds = %.lr.ph138, %middle.
   br i1 %exitcond171.not, label %_Z10getBitMaskPii.exit.preheader, label %.lr.ph138, !llvm.loop !127
 
 _Z10getBitMaskPii.exit:                           ; preds = %_Z10getBitMaskPii.exit.preheader, %_Z10getBitMaskPii.exit
-  %.0.in.i34 = phi i32 [ %.0.i35, %_Z10getBitMaskPii.exit ], [ -1, %_Z10getBitMaskPii.exit.preheader ]
-  %.0.i35 = add nsw i32 %.0.in.i34, 1             ; 3 uses
-  %6 = zext nneg i32 %.0.i35 to i64
-  %i.cg = shl nuw i64 1, %6
+  %indvars.iv172 = phi i64 [ -1, %_Z10getBitMaskPii.exit.preheader ], [ %indvars.iv.next173, %_Z10getBitMaskPii.exit ]
+  %indvars.iv.next173 = add nsw i64 %indvars.iv172, 1 ; 3 uses
+  %i.cg = shl nuw i64 1, %indvars.iv.next173
   %i.ch = and i64 %i.cg, %.06.i30.lcssa
   %.not.i36 = icmp eq i64 %i.ch, 0
   br i1 %.not.i36, label %_Z28getIndOfNextRightmostZeroBitxi.exit37, label %_Z10getBitMaskPii.exit, !llvm.loop !128
 
 _Z28getIndOfNextRightmostZeroBitxi.exit37:        ; preds = %_Z10getBitMaskPii.exit
+  %6 = trunc nuw nsw i64 %indvars.iv.next173 to i32
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #17
   %i.ci = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 2 uses
   store ptr %i.ci, ptr %5, align 8, !tbaa !40
@@ -331,7 +331,7 @@ _ZNSt10_HashtableIiSt4pairIKiiESaIS2_ENSt8__detail10_Select1stESt8equal_toIiESt4
   %.0145 = phi i64 [ %i.hd, %_Z28getIndOfNextRightmostZeroBitxi.exit ], [ 0, %.preheader ] ; 3 uses
   %.017144 = phi i64 [ %.2, %_Z28getIndOfNextRightmostZeroBitxi.exit ], [ %.06.i.lcssa, %.preheader ] ; 4 uses
   %.018143 = phi i64 [ %.119, %_Z28getIndOfNextRightmostZeroBitxi.exit ], [ %.06.i30.lcssa, %.preheader ] ; 2 uses
-  %.0114142 = phi i32 [ %.1115, %_Z28getIndOfNextRightmostZeroBitxi.exit ], [ %.0.i35, %.preheader ] ; 11 uses
+  %.0114142 = phi i32 [ %.1115, %_Z28getIndOfNextRightmostZeroBitxi.exit ], [ %6, %.preheader ] ; 11 uses
   %i.dz = getelementptr inbounds nuw [4 x i8], ptr %i.dy, i64 %.0145
   %i.ea = load i32, ptr %i.dz, align 4, !tbaa !20 ; 8 uses
   %i.eb = invoke noundef zeroext i1 @_Z20util_isQubitInSuffixi5Qureg(i32 noundef %i.ea, ptr noundef nonnull byval(%struct.Qureg) align 8 %1)
@@ -355,10 +355,11 @@ bb.z:                                             ; preds = %bb.y
   %.pre186.a = zext nneg i32 %i.ea to i64
   %.pre188 = shl nuw i64 1, %.pre186.a
   %.pre190 = xor i64 %i.ed, %.pre188
+  %.pre198 = sext i32 %.0114142 to i64
   br label %bb.ak
 
 bb.aa:                                            ; preds = %bb.z
-  %i.ef = sext i32 %.0114142 to i64               ; 4 uses
+  %i.ef = sext i32 %.0114142 to i64               ; 5 uses
   %i.eg = load i64, ptr %i.cj, align 8, !tbaa !41 ; 4 uses
   %i.eh = urem i64 %i.ef, %i.eg                   ; 3 uses
   %i.ei = load ptr, ptr %5, align 8, !tbaa !40    ; 3 uses
@@ -558,6 +559,7 @@ _Z11flipTwoBitsxii.exit41:                        ; preds = %bb.ai, %.noexc92, %
   br label %bb.ak
 
 bb.ak:                                            ; preds = %._crit_edge185, %_Z11flipTwoBitsxii.exit41
+  %.pre-phi199 = phi i64 [ %.pre198, %._crit_edge185 ], [ %i.ef, %_Z11flipTwoBitsxii.exit41 ]
   %.pre-phi191 = phi i64 [ %.pre190, %._crit_edge185 ], [ %i.gv, %_Z11flipTwoBitsxii.exit41 ]
   %.1 = phi i64 [ %.017144, %._crit_edge185 ], [ %i.gw, %_Z11flipTwoBitsxii.exit41 ]
   %i.gx = load ptr, ptr %3, align 8, !tbaa !19    ; 2 uses
@@ -567,19 +569,22 @@ bb.ak:                                            ; preds = %._crit_edge185, %_Z
   br label %bb.al
 
 bb.al:                                            ; preds = %bb.al, %bb.ak
-  %.0.in.i = phi i32 [ %.0114142, %bb.ak ], [ %.0.i33, %bb.al ]
-  %.0.i33 = add nsw i32 %.0.in.i, 1               ; 3 uses
-  %7 = zext nneg i32 %.0.i33 to i64
-  %i.ha = shl nuw i64 1, %7
+  %indvars.iv175 = phi i64 [ %indvars.iv.next176, %bb.al ], [ %.pre-phi199, %bb.ak ]
+  %indvars.iv.next176 = add nsw i64 %indvars.iv175, 1 ; 3 uses
+  %i.ha = shl nuw i64 1, %indvars.iv.next176
   %i.hb = and i64 %i.ha, %i.gz
   %.not.i = icmp eq i64 %i.hb, 0
-  br i1 %.not.i, label %_Z28getIndOfNextRightmostZeroBitxi.exit, label %bb.al, !llvm.loop !128
+  br i1 %.not.i, label %_Z28getIndOfNextRightmostZeroBitxi.exit.loopexit, label %bb.al, !llvm.loop !128
 
-_Z28getIndOfNextRightmostZeroBitxi.exit:          ; preds = %bb.al, %._Z28getIndOfNextRightmostZeroBitxi.exit_crit_edge
-  %i.hc = phi ptr [ %.pre181, %._Z28getIndOfNextRightmostZeroBitxi.exit_crit_edge ], [ %i.gx, %bb.al ] ; 2 uses
-  %.1115 = phi i32 [ %.0114142, %._Z28getIndOfNextRightmostZeroBitxi.exit_crit_edge ], [ %.0.i33, %bb.al ]
-  %.119 = phi i64 [ %.018143, %._Z28getIndOfNextRightmostZeroBitxi.exit_crit_edge ], [ %i.gz, %bb.al ]
-  %.2 = phi i64 [ %.017144, %._Z28getIndOfNextRightmostZeroBitxi.exit_crit_edge ], [ %.1, %bb.al ]
+_Z28getIndOfNextRightmostZeroBitxi.exit.loopexit: ; preds = %bb.al
+  %7 = trunc nsw i64 %indvars.iv.next176 to i32
+  br label %_Z28getIndOfNextRightmostZeroBitxi.exit
+
+_Z28getIndOfNextRightmostZeroBitxi.exit:          ; preds = %._Z28getIndOfNextRightmostZeroBitxi.exit_crit_edge, %_Z28getIndOfNextRightmostZeroBitxi.exit.loopexit
+  %i.hc = phi ptr [ %.pre181, %._Z28getIndOfNextRightmostZeroBitxi.exit_crit_edge ], [ %i.gx, %_Z28getIndOfNextRightmostZeroBitxi.exit.loopexit ] ; 2 uses
+  %.1115 = phi i32 [ %.0114142, %._Z28getIndOfNextRightmostZeroBitxi.exit_crit_edge ], [ %7, %_Z28getIndOfNextRightmostZeroBitxi.exit.loopexit ]
+  %.119 = phi i64 [ %.018143, %._Z28getIndOfNextRightmostZeroBitxi.exit_crit_edge ], [ %i.gz, %_Z28getIndOfNextRightmostZeroBitxi.exit.loopexit ]
+  %.2 = phi i64 [ %.017144, %._Z28getIndOfNextRightmostZeroBitxi.exit_crit_edge ], [ %.1, %_Z28getIndOfNextRightmostZeroBitxi.exit.loopexit ]
   %i.hd = add nuw i64 %.0145, 1                   ; 2 uses
   %i.he = load ptr, ptr %i.a, align 8, !tbaa !18
   %i.hf = ptrtoint ptr %i.he to i64
@@ -982,30 +987,34 @@ _Z10getBitMaskPii.exit:                           ; preds = %.lr.ph, %middle.blo
   %.06.i.lcssa = phi i64 [ 0, %bb.u ], [ %i.be, %middle.block ], [ %i.bj, %.lr.ph ] ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.bl = load i64, ptr %i.bk, align 8, !tbaa !142
-  %4 = trunc i64 %i.bl to i32
+  %4 = shl i64 %i.bl, 32
+  %5 = ashr exact i64 %4, 32
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.v, %_Z10getBitMaskPii.exit
-  %.0.in.i16 = phi i32 [ %4, %_Z10getBitMaskPii.exit ], [ %.0.i17, %bb.v ]
-  %.0.i17 = add nsw i32 %.0.in.i16, -1            ; 3 uses
-  %5 = zext nneg i32 %.0.i17 to i64
-  %i.bm = shl nuw i64 1, %5
+  %indvars.iv36 = phi i64 [ %indvars.iv.next37, %bb.v ], [ %5, %_Z10getBitMaskPii.exit ]
+  %indvars.iv.next37 = add nsw i64 %indvars.iv36, -1 ; 3 uses
+  %i.bm = shl nuw i64 1, %indvars.iv.next37
   %i.bn = and i64 %i.bm, %.06.i.lcssa
   %.not.i18 = icmp eq i64 %i.bn, 0
   br i1 %.not.i18, label %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader, label %bb.v, !llvm.loop !140
 
 _Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader: ; preds = %bb.v
   %.not31 = icmp eq ptr %i.an, %i.ak
-  br i1 %.not31, label %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge, label %.lr.ph34
+  br i1 %.not31, label %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge, label %.lr.ph34.preheader
+
+.lr.ph34.preheader:                               ; preds = %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader
+  %6 = trunc nsw i64 %indvars.iv.next37 to i32
+  br label %.lr.ph34
 
 _Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge.loopexit: ; preds = %_Z27getIndOfNextLeftmostZeroBitxi.exit
   %i.bo = load <2 x ptr>, ptr %2, align 8, !tbaa !16
   br label %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge
 
-.lr.ph34:                                         ; preds = %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader, %_Z27getIndOfNextLeftmostZeroBitxi.exit
-  %.in = phi i64 [ %i.bp, %_Z27getIndOfNextLeftmostZeroBitxi.exit ], [ %i.as, %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader ]
-  %.01233 = phi i32 [ %.1, %_Z27getIndOfNextLeftmostZeroBitxi.exit ], [ %.0.i17, %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader ] ; 4 uses
-  %.01332 = phi i64 [ %.114, %_Z27getIndOfNextLeftmostZeroBitxi.exit ], [ %.06.i.lcssa, %_Z27getIndOfNextLeftmostZeroBitxi.exit19.preheader ] ; 2 uses
+.lr.ph34:                                         ; preds = %.lr.ph34.preheader, %_Z27getIndOfNextLeftmostZeroBitxi.exit
+  %.in = phi i64 [ %i.bp, %_Z27getIndOfNextLeftmostZeroBitxi.exit ], [ %i.as, %.lr.ph34.preheader ]
+  %.01233 = phi i32 [ %.1, %_Z27getIndOfNextLeftmostZeroBitxi.exit ], [ %6, %.lr.ph34.preheader ] ; 4 uses
+  %.01332 = phi i64 [ %.114, %_Z27getIndOfNextLeftmostZeroBitxi.exit ], [ %.06.i.lcssa, %.lr.ph34.preheader ] ; 2 uses
   %i.bp = add i64 %.in, -1                        ; 4 uses
   %i.bq = load ptr, ptr %2, align 8, !tbaa !19
   %i.br = getelementptr inbounds nuw [4 x i8], ptr %i.bq, i64 %i.bp
@@ -1023,20 +1032,24 @@ bb.w:                                             ; preds = %.lr.ph34
   %i.bz = shl nuw i64 1, %i.by
   %i.ca = xor i64 %i.bz, %i.bx
   %i.cb = xor i64 %i.ca, %.01332                  ; 2 uses
+  %7 = sext i32 %.01233 to i64
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.x, %bb.w
-  %.0.in.i = phi i32 [ %.01233, %bb.w ], [ %.0.i15, %bb.x ]
-  %.0.i15 = add nsw i32 %.0.in.i, -1              ; 3 uses
-  %6 = zext nneg i32 %.0.i15 to i64
-  %i.cc = shl nuw i64 1, %6
+  %indvars.iv39 = phi i64 [ %indvars.iv.next40, %bb.x ], [ %7, %bb.w ]
+  %indvars.iv.next40 = add nsw i64 %indvars.iv39, -1 ; 3 uses
+  %i.cc = shl nuw i64 1, %indvars.iv.next40
   %i.cd = and i64 %i.cc, %i.cb
   %.not.i = icmp eq i64 %i.cd, 0
-  br i1 %.not.i, label %_Z27getIndOfNextLeftmostZeroBitxi.exit, label %bb.x, !llvm.loop !140
+  br i1 %.not.i, label %_Z27getIndOfNextLeftmostZeroBitxi.exit.loopexit, label %bb.x, !llvm.loop !140
 
-_Z27getIndOfNextLeftmostZeroBitxi.exit:           ; preds = %bb.x, %.lr.ph34
-  %.114 = phi i64 [ %.01332, %.lr.ph34 ], [ %i.cb, %bb.x ]
-  %.1 = phi i32 [ %.01233, %.lr.ph34 ], [ %.0.i15, %bb.x ]
+_Z27getIndOfNextLeftmostZeroBitxi.exit.loopexit:  ; preds = %bb.x
+  %8 = trunc nsw i64 %indvars.iv.next40 to i32
+  br label %_Z27getIndOfNextLeftmostZeroBitxi.exit
+
+_Z27getIndOfNextLeftmostZeroBitxi.exit:           ; preds = %_Z27getIndOfNextLeftmostZeroBitxi.exit.loopexit, %.lr.ph34
+  %.114 = phi i64 [ %.01332, %.lr.ph34 ], [ %i.cb, %_Z27getIndOfNextLeftmostZeroBitxi.exit.loopexit ]
+  %.1 = phi i32 [ %.01233, %.lr.ph34 ], [ %8, %_Z27getIndOfNextLeftmostZeroBitxi.exit.loopexit ]
   %.not = icmp eq i64 %i.bp, 0
   br i1 %.not, label %_Z27getIndOfNextLeftmostZeroBitxi.exit19._crit_edge.loopexit, label %.lr.ph34
 

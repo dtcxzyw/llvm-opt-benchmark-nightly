@@ -205,7 +205,8 @@ bb.r:                                             ; preds = %GuessIfAxesAreDigit
   br i1 %.not204.i, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  %i.cs = or disjoint i64 %indvars.iv282.i, 2149074240
+  %8 = and i64 %indvars.iv282.i, 2145893054
+  %i.cs = or disjoint i64 %8, 2149074240
   %i.ct = call i32 (i32, i64, ...) @ioctl(i32 noundef range(i32 0, -2147483648) %.03238, i64 noundef %i.cs, ptr noundef nonnull %3) #16
   %i.cu = icmp slt i32 %i.ct, 0
   %.pre302.i = load i64, ptr %i.b, align 8
@@ -220,7 +221,8 @@ bb.t:                                             ; preds = %bb.s, %bb.r
   br i1 %.not205.i, label %.thread.i, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %i.cy = or disjoint i64 %indvars.iv282.i, 2149074241
+  %9 = and i64 %indvars.iv282.i, 2145893054
+  %i.cy = or disjoint i64 %9, 2149074241
   %i.cz = call i32 (i32, i64, ...) @ioctl(i32 noundef range(i32 0, -2147483648) %.03238, i64 noundef %i.cy, ptr noundef nonnull %4) #16
   %.fr.i = freeze i32 %i.cz
   %i.da = icmp slt i32 %.fr.i, 0
@@ -394,7 +396,8 @@ bb.aj:                                            ; preds = %bb.ai
   %i.fk = load ptr, ptr %i.g, align 8
   %i.fl = getelementptr inbounds nuw i8, ptr %i.fk, i64 1808
   %i.fm = getelementptr inbounds nuw [28 x i8], ptr %i.fl, i64 %indvars.iv285.i ; 8 uses
-  %i.fn = or disjoint i64 %indvars.iv285.i, 2149074240
+  %10 = and i64 %indvars.iv285.i, 2145893055
+  %i.fn = or disjoint i64 %10, 2149074240
   %i.fo = call i32 (i32, i64, ...) @ioctl(i32 noundef range(i32 0, -2147483648) %.03238, i64 noundef %i.fn, ptr noundef nonnull %5) #16
   %i.fp = icmp slt i32 %i.fo, 0
   br i1 %i.fp, label %bb.ar, label %bb.ak
@@ -797,7 +800,8 @@ bb.b:                                             ; preds = %bb.a, %bb.l
 
 bb.c:                                             ; preds = %bb.b
   %i.h = load i32, ptr %i.c, align 8
-  %i.i = or disjoint i64 %indvars.iv, 2149074240
+  %3 = and i64 %indvars.iv, 2145893055
+  %i.i = or disjoint i64 %3, 2149074240
   %i.j = call i32 (i32, i64, ...) @ioctl(i32 noundef %i.h, i64 noundef %i.i, ptr noundef nonnull %2) #16
   %i.k = icmp sgt i32 %i.j, -1
   br i1 %i.k, label %bb.d, label %bb.l

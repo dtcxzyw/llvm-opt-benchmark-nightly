@@ -205,7 +205,7 @@ bb.ck:                                            ; preds = %bb.ci
   br i1 %.not280, label %._crit_edge, label %.lr.ph
 
 ._crit_edge.loopexit:                             ; preds = %.lr.ph
-  %i.ahn = trunc nuw i64 %indvars.iv.next to i32
+  %i.ahn = trunc nsw i64 %indvars.iv.next to i32
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.ck
@@ -231,14 +231,14 @@ bb.ck:                                            ; preds = %bb.ci
   br i1 %.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !166
 
 ._crit_edge289.loopexit:                          ; preds = %bb.co
-  %i.ahu = trunc nuw i64 %indvars.iv.next330 to i32
+  %i.ahu = trunc nsw i64 %indvars.iv.next330 to i32
   br label %._crit_edge289
 
 ._crit_edge289:                                   ; preds = %._crit_edge289.loopexit, %._crit_edge
   %.0217.lcssa = phi i32 [ 0, %._crit_edge ], [ %i.ahu, %._crit_edge289.loopexit ] ; 9 uses
   %.0214.lcssa = phi i32 [ 0, %._crit_edge ], [ %.2216, %._crit_edge289.loopexit ] ; 4 uses
   %i.ahv = add i32 %.0219.lcssa, 3                ; 2 uses
-  %i.ahw = and i32 %i.ahv, 2147483644             ; 3 uses
+  %i.ahw = and i32 %i.ahv, 2147483644             ; 4 uses
   %i.ahx = add i32 %.0217.lcssa, 3                ; 2 uses
   %i.ahy = and i32 %i.ahx, 2147483644             ; 4 uses
   %narrow = add nuw i32 %.0219.lcssa, 7
@@ -335,7 +335,7 @@ bb.ck:                                            ; preds = %bb.ci
   %i.akn = add nsw i64 %i.akm, %i.ajq
   %i.ako = inttoptr i64 %i.akn to ptr             ; 5 uses
   %.0.i232 = select i1 %i.akl, ptr null, ptr %i.ako
-  %i.akp = zext nneg i32 %i.ahw to i64            ; 5 uses
+  %i.akp = zext nneg i32 %i.ahw to i64            ; 2 uses
   %i.akq = getelementptr [4 x i8], ptr %.0.i231, i64 %i.akp ; 13 uses
   %i.akr = getelementptr [4 x i8], ptr %i.akq, i64 %i.akp ; 14 uses
   %.not306 = icmp eq i32 %.0219.lcssa, 0
@@ -402,7 +402,8 @@ bb.co:                                            ; preds = %bb.cn
 
 .lr.ph296.preheader:                              ; preds = %.preheader261
   %i.alo = zext nneg i32 %.0219.lcssa to i64      ; 6 uses
-  %i.alp = sub nsw i64 %i.akp, %i.alo             ; 3 uses
+  %wide.trip.count338 = zext nneg i32 %i.ahw to i64 ; 3 uses
+  %i.alp = sub nsw i64 %wide.trip.count338, %i.alo ; 3 uses
   %min.iters.check = icmp ult i64 %i.alp, 64
   br i1 %min.iters.check, label %.lr.ph296.preheader603, label %vector.memcheck
 
@@ -525,7 +526,7 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph296.prol.loopexit:                          ; preds = %.lr.ph296.prol, %.lr.ph296.preheader603
   %indvars.iv335.unr = phi i64 [ %indvars.iv335.ph, %.lr.ph296.preheader603 ], [ %indvars.iv.next336.prol, %.lr.ph296.prol ]
-  %i.anb = add nsw i64 %i.akp, -1
+  %i.anb = add nsw i64 %wide.trip.count338, -1
   %i.anc = icmp eq i64 %indvars.iv335.ph, %i.anb
   br i1 %i.anc, label %.preheader260, label %.lr.ph296
 
@@ -585,7 +586,7 @@ middle.block:                                     ; preds = %vector.body
   %i.aoa = getelementptr inbounds nuw [4 x i8], ptr %i.akr, i64 %indvars.iv.next336
   store float %i.anz, ptr %i.aoa, align 4, !tbaa !23
   %indvars.iv.next336.1 = add nuw nsw i64 %indvars.iv335, 2 ; 2 uses
-  %exitcond339.not.1 = icmp eq i64 %indvars.iv.next336.1, %i.akp
+  %exitcond339.not.1 = icmp eq i64 %indvars.iv.next336.1, %wide.trip.count338
   br i1 %exitcond339.not.1, label %.preheader260, label %.lr.ph296, !llvm.loop !178
 
 ._crit_edge299:                                   ; preds = %.lr.ph298, %.preheader260

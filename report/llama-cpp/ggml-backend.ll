@@ -204,7 +204,7 @@ bb.ge:                                            ; preds = %bb.fx
   %i.abr = getelementptr inbounds nuw i8, ptr %0, i64 996 ; 2 uses
   %i.abs = getelementptr inbounds nuw i8, ptr %0, i64 984 ; 3 uses
   %i.abt = getelementptr inbounds nuw i8, ptr %0, i64 136
-  %6 = zext i32 %.06601317 to i64
+  %6 = sext i32 %.06601317 to i64
   br label %bb.gf
 
 bb.gf:                                            ; preds = %.lr.ph1631, %.loopexit1058
@@ -460,7 +460,7 @@ bb.hg:                                            ; preds = %bb.hf, %_ZL24ggml_h
 
 .loopexit1062.thread:                             ; preds = %bb.hf, %bb.gy, %bb.gn
   %i.agf = getelementptr inbounds nuw i8, ptr %.06621627, i64 8
-  %i.agg = trunc nuw i64 %indvars.iv2190 to i32   ; 2 uses
+  %i.agg = trunc nsw i64 %indvars.iv2190 to i32   ; 2 uses
   store i32 %i.agg, ptr %i.agf, align 8, !tbaa !285
   %i.agh = add nsw i32 %.06651626, 1              ; 3 uses
   %i.agi = load i32, ptr %i.abo, align 4, !tbaa !131 ; 4 uses
@@ -863,8 +863,8 @@ bb.jj:                                            ; preds = %bb.id, %_ZL35ggml_b
   %.2664 = phi ptr [ %.06621627, %bb.gf ], [ %.1663, %.loopexit1058.loopexit ] ; 2 uses
   %.2659 = phi i32 [ %.06571629, %bb.gf ], [ %.1658, %.loopexit1058.loopexit ]
   %indvars.iv.next2191 = add nuw nsw i64 %indvars.iv2190, 1 ; 2 uses
-  %7 = trunc nuw i64 %indvars.iv.next2191 to i32
-  %8 = icmp sgt i32 %i.aqc, %7
+  %7 = sext i32 %i.aqc to i64
+  %8 = icmp slt i64 %indvars.iv.next2191, %7
   br i1 %8, label %bb.gf, label %._crit_edge1632.loopexit, !llvm.loop !259
 
 ._crit_edge1632.loopexit:                         ; preds = %.loopexit1058
@@ -1267,7 +1267,7 @@ bb.ch:                                            ; preds = %bb.ce
   br label %bb.ci
 
 bb.ci:                                            ; preds = %bb.ci, %.loopexit482.i
-  %indvars.iv1377.i = phi i64 [ %indvars.iv.next1378.i, %bb.ci ], [ 1, %.loopexit482.i ] ; 2 uses
+  %indvars.iv1377.i = phi i32 [ %indvars.iv.next1378.i, %bb.ci ], [ 1, %.loopexit482.i ] ; 2 uses
   %.0179.i = phi i32 [ %i.nw, %bb.ci ], [ 0, %.loopexit482.i ] ; 9 uses
   %i.np = lshr i32 %.0179.i, 5
   %i.nq = zext nneg i32 %i.np to i64
@@ -1278,12 +1278,12 @@ bb.ci:                                            ; preds = %bb.ci, %.loopexit48
   %i.nv = and i32 %i.nu, %i.ns
   %.not475.i = icmp eq i32 %i.nv, 0
   %i.nw = add i32 %.0179.i, 1                     ; 3 uses
-  %indvars.iv.next1378.i = add nuw i64 %indvars.iv1377.i, 1
+  %indvars.iv.next1378.i = add nuw i32 %indvars.iv1377.i, 1
   br i1 %.not475.i, label %bb.ci, label %.preheader478.i, !llvm.loop !337
 
 .preheader478.i:                                  ; preds = %bb.ci
   %.0177.neg902.i = sub nsw i32 0, %.0179.i       ; 2 uses
-  %i.nx = zext nneg i32 %i.nw to i64
+  %i.nx = zext nneg i32 %i.nw to i64              ; 2 uses
   %i.ny = icmp sgt i64 %i.gv, %i.nx
   %.sroa.speculated.i.i = call i64 @llvm.umin.i64(i64 %i.gx, i64 512) ; 2 uses
   %i.nz = add nsw i64 %i.gv, -1                   ; 2 uses
@@ -1291,10 +1291,12 @@ bb.ci:                                            ; preds = %bb.ci, %.loopexit48
 
 .lr.ph.i:                                         ; preds = %.preheader478.i
   %i.oa = getelementptr inbounds nuw i8, ptr %i.dy, i64 248
+  %3 = sext i32 %indvars.iv1377.i to i64
   br label %bb.cj
 
 bb.cj:                                            ; preds = %"_ZZL33ggml_backend_sched_compute_splitsP18ggml_backend_schedENK3$_0clEii.exit.i", %.lr.ph.i
-  %indvars.iv1379.i.a = phi i64 [ %indvars.iv1377.i, %.lr.ph.i ], [ %indvars.iv.next1380.i, %"_ZZL33ggml_backend_sched_compute_splitsP18ggml_backend_schedENK3$_0clEii.exit.i" ] ; 3 uses
+  %indvars.iv1379.i = phi i64 [ %3, %.lr.ph.i ], [ %indvars.iv.next1380.i, %"_ZZL33ggml_backend_sched_compute_splitsP18ggml_backend_schedENK3$_0clEii.exit.i" ] ; 2 uses
+  %indvars.iv1379.i.a = phi i64 [ %i.nx, %.lr.ph.i ], [ %indvars.iv.next1380.i, %"_ZZL33ggml_backend_sched_compute_splitsP18ggml_backend_schedENK3$_0clEii.exit.i" ]
   %.0177.neg907.i = phi i32 [ %.0177.neg902.i, %.lr.ph.i ], [ %.0177.neg.i, %"_ZZL33ggml_backend_sched_compute_splitsP18ggml_backend_schedENK3$_0clEii.exit.i" ]
   %.0175906.i = phi i32 [ %.0179.i, %.lr.ph.i ], [ %.1176.i, %"_ZZL33ggml_backend_sched_compute_splitsP18ggml_backend_schedENK3$_0clEii.exit.i" ] ; 4 uses
   %.0177905.i = phi i32 [ %.0179.i, %.lr.ph.i ], [ %.1178.i, %"_ZZL33ggml_backend_sched_compute_splitsP18ggml_backend_schedENK3$_0clEii.exit.i" ] ; 3 uses
@@ -1302,7 +1304,7 @@ bb.cj:                                            ; preds = %"_ZZL33ggml_backend
   %i.ob = lshr i64 %indvars.iv1379.i.a, 5
   %i.oc = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0379.3.i, i64 %i.ob
   %i.od = load i32, ptr %i.oc, align 4, !tbaa !117
-  %i.oe = trunc nuw i64 %indvars.iv1379.i.a to i32 ; 5 uses
+  %i.oe = trunc nsw i64 %indvars.iv1379.i to i32  ; 5 uses
   %i.of = and i32 %i.oe, 31
   %i.og = shl nuw i32 1, %i.of
   %i.oh = and i32 %i.od, %i.og
@@ -1333,9 +1335,9 @@ bb.cl:                                            ; preds = %bb.ck
   %.1178.i = phi i32 [ %.0177905.i, %bb.cj ], [ %.0177905.i, %bb.ck ], [ %i.oe, %bb.cl ] ; 3 uses
   %.1176.i = phi i32 [ %.0175906.i, %bb.cj ], [ %i.oe, %bb.ck ], [ %i.oe, %bb.cl ] ; 3 uses
   %.0177.neg.i = sub i32 0, %.1178.i              ; 2 uses
-  %indvars.iv.next1380.i = add i64 %indvars.iv1379.i.a, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next1380.i, %i.gv
-  br i1 %exitcond.not, label %._crit_edge909.i.loopexit, label %bb.cj, !llvm.loop !338
+  %indvars.iv.next1380.i = add nuw nsw i64 %indvars.iv1379.i, 1 ; 3 uses
+  %4 = icmp sgt i64 %i.gv, %indvars.iv.next1380.i
+  br i1 %4, label %bb.cj, label %._crit_edge909.i.loopexit, !llvm.loop !338
 
 .thread454.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.cl, %._crit_edge909.i
   %lpad.loopexit.split-lp1554 = landingpad { ptr, i32 }

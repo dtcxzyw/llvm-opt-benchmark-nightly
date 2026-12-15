@@ -205,8 +205,9 @@ _ZNSt6vectorIN5folly5RangeIPcEESaIS3_EE9push_backEOS3_.exit28.i.i: ; preds = %_Z
   %i.gd = ptrtoint ptr %i.fx to i64
   %i.ge = sub i64 %i.gc, %i.gd
   %i.gf = lshr exact i64 %i.ge, 3
-  %11 = and i64 %i.gf, 4294967295
-  %i.gg = icmp samesign ult i64 %indvars.iv.next.i.i, %11
+  %11 = trunc i64 %i.gf to i32
+  %12 = trunc nuw nsw i64 %indvars.iv.next.i.i to i32
+  %i.gg = icmp ult i32 %12, %11
   br i1 %i.gg, label %bb.u, label %_ZNSt6vectorIN5folly5RangeIPcEESaIS3_EE9push_backEOS3_.exit.i.i, !llvm.loop !1353
 
 _ZNSt6vectorIN5folly5RangeIPcEESaIS3_EE9push_backEOS3_.exit.i.i: ; preds = %_ZNSt6vectorIN5folly5RangeIPcEESaIS3_EE9push_backEOS3_.exit28.i.i, %.preheader.i.i

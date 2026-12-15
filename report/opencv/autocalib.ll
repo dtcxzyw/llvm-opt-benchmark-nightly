@@ -205,7 +205,7 @@ bb.a:
   %i.h = ptrtoint ptr %i.f to i64
   %i.i = ptrtoint ptr %i.g to i64
   %i.j = sub i64 %i.h, %i.i
-  %i.k = sdiv exact i64 %i.j, 224                 ; 10 uses
+  %i.k = sdiv exact i64 %i.j, 224                 ; 11 uses
   %i.l = trunc i64 %i.k to i32                    ; 3 uses
   %sext = shl i64 %i.k, 32
   %i.m = ashr exact i64 %sext, 32                 ; 4 uses
@@ -240,7 +240,8 @@ _ZSt8_DestroyIPddEvT_S1_RSaIT0_E.exit.i.i:        ; preds = %bb.d
 _ZNSt6vectorIdSaIdEE6resizeEm.exit:               ; preds = %bb.b, %bb.c, %bb.d, %_ZSt8_DestroyIPddEvT_S1_RSaIT0_E.exit.i.i
   %i.y = icmp sgt i32 %i.l, 0                     ; 3 uses
   tail call void @llvm.assume(i1 %i.y)
-  %i.z = and i64 %i.k, 2147483647                 ; 8 uses
+  %3 = and i64 %i.k, 2147483647
+  %i.z = and i64 %i.k, 2147483647                 ; 7 uses
   br label %.preheader87.us
 
 .preheader87.us:                                  ; preds = %_ZNSt6vectorIdSaIdEE6resizeEm.exit, %._crit_edge.us
@@ -248,7 +249,7 @@ _ZNSt6vectorIdSaIdEE6resizeEm.exit:               ; preds = %bb.b, %bb.c, %bb.d,
   %.sroa.26.0125.us = phi ptr [ null, %_ZNSt6vectorIdSaIdEE6resizeEm.exit ], [ %.sroa.26.4.us, %._crit_edge.us ]
   %.sroa.17.0124.us = phi ptr [ null, %_ZNSt6vectorIdSaIdEE6resizeEm.exit ], [ %.sroa.17.3.us, %._crit_edge.us ]
   %.sroa.0.0123.us = phi ptr [ null, %_ZNSt6vectorIdSaIdEE6resizeEm.exit ], [ %.sroa.0.4.us, %._crit_edge.us ]
-  %i.aa = mul nuw nsw i64 %indvars.iv157, %i.z
+  %i.aa = mul nuw nsw i64 %indvars.iv157, %3
   br label %bb.e
 
 bb.e:                                             ; preds = %.preheader87.us, %bb.n

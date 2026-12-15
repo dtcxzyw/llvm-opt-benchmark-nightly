@@ -194,16 +194,17 @@ bb.a:
 define dso_local noundef float @_ZN24btInverseDynamicsBullet311maxAbsMat3xERKNS_5mat3xE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(88) %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !23   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !23   ; 3 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %.preheader.lr.ph, label %._crit_edge
 
 .preheader.lr.ph:                                 ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !17   ; 3 uses
-  %i.f = zext nneg i32 %i.b to i64                ; 3 uses
-  %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.f
-  %.idx = shl nuw nsw i64 %i.f, 3
+  %1 = zext nneg i32 %i.b to i64                  ; 2 uses
+  %i.f = zext nneg i32 %i.b to i64
+  %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %1
+  %.idx = shl nuw nsw i64 %1, 3
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 %.idx
   br label %.preheader
 

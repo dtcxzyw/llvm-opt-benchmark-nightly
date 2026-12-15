@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %bb.b
   %i.m = load ptr, ptr %3, align 8, !tbaa !20
-  %i.n = load i32, ptr %4, align 4, !tbaa !23     ; 4 uses
+  %i.n = load i32, ptr %4, align 4, !tbaa !23     ; 5 uses
   %i.o = load i32, ptr %5, align 4, !tbaa !23     ; 3 uses
   %factor.op.mul70 = mul i32 %i.n, %i.o
   %i.p = icmp sgt i32 %i.o, 0
@@ -222,11 +222,12 @@ bb.b:                                             ; preds = %bb.a
   %i.ac = sext i32 %i.l to i64
   %i.ad = add nsw i32 %i.k, 1
   %i.ae = icmp sgt i32 %i.n, 0
-  %i.af = zext i32 %i.n to i64                    ; 4 uses
-  %wide.trip.count76 = zext nneg i32 %i.o to i64
+  %7 = zext nneg i32 %i.n to i64
+  %i.af = zext nneg i32 %i.o to i64
+  %wide.trip.count76 = zext i32 %i.n to i64       ; 3 uses
   %min.iters.check = icmp ult i32 %i.n, 8
-  %n.vec = and i64 %i.af, 2147483640              ; 3 uses
-  %cmp.n = icmp eq i64 %n.vec, %i.af
+  %n.vec = and i64 %wide.trip.count76, 2147483640 ; 3 uses
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count76
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %_ZL13activation_ssfiRKN4ncnn3MatE.exit
@@ -248,7 +249,7 @@ _ZN4ncnn3MatD2Ev.exit.lr.ph:                      ; preds = %bb.c
 _ZN4ncnn3MatD2Ev.exit.us:                         ; preds = %_ZN4ncnn3MatD2Ev.exit.lr.ph, %._crit_edge.us
   %indvars.iv73 = phi i64 [ %indvars.iv.next74, %._crit_edge.us ], [ 0, %_ZN4ncnn3MatD2Ev.exit.lr.ph ] ; 3 uses
   %.04064.us = phi i32 [ %.lcssa, %._crit_edge.us ], [ 0, %_ZN4ncnn3MatD2Ev.exit.lr.ph ] ; 2 uses
-  %i.an = mul nuw nsw i64 %indvars.iv73, %i.af
+  %i.an = mul nuw nsw i64 %indvars.iv73, %7
   %i.ao = getelementptr inbounds nuw i8, ptr %i.aj, i64 %i.an ; 2 uses
   %.reass.us = mul i64 %factor.op.mul, %indvars.iv73
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ak, i64 %.reass.us ; 2 uses
@@ -304,13 +305,13 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.bl = mul nsw i32 %i.bk, %i.bh
   %i.bm = add nsw i32 %i.bl, %.162.us             ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.af
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count76
   br i1 %exitcond.not, label %._crit_edge.us, label %scalar.ph, !llvm.loop !89
 
 ._crit_edge.us:                                   ; preds = %scalar.ph, %middle.block
   %.lcssa = phi i32 [ %i.be, %middle.block ], [ %i.bm, %scalar.ph ] ; 2 uses
   %indvars.iv.next74 = add nuw nsw i64 %indvars.iv73, 1 ; 2 uses
-  %exitcond77.not = icmp eq i64 %indvars.iv.next74, %wide.trip.count76
+  %exitcond77.not = icmp eq i64 %indvars.iv.next74, %i.af
   br i1 %exitcond77.not, label %._crit_edge66.loopexit, label %_ZN4ncnn3MatD2Ev.exit.us, !llvm.loop !90
 
 ._crit_edge66.loopexit:                           ; preds = %._crit_edge.us

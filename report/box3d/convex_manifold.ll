@@ -204,8 +204,8 @@ b3NegativeTransformFromSoA.exit619:               ; preds = %.lr.ph.split.us.i, 
   br i1 %exitcond864.not, label %._crit_edge, label %.lr.ph712, !llvm.loop !86
 
 ._crit_edge717:                                   ; preds = %.lr.ph716, %._crit_edge
-  %.0478.lcssa = phi i32 [ 0, %._crit_edge ], [ %i.qv, %.lr.ph716 ] ; 2 uses
-  %i.sw = zext nneg i32 %.0478.lcssa to i64       ; 14 uses
+  %.0478.lcssa = phi i32 [ 0, %._crit_edge ], [ %i.qv, %.lr.ph716 ] ; 3 uses
+  %i.sw = zext nneg i32 %.0478.lcssa to i64       ; 13 uses
   %i.sx = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.sw
   store <4 x float> zeroinitializer, ptr %i.sx, align 4, !tbaa !21
   %i.sy = getelementptr inbounds nuw [4 x i8], ptr %i.t, i64 %i.sw
@@ -244,6 +244,7 @@ b3NegativeTransformFromSoA.exit619:               ; preds = %.lr.ph.split.us.i, 
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %i.to = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   %i.tp = getelementptr inbounds nuw i8, ptr %0, i64 76 ; 2 uses
+  %5 = zext nneg i32 %.0478.lcssa to i64
   %wide.trip.count888 = zext nneg i32 %i.tl to i64
   br label %bb.h
 
@@ -646,7 +647,7 @@ bb.s:                                             ; preds = %.split.3
   %.us-phi745757 = phi float [ %.us-phi745758, %bb.j ], [ %.us-phi745758, %bb.i ], [ %i.abn, %.split.us.3 ], [ %.sroa.0907.12.vec.extract, %bb.o ], [ %.sroa.0907.12.vec.extract915, %bb.s ], [ %i.act, %.split.3 ] ; 2 uses
   %.us-phi746753 = phi float [ %.us-phi746754, %bb.j ], [ %.us-phi746754, %bb.i ], [ %i.abo, %.split.us.3 ], [ %.sroa.0916.12.vec.extract, %bb.o ], [ %.sroa.0916.12.vec.extract924, %bb.s ], [ %i.acu, %.split.3 ] ; 2 uses
   %indvars.iv.next883 = add nuw nsw i64 %indvars.iv882, 4 ; 2 uses
-  %i.acz = icmp samesign ult i64 %indvars.iv.next883, %i.sw
+  %i.acz = icmp samesign ult i64 %indvars.iv.next883, %5
   br i1 %i.acz, label %bb.i, label %._crit_edge751, !llvm.loop !88
 
 ._crit_edge751:                                   ; preds = %.thread, %bb.h

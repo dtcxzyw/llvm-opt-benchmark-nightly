@@ -204,7 +204,8 @@ bb.c:                                             ; preds = %bb.a, %handleAbsEve
 bb.d:                                             ; preds = %bb.c
   %i.h = getelementptr inbounds nuw [24 x i8], ptr %i.c, i64 %indvars.iv ; 4 uses
   %i.i = load i32, ptr %i.b, align 8, !tbaa !106
-  %i.j = or disjoint i64 %indvars.iv, 2149074240
+  %1 = and i64 %indvars.iv, 2145893055
+  %i.j = or disjoint i64 %1, 2149074240
   %i.k = tail call i32 (i32, i64, ...) @ioctl(i32 noundef %i.i, i64 noundef %i.j, ptr noundef nonnull %i.h) #13
   %i.l = icmp slt i32 %i.k, 0
   br i1 %i.l, label %handleAbsEvent.exit, label %bb.e

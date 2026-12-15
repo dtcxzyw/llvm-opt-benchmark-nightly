@@ -205,21 +205,23 @@ optimizeLeaves.exit.preheader:                    ; preds = %._crit_edge.i, %._c
 
 .lr.ph.i:                                         ; preds = %.preheader.i
   %i.bz = getelementptr inbounds nuw [2 x i8], ptr %i.e, i64 %indvars.iv.i ; 5 uses
+  %5 = trunc nuw nsw i64 %indvars.iv.i to i32
   br label %bb.b
 
 bb.b:                                             ; preds = %.epilog-lcssa, %.lr.ph.i
   %i.ca = phi i16 [ %i.bx, %.lr.ph.i ], [ %i.dk, %.epilog-lcssa ] ; 2 uses
   %i.cb = zext i16 %i.ca to i32
   %i.cc = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %i.cb, i1 true)
-  %i.cd = xor i32 %i.cc, 31                       ; 3 uses
-  %i.ce = zext nneg i32 %i.cd to i64              ; 2 uses
+  %i.cd = xor i32 %i.cc, 31                       ; 4 uses
+  %i.ce = zext nneg i32 %i.cd to i64
   %i.cf = shl nuw nsw i64 1, %i.ce                ; 5 uses
   %i.cg = zext i16 %i.ca to i64
   %i.ch = sub nsw i64 %i.cg, %i.cf
-  %5 = add nuw nsw i64 %indvars.iv.i, %i.ce       ; 2 uses
-  %i.ci = getelementptr inbounds nuw [2 x i8], ptr %i.e, i64 %5
+  %6 = add nuw nsw i32 %i.cd, %5
+  %7 = zext nneg i32 %6 to i64                    ; 2 uses
+  %i.ci = getelementptr inbounds nuw [2 x i8], ptr %i.e, i64 %7
   %i.cj = load i16, ptr %i.ci, align 2, !tbaa !14
-  %i.ck = getelementptr inbounds nuw [2 x i8], ptr %i.d, i64 %5 ; 2 uses
+  %i.ck = getelementptr inbounds nuw [2 x i8], ptr %i.d, i64 %7 ; 2 uses
   %i.cl = load i16, ptr %i.ck, align 2, !tbaa !14 ; 2 uses
   %i.cm = add i16 %i.cl, 1
   store i16 %i.cm, ptr %i.ck, align 2, !tbaa !14

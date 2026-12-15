@@ -205,14 +205,16 @@ _ZNSt6vectorIZL22common_params_fit_implPKcP18llama_model_paramsP20llama_context_
 bb.li:                                            ; preds = %._crit_edge1604
   %i.aof = load i64, ptr %i.n, align 8, !tbaa !19 ; 3 uses
   %i.aog = trunc i64 %i.aof to i32
-  %.03161605 = add i32 %i.aog, -1                 ; 2 uses
+  %.03161605 = add i32 %i.aog, -1                 ; 3 uses
   %i.aoh = icmp sgt i32 %.03161605, -1
   br i1 %i.aoh, label %.lr.ph1609, label %._crit_edge1612
 
 .lr.ph1609:                                       ; preds = %bb.li
   %.val549 = load ptr, ptr %27, align 8, !tbaa !135 ; 2 uses
-  %i.aoi = zext nneg i32 %.03161605 to i64        ; 2 uses
-  %i.aoj = getelementptr inbounds nuw [12 x i8], ptr %.val549, i64 %i.aoi
+  %42 = zext nneg i32 %.03161605 to i64           ; 3 uses
+  %i.aoi = zext nneg i32 %.03161605 to i64
+  %43 = sub nsw i64 %42, %i.aoi
+  %i.aoj = getelementptr inbounds nuw [12 x i8], ptr %.val549, i64 %42
   %i.aok = load i32, ptr %i.aoj, align 4, !tbaa !141
   %.not4422382 = icmp eq i32 %i.aok, 0
   br i1 %.not4422382, label %._crit_edge1610, label %.lr.ph2384, !llvm.loop !195
@@ -221,7 +223,7 @@ bb.li:                                            ; preds = %._crit_edge1604
   br label %bb.lj, !llvm.loop !195
 
 bb.lj:                                            ; preds = %.lr.ph2384, %bb.lk
-  %indvars.iv17512383 = phi i64 [ %i.aoi, %.lr.ph2384 ], [ %indvars.iv.next1752, %bb.lk ] ; 3 uses
+  %indvars.iv17512383 = phi i64 [ %42, %.lr.ph2384 ], [ %indvars.iv.next1752, %bb.lk ] ; 3 uses
   %i.aol = icmp sgt i64 %indvars.iv17512383, 0
   br i1 %i.aol, label %bb.lk, label %._crit_edge1612, !llvm.loop !195
 
@@ -240,7 +242,7 @@ bb.lk:                                            ; preds = %bb.lj
   br label %._crit_edge1612, !llvm.loop !195
 
 ._crit_edge1612:                                  ; preds = %bb.lj, %._crit_edge1610, %bb.li
-  %.0317.lcssa = phi i64 [ %.03171606.lcssa, %._crit_edge1610 ], [ %i.aof, %bb.li ], [ 0, %bb.lj ] ; 3 uses
+  %.0317.lcssa = phi i64 [ %.03171606.lcssa, %._crit_edge1610 ], [ %i.aof, %bb.li ], [ %43, %bb.lj ] ; 3 uses
   %i.aoo = invoke noundef i32 @_Z30common_log_get_verbosity_tholdv()
           to label %bb.ll unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 

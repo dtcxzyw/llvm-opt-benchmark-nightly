@@ -30,7 +30,7 @@ $_ZZ15rcGetDirOffsetYiE6offset = comdat any
 ; Function Attrs: nounwind uwtable
 define noundef zeroext i1 @_Z15rcBuildContoursP9rcContextRK20rcCompactHeightfieldfiR12rcContourSeti(ptr noundef %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(96) %1, float noundef %2, i32 noundef %3, ptr nofree noundef nonnull align 8 captures(none) dereferenceable(60) initializes((0, 8), (12, 60)) %4, i32 noundef %5) local_unnamed_addr #0 {
 bb.a:
-  %i.a = load i32, ptr %1, align 8, !tbaa !63     ; 5 uses
+  %i.a = load i32, ptr %1, align 8, !tbaa !63     ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.c = load i32, ptr %i.b, align 4, !tbaa !64   ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
@@ -207,8 +207,9 @@ _ZN9rcContext9stopTimerE12rcTimerLabel.exit:      ; preds = %._crit_edge810.spli
   br i1 %i.ch, label %.preheader763.us.preheader, label %._crit_edge852
 
 .preheader763.us.preheader:                       ; preds = %.preheader763.lr.ph
-  %i.cr = zext nneg i32 %i.a to i64               ; 2 uses
+  %i.cr = zext nneg i32 %i.a to i64
   %wide.trip.count925 = zext nneg i32 %i.c to i64
+  %wide.trip.count920 = zext nneg i32 %i.a to i64
   br label %.preheader763.us
 
 .preheader763.us:                                 ; preds = %.preheader763.us.preheader, %._crit_edge840.us
@@ -611,7 +612,7 @@ bb.dd:                                            ; preds = %.lr.ph818.us, %bb.d
   %.sroa.104.2.lcssa.us = phi ptr [ %.sroa.104.1836.us, %bb.j ], [ %.sroa.104.4.us, %.thread.us ] ; 3 uses
   %.2285.lcssa.us = phi i32 [ %.1284837.us, %bb.j ], [ %.7290.us, %.thread.us ] ; 2 uses
   %indvars.iv.next918 = add nuw nsw i64 %indvars.iv917, 1 ; 2 uses
-  %exitcond921.not = icmp eq i64 %indvars.iv.next918, %i.cr
+  %exitcond921.not = icmp eq i64 %indvars.iv.next918, %wide.trip.count920
   br i1 %exitcond921.not, label %._crit_edge840.us, label %bb.j
 
 .preheader760.us:                                 ; preds = %bb.dc
@@ -1014,7 +1015,7 @@ bb.fb:                                            ; preds = %._crit_edge178.i
   br label %bb.fc
 
 .preheader.loopexit.i.i:                          ; preds = %bb.fc
-  %i.bpx = trunc nuw i64 %indvars.iv.next.i122.i to i32
+  %i.bpx = trunc nuw nsw i64 %indvars.iv.next.i122.i to i32
   br label %.preheader.i.i
 
 .preheader.i.i:                                   ; preds = %.preheader.loopexit.i.i, %.preheader56.i.i
@@ -1025,7 +1026,7 @@ bb.fb:                                            ; preds = %._crit_edge178.i
 
 .lr.ph63.i.i:                                     ; preds = %.preheader.i.i
   %i.bpz = load ptr, ptr %i.bjr, align 8, !tbaa !139
-  %6 = zext i32 %.050.lcssa.i.i to i64
+  %6 = sext i32 %.050.lcssa.i.i to i64
   br label %bb.fd
 
 bb.fc:                                            ; preds = %bb.fc, %.lr.ph.i119.i
@@ -1059,7 +1060,7 @@ bb.fc:                                            ; preds = %bb.fc, %.lr.ph.i119
   br i1 %.not54.not.i.i, label %bb.fc, label %.preheader.loopexit.i.i
 
 ._crit_edge.loopexit.i.i:                         ; preds = %bb.fd
-  %i.bqs = trunc nuw i64 %indvars.iv.next70.i.i to i32
+  %i.bqs = trunc nsw i64 %indvars.iv.next70.i.i to i32
   br label %_ZL13mergeContoursR9rcContourS0_ii.exit.thread.i
 
 _ZL13mergeContoursR9rcContourS0_ii.exit.thread.i: ; preds = %._crit_edge.loopexit.i.i, %.preheader.i.i

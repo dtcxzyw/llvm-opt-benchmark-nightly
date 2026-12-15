@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %bb.u
 
 .preheader4.i.i.preheader:                        ; preds = %bb.w, %.loopexit62.i
   %i.au = phi i8 [ %i.fm, %.loopexit62.i ], [ %i.at, %bb.w ]
-  %.0.i106 = phi ptr [ %i.bg, %.loopexit62.i ], [ %i.ah, %bb.w ] ; 5 uses
+  %.0.i106 = phi ptr [ %i.bg, %.loopexit62.i ], [ %i.ah, %bb.w ] ; 6 uses
   %.026.i105 = phi i32 [ %.1.i, %.loopexit62.i ], [ 0, %bb.w ] ; 3 uses
   br label %.preheader4.i.i
 
@@ -230,13 +230,13 @@ bb.x:                                             ; preds = %.preheader4.i.i, %.
   br i1 %.not.i.i, label %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.thread.i, label %.preheader4.i.i, !llvm.loop !120
 
 .preheader2.i.i:                                  ; preds = %.critedge83.i.i, %.preheader2.i.preheader.i
-  %.154.i = phi i32 [ %i.az, %.critedge83.i.i ], [ 0, %.preheader2.i.preheader.i ] ; 3 uses
-  %indvars.iv42.i.i = phi i64 [ %indvars.iv.next43.i.i, %.critedge83.i.i ], [ %indvars.iv.i.i, %.preheader2.i.preheader.i ] ; 2 uses
-  %.pre.i.i = phi i8 [ %i.bb, %.critedge83.i.i ], [ %i.av, %.preheader2.i.preheader.i ] ; 2 uses
+  %.154.i = phi i32 [ %i.az, %.critedge83.i.i ], [ 0, %.preheader2.i.preheader.i ] ; 4 uses
+  %indvars.iv42.i.i = phi i64 [ %indvars.iv.next43.i.i, %.critedge83.i.i ], [ %indvars.iv.i.i, %.preheader2.i.preheader.i ] ; 4 uses
+  %.pre.i.i = phi i8 [ %i.bb, %.critedge83.i.i ], [ %i.av, %.preheader2.i.preheader.i ]
   switch i8 %.pre.i.i, label %.critedge83.i.i [
-    i8 44, label %.preheader.preheader.i.i
-    i8 59, label %.preheader.preheader.i.i
-    i8 32, label %.preheader.preheader.i.i
+    i8 59, label %.loopexit.i.i
+    i8 44, label %.loopexit.i.i
+    i8 32, label %.loopexit.i.i
   ]
 
 .critedge83.i.i:                                  ; preds = %.preheader2.i.i
@@ -247,17 +247,24 @@ bb.x:                                             ; preds = %.preheader4.i.i, %.
   %.not74.i.i = icmp eq i8 %i.bb, 0
   br i1 %.not74.i.i, label %.loopexit.i.i, label %.preheader2.i.i, !llvm.loop !121
 
-.loopexit.i.i:                                    ; preds = %.critedge83.i.i
-  %i.bc = and i64 %indvars.iv.next43.i.i, 4294967295
-  br label %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.i
+.loopexit.i.i:                                    ; preds = %.critedge83.i.i, %.preheader2.i.i, %.preheader2.i.i, %.preheader2.i.i
+  %.255.ph.i = phi i32 [ %i.az, %.critedge83.i.i ], [ %.154.i, %.preheader2.i.i ], [ %.154.i, %.preheader2.i.i ], [ %.154.i, %.preheader2.i.i ]
+  %.1618.in.i.ph.i = phi i64 [ %indvars.iv.next43.i.i, %.critedge83.i.i ], [ %indvars.iv42.i.i, %.preheader2.i.i ], [ %indvars.iv42.i.i, %.preheader2.i.i ], [ %indvars.iv42.i.i, %.preheader2.i.i ] ; 2 uses
+  %i.bc = and i64 %.1618.in.i.ph.i, 4294967295    ; 3 uses
+  %3 = getelementptr inbounds nuw i8, ptr %.0.i106, i64 %i.bc
+  %4 = load i8, ptr %3, align 1, !tbaa !35        ; 2 uses
+  %.not7722.i.i = icmp eq i8 %4, 0
+  br i1 %.not7722.i.i, label %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.i, label %.preheader.preheader.i.i
 
-.preheader.preheader.i.i:                         ; preds = %.preheader2.i.i, %.preheader2.i.i, %.preheader2.i.i
-  %3 = and i64 %indvars.iv42.i.i, 4294967295
+.preheader.preheader.i.i:                         ; preds = %.loopexit.i.i
+  %5 = shl i64 %.1618.in.i.ph.i, 32
+  %6 = ashr exact i64 %5, 32
   br label %.preheader.i.i
 
 .preheader.i.i:                                   ; preds = %bb.y, %.preheader.preheader.i.i
-  %indvars.iv48.i.i = phi i64 [ %3, %.preheader.preheader.i.i ], [ %indvars.iv.next49.i.i, %bb.y ] ; 2 uses
-  %i.bd = phi i8 [ %.pre.i.i, %.preheader.preheader.i.i ], [ %i.bf, %bb.y ]
+  %indvars.iv48.i.i = phi i64 [ %6, %.preheader.preheader.i.i ], [ %indvars.iv.next49.i.i, %bb.y ]
+  %i.bd = phi i8 [ %4, %.preheader.preheader.i.i ], [ %i.bf, %bb.y ]
+  %7 = phi i64 [ %i.bc, %.preheader.preheader.i.i ], [ %indvars.iv.next49.i.i, %bb.y ]
   switch i8 %i.bd, label %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.i [
     i8 44, label %bb.y
     i8 59, label %bb.y
@@ -265,17 +272,16 @@ bb.x:                                             ; preds = %.preheader4.i.i, %.
   ]
 
 bb.y:                                             ; preds = %.preheader.i.i, %.preheader.i.i, %.preheader.i.i
-  %indvars.iv.next49.i.i = add nuw nsw i64 %indvars.iv48.i.i, 1 ; 3 uses
+  %indvars.iv.next49.i.i = add nuw nsw i64 %indvars.iv48.i.i, 1 ; 4 uses
   %i.be = getelementptr inbounds nuw i8, ptr %.0.i106, i64 %indvars.iv.next49.i.i
   %i.bf = load i8, ptr %i.be, align 1, !tbaa !35  ; 2 uses
   %.not77.i.i = icmp eq i8 %i.bf, 0
   br i1 %.not77.i.i, label %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.i, label %.preheader.i.i, !llvm.loop !122
 
 _ZL12__itt_fsplitPKcS0_PS0_Pi.exit.i:             ; preds = %bb.y, %.preheader.i.i, %.loopexit.i.i
-  %indvars.iv48.i.lcssa.sink.i = phi i64 [ %i.bc, %.loopexit.i.i ], [ %indvars.iv.next49.i.i, %bb.y ], [ %indvars.iv48.i.i, %.preheader.i.i ]
-  %.4.i = phi i32 [ %i.az, %.loopexit.i.i ], [ %.154.i, %.preheader.i.i ], [ %.154.i, %bb.y ]
+  %indvars.iv48.i.lcssa.sink.i = phi i64 [ %i.bc, %.loopexit.i.i ], [ %indvars.iv.next49.i.i, %bb.y ], [ %7, %.preheader.i.i ]
   %i.bg = getelementptr inbounds nuw i8, ptr %.0.i106, i64 %indvars.iv48.i.lcssa.sink.i ; 2 uses
-  %i.bh = call i32 @llvm.smin.i32(i32 %.4.i, i32 254)
+  %i.bh = call i32 @llvm.smin.i32(i32 %.255.ph.i, i32 254)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   %i.bi = sext i32 %i.bh to i64                   ; 2 uses
   %i.bj = call i64 @llvm.umin.i64(i64 %i.bi, i64 253)

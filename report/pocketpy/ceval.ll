@@ -202,22 +202,27 @@ bb.ej:                                            ; preds = %bb.j
 
 bb.ek:                                            ; preds = %bb.j
   %i.ye = load ptr, ptr %i.k, align 8, !tbaa !37
-  %10 = zext i16 %.sroa.5495.0.copyload to i64
-  %11 = shl nuw nsw i64 %10, 1                    ; 2 uses
-  %i.yf = sub nsw i64 0, %11
+  %10 = zext i16 %.sroa.5495.0.copyload to i32
+  %11 = shl nuw nsw i32 %10, 1                    ; 2 uses
+  %12 = zext nneg i32 %11 to i64
+  %i.yf = sub nsw i64 0, %12
   %i.yg = getelementptr inbounds [24 x i8], ptr %i.ye, i64 %i.yf ; 3 uses
   %i.yh = call ptr (...) @py_pushtmp() #11        ; 3 uses
   call void @py_newdict(ptr noundef %i.yh) #11
   %.not1967 = icmp eq i16 %.sroa.5495.0.copyload, 0
-  br i1 %.not1967, label %.loopexit, label %.lr.ph1950
+  br i1 %.not1967, label %.loopexit, label %.lr.ph1950.preheader
+
+.lr.ph1950.preheader:                             ; preds = %bb.ek
+  %13 = zext nneg i32 %11 to i64
+  br label %.lr.ph1950
 
 bb.el:                                            ; preds = %.lr.ph1950
   %indvars.iv.next2229 = add nuw nsw i64 %indvars.iv2228, 2 ; 2 uses
-  %i.yi = icmp samesign ult i64 %indvars.iv.next2229, %11
+  %i.yi = icmp samesign ult i64 %indvars.iv.next2229, %13
   br i1 %i.yi, label %.lr.ph1950, label %.loopexit, !llvm.loop !47
 
-.lr.ph1950:                                       ; preds = %bb.ek, %bb.el
-  %indvars.iv2228 = phi i64 [ %indvars.iv.next2229, %bb.el ], [ 0, %bb.ek ] ; 2 uses
+.lr.ph1950:                                       ; preds = %.lr.ph1950.preheader, %bb.el
+  %indvars.iv2228 = phi i64 [ 0, %.lr.ph1950.preheader ], [ %indvars.iv.next2229, %bb.el ] ; 2 uses
   %i.yj = getelementptr inbounds nuw [24 x i8], ptr %i.yg, i64 %indvars.iv2228 ; 2 uses
   %i.yk = getelementptr inbounds nuw i8, ptr %i.yj, i64 24
   %i.yl = call zeroext i1 @py_dict_setitem(ptr noundef %i.yh, ptr noundef nonnull %i.yj, ptr noundef nonnull %i.yk) #11

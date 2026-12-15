@@ -204,17 +204,20 @@ bb.t:                                             ; preds = %bb.s
 ._crit_edge.loopexit.i:                           ; preds = %bb.t
   %.pre.i = load i32, ptr %i.k, align 4, !tbaa !14 ; 2 uses
   %i.bk = icmp eq i32 %.pre.i, 4
-  %11 = select i1 %i.bk, i64 32, i64 0
+  %11 = select i1 %i.bk, i32 32, i32 0
   %i.bl = icmp eq i32 %.pre.i, 4
   br label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %bb.l
-  %i.bm = phi i1 [ true, %bb.l ], [ %i.bl, %._crit_edge.loopexit.i ]
-  %12 = phi i64 [ 32, %bb.l ], [ %11, %._crit_edge.loopexit.i ] ; 2 uses
-  %.1.lcssa.i = phi i32 [ %.06.i, %bb.l ], [ 0, %._crit_edge.loopexit.i ] ; 2 uses
-  %13 = mul nuw nsw i64 %12, %indvars.iv.i
-  %i.bn = getelementptr inbounds nuw i8, ptr %i.h, i64 %13
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.bn, ptr nonnull align 16 %i.e, i64 %12, i1 false)
+  %i.bm = phi i1 [ %i.bl, %._crit_edge.loopexit.i ], [ true, %bb.l ]
+  %12 = phi i32 [ %11, %._crit_edge.loopexit.i ], [ 32, %bb.l ] ; 2 uses
+  %.1.lcssa.i = phi i32 [ 0, %._crit_edge.loopexit.i ], [ %.06.i, %bb.l ] ; 2 uses
+  %.pre-phi.i = trunc i64 %indvars.iv.i to i32
+  %13 = mul nuw nsw i32 %12, %.pre-phi.i
+  %14 = zext nneg i32 %13 to i64
+  %i.bn = getelementptr inbounds nuw i8, ptr %i.h, i64 %14
+  %15 = zext nneg i32 %12 to i64
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.bn, ptr nonnull align 16 %i.e, i64 %15, i1 false)
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1
   %i.bo = icmp samesign ult i64 %indvars.iv.i, 33
   %i.bp = select i1 %i.bm, i1 %i.bo, i1 false

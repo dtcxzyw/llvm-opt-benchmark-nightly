@@ -204,11 +204,15 @@ commit_list_sort__merge.exit.i:                   ; preds = %bb.j
   %i.ay = lshr i64 %.013.i, 1
   %i.az = and i64 %.013.i, 2
   %.not28.i = icmp eq i64 %i.az, 0
-  br i1 %.not28.i, label %._crit_edge.i, label %.lr.ph.i
+  br i1 %.not28.i, label %._crit_edge.loopexit.i, label %.lr.ph.i
 
-._crit_edge.i:                                    ; preds = %commit_list_sort__merge.exit.i, %.split.i
-  %.124.lcssa9.i = phi ptr [ %.023.i9, %.split.i ], [ %spec.select35.i.i, %commit_list_sort__merge.exit.i ]
-  %.020.lcssa8.i = phi i64 [ 0, %.split.i ], [ %indvars.iv.next.i, %commit_list_sort__merge.exit.i ]
+._crit_edge.loopexit.i:                           ; preds = %commit_list_sort__merge.exit.i
+  %1 = and i64 %indvars.iv.next.i, 4294967295
+  br label %._crit_edge.i
+
+._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %.split.i
+  %.124.lcssa9.i = phi ptr [ %.023.i9, %.split.i ], [ %spec.select35.i.i, %._crit_edge.loopexit.i ]
+  %.020.lcssa8.i = phi i64 [ 0, %.split.i ], [ %1, %._crit_edge.loopexit.i ]
   %i.ba = add i64 %.022.i10, 1                    ; 2 uses
   %i.bb = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.020.lcssa8.i
   store ptr %.124.lcssa9.i, ptr %i.bb, align 8, !tbaa !91

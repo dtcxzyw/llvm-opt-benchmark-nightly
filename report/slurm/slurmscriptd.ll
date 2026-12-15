@@ -202,12 +202,16 @@ bb.d:                                             ; preds = %.lr.ph, %bb.d
   store ptr %i.w, ptr %i.x, align 8
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
   %i.y = load i32, ptr %0, align 8
-  %7 = zext i32 %i.y to i64
-  %8 = icmp samesign ult i64 %indvars.iv.next, %7
-  br i1 %8, label %bb.d, label %._crit_edge, !llvm.loop !21
+  %7 = trunc nsw i64 %indvars.iv.next to i32
+  %8 = icmp ugt i32 %i.y, %7
+  br i1 %8, label %bb.d, label %._crit_edge.loopexit, !llvm.loop !21
 
-._crit_edge:                                      ; preds = %bb.d, %bb.c
-  %.0.lcssa = phi i64 [ 0, %bb.c ], [ %indvars.iv.next, %bb.d ]
+._crit_edge.loopexit:                             ; preds = %bb.d
+  %9 = and i64 %indvars.iv.next, 4294967295
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.c
+  %.0.lcssa = phi i64 [ 0, %bb.c ], [ %9, %._crit_edge.loopexit ]
   %i.z = tail call ptr @xstrdup(ptr noundef %1) #13
   %i.aa = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %.0.lcssa ; 2 uses
   store ptr %i.z, ptr %i.aa, align 8

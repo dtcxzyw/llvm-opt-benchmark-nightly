@@ -205,10 +205,14 @@ bb.an:                                            ; preds = %._crit_edge
 
 .preheader697:                                    ; preds = %bb.an
   %i.gd = icmp sgt i32 %.0451.lcssa, 0
-  br i1 %i.gd, label %.lr.ph762, label %.loopexit698
+  br i1 %i.gd, label %.lr.ph762.preheader, label %.loopexit698
 
-.lr.ph762:                                        ; preds = %.preheader697, %bb.ap
-  %indvars.iv856 = phi i64 [ %indvars.iv.next857, %bb.ap ], [ 0, %.preheader697 ] ; 3 uses
+.lr.ph762.preheader:                              ; preds = %.preheader697
+  %6 = zext nneg i32 %.0451.lcssa to i64
+  br label %.lr.ph762
+
+.lr.ph762:                                        ; preds = %.lr.ph762.preheader, %bb.ap
+  %indvars.iv856 = phi i64 [ 0, %.lr.ph762.preheader ], [ %indvars.iv.next857, %bb.ap ] ; 3 uses
   %i.ge = getelementptr inbounds nuw [8 x i8], ptr %i.cn, i64 %indvars.iv856
   %i.gf = load ptr, ptr %i.ge, align 8, !tbaa !104
   %i.gg = icmp eq ptr %i.gf, %i.ga
@@ -220,8 +224,7 @@ bb.ao:                                            ; preds = %.lr.ph762
 
 bb.ap:                                            ; preds = %.lr.ph762
   %indvars.iv.next857 = add nuw nsw i64 %indvars.iv856, 2 ; 2 uses
-  %6 = trunc nuw i64 %indvars.iv.next857 to i32
-  %7 = icmp sgt i32 %.0451.lcssa, %6
+  %7 = icmp samesign ult i64 %indvars.iv.next857, %6
   br i1 %7, label %.lr.ph762, label %.loopexit698, !llvm.loop !342
 
 .loopexit698.sink.split:                          ; preds = %._crit_edge, %bb.an, %bb.ao
@@ -305,9 +308,9 @@ bb.aw:                                            ; preds = %bb.at
   br i1 %exitcond863.not, label %._crit_edge768, label %bb.aq, !llvm.loop !343
 
 ._crit_edge768:                                   ; preds = %.thread621, %.loopexit698
-  %.4455.lcssa = phi i32 [ %.0451.lcssa, %.loopexit698 ], [ %.6457627, %.thread621 ] ; 4 uses
+  %.4455.lcssa = phi i32 [ %.0451.lcssa, %.loopexit698 ], [ %.6457627, %.thread621 ] ; 3 uses
   %.3429.lcssa = phi i32 [ %.0426.lcssa, %.loopexit698 ], [ %.5431628, %.thread621 ] ; 4 uses
-  %i.hg = sext i32 %.4455.lcssa to i64            ; 2 uses
+  %i.hg = sext i32 %.4455.lcssa to i64            ; 3 uses
   %i.hh = getelementptr inbounds [8 x i8], ptr %i.cn, i64 %i.hg
   store ptr null, ptr %i.hh, align 8, !tbaa !104
   %.not517 = icmp eq i32 %.3429.lcssa, 0
@@ -710,10 +713,9 @@ bb.ch:                                            ; preds = %bb.bf
 
 bb.ci:                                            ; preds = %bb.ch, %bb.cg
   %.9435.ph = phi i32 [ %i.pe, %bb.cg ], [ %.6432791, %bb.ch ]
-  %indvars.iv.next868 = add nuw nsw i64 %indvars.iv867, 2 ; 2 uses
-  %8 = trunc nuw i64 %indvars.iv.next868 to i32   ; 2 uses
-  %9 = icmp sgt i32 %.4455.lcssa, %8
-  br i1 %9, label %bb.bf, label %.thread675, !llvm.loop !353
+  %indvars.iv.next868 = add nuw nsw i64 %indvars.iv867, 2 ; 3 uses
+  %8 = icmp slt i64 %indvars.iv.next868, %i.hg
+  br i1 %8, label %bb.bf, label %.thread675.loopexit, !llvm.loop !353
 
 bb.cj:                                            ; preds = %.loopexit687
   %i.pf = trunc nuw nsw i64 %indvars.iv867 to i32
@@ -721,8 +723,12 @@ bb.cj:                                            ; preds = %.loopexit687
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
   br label %.thread675
 
-.thread675:                                       ; preds = %bb.ci, %.loopexit695, %bb.cj, %._crit_edge768
-  %.10446 = phi i32 [ 0, %._crit_edge768 ], [ %i.pg, %bb.cj ], [ 0, %.loopexit695 ], [ %8, %bb.ci ] ; 2 uses
+.thread675.loopexit:                              ; preds = %bb.ci
+  %9 = trunc nsw i64 %indvars.iv.next868 to i32
+  br label %.thread675
+
+.thread675:                                       ; preds = %.thread675.loopexit, %.loopexit695, %bb.cj, %._crit_edge768
+  %.10446 = phi i32 [ 0, %._crit_edge768 ], [ %i.pg, %bb.cj ], [ 0, %.loopexit695 ], [ %9, %.thread675.loopexit ] ; 2 uses
   %i.ph = icmp slt i32 %.10446, %.4455.lcssa
   br i1 %i.ph, label %.lr.ph796.preheader, label %.preheader686
 
@@ -1125,7 +1131,7 @@ is_rfc3986_uri_char.exit:                         ; preds = %bb.ai, %bb.ai, %bb.
   br label %._crit_edge
 
 ._crit_edge.loopexit172:                          ; preds = %is_rfc3986_uri_char.exit
-  %i.bi = trunc nuw i64 %indvars.iv.next185 to i32
+  %i.bi = trunc nsw i64 %indvars.iv.next185 to i32
   br label %._crit_edge
 
 ._crit_edge.loopexit173:                          ; preds = %is_rfc3986_uri_char.exit.us.us
@@ -1133,7 +1139,7 @@ is_rfc3986_uri_char.exit:                         ; preds = %bb.ai, %bb.ai, %bb.
   br label %._crit_edge
 
 ._crit_edge.loopexit175:                          ; preds = %is_rfc3986_uri_char.exit.us
-  %i.bk = trunc nuw i64 %indvars.iv.next to i32
+  %i.bk = trunc nsw i64 %indvars.iv.next to i32
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.b, %._crit_edge.loopexit175, %._crit_edge.loopexit173, %._crit_edge.loopexit172, %._crit_edge.loopexit

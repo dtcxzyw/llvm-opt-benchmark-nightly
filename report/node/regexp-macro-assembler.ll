@@ -202,7 +202,8 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.l
   %i.ef = shl nuw nsw i64 %i.ed, 1
-  %i.eg = getelementptr inbounds nuw i8, ptr %i.du, i64 %i.ef
+  %2 = and i64 %i.ef, 4294967294
+  %i.eg = getelementptr inbounds nuw i8, ptr %i.du, i64 %2
   %.0.copyload.i.i30.i = load i16, ptr %i.eg, align 1
   %i.eh = zext i16 %.0.copyload.i.i30.i to i32
   %i.ei = getelementptr inbounds nuw i8, ptr %i.dw, i64 4

@@ -202,9 +202,10 @@ bb.j:                                             ; preds = %.lr.ph, %bb.j
   %i.ah = getelementptr inbounds nuw [2 x i8], ptr %i.l, i64 %i.ag
   %i.ai = load i16, ptr %i.ah, align 2, !tbaa !92
   %i.aj = mul nuw i32 %.01121, %i.ad
-  %1 = zext i32 %i.aj to i64
-  %2 = getelementptr inbounds nuw [2 x i8], ptr %i.ac, i64 %indvars.iv
-  %i.ak = getelementptr inbounds nuw [2 x i8], ptr %2, i64 %1
+  %1 = trunc nuw nsw i64 %indvars.iv to i32
+  %2 = add nuw i32 %i.aj, %1
+  %3 = zext i32 %2 to i64
+  %i.ak = getelementptr inbounds nuw [2 x i8], ptr %i.ac, i64 %3
   store i16 %i.ai, ptr %i.ak, align 2, !tbaa !92
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.al = load i16, ptr %i.b, align 2, !tbaa !77  ; 2 uses

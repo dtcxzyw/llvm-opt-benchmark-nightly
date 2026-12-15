@@ -205,10 +205,11 @@ bb.e:                                             ; preds = %bb.d
 
 .lr.ph41.preheader:                               ; preds = %bb.j
   %i.k = zext nneg i32 %0 to i64                  ; 4 uses
-  %i.l = add i32 %1, %0
-  %i.m = and i32 %i.l, 1
+  %i.l = add i32 %1, 1                            ; 2 uses
+  %2 = sub i32 %i.l, %0
+  %i.m = and i32 %2, 1
   %lcmp.mod.not.not = icmp eq i32 %i.m, 0
-  br i1 %lcmp.mod.not.not, label %.lr.ph41.prol, label %.lr.ph41.prol.loopexit
+  br i1 %lcmp.mod.not.not, label %.lr.ph41.prol.loopexit, label %.lr.ph41.prol
 
 .lr.ph41.prol:                                    ; preds = %.lr.ph41.preheader
   %i.n = getelementptr inbounds nuw [4 x i8], ptr @PausedIOThreads, i64 %i.k
@@ -287,7 +288,7 @@ bb.k:                                             ; preds = %.preheader, %bb.k
   br i1 %.not31, label %.loopexit, label %bb.k, !llvm.loop !184
 
 .loopexit:                                        ; preds = %bb.k, %.lr.ph41
-  %indvars.iv.next44 = add nuw nsw i64 %indvars.iv43, 1 ; 3 uses
+  %indvars.iv.next44 = add nuw nsw i64 %indvars.iv43, 1 ; 2 uses
   %i.al = getelementptr inbounds nuw [4 x i8], ptr @PausedIOThreads, i64 %indvars.iv.next44
   %i.am = load i32, ptr %i.al, align 4, !tbaa !19
   %i.an = icmp sgt i32 %i.am, 1
@@ -304,10 +305,10 @@ bb.l:                                             ; preds = %bb.l, %.preheader.1
   br i1 %.not31.1, label %.loopexit.1, label %bb.l, !llvm.loop !184
 
 .loopexit.1:                                      ; preds = %bb.l, %.loopexit
-  %indvars.iv.next44.1 = add nuw nsw i64 %indvars.iv43, 2
-  %i.ar = trunc nuw i64 %indvars.iv.next44 to i32
-  %.not30.not.1 = icmp sgt i32 %1, %i.ar
-  br i1 %.not30.not.1, label %.lr.ph41, label %.loopexit35, !llvm.loop !186
+  %indvars.iv.next44.1 = add nuw nsw i64 %indvars.iv43, 2 ; 2 uses
+  %i.ar = trunc i64 %indvars.iv.next44.1 to i32
+  %exitcond47.not.1 = icmp eq i32 %i.l, %i.ar
+  br i1 %exitcond47.not.1, label %.loopexit35, label %.lr.ph41, !llvm.loop !186
 
 .loopexit35:                                      ; preds = %.lr.ph41.prol.loopexit, %.loopexit.1, %bb.a
   ret void

@@ -202,23 +202,24 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e
   %i.s = load i8, ptr %i.l, align 8, !tbaa !18
   %i.t = zext i8 %i.s to i64
-  %i.u = add nuw nsw i64 %indvars.iv, %i.t        ; 2 uses
+  %i.u = add nuw nsw i64 %indvars.iv, %i.t
+  %3 = and i64 %i.u, 4294967295                   ; 2 uses
   %i.v = tail call i64 @OPENSSL_sk_num(ptr noundef nonnull %i.q) #5
-  %.not.i19 = icmp ugt i64 %i.v, %i.u
+  %.not.i19 = icmp ugt i64 %i.v, %3
   br i1 %.not.i19, label %bb.g, label %CRYPTO_get_ex_data.exit
 
 bb.g:                                             ; preds = %bb.f
   %i.w = load ptr, ptr %2, align 8, !tbaa !21
-  %i.x = tail call ptr @OPENSSL_sk_value(ptr noundef %i.w, i64 noundef range(i64 0, 2147483648) %i.u) #5
+  %i.x = tail call ptr @OPENSSL_sk_value(ptr noundef %i.w, i64 noundef range(i64 0, 2147483648) %3) #5
   br label %CRYPTO_get_ex_data.exit
 
 CRYPTO_get_ex_data.exit:                          ; preds = %bb.e, %bb.f, %bb.g
   %.0.i20 = phi ptr [ %i.x, %bb.g ], [ null, %bb.f ], [ null, %bb.e ]
+  %.pre-phi = trunc i64 %indvars.iv to i32
   %i.y = load ptr, ptr %i.o, align 8, !tbaa !13
   %i.z = load i8, ptr %i.l, align 8, !tbaa !18
   %i.aa = zext i8 %i.z to i32
-  %3 = trunc nuw nsw i64 %indvars.iv to i32
-  %i.ab = add nuw nsw i32 %3, %i.aa
+  %i.ab = add nuw nsw i32 %.pre-phi, %i.aa
   %i.ac = load i64, ptr %i.n, align 8, !tbaa !11
   %i.ad = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !12

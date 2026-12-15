@@ -174,24 +174,25 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEmm.exit: ; preds = %
   br label %.lr.ph45
 
 .lr.ph45:                                         ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEmm.exit, %bb.d
-  %.027 = phi i32 [ %i.l, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEmm.exit ], [ %i.c, %bb.d ]
-  %i.m = add nsw i32 %.027, -1                    ; 2 uses
+  %.027 = phi i32 [ %i.l, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEmm.exit ], [ %i.c, %bb.d ] ; 2 uses
+  %i.m = add nsw i32 %.027, -1
   %i.n = load i64, ptr %i.a, align 8, !tbaa !22   ; 4 uses
+  %1 = zext nneg i32 %.027 to i64
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph45, %bb.g
-  %.044 = phi i32 [ %i.m, %.lr.ph45 ], [ %2, %bb.g ] ; 5 uses
-  %1 = zext nneg i32 %.044 to i64                 ; 3 uses
-  %.not.i29 = icmp ugt i64 %i.n, %1
+  %indvars.iv54.in = phi i64 [ %1, %.lr.ph45 ], [ %indvars.iv54, %bb.g ] ; 3 uses
+  %indvars.iv54 = add nsw i64 %indvars.iv54.in, -1 ; 5 uses
+  %.not.i29 = icmp ugt i64 %i.n, %indvars.iv54
   br i1 %.not.i29, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm.exit30, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  tail call void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.48, i64 noundef %1, i64 noundef %i.n) #28
+  tail call void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.48, i64 noundef %indvars.iv54, i64 noundef %i.n) #28
   unreachable
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm.exit30: ; preds = %bb.e
   %i.o = load ptr, ptr %0, align 8, !tbaa !19     ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 %1
+  %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 %indvars.iv54
   %i.q = load i8, ptr %i.p, align 1, !tbaa !20
   switch i8 %i.q, label %.critedge2 [
     i8 32, label %bb.g
@@ -203,27 +204,26 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm.exit30: ; preds = %bb
   ]
 
 bb.g:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm.exit30, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm.exit30, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm.exit30, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm.exit30, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm.exit30, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm.exit30
-  %2 = add nsw i32 %.044, -1
-  %3 = icmp sgt i32 %.044, 0
-  br i1 %3, label %bb.e, label %.critedge2.thread, !llvm.loop !43
+  %2 = icmp samesign ugt i64 %indvars.iv54.in, 1
+  br i1 %2, label %bb.e, label %.critedge2.thread, !llvm.loop !43
 
 .critedge2:                                       ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE2atEm.exit30
-  %.not34 = icmp eq i32 %.044, %i.m
+  %3 = trunc nuw nsw i64 %indvars.iv54 to i32
+  %.not34 = icmp eq i32 %i.m, %3
   br i1 %.not34, label %.critedge2.thread, label %bb.h
 
 bb.h:                                             ; preds = %.critedge2
-  %4 = add nuw nsw i32 %.044, 1
-  %5 = zext nneg i32 %4 to i64                    ; 4 uses
-  %i.r = icmp ult i64 %i.n, %5
+  %4 = and i64 %indvars.iv54.in, 4294967295       ; 4 uses
+  %i.r = icmp ult i64 %i.n, %4
   br i1 %i.r, label %bb.i, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEmm.exit32
 
 bb.i:                                             ; preds = %bb.h
-  tail call void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.45, ptr noundef nonnull @.str.49, i64 noundef %5, i64 noundef %i.n) #28
+  tail call void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.45, ptr noundef nonnull @.str.49, i64 noundef %4, i64 noundef %i.n) #28
   unreachable
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5eraseEmm.exit32: ; preds = %bb.h
-  store i64 %5, ptr %i.a, align 8, !tbaa !22
-  %i.s = getelementptr inbounds nuw i8, ptr %i.o, i64 %5
+  store i64 %4, ptr %i.a, align 8, !tbaa !22
+  %i.s = getelementptr inbounds nuw i8, ptr %i.o, i64 %4
   store i8 0, ptr %i.s, align 1, !tbaa !20
   br label %.critedge2.thread
 
@@ -626,20 +626,20 @@ declare noundef nonnull align 8 dereferenceable(56) ptr @_ZN6google8protobuf8int
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: write) uwtable
 define noundef ptr @_ZN6google8protobuf23InternalFastHexToBufferEmPci(i64 noundef %0, ptr nofree noundef returned writeonly captures(ret: address, provenance) %1, i32 noundef %2) local_unnamed_addr #12 {
 bb.a:
-  %i.a = sext i32 %2 to i64
+  %i.a = sext i32 %2 to i64                       ; 4 uses
   %i.b = getelementptr inbounds i8, ptr %1, i64 %i.a
   store i8 0, ptr %i.b, align 1, !tbaa !20
   %i.c = icmp sgt i32 %2, 0
   br i1 %i.c, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %3 = zext nneg i32 %2 to i64                    ; 3 uses
-  %xtraiter = and i64 %3, 3                       ; 2 uses
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  %xtraiter = and i64 %i.a, 3
+  %3 = and i32 %2, 3
+  %lcmp.mod.not = icmp eq i32 %3, 0
   br i1 %lcmp.mod.not, label %.lr.ph.prol.loopexit, label %.lr.ph.prol
 
 .lr.ph.prol:                                      ; preds = %.lr.ph.preheader, %.lr.ph.prol
-  %indvars.iv.prol = phi i64 [ %indvars.iv.next.prol, %.lr.ph.prol ], [ %3, %.lr.ph.preheader ]
+  %indvars.iv.prol = phi i64 [ %indvars.iv.next.prol, %.lr.ph.prol ], [ %i.a, %.lr.ph.preheader ]
   %.0910.prol = phi i64 [ %i.h, %.lr.ph.prol ], [ %0, %.lr.ph.preheader ] ; 2 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.prol ], [ 0, %.lr.ph.preheader ]
   %indvars.iv.next.prol = add nsw i64 %indvars.iv.prol, -1 ; 3 uses
@@ -654,7 +654,7 @@ bb.a:
   br i1 %prol.iter.cmp.not, label %.lr.ph.prol.loopexit, label %.lr.ph.prol, !llvm.loop !89
 
 .lr.ph.prol.loopexit:                             ; preds = %.lr.ph.prol, %.lr.ph.preheader
-  %indvars.iv.unr = phi i64 [ %3, %.lr.ph.preheader ], [ %indvars.iv.next.prol, %.lr.ph.prol ]
+  %indvars.iv.unr = phi i64 [ %i.a, %.lr.ph.preheader ], [ %indvars.iv.next.prol, %.lr.ph.prol ]
   %.0910.unr = phi i64 [ %0, %.lr.ph.preheader ], [ %i.h, %.lr.ph.prol ]
   %i.i = icmp ult i32 %2, 4
   br i1 %i.i, label %._crit_edge, label %.lr.ph
@@ -1057,16 +1057,20 @@ bb.a:
   br i1 %.not, label %.preheader367, label %.preheader374
 
 .preheader374:                                    ; preds = %bb.a
-  br i1 %i.a, label %.lr.ph, label %.preheader.thread
+  br i1 %i.a, label %.lr.ph.preheader, label %.preheader.thread
+
+.lr.ph.preheader:                                 ; preds = %.preheader374
+  %5 = sext i32 %3 to i64
+  br label %.lr.ph
 
 .preheader367:                                    ; preds = %bb.a
   br i1 %i.a, label %.lr.ph549, label %.preheader.thread829
 
-.lr.ph:                                           ; preds = %.preheader374, %bb.s
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.s ], [ 0, %.preheader374 ] ; 6 uses
-  %.0212533 = phi ptr [ %.5, %bb.s ], [ %0, %.preheader374 ] ; 6 uses
-  %.0214532 = phi i32 [ %i.cd, %bb.s ], [ 0, %.preheader374 ] ; 3 uses
-  %.0248530 = phi i32 [ %.5253, %bb.s ], [ %1, %.preheader374 ] ; 2 uses
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.s
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.s ] ; 6 uses
+  %.0212533 = phi ptr [ %0, %.lr.ph.preheader ], [ %.5, %bb.s ] ; 6 uses
+  %.0214532 = phi i32 [ 0, %.lr.ph.preheader ], [ %i.cd, %bb.s ] ; 3 uses
+  %.0248530 = phi i32 [ %1, %.lr.ph.preheader ], [ %.5253, %bb.s ] ; 2 uses
   %i.b = load i8, ptr %.0212533, align 1, !tbaa !20 ; 2 uses
   %.not304 = icmp eq i8 %i.b, 0
   br i1 %.not304, label %bb.e, label %bb.b
@@ -1253,9 +1257,8 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   %.1225 = phi i32 [ %i.br, %bb.p ], [ 0, %bb.q ]
   %.2216 = phi i32 [ %i.bu, %bb.p ], [ %i.ad, %bb.q ] ; 3 uses
   %.5 = phi ptr [ %i.bk, %bb.p ], [ %i.bw, %bb.q ] ; 2 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 3 ; 2 uses
-  %5 = trunc nuw i64 %indvars.iv.next to i32      ; 2 uses
-  %6 = icmp slt i32 %3, %5
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 3 ; 3 uses
+  %6 = icmp sgt i64 %indvars.iv.next, %5
   br i1 %6, label %_ZN6google8protobuf13ascii_isspaceEc.exit318, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
@@ -1271,7 +1274,7 @@ bb.s:                                             ; preds = %bb.r
   %i.ce = trunc i32 %i.cd to i8
   store i8 %i.ce, ptr %i.by, align 1, !tbaa !20
   %i.cf = icmp sgt i32 %.5253, 3
-  br i1 %i.cf, label %.lr.ph, label %.loopexit368, !llvm.loop !106
+  br i1 %i.cf, label %.lr.ph, label %.loopexit368.loopexit619, !llvm.loop !106
 
 .lr.ph549:                                        ; preds = %.preheader367, %bb.ad
   %.6548 = phi ptr [ %.11, %bb.ad ], [ %0, %.preheader367 ] ; 6 uses
@@ -1450,13 +1453,17 @@ bb.ad:                                            ; preds = %.loopexit361, %bb.a
   %i.eu = icmp sgt i32 %.11259, 3
   br i1 %i.eu, label %.lr.ph549, label %.loopexit368, !llvm.loop !107
 
-.loopexit368:                                     ; preds = %bb.s, %bb.ad
-  %.12260 = phi i32 [ %.11259, %bb.ad ], [ %.5253, %bb.s ] ; 2 uses
-  %.4244 = phi i32 [ %.3243, %bb.ad ], [ %.1241, %bb.s ]
-  %.2235 = phi i32 [ %i.et, %bb.ad ], [ %5, %bb.s ] ; 2 uses
-  %.4228 = phi i32 [ %.3227, %bb.ad ], [ %.1225, %bb.s ] ; 2 uses
-  %.6220 = phi i32 [ %.5219, %bb.ad ], [ %i.cd, %bb.s ] ; 2 uses
-  %.12 = phi ptr [ %.11, %bb.ad ], [ %.5, %bb.s ] ; 2 uses
+.loopexit368.loopexit619:                         ; preds = %bb.s
+  %7 = trunc nsw i64 %indvars.iv.next to i32
+  br label %.loopexit368
+
+.loopexit368:                                     ; preds = %bb.ad, %.loopexit368.loopexit619
+  %.12260 = phi i32 [ %.5253, %.loopexit368.loopexit619 ], [ %.11259, %bb.ad ] ; 2 uses
+  %.4244 = phi i32 [ %.1241, %.loopexit368.loopexit619 ], [ %.3243, %bb.ad ]
+  %.2235 = phi i32 [ %7, %.loopexit368.loopexit619 ], [ %i.et, %bb.ad ] ; 2 uses
+  %.4228 = phi i32 [ %.1225, %.loopexit368.loopexit619 ], [ %.3227, %bb.ad ] ; 2 uses
+  %.6220 = phi i32 [ %i.cd, %.loopexit368.loopexit619 ], [ %.5219, %bb.ad ] ; 2 uses
+  %.12 = phi ptr [ %.5, %.loopexit368.loopexit619 ], [ %.11, %bb.ad ] ; 2 uses
   %.4244.fr = freeze i32 %.4244
   %i.ev = icmp slt i32 %.4244.fr, 0
   br i1 %i.ev, label %switch.early.test, label %_ZN6google8protobuf13ascii_isspaceEc.exit318.thread

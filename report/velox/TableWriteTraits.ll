@@ -205,7 +205,7 @@ bb.az:                                            ; preds = %.body29, %bb.aw
 
 bb.ba:                                            ; preds = %bb.y
   %i.eh = load ptr, ptr %2, align 8, !tbaa !367
-  %i.ei = trunc nuw i64 %indvars.iv to i32
+  %i.ei = trunc i64 %indvars.iv to i32
   %i.ej = add i32 %i.ei, -3
   %i.ek = invoke noundef nonnull align 8 dereferenceable(16) ptr @_ZN8facebook5velox9RowVector7childAtEj(ptr noundef nonnull align 8 dereferenceable(152) %i.eh, i32 noundef %i.ej)
           to label %bb.bb unwind label %bb.h      ; 3 uses
@@ -262,8 +262,9 @@ _ZNSt6vectorISt10shared_ptrIN8facebook5velox10BaseVectorEESaIS4_EE9push_backERKS
   %i.fd = ptrtoint ptr %i.fb to i64
   %i.fe = sub i64 %i.fc, %i.fd                    ; 2 uses
   %i.ff = lshr exact i64 %i.fe, 4
-  %16 = and i64 %i.ff, 4294967295
-  %i.fg = icmp samesign ult i64 %indvars.iv.next, %16
+  %16 = trunc i64 %i.ff to i32
+  %17 = trunc nsw i64 %indvars.iv.next to i32
+  %i.fg = icmp ult i32 %17, %16
   br i1 %i.fg, label %bb.i, label %._crit_edge, !llvm.loop !630
 
 bb.bh:                                            ; preds = %.noexc

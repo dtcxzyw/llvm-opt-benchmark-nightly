@@ -205,8 +205,9 @@ bb.a:
   br i1 %i.d, label %.lr.ph18.split.us.preheader, label %.lr.ph18.split
 
 .lr.ph18.split.us.preheader:                      ; preds = %.lr.ph18
-  %i.f = zext nneg i32 %1 to i64                  ; 2 uses
+  %i.f = zext nneg i32 %1 to i64
   %wide.trip.count26 = zext nneg i32 %i.b to i64
+  %wide.trip.count = zext nneg i32 %1 to i64
   br label %.lr.ph18.split.us
 
 .lr.ph18.split.us:                                ; preds = %.lr.ph18.split.us.preheader, %._crit_edge.us
@@ -232,7 +233,7 @@ bb.c:                                             ; preds = %.lr.ph.us, %bb.c
   tail call void @Extra_PrintBinary2(ptr noundef %i.j, ptr noundef %i.l, i32 noundef 64) #37
   tail call void (i32, ptr, ...) @Abc_Print(i32 poison, ptr noundef nonnull @.str.2)
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond22.not = icmp eq i64 %indvars.iv.next, %i.f
+  %exitcond22.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond22.not, label %._crit_edge.us, label %bb.c, !llvm.loop !209
 
 ._crit_edge.us:                                   ; preds = %bb.c

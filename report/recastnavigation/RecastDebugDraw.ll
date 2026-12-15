@@ -35,12 +35,13 @@ bb.b:                                             ; preds = %bb.a
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 32
   %i.p = load ptr, ptr %i.o, align 8
   tail call void %i.p(ptr noundef nonnull align 8 dereferenceable(8) %0, i32 noundef 2, float noundef 1.000000e+00) #6, !call_target !24
-  %8 = mul nsw i32 %5, 3
   %i.q = icmp sgt i32 %5, 0
   br i1 %i.q, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.b
+  %8 = mul nuw nsw i32 %5, 3
   %.not = icmp eq ptr %6, null
+  %9 = zext nneg i32 %8 to i64
   %i.r = insertelement <2 x float> poison, float %7, i64 0
   %i.s = shufflevector <2 x float> %i.r, <2 x float> poison, <2 x i32> zeroinitializer ; 3 uses
   br label %bb.c
@@ -175,8 +176,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.dg = load ptr, ptr %i.df, align 8
   call void %i.dg(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %i.bk, i32 noundef %.073, ptr noundef nonnull %i.c) #6, !call_target !42
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 3 ; 2 uses
-  %9 = trunc nuw i64 %indvars.iv.next to i32
-  %10 = icmp sgt i32 %8, %9
+  %10 = icmp samesign ult i64 %indvars.iv.next, %9
   br i1 %10, label %bb.c, label %._crit_edge
 
 bb.h:                                             ; preds = %bb.a, %._crit_edge
@@ -219,11 +219,12 @@ bb.b:                                             ; preds = %bb.a
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 32
   %i.s = load ptr, ptr %i.r, align 8
   tail call void %i.s(ptr noundef nonnull align 8 dereferenceable(8) %0, i32 noundef 2, float noundef 1.000000e+00) #6, !call_target !24
-  %8 = mul nsw i32 %5, 3
   %i.t = icmp sgt i32 %5, 0
   br i1 %i.t, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.b
+  %8 = mul nuw nsw i32 %5, 3
+  %9 = zext nneg i32 %8 to i64
   %i.u = insertelement <2 x float> poison, float %7, i64 0
   %i.v = shufflevector <2 x float> %i.u, <2 x float> poison, <2 x i32> zeroinitializer ; 3 uses
   br label %bb.c
@@ -352,8 +353,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %i.dh = load ptr, ptr %i.dg, align 8
   call void %i.dh(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %i.bl, i32 noundef %.073, ptr noundef nonnull %i.c) #6, !call_target !42
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 3 ; 2 uses
-  %9 = trunc nuw i64 %indvars.iv.next to i32
-  %10 = icmp sgt i32 %8, %9
+  %10 = icmp samesign ult i64 %indvars.iv.next, %9
   br i1 %10, label %bb.c, label %._crit_edge
 
 bb.g:                                             ; preds = %bb.a, %._crit_edge
@@ -376,7 +376,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = load <1 x float>, ptr %i.c, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 36
   %i.f = load float, ptr %i.e, align 4, !tbaa !49 ; 2 uses
-  %i.g = load i32, ptr %1, align 8, !tbaa !50     ; 2 uses
+  %i.g = load i32, ptr %1, align 8, !tbaa !50     ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.i = load i32, ptr %i.h, align 4, !tbaa !51   ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
@@ -396,8 +396,9 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.n, label %.preheader.preheader, label %._crit_edge50.split
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
-  %i.r = zext nneg i32 %i.g to i64                ; 2 uses
+  %i.r = zext nneg i32 %i.g to i64
   %wide.trip.count55 = zext nneg i32 %i.i to i64
+  %wide.trip.count = zext nneg i32 %i.g to i64
   %i.s = shufflevector <1 x float> %i.d, <1 x float> poison, <2 x i32> zeroinitializer ; 2 uses
   br label %.preheader
 
@@ -465,7 +466,7 @@ bb.d:                                             ; preds = %.lr.ph, %bb.d
 
 ._crit_edge:                                      ; preds = %bb.d, %bb.c
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.r
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge48, label %bb.c
 
 bb.e:                                             ; preds = %bb.a, %._crit_edge50.split
@@ -492,7 +493,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = load <1 x float>, ptr %i.c, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 36
   %i.f = load float, ptr %i.e, align 4, !tbaa !49 ; 2 uses
-  %i.g = load i32, ptr %1, align 8, !tbaa !50     ; 2 uses
+  %i.g = load i32, ptr %1, align 8, !tbaa !50     ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.i = load i32, ptr %i.h, align 4, !tbaa !51   ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
@@ -512,8 +513,9 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.n, label %.preheader.preheader, label %._crit_edge55.split
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
-  %i.r = zext nneg i32 %i.g to i64                ; 2 uses
+  %i.r = zext nneg i32 %i.g to i64
   %wide.trip.count60 = zext nneg i32 %i.i to i64
+  %wide.trip.count = zext nneg i32 %i.g to i64
   %i.s = shufflevector <1 x float> %i.d, <1 x float> poison, <2 x i32> zeroinitializer ; 2 uses
   br label %.preheader
 
@@ -616,7 +618,7 @@ bb.g:                                             ; preds = %bb.d, %bb.e, %bb.f
 
 ._crit_edge:                                      ; preds = %bb.g, %bb.c
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.r
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge53, label %bb.c
 
 bb.h:                                             ; preds = %bb.a, %._crit_edge55.split
@@ -1019,7 +1021,7 @@ bb.a:
   %i.c = load <2 x float>, ptr %i.a, align 8, !tbaa !35
   %i.d = shufflevector <2 x float> %i.c, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
-  %i.f = load i32, ptr %i.e, align 8, !tbaa !98   ; 2 uses
+  %i.f = load i32, ptr %i.e, align 8, !tbaa !98   ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 36 ; 2 uses
   %i.h = load i32, ptr %i.g, align 4, !tbaa !99   ; 3 uses
   %i.i = add nsw i32 %2, 1
@@ -1114,8 +1116,9 @@ bb.a:
   br i1 %brmerge, label %._crit_edge110.split, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
-  %i.cb = zext nneg i32 %i.f to i64               ; 2 uses
+  %i.cb = zext nneg i32 %i.f to i64
   %wide.trip.count116 = zext nneg i32 %i.h to i64
+  %wide.trip.count = zext nneg i32 %i.f to i64
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge
@@ -1416,7 +1419,7 @@ bb.m:                                             ; preds = %bb.j, %bb.k, %bb.l
   %i.iz = load ptr, ptr %i.iy, align 8
   tail call void %i.iz(ptr noundef nonnull align 8 dereferenceable(8) %0, float noundef %i.it, float noundef %i.in, float noundef %i.io, i32 noundef %.0) #6, !call_target !74
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.cb
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %bb.j
 }
 
@@ -1819,7 +1822,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %.not175, label %bb.k, label %._crit_edge248
 
 bb.k:                                             ; preds = %bb.j
-  %.not176 = icmp samesign ult i64 %i.fd, %i.ds
+  %.not176 = icmp samesign ult i64 %i.fd, %i.dr
   br i1 %.not176, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
@@ -1888,7 +1891,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   br label %._crit_edge248
 
 ._crit_edge248:                                   ; preds = %bb.j, %bb.m
-  %exitcond226.not = icmp eq i64 %i.fd, %i.dr
+  %exitcond226.not = icmp eq i64 %i.fd, %i.ds
   br i1 %exitcond226.not, label %._crit_edge, label %bb.i
 
 ._crit_edge:                                      ; preds = %._crit_edge248, %bb.i
@@ -1941,7 +1944,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %i.ic, label %._crit_edge249, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %.not173 = icmp samesign ult i64 %.pre250, %i.et
+  %.not173 = icmp samesign ult i64 %.pre250, %i.es
   br i1 %.not173, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
@@ -2013,7 +2016,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   br label %._crit_edge249
 
 ._crit_edge249:                                   ; preds = %bb.o, %bb.r
-  %exitcond237.not = icmp eq i64 %.pre250, %i.es
+  %exitcond237.not = icmp eq i64 %.pre250, %i.et
   br i1 %exitcond237.not, label %._crit_edge197, label %bb.n
 
 ._crit_edge197:                                   ; preds = %._crit_edge249, %bb.n

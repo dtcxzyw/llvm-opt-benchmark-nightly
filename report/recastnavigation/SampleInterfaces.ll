@@ -204,9 +204,10 @@ bb.c:                                             ; preds = %bb.a
   br label %.preheader25
 
 .preheader25:                                     ; preds = %bb.c, %bb.d
-  %.02129 = phi i32 [ 64, %bb.c ], [ %i.ba, %bb.d ] ; 6 uses
+  %.02129 = phi i32 [ 64, %bb.c ], [ %i.ba, %bb.d ] ; 7 uses
   %.02228 = phi i32 [ 0, %bb.c ], [ %i.bb, %bb.d ] ; 2 uses
-  %i.s = zext nneg i32 %.02129 to i64             ; 7 uses
+  %1 = zext nneg i32 %.02129 to i64
+  %i.s = zext nneg i32 %.02129 to i64             ; 6 uses
   %exitcond.peel.not = icmp eq i32 %.02129, 1
   %i.t = add nsw i64 %i.s, -1                     ; 3 uses
   %min.iters.check49 = icmp ult i64 %i.t, 8
@@ -234,7 +235,7 @@ bb.c:                                             ; preds = %bb.a
 .preheader:                                       ; preds = %.preheader25, %.split.us
   %indvars.iv38 = phi i64 [ 0, %.preheader25 ], [ %indvars.iv.next39, %.split.us ] ; 3 uses
   %i.ai = icmp eq i64 %indvars.iv38, 0
-  %i.aj = mul nuw nsw i64 %indvars.iv38, %i.s     ; 2 uses
+  %i.aj = mul nuw nsw i64 %indvars.iv38, %1       ; 2 uses
   br i1 %i.ai, label %.preheader.split.us.preheader, label %.preheader.split.preheader
 
 .preheader.split.us.preheader:                    ; preds = %.preheader

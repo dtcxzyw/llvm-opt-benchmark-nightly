@@ -204,14 +204,15 @@ bb.b:                                             ; preds = %.lr.ph, %_ZN20btAli
 bb.c:                                             ; preds = %bb.b
   %.not.i.i = icmp eq i64 %indvars.iv, 0          ; 2 uses
   %indvars.iv.tr = trunc nuw nsw i64 %indvars.iv to i32
-  %i.p = shl nuw i32 %indvars.iv.tr, 1
-  %i.q = select i1 %.not.i.i, i32 1, i32 %i.p     ; 2 uses
-  %i.r = zext i32 %i.q to i64                     ; 2 uses
+  %i.p = shl nuw nsw i32 %indvars.iv.tr, 1
+  %i.q = select i1 %.not.i.i, i32 1, i32 %i.p     ; 3 uses
+  %i.r = zext nneg i32 %i.q to i64
   %i.s = icmp samesign ult i64 %indvars.iv, %i.r
   br i1 %i.s, label %bb.d, label %_ZN20btAlignedObjectArrayI16btBroadphasePairE10deallocateEv.exit.i.i
 
 bb.d:                                             ; preds = %bb.c
-  %i.t = shl nuw nsw i64 %i.r, 5
+  %3 = zext nneg i32 %i.q to i64
+  %i.t = shl nuw nsw i64 %3, 5
   %i.u = invoke noundef ptr @_Z22btAlignedAllocInternalmi(i64 noundef %i.t, i32 noundef 16)
           to label %_ZN20btAlignedObjectArrayI16btBroadphasePairE8allocateEi.exit.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit ; 5 uses
 

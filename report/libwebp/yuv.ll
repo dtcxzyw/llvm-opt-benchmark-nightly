@@ -205,11 +205,15 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 8 ; 2 uses
   %i.jg = getelementptr inbounds nuw i8, ptr %.0131134, i64 8 ; 2 uses
   %exitcond.not = icmp eq i32 %i.jf, %i.a
-  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !27
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %bb.b, !llvm.loop !27
 
-._crit_edge:                                      ; preds = %bb.e, %bb.a
-  %.0131.lcssa = phi ptr [ %5, %bb.a ], [ %i.jg, %bb.e ] ; 4 uses
-  %.0129.lcssa = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %bb.e ] ; 6 uses
+._crit_edge.loopexit:                             ; preds = %bb.e
+  %7 = and i64 %indvars.iv.next, 4294967288
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
+  %.0131.lcssa = phi ptr [ %5, %bb.a ], [ %i.jg, %._crit_edge.loopexit ] ; 4 uses
+  %.0129.lcssa = phi i64 [ 0, %bb.a ], [ %7, %._crit_edge.loopexit ] ; 6 uses
   %i.jh = and i32 %6, 1
   %.not = icmp eq i32 %i.jh, 0
   br i1 %.not, label %bb.j, label %bb.f

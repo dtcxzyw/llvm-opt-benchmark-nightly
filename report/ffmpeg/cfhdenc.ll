@@ -204,9 +204,10 @@ bb.r:                                             ; preds = %bb.o, %bb.r
   %i.fh = mul nuw nsw i64 %i.fg, %indvars.iv300
   %i.fi = mul nuw nsw i64 %i.fh, %indvars.iv300
   %i.fj = lshr i64 %i.fi, 24
+  %1 = add nuw i64 %indvars.iv300, %i.fj
   %i.fk = trunc i64 %indvars.iv300 to i16
-  %1 = getelementptr inbounds nuw [2 x i8], ptr %i.es, i64 %indvars.iv300
-  %i.fl = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %i.fj
+  %2 = and i64 %1, 4294967295
+  %i.fl = getelementptr inbounds nuw [2 x i8], ptr %i.es, i64 %2
   store i16 %i.fk, ptr %i.fl, align 2, !tbaa !48
   %indvars.iv.next301 = add nuw nsw i64 %indvars.iv300, 1 ; 2 uses
   %exitcond303.not = icmp eq i64 %indvars.iv.next301, 256

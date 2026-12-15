@@ -205,7 +205,8 @@ _ZN2cv7optflow12Graph_helper15color_in_targetEii.exit: ; preds = %.lr.ph.i, %_ZN
   br i1 %i.mz, label %.preheader259.preheader, label %._crit_edge318
 
 .preheader259.preheader:                          ; preds = %.preheader259.lr.ph
-  %i.na = zext i32 %5 to i64                      ; 2 uses
+  %17 = sext i32 %5 to i64
+  %i.na = zext nneg i32 %5 to i64
   br label %.preheader259
 
 .preheader259:                                    ; preds = %.preheader259.preheader, %._crit_edge315.split
@@ -227,7 +228,7 @@ bb.ax:                                            ; preds = %._crit_edge310
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge313
   %indvars.iv346 = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next347, %._crit_edge313 ] ; 3 uses
-  %i.ng = mul nuw nsw i64 %indvars.iv346, %i.na
+  %i.ng = mul nuw nsw i64 %indvars.iv346, %17
   %i.nh = trunc nuw nsw i64 %indvars.iv346 to i32
   br label %bb.ay
 

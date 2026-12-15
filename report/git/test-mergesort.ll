@@ -205,11 +205,15 @@ sort_lines__merge.exit.i.i:                       ; preds = %bb.ah
   %i.dn = lshr i64 %.013.i.i, 1
   %i.do = and i64 %.013.i.i, 2
   %.not28.i.i = icmp eq i64 %i.do, 0
-  br i1 %.not28.i.i, label %._crit_edge.i.i, label %.lr.ph.i.i
+  br i1 %.not28.i.i, label %._crit_edge.loopexit.i.i, label %.lr.ph.i.i
 
-._crit_edge.i.i:                                  ; preds = %sort_lines__merge.exit.i.i, %.split.i.i
-  %.124.lcssa9.i.i = phi ptr [ %.023.i31.i, %.split.i.i ], [ %spec.select35.i.i.i, %sort_lines__merge.exit.i.i ]
-  %.020.lcssa8.i.i = phi i64 [ 0, %.split.i.i ], [ %indvars.iv.next.i.i, %sort_lines__merge.exit.i.i ]
+._crit_edge.loopexit.i.i:                         ; preds = %sort_lines__merge.exit.i.i
+  %4 = and i64 %indvars.iv.next.i.i, 4294967295
+  br label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %._crit_edge.loopexit.i.i, %.split.i.i
+  %.124.lcssa9.i.i = phi ptr [ %.023.i31.i, %.split.i.i ], [ %spec.select35.i.i.i, %._crit_edge.loopexit.i.i ]
+  %.020.lcssa8.i.i = phi i64 [ 0, %.split.i.i ], [ %4, %._crit_edge.loopexit.i.i ]
   %i.dp = add i64 %.022.i32.i, 1                  ; 2 uses
   %i.dq = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.020.lcssa8.i.i
   store ptr %.124.lcssa9.i.i, ptr %i.dq, align 8, !tbaa !45
@@ -612,6 +616,7 @@ sort_numbers__merge.exit.i:                       ; preds = %bb.l
 
 ._crit_edge.i:                                    ; preds = %sort_numbers__merge.exit.i
   store i32 %i.bk, ptr @stats.2, align 4, !tbaa !59
+  %4 = and i64 %indvars.iv.next.i, 4294967295
   br label %.preheader.i
 
 .preheader.i:                                     ; preds = %._crit_edge.i, %.split.i
@@ -619,7 +624,7 @@ sort_numbers__merge.exit.i:                       ; preds = %bb.l
   %.lcssa2736.i = phi i32 [ %i.by, %._crit_edge.i ], [ %i.ax, %.split.i ] ; 3 uses
   %.lcssa.lcssa32.i = phi i32 [ %i.bn, %._crit_edge.i ], [ %i.av, %.split.i ]
   %.124.lcssa18.i = phi ptr [ %spec.select35.i.i, %._crit_edge.i ], [ %.023.i93, %.split.i ]
-  %.020.lcssa17.i = phi i64 [ %indvars.iv.next.i, %._crit_edge.i ], [ 0, %.split.i ]
+  %.020.lcssa17.i = phi i64 [ %4, %._crit_edge.i ], [ 0, %.split.i ]
   %i.cb = add i64 %.022.i94, 1                    ; 2 uses
   %i.cc = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.020.lcssa17.i
   store ptr %.124.lcssa18.i, ptr %i.cc, align 8, !tbaa !57

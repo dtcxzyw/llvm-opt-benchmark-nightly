@@ -151,13 +151,13 @@ _ZN6icu_7813UnicodeString5setToERKS0_ii.exit:     ; preds = %_ZN6icu_7813Unicode
   %i.ax = select i1 %i.at, i32 %i.aw, i32 %i.av   ; 2 uses
   %i.ay = sext i32 %i.ax to i64
   %i.az = icmp slt i64 %indvars.iv, %i.ay
-  br i1 %i.az, label %bb.i, label %.critedge
+  br i1 %i.az, label %bb.i, label %.critedge.split.loop.exit
 
 bb.i:                                             ; preds = %_ZN6icu_7813UnicodeString5setToERKS0_ii.exit
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 4 uses
-  %7 = zext i32 %i.ax to i64
-  %8 = icmp samesign ult i64 %indvars.iv.next, %7
-  br i1 %8, label %bb.j, label %_ZNK6icu_7813UnicodeString6charAtEi.exit47
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
+  %indvars = trunc nuw nsw i64 %indvars.iv.next to i32 ; 2 uses
+  %7 = icmp ugt i32 %i.ax, %indvars
+  br i1 %7, label %bb.j, label %_ZNK6icu_7813UnicodeString6charAtEi.exit47
 
 bb.j:                                             ; preds = %bb.i
   %i.ba = and i16 %i.as, 2
@@ -178,9 +178,12 @@ bb.k:                                             ; preds = %_ZNK6icu_7813Unicod
   %.not37 = icmp eq i8 %i.bg, 0
   br i1 %.not37, label %.critedge, label %_ZN6icu_7813UnicodeString5setToERKS0_ii.exit, !llvm.loop !41
 
-.critedge:                                        ; preds = %_ZN6icu_7813UnicodeString5setToERKS0_ii.exit, %bb.k
-  %.1.in = phi i64 [ %indvars.iv.next, %bb.k ], [ %indvars.iv, %_ZN6icu_7813UnicodeString5setToERKS0_ii.exit ]
-  %.1 = trunc i64 %.1.in to i32                   ; 2 uses
+.critedge.split.loop.exit:                        ; preds = %_ZN6icu_7813UnicodeString5setToERKS0_ii.exit
+  %8 = trunc nuw nsw i64 %indvars.iv to i32
+  br label %.critedge
+
+.critedge:                                        ; preds = %bb.k, %.critedge.split.loop.exit
+  %.1 = phi i32 [ %8, %.critedge.split.loop.exit ], [ %indvars, %bb.k ] ; 2 uses
   %i.bh = icmp eq i32 %.1, 2147483647
   br i1 %i.bh, label %_ZN6icu_7813UnicodeString6removeEii.exit.thread66, label %bb.l
 

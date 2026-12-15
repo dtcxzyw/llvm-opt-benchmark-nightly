@@ -205,8 +205,8 @@ _ZNSt6vectorIN4crow8mustache6ActionESaIS2_EE12emplace_backIJcNS1_10ActionTypeEii
   %i.agh = ptrtoint ptr %i.agf to i64
   %i.agi = ptrtoint ptr %i.agg to i64
   %i.agj = sub i64 %i.agh, %i.agi
-  %i.agk = sdiv exact i64 %i.agj, 20              ; 3 uses
-  %i.agl = trunc i64 %i.agk to i32                ; 2 uses
+  %i.agk = sdiv exact i64 %i.agj, 20              ; 2 uses
+  %i.agl = trunc i64 %i.agk to i32                ; 3 uses
   %i.agm = icmp sgt i32 %i.agl, 0
   br i1 %i.agm, label %.lr.ph1178.preheader, label %._crit_edge1190
 
@@ -219,8 +219,9 @@ _ZNSt6vectorIN4crow8mustache6ActionESaIS2_EE12emplace_backIJcNS1_10ActionTypeEii
   br i1 %.not1820, label %._crit_edge1190, label %.lr.ph1189
 
 .lr.ph1189:                                       ; preds = %._crit_edge
-  %43 = add nsw i64 %i.agk, 4294967294
-  %44 = and i64 %43, 4294967295                   ; 2 uses
+  %43 = add nsw i32 %i.agl, -2                    ; 2 uses
+  %44 = zext nneg i32 %43 to i64
+  %45 = zext nneg i32 %43 to i64
   br label %bb.fw
 
 .lr.ph1178:                                       ; preds = %.lr.ph1178.preheader, %_ZNK4crow8mustache6Action16missing_end_pairEv.exit.thread
@@ -501,7 +502,7 @@ bb.fx:                                            ; preds = %bb.fw
   %i.ajh = load ptr, ptr %0, align 8, !tbaa !1035
   %i.aji = getelementptr inbounds nuw [8 x i8], ptr %i.ajh, i64 %indvars.iv1370 ; 4 uses
   %i.ajj = getelementptr inbounds nuw i8, ptr %i.aji, i64 8 ; 2 uses
-  %.not905 = icmp eq i64 %indvars.iv1370, %44
+  %.not905 = icmp eq i64 %indvars.iv1370, %45
   %i.ajk = getelementptr inbounds nuw i8, ptr %i.aji, i64 4 ; 2 uses
   %i.ajl = load i32, ptr %i.ajk, align 4, !tbaa !2536 ; 3 uses
   %i.ajm = load i32, ptr %i.aji, align 4, !tbaa !2535 ; 2 uses

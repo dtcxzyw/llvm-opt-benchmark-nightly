@@ -204,7 +204,7 @@ bb.a:
   call void @_ZNK10QTextBlock4textEv(ptr dead_on_unwind nonnull writable sret(%class.QString) align 8 %3, ptr noundef nonnull align 8 dereferenceable_or_null(12) %4)
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #23
   %i.a = invoke noundef i32 @_ZNK11QTextCursor15positionInBlockEv(ptr noundef align 8 dereferenceable_or_null(8) %2)
-          to label %bb.b unwind label %bb.i       ; 5 uses
+          to label %bb.b unwind label %bb.i       ; 6 uses
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16
@@ -215,7 +215,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond, label %.sink.split, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = zext nneg i32 %i.a to i64                ; 6 uses
+  %i.f = zext nneg i32 %i.a to i64                ; 5 uses
   %i.g = icmp slt i64 %i.c, %i.f
   br i1 %i.g, label %.sink.split, label %bb.d
 
@@ -291,10 +291,11 @@ bb.i:                                             ; preds = %bb.a, %"_ZZNK19LuaD
 .lr.ph:                                           ; preds = %bb.g, %_ZNK5QChar16isLetterOrNumberEv.exit.i44, %bb.e, %_ZNK5QChar16isLetterOrNumberEv.exit.i, %"_ZZNK19LuaDebuggerCodeView24luaIdentifierUnderCursorERK11QTextCursorENK3$_0clE5QChar.exit45", %"_ZZNK19LuaDebuggerCodeView24luaIdentifierUnderCursorERK11QTextCursorENK3$_0clE5QChar.exit"
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.ae = load ptr, ptr %i.ad, align 8
+  %5 = zext nneg i32 %i.a to i64
   br label %bb.j
 
 bb.j:                                             ; preds = %.lr.ph, %"_ZZNK19LuaDebuggerCodeView24luaIdentifierUnderCursorERK11QTextCursorENK3$_0clE5QChar.exit53.thread"
-  %indvars.iv = phi i64 [ %i.f, %.lr.ph ], [ %indvars.iv.next, %"_ZZNK19LuaDebuggerCodeView24luaIdentifierUnderCursorERK11QTextCursorENK3$_0clE5QChar.exit53.thread" ] ; 4 uses
+  %indvars.iv = phi i64 [ %5, %.lr.ph ], [ %indvars.iv.next, %"_ZZNK19LuaDebuggerCodeView24luaIdentifierUnderCursorERK11QTextCursorENK3$_0clE5QChar.exit53.thread" ] ; 4 uses
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 2 uses
   %i.af = getelementptr [2 x i8], ptr %i.ae, i64 %indvars.iv.next
   %i.ag = load i16, ptr %i.af, align 2            ; 6 uses

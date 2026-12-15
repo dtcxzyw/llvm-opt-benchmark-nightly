@@ -204,7 +204,7 @@ min_cost_flow_ssp.exit:                           ; preds = %bb.e, %bb.f
 
 .loopexit86:                                      ; preds = %.loopexit205.i, %.preheader.i
   call void @free(ptr noundef nonnull %i.j) #12
-  %i.jg = load i32, ptr %0, align 8, !tbaa !37    ; 8 uses
+  %i.jg = load i32, ptr %0, align 8, !tbaa !37    ; 10 uses
   %i.jh = icmp sgt i32 %i.jg, 0                   ; 2 uses
   br i1 %i.jh, label %.preheader.preheader.i, label %._crit_edge99.split
 
@@ -312,7 +312,8 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   br i1 %exitcond24.not.i, label %.preheader73.preheader, label %.preheader.i62, !llvm.loop !104
 
 .preheader73.preheader:                           ; preds = %._crit_edge.i
-  %i.kh = zext nneg i32 %i.jg to i64              ; 2 uses
+  %3 = zext nneg i32 %i.jg to i64
+  %i.kh = zext nneg i32 %i.jg to i64
   %xtraiter244 = and i64 %i.jk, 1
   %i.ki = icmp eq i64 %i.jr, 0
   %unroll_iter = and i64 %i.jk, 2147483646
@@ -322,7 +323,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
 
 .preheader73:                                     ; preds = %.preheader73.preheader, %._crit_edge
   %indvars.iv128 = phi i64 [ 0, %.preheader73.preheader ], [ %indvars.iv.next129, %._crit_edge ] ; 2 uses
-  %i.kj = mul nuw nsw i64 %indvars.iv128, %i.kh
+  %i.kj = mul nuw nsw i64 %indvars.iv128, %3
   %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %i.n, i64 %i.kj ; 3 uses
   br i1 %i.ki, label %.epil.preheader, label %.preheader73.new
 
@@ -399,7 +400,8 @@ bb.bk:                                            ; preds = %._crit_edge99.split
   br i1 %i.jh, label %.preheader.preheader, label %.loopexit
 
 .preheader.preheader:                             ; preds = %.preheader72
-  %i.le = zext nneg i32 %i.jg to i64              ; 4 uses
+  %4 = zext nneg i32 %i.jg to i64
+  %i.le = zext nneg i32 %i.jg to i64              ; 3 uses
   %xtraiter248 = and i64 %i.le, 1
   %i.lf = icmp eq i32 %i.jg, 1
   %unroll_iter252 = and i64 %i.le, 2147483646
@@ -416,7 +418,7 @@ bb.bl:                                            ; preds = %bb.bk
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge102
   %indvars.iv138 = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next139, %._crit_edge102 ] ; 3 uses
   %.047103 = phi i32 [ 0, %.preheader.preheader ], [ %.2.lcssa, %._crit_edge102 ] ; 2 uses
-  %i.lh = mul nuw nsw i64 %indvars.iv138, %i.le
+  %i.lh = mul nuw nsw i64 %indvars.iv138, %4
   %invariant.gep195 = getelementptr inbounds nuw [4 x i8], ptr %i.n, i64 %i.lh ; 3 uses
   %i.li = trunc nuw nsw i64 %indvars.iv138 to i32 ; 3 uses
   br i1 %i.lf, label %.epil.preheader247, label %.preheader.new

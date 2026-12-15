@@ -205,15 +205,14 @@ bb.n:                                             ; preds = %_ZSt4endlIcSt11char
   br i1 %.not50, label %bb.ab, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.cy = load ptr, ptr %i.q, align 8, !tbaa !99
-  %wide.trip.count = zext i32 %i.cw to i64
+  %i.cy = load ptr, ptr %i.q, align 8, !tbaa !99  ; 8 uses
   br label %.preheader77
 
 .preheader77:                                     ; preds = %bb.o, %bb.p
   %.04880 = phi i32 [ 0, %bb.o ], [ %i.eq, %bb.p ] ; 2 uses
   %i.cz = phi <2 x double> [ <double 9.999990e+05, double 0.000000e+00>, %bb.o ], [ %i.el, %bb.p ]
   %i.da = phi <2 x double> [ <double 9.999990e+05, double 0.000000e+00>, %bb.o ], [ %i.ep, %bb.p ]
-  %i.db = phi <8 x double> [ <double 0.000000e+00, double 0.000000e+00, double 0.000000e+00, double 0.000000e+00, double 9.999990e+05, double 9.999990e+05, double 0.000000e+00, double 0.000000e+00>, %bb.o ], [ %13, %bb.p ]
+  %i.db = phi <8 x double> [ <double 0.000000e+00, double 0.000000e+00, double 0.000000e+00, double 0.000000e+00, double 9.999990e+05, double 9.999990e+05, double 0.000000e+00, double 0.000000e+00>, %bb.o ], [ %58, %bb.p ]
   %i.dc = mul i32 %.04880, %i.cw
   br label %.preheader76
 
@@ -221,22 +220,22 @@ bb.o:                                             ; preds = %bb.n
   %i.dd = mul i32 %i.cx, %i.cw
   %i.de = uitofp i32 %i.dd to double
   %i.df = fmul nnan double %i.de, 2.570000e+02    ; 4 uses
-  %i.dg = extractelement <4 x double> %12, i64 0
+  %i.dg = extractelement <4 x double> %57, i64 0
   %i.dh = fdiv double %i.dg, %i.df
   %i.di = extractelement <4 x double> %i.em, i64 1
   %i.dj = fdiv double %i.di, 2.570000e+02
   %i.dk = extractelement <4 x double> %i.em, i64 2
   %i.dl = fdiv double %i.dk, 2.570000e+02
-  %i.dm = extractelement <4 x double> %12, i64 1
+  %i.dm = extractelement <4 x double> %57, i64 1
   %i.dn = fdiv double %i.dm, %i.df
   %i.do = fdiv <2 x double> %i.el, splat (double 2.570000e+02) ; 2 uses
-  %i.dp = extractelement <4 x double> %12, i64 2
+  %i.dp = extractelement <4 x double> %57, i64 2
   %i.dq = fdiv double %i.dp, %i.df
   %i.dr = extractelement <4 x double> %i.em, i64 0
   %i.ds = fdiv double %i.dr, 2.570000e+02
   %i.dt = extractelement <4 x double> %i.em, i64 3
   %i.du = fdiv double %i.dt, 2.570000e+02
-  %i.dv = extractelement <4 x double> %12, i64 3
+  %i.dv = extractelement <4 x double> %57, i64 3
   %i.dw = fdiv double %i.dv, %i.df
   %i.dx = fdiv <2 x double> %i.ep, splat (double 2.570000e+02) ; 2 uses
   %i.dy = load i8, ptr %1, align 4, !tbaa !130, !range !72, !noundef !49
@@ -244,43 +243,87 @@ bb.o:                                             ; preds = %bb.n
   br i1 %i.dz, label %bb.q, label %bb.u
 
 .preheader76:                                     ; preds = %.preheader77, %.preheader76
-  %indvars.iv = phi i64 [ 0, %.preheader77 ], [ %indvars.iv.next, %.preheader76 ] ; 2 uses
+  %.04779 = phi i32 [ 0, %.preheader77 ], [ %62, %.preheader76 ] ; 2 uses
   %i.ea = phi <2 x double> [ %i.cz, %.preheader77 ], [ %i.el, %.preheader76 ] ; 3 uses
   %i.eb = phi <2 x double> [ %i.da, %.preheader77 ], [ %i.ep, %.preheader76 ] ; 3 uses
-  %i.ec = phi <8 x double> [ %i.db, %.preheader77 ], [ %13, %.preheader76 ] ; 2 uses
-  %2 = trunc nuw i64 %indvars.iv to i32
-  %reass.add = add i32 %i.dc, %2
-  %reass.mul = shl i32 %reass.add, 3
-  %i.ed = zext i32 %reass.mul to i64
+  %i.ec = phi <8 x double> [ %i.db, %.preheader77 ], [ %58, %.preheader76 ] ; 2 uses
+  %reass.add = add i32 %.04779, %i.dc
+  %reass.mul = shl i32 %reass.add, 3              ; 6 uses
+  %2 = zext i32 %reass.mul to i64                 ; 3 uses
+  %3 = zext i32 %reass.mul to i64
+  %4 = getelementptr inbounds nuw i8, ptr %i.cy, i64 %3
+  %5 = load i8, ptr %4, align 1, !tbaa !41
+  %6 = or disjoint i32 %reass.mul, 1
+  %7 = zext i32 %6 to i64
+  %8 = getelementptr inbounds nuw i8, ptr %i.cy, i64 %7
+  %9 = load i8, ptr %8, align 1, !tbaa !41
+  %10 = getelementptr inbounds nuw i8, ptr %i.cy, i64 %2
+  %11 = getelementptr inbounds nuw i8, ptr %10, i64 2
+  %12 = load i8, ptr %11, align 1, !tbaa !41
+  %13 = or disjoint i32 %reass.mul, 3
+  %14 = zext i32 %13 to i64
+  %15 = getelementptr inbounds nuw i8, ptr %i.cy, i64 %14
+  %16 = load i8, ptr %15, align 1, !tbaa !41
+  %17 = getelementptr inbounds nuw i8, ptr %i.cy, i64 %2
+  %18 = getelementptr inbounds nuw i8, ptr %17, i64 4
+  %19 = load i8, ptr %18, align 1, !tbaa !41
+  %20 = or disjoint i32 %reass.mul, 5
+  %21 = zext i32 %20 to i64
+  %22 = getelementptr inbounds nuw i8, ptr %i.cy, i64 %21
+  %23 = load i8, ptr %22, align 1, !tbaa !41
+  %24 = getelementptr inbounds nuw i8, ptr %i.cy, i64 %2
+  %25 = getelementptr inbounds nuw i8, ptr %24, i64 6
+  %26 = load i8, ptr %25, align 1, !tbaa !41
+  %27 = or disjoint i32 %reass.mul, 7
+  %i.ed = zext i32 %27 to i64
   %i.ee = getelementptr inbounds nuw i8, ptr %i.cy, i64 %i.ed
-  %3 = load <8 x i8>, ptr %i.ee, align 1, !tbaa !41
-  %4 = freeze <8 x i8> %3
-  %5 = bitcast <8 x i8> %4 to <4 x i16>
-  %6 = tail call <4 x i16> @llvm.bswap.v4i16(<4 x i16> %5)
-  %7 = uitofp <4 x i16> %6 to <4 x double>        ; 6 uses
+  %28 = load i8, ptr %i.ee, align 1, !tbaa !41
+  %29 = zext i8 %5 to i32
+  %30 = shl nuw nsw i32 %29, 8
+  %31 = zext i8 %9 to i32
+  %32 = or disjoint i32 %30, %31
+  %33 = uitofp nneg i32 %32 to double
+  %34 = zext i8 %19 to i32
+  %35 = shl nuw nsw i32 %34, 8
+  %36 = zext i8 %23 to i32
+  %37 = or disjoint i32 %35, %36
+  %38 = uitofp nneg i32 %37 to double
   %i.ef = shufflevector <8 x double> %i.ec, <8 x double> poison, <4 x i32> <i32 4, i32 5, i32 6, i32 7> ; 3 uses
-  %8 = shufflevector <4 x double> %7, <4 x double> poison, <4 x i32> <i32 2, i32 0, i32 0, i32 2> ; 3 uses
-  %i.eg = fcmp ogt <4 x double> %i.ef, %8
-  %i.eh = fcmp olt <4 x double> %i.ef, %8
+  %39 = insertelement <4 x double> poison, double %38, i64 0
+  %40 = insertelement <4 x double> %39, double %33, i64 1 ; 2 uses
+  %41 = shufflevector <4 x double> %40, <4 x double> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 0> ; 3 uses
+  %i.eg = fcmp ogt <4 x double> %i.ef, %41
+  %i.eh = fcmp olt <4 x double> %i.ef, %41
   %i.ei = shufflevector <4 x i1> %i.eg, <4 x i1> %i.eh, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
-  %9 = shufflevector <2 x double> %i.ea, <2 x double> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
-  %10 = shufflevector <4 x double> %9, <4 x double> %7, <2 x i32> <i32 0, i32 5> ; 2 uses
-  %11 = shufflevector <2 x double> %10, <2 x double> %i.ea, <2 x i32> <i32 1, i32 3>
-  %i.ej = fcmp ogt <2 x double> %10, %11
-  %i.ek = shufflevector <4 x double> %7, <4 x double> poison, <2 x i32> <i32 1, i32 1>
+  %42 = zext i8 %12 to i32
+  %43 = shl nuw nsw i32 %42, 8
+  %44 = zext i8 %16 to i32
+  %45 = or disjoint i32 %43, %44
+  %46 = uitofp nneg i32 %45 to double             ; 3 uses
+  %47 = insertelement <2 x double> %i.ea, double %46, i64 1 ; 2 uses
+  %48 = insertelement <2 x double> %i.ea, double %46, i64 0
+  %i.ej = fcmp ogt <2 x double> %47, %48
+  %i.ek = shufflevector <2 x double> %47, <2 x double> poison, <2 x i32> <i32 1, i32 1>
   %i.el = select <2 x i1> %i.ej, <2 x double> %i.ek, <2 x double> %i.ea ; 3 uses
-  %i.em = select <4 x i1> %i.ei, <4 x double> %8, <4 x double> %i.ef ; 5 uses
+  %i.em = select <4 x i1> %i.ei, <4 x double> %41, <4 x double> %i.ef ; 5 uses
+  %49 = zext i8 %26 to i32
+  %50 = shl nuw nsw i32 %49, 8
+  %51 = zext i8 %28 to i32
+  %52 = or disjoint i32 %50, %51
+  %53 = uitofp nneg i32 %52 to double             ; 3 uses
   %i.en = shufflevector <8 x double> %i.ec, <8 x double> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
-  %12 = fadd <4 x double> %i.en, %7               ; 5 uses
-  %13 = shufflevector <4 x double> %12, <4 x double> %i.em, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7> ; 2 uses
-  %14 = shufflevector <4 x double> %7, <4 x double> poison, <2 x i32> <i32 poison, i32 3> ; 2 uses
-  %15 = shufflevector <2 x double> %i.eb, <2 x double> %14, <2 x i32> <i32 0, i32 3>
-  %16 = shufflevector <2 x double> %14, <2 x double> %i.eb, <2 x i32> <i32 1, i32 3>
-  %i.eo = fcmp ogt <2 x double> %15, %16
-  %17 = shufflevector <4 x double> %7, <4 x double> poison, <2 x i32> <i32 3, i32 3>
-  %i.ep = select <2 x i1> %i.eo, <2 x double> %17, <2 x double> %i.eb ; 3 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
+  %54 = shufflevector <4 x double> %40, <4 x double> poison, <4 x i32> <i32 1, i32 poison, i32 0, i32 poison>
+  %55 = insertelement <4 x double> %54, double %46, i64 1
+  %56 = insertelement <4 x double> %55, double %53, i64 3
+  %57 = fadd <4 x double> %i.en, %56              ; 5 uses
+  %58 = shufflevector <4 x double> %57, <4 x double> %i.em, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7> ; 2 uses
+  %59 = insertelement <2 x double> %i.eb, double %53, i64 1 ; 2 uses
+  %60 = insertelement <2 x double> %i.eb, double %53, i64 0
+  %i.eo = fcmp ogt <2 x double> %59, %60
+  %61 = shufflevector <2 x double> %59, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %i.ep = select <2 x i1> %i.eo, <2 x double> %61, <2 x double> %i.eb ; 3 uses
+  %62 = add nuw i32 %.04779, 1                    ; 2 uses
+  %exitcond.not = icmp eq i32 %62, %i.cw
   br i1 %exitcond.not, label %bb.p, label %.preheader76, !llvm.loop !325
 
 bb.p:                                             ; preds = %.preheader76
@@ -682,9 +725,6 @@ declare i64 @llvm.umax.i64(i64, i64) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.bswap.i32(i32) #7
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x i16> @llvm.bswap.v4i16(<4 x i16>) #7
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { inlinehint mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

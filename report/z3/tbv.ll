@@ -176,25 +176,26 @@ bb.a:
   %i.e = zext i32 %i.d to i64
   tail call void @llvm.memset.p0.i64(ptr nonnull align 4 dereferenceable(4) %i.a, i8 -86, i64 %i.e, i1 false)
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 520
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !21
-  %2 = lshr i32 %i.g, 1                           ; 2 uses
-  %.not12 = icmp eq i32 %2, 0
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !21   ; 2 uses
+  %.not12 = icmp ult i32 %i.g, 2
   br i1 %.not12, label %select.unfold._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.a
+  %2 = lshr i32 %i.g, 1
   %spec.select = tail call i32 @llvm.umin.i32(i32 %2, i32 64)
+  %umin = zext nneg i32 %spec.select to i64
   br label %.lr.ph
 
 select.unfold._crit_edge:                         ; preds = %select.unfold, %bb.a
   ret ptr %i.a
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %select.unfold
-  %.in = phi i32 [ %3, %select.unfold ], [ %spec.select, %.lr.ph.preheader ]
-  %3 = add nsw i32 %.in, -1                       ; 4 uses
-  %4 = zext nneg i32 %3 to i64
-  %i.h = shl nuw i64 1, %4
+  %indvars.iv = phi i64 [ %umin, %.lr.ph.preheader ], [ %indvars.iv.next, %select.unfold ]
+  %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 4 uses
+  %i.h = shl nuw i64 1, %indvars.iv.next
   %i.i = and i64 %i.h, %1
   %.not8 = icmp eq i64 %i.i, 0
+  %3 = trunc nsw i64 %indvars.iv.next to i32
   %i.j = shl i32 %3, 1                            ; 3 uses
   %i.k = lshr i32 %i.j, 5
   %i.l = zext nneg i32 %i.k to i64
@@ -226,7 +227,7 @@ select.unfold:                                    ; preds = %bb.c, %bb.b
   %.sink13 = phi i32 [ %i.ab, %bb.c ], [ %i.u, %bb.b ]
   %i.ac = xor i32 %.sink13, %i.n
   store i32 %i.ac, ptr %i.m, align 4, !tbaa !22
-  %.not = icmp eq i32 %3, 0
+  %.not = icmp eq i64 %indvars.iv.next, 0
   br i1 %.not, label %select.unfold._crit_edge, label %.lr.ph, !llvm.loop !0
 }
 
@@ -629,26 +630,27 @@ bb.b:                                             ; preds = %_ZNK8rational9is_ui
   %i.q = zext i32 %i.p to i64
   tail call void @llvm.memset.p0.i64(ptr nonnull align 4 dereferenceable(4) %i.m, i8 -86, i64 %i.q, i1 false)
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 520
-  %i.s = load i32, ptr %i.r, align 8, !tbaa !21
-  %4 = lshr i32 %i.s, 1                           ; 2 uses
-  %.not12.i = icmp eq i32 %4, 0
+  %i.s = load i32, ptr %i.r, align 8, !tbaa !21   ; 2 uses
+  %.not12.i = icmp ult i32 %i.s, 2
   br i1 %.not12.i, label %_ZN11tbv_manager8allocateEm.exit, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %bb.b
+  %4 = lshr i32 %i.s, 1
   %spec.select.i = tail call i32 @llvm.umin.i32(i32 %4, i32 64)
+  %umin.i = zext nneg i32 %spec.select.i to i64
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %select.unfold.i, %.lr.ph.preheader.i
-  %.in.i = phi i32 [ %5, %select.unfold.i ], [ %spec.select.i, %.lr.ph.preheader.i ]
-  %5 = add nsw i32 %.in.i, -1                     ; 5 uses
-  %6 = zext nneg i32 %5 to i64
-  %i.t = shl nuw i64 1, %6
+  %indvars.iv.i = phi i64 [ %umin.i, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %select.unfold.i ]
+  %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1 ; 5 uses
+  %i.t = shl nuw i64 1, %indvars.iv.next.i
   %i.u = and i64 %i.t, %i.l
   %.not8.i = icmp eq i64 %i.u, 0
+  %5 = trunc nuw nsw i64 %indvars.iv.next.i to i32
   %i.v = shl nuw nsw i32 %5, 1                    ; 2 uses
-  %7 = lshr i32 %5, 4
-  %8 = zext nneg i32 %7 to i64
-  %i.w = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %8 ; 2 uses
+  %6 = lshr i64 %indvars.iv.next.i, 4
+  %7 = and i64 %6, 268435455
+  %i.w = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %7 ; 2 uses
   %i.x = load i32, ptr %i.w, align 4, !tbaa !22   ; 5 uses
   br i1 %.not8.i, label %bb.d, label %bb.c
 
@@ -675,7 +677,7 @@ select.unfold.i:                                  ; preds = %bb.d, %bb.c
   %i.ai = or disjoint i32 %.sink, %i.ah
   %i.aj = xor i32 %i.ai, %i.x
   store i32 %i.aj, ptr %i.w, align 4, !tbaa !22
-  %.not.i = icmp eq i32 %5, 0
+  %.not.i = icmp eq i64 %indvars.iv.next.i, 0
   br i1 %.not.i, label %_ZN11tbv_manager8allocateEm.exit, label %.lr.ph.i, !llvm.loop !0
 
 _ZNK8rational9is_uint64Ev.exit.thread:            ; preds = %bb.a, %_ZNK8rational9is_uint64Ev.exit

@@ -202,17 +202,18 @@ bb.j:                                             ; preds = %bb.i, %agxbputc.exi
 
 bb.k:                                             ; preds = %bb.i, %bb.j
   %.1 = phi i32 [ %i.aj, %bb.j ], [ %.046, %bb.i ] ; 2 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 4 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %.not35 = icmp slt i32 %.1, %i.c
   br i1 %.not35, label %.peel.next, label %.critedge37, !llvm.loop !86
 
 .critedge37:                                      ; preds = %bb.k
+  %3 = and i64 %indvars.iv.next, 4294967295       ; 3 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 31
   %.not.i39 = icmp eq i8 %.val.i59, -1
   br i1 %.not.i39, label %agxbsizeof.exit.i.i, label %agxblen.exit.i40
 
 agxblen.exit.i40:                                 ; preds = %agxbputc.exit.peel, %.critedge37
-  %.lcssa.wide74 = phi i64 [ %indvars.iv.next, %.critedge37 ], [ 1, %agxbputc.exit.peel ]
+  %.lcssa.wide74 = phi i64 [ %3, %.critedge37 ], [ 1, %agxbputc.exit.peel ]
   %.val.i5872 = phi i8 [ %.val.i59, %.critedge37 ], [ 1, %agxbputc.exit.peel ]
   %i.al = zext i8 %.val.i5872 to i64              ; 2 uses
   %i.am = call noalias ptr @strndup(ptr noundef nonnull readonly %2, i64 noundef %i.al) #21 ; 2 uses
@@ -259,7 +260,7 @@ bb.n:                                             ; preds = %bb.m
   br label %agxbdisown.exit
 
 agxbdisown.exit:                                  ; preds = %bb.n, %.thread.i, %agxblen.exit.i40
-  %.lcssa.wide73 = phi i64 [ %.lcssa.wide74, %agxblen.exit.i40 ], [ %indvars.iv.next, %.thread.i ], [ %indvars.iv.next, %bb.n ]
+  %.lcssa.wide73 = phi i64 [ %.lcssa.wide74, %agxblen.exit.i40 ], [ %3, %.thread.i ], [ %3, %bb.n ]
   %.0.i = phi ptr [ %i.am, %agxblen.exit.i40 ], [ %i.ay, %.thread.i ], [ %.pre, %bb.n ]
   store ptr %.0.i, ptr %1, align 8, !tbaa !30
   %i.ba = getelementptr inbounds nuw i8, ptr %i.k, i64 %.lcssa.wide73
