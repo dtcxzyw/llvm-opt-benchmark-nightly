@@ -205,21 +205,20 @@ bb.al:                                            ; preds = %._crit_edge
   store ptr %i.la, ptr %i.le, align 16, !tbaa !83
   %i.lf = getelementptr inbounds nuw i8, ptr %i.l, i64 160 ; 2 uses
   %i.lg = load i32, ptr %i.lf, align 16, !tbaa !71
-  %i.lh = getelementptr inbounds nuw i8, ptr %i.l, i64 56 ; 2 uses
+  %i.lh = getelementptr inbounds nuw i8, ptr %i.l, i64 56
   %i.li = getelementptr inbounds nuw i8, ptr %i.l, i64 156
-  %.pre10.i = load i32, ptr %i.lh, align 8, !tbaa !55
   br label %bb.am
 
 bb.am:                                            ; preds = %._crit_edge.i.i, %bb.al
-  %6 = phi i32 [ %i.ba, %bb.al ], [ %7, %._crit_edge.i.i ]
-  %i.lj = phi i32 [ %.pre10.i, %bb.al ], [ %i.lv, %._crit_edge.i.i ] ; 2 uses
+  %i.lj = phi i32 [ %i.ba, %bb.al ], [ %i.lv, %._crit_edge.i.i ]
   %.02732.i.i = phi i32 [ 0, %bb.al ], [ %i.lw, %._crit_edge.i.i ] ; 2 uses
   %.02831.i.i = phi i32 [ %i.lg, %bb.al ], [ %.1.lcssa.i.i, %._crit_edge.i.i ] ; 2 uses
   %i.lk = zext i32 %.02732.i.i to i64
   %i.ll = getelementptr inbounds nuw [26456 x i8], ptr %i.la, i64 %i.lk ; 2 uses
   %i.lm = getelementptr inbounds nuw i8, ptr %i.ll, i64 1348
   %i.ln = getelementptr inbounds nuw i8, ptr %i.ll, i64 3336
-  %i.lo = sext i32 %i.lj to i64
+  %6 = load i32, ptr %i.lh, align 8, !tbaa !55
+  %i.lo = sext i32 %6 to i64
   %i.lp = getelementptr [640 x i8], ptr %i.ln, i64 %i.lo ; 2 uses
   %i.lq = getelementptr i8, ptr %i.lp, i64 -1280
   %i.lr = getelementptr i8, ptr %i.lp, i64 -640
@@ -234,16 +233,14 @@ bb.am:                                            ; preds = %._crit_edge.i.i, %b
   br label %bb.an
 
 ._crit_edge.i.loopexit.i:                         ; preds = %bb.an
-  %.pre.i = load i32, ptr %i.lh, align 8, !tbaa !55
   %.pre408 = load i32, ptr %i.bd, align 8, !tbaa !56
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %._crit_edge.i.loopexit.i, %bb.am
-  %7 = phi i32 [ %6, %bb.am ], [ %.pre408, %._crit_edge.i.loopexit.i ] ; 2 uses
-  %i.lv = phi i32 [ %i.lj, %bb.am ], [ %.pre.i, %._crit_edge.i.loopexit.i ]
+  %i.lv = phi i32 [ %i.lj, %bb.am ], [ %.pre408, %._crit_edge.i.loopexit.i ] ; 2 uses
   %.1.lcssa.i.i = phi i32 [ %.02831.i.i, %bb.am ], [ %i.mk, %._crit_edge.i.loopexit.i ] ; 2 uses
   %i.lw = add i32 %.02732.i.i, 1                  ; 2 uses
-  %.not.i.i146 = icmp ugt i32 %i.lw, %7
+  %.not.i.i146 = icmp ugt i32 %i.lw, %i.lv
   br i1 %.not.i.i146, label %process_major_frame.exit, label %bb.am, !llvm.loop !132
 
 bb.an:                                            ; preds = %bb.an, %.lr.ph.i.i142

@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %.lr.ph325
   br i1 %i.ez, label %.lr.ph325, label %.critedge, !llvm.loop !251
 
 .critedge:                                        ; preds = %bb.r, %.lr.ph325, %bb.q, %Vec_IntFill.exit228
-  %.pre385.a = phi ptr [ %.pre381, %Vec_IntFill.exit228 ], [ %i.ef, %bb.q ], [ %i.eu, %bb.r ], [ %i.el, %.lr.ph325 ] ; 5 uses
+  %.pre385.a = phi ptr [ %.pre381, %Vec_IntFill.exit228 ], [ %i.ef, %bb.q ], [ %i.eu, %bb.r ], [ %i.el, %.lr.ph325 ] ; 4 uses
   %i.fa = getelementptr inbounds nuw i8, ptr %.pre385.a, i64 752
   %i.fb = load ptr, ptr %i.fa, align 8, !tbaa !128 ; 2 uses
   %.not154 = icmp eq ptr %i.fb, null
@@ -608,9 +608,9 @@ Gia_ObjIsAndNotBuf.exit295.thread:                ; preds = %Lf_ObjSetRequired.e
   br label %bb.at
 
 bb.at:                                            ; preds = %.lr.ph343, %Gia_ObjIsAndNotBuf.exit305.thread
-  %1 = phi ptr [ %.pre385.a, %.lr.ph343 ], [ %2, %Gia_ObjIsAndNotBuf.exit305.thread ] ; 6 uses
   %indvars.iv369 = phi i64 [ %i.od, %.lr.ph343 ], [ %indvars.iv.next370, %Gia_ObjIsAndNotBuf.exit305.thread ] ; 2 uses
   %indvars.iv.next370 = add nsw i64 %indvars.iv369, -1 ; 7 uses
+  %1 = load ptr, ptr %0, align 8, !tbaa !38
   %i.oe = getelementptr i8, ptr %1, i64 32
   %.val178 = load ptr, ptr %i.oe, align 8, !tbaa !54 ; 2 uses
   %i.of = getelementptr inbounds nuw [12 x i8], ptr %.val178, i64 %indvars.iv.next370 ; 3 uses
@@ -702,11 +702,9 @@ bb.az:                                            ; preds = %bb.av
 bb.ba:                                            ; preds = %bb.az
   %i.ps = trunc nuw nsw i64 %indvars.iv.next370 to i32
   tail call void @Lf_ManSetMapRefsOne(ptr noundef nonnull %0, i32 noundef %i.ps)
-  %.pre384 = load ptr, ptr %0, align 8, !tbaa !38
   br label %Gia_ObjIsAndNotBuf.exit305.thread
 
 Gia_ObjIsAndNotBuf.exit305.thread:                ; preds = %Lf_ObjSetRequired.exit302, %bb.au, %bb.az, %bb.ba, %Gia_ObjIsAndNotBuf.exit305, %bb.ay
-  %2 = phi ptr [ %1, %Lf_ObjSetRequired.exit302 ], [ %1, %bb.au ], [ %1, %bb.az ], [ %.pre384, %bb.ba ], [ %1, %Gia_ObjIsAndNotBuf.exit305 ], [ %1, %bb.ay ]
   %i.pt = icmp samesign ugt i64 %indvars.iv369, 2
   br i1 %i.pt, label %bb.at, label %.critedge2, !llvm.loop !255
 

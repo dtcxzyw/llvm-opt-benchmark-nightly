@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.a
   tail call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i, i32 0, i32 1, i32 1), !noalias !9585
   %i.q = lshr i64 %.val, 8
   %i.r = and i64 %i.q, 255
-  %.val8.i = load i64, ptr %2, align 8, !tbaa !165, !noalias !9585 ; 2 uses
+  %.val8.i = load i64, ptr %2, align 8, !tbaa !165, !noalias !9585 ; 3 uses
   %i.s = load i32, ptr %i.p, align 8, !tbaa !575, !noalias !9585
   %i.t = add nsw i32 %i.s, 1
   store i32 %i.t, ptr %i.p, align 8, !tbaa !575, !noalias !9585
@@ -217,8 +217,7 @@ bb.f:                                             ; preds = %bb.a
   %.val3.i4 = load ptr, ptr %i.y, align 8, !tbaa !160, !noalias !9585 ; 3 uses
   %i.z = insertelement <16 x i8> poison, i8 %i.x, i64 0
   %i.aa = shufflevector <16 x i8> %i.z, <16 x i8> poison, <16 x i32> zeroinitializer
-  %.val4.val.i5 = load i64, ptr %2, align 8, !noalias !9585
-  %i.ab = trunc i64 %.val4.val.i5 to i32
+  %i.ab = trunc i64 %.val8.i to i32
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.i, %bb.f

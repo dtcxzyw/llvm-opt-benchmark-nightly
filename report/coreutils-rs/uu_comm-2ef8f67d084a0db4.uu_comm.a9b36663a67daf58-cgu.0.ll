@@ -85,7 +85,7 @@ target triple = "x86_64-unknown-linux-gnu"
 @switch.table._RNvNtNtNtNtCs2vKOLqTMYjT_3std3sys2io5error4unix17decode_error_kind = private unnamed_addr constant [122 x i8] c"\01\00+#)+\22+++\0D&\01++\1C\0C\1F+\0E\0F\14((+\1D\1B\18\19\11 \0B++\1E!+$\10\12++++++++++++++++++++++++++++++++++++++++++++++++++++++$++\08\09\0A\05+\06\03++\07++\16\02+\04+'\13+++++\1A", align 1
 
 ; Function Attrs: nounwind nonlazybind uwtable
-define internal fastcc { ptr, ptr } @_RINvCsezjqemSh5Uq_7uu_comm25write_line_with_delimiterINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockEEB2_(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef range(i64 0, -9223372036854775808) %2, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef range(i64 0, -9223372036854775808) %4) unnamed_addr #0 personality ptr @rust_eh_personality {
+define internal fastcc ptr @_RINvCsezjqemSh5Uq_7uu_comm25write_line_with_delimiterINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockEEB2_(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef range(i64 0, -9223372036854775808) %2, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef range(i64 0, -9223372036854775808) %4) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %.sroa.0.i14 = alloca [24 x i8], align 8        ; 4 uses
   %.sroa.0.i = alloca [24 x i8], align 8          ; 4 uses
@@ -183,9 +183,7 @@ _RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit.i16: ; preds = %bb.e
 
 _RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCINvCsezjqemSh5Uq_7uu_comm25write_line_with_delimiterINtNtNtNtB25_2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockEEs_0EB3e_.exit: ; preds = %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit.i16, %_RNvXs4_NtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_allCsezjqemSh5Uq_7uu_comm.exit13, %_RNvXs4_NtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_allCsezjqemSh5Uq_7uu_comm.exit13.thread, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCINvCsezjqemSh5Uq_7uu_comm25write_line_with_delimiterINtNtNtNtB25_2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockEE0EB3e_.exit
   %.sroa.0.0 = phi ptr [ %i.l, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCINvCsezjqemSh5Uq_7uu_comm25write_line_with_delimiterINtNtNtNtB25_2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockEE0EB3e_.exit ], [ %i.x, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit.i16 ], [ null, %_RNvXs4_NtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_allCsezjqemSh5Uq_7uu_comm.exit13 ], [ null, %_RNvXs4_NtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_allCsezjqemSh5Uq_7uu_comm.exit13.thread ]
-  %5 = insertvalue { ptr, ptr } poison, ptr %.sroa.0.0, 0
-  %6 = insertvalue { ptr, ptr } %5, ptr @11, 1
-  ret { ptr, ptr } %6
+  ret ptr %.sroa.0.0
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
@@ -588,15 +586,9 @@ bb.bj:                                            ; preds = %bb.bi
 bb.bk:                                            ; preds = %bb.bh
   %i.hu = load ptr, ptr %i.by, align 8, !nonnull !5, !noundef !5
   %i.hv = load i64, ptr %i.bz, align 8, !noundef !5
-  %7 = call fastcc { ptr, ptr } @_RINvCsezjqemSh5Uq_7uu_comm25write_line_with_delimiterINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockEEB2_(ptr noalias nofree noundef align 8 dereferenceable(40) %i.au, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.10.0.i13.sink.i159, i64 noundef %.sink14.i158, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.hu, i64 noundef %i.hv) #23 ; 2 uses
-  %8 = extractvalue { ptr, ptr } %7, 0            ; 2 uses
-  %.not110 = icmp eq ptr %8, null
-  br i1 %.not110, label %bb.bl, label %9
-
-9:                                                ; preds = %bb.bk
-  %10 = extractvalue { ptr, ptr } %7, 1           ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %10) ]
-  br label %bb.cz
+  %7 = call fastcc ptr @_RINvCsezjqemSh5Uq_7uu_comm25write_line_with_delimiterINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockEEB2_(ptr noalias nofree noundef align 8 dereferenceable(40) %i.au, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.10.0.i13.sink.i159, i64 noundef %.sink14.i158, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.hu, i64 noundef %i.hv) #23 ; 2 uses
+  %.not110 = icmp eq ptr %7, null
+  br i1 %.not110, label %bb.bl, label %bb.cz
 
 bb.bl:                                            ; preds = %bb.bk, %bb.bh
   store i64 0, ptr %i.bz, align 8
@@ -999,21 +991,20 @@ bb.cy:                                            ; preds = %bb.cp, %_RINvNtCs6J
   br label %bb.cq
 
 _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit222.sink.split: ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit219, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit239
-  %.sroa.14.2.ph = phi ptr [ %.sroa.14.5, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit239 ], [ @27, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit219 ]
+  %.sroa.14.2.ph = phi ptr [ @11, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit239 ], [ @27, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit219 ]
   %.sroa.0.2.ph = phi ptr [ %.sroa.0.5, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit239 ], [ %.sroa.0.1, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit219 ]
   call void @_RNvCsjSVV5GABoor_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.10.0.i13.sink.i, i64 noundef %.sink14.i, i64 noundef range(i64 1, -9223372036854775807) 1) #23, !noalias !5
   br label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit222
 
 _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit222: ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit222.sink.split, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit239, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit219
-  %.sroa.14.2 = phi ptr [ %.sroa.14.5, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit239 ], [ @27, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit219 ], [ %.sroa.14.2.ph, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit222.sink.split ]
+  %.sroa.14.2 = phi ptr [ @11, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit239 ], [ @27, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit219 ], [ %.sroa.14.2.ph, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit222.sink.split ]
   %.sroa.0.2 = phi ptr [ %.sroa.0.5, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit239 ], [ %.sroa.0.1, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit219 ], [ %.sroa.0.2.ph, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit222.sink.split ]
   %i.kk = insertvalue { ptr, ptr } poison, ptr %.sroa.0.2, 0
   %i.kl = insertvalue { ptr, ptr } %i.kk, ptr %.sroa.14.2, 1
   ret { ptr, ptr } %i.kl
 
-bb.cz:                                            ; preds = %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCNvCsezjqemSh5Uq_7uu_comm4comms6_0EB3d_.exit, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCNvCsezjqemSh5Uq_7uu_comm4comms0_0EB3d_.exit, %bb.be, %9, %bb.bp, %bb.bu, %13, %bb.dh, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit
-  %.sroa.14.3 = phi ptr [ @11, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit ], [ @11, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCNvCsezjqemSh5Uq_7uu_comm4comms0_0EB3d_.exit ], [ @11, %bb.dh ], [ %14, %13 ], [ @11, %bb.be ], [ %10, %9 ], [ @11, %bb.bp ], [ @11, %bb.bu ], [ @11, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCNvCsezjqemSh5Uq_7uu_comm4comms6_0EB3d_.exit ]
-  %.sroa.0.3 = phi ptr [ %i.jm, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit ], [ %i.gr, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCNvCsezjqemSh5Uq_7uu_comm4comms0_0EB3d_.exit ], [ %i.ky, %bb.dh ], [ %12, %13 ], [ %i.hb, %bb.be ], [ %8, %9 ], [ %i.ie, %bb.bp ], [ %i.io, %bb.bu ], [ %i.jq, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCNvCsezjqemSh5Uq_7uu_comm4comms6_0EB3d_.exit ]
+bb.cz:                                            ; preds = %bb.dc, %bb.bk, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCNvCsezjqemSh5Uq_7uu_comm4comms6_0EB3d_.exit, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCNvCsezjqemSh5Uq_7uu_comm4comms0_0EB3d_.exit, %bb.be, %bb.bp, %bb.bu, %bb.dh, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit
+  %.sroa.0.3 = phi ptr [ %i.jm, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsezjqemSh5Uq_7uu_comm.exit ], [ %i.io, %bb.bu ], [ %i.ky, %bb.dh ], [ %i.jq, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCNvCsezjqemSh5Uq_7uu_comm4comms6_0EB3d_.exit ], [ %i.hb, %bb.be ], [ %i.gr, %_RINvXsc_NtNtCsh036I4OHgIr_6uucore4mods5errorINtNtCs6JMX4GRUq9U_4core6result6ResultuNtNtNtBL_2io5error5ErrorEINtB6_6FromIoIBH_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtB6_6UErrorEL_EEE15map_err_contextNCNvCsezjqemSh5Uq_7uu_comm4comms0_0EB3d_.exit ], [ %i.ie, %bb.bp ], [ %8, %bb.dc ], [ %7, %bb.bk ]
   %.val142 = load i64, ptr %i.al, align 8, !range !4, !noundef !5 ; 2 uses
   %i.km = icmp eq i64 %.val142, 0
   br i1 %i.km, label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtCsezjqemSh5Uq_7uu_comm12OrderCheckerEBD_.exit226, label %bb.da
@@ -1044,15 +1035,9 @@ _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtCsezjqemSh5Uq_7uu_comm12OrderCheckerEB
 bb.dc:                                            ; preds = %bb.bw
   %i.ko = load ptr, ptr %i.cn, align 8, !nonnull !5, !noundef !5
   %i.kp = load i64, ptr %i.co, align 8, !noundef !5
-  %11 = call fastcc { ptr, ptr } @_RINvCsezjqemSh5Uq_7uu_comm25write_line_with_delimiterINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockEEB2_(ptr noalias nofree noundef align 8 dereferenceable(40) %i.au, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.10.0.i13.sink.i, i64 noundef %.sink14.i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.ko, i64 noundef %i.kp) #23 ; 2 uses
-  %12 = extractvalue { ptr, ptr } %11, 0          ; 2 uses
-  %.not115 = icmp eq ptr %12, null
-  br i1 %.not115, label %bb.dd, label %13
-
-13:                                               ; preds = %bb.dc
-  %14 = extractvalue { ptr, ptr } %11, 1          ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %14) ]
-  br label %bb.cz
+  %8 = call fastcc ptr @_RINvCsezjqemSh5Uq_7uu_comm25write_line_with_delimiterINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio10StdoutLockEEB2_(ptr noalias nofree noundef align 8 dereferenceable(40) %i.au, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.10.0.i13.sink.i, i64 noundef %.sink14.i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.ko, i64 noundef %i.kp) #23 ; 2 uses
+  %.not115 = icmp eq ptr %8, null
+  br i1 %.not115, label %bb.dd, label %bb.cz
 
 bb.dd:                                            ; preds = %bb.dc, %bb.bw
   store i64 0, ptr %i.co, align 8
@@ -1118,7 +1103,6 @@ bb.di:                                            ; preds = %bb.dd
   br label %bb.bg
 
 bb.dj:                                            ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtCsezjqemSh5Uq_7uu_comm12OrderCheckerEBD_.exit227, %bb.s
-  %.sroa.14.4 = phi ptr [ @11, %bb.s ], [ %.sroa.14.3, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtCsezjqemSh5Uq_7uu_comm12OrderCheckerEBD_.exit227 ]
   %.sroa.0.4 = phi ptr [ %i.cz, %bb.s ], [ %.sroa.0.3, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtCsezjqemSh5Uq_7uu_comm12OrderCheckerEBD_.exit227 ]
   %.val121 = load i64, ptr %i.ar, align 8, !range !4, !noundef !5 ; 2 uses
   %i.lb = icmp eq i64 %.val121, 0
@@ -1134,7 +1118,6 @@ _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VechEECsez
   br label %bb.dl
 
 bb.dl:                                            ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VechEECsezjqemSh5Uq_7uu_comm.exit235, %bb.n
-  %.sroa.14.5 = phi ptr [ @11, %bb.n ], [ %.sroa.14.4, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VechEECsezjqemSh5Uq_7uu_comm.exit235 ] ; 2 uses
   %.sroa.0.5 = phi ptr [ %i.ck, %bb.n ], [ %.sroa.0.4, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VechEECsezjqemSh5Uq_7uu_comm.exit235 ] ; 2 uses
   %.val = load i64, ptr %i.as, align 8, !range !4, !noundef !5 ; 2 uses
   %i.lc = icmp eq i64 %.val, 0

@@ -205,7 +205,6 @@ begin_hunk_0_@_ZN4ncnnL26transpose_pack_B_tile_int8ERKNS_3MatERS0_iiii.omp_outli
 
 .lr.ph358.preheader:                              ; preds = %.preheader268
   %.pre436 = load i32, ptr %6, align 4, !tbaa !40
-  %.pre441 = load ptr, ptr %5, align 8, !tbaa !37
   %i.ee = trunc nsw i64 %indvars.iv to i32        ; 2 uses
   br label %.lr.ph358
 
@@ -432,13 +431,13 @@ begin_hunk_0_@_ZN4ncnnL26transpose_pack_B_tile_int8ERKNS_3MatERS0_iiii.omp_outli
   br label %.lr.ph389
 
 .lr.ph358:                                        ; preds = %.lr.ph358.preheader, %._crit_edge354
-  %7 = phi ptr [ %8, %._crit_edge354 ], [ %.pre441, %.lr.ph358.preheader ] ; 2 uses
   %i.jf = phi i32 [ %i.kg, %._crit_edge354 ], [ %i.dz, %.lr.ph358.preheader ]
   %i.jg = phi i32 [ %i.kh, %._crit_edge354 ], [ %i.ea, %.lr.ph358.preheader ]
   %i.jh = phi i32 [ %i.ki, %._crit_edge354 ], [ %i.eb, %.lr.ph358.preheader ] ; 2 uses
   %i.ji = phi i32 [ %i.kj, %._crit_edge354 ], [ %.pre436, %.lr.ph358.preheader ] ; 2 uses
   %.8357 = phi ptr [ %.11.lcssa, %._crit_edge354 ], [ %.4.lcssa, %.lr.ph358.preheader ] ; 2 uses
   %.2243356 = phi i32 [ %i.nb, %._crit_edge354 ], [ %.1242.lcssa, %.lr.ph358.preheader ] ; 3 uses
+  %7 = load ptr, ptr %5, align 8, !tbaa !37
   %i.jj = mul nsw i32 %i.jh, %i.ee
   %i.jk = add nsw i32 %i.jj, %.2243356            ; 2 uses
   %i.jl = shl nsw i32 %i.jk, 3
@@ -473,7 +472,6 @@ begin_hunk_0_@_ZN4ncnnL26transpose_pack_B_tile_int8ERKNS_3MatERS0_iiii.omp_outli
   br i1 %i.kf, label %.lr.ph334, label %._crit_edge335.loopexit, !llvm.loop !1861
 
 ._crit_edge335.loopexit:                          ; preds = %.lr.ph334
-  %.pre440 = load ptr, ptr %5, align 8, !tbaa !37
   %.pre465.a = mul nsw i32 %i.jv, %i.ee
   %.pre467.a = add nsw i32 %.pre465.a, %.2243356  ; 2 uses
   %.pre469.a = shl nsw i32 %.pre467.a, 3
@@ -483,7 +481,6 @@ begin_hunk_0_@_ZN4ncnnL26transpose_pack_B_tile_int8ERKNS_3MatERS0_iiii.omp_outli
 ._crit_edge335:                                   ; preds = %._crit_edge335.loopexit, %.lr.ph358
   %.pre-phi472 = phi i64 [ %.pre471.a, %._crit_edge335.loopexit ], [ %i.jm, %.lr.ph358 ]
   %.pre-phi468 = phi i32 [ %.pre467.a, %._crit_edge335.loopexit ], [ %i.jk, %.lr.ph358 ] ; 2 uses
-  %8 = phi ptr [ %.pre440, %._crit_edge335.loopexit ], [ %7, %.lr.ph358 ]
   %i.kg = phi i32 [ %i.jv, %._crit_edge335.loopexit ], [ %i.jf, %.lr.ph358 ] ; 2 uses
   %i.kh = phi i32 [ %i.jv, %._crit_edge335.loopexit ], [ %i.jg, %.lr.ph358 ] ; 2 uses
   %i.ki = phi i32 [ %i.jv, %._crit_edge335.loopexit ], [ %i.jh, %.lr.ph358 ] ; 4 uses

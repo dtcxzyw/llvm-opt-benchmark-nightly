@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %bb.b
   %i.fh = fmul double %i.fg, f0x3F81072C483AF26D
   %i.fi = fptrunc double %i.fh to float
   %i.fj = icmp sgt i32 %i.ez, 0
-  %i.fk = getelementptr inbounds nuw i8, ptr %7, i64 24 ; 2 uses
+  %i.fk = getelementptr inbounds nuw i8, ptr %7, i64 24
   %i.fl = getelementptr inbounds nuw i8, ptr %6, i64 344 ; 2 uses
   %i.fm = getelementptr inbounds nuw i8, ptr %6, i64 320 ; 2 uses
   %i.fn = fpext float %i.fi to double
@@ -213,11 +213,9 @@ bb.m:                                             ; preds = %bb.b
 
 .lr.ph.us.preheader.i:                            ; preds = %.lr.ph45.i
   %i.fo = zext nneg i32 %i.ez to i64              ; 2 uses
-  %.pre71.pre = load ptr, ptr %i.fk, align 8, !tbaa !119
   br label %.lr.ph.us.i
 
 .lr.ph.us.i:                                      ; preds = %._crit_edge.us.i, %.lr.ph.us.preheader.i
-  %.pre71 = phi ptr [ %.pre71.pre, %.lr.ph.us.preheader.i ], [ %.pre7172, %._crit_edge.us.i ] ; 2 uses
   %indvars.iv50.i = phi i64 [ 0, %.lr.ph.us.preheader.i ], [ %indvars.iv.next51.i, %._crit_edge.us.i ] ; 3 uses
   %.03642.us.i = phi float [ 0.000000e+00, %.lr.ph.us.preheader.i ], [ %.2.us.i, %._crit_edge.us.i ]
   %i.fp = mul nuw nsw i64 %indvars.iv50.i, %i.fo
@@ -225,11 +223,10 @@ bb.m:                                             ; preds = %bb.b
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.r, %.lr.ph.us.i
-  %.pre7173 = phi ptr [ %.pre71, %.lr.ph.us.i ], [ %.pre7172, %bb.r ]
-  %8 = phi ptr [ %.pre71, %.lr.ph.us.i ], [ %9, %bb.r ] ; 2 uses
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.us.i ], [ %indvars.iv.next.i, %bb.r ] ; 3 uses
   %.140.us.i = phi float [ %.03642.us.i, %.lr.ph.us.i ], [ %.2.us.i, %bb.r ] ; 2 uses
   %i.fr = add nuw nsw i64 %indvars.iv.i, %i.fp    ; 5 uses
+  %8 = load ptr, ptr %i.fk, align 8, !tbaa !119
   %i.fs = getelementptr inbounds nuw [8 x i8], ptr %8, i64 %i.fr
   %i.ft = load double, ptr %i.fs, align 8, !tbaa !127 ; 2 uses
   %i.fu = fcmp ogt double %i.ft, 0.000000e+00
@@ -268,12 +265,9 @@ bb.q:                                             ; preds = %bb.p
   %i.gq = load double, ptr %i.gp, align 8, !tbaa !127
   %i.gr = trunc nuw nsw i64 %indvars.iv.i to i32
   %i.gs = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef nonnull %i.gk, ptr noundef nonnull @.str.34, i32 noundef %i.fq, i32 noundef %i.gr, double noundef %i.gn, double noundef %i.gq) #22 ; 0 uses
-  %.pre = load ptr, ptr %i.fk, align 8, !tbaa !119 ; 2 uses
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p
-  %.pre7172 = phi ptr [ %.pre, %bb.q ], [ %.pre7173, %bb.p ] ; 2 uses
-  %9 = phi ptr [ %.pre, %bb.q ], [ %8, %bb.p ]
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %i.fo
   br i1 %exitcond.not.i, label %._crit_edge.us.i, label %bb.n, !llvm.loop !448

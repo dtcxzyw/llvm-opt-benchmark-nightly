@@ -1,9 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/postgres/original/prepjointree?download=true
 inline.NumInlined: 122
 inline.NumDeleted: 26
-loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumRuntimeUnrolled: 1
-loop-unroll.NumUnrolled: 2
+loop-unroll.NumUnrolled: 1
 begin_hunk_0_@reduce_outer_joins_pass2:bb.a
   %i.b = tail call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #7 ; 0 uses
   %i.c = tail call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.9) #6 ; 0 uses
@@ -205,18 +204,18 @@ bb.v:                                             ; preds = %bb.u
   br i1 %.not5466.i, label %.lr.ph70.i, label %has_notnull_forced_var.exit
 
 .lr.ph70.i:                                       ; preds = %bb.v, %bb.ac
-  %indvars.iv80.i = phi i64 [ %indvars.iv.next81.i, %bb.ac ], [ -1, %bb.v ] ; 2 uses
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.ac ], [ 0, %bb.v ] ; 2 uses
+  %indvars.iv80.i = phi i64 [ %indvars.iv.next.i, %bb.ac ], [ 0, %bb.v ] ; 2 uses
+  %indvars.iv.i = phi i64 [ %indvars.iv.next81.i, %bb.ac ], [ -1, %bb.v ] ; 2 uses
   %i.cp = load ptr, ptr %i.cl, align 8
-  %i.cq = getelementptr inbounds nuw [8 x i8], ptr %i.cp, i64 %indvars.iv.i
+  %i.cq = getelementptr inbounds nuw [8 x i8], ptr %i.cp, i64 %indvars.iv80.i
   %i.cr = load ptr, ptr %i.cq, align 8            ; 3 uses
-  %indvars.iv.next81.i = add nsw i64 %indvars.iv80.i, 1 ; 2 uses
+  %indvars.iv.next81.i = add nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.cs = icmp eq ptr %i.cr, null
-  %6 = trunc nuw nsw i64 %indvars.iv.next81.i to i32 ; 2 uses
   br i1 %i.cs, label %bb.ac, label %bb.w
 
 bb.w:                                             ; preds = %.lr.ph70.i
   %i.ct = load ptr, ptr %.0131, align 8
+  %6 = trunc nuw nsw i64 %indvars.iv.next81.i to i32 ; 2 uses
   %i.cu = tail call zeroext i1 @bms_is_member(i32 noundef %6, ptr noundef %i.ct) #6
   br i1 %i.cu, label %bb.x, label %bb.ac
 
@@ -252,7 +251,7 @@ bb.y:                                             ; preds = %.lr.ph.i
   %i.di = load ptr, ptr %i.dh, align 8
   %i.dj = getelementptr i8, ptr %i.di, i64 16
   %.val.i = load ptr, ptr %i.dj, align 8
-  %i.dk = getelementptr inbounds [8 x i8], ptr %.val.i, i64 %indvars.iv80.i
+  %i.dk = getelementptr inbounds [8 x i8], ptr %.val.i, i64 %indvars.iv.i
   %i.dl = load ptr, ptr %i.dk, align 8            ; 4 uses
   %i.dm = getelementptr inbounds nuw i8, ptr %i.dl, i64 24
   %i.dn = load i32, ptr %i.dm, align 8
@@ -284,16 +283,16 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z
   br label %bb.ac
 
 bb.ac:                                            ; preds = %.sink.split.i, %bb.ab, %bb.x, %bb.w, %.lr.ph70.i
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv80.i, 1 ; 2 uses
   %i.dx = load i32, ptr %i.ck, align 4
   %i.dy = sext i32 %i.dx to i64
   %.not54.i = icmp slt i64 %indvars.iv.next.i, %i.dy
   br i1 %.not54.i, label %.lr.ph70.i, label %has_notnull_forced_var.exit, !llvm.loop !15
 
-has_notnull_forced_var.exit:                      ; preds = %bb.ab, %bb.ac, %.lr.ph.i, %bb.n, %bb.r, %bb.p, %bb.u, %bb.v, %.thread157
-  %.0131168 = phi ptr [ %.0131, %.thread157 ], [ %i.ax, %bb.r ], [ %.0131, %bb.v ], [ %.0131, %.lr.ph.i ], [ %.0131, %bb.u ], [ %i.ax, %bb.n ], [ %i.ax, %bb.p ], [ %.0131, %bb.ac ], [ %.0131, %bb.ab ] ; 3 uses
-  %.0132167 = phi ptr [ %.0132, %.thread157 ], [ %i.av, %bb.r ], [ %.0132, %bb.v ], [ %.0132, %.lr.ph.i ], [ %.0132, %bb.u ], [ %i.av, %bb.n ], [ %i.av, %bb.p ], [ %.0132, %bb.ac ], [ %.0132, %bb.ab ] ; 2 uses
-  %.3 = phi i32 [ %.1134, %.thread157 ], [ 2, %bb.r ], [ 1, %bb.v ], [ 5, %.lr.ph.i ], [ 5, %bb.u ], [ 0, %bb.n ], [ 0, %bb.p ], [ 1, %bb.ac ], [ 5, %bb.ab ] ; 7 uses
+has_notnull_forced_var.exit:                      ; preds = %bb.ac, %bb.ab, %.lr.ph.i, %bb.v, %bb.n, %bb.r, %bb.p, %bb.u, %.thread157
+  %.0131168 = phi ptr [ %.0131, %.thread157 ], [ %i.ax, %bb.r ], [ %.0131, %bb.v ], [ %.0131, %bb.u ], [ %i.ax, %bb.n ], [ %i.ax, %bb.p ], [ %.0131, %.lr.ph.i ], [ %.0131, %bb.ab ], [ %.0131, %bb.ac ] ; 3 uses
+  %.0132167 = phi ptr [ %.0132, %.thread157 ], [ %i.av, %bb.r ], [ %.0132, %bb.v ], [ %.0132, %bb.u ], [ %i.av, %bb.n ], [ %i.av, %bb.p ], [ %.0132, %.lr.ph.i ], [ %.0132, %bb.ab ], [ %.0132, %bb.ac ] ; 2 uses
+  %.3 = phi i32 [ %.1134, %.thread157 ], [ 2, %bb.r ], [ 1, %bb.v ], [ 5, %bb.u ], [ 0, %bb.n ], [ 0, %bb.p ], [ 5, %.lr.ph.i ], [ 5, %bb.ab ], [ 1, %bb.ac ] ; 7 uses
   %.not = icmp eq i32 %i.ap, 0
   br i1 %.not, label %bb.ag, label %bb.ad
 

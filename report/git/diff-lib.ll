@@ -83,7 +83,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 2096 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !65
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 432
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !85   ; 8 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !85   ; 7 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 2120
   %i.k = load i32, ptr %i.j, align 8, !tbaa !86
   %.not = icmp eq i32 %i.k, 0
@@ -253,21 +253,17 @@ ce_mode_from_stat.exit:                           ; preds = %.thread30.i, %.thre
   %i.cb = call ptr @null_oid(ptr noundef %i.ca) #15
   %i.cc = call ptr @combine_diff_path_new(ptr noundef nonnull %i.aw, i64 noundef %i.bx, i32 noundef %.0127, ptr noundef %i.cb, i64 noundef 2) #15 ; 4 uses
   %i.cd = icmp slt i32 %.0140270, %i.o
-  br i1 %i.cd, label %.lr.ph.preheader, label %.thread.thread
+  br i1 %i.cd, label %.lr.ph, label %.thread.thread
 
 .thread.thread:                                   ; preds = %ce_mode_from_stat.exit
   %i.ce = add nsw i32 %.0140270, -1
   br label %bb.y
 
-.lr.ph.preheader:                                 ; preds = %ce_mode_from_stat.exit
-  %.pre275 = load ptr, ptr %i.i, align 8, !tbaa !141
-  br label %.lr.ph
-
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.w
-  %4 = phi ptr [ %.pre275, %.lr.ph.preheader ], [ %5, %bb.w ] ; 2 uses
-  %indvars.iv = phi i64 [ %i.aj, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.w ] ; 3 uses
-  %.0263 = phi i32 [ 0, %.lr.ph.preheader ], [ %.1, %bb.w ] ; 3 uses
-  %.0134262 = phi ptr [ %i.al, %.lr.ph.preheader ], [ %spec.select, %bb.w ] ; 3 uses
+.lr.ph:                                           ; preds = %ce_mode_from_stat.exit, %bb.w
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.w ], [ %i.aj, %ce_mode_from_stat.exit ] ; 3 uses
+  %.0263 = phi i32 [ %.1, %bb.w ], [ 0, %ce_mode_from_stat.exit ] ; 3 uses
+  %.0134262 = phi ptr [ %spec.select, %bb.w ], [ %i.al, %ce_mode_from_stat.exit ] ; 3 uses
+  %4 = load ptr, ptr %i.i, align 8, !tbaa !141
   %i.cf = getelementptr inbounds [8 x i8], ptr %4, i64 %indvars.iv
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !98 ; 6 uses
   %i.ch = getelementptr inbounds nuw i8, ptr %.0134262, i64 108
@@ -303,7 +299,6 @@ bb.r:                                             ; preds = %bb.q
   %i.db = and i32 %i.cq, 61440                    ; 3 uses
   %i.dc = icmp eq i32 %i.db, 32768                ; 2 uses
   %or.cond254 = select i1 %.not.i176, i1 %i.dc, i1 false
-  %.pre274 = load ptr, ptr %i.i, align 8, !tbaa !141
   br i1 %or.cond254, label %bb.s, label %._crit_edge.i177
 
 bb.s:                                             ; preds = %bb.r
@@ -364,7 +359,6 @@ ce_mode_from_stat.exit189:                        ; preds = %.thread30.i185, %bb
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.q, %ce_mode_from_stat.exit189
-  %5 = phi ptr [ %.pre274, %ce_mode_from_stat.exit189 ], [ %4, %bb.q ]
   %.1 = phi i32 [ %i.cr, %ce_mode_from_stat.exit189 ], [ %.0263, %bb.q ] ; 2 uses
   %i.dp = icmp eq i32 %i.cn, %spec.store.select
   %spec.select = select i1 %i.dp, ptr %i.cg, ptr %.0134262 ; 2 uses

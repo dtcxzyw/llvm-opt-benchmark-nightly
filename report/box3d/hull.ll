@@ -205,7 +205,7 @@ b3HullBuilder_BuildHorizon.exit.i.i:              ; preds = %bb.al
   br i1 %i.sd, label %.lr.ph.i.i.i, label %b3HullBuilder_MergeFaces.exit.thread.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %b3HullBuilder_BuildHorizon.exit.i.i
-  %i.se = load ptr, ptr %i.bh, align 8, !tbaa !187 ; 6 uses
+  %i.se = load ptr, ptr %i.bh, align 8, !tbaa !187 ; 5 uses
   %i.sf = zext nneg i32 %i.sb to i64              ; 4 uses
   %.pre138.i = load ptr, ptr %i.ay, align 8       ; 3 uses
   br label %bb.am
@@ -549,8 +549,8 @@ b3HullBuilder_NewFace.exit.i:                     ; preds = %bb.as, %b3HullBuild
 
 .lr.ph.i17.i.i:                                   ; preds = %.lr.ph.i17.i.i.preheader, %bb.ax
   %i.xr = phi i32 [ %i.yl, %bb.ax ], [ %i.sb, %.lr.ph.i17.i.i.preheader ] ; 2 uses
-  %4 = phi ptr [ %5, %bb.ax ], [ %i.se, %.lr.ph.i17.i.i.preheader ] ; 3 uses
   %indvars.iv.i18.i.i = phi i64 [ %indvars.iv.next.i19.i.i, %bb.ax ], [ 0, %.lr.ph.i17.i.i.preheader ] ; 2 uses
+  %4 = load ptr, ptr %i.bh, align 8, !tbaa !187
   %i.xs = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv.i18.i.i
   %i.xt = load ptr, ptr %i.xs, align 8, !tbaa !60 ; 3 uses
   %i.xu = getelementptr inbounds nuw i8, ptr %i.xt, i64 24
@@ -590,13 +590,11 @@ bb.av:                                            ; preds = %bb.av, %bb.au
 
 bb.aw:                                            ; preds = %bb.av
   call fastcc void @b3HullBuilder_ConnectFaces(ptr noundef nonnull %3, ptr noundef %.1.i.i57.i)
-  %.pre.i21.i.i = load ptr, ptr %i.bh, align 8, !tbaa !187
   %.pre92.i.i.i.a = load i32, ptr %i.ou, align 4, !tbaa !206
   br label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw, %bb.at, %.lr.ph.i17.i.i
   %i.yl = phi i32 [ %.pre92.i.i.i.a, %bb.aw ], [ %i.xr, %bb.at ], [ %i.xr, %.lr.ph.i17.i.i ] ; 5 uses
-  %5 = phi ptr [ %.pre.i21.i.i, %bb.aw ], [ %4, %bb.at ], [ %4, %.lr.ph.i17.i.i ]
   %indvars.iv.next.i19.i.i = add nuw nsw i64 %indvars.iv.i18.i.i, 1 ; 2 uses
   %i.ym = sext i32 %i.yl to i64
   %i.yn = icmp slt i64 %indvars.iv.next.i19.i.i, %i.ym

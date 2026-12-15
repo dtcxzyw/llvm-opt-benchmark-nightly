@@ -187,8 +187,8 @@ bb.m:                                             ; preds = %.thread188, %bb.l
   br label %bb.af
 
 bb.n:                                             ; preds = %._crit_edge
-  %i.ap = call fastcc i64 @ReadPicture(ptr noundef %.169, ptr noundef %2) ; 3 uses
-  %i.aq = call fastcc i64 @ReadPicture(ptr noundef %.167, ptr noundef %3)
+  %i.ap = call fastcc i64 @ReadPicture(ptr noundef nonnull %.169, ptr noundef %2) ; 3 uses
+  %i.aq = call fastcc i64 @ReadPicture(ptr noundef nonnull %.167, ptr noundef %3)
   %i.ar = icmp eq i64 %i.ap, 0
   %i.as = icmp eq i64 %i.aq, 0
   %or.cond5 = select i1 %i.ar, i1 true, i1 %i.as
@@ -395,7 +395,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc i64 @ReadPicture(ptr noundef nonnull %0, ptr noundef nonnull %1) unnamed_addr #0 {
+define internal fastcc i64 @ReadPicture(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 8 uses
   %i.b = alloca i64, align 8                      ; 7 uses
@@ -403,7 +403,7 @@ bb.a:
   store ptr null, ptr %i.a, align 8, !tbaa !15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #15
   store i64 0, ptr %i.b, align 8, !tbaa !32
-  %i.c = call i32 @ImgIoUtilReadFile(ptr noundef nonnull %0, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #15
+  %i.c = call i32 @ImgIoUtilReadFile(ptr noundef %0, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #15
   %.not = icmp eq i32 %i.c, 0
   br i1 %.not, label %bb.d, label %bb.b
 
@@ -426,7 +426,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b, %bb.a
   %i.m = load ptr, ptr @stderr, align 8, !tbaa !13
-  %i.n = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.m, ptr noundef nonnull @.str.20, ptr noundef nonnull %0) #18 ; 0 uses
+  %i.n = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.m, ptr noundef nonnull @.str.20, ptr noundef %0) #18 ; 0 uses
   %i.o = load ptr, ptr %i.a, align 8, !tbaa !15
   call void @free(ptr noundef %i.o) #15
   br label %bb.e
@@ -829,22 +829,18 @@ bb.a:
 .lr.ph24:                                         ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !22
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.h = load i32, ptr %i.g, align 8, !tbaa !24   ; 2 uses
   %i.i = icmp sgt i32 %i.h, 0
-  br i1 %i.i, label %.lr.ph24.split.preheader, label %._crit_edge25
+  br i1 %i.i, label %.lr.ph24.split, label %._crit_edge25
 
-.lr.ph24.split.preheader:                         ; preds = %.lr.ph24
-  %.pre28 = load i32, ptr %i.f, align 8, !tbaa !23
-  br label %.lr.ph24.split
-
-.lr.ph24.split:                                   ; preds = %.lr.ph24.split.preheader, %._crit_edge
-  %i.j = phi i32 [ %i.al, %._crit_edge ], [ %i.b, %.lr.ph24.split.preheader ]
-  %i.k = phi i32 [ %i.am, %._crit_edge ], [ %i.h, %.lr.ph24.split.preheader ] ; 2 uses
-  %i.l = phi i32 [ %1, %._crit_edge ], [ %.pre28, %.lr.ph24.split.preheader ] ; 2 uses
-  %.02022 = phi i32 [ %i.an, %._crit_edge ], [ 0, %.lr.ph24.split.preheader ] ; 2 uses
-  %i.m = mul nsw i32 %i.l, %.02022
+.lr.ph24.split:                                   ; preds = %.lr.ph24, %._crit_edge
+  %i.j = phi i32 [ %i.al, %._crit_edge ], [ %i.b, %.lr.ph24 ]
+  %i.k = phi i32 [ %i.am, %._crit_edge ], [ %i.h, %.lr.ph24 ] ; 2 uses
+  %i.l = phi i32 [ %i.an, %._crit_edge ], [ 0, %.lr.ph24 ] ; 2 uses
+  %1 = load i32, ptr %i.f, align 8, !tbaa !23
+  %i.m = mul nsw i32 %1, %i.l
   %i.n = sext i32 %i.m to i64
   %i.o = getelementptr inbounds [4 x i8], ptr %i.e, i64 %i.n
   %i.p = icmp sgt i32 %i.k, 0
@@ -878,15 +874,13 @@ bb.a:
   br i1 %i.ak, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !47
 
 ._crit_edge.loopexit:                             ; preds = %.lr.ph
-  %.pre = load i32, ptr %i.f, align 8, !tbaa !23
   %.pre29 = load i32, ptr %i.a, align 4, !tbaa !25
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.lr.ph24.split
   %i.al = phi i32 [ %.pre29, %._crit_edge.loopexit ], [ %i.j, %.lr.ph24.split ] ; 2 uses
   %i.am = phi i32 [ %i.ai, %._crit_edge.loopexit ], [ %i.k, %.lr.ph24.split ]
-  %1 = phi i32 [ %.pre, %._crit_edge.loopexit ], [ %i.l, %.lr.ph24.split ]
-  %i.an = add nuw nsw i32 %.02022, 1              ; 2 uses
+  %i.an = add nuw nsw i32 %i.l, 1                 ; 2 uses
   %i.ao = icmp slt i32 %i.an, %i.al
   br i1 %i.ao, label %.lr.ph24.split, label %._crit_edge25, !llvm.loop !48
 

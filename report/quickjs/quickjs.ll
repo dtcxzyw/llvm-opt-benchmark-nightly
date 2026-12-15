@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.h, %bb.g, %bb.f
   store i64 %i.bd, ptr %i.d, align 8, !tbaa !196
   store i32 0, ptr %i.ag, align 8, !tbaa !289
   %i.be = getelementptr inbounds nuw i8, ptr %i.u, i64 16 ; 4 uses
-  %i.bf = tail call fastcc i32 @async_func_init(ptr noundef nonnull %0, ptr noundef %i.be, i64 %1, i64 %2, i64 %3, i64 %4, i32 noundef %5, ptr noundef %6)
+  %i.bf = tail call fastcc i32 @async_func_init(ptr noundef nonnull %0, ptr noundef nonnull %i.be, i64 %1, i64 %2, i64 %3, i64 %4, i32 noundef %5, ptr noundef %6)
   %.not37 = icmp eq i32 %i.bf, 0
   br i1 %.not37, label %bb.k, label %free_generator_stack_rt.exit.sink.split
 
@@ -608,8 +608,7 @@ bb.ii:                                            ; preds = %bb.gp
   br i1 %i.baw, label %.lr.ph.i.i.i.i103, label %.preheader.i.i.i.i8
 
 .lr.ph.i.i.i.i103:                                ; preds = %.lr.ph.i119.i.i6
-  %i.bax = getelementptr inbounds nuw i8, ptr %.091140.i.i.i7, i64 16 ; 2 uses
-  %.pre234.i = load ptr, ptr %i.bax, align 8, !tbaa !346
+  %i.bax = getelementptr inbounds nuw i8, ptr %.091140.i.i.i7, i64 16
   br label %bb.ij
 
 .preheader.i.i.i.i8:                              ; preds = %JS_MarkValue.exit.i.i.i.i106, %.lr.ph.i119.i.i6
@@ -619,15 +618,14 @@ bb.ii:                                            ; preds = %bb.gp
   br i1 %i.bba, label %.lr.ph65.i.i.i.i98, label %._crit_edge.i.i.i.i9
 
 .lr.ph65.i.i.i.i98:                               ; preds = %.preheader.i.i.i.i8
-  %i.bbb = getelementptr inbounds nuw i8, ptr %.091140.i.i.i7, i64 32 ; 2 uses
-  %.pre236.i = load ptr, ptr %i.bbb, align 8, !tbaa !348
+  %i.bbb = getelementptr inbounds nuw i8, ptr %.091140.i.i.i7, i64 32
   br label %bb.im
 
 bb.ij:                                            ; preds = %JS_MarkValue.exit.i.i.i.i106, %.lr.ph.i.i.i.i103
-  %1 = phi ptr [ %.pre234.i, %.lr.ph.i.i.i.i103 ], [ %4, %JS_MarkValue.exit.i.i.i.i106 ] ; 3 uses
-  %2 = phi i32 [ %i.bav, %.lr.ph.i.i.i.i103 ], [ %i.bbw, %JS_MarkValue.exit.i.i.i.i106 ]
+  %1 = phi i32 [ %i.bav, %.lr.ph.i.i.i.i103 ], [ %i.bbw, %JS_MarkValue.exit.i.i.i.i106 ]
   %indvars.iv.i.i.i.i104 = phi i64 [ 0, %.lr.ph.i.i.i.i103 ], [ %indvars.iv.next.i.i.i.i107, %JS_MarkValue.exit.i.i.i.i106 ] ; 2 uses
-  %i.bbc = getelementptr inbounds nuw [32 x i8], ptr %1, i64 %indvars.iv.i.i.i.i104 ; 2 uses
+  %2 = load ptr, ptr %i.bax, align 8, !tbaa !346
+  %i.bbc = getelementptr inbounds nuw [32 x i8], ptr %2, i64 %indvars.iv.i.i.i.i104 ; 2 uses
   %i.bbd = getelementptr inbounds nuw i8, ptr %i.bbc, i64 24
   %i.bbe = load i64, ptr %i.bbd, align 8
   %i.bbf = and i64 %i.bbe, 4294967294
@@ -663,27 +661,24 @@ bb.il:                                            ; preds = %bb.ik
   %i.bbu = load i8, ptr %i.bbt, align 1
   %i.bbv = and i8 %i.bbu, 127
   store i8 %i.bbv, ptr %i.bbt, align 1
-  %.pre.i = load ptr, ptr %i.bax, align 8, !tbaa !346
   br label %gc_scan_incref_child.exit211.i
 
 gc_scan_incref_child.exit211.i:                   ; preds = %bb.il, %bb.ik
-  %3 = phi ptr [ %1, %bb.ik ], [ %.pre.i, %bb.il ]
   %.pre.i.i.i.i108 = load i32, ptr %i.bau, align 8, !tbaa !345
   br label %JS_MarkValue.exit.i.i.i.i106
 
 JS_MarkValue.exit.i.i.i.i106:                     ; preds = %gc_scan_incref_child.exit211.i, %bb.ij
-  %4 = phi ptr [ %1, %bb.ij ], [ %3, %gc_scan_incref_child.exit211.i ]
-  %i.bbw = phi i32 [ %2, %bb.ij ], [ %.pre.i.i.i.i108, %gc_scan_incref_child.exit211.i ] ; 2 uses
+  %i.bbw = phi i32 [ %1, %bb.ij ], [ %.pre.i.i.i.i108, %gc_scan_incref_child.exit211.i ] ; 2 uses
   %indvars.iv.next.i.i.i.i107 = add nuw nsw i64 %indvars.iv.i.i.i.i104, 1 ; 2 uses
   %i.bbx = sext i32 %i.bbw to i64
   %i.bby = icmp slt i64 %indvars.iv.next.i.i.i.i107, %i.bbx
   br i1 %i.bby, label %bb.ij, label %.preheader.i.i.i.i8, !llvm.loop !1022
 
 bb.im:                                            ; preds = %bb.iq, %.lr.ph65.i.i.i.i98
-  %5 = phi ptr [ %.pre236.i, %.lr.ph65.i.i.i.i98 ], [ %8, %bb.iq ] ; 4 uses
-  %6 = phi i32 [ %i.baz, %.lr.ph65.i.i.i.i98 ], [ %i.bcs, %bb.iq ] ; 2 uses
+  %3 = phi i32 [ %i.baz, %.lr.ph65.i.i.i.i98 ], [ %i.bcs, %bb.iq ] ; 2 uses
   %indvars.iv67.i.i.i.i99 = phi i64 [ 0, %.lr.ph65.i.i.i.i98 ], [ %indvars.iv.next68.i.i.i.i100, %bb.iq ] ; 2 uses
-  %i.bbz = getelementptr inbounds nuw [32 x i8], ptr %5, i64 %indvars.iv67.i.i.i.i99 ; 2 uses
+  %4 = load ptr, ptr %i.bbb, align 8, !tbaa !348
+  %i.bbz = getelementptr inbounds nuw [32 x i8], ptr %4, i64 %indvars.iv67.i.i.i.i99 ; 2 uses
   %i.bca = getelementptr inbounds nuw i8, ptr %i.bbz, i64 16
   %i.bcb = load i32, ptr %i.bca, align 8, !tbaa !350
   %i.bcc = icmp eq i32 %i.bcb, 0
@@ -721,17 +716,14 @@ bb.ip:                                            ; preds = %bb.io
   %i.bcq = load i8, ptr %i.bcp, align 1
   %i.bcr = and i8 %i.bcq, 127
   store i8 %i.bcr, ptr %i.bcp, align 1
-  %.pre235.i = load ptr, ptr %i.bbb, align 8, !tbaa !348
   br label %gc_scan_incref_child.exit210.i
 
 gc_scan_incref_child.exit210.i:                   ; preds = %bb.ip, %bb.io
-  %7 = phi ptr [ %5, %bb.io ], [ %.pre235.i, %bb.ip ]
   %.pre70.i.i.i.i102 = load i32, ptr %i.bay, align 8, !tbaa !347
   br label %bb.iq
 
 bb.iq:                                            ; preds = %gc_scan_incref_child.exit210.i, %bb.in, %bb.im
-  %8 = phi ptr [ %7, %gc_scan_incref_child.exit210.i ], [ %5, %bb.in ], [ %5, %bb.im ]
-  %i.bcs = phi i32 [ %.pre70.i.i.i.i102, %gc_scan_incref_child.exit210.i ], [ %6, %bb.in ], [ %6, %bb.im ] ; 2 uses
+  %i.bcs = phi i32 [ %.pre70.i.i.i.i102, %gc_scan_incref_child.exit210.i ], [ %3, %bb.in ], [ %3, %bb.im ] ; 2 uses
   %indvars.iv.next68.i.i.i.i100 = add nuw nsw i64 %indvars.iv67.i.i.i.i99, 1 ; 2 uses
   %i.bct = sext i32 %i.bcs to i64
   %i.bcu = icmp slt i64 %indvars.iv.next68.i.i.i.i100, %i.bct
@@ -1134,7 +1126,7 @@ bb.j:                                             ; preds = %bb.h, %bb.g, %bb.f
 
 bb.k:                                             ; preds = %bb.j
   %i.bt = getelementptr inbounds nuw i8, ptr %i.u, i64 64
-  %i.bu = tail call fastcc i32 @async_func_init(ptr noundef nonnull %0, ptr noundef %i.bt, i64 %1, i64 %2, i64 %3, i64 %4, i32 noundef %5, ptr noundef %6)
+  %i.bu = tail call fastcc i32 @async_func_init(ptr noundef nonnull %0, ptr noundef nonnull %i.bt, i64 %1, i64 %2, i64 %3, i64 %4, i32 noundef %5, ptr noundef %6)
   %.not37 = icmp eq i32 %i.bu, 0
   br i1 %.not37, label %bb.o, label %bb.l
 
@@ -1398,7 +1390,7 @@ bb.j:                                             ; preds = %bb.h, %bb.g, %bb.f
   %i.bg = getelementptr inbounds nuw i8, ptr %i.u, i64 136
   store ptr %i.bf, ptr %i.bg, align 8, !tbaa !222
   %i.bh = getelementptr inbounds nuw i8, ptr %i.u, i64 24 ; 3 uses
-  %i.bi = tail call fastcc i32 @async_func_init(ptr noundef nonnull %0, ptr noundef %i.bh, i64 %1, i64 %2, i64 %3, i64 %4, i32 noundef %5, ptr noundef %6)
+  %i.bi = tail call fastcc i32 @async_func_init(ptr noundef nonnull %0, ptr noundef nonnull %i.bh, i64 %1, i64 %2, i64 %3, i64 %4, i32 noundef %5, ptr noundef %6)
   %.not38 = icmp eq i32 %i.bi, 0
   br i1 %.not38, label %bb.l, label %bb.k
 
@@ -1473,7 +1465,7 @@ bb.p:                                             ; preds = %JS_FreeValue.exit
 
 bb.q:                                             ; preds = %async_func_resume.exit.thread, %JS_FreeValue.exit, %async_func_resume.exit, %bb.k
   %i.cs = load ptr, ptr %i.a, align 8, !tbaa !233
-  call fastcc void @js_async_generator_free(ptr noundef %i.cs, ptr noundef %i.ag)
+  call fastcc void @js_async_generator_free(ptr noundef %i.cs, ptr noundef nonnull %i.ag)
   br label %js_mallocz.exit.thread
 
 js_mallocz.exit.thread:                           ; preds = %bb.i, %js_arena_malloc.exit.thread, %bb.q, %bb.p
@@ -1876,10 +1868,10 @@ bb.dh:                                            ; preds = %js_bigint_normalize
   store i32 1, ptr %5, align 4, !tbaa !191
   %i.oh = getelementptr inbounds nuw i8, ptr %5, i64 4
   store i32 0, ptr %i.oh, align 4, !tbaa !191
-  %i.oi = call fastcc ptr @js_bigint_add(ptr noundef %0, ptr noundef nonnull %5, ptr noundef nonnull %.1.i.i, i32 noundef 1), !inline_history !1678
+  %i.oi = call fastcc ptr @js_bigint_add(ptr noundef %0, ptr noundef nonnull %5, ptr noundef %.1.i.i, i32 noundef 1), !inline_history !1678
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #49
   %i.oj = load ptr, ptr %i.hg, align 8, !tbaa !233
-  tail call void @js_free_rt(ptr noundef %i.oj, ptr noundef nonnull %.1.i.i)
+  tail call void @js_free_rt(ptr noundef %i.oj, ptr noundef %.1.i.i)
   br label %js_bigint_from_string.exit
 
 js_bigint_from_string.exit:                       ; preds = %js_bigint_normalize.exit, %bb.dh
@@ -2062,7 +2054,7 @@ js_malloc.exit.thread:                            ; preds = %bb.k, %bb.j, %bb.l,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc nonnull ptr @js_bigint_normalize(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #2 {
+define internal fastcc ptr @js_bigint_normalize(ptr noundef %0, ptr noundef %1) unnamed_addr #2 {
 bb.a:
   %i.a = load i32, ptr %1, align 4, !tbaa !191    ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 4
@@ -2465,7 +2457,7 @@ js_bigint_extend.exit:                            ; preds = %bb.u, %bb.w, %bb.v,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @js_bigint_extend(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %2) unnamed_addr #2 {
+define internal fastcc ptr @js_bigint_extend(ptr noundef %0, ptr noundef %1, i32 noundef %2) unnamed_addr #2 {
 bb.a:
   %i.a = load i32, ptr %1, align 4, !tbaa !191    ; 6 uses
   %i.b = add i32 %2, -1
@@ -2868,7 +2860,7 @@ bb.bj:                                            ; preds = %bb.bi
   br i1 %i.qv, label %.lr.ph.i.new, label %js_mp_shr.exit, !llvm.loop !1747
 
 js_mp_shr.exit:                                   ; preds = %.prol.loopexit, %.lr.ph.i.new, %bb.bj
-  %i.qw = tail call fastcc ptr @js_bigint_normalize(ptr noundef %0, ptr noundef %i.ow), !inline_history !1742
+  %i.qw = tail call fastcc ptr @js_bigint_normalize(ptr noundef %0, ptr noundef nonnull %i.ow), !inline_history !1742
   br label %js_bigint_logic.exit
 
 bb.bk:                                            ; preds = %bb.aj
@@ -3271,7 +3263,7 @@ bb.e:                                             ; preds = %js_class_has_byteco
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @async_func_init(ptr noundef %0, ptr nofree noundef nonnull captures(none) initializes((48, 56), (72, 80), (84, 86)) %1, i64 %2, i64 %3, i64 %4, i64 %5, i32 noundef %6, ptr nofree noundef readonly captures(none) %7) unnamed_addr #2 {
+define internal fastcc range(i32 -1, 1) i32 @async_func_init(ptr noundef %0, ptr nofree noundef captures(none) initializes((48, 56), (72, 80), (84, 86)) %1, i64 %2, i64 %3, i64 %4, i64 %5, i32 noundef %6, ptr nofree noundef readonly captures(none) %7) unnamed_addr #2 {
 bb.a:
   %i.a = inttoptr i64 %2 to ptr                   ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 48
@@ -3674,7 +3666,7 @@ bb.q:                                             ; preds = %bb.p
   br i1 %.not, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %i.ar = call fastcc ptr @json_parse_record_add(ptr noundef nonnull %i.c, ptr noundef %1, i32 noundef %i.ai, ptr noundef %i.a) ; 2 uses
+  %i.ar = call fastcc ptr @json_parse_record_add(ptr noundef nonnull %i.c, ptr noundef nonnull %1, i32 noundef %i.ai, ptr noundef %i.a) ; 2 uses
   %.not287 = icmp eq ptr %i.ar, null
   br i1 %.not287, label %.loopexit, label %bb.s
 
@@ -4077,7 +4069,7 @@ js_malloc.exit.thread:                            ; preds = %bb.n, %bb.m, %bb.j,
 declare double @strtod(ptr noundef readonly, ptr noundef captures(none)) local_unnamed_addr #42
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc noundef ptr @json_parse_record_add(ptr noundef %0, ptr nofree noundef nonnull captures(none) %1, i32 noundef range(i32 1, 0) %2, ptr nofree noundef nonnull captures(none) %3) unnamed_addr #2 {
+define internal fastcc noundef ptr @json_parse_record_add(ptr noundef %0, ptr nofree noundef captures(none) %1, i32 noundef range(i32 1, 0) %2, ptr nofree noundef nonnull captures(none) %3) unnamed_addr #2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
@@ -4480,7 +4472,7 @@ json_parse_record_init_obj.exit:                  ; preds = %bb.e, %bb.f
   %i.al = getelementptr inbounds nuw i8, ptr %7, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.al, i8 0, i64 24, i1 false), !tbaa !218
   store i32 0, ptr %i.b, align 4, !tbaa !191
-  %i.am = call fastcc ptr @json_parse_record_add(ptr noundef %0, ptr noundef %7, i32 noundef 48, ptr noundef %i.b) ; 2 uses
+  %i.am = call fastcc ptr @json_parse_record_add(ptr noundef %0, ptr noundef nonnull %7, i32 noundef 48, ptr noundef %i.b) ; 2 uses
   %.not59 = icmp eq ptr %i.am, null
   br i1 %.not59, label %bb.k, label %bb.g
 
@@ -4883,7 +4875,7 @@ JS_GetOpaque.exit:                                ; preds = %bb.b
   br i1 %.not, label %JS_GetOpaque.exit.thread, label %bb.c
 
 bb.c:                                             ; preds = %JS_GetOpaque.exit
-  tail call fastcc void @js_async_generator_free(ptr noundef %0, ptr noundef %i.f)
+  tail call fastcc void @js_async_generator_free(ptr noundef %0, ptr noundef nonnull %i.f)
   br label %JS_GetOpaque.exit.thread
 
 JS_GetOpaque.exit.thread:                         ; preds = %bb.b, %bb.a, %bb.c, %JS_GetOpaque.exit
@@ -5054,7 +5046,7 @@ async_func_mark.exit:                             ; preds = %JS_MarkValue.exit18
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @js_async_generator_free(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #2 {
+define internal fastcc void @js_async_generator_free(ptr noundef %0, ptr noundef %1) unnamed_addr #2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 120 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 128
@@ -5457,7 +5449,7 @@ JS_FreeValue.exit204:                             ; preds = %.lr.ph250.preheader
   %i.bu = lshr i32 -1, %i.br
   %i.bv = and i32 %i.bt, %i.bu
   store i32 %i.bv, ptr %i.bs, align 4, !tbaa !191
-  %i.bw = tail call fastcc ptr @js_bigint_extend(ptr noundef %0, ptr noundef %i.bj, i32 noundef 0) ; 5 uses
+  %i.bw = tail call fastcc ptr @js_bigint_extend(ptr noundef %0, ptr noundef nonnull %i.bj, i32 noundef 0) ; 5 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.not195 = icmp eq ptr %i.bw, null
   br i1 %.not195, label %JS_FreeValue.exit, label %bb.s
@@ -5658,7 +5650,7 @@ bb.am:                                            ; preds = %._crit_edge
   br i1 %.not187, label %bb.an, label %.thread238
 
 bb.an:                                            ; preds = %._crit_edge._crit_edge
-  %i.ey = tail call fastcc ptr @js_bigint_extend(ptr noundef %0, ptr noundef %i.dc, i32 noundef 0) ; 2 uses
+  %i.ey = tail call fastcc ptr @js_bigint_extend(ptr noundef %0, ptr noundef nonnull %i.dc, i32 noundef 0) ; 2 uses
   %.not188 = icmp eq ptr %i.ey, null
   br i1 %.not188, label %bb.ao, label %.thread238
 
@@ -5683,7 +5675,7 @@ bb.aq:                                            ; preds = %bb.ap
 
 .thread238:                                       ; preds = %._crit_edge._crit_edge, %bb.an
   %.0170241 = phi ptr [ %i.ey, %bb.an ], [ %i.dc, %._crit_edge._crit_edge ]
-  %i.fh = tail call fastcc ptr @js_bigint_normalize(ptr noundef %0, ptr noundef %.0170241) ; 4 uses
+  %i.fh = tail call fastcc ptr @js_bigint_normalize(ptr noundef %0, ptr noundef nonnull %.0170241) ; 4 uses
   %i.fi = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.fj = load ptr, ptr %i.fi, align 8, !tbaa !233
   %i.fk = trunc i64 %i.ai to i32

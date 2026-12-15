@@ -205,14 +205,13 @@ bb.ad:                                            ; preds = %bb.ac, %bb.ab
   br i1 %.not46.i, label %._crit_edge40.i, label %.lr.ph39.i
 
 .lr.ph39.i:                                       ; preds = %.lr.ph42.i
-  %i.gh = getelementptr inbounds nuw i8, ptr %i.ge, i64 24 ; 2 uses
-  %.pre59.i = load ptr, ptr %i.gh, align 8, !tbaa !164
+  %i.gh = getelementptr inbounds nuw i8, ptr %i.ge, i64 24
   br label %bb.ae
 
 bb.ae:                                            ; preds = %._crit_edge.i21, %.lr.ph39.i
   %i.gi = phi i32 [ %i.gg, %.lr.ph39.i ], [ %i.hf, %._crit_edge.i21 ]
-  %1 = phi ptr [ %.pre59.i, %.lr.ph39.i ], [ %2, %._crit_edge.i21 ] ; 2 uses
   %indvars.iv52.i = phi i64 [ 0, %.lr.ph39.i ], [ %indvars.iv.next53.i, %._crit_edge.i21 ] ; 2 uses
+  %1 = load ptr, ptr %i.gh, align 8, !tbaa !164
   %i.gj = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv52.i
   %i.gk = load ptr, ptr %i.gj, align 8, !tbaa !166 ; 2 uses
   %i.gl = getelementptr inbounds nuw i8, ptr %i.gk, i64 32 ; 2 uses
@@ -261,13 +260,11 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag, %bb.
   br i1 %i.he, label %bb.af, label %._crit_edge.loopexit.i, !llvm.loop !307
 
 ._crit_edge.loopexit.i:                           ; preds = %bb.ai
-  %.pre58.i = load ptr, ptr %i.gh, align 8, !tbaa !164
   %.pre62.i = load i32, ptr %i.gf, align 8, !tbaa !165
   br label %._crit_edge.i21
 
 ._crit_edge.i21:                                  ; preds = %._crit_edge.loopexit.i, %bb.ae
   %i.hf = phi i32 [ %.pre62.i, %._crit_edge.loopexit.i ], [ %i.gi, %bb.ae ] ; 2 uses
-  %2 = phi ptr [ %.pre58.i, %._crit_edge.loopexit.i ], [ %1, %bb.ae ]
   %indvars.iv.next53.i = add nuw nsw i64 %indvars.iv52.i, 1 ; 2 uses
   %i.hg = zext i32 %i.hf to i64
   %i.hh = icmp samesign ult i64 %indvars.iv.next53.i, %i.hg
