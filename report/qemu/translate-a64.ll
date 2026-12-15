@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/qemu/original/translate-a64?download=true
-inline.NumInlined: 6569
+inline.NumInlined: 6570
 inline.NumDeleted: 927
 loop-unroll.NumCompletelyUnrolled: 9
 loop-unroll.NumUnrolled: 9
@@ -204,16 +204,15 @@ do_gpr_st.exit:                                   ; preds = %get_mem_index.exit.
   %i.bp = shl i32 %.0.i, 22
   %.masked94.i.i.i = and i32 %i.bp, 12582912
   %i.bq = select i1 %i.c, i32 32768, i32 3
-  %i.br = select i1 %.not27, i32 0, i32 16384
+  %i.br = select i1 %.not27, i32 50331648, i32 50348032
   %.masked92.i.i.i = or disjoint i32 %.masked94.i.i.i, %i.bq
   %.masked.i.i.i = or disjoint i32 %.masked92.i.i.i, %i.bo
   %i.bs = or disjoint i32 %.masked.i.i.i, %i.br
   %i.bt = lshr i32 %i.bs, 13
-  %2 = or disjoint i32 %i.bt, 6144
   store i8 1, ptr %i.bk, align 1
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.bv = load ptr, ptr %i.bu, align 8
-  %i.bw = zext nneg i32 %2 to i64
+  %i.bw = zext nneg i32 %i.bt to i64
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bv, i64 48
   store i64 %i.bw, ptr %i.bx, align 8
   br label %bb.p
@@ -380,17 +379,16 @@ do_gpr_ld_memidx.exit:                            ; preds = %do_gpr_ld.exit
   %i.bp = shl i32 %.0.i, 18
   %i.bq = and i32 %i.bp, 2097152
   %i.br = select i1 %i.c, i32 32768, i32 3
-  %i.bs = select i1 %.not28, i32 0, i32 16384
+  %i.bs = select i1 %.not28, i32 50331648, i32 50348032
   %.masked93.i.i = or disjoint i32 %i.bq, %i.br
   %.masked92.i.i = or disjoint i32 %.masked93.i.i, %.masked94.i.i
   %.masked.i.i = or disjoint i32 %.masked92.i.i, %i.bn
   %i.bt = or disjoint i32 %.masked.i.i, %i.bs
   %i.bu = lshr i32 %i.bt, 13
-  %2 = or disjoint i32 %i.bu, 6144
   store i8 1, ptr %i.bj, align 1
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.bw = load ptr, ptr %i.bv, align 8
-  %i.bx = zext nneg i32 %2 to i64
+  %i.bx = zext nneg i32 %i.bu to i64
   %i.by = getelementptr inbounds nuw i8, ptr %i.bw, i64 48
   store i64 %i.bx, ptr %i.by, align 8
   tail call void @tcg_gen_mb(i32 noundef 31) #14
@@ -793,16 +791,15 @@ do_gpr_ld_memidx.exit:                            ; preds = %do_gpr_ld.exit
   %.masked94.i.i = and i32 %i.bk, 12582912
   %i.bl = shl i32 %i.ac, 18
   %i.bm = and i32 %i.bl, 2097152
-  %i.bn = select i1 %.0.i, i32 32768, i32 0
+  %i.bn = select i1 %.0.i, i32 50364416, i32 50331648
   %.masked93.i.i = or disjoint i32 %i.bm, %i.bn
   %.masked92.i.i = or disjoint i32 %.masked93.i.i, %.masked94.i.i
   %.masked.i.i = or disjoint i32 %.masked92.i.i, %i.bj
   %i.bo = lshr exact i32 %.masked.i.i, 13
-  %2 = or disjoint i32 %i.bo, 6144
   store i8 1, ptr %i.bd, align 1
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.bq = load ptr, ptr %i.bp, align 8
-  %i.br = zext nneg i32 %2 to i64
+  %i.br = zext nneg i32 %i.bo to i64
   %i.bs = getelementptr inbounds nuw i8, ptr %i.bq, i64 48
   store i64 %i.br, ptr %i.bs, align 8
   ret void
@@ -961,15 +958,14 @@ do_gpr_st.exit:                                   ; preds = %get_mem_index.exit.
   %i.bs = and i32 %i.br, 2031616
   %i.bt = shl i32 %.0.i27, 22
   %.masked94.i.i.i = and i32 %i.bt, 12582912
-  %i.bu = select i1 %.0.i, i32 32768, i32 0
+  %i.bu = select i1 %.0.i, i32 50380800, i32 50348032
   %.masked92.i.i.i = or disjoint i32 %.masked94.i.i.i, %i.bu
   %.masked.i.i.i = or disjoint i32 %.masked92.i.i.i, %i.bs
   %i.bv = lshr exact i32 %.masked.i.i.i, 13
-  %2 = or disjoint i32 %i.bv, 6146
   store i8 1, ptr %i.bo, align 1
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.bx = load ptr, ptr %i.bw, align 8
-  %i.by = zext nneg i32 %2 to i64
+  %i.by = zext nneg i32 %i.bv to i64
   %i.bz = getelementptr inbounds nuw i8, ptr %i.bx, i64 48
   store i64 %i.by, ptr %i.bz, align 8
   br label %bb.n
@@ -1067,7 +1063,7 @@ finalize_memop.exit.i:                            ; preds = %bb.i, %bb.h
 
 check_ordered_align.exit:                         ; preds = %bb.b, %bb.c, %finalize_memop.exit.i
   %i.ap = phi i32 [ %.pre, %finalize_memop.exit.i ], [ %i.o, %bb.c ], [ %i.o, %bb.b ]
-  %.0.i29 = phi i32 [ %i.ao, %finalize_memop.exit.i ], [ %i.u, %bb.c ], [ %i.f, %bb.b ]
+  %.0.i29 = phi i32 [ %i.ao, %finalize_memop.exit.i ], [ %i.u, %bb.c ], [ %i.f, %bb.b ] ; 5 uses
   %i.aq = tail call ptr @tcg_temp_new_i64() #14   ; 4 uses
   %i.ar = sext i32 %i.ap to i64
   %i.as = getelementptr inbounds [8 x i8], ptr @cpu_X, i64 %i.ar
@@ -1082,13 +1078,14 @@ check_ordered_align.exit:                         ; preds = %bb.b, %bb.c, %final
   %i.az = zext i8 %i.ay to i32
   tail call fastcc void @gen_top_byte_ignore(ptr noundef nonnull readonly %0, ptr noundef %i.aw, ptr noundef %i.aq, i32 noundef %i.az)
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
-  %i.bb = load i32, ptr %i.ba, align 4            ; 2 uses
+  %i.bb = load i32, ptr %i.ba, align 4            ; 3 uses
   %i.bc = icmp eq i32 %i.bb, 31
   br i1 %i.bc, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %check_ordered_align.exit
   %i.bd = tail call ptr @tcg_temp_new_i64() #14   ; 2 uses
   tail call void @tcg_gen_movi_i64(ptr noundef %i.bd, i64 noundef 0) #14
+  %.pre34 = load i32, ptr %i.ba, align 4
   br label %cpu_reg.exit
 
 bb.k:                                             ; preds = %check_ordered_align.exit
@@ -1098,22 +1095,73 @@ bb.k:                                             ; preds = %check_ordered_align
   br label %cpu_reg.exit
 
 cpu_reg.exit:                                     ; preds = %bb.j, %bb.k
-  %.0.i30 = phi ptr [ %i.bd, %bb.j ], [ %i.bg, %bb.k ]
+  %2 = phi i32 [ %.pre34, %bb.j ], [ %i.bb, %bb.k ]
+  %.0.i30 = phi ptr [ %i.bd, %bb.j ], [ %i.bg, %bb.k ] ; 3 uses
   %i.bh = getelementptr i8, ptr %0, i64 192
   %.val.i31 = load i32, ptr %i.bh, align 8
   %i.bi = and i32 %.val.i31, 31                   ; 2 uses
   %i.bj = icmp samesign ult i32 %i.bi, 22
-  br i1 %i.bj, label %do_gpr_ld.exit.a, label %bb.l
+  br i1 %i.bj, label %do_gpr_ld.exit, label %bb.l
 
 bb.l:                                             ; preds = %cpu_reg.exit
   tail call void @__assert_fail(ptr noundef nonnull @.str.40, ptr noundef nonnull @.str.41, i32 noundef 1022, ptr noundef nonnull @__PRETTY_FUNCTION__.arm_to_core_mmu_idx) #15
   unreachable
 
-do_gpr_ld.exit.a:                                 ; preds = %cpu_reg.exit
-  %2 = load i32, ptr %i.ba, align 4
+do_gpr_ld.exit:                                   ; preds = %cpu_reg.exit
   %3 = load i32, ptr %i.g, align 4
   %4 = icmp ne i32 %3, 0
-  tail call fastcc void @do_gpr_ld_memidx(ptr noundef nonnull %0, ptr noundef %.0.i30, ptr noundef %i.aw, i32 noundef %.0.i29, i1 noundef zeroext %4, i32 noundef %i.bi, i1 noundef zeroext true, i32 noundef %2, i1 noundef zeroext %.0.i, i1 noundef zeroext true)
+  %5 = zext nneg i32 %i.bi to i64
+  %6 = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @tcg_ctx)
+  %7 = load ptr, ptr %6, align 8
+  %8 = ptrtoint ptr %i.aw to i64
+  %9 = getelementptr inbounds nuw i8, ptr %7, i64 %8
+  tail call void @tcg_gen_qemu_ld_i64_chk(ptr noundef %.0.i30, ptr noundef %9, i64 noundef range(i64 0, 22) %5, i32 noundef %.0.i29, i32 noundef 1) #14
+  %10 = and i32 %.0.i29, 8
+  %.not.i32 = icmp ne i32 %10, 0
+  %or.cond.not.i = and i1 %.not.i32, %4
+  br i1 %or.cond.not.i, label %11, label %16
+
+11:                                               ; preds = %do_gpr_ld.exit
+  %12 = and i32 %.0.i29, 7
+  %13 = icmp samesign ugt i32 %12, 2
+  br i1 %13, label %14, label %15, !prof !31
+
+14:                                               ; preds = %11
+  tail call void @g_assertion_message_expr(ptr noundef null, ptr noundef nonnull @.str.3, i32 noundef 1217, ptr noundef nonnull @__func__.do_gpr_ld_memidx, ptr noundef nonnull @.str.51) #15
+  unreachable
+
+15:                                               ; preds = %11
+  tail call void @tcg_gen_ext32u_i64(ptr noundef %.0.i30, ptr noundef %.0.i30) #14
+  br label %16
+
+16:                                               ; preds = %15, %do_gpr_ld.exit
+  %17 = getelementptr inbounds nuw i8, ptr %0, i64 323 ; 2 uses
+  %18 = load i8, ptr %17, align 1, !range !29, !noundef !30
+  %19 = trunc nuw i8 %18 to i1
+  br i1 %19, label %20, label %do_gpr_ld.exit.a
+
+20:                                               ; preds = %16
+  tail call void @__assert_fail(ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.50, i32 noundef 331, ptr noundef nonnull @__PRETTY_FUNCTION__.disas_set_insn_syndrome) #15
+  unreachable
+
+do_gpr_ld.exit.a:                                 ; preds = %16
+  %21 = shl i32 %2, 16
+  %22 = and i32 %21, 2031616
+  %23 = shl i32 %.0.i29, 22
+  %.masked94.i.i = and i32 %23, 12582912
+  %24 = shl i32 %.0.i29, 18
+  %25 = and i32 %24, 2097152
+  %26 = select i1 %.0.i, i32 50380800, i32 50348032
+  %.masked93.i.i = or disjoint i32 %25, %26
+  %.masked92.i.i = or disjoint i32 %.masked93.i.i, %.masked94.i.i
+  %27 = or disjoint i32 %.masked92.i.i, %22
+  %28 = lshr exact i32 %27, 13
+  store i8 1, ptr %17, align 1
+  %29 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %30 = load ptr, ptr %29, align 8
+  %31 = zext nneg i32 %28 to i64
+  %32 = getelementptr inbounds nuw i8, ptr %30, i64 48
+  store i64 %31, ptr %32, align 8
   tail call void @tcg_gen_mb(i32 noundef 31) #14
   br label %bb.m
 
@@ -1516,15 +1564,14 @@ disas_set_insn_syndrome.exit.i:                   ; preds = %bb.i
   %i.bj = and i32 %i.bi, 2031616
   %i.bk = shl i32 %i.aj, 22
   %.masked94.i.i = and i32 %i.bk, 12582912
-  %i.bl = select i1 %.0.i24, i32 32768, i32 0
+  %i.bl = select i1 %.0.i24, i32 50364416, i32 50331648
   %.masked92.i.i = or disjoint i32 %i.bl, %.masked94.i.i
   %.masked.i.i = or disjoint i32 %.masked92.i.i, %i.bj
   %i.bm = lshr exact i32 %.masked.i.i, 13
-  %2 = or disjoint i32 %i.bm, 6144
   store i8 1, ptr %i.bf, align 1
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.bo = load ptr, ptr %i.bn, align 8
-  %i.bp = zext nneg i32 %2 to i64
+  %i.bp = zext nneg i32 %i.bm to i64
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bo, i64 48
   store i64 %i.bp, ptr %i.bq, align 8
   br label %do_gpr_st_memidx.exit
@@ -1864,16 +1911,15 @@ do_gpr_ld_memidx.exit:                            ; preds = %do_gpr_ld.exit
   %.masked94.i.i = and i32 %i.bl, 12582912
   %i.bm = shl i32 %.0.i, 18
   %i.bn = and i32 %i.bm, 2097152
-  %i.bo = select i1 %i.b, i32 32768, i32 3
+  %i.bo = select i1 %i.b, i32 50380800, i32 50348032
   %.masked93.i.i = or disjoint i32 %i.bn, %i.bo
   %.masked92.i.i = or disjoint i32 %.masked93.i.i, %.masked94.i.i
   %.masked.i.i = or disjoint i32 %.masked92.i.i, %i.bk
-  %i.bp = lshr i32 %.masked.i.i, 13
-  %2 = or disjoint i32 %i.bp, 6146
+  %i.bp = lshr exact i32 %.masked.i.i, 13
   store i8 1, ptr %i.bg, align 1
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.br = load ptr, ptr %i.bq, align 8
-  %i.bs = zext nneg i32 %2 to i64
+  %i.bs = zext nneg i32 %i.bp to i64
   %i.bt = getelementptr inbounds nuw i8, ptr %i.br, i64 48
   store i64 %i.bs, ptr %i.bt, align 8
   tail call void @tcg_gen_mb(i32 noundef 31) #14
@@ -1984,15 +2030,14 @@ do_gpr_st.exit:                                   ; preds = %get_mem_index.exit.
   %i.aw = and i32 %i.av, 2031616
   %i.ax = shl i32 %i.aa, 22
   %.masked94.i.i.i = and i32 %i.ax, 12582912
-  %i.ay = select i1 %.0.i, i32 32768, i32 0
+  %i.ay = select i1 %.0.i, i32 50364416, i32 50331648
   %.masked92.i.i.i = or disjoint i32 %.masked94.i.i.i, %i.ay
   %.masked.i.i.i = or disjoint i32 %.masked92.i.i.i, %i.aw
   %i.az = lshr exact i32 %.masked.i.i.i, 13
-  %2 = or disjoint i32 %i.az, 6144
   store i8 1, ptr %i.as, align 1
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.bb = load ptr, ptr %i.ba, align 8
-  %i.bc = zext nneg i32 %2 to i64
+  %i.bc = zext nneg i32 %i.az to i64
   %i.bd = getelementptr inbounds nuw i8, ptr %i.bb, i64 48
   store i64 %i.bc, ptr %i.bd, align 8
   br label %bb.h
@@ -2128,16 +2173,15 @@ do_gpr_ld_memidx.exit:                            ; preds = %bb.j
   %.masked94.i.i = and i32 %i.be, 12582912
   %i.bf = shl i32 %i.ac, 18
   %i.bg = and i32 %i.bf, 2097152
-  %i.bh = select i1 %.0.i, i32 32768, i32 0
+  %i.bh = select i1 %.0.i, i32 50364416, i32 50331648
   %.masked93.i.i = or disjoint i32 %i.bg, %i.bh
   %.masked92.i.i = or disjoint i32 %.masked93.i.i, %.masked94.i.i
   %.masked.i.i = or disjoint i32 %.masked92.i.i, %i.bd
   %i.bi = lshr exact i32 %.masked.i.i, 13
-  %2 = or disjoint i32 %i.bi, 6144
   store i8 1, ptr %i.az, align 1
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.bk = load ptr, ptr %i.bj, align 8
-  %i.bl = zext nneg i32 %2 to i64
+  %i.bl = zext nneg i32 %i.bi to i64
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bk, i64 48
   store i64 %i.bl, ptr %i.bm, align 8
   br label %bb.l
@@ -2540,14 +2584,13 @@ disas_set_insn_syndrome.exit:                     ; preds = %bb.f
   %.masked92.i = or disjoint i32 %.masked93.i, %i.m
   %i.q = select i1 %8, i32 32768, i32 0
   %.masked.i = or disjoint i32 %.masked92.i, %i.q
-  %i.r = select i1 %9, i32 16384, i32 0
+  %i.r = select i1 %9, i32 50348032, i32 50331648
   %i.s = or disjoint i32 %.masked.i, %i.r
   %i.t = lshr exact i32 %i.s, 13
-  %10 = or disjoint i32 %i.t, 6144
   store i8 1, ptr %i.i, align 1
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.v = load ptr, ptr %i.u, align 8
-  %i.w = zext nneg i32 %10 to i64
+  %i.w = zext nneg i32 %i.t to i64
   %i.x = getelementptr inbounds nuw i8, ptr %i.v, i64 48
   store i64 %i.w, ptr %i.x, align 8
   br label %bb.h
@@ -2950,22 +2993,20 @@ bb.h:                                             ; preds = %bb.f, %bb.e
   %i.aj = load i32, ptr %i.ai, align 4
   %i.ak = load i32, ptr %1, align 4
   %.not = icmp eq i32 %i.ak, 0
-  %3 = select i1 %.not, i32 0, i32 8
   %i.al = shl i32 %i.aj, 8
-  %4 = add i32 %i.al, 3888
-  %5 = or disjoint i32 %3, %4
+  %3 = select i1 %.not, i32 3888, i32 3896
+  %4 = add i32 %3, %i.al
   %i.am = load ptr, ptr @tcg_env, align 8
-  %i.an = sext i32 %5 to i64
+  %i.an = sext i32 %4 to i64
   tail call void @tcg_gen_st32_i64(ptr noundef %i.n, ptr noundef %i.am, i64 noundef %i.an) #14
   %i.ao = load i32, ptr %i.ai, align 4
   %i.ap = load i32, ptr %1, align 4
   %.not28 = icmp eq i32 %i.ap, 0
-  %6 = select i1 %.not28, i32 4, i32 12
   %i.aq = shl i32 %i.ao, 8
-  %7 = add i32 %i.aq, 3888
-  %8 = or disjoint i32 %6, %7
+  %5 = select i1 %.not28, i32 3892, i32 3900
+  %6 = add i32 %5, %i.aq
   %i.ar = load ptr, ptr @tcg_env, align 8
-  %i.as = sext i32 %8 to i64
+  %i.as = sext i32 %6 to i64
   tail call void @tcg_gen_st32_i64(ptr noundef %i.o, ptr noundef %i.ar, i64 noundef %i.as) #14
   %i.at = load i32, ptr %1, align 4
   %.not29 = icmp eq i32 %i.at, 0
@@ -3368,13 +3409,13 @@ core_a64_user_mem_index.exit103:                  ; preds = %switch.lookup112, %
   %i.ag = phi i32 [ %i.ad, %full_a64_user_mem_index.exit.i102 ], [ %switch.ext118, %switch.lookup112 ]
   %i.ah = shl i32 %i.b, 19
   %i.ai = and i32 %i.ah, 7864320
+  %4 = select i1 %2, i32 -1643839488, i32 -1644101632
+  %5 = or disjoint i32 %i.ai, %4
   %i.aj = shl i32 %i.j, 10
   %i.ak = and i32 %i.aj, 31744
   %i.al = shl i32 %i.e, 5
   %i.am = and i32 %i.al, 992
   %i.an = and i32 %i.g, 31
-  %4 = select i1 %2, i32 -1643839488, i32 -1644101632
-  %5 = or disjoint i32 %4, %i.ai
   %i.ao = or disjoint i32 %5, %i.am
   %i.ap = or disjoint i32 %i.ao, %i.an
   %i.aq = or disjoint i32 %i.ap, %i.ak

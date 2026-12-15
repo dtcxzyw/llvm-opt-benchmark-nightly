@@ -204,25 +204,26 @@ bb.b:                                             ; preds = %bb.a
   %i.ag = add i32 %.neg.i.i.i, %i.aa
   %i.ah = and i32 %i.v, 3
   %.not.i.i = icmp eq i32 %i.ah, 0
-  br i1 %.not.i.i, label %bb.c, label %_ZN6hermes2vmL10isLeapYearEi.exit.thread11.i
+  br i1 %.not.i.i, label %1, label %_ZN6hermes2vmL10isLeapYearEi.exit.thread11.i
 
-bb.c:                                             ; preds = %bb.b
-  %1 = srem i32 %i.w, 100
-  %.not3.i.i = icmp ne i32 %1, 0
+1:                                                ; preds = %bb.b
+  %2 = srem i32 %i.w, 100
+  %.not3.i.i = icmp eq i32 %2, 0
+  br i1 %.not3.i.i, label %bb.c, label %_ZN6hermes2vmL10isLeapYearEi.exit.thread11.i
+
+bb.c:                                             ; preds = %1
   %i.ai = srem i32 %i.w, 400
   %.not4.i.i = icmp eq i32 %i.ai, 0
-  %or.cond13.i = or i1 %.not3.i.i, %.not4.i.i
-  %spec.select.i = select i1 %or.cond13.i, i32 2012, i32 2006
+  %spec.select.i = select i1 %.not4.i.i, i32 6, i32 0
   br label %_ZN6hermes2vmL10isLeapYearEi.exit.thread11.i
 
-_ZN6hermes2vmL10isLeapYearEi.exit.thread11.i:     ; preds = %bb.c, %bb.b
-  %2 = phi i32 [ 2006, %bb.b ], [ %spec.select.i, %bb.c ]
+_ZN6hermes2vmL10isLeapYearEi.exit.thread11.i:     ; preds = %bb.c, %1, %bb.b
+  %3 = phi i32 [ 0, %bb.b ], [ %spec.select.i, %bb.c ], [ 6, %1 ]
   %i.aj = mul nsw i32 %i.ag, 12
   %i.ak = srem i32 %i.aj, 28
-  %i.al = add nsw i32 %2, %i.ak
-  %i.am = trunc i32 %i.al to i8
-  %.lhs.trunc.i = add nsw i8 %i.am, 42
-  %i.an = srem i8 %.lhs.trunc.i, 28
+  %i.al = add nsw i32 %3, %i.ak
+  %i.am = trunc nsw i32 %i.al to i8
+  %i.an = srem i8 %i.am, 28
   %i.ao = sext i8 %i.an to i64
   %i.ap = getelementptr inbounds [4 x i8], ptr @_ZN6hermes2vmL26epochDaysForYear2006To2033E, i64 %i.ao
   %i.aq = load i32, ptr %i.ap, align 4, !tbaa !6
