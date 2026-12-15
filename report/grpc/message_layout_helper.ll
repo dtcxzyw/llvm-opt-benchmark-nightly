@@ -125,7 +125,6 @@ $_ZSt17__rotate_adaptiveIN9__gnu_cxx17__normal_iteratorIPN6google8protobuf8compi
 @.str.2 = private unnamed_addr constant [11 x i8] c"for field \00", align 1
 @.str.3 = private unnamed_addr constant [2 x i8] c".\00", align 1
 @__const._ZNK6google8protobuf8compiler3cpp19MessageLayoutHelper25BuildFieldDescriptorOrderEOSt5arrayIS4_ISt6vectorINS2_10FieldGroupESaIS6_EELm6EELm5EERKNS2_7OptionsE.profiled_orders = private unnamed_addr constant [2 x [5 x i32]] [[5 x i32] [i32 0, i32 1, i32 4, i32 2, i32 3], [5 x i32] [i32 3, i32 2, i32 4, i32 1, i32 0]], align 16
-@__const._ZNK6google8protobuf8compiler3cpp19MessageLayoutHelper25BuildFieldDescriptorOrderEOSt5arrayIS4_ISt6vectorINS2_10FieldGroupESaIS6_EELm6EELm5EERKNS2_7OptionsE.default_orders = private unnamed_addr constant [5 x i32] [i32 0, i32 1, i32 2, i32 3, i32 4], align 16
 @.str.4 = private unnamed_addr constant [29 x i8] c"target_alignment > alignment\00", align 1
 @.str.5 = private unnamed_addr constant [42 x i8] c"target_alignment % alignment == size_t{0}\00", align 1
 @.str.6 = private unnamed_addr constant [49 x i8] c"field_group.estimated_memory_size() <= alignment\00", align 1
@@ -528,10 +527,9 @@ bb.a:
   %.03475 = phi i64 [ 0, %.preheader60 ], [ %.135, %bb.v ]
   %.03774 = phi i64 [ 5, %.preheader60 ], [ %i.br, %bb.v ] ; 2 uses
   %.03873 = phi i1 [ false, %.preheader60 ], [ %.240, %bb.v ]
-  %4 = getelementptr inbounds nuw [20 x i8], ptr @__const._ZNK6google8protobuf8compiler3cpp19MessageLayoutHelper25BuildFieldDescriptorOrderEOSt5arrayIS4_ISt6vectorINS2_10FieldGroupESaIS6_EELm6EELm5EERKNS2_7OptionsE.profiled_orders, i64 %.03475
-  %.in.v = select i1 %i.d, ptr %4, ptr @__const._ZNK6google8protobuf8compiler3cpp19MessageLayoutHelper25BuildFieldDescriptorOrderEOSt5arrayIS4_ISt6vectorINS2_10FieldGroupESaIS6_EELm6EELm5EERKNS2_7OptionsE.default_orders
   %invariant.gep = getelementptr [24 x i8], ptr %2, i64 %.03774
-  br label %bb.c
+  %4 = getelementptr inbounds nuw [20 x i8], ptr @__const._ZNK6google8protobuf8compiler3cpp19MessageLayoutHelper25BuildFieldDescriptorOrderEOSt5arrayIS4_ISt6vectorINS2_10FieldGroupESaIS6_EELm6EELm5EERKNS2_7OptionsE.profiled_orders, i64 %.03475
+  br label %5
 
 bb.b:                                             ; preds = %._crit_edge
   %i.f = load ptr, ptr %0, align 8, !tbaa !29
@@ -539,13 +537,20 @@ bb.b:                                             ; preds = %._crit_edge
   %i.h = icmp eq ptr %i.f, %i.g
   br i1 %i.h, label %bb.u, label %bb.r
 
-bb.c:                                             ; preds = %.preheader, %._crit_edge
-  %.03672.a = phi i64 [ 0, %.preheader ], [ %i.aq, %._crit_edge ] ; 2 uses
+5:                                                ; preds = %.preheader, %._crit_edge
+  %.03672 = phi i64 [ 0, %.preheader ], [ %i.aq, %._crit_edge ] ; 3 uses
   %.13971 = phi i1 [ %.03873, %.preheader ], [ %.240, %._crit_edge ] ; 2 uses
-  %.in = getelementptr inbounds nuw [4 x i8], ptr %.in.v, i64 %.03672.a
-  %5 = load i32, ptr %.in, align 4, !tbaa !91
-  %6 = zext i32 %5 to i64
-  %gep = getelementptr [144 x i8], ptr %invariant.gep, i64 %6 ; 3 uses
+  br i1 %i.d, label %6, label %bb.c
+
+6:                                                ; preds = %5
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %.03672
+  %8 = load i32, ptr %7, align 4, !tbaa !91
+  %9 = zext i32 %8 to i64
+  br label %bb.c
+
+bb.c:                                             ; preds = %5, %6
+  %.03672.a = phi i64 [ %9, %6 ], [ %.03672, %5 ]
+  %gep = getelementptr [144 x i8], ptr %invariant.gep, i64 %.03672.a ; 3 uses
   %.val = load ptr, ptr %gep, align 8, !tbaa !41  ; 6 uses
   %i.i = getelementptr i8, ptr %gep, i64 8        ; 2 uses
   %.val44 = load ptr, ptr %i.i, align 8, !tbaa !41 ; 5 uses
@@ -683,9 +688,9 @@ _ZSt11stable_sortIN9__gnu_cxx17__normal_iteratorIPN6google8protobuf8compiler3cpp
   br i1 %.not5669, label %._crit_edge, label %.lr.ph
 
 ._crit_edge:                                      ; preds = %bb.q, %_ZSt11stable_sortIN9__gnu_cxx17__normal_iteratorIPN6google8protobuf8compiler3cpp10FieldGroupESt6vectorIS6_SaIS6_EEEEEvT_SC_.exit
-  %i.aq = add nuw nsw i64 %.03672.a, 1            ; 2 uses
+  %i.aq = add nuw nsw i64 %.03672, 1              ; 2 uses
   %exitcond.not = icmp eq i64 %i.aq, 5
-  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !88
+  br i1 %exitcond.not, label %bb.b, label %5, !llvm.loop !88
 
 .lr.ph:                                           ; preds = %_ZSt11stable_sortIN9__gnu_cxx17__normal_iteratorIPN6google8protobuf8compiler3cpp10FieldGroupESt6vectorIS6_SaIS6_EEEEEvT_SC_.exit, %bb.q
   %.sroa.048.070 = phi ptr [ %i.ba, %bb.q ], [ %i.ao, %_ZSt11stable_sortIN9__gnu_cxx17__normal_iteratorIPN6google8protobuf8compiler3cpp10FieldGroupESt6vectorIS6_SaIS6_EEEEEvT_SC_.exit ] ; 3 uses
@@ -1088,17 +1093,17 @@ tailrecurse:                                      ; preds = %"_ZSt13__upper_boun
   br i1 %or.cond, label %bb.b, label %tailrecurse._crit_edge
 }
 
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
+declare void @llvm.assume(i1 noundef) #18
+
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #18
+declare void @llvm.experimental.noalias.scope.decl(metadata) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #2
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smin.i64(i64, i64) #2
@@ -1121,8 +1126,8 @@ attributes #14 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-si
 attributes #15 = { nobuiltin allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #16 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
 attributes #17 = { nobuiltin nounwind allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #18 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #19 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #18 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #19 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
 attributes #20 = { nounwind }
 attributes #21 = { builtin nounwind }
 attributes #22 = { builtin allocsize(0) }

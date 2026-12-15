@@ -206,7 +206,6 @@ begin_hunk_0
 @.str.1445 = private unnamed_addr constant [7 x i8] c"insert\00", align 1
 @.str.1446 = private unnamed_addr constant [4 x i8] c"set\00", align 1
 @.str.1447 = private unnamed_addr constant [13 x i8] c"array_insert\00", align 1
-@jsonSetFunc.aEditType = internal unnamed_addr constant [3 x i8] c"\03\04\05", align 1
 @.str.1448 = private unnamed_addr constant [43 x i8] c"json_%s() needs an odd number of arguments\00", align 1
 @jsonFunctionArgToBlob.aNull = internal global [1 x i8] zeroinitializer, align 1
 @.str.1449 = private unnamed_addr constant [2 x i8] c"@\00", align 1
@@ -609,23 +608,26 @@ sqlite3_result_subtype.exit:                      ; preds = %bb.g, %bb.h
 
 ; Function Attrs: nounwind uwtable
 define internal void @jsonSetFunc(ptr noundef %0, i32 noundef %1, ptr nofree noundef readonly captures(none) %2) #0 {
-  %4 = icmp slt i32 %1, 1
-  br i1 %4, label %jsonWrongNumArgs.exit, label %bb.a
-
-bb.a:                                             ; preds = %3
+bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !732
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !1108
   %i.e = ptrtoint ptr %i.d to i64
-  %5 = lshr i64 %i.e, 2
-  %6 = and i64 %5, 3                              ; 2 uses
-  %i.f = and i32 %1, 1
-  %7 = icmp eq i32 %i.f, 0
-  br i1 %7, label %bb.b, label %bb.h
+  %3 = trunc i64 %i.e to i32
+  %4 = lshr i32 %3, 2
+  %i.f = and i32 %4, 3                            ; 3 uses
+  %5 = icmp slt i32 %1, 1
+  br i1 %5, label %jsonWrongNumArgs.exit, label %6
 
-bb.b:                                             ; preds = %bb.a
-  %i.g = getelementptr inbounds nuw [8 x i8], ptr @jsonSetFunc.azInsType, i64 %6
+6:                                                ; preds = %bb.a
+  %7 = and i32 %1, 1
+  %8 = icmp eq i32 %7, 0
+  br i1 %8, label %bb.b, label %bb.h
+
+bb.b:                                             ; preds = %6
+  %9 = zext nneg i32 %i.f to i64
+  %i.g = getelementptr inbounds nuw [8 x i8], ptr @jsonSetFunc.azInsType, i64 %9
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !738
   %i.i = tail call ptr (ptr, ...) @sqlite3_mprintf(ptr noundef nonnull @.str.1448, ptr noundef %i.h), !inline_history !455 ; 5 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 36
@@ -676,14 +678,14 @@ bb.g:                                             ; preds = %bb.c
   tail call void %i.aa(ptr noundef nonnull %i.i) #57, !inline_history !459
   br label %jsonWrongNumArgs.exit
 
-bb.h:                                             ; preds = %bb.a
-  %8 = getelementptr inbounds nuw i8, ptr @jsonSetFunc.aEditType, i64 %6
-  %9 = load i8, ptr %8, align 1, !tbaa !730
-  %10 = zext i8 %9 to i32
-  tail call fastcc void @jsonInsertIntoBlob(ptr noundef nonnull %0, i32 noundef %1, ptr noundef %2, i32 noundef %10)
+bb.h:                                             ; preds = %6
+  %10 = icmp ne i32 %i.f, 3
+  tail call void @llvm.assume(i1 %10)
+  %11 = add nuw nsw i32 %i.f, 3
+  tail call fastcc void @jsonInsertIntoBlob(ptr noundef nonnull %0, i32 noundef %1, ptr noundef %2, i32 noundef %11)
   br label %jsonWrongNumArgs.exit
 
-jsonWrongNumArgs.exit:                            ; preds = %bb.g, %bb.f, %sqlite3_mutex_enter.exit.i.i, %bb.b, %3, %bb.h
+jsonWrongNumArgs.exit:                            ; preds = %bb.g, %bb.f, %sqlite3_mutex_enter.exit.i.i, %bb.b, %bb.a, %bb.h
   ret void
 }
 
@@ -1086,6 +1088,9 @@ declare double @llvm.log10.f64(double) #46
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare double @llvm.log.f64(double) #46
 
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
+declare void @llvm.assume(i1 noundef) #56
+
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #46
 
@@ -1094,9 +1099,6 @@ declare range(i32 -1, 2) i32 @llvm.scmp.i32.i64(i64, i64) #46
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umulh.i64(i64, i64) #46
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #56
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.umax.i16(i16, i16) #46
