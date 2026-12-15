@@ -205,8 +205,7 @@ bb.c:                                             ; preds = %bb.a, %bb.at
 bb.d:                                             ; preds = %bb.c
   %memchr = call ptr @memchr(ptr noundef nonnull dereferenceable(1) @.str.2419, i32 %.076, i64 15)
   %i.i = icmp eq ptr %memchr, null
-  %10 = and i32 %.076, 255
-  %i.j = icmp ne i32 %10, 0
+  %i.j = icmp ne i32 %.076, 0
   %or.cond = and i1 %i.j, %i.i
   br i1 %or.cond, label %bb.e, label %bb.at
 
@@ -609,8 +608,7 @@ bb.c:                                             ; preds = %bb.a, %bb.at
 bb.d:                                             ; preds = %bb.c
   %memchr = call ptr @memchr(ptr noundef nonnull dereferenceable(1) @.str.2419, i32 %.076, i64 15)
   %i.i = icmp eq ptr %memchr, null
-  %10 = and i32 %.076, 255
-  %i.j = icmp ne i32 %10, 0
+  %i.j = icmp ne i32 %.076, 0
   %or.cond = and i1 %i.j, %i.i
   br i1 %or.cond, label %bb.e, label %bb.at
 
@@ -1013,8 +1011,7 @@ bb.c:                                             ; preds = %bb.a, %bb.at
 bb.d:                                             ; preds = %bb.c
   %memchr = call ptr @memchr(ptr noundef nonnull dereferenceable(1) @.str.2419, i32 %.076, i64 15)
   %i.i = icmp eq ptr %memchr, null
-  %10 = and i32 %.076, 255
-  %i.j = icmp ne i32 %10, 0
+  %i.j = icmp ne i32 %.076, 0
   %or.cond = and i1 %i.j, %i.i
   br i1 %or.cond, label %bb.e, label %bb.at
 
@@ -1417,8 +1414,7 @@ bb.c:                                             ; preds = %bb.a, %bb.at
 bb.d:                                             ; preds = %bb.c
   %memchr = call ptr @memchr(ptr noundef nonnull dereferenceable(1) @.str.2419, i32 %.076, i64 15)
   %i.i = icmp eq ptr %memchr, null
-  %10 = and i32 %.076, 255
-  %i.j = icmp ne i32 %10, 0
+  %i.j = icmp ne i32 %.076, 0
   %or.cond = and i1 %i.j, %i.i
   br i1 %or.cond, label %bb.e, label %bb.at
 
@@ -1821,8 +1817,7 @@ bb.c:                                             ; preds = %bb.a, %bb.at
 bb.d:                                             ; preds = %bb.c
   %memchr = call ptr @memchr(ptr noundef nonnull dereferenceable(1) @.str.2419, i32 %.076, i64 15)
   %i.i = icmp eq ptr %memchr, null
-  %10 = and i32 %.076, 255
-  %i.j = icmp ne i32 %10, 0
+  %i.j = icmp ne i32 %.076, 0
   %or.cond = and i1 %i.j, %i.i
   br i1 %or.cond, label %bb.e, label %bb.at
 

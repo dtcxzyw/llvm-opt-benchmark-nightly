@@ -202,8 +202,7 @@ bb.c:                                             ; preds = %bb.b
   %.0159.us.us.us329.us = phi i64 [ %i.cb, %b3RecTagLookup_bucket_count.exit.us.us.us.us ], [ 0, %.lr.ph.us.us ] ; 7 uses
   %i.ar = load ptr, ptr %i.l, align 8, !tbaa !111 ; 3 uses
   %i.as = getelementptr inbounds nuw [2 x i8], ptr %i.ar, i64 %.0159.us.us.us329.us ; 2 uses
-  %4 = add nuw i64 %.0159.us.us.us329.us, 4611686018427387904
-  %5 = icmp sgt i64 %4, -1
+  %4 = icmp samesign ult i64 %.0159.us.us.us329.us, 4611686018427387904
   %i.at = shl nuw i64 %.0159.us.us.us329.us, 1
   %i.au = ptrtoint ptr %i.ar to i64, !nosanitize !9 ; 3 uses
   %i.av = add i64 %i.at, %i.au, !nosanitize !9    ; 3 uses
@@ -211,7 +210,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ax = icmp eq i64 %i.av, 0
   %i.ay = xor i1 %i.aw, %i.ax
   %i.az = icmp uge i64 %i.av, %i.au, !nosanitize !9
-  %i.ba = and i1 %5, %i.az, !nosanitize !9
+  %i.ba = and i1 %4, %i.az, !nosanitize !9
   %i.bb = and i1 %i.ay, %i.ba, !nosanitize !9
   br i1 %i.bb, label %bb.d, label %.split163.us, !prof !10, !nosanitize !9
 

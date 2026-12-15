@@ -204,7 +204,7 @@ l_str2d.exit.thread:                              ; preds = %select.unfold, %bb.
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: write) uwtable
-define hidden range(i32 -2147483647, -2147483648) i32 @luaO_utf8esc(ptr nofree noundef writeonly captures(none) %0, i32 noundef %1) local_unnamed_addr #5 {
+define hidden range(i32 1, -2147483648) i32 @luaO_utf8esc(ptr nofree noundef writeonly captures(none) %0, i32 noundef %1) local_unnamed_addr #5 {
 bb.a:
   %i.a = icmp ult i32 %1, 128
   br i1 %i.a, label %bb.c, label %.preheader
@@ -607,26 +607,24 @@ bb.dc:                                            ; preds = %bb.db, %bb.da
   br i1 %i.ke, label %.preheader.i, label %bb.dd
 
 bb.dd:                                            ; preds = %.preheader.i
-  %7 = trunc nuw nsw i64 %indvars.iv.next.i to i32
   %i.kf = xor i32 %i.kd, -1
   %i.kg = shl nsw i32 %i.kf, 1
   %i.kh = or i32 %i.kg, %i.kc
   %i.ki = shl i64 %indvars.iv.i, 32
   %sext.i = sub i64 30064771072, %i.ki
   %i.kj = ashr exact i64 %sext.i, 32
+  %7 = and i64 %indvars.iv.next.i, 4294967295
   br label %luaO_utf8esc.exit
 
 luaO_utf8esc.exit:                                ; preds = %bb.dc, %bb.dd
   %.sink31.i = phi i64 [ %i.kj, %bb.dd ], [ 7, %bb.dc ]
   %.sink.in.i = phi i32 [ %i.kh, %bb.dd ], [ %i.jv, %bb.dc ]
-  %.1.i = phi i32 [ %7, %bb.dd ], [ 1, %bb.dc ]   ; 2 uses
+  %.1.i = phi i64 [ %7, %bb.dd ], [ 1, %bb.dc ]   ; 6 uses
   %.sink.i = trunc nsw i32 %.sink.in.i to i8
   %i.kk = getelementptr inbounds i8, ptr %i.f, i64 %.sink31.i
   store i8 %.sink.i, ptr %i.kk, align 1, !tbaa !9
-  %narrow = sub nsw i32 0, %.1.i
-  %8 = sext i32 %narrow to i64
+  %8 = sub nsw i64 0, %.1.i
   %i.kl = getelementptr inbounds i8, ptr %i.p, i64 %8 ; 2 uses
-  %9 = zext i32 %.1.i to i64                      ; 5 uses
   %i.km = load i64, ptr %i.i, align 8, !tbaa !26  ; 3 uses
   %i.kn = load i64, ptr %i.j, align 8, !tbaa !27  ; 4 uses
   %i.ko = sub i64 %i.km, %i.kn                    ; 2 uses
@@ -635,8 +633,8 @@ luaO_utf8esc.exit:                                ; preds = %bb.dc, %bb.dd
   br i1 %.not.i78, label %bb.de, label %addstr2buff.exit85
 
 bb.de:                                            ; preds = %luaO_utf8esc.exit
-  %10 = icmp ult i64 %i.ko, %9
-  br i1 %10, label %bb.df, label %._crit_edge.i79
+  %9 = icmp ugt i64 %.1.i, %i.ko
+  br i1 %9, label %bb.df, label %._crit_edge.i79
 
 ._crit_edge.i79:                                  ; preds = %bb.de
   %.pre.i81 = load ptr, ptr %i.h, align 8, !tbaa !25
@@ -644,8 +642,8 @@ bb.de:                                            ; preds = %luaO_utf8esc.exit
 
 bb.df:                                            ; preds = %bb.de
   %i.kq = sub i64 4611686018427387903, %i.kn
-  %11 = icmp ult i64 %i.kq, %9
-  br i1 %11, label %bb.dg, label %bb.dh
+  %10 = icmp ugt i64 %.1.i, %i.kq
+  br i1 %10, label %bb.dg, label %bb.dh
 
 bb.dg:                                            ; preds = %bb.df
   %i.kr = load ptr, ptr %i.h, align 8, !tbaa !25
@@ -657,7 +655,7 @@ bb.dg:                                            ; preds = %bb.df
   br label %addstr2buff.exit85
 
 bb.dh:                                            ; preds = %bb.df
-  %i.ku = add i64 %i.km, %9                       ; 3 uses
+  %i.ku = add i64 %i.km, %.1.i                    ; 3 uses
   %i.kv = load ptr, ptr %i.h, align 8, !tbaa !25  ; 2 uses
   %i.kw = icmp eq ptr %i.kv, %i.g
   %i.kx = load ptr, ptr %3, align 8, !tbaa !30    ; 2 uses
@@ -700,9 +698,9 @@ bb.do:                                            ; preds = %bb.dn, %._crit_edge
   %i.le = phi i64 [ %i.kn, %._crit_edge.i79 ], [ %.pre47.i83, %bb.dn ]
   %i.lf = phi ptr [ %.pre.i81, %._crit_edge.i79 ], [ %i.la, %bb.dn ]
   %i.lg = getelementptr inbounds nuw i8, ptr %i.lf, i64 %i.le
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.lg, ptr nonnull readonly align 1 %i.kl, i64 %9, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.lg, ptr nonnull readonly align 1 %i.kl, i64 %.1.i, i1 false)
   %i.lh = load i64, ptr %i.j, align 8, !tbaa !27
-  %i.li = add i64 %i.lh, %9
+  %i.li = add i64 %i.lh, %.1.i
   store i64 %i.li, ptr %i.j, align 8, !tbaa !27
   br label %addstr2buff.exit85
 

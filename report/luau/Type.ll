@@ -204,7 +204,7 @@ _ZN4Luau3getINS_16IntersectionTypeEEEPKT_PKNS_4TypeE.exit24: ; preds = %bb.m
 .lr.ph:                                           ; preds = %_ZN4Luau3getINS_16IntersectionTypeEEEPKT_PKNS_4TypeE.exit24, %bb.x
   %.sroa.035.0112 = phi ptr [ %i.bw, %bb.x ], [ %i.ax, %_ZN4Luau3getINS_16IntersectionTypeEEEPKT_PKNS_4TypeE.exit24 ] ; 2 uses
   %.sroa.042.1111 = phi ptr [ %.sroa.042.4, %bb.x ], [ %.sroa.042.0119, %_ZN4Luau3getINS_16IntersectionTypeEEEPKT_PKNS_4TypeE.exit24 ] ; 6 uses
-  %.sroa.26.1110 = phi i64 [ %i.bv, %bb.x ], [ %i.v, %_ZN4Luau3getINS_16IntersectionTypeEEEPKT_PKNS_4TypeE.exit24 ] ; 11 uses
+  %.sroa.26.1110 = phi i64 [ %i.bv, %bb.x ], [ %i.v, %_ZN4Luau3getINS_16IntersectionTypeEEEPKT_PKNS_4TypeE.exit24 ] ; 10 uses
   %.sroa.19.1109 = phi i64 [ %.sroa.19.4, %bb.x ], [ %spec.select, %_ZN4Luau3getINS_16IntersectionTypeEEEPKT_PKNS_4TypeE.exit24 ] ; 3 uses
   %.sroa.11.1108 = phi i64 [ %.sroa.11.4, %bb.x ], [ %.sroa.11.0116, %_ZN4Luau3getINS_16IntersectionTypeEEEPKT_PKNS_4TypeE.exit24 ] ; 2 uses
   %i.ba = load ptr, ptr %.sroa.035.0112, align 8, !tbaa !43
@@ -212,12 +212,10 @@ _ZN4Luau3getINS_16IntersectionTypeEEEPKT_PKNS_4TypeE.exit24: ; preds = %bb.m
   br i1 %i.bb, label %bb.n, label %bb.x
 
 bb.n:                                             ; preds = %.lr.ph
-  %.not.i31 = icmp eq i64 %.sroa.26.1110, 0
-  %i.bc = mul i64 %.sroa.26.1110, 3
+  %i.bc = mul i64 %.sroa.26.1110, 3               ; 3 uses
   %i.bd = lshr i64 %i.bc, 1
-  %i.be = add nuw i64 %i.bd, 1
-  %4 = select i1 %.not.i31, i64 4, i64 %i.be      ; 4 uses
-  %i.bf = icmp ugt i64 %4, 2305843009213693951
+  %i.be = add nuw i64 %i.bd, 1                    ; 2 uses
+  %i.bf = icmp ugt i64 %i.bc, 4611686018427387901
   br i1 %i.bf, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
@@ -230,7 +228,7 @@ bb.o:                                             ; preds = %bb.n
   unreachable
 
 bb.p:                                             ; preds = %bb.n
-  %i.bh = icmp samesign ugt i64 %4, 1152921504606846975
+  %i.bh = icmp samesign ugt i64 %i.bc, 2305843009213693949
   br i1 %i.bh, label %bb.q, label %_ZNSt15__new_allocatorIPKN4Luau4TypeEE8allocateEmPKv.exit.i, !prof !38
 
 bb.q:                                             ; preds = %bb.p
@@ -241,14 +239,14 @@ bb.q:                                             ; preds = %bb.p
   unreachable
 
 _ZNSt15__new_allocatorIPKN4Luau4TypeEE8allocateEmPKv.exit.i: ; preds = %bb.p
-  %i.bi = shl nuw nsw i64 %4, 3
+  %i.bi = shl nuw nsw i64 %i.be, 3
   %i.bj = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.bi) #38
           to label %.noexc34 unwind label %.loopexit.split-lp.loopexit.split-lp ; 4 uses
 
 .noexc34:                                         ; preds = %_ZNSt15__new_allocatorIPKN4Luau4TypeEE8allocateEmPKv.exit.i
   %i.bk = sub i64 %.sroa.26.1110, %.sroa.19.1109  ; 2 uses
   %.sroa.speculated.i = call i64 @llvm.umin.i64(i64 %i.bk, i64 %.sroa.26.1110) ; 5 uses
-  %i.bl = sub nuw i64 %.sroa.26.1110, %.sroa.speculated.i ; 2 uses
+  %i.bl = sub nuw nsw i64 %.sroa.26.1110, %.sroa.speculated.i ; 2 uses
   %.not19.i = icmp eq i64 %.sroa.speculated.i, 0
   br i1 %.not19.i, label %_ZSt18uninitialized_moveIPPKN4Luau4TypeES4_ET0_T_S6_S5_.exit.i, label %bb.r
 
@@ -292,7 +290,7 @@ bb.w:                                             ; preds = %bb.u
   br label %bb.x
 
 bb.x:                                             ; preds = %.noexc, %.lr.ph
-  %.sroa.11.4 = phi i64 [ %4, %.noexc ], [ %.sroa.11.1108, %.lr.ph ] ; 3 uses
+  %.sroa.11.4 = phi i64 [ %i.be, %.noexc ], [ %.sroa.11.1108, %.lr.ph ] ; 3 uses
   %.sroa.19.4 = phi i64 [ 0, %.noexc ], [ %.sroa.19.1109, %.lr.ph ] ; 3 uses
   %.sroa.042.4 = phi ptr [ %i.bj, %.noexc ], [ %.sroa.042.1111, %.lr.ph ] ; 3 uses
   %i.bs = add i64 %.sroa.19.4, %.sroa.26.1110

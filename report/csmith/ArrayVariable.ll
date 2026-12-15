@@ -150,20 +150,18 @@ bb.b:                                             ; preds = %bb.a
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
-  %.057166 = phi i32 [ %spec.store.select, %.lr.ph ], [ 100, %.lr.ph.preheader ] ; 2 uses
-  %.058165 = phi i32 [ %7, %.lr.ph ], [ 0, %.lr.ph.preheader ]
+  %.057166 = phi i32 [ %spec.store.select, %.lr.ph ], [ 100, %.lr.ph.preheader ]
+  %.058165 = phi i32 [ %.057.off, %.lr.ph ], [ 0, %.lr.ph.preheader ]
   %.062164 = phi i32 [ %i.e, %.lr.ph ], [ %i.d, %.lr.ph.preheader ]
-  %7 = add nuw nsw i32 %.058165, 1                ; 2 uses
-  %8 = sdiv i32 %.057166, 2
-  %.057.off = add nsw i32 %.057166, 1
-  %9 = icmp ult i32 %.057.off, 3
-  %spec.store.select = select i1 %9, i32 1, i32 %8 ; 2 uses
+  %.057.off = add nuw nsw i32 %.058165, 1         ; 2 uses
+  %7 = lshr i32 %.057166, 1
+  %spec.store.select = tail call i32 @llvm.umax.i32(i32 %7, i32 1) ; 2 uses
   %i.e = sub nsw i32 %.062164, %spec.store.select ; 2 uses
   %i.f = icmp sgt i32 %i.e, 0
   br i1 %i.f, label %.lr.ph, label %._crit_edge, !llvm.loop !142
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.b
-  %.058.lcssa = phi i32 [ 0, %bb.b ], [ %7, %.lr.ph ] ; 2 uses
+  %.058.lcssa = phi i32 [ 0, %bb.b ], [ %.057.off, %.lr.ph ] ; 2 uses
   %i.g = tail call noundef i32 @_ZN9CGOptions20max_array_dimensionsEv()
   %i.h = icmp sgt i32 %.058.lcssa, %i.g
   br i1 %i.h, label %bb.c, label %bb.d
@@ -566,7 +564,7 @@ declare void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev(p
 declare noundef ptr @_ZN16VariableSelector24create_mutated_array_varEPK13ArrayVariableRKSt6vectorIPK10ExpressionSaIS6_EE(ptr noundef, ptr noundef nonnull align 8 dereferenceable(24)) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress uwtable
-define internal fastcc noundef i32 @_ZL18count_expr_key_varPK10Expression(ptr noundef %0) unnamed_addr #0 {
+define internal fastcc noundef range(i32 0, -2147483648) i32 @_ZL18count_expr_key_varPK10Expression(ptr noundef %0) unnamed_addr #0 {
 bb.a:
   br label %tailrecurse.outer
 

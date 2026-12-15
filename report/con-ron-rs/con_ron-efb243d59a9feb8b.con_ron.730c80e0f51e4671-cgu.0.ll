@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.ac, %bb.e
   %.sroa.023.0 = phi i64 [ 1, %bb.e ], [ %.sroa.018.0, %bb.ac ] ; 3 uses
   %.sroa.09.0 = phi i64 [ 0, %bb.e ], [ %i.gp, %bb.ac ] ; 7 uses
   %.sroa.02.0 = phi i64 [ 0, %bb.e ], [ %i.gn, %bb.ac ] ; 3 uses
-  %i.l = icmp ugt i64 %1, %.sroa.09.0             ; 2 uses
+  %i.l = icmp samesign ugt i64 %1, %.sroa.09.0    ; 2 uses
   br i1 %i.l, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %_RINvNtNtNtNtCs7Pmzcgb9ET7_4core5slice4sort6stable5drift10create_runTyNtNtCs8bmpqCyVStp_5alloc6string6StringNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4name4NameENCINvMNtB19_5sliceSB13_7sort_byNCNvNtCs9SoWnvuPPXN_7con_ron7modular7shuffles_0E0EB38_.exit
@@ -445,7 +445,7 @@ _RINvNtNtNtNtCs7Pmzcgb9ET7_4core5slice4sort6stable5drift10create_runTyNtNtCs8bmp
 bb.r:                                             ; preds = %.lr.ph80, %_RINvNtNtNtNtCs7Pmzcgb9ET7_4core5slice4sort6stable5drift13logical_mergeTyNtNtCs8bmpqCyVStp_5alloc6string6StringNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4name4NameENCINvMNtB1c_5sliceSB16_7sort_byNCNvNtCs9SoWnvuPPXN_7con_ron7modular7shuffles_0E0EB3b_.exit
   %.sroa.02.179 = phi i64 [ %.sroa.02.0, %.lr.ph80 ], [ %i.cx, %_RINvNtNtNtNtCs7Pmzcgb9ET7_4core5slice4sort6stable5drift13logical_mergeTyNtNtCs8bmpqCyVStp_5alloc6string6StringNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4name4NameENCINvMNtB1c_5sliceSB16_7sort_byNCNvNtCs9SoWnvuPPXN_7con_ron7modular7shuffles_0E0EB3b_.exit ] ; 2 uses
   %.sroa.023.178 = phi i64 [ %.sroa.023.0, %.lr.ph80 ], [ %.sroa.0.0.i, %_RINvNtNtNtNtCs7Pmzcgb9ET7_4core5slice4sort6stable5drift13logical_mergeTyNtNtCs8bmpqCyVStp_5alloc6string6StringNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4name4NameENCINvMNtB1c_5sliceSB16_7sort_byNCNvNtCs9SoWnvuPPXN_7con_ron7modular7shuffles_0E0EB3b_.exit ] ; 4 uses
-  %i.cx = add i64 %.sroa.02.179, -1               ; 4 uses
+  %i.cx = add nsw i64 %.sroa.02.179, -1           ; 4 uses
   %i.cy = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.cx
   %i.cz = load i8, ptr %i.cy, align 1, !noundef !6
   %.not28 = icmp ult i8 %i.cz, %.sroa.021.0
@@ -650,7 +650,7 @@ _RINvNtNtNtNtCs7Pmzcgb9ET7_4core5slice4sort6stable5drift13logical_mergeTyNtNtCs8
 bb.ac:                                            ; preds = %._crit_edge
   %i.gn = add nuw nsw i64 %.sroa.02.1.lcssa, 1
   %i.go = lshr i64 %.sroa.018.0, 1
-  %i.gp = add nuw i64 %i.go, %.sroa.09.0
+  %i.gp = add nuw nsw i64 %i.go, %.sroa.09.0
   br label %bb.f
 
 bb.ad:                                            ; preds = %._crit_edge
@@ -1053,9 +1053,7 @@ _RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5
   br i1 %.not.i4.i, label %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.thread.i.i, label %bb.ae, !prof !33
 
 _RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.thread.i.i: ; preds = %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.i.i, %bb.ac
-  %i.dc = phi i64 [ %i.cl, %bb.ac ], [ %i.db, %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.i.i ] ; 2 uses
-  %2 = icmp samesign ult i64 %i.dc, 384307168202282326
-  call void @llvm.assume(i1 %2)
+  %i.dc = phi i64 [ %i.cl, %bb.ac ], [ %i.db, %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.i.i ]
   invoke void @_RNvNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB6_3VecppE6remove13assert_failed(i64 noundef %i.cs, i64 noundef %i.dc, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @101) #44
           to label %.noexc59 unwind label %bb.ad, !noalias !3336
 
@@ -1240,9 +1238,7 @@ _RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5
   br i1 %.not.i4.i73, label %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.thread.i.i69, label %bb.at, !prof !33
 
 _RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.thread.i.i69: ; preds = %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.i.i70, %bb.ar
-  %i.et = phi i64 [ %i.ec, %bb.ar ], [ %i.es, %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.i.i70 ] ; 2 uses
-  %3 = icmp samesign ult i64 %i.et, 384307168202282326
-  call void @llvm.assume(i1 %3)
+  %i.et = phi i64 [ %i.ec, %bb.ar ], [ %i.es, %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.i.i70 ]
   invoke void @_RNvNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB6_3VecppE6remove13assert_failed(i64 noundef %i.ej, i64 noundef %i.et, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @101) #44
           to label %.noexc77 unwind label %bb.as, !noalias !3352
 
@@ -1645,9 +1641,7 @@ _RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5
   br i1 %.not.i4.i, label %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.thread.i.i, label %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE6removeCs9SoWnvuPPXN_7con_ron.exit.i, !prof !33
 
 _RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.thread.i.i: ; preds = %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.i.i, %bb.h
-  %i.af = phi i64 [ %i.o, %bb.h ], [ %i.ae, %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.i.i ] ; 2 uses
-  %3 = icmp samesign ult i64 %i.af, 384307168202282326
-  tail call void @llvm.assume(i1 %3)
+  %i.af = phi i64 [ %i.o, %bb.h ], [ %i.ae, %_RNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB4_3VecNtNtNtNtCseGv2Kiwi7Ac_3std4sync4mpmc5waker5EntryE10try_removeCs9SoWnvuPPXN_7con_ron.exit.i.i ]
   invoke void @_RNvNvMs_NtCs8bmpqCyVStp_5alloc3vecINtB6_3VecppE6remove13assert_failed(i64 noundef %i.v, i64 noundef %i.af, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @101) #44
           to label %.noexc unwind label %bb.i, !noalias !3669
 

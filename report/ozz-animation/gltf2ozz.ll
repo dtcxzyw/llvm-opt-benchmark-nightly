@@ -205,9 +205,9 @@ bb.c:                                             ; preds = %bb.b
   br i1 %spec.select.i, label %bb.d, label %.critedge
 
 bb.d:                                             ; preds = %bb.c
-  %i.ae = add nsw i32 %.03665, 1                  ; 2 uses
-  %3 = sext i32 %.03665 to i64
-  %i.af = getelementptr inbounds i8, ptr %i.b, i64 %3
+  %i.ae = add nuw nsw i32 %.03665, 1              ; 2 uses
+  %3 = zext nneg i32 %.03665 to i64
+  %i.af = getelementptr inbounds nuw i8, ptr %i.b, i64 %3
   store i8 %i.y, ptr %i.af, align 1, !tbaa !88
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   %i.ag = icmp eq i32 %i.ae, 4
@@ -404,12 +404,11 @@ bb.j:                                             ; preds = %_ZNKSt7__cxx1112bas
   br i1 %i.cy, label %.lr.ph72.preheader, label %.preheader
 
 .lr.ph72.preheader:                               ; preds = %.preheader58
-  %4 = sext i32 %.036.lcssa to i64
+  %4 = zext nneg i32 %.036.lcssa to i64
   %scevgep = getelementptr i8, ptr %i.b, i64 %4
-  %i.cz = sub i32 3, %.036.lcssa
+  %i.cz = sub i32 4, %.036.lcssa
   %i.da = zext i32 %i.cz to i64
-  %5 = add nuw nsw i64 %i.da, 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %scevgep, i8 0, i64 %5, i1 false), !tbaa !88
+  call void @llvm.memset.p0.i64(ptr align 1 %scevgep, i8 0, i64 %i.da, i1 false), !tbaa !88
   br label %.preheader
 
 .preheader:                                       ; preds = %.lr.ph72.preheader, %.preheader58
@@ -812,14 +811,14 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge.
   br i1 %i.ap, label %bb.e, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiN3ozz12StdAllocatorIiEEEEENS0_5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit.i.i
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
-  %i.aq = getelementptr inbounds [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
+  %i.aq = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
   store i32 %i.ao, ptr %i.aq, align 4, !tbaa !399
   %.not7.i.i.i = icmp eq i64 %.0920.i.i56.i.i.i, 0
   br i1 %.not7.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiN3ozz12StdAllocatorIiEEEEENS0_5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !54
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiN3ozz12StdAllocatorIiEEEEENS0_5__ops15_Iter_less_iterEEvT_SB_SB_RT0_.exit.i.i: ; preds = %bb.e, %.lr.ph.i.i.i.i.i, %bb.d
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.d ], [ %.019.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ 0, %bb.e ]
-  %i.ar = getelementptr inbounds [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
+  %i.ar = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
   store i32 %i.j, ptr %i.ar, align 4, !tbaa !399
   %i.as = icmp sgt i64 %i.m, 4
   br i1 %i.as, label %.lr.ph.i.i, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiN3ozz12StdAllocatorIiEEEEENS0_5__ops15_Iter_less_iterEEvT_SB_SB_T0_.exit, !llvm.loop !4255
@@ -1222,7 +1221,7 @@ bb.a:
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i, %bb.a
   %.sroa.0.04.i.i = phi i64 [ %i.k, %.lr.ph.i.i ], [ %i.i, %bb.a ] ; 2 uses
-  %.sroa.5.03.i.i = phi i32 [ %i.l, %.lr.ph.i.i ], [ %i.j, %bb.a ] ; 2 uses
+  %.sroa.5.03.i.i = phi i32 [ %i.l, %.lr.ph.i.i ], [ %i.j, %bb.a ] ; 3 uses
   %i.k = shl nuw i64 %.sroa.0.04.i.i, 1           ; 3 uses
   %i.l = add nsw i32 %.sroa.5.03.i.i, -1          ; 3 uses
   %i.m = icmp sgt i64 %i.k, -1
@@ -1250,10 +1249,10 @@ _ZN8nlohmann16json_abi_v3_11_36detail9dtoa_impl18compute_boundariesIdEENS2_10bou
   %i.x = shl i64 %.sroa.0.0.i, %i.w               ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  %i.y = sub i32 -60, %.sroa.5.03.i.i             ; 2 uses
+  %i.y = sub nsw i32 -60, %.sroa.5.03.i.i
   %i.z = mul nsw i32 %i.y, 78913
   %i.aa = sdiv i32 %i.z, 262144
-  %6 = icmp sgt i32 %i.y, 0
+  %6 = icmp slt i32 %.sroa.5.03.i.i, -60
   %i.ab = zext i1 %6 to i32
   %i.ac = add nsw i32 %i.aa, %i.ab
   %i.ad = trunc nsw i32 %i.ac to i16
@@ -1419,7 +1418,7 @@ _ZN8nlohmann16json_abi_v3_11_36detail9dtoa_impl18find_largest_pow10EjRj.exit: ; 
   %i.ae = getelementptr inbounds i8, ptr %0, i64 %i.ad
   store i8 %i.aa, ptr %i.ae, align 1, !tbaa !88
   %i.af = add nsw i32 %.054135, -1                ; 2 uses
-  %i.ag = zext i32 %i.y to i64
+  %i.ag = zext nneg i32 %i.y to i64
   %i.ah = shl i64 %i.ag, %i.h
   %i.ai = add i64 %i.ah, %i.m                     ; 4 uses
   %.not58 = icmp ugt i64 %i.ai, %i.b              ; 2 uses
@@ -1429,7 +1428,7 @@ bb.k:                                             ; preds = %_ZN8nlohmann16json_
   %i.aj = load i32, ptr %2, align 4, !tbaa !399
   %i.ak = add nsw i32 %i.aj, %i.af
   store i32 %i.ak, ptr %2, align 4, !tbaa !399
-  %i.al = zext i32 %.078133 to i64
+  %i.al = zext nneg i32 %.078133 to i64
   %i.am = shl i64 %i.al, %i.h                     ; 3 uses
   %i.an = icmp uge i64 %i.ai, %i.f
   %i.ao = sub nuw i64 %i.b, %i.ai

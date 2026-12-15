@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
 .thread.i:                                        ; preds = %bb.d, %.threadthread-pre-split.i, %bb.c
   %i.h = phi i8 [ %.pr.i, %.threadthread-pre-split.i ], [ %i.c, %bb.c ], [ %i.f, %bb.d ] ; 3 uses
   %i.i = phi i1 [ false, %.threadthread-pre-split.i ], [ true, %bb.c ], [ false, %bb.d ]
-  %.sroa.7.014.i = phi i64 [ 1, %.threadthread-pre-split.i ], [ 2, %bb.c ], [ 1, %bb.d ] ; 5 uses
+  %.sroa.7.014.i = phi i64 [ 1, %.threadthread-pre-split.i ], [ 2, %bb.c ], [ 1, %bb.d ] ; 4 uses
   %.sroa.02.012.i = phi ptr [ %0, %.threadthread-pre-split.i ], [ %0, %bb.c ], [ %i.e, %bb.d ] ; 3 uses
   switch i8 %i.h, label %bb.e [
     i8 45, label %_ZN5boost6locale4util10try_to_intImEEbNS_4core17basic_string_viewIcEERT_.exit
@@ -252,14 +252,13 @@ bb.f:                                             ; preds = %.lr.ph.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %.lr.ph.i.i.i.i, %.preheader.i.i.i.i
   %.079.lcssa.i.i.i.i = phi i64 [ %i.m, %.preheader.i.i.i.i ], [ %.079117.i.i.i.i, %.lr.ph.i.i.i.i ] ; 5 uses
-  %.0.lcssa.i.i.i.i = phi i64 [ 1, %.preheader.i.i.i.i ], [ %.0118.i.i.i.i, %.lr.ph.i.i.i.i ] ; 2 uses
+  %.0.lcssa.i.i.i.i = phi i64 [ 1, %.preheader.i.i.i.i ], [ %.0118.i.i.i.i, %.lr.ph.i.i.i.i ]
   %.071.lcssa.i.i.i.i = phi ptr [ %.071116.i.i.i.i, %.preheader.i.i.i.i ], [ %.071119.i.i.i.i, %.lr.ph.i.i.i.i ] ; 4 uses
   %i.x = icmp samesign ult i64 %.0.lcssa.i.i.i.i, %.sroa.7.014.i
   br i1 %i.x, label %.lr.ph131.i.i.preheader.i.i, label %._crit_edge.i.i.i.i.thread
 
 .lr.ph131.i.i.preheader.i.i:                      ; preds = %._crit_edge.i.i.i.i
-  %5 = sub nuw nsw i64 %.sroa.7.014.i, %.0.lcssa.i.i.i.i
-  %scevgep.i.i = getelementptr i8, ptr %.071.lcssa.i.i.i.i, i64 %5
+  %scevgep.i.i = getelementptr i8, ptr %.071.lcssa.i.i.i.i, i64 1
   %i.y = load i8, ptr %.071.lcssa.i.i.i.i, align 1, !tbaa !52 ; 3 uses
   %i.z = zext i8 %i.y to i64
   %i.aa = getelementptr inbounds nuw i8, ptr @_ZN5boost8charconv6detailL12uchar_valuesE, i64 %i.z
@@ -382,7 +381,7 @@ bb.n:                                             ; preds = %.lr.ph.i.i.i.i85
   br i1 %i.bn, label %.lr.ph131.i.i.preheader.i.i66, label %bb.s
 
 .lr.ph131.i.i.preheader.i.i66:                    ; preds = %._crit_edge.i.i.i.i60
-  %i.bo = sub i64 %.sroa.7.014.i53, %.0.lcssa.i.i.i.i62
+  %i.bo = sub nsw i64 %.sroa.7.014.i53, %.0.lcssa.i.i.i.i62
   %scevgep.i.i67 = getelementptr i8, ptr %.071.lcssa.i.i.i.i63, i64 %i.bo
   br label %.lr.ph131.i.i.i.i68
 
@@ -420,7 +419,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   %.483.i.i.i.i80 = phi i64 [ %i.bz, %bb.q ], [ %.382126.i.i.i.i72, %bb.p ] ; 2 uses
   %.170.i.i.i.i81 = phi i1 [ %.069128.i.i.i.i70, %bb.q ], [ true, %bb.p ] ; 2 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %.374127.i.i.i.i71, i64 1
-  %i.cb = add nsw i64 %.1129.i.i.i.i69, 1         ; 2 uses
+  %i.cb = add nuw nsw i64 %.1129.i.i.i.i69, 1     ; 2 uses
   %exitcond.not.i.i82 = icmp eq i64 %i.cb, %.sroa.7.014.i53
   br i1 %exitcond.not.i.i82, label %._crit_edge132.i.i.i.i74, label %.lr.ph131.i.i.i.i68, !llvm.loop !5
 
@@ -544,7 +543,7 @@ bb.ac:                                            ; preds = %.lr.ph.i.i.i.i117
   br i1 %i.df, label %.lr.ph133.i.i.preheader.i.i, label %_ZN5boost6locale4util10try_to_intIhEEbNS_4core17basic_string_viewIcEERT_.exit
 
 .lr.ph133.i.i.preheader.i.i:                      ; preds = %._crit_edge.i.i.i.i103
-  %i.dg = sub i64 %.sroa.7.014.i97, %.0.lcssa.i.i.i.i105
+  %i.dg = sub nsw i64 %.sroa.7.014.i97, %.0.lcssa.i.i.i.i105
   %scevgep.i.i107 = getelementptr i8, ptr %.071.lcssa.i.i.i.i106, i64 %i.dg
   br label %.lr.ph133.i.i.i.i
 
@@ -733,7 +732,7 @@ bb.av:                                            ; preds = %.lr.ph.i.i.i.i158
   br i1 %i.ft, label %.lr.ph131.i.i.preheader.i.i139, label %_ZN5boost6locale4util10try_to_intImEEbNS_4core17basic_string_viewIcEERT_.exit165
 
 .lr.ph131.i.i.preheader.i.i139:                   ; preds = %._crit_edge.i.i.i.i133
-  %i.fu = sub i64 %.sroa.7.014.i126, %.0.lcssa.i.i.i.i135
+  %i.fu = sub nsw i64 %.sroa.7.014.i126, %.0.lcssa.i.i.i.i135
   %scevgep.i.i140 = getelementptr i8, ptr %.071.lcssa.i.i.i.i136, i64 %i.fu
   br label %.lr.ph131.i.i.i.i141
 
@@ -771,7 +770,7 @@ bb.az:                                            ; preds = %bb.ay, %bb.ax
   %.483.i.i.i.i153 = phi i64 [ %i.gf, %bb.ay ], [ %.382126.i.i.i.i145, %bb.ax ] ; 2 uses
   %.170.i.i.i.i154 = phi i1 [ %.069128.i.i.i.i143, %bb.ay ], [ true, %bb.ax ] ; 2 uses
   %i.gg = getelementptr inbounds nuw i8, ptr %.374127.i.i.i.i144, i64 1
-  %i.gh = add nsw i64 %.1129.i.i.i.i142, 1        ; 2 uses
+  %i.gh = add nuw nsw i64 %.1129.i.i.i.i142, 1    ; 2 uses
   %exitcond.not.i.i155 = icmp eq i64 %i.gh, %.sroa.7.014.i126
   br i1 %exitcond.not.i.i155, label %._crit_edge132.i.i.i.i147, label %.lr.ph131.i.i.i.i141, !llvm.loop !5
 
@@ -908,7 +907,7 @@ bb.g:                                             ; preds = %.lr.ph.i.i.i
   br i1 %i.x, label %.lr.ph131.i.i.preheader.i, label %bb.l
 
 .lr.ph131.i.i.preheader.i:                        ; preds = %._crit_edge.i.i.i
-  %i.y = sub i64 %.sroa.7.014, %.0.lcssa.i.i.i
+  %i.y = sub nsw i64 %.sroa.7.014, %.0.lcssa.i.i.i
   %scevgep.i = getelementptr i8, ptr %.071.lcssa.i.i.i, i64 %i.y
   br label %.lr.ph131.i.i.i
 
@@ -946,7 +945,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   %.483.i.i.i = phi i64 [ %i.aj, %bb.j ], [ %.382126.i.i.i, %bb.i ] ; 2 uses
   %.170.i.i.i = phi i1 [ %.069128.i.i.i, %bb.j ], [ true, %bb.i ] ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %.374127.i.i.i, i64 1
-  %i.al = add nsw i64 %.1129.i.i.i, 1             ; 2 uses
+  %i.al = add nuw nsw i64 %.1129.i.i.i, 1         ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.al, %.sroa.7.014
   br i1 %exitcond.not.i, label %._crit_edge132.i.i.i, label %.lr.ph131.i.i.i, !llvm.loop !5
 

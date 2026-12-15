@@ -205,9 +205,9 @@ bb.bg:                                            ; preds = %bb.av, %bb.bf
   br label %bb.dr
 
 bb.bh:                                            ; preds = %.lr.ph248, %_RNvMNtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB2_7Builder10push_point.exit
-  %.sroa.43.0 = phi i64 [ 0, %.lr.ph248 ], [ %.sroa.43.2, %_RNvMNtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB2_7Builder10push_point.exit ] ; 9 uses
+  %.sroa.43.0 = phi i64 [ 0, %.lr.ph248 ], [ %.sroa.43.2, %_RNvMNtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB2_7Builder10push_point.exit ] ; 8 uses
   %.sroa.38.0 = phi i16 [ 0, %.lr.ph248 ], [ %i.ij, %_RNvMNtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB2_7Builder10push_point.exit ]
-  %.sroa.33.0 = phi i64 [ 0, %.lr.ph248 ], [ %.sroa.33.2, %_RNvMNtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB2_7Builder10push_point.exit ] ; 9 uses
+  %.sroa.33.0 = phi i64 [ 0, %.lr.ph248 ], [ %.sroa.33.2, %_RNvMNtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB2_7Builder10push_point.exit ] ; 8 uses
   %.sroa.48.0 = phi i16 [ 0, %.lr.ph248 ], [ %i.iu, %_RNvMNtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB2_7Builder10push_point.exit ]
   %.sroa.25.0 = phi i8 [ 0, %.lr.ph248 ], [ %.sroa.25.3, %_RNvMNtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB2_7Builder10push_point.exit ]
   %.sroa.21.0 = phi i8 [ 0, %.lr.ph248 ], [ %.sroa.21.3, %_RNvMNtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB2_7Builder10push_point.exit ] ; 2 uses
@@ -319,11 +319,9 @@ bb.bu:                                            ; preds = %_RNvXs5_NtNtCsdQl7X
   %.sroa.25.2 = phi i8 [ %.sroa.25.1, %bb.bt ], [ 0, %bb.bp ] ; 2 uses
   %.sroa.21.2 = phi i8 [ %.sroa.21.1, %bb.bt ], [ 0, %bb.bp ] ; 2 uses
   %.sroa.17.3 = phi i64 [ %.sroa.17.2, %bb.bt ], [ %.sroa.17.0255, %bb.bp ] ; 2 uses
-  %i.ib = add i64 %.sroa.33.0, 2                  ; 2 uses
-  %8 = icmp ugt i64 %.sroa.33.0, -3
+  %i.ib = add nuw i64 %.sroa.33.0, 2              ; 2 uses
   %.not.i16.i.i = icmp ugt i64 %i.ib, %i.ga
-  %or.cond.i17.i.i = or i1 %8, %.not.i16.i.i
-  br i1 %or.cond.i17.i.i, label %_RNvMs6_NtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB5_10CoordsIter4next.exit.i, label %bb.bv
+  br i1 %.not.i16.i.i, label %_RNvMs6_NtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB5_10CoordsIter4next.exit.i, label %bb.bv
 
 bb.bv:                                            ; preds = %.thread.i
   %i.ic = getelementptr inbounds nuw i8, ptr %i.gj, i64 %.sroa.33.0
@@ -366,11 +364,9 @@ bb.by:                                            ; preds = %_RNvMs6_NtNtCsdQl7X
   br i1 %or.cond.i.not.i15.i, label %bb.cb, label %_RNvMsw_NtCsdQl7XGSB5tC_10ttf_parser6parserNtB5_6Stream10read_bytes.exit.thread.i16.i
 
 bb.bz:                                            ; preds = %bb.bx
-  %i.im = add i64 %.sroa.43.0, 2                  ; 2 uses
-  %9 = icmp ugt i64 %.sroa.43.0, -3
+  %i.im = add nuw i64 %.sroa.43.0, 2              ; 2 uses
   %.not.i16.i11.i = icmp ugt i64 %i.im, %i.gc
-  %or.cond.i17.i12.i = or i1 %9, %.not.i16.i11.i
-  br i1 %or.cond.i17.i12.i, label %_RNvXs2_NtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB5_15GlyphPointsIterNtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4next.exit, label %bb.ca
+  br i1 %.not.i16.i11.i, label %_RNvXs2_NtNtCsdQl7XGSB5tC_10ttf_parser6tables4glyfNtB5_15GlyphPointsIterNtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4next.exit, label %bb.ca
 
 bb.ca:                                            ; preds = %bb.bz
   %i.in = getelementptr inbounds nuw i8, ptr %i.gk, i64 %.sroa.43.0
