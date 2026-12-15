@@ -205,7 +205,7 @@ bb.hv:                                            ; preds = %sqlite3FixInit.exit
   br i1 %.not49.i, label %bb.hw, label %bb.hx
 
 bb.hw:                                            ; preds = %bb.hv
-  %i.alh = call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %i.ca, ptr noundef %i.ajv), !inline_history !2640 ; 0 uses
+  %i.alh = call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %i.ca, ptr noundef nonnull %i.ajv), !inline_history !2640 ; 0 uses
   br label %bb.hx
 
 bb.hx:                                            ; preds = %bb.hw, %bb.hv
@@ -608,7 +608,7 @@ bb.acj:                                           ; preds = %._crit_edge.i873
   br label %sqlite3DropTrigger.exit
 
 .thread50.i:                                      ; preds = %sqlite3HashFind.exit.i
-  call fastcc void @sqlite3DropTriggerPtr(ptr noundef nonnull %i.ca, ptr noundef %i.dyh), !inline_history !2660
+  call fastcc void @sqlite3DropTriggerPtr(ptr noundef nonnull %i.ca, ptr noundef nonnull %i.dyh), !inline_history !2660
   br label %sqlite3DropTrigger.exit
 
 sqlite3DropTrigger.exit:                          ; preds = %bb.acc, %sqlite3ReadSchema.exit.i903, %._crit_edge.i873, %bb.acj, %.thread50.i
@@ -1011,7 +1011,7 @@ bb.aev:                                           ; preds = %bb.aet
   br i1 %.not92.i, label %bb.aew, label %sqlite3NameFromToken.exit.thread122.i
 
 bb.aew:                                           ; preds = %bb.aev
-  %i.eiu = call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %i.ca, ptr noundef %i.eer), !inline_history !2670
+  %i.eiu = call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %i.ca, ptr noundef nonnull %i.eer), !inline_history !2670
   %.not93.i = icmp eq i32 %i.eiu, 0
   br i1 %.not93.i, label %bb.aex, label %sqlite3NameFromToken.exit.thread122.i
 
@@ -1414,7 +1414,7 @@ sqlite3SchemaToIndex.exit:                        ; preds = %bb.m, %sqlite3Locat
   br i1 %.not94, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %sqlite3SchemaToIndex.exit
-  %i.as = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef %i.r)
+  %i.as = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef nonnull %i.r)
   %.not95 = icmp eq i32 %i.as, 0
   br i1 %.not95, label %._crit_edge149, label %.thread140
 
@@ -1685,7 +1685,7 @@ bb.av:                                            ; preds = %bb.at, %bb.au, %bb.
 
 .lr.ph:                                           ; preds = %bb.av, %.lr.ph
   %.0147 = phi ptr [ %.0, %.lr.ph ], [ %.0145, %bb.av ] ; 2 uses
-  tail call fastcc void @sqlite3DropTriggerPtr(ptr noundef nonnull %0, ptr noundef %.0147)
+  tail call fastcc void @sqlite3DropTriggerPtr(ptr noundef nonnull %0, ptr noundef nonnull %.0147)
   %i.dx = getelementptr inbounds nuw i8, ptr %.0147, i64 80
   %.0 = load ptr, ptr %i.dx, align 8, !tbaa !1605 ; 2 uses
   %.not107 = icmp eq ptr %.0, null
@@ -1715,7 +1715,7 @@ bb.ay:                                            ; preds = %bb.ax
   br i1 %.not109, label %bb.az, label %.thread142
 
 bb.az:                                            ; preds = %bb.ay
-  tail call fastcc void @destroyTable(ptr noundef nonnull %0, ptr noundef %i.r)
+  tail call fastcc void @destroyTable(ptr noundef nonnull %0, ptr noundef nonnull %i.r)
   br label %bb.ba
 
 bb.ba:                                            ; preds = %bb.az, %bb.ax
@@ -2074,7 +2074,7 @@ bb.ag:                                            ; preds = %bb.ae, %bb.v, %bb.w
 bb.ah:                                            ; preds = %._crit_edge
   %i.dq = load i32, ptr %5, align 4, !tbaa !107
   %i.dr = load i32, ptr %i.c, align 4, !tbaa !107 ; 2 uses
-  %i.ds = call fastcc i32 @flattenSubquery(ptr noundef %i.g, ptr noundef %3, i32 noundef %4, i32 noundef %i.dq, i32 noundef %i.dr)
+  %i.ds = call fastcc i32 @flattenSubquery(ptr noundef %i.g, ptr noundef nonnull %3, i32 noundef %4, i32 noundef %i.dq, i32 noundef %i.dr)
   %.not415 = icmp eq i32 %i.ds, 0
   br i1 %.not415, label %bb.ak, label %bb.ai
 
@@ -2477,7 +2477,7 @@ sqlite3AuthCheck.exit:                            ; preds = %bb.z
   br i1 %.not215, label %sqlite3AuthCheck.exit.thread, label %sqlite3AuthContextPop.exit
 
 sqlite3AuthCheck.exit.thread:                     ; preds = %bb.v, %sqlite3SchemaToIndex.exit, %bb.w, %sqlite3AuthCheck.exit
-  %i.cx = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef %.0.i257)
+  %i.cx = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef nonnull %.0.i257)
   %.not216 = icmp eq i32 %i.cx, 0
   br i1 %.not216, label %._crit_edge295, label %sqlite3AuthContextPop.exit
 
@@ -2559,10 +2559,10 @@ bb.ai:                                            ; preds = %bb.ag, %bb.ah
   %i.dy = tail call fastcc i32 @sqlite3VdbeMakeLabel(ptr noundef nonnull %i.dm) ; 5 uses
   %i.dz = getelementptr i8, ptr %i.dm, i64 24     ; 3 uses
   %.val234 = load i32, ptr %i.dz, align 8, !tbaa !908 ; 3 uses
-  %i.ea = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 99, ptr noundef null, i32 noundef 1, ptr noundef %.0.i257, i32 noundef -1, i32 noundef %.0204, i32 noundef %i.dw, i32 noundef %i.dy, ptr noundef nonnull %i.a, ptr noundef null) ; 0 uses
+  %i.ea = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 99, ptr noundef null, i32 noundef 1, ptr noundef nonnull %.0.i257, i32 noundef -1, i32 noundef %.0204, i32 noundef %i.dw, i32 noundef %i.dy, ptr noundef nonnull %i.a, ptr noundef null) ; 0 uses
   %i.eb = call fastcc i32 @sqlite3VdbeAddOp0(ptr noundef nonnull %i.dm, i32 noundef 90) ; 3 uses
   %.val233 = load i32, ptr %i.dz, align 8, !tbaa !908 ; 3 uses
-  %i.ec = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 99, ptr noundef null, i32 noundef 2, ptr noundef %.0.i257, i32 noundef -1, i32 noundef %.0204, i32 noundef %i.dw, i32 noundef %i.dy, ptr noundef nonnull %i.a, ptr noundef null) ; 0 uses
+  %i.ec = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 99, ptr noundef null, i32 noundef 2, ptr noundef nonnull %.0.i257, i32 noundef -1, i32 noundef %.0204, i32 noundef %i.dw, i32 noundef %i.dy, ptr noundef nonnull %i.a, ptr noundef null) ; 0 uses
   %i.ed = call fastcc i32 @sqlite3VdbeAddOp0(ptr noundef nonnull %i.dm, i32 noundef 90) ; 3 uses
   %i.ee = load i32, ptr %i.dz, align 8, !tbaa !908 ; 2 uses
   %i.ef = icmp sgt i32 %i.dx, -1
@@ -2814,7 +2814,7 @@ bb.br:                                            ; preds = %bb.bp
   %i.hp = load i8, ptr %i.do, align 1, !tbaa !1089
   %i.hq = icmp eq i8 %i.hp, 0
   %i.hr = zext i1 %i.hq to i32
-  call fastcc void @sqlite3GenerateRowDelete(ptr noundef nonnull %0, ptr noundef %.0.i257, i32 noundef %i.db, i32 noundef %i.ft, i32 noundef %i.hr)
+  call fastcc void @sqlite3GenerateRowDelete(ptr noundef nonnull %0, ptr noundef nonnull %.0.i257, i32 noundef %i.db, i32 noundef %i.ft, i32 noundef %i.hr)
   br label %bb.bs
 
 bb.bs:                                            ; preds = %bb.bq, %bb.br, %sqlite3VdbeJumpHere.exit247
@@ -3217,7 +3217,7 @@ sqlite3IsReadOnly.exit:                           ; preds = %bb.x, %bb.u, %bb.w
   br label %sqlite3_free.exit534
 
 bb.y:                                             ; preds = %bb.x
-  %i.du = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef %.0.i537)
+  %i.du = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef nonnull %.0.i537)
   %.not450 = icmp eq i32 %i.du, 0
   br i1 %.not450, label %bb.z, label %sqlite3_free.exit534
 
@@ -3620,7 +3620,7 @@ bb.bg:                                            ; preds = %bb.bf, %bb.be
   br i1 %.not457, label %bb.bi, label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg
-  call fastcc void @updateVirtualTable(ptr noundef nonnull %0, ptr noundef nonnull %1, ptr noundef %.0.i537, ptr noundef nonnull %2, ptr noundef %.0409.lcssa, ptr noundef %i.dy, ptr noundef %3)
+  call fastcc void @updateVirtualTable(ptr noundef nonnull %0, ptr noundef nonnull %1, ptr noundef nonnull %.0.i537, ptr noundef nonnull %2, ptr noundef %.0409.lcssa, ptr noundef %i.dy, ptr noundef %3)
   br label %sqlite3AuthContextPop.exit
 
 bb.bi:                                            ; preds = %bb.bg
@@ -3649,14 +3649,14 @@ bb.bk:                                            ; preds = %bb.bj
   %i.mv = call fastcc i32 @sqlite3VdbeMakeLabel(ptr noundef nonnull %i.me) ; 5 uses
   %i.mw = getelementptr i8, ptr %i.me, i64 24     ; 3 uses
   %.val484 = load i32, ptr %i.mw, align 8, !tbaa !908 ; 3 uses
-  %i.mx = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 100, ptr noundef nonnull %2, i32 noundef 1, ptr noundef %.0.i537, i32 noundef %.0399, i32 noundef %.0398, i32 noundef %4, i32 noundef %i.mv, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b)
+  %i.mx = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 100, ptr noundef nonnull %2, i32 noundef 1, ptr noundef nonnull %.0.i537, i32 noundef %.0399, i32 noundef %.0398, i32 noundef %4, i32 noundef %i.mv, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b)
   %.not458 = icmp eq i32 %i.mx, 0
   br i1 %.not458, label %bb.bl, label %sqlite3VdbeJumpHere.exit
 
 bb.bl:                                            ; preds = %bb.bk
   %i.my = call fastcc i32 @sqlite3VdbeAddOp2(ptr noundef nonnull %i.me, i32 noundef 90, i32 noundef 0, i32 noundef 0) ; 3 uses
   %.val = load i32, ptr %i.mw, align 8, !tbaa !908 ; 3 uses
-  %i.mz = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 100, ptr noundef nonnull %2, i32 noundef 2, ptr noundef %.0.i537, i32 noundef %.0399, i32 noundef %.0398, i32 noundef %4, i32 noundef %i.mv, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b)
+  %i.mz = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 100, ptr noundef nonnull %2, i32 noundef 2, ptr noundef nonnull %.0.i537, i32 noundef %.0399, i32 noundef %.0398, i32 noundef %4, i32 noundef %i.mv, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b)
   %.not459 = icmp eq i32 %i.mz, 0
   br i1 %.not459, label %bb.bm, label %sqlite3VdbeJumpHere.exit
 
@@ -3984,7 +3984,7 @@ bb.cw:                                            ; preds = %bb.cv, %bb.cu, %bb.
   br i1 %.not448, label %bb.cx, label %bb.cy
 
 bb.cx:                                            ; preds = %._crit_edge678
-  call fastcc void @sqlite3TableAffinityStr(ptr noundef nonnull %i.me, ptr noundef %.0.i537)
+  call fastcc void @sqlite3TableAffinityStr(ptr noundef nonnull %i.me, ptr noundef nonnull %.0.i537)
   br label %bb.cy
 
 bb.cy:                                            ; preds = %bb.cx, %._crit_edge678
@@ -4135,9 +4135,9 @@ bb.dq:                                            ; preds = %bb.do, %bb.dp, %bb.
   br i1 %i.ts, label %bb.dl, label %._crit_edge683, !llvm.loop !2760
 
 ._crit_edge683:                                   ; preds = %bb.dq, %bb.dk
-  call fastcc void @sqlite3GenerateConstraintChecks(ptr noundef nonnull %0, ptr noundef %.0.i537, i32 noundef %i.eo, i32 noundef %.0396, ptr noundef %.0417831, i32 noundef %.0412.lcssa, i32 noundef 1, i32 noundef %4, i32 noundef %i.sp)
+  call fastcc void @sqlite3GenerateConstraintChecks(ptr noundef nonnull %0, ptr noundef nonnull %.0.i537, i32 noundef %i.eo, i32 noundef %.0396, ptr noundef %.0417831, i32 noundef %.0412.lcssa, i32 noundef 1, i32 noundef %4, i32 noundef %i.sp)
   %i.tt = call fastcc i32 @sqlite3VdbeAddOp3(ptr noundef nonnull %i.me, i32 noundef 44, i32 noundef %i.eo, i32 noundef 0, i32 noundef %i.ly) ; 5 uses
-  call fastcc void @sqlite3GenerateRowIndexDelete(ptr noundef nonnull %0, ptr noundef %.0.i537, i32 noundef %i.eo, ptr noundef %.0417831)
+  call fastcc void @sqlite3GenerateRowIndexDelete(ptr noundef nonnull %0, ptr noundef nonnull %.0.i537, i32 noundef %i.eo, ptr noundef %.0417831)
   br i1 %.not456, label %.split435, label %.split
 
 .split:                                           ; preds = %._crit_edge683
@@ -4181,7 +4181,7 @@ bb.ds:                                            ; preds = %.split435
 
 .sink.split:                                      ; preds = %.sink.split.sink.split, %bb.ds, %.split435, %bb.dr, %.split
   %.sink = phi i32 [ %i.ma, %bb.ds ], [ %i.ly, %.split ], [ %i.ly, %bb.dr ], [ %i.ma, %.split435 ], [ %.sink.ph, %.sink.split.sink.split ]
-  call fastcc void @sqlite3CompleteInsertion(ptr noundef nonnull %0, ptr noundef %.0.i537, i32 noundef %i.eo, i32 noundef %.sink, ptr noundef %.0417831, i32 noundef 1, i32 noundef -1, i32 noundef 0)
+  call fastcc void @sqlite3CompleteInsertion(ptr noundef nonnull %0, ptr noundef nonnull %.0.i537, i32 noundef %i.eo, i32 noundef %.sink, ptr noundef %.0417831, i32 noundef 1, i32 noundef -1, i32 noundef 0)
   br label %bb.dt
 
 bb.dt:                                            ; preds = %.sink.split, %bb.dh, %sqlite3VdbeJumpHere.exit516.thread
@@ -4584,7 +4584,7 @@ sqlite3IsReadOnly.exit:                           ; preds = %bb.z, %bb.w, %bb.y
   br label %sqlite3SrcListLookup.exit.thread
 
 bb.aa:                                            ; preds = %bb.z
-  %i.db = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef %.0.i624)
+  %i.db = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef nonnull %.0.i624)
   %.not525 = icmp eq i32 %i.db, 0
   br i1 %.not525, label %bb.ab, label %sqlite3SrcListLookup.exit.thread
 
@@ -4624,12 +4624,12 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
   br i1 %i.do, label %bb.ah, label %bb.ai
 
 bb.ah:                                            ; preds = %bb.ag
-  %i.dp = tail call fastcc i32 @xferOptimization(ptr noundef nonnull %0, ptr noundef %.0.i624, ptr noundef %3, i32 noundef %5, i32 noundef %.1.i)
+  %i.dp = tail call fastcc i32 @xferOptimization(ptr noundef nonnull %0, ptr noundef nonnull %.0.i624, ptr noundef %3, i32 noundef %5, i32 noundef %.1.i)
   %.not526 = icmp eq i32 %i.dp, 0
   br i1 %.not526, label %bb.ai, label %sqlite3SrcListLookup.exit.thread
 
 bb.ai:                                            ; preds = %bb.ah, %bb.ag
-  %i.dq = tail call fastcc i32 @autoIncBegin(ptr noundef nonnull %0, i32 noundef %.1.i, ptr noundef %.0.i624) ; 5 uses
+  %i.dq = tail call fastcc i32 @autoIncBegin(ptr noundef nonnull %0, i32 noundef %.1.i, ptr noundef nonnull %.0.i624) ; 5 uses
   br i1 %i.di, label %bb.aj, label %bb.bc
 
 bb.aj:                                            ; preds = %bb.ai
@@ -4668,7 +4668,7 @@ bb.am:                                            ; preds = %bb.al
   br i1 %.not13.i, label %bb.ao, label %bb.an
 
 bb.an:                                            ; preds = %bb.am
-  %i.ef = tail call fastcc i32 @readsTable(ptr noundef %i.dc, i32 noundef %.val563, i32 noundef %.1.i, ptr noundef %.0.i624)
+  %i.ef = tail call fastcc i32 @readsTable(ptr noundef %i.dc, i32 noundef %.val563, i32 noundef %.1.i, ptr noundef nonnull %.0.i624)
   %.not532 = icmp eq i32 %i.ef, 0
   br i1 %.not532, label %bb.az, label %bb.ao
 
@@ -5071,7 +5071,7 @@ sqlite3GetTempReg.exit603:                        ; preds = %bb.da, %bb.db
   br i1 %i.cj, label %bb.dd, label %bb.dc
 
 bb.dc:                                            ; preds = %sqlite3GetTempReg.exit603
-  call fastcc void @sqlite3TableAffinityStr(ptr noundef %i.dc, ptr noundef %.0.i624)
+  call fastcc void @sqlite3TableAffinityStr(ptr noundef %i.dc, ptr noundef nonnull %.0.i624)
   br label %bb.dd
 
 bb.dd:                                            ; preds = %bb.dc, %sqlite3GetTempReg.exit603
@@ -5124,7 +5124,7 @@ bb.di:                                            ; preds = %sqlite3ReleaseTempR
   br label %sqlite3ReleaseTempRange.exit
 
 sqlite3ReleaseTempRange.exit:                     ; preds = %sqlite3ReleaseTempReg.exit607, %bb.di
-  %i.rr = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 101, ptr noundef null, i32 noundef 1, ptr noundef %.0.i624, i32 noundef %.0472, i32 noundef -1, i32 noundef %5, i32 noundef %i.nw, ptr noundef null, ptr noundef null)
+  %i.rr = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 101, ptr noundef null, i32 noundef 1, ptr noundef nonnull %.0.i624, i32 noundef %.0472, i32 noundef -1, i32 noundef %5, i32 noundef %i.nw, ptr noundef null, ptr noundef null)
   %.not542 = icmp eq i32 %i.rr, 0
   br i1 %.not542, label %bb.dj, label %sqlite3SrcListLookup.exit.thread
 
@@ -5377,11 +5377,11 @@ bb.el:                                            ; preds = %._crit_edge727
 
 bb.em:                                            ; preds = %._crit_edge727
   %i.ve = zext i1 %i.ru to i32
-  call fastcc void @sqlite3GenerateConstraintChecks(ptr noundef nonnull %0, ptr noundef %.0.i624, i32 noundef %.0489, i32 noundef %i.np, ptr noundef %.0463, i32 noundef %i.ve, i32 noundef 0, i32 noundef %5, i32 noundef %i.nw)
+  call fastcc void @sqlite3GenerateConstraintChecks(ptr noundef nonnull %0, ptr noundef nonnull %.0.i624, i32 noundef %.0489, i32 noundef %i.np, ptr noundef %.0463, i32 noundef %i.ve, i32 noundef 0, i32 noundef %5, i32 noundef %i.nw)
   %i.vf = and i32 %.0.lcssa.i, 2
   %.not548 = icmp eq i32 %i.vf, 0
   %i.vg = select i1 %.not548, i32 -1, i32 %.0472
-  call fastcc void @sqlite3CompleteInsertion(ptr noundef nonnull %0, ptr noundef %.0.i624, i32 noundef %.0489, i32 noundef %i.np, ptr noundef %.0463, i32 noundef 0, i32 noundef %i.vg, i32 noundef %.2471)
+  call fastcc void @sqlite3CompleteInsertion(ptr noundef nonnull %0, ptr noundef nonnull %.0.i624, i32 noundef %.0489, i32 noundef %i.np, ptr noundef %.0463, i32 noundef 0, i32 noundef %i.vg, i32 noundef %.2471)
   br label %bb.en
 
 bb.en:                                            ; preds = %bb.el, %bb.em, %bb.dj
@@ -5398,7 +5398,7 @@ bb.ep:                                            ; preds = %bb.eo, %bb.en
   br i1 %.not13.i, label %bb.eq, label %bb.er
 
 bb.eq:                                            ; preds = %bb.ep
-  %i.vk = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 101, ptr noundef null, i32 noundef 2, ptr noundef %.0.i624, i32 noundef %.0472, i32 noundef -1, i32 noundef %5, i32 noundef %i.nw, ptr noundef null, ptr noundef null)
+  %i.vk = call fastcc i32 @sqlite3CodeRowTrigger(ptr noundef nonnull %0, i32 noundef 101, ptr noundef null, i32 noundef 2, ptr noundef nonnull %.0.i624, i32 noundef %.0472, i32 noundef -1, i32 noundef %5, i32 noundef %i.nw, ptr noundef null, ptr noundef null)
   %.not552 = icmp eq i32 %i.vk, 0
   br i1 %.not552, label %bb.er, label %sqlite3SrcListLookup.exit.thread
 
@@ -5801,7 +5801,7 @@ bb.ez:                                            ; preds = %bb.ey
   tail call fastcc void @sqlite3VdbeSetColName(ptr noundef nonnull %.0.i11.i.i, i32 noundef 3, i32 noundef 0, ptr noundef nonnull @.str.456, i32 noundef -2)
   tail call fastcc void @sqlite3VdbeSetColName(ptr noundef nonnull %.0.i11.i.i, i32 noundef 4, i32 noundef 0, ptr noundef nonnull @.str.457, i32 noundef -2)
   tail call fastcc void @sqlite3VdbeSetColName(ptr noundef nonnull %.0.i11.i.i, i32 noundef 5, i32 noundef 0, ptr noundef nonnull @.str.458, i32 noundef -2)
-  %i.wo = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef %i.wn) ; 0 uses
+  %i.wo = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef nonnull %i.wn) ; 0 uses
   %i.wp = getelementptr inbounds nuw i8, ptr %i.wn, i64 8 ; 2 uses
   %i.wq = load i32, ptr %i.wp, align 8, !tbaa !1002 ; 2 uses
   %i.wr = icmp sgt i32 %i.wq, 0
@@ -6204,7 +6204,7 @@ bb.r:                                             ; preds = %bb.q
   br i1 %.not236, label %bb.v, label %bb.s
 
 bb.s:                                             ; preds = %bb.r, %bb.q
-  %i.ax = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef %i.an)
+  %i.ax = tail call fastcc i32 @sqlite3ViewGetColumnNames(ptr noundef nonnull %0, ptr noundef nonnull %i.an)
   %.not237 = icmp eq i32 %i.ax, 0
   br i1 %.not237, label %bb.t, label %sqliteProcessJoin.exit.thread
 
@@ -6607,20 +6607,24 @@ bb.f:                                             ; preds = %bb.d, %bb.e
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 2) i32 @sqlite3ViewGetColumnNames(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #5 !guid !2881 {
+define internal fastcc range(i32 0, 2) i32 @sqlite3ViewGetColumnNames(ptr noundef %0, ptr noundef %1) unnamed_addr #5 !guid !2881 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = load ptr, ptr %0, align 8, !tbaa !992    ; 3 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 105 ; 2 uses
-  %3 = load i8, ptr %2, align 1, !tbaa !1078
-  %.not.i = icmp eq i8 %3, 0
-  br i1 %.not.i, label %sqlite3VtabCallConnect.exit.thread.thread, label %bb.b
+  %.not.i = icmp eq ptr %1, null
+  br i1 %.not.i, label %sqlite3VtabCallConnect.exit.thread, label %2
 
-bb.b:                                             ; preds = %bb.a
+2:                                                ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 105
+  %4 = load i8, ptr %3, align 1, !tbaa !1078
+  %.not19.i = icmp eq i8 %4, 0
+  br i1 %.not19.i, label %sqlite3VtabCallConnect.exit.thread, label %bb.b
+
+bb.b:                                             ; preds = %2
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 120
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !1110
   %.not19.i.a = icmp eq ptr %i.d, null
-  br i1 %.not19.i.a, label %bb.c, label %sqlite3VtabCallConnect.exit.thread.thread56
+  br i1 %.not19.i.a, label %bb.c, label %sqlite3VtabCallConnect.exit.thread
 
 bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 112
@@ -6669,12 +6673,13 @@ sqlite3VtabCallConnect.exit:                      ; preds = %thread-pre-split.i,
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #44
   br i1 %.not21.i, label %sqlite3VtabCallConnect.exit.thread, label %sqlite3VtabCallConnect.exit.thread.thread56
 
-sqlite3VtabCallConnect.exit.thread:               ; preds = %sqlite3VtabCallConnect.exit
-  %.pr.pre = load i8, ptr %2, align 1, !tbaa !1078
+sqlite3VtabCallConnect.exit.thread:               ; preds = %2, %bb.b, %bb.a, %sqlite3VtabCallConnect.exit
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 105
+  %.pr.pre = load i8, ptr %5, align 1, !tbaa !1078
   %i.u = icmp eq i8 %.pr.pre, 0
   br i1 %i.u, label %sqlite3VtabCallConnect.exit.thread.thread, label %sqlite3VtabCallConnect.exit.thread.thread56
 
-sqlite3VtabCallConnect.exit.thread.thread:        ; preds = %bb.a, %sqlite3VtabCallConnect.exit.thread
+sqlite3VtabCallConnect.exit.thread.thread:        ; preds = %sqlite3VtabCallConnect.exit.thread
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
   %i.w = load i32, ptr %i.v, align 8, !tbaa !1002 ; 2 uses
   %i.x = icmp sgt i32 %i.w, 0
@@ -6740,8 +6745,8 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   tail call fastcc void @sqlite3SelectDelete(ptr noundef nonnull %i.ac)
   br label %sqlite3VtabCallConnect.exit.thread.thread56
 
-sqlite3VtabCallConnect.exit.thread.thread56:      ; preds = %bb.b, %sqlite3VtabCallConnect.exit.thread46, %bb.m, %bb.i, %sqlite3VtabCallConnect.exit.thread.thread, %sqlite3VtabCallConnect.exit.thread, %sqlite3VtabCallConnect.exit, %bb.h
-  %.037 = phi i32 [ 0, %sqlite3VtabCallConnect.exit.thread.thread ], [ 1, %sqlite3VtabCallConnect.exit ], [ 0, %sqlite3VtabCallConnect.exit.thread ], [ 1, %bb.h ], [ %.0, %bb.m ], [ 1, %bb.i ], [ 1, %sqlite3VtabCallConnect.exit.thread46 ], [ 0, %bb.b ]
+sqlite3VtabCallConnect.exit.thread.thread56:      ; preds = %sqlite3VtabCallConnect.exit.thread46, %bb.m, %bb.i, %sqlite3VtabCallConnect.exit.thread.thread, %sqlite3VtabCallConnect.exit.thread, %sqlite3VtabCallConnect.exit, %bb.h
+  %.037 = phi i32 [ 0, %sqlite3VtabCallConnect.exit.thread.thread ], [ 1, %sqlite3VtabCallConnect.exit ], [ 0, %sqlite3VtabCallConnect.exit.thread ], [ 1, %bb.h ], [ %.0, %bb.m ], [ 1, %bb.i ], [ 1, %sqlite3VtabCallConnect.exit.thread46 ]
   ret i32 %.037
 }
 
@@ -7144,7 +7149,7 @@ sqlite3DbMallocRaw.exit.thread:                   ; preds = %bb.b, %bb.d, %._cri
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @sqlite3DropTriggerPtr(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #5 !guid !2930 {
+define internal fastcc void @sqlite3DropTriggerPtr(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #5 !guid !2930 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !992    ; 8 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 56
@@ -7547,7 +7552,7 @@ bb.ae:                                            ; preds = %sqlite3AuthCheck.ex
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @destroyTable(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #5 !guid !2932 {
+define internal fastcc void @destroyTable(ptr noundef %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #5 !guid !2932 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.b = load i32, ptr %i.a, align 8, !tbaa !1019 ; 2 uses
@@ -7950,8 +7955,11 @@ sqlite3VdbeJumpHere.exit:                         ; preds = %bb.cs, %.thread14, 
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 2) i32 @flattenSubquery(ptr nofree noundef captures(address_is_null) %0, ptr nofree noundef nonnull captures(none) %1, i32 noundef range(i32 -2147483648, 32767) %2, i32 noundef %3, i32 noundef %4) unnamed_addr #5 !guid !2950 {
-bb.a:
+define internal fastcc range(i32 0, 2) i32 @flattenSubquery(ptr nofree noundef captures(address_is_null) %0, ptr nofree noundef captures(address_is_null) %1, i32 noundef range(i32 -2147483648, 32767) %2, i32 noundef %3, i32 noundef %4) unnamed_addr #5 !guid !2950 {
+  %6 = icmp eq ptr %1, null
+  br i1 %6, label %bb.ba, label %bb.a
+
+bb.a:                                             ; preds = %5
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !1512 ; 5 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8
@@ -8354,8 +8362,8 @@ bb.az:                                            ; preds = %bb.ay, %bb.ax
   tail call fastcc void @sqlite3SelectDelete(ptr noundef nonnull %i.g)
   br label %bb.ba
 
-bb.ba:                                            ; preds = %.thread, %bb.u, %bb.s, %bb.q, %bb.o, %bb.l, %bb.k, %bb.i, %bb.h, %bb.f, %bb.e, %bb.c, %bb.a, %bb.az
-  %.3165 = phi i32 [ 0, %bb.u ], [ 1, %bb.az ], [ 0, %bb.a ], [ 0, %bb.c ], [ 0, %bb.e ], [ 0, %bb.f ], [ 0, %bb.h ], [ 0, %bb.i ], [ 0, %bb.k ], [ 0, %bb.l ], [ 0, %bb.o ], [ 0, %bb.q ], [ 0, %bb.s ], [ 1, %.thread ]
+bb.ba:                                            ; preds = %.thread, %bb.u, %bb.s, %bb.q, %bb.o, %bb.l, %bb.k, %bb.i, %bb.h, %bb.f, %bb.e, %bb.c, %bb.a, %5, %bb.az
+  %.3165 = phi i32 [ 0, %bb.u ], [ 0, %5 ], [ 0, %bb.a ], [ 0, %bb.c ], [ 0, %bb.e ], [ 0, %bb.f ], [ 0, %bb.h ], [ 0, %bb.i ], [ 0, %bb.k ], [ 0, %bb.l ], [ 0, %bb.o ], [ 0, %bb.q ], [ 0, %bb.s ], [ 1, %bb.az ], [ 1, %.thread ]
   ret i32 %.3165
 }
 
@@ -8758,7 +8766,7 @@ sqlite3ReleaseTempReg.exit76:                     ; preds = %tailrecurse, %bb.a,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc noundef range(i32 0, 2) i32 @sqlite3CodeRowTrigger(ptr noundef %0, i32 noundef range(i32 99, 102) %1, ptr nofree noundef readonly captures(address_is_null) %2, i32 noundef range(i32 1, 3) %3, ptr noundef nonnull %4, i32 noundef %5, i32 noundef %6, i32 noundef %7, i32 noundef %8, ptr nofree noundef captures(address_is_null) %9, ptr nofree noundef captures(address_is_null) %10) unnamed_addr #5 !guid !3116 {
+define internal fastcc noundef range(i32 0, 2) i32 @sqlite3CodeRowTrigger(ptr noundef %0, i32 noundef range(i32 99, 102) %1, ptr nofree noundef readonly captures(address_is_null) %2, i32 noundef range(i32 1, 3) %3, ptr noundef %4, i32 noundef %5, i32 noundef %6, i32 noundef %7, i32 noundef %8, ptr nofree noundef captures(address_is_null) %9, ptr nofree noundef captures(address_is_null) %10) unnamed_addr #5 !guid !3116 {
 bb.a:
   %11 = alloca %struct.Token, align 8             ; 5 uses
   %12 = alloca %struct.Token, align 8             ; 5 uses
@@ -9161,7 +9169,7 @@ bb.u:                                             ; preds = %bb.a, %bb.t
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @sqlite3GenerateRowDelete(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1, i32 noundef %2, i32 noundef %3, i32 noundef range(i32 0, 2) %4) unnamed_addr #5 !guid !3126 {
+define internal fastcc void @sqlite3GenerateRowDelete(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, i32 noundef %3, i32 noundef range(i32 0, 2) %4) unnamed_addr #5 !guid !3126 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !1079 ; 15 uses
@@ -9385,7 +9393,7 @@ sqlite3VdbeJumpHere.exit:                         ; preds = %sqlite3VdbeChangeP4
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @sqlite3GenerateRowIndexDelete(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1, i32 noundef %2, ptr nofree noundef readonly captures(address_is_null) %3) unnamed_addr #5 !guid !3128 {
+define internal fastcc void @sqlite3GenerateRowIndexDelete(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, ptr nofree noundef readonly captures(address_is_null) %3) unnamed_addr #5 !guid !3128 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 37 ; 4 uses
   %i.b = load i8, ptr %i.a, align 1, !tbaa !1638  ; 2 uses
@@ -9545,7 +9553,7 @@ sqlite3ReleaseTempReg.exit:                       ; preds = %._crit_edge, %bb.l,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @updateVirtualTable(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %2, ptr nofree noundef readonly captures(none) %3, ptr nofree noundef readonly captures(address_is_null) %4, ptr nofree noundef nonnull readonly captures(none) %5, ptr noundef %6) unnamed_addr #5 !guid !3131 {
+define internal fastcc void @updateVirtualTable(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr nofree noundef readonly captures(none) %3, ptr nofree noundef readonly captures(address_is_null) %4, ptr nofree noundef nonnull readonly captures(none) %5, ptr noundef %6) unnamed_addr #5 !guid !3131 {
 bb.a:
   %7 = alloca %struct.SelectDest, align 4         ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -9948,7 +9956,7 @@ bb.o:                                             ; preds = %sqlite3VdbeAddOp2.e
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @sqlite3TableAffinityStr(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull captures(none) %1) unnamed_addr #5 !guid !3136 {
+define internal fastcc void @sqlite3TableAffinityStr(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef captures(none) %1) unnamed_addr #5 !guid !3136 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !1108 ; 2 uses
@@ -10219,7 +10227,7 @@ sqlite3VdbeChangeP4.exit:                         ; preds = %sqlite3DbStrNDup.ex
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @sqlite3GenerateConstraintChecks(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1, i32 noundef %2, i32 noundef range(i32 -2147483647, -2147483648) %3, ptr nofree noundef readonly captures(none) %4, i32 noundef range(i32 0, 2) %5, i32 noundef range(i32 0, 2) %6, i32 noundef %7, i32 noundef %8) unnamed_addr #5 !guid !3141 {
+define internal fastcc void @sqlite3GenerateConstraintChecks(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, i32 noundef range(i32 -2147483647, -2147483648) %3, ptr nofree noundef readonly captures(none) %4, i32 noundef range(i32 0, 2) %5, i32 noundef range(i32 0, 2) %6, i32 noundef %7, i32 noundef %8) unnamed_addr #5 !guid !3141 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca [200 x i8], align 16              ; 11 uses
@@ -10622,7 +10630,7 @@ bb.ci:                                            ; preds = %bb.ch, %bb.cg
   br label %sqlite3VdbeChangeP4.exit436
 
 bb.cj:                                            ; preds = %sqlite3VdbeAddOp3.exit281
-  tail call fastcc void @sqlite3GenerateRowIndexDelete(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef null)
+  tail call fastcc void @sqlite3GenerateRowIndexDelete(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %2, ptr noundef null)
   br label %sqlite3VdbeChangeP4.exit436
 
 bb.ck:                                            ; preds = %sqlite3VdbeAddOp3.exit281
@@ -11025,7 +11033,7 @@ sqlite3ReleaseTempReg.exit:                       ; preds = %bb.fs, %bb.fr, %sql
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @sqlite3CompleteInsertion(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull captures(none) %1, i32 noundef %2, i32 noundef range(i32 -2147483647, -2147483648) %3, ptr nofree noundef readonly captures(none) %4, i32 noundef range(i32 0, 2) %5, i32 noundef %6, i32 noundef range(i32 0, 2) %7) unnamed_addr #5 !guid !3144 {
+define internal fastcc void @sqlite3CompleteInsertion(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) %1, i32 noundef %2, i32 noundef range(i32 -2147483647, -2147483648) %3, ptr nofree noundef readonly captures(none) %4, i32 noundef range(i32 0, 2) %5, i32 noundef %6, i32 noundef range(i32 0, 2) %7) unnamed_addr #5 !guid !3144 {
 bb.a:
   %i.a = tail call fastcc ptr @sqlite3GetVdbe(ptr noundef %0) ; 27 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 32
@@ -11244,7 +11252,7 @@ bb.o:                                             ; preds = %resizeOpArray.exit.
   br label %sqlite3VdbeAddOp3.exit
 
 sqlite3VdbeAddOp3.exit:                           ; preds = %resizeOpArray.exit.i, %bb.o
-  tail call fastcc void @sqlite3TableAffinityStr(ptr noundef nonnull %i.a, ptr noundef %1)
+  tail call fastcc void @sqlite3TableAffinityStr(ptr noundef nonnull %i.a, ptr noundef nonnull %1)
   %i.cn = icmp sgt i32 %6, -1
   %.pre87 = load i32, ptr %i.bf, align 8, !tbaa !908 ; 4 uses
   br i1 %i.cn, label %bb.p, label %sqlite3VdbeAddOp3.exit62
@@ -11467,7 +11475,7 @@ sqlite3VdbeChangeP5.exit:                         ; preds = %sqlite3VdbeChangeP4
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 2) i32 @xferOptimization(ptr noundef %0, ptr nofree noundef nonnull readonly captures(address) %1, ptr nofree noundef readonly captures(address_is_null) %2, i32 noundef %3, i32 noundef %4) unnamed_addr #5 !guid !3150 {
+define internal fastcc range(i32 0, 2) i32 @xferOptimization(ptr noundef %0, ptr nofree noundef readonly captures(address) %1, ptr nofree noundef readonly captures(address_is_null) %2, i32 noundef %3, i32 noundef %4) unnamed_addr #5 !guid !3150 {
 bb.a:
   %i.a = icmp eq ptr %2, null
   br i1 %i.a, label %.loopexit, label %bb.b
@@ -11741,7 +11749,7 @@ sqlite3SchemaToIndex.exit:                        ; preds = %bb.ae, %bb.ac, %.pr
   %i.cu = add nsw i32 %i.cs, 2
   store i32 %i.cu, ptr %i.cr, align 4, !tbaa !1540
   %i.cv = tail call fastcc i32 @autoIncBegin(ptr noundef nonnull %0, i32 noundef %4, ptr noundef %1) ; 2 uses
-  tail call fastcc void @sqlite3OpenTable(ptr noundef nonnull %0, i32 noundef %i.ct, i32 noundef %4, ptr noundef nonnull %1, i32 noundef 8)
+  tail call fastcc void @sqlite3OpenTable(ptr noundef nonnull %0, i32 noundef %i.ct, i32 noundef %4, ptr noundef %1, i32 noundef 8)
   %i.cw = load i32, ptr %i.at, align 8, !tbaa !1575
   %i.cx = icmp slt i32 %i.cw, 0
   br i1 %i.cx, label %bb.af, label %bb.ag
@@ -12075,7 +12083,7 @@ sqlite3VdbeJumpHere.exit250:                      ; preds = %bb.bf, %bb.bg, %bb.
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -2147483646, -2147483648) i32 @autoIncBegin(ptr nofree noundef captures(none) %0, i32 noundef %1, ptr nofree noundef nonnull readonly captures(none) %2) unnamed_addr #5 !guid !3151 {
+define internal fastcc range(i32 -2147483646, -2147483648) i32 @autoIncBegin(ptr nofree noundef captures(none) %0, i32 noundef %1, ptr nofree noundef readonly captures(none) %2) unnamed_addr #5 !guid !3151 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 104
   %i.b = load i8, ptr %i.a, align 8, !tbaa !1595
@@ -12478,7 +12486,7 @@ sqlite3VdbeAddOp2.exit116:                        ; preds = %bb.ap, %resizeOpArr
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc range(i32 0, 2) i32 @readsTable(ptr nofree noundef nonnull readonly captures(none) %0, i32 noundef %1, i32 noundef %2, ptr nofree noundef nonnull readonly captures(none) %3) unnamed_addr #22 !guid !3154 {
+define internal fastcc range(i32 0, 2) i32 @readsTable(ptr nofree noundef nonnull readonly captures(none) %0, i32 noundef %1, i32 noundef %2, ptr nofree noundef readonly captures(none) %3) unnamed_addr #22 !guid !3154 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 24
   %.val = load i32, ptr %i.a, align 8, !tbaa !908 ; 2 uses
@@ -12881,7 +12889,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.critedge.i.i, %.lr.ph.i.i
-  %indvars.iv.i.i = phi i64 [ 0, %.lr.ph.i.i ], [ %indvars.iv.next.i.i, %.critedge.i.i ] ; 2 uses
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %.critedge.i.i ], [ 0, %.lr.ph.i.i ] ; 2 uses
   %i.ac = getelementptr inbounds nuw [8 x i8], ptr %i.ab, i64 %indvars.iv.i.i
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !850 ; 4 uses
   %i.ae = icmp eq ptr %i.ad, %1
@@ -13284,8 +13292,8 @@ bb.c:                                             ; preds = %bb.b
   %wide.trip.count.i.a = zext nneg i32 %i.f to i64
   br label %bb.d
 
-bb.d:                                             ; preds = %.critedge.i, %.lr.ph.i
-  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %.critedge.i ] ; 2 uses
+bb.d:                                             ; preds = %.lr.ph.i, %.critedge.i
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.critedge.i ], [ 0, %.lr.ph.i ] ; 2 uses
   %i.j = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %indvars.iv.i
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !850  ; 4 uses
   %i.l = icmp eq ptr %i.k, %2
@@ -13688,7 +13696,7 @@ bb.b:                                             ; preds = %bb.a
   %.not23.i.i = icmp eq i8 %i.j, 45               ; 2 uses
   %.020.idx.i.i = zext i1 %.not23.i.i to i64
   %.020.i.i = getelementptr inbounds nuw i8, ptr %.022, i64 %.020.idx.i.i ; 2 uses
-  %i.k = call i32 (ptr, ...) @getDigits(ptr noundef readonly %.020.i.i, i32 noundef 4, i32 noundef 0, i32 noundef 9999, i32 noundef 45, ptr noundef nonnull %i.c, i32 noundef 2, i32 noundef 1, i32 noundef 12, i32 noundef 45, ptr noundef nonnull %i.d, i32 noundef 2, i32 noundef 1, i32 noundef 31, i32 noundef 0, ptr noundef nonnull %i.e)
+  %i.k = call i32 (ptr, ...) @getDigits(ptr noundef nonnull readonly %.020.i.i, i32 noundef 4, i32 noundef 0, i32 noundef 9999, i32 noundef 45, ptr noundef nonnull %i.c, i32 noundef 2, i32 noundef 1, i32 noundef 12, i32 noundef 45, ptr noundef nonnull %i.d, i32 noundef 2, i32 noundef 1, i32 noundef 31, i32 noundef 0, ptr noundef nonnull %i.e)
   %.not.i.i = icmp eq i32 %i.k, 3
   br i1 %.not.i.i, label %bb.c, label %bb.i
 
@@ -13712,7 +13720,7 @@ bb.c:                                             ; preds = %.thread
   br i1 %or.cond.i.i, label %.critedge.i.i, label %bb.d, !llvm.loop !3291
 
 bb.d:                                             ; preds = %.critedge.i.i
-  %i.v = call fastcc i32 @parseHhMmSs(ptr noundef %.1.i.i, ptr noundef nonnull %3)
+  %i.v = call fastcc i32 @parseHhMmSs(ptr noundef nonnull %.1.i.i, ptr noundef nonnull %3)
   %i.w = icmp eq i32 %i.v, 0
   br i1 %i.w, label %bb.g, label %bb.e
 
@@ -14115,7 +14123,7 @@ bb.bo:                                            ; preds = %bb.bn
   %.not145.i = icmp eq i16 %i.pk, 0
   %spec.select160.idx.sroa.sel.i = select i1 %.not145.i, ptr %.lcssa.sroa.gep177.i, ptr %i.b
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %4, i8 0, i64 48, i1 false)
-  %i.pl = call fastcc i32 @parseHhMmSs(ptr noundef %spec.select160.idx.sroa.sel.i, ptr noundef %4)
+  %i.pl = call fastcc i32 @parseHhMmSs(ptr noundef nonnull %spec.select160.idx.sroa.sel.i, ptr noundef %4)
   %.not146.i = icmp eq i32 %i.pl, 0
   br i1 %.not146.i, label %bb.bp, label %bb.bt
 
@@ -14492,7 +14500,7 @@ bb.g:                                             ; preds = %bb.d, %bb.f, %bb.e,
 }
 
 ; Function Attrs: nofree nosync nounwind uwtable
-define internal fastcc range(i32 0, 2) i32 @parseHhMmSs(ptr nofree noundef nonnull readonly captures(none) %0, ptr nofree noundef nonnull writeonly captures(none) %1) unnamed_addr #39 !guid !3300 {
+define internal fastcc range(i32 0, 2) i32 @parseHhMmSs(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull writeonly captures(none) %1) unnamed_addr #39 !guid !3300 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 5 uses
   %i.b = alloca i32, align 4                      ; 5 uses
@@ -14514,7 +14522,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 6
-  %i.k = call i32 (ptr, ...) @getDigits(ptr noundef %i.j, i32 noundef 2, i32 noundef 0, i32 noundef 59, i32 noundef 0, ptr noundef nonnull %i.e)
+  %i.k = call i32 (ptr, ...) @getDigits(ptr noundef nonnull %i.j, i32 noundef 2, i32 noundef 0, i32 noundef 59, i32 noundef 0, ptr noundef nonnull %i.e)
   %.not30 = icmp eq i32 %i.k, 1
   br i1 %.not30, label %bb.d, label %bb.q
 
@@ -14616,7 +14624,7 @@ bb.k:                                             ; preds = %bb.i
 
 bb.l:                                             ; preds = %bb.j, %bb.i
   %.0.i = phi i32 [ 1, %bb.j ], [ -1, %bb.i ]
-  %i.bd = call i32 (ptr, ...) @getDigits(ptr noundef %i.az, i32 noundef 2, i32 noundef 0, i32 noundef 14, i32 noundef 58, ptr noundef nonnull %i.a, i32 noundef 2, i32 noundef 0, i32 noundef 59, i32 noundef 0, ptr noundef nonnull %i.b)
+  %i.bd = call i32 (ptr, ...) @getDigits(ptr noundef nonnull %i.az, i32 noundef 2, i32 noundef 0, i32 noundef 14, i32 noundef 58, ptr noundef nonnull %i.a, i32 noundef 2, i32 noundef 0, i32 noundef 59, i32 noundef 0, ptr noundef nonnull %i.b)
   %.not22.i = icmp eq i32 %i.bd, 2
   br i1 %.not22.i, label %bb.m, label %parseTimezone.exit.thread
 
@@ -14677,7 +14685,7 @@ bb.q:                                             ; preds = %parseTimezone.exit.
 }
 
 ; Function Attrs: nofree nosync nounwind uwtable
-define internal i32 @getDigits(ptr nofree noundef nonnull readonly captures(none) %0, ...) unnamed_addr #39 !guid !3302 {
+define internal i32 @getDigits(ptr nofree noundef readonly captures(none) %0, ...) unnamed_addr #39 !guid !3302 {
 bb.a:
   %1 = alloca [1 x %struct.__va_list_tag], align 16 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #44

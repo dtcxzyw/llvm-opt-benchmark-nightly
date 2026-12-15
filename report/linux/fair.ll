@@ -204,7 +204,7 @@ wake_affine.exit:                                 ; preds = %bb.aj, %bb.ai
   br i1 %.not75, label %wake_affine.exit.thread, label %bb.ak, !prof !224
 
 bb.ak:                                            ; preds = %wake_affine.exit
-  %i.iu = tail call fastcc i32 @sched_balance_find_dst_cpu(ptr noundef %.057.lcssa, ptr noundef %0, i32 noundef %i.i, i32 noundef %1, i32 noundef %i.j) #29, !srcloc !225
+  %i.iu = tail call fastcc i32 @sched_balance_find_dst_cpu(ptr noundef nonnull %.057.lcssa, ptr noundef %0, i32 noundef %i.i, i32 noundef %1, i32 noundef %i.j) #29, !srcloc !225
   br label %select_idle_sibling.exit
 
 wake_affine.exit.thread:                          ; preds = %bb.i, %bb.ah, %arch_static_branch.exit25.i, %arch_static_branch.exit27.i, %bb.l, %wake_affine.exit
@@ -607,7 +607,7 @@ calc_delta_fair.exit:                             ; preds = %cfs_rq_min_slice.ex
 }
 
 ; Function Attrs: fn_ret_thunk_extern inlinehint noredzone nounwind null_pointer_is_valid sspstrong
-define internal fastcc i32 @sched_balance_find_dst_cpu(ptr nofree noundef nonnull readonly captures(none) %0, ptr noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef range(i32 0, 16) %4) unnamed_addr #18 align 16 prefalign(16) {
+define internal fastcc i32 @sched_balance_find_dst_cpu(ptr nofree noundef readonly captures(address_is_null) %0, ptr noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef range(i32 0, 16) %4) unnamed_addr #18 align 16 prefalign(16) {
 bb.a:
   %5 = alloca %struct.sg_lb_stats, align 8        ; 20 uses
   %6 = alloca %struct.sg_lb_stats, align 8        ; 21 uses
@@ -623,7 +623,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.g = and i32 %4, 4
   %.not = icmp eq i32 %i.g, 0
-  br i1 %.not, label %bb.c, label %bb.d
+  br i1 %.not, label %bb.c, label %7
 
 bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr i8, ptr %1, i64 128
@@ -632,9 +632,13 @@ bb.c:                                             ; preds = %bb.b
   %i.j = getelementptr i8, ptr %.val.i, i64 128
   %.val3.i = load i64, ptr %i.j, align 64
   %i.k = tail call i32 @__update_load_avg_blocked_se(i64 noundef %.val3.i, ptr noundef %i.h) #26 ; 0 uses
-  br label %bb.d
+  br label %7
 
-bb.d:                                             ; preds = %bb.c, %bb.b
+7:                                                ; preds = %bb.c, %bb.b
+  %.not4594 = icmp eq ptr %0, null
+  br i1 %.not4594, label %.loopexit84, label %bb.d
+
+bb.d:                                             ; preds = %7
   %i.l = getelementptr i8, ptr %1, i64 20         ; 6 uses
   %i.m = getelementptr i8, ptr %1, i64 384        ; 4 uses
   %i.n = getelementptr i8, ptr %1, i64 304
@@ -1037,8 +1041,8 @@ bb.bv:                                            ; preds = %.lr.ph
   %.not45 = icmp eq ptr %.3, null
   br i1 %.not45, label %.loopexit84, label %bb.e
 
-.loopexit84:                                      ; preds = %bb.bu, %.loopexit, %bb.a
-  %.0 = phi i32 [ %3, %bb.a ], [ %.2.i53, %bb.bu ], [ %.140, %.loopexit ]
+.loopexit84:                                      ; preds = %bb.bu, %.loopexit, %7, %bb.a
+  %.0 = phi i32 [ %3, %bb.a ], [ %2, %7 ], [ %.2.i53, %bb.bu ], [ %.140, %.loopexit ]
   ret i32 %.0
 }
 

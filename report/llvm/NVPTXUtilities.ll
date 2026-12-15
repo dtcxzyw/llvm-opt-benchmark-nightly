@@ -184,7 +184,7 @@ _ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayou
   %.sroa.0.0.copyload.sroa.speculated.i12 = tail call i8 @llvm.umin.i8(i8 %i.j, i8 7) ; 2 uses
   %i.k = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZL23ForceMinByValParamAlign, i64 120), align 8, !tbaa !31, !range !13, !noundef !14
   %i.l = trunc nuw i8 %i.k to i1
-  br i1 %i.l, label %.thread, label %.critedge9
+  br i1 %i.l, label %.thread, label %.lr.ph.i.i.else
 
 .thread:                                          ; preds = %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread
   %.sroa.0.0.copyload.sroa.speculated.i1618 = phi i8 [ %.sroa.speculated.i, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit ], [ %.sroa.0.0.copyload.sroa.speculated.i12, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread ]
@@ -195,14 +195,21 @@ _ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayou
   %spec.select24 = select i1 %.not, i8 0, i8 2
   br label %.critedge9
 
-.critedge9:                                       ; preds = %.thread, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread20, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread
-  %.sroa.0.0.copyload.sroa.speculated.i13 = phi i8 [ %.sroa.speculated.i21, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread20 ], [ %.sroa.0.0.copyload.sroa.speculated.i1618, %.thread ], [ %.sroa.0.0.copyload.sroa.speculated.i12, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread ], [ %.sroa.speculated.i, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit ] ; 2 uses
-  %.sroa.0.0 = phi i8 [ %spec.select, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread20 ], [ %spec.select24, %.thread ], [ 0, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread ], [ 0, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit ] ; 2 uses
+.critedge9:                                       ; preds = %.thread, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread20, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit
+  %.sroa.0.0.copyload.sroa.speculated.i13 = phi i8 [ %.sroa.speculated.i21, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread20 ], [ %.sroa.0.0.copyload.sroa.speculated.i1618, %.thread ], [ %.sroa.speculated.i, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit ] ; 2 uses
+  %.sroa.0.0 = phi i8 [ %spec.select, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread20 ], [ %spec.select24, %.thread ], [ 0, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit ] ; 2 uses
   %i.p = tail call i8 @llvm.umax.i8(i8 %2, i8 %.sroa.0.0.copyload.sroa.speculated.i13)
   %i.q = icmp ult i8 %i.p, %.sroa.0.0
-  %.sroa.0.0.copyload.i.sroa.speculate.load.false.sroa.speculated = tail call i8 @llvm.umax.i8(i8 %2, i8 %.sroa.0.0.copyload.sroa.speculated.i13)
-  %.sroa.0.0.copyload.i.sroa.speculated = select i1 %i.q, i8 %.sroa.0.0, i8 %.sroa.0.0.copyload.i.sroa.speculate.load.false.sroa.speculated
-  ret i8 %.sroa.0.0.copyload.i.sroa.speculated
+  br i1 %i.q, label %.lr.ph.i.i.cont, label %.lr.ph.i.i.else
+
+.lr.ph.i.i.else:                                  ; preds = %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread, %.critedge9
+  %.sroa.0.0.copyload.sroa.speculated.i1331 = phi i8 [ %.sroa.0.0.copyload.sroa.speculated.i13, %.critedge9 ], [ %.sroa.0.0.copyload.sroa.speculated.i12, %_ZN4llvm28getPTXPromotedParamTypeAlignEPKNS_8FunctionEPNS_4TypeERKNS_10DataLayoutE.exit.thread ]
+  %.sroa.0.0.copyload.i.else.val.sroa.speculated = tail call i8 @llvm.umax.i8(i8 %2, i8 %.sroa.0.0.copyload.sroa.speculated.i1331)
+  br label %.lr.ph.i.i.cont
+
+.lr.ph.i.i.cont:                                  ; preds = %.critedge9, %.lr.ph.i.i.else
+  %.sroa.0.0.copyload.i = phi i8 [ %.sroa.0.0, %.critedge9 ], [ %.sroa.0.0.copyload.i.else.val.sroa.speculated, %.lr.ph.i.i.else ]
+  ret i8 %.sroa.0.0.copyload.i
 }
 
 ; Function Attrs: mustprogress nounwind uwtable

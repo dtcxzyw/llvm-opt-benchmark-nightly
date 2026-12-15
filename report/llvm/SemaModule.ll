@@ -204,10 +204,10 @@ _ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exi
   br i1 %i.al, label %_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit.thread, label %bb.o
 
 bb.o:                                             ; preds = %_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit
-  %i.am = tail call fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_115ExposureChecker13checkExposureEPKN5clang9NamedDeclEb(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %.sroa.0.056, i1 noundef zeroext true) ; 0 uses
+  %i.am = tail call fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_115ExposureChecker13checkExposureEPKN5clang9NamedDeclEb(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull %.sroa.0.056, i1 noundef zeroext true) ; 0 uses
   br label %_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit.thread
 
-_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit.thread: ; preds = %bb.f, %_ZNK5clang4Decl21getLexicalDeclContextEv.exit.i, %_ZNK5clang4Decl15getOwningModuleEv.exit.i, %bb.j, %bb.i, %bb.e, %bb.c, %bb.b, %.critedge37, %bb.o, %_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit, %.critedge39
+_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit.thread: ; preds = %_ZNK5clang4Decl21getLexicalDeclContextEv.exit.i, %_ZNK5clang4Decl15getOwningModuleEv.exit.i, %bb.j, %bb.i, %bb.f, %bb.e, %bb.c, %bb.b, %.critedge37, %bb.o, %_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit, %.critedge39
   %i.an = getelementptr inbounds nuw i8, ptr %.sroa.0.056, i64 8
   %.0.copyload.i.i.i.i.i = load i64, ptr %i.an, align 8
   %i.ao = and i64 %.0.copyload.i.i.i.i.i, -8      ; 2 uses
@@ -610,7 +610,7 @@ bb.w:                                             ; preds = %.lr.ph.i.i.i.i127
   br i1 %.not71, label %bb.x, label %bb.z
 
 bb.x:                                             ; preds = %.loopexit131
-  %i.ef = call fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_115ExposureChecker13checkExposureEPKN5clang9NamedDeclEb(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %.455, i1 noundef zeroext false)
+  %i.ef = call fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_115ExposureChecker13checkExposureEPKN5clang9NamedDeclEb(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull %.455, i1 noundef zeroext false)
   br i1 %i.ef, label %bb.z, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
@@ -629,8 +629,11 @@ bb.z:                                             ; preds = %.loopexit131, %bb.x
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define internal fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_115ExposureChecker13checkExposureEPKN5clang9NamedDeclEb(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull %1, i1 noundef zeroext %2) unnamed_addr #0 align 2 {
-bb.a:
+define internal fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_115ExposureChecker13checkExposureEPKN5clang9NamedDeclEb(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %1, i1 noundef zeroext %2) unnamed_addr #0 align 2 {
+  %.not.i = icmp eq ptr %1, null
+  br i1 %.not.i, label %_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit.thread, label %bb.a
+
+bb.a:                                             ; preds = %3
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 28 ; 2 uses
   %i.b = load i32, ptr %i.a, align 4
   %i.c = and i32 %i.b, 32768
@@ -778,8 +781,8 @@ bb.x:                                             ; preds = %bb.w
   %i.az = tail call fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_115ExposureChecker13checkExposureEPKN5clang13CXXRecordDeclEb(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %i.ay, i1 noundef zeroext %2)
   br label %_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit.thread
 
-_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit.thread: ; preds = %bb.x, %bb.w, %bb.d, %bb.b, %_ZNK5clang4Decl21getLexicalDeclContextEv.exit.i, %_ZNK5clang4Decl15getOwningModuleEv.exit.i, %bb.i, %bb.h, %bb.v, %bb.t, %bb.r, %bb.p, %bb.n
-  %.6 = phi i1 [ %i.ai, %bb.n ], [ false, %bb.d ], [ %i.aw, %bb.v ], [ %i.at, %bb.t ], [ %i.ap, %bb.r ], [ %i.am, %bb.p ], [ false, %bb.h ], [ false, %bb.i ], [ false, %_ZNK5clang4Decl15getOwningModuleEv.exit.i ], [ false, %_ZNK5clang4Decl21getLexicalDeclContextEv.exit.i ], [ false, %bb.b ], [ %i.az, %bb.x ], [ false, %bb.w ]
+_ZN12_GLOBAL__N_115ExposureChecker19isExposureCandidateEPKN5clang9NamedDeclE.exit.thread: ; preds = %bb.x, %bb.w, %bb.d, %bb.b, %_ZNK5clang4Decl21getLexicalDeclContextEv.exit.i, %_ZNK5clang4Decl15getOwningModuleEv.exit.i, %bb.i, %bb.h, %3, %bb.v, %bb.t, %bb.r, %bb.p, %bb.n
+  %.6 = phi i1 [ %i.ai, %bb.n ], [ false, %bb.d ], [ %i.aw, %bb.v ], [ %i.at, %bb.t ], [ %i.ap, %bb.r ], [ %i.am, %bb.p ], [ false, %3 ], [ false, %bb.h ], [ false, %bb.i ], [ false, %_ZNK5clang4Decl15getOwningModuleEv.exit.i ], [ false, %_ZNK5clang4Decl21getLexicalDeclContextEv.exit.i ], [ false, %bb.b ], [ %i.az, %bb.x ], [ false, %bb.w ]
   ret i1 %.6
 }
 

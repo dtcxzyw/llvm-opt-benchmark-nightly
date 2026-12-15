@@ -205,14 +205,16 @@ bb.a:
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !398
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 320 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !398
-  %25 = icmp ne ptr %i.f, %i.h
-  %26 = getelementptr inbounds nuw i8, ptr %0, i64 272
-  %27 = load i32, ptr %26, align 8
-  %28 = icmp sgt i32 %27, -1
-  %or.cond = select i1 %25, i1 true, i1 %28
-  br i1 %or.cond, label %bb.b, label %bb.c
+  %25 = icmp eq ptr %i.f, %i.h
+  br i1 %25, label %26, label %bb.b
 
-bb.b:                                             ; preds = %bb.a
+26:                                               ; preds = %bb.a
+  %27 = getelementptr inbounds nuw i8, ptr %0, i64 272
+  %28 = load i32, ptr %27, align 8, !tbaa !281
+  %29 = icmp sgt i32 %28, -1
+  br i1 %29, label %bb.b, label %bb.c
+
+bb.b:                                             ; preds = %26, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #31
   call void @_ZN4llvm2gi10MatchTable6OpcodeENS_9StringRefEi(ptr dead_on_unwind nonnull writable sret(%"struct.llvm::gi::MatchTableRecord") align 8 %2, ptr nonnull @.str.20, i64 21, i32 noundef 1) #31
   call void @_ZN4llvm2gi10MatchTable9push_backERKNS0_16MatchTableRecordE(ptr noundef nonnull align 8 dereferenceable(66) %1, ptr noundef nonnull align 8 dereferenceable(48) %2)
@@ -309,7 +311,7 @@ _ZN4llvm2gi16MatchTableRecordD2Ev.exit43:         ; preds = %_ZN4llvm2gi16MatchT
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #31
   br label %_ZN4llvmplERKNS_5TwineES2_.exit67
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %26
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #31
   call void @_ZN4llvm2gi10MatchTable6OpcodeENS_9StringRefEi(ptr dead_on_unwind nonnull writable sret(%"struct.llvm::gi::MatchTableRecord") align 8 %7, ptr nonnull @.str.1, i64 7, i32 noundef 1) #31
   call void @_ZN4llvm2gi10MatchTable9push_backERKNS0_16MatchTableRecordE(ptr noundef nonnull align 8 dereferenceable(66) %1, ptr noundef nonnull align 8 dereferenceable(48) %7)

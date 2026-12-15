@@ -205,7 +205,7 @@ bb.ap:                                            ; preds = %.thread180, %bb.ao
   %i.dm = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   store i8 %i.dl, ptr %i.dm, align 1, !tbaa !271
   %i.dn = load ptr, ptr %i.p, align 8, !tbaa !253
-  %i.do = call fastcc i32 @sigalg_security_bits(ptr noundef %i.dn, ptr noundef %.013.i) ; 2 uses
+  %i.do = call fastcc i32 @sigalg_security_bits(ptr noundef %i.dn, ptr noundef nonnull %.013.i) ; 2 uses
   %i.dp = icmp eq i32 %i.do, 0
   br i1 %i.dp, label %bb.at, label %bb.aq
 
@@ -467,8 +467,11 @@ bb.c:                                             ; preds = %ssl_get_EC_curve_ni
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc i32 @sigalg_security_bits(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #2 !guid !439 {
-bb.a:
+define internal fastcc i32 @sigalg_security_bits(ptr noundef %0, ptr nofree noundef readonly captures(address_is_null) %1) unnamed_addr #2 !guid !439 {
+  %3 = icmp eq ptr %1, null
+  br i1 %3, label %.critedge, label %bb.a
+
+bb.a:                                             ; preds = %2
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 20
   %i.b = load i32, ptr %i.a, align 4, !tbaa !299
   %i.c = icmp eq i32 %i.b, 0
@@ -538,8 +541,8 @@ bb.j:                                             ; preds = %bb.i
   %i.aa = load i32, ptr %i.z, align 8, !tbaa !328
   br label %.critedge
 
-.critedge:                                        ; preds = %.fold.split.thread, %bb.g, %bb.f, %bb.e, %bb.d, %bb.b, %bb.c, %.fold.split, %bb.h, %bb.i, %bb.j
-  %.118 = phi i32 [ %switch.select, %.fold.split ], [ 0, %bb.b ], [ 0, %bb.c ], [ %i.aa, %bb.j ], [ 0, %bb.i ], [ 0, %bb.h ], [ %i.h, %bb.d ], [ 39, %bb.f ], [ 67, %bb.e ], [ 128, %bb.g ], [ %i.k, %.fold.split.thread ]
+.critedge:                                        ; preds = %.fold.split.thread, %bb.g, %bb.f, %bb.e, %bb.d, %bb.b, %2, %bb.c, %.fold.split, %bb.h, %bb.i, %bb.j
+  %.118 = phi i32 [ %switch.select, %.fold.split ], [ 0, %bb.c ], [ 0, %bb.b ], [ %i.aa, %bb.j ], [ 0, %bb.i ], [ 0, %bb.h ], [ 0, %2 ], [ %i.h, %bb.d ], [ 39, %bb.f ], [ 67, %bb.e ], [ 128, %bb.g ], [ %i.k, %.fold.split.thread ]
   ret i32 %.118
 }
 
@@ -942,7 +945,7 @@ select.unfold:                                    ; preds = %bb.s, %.lr.ph
   %.not78 = icmp eq i32 %.0.lcssa, %i.bc
   br i1 %.not78, label %.critedge, label %.thread74
 
-.thread74:                                        ; preds = %bb.l, %bb.m, %bb.j, %bb.n, %bb.o, %._crit_edge
+.thread74:                                        ; preds = %bb.l, %bb.m, %._crit_edge, %bb.o, %bb.n, %bb.j
   %i.bk = load ptr, ptr %i.ac, align 8, !tbaa !253 ; 3 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %2, i64 20 ; 2 uses
   %i.bm = load i32, ptr %i.bl, align 4, !tbaa !299
@@ -1013,7 +1016,7 @@ sigalg_security_bits.exit.fold.split:             ; preds = %bb.y
   br label %sigalg_security_bits.exit
 
 sigalg_security_bits.exit:                        ; preds = %bb.y, %sigalg_security_bits.exit.fold.split, %bb.t, %bb.u, %bb.v, %.fold.split.thread.i, %bb.w, %bb.x, %bb.z, %bb.aa, %bb.ab
-  %.118.i = phi i32 [ %i.bv, %.fold.split.thread.i ], [ 0, %bb.t ], [ 0, %bb.u ], [ %i.ck, %bb.ab ], [ 0, %bb.aa ], [ 0, %bb.z ], [ %i.bs, %bb.v ], [ 39, %bb.x ], [ 67, %bb.w ], [ 128, %bb.y ], [ 224, %sigalg_security_bits.exit.fold.split ]
+  %.118.i = phi i32 [ 128, %bb.y ], [ 0, %bb.u ], [ 0, %bb.t ], [ %i.ck, %bb.ab ], [ 0, %bb.aa ], [ 0, %bb.z ], [ %i.bv, %.fold.split.thread.i ], [ %i.bs, %bb.v ], [ 39, %bb.x ], [ 67, %bb.w ], [ 224, %sigalg_security_bits.exit.fold.split ]
   %i.cl = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.cm = load i16, ptr %i.cl, align 8, !tbaa !307 ; 2 uses
   %i.cn = lshr i16 %i.cm, 8

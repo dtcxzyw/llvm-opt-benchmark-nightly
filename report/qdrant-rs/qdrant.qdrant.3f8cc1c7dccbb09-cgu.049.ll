@@ -202,11 +202,12 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_vali
 bb.ao:                                            ; preds = %bb.ah, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i
   %.pre-phi21.i = phi ptr [ @17, %bb.ah ], [ %i.de, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
   %.pre-phi.i = phi ptr [ %i.cv, %bb.ah ], [ %i.df, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i), "nonnull"(ptr %.pre-phi21.i) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !4196
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !4196
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4196
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.i)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi21.i) ]
   br label %bb.au
 
 bb.ap:                                            ; preds = %bb.m, %bb.j, %bb.f
@@ -609,9 +610,9 @@ bb.a:
   %i.i = alloca [24 x i8], align 8                ; 8 uses
   %i.j = alloca [24 x i8], align 8                ; 7 uses
   %i.k = alloca [48 x i8], align 8                ; 7 uses
-  %i.l = alloca [24 x i8], align 8                ; 10 uses
+  %i.l = alloca [24 x i8], align 8                ; 11 uses
   %i.m = alloca [24 x i8], align 8                ; 6 uses
-  %.sroa.16.sroa.5.i = alloca [16 x i8], align 8  ; 4 uses
+  %.sroa.16.sroa.5.i = alloca [16 x i8], align 8  ; 5 uses
   %i.n = alloca [16 x i8], align 8                ; 6 uses
   %i.o = alloca [128 x i8], align 8               ; 4 uses
   %i.p = alloca [136 x i8], align 8               ; 6 uses
@@ -740,10 +741,10 @@ bb.m:                                             ; preds = %_RNvXs9_NtNtCskKLDk
 
 bb.n:                                             ; preds = %bb.m
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !4260
-  %i.av = load i64, ptr %i.m, align 8, !range !8, !noalias !4260, !noundef !6 ; 5 uses
+  %i.av = load i64, ptr %i.m, align 8, !range !8, !noalias !4260, !noundef !6 ; 3 uses
   %i.aw = icmp eq i64 %i.av, 2
   %i.ax = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  %i.ay = load ptr, ptr %i.ax, align 8, !noalias !4260 ; 5 uses
+  %i.ay = load ptr, ptr %i.ax, align 8, !noalias !4260 ; 3 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.m, i64 16
   %i.ba = load i64, ptr %i.az, align 8, !noalias !4260 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !4260
@@ -1032,26 +1033,34 @@ bb.am:                                            ; preds = %.noexc91.i
   store ptr %i.x, ptr %i.do, align 8, !noalias !4260
   %i.dp = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   store ptr %i.w, ptr %i.dp, align 8, !noalias !4260
-  %i.dq = inttoptr i64 %i.ba to ptr               ; 3 uses
+  %i.dq = inttoptr i64 %i.ba to ptr
   %i.dr = icmp eq ptr %i.x, null
-  br i1 %i.dr, label %bb.av, label %bb.an
+  br i1 %i.dr, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api22ClusterTelemetryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i, label %bb.an
 
 bb.an:                                            ; preds = %bb.am
   %i.ds = atomicrmw add ptr %i.x, i64 -1 release, align 8, !noalias !4276
   %i.dt = icmp eq i64 %i.ds, 1
-  br i1 %i.dt, label %bb.ao, label %bb.av
+  br i1 %i.dt, label %bb.ao, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api22ClusterTelemetryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i
 
 bb.ao:                                            ; preds = %bb.an
   fence acquire
   invoke void @_RNvMsn_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcDG_INtNtNtCskKLDkoKarTP_4core3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2n_5error5error5ErrorNtNtBQ_6marker4SendNtB3K_4SyncEL_E9drop_slowCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.do) #19
-          to label %bb.av unwind label %bb.au, !noalias !4261
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api22ClusterTelemetryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i unwind label %bb.au, !noalias !4261
+
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api22ClusterTelemetryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i: ; preds = %bb.ao, %bb.an, %bb.am
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4260
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5.i)
+  br label %bb.av
 
 bb.ap:                                            ; preds = %bb.ai, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i
   %.pre-phi21.i = phi ptr [ @17, %bb.ai ], [ %i.dj, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
   %.pre-phi.i = phi ptr [ %i.da, %bb.ai ], [ %i.dk, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i), "nonnull"(ptr %.pre-phi21.i) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !4260
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !4260
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4260
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5.i)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi21.i) ]
   br label %bb.av
 
 bb.aq:                                            ; preds = %bb.o, %bb.m, %bb.i
@@ -1086,12 +1095,10 @@ bb.au:                                            ; preds = %bb.ao, %bb.ag, %bb.
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsgoPClq0H8JF_9actix_web7extract14tuple_from_req13ExtractFutureINtNtNtB4_6future5ready5ReadyINtNtB4_6result6ResultNtNtNtCsl8OoimOLbh_6qdrant5actix4auth9ActixAuthzEEB2y_EEB2E_(ptr noalias nofree noundef align 8 dereferenceable(136) %i.p) #18
           to label %bb.b unwind label %bb.aw
 
-bb.av:                                            ; preds = %bb.ap, %bb.an, %bb.am, %bb.ao
-  %.sink.i = phi i64 [ 2, %bb.ap ], [ %i.av, %bb.am ], [ %i.av, %bb.an ], [ %i.av, %bb.ao ]
-  %.pre-phi.sink.i = phi ptr [ %.pre-phi.i, %bb.ap ], [ %i.ay, %bb.am ], [ %i.ay, %bb.an ], [ %i.ay, %bb.ao ]
-  %.pre-phi21.sink.i = phi ptr [ %.pre-phi21.i, %bb.ap ], [ %i.dq, %bb.am ], [ %i.dq, %bb.an ], [ %i.dq, %bb.ao ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4260
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5.i)
+bb.av:                                            ; preds = %bb.ap, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api22ClusterTelemetryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i
+  %.sink.i = phi i64 [ 2, %bb.ap ], [ %i.av, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api22ClusterTelemetryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
+  %.pre-phi.sink.i = phi ptr [ %.pre-phi.i, %bb.ap ], [ %i.ay, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api22ClusterTelemetryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
+  %.pre-phi21.sink.i = phi ptr [ %.pre-phi21.i, %bb.ap ], [ %i.dq, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api22ClusterTelemetryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !4260
   %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 168
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dz, ptr noundef nonnull align 8 dereferenceable(24) %i.q, i64 24, i1 false)
@@ -1494,11 +1501,12 @@ bb.an:                                            ; preds = %bb.ao, %_RINvNtCskK
 bb.ao:                                            ; preds = %bb.ag, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i
   %.pre-phi21 = phi ptr [ @17, %bb.ag ], [ %i.de, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i ] ; 2 uses
   %.pre-phi = phi ptr [ %i.cv, %bb.ag ], [ %i.df, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi), "nonnull"(ptr %.pre-phi21) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi21) ]
   store i64 1, ptr %0, align 8
   %.sroa.488.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.pre-phi, ptr %.sroa.488.0..sroa_idx, align 8
@@ -1547,9 +1555,9 @@ bb.a:
   %i.i = alloca [56 x i8], align 8                ; 11 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
   %i.k = alloca [48 x i8], align 8                ; 7 uses
-  %i.l = alloca [24 x i8], align 8                ; 10 uses
+  %i.l = alloca [24 x i8], align 8                ; 11 uses
   %i.m = alloca [16 x i8], align 8                ; 6 uses
-  %.sroa.16 = alloca [24 x i8], align 8           ; 4 uses
+  %.sroa.16 = alloca [24 x i8], align 8           ; 5 uses
   %i.n = alloca [16 x i8], align 8                ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n)
   %i.o = tail call noundef align 8 ptr @_RINvMs_NtCsgoPClq0H8JF_9actix_web7requestNtB5_11HttpRequest8app_dataNtNtCs93fV3EiCHxi_19actix_web_validator5query11QueryConfigECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %1) ; 4 uses
@@ -1952,13 +1960,13 @@ bb.an:                                            ; preds = %bb.am
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api14MetadataParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit: ; preds = %bb.an, %bb.am, %bb.al
   %.sroa.6.8.insert.ext = zext nneg i8 %i.at to i64
   %i.dj = inttoptr i64 %.sroa.6.8.insert.ext to ptr
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16)
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.ap, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api14MetadataParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit
   %.pre-phi.sink = phi ptr [ %.pre-phi, %bb.ap ], [ null, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api14MetadataParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit ]
   %.pre-phi21.sink = phi ptr [ %.pre-phi21, %bb.ap ], [ %i.dj, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api14MetadataParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16)
   store i64 1, ptr %0, align 8
   %.sroa.451.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.pre-phi.sink, ptr %.sroa.451.0..sroa_idx, align 8
@@ -1970,9 +1978,12 @@ bb.ao:                                            ; preds = %bb.ap, %_RINvNtCskK
 bb.ap:                                            ; preds = %bb.ah, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i
   %.pre-phi21 = phi ptr [ @17, %bb.ah ], [ %i.cz, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i ] ; 2 uses
   %.pre-phi = phi ptr [ %i.cq, %bb.ah ], [ %i.da, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi), "nonnull"(ptr %.pre-phi21) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi21) ]
   br label %bb.ao
 
 .body.thread:                                     ; preds = %bb.ar, %bb.aq, %bb.as, %bb.ak, %bb.aj, %.thread21.i, %bb.ad, %bb.ac, %bb.aa
@@ -2375,11 +2386,12 @@ bb.an:                                            ; preds = %bb.ao, %_RINvNtCskK
 bb.ao:                                            ; preds = %bb.ag, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i
   %.pre-phi27 = phi ptr [ @17, %bb.ag ], [ %i.de, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i ] ; 2 uses
   %.pre-phi = phi ptr [ %i.cv, %bb.ag ], [ %i.df, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi), "nonnull"(ptr %.pre-phi27) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.17.sroa.5)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi27) ]
   store i8 -1, ptr %0, align 8
   br label %bb.an
 
@@ -2424,9 +2436,9 @@ bb.a:
   %i.i = alloca [56 x i8], align 8                ; 11 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
   %i.k = alloca [48 x i8], align 8                ; 7 uses
-  %i.l = alloca [24 x i8], align 8                ; 10 uses
+  %i.l = alloca [24 x i8], align 8                ; 11 uses
   %i.m = alloca [16 x i8], align 8                ; 6 uses
-  %.sroa.16 = alloca [24 x i8], align 8           ; 4 uses
+  %.sroa.16 = alloca [24 x i8], align 8           ; 5 uses
   %i.n = alloca [16 x i8], align 8                ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n)
   %i.o = tail call noundef align 8 ptr @_RINvMs_NtCsgoPClq0H8JF_9actix_web7requestNtB5_11HttpRequest8app_dataNtNtCs93fV3EiCHxi_19actix_web_validator5query11QueryConfigECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %1) ; 4 uses
@@ -2829,13 +2841,13 @@ bb.an:                                            ; preds = %bb.am
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api12snapshot_api17SnapshottingParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit: ; preds = %bb.an, %bb.am, %bb.al
   %.sroa.6.8.insert.ext = zext nneg i8 %i.at to i64
   %i.dj = inttoptr i64 %.sroa.6.8.insert.ext to ptr
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16)
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.ap, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api12snapshot_api17SnapshottingParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit
   %.pre-phi.sink = phi ptr [ %.pre-phi, %bb.ap ], [ null, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api12snapshot_api17SnapshottingParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit ]
   %.pre-phi21.sink = phi ptr [ %.pre-phi21, %bb.ap ], [ %i.dj, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api12snapshot_api17SnapshottingParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16)
   store i64 1, ptr %0, align 8
   %.sroa.451.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.pre-phi.sink, ptr %.sroa.451.0..sroa_idx, align 8
@@ -2847,9 +2859,12 @@ bb.ao:                                            ; preds = %bb.ap, %_RINvNtCskK
 bb.ap:                                            ; preds = %bb.ah, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i
   %.pre-phi21 = phi ptr [ @17, %bb.ah ], [ %i.cz, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i ] ; 2 uses
   %.pre-phi = phi ptr [ %i.cq, %bb.ah ], [ %i.da, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi), "nonnull"(ptr %.pre-phi21) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi21) ]
   br label %bb.ao
 
 .body.thread:                                     ; preds = %bb.ar, %bb.aq, %bb.as, %bb.ak, %bb.aj, %.thread21.i, %bb.ad, %bb.ac, %bb.aa
@@ -3252,11 +3267,12 @@ bb.ao:                                            ; preds = %bb.ap, %_RINvNtCskK
 bb.ap:                                            ; preds = %bb.ah, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i
   %.pre-phi19 = phi ptr [ @17, %bb.ah ], [ %i.de, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i ] ; 2 uses
   %.pre-phi = phi ptr [ %i.cv, %bb.ah ], [ %i.df, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi), "nonnull"(ptr %.pre-phi19) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.15)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi19) ]
   br label %bb.ao
 
 .body.thread:                                     ; preds = %bb.ar, %bb.aq, %bb.as, %bb.ak, %bb.aj, %.thread21.i, %bb.ad, %bb.ac, %bb.aa
@@ -3300,9 +3316,9 @@ bb.a:
   %i.i = alloca [24 x i8], align 8                ; 8 uses
   %i.j = alloca [24 x i8], align 8                ; 7 uses
   %i.k = alloca [48 x i8], align 8                ; 7 uses
-  %i.l = alloca [24 x i8], align 8                ; 10 uses
+  %i.l = alloca [24 x i8], align 8                ; 11 uses
   %i.m = alloca [24 x i8], align 8                ; 6 uses
-  %.sroa.16.sroa.5.i = alloca [16 x i8], align 8  ; 4 uses
+  %.sroa.16.sroa.5.i = alloca [16 x i8], align 8  ; 5 uses
   %i.n = alloca [16 x i8], align 8                ; 6 uses
   %i.o = alloca [128 x i8], align 8               ; 4 uses
   %i.p = alloca [24 x i8], align 8                ; 4 uses
@@ -3414,10 +3430,10 @@ bb.j:                                             ; preds = %_RNvXs9_NtNtCskKLDk
 
 bb.k:                                             ; preds = %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !4572
-  %i.av = load i64, ptr %i.m, align 8, !range !8, !noalias !4572, !noundef !6 ; 5 uses
+  %i.av = load i64, ptr %i.m, align 8, !range !8, !noalias !4572, !noundef !6 ; 3 uses
   %i.aw = icmp eq i64 %i.av, 2
   %i.ax = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  %i.ay = load ptr, ptr %i.ax, align 8, !noalias !4572 ; 5 uses
+  %i.ay = load ptr, ptr %i.ax, align 8, !noalias !4572 ; 3 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.m, i64 16
   %i.ba = load i64, ptr %i.az, align 8, !noalias !4572 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !4572
@@ -3706,26 +3722,34 @@ bb.aj:                                            ; preds = %.noexc91.i
   store ptr %i.x, ptr %i.do, align 8, !noalias !4572
   %i.dp = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   store ptr %i.w, ptr %i.dp, align 8, !noalias !4572
-  %i.dq = inttoptr i64 %i.ba to ptr               ; 3 uses
+  %i.dq = inttoptr i64 %i.ba to ptr
   %i.dr = icmp eq ptr %i.x, null
-  br i1 %i.dr, label %bb.as, label %bb.ak
+  br i1 %i.dr, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api12MetricsParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
   %i.ds = atomicrmw add ptr %i.x, i64 -1 release, align 8, !noalias !4588
   %i.dt = icmp eq i64 %i.ds, 1
-  br i1 %i.dt, label %bb.al, label %bb.as
+  br i1 %i.dt, label %bb.al, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api12MetricsParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i
 
 bb.al:                                            ; preds = %bb.ak
   fence acquire
   invoke void @_RNvMsn_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcDG_INtNtNtCskKLDkoKarTP_4core3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2n_5error5error5ErrorNtNtBQ_6marker4SendNtB3K_4SyncEL_E9drop_slowCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.do) #19
-          to label %bb.as unwind label %bb.ar, !noalias !4573
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api12MetricsParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i unwind label %bb.ar, !noalias !4573
+
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api12MetricsParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i: ; preds = %bb.al, %bb.ak, %bb.aj
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4572
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5.i)
+  br label %bb.as
 
 bb.am:                                            ; preds = %bb.af, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i
   %.pre-phi21.i = phi ptr [ @17, %bb.af ], [ %i.dj, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
   %.pre-phi.i = phi ptr [ %i.da, %bb.af ], [ %i.dk, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i), "nonnull"(ptr %.pre-phi21.i) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !4572
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !4572
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4572
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5.i)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi21.i) ]
   br label %bb.as
 
 bb.an:                                            ; preds = %bb.l, %bb.j, %bb.f
@@ -3760,12 +3784,10 @@ bb.ar:                                            ; preds = %bb.al, %bb.ad, %bb.
           cleanup
   br label %.body
 
-bb.as:                                            ; preds = %bb.am, %bb.ak, %bb.aj, %bb.al
-  %.sink.i = phi i64 [ 2, %bb.am ], [ %i.av, %bb.aj ], [ %i.av, %bb.ak ], [ %i.av, %bb.al ]
-  %.pre-phi.sink.i = phi ptr [ %.pre-phi.i, %bb.am ], [ %i.ay, %bb.aj ], [ %i.ay, %bb.ak ], [ %i.ay, %bb.al ]
-  %.pre-phi21.sink.i = phi ptr [ %.pre-phi21.i, %bb.am ], [ %i.dq, %bb.aj ], [ %i.dq, %bb.ak ], [ %i.dq, %bb.al ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4572
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5.i)
+bb.as:                                            ; preds = %bb.am, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api12MetricsParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i
+  %.sink.i = phi i64 [ 2, %bb.am ], [ %i.av, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api12MetricsParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
+  %.pre-phi.sink.i = phi ptr [ %.pre-phi.i, %bb.am ], [ %i.ay, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api12MetricsParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
+  %.pre-phi21.sink.i = phi ptr [ %.pre-phi21.i, %bb.am ], [ %i.dq, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api12MetricsParamENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !4572
   %i.dz = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   store i64 %.sink.i, ptr %i.dz, align 8
@@ -4163,9 +4185,9 @@ bb.a:
   %i.i = alloca [56 x i8], align 8                ; 11 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
   %i.k = alloca [48 x i8], align 8                ; 7 uses
-  %i.l = alloca [24 x i8], align 8                ; 10 uses
+  %i.l = alloca [24 x i8], align 8                ; 11 uses
   %i.m = alloca [16 x i8], align 8                ; 6 uses
-  %.sroa.16.i = alloca [24 x i8], align 8         ; 4 uses
+  %.sroa.16.i = alloca [24 x i8], align 8         ; 5 uses
   %i.n = alloca [16 x i8], align 8                ; 6 uses
   %i.o = alloca [128 x i8], align 8               ; 4 uses
   %i.p = alloca [24 x i8], align 8                ; 7 uses
@@ -4568,14 +4590,19 @@ bb.aq:                                            ; preds = %bb.ap
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api26TruncateUnappliedWalParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i: ; preds = %bb.aq, %bb.ap, %bb.ao
   %.sroa.6.8.insert.ext.i = zext nneg i8 %i.ba to i64
   %i.dq = inttoptr i64 %.sroa.6.8.insert.ext.i to ptr
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4670
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.i)
   br label %bb.ax
 
 bb.ar:                                            ; preds = %bb.ak, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i
   %.pre-phi21.i = phi ptr [ @17, %bb.ak ], [ %i.dg, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
   %.pre-phi.i = phi ptr [ %i.cx, %bb.ak ], [ %i.dh, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i), "nonnull"(ptr %.pre-phi21.i) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !4670
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !4670
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4670
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.i)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi21.i) ]
   br label %bb.ax
 
 bb.as:                                            ; preds = %bb.p, %bb.m, %bb.i
@@ -4613,8 +4640,6 @@ bb.aw:                                            ; preds = %bb.aq, %bb.ai, %bb.
 bb.ax:                                            ; preds = %bb.ar, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api26TruncateUnappliedWalParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i
   %.pre-phi.sink.i = phi ptr [ %.pre-phi.i, %bb.ar ], [ null, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api26TruncateUnappliedWalParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
   %.pre-phi21.sink.i = phi ptr [ %.pre-phi21.i, %bb.ar ], [ %i.dq, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11service_api26TruncateUnappliedWalParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4670
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !4670
   store i64 1, ptr %i.p, align 8
   %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.p, i64 8
@@ -5017,11 +5042,12 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_vali
 bb.bb:                                            ; preds = %bb.au, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i
   %.pre-phi24.i = phi ptr [ @17, %bb.au ], [ %i.ds, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
   %.pre-phi.i = phi ptr [ %i.dj, %bb.au ], [ %i.dt, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i), "nonnull"(ptr %.pre-phi24.i) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !4736
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !4736
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !4736
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.17.i)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi24.i) ]
   br label %bb.bg
 
 .body.thread.i:                                   ; preds = %bb.y, %bb.w, %.body.thread11.i
@@ -5424,9 +5450,9 @@ bb.a:
   %i.i = alloca [24 x i8], align 8                ; 8 uses
   %i.j = alloca [24 x i8], align 8                ; 7 uses
   %i.k = alloca [48 x i8], align 8                ; 7 uses
-  %i.l = alloca [24 x i8], align 8                ; 10 uses
+  %i.l = alloca [24 x i8], align 8                ; 11 uses
   %i.m = alloca [24 x i8], align 8                ; 6 uses
-  %.sroa.16.sroa.5.i = alloca [16 x i8], align 8  ; 4 uses
+  %.sroa.16.sroa.5.i = alloca [16 x i8], align 8  ; 5 uses
   %i.n = alloca [16 x i8], align 8                ; 6 uses
   %i.o = alloca [136 x i8], align 8               ; 8 uses
   %i.p = alloca [16 x i8], align 8                ; 6 uses
@@ -5829,10 +5855,10 @@ bb.az:                                            ; preds = %_RNvXs9_NtNtCskKLDk
 
 bb.ba:                                            ; preds = %bb.az
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !4870
-  %i.ep = load i64, ptr %i.m, align 8, !range !8, !noalias !4870, !noundef !6 ; 5 uses
+  %i.ep = load i64, ptr %i.m, align 8, !range !8, !noalias !4870, !noundef !6 ; 3 uses
   %i.eq = icmp eq i64 %i.ep, 2
   %i.er = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  %i.es = load ptr, ptr %i.er, align 8, !noalias !4870 ; 5 uses
+  %i.es = load ptr, ptr %i.er, align 8, !noalias !4870 ; 3 uses
   %i.et = getelementptr inbounds nuw i8, ptr %i.m, i64 16
   %i.eu = load i64, ptr %i.et, align 8, !noalias !4870 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !4870
@@ -6121,26 +6147,34 @@ bb.bz:                                            ; preds = %.noexc91.i
   store ptr %i.ds, ptr %i.hi, align 8, !noalias !4870
   %i.hj = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   store ptr %i.dr, ptr %i.hj, align 8, !noalias !4870
-  %i.hk = inttoptr i64 %i.eu to ptr               ; 3 uses
+  %i.hk = inttoptr i64 %i.eu to ptr
   %i.hl = icmp eq ptr %i.ds, null
-  br i1 %i.hl, label %bb.ci, label %bb.ca
+  br i1 %i.hl, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api11QueryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i, label %bb.ca
 
 bb.ca:                                            ; preds = %bb.bz
   %i.hm = atomicrmw add ptr %i.ds, i64 -1 release, align 8, !noalias !4886
   %i.hn = icmp eq i64 %i.hm, 1
-  br i1 %i.hn, label %bb.cb, label %bb.ci
+  br i1 %i.hn, label %bb.cb, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api11QueryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i
 
 bb.cb:                                            ; preds = %bb.ca
   fence acquire
   invoke void @_RNvMsn_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcDG_INtNtNtCskKLDkoKarTP_4core3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2n_5error5error5ErrorNtNtBQ_6marker4SendNtB3K_4SyncEL_E9drop_slowCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.hi) #19
-          to label %bb.ci unwind label %bb.ch, !noalias !4871
+          to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api11QueryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i unwind label %bb.ch, !noalias !4871
+
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api11QueryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i: ; preds = %bb.cb, %bb.ca, %bb.bz
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4870
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5.i)
+  br label %bb.ci
 
 bb.cc:                                            ; preds = %bb.bv, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i
   %.pre-phi21.i = phi ptr [ @17, %bb.bv ], [ %i.hd, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
   %.pre-phi.i12 = phi ptr [ %i.gu, %bb.bv ], [ %i.he, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i12), "nonnull"(ptr %.pre-phi21.i) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i12) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !4870
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !4870
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4870
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5.i)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi21.i) ]
   br label %bb.ci
 
 bb.cd:                                            ; preds = %bb.bb, %bb.az, %bb.av
@@ -6175,12 +6209,10 @@ bb.ch:                                            ; preds = %bb.cb, %bb.bt, %bb.
           cleanup
   br label %.body29
 
-bb.ci:                                            ; preds = %bb.cc, %bb.ca, %bb.bz, %bb.cb
-  %.sink.i = phi i64 [ 2, %bb.cc ], [ %i.ep, %bb.bz ], [ %i.ep, %bb.ca ], [ %i.ep, %bb.cb ]
-  %.pre-phi.sink.i = phi ptr [ %.pre-phi.i12, %bb.cc ], [ %i.es, %bb.bz ], [ %i.es, %bb.ca ], [ %i.es, %bb.cb ]
-  %.pre-phi21.sink.i = phi ptr [ %.pre-phi21.i, %bb.cc ], [ %i.hk, %bb.bz ], [ %i.hk, %bb.ca ], [ %i.hk, %bb.cb ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4870
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5.i)
+bb.ci:                                            ; preds = %bb.cc, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api11QueryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i
+  %.sink.i = phi i64 [ 2, %bb.cc ], [ %i.ep, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api11QueryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
+  %.pre-phi.sink.i = phi ptr [ %.pre-phi.i12, %bb.cc ], [ %i.es, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api11QueryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
+  %.pre-phi21.sink.i = phi ptr [ %.pre-phi21.i, %bb.cc ], [ %i.hk, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api11cluster_api11QueryParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !4870
   %i.ht = getelementptr inbounds nuw i8, ptr %i.y, i64 8
   store i64 %.sink.i, ptr %i.ht, align 8
@@ -6245,9 +6277,9 @@ bb.a:
   %i.o = alloca [56 x i8], align 8                ; 11 uses
   %i.p = alloca [24 x i8], align 8                ; 8 uses
   %i.q = alloca [48 x i8], align 8                ; 7 uses
-  %i.r = alloca [24 x i8], align 8                ; 10 uses
+  %i.r = alloca [24 x i8], align 8                ; 11 uses
   %i.s = alloca [16 x i8], align 8                ; 6 uses
-  %.sroa.16.i = alloca [24 x i8], align 8         ; 4 uses
+  %.sroa.16.i = alloca [24 x i8], align 8         ; 5 uses
   %i.t = alloca [16 x i8], align 8                ; 6 uses
   %i.u = alloca [24 x i8], align 8                ; 7 uses
   %i.v = alloca [128 x i8], align 8               ; 4 uses
@@ -6650,14 +6682,19 @@ bb.aq:                                            ; preds = %bb.ap
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api9quota_api11QuotaParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i: ; preds = %bb.aq, %bb.ap, %bb.ao
   %.sroa.6.8.insert.ext.i = zext nneg i8 %i.bf to i64
   %i.dv = inttoptr i64 %.sroa.6.8.insert.ext.i to ptr
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !4956
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.i)
   br label %bb.ax
 
 bb.ar:                                            ; preds = %bb.ak, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i
   %.pre-phi21.i = phi ptr [ @17, %bb.ak ], [ %i.dl, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
   %.pre-phi.i = phi ptr [ %i.dc, %bb.ak ], [ %i.dm, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i), "nonnull"(ptr %.pre-phi21.i) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !4956
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !4956
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !4956
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.i)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi21.i) ]
   br label %bb.ax
 
 bb.as:                                            ; preds = %bb.p, %bb.m, %bb.i
@@ -6695,8 +6732,6 @@ bb.aw:                                            ; preds = %bb.aq, %bb.ai, %bb.
 bb.ax:                                            ; preds = %bb.ar, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api9quota_api11QuotaParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i
   %.pre-phi.sink.i = phi ptr [ %.pre-phi.i, %bb.ar ], [ null, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api9quota_api11QuotaParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
   %.pre-phi21.sink.i = phi ptr [ %.pre-phi21.i, %bb.ar ], [ %i.dv, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_validator5queryINtBJ_5QueryNtNtNtNtCsl8OoimOLbh_6qdrant5actix3api9quota_api11QuotaParamsENtNtCsgoPClq0H8JF_9actix_web7extract11FromRequest12from_requests0_0EB1K_.exit.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !4956
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t), !noalias !4956
   store i64 1, ptr %i.u, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 8
@@ -7099,11 +7134,12 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvXs5_NtCs93fV3EiCHxi_19actix_web_vali
 bb.bo:                                            ; preds = %bb.bh, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i
   %.pre-phi19.i = phi ptr [ @17, %bb.bh ], [ %i.hc, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
   %.pre-phi.i = phi ptr [ %i.gt, %bb.bh ], [ %i.hd, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDG_INtNtNtB4_3ops8function2FnTNtNtCs93fV3EiCHxi_19actix_web_validator5error5ErrorRL0_NtNtCsgoPClq0H8JF_9actix_web7request11HttpRequestEEp6OutputNtNtNtB2A_5error5error5ErrorNtNtB4_6marker4SendNtB3X_4SyncEL_EECsl8OoimOLbh_6qdrant.exit13.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i), "nonnull"(ptr %.pre-phi19.i) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !5172
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !5172
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !5172
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.15.i)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre-phi19.i) ]
   br label %bb.bu
 
 bb.bp:                                            ; preds = %bb.am, %bb.aj, %bb.af

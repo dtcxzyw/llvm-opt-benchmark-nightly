@@ -204,8 +204,7 @@ define void @_ZN4AAHD12evaluate_ahdEv(ptr nofree noundef nonnull readonly align 
   %i.k = load <2 x float>, ptr %i.i, align 8      ; 3 uses
   %i.l = load <4 x float>, ptr %i.g, align 8
   %i.m = shufflevector <4 x float> %i.l, <4 x float> poison, <2 x i32> <i32 0, i32 3>
-  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 104
-  %1 = load float, ptr %i.n, align 8              ; 2 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 108 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
   %i.q = load i32, ptr %0, align 8, !tbaa !80
@@ -223,6 +222,7 @@ define void @_ZN4AAHD12evaluate_ahdEv(ptr nofree noundef nonnull readonly align 
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !83
   %i.z = load ptr, ptr %i.h, align 8, !tbaa !84
+  %1 = load float, ptr %i.n, align 8, !tbaa !89
   %i.aa = load float, ptr %i.o, align 4, !tbaa !89
   %i.ab = load float, ptr %i.p, align 8, !tbaa !89
   %i.ac = shufflevector <4 x float> %i.j, <4 x float> poison, <2 x i32> <i32 0, i32 3> ; 2 uses
@@ -258,6 +258,7 @@ define void @_ZN4AAHD12evaluate_ahdEv(ptr nofree noundef nonnull readonly align 
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !83
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.az = load ptr, ptr %i.ay, align 8, !tbaa !84
+  %2 = load float, ptr %i.n, align 8, !tbaa !89
   %i.ba = load float, ptr %i.o, align 4, !tbaa !89
   %i.bb = load float, ptr %i.p, align 8, !tbaa !89
   %i.bc = shufflevector <4 x float> %i.j, <4 x float> poison, <2 x i32> <i32 2, i32 poison>
@@ -300,7 +301,7 @@ bb.a:                                             ; preds = %bb.a, %.lr.ph.1
   %i.ci = extractelement <3 x float> %i.ca, i64 2
   %i.cj = fmul float %i.ba, %i.ci
   %i.ck = extractelement <3 x float> %i.ca, i64 1
-  %i.cl = tail call float @llvm.fmuladd.f32(float %1, float %i.ck, float %i.cj)
+  %i.cl = tail call float @llvm.fmuladd.f32(float %2, float %i.ck, float %i.cj)
   %i.cm = extractelement <3 x float> %i.ca, i64 0
   %i.cn = tail call float @llvm.fmuladd.f32(float %i.bb, float %i.cm, float %i.cl)
   %i.co = fptosi float %i.cn to i32

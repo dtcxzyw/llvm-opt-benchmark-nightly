@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %bb.p, %cf_ssl_scach
   store i8 %i.as, ptr %i.aq, align 8
   br label %Curl_ssl_scache_lock.exit
 
-Curl_ssl_scache_lock.exit:                        ; preds = %bb.m, %bb.n, %bb.o, %bb.q
+Curl_ssl_scache_lock.exit:                        ; preds = %bb.q, %bb.o, %bb.n, %bb.m
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.at = tail call ptr @Curl_ssl_cf_get_primary_config(ptr noundef %0) #8
   %i.au = tail call i64 @time(ptr noundef null) #8 ; 5 uses
@@ -607,7 +607,7 @@ bb.l:                                             ; preds = %bb.k, %cf_ssl_scach
   br label %Curl_ssl_scache_lock.exit
 
 Curl_ssl_scache_lock.exit:                        ; preds = %bb.h, %bb.i, %bb.j, %bb.l
-  %i.ae = call fastcc i32 @cf_ssl_find_peer_by_key(ptr noundef nonnull %1, ptr noundef %.013.i, ptr noundef %2, ptr noundef %i.l, ptr noundef %i.a) ; 7 uses
+  %i.ae = call fastcc i32 @cf_ssl_find_peer_by_key(ptr noundef nonnull %1, ptr noundef nonnull %.013.i, ptr noundef %2, ptr noundef %i.l, ptr noundef %i.a) ; 7 uses
   %i.af = icmp eq i32 %i.ae, 0
   %i.ag = load ptr, ptr %i.a, align 8             ; 4 uses
   %i.ah = icmp ne ptr %i.ag, null
@@ -769,15 +769,19 @@ Curl_ssl_scache_unlock.exit:                      ; preds = %bb.ad, %bb.ac, %cf_
 declare ptr @Curl_ssl_cf_get_primary_config(ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc i32 @cf_ssl_find_peer_by_key(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1, ptr noundef %2, ptr nofree noundef readonly captures(address_is_null) %3, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 8)) %4) unnamed_addr #0 {
+define internal fastcc i32 @cf_ssl_find_peer_by_key(ptr noundef %0, ptr nofree noundef readonly captures(address_is_null) %1, ptr noundef %2, ptr nofree noundef readonly captures(address_is_null) %3, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 8)) %4) unnamed_addr #0 {
 bb.a:
   %i.a = alloca [32 x i8], align 16               ; 6 uses
   store ptr null, ptr %4, align 8, !tbaa !133
-  %5 = load i32, ptr %1, align 8, !tbaa !40
-  %i.b = icmp eq i32 %5, 922961
-  br i1 %i.b, label %bb.b, label %bb.an
+  %i.b = icmp eq ptr %1, null
+  br i1 %i.b, label %bb.an, label %5
 
-bb.b:                                             ; preds = %bb.a
+5:                                                ; preds = %bb.a
+  %6 = load i32, ptr %1, align 8, !tbaa !40
+  %7 = icmp eq i32 %6, 922961
+  br i1 %7, label %bb.b, label %bb.an
+
+bb.b:                                             ; preds = %5
   %.not = icmp eq ptr %0, null                    ; 3 uses
   br i1 %.not, label %bb.h, label %bb.c
 
@@ -1068,8 +1072,8 @@ bb.am:                                            ; preds = %bb.ak, %bb.al
   call void (ptr, ptr, ...) @Curl_trc_ssls(ptr noundef nonnull %0, ptr noundef nonnull @.str.49, ptr noundef %2) #8
   br label %bb.an
 
-bb.an:                                            ; preds = %.thread, %bb.l, %bb.am, %bb.al, %bb.ak, %bb.ai, %.critedge3, %bb.a
-  %.085 = phi i32 [ 43, %bb.a ], [ 0, %bb.l ], [ %.1.ph, %.thread ], [ 0, %bb.am ], [ 0, %bb.ak ], [ 0, %bb.al ], [ 0, %bb.ai ], [ 0, %.critedge3 ]
+bb.an:                                            ; preds = %.thread, %bb.l, %bb.am, %bb.al, %bb.ak, %bb.ai, %.critedge3, %bb.a, %5
+  %.085 = phi i32 [ 43, %5 ], [ 43, %bb.a ], [ 0, %bb.l ], [ %.1.ph, %.thread ], [ 0, %bb.am ], [ 0, %bb.ak ], [ 0, %bb.al ], [ 0, %bb.ai ], [ 0, %.critedge3 ]
   ret i32 %.085
 }
 
@@ -1182,7 +1186,7 @@ cf_ssl_scache_get.exit.thread:                    ; preds = %bb.e, %bb.d, %bb.c
 bb.f:                                             ; preds = %.thread24.i
   %i.m = tail call ptr @Curl_ssl_cf_get_primary_config(ptr noundef %0) #8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
-  %i.n = call fastcc i32 @cf_ssl_add_peer(ptr noundef nonnull %1, ptr noundef %.027.i, ptr noundef %2, ptr noundef %i.m, ptr noundef %i.a) ; 6 uses
+  %i.n = call fastcc i32 @cf_ssl_add_peer(ptr noundef nonnull %1, ptr noundef nonnull %.027.i, ptr noundef %2, ptr noundef %i.m, ptr noundef %i.a) ; 6 uses
   %i.o = icmp eq i32 %i.n, 0
   %i.p = load ptr, ptr %i.a, align 8              ; 4 uses
   %i.q = icmp ne ptr %i.p, null
@@ -1256,7 +1260,7 @@ bb.p:                                             ; preds = %.thread, %bb.o, %bb
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc i32 @cf_ssl_add_peer(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1, ptr noundef %2, ptr nofree noundef readonly captures(address_is_null) %3, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 8)) %4) unnamed_addr #0 {
+define internal fastcc i32 @cf_ssl_add_peer(ptr noundef %0, ptr nofree noundef readonly captures(address_is_null) %1, ptr noundef %2, ptr nofree noundef readonly captures(address_is_null) %3, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 8)) %4) unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 7 uses
   %i.b = alloca [64 x i8], align 16               ; 5 uses
@@ -1659,7 +1663,7 @@ cf_ssl_scache_get.exit.thread:                    ; preds = %bb.e, %bb.d, %bb.c
 bb.f:                                             ; preds = %.thread24.i
   %i.m = tail call ptr @Curl_ssl_cf_get_primary_config(ptr noundef %0) #8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
-  %i.n = call fastcc i32 @cf_ssl_find_peer_by_key(ptr noundef nonnull %1, ptr noundef %.027.i, ptr noundef %2, ptr noundef %i.m, ptr noundef %i.a)
+  %i.n = call fastcc i32 @cf_ssl_find_peer_by_key(ptr noundef nonnull %1, ptr noundef nonnull %.027.i, ptr noundef %2, ptr noundef %i.m, ptr noundef %i.a)
   %.not21 = icmp eq i32 %i.n, 0
   br i1 %.not21, label %bb.g, label %bb.n
 
@@ -1819,7 +1823,7 @@ bb.l:                                             ; preds = %bb.k, %cf_ssl_scach
   br label %Curl_ssl_scache_lock.exit
 
 Curl_ssl_scache_lock.exit:                        ; preds = %bb.h, %bb.i, %bb.j, %bb.l
-  %i.af = call fastcc i32 @cf_ssl_find_peer_by_key(ptr noundef nonnull %1, ptr noundef %.027.i, ptr noundef %2, ptr noundef %i.m, ptr noundef %i.a)
+  %i.af = call fastcc i32 @cf_ssl_find_peer_by_key(ptr noundef nonnull %1, ptr noundef nonnull %.027.i, ptr noundef %2, ptr noundef %i.m, ptr noundef %i.a)
   %i.ag = icmp eq i32 %i.af, 0
   %i.ah = load ptr, ptr %i.a, align 8             ; 13 uses
   %i.ai = icmp ne ptr %i.ah, null

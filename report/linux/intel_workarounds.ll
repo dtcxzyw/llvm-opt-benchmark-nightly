@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %bb.p
   %i.cj = icmp samesign ugt i32 %i.ci, 3126
   %i.ck = icmp ugt i8 %i.ca, 11                   ; 2 uses
   %mcr_ranges_gen12.mux.i.i = select i1 %i.ck, ptr @mcr_ranges_gen12, ptr @mcr_ranges_gen8 ; 2 uses
-  br i1 %i.cj, label %.lr.ph.i.preheader.us.i.i, label %.lr.ph.split.i.i.a
+  br i1 %i.cj, label %.lr.ph.i.preheader.us.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.i.preheader.us.i.i:                        ; preds = %.lr.ph.i.i, %.loopexit59.us.i.i
   %.03462.us.i.i = phi ptr [ %i.cq, %.loopexit59.us.i.i ], [ %i.cc, %.lr.ph.i.i ] ; 2 uses
@@ -320,11 +320,14 @@ mcr_range.exit.thread.loopexit.us.i.i:            ; preds = %bb.ac, %.lr.ph.i.us
   %exitcond90.not.i.i = icmp eq i32 %i.cp, %i.cd
   br i1 %exitcond90.not.i.i, label %._crit_edge.i.i, label %.lr.ph.i.preheader.us.i.i, !llvm.loop !112
 
-.lr.ph.split.i.i.a:                               ; preds = %.lr.ph.i.i
-  %i.cr = select i1 %i.ck, i32 33104, i32 21760
-  br i1 %i.cb, label %.lr.ph.i.preheader.us66.i.i, label %._crit_edge.i.i
+.lr.ph.split.i.i:                                 ; preds = %.lr.ph.i.i
+  br i1 %i.cb, label %.lr.ph.split.i.i.a, label %._crit_edge.i.i
 
-.lr.ph.i.preheader.us66.i.i:                      ; preds = %.lr.ph.split.i.i.a, %.loopexit59.us72.i.i
+.lr.ph.split.i.i.a:                               ; preds = %.lr.ph.split.i.i
+  %i.cr = select i1 %i.ck, i32 33104, i32 21760
+  br label %.lr.ph.i.preheader.us66.i.i
+
+.lr.ph.i.preheader.us66.i.i:                      ; preds = %.loopexit59.us72.i.i, %.lr.ph.split.i.i.a
   %.03462.us63.i.i = phi ptr [ %i.de, %.loopexit59.us72.i.i ], [ %i.cc, %.lr.ph.split.i.i.a ] ; 2 uses
   %.03661.us64.i.i = phi i32 [ %i.dc, %.loopexit59.us72.i.i ], [ 0, %.lr.ph.split.i.i.a ] ; 2 uses
   %.03860.us65.i.i = phi i32 [ %i.dd, %.loopexit59.us72.i.i ], [ 0, %.lr.ph.split.i.i.a ]
@@ -363,8 +366,8 @@ mcr_range.exit.thread.loopexit.us73.i.i:          ; preds = %bb.ae
   %exitcond.not.i.i = icmp eq i32 %i.dd, %i.cd
   br i1 %exitcond.not.i.i, label %._crit_edge.i.i, label %.lr.ph.i.preheader.us66.i.i, !llvm.loop !112
 
-._crit_edge.i.i:                                  ; preds = %.loopexit59.us72.i.i, %.loopexit59.us.i.i, %.lr.ph.split.i.i.a, %bb.q
-  %.036.lcssa.i.i = phi i32 [ 0, %bb.q ], [ %i.co, %.loopexit59.us.i.i ], [ %i.cd, %.lr.ph.split.i.i.a ], [ %i.dc, %.loopexit59.us72.i.i ]
+._crit_edge.i.i:                                  ; preds = %.loopexit59.us72.i.i, %.loopexit59.us.i.i, %.lr.ph.split.i.i, %bb.q
+  %.036.lcssa.i.i = phi i32 [ 0, %bb.q ], [ %i.co, %.loopexit59.us.i.i ], [ %i.cd, %.lr.ph.split.i.i ], [ %i.dc, %.loopexit59.us72.i.i ]
   %i.df = shl i32 %.036.lcssa.i.i, 2
   %i.dg = call ptr @intel_ring_begin(ptr noundef %i.br, i32 noundef %i.df) #10 ; 3 uses
   %i.dh = icmp ugt ptr %i.dg, inttoptr (i64 -4096 to ptr)

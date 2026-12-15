@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %_RNvXs5_NtNtCs4NRVx
   %.sroa.15.1.lcssa = phi i64 [ %.sroa.15.0, %bb.h ], [ %i.ar, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 7 uses
   %.sroa.0.1122.lcssa = phi ptr [ %.sroa.0.0121, %bb.h ], [ %i.as, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 10 uses
   %.sroa.19.1.lcssa = phi i64 [ %.sroa.15.0, %bb.h ], [ %i.cc, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 15 uses
-  %.sroa.0.1.lcssa = phi ptr [ %.sroa.0.0, %bb.h ], [ %i.cd, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 10 uses
+  %.sroa.0.1.lcssa = phi ptr [ %.sroa.0.0, %bb.h ], [ %i.cd, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 13 uses
   %i.aj = icmp samesign ugt i64 %.sroa.15.1.lcssa, 47
   br i1 %i.aj, label %bb.l, label %bb.k
 
@@ -212,11 +212,12 @@ bb.i:                                             ; preds = %_RNvXs5_NtNtCs4NRVx
   %i.ak = phi <2 x i64> [ %.promoted147, %.lr.ph ], [ %i.ca, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 2 uses
   %i.al = phi <2 x i64> [ %.promoted146, %.lr.ph ], [ %i.by, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 2 uses
   %i.am = phi <2 x i64> [ %.promoted145, %.lr.ph ], [ %i.bw, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 2 uses
-  %.sroa.0.1141 = phi ptr [ %.sroa.0.0, %.lr.ph ], [ %i.cd, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 3 uses
+  %.sroa.0.1141 = phi ptr [ %.sroa.0.0, %.lr.ph ], [ %i.cd, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 4 uses
   %.sroa.19.1140 = phi i64 [ %.sroa.15.0, %.lr.ph ], [ %i.cc, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 5 uses
   %.sroa.0.1122139 = phi ptr [ %.sroa.0.0121, %.lr.ph ], [ %i.as, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 5 uses
   %.sroa.15.1138 = phi i64 [ %.sroa.15.0, %.lr.ph ], [ %i.ar, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ]
   %i.an = phi <2 x i64> [ %.promoted, %.lr.ph ], [ %i.bu, %_RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5_10SliceIndexShE9index_mutCs7kNFBubu20U_7zlib_rs.exit32 ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.1141) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !272)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !273
   %.val.i.i.i.i.i = load <2 x i64>, ptr %.sroa.0.1122139, align 16, !noalias !274
@@ -309,6 +310,7 @@ bb.k:                                             ; preds = %._crit_edge
   br i1 %i.cf, label %bb.p, label %bb.o
 
 bb.l:                                             ; preds = %._crit_edge
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.1.lcssa) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !282)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !283
   %.val.i.i.i.i.i34 = load <2 x i64>, ptr %.sroa.0.1122.lcssa, align 16, !noalias !284
@@ -412,6 +414,7 @@ bb.o:                                             ; preds = %bb.k
   br i1 %i.eb, label %bb.s, label %bb.v
 
 bb.p:                                             ; preds = %bb.k
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.1.lcssa) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !294)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !295
   %i.ec = getelementptr inbounds nuw i8, ptr %.sroa.0.1122.lcssa, i64 16
@@ -502,6 +505,7 @@ _RNvXs5_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range9RangeFromjEINtB5
   br label %bb.v
 
 bb.s:                                             ; preds = %bb.o
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.1.lcssa) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !306)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !307
   %.val.i.i.i.i.i54 = load <2 x i64>, ptr %.sroa.0.1122.lcssa, align 16, !noalias !308

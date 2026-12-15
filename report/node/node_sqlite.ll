@@ -205,12 +205,14 @@ bb.ao:                                            ; preds = %bb.an
   %i.hk = add nsw i32 %i.hj, -1                   ; 2 uses
   %i.hl = call i32 @llvm.smax.i32(i32 %i.hb, i32 %i.hk)
   %i.hm = icmp slt i32 %i.hl, 0
-  %.sroa.speculate.load.false.sroa.speculated = call i32 @llvm.smax.i32(i32 %i.hb, i32 %i.hk)
-  %.sroa.speculated = select i1 %i.hm, i32 0, i32 %.sroa.speculate.load.false.sroa.speculated
+  br i1 %i.hm, label %bb.ap, label %.lr.ph.i.i.else
+
+.lr.ph.i.i.else:                                  ; preds = %.critedge
+  %.else.val.sroa.speculated = call i32 @llvm.smax.i32(i32 %i.hb, i32 %i.hk)
   br label %bb.ap
 
-bb.ap:                                            ; preds = %.critedge, %bb.al
-  %.181 = phi i32 [ -1, %bb.al ], [ %.sroa.speculated, %.critedge ]
+bb.ap:                                            ; preds = %.lr.ph.i.i.else, %.critedge, %bb.al
+  %.181 = phi i32 [ -1, %bb.al ], [ 0, %.critedge ], [ %.else.val.sroa.speculated, %.lr.ph.i.i.else ]
   %i.hn = icmp eq ptr %.sroa.0148.0, null         ; 2 uses
   %i.ho = select i1 %i.hn, ptr null, ptr @_ZN4node6sqlite15CustomAggregate8xInverseEP15sqlite3_contextiPP13sqlite3_value
   %i.hp = select i1 %i.hn, ptr null, ptr @_ZN4node6sqlite15CustomAggregate6xValueEP15sqlite3_context

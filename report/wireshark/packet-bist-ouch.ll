@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/wireshark/original/packet-bist-ouch?download=true
-inline.NumInlined: 49
+inline.NumInlined: 50
 inline.NumDeleted: 8
 begin_hunk_0_@dissect_bist_ouch:bb.a
 
@@ -202,7 +202,7 @@ bb.ci:                                            ; preds = %bb.ch
   br i1 %.not342.i, label %.thread.thread.i, label %bb.cj
 
 bb.cj:                                            ; preds = %.thread.i
-  %i.pi = call fastcc ptr @ob_union_groups(ptr noundef %i.nw, ptr noundef %.014.i.i412.i) ; 4 uses
+  %i.pi = call fastcc ptr @ob_union_groups(ptr noundef %i.nw, ptr noundef nonnull %.014.i.i412.i) ; 4 uses
   %i.pj = getelementptr i8, ptr %i.pi, i64 8      ; 2 uses
   %i.pk = load ptr, ptr %i.pj, align 8
   %.not343.i = icmp eq ptr %i.pk, null
@@ -215,8 +215,8 @@ bb.ck:                                            ; preds = %bb.cj
   br label %bb.cl
 
 bb.cl:                                            ; preds = %bb.ck, %bb.cj
-  call fastcc void @ob_map_token_to_group(ptr noundef nonnull %i.lr, ptr noundef %.sroa.0.1.i, ptr noundef nonnull %i.pi)
-  call fastcc void @ob_map_token_to_group(ptr noundef nonnull %i.lr, ptr noundef nonnull %.sroa.24.1.i, ptr noundef nonnull %i.pi)
+  call fastcc void @ob_map_token_to_group(ptr noundef nonnull %i.lr, ptr noundef %.sroa.0.1.i, ptr noundef %i.pi)
+  call fastcc void @ob_map_token_to_group(ptr noundef nonnull %i.lr, ptr noundef nonnull %.sroa.24.1.i, ptr noundef %i.pi)
   br label %ob_map_token_to_group.exit423.i
 
 .thread.thread.i:                                 ; preds = %.thread.i, %ob_lookup_and_canonicalize.exit419.i
@@ -619,12 +619,29 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 declare noalias ptr @wmem_strdup(ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nofree norecurse nosync nounwind null_pointer_is_valid sspstrong memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc nonnull ptr @ob_union_groups(ptr noundef nonnull %0, ptr noundef nonnull %1) unnamed_addr #5 {
-bb.a:
-  br label %.preheader19.i.a
+define internal fastcc ptr @ob_union_groups(ptr noundef nonnull %0, ptr noundef %1) unnamed_addr #5 {
+  %.not = icmp eq ptr %1, null
+  br i1 %.not, label %.preheader19.i, label %.preheader19.i.a
 
-.preheader19.i.a:                                 ; preds = %bb.a, %.preheader19.i.a
-  %.014.i.a = phi ptr [ %i.a, %.preheader19.i.a ], [ %0, %bb.a ] ; 9 uses
+.preheader19.i:                                   ; preds = %2, %.preheader19.i
+  %.014.i = phi ptr [ %3, %.preheader19.i ], [ %0, %2 ] ; 6 uses
+  %3 = load ptr, ptr %.014.i, align 8             ; 2 uses
+  %.not17.i = icmp eq ptr %3, null
+  br i1 %.not17.i, label %.preheader.i, label %.preheader19.i, !llvm.loop !0
+
+.preheader.i:                                     ; preds = %.preheader19.i
+  %.not1820.i = icmp eq ptr %0, %.014.i
+  br i1 %.not1820.i, label %bb.i, label %bb.a
+
+bb.a:                                             ; preds = %.preheader.i, %bb.a
+  %.01321.i = phi ptr [ %4, %bb.a ], [ %0, %.preheader.i ] ; 2 uses
+  %4 = load ptr, ptr %.01321.i, align 8           ; 2 uses
+  store ptr %.014.i, ptr %.01321.i, align 8
+  %.not18.i = icmp eq ptr %4, %.014.i
+  br i1 %.not18.i, label %bb.i, label %bb.a, !llvm.loop !1
+
+.preheader19.i.a:                                 ; preds = %2, %.preheader19.i.a
+  %.014.i.a = phi ptr [ %i.a, %.preheader19.i.a ], [ %0, %2 ] ; 9 uses
   %i.a = load ptr, ptr %.014.i.a, align 8         ; 2 uses
   %.not17.i.a = icmp eq ptr %i.a, null
   br i1 %.not17.i.a, label %.preheader.i.a, label %.preheader19.i.a, !llvm.loop !0
@@ -712,8 +729,8 @@ bb.h:                                             ; preds = %bb.g
   store ptr %i.y, ptr %i.v, align 8
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.f, %bb.g, %bb.h, %ob_canonicalize_root.exit50
-  %.0 = phi ptr [ %.014.i.a, %ob_canonicalize_root.exit50 ], [ %i.j, %bb.h ], [ %i.j, %bb.g ], [ %i.j, %bb.f ]
+bb.i:                                             ; preds = %bb.a, %.preheader.i, %bb.f, %bb.g, %bb.h, %ob_canonicalize_root.exit50
+  %.0 = phi ptr [ %i.j, %bb.f ], [ %.014.i.a, %ob_canonicalize_root.exit50 ], [ %i.j, %bb.h ], [ %i.j, %bb.g ], [ %.014.i, %.preheader.i ], [ %.014.i, %bb.a ]
   ret ptr %.0
 }
 

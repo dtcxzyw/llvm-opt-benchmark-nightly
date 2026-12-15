@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not54, label %bb.k, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  tail call fastcc void @free_resource(ptr noundef %.045.ph) #17, !srcloc !48
+  tail call fastcc void @free_resource(ptr noundef nonnull %.045.ph) #17, !srcloc !48
   %.not56 = icmp eq ptr %.062, null
   br i1 %.not56, label %.loopexit, label %bb.f, !prof !19
 
@@ -230,7 +230,7 @@ bb.h:                                             ; preds = %bb.g
   br i1 %.not55, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  tail call fastcc void @free_resource(ptr noundef %.045.ph) #17, !srcloc !52
+  tail call fastcc void @free_resource(ptr noundef nonnull %.045.ph) #17, !srcloc !52
   br label %.loopexit
 
 bb.j:                                             ; preds = %bb.h
@@ -495,8 +495,11 @@ free_resource.exit:                               ; preds = %.loopexit, %bb.q, %
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define internal fastcc void @free_resource(ptr noundef nonnull %0) unnamed_addr #1 align 16 prefalign(16) {
-bb.a:
+define internal fastcc void @free_resource(ptr noundef %0) unnamed_addr #1 align 16 prefalign(16) {
+  %.not = icmp eq ptr %0, null
+  br i1 %.not, label %bb.c, label %bb.a
+
+bb.a:                                             ; preds = %1
   %i.a = load i64, ptr @vmemmap_base, align 8
   %i.b = inttoptr i64 %i.a to ptr
   %i.c = ptrtoint ptr %0 to i64
@@ -527,7 +530,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @kfree(ptr noundef nonnull %0) #16
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %bb.a
+bb.c:                                             ; preds = %bb.b, %bb.a, %1
   ret void
 }
 
@@ -588,7 +591,7 @@ bb.f:                                             ; preds = %bb.e
   %i.s = tail call i32 @__wake_up(ptr noundef @muxed_resource_wait, i32 noundef 3, i32 noundef 1, ptr noundef null) #16 ; 0 uses
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.f, %bb.e
+bb.g:                                             ; preds = %bb.e, %bb.f
   %i.t = load i64, ptr @vmemmap_base, align 8
   %i.u = inttoptr i64 %i.t to ptr
   %i.v = ptrtoint ptr %i.g to i64

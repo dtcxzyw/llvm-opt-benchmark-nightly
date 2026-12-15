@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.d, %bb.c
-  %i.bh = getelementptr inbounds nuw i8, ptr %22, i64 40 ; 13 uses
+  %i.bh = getelementptr inbounds nuw i8, ptr %22, i64 40 ; 14 uses
   %i.bi = load i8, ptr %i.bh, align 1, !tbaa !304, !range !141, !noundef !142
   %i.bj = trunc nuw i8 %i.bi to i1
   br i1 %i.bj, label %bb.i, label %_ZNK22DDBalanceRegionHandler29openBeforeForceComputationCpuE26DdAllowBalanceRegionReopen.exit
@@ -608,16 +608,17 @@ bb.de:                                            ; preds = %bb.dd, %bb.dc
   %i.yu = zext nneg i8 %i.yt to i32
   %.4.i = add nuw nsw i32 %spec.select25.i, %i.yu ; 3 uses
   %i.yv = trunc nuw i8 %.val828 to i1
-  %or.cond1.i = select i1 %i.ys, i1 %i.yv, i1 false
-  %or.cond1.not.i = xor i1 %or.cond1.i, true
-  %82 = load i8, ptr %i.bh, align 1, !range !141
-  %83 = trunc nuw i8 %82 to i1                    ; 2 uses
-  %84 = trunc nuw i8 %.val827 to i1
-  %85 = select i1 %or.cond1.not.i, i1 true, i1 %83
-  %or.cond6.i = select i1 %85, i1 true, i1 %84
-  br i1 %or.cond6.i, label %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.a, label %.thread
+  %or.cond6.i = select i1 %i.ys, i1 %i.yv, i1 false
+  br i1 %or.cond6.i, label %82, label %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit
 
-.thread:                                          ; preds = %bb.de
+82:                                               ; preds = %bb.de
+  %83 = load i8, ptr %i.bh, align 1, !tbaa !304, !range !141, !noundef !142 ; 2 uses
+  %84 = trunc nuw i8 %83 to i1
+  %85 = trunc nuw i8 %.val827 to i1
+  %or.cond2.i = select i1 %84, i1 true, i1 %85
+  br i1 %or.cond2.i, label %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.a, label %.thread
+
+.thread:                                          ; preds = %82
   %i.yw = load i8, ptr %i.z, align 1, !tbaa !305, !range !141, !noundef !142
   %i.yx = trunc nuw i8 %i.yw to i1
   %.not.i844 = xor i1 %i.yx, true
@@ -626,12 +627,19 @@ bb.de:                                            ; preds = %bb.dd, %bb.dc
   %spec.select29.i = add nuw nsw i32 %.4.i, %i.yy
   br label %bb.dg
 
-_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.a: ; preds = %bb.de
-  %.not1435 = xor i1 %i.ys, true
-  %brmerge = select i1 %.not1435, i1 true, i1 %83
-  br i1 %brmerge, label %bb.df, label %bb.dg
+_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit: ; preds = %bb.de
+  br i1 %i.ys, label %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit._ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.thread_crit_edge, label %bb.df
 
-bb.df:                                            ; preds = %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.a
+_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit._ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.thread_crit_edge: ; preds = %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit
+  %.pre = load i8, ptr %i.bh, align 1, !tbaa !304, !range !141
+  br label %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.a
+
+_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.a: ; preds = %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit._ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.thread_crit_edge, %82
+  %86 = phi i8 [ %.pre, %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit._ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.thread_crit_edge ], [ %83, %82 ]
+  %87 = trunc nuw i8 %86 to i1
+  br i1 %87, label %bb.df, label %bb.dg
+
+bb.df:                                            ; preds = %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.a, %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit
   %i.yz = load ptr, ptr %13, align 8, !tbaa !18   ; 3 uses
   %i.za = getelementptr inbounds nuw i8, ptr %13, i64 8
   %i.zb = load ptr, ptr %i.za, align 8, !tbaa !20
@@ -642,7 +650,7 @@ bb.df:                                            ; preds = %_ZN3gmxL46getExpect
   call void @_ZN3gmx22StatePropagatorDataGpu20copyCoordinatesToGpuENS_8ArrayRefIKNS_11BasicVectorIfEEEENS_12AtomLocalityEi(ptr noundef nonnull align 8 dereferenceable(8) %i.n, ptr %i.yz, ptr %i.zf, i32 noundef 0, i32 noundef %.4.i)
   br label %bb.dh
 
-bb.dg:                                            ; preds = %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.a, %.thread
+bb.dg:                                            ; preds = %.thread, %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.a
   %.5.i12371431 = phi i32 [ %spec.select29.i, %.thread ], [ %.4.i, %_ZN3gmxL46getExpectedLocalXReadyOnDeviceConsumptionCountERKNS_18SimulationWorkloadERKNS_12StepWorkloadERKNS_22DomainLifetimeWorkloadEb.exit.a ]
   call void @_ZN3gmx22StatePropagatorDataGpu48setXUpdatedOnDeviceEventExpectedConsumptionCountEi(ptr noundef nonnull align 8 dereferenceable(8) %i.n, i32 noundef %.5.i12371431)
   br label %bb.dh

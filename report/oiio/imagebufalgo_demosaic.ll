@@ -205,19 +205,25 @@ _ZN3fmt3v126detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEEZNS1_11w
 
 bb.k:                                             ; preds = %bb.a
   %i.bk = icmp sgt i32 %i.k, 0
-  br i1 %i.bk, label %bb.l, label %bb.m
+  br i1 %i.bk, label %12, label %bb.m
 
-bb.l:                                             ; preds = %bb.k
+12:                                               ; preds = %bb.k
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #29
-  %12 = load i32, ptr %4, align 4, !tbaa !397
-  %13 = and i32 %12, 8192
-  %.not57 = icmp eq i32 %13, 0
-  %14 = getelementptr inbounds nuw i8, ptr %4, i64 12
-  %15 = load i32, ptr %14, align 4
-  %16 = sub nsw i32 %15, %2
-  %17 = select i1 %.not57, i32 0, i32 %16         ; 2 uses
-  store i32 %17, ptr %i.f, align 4, !tbaa !70
-  %i.bl = tail call noundef i32 @llvm.smax.i32(i32 %17, i32 0)
+  %13 = load i32, ptr %4, align 4, !tbaa !397
+  %14 = and i32 %13, 8192
+  %.not57 = icmp eq i32 %14, 0
+  br i1 %.not57, label %bb.l, label %15
+
+15:                                               ; preds = %12
+  %16 = getelementptr inbounds nuw i8, ptr %4, i64 12
+  %17 = load i32, ptr %16, align 4, !tbaa !399
+  %18 = sub nsw i32 %17, %2
+  br label %bb.l
+
+bb.l:                                             ; preds = %12, %15
+  %19 = phi i32 [ %18, %15 ], [ 0, %12 ]          ; 2 uses
+  store i32 %19, ptr %i.f, align 4, !tbaa !70
+  %i.bl = tail call noundef i32 @llvm.smax.i32(i32 %19, i32 0)
   %i.bm = add nuw nsw i32 %i.bl, 1
   %i.bn = zext nneg i32 %i.bm to i64
   %i.bo = add nsw i64 %i.bn, %i.n                 ; 2 uses
@@ -620,19 +626,25 @@ _ZN3fmt3v126detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEEZNS1_11w
 
 bb.k:                                             ; preds = %bb.a
   %i.bk = icmp sgt i32 %i.k, 0
-  br i1 %i.bk, label %bb.l, label %bb.m
+  br i1 %i.bk, label %12, label %bb.m
 
-bb.l:                                             ; preds = %bb.k
+12:                                               ; preds = %bb.k
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #29
-  %12 = load i32, ptr %4, align 4, !tbaa !397
-  %13 = and i32 %12, 8192
-  %.not57 = icmp eq i32 %13, 0
-  %14 = getelementptr inbounds nuw i8, ptr %4, i64 12
-  %15 = load i32, ptr %14, align 4
-  %16 = sub nsw i32 %15, %2
-  %17 = select i1 %.not57, i32 0, i32 %16         ; 2 uses
-  store i32 %17, ptr %i.f, align 4, !tbaa !70
-  %i.bl = tail call noundef i32 @llvm.smax.i32(i32 %17, i32 0)
+  %13 = load i32, ptr %4, align 4, !tbaa !397
+  %14 = and i32 %13, 8192
+  %.not57 = icmp eq i32 %14, 0
+  br i1 %.not57, label %bb.l, label %15
+
+15:                                               ; preds = %12
+  %16 = getelementptr inbounds nuw i8, ptr %4, i64 12
+  %17 = load i32, ptr %16, align 4, !tbaa !399
+  %18 = sub nsw i32 %17, %2
+  br label %bb.l
+
+bb.l:                                             ; preds = %12, %15
+  %19 = phi i32 [ %18, %15 ], [ 0, %12 ]          ; 2 uses
+  store i32 %19, ptr %i.f, align 4, !tbaa !70
+  %i.bl = tail call noundef i32 @llvm.smax.i32(i32 %19, i32 0)
   %i.bm = add nuw nsw i32 %i.bl, 1
   %i.bn = zext nneg i32 %i.bm to i64
   %i.bo = add nsw i64 %i.bn, %i.n                 ; 2 uses

@@ -204,12 +204,18 @@ bb.a:
 
 .sink.split:                                      ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.d = tail call { ptr, ptr } @_RNvMNtCsgbWeKYPjk8w_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data5FieldNtNtB4_5token5CommaE4iterB4_(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.c)
+  %i.d = tail call { ptr, ptr } @_RNvMNtCsgbWeKYPjk8w_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data5FieldNtNtB4_5token5CommaE4iterB4_(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.c) ; 2 uses
+  %1 = extractvalue { ptr, ptr } %i.d, 0
+  %2 = extractvalue { ptr, ptr } %i.d, 1
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %.sink.split
-  %.merged = phi { ptr, ptr } [ { ptr inttoptr (i64 1 to ptr), ptr @5 }, %bb.a ], [ %i.d, %.sink.split ]
-  ret { ptr, ptr } %.merged
+  %.sroa.4.0 = phi ptr [ @5, %bb.a ], [ %2, %.sink.split ] ; 2 uses
+  %.sroa.0.0 = phi ptr [ inttoptr (i64 1 to ptr), %bb.a ], [ %1, %.sink.split ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0), "nonnull"(ptr %.sroa.4.0) ]
+  %3 = insertvalue { ptr, ptr } poison, ptr %.sroa.0.0, 0
+  %4 = insertvalue { ptr, ptr } %3, ptr %.sroa.4.0, 1
+  ret { ptr, ptr } %4
 }
 
 ; Function Attrs: nonlazybind uwtable
@@ -221,16 +227,18 @@ bb.a:
 
 .sink.split.i:                                    ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.d = tail call { ptr, ptr } @_RNvMNtCsgbWeKYPjk8w_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data5FieldNtNtB4_5token5CommaE4iterB4_(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.c)
+  %i.d = tail call { ptr, ptr } @_RNvMNtCsgbWeKYPjk8w_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data5FieldNtNtB4_5token5CommaE4iterB4_(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.c) ; 2 uses
+  %2 = extractvalue { ptr, ptr } %i.d, 0
+  %3 = extractvalue { ptr, ptr } %i.d, 1
   br label %_RNvMNtCsgbWeKYPjk8w_3syn4dataNtB2_6Fields4iter.exit
 
 _RNvMNtCsgbWeKYPjk8w_3syn4dataNtB2_6Fields4iter.exit: ; preds = %bb.a, %.sink.split.i
-  %.merged.i = phi { ptr, ptr } [ %i.d, %.sink.split.i ], [ { ptr inttoptr (i64 1 to ptr), ptr @5 }, %bb.a ] ; 2 uses
-  %2 = extractvalue { ptr, ptr } %.merged.i, 0
-  %3 = extractvalue { ptr, ptr } %.merged.i, 1
-  store ptr %2, ptr %0, align 8
+  %.sroa.4.0.i = phi ptr [ @5, %bb.a ], [ %3, %.sink.split.i ] ; 2 uses
+  %.sroa.0.0.i = phi ptr [ inttoptr (i64 1 to ptr), %bb.a ], [ %2, %.sink.split.i ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.i), "nonnull"(ptr %.sroa.4.0.i) ]
+  store ptr %.sroa.0.0.i, ptr %0, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %3, ptr %i.e, align 8
+  store ptr %.sroa.4.0.i, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 0, ptr %i.f, align 8
   ret void
@@ -245,12 +253,18 @@ bb.a:
 
 .sink.split:                                      ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.d = tail call { ptr, ptr } @_RNvMNtCsgbWeKYPjk8w_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data5FieldNtNtB4_5token5CommaE8iter_mutB4_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.c)
+  %i.d = tail call { ptr, ptr } @_RNvMNtCsgbWeKYPjk8w_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data5FieldNtNtB4_5token5CommaE8iter_mutB4_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.c) ; 2 uses
+  %1 = extractvalue { ptr, ptr } %i.d, 0
+  %2 = extractvalue { ptr, ptr } %i.d, 1
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %.sink.split
-  %.merged = phi { ptr, ptr } [ { ptr inttoptr (i64 1 to ptr), ptr @7 }, %bb.a ], [ %i.d, %.sink.split ]
-  ret { ptr, ptr } %.merged
+  %.sroa.4.0 = phi ptr [ @7, %bb.a ], [ %2, %.sink.split ] ; 2 uses
+  %.sroa.0.0 = phi ptr [ inttoptr (i64 1 to ptr), %bb.a ], [ %1, %.sink.split ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0), "nonnull"(ptr %.sroa.4.0) ]
+  %3 = insertvalue { ptr, ptr } poison, ptr %.sroa.0.0, 0
+  %4 = insertvalue { ptr, ptr } %3, ptr %.sroa.4.0, 1
+  ret { ptr, ptr } %4
 }
 
 ; Function Attrs: nonlazybind uwtable
@@ -653,12 +667,18 @@ bb.a:
 
 .sink.split.i:                                    ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.d = tail call { ptr, ptr } @_RNvMNtCsgbWeKYPjk8w_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data5FieldNtNtB4_5token5CommaE4iterB4_(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.c)
+  %i.d = tail call { ptr, ptr } @_RNvMNtCsgbWeKYPjk8w_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data5FieldNtNtB4_5token5CommaE4iterB4_(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.c) ; 2 uses
+  %1 = extractvalue { ptr, ptr } %i.d, 0
+  %2 = extractvalue { ptr, ptr } %i.d, 1
   br label %_RNvMNtCsgbWeKYPjk8w_3syn4dataNtB2_6Fields4iter.exit
 
 _RNvMNtCsgbWeKYPjk8w_3syn4dataNtB2_6Fields4iter.exit: ; preds = %bb.a, %.sink.split.i
-  %.merged.i = phi { ptr, ptr } [ { ptr inttoptr (i64 1 to ptr), ptr @5 }, %bb.a ], [ %i.d, %.sink.split.i ]
-  ret { ptr, ptr } %.merged.i
+  %.sroa.4.0.i = phi ptr [ @5, %bb.a ], [ %2, %.sink.split.i ] ; 2 uses
+  %.sroa.0.0.i = phi ptr [ inttoptr (i64 1 to ptr), %bb.a ], [ %1, %.sink.split.i ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.i), "nonnull"(ptr %.sroa.4.0.i) ]
+  %3 = insertvalue { ptr, ptr } poison, ptr %.sroa.0.0.i, 0
+  %4 = insertvalue { ptr, ptr } %3, ptr %.sroa.4.0.i, 1
+  ret { ptr, ptr } %4
 }
 
 ; Function Attrs: nonlazybind uwtable
@@ -1061,12 +1081,18 @@ bb.a:
 
 .sink.split.i:                                    ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.d = tail call { ptr, ptr } @_RNvMNtCsgbWeKYPjk8w_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data5FieldNtNtB4_5token5CommaE8iter_mutB4_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.c)
+  %i.d = tail call { ptr, ptr } @_RNvMNtCsgbWeKYPjk8w_3syn10punctuatedINtB2_10PunctuatedNtNtB4_4data5FieldNtNtB4_5token5CommaE8iter_mutB4_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.c) ; 2 uses
+  %1 = extractvalue { ptr, ptr } %i.d, 0
+  %2 = extractvalue { ptr, ptr } %i.d, 1
   br label %_RNvMNtCsgbWeKYPjk8w_3syn4dataNtB2_6Fields8iter_mut.exit
 
 _RNvMNtCsgbWeKYPjk8w_3syn4dataNtB2_6Fields8iter_mut.exit: ; preds = %bb.a, %.sink.split.i
-  %.merged.i = phi { ptr, ptr } [ { ptr inttoptr (i64 1 to ptr), ptr @7 }, %bb.a ], [ %i.d, %.sink.split.i ]
-  ret { ptr, ptr } %.merged.i
+  %.sroa.4.0.i = phi ptr [ @7, %bb.a ], [ %2, %.sink.split.i ] ; 2 uses
+  %.sroa.0.0.i = phi ptr [ inttoptr (i64 1 to ptr), %bb.a ], [ %1, %.sink.split.i ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.i), "nonnull"(ptr %.sroa.4.0.i) ]
+  %3 = insertvalue { ptr, ptr } poison, ptr %.sroa.0.0.i, 0
+  %4 = insertvalue { ptr, ptr } %3, ptr %.sroa.4.0.i, 1
+  ret { ptr, ptr } %4
 }
 
 ; Function Attrs: nonlazybind uwtable

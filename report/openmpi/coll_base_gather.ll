@@ -202,7 +202,7 @@ bb.x:                                             ; preds = %bb.w, %bb.w, %.lr.p
 
 .loopexit:                                        ; preds = %bb.x, %bb.w, %.thread175
   %.2116 = phi i32 [ %.0114.ph178, %.thread175 ], [ %i.cp, %bb.w ], [ 18, %bb.x ] ; 2 uses
-  br i1 %i.bd, label %.lr.ph.preheader.i, label %ompi_coll_base_free_reqs.exit
+  br i1 %i.bd, label %.lr.ph.preheader.i, label %ompi_coll_base_free_reqs.exit, !prof !86
 
 .lr.ph.preheader.i:                               ; preds = %.loopexit
   %wide.trip.count.i = zext nneg i32 %.val.val to i64
@@ -224,7 +224,7 @@ bb.y:                                             ; preds = %.lr.ph.i
 
 bb.z:                                             ; preds = %bb.y
   %i.cu = getelementptr inbounds nuw i8, ptr %i.cr, i64 128
-  %i.cv = load ptr, ptr %i.cu, align 8, !tbaa !86 ; 2 uses
+  %i.cv = load ptr, ptr %i.cu, align 8, !tbaa !87 ; 2 uses
   %.not.i.i = icmp eq ptr %i.cv, null
   br i1 %.not.i.i, label %ompi_request_cancel.exit.i, label %bb.aa
 
@@ -239,7 +239,7 @@ ompi_request_cancel.exit.i:                       ; preds = %bb.aa, %bb.z
 
 bb.ab:                                            ; preds = %bb.y
   %i.cz = getelementptr inbounds nuw i8, ptr %i.cr, i64 120
-  %i.da = load ptr, ptr %i.cz, align 8, !tbaa !87
+  %i.da = load ptr, ptr %i.cz, align 8, !tbaa !88
   %i.db = call i32 %i.da(ptr noundef nonnull %i.cq) #6, !inline_history !71 ; 0 uses
   br label %bb.ac
 
@@ -304,7 +304,7 @@ bb.d:                                             ; preds = %.lr.ph.split.us
   %i.r = add nuw nsw i32 %.03444.us, 1            ; 2 uses
   %i.s = getelementptr inbounds i8, ptr %.046.us, i64 %i.m
   %exitcond53.not = icmp eq i32 %i.r, %.val.val
-  br i1 %exitcond53.not, label %.loopexit, label %.lr.ph.split.us, !llvm.loop !88
+  br i1 %exitcond53.not, label %.loopexit, label %.lr.ph.split.us, !llvm.loop !89
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %.thread
   %.046 = phi ptr [ %i.y, %.thread ], [ %3, %.lr.ph ] ; 3 uses
@@ -330,7 +330,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   %i.x = add nuw nsw i32 %.03444, 1               ; 2 uses
   %i.y = getelementptr inbounds i8, ptr %.046, i64 %i.m
   %exitcond.not = icmp eq i32 %i.x, %.val.val
-  br i1 %exitcond.not, label %.loopexit, label %.lr.ph.split, !llvm.loop !88
+  br i1 %exitcond.not, label %.loopexit, label %.lr.ph.split, !llvm.loop !89
 
 .loopexit:                                        ; preds = %bb.g, %.thread, %bb.d, %.thread.us, %bb.c, %bb.b
   %.035 = phi i32 [ %i.f, %bb.b ], [ %i.q, %bb.d ], [ 0, %bb.c ], [ 0, %.thread.us ], [ %.033, %bb.g ], [ 0, %.thread ]
@@ -444,7 +444,8 @@ attributes #7 = { nounwind allocsize(0) }
 !83 = !{!"ompi_status_public_t", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !15, i64 16}
 !84 = !{!"ompi_request_t", !82, i64 0, !5, i64 56, !83, i64 64, !8, i64 88, !5, i64 96, !37, i64 100, !5, i64 104, !8, i64 112, !8, i64 120, !8, i64 128, !8, i64 136, !8, i64 144, !4, i64 152}
 !85 = !{!84, !5, i64 72}
-!86 = !{!84, !8, i64 128}
-!87 = !{!84, !8, i64 120}
-!88 = distinct !{!88, !52}
+!86 = !{!"branch_weights", i32 1320867964, i32 826615684}
+!87 = !{!84, !8, i64 128}
+!88 = !{!84, !8, i64 120}
+!89 = distinct !{!89, !52}
 end_hunk_0

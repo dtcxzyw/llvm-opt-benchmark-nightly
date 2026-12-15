@@ -205,7 +205,7 @@ bb.fg:                                            ; preds = %.critedge19.thread1
   %.3776.ph1371 = phi ptr [ %.07731545, %.critedge19.thread1361 ], [ %.3776.ph, %.critedge19 ]
   %.3786.ph1369 = phi ptr [ %.07831544, %.critedge19.thread1361 ], [ %.3786.ph, %.critedge19 ]
   %.3796.ph1368 = phi ptr [ %.1794, %.critedge19.thread1361 ], [ %.07931543, %.critedge19 ]
-  tail call fastcc void @Vec_PtrFreeFree(ptr noundef %.3796.ph1368)
+  tail call fastcc void @Vec_PtrFreeFree(ptr noundef nonnull %.3796.ph1368)
   br label %bb.fh
 
 bb.fh:                                            ; preds = %bb.fg, %.critedge19
@@ -216,7 +216,7 @@ bb.fh:                                            ; preds = %bb.fg, %.critedge19
   br i1 %.not893, label %bb.fj, label %bb.fi
 
 bb.fi:                                            ; preds = %bb.fh
-  tail call fastcc void @Vec_PtrFreeFree(ptr noundef %.3786.ph1370)
+  tail call fastcc void @Vec_PtrFreeFree(ptr noundef nonnull %.3786.ph1370)
   br label %bb.fj
 
 bb.fj:                                            ; preds = %bb.fi, %bb.fh
@@ -224,7 +224,7 @@ bb.fj:                                            ; preds = %bb.fi, %bb.fh
   br i1 %.not894, label %bb.fl, label %bb.fk
 
 bb.fk:                                            ; preds = %bb.fj
-  tail call fastcc void @Vec_PtrFreeFree(ptr noundef %.3776.ph1372)
+  tail call fastcc void @Vec_PtrFreeFree(ptr noundef nonnull %.3776.ph1372)
   br label %bb.fl
 
 bb.fl:                                            ; preds = %bb.fk, %bb.fj
@@ -232,7 +232,7 @@ bb.fl:                                            ; preds = %bb.fk, %bb.fj
   br i1 %.not895, label %bb.fn, label %bb.fm
 
 bb.fm:                                            ; preds = %bb.fl
-  tail call fastcc void @Vec_PtrFreeFree(ptr noundef %.3765.ph1374)
+  tail call fastcc void @Vec_PtrFreeFree(ptr noundef nonnull %.3765.ph1374)
   br label %bb.fn
 
 bb.fn:                                            ; preds = %bb.fm, %bb.fl
@@ -240,7 +240,7 @@ bb.fn:                                            ; preds = %bb.fm, %bb.fl
   br i1 %.not896, label %.critedge19.thread, label %bb.fo
 
 bb.fo:                                            ; preds = %bb.fn
-  tail call fastcc void @Vec_PtrFreeFree(ptr noundef %.07541547)
+  tail call fastcc void @Vec_PtrFreeFree(ptr noundef nonnull %.07541547)
   br label %.critedge19.thread
 
 .critedge19.thread:                               ; preds = %bb.ej, %bb.ff, %bb.fn, %bb.fo, %bb.ei, %Vec_IntFree.exit1149
@@ -643,8 +643,11 @@ Vec_PtrAlloc.exit:                                ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: inlinehint nounwind memory(readwrite, target_mem: none) uwtable
-define internal fastcc void @Vec_PtrFreeFree(ptr noundef nonnull captures(none) %0) unnamed_addr #12 {
-bb.a:
+define internal fastcc void @Vec_PtrFreeFree(ptr noundef captures(address_is_null) %0) unnamed_addr #12 {
+  %2 = icmp eq ptr %0, null
+  br i1 %2, label %3, label %bb.a
+
+bb.a:                                             ; preds = %1
   %i.a = getelementptr i8, ptr %0, i64 4          ; 2 uses
   %.val15.i = load i32, ptr %i.a, align 4, !tbaa !54 ; 2 uses
   %i.b = icmp sgt i32 %.val15.i, 0
@@ -687,6 +690,9 @@ bb.e:                                             ; preds = %Vec_PtrFreeData.exi
 
 Vec_PtrFree.exit:                                 ; preds = %Vec_PtrFreeData.exit, %bb.e
   tail call void @free(ptr noundef nonnull %0) #29
+  br label %3
+
+3:                                                ; preds = %1, %Vec_PtrFree.exit
   ret void
 }
 

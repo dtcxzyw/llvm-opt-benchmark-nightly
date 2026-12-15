@@ -202,7 +202,7 @@ bb.k:                                             ; preds = %.split.us
   br i1 %.not33, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  tail call fastcc void @b3RecPlayerRestoreKeyframe(ptr noundef %0, ptr noundef %.us-phi)
+  tail call fastcc void @b3RecPlayerRestoreKeyframe(ptr noundef %0, ptr noundef nonnull %.us-phi)
   br label %.preheader
 
 bb.m:                                             ; preds = %bb.k
@@ -229,7 +229,7 @@ bb.q:                                             ; preds = %bb.o
   br i1 %i.aj, label %bb.r, label %.preheader
 
 bb.r:                                             ; preds = %bb.q
-  tail call fastcc void @b3RecPlayerRestoreKeyframe(ptr noundef %0, ptr noundef %.us-phi)
+  tail call fastcc void @b3RecPlayerRestoreKeyframe(ptr noundef %0, ptr noundef nonnull %.us-phi)
   br label %.preheader
 
 .preheader:                                       ; preds = %bb.n, %bb.q, %bb.r, %bb.l, %bb.m
@@ -249,7 +249,7 @@ bb.t:                                             ; preds = %bb.s
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @b3RecPlayerRestoreKeyframe(ptr noundef nonnull %0, ptr noundef nonnull %1) unnamed_addr #0 !func_sanitize !560 {
+define internal fastcc void @b3RecPlayerRestoreKeyframe(ptr noundef nonnull %0, ptr noundef %1) unnamed_addr #0 !func_sanitize !560 {
 bb.a:
   %i.a = ptrtoint ptr %0 to i64, !nosanitize !9   ; 2 uses
   %i.b = and i64 %i.a, 7, !nosanitize !9
@@ -264,10 +264,12 @@ bb.c:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.e = load i32, ptr %i.d, align 8
   %i.f = tail call ptr @b3GetWorldFromId(i32 %i.e) #13
+  %2 = icmp ne ptr %1, null, !nosanitize !9
   %i.g = ptrtoint ptr %1 to i64, !nosanitize !9   ; 2 uses
   %i.h = and i64 %i.g, 7, !nosanitize !9
   %i.i = icmp eq i64 %i.h, 0, !nosanitize !9
-  br i1 %i.i, label %bb.e, label %bb.d, !prof !10, !nosanitize !9
+  %3 = and i1 %2, %i.i, !nosanitize !9
+  br i1 %3, label %bb.e, label %bb.d, !prof !10, !nosanitize !9
 
 bb.d:                                             ; preds = %bb.c
   tail call void @__ubsan_handle_type_mismatch_v1_abort(ptr nonnull @1125, i64 %i.g) #12, !nosanitize !9

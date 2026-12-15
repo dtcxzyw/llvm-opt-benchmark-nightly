@@ -205,13 +205,13 @@ bb.a:
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 16, !dbg !84346
   %i.s = getelementptr inbounds nuw i8, ptr %i.n, i64 120
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.u = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %i.u = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.w = getelementptr inbounds nuw i8, ptr %i.g, i64 112
   %.sroa.62.0..sroa_idx.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %i.n, i64 112
   %i.x = load ptr, ptr %i.r, align 8, !alias.scope !84309, !noalias !84310, !nonnull !2317, !align !2419, !noundef !2317
   %i.y = load ptr, ptr %i.t, align 8, !nonnull !2317, !align !2419 ; 2 uses
-  %i.z = load ptr, ptr %i.u, align 8, !nonnull !2317, !align !2419 ; 2 uses
+  %i.z = load ptr, ptr %i.u, align 8, !nonnull !2317, !align !2419
   %i.aa = load ptr, ptr %i.v, align 8, !nonnull !2317, !align !2419 ; 3 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 8 ; 2 uses
   br label %bb.b, !dbg !84345
@@ -270,6 +270,7 @@ bb.e:                                             ; preds = %_RNvMs0_NtCs7VARH73
 
 bb.f:                                             ; preds = %_RNvMs0_NtCs7VARH73bmU_11compact_str4reprNtB5_4Repr8as_slice.exit.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !dbg !84369, !noalias !84316
+  %4 = load ptr, ptr %i.u, align 8, !dbg !84369, !alias.scope !84309, !noalias !84310, !nonnull !2317, !align !2419, !noundef !2317
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !dbg !84370, !noalias !84316
   %i.av = icmp eq i8 %i.ag, -40, !dbg !84371      ; 2 uses
   br i1 %i.av, label %bb.g, label %bb.h, !dbg !84371
@@ -289,7 +290,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
           to label %bb.j unwind label %bb.o, !dbg !84377, !noalias !84317
 
 bb.j:                                             ; preds = %bb.i
-  call void @_RNvMs1_NtCshe0pyuXM1S4_13polars_schema6schemaINtB5_6SchemaNtNtNtCs1LHh8CLbVkQ_11polars_core9datatypes5dtype8DataTypeuE10try_insertCsfcROwRM8ZtH_11polars_plan(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %i.m, ptr noalias noundef nonnull align 8 dereferenceable(64) %i.z, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(24) %i.l, ptr noalias noundef nonnull align 16 captures(address) dereferenceable(48) %i.k), !dbg !84378, !noalias !84317
+  call void @_RNvMs1_NtCshe0pyuXM1S4_13polars_schema6schemaINtB5_6SchemaNtNtNtCs1LHh8CLbVkQ_11polars_core9datatypes5dtype8DataTypeuE10try_insertCsfcROwRM8ZtH_11polars_plan(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %i.m, ptr noalias noundef nonnull align 8 dereferenceable(64) %4, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(24) %i.l, ptr noalias noundef nonnull align 16 captures(address) dereferenceable(48) %i.k), !dbg !84378, !noalias !84317
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !dbg !84379, !noalias !84316
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !dbg !84379, !noalias !84316
   %i.aw = load i64, ptr %i.m, align 8, !dbg !84380, !range !2439, !noalias !84316, !noundef !2317

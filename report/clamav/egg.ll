@@ -202,7 +202,7 @@ bb.hv:                                            ; preds = %._crit_edge, %bb.by
 
 .thread212:                                       ; preds = %.thread221, %bb.gn, %.thread209, %egg_parse_file_headers.exit, %bb.bv, %bb.gs, %.thread245, %bb.ht
   %.13.ph = phi i32 [ 27, %egg_parse_file_headers.exit ], [ 27, %bb.ht ], [ %.11.ph, %.thread245 ], [ 20, %bb.gs ], [ 27, %bb.bv ], [ 20, %.thread209 ], [ 27, %bb.gn ], [ 20, %.thread221 ]
-  call fastcc void @egg_free_egg_handle(ptr noundef %i.g)
+  call fastcc void @egg_free_egg_handle(ptr noundef nonnull %i.g)
   br label %bb.hw
 
 bb.hw:                                            ; preds = %bb.d, %bb.hv, %.thread212, %bb.b
@@ -398,8 +398,11 @@ bb.i:                                             ; preds = %bb.h
 declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #6
 
 ; Function Attrs: nounwind memory(readwrite, target_mem: none) uwtable
-define internal fastcc void @egg_free_egg_handle(ptr noundef nonnull captures(none) %0) unnamed_addr #5 {
-bb.a:
+define internal fastcc void @egg_free_egg_handle(ptr noundef captures(address_is_null) %0) unnamed_addr #5 {
+  %2 = icmp eq ptr %0, null
+  br i1 %2, label %3, label %bb.a
+
+bb.a:                                             ; preds = %1
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !26   ; 2 uses
   %.not = icmp eq ptr %i.b, null
@@ -521,6 +524,9 @@ bb.e:                                             ; preds = %._crit_edge47, %bb.
 
 bb.f:                                             ; preds = %._crit_edge50, %bb.e
   tail call void @free(ptr noundef nonnull %0) #13
+  br label %3
+
+3:                                                ; preds = %1, %bb.f
   ret void
 }
 
@@ -923,7 +929,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  tail call fastcc void @egg_free_egg_handle(ptr noundef %0)
+  tail call fastcc void @egg_free_egg_handle(ptr noundef nonnull %0)
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b

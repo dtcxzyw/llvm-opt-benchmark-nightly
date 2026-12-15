@@ -204,7 +204,7 @@ bb.cp:                                            ; preds = %bb.cn
   %i.mp = load i32, ptr %i.cr, align 4
   %i.mq = add i32 %i.mp, 1
   store i32 %i.mq, ptr %i.cr, align 4
-  %i.mr = tail call fastcc ptr @fib_info_hash_bucket(ptr noundef %i.hj) #17, !srcloc !69 ; 3 uses
+  %i.mr = tail call fastcc ptr @fib_info_hash_bucket(ptr noundef nonnull %i.hj) #17, !srcloc !69 ; 3 uses
   %i.ms = load ptr, ptr %i.mr, align 8            ; 3 uses
   store volatile ptr %i.ms, ptr %i.hj, align 8
   %.not.i302 = icmp eq ptr %i.ms, null
@@ -607,7 +607,7 @@ nh_comp.exit.thread:                              ; preds = %nh_comp.exit, %.cri
 }
 
 ; Function Attrs: fn_ret_thunk_extern nofree norecurse noredzone nosync nounwind null_pointer_is_valid sspstrong memory(read, inaccessiblemem: none, target_mem: none)
-define internal fastcc ptr @fib_info_hash_bucket(ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #8 align 16 prefalign(16) {
+define internal fastcc ptr @fib_info_hash_bucket(ptr nofree noundef readonly captures(none) %0) unnamed_addr #8 align 16 prefalign(16) {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 48
   %i.b = load ptr, ptr %i.a, align 8              ; 3 uses
@@ -1010,12 +1010,15 @@ bb.k:                                             ; preds = %fib_good_nh.exit.th
   %i.an = trunc i32 %.038.us.us to i8
   store i8 %i.an, ptr %i.s, align 1
   store ptr %.037.us.us, ptr %i.t, align 8
-  %.pre71 = load ptr, ptr %i.c, align 8
-  br i1 %.not49.us.us, label %select.unfold, label %bb.l
+  br i1 %.not49.us.us, label %select.unfold, label %._crit_edge72
 
-bb.l:                                             ; preds = %bb.k, %fib_good_nh.exit.thread.us.us, %bb.j
-  %i.ao = phi ptr [ %i.u, %fib_good_nh.exit.thread.us.us ], [ %.pre71, %bb.k ], [ %i.u, %bb.j ]
-  %.2.ph.us.us = phi i32 [ %.041.us.us, %fib_good_nh.exit.thread.us.us ], [ 0, %bb.k ], [ %.041.us.us, %bb.j ]
+._crit_edge72:                                    ; preds = %bb.k
+  %.pre71.pre = load ptr, ptr %i.c, align 8
+  br label %bb.l
+
+bb.l:                                             ; preds = %._crit_edge72, %fib_good_nh.exit.thread.us.us, %bb.j
+  %i.ao = phi ptr [ %i.u, %fib_good_nh.exit.thread.us.us ], [ %.pre71.pre, %._crit_edge72 ], [ %i.u, %bb.j ]
+  %.2.ph.us.us = phi i32 [ %.041.us.us, %fib_good_nh.exit.thread.us.us ], [ 0, %._crit_edge72 ], [ %.041.us.us, %bb.j ]
   %i.ap = getelementptr i8, ptr %.037.us.us, i64 104
   %i.aq = add nuw i32 %.038.us.us, 1
   br label %.split.us.split.us, !llvm.loop !89
@@ -1418,7 +1421,7 @@ bb.u:                                             ; preds = %fib_alias_accessed.
   %i.bp = getelementptr i8, ptr %.078150, i64 32
   %i.bq = load i16, ptr %i.bp, align 8
   %i.br = sext i16 %i.bq to i32
-  %i.bs = call fastcc i32 @fib_detect_death(ptr noundef %.0154, i32 noundef %.073153, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, i32 noundef %i.br) #17, !srcloc !93
+  %i.bs = call fastcc i32 @fib_detect_death(ptr noundef nonnull %.0154, i32 noundef %.073153, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, i32 noundef %i.br) #17, !srcloc !93
   %.not98 = icmp eq i32 %i.bs, 0
   br i1 %.not98, label %bb.w, label %bb.v
 
@@ -1467,7 +1470,7 @@ bb.z:                                             ; preds = %.thread129
   %i.ca = getelementptr i8, ptr %.078.lcssa, i64 32 ; 3 uses
   %i.cb = load i16, ptr %i.ca, align 8
   %i.cc = sext i16 %i.cb to i32
-  %i.cd = call fastcc i32 @fib_detect_death(ptr noundef %.0.lcssa, i32 noundef %.073.lcssa, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, i32 noundef %i.cc) #17, !srcloc !95
+  %i.cd = call fastcc i32 @fib_detect_death(ptr noundef nonnull %.0.lcssa, i32 noundef %.073.lcssa, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, i32 noundef %i.cc) #17, !srcloc !95
   %.not101 = icmp eq i32 %i.cd, 0
   br i1 %.not101, label %bb.aa, label %bb.ag
 
@@ -1868,7 +1871,7 @@ ___neigh_lookup_noref.exit:                       ; preds = %bb.b, %bb.c, %bb.a
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define internal fastcc range(i32 0, 2) i32 @fib_detect_death(ptr noundef nonnull %0, i32 noundef %1, ptr nofree noundef writeonly captures(none) %2, ptr nofree noundef captures(none) %3, i32 noundef range(i32 -32768, 32768) %4) unnamed_addr #0 align 16 prefalign(16) {
+define internal fastcc range(i32 0, 2) i32 @fib_detect_death(ptr noundef %0, i32 noundef %1, ptr nofree noundef writeonly captures(none) %2, ptr nofree noundef captures(none) %3, i32 noundef range(i32 -32768, 32768) %4) unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 104
   %i.b = load ptr, ptr %i.a, align 8              ; 5 uses

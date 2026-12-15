@@ -202,7 +202,7 @@ bb.ax:                                            ; preds = %bb.av
   br i1 %or.cond394, label %bb.az, label %bb.ay
 
 bb.ay:                                            ; preds = %bb.ax
-  %i.dq = call fastcc i32 @msxml_parse_value(ptr noundef %.3209, ptr noundef %i.do) ; 2 uses
+  %i.dq = call fastcc i32 @msxml_parse_value(ptr noundef nonnull %.3209, ptr noundef %i.do) ; 2 uses
   %.not274 = icmp eq i32 %i.dq, 0
   br i1 %.not274, label %._crit_edge, label %.critedge295
 
@@ -599,9 +599,12 @@ declare i32 @xmlTextReaderMoveToElement(ptr noundef) local_unnamed_addr #3
 declare i32 @xmlTextReaderIsEmptyElement(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 21) i32 @msxml_parse_value(ptr noundef nonnull %0, ptr noundef %1) unnamed_addr #0 {
-bb.a:
-  %2 = alloca ptr, align 8                        ; 6 uses
+define internal fastcc range(i32 0, 21) i32 @msxml_parse_value(ptr noundef %0, ptr noundef %1) unnamed_addr #0 {
+  %3 = alloca ptr, align 8                        ; 6 uses
+  %.not = icmp eq ptr %0, null
+  br i1 %.not, label %bb.l, label %bb.a
+
+bb.a:                                             ; preds = %2
   %i.a = tail call ptr @cli_jsonarray(ptr noundef nonnull %0, ptr noundef nonnull @.str.21) #8 ; 2 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.l, label %bb.b
@@ -609,10 +612,10 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call i32 @xmlStrlen(ptr noundef %1) #8
   %i.d = sext i32 %i.c to i64
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #8
-  store ptr null, ptr %2, align 8, !tbaa !35
-  %i.e = call i64 @__isoc23_strtol(ptr noundef %1, ptr noundef nonnull %2, i32 noundef 10) #8
-  %i.f = load ptr, ptr %2, align 8, !tbaa !35
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
+  store ptr null, ptr %3, align 8, !tbaa !35
+  %i.e = call i64 @__isoc23_strtol(ptr noundef %1, ptr noundef nonnull %3, i32 noundef 10) #8
+  %i.f = load ptr, ptr %3, align 8, !tbaa !35
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 %i.d
   %.not.i = icmp eq ptr %i.f, %i.g
   br i1 %.not.i, label %bb.c, label %bb.d
@@ -620,12 +623,12 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.h = trunc i64 %i.e to i32
   %i.i = and i32 %i.h, 65535
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #8
   %i.j = call ptr @json_object_new_int(i32 noundef %i.i) #8
   br label %bb.i
 
 bb.d:                                             ; preds = %bb.b
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #8
   %i.k = call i32 @xmlStrcmp(ptr noundef %1, ptr noundef nonnull @.str.30) #8
   %.not16 = icmp eq i32 %i.k, 0
   br i1 %.not16, label %bb.e, label %bb.f
@@ -660,8 +663,8 @@ bb.k:                                             ; preds = %bb.i
   %i.q = call i32 @json_object_array_add(ptr noundef nonnull %i.a, ptr noundef nonnull %.0) #8 ; 0 uses
   br label %bb.l
 
-bb.l:                                             ; preds = %bb.a, %bb.k, %bb.j
-  %.013 = phi i32 [ 0, %bb.k ], [ 20, %bb.j ], [ 20, %bb.a ]
+bb.l:                                             ; preds = %bb.a, %2, %bb.k, %bb.j
+  %.013 = phi i32 [ 2, %2 ], [ 20, %bb.j ], [ 0, %bb.k ], [ 20, %bb.a ]
   ret i32 %.013
 }
 

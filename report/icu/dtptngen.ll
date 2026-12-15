@@ -204,40 +204,85 @@ bb.a:
 define noundef range(i32 1, 4) i32 @_ZN6icu_7812FormatParser9setTokensERKNS_13UnicodeStringEiPi(ptr nofree nonnull readnone align 8 captures(none) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(64) %1, i32 noundef %2, ptr nofree noundef writeonly captures(none) %3) unnamed_addr #14 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.b = load i16, ptr %i.a, align 8, !tbaa !32   ; 3 uses
-  %i.c = icmp slt i16 %i.b, 0
-  %4 = ashr i16 %i.b, 5
-  %5 = sext i16 %4 to i32
+  %i.b = load i16, ptr %i.a, align 8, !tbaa !32
+  %.fr55 = freeze i16 %i.b                        ; 5 uses
+  %i.c = icmp slt i16 %.fr55, 0
+  %4 = lshr i16 %.fr55, 5
+  %5 = zext nneg i16 %4 to i32
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 12
   %i.e = load i32, ptr %i.d, align 4
-  %6 = select i1 %i.c, i32 %i.e, i32 %5
-  %.fr53 = freeze i32 %6                          ; 5 uses
-  %.not = icmp slt i32 %2, %.fr53
+  %.fr = freeze i32 %i.e                          ; 2 uses
+  %6 = select i1 %i.c, i32 %.fr, i32 %5           ; 2 uses
+  %.not = icmp slt i32 %2, %6
   br i1 %.not, label %.preheader, label %bb.d
 
 .preheader:                                       ; preds = %bb.a
-  %i.f = and i16 %i.b, 2
-  %.not.i.i.i = icmp eq i16 %i.f, 0
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 10
+  %7 = icmp slt i16 %.fr55, 0
+  %8 = lshr i16 %.fr55, 5
+  %9 = zext nneg i16 %8 to i32
+  %10 = select i1 %7, i32 %.fr, i32 %9            ; 5 uses
+  %i.f = and i16 %.fr55, 2
+  %.not.i.i.i = icmp eq i16 %i.f, 0               ; 2 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 10 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.i = load ptr, ptr %i.h, align 8
-  %i.j = select i1 %.not.i.i.i, ptr %i.i, ptr %i.g ; 3 uses
-  %i.k = icmp ult i32 %2, %.fr53
-  %i.l = sext i32 %2 to i64                       ; 2 uses
-  %7 = getelementptr inbounds [2 x i8], ptr %i.j, i64 %i.l
-  br i1 %i.k, label %.preheader.split.us.preheader, label %.sink.split
+  %i.i = load ptr, ptr %i.h, align 8              ; 2 uses
+  %i.j = select i1 %.not.i.i.i, ptr %i.i, ptr %i.g ; 4 uses
+  %i.k = icmp ult i32 %2, %10
+  %i.l = sext i32 %2 to i64                       ; 4 uses
+  br i1 %i.k, label %.preheader.split.us, label %.sink.split
 
-.preheader.split.us.preheader:                    ; preds = %.preheader
-  %8 = sext i32 %.fr53 to i64
+.preheader.split.us:                              ; preds = %.preheader
+  %11 = sext i32 %6 to i64                        ; 2 uses
+  br i1 %.not.i.i.i, label %.preheader.split.us.split.us.preheader, label %.preheader.split.us.preheader
+
+.preheader.split.us.split.us.preheader:           ; preds = %.preheader.split.us
+  %12 = getelementptr inbounds [2 x i8], ptr %i.i, i64 %i.l
+  br label %_ZNK6icu_7813UnicodeString6charAtEi.exit.us.us
+
+.preheader.split.us.split.us:                     ; preds = %_ZNK6icu_7813UnicodeString6charAtEi.exit38.us.us
+  %13 = trunc nsw i64 %indvars.iv.next66 to i32
+  %14 = icmp ugt i32 %10, %13
+  br i1 %14, label %_ZNK6icu_7813UnicodeString6charAtEi.exit.us.us, label %.sink.split, !llvm.loop !195
+
+_ZNK6icu_7813UnicodeString6charAtEi.exit.us.us:   ; preds = %.preheader.split.us.split.us.preheader, %.preheader.split.us.split.us
+  %indvars.iv6577 = phi i64 [ %indvars.iv.next66, %.preheader.split.us.split.us ], [ %i.l, %.preheader.split.us.split.us.preheader ] ; 3 uses
+  %15 = getelementptr inbounds [2 x i8], ptr %i.j, i64 %indvars.iv6577
+  %16 = load i16, ptr %15, align 2, !tbaa !79
+  %17 = and i16 %16, -33
+  %18 = add i16 %17, -65
+  %19 = icmp ult i16 %18, 26
+  br i1 %19, label %20, label %.sink.split
+
+20:                                               ; preds = %_ZNK6icu_7813UnicodeString6charAtEi.exit.us.us
+  %indvars.iv.next66 = add nuw nsw i64 %indvars.iv6577, 1 ; 4 uses
+  %21 = trunc nsw i64 %indvars.iv.next66 to i32   ; 2 uses
+  %22 = icmp ugt i32 %10, %21
+  br i1 %22, label %23, label %_ZNK6icu_7813UnicodeString6charAtEi.exit38.us.us
+
+23:                                               ; preds = %20
+  %24 = getelementptr inbounds [2 x i8], ptr %i.j, i64 %indvars.iv.next66
+  %25 = load i16, ptr %24, align 2, !tbaa !79
+  br label %_ZNK6icu_7813UnicodeString6charAtEi.exit38.us.us
+
+_ZNK6icu_7813UnicodeString6charAtEi.exit38.us.us: ; preds = %23, %20
+  %.0.i.i36.us.us = phi i16 [ %25, %23 ], [ -1, %20 ]
+  %26 = load i16, ptr %12, align 2, !tbaa !79
+  %.not33.us.us = icmp eq i16 %.0.i.i36.us.us, %26
+  %.not34.not.us.us = icmp slt i64 %indvars.iv6577, %11
+  %or.cond = and i1 %.not33.us.us, %.not34.not.us.us
+  br i1 %or.cond, label %.preheader.split.us.split.us, label %.split.us, !llvm.loop !195
+
+.preheader.split.us.preheader:                    ; preds = %.preheader.split.us
+  %27 = getelementptr inbounds [2 x i8], ptr %i.g, i64 %i.l
   br label %_ZNK6icu_7813UnicodeString6charAtEi.exit.us
 
 .preheader.split.us.a:                            ; preds = %_ZNK6icu_7813UnicodeString6charAtEi.exit38.us
   %i.m = trunc nsw i64 %indvars.iv.next58 to i32
-  %i.n = icmp ugt i32 %.fr53, %i.m
+  %i.n = icmp ugt i32 %10, %i.m
   br i1 %i.n, label %_ZNK6icu_7813UnicodeString6charAtEi.exit.us, label %.sink.split, !llvm.loop !195
 
 _ZNK6icu_7813UnicodeString6charAtEi.exit.us:      ; preds = %.preheader.split.us.preheader, %.preheader.split.us.a
-  %indvars.iv61 = phi i64 [ %i.l, %.preheader.split.us.preheader ], [ %indvars.iv.next58, %.preheader.split.us.a ] ; 3 uses
+  %indvars.iv61 = phi i64 [ %indvars.iv.next58, %.preheader.split.us.a ], [ %i.l, %.preheader.split.us.preheader ] ; 3 uses
   %i.o = getelementptr inbounds [2 x i8], ptr %i.j, i64 %indvars.iv61
   %i.p = load i16, ptr %i.o, align 2, !tbaa !79
   %i.q = and i16 %i.p, -33
@@ -248,7 +293,7 @@ _ZNK6icu_7813UnicodeString6charAtEi.exit.us:      ; preds = %.preheader.split.us
 bb.b:                                             ; preds = %_ZNK6icu_7813UnicodeString6charAtEi.exit.us
   %indvars.iv.next58 = add nuw nsw i64 %indvars.iv61, 1 ; 4 uses
   %i.t = trunc nsw i64 %indvars.iv.next58 to i32  ; 2 uses
-  %i.u = icmp ugt i32 %.fr53, %i.t
+  %i.u = icmp ugt i32 %10, %i.t
   br i1 %i.u, label %bb.c, label %_ZNK6icu_7813UnicodeString6charAtEi.exit38.us
 
 bb.c:                                             ; preds = %bb.b
@@ -258,18 +303,19 @@ bb.c:                                             ; preds = %bb.b
 
 _ZNK6icu_7813UnicodeString6charAtEi.exit38.us:    ; preds = %bb.c, %bb.b
   %.0.i.i36.us = phi i16 [ %i.w, %bb.c ], [ -1, %bb.b ]
-  %i.x = load i16, ptr %7, align 2, !tbaa !79
+  %i.x = load i16, ptr %27, align 2, !tbaa !79
   %.not33.us = icmp eq i16 %.0.i.i36.us, %i.x
-  %.not34.not.us = icmp slt i64 %indvars.iv61, %8
+  %.not34.not.us = icmp slt i64 %indvars.iv61, %11
   %or.cond.a = and i1 %.not33.us, %.not34.not.us
   br i1 %or.cond.a, label %.preheader.split.us.a, label %.split.us, !llvm.loop !195
 
-.split.us:                                        ; preds = %_ZNK6icu_7813UnicodeString6charAtEi.exit38.us
-  %i.y = sub nsw i32 %i.t, %2
+.split.us:                                        ; preds = %_ZNK6icu_7813UnicodeString6charAtEi.exit38.us, %_ZNK6icu_7813UnicodeString6charAtEi.exit38.us.us
+  %.us-phi = phi i32 [ %21, %_ZNK6icu_7813UnicodeString6charAtEi.exit38.us.us ], [ %i.t, %_ZNK6icu_7813UnicodeString6charAtEi.exit38.us ]
+  %i.y = sub nsw i32 %.us-phi, %2
   br label %.sink.split
 
-.sink.split:                                      ; preds = %_ZNK6icu_7813UnicodeString6charAtEi.exit.us, %.preheader.split.us.a, %.preheader, %.split.us
-  %.sink = phi i32 [ %i.y, %.split.us ], [ 1, %.preheader ], [ 1, %.preheader.split.us.a ], [ 1, %_ZNK6icu_7813UnicodeString6charAtEi.exit.us ]
+.sink.split:                                      ; preds = %_ZNK6icu_7813UnicodeString6charAtEi.exit.us, %.preheader.split.us.a, %_ZNK6icu_7813UnicodeString6charAtEi.exit.us.us, %.preheader.split.us.split.us, %.preheader, %.split.us
+  %.sink = phi i32 [ %i.y, %.split.us ], [ 1, %.preheader ], [ 1, %_ZNK6icu_7813UnicodeString6charAtEi.exit.us.us ], [ 1, %.preheader.split.us.split.us ], [ 1, %.preheader.split.us.a ], [ 1, %_ZNK6icu_7813UnicodeString6charAtEi.exit.us ]
   store i32 %.sink, ptr %3, align 4, !tbaa !77
   br label %bb.d
 

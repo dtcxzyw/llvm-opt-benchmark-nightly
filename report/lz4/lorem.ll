@@ -204,6 +204,10 @@ begin_hunk_0
 @g_wordBuffer = internal unnamed_addr global ptr null, align 8
 @g_words = internal unnamed_addr global [255 x ptr] zeroinitializer, align 16
 @g_distrib = internal unnamed_addr global [650 x i32] zeroinitializer, align 16
+@.str.255 = private unnamed_addr constant [2 x i8] c" \00", align 1
+@.str.256 = private unnamed_addr constant [3 x i8] c", \00", align 1
+@.str.257 = private unnamed_addr constant [3 x i8] c". \00", align 1
+@.str.258 = private unnamed_addr constant [3 x i8] c"? \00", align 1
 
 ; Function Attrs: nofree nounwind uwtable
 define dso_local i64 @LOREM_genBlock(ptr noundef %0, i64 noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4) local_unnamed_addr #0 {
@@ -606,7 +610,7 @@ bb.bi:                                            ; preds = %generateSentence.ex
   %i.ms = tail call i32 @llvm.fshl.i32(i32 %i.mr, i32 %i.mr, i32 13) ; 2 uses
   %i.mt = tail call range(i32 0, -1) i32 @llvm.umulh.i32(i32 %i.ms, i32 11)
   %i.mu = icmp eq i32 %i.mt, 7
-  %.val.i.i = select i1 %i.mu, i16 8255, i16 8238 ; 2 uses
+  %5 = select i1 %i.mu, ptr @.str.258, ptr @.str.257 ; 2 uses
   %i.mv = mul i32 %i.ms, -1640531535
   %i.mw = xor i32 %i.mv, -2048144777              ; 2 uses
   %i.mx = tail call i32 @llvm.fshl.i32(i32 %i.mw, i32 %i.mw, i32 13) ; 4 uses
@@ -629,6 +633,7 @@ bb.bi:                                            ; preds = %generateSentence.ex
 bb.bj:                                            ; preds = %bb.bi
   %i.nm = icmp eq i32 %i.lu, 0                    ; 2 uses
   %.2.peel.i.i = select i1 %i.nm, i64 2, i64 1
+  %.218.peel.i.i = select i1 %i.nm, ptr %5, ptr @.str.255
   %i.nn = getelementptr inbounds nuw i8, ptr %0, i64 %i.ll ; 3 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.nn, ptr noundef nonnull readonly align 1 dereferenceable(16) %i.ne, i64 16, i1 false)
   %i.no = load i8, ptr %i.nn, align 1, !tbaa !25
@@ -636,8 +641,8 @@ bb.bj:                                            ; preds = %bb.bi
   store i8 %i.np, ptr %i.nn, align 1, !tbaa !25
   %i.nq = add i64 %i.ll, %i.nh                    ; 2 uses
   %i.nr = getelementptr inbounds nuw i8, ptr %0, i64 %i.nq
-  %5 = select i1 %i.nm, i16 %.val.i.i, i16 32
-  store i16 %5, ptr %i.nr, align 1
+  %6 = load i16, ptr %.218.peel.i.i, align 1
+  store i16 %6, ptr %i.nr, align 1
   %i.ns = add i64 %.2.peel.i.i, %i.nq             ; 4 uses
   br label %generateWord.exit.peel.i.i
 
@@ -849,13 +854,14 @@ bb.bz:                                            ; preds = %generateSentence.ex
   %i.rx = or i1 %i.rv, %i.rw                      ; 2 uses
   %i.ry = select i1 %i.ru, i1 true, i1 %i.rx
   %.2.i.peel.i = select i1 %i.ry, i64 2, i64 1
+  %.117.i.peel.i = select i1 %i.rx, ptr @.str.256, ptr @.str.255
+  %.218.i.peel.i = select i1 %i.ru, ptr %5, ptr %.117.i.peel.i
   %i.rz = getelementptr inbounds nuw i8, ptr %0, i64 %i.rc
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.rz, ptr noundef nonnull readonly align 1 dereferenceable(16) %i.rm, i64 16, i1 false)
   %i.sa = add i64 %i.rc, %i.rp                    ; 2 uses
   %i.sb = getelementptr inbounds nuw i8, ptr %0, i64 %i.sa
-  %.117.val.i.peel.i = select i1 %i.rx, i16 8236, i16 32
-  %6 = select i1 %i.ru, i16 %.val.i.i, i16 %.117.val.i.peel.i
-  store i16 %6, ptr %i.sb, align 1
+  %7 = load i16, ptr %.218.i.peel.i, align 1
+  store i16 %7, ptr %i.sb, align 1
   %i.sc = add i64 %i.sa, %.2.i.peel.i             ; 4 uses
   br label %generateSentence.exit.i
 

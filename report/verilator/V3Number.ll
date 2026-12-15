@@ -205,9 +205,9 @@ bb.a:
   %spec.select.i.i16 = icmp ult i8 %i.m, -2
   %i.n = icmp slt i32 %.fr.i.i, 1
   %i.o = add nsw i32 %.fr.i.i, -1                 ; 3 uses
-  %i.p = icmp samesign ult i32 %.fr.i.i, 129      ; 2 uses
-  %i.q = load ptr, ptr %1, align 8                ; 2 uses
-  %spec.select.i7.i.i = select i1 %i.p, ptr %1, ptr %i.q ; 3 uses
+  %i.p = icmp samesign ult i32 %.fr.i.i, 129      ; 3 uses
+  %i.q = load ptr, ptr %1, align 8                ; 3 uses
+  %spec.select.i7.i.i = select i1 %i.p, ptr %1, ptr %i.q ; 2 uses
   %i.r = lshr i32 %i.o, 5
   %i.s = zext nneg i32 %i.r to i64
   %i.t = getelementptr inbounds nuw [8 x i8], ptr %spec.select.i7.i.i, i64 %i.s
@@ -225,6 +225,7 @@ bb.a:
   %i.ae = icmp sgt i32 %.fr.i.i35, 0
   %or.cond80.not = and i1 %i.ae, %spec.select.i.i
   %i.af = icmp sgt i32 %.fr.i.i, 0
+  %spec.select.i9.i = select i1 %i.p, ptr %1, ptr %i.q
   %spec.select.i7.i.i38 = select i1 %i.i, ptr %0, ptr %i.j
   %i.ag = getelementptr inbounds nuw [8 x i8], ptr %spec.select.i7.i.i38, i64 %i.aa
   %.sroa.3.0..sroa_idx.i.i39 = getelementptr inbounds nuw i8, ptr %i.ag, i64 4
@@ -278,7 +279,7 @@ tailrecurse.preheader.i.i:                        ; preds = %bb.c
   br i1 %i.au, label %.thread75, label %_ZNK8V3Number6bitIs1Ei.exit.thread
 
 _ZNK8V3Number6bitIs0Ei.exit:                      ; preds = %bb.b
-  %i.av = getelementptr inbounds nuw [8 x i8], ptr %spec.select.i7.i.i, i64 %i.aj ; 2 uses
+  %i.av = getelementptr inbounds nuw [8 x i8], ptr %spec.select.i9.i, i64 %i.aj ; 2 uses
   %.sroa.0.0.copyload.i20 = load i32, ptr %i.av, align 4, !tbaa !68
   %.sroa.4.0..sroa_idx.i21 = getelementptr inbounds nuw i8, ptr %i.av, i64 4
   %.sroa.4.0.copyload.i22 = load i32, ptr %.sroa.4.0..sroa_idx.i21, align 4, !tbaa !68

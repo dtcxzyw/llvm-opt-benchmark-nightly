@@ -204,7 +204,7 @@ html_tag_arg_value.exit1623:                      ; preds = %bb.jm, %bb.jn
   br i1 %or.cond138.not, label %bb.jp, label %bb.jo
 
 bb.jo:                                            ; preds = %html_tag_arg_value.exit1623
-  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef %spec.select1468, ptr noundef %.111662368)
+  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef nonnull %spec.select1468, ptr noundef %.111662368)
   call fastcc void @html_tag_contents_done(ptr noundef nonnull %3, i32 noundef %.111492376, ptr noundef %9)
   br label %bb.jp
 
@@ -217,7 +217,7 @@ bb.jq:                                            ; preds = %bb.jp
   call void @html_tag_arg_add(ptr noundef nonnull %3, ptr noundef nonnull @.str.33, ptr noundef nonnull %.08.i1617)
   %i.acs = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.acj) #17
   %i.act = getelementptr inbounds nuw i8, ptr %i.acj, i64 %i.acs
-  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef %i.acj, ptr noundef nonnull %i.act)
+  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef nonnull %i.acj, ptr noundef nonnull %i.act)
   %i.acu = load i32, ptr %3, align 8, !tbaa !12
   call fastcc void @html_tag_contents_done(ptr noundef nonnull %3, i32 noundef %i.acu, ptr noundef %9)
   br label %bb.jr
@@ -231,7 +231,7 @@ bb.js:                                            ; preds = %bb.jr
   store i64 0, ptr %9, align 8, !tbaa !30
   %i.acv = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.112362342) #17
   %i.acw = getelementptr inbounds nuw i8, ptr %.112362342, i64 %i.acv
-  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef %.112362342, ptr noundef nonnull %i.acw)
+  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef nonnull %.112362342, ptr noundef nonnull %i.acw)
   %i.acx = load i32, ptr %3, align 8, !tbaa !12
   call fastcc void @html_tag_contents_done(ptr noundef nonnull %3, i32 noundef %i.acx, ptr noundef %9)
   br label %bb.jt
@@ -382,7 +382,7 @@ bb.km:                                            ; preds = %bb.kl
   store i64 0, ptr %9, align 8, !tbaa !30
   %i.aet = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.112362342) #17
   %i.aeu = getelementptr inbounds nuw i8, ptr %.112362342, i64 %i.aet
-  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef %.112362342, ptr noundef nonnull %i.aeu)
+  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef nonnull %.112362342, ptr noundef nonnull %i.aeu)
   %i.aev = load i32, ptr %3, align 8, !tbaa !12
   call fastcc void @html_tag_contents_done(ptr noundef nonnull %3, i32 noundef %i.aev, ptr noundef %9)
   br label %.lr.ph.i1639.preheader
@@ -446,7 +446,7 @@ bb.ks:                                            ; preds = %bb.kr
   store i64 0, ptr %9, align 8, !tbaa !30
   %i.afq = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.112362342) #17
   %i.afr = getelementptr inbounds nuw i8, ptr %.112362342, i64 %i.afq
-  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef %.112362342, ptr noundef nonnull %i.afr)
+  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef nonnull %.112362342, ptr noundef nonnull %i.afr)
   %i.afs = load i32, ptr %3, align 8, !tbaa !12
   call fastcc void @html_tag_contents_done(ptr noundef nonnull %3, i32 noundef %i.afs, ptr noundef %9)
   br label %html_output_c.exit1657
@@ -504,7 +504,7 @@ bb.kz:                                            ; preds = %bb.ky
   store i64 0, ptr %9, align 8, !tbaa !30
   %i.agq = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.112362342) #17
   %i.agr = getelementptr inbounds nuw i8, ptr %.112362342, i64 %i.agq
-  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef %.112362342, ptr noundef nonnull %i.agr)
+  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef nonnull %.112362342, ptr noundef nonnull %i.agr)
   %i.ags = load i32, ptr %3, align 8, !tbaa !12
   call fastcc void @html_tag_contents_done(ptr noundef nonnull %3, i32 noundef %i.ags, ptr noundef %9)
   br label %html_output_c.exit1657
@@ -562,7 +562,7 @@ bb.lg:                                            ; preds = %bb.lf
   store i64 0, ptr %9, align 8, !tbaa !30
   %i.ahq = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.112362342) #17
   %i.ahr = getelementptr inbounds nuw i8, ptr %.112362342, i64 %i.ahq
-  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef %.112362342, ptr noundef nonnull %i.ahr)
+  call fastcc void @html_tag_contents_append(ptr noundef %9, ptr noundef nonnull %.112362342, ptr noundef nonnull %i.ahr)
   %i.ahs = load i32, ptr %3, align 8, !tbaa !12
   call fastcc void @html_tag_contents_done(ptr noundef nonnull %3, i32 noundef %i.ahs, ptr noundef %9)
   br label %html_output_c.exit1657
@@ -965,10 +965,12 @@ bb.d:                                             ; preds = %bb.c, %bb.a
 }
 
 ; Function Attrs: inlinehint nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define internal fastcc void @html_tag_contents_append(ptr nofree noundef nonnull captures(none) %0, ptr nofree noundef nonnull readonly captures(address) %1, ptr nofree noundef readnone captures(address) %2) unnamed_addr #12 {
+define internal fastcc void @html_tag_contents_append(ptr nofree noundef nonnull captures(none) %0, ptr nofree noundef readonly captures(address) %1, ptr nofree noundef readnone captures(address) %2) unnamed_addr #12 {
 bb.a:
-  %.not = icmp eq ptr %2, null
-  br i1 %.not, label %bb.n, label %bb.b
+  %3 = icmp ne ptr %1, null
+  %4 = icmp ne ptr %2, null
+  %or.cond = and i1 %3, %4
+  br i1 %or.cond, label %bb.b, label %bb.n
 
 bb.b:                                             ; preds = %bb.a
   %i.a = load i64, ptr %0, align 8, !tbaa !30     ; 3 uses

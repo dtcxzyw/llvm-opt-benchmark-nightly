@@ -202,8 +202,8 @@ bb.o:                                             ; preds = %.lr.ph164, %bb.n
   %.1100 = phi ptr [ %i.bj, %bb.k ], [ %i.bj, %bb.m ], [ null, %opal_datatype_span.exit ], [ %i.bj, %bb.o ], [ null, %bb.f ], [ %i.bj, %._crit_edge165 ], [ %i.bj, %bb.l ], [ null, %bb.e ], [ null, %._crit_edge ], [ null, %.lr.ph ] ; 2 uses
   %i.ck = icmp ne i32 %.0103, 0
   %i.cl = icmp sgt i32 %i.l, -1
-  %or.cond157 = select i1 %i.ck, i1 %i.cl, i1 false
-  br i1 %or.cond157, label %.lr.ph.preheader.i, label %ompi_coll_base_free_reqs.exit
+  %or.cond157 = select i1 %i.ck, i1 %i.cl, i1 false, !prof !72
+  br i1 %or.cond157, label %.lr.ph.preheader.i, label %ompi_coll_base_free_reqs.exit, !prof !73
 
 .lr.ph.preheader.i:                               ; preds = %.loopexit
   %i.cm = add nuw nsw i32 %i.l, 1
@@ -213,20 +213,20 @@ bb.o:                                             ; preds = %.lr.ph164, %bb.n
 .lr.ph.i:                                         ; preds = %bb.t, %.lr.ph.preheader.i
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %bb.t ] ; 2 uses
   %i.cn = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %indvars.iv.i ; 3 uses
-  %i.co = load ptr, ptr %i.cn, align 8, !tbaa !73 ; 5 uses
+  %i.co = load ptr, ptr %i.cn, align 8, !tbaa !75 ; 5 uses
   %.not.i138 = icmp eq ptr %i.co, @ompi_request_null
   br i1 %.not.i138, label %bb.t, label %bb.p
 
 bb.p:                                             ; preds = %.lr.ph.i
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 72
-  %i.cq = load i32, ptr %i.cp, align 8, !tbaa !80
+  %i.cq = load i32, ptr %i.cp, align 8, !tbaa !82
   %.off.i = add i32 %i.cq, -75
   %switch.i = icmp ult i32 %.off.i, 3
   br i1 %switch.i, label %bb.q, label %bb.s
 
 bb.q:                                             ; preds = %bb.p
   %i.cr = getelementptr inbounds nuw i8, ptr %i.co, i64 128
-  %i.cs = load ptr, ptr %i.cr, align 8, !tbaa !81 ; 2 uses
+  %i.cs = load ptr, ptr %i.cr, align 8, !tbaa !83 ; 2 uses
   %.not.i.i = icmp eq ptr %i.cs, null
   br i1 %.not.i.i, label %ompi_request_cancel.exit.i, label %bb.r
 
@@ -241,7 +241,7 @@ ompi_request_cancel.exit.i:                       ; preds = %bb.r, %bb.q
 
 bb.s:                                             ; preds = %bb.p
   %i.cw = getelementptr inbounds nuw i8, ptr %i.co, i64 120
-  %i.cx = load ptr, ptr %i.cw, align 8, !tbaa !82
+  %i.cx = load ptr, ptr %i.cw, align 8, !tbaa !84
   %i.cy = call i32 %i.cx(ptr noundef nonnull %i.cn) #5, !inline_history !12 ; 0 uses
   br label %bb.t
 
@@ -362,15 +362,17 @@ attributes #6 = { nounwind allocsize(0) }
 !69 = !{!55, !18, i64 40}
 !70 = !{!49, !14, i64 72}
 !71 = !{!64, !14, i64 32}
-!72 = !{!"p1 _ZTS14ompi_request_t", !14, i64 0}
-!73 = !{!72, !72, i64 0}
-!74 = !{!"p1 _ZTS16opal_list_item_t", !14, i64 0}
-!75 = !{!"opal_list_item_t", !16, i64 0, !74, i64 16, !74, i64 24, !5, i64 32}
-!76 = !{!"p1 _ZTS30mca_rcache_base_registration_t", !14, i64 0}
-!77 = !{!"opal_free_list_item_t", !75, i64 0, !76, i64 40, !14, i64 48}
-!78 = !{!"ompi_status_public_t", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !18, i64 16}
-!79 = !{!"ompi_request_t", !77, i64 0, !5, i64 56, !78, i64 64, !14, i64 88, !5, i64 96, !40, i64 100, !5, i64 104, !14, i64 112, !14, i64 120, !14, i64 128, !14, i64 136, !14, i64 144, !4, i64 152}
-!80 = !{!79, !5, i64 72}
-!81 = !{!79, !14, i64 128}
-!82 = !{!79, !14, i64 120}
+!72 = !{!"branch_weights", i32 2000, i32 6004}
+!73 = !{!"branch_weights", i32 1073205222, i32 1074278426}
+!74 = !{!"p1 _ZTS14ompi_request_t", !14, i64 0}
+!75 = !{!74, !74, i64 0}
+!76 = !{!"p1 _ZTS16opal_list_item_t", !14, i64 0}
+!77 = !{!"opal_list_item_t", !16, i64 0, !76, i64 16, !76, i64 24, !5, i64 32}
+!78 = !{!"p1 _ZTS30mca_rcache_base_registration_t", !14, i64 0}
+!79 = !{!"opal_free_list_item_t", !77, i64 0, !78, i64 40, !14, i64 48}
+!80 = !{!"ompi_status_public_t", !5, i64 0, !5, i64 4, !5, i64 8, !5, i64 12, !18, i64 16}
+!81 = !{!"ompi_request_t", !79, i64 0, !5, i64 56, !80, i64 64, !14, i64 88, !5, i64 96, !40, i64 100, !5, i64 104, !14, i64 112, !14, i64 120, !14, i64 128, !14, i64 136, !14, i64 144, !4, i64 152}
+!82 = !{!81, !5, i64 72}
+!83 = !{!81, !14, i64 128}
+!84 = !{!81, !14, i64 120}
 end_hunk_0

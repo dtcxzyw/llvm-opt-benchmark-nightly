@@ -204,7 +204,7 @@ _ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.thread
 
 bb.o:                                             ; preds = %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.thread.i.i, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.i.i
   %.057.lcssa156.i.i = phi ptr [ %.057.lcssa155.i.i, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.i.i ], [ %i.ax, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.thread.i.i ]
-  %.062.lcssa153.i.i = phi ptr [ %.062.lcssa152.i.i, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.i.i ], [ %.163.i.i, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.thread.i.i ] ; 10 uses
+  %.062.lcssa153.i.i = phi ptr [ %.062.lcssa152.i.i, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.i.i ], [ %.163.i.i, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.thread.i.i ] ; 11 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %.062.lcssa153.i.i, i64 8 ; 2 uses
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !88 ; 3 uses
   %i.be = getelementptr inbounds nuw i8, ptr %.057.lcssa156.i.i, i64 8
@@ -266,7 +266,7 @@ bb.s:                                             ; preds = %bb.r
 bb.t:                                             ; preds = %bb.u
   %i.cg = getelementptr inbounds nuw i8, ptr %.0140.i.i, i64 8 ; 2 uses
   %.not88.i.i = icmp eq ptr %i.cg, %i.cd
-  br i1 %.not88.i.i, label %_ZL21likeBitCastFromVectorRN4llvm16InstCombinerImplEPNS_5ValueE.exit.thread43.i, label %bb.u
+  br i1 %.not88.i.i, label %_ZL21likeBitCastFromVectorRN4llvm16InstCombinerImplEPNS_5ValueE.exit.i, label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %.lr.ph142.i.i
   %.0140.i.i = phi ptr [ %i.cb, %.lr.ph142.i.i ], [ %i.cg, %bb.t ] ; 2 uses
@@ -274,7 +274,11 @@ bb.u:                                             ; preds = %bb.t, %.lr.ph142.i.
   %.not89.i.i = icmp eq ptr %i.ch, %i.cf
   br i1 %.not89.i.i, label %bb.t, label %.loopexit
 
-_ZL21likeBitCastFromVectorRN4llvm16InstCombinerImplEPNS_5ValueE.exit.thread43.i: ; preds = %bb.t, %bb.s, %bb.q
+_ZL21likeBitCastFromVectorRN4llvm16InstCombinerImplEPNS_5ValueE.exit.i: ; preds = %bb.t
+  %.not29.i = icmp eq ptr %.062.lcssa153.i.i, null
+  br i1 %.not29.i, label %.loopexit, label %_ZL21likeBitCastFromVectorRN4llvm16InstCombinerImplEPNS_5ValueE.exit.thread43.i
+
+_ZL21likeBitCastFromVectorRN4llvm16InstCombinerImplEPNS_5ValueE.exit.thread43.i: ; preds = %_ZL21likeBitCastFromVectorRN4llvm16InstCombinerImplEPNS_5ValueE.exit.i, %bb.s, %bb.q
   %i.ci = tail call noundef zeroext i1 @_ZNK4llvm11Instruction8isAtomicEv(ptr noundef nonnull align 8 dereferenceable(73) %1) #21
   br i1 %i.ci, label %bb.v, label %bb.w
 
@@ -304,7 +308,7 @@ bb.w:                                             ; preds = %_ZL21isSupportedAto
   %i.cm = tail call noundef ptr @_ZN4llvm16InstCombinerImpl21eraseInstFromFunctionERNS_11InstructionE(ptr noundef nonnull align 8 dereferenceable(1240) %0, ptr noundef nonnull align 8 dereferenceable(72) %1)
   br label %_ZL23equivalentAddressValuesPN4llvm5ValueES1_.exit.thread156
 
-.loopexit:                                        ; preds = %bb.k, %bb.j, %.lr.ph.i.i, %bb.i, %bb.l, %bb.u, %bb.a, %bb.b, %bb.d, %_ZL21isSupportedAtomicTypePN4llvm4TypeE.exit34.i, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.thread.i.i, %bb.o, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.i.i, %bb.n, %._crit_edge.thread.i.i, %bb.r, %bb.q
+.loopexit:                                        ; preds = %bb.k, %bb.j, %.lr.ph.i.i, %bb.i, %bb.l, %bb.u, %bb.a, %bb.b, %bb.d, %_ZL21isSupportedAtomicTypePN4llvm4TypeE.exit34.i, %_ZL21likeBitCastFromVectorRN4llvm16InstCombinerImplEPNS_5ValueE.exit.i, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.thread.i.i, %bb.o, %_ZN4llvm12PatternMatch5matchINS_5ValueENS0_11undef_matchEEEbPT_RKT0_.exit.i.i, %bb.n, %._crit_edge.thread.i.i, %bb.r, %bb.q
   %i.cn = tail call noundef zeroext i1 @_ZNK4llvm11Instruction8isAtomicEv(ptr noundef nonnull align 8 dereferenceable(73) %1) #21
   %i.co = load i16, ptr %i.l, align 2
   %i.cp = trunc i16 %i.co to i1

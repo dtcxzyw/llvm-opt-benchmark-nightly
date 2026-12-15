@@ -49,6 +49,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.30 = private unnamed_addr constant [7 x i8] c"(null)\00", align 1
 @.str.31 = private unnamed_addr constant [6 x i8] c"%s/%s\00", align 1
 @.str.32 = private unnamed_addr constant [11 x i8] c"%s/%s.%03u\00", align 1
+@.str.33 = private unnamed_addr constant [37 x i8] c"traverse_unlink: Invalid arguments!\0A\00", align 1
 @.str.34 = private unnamed_addr constant [71 x i8] c"traverse_unlink: Failed to get basename of target path: %s\0A\09Error: %d\0A\00", align 1
 @.str.36 = private unnamed_addr constant [73 x i8] c"traverse_unlink: Failed to create private unlink directory for '%s': %s\0A\00", align 1
 @.str.37 = private unnamed_addr constant [86 x i8] c"traverse_unlink: Refusing to capture '%s' because no-replace restore is unavailable.\0A\00", align 1
@@ -451,7 +452,7 @@ action_unlink_dest_at.exit:                       ; preds = %bb.ab, %bb.ac, %bb.
   br label %action_unlink_dest_at.exit71.thread
 
 bb.ad:                                            ; preds = %bb.u
-  %i.cf = call fastcc i32 @traverse_unlink(ptr noundef %i.d, ptr noundef %2)
+  %i.cf = call fastcc i32 @traverse_unlink(ptr noundef nonnull %i.d, ptr noundef %2)
   %.not58 = icmp eq i32 %i.cf, 0
   br i1 %.not58, label %bb.an, label %bb.ae
 
@@ -518,7 +519,7 @@ bb.ap:                                            ; preds = %bb.an
 
 action_link_source_to_dest.exit.thread:           ; preds = %bb.f, %bb.e, %action_link_source_to_dest.exit.thread76
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #14
-  %i.cz = call fastcc i32 @getdest(ptr noundef %i.d, ptr noundef %i.a) ; 4 uses
+  %i.cz = call fastcc i32 @getdest(ptr noundef nonnull %i.d, ptr noundef %i.a) ; 4 uses
   %i.da = icmp slt i32 %i.cz, 0
   br i1 %i.da, label %bb.ar, label %bb.aq
 
@@ -624,7 +625,7 @@ bb.bh:                                            ; preds = %bb.bg, %bb.bf
   br label %action_unlink_dest_at.exit71.thread
 
 bb.bi:                                            ; preds = %bb.bd
-  %i.eg = call fastcc i32 @traverse_unlink(ptr noundef %i.d, ptr noundef %2)
+  %i.eg = call fastcc i32 @traverse_unlink(ptr noundef nonnull %i.d, ptr noundef %2)
   %.not54 = icmp eq i32 %i.eg, 0
   br i1 %.not54, label %bb.bn, label %bb.bj
 
@@ -713,7 +714,7 @@ action_source_show_action_path.exit.thread:       ; preds = %action_source_actio
 bb.b:                                             ; preds = %action_source_action_path.exit.i
   %i.i = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %spec.select.i, ptr noundef nonnull dereferenceable(1) %i.d) #17
   %.not54 = icmp eq i32 %i.i, 0                   ; 4 uses
-  %i.j = call fastcc i32 @getdest(ptr noundef %i.d, ptr noundef %i.a) ; 4 uses
+  %i.j = call fastcc i32 @getdest(ptr noundef nonnull %i.d, ptr noundef %i.a) ; 4 uses
   %i.k = icmp slt i32 %i.j, 0
   br i1 %i.k, label %bb.d, label %bb.c
 
@@ -918,7 +919,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.q = tail call fastcc i32 @traverse_unlink(ptr noundef %i.c, ptr noundef %i.p)
+  %i.q = tail call fastcc i32 @traverse_unlink(ptr noundef nonnull %i.c, ptr noundef %i.p)
   %.not = icmp eq i32 %i.q, 0
   br i1 %.not, label %bb.i, label %bb.e
 
@@ -1097,7 +1098,7 @@ action_unlinkat_nointr.exit:                      ; preds = %bb.e, %bb.d, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @traverse_unlink(ptr noundef nonnull %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #0 {
+define internal fastcc range(i32 -1, 1) i32 @traverse_unlink(ptr noundef %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #0 {
 bb.a:
   %i.a = alloca [22 x i8], align 16               ; 8 uses
   %i.b = alloca [22 x i8], align 16               ; 7 uses
@@ -1119,11 +1120,19 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #14
   store ptr null, ptr %i.e, align 8, !tbaa !10
-  %9 = call fastcc i32 @traverse_to(ptr noundef nonnull %0, i1 noundef zeroext true, ptr noundef %i.c)
-  %.not.a = icmp eq i32 %9, 0
-  br i1 %.not.a, label %bb.b, label %bb.bg
+  %.not.a = icmp eq ptr %0, null
+  br i1 %.not.a, label %.thread164, label %10
 
-bb.b:                                             ; preds = %bb.a
+.thread164:                                       ; preds = %bb.a
+  %9 = tail call i32 (i32, ptr, ...) @logg(i32 noundef 0, ptr noundef nonnull @.str.33) #14 ; 0 uses
+  br label %bb.bo
+
+10:                                               ; preds = %bb.a
+  %11 = call fastcc i32 @traverse_to(ptr noundef nonnull %0, i1 noundef zeroext true, ptr noundef %i.c)
+  %.not = icmp eq i32 %11, 0
+  br i1 %.not, label %bb.b, label %bb.bg
+
+bb.b:                                             ; preds = %10
   %i.f = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #17
   %i.g = call i32 @cli_basename(ptr noundef nonnull %0, i64 noundef %i.f, ptr noundef nonnull %i.e, i1 noundef zeroext false) #14 ; 2 uses
   %.not37 = icmp eq i32 %i.g, 0
@@ -1526,9 +1535,9 @@ bb.bf:                                            ; preds = %bb.be
   %i.hj = call i32 (i32, ptr, ...) @logg(i32 noundef 0, ptr noundef nonnull @.str.44, ptr noundef nonnull %0, ptr noundef %i.hi) #14 ; 0 uses
   br label %bb.bg
 
-bb.bg:                                            ; preds = %bb.be, %bb.a, %bb.bf, %._crit_edge133, %.critedge2.thread, %bb.ax, %bb.av, %.critedge.thread, %.loopexit, %action_create_private_unlink_dir.exit.thread, %bb.c
-  %.067 = phi i32 [ %i.ap, %bb.be ], [ %i.ap, %bb.bf ], [ %i.ap, %._crit_edge133 ], [ %i.ap, %.critedge2.thread ], [ %i.ap, %bb.ax ], [ %i.ap, %bb.av ], [ %i.ap, %.critedge.thread ], [ %i.ap, %.loopexit ], [ %.273, %action_create_private_unlink_dir.exit.thread ], [ -1, %bb.c ], [ -1, %bb.a ] ; 3 uses
-  %.0 = phi i32 [ 0, %bb.be ], [ -1, %bb.bf ], [ -1, %._crit_edge133 ], [ -1, %.critedge2.thread ], [ -1, %bb.ax ], [ -1, %bb.av ], [ -1, %.critedge.thread ], [ -1, %.loopexit ], [ -1, %action_create_private_unlink_dir.exit.thread ], [ -1, %bb.c ], [ -1, %bb.a ]
+bb.bg:                                            ; preds = %bb.be, %10, %bb.bf, %._crit_edge133, %.critedge2.thread, %bb.ax, %bb.av, %.critedge.thread, %.loopexit, %action_create_private_unlink_dir.exit.thread, %bb.c
+  %.067 = phi i32 [ -1, %10 ], [ -1, %bb.c ], [ %.273, %action_create_private_unlink_dir.exit.thread ], [ %i.ap, %.loopexit ], [ %i.ap, %.critedge.thread ], [ %i.ap, %bb.av ], [ %i.ap, %bb.ax ], [ %i.ap, %.critedge2.thread ], [ %i.ap, %._crit_edge133 ], [ %i.ap, %bb.bf ], [ %i.ap, %bb.be ] ; 3 uses
+  %.0 = phi i32 [ -1, %10 ], [ -1, %bb.c ], [ -1, %action_create_private_unlink_dir.exit.thread ], [ -1, %.loopexit ], [ -1, %.critedge.thread ], [ -1, %bb.av ], [ -1, %bb.ax ], [ -1, %.critedge2.thread ], [ -1, %._crit_edge133 ], [ -1, %bb.bf ], [ 0, %bb.be ] ; 2 uses
   %i.hk = load ptr, ptr %i.e, align 8, !tbaa !10  ; 2 uses
   %.not48 = icmp eq ptr %i.hk, null
   br i1 %.not48, label %bb.bi, label %bb.bh
@@ -1567,7 +1576,8 @@ bb.bn:                                            ; preds = %bb.bm, %bb.bl, %bb.
   %i.hs = call i32 @close(i32 noundef %.067) #14  ; 0 uses
   br label %bb.bo
 
-bb.bo:                                            ; preds = %bb.bn, %bb.bi
+bb.bo:                                            ; preds = %.thread164, %bb.bn, %bb.bi
+  %.0163168 = phi i32 [ -1, %.thread164 ], [ %.0, %bb.bn ], [ %.0, %bb.bi ]
   %i.ht = load i32, ptr %i.c, align 4, !tbaa !11  ; 2 uses
   %.not53 = icmp eq i32 %i.ht, -1
   br i1 %.not53, label %bb.bq, label %bb.bp
@@ -1582,13 +1592,13 @@ bb.bq:                                            ; preds = %bb.bp, %bb.bo
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #14
-  ret i32 %.0
+  ret i32 %.0163168
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, -2147483648) i32 @getdest(ptr nofree noundef nonnull readonly captures(none) %0, ptr nofree noundef nonnull captures(none) initializes((0, 8)) %1) unnamed_addr #0 {
+define internal fastcc range(i32 -1, -2147483648) i32 @getdest(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull captures(none) initializes((0, 8)) %1) unnamed_addr #0 {
 bb.a:
-  %i.a = tail call noalias ptr @strdup(ptr noundef nonnull %0) #14 ; 5 uses
+  %i.a = tail call noalias ptr @strdup(ptr noundef %0) #14 ; 5 uses
   %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %bb.b, label %bb.c
 

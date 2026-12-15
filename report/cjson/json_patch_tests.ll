@@ -204,9 +204,9 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %bb.b, %.lr.ph
   %.017 = phi i32 [ %i.i, %.lr.ph ], [ 0, %bb.b ]
   %.0916 = phi ptr [ %i.j, %.lr.ph ], [ %i.c, %bb.b ] ; 3 uses
-  %i.d = tail call fastcc i32 @test_apply_patch(ptr noundef %.0916)
+  %i.d = tail call fastcc i32 @test_apply_patch(ptr noundef nonnull %.0916)
   %i.e = xor i32 %i.d, 1
-  %i.f = tail call fastcc i32 @test_generate_test(ptr noundef %.0916)
+  %i.f = tail call fastcc i32 @test_generate_test(ptr noundef nonnull %.0916)
   %i.g = xor i32 %i.f, 1
   %i.h = or i32 %i.e, %.017
   %i.i = or i32 %i.h, %i.g                        ; 2 uses
@@ -247,9 +247,9 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %bb.b, %.lr.ph
   %.017 = phi i32 [ %i.i, %.lr.ph ], [ 0, %bb.b ]
   %.0916 = phi ptr [ %i.j, %.lr.ph ], [ %i.c, %bb.b ] ; 3 uses
-  %i.d = tail call fastcc i32 @test_apply_patch(ptr noundef %.0916)
+  %i.d = tail call fastcc i32 @test_apply_patch(ptr noundef nonnull %.0916)
   %i.e = xor i32 %i.d, 1
-  %i.f = tail call fastcc i32 @test_generate_test(ptr noundef %.0916)
+  %i.f = tail call fastcc i32 @test_generate_test(ptr noundef nonnull %.0916)
   %i.g = xor i32 %i.f, 1
   %i.h = or i32 %i.e, %.017
   %i.i = or i32 %i.h, %i.g                        ; 2 uses
@@ -290,9 +290,9 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %bb.b, %.lr.ph
   %.017 = phi i32 [ %i.i, %.lr.ph ], [ 0, %bb.b ]
   %.0916 = phi ptr [ %i.j, %.lr.ph ], [ %i.c, %bb.b ] ; 3 uses
-  %i.d = tail call fastcc i32 @test_apply_patch(ptr noundef %.0916)
+  %i.d = tail call fastcc i32 @test_apply_patch(ptr noundef nonnull %.0916)
   %i.e = xor i32 %i.d, 1
-  %i.f = tail call fastcc i32 @test_generate_test(ptr noundef %.0916)
+  %i.f = tail call fastcc i32 @test_generate_test(ptr noundef nonnull %.0916)
   %i.g = xor i32 %i.f, 1
   %i.h = or i32 %i.e, %.017
   %i.i = or i32 %i.h, %i.g                        ; 2 uses
@@ -695,9 +695,12 @@ bb.e:                                             ; preds = %bb.c, %bb.d
 }
 
 ; Function Attrs: nounwind sspstrong uwtable
-define internal fastcc range(i32 0, 2) i32 @test_apply_patch(ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #8 {
-bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
+define internal fastcc range(i32 0, 2) i32 @test_apply_patch(ptr nofree noundef readonly captures(address_is_null) %0) unnamed_addr #8 {
+  %2 = icmp eq ptr %0, null                       ; 4 uses
+  br i1 %2, label %cJSON_IsString.exit.thread, label %bb.a
+
+bb.a:                                             ; preds = %1
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !35   ; 2 uses
   %.not2349.i.i = icmp eq ptr %i.b, null
   br i1 %.not2349.i.i, label %cJSON_IsString.exit.thread, label %.lr.ph.i.i
@@ -730,14 +733,18 @@ bb.d:                                             ; preds = %cJSON_IsString.exit
   %i.j = getelementptr inbounds nuw i8, ptr %.048.i.i, i64 32
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !28
   %i.l = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.22, ptr noundef %i.k) ; 0 uses
-  br label %bb.e
+  br label %3
 
-cJSON_IsString.exit.thread:                       ; preds = %.lr.ph.i.i, %bb.c, %bb.a, %cJSON_IsString.exit
+cJSON_IsString.exit.thread:                       ; preds = %bb.c, %.lr.ph.i.i, %bb.a, %1, %cJSON_IsString.exit
   %puts = tail call i32 @puts(ptr nonnull dereferenceable(1) @str) ; 0 uses
-  br label %bb.e
+  br label %3
 
-bb.e:                                             ; preds = %cJSON_IsString.exit.thread, %bb.d
-  %i.m = load ptr, ptr %i.a, align 8, !tbaa !35   ; 4 uses
+3:                                                ; preds = %cJSON_IsString.exit.thread, %bb.d
+  br i1 %2, label %cJSON_IsTrue.exit.thread.thread, label %bb.e
+
+bb.e:                                             ; preds = %3
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.m = load ptr, ptr %4, align 8, !tbaa !35     ; 3 uses
   %.not2349.i.i37 = icmp eq ptr %i.m, null
   br i1 %.not2349.i.i37, label %cJSON_IsTrue.exit.thread.thread, label %.lr.ph.i.i38
 
@@ -778,26 +785,29 @@ cJSON_IsTrue.exit:                                ; preds = %bb.f
 bb.h:                                             ; preds = %.lr.ph.i.i47
   %i.w = tail call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(4) @.str.26, ptr noundef nonnull dereferenceable(1) %i.v) #30
   %.not27.i.i50 = icmp eq i32 %i.w, 0
-  br i1 %.not27.i.i50, label %cJSON_GetObjectItemCaseSensitive.exit53.a, label %bb.i
+  br i1 %.not27.i.i50, label %cJSON_GetObjectItemCaseSensitive.exit53, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.x = load ptr, ptr %.048.i.i48, align 8, !tbaa !34 ; 2 uses
   %.not25.i.i51 = icmp eq ptr %i.x, null
   br i1 %.not25.i.i51, label %cJSON_IsTrue.exit.thread.thread, label %.lr.ph.i.i47
 
-cJSON_IsTrue.exit.thread.thread:                  ; preds = %.lr.ph.i.i47, %bb.i, %bb.e
+cJSON_IsTrue.exit.thread.thread:                  ; preds = %bb.i, %.lr.ph.i.i47, %bb.e, %3
   tail call void @UnityFail(ptr noundef nonnull @.str.27, i64 noundef 80) #29
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !35
-  br label %cJSON_GetObjectItemCaseSensitive.exit53.a
+  br label %cJSON_GetObjectItemCaseSensitive.exit53
 
-cJSON_GetObjectItemCaseSensitive.exit53.a:        ; preds = %bb.h, %cJSON_IsTrue.exit.thread.thread
-  %1 = phi ptr [ %.pre, %cJSON_IsTrue.exit.thread.thread ], [ %i.m, %bb.h ] ; 2 uses
+cJSON_GetObjectItemCaseSensitive.exit53:          ; preds = %bb.h, %cJSON_IsTrue.exit.thread.thread
   %.019.i.i5288 = phi ptr [ null, %cJSON_IsTrue.exit.thread.thread ], [ %.048.i.i48, %bb.h ]
-  %.not2349.i.i54 = icmp eq ptr %1, null
+  br i1 %2, label %.loopexit, label %cJSON_GetObjectItemCaseSensitive.exit53.a
+
+cJSON_GetObjectItemCaseSensitive.exit53.a:        ; preds = %cJSON_GetObjectItemCaseSensitive.exit53
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %6 = load ptr, ptr %5, align 8, !tbaa !35       ; 2 uses
+  %.not2349.i.i54 = icmp eq ptr %6, null
   br i1 %.not2349.i.i54, label %.loopexit, label %.lr.ph.i.i55
 
 .lr.ph.i.i55:                                     ; preds = %cJSON_GetObjectItemCaseSensitive.exit53.a, %bb.k
-  %.048.i.i56 = phi ptr [ %i.ab, %bb.k ], [ %1, %cJSON_GetObjectItemCaseSensitive.exit53.a ] ; 3 uses
+  %.048.i.i56 = phi ptr [ %i.ab, %bb.k ], [ %6, %cJSON_GetObjectItemCaseSensitive.exit53.a ] ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %.048.i.i56, i64 56
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !36   ; 2 uses
   %.not26.i.i57 = icmp eq ptr %i.z, null
@@ -813,7 +823,7 @@ bb.k:                                             ; preds = %bb.j
   %.not25.i.i59 = icmp eq ptr %i.ab, null
   br i1 %.not25.i.i59, label %.loopexit, label %.lr.ph.i.i55
 
-.loopexit:                                        ; preds = %.lr.ph.i.i55, %bb.k, %cJSON_GetObjectItemCaseSensitive.exit53.a
+.loopexit:                                        ; preds = %bb.k, %.lr.ph.i.i55, %cJSON_GetObjectItemCaseSensitive.exit53.a, %cJSON_GetObjectItemCaseSensitive.exit53
   tail call void @UnityFail(ptr noundef nonnull @.str.29, i64 noundef 82) #29
   br label %cJSON_GetObjectItemCaseSensitive.exit61
 
@@ -821,14 +831,18 @@ cJSON_GetObjectItemCaseSensitive.exit61:          ; preds = %bb.j, %.loopexit
   %.019.i.i6092 = phi ptr [ null, %.loopexit ], [ %.048.i.i56, %bb.j ] ; 2 uses
   %i.ac = tail call ptr @cJSON_Duplicate_rec(ptr noundef readonly %.019.i.i5288, i64 noundef 0, i32 noundef 1) ; 6 uses
   %.not29 = icmp eq ptr %i.ac, null
-  br i1 %.not29, label %bb.l, label %bb.m
+  br i1 %.not29, label %bb.l, label %7
 
 bb.l:                                             ; preds = %cJSON_GetObjectItemCaseSensitive.exit61
   tail call void @UnityFail(ptr noundef nonnull @.str.30, i64 noundef 85) #29
-  br label %bb.m
+  br label %7
 
-bb.m:                                             ; preds = %cJSON_GetObjectItemCaseSensitive.exit61, %bb.l
-  %i.ad = load ptr, ptr %i.a, align 8, !tbaa !35  ; 3 uses
+7:                                                ; preds = %cJSON_GetObjectItemCaseSensitive.exit61, %bb.l
+  br i1 %2, label %cJSON_GetObjectItemCaseSensitive.exit69.thread, label %bb.m
+
+bb.m:                                             ; preds = %7
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.ad = load ptr, ptr %8, align 8, !tbaa !35    ; 3 uses
   %.not2349.i.i62 = icmp eq ptr %i.ad, null
   br i1 %.not2349.i.i62, label %cJSON_GetObjectItemCaseSensitive.exit69.thread, label %.lr.ph.i.i63
 
@@ -849,8 +863,8 @@ bb.o:                                             ; preds = %bb.n
   %.not25.i.i67 = icmp eq ptr %i.ah, null
   br i1 %.not25.i.i67, label %cJSON_GetObjectItemCaseSensitive.exit69, label %.lr.ph.i.i63
 
-cJSON_GetObjectItemCaseSensitive.exit69:          ; preds = %.lr.ph.i.i63, %bb.n, %bb.o
-  %.019.i.i68 = phi ptr [ %.048.i.i64, %bb.n ], [ null, %.lr.ph.i.i63 ], [ null, %bb.o ] ; 2 uses
+cJSON_GetObjectItemCaseSensitive.exit69:          ; preds = %bb.o, %bb.n, %.lr.ph.i.i63
+  %.019.i.i68 = phi ptr [ null, %bb.o ], [ %.048.i.i64, %bb.n ], [ null, %.lr.ph.i.i63 ] ; 2 uses
   br label %.lr.ph.i.i71
 
 .lr.ph.i.i71:                                     ; preds = %cJSON_GetObjectItemCaseSensitive.exit69, %bb.q
@@ -879,8 +893,8 @@ bb.r:                                             ; preds = %cJSON_GetObjectItem
   tail call void @UnityFail(ptr noundef nonnull @.str.33, i64 noundef 92) #29
   br label %.thread
 
-cJSON_GetObjectItemCaseSensitive.exit69.thread:   ; preds = %.lr.ph.i.i71, %bb.q, %bb.m
-  %.019.i.i6895.ph = phi ptr [ null, %bb.m ], [ %.019.i.i68, %bb.q ], [ %.019.i.i68, %.lr.ph.i.i71 ] ; 2 uses
+cJSON_GetObjectItemCaseSensitive.exit69.thread:   ; preds = %bb.q, %.lr.ph.i.i71, %bb.m, %7
+  %.019.i.i6895.ph = phi ptr [ null, %bb.m ], [ null, %7 ], [ %.019.i.i68, %.lr.ph.i.i71 ], [ %.019.i.i68, %bb.q ] ; 2 uses
   %i.an = tail call i32 @cJSONUtils_ApplyPatchesCaseSensitive(ptr noundef %i.ac, ptr noundef %.019.i.i6092) #29
   %i.ao = sext i32 %i.an to i64
   tail call void @UnityAssertEqualNumber(i64 noundef 0, i64 noundef %i.ao, ptr noundef nonnull @.str.34, i64 noundef 99, i32 noundef 20) #29
@@ -906,9 +920,12 @@ bb.t:                                             ; preds = %bb.s, %.thread, %cJ
 }
 
 ; Function Attrs: nounwind sspstrong uwtable
-define internal fastcc range(i32 0, 2) i32 @test_generate_test(ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #8 {
-bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+define internal fastcc range(i32 0, 2) i32 @test_generate_test(ptr nofree noundef readonly captures(address_is_null) %0) unnamed_addr #8 {
+  %2 = icmp eq ptr %0, null                       ; 2 uses
+  br i1 %2, label %.thread, label %bb.a
+
+bb.a:                                             ; preds = %1
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !35   ; 3 uses
   %.not2349.i.i = icmp eq ptr %i.b, null
   br i1 %.not2349.i.i, label %.thread, label %.lr.ph.i.i
@@ -961,24 +978,28 @@ bb.f:                                             ; preds = %bb.e
   %.not25.i.i43 = icmp eq ptr %i.m, null
   br i1 %.not25.i.i43, label %.thread, label %.lr.ph.i.i39
 
-.thread:                                          ; preds = %bb.f, %.lr.ph.i.i39, %bb.a
+.thread:                                          ; preds = %.lr.ph.i.i39, %bb.f, %bb.a, %1
   tail call void @UnityFail(ptr noundef nonnull @.str.27, i64 noundef 142) #29
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
   %i.n = tail call ptr @cJSON_Duplicate_rec(ptr noundef nonnull readonly %.048.i.i40, i64 noundef 0, i32 noundef 1) ; 2 uses
   %.not32 = icmp eq ptr %i.n, null
-  br i1 %.not32, label %bb.h, label %bb.i
+  br i1 %.not32, label %bb.h, label %3
 
 bb.h:                                             ; preds = %.thread, %bb.g
   %.019.i.i445965 = phi ptr [ null, %.thread ], [ %.048.i.i40, %bb.g ]
   tail call void @UnityFail(ptr noundef nonnull @.str.30, i64 noundef 146) #29
-  br label %bb.i
+  br label %3
 
-bb.i:                                             ; preds = %bb.g, %bb.h
+3:                                                ; preds = %bb.g, %bb.h
   %phi.call66 = phi ptr [ %i.n, %bb.g ], [ null, %bb.h ] ; 4 uses
   %.019.i.i445964 = phi ptr [ %.048.i.i40, %bb.g ], [ %.019.i.i445965, %bb.h ]
-  %i.o = load ptr, ptr %i.a, align 8, !tbaa !35   ; 2 uses
+  br i1 %2, label %.loopexit, label %bb.i
+
+bb.i:                                             ; preds = %3
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.o = load ptr, ptr %4, align 8, !tbaa !35     ; 2 uses
   %.not2349.i.i46 = icmp eq ptr %i.o, null
   br i1 %.not2349.i.i46, label %.loopexit, label %.lr.ph.i.i47
 
@@ -999,7 +1020,7 @@ bb.k:                                             ; preds = %bb.j
   %.not25.i.i51 = icmp eq ptr %i.s, null
   br i1 %.not25.i.i51, label %.loopexit, label %.lr.ph.i.i47
 
-.loopexit:                                        ; preds = %.lr.ph.i.i47, %bb.k, %bb.i
+.loopexit:                                        ; preds = %bb.k, %.lr.ph.i.i47, %bb.i, %3
   tail call void @cJSON_Delete(ptr noundef %phi.call66)
   br label %bb.n
 

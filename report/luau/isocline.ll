@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.n, %bb.n, %bb.n,
   br label %bb.n, !llvm.loop !6
 
 .thread.i:                                        ; preds = %.preheader.i.i
-  %i.ax = call fastcc ptr @parse_tag_values(ptr noundef nonnull %4, ptr noundef nonnull %i.g, ptr noundef %.0.i.i.i, ptr noundef readonly %i.ao, i64 noundef %i.ap)
+  %i.ax = call fastcc ptr @parse_tag_values(ptr noundef nonnull %4, ptr noundef nonnull %i.g, ptr noundef nonnull %.0.i.i.i, ptr noundef readonly %i.ao, i64 noundef %i.ap)
   %.pre.i = load ptr, ptr %4, align 8
   %i.ay = load i64, ptr %i.t, align 8, !tbaa !79
   %i.az = load i64, ptr %i.k, align 8, !tbaa !83  ; 2 uses
@@ -282,7 +282,7 @@ bbcode_open.exit.i:                               ; preds = %bb.q, %bb.p
   br label %bbcode_process_tag.exit
 
 bb.r:                                             ; preds = %bb.k
-  %i.cg = call fastcc ptr @parse_tag_values(ptr noundef nonnull %4, ptr noundef nonnull %i.g, ptr noundef %.0.i19.i.i, ptr noundef readonly %i.ao, i64 noundef %i.ap) ; 7 uses
+  %i.cg = call fastcc ptr @parse_tag_values(ptr noundef nonnull %4, ptr noundef nonnull %i.g, ptr noundef nonnull %.0.i19.i.i, ptr noundef readonly %i.ao, i64 noundef %i.ap) ; 7 uses
   %i.ch = load i64, ptr %i.y, align 8             ; 7 uses
   %i.ci = and i64 %i.ch, 268435455                ; 2 uses
   %.not.i34.i = icmp eq i64 %i.ci, 0
@@ -347,7 +347,7 @@ bb.v:                                             ; preds = %bb.u, %bb.t, %bb.r
   br label %bbcode_process_tag.exit
 
 bb.w:                                             ; preds = %bb.n
-  %i.dn = call fastcc ptr @parse_tag_values(ptr noundef nonnull %4, ptr noundef nonnull %i.g, ptr noundef %.0.i21.i.i, ptr noundef readonly %i.ao, i64 noundef %i.ap)
+  %i.dn = call fastcc ptr @parse_tag_values(ptr noundef nonnull %4, ptr noundef nonnull %i.g, ptr noundef nonnull %.0.i21.i.i, ptr noundef readonly %i.ao, i64 noundef %i.ap)
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #28
   %i.do = load ptr, ptr %4, align 8
   %i.dp = call fastcc zeroext i1 @bbcode_close(ptr noundef nonnull %0, i64 noundef %i.l, ptr noundef %i.do, ptr noundef %5)
@@ -750,7 +750,7 @@ bb.d:                                             ; preds = %bb.c
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !62
   %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 40
   %i.n = load i64, ptr %i.m, align 8, !tbaa !63
-  %i.o = call fastcc ptr @parse_tag_values(ptr noundef nonnull %2, ptr noundef %i.a, ptr noundef %1, ptr noundef %i.l, i64 noundef %i.n) ; 0 uses
+  %i.o = call fastcc ptr @parse_tag_values(ptr noundef nonnull %2, ptr noundef %i.a, ptr noundef nonnull %1, ptr noundef %i.l, i64 noundef %i.n) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #28
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.pre.i6 = load i64, ptr %.phi.trans.insert.i, align 8
@@ -875,7 +875,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !62
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.f = load i64, ptr %i.e, align 8, !tbaa !63
-  %i.g = call fastcc ptr @parse_tag_values(ptr noundef nonnull %2, ptr noundef %i.b, ptr noundef %1, ptr noundef %i.d, i64 noundef %i.f) ; 0 uses
+  %i.g = call fastcc ptr @parse_tag_values(ptr noundef nonnull %2, ptr noundef %i.b, ptr noundef nonnull %1, ptr noundef %i.d, i64 noundef %i.f) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #28
   %.pre = load ptr, ptr %2, align 8
   br label %bbcode_parse_tag_content.exit
@@ -1278,7 +1278,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call fastcc void @ic_env_free(ptr noundef %i.a)
+  tail call fastcc void @ic_env_free(ptr noundef nonnull %i.a)
   %i.b = tail call fastcc ptr @ic_env_create(ptr noundef %0, ptr noundef %1, ptr noundef %2)
   store ptr %i.b, ptr @rpenv, align 8, !tbaa !129
   br label %bb.e
@@ -1298,8 +1298,11 @@ bb.e:                                             ; preds = %bb.c, %bb.d, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @ic_env_free(ptr noundef nonnull %0) unnamed_addr #0 {
-bb.a:
+define internal fastcc void @ic_env_free(ptr noundef %0) unnamed_addr #0 {
+  %2 = icmp eq ptr %0, null
+  br i1 %2, label %3, label %bb.a
+
+bb.a:                                             ; preds = %1
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !161
   tail call fastcc void @history_save(ptr noundef %i.b)
@@ -1674,6 +1677,9 @@ tty_free.exit:                                    ; preds = %term_free.exit, %tt
   tail call void %.val21(ptr noundef nonnull %0) #28, !inline_history !10
   %.val = load ptr, ptr %i.fs, align 8, !tbaa !82
   tail call void %.val(ptr noundef %i.fr) #28, !inline_history !10
+  br label %3
+
+3:                                                ; preds = %1, %tty_free.exit
   ret void
 }
 
@@ -2076,7 +2082,7 @@ term_is_interactive.exit.thread:                  ; preds = %bb.bb, %bb.ba, %ter
   %i.qz = load ptr, ptr %i.qy, align 8, !tbaa !62
   %i.ra = getelementptr inbounds nuw i8, ptr %i.qx, i64 40 ; 5 uses
   %i.rb = load i64, ptr %i.ra, align 8, !tbaa !63
-  %i.rc = call fastcc ptr @parse_tag_values(ptr noundef nonnull %16, ptr noundef %i.n, ptr noundef @.str.52, ptr noundef %i.qz, i64 noundef %i.rb) ; 0 uses
+  %i.rc = call fastcc ptr @parse_tag_values(ptr noundef nonnull %16, ptr noundef %i.n, ptr noundef nonnull @.str.52, ptr noundef %i.qz, i64 noundef %i.rb) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n) #28
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %16, i64 8
   %.pre.i79 = load i64, ptr %.phi.trans.insert.i, align 8
@@ -2138,7 +2144,7 @@ bbcode_style_def.exit:                            ; preds = %bb.bc, %mem_strdup.
   %i.sb = load ptr, ptr %i.sa, align 8, !tbaa !62
   %i.sc = getelementptr inbounds nuw i8, ptr %i.rz, i64 40 ; 5 uses
   %i.sd = load i64, ptr %i.sc, align 8, !tbaa !63
-  %i.se = call fastcc ptr @parse_tag_values(ptr noundef nonnull %15, ptr noundef %i.m, ptr noundef @.str.47, ptr noundef %i.sb, i64 noundef %i.sd) ; 0 uses
+  %i.se = call fastcc ptr @parse_tag_values(ptr noundef nonnull %15, ptr noundef %i.m, ptr noundef nonnull @.str.47, ptr noundef %i.sb, i64 noundef %i.sd) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #28
   %.phi.trans.insert.i82 = getelementptr inbounds nuw i8, ptr %15, i64 8
   %.pre.i83 = load i64, ptr %.phi.trans.insert.i82, align 8
@@ -2200,7 +2206,7 @@ bbcode_style_def.exit92:                          ; preds = %bb.be, %mem_strdup.
   %i.td = load ptr, ptr %i.tc, align 8, !tbaa !62
   %i.te = getelementptr inbounds nuw i8, ptr %i.tb, i64 40 ; 5 uses
   %i.tf = load i64, ptr %i.te, align 8, !tbaa !63
-  %i.tg = call fastcc ptr @parse_tag_values(ptr noundef nonnull %14, ptr noundef %i.l, ptr noundef @.str.54, ptr noundef %i.td, i64 noundef %i.tf) ; 0 uses
+  %i.tg = call fastcc ptr @parse_tag_values(ptr noundef nonnull %14, ptr noundef %i.l, ptr noundef nonnull @.str.54, ptr noundef %i.td, i64 noundef %i.tf) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #28
   %.phi.trans.insert.i93 = getelementptr inbounds nuw i8, ptr %14, i64 8
   %.pre.i94 = load i64, ptr %.phi.trans.insert.i93, align 8
@@ -2262,7 +2268,7 @@ bbcode_style_def.exit103:                         ; preds = %bb.bg, %mem_strdup.
   %i.uf = load ptr, ptr %i.ue, align 8, !tbaa !62
   %i.ug = getelementptr inbounds nuw i8, ptr %i.ud, i64 40 ; 5 uses
   %i.uh = load i64, ptr %i.ug, align 8, !tbaa !63
-  %i.ui = call fastcc ptr @parse_tag_values(ptr noundef nonnull %13, ptr noundef %i.k, ptr noundef @.str.435, ptr noundef %i.uf, i64 noundef %i.uh) ; 0 uses
+  %i.ui = call fastcc ptr @parse_tag_values(ptr noundef nonnull %13, ptr noundef %i.k, ptr noundef nonnull @.str.435, ptr noundef %i.uf, i64 noundef %i.uh) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #28
   %.phi.trans.insert.i104 = getelementptr inbounds nuw i8, ptr %13, i64 8
   %.pre.i105 = load i64, ptr %.phi.trans.insert.i104, align 8
@@ -2324,7 +2330,7 @@ bbcode_style_def.exit114:                         ; preds = %bb.bi, %mem_strdup.
   %i.vh = load ptr, ptr %i.vg, align 8, !tbaa !62
   %i.vi = getelementptr inbounds nuw i8, ptr %i.vf, i64 40 ; 5 uses
   %i.vj = load i64, ptr %i.vi, align 8, !tbaa !63
-  %i.vk = call fastcc ptr @parse_tag_values(ptr noundef nonnull %12, ptr noundef %i.j, ptr noundef @.str.47, ptr noundef %i.vh, i64 noundef %i.vj) ; 0 uses
+  %i.vk = call fastcc ptr @parse_tag_values(ptr noundef nonnull %12, ptr noundef %i.j, ptr noundef nonnull @.str.47, ptr noundef %i.vh, i64 noundef %i.vj) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #28
   %.phi.trans.insert.i115 = getelementptr inbounds nuw i8, ptr %12, i64 8
   %.pre.i116 = load i64, ptr %.phi.trans.insert.i115, align 8
@@ -2386,7 +2392,7 @@ bbcode_style_def.exit125:                         ; preds = %bb.bk, %mem_strdup.
   %i.wj = load ptr, ptr %i.wi, align 8, !tbaa !62
   %i.wk = getelementptr inbounds nuw i8, ptr %i.wh, i64 40 ; 5 uses
   %i.wl = load i64, ptr %i.wk, align 8, !tbaa !63
-  %i.wm = call fastcc ptr @parse_tag_values(ptr noundef nonnull %11, ptr noundef %i.i, ptr noundef @.str.436, ptr noundef %i.wj, i64 noundef %i.wl) ; 0 uses
+  %i.wm = call fastcc ptr @parse_tag_values(ptr noundef nonnull %11, ptr noundef %i.i, ptr noundef nonnull @.str.436, ptr noundef %i.wj, i64 noundef %i.wl) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #28
   %.phi.trans.insert.i126 = getelementptr inbounds nuw i8, ptr %11, i64 8
   %.pre.i127 = load i64, ptr %.phi.trans.insert.i126, align 8
@@ -2448,7 +2454,7 @@ bbcode_style_def.exit136:                         ; preds = %bb.bm, %mem_strdup.
   %i.xl = load ptr, ptr %i.xk, align 8, !tbaa !62
   %i.xm = getelementptr inbounds nuw i8, ptr %i.xj, i64 40 ; 5 uses
   %i.xn = load i64, ptr %i.xm, align 8, !tbaa !63
-  %i.xo = call fastcc ptr @parse_tag_values(ptr noundef nonnull %10, ptr noundef %i.h, ptr noundef @.str.65, ptr noundef %i.xl, i64 noundef %i.xn) ; 0 uses
+  %i.xo = call fastcc ptr @parse_tag_values(ptr noundef nonnull %10, ptr noundef %i.h, ptr noundef nonnull @.str.65, ptr noundef %i.xl, i64 noundef %i.xn) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #28
   %.phi.trans.insert.i137 = getelementptr inbounds nuw i8, ptr %10, i64 8
   %.pre.i138 = load i64, ptr %.phi.trans.insert.i137, align 8
@@ -2510,7 +2516,7 @@ bbcode_style_def.exit147:                         ; preds = %bb.bo, %mem_strdup.
   %i.yn = load ptr, ptr %i.ym, align 8, !tbaa !62
   %i.yo = getelementptr inbounds nuw i8, ptr %i.yl, i64 40 ; 5 uses
   %i.yp = load i64, ptr %i.yo, align 8, !tbaa !63
-  %i.yq = call fastcc ptr @parse_tag_values(ptr noundef nonnull %9, ptr noundef %i.g, ptr noundef @.str.438, ptr noundef %i.yn, i64 noundef %i.yp) ; 0 uses
+  %i.yq = call fastcc ptr @parse_tag_values(ptr noundef nonnull %9, ptr noundef %i.g, ptr noundef nonnull @.str.438, ptr noundef %i.yn, i64 noundef %i.yp) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #28
   %.phi.trans.insert.i148 = getelementptr inbounds nuw i8, ptr %9, i64 8
   %.pre.i149 = load i64, ptr %.phi.trans.insert.i148, align 8
@@ -2572,7 +2578,7 @@ bbcode_style_def.exit158:                         ; preds = %bb.bq, %mem_strdup.
   %i.zp = load ptr, ptr %i.zo, align 8, !tbaa !62
   %i.zq = getelementptr inbounds nuw i8, ptr %i.zn, i64 40 ; 5 uses
   %i.zr = load i64, ptr %i.zq, align 8, !tbaa !63
-  %i.zs = call fastcc ptr @parse_tag_values(ptr noundef nonnull %8, ptr noundef %i.f, ptr noundef @.str.440, ptr noundef %i.zp, i64 noundef %i.zr) ; 0 uses
+  %i.zs = call fastcc ptr @parse_tag_values(ptr noundef nonnull %8, ptr noundef %i.f, ptr noundef nonnull @.str.440, ptr noundef %i.zp, i64 noundef %i.zr) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #28
   %.phi.trans.insert.i159 = getelementptr inbounds nuw i8, ptr %8, i64 8
   %.pre.i160 = load i64, ptr %.phi.trans.insert.i159, align 8
@@ -2634,7 +2640,7 @@ bbcode_style_def.exit169:                         ; preds = %bb.bs, %mem_strdup.
   %i.aar = load ptr, ptr %i.aaq, align 8, !tbaa !62
   %i.aas = getelementptr inbounds nuw i8, ptr %i.aap, i64 40 ; 5 uses
   %i.aat = load i64, ptr %i.aas, align 8, !tbaa !63
-  %i.aau = call fastcc ptr @parse_tag_values(ptr noundef nonnull %7, ptr noundef %i.e, ptr noundef @.str.442, ptr noundef %i.aar, i64 noundef %i.aat) ; 0 uses
+  %i.aau = call fastcc ptr @parse_tag_values(ptr noundef nonnull %7, ptr noundef %i.e, ptr noundef nonnull @.str.442, ptr noundef %i.aar, i64 noundef %i.aat) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #28
   %.phi.trans.insert.i170 = getelementptr inbounds nuw i8, ptr %7, i64 8
   %.pre.i171 = load i64, ptr %.phi.trans.insert.i170, align 8
@@ -2696,7 +2702,7 @@ bbcode_style_def.exit180:                         ; preds = %bb.bu, %mem_strdup.
   %i.abt = load ptr, ptr %i.abs, align 8, !tbaa !62
   %i.abu = getelementptr inbounds nuw i8, ptr %i.abr, i64 40 ; 5 uses
   %i.abv = load i64, ptr %i.abu, align 8, !tbaa !63
-  %i.abw = call fastcc ptr @parse_tag_values(ptr noundef nonnull %6, ptr noundef %i.d, ptr noundef @.str.444, ptr noundef %i.abt, i64 noundef %i.abv) ; 0 uses
+  %i.abw = call fastcc ptr @parse_tag_values(ptr noundef nonnull %6, ptr noundef %i.d, ptr noundef nonnull @.str.444, ptr noundef %i.abt, i64 noundef %i.abv) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #28
   %.phi.trans.insert.i181 = getelementptr inbounds nuw i8, ptr %6, i64 8
   %.pre.i182 = load i64, ptr %.phi.trans.insert.i181, align 8
@@ -2758,7 +2764,7 @@ bbcode_style_def.exit191:                         ; preds = %bb.bw, %mem_strdup.
   %i.acv = load ptr, ptr %i.acu, align 8, !tbaa !62
   %i.acw = getelementptr inbounds nuw i8, ptr %i.act, i64 40 ; 5 uses
   %i.acx = load i64, ptr %i.acw, align 8, !tbaa !63
-  %i.acy = call fastcc ptr @parse_tag_values(ptr noundef nonnull %5, ptr noundef %i.c, ptr noundef @.str.446, ptr noundef %i.acv, i64 noundef %i.acx) ; 0 uses
+  %i.acy = call fastcc ptr @parse_tag_values(ptr noundef nonnull %5, ptr noundef %i.c, ptr noundef nonnull @.str.446, ptr noundef %i.acv, i64 noundef %i.acx) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #28
   %.phi.trans.insert.i192 = getelementptr inbounds nuw i8, ptr %5, i64 8
   %.pre.i193 = load i64, ptr %.phi.trans.insert.i192, align 8
@@ -2820,7 +2826,7 @@ bbcode_style_def.exit202:                         ; preds = %bb.by, %mem_strdup.
   %i.adx = load ptr, ptr %i.adw, align 8, !tbaa !62
   %i.ady = getelementptr inbounds nuw i8, ptr %i.adv, i64 40 ; 5 uses
   %i.adz = load i64, ptr %i.ady, align 8, !tbaa !63
-  %i.aea = call fastcc ptr @parse_tag_values(ptr noundef nonnull %4, ptr noundef %i.b, ptr noundef @.str.88, ptr noundef %i.adx, i64 noundef %i.adz) ; 0 uses
+  %i.aea = call fastcc ptr @parse_tag_values(ptr noundef nonnull %4, ptr noundef %i.b, ptr noundef nonnull @.str.88, ptr noundef %i.adx, i64 noundef %i.adz) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #28
   %.phi.trans.insert.i203 = getelementptr inbounds nuw i8, ptr %4, i64 8
   %.pre.i204 = load i64, ptr %.phi.trans.insert.i203, align 8
@@ -2882,7 +2888,7 @@ bbcode_style_def.exit213:                         ; preds = %bb.ca, %mem_strdup.
   %i.aez = load ptr, ptr %i.aey, align 8, !tbaa !62
   %i.afa = getelementptr inbounds nuw i8, ptr %i.aex, i64 40 ; 5 uses
   %i.afb = load i64, ptr %i.afa, align 8, !tbaa !63
-  %i.afc = call fastcc ptr @parse_tag_values(ptr noundef nonnull %3, ptr noundef %i.a, ptr noundef @.str.438, ptr noundef %i.aez, i64 noundef %i.afb) ; 0 uses
+  %i.afc = call fastcc ptr @parse_tag_values(ptr noundef nonnull %3, ptr noundef %i.a, ptr noundef nonnull @.str.438, ptr noundef %i.aez, i64 noundef %i.afb) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #28
   %.phi.trans.insert.i214 = getelementptr inbounds nuw i8, ptr %3, i64 8
   %.pre.i215 = load i64, ptr %.phi.trans.insert.i214, align 8
@@ -2990,7 +2996,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call fastcc void @ic_env_free(ptr noundef %i.a)
+  tail call fastcc void @ic_env_free(ptr noundef nonnull %i.a)
   store ptr null, ptr @rpenv, align 8, !tbaa !129
   br label %bb.c
 
@@ -3393,7 +3399,7 @@ bb.h:                                             ; preds = %bbcode_tag_push.exi
 }
 
 ; Function Attrs: nofree nounwind uwtable
-define internal fastcc nonnull ptr @parse_tag_values(ptr nofree noundef nonnull captures(none) %0, ptr noundef nonnull %1, ptr noundef nonnull %2, ptr nofree noundef readonly captures(none) %3, i64 noundef %4) unnamed_addr #2 {
+define internal fastcc ptr @parse_tag_values(ptr nofree noundef nonnull captures(none) %0, ptr noundef nonnull %1, ptr noundef %2, ptr nofree noundef readonly captures(none) %3, i64 noundef %4) unnamed_addr #2 {
 bb.a:
   %i.a = alloca [128 x i8], align 16              ; 9 uses
   %i.b = alloca [128 x i8], align 16              ; 3 uses
@@ -3796,7 +3802,7 @@ declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #4
 declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #1
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @edit_line(ptr noundef nonnull %0, ptr noundef %1) unnamed_addr #0 {
+define internal fastcc ptr @edit_line(ptr noundef %0, ptr noundef %1) unnamed_addr #0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 3 uses
   %i.b = alloca [64 x i8], align 16               ; 4 uses
@@ -4061,7 +4067,7 @@ sbuf_len.exit129:                                 ; preds = %bb.p
   br i1 %i.db, label %bb.q, label %sbuf_len.exit129.thread
 
 bb.q:                                             ; preds = %sbuf_len.exit129
-  call fastcc void @edit_refresh(ptr noundef %0, ptr noundef %6)
+  call fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef %6)
   br label %sbuf_len.exit129.thread
 
 sbuf_len.exit129.thread:                          ; preds = %bb.p, %bb.q, %sbuf_len.exit129
@@ -4180,7 +4186,7 @@ bb.aa:                                            ; preds = %bb.z
   br label %bb.ab
 
 bb.ab:                                            ; preds = %sbuf_clear.exit141, %bb.aa, %bb.y
-  call fastcc void @edit_resize(ptr noundef %0, ptr noundef %6)
+  call fastcc void @edit_resize(ptr noundef nonnull %0, ptr noundef %6)
   br label %tty_term_resize_event.exit
 
 tty_term_resize_event.exit:                       ; preds = %bb.z, %bb.ab
@@ -4280,7 +4286,7 @@ sbuf_clear.exit164:                               ; preds = %sbuf_len.exit.i155,
   br i1 %or.cond12, label %.thread621, label %bb.ai
 
 .thread621:                                       ; preds = %sbuf_clear.exit164
-  call fastcc void @edit_generate_completions(ptr noundef %0, ptr noundef %6, i1 noundef zeroext true)
+  call fastcc void @edit_generate_completions(ptr noundef nonnull %0, ptr noundef %6, i1 noundef zeroext true)
   store i32 0, ptr %i.j, align 4, !tbaa !133
   br label %bb.kq
 
@@ -4486,7 +4492,7 @@ sbuf_len.exit371.thread979:                       ; preds = %bb.av
   %i.iw = getelementptr inbounds nuw i8, ptr %0, i64 114 ; 3 uses
   %i.ix = load i8, ptr %i.iw, align 2, !tbaa !180, !range !136, !noundef !137
   store i8 1, ptr %i.iw, align 2, !tbaa !180
-  call fastcc void @edit_refresh(ptr noundef %0, ptr noundef %6)
+  call fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef %6)
   store i8 %i.ix, ptr %i.iw, align 2, !tbaa !180
   br label %bb.kt
 
@@ -4889,15 +4895,15 @@ sbuf_clear.exit.i189:                             ; preds = %ic_memmove.exit.i.i
   br label %.loopexit
 
 bb.by:                                            ; preds = %bb.bh
-  call fastcc void @edit_resize(ptr noundef %0, ptr noundef %6)
+  call fastcc void @edit_resize(ptr noundef nonnull %0, ptr noundef %6)
   br label %edit_multiline_eol.exit.backedge
 
 bb.bz:                                            ; preds = %bb.bh
-  call fastcc void @edit_generate_completions(ptr noundef %0, ptr noundef %6, i1 noundef zeroext true)
+  call fastcc void @edit_generate_completions(ptr noundef nonnull %0, ptr noundef %6, i1 noundef zeroext true)
   br label %edit_multiline_eol.exit.backedge
 
 bb.ca:                                            ; preds = %bb.bh, %bb.bh
-  call fastcc void @edit_generate_completions(ptr noundef %0, ptr noundef %6, i1 noundef zeroext false)
+  call fastcc void @edit_generate_completions(ptr noundef nonnull %0, ptr noundef %6, i1 noundef zeroext false)
   br label %edit_multiline_eol.exit.backedge
 
 bb.cb:                                            ; preds = %bb.bh, %bb.bh
@@ -5300,7 +5306,7 @@ bb.fu:                                            ; preds = %bb.bh
   br label %edit_multiline_eol.exit.backedge
 
 bb.fv:                                            ; preds = %bb.bh
-  call fastcc void @edit_show_help(ptr noundef %0, ptr noundef %6)
+  call fastcc void @edit_show_help(ptr noundef nonnull %0, ptr noundef %6)
   br label %edit_multiline_eol.exit.backedge
 
 bb.fw:                                            ; preds = %bb.bh, %bb.bh
@@ -5391,11 +5397,11 @@ sbuf_len.exit215:                                 ; preds = %bb.fy, %bb.fz
   br i1 %i.agx, label %bb.ga, label %bb.gb
 
 bb.ga:                                            ; preds = %sbuf_len.exit215
-  call fastcc void @edit_generate_completions(ptr noundef %0, ptr noundef %6, i1 noundef zeroext false)
+  call fastcc void @edit_generate_completions(ptr noundef nonnull %0, ptr noundef %6, i1 noundef zeroext false)
   br label %edit_multiline_eol.exit.backedge
 
 bb.gb:                                            ; preds = %sbuf_len.exit215
-  call fastcc void @edit_cursor_right(ptr noundef %0, ptr noundef %6)
+  call fastcc void @edit_cursor_right(ptr noundef nonnull %0, ptr noundef %6)
   br label %edit_multiline_eol.exit.backedge
 
 bb.gc:                                            ; preds = %bb.bh
@@ -5624,7 +5630,7 @@ sbuf_len.exit236:                                 ; preds = %bb.gp, %bb.gq
   br i1 %i.ajz, label %bb.gr, label %bb.gs
 
 bb.gr:                                            ; preds = %sbuf_len.exit236
-  call fastcc void @edit_generate_completions(ptr noundef %0, ptr noundef %6, i1 noundef zeroext false)
+  call fastcc void @edit_generate_completions(ptr noundef nonnull %0, ptr noundef %6, i1 noundef zeroext false)
   br label %edit_multiline_eol.exit.backedge
 
 bb.gs:                                            ; preds = %sbuf_len.exit236
@@ -6027,7 +6033,7 @@ bb.kl:                                            ; preds = %bb.bh, %bb.bh
   br i1 %i.bcq, label %edit_multiline_eol.exit.backedge, label %bb.km
 
 bb.km:                                            ; preds = %bb.kl
-  call fastcc void @edit_insert_char(ptr noundef %0, ptr noundef %6, i8 noundef signext 10)
+  call fastcc void @edit_insert_char(ptr noundef nonnull %0, ptr noundef %6, i8 noundef signext 10)
   br label %edit_multiline_eol.exit.backedge
 
 bb.kn:                                            ; preds = %bb.bh
@@ -6037,7 +6043,7 @@ bb.kn:                                            ; preds = %bb.bh
 
 bb.ko:                                            ; preds = %bb.kn
   %i.bcs = trunc nuw nsw i32 %i.fn to i8
-  call fastcc void @edit_insert_char(ptr noundef %0, ptr noundef %6, i8 noundef signext %i.bcs)
+  call fastcc void @edit_insert_char(ptr noundef nonnull %0, ptr noundef %6, i8 noundef signext %i.bcs)
   br label %edit_multiline_eol.exit.backedge
 
 bb.kp:                                            ; preds = %bb.kn
@@ -6046,7 +6052,7 @@ bb.kp:                                            ; preds = %bb.kn
 
 bb.kq:                                            ; preds = %.thread621, %bb.kp
   %..i623 = phi i32 [ 0, %.thread621 ], [ %i.fn, %bb.kp ]
-  call fastcc void @edit_insert_unicode(ptr noundef %0, ptr noundef %6, i32 noundef %..i623)
+  call fastcc void @edit_insert_unicode(ptr noundef nonnull %0, ptr noundef %6, i32 noundef %..i623)
   br label %edit_multiline_eol.exit.backedge
 
 bb.kr:                                            ; preds = %bb.kp
@@ -6068,7 +6074,7 @@ sbuf_len.exit371.thread:                          ; preds = %bb.bj, %bb.bp
   %i.bcx = getelementptr inbounds nuw i8, ptr %0, i64 114 ; 3 uses
   %i.bcy = load i8, ptr %i.bcx, align 2, !tbaa !180, !range !136, !noundef !137
   store i8 1, ptr %i.bcx, align 2, !tbaa !180
-  call fastcc void @edit_refresh(ptr noundef %0, ptr noundef %6)
+  call fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef %6)
   store i8 %i.bcy, ptr %i.bcx, align 2, !tbaa !180
   br label %bb.ku
 
@@ -6078,7 +6084,7 @@ sbuf_len.exit371:                                 ; preds = %.loopexit, %bb.ks
   %i.bcz = getelementptr inbounds nuw i8, ptr %0, i64 114 ; 3 uses
   %i.bda = load i8, ptr %i.bcz, align 2, !tbaa !180, !range !136, !noundef !137
   store i8 1, ptr %i.bcz, align 2, !tbaa !180
-  call fastcc void @edit_refresh(ptr noundef %0, ptr noundef %6)
+  call fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef %6)
   store i8 %i.bda, ptr %i.bcz, align 2, !tbaa !180
   switch i32 %i.fn, label %bb.ku [
     i32 4, label %bb.kt
@@ -6481,7 +6487,7 @@ bb.aj:                                            ; preds = %tty_code_pop.exit.t
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef nonnull %1) unnamed_addr #0 {
+define internal fastcc void @edit_refresh(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.refresh_info_s, align 8     ; 9 uses
   %3 = alloca %struct.refresh_info_s, align 8     ; 9 uses
@@ -6884,7 +6890,7 @@ sbuf_free.exit:                                   ; preds = %attrbuf_clear.exit1
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_resize(ptr noundef nonnull %0, ptr noundef nonnull %1) unnamed_addr #0 {
+define internal fastcc void @edit_resize(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.wrapped_arg_s, align 8      ; 5 uses
   %3 = alloca %struct.wrowcol_s, align 8          ; 9 uses
@@ -7092,7 +7098,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   store i64 %.val, ptr %i.e, align 8, !tbaa !222
-  call fastcc void @edit_refresh(ptr noundef %0, ptr noundef %1)
+  call fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef %1)
   %i.dg = load ptr, ptr %1, align 8, !tbaa !218   ; 3 uses
   %i.dh = load i64, ptr %i.ai, align 8, !tbaa !223 ; 6 uses
   %i.di = load ptr, ptr %i.z, align 8, !tbaa !220 ; 2 uses
@@ -7164,7 +7170,7 @@ sbuf_free.exit:                                   ; preds = %bb.n, %sbuf_delete_
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_generate_completions(ptr noundef nonnull %0, ptr noundef nonnull %1, i1 noundef zeroext %2) unnamed_addr #0 {
+define internal fastcc void @edit_generate_completions(ptr noundef %0, ptr noundef nonnull %1, i1 noundef zeroext %2) unnamed_addr #0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca i32, align 4                      ; 4 uses
@@ -7209,7 +7215,7 @@ bb.d:                                             ; preds = %bb.c
 
 sbuf_string.exit24:                               ; preds = %bb.c, %bb.d
   %.0.i.i23 = phi ptr [ %spec.select.i.i22, %bb.d ], [ null, %bb.c ]
-  %i.v = tail call fastcc i64 @completions_generate(ptr noundef %0, ptr noundef %i.o, ptr noundef %.0.i.i23, i64 noundef %i.l, i64 noundef 250) ; 3 uses
+  %i.v = tail call fastcc i64 @completions_generate(ptr noundef nonnull %0, ptr noundef %i.o, ptr noundef %.0.i.i23, i64 noundef %i.l, i64 noundef 250) ; 3 uses
   %i.w = icmp sgt i64 %i.v, 249                   ; 3 uses
   %i.x = icmp slt i64 %i.v, 1
   br i1 %i.x, label %bb.e, label %bb.h
@@ -7507,7 +7513,7 @@ completions_apply_longest_prefix.exit.thread.i:   ; preds = %completions_apply_l
 
 bb.x:                                             ; preds = %completions_apply_longest_prefix.exit.i
   store i64 %.3.i.i, ptr %i.d, align 8, !tbaa !223
-  call fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef nonnull %1)
+  call fastcc void @edit_refresh(ptr noundef %0, ptr noundef nonnull %1)
   br label %edit_complete_longest_prefix.exit
 
 edit_complete_longest_prefix.exit:                ; preds = %bb.x, %completions_apply_longest_prefix.exit.thread.i, %bb.n
@@ -7910,7 +7916,7 @@ sbuf_insert_at_n.exit.i:                          ; preds = %ic_memmove.exit.i.i
   %i.oq = add nuw nsw i64 %.0171747.i, 3          ; 2 uses
   %i.or = add nuw nsw i64 %.0171747.i, 6          ; 2 uses
   %i.os = icmp eq i64 %.0171747.i, %.0173.i
-  call fastcc void @editor_append_completion(ptr noundef nonnull readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775808, 3) %.0171747.i, i64 noundef range(i64 3, -9223372036854775808) %i.nb, i1 noundef zeroext %i.os)
+  call fastcc void @editor_append_completion(ptr noundef readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775808, 3) %.0171747.i, i64 noundef range(i64 3, -9223372036854775808) %i.nb, i1 noundef zeroext %i.os)
   %i.ot = load ptr, ptr %i.eg, align 8, !tbaa !219 ; 11 uses
   %i.ou = icmp eq ptr %i.ot, null
   br i1 %i.ou, label %sbuf_append.exit.i.thread.i, label %sbuf_append.exit.i.i
@@ -8004,7 +8010,7 @@ ic_memmove.exit.i318.i:                           ; preds = %bb.cg, %bb.cf
 
 sbuf_insert_at_n.exit327.i:                       ; preds = %ic_memmove.exit.i318.i, %bb.cd, %sbuf_append.exit.i.thread.i, %sbuf_append.exit.i.i
   %i.qe = icmp eq i64 %i.oq, %.0173.i
-  call fastcc void @editor_append_completion(ptr noundef nonnull readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775805, 6) %i.oq, i64 noundef range(i64 3, -9223372036854775808) %i.nb, i1 noundef zeroext %i.qe)
+  call fastcc void @editor_append_completion(ptr noundef readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775805, 6) %i.oq, i64 noundef range(i64 3, -9223372036854775808) %i.nb, i1 noundef zeroext %i.qe)
   %i.qf = load ptr, ptr %i.eg, align 8, !tbaa !219 ; 11 uses
   %i.qg = icmp eq ptr %i.qf, null
   br i1 %i.qg, label %editor_append_completion3.exit.thread.i, label %editor_append_completion3.exit.i
@@ -8098,7 +8104,7 @@ ic_memmove.exit.i299.i:                           ; preds = %bb.cn, %bb.cm
 
 sbuf_insert_at_n.exit308.i:                       ; preds = %ic_memmove.exit.i299.i, %bb.ck, %editor_append_completion3.exit.thread.i, %editor_append_completion3.exit.i
   %i.rq = icmp eq i64 %i.or, %.0173.i
-  call fastcc void @editor_append_completion(ptr noundef nonnull readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775802, 9) %i.or, i64 noundef range(i64 3, -9223372036854775808) %i.nb, i1 noundef zeroext %i.rq)
+  call fastcc void @editor_append_completion(ptr noundef readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775802, 9) %i.or, i64 noundef range(i64 3, -9223372036854775808) %i.nb, i1 noundef zeroext %i.rq)
   %i.rr = add nuw nsw i64 %.0171747.i, 1          ; 2 uses
   %exitcond805.not.i = icmp eq i64 %i.rr, 3
   br i1 %exitcond805.not.i, label %.loopexit.i, label %.preheader.i, !llvm.loop !423
@@ -8108,7 +8114,7 @@ bb.co:                                            ; preds = %edit_completions_ma
 
 sbuf_insert_at_n.exit429.peel.thread.i:           ; preds = %bb.co
   %i.rs = icmp eq i64 %.0173.i, 0
-  call fastcc void @editor_append_completion(ptr noundef nonnull %0, ptr noundef nonnull %1, i64 noundef 0, i64 noundef -1, i1 noundef zeroext %i.rs)
+  call fastcc void @editor_append_completion(ptr noundef %0, ptr noundef nonnull %1, i64 noundef 0, i64 noundef -1, i1 noundef zeroext %i.rs)
   br label %.lr.ph.peel.next.i.preheader
 
 .preheader774.i:                                  ; preds = %bb.co, %completions_get_display.exit.thread.i204.i
@@ -8511,7 +8517,7 @@ edit_completions_max_width.exit213.i:             ; preds = %completions_get_dis
 
 sbuf_insert_at_n.exit391.peel.i:                  ; preds = %edit_completions_max_width.exit213.i
   %i.zr = icmp eq i64 %.0173.i, 0
-  call fastcc void @editor_append_completion(ptr noundef nonnull readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775808, 4) 0, i64 noundef range(i64 3, -9223372036854775808) %i.zn, i1 noundef zeroext %i.zr)
+  call fastcc void @editor_append_completion(ptr noundef readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775808, 4) 0, i64 noundef range(i64 3, -9223372036854775808) %i.zn, i1 noundef zeroext %i.zr)
   %i.zs = load ptr, ptr %i.eg, align 8, !tbaa !219 ; 11 uses
   %i.zt = icmp eq ptr %i.zs, null
   br i1 %i.zt, label %editor_append_completion2.exit.thread.peel.i, label %editor_append_completion2.exit.peel.i
@@ -8605,7 +8611,7 @@ ic_memmove.exit.i401.peel.i:                      ; preds = %bb.el, %bb.ek
 
 .peel.next.i:                                     ; preds = %ic_memmove.exit.i401.peel.i, %bb.ei, %editor_append_completion2.exit.thread.peel.i, %editor_append_completion2.exit.peel.i
   %i.abd = icmp eq i64 %i.em, %.0173.i
-  call fastcc void @editor_append_completion(ptr noundef nonnull readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775805, 8) %i.em, i64 noundef range(i64 3, -9223372036854775808) %i.zn, i1 noundef zeroext %i.abd)
+  call fastcc void @editor_append_completion(ptr noundef readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775805, 8) %i.em, i64 noundef range(i64 3, -9223372036854775808) %i.zn, i1 noundef zeroext %i.abd)
   br label %bb.em
 
 bb.em:                                            ; preds = %sbuf_insert_at_n.exit410.i, %.peel.next.i
@@ -8704,7 +8710,7 @@ ic_memmove.exit.i382.i:                           ; preds = %bb.et, %bb.es
 sbuf_insert_at_n.exit391.i:                       ; preds = %ic_memmove.exit.i382.i, %bb.eq, %sbuf_append.exit217.thread.i, %sbuf_append.exit217.i
   %i.acp = add nuw nsw i64 %.0170745.i, %i.em     ; 2 uses
   %i.acq = icmp eq i64 %.0170745.i, %.0173.i
-  call fastcc void @editor_append_completion(ptr noundef nonnull readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775808, 4) %.0170745.i, i64 noundef range(i64 3, -9223372036854775808) %i.zn, i1 noundef zeroext %i.acq)
+  call fastcc void @editor_append_completion(ptr noundef readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775808, 4) %.0170745.i, i64 noundef range(i64 3, -9223372036854775808) %i.zn, i1 noundef zeroext %i.acq)
   %i.acr = load ptr, ptr %i.eg, align 8, !tbaa !219 ; 11 uses
   %i.acs = icmp eq ptr %i.acr, null
   br i1 %i.acs, label %editor_append_completion2.exit.thread.i, label %editor_append_completion2.exit.i
@@ -8798,7 +8804,7 @@ ic_memmove.exit.i401.i:                           ; preds = %bb.fa, %bb.ez
 
 sbuf_insert_at_n.exit410.i:                       ; preds = %ic_memmove.exit.i401.i, %bb.ex, %editor_append_completion2.exit.thread.i, %editor_append_completion2.exit.i
   %i.aec = icmp eq i64 %i.acp, %.0173.i
-  call fastcc void @editor_append_completion(ptr noundef nonnull readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775805, 8) %i.acp, i64 noundef range(i64 3, -9223372036854775808) %i.zn, i1 noundef zeroext %i.aec)
+  call fastcc void @editor_append_completion(ptr noundef readonly %0, ptr noundef nonnull readonly %1, i64 noundef range(i64 -9223372036854775805, 8) %i.acp, i64 noundef range(i64 3, -9223372036854775808) %i.zn, i1 noundef zeroext %i.aec)
   %i.aed = add nuw nsw i64 %.0170745.i, 1         ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.aed, %i.em
   br i1 %exitcond.not.i, label %.loopexit.i, label %bb.em, !llvm.loop !424
@@ -8808,7 +8814,7 @@ sbuf_insert_at_n.exit410.i:                       ; preds = %ic_memmove.exit.i40
 
 sbuf_insert_at_n.exit429.peel.i:                  ; preds = %.thread.i
   %i.aee = icmp eq i64 %.0173.i, 0
-  call fastcc void @editor_append_completion(ptr noundef nonnull %0, ptr noundef nonnull %1, i64 noundef 0, i64 noundef -1, i1 noundef zeroext %i.aee)
+  call fastcc void @editor_append_completion(ptr noundef %0, ptr noundef nonnull %1, i64 noundef 0, i64 noundef -1, i1 noundef zeroext %i.aee)
   br i1 %exitcond803.peel.not.i, label %.loopexit.i, label %.lr.ph.peel.next.i.preheader
 
 .lr.ph.peel.next.i.preheader:                     ; preds = %sbuf_insert_at_n.exit429.peel.i, %sbuf_insert_at_n.exit429.peel.thread.i
@@ -8909,7 +8915,7 @@ ic_memmove.exit.i420.i:                           ; preds = %bb.fh, %bb.fg
 
 sbuf_insert_at_n.exit429.i:                       ; preds = %ic_memmove.exit.i420.i, %bb.fe, %sbuf_append.exit223.thread.i, %sbuf_append.exit223.i
   %i.afq = icmp eq i64 %.0173.i, %.0169746.i
-  call fastcc void @editor_append_completion(ptr noundef nonnull %0, ptr noundef nonnull %1, i64 noundef %.0169746.i, i64 noundef -1, i1 noundef zeroext %i.afq)
+  call fastcc void @editor_append_completion(ptr noundef %0, ptr noundef nonnull %1, i64 noundef %.0169746.i, i64 noundef -1, i1 noundef zeroext %i.afq)
   %i.afr = add nuw nsw i64 %.0169746.i, 1         ; 2 uses
   %exitcond803.not.i = icmp eq i64 %i.afr, %i.en
   br i1 %exitcond803.not.i, label %.loopexit.i, label %.lr.ph.peel.next.i, !llvm.loop !425
@@ -9312,7 +9318,7 @@ term_beep.exit:                                   ; preds = %bb.hf, %bb.he, %com
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_show_help(ptr noundef nonnull %0, ptr noundef nonnull %1) unnamed_addr #0 {
+define internal fastcc void @edit_show_help(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #0 {
 bb.a:
   tail call fastcc void @edit_clear(ptr noundef %0, ptr noundef %1)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
@@ -9326,7 +9332,7 @@ bb.a:
 .critedge:                                        ; preds = %bb.e
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 40
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !88
-  tail call fastcc void @edit_refresh(ptr noundef %0, ptr noundef %1)
+  tail call fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef %1)
   ret void
 
 bb.b:                                             ; preds = %bb.e, %bb.a
@@ -9360,7 +9366,7 @@ bb.e:                                             ; preds = %bb.c, %bb.d
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_cursor_right(ptr noundef nonnull %0, ptr noundef nonnull %1) unnamed_addr #0 {
+define internal fastcc void @edit_cursor_right(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 3 uses
@@ -9423,7 +9429,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_insert_char(ptr noundef nonnull %0, ptr noundef nonnull %1, i8 noundef signext %2) unnamed_addr #0 {
+define internal fastcc void @edit_insert_char(ptr noundef %0, ptr noundef nonnull %1, i8 noundef signext %2) unnamed_addr #0 {
 bb.a:
   %i.a = alloca [2 x i8], align 1                 ; 5 uses
   %i.b = alloca [2 x i8], align 1                 ; 5 uses
@@ -9686,7 +9692,7 @@ editor_auto_indent.exit:                          ; preds = %ic_starts_with.exit
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_insert_unicode(ptr noundef nonnull %0, ptr noundef nonnull %1, i32 noundef %2) unnamed_addr #0 {
+define internal fastcc void @edit_insert_unicode(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %2) unnamed_addr #0 {
 bb.a:
   %i.a = alloca [5 x i8], align 4                 ; 13 uses
   tail call fastcc void @editor_start_modify(ptr noundef %1)
@@ -10089,9 +10095,9 @@ bb.b:                                             ; preds = %bb.a
   %.05888.i = phi i64 [ 0, %bb.b ], [ %i.ds, %bb.ah ] ; 4 uses
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.k, %.preheader.i
-  %i.j = phi i64 [ %.05888.i, %.preheader.i ], [ %i.ap, %bb.k ] ; 6 uses
-  %.05687.i = phi i64 [ 0, %.preheader.i ], [ %i.ao, %bb.k ] ; 3 uses
+bb.c:                                             ; preds = %.preheader.i, %bb.k
+  %i.j = phi i64 [ %i.ap, %bb.k ], [ %.05888.i, %.preheader.i ] ; 6 uses
+  %.05687.i = phi i64 [ %i.ao, %bb.k ], [ 0, %.preheader.i ] ; 3 uses
   %i.k = getelementptr inbounds i8, ptr %1, i64 %i.j ; 6 uses
   %i.l = sub nsw i64 %2, %i.j                     ; 7 uses
   %i.m = icmp slt i64 %i.l, 2
@@ -10198,9 +10204,9 @@ bb.k:                                             ; preds = %str_next_ofs.exit.t
   br i1 %i.aq, label %bb.c, label %.critedge.i, !llvm.loop !447
 
 .critedge.i:                                      ; preds = %bb.k, %str_next_ofs.exit.thread.i, %str_next_ofs.exit.i
-  %.056.lcssa.i = phi i64 [ %i.ao, %bb.k ], [ %.05687.i, %str_next_ofs.exit.thread.i ], [ %.05687.i, %str_next_ofs.exit.i ] ; 2 uses
-  %.lcssa.i = phi i64 [ %i.ap, %bb.k ], [ %i.j, %str_next_ofs.exit.thread.i ], [ %i.j, %str_next_ofs.exit.i ]
-  %.2.i76.i = phi i64 [ 0, %bb.k ], [ %.2.i77.i, %str_next_ofs.exit.thread.i ], [ %.2.i.i, %str_next_ofs.exit.i ] ; 11 uses
+  %.056.lcssa.i = phi i64 [ %i.ao, %bb.k ], [ %.05687.i, %str_next_ofs.exit.i ], [ %.05687.i, %str_next_ofs.exit.thread.i ] ; 2 uses
+  %.lcssa.i = phi i64 [ %i.ap, %bb.k ], [ %i.j, %str_next_ofs.exit.i ], [ %i.j, %str_next_ofs.exit.thread.i ]
+  %.2.i76.i = phi i64 [ 0, %bb.k ], [ %.2.i.i, %str_next_ofs.exit.i ], [ %.2.i77.i, %str_next_ofs.exit.thread.i ] ; 11 uses
   %i.ar = icmp sgt i64 %.056.lcssa.i, 0
   br i1 %i.ar, label %bb.l, label %bb.n
 
@@ -10603,7 +10609,7 @@ bb.i:                                             ; preds = %._crit_edge55, %bb.
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc i64 @completions_generate(ptr noundef nonnull %0, ptr nofree noundef captures(none) %1, ptr noundef %2, i64 noundef %3, i64 noundef range(i64 2, 1001) %4) unnamed_addr #0 {
+define internal fastcc i64 @completions_generate(ptr noundef %0, ptr nofree noundef captures(none) %1, ptr noundef %2, i64 noundef %3, i64 noundef range(i64 2, 1001) %4) unnamed_addr #0 {
 bb.a:
   %5 = alloca %struct.ic_completion_env_s, align 8 ; 9 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 4 uses
@@ -11006,7 +11012,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @editor_append_completion(ptr nofree noundef nonnull readonly captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1, i64 noundef %2, i64 noundef range(i64 -1, -9223372036854775808) %3, i1 noundef zeroext %4) unnamed_addr #0 {
+define internal fastcc void @editor_append_completion(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1, i64 noundef %2, i64 noundef range(i64 -1, -9223372036854775808) %3, i1 noundef zeroext %4) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !122  ; 2 uses
@@ -11188,7 +11194,7 @@ completions_get_display.exit.thread:              ; preds = %bb.a, %bb.b, %compl
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_clear(ptr nofree noundef nonnull readonly captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #0 {
+define internal fastcc void @edit_clear(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !143
@@ -11445,7 +11451,7 @@ str_find_word_start.exit:                         ; preds = %.thread.split.i.i, 
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_history_at(ptr noundef nonnull %0, ptr noundef nonnull %1, i32 noundef range(i32 -1, 2) %2) unnamed_addr #0 {
+define internal fastcc void @edit_history_at(ptr noundef %0, ptr noundef nonnull %1, i32 noundef range(i32 -1, 2) %2) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
   %i.b = load i8, ptr %i.a, align 8, !tbaa !226, !range !136, !noundef !137
@@ -11657,7 +11663,7 @@ term_beep.exit:                                   ; preds = %bb.f, %history_get.
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_set_pos_at_rowcol(ptr noundef nonnull %0, ptr noundef nonnull %1, i64 noundef %2, i64 noundef %3) unnamed_addr #0 {
+define internal fastcc void @edit_set_pos_at_rowcol(ptr noundef %0, ptr noundef nonnull %1, i64 noundef %2, i64 noundef %3) unnamed_addr #0 {
 bb.a:
   %4 = alloca %struct.rowcol_s, align 8           ; 6 uses
   %i.a = alloca i64, align 8                      ; 5 uses
@@ -11704,7 +11710,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 32
   store i64 %i.aa, ptr %i.ac, align 8, !tbaa !223
-  call fastcc void @edit_refresh(ptr noundef %0, ptr noundef %1)
+  call fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef %1)
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -12031,7 +12037,7 @@ bb.o:                                             ; preds = %.thread98
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @edit_refresh_hint(ptr noundef nonnull %0, ptr noundef nonnull %1) unnamed_addr #0 {
+define internal fastcc void @edit_refresh_hint(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
   %i.b = load i8, ptr %i.a, align 8, !tbaa !174, !range !136, !noundef !137
@@ -12045,7 +12051,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.f, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  tail call fastcc void @edit_refresh(ptr noundef %0, ptr noundef %1)
+  tail call fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef %1)
   %i.g = load i8, ptr %i.a, align 8, !tbaa !174, !range !136, !noundef !137
   %i.h = trunc nuw i8 %i.g to i1
   br i1 %i.h, label %bb.y, label %bb.d
@@ -12069,7 +12075,7 @@ sbuf_string.exit:                                 ; preds = %bb.d, %bb.e
   %.0.i.i = phi ptr [ %spec.select.i.i, %bb.e ], [ null, %bb.d ]
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   %i.r = load i64, ptr %i.q, align 8, !tbaa !223
-  %i.s = tail call fastcc i64 @completions_generate(ptr noundef %0, ptr noundef %i.j, ptr noundef %.0.i.i, i64 noundef %i.r, i64 noundef 2)
+  %i.s = tail call fastcc i64 @completions_generate(ptr noundef nonnull %0, ptr noundef %i.j, ptr noundef %.0.i.i, i64 noundef %i.r, i64 noundef 2)
   %i.t = icmp eq i64 %i.s, 1
   br i1 %i.t, label %bb.f, label %completions_get_hint.exit.thread
 
@@ -12230,7 +12236,7 @@ bb.q:                                             ; preds = %bb.p
 
 sbuf_string.exit80:                               ; preds = %bb.p, %bb.q
   %.0.i.i79 = phi ptr [ %spec.select.i.i78, %bb.q ], [ null, %bb.p ]
-  %i.cd = tail call fastcc i64 @completions_generate(ptr noundef %0, ptr noundef %i.by, ptr noundef %.0.i.i79, i64 noundef %i.bx, i64 noundef 2)
+  %i.cd = tail call fastcc i64 @completions_generate(ptr noundef nonnull %0, ptr noundef %i.by, ptr noundef %.0.i.i79, i64 noundef %i.bx, i64 noundef 2)
   %i.ce = icmp eq i64 %i.cd, 1
   br i1 %i.ce, label %bb.r, label %sbuf_free.exit
 
@@ -12316,7 +12322,7 @@ completions_get_hint.exit.thread:                 ; preds = %bb.m, %bb.i, %bb.f,
   br i1 %i.dm, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %completions_get_hint.exit.thread
-  tail call fastcc void @edit_refresh(ptr noundef %0, ptr noundef %1)
+  tail call fastcc void @edit_refresh(ptr noundef nonnull %0, ptr noundef %1)
   br label %bb.y
 
 bb.y:                                             ; preds = %completions_get_hint.exit.thread, %bb.x, %bb.c

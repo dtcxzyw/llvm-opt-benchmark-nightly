@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/gromacs/original/checkpoint?download=true
-inline.NumInlined: 3794
-inline.NumDeleted: 2163
+inline.NumInlined: 3867
+inline.NumDeleted: 2200
 loop-unroll.NumCompletelyUnrolled: 16
 loop-unroll.NumRuntimeUnrolled: 2
 loop-unroll.NumUnrolled: 18
@@ -205,7 +205,7 @@ begin_hunk_0
 @.str.260 = private unnamed_addr constant [39 x i8] c"conversion of checkpoint to trajectory\00", align 1
 @.str.261 = private unnamed_addr constant [54 x i8] c"\0AWARNING: Checkpoint file is corrupted or truncated\0A\0A\00", align 1
 @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType = private unnamed_addr constant [3 x i8] c"\04\04\08", align 4
-@switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.89 = private unnamed_addr constant [3 x ptr] [ptr @_Z7xdr_intP3XDRPi, ptr @_Z9xdr_floatP3XDRPf, ptr @_Z10xdr_doubleP3XDRPd], align 8
+@switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.93 = private unnamed_addr constant [3 x ptr] [ptr @_Z7xdr_intP3XDRPi, ptr @_Z9xdr_floatP3XDRPf, ptr @_Z10xdr_doubleP3XDRPd], align 8
 
 ; Function Attrs: mustprogress uwtable
 define weak_odr void @_ZN3gmx22readKvtCheckpointValueIlEEvNS_6compat8not_nullIPT_EESt17basic_string_viewIcSt11char_traitsIcEES9_RKNS_18KeyValueTreeObjectE(ptr %0, i64 %1, ptr %2, i64 %3, ptr %4, ptr noundef nonnull align 8 dereferenceable(72) %5) local_unnamed_addr #0 comdat personality ptr @__gxx_personality_v0 {
@@ -608,7 +608,7 @@ bb.w:                                             ; preds = %bb.u
   br i1 %.not73.i.i.i, label %bb.z, label %bb.y
 
 bb.x:                                             ; preds = %bb.o
-  call fastcc void @_ZL13listXdrVectorI16StateEnergyEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef 0, i32 noundef %i.at, i32 noundef %i.ar, ptr noundef %4)
+  call fastcc void @_ZL13listXdrVectorI16StateEnergyEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef 0, i32 noundef %i.at, i32 noundef %i.ar, ptr noundef nonnull %4)
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %.split.i.i.i
@@ -1011,7 +1011,7 @@ _ZL25convertArrayRealPrecisionPKcPfi.exit.i.i:    ; preds = %.lr.ph.i.i.i, %midd
 
 bb.cb:                                            ; preds = %bb.bq
   %i.hk = load i32, ptr %i.c, align 4, !tbaa !36
-  call fastcc void @_ZL13listXdrVectorI16StateEnergyEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef 9, i32 noundef %i.hk, i32 noundef %i.fh, ptr noundef %4)
+  call fastcc void @_ZL13listXdrVectorI16StateEnergyEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef 9, i32 noundef %i.hk, i32 noundef %i.fh, ptr noundef nonnull %4)
   br label %.critedge.i.i
 
 .critedge.i.i:                                    ; preds = %bb.cb, %_ZL25convertArrayRealPrecisionPKcPfi.exit.i.i, %_ZL7xdrProc11XdrDataType.exit.thread.i.i, %_ZL13sizeOfXdrType11XdrDataType.exit.thread.i.i, %bb.bp
@@ -1414,7 +1414,7 @@ _ZNSt6vectorIcSaIcEEC2EmRKS0_.exit.i.i.i.i.i:     ; preds = %.noexc.i.i.i.i.i, %
 
 switch.lookup206:                                 ; preds = %_ZNSt6vectorIcSaIcEEC2EmRKS0_.exit.i.i.i.i.i
   %i.lb = zext nneg i32 %i.kl to i64
-  %switch.gep207 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.89, i64 %i.lb
+  %switch.gep207 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.93, i64 %i.lb
   %switch.load208 = load ptr, ptr %switch.gep207, align 8
   %i.lc = invoke noundef i32 @_Z10xdr_vectorP3XDRPcjjPFiS0_PvzE(ptr noundef %i.la, ptr noundef %.sroa.035.0.i.i.i.i.i, i32 noundef %i.kn, i32 noundef %switch.ext, ptr noundef nonnull %switch.load208)
           to label %bb.bj unwind label %bb.bk     ; 0 uses
@@ -1522,7 +1522,7 @@ _ZNSt6vectorIcSaIcEEC2EmRKS0_.exit.i.i.i.i.1.i:   ; preds = %.noexc.i.i.i.i.1.i,
 
 switch.lookup213:                                 ; preds = %_ZNSt6vectorIcSaIcEEC2EmRKS0_.exit.i.i.i.i.1.i
   %i.ma = zext nneg i32 %i.ln to i64
-  %switch.gep214 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.89, i64 %i.ma
+  %switch.gep214 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.93, i64 %i.ma
   %switch.load215 = load ptr, ptr %switch.gep214, align 8
   %i.mb = invoke noundef i32 @_Z10xdr_vectorP3XDRPcjjPFiS0_PvzE(ptr noundef %i.lz, ptr noundef %.sroa.035.0.i.i.i.i.1.i, i32 noundef %i.lp, i32 noundef %switch.ext212, ptr noundef nonnull %switch.load215)
           to label %bb.bu unwind label %bb.bk     ; 0 uses
@@ -1607,7 +1607,7 @@ _ZNSt6vectorIcSaIcEEC2EmRKS0_.exit.i.i.i.i.2.i:   ; preds = %.noexc.i.i.i.i.2.i,
 
 switch.lookup220:                                 ; preds = %_ZNSt6vectorIcSaIcEEC2EmRKS0_.exit.i.i.i.i.2.i
   %i.mw = zext nneg i32 %i.mj to i64
-  %switch.gep221 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.89, i64 %i.mw
+  %switch.gep221 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.93, i64 %i.mw
   %switch.load222 = load ptr, ptr %switch.gep221, align 8
   %i.mx = invoke noundef i32 @_Z10xdr_vectorP3XDRPcjjPFiS0_PvzE(ptr noundef %i.mv, ptr noundef %.sroa.035.0.i.i.i.i.2.i, i32 noundef %i.ml, i32 noundef %switch.ext219, ptr noundef nonnull %switch.load222)
           to label %bb.cc unwind label %bb.bk     ; 0 uses
@@ -2010,7 +2010,7 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  %.1.i = phi i32 [ 0, %bb.g ], [ -1, %bb.f ]
+  %.1.i = phi i32 [ -1, %bb.f ], [ 0, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #24
   br label %_ZL11doVectorLowIfN3gmx9AllocatorIfNS0_20HostAllocationPolicyEEE10StateEntryEiPNS0_13XdrSerializerET1_lPPT_PSt6vectorIS8_T0_EP8_IO_FILE14CptElementType.exit
 
@@ -2147,7 +2147,7 @@ bb.s:                                             ; preds = %bb.p
   unreachable
 
 bb.t:                                             ; preds = %bb.g
-  call fastcc void @_ZL13listXdrVectorI10StateEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef %1, i32 noundef %i.l, i32 noundef %i.j, ptr noundef %4, i32 noundef 0)
+  call fastcc void @_ZL13listXdrVectorI10StateEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef %1, i32 noundef %i.l, i32 noundef %i.j, ptr noundef nonnull %4, i32 noundef 0)
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %.split.i
@@ -2490,7 +2490,7 @@ _ZL25convertArrayRealPrecisionPKcPfi.exit:        ; preds = %.lr.ph.i, %middle.b
 
 bb.ah:                                            ; preds = %bb.n
   %i.cl = load i32, ptr %i.a, align 4, !tbaa !36
-  call fastcc void @_ZL13listXdrVectorI10StateEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef %0, i32 noundef %1, i32 noundef %i.cl, i32 noundef %i.u, ptr noundef %5, i32 noundef %6)
+  call fastcc void @_ZL13listXdrVectorI10StateEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef %0, i32 noundef %1, i32 noundef %i.cl, i32 noundef %i.u, ptr noundef nonnull %5, i32 noundef %6)
   br label %.critedge
 
 .critedge:                                        ; preds = %_ZL7xdrProc11XdrDataType.exit.thread, %_ZL13sizeOfXdrType11XdrDataType.exit.thread, %bb.ah, %_ZL25convertArrayRealPrecisionPKcPfi.exit, %bb.m
@@ -2518,7 +2518,7 @@ declare noundef ptr @_Z17enumValueToString11XdrDataType(i32 noundef) local_unnam
 declare noundef i32 @_Z10xdr_vectorP3XDRPcjjPFiS0_PvzE(ptr noundef, ptr noundef, i32 noundef, i32 noundef, ptr noundef) local_unnamed_addr #8
 
 ; Function Attrs: mustprogress uwtable
-define internal fastcc void @_ZL13listXdrVectorI10StateEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, ptr noundef nonnull %4, i32 noundef range(i32 0, 4) %5) unnamed_addr #0 personality ptr @__gxx_personality_v0 {
+define internal fastcc void @_ZL13listXdrVectorI10StateEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, ptr noundef %4, i32 noundef range(i32 0, 4) %5) unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = icmp ult i32 %3, 3
   br i1 %i.a, label %switch.lookup, label %bb.b
@@ -2555,12 +2555,16 @@ _ZNSt6vectorIcSaIcEEC2EmRKS0_.exit:               ; preds = %.noexc, %switch.loo
 
 switch.lookup1:                                   ; preds = %_ZNSt6vectorIcSaIcEEC2EmRKS0_.exit
   %i.k = zext nneg i32 %3 to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.89, i64 %i.k
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.93, i64 %i.k
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.l = invoke noundef i32 @_Z10xdr_vectorP3XDRPcjjPFiS0_PvzE(ptr noundef %i.j, ptr noundef %.sroa.035.0, i32 noundef %2, i32 noundef %switch.ext, ptr noundef nonnull %switch.load3)
-          to label %bb.c unwind label %bb.d       ; 0 uses
+          to label %6 unwind label %bb.d          ; 0 uses
 
-bb.c:                                             ; preds = %switch.lookup1
+6:                                                ; preds = %switch.lookup1
+  %.not = icmp eq ptr %4, null
+  br i1 %.not, label %bb.j, label %bb.c
+
+bb.c:                                             ; preds = %6
   switch i32 %3, label %default.unreachable43 [
     i32 0, label %bb.e
     i32 1, label %bb.f
@@ -2606,7 +2610,7 @@ bb.i:                                             ; preds = %bb.c
 default.unreachable43:                            ; preds = %bb.c
   unreachable
 
-bb.j:                                             ; preds = %bb.e, %bb.h, %bb.g, %bb.i
+bb.j:                                             ; preds = %bb.e, %bb.h, %bb.g, %bb.i, %6
   %.not.i.i.i = icmp eq ptr %.sroa.035.0, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIcSaIcEED2Ev.exit, label %bb.k
 
@@ -3009,7 +3013,7 @@ _ZL25convertArrayRealPrecisionPKcPdi.exit:        ; preds = %.lr.ph.i, %middle.b
 
 bb.af:                                            ; preds = %bb.l
   %i.cm = load i32, ptr %i.a, align 4, !tbaa !36
-  call fastcc void @_ZL13listXdrVectorI10StateEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef %0, i32 noundef %1, i32 noundef %i.cm, i32 noundef %i.u, ptr noundef %5, i32 noundef 1)
+  call fastcc void @_ZL13listXdrVectorI10StateEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef %0, i32 noundef %1, i32 noundef %i.cm, i32 noundef %i.u, ptr noundef nonnull %5, i32 noundef 1)
   br label %.critedge
 
 .critedge:                                        ; preds = %_ZL7xdrProc11XdrDataType.exit.thread, %_ZL13sizeOfXdrType11XdrDataType.exit, %bb.af, %_ZL25convertArrayRealPrecisionPKcPdi.exit, %bb.k
@@ -3412,7 +3416,7 @@ _ZNSt6vectorIcSaIcEEC2EmRKS0_.exit:               ; preds = %.noexc, %switch.loo
 
 switch.lookup1:                                   ; preds = %_ZNSt6vectorIcSaIcEEC2EmRKS0_.exit
   %i.k = zext nneg i32 %3 to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.89, i64 %i.k
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.93, i64 %i.k
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.l = invoke noundef i32 @_Z10xdr_vectorP3XDRPcjjPFiS0_PvzE(ptr noundef %i.j, ptr noundef %.sroa.035.0, i32 noundef %2, i32 noundef %switch.ext, ptr noundef nonnull %switch.load3)
           to label %bb.c unwind label %bb.d       ; 0 uses
@@ -3815,7 +3819,7 @@ bb.u:                                             ; preds = %_ZSt4copyIN9__gnu_c
 }
 
 ; Function Attrs: mustprogress uwtable
-define internal fastcc void @_ZL13listXdrVectorI16StateEnergyEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, ptr noundef nonnull %4) unnamed_addr #0 personality ptr @__gxx_personality_v0 {
+define internal fastcc void @_ZL13listXdrVectorI16StateEnergyEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, ptr noundef %4) unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = icmp ult i32 %3, 3
   br i1 %i.a, label %switch.lookup, label %bb.b
@@ -3852,12 +3856,16 @@ _ZNSt6vectorIcSaIcEEC2EmRKS0_.exit:               ; preds = %.noexc, %switch.loo
 
 switch.lookup1:                                   ; preds = %_ZNSt6vectorIcSaIcEEC2EmRKS0_.exit
   %i.k = zext nneg i32 %3 to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.89, i64 %i.k
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.93, i64 %i.k
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.l = invoke noundef i32 @_Z10xdr_vectorP3XDRPcjjPFiS0_PvzE(ptr noundef %i.j, ptr noundef %.sroa.035.0, i32 noundef %2, i32 noundef %switch.ext, ptr noundef nonnull %switch.load3)
-          to label %bb.c unwind label %bb.d       ; 0 uses
+          to label %5 unwind label %bb.d          ; 0 uses
 
-bb.c:                                             ; preds = %switch.lookup1
+5:                                                ; preds = %switch.lookup1
+  %.not = icmp eq ptr %4, null
+  br i1 %.not, label %bb.h, label %bb.c
+
+bb.c:                                             ; preds = %5
   %i.m = sext i32 %1 to i64
   %i.n = getelementptr inbounds nuw [8 x i8], ptr @_ZZL17enumValueToString16StateEnergyEntryE21stateEnergyEntryNames, i64 %i.m
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !35   ; 3 uses
@@ -3888,7 +3896,7 @@ bb.g:                                             ; preds = %bb.c
 default.unreachable42:                            ; preds = %bb.c
   unreachable
 
-bb.h:                                             ; preds = %bb.e, %bb.f, %bb.g
+bb.h:                                             ; preds = %bb.e, %bb.f, %bb.g, %5
   %.not.i.i.i = icmp eq ptr %.sroa.035.0, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIcSaIcEED2Ev.exit, label %bb.i
 
@@ -4225,7 +4233,7 @@ _ZL25convertArrayRealPrecisionPKcPdi.exit:        ; preds = %.lr.ph.i, %middle.b
 
 bb.af:                                            ; preds = %bb.l
   %i.cm = load i32, ptr %i.a, align 4, !tbaa !36
-  call fastcc void @_ZL13listXdrVectorI16StateEnergyEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef %0, i32 noundef %1, i32 noundef %i.cm, i32 noundef %i.u, ptr noundef %5)
+  call fastcc void @_ZL13listXdrVectorI16StateEnergyEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef %0, i32 noundef %1, i32 noundef %i.cm, i32 noundef %i.u, ptr noundef nonnull %5)
   br label %.critedge
 
 .critedge:                                        ; preds = %_ZL7xdrProc11XdrDataType.exit.thread, %_ZL13sizeOfXdrType11XdrDataType.exit, %bb.af, %_ZL25convertArrayRealPrecisionPKcPdi.exit, %bb.k
@@ -4628,7 +4636,7 @@ _ZNSt6vectorIcSaIcEEC2EmRKS0_.exit.i.i.i:         ; preds = %.noexc.i.i.i, %swit
 
 switch.lookup14:                                  ; preds = %_ZNSt6vectorIcSaIcEEC2EmRKS0_.exit.i.i.i
   %i.bs = zext nneg i32 %i.j to i64
-  %switch.gep15 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.89, i64 %i.bs
+  %switch.gep15 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.93, i64 %i.bs
   %switch.load16 = load ptr, ptr %switch.gep15, align 8
   %i.bt = invoke noundef i32 @_Z10xdr_vectorP3XDRPcjjPFiS0_PvzE(ptr noundef %i.br, ptr noundef %.sroa.035.0.i.i.i, i32 noundef %i.l, i32 noundef %switch.ext, ptr noundef nonnull %switch.load16)
           to label %bb.s unwind label %bb.t       ; 0 uses
@@ -5031,7 +5039,7 @@ bb.s:                                             ; preds = %bb.r
 
 bb.t:                                             ; preds = %bb.i
   %i.ak = load i32, ptr %i.a, align 4, !tbaa !36
-  call fastcc void @_ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef %0, i32 noundef %1, i32 noundef %i.ak, i32 noundef %i.l, ptr noundef %4)
+  call fastcc void @_ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef %0, i32 noundef %1, i32 noundef %i.ak, i32 noundef %i.l, ptr noundef nonnull %4)
   br label %bb.u
 
 bb.u:                                             ; preds = %.split, %bb.t
@@ -5055,7 +5063,7 @@ bb.x:                                             ; preds = %bb.g, %bb.v
 }
 
 ; Function Attrs: mustprogress uwtable
-define internal fastcc void @_ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, ptr noundef nonnull %4) unnamed_addr #0 personality ptr @__gxx_personality_v0 {
+define internal fastcc void @_ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef nonnull %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, ptr noundef %4) unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = icmp ult i32 %3, 3
   br i1 %i.a, label %switch.lookup, label %bb.b
@@ -5092,12 +5100,16 @@ _ZNSt6vectorIcSaIcEEC2EmRKS0_.exit:               ; preds = %.noexc, %switch.loo
 
 switch.lookup1:                                   ; preds = %_ZNSt6vectorIcSaIcEEC2EmRKS0_.exit
   %i.k = zext nneg i32 %3 to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.89, i64 %i.k
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType.93, i64 %i.k
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.l = invoke noundef i32 @_Z10xdr_vectorP3XDRPcjjPFiS0_PvzE(ptr noundef %i.j, ptr noundef %.sroa.035.0, i32 noundef %2, i32 noundef %switch.ext, ptr noundef nonnull %switch.load3)
-          to label %bb.c unwind label %bb.d       ; 0 uses
+          to label %5 unwind label %bb.d          ; 0 uses
 
-bb.c:                                             ; preds = %switch.lookup1
+5:                                                ; preds = %switch.lookup1
+  %.not = icmp eq ptr %4, null
+  br i1 %.not, label %bb.h, label %bb.c
+
+bb.c:                                             ; preds = %5
   %i.m = sext i32 %1 to i64
   %i.n = getelementptr inbounds nuw [8 x i8], ptr @_ZZL17enumValueToString13StateFepEntryE18stateFepEntryNames, i64 %i.m
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !35   ; 3 uses
@@ -5128,7 +5140,7 @@ bb.g:                                             ; preds = %bb.c
 default.unreachable42:                            ; preds = %bb.c
   unreachable
 
-bb.h:                                             ; preds = %bb.e, %bb.f, %bb.g
+bb.h:                                             ; preds = %bb.e, %bb.f, %bb.g, %5
   %.not.i.i.i = icmp eq ptr %.sroa.035.0, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIcSaIcEED2Ev.exit, label %bb.i
 
@@ -5403,7 +5415,7 @@ _ZL25convertArrayRealPrecisionPKcPfi.exit:        ; preds = %.lr.ph.i, %middle.b
 
 bb.y:                                             ; preds = %bb.i
   %i.bs = load i32, ptr %i.a, align 4, !tbaa !36
-  call fastcc void @_ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef %0, i32 noundef %1, i32 noundef %i.bs, i32 noundef %i.l, ptr noundef %4)
+  call fastcc void @_ZL13listXdrVectorI13StateFepEntryEiPN3gmx13XdrSerializerET_i11XdrDataTypeP8_IO_FILE14CptElementType(ptr noundef %0, i32 noundef %1, i32 noundef %i.bs, i32 noundef %i.l, ptr noundef nonnull %4)
   br label %.critedge
 
 .critedge:                                        ; preds = %_ZL7xdrProc11XdrDataType.exit.thread, %_ZL13sizeOfXdrType11XdrDataType.exit.thread, %bb.y, %_ZL25convertArrayRealPrecisionPKcPfi.exit, %bb.h

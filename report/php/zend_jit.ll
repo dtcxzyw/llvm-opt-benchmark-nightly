@@ -205,7 +205,7 @@ zend_jit_trace_get_exit_addr.exit63:              ; preds = %bb.u, %bb.v
   br i1 %.not54, label %.critedge, label %bb.w
 
 bb.w:                                             ; preds = %zend_jit_trace_get_exit_addr.exit63
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.bo, i8 noundef zeroext %spec.select, ptr noundef %.0.i62)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.bo, i8 noundef zeroext %spec.select, ptr noundef nonnull %.0.i62)
   %i.cj = and i32 %i.b, %i.bu
   %i.ck = icmp ne i32 %i.cj, 0
   tail call void @llvm.assume(i1 %i.ck)
@@ -501,7 +501,7 @@ bb.w:                                             ; preds = %bb.v
   br i1 %or.cond10, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
-  call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.dt, i8 noundef zeroext %12, ptr noundef %.0226)
+  call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.dt, i8 noundef zeroext %12, ptr noundef nonnull %.0226)
   %i.dw = shl nuw i32 1, %i.cq
   %i.dx = and i32 %.1221, -2048
   %i.dy = or i32 %i.dx, %i.dw
@@ -904,7 +904,7 @@ bb.ai:                                            ; preds = %bb.ah
   br label %bb.am
 
 bb.aj:                                            ; preds = %bb.ah, %bb.ag
-  %i.ej = tail call fastcc i32 @zend_jit_class_guard(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %.0523, ptr noundef %12)
+  %i.ej = tail call fastcc i32 @zend_jit_class_guard(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %.0523, ptr noundef nonnull %12)
   %.not563 = icmp eq i32 %i.ej, 0
   br i1 %.not563, label %.critedge, label %bb.ak
 
@@ -1307,7 +1307,7 @@ zend_jit_trace_get_exit_addr.exit685:             ; preds = %bb.cu, %bb.cv
   br i1 %.not572.not, label %.critedge, label %bb.cw
 
 bb.cw:                                            ; preds = %zend_jit_trace_get_exit_addr.exit685
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.0533764, i8 noundef zeroext %13, ptr noundef %.0.i684)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.0533764, i8 noundef zeroext %13, ptr noundef nonnull %.0.i684)
   %i.px = shl nuw i32 1, %i.fo                    ; 2 uses
   %i.py = or i32 %i.px, -1073741824               ; 2 uses
   %i.pz = and i32 %i.px, 1024
@@ -1710,7 +1710,7 @@ bb.ai:                                            ; preds = %bb.ah
   br label %bb.am
 
 bb.aj:                                            ; preds = %bb.ah, %bb.ag
-  %i.ed = tail call fastcc i32 @zend_jit_class_guard(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %.0527, ptr noundef %15)
+  %i.ed = tail call fastcc i32 @zend_jit_class_guard(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %.0527, ptr noundef nonnull %15)
   %.not567 = icmp eq i32 %i.ed, 0
   br i1 %.not567, label %.critedge, label %bb.ak
 
@@ -2113,7 +2113,7 @@ zend_jit_trace_get_exit_addr.exit714:             ; preds = %bb.dj, %bb.dk
   br i1 %.not580.not, label %.critedge, label %bb.dl
 
 bb.dl:                                            ; preds = %zend_jit_trace_get_exit_addr.exit714
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.1544772, i8 noundef zeroext %16, ptr noundef %.0.i713)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.1544772, i8 noundef zeroext %16, ptr noundef nonnull %.0.i713)
   %i.sx = shl nuw i32 1, %i.fi                    ; 2 uses
   %i.sy = or i32 %i.sx, -1073741824               ; 2 uses
   %i.sz = and i32 %i.sx, 1024
@@ -2516,7 +2516,7 @@ bb.aq:                                            ; preds = %bb.ap
   br label %bb.au
 
 bb.ar:                                            ; preds = %bb.ap, %bb.ao
-  %i.gc = tail call fastcc i32 @zend_jit_class_guard(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %.0451, ptr noundef %16)
+  %i.gc = tail call fastcc i32 @zend_jit_class_guard(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %.0451, ptr noundef nonnull %16)
   %.not483 = icmp eq i32 %i.gc, 0
   br i1 %.not483, label %.critedge, label %bb.as
 
@@ -2919,7 +2919,7 @@ bb.ax:                                            ; preds = %bb.aw
   br label %bb.bb
 
 bb.ay:                                            ; preds = %bb.aw, %bb.av
-  %i.hj = tail call fastcc i32 @zend_jit_class_guard(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %.0713, ptr noundef %13)
+  %i.hj = tail call fastcc i32 @zend_jit_class_guard(ptr noundef %0, ptr noundef nonnull %1, i32 noundef %.0713, ptr noundef nonnull %13)
   %.not762 = icmp eq i32 %i.hj, 0
   br i1 %.not762, label %.critedge, label %bb.az
 
@@ -3322,7 +3322,7 @@ bb.am:                                            ; preds = %bb.al
   br i1 %.not837, label %bb.ao, label %bb.an
 
 bb.an:                                            ; preds = %bb.am
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.bz, i8 noundef zeroext 10, ptr noundef %.0751)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.bz, i8 noundef zeroext 10, ptr noundef nonnull %.0751)
   br label %jit_Z_PTR.exit
 
 bb.ao:                                            ; preds = %bb.am
@@ -3366,7 +3366,7 @@ jit_ADD_OFFSET.exit:                              ; preds = %bb.ap, %bb.aq
   br i1 %.not837, label %bb.as, label %bb.ar
 
 bb.ar:                                            ; preds = %jit_ADD_OFFSET.exit
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.et, i8 noundef zeroext 4, ptr noundef %.0751)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.et, i8 noundef zeroext 4, ptr noundef nonnull %.0751)
   br label %bb.at
 
 bb.as:                                            ; preds = %jit_ADD_OFFSET.exit
@@ -3405,7 +3405,7 @@ bb.av:                                            ; preds = %bb.au
   br i1 %.not836, label %bb.ax, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.bz, i8 noundef zeroext 4, ptr noundef %.0751)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.bz, i8 noundef zeroext 4, ptr noundef nonnull %.0751)
   br label %bb.ay
 
 bb.ax:                                            ; preds = %bb.av
@@ -3769,7 +3769,7 @@ bb.ck:                                            ; preds = %bb.cj
   br i1 %.not822, label %bb.cm, label %bb.cl
 
 bb.cl:                                            ; preds = %bb.ck
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.bz, i8 noundef zeroext 10, ptr noundef %.0734)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.bz, i8 noundef zeroext 10, ptr noundef nonnull %.0734)
   br label %jit_Z_PTR.exit883
 
 bb.cm:                                            ; preds = %bb.ck
@@ -3813,7 +3813,7 @@ jit_ADD_OFFSET.exit887:                           ; preds = %bb.cn, %bb.co
   br i1 %.not822, label %bb.cq, label %bb.cp
 
 bb.cp:                                            ; preds = %jit_ADD_OFFSET.exit887
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.lu, i8 noundef zeroext 4, ptr noundef %.0734)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.lu, i8 noundef zeroext 4, ptr noundef nonnull %.0734)
   br label %bb.cr
 
 bb.cq:                                            ; preds = %jit_ADD_OFFSET.exit887
@@ -3852,7 +3852,7 @@ bb.ct:                                            ; preds = %bb.cs
   br i1 %.not821, label %bb.cv, label %bb.cu
 
 bb.cu:                                            ; preds = %bb.ct
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.bz, i8 noundef zeroext 6, ptr noundef %.0734)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %i.bz, i8 noundef zeroext 6, ptr noundef nonnull %.0734)
   br label %jit_Z_PTR.exit890
 
 bb.cv:                                            ; preds = %bb.ct
@@ -4193,7 +4193,7 @@ bb.ee:                                            ; preds = %bb.ec
   br i1 %.not797, label %bb.eg, label %bb.ef
 
 bb.ef:                                            ; preds = %bb.ee
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.2749, i8 noundef zeroext 4, ptr noundef %.0767)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.2749, i8 noundef zeroext 4, ptr noundef nonnull %.0767)
   br label %bb.eh
 
 bb.eg:                                            ; preds = %bb.ee
@@ -4302,7 +4302,7 @@ bb.er:                                            ; preds = %bb.ep
   br i1 %.not803, label %bb.et, label %bb.es
 
 bb.es:                                            ; preds = %bb.er
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.2749, i8 noundef zeroext 6, ptr noundef %.0767)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.2749, i8 noundef zeroext 6, ptr noundef nonnull %.0767)
   br label %jit_Z_PTR.exit911
 
 bb.et:                                            ; preds = %bb.er
@@ -4634,7 +4634,7 @@ bb.gc:                                            ; preds = %bb.gb
   br i1 %.not813, label %bb.ge, label %bb.gd
 
 bb.gd:                                            ; preds = %bb.gc
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.3750, i8 noundef zeroext 0, ptr noundef %.0767)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.3750, i8 noundef zeroext 0, ptr noundef nonnull %.0767)
   br label %bb.gh
 
 bb.ge:                                            ; preds = %bb.gc
@@ -5037,7 +5037,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not40, label %bb.j, label %bb.f, !prof !80
 
 bb.f:                                             ; preds = %bb.e
-  tail call fastcc void @zend_jit_throw_inc_ref_error(ptr noundef %i.n)
+  tail call fastcc void @zend_jit_throw_inc_ref_error(ptr noundef nonnull %i.n)
   store i64 9223372036854775807, ptr %i.a, align 8, !tbaa !72
   store i32 4, ptr %i.c, align 8, !tbaa !72
   br label %bb.j
@@ -5126,7 +5126,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not40, label %bb.j, label %bb.f, !prof !80
 
 bb.f:                                             ; preds = %bb.e
-  tail call fastcc void @zend_jit_throw_dec_ref_error(ptr noundef %i.n)
+  tail call fastcc void @zend_jit_throw_dec_ref_error(ptr noundef nonnull %i.n)
   store i64 -9223372036854775808, ptr %i.a, align 8, !tbaa !72
   store i32 4, ptr %i.c, align 8, !tbaa !72
   br label %bb.j
@@ -5213,7 +5213,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not31, label %bb.i, label %bb.f, !prof !80
 
 bb.f:                                             ; preds = %bb.e
-  tail call fastcc void @zend_jit_throw_inc_ref_error(ptr noundef %i.n)
+  tail call fastcc void @zend_jit_throw_inc_ref_error(ptr noundef nonnull %i.n)
   br label %.sink.split
 
 bb.g:                                             ; preds = %bb.d, %bb.c
@@ -5280,7 +5280,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not31, label %bb.i, label %bb.f, !prof !80
 
 bb.f:                                             ; preds = %bb.e
-  tail call fastcc void @zend_jit_throw_dec_ref_error(ptr noundef %i.n)
+  tail call fastcc void @zend_jit_throw_dec_ref_error(ptr noundef nonnull %i.n)
   br label %.sink.split
 
 bb.g:                                             ; preds = %bb.d, %bb.c
@@ -5419,7 +5419,7 @@ bb.d:                                             ; preds = %.lr.ph
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @zend_jit_throw_inc_ref_error(ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #0 {
+define internal fastcc void @zend_jit_throw_inc_ref_error(ptr nofree noundef readonly captures(none) %0) unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 3 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
@@ -5486,7 +5486,7 @@ declare void @zend_type_error(ptr noundef, ...) local_unnamed_addr #4
 declare i32 @zend_unmangle_property_name_ex(ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #4
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @zend_jit_throw_dec_ref_error(ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #0 {
+define internal fastcc void @zend_jit_throw_dec_ref_error(ptr nofree noundef readonly captures(none) %0) unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 3 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
@@ -5889,18 +5889,22 @@ bb.g:                                             ; preds = %bb.e, %bb.f, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @jit_guard_Z_TYPE(ptr noundef nonnull %0, i64 noundef %1, i8 noundef zeroext %2, ptr noundef nonnull %3) unnamed_addr #0 {
+define internal fastcc void @jit_guard_Z_TYPE(ptr noundef nonnull %0, i64 noundef %1, i8 noundef zeroext %2, ptr noundef %3) unnamed_addr #0 {
 bb.a:
   %i.a = tail call fastcc i32 @jit_Z_TYPE(ptr noundef nonnull %0, i64 noundef %1) ; 2 uses
   %.not = icmp eq i8 %2, 0
-  br i1 %.not, label %bb.e, label %bb.b
+  br i1 %.not, label %9, label %4
 
-bb.b:                                             ; preds = %bb.a
-  %4 = tail call i32 @ir_const_u8(ptr noundef nonnull %0, i8 noundef zeroext %2) #34
-  %5 = tail call i32 @ir_fold2(ptr noundef nonnull %0, i32 noundef 270, i32 noundef %i.a, i32 noundef %4) #34
-  %6 = ptrtoint ptr %3 to i64                     ; 2 uses
+4:                                                ; preds = %bb.a
+  %5 = tail call i32 @ir_const_u8(ptr noundef nonnull %0, i8 noundef zeroext %2) #34
+  %6 = tail call i32 @ir_fold2(ptr noundef nonnull %0, i32 noundef 270, i32 noundef %i.a, i32 noundef %5) #34
+  %7 = ptrtoint ptr %3 to i64                     ; 2 uses
+  %8 = icmp eq ptr %3, null
+  br i1 %8, label %jit_CONST_ADDR.exit, label %bb.b
+
+bb.b:                                             ; preds = %4
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 1056
-  %i.c = tail call ptr @zend_hash_index_lookup(ptr noundef nonnull %i.b, i64 noundef %6) #34 ; 3 uses
+  %i.c = tail call ptr @zend_hash_index_lookup(ptr noundef nonnull %i.b, i64 noundef %7) #34 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
   %i.e = load i8, ptr %i.d, align 8, !tbaa !72
   %i.f = icmp eq i8 %i.e, 4
@@ -5912,21 +5916,25 @@ bb.c:                                             ; preds = %bb.b
   br label %jit_CONST_ADDR.exit
 
 bb.d:                                             ; preds = %bb.b
-  %i.i = tail call i32 @ir_unique_const_addr(ptr noundef nonnull %0, i64 noundef %6) #34 ; 2 uses
+  %i.i = tail call i32 @ir_unique_const_addr(ptr noundef nonnull %0, i64 noundef %7) #34 ; 2 uses
   %i.j = sext i32 %i.i to i64
   store i64 %i.j, ptr %i.c, align 8, !tbaa !72
   store i32 4, ptr %i.d, align 8, !tbaa !72
   br label %jit_CONST_ADDR.exit
 
-jit_CONST_ADDR.exit:                              ; preds = %bb.c, %bb.d
-  %.0.i = phi i32 [ %i.i, %bb.d ], [ %i.h, %bb.c ]
-  tail call void @_ir_GUARD(ptr noundef nonnull %0, i32 noundef %5, i32 noundef %.0.i) #34
+jit_CONST_ADDR.exit:                              ; preds = %4, %bb.c, %bb.d
+  %.0.i = phi i32 [ -1, %4 ], [ %i.h, %bb.c ], [ %i.i, %bb.d ]
+  tail call void @_ir_GUARD(ptr noundef nonnull %0, i32 noundef %6, i32 noundef %.0.i) #34
   br label %bb.h
 
-bb.e:                                             ; preds = %bb.a
-  %7 = ptrtoint ptr %3 to i64                     ; 2 uses
+9:                                                ; preds = %bb.a
+  %10 = ptrtoint ptr %3 to i64                    ; 2 uses
+  %11 = icmp eq ptr %3, null
+  br i1 %11, label %jit_CONST_ADDR.exit15, label %bb.e
+
+bb.e:                                             ; preds = %9
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 1056
-  %i.l = tail call ptr @zend_hash_index_lookup(ptr noundef nonnull %i.k, i64 noundef %7) #34 ; 3 uses
+  %i.l = tail call ptr @zend_hash_index_lookup(ptr noundef nonnull %i.k, i64 noundef %10) #34 ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 8 ; 2 uses
   %i.n = load i8, ptr %i.m, align 8, !tbaa !72
   %i.o = icmp eq i8 %i.n, 4
@@ -5938,14 +5946,14 @@ bb.f:                                             ; preds = %bb.e
   br label %jit_CONST_ADDR.exit15
 
 bb.g:                                             ; preds = %bb.e
-  %i.r = tail call i32 @ir_unique_const_addr(ptr noundef nonnull %0, i64 noundef %7) #34 ; 2 uses
+  %i.r = tail call i32 @ir_unique_const_addr(ptr noundef nonnull %0, i64 noundef %10) #34 ; 2 uses
   %i.s = sext i32 %i.r to i64
   store i64 %i.s, ptr %i.l, align 8, !tbaa !72
   store i32 4, ptr %i.m, align 8, !tbaa !72
   br label %jit_CONST_ADDR.exit15
 
-jit_CONST_ADDR.exit15:                            ; preds = %bb.f, %bb.g
-  %.0.i13 = phi i32 [ %i.r, %bb.g ], [ %i.q, %bb.f ]
+jit_CONST_ADDR.exit15:                            ; preds = %9, %bb.f, %bb.g
+  %.0.i13 = phi i32 [ -1, %9 ], [ %i.q, %bb.f ], [ %i.r, %bb.g ]
   tail call void @_ir_GUARD_NOT(ptr noundef nonnull %0, i32 noundef %i.a, i32 noundef %.0.i13) #34
   br label %bb.h
 
@@ -6348,7 +6356,7 @@ zval_ptr_dtor_nogc.exit:                          ; preds = %bb.i, %bb.h, %bb.g,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 2) i32 @zend_jit_class_guard(ptr noundef nonnull %0, ptr noundef %1, i32 noundef range(i32 1, 0) %2, ptr noundef nonnull %3) unnamed_addr #0 {
+define internal fastcc range(i32 0, 2) i32 @zend_jit_class_guard(ptr noundef nonnull %0, ptr noundef %1, i32 noundef range(i32 1, 0) %2, ptr noundef %3) unnamed_addr #0 {
 bb.a:
   %i.a = tail call fastcc i32 @zend_jit_trace_get_exit_point(ptr noundef %1, i32 noundef 0) ; 4 uses
   %i.b = load ptr, ptr @zend_jit_traces, align 8, !tbaa !73
@@ -6403,26 +6411,30 @@ jit_ADD_OFFSET.exit:                              ; preds = %bb.e, %bb.f
   %i.x = tail call i32 @ir_fold2(ptr noundef nonnull %0, i32 noundef 1562, i32 noundef %2, i32 noundef %.0.i.i) #34
   %i.y = tail call i32 @_ir_LOAD(ptr noundef nonnull %0, i32 noundef 6, i32 noundef %i.x) #34
   %i.z = ptrtoint ptr %3 to i64                   ; 2 uses
-  %4 = tail call ptr @zend_hash_index_lookup(ptr noundef nonnull %i.o, i64 noundef %i.z) #34 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  %6 = load i8, ptr %5, align 8, !tbaa !72
-  %i.aa = icmp eq i8 %6, 4
-  br i1 %i.aa, label %bb.g, label %bb.h
+  %i.aa = icmp eq ptr %3, null
+  br i1 %i.aa, label %bb.i, label %4
 
-bb.g:                                             ; preds = %jit_ADD_OFFSET.exit
-  %i.ab = load i64, ptr %4, align 8, !tbaa !72
+4:                                                ; preds = %jit_ADD_OFFSET.exit
+  %5 = tail call ptr @zend_hash_index_lookup(ptr noundef nonnull %i.o, i64 noundef %i.z) #34 ; 3 uses
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  %7 = load i8, ptr %6, align 8, !tbaa !72
+  %8 = icmp eq i8 %7, 4
+  br i1 %8, label %bb.g, label %bb.h
+
+bb.g:                                             ; preds = %4
+  %i.ab = load i64, ptr %5, align 8, !tbaa !72
   %i.ac = trunc i64 %i.ab to i32
   br label %bb.i
 
-bb.h:                                             ; preds = %jit_ADD_OFFSET.exit
+bb.h:                                             ; preds = %4
   %i.ad = tail call i32 @ir_unique_const_addr(ptr noundef nonnull %0, i64 noundef %i.z) #34 ; 2 uses
   %i.ae = sext i32 %i.ad to i64
-  store i64 %i.ae, ptr %4, align 8, !tbaa !72
-  store i32 4, ptr %5, align 8, !tbaa !72
+  store i64 %i.ae, ptr %5, align 8, !tbaa !72
+  store i32 4, ptr %6, align 8, !tbaa !72
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.h, %bb.g
-  %.0.i14 = phi i32 [ %i.ad, %bb.h ], [ %i.ac, %bb.g ]
+bb.i:                                             ; preds = %bb.h, %bb.g, %jit_ADD_OFFSET.exit
+  %.0.i14 = phi i32 [ -1, %jit_ADD_OFFSET.exit ], [ %i.ac, %bb.g ], [ %i.ad, %bb.h ]
   %i.af = tail call i32 @ir_fold2(ptr noundef nonnull %0, i32 noundef 270, i32 noundef %i.y, i32 noundef %.0.i14) #34
   %i.ag = ptrtoint ptr %.0.i to i64               ; 2 uses
   %i.ah = tail call ptr @zend_hash_index_lookup(ptr noundef nonnull %i.o, i64 noundef %i.ag) #34 ; 3 uses
@@ -6825,7 +6837,7 @@ jit_CONST_ADDR.exit:                              ; preds = %bb.ab, %bb.ac
   br label %bb.ae
 
 bb.ad:                                            ; preds = %bb.z, %bb.y
-  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.1123, i8 noundef zeroext %3, ptr noundef %.0.i146)
+  tail call fastcc void @jit_guard_Z_TYPE(ptr noundef %0, i64 noundef %.1123, i8 noundef zeroext %3, ptr noundef nonnull %.0.i146)
   br label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad, %jit_CONST_ADDR.exit

@@ -202,7 +202,7 @@ bb.a:
 define internal fastcc void @_qmp_fd_vsend_fds(i32 noundef %0, ptr nofree noundef readonly captures(address_is_null) %1, i64 noundef %2, ptr noundef %3, ptr noundef %4) unnamed_addr #0 {
 bb.a:
   %5 = alloca %struct.msghdr, align 8             ; 8 uses
-  %i.a = alloca [80 x i8], align 16               ; 7 uses
+  %i.a = alloca [80 x i8], align 16               ; 8 uses
   %6 = alloca %struct.iovec, align 8              ; 5 uses
   %i.b = tail call ptr @qobject_from_vjsonf_nofail(ptr noundef %3, ptr noundef %4) #12 ; 4 uses
   %.not = icmp eq ptr %i.b, null
@@ -260,7 +260,7 @@ bb.g:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %5, i8 0, i64 56, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
-  %i.y = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.y, i8 0, i64 64, i1 false)
   %i.z = shl i64 %2, 2                            ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #12
@@ -279,7 +279,7 @@ bb.h:                                             ; preds = %bb.g
   call void @g_assertion_message_cmpnum(ptr noundef null, ptr noundef nonnull @.str.2, i32 noundef 114, ptr noundef nonnull @__func__.socket_send_fds, ptr noundef nonnull @.str.21, x86_fp80 noundef %i.ae, ptr noundef nonnull @.str.22, x86_fp80 noundef 1.600000e+01, i8 noundef signext 105) #12
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.h, %bb.g
+bb.i:                                             ; preds = %bb.g, %bb.h
   %i.af = getelementptr inbounds nuw i8, ptr %5, i64 32
   store ptr %i.a, ptr %i.af, align 8
   %i.ag = add i64 %i.z, 4
@@ -293,7 +293,8 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   store i32 1, ptr %i.al, align 8
   %i.am = getelementptr inbounds nuw i8, ptr %i.a, i64 12
   store i32 1, ptr %i.am, align 4
-  %i.an = call ptr @__memcpy_chk(ptr noundef nonnull %i.y, ptr noundef nonnull readonly %1, i64 noundef %i.z, i64 noundef 64) #12, !alias.scope !16 ; 0 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  %i.an = call ptr @__memcpy_chk(ptr noundef nonnull %7, ptr noundef nonnull readonly %1, i64 noundef %i.z, i64 noundef 64) #12, !alias.scope !16 ; 0 uses
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.k, %bb.i

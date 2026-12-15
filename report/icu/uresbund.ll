@@ -146,8 +146,8 @@ bb.c:                                             ; preds = %bb.b
   tail call void @umtx_lock_78(ptr noundef nonnull @_ZL9resbMutex)
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.d, %bb.c
-  %.05.i.i = phi ptr [ %i.b, %bb.c ], [ %i.d, %bb.d ] ; 2 uses
+bb.d:                                             ; preds = %bb.c, %bb.d
+  %.05.i.i = phi ptr [ %i.d, %bb.d ], [ %i.b, %bb.c ] ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %.05.i.i, i64 16
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !24   ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %.05.i.i, i64 108 ; 2 uses
@@ -550,7 +550,7 @@ bb.by:                                            ; preds = %bb.bx
   br i1 %i.ev, label %bb.bz, label %.split.sink.split
 
 bb.bz:                                            ; preds = %bb.by
-  call fastcc void @_ZL10entryCloseP18UResourceDataEntry(ptr noundef %.147.ph)
+  call fastcc void @_ZL10entryCloseP18UResourceDataEntry(ptr noundef nonnull %.147.ph)
   store i32 7, ptr %4, align 4, !tbaa !32
   br label %_ZL15entryOpenDirectPKcS0_P10UErrorCode.exit.thread
 
@@ -953,13 +953,14 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 declare void @u_versionFromUString_78(ptr noundef, ptr noundef) local_unnamed_addr #9
 
 ; Function Attrs: mustprogress uwtable
-define internal fastcc void @_ZL10entryCloseP18UResourceDataEntry(ptr nofree noundef nonnull captures(none) %0) unnamed_addr #3 personality ptr @__gxx_personality_v0 {
+define internal fastcc void @_ZL10entryCloseP18UResourceDataEntry(ptr nofree noundef captures(address_is_null) %0) unnamed_addr #3 personality ptr @__gxx_personality_v0 {
 bb.a:
   tail call void @umtx_lock_78(ptr noundef nonnull @_ZL9resbMutex)
-  br label %bb.b
+  %.not5.i = icmp eq ptr %0, null
+  br i1 %.not5.i, label %_ZL13entryCloseIntP18UResourceDataEntry.exit, label %bb.b
 
-bb.b:                                             ; preds = %bb.b, %bb.a
-  %.05.i = phi ptr [ %0, %bb.a ], [ %i.b, %bb.b ] ; 2 uses
+bb.b:                                             ; preds = %bb.a, %bb.b
+  %.05.i = phi ptr [ %i.b, %bb.b ], [ %0, %bb.a ] ; 2 uses
   %i.a = getelementptr inbounds nuw i8, ptr %.05.i, i64 16
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !24   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %.05.i, i64 108 ; 2 uses
@@ -969,7 +970,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %.not.i = icmp eq ptr %i.b, null
   br i1 %.not.i, label %_ZL13entryCloseIntP18UResourceDataEntry.exit, label %bb.b, !llvm.loop !0
 
-_ZL13entryCloseIntP18UResourceDataEntry.exit:     ; preds = %bb.b
+_ZL13entryCloseIntP18UResourceDataEntry.exit:     ; preds = %bb.b, %bb.a
   invoke void @umtx_unlock_78(ptr noundef nonnull @_ZL9resbMutex)
           to label %_ZN6icu_785MutexD2Ev.exit unwind label %bb.c
 
@@ -1065,8 +1066,8 @@ bb.m:                                             ; preds = %bb.l
   tail call void @umtx_lock_78(ptr noundef nonnull @_ZL9resbMutex)
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.n, %bb.m
-  %.05.i.i = phi ptr [ %i.p, %bb.m ], [ %i.r, %bb.n ] ; 2 uses
+bb.n:                                             ; preds = %bb.m, %bb.n
+  %.05.i.i = phi ptr [ %i.r, %bb.n ], [ %i.p, %bb.m ] ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %.05.i.i, i64 16
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !24   ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %.05.i.i, i64 108 ; 2 uses

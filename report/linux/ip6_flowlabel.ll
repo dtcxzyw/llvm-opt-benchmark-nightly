@@ -203,8 +203,8 @@ bb.dg:                                            ; preds = %bb.df
   br label %bb.dh
 
 bb.dh:                                            ; preds = %bb.dg, %bb.df
-  call fastcc void @fl_link(ptr noundef %0, ptr noundef %i.jo, ptr noundef %.2.i) #18, !srcloc !32
-  call fastcc void @fl_free(ptr noundef %i.go) #18, !srcloc !33
+  call fastcc void @fl_link(ptr noundef %0, ptr noundef %i.jo, ptr noundef nonnull %.2.i) #18, !srcloc !32
+  call fastcc void @fl_free(ptr noundef nonnull %i.go) #18, !srcloc !33
   br label %ipv6_flowlabel_put.exit
 
 bb.di:                                            ; preds = %.thread139.i, %bb.dc, %bb.db, %bb.cz, %bb.cy, %.thread136.i
@@ -274,7 +274,7 @@ bb.dq:                                            ; preds = %bb.dp
 
 bb.dr:                                            ; preds = %bb.dq
   %i.mj = load i32, ptr %i.gf, align 4
-  %i.mk = call fastcc ptr @fl_intern(ptr noundef %.val.i9, ptr noundef %i.go, i32 noundef %i.mj) #18, !srcloc !35
+  %i.mk = call fastcc ptr @fl_intern(ptr noundef %.val.i9, ptr noundef nonnull %i.go, i32 noundef %i.mj) #18, !srcloc !35
   br label %bb.ds
 
 bb.ds:                                            ; preds = %bb.dr, %bb.dq
@@ -307,7 +307,7 @@ bb.dx:                                            ; preds = %bb.dv
   br label %copy_to_sockptr_offset.exit.i
 
 copy_to_sockptr_offset.exit.i:                    ; preds = %bb.dx, %bb.dw, %bb.du
-  call fastcc void @fl_link(ptr noundef %0, ptr noundef %i.jo, ptr noundef %i.go) #18, !srcloc !36
+  call fastcc void @fl_link(ptr noundef %0, ptr noundef %i.jo, ptr noundef nonnull %i.go) #18, !srcloc !36
   br label %ipv6_flowlabel_put.exit
 
 bb.dy:                                            ; preds = %bb.ds, %bb.dp, %bb.do, %fl_release.exit.i15, %bb.ct
@@ -464,7 +464,7 @@ declare dso_local i32 @net_ratelimit() local_unnamed_addr #0
 declare dso_local i32 @_printk(ptr noundef, ...) local_unnamed_addr #7
 
 ; Function Attrs: fn_ret_thunk_extern inlinehint noredzone nounwind null_pointer_is_valid sspstrong
-define internal fastcc void @fl_link(ptr nofree noundef captures(address) %0, ptr noundef nonnull initializes((0, 16)) %1, ptr noundef nonnull %2) unnamed_addr #8 align 16 prefalign(16) {
+define internal fastcc void @fl_link(ptr nofree noundef captures(address) %0, ptr noundef nonnull initializes((0, 16)) %1, ptr noundef %2) unnamed_addr #8 align 16 prefalign(16) {
 bb.a:
   tail call void @_raw_spin_lock_bh(ptr noundef @ip6_sk_fl_lock) #12
   %i.a = getelementptr i8, ptr %1, i64 8
@@ -479,8 +479,11 @@ bb.a:
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define internal fastcc void @fl_free(ptr noundef nonnull %0) unnamed_addr #1 align 16 prefalign(16) {
-bb.a:
+define internal fastcc void @fl_free(ptr noundef %0) unnamed_addr #1 align 16 prefalign(16) {
+  %.not = icmp eq ptr %0, null
+  br i1 %.not, label %2, label %bb.a
+
+bb.a:                                             ; preds = %1
   %i.a = getelementptr i8, ptr %0, i64 64
   %.val = load i8, ptr %i.a, align 8
   %.off.i = add i8 %.val, -1
@@ -501,6 +504,9 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.e = getelementptr i8, ptr %0, i64 48
   tail call void @call_rcu(ptr noundef %i.e, ptr noundef @fl_free_rcu) #12
+  br label %2
+
+2:                                                ; preds = %1, %bb.d
   ret void
 }
 
@@ -571,7 +577,7 @@ bb.g:                                             ; preds = %._crit_edge.thread,
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define internal fastcc ptr @fl_intern(ptr nofree noundef captures(address) %0, ptr noundef nonnull initializes((8, 12)) %1, i32 noundef %2) unnamed_addr #1 align 16 prefalign(16) {
+define internal fastcc ptr @fl_intern(ptr nofree noundef captures(address) %0, ptr noundef initializes((8, 12)) %1, i32 noundef %2) unnamed_addr #1 align 16 prefalign(16) {
 bb.a:
   %i.a = and i32 %2, -61696                       ; 4 uses
   %i.b = getelementptr i8, ptr %1, i64 8          ; 3 uses

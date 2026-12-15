@@ -204,7 +204,7 @@ bb.t:                                             ; preds = %bb.s
   br i1 %.not380, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %._crit_edge489
-  %i.fe = call fastcc i64 @SDLTest_GenerateExecKey(ptr noundef %.0328, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.15, i32 noundef 1)
+  %i.fe = call fastcc i64 @SDLTest_GenerateExecKey(ptr noundef nonnull %.0328, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.15, i32 noundef 1)
   br label %bb.v
 
 bb.v:                                             ; preds = %._crit_edge489, %bb.u
@@ -501,7 +501,7 @@ bb.at:                                            ; preds = %.lr.ph500, %bb.bu
 .thread414:                                       ; preds = %bb.at
   %i.ix = load ptr, ptr %i.ga, align 8
   %i.iy = load ptr, ptr %i.hw, align 8
-  %i.iz = call fastcc i64 @SDLTest_GenerateExecKey(ptr noundef %.0328, ptr noundef %i.ix, ptr noundef %i.iy, i32 noundef %i.iv)
+  %i.iz = call fastcc i64 @SDLTest_GenerateExecKey(ptr noundef nonnull %.0328, ptr noundef %i.ix, ptr noundef %i.iy, i32 noundef %i.iv)
   br label %bb.au
 
 bb.au:                                            ; preds = %bb.at, %.thread414
@@ -904,21 +904,25 @@ declare void @SDL_free(ptr noundef) local_unnamed_addr #2
 declare zeroext i1 @SDL_OutOfMemory() local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc i64 @SDLTest_GenerateExecKey(ptr noundef nonnull %0, ptr noundef %1, ptr noundef %2, i32 noundef range(i32 -2147483647, -2147483648) %3) unnamed_addr #0 {
+define internal fastcc i64 @SDLTest_GenerateExecKey(ptr noundef %0, ptr noundef %1, ptr noundef %2, i32 noundef range(i32 -2147483647, -2147483648) %3) unnamed_addr #0 {
 bb.a:
   %4 = alloca %struct.SDLTest_Md5Context, align 4 ; 6 uses
   %i.a = alloca [16 x i8], align 16               ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
-  %5 = load i8, ptr %0, align 1
-  %i.b = icmp eq i8 %5, 0
-  br i1 %i.b, label %bb.b, label %bb.c
+  %i.b = icmp eq ptr %0, null
+  br i1 %i.b, label %bb.b, label %5
 
-bb.b:                                             ; preds = %bb.a
+5:                                                ; preds = %bb.a
+  %6 = load i8, ptr %0, align 1
+  %7 = icmp eq i8 %6, 0
+  br i1 %7, label %bb.b, label %bb.c
+
+bb.b:                                             ; preds = %5, %bb.a
   tail call void (ptr, ...) @SDLTest_LogError(ptr noundef nonnull @.str.46) #8
   br label %bb.n
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %5
   %.not = icmp eq ptr %1, null
   br i1 %.not, label %bb.e, label %bb.d
 

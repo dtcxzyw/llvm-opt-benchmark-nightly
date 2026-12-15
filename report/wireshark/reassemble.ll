@@ -202,7 +202,7 @@ bb.v:                                             ; preds = %bb.t, %bb.u
   br i1 %.not262, label %bb.w, label %bb.t, !llvm.loop !24
 
 bb.w:                                             ; preds = %bb.v
-  call fastcc void @MERGE_FRAG(ptr noundef %.1229, ptr noundef %.0220.lcssa454)
+  call fastcc void @MERGE_FRAG(ptr noundef %.1229, ptr noundef nonnull %.0220.lcssa454)
   %i.db = getelementptr i8, ptr %i.ba, i64 48     ; 3 uses
   %i.dc = load i32, ptr %i.db, align 8
   %i.dd = and i32 %i.dc, 1024
@@ -571,7 +571,7 @@ bb.bb:                                            ; preds = %bb.az, %bb.ba
   br i1 %.not273, label %._crit_edge, label %bb.az, !llvm.loop !29
 
 ._crit_edge:                                      ; preds = %bb.bb
-  call fastcc void @MERGE_FRAG(ptr noundef %.2227, ptr noundef %.3223383)
+  call fastcc void @MERGE_FRAG(ptr noundef %.2227, ptr noundef nonnull %.3223383)
   %i.ht = getelementptr i8, ptr %.5, i64 48       ; 3 uses
   %i.hu = load i32, ptr %i.ht, align 8
   %i.hv = and i32 %i.hu, 1024
@@ -974,8 +974,11 @@ declare ptr @tvb_new_real_data(ptr noundef, i32 noundef, i32 noundef) local_unna
 declare ptr @__memcpy_chk(ptr noalias noundef writeonly, ptr noalias noundef readonly captures(none), i64 noundef, i64 noundef) local_unnamed_addr #10
 
 ; Function Attrs: nofree norecurse nosync nounwind null_pointer_is_valid sspstrong memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc void @MERGE_FRAG(ptr nofree noundef captures(none) %0, ptr noundef nonnull %1) unnamed_addr #9 {
-bb.a:
+define internal fastcc void @MERGE_FRAG(ptr nofree noundef captures(none) %0, ptr noundef %1) unnamed_addr #9 {
+  %3 = icmp eq ptr %1, null
+  br i1 %3, label %update_first_gap.exit, label %bb.a
+
+bb.a:                                             ; preds = %2
   %i.a = load ptr, ptr %1, align 8
   %.not54 = icmp eq ptr %i.a, null                ; 2 uses
   %i.b = load ptr, ptr %0, align 8                ; 4 uses
@@ -1172,7 +1175,7 @@ bb.p:                                             ; preds = %bb.o, %bb.n
   store i32 %.1.lcssa.i51, ptr %i.aw, align 4
   br label %update_first_gap.exit
 
-update_first_gap.exit:                            ; preds = %._crit_edge.i49, %bb.n, %._crit_edge, %._crit_edge.i, %bb.d, %bb.b
+update_first_gap.exit:                            ; preds = %._crit_edge.i49, %bb.n, %._crit_edge, %._crit_edge.i, %bb.d, %bb.b, %2
   ret void
 }
 

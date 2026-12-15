@@ -205,16 +205,15 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 472 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 880 ; 3 uses
   %scevgep = getelementptr i8, ptr %0, i64 4
-  %.pre19 = load ptr, ptr %i.e, align 8, !tbaa !195
   br label %bb.c
 
 bb.c:                                             ; preds = %_ZSt13move_backwardIPiS0_ET0_T_S2_S1_.exit.i, %bb.b
-  %3 = phi ptr [ %.pre19, %bb.b ], [ %4, %_ZSt13move_backwardIPiS0_ET0_T_S2_S1_.exit.i ] ; 6 uses
   %.023.i.idx = phi i64 [ 4, %bb.b ], [ %.023.i.add, %_ZSt13move_backwardIPiS0_ET0_T_S2_S1_.exit.i ] ; 4 uses
   %.pn22.i = phi ptr [ %0, %bb.b ], [ %.023.i.ptr, %_ZSt13move_backwardIPiS0_ET0_T_S2_S1_.exit.i ]
   %.023.i.ptr = getelementptr inbounds nuw i8, ptr %0, i64 %.023.i.idx ; 3 uses
   %i.g = load i32, ptr %.023.i.ptr, align 4, !tbaa !167 ; 4 uses
   %i.h = load i32, ptr %0, align 4, !tbaa !167    ; 4 uses
+  %3 = load ptr, ptr %i.e, align 8, !tbaa !195    ; 3 uses
   %i.i = sext i32 %i.g to i64
   %i.j = getelementptr inbounds i8, ptr %3, i64 %i.i ; 2 uses
   %i.k = load i8, ptr %i.j, align 1, !tbaa !196   ; 2 uses
@@ -260,7 +259,6 @@ _ZN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL18subsume_less_noccsEEclIPiS6_EEbT
 
 bb.f:                                             ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL18subsume_less_noccsEEclIPiS6_EEbT_T0_.exit.thread.i
   tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep, ptr noundef nonnull align 4 dereferenceable(1) %0, i64 %.023.i.idx, i1 false)
-  %.pre = load ptr, ptr %i.e, align 8, !tbaa !195
   br label %_ZSt13move_backwardIPiS0_ET0_T_S2_S1_.exit.i
 
 bb.g:                                             ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL18subsume_less_noccsEEclIPiS6_EEbT_T0_.exit.thread.i
@@ -309,7 +307,6 @@ _ZN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL18subsume_less_noccsEEclIiPiEEbRT_T
   br label %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL18subsume_less_noccsEEclIPiS6_EEbT_T0_.exit.thread18.i, !llvm.loop !1
 
 _ZSt13move_backwardIPiS0_ET0_T_S2_S1_.exit.i:     ; preds = %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL18subsume_less_noccsEEclIiPiEEbRT_T0_.exit.i.i, %bb.h, %bb.g, %bb.f
-  %4 = phi ptr [ %3, %bb.g ], [ %.pre, %bb.f ], [ %3, %bb.h ], [ %3, %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL18subsume_less_noccsEEclIiPiEEbRT_T0_.exit.i.i ] ; 3 uses
   %.sink.i = phi ptr [ %0, %bb.g ], [ %0, %bb.f ], [ %.09.i.i, %bb.h ], [ %.09.i.i, %_ZN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL18subsume_less_noccsEEclIiPiEEbRT_T0_.exit.i.i ]
   store i32 %i.g, ptr %.sink.i, align 4, !tbaa !167
   %.023.i.add = add nuw nsw i64 %.023.i.idx, 4    ; 2 uses
@@ -319,10 +316,14 @@ _ZSt13move_backwardIPiS0_ET0_T_S2_S1_.exit.i:     ; preds = %_ZN9__gnu_cxx5__ops
 _ZSt16__insertion_sortIPiN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL18subsume_less_noccsEEEEvT_S7_T0_.exit: ; preds = %_ZSt13move_backwardIPiS0_ET0_T_S2_S1_.exit.i
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %.not7.i = icmp eq ptr %i.ay, %1
-  br i1 %.not7.i, label %_ZSt26__unguarded_insertion_sortIPiN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL18subsume_less_noccsEEEEvT_S7_T0_.exit, label %.lr.ph.i.a
+  br i1 %.not7.i, label %_ZSt26__unguarded_insertion_sortIPiN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL18subsume_less_noccsEEEEvT_S7_T0_.exit, label %.lr.ph.i
 
-.lr.ph.i.a:                                       ; preds = %_ZSt16__insertion_sortIPiN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL18subsume_less_noccsEEEEvT_S7_T0_.exit, %_ZSt25__unguarded_linear_insertIPiN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL18subsume_less_noccsEEEEvT_T0_.exit.i
-  %.08.i = phi ptr [ %i.bx, %_ZSt25__unguarded_linear_insertIPiN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL18subsume_less_noccsEEEEvT_T0_.exit.i ], [ %i.ay, %_ZSt16__insertion_sortIPiN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL18subsume_less_noccsEEEEvT_S7_T0_.exit ] ; 3 uses
+.lr.ph.i:                                         ; preds = %_ZSt16__insertion_sortIPiN9__gnu_cxx5__ops15_Iter_comp_iterIN7CaDiCaL18subsume_less_noccsEEEEvT_S7_T0_.exit
+  %4 = load ptr, ptr %i.e, align 8, !tbaa !195    ; 2 uses
+  br label %.lr.ph.i.a
+
+.lr.ph.i.a:                                       ; preds = %_ZSt25__unguarded_linear_insertIPiN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL18subsume_less_noccsEEEEvT_T0_.exit.i, %.lr.ph.i
+  %.08.i = phi ptr [ %i.ay, %.lr.ph.i ], [ %i.bx, %_ZSt25__unguarded_linear_insertIPiN9__gnu_cxx5__ops14_Val_comp_iterIN7CaDiCaL18subsume_less_noccsEEEEvT_T0_.exit.i ] ; 3 uses
   %i.az = load i32, ptr %.08.i, align 4, !tbaa !167 ; 4 uses
   %i.ba = sext i32 %i.az to i64
   %i.bb = getelementptr inbounds i8, ptr %4, i64 %i.ba

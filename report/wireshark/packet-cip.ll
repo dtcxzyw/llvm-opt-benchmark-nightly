@@ -205,6 +205,7 @@ begin_hunk_0
 @.str.3300 = private unnamed_addr constant [38 x i8] c"Get Active Instances By Status Signal\00", align 1
 @.str.3301 = private unnamed_addr constant [27 x i8] c"Get Instances By Component\00", align 1
 @cip_obj_spec_service_table = internal global [34 x { i32, i8, [3 x i8], ptr, ptr }] [{ i32, i8, [3 x i8], ptr, ptr } { i32 1, i8 5, [3 x i8] zeroinitializer, ptr @.str.3249, ptr @dissect_identity_reset }, { i32, i8, [3 x i8], ptr, ptr } { i32 55, i8 8, [3 x i8] zeroinitializer, ptr @.str.3251, ptr @dissect_file_create }, { i32, i8, [3 x i8], ptr, ptr } { i32 55, i8 75, [3 x i8] zeroinitializer, ptr @.str.3274, ptr @dissect_file_initiate_upload }, { i32, i8, [3 x i8], ptr, ptr } { i32 55, i8 76, [3 x i8] zeroinitializer, ptr @.str.3275, ptr @dissect_file_initiate_download }, { i32, i8, [3 x i8], ptr, ptr } { i32 55, i8 77, [3 x i8] zeroinitializer, ptr @.str.3276, ptr @dissect_file_initiate_partial_read }, { i32, i8, [3 x i8], ptr, ptr } { i32 55, i8 78, [3 x i8] zeroinitializer, ptr @.str.3277, ptr @dissect_file_initiate_partial_write }, { i32, i8, [3 x i8], ptr, ptr } { i32 55, i8 79, [3 x i8] zeroinitializer, ptr @.str.3278, ptr @dissect_file_upload_transfer }, { i32, i8, [3 x i8], ptr, ptr } { i32 55, i8 80, [3 x i8] zeroinitializer, ptr @.str.3279, ptr @dissect_file_download_transfer }, { i32, i8, [3 x i8], ptr, ptr } { i32 55, i8 81, [3 x i8] zeroinitializer, ptr @.str.3280, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 78, i8 8, [3 x i8] zeroinitializer, ptr @.str.3251, ptr @dissect_base_energy_create }, { i32, i8, [3 x i8], ptr, ptr } { i32 241, i8 75, [3 x i8] zeroinitializer, ptr @.str.3281, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 241, i8 76, [3 x i8] zeroinitializer, ptr @.str.3282, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 241, i8 77, [3 x i8] zeroinitializer, ptr @.str.3283, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 241, i8 78, [3 x i8] zeroinitializer, ptr @.str.3284, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 241, i8 79, [3 x i8] zeroinitializer, ptr @.str.3285, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 241, i8 80, [3 x i8] zeroinitializer, ptr @.str.3286, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 241, i8 81, [3 x i8] zeroinitializer, ptr @.str.3287, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 241, i8 82, [3 x i8] zeroinitializer, ptr @.str.3288, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 241, i8 83, [3 x i8] zeroinitializer, ptr @.str.3289, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 242, i8 75, [3 x i8] zeroinitializer, ptr @.str.3290, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 242, i8 76, [3 x i8] zeroinitializer, ptr @.str.3291, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 242, i8 77, [3 x i8] zeroinitializer, ptr @.str.3292, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 242, i8 78, [3 x i8] zeroinitializer, ptr @.str.3293, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 242, i8 79, [3 x i8] zeroinitializer, ptr @.str.3284, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 242, i8 80, [3 x i8] zeroinitializer, ptr @.str.3294, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 242, i8 81, [3 x i8] zeroinitializer, ptr @.str.3285, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 242, i8 82, [3 x i8] zeroinitializer, ptr @.str.3295, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 264, i8 1, [3 x i8] zeroinitializer, ptr @.str.3245, ptr @dissect_pdd_get_attributes_all }, { i32, i8, [3 x i8], ptr, ptr } { i32 264, i8 75, [3 x i8] zeroinitializer, ptr @.str.3296, ptr null }, { i32, i8, [3 x i8], ptr, ptr } { i32 264, i8 76, [3 x i8] zeroinitializer, ptr @.str.3297, ptr @dissect_pdd_get_next_active_instance }, { i32, i8, [3 x i8], ptr, ptr } { i32 264, i8 77, [3 x i8] zeroinitializer, ptr @.str.3298, ptr @dissect_pdd_get_active_instances }, { i32, i8, [3 x i8], ptr, ptr } { i32 264, i8 78, [3 x i8] zeroinitializer, ptr @.str.3299, ptr @dissect_pdd_get_instances_by_user_diag_group }, { i32, i8, [3 x i8], ptr, ptr } { i32 264, i8 79, [3 x i8] zeroinitializer, ptr @.str.3300, ptr @dissect_pdd_get_active_instances_by_status_signal }, { i32, i8, [3 x i8], ptr, ptr } { i32 264, i8 80, [3 x i8] zeroinitializer, ptr @.str.3301, ptr @dissect_pdd_get_instances_by_component }], align 16
+@.str.3303 = private unnamed_addr constant [28 x i8] c"service_entry != ((void*)0)\00", align 1
 @.str.3304 = private unnamed_addr constant [11 x i8] c" (Request)\00", align 1
 @.str.3305 = private unnamed_addr constant [13 x i8] c"Port Segment\00", align 1
 @.str.3306 = private unnamed_addr constant [16 x i8] c"Logical Segment\00", align 1
@@ -607,7 +608,7 @@ bb.r:                                             ; preds = %bb.o
   br i1 %i.bz, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
-  call fastcc void @dissect_cip_object_specific_service(ptr noundef %1, ptr noundef %3, ptr noundef %i.p, ptr noundef %5, ptr noundef %i.bu)
+  call fastcc void @dissect_cip_object_specific_service(ptr noundef %1, ptr noundef %3, ptr noundef %i.p, ptr noundef %5, ptr noundef nonnull %i.bu)
   br label %bb.ba
 
 bb.t:                                             ; preds = %bb.r
@@ -938,7 +939,7 @@ bb.ax:                                            ; preds = %bb.av
   br i1 %i.fl, label %bb.ay, label %bb.az
 
 bb.ay:                                            ; preds = %bb.ax
-  call fastcc void @dissect_cip_object_specific_service(ptr noundef %1, ptr noundef %3, ptr noundef %i.p, ptr noundef %5, ptr noundef %i.fi)
+  call fastcc void @dissect_cip_object_specific_service(ptr noundef %1, ptr noundef %3, ptr noundef %i.p, ptr noundef %5, ptr noundef nonnull %i.fi)
   br label %bb.ba
 
 bb.az:                                            ; preds = %bb.ax
@@ -1341,9 +1342,16 @@ declare i32 @call_dissector(ptr noundef, ptr noundef, ptr noundef, ptr noundef) 
 declare zeroext i1 @dissector_try_heuristic(ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #0
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
-define internal fastcc void @dissect_cip_object_specific_service(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef nonnull readonly captures(none) %4) unnamed_addr #3 {
-bb.a:
-  %5 = alloca ptr, align 8                        ; 6 uses
+define internal fastcc void @dissect_cip_object_specific_service(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(address_is_null) %4) unnamed_addr #3 {
+  %6 = alloca ptr, align 8                        ; 6 uses
+  %.not = icmp eq ptr %4, null
+  br i1 %.not, label %7, label %bb.a
+
+7:                                                ; preds = %5
+  tail call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.173, ptr noundef @.str.174, i32 noundef 7948, ptr noundef @.str.3303) #17
+  unreachable
+
+bb.a:                                             ; preds = %5
   %i.a = tail call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef 0)
   %.not.a = icmp sgt i8 %i.a, -1                  ; 3 uses
   br i1 %.not.a, label %bb.c, label %bb.b
@@ -1393,14 +1401,14 @@ switch.hole_check:                                ; preds = %bb.f
 
 should_dissect_cip_response.exit:                 ; preds = %switch.hole_check, %bb.e
   %.str.3304..str.184 = phi ptr [ @.str.3304, %bb.e ], [ @.str.184, %switch.hole_check ]
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #16
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #16
   %i.p = tail call i32 @tvb_reported_length_remaining(ptr noundef %0, i32 noundef %i.f)
   %i.q = load i32, ptr @ett_cmd_data, align 4
-  %i.r = call ptr @proto_tree_add_subtree(ptr noundef %2, ptr noundef %0, i32 noundef %i.f, i32 noundef %i.p, i32 noundef %i.q, ptr noundef nonnull %5, ptr noundef @.str.162) ; 2 uses
-  %i.s = load ptr, ptr %5, align 8
+  %i.r = call ptr @proto_tree_add_subtree(ptr noundef %2, ptr noundef %0, i32 noundef %i.f, i32 noundef %i.p, i32 noundef %i.q, ptr noundef nonnull %6, ptr noundef @.str.162) ; 2 uses
+  %i.s = load ptr, ptr %6, align 8
   %i.t = load ptr, ptr %i.g, align 8
   call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.s, ptr noundef @.str.235, ptr noundef %i.t)
-  %i.u = load ptr, ptr %5, align 8
+  %i.u = load ptr, ptr %6, align 8
   call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.u, ptr noundef %.str.3304..str.184)
   %i.v = getelementptr i8, ptr %4, i64 16
   %.val = load ptr, ptr %i.v, align 8             ; 2 uses
@@ -1408,7 +1416,7 @@ should_dissect_cip_response.exit:                 ; preds = %switch.hole_check, 
   br i1 %.not.i, label %dissect_cip_service.exit, label %bb.g
 
 bb.g:                                             ; preds = %should_dissect_cip_response.exit
-  %i.w = load ptr, ptr %5, align 8
+  %i.w = load ptr, ptr %6, align 8
   %i.x = call i32 %.val(ptr noundef %1, ptr noundef %i.r, ptr noundef %i.w, ptr noundef %0, i32 noundef range(i32 2, 515) %i.f, i1 noundef zeroext %.not.a), !inline_history !30
   br label %dissect_cip_service.exit
 
@@ -1426,7 +1434,7 @@ bb.h:                                             ; preds = %dissect_cip_service
 
 bb.i:                                             ; preds = %bb.h, %dissect_cip_service.exit
   %i.ad = call i32 @tvb_reported_length(ptr noundef %0) ; 0 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #16
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #16
   br label %should_dissect_cip_response.exit.thread
 
 should_dissect_cip_response.exit.thread:          ; preds = %switch.hole_check, %bb.f, %bb.i
@@ -1829,7 +1837,7 @@ bb.p:                                             ; preds = %bb.m
   br i1 %i.bt, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
-  call fastcc void @dissect_cip_object_specific_service(ptr noundef %0, ptr noundef %1, ptr noundef %i.af, ptr noundef null, ptr noundef %i.bo)
+  call fastcc void @dissect_cip_object_specific_service(ptr noundef %0, ptr noundef %1, ptr noundef %i.af, ptr noundef null, ptr noundef nonnull %i.bo)
   br label %bb.s
 
 bb.r:                                             ; preds = %bb.p
