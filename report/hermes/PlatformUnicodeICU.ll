@@ -1,0 +1,726 @@
+Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/hermes/original/PlatformUnicodeICU?download=true
+inline.NumInlined: 126
+inline.NumDeleted: 71
+loop-unroll.NumRuntimeUnrolled: 1
+loop-unroll.NumUnrolled: 1
+begin_hunk_0_@_ZN6hermes16platform_unicode10dateFormatEdbbRN4llvh15SmallVectorImplIDsEE:bb.a
+  %.pre-phi.i23 = zext i32 %.pre-phi.i23.in to i64 ; 2 uses
+  %i.dh = load ptr, ptr %3, align 8, !tbaa !17
+  %i.di = getelementptr [2 x i8], ptr %i.dh, i64 %.pre-phi.i23
+  %i.dj = sub nsw i64 %i.db, %.pre-phi.i23
+  %i.dk = shl nsw i64 %i.dj, 1
+  call void @llvm.memset.p0.i64(ptr align 2 %i.di, i8 0, i64 %i.dk, i1 false), !tbaa !21
+  br label %.sink.split.i26
+
+.sink.split.i26:                                  ; preds = %.lr.ph.preheader.i25, %bb.l, %bb.h
+  store i32 %i.da, ptr %i.cm, align 8, !tbaa !18
+  br label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit29
+
+_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit29:    ; preds = %bb.i, %.sink.split.i26
+  store i32 0, ptr %i.a, align 4, !tbaa !15
+  %i.dl = load ptr, ptr %3, align 8, !tbaa !17
+  %i.dm = call i32 @udat_format_74(ptr noundef nonnull %i.cl, double noundef %0, ptr noundef %i.dl, i32 noundef %i.cy, ptr noundef null, ptr noundef nonnull %i.a) #9 ; 0 uses
+  %i.dn = zext nneg i32 %i.cy to i64              ; 2 uses
+  %i.do = load i32, ptr %i.cm, align 8, !tbaa !18 ; 3 uses
+  %i.dp = icmp ult i32 %i.cy, %i.do
+  br i1 %i.dp, label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split, label %bb.m
+
+bb.m:                                             ; preds = %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit29
+  %i.dq = icmp samesign ugt i32 %i.cy, %i.do
+  br i1 %i.dq, label %bb.n, label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36
+
+bb.n:                                             ; preds = %bb.m
+  %i.dr = getelementptr inbounds nuw i8, ptr %3, i64 12
+  %i.ds = load i32, ptr %i.dr, align 4, !tbaa !19
+  %i.dt = icmp ugt i32 %i.cy, %i.ds
+  br i1 %i.dt, label %bb.o, label %bb.p
+
+bb.o:                                             ; preds = %bb.n
+  %i.du = getelementptr inbounds nuw i8, ptr %3, i64 16
+  call void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull %i.du, i64 noundef %i.dn, i64 noundef 2) #9
+  %.pre.i34 = load i32, ptr %i.cm, align 8, !tbaa !18
+  br label %bb.p
+
+bb.p:                                             ; preds = %bb.o, %bb.n
+  %.pre-phi.i30.in = phi i32 [ %.pre.i34, %bb.o ], [ %i.do, %bb.n ] ; 2 uses
+  %.not13.i31 = icmp eq i32 %i.cy, %.pre-phi.i30.in
+  br i1 %.not13.i31, label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split, label %.lr.ph.preheader.i32
+
+.lr.ph.preheader.i32:                             ; preds = %bb.p
+  %.pre-phi.i30 = zext i32 %.pre-phi.i30.in to i64 ; 2 uses
+  %i.dv = load ptr, ptr %3, align 8, !tbaa !17
+  %i.dw = getelementptr [2 x i8], ptr %i.dv, i64 %.pre-phi.i30
+  %i.dx = sub nsw i64 %i.dn, %.pre-phi.i30
+  br label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split.sink.split
+
+bb.q:                                             ; preds = %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit
+  %i.dy = sext i32 %i.cy to i64                   ; 6 uses
+  %i.dz = load i32, ptr %i.cm, align 8, !tbaa !18
+  %i.ea = zext i32 %i.dz to i64                   ; 3 uses
+  %i.eb = icmp ult i64 %i.dy, %i.ea
+  br i1 %i.eb, label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split, label %bb.r
+
+bb.r:                                             ; preds = %bb.q
+  %i.ec = icmp ugt i64 %i.dy, %i.ea
+  br i1 %i.ec, label %bb.s, label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36
+
+bb.s:                                             ; preds = %bb.r
+  %i.ed = getelementptr inbounds nuw i8, ptr %3, i64 12
+  %i.ee = load i32, ptr %i.ed, align 4, !tbaa !19
+  %i.ef = zext i32 %i.ee to i64
+  %i.eg = icmp ugt i64 %i.dy, %i.ef
+  br i1 %i.eg, label %bb.t, label %bb.u
+
+bb.t:                                             ; preds = %bb.s
+  %i.eh = getelementptr inbounds nuw i8, ptr %3, i64 16
+  call void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull %i.eh, i64 noundef %i.dy, i64 noundef 2) #9
+  %.pre.i41 = load i32, ptr %i.cm, align 8, !tbaa !18
+  %.pre15.i42 = zext i32 %.pre.i41 to i64
+  br label %bb.u
+
+bb.u:                                             ; preds = %bb.t, %bb.s
+  %.pre-phi.i37 = phi i64 [ %.pre15.i42, %bb.t ], [ %i.ea, %bb.s ] ; 3 uses
+  %.not13.i38 = icmp samesign eq i64 %.pre-phi.i37, %i.dy
+  br i1 %.not13.i38, label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split, label %.lr.ph.preheader.i39
+
+.lr.ph.preheader.i39:                             ; preds = %bb.u
+  %i.ei = load ptr, ptr %3, align 8, !tbaa !17
+  %i.ej = getelementptr [2 x i8], ptr %i.ei, i64 %.pre-phi.i37
+  %i.ek = sub nsw i64 %i.dy, %.pre-phi.i37
+  br label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split.sink.split
+
+_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split.sink.split: ; preds = %.lr.ph.preheader.i32, %.lr.ph.preheader.i39
+  %.sink60 = phi i64 [ %i.ek, %.lr.ph.preheader.i39 ], [ %i.dx, %.lr.ph.preheader.i32 ]
+  %.sink = phi ptr [ %i.ej, %.lr.ph.preheader.i39 ], [ %i.dw, %.lr.ph.preheader.i32 ]
+  %i.el = shl nsw i64 %.sink60, 1
+  call void @llvm.memset.p0.i64(ptr align 2 %.sink, i8 0, i64 %i.el, i1 false), !tbaa !21
+  br label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split
+
+_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split: ; preds = %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split.sink.split, %bb.q, %bb.u, %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit29, %bb.p
+  store i32 %i.cy, ptr %i.cm, align 8, !tbaa !18
+  br label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36
+
+_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36:    ; preds = %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36.sink.split, %bb.r, %bb.m
+  call void @udat_close_74(ptr noundef nonnull %i.cl) #9
+  br label %bb.v
+
+bb.v:                                             ; preds = %_ZN4llvh15SmallVectorImplIDsE6appendIPcvEEvT_S4_.exit, %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit36
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
+  %i.em = load ptr, ptr %4, align 8, !tbaa !17    ; 2 uses
+  %i.en = icmp eq ptr %i.em, %i.g
+  br i1 %i.en, label %_ZN4llvh11SmallVectorIDsLj32EED2Ev.exit, label %bb.w
+
+bb.w:                                             ; preds = %bb.v
+  call void @free(ptr noundef %i.em) #9
+  br label %_ZN4llvh11SmallVectorIDsLj32EED2Ev.exit
+
+_ZN4llvh11SmallVectorIDsLj32EED2Ev.exit:          ; preds = %bb.v, %bb.w
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  ret void
+}
+
+; Function Attrs: nounwind
+declare i64 @time(ptr noundef) local_unnamed_addr #3
+
+; Function Attrs: nounwind
+declare ptr @localtime_r(ptr noundef, ptr noundef) local_unnamed_addr #3
+
+; Function Attrs: nounwind
+declare i64 @strftime(ptr noundef, i64 noundef, ptr noundef, ptr noundef) local_unnamed_addr #3
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read)
+declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #4
+
+declare ptr @udat_open_74(i32 noundef, i32 noundef, ptr noundef, ptr noundef, i32 noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #2
+
+declare ptr @uloc_getDefault_74() local_unnamed_addr #2
+
+declare i32 @udat_format_74(ptr noundef, double noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
+
+declare void @udat_close_74(ptr noundef) local_unnamed_addr #2
+
+; Function Attrs: mustprogress nounwind uwtable
+define hidden void @_ZN6hermes16platform_unicode13convertToCaseERN4llvh15SmallVectorImplIDsEENS0_14CaseConversionEb(ptr noundef nonnull align 8 dereferenceable(16) %0, i32 noundef %1, i1 noundef zeroext %2) local_unnamed_addr #0 !guid !43 {
+bb.a:
+  %3 = alloca %"class.llvh::SmallVector.0", align 8 ; 15 uses
+  %i.a = alloca i32, align 4                      ; 6 uses
+  %i.b = load ptr, ptr %0, align 8, !tbaa !17     ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !18   ; 8 uses
+  %i.e = zext i32 %i.d to i64                     ; 3 uses
+  %i.f = icmp eq i32 %1, 0
+  %u_strToUpper_74.u_strToLower_74 = select i1 %i.f, ptr @u_strToUpper_74, ptr @u_strToLower_74 ; 2 uses
+  br i1 %2, label %bb.b, label %bb.c
+
+bb.b:                                             ; preds = %bb.a
+  %i.g = tail call ptr @uloc_getDefault_74() #9
+  br label %bb.c
+
+bb.c:                                             ; preds = %bb.b, %bb.a
+  %i.h = phi ptr [ %i.g, %bb.b ], [ @.str.1, %bb.a ] ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
+  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
+  store ptr %i.i, ptr %3, align 8, !tbaa !17
+  %i.j = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 8 uses
+  store i32 0, ptr %i.j, align 8, !tbaa !18
+  %i.k = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
+  store i32 64, ptr %i.k, align 4, !tbaa !19
+  %.not = icmp eq i32 %i.d, 0
+  br i1 %.not, label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit, label %bb.d
+
+bb.d:                                             ; preds = %bb.c
+  %i.l = icmp ugt i32 %i.d, 64
+  br i1 %i.l, label %bb.e, label %.lr.ph.preheader.i
+
+bb.e:                                             ; preds = %bb.d
+  call void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull %i.i, i64 noundef %i.e, i64 noundef 2) #9
+  %.pre.i = load i32, ptr %i.j, align 8, !tbaa !18 ; 2 uses
+  %.not13.i = icmp eq i32 %i.d, %.pre.i
+  %.pre29.pre = load ptr, ptr %3, align 8, !tbaa !17 ; 2 uses
+  br i1 %.not13.i, label %.sink.split.i, label %..lr.ph.preheader.i_crit_edge
+
+..lr.ph.preheader.i_crit_edge:                    ; preds = %bb.e
+  %.pre15.i = zext i32 %.pre.i to i64
+  br label %.lr.ph.preheader.i
+
+.lr.ph.preheader.i:                               ; preds = %..lr.ph.preheader.i_crit_edge, %bb.d
+  %i.m = phi ptr [ %.pre29.pre, %..lr.ph.preheader.i_crit_edge ], [ %i.i, %bb.d ] ; 2 uses
+  %.pre-phi.i28 = phi i64 [ %.pre15.i, %..lr.ph.preheader.i_crit_edge ], [ 0, %bb.d ] ; 2 uses
+  %i.n = getelementptr [2 x i8], ptr %i.m, i64 %.pre-phi.i28
+  %i.o = sub nsw i64 %i.e, %.pre-phi.i28
+  %i.p = shl nsw i64 %i.o, 1
+  call void @llvm.memset.p0.i64(ptr align 2 %i.n, i8 0, i64 %i.p, i1 false), !tbaa !21
+  br label %.sink.split.i
+
+.sink.split.i:                                    ; preds = %.lr.ph.preheader.i, %bb.e
+  %.pre29 = phi ptr [ %i.m, %.lr.ph.preheader.i ], [ %.pre29.pre, %bb.e ]
+  store i32 %i.d, ptr %i.j, align 8, !tbaa !18
+  br label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit
+
+_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit:      ; preds = %bb.c, %.sink.split.i
+  %i.q = phi ptr [ %i.i, %bb.c ], [ %.pre29, %.sink.split.i ]
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  store i32 0, ptr %i.a, align 4, !tbaa !15
+  %i.r = call noundef i32 %u_strToUpper_74.u_strToLower_74(ptr noundef %i.q, i32 noundef %i.d, ptr noundef %i.b, i32 noundef %i.d, ptr noundef %i.h, ptr noundef nonnull %i.a) #9, !callees !44 ; 4 uses
+  %i.s = sext i32 %i.r to i64                     ; 7 uses
+  %i.t = load i32, ptr %i.j, align 8, !tbaa !18   ; 2 uses
+  %i.u = zext i32 %i.t to i64                     ; 3 uses
+  %i.v = icmp ult i64 %i.s, %i.u
+  br i1 %i.v, label %.sink.split.i21, label %bb.f
+
+bb.f:                                             ; preds = %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit
+  %i.w = icmp ugt i64 %i.s, %i.u
+  br i1 %i.w, label %bb.g, label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit24
+
+bb.g:                                             ; preds = %bb.f
+  %i.x = load i32, ptr %i.k, align 4, !tbaa !19
+  %i.y = zext i32 %i.x to i64
+  %i.z = icmp ugt i64 %i.s, %i.y
+  br i1 %i.z, label %bb.h, label %bb.i
+
+bb.h:                                             ; preds = %bb.g
+  call void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull %i.i, i64 noundef %i.s, i64 noundef 2) #9
+  %.pre.i22 = load i32, ptr %i.j, align 8, !tbaa !18
+  %.pre15.i23 = zext i32 %.pre.i22 to i64
+  br label %bb.i
+
+bb.i:                                             ; preds = %bb.h, %bb.g
+  %.pre-phi.i18 = phi i64 [ %.pre15.i23, %bb.h ], [ %i.u, %bb.g ] ; 3 uses
+  %.not13.i19 = icmp samesign eq i64 %.pre-phi.i18, %i.s
+  br i1 %.not13.i19, label %.sink.split.i21, label %.lr.ph.preheader.i20
+
+.lr.ph.preheader.i20:                             ; preds = %bb.i
+  %i.aa = load ptr, ptr %3, align 8, !tbaa !17
+  %i.ab = getelementptr [2 x i8], ptr %i.aa, i64 %.pre-phi.i18
+  %i.ac = sub nsw i64 %i.s, %.pre-phi.i18
+  %i.ad = shl nsw i64 %i.ac, 1
+  call void @llvm.memset.p0.i64(ptr align 2 %i.ab, i8 0, i64 %i.ad, i1 false), !tbaa !21
+  br label %.sink.split.i21
+
+.sink.split.i21:                                  ; preds = %.lr.ph.preheader.i20, %bb.i, %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit
+  store i32 %i.r, ptr %i.j, align 8, !tbaa !18
+  br label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit24
+
+_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit24:    ; preds = %bb.f, %.sink.split.i21
+  %i.ae = phi i32 [ %i.t, %bb.f ], [ %i.r, %.sink.split.i21 ]
+  %i.af = icmp ult i64 %i.e, %i.s
+  br i1 %i.af, label %bb.j, label %bb.k, !prof !22
+
+bb.j:                                             ; preds = %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit24
+  store i32 0, ptr %i.a, align 4, !tbaa !15
+  %i.ag = load ptr, ptr %3, align 8, !tbaa !17
+  %i.ah = call noundef i32 %u_strToUpper_74.u_strToLower_74(ptr noundef %i.ag, i32 noundef %i.r, ptr noundef %i.b, i32 noundef %i.d, ptr noundef %i.h, ptr noundef nonnull %i.a) #9, !callees !44 ; 0 uses
+  %.pre30 = load i32, ptr %i.j, align 8, !tbaa !18
+  br label %bb.k
+
+bb.k:                                             ; preds = %bb.j, %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit24
+  %i.ai = phi i32 [ %.pre30, %bb.j ], [ %i.ae, %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit24 ] ; 6 uses
+  %i.aj = zext i32 %i.ai to i64                   ; 2 uses
+  %i.ak = load i32, ptr %i.c, align 8, !tbaa !18  ; 4 uses
+  %i.al = zext i32 %i.ak to i64                   ; 2 uses
+  %.not.i = icmp ult i32 %i.ak, %i.ai
+  br i1 %.not.i, label %bb.p, label %bb.l
+
+bb.l:                                             ; preds = %bb.k
+  %.not29.i = icmp eq i32 %i.ai, 0
+  br i1 %.not29.i, label %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit, label %bb.m
+
+bb.m:                                             ; preds = %bb.l
+  %i.am = load ptr, ptr %3, align 8, !tbaa !17    ; 2 uses
+  %i.an = load ptr, ptr %0, align 8, !tbaa !17    ; 2 uses
+  %.not31.i = icmp eq i32 %i.ai, 1
+  br i1 %.not31.i, label %bb.o, label %bb.n, !prof !22
+
+bb.n:                                             ; preds = %bb.m
+  %.idx.i = shl nuw nsw i64 %i.aj, 1
+  call void @llvm.memmove.p0.p0.i64(ptr align 2 %i.an, ptr align 2 %i.am, i64 %.idx.i, i1 false)
+  br label %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit
+
+bb.o:                                             ; preds = %bb.m
+  %i.ao = load i16, ptr %i.am, align 2, !tbaa !21
+  store i16 %i.ao, ptr %i.an, align 2, !tbaa !21
+  br label %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit
+
+bb.p:                                             ; preds = %bb.k
+  %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %i.aq = load i32, ptr %i.ap, align 4, !tbaa !19
+  %i.ar = icmp ult i32 %i.aq, %i.ai
+  br i1 %i.ar, label %bb.q, label %bb.r
+
+bb.q:                                             ; preds = %bb.p
+  store i32 0, ptr %i.c, align 8, !tbaa !18
+  %i.as = getelementptr inbounds nuw i8, ptr %0, i64 16
+  call void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull %i.as, i64 noundef %i.aj, i64 noundef 2) #9
+  br label %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i
+
+bb.r:                                             ; preds = %bb.p
+  %.not28.i = icmp eq i32 %i.ak, 0
+  br i1 %.not28.i, label %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i, label %bb.s
+
+bb.s:                                             ; preds = %bb.r
+  %i.at = load ptr, ptr %3, align 8, !tbaa !17    ; 2 uses
+  %i.au = load ptr, ptr %0, align 8, !tbaa !17    ; 2 uses
+  %.not33.i = icmp eq i32 %i.ak, 1
+  br i1 %.not33.i, label %bb.u, label %bb.t, !prof !22
+
+bb.t:                                             ; preds = %bb.s
+  %.idx32.i = shl nuw nsw i64 %i.al, 1
+  call void @llvm.memmove.p0.p0.i64(ptr align 2 %i.au, ptr align 2 %i.at, i64 %.idx32.i, i1 false)
+  br label %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i
+
+bb.u:                                             ; preds = %bb.s
+  %i.av = load i16, ptr %i.at, align 2, !tbaa !21
+  store i16 %i.av, ptr %i.au, align 2, !tbaa !21
+  br label %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i
+
+_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i:           ; preds = %bb.u, %bb.t, %bb.r, %bb.q
+  %.022.i = phi i64 [ 0, %bb.q ], [ 0, %bb.r ], [ %i.al, %bb.t ], [ 1, %bb.u ] ; 4 uses
+  %i.aw = load i32, ptr %i.j, align 8, !tbaa !18
+  %i.ax = zext i32 %i.aw to i64                   ; 2 uses
+  %.not.i.i = icmp samesign eq i64 %.022.i, %i.ax
+  br i1 %.not.i.i, label %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit, label %bb.v
+
+bb.v:                                             ; preds = %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i
+  %i.ay = load ptr, ptr %3, align 8, !tbaa !17
+  %.idx35.i = shl nuw nsw i64 %.022.i, 1
+  %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 %.idx35.i
+  %i.ba = load ptr, ptr %0, align 8, !tbaa !17
+  %i.bb = getelementptr inbounds nuw [2 x i8], ptr %i.ba, i64 %.022.i
+  %i.bc = sub nsw i64 %i.ax, %.022.i
+  %gepdiff.i = shl nsw i64 %i.bc, 1
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bb, ptr align 2 %i.az, i64 %gepdiff.i, i1 false)
+  br label %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit
+
+_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit:       ; preds = %bb.l, %bb.n, %bb.o, %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i, %bb.v
+  store i32 %i.ai, ptr %i.c, align 8, !tbaa !18
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  %i.bd = load ptr, ptr %3, align 8, !tbaa !17    ; 2 uses
+  %i.be = icmp eq ptr %i.bd, %i.i
+  br i1 %i.be, label %_ZN4llvh11SmallVectorIDsLj64EED2Ev.exit, label %bb.w
+
+bb.w:                                             ; preds = %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit
+  call void @free(ptr noundef %i.bd) #9
+  br label %_ZN4llvh11SmallVectorIDsLj64EED2Ev.exit
+
+_ZN4llvh11SmallVectorIDsLj64EED2Ev.exit:          ; preds = %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit, %bb.w
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #9
+  ret void
+}
+
+declare i32 @u_strToUpper_74(ptr noundef, i32 noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
+
+declare i32 @u_strToLower_74(ptr noundef, i32 noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
+
+; Function Attrs: mustprogress nounwind uwtable
+define hidden void @_ZN6hermes16platform_unicode9normalizeERN4llvh15SmallVectorImplIDsEENS0_17NormalizationFormE(ptr noundef nonnull align 8 dereferenceable(16) %0, i32 noundef %1) local_unnamed_addr #0 !guid !45 {
+bb.a:
+  %i.a = alloca i32, align 4                      ; 11 uses
+  %2 = alloca %"class.llvh::SmallVector.0", align 8 ; 15 uses
+  %i.b = load ptr, ptr %0, align 8, !tbaa !17     ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !18   ; 8 uses
+  %i.e = zext i32 %i.d to i64                     ; 3 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  store i32 0, ptr %i.a, align 4, !tbaa !15
+  switch i32 %1, label %bb.f [
+    i32 0, label %bb.b
+    i32 1, label %bb.c
+    i32 2, label %bb.d
+    i32 3, label %bb.e
+  ]
+
+bb.b:                                             ; preds = %bb.a
+  %i.f = call ptr @unorm2_getNFCInstance_74(ptr noundef nonnull %i.a) #9
+  br label %bb.f
+
+bb.c:                                             ; preds = %bb.a
+  %i.g = call ptr @unorm2_getNFDInstance_74(ptr noundef nonnull %i.a) #9
+  br label %bb.f
+
+bb.d:                                             ; preds = %bb.a
+  %i.h = call ptr @unorm2_getNFKCInstance_74(ptr noundef nonnull %i.a) #9
+  br label %bb.f
+
+bb.e:                                             ; preds = %bb.a
+  %i.i = call ptr @unorm2_getNFKDInstance_74(ptr noundef nonnull %i.a) #9
+  br label %bb.f
+
+bb.f:                                             ; preds = %bb.a, %bb.b, %bb.c, %bb.d, %bb.e
+  %.0 = phi ptr [ null, %bb.a ], [ %i.f, %bb.b ], [ %i.g, %bb.c ], [ %i.h, %bb.d ], [ %i.i, %bb.e ] ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #9
+  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
+  store ptr %i.j, ptr %2, align 8, !tbaa !17
+  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 8 uses
+  store i32 0, ptr %i.k, align 8, !tbaa !18
+  %i.l = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
+  store i32 64, ptr %i.l, align 4, !tbaa !19
+  %.not = icmp eq i32 %i.d, 0
+  br i1 %.not, label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit, label %bb.g
+
+bb.g:                                             ; preds = %bb.f
+  %i.m = icmp ugt i32 %i.d, 64
+  br i1 %i.m, label %bb.h, label %.lr.ph.preheader.i
+
+bb.h:                                             ; preds = %bb.g
+  call void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %2, ptr noundef nonnull %i.j, i64 noundef %i.e, i64 noundef 2) #9
+  %.pre.i = load i32, ptr %i.k, align 8, !tbaa !18 ; 2 uses
+  %.not13.i = icmp eq i32 %i.d, %.pre.i
+  %.pre26.pre = load ptr, ptr %2, align 8, !tbaa !17 ; 2 uses
+  br i1 %.not13.i, label %.sink.split.i, label %..lr.ph.preheader.i_crit_edge
+
+..lr.ph.preheader.i_crit_edge:                    ; preds = %bb.h
+  %.pre15.i = zext i32 %.pre.i to i64
+  br label %.lr.ph.preheader.i
+
+.lr.ph.preheader.i:                               ; preds = %..lr.ph.preheader.i_crit_edge, %bb.g
+  %i.n = phi ptr [ %.pre26.pre, %..lr.ph.preheader.i_crit_edge ], [ %i.j, %bb.g ] ; 2 uses
+  %.pre-phi.i25 = phi i64 [ %.pre15.i, %..lr.ph.preheader.i_crit_edge ], [ 0, %bb.g ] ; 2 uses
+  %i.o = getelementptr [2 x i8], ptr %i.n, i64 %.pre-phi.i25
+  %i.p = sub nsw i64 %i.e, %.pre-phi.i25
+  %i.q = shl nsw i64 %i.p, 1
+  call void @llvm.memset.p0.i64(ptr align 2 %i.o, i8 0, i64 %i.q, i1 false), !tbaa !21
+  br label %.sink.split.i
+
+.sink.split.i:                                    ; preds = %.lr.ph.preheader.i, %bb.h
+  %.pre26 = phi ptr [ %i.n, %.lr.ph.preheader.i ], [ %.pre26.pre, %bb.h ]
+  store i32 %i.d, ptr %i.k, align 8, !tbaa !18
+  br label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit
+
+_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit:      ; preds = %bb.f, %.sink.split.i
+  %i.r = phi ptr [ %i.j, %bb.f ], [ %.pre26, %.sink.split.i ]
+  store i32 0, ptr %i.a, align 4, !tbaa !15
+  %i.s = call i32 @unorm2_normalize_74(ptr noundef %.0, ptr noundef %i.b, i32 noundef %i.d, ptr noundef %i.r, i32 noundef %i.d, ptr noundef nonnull %i.a) #9 ; 4 uses
+  %i.t = sext i32 %i.s to i64                     ; 7 uses
+  %i.u = load i32, ptr %i.k, align 8, !tbaa !18   ; 2 uses
+  %i.v = zext i32 %i.u to i64                     ; 3 uses
+  %i.w = icmp ult i64 %i.t, %i.v
+  br i1 %i.w, label %.sink.split.i18, label %bb.i
+
+bb.i:                                             ; preds = %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit
+  %i.x = icmp ugt i64 %i.t, %i.v
+  br i1 %i.x, label %bb.j, label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit21
+
+bb.j:                                             ; preds = %bb.i
+  %i.y = load i32, ptr %i.l, align 4, !tbaa !19
+  %i.z = zext i32 %i.y to i64
+  %i.aa = icmp ugt i64 %i.t, %i.z
+  br i1 %i.aa, label %bb.k, label %bb.l
+
+bb.k:                                             ; preds = %bb.j
+  call void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %2, ptr noundef nonnull %i.j, i64 noundef %i.t, i64 noundef 2) #9
+  %.pre.i19 = load i32, ptr %i.k, align 8, !tbaa !18
+  %.pre15.i20 = zext i32 %.pre.i19 to i64
+  br label %bb.l
+
+bb.l:                                             ; preds = %bb.k, %bb.j
+  %.pre-phi.i15 = phi i64 [ %.pre15.i20, %bb.k ], [ %i.v, %bb.j ] ; 3 uses
+  %.not13.i16 = icmp samesign eq i64 %.pre-phi.i15, %i.t
+  br i1 %.not13.i16, label %.sink.split.i18, label %.lr.ph.preheader.i17
+
+.lr.ph.preheader.i17:                             ; preds = %bb.l
+  %i.ab = load ptr, ptr %2, align 8, !tbaa !17
+  %i.ac = getelementptr [2 x i8], ptr %i.ab, i64 %.pre-phi.i15
+  %i.ad = sub nsw i64 %i.t, %.pre-phi.i15
+  %i.ae = shl nsw i64 %i.ad, 1
+  call void @llvm.memset.p0.i64(ptr align 2 %i.ac, i8 0, i64 %i.ae, i1 false), !tbaa !21
+  br label %.sink.split.i18
+
+.sink.split.i18:                                  ; preds = %.lr.ph.preheader.i17, %bb.l, %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit
+  store i32 %i.s, ptr %i.k, align 8, !tbaa !18
+  br label %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit21
+
+_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit21:    ; preds = %bb.i, %.sink.split.i18
+  %i.af = phi i32 [ %i.u, %bb.i ], [ %i.s, %.sink.split.i18 ]
+  %i.ag = icmp ult i64 %i.e, %i.t
+  br i1 %i.ag, label %bb.m, label %bb.n, !prof !22
+
+bb.m:                                             ; preds = %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit21
+  store i32 0, ptr %i.a, align 4, !tbaa !15
+  %i.ah = load ptr, ptr %2, align 8, !tbaa !17
+  %i.ai = call i32 @unorm2_normalize_74(ptr noundef %.0, ptr noundef %i.b, i32 noundef %i.d, ptr noundef %i.ah, i32 noundef %i.s, ptr noundef nonnull %i.a) #9 ; 0 uses
+  %.pre27 = load i32, ptr %i.k, align 8, !tbaa !18
+  br label %bb.n
+
+bb.n:                                             ; preds = %bb.m, %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit21
+  %i.aj = phi i32 [ %.pre27, %bb.m ], [ %i.af, %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit21 ] ; 6 uses
+  %i.ak = zext i32 %i.aj to i64                   ; 2 uses
+  %i.al = load i32, ptr %i.c, align 8, !tbaa !18  ; 4 uses
+  %i.am = zext i32 %i.al to i64                   ; 2 uses
+  %.not.i = icmp ult i32 %i.al, %i.aj
+  br i1 %.not.i, label %bb.s, label %bb.o
+
+bb.o:                                             ; preds = %bb.n
+  %.not29.i = icmp eq i32 %i.aj, 0
+  br i1 %.not29.i, label %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit, label %bb.p
+
+bb.p:                                             ; preds = %bb.o
+  %i.an = load ptr, ptr %2, align 8, !tbaa !17    ; 2 uses
+  %i.ao = load ptr, ptr %0, align 8, !tbaa !17    ; 2 uses
+  %.not31.i = icmp eq i32 %i.aj, 1
+  br i1 %.not31.i, label %bb.r, label %bb.q, !prof !22
+
+bb.q:                                             ; preds = %bb.p
+  %.idx.i = shl nuw nsw i64 %i.ak, 1
+  call void @llvm.memmove.p0.p0.i64(ptr align 2 %i.ao, ptr align 2 %i.an, i64 %.idx.i, i1 false)
+  br label %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit
+
+bb.r:                                             ; preds = %bb.p
+  %i.ap = load i16, ptr %i.an, align 2, !tbaa !21
+  store i16 %i.ap, ptr %i.ao, align 2, !tbaa !21
+  br label %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit
+
+bb.s:                                             ; preds = %bb.n
+  %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %i.ar = load i32, ptr %i.aq, align 4, !tbaa !19
+  %i.as = icmp ult i32 %i.ar, %i.aj
+  br i1 %i.as, label %bb.t, label %bb.u
+
+bb.t:                                             ; preds = %bb.s
+  store i32 0, ptr %i.c, align 8, !tbaa !18
+  %i.at = getelementptr inbounds nuw i8, ptr %0, i64 16
+  call void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull %i.at, i64 noundef %i.ak, i64 noundef 2) #9
+  br label %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i
+
+bb.u:                                             ; preds = %bb.s
+  %.not28.i = icmp eq i32 %i.al, 0
+  br i1 %.not28.i, label %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i, label %bb.v
+
+bb.v:                                             ; preds = %bb.u
+  %i.au = load ptr, ptr %2, align 8, !tbaa !17    ; 2 uses
+  %i.av = load ptr, ptr %0, align 8, !tbaa !17    ; 2 uses
+  %.not33.i = icmp eq i32 %i.al, 1
+  br i1 %.not33.i, label %bb.x, label %bb.w, !prof !22
+
+bb.w:                                             ; preds = %bb.v
+  %.idx32.i = shl nuw nsw i64 %i.am, 1
+  call void @llvm.memmove.p0.p0.i64(ptr align 2 %i.av, ptr align 2 %i.au, i64 %.idx32.i, i1 false)
+  br label %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i
+
+bb.x:                                             ; preds = %bb.v
+  %i.aw = load i16, ptr %i.au, align 2, !tbaa !21
+  store i16 %i.aw, ptr %i.av, align 2, !tbaa !21
+  br label %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i
+
+_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i:           ; preds = %bb.x, %bb.w, %bb.u, %bb.t
+  %.022.i = phi i64 [ 0, %bb.t ], [ 0, %bb.u ], [ %i.am, %bb.w ], [ 1, %bb.x ] ; 4 uses
+  %i.ax = load i32, ptr %i.k, align 8, !tbaa !18
+  %i.ay = zext i32 %i.ax to i64                   ; 2 uses
+  %.not.i.i = icmp samesign eq i64 %.022.i, %i.ay
+  br i1 %.not.i.i, label %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit, label %bb.y
+
+bb.y:                                             ; preds = %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i
+  %i.az = load ptr, ptr %2, align 8, !tbaa !17
+  %.idx35.i = shl nuw nsw i64 %.022.i, 1
+  %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 %.idx35.i
+  %i.bb = load ptr, ptr %0, align 8, !tbaa !17
+  %i.bc = getelementptr inbounds nuw [2 x i8], ptr %i.bb, i64 %.022.i
+  %i.bd = sub nsw i64 %i.ay, %.022.i
+  %gepdiff.i = shl nsw i64 %i.bd, 1
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bc, ptr align 2 %i.ba, i64 %gepdiff.i, i1 false)
+  br label %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit
+
+_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit:       ; preds = %bb.o, %bb.q, %bb.r, %_ZSt4copyIPKDsPDsET0_T_S4_S3_.exit30.i, %bb.y
+  store i32 %i.aj, ptr %i.c, align 8, !tbaa !18
+  %i.be = load ptr, ptr %2, align 8, !tbaa !17    ; 2 uses
+  %i.bf = icmp eq ptr %i.be, %i.j
+  br i1 %i.bf, label %_ZN4llvh11SmallVectorIDsLj64EED2Ev.exit, label %bb.z
+
+bb.z:                                             ; preds = %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit
+  call void @free(ptr noundef %i.be) #9
+  br label %_ZN4llvh11SmallVectorIDsLj64EED2Ev.exit
+
+_ZN4llvh11SmallVectorIDsLj64EED2Ev.exit:          ; preds = %_ZN4llvh15SmallVectorImplIDsEaSERKS1_.exit, %bb.z
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  ret void
+}
+
+declare ptr @unorm2_getNFCInstance_74(ptr noundef) local_unnamed_addr #2
+
+declare ptr @unorm2_getNFDInstance_74(ptr noundef) local_unnamed_addr #2
+
+declare ptr @unorm2_getNFKCInstance_74(ptr noundef) local_unnamed_addr #2
+
+declare ptr @unorm2_getNFKDInstance_74(ptr noundef) local_unnamed_addr #2
+
+declare i32 @unorm2_normalize_74(ptr noundef, ptr noundef, i32 noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #2
+
+; Function Attrs: nofree nounwind
+declare i32 @__cxa_guard_acquire(ptr) local_unnamed_addr #5
+
+; Function Attrs: inlinehint mustprogress nounwind uwtable
+define internal fastcc void @"_ZZN6hermes16platform_unicode12_GLOBAL__N_120getUCollatorInstanceEvENK3$_0clEv"() unnamed_addr #6 align 2 !guid !46 {
+bb.a:
+  %i.a = alloca i32, align 4                      ; 8 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  store i32 0, ptr %i.a, align 4, !tbaa !15
+  %i.b = tail call ptr @uloc_getDefault_74() #9
+  %i.c = call ptr @ucol_open_74(ptr noundef %i.b, ptr noundef nonnull %i.a) #9
+  %i.d = load i32, ptr %i.a, align 4, !tbaa !15
+  %i.e = icmp slt i32 %i.d, 1
+  br i1 %i.e, label %bb.c, label %bb.b
+
+bb.b:                                             ; preds = %bb.a
+  store i32 0, ptr %i.a, align 4, !tbaa !15
+  %i.f = call ptr @ucol_open_74(ptr noundef nonnull @.str.1, ptr noundef nonnull %i.a) #9
+  br label %bb.c
+
+bb.c:                                             ; preds = %bb.b, %bb.a
+  %.0 = phi ptr [ %i.f, %bb.b ], [ %i.c, %bb.a ]  ; 2 uses
+  call void @ucol_setAttribute_74(ptr noundef %.0, i32 noundef 4, i32 noundef 17, ptr noundef nonnull %i.a) #9
+  store ptr %.0, ptr @_ZZN6hermes16platform_unicode12_GLOBAL__N_120getUCollatorInstanceEvE4coll, align 8, !tbaa !48
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  ret void
+}
+
+; Function Attrs: mustprogress nounwind uwtable
+define internal void @_ZNSt10unique_ptrI9UCollatorN6hermes16platform_unicode12_GLOBAL__N_116UCollatorDeleterEED2Ev(ptr nofree noundef nonnull readonly align 8 captures(none) dead_on_return(8) dereferenceable(8) %0) unnamed_addr #0 align 2 !guid !49 {
+bb.a:
+  %i.a = load ptr, ptr %0, align 8, !tbaa !13     ; 2 uses
+  %.not = icmp eq ptr %i.a, null
+  br i1 %.not, label %bb.c, label %bb.b
+
+bb.b:                                             ; preds = %bb.a
+  tail call void @ucol_close_74(ptr noundef nonnull %i.a) #9
+  br label %bb.c
+
+bb.c:                                             ; preds = %bb.b, %bb.a
+  ret void
+}
+
+; Function Attrs: nofree nounwind
+declare i32 @__cxa_atexit(ptr, ptr, ptr) local_unnamed_addr #5
+
+; Function Attrs: nofree nounwind
+declare void @__cxa_guard_release(ptr) local_unnamed_addr #5
+
+declare ptr @ucol_open_74(ptr noundef, ptr noundef) local_unnamed_addr #2
+
+declare void @ucol_setAttribute_74(ptr noundef, i32 noundef, i32 noundef, ptr noundef) local_unnamed_addr #2
+
+declare void @ucol_close_74(ptr noundef) local_unnamed_addr #2
+
+; Function Attrs: mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite)
+declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #7
+
+declare void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16), ptr noundef, i64 noundef, i64 noundef) local_unnamed_addr #2
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #1
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #8
+
+attributes #0 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { nofree nounwind }
+attributes #6 = { inlinehint mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #8 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #9 = { nounwind }
+attributes #10 = { nounwind willreturn memory(read) }
+
+!llvm.module.flags = !{!0, !1}
+!llvm.ident = !{!2}
+!llvm.errno.tbaa = !{!6}
+
+!0 = !{i32 8, !"PIC Level", i32 2}
+!1 = !{i32 7, !"uwtable", i32 2}
+!2 = !{!"Ubuntu clang version 23.0.0 (++20260326081736+e69c7312f31b-1~exp1~20260326081905.1542)"}
+!3 = !{!"Simple C++ TBAA"}
+!4 = !{!"omnipotent char", !3, i64 0}
+!5 = !{!"int", !4, i64 0}
+!6 = !{!5, !5, i64 0}
+!7 = !{i64 -7238717090045731304}
+!8 = !{i64 7644471704544202766}
+!9 = !{i64 8136203567309112819}
+!10 = !{i64 -3039824698132476707}
+!11 = !{!"any pointer", !4, i64 0}
+!12 = !{!"p1 _ZTS9UCollator", !11, i64 0}
+!13 = !{!12, !12, i64 0}
+!14 = !{!"_ZTS10UErrorCode", !4, i64 0}
+!15 = !{!14, !14, i64 0}
+!16 = !{!"_ZTSN4llvh15SmallVectorBaseE", !11, i64 0, !5, i64 8, !5, i64 12}
+!17 = !{!16, !11, i64 0}
+!18 = !{!16, !5, i64 8}
+!19 = !{!16, !5, i64 12}
+!20 = !{!"char16_t", !4, i64 0}
+!21 = !{!20, !20, i64 0}
+!22 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!23 = !{i64 -1848811523035145986}
+!24 = !{!"branch_weights", i32 1, i32 1048575}
+!25 = distinct !{!25, i1 false, !"LVerDomain"}
+!26 = distinct !{!26, !25}
+!27 = distinct !{!27, !25}
+!28 = distinct !{!28, !38, !39, !40}
+!29 = distinct !{!29, !38, !39, !40}
+!30 = distinct !{!30, !42}
+!31 = distinct !{!31, !38, !39}
+!32 = !{i64 -3768771532400994553}
+!33 = !{!"long", !4, i64 0}
+!34 = !{!33, !33, i64 0}
+!35 = !{!4, !4, i64 0}
+!36 = !{!26}
+!37 = !{!27}
+!38 = !{!"llvm.loop.mustprogress"}
+!39 = !{!"llvm.loop.isvectorized", i32 1}
+!40 = !{!"llvm.loop.unroll.runtime.disable"}
+!41 = !{!"branch_weights", i32 8, i32 8}
+!42 = !{!"llvm.loop.unroll.disable"}
+!43 = !{i64 -9000949877432488356}
+!44 = !{ptr @u_strToUpper_74, ptr @u_strToLower_74}
+!45 = !{i64 -6463527823377357584}
+!46 = !{i64 -3690025969006926688}
+!47 = !{!"_ZTSSt10_Head_baseILm0EP9UCollatorLb0EE", !12, i64 0}
+!48 = !{!47, !12, i64 0}
+!49 = !{i64 -2982574669172577368}
+end_hunk_0
