@@ -205,7 +205,6 @@ vector.ph153:                                     ; preds = %.lr.ph.i44.preheade
   %i.lp = icmp eq i64 %i.lo, 0
   %i.lq = select i1 %i.lp, i64 8, i64 %i.lo
   %n.vec154 = sub nsw i64 %i.ln, %i.lq            ; 2 uses
-  %4 = add i64 %indvars.iv.i38, %n.vec154
   %broadcast.splatinsert = insertelement <8 x i16> poison, i16 %i.kj, i64 0
   %broadcast.splat = shufflevector <8 x i16> %broadcast.splatinsert, <8 x i16> poison, <8 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert155 = insertelement <8 x i16> poison, i16 %i.kw, i64 0
@@ -324,10 +323,14 @@ pred.store.if171:                                 ; preds = %pred.store.continue
 pred.store.continue172:                           ; preds = %pred.store.if171, %pred.store.continue170
   %index.next173 = add nuw i64 %index158, 8       ; 2 uses
   %i.nq = icmp eq i64 %index.next173, %n.vec154
-  br i1 %i.nq, label %.lr.ph.i44.preheader176, label %vector.body157, !llvm.loop !114
+  br i1 %i.nq, label %.lr.ph.i44.preheader176.loopexit, label %vector.body157, !llvm.loop !114
 
-.lr.ph.i44.preheader176:                          ; preds = %pred.store.continue172, %.lr.ph.i44.preheader
-  %indvars.iv85.i.ph = phi i64 [ %indvars.iv.i38, %.lr.ph.i44.preheader ], [ %4, %pred.store.continue172 ]
+.lr.ph.i44.preheader176.loopexit:                 ; preds = %pred.store.continue172
+  %4 = add i64 %indvars.iv.i38, %n.vec154
+  br label %.lr.ph.i44.preheader176
+
+.lr.ph.i44.preheader176:                          ; preds = %.lr.ph.i44.preheader176.loopexit, %.lr.ph.i44.preheader
+  %indvars.iv85.i.ph = phi i64 [ %indvars.iv.i38, %.lr.ph.i44.preheader ], [ %4, %.lr.ph.i44.preheader176.loopexit ]
   br label %.lr.ph.i44
 
 .lr.ph.i44:                                       ; preds = %.lr.ph.i44.preheader176, %bb.bk

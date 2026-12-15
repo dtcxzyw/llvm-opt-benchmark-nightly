@@ -204,18 +204,12 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   br i1 %i.m, label %Py_DECREF.exit92, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %4 = getelementptr i8, ptr %0, i64 104
-  %5 = load i32, ptr %4, align 8, !tbaa !65
-  %6 = icmp sgt i32 %5, 11
-  %PyExc_SyntaxWarning.val = load ptr, ptr @PyExc_SyntaxWarning, align 8
-  %PyExc_DeprecationWarning.val = load ptr, ptr @PyExc_DeprecationWarning, align 8
-  %.081 = select i1 %6, ptr %PyExc_SyntaxWarning.val, ptr %PyExc_DeprecationWarning.val ; 2 uses
   %i.n = getelementptr i8, ptr %3, i64 20
   %i.o = load i32, ptr %i.n, align 4, !tbaa !29   ; 4 uses
   %i.p = getelementptr i8, ptr %3, i64 24
   %i.q = load i32, ptr %i.p, align 8, !tbaa !30   ; 3 uses
   %i.r = icmp ult ptr %1, %2
-  br i1 %i.r, label %.lr.ph.preheader, label %._crit_edge.thread.a
+  br i1 %i.r, label %.lr.ph.preheader, label %._crit_edge.thread
 
 .lr.ph.preheader:                                 ; preds = %bb.h
   %i.s = sub i64 %i.b, %i.a
@@ -248,6 +242,15 @@ bb.h:                                             ; preds = %bb.g
   %i.y = sub i64 %i.a, %i.b
   %i.z = icmp ugt i64 %i.y, -4
   br i1 %i.z, label %._crit_edge, label %.lr.ph
+
+._crit_edge.thread:                               ; preds = %bb.h
+  %4 = getelementptr i8, ptr %0, i64 104
+  %5 = load i32, ptr %4, align 8, !tbaa !66
+  %6 = icmp sgt i32 %5, 11
+  %PyExc_SyntaxWarning.val114 = load ptr, ptr @PyExc_SyntaxWarning, align 8
+  %PyExc_DeprecationWarning.val115 = load ptr, ptr @PyExc_DeprecationWarning, align 8
+  %.081116 = select i1 %6, ptr %PyExc_SyntaxWarning.val114, ptr %PyExc_DeprecationWarning.val115
+  br label %._crit_edge.thread.a
 
 .lr.ph:                                           ; preds = %.lr.ph.prol.loopexit, %.lr.ph
   %.07697 = phi i32 [ %.177.3, %.lr.ph ], [ %.07697.unr, %.lr.ph.prol.loopexit ]
@@ -284,12 +287,19 @@ bb.h:                                             ; preds = %bb.g
 ._crit_edge:                                      ; preds = %.lr.ph, %.lr.ph.prol.loopexit
   %.179.lcssa = phi i32 [ %.179.lcssa.unr, %.lr.ph.prol.loopexit ], [ %.179.3, %.lr.ph ] ; 3 uses
   %.177.lcssa = phi i32 [ %.177.lcssa.unr, %.lr.ph.prol.loopexit ], [ %.177.3, %.lr.ph ] ; 2 uses
+  %7 = getelementptr i8, ptr %0, i64 104
+  %8 = load i32, ptr %7, align 8, !tbaa !66
+  %9 = icmp sgt i32 %8, 11
+  %PyExc_SyntaxWarning.val = load ptr, ptr @PyExc_SyntaxWarning, align 8
+  %PyExc_DeprecationWarning.val = load ptr, ptr @PyExc_DeprecationWarning, align 8
+  %.081 = select i1 %9, ptr %PyExc_SyntaxWarning.val, ptr %PyExc_DeprecationWarning.val ; 2 uses
   %i.au = icmp eq i32 %.179.lcssa, %i.o
   br i1 %i.au, label %._crit_edge.thread.a, label %bb.j
 
-._crit_edge.thread.a:                             ; preds = %bb.h, %._crit_edge
-  %.076.lcssa116 = phi i32 [ %.177.lcssa, %._crit_edge ], [ %i.q, %bb.h ]
-  %.078.lcssa115 = phi i32 [ %.179.lcssa, %._crit_edge ], [ %i.o, %bb.h ]
+._crit_edge.thread.a:                             ; preds = %._crit_edge.thread, %._crit_edge
+  %.081121 = phi ptr [ %.081116, %._crit_edge.thread ], [ %.081, %._crit_edge ]
+  %.076.lcssa116 = phi i32 [ %i.q, %._crit_edge.thread ], [ %.177.lcssa, %._crit_edge ]
+  %.078.lcssa115 = phi i32 [ %i.o, %._crit_edge.thread ], [ %.179.lcssa, %._crit_edge ]
   %i.av = getelementptr i8, ptr %3, i64 8         ; 3 uses
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !27
   %i.ax = tail call ptr @PyBytes_AsString(ptr noundef %i.aw) #7
@@ -329,6 +339,7 @@ bb.i:                                             ; preds = %.lr.ph103, %.lr.ph1
   br label %bb.j
 
 bb.j:                                             ; preds = %._crit_edge104, %._crit_edge
+  %.081120 = phi ptr [ %.081121, %._crit_edge104 ], [ %.081, %._crit_edge ] ; 2 uses
   %.078.lcssa114 = phi i32 [ %.078.lcssa115, %._crit_edge104 ], [ %.179.lcssa, %._crit_edge ] ; 2 uses
   %.2 = phi i32 [ %i.bm, %._crit_edge104 ], [ %.177.lcssa, %._crit_edge ] ; 2 uses
   %i.bn = load ptr, ptr %0, align 8, !tbaa !67    ; 2 uses
@@ -336,12 +347,12 @@ bb.j:                                             ; preds = %._crit_edge104, %._
   %i.bp = load ptr, ptr %i.bo, align 8, !tbaa !70
   %i.bq = getelementptr i8, ptr %i.bn, i64 2344
   %i.br = load ptr, ptr %i.bq, align 8, !tbaa !71
-  %i.bs = tail call i32 @PyErr_WarnExplicitObject(ptr noundef %.081, ptr noundef nonnull %i.l, ptr noundef %i.bp, i32 noundef %.078.lcssa114, ptr noundef %i.br, ptr noundef null) #7
+  %i.bs = tail call i32 @PyErr_WarnExplicitObject(ptr noundef %.081120, ptr noundef nonnull %i.l, ptr noundef %i.bp, i32 noundef %.078.lcssa114, ptr noundef %i.br, ptr noundef null) #7
   %i.bt = icmp slt i32 %i.bs, 0
   br i1 %i.bt, label %bb.k, label %bb.q
 
 bb.k:                                             ; preds = %bb.j
-  %i.bu = tail call i32 @PyErr_ExceptionMatches(ptr noundef %.081) #7
+  %i.bu = tail call i32 @PyErr_ExceptionMatches(ptr noundef %.081120) #7
   %.not90 = icmp eq i32 %i.bu, 0
   br i1 %.not90, label %bb.o, label %bb.l
 
@@ -489,7 +500,7 @@ attributes #8 = { nounwind willreturn memory(read) }
 !48 = !{i64 -6034729997505770435}
 !49 = !{i64 1562932565988009850}
 !50 = !{!31, !31, i64 0}
-!51 = distinct !{!51, !66}
+!51 = distinct !{!51, !65}
 !52 = distinct !{!52, !21}
 !53 = distinct !{!53, !21}
 !54 = !{i64 9158445747503342775}
@@ -503,8 +514,8 @@ attributes #8 = { nounwind willreturn memory(read) }
 !62 = !{!"", !55, i64 0, !56, i64 8, !9, i64 16, !9, i64 20, !9, i64 24, !57, i64 32, !56, i64 40, !58, i64 48, !9, i64 56, !9, i64 60, !59, i64 64, !9, i64 72, !24, i64 80, !9, i64 88, !9, i64 92, !9, i64 96, !9, i64 100, !9, i64 104, !60, i64 112, !22, i64 136, !9, i64 144, !9, i64 148, !9, i64 152, !61, i64 156}
 !63 = !{!62, !9, i64 148}
 !64 = !{!26, !9, i64 0}
-!65 = !{!62, !9, i64 104}
-!66 = !{!"llvm.loop.unroll.disable"}
+!65 = !{!"llvm.loop.unroll.disable"}
+!66 = !{!62, !9, i64 104}
 !67 = !{!62, !55, i64 0}
 !68 = !{!"p1 _ZTS8_IO_FILE", !22, i64 0}
 !69 = !{!"tok_state", !31, i64 0, !31, i64 8, !31, i64 16, !9, i64 24, !31, i64 32, !31, i64 40, !31, i64 48, !31, i64 56, !9, i64 64, !68, i64 72, !9, i64 80, !9, i64 84, !8, i64 88, !9, i64 488, !9, i64 492, !31, i64 496, !31, i64 504, !9, i64 512, !9, i64 516, !9, i64 520, !9, i64 524, !9, i64 528, !8, i64 532, !8, i64 732, !8, i64 1532, !24, i64 2336, !24, i64 2344, !8, i64 2352, !9, i64 2752, !9, i64 2756, !31, i64 2760, !9, i64 2768, !31, i64 2776, !31, i64 2784, !24, i64 2792, !24, i64 2800, !24, i64 2808, !31, i64 2816, !31, i64 2824, !31, i64 2832, !9, i64 2840, !9, i64 2844, !22, i64 2848, !9, i64 2856, !8, i64 2864, !9, i64 18464, !9, i64 18468, !9, i64 18472, !9, i64 18476}

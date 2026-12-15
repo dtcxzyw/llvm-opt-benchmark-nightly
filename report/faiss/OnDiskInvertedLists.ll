@@ -204,8 +204,8 @@ bb.l:                                             ; preds = %_ZNSt6vectorImSaImE
 
 _ZSt6fill_nIPmmmET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i66: ; preds = %.noexc71
   %.idx.i.i.i.i.i.i.i67 = shl nuw nsw i64 %i.as, 3 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.ar, i8 0, i64 %.idx.i.i.i.i.i.i.i67, i1 false), !tbaa !63
   %8 = getelementptr inbounds nuw i8, ptr %i.ar, i64 %.idx.i.i.i.i.i.i.i67
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.ar, i8 0, i64 %.idx.i.i.i.i.i.i.i67, i1 false), !tbaa !63
   br label %.lr.ph96
 
 bb.m:                                             ; preds = %_ZNSt6vectorImSaImEE17_S_check_init_lenEmRKS0_.exit.i64
@@ -608,7 +608,7 @@ bb.g:                                             ; preds = %bb.f
 _ZNKSt6vectorIlSaIlEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.f
   %i.aj = shl nuw nsw i64 %i.z, 3
   %i.ak = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.aj) #31
-          to label %.noexc51 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 13 uses
+          to label %.noexc51 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 14 uses
 
 .noexc51:                                         ; preds = %_ZNKSt6vectorIlSaIlEE12_M_check_lenEmPKc.exit.i
   store i64 0, ptr %i.ak, align 8, !tbaa !63
@@ -623,14 +623,14 @@ _ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i: ; preds = %.noexc51
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZSt6fill_nIPlmlET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i, %.noexc51
-  %11 = getelementptr [8 x i8], ptr %i.ak, i64 %i.z ; 3 uses
   %i.ao = load ptr, ptr %6, align 8, !tbaa !80    ; 2 uses
   %i.ap = getelementptr inbounds nuw [8 x i8], ptr %i.ao, i64 %indvars.iv ; 7 uses
   %min.iters.check = icmp ult i64 %i.z, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph
-  %i.aq = shl nuw nsw i64 %i.z, 3
+  %i.aq = shl nuw nsw i64 %i.z, 3                 ; 2 uses
+  %11 = getelementptr i8, ptr %i.ak, i64 %i.aq    ; 2 uses
   %i.ar = getelementptr i8, ptr %i.af, i64 %i.aq
   %i.as = shl nuw nsw i64 %indvars.iv, 3
   %i.at = getelementptr i8, ptr %i.ao, i64 %i.as
@@ -731,7 +731,8 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   br i1 %exitcond.not.3, label %.loopexit.loopexit, label %scalar.ph, !llvm.loop !203
 
 .loopexit.loopexit:                               ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block
-  %i.cj = ptrtoint ptr %11 to i64
+  %12 = getelementptr inbounds nuw [8 x i8], ptr %i.ak, i64 %i.z
+  %i.cj = ptrtoint ptr %12 to i64
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %bb.e, %_ZN5faiss13InvertedLists9ScopedIdsC2EPKS0_m.exit

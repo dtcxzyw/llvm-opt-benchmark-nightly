@@ -202,10 +202,14 @@ bb.cj:                                            ; preds = %bb.ch
 .critedge.i:                                      ; preds = %bb.cg
   %i.jb = load i8, ptr %i.ij, align 1
   %i.jc = icmp eq i8 %i.jb, 115
-  br i1 %i.jc, label %.preheader52, label %bb.cn
+  br i1 %i.jc, label %3, label %bb.cn
 
-.preheader52:                                     ; preds = %.critedge.i, %.preheader52
-  %.pn.i = phi ptr [ %storemerge.i, %.preheader52 ], [ %i.iu, %.critedge.i ]
+3:                                                ; preds = %.critedge.i
+  %4 = getelementptr inbounds nuw i8, ptr %i.ak, i64 4
+  br label %.preheader52
+
+.preheader52:                                     ; preds = %.preheader52, %3
+  %.pn.i = phi ptr [ %i.iu, %3 ], [ %storemerge.i, %.preheader52 ]
   %storemerge.i = getelementptr inbounds nuw i8, ptr %.pn.i, i64 1 ; 3 uses
   %i.jd = load i8, ptr %storemerge.i, align 1
   %i.je = zext i8 %i.jd to i64
@@ -229,7 +233,6 @@ bb.cl:                                            ; preds = %bb.ck
   br label %.thread.i
 
 bb.cm:                                            ; preds = %bb.ck
-  %3 = getelementptr inbounds nuw i8, ptr %i.ak, i64 4
   call void @qdict_put_str(ptr noundef %i.aa, ptr noundef nonnull %i.ap, ptr noundef nonnull %i.f) #21
   br label %.thread26.i
 
@@ -298,7 +301,7 @@ bb.cu:                                            ; preds = %bb.cs
   br label %.thread.i
 
 .thread26.i:                                      ; preds = %bb.ct, %bb.cr, %bb.co, %bb.cn, %bb.cm, %bb.cj, %.thread48.i, %.thread264.i, %bb.bp, %.thread38.i, %bb.bf, %.thread31.i, %bb.z, %bb.w, %bb.s, %bb.m
-  %.13.i = phi ptr [ %.1.i, %bb.s ], [ %i.at, %.thread48.i ], [ %i.gj, %bb.bp ], [ %i.bn, %bb.m ], [ %i.at, %.thread31.i ], [ %i.ij, %bb.cj ], [ %.4.i, %bb.bf ], [ %i.at, %bb.z ], [ %.6.ph.i, %.thread38.i ], [ %.7.i, %.thread264.i ], [ %i.at, %bb.w ], [ %spec.select213.i, %bb.co ], [ %i.ij, %bb.cn ], [ %3, %bb.cm ], [ %i.kb, %bb.cr ], [ %.11.i, %bb.ct ] ; 2 uses
+  %.13.i = phi ptr [ %.1.i, %bb.s ], [ %i.at, %.thread48.i ], [ %i.gj, %bb.bp ], [ %i.bn, %bb.m ], [ %i.at, %.thread31.i ], [ %i.ij, %bb.cj ], [ %.4.i, %bb.bf ], [ %i.at, %bb.z ], [ %.6.ph.i, %.thread38.i ], [ %.7.i, %.thread264.i ], [ %i.at, %bb.w ], [ %spec.select213.i, %bb.co ], [ %i.ij, %bb.cn ], [ %4, %bb.cm ], [ %i.kb, %bb.cr ], [ %.11.i, %bb.ct ] ; 2 uses
   call void @g_free(ptr noundef nonnull %i.ap) #21
   %i.kn = load i8, ptr %.13.i, align 1
   %i.ko = icmp eq i8 %i.kn, 44
@@ -701,8 +704,6 @@ bb.u:                                             ; preds = %.lr.ph142.i
 ._crit_edge.i:                                    ; preds = %.loopexit.i, %bb.t
   %i.dq = phi i8 [ %.pre.i, %bb.t ], [ %i.dn, %.loopexit.i ] ; 2 uses
   %.062.lcssa.i = phi ptr [ %i.cy, %bb.t ], [ %.2.i, %.loopexit.i ]
-  %indvars.iv.next214.i = add nsw i64 %indvars.iv213.i, -1
-  %2 = load ptr, ptr %scevgep.i, align 8          ; 4 uses
   %i.dr = icmp eq i8 %i.dq, 45
   br i1 %i.dr, label %.lr.ph146.i, label %._crit_edge147.i
 
@@ -720,6 +721,8 @@ bb.u:                                             ; preds = %.lr.ph142.i
 
 ._crit_edge147.i:                                 ; preds = %.lr.ph146.i, %._crit_edge.i
   %.lcssa.i = phi i8 [ %i.dq, %._crit_edge.i ], [ %i.dv, %.lr.ph146.i ]
+  %indvars.iv.next214.i = add nsw i64 %indvars.iv213.i, -1
+  %2 = load ptr, ptr %scevgep.i, align 8          ; 4 uses
   switch i8 %.lcssa.i, label %monitor_find_completion_by_table.exit [
     i8 70, label %bb.v
     i8 66, label %bb.w
@@ -1122,6 +1125,7 @@ bb.k:                                             ; preds = %bb.j
   unreachable
 
 .preheader.i58:                                   ; preds = %bb.j
+  %1 = sext i8 %i.aw to i64
   %i.ba = tail call ptr @__ctype_b_loc() #24
   %i.bb = load ptr, ptr %i.ba, align 8
   br label %bb.l
@@ -1138,7 +1142,6 @@ bb.l:                                             ; preds = %bb.l, %.preheader.i
   br i1 %.not1.i61, label %next.exit63, label %bb.l, !llvm.loop !3
 
 next.exit63:                                      ; preds = %bb.l
-  %1 = sext i8 %i.aw to i64
   store ptr %storemerge.i60, ptr @pch, align 8
   br label %.loopexit
 

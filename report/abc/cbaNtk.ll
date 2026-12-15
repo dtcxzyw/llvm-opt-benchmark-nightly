@@ -204,7 +204,6 @@ define void @Cba_NtkPrintDistrib(ptr nofree noundef %0, i32 %1) local_unnamed_ad
 Vec_IntStart.exit:
   %i.a = alloca [90 x ptr], align 16              ; 4 uses
   %calloc = tail call dereferenceable_or_null(360) ptr @calloc(i64 1, i64 360) ; 34 uses
-  %.not.i = icmp eq ptr %calloc, null
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #26
   call void @Cba_ManCreatePrimMap(ptr noundef nonnull %i.a) #26
   %i.b = call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #27 ; 4 uses
@@ -236,7 +235,11 @@ bb.a:                                             ; preds = %Vec_IntStart.exit, 
   store ptr %i.h, ptr %i.l, align 8, !tbaa !21
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 90
-  br i1 %exitcond.not, label %.preheader591, label %bb.a, !llvm.loop !70
+  br i1 %exitcond.not, label %.preheader591.preheader, label %bb.a, !llvm.loop !70
+
+.preheader591.preheader:                          ; preds = %bb.a
+  %.not.i = icmp eq ptr %calloc, null
+  br label %.preheader591
 
 .preheader:                                       ; preds = %.preheader591
   %i.m = getelementptr i8, ptr %0, i64 92         ; 2 uses
@@ -282,8 +285,8 @@ bb.a:                                             ; preds = %Vec_IntStart.exit, 
   %i.aw = getelementptr inbounds nuw i8, ptr %calloc, i64 72 ; 2 uses
   br label %bb.b
 
-.preheader591:                                    ; preds = %bb.a, %.preheader591
-  %indvars.iv607 = phi i64 [ %indvars.iv.next608, %.preheader591 ], [ 0, %bb.a ] ; 2 uses
+.preheader591:                                    ; preds = %.preheader591.preheader, %.preheader591
+  %indvars.iv607 = phi i64 [ %indvars.iv.next608, %.preheader591 ], [ 0, %.preheader591.preheader ] ; 2 uses
   %i.ax = call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #27 ; 4 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 4
   store i32 0, ptr %i.ay, align 4, !tbaa !25

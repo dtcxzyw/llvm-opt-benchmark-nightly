@@ -205,8 +205,6 @@ vector.ph:                                        ; preds = %.lr.ph208.preheader
   %i.de = icmp eq i64 %i.dd, 0
   %i.df = select i1 %i.de, i64 4, i64 %i.dd
   %n.vec = sub nsw i64 %i.dc, %i.df               ; 2 uses
-  %7 = mul i64 %n.vec, 12
-  %8 = getelementptr i8, ptr %i.cv, i64 %7
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -261,10 +259,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x float> %i.es, ptr %next.gep361, align 4
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.et = icmp eq i64 %index.next, %n.vec
-  br i1 %i.et, label %.lr.ph208.preheader362, label %vector.body, !llvm.loop !2311
+  br i1 %i.et, label %.lr.ph208.preheader362.loopexit, label %vector.body, !llvm.loop !2311
 
-.lr.ph208.preheader362:                           ; preds = %vector.body, %.lr.ph208.preheader
-  %.sroa.034.0206.ph = phi ptr [ %i.cv, %.lr.ph208.preheader ], [ %8, %vector.body ]
+.lr.ph208.preheader362.loopexit:                  ; preds = %vector.body
+  %7 = mul i64 %n.vec, 12
+  %8 = getelementptr i8, ptr %i.cv, i64 %7
+  br label %.lr.ph208.preheader362
+
+.lr.ph208.preheader362:                           ; preds = %.lr.ph208.preheader362.loopexit, %.lr.ph208.preheader
+  %.sroa.034.0206.ph = phi ptr [ %i.cv, %.lr.ph208.preheader ], [ %8, %.lr.ph208.preheader362.loopexit ]
   br label %.lr.ph208
 
 .lr.ph208:                                        ; preds = %.lr.ph208.preheader362, %.lr.ph208

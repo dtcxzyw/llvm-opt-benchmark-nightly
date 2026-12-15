@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %._crit_edge
   %sext = shl i64 %i.bo, 32                       ; 2 uses
   %i.bv = ashr exact i64 %sext, 32                ; 2 uses
   %i.bw = mul nsw i64 %i.bv, 16520
-  %i.bx = tail call noalias ptr @zcalloc(i64 noundef %i.bw) #36 ; 6 uses
+  %i.bx = tail call noalias ptr @zcalloc(i64 noundef %i.bw) #36 ; 7 uses
   %i.by = ashr exact i64 %sext, 29                ; 2 uses
   %i.bz = tail call noalias ptr @zcalloc(i64 noundef %i.by) #36 ; 3 uses
   %i.ca = mul nsw i64 %i.bv, 24
@@ -399,13 +399,11 @@ clusterManagerNodeArrayAdd.exit:                  ; preds = %bb.ab
   %i.ea = phi i1 [ false, %.preheader463 ], [ false, %.preheader463.thread ], [ true, %..loopexit_crit_edge.us ]
   %.0274.lcssa747 = phi i32 [ %.1275, %.preheader463 ], [ 0, %.preheader463.thread ], [ %.1275, %..loopexit_crit_edge.us ] ; 6 uses
   %.0276.lcssa = phi i32 [ 0, %.preheader463 ], [ 0, %.preheader463.thread ], [ %.2278.us, %..loopexit_crit_edge.us ]
-  %5 = zext nneg i32 %i.bs to i64                 ; 4 uses
-  %6 = getelementptr [8 x i8], ptr %i.bx, i64 %5  ; 4 uses
-  %7 = sub nsw i32 %.0276.lcssa, %i.bs            ; 4 uses
   %i.eb = uitofp nneg i32 %i.bs to float
   %i.ec = fdiv float 1.638400e+04, %i.eb
   %i.ed = add nsw i32 %i.bs, -1
-  %i.ee = zext nneg i32 %i.ed to i64
+  %5 = zext nneg i32 %i.ed to i64
+  %i.ee = zext nneg i32 %i.bs to i64              ; 5 uses
   br label %bb.ad
 
 bb.ad:                                            ; preds = %.lr.ph552, %._crit_edge547
@@ -419,7 +417,7 @@ bb.ad:                                            ; preds = %.lr.ph552, %._crit_
   %i.ej = fpext float %i.ei to double
   %i.ek = call i64 @lround(double noundef %i.ej) #32, !tbaa !23 ; 2 uses
   %i.el = icmp sgt i64 %i.ek, 16384
-  %i.em = icmp eq i64 %indvars.iv664, %i.ee
+  %i.em = icmp eq i64 %indvars.iv664, %5
   %or.cond366 = select i1 %i.el, i1 true, i1 %i.em
   %.0262 = select i1 %or.cond366, i64 16383, i64 %i.ek
   %.1263 = call i64 @llvm.smax.i64(i64 %.0262, i64 %.0265548) ; 6 uses
@@ -493,17 +491,20 @@ bb.ad:                                            ; preds = %.lr.ph552, %._crit_
   store i32 1, ptr %i.fn, align 8, !tbaa !1052
   %i.fo = add nuw nsw i64 %.1263, 1
   %indvars.iv.next665 = add nuw nsw i64 %indvars.iv664, 1 ; 2 uses
-  %exitcond668.not = icmp eq i64 %indvars.iv.next665, %5
+  %exitcond668.not = icmp eq i64 %indvars.iv.next665, %i.ee
   br i1 %exitcond668.not, label %._crit_edge553, label %bb.ad, !llvm.loop !1206
 
 ._crit_edge553:                                   ; preds = %._crit_edge547
-  %i.fp = load ptr, ptr %6, align 8, !tbaa !1048
+  %.phi.trans.insert701 = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %i.ee
+  %i.fp = load ptr, ptr %.phi.trans.insert701, align 8, !tbaa !1048
+  %6 = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %i.ee ; 3 uses
+  %7 = sub nsw i32 %.0276.lcssa, %i.bs            ; 4 uses
   %i.fq = add nsw i32 %7, -1                      ; 2 uses
   %i.fr = icmp sgt i32 %7, 1
   br i1 %i.fr, label %.lr.ph556.preheader, label %._crit_edge557
 
 .lr.ph556.preheader:                              ; preds = %._crit_edge553
-  %i.fs = shl nuw nsw i64 %5, 3
+  %i.fs = shl nuw nsw i64 %i.ee, 3
   %i.ft = getelementptr i8, ptr %i.bx, i64 %i.fs
   %scevgep = getelementptr i8, ptr %i.ft, i64 8
   %i.fu = zext nneg i32 %i.fq to i64
@@ -635,7 +636,7 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   %.4273 = phi ptr [ %.2271, %bb.ae ], [ %i.gy, %bb.ai ], [ %.3272423, %bb.al ], [ %.2271, %._crit_edge563 ] ; 2 uses
   %.4260 = phi i32 [ %.2258, %bb.ae ], [ %.2258, %bb.ai ], [ %i.ha, %bb.al ], [ %.2258, %._crit_edge563 ] ; 3 uses
   %indvars.iv.next678 = add nuw nsw i64 %indvars.iv677, 1 ; 2 uses
-  %exitcond681.not = icmp eq i64 %indvars.iv.next678, %5
+  %exitcond681.not = icmp eq i64 %indvars.iv.next678, %i.ee
   br i1 %exitcond681.not, label %._crit_edge571, label %.lr.ph570, !llvm.loop !1208
 
 ._crit_edge571:                                   ; preds = %.thread426
@@ -1038,6 +1039,7 @@ bb.ld:                                            ; preds = %bb.ll, %.preheader.
   %i.aht = sub i64 %i.ahs, %i.ahn
   %i.ahu = add i64 %i.aht, %reass.mul.i
   call void @freeReplyObject(ptr noundef nonnull %i.ahp) #32
+  %36 = add nsw i64 %.016.i, 1                    ; 3 uses
   br label %bb.le
 
 bb.le:                                            ; preds = %bb.le, %bb.ld
@@ -1051,7 +1053,6 @@ bb.le:                                            ; preds = %bb.le, %bb.ld
   br i1 %or.cond.i61, label %bb.le, label %bb.lf
 
 bb.lf:                                            ; preds = %bb.le
-  %36 = add nsw i64 %.016.i, 1                    ; 3 uses
   %i.ahy = getelementptr inbounds nuw i8, ptr %i.ahv, i64 8 ; 2 uses
   %i.ahz = load i64, ptr %i.ahy, align 8, !tbaa !1094
   %i.aia = add nsw i64 %i.ahz, 1
@@ -1454,6 +1455,9 @@ bb.rt:                                            ; preds = %bb.rs, %updateKeyTy
   %i.bja = load ptr, ptr %i.biz, align 8, !tbaa !1001
   %i.bjb = getelementptr inbounds nuw i8, ptr %i.bja, i64 24
   %i.bjc = load i64, ptr %i.bjb, align 8, !tbaa !1022 ; 3 uses
+  %37 = add i64 %.sroa.0.1233.i, 1
+  %38 = add i64 %i.bjc, %.sroa.7.1234.i
+  %spec.select.i103 = call i64 @llvm.umax.i64(i64 %i.bjc, i64 %.sroa.11.1235.i)
   br label %bb.ru
 
 bb.ru:                                            ; preds = %bb.ru, %bb.rt
@@ -1467,9 +1471,6 @@ bb.ru:                                            ; preds = %bb.ru, %bb.rt
   br i1 %or.cond.i.i, label %bb.ru, label %addSizeDist.exit.i, !llvm.loop !1315
 
 addSizeDist.exit.i:                               ; preds = %bb.ru
-  %37 = add i64 %.sroa.0.1233.i, 1
-  %38 = add i64 %i.bjc, %.sroa.7.1234.i
-  %spec.select.i105 = call i64 @llvm.umax.i64(i64 %i.bjc, i64 %.sroa.11.1235.i)
   %i.bjg = getelementptr inbounds nuw i8, ptr %i.bjd, i64 8 ; 2 uses
   %i.bjh = load i64, ptr %i.bjg, align 8, !tbaa !1399
   %i.bji = add i64 %i.bjh, 1
@@ -1481,7 +1482,7 @@ bb.rv:                                            ; preds = %addSizeDist.exit.i,
   %i.bjj = phi i64 [ %i.bfm, %bb.qv ], [ %i.bfm, %bb.qw ], [ %.pre263.i, %addSizeDist.exit.i ] ; 2 uses
   %.sroa.0.2.i = phi i64 [ %.sroa.0.1233.i, %bb.qv ], [ %.sroa.0.1233.i, %bb.qw ], [ %37, %addSizeDist.exit.i ] ; 2 uses
   %.sroa.7.2.i = phi i64 [ %.sroa.7.1234.i, %bb.qv ], [ %.sroa.7.1234.i, %bb.qw ], [ %38, %addSizeDist.exit.i ] ; 2 uses
-  %.sroa.11.2.i = phi i64 [ %.sroa.11.1235.i, %bb.qv ], [ %.sroa.11.1235.i, %bb.qw ], [ %spec.select.i105, %addSizeDist.exit.i ] ; 2 uses
+  %.sroa.11.2.i = phi i64 [ %.sroa.11.1235.i, %bb.qv ], [ %.sroa.11.1235.i, %bb.qw ], [ %spec.select.i103, %addSizeDist.exit.i ] ; 2 uses
   %.2139.i = phi i64 [ %.1138236.i, %bb.qv ], [ %.1138236.i, %bb.qw ], [ %i.bfu, %addSizeDist.exit.i ] ; 2 uses
   %.2.i106 = phi i64 [ %.1238.i, %bb.qv ], [ %.1238.i, %bb.qw ], [ %i.bfv, %addSizeDist.exit.i ] ; 2 uses
   %i.bjk = add i32 %.0129237.i, 1                 ; 2 uses

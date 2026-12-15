@@ -205,7 +205,6 @@ vector.main.loop.iter.check:                      ; preds = %vector.memcheck
   br i1 %min.iters.check18, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %3 = and i64 %i.h, 12
   %n.vec = and i64 %i.h, -16                      ; 4 uses
   br label %vector.body
 
@@ -225,6 +224,7 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.u, label %middle.block, label %vector.body, !llvm.loop !82
 
 middle.block:                                     ; preds = %vector.body
+  %3 = and i64 %i.h, 12
   %cmp.n = icmp eq i64 %i.h, %n.vec
   br i1 %cmp.n, label %.loopexit, label %vec.epilog.iter.check
 
@@ -627,7 +627,7 @@ bb.am:                                            ; preds = %bb.al
   %.0173417.i.i = phi i32 [ %i.kc, %._crit_edge413.i.i ], [ 0, %.lr.ph.i143.i ]
   %.0175416.i.i = phi i32 [ %i.jz, %._crit_edge413.i.i ], [ 0, %.lr.ph.i143.i ]
   %i.ez = load ptr, ptr %i.ek, align 8, !tbaa !13
-  %i.fa = getelementptr inbounds nuw [32 x i8], ptr %i.ez, i64 %indvars.iv454.i.i ; 9 uses
+  %i.fa = getelementptr inbounds nuw [32 x i8], ptr %i.ez, i64 %indvars.iv454.i.i ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o) #12
   %i.fb = load i64, ptr %i.ag, align 8, !tbaa !59 ; 2 uses
   %i.fc = icmp eq i64 %i.fb, 0
@@ -643,7 +643,12 @@ bb.an:                                            ; preds = %.lr.ph418.i.i
   %i.fh = and i8 %i.fg, 15                        ; 10 uses
   %i.fi = zext nneg i8 %i.fh to i64               ; 9 uses
   %.not.i247.i.i = icmp eq i8 %i.fh, 0
-  br i1 %.not.i247.i.i, label %.thread502.i.i.a, label %.lr.ph.i.i.i
+  br i1 %.not.i247.i.i, label %.thread502.i.i, label %.lr.ph.i.i.i
+
+.thread502.i.i:                                   ; preds = %bb.an
+  %9 = getelementptr inbounds nuw i8, ptr %i.fa, i64 8
+  store i64 0, ptr %9, align 8, !tbaa !119
+  br label %.thread502.i.i.a
 
 .lr.ph.i.i.i:                                     ; preds = %bb.an, %bb.ao
   %i.fj = phi ptr [ %i.fo, %bb.ao ], [ %i.ff, %bb.an ] ; 2 uses
@@ -669,13 +674,14 @@ bb.ao:                                            ; preds = %.lr.ph.i.i.i
   br i1 %i.fr, label %.thread.i.i, label %.preheader
 
 .preheader:                                       ; preds = %.loopexit.i.i
+  %10 = getelementptr inbounds nuw i8, ptr %i.fa, i64 8
   %i.fs = add nuw nsw i64 %i.fi, 4294967295
   %i.ft = and i64 %i.fs, 4294967295
   %i.fu = getelementptr inbounds nuw i8, ptr %i.o, i64 %i.ft
   %i.fv = load i8, ptr %i.fu, align 1, !tbaa !8
   %i.fw = zext i8 %i.fv to i64                    ; 2 uses
   %exitcond453.not.i.i = icmp eq i8 %i.fh, 1
-  br i1 %exitcond453.not.i.i, label %.thread502.i.i.a, label %.preheader.1
+  br i1 %exitcond453.not.i.i, label %._crit_edge.i.i, label %.preheader.1
 
 .preheader.1:                                     ; preds = %.preheader
   %i.fx = add nuw nsw i64 %i.fi, 4294967294
@@ -686,7 +692,7 @@ bb.ao:                                            ; preds = %.lr.ph.i.i.i
   %i.gc = shl nuw nsw i64 %i.gb, 8
   %i.gd = or disjoint i64 %i.gc, %i.fw            ; 2 uses
   %exitcond453.not.i.i.1 = icmp eq i8 %i.fh, 2
-  br i1 %exitcond453.not.i.i.1, label %.thread502.i.i.a, label %.preheader.2
+  br i1 %exitcond453.not.i.i.1, label %._crit_edge.i.i, label %.preheader.2
 
 .preheader.2:                                     ; preds = %.preheader.1
   %i.ge = add nuw nsw i64 %i.fi, 4294967293
@@ -697,7 +703,7 @@ bb.ao:                                            ; preds = %.lr.ph.i.i.i
   %i.gj = shl nuw nsw i64 %i.gi, 16
   %i.gk = or disjoint i64 %i.gj, %i.gd            ; 2 uses
   %exitcond453.not.i.i.2 = icmp eq i8 %i.fh, 3
-  br i1 %exitcond453.not.i.i.2, label %.thread502.i.i.a, label %.preheader.3
+  br i1 %exitcond453.not.i.i.2, label %._crit_edge.i.i, label %.preheader.3
 
 .preheader.3:                                     ; preds = %.preheader.2
   %i.gl = add nuw nsw i64 %i.fi, 4294967292
@@ -708,7 +714,7 @@ bb.ao:                                            ; preds = %.lr.ph.i.i.i
   %i.gq = shl nuw nsw i64 %i.gp, 24
   %i.gr = or disjoint i64 %i.gq, %i.gk            ; 2 uses
   %exitcond453.not.i.i.3 = icmp eq i8 %i.fh, 4
-  br i1 %exitcond453.not.i.i.3, label %.thread502.i.i.a, label %.preheader.4
+  br i1 %exitcond453.not.i.i.3, label %._crit_edge.i.i, label %.preheader.4
 
 .preheader.4:                                     ; preds = %.preheader.3
   %i.gs = add nuw nsw i64 %i.fi, 4294967291
@@ -719,7 +725,7 @@ bb.ao:                                            ; preds = %.lr.ph.i.i.i
   %i.gx = shl nuw nsw i64 %i.gw, 32
   %i.gy = or disjoint i64 %i.gx, %i.gr            ; 2 uses
   %exitcond453.not.i.i.4 = icmp eq i8 %i.fh, 5
-  br i1 %exitcond453.not.i.i.4, label %.thread502.i.i.a, label %.preheader.5
+  br i1 %exitcond453.not.i.i.4, label %._crit_edge.i.i, label %.preheader.5
 
 .preheader.5:                                     ; preds = %.preheader.4
   %i.gz = add nuw nsw i64 %i.fi, 4294967290
@@ -730,7 +736,7 @@ bb.ao:                                            ; preds = %.lr.ph.i.i.i
   %i.he = shl nuw nsw i64 %i.hd, 40
   %i.hf = or i64 %i.he, %i.gy                     ; 2 uses
   %exitcond453.not.i.i.5 = icmp eq i8 %i.fh, 6
-  br i1 %exitcond453.not.i.i.5, label %.thread502.i.i.a, label %.preheader.6
+  br i1 %exitcond453.not.i.i.5, label %._crit_edge.i.i, label %.preheader.6
 
 .preheader.6:                                     ; preds = %.preheader.5
   %i.hg = add nuw nsw i64 %i.fi, 4294967289
@@ -741,7 +747,7 @@ bb.ao:                                            ; preds = %.lr.ph.i.i.i
   %i.hl = shl nuw nsw i64 %i.hk, 48
   %i.hm = or i64 %i.hl, %i.hf                     ; 2 uses
   %exitcond453.not.i.i.6 = icmp eq i8 %i.fh, 7
-  br i1 %exitcond453.not.i.i.6, label %.thread502.i.i.a, label %.preheader.7
+  br i1 %exitcond453.not.i.i.6, label %._crit_edge.i.i, label %.preheader.7
 
 .preheader.7:                                     ; preds = %.preheader.6
   %i.hn = add nuw nsw i64 %i.fi, 4294967288
@@ -751,12 +757,14 @@ bb.ao:                                            ; preds = %.lr.ph.i.i.i
   %i.hr = zext i8 %i.hq to i64
   %i.hs = shl nuw i64 %i.hr, 56
   %i.ht = or i64 %i.hs, %i.hm
+  br label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %.preheader.7, %.preheader.6, %.preheader.5, %.preheader.4, %.preheader.3, %.preheader.2, %.preheader.1, %.preheader
+  %.lcssa698 = phi i64 [ %i.fw, %.preheader ], [ %i.gd, %.preheader.1 ], [ %i.gk, %.preheader.2 ], [ %i.gr, %.preheader.3 ], [ %i.gy, %.preheader.4 ], [ %i.hf, %.preheader.5 ], [ %i.hm, %.preheader.6 ], [ %i.ht, %.preheader.7 ]
+  store i64 %.lcssa698, ptr %10, align 8, !tbaa !119
   br label %.thread502.i.i.a
 
-.thread502.i.i.a:                                 ; preds = %.preheader, %.preheader.1, %.preheader.2, %.preheader.3, %.preheader.4, %.preheader.5, %.preheader.6, %.preheader.7, %bb.an
-  %.lcssa467.sink = phi i64 [ 0, %bb.an ], [ %i.fw, %.preheader ], [ %i.gd, %.preheader.1 ], [ %i.gk, %.preheader.2 ], [ %i.gr, %.preheader.3 ], [ %i.gy, %.preheader.4 ], [ %i.hf, %.preheader.5 ], [ %i.hm, %.preheader.6 ], [ %i.ht, %.preheader.7 ]
-  %9 = getelementptr inbounds nuw i8, ptr %i.fa, i64 8
-  store i64 %.lcssa467.sink, ptr %9, align 8, !tbaa !119
+.thread502.i.i.a:                                 ; preds = %._crit_edge.i.i, %.thread502.i.i
   %i.hu = and i8 %i.fg, 16
   %.not231.i.i = icmp eq i8 %i.hu, 0
   br i1 %.not231.i.i, label %bb.au, label %bb.ap
@@ -779,7 +787,7 @@ SzReadNumber32.exit250.thread.i.i:                ; preds = %bb.aq, %bb.ap
 
 bb.ar:                                            ; preds = %bb.aq
   %i.hy = trunc nuw nsw i64 %i.hw to i32
-  store i32 %i.hy, ptr %i.fa, align 8, !tbaa !48
+  store i32 %i.hy, ptr %i.fa, align 4, !tbaa !48
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #12
   %i.hz = getelementptr inbounds nuw i8, ptr %i.fa, i64 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #12

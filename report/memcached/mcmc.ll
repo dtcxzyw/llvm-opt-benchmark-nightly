@@ -202,6 +202,8 @@ bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.g = getelementptr inbounds nuw [2 x i8], ptr %i.f, i64 %i.e ; 2 uses
   %i.h = load i16, ptr %i.g, align 2, !tbaa !25
+  %4 = zext i16 %i.h to i64
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.i = getelementptr i8, ptr %i.g, i64 2
   %i.j = load i16, ptr %i.i, align 2, !tbaa !25
   %i.k = zext i16 %i.j to i64
@@ -216,8 +218,6 @@ bb.d:                                             ; preds = %bb.d, %bb.c
   br i1 %i.o, label %bb.d, label %_mcmc_token.exit, !llvm.loop !0
 
 _mcmc_token.exit:                                 ; preds = %bb.d
-  %4 = zext i16 %i.h to i64
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.p = ptrtoint ptr %.0.i to i64
   %i.q = ptrtoint ptr %5 to i64
   %i.r = sub i64 %i.p, %i.q
@@ -287,6 +287,8 @@ bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.g = getelementptr inbounds nuw [2 x i8], ptr %i.f, i64 %i.e ; 2 uses
   %i.h = load i16, ptr %i.g, align 2, !tbaa !25
+  %4 = zext i16 %i.h to i64
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.i = getelementptr i8, ptr %i.g, i64 2
   %i.j = load i16, ptr %i.i, align 2, !tbaa !25
   %i.k = zext i16 %i.j to i64
@@ -301,8 +303,6 @@ bb.d:                                             ; preds = %bb.d, %bb.c
   br i1 %i.o, label %bb.d, label %_mcmc_token.exit, !llvm.loop !0
 
 _mcmc_token.exit:                                 ; preds = %bb.d
-  %4 = zext i16 %i.h to i64
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.p = ptrtoint ptr %.0.i to i64
   %i.q = ptrtoint ptr %5 to i64
   %i.r = sub i64 %i.p, %i.q
@@ -366,6 +366,8 @@ bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.g = getelementptr inbounds nuw [2 x i8], ptr %i.f, i64 %i.e ; 2 uses
   %i.h = load i16, ptr %i.g, align 2, !tbaa !25
+  %4 = zext i16 %i.h to i64
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 4 uses
   %i.i = getelementptr i8, ptr %i.g, i64 2
   %i.j = load i16, ptr %i.i, align 2, !tbaa !25
   %i.k = zext i16 %i.j to i64
@@ -380,8 +382,6 @@ bb.d:                                             ; preds = %bb.d, %bb.c
   br i1 %i.o, label %bb.d, label %_mcmc_token.exit, !llvm.loop !0
 
 _mcmc_token.exit:                                 ; preds = %bb.d
-  %4 = zext i16 %i.h to i64
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 4 uses
   %i.p = ptrtoint ptr %.0.i to i64
   %i.q = ptrtoint ptr %5 to i64
   %i.r = sub i64 %i.p, %i.q
@@ -479,6 +479,8 @@ bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.g = getelementptr inbounds nuw [2 x i8], ptr %i.f, i64 %i.e ; 2 uses
   %i.h = load i16, ptr %i.g, align 2, !tbaa !25
+  %4 = zext i16 %i.h to i64
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 4 uses
   %i.i = getelementptr i8, ptr %i.g, i64 2
   %i.j = load i16, ptr %i.i, align 2, !tbaa !25
   %i.k = zext i16 %i.j to i64
@@ -493,8 +495,6 @@ bb.d:                                             ; preds = %bb.d, %bb.c
   br i1 %i.o, label %bb.d, label %_mcmc_token.exit, !llvm.loop !0
 
 _mcmc_token.exit:                                 ; preds = %bb.d
-  %4 = zext i16 %i.h to i64
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 4 uses
   %i.p = ptrtoint ptr %.0.i to i64
   %i.q = ptrtoint ptr %5 to i64
   %i.r = sub i64 %i.p, %i.q
@@ -582,6 +582,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.c = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %i.a ; 2 uses
   %i.d = load i16, ptr %i.c, align 2, !tbaa !25
+  %4 = zext i16 %i.d to i64
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.e = getelementptr i8, ptr %i.c, i64 2
   %i.f = load i16, ptr %i.e, align 2, !tbaa !25
   %i.g = zext i16 %i.f to i64
@@ -596,8 +598,6 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   br i1 %i.k, label %bb.b, label %_mcmc_token.exit, !llvm.loop !0
 
 _mcmc_token.exit:                                 ; preds = %bb.b
-  %4 = zext i16 %i.d to i64
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.l = ptrtoint ptr %.0.i to i64
   %i.m = ptrtoint ptr %5 to i64
   %i.n = sub i64 %i.l, %i.m                       ; 2 uses
@@ -656,6 +656,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.c = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %i.a ; 2 uses
   %i.d = load i16, ptr %i.c, align 2, !tbaa !25
+  %4 = zext i16 %i.d to i64
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.e = getelementptr i8, ptr %i.c, i64 2
   %i.f = load i16, ptr %i.e, align 2, !tbaa !25
   %i.g = zext i16 %i.f to i64
@@ -670,8 +672,6 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   br i1 %i.k, label %bb.b, label %_mcmc_token.exit, !llvm.loop !0
 
 _mcmc_token.exit:                                 ; preds = %bb.b
-  %4 = zext i16 %i.d to i64
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.l = ptrtoint ptr %.0.i to i64
   %i.m = ptrtoint ptr %5 to i64
   %i.n = sub i64 %i.l, %i.m                       ; 2 uses
@@ -730,6 +730,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.c = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %i.a ; 2 uses
   %i.d = load i16, ptr %i.c, align 2, !tbaa !25
+  %4 = zext i16 %i.d to i64
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.e = getelementptr i8, ptr %i.c, i64 2
   %i.f = load i16, ptr %i.e, align 2, !tbaa !25
   %i.g = zext i16 %i.f to i64
@@ -744,8 +746,6 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   br i1 %i.k, label %bb.b, label %_mcmc_token.exit, !llvm.loop !0
 
 _mcmc_token.exit:                                 ; preds = %bb.b
-  %4 = zext i16 %i.d to i64
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.l = ptrtoint ptr %.0.i to i64
   %i.m = ptrtoint ptr %5 to i64
   %i.n = sub i64 %i.l, %i.m                       ; 2 uses
@@ -835,6 +835,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.c = getelementptr inbounds nuw [2 x i8], ptr %i.b, i64 %i.a ; 2 uses
   %i.d = load i16, ptr %i.c, align 2, !tbaa !25
+  %4 = zext i16 %i.d to i64
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.e = getelementptr i8, ptr %i.c, i64 2
   %i.f = load i16, ptr %i.e, align 2, !tbaa !25
   %i.g = zext i16 %i.f to i64
@@ -849,8 +851,6 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   br i1 %i.k, label %bb.b, label %_mcmc_token.exit, !llvm.loop !0
 
 _mcmc_token.exit:                                 ; preds = %bb.b
-  %4 = zext i16 %i.d to i64
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.l = ptrtoint ptr %.0.i to i64
   %i.m = ptrtoint ptr %5 to i64
   %i.n = sub i64 %i.l, %i.m                       ; 2 uses
@@ -1253,26 +1253,29 @@ bb.a:
   %i.d = add i64 %i.c, -5
   %i.e = tail call ptr @memchr(ptr noundef nonnull %i.a, i32 noundef 32, i64 noundef %i.d) #19 ; 3 uses
   %i.f = icmp eq ptr %i.e, null
-  br i1 %i.f, label %bb.c, label %.preheader
+  br i1 %i.f, label %bb.c, label %2
 
-.preheader:                                       ; preds = %bb.a, %.preheader
-  %.022 = phi ptr [ %i.i, %.preheader ], [ %i.e, %bb.a ] ; 4 uses
+2:                                                ; preds = %bb.a
+  %3 = ptrtoint ptr %i.e to i64
+  %4 = ptrtoint ptr %i.a to i64
+  %5 = sub i64 %3, %4
+  br label %.preheader
+
+.preheader:                                       ; preds = %.preheader, %2
+  %.022 = phi ptr [ %i.e, %2 ], [ %i.i, %.preheader ] ; 4 uses
   %i.g = load i8, ptr %.022, align 1, !tbaa !23
   %i.h = icmp eq i8 %i.g, 32
   %i.i = getelementptr inbounds nuw i8, ptr %.022, i64 1
   br i1 %i.h, label %.preheader, label %bb.b, !llvm.loop !67
 
 bb.b:                                             ; preds = %.preheader
-  %2 = ptrtoint ptr %i.e to i64
-  %3 = ptrtoint ptr %i.a to i64
-  %4 = sub i64 %2, %3
   %i.j = ptrtoint ptr %.022 to i64
   %i.k = ptrtoint ptr %0 to i64
   %.neg = add i64 %i.c, %i.k
   %i.l = sub i64 %.neg, %i.j
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 40
   store ptr %i.a, ptr %i.m, align 8, !tbaa !23
-  %i.n = shl i64 %4, 32
+  %i.n = shl i64 %5, 32
   %i.o = ashr exact i64 %i.n, 32
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 48
   store i64 %i.o, ptr %i.p, align 8, !tbaa !23

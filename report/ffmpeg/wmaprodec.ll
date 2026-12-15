@@ -205,16 +205,16 @@ bb.am:                                            ; preds = %bb.al, %bb.ak, %bb.
 
 bb.an:                                            ; preds = %.lr.ph171, %decode_subframe.exit
   %i.tx = load i16, ptr %i.bq, align 8, !tbaa !37 ; 2 uses
-  %i.ty = zext i16 %i.tx to i32                   ; 8 uses
+  %i.ty = zext i16 %i.tx to i32                   ; 9 uses
   %i.tz = load i8, ptr %i.aa, align 2, !tbaa !44  ; 5 uses
-  %i.ua = sext i8 %i.tz to i32                    ; 2 uses
-  %3 = mul nsw i32 %i.ua, %i.ty                   ; 2 uses
+  %i.ua = sext i8 %i.tz to i32                    ; 3 uses
   %.val339.i = load i32, ptr %i.bx, align 8, !tbaa !99
   store i32 %.val339.i, ptr %i.si, align 8, !tbaa !230
   %i.ub = icmp sgt i8 %i.tz, 0
   br i1 %i.ub, label %.lr.ph.i119, label %._crit_edge.thread.i
 
 ._crit_edge.thread.i:                             ; preds = %bb.an
+  %3 = mul nsw i32 %i.ua, %i.ty
   store i8 0, ptr %i.sj, align 1, !tbaa !231
   br label %._crit_edge414.i
 
@@ -315,13 +315,14 @@ bb.at:                                            ; preds = %.epil.preheader481
   %.1262.i.lcssa = phi i32 [ %.1262.i.1, %._crit_edge.i124.unr-lcssa ], [ %i.vp, %bb.at ], [ %.0261407.i.epil.init, %.epil.preheader481 ] ; 3 uses
   %.1260.i.lcssa = phi i32 [ %.1260.i.1, %._crit_edge.i124.unr-lcssa ], [ %i.vh, %bb.at ], [ %.0259408.i.epil.init, %.epil.preheader481 ] ; 2 uses
   store i8 0, ptr %i.sj, align 1, !tbaa !231
+  %4 = mul nuw nsw i32 %i.ua, %i.ty
   br label %bb.au
 
 bb.au:                                            ; preds = %bb.ax, %._crit_edge.i124
   %i.vq = phi i8 [ %i.tz, %._crit_edge.i124 ], [ %i.wn, %bb.ax ] ; 2 uses
   %i.vr = phi i8 [ 0, %._crit_edge.i124 ], [ %i.wo, %bb.ax ] ; 3 uses
   %indvars.iv485.i = phi i64 [ 0, %._crit_edge.i124 ], [ %indvars.iv.next486.i, %bb.ax ] ; 3 uses
-  %.0284410.i = phi i32 [ %3, %._crit_edge.i124 ], [ %.1285.i, %bb.ax ]
+  %.0284410.i = phi i32 [ %4, %._crit_edge.i124 ], [ %.1285.i, %bb.ax ]
   %i.vs = getelementptr inbounds nuw [49584 x i8], ptr %i.cc, i64 %indvars.iv485.i ; 3 uses
   %i.vt = getelementptr inbounds nuw i8, ptr %i.vs, i64 134 ; 2 uses
   %i.vu = load i16, ptr %i.vt, align 2, !tbaa !227 ; 2 uses
@@ -403,7 +404,6 @@ bb.az:                                            ; preds = %bb.ay, %._crit_edge
   store ptr %i.xe, ptr %i.sp, align 8, !tbaa !235
   %i.xf = getelementptr inbounds nuw [2 x i8], ptr %i.sq, i64 %i.xb
   %i.xg = load i16, ptr %i.xf, align 2, !tbaa !90 ; 2 uses
-  %4 = sext i16 %i.xg to i32
   %i.xh = lshr i16 %i.tx, 1
   %i.xi = zext nneg i16 %i.xh to i32
   %i.xj = add nuw nsw i32 %.0259.lcssa573.i, %i.xi ; 2 uses
@@ -492,6 +492,7 @@ bb.bb:                                            ; preds = %bb.bb, %.epil.prehe
   br i1 %epil.iter492.cmp.not, label %._crit_edge420.i, label %bb.bb, !llvm.loop !171
 
 ._crit_edge420.i:                                 ; preds = %._crit_edge420.i.loopexit.unr-lcssa, %bb.bb, %bb.az
+  %5 = sext i16 %i.xg to i32
   %i.za = trunc nuw i32 %.0261.lcssa572.i to i16
   store i16 %i.za, ptr %i.sr, align 8, !tbaa !237
   %sext.i = shl nuw i32 %.0261.lcssa572.i, 16
@@ -894,7 +895,7 @@ inverse_channel_transform.exit.i:                 ; preds = %inverse_channel_tra
 .lr.ph465.i:                                      ; preds = %inverse_channel_transform.exit.i
   %i.cea = sext i16 %i.xg to i64
   %i.ceb = getelementptr inbounds [4 x i8], ptr %i.td, i64 %i.cea
-  %i.cec = sub nsw i32 %.0261.lcssa572.i, %4
+  %i.cec = sub nsw i32 %.0261.lcssa572.i, %5
   %i.ced = sext i32 %i.cec to i64
   %i.cee = shl nsw i64 %i.ced, 2
   br label %bb.ft

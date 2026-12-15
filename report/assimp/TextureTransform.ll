@@ -205,6 +205,7 @@ _ZNSt12_Vector_baseINSt7__cxx114listIN6Assimp17STransformVecInfoESaIS3_EEESaIS5_
   %i.n = zext i32 %i.m to i64                     ; 5 uses
   %i.o = mul nuw nsw i64 %i.n, 24
   %i.p = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.o) #19 ; 4 uses
+  %3 = getelementptr inbounds nuw [24 x i8], ptr %i.p, i64 %i.n
   %xtraiter = and i64 %i.n, 3                     ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol
@@ -264,7 +265,6 @@ _ZNSt12_Vector_baseINSt7__cxx114listIN6Assimp17STransformVecInfoESaIS3_EEESaIS5_
 
 _ZNSt6vectorINSt7__cxx114listIN6Assimp17STransformVecInfoESaIS3_EEESaIS5_EEC2EmRKS6_.exit.loopexit: ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.i.i.i.prol.loopexit
   %.lcssa906 = phi ptr [ %.lcssa906.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.ah, %.lr.ph.i.i.i.i.i ]
-  %3 = getelementptr inbounds nuw [24 x i8], ptr %i.p, i64 %i.n
   %i.ai = ptrtoint ptr %3 to i64
   br label %_ZNSt6vectorINSt7__cxx114listIN6Assimp17STransformVecInfoESaIS3_EEESaIS5_EEC2EmRKS6_.exit
 
@@ -667,8 +667,6 @@ vector.ph:                                        ; preds = %.lr.ph679.preheader
   %i.xa = icmp eq i64 %i.wz, 0
   %i.xb = select i1 %i.xa, i64 4, i64 %i.wz
   %n.vec = sub nsw i64 %i.wy, %i.xb               ; 2 uses
-  %4 = mul i64 %n.vec, 12
-  %5 = getelementptr i8, ptr %i.sz, i64 %4
   %broadcast.splat = shufflevector <2 x float> %i.wk, <2 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splat860 = shufflevector <2 x float> %i.wj, <2 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splat862 = shufflevector <2 x float> %i.wl, <2 x float> poison, <4 x i32> zeroinitializer
@@ -729,10 +727,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <12 x float> %interleaved.vec, ptr %next.gep, align 4
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.ym = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ym, label %.lr.ph679.preheader885, label %vector.body, !llvm.loop !72
+  br i1 %i.ym, label %.lr.ph679.preheader885.loopexit, label %vector.body, !llvm.loop !72
 
-.lr.ph679.preheader885:                           ; preds = %vector.body, %.lr.ph679.preheader
-  %.0205677.ph = phi ptr [ %i.sz, %.lr.ph679.preheader ], [ %5, %vector.body ]
+.lr.ph679.preheader885.loopexit:                  ; preds = %vector.body
+  %4 = mul i64 %n.vec, 12
+  %5 = getelementptr i8, ptr %i.sz, i64 %4
+  br label %.lr.ph679.preheader885
+
+.lr.ph679.preheader885:                           ; preds = %.lr.ph679.preheader885.loopexit, %.lr.ph679.preheader
+  %.0205677.ph = phi ptr [ %i.sz, %.lr.ph679.preheader ], [ %5, %.lr.ph679.preheader885.loopexit ]
   br label %.lr.ph679
 
 .lr.ph679:                                        ; preds = %.lr.ph679.preheader885, %.lr.ph679

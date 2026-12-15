@@ -205,9 +205,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check120, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %4 = and i64 %.sroa.066.0, 24
   %n.vec = and i64 %.sroa.066.0, -32              ; 4 uses
-  %5 = add i64 %.val163, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -227,6 +225,8 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.bs, label %middle.block, label %vector.body, !llvm.loop !62
 
 middle.block:                                     ; preds = %vector.body
+  %4 = and i64 %.sroa.066.0, 24
+  %5 = add i64 %.val163, %n.vec
   %cmp.n = icmp eq i64 %.sroa.066.0, %n.vec
   br i1 %cmp.n, label %.backedge, label %vec.epilog.iter.check
 
@@ -237,7 +237,6 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec122 = and i64 %.sroa.066.0, -8            ; 3 uses
-  %6 = add i64 %.val163, %n.vec122
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -253,6 +252,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.bx, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !63
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %6 = add i64 %.val163, %n.vec122
   %cmp.n126 = icmp eq i64 %.sroa.066.0, %n.vec122
   br i1 %cmp.n126, label %.backedge, label %vec.epilog.scalar.ph.preheader
 
@@ -489,7 +489,6 @@ vector.ph132:                                     ; preds = %.lr.ph.i
   %i.fm = icmp eq i64 %i.fl, 0
   %i.fn = select i1 %i.fm, i64 16, i64 %i.fl
   %n.vec133 = sub nsw i64 %i.fk, %i.fn            ; 2 uses
-  %7 = add i64 %i.eo, %n.vec133
   br label %vector.body134
 
 vector.body134:                                   ; preds = %vector.body134, %vector.ph132
@@ -502,10 +501,14 @@ vector.body134:                                   ; preds = %vector.body134, %ve
   store <16 x i8> %wide.load136, ptr %i.fr, align 1, !noalias !114
   %index.next137 = add nuw i64 %index135, 16      ; 2 uses
   %i.fs = icmp eq i64 %index.next137, %n.vec133
-  br i1 %i.fs, label %scalar.ph.preheader, label %vector.body134, !llvm.loop !85
+  br i1 %i.fs, label %scalar.ph.preheader.loopexit, label %vector.body134, !llvm.loop !85
 
-scalar.ph.preheader:                              ; preds = %vector.body134, %.lr.ph.i
-  %.sroa.01.010.i.ph = phi i64 [ %i.eo, %.lr.ph.i ], [ %7, %vector.body134 ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body134
+  %7 = add i64 %i.eo, %n.vec133
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %.lr.ph.i
+  %.sroa.01.010.i.ph = phi i64 [ %i.eo, %.lr.ph.i ], [ %7, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %bb.at
@@ -858,7 +861,6 @@ vector.ph:                                        ; preds = %.lr.ph.i.i
   %i.ce = icmp eq i64 %i.cd, 0
   %i.cf = select i1 %i.ce, i64 32, i64 %i.cd
   %n.vec = sub i64 %i.cc, %i.cf                   ; 2 uses
-  %6 = add i64 %.val.i236, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -875,10 +877,14 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <16 x i8> %wide.load839, ptr %i.cl, align 1, !noalias !174
   %index.next = add nuw i64 %index, 32            ; 2 uses
   %i.cm = icmp eq i64 %index.next, %n.vec
-  br i1 %i.cm, label %scalar.ph.preheader, label %vector.body, !llvm.loop !135
+  br i1 %i.cm, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !135
 
-scalar.ph.preheader:                              ; preds = %vector.body, %.lr.ph.i.i
-  %.sroa.01.010.i.i.ph = phi i64 [ %.val.i236, %.lr.ph.i.i ], [ %6, %vector.body ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %6 = add i64 %.val.i236, %n.vec
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %.lr.ph.i.i
+  %.sroa.01.010.i.i.ph = phi i64 [ %.val.i236, %.lr.ph.i.i ], [ %6, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %bb.ah
@@ -1137,7 +1143,6 @@ vector.ph846:                                     ; preds = %.lr.ph.i
   %i.fl = icmp eq i64 %i.fk, 0
   %i.fm = select i1 %i.fl, i64 32, i64 %i.fk
   %n.vec847 = sub i64 %i.fj, %i.fm                ; 2 uses
-  %7 = add i64 %.val217, %n.vec847
   br label %vector.body848
 
 vector.body848:                                   ; preds = %vector.body848, %vector.ph846
@@ -1154,10 +1159,14 @@ vector.body848:                                   ; preds = %vector.body848, %ve
   store <16 x i8> %wide.load851, ptr %i.fs, align 1, !noalias !189
   %index.next852 = add nuw i64 %index849, 32      ; 2 uses
   %i.ft = icmp eq i64 %index.next852, %n.vec847
-  br i1 %i.ft, label %scalar.ph842.preheader, label %vector.body848, !llvm.loop !158
+  br i1 %i.ft, label %scalar.ph842.preheader.loopexit, label %vector.body848, !llvm.loop !158
 
-scalar.ph842.preheader:                           ; preds = %vector.body848, %.lr.ph.i
-  %.sroa.01.010.i.ph = phi i64 [ %.val217, %.lr.ph.i ], [ %7, %vector.body848 ]
+scalar.ph842.preheader.loopexit:                  ; preds = %vector.body848
+  %7 = add i64 %.val217, %n.vec847
+  br label %scalar.ph842.preheader
+
+scalar.ph842.preheader:                           ; preds = %scalar.ph842.preheader.loopexit, %.lr.ph.i
+  %.sroa.01.010.i.ph = phi i64 [ %.val217, %.lr.ph.i ], [ %7, %scalar.ph842.preheader.loopexit ]
   br label %scalar.ph842
 
 scalar.ph842:                                     ; preds = %scalar.ph842.preheader, %bb.bi

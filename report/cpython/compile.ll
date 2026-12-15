@@ -202,10 +202,10 @@ bb.g:                                             ; preds = %.lr.ph
 .critedge:                                        ; preds = %bb.g, %..critedge_crit_edge124, %bb.f
   %.174 = phi ptr [ %i.m, %..critedge_crit_edge124 ], [ %i.d, %bb.f ], [ %i.m, %bb.g ] ; 2 uses
   %i.o = icmp ult ptr %.174, %i.j
-  br i1 %i.o, label %.preheader98, label %._crit_edge.a
+  br i1 %i.o, label %.preheader98, label %._crit_edge.thread
 
 .preheader98:                                     ; preds = %.critedge, %.critedge2
-  %.071100 = phi i64 [ %.172, %.critedge2 ], [ 9223372036854775807, %.critedge ] ; 2 uses
+  %.071100 = phi i64 [ %.172.fr, %.critedge2 ], [ 9223372036854775807, %.critedge ] ; 2 uses
   %.27599 = phi ptr [ %.5, %.critedge2 ], [ %.174, %.critedge ] ; 2 uses
   br label %bb.h
 
@@ -224,7 +224,8 @@ bb.i:                                             ; preds = %bb.h
   %i.u = ptrtoint ptr %.27599 to i64
   %i.v = sub i64 %i.t, %i.u
   %i.w = call i64 @llvm.smin.i64(i64 %.071100, i64 %i.v)
-  %.172 = select i1 %or.cond89, i64 %.071100, i64 %i.w ; 2 uses
+  %.172 = select i1 %or.cond89, i64 %.071100, i64 %i.w
+  %.172.fr = freeze i64 %.172                     ; 3 uses
   %i.x = icmp ult ptr %.376, %i.j
   br i1 %i.x, label %.lr.ph128, label %.critedge2
 
@@ -245,10 +246,17 @@ bb.j:                                             ; preds = %.lr.ph128
 .critedge2:                                       ; preds = %bb.j, %..critedge2_crit_edge130, %bb.i
   %.5 = phi ptr [ %i.z, %..critedge2_crit_edge130 ], [ %.376, %bb.i ], [ %i.z, %bb.j ] ; 2 uses
   %i.ab = icmp ult ptr %.5, %i.j
-  br i1 %i.ab, label %.preheader98, label %._crit_edge.a, !llvm.loop !185
+  br i1 %i.ab, label %.preheader98, label %._crit_edge, !llvm.loop !185
 
-._crit_edge.a:                                    ; preds = %.critedge2, %.critedge
-  %.071.lcssa = phi i64 [ 9223372036854775807, %.critedge ], [ %.172, %.critedge2 ] ; 2 uses
+._crit_edge:                                      ; preds = %.critedge2
+  %1 = icmp eq i64 %.172.fr, 9223372036854775807
+  br i1 %1, label %._crit_edge.thread, label %._crit_edge.a
+
+._crit_edge.thread:                               ; preds = %.critedge, %._crit_edge
+  br label %._crit_edge.a
+
+._crit_edge.a:                                    ; preds = %._crit_edge, %._crit_edge.thread
+  %.071.lcssa = phi i64 [ 0, %._crit_edge.thread ], [ %.172.fr, %._crit_edge ] ; 4 uses
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.k, %._crit_edge.a
@@ -259,11 +267,9 @@ bb.k:                                             ; preds = %bb.k, %._crit_edge.
   br i1 %i.ad, label %bb.k, label %bb.l, !llvm.loop !186
 
 bb.l:                                             ; preds = %bb.k
-  %1 = icmp eq i64 %.071.lcssa, 9223372036854775807
-  %spec.store.select = select i1 %1, i64 0, i64 %.071.lcssa ; 4 uses
   %i.af = icmp eq ptr %.6, %i.d
-  %i.ag = icmp eq i64 %spec.store.select, 0
-  %or.cond = select i1 %i.af, i1 %i.ag, i1 false
+  %i.ag = icmp eq i64 %.071.lcssa, 0
+  %or.cond = and i1 %i.af, %i.ag
   br i1 %or.cond, label %Py_DECREF.exit94, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
@@ -313,13 +319,13 @@ Py_DECREF.exit92:                                 ; preds = %bb.n, %bb.o, %bb.p
   br i1 %i.at, label %.preheader.lr.ph, label %._crit_edge109
 
 .preheader.lr.ph:                                 ; preds = %._crit_edge135
-  %i.au = icmp sgt i64 %spec.store.select, 0
+  %i.au = icmp sgt i64 %.071.lcssa, 0
   br i1 %i.au, label %.preheader.us, label %.preheader
 
 .preheader.us:                                    ; preds = %.preheader.lr.ph, %._crit_edge152
   %.269108.us = phi ptr [ %.4.us, %._crit_edge152 ], [ %.168, %.preheader.lr.ph ] ; 2 uses
   %.9107.us = phi ptr [ %.12.us, %._crit_edge152 ], [ %.8, %.preheader.lr.ph ] ; 2 uses
-  %scevgep = getelementptr i8, ptr %.9107.us, i64 %spec.store.select
+  %scevgep = getelementptr i8, ptr %.9107.us, i64 %.071.lcssa
   br label %bb.q
 
 bb.q:                                             ; preds = %.preheader.us, %bb.r
@@ -332,7 +338,7 @@ bb.q:                                             ; preds = %.preheader.us, %bb.
 bb.r:                                             ; preds = %bb.q
   %i.aw = add nuw nsw i64 %.066102.us, 1          ; 2 uses
   %i.ax = getelementptr i8, ptr %.10101.us, i64 1
-  %exitcond.not = icmp eq i64 %i.aw, %spec.store.select
+  %exitcond.not = icmp eq i64 %i.aw, %.071.lcssa
   br i1 %exitcond.not, label %._crit_edge103.us, label %bb.q, !llvm.loop !187
 
 ._crit_edge103.us:                                ; preds = %bb.r, %bb.q

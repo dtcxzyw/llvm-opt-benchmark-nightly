@@ -205,7 +205,6 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check26, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %2 = and i64 %1, 24
   %n.vec = and i64 %1, -32                        ; 4 uses
   br label %vector.body
 
@@ -230,6 +229,7 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.u, label %middle.block, label %vector.body, !llvm.loop !4281
 
 middle.block:                                     ; preds = %vector.body
+  %2 = and i64 %1, 24
   %cmp.n = icmp eq i64 %1, %n.vec
   br i1 %cmp.n, label %.lr.ph.i, label %vec.epilog.iter.check
 
@@ -632,9 +632,6 @@ vector.ph:                                        ; preds = %select.unfold.us.pr
   %i.p = icmp eq i64 %i.o, 0
   %i.q = select i1 %i.p, i64 8, i64 %i.o
   %n.vec = sub nsw i64 %i.n, %i.q                 ; 3 uses
-  %4 = shl i64 %n.vec, 2
-  %5 = getelementptr i8, ptr %0, i64 %4
-  %6 = add i64 %n.vec, 1
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -649,11 +646,17 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %vec.ind.next = add <4 x i32> %vec.ind, splat (i32 8)
   %i.t = icmp eq i64 %index.next, %n.vec
-  br i1 %i.t, label %select.unfold.us.preheader19, label %vector.body, !llvm.loop !4399
+  br i1 %i.t, label %select.unfold.us.preheader19.loopexit, label %vector.body, !llvm.loop !4399
 
-select.unfold.us.preheader19:                     ; preds = %vector.body, %select.unfold.us.preheader
-  %.sroa.0.09.us.ph = phi ptr [ %0, %select.unfold.us.preheader ], [ %5, %vector.body ]
-  %.sroa.03.08.us.ph = phi i64 [ 1, %select.unfold.us.preheader ], [ %6, %vector.body ]
+select.unfold.us.preheader19.loopexit:            ; preds = %vector.body
+  %4 = shl i64 %n.vec, 2
+  %5 = getelementptr i8, ptr %0, i64 %4
+  %6 = add i64 %n.vec, 1
+  br label %select.unfold.us.preheader19
+
+select.unfold.us.preheader19:                     ; preds = %select.unfold.us.preheader19.loopexit, %select.unfold.us.preheader
+  %.sroa.0.09.us.ph = phi ptr [ %0, %select.unfold.us.preheader ], [ %5, %select.unfold.us.preheader19.loopexit ]
+  %.sroa.03.08.us.ph = phi i64 [ 1, %select.unfold.us.preheader ], [ %6, %select.unfold.us.preheader19.loopexit ]
   br label %select.unfold.us
 
 select.unfold.us:                                 ; preds = %select.unfold.us.preheader19, %"_ZN9hashbrown3map28HashMap$LT$K$C$V$C$S$C$A$GT$9get_inner17hf05c4d4bb008dbf3E.exit.us"

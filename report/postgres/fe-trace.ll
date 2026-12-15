@@ -202,10 +202,15 @@ bb.ba:                                            ; preds = %bb.g
   br i1 %.not.i138, label %pqTraceOutput_Bind.exit, label %.lr.ph.i139
 
 .lr.ph.i139:                                      ; preds = %bb.ba
-  br i1 %i.y, label %pqTraceOutputInt32.exit.us.i, label %pqTraceOutputInt32.exit.i140
+  br i1 %i.y, label %pqTraceOutputInt32.exit.us.i.preheader, label %pqTraceOutputInt32.exit.i140
 
-pqTraceOutputInt32.exit.us.i:                     ; preds = %.lr.ph.i139, %pqTraceOutputInt32.exit.us.i
-  %.017.us.i = phi i32 [ %i.ii, %pqTraceOutputInt32.exit.us.i ], [ 0, %.lr.ph.i139 ]
+pqTraceOutputInt32.exit.us.i.preheader:           ; preds = %.lr.ph.i139
+  %5 = shl nuw nsw i32 %i.if, 2
+  %6 = add i32 %i.ia, %5
+  br label %pqTraceOutputInt32.exit.us.i
+
+pqTraceOutputInt32.exit.us.i:                     ; preds = %pqTraceOutputInt32.exit.us.i.preheader, %pqTraceOutputInt32.exit.us.i
+  %.017.us.i = phi i32 [ %i.ii, %pqTraceOutputInt32.exit.us.i ], [ 0, %pqTraceOutputInt32.exit.us.i.preheader ]
   %i.ih = call i32 (ptr, ptr, ...) @pg_fprintf(ptr noundef %i.hs, ptr noundef nonnull @.str.68) #10 ; 0 uses
   %i.ii = add nuw nsw i32 %.017.us.i, 1           ; 2 uses
   %exitcond20.not.i = icmp eq i32 %i.ii, %i.if
@@ -599,8 +604,6 @@ pqTraceOutput_Bind.exit.loopexit177:              ; preds = %.lr.ph.i132
   br label %pqTraceOutput_Bind.exit
 
 pqTraceOutput_Bind.exit.loopexit178:              ; preds = %pqTraceOutputInt32.exit.us.i
-  %5 = shl nuw nsw i32 %i.if, 2
-  %6 = add i32 %i.ia, %5
   store i32 %6, ptr %i.b, align 4
   br label %pqTraceOutput_Bind.exit
 

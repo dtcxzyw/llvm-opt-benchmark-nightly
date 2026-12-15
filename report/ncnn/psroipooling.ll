@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   %i.bu = call i32 @llvm.smax.i32(i32 %i.bb, i32 0) ; 2 uses
   %i.bv = call i32 @llvm.smin.i32(i32 %i.ae, i32 %i.bu) ; 3 uses
   %i.bw = call i32 @llvm.smax.i32(i32 %i.bj, i32 0) ; 2 uses
-  %i.bx = call i32 @llvm.smin.i32(i32 %i.af, i32 %i.bw) ; 4 uses
+  %i.bx = call i32 @llvm.smin.i32(i32 %i.af, i32 %i.bw) ; 5 uses
   %i.by = call i32 @llvm.smax.i32(i32 %i.bn, i32 0) ; 2 uses
   %i.bz = icmp slt i32 %i.ae, %i.by
   %.val.us = load i32, ptr %9, align 4
@@ -210,13 +210,9 @@ bb.b:                                             ; preds = %bb.a
   %i.cb = call i32 @llvm.smax.i32(i32 %i.bt, i32 0) ; 2 uses
   %i.cc = icmp slt i32 %i.af, %i.cb
   %.val109.us = load i32, ptr %10, align 4
-  %i.cd = select i1 %i.cc, i32 %.val109.us, i32 %i.cb ; 4 uses
-  %11 = icmp sle i32 %i.ca, %i.bv                 ; 2 uses
-  %12 = icmp sle i32 %i.cd, %i.bx                 ; 2 uses
-  %13 = select i1 %11, i1 true, i1 %12
-  %14 = sub nsw i32 %i.ca, %i.bv
-  %15 = sub nsw i32 %i.cd, %i.bx
-  %16 = mul nsw i32 %15, %14
+  %i.cd = select i1 %i.cc, i32 %.val109.us, i32 %i.cb ; 5 uses
+  %11 = icmp sge i32 %i.bv, %i.ca                 ; 2 uses
+  %12 = icmp sge i32 %i.bx, %i.cd
   %brmerge = select i1 %11, i1 true, i1 %12
   br i1 %brmerge, label %._crit_edge117.us, label %.preheader.us.us.preheader
 
@@ -297,9 +293,14 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 ._crit_edge117.us:                                ; preds = %._crit_edge.us.us, %.noexc55.us
   %.049.lcssa.us = phi float [ 0.000000e+00, %.noexc55.us ], [ %.lcssa, %._crit_edge.us.us ]
-  %i.dc = sitofp fast i32 %16 to float
+  %13 = icmp sle i32 %i.cd, %i.bx
+  %14 = select i1 %11, i1 true, i1 %13
+  %15 = sub nsw i32 %i.ca, %i.bv
+  %16 = sub nsw i32 %i.cd, %i.bx
+  %17 = mul nsw i32 %16, %15
+  %i.dc = sitofp fast i32 %17 to float
   %i.dd = fdiv fast float %.049.lcssa.us, %i.dc
-  %i.de = select fast i1 %13, float 0.000000e+00, float %i.dd
+  %i.de = select fast i1 %14, float 0.000000e+00, float %i.dd
   %i.df = getelementptr inbounds nuw [4 x i8], ptr %.052120.us, i64 %indvars.iv139
   store float %i.de, ptr %i.df, align 4, !tbaa !38
   %exitcond142.not = icmp eq i64 %indvars.iv.next140, %wide.trip.count

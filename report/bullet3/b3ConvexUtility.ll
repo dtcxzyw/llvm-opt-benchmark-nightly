@@ -205,8 +205,12 @@ bb.d:                                             ; preds = %.lr.ph113, %bb.d
   %min.iters.check = icmp ult i32 %i.es, 6
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
-scalar.ph.preheader:                              ; preds = %vector.body, %vector.memcheck, %.lr.ph106
-  %indvars.iv118.ph = phi i64 [ 1, %vector.memcheck ], [ 1, %.lr.ph106 ], [ %5, %vector.body ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %5 = add nsw i64 %n.vec, 1
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %vector.memcheck, %.lr.ph106
+  %indvars.iv118.ph = phi i64 [ 1, %vector.memcheck ], [ 1, %.lr.ph106 ], [ %5, %scalar.ph.preheader.loopexit ]
   %i.as = insertelement <2 x float> %i.z, float %.sroa.093.0, i64 1
   %i.at = insertelement <4 x float> poison, float %.sroa.8.0, i64 2
   %i.au = shufflevector <2 x float> %i.as, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
@@ -228,7 +232,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.bb = icmp eq i64 %i.ba, 0
   %i.bc = select i1 %i.bb, i64 4, i64 %i.ba
   %n.vec = sub nsw i64 %i.ar, %i.bc               ; 2 uses
-  %5 = add nsw i64 %n.vec, 1
   %i.bd = load <1 x float>, ptr %2, align 16
   %broadcast.splat169 = shufflevector <1 x float> %i.bd, <1 x float> poison, <4 x i32> zeroinitializer
   %i.be = load <2 x float>, ptr %2, align 16
@@ -322,7 +325,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store float %i.dv, ptr %i.dr, align 16, !tbaa !62, !alias.scope !149, !noalias !150
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.dw = icmp eq i64 %index.next, %n.vec
-  br i1 %i.dw, label %scalar.ph.preheader, label %vector.body, !llvm.loop !145
+  br i1 %i.dw, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !145
 
 bb.e:                                             ; preds = %.lr.ph, %bb.g
   %i.dx = phi i32 [ %i.w, %.lr.ph ], [ %i.es, %bb.g ]

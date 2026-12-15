@@ -205,10 +205,7 @@ vector.ph:                                        ; preds = %"_ZN5alloc7raw_vec2
   %i.gd = and i64 %i.gc, 7                        ; 2 uses
   %i.ge = icmp eq i64 %i.gd, 0
   %i.gf = select i1 %i.ge, i64 8, i64 %i.gd
-  %n.vec = sub nsw i64 %i.gc, %i.gf               ; 4 uses
-  %1 = shl i64 %n.vec, 2
-  %2 = getelementptr i8, ptr %.val39.i.i, i64 %1
-  %i.gg = sub i64 %.val40.i.i, %n.vec
+  %i.gg = sub nsw i64 %i.gc, %i.gf                ; 4 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -223,13 +220,19 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x i32> %wide.load, ptr %i.gj, align 4, !noalias !37786
   store <4 x i32> %wide.load2069, ptr %i.gk, align 4, !noalias !37786
   %index.next = add nuw i64 %index, 8             ; 2 uses
-  %i.gl = icmp eq i64 %index.next, %n.vec
-  br i1 %i.gl, label %.lr.ph.i.i73.i.i.preheader, label %vector.body, !llvm.loop !37703
+  %i.gl = icmp eq i64 %index.next, %i.gg
+  br i1 %i.gl, label %.lr.ph.i.i73.i.i.preheader.loopexit, label %vector.body, !llvm.loop !37703
 
-.lr.ph.i.i73.i.i.preheader:                       ; preds = %vector.body, %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$16with_capacity_in17hf5149a4291ac7aa1E.exit.i.i72.i.i"
-  %.sroa.015.024.i.i.i.i.ph = phi ptr [ %.val39.i.i, %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$16with_capacity_in17hf5149a4291ac7aa1E.exit.i.i72.i.i" ], [ %2, %vector.body ]
-  %.sroa.7.023.i.i.i.i.ph = phi i64 [ 0, %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$16with_capacity_in17hf5149a4291ac7aa1E.exit.i.i72.i.i" ], [ %n.vec, %vector.body ]
-  %.sroa.10.022.i.i.i.i.ph = phi i64 [ %.val40.i.i, %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$16with_capacity_in17hf5149a4291ac7aa1E.exit.i.i72.i.i" ], [ %i.gg, %vector.body ]
+.lr.ph.i.i73.i.i.preheader.loopexit:              ; preds = %vector.body
+  %1 = shl i64 %i.gg, 2
+  %2 = getelementptr i8, ptr %.val39.i.i, i64 %1
+  %3 = sub i64 %.val40.i.i, %i.gg
+  br label %.lr.ph.i.i73.i.i.preheader
+
+.lr.ph.i.i73.i.i.preheader:                       ; preds = %.lr.ph.i.i73.i.i.preheader.loopexit, %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$16with_capacity_in17hf5149a4291ac7aa1E.exit.i.i72.i.i"
+  %.sroa.015.024.i.i.i.i.ph = phi ptr [ %.val39.i.i, %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$16with_capacity_in17hf5149a4291ac7aa1E.exit.i.i72.i.i" ], [ %2, %.lr.ph.i.i73.i.i.preheader.loopexit ]
+  %.sroa.7.023.i.i.i.i.ph = phi i64 [ 0, %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$16with_capacity_in17hf5149a4291ac7aa1E.exit.i.i72.i.i" ], [ %i.gg, %.lr.ph.i.i73.i.i.preheader.loopexit ]
+  %.sroa.10.022.i.i.i.i.ph = phi i64 [ %.val40.i.i, %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$16with_capacity_in17hf5149a4291ac7aa1E.exit.i.i72.i.i" ], [ %3, %.lr.ph.i.i73.i.i.preheader.loopexit ]
   br label %.lr.ph.i.i73.i.i
 
 .lr.ph.i.i73.i.i:                                 ; preds = %.lr.ph.i.i73.i.i.preheader, %bb.dc

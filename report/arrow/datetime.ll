@@ -204,9 +204,6 @@ _ZNKSt6vectorIN14arrow_vendored4date11leap_secondESaIS2_EE12_M_check_lenEmPKc.ex
 
 vector.ph643:                                     ; preds = %.lr.ph.i.i.i.i.i.i.i.preheader
   %n.vec644 = and i64 %i.sa, 4611686018427387900  ; 3 uses
-  %43 = shl i64 %n.vec644, 3                      ; 2 uses
-  %44 = getelementptr i8, ptr %i.rt, i64 %43      ; 2 uses
-  %45 = getelementptr i8, ptr %i.lt, i64 %43
   br label %vector.body645
 
 vector.body645:                                   ; preds = %vector.body645, %vector.ph643
@@ -227,6 +224,9 @@ vector.body645:                                   ; preds = %vector.body645, %ve
   br i1 %i.sf, label %middle.block652, label %vector.body645, !llvm.loop !380
 
 middle.block652:                                  ; preds = %vector.body645
+  %43 = shl i64 %n.vec644, 3                      ; 2 uses
+  %44 = getelementptr i8, ptr %i.rt, i64 %43      ; 2 uses
+  %45 = getelementptr i8, ptr %i.lt, i64 %43
   %cmp.n653 = icmp eq i64 %i.sa, %n.vec644
   br i1 %cmp.n653, label %_ZNSt6vectorIN14arrow_vendored4date11leap_secondESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.preheader657
 
@@ -629,9 +629,6 @@ _ZNKSt6vectorIN14arrow_vendored4date11leap_secondESaIS2_EE12_M_check_lenEmPKc.ex
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.i.i208.i.preheader
   %n.vec = and i64 %i.abk, 4611686018427387900    ; 3 uses
-  %46 = shl i64 %n.vec, 3                         ; 2 uses
-  %47 = getelementptr i8, ptr %i.abd, i64 %46     ; 2 uses
-  %48 = getelementptr i8, ptr %i.yv, i64 %46
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -652,6 +649,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.abp, label %middle.block, label %vector.body, !llvm.loop !391
 
 middle.block:                                     ; preds = %vector.body
+  %46 = shl i64 %n.vec, 3                         ; 2 uses
+  %47 = getelementptr i8, ptr %i.abd, i64 %46     ; 2 uses
+  %48 = getelementptr i8, ptr %i.yv, i64 %46
   %cmp.n = icmp eq i64 %i.abk, %n.vec
   br i1 %cmp.n, label %_ZNSt6vectorIN14arrow_vendored4date11leap_secondESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i.i212.i, label %.lr.ph.i.i.i.i.i.i208.i.preheader690
 
@@ -1054,11 +1054,15 @@ _ZNSt12_Vector_baseIN14arrow_vendored4date9time_zoneESaIS2_EE11_M_allocateEm.exi
 
 .lr.ph.i.i.i.i.preheader.i:                       ; preds = %_ZNSt6vectorIN14arrow_vendored4date9time_zoneESaIS2_EE17_S_check_init_lenEmRKS3_.exit.i
   %i.j = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.f) #32
-          to label %.lr.ph.i.i.i.i.i unwind label %_ZNSt12_Vector_baseIN14arrow_vendored4date9time_zoneESaIS2_EED2Ev.exit.i ; 3 uses
+          to label %.noexc12 unwind label %_ZNSt12_Vector_baseIN14arrow_vendored4date9time_zoneESaIS2_EED2Ev.exit.i ; 3 uses
 
-.lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.preheader.i, %_ZSt10_ConstructIN14arrow_vendored4date9time_zoneEJS2_EEvPT_DpOT0_.exit.i.i.i.i.i
-  %.08.i.i.i.i.i = phi ptr [ %i.am, %_ZSt10_ConstructIN14arrow_vendored4date9time_zoneEJS2_EEvPT_DpOT0_.exit.i.i.i.i.i ], [ %i.j, %.lr.ph.i.i.i.i.preheader.i ] ; 10 uses
-  %.sroa.04.07.i.i.i.i.i = phi ptr [ %i.al, %_ZSt10_ConstructIN14arrow_vendored4date9time_zoneEJS2_EEvPT_DpOT0_.exit.i.i.i.i.i ], [ %i.a, %.lr.ph.i.i.i.i.preheader.i ] ; 12 uses
+.noexc12:                                         ; preds = %.lr.ph.i.i.i.i.preheader.i
+  %1 = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.f
+  br label %.lr.ph.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i:                                 ; preds = %_ZSt10_ConstructIN14arrow_vendored4date9time_zoneEJS2_EEvPT_DpOT0_.exit.i.i.i.i.i, %.noexc12
+  %.08.i.i.i.i.i = phi ptr [ %i.am, %_ZSt10_ConstructIN14arrow_vendored4date9time_zoneEJS2_EEvPT_DpOT0_.exit.i.i.i.i.i ], [ %i.j, %.noexc12 ] ; 10 uses
+  %.sroa.04.07.i.i.i.i.i = phi ptr [ %i.al, %_ZSt10_ConstructIN14arrow_vendored4date9time_zoneEJS2_EEvPT_DpOT0_.exit.i.i.i.i.i ], [ %i.a, %.noexc12 ] ; 12 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.08.i.i.i.i.i, i64 16 ; 3 uses
   store ptr %i.k, ptr %.08.i.i.i.i.i, align 8, !tbaa !110
   %i.l = load ptr, ptr %.sroa.04.07.i.i.i.i.i, align 8, !tbaa !103 ; 2 uses
@@ -1128,7 +1132,6 @@ _ZNSt12_Vector_baseIN14arrow_vendored4date9time_zoneESaIS2_EED2Ev.exit.i: ; pred
           to label %_ZNSt6vectorIN14arrow_vendored4date9time_zoneESaIS2_EED2Ev.exit unwind label %bb.f
 
 _ZNSt6vectorIN14arrow_vendored4date9time_zoneESaIS2_EEC2ISt13move_iteratorIN9__gnu_cxx17__normal_iteratorIPS2_S4_EEEvEET_SC_RKS3_.exit.loopexit: ; preds = %_ZSt10_ConstructIN14arrow_vendored4date9time_zoneEJS2_EEvPT_DpOT0_.exit.i.i.i.i.i
-  %1 = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.f
   %.pre = load ptr, ptr %0, align 8, !tbaa !100
   %.pre20 = load ptr, ptr %i.b, align 8, !tbaa !101
   br label %_ZNSt6vectorIN14arrow_vendored4date9time_zoneESaIS2_EEC2ISt13move_iteratorIN9__gnu_cxx17__normal_iteratorIPS2_S4_EEEvEET_SC_RKS3_.exit
@@ -1223,6 +1226,7 @@ _ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPN14arrow_vendored4date9time
   %storemerge1423 = phi ptr [ %.sroa.021.1.i.i, %bb.b ], [ %1, %.lr.ph ] ; 3 uses
   %.01522 = phi i64 [ %5, %bb.b ], [ %2, %.lr.ph ]
   %i.m = phi i64 [ %i.aj, %bb.b ], [ %i.c, %.lr.ph ]
+  %5 = add nsw i64 %.01522, -1                    ; 3 uses
   %i.n = udiv i64 %i.m, 176
   %i.o = getelementptr inbounds nuw [88 x i8], ptr %0, i64 %i.n
   %i.p = getelementptr inbounds i8, ptr %storemerge1423, i64 -88
@@ -1300,7 +1304,6 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.c, !llvm.loop !487
 
 _ZSt27__unguarded_partition_pivotIN9__gnu_cxx17__normal_iteratorIPN14arrow_vendored4date9time_zoneESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_less_iterEET_SC_SC_T0_.exit: ; preds = %bb.e
-  %5 = add nsw i64 %.01522, -1                    ; 3 uses
   tail call void @_ZSt16__introsort_loopIN9__gnu_cxx17__normal_iteratorIPN14arrow_vendored4date9time_zoneESt6vectorIS4_SaIS4_EEEElNS0_5__ops15_Iter_less_iterEEvT_SC_T0_T1_(ptr %.sroa.021.1.i.i, ptr %storemerge1423, i64 noundef %5)
   %i.ai = ptrtoint ptr %.sroa.021.1.i.i to i64
   %i.aj = sub i64 %i.ai, %i.a                     ; 2 uses
@@ -1703,11 +1706,8 @@ _ZN14arrow_vendored4date9time_zoneC2EOS1_.exit:   ; preds = %bb.b, %_ZNKSt7__cxx
   store <2 x ptr> %i.o, ptr %i.m, align 8, !tbaa !137
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 64
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 72
   %i.t = load ptr, ptr %i.q, align 8, !tbaa !119
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.n, i8 0, i64 24, i1 false), !tbaa !137
   %i.u = load ptr, ptr %i.r, align 8, !tbaa !122
@@ -1760,6 +1760,9 @@ bb.d:                                             ; preds = %_ZNK9__gnu_cxx5__op
   br label %bb.c, !llvm.loop !501
 
 bb.e:                                             ; preds = %_ZNK9__gnu_cxx5__ops14_Val_less_iterclIN14arrow_vendored4date9time_zoneENS_17__normal_iteratorIPS5_St6vectorIS5_SaIS5_EEEEEEbRT_T0_.exit
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 64
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 72
   %i.an = call noundef nonnull align 8 dereferenceable(88) ptr @_ZN14arrow_vendored4date9time_zoneaSEOS1_(ptr noundef nonnull align 8 dereferenceable(88) %.sroa.04.0, ptr noundef nonnull align 8 dereferenceable(88) %1) #30 ; 0 uses
   %i.ao = load ptr, ptr %i.aa, align 8, !tbaa !115 ; 2 uses
   %.not.i.i = icmp eq ptr %i.ao, null
@@ -2046,9 +2049,6 @@ _ZNSt16allocator_traitsISaIN14arrow_vendored4date11leap_secondEEE9constructIS2_J
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.preheader
   %n.vec = and i64 %i.u, 4611686018427387900      ; 3 uses
-  %4 = shl i64 %n.vec, 3                          ; 2 uses
-  %5 = getelementptr i8, ptr %i.p, i64 %4         ; 2 uses
-  %6 = getelementptr i8, ptr %i.c, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -2069,6 +2069,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.y, label %middle.block, label %vector.body, !llvm.loop !508
 
 middle.block:                                     ; preds = %vector.body
+  %4 = shl i64 %n.vec, 3                          ; 2 uses
+  %5 = getelementptr i8, ptr %i.p, i64 %4         ; 2 uses
+  %6 = getelementptr i8, ptr %i.c, i64 %4
   %cmp.n = icmp eq i64 %i.u, %n.vec
   br i1 %cmp.n, label %_ZNSt6vectorIN14arrow_vendored4date11leap_secondESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit, label %.lr.ph.i.i.i.preheader69
 
@@ -2112,9 +2115,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.i28.preh
 
 vector.ph55:                                      ; preds = %vector.memcheck
   %n.vec56 = and i64 %i.ag, 4611686018427387900   ; 3 uses
-  %7 = shl i64 %n.vec56, 3                        ; 2 uses
-  %8 = getelementptr i8, ptr %i.ac, i64 %7        ; 2 uses
-  %9 = getelementptr i8, ptr %1, i64 %7
   br label %vector.body57
 
 vector.body57:                                    ; preds = %vector.body57, %vector.ph55
@@ -2135,6 +2135,9 @@ vector.body57:                                    ; preds = %vector.body57, %vec
   br i1 %i.am, label %middle.block64, label %vector.body57, !llvm.loop !513
 
 middle.block64:                                   ; preds = %vector.body57
+  %7 = shl i64 %n.vec56, 3                        ; 2 uses
+  %8 = getelementptr i8, ptr %i.ac, i64 %7        ; 2 uses
+  %9 = getelementptr i8, ptr %1, i64 %7
   %cmp.n65 = icmp eq i64 %i.ag, %n.vec56
   br i1 %cmp.n65, label %_ZNSt6vectorIN14arrow_vendored4date11leap_secondESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit33, label %.lr.ph.i.i.i28.preheader68
 

@@ -37,8 +37,6 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.q = load ptr, ptr %i.m, align 8, !tbaa !44   ; 2 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.q, i64 %i.d ; 12 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8192 ; 16 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 44 ; 2 uses
   %i.t = load i32, ptr %i.s, align 4, !tbaa !45   ; 2 uses
@@ -56,6 +54,8 @@ bb.c:                                             ; preds = %bb.b
 ._crit_edge197:                                   ; preds = %._crit_edge, %bb.c
   %.lcssa185191.lcssa = phi i64 [ undef, %bb.c ], [ %.lcssa185, %._crit_edge ]
   store i64 %.lcssa185191.lcssa, ptr %i.a, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %i.q, i64 %i.d ; 12 uses
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8192 ; 16 uses
   %i.z = load ptr, ptr %i.h, align 8, !tbaa !48   ; 3 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8192) %1, i8 0, i64 8192, i1 false), !tbaa !16
   %.not38.i = icmp eq i64 %i.g, 0                 ; 2 uses
@@ -458,19 +458,23 @@ bb.r:                                             ; preds = %.lr.ph182, %._crit_
   %.0140179 = phi ptr [ %i.bk, %.lr.ph182 ], [ %i.cl, %._crit_edge ] ; 2 uses
   %i.bx = getelementptr inbounds nuw [48 x i8], ptr %i.bp, i64 %indvars.iv203 ; 3 uses
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 12
-  %i.bz = load i32, ptr %i.by, align 4, !tbaa !22 ; 5 uses
+  %i.bz = load i32, ptr %i.by, align 4, !tbaa !22 ; 6 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bx, i64 8
   %i.cb = load i32, ptr %i.ca, align 8, !tbaa !23 ; 4 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.bx, i64 25
   %i.cd = load i8, ptr %i.cc, align 1, !tbaa !24  ; 2 uses
   %i.ce = sdiv i8 %i.cd, 2
-  %i.cf = sext i8 %i.ce to i32                    ; 6 uses
+  %i.cf = sext i8 %i.ce to i32                    ; 7 uses
   %i.cg = icmp sgt i8 %i.cd, 1
-  %5 = mul i32 %i.bz, %i.cf                       ; 4 uses
-  br i1 %i.cg, label %.lr.ph, label %._crit_edge
+  br i1 %i.cg, label %.lr.ph, label %.._crit_edge_crit_edge
+
+.._crit_edge_crit_edge:                           ; preds = %bb.r
+  %.pre214 = mul i32 %i.bz, %i.cf
+  br label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.r
   %i.ch = tail call i32 @llvm.smin.i32(i32 %i.bz, i32 %i.cb)
+  %5 = mul i32 %i.bz, %i.cf                       ; 4 uses
   %wide.trip.count = zext nneg i32 %i.cf to i64
   br label %bb.s
 
@@ -478,9 +482,10 @@ bb.r:                                             ; preds = %.lr.ph182, %._crit_
   %.pre = load i16, ptr %i.bl, align 8, !tbaa !74
   br label %._crit_edge
 
-._crit_edge:                                      ; preds = %bb.r, %._crit_edge.loopexit
-  %i.ci = phi i16 [ %.pre, %._crit_edge.loopexit ], [ %i.bw, %bb.r ] ; 2 uses
-  %i.cj = mul i32 %5, %i.cb
+._crit_edge:                                      ; preds = %.._crit_edge_crit_edge, %._crit_edge.loopexit
+  %.pre-phi = phi i32 [ %.pre214, %.._crit_edge_crit_edge ], [ %5, %._crit_edge.loopexit ]
+  %i.ci = phi i16 [ %i.bw, %.._crit_edge_crit_edge ], [ %.pre, %._crit_edge.loopexit ] ; 2 uses
+  %i.cj = mul i32 %.pre-phi, %i.cb
   %i.ck = sext i32 %i.cj to i64
   %i.cl = getelementptr inbounds [2 x i8], ptr %.0140179, i64 %i.ck
   %indvars.iv.next204 = add nuw nsw i64 %indvars.iv203, 1 ; 2 uses

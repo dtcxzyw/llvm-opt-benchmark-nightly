@@ -202,6 +202,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.lf = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.lg = load i16, ptr %i.lf, align 2
   %i.lh = zext i16 %i.lg to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph235, %bb.e
@@ -300,7 +301,6 @@ bb.e:                                             ; preds = %.lr.ph235, %bb.e
   br i1 %i.oo, label %bb.e, label %._crit_edge236, !llvm.loop !6
 
 ._crit_edge236:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.op = icmp eq i32 %10, %i.kq
   br i1 %i.op, label %._crit_edge236.thread, label %bb.f
 
@@ -703,6 +703,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.jj = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.jk = load i16, ptr %i.jj, align 2
   %i.jl = zext i16 %i.jk to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph253, %bb.e
@@ -789,7 +790,6 @@ bb.e:                                             ; preds = %.lr.ph253, %bb.e
   br i1 %i.mc, label %bb.e, label %._crit_edge254, !llvm.loop !9
 
 ._crit_edge254:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.md = icmp eq i32 %10, %i.iu
   br i1 %i.md, label %._crit_edge254.thread, label %bb.f
 
@@ -1192,6 +1192,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.kz = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.la = load i16, ptr %i.kz, align 2
   %i.lb = zext i16 %i.la to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph235, %bb.e
@@ -1288,7 +1289,6 @@ bb.e:                                             ; preds = %.lr.ph235, %bb.e
   br i1 %i.og, label %bb.e, label %._crit_edge236, !llvm.loop !12
 
 ._crit_edge236:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.oh = icmp eq i32 %10, %i.kk
   br i1 %i.oh, label %._crit_edge236.thread, label %bb.f
 
@@ -1691,6 +1691,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.kz = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.la = load i16, ptr %i.kz, align 2
   %i.lb = zext i16 %i.la to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph235, %bb.e
@@ -1787,7 +1788,6 @@ bb.e:                                             ; preds = %.lr.ph235, %bb.e
   br i1 %i.og, label %bb.e, label %._crit_edge236, !llvm.loop !15
 
 ._crit_edge236:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.oh = icmp eq i32 %10, %i.kk
   br i1 %i.oh, label %._crit_edge236.thread, label %bb.f
 
@@ -2190,6 +2190,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.kt = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.ku = load i16, ptr %i.kt, align 2
   %i.kv = zext i16 %i.ku to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph235, %bb.e
@@ -2284,7 +2285,6 @@ bb.e:                                             ; preds = %.lr.ph235, %bb.e
   br i1 %i.ny, label %bb.e, label %._crit_edge236, !llvm.loop !18
 
 ._crit_edge236:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.nz = icmp eq i32 %10, %i.ke
   br i1 %i.nz, label %._crit_edge236.thread, label %bb.f
 
@@ -2687,6 +2687,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.kt = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.ku = load i16, ptr %i.kt, align 2
   %i.kv = zext i16 %i.ku to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph235, %bb.e
@@ -2781,7 +2782,6 @@ bb.e:                                             ; preds = %.lr.ph235, %bb.e
   br i1 %i.ny, label %bb.e, label %._crit_edge236, !llvm.loop !21
 
 ._crit_edge236:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.nz = icmp eq i32 %10, %i.ke
   br i1 %i.nz, label %._crit_edge236.thread, label %bb.f
 
@@ -3184,6 +3184,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.lf = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.lg = load i16, ptr %i.lf, align 2
   %i.lh = zext i16 %i.lg to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph235, %bb.e
@@ -3282,7 +3283,6 @@ bb.e:                                             ; preds = %.lr.ph235, %bb.e
   br i1 %i.oo, label %bb.e, label %._crit_edge236, !llvm.loop !36
 
 ._crit_edge236:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.op = icmp eq i32 %10, %i.kq
   br i1 %i.op, label %._crit_edge236.thread, label %bb.f
 
@@ -3685,6 +3685,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.jj = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.jk = load i16, ptr %i.jj, align 2
   %i.jl = zext i16 %i.jk to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph253, %bb.e
@@ -3771,7 +3772,6 @@ bb.e:                                             ; preds = %.lr.ph253, %bb.e
   br i1 %i.mc, label %bb.e, label %._crit_edge254, !llvm.loop !39
 
 ._crit_edge254:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.md = icmp eq i32 %10, %i.iu
   br i1 %i.md, label %._crit_edge254.thread, label %bb.f
 
@@ -4174,6 +4174,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.kz = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.la = load i16, ptr %i.kz, align 2
   %i.lb = zext i16 %i.la to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph235, %bb.e
@@ -4270,7 +4271,6 @@ bb.e:                                             ; preds = %.lr.ph235, %bb.e
   br i1 %i.og, label %bb.e, label %._crit_edge236, !llvm.loop !42
 
 ._crit_edge236:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.oh = icmp eq i32 %10, %i.kk
   br i1 %i.oh, label %._crit_edge236.thread, label %bb.f
 
@@ -4673,6 +4673,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.kz = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.la = load i16, ptr %i.kz, align 2
   %i.lb = zext i16 %i.la to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph235, %bb.e
@@ -4769,7 +4770,6 @@ bb.e:                                             ; preds = %.lr.ph235, %bb.e
   br i1 %i.og, label %bb.e, label %._crit_edge236, !llvm.loop !45
 
 ._crit_edge236:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.oh = icmp eq i32 %10, %i.kk
   br i1 %i.oh, label %._crit_edge236.thread, label %bb.f
 
@@ -5172,6 +5172,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.kt = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.ku = load i16, ptr %i.kt, align 2
   %i.kv = zext i16 %i.ku to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph235, %bb.e
@@ -5266,7 +5267,6 @@ bb.e:                                             ; preds = %.lr.ph235, %bb.e
   br i1 %i.ny, label %bb.e, label %._crit_edge236, !llvm.loop !48
 
 ._crit_edge236:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.nz = icmp eq i32 %10, %i.ke
   br i1 %i.nz, label %._crit_edge236.thread, label %bb.f
 
@@ -5669,6 +5669,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.kt = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.ku = load i16, ptr %i.kt, align 2
   %i.kv = zext i16 %i.ku to i32                   ; 2 uses
+  %10 = and i32 %0, -2
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph235, %bb.e
@@ -5763,7 +5764,6 @@ bb.e:                                             ; preds = %.lr.ph235, %bb.e
   br i1 %i.ny, label %bb.e, label %._crit_edge236, !llvm.loop !51
 
 ._crit_edge236:                                   ; preds = %bb.e
-  %10 = and i32 %0, -2
   %i.nz = icmp eq i32 %10, %i.ke
   br i1 %i.nz, label %._crit_edge236.thread, label %bb.f
 
@@ -5981,12 +5981,6 @@ vector.memcheck:                                  ; preds = %.lr.ph
   br i1 %conflict.rdx456, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %10 = getelementptr i8, ptr %i.aj, i64 %i.ae
-  %11 = getelementptr i8, ptr %i.ao, i64 %i.ae
-  %12 = getelementptr i8, ptr %i.ap, i64 %i.ae
-  %13 = getelementptr i8, ptr %i.au, i64 %i.ae
-  %14 = getelementptr i8, ptr %i.ax, i64 %i.af
-  %15 = getelementptr i8, ptr %i.ba, i64 %i.af
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.bc, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer
   %broadcast.splatinsert457 = insertelement <4 x i32> poison, i32 %i.be, i64 0
@@ -6122,16 +6116,25 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <8 x i32> %interleaved.vec480, ptr %next.gep471, align 4, !alias.scope !75, !noalias !76
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.fz = icmp eq i64 %index.next, %n.vec
-  br i1 %i.fz, label %scalar.ph.preheader, label %vector.body, !llvm.loop !59
+  br i1 %i.fz, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !59
 
-scalar.ph.preheader:                              ; preds = %vector.body, %vector.memcheck, %.lr.ph
-  %.0293.ph = phi i32 [ 0, %vector.memcheck ], [ 0, %.lr.ph ], [ %i.ad, %vector.body ]
-  %.0194292.ph = phi ptr [ %i.aj, %vector.memcheck ], [ %i.aj, %.lr.ph ], [ %10, %vector.body ]
-  %.0195291.ph = phi ptr [ %i.ao, %vector.memcheck ], [ %i.ao, %.lr.ph ], [ %11, %vector.body ]
-  %.0196290.ph = phi ptr [ %i.ap, %vector.memcheck ], [ %i.ap, %.lr.ph ], [ %12, %vector.body ]
-  %.0197289.ph = phi ptr [ %i.au, %vector.memcheck ], [ %i.au, %.lr.ph ], [ %13, %vector.body ]
-  %.0198288.ph = phi ptr [ %i.ax, %vector.memcheck ], [ %i.ax, %.lr.ph ], [ %14, %vector.body ]
-  %.0199287.ph = phi ptr [ %i.ba, %vector.memcheck ], [ %i.ba, %.lr.ph ], [ %15, %vector.body ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %10 = getelementptr i8, ptr %i.aj, i64 %i.ae
+  %11 = getelementptr i8, ptr %i.ao, i64 %i.ae
+  %12 = getelementptr i8, ptr %i.ap, i64 %i.ae
+  %13 = getelementptr i8, ptr %i.au, i64 %i.ae
+  %14 = getelementptr i8, ptr %i.ax, i64 %i.af
+  %15 = getelementptr i8, ptr %i.ba, i64 %i.af
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %vector.memcheck, %.lr.ph
+  %.0293.ph = phi i32 [ 0, %vector.memcheck ], [ 0, %.lr.ph ], [ %i.ad, %scalar.ph.preheader.loopexit ]
+  %.0194292.ph = phi ptr [ %i.aj, %vector.memcheck ], [ %i.aj, %.lr.ph ], [ %10, %scalar.ph.preheader.loopexit ]
+  %.0195291.ph = phi ptr [ %i.ao, %vector.memcheck ], [ %i.ao, %.lr.ph ], [ %11, %scalar.ph.preheader.loopexit ]
+  %.0196290.ph = phi ptr [ %i.ap, %vector.memcheck ], [ %i.ap, %.lr.ph ], [ %12, %scalar.ph.preheader.loopexit ]
+  %.0197289.ph = phi ptr [ %i.au, %vector.memcheck ], [ %i.au, %.lr.ph ], [ %13, %scalar.ph.preheader.loopexit ]
+  %.0198288.ph = phi ptr [ %i.ax, %vector.memcheck ], [ %i.ax, %.lr.ph ], [ %14, %scalar.ph.preheader.loopexit ]
+  %.0199287.ph = phi ptr [ %i.ba, %vector.memcheck ], [ %i.ba, %.lr.ph ], [ %15, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
@@ -6388,6 +6391,7 @@ bb.c:                                             ; preds = %._crit_edge.thread,
   %i.od = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.oe = load i16, ptr %i.od, align 2
   %i.of = sext i16 %i.oe to i32                   ; 3 uses
+  %16 = and i32 %0, -2
   %i.og = add i32 %0, -2                          ; 2 uses
   %i.oh = zext i32 %i.og to i64                   ; 2 uses
   %i.oi = lshr i64 %i.oh, 1
@@ -6429,14 +6433,6 @@ vector.ph517:                                     ; preds = %vector.memcheck505
   %i.pa = icmp eq i64 %i.oz, 0
   %i.pb = select i1 %i.pa, i64 4, i64 %i.oz
   %n.vec518 = sub nsw i64 %i.oj, %i.pb            ; 4 uses
-  %16 = trunc i64 %n.vec518 to i32
-  %17 = shl i32 %16, 1
-  %18 = shl nsw i64 %n.vec518, 2                  ; 3 uses
-  %19 = getelementptr i8, ptr %i.nf, i64 %18
-  %20 = shl nsw i64 %n.vec518, 3
-  %21 = getelementptr i8, ptr %i.nn, i64 %20
-  %22 = getelementptr i8, ptr %i.nk, i64 %18
-  %23 = getelementptr i8, ptr %i.nj, i64 %18
   %broadcast.splatinsert519 = insertelement <4 x i32> poison, i32 %i.nr, i64 0
   %broadcast.splat520 = shufflevector <4 x i32> %broadcast.splatinsert519, <4 x i32> poison, <4 x i32> zeroinitializer
   %broadcast.splatinsert521 = insertelement <4 x i32> poison, i32 %i.nu, i64 0
@@ -6523,14 +6519,25 @@ vector.body531:                                   ; preds = %vector.body531, %ve
   store <8 x i32> %interleaved.vec544, ptr %next.gep534, align 4, !alias.scope !82, !noalias !83
   %index.next545 = add nuw i64 %index532, 4       ; 2 uses
   %i.rh = icmp eq i64 %index.next545, %n.vec518
-  br i1 %i.rh, label %scalar.ph503.preheader, label %vector.body531, !llvm.loop !67
+  br i1 %i.rh, label %scalar.ph503.preheader.loopexit, label %vector.body531, !llvm.loop !67
 
-scalar.ph503.preheader:                           ; preds = %vector.body531, %vector.memcheck505, %.lr.ph313
-  %.1311.ph = phi i32 [ 0, %vector.memcheck505 ], [ 0, %.lr.ph313 ], [ %17, %vector.body531 ]
-  %.0200310.ph = phi ptr [ %i.nf, %vector.memcheck505 ], [ %i.nf, %.lr.ph313 ], [ %19, %vector.body531 ]
-  %.0201309.ph = phi ptr [ %i.nn, %vector.memcheck505 ], [ %i.nn, %.lr.ph313 ], [ %21, %vector.body531 ]
-  %.0202308.ph = phi ptr [ %i.nk, %vector.memcheck505 ], [ %i.nk, %.lr.ph313 ], [ %22, %vector.body531 ]
-  %.0203307.ph = phi ptr [ %i.nj, %vector.memcheck505 ], [ %i.nj, %.lr.ph313 ], [ %23, %vector.body531 ]
+scalar.ph503.preheader.loopexit:                  ; preds = %vector.body531
+  %17 = trunc i64 %n.vec518 to i32
+  %18 = shl i32 %17, 1
+  %19 = shl nsw i64 %n.vec518, 2                  ; 3 uses
+  %20 = getelementptr i8, ptr %i.nf, i64 %19
+  %21 = shl nsw i64 %n.vec518, 3
+  %22 = getelementptr i8, ptr %i.nn, i64 %21
+  %23 = getelementptr i8, ptr %i.nk, i64 %19
+  %24 = getelementptr i8, ptr %i.nj, i64 %19
+  br label %scalar.ph503.preheader
+
+scalar.ph503.preheader:                           ; preds = %scalar.ph503.preheader.loopexit, %vector.memcheck505, %.lr.ph313
+  %.1311.ph = phi i32 [ 0, %vector.memcheck505 ], [ 0, %.lr.ph313 ], [ %18, %scalar.ph503.preheader.loopexit ]
+  %.0200310.ph = phi ptr [ %i.nf, %vector.memcheck505 ], [ %i.nf, %.lr.ph313 ], [ %20, %scalar.ph503.preheader.loopexit ]
+  %.0201309.ph = phi ptr [ %i.nn, %vector.memcheck505 ], [ %i.nn, %.lr.ph313 ], [ %22, %scalar.ph503.preheader.loopexit ]
+  %.0202308.ph = phi ptr [ %i.nk, %vector.memcheck505 ], [ %i.nk, %.lr.ph313 ], [ %23, %scalar.ph503.preheader.loopexit ]
+  %.0203307.ph = phi ptr [ %i.nj, %vector.memcheck505 ], [ %i.nj, %.lr.ph313 ], [ %24, %scalar.ph503.preheader.loopexit ]
   br label %scalar.ph503
 
 scalar.ph503:                                     ; preds = %scalar.ph503.preheader, %scalar.ph503
@@ -6609,8 +6616,7 @@ scalar.ph503:                                     ; preds = %scalar.ph503.prehea
   br i1 %i.tu, label %scalar.ph503, label %._crit_edge314, !llvm.loop !68
 
 ._crit_edge314:                                   ; preds = %scalar.ph503
-  %24 = and i32 %0, -2
-  %i.tv = icmp eq i32 %24, %i.no
+  %i.tv = icmp eq i32 %16, %i.no
   br i1 %i.tv, label %._crit_edge314.thread, label %bb.d
 
 ._crit_edge314.thread:                            ; preds = %._crit_edge304.thread, %._crit_edge314

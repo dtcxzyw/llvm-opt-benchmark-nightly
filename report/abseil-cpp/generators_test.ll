@@ -204,6 +204,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.z, label %bb.d, label %bb.f
 
 bb.d:                                             ; preds = %bb.c
+  %2 = fcmp olt double %i.o, 0.000000e+00
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 2496 ; 3 uses
   %.phi.trans.insert.i.i28 = getelementptr inbounds nuw i8, ptr %1, i64 1248 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 2488 ; 4 uses
@@ -461,7 +462,6 @@ _ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm2
   br i1 %i.gk, label %bb.e, label %_ZN4absl12lts_2026052615random_internal26gaussian_distribution_base15zignor_fallbackISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_b.exit, !llvm.loop !277
 
 _ZN4absl12lts_2026052615random_internal26gaussian_distribution_base15zignor_fallbackISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_b.exit: ; preds = %_ZNSt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEclEv.exit
-  %2 = fcmp olt double %i.o, 0.000000e+00
   %i.gl = fadd double %i.di, f0xC00B8A7C476D2BE8
   %i.gm = fsub double f0x400B8A7C476D2BE8, %i.di
   %i.gn = select i1 %2, double %i.gl, double %i.gm
@@ -864,11 +864,15 @@ bb.b:                                             ; preds = %bb.d, %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.aj = icmp eq i32 %i.m, 0
-  br i1 %i.aj, label %.preheader, label %bb.d
+  br i1 %i.aj, label %2, label %bb.d
 
-.preheader:                                       ; preds = %bb.c, %.preheader
-  %.narrow.i.i.i.i.i.i1316.i = phi i64 [ %.narrow.i.i.i.i.i.i13.i, %.preheader ], [ %.narrow.i.i.i.i.i.i, %bb.c ]
-  %i.ak = phi i64 [ %i.bl, %.preheader ], [ %i.h, %bb.c ]
+2:                                                ; preds = %bb.c
+  %3 = fcmp olt double %i.y, 0.000000e+00
+  br label %.preheader
+
+.preheader:                                       ; preds = %.preheader, %2
+  %.narrow.i.i.i.i.i.i1316.i = phi i64 [ %.narrow.i.i.i.i.i.i13.i, %.preheader ], [ %.narrow.i.i.i.i.i.i, %2 ]
+  %i.ak = phi i64 [ %i.bl, %.preheader ], [ %i.h, %2 ]
   %i.al = zext i64 %.narrow.i.i.i.i.i.i1316.i to i128
   %i.am = shl nuw i128 %i.al, 64
   %i.an = zext i64 %i.ak to i128
@@ -923,12 +927,11 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.cb, label %.preheader, label %_ZN4absl12lts_2026052615random_internal26gaussian_distribution_base15zignor_fallbackINS0_14InsecureBitGenEEEdRT_b.exit, !llvm.loop !376
 
 _ZN4absl12lts_2026052615random_internal26gaussian_distribution_base15zignor_fallbackINS0_14InsecureBitGenEEEdRT_b.exit: ; preds = %.preheader
-  %2 = fcmp olt double %i.y, 0.000000e+00
   store i64 %i.bl, ptr %1, align 16, !tbaa !34
   store i64 %.narrow.i.i.i.i.i.i13.i, ptr %.sroa.22.0..sroa_idx.i.i.i.i, align 8, !tbaa !34
   %i.cc = fadd double %i.be, f0xC00B8A7C476D2BE8
   %i.cd = fsub double f0x400B8A7C476D2BE8, %i.be
-  %i.ce = select i1 %2, double %i.cc, double %i.cd
+  %i.ce = select i1 %3, double %i.cc, double %i.cd
   br label %select.unfold
 
 bb.d:                                             ; preds = %bb.c

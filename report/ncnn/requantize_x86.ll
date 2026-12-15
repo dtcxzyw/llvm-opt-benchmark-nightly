@@ -202,9 +202,10 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %i.r, label %.lr.ph781, label %.preheader757
 
 .lr.ph781:                                        ; preds = %.preheader758
-  %i.s = load ptr, ptr %3, align 8                ; 4 uses
+  %i.s = load ptr, ptr %3, align 8                ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 4
-  %i.u = getelementptr inbounds nuw i8, ptr %i.s, i64 4
+  %6 = load ptr, ptr %3, align 8                  ; 2 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %6, i64 4
   %i.v = load ptr, ptr %3, align 8
   br label %bb.f
 
@@ -260,7 +261,7 @@ _ZL14activation_sseDv4_fiRKN4ncnn3MatE.exit142.thread690: ; preds = %bb.f
   br label %_ZL14activation_sseDv4_fiRKN4ncnn3MatE.exit140
 
 _ZL14activation_sseDv4_fiRKN4ncnn3MatE.exit142.thread693: ; preds = %bb.f
-  %i.at = load float, ptr %i.s, align 4, !tbaa !62
+  %i.at = load float, ptr %6, align 4, !tbaa !62
   %i.au = insertelement <4 x float> poison, float %i.at, i64 0
   %i.av = shufflevector <4 x float> %i.au, <4 x float> poison, <4 x i32> zeroinitializer ; 2 uses
   %i.aw = load float, ptr %i.u, align 4, !tbaa !62

@@ -84,15 +84,18 @@ bb.a:
   %6 = alloca %struct.strbuf, align 8             ; 5 uses
   %7 = alloca %struct.pack_idx_header, align 4    ; 5 uses
   %.not = icmp eq i32 %3, 0
-  br i1 %.not, label %sane_qsort.exit, label %bb.b
+  br i1 %.not, label %sane_qsort.exit, label %8
 
-bb.b:                                             ; preds = %bb.a
+8:                                                ; preds = %bb.a
+  %9 = icmp sgt i32 %3, 0
+  br i1 %9, label %.lr.ph.preheader, label %bb.b
+
+bb.b:                                             ; preds = %8
   %i.f = sext i32 %3 to i64                       ; 2 uses
-  %i.g = getelementptr inbounds [8 x i8], ptr %2, i64 %i.f ; 2 uses
-  %8 = icmp sgt i32 %3, 0
-  br i1 %8, label %.lr.ph.preheader, label %._crit_edge.thread
+  %i.g = getelementptr inbounds [8 x i8], ptr %2, i64 %i.f
+  br label %._crit_edge.thread
 
-.lr.ph.preheader:                                 ; preds = %bb.b
+.lr.ph.preheader:                                 ; preds = %8
   %wide.trip.count = zext nneg i32 %3 to i64      ; 2 uses
   %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
   %i.h = icmp ult i32 %3, 4
@@ -161,17 +164,21 @@ bb.b:                                             ; preds = %bb.a
 
 ._crit_edge:                                      ; preds = %.lr.ph.epil, %._crit_edge.unr-lcssa
   %spec.select.lcssa = phi i64 [ %spec.select.3, %._crit_edge.unr-lcssa ], [ %spec.select.epil, %.lr.ph.epil ] ; 2 uses
+  %10 = zext nneg i32 %3 to i64                   ; 2 uses
+  %11 = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %10 ; 2 uses
   %.not161 = icmp eq i32 %3, 1
   br i1 %.not161, label %sane_qsort.exit, label %._crit_edge.thread
 
 ._crit_edge.thread:                               ; preds = %bb.b, %._crit_edge
-  %.0107.lcssa221 = phi i64 [ %spec.select.lcssa, %._crit_edge ], [ 0, %bb.b ]
-  tail call void @qsort(ptr noundef %2, i64 noundef range(i64 -2147483648, 2147483648) %i.f, i64 noundef 8, ptr noundef nonnull @sha1_compare) #18
+  %12 = phi ptr [ %i.g, %bb.b ], [ %11, %._crit_edge ]
+  %13 = phi i64 [ %i.f, %bb.b ], [ %10, %._crit_edge ]
+  %.0107.lcssa221 = phi i64 [ 0, %bb.b ], [ %spec.select.lcssa, %._crit_edge ]
+  tail call void @qsort(ptr noundef %2, i64 noundef range(i64 -2147483648, 2147483648) %13, i64 noundef 8, ptr noundef nonnull @sha1_compare) #18
   br label %sane_qsort.exit
 
 sane_qsort.exit:                                  ; preds = %._crit_edge.thread, %._crit_edge, %bb.a
   %.0111 = phi ptr [ null, %bb.a ], [ %2, %._crit_edge ], [ %2, %._crit_edge.thread ] ; 7 uses
-  %.0110 = phi ptr [ null, %bb.a ], [ %i.g, %._crit_edge ], [ %i.g, %._crit_edge.thread ]
+  %.0110 = phi ptr [ null, %bb.a ], [ %11, %._crit_edge ], [ %12, %._crit_edge.thread ]
   %.2109 = phi i64 [ 0, %bb.a ], [ %spec.select.lcssa, %._crit_edge ], [ %.0107.lcssa221, %._crit_edge.thread ] ; 3 uses
   %i.af = load i32, ptr %4, align 8, !tbaa !24
   %i.ag = and i32 %i.af, 1

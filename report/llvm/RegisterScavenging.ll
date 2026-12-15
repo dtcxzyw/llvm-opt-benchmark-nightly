@@ -204,7 +204,6 @@ bb.a:
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 6 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
   %i.ad = load i32, ptr %i.ac, align 8, !tbaa !235 ; 5 uses
-  %15 = zext i32 %i.ad to i64                     ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   %i.af = load i32, ptr %i.ae, align 8, !tbaa !390 ; 3 uses
   %i.ag = sub i32 0, %i.af                        ; 2 uses
@@ -225,6 +224,7 @@ bb.a:
   %i.ar = load ptr, ptr %i.ab, align 8, !tbaa !236
   %i.as = zext nneg i8 %i.aa to i64
   %.neg = shl nsw i64 -1, %i.as
+  %wide.trip.count = zext i32 %i.ad to i64        ; 2 uses
   br label %bb.b
 
 ._crit_edge:                                      ; preds = %bb.f
@@ -280,11 +280,12 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c,
   %.464 = phi i32 [ %.060122, %bb.b ], [ %.060122, %bb.c ], [ %spec.select, %bb.e ], [ %.060122, %bb.d ]
   %.4 = phi i32 [ %.0123, %bb.b ], [ %.0123, %bb.c ], [ %spec.select73, %bb.e ], [ %.0123, %bb.d ] ; 3 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %15
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !356
 
 ._crit_edge.thread:                               ; preds = %bb.a, %._crit_edge
   %i.br = phi i64 [ %i.at, %._crit_edge ], [ 0, %bb.a ] ; 2 uses
+  %.pre-phi133 = phi i64 [ %wide.trip.count, %._crit_edge ], [ 0, %bb.a ]
   %.sroa.0107.0.insert.ext = zext i32 %i.aq to i64 ; 2 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 52
   %i.bt = load i32, ptr %i.bs, align 4, !tbaa !239
@@ -297,7 +298,7 @@ bb.g:                                             ; preds = %._crit_edge.thread
 
 bb.h:                                             ; preds = %._crit_edge.thread
   %i.bu = load ptr, ptr %i.ab, align 8, !tbaa !236
-  %i.bv = getelementptr inbounds nuw [16 x i8], ptr %i.bu, i64 %15 ; 2 uses
+  %i.bv = getelementptr inbounds nuw [16 x i8], ptr %i.bu, i64 %.pre-phi133 ; 2 uses
   store i64 %.sroa.0107.0.insert.ext, ptr %i.bv, align 1
   %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bv, i64 8
   store ptr null, ptr %.sroa.3.0..sroa_idx.i, align 1
@@ -620,8 +621,6 @@ define dso_local range(i32 0, 65536) i32 @_ZN4llvm12RegScavenger25scavengeRegist
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 424
   %i.h = load ptr, ptr %i.g, align 8
   %i.i = tail call { ptr, i64 } %i.h(ptr noundef nonnull align 8 dereferenceable(316) %i.e, ptr noundef nonnull align 8 dereferenceable(62) %1, ptr noundef nonnull align 8 dereferenceable(1065) %i.d, i1 noundef zeroext false) #17 ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %9 = load ptr, ptr %8, align 8, !tbaa !234      ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   %.sroa.09.0.copyload = load ptr, ptr %i.j, align 8
   %.0.copyload.i.i.i.i.i.i.i.i.i8.i = load i64, ptr %.sroa.09.0.copyload, align 8
@@ -655,6 +654,8 @@ _ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit.i: ; preds
   %.sroa.0.1.i.i.i9.i = phi ptr [ %i.l, %.lr.ph.i ], [ %i.l, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i10.i ], [ %i.r, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i11.i ] ; 12 uses
   %i.v = extractvalue { ptr, i64 } %i.i, 0        ; 3 uses
   %i.w = extractvalue { ptr, i64 } %i.i, 1        ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %9 = load ptr, ptr %8, align 8, !tbaa !234      ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i.i.i9.i, i64 24
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !427  ; 2 uses

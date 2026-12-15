@@ -202,10 +202,14 @@ bb.n:                                             ; preds = %bb.m
 bb.o:                                             ; preds = %bb.m
   %i.z = call i32 @strncasecmp(ptr noundef nonnull @.str.64, ptr noundef nonnull %i.a, i64 noundef 5) #19
   %.not199 = icmp eq i32 %i.z, 0
-  br i1 %.not199, label %.preheader, label %bb.u
+  br i1 %.not199, label %4, label %bb.u
 
-.preheader:                                       ; preds = %bb.o, %.preheader
-  %.0152.idx = phi i64 [ %.0152.add, %.preheader ], [ 5, %bb.o ] ; 4 uses
+4:                                                ; preds = %bb.o
+  %.ptr202 = getelementptr inbounds nuw i8, ptr %i.a, i64 5
+  br label %.preheader
+
+.preheader:                                       ; preds = %.preheader, %4
+  %.0152.idx = phi i64 [ 5, %4 ], [ %.0152.add, %.preheader ] ; 4 uses
   %.0152.ptr = getelementptr inbounds nuw i8, ptr %i.a, i64 %.0152.idx
   %i.aa = load i8, ptr %.0152.ptr, align 1, !tbaa !37 ; 2 uses
   %i.ab = sext i8 %i.aa to i32
@@ -216,7 +220,6 @@ bb.o:                                             ; preds = %bb.m
 
 bb.p:                                             ; preds = %.preheader
   %.0152.ptr.le = getelementptr inbounds nuw i8, ptr %i.a, i64 %.0152.idx
-  %.ptr202 = getelementptr inbounds nuw i8, ptr %i.a, i64 5
   %i.ac = icmp eq i64 %.0152.idx, 5
   br i1 %i.ac, label %bb.s, label %bb.q
 

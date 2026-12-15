@@ -204,9 +204,6 @@ _ZNKSt6vectorISt10unique_ptrIKN6google8protobuf19FileDescriptorProtoESt14default
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.i.preheader
   %n.vec = and i64 %i.w, 4611686018427387900      ; 3 uses
-  %2 = shl i64 %n.vec, 3                          ; 2 uses
-  %3 = getelementptr i8, ptr %i.r, i64 %2         ; 2 uses
-  %4 = getelementptr i8, ptr %i.g, i64 %2
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -229,6 +226,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.aa, label %middle.block, label %vector.body, !llvm.loop !327
 
 middle.block:                                     ; preds = %vector.body
+  %2 = shl i64 %n.vec, 3                          ; 2 uses
+  %3 = getelementptr i8, ptr %i.r, i64 %2         ; 2 uses
+  %4 = getelementptr i8, ptr %i.g, i64 %2
   %cmp.n = icmp eq i64 %i.w, %n.vec
   br i1 %cmp.n, label %_ZNSt6vectorISt10unique_ptrIKN6google8protobuf19FileDescriptorProtoESt14default_deleteIS4_EESaIS7_EE11_S_relocateEPS7_SA_SA_RS8_.exit22.i.i, label %.lr.ph.i.i.i.i.i.preheader8
 
@@ -631,9 +631,6 @@ bb.n:                                             ; preds = %bb.m
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i.i.i.i
   %n.vec = and i64 %i.cm, 9223372036854775800     ; 3 uses
-  %7 = shl i64 %n.vec, 2                          ; 2 uses
-  %8 = getelementptr i8, ptr %i.cj, i64 %7
-  %9 = getelementptr i8, ptr %i.cg, i64 %7
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -652,6 +649,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.cr, label %middle.block, label %vector.body, !llvm.loop !520
 
 middle.block:                                     ; preds = %vector.body
+  %7 = shl i64 %n.vec, 2                          ; 2 uses
+  %8 = getelementptr i8, ptr %i.cj, i64 %7
+  %9 = getelementptr i8, ptr %i.cg, i64 %7
   %cmp.n = icmp eq i64 %i.cm, %n.vec
   br i1 %cmp.n, label %_ZZN4absl12lts_2025051218container_internal5btreeINS1_10set_paramsIiSt4lessIiESaIiELi256ELb0EEEE16internal_emplaceIJRKiEEENS1_14btree_iteratorINS1_10btree_nodeIS7_EESB_PSA_EESG_DpOT_ENKUlhE_clEh.exit.i, label %.lr.ph.i.i.i4.i.preheader
 
@@ -1054,11 +1054,15 @@ _ZNSt6vectorIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12Enco
 
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZNSt6vectorIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i.i
   %i.l = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.f) #31
-          to label %.lr.ph.i.i.i.i.i.i unwind label %_ZNSt12_Vector_baseIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryESaIS4_EED2Ev.exit.i ; 3 uses
+          to label %.noexc5.i unwind label %_ZNSt12_Vector_baseIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryESaIS4_EED2Ev.exit.i ; 3 uses
 
-.lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.preheader.i.i, %_ZSt10_ConstructIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryEJS4_EEvPT_DpOT0_.exit.i.i.i.i.i.i
-  %.012.i.i.i.i.i.i = phi ptr [ %i.ab, %_ZSt10_ConstructIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryEJS4_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.l, %.lr.ph.i.i.i.i.preheader.i.i ] ; 5 uses
-  %.sroa.08.011.i.i.i.i.i.i = phi ptr [ %i.aa, %_ZSt10_ConstructIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryEJS4_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.a, %.lr.ph.i.i.i.i.preheader.i.i ] ; 7 uses
+.noexc5.i:                                        ; preds = %.lr.ph.i.i.i.i.preheader.i.i
+  %1 = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.f
+  br label %.lr.ph.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i:                               ; preds = %_ZSt10_ConstructIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryEJS4_EEvPT_DpOT0_.exit.i.i.i.i.i.i, %.noexc5.i
+  %.012.i.i.i.i.i.i = phi ptr [ %i.ab, %_ZSt10_ConstructIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryEJS4_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.l, %.noexc5.i ] ; 5 uses
+  %.sroa.08.011.i.i.i.i.i.i = phi ptr [ %i.aa, %_ZSt10_ConstructIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryEJS4_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.a, %.noexc5.i ] ; 7 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.012.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.08.011.i.i.i.i.i.i, i64 12, i1 false)
   %i.m = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i.i, i64 16 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %.sroa.08.011.i.i.i.i.i.i, i64 16 ; 2 uses
@@ -1108,7 +1112,6 @@ _ZNSt12_Vector_baseIN6google8protobuf25EncodedDescriptorDatabase15DescriptorInde
           to label %_ZNSt6vectorIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryESaIS4_EED2Ev.exit unwind label %bb.e
 
 _ZNSt6vectorIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryESaIS4_EEC2ISt13move_iteratorIN9__gnu_cxx17__normal_iteratorIPS4_S6_EEEvEET_SE_RKS5_.exit: ; preds = %_ZSt10_ConstructIN6google8protobuf25EncodedDescriptorDatabase15DescriptorIndex12EncodedEntryEJS4_EEvPT_DpOT0_.exit.i.i.i.i.i.i
-  %1 = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.f
   %.pre = load ptr, ptr %0, align 8, !tbaa !169   ; 4 uses
   %.pre18 = load ptr, ptr %i.b, align 8, !tbaa !165 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -1511,9 +1514,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.preheader
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.w, 9223372036854775800      ; 3 uses
-  %4 = shl i64 %n.vec, 2                          ; 2 uses
-  %5 = getelementptr i8, ptr %i.k, i64 %4
-  %6 = getelementptr i8, ptr %i.r, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1533,6 +1533,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.af, label %middle.block, label %vector.body, !llvm.loop !874
 
 middle.block:                                     ; preds = %vector.body
+  %4 = shl i64 %n.vec, 2                          ; 2 uses
+  %5 = getelementptr i8, ptr %i.k, i64 %4
+  %6 = getelementptr i8, ptr %i.r, i64 %4
   %cmp.n = icmp eq i64 %i.w, %n.vec
   br i1 %cmp.n, label %_ZN4absl12lts_2025051218container_internal10btree_nodeINS1_10set_paramsIiSt4lessIiESaIiELi256ELb0EEEE10transfer_nEmmmPS8_PS6_.exit.loopexit, label %.lr.ph.i.preheader81
 
@@ -1590,9 +1593,6 @@ _ZN4absl12lts_2025051218container_internal10btree_nodeINS1_10set_paramsIiSt4less
 
 vector.ph67:                                      ; preds = %.lr.ph.i47.preheader
   %n.vec68 = and i64 %i.bb, 9223372036854775800   ; 3 uses
-  %7 = shl i64 %n.vec68, 2                        ; 2 uses
-  %8 = getelementptr i8, ptr %i.r, i64 %7
-  %9 = getelementptr i8, ptr %i.at, i64 %7
   br label %vector.body69
 
 vector.body69:                                    ; preds = %vector.body69, %vector.ph67
@@ -1611,6 +1611,9 @@ vector.body69:                                    ; preds = %vector.body69, %vec
   br i1 %i.bf, label %middle.block76, label %vector.body69, !llvm.loop !876
 
 middle.block76:                                   ; preds = %vector.body69
+  %7 = shl i64 %n.vec68, 2                        ; 2 uses
+  %8 = getelementptr i8, ptr %i.r, i64 %7
+  %9 = getelementptr i8, ptr %i.at, i64 %7
   %cmp.n77 = icmp eq i64 %i.bb, %n.vec68
   br i1 %cmp.n77, label %_ZN4absl12lts_2025051218container_internal10btree_nodeINS1_10set_paramsIiSt4lessIiESaIiELi256ELb0EEEE10transfer_nEmmmPS8_PS6_.exit51, label %.lr.ph.i47.preheader80
 
@@ -1769,9 +1772,6 @@ bb.a:
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
   %n.vec = and i64 %i.n, 9223372036854775800      ; 3 uses
-  %4 = mul i64 %n.vec, -4                         ; 2 uses
-  %5 = getelementptr i8, ptr %i.j, i64 %4
-  %6 = getelementptr i8, ptr %i.k, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1792,6 +1792,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.t, label %middle.block, label %vector.body, !llvm.loop !881
 
 middle.block:                                     ; preds = %vector.body
+  %4 = mul i64 %n.vec, -4                         ; 2 uses
+  %5 = getelementptr i8, ptr %i.j, i64 %4
+  %6 = getelementptr i8, ptr %i.k, i64 %4
   %cmp.n = icmp eq i64 %i.n, %n.vec
   br i1 %cmp.n, label %_ZN4absl12lts_2025051218container_internal10btree_nodeINS1_10set_paramsIiSt4lessIiESaIiELi256ELb0EEEE19transfer_n_backwardEmmmPS8_PS6_.exit, label %.lr.ph.i.preheader
 
@@ -1855,9 +1858,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.i48.preheade
 
 vector.ph70:                                      ; preds = %vector.memcheck
   %n.vec71 = and i64 %i.as, 9223372036854775800   ; 3 uses
-  %7 = shl i64 %n.vec71, 2                        ; 2 uses
-  %8 = getelementptr i8, ptr %i.f, i64 %7
-  %9 = getelementptr i8, ptr %i.an, i64 %7
   br label %vector.body72
 
 vector.body72:                                    ; preds = %vector.body72, %vector.ph70
@@ -1876,6 +1876,9 @@ vector.body72:                                    ; preds = %vector.body72, %vec
   br i1 %i.bd, label %middle.block79, label %vector.body72, !llvm.loop !883
 
 middle.block79:                                   ; preds = %vector.body72
+  %7 = shl i64 %n.vec71, 2                        ; 2 uses
+  %8 = getelementptr i8, ptr %i.f, i64 %7
+  %9 = getelementptr i8, ptr %i.an, i64 %7
   %cmp.n80 = icmp eq i64 %i.as, %n.vec71
   br i1 %cmp.n80, label %_ZN4absl12lts_2025051218container_internal10btree_nodeINS1_10set_paramsIiSt4lessIiESaIiELi256ELb0EEEE10transfer_nEmmmPS8_PS6_.exit.loopexit, label %.lr.ph.i48.preheader83
 
@@ -2126,9 +2129,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.preheader.i
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.w, 9223372036854775800      ; 3 uses
-  %4 = shl i64 %n.vec, 2                          ; 2 uses
-  %5 = getelementptr i8, ptr %i.t, i64 %4
-  %6 = getelementptr i8, ptr %i.r, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -2147,6 +2147,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ad, label %middle.block, label %vector.body, !llvm.loop !888
 
 middle.block:                                     ; preds = %vector.body
+  %4 = shl i64 %n.vec, 2                          ; 2 uses
+  %5 = getelementptr i8, ptr %i.t, i64 %4
+  %6 = getelementptr i8, ptr %i.r, i64 %4
   %cmp.n = icmp eq i64 %i.w, %n.vec
   br i1 %cmp.n, label %_ZN4absl12lts_2025051218container_internal10btree_nodeINS1_10set_paramsIiSt4lessIiESaIiELi256ELb0EEEE10transfer_nEmmmPS8_PS6_.exit.loopexit, label %.lr.ph.i.preheader
 

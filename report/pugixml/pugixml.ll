@@ -205,8 +205,6 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %.lr.ph, %_ZN4pugi4impl12_GLOBAL__N_112destroy_treeEPNS_15xml_node_structERNS1_13xml_allocatorE.exit
   %.0822 = phi ptr [ %i.h, %.lr.ph ], [ %2, %_ZN4pugi4impl12_GLOBAL__N_112destroy_treeEPNS_15xml_node_structERNS1_13xml_allocatorE.exit ] ; 5 uses
-  %1 = getelementptr inbounds nuw i8, ptr %.0822, i64 48
-  %2 = load ptr, ptr %1, align 8, !tbaa !124      ; 2 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.d, %bb.c
@@ -217,6 +215,8 @@ bb.d:                                             ; preds = %bb.d, %bb.c
   br i1 %.not.i, label %.preheader23.i, label %bb.d, !llvm.loop !15
 
 .preheader23.i:                                   ; preds = %bb.d
+  %1 = getelementptr inbounds nuw i8, ptr %.0822, i64 48
+  %2 = load ptr, ptr %1, align 8, !tbaa !124      ; 2 uses
   %.not2024.i = icmp eq ptr %.0.i, %.0822
   br i1 %.not2024.i, label %_ZN4pugi4impl12_GLOBAL__N_112destroy_treeEPNS_15xml_node_structERNS1_13xml_allocatorE.exit, label %.lr.ph.i
 
@@ -619,9 +619,6 @@ bb.ba:                                            ; preds = %bb.az
 
 vector.ph1451:                                    ; preds = %.lr.ph.i.i53.i.preheader
   %n.vec1452 = and i64 %i.hm, 4611686018427387900 ; 3 uses
-  %11 = and i64 %i.hm, 3
-  %12 = shl nuw i64 %n.vec1452, 2
-  %13 = getelementptr i8, ptr %3, i64 %12
   br label %vector.body1453
 
 vector.body1453:                                  ; preds = %vector.body1453, %vector.ph1451
@@ -652,6 +649,9 @@ vector.body1453:                                  ; preds = %vector.body1453, %v
   br i1 %i.id, label %middle.block1461, label %vector.body1453, !llvm.loop !325
 
 middle.block1461:                                 ; preds = %vector.body1453
+  %11 = and i64 %i.hm, 3
+  %12 = shl nuw i64 %n.vec1452, 2
+  %13 = getelementptr i8, ptr %3, i64 %12
   %bin.rdx1462 = add <2 x i64> %i.ic, %i.ib
   %i.ie = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx1462) ; 2 uses
   %cmp.n1463 = icmp eq i64 %i.hm, %n.vec1452
@@ -971,8 +971,6 @@ _ZN4pugi4impl12_GLOBAL__N_129get_latin1_7bit_prefix_lengthEPKhm.exit.i.i: ; pred
 
 vector.ph:                                        ; preds = %_ZN4pugi4impl12_GLOBAL__N_129get_latin1_7bit_prefix_lengthEPKhm.exit.i.i
   %n.vec = and i64 %i.mr, -4                      ; 3 uses
-  %14 = and i64 %i.mr, 3
-  %15 = getelementptr i8, ptr %i.mq, i64 %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -994,6 +992,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.mz, label %middle.block, label %vector.body, !llvm.loop !332
 
 middle.block:                                     ; preds = %vector.body
+  %14 = and i64 %i.mr, 3
+  %15 = getelementptr i8, ptr %i.mq, i64 %n.vec
   %bin.rdx = add <2 x i64> %i.my, %i.mx
   %i.na = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx) ; 2 uses
   %cmp.n = icmp eq i64 %i.mr, %n.vec
@@ -1396,8 +1396,6 @@ bb.a:
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.preheader
   %i.d = and i64 %wcslen.i.i, 3                   ; 3 uses
   %n.vec = sub nuw nsw i64 %i.c, %i.d             ; 2 uses
-  %2 = shl i64 %n.vec, 2
-  %3 = getelementptr i8, ptr %0, i64 %2
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1428,6 +1426,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.u, label %middle.block, label %vector.body, !llvm.loop !470
 
 middle.block:                                     ; preds = %vector.body
+  %2 = shl i64 %n.vec, 2
+  %3 = getelementptr i8, ptr %0, i64 %2
   %bin.rdx = add <2 x i64> %i.t, %i.s
   %i.v = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx) ; 2 uses
   %cmp.n = icmp eq i64 %i.d, 0
@@ -1830,9 +1830,6 @@ bb.a:
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.preheader
   %n.vec = and i64 %2, -4                         ; 3 uses
-  %3 = and i64 %2, 3
-  %4 = shl i64 %n.vec, 2
-  %5 = getelementptr i8, ptr %1, i64 %4
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1863,6 +1860,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.q, label %middle.block, label %vector.body, !llvm.loop !477
 
 middle.block:                                     ; preds = %vector.body
+  %3 = and i64 %2, 3
+  %4 = shl i64 %n.vec, 2
+  %5 = getelementptr i8, ptr %1, i64 %4
   %bin.rdx = add <2 x i64> %i.p, %i.o
   %i.r = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx) ; 2 uses
   %cmp.n = icmp eq i64 %2, %n.vec
@@ -2265,12 +2265,16 @@ bb.d:                                             ; preds = %bb.b
   %.ptr13 = getelementptr inbounds nuw i8, ptr %0, i64 2048 ; 14 uses
   %i.k = and i32 %i.d, -2
   %or.cond.i = icmp eq i32 %i.k, 2
-  br i1 %or.cond.i, label %.preheader, label %bb.t
+  br i1 %or.cond.i, label %3, label %bb.t
 
-.preheader:                                       ; preds = %bb.d, %.critedge.i.i.i
-  %.073.i.i.i.idx = phi i64 [ %.2.i.i.i.idx, %.critedge.i.i.i ], [ 2048, %bb.d ] ; 6 uses
-  %.06072.i.i.i = phi i64 [ %.262.i.i.i, %.critedge.i.i.i ], [ %2, %bb.d ] ; 8 uses
-  %.06371.i.i.i = phi ptr [ %.265.i.i.i, %.critedge.i.i.i ], [ %1, %bb.d ] ; 12 uses
+3:                                                ; preds = %bb.d
+  %4 = icmp ne i32 %i.d, 2
+  br label %.preheader
+
+.preheader:                                       ; preds = %.critedge.i.i.i, %3
+  %.073.i.i.i.idx = phi i64 [ 2048, %3 ], [ %.2.i.i.i.idx, %.critedge.i.i.i ] ; 6 uses
+  %.06072.i.i.i = phi i64 [ %2, %3 ], [ %.262.i.i.i, %.critedge.i.i.i ] ; 8 uses
+  %.06371.i.i.i = phi ptr [ %1, %3 ], [ %.265.i.i.i, %.critedge.i.i.i ] ; 12 uses
   %.073.i.i.i.ptr = getelementptr inbounds nuw i8, ptr %0, i64 %.073.i.i.i.idx ; 5 uses
   %i.l = load i8, ptr %.06371.i.i.i, align 1, !tbaa !90 ; 3 uses
   %i.m = zext i8 %i.l to i32                      ; 6 uses
@@ -2460,9 +2464,8 @@ bb.s:                                             ; preds = %bb.q, %bb.p, %bb.o,
 
 _ZN4pugi4impl12_GLOBAL__N_112utf8_decoder7processINS1_12utf16_writerEEENT_10value_typeEPKhmS6_S5_.exit.i.i: ; preds = %.critedge.i.i.i
   %.2.i.i.i.ptr.le = getelementptr inbounds nuw i8, ptr %0, i64 %.2.i.i.i.idx
-  %3 = icmp ne i32 %i.d, 2
   %.not11.i.i = icmp ne i64 %.2.i.i.i.idx, 2048
-  %or.cond.not.i.i = select i1 %3, i1 %.not11.i.i, i1 false
+  %or.cond.not.i.i = select i1 %4, i1 %.not11.i.i, i1 false
   br i1 %or.cond.not.i.i, label %iter.check, label %_ZN4pugi4impl12_GLOBAL__N_129convert_buffer_output_genericINS1_12utf8_decoderENS1_12utf16_writerEEEmNT0_10value_typeEPKcmT_S5_b.exit.i
 
 iter.check:                                       ; preds = %_ZN4pugi4impl12_GLOBAL__N_112utf8_decoder7processINS1_12utf16_writerEEENT_10value_typeEPKhmS6_S5_.exit.i.i
@@ -2477,10 +2480,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check29, label %vec.epilog.ph, label %vector.ph30
 
 vector.ph30:                                      ; preds = %vector.main.loop.iter.check
-  %4 = and i64 %i.dp, 8
   %n.vec31 = and i64 %i.dp, -16                   ; 4 uses
-  %5 = shl i64 %n.vec31, 1
-  %6 = getelementptr i8, ptr %.ptr13, i64 %5
   br label %vector.body32
 
 vector.body32:                                    ; preds = %vector.ph30, %vector.body32
@@ -2499,18 +2499,19 @@ vector.body32:                                    ; preds = %vector.ph30, %vecto
   br i1 %i.du, label %middle.block38, label %vector.body32, !llvm.loop !651
 
 middle.block38:                                   ; preds = %vector.body32
+  %5 = and i64 %i.dp, 8
+  %6 = shl i64 %n.vec31, 1
+  %7 = getelementptr i8, ptr %.ptr13, i64 %6
   %cmp.n39 = icmp eq i64 %i.dp, %n.vec31
   br i1 %cmp.n39, label %_ZN4pugi4impl12_GLOBAL__N_129convert_buffer_output_genericINS1_12utf8_decoderENS1_12utf16_writerEEEmNT0_10value_typeEPKcmT_S5_b.exit.i, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block38
-  %min.epilog.iters.check.not.not = icmp eq i64 %4, 0
+  %min.epilog.iters.check.not.not = icmp eq i64 %5, 0
   br i1 %min.epilog.iters.check.not.not, label %.lr.ph.i.i.preheader, label %vec.epilog.ph, !prof !657
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec31, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec40 = and i64 %i.dp, -8                    ; 3 uses
-  %7 = shl i64 %n.vec40, 1
-  %8 = getelementptr i8, ptr %.ptr13, i64 %7
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -2525,11 +2526,13 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.dx, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !652
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %8 = shl i64 %n.vec40, 1
+  %9 = getelementptr i8, ptr %.ptr13, i64 %8
   %cmp.n45 = icmp eq i64 %i.dp, %n.vec40
   br i1 %cmp.n45, label %_ZN4pugi4impl12_GLOBAL__N_129convert_buffer_output_genericINS1_12utf8_decoderENS1_12utf16_writerEEEmNT0_10value_typeEPKcmT_S5_b.exit.i, label %.lr.ph.i.i.preheader
 
 .lr.ph.i.i.preheader:                             ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.012.i.i.ph = phi ptr [ %.ptr13, %iter.check ], [ %6, %vec.epilog.iter.check ], [ %8, %vec.epilog.middle.block ]
+  %.012.i.i.ph = phi ptr [ %.ptr13, %iter.check ], [ %7, %vec.epilog.iter.check ], [ %9, %vec.epilog.middle.block ]
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.preheader, %.lr.ph.i.i
@@ -2568,8 +2571,6 @@ bb.u:                                             ; preds = %bb.t
 
 vector.ph:                                        ; preds = %.lr.ph.i24.i.preheader
   %n.vec = and i64 %i.eh, 9223372036854775800     ; 3 uses
-  %9 = shl i64 %n.vec, 2
-  %10 = getelementptr i8, ptr %.ptr13, i64 %9
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -2588,11 +2589,13 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.em, label %middle.block, label %vector.body, !llvm.loop !654
 
 middle.block:                                     ; preds = %vector.body
+  %10 = shl i64 %n.vec, 2
+  %11 = getelementptr i8, ptr %.ptr13, i64 %10
   %cmp.n = icmp eq i64 %i.eh, %n.vec
   br i1 %cmp.n, label %_ZN4pugi4impl12_GLOBAL__N_129convert_buffer_output_genericINS1_12utf8_decoderENS1_12utf32_writerEEEmNT0_10value_typeEPKcmT_S5_b.exit.i, label %.lr.ph.i24.i.preheader47
 
 .lr.ph.i24.i.preheader47:                         ; preds = %.lr.ph.i24.i.preheader, %middle.block
-  %.012.i25.i.ph = phi ptr [ %.ptr13, %.lr.ph.i24.i.preheader ], [ %10, %middle.block ]
+  %.012.i25.i.ph = phi ptr [ %.ptr13, %.lr.ph.i24.i.preheader ], [ %11, %middle.block ]
   br label %.lr.ph.i24.i
 
 .lr.ph.i24.i:                                     ; preds = %.lr.ph.i24.i.preheader47, %.lr.ph.i24.i
@@ -2995,9 +2998,7 @@ bb.f:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #49
   %i.k = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull align 1 dereferenceable(32) %i.b, i64 noundef 32, ptr noundef nonnull @.str.106, i32 noundef 15, double noundef %1) #49 ; 0 uses
   %i.l = call noundef ptr @strchr(ptr noundef nonnull align 1 dereferenceable(32) %i.b, i32 noundef 101) #50 ; 6 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.l, i64 1
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 2 ; 2 uses
-  %4 = load i8, ptr %3, align 1, !tbaa !90
   %i.n = load i8, ptr %i.m, align 1, !tbaa !90    ; 2 uses
   %.not25.i = icmp eq i8 %i.n, 0
   br i1 %.not25.i, label %._crit_edge.i, label %.lr.ph.i
@@ -3017,6 +3018,8 @@ bb.f:                                             ; preds = %bb.c
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i, %bb.f
   %.0.lcssa.i = phi i32 [ 0, %bb.f ], [ %i.t, %.lr.ph.i ] ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.l, i64 1
+  %4 = load i8, ptr %3, align 1, !tbaa !90
   %i.v = load i8, ptr %i.b, align 16, !tbaa !90   ; 2 uses
   %i.w = icmp eq i8 %i.v, 45                      ; 2 uses
   %.sroa.gep = getelementptr inbounds nuw i8, ptr %i.b, i64 1 ; 2 uses

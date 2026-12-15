@@ -205,8 +205,6 @@ vector.ph:                                        ; preds = %.lr.ph
   %i.ai = icmp eq i64 %i.ah, 0
   %i.aj = select i1 %i.ai, i64 4, i64 %i.ah
   %n.vec = sub i64 %i.ag, %i.aj                   ; 3 uses
-  %2 = add i64 %i.y, %n.vec
-  %3 = add i64 %.val16, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -225,11 +223,16 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x i32> %wide.vec85, ptr %i.ar, align 4
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.as = icmp eq i64 %index.next, %n.vec
-  br i1 %i.as, label %scalar.ph.preheader, label %vector.body, !llvm.loop !11532
+  br i1 %i.as, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !11532
 
-scalar.ph.preheader:                              ; preds = %vector.body, %.lr.ph
-  %storemerge54.ph = phi i64 [ %i.y, %.lr.ph ], [ %2, %vector.body ]
-  %.ph = phi i64 [ %.val16, %.lr.ph ], [ %3, %vector.body ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %2 = add i64 %i.y, %n.vec
+  %3 = add i64 %.val16, %n.vec
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %.lr.ph
+  %storemerge54.ph = phi i64 [ %i.y, %.lr.ph ], [ %2, %scalar.ph.preheader.loopexit ]
+  %.ph = phi i64 [ %.val16, %.lr.ph ], [ %3, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %bb.g

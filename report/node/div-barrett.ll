@@ -24,8 +24,6 @@ bb.a:
   %.sroa.016.0.copyload = load ptr, ptr %5, align 8 ; 6 uses
   %.sroa.217.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 8
   %.sroa.217.0.copyload = load i32, ptr %.sroa.217.0..sroa_idx, align 8
-  %10 = shl i32 %4, 1                             ; 2 uses
-  %.sroa.speculated.i.i = tail call i32 @llvm.umin.i32(i32 %.sroa.217.0.copyload, i32 %10) ; 2 uses
   %.not = icmp eq i32 %4, 0
   br i1 %.not, label %.preheader, label %.lr.ph.preheader
 
@@ -36,6 +34,8 @@ bb.a:
   br label %.preheader
 
 .preheader:                                       ; preds = %.lr.ph.preheader, %bb.a
+  %10 = shl i32 %4, 1                             ; 2 uses
+  %.sroa.speculated.i.i = tail call i32 @llvm.umin.i32(i32 %.sroa.217.0.copyload, i32 %10) ; 2 uses
   %i.c = icmp sgt i32 %4, 0
   br i1 %i.c, label %.lr.ph49.preheader, label %._crit_edge
 
@@ -152,7 +152,6 @@ bb.a:
   %i.a = alloca [32 x i32], align 16              ; 4 uses
   %8 = alloca %"class.v8::bigint::Digits", align 8 ; 4 uses
   %9 = alloca %"class.v8::bigint::Digits", align 8 ; 3 uses
-  %10 = add i32 %4, 5                             ; 2 uses
   %i.b = shl i32 %4, 6                            ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %i.c = icmp ugt i32 %i.b, 3136
@@ -173,6 +172,7 @@ bb.a:
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   %.0120.lcssa = phi i64 [ -1, %bb.a ], [ %indvars.iv.next, %.lr.ph ]
   %.0119.lcssa = phi i32 [ %i.b, %bb.a ], [ %i.g, %.lr.ph ] ; 2 uses
+  %10 = add i32 %4, 5                             ; 2 uses
   %i.i = lshr i32 %.0119.lcssa, 6                 ; 3 uses
   %i.j = add nuw nsw i32 %i.i, 1                  ; 3 uses
   %i.k = sub i32 %4, %i.j                         ; 2 uses
@@ -185,8 +185,6 @@ bb.a:
   %.sroa.2.0.copyload = load i32, ptr %.sroa.2.0..sroa_idx, align 8 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  %11 = shl nuw nsw i32 %.sroa.speculated.i, 1
-  %.sroa.speculated.i.i.i = tail call i32 @llvm.umin.i32(i32 %.sroa.2.0.copyload, i32 %11)
   %.not.i.not.not.not = icmp ugt i32 %4, %i.i
   br i1 %.not.i.not.not.not, label %.lr.ph49.preheader.i, label %_ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit
 
@@ -194,6 +192,8 @@ bb.a:
   %i.o = shl nuw nsw i32 %.sroa.speculated.i, 3
   %i.p = zext nneg i32 %i.o to i64
   tail call void @llvm.memset.p0.i64(ptr align 4 %.sroa.0194.0.copyload, i8 0, i64 %i.p, i1 false)
+  %11 = shl nuw nsw i32 %.sroa.speculated.i, 1
+  %.sroa.speculated.i.i.i196 = tail call i32 @llvm.umin.i32(i32 %.sroa.2.0.copyload, i32 %11) ; 2 uses
   %i.q = zext nneg i32 %.sroa.speculated.i to i64 ; 7 uses
   %xtraiter = and i64 %i.q, 1
   %i.r = icmp eq i32 %.sroa.speculated.i, 1
@@ -255,9 +255,10 @@ _ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit.
   br label %_ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit
 
 _ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit: ; preds = %.lr.ph49.i.epil.preheader, %_ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit.loopexit.unr-lcssa, %._crit_edge
+  %.sroa.speculated.i.i.i197 = phi i32 [ 0, %._crit_edge ], [ %.sroa.speculated.i.i.i196, %_ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit.loopexit.unr-lcssa ], [ %.sroa.speculated.i.i.i196, %.lr.ph49.i.epil.preheader ]
   store ptr %.sroa.0194.0.copyload, ptr %6, align 8
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i32 %.sroa.speculated.i.i.i, ptr %.sroa.7.0..sroa_idx.i, align 8
+  store i32 %.sroa.speculated.i.i.i197, ptr %.sroa.7.0..sroa_idx.i, align 8
   store ptr %i.m, ptr %7, align 8
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i32 %.sroa.speculated.i, ptr %.sroa.4.0..sroa_idx.i, align 8
@@ -429,8 +430,6 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.2.0.copyload = load i32, ptr %.sroa.2.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  %8 = shl nuw nsw i32 %4, 1                      ; 2 uses
-  %.sroa.speculated.i.i.i = tail call i32 @llvm.umin.i32(i32 %.sroa.2.0.copyload, i32 %8)
   %.not.i = icmp eq i32 %4, 0                     ; 2 uses
   br i1 %.not.i, label %_ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit, label %.lr.ph49.preheader.i
 
@@ -438,6 +437,8 @@ bb.e:                                             ; preds = %bb.c
   %i.g = shl nuw nsw i32 %4, 3
   %i.h = zext nneg i32 %i.g to i64
   tail call void @llvm.memset.p0.i64(ptr align 4 %.sroa.035.0.copyload, i8 0, i64 %i.h, i1 false)
+  %8 = shl nuw nsw i32 %4, 1                      ; 2 uses
+  %.sroa.speculated.i.i.i36 = tail call i32 @llvm.umin.i32(i32 %.sroa.2.0.copyload, i32 %8) ; 2 uses
   %i.i = zext nneg i32 %4 to i64                  ; 9 uses
   %wide.trip.count52.i = zext nneg i32 %8 to i64  ; 2 uses
   %i.j = sub nsw i64 %wide.trip.count52.i, %i.i   ; 3 uses
@@ -503,9 +504,10 @@ _ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit.
 
 _ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit: ; preds = %.lr.ph49.i.epil.preheader, %_ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit.loopexit.unr-lcssa, %bb.e
   %.pre-phi = phi i64 [ 0, %bb.e ], [ %i.i, %_ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit.loopexit.unr-lcssa ], [ %i.i, %.lr.ph49.i.epil.preheader ] ; 2 uses
+  %.sroa.speculated.i.i.i37 = phi i32 [ 0, %bb.e ], [ %.sroa.speculated.i.i.i36, %_ZN2v86bigint13ProcessorImpl14InvertBasecaseENS0_8RWDigitsENS0_6DigitsES2_.exit.loopexit.unr-lcssa ], [ %.sroa.speculated.i.i.i36, %.lr.ph49.i.epil.preheader ]
   store ptr %.sroa.035.0.copyload, ptr %6, align 8
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i32 %.sroa.speculated.i.i.i, ptr %.sroa.7.0..sroa_idx.i, align 8
+  store i32 %.sroa.speculated.i.i.i37, ptr %.sroa.7.0..sroa_idx.i, align 8
   store ptr %3, ptr %7, align 8
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i32 %4, ptr %.sroa.4.0..sroa_idx.i, align 8

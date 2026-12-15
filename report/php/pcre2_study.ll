@@ -204,10 +204,14 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.c, %bb.c, %bb.c, %bb.c, %bb.c, %bb.g, %bb.f, %bb.d
   %i.ao = call fastcc i32 @find_minlength(ptr noundef %0, ptr noundef nonnull %spec.select494, ptr noundef %2, i32 noundef %3, ptr noundef %4, ptr noundef %5, ptr noundef %6) ; 3 uses
   %i.ap = icmp slt i32 %i.ao, 0
-  br i1 %i.ap, label %.thread563, label %.preheader666
+  br i1 %i.ap, label %.thread563, label %8
 
-.preheader666:                                    ; preds = %bb.h, %.preheader666
-  %.3370 = phi ptr [ %i.ay, %.preheader666 ], [ %spec.select494, %bb.h ] ; 3 uses
+8:                                                ; preds = %bb.h
+  %9 = add nsw i32 %i.ao, %spec.select
+  br label %.preheader666
+
+.preheader666:                                    ; preds = %.preheader666, %8
+  %.3370 = phi ptr [ %spec.select494, %8 ], [ %i.ay, %.preheader666 ] ; 3 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %.3370, i64 1
   %i.ar = load i8, ptr %i.aq, align 1, !tbaa !22
   %i.as = zext i8 %i.ar to i64
@@ -222,7 +226,6 @@ bb.h:                                             ; preds = %bb.c, %bb.c, %bb.c,
   br i1 %i.ba, label %.preheader666, label %bb.i, !llvm.loop !124
 
 bb.i:                                             ; preds = %.preheader666
-  %8 = add nsw i32 %i.ao, %spec.select
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ay, i64 3
   br label %.backedge
 
@@ -247,6 +250,7 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.j, %bb.k
   %.1418 = phi i32 [ %i.bj, %bb.k ], [ %.0417, %bb.j ]
   %.1414 = phi i32 [ %i.bk, %bb.k ], [ %.0413, %bb.j ] ; 2 uses
+  %10 = add nsw i32 %.1414, %spec.select
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.m, %bb.l
@@ -265,7 +269,6 @@ bb.m:                                             ; preds = %bb.m, %bb.l
   br i1 %i.bw, label %bb.m, label %bb.n, !llvm.loop !125
 
 bb.n:                                             ; preds = %bb.m
-  %9 = add nsw i32 %.1414, %spec.select
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bu, i64 3
   br label %.backedge
 
@@ -668,7 +671,7 @@ bb.bq:                                            ; preds = %bb.bp, %bb.bo
 
 .backedge:                                        ; preds = %bb.bq, %bb.e, %bb.i, %bb.n, %bb.s, %.loopexit, %bb.u, %bb.x, %bb.ab, %bb.af, %bb.ah, %bb.ai, %bb.ak, %bb.al, %bb.am, %.thread555, %bb.bz, %bb.ca, %bb.aa, %bb.z, %bb.y, %bb.ae, %bb.ad, %bb.ac, %bb.at, %bb.as, %bb.ar, %bb.by, %bb.bx, %bb.bw, %bb.g, %bb.bp
   %.0429.be = phi i32 [ %.0429, %bb.ar ], [ %.0429, %bb.as ], [ %.0429, %bb.g ], [ %.0429, %bb.bp ], [ %.0429, %.thread555 ], [ %.0429, %bb.by ], [ %.0429, %bb.bx ], [ %.0429, %bb.bq ], [ %.0429, %bb.bw ], [ %.0429, %bb.bz ], [ %.0429, %bb.e ], [ %.0429, %bb.i ], [ %.0429, %bb.ca ], [ %.0429, %bb.n ], [ %.1430, %bb.s ], [ %.0429, %.loopexit ], [ %.0429, %bb.u ], [ %.0429, %bb.x ], [ %.0429, %bb.aa ], [ %.0429, %bb.z ], [ %.0429, %bb.y ], [ %.0429, %bb.ab ], [ %.0429, %bb.ae ], [ %.0429, %bb.ad ], [ %.0429, %bb.ac ], [ %.0429, %bb.af ], [ %.0429, %bb.ah ], [ %.0429, %bb.ai ], [ %.0429, %bb.ak ], [ %.0429, %bb.al ], [ %.0429, %bb.am ], [ %.0429, %bb.at ]
-  %.0421.be = phi i32 [ %.2423, %bb.ar ], [ %i.hv, %bb.as ], [ %spec.select, %bb.g ], [ 65535, %bb.bp ], [ %.5426, %.thread555 ], [ %spec.select, %bb.by ], [ %spec.select, %bb.bx ], [ %spec.select516, %bb.bq ], [ %spec.select, %bb.bw ], [ %spec.select, %bb.bz ], [ %spec.select, %bb.e ], [ %8, %bb.i ], [ %spec.select, %bb.ca ], [ %9, %bb.n ], [ 0, %bb.s ], [ %spec.select, %.loopexit ], [ %spec.select, %bb.u ], [ %spec.select, %bb.x ], [ %i.ed, %bb.aa ], [ %i.ed, %bb.z ], [ %i.ed, %bb.y ], [ %i.eo, %bb.ab ], [ %i.fd, %bb.ae ], [ %i.fd, %bb.ad ], [ %i.fd, %bb.ac ], [ %i.fw, %bb.af ], [ %i.ge, %bb.ah ], [ %i.gg, %bb.ai ], [ %i.gi, %bb.ak ], [ %spec.select, %bb.al ], [ %spec.select, %bb.am ], [ %i.hx, %bb.at ]
+  %.0421.be = phi i32 [ %.2423, %bb.ar ], [ %i.hv, %bb.as ], [ %spec.select, %bb.g ], [ 65535, %bb.bp ], [ %.5426, %.thread555 ], [ %spec.select, %bb.by ], [ %spec.select, %bb.bx ], [ %spec.select516, %bb.bq ], [ %spec.select, %bb.bw ], [ %spec.select, %bb.bz ], [ %spec.select, %bb.e ], [ %9, %bb.i ], [ %spec.select, %bb.ca ], [ %10, %bb.n ], [ 0, %bb.s ], [ %spec.select, %.loopexit ], [ %spec.select, %bb.u ], [ %spec.select, %bb.x ], [ %i.ed, %bb.aa ], [ %i.ed, %bb.z ], [ %i.ed, %bb.y ], [ %i.eo, %bb.ab ], [ %i.fd, %bb.ae ], [ %i.fd, %bb.ad ], [ %i.fd, %bb.ac ], [ %i.fw, %bb.af ], [ %i.ge, %bb.ah ], [ %i.gg, %bb.ai ], [ %i.gi, %bb.ak ], [ %spec.select, %bb.al ], [ %spec.select, %bb.am ], [ %i.hx, %bb.at ]
   %.0417.be = phi i32 [ %.0417, %bb.ar ], [ %.0417, %bb.as ], [ %.0417, %bb.g ], [ %.0417, %bb.bp ], [ %.0417, %.thread555 ], [ %.0417, %bb.by ], [ %.0417, %bb.bx ], [ %.0417, %bb.bq ], [ %.0417, %bb.bw ], [ %.0417, %bb.bz ], [ %.0417, %bb.e ], [ %.0417, %bb.i ], [ %.0417, %bb.ca ], [ %.1418, %bb.n ], [ %.0417, %bb.s ], [ %.0417, %.loopexit ], [ %.0417, %bb.u ], [ %.0417, %bb.x ], [ %.0417, %bb.aa ], [ %.0417, %bb.z ], [ %.0417, %bb.y ], [ %.0417, %bb.ab ], [ %.0417, %bb.ae ], [ %.0417, %bb.ad ], [ %.0417, %bb.ac ], [ %.0417, %bb.af ], [ %.0417, %bb.ah ], [ %.0417, %bb.ai ], [ %.0417, %bb.ak ], [ %.0417, %bb.al ], [ %.0417, %bb.am ], [ %.0417, %bb.at ]
   %.0413.be = phi i32 [ %.0413, %bb.ar ], [ %.0413, %bb.as ], [ %.0413, %bb.g ], [ %.0413, %bb.bp ], [ %.0413, %.thread555 ], [ %.0413, %bb.by ], [ %.0413, %bb.bx ], [ %.0413, %bb.bq ], [ %.0413, %bb.bw ], [ %.0413, %bb.bz ], [ %.0413, %bb.e ], [ %.0413, %bb.i ], [ %.0413, %bb.ca ], [ %.1414, %bb.n ], [ %.0413, %bb.s ], [ %.0413, %.loopexit ], [ %.0413, %bb.u ], [ %.0413, %bb.x ], [ %.0413, %bb.aa ], [ %.0413, %bb.z ], [ %.0413, %bb.y ], [ %.0413, %bb.ab ], [ %.0413, %bb.ae ], [ %.0413, %bb.ad ], [ %.0413, %bb.ac ], [ %.0413, %bb.af ], [ %.0413, %bb.ah ], [ %.0413, %bb.ai ], [ %.0413, %bb.ak ], [ %.0413, %bb.al ], [ %.0413, %bb.am ], [ %.0413, %bb.at ]
   %.0407.be = phi i32 [ %.0407, %bb.ar ], [ %.0407, %bb.as ], [ %.0407, %bb.g ], [ %.0407, %bb.bp ], [ %.3410, %.thread555 ], [ %.0407, %bb.by ], [ %.0407, %bb.bx ], [ %.0407, %bb.bq ], [ %.0407, %bb.bw ], [ %.0407, %bb.bz ], [ %.0407, %bb.e ], [ %.0407, %bb.i ], [ %.0407, %bb.ca ], [ %.0407, %bb.n ], [ %.0407, %bb.s ], [ %.0407, %.loopexit ], [ %.0407, %bb.u ], [ %.0407, %bb.x ], [ %.0407, %bb.aa ], [ %.0407, %bb.z ], [ %.0407, %bb.y ], [ %.0407, %bb.ab ], [ %.0407, %bb.ae ], [ %.0407, %bb.ad ], [ %.0407, %bb.ac ], [ %.0407, %bb.af ], [ %.0407, %bb.ah ], [ %.0407, %bb.ai ], [ %.0407, %bb.ak ], [ %.0407, %bb.al ], [ %.0407, %bb.am ], [ %.0407, %bb.at ]

@@ -205,12 +205,12 @@ bb.db:                                            ; preds = %.lr.ph891, %bb.ek
   call void @llvm.lifetime.start.p0(ptr nonnull %34) #20
   call fastcc void @_ZN12_GLOBAL__N_113LeafPrioQueue3popEv(ptr dead_on_unwind noalias writable align 8 %34, ptr noundef nonnull align 8 dereferenceable(244) %6)
   %i.alk = load i32, ptr %i.mx, align 8, !tbaa !357, !noalias !699 ; 2 uses
-  %49 = zext i32 %i.alk to i64                    ; 2 uses
   %.not27.i = icmp eq i32 %i.alk, 0
   br i1 %.not27.i, label %_ZN12_GLOBAL__N_113LeafPrioQueue14findMULbyConstEv.exit.thread, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.db
   %.val24.i = load ptr, ptr %6, align 8, !tbaa !25, !noalias !699 ; 2 uses
+  %49 = zext i32 %i.alk to i64                    ; 2 uses
   br label %bb.dc
 
 ._crit_edge.i:                                    ; preds = %bb.dj
@@ -613,8 +613,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 0, ptr %i.a, align 8, !tbaa !363
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
-  %i.c = load i32, ptr %i.b, align 8, !tbaa !357  ; 2 uses
-  %2 = zext i32 %i.c to i64                       ; 2 uses
+  %i.c = load i32, ptr %i.b, align 8, !tbaa !357  ; 3 uses
   %.not28 = icmp eq i32 %i.c, 0
   br i1 %.not28, label %._crit_edge.thread, label %.lr.ph
 
@@ -622,6 +621,7 @@ bb.a:
   %.val25 = load ptr, ptr %1, align 8, !tbaa !25
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 20
+  %2 = zext i32 %i.c to i64
   br label %bb.b
 
 ._crit_edge:                                      ; preds = %bb.k
@@ -707,10 +707,11 @@ bb.k:                                             ; preds = %bb.d, %bb.h, %bb.i,
 bb.l:                                             ; preds = %._crit_edge
   %i.am = sext i32 %.2 to i64
   %i.an = mul nuw nsw i64 %i.am, 24               ; 2 uses
+  %3 = zext i32 %i.c to i64
   %.val24 = load ptr, ptr %1, align 8, !tbaa !25
   %i.ao = getelementptr inbounds nuw i8, ptr %.val24, i64 %i.an ; 3 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 24 ; 2 uses
-  %.idx = mul nuw nsw i64 %2, 24
+  %.idx = mul nuw nsw i64 %3, 24
   %.neg = add nsw i64 %.idx, -24
   %gepdiff = sub nsw i64 %.neg, %i.an             ; 3 uses
   %i.aq = icmp sgt i64 %gepdiff, 24

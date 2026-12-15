@@ -205,9 +205,15 @@ _RINvCsiSzwKAiqS6b_8smallvec10infallibleuECs9gmjTwvRRSu_10typst_html.exit.i.i.i.
   %min.iters.check = icmp samesign ult i64 %i.jr, 4
   br i1 %min.iters.check, label %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader224, label %vector.memcheck
 
-.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader224: ; preds = %vector.body, %vector.memcheck, %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader
-  %storemerge50.i.i.i.i.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ %i.jk, %vector.memcheck ], [ %i.jk, %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader ], [ %1, %vector.body ]
-  %.sroa.0.049.i.i.i.i.i.i.i.i.i.i.i.i.i.i.ph = phi ptr [ %.sink11.i.i.i.i.i.i.i60.i.i.i.i.i.i, %vector.memcheck ], [ %.sink11.i.i.i.i.i.i.i60.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader ], [ %3, %vector.body ]
+.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader224.loopexit: ; preds = %vector.body
+  %1 = add i64 %i.jk, %n.vec
+  %2 = shl i64 %n.vec, 3
+  %3 = getelementptr i8, ptr %.sink11.i.i.i.i.i.i.i60.i.i.i.i.i.i, i64 %2
+  br label %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader224
+
+.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader224: ; preds = %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader224.loopexit, %vector.memcheck, %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader
+  %storemerge50.i.i.i.i.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ %i.jk, %vector.memcheck ], [ %i.jk, %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader ], [ %1, %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader224.loopexit ]
+  %.sroa.0.049.i.i.i.i.i.i.i.i.i.i.i.i.i.i.ph = phi ptr [ %.sink11.i.i.i.i.i.i.i60.i.i.i.i.i.i, %vector.memcheck ], [ %.sink11.i.i.i.i.i.i.i60.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader ], [ %3, %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader224.loopexit ]
   br label %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i
 
 vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader
@@ -222,9 +228,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.jx = icmp eq i64 %i.jw, 0
   %i.jy = select i1 %i.jx, i64 4, i64 %i.jw
   %n.vec = sub nsw i64 %i.js, %i.jy               ; 3 uses
-  %1 = add i64 %i.jk, %n.vec
-  %2 = shl i64 %n.vec, 3
-  %3 = getelementptr i8, ptr %.sink11.i.i.i.i.i.i.i60.i.i.i.i.i.i, i64 %2
   %i.jz = getelementptr inbounds nuw [8 x i8], ptr %.sink10.i.i.i.i.i.i.i.i.i65.i.i.i.i.i.i, i64 %i.jk
   br label %vector.body
 
@@ -241,7 +244,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x i64> %wide.load219, ptr %i.kd, align 8, !noalias !12513
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.ke = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ke, label %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader224, label %vector.body, !llvm.loop !12369
+  br i1 %i.ke, label %.lr.ph.i.i.i.i.i.i.i.i83.i.i.i.i.i.i.preheader224.loopexit, label %vector.body, !llvm.loop !12369
 
 ._crit_edge.i.i.i.i.i.i.i.i67.i.i.i.i.i.i:        ; preds = %bb.at, %_RINvCsiSzwKAiqS6b_8smallvec10infallibleuECs9gmjTwvRRSu_10typst_html.exit.i.i.i.i.i.i.i.i63.i.i.i.i.i.i
   %.sroa.0.0.lcssa.i.i.i.i.i.i.i.i68.i.i.i.i.i.i = phi ptr [ %.sink11.i.i.i.i.i.i.i60.i.i.i.i.i.i, %_RINvCsiSzwKAiqS6b_8smallvec10infallibleuECs9gmjTwvRRSu_10typst_html.exit.i.i.i.i.i.i.i.i63.i.i.i.i.i.i ], [ %i.ku, %bb.at ] ; 2 uses

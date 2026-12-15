@@ -205,10 +205,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check45, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %8 = and i64 %i.am, 24
   %n.vec = and i64 %i.am, -32                     ; 5 uses
-  %9 = getelementptr i8, ptr %i.b, i64 %n.vec
-  %10 = getelementptr i8, ptr %.230.i.i, i64 %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -226,6 +223,9 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.aq, label %middle.block, label %vector.body, !llvm.loop !258
 
 middle.block:                                     ; preds = %vector.body
+  %8 = and i64 %i.am, 24
+  %9 = getelementptr i8, ptr %i.b, i64 %n.vec
+  %10 = getelementptr i8, ptr %.230.i.i, i64 %n.vec
   %cmp.n = icmp eq i64 %i.am, %n.vec
   br i1 %cmp.n, label %_ZN3fmt3v116detail4copyIcPKcPcTnNSt9enable_ifIXntsr23is_back_insert_iteratorIT1_EE5valueEiE4typeELi0EEES7_T0_SA_S7_.exit.preheader.i.i, label %vec.epilog.iter.check
 
@@ -236,8 +236,6 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec48 = and i64 %i.am, -8                    ; 4 uses
-  %11 = getelementptr i8, ptr %i.b, i64 %n.vec48
-  %12 = getelementptr i8, ptr %.230.i.i, i64 %n.vec48
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -251,6 +249,8 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.ar, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !259
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %11 = getelementptr i8, ptr %i.b, i64 %n.vec48
+  %12 = getelementptr i8, ptr %.230.i.i, i64 %n.vec48
   %cmp.n54 = icmp eq i64 %i.am, %n.vec48
   br i1 %cmp.n54, label %_ZN3fmt3v116detail4copyIcPKcPcTnNSt9enable_ifIXntsr23is_back_insert_iteratorIT1_EE5valueEiE4typeELi0EEES7_T0_SA_S7_.exit.preheader.i.i, label %.lr.ph.i.i.i.preheader
 
@@ -487,7 +487,6 @@ vector.main.loop.iter.check:                      ; preds = %vector.memcheck
   br i1 %min.iters.check36, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %5 = and i64 %spec.select.i.i.i, 28
   %n.vec = and i64 %spec.select.i.i.i, -32        ; 4 uses
   br label %vector.body
 
@@ -506,6 +505,7 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.bi, label %middle.block, label %vector.body, !llvm.loop !268
 
 middle.block:                                     ; preds = %vector.body
+  %5 = and i64 %spec.select.i.i.i, 28
   %cmp.n = icmp eq i64 %spec.select.i.i.i, %n.vec
   br i1 %cmp.n, label %._crit_edge.loopexit.i.i.i, label %vec.epilog.iter.check
 
@@ -736,10 +736,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check67, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %3 = and i64 %i.bv, 24
   %n.vec = and i64 %i.bv, -32                     ; 5 uses
-  %4 = getelementptr i8, ptr %i.b, i64 %n.vec
-  %5 = getelementptr i8, ptr %.230, i64 %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -757,6 +754,9 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.bz, label %middle.block, label %vector.body, !llvm.loop !273
 
 middle.block:                                     ; preds = %vector.body
+  %3 = and i64 %i.bv, 24
+  %4 = getelementptr i8, ptr %i.b, i64 %n.vec
+  %5 = getelementptr i8, ptr %.230, i64 %n.vec
   %cmp.n = icmp eq i64 %i.bv, %n.vec
   br i1 %cmp.n, label %_ZN3fmt3v116detail4copyIcPKcPcTnNSt9enable_ifIXntsr23is_back_insert_iteratorIT1_EE5valueEiE4typeELi0EEES7_T0_SA_S7_.exit.preheader, label %vec.epilog.iter.check
 
@@ -767,8 +767,6 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec70 = and i64 %i.bv, -8                    ; 4 uses
-  %6 = getelementptr i8, ptr %i.b, i64 %n.vec70
-  %7 = getelementptr i8, ptr %.230, i64 %n.vec70
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -782,6 +780,8 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.ca, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !274
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %6 = getelementptr i8, ptr %i.b, i64 %n.vec70
+  %7 = getelementptr i8, ptr %.230, i64 %n.vec70
   %cmp.n76 = icmp eq i64 %i.bv, %n.vec70
   br i1 %cmp.n76, label %_ZN3fmt3v116detail4copyIcPKcPcTnNSt9enable_ifIXntsr23is_back_insert_iteratorIT1_EE5valueEiE4typeELi0EEES7_T0_SA_S7_.exit.preheader, label %.lr.ph.i.preheader
 
@@ -1184,10 +1184,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check126, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %3 = and i64 %i.bw, 24
   %n.vec = and i64 %i.bw, -32                     ; 5 uses
-  %4 = getelementptr i8, ptr %i.b, i64 %n.vec
-  %5 = getelementptr i8, ptr %.230, i64 %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -1205,6 +1202,9 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.ca, label %middle.block, label %vector.body, !llvm.loop !279
 
 middle.block:                                     ; preds = %vector.body
+  %3 = and i64 %i.bw, 24
+  %4 = getelementptr i8, ptr %i.b, i64 %n.vec
+  %5 = getelementptr i8, ptr %.230, i64 %n.vec
   %cmp.n = icmp eq i64 %i.bw, %n.vec
   br i1 %cmp.n, label %_ZN3fmt3v116detail4copyIcPKcPcTnNSt9enable_ifIXntsr23is_back_insert_iteratorIT1_EE5valueEiE4typeELi0EEES7_T0_SA_S7_.exit.preheader, label %vec.epilog.iter.check
 
@@ -1215,8 +1215,6 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec129 = and i64 %i.bw, -8                   ; 4 uses
-  %6 = getelementptr i8, ptr %i.b, i64 %n.vec129
-  %7 = getelementptr i8, ptr %.230, i64 %n.vec129
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -1230,6 +1228,8 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.cb, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !280
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %6 = getelementptr i8, ptr %i.b, i64 %n.vec129
+  %7 = getelementptr i8, ptr %.230, i64 %n.vec129
   %cmp.n135 = icmp eq i64 %i.bw, %n.vec129
   br i1 %cmp.n135, label %_ZN3fmt3v116detail4copyIcPKcPcTnNSt9enable_ifIXntsr23is_back_insert_iteratorIT1_EE5valueEiE4typeELi0EEES7_T0_SA_S7_.exit.preheader, label %.lr.ph.i.preheader
 
@@ -1632,7 +1632,6 @@ vector.main.loop.iter.check:                      ; preds = %vector.memcheck
   br i1 %min.iters.check31, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %3 = and i64 %spec.select.i.i, 28
   %n.vec = and i64 %spec.select.i.i, -32          ; 4 uses
   br label %vector.body
 
@@ -1651,6 +1650,7 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.ap, label %middle.block, label %vector.body, !llvm.loop !288
 
 middle.block:                                     ; preds = %vector.body
+  %3 = and i64 %spec.select.i.i, 28
   %cmp.n = icmp eq i64 %spec.select.i.i, %n.vec
   br i1 %cmp.n, label %._crit_edge.loopexit.i.i, label %vec.epilog.iter.check
 
@@ -1845,7 +1845,6 @@ vector.main.loop.iter.check:                      ; preds = %vector.memcheck
   br i1 %min.iters.check40, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %4 = and i64 %spec.select.i.i, 28
   %n.vec = and i64 %spec.select.i.i, -32          ; 4 uses
   br label %vector.body
 
@@ -1864,6 +1863,7 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.ap, label %middle.block, label %vector.body, !llvm.loop !295
 
 middle.block:                                     ; preds = %vector.body
+  %4 = and i64 %spec.select.i.i, 28
   %cmp.n = icmp eq i64 %spec.select.i.i, %n.vec
   br i1 %cmp.n, label %._crit_edge.loopexit.i.i, label %vec.epilog.iter.check
 
@@ -2266,11 +2266,15 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEC2ISt13
 
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
   %i.k = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.f) #26
-          to label %.lr.ph.i.i.i.i.i.i unwind label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit.i ; 3 uses
+          to label %.noexc5.i unwind label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit.i ; 3 uses
 
-.lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.preheader.i.i, %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i
-  %.012.i.i.i.i.i.i = phi ptr [ %i.y, %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.k, %.lr.ph.i.i.i.i.preheader.i.i ] ; 5 uses
-  %.sroa.08.011.i.i.i.i.i.i = phi ptr [ %i.x, %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.a, %.lr.ph.i.i.i.i.preheader.i.i ] ; 7 uses
+.noexc5.i:                                        ; preds = %.lr.ph.i.i.i.i.preheader.i.i
+  %1 = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.f
+  br label %.lr.ph.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i:                               ; preds = %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i, %.noexc5.i
+  %.012.i.i.i.i.i.i = phi ptr [ %i.y, %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.k, %.noexc5.i ] ; 5 uses
+  %.sroa.08.011.i.i.i.i.i.i = phi ptr [ %i.x, %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.a, %.noexc5.i ] ; 7 uses
   %i.l = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i.i, i64 16 ; 3 uses
   store ptr %i.l, ptr %.012.i.i.i.i.i.i, align 8, !tbaa !31
   %i.m = load ptr, ptr %.sroa.08.011.i.i.i.i.i.i, align 8, !tbaa !36 ; 2 uses
@@ -2317,7 +2321,6 @@ _ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE
           to label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit unwind label %bb.e
 
 _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEC2ISt13move_iteratorIN9__gnu_cxx17__normal_iteratorIPS5_S7_EEEvEET_SF_RKS6_.exit: ; preds = %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i
-  %1 = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.f
   %.pre = load ptr, ptr %0, align 8, !tbaa !72    ; 4 uses
   %.pre18 = load ptr, ptr %i.b, align 8, !tbaa !71 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses

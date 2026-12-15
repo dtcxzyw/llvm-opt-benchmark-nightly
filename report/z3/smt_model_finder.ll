@@ -205,6 +205,7 @@ define linkonce_odr hidden void @_ZN17hint_macro_solverC2ER11ast_managerR22quant
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr null, ptr %i.c, align 8, !tbaa !763
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTV17hint_macro_solver, i64 16), ptr %0, align 8, !tbaa !85
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i32 8, ptr %i.d, align 8, !tbaa !1004
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 44
@@ -227,7 +228,6 @@ define linkonce_odr hidden void @_ZN17hint_macro_solverC2ER11ast_managerR22quant
   store ptr null, ptr %i.m, align 8, !tbaa !1009
   %i.n = getelementptr inbounds nuw i8, ptr %i.g, i64 112
   store ptr null, ptr %i.n, align 8, !tbaa !1009
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   store ptr %i.g, ptr %3, align 8, !tbaa !766
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -630,6 +630,7 @@ bb.b:                                             ; preds = %_ZSt27__unguarded_p
   %.0151724 = phi i64 [ %7, %bb.b ], [ %2, %.lr.ph ]
   %.01823 = phi ptr [ %.1.i.i, %bb.b ], [ %1, %.lr.ph ] ; 3 uses
   %i.h = phi i64 [ %i.w, %bb.b ], [ %i.c, %.lr.ph ]
+  %7 = add nsw i64 %.0151724, -1                  ; 3 uses
   %i.i = lshr i64 %i.h, 4
   %i.j = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %.01823, i64 -8
@@ -671,7 +672,6 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.c, !llvm.loop !1214
 
 _ZSt27__unguarded_partition_pivotIPP4exprN9__gnu_cxx5__ops15_Iter_comp_iterIN3smt2mf10auf_solver10numeral_ltI10arith_utilEEEEET_SD_SD_T0_.exit: ; preds = %bb.e
-  %7 = add nsw i64 %.0151724, -1                  ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
   call void @_ZSt16__introsort_loopIPP4exprlN9__gnu_cxx5__ops15_Iter_comp_iterIN3smt2mf10auf_solver10numeral_ltI10arith_utilEEEEEvT_SD_T0_T1_(ptr noundef nonnull %.1.i.i, ptr noundef %.01823, i64 noundef %7, ptr %3)
   %i.v = ptrtoint ptr %.1.i.i to i64
@@ -1074,6 +1074,7 @@ bb.b:                                             ; preds = %_ZSt27__unguarded_p
   %.0151724 = phi i64 [ %7, %bb.b ], [ %2, %.lr.ph ]
   %.01823 = phi ptr [ %.1.i.i, %bb.b ], [ %1, %.lr.ph ] ; 3 uses
   %i.h = phi i64 [ %i.w, %bb.b ], [ %i.c, %.lr.ph ]
+  %7 = add nsw i64 %.0151724, -1                  ; 3 uses
   %i.i = lshr i64 %i.h, 4
   %i.j = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.i
   %i.k = getelementptr inbounds i8, ptr %.01823, i64 -8
@@ -1115,7 +1116,6 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.c, !llvm.loop !1223
 
 _ZSt27__unguarded_partition_pivotIPP4exprN9__gnu_cxx5__ops15_Iter_comp_iterIN3smt2mf10auf_solver10numeral_ltI7bv_utilEEEEET_SD_SD_T0_.exit: ; preds = %bb.e
-  %7 = add nsw i64 %.0151724, -1                  ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
   call void @_ZSt16__introsort_loopIPP4exprlN9__gnu_cxx5__ops15_Iter_comp_iterIN3smt2mf10auf_solver10numeral_ltI7bv_utilEEEEEvT_SD_T0_T1_(ptr noundef nonnull %.1.i.i, ptr noundef %.01823, i64 noundef %7, ptr %3)
   %i.v = ptrtoint ptr %.1.i.i to i64
@@ -1518,6 +1518,7 @@ bb.b:                                             ; preds = %_ZSt27__unguarded_p
   %.0232532 = phi i64 [ %8, %bb.b ], [ %2, %.lr.ph ]
   %.02631 = phi ptr [ %.1.i.i, %bb.b ], [ %1, %.lr.ph ] ; 3 uses
   %i.k = phi i64 [ %i.z, %bb.b ], [ %i.c, %.lr.ph ]
+  %8 = add nsw i64 %.0232532, -1                  ; 3 uses
   %i.l = lshr i64 %i.k, 4
   %i.m = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.l
   %i.n = getelementptr inbounds i8, ptr %.02631, i64 -8
@@ -1560,7 +1561,6 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.c, !llvm.loop !1232
 
 _ZSt27__unguarded_partition_pivotIPP4exprN9__gnu_cxx5__ops15_Iter_comp_iterIN3smt2mf10auf_solver12signed_bv_ltEEEET_SB_SB_T0_.exit: ; preds = %bb.e
-  %8 = add nsw i64 %.0232532, -1                  ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
   call void @_ZSt16__introsort_loopIPP4exprlN9__gnu_cxx5__ops15_Iter_comp_iterIN3smt2mf10auf_solver12signed_bv_ltEEEEvT_SB_T0_T1_(ptr noundef nonnull %.1.i.i, ptr noundef %.02631, i64 noundef %8, ptr %3, i32 %4)
   %i.y = ptrtoint ptr %.1.i.i to i64
@@ -1963,17 +1963,20 @@ bb.c:                                             ; preds = %bb.c, %_ZN3smt2mf4n
   %i.f = getelementptr inbounds nuw i8, ptr %.0.i.i41, i64 8
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !722  ; 2 uses
   %i.h = icmp eq ptr %i.g, null
-  br i1 %i.h, label %_ZNK3smt2mf4node14get_exceptionsEv.exit.a, label %bb.c, !llvm.loop !11
+  br i1 %i.h, label %_ZNK3smt2mf4node14get_exceptionsEv.exit, label %bb.c, !llvm.loop !11
 
-_ZNK3smt2mf4node14get_exceptionsEv.exit.a:        ; preds = %bb.c, %_ZNK3smt2mf4node14get_exceptionsEv.exit.a
-  %.0.i.i42 = phi ptr [ %i.j, %_ZNK3smt2mf4node14get_exceptionsEv.exit.a ], [ %1, %bb.c ] ; 2 uses
+_ZNK3smt2mf4node14get_exceptionsEv.exit:          ; preds = %bb.c
+  %3 = getelementptr inbounds nuw i8, ptr %.0.i.i41, i64 48 ; 2 uses
+  br label %_ZNK3smt2mf4node14get_exceptionsEv.exit.a
+
+_ZNK3smt2mf4node14get_exceptionsEv.exit.a:        ; preds = %_ZNK3smt2mf4node14get_exceptionsEv.exit.a, %_ZNK3smt2mf4node14get_exceptionsEv.exit
+  %.0.i.i42 = phi ptr [ %1, %_ZNK3smt2mf4node14get_exceptionsEv.exit ], [ %i.j, %_ZNK3smt2mf4node14get_exceptionsEv.exit.a ] ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %.0.i.i42, i64 8
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !722  ; 2 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %_ZNK3smt2mf4node13get_avoid_setEv.exit, label %_ZNK3smt2mf4node14get_exceptionsEv.exit.a, !llvm.loop !11
 
 _ZNK3smt2mf4node13get_avoid_setEv.exit:           ; preds = %_ZNK3smt2mf4node14get_exceptionsEv.exit.a
-  %3 = getelementptr inbounds nuw i8, ptr %.0.i.i41, i64 48 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %.0.i.i42, i64 40
   %i.m = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.n = getelementptr inbounds nuw i8, ptr %i.e, i64 20

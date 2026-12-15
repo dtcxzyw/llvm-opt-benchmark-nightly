@@ -205,8 +205,6 @@ _ZN4absl12lts_2026052623inlined_vector_internal13MallocAdapterISaIjELb0EE8Alloca
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
   %n.vec = and i64 %.sink1.i, 9223372036854775800 ; 4 uses
-  %2 = shl i64 %n.vec, 2
-  %3 = getelementptr i8, ptr %.sink2.i, i64 %2
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -225,6 +223,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.s, label %middle.block, label %vector.body, !llvm.loop !765
 
 middle.block:                                     ; preds = %vector.body
+  %2 = shl i64 %n.vec, 2
+  %3 = getelementptr i8, ptr %.sink2.i, i64 %2
   %cmp.n = icmp eq i64 %.sink1.i, %n.vec
   br i1 %cmp.n, label %_ZN4absl12lts_2026052623inlined_vector_internal17ConstructElementsISaIjENS1_20IteratorValueAdapterIS3_St13move_iteratorIPjEEEEEvRNS0_13type_identityIT_E4typeENSt16allocator_traitsISA_E7pointerERT0_NSF_9size_typeE.exit, label %.lr.ph.i.preheader32
 
@@ -581,16 +581,14 @@ bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d,
   %i.z = phi i64 [ 11, %.lr.ph.i.i.i.preheader ], [ 7, %bb.b ], [ %i.y, %bb.d ], [ 5, %bb.c ] ; 2 uses
   %i.aa = sub i64 %i.k, %i.z
   %i.ab = lshr i64 %i.aa, 1                       ; 5 uses
-  %3 = add nuw i64 %i.ab, %i.z                    ; 4 uses
-  %i.ac = add nsw i64 %i.r, 1                     ; 4 uses
-  %.sroa.speculated = tail call i64 @llvm.umax.i64(i64 %i.ac, i64 %i.k) ; 4 uses
+  %i.ac = add nuw i64 %i.ab, %i.z                 ; 4 uses
   %i.ad = trunc i64 %i.r to i32
   %i.ae = add i32 %i.ad, 1371501266               ; 2 uses
   %i.af = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.ab ; 2 uses
   %i.ag = load i32, ptr %i.af, align 4, !tbaa !54
   %i.ah = add i32 %i.ag, 1371501266
   store i32 %i.ah, ptr %i.af, align 4, !tbaa !54
-  %i.ai = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %3 ; 2 uses
+  %i.ai = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.ac ; 2 uses
   %i.aj = load i32, ptr %i.ai, align 4, !tbaa !54
   %i.ak = add i32 %i.aj, %i.ae
   store i32 %i.ak, ptr %i.ai, align 4, !tbaa !54
@@ -599,11 +597,14 @@ bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d,
   br i1 %.not130, label %.preheader129, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.e
-  %umax = tail call i64 @llvm.umax.i64(i64 %i.ac, i64 2)
+  %3 = add nsw i64 %i.r, 1                        ; 2 uses
+  %umax = tail call i64 @llvm.umax.i64(i64 %3, i64 2)
   br label %.lr.ph
 
 .preheader129:                                    ; preds = %.lr.ph, %bb.e
-  %i.al = icmp ugt i64 %i.k, %i.ac
+  %.pre-phi = phi i64 [ 1, %bb.e ], [ %3, %.lr.ph ] ; 3 uses
+  %.sroa.speculated = tail call i64 @llvm.umax.i64(i64 %.pre-phi, i64 %i.k) ; 4 uses
+  %i.al = icmp ugt i64 %i.k, %.pre-phi
   br i1 %i.al, label %.lr.ph133, label %.preheader
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
@@ -611,7 +612,7 @@ bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d,
   %i.am = urem i64 %.0131, %i.k                   ; 2 uses
   %i.an = add i64 %.0131, %i.ab
   %i.ao = urem i64 %i.an, %i.k
-  %i.ap = add i64 %.0131, %3
+  %i.ap = add i64 %.0131, %i.ac
   %i.aq = urem i64 %i.ap, %i.k
   %i.ar = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.am ; 2 uses
   %i.as = load i32, ptr %i.ar, align 4, !tbaa !54
@@ -648,11 +649,11 @@ bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d,
   br i1 %i.bp, label %.lr.ph135, label %.loopexit
 
 .lr.ph133:                                        ; preds = %.preheader129, %.lr.ph133
-  %.0115132 = phi i64 [ %i.co, %.lr.ph133 ], [ %i.ac, %.preheader129 ] ; 5 uses
+  %.0115132 = phi i64 [ %i.co, %.lr.ph133 ], [ %.pre-phi, %.preheader129 ] ; 5 uses
   %i.bq = urem i64 %.0115132, %i.k                ; 2 uses
   %i.br = add i64 %.0115132, %i.ab
   %i.bs = urem i64 %i.br, %i.k
-  %i.bt = add i64 %.0115132, %3
+  %i.bt = add i64 %.0115132, %i.ac
   %i.bu = urem i64 %i.bt, %i.k
   %i.bv = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.bq ; 2 uses
   %i.bw = load i32, ptr %i.bv, align 4, !tbaa !54
@@ -685,7 +686,7 @@ bb.e:                                             ; preds = %bb.b, %bb.c, %bb.d,
   %i.cp = urem i64 %.0114134, %i.k                ; 2 uses
   %i.cq = add i64 %.0114134, %i.ab
   %i.cr = urem i64 %i.cq, %i.k
-  %i.cs = add i64 %.0114134, %3
+  %i.cs = add i64 %.0114134, %i.ac
   %i.ct = urem i64 %i.cs, %i.k
   %i.cu = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.cp ; 2 uses
   %i.cv = load i32, ptr %i.cu, align 4, !tbaa !54
@@ -1088,6 +1089,7 @@ bb.c:                                             ; preds = %bb.c, %._crit_edge
   %storemerge2648 = phi ptr [ %.sroa.018.1.i.i, %bb.b ], [ %1, %.lr.ph ] ; 3 uses
   %.02747 = phi i64 [ %4, %bb.b ], [ %2, %.lr.ph ]
   %i.y = phi i64 [ %i.bm, %bb.b ], [ %i.c, %.lr.ph ]
+  %4 = add nsw i64 %.02747, -1                    ; 3 uses
   %i.z = udiv i64 %i.y, 48
   %i.aa = getelementptr inbounds nuw [24 x i8], ptr %0, i64 %i.z
   %i.ab = getelementptr inbounds i8, ptr %storemerge2648, i64 -24
@@ -1201,7 +1203,6 @@ bb.h:                                             ; preds = %_ZN9__gnu_cxx5__ops
   br label %bb.d, !llvm.loop !878
 
 _ZSt27__unguarded_partition_pivotIN9__gnu_cxx17__normal_iteratorIPSt4pairIDiS2_IblEESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_comp_iterIZN13sentencepiece6SortedIDiS3_EES6_IS2_IT_T0_ESaISG_EERKSI_EUlRKS4_SM_E_EEESE_SE_SE_SF_.exit: ; preds = %_ZN9__gnu_cxx5__ops15_Iter_comp_iterIZN13sentencepiece6SortedIDiSt4pairIblEEESt6vectorIS4_IT_T0_ESaIS9_EERKSB_EUlRKS4_IDiS5_ESG_E_EclINS_17__normal_iteratorIPSE_S6_ISE_SaISE_EEEESO_EEbS7_S8_.exit15.thread22.i.i
-  %4 = add nsw i64 %.02747, -1                    ; 3 uses
   tail call void @_ZSt16__introsort_loopIN9__gnu_cxx17__normal_iteratorIPSt4pairIDiS2_IblEESt6vectorIS4_SaIS4_EEEElNS0_5__ops15_Iter_comp_iterIZN13sentencepiece6SortedIDiS3_EES6_IS2_IT_T0_ESaISG_EERKSI_EUlRKS4_SM_E_EEEvSE_SE_SF_T1_(ptr %.sroa.018.1.i.i, ptr %storemerge2648, i64 noundef %4)
   %i.bl = ptrtoint ptr %.sroa.018.1.i.i to i64
   %i.bm = sub i64 %i.bl, %i.a                     ; 3 uses

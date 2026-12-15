@@ -204,11 +204,15 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %or.cond = or i1 %.not, %.not87
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   %indvars.iv.next153 = add nuw i32 %indvars.iv152, 1
-  br i1 %or.cond, label %.critedge, label %bb.b, !llvm.loop !40
+  br i1 %or.cond, label %.critedge.preheader, label %bb.b, !llvm.loop !40
 
-.critedge:                                        ; preds = %bb.b, %.critedge
-  %indvars.iv154 = phi i32 [ %indvars.iv.next155, %.critedge ], [ %indvars.iv152, %bb.b ] ; 2 uses
-  %indvars.iv146 = phi i64 [ %indvars.iv.next147, %.critedge ], [ %indvars.iv, %bb.b ] ; 4 uses
+.critedge.preheader:                              ; preds = %bb.b
+  %3 = trunc nuw nsw i64 %indvars.iv to i32       ; 2 uses
+  br label %.critedge
+
+.critedge:                                        ; preds = %.critedge, %.critedge.preheader
+  %indvars.iv154 = phi i32 [ %indvars.iv.next155, %.critedge ], [ %indvars.iv152, %.critedge.preheader ] ; 2 uses
+  %indvars.iv146 = phi i64 [ %indvars.iv.next147, %.critedge ], [ %indvars.iv, %.critedge.preheader ] ; 4 uses
   %i.d = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %indvars.iv146
   %i.e = load i16, ptr %i.d, align 2, !tbaa !20
   %.not88 = icmp eq i16 %i.e, 0
@@ -217,7 +221,6 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   br i1 %.not88, label %.preheader105, label %.critedge, !llvm.loop !41
 
 .preheader105:                                    ; preds = %.critedge
-  %3 = trunc nuw nsw i64 %indvars.iv to i32       ; 2 uses
   %i.f = trunc nuw nsw i64 %indvars.iv146 to i32  ; 4 uses
   %i.g = load i16, ptr %0, align 2, !tbaa !20     ; 4 uses
   %.not89116 = icmp eq i16 %i.g, 0
@@ -620,10 +623,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check10, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %3 = and i64 %i.j, 12
   %n.vec = and i64 %i.j, -16                      ; 4 uses
-  %4 = shl i64 %n.vec, 1
-  %5 = getelementptr i8, ptr %0, i64 %4
   %broadcast.splatinsert = insertelement <8 x i16> poison, i16 %1, i64 0
   %broadcast.splat = shufflevector <8 x i16> %broadcast.splatinsert, <8 x i16> poison, <8 x i32> zeroinitializer ; 2 uses
   br label %vector.body
@@ -640,6 +640,9 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.m, label %middle.block, label %vector.body, !llvm.loop !69
 
 middle.block:                                     ; preds = %vector.body
+  %3 = and i64 %i.j, 12
+  %4 = shl i64 %n.vec, 1
+  %5 = getelementptr i8, ptr %0, i64 %4
   %cmp.n = icmp eq i64 %i.j, %n.vec
   br i1 %cmp.n, label %.loopexit, label %vec.epilog.iter.check
 
@@ -650,8 +653,6 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec11 = and i64 %i.j, -4                     ; 3 uses
-  %6 = shl i64 %n.vec11, 1
-  %7 = getelementptr i8, ptr %0, i64 %6
   %broadcast.splatinsert12 = insertelement <4 x i16> poison, i16 %1, i64 0
   %broadcast.splat13 = shufflevector <4 x i16> %broadcast.splatinsert12, <4 x i16> poison, <4 x i32> zeroinitializer
   br label %vec.epilog.vector.body
@@ -666,6 +667,8 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.o, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !70
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %6 = shl i64 %n.vec11, 1
+  %7 = getelementptr i8, ptr %0, i64 %6
   %cmp.n17 = icmp eq i64 %i.j, %n.vec11
   br i1 %cmp.n17, label %.loopexit, label %.lr.ph.preheader
 

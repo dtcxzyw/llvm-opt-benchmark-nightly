@@ -204,11 +204,15 @@ bb.p:                                             ; preds = %bb.p, %bb.o
   %i.ag = tail call double @llvm.fmuladd.f64(double %.0910.i, double %i.ad, double %i.af) ; 2 uses
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1
   %.not.i = icmp eq i64 %indvars.iv.i, 0
-  br i1 %.not.i, label %eval_poly.exit.a, label %bb.p, !llvm.loop !0
+  br i1 %.not.i, label %eval_poly.exit, label %bb.p, !llvm.loop !0
 
-eval_poly.exit.a:                                 ; preds = %bb.p, %eval_poly.exit.a
-  %indvars.iv.i50 = phi i64 [ %indvars.iv.next.i52, %eval_poly.exit.a ], [ 3, %bb.p ] ; 3 uses
-  %.0910.i51 = phi double [ %i.aj, %eval_poly.exit.a ], [ f0xBFA2B4442C6A6C2F, %bb.p ]
+eval_poly.exit:                                   ; preds = %bb.p
+  %1 = fmul double %i.ac, %i.ag                   ; 2 uses
+  br label %eval_poly.exit.a
+
+eval_poly.exit.a:                                 ; preds = %eval_poly.exit.a, %eval_poly.exit
+  %indvars.iv.i50 = phi i64 [ 3, %eval_poly.exit ], [ %indvars.iv.next.i52, %eval_poly.exit.a ] ; 3 uses
+  %.0910.i51 = phi double [ f0xBFA2B4442C6A6C2F, %eval_poly.exit ], [ %i.aj, %eval_poly.exit.a ]
   %i.ah = getelementptr inbounds nuw [8 x i8], ptr @aT_odd, i64 %indvars.iv.i50
   %i.ai = load double, ptr %i.ah, align 8, !tbaa !15
   %i.aj = tail call double @llvm.fmuladd.f64(double %.0910.i51, double %i.ad, double %i.ai) ; 2 uses
@@ -217,7 +221,6 @@ eval_poly.exit.a:                                 ; preds = %bb.p, %eval_poly.ex
   br i1 %.not.i53, label %eval_poly.exit54, label %eval_poly.exit.a, !llvm.loop !0
 
 eval_poly.exit54:                                 ; preds = %eval_poly.exit.a
-  %1 = fmul double %i.ac, %i.ag                   ; 2 uses
   %i.ak = fmul double %i.ad, %i.aj                ; 2 uses
   br i1 %i.k, label %bb.q, label %bb.r
 

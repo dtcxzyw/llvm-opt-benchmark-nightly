@@ -48,8 +48,8 @@ bb.a:
   %4 = alloca %"class.msdfgen::EdgeHolder", align 8 ; 7 uses
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
-  %i.c = alloca ptr, align 8                      ; 5 uses
-  %i.d = alloca ptr, align 8                      ; 5 uses
+  %i.c = alloca ptr, align 8                      ; 6 uses
+  %i.d = alloca ptr, align 8                      ; 6 uses
   %i.e = alloca ptr, align 8                      ; 5 uses
   %i.f = alloca ptr, align 8                      ; 5 uses
   %i.g = alloca ptr, align 8                      ; 5 uses
@@ -452,11 +452,19 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i265:      ; preds = %.preheader1404
   %i.kn = call i64 @__isoc23_strtol(ptr noundef nonnull %.56, ptr noundef nonnull %i.d, i32 noundef 10) #12
   %i.ko = load ptr, ptr %i.d, align 8, !tbaa !15  ; 2 uses
   %i.kp = icmp ugt ptr %i.ko, %.56
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #12
-  br i1 %i.kp, label %.preheader1403, label %_ZN7msdfgenL12readNodeTypeERcRPKc.exit.thread
+  br i1 %i.kp, label %13, label %_ZN7msdfgenL8readBoolERbRPKc.exit
 
-.preheader1403:                                   ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i265, %.critedge.i.i267
-  %.58 = phi ptr [ %i.kr, %.critedge.i.i267 ], [ %i.ko, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i265 ] ; 4 uses
+_ZN7msdfgenL8readBoolERbRPKc.exit:                ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i265
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #12
+  br label %_ZN7msdfgenL12readNodeTypeERcRPKc.exit.thread
+
+13:                                               ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i265
+  %14 = icmp ne i64 %i.kn, 0
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #12
+  br label %.preheader1403
+
+.preheader1403:                                   ; preds = %.critedge.i.i267, %13
+  %.58 = phi ptr [ %i.ko, %13 ], [ %i.kr, %.critedge.i.i267 ] ; 4 uses
   %i.kq = load i8, ptr %.58, align 1, !tbaa !11
   switch i8 %i.kq, label %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i268 [
     i8 44, label %.critedge.i.i267
@@ -471,17 +479,24 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i265:      ; preds = %.preheader1404
   br label %.preheader1403, !llvm.loop !0
 
 _ZN7msdfgenL14skipExtraCharsERPKc.exit.i268:      ; preds = %.preheader1403
-  %13 = icmp ne i64 %i.kn, 0
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #12
   store ptr null, ptr %i.c, align 8, !tbaa !15
   %i.ks = call i64 @__isoc23_strtol(ptr noundef nonnull %.58, ptr noundef nonnull %i.c, i32 noundef 10) #12
   %i.kt = load ptr, ptr %i.c, align 8, !tbaa !15  ; 2 uses
   %i.ku = icmp ugt ptr %i.kt, %.58
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #12
-  br i1 %i.ku, label %.preheader1402, label %_ZN7msdfgenL12readNodeTypeERcRPKc.exit.thread
+  br i1 %i.ku, label %15, label %_ZN7msdfgenL8readBoolERbRPKc.exit269
 
-.preheader1402:                                   ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i268, %.critedge.i.i.i271
-  %.60 = phi ptr [ %i.kw, %.critedge.i.i.i271 ], [ %i.kt, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i268 ] ; 4 uses
+_ZN7msdfgenL8readBoolERbRPKc.exit269:             ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i268
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #12
+  br label %_ZN7msdfgenL12readNodeTypeERcRPKc.exit.thread
+
+15:                                               ; preds = %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i268
+  %16 = icmp ne i64 %i.ks, 0                      ; 3 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #12
+  br label %.preheader1402
+
+.preheader1402:                                   ; preds = %.critedge.i.i.i271, %15
+  %.60 = phi ptr [ %i.kt, %15 ], [ %i.kw, %.critedge.i.i.i271 ] ; 4 uses
   %i.kv = load i8, ptr %.60, align 1, !tbaa !11
   switch i8 %i.kv, label %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i272 [
     i8 44, label %.critedge.i.i.i271
@@ -496,7 +511,6 @@ _ZN7msdfgenL14skipExtraCharsERPKc.exit.i268:      ; preds = %.preheader1403
   br label %.preheader1402, !llvm.loop !0
 
 _ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i272:    ; preds = %.preheader1402
-  %14 = icmp ne i64 %i.ks, 0                      ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #12
   store ptr null, ptr %i.b, align 8, !tbaa !15
   %i.kx = call double @strtod(ptr noundef nonnull %.60, ptr noundef nonnull %i.b) #12
@@ -622,7 +636,7 @@ bb.at:                                            ; preds = %bb.as, %bb.ar
   %i.nh = fmul double %.sroa.0140.0.i, %.sroa.8.0.i
   %i.ni = fdiv double %i.nh, %i.ng
   %i.nj = fadd double %i.ni, -1.000000e+00        ; 2 uses
-  %i.nk = xor i1 %13, %14
+  %i.nk = xor i1 %14, %16
   %i.nl = fcmp olt double %i.nj, 0.000000e+00
   %i.nm = select i1 %i.nl, double 0.000000e+00, double %i.nj
   %i.nn = call double @sqrt(double noundef %i.nm) #12 ; 2 uses
@@ -697,7 +711,7 @@ bb.at:                                            ; preds = %bb.as, %bb.ar
   %i.qc = fneg double %i.qb
   %i.qd = select i1 %i.pi, double %i.qb, double %i.qc ; 5 uses
   %i.qe = fcmp ule double %i.qd, 0.000000e+00
-  %or.cond4.not.i = or i1 %14, %i.qe
+  %or.cond4.not.i = or i1 %16, %i.qe
   br i1 %or.cond4.not.i, label %bb.av, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
@@ -706,7 +720,7 @@ bb.au:                                            ; preds = %bb.at
 
 bb.av:                                            ; preds = %bb.at
   %i.qg = fcmp olt double %i.qd, 0.000000e+00
-  %or.cond6.i = and i1 %14, %i.qg
+  %or.cond6.i = and i1 %16, %i.qg
   br i1 %or.cond6.i, label %bb.aw, label %bb.ax
 
 bb.aw:                                            ; preds = %bb.av
@@ -965,8 +979,8 @@ bb.bj:                                            ; preds = %bb.bh
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #12
   br label %common.resume
 
-_ZN7msdfgenL12readNodeTypeERcRPKc.exit.thread:    ; preds = %bb.c, %bb.f, %.preheader441, %.preheader441, %.preheader441, %.preheader441, %.lr.ph, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i275, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i272, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i268, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i265, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i261, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i256, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i253, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i248, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i245, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i240, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i237, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i228, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i225, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i220, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i217, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i212, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i209, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i204, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i201, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i194, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i191, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i186, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i183, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i179, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i176, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i171, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i168, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i
-  %.5 = phi i1 [ true, %.preheader441 ], [ false, %.lr.ph ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i168 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i171 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i176 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i179 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i183 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i186 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i191 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i194 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i201 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i204 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i209 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i212 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i217 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i220 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i225 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i228 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i237 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i240 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i245 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i248 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i253 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i256 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i261 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i265 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i268 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i272 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i275 ], [ true, %.preheader441 ], [ true, %.preheader441 ], [ true, %.preheader441 ], [ true, %bb.c ], [ false, %bb.f ]
+_ZN7msdfgenL12readNodeTypeERcRPKc.exit.thread:    ; preds = %bb.c, %bb.f, %.preheader441, %.preheader441, %.preheader441, %.preheader441, %.lr.ph, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i275, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i272, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i261, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i256, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i253, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i248, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i245, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i240, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i237, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i228, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i225, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i220, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i217, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i212, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i209, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i204, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i201, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i194, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i191, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i186, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i183, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i179, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i176, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i171, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i168, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i, %_ZN7msdfgenL8readBoolERbRPKc.exit269, %_ZN7msdfgenL8readBoolERbRPKc.exit
+  %.5 = phi i1 [ false, %_ZN7msdfgenL8readBoolERbRPKc.exit269 ], [ false, %_ZN7msdfgenL8readBoolERbRPKc.exit ], [ false, %.lr.ph ], [ true, %.preheader441 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i168 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i171 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i176 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i179 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i183 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i186 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i191 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i194 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i201 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i204 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i209 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i212 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i217 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i220 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i225 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i228 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i237 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i240 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i245 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i248 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i253 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i256 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i261 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i.i272 ], [ false, %_ZN7msdfgenL14skipExtraCharsERPKc.exit.i6.i275 ], [ true, %.preheader441 ], [ true, %.preheader441 ], [ true, %.preheader441 ], [ false, %bb.f ], [ true, %bb.c ]
   ret i1 %.5
 }
 

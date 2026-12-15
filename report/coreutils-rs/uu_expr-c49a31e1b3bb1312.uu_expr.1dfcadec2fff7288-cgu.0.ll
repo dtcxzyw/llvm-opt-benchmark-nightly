@@ -205,14 +205,9 @@ _RINvMsa_NtCs7GWc7oqutCf_9hashbrown3rawNtB6_13RawTableInner17new_uninitializedNt
   br label %_RINvMsa_NtCs7GWc7oqutCf_9hashbrown3rawNtB6_13RawTableInner20reserve_rehash_innerNtNtCs7tKScEop1B6_5alloc5alloc6GlobalECs2zCsf9UsIrc_7uu_expr.exit
 
 _RINvMsa_NtCs7GWc7oqutCf_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capacityNtNtCs7tKScEop1B6_5alloc5alloc6GlobalECs2zCsf9UsIrc_7uu_expr.exit: ; preds = %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator8allocate.exit.i.i
-  %4 = icmp samesign ult i64 %.sroa.4.0.i.ph8.i, 9
   %i.an = add nsw i64 %.sroa.4.0.i.ph8.i, -1      ; 6 uses
-  %5 = lshr i64 %.sroa.4.0.i.ph8.i, 3
-  %6 = mul nuw nsw i64 %5, 7
-  %.sroa.07.0.i.i = select i1 %4, i64 %i.an, i64 %6
   %i.ao = getelementptr inbounds nuw i8, ptr %i.ag, i64 %i.ab ; 9 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.ao, i8 -1, i64 %i.ac, i1 false), !noalias !208
-  %7 = ptrtoint ptr %i.ao to i64
   %i.ap = load ptr, ptr %0, align 8, !alias.scope !209, !nonnull !4, !noundef !4 ; 5 uses
   %i.aq = icmp eq i64 %i.b, 0
   br i1 %i.aq, label %._crit_edge, label %.preheader.lr.ph
@@ -326,6 +321,11 @@ _RNvMsa_NtCs7GWc7oqutCf_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.ex
   br i1 %i.cq, label %._crit_edge, label %.preheader
 
 ._crit_edge:                                      ; preds = %_RNvMsa_NtCs7GWc7oqutCf_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit, %_RINvMsa_NtCs7GWc7oqutCf_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capacityNtNtCs7tKScEop1B6_5alloc5alloc6GlobalECs2zCsf9UsIrc_7uu_expr.exit
+  %4 = icmp samesign ult i64 %.sroa.4.0.i.ph8.i, 9
+  %5 = lshr i64 %.sroa.4.0.i.ph8.i, 3
+  %6 = mul nuw nsw i64 %5, 7
+  %.sroa.07.0.i.i = select i1 %4, i64 %i.an, i64 %6
+  %7 = ptrtoint ptr %i.ao to i64
   %i.cr = sub i64 %.sroa.07.0.i.i, %i.b
   store i64 %7, ptr %0, align 8, !alias.scope !215
   store i64 %i.an, ptr %i.e, align 8, !alias.scope !216
@@ -728,8 +728,8 @@ bb.di:                                            ; preds = %bb.dh
 
 bb.dj:                                            ; preds = %bb.di
   %i.jz = inttoptr i64 %.sroa.4290.0.copyload to ptr
-  %2 = load i64, ptr %i.jz, align 8, !noalias !1441, !noundef !4
   %.exit.i.i = icmp eq i64 %.sroa.5291.0.copyload.fr, 1
+  %2 = load i64, ptr %i.jz, align 8, !noalias !1441, !noundef !4
   br label %.thread28.i
 
 .thread25.i:                                      ; preds = %bb.dg
@@ -867,8 +867,8 @@ bb.dx:                                            ; preds = %bb.dw
 
 bb.dy:                                            ; preds = %bb.dx
   %i.ks = inttoptr i64 %.sroa.4312.0.copyload to ptr
-  %3 = load i64, ptr %i.ks, align 8, !noalias !1450, !noundef !4
   %.exit.i.i130 = icmp eq i64 %.sroa.5313.0.copyload.fr, 1
+  %3 = load i64, ptr %i.ks, align 8, !noalias !1450, !noundef !4
   br label %.thread28.i132
 
 .thread25.i137:                                   ; preds = %bb.dv
@@ -994,10 +994,7 @@ vector.ph:                                        ; preds = %._crit_edge.i.i.i.i
   %i.ls = and i64 %i.lq, 31                       ; 2 uses
   %i.lt = icmp eq i64 %i.ls, 0
   %i.lu = select i1 %i.lt, i64 32, i64 %i.ls
-  %n.vec = sub i64 %i.lq, %i.lu                   ; 4 uses
-  %i.lv = sub i64 %.fr, %n.vec
-  %4 = getelementptr i8, ptr %.promoted.i.i.i.i.i.i.i, i64 %n.vec
-  %5 = getelementptr i8, ptr %.sroa.11.0, i64 %n.vec
+  %i.lv = sub i64 %i.lq, %i.lu                    ; 4 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1011,13 +1008,19 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <16 x i8> %wide.load, ptr %next.gep616, align 1, !noalias !1463
   store <16 x i8> %wide.load617, ptr %i.lx, align 1, !noalias !1463
   %index.next = add nuw i64 %index, 32            ; 2 uses
-  %i.ly = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ly, label %scalar.ph.preheader, label %vector.body, !llvm.loop !1325
+  %i.ly = icmp eq i64 %index.next, %i.lv
+  br i1 %i.ly, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !1325
 
-scalar.ph.preheader:                              ; preds = %vector.body, %._crit_edge.i.i.i.i.i.i
-  %.ph = phi i64 [ %.fr, %._crit_edge.i.i.i.i.i.i ], [ %i.lv, %vector.body ]
-  %.ph640 = phi ptr [ %.promoted.i.i.i.i.i.i.i, %._crit_edge.i.i.i.i.i.i ], [ %4, %vector.body ]
-  %.sroa.4.0.i.i.i.i.i.i.i.ph = phi ptr [ %.sroa.11.0, %._crit_edge.i.i.i.i.i.i ], [ %5, %vector.body ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %4 = sub i64 %.fr, %i.lv
+  %5 = getelementptr i8, ptr %.promoted.i.i.i.i.i.i.i, i64 %i.lv
+  %6 = getelementptr i8, ptr %.sroa.11.0, i64 %i.lv
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %._crit_edge.i.i.i.i.i.i
+  %.ph = phi i64 [ %.fr, %._crit_edge.i.i.i.i.i.i ], [ %4, %scalar.ph.preheader.loopexit ]
+  %.ph640 = phi ptr [ %.promoted.i.i.i.i.i.i.i, %._crit_edge.i.i.i.i.i.i ], [ %5, %scalar.ph.preheader.loopexit ]
+  %.sroa.4.0.i.i.i.i.i.i.i.ph = phi ptr [ %.sroa.11.0, %._crit_edge.i.i.i.i.i.i ], [ %6, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %bb.ek
@@ -1420,8 +1423,8 @@ bb.d:                                             ; preds = %bb.b
 .lr.ph.preheader.i:                               ; preds = %bb.d, %.thread20.i
   %.sroa.08.024.i = phi ptr [ %i.l, %.thread20.i ], [ %i.m, %bb.d ]
   %.sroa.5.023.i = phi i64 [ 8, %.thread20.i ], [ %i.p, %bb.d ]
-  %3 = load i64, ptr %.sroa.08.024.i, align 8, !noundef !4
   %.exit.i = icmp eq i64 %.sroa.5.023.i, 8
+  %3 = load i64, ptr %.sroa.08.024.i, align 8, !noundef !4
   br label %_RNvXs0_NtNtCsioiJd4mgmsb_10num_bigint7biguint7convertNtB7_7BigUintNtNtCs2PbPfIYQJQA_10num_traits4cast11ToPrimitive6to_u64.exit
 
 _RNvXs0_NtNtCsioiJd4mgmsb_10num_bigint7biguint7convertNtB7_7BigUintNtNtCs2PbPfIYQJQA_10num_traits4cast11ToPrimitive6to_u64.exit: ; preds = %.lr.ph.preheader.i, %bb.d, %bb.c

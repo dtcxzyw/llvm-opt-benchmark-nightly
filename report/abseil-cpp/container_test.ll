@@ -204,11 +204,15 @@ bb.ai:                                            ; preds = %_ZSt10__distanceISt
 _ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i: ; preds = %_ZSt10__distanceISt23_Rb_tree_const_iteratorIiEENSt15iterator_traitsIT_E15difference_typeES3_S3_St18input_iterator_tag.exit.i.i
   %i.du = shl nuw nsw i64 %i.ds, 2
   %i.dv = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.du) #25
-          to label %.lr.ph.i.i.i.i.i.i.i.i.i.i unwind label %_ZNSt12_Vector_baseIiSaIiEED2Ev.exit.i ; 3 uses
+          to label %.noexc5.i unwind label %_ZNSt12_Vector_baseIiSaIiEED2Ev.exit.i ; 3 uses
 
-.lr.ph.i.i.i.i.i.i.i.i.i.i:                       ; preds = %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i
-  %.08.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.dy, %.lr.ph.i.i.i.i.i.i.i.i.i.i ], [ %i.dv, %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i ] ; 2 uses
-  %.sroa.03.07.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.dz, %.lr.ph.i.i.i.i.i.i.i.i.i.i ], [ %i.dq, %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i ] ; 2 uses
+.noexc5.i:                                        ; preds = %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i
+  %19 = getelementptr inbounds nuw [4 x i8], ptr %i.dv, i64 %i.ds
+  br label %.lr.ph.i.i.i.i.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i.i.i.i.i:                       ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i, %.noexc5.i
+  %.08.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.dy, %.lr.ph.i.i.i.i.i.i.i.i.i.i ], [ %i.dv, %.noexc5.i ] ; 2 uses
+  %.sroa.03.07.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.dz, %.lr.ph.i.i.i.i.i.i.i.i.i.i ], [ %i.dq, %.noexc5.i ] ; 2 uses
   %i.dw = getelementptr inbounds nuw i8, ptr %.sroa.03.07.i.i.i.i.i.i.i.i.i.i, i64 32
   %i.dx = load i32, ptr %i.dw, align 4, !tbaa !53
   store i32 %i.dx, ptr %.08.i.i.i.i.i.i.i.i.i.i, align 4, !tbaa !53
@@ -223,7 +227,6 @@ _ZNSt12_Vector_baseIiSaIiEED2Ev.exit.i:           ; preds = %bb.ai, %_ZNSt12_Vec
   br label %.body
 
 .loopexit.loopexit:                               ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i
-  %19 = getelementptr inbounds nuw [4 x i8], ptr %i.dv, i64 %i.ds
   %i.eb = ptrtoint ptr %i.dy to i64
   %i.ec = ptrtoint ptr %19 to i64
   br label %.loopexit

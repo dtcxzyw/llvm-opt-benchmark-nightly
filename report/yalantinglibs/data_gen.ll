@@ -205,9 +205,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.i.preh
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.cs, 4611686018427387900     ; 3 uses
-  %5 = shl i64 %n.vec, 3                          ; 2 uses
-  %6 = getelementptr i8, ptr %i.cm, i64 %5        ; 2 uses
-  %7 = getelementptr i8, ptr %i.cb, i64 %5
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -230,6 +227,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.da, label %middle.block, label %vector.body, !llvm.loop !4542
 
 middle.block:                                     ; preds = %vector.body
+  %5 = shl i64 %n.vec, 3                          ; 2 uses
+  %6 = getelementptr i8, ptr %i.cm, i64 %5        ; 2 uses
+  %7 = getelementptr i8, ptr %i.cb, i64 %5
   %cmp.n = icmp eq i64 %i.cs, %n.vec
   br i1 %cmp.n, label %_ZNSt6vectorISt10unique_ptrIN7coro_io15ExecutorWrapperIN4asio10io_context19basic_executor_typeISaIvELm0EEEEESt14default_deleteIS8_EESaISB_EE11_S_relocateEPSB_SE_SE_RSC_.exit22.i, label %.lr.ph.i.i.i.i.preheader133
 
@@ -632,7 +632,6 @@ _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %_ZN12async_simple4c
 
 .noexc380:                                        ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit
   store ptr %i.so, ptr %41, align 8, !tbaa !646
-  %76 = getelementptr inbounds nuw i8, ptr %41, i64 8
   %i.sp = getelementptr inbounds nuw i8, ptr %i.so, i64 16000
   %i.sq = getelementptr inbounds nuw i8, ptr %41, i64 16 ; 3 uses
   store ptr %i.sp, ptr %i.sq, align 8, !tbaa !647
@@ -678,6 +677,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %_ZN12async_simple4c
   br i1 %.not.i.i.i.i.i.i379.7, label %bb.dd, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !4620
 
 bb.dd:                                            ; preds = %.lr.ph.i.i.i.i.i.i
+  %76 = getelementptr inbounds nuw i8, ptr %41, i64 8
   store ptr %i.sz, ptr %76, align 8, !tbaa !649
   call void @llvm.experimental.noalias.scope.decl(metadata !4746)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.2.i381)
@@ -805,7 +805,6 @@ _ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EED2Ev.exit: ; pred
 
 .noexc404:                                        ; preds = %_ZNSt6vectorISt17basic_string_viewIcSt11char_traitsIcEESaIS3_EED2Ev.exit
   store ptr %i.uh, ptr %44, align 8, !tbaa !658
-  %77 = getelementptr inbounds nuw i8, ptr %44, i64 8
   %i.ui = getelementptr inbounds nuw i8, ptr %i.uh, i64 32000 ; 2 uses
   %i.uj = getelementptr inbounds nuw i8, ptr %44, i64 16 ; 3 uses
   store ptr %i.ui, ptr %i.uj, align 8, !tbaa !659
@@ -852,6 +851,7 @@ vector.body1112:                                  ; preds = %vector.body1112, %.
   br i1 %i.ve, label %middle.block1115, label %vector.body1112, !llvm.loop !4628
 
 middle.block1115:                                 ; preds = %vector.body1112
+  %77 = getelementptr inbounds nuw i8, ptr %44, i64 8
   store ptr %i.ui, ptr %77, align 8, !tbaa !662
   call void @llvm.experimental.noalias.scope.decl(metadata !4749)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.2.i405)
@@ -1236,7 +1236,6 @@ bb.eg:                                            ; preds = %.noexc452
   %i.ys = getelementptr inbounds nuw i8, ptr %i.yr, i64 1200 ; 2 uses
   %i.yt = getelementptr inbounds nuw i8, ptr %49, i64 160
   store ptr %i.ys, ptr %i.yt, align 8, !tbaa !706
-  %78 = getelementptr inbounds nuw i8, ptr %49, i64 152
   store <12 x float> <float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00>, ptr %i.yr, align 4, !tbaa !676
   %i.yu = getelementptr inbounds nuw i8, ptr %i.yr, i64 48
   store <12 x float> <float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00>, ptr %i.yu, align 4, !tbaa !676
@@ -1286,6 +1285,7 @@ bb.eg:                                            ; preds = %.noexc452
   store <12 x float> <float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00>, ptr %i.zq, align 4, !tbaa !676
   %i.zr = getelementptr inbounds nuw i8, ptr %i.yr, i64 1152
   store <12 x float> <float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00, float 2.000000e+00, float 3.000000e+00, float 4.000000e+00>, ptr %i.zr, align 4, !tbaa !676
+  %78 = getelementptr inbounds nuw i8, ptr %49, i64 152
   store ptr %i.ys, ptr %78, align 8, !tbaa !707
   call void @llvm.experimental.noalias.scope.decl(metadata !4758)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.2.i467)
@@ -1688,11 +1688,15 @@ _ZNSt6vectorI6WeaponSaIS0_EEC2ISt13move_iteratorIN9__gnu_cxx17__normal_iteratorI
 
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZNSt6vectorI6WeaponSaIS0_EE17_S_check_init_lenEmRKS1_.exit.i.i
   %i.l = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.f) #51
-          to label %.lr.ph.i.i.i.i.i.i unwind label %_ZNSt12_Vector_baseI6WeaponSaIS0_EED2Ev.exit.i ; 3 uses
+          to label %.noexc5.i unwind label %_ZNSt12_Vector_baseI6WeaponSaIS0_EED2Ev.exit.i ; 3 uses
 
-.lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.preheader.i.i, %_ZSt10_ConstructI6WeaponJS0_EEvPT_DpOT0_.exit.i.i.i.i.i.i
-  %.08.i.i.i.i.i.i = phi ptr [ %i.ac, %_ZSt10_ConstructI6WeaponJS0_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.l, %.lr.ph.i.i.i.i.preheader.i.i ] ; 6 uses
-  %.sroa.04.07.i.i.i.i.i.i = phi ptr [ %i.ab, %_ZSt10_ConstructI6WeaponJS0_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.a, %.lr.ph.i.i.i.i.preheader.i.i ] ; 8 uses
+.noexc5.i:                                        ; preds = %.lr.ph.i.i.i.i.preheader.i.i
+  %1 = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.f
+  br label %.lr.ph.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i:                               ; preds = %_ZSt10_ConstructI6WeaponJS0_EEvPT_DpOT0_.exit.i.i.i.i.i.i, %.noexc5.i
+  %.08.i.i.i.i.i.i = phi ptr [ %i.ac, %_ZSt10_ConstructI6WeaponJS0_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.l, %.noexc5.i ] ; 6 uses
+  %.sroa.04.07.i.i.i.i.i.i = phi ptr [ %i.ab, %_ZSt10_ConstructI6WeaponJS0_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.a, %.noexc5.i ] ; 8 uses
   %i.m = getelementptr inbounds nuw i8, ptr %.08.i.i.i.i.i.i, i64 16 ; 3 uses
   store ptr %i.m, ptr %.08.i.i.i.i.i.i, align 8, !tbaa !477
   %i.n = load ptr, ptr %.sroa.04.07.i.i.i.i.i.i, align 8, !tbaa !474 ; 2 uses
@@ -1743,7 +1747,6 @@ _ZNSt12_Vector_baseI6WeaponSaIS0_EED2Ev.exit.i:   ; preds = %bb.b, %.lr.ph.i.i.i
           to label %_ZNSt6vectorI6WeaponSaIS0_EED2Ev.exit unwind label %bb.e
 
 _ZNSt6vectorI6WeaponSaIS0_EEC2ISt13move_iteratorIN9__gnu_cxx17__normal_iteratorIPS0_S2_EEEvEET_SA_RKS1_.exit: ; preds = %_ZSt10_ConstructI6WeaponJS0_EEvPT_DpOT0_.exit.i.i.i.i.i.i
-  %1 = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.f
   %.pre = load ptr, ptr %0, align 8, !tbaa !701   ; 4 uses
   %.pre18 = load ptr, ptr %i.b, align 8, !tbaa !702 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -2146,11 +2149,15 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEC2ISt13
 
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_S_check_init_lenEmRKS6_.exit.i.i
   %i.k = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.f) #51
-          to label %.lr.ph.i.i.i.i.i.i unwind label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit.i ; 3 uses
+          to label %.noexc5.i unwind label %_ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit.i ; 3 uses
 
-.lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.preheader.i.i, %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i
-  %.08.i.i.i.i.i.i = phi ptr [ %i.y, %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.k, %.lr.ph.i.i.i.i.preheader.i.i ] ; 5 uses
-  %.sroa.04.07.i.i.i.i.i.i = phi ptr [ %i.x, %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.a, %.lr.ph.i.i.i.i.preheader.i.i ] ; 7 uses
+.noexc5.i:                                        ; preds = %.lr.ph.i.i.i.i.preheader.i.i
+  %1 = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.f
+  br label %.lr.ph.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i:                               ; preds = %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i, %.noexc5.i
+  %.08.i.i.i.i.i.i = phi ptr [ %i.y, %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.k, %.noexc5.i ] ; 5 uses
+  %.sroa.04.07.i.i.i.i.i.i = phi ptr [ %i.x, %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.a, %.noexc5.i ] ; 7 uses
   %i.l = getelementptr inbounds nuw i8, ptr %.08.i.i.i.i.i.i, i64 16 ; 3 uses
   store ptr %i.l, ptr %.08.i.i.i.i.i.i, align 8, !tbaa !477
   %i.m = load ptr, ptr %.sroa.04.07.i.i.i.i.i.i, align 8, !tbaa !474 ; 2 uses
@@ -2197,7 +2204,6 @@ _ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE
           to label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit unwind label %bb.e
 
 _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEC2ISt13move_iteratorIN9__gnu_cxx17__normal_iteratorIPS5_S7_EEEvEET_SF_RKS6_.exit: ; preds = %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i.i
-  %1 = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.f
   %.pre = load ptr, ptr %0, align 8, !tbaa !748   ; 4 uses
   %.pre18 = load ptr, ptr %i.b, align 8, !tbaa !749 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -2600,6 +2606,7 @@ bb.b:                                             ; preds = %bb.a
   %i.h = icmp ult i16 %i.b, 10000
   %..i = select i1 %i.h, i32 4, i32 5
   %.022.i.i.i.ph = select i1 %i.g, i32 3, i32 %..i ; 2 uses
+  %2 = zext nneg i32 %.022.i.i.i.ph to i64        ; 2 uses
   %i.i = add nsw i32 %.022.i.i.i.ph, -1
   br label %.lr.ph.i9.i.i
 
@@ -2626,7 +2633,6 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.x, label %.lr.ph.i9.i.i, label %._crit_edge.i.i.i, !llvm.loop !8
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i9.i.i
-  %2 = zext nneg i32 %.022.i.i.i.ph to i64        ; 2 uses
   %i.y = icmp samesign ugt i32 %.020.i.i.i, 999
   br i1 %i.y, label %._crit_edge.i.i.i.thread, label %._crit_edge.i.i.i.thread7
 
@@ -3029,9 +3035,6 @@ _ZNKSt6vectorISt10unique_ptrIN7coro_io20server_acceptor_baseESt14default_deleteI
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.preheader
   %n.vec = and i64 %i.ac, 4611686018427387900     ; 3 uses
-  %5 = shl i64 %n.vec, 3                          ; 2 uses
-  %6 = getelementptr i8, ptr %i.w, i64 %5         ; 2 uses
-  %7 = getelementptr i8, ptr %i.l, i64 %5
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -3054,6 +3057,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ag, label %middle.block, label %vector.body, !llvm.loop !9004
 
 middle.block:                                     ; preds = %vector.body
+  %5 = shl i64 %n.vec, 3                          ; 2 uses
+  %6 = getelementptr i8, ptr %i.w, i64 %5         ; 2 uses
+  %7 = getelementptr i8, ptr %i.l, i64 %5
   %cmp.n = icmp eq i64 %i.ac, %n.vec
   br i1 %cmp.n, label %_ZNSt6vectorISt10unique_ptrIN7coro_io20server_acceptor_baseESt14default_deleteIS2_EESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit22.i, label %.lr.ph.i.i.i.i.preheader25
 
@@ -3456,9 +3462,6 @@ vector.memcheck:                                  ; preds = %.lr.ph.i.i.i.i.preh
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.de, 4611686018427387900     ; 3 uses
-  %2 = shl i64 %n.vec, 3                          ; 2 uses
-  %3 = getelementptr i8, ptr %i.cy, i64 %2        ; 2 uses
-  %4 = getelementptr i8, ptr %i.cn, i64 %2
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -3481,6 +3484,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.dm, label %middle.block, label %vector.body, !llvm.loop !15349
 
 middle.block:                                     ; preds = %vector.body
+  %2 = shl i64 %n.vec, 3                          ; 2 uses
+  %3 = getelementptr i8, ptr %i.cy, i64 %2        ; 2 uses
+  %4 = getelementptr i8, ptr %i.cn, i64 %2
   %cmp.n = icmp eq i64 %i.de, %n.vec
   br i1 %cmp.n, label %_ZNSt6vectorIN12async_simple4coro4LazyIN8coro_rpc8err_codeEEESaIS5_EE11_S_relocateEPS5_S8_S8_RS6_.exit22.i.from..lr.ph.i.i.i.i, label %.lr.ph.i.i.i.i.preheader147
 

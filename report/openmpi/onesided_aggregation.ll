@@ -204,10 +204,8 @@ bb.f:                                             ; preds = %bb.e, %ADIOI_OneSid
 ._crit_edge:                                      ; preds = %.lr.ph1094.epil.preheader, %._crit_edge.loopexit.unr-lcssa, %.preheader1063
   %.0896.lcssa = phi i64 [ 0, %.preheader1063 ], [ %.0896..1, %._crit_edge.loopexit.unr-lcssa ], [ %.0896..epil, %.lr.ph1094.epil.preheader ] ; 3 uses
   %.0894.lcssa = phi i64 [ -1, %.preheader1063 ], [ %.1895.1, %._crit_edge.loopexit.unr-lcssa ], [ %.1895.epil, %.lr.ph1094.epil.preheader ] ; 3 uses
-  %i.cq = load ptr, ptr %i.ao, align 8, !tbaa !32 ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %i.cq, i64 24
-  %14 = load i32, ptr %13, align 8, !tbaa !35     ; 4 uses
-  br i1 %i.av, label %.lr.ph1105, label %._crit_edge1113
+  %i.cq = load ptr, ptr %i.ao, align 8, !tbaa !32 ; 3 uses
+  br i1 %i.av, label %.lr.ph1105, label %.preheader1062
 
 .lr.ph1105:                                       ; preds = %._crit_edge
   %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 88
@@ -216,9 +214,16 @@ bb.f:                                             ; preds = %bb.e, %ADIOI_OneSid
   %wide.trip.count1339 = zext nneg i32 %i.ar to i64
   br label %bb.g
 
+.preheader1062:                                   ; preds = %._crit_edge
+  %13 = getelementptr inbounds nuw i8, ptr %i.cq, i64 24
+  %14 = load i32, ptr %13, align 8, !tbaa !35
+  br label %._crit_edge1113
+
 .lr.ph1112:                                       ; preds = %bb.g
   %i.cu = icmp eq i32 %.1891, 0
-  %i.cv = sext i32 %14 to i64                     ; 2 uses
+  %15 = getelementptr inbounds nuw i8, ptr %i.cq, i64 24
+  %16 = load i32, ptr %15, align 8, !tbaa !35     ; 2 uses
+  %i.cv = sext i32 %16 to i64                     ; 2 uses
   %wide.trip.count1344 = zext nneg i32 %i.ar to i64
   br label %bb.h
 
@@ -274,12 +279,13 @@ bb.h:                                             ; preds = %.lr.ph1112, %bb.h
   %exitcond1345.not = icmp eq i64 %indvars.iv.next1342, %wide.trip.count1344
   br i1 %exitcond1345.not, label %._crit_edge1113, label %bb.h, !llvm.loop !114
 
-._crit_edge1113:                                  ; preds = %bb.h, %._crit_edge
-  %.0886.lcssa1524 = phi i32 [ -1, %._crit_edge ], [ %.1887, %bb.h ] ; 3 uses
-  %.0888.lcssa1522 = phi i32 [ -1, %._crit_edge ], [ %spec.select983, %bb.h ] ; 2 uses
-  %.0890.lcssa1520 = phi i1 [ true, %._crit_edge ], [ %i.cu, %bb.h ] ; 2 uses
-  %.0892.lcssa1518 = phi i32 [ -1, %._crit_edge ], [ %.1893, %bb.h ] ; 3 uses
-  %.0880.lcssa = phi i32 [ 0, %._crit_edge ], [ %.1881, %bb.h ] ; 3 uses
+._crit_edge1113:                                  ; preds = %bb.h, %.preheader1062
+  %17 = phi i32 [ %14, %.preheader1062 ], [ %16, %bb.h ] ; 3 uses
+  %.0886.lcssa1524 = phi i32 [ -1, %.preheader1062 ], [ %.1887, %bb.h ] ; 3 uses
+  %.0888.lcssa1522 = phi i32 [ -1, %.preheader1062 ], [ %spec.select983, %bb.h ] ; 2 uses
+  %.0890.lcssa1520 = phi i1 [ true, %.preheader1062 ], [ %i.cu, %bb.h ] ; 2 uses
+  %.0892.lcssa1518 = phi i32 [ -1, %.preheader1062 ], [ %.1893, %bb.h ] ; 3 uses
+  %.0880.lcssa = phi i32 [ 0, %.preheader1062 ], [ %.1881, %bb.h ] ; 3 uses
   %i.dt = shl nsw i64 %i.as, 2                    ; 4 uses
   %i.du = call ptr @ADIOI_Malloc_fn(i64 noundef %i.dt, i32 noundef 1777, ptr noundef nonnull @.str) #6 ; 6 uses
   %i.dv = shl nsw i64 %i.as, 3                    ; 2 uses
@@ -347,14 +353,14 @@ bb.i:                                             ; preds = %.lr.ph1121, %._crit
   br i1 %or.cond3, label %.preheader1060, label %._crit_edge1130..loopexit1061_crit_edge
 
 ._crit_edge1130..loopexit1061_crit_edge:          ; preds = %._crit_edge1130
-  %.pre1436 = sext i32 %14 to i64
+  %.pre1436 = sext i32 %17 to i64
   br label %.loopexit1061
 
 .preheader1060:                                   ; preds = %._crit_edge1130
   %i.ep = getelementptr inbounds nuw i8, ptr %.0901, i64 16 ; 4 uses
   %i.eq = getelementptr inbounds nuw i8, ptr %.0901, i64 8 ; 5 uses
   %i.er = add nsw i32 %3, -1
-  %i.es = sext i32 %14 to i64                     ; 7 uses
+  %i.es = sext i32 %17 to i64                     ; 7 uses
   %i.et = zext nneg i32 %i.er to i64              ; 3 uses
   %wide.trip.count1375 = zext nneg i32 %3 to i64
   %i.eu = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.et
@@ -757,7 +763,7 @@ bb.ba:                                            ; preds = %.lr.ph1226.split.us
   %i.qh = icmp slt i64 %i.qg, %.pre-phi1437
   %i.qi = trunc i64 %i.qg to i32
   %i.qj = add i32 %i.qi, 1
-  %.0800.us = select i1 %i.qh, i32 %i.qj, i32 %14
+  %.0800.us = select i1 %i.qh, i32 %i.qj, i32 %17
   %i.qk = load ptr, ptr %i.px, align 8, !tbaa !51
   %i.ql = getelementptr inbounds nuw i8, ptr %i.qk, i64 16
   %i.qm = load ptr, ptr %i.ql, align 8, !tbaa !53

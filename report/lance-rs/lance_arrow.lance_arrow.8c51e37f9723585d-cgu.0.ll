@@ -205,11 +205,7 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.ba = and i64 %i.an, 31                       ; 2 uses
   %i.bb = icmp eq i64 %i.ba, 0
   %i.bc = select i1 %i.bb, i64 32, i64 %i.ba
-  %n.vec = sub i64 %i.an, %i.bc                   ; 5 uses
-  %i.bd = sub i64 %i.e, %n.vec
-  %3 = getelementptr i8, ptr %i.ac, i64 %n.vec
-  %4 = add i64 %i.z, %n.vec
-  %5 = getelementptr i8, ptr %.sroa.4.0.copyload, i64 %n.vec
+  %i.bd = sub i64 %i.an, %i.bc                    ; 5 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -223,14 +219,21 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <16 x i8> %wide.load, ptr %next.gep, align 1, !noalias !10839
   store <16 x i8> %wide.load154, ptr %i.bf, align 1, !noalias !10839
   %index.next = add nuw i64 %index, 32            ; 2 uses
-  %i.bg = icmp eq i64 %index.next, %n.vec
-  br i1 %i.bg, label %scalar.ph.preheader, label %vector.body, !llvm.loop !10782
+  %i.bg = icmp eq i64 %index.next, %i.bd
+  br i1 %i.bg, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !10782
 
-scalar.ph.preheader:                              ; preds = %vector.body, %vector.memcheck, %vector.scevcheck, %.lr.ph
-  %.ph188 = phi i64 [ %i.e, %vector.memcheck ], [ %i.e, %vector.scevcheck ], [ %i.e, %.lr.ph ], [ %i.bd, %vector.body ]
-  %.sroa.0.045.i146.ph = phi ptr [ %i.ac, %vector.memcheck ], [ %i.ac, %vector.scevcheck ], [ %i.ac, %.lr.ph ], [ %3, %vector.body ]
-  %.ph189 = phi i64 [ %i.z, %vector.memcheck ], [ %i.z, %vector.scevcheck ], [ %i.z, %.lr.ph ], [ %4, %vector.body ]
-  %.ph190 = phi ptr [ %.sroa.4.0.copyload, %vector.memcheck ], [ %.sroa.4.0.copyload, %vector.scevcheck ], [ %.sroa.4.0.copyload, %.lr.ph ], [ %5, %vector.body ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %3 = sub i64 %i.e, %i.bd
+  %4 = getelementptr i8, ptr %i.ac, i64 %i.bd
+  %5 = add i64 %i.z, %i.bd
+  %6 = getelementptr i8, ptr %.sroa.4.0.copyload, i64 %i.bd
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %vector.memcheck, %vector.scevcheck, %.lr.ph
+  %.ph188 = phi i64 [ %i.e, %vector.memcheck ], [ %i.e, %vector.scevcheck ], [ %i.e, %.lr.ph ], [ %3, %scalar.ph.preheader.loopexit ]
+  %.sroa.0.045.i146.ph = phi ptr [ %i.ac, %vector.memcheck ], [ %i.ac, %vector.scevcheck ], [ %i.ac, %.lr.ph ], [ %4, %scalar.ph.preheader.loopexit ]
+  %.ph189 = phi i64 [ %i.z, %vector.memcheck ], [ %i.z, %vector.scevcheck ], [ %i.z, %.lr.ph ], [ %5, %scalar.ph.preheader.loopexit ]
+  %.ph190 = phi ptr [ %.sroa.4.0.copyload, %vector.memcheck ], [ %.sroa.4.0.copyload, %vector.scevcheck ], [ %.sroa.4.0.copyload, %.lr.ph ], [ %6, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 bb.m:                                             ; preds = %scalar.ph
@@ -450,10 +453,7 @@ vector.ph163:                                     ; preds = %vector.scevcheck158
   %i.ei = and i64 %i.dw, 31                       ; 2 uses
   %i.ej = icmp eq i64 %i.ei, 0
   %i.ek = select i1 %i.ej, i64 32, i64 %i.ei
-  %n.vec164 = sub i64 %i.dw, %i.ek                ; 4 uses
-  %i.el = sub i64 %i.q, %n.vec164
-  %6 = getelementptr i8, ptr %i.dk, i64 %n.vec164
-  %7 = add i64 %i.di, %n.vec164
+  %i.el = sub i64 %i.dw, %i.ek                    ; 4 uses
   br label %vector.body165
 
 vector.body165:                                   ; preds = %vector.body165, %vector.ph163
@@ -463,13 +463,19 @@ vector.body165:                                   ; preds = %vector.body165, %ve
   store <16 x i8> zeroinitializer, ptr %next.gep167, align 1
   store <16 x i8> zeroinitializer, ptr %i.em, align 1
   %index.next168 = add nuw i64 %index166, 32      ; 2 uses
-  %i.en = icmp eq i64 %index.next168, %n.vec164
-  br i1 %i.en, label %scalar.ph161.preheader, label %vector.body165, !llvm.loop !10820
+  %i.en = icmp eq i64 %index.next168, %i.el
+  br i1 %i.en, label %scalar.ph161.preheader.loopexit, label %vector.body165, !llvm.loop !10820
 
-scalar.ph161.preheader:                           ; preds = %vector.body165, %vector.scevcheck158, %.lr.ph150
-  %.sroa.0.02737.i149.ph = phi i64 [ %i.q, %vector.scevcheck158 ], [ %i.q, %.lr.ph150 ], [ %i.el, %vector.body165 ]
-  %.sroa.0.038.i148.ph = phi ptr [ %i.dk, %vector.scevcheck158 ], [ %i.dk, %.lr.ph150 ], [ %6, %vector.body165 ]
-  %.ph176 = phi i64 [ %i.di, %vector.scevcheck158 ], [ %i.di, %.lr.ph150 ], [ %7, %vector.body165 ]
+scalar.ph161.preheader.loopexit:                  ; preds = %vector.body165
+  %7 = sub i64 %i.q, %i.el
+  %8 = getelementptr i8, ptr %i.dk, i64 %i.el
+  %9 = add i64 %i.di, %i.el
+  br label %scalar.ph161.preheader
+
+scalar.ph161.preheader:                           ; preds = %scalar.ph161.preheader.loopexit, %vector.scevcheck158, %.lr.ph150
+  %.sroa.0.02737.i149.ph = phi i64 [ %i.q, %vector.scevcheck158 ], [ %i.q, %.lr.ph150 ], [ %7, %scalar.ph161.preheader.loopexit ]
+  %.sroa.0.038.i148.ph = phi ptr [ %i.dk, %vector.scevcheck158 ], [ %i.dk, %.lr.ph150 ], [ %8, %scalar.ph161.preheader.loopexit ]
+  %.ph176 = phi i64 [ %i.di, %vector.scevcheck158 ], [ %i.di, %.lr.ph150 ], [ %9, %scalar.ph161.preheader.loopexit ]
   br label %scalar.ph161
 
 .lr.ph.i22:                                       ; preds = %scalar.ph161

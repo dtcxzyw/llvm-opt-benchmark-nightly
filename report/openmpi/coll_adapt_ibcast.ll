@@ -202,7 +202,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s, %opal_
   %i.cr = sub nsw i64 %i.cq, %i.co
   %i.cs = add i32 %1, -1
   %i.ct = add i32 %i.cs, %.1188.i
-  %i.cu = sdiv i32 %i.ct, %.1188.i                ; 14 uses
+  %i.cu = sdiv i32 %i.ct, %.1188.i                ; 15 uses
   %i.cv = sext i32 %.1188.i to i64                ; 2 uses
   %i.cw = mul nsw i64 %i.cr, %i.cv                ; 3 uses
   %.not214.i = icmp eq i32 %i.cu, 0
@@ -342,12 +342,11 @@ bb.ae:                                            ; preds = %ompi_coll_base_nbc_
 bb.af:                                            ; preds = %bb.ae, %ompi_coll_base_nbc_reserve_tags.exit.i, %ompi_coll_base_nbc_reserve_tags.exit.thread.i
   %i.ew = phi ptr [ %i.er, %ompi_coll_base_nbc_reserve_tags.exit.thread.i ], [ %i.et, %bb.ae ], [ %i.et, %ompi_coll_base_nbc_reserve_tags.exit.i ] ; 2 uses
   %i.ex = icmp eq i32 %.val.i, %3
-  %7 = icmp sgt i32 %i.cu, 0                      ; 2 uses
   br i1 %i.ex, label %bb.ag, label %bb.as
 
 bb.ag:                                            ; preds = %bb.af
   %i.ey = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_coll_adapt_component, i64 320), align 8, !tbaa !21 ; 3 uses
-  %..i = tail call i32 @llvm.smin.i32(i32 %i.cu, i32 %i.ey) ; 2 uses
+  %7 = icmp sgt i32 %i.cu, 0
   br i1 %7, label %.lr.ph31.preheader.i, label %._crit_edge32.i
 
 .lr.ph31.preheader.i:                             ; preds = %bb.ag
@@ -433,6 +432,7 @@ middle.block64:                                   ; preds = %vector.body61
   br i1 %exitcond65.not.i, label %._crit_edge36.i, label %.lr.ph35.i, !llvm.loop !123
 
 ._crit_edge36.i:                                  ; preds = %.lr.ph35.i, %middle.block64, %._crit_edge32.i
+  %..i = tail call i32 @llvm.smin.i32(i32 %i.cu, i32 %i.ey) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %.not22141.i = icmp sgt i32 %..i, 0
   br i1 %.not22141.i, label %.lr.ph45.i, label %.thread7.i
@@ -565,7 +565,8 @@ bb.ar:                                            ; preds = %opal_thread_add_fet
 bb.as:                                            ; preds = %bb.af
   %i.hl = load i32, ptr getelementptr inbounds nuw (i8, ptr @mca_coll_adapt_component, i64 324), align 4, !tbaa !22
   %.222.i = tail call i32 @llvm.smin.i32(i32 %i.cu, i32 %i.hl) ; 2 uses
-  br i1 %7, label %.lr.ph.preheader.i, label %.preheader.i
+  %8 = icmp sgt i32 %i.cu, 0
+  br i1 %8, label %.lr.ph.preheader.i, label %.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %bb.as
   %i.hm = zext nneg i32 %i.cu to i64

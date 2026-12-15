@@ -204,10 +204,14 @@ bb.i:                                             ; preds = %bb.h
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 192
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !62   ; 2 uses
   %.not42 = icmp eq ptr %i.v, null
-  br i1 %.not42, label %._crit_edge, label %.lr.ph.i.a
+  br i1 %.not42, label %._crit_edge, label %.lr.ph.i
 
-.lr.ph.i.a:                                       ; preds = %bb.i, %.lr.ph.i.a
-  %i.w = phi ptr [ %i.y, %.lr.ph.i.a ], [ %i.v, %bb.i ] ; 4 uses
+.lr.ph.i:                                         ; preds = %bb.i
+  %4 = getelementptr inbounds nuw i8, ptr %i.d, i64 5
+  br label %.lr.ph.i.a
+
+.lr.ph.i.a:                                       ; preds = %.lr.ph.i.a, %.lr.ph.i
+  %i.w = phi ptr [ %i.v, %.lr.ph.i ], [ %i.y, %.lr.ph.i.a ] ; 4 uses
   store ptr %i.w, ptr %i.s, align 8, !tbaa !20
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 192
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !62   ; 2 uses
@@ -215,7 +219,6 @@ bb.i:                                             ; preds = %bb.h
   br i1 %.not.i, label %_Z17luaF_promoteprotoP7Closure.exit, label %.lr.ph.i.a, !llvm.loop !0
 
 _Z17luaF_promoteprotoP7Closure.exit:              ; preds = %.lr.ph.i.a
-  %4 = getelementptr inbounds nuw i8, ptr %i.d, i64 5
   %i.z = getelementptr inbounds nuw i8, ptr %i.w, i64 6
   %i.aa = load i8, ptr %i.z, align 2, !tbaa !63
   store i8 %i.aa, ptr %4, align 1, !tbaa !64
@@ -285,7 +288,6 @@ define dso_local void @_ZN4Luau7CodeGen11callEpilogCEP9lua_Stateii(ptr nofree no
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !38   ; 3 uses
-  %3 = getelementptr inbounds i8, ptr %i.b, i64 -48 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !48   ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -370,6 +372,7 @@ bb.a:
 
 ._crit_edge:                                      ; preds = %.lr.ph33.prol.loopexit, %.lr.ph33, %.preheader
   %.126.lcssa = phi ptr [ %.025.lcssa, %.preheader ], [ %.lcssa.unr, %.lr.ph33.prol.loopexit ], [ %i.ae, %.lr.ph33 ]
+  %3 = getelementptr inbounds i8, ptr %i.b, i64 -48 ; 2 uses
   store ptr %3, ptr %i.a, align 8, !tbaa !38
   %i.ah = load ptr, ptr %3, align 8, !tbaa !66
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -528,10 +531,14 @@ bb.i:                                             ; preds = %bb.h
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 192
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !62   ; 2 uses
   %.not97 = icmp eq ptr %i.v, null
-  br i1 %.not97, label %._crit_edge120, label %.lr.ph.i.a
+  br i1 %.not97, label %._crit_edge120, label %.lr.ph.i
 
-.lr.ph.i.a:                                       ; preds = %bb.i, %.lr.ph.i.a
-  %i.w = phi ptr [ %i.y, %.lr.ph.i.a ], [ %i.v, %bb.i ] ; 4 uses
+.lr.ph.i:                                         ; preds = %bb.i
+  %4 = getelementptr inbounds nuw i8, ptr %i.d, i64 5
+  br label %.lr.ph.i.a
+
+.lr.ph.i.a:                                       ; preds = %.lr.ph.i.a, %.lr.ph.i
+  %i.w = phi ptr [ %i.v, %.lr.ph.i ], [ %i.y, %.lr.ph.i.a ] ; 4 uses
   store ptr %i.w, ptr %i.s, align 8, !tbaa !20
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 192
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !62   ; 2 uses
@@ -539,7 +546,6 @@ bb.i:                                             ; preds = %bb.h
   br i1 %.not.i, label %_Z17luaF_promoteprotoP7Closure.exit, label %.lr.ph.i.a, !llvm.loop !0
 
 _Z17luaF_promoteprotoP7Closure.exit:              ; preds = %.lr.ph.i.a
-  %4 = getelementptr inbounds nuw i8, ptr %i.d, i64 5
   %i.z = getelementptr inbounds nuw i8, ptr %i.w, i64 6
   %i.aa = load i8, ptr %i.z, align 2, !tbaa !63
   store i8 %i.aa, ptr %4, align 1, !tbaa !64
@@ -653,7 +659,6 @@ bb.q:                                             ; preds = %bb.l
 
 bb.r:                                             ; preds = %bb.q
   %i.cb = load ptr, ptr %i.e, align 8, !tbaa !38  ; 3 uses
-  %5 = getelementptr inbounds i8, ptr %i.cb, i64 -48 ; 2 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.cb, i64 8
   %i.cd = load ptr, ptr %i.cc, align 8, !tbaa !48 ; 2 uses
   %i.ce = load ptr, ptr %i.ao, align 8, !tbaa !37 ; 2 uses
@@ -737,6 +742,7 @@ bb.r:                                             ; preds = %bb.q
 
 ._crit_edge:                                      ; preds = %.lr.ph109.prol.loopexit, %.lr.ph109, %.preheader
   %.189.lcssa = phi ptr [ %.088.lcssa, %.preheader ], [ %.lcssa136.unr, %.lr.ph109.prol.loopexit ], [ %i.dd, %.lr.ph109 ]
+  %5 = getelementptr inbounds i8, ptr %i.cb, i64 -48 ; 2 uses
   store ptr %5, ptr %i.e, align 8, !tbaa !38
   %i.dg = load ptr, ptr %5, align 8, !tbaa !66
   store ptr %i.dg, ptr %i.an, align 8, !tbaa !36
@@ -1139,10 +1145,14 @@ bb.e:                                             ; preds = %bb.d
   %i.ag = getelementptr inbounds nuw i8, ptr %i.af, i64 192
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !62 ; 2 uses
   %.not80 = icmp eq ptr %i.ah, null
-  br i1 %.not80, label %._crit_edge102, label %.lr.ph.i.a
+  br i1 %.not80, label %._crit_edge102, label %.lr.ph.i
 
-.lr.ph.i.a:                                       ; preds = %bb.e, %.lr.ph.i.a
-  %i.ai = phi ptr [ %i.ak, %.lr.ph.i.a ], [ %i.ah, %bb.e ] ; 4 uses
+.lr.ph.i:                                         ; preds = %bb.e
+  %4 = getelementptr inbounds nuw i8, ptr %i.o, i64 5
+  br label %.lr.ph.i.a
+
+.lr.ph.i.a:                                       ; preds = %.lr.ph.i.a, %.lr.ph.i
+  %i.ai = phi ptr [ %i.ah, %.lr.ph.i ], [ %i.ak, %.lr.ph.i.a ] ; 4 uses
   store ptr %i.ai, ptr %i.ae, align 8, !tbaa !20
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 192
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !62 ; 2 uses
@@ -1150,7 +1160,6 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i, label %_Z17luaF_promoteprotoP7Closure.exit, label %.lr.ph.i.a, !llvm.loop !0
 
 _Z17luaF_promoteprotoP7Closure.exit:              ; preds = %.lr.ph.i.a
-  %4 = getelementptr inbounds nuw i8, ptr %i.o, i64 5
   %i.al = getelementptr inbounds nuw i8, ptr %i.ai, i64 6
   %i.am = load i8, ptr %i.al, align 2, !tbaa !63
   store i8 %i.am, ptr %4, align 1, !tbaa !64

@@ -202,16 +202,21 @@ bb.r:                                             ; preds = %.preheader359
   ], !llvm.loop !38
 
 bb.s:                                             ; preds = %bb.s, %.outer
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.s ], [ %5, %.outer ] ; 3 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.s ], [ %i.ex, %.outer ] ; 3 uses
   %i.dm = getelementptr inbounds [8 x i8], ptr %i.cx, i64 %indvars.iv
   %i.dn = load i64, ptr %i.dm, align 8, !tbaa !27
   %i.do = add i64 %i.dn, -144115192370823168
   %i.dp = icmp ult i64 %i.do, -144115188075855872
   %indvars.iv.next = add nsw i64 %indvars.iv, 1
-  br i1 %i.dp, label %bb.s, label %.preheader365.a, !llvm.loop !39
+  br i1 %i.dp, label %bb.s, label %.preheader365, !llvm.loop !39
 
-.preheader365.a:                                  ; preds = %bb.s, %.preheader365.a
-  %indvars.iv509 = phi i64 [ %indvars.iv.next510, %.preheader365.a ], [ %i.ex, %bb.s ] ; 3 uses
+.preheader365:                                    ; preds = %bb.s
+  %4 = sext i32 %.0230.ph to i64                  ; 2 uses
+  %5 = trunc nsw i64 %indvars.iv to i32           ; 2 uses
+  br label %.preheader365.a
+
+.preheader365.a:                                  ; preds = %.preheader365.a, %.preheader365
+  %indvars.iv509 = phi i64 [ %indvars.iv.next510, %.preheader365.a ], [ %4, %.preheader365 ] ; 3 uses
   %i.dq = getelementptr inbounds [8 x i8], ptr %i.cy, i64 %indvars.iv509
   %i.dr = load i64, ptr %i.dq, align 8, !tbaa !27 ; 2 uses
   %i.ds = lshr i64 %i.dr, 32                      ; 2 uses
@@ -222,13 +227,12 @@ bb.s:                                             ; preds = %bb.s, %.outer
   br i1 %i.dv, label %.preheader365.a, label %.preheader363, !llvm.loop !40
 
 .preheader363:                                    ; preds = %.preheader365.a
-  %4 = trunc nsw i64 %indvars.iv to i32           ; 2 uses
   %i.dw = trunc nsw i64 %indvars.iv509 to i32     ; 2 uses
   br label %bb.t
 
 bb.t:                                             ; preds = %.preheader363, %._crit_edge443
   %.5259 = phi i32 [ %.6260, %._crit_edge443 ], [ %.4258.ph, %.preheader363 ]
-  %.0226 = phi i32 [ %.1227.lcssa, %._crit_edge443 ], [ %4, %.preheader363 ] ; 3 uses
+  %.0226 = phi i32 [ %.1227.lcssa, %._crit_edge443 ], [ %5, %.preheader363 ] ; 3 uses
   %.0224 = phi i32 [ %.1225.lcssa, %._crit_edge443 ], [ %i.dw, %.preheader363 ] ; 3 uses
   %i.dx = icmp sgt i32 %.0226, %.0232.ph
   br i1 %i.dx, label %.lr.ph437.preheader, label %.preheader362
@@ -261,7 +265,7 @@ bb.t:                                             ; preds = %.preheader363, %._c
   %i.ef = trunc i64 %i.ee to i32
   %i.eg = lshr i32 %i.ef, 16                      ; 2 uses
   %i.eh = icmp eq i32 %i.eg, 0                    ; 2 uses
-  %i.ei = icmp sgt i64 %indvars.iv.next513, %5
+  %i.ei = icmp sgt i64 %indvars.iv.next513, %i.ex
   %i.ej = select i1 %i.eh, i1 %i.ei, i1 false
   br i1 %i.ej, label %.lr.ph437, label %.preheader362.loopexit, !llvm.loop !41
 
@@ -273,7 +277,7 @@ bb.t:                                             ; preds = %.preheader363, %._c
   %i.em = trunc i64 %i.el to i32
   %i.en = lshr i32 %i.em, 16                      ; 2 uses
   %i.eo = icmp eq i32 %i.en, 0
-  %i.ep = icmp sgt i64 %indvars.iv.next516, %i.ex
+  %i.ep = icmp sgt i64 %indvars.iv.next516, %4
   %i.eq = select i1 %i.eo, i1 %i.ep, i1 false
   br i1 %i.eq, label %.lr.ph442, label %._crit_edge443.loopexit, !llvm.loop !42
 
@@ -299,7 +303,7 @@ bb.u:                                             ; preds = %._crit_edge443
   br i1 %i.eu, label %.thread310, label %.split
 
 .split:                                           ; preds = %bb.u
-  %i.ev = add nsw i32 %4, 1
+  %i.ev = add nsw i32 %5, 1
   %i.ew = add nsw i32 %i.dw, 1
   br label %.outer
 
@@ -307,8 +311,7 @@ bb.u:                                             ; preds = %._crit_edge443
   %.4258.ph = phi i32 [ %.6260, %.split ], [ undef, %bb.p ]
   %.0232.ph = phi i32 [ %i.ev, %.split ], [ 0, %bb.p ] ; 2 uses
   %.0230.ph = phi i32 [ %i.ew, %.split ], [ 0, %bb.p ] ; 2 uses
-  %5 = sext i32 %.0232.ph to i64                  ; 2 uses
-  %i.ex = sext i32 %.0230.ph to i64               ; 2 uses
+  %i.ex = sext i32 %.0232.ph to i64               ; 2 uses
   br label %bb.s
 
 .thread310:                                       ; preds = %bb.u, %bb.r, %bb.o

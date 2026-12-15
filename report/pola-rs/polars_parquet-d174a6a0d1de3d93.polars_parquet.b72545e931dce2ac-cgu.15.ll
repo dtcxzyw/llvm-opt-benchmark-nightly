@@ -205,8 +205,6 @@ bb.c:                                             ; preds = %bb.a
 
 vector.ph:                                        ; preds = %.lr.ph.preheader
   %n.vec = and i64 %i.f, 9223372036854775800      ; 3 uses
-  %3 = shl i64 %n.vec, 2
-  %4 = getelementptr i8, ptr %1, i64 %3
   %vector.recur.init = insertelement <4 x i32> poison, i32 %i.a, i64 3, !dbg !3117
   br label %vector.body, !dbg !3117
 
@@ -231,6 +229,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.o, label %middle.block, label %vector.body, !dbg !3117, !llvm.loop !3100
 
 middle.block:                                     ; preds = %vector.body
+  %3 = shl i64 %n.vec, 2
+  %4 = getelementptr i8, ptr %1, i64 %3
   %bin.rdx = or <4 x i1> %i.n, %i.m, !dbg !3117
   %bin.rdx.fr = freeze <4 x i1> %bin.rdx, !dbg !3117
   %i.p = bitcast <4 x i1> %bin.rdx.fr to i4, !dbg !3117
@@ -633,10 +633,7 @@ vector.ph:                                        ; preds = %.lr.ph.i.i.i.i.preh
   %i.ar = and i64 %i.aq, 3                        ; 2 uses
   %i.as = icmp eq i64 %i.ar, 0
   %i.at = select i1 %i.as, i64 4, i64 %i.ar
-  %n.vec = sub nsw i64 %i.aq, %i.at               ; 4 uses
-  %4 = shl i64 %n.vec, 3
-  %5 = getelementptr i8, ptr %i.aa, i64 %4
-  %i.au = sub i64 %i.ag, %n.vec
+  %i.au = sub nsw i64 %i.aq, %i.at                ; 4 uses
   br label %vector.body, !dbg !12107
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -651,13 +648,19 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x i64> %wide.load, ptr %i.ax, align 4, !dbg !12111, !noalias !12062
   store <2 x i64> %wide.load4, ptr %i.ay, align 4, !dbg !12111, !noalias !12062
   %index.next = add nuw i64 %index, 4, !dbg !12108 ; 2 uses
-  %i.az = icmp eq i64 %index.next, %n.vec, !dbg !12106
-  br i1 %i.az, label %.lr.ph.i.i.i.i.preheader7, label %vector.body, !dbg !12106, !llvm.loop !12004
+  %i.az = icmp eq i64 %index.next, %i.au, !dbg !12106
+  br i1 %i.az, label %.lr.ph.i.i.i.i.preheader7.loopexit, label %vector.body, !dbg !12106, !llvm.loop !12004
 
-.lr.ph.i.i.i.i.preheader7:                        ; preds = %vector.body, %.lr.ph.i.i.i.i.preheader
-  %.sroa.020.029.i.i.i.i.ph = phi ptr [ %i.aa, %.lr.ph.i.i.i.i.preheader ], [ %5, %vector.body ]
-  %.sroa.7.028.i.i.i.i.ph = phi i64 [ 0, %.lr.ph.i.i.i.i.preheader ], [ %n.vec, %vector.body ]
-  %.sroa.10.027.i.i.i.i.ph = phi i64 [ %i.ag, %.lr.ph.i.i.i.i.preheader ], [ %i.au, %vector.body ]
+.lr.ph.i.i.i.i.preheader7.loopexit:               ; preds = %vector.body
+  %4 = shl i64 %i.au, 3
+  %5 = getelementptr i8, ptr %i.aa, i64 %4
+  %6 = sub i64 %i.ag, %i.au
+  br label %.lr.ph.i.i.i.i.preheader7, !dbg !12107
+
+.lr.ph.i.i.i.i.preheader7:                        ; preds = %.lr.ph.i.i.i.i.preheader7.loopexit, %.lr.ph.i.i.i.i.preheader
+  %.sroa.020.029.i.i.i.i.ph = phi ptr [ %i.aa, %.lr.ph.i.i.i.i.preheader ], [ %5, %.lr.ph.i.i.i.i.preheader7.loopexit ]
+  %.sroa.7.028.i.i.i.i.ph = phi i64 [ 0, %.lr.ph.i.i.i.i.preheader ], [ %i.au, %.lr.ph.i.i.i.i.preheader7.loopexit ]
+  %.sroa.10.027.i.i.i.i.ph = phi i64 [ %i.ag, %.lr.ph.i.i.i.i.preheader ], [ %6, %.lr.ph.i.i.i.i.preheader7.loopexit ]
   br label %.lr.ph.i.i.i.i, !dbg !12107
 
 .lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i.i.i.preheader7, %bb.e

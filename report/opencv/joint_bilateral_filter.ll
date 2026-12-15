@@ -204,8 +204,11 @@ bb.c:                                             ; preds = %bb.a
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.af, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !26
   %i.ag = uitofp nneg i32 %i.aa to float
   %i.ah = fdiv float %i.ag, %.sroa.speculated     ; 5 uses
-  %25 = fmul double %4, %4
-  %26 = fdiv double -5.000000e-01, %25
+  %25 = insertelement <2 x double> poison, double %4, i64 0
+  %26 = insertelement <2 x double> %25, double %5, i64 1 ; 2 uses
+  %27 = fmul <2 x double> %26, %26
+  %28 = fdiv <2 x double> splat (double -5.000000e-01), %27 ; 2 uses
+  %29 = extractelement <2 x double> %28, i64 0
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.d
@@ -215,7 +218,7 @@ bb.d:                                             ; preds = %bb.c, %bb.d
   %i.ak = fdiv float %i.aj, %i.ah
   %i.al = fpext float %i.ak to double             ; 2 uses
   %i.am = fmul double %i.al, %i.al
-  %i.an = fmul double %26, %i.am
+  %i.an = fmul double %29, %i.am
   %i.ao = call double @exp(double noundef %i.an) #15
   %i.ap = fptrunc double %i.ao to float
   %i.aq = getelementptr inbounds nuw [4 x i8], ptr %i.ae, i64 %indvars.iv
@@ -225,8 +228,6 @@ bb.d:                                             ; preds = %bb.c, %bb.d
   br i1 %exitcond.not, label %bb.e, label %bb.d, !llvm.loop !103
 
 bb.e:                                             ; preds = %bb.d
-  %27 = fmul double %5, %5
-  %28 = fdiv double -5.000000e-01, %27
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #15
   call void @_ZN2cv3MatC1Ev(ptr noundef nonnull align 8 dereferenceable(208) %10) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #15
@@ -406,6 +407,7 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPimiET_
   %i.cz = mul nuw nsw i32 %3, %3
   %i.da = uitofp nneg i32 %i.cz to double
   %i.db = trunc i64 %i.bp to i32
+  %30 = extractelement <2 x double> %28, i64 1
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.lr.ph, %._crit_edge
@@ -453,7 +455,7 @@ bb.r:                                             ; preds = %.preheader, %bb.t
   br i1 %i.dq, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  %i.dr = fmul double %28, %i.dp
+  %i.dr = fmul double %30, %i.dp
   %i.ds = call double @exp(double noundef %i.dr) #15
   %i.dt = fptrunc double %i.ds to float
   %i.du = sext i32 %.1188 to i64                  ; 2 uses

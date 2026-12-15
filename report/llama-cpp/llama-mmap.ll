@@ -204,11 +204,15 @@ bb.n:                                             ; preds = %bb.m
 
 _ZNSt15__new_allocatorISt4pairImmEE8allocateEmPKv.exit.i.i.i.i: ; preds = %bb.n
   %i.ao = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.am) #28
-          to label %.lr.ph.i.i.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 13 uses
+          to label %.noexc35 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 13 uses
 
-.lr.ph.i.i.i.i.i:                                 ; preds = %_ZNSt15__new_allocatorISt4pairImmEE8allocateEmPKv.exit.i.i.i.i, %.lr.ph.i.i.i.i.i
-  %.09.i.i.i.i.i = phi ptr [ %i.aq, %.lr.ph.i.i.i.i.i ], [ %i.ao, %_ZNSt15__new_allocatorISt4pairImmEE8allocateEmPKv.exit.i.i.i.i ] ; 3 uses
-  %.sroa.04.08.i.i.i.i.i = phi ptr [ %i.ap, %.lr.ph.i.i.i.i.i ], [ %i.aj, %_ZNSt15__new_allocatorISt4pairImmEE8allocateEmPKv.exit.i.i.i.i ] ; 2 uses
+.noexc35:                                         ; preds = %_ZNSt15__new_allocatorISt4pairImmEE8allocateEmPKv.exit.i.i.i.i
+  %6 = getelementptr inbounds nuw i8, ptr %i.ao, i64 %i.am ; 7 uses
+  br label %.lr.ph.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i:                                 ; preds = %.noexc35, %.lr.ph.i.i.i.i.i
+  %.09.i.i.i.i.i = phi ptr [ %i.aq, %.lr.ph.i.i.i.i.i ], [ %i.ao, %.noexc35 ] ; 3 uses
+  %.sroa.04.08.i.i.i.i.i = phi ptr [ %i.ap, %.lr.ph.i.i.i.i.i ], [ %i.aj, %.noexc35 ] ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.09.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.04.08.i.i.i.i.i, i64 16, i1 false)
   %i.ap = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i, i64 16 ; 2 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i, i64 16 ; 4 uses
@@ -216,7 +220,6 @@ _ZNSt15__new_allocatorISt4pairImmEE8allocateEmPKv.exit.i.i.i.i: ; preds = %bb.n
   br i1 %.not.i.i.i.i.i, label %bb.o, label %.lr.ph.i.i.i.i.i, !llvm.loop !98
 
 bb.o:                                             ; preds = %.lr.ph.i.i.i.i.i
-  %6 = getelementptr inbounds nuw i8, ptr %i.ao, i64 %i.am ; 7 uses
   %i.ar = load ptr, ptr %1, align 8, !tbaa !11
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 56
   %i.at = load i64, ptr %i.as, align 8, !tbaa !25

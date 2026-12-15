@@ -205,10 +205,10 @@ bb.c:                                             ; preds = %._crit_edge62.split
   %i.db = zext i32 %i.bb to i64                   ; 2 uses
   %min.iters.check = icmp ult i32 %i.bb, 4
   %n.vec = and i64 %i.db, 4294967292              ; 4 uses
-  %1 = trunc nuw i64 %n.vec to i32
-  %2 = mul nuw nsw i64 %n.vec, 12
   %broadcast.splatinsert86 = insertelement <4 x float> poison, float %i.da, i64 0
   %broadcast.splat87 = shufflevector <4 x float> %broadcast.splatinsert86, <4 x float> poison, <4 x i32> zeroinitializer
+  %1 = trunc nuw i64 %n.vec to i32
+  %2 = mul nuw nsw i64 %n.vec, 12
   %cmp.n = icmp eq i64 %n.vec, %i.db
   br label %.preheader.i
 
@@ -220,7 +220,6 @@ bb.c:                                             ; preds = %._crit_edge62.split
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader.i
-  %3 = getelementptr i8, ptr %.02429.i, i64 %2    ; 2 uses
   %broadcast.splatinsert = insertelement <4 x float> poison, float %i.dd, i64 0
   %broadcast.splat = shufflevector <4 x float> %broadcast.splatinsert, <4 x float> poison, <4 x i32> zeroinitializer
   br label %vector.body
@@ -241,6 +240,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.di, label %middle.block, label %vector.body, !llvm.loop !57
 
 middle.block:                                     ; preds = %vector.body
+  %3 = getelementptr i8, ptr %.02429.i, i64 %2    ; 2 uses
   br i1 %cmp.n, label %._crit_edge.i, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader.i, %middle.block
@@ -448,11 +448,17 @@ bb.a:
   %i.bz = uitofp i32 %.04565 to float             ; 2 uses
   br i1 %min.iters.check, label %_ZN10aiVector3tIfEdVEf.exit.i.preheader, label %vector.memcheck
 
-_ZN10aiVector3tIfEdVEf.exit.i.preheader:          ; preds = %vector.body, %vector.memcheck, %.preheader
-  %.04459.ph = phi i32 [ 0, %vector.memcheck ], [ 0, %.preheader ], [ %i.bw, %vector.body ]
-  %.158.ph = phi ptr [ %.04664, %vector.memcheck ], [ %.04664, %.preheader ], [ %1, %vector.body ]
-  %.14857.ph = phi ptr [ %.04763, %vector.memcheck ], [ %.04763, %.preheader ], [ %2, %vector.body ]
-  %.15056.ph = phi ptr [ %.04962, %vector.memcheck ], [ %.04962, %.preheader ], [ %3, %vector.body ]
+_ZN10aiVector3tIfEdVEf.exit.i.preheader.loopexit: ; preds = %vector.body
+  %1 = getelementptr i8, ptr %.04664, i64 %i.bx
+  %2 = getelementptr i8, ptr %.04763, i64 %i.by
+  %3 = getelementptr i8, ptr %.04962, i64 %i.by
+  br label %_ZN10aiVector3tIfEdVEf.exit.i.preheader
+
+_ZN10aiVector3tIfEdVEf.exit.i.preheader:          ; preds = %_ZN10aiVector3tIfEdVEf.exit.i.preheader.loopexit, %vector.memcheck, %.preheader
+  %.04459.ph = phi i32 [ 0, %vector.memcheck ], [ 0, %.preheader ], [ %i.bw, %_ZN10aiVector3tIfEdVEf.exit.i.preheader.loopexit ]
+  %.158.ph = phi ptr [ %.04664, %vector.memcheck ], [ %.04664, %.preheader ], [ %1, %_ZN10aiVector3tIfEdVEf.exit.i.preheader.loopexit ]
+  %.14857.ph = phi ptr [ %.04763, %vector.memcheck ], [ %.04763, %.preheader ], [ %2, %_ZN10aiVector3tIfEdVEf.exit.i.preheader.loopexit ]
+  %.15056.ph = phi ptr [ %.04962, %vector.memcheck ], [ %.04962, %.preheader ], [ %3, %_ZN10aiVector3tIfEdVEf.exit.i.preheader.loopexit ]
   br label %_ZN10aiVector3tIfEdVEf.exit.i
 
 vector.memcheck:                                  ; preds = %.preheader
@@ -482,9 +488,6 @@ vector.memcheck:                                  ; preds = %.preheader
   br i1 %conflict.rdx122, label %_ZN10aiVector3tIfEdVEf.exit.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %1 = getelementptr i8, ptr %.04664, i64 %i.bx
-  %2 = getelementptr i8, ptr %.04763, i64 %i.by
-  %3 = getelementptr i8, ptr %.04962, i64 %i.by
   %i.ce = load float, ptr %i.bj, align 1, !alias.scope !71
   %broadcast.splatinsert = insertelement <4 x float> poison, float %i.ce, i64 0
   %broadcast.splat = shufflevector <4 x float> %broadcast.splatinsert, <4 x float> poison, <4 x i32> zeroinitializer ; 2 uses
@@ -572,7 +575,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %vec.ind.next = add nuw <4 x i32> %vec.ind, splat (i32 4)
   %i.el = icmp eq i64 %index.next, %n.vec
-  br i1 %i.el, label %_ZN10aiVector3tIfEdVEf.exit.i.preheader, label %vector.body, !llvm.loop !65
+  br i1 %i.el, label %_ZN10aiVector3tIfEdVEf.exit.i.preheader.loopexit, label %vector.body, !llvm.loop !65
 
 ._crit_edge66.split:                              ; preds = %._crit_edge, %.preheader.lr.ph, %.loopexit
   %i.em = getelementptr inbounds nuw i8, ptr %i.c, i64 48
@@ -660,10 +663,10 @@ bb.b:                                             ; preds = %._crit_edge66.split
   %i.gn = zext i32 %i.bb to i64                   ; 2 uses
   %min.iters.check138 = icmp ult i32 %i.bb, 4
   %n.vec140 = and i64 %i.gn, 4294967292           ; 4 uses
-  %4 = trunc nuw i64 %n.vec140 to i32
-  %5 = mul nuw nsw i64 %n.vec140, 12
   %broadcast.splatinsert143 = insertelement <4 x float> poison, float %i.gm, i64 0
   %broadcast.splat144 = shufflevector <4 x float> %broadcast.splatinsert143, <4 x float> poison, <4 x i32> zeroinitializer
+  %4 = trunc nuw i64 %n.vec140 to i32
+  %5 = mul nuw nsw i64 %n.vec140, 12
   %cmp.n = icmp eq i64 %n.vec140, %i.gn
   br label %.preheader.i
 
@@ -675,7 +678,6 @@ bb.b:                                             ; preds = %._crit_edge66.split
   br i1 %min.iters.check138, label %scalar.ph137.preheader, label %vector.ph139
 
 vector.ph139:                                     ; preds = %.preheader.i
-  %6 = getelementptr i8, ptr %.02429.i, i64 %5    ; 2 uses
   %broadcast.splatinsert141 = insertelement <4 x float> poison, float %i.gp, i64 0
   %broadcast.splat142 = shufflevector <4 x float> %broadcast.splatinsert141, <4 x float> poison, <4 x i32> zeroinitializer
   br label %vector.body145
@@ -696,6 +698,7 @@ vector.body145:                                   ; preds = %vector.body145, %ve
   br i1 %i.gu, label %middle.block152, label %vector.body145, !llvm.loop !68
 
 middle.block152:                                  ; preds = %vector.body145
+  %6 = getelementptr i8, ptr %.02429.i, i64 %5    ; 2 uses
   br i1 %cmp.n, label %._crit_edge.i, label %scalar.ph137.preheader
 
 scalar.ph137.preheader:                           ; preds = %.preheader.i, %middle.block152
@@ -1098,10 +1101,10 @@ bb.b:                                             ; preds = %bb.a
   %i.s = zext i32 %1 to i64                       ; 2 uses
   %min.iters.check = icmp ult i32 %1, 4
   %n.vec = and i64 %i.s, 4294967292               ; 4 uses
-  %3 = trunc nuw i64 %n.vec to i32
-  %4 = mul nuw nsw i64 %n.vec, 12
   %broadcast.splatinsert35 = insertelement <4 x float> poison, float %i.r, i64 0
   %broadcast.splat36 = shufflevector <4 x float> %broadcast.splatinsert35, <4 x float> poison, <4 x i32> zeroinitializer
+  %3 = trunc nuw i64 %n.vec to i32
+  %4 = mul nuw nsw i64 %n.vec, 12
   %cmp.n = icmp eq i64 %n.vec, %i.s
   br label %.preheader
 
@@ -1113,7 +1116,6 @@ bb.b:                                             ; preds = %bb.a
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader
-  %5 = getelementptr i8, ptr %.02429, i64 %4      ; 2 uses
   %broadcast.splatinsert = insertelement <4 x float> poison, float %i.u, i64 0
   %broadcast.splat = shufflevector <4 x float> %broadcast.splatinsert, <4 x float> poison, <4 x i32> zeroinitializer
   br label %vector.body
@@ -1134,6 +1136,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.z, label %middle.block, label %vector.body, !llvm.loop !85
 
 middle.block:                                     ; preds = %vector.body
+  %5 = getelementptr i8, ptr %.02429, i64 %4      ; 2 uses
   br i1 %cmp.n, label %._crit_edge, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader, %middle.block
