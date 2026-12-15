@@ -202,7 +202,7 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 4 uses
   %i.c = alloca [24 x i8], align 8                ; 5 uses
   %i.d = alloca [32 x i8], align 8                ; 13 uses
-  %i.e = alloca [168 x i8], align 8               ; 13 uses
+  %i.e = alloca [168 x i8], align 16              ; 12 uses
   %i.f = alloca [32 x i8], align 8                ; 5 uses
   %.sroa.513 = alloca [24 x i8], align 8          ; 6 uses
   %i.g = alloca [32 x i8], align 8                ; 15 uses
@@ -307,14 +307,12 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.k
   %.sroa.620.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.620.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(24) %i.c, i64 24, i1 false)
-  %3 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 0, ptr %3, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %.sroa.620.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(24) %i.c, i64 24, i1 false)
   %.sroa.418.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.418.0..sroa_idx, align 8
+  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.418.0..sroa_idx, align 16
   %.sroa.519.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   store i64 0, ptr %.sroa.519.0..sroa_idx, align 8
-  store i64 -9223372036854775789, ptr %i.e, align 8
+  store <2 x i64> <i64 -9223372036854775789, i64 0>, ptr %i.e, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   br label %bb.n
 
@@ -323,7 +321,7 @@ bb.n:                                             ; preds = %bb.m, %bb.af, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.030)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.030, ptr noundef nonnull align 8 dereferenceable(48) %1, i64 48, i1 false)
   %.sroa.030.48..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.030, i64 48
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(168) %.sroa.030.48..sroa_idx, ptr noundef nonnull align 8 dereferenceable(168) %i.e, i64 168, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(168) %.sroa.030.48..sroa_idx, ptr noundef nonnull align 16 dereferenceable(168) %i.e, i64 168, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %0, ptr noundef nonnull align 8 dereferenceable(216) %.sroa.030, i64 216, i1 false)
   %.sroa.531.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 216
   store i32 %.sroa.036.0.copyload, ptr %.sroa.531.0..sroa_idx, align 8
@@ -432,11 +430,11 @@ bb.ad:                                            ; preds = %bb.ac
 bb.ae:                                            ; preds = %bb.ac
   %.sroa.548.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %.sroa.529.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(136) %.sroa.529.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(136) %.sroa.548.0..sroa_idx, i64 136, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(136) %.sroa.529.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(136) %.sroa.548.0..sroa_idx, i64 136, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %.sroa.428.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.428.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.623, i64 24, i1 false)
-  store i64 %i.ar, ptr %i.e, align 8
+  store i64 %i.ar, ptr %i.e, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.623)
   %i.av = load i64, ptr %i.d, align 8, !range !1127, !noundef !5
   %.not50 = icmp eq i64 %i.av, -2

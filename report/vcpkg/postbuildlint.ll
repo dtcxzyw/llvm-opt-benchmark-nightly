@@ -205,7 +205,7 @@ define internal fastcc void @_ZN5vcpkgL26get_printable_architectureB5cxx11ERKNS_
 bb.a:
   %i.a = alloca [10 x i8], align 1                ; 7 uses
   %i.b = alloca i64, align 8                      ; 5 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 34 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 32 uses
   store ptr %i.c, ptr %0, align 8, !tbaa !98
   switch i16 %.0.val, label %bb.ae [
     i16 0, label %bb.b
@@ -393,17 +393,15 @@ bb.r:                                             ; preds = %bb.a
   br label %bb.ai
 
 bb.s:                                             ; preds = %bb.a
-  store i64 3617284912206539122, ptr %i.c, align 8
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.aq, align 8, !tbaa !99
+  store <2 x i64> <i64 8, i64 3617284912206539122>, ptr %i.aq, align 8
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.ar, align 8, !tbaa !45
   br label %bb.ai
 
 bb.t:                                             ; preds = %bb.a
-  store i64 3762244525212526962, ptr %i.c, align 8
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 8, ptr %i.as, align 8, !tbaa !99
+  store <2 x i64> <i64 8, i64 3762244525212526962>, ptr %i.as, align 8
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 0, ptr %i.at, align 8, !tbaa !45
   br label %bb.ai

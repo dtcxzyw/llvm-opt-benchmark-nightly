@@ -202,11 +202,9 @@ bb.a:
   %.0..0..0..0..0..0..0..0..i.i = load volatile ptr, ptr %i.a, align 8, !tbaa !118
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.d = tail call i64 @rb_wb_protected_newobj_of(ptr noundef %.0..0..0..0..0..0..0..0..i.i, i64 noundef %0, i64 noundef 14, i32 noundef 0, i64 noundef 32) #17 ; 3 uses
-  %i.e = inttoptr i64 %i.d to ptr                 ; 2 uses
-  %1 = getelementptr i8, ptr %i.e, i64 16
-  store i64 1, ptr %1, align 8, !tbaa !102
-  %i.f = getelementptr i8, ptr %i.e, i64 24
-  store i64 1, ptr %i.f, align 8, !tbaa !102
+  %i.e = inttoptr i64 %i.d to ptr
+  %i.f = getelementptr i8, ptr %i.e, i64 16
+  store <2 x i64> splat (i64 1), ptr %i.f, align 8, !tbaa !102
   tail call void @rb_obj_freeze_inline(i64 noundef %i.d) #17
   ret i64 %i.d
 }

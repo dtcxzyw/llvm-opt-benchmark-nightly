@@ -132,7 +132,7 @@ bb.a:
   %i.j = alloca [112 x i8], align 8               ; 13 uses
   %i.k = alloca [48 x i8], align 8                ; 13 uses
   %i.l = alloca [24 x i8], align 8                ; 13 uses
-  %i.m = alloca [64 x i8], align 8                ; 10 uses
+  %i.m = alloca [64 x i8], align 16               ; 9 uses
   %.sroa.12 = alloca [7 x i8], align 1            ; 6 uses
   %.sroa.14 = alloca [24 x i8], align 8           ; 4 uses
   %i.n = alloca [8 x i8], align 8                 ; 4 uses
@@ -535,15 +535,13 @@ bb.an:                                            ; preds = %_RNvMs_NtNtCsi68uqY
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.0..sroa_idx, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.12, i64 7, i1 false)
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.m, i64 40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.7.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.14, i64 24, i1 false)
-  store i64 1, ptr %i.m, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  store i64 1, ptr %4, align 8
+  store <2 x i64> splat (i64 1), ptr %i.m, align 16
   %i.bx = getelementptr inbounds nuw i8, ptr %i.m, i64 16 ; 2 uses
-  store i64 %.sroa.0.0.copyload6, ptr %i.bx, align 8
+  store i64 %.sroa.0.0.copyload6, ptr %i.bx, align 16
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.m, i64 24
   store i8 %.sroa.8.0.copyload8, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.m, i64 32
-  store i64 %.sroa.1211.0.copyload13, ptr %.sroa.6.0..sroa_idx, align 8
+  store i64 %.sroa.1211.0.copyload13, ptr %.sroa.6.0..sroa_idx, align 16
   call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #28, !noalias !97
   %i.by = call noundef align 8 dereferenceable_or_null(64) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef 64, i64 noundef 8) #28, !noalias !97 ; 3 uses
   %i.bz = icmp eq ptr %i.by, null
@@ -569,7 +567,7 @@ bb.aq:                                            ; preds = %bb.ap
   unreachable
 
 _RNvMNtCsexYYUdYSQU6_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCsi68uqYEhoRA_5gimli4read6abbrev13AbbreviationsEE3newCsjhlb6SMKfKY_14simple_convert.exit: ; preds = %bb.an
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.by, ptr noundef nonnull align 8 dereferenceable(64) %i.m, i64 64, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.by, ptr noundef nonnull align 16 dereferenceable(64) %i.m, i64 64, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.by, ptr %i.cc, align 8

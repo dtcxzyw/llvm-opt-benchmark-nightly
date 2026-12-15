@@ -204,7 +204,7 @@ bb.bh:                                            ; preds = %_RNvMs4_NtCscdodAO9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !noalias !669
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !669
   call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #27, !noalias !669
-  %i.jr = call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef 24, i64 noundef 8) #27, !noalias !669 ; 5 uses
+  %i.jr = call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef 24, i64 noundef 8) #27, !noalias !669 ; 4 uses
   %i.js = icmp eq ptr %i.jr, null
   br i1 %i.js, label %bb.bi, label %_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit75.i.i.i.i.i, !prof !8
 
@@ -217,9 +217,7 @@ bb.bi:                                            ; preds = %bb.bh
 
 _RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit75.i.i.i.i.i: ; preds = %bb.bh
   %i.jt = add nsw i64 %i.jh, -1
-  store i64 1, ptr %i.jr, align 8, !noalias !669
-  %.sroa.45.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.jr, i64 8
-  store i64 1, ptr %.sroa.45.0..sroa_idx.i.i.i.i.i, align 8, !noalias !669
+  store <2 x i64> splat (i64 1), ptr %i.jr, align 8, !noalias !669
   %.sroa.56.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.jr, i64 16
   store i64 %i.jt, ptr %.sroa.56.0..sroa_idx.i.i.i.i.i, align 8, !noalias !669
   store i64 1, ptr %i.q, align 8, !noalias !669

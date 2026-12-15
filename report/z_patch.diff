@@ -1,0 +1,465 @@
+diff --git a/llvm/include/llvm/Analysis/TargetTransformInfo.h b/llvm/include/llvm/Analysis/TargetTransformInfo.h
+index d996e20f4a9d1..ec6b21d285ef3 100644
+--- a/llvm/include/llvm/Analysis/TargetTransformInfo.h
++++ b/llvm/include/llvm/Analysis/TargetTransformInfo.h
+@@ -1836,6 +1836,13 @@ class TargetTransformInfo {
+                   OperandValueInfo OpdInfo = {OK_AnyValue, OP_None},
+                   const Instruction *I = nullptr) const;
+ 
++  /// Return the cost of the vector store replacing consecutive stores of
++  /// \p StoredValues. Targets can use the original values to account for
++  /// immediate operands that would be lost by vectorization.
++  LLVM_ABI InstructionCost getVectorizedStoreCost(
++      Type *VecTy, Align Alignment, unsigned AddressSpace,
++      TargetCostKind CostKind, ArrayRef<Value *> StoredValues) const;
++
+   /// \return The cost of the interleaved memory operation.
+   /// \p Opcode is the memory operation code
+   /// \p VecTy is the vector type of the interleaved access.
+diff --git a/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h b/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
+index 6988bbc1ff40a..f885fc9b43524 100644
+--- a/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
++++ b/llvm/include/llvm/Analysis/TargetTransformInfoImpl.h
+@@ -945,6 +945,15 @@ class LLVM_ABI TargetTransformInfoImplBase {
+     return 1;
+   }
+ 
++  virtual InstructionCost
++  getVectorizedStoreCost(Type *VecTy, Align Alignment, unsigned AddressSpace,
++                         TTI::TargetCostKind CostKind,
++                         ArrayRef<Value *> StoredValues) const {
++    return getMemoryOpCost(Instruction::Store, VecTy, Alignment, AddressSpace,
++                           CostKind, TTI::getOperandInfo(StoredValues),
++                           /*I=*/nullptr);
++  }
++
+   virtual InstructionCost getInterleavedMemoryOpCost(
+       unsigned Opcode, Type *VecTy, unsigned Factor, ArrayRef<unsigned> Indices,
+       Align Alignment, unsigned AddressSpace, TTI::TargetCostKind CostKind,
+diff --git a/llvm/lib/Analysis/TargetTransformInfo.cpp b/llvm/lib/Analysis/TargetTransformInfo.cpp
+index 7e50af2b11ba4..953ecd33df036 100644
+--- a/llvm/lib/Analysis/TargetTransformInfo.cpp
++++ b/llvm/lib/Analysis/TargetTransformInfo.cpp
+@@ -1388,6 +1388,16 @@ InstructionCost TargetTransformInfo::getMemoryOpCost(
+   return Cost;
+ }
+ 
++InstructionCost TargetTransformInfo::getVectorizedStoreCost(
++    Type *VecTy, Align Alignment, unsigned AddressSpace,
++    TTI::TargetCostKind CostKind, ArrayRef<Value *> StoredValues) const {
++  assert(!StoredValues.empty() && "Expected stored values");
++  InstructionCost Cost = TTIImpl->getVectorizedStoreCost(
++      VecTy, Alignment, AddressSpace, CostKind, StoredValues);
++  assert(Cost >= 0 && "TTI should not produce negative costs!");
++  return Cost;
++}
++
+ InstructionCost TargetTransformInfo::getInterleavedMemoryOpCost(
+     unsigned Opcode, Type *VecTy, unsigned Factor, ArrayRef<unsigned> Indices,
+     Align Alignment, unsigned AddressSpace, TTI::TargetCostKind CostKind,
+diff --git a/llvm/lib/Target/X86/X86TargetTransformInfo.cpp b/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
+index e973d566a83bc..cc1d102b1aa57 100644
+--- a/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
++++ b/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
+@@ -5927,8 +5927,11 @@ InstructionCost X86TTIImpl::getMemoryOpCost(unsigned Opcode, Type *Src,
+ 
+   InstructionCost Cost = 0;
+ 
+-  // Add a cost for constant load to vector.
+-  if (Opcode == Instruction::Store && OpInfo.isConstant())
++  // For vectors at least one XMM register wide, assume constant pool loads
++  // can overlap independent stores. Smaller vectors may use scalar stores.
++  const unsigned XMMBits = 128;
++  if (Opcode == Instruction::Store && OpInfo.isConstant() &&
++      (!VTy || DL.getTypeSizeInBits(VTy) < XMMBits))
+     Cost += getMemoryOpCost(Instruction::Load, Src, DL.getABITypeAlign(Src),
+                             /*AddressSpace=*/0, CostKind, OpInfo);
+ 
+@@ -5956,7 +5959,6 @@ InstructionCost X86TTIImpl::getMemoryOpCost(unsigned Opcode, Type *Src,
+   const int MaxLegalOpSizeBytes = divideCeil(LT.second.getSizeInBits(), 8);
+ 
+   // Note that even if we can store 64 bits of an XMM, we still operate on XMM.
+-  const unsigned XMMBits = 128;
+   if (XMMBits % EltTyBits != 0)
+     // Vector size must be a multiple of the element size. I.e. no padding.
+     return BaseT::getMemoryOpCost(Opcode, Src, Alignment, AddressSpace,
+@@ -6076,6 +6078,36 @@ InstructionCost X86TTIImpl::getMemoryOpCost(unsigned Opcode, Type *Src,
+   return Cost;
+ }
+ 
++InstructionCost X86TTIImpl::getVectorizedStoreCost(
++    Type *VecTy, Align Alignment, unsigned AddressSpace,
++    TTI::TargetCostKind CostKind, ArrayRef<Value *> StoredValues) const {
++  InstructionCost Cost = BaseT::getVectorizedStoreCost(
++      VecTy, Alignment, AddressSpace, CostKind, StoredValues);
++
++  // If both i64 values fit the sign-extended immediate of MOV64mi32,
++  // replacing the stores with a constant pool load and an XMM store saves
++  // no instructions and introduces a load-to-store dependency. Charge the
++  // load in this case. Splats may be materialized without a load.
++  auto *VTy = dyn_cast<FixedVectorType>(VecTy);
++  if (CostKind != TTI::TCK_RecipThroughput || !ST->is64Bit() ||
++      !ST->hasSSE2() || !VTy || VTy->getNumElements() != 2 ||
++      !VTy->getElementType()->isIntegerTy(64) || StoredValues.size() != 2 ||
++      StoredValues[0] == StoredValues[1])
++    return Cost;
++
++  for (Value *V : StoredValues) {
++    auto *CI = dyn_cast<ConstantInt>(V);
++    if (!CI || CI->getType() != VTy->getElementType() ||
++        getIntImmCostInst(Instruction::Store, 0, CI->getValue(), CI->getType(),
++                          CostKind) != TTI::TCC_Free)
++      return Cost;
++  }
++
++  return Cost + getMemoryOpCost(Instruction::Load, VecTy,
++                                DL.getABITypeAlign(VecTy), /*AddressSpace=*/0,
++                                CostKind);
++}
++
+ InstructionCost
+ X86TTIImpl::getMemIntrinsicInstrCost(const MemIntrinsicCostAttributes &MICA,
+                                      TTI::TargetCostKind CostKind) const {
+diff --git a/llvm/lib/Target/X86/X86TargetTransformInfo.h b/llvm/lib/Target/X86/X86TargetTransformInfo.h
+index 502d7a9bc4536..9ae574b450ac1 100644
+--- a/llvm/lib/Target/X86/X86TargetTransformInfo.h
++++ b/llvm/lib/Target/X86/X86TargetTransformInfo.h
+@@ -113,6 +113,10 @@ class X86TTIImpl final : public BasicTTIImplBase<X86TTIImpl> {
+       TTI::OperandValueInfo OpInfo = {TTI::OK_AnyValue, TTI::OP_None},
+       const Instruction *I = nullptr) const override;
+   InstructionCost
++  getVectorizedStoreCost(Type *VecTy, Align Alignment, unsigned AddressSpace,
++                         TTI::TargetCostKind CostKind,
++                         ArrayRef<Value *> StoredValues) const override;
++  InstructionCost
+   getMemIntrinsicInstrCost(const MemIntrinsicCostAttributes &MICA,
+                            TTI::TargetCostKind CostKind) const override;
+   InstructionCost getMaskedMemoryOpCost(const MemIntrinsicCostAttributes &MICA,
+diff --git a/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp b/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
+index ee106dc50ee9f..df149d89fb07a 100644
+--- a/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
++++ b/llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp
+@@ -15622,9 +15622,9 @@ void BoUpSLP::transformNodes() {
+         inversePermutation(E.ReorderIndices, Mask);
+         auto *BaseSI = cast<StoreInst>(E.Scalars.back());
+         InstructionCost OriginalVecCost =
+-            TTI->getMemoryOpCost(Instruction::Store, VecTy, BaseSI->getAlign(),
+-                                 BaseSI->getPointerAddressSpace(), CostKind,
+-                                 TTI::getOperandInfo(E.getOperand(0))) +
++            TTI->getVectorizedStoreCost(VecTy, BaseSI->getAlign(),
++                                        BaseSI->getPointerAddressSpace(),
++                                        CostKind, E.getOperand(0)) +
+             getShuffleCost(*TTI, TTI::SK_Reverse, VecTy, CostKind, Mask);
+         Type *StrideTy = DL->getIndexType(BaseSI->getPointerOperandType());
+         InstructionCost StridedCost = TTI->getMemIntrinsicInstrCost(
+@@ -18823,10 +18823,9 @@ BoUpSLP::getEntryCost(const TreeEntry *E, ArrayRef<Value *> VectorizedVals,
+               Instruction::Store, VecTy, Factor, {}, BaseSI->getAlign(),
+               BaseSI->getPointerAddressSpace(), CostKind);
+         } else {
+-          TTI::OperandValueInfo OpInfo = TTI::getOperandInfo(E->getOperand(0));
+-          VecStCost = TTI->getMemoryOpCost(
+-              Instruction::Store, VecTy, BaseSI->getAlign(),
+-              BaseSI->getPointerAddressSpace(), CostKind, OpInfo);
++          VecStCost = TTI->getVectorizedStoreCost(
++              VecTy, BaseSI->getAlign(), BaseSI->getPointerAddressSpace(),
++              CostKind, E->getOperand(0));
+         }
+       }
+       return VecStCost + CommonCost;
+diff --git a/llvm/test/Analysis/CostModel/X86/store-constant.ll b/llvm/test/Analysis/CostModel/X86/store-constant.ll
+new file mode 100644
+index 0000000000000..4260c8e8b6b53
+--- /dev/null
++++ b/llvm/test/Analysis/CostModel/X86/store-constant.ll
+@@ -0,0 +1,44 @@
++; NOTE: Assertions have been autogenerated by utils/update_analyze_test_checks.py UTC_ARGS: --version 6
++; RUN: opt < %s -passes="print<cost-model>" -disable-output -cost-kind=all -mtriple=x86_64-- -mcpu=skylake 2>&1 | FileCheck %s --check-prefix=AVX2
++; RUN: opt < %s -passes="print<cost-model>" -disable-output -cost-kind=all -mtriple=x86_64-- -mcpu=skylake-avx512 2>&1 | FileCheck %s --check-prefix=AVX512
++
++define void @store_constants(ptr %p, <2 x i64> %v) {
++; AVX2-LABEL: 'store_constants'
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store double 3.250000e+00, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store i64 4294967297, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <2 x i32> <i32 1, i32 2>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> %v, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> <i64 0, i64 1>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> <i64 4294967297, i64 12884901889>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store <4 x float> splat (float 1.500000e+00), ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store <4 x i64> <i64 1, i64 2, i64 3, i64 4>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7, i64 8>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> splat (i64 4294967297), ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX512-LABEL: 'store_constants'
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store double 3.250000e+00, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store i64 4294967297, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <2 x i32> <i32 1, i32 2>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> %v, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> <i64 0, i64 1>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> <i64 4294967297, i64 12884901889>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <4 x float> splat (float 1.500000e+00), ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <4 x i64> <i64 1, i64 2, i64 3, i64 4>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <8 x i64> <i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7, i64 8>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <8 x i64> splat (i64 4294967297), ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++  store double 3.250000e+00, ptr %p, align 8
++  store i64 4294967297, ptr %p, align 8
++  store <2 x i32> <i32 1, i32 2>, ptr %p, align 8
++  store <2 x i64> %v, ptr %p, align 8
++  ; An existing vector store has no scalar immediate operands to lose.
++  store <2 x i64> <i64 0, i64 1>, ptr %p, align 8
++  store <2 x i64> <i64 4294967297, i64 12884901889>, ptr %p, align 8
++  store <4 x float> splat (float 1.500000e+00), ptr %p, align 8
++  store <4 x i64> <i64 1, i64 2, i64 3, i64 4>, ptr %p, align 8
++  store <8 x i64> <i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7, i64 8>, ptr %p, align 8
++  store <8 x i64> splat (i64 4294967297), ptr %p, align 8
++  ret void
++}
+diff --git a/llvm/test/Transforms/LoopVectorize/X86/pointer-runtime-checks-unprofitable.ll b/llvm/test/Transforms/LoopVectorize/X86/pointer-runtime-checks-unprofitable.ll
+index 1ae81af9c00df..26601cde18969 100644
+--- a/llvm/test/Transforms/LoopVectorize/X86/pointer-runtime-checks-unprofitable.ll
++++ b/llvm/test/Transforms/LoopVectorize/X86/pointer-runtime-checks-unprofitable.ll
+@@ -11,11 +11,11 @@ target triple = "x86_64-unknown-linux"
+ define void @test(ptr nocapture %A, ptr nocapture %B, ptr nocapture %C, ptr nocapture %D, ptr nocapture %E) {
+ 
+ ; CHECK: Calculating cost of runtime checks:
+-; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %A, i64 128
+-; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %B, i64 128
+-; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %E, i64 128
+-; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %C, i64 128
+-; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %D, i64 128
++; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %A, i64 64
++; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %B, i64 64
++; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %E, i64 64
++; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %C, i64 64
++; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %D, i64 64
+ ; CHECK-NEXT:  1  for   {{.+}} = icmp ult ptr
+ ; CHECK-NEXT:  1  for   {{.+}} = icmp ult ptr
+ ; CHECK-NEXT:  1  for   {{.+}} = and i1
+@@ -53,7 +53,7 @@ define void @test(ptr nocapture %A, ptr nocapture %B, ptr nocapture %C, ptr noca
+ ; CHECK-NEXT:  1  for   {{.+}} = or i1
+ ; CHECK-NEXT: Total cost of runtime checks: 35
+ 
+-; CHECK: LV: Vectorization is not beneficial: expected trip count < minimum profitable VF (16 < 24)
++; CHECK: LV: Vectorization is not beneficial: expected trip count < minimum profitable VF (8 < 15)
+ ;
+ ; CHECK-LABEL: @test(
+ ; CHECK-NEXT: entry:
+@@ -90,7 +90,7 @@ for.body:
+   %gep.E = getelementptr inbounds double, ptr %E, i64 %iv
+   store double %mul.3, ptr %gep.E, align 4
+   %iv.next = add i64 %iv, 1
+-  %exitcond = icmp eq i64 %iv.next, 16
++  %exitcond = icmp eq i64 %iv.next, 8
+   br i1 %exitcond, label %for.end, label %for.body
+ 
+ for.end:
+diff --git a/llvm/test/Transforms/SLPVectorizer/X86/store-constant-pairs.ll b/llvm/test/Transforms/SLPVectorizer/X86/store-constant-pairs.ll
+new file mode 100644
+index 0000000000000..70a201d712bf4
+--- /dev/null
++++ b/llvm/test/Transforms/SLPVectorizer/X86/store-constant-pairs.ll
+@@ -0,0 +1,154 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --no-generate-body-for-unused-prefixes --version 6
++; RUN: opt < %s -S -passes=slp-vectorizer -mtriple=x86_64-- -mcpu=x86-64 | FileCheck %s
++; RUN: opt < %s -passes=slp-vectorizer -mtriple=x86_64-- -mcpu=x86-64-v4 \
++; RUN:   -slp-threshold=-1 -pass-remarks-output=- -disable-output | FileCheck %s --check-prefix=YAML
++; RUN: opt < %s -passes=slp-vectorizer -mtriple=x86_64-- -mcpu=znver4 \
++; RUN:   -slp-threshold=-1 -pass-remarks-output=- -disable-output | FileCheck %s --check-prefix=YAML
++
++; The reported cost is vector cost minus scalar cost. Use a negative
++; threshold to get remarks even when both immediates fold and the costs tie.
++; YAML-LABEL: Function: store_i64_pair
++; YAML:       Cost: '-1'
++; YAML-LABEL: Function: store_i64_small_pair
++; YAML:       Cost: '0'
++; YAML-LABEL: Function: store_i64_triple
++; YAML:       Cost: '0'
++; YAML-LABEL: Function: store_i64_signed_limits
++; YAML:       Cost: '0'
++; YAML-LABEL: Function: store_i64_above_limit
++; YAML:       Cost: '-1'
++; YAML-LABEL: Function: store_i64_below_limit
++; YAML:       Cost: '-1'
++; YAML-LABEL: Function: store_i64_splat
++; YAML:       Cost: '-1'
++
++; Neither constant fits the sign-extended immediate of a scalar i64 store.
++define void @store_i64_pair(ptr %p) {
++; CHECK-LABEL: define void @store_i64_pair(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0:[0-9]+]] {
++; CHECK-NEXT:    store <2 x i64> <i64 4294967297, i64 12884901889>, ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 4294967297, ptr %p, align 8
++  store i64 12884901889, ptr %q, align 8
++  ret void
++}
++
++define void @store_i64_small_pair(ptr %p) {
++; CHECK-LABEL: define void @store_i64_small_pair(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store i64 0, ptr [[P]], align 8
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 1
++; CHECK-NEXT:    store i64 1, ptr [[P1]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 0, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p1, align 8
++  ret void
++}
++
++; Neither adjacent pair in this three-store chain saves an instruction.
++define void @store_i64_triple(ptr %p) {
++; CHECK-LABEL: define void @store_i64_triple(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store i64 0, ptr [[P]], align 8
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 1
++; CHECK-NEXT:    store i64 1, ptr [[P1]], align 8
++; CHECK-NEXT:    [[P2:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 2
++; CHECK-NEXT:    store i64 253, ptr [[P2]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 0, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p1, align 8
++  %p2 = getelementptr inbounds i64, ptr %p, i64 2
++  store i64 253, ptr %p2, align 8
++  ret void
++}
++
++; Both endpoints fit the signed 32-bit immediate.
++define void @store_i64_signed_limits(ptr %p) {
++; CHECK-LABEL: define void @store_i64_signed_limits(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store i64 -2147483648, ptr [[P]], align 8
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 1
++; CHECK-NEXT:    store i64 2147483647, ptr [[P1]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 -2147483648, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 2147483647, ptr %p1, align 8
++  ret void
++}
++
++; One value outside the signed range is enough, in either lane.
++define void @store_i64_above_limit(ptr %p) {
++; CHECK-LABEL: define void @store_i64_above_limit(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <2 x i64> <i64 0, i64 2147483648>, ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 0, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 2147483648, ptr %p1, align 8
++  ret void
++}
++
++define void @store_i64_below_limit(ptr %p) {
++; CHECK-LABEL: define void @store_i64_below_limit(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <2 x i64> <i64 -2147483649, i64 1>, ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 -2147483649, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p1, align 8
++  ret void
++}
++
++; Keep the existing cost for splats.
++define void @store_i64_splat(ptr %p) {
++; CHECK-LABEL: define void @store_i64_splat(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <2 x i64> splat (i64 1), ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 1, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p1, align 8
++  ret void
++}
++
++; Keep considering wider stores when a pair is unprofitable.
++define void @store_i64_four(ptr %p) {
++; CHECK-LABEL: define void @store_i64_four(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <4 x i64> <i64 0, i64 1, i64 2, i64 3>, ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 0, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p1, align 8
++  %p2 = getelementptr inbounds i64, ptr %p, i64 2
++  store i64 2, ptr %p2, align 8
++  %p3 = getelementptr inbounds i64, ptr %p, i64 3
++  store i64 3, ptr %p3, align 8
++  ret void
++}
++
++; The pair is smaller than an XMM register.
++define void @store_i32_pair(ptr %p) {
++; CHECK-LABEL: define void @store_i32_pair(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[Q:%.*]] = getelementptr inbounds i32, ptr [[P]], i64 1
++; CHECK-NEXT:    store i32 1, ptr [[P]], align 4
++; CHECK-NEXT:    store i32 2, ptr [[Q]], align 4
++; CHECK-NEXT:    ret void
++;
++  %q = getelementptr inbounds i32, ptr %p, i64 1
++  store i32 1, ptr %p, align 4
++  store i32 2, ptr %q, align 4
++  ret void
++}
+diff --git a/llvm/test/Transforms/SLPVectorizer/X86/store-constant.ll b/llvm/test/Transforms/SLPVectorizer/X86/store-constant.ll
+index 0b5e279dea5ba..a7118132df999 100644
+--- a/llvm/test/Transforms/SLPVectorizer/X86/store-constant.ll
++++ b/llvm/test/Transforms/SLPVectorizer/X86/store-constant.ll
+@@ -1,19 +1,32 @@
+ ; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
+-; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64    | FileCheck %s
+-; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v2 | FileCheck %s
+-; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v3 | FileCheck %s
+-; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v4 | FileCheck %s
++; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64    | FileCheck %s --check-prefix=SSE
++; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v2 | FileCheck %s --check-prefix=SSE
++; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v3 | FileCheck %s --check-prefix=AVX
++; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v4 | FileCheck %s --check-prefix=AVX
+ 
+ @arr = global [20 x i64] zeroinitializer, align 16
+ 
+ define void @PR111126() {
+-; CHECK-LABEL: @PR111126(
+-; CHECK-NEXT:    store <4 x i64> splat (i64 1), ptr @arr, align 16
+-; CHECK-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 32), align 16
+-; CHECK-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 64), align 16
+-; CHECK-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 96), align 16
+-; CHECK-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 128), align 16
+-; CHECK-NEXT:    ret void
++; SSE-LABEL: @PR111126(
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr @arr, align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 16), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 32), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 48), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 64), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 80), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 96), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 112), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 128), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 144), align 16
++; SSE-NEXT:    ret void
++;
++; AVX-LABEL: @PR111126(
++; AVX-NEXT:    store <4 x i64> splat (i64 1), ptr @arr, align 16
++; AVX-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 32), align 16
++; AVX-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 64), align 16
++; AVX-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 96), align 16
++; AVX-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 128), align 16
++; AVX-NEXT:    ret void
+ ;
+   store i64 1, ptr @arr, align 16
+   store i64 1, ptr getelementptr inbounds (i8, ptr @arr, i64 8), align 8

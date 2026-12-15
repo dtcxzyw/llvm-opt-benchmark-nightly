@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %_mi_subproc.exit
 mi_lock_acquire.exit.i:                           ; preds = %bb.d, %_mi_subproc.exit
   %i.k = getelementptr inbounds nuw i8, ptr %.0.i, i64 1424 ; 3 uses
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !20
-  %i.m = tail call noalias ptr @mi_theap_zalloc(ptr noundef %i.l, i64 noundef 5904) #10 ; 21 uses
+  %i.m = tail call noalias ptr @mi_theap_zalloc(ptr noundef %i.l, i64 noundef 5904) #10 ; 20 uses
   %i.n = icmp eq ptr %i.m, null
   %i.o = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.i) #10 ; 0 uses
   br i1 %i.n, label %bb.r, label %bb.e
@@ -211,9 +211,7 @@ bb.e:                                             ; preds = %mi_lock_acquire.exi
   %i.p = getelementptr inbounds nuw i8, ptr %i.m, i64 1504
   store ptr %i.m, ptr %i.p, align 8, !tbaa !21
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.m, i64 1512
-  store i64 5904, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !21
-  %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.m, i64 1520
-  store i64 282578783305735, ptr %.sroa.8.0..sroa_idx, align 8
+  store <2 x i64> <i64 5904, i64 282578783305735>, ptr %.sroa.7.0..sroa_idx, align 8
   %i.q = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %i.i) #10 ; 3 uses
   %.not.i.i25 = icmp eq i32 %i.q, 0
   br i1 %.not.i.i25, label %mi_lock_acquire.exit.i26, label %bb.f
@@ -224,7 +222,7 @@ bb.f:                                             ; preds = %bb.e
 
 mi_lock_acquire.exit.i26:                         ; preds = %bb.f, %bb.e
   %i.r = load ptr, ptr %i.k, align 8, !tbaa !20
-  %i.s = tail call noalias ptr @mi_theap_zalloc(ptr noundef %i.r, i64 noundef 8104) #10 ; 10 uses
+  %i.s = tail call noalias ptr @mi_theap_zalloc(ptr noundef %i.r, i64 noundef 8104) #10 ; 9 uses
   %i.t = icmp eq ptr %i.s, null
   %i.u = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.i) #10 ; 0 uses
   br i1 %i.t, label %_mi_meta_free.exit, label %bb.g
@@ -237,9 +235,7 @@ bb.g:                                             ; preds = %mi_lock_acquire.exi
   %i.v = getelementptr inbounds nuw i8, ptr %i.s, i64 3712 ; 2 uses
   store ptr %i.m, ptr %i.v, align 8, !tbaa !21
   %.sroa.7.0..sroa_idx39 = getelementptr inbounds nuw i8, ptr %i.s, i64 3720
-  store i64 5904, ptr %.sroa.7.0..sroa_idx39, align 8, !tbaa !21
-  %.sroa.8.0..sroa_idx43 = getelementptr inbounds nuw i8, ptr %i.s, i64 3728
-  store i64 282578783305735, ptr %.sroa.8.0..sroa_idx43, align 8
+  store <2 x i64> <i64 5904, i64 282578783305735>, ptr %.sroa.7.0..sroa_idx39, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %i.m, i64 1528
   store ptr %.0.i, ptr %i.w, align 8, !tbaa !31
   %i.x = atomicrmw add ptr @mi_subproc_init.subproc_total_count, i64 1 monotonic, align 8
@@ -642,8 +638,7 @@ define hidden noundef nonnull ptr @_mi_subproc_main_init() local_unnamed_addr #0
 bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) @mi_subprocs_lock, i8 0, i64 40, i1 false)
   store ptr @mi_process_subproc_main, ptr getelementptr inbounds nuw (i8, ptr @mi_process_subproc_main, i64 1504), align 32, !tbaa !21
-  store i64 5904, ptr getelementptr inbounds nuw (i8, ptr @mi_process_subproc_main, i64 1512), align 8, !tbaa !21
-  store i64 1103806595074, ptr getelementptr inbounds nuw (i8, ptr @mi_process_subproc_main, i64 1520), align 16
+  store <2 x i64> <i64 5904, i64 1103806595074>, ptr getelementptr inbounds nuw (i8, ptr @mi_process_subproc_main, i64 1512), align 8
   store ptr null, ptr getelementptr inbounds nuw (i8, ptr @mi_process_subproc_main, i64 1528), align 8, !tbaa !31
   %i.a = atomicrmw add ptr @mi_subproc_init.subproc_total_count, i64 1 monotonic, align 8
   store i64 %i.a, ptr @mi_process_subproc_main, align 64, !tbaa !32

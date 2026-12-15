@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.f
   br i1 %i.dj, label %PB_fixedPartition.exit.thread, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.dk = tail call ptr @ZL_Graph_getScratchSpace(ptr noundef %0, i64 noundef 32904) #8, !noalias !53 ; 22 uses
+  %i.dk = tail call ptr @ZL_Graph_getScratchSpace(ptr noundef %0, i64 noundef 32904) #8, !noalias !53 ; 10 uses
   %.not.i48.i = icmp eq ptr %i.dk, null
   br i1 %.not.i48.i, label %PB_fixedPartition.exit.thread, label %vector.body
 
@@ -237,37 +237,13 @@ vector.body:                                      ; preds = %bb.m, %vector.body
   %i.dv = getelementptr inbounds nuw i8, ptr %i.dk, i64 32768
   store i64 65536, ptr %i.dv, align 8, !tbaa !55, !noalias !53
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dk, i64 32776
-  store i64 131072, ptr %i.dw, align 8, !tbaa !55, !noalias !53
-  %7 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32784
-  store i64 262144, ptr %7, align 8, !tbaa !55, !noalias !53
-  %8 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32792
-  store i64 524288, ptr %8, align 8, !tbaa !55, !noalias !53
-  %9 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32800
-  store i64 1048576, ptr %9, align 8, !tbaa !55, !noalias !53
+  store <4 x i64> <i64 131072, i64 262144, i64 524288, i64 1048576>, ptr %i.dw, align 8, !tbaa !55, !noalias !53
   %i.dx = getelementptr inbounds nuw i8, ptr %i.dk, i64 32808
-  store i64 2097152, ptr %i.dx, align 8, !tbaa !55, !noalias !53
-  %10 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32816
-  store i64 4194304, ptr %10, align 8, !tbaa !55, !noalias !53
-  %11 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32824
-  store i64 8388608, ptr %11, align 8, !tbaa !55, !noalias !53
-  %12 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32832
-  store i64 16777216, ptr %12, align 8, !tbaa !55, !noalias !53
+  store <4 x i64> <i64 2097152, i64 4194304, i64 8388608, i64 16777216>, ptr %i.dx, align 8, !tbaa !55, !noalias !53
   %i.dy = getelementptr inbounds nuw i8, ptr %i.dk, i64 32840
-  store i64 33554432, ptr %i.dy, align 8, !tbaa !55, !noalias !53
-  %13 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32848
-  store i64 67108864, ptr %13, align 8, !tbaa !55, !noalias !53
-  %14 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32856
-  store i64 134217728, ptr %14, align 8, !tbaa !55, !noalias !53
-  %15 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32864
-  store i64 268435456, ptr %15, align 8, !tbaa !55, !noalias !53
+  store <4 x i64> <i64 33554432, i64 67108864, i64 134217728, i64 268435456>, ptr %i.dy, align 8, !tbaa !55, !noalias !53
   %i.dz = getelementptr inbounds nuw i8, ptr %i.dk, i64 32872
-  store i64 536870912, ptr %i.dz, align 8, !tbaa !55, !noalias !53
-  %16 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32880
-  store i64 1073741824, ptr %16, align 8, !tbaa !55, !noalias !53
-  %17 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32888
-  store i64 2147483648, ptr %17, align 8, !tbaa !55, !noalias !53
-  %18 = getelementptr inbounds nuw i8, ptr %i.dk, i64 32896
-  store i64 4294967296, ptr %18, align 8, !tbaa !55, !noalias !53
+  store <4 x i64> <i64 536870912, i64 1073741824, i64 2147483648, i64 4294967296>, ptr %i.dz, align 8, !tbaa !55, !noalias !53
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16448) %i.di, i8 0, i64 16448, i1 false), !noalias !53
   %i.ea = select i1 %i.aa, i64 1, i64 3
   br label %PB_readValue.exit.i.i

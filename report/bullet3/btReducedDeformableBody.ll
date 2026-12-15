@@ -205,110 +205,126 @@ vector.memcheck:                                  ; preds = %.lr.ph.i
   %i.z = ptrtoaddr ptr %i.g to i64                ; 7 uses
   %i.aa = ptrtoaddr ptr %i.e to i64               ; 7 uses
   %i.ab = sub i64 %i.aa, %i.z
-  %diff.check = icmp ugt i64 %i.ab, -16
+  %diff.check = icmp ugt i64 %i.ab, -32
   %i.ac = sub i64 %i.aa, %i.y
-  %diff.check59 = icmp ugt i64 %i.ac, -16
+  %diff.check59 = icmp ugt i64 %i.ac, -32
   %conflict.rdx = or i1 %diff.check, %diff.check59
   %i.ad = sub i64 %i.aa, %i.x
-  %diff.check60 = icmp ugt i64 %i.ad, -16
+  %diff.check60 = icmp ugt i64 %i.ad, -32
   %conflict.rdx61 = or i1 %conflict.rdx, %diff.check60
   %i.ae = sub i64 %i.aa, %i.v
-  %diff.check62 = icmp ugt i64 %i.ae, -16
+  %diff.check62 = icmp ugt i64 %i.ae, -32
   %conflict.rdx63 = or i1 %conflict.rdx61, %diff.check62
   %i.af = sub i64 %i.aa, %i.t
-  %diff.check64 = icmp ugt i64 %i.af, -16
+  %diff.check64 = icmp ugt i64 %i.af, -32
   %conflict.rdx65 = or i1 %conflict.rdx63, %diff.check64
   %i.ag = sub i64 %i.aa, %i.w
-  %diff.check66 = icmp ugt i64 %i.ag, -16
+  %diff.check66 = icmp ugt i64 %i.ag, -32
   %conflict.rdx67 = or i1 %conflict.rdx65, %diff.check66
   %i.ah = sub i64 %i.aa, %i.u
-  %diff.check68 = icmp ugt i64 %i.ah, -16
+  %diff.check68 = icmp ugt i64 %i.ah, -32
   %conflict.rdx69 = or i1 %conflict.rdx67, %diff.check68
   %i.ai = sub i64 %i.z, %i.y
-  %diff.check70 = icmp ugt i64 %i.ai, -16
+  %diff.check70 = icmp ugt i64 %i.ai, -32
   %conflict.rdx71 = or i1 %conflict.rdx69, %diff.check70
   %i.aj = sub i64 %i.z, %i.x
-  %diff.check72 = icmp ugt i64 %i.aj, -16
+  %diff.check72 = icmp ugt i64 %i.aj, -32
   %conflict.rdx73 = or i1 %conflict.rdx71, %diff.check72
   %i.ak = sub i64 %i.z, %i.v
-  %diff.check74 = icmp ugt i64 %i.ak, -16
+  %diff.check74 = icmp ugt i64 %i.ak, -32
   %conflict.rdx75 = or i1 %conflict.rdx73, %diff.check74
   %i.al = sub i64 %i.z, %i.t
-  %diff.check76 = icmp ugt i64 %i.al, -16
+  %diff.check76 = icmp ugt i64 %i.al, -32
   %conflict.rdx77 = or i1 %conflict.rdx75, %diff.check76
   %i.am = sub i64 %i.z, %i.w
-  %diff.check78 = icmp ugt i64 %i.am, -16
+  %diff.check78 = icmp ugt i64 %i.am, -32
   %conflict.rdx79 = or i1 %conflict.rdx77, %diff.check78
   %i.an = sub i64 %i.z, %i.u
-  %diff.check80 = icmp ugt i64 %i.an, -16
+  %diff.check80 = icmp ugt i64 %i.an, -32
   %conflict.rdx81 = or i1 %conflict.rdx79, %diff.check80
   %i.ao = sub i64 %i.y, %i.x
-  %diff.check82 = icmp ugt i64 %i.ao, -16
+  %diff.check82 = icmp ugt i64 %i.ao, -32
   %conflict.rdx83 = or i1 %conflict.rdx81, %diff.check82
   %i.ap = sub i64 %i.y, %i.v
-  %diff.check84 = icmp ugt i64 %i.ap, -16
+  %diff.check84 = icmp ugt i64 %i.ap, -32
   %conflict.rdx85 = or i1 %conflict.rdx83, %diff.check84
   %i.aq = sub i64 %i.y, %i.t
-  %diff.check86 = icmp ugt i64 %i.aq, -16
+  %diff.check86 = icmp ugt i64 %i.aq, -32
   %conflict.rdx87 = or i1 %conflict.rdx85, %diff.check86
   %i.ar = sub i64 %i.y, %i.w
-  %diff.check88 = icmp ugt i64 %i.ar, -16
+  %diff.check88 = icmp ugt i64 %i.ar, -32
   %conflict.rdx89 = or i1 %conflict.rdx87, %diff.check88
   %i.as = sub i64 %i.y, %i.u
-  %diff.check90 = icmp ugt i64 %i.as, -16
+  %diff.check90 = icmp ugt i64 %i.as, -32
   %conflict.rdx91 = or i1 %conflict.rdx89, %diff.check90
   %i.at = sub i64 %i.x, %i.v
-  %diff.check92 = icmp ugt i64 %i.at, -16
+  %diff.check92 = icmp ugt i64 %i.at, -32
   %conflict.rdx93 = or i1 %conflict.rdx91, %diff.check92
   %i.au = sub i64 %i.x, %i.t
-  %diff.check94 = icmp ugt i64 %i.au, -16
+  %diff.check94 = icmp ugt i64 %i.au, -32
   %conflict.rdx95 = or i1 %conflict.rdx93, %diff.check94
   %i.av = sub i64 %i.x, %i.w
-  %diff.check96 = icmp ugt i64 %i.av, -16
+  %diff.check96 = icmp ugt i64 %i.av, -32
   %conflict.rdx97 = or i1 %conflict.rdx95, %diff.check96
   %i.aw = sub i64 %i.x, %i.u
-  %diff.check98 = icmp ugt i64 %i.aw, -16
+  %diff.check98 = icmp ugt i64 %i.aw, -32
   %conflict.rdx99 = or i1 %conflict.rdx97, %diff.check98
   %i.ax = sub i64 %i.v, %i.t
-  %diff.check100 = icmp ugt i64 %i.ax, -16
+  %diff.check100 = icmp ugt i64 %i.ax, -32
   %conflict.rdx101 = or i1 %conflict.rdx99, %diff.check100
   %i.ay = sub i64 %i.w, %i.v
-  %diff.check102 = icmp ugt i64 %i.ay, -16
+  %diff.check102 = icmp ugt i64 %i.ay, -32
   %conflict.rdx103 = or i1 %conflict.rdx101, %diff.check102
   %i.az = sub i64 %i.v, %i.u
-  %diff.check104 = icmp ugt i64 %i.az, -16
+  %diff.check104 = icmp ugt i64 %i.az, -32
   %conflict.rdx105 = or i1 %conflict.rdx103, %diff.check104
   %i.ba = sub i64 %i.w, %i.t
-  %diff.check106 = icmp ugt i64 %i.ba, -16
+  %diff.check106 = icmp ugt i64 %i.ba, -32
   %conflict.rdx107 = or i1 %conflict.rdx105, %diff.check106
   %i.bb = sub i64 %i.u, %i.t
-  %diff.check108 = icmp ugt i64 %i.bb, -16
+  %diff.check108 = icmp ugt i64 %i.bb, -32
   %conflict.rdx109 = or i1 %conflict.rdx107, %diff.check108
   br i1 %conflict.rdx109, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %wide.trip.count.i, 2147483644 ; 3 uses
+  %n.vec = and i64 %wide.trip.count.i, 2147483640 ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 9 uses
-  %i.bc = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %index
+  %i.bc = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %index ; 2 uses
+  %1 = getelementptr inbounds nuw i8, ptr %i.bc, i64 16
   store <4 x float> zeroinitializer, ptr %i.bc, align 4, !tbaa !142
-  %i.bd = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %index
+  store <4 x float> zeroinitializer, ptr %1, align 4, !tbaa !142
+  %i.bd = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %index ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %i.bd, i64 16
   store <4 x float> zeroinitializer, ptr %i.bd, align 4, !tbaa !142
-  %i.be = getelementptr inbounds nuw [4 x i8], ptr %i.i, i64 %index
+  store <4 x float> zeroinitializer, ptr %2, align 4, !tbaa !142
+  %i.be = getelementptr inbounds nuw [4 x i8], ptr %i.i, i64 %index ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.be, i64 16
   store <4 x float> zeroinitializer, ptr %i.be, align 4, !tbaa !142
-  %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %index
+  store <4 x float> zeroinitializer, ptr %3, align 4, !tbaa !142
+  %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %index ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.bf, i64 16
   store <4 x float> zeroinitializer, ptr %i.bf, align 4, !tbaa !142
-  %i.bg = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %index
-  %wide.load.a = load <4 x float>, ptr %i.bg, align 4, !tbaa !142
-  %i.bh = getelementptr inbounds nuw [4 x i8], ptr %i.o, i64 %index
-  store <4 x float> %wide.load.a, ptr %i.bh, align 4, !tbaa !142
-  %i.bi = getelementptr inbounds nuw [4 x i8], ptr %i.q, i64 %index
-  %wide.load110 = load <4 x float>, ptr %i.bi, align 4, !tbaa !142
-  %i.bj = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %index
-  store <4 x float> %wide.load110, ptr %i.bj, align 4, !tbaa !142
-  %index.next = add nuw i64 %index, 4             ; 2 uses
+  store <4 x float> zeroinitializer, ptr %4, align 4, !tbaa !142
+  %i.bg = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %index ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %i.bg, i64 16
+  %wide.load = load <4 x float>, ptr %i.bg, align 4, !tbaa !142
+  %wide.load.a = load <4 x float>, ptr %5, align 4, !tbaa !142
+  %i.bh = getelementptr inbounds nuw [4 x i8], ptr %i.o, i64 %index ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.bh, i64 16
+  store <4 x float> %wide.load, ptr %i.bh, align 4, !tbaa !142
+  store <4 x float> %wide.load.a, ptr %6, align 4, !tbaa !142
+  %i.bi = getelementptr inbounds nuw [4 x i8], ptr %i.q, i64 %index ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.bi, i64 16
+  %wide.load111 = load <4 x float>, ptr %i.bi, align 4, !tbaa !142
+  %wide.load110 = load <4 x float>, ptr %7, align 4, !tbaa !142
+  %i.bj = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %index ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %i.bj, i64 16
+  store <4 x float> %wide.load111, ptr %i.bj, align 4, !tbaa !142
+  store <4 x float> %wide.load110, ptr %8, align 4, !tbaa !142
+  %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.bk = icmp eq i64 %index.next, %n.vec
   br i1 %i.bk, label %middle.block, label %vector.body, !llvm.loop !210
 
@@ -509,110 +525,126 @@ vector.memcheck:                                  ; preds = %.lr.ph
   %i.z = ptrtoaddr ptr %i.g to i64                ; 7 uses
   %i.aa = ptrtoaddr ptr %i.e to i64               ; 7 uses
   %i.ab = sub i64 %i.aa, %i.z
-  %diff.check = icmp ugt i64 %i.ab, -16
+  %diff.check = icmp ugt i64 %i.ab, -32
   %i.ac = sub i64 %i.aa, %i.y
-  %diff.check63 = icmp ugt i64 %i.ac, -16
+  %diff.check63 = icmp ugt i64 %i.ac, -32
   %conflict.rdx = or i1 %diff.check, %diff.check63
   %i.ad = sub i64 %i.aa, %i.x
-  %diff.check64 = icmp ugt i64 %i.ad, -16
+  %diff.check64 = icmp ugt i64 %i.ad, -32
   %conflict.rdx65 = or i1 %conflict.rdx, %diff.check64
   %i.ae = sub i64 %i.aa, %i.v
-  %diff.check66 = icmp ugt i64 %i.ae, -16
+  %diff.check66 = icmp ugt i64 %i.ae, -32
   %conflict.rdx67 = or i1 %conflict.rdx65, %diff.check66
   %i.af = sub i64 %i.aa, %i.t
-  %diff.check68 = icmp ugt i64 %i.af, -16
+  %diff.check68 = icmp ugt i64 %i.af, -32
   %conflict.rdx69 = or i1 %conflict.rdx67, %diff.check68
   %i.ag = sub i64 %i.aa, %i.w
-  %diff.check70 = icmp ugt i64 %i.ag, -16
+  %diff.check70 = icmp ugt i64 %i.ag, -32
   %conflict.rdx71 = or i1 %conflict.rdx69, %diff.check70
   %i.ah = sub i64 %i.aa, %i.u
-  %diff.check72 = icmp ugt i64 %i.ah, -16
+  %diff.check72 = icmp ugt i64 %i.ah, -32
   %conflict.rdx73 = or i1 %conflict.rdx71, %diff.check72
   %i.ai = sub i64 %i.z, %i.y
-  %diff.check74 = icmp ugt i64 %i.ai, -16
+  %diff.check74 = icmp ugt i64 %i.ai, -32
   %conflict.rdx75 = or i1 %conflict.rdx73, %diff.check74
   %i.aj = sub i64 %i.z, %i.x
-  %diff.check76 = icmp ugt i64 %i.aj, -16
+  %diff.check76 = icmp ugt i64 %i.aj, -32
   %conflict.rdx77 = or i1 %conflict.rdx75, %diff.check76
   %i.ak = sub i64 %i.z, %i.v
-  %diff.check78 = icmp ugt i64 %i.ak, -16
+  %diff.check78 = icmp ugt i64 %i.ak, -32
   %conflict.rdx79 = or i1 %conflict.rdx77, %diff.check78
   %i.al = sub i64 %i.z, %i.t
-  %diff.check80 = icmp ugt i64 %i.al, -16
+  %diff.check80 = icmp ugt i64 %i.al, -32
   %conflict.rdx81 = or i1 %conflict.rdx79, %diff.check80
   %i.am = sub i64 %i.z, %i.w
-  %diff.check82 = icmp ugt i64 %i.am, -16
+  %diff.check82 = icmp ugt i64 %i.am, -32
   %conflict.rdx83 = or i1 %conflict.rdx81, %diff.check82
   %i.an = sub i64 %i.z, %i.u
-  %diff.check84 = icmp ugt i64 %i.an, -16
+  %diff.check84 = icmp ugt i64 %i.an, -32
   %conflict.rdx85 = or i1 %conflict.rdx83, %diff.check84
   %i.ao = sub i64 %i.y, %i.x
-  %diff.check86 = icmp ugt i64 %i.ao, -16
+  %diff.check86 = icmp ugt i64 %i.ao, -32
   %conflict.rdx87 = or i1 %conflict.rdx85, %diff.check86
   %i.ap = sub i64 %i.y, %i.v
-  %diff.check88 = icmp ugt i64 %i.ap, -16
+  %diff.check88 = icmp ugt i64 %i.ap, -32
   %conflict.rdx89 = or i1 %conflict.rdx87, %diff.check88
   %i.aq = sub i64 %i.y, %i.t
-  %diff.check90 = icmp ugt i64 %i.aq, -16
+  %diff.check90 = icmp ugt i64 %i.aq, -32
   %conflict.rdx91 = or i1 %conflict.rdx89, %diff.check90
   %i.ar = sub i64 %i.y, %i.w
-  %diff.check92 = icmp ugt i64 %i.ar, -16
+  %diff.check92 = icmp ugt i64 %i.ar, -32
   %conflict.rdx93 = or i1 %conflict.rdx91, %diff.check92
   %i.as = sub i64 %i.y, %i.u
-  %diff.check94 = icmp ugt i64 %i.as, -16
+  %diff.check94 = icmp ugt i64 %i.as, -32
   %conflict.rdx95 = or i1 %conflict.rdx93, %diff.check94
   %i.at = sub i64 %i.x, %i.v
-  %diff.check96 = icmp ugt i64 %i.at, -16
+  %diff.check96 = icmp ugt i64 %i.at, -32
   %conflict.rdx97 = or i1 %conflict.rdx95, %diff.check96
   %i.au = sub i64 %i.x, %i.t
-  %diff.check98 = icmp ugt i64 %i.au, -16
+  %diff.check98 = icmp ugt i64 %i.au, -32
   %conflict.rdx99 = or i1 %conflict.rdx97, %diff.check98
   %i.av = sub i64 %i.x, %i.w
-  %diff.check100 = icmp ugt i64 %i.av, -16
+  %diff.check100 = icmp ugt i64 %i.av, -32
   %conflict.rdx101 = or i1 %conflict.rdx99, %diff.check100
   %i.aw = sub i64 %i.x, %i.u
-  %diff.check102 = icmp ugt i64 %i.aw, -16
+  %diff.check102 = icmp ugt i64 %i.aw, -32
   %conflict.rdx103 = or i1 %conflict.rdx101, %diff.check102
   %i.ax = sub i64 %i.v, %i.t
-  %diff.check104 = icmp ugt i64 %i.ax, -16
+  %diff.check104 = icmp ugt i64 %i.ax, -32
   %conflict.rdx105 = or i1 %conflict.rdx103, %diff.check104
   %i.ay = sub i64 %i.w, %i.v
-  %diff.check106 = icmp ugt i64 %i.ay, -16
+  %diff.check106 = icmp ugt i64 %i.ay, -32
   %conflict.rdx107 = or i1 %conflict.rdx105, %diff.check106
   %i.az = sub i64 %i.v, %i.u
-  %diff.check108 = icmp ugt i64 %i.az, -16
+  %diff.check108 = icmp ugt i64 %i.az, -32
   %conflict.rdx109 = or i1 %conflict.rdx107, %diff.check108
   %i.ba = sub i64 %i.w, %i.t
-  %diff.check110 = icmp ugt i64 %i.ba, -16
+  %diff.check110 = icmp ugt i64 %i.ba, -32
   %conflict.rdx111 = or i1 %conflict.rdx109, %diff.check110
   %i.bb = sub i64 %i.u, %i.t
-  %diff.check112 = icmp ugt i64 %i.bb, -16
+  %diff.check112 = icmp ugt i64 %i.bb, -32
   %conflict.rdx113 = or i1 %conflict.rdx111, %diff.check112
   br i1 %conflict.rdx113, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %wide.trip.count, 2147483644   ; 3 uses
+  %n.vec = and i64 %wide.trip.count, 2147483640   ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 9 uses
-  %i.bc = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %index
+  %i.bc = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %index ; 2 uses
+  %1 = getelementptr inbounds nuw i8, ptr %i.bc, i64 16
   store <4 x float> zeroinitializer, ptr %i.bc, align 4, !tbaa !142
-  %i.bd = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %index
+  store <4 x float> zeroinitializer, ptr %1, align 4, !tbaa !142
+  %i.bd = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %index ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %i.bd, i64 16
   store <4 x float> zeroinitializer, ptr %i.bd, align 4, !tbaa !142
-  %i.be = getelementptr inbounds nuw [4 x i8], ptr %i.i, i64 %index
+  store <4 x float> zeroinitializer, ptr %2, align 4, !tbaa !142
+  %i.be = getelementptr inbounds nuw [4 x i8], ptr %i.i, i64 %index ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.be, i64 16
   store <4 x float> zeroinitializer, ptr %i.be, align 4, !tbaa !142
-  %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %index
+  store <4 x float> zeroinitializer, ptr %3, align 4, !tbaa !142
+  %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %index ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.bf, i64 16
   store <4 x float> zeroinitializer, ptr %i.bf, align 4, !tbaa !142
-  %i.bg = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %index
-  %wide.load.a = load <4 x float>, ptr %i.bg, align 4, !tbaa !142
-  %i.bh = getelementptr inbounds nuw [4 x i8], ptr %i.o, i64 %index
-  store <4 x float> %wide.load.a, ptr %i.bh, align 4, !tbaa !142
-  %i.bi = getelementptr inbounds nuw [4 x i8], ptr %i.q, i64 %index
-  %wide.load114 = load <4 x float>, ptr %i.bi, align 4, !tbaa !142
-  %i.bj = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %index
-  store <4 x float> %wide.load114, ptr %i.bj, align 4, !tbaa !142
-  %index.next = add nuw i64 %index, 4             ; 2 uses
+  store <4 x float> zeroinitializer, ptr %4, align 4, !tbaa !142
+  %i.bg = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %index ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %i.bg, i64 16
+  %wide.load = load <4 x float>, ptr %i.bg, align 4, !tbaa !142
+  %wide.load.a = load <4 x float>, ptr %5, align 4, !tbaa !142
+  %i.bh = getelementptr inbounds nuw [4 x i8], ptr %i.o, i64 %index ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.bh, i64 16
+  store <4 x float> %wide.load, ptr %i.bh, align 4, !tbaa !142
+  store <4 x float> %wide.load.a, ptr %6, align 4, !tbaa !142
+  %i.bi = getelementptr inbounds nuw [4 x i8], ptr %i.q, i64 %index ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.bi, i64 16
+  %wide.load115 = load <4 x float>, ptr %i.bi, align 4, !tbaa !142
+  %wide.load114 = load <4 x float>, ptr %7, align 4, !tbaa !142
+  %i.bj = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %index ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %i.bj, i64 16
+  store <4 x float> %wide.load115, ptr %i.bj, align 4, !tbaa !142
+  store <4 x float> %wide.load114, ptr %8, align 4, !tbaa !142
+  %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.bk = icmp eq i64 %index.next, %n.vec
   br i1 %i.bk, label %middle.block, label %vector.body, !llvm.loop !212
 

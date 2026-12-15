@@ -204,13 +204,7 @@ bb.b:                                             ; preds = %bb.a
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
 define void @_ZN4uuid9timestamp7context10v7_support9ContextV725with_additional_precision17h18efd4d3682ab222E(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([80 x i8]) align 16 captures(none) dereferenceable(80) initializes((0, 80)) %0, ptr noalias nofree noundef align 16 captures(none) dead_on_return dereferenceable(80) initializes((0, 32)) %1) unnamed_addr #5 !guid !258 {
 bb.a:
-  store i64 12, ptr %1, align 16
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 245, ptr %.sroa.4.0..sroa_idx, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 1073741823, ptr %.sroa.5.0..sroa_idx, align 16
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 30, ptr %.sroa.6.0..sroa_idx, align 8
+  store <4 x i64> <i64 12, i64 245, i64 1073741823, i64 30>, ptr %1, align 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(80) %0, ptr noundef nonnull align 16 dereferenceable(80) %1, i64 80, i1 false)
   ret void
 }

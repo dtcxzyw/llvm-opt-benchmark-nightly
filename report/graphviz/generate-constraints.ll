@@ -204,18 +204,16 @@ bb.k:                                             ; preds = %bb.j, %bb.i, %_ZNKS
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.k, %.lr.ph.i.i.i.i
   %.012.i.i.i.i = phi ptr [ %i.ar, %.lr.ph.i.i.i.i ], [ %i.z, %bb.k ] ; 4 uses
-  %.0911.i.i.i.i = phi ptr [ %i.aq, %.lr.ph.i.i.i.i ], [ %i.o, %bb.k ] ; 5 uses
+  %.0911.i.i.i.i = phi ptr [ %i.aq, %.lr.ph.i.i.i.i ], [ %i.o, %bb.k ] ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !132)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !133)
   %i.aj = load i32, ptr %.0911.i.i.i.i, align 8, !tbaa !86, !alias.scope !133
   store i32 %i.aj, ptr %.012.i.i.i.i, align 8, !tbaa !86, !alias.scope !132
-  %1 = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 8
-  %i.ak = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 8 ; 2 uses
-  %i.al = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 16
-  %i.am = load <2 x ptr>, ptr %i.ak, align 8, !tbaa !103, !alias.scope !133
-  store ptr null, ptr %i.al, align 8, !tbaa !101, !alias.scope !133
-  store <2 x ptr> %i.am, ptr %1, align 8, !tbaa !103, !alias.scope !132
-  store ptr null, ptr %i.ak, align 8, !tbaa !82, !alias.scope !133
+  %i.ak = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 8
+  %i.al = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 8 ; 2 uses
+  %i.am = load <2 x ptr>, ptr %i.al, align 8, !tbaa !103, !alias.scope !133
+  store <2 x ptr> %i.am, ptr %i.ak, align 8, !tbaa !103, !alias.scope !132
+  store <2 x ptr> splat (ptr null), ptr %i.al, align 8, !tbaa !103, !alias.scope !133
   %i.an = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i, i64 24
   %i.ao = getelementptr inbounds nuw i8, ptr %.0911.i.i.i.i, i64 24
   %i.ap = load double, ptr %i.ao, align 8, !tbaa !102, !alias.scope !133
@@ -618,7 +616,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = add nsw i64 %i.d, -2
   %i.g = lshr i64 %i.f, 1
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 24
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -628,21 +626,18 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %_ZN5EventD2Ev.exit16, %bb.b
   %.010 = phi i64 [ %i.g, %bb.b ], [ %i.ai, %_ZN5EventD2Ev.exit16 ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #22
-  %i.n = getelementptr inbounds [32 x i8], ptr %0, i64 %.010 ; 4 uses
+  %i.n = getelementptr inbounds [32 x i8], ptr %0, i64 %.010 ; 3 uses
   %i.o = load i32, ptr %i.n, align 8, !tbaa !86   ; 2 uses
   store i32 %i.o, ptr %3, align 8, !tbaa !86
-  %5 = getelementptr inbounds nuw i8, ptr %i.n, i64 8 ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %i.n, i64 16
+  %i.p = getelementptr inbounds nuw i8, ptr %i.n, i64 8 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.n, i64 24
   %i.r = load double, ptr %i.q, align 8, !tbaa !102 ; 2 uses
   store double %i.r, ptr %i.j, align 8, !tbaa !102
   store i32 %i.o, ptr %4, align 8, !tbaa !86
-  store ptr null, ptr %i.i, align 8, !tbaa !101
-  %i.s = load <2 x ptr>, ptr %5, align 8, !tbaa !103
-  store ptr null, ptr %i.p, align 8, !tbaa !101
-  store ptr null, ptr %5, align 8, !tbaa !82
+  %i.s = load <2 x ptr>, ptr %i.p, align 8, !tbaa !103
+  store <2 x ptr> splat (ptr null), ptr %i.p, align 8, !tbaa !103
   store <2 x ptr> %i.s, ptr %i.k, align 8, !tbaa !103
-  store ptr null, ptr %i.h, align 8, !tbaa !82
+  store <2 x ptr> splat (ptr null), ptr %i.h, align 8, !tbaa !103
   store double %i.r, ptr %i.m, align 8, !tbaa !102
   %.sroa.0.0.copyload = load ptr, ptr %2, align 8, !tbaa !103
   invoke void @_ZSt13__adjust_heapIN9__gnu_cxx17__normal_iteratorIP5EventSt6vectorIS2_SaIS2_EEEElS2_NS0_5__ops15_Iter_comp_iterIPFbRKS2_SB_EEEEvT_T0_SG_T1_T2_(ptr nonnull %0, i64 noundef %.010, i64 noundef %i.d, ptr noundef nonnull align 8 %4, ptr %.sroa.0.0.copyload)
@@ -774,12 +769,11 @@ bb.a:
   store i32 %i.a, ptr %4, align 8, !tbaa !86
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.f = load <2 x ptr>, ptr %i.c, align 8, !tbaa !103
-  store ptr null, ptr %i.e, align 8, !tbaa !101
   store <2 x ptr> %i.f, ptr %i.b, align 8, !tbaa !103
-  store ptr null, ptr %i.c, align 8, !tbaa !82
+  store <2 x ptr> splat (ptr null), ptr %i.c, align 8, !tbaa !103
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   %i.i = load double, ptr %i.h, align 8, !tbaa !102
@@ -850,9 +844,8 @@ _ZN5EventaSEOS_.exit:                             ; preds = %bb.a, %bb.c, %_ZN9_
   store i32 %i.ai, ptr %5, align 8, !tbaa !86
   %i.aj = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.ak = load <2 x ptr>, ptr %i.b, align 8, !tbaa !103
-  store ptr null, ptr %i.d, align 8, !tbaa !101
   store <2 x ptr> %i.ak, ptr %i.aj, align 8, !tbaa !103
-  store ptr null, ptr %i.b, align 8, !tbaa !82
+  store <2 x ptr> splat (ptr null), ptr %i.b, align 8, !tbaa !103
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.am = load double, ptr %i.g, align 8, !tbaa !102
   store double %i.am, ptr %i.al, align 8, !tbaa !102
@@ -1145,11 +1138,9 @@ bb.p:                                             ; preds = %_ZN5EventaSEOS_.exi
   store i32 %i.br, ptr %6, align 8, !tbaa !86
   %i.bs = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.bt = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.bu = load <2 x ptr>, ptr %i.bt, align 8, !tbaa !103
-  store ptr null, ptr %7, align 8, !tbaa !101
   store <2 x ptr> %i.bu, ptr %i.bs, align 8, !tbaa !103
-  store ptr null, ptr %i.bt, align 8, !tbaa !82
+  store <2 x ptr> splat (ptr null), ptr %i.bt, align 8, !tbaa !103
   %i.bv = getelementptr inbounds nuw i8, ptr %6, i64 24
   %i.bw = getelementptr inbounds nuw i8, ptr %3, i64 24
   %i.bx = load double, ptr %i.bw, align 8, !tbaa !102
@@ -1552,12 +1543,10 @@ bb.a:
   store i32 %i.a, ptr %2, align 8, !tbaa !86
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.e = load <2 x ptr>, ptr %i.c, align 8, !tbaa !103
-  store ptr null, ptr %i.d, align 8, !tbaa !101
   store <2 x ptr> %i.e, ptr %i.b, align 8, !tbaa !103
-  store ptr null, ptr %i.c, align 8, !tbaa !82
+  store <2 x ptr> splat (ptr null), ptr %i.c, align 8, !tbaa !103
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.h = load double, ptr %i.g, align 8, !tbaa !102
@@ -1703,7 +1692,7 @@ _ZN5EventaSEOS_.exit5:                            ; preds = %bb.k, %bb.m, %_ZN9_
   %i.bb = load double, ptr %i.f, align 8, !tbaa !102
   %i.bc = getelementptr inbounds nuw i8, ptr %.sroa.09.0, i64 24
   store double %i.bb, ptr %i.bc, align 8, !tbaa !102
-  %.val.i = load ptr, ptr %3, align 8, !tbaa !101 ; 8 uses
+  %.val.i = load ptr, ptr %i.d, align 8, !tbaa !101 ; 8 uses
   %.not.i.i.i = icmp eq ptr %.val.i, null
   br i1 %.not.i.i.i, label %_ZN5EventD2Ev.exit, label %bb.r
 

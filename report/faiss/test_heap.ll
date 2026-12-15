@@ -204,26 +204,34 @@ define dso_local void @_ZN55Top1BlockResultHandler_BeginMultipleInitializesIds_T
   store ptr %i.b, ptr %i.d, align 8, !tbaa !77
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
   %i.e = invoke noalias noundef nonnull dereferenceable(128) ptr @_Znwm(i64 noundef 128) #19
-          to label %.noexc31 unwind label %bb.a   ; 6 uses
+          to label %.noexc31 unwind label %bb.a   ; 10 uses
 
 .noexc31:                                         ; preds = %.noexc
   store ptr %i.e, ptr %2, align 8, !tbaa !79
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 128 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   store ptr %i.f, ptr %i.g, align 8, !tbaa !80
+  %.06.i.i.i.i.i.i.i.i.i.ptr.2 = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %.06.i.i.i.i.i.i.i.i.i.ptr.4 = getelementptr inbounds nuw i8, ptr %i.e, i64 32
+  %.06.i.i.i.i.i.i.i.i.i.ptr.6 = getelementptr inbounds nuw i8, ptr %i.e, i64 48
   %.06.i.i.i.i.i.i.i.i.i.ptr.8 = getelementptr inbounds nuw i8, ptr %i.e, i64 64
+  %.06.i.i.i.i.i.i.i.i.i.ptr.10 = getelementptr inbounds nuw i8, ptr %i.e, i64 80
   %.06.i.i.i.i.i.i.i.i.i.ptr.12 = getelementptr inbounds nuw i8, ptr %i.e, i64 96
+  %.06.i.i.i.i.i.i.i.i.i.ptr.14 = getelementptr inbounds nuw i8, ptr %i.e, i64 112
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store ptr %i.f, ptr %i.h, align 8, !tbaa !81
+  store <2 x i64> splat (i64 -1), ptr %i.e, align 8, !tbaa !17
   store <4 x float> splat (float f0x7F7FFFFF), ptr %i.a, align 4, !tbaa !14
-  store <4 x i64> splat (i64 -1), ptr %i.e, align 8, !tbaa !17
+  store <2 x i64> splat (i64 -1), ptr %.06.i.i.i.i.i.i.i.i.i.ptr.2, align 8, !tbaa !17
+  store <2 x i64> splat (i64 -1), ptr %.06.i.i.i.i.i.i.i.i.i.ptr.4, align 8, !tbaa !17
   store <4 x float> splat (float f0x7F7FFFFF), ptr %.07.i.i.i.i.i.i.i.i.i.ptr.4, align 4, !tbaa !14
-  store <4 x i64> splat (i64 -1), ptr %.06.i.i.i.i.i.i.i.i.i.ptr.4, align 8, !tbaa !17
+  store <2 x i64> splat (i64 -1), ptr %.06.i.i.i.i.i.i.i.i.i.ptr.6, align 8, !tbaa !17
+  store <2 x i64> splat (i64 -1), ptr %.06.i.i.i.i.i.i.i.i.i.ptr.8, align 8, !tbaa !17
   store <4 x float> splat (float f0x7F7FFFFF), ptr %.07.i.i.i.i.i.i.i.i.i.ptr.8, align 4, !tbaa !14
-  store <4 x i64> splat (i64 -1), ptr %.06.i.i.i.i.i.i.i.i.i.ptr.8, align 8, !tbaa !17
+  store <2 x i64> splat (i64 -1), ptr %.06.i.i.i.i.i.i.i.i.i.ptr.10, align 8, !tbaa !17
+  store <2 x i64> splat (i64 -1), ptr %.06.i.i.i.i.i.i.i.i.i.ptr.12, align 8, !tbaa !17
   store <4 x float> splat (float f0x7F7FFFFF), ptr %.07.i.i.i.i.i.i.i.i.i.ptr.12, align 4, !tbaa !14
-  store <4 x i64> splat (i64 -1), ptr %.06.i.i.i.i.i.i.i.i.i.ptr.12, align 8, !tbaa !17
+  store <2 x i64> splat (i64 -1), ptr %.06.i.i.i.i.i.i.i.i.i.ptr.14, align 8, !tbaa !17
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
   %i.i = invoke noalias noundef nonnull dereferenceable(128) ptr @_Znwm(i64 noundef 128) #19
           to label %.noexc35 unwind label %bb.b   ; 4 uses
@@ -626,27 +634,25 @@ bb.a:
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #17
-  %i.a = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 5 uses
   store ptr %i.a, ptr %5, align 8, !tbaa !56
   %i.b = call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #19 ; 4 uses
   store ptr %i.b, ptr %5, align 8, !tbaa !32
-  store i64 47, ptr %i.a, align 8, !tbaa !37
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(47) %i.b, ptr noundef nonnull align 1 dereferenceable(47) @.str.2, i64 47, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i64 47, ptr %i.c, align 8, !tbaa !57
+  store <2 x i64> splat (i64 47), ptr %i.c, align 8, !tbaa !37
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 47
   store i8 0, ptr %i.d, align 1, !tbaa !37
-  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 6 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 5 uses
   store ptr %i.e, ptr %4, align 8, !tbaa !56
   %i.f = invoke noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #19
           to label %bb.b unwind label %bb.h       ; 3 uses
 
 bb.b:                                             ; preds = %bb.a
   store ptr %i.f, ptr %4, align 8, !tbaa !32
-  store i64 47, ptr %i.e, align 8, !tbaa !37
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(47) %i.f, ptr noundef nonnull align 1 dereferenceable(47) %i.b, i64 47, i1 false)
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 47, ptr %i.g, align 8, !tbaa !57
+  store <2 x i64> splat (i64 47), ptr %i.g, align 8, !tbaa !37
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 47
   store i8 0, ptr %i.h, align 1, !tbaa !37
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 32
@@ -738,27 +744,25 @@ __cxx_global_var_init.exit:                       ; preds = %_ZN7testing8interna
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
-  %i.ah = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
   store ptr %i.ah, ptr %3, align 8, !tbaa !56
   %i.ai = call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #19 ; 4 uses
   store ptr %i.ai, ptr %3, align 8, !tbaa !32
-  store i64 47, ptr %i.ah, align 8, !tbaa !37
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(47) %i.ai, ptr noundef nonnull align 1 dereferenceable(47) @.str.2, i64 47, i1 false)
   %i.aj = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 47, ptr %i.aj, align 8, !tbaa !57
+  store <2 x i64> splat (i64 47), ptr %i.aj, align 8, !tbaa !37
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ai, i64 47
   store i8 0, ptr %i.ak, align 1, !tbaa !37
-  %i.al = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
+  %i.al = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 5 uses
   store ptr %i.al, ptr %2, align 8, !tbaa !56
   %i.am = invoke noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #19
           to label %bb.j unwind label %bb.p       ; 3 uses
 
 bb.j:                                             ; preds = %__cxx_global_var_init.exit
   store ptr %i.am, ptr %2, align 8, !tbaa !32
-  store i64 47, ptr %i.al, align 8, !tbaa !37
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(47) %i.am, ptr noundef nonnull align 1 dereferenceable(47) %i.ai, i64 47, i1 false)
   %i.an = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 47, ptr %i.an, align 8, !tbaa !57
+  store <2 x i64> splat (i64 47), ptr %i.an, align 8, !tbaa !37
   %i.ao = getelementptr inbounds nuw i8, ptr %i.am, i64 47
   store i8 0, ptr %i.ao, align 1, !tbaa !37
   %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 32
@@ -846,27 +850,25 @@ __cxx_global_var_init.20.exit:                    ; preds = %_ZN7testing8interna
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %0)
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #17
-  %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
+  %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 5 uses
   store ptr %i.bo, ptr %1, align 8, !tbaa !56
   %i.bp = call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #19 ; 4 uses
   store ptr %i.bp, ptr %1, align 8, !tbaa !32
-  store i64 47, ptr %i.bo, align 8, !tbaa !37
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(47) %i.bp, ptr noundef nonnull align 1 dereferenceable(47) @.str.2, i64 47, i1 false)
   %i.bq = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 47, ptr %i.bq, align 8, !tbaa !57
+  store <2 x i64> splat (i64 47), ptr %i.bq, align 8, !tbaa !37
   %i.br = getelementptr inbounds nuw i8, ptr %i.bp, i64 47
   store i8 0, ptr %i.br, align 1, !tbaa !37
-  %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
+  %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
   store ptr %i.bs, ptr %0, align 8, !tbaa !56
   %i.bt = invoke noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #19
           to label %bb.r unwind label %bb.x       ; 3 uses
 
 bb.r:                                             ; preds = %__cxx_global_var_init.20.exit
   store ptr %i.bt, ptr %0, align 8, !tbaa !32
-  store i64 47, ptr %i.bs, align 8, !tbaa !37
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(47) %i.bt, ptr noundef nonnull align 1 dereferenceable(47) %i.bp, i64 47, i1 false)
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 47, ptr %i.bu, align 8, !tbaa !57
+  store <2 x i64> splat (i64 47), ptr %i.bu, align 8, !tbaa !37
   %i.bv = getelementptr inbounds nuw i8, ptr %i.bt, i64 47
   store i8 0, ptr %i.bv, align 1, !tbaa !37
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 32

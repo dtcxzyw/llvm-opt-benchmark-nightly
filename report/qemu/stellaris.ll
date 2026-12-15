@@ -204,19 +204,21 @@ bb.p:                                             ; preds = %.preheader285, %.lo
   %i.dw = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv
   store ptr %i.dv, ptr %i.dw, align 8
   %i.dx = getelementptr inbounds nuw [64 x i8], ptr %i.b, i64 %indvars.iv ; 8 uses
-  %i.dy = getelementptr inbounds nuw [64 x i8], ptr %i.c, i64 %indvars.iv ; 2 uses
+  %i.dy = getelementptr inbounds nuw [64 x i8], ptr %i.c, i64 %indvars.iv ; 4 uses
   %i.dz = call ptr @qdev_get_gpio_in(ptr noundef %i.dv, i32 noundef 0) #8
   store ptr %i.dz, ptr %i.dx, align 16
   %i.ea = call ptr @qdev_get_gpio_in(ptr noundef %i.dv, i32 noundef 1) #8
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dx, i64 8
   store ptr %i.ea, ptr %i.eb, align 8
+  store <2 x ptr> splat (ptr null), ptr %i.dy, align 16
   %i.ec = call ptr @qdev_get_gpio_in(ptr noundef %i.dv, i32 noundef 2) #8
   %i.ed = getelementptr inbounds nuw i8, ptr %i.dx, i64 16
   store ptr %i.ec, ptr %i.ed, align 16
+  %3 = getelementptr inbounds nuw i8, ptr %i.dy, i64 16
   %i.ee = call ptr @qdev_get_gpio_in(ptr noundef %i.dv, i32 noundef 3) #8
   %i.ef = getelementptr inbounds nuw i8, ptr %i.dx, i64 24
   store ptr %i.ee, ptr %i.ef, align 8
-  store <4 x ptr> splat (ptr null), ptr %i.dy, align 16
+  store <2 x ptr> splat (ptr null), ptr %3, align 16
   %i.eg = call ptr @qdev_get_gpio_in(ptr noundef %i.dv, i32 noundef 4) #8
   %i.eh = getelementptr inbounds nuw i8, ptr %i.dx, i64 32
   store ptr %i.eg, ptr %i.eh, align 16
@@ -224,13 +226,15 @@ bb.p:                                             ; preds = %.preheader285, %.lo
   %i.ej = call ptr @qdev_get_gpio_in(ptr noundef %i.dv, i32 noundef 5) #8
   %i.ek = getelementptr inbounds nuw i8, ptr %i.dx, i64 40
   store ptr %i.ej, ptr %i.ek, align 8
+  store <2 x ptr> splat (ptr null), ptr %i.ei, align 16
   %i.el = call ptr @qdev_get_gpio_in(ptr noundef %i.dv, i32 noundef 6) #8
   %i.em = getelementptr inbounds nuw i8, ptr %i.dx, i64 48
   store ptr %i.el, ptr %i.em, align 16
+  %4 = getelementptr inbounds nuw i8, ptr %i.dy, i64 48
   %i.en = call ptr @qdev_get_gpio_in(ptr noundef %i.dv, i32 noundef 7) #8
   %i.eo = getelementptr inbounds nuw i8, ptr %i.dx, i64 56
   store ptr %i.en, ptr %i.eo, align 8
-  store <4 x ptr> splat (ptr null), ptr %i.ei, align 16
+  store <2 x ptr> splat (ptr null), ptr %4, align 16
   br label %.loopexit236
 
 .loopexit236:                                     ; preds = %.loopexit236.loopexit, %bb.p

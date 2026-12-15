@@ -204,7 +204,7 @@ bb.a:
   %6 = alloca %struct.H5O_btreek_t, align 8       ; 7 uses
   %7 = alloca %struct.H5O_drvinfo_t, align 8      ; 7 uses
   %i.e = alloca i8, align 1                       ; 5 uses
-  %8 = alloca %struct.H5O_fsinfo_t, align 8       ; 25 uses
+  %8 = alloca %struct.H5O_fsinfo_t, align 8       ; 28 uses
   %9 = alloca %struct.H5O_mdci_t, align 8         ; 6 uses
   %10 = alloca %struct.H5O_drvinfo_t, align 8     ; 7 uses
   %i.f = alloca [1024 x i8], align 16             ; 5 uses
@@ -607,7 +607,7 @@ bb.du:                                            ; preds = %bb.dt
   br label %.thread359
 
 bb.dv:                                            ; preds = %._crit_edge406, %bb.ds
-  %i.oa = phi ptr [ %.pre407, %._crit_edge406 ], [ %i.ni, %bb.ds ] ; 16 uses
+  %i.oa = phi ptr [ %.pre407, %._crit_edge406 ], [ %i.ni, %bb.ds ] ; 15 uses
   %i.ob = getelementptr inbounds nuw i8, ptr %i.oa, i64 1984 ; 2 uses
   %i.oc = load i64, ptr %i.ob, align 8, !tbaa !106
   %i.od = getelementptr inbounds nuw i8, ptr %8, i64 32
@@ -639,7 +639,7 @@ bb.dz:                                            ; preds = %bb.dy, %bb.dx
   %i.om = load <2 x i64>, ptr %i.ok, align 8, !tbaa !19
   store <2 x i64> %i.om, ptr %i.ol, align 8, !tbaa !19
   %i.on = getelementptr inbounds nuw i8, ptr %8, i64 64
-  %i.oo = getelementptr inbounds nuw i8, ptr %i.oa, i64 1632
+  %i.oo = getelementptr inbounds nuw i8, ptr %i.oa, i64 1632 ; 2 uses
   %i.op = load <2 x i64>, ptr %i.on, align 8, !tbaa !19
   store <2 x i64> %i.op, ptr %i.oo, align 8, !tbaa !19
   %i.oq = getelementptr inbounds nuw i8, ptr %8, i64 80
@@ -647,12 +647,11 @@ bb.dz:                                            ; preds = %bb.dy, %bb.dx
   %i.os = load <2 x i64>, ptr %i.oq, align 8, !tbaa !19
   store <2 x i64> %i.os, ptr %i.or, align 8, !tbaa !19
   %i.ot = getelementptr inbounds nuw i8, ptr %8, i64 96
-  %i.ou = getelementptr inbounds nuw i8, ptr %i.oa, i64 1664
+  %i.ou = getelementptr inbounds nuw i8, ptr %i.oa, i64 1664 ; 2 uses
   %i.ov = load <2 x i64>, ptr %i.ot, align 8, !tbaa !19
   store <2 x i64> %i.ov, ptr %i.ou, align 8, !tbaa !19
   %i.ow = getelementptr inbounds nuw i8, ptr %8, i64 112
   %i.ox = getelementptr inbounds nuw i8, ptr %i.oa, i64 1680 ; 2 uses
-  %11 = getelementptr inbounds nuw i8, ptr %i.oa, i64 1688
   %i.oy = load <2 x i64>, ptr %i.ow, align 8, !tbaa !19
   store <2 x i64> %i.oy, ptr %i.ox, align 8, !tbaa !19
   %i.oz = getelementptr inbounds nuw i8, ptr %8, i64 128
@@ -671,16 +670,23 @@ bb.ea:                                            ; preds = %bb.dz
   br i1 %i.ph, label %.preheader, label %.loopexit
 
 .preheader:                                       ; preds = %bb.ea
-  %i.pi = getelementptr inbounds nuw i8, ptr %8, i64 48
-  store <4 x i64> splat (i64 -1), ptr %i.pi, align 8, !tbaa !19
-  %i.pj = getelementptr inbounds nuw i8, ptr %8, i64 80
-  store <4 x i64> splat (i64 -1), ptr %i.ol, align 8, !tbaa !19
-  store <4 x i64> splat (i64 -1), ptr %i.pj, align 8, !tbaa !19
+  %11 = getelementptr inbounds nuw i8, ptr %8, i64 48
+  store <2 x i64> splat (i64 -1), ptr %11, align 8, !tbaa !19
+  %12 = getelementptr inbounds nuw i8, ptr %8, i64 64
+  store <2 x i64> splat (i64 -1), ptr %i.ol, align 8, !tbaa !19
+  store <2 x i64> splat (i64 -1), ptr %12, align 8, !tbaa !19
+  %i.pi = getelementptr inbounds nuw i8, ptr %8, i64 80
+  store <2 x i64> splat (i64 -1), ptr %i.oo, align 8, !tbaa !19
+  store <2 x i64> splat (i64 -1), ptr %i.pi, align 8, !tbaa !19
+  %i.pj = getelementptr inbounds nuw i8, ptr %8, i64 96
+  store <2 x i64> splat (i64 -1), ptr %i.or, align 8, !tbaa !19
+  store <2 x i64> splat (i64 -1), ptr %i.pj, align 8, !tbaa !19
   %i.pk = getelementptr inbounds nuw i8, ptr %8, i64 112
-  store <4 x i64> splat (i64 -1), ptr %i.or, align 8, !tbaa !19
-  store i64 -1, ptr %i.ox, align 8, !tbaa !19
-  store i64 -1, ptr %11, align 8, !tbaa !19
-  store <4 x i64> splat (i64 -1), ptr %i.pk, align 8, !tbaa !19
+  store <2 x i64> splat (i64 -1), ptr %i.ou, align 8, !tbaa !19
+  store <2 x i64> splat (i64 -1), ptr %i.pk, align 8, !tbaa !19
+  %13 = getelementptr inbounds nuw i8, ptr %8, i64 128
+  store <2 x i64> splat (i64 -1), ptr %i.ox, align 8, !tbaa !19
+  store <2 x i64> splat (i64 -1), ptr %13, align 8, !tbaa !19
   store i64 -1, ptr %i.pa, align 8, !tbaa !19
   br label %.loopexit
 

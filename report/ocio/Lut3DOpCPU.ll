@@ -205,7 +205,7 @@ define internal void @_ZNK16OpenColorIO_v2_512_GLOBAL__N_116InvLut3DRenderer5app
   %i.l = alloca [8 x i64], align 16               ; 9 uses
   %i.m = alloca [8 x i64], align 16               ; 11 uses
   %i.n = alloca [16 x i64], align 16              ; 7 uses
-  %i.o = alloca [16 x i64], align 16              ; 12 uses
+  %i.o = alloca [16 x i64], align 16              ; 14 uses
   %i.p = alloca [16 x i64], align 16              ; 6 uses
   %i.q = alloca [3 x i64], align 16               ; 6 uses
   %i.r = alloca [3 x float], align 4              ; 10 uses
@@ -229,11 +229,11 @@ define internal void @_ZNK16OpenColorIO_v2_512_GLOBAL__N_116InvLut3DRenderer5app
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.k, i8 0, i64 16, i1 false)
   %i.ad = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  store <4 x i64> splat (i64 1), ptr %i.ad, align 16
-  %i.ae = getelementptr inbounds nuw i8, ptr %i.k, i64 48
-  store i64 1, ptr %i.ae, align 16
-  %i.af = getelementptr inbounds nuw i8, ptr %i.k, i64 56
-  store i64 1, ptr %i.af, align 8
+  store <2 x i64> splat (i64 1), ptr %i.ad, align 16
+  %i.ae = getelementptr inbounds nuw i8, ptr %i.k, i64 32
+  store <2 x i64> splat (i64 1), ptr %i.ae, align 16
+  %i.af = getelementptr inbounds nuw i8, ptr %i.k, i64 48
+  store <2 x i64> splat (i64 1), ptr %i.af, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #25
   %i.ag = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.ag, i8 0, i64 48, i1 false)
@@ -312,15 +312,19 @@ middle.block:                                     ; preds = %vector.body
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.n, i8 0, i64 128, i1 false), !tbaa !64
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.p, i8 0, i64 128, i1 false), !tbaa !64
   %i.bf = getelementptr inbounds nuw i8, ptr %i.o, i64 8
-  store <4 x i64> splat (i64 1), ptr %i.bf, align 8, !tbaa !64
+  store <2 x i64> splat (i64 1), ptr %i.bf, align 8, !tbaa !64
+  %4 = getelementptr inbounds nuw i8, ptr %i.o, i64 24
+  store <2 x i64> splat (i64 1), ptr %4, align 8, !tbaa !64
   %i.bg = getelementptr inbounds nuw i8, ptr %i.o, i64 40
-  store <4 x i64> splat (i64 1), ptr %i.bg, align 8, !tbaa !64
+  store <2 x i64> splat (i64 1), ptr %i.bg, align 8, !tbaa !64
+  %5 = getelementptr inbounds nuw i8, ptr %i.o, i64 56
+  store <2 x i64> splat (i64 1), ptr %5, align 8, !tbaa !64
   %i.bh = getelementptr inbounds nuw i8, ptr %i.o, i64 72
-  store <4 x i64> splat (i64 1), ptr %i.bh, align 8, !tbaa !64
-  %i.bi = getelementptr inbounds nuw i8, ptr %i.o, i64 104
-  store i64 1, ptr %i.bi, align 8, !tbaa !64
-  %i.bj = getelementptr inbounds nuw i8, ptr %i.o, i64 112
-  store i64 1, ptr %i.bj, align 16, !tbaa !64
+  store <2 x i64> splat (i64 1), ptr %i.bh, align 8, !tbaa !64
+  %i.bi = getelementptr inbounds nuw i8, ptr %i.o, i64 88
+  store <2 x i64> splat (i64 1), ptr %i.bi, align 8, !tbaa !64
+  %i.bj = getelementptr inbounds nuw i8, ptr %i.o, i64 104
+  store <2 x i64> splat (i64 1), ptr %i.bj, align 8, !tbaa !64
   %i.bk = getelementptr inbounds nuw i8, ptr %i.o, i64 120
   store i64 1, ptr %i.bk, align 8, !tbaa !64
   %i.bl = icmp sgt i64 %3, 0

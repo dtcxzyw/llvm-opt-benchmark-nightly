@@ -205,7 +205,7 @@ _RNvMNtCs6i54tJFfzR_5alloc5boxedINtB2_3BoxNCNvXs3_NtNtCs5XgW7KoffLW_12opendal_co
 define { ptr, ptr } @_RNvXs0_NtNtCs5XgW7KoffLW_12opendal_core5types14http_transportNtB5_15HttpTransporterNtNtCsgxBkk5gSRhY_4core7default7Default7default() unnamed_addr #1 personality ptr @rust_eh_personality !guid !1392 {
 bb.a:
   tail call void @_RNvCs1njKG4L9aB3_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #28, !noalias !1393
-  %i.a = tail call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCs1njKG4L9aB3_7___rustc12___rust_alloc(i64 noundef range(i64 0, 849) 16, i64 noundef range(i64 2, 9) 8) #28, !noalias !1393 ; 4 uses
+  %i.a = tail call noundef align 8 dereferenceable_or_null(16) ptr @_RNvCs1njKG4L9aB3_7___rustc12___rust_alloc(i64 noundef range(i64 0, 849) 16, i64 noundef range(i64 2, 9) 8) #28, !noalias !1393 ; 3 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.b, label %_RNvNtCs6i54tJFfzR_5alloc5boxed14box_new_uninit.exit, !prof !34
 
@@ -214,9 +214,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 _RNvNtCs6i54tJFfzR_5alloc5boxed14box_new_uninit.exit: ; preds = %bb.a
-  store i64 1, ptr %i.a, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 8
   %i.c = insertvalue { ptr, ptr } poison, ptr %i.a, 0
   %i.d = insertvalue { ptr, ptr } %i.c, ptr @175, 1
   ret { ptr, ptr } %i.d

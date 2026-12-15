@@ -202,7 +202,7 @@ bb.a:
   %i.d = alloca [16 x i8], align 16               ; 4 uses
   %i.e = alloca [16 x i8], align 16               ; 4 uses
   %i.f = alloca [32 x i8], align 8                ; 7 uses
-  %i.g = alloca [56 x i8], align 8                ; 11 uses
+  %i.g = alloca [56 x i8], align 8                ; 10 uses
   %i.h = alloca [8 x i8], align 8                 ; 3 uses
   %i.i = alloca [8 x i8], align 8                 ; 3 uses
   store ptr %2, ptr %i.i, align 8
@@ -254,9 +254,7 @@ bb.e:                                             ; preds = %bb.d
   %.sroa.455.0.copyload.i.i = load i64, ptr %.sroa.455.0..sroa_idx.i.i, align 8
   store ptr %i.j, ptr %i.g, align 8
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  store i64 16, ptr %.sroa.2.0..sroa_idx.i.i, align 8
-  %.sroa.320.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  store i64 16, ptr %.sroa.320.0..sroa_idx.i.i, align 8
+  store <2 x i64> splat (i64 16), ptr %.sroa.2.0..sroa_idx.i.i, align 8
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 24 ; 7 uses
   store ptr %i.aa, ptr %.sroa.4.0..sroa_idx.i.i, align 8
   %.sroa.4.sroa.2.0..sroa.4.0..sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 32 ; 2 uses
@@ -659,7 +657,7 @@ bb.a:
   %i.d = alloca [16 x i8], align 16               ; 4 uses
   %i.e = alloca [16 x i8], align 16               ; 4 uses
   %i.f = alloca [32 x i8], align 8                ; 7 uses
-  %i.g = alloca [56 x i8], align 8                ; 11 uses
+  %i.g = alloca [56 x i8], align 8                ; 10 uses
   %i.h = alloca [8 x i8], align 8                 ; 3 uses
   %i.i = alloca [8 x i8], align 8                 ; 3 uses
   store ptr %2, ptr %i.i, align 8
@@ -711,9 +709,7 @@ bb.e:                                             ; preds = %bb.d
   %.sroa.455.0.copyload.i.i = load i64, ptr %.sroa.455.0..sroa_idx.i.i, align 8
   store ptr %i.j, ptr %i.g, align 8
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  store i64 16, ptr %.sroa.2.0..sroa_idx.i.i, align 8
-  %.sroa.320.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  store i64 16, ptr %.sroa.320.0..sroa_idx.i.i, align 8
+  store <2 x i64> splat (i64 16), ptr %.sroa.2.0..sroa_idx.i.i, align 8
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 24 ; 7 uses
   store ptr %i.aa, ptr %.sroa.4.0..sroa_idx.i.i, align 8
   %.sroa.4.sroa.2.0..sroa.4.0..sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 32 ; 2 uses
@@ -1116,7 +1112,7 @@ bb.a:
   %i.d = alloca [16 x i8], align 16               ; 4 uses
   %i.e = alloca [16 x i8], align 16               ; 4 uses
   %i.f = alloca [32 x i8], align 8                ; 7 uses
-  %i.g = alloca [56 x i8], align 8                ; 11 uses
+  %i.g = alloca [56 x i8], align 8                ; 10 uses
   %i.h = alloca [8 x i8], align 8                 ; 3 uses
   %i.i = alloca [8 x i8], align 8                 ; 3 uses
   store ptr %2, ptr %i.i, align 8
@@ -1168,9 +1164,7 @@ bb.e:                                             ; preds = %bb.d
   %.sroa.455.0.copyload.i.i = load i64, ptr %.sroa.455.0..sroa_idx.i.i, align 8
   store ptr %i.j, ptr %i.g, align 8
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  store i64 16, ptr %.sroa.2.0..sroa_idx.i.i, align 8
-  %.sroa.320.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  store i64 16, ptr %.sroa.320.0..sroa_idx.i.i, align 8
+  store <2 x i64> splat (i64 16), ptr %.sroa.2.0..sroa_idx.i.i, align 8
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 24 ; 7 uses
   store ptr %i.aa, ptr %.sroa.4.0..sroa_idx.i.i, align 8
   %.sroa.4.sroa.2.0..sroa.4.0..sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 32 ; 2 uses
@@ -1573,7 +1567,7 @@ bb.a:
   %i.d = alloca [16 x i8], align 16               ; 4 uses
   %i.e = alloca [16 x i8], align 16               ; 4 uses
   %i.f = alloca [32 x i8], align 8                ; 7 uses
-  %i.g = alloca [56 x i8], align 8                ; 11 uses
+  %i.g = alloca [56 x i8], align 8                ; 10 uses
   %i.h = alloca [8 x i8], align 8                 ; 3 uses
   %i.i = alloca [8 x i8], align 8                 ; 3 uses
   store ptr %2, ptr %i.i, align 8
@@ -1625,9 +1619,7 @@ bb.e:                                             ; preds = %bb.d
   %.sroa.455.0.copyload.i.i = load i64, ptr %.sroa.455.0..sroa_idx.i.i, align 8
   store ptr %i.j, ptr %i.g, align 8
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  store i64 16, ptr %.sroa.2.0..sroa_idx.i.i, align 8
-  %.sroa.320.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  store i64 16, ptr %.sroa.320.0..sroa_idx.i.i, align 8
+  store <2 x i64> splat (i64 16), ptr %.sroa.2.0..sroa_idx.i.i, align 8
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 24 ; 7 uses
   store ptr %i.aa, ptr %.sroa.4.0..sroa_idx.i.i, align 8
   %.sroa.4.sroa.2.0..sroa.4.0..sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 32 ; 2 uses

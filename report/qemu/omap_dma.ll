@@ -62,7 +62,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph, %bb.b
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.b ] ; 2 uses
-  %i.p = getelementptr inbounds nuw [288 x i8], ptr %i.o, i64 %indvars.iv ; 20 uses
+  %i.p = getelementptr inbounds nuw [288 x i8], ptr %i.o, i64 %indvars.iv ; 21 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 280
   store i32 0, ptr %i.q, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 108
@@ -72,14 +72,16 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.t = getelementptr inbounds nuw i8, ptr %i.p, i64 156
   store i32 0, ptr %i.t, align 4
   store i64 0, ptr %i.p, align 8
-  %i.u = getelementptr inbounds nuw i8, ptr %i.p, i64 64
+  %1 = getelementptr inbounds nuw i8, ptr %i.p, i64 64
+  store i64 0, ptr %1, align 8
+  %i.u = getelementptr inbounds nuw i8, ptr %i.p, i64 80
   store i64 0, ptr %i.u, align 8
-  %i.v = getelementptr inbounds nuw i8, ptr %i.p, i64 80
-  store i64 0, ptr %i.v, align 8
-  %i.w = getelementptr inbounds nuw i8, ptr %i.p, i64 88
-  store i32 0, ptr %i.w, align 8
-  %i.x = getelementptr inbounds nuw i8, ptr %i.p, i64 16
-  store <4 x i64> zeroinitializer, ptr %i.x, align 8
+  %i.v = getelementptr inbounds nuw i8, ptr %i.p, i64 88
+  store i32 0, ptr %i.v, align 8
+  %i.w = getelementptr inbounds nuw i8, ptr %i.p, i64 16
+  store <2 x i64> zeroinitializer, ptr %i.w, align 8
+  %i.x = getelementptr inbounds nuw i8, ptr %i.p, i64 32
+  store <2 x i64> zeroinitializer, ptr %i.x, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %i.p, i64 264
   %i.z = getelementptr inbounds nuw i8, ptr %i.p, i64 92
   %i.aa = getelementptr inbounds nuw i8, ptr %i.p, i64 112
@@ -309,7 +311,7 @@ define dso_local ptr @omap_dma_init(i64 noundef %0, ptr nofree noundef readonly 
 
 bb.a:                                             ; preds = %bb.a, %.lr.ph.i
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.a ] ; 2 uses
-  %i.dz = getelementptr inbounds nuw [288 x i8], ptr %i.dy, i64 %indvars.iv.i ; 20 uses
+  %i.dz = getelementptr inbounds nuw [288 x i8], ptr %i.dy, i64 %indvars.iv.i ; 21 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %i.dz, i64 280
   store i32 0, ptr %i.ea, align 8
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dz, i64 108
@@ -319,14 +321,16 @@ bb.a:                                             ; preds = %bb.a, %.lr.ph.i
   %i.ed = getelementptr inbounds nuw i8, ptr %i.dz, i64 156
   store i32 0, ptr %i.ed, align 4
   store i64 0, ptr %i.dz, align 8
-  %i.ee = getelementptr inbounds nuw i8, ptr %i.dz, i64 64
+  %6 = getelementptr inbounds nuw i8, ptr %i.dz, i64 64
+  store i64 0, ptr %6, align 8
+  %i.ee = getelementptr inbounds nuw i8, ptr %i.dz, i64 80
   store i64 0, ptr %i.ee, align 8
-  %i.ef = getelementptr inbounds nuw i8, ptr %i.dz, i64 80
-  store i64 0, ptr %i.ef, align 8
-  %i.eg = getelementptr inbounds nuw i8, ptr %i.dz, i64 88
-  store i32 0, ptr %i.eg, align 8
-  %i.eh = getelementptr inbounds nuw i8, ptr %i.dz, i64 16
-  store <4 x i64> zeroinitializer, ptr %i.eh, align 8
+  %i.ef = getelementptr inbounds nuw i8, ptr %i.dz, i64 88
+  store i32 0, ptr %i.ef, align 8
+  %i.eg = getelementptr inbounds nuw i8, ptr %i.dz, i64 16
+  store <2 x i64> zeroinitializer, ptr %i.eg, align 8
+  %i.eh = getelementptr inbounds nuw i8, ptr %i.dz, i64 32
+  store <2 x i64> zeroinitializer, ptr %i.eh, align 8
   %i.ei = getelementptr inbounds nuw i8, ptr %i.dz, i64 264
   %i.ej = getelementptr inbounds nuw i8, ptr %i.dz, i64 92
   %i.ek = getelementptr inbounds nuw i8, ptr %i.dz, i64 112

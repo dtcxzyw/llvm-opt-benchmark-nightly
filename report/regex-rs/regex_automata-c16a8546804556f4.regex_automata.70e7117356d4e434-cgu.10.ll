@@ -205,9 +205,9 @@ _RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRNtNtNtCs9GYDdpCSJ4S_14regex_auto
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs1_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_5Cache3new(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([352 x i8]) align 8 captures(none) dereferenceable(352) %0, ptr noalias nofree noundef readonly align 16 captures(address, read_provenance) dereferenceable(720) %1) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !8591 {
 bb.a:
-  %i.a = alloca [56 x i8], align 8                ; 12 uses
+  %i.a = alloca [56 x i8], align 8                ; 11 uses
   %i.b = alloca [16 x i8], align 8                ; 4 uses
-  %i.c = alloca [56 x i8], align 8                ; 12 uses
+  %i.c = alloca [56 x i8], align 8                ; 11 uses
   %i.d = alloca [56 x i8], align 8                ; 5 uses
   %i.e = alloca [16 x i8], align 8                ; 5 uses
   %i.f = alloca [112 x i8], align 8               ; 5 uses
@@ -276,8 +276,6 @@ bb.c:                                             ; preds = %bb.a
     #dbg_value(i64 %i.y, !8699, !DIExpression(), !8613)
     #dbg_declare(ptr %i.c, !8703, !DIExpression(), !8614)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !dbg !8720, !noalias !8705
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 48, !dbg !8721
-  store i64 0, ptr %2, align 8, !dbg !8721, !noalias !8705
   store i64 0, ptr %i.c, align 8, !dbg !8721, !noalias !8705
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8, !dbg !8721
   store ptr inttoptr (i64 4 to ptr), ptr %.sroa.4.0..sroa_idx.i.i, align 8, !dbg !8721, !noalias !8705
@@ -287,7 +285,7 @@ bb.c:                                             ; preds = %bb.a
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx.i.i, i8 0, i64 16, i1 false), !dbg !8721, !noalias !8705
   store ptr inttoptr (i64 4 to ptr), ptr %.sroa.42.0..sroa_idx.i.i, align 8, !dbg !8721, !noalias !8705
   %.sroa.53.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 40, !dbg !8721
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i.i, align 8, !dbg !8721, !noalias !8705
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx.i.i, align 8, !dbg !8721, !noalias !8705
     #dbg_value(ptr %i.c, !3566, !DIExpression(), !8618)
     #dbg_value(i64 %i.y, !3570, !DIExpression(), !8618)
   %i.aa = icmp ult i64 %i.y, 2147483648, !dbg !8722
@@ -331,8 +329,6 @@ bb.h:                                             ; preds = %.noexc7.i.i
     #dbg_value(i64 %i.y, !8699, !DIExpression(), !8623)
     #dbg_declare(ptr %i.a, !8703, !DIExpression(), !8624)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !8730, !noalias !8707
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 48, !dbg !8731
-  store i64 0, ptr %3, align 8, !dbg !8731, !noalias !8707
   store i64 0, ptr %i.a, align 8, !dbg !8731, !noalias !8707
   %.sroa.4.0..sroa_idx.i2.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8, !dbg !8731
   store ptr inttoptr (i64 4 to ptr), ptr %.sroa.4.0..sroa_idx.i2.i, align 8, !dbg !8731, !noalias !8707
@@ -341,7 +337,7 @@ bb.h:                                             ; preds = %.noexc7.i.i
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx.i3.i, i8 0, i64 16, i1 false), !dbg !8731, !noalias !8707
   store ptr inttoptr (i64 4 to ptr), ptr %.sroa.42.0..sroa_idx.i4.i, align 8, !dbg !8731, !noalias !8707
   %.sroa.53.0..sroa_idx.i5.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40, !dbg !8731
-  store i64 0, ptr %.sroa.53.0..sroa_idx.i5.i, align 8, !dbg !8731, !noalias !8707
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx.i5.i, align 8, !dbg !8731, !noalias !8707
     #dbg_value(ptr %i.a, !3566, !DIExpression(), !8628)
     #dbg_value(i64 %i.y, !3570, !DIExpression(), !8628)
   invoke void @_RNvMs1_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecNtNtNtCs9GYDdpCSJ4S_14regex_automata4util10primitives7StateIDE6resizeBL_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.a, i64 noundef %i.y, i32 noundef 0)

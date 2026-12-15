@@ -205,13 +205,7 @@ bb.l:                                             ; preds = %ma_aligned_malloc.e
   store i64 0, ptr %i.by, align 8
   store ptr @ma_gRBDataSourceVTable, ptr %6, align 8
   %i.bz = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i64 0, ptr %i.bz, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store i64 -1, ptr %7, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 24
-  store i64 0, ptr %8, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %6, i64 32
-  store i64 -1, ptr %9, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.bz, align 8
   %i.ca = getelementptr inbounds nuw i8, ptr %6, i64 40
   store ptr %6, ptr %i.ca, align 8
   %i.cb = getelementptr inbounds nuw i8, ptr %6, i64 48
@@ -614,13 +608,7 @@ bb.c:                                             ; preds = %bb.b
   store i64 0, ptr %i.q, align 8
   store ptr @ma_gRBDataSourceVTable, ptr %7, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 0, ptr %i.r, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store i64 -1, ptr %8, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 24
-  store i64 0, ptr %9, align 8
-  %10 = getelementptr inbounds nuw i8, ptr %7, i64 32
-  store i64 -1, ptr %10, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.r, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %7, i64 40
   store ptr %7, ptr %i.s, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %7, i64 48
@@ -657,13 +645,7 @@ bb.b:                                             ; preds = %ma_zero_memory_defa
 bb.c:                                             ; preds = %bb.b
   store ptr %i.c, ptr %1, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 0, ptr %i.e, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 -1, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 0, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 -1, ptr %4, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 40
   store ptr %1, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48
@@ -709,13 +691,7 @@ bb.c:                                             ; preds = %bb.b
   store i64 0, ptr %i.n, align 8
   store ptr @ma_gRBDataSourceVTable, ptr %5, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i64 0, ptr %i.o, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store i64 -1, ptr %6, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 24
-  store i64 0, ptr %7, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 32
-  store i64 -1, ptr %8, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.o, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %5, i64 40
   store ptr %5, ptr %i.p, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %5, i64 48
@@ -1118,13 +1094,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %i.b, i8 0, i64 24, i1 false)
   store ptr @g_ma_audio_buffer_ref_data_source_vtable, ptr %4, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 0, ptr %i.c, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i64 -1, ptr %5, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store i64 0, ptr %6, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 32
-  store i64 -1, ptr %7, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 40
   store ptr %4, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 48
@@ -1527,19 +1497,13 @@ bb.b:                                             ; preds = %ma_zero_memory_defa
 bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 72
   %i.k = load <2 x i32>, ptr %0, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %i.f, i8 0, i64 24, i1 false)
   store ptr @g_ma_audio_buffer_ref_data_source_vtable, ptr %1, align 8
-  store i64 0, ptr %i.g, align 8
-  store i64 -1, ptr %2, align 8
-  store i64 0, ptr %3, align 8
-  store i64 -1, ptr %4, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.g, align 8
   store ptr %1, ptr %i.h, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, i8 0, i64 16, i1 false)
   store <2 x i32> %i.k, ptr %i.j, align 8
@@ -1641,19 +1605,13 @@ bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 64
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 32
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 48
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 72
   %i.l = load <2 x i32>, ptr %0, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %i.g, i8 0, i64 24, i1 false)
   store ptr @g_ma_audio_buffer_ref_data_source_vtable, ptr %2, align 8
-  store i64 0, ptr %i.h, align 8
-  store i64 -1, ptr %3, align 8
-  store i64 0, ptr %4, align 8
-  store i64 -1, ptr %5, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.h, align 8
   store ptr %2, ptr %i.i, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.j, i8 0, i64 16, i1 false)
   store <2 x i32> %i.l, ptr %i.k, align 8
@@ -1929,7 +1887,7 @@ ma_malloc.exit:                                   ; preds = %ma_allocation_callb
   %.sroa.20.05971 = phi ptr [ %.sroa.20.0.copyload, %ma_allocation_callbacks_init_copy.exit ], [ @ma__realloc_default, %ma_allocation_callbacks_init_copy.exit.thread ]
   %.sroa.16.06069 = phi ptr [ %.sroa.16.0, %ma_allocation_callbacks_init_copy.exit ], [ @ma__malloc_default, %ma_allocation_callbacks_init_copy.exit.thread ] ; 2 uses
   %i.z = phi i64 [ %i.p, %ma_allocation_callbacks_init_copy.exit ], [ %i.x, %ma_allocation_callbacks_init_copy.exit.thread ]
-  %i.aa = tail call ptr %.sroa.16.06069(i64 noundef %i.z, ptr noundef %.sroa.10.0.copyload) #61, !inline_history !29 ; 25 uses
+  %i.aa = tail call ptr %.sroa.16.06069(i64 noundef %i.z, ptr noundef %.sroa.10.0.copyload) #61, !inline_history !29 ; 22 uses
   %i.ab = icmp eq ptr %i.aa, null
   br i1 %i.ab, label %ma_free.exit, label %bb.h
 
@@ -2016,13 +1974,7 @@ bb.n:                                             ; preds = %ma_zero_memory_defa
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %i.bh, i8 0, i64 24, i1 false)
   store ptr @g_ma_audio_buffer_ref_data_source_vtable, ptr %i.aa, align 8
   %i.bi = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
-  store i64 0, ptr %i.bi, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.aa, i64 16
-  store i64 -1, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.aa, i64 24
-  store i64 0, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.aa, i64 32
-  store i64 -1, ptr %4, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.bi, align 8
   %i.bj = getelementptr inbounds nuw i8, ptr %i.aa, i64 40
   store ptr %i.aa, ptr %i.bj, align 8
   %i.bk = getelementptr inbounds nuw i8, ptr %i.aa, i64 48
@@ -2425,13 +2377,7 @@ bb.c:                                             ; preds = %bb.b
   store i64 0, ptr %i.e, align 1
   store ptr @g_ma_paged_audio_buffer_data_source_vtable, ptr %1, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 0, ptr %i.f, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 -1, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 0, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 -1, ptr %4, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 40
   store ptr %1, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 48
@@ -2834,13 +2780,7 @@ bb.d:                                             ; preds = %ma_decoder_config_i
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(488) %i.b, i8 0, i64 488, i1 false)
   store ptr @g_ma_decoder_data_source_vtable, ptr %4, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 0, ptr %i.c, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i64 -1, ptr %6, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store i64 0, ptr %7, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 32
-  store i64 -1, ptr %8, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 40
   store ptr %4, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 48
@@ -3054,13 +2994,7 @@ bb.d:                                             ; preds = %ma_decoder_config_i
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(488) %i.d, i8 0, i64 488, i1 false)
   store ptr @g_ma_decoder_data_source_vtable, ptr %3, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
-  store i64 0, ptr %i.e, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  store i64 -1, ptr %8, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
-  store i64 0, ptr %9, align 8
-  %10 = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 2 uses
-  store i64 -1, ptr %10, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 2 uses
   store ptr %3, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 2 uses
@@ -3206,10 +3140,7 @@ bb.n:                                             ; preds = %bb.m
 bb.o:                                             ; preds = %ma_decoder_init_custom_from_memory__internal.exit
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(488) %i.d, i8 0, i64 488, i1 false)
   store ptr @g_ma_decoder_data_source_vtable, ptr %3, align 8
-  store i64 0, ptr %i.e, align 8
-  store i64 -1, ptr %8, align 8
-  store i64 0, ptr %9, align 8
-  store i64 -1, ptr %10, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.e, align 8
   store ptr %3, ptr %i.f, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.g, i8 0, i64 16, i1 false)
   store ptr @ma_decoder__on_read_memory, ptr %i.h, align 8
@@ -3612,13 +3543,7 @@ bb.d:                                             ; preds = %ma_decoder_config_i
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(488) %i.d, i8 0, i64 488, i1 false)
   store ptr @g_ma_decoder_data_source_vtable, ptr %3, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 0, ptr %i.e, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 -1, ptr %7, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i64 0, ptr %8, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store i64 -1, ptr %9, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 40
   store ptr %3, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 48
@@ -3998,13 +3923,7 @@ bb.d:                                             ; preds = %ma_decoder_config_i
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(488) %i.e, i8 0, i64 488, i1 false)
   store ptr @g_ma_decoder_data_source_vtable, ptr %3, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 0, ptr %i.f, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 -1, ptr %7, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i64 0, ptr %8, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store i64 -1, ptr %9, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 40
   store ptr %3, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 48
@@ -4325,13 +4244,7 @@ bb.d:                                             ; preds = %ma_decoder_config_i
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(488) %i.c, i8 0, i64 488, i1 false)
   store ptr @g_ma_decoder_data_source_vtable, ptr %2, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 0, ptr %i.d, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 -1, ptr %5, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i64 0, ptr %6, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 32
-  store i64 -1, ptr %7, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 40
   store ptr %2, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 48
@@ -4510,13 +4423,7 @@ bb.d:                                             ; preds = %ma_decoder_config_i
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(488) %i.c, i8 0, i64 488, i1 false)
   store ptr @g_ma_decoder_data_source_vtable, ptr %2, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 0, ptr %i.d, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 -1, ptr %5, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i64 0, ptr %6, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 32
-  store i64 -1, ptr %7, align 8
+  store <4 x i64> <i64 0, i64 -1, i64 0, i64 -1>, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 40
   store ptr %2, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 48

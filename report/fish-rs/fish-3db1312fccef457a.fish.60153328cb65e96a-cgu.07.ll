@@ -206,7 +206,7 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 8 uses
   %i.b = alloca [24 x i8], align 8                ; 10 uses
   %i.c = alloca [24 x i8], align 8                ; 9 uses
-  %i.d = alloca [104 x i8], align 8               ; 21 uses
+  %i.d = alloca [104 x i8], align 8               ; 20 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 3 uses
   %i.f = load i64, ptr %i.e, align 8, !noundef !10
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 5 uses
@@ -219,7 +219,6 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 3 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.d, i64 80 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.d, i64 88 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.d, i64 96 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.d, i64 32 ; 2 uses
@@ -267,7 +266,6 @@ bb.d:                                             ; preds = %bb.c
   %i.ai = load i64, ptr %i.k, align 8, !range !14, !noundef !10
   %i.aj = load ptr, ptr %i.l, align 8, !nonnull !10, !noundef !10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  store i64 0, ptr %1, align 8
   store i64 0, ptr %i.d, align 8
   store i64 %i.aa, ptr %i.m, align 8
   store i64 %i.ae, ptr %i.n, align 8
@@ -276,7 +274,7 @@ bb.d:                                             ; preds = %bb.c
   store i64 0, ptr %.sroa.518.0..sroa_idx, align 8
   store i64 %i.ai, ptr %i.p, align 8
   store ptr %i.aj, ptr %.sroa.411.0..sroa_idx, align 8
-  store i64 0, ptr %.sroa.512.0..sroa_idx, align 8
+  store <2 x i64> zeroinitializer, ptr %.sroa.512.0..sroa_idx, align 8
   store i64 0, ptr %i.q, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -382,7 +380,6 @@ bb.k:                                             ; preds = %bb.j
   %i.bm = load i64, ptr %i.k, align 8, !range !14, !noundef !10
   %i.bn = load ptr, ptr %i.l, align 8, !nonnull !10, !noundef !10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  store i64 0, ptr %1, align 8
   store i64 0, ptr %i.d, align 8
   store i64 %i.bc, ptr %i.m, align 8
   store i64 %i.bg, ptr %i.n, align 8
@@ -391,7 +388,7 @@ bb.k:                                             ; preds = %bb.j
   store i64 0, ptr %.sroa.518.0..sroa_idx, align 8
   store i64 %i.bm, ptr %i.p, align 8
   store ptr %i.bn, ptr %.sroa.411.0..sroa_idx, align 8
-  store i64 0, ptr %.sroa.512.0..sroa_idx, align 8
+  store <2 x i64> zeroinitializer, ptr %.sroa.512.0..sroa_idx, align 8
   store i64 0, ptr %i.q, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)

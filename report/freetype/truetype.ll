@@ -205,7 +205,7 @@ bb.a:
   %i.j = load i32, ptr %i.i, align 8, !tbaa !417  ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.l = load i16, ptr %i.k, align 2, !tbaa !441  ; 11 uses
-  %i.m = zext i16 %i.l to i32                     ; 8 uses
+  %i.m = zext i16 %i.l to i32                     ; 6 uses
   %i.n = add nuw nsw i32 %i.m, 4                  ; 5 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.d, i64 1208
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !96   ; 11 uses
@@ -422,7 +422,7 @@ bb.m:                                             ; preds = %bb.l
   %i.do = shl nuw nsw i32 %i.n, 4
   %i.dp = zext nneg i32 %i.do to i64              ; 5 uses
   %i.dq = zext i32 %i.df to i64                   ; 3 uses
-  %i.dr = getelementptr inbounds nuw i8, ptr %i.dm, i64 %i.dq ; 14 uses
+  %i.dr = getelementptr inbounds nuw i8, ptr %i.dm, i64 %i.dq ; 12 uses
   %i.ds = getelementptr i8, ptr %i.dr, i64 %i.dp  ; 15 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.dr, i8 0, i64 %i.dp, i1 false)
   %i.dt = load i32, ptr %i.p, align 8, !tbaa !318
@@ -525,7 +525,7 @@ scalar.ph587:                                     ; preds = %scalar.ph587.prol.l
   %i.fj = zext i32 %i.dt to i64                   ; 2 uses
   %i.fk = getelementptr inbounds nuw [8 x i8], ptr %i.dm, i64 %i.fj ; 5 uses
   %i.fl = getelementptr inbounds nuw [8 x i8], ptr %i.fk, i64 %i.fj ; 4 uses
-  %i.fm = getelementptr [8 x i8], ptr %i.dr, i64 %wide.trip.count ; 13 uses
+  %i.fm = getelementptr [8 x i8], ptr %i.dr, i64 %wide.trip.count ; 11 uses
   %.not482 = icmp eq i16 %i.ca, 0
   br i1 %.not482, label %._crit_edge480, label %.lr.ph479
 
@@ -928,16 +928,10 @@ bb.aj:                                            ; preds = %bb.z, %bb.ai
 
 bb.ak:                                            ; preds = %._crit_edge480
   %i.qz = zext i16 %i.l to i64                    ; 2 uses
-  %3 = getelementptr inbounds nuw [8 x i8], ptr %i.dr, i64 %i.qz
-  store i64 0, ptr %3, align 8, !tbaa !137
-  %i.ra = getelementptr inbounds nuw [8 x i8], ptr %i.fm, i64 %i.qz
-  store i64 0, ptr %i.ra, align 8, !tbaa !137
-  %4 = add nuw nsw i32 %i.m, 1
-  %5 = zext nneg i32 %4 to i64                    ; 2 uses
-  %i.rb = getelementptr inbounds nuw [8 x i8], ptr %i.dr, i64 %5
-  store i64 0, ptr %i.rb, align 8, !tbaa !137
-  %6 = getelementptr inbounds nuw [8 x i8], ptr %i.fm, i64 %5
-  store i64 0, ptr %6, align 8, !tbaa !137
+  %i.ra = getelementptr inbounds nuw [8 x i8], ptr %i.dr, i64 %i.qz
+  %i.rb = getelementptr inbounds nuw [8 x i8], ptr %i.fm, i64 %i.qz
+  store <2 x i64> zeroinitializer, ptr %i.ra, align 8, !tbaa !137
+  store <2 x i64> zeroinitializer, ptr %i.rb, align 8, !tbaa !137
   br label %bb.al
 
 bb.al:                                            ; preds = %bb.ak, %._crit_edge480
@@ -948,16 +942,10 @@ bb.al:                                            ; preds = %bb.ak, %._crit_edge
 bb.am:                                            ; preds = %bb.al
   %i.rd = add nuw nsw i32 %i.m, 2
   %i.re = zext nneg i32 %i.rd to i64              ; 2 uses
-  %7 = getelementptr inbounds nuw [8 x i8], ptr %i.dr, i64 %i.re
-  store i64 0, ptr %7, align 8, !tbaa !137
-  %i.rf = getelementptr inbounds nuw [8 x i8], ptr %i.fm, i64 %i.re
-  store i64 0, ptr %i.rf, align 8, !tbaa !137
-  %8 = add nuw nsw i32 %i.m, 3
-  %9 = zext nneg i32 %8 to i64                    ; 2 uses
-  %i.rg = getelementptr inbounds nuw [8 x i8], ptr %i.dr, i64 %9
-  store i64 0, ptr %i.rg, align 8, !tbaa !137
-  %10 = getelementptr inbounds nuw [8 x i8], ptr %i.fm, i64 %9
-  store i64 0, ptr %10, align 8, !tbaa !137
+  %i.rf = getelementptr inbounds nuw [8 x i8], ptr %i.dr, i64 %i.re
+  %i.rg = getelementptr inbounds nuw [8 x i8], ptr %i.fm, i64 %i.re
+  store <2 x i64> zeroinitializer, ptr %i.rf, align 8, !tbaa !137
+  store <2 x i64> zeroinitializer, ptr %i.rg, align 8, !tbaa !137
   br label %bb.an
 
 bb.an:                                            ; preds = %bb.am, %bb.al
@@ -1360,7 +1348,7 @@ define internal fastcc i32 @TT_Hint_Glyph(ptr nofree noundef nonnull captures(no
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 256
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !221  ; 18 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !221  ; 17 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !143  ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 656
@@ -1386,9 +1374,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 376
-  store i64 65536, ptr %i.p, align 8, !tbaa !297
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 384
-  store i64 65536, ptr %2, align 8, !tbaa !298
+  store <2 x i64> splat (i64 65536), ptr %i.p, align 8, !tbaa !137
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !184
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 216

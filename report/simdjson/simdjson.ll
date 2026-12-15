@@ -204,7 +204,7 @@ bb.a:
   br i1 %i.p, label %_ZN8simdjson7haswell12_GLOBAL__N_16stage213json_iterator13walk_documentILb0ENS2_12tape_builderEEENS_10error_codeERT0_.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.q = load ptr, ptr %1, align 8, !tbaa !116    ; 20 uses
+  %i.q = load ptr, ptr %1, align 8, !tbaa !116    ; 18 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 6 uses
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !117  ; 2 uses
   store i32 0, ptr %i.s, align 4, !tbaa !119
@@ -268,9 +268,7 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %.thread
   %i.at = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 8863084066665136131, ptr %i.u, align 8, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  store i64 9007199254740992001, ptr %2, align 8, !tbaa !40
+  store <2 x i64> <i64 8863084066665136131, i64 9007199254740992001>, ptr %i.u, align 8, !tbaa !40
   %i.au = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   br label %.thread1010
 
@@ -284,9 +282,7 @@ bb.e:                                             ; preds = %.thread
 
 bb.f:                                             ; preds = %.thread898
   %i.ba = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 6557241057451442179, ptr %i.u, align 8, !tbaa !40
-  %3 = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  store i64 6701356245527298049, ptr %3, align 8, !tbaa !40
+  store <2 x i64> <i64 6557241057451442179, i64 6701356245527298049>, ptr %i.u, align 8, !tbaa !40
   %i.bb = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   br label %.thread1010
 
@@ -689,7 +685,7 @@ bb.b:                                             ; preds = %bb.a
   %i.r = zext i32 %i.i to i64
   %i.s = load ptr, ptr %i.l, align 8, !tbaa !109
   %i.t = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.r ; 6 uses
-  %i.u = load ptr, ptr %1, align 8, !tbaa !116    ; 20 uses
+  %i.u = load ptr, ptr %1, align 8, !tbaa !116    ; 18 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 6 uses
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !117  ; 2 uses
   store i32 0, ptr %i.w, align 4, !tbaa !119
@@ -731,9 +727,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.aj = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  store i64 8863084066665136131, ptr %i.y, align 8, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  store i64 9007199254740992001, ptr %2, align 8, !tbaa !40
+  store <2 x i64> <i64 8863084066665136131, i64 9007199254740992001>, ptr %i.y, align 8, !tbaa !40
   %i.ak = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   br label %.thread777
 
@@ -747,9 +741,7 @@ bb.e:                                             ; preds = %bb.b
 
 bb.f:                                             ; preds = %bb.e
   %i.aq = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  store i64 6557241057451442179, ptr %i.y, align 8, !tbaa !40
-  %3 = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  store i64 6701356245527298049, ptr %3, align 8, !tbaa !40
+  store <2 x i64> <i64 6557241057451442179, i64 6701356245527298049>, ptr %i.y, align 8, !tbaa !40
   %i.ar = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   br label %.thread777
 
@@ -1152,7 +1144,7 @@ bb.a:
   br i1 %i.p, label %_ZN8simdjson7icelake12_GLOBAL__N_16stage213json_iterator13walk_documentILb0ENS2_12tape_builderEEENS_10error_codeERT0_.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.q = load ptr, ptr %1, align 8, !tbaa !116    ; 20 uses
+  %i.q = load ptr, ptr %1, align 8, !tbaa !116    ; 18 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 6 uses
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !139  ; 2 uses
   store i32 0, ptr %i.s, align 4, !tbaa !141
@@ -1216,9 +1208,7 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %.thread
   %i.at = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 8863084066665136131, ptr %i.u, align 8, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  store i64 9007199254740992001, ptr %2, align 8, !tbaa !40
+  store <2 x i64> <i64 8863084066665136131, i64 9007199254740992001>, ptr %i.u, align 8, !tbaa !40
   %i.au = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   br label %.thread978
 
@@ -1232,9 +1222,7 @@ bb.e:                                             ; preds = %.thread
 
 bb.f:                                             ; preds = %.thread866
   %i.ba = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 6557241057451442179, ptr %i.u, align 8, !tbaa !40
-  %3 = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  store i64 6701356245527298049, ptr %3, align 8, !tbaa !40
+  store <2 x i64> <i64 6557241057451442179, i64 6701356245527298049>, ptr %i.u, align 8, !tbaa !40
   %i.bb = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   br label %.thread978
 
@@ -1637,7 +1625,7 @@ bb.b:                                             ; preds = %bb.a
   %i.r = zext i32 %i.i to i64
   %i.s = load ptr, ptr %i.l, align 8, !tbaa !109
   %i.t = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.r ; 6 uses
-  %i.u = load ptr, ptr %1, align 8, !tbaa !116    ; 20 uses
+  %i.u = load ptr, ptr %1, align 8, !tbaa !116    ; 18 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 6 uses
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !139  ; 2 uses
   store i32 0, ptr %i.w, align 4, !tbaa !141
@@ -1679,9 +1667,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.aj = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  store i64 8863084066665136131, ptr %i.y, align 8, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  store i64 9007199254740992001, ptr %2, align 8, !tbaa !40
+  store <2 x i64> <i64 8863084066665136131, i64 9007199254740992001>, ptr %i.y, align 8, !tbaa !40
   %i.ak = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   br label %.thread752
 
@@ -1695,9 +1681,7 @@ bb.e:                                             ; preds = %bb.b
 
 bb.f:                                             ; preds = %bb.e
   %i.aq = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  store i64 6557241057451442179, ptr %i.y, align 8, !tbaa !40
-  %3 = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  store i64 6701356245527298049, ptr %3, align 8, !tbaa !40
+  store <2 x i64> <i64 6557241057451442179, i64 6701356245527298049>, ptr %i.y, align 8, !tbaa !40
   %i.ar = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   br label %.thread752
 
@@ -2100,7 +2084,7 @@ bb.a:
   br i1 %i.p, label %_ZN8simdjson8westmere12_GLOBAL__N_16stage213json_iterator13walk_documentILb0ENS2_12tape_builderEEENS_10error_codeERT0_.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.q = load ptr, ptr %1, align 8, !tbaa !116    ; 20 uses
+  %i.q = load ptr, ptr %1, align 8, !tbaa !116    ; 18 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 6 uses
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !154  ; 2 uses
   store i32 0, ptr %i.s, align 4, !tbaa !156
@@ -2164,9 +2148,7 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %.thread
   %i.at = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 8863084066665136131, ptr %i.u, align 8, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  store i64 9007199254740992001, ptr %2, align 8, !tbaa !40
+  store <2 x i64> <i64 8863084066665136131, i64 9007199254740992001>, ptr %i.u, align 8, !tbaa !40
   %i.au = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   br label %.thread1074
 
@@ -2180,9 +2162,7 @@ bb.e:                                             ; preds = %.thread
 
 bb.f:                                             ; preds = %.thread962
   %i.ba = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 6557241057451442179, ptr %i.u, align 8, !tbaa !40
-  %3 = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  store i64 6701356245527298049, ptr %3, align 8, !tbaa !40
+  store <2 x i64> <i64 6557241057451442179, i64 6701356245527298049>, ptr %i.u, align 8, !tbaa !40
   %i.bb = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   br label %.thread1074
 
@@ -2585,7 +2565,7 @@ bb.b:                                             ; preds = %bb.a
   %i.r = zext i32 %i.i to i64
   %i.s = load ptr, ptr %i.l, align 8, !tbaa !109
   %i.t = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.r ; 6 uses
-  %i.u = load ptr, ptr %1, align 8, !tbaa !116    ; 20 uses
+  %i.u = load ptr, ptr %1, align 8, !tbaa !116    ; 18 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 6 uses
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !154  ; 2 uses
   store i32 0, ptr %i.w, align 4, !tbaa !156
@@ -2627,9 +2607,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.aj = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  store i64 8863084066665136131, ptr %i.y, align 8, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  store i64 9007199254740992001, ptr %2, align 8, !tbaa !40
+  store <2 x i64> <i64 8863084066665136131, i64 9007199254740992001>, ptr %i.y, align 8, !tbaa !40
   %i.ak = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   br label %.thread850
 
@@ -2643,9 +2621,7 @@ bb.e:                                             ; preds = %bb.b
 
 bb.f:                                             ; preds = %bb.e
   %i.aq = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  store i64 6557241057451442179, ptr %i.y, align 8, !tbaa !40
-  %3 = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  store i64 6701356245527298049, ptr %3, align 8, !tbaa !40
+  store <2 x i64> <i64 6557241057451442179, i64 6701356245527298049>, ptr %i.y, align 8, !tbaa !40
   %i.ar = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   br label %.thread850
 
@@ -3048,7 +3024,7 @@ bb.a:
   br i1 %i.p, label %_ZN8simdjson8fallback12_GLOBAL__N_16stage213json_iterator13walk_documentILb0ENS2_12tape_builderEEENS_10error_codeERT0_.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.q = load ptr, ptr %1, align 8, !tbaa !116    ; 20 uses
+  %i.q = load ptr, ptr %1, align 8, !tbaa !116    ; 18 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 6 uses
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !169  ; 2 uses
   store i32 0, ptr %i.s, align 4, !tbaa !171
@@ -3112,9 +3088,7 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %.thread
   %i.at = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 8863084066665136131, ptr %i.u, align 8, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  store i64 9007199254740992001, ptr %2, align 8, !tbaa !40
+  store <2 x i64> <i64 8863084066665136131, i64 9007199254740992001>, ptr %i.u, align 8, !tbaa !40
   %i.au = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   br label %.thread902
 
@@ -3128,9 +3102,7 @@ bb.e:                                             ; preds = %.thread
 
 bb.f:                                             ; preds = %.thread790
   %i.ba = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 6557241057451442179, ptr %i.u, align 8, !tbaa !40
-  %3 = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  store i64 6701356245527298049, ptr %3, align 8, !tbaa !40
+  store <2 x i64> <i64 6557241057451442179, i64 6701356245527298049>, ptr %i.u, align 8, !tbaa !40
   %i.bb = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   br label %.thread902
 
@@ -3533,7 +3505,7 @@ bb.b:                                             ; preds = %bb.a
   %i.r = zext i32 %i.i to i64
   %i.s = load ptr, ptr %i.l, align 8, !tbaa !109
   %i.t = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.r ; 6 uses
-  %i.u = load ptr, ptr %1, align 8, !tbaa !116    ; 20 uses
+  %i.u = load ptr, ptr %1, align 8, !tbaa !116    ; 18 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 6 uses
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !169  ; 2 uses
   store i32 0, ptr %i.w, align 4, !tbaa !171
@@ -3575,9 +3547,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.aj = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  store i64 8863084066665136131, ptr %i.y, align 8, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  store i64 9007199254740992001, ptr %2, align 8, !tbaa !40
+  store <2 x i64> <i64 8863084066665136131, i64 9007199254740992001>, ptr %i.y, align 8, !tbaa !40
   %i.ak = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   br label %.thread688
 
@@ -3591,9 +3561,7 @@ bb.e:                                             ; preds = %bb.b
 
 bb.f:                                             ; preds = %bb.e
   %i.aq = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  store i64 6557241057451442179, ptr %i.y, align 8, !tbaa !40
-  %3 = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  store i64 6701356245527298049, ptr %3, align 8, !tbaa !40
+  store <2 x i64> <i64 6557241057451442179, i64 6701356245527298049>, ptr %i.y, align 8, !tbaa !40
   %i.ar = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   br label %.thread688
 

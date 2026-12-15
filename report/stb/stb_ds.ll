@@ -204,28 +204,22 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not, label %bb.g, label %bb.e
 
 .split171:                                        ; preds = %bb.c
-  %malloc.i = tail call dereferenceable_or_null(295) ptr @malloc(i64 295) ; 13 uses
+  %malloc.i = tail call dereferenceable_or_null(295) ptr @malloc(i64 295) ; 10 uses
   %i.r = getelementptr inbounds nuw i8, ptr %malloc.i, i64 104
   %i.s = ptrtoint ptr %i.r to i64
   %i.t = add i64 %i.s, 63
   %i.u = and i64 %i.t, -64
   %i.v = inttoptr i64 %i.u to ptr                 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %malloc.i, i64 96
-  store ptr %i.v, ptr %5, align 8, !tbaa !23
-  %6 = getelementptr inbounds nuw i8, ptr %malloc.i, i64 8
-  store i64 8, ptr %6, align 8, !tbaa !24
-  %i.w = getelementptr inbounds nuw i8, ptr %malloc.i, i64 64
-  store i64 3, ptr %i.w, align 8, !tbaa !25
-  %i.x = getelementptr inbounds nuw i8, ptr %malloc.i, i64 40
-  store i64 0, ptr %i.x, align 8, !tbaa !26
-  %i.y = getelementptr inbounds nuw i8, ptr %malloc.i, i64 16
-  store i64 0, ptr %i.y, align 8, !tbaa !27
-  %i.z = getelementptr inbounds nuw i8, ptr %malloc.i, i64 24
-  store i64 6, ptr %i.z, align 8, !tbaa !28
+  %i.w = getelementptr inbounds nuw i8, ptr %malloc.i, i64 96
+  store ptr %i.v, ptr %i.w, align 8, !tbaa !23
+  %i.x = getelementptr inbounds nuw i8, ptr %malloc.i, i64 8
+  %i.y = getelementptr inbounds nuw i8, ptr %malloc.i, i64 64
+  store i64 3, ptr %i.y, align 8, !tbaa !25
+  %i.z = getelementptr inbounds nuw i8, ptr %malloc.i, i64 40
+  store i64 0, ptr %i.z, align 8, !tbaa !26
   %i.aa = getelementptr inbounds nuw i8, ptr %malloc.i, i64 48
   store i64 1, ptr %i.aa, align 8, !tbaa !29
-  %7 = getelementptr inbounds nuw i8, ptr %malloc.i, i64 32
-  store i64 0, ptr %7, align 8, !tbaa !30
+  store <4 x i64> <i64 8, i64 0, i64 6, i64 0>, ptr %i.x, align 8, !tbaa !17
   %i.ab = getelementptr inbounds nuw i8, ptr %malloc.i, i64 72
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ab, i8 0, i64 24, i1 false)
   %i.ac = load i64, ptr @stbds_hash_seed, align 8, !tbaa !17 ; 2 uses
@@ -628,28 +622,22 @@ stbds_log2.exit.i:
   store i64 4, ptr %i.f, align 8, !tbaa !15
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.c, i8 0, i64 %0, i1 false)
   store i64 1, ptr %malloc, align 8, !tbaa !14
-  %malloc.i = tail call dereferenceable_or_null(295) ptr @malloc(i64 295) ; 13 uses
+  %malloc.i = tail call dereferenceable_or_null(295) ptr @malloc(i64 295) ; 10 uses
   %i.g = getelementptr inbounds nuw i8, ptr %malloc.i, i64 104
   %i.h = ptrtoint ptr %i.g to i64
   %i.i = add i64 %i.h, 63
   %i.j = and i64 %i.i, -64
   %i.k = inttoptr i64 %i.j to ptr                 ; 3 uses
-  %2 = getelementptr inbounds nuw i8, ptr %malloc.i, i64 96
-  store ptr %i.k, ptr %2, align 8, !tbaa !23
-  %3 = getelementptr inbounds nuw i8, ptr %malloc.i, i64 8
-  store i64 8, ptr %3, align 8, !tbaa !24
-  %i.l = getelementptr inbounds nuw i8, ptr %malloc.i, i64 64
-  store i64 3, ptr %i.l, align 8, !tbaa !25
-  %i.m = getelementptr inbounds nuw i8, ptr %malloc.i, i64 40
-  store i64 0, ptr %i.m, align 8, !tbaa !26
-  %i.n = getelementptr inbounds nuw i8, ptr %malloc.i, i64 16
-  store i64 0, ptr %i.n, align 8, !tbaa !27
-  %i.o = getelementptr inbounds nuw i8, ptr %malloc.i, i64 24
-  store i64 6, ptr %i.o, align 8, !tbaa !28
+  %i.l = getelementptr inbounds nuw i8, ptr %malloc.i, i64 96
+  store ptr %i.k, ptr %i.l, align 8, !tbaa !23
+  %i.m = getelementptr inbounds nuw i8, ptr %malloc.i, i64 8
+  %i.n = getelementptr inbounds nuw i8, ptr %malloc.i, i64 64
+  store i64 3, ptr %i.n, align 8, !tbaa !25
+  %i.o = getelementptr inbounds nuw i8, ptr %malloc.i, i64 40
+  store i64 0, ptr %i.o, align 8, !tbaa !26
   %i.p = getelementptr inbounds nuw i8, ptr %malloc.i, i64 48
   store i64 1, ptr %i.p, align 8, !tbaa !29
-  %4 = getelementptr inbounds nuw i8, ptr %malloc.i, i64 32
-  store i64 0, ptr %4, align 8, !tbaa !30
+  store <4 x i64> <i64 8, i64 0, i64 6, i64 0>, ptr %i.m, align 8, !tbaa !17
   %i.q = getelementptr inbounds nuw i8, ptr %malloc.i, i64 72
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.q, i8 0, i64 24, i1 false)
   %i.r = load i64, ptr @stbds_hash_seed, align 8, !tbaa !17 ; 2 uses

@@ -205,7 +205,7 @@ bb.a:
   %i.e = alloca [24 x i8], align 8                ; 6 uses
   %i.f = alloca [16 x i8], align 16               ; 7 uses
   %i.g = alloca [24 x i8], align 8                ; 6 uses
-  %i.h = alloca [24 x i8], align 8                ; 6 uses
+  %i.h = alloca [24 x i8], align 8                ; 5 uses
   %i.i = alloca [16 x i8], align 1                ; 10 uses
   %i.j = alloca [24 x i8], align 8                ; 12 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1381)
@@ -216,10 +216,8 @@ bb.a:
   %i.m = load i64, ptr %i.l, align 8, !alias.scope !1383, !noundef !6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !1382
   store ptr %i.k, ptr %i.h, align 8, !noalias !1382
-  %2 = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  store i64 16, ptr %2, align 8, !noalias !1382
-  %i.n = getelementptr inbounds nuw i8, ptr %i.h, i64 16
-  store i64 16, ptr %i.n, align 8, !noalias !1382
+  %i.n = getelementptr inbounds nuw i8, ptr %i.h, i64 8
+  store <2 x i64> splat (i64 16), ptr %i.n, align 8, !noalias !1382
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !1382
   store ptr %i.i, ptr %i.g, align 8, !noalias !1382
   %i.o = getelementptr inbounds nuw i8, ptr %i.g, i64 8
@@ -622,7 +620,7 @@ bb.c:                                             ; preds = %bb.a
 define hidden void @_RNvMs4_NtCseXAJVirNrmf_15crossbeam_deque5dequeINtB5_6WorkerNtNtCsPkZ9TkQnmq_10rayon_core3job6JobRefE8new_fifoCsa5QsYiPB8Gl_5image(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 4 uses
-  %i.b = alloca [384 x i8], align 128             ; 8 uses
+  %i.b = alloca [384 x i8], align 128             ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @_RNvXNtNtCs4wP2HXfJTCR_5alloc3vec14spec_from_iterINtB4_3VecINtNtNtCsj6eKBz9Db1c_4core3mem12maybe_uninit11MaybeUninitNtNtCsPkZ9TkQnmq_10rayon_core3job6JobRefEEINtB2_12SpecFromIterBU_INtNtNtNtB11_4iter8adapters3map3MapINtNtNtB11_3ops5range5RangejENCNvMs_NtCseXAJVirNrmf_15crossbeam_deque5dequeINtB41_6BufferB1P_E5alloc0EE9from_iterCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.a, i64 noundef 0, i64 noundef 64)
   %i.c = call { ptr, i64 } @_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsj6eKBz9Db1c_4core3mem12maybe_uninit11MaybeUninitNtNtCsPkZ9TkQnmq_10rayon_core3job6JobRefEE16into_boxed_sliceCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.a)
@@ -644,9 +642,7 @@ _RNvNtCs4wP2HXfJTCR_5alloc5boxed14box_new_uninit.exit: ; preds = %bb.a
   store i64 64, ptr %i.g, align 8
   %i.h = ptrtoint ptr %i.e to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  store i64 1, ptr %i.b, align 128
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 1, ptr %1, align 8
+  store <2 x i64> splat (i64 1), ptr %i.b, align 128
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 128
   store i64 %i.h, ptr %i.i, align 128
   %.sroa.44.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 256
@@ -695,7 +691,7 @@ _RNvMNtCs4wP2HXfJTCR_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerINtNtCsl2SIOnVH
 define hidden void @_RNvMs4_NtCseXAJVirNrmf_15crossbeam_deque5dequeINtB5_6WorkerNtNtCsPkZ9TkQnmq_10rayon_core3job6JobRefE8new_lifoCsa5QsYiPB8Gl_5image(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 4 uses
-  %i.b = alloca [384 x i8], align 128             ; 8 uses
+  %i.b = alloca [384 x i8], align 128             ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @_RNvXNtNtCs4wP2HXfJTCR_5alloc3vec14spec_from_iterINtB4_3VecINtNtNtCsj6eKBz9Db1c_4core3mem12maybe_uninit11MaybeUninitNtNtCsPkZ9TkQnmq_10rayon_core3job6JobRefEEINtB2_12SpecFromIterBU_INtNtNtNtB11_4iter8adapters3map3MapINtNtNtB11_3ops5range5RangejENCNvMs_NtCseXAJVirNrmf_15crossbeam_deque5dequeINtB41_6BufferB1P_E5alloc0EE9from_iterCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.a, i64 noundef 0, i64 noundef 64)
   %i.c = call { ptr, i64 } @_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsj6eKBz9Db1c_4core3mem12maybe_uninit11MaybeUninitNtNtCsPkZ9TkQnmq_10rayon_core3job6JobRefEE16into_boxed_sliceCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.a)
@@ -717,9 +713,7 @@ _RNvNtCs4wP2HXfJTCR_5alloc5boxed14box_new_uninit.exit: ; preds = %bb.a
   store i64 64, ptr %i.g, align 8
   %i.h = ptrtoint ptr %i.e to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  store i64 1, ptr %i.b, align 128
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 1, ptr %1, align 8
+  store <2 x i64> splat (i64 1), ptr %i.b, align 128
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 128
   store i64 %i.h, ptr %i.i, align 128
   %.sroa.44.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 256

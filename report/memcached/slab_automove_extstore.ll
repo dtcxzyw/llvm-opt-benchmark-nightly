@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %global_pool_check.e
   %i.kc = urem i32 %i.kb, %i.jy
   %i.kd = add i32 %i.kc, %i.ka
   %i.ke = zext i32 %i.kd to i64
-  %i.kf = getelementptr inbounds nuw [32 x i8], ptr %i.js, i64 %i.ke ; 6 uses
+  %i.kf = getelementptr inbounds nuw [32 x i8], ptr %i.js, i64 %i.ke ; 5 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.kf, i8 0, i64 32, i1 false)
   %i.kg = getelementptr inbounds nuw [24 x i8], ptr %i.j, i64 %indvars.iv ; 3 uses
   %i.kh = load i32, ptr %i.kg, align 8, !tbaa !43
@@ -239,10 +239,8 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ky, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %3 = getelementptr inbounds nuw i8, ptr %i.kf, i64 16
-  store i64 1, ptr %3, align 8, !tbaa !48
   %i.kz = getelementptr inbounds nuw i8, ptr %i.kf, i64 8
-  store i64 1, ptr %i.kz, align 8, !tbaa !49
+  store <2 x i64> splat (i64 1), ptr %i.kz, align 8, !tbaa !47
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
@@ -517,13 +515,13 @@ attributes #10 = { nounwind }
 !44 = !{!"", !12, i64 0, !12, i64 8, !9, i64 16}
 !45 = !{!44, !12, i64 0}
 !46 = !{!44, !12, i64 8}
-!47 = !{!"window_data", !12, i64 0, !12, i64 8, !12, i64 16, !9, i64 24, !9, i64 28}
-!48 = !{!47, !12, i64 16}
-!49 = !{!47, !12, i64 8}
+!47 = !{!12, !12, i64 0}
+!48 = !{!"window_data", !12, i64 0, !12, i64 8, !12, i64 16, !9, i64 24, !9, i64 28}
+!49 = !{!48, !12, i64 8}
 !50 = !{!39, !12, i64 8}
-!51 = !{!47, !9, i64 24}
+!51 = !{!48, !9, i64 24}
 !52 = !{!44, !9, i64 16}
-!53 = !{!47, !12, i64 0}
+!53 = !{!48, !12, i64 0}
 !54 = !{!"llvm.loop.mustprogress"}
 !55 = !{!"llvm.loop.unroll.disable"}
 !56 = !{!"float", !8, i64 0}

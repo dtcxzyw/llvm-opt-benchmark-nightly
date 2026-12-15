@@ -205,12 +205,10 @@ _ZN4toml2v33keyC2EOS1_.exit:                      ; preds = %bb.b, %_ZNKSt7__cxx
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) %i.p, i64 16, i1 false)
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 48
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 56
-  %i.s = getelementptr inbounds nuw i8, ptr %3, i64 56
+  %i.s = getelementptr inbounds nuw i8, ptr %4, i64 56
   %i.t = load <2 x ptr>, ptr %i.r, align 8, !tbaa !157
-  store ptr null, ptr %i.s, align 8, !tbaa !151
   store <2 x ptr> %i.t, ptr %i.q, align 8, !tbaa !157
-  store ptr null, ptr %i.r, align 8, !tbaa !114
+  store <2 x ptr> splat (ptr null), ptr %i.r, align 8, !tbaa !157
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #50
   store ptr null, ptr %5, align 8, !tbaa !258
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -231,7 +229,7 @@ _ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i: ; preds = %_ZN4toml2v35ta
 
 _ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit: ; preds = %_ZN4toml2v35table16insert_with_hintENS0_4impl14table_iteratorILb1EEEONS0_3keyEOSt10unique_ptrINS0_4nodeESt14default_deleteIS8_EE.exit, %_ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #50
-  %i.aa = load ptr, ptr %6, align 8, !tbaa !151   ; 8 uses
+  %i.aa = load ptr, ptr %i.s, align 8, !tbaa !151 ; 8 uses
   %.not.i.i.i.i = icmp eq ptr %i.aa, null
   br i1 %.not.i.i.i.i, label %_ZN4toml2v313source_regionD2Ev.exit.i, label %bb.c
 
@@ -538,12 +536,10 @@ _ZN4toml2v33keyC2EOS1_.exit:                      ; preds = %bb.b, %_ZNKSt7__cxx
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) %i.p, i64 16, i1 false)
   %i.q = getelementptr inbounds nuw i8, ptr %5, i64 48
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 56
-  %i.s = getelementptr inbounds nuw i8, ptr %3, i64 56
+  %i.s = getelementptr inbounds nuw i8, ptr %5, i64 56
   %i.t = load <2 x ptr>, ptr %i.r, align 8, !tbaa !157
-  store ptr null, ptr %i.s, align 8, !tbaa !151
   store <2 x ptr> %i.t, ptr %i.q, align 8, !tbaa !157
-  store ptr null, ptr %i.r, align 8, !tbaa !114
+  store <2 x ptr> splat (ptr null), ptr %i.r, align 8, !tbaa !157
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #50
   store ptr null, ptr %6, align 8, !tbaa !258
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -564,7 +560,7 @@ _ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i: ; preds = %_ZN4toml2v35ta
 
 _ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit: ; preds = %_ZN4toml2v35table16insert_with_hintENS0_4impl14table_iteratorILb1EEEONS0_3keyEOSt10unique_ptrINS0_4nodeESt14default_deleteIS8_EE.exit, %_ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #50
-  %i.aa = load ptr, ptr %7, align 8, !tbaa !151   ; 8 uses
+  %i.aa = load ptr, ptr %i.s, align 8, !tbaa !151 ; 8 uses
   %.not.i.i.i.i = icmp eq ptr %i.aa, null
   br i1 %.not.i.i.i.i, label %_ZN4toml2v313source_regionD2Ev.exit.i, label %bb.c
 
@@ -967,12 +963,10 @@ _ZN4toml2v33keyC2EOS1_.exit:                      ; preds = %bb.b, %_ZNKSt7__cxx
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) %i.p, i64 16, i1 false)
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 48
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 48 ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 56
-  %i.s = getelementptr inbounds nuw i8, ptr %3, i64 56
+  %i.s = getelementptr inbounds nuw i8, ptr %4, i64 56
   %i.t = load <2 x ptr>, ptr %i.r, align 8, !tbaa !157
-  store ptr null, ptr %i.s, align 8, !tbaa !151
   store <2 x ptr> %i.t, ptr %i.q, align 8, !tbaa !157
-  store ptr null, ptr %i.r, align 8, !tbaa !114
+  store <2 x ptr> splat (ptr null), ptr %i.r, align 8, !tbaa !157
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #50
   store ptr null, ptr %5, align 8, !tbaa !258
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -993,7 +987,7 @@ _ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i: ; preds = %_ZN4toml2v35ta
 
 _ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit: ; preds = %_ZN4toml2v35table16insert_with_hintENS0_4impl14table_iteratorILb1EEEONS0_3keyEOSt10unique_ptrINS0_4nodeESt14default_deleteIS8_EE.exit, %_ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #50
-  %i.aa = load ptr, ptr %6, align 8, !tbaa !151   ; 8 uses
+  %i.aa = load ptr, ptr %i.s, align 8, !tbaa !151 ; 8 uses
   %.not.i.i.i.i = icmp eq ptr %i.aa, null
   br i1 %.not.i.i.i.i, label %_ZN4toml2v313source_regionD2Ev.exit.i, label %bb.c
 
@@ -1396,7 +1390,7 @@ bb.d:                                             ; preds = %_ZNSt12_Vector_base
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr ptr @_ZNSt8_Rb_treeIN4toml2v33keyESt4pairIKS2_St10unique_ptrINS1_4nodeESt14default_deleteIS6_EEESt10_Select1stISA_ESt4lessIvESaISA_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJOS2_EESL_IJOS9_EEEEESt17_Rb_tree_iteratorISA_ESt23_Rb_tree_const_iteratorISA_EDpOT_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr %1, ptr noundef nonnull align 1 dereferenceable(1) %2, ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef nonnull align 8 dereferenceable(8) %4) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #55 ; 10 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #55 ; 11 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 4 uses
   %i.c = load i64, ptr %3, align 8, !tbaa !203
   %i.d = inttoptr i64 %i.c to ptr                 ; 9 uses
@@ -1439,11 +1433,13 @@ bb.c:                                             ; preds = %_ZNKSt7__cxx1112bas
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.s, ptr noundef nonnull align 8 dereferenceable(32) %i.t, i64 16, i1 false)
   %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 80
   %i.v = getelementptr inbounds nuw i8, ptr %i.d, i64 48 ; 2 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %i.d, i64 56
-  %5 = load <2 x ptr>, ptr %i.v, align 8, !tbaa !157
-  store ptr null, ptr %i.w, align 8, !tbaa !151
-  store <2 x ptr> %5, ptr %i.u, align 8, !tbaa !157
-  store ptr null, ptr %i.v, align 8, !tbaa !114
+  %5 = load ptr, ptr %i.v, align 8, !tbaa !114
+  store ptr %5, ptr %i.u, align 8, !tbaa !114
+  %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 88
+  %6 = getelementptr inbounds nuw i8, ptr %i.d, i64 56
+  %7 = load ptr, ptr %6, align 8, !tbaa !151
+  store <2 x ptr> splat (ptr null), ptr %i.v, align 8, !tbaa !157
+  store ptr %7, ptr %i.w, align 8, !tbaa !151
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 96
   %i.y = load i64, ptr %i.p, align 8, !tbaa !175
   store i64 %i.y, ptr %i.x, align 8, !tbaa !175
@@ -1846,11 +1842,9 @@ bb.c:                                             ; preds = %_ZNKSt7__cxx1112bas
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) %i.p, i64 16, i1 false)
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 80
   %i.r = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.s = load <2 x ptr>, ptr %i.r, align 8, !tbaa !157
-  store ptr null, ptr %4, align 8, !tbaa !151
   store <2 x ptr> %i.s, ptr %i.q, align 8, !tbaa !157
-  store ptr null, ptr %i.r, align 8, !tbaa !114
+  store <2 x ptr> splat (ptr null), ptr %i.r, align 8, !tbaa !157
   %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 96
   %i.u = load i64, ptr %3, align 8, !tbaa !175
   store i64 %i.u, ptr %i.t, align 8, !tbaa !175

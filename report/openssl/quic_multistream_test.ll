@@ -204,7 +204,7 @@ bb.a:
   %i.b = alloca [64 x i8], align 16               ; 4 uses
   %4 = alloca %struct.wpacket_st, align 8         ; 7 uses
   %5 = alloca %struct.quic_conn_id_st, align 1    ; 5 uses
-  %6 = alloca %struct.ossl_quic_frame_new_conn_id_st, align 8 ; 8 uses
+  %6 = alloca %struct.ossl_quic_frame_new_conn_id_st, align 16 ; 7 uses
   %i.c = alloca [64 x i8], align 16               ; 6 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 248 ; 2 uses
   %i.e = load i64, ptr %i.d, align 8, !tbaa !66
@@ -245,7 +245,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %5, i8 0, i64 21, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #14
   %i.s = getelementptr inbounds nuw i8, ptr %6, i64 48
-  store i64 0, ptr %i.s, align 8
+  store i64 0, ptr %i.s, align 16
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 312 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 288
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !55   ; 2 uses
@@ -291,11 +291,9 @@ bb.g:                                             ; preds = %s_lock.exit.i
 
 bb.h:                                             ; preds = %bb.g
   call void @ossl_quic_channel_get_diag_local_cid(ptr noundef %i.ad, ptr noundef nonnull %5) #14
-  store i64 2, ptr %6, align 8, !tbaa !173
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i64 2, ptr %7, align 8, !tbaa !174
+  store <2 x i64> splat (i64 2), ptr %6, align 16, !tbaa !18
   %i.al = getelementptr inbounds nuw i8, ptr %6, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(21) %i.al, ptr noundef nonnull align 1 dereferenceable(21) %5, i64 21, i1 false), !tbaa.struct !175
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(21) %i.al, ptr noundef nonnull align 1 dereferenceable(21) %5, i64 21, i1 false), !tbaa.struct !171
   %i.am = getelementptr inbounds nuw i8, ptr %6, i64 37
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.am, ptr noundef nonnull align 1 dereferenceable(16) @test_reset_token, i64 16, i1 false)
   %i.an = call i32 @ossl_quic_wire_encode_frame_new_conn_id(ptr noundef nonnull %4, ptr noundef nonnull %6) #14
@@ -698,7 +696,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.011.be = phi i1 [ true, %bb.b ], [ %i.ar, %bb.g ]
   %i.au = icmp eq i32 %i.g, 1
   %i.av = and i1 %.011.be, %i.au
-  br i1 %i.av, label %bb.b, label %.loopexit, !llvm.loop !176
+  br i1 %i.av, label %bb.b, label %.loopexit, !llvm.loop !172
 
 .loopexit:                                        ; preds = %.backedge, %.backedge.thread
   %.0.be28 = phi i32 [ 0, %.backedge.thread ], [ %i.g, %.backedge ]
@@ -914,10 +912,6 @@ attributes #16 = { cold }
 !168 = !{!167, !11, i64 0}
 !169 = !{!"buf_mem_st", !14, i64 0, !12, i64 8, !14, i64 16, !14, i64 24}
 !170 = !{!169, !12, i64 8}
-!171 = !{!"", !7, i64 0}
-!172 = !{!"ossl_quic_frame_new_conn_id_st", !14, i64 0, !14, i64 8, !96, i64 16, !171, i64 37}
-!173 = !{!172, !14, i64 0}
-!174 = !{!172, !14, i64 8}
-!175 = !{i64 0, i64 1, !44, i64 1, i64 20, !44}
-!176 = distinct !{!176, !64}
+!171 = !{i64 0, i64 1, !44, i64 1, i64 20, !44}
+!172 = distinct !{!172, !64}
 end_hunk_1

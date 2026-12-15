@@ -204,7 +204,7 @@ declare void @xorDigest(ptr noundef, ptr noundef, i64 noundef) local_unnamed_add
 define dso_local ptr @RM_LoadDataTypeFromStringEncver(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, i32 noundef %2) #0 !guid !1510 {
 bb.a:
   %3 = alloca %struct._rio, align 8               ; 4 uses
-  %4 = alloca %struct.RedisModuleIO, align 8      ; 11 uses
+  %4 = alloca %struct.RedisModuleIO, align 8      ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #31
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -215,26 +215,24 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr %1, ptr %i.d, align 8, !tbaa !949
   store i64 0, ptr %4, align 8, !tbaa !952
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store i32 0, ptr %5, align 8, !tbaa !951
-  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 40
-  store ptr null, ptr %i.e, align 8, !tbaa !953
+  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store i32 0, ptr %i.e, align 8, !tbaa !951
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 48
   store i32 -1, ptr %i.f, align 8, !tbaa !956
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 3 uses
-  store ptr null, ptr %i.g, align 8, !tbaa !957
+  store <2 x ptr> splat (ptr null), ptr %i.g, align 8, !tbaa !703
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 56
   store ptr null, ptr %i.h, align 8, !tbaa !954
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !958
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !957
   %i.k = call ptr %i.j(ptr noundef nonnull %4, i32 noundef %2) #31
-  %i.l = load ptr, ptr %i.g, align 8, !tbaa !957  ; 2 uses
+  %i.l = load ptr, ptr %i.g, align 8, !tbaa !958  ; 2 uses
   %.not = icmp eq ptr %i.l, null
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   call void @moduleFreeContext(ptr noundef nonnull %i.l)
-  %i.m = load ptr, ptr %i.g, align 8, !tbaa !957
+  %i.m = load ptr, ptr %i.g, align 8, !tbaa !958
   call void @zfree(ptr noundef %i.m) #31
   br label %bb.c
 
@@ -250,7 +248,7 @@ declare void @rioInitWithBuffer(ptr noundef, ptr noundef) local_unnamed_addr #1
 define dso_local ptr @RM_LoadDataTypeFromString(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) #0 !guid !1511 {
 bb.a:
   %2 = alloca %struct._rio, align 8               ; 4 uses
-  %3 = alloca %struct.RedisModuleIO, align 8      ; 11 uses
+  %3 = alloca %struct.RedisModuleIO, align 8      ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #31
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -261,26 +259,24 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16
   store ptr %1, ptr %i.d, align 8, !tbaa !949
   store i64 0, ptr %3, align 8, !tbaa !952
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i32 0, ptr %4, align 8, !tbaa !951
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store ptr null, ptr %i.e, align 8, !tbaa !953
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store i32 0, ptr %i.e, align 8, !tbaa !951
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 48
   store i32 -1, ptr %i.f, align 8, !tbaa !956
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 3 uses
-  store ptr null, ptr %i.g, align 8, !tbaa !957
+  store <2 x ptr> splat (ptr null), ptr %i.g, align 8, !tbaa !703
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 56
   store ptr null, ptr %i.h, align 8, !tbaa !954
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !958
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !957
   %i.k = call ptr %i.j(ptr noundef nonnull %3, i32 noundef 0) #31, !inline_history !1512
-  %i.l = load ptr, ptr %i.g, align 8, !tbaa !957  ; 2 uses
+  %i.l = load ptr, ptr %i.g, align 8, !tbaa !958  ; 2 uses
   %.not.i = icmp eq ptr %i.l, null
   br i1 %.not.i, label %RM_LoadDataTypeFromStringEncver.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   call void @moduleFreeContext(ptr noundef nonnull %i.l)
-  %i.m = load ptr, ptr %i.g, align 8, !tbaa !957
+  %i.m = load ptr, ptr %i.g, align 8, !tbaa !958
   call void @zfree(ptr noundef %i.m) #31
   br label %RM_LoadDataTypeFromStringEncver.exit
 
@@ -294,7 +290,7 @@ RM_LoadDataTypeFromStringEncver.exit:             ; preds = %bb.a, %bb.b
 define dso_local ptr @RM_SaveDataTypeToString(ptr nofree noundef captures(address_is_null) %0, ptr noundef %1, ptr noundef %2) #0 !guid !1513 {
 bb.a:
   %3 = alloca %struct._rio, align 8               ; 5 uses
-  %4 = alloca %struct.RedisModuleIO, align 8      ; 11 uses
+  %4 = alloca %struct.RedisModuleIO, align 8      ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #31
   %i.a = tail call ptr @sdsempty() #31
@@ -304,31 +300,29 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr %2, ptr %i.c, align 8, !tbaa !949
   store i64 0, ptr %4, align 8, !tbaa !952
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
-  store i32 0, ptr %5, align 8, !tbaa !951
-  %i.d = getelementptr inbounds nuw i8, ptr %4, i64 40
-  store ptr null, ptr %i.d, align 8, !tbaa !953
+  %i.d = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
+  store i32 0, ptr %i.d, align 8, !tbaa !951
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 48
   store i32 -1, ptr %i.e, align 8, !tbaa !956
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 3 uses
-  store ptr null, ptr %i.f, align 8, !tbaa !957
+  store <2 x ptr> splat (ptr null), ptr %i.f, align 8, !tbaa !703
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 56
   store ptr null, ptr %i.g, align 8, !tbaa !954
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !1514
   call void %i.i(ptr noundef nonnull %4, ptr noundef %1) #31
-  %i.j = load ptr, ptr %i.f, align 8, !tbaa !957  ; 2 uses
+  %i.j = load ptr, ptr %i.f, align 8, !tbaa !958  ; 2 uses
   %.not = icmp eq ptr %i.j, null
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   call void @moduleFreeContext(ptr noundef nonnull %i.j)
-  %i.k = load ptr, ptr %i.f, align 8, !tbaa !957
+  %i.k = load ptr, ptr %i.f, align 8, !tbaa !958
   call void @zfree(ptr noundef %i.k) #31
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %i.l = load i32, ptr %5, align 8, !tbaa !951
+  %i.l = load i32, ptr %i.d, align 8, !tbaa !951
   %.not11 = icmp eq i32 %i.l, 0
   br i1 %.not11, label %bb.d, label %autoMemoryAdd.exit
 
@@ -546,13 +540,13 @@ declare i32 @rioWriteBulkObject(ptr noundef, ptr noundef) local_unnamed_addr #1
 define dso_local ptr @RM_GetContextFromIO(ptr nofree noundef captures(none) %0) #0 !guid !1521 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !957  ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !958  ; 2 uses
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call noalias dereferenceable_or_null(120) ptr @zmalloc(i64 noundef 120) #32 ; 5 uses
-  store ptr %i.c, ptr %i.a, align 8, !tbaa !957
+  store ptr %i.c, ptr %i.a, align 8, !tbaa !958
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !949
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !950
@@ -585,7 +579,7 @@ moduleCreateContext.exit:                         ; preds = %bb.c, %bb.d
   %i.s = getelementptr inbounds nuw i8, ptr %i.c, i64 104
   store i64 %.sink.i, ptr %i.s, align 8, !tbaa !771
   tail call void @enterExecutionUnit(i32 noundef 1, i64 noundef 0) #31
-  %i.t = load ptr, ptr %i.a, align 8, !tbaa !957
+  %i.t = load ptr, ptr %i.a, align 8, !tbaa !958
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.a, %moduleCreateContext.exit
@@ -988,8 +982,8 @@ begin_hunk_1_@llvm.umin.i64
 !954 = !{!948, !679, i64 56}
 !955 = !{!948, !946, i64 8}
 !956 = !{!948, !28, i64 48}
-!957 = !{!948, !705, i64 32}
-!958 = !{!938, !658, i64 32}
+!957 = !{!938, !658, i64 32}
+!958 = !{!948, !705, i64 32}
 !959 = !{!"RedisModuleDigest", !27, i64 0, !27, i64 20, !664, i64 40, !28, i64 48}
 !960 = !{!696, !658, i64 640}
 !961 = !{!867, !28, i64 88}

@@ -205,21 +205,23 @@ filter_map_apply.exit:                            ; preds = %filter_map_apply.ex
 ; Function Attrs: nounwind uwtable
 define hidden noundef i32 @php_filter_number_int(ptr noundef %0, i64 noundef %1, ptr nofree noundef readnone captures(none) %2, ptr nofree noundef readnone captures(none) %3) local_unnamed_addr #0 {
 .lr.ph.i:
-  %i.a = alloca [256 x i64], align 16             ; 12 uses
+  %i.a = alloca [256 x i64], align 16             ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(2048) %i.a, i8 0, i64 2048, i1 false)
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 344
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 344
+  store i64 1, ptr %4, align 8, !tbaa !25
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 360
   store i64 1, ptr %i.b, align 8, !tbaa !25
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 360
-  store i64 1, ptr %i.c, align 8, !tbaa !25
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 384
-  store <4 x i64> splat (i64 1), ptr %i.d, align 16, !tbaa !25
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 384
+  store <2 x i64> splat (i64 1), ptr %i.c, align 16, !tbaa !25
+  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 400
+  store <2 x i64> splat (i64 1), ptr %i.d, align 16, !tbaa !25
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 416
-  store <4 x i64> splat (i64 1), ptr %i.e, align 16, !tbaa !25
-  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 448
-  store i64 1, ptr %i.f, align 16, !tbaa !25
-  %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 456
-  store i64 1, ptr %i.g, align 8, !tbaa !25
+  store <2 x i64> splat (i64 1), ptr %i.e, align 16, !tbaa !25
+  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 432
+  store <2 x i64> splat (i64 1), ptr %i.f, align 16, !tbaa !25
+  %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 448
+  store <2 x i64> splat (i64 1), ptr %i.g, align 16, !tbaa !25
   %i.h = load ptr, ptr %0, align 8, !tbaa !14     ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 16
@@ -331,21 +333,23 @@ filter_map_apply.exit:                            ; preds = %filter_map_apply.ex
 ; Function Attrs: nounwind uwtable
 define hidden noundef i32 @php_filter_number_float(ptr noundef %0, i64 noundef %1, ptr nofree noundef readnone captures(none) %2, ptr nofree noundef readnone captures(none) %3) local_unnamed_addr #0 {
 .lr.ph.i:
-  %i.a = alloca [256 x i64], align 16             ; 16 uses
+  %i.a = alloca [256 x i64], align 16             ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(2048) %i.a, i8 0, i64 2048, i1 false)
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 344
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 344
+  store i64 1, ptr %4, align 8, !tbaa !25
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 360
   store i64 1, ptr %i.b, align 8, !tbaa !25
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 360
-  store i64 1, ptr %i.c, align 8, !tbaa !25
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 384
-  store <4 x i64> splat (i64 1), ptr %i.d, align 16, !tbaa !25
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 384
+  store <2 x i64> splat (i64 1), ptr %i.c, align 16, !tbaa !25
+  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 400
+  store <2 x i64> splat (i64 1), ptr %i.d, align 16, !tbaa !25
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 416
-  store <4 x i64> splat (i64 1), ptr %i.e, align 16, !tbaa !25
-  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 448
-  store i64 1, ptr %i.f, align 16, !tbaa !25
-  %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 456
-  store i64 1, ptr %i.g, align 8, !tbaa !25
+  store <2 x i64> splat (i64 1), ptr %i.e, align 16, !tbaa !25
+  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 432
+  store <2 x i64> splat (i64 1), ptr %i.f, align 16, !tbaa !25
+  %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 448
+  store <2 x i64> splat (i64 1), ptr %i.g, align 16, !tbaa !25
   %i.h = and i64 %1, 4096
   %.not = icmp eq i64 %i.h, 0
   br i1 %.not, label %filter_map_update.exit9, label %.lr.ph.i6

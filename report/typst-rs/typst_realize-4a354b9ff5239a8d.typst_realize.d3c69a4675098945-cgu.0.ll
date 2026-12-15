@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %bb.l
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvMNtCsdaEETE4DqmE_13typst_library6engineNtB3_6Engine5delayNtNtNtB5_11foundations7content7ContentECsibhcYuwTAtB_13typst_realize(ptr dead_on_unwind noalias nofree noundef nonnull writable align 8 captures(address) dereferenceable(24) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(200) %1, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dead_on_return dereferenceable(24) %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [72 x i8], align 8                ; 8 uses
+  %i.a = alloca [72 x i8], align 16               ; 6 uses
   %i.b = alloca [80 x i8], align 8                ; 4 uses
   %i.c = alloca [80 x i8], align 8                ; 7 uses
   %i.d = load ptr, ptr %2, align 8, !noundef !9
@@ -263,15 +263,11 @@ bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !536
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.b, ptr noundef nonnull align 8 dereferenceable(80) %i.c, i64 80, i1 false), !noalias !536
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !536
-  store i64 8317987319222330741, ptr %i.a, align 8, !noalias !536
-  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 7816392313619706465, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !noalias !536
+  store <2 x i64> <i64 8317987319222330741, i64 7816392313619706465>, ptr %i.a, align 16, !noalias !536
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 7237128888997146499, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !536
-  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 8387220255154660723, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !536
+  store <2 x i64> <i64 7237128888997146499, i64 8387220255154660723>, ptr %.sroa.4.0..sroa_idx.i.i, align 16, !noalias !536
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.6.0..sroa_idx.i.i, i8 0, i64 40, i1 false), !noalias !536
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %.sroa.6.0..sroa_idx.i.i, i8 0, i64 40, i1 false), !noalias !536
   %i.u = call fastcc { i64, i64 } @_RNvMs7_NtCs83m0le5ggt2_9siphasher6sip128INtB5_6HasherNtB5_11Sip13RoundsE9finish128CsibhcYuwTAtB_13typst_realize(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(72) %i.a) #32, !noalias !536 ; 2 uses
   %i.v = extractvalue { i64, i64 } %i.u, 0
   %i.w = extractvalue { i64, i64 } %i.u, 1
@@ -674,7 +670,7 @@ bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 5 uses
   %i.b = alloca [8 x i8], align 8                 ; 5 uses
   %i.c = alloca [16 x i8], align 8                ; 6 uses
-  %i.d = alloca [72 x i8], align 8                ; 8 uses
+  %i.d = alloca [72 x i8], align 16               ; 6 uses
   %i.e = alloca [72 x i8], align 8                ; 4 uses
   %i.f = alloca [80 x i8], align 8                ; 4 uses
   %i.g = alloca [72 x i8], align 8                ; 4 uses
@@ -731,9 +727,7 @@ bb.a:
   %.sroa.8247.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 48
   %.sroa.9248.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 56
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 72
-  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 160
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -1042,11 +1036,9 @@ bb.ab:                                            ; preds = %bb.aa
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !2013
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.f, ptr noundef nonnull align 8 dereferenceable(80) %i.h, i64 80, i1 false), !noalias !2013
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !2013
-  store i64 8317987319222330741, ptr %i.d, align 8, !noalias !2013
-  store i64 7816392313619706465, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !noalias !2013
-  store i64 7237128888997146499, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !2013
-  store i64 8387220255154660723, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !2013
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.6.0..sroa_idx.i.i, i8 0, i64 40, i1 false), !noalias !2013
+  store <2 x i64> <i64 8317987319222330741, i64 7816392313619706465>, ptr %i.d, align 16, !noalias !2013
+  store <2 x i64> <i64 7237128888997146499, i64 8387220255154660723>, ptr %.sroa.4.0..sroa_idx.i.i, align 16, !noalias !2013
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %.sroa.6.0..sroa_idx.i.i, i8 0, i64 40, i1 false), !noalias !2013
   %i.dk = call fastcc { i64, i64 } @_RNvMs7_NtCs83m0le5ggt2_9siphasher6sip128INtB5_6HasherNtB5_11Sip13RoundsE9finish128CsibhcYuwTAtB_13typst_realize(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(72) %i.d) #32, !noalias !2013 ; 2 uses
   %i.dl = extractvalue { i64, i64 } %i.dk, 0
   %i.dm = extractvalue { i64, i64 } %i.dk, 1
@@ -1449,7 +1441,7 @@ bb.a:
   %i.k = alloca [16 x i8], align 8                ; 5 uses
   %i.l = alloca [16 x i8], align 16               ; 4 uses
   %i.m = alloca [8 x i8], align 8                 ; 4 uses
-  %i.n = alloca [72 x i8], align 8                ; 18 uses
+  %i.n = alloca [72 x i8], align 16               ; 16 uses
   %i.o = alloca [24 x i8], align 8                ; 4 uses
   %i.p = alloca [16 x i8], align 8                ; 4 uses
   %i.q = alloca [16 x i8], align 8                ; 4 uses
@@ -1852,17 +1844,13 @@ _RNvMs1_NtCs1xwejQucwHj_5alloc6borrowINtB5_3CowNtNtNtCsdaEETE4DqmE_13typst_libra
   call void @llvm.experimental.noalias.scope.decl(metadata !2809)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.641.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n), !noalias !2810
-  store i64 8317987319222330741, ptr %i.n, align 8, !noalias !2810
-  %.sroa.411.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.n, i64 8
-  store i64 7816392313619706465, ptr %.sroa.411.0..sroa_idx.i.i, align 8, !noalias !2810
+  store <2 x i64> <i64 8317987319222330741, i64 7816392313619706465>, ptr %i.n, align 16, !noalias !2810
   %.sroa.512.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.n, i64 16
-  store i64 7237128888997146499, ptr %.sroa.512.0..sroa_idx.i.i, align 8, !noalias !2810
-  %.sroa.613.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.n, i64 24
-  store i64 8387220255154660723, ptr %.sroa.613.0..sroa_idx.i.i, align 8, !noalias !2810
+  store <2 x i64> <i64 7237128888997146499, i64 8387220255154660723>, ptr %.sroa.512.0..sroa_idx.i.i, align 16, !noalias !2810
   %.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.n, i64 32
   call void @llvm.experimental.noalias.scope.decl(metadata !2811)
   call void @llvm.experimental.noalias.scope.decl(metadata !2812)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.7.0..sroa_idx.i.i, i8 0, i64 40, i1 false), !noalias !2810
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %.sroa.7.0..sroa_idx.i.i, i8 0, i64 40, i1 false), !noalias !2810
   %i.gw = load ptr, ptr %i.gn, align 8, !alias.scope !2813, !noalias !2814, !nonnull !9, !align !11, !noundef !9 ; 2 uses
   %i.gx = ptrtoint ptr %i.gw to i64
   invoke void @_RNvXNvNtCs6xpQEr8gLsQ_11typst_utils4hash7hash128NtB2_12StableHasherNtNtCs3oUPovFnLWP_4core4hash6Hasher11write_usize(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.n, i64 noundef %i.gx)
