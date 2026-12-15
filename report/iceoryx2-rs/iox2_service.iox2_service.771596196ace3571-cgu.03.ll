@@ -205,10 +205,8 @@ bb.q:                                             ; preds = %bb.p
 
 _RINvXs2J_NtNtCs8Chj7Szqq0n_4core5slice4iterINtB7_4IterNtNtCsadSKrpJ73hd_12iox2_service3cli14CliTypeVariantENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB2z_15EnumValueParserBQ_ENtB2z_16TypedValueParser9parse_refs1_0EBU_.exit: ; preds = %bb.q, %bb.p
   %.idx.lcssa14 = phi i8 [ 0, %bb.p ], [ 1, %bb.q ]
-  %notmask = shl nsw i8 -1, %.idx.lcssa14
-  %5 = xor i8 %notmask, -1
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %5, ptr %i.bi, align 1
+  store i8 %.idx.lcssa14, ptr %i.bi, align 1
   br label %bb.aa
 
 bb.r:                                             ; preds = %bb.q
@@ -611,10 +609,8 @@ bb.q:                                             ; preds = %bb.p
 
 _RINvXs2J_NtNtCs8Chj7Szqq0n_4core5slice4iterINtB7_4IterNtNtCsadSKrpJ73hd_12iox2_service3cli18DataRepresentationENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB2D_15EnumValueParserBQ_ENtB2D_16TypedValueParser9parse_refs1_0EBU_.exit: ; preds = %bb.q, %bb.p
   %.idx.lcssa14 = phi i8 [ 0, %bb.p ], [ 1, %bb.q ]
-  %notmask = shl nsw i8 -1, %.idx.lcssa14
-  %5 = xor i8 %notmask, -1
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %5, ptr %i.bi, align 1
+  store i8 %.idx.lcssa14, ptr %i.bi, align 1
   br label %bb.aa
 
 bb.r:                                             ; preds = %bb.q
@@ -972,10 +968,9 @@ _RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValu
   br i1 %i.bj, label %_RINvXs2J_NtNtCs8Chj7Szqq0n_4core5slice4iterINtB7_4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB2K_15EnumValueParserBQ_ENtB2K_16TypedValueParser9parse_refs1_0ECsadSKrpJ73hd_12iox2_service.exit, label %bb.p
 
 _RINvXs2J_NtNtCs8Chj7Szqq0n_4core5slice4iterINtB7_4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB2K_15EnumValueParserBQ_ENtB2K_16TypedValueParser9parse_refs1_0ECsadSKrpJ73hd_12iox2_service.exit: ; preds = %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.3, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.2, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.1, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i
-  %.ptr.lcssa16 = phi ptr [ @225, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i ], [ getelementptr inbounds nuw (i8, ptr @225, i64 1), %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.1 ], [ getelementptr inbounds nuw (i8, ptr @225, i64 2), %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.2 ], [ getelementptr inbounds nuw (i8, ptr @225, i64 3), %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.3 ]
-  %.val = load i8, ptr %.ptr.lcssa16, align 1, !range !19, !noundef !5
+  %.idx.lcssa16 = phi i8 [ 0, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i ], [ 1, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.1 ], [ 2, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.2 ], [ 3, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.3 ]
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %.val, ptr %i.bk, align 1
+  store i8 %.idx.lcssa16, ptr %i.bk, align 1
   br label %bb.y
 
 bb.p:                                             ; preds = %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6filter22MessagingPatternFilterENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.3
@@ -1318,10 +1313,9 @@ _RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValu
   br i1 %i.bi, label %_RINvXs2J_NtNtCs8Chj7Szqq0n_4core5slice4iterINtB7_4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB2t_15EnumValueParserBQ_ENtB2t_16TypedValueParser9parse_refs1_0ECsadSKrpJ73hd_12iox2_service.exit, label %bb.p
 
 _RINvXs2J_NtNtCs8Chj7Szqq0n_4core5slice4iterINtB7_4IterNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB2t_15EnumValueParserBQ_ENtB2t_16TypedValueParser9parse_refs1_0ECsadSKrpJ73hd_12iox2_service.exit: ; preds = %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.2, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.1, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i
-  %.ptr.lcssa16 = phi ptr [ @125, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i ], [ getelementptr inbounds nuw (i8, ptr @125, i64 1), %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.1 ], [ getelementptr inbounds nuw (i8, ptr @125, i64 2), %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.2 ]
-  %.val = load i8, ptr %.ptr.lcssa16, align 1, !range !12, !noundef !5
+  %.idx.lcssa16 = phi i8 [ 0, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i ], [ 1, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.1 ], [ 2, %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.2 ]
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %.val, ptr %i.bj, align 1
+  store i8 %.idx.lcssa16, ptr %i.bj, align 1
   br label %bb.y
 
 bb.p:                                             ; preds = %_RNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatENtB7_16TypedValueParser9parse_refs1_0CsadSKrpJ73hd_12iox2_service.exit.i.2

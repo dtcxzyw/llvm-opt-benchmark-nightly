@@ -205,16 +205,14 @@ bb.t:                                             ; preds = %_ZN11duckdb_zstdL18
   br i1 %.not45.i109, label %_ZN11duckdb_zstdL18ZSTD_buildSeqTableEPNS_14ZSTD_seqSymbolEPPKS0_NS_20symbolEncodingType_eEjjPKvmPKjPKhS3_jiiPjmi.exit111.thread137, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %i.ec = load i8, ptr %.183119, align 1, !tbaa !35 ; 2 uses
+  %i.ec = load i8, ptr %.183119, align 1, !tbaa !35 ; 3 uses
   %i.ed = icmp ugt i8 %i.ec, 31
   br i1 %i.ed, label %_ZN11duckdb_zstdL18ZSTD_buildSeqTableEPNS_14ZSTD_seqSymbolEPPKS0_NS_20symbolEncodingType_eEjjPKvmPKjPKhS3_jiiPjmi.exit111.thread137, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %i.ee = zext nneg i8 %i.ec to i64               ; 2 uses
+  %i.ee = zext nneg i8 %i.ec to i64
   %i.ef = getelementptr inbounds nuw [4 x i8], ptr @_ZN11duckdb_zstdL7OF_baseE, i64 %i.ee
   %i.eg = load i32, ptr %i.ef, align 4, !tbaa !20
-  %4 = getelementptr inbounds nuw i8, ptr @_ZN11duckdb_zstdL7OF_bitsE, i64 %i.ee
-  %5 = load i8, ptr %4, align 1, !tbaa !35
   %i.eh = getelementptr inbounds nuw i8, ptr %0, i64 4144
   %i.ei = getelementptr inbounds nuw i8, ptr %0, i64 4140
   store i32 0, ptr %i.ei, align 4, !tbaa !80
@@ -223,7 +221,7 @@ bb.v:                                             ; preds = %bb.u
   store i8 0, ptr %i.ej, align 1, !tbaa !75
   store i16 0, ptr %i.eh, align 4, !tbaa !76
   %i.ek = getelementptr inbounds nuw i8, ptr %0, i64 4146
-  store i8 %5, ptr %i.ek, align 2, !tbaa !77
+  store i8 %i.ec, ptr %i.ek, align 2, !tbaa !77
   %i.el = getelementptr inbounds nuw i8, ptr %0, i64 4148
   store i32 %i.eg, ptr %i.el, align 4, !tbaa !69
   store ptr %i.dy, ptr %i.dz, align 8, !tbaa !82

@@ -44,7 +44,6 @@ target triple = "x86_64-pc-linux-gnu"
 @frame_types = internal unnamed_addr constant [4 x i8] c"\01\02\03\00", align 1
 @.str.3 = private unnamed_addr constant [30 x i8] c"changing dimensions to %dx%d\0A\00", align 1
 @.str.4 = private unnamed_addr constant [72 x i8] c"unable to faithfully reproduce emulated edges; expect visual artefacts\0A\00", align 1
-@skip_mv_ref = internal unnamed_addr constant [4 x i8] c"\05\06\07\08", align 1
 @.str.5 = private unnamed_addr constant [30 x i8] c"Assertion %s failed at %s:%d\0A\00", align 1
 @.str.6 = private unnamed_addr constant [2 x i8] c"0\00", align 1
 @.str.7 = private unnamed_addr constant [21 x i8] c"libavcodec/rv60dec.c\00", align 1
@@ -447,7 +446,7 @@ bb.a:
   %i.e = alloca [256 x i16], align 16             ; 44 uses
   %i.f = alloca [64 x i16], align 16              ; 17 uses
   %i.g = alloca [64 x i16], align 16              ; 17 uses
-  %18 = alloca %struct.CUContext, align 4         ; 45 uses
+  %18 = alloca %struct.CUContext, align 4         ; 47 uses
   %i.h = shl nuw i32 1, %6                        ; 23 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -458,9 +457,11 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 4 uses
   %i.j = load i32, ptr %i.i, align 8, !tbaa !68   ; 2 uses
   %.not = icmp slt i32 %4, %i.j
-  %.sink687.sroa.gep.a = getelementptr inbounds nuw i8, ptr %18, i64 36
-  %.sink687.sroa.gep821.a = getelementptr inbounds nuw i8, ptr %18, i64 24
-  %.sink687.sroa.gep822 = getelementptr inbounds nuw i8, ptr %18, i64 24
+  %.sink687.sroa.gep = getelementptr inbounds nuw i8, ptr %18, i64 36
+  %.sink687.sroa.gep821 = getelementptr inbounds nuw i8, ptr %18, i64 24
+  %.sink687.sroa.gep.a = getelementptr inbounds nuw i8, ptr %18, i64 24
+  %.sink687.sroa.gep821.a = getelementptr inbounds nuw i8, ptr %18, i64 56
+  %.sink687.sroa.gep822 = getelementptr inbounds nuw i8, ptr %18, i64 56
   %.sink687.sroa.gep823 = getelementptr inbounds nuw i8, ptr %18, i64 56
   br i1 %.not, label %bb.b, label %.critedge519
 
@@ -601,7 +602,7 @@ bb.k:                                             ; preds = %bb.j
   %i.cn = add i32 %i.cb, 2
   %i.co = tail call i32 @llvm.umin.i32(i32 %i.cd, i32 %i.cn) ; 8 uses
   store i32 %i.co, ptr %i.ca, align 8, !tbaa !50
-  %i.cp = getelementptr inbounds nuw i8, ptr %18, i64 16 ; 4 uses
+  %i.cp = getelementptr inbounds nuw i8, ptr %18, i64 16 ; 6 uses
   store i32 %i.cm, ptr %i.cp, align 4, !tbaa !184
   switch i32 %i.cm, label %bb.an [
     i32 0, label %bb.l
@@ -1004,7 +1005,7 @@ bb.an:                                            ; preds = %bb.k
   %i.no = lshr exact i32 128, %i.nn
   %i.np = and i32 %i.no, %i.nm
   %.not.i528 = icmp eq i32 %i.np, 0
-  br i1 %.not.i528, label %get_unary.exit, label %bb.ao
+  br i1 %.not.i528, label %.loopexit.sink.split, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
   %i.nq = lshr i32 %spec.select.i.i527, 3
@@ -1020,7 +1021,7 @@ bb.ao:                                            ; preds = %bb.an
   %i.ny = lshr exact i32 128, %i.nx
   %i.nz = and i32 %i.ny, %i.nw
   %.not.1.i = icmp eq i32 %i.nz, 0
-  br i1 %.not.1.i, label %get_unary.exit, label %bb.ap
+  br i1 %.not.1.i, label %.loopexit.sink.split, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao
   %i.oa = lshr i32 %spec.select.i.1.i, 3
@@ -1036,20 +1037,13 @@ bb.ap:                                            ; preds = %bb.ao
   %i.oi = lshr exact i32 128, %i.oh
   %i.oj = and i32 %i.oi, %i.og
   %.not.2.i = icmp eq i32 %i.oj, 0
-  %spec.select.i529 = select i1 %.not.2.i, i64 2, i64 3
-  br label %get_unary.exit
-
-get_unary.exit:                                   ; preds = %bb.an, %bb.ao, %bb.ap
-  %.0.lcssa.i = phi i64 [ %spec.select.i529, %bb.ap ], [ 0, %bb.an ], [ 1, %bb.ao ]
-  %19 = getelementptr inbounds nuw i8, ptr @skip_mv_ref, i64 %.0.lcssa.i
-  %20 = load i8, ptr %19, align 1, !tbaa !42
-  %21 = zext i8 %20 to i32
+  %19 = select i1 %.not.2.i, i32 7, i32 8
   br label %.loopexit.sink.split
 
-.loopexit.sink.split:                             ; preds = %get_unary.exit, %.thread553, %bb.aa, %read_intra_mode.exit.3
-  %.sink687.sroa.phi = phi ptr [ %.sink687.sroa.gep.a, %read_intra_mode.exit.3 ], [ %.sink687.sroa.gep821.a, %bb.aa ], [ %.sink687.sroa.gep822, %.thread553 ], [ %.sink687.sroa.gep823, %get_unary.exit ]
-  %.0.i.3.sink = phi i32 [ %.0.i.3, %read_intra_mode.exit.3 ], [ %i.km, %bb.aa ], [ %i.jw, %.thread553 ], [ %21, %get_unary.exit ]
-  %.ph = phi ptr [ %i.cq, %read_intra_mode.exit.3 ], [ %i.cq, %bb.aa ], [ %i.cq, %.thread553 ], [ %i.cp, %get_unary.exit ]
+.loopexit.sink.split:                             ; preds = %bb.ap, %bb.ao, %bb.an, %.thread553, %bb.aa, %read_intra_mode.exit.3
+  %.sink687.sroa.phi = phi ptr [ %.sink687.sroa.gep, %read_intra_mode.exit.3 ], [ %.sink687.sroa.gep821, %bb.aa ], [ %.sink687.sroa.gep.a, %.thread553 ], [ %.sink687.sroa.gep821.a, %bb.an ], [ %.sink687.sroa.gep822, %bb.ao ], [ %.sink687.sroa.gep823, %bb.ap ]
+  %.0.i.3.sink = phi i32 [ %.0.i.3, %read_intra_mode.exit.3 ], [ %i.km, %bb.aa ], [ %i.jw, %.thread553 ], [ 5, %bb.an ], [ 6, %bb.ao ], [ %19, %bb.ap ]
+  %.ph = phi ptr [ %i.cq, %read_intra_mode.exit.3 ], [ %i.cq, %bb.aa ], [ %i.cq, %.thread553 ], [ %i.cp, %bb.an ], [ %i.cp, %bb.ao ], [ %i.cp, %bb.ap ]
   store i32 %.0.i.3.sink, ptr %.sink687.sroa.phi, align 4, !tbaa !41
   br label %.loopexit
 

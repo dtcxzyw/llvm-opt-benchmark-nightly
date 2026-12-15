@@ -61,32 +61,31 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a, %bb.f
   %.019 = phi i32 [ 1, %bb.a ], [ %.2, %bb.f ]
-  %.01618 = phi i64 [ 0, %bb.a ], [ %i.k, %bb.f ] ; 4 uses
-  %i.a = getelementptr inbounds nuw [24 x i8], ptr @ext_list, i64 %.01618 ; 4 uses
-  %0 = load i64, ptr %i.a, align 8, !tbaa !14     ; 4 uses
-  %i.b = tail call i32 @test_size_t_eq(ptr noundef nonnull @.str.1, i32 noundef 95, ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i64 noundef %.01618, i64 noundef %0) #2
+  %.01618 = phi i64 [ 0, %bb.a ], [ %i.k, %bb.f ] ; 8 uses
+  %i.a = getelementptr inbounds nuw [24 x i8], ptr @ext_list, i64 %.01618 ; 3 uses
+  %i.b = tail call i32 @test_size_t_eq(ptr noundef nonnull @.str.1, i32 noundef 95, ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i64 noundef %.01618, i64 noundef %.01618) #2
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !15
-  tail call void (ptr, i32, ptr, ...) @test_error(ptr noundef nonnull @.str.1, i32 noundef 98, ptr noundef nonnull @.str.4, ptr noundef %i.d, i64 noundef %0, i64 noundef %.01618) #2
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !14
+  tail call void (ptr, i32, ptr, ...) @test_error(ptr noundef nonnull @.str.1, i32 noundef 98, ptr noundef nonnull @.str.4, ptr noundef %i.d, i64 noundef %.01618, i64 noundef %.01618) #2
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.1 = phi i32 [ %.019, %bb.b ], [ 0, %bb.c ]
-  %i.e = tail call i32 @ossl_get_extension_type(i64 noundef %0) #2 ; 2 uses
+  %i.e = tail call i32 @ossl_get_extension_type(i64 noundef %.01618) #2 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !16   ; 2 uses
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !15   ; 2 uses
   %i.h = tail call i32 @test_uint_eq(ptr noundef nonnull @.str.1, i32 noundef 101, ptr noundef nonnull @.str.5, ptr noundef nonnull @.str.6, i32 noundef %i.e, i32 noundef %i.g) #2
   %.not17 = icmp eq i32 %i.h, 0
   br i1 %.not17, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !15
-  tail call void (ptr, i32, ptr, ...) @test_error(ptr noundef nonnull @.str.1, i32 noundef 105, ptr noundef nonnull @.str.7, ptr noundef %i.j, i64 noundef %0, i32 noundef %i.g, i32 noundef %i.e) #2
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !14
+  tail call void (ptr, i32, ptr, ...) @test_error(ptr noundef nonnull @.str.1, i32 noundef 105, ptr noundef nonnull @.str.7, ptr noundef %i.j, i64 noundef %.01618, i32 noundef %i.g, i32 noundef %i.e) #2
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.d, %bb.e
@@ -124,13 +123,12 @@ attributes #2 = { nounwind }
 !6 = !{!"int", !5, i64 0}
 !7 = !{!"__libc_errno", !6, i64 0}
 !8 = !{!7, !6, i64 0}
-!9 = distinct !{!9, !17}
+!9 = distinct !{!9, !16}
 !10 = !{!"long", !5, i64 0}
 !11 = !{!"any pointer", !5, i64 0}
 !12 = !{!"p1 omnipotent char", !11, i64 0}
 !13 = !{!"", !10, i64 0, !6, i64 8, !12, i64 16}
-!14 = !{!13, !10, i64 0}
-!15 = !{!13, !12, i64 16}
-!16 = !{!13, !6, i64 8}
-!17 = !{!"llvm.loop.mustprogress"}
+!14 = !{!13, !12, i64 16}
+!15 = !{!13, !6, i64 8}
+!16 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

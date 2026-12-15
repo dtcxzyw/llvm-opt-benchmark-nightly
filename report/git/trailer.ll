@@ -58,11 +58,9 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.30 = private unnamed_addr constant [10 x i8] c"ifmissing\00", align 1
 @.str.31 = private unnamed_addr constant [11 x i8] c"separators\00", align 1
 @.str.32 = private unnamed_addr constant [17 x i8] c"more than one %s\00", align 1
-@.str.33 = private unnamed_addr constant [29 x i8] c"trailer.c: unhandled type %d\00", align 1
 @.str.34 = private unnamed_addr constant [4 x i8] c"key\00", align 1
 @.str.35 = private unnamed_addr constant [8 x i8] c"command\00", align 1
 @.str.36 = private unnamed_addr constant [4 x i8] c"cmd\00", align 1
-@trailer_config_items = internal unnamed_addr constant [6 x { ptr, i32, [4 x i8] }] [{ ptr, i32, [4 x i8] } { ptr @.str.34, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.35, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.36, i32 2, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.27, i32 3, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.29, i32 4, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.30, i32 5, [4 x i8] zeroinitializer }], align 16
 @.str.38 = private unnamed_addr constant [2 x i8] c":\00", align 1
 @git_gettext_enabled = external local_unnamed_addr global i32, align 4
 @__const.trailer_block_get.sb = private unnamed_addr constant %struct.strbuf { i64 0, i64 0, ptr @strbuf_slopbuf }, align 8
@@ -465,14 +463,12 @@ bb.o:                                             ; preds = %bb.n
   br i1 %.not50.5, label %bb.p, label %skip_prefix_impl.exit
 
 bb.p:                                             ; preds = %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j
-  %.lcssa = phi ptr [ @trailer_config_items, %bb.j ], [ getelementptr inbounds nuw (i8, ptr @trailer_config_items, i64 16), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @trailer_config_items, i64 32), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @trailer_config_items, i64 48), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @trailer_config_items, i64 64), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @trailer_config_items, i64 80), %bb.o ]
+  %.0108.lcssa = phi i32 [ 0, %bb.j ], [ 1, %bb.k ], [ 2, %bb.l ], [ 3, %bb.m ], [ 4, %bb.n ], [ 5, %bb.o ]
   %i.af = ptrtoint ptr %i.y to i64
   %i.ag = ptrtoint ptr %scevgep to i64
   %i.ah = xor i64 %i.ag, -1
   %i.ai = add i64 %i.af, %i.ah
   %i.aj = tail call ptr @xstrndup(ptr noundef nonnull %scevgep, i64 noundef %i.ai) #18 ; 4 uses
-  %4 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %5 = load i32, ptr %4, align 8, !tbaa !91       ; 2 uses
   %.not51 = icmp eq ptr %i.aj, null
   br i1 %.not51, label %skip_prefix_impl.exit, label %.preheader
 
@@ -553,7 +549,7 @@ duplicate_conf.exit.i:                            ; preds = %bb.v, %xstrdup_or_n
 get_conf_item.exit:                               ; preds = %bb.q, %duplicate_conf.exit.i
   %.012.i = phi ptr [ %i.an, %duplicate_conf.exit.i ], [ %.0.i, %bb.q ] ; 6 uses
   tail call void @free(ptr noundef nonnull %i.aj) #18
-  switch i32 %5, label %bb.bf [
+  switch i32 %.0108.lcssa, label %bb.bf [
     i32 0, label %bb.w
     i32 1, label %bb.ac
     i32 2, label %bb.ai
@@ -789,7 +785,6 @@ _.exit90:                                         ; preds = %trailer_set_if_miss
   br label %skip_prefix_impl.exit
 
 bb.bf:                                            ; preds = %get_conf_item.exit
-  tail call void (ptr, i32, ptr, ...) @BUG_fl(ptr noundef nonnull @.str.20, i32 noundef 587, ptr noundef nonnull @.str.33, i32 noundef %5) #19
   unreachable
 
 skip_prefix_impl.exit:                            ; preds = %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.o, %trailer_set_if_missing.exit.thread, %trailer_set_if_exists.exit.thread, %trailer_set_where.exit.thread, %bb.ab, %bb.ah, %bb.an, %_.exit74, %_.exit83, %_.exit90, %bb.p, %bb.i, %bb.am, %bb.ag, %bb.aa
@@ -896,7 +891,7 @@ add_arg_item.exit:                                ; preds = %xstrdup_or_null.exi
 bb.i:                                             ; preds = %bb.b, %add_arg_item.exit
   %.0 = load ptr, ptr %.010, align 8, !tbaa !19   ; 2 uses
   %.not = icmp eq ptr %.0, @conf_head
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !92
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !90
 
 ._crit_edge:                                      ; preds = %bb.i, %bb.a
   ret void
@@ -1095,7 +1090,7 @@ duplicate_conf.exit.i:                            ; preds = %bb.n, %xstrdup_or_n
 
 bb.o:                                             ; preds = %duplicate_conf.exit.i
   %i.bn = getelementptr inbounds nuw i8, ptr %.021, i64 24
-  %i.bo = load i32, ptr %i.bn, align 8, !tbaa !94 ; 2 uses
+  %i.bo = load i32, ptr %i.bn, align 8, !tbaa !92 ; 2 uses
   %.not21.i = icmp eq i32 %i.bo, 0
   br i1 %.not21.i, label %bb.q, label %bb.p
 
@@ -1106,7 +1101,7 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %bb.p, %bb.o
   %i.bq = getelementptr inbounds nuw i8, ptr %.021, i64 28
-  %i.br = load i32, ptr %i.bq, align 4, !tbaa !95 ; 2 uses
+  %i.br = load i32, ptr %i.bq, align 4, !tbaa !93 ; 2 uses
   %.not22.i = icmp eq i32 %i.br, 0
   br i1 %.not22.i, label %bb.s, label %bb.r
 
@@ -1117,7 +1112,7 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.r, %bb.q
   %i.bt = getelementptr inbounds nuw i8, ptr %.021, i64 32
-  %i.bu = load i32, ptr %i.bt, align 8, !tbaa !96 ; 2 uses
+  %i.bu = load i32, ptr %i.bt, align 8, !tbaa !94 ; 2 uses
   %.not23.i15 = icmp eq i32 %i.bu, 0
   br i1 %.not23.i15, label %add_arg_item.exit, label %bb.t
 
@@ -1138,7 +1133,7 @@ add_arg_item.exit:                                ; preds = %duplicate_conf.exit
 bb.u:                                             ; preds = %add_arg_item.exit, %_.exit
   %.0 = load ptr, ptr %.021, align 8, !tbaa !19   ; 2 uses
   %.not = icmp eq ptr %.0, %1
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !93
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !91
 
 ._crit_edge:                                      ; preds = %bb.u, %bb.a
   call void @free(ptr noundef %i.c) #18
@@ -1357,7 +1352,7 @@ _.exit20:                                         ; preds = %.critedge, %bb.f
 find_separator.exit.thread:                       ; preds = %.lr.ph.preheader.i
   %i.s = add nuw i64 %.01427, 1                   ; 2 uses
   %exitcond.not = icmp eq i64 %i.s, %i.f
-  br i1 %exitcond.not, label %.loopexit, label %bb.c, !llvm.loop !97
+  br i1 %exitcond.not, label %.loopexit, label %bb.c, !llvm.loop !95
 
 .loopexit:                                        ; preds = %find_separator.exit.thread, %trailer_config_init.exit, %_.exit, %_.exit20
   %.2 = phi i32 [ -1, %_.exit ], [ -1, %_.exit20 ], [ 0, %trailer_config_init.exit ], [ 0, %find_separator.exit.thread ]
@@ -1495,7 +1490,7 @@ bb.m:                                             ; preds = %find_separator.exit
   %i.as = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.l) #17
   call void @strbuf_add(ptr noundef nonnull %4, ptr noundef nonnull %i.l, i64 noundef %i.as) #18
   %i.at = load ptr, ptr %i.h, align 8, !tbaa !57  ; 2 uses
-  %i.au = load i64, ptr %i.i, align 8, !tbaa !99  ; 2 uses
+  %i.au = load i64, ptr %i.i, align 8, !tbaa !97  ; 2 uses
   %i.av = icmp eq i64 %i.au, 0
   br i1 %i.av, label %.sink.split, label %bb.n
 
@@ -1507,7 +1502,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %.not.i.i, label %bb.o, label %.sink.split
 
 bb.o:                                             ; preds = %bb.n
-  store i64 %i.aw, ptr %i.i, align 8, !tbaa !99
+  store i64 %i.aw, ptr %i.i, align 8, !tbaa !97
   %i.ay = load i64, ptr %4, align 8, !tbaa !72
   %spec.select.i.i = call i64 @llvm.usub.sat.i64(i64 %i.ay, i64 1)
   %i.az = icmp ugt i64 %i.aw, %spec.select.i.i
@@ -1554,7 +1549,7 @@ bb.u:                                             ; preds = %.sink.split, %find_
   %i.bh = add nuw i64 %.021, 1                    ; 2 uses
   %i.bi = load i64, ptr %i.b, align 8, !tbaa !66
   %i.bj = icmp ult i64 %i.bh, %i.bi
-  br i1 %i.bj, label %bb.b, label %._crit_edge, !llvm.loop !98
+  br i1 %i.bj, label %bb.b, label %._crit_edge, !llvm.loop !96
 
 ._crit_edge:                                      ; preds = %bb.u, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #18
@@ -1635,7 +1630,7 @@ skip_prefix_impl.exit.i:                          ; preds = %bb.e
   %i.ab = getelementptr inbounds nuw i8, ptr %i.x, i64 %i.aa ; 2 uses
   %i.ac = load i8, ptr %i.ab, align 1, !tbaa !28  ; 2 uses
   %.not13.i = icmp eq i8 %i.ac, 0
-  br i1 %.not13.i, label %find_end_of_log_message.exit, label %.preheader.i, !llvm.loop !100
+  br i1 %.not13.i, label %find_end_of_log_message.exit, label %.preheader.i, !llvm.loop !98
 
 find_end_of_log_message.exit:                     ; preds = %.loopexit.i, %trailer_config_init.exit, %.preheader22.i, %skip_prefix_impl.exit.i
   %.2.i = phi i64 [ %i.f, %trailer_config_init.exit ], [ %i.w, %skip_prefix_impl.exit.i ], [ %i.f, %.preheader22.i ], [ %i.f, %.loopexit.i ] ; 2 uses
@@ -1672,7 +1667,7 @@ bb.g:                                             ; preds = %.preheader156.i
   %i.ap = and i8 %i.ao, 1
   %.not10.i.i = icmp eq i8 %i.ap, 0
   %i.aq = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 1
-  br i1 %.not10.i.i, label %is_blank_line.exit.i, label %.preheader156.i, !llvm.loop !101
+  br i1 %.not10.i.i, label %is_blank_line.exit.i, label %.preheader156.i, !llvm.loop !99
 
 is_blank_line.exit.i:                             ; preds = %bb.g
   %cond217.i = icmp eq i8 %i.al, 10
@@ -1685,11 +1680,11 @@ bb.h:                                             ; preds = %is_blank_line.exit.
   %i.au = zext i1 %i.at to i64
   %i.av = getelementptr inbounds nuw i8, ptr %i.ar, i64 %i.au ; 3 uses
   %i.aw = icmp ult ptr %i.av, %i.af
-  br i1 %i.aw, label %bb.f, label %..loopexit157.i.loopexit102_crit_edge, !llvm.loop !102
+  br i1 %i.aw, label %bb.f, label %..loopexit157.i.loopexit102_crit_edge, !llvm.loop !100
 
 ..loopexit157.i.loopexit102_crit_edge:            ; preds = %bb.h
   %.pre121 = ptrtoint ptr %i.av to i64
-  br label %.loopexit157.i, !llvm.loop !102
+  br label %.loopexit157.i, !llvm.loop !100
 
 .loopexit157.i:                                   ; preds = %is_blank_line.exit.i, %.preheader156.i, %.preheader156.i, %..loopexit157.i.loopexit102_crit_edge
   %.pre-phi = phi i64 [ %.pre121, %..loopexit157.i.loopexit102_crit_edge ], [ %i.ah, %.preheader156.i ], [ %i.ah, %.preheader156.i ], [ %i.ah, %is_blank_line.exit.i ]
@@ -1713,7 +1708,7 @@ bb.i:                                             ; preds = %.lr.ph.i.i
 bb.j:                                             ; preds = %.lr.ph.i.i
   %i.bf = add nsw i64 %.011.i.i, -1
   %i.bg = icmp sgt i64 %.011.i.i, 0
-  br i1 %i.bg, label %.lr.ph.i.i, label %last_line.exit.i, !llvm.loop !103
+  br i1 %i.bg, label %.lr.ph.i.i, label %last_line.exit.i, !llvm.loop !101
 
 last_line.exit.i:                                 ; preds = %bb.j, %.loopexit157.i, %bb.i
   %.08.i.i = phi i64 [ 0, %.loopexit157.i ], [ %i.be, %bb.i ], [ 0, %bb.j ] ; 2 uses
@@ -1752,7 +1747,7 @@ bb.l:                                             ; preds = %.preheader155.i
   %i.bp = and i8 %i.bo, 1
   %.not10.i107.i = icmp eq i8 %i.bp, 0
   %i.bq = getelementptr inbounds nuw i8, ptr %.0.i104.i, i64 1
-  br i1 %.not10.i107.i, label %is_blank_line.exit108.i, label %.preheader155.i, !llvm.loop !101
+  br i1 %.not10.i107.i, label %is_blank_line.exit108.i, label %.preheader155.i, !llvm.loop !99
 
 is_blank_line.exit108.i:                          ; preds = %bb.l
   %cond.i = icmp eq i8 %i.bl, 10
@@ -1952,12 +1947,12 @@ bb.ad:                                            ; preds = %.lr.ph.i113.i
 bb.ae:                                            ; preds = %.lr.ph.i113.i
   %i.dv = add nsw i64 %.011.i114.i, -1
   %i.dw = icmp sgt i64 %.011.i114.i, 0
-  br i1 %i.dw, label %.lr.ph.i113.i, label %last_line.exit115.i, !llvm.loop !103
+  br i1 %i.dw, label %.lr.ph.i113.i, label %last_line.exit115.i, !llvm.loop !101
 
 last_line.exit115.i:                              ; preds = %bb.ae, %bb.ad, %bb.ac, %bb.ab, %.thread.i
   %.08.i112.i = phi i64 [ -1, %.thread.i ], [ 0, %bb.ab ], [ %i.du, %bb.ad ], [ 0, %bb.ac ], [ 0, %bb.ae ] ; 2 uses
   %.not92.i = icmp slt i64 %.08.i112.i, %i.ay
-  br i1 %.not92.i, label %find_trailer_block_start.exit, label %.lr.ph191.i, !llvm.loop !104
+  br i1 %.not92.i, label %find_trailer_block_start.exit, label %.lr.ph191.i, !llvm.loop !102
 
 .thread136.sink.split.i:                          ; preds = %bb.n, %bb.m
   %i.dx = tail call ptr @strchrnul(ptr noundef nonnull readonly %i.bh, i32 noundef 10) #17 ; 2 uses
@@ -1974,7 +1969,7 @@ find_trailer_block_start.exit:                    ; preds = %last_line.exit115.i
   %i.ee = getelementptr inbounds nuw i8, ptr %1, i64 %.286.i
   %i.ef = sub i64 %i.ae, %.286.i
   %i.eg = tail call ptr @strbuf_split_buf(ptr noundef nonnull %i.ee, i64 noundef %i.ef, i32 noundef 10, i32 noundef 0) #18 ; 3 uses
-  %i.eh = load ptr, ptr %i.eg, align 8, !tbaa !106 ; 2 uses
+  %i.eh = load ptr, ptr %i.eg, align 8, !tbaa !104 ; 2 uses
   %.not95 = icmp eq ptr %i.eh, null
   br i1 %.not95, label %._crit_edge, label %.lr.ph
 
@@ -2006,7 +2001,7 @@ bb.ag:                                            ; preds = %bb.af
   %i.er = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.eq) #17 ; 2 uses
   %i.es = add i64 %i.er, 1
   call void @strbuf_attach(ptr noundef nonnull %2, ptr noundef nonnull %i.eq, i64 noundef %i.er, i64 noundef %i.es) #18
-  %i.et = load ptr, ptr %.05396, align 8, !tbaa !106
+  %i.et = load ptr, ptr %.05396, align 8, !tbaa !104
   call void @strbuf_addbuf(ptr noundef nonnull %2, ptr noundef %i.et) #18
   %i.eu = call ptr @strbuf_detach(ptr noundef nonnull %2, ptr noundef null) #18
   store ptr %i.eu, ptr %.0100, align 8, !tbaa !39
@@ -2033,7 +2028,7 @@ bb.aj:                                            ; preds = %bb.ai
 st_mult.exit:                                     ; preds = %bb.ai
   %i.fb = shl nuw i64 %., 3
   %i.fc = call ptr @xrealloc(ptr noundef %.05097, i64 noundef %i.fb) #18
-  %.pre = load ptr, ptr %.05396, align 8, !tbaa !106
+  %.pre = load ptr, ptr %.05396, align 8, !tbaa !104
   br label %bb.ak
 
 bb.ak:                                            ; preds = %st_mult.exit, %bb.ah
@@ -2121,9 +2116,9 @@ find_separator.exit.thread:                       ; preds = %bb.ap, %bb.aq, %fin
   %.3 = phi i64 [ %.04699, %bb.ag ], [ %.2, %bb.am ], [ %.2, %find_separator.exit ], [ %.2, %bb.ak ], [ %.2, %bb.al ], [ %.2, %bb.aq ], [ %.2, %bb.ap ]
   %.1 = phi ptr [ %.0100, %bb.ag ], [ null, %bb.am ], [ %spec.select, %find_separator.exit ], [ null, %bb.ak ], [ null, %bb.al ], [ null, %bb.aq ], [ null, %bb.ap ]
   %i.gf = getelementptr inbounds nuw i8, ptr %.05396, i64 8 ; 2 uses
-  %i.gg = load ptr, ptr %i.gf, align 8, !tbaa !106 ; 2 uses
+  %i.gg = load ptr, ptr %i.gf, align 8, !tbaa !104 ; 2 uses
   %.not = icmp eq ptr %i.gg, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !105
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !103
 
 ._crit_edge:                                      ; preds = %find_separator.exit.thread, %find_trailer_block_start.exit
   %.050.lcssa = phi ptr [ null, %find_trailer_block_start.exit ], [ %.252, %find_separator.exit.thread ]
@@ -2153,7 +2148,7 @@ bb.as:                                            ; preds = %.lr.ph.i.i71
 bb.at:                                            ; preds = %.lr.ph.i.i71
   %i.gn = add nsw i64 %.011.i.i72, -1
   %i.go = icmp sgt i64 %.011.i.i72, 0
-  br i1 %i.go, label %.lr.ph.i.i71, label %.loopexit.i65, !llvm.loop !103
+  br i1 %i.go, label %.lr.ph.i.i71, label %.loopexit.i65, !llvm.loop !101
 
 .loopexit.i65:                                    ; preds = %bb.at, %bb.as, %bb.ar, %._crit_edge
   %.08.i.ph.i = phi i64 [ 0, %._crit_edge ], [ 0, %bb.ar ], [ %i.gm, %bb.as ], [ 0, %bb.at ]
@@ -2175,7 +2170,7 @@ bb.av:                                            ; preds = %bb.au
   %i.gu = and i8 %i.gt, 1
   %.not10.i.i70 = icmp eq i8 %i.gu, 0
   %i.gv = getelementptr inbounds nuw i8, ptr %.0.i.i66, i64 1
-  br i1 %.not10.i.i70, label %is_blank_line.exit.i67, label %bb.au, !llvm.loop !101
+  br i1 %.not10.i.i70, label %is_blank_line.exit.i67, label %bb.au, !llvm.loop !99
 
 is_blank_line.exit.i67:                           ; preds = %bb.av, %bb.au, %bb.au
   %.not11.i.i = icmp eq i8 %i.gq, 0
@@ -2241,7 +2236,7 @@ bb.b:                                             ; preds = %.lr.ph22, %.critedg
 bb.c:                                             ; preds = %.lr.ph
   %i.q = add i64 %.117, 1                         ; 2 uses
   %exitcond.not = icmp eq i64 %i.q, %i.d
-  br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !107
+  br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !105
 
 .critedge:                                        ; preds = %bb.c, %.lr.ph, %.preheader, %bb.b
   %.2 = phi i64 [ %i.f, %bb.b ], [ %i.f, %.preheader ], [ %i.d, %bb.c ], [ %.117, %.lr.ph ] ; 2 uses
@@ -2251,7 +2246,7 @@ bb.c:                                             ; preds = %.lr.ph
   store i8 %.0, ptr %i.s, align 1, !tbaa !28
   %i.t = load i64, ptr %i.a, align 8, !tbaa !56   ; 2 uses
   %i.u = icmp ult i64 %.2, %i.t
-  br i1 %i.u, label %bb.b, label %._crit_edge, !llvm.loop !108
+  br i1 %i.u, label %bb.b, label %._crit_edge, !llvm.loop !106
 
 ._crit_edge:                                      ; preds = %.critedge
   %i.v = load i64, ptr %0, align 8, !tbaa !72
@@ -2458,7 +2453,7 @@ strbuf_setlen.exit70:                             ; preds = %bb.g, %bb.h
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !37   ; 2 uses
   %i.z = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.y) #17
   call void @strbuf_add(ptr noundef nonnull %4, ptr noundef nonnull %i.y, i64 noundef %i.z) #18
-  %i.aa = load i32, ptr %i.g, align 4, !tbaa !111
+  %i.aa = load i32, ptr %i.g, align 4, !tbaa !109
   %.not53 = icmp eq i32 %i.aa, 0
   br i1 %.not53, label %bb.k, label %bb.j
 
@@ -2474,7 +2469,7 @@ bb.k:                                             ; preds = %bb.j, %strbuf_setle
   br i1 %.not55, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.ad = load ptr, ptr %i.i, align 8, !tbaa !112
+  %i.ad = load ptr, ptr %i.i, align 8, !tbaa !110
   %i.ae = call i32 %i.ac(ptr noundef nonnull %3, ptr noundef %i.ad) #18
   %.not56 = icmp eq i32 %i.ae, 0
   br i1 %.not56, label %bb.ai, label %bb.m
@@ -2542,7 +2537,7 @@ bb.x:                                             ; preds = %bb.w
   %i.au = load i8, ptr %i.at, align 1, !tbaa !28
   %i.av = and i8 %i.au, 1
   %.not.i = icmp eq i8 %i.av, 0
-  br i1 %.not.i, label %last_non_space_char.exit, label %bb.w, !llvm.loop !109
+  br i1 %.not.i, label %last_non_space_char.exit, label %bb.w, !llvm.loop !107
 
 last_non_space_char.exit:                         ; preds = %bb.x
   %.not63 = icmp eq i8 %i.ar, 0
@@ -2670,7 +2665,7 @@ strbuf_addch.exit81:                              ; preds = %strbuf_avail.exit.i
 bb.ai:                                            ; preds = %.thread85, %strbuf_addch.exit, %bb.l, %bb.ag, %strbuf_addch.exit81, %bb.ab, %bb.j
   %.0 = load ptr, ptr %.089, align 8, !tbaa !19   ; 2 uses
   %.not = icmp eq ptr %.0, %1
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !110
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !108
 
 ._crit_edge:                                      ; preds = %bb.ai, %bb.a
   call void @strbuf_release(ptr noundef nonnull %3) #18
@@ -2930,7 +2925,7 @@ bb.h:                                             ; preds = %bb.g, %bb.g, %bb.f
 
 find_separator.exit:                              ; preds = %bb.g, %bb.h, %bb.b, %bb.c, %bb.d, %.loopexit30.i
   %.015.i = phi i64 [ %i.ae, %.loopexit30.i ], [ -1, %bb.b ], [ -1, %bb.c ], [ -1, %bb.d ], [ -1, %bb.h ], [ -1, %bb.g ]
-  store ptr %i.l, ptr %0, align 8, !tbaa !113
+  store ptr %i.l, ptr %0, align 8, !tbaa !111
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.an, align 8, !tbaa !56
@@ -3049,7 +3044,7 @@ _.exit:                                           ; preds = %bb.b, %bb.c
 
 bb.d:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.f = load i32, ptr %i.e, align 8, !tbaa !116  ; 3 uses
+  %i.f = load i32, ptr %i.e, align 8, !tbaa !114  ; 3 uses
   %i.g = and i32 %i.f, 61440
   %i.h = icmp eq i32 %i.g, 32768
   br i1 %i.h, label %bb.g, label %bb.e
@@ -3182,7 +3177,7 @@ bb.e:                                             ; preds = %.lr.ph
   %i.r = add nuw i64 %.01420, 1                   ; 2 uses
   %i.s = load i64, ptr %i.d, align 8, !tbaa !63
   %i.t = icmp ult i64 %i.r, %i.s
-  br i1 %i.t, label %.lr.ph, label %._crit_edge, !llvm.loop !117
+  br i1 %i.t, label %.lr.ph, label %._crit_edge, !llvm.loop !115
 
 ._crit_edge:                                      ; preds = %bb.e, %bb.a
   call void @process_trailers(ptr noundef nonnull %2, ptr noundef nonnull %3, ptr noundef %0, ptr noundef nonnull %4)
@@ -3295,7 +3290,7 @@ strbuf_addch.exit:                                ; preds = %strbuf_avail.exit.i
 
 .thread:                                          ; preds = %bb.a, %strbuf_addch.exit, %bb.c, %bb.b
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.w = load i32, ptr %i.v, align 4, !tbaa !118
+  %i.w = load i32, ptr %i.v, align 4, !tbaa !116
   %.not22 = icmp eq i32 %i.w, 0
   br i1 %.not22, label %bb.e, label %bb.g
 
@@ -3450,13 +3445,13 @@ bb.i:                                             ; preds = %bb.e
   %i.j = call i32 @amend_strbuf_with_trailers(ptr noundef nonnull %2, ptr noundef nonnull %1) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
   %i.k = call ptr @trailer_create_in_place_tempfile(ptr noundef %0) ; 3 uses
-  store ptr %i.k, ptr %i.a, align 8, !tbaa !120
+  store ptr %i.k, ptr %i.a, align 8, !tbaa !118
   %.not.i = icmp eq ptr %i.k, null
   br i1 %.not.i, label %write_file_in_place.exit, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  %i.m = load volatile i32, ptr %i.l, align 8, !tbaa !125
+  %i.m = load volatile i32, ptr %i.l, align 8, !tbaa !123
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !57
   %i.p = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -3823,7 +3818,7 @@ same_trailer.exit.thread:                         ; preds = %bb.b, %same_token.e
   %i.ae = load ptr, ptr %.in, align 8, !tbaa !25  ; 2 uses
   %i.af = icmp eq ptr %i.ae, %3
   %or.cond = or i1 %.not13, %i.af
-  br i1 %or.cond, label %bb.f, label %bb.b, !llvm.loop !126
+  br i1 %or.cond, label %bb.f, label %bb.b, !llvm.loop !124
 
 bb.f:                                             ; preds = %same_trailer.exit.thread, %same_trailer.exit
   %.0 = phi i32 [ 0, %same_trailer.exit ], [ 1, %same_trailer.exit.thread ]
@@ -4006,41 +4001,39 @@ attributes #19 = { noreturn nounwind }
 !87 = distinct !{!87, !29}
 !88 = distinct !{!88, !29}
 !89 = distinct !{!89, !29}
-!90 = !{!"", !21, i64 0, !13, i64 8}
-!91 = !{!90, !13, i64 8}
-!92 = distinct !{!92, !29}
-!93 = distinct !{!93, !29}
-!94 = !{!51, !13, i64 24}
-!95 = !{!51, !13, i64 28}
-!96 = !{!51, !13, i64 32}
-!97 = distinct !{!97, !29}
+!90 = distinct !{!90, !29}
+!91 = distinct !{!91, !29}
+!92 = !{!51, !13, i64 24}
+!93 = !{!51, !13, i64 28}
+!94 = !{!51, !13, i64 32}
+!95 = distinct !{!95, !29}
+!96 = distinct !{!96, !29}
+!97 = !{!54, !54, i64 0}
 !98 = distinct !{!98, !29}
-!99 = !{!54, !54, i64 0}
+!99 = distinct !{!99, !29}
 !100 = distinct !{!100, !29}
 !101 = distinct !{!101, !29}
 !102 = distinct !{!102, !29}
 !103 = distinct !{!103, !29}
-!104 = distinct !{!104, !29}
+!104 = !{!68, !68, i64 0}
 !105 = distinct !{!105, !29}
-!106 = !{!68, !68, i64 0}
+!106 = distinct !{!106, !29}
 !107 = distinct !{!107, !29}
 !108 = distinct !{!108, !29}
-!109 = distinct !{!109, !29}
-!110 = distinct !{!110, !29}
-!111 = !{!69, !13, i64 4}
-!112 = !{!69, !16, i64 56}
-!113 = !{!84, !21, i64 0}
-!114 = !{!"timespec", !54, i64 0, !54, i64 8}
-!115 = !{!"stat", !54, i64 0, !54, i64 8, !54, i64 16, !13, i64 24, !13, i64 28, !13, i64 32, !13, i64 36, !54, i64 40, !54, i64 48, !54, i64 56, !54, i64 64, !114, i64 72, !114, i64 88, !114, i64 104, !12, i64 120}
-!116 = !{!115, !13, i64 24}
-!117 = distinct !{!117, !29}
-!118 = !{!69, !13, i64 12}
-!119 = !{!"p1 _ZTS8tempfile", !16, i64 0}
-!120 = !{!119, !119, i64 0}
-!121 = !{!"p1 _ZTS18volatile_list_head", !16, i64 0}
-!122 = !{!"volatile_list_head", !121, i64 0, !121, i64 8}
-!123 = !{!"p1 _ZTS8_IO_FILE", !16, i64 0}
-!124 = !{!"tempfile", !122, i64 0, !13, i64 16, !123, i64 24, !13, i64 32, !55, i64 40, !21, i64 64}
-!125 = !{!124, !13, i64 16}
-!126 = distinct !{!126, !29}
+!109 = !{!69, !13, i64 4}
+!110 = !{!69, !16, i64 56}
+!111 = !{!84, !21, i64 0}
+!112 = !{!"timespec", !54, i64 0, !54, i64 8}
+!113 = !{!"stat", !54, i64 0, !54, i64 8, !54, i64 16, !13, i64 24, !13, i64 28, !13, i64 32, !13, i64 36, !54, i64 40, !54, i64 48, !54, i64 56, !54, i64 64, !112, i64 72, !112, i64 88, !112, i64 104, !12, i64 120}
+!114 = !{!113, !13, i64 24}
+!115 = distinct !{!115, !29}
+!116 = !{!69, !13, i64 12}
+!117 = !{!"p1 _ZTS8tempfile", !16, i64 0}
+!118 = !{!117, !117, i64 0}
+!119 = !{!"p1 _ZTS18volatile_list_head", !16, i64 0}
+!120 = !{!"volatile_list_head", !119, i64 0, !119, i64 8}
+!121 = !{!"p1 _ZTS8_IO_FILE", !16, i64 0}
+!122 = !{!"tempfile", !120, i64 0, !13, i64 16, !121, i64 24, !13, i64 32, !55, i64 40, !21, i64 64}
+!123 = !{!122, !13, i64 16}
+!124 = distinct !{!124, !29}
 end_hunk_1

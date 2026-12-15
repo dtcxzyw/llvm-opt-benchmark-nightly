@@ -11,9 +11,7 @@ target triple = "x86_64-pc-linux-gnu"
 %struct.cmsVEC3 = type { [3 x double] }
 
 @Device2PCS16 = internal unnamed_addr constant [4 x i32] [i32 1093812784, i32 1093812785, i32 1093812786, i32 1093812785], align 16
-@Device2PCSFloat = internal unnamed_addr constant [4 x i32] [i32 1144144432, i32 1144144433, i32 1144144434, i32 1144144435], align 16
 @PCS2Device16 = internal unnamed_addr constant [4 x i32] [i32 1110589744, i32 1110589745, i32 1110589746, i32 1110589745], align 16
-@PCS2DeviceFloat = internal unnamed_addr constant [4 x i32] [i32 1110590512, i32 1110590513, i32 1110590514, i32 1110590515], align 16
 @.str = private unnamed_addr constant [26 x i8] c"Unexpected direction (%d)\00", align 1
 @OneToThreeInputMatrix = internal constant [3 x double] [double 1.000000e+00, double 1.000000e+00, double 1.000000e+00], align 16
 @GrayInputMatrix = internal constant [3 x double] [double f0x3FDEDAD8D0328403, double f0x3FE0001000100010, double f0x3FDA65AF14FE2282], align 16
@@ -154,18 +152,17 @@ bb.g:                                             ; preds = %bb.a
   br i1 %i.p, label %bb.h, label %bb.y
 
 bb.h:                                             ; preds = %bb.g
-  %i.q = zext nneg i32 %1 to i64                  ; 2 uses
+  %i.q = zext nneg i32 %1 to i64
   %i.r = getelementptr inbounds nuw [4 x i8], ptr @Device2PCS16, i64 %i.q
   %i.s = load i32, ptr %i.r, align 4, !tbaa !10   ; 2 uses
-  %3 = getelementptr inbounds nuw [4 x i8], ptr @Device2PCSFloat, i64 %i.q
-  %4 = load i32, ptr %3, align 4, !tbaa !10       ; 2 uses
-  %i.t = tail call i32 @cmsIsTag(ptr noundef %0, i32 noundef %4) #3
+  %3 = or disjoint i32 %1, 1144144432             ; 2 uses
+  %i.t = tail call i32 @cmsIsTag(ptr noundef %0, i32 noundef %3) #3
   %.not = icmp eq i32 %i.t, 0
   br i1 %.not, label %bb.q, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.u = tail call ptr @cmsGetProfileContextID(ptr noundef %0) #3 ; 4 uses
-  %i.v = tail call ptr @cmsReadTag(ptr noundef %0, i32 noundef %4) #3
+  %i.v = tail call ptr @cmsReadTag(ptr noundef %0, i32 noundef %3) #3
   %i.w = tail call ptr @cmsPipelineDup(ptr noundef %i.v) #3 ; 9 uses
   %i.x = tail call i32 @cmsGetColorSpace(ptr noundef %0) #3
   %i.y = tail call i32 @cmsGetPCS(ptr noundef %0) #3
@@ -463,18 +460,17 @@ bb.a:
   br i1 %i.d, label %bb.b, label %bb.x
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = zext nneg i32 %1 to i64                  ; 2 uses
+  %i.e = zext nneg i32 %1 to i64
   %i.f = getelementptr inbounds nuw [4 x i8], ptr @PCS2Device16, i64 %i.e
   %i.g = load i32, ptr %i.f, align 4, !tbaa !10   ; 2 uses
-  %4 = getelementptr inbounds nuw [4 x i8], ptr @PCS2DeviceFloat, i64 %i.e
-  %5 = load i32, ptr %4, align 4, !tbaa !10       ; 2 uses
-  %i.h = tail call i32 @cmsIsTag(ptr noundef %0, i32 noundef %5) #3
+  %4 = or disjoint i32 %1, 1110590512             ; 2 uses
+  %i.h = tail call i32 @cmsIsTag(ptr noundef %0, i32 noundef %4) #3
   %.not = icmp eq i32 %i.h, 0
   br i1 %.not, label %bb.k, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.i = tail call ptr @cmsGetProfileContextID(ptr noundef %0) #3 ; 4 uses
-  %i.j = tail call ptr @cmsReadTag(ptr noundef %0, i32 noundef %5) #3
+  %i.j = tail call ptr @cmsReadTag(ptr noundef %0, i32 noundef %4) #3
   %i.k = tail call ptr @cmsPipelineDup(ptr noundef %i.j) #3 ; 9 uses
   %i.l = tail call i32 @cmsGetPCS(ptr noundef %0) #3
   %i.m = tail call i32 @cmsGetColorSpace(ptr noundef %0) #3
@@ -830,11 +826,10 @@ bb.a:
   br i1 %i.b, label %_cmsReadFloatDevicelinkTag.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = zext nneg i32 %1 to i64                  ; 2 uses
+  %i.c = zext nneg i32 %1 to i64
   %i.d = getelementptr inbounds nuw [4 x i8], ptr @Device2PCS16, i64 %i.c
   %i.e = load i32, ptr %i.d, align 4, !tbaa !10   ; 2 uses
-  %2 = getelementptr inbounds nuw [4 x i8], ptr @Device2PCSFloat, i64 %i.c
-  %3 = load i32, ptr %2, align 4, !tbaa !10       ; 2 uses
+  %2 = or disjoint i32 %1, 1144144432             ; 2 uses
   %i.f = tail call i32 @cmsGetDeviceClass(ptr noundef %0) #3
   %i.g = icmp eq i32 %i.f, 1852662636
   br i1 %i.g, label %bb.c, label %bb.i
@@ -871,13 +866,13 @@ bb.h:                                             ; preds = %bb.g, %bb.e, %bb.d
   br label %_cmsReadFloatDevicelinkTag.exit
 
 bb.i:                                             ; preds = %bb.b
-  %i.r = tail call i32 @cmsIsTag(ptr noundef %0, i32 noundef %3) #3
+  %i.r = tail call i32 @cmsIsTag(ptr noundef %0, i32 noundef %2) #3
   %.not = icmp eq i32 %i.r, 0
   br i1 %.not, label %bb.r, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.s = tail call ptr @cmsGetProfileContextID(ptr noundef %0) #3 ; 4 uses
-  %i.t = tail call ptr @cmsReadTag(ptr noundef %0, i32 noundef %3) #3
+  %i.t = tail call ptr @cmsReadTag(ptr noundef %0, i32 noundef %2) #3
   %i.u = tail call ptr @cmsPipelineDup(ptr noundef %i.t) #3 ; 9 uses
   %i.v = tail call i32 @cmsGetPCS(ptr noundef %0) #3
   %i.w = tail call i32 @cmsGetColorSpace(ptr noundef %0) #3

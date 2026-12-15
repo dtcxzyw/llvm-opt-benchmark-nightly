@@ -135,7 +135,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.66 = private unnamed_addr constant [53 x i8] c"Instance has not been initialized for transformation\00", align 1
 @tj3Transform.FUNCTION_NAME = internal constant [13 x i8] c"tj3Transform\00", align 1
 @.str.67 = private unnamed_addr constant [28 x i8] c"Invalid transform operation\00", align 1
-@xformtypes = internal unnamed_addr constant [8 x i32] [i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7], align 16
 @.str.68 = private unnamed_addr constant [25 x i8] c"Transform is not perfect\00", align 1
 @.str.69 = private unnamed_addr constant [59 x i8] c"Could not determine subsampling level of destination image\00", align 1
 @.str.70 = private unnamed_addr constant [90 x i8] c"%s(): To crop this JPEG image, x must be a multiple of %d\0Aand y must be a multiple of %d.\00", align 1
@@ -538,11 +537,8 @@ bb.o:                                             ; preds = %bb.n
   br label %.thread
 
 bb.p:                                             ; preds = %bb.n
-  %8 = zext nneg i32 %i.az to i64
-  %9 = getelementptr inbounds nuw [4 x i8], ptr @xformtypes, i64 %8
-  %10 = load i32, ptr %9, align 4, !tbaa !8
   %i.be = getelementptr inbounds nuw [120 x i8], ptr %calloc, i64 %indvars.iv ; 14 uses
-  store i32 %10, ptr %i.be, align 8, !tbaa !380
+  store i32 %i.az, ptr %i.be, align 8, !tbaa !380
   %i.bf = getelementptr inbounds nuw i8, ptr %i.ax, i64 20
   %i.bg = load i32, ptr %i.bf, align 4, !tbaa !192 ; 5 uses
   %i.bh = and i32 %i.bg, 1

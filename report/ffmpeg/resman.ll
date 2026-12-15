@@ -1,8 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/ffmpeg/original/resman?download=true
 inline.NumInlined: 1
 inline.NumDeleted: 1
-loop-unroll.NumCompletelyUnrolled: 1
-loop-unroll.NumUnrolled: 1
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -55,22 +53,18 @@ define ptr @ff_resman_get_string(i32 noundef %0) local_unnamed_addr #0 {
 bb.a:
   %1 = alloca %struct.z_stream_s, align 8         ; 14 uses
   %i.a = alloca ptr, align 8                      ; 6 uses
-  switch i32 %0, label %.loopexit [
-    i32 0, label %.thread
-    i32 1, label %.thread.fold.split
-  ]
+  %2 = icmp ult i32 %0, 2
+  br i1 %2, label %.thread, label %.loopexit
 
-.thread.fold.split:                               ; preds = %bb.a
-  br label %.thread
-
-.thread:                                          ; preds = %bb.a, %.thread.fold.split
-  %.lcssa = phi ptr [ @resource_definitions, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @resource_definitions, i64 32), %.thread.fold.split ] ; 3 uses
-  %.sroa.5.sroa.6.0..sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %.lcssa, i64 24
-  %.sroa.5.sroa.6.0.copyload = load ptr, ptr %.sroa.5.sroa.6.0..sroa.5.0..sroa_idx.sroa_idx, align 4, !tbaa !11
-  %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %.lcssa, i64 16
-  %.sroa.5.sroa.5.0.copyload = load ptr, ptr %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx, align 4, !tbaa !13
-  %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %.sroa.5.sroa.4.0.copyload = load ptr, ptr %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx, align 4, !tbaa !13
+.thread:                                          ; preds = %bb.a
+  %3 = zext nneg i32 %0 to i64
+  %4 = getelementptr inbounds nuw [32 x i8], ptr @resource_definitions, i64 %3 ; 3 uses
+  %.sroa.5.sroa.6.0..sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 24
+  %.sroa.5.sroa.6.0.copyload = load ptr, ptr %.sroa.5.sroa.6.0..sroa.5.0..sroa_idx.sroa_idx, align 8, !tbaa !11
+  %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %.sroa.5.sroa.5.0.copyload = load ptr, ptr %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx, align 16, !tbaa !13
+  %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %.sroa.5.sroa.4.0.copyload = load ptr, ptr %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx, align 8, !tbaa !13
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.a, %.thread

@@ -25,7 +25,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.15 = private unnamed_addr constant [14 x i8] c"can_multi_col\00", align 1
 @.str.16 = private unnamed_addr constant [12 x i8] c"can_exclude\00", align 1
 @.str.17 = private unnamed_addr constant [12 x i8] c"can_include\00", align 1
-@am_propnames = internal unnamed_addr constant [18 x { ptr, i32, [4 x i8] }] [{ ptr, i32, [4 x i8] } { ptr @.str, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.1, i32 2, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.2, i32 3, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.3, i32 4, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.4, i32 5, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.5, i32 6, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.6, i32 7, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.7, i32 8, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.8, i32 9, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.9, i32 10, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.10, i32 11, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.11, i32 12, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.12, i32 13, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.13, i32 14, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.14, i32 15, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.15, i32 16, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.16, i32 17, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.17, i32 18, [4 x i8] zeroinitializer }], align 16
 
 ; Function Attrs: nounwind uwtable
 define dso_local range(i64 0, 2) i64 @pg_indexam_has_property(ptr nofree noundef captures(none) %0) local_unnamed_addr #0 {
@@ -60,101 +59,96 @@ bb.a:
   store i8 0, ptr %i.b, align 1
   %i.c = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str, ptr noundef %1) #3
   %i.d = icmp eq i32 %i.c, 0
-  br i1 %i.d, label %bb.r, label %bb.b
+  br i1 %i.d, label %lookup_prop_name.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.1, ptr noundef %1) #3
   %i.f = icmp eq i32 %i.e, 0
-  br i1 %i.f, label %bb.r, label %bb.c
+  br i1 %i.f, label %lookup_prop_name.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.g = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.2, ptr noundef %1) #3
   %i.h = icmp eq i32 %i.g, 0
-  br i1 %i.h, label %bb.r, label %bb.d
+  br i1 %i.h, label %lookup_prop_name.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.i = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.3, ptr noundef %1) #3
   %i.j = icmp eq i32 %i.i, 0
-  br i1 %i.j, label %bb.r, label %bb.e
+  br i1 %i.j, label %lookup_prop_name.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.k = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.4, ptr noundef %1) #3
   %i.l = icmp eq i32 %i.k, 0
-  br i1 %i.l, label %bb.r, label %bb.f
+  br i1 %i.l, label %lookup_prop_name.exit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.m = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.5, ptr noundef %1) #3
   %i.n = icmp eq i32 %i.m, 0
-  br i1 %i.n, label %bb.r, label %bb.g
+  br i1 %i.n, label %lookup_prop_name.exit, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.o = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.6, ptr noundef %1) #3
   %i.p = icmp eq i32 %i.o, 0
-  br i1 %i.p, label %bb.r, label %bb.h
+  br i1 %i.p, label %lookup_prop_name.exit, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.q = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.7, ptr noundef %1) #3
   %i.r = icmp eq i32 %i.q, 0
-  br i1 %i.r, label %bb.r, label %bb.i
+  br i1 %i.r, label %lookup_prop_name.exit, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.s = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.8, ptr noundef %1) #3
   %i.t = icmp eq i32 %i.s, 0
-  br i1 %i.t, label %bb.r, label %bb.j
+  br i1 %i.t, label %lookup_prop_name.exit, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.u = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.9, ptr noundef %1) #3
   %i.v = icmp eq i32 %i.u, 0
-  br i1 %i.v, label %bb.r, label %bb.k
+  br i1 %i.v, label %lookup_prop_name.exit, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.w = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.10, ptr noundef %1) #3
   %i.x = icmp eq i32 %i.w, 0
-  br i1 %i.x, label %bb.r, label %bb.l
+  br i1 %i.x, label %lookup_prop_name.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.y = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.11, ptr noundef %1) #3
   %i.z = icmp eq i32 %i.y, 0
-  br i1 %i.z, label %bb.r, label %bb.m
+  br i1 %i.z, label %lookup_prop_name.exit, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.aa = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.12, ptr noundef %1) #3
   %i.ab = icmp eq i32 %i.aa, 0
-  br i1 %i.ab, label %bb.r, label %bb.n
+  br i1 %i.ab, label %lookup_prop_name.exit, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
   %i.ac = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.13, ptr noundef %1) #3
   %i.ad = icmp eq i32 %i.ac, 0
-  br i1 %i.ad, label %bb.r, label %bb.o
+  br i1 %i.ad, label %lookup_prop_name.exit, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.ae = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.14, ptr noundef %1) #3
   %i.af = icmp eq i32 %i.ae, 0
-  br i1 %i.af, label %bb.r, label %bb.p
+  br i1 %i.af, label %lookup_prop_name.exit, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
   %i.ag = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.15, ptr noundef %1) #3
   %i.ah = icmp eq i32 %i.ag, 0
-  br i1 %i.ah, label %bb.r, label %bb.q
+  br i1 %i.ah, label %lookup_prop_name.exit, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.ai = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.16, ptr noundef %1) #3
   %i.aj = icmp eq i32 %i.ai, 0
-  br i1 %i.aj, label %bb.r, label %5
+  br i1 %i.aj, label %lookup_prop_name.exit, label %bb.r
 
-5:                                                ; preds = %bb.q
-  %6 = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.17, ptr noundef %1) #3
-  %7 = icmp eq i32 %6, 0
-  br i1 %7, label %bb.r, label %lookup_prop_name.exit
-
-bb.r:                                             ; preds = %5, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
-  %.lcssa.i = phi ptr [ @am_propnames, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 16), %bb.b ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 32), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 48), %bb.d ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 64), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 80), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 96), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 112), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 128), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 144), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 160), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 176), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 192), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 208), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 224), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 240), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 256), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @am_propnames, i64 272), %5 ]
-  %8 = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 8
-  %9 = load i32, ptr %8, align 8
+bb.r:                                             ; preds = %bb.q
+  %5 = tail call i32 @pg_strcasecmp(ptr noundef nonnull @.str.17, ptr noundef %1) #3
+  %6 = icmp eq i32 %5, 0
+  %spec.select.i = select i1 %6, i32 18, i32 0
   br label %lookup_prop_name.exit
 
-lookup_prop_name.exit:                            ; preds = %5, %bb.r
-  %.05.i = phi i32 [ %9, %bb.r ], [ 0, %5 ]       ; 4 uses
+lookup_prop_name.exit:                            ; preds = %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %bb.r
+  %.05.i = phi i32 [ %spec.select.i, %bb.r ], [ 1, %bb.a ], [ 2, %bb.b ], [ 3, %bb.c ], [ 4, %bb.d ], [ 5, %bb.e ], [ 6, %bb.f ], [ 7, %bb.g ], [ 8, %bb.h ], [ 9, %bb.i ], [ 10, %bb.j ], [ 11, %bb.k ], [ 12, %bb.l ], [ 13, %bb.m ], [ 14, %bb.n ], [ 15, %bb.o ], [ 16, %bb.p ], [ 17, %bb.q ] ; 4 uses
   %.not = icmp eq i32 %3, 0                       ; 2 uses
   br i1 %.not, label %bb.x, label %bb.s
 

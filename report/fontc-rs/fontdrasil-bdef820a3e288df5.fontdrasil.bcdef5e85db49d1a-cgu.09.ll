@@ -202,11 +202,10 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %2 = zext nneg i16 %i.c to i64
-  %3 = getelementptr inbounds nuw i8, ptr @26, i64 %2
-  %4 = load i8, ptr %3, align 1, !range !140, !noundef !4
+  %2 = trunc nuw nsw i16 %i.c to i8
+  %3 = add nuw nsw i8 %2, 1
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i8 %4, ptr %i.e, align 8
+  store i8 %3, ptr %i.e, align 8
   store i64 -1, ptr %0, align 8
   br label %bb.d
 
@@ -220,7 +219,7 @@ bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %i.b = alloca [8 x i8], align 8                 ; 4 uses
   %i.c = alloca [8 x i8], align 8                 ; 4 uses
-  %i.d = load i8, ptr %0, align 8, !range !141, !noundef !4
+  %i.d = load i8, ptr %0, align 8, !range !140, !noundef !4
   switch i8 %i.d, label %default.unreachable1 [
     i8 0, label %bb.b
     i8 1, label %bb.c
@@ -330,7 +329,7 @@ define internal noundef ptr @_RNvYNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB
 bb.a:
   %i.a = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr @_RNvNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtBa_11RandomState3new4KEYS0s_023___RUST_STD_INTERNAL_VAL) ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %i.c = load i8, ptr %i.b, align 8, !range !146, !noalias !147, !noundef !4
+  %i.c = load i8, ptr %i.b, align 8, !range !145, !noalias !146, !noundef !4
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %_RNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Csgdm2QMcbaeA_10fontdrasil.exit, label %bb.b, !prof !5
 
@@ -733,12 +732,11 @@ attributes #22 = { noinline }
 !137 = distinct !{!137, i1 true, !"_RNCNvXsd_NtCsgdm2QMcbaeA_10fontdrasil5typesNtB7_10WidthClassINtNtCsf3Ta7LF998c_4core7convert7TryFromtE8try_from0B9_"}
 !138 = distinct !{!138, !137, !"_RNCNvXsd_NtCsgdm2QMcbaeA_10fontdrasil5typesNtB7_10WidthClassINtNtCsf3Ta7LF998c_4core7convert7TryFromtE8try_from0B9_: argument 0"}
 !139 = !{!138}
-!140 = !{i8 1, i8 10}
-!141 = !{i8 0, i8 3}
-!142 = distinct !{!142, i1 true, !"_RNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Csgdm2QMcbaeA_10fontdrasil"}
-!143 = distinct !{!143, !142, !"_RNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Csgdm2QMcbaeA_10fontdrasil: argument 0"}
-!144 = distinct !{!144, i1 true, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECsgdm2QMcbaeA_10fontdrasil"}
-!145 = distinct !{!145, !144, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECsgdm2QMcbaeA_10fontdrasil: argument 0"}
-!146 = !{i8 0, i8 2}
-!147 = !{!145, !143}
+!140 = !{i8 0, i8 3}
+!141 = distinct !{!141, i1 true, !"_RNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Csgdm2QMcbaeA_10fontdrasil"}
+!142 = distinct !{!142, !141, !"_RNCNKNvNvMNtNtCs5Xr050g3D4S_3std4hash6randomNtB8_11RandomState3new4KEYS0s_0Csgdm2QMcbaeA_10fontdrasil: argument 0"}
+!143 = distinct !{!143, i1 true, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECsgdm2QMcbaeA_10fontdrasil"}
+!144 = distinct !{!144, !143, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell4CellTyyEEzE11get_or_initNvNvNvMNtNtBe_4hash6randomNtB2d_11RandomState3new4KEYS27___rust_std_internal_init_fnECsgdm2QMcbaeA_10fontdrasil: argument 0"}
+!145 = !{i8 0, i8 2}
+!146 = !{!144, !142}
 end_hunk_1

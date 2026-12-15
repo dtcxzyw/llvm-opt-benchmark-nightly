@@ -205,7 +205,6 @@ begin_hunk_0
 @tcg_out_vec_op.add_insn = internal unnamed_addr constant [4 x i32] [i32 1532, i32 1533, i32 1534, i32 1492], align 16
 @tcg_out_vec_op.ssadd_insn = internal unnamed_addr constant [4 x i32] [i32 1516, i32 1517, i32 267, i32 267], align 16
 @tcg_out_vec_op.usadd_insn = internal unnamed_addr constant [4 x i32] [i32 1500, i32 1501, i32 267, i32 267], align 16
-@tcg_out_vec_op.sub_insn = internal unnamed_addr constant [4 x i32] [i32 1528, i32 1529, i32 1530, i32 1531], align 16
 @tcg_out_vec_op.sssub_insn = internal unnamed_addr constant [4 x i32] [i32 1512, i32 1513, i32 267, i32 267], align 16
 @tcg_out_vec_op.ussub_insn = internal unnamed_addr constant [4 x i32] [i32 1496, i32 1497, i32 267, i32 267], align 16
 @tcg_out_vec_op.mul_insn = internal unnamed_addr constant [4 x i32] [i32 267, i32 1493, i32 1600, i32 1054272], align 16
@@ -608,7 +607,7 @@ set_temp_val_reg.exit553.i:                       ; preds = %bb.ke, %.set_temp_v
 
 tcg_reg_alloc_cbranch.exit.i:                     ; preds = %bb.iy, %temp_save.exit.i.i, %set_temp_val_reg.exit553.i, %.loopexit.i, %bb.ja, %bb.it
   %.1435.i = phi i32 [ %i.ahs, %temp_save.exit.i.i ], [ %i.awd, %set_temp_val_reg.exit553.i ], [ %i.ahs, %bb.it ], [ %i.ahs, %bb.ja ], [ %i.ahs, %.loopexit.i ], [ %i.ahs, %bb.iy ]
-  %i.awy = load i32, ptr %.0120324, align 8       ; 42 uses
+  %i.awy = load i32, ptr %.0120324, align 8       ; 43 uses
   %i.awz = lshr i32 %i.awy, 16
   %i.axa = and i32 %i.awz, 255                    ; 34 uses
   %trunc470.i = trunc i32 %i.awy to i8            ; 2 uses
@@ -1011,9 +1010,9 @@ bb.lu:                                            ; preds = %bb.lr
   br label %bb.mu
 
 bb.lv:                                            ; preds = %bb.lr
-  %6 = zext nneg i32 %i.bgs to i64
-  %7 = getelementptr inbounds nuw [4 x i8], ptr @tcg_out_vec_op.sub_insn, i64 %6
-  %8 = load i32, ptr %7, align 4
+  %6 = icmp ult i32 %i.awy, 67108864
+  tail call void @llvm.assume(i1 %6)
+  %7 = or disjoint i32 %i.bgs, 1528
   br label %bb.mu
 
 bb.lw:                                            ; preds = %bb.lr
@@ -1157,7 +1156,7 @@ bb.mt:                                            ; preds = %bb.lr
   br label %bb.mu
 
 bb.mu:                                            ; preds = %bb.mt, %bb.ms, %bb.mr, %bb.mq, %bb.mp, %bb.mo, %bb.mn, %bb.mm, %bb.ml, %bb.mk, %bb.mj, %bb.mi, %bb.mh, %bb.mg, %bb.mf, %bb.me, %bb.md, %bb.mc, %bb.mb, %bb.ma, %bb.lz, %bb.ly, %bb.lx, %bb.lw, %bb.lv, %bb.lu, %bb.lt, %bb.ls, %bb.lr
-  %.0134.i = phi i32 [ %i.bgy, %bb.ls ], [ %i.bhb, %bb.lt ], [ %i.bhe, %bb.lu ], [ %8, %bb.lv ], [ %i.bhh, %bb.lw ], [ %i.bhk, %bb.lx ], [ %i.bhn, %bb.ly ], [ %i.bju, %bb.mt ], [ 1515, %bb.lz ], [ 1519, %bb.ma ], [ %i.bhq, %bb.mb ], [ %i.bht, %bb.mc ], [ %i.bhw, %bb.md ], [ %i.bhz, %bb.me ], [ %i.bic, %bb.mf ], [ %i.bif, %bb.mg ], [ %i.bii, %bb.mh ], [ %i.bil, %bb.mi ], [ %i.bio, %bb.mj ], [ %i.bir, %bb.mk ], [ %i.biu, %bb.ml ], [ %i.bix, %bb.mm ], [ %i.bja, %bb.mn ], [ %i.bjd, %bb.mo ], [ %i.bjg, %bb.mp ], [ %i.bjj, %bb.mq ], [ %i.bjm, %bb.mr ], [ %i.bjq, %bb.ms ], [ 1499, %bb.lr ] ; 3 uses
+  %.0134.i = phi i32 [ %i.bgy, %bb.ls ], [ %i.bhb, %bb.lt ], [ %i.bhe, %bb.lu ], [ %7, %bb.lv ], [ %i.bhh, %bb.lw ], [ %i.bhk, %bb.lx ], [ %i.bhn, %bb.ly ], [ %i.bju, %bb.mt ], [ 1515, %bb.lz ], [ 1519, %bb.ma ], [ %i.bhq, %bb.mb ], [ %i.bht, %bb.mc ], [ %i.bhw, %bb.md ], [ %i.bhz, %bb.me ], [ %i.bic, %bb.mf ], [ %i.bif, %bb.mg ], [ %i.bii, %bb.mh ], [ %i.bil, %bb.mi ], [ %i.bio, %bb.mj ], [ %i.bir, %bb.mk ], [ %i.biu, %bb.ml ], [ %i.bix, %bb.mm ], [ %i.bja, %bb.mn ], [ %i.bjd, %bb.mo ], [ %i.bjg, %bb.mp ], [ %i.bjj, %bb.mq ], [ %i.bjm, %bb.mr ], [ %i.bjq, %bb.ms ], [ 1499, %bb.lr ] ; 3 uses
   %.0130.i = phi i64 [ %i.bgu, %bb.ls ], [ %i.bgu, %bb.lt ], [ %i.bgu, %bb.lu ], [ %i.bgu, %bb.lv ], [ %i.bgu, %bb.lw ], [ %i.bgu, %bb.lx ], [ %i.bgu, %bb.ly ], [ 0, %bb.mt ], [ %i.bgu, %bb.lz ], [ %i.bgu, %bb.ma ], [ %i.bgu, %bb.mb ], [ %i.bgu, %bb.mc ], [ %i.bgu, %bb.md ], [ %i.bgu, %bb.me ], [ %i.bgu, %bb.mf ], [ %i.bgu, %bb.mg ], [ %i.bgu, %bb.mh ], [ %i.bgu, %bb.mi ], [ %i.bgu, %bb.mj ], [ %i.bgu, %bb.mk ], [ %i.bgu, %bb.ml ], [ %i.bgu, %bb.mm ], [ %i.bgu, %bb.mn ], [ %i.bgu, %bb.mo ], [ %i.bgu, %bb.mp ], [ %i.bgu, %bb.mq ], [ %i.bgv, %bb.mr ], [ %i.bgv, %bb.ms ], [ %i.bgu, %bb.lr ]
   %.0.i254 = phi i64 [ %i.bgv, %bb.ls ], [ %i.bgv, %bb.lt ], [ %i.bgv, %bb.lu ], [ %i.bgv, %bb.lv ], [ %i.bgv, %bb.lw ], [ %i.bgv, %bb.lx ], [ %i.bgv, %bb.ly ], [ %i.bgu, %bb.mt ], [ %i.bgv, %bb.lz ], [ %i.bgv, %bb.ma ], [ %i.bgv, %bb.mb ], [ %i.bgv, %bb.mc ], [ %i.bgv, %bb.md ], [ %i.bgv, %bb.me ], [ %i.bgv, %bb.mf ], [ %i.bgv, %bb.mg ], [ %i.bgv, %bb.mh ], [ %i.bgv, %bb.mi ], [ %i.bgv, %bb.mj ], [ %i.bgv, %bb.mk ], [ %i.bgv, %bb.ml ], [ %i.bgv, %bb.mm ], [ %i.bgv, %bb.mn ], [ %i.bgv, %bb.mo ], [ %i.bgv, %bb.mp ], [ %i.bgv, %bb.mq ], [ %i.bjn, %bb.mr ], [ %i.bjr, %bb.ms ], [ %i.bgv, %bb.lr ]
   %i.bjv = icmp ne i32 %.0134.i, 267

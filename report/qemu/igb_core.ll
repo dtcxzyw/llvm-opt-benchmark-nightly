@@ -204,7 +204,7 @@ bb.gk:                                            ; preds = %bb.gj
   br label %trace_e1000e_rx_flt_dropped.exit
 
 bb.gl:                                            ; preds = %.preheader, %trace_e1000e_rx_not_written_to_guest.exit
-  %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %trace_e1000e_rx_not_written_to_guest.exit ] ; 4 uses
+  %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %trace_e1000e_rx_not_written_to_guest.exit ] ; 6 uses
   %.077201 = phi i32 [ 0, %.preheader ], [ %.178, %trace_e1000e_rx_not_written_to_guest.exit ] ; 7 uses
   %.079200 = phi i32 [ 0, %.preheader ], [ %.2, %trace_e1000e_rx_not_written_to_guest.exit ] ; 4 uses
   %i.aua = shl nuw nsw i64 1, %indvars.iv
@@ -222,32 +222,22 @@ bb.gm:                                            ; preds = %bb.gl
   br i1 %.not90, label %trace_e1000e_rx_not_written_to_guest.exit, label %igb_rx_ring_init.exit
 
 igb_rx_ring_init.exit:                            ; preds = %bb.gm
-  %i.aug = getelementptr inbounds nuw [24 x i8], ptr @igb_rx_ring_init.i, i64 %indvars.iv ; 9 uses
+  %i.aug = getelementptr inbounds nuw [24 x i8], ptr @igb_rx_ring_init.i, i64 %indvars.iv ; 7 uses
   %i.auh = load i32, ptr %i.fj, align 8
   %i.aui = and i32 %i.auh, 1
   %.not.i109 = icmp eq i32 %i.aui, 0
-  br i1 %.not.i109, label %bb.go, label %11
+  br i1 %.not.i109, label %bb.go, label %bb.gn
 
-11:                                               ; preds = %igb_rx_ring_init.exit
-  %12 = getelementptr inbounds nuw i8, ptr %i.aug, i64 20
-  %13 = load i32, ptr %12, align 4
-  %14 = load ptr, ptr %i.aa, align 8
-  %15 = call i32 @net_rx_pkt_get_packet_type(ptr noundef %14) #12
-  %16 = icmp eq i32 %15, -1430533118
-  br i1 %16, label %20, label %bb.gn
-
-bb.gn:                                            ; preds = %11
-  %17 = srem i32 %13, 8
-  %18 = and i32 %17, 65535
-  %19 = zext nneg i32 %18 to i64
-  %i.auj = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %19
+bb.gn:                                            ; preds = %igb_rx_ring_init.exit
+  %11 = load ptr, ptr %i.aa, align 8
+  %12 = call i32 @net_rx_pkt_get_packet_type(ptr noundef %11) #12
+  %13 = icmp eq i32 %12, -1430533118
+  %14 = and i64 %indvars.iv, 7
+  %i.auj = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %14
   %i.auk = getelementptr inbounds nuw i8, ptr %i.auj, i64 23248
-  br label %20
-
-20:                                               ; preds = %11, %bb.gn
-  %.in.in.i = phi ptr [ %i.auk, %bb.gn ], [ %i.asy, %11 ]
+  %.in.in.i = select i1 %13, ptr %i.asy, ptr %i.auk
   %.in.i = load i32, ptr %.in.in.i, align 4
-  %21 = and i32 %.in.i, 1073741824
+  %15 = and i32 %.in.i, 1073741824
   br label %igb_rx_strip_vlan.exit
 
 bb.go:                                            ; preds = %igb_rx_ring_init.exit
@@ -256,8 +246,8 @@ bb.go:                                            ; preds = %igb_rx_ring_init.ex
   %.lobit.i.i = and i32 %i.aul, 1
   br label %igb_rx_strip_vlan.exit
 
-igb_rx_strip_vlan.exit:                           ; preds = %20, %bb.go
-  %.0.in.i = phi i32 [ %21, %20 ], [ %.lobit.i.i, %bb.go ]
+igb_rx_strip_vlan.exit:                           ; preds = %bb.gn, %bb.go
+  %.0.in.i = phi i32 [ %15, %bb.gn ], [ %.lobit.i.i, %bb.go ]
   %.0.i110.not = icmp eq i32 %.0.in.i, 0
   br i1 %.0.i110.not, label %bb.gq, label %bb.gp
 
@@ -288,8 +278,6 @@ bb.gq:                                            ; preds = %bb.gp, %igb_rx_stri
 
 bb.gr:                                            ; preds = %bb.gq
   %i.avb = or i32 %.079200, 64                    ; 4 uses
-  %22 = getelementptr inbounds nuw i8, ptr %i.aug, i64 20
-  %23 = load i32, ptr %22, align 4
   %i.avc = load i32, ptr @trace_events_enabled_count, align 4
   %.not.i111 = icmp eq i32 %i.avc, 0
   br i1 %.not.i111, label %trace_e1000e_rx_not_written_to_guest.exit, label %bb.gs, !prof !8
@@ -306,7 +294,8 @@ bb.gt:                                            ; preds = %bb.gs
   br i1 %.not2.i113, label %trace_e1000e_rx_not_written_to_guest.exit, label %bb.gu
 
 bb.gu:                                            ; preds = %bb.gt
-  call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.18, i32 noundef %23) #12
+  %16 = trunc nuw nsw i64 %indvars.iv to i32
+  call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.18, i32 noundef %16) #12
   br label %trace_e1000e_rx_not_written_to_guest.exit
 
 bb.gv:                                            ; preds = %bb.gq

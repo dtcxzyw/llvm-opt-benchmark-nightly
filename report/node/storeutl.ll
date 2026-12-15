@@ -1,6 +1,4 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/node/original/storeutl?download=true
-loop-unroll.NumCompletelyUnrolled: 1
-loop-unroll.NumUnrolled: 1
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -127,7 +125,7 @@ bb.b:                                             ; preds = %.backedge, %bb.a
   %.084 = phi i64 [ 0, %bb.a ], [ %.084.be, %.backedge ] ; 15 uses
   %.082 = phi ptr [ null, %bb.a ], [ %.082.be, %.backedge ] ; 41 uses
   %.080 = phi ptr [ null, %bb.a ], [ %.080.be, %.backedge ] ; 15 uses
-  %i.f = call i32 @opt_next() #4                  ; 4 uses
+  %i.f = call i32 @opt_next() #4                  ; 3 uses
   switch i32 %i.f, label %.backedge [
     i32 0, label %bb.ao
     i32 1602, label %bb.an
@@ -183,13 +181,15 @@ bb.i:                                             ; preds = %bb.b, %bb.b, %bb.b
   %.not148 = icmp eq i32 %.0101, 0
   br i1 %.not148, label %.preheader.preheader, label %3
 
+3:                                                ; preds = %bb.i
+  %4 = load ptr, ptr @bio_err, align 8, !tbaa !90
+  %5 = call i32 (ptr, ptr, ...) @BIO_printf(ptr noundef %4, ptr noundef nonnull @.str.51, ptr noundef %i.e) #4 ; 0 uses
+  br label %.loopexit155
+
 .preheader.preheader:                             ; preds = %bb.i
-  %switch.selectcmp = icmp eq i32 %i.f, 9
-  %switch.select = select i1 %switch.selectcmp, i64 1, i64 2
-  %switch.selectcmp984 = icmp eq i32 %i.f, 8
-  %switch.select985 = select i1 %switch.selectcmp984, i64 0, i64 %switch.select
-  %i.k = getelementptr inbounds nuw [8 x i8], ptr @storeutl_main.map, i64 %switch.select985
-  %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 4
+  %6 = sext i32 %i.f to i64
+  %i.k = getelementptr [8 x i8], ptr @storeutl_main.map, i64 %6
+  %i.l = getelementptr i8, ptr %i.k, i64 -60
   %i.m = load i32, ptr %i.l, align 4, !tbaa !98
   br label %.backedge
 
@@ -210,11 +210,6 @@ bb.i:                                             ; preds = %bb.b, %bb.b, %bb.b
   %.082.be = phi ptr [ %.082, %bb.b ], [ %.082, %bb.d ], [ %.082, %bb.e ], [ %.082, %bb.f ], [ %.082, %bb.g ], [ %.082, %bb.h ], [ %.082, %bb.an ], [ %.082, %bb.n ], [ %.082, %bb.s ], [ %.082, %bb.x ], [ %.082, %.thread152 ], [ %i.bb, %bb.aj ], [ %.082, %bb.al ], [ %.082, %bb.am ], [ %.082, %.preheader.preheader ]
   %.080.be = phi ptr [ %.080, %bb.b ], [ %.080, %bb.d ], [ %.080, %bb.e ], [ %.080, %bb.f ], [ %.080, %bb.g ], [ %.080, %bb.h ], [ %.080, %bb.an ], [ %.080, %bb.n ], [ %.080, %bb.s ], [ %.080, %bb.x ], [ %.080, %.thread152 ], [ %.080, %bb.aj ], [ %.080, %bb.al ], [ %i.bh, %bb.am ], [ %.080, %.preheader.preheader ]
   br label %bb.b, !llvm.loop !91
-
-3:                                                ; preds = %bb.i
-  %4 = load ptr, ptr @bio_err, align 8, !tbaa !90
-  %5 = call i32 (ptr, ptr, ...) @BIO_printf(ptr noundef %4, ptr noundef nonnull @.str.51, ptr noundef %i.e) #4 ; 0 uses
-  br label %.loopexit155
 
 bb.j:                                             ; preds = %bb.b
   %.not146 = icmp eq i32 %.099, 0

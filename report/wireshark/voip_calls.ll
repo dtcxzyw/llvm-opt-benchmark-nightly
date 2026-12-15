@@ -143,7 +143,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.131 = private unnamed_addr constant [4 x i8] c"sua\00", align 1
 @.str.132 = private unnamed_addr constant [30 x i8] c"sccp_message_type_acro_values\00", align 1
 @sccp_payload_values = internal unnamed_addr global ptr null, align 8
-@sccp_proto_map = internal unnamed_addr constant [3 x i32] [i32 8, i32 9, i32 10], align 4
 @.str.133 = private unnamed_addr constant [12 x i8] c"Unknown(%d)\00", align 1
 @.str.134 = private unnamed_addr constant [30 x i8] c"sua_co_class_type_acro_values\00", align 1
 @.str.135 = private unnamed_addr constant [3 x i8] c"%x\00", align 1
@@ -546,7 +545,7 @@ g_strdup_inline.exit116:                          ; preds = %bb.e, %g_strdup_inl
   tail call void @llvm.memset.p0.i64(ptr noundef align 8 dereferenceable(24) %i.ac, i8 0, i64 24, i1 false)
   store i32 %i.ae, ptr %i.ac, align 8
   %i.aj = icmp eq i32 %i.ag, 0
-  br i1 %i.aj, label %copy_address.exit, label %bb.f
+  br i1 %i.aj, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %g_strdup_inline.exit116
   %i.ak = sext i32 %i.ag to i64
@@ -557,24 +556,16 @@ bb.f:                                             ; preds = %g_strdup_inline.exi
   store ptr %i.al, ptr %i.an, align 8
   %i.ao = getelementptr i8, ptr %i.n, i64 52
   store i32 %i.ag, ptr %i.ao, align 4
-  br label %copy_address.exit
+  br label %bb.g
 
-copy_address.exit:                                ; preds = %g_strdup_inline.exit116, %bb.f
+bb.g:                                             ; preds = %g_strdup_inline.exit116, %bb.f
   %5 = getelementptr i8, ptr %i.c, i64 32
   %6 = load i32, ptr %5, align 8                  ; 2 uses
   %7 = icmp ult i32 %6, 3
-  br i1 %7, label %8, label %bb.g
-
-8:                                                ; preds = %copy_address.exit
-  %9 = zext nneg i32 %6 to i64
-  %10 = getelementptr [4 x i8], ptr @sccp_proto_map, i64 %9
-  %11 = load i32, ptr %10, align 4
-  br label %bb.g
-
-bb.g:                                             ; preds = %copy_address.exit, %8
-  %12 = phi i32 [ %11, %8 ], [ 8, %copy_address.exit ]
+  %8 = or disjoint i32 %6, 8
+  %spec.select = select i1 %7, i32 %8, i32 8
   %i.ap = getelementptr i8, ptr %i.n, i64 76
-  store i32 %12, ptr %i.ap, align 4
+  store i32 %spec.select, ptr %i.ap, align 4
   %i.aq = getelementptr i8, ptr %1, i64 80
   %i.ar = load ptr, ptr %i.aq, align 8            ; 2 uses
   %i.as = getelementptr i8, ptr %i.n, i64 104
@@ -616,7 +607,7 @@ bb.i:                                             ; preds = %g_strdup_inline.exi
   %i.bj = getelementptr i8, ptr %i.c, i64 48      ; 2 uses
   %i.bk = load ptr, ptr %i.bj, align 8
   %.not100 = icmp eq ptr %i.bk, null
-  br i1 %.not100, label %13, label %g_strdup_inline.exit
+  br i1 %.not100, label %bb.j, label %g_strdup_inline.exit
 
 g_strdup_inline.exit:                             ; preds = %bb.i
   %i.bl = getelementptr i8, ptr %i.g, i64 24      ; 2 uses
@@ -625,24 +616,16 @@ g_strdup_inline.exit:                             ; preds = %bb.i
   %i.bn = load ptr, ptr %i.bj, align 8
   %i.bo = tail call noalias ptr @g_strdup(ptr noundef %i.bn)
   store ptr %i.bo, ptr %i.bl, align 8
-  br label %13
-
-13:                                               ; preds = %g_strdup_inline.exit, %bb.i
-  %14 = getelementptr i8, ptr %i.c, i64 32
-  %15 = load i32, ptr %14, align 8                ; 2 uses
-  %16 = icmp ult i32 %15, 3
-  br i1 %16, label %17, label %bb.j
-
-17:                                               ; preds = %13
-  %18 = zext nneg i32 %15 to i64
-  %19 = getelementptr [4 x i8], ptr @sccp_proto_map, i64 %18
-  %20 = load i32, ptr %19, align 4
   br label %bb.j
 
-bb.j:                                             ; preds = %13, %17
-  %21 = phi i32 [ %20, %17 ], [ 8, %13 ]
+bb.j:                                             ; preds = %g_strdup_inline.exit, %bb.i
+  %9 = getelementptr i8, ptr %i.c, i64 32
+  %10 = load i32, ptr %9, align 8                 ; 2 uses
+  %11 = icmp ult i32 %10, 3
+  %12 = or disjoint i32 %10, 8
+  %spec.select105 = select i1 %11, i32 %12, i32 8
   %i.bp = getelementptr i8, ptr %i.g, i64 76
-  store i32 %21, ptr %i.bp, align 4
+  store i32 %spec.select105, ptr %i.bp, align 4
   %i.bq = getelementptr i8, ptr %1, i64 80
   %i.br = load ptr, ptr %i.bq, align 8
   %i.bs = getelementptr i8, ptr %i.g, i64 128

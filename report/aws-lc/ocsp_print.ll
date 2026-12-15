@@ -63,7 +63,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.48 = private unnamed_addr constant [20 x i8] c"\0A%*sSerial Number: \00", align 1
 @switch.table.OCSP_crl_reason_str = private unnamed_addr constant [11 x ptr] [ptr @OCSP_crl_reason_str.reason_tbl, ptr getelementptr inbounds nuw (i8, ptr @OCSP_crl_reason_str.reason_tbl, i64 16), ptr getelementptr inbounds nuw (i8, ptr @OCSP_crl_reason_str.reason_tbl, i64 32), ptr getelementptr inbounds nuw (i8, ptr @OCSP_crl_reason_str.reason_tbl, i64 48), ptr getelementptr inbounds nuw (i8, ptr @OCSP_crl_reason_str.reason_tbl, i64 64), ptr getelementptr inbounds nuw (i8, ptr @OCSP_crl_reason_str.reason_tbl, i64 80), ptr getelementptr inbounds nuw (i8, ptr @OCSP_crl_reason_str.reason_tbl, i64 96), ptr poison, ptr getelementptr inbounds nuw (i8, ptr @OCSP_crl_reason_str.reason_tbl, i64 112), ptr getelementptr inbounds nuw (i8, ptr @OCSP_crl_reason_str.reason_tbl, i64 128), ptr getelementptr inbounds nuw (i8, ptr @OCSP_crl_reason_str.reason_tbl, i64 144)], align 8
 @switch.table.OCSP_RESPONSE_print = private unnamed_addr constant [7 x ptr] [ptr @OCSP_response_status_str.rstat_tbl, ptr getelementptr inbounds nuw (i8, ptr @OCSP_response_status_str.rstat_tbl, i64 16), ptr getelementptr inbounds nuw (i8, ptr @OCSP_response_status_str.rstat_tbl, i64 32), ptr getelementptr inbounds nuw (i8, ptr @OCSP_response_status_str.rstat_tbl, i64 48), ptr poison, ptr getelementptr inbounds nuw (i8, ptr @OCSP_response_status_str.rstat_tbl, i64 64), ptr getelementptr inbounds nuw (i8, ptr @OCSP_response_status_str.rstat_tbl, i64 80)], align 8
-@switch.table.OCSP_RESPONSE_print.1 = private unnamed_addr constant [3 x ptr] [ptr @OCSP_cert_status_str.cstat_tbl, ptr getelementptr inbounds nuw (i8, ptr @OCSP_cert_status_str.cstat_tbl, i64 16), ptr getelementptr inbounds nuw (i8, ptr @OCSP_cert_status_str.cstat_tbl, i64 32)], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define ptr @OCSP_response_status_str(i64 noundef %0) local_unnamed_addr #0 {
@@ -94,9 +93,8 @@ bb.a:
   br i1 %i.a, label %switch.lookup, label %do_table2string.exit
 
 switch.lookup:                                    ; preds = %bb.a
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.OCSP_RESPONSE_print.1, i64 %0
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  %i.b = getelementptr inbounds nuw i8, ptr %switch.load, i64 8
+  %1 = getelementptr inbounds nuw [16 x i8], ptr @OCSP_cert_status_str.cstat_tbl, i64 %0
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !12
   br label %do_table2string.exit
 
@@ -446,9 +444,8 @@ bb.u:                                             ; preds = %.lr.ph
 
 switch.lookup132:                                 ; preds = %bb.u
   %i.bl = zext nneg i32 %i.bj to i64
-  %switch.gep133 = getelementptr inbounds nuw [8 x i8], ptr @switch.table.OCSP_RESPONSE_print.1, i64 %i.bl
-  %switch.load134 = load ptr, ptr %switch.gep133, align 8
-  %i.bm = getelementptr inbounds nuw i8, ptr %switch.load134, i64 8
+  %3 = getelementptr inbounds nuw [16 x i8], ptr @OCSP_cert_status_str.cstat_tbl, i64 %i.bl
+  %i.bm = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.bn = load ptr, ptr %i.bm, align 8, !tbaa !12
   br label %OCSP_cert_status_str.exit
 

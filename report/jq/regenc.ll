@@ -205,24 +205,22 @@ bb.a:
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.d
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, 26
+  %3 = add nuw nsw i32 %.018, 1                   ; 2 uses
+  %exitcond.not = icmp eq i32 %3, 26
   br i1 %exitcond.not, label %bb.e, label %bb.c, !llvm.loop !1
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %bb.b ] ; 2 uses
-  %3 = getelementptr inbounds nuw [8 x i8], ptr @OnigAsciiLowerMap, i64 %indvars.iv ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %5 = load i32, ptr %4, align 4, !tbaa !34       ; 2 uses
-  store i32 %5, ptr %i.a, align 4, !tbaa !15
-  %6 = load i32, ptr %3, align 8, !tbaa !35       ; 2 uses
-  %i.b = call i32 %1(i32 noundef %6, ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef %2) #16 ; 2 uses
+  %.018 = phi i32 [ 0, %bb.a ], [ %3, %bb.b ]     ; 3 uses
+  %4 = add nuw nsw i32 %.018, 97                  ; 2 uses
+  store i32 %4, ptr %i.a, align 4, !tbaa !15
+  %5 = add nuw nsw i32 %.018, 65                  ; 2 uses
+  %i.b = call i32 %1(i32 noundef %5, ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef %2) #16 ; 2 uses
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  store i32 %6, ptr %i.a, align 4, !tbaa !15
-  %i.c = call i32 %1(i32 noundef %5, ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef %2) #16 ; 2 uses
+  store i32 %5, ptr %i.a, align 4, !tbaa !15
+  %i.c = call i32 %1(i32 noundef %4, ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef %2) #16 ; 2 uses
   %.not17 = icmp eq i32 %i.c, 0
   br i1 %.not17, label %bb.b, label %bb.e
 
@@ -247,9 +245,9 @@ bb.b:                                             ; preds = %bb.a
 
 .sink.split:                                      ; preds = %bb.b, %bb.a
   %.sink17 = phi i32 [ 32, %bb.a ], [ -32, %bb.b ]
-  store i32 1, ptr %3, align 4, !tbaa !37
+  store i32 1, ptr %3, align 4, !tbaa !34
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i32 1, ptr %i.d, align 4, !tbaa !38
+  store i32 1, ptr %i.d, align 4, !tbaa !35
   %i.e = load i8, ptr %1, align 1, !tbaa !27
   %i.f = zext i8 %i.e to i32
   %i.g = add nsw i32 %.sink17, %i.f
@@ -272,24 +270,22 @@ bb.a:
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.d
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, 26
+  %6 = add nuw nsw i32 %.018.i, 1                 ; 2 uses
+  %exitcond.not.i = icmp eq i32 %6, 26
   br i1 %exitcond.not.i, label %bb.e, label %bb.c, !llvm.loop !1
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %indvars.iv.i = phi i64 [ 0, %bb.a ], [ %indvars.iv.next.i, %bb.b ] ; 2 uses
-  %6 = getelementptr inbounds nuw [8 x i8], ptr @OnigAsciiLowerMap, i64 %indvars.iv.i ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 4
-  %8 = load i32, ptr %7, align 4, !tbaa !34       ; 2 uses
-  store i32 %8, ptr %i.a, align 4, !tbaa !15
-  %9 = load i32, ptr %6, align 8, !tbaa !35       ; 2 uses
-  %i.c = call i32 %4(i32 noundef %9, ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef %5) #16, !inline_history !60 ; 2 uses
+  %.018.i = phi i32 [ 0, %bb.a ], [ %6, %bb.b ]   ; 3 uses
+  %7 = add nuw nsw i32 %.018.i, 97                ; 2 uses
+  store i32 %7, ptr %i.a, align 4, !tbaa !15
+  %8 = add nuw nsw i32 %.018.i, 65                ; 2 uses
+  %i.c = call i32 %4(i32 noundef %8, ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef %5) #16, !inline_history !60 ; 2 uses
   %.not.i = icmp eq i32 %i.c, 0
   br i1 %.not.i, label %bb.d, label %onigenc_ascii_apply_all_case_fold.exit.thread
 
 bb.d:                                             ; preds = %bb.c
-  store i32 %9, ptr %i.a, align 4, !tbaa !15
-  %i.d = call i32 %4(i32 noundef %8, ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef %5) #16, !inline_history !60 ; 2 uses
+  store i32 %8, ptr %i.a, align 4, !tbaa !15
+  %i.d = call i32 %4(i32 noundef %7, ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef %5) #16, !inline_history !60 ; 2 uses
   %.not17.i = icmp eq i32 %i.d, 0
   br i1 %.not17.i, label %bb.b, label %onigenc_ascii_apply_all_case_fold.exit.thread
 
@@ -321,17 +317,17 @@ bb.f:                                             ; preds = %bb.g
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.f ] ; 2 uses
   %i.g = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 4 ; 2 uses
-  %i.i = load i32, ptr %i.h, align 4, !tbaa !34
+  %i.i = load i32, ptr %i.h, align 4, !tbaa !37
   store i32 %i.i, ptr %i.b, align 4, !tbaa !15
-  %i.j = load i32, ptr %i.g, align 4, !tbaa !35
+  %i.j = load i32, ptr %i.g, align 4, !tbaa !38
   %i.k = call i32 %4(i32 noundef %i.j, ptr noundef nonnull %i.b, i32 noundef 1, ptr noundef %5) #16 ; 2 uses
   %.not35 = icmp eq i32 %i.k, 0
   br i1 %.not35, label %bb.g, label %.loopexit
 
 bb.g:                                             ; preds = %.lr.ph
-  %i.l = load i32, ptr %i.g, align 4, !tbaa !35
+  %i.l = load i32, ptr %i.g, align 4, !tbaa !38
   store i32 %i.l, ptr %i.b, align 4, !tbaa !15
-  %i.m = load i32, ptr %i.h, align 4, !tbaa !34
+  %i.m = load i32, ptr %i.h, align 4, !tbaa !37
   %i.n = call i32 %4(i32 noundef %i.m, ptr noundef nonnull %i.b, i32 noundef 1, ptr noundef %5) #16 ; 2 uses
   %.not36 = icmp eq i32 %i.n, 0
   br i1 %.not36, label %bb.f, label %.loopexit
@@ -382,9 +378,9 @@ bb.e:                                             ; preds = %bb.d, %bb.d
   br i1 %i.i, label %.preheader, label %bb.k
 
 .preheader:                                       ; preds = %bb.p, %bb.e
-  store i32 2, ptr %6, align 4, !tbaa !37
+  store i32 2, ptr %6, align 4, !tbaa !34
   %i.j = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i32 1, ptr %i.j, align 4, !tbaa !38
+  store i32 1, ptr %i.j, align 4, !tbaa !35
   %i.k = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i32 223, ptr %i.k, align 4, !tbaa !15
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 1 ; 4 uses
@@ -447,9 +443,9 @@ bb.j:                                             ; preds = %.preheader.1.thread
   br label %.thread
 
 bb.k:                                             ; preds = %bb.d, %bb.e, %bb.c, %bb.b
-  store i32 1, ptr %6, align 4, !tbaa !37
+  store i32 1, ptr %6, align 4, !tbaa !34
   %i.ag = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i32 1, ptr %i.ag, align 4, !tbaa !38
+  store i32 1, ptr %i.ag, align 4, !tbaa !35
   %i.ah = load i8, ptr %4, align 1, !tbaa !27
   %i.ai = zext i8 %i.ah to i32
   %i.aj = add nuw nsw i32 %i.ai, 32
@@ -486,9 +482,9 @@ bb.p:                                             ; preds = %bb.o, %bb.o
   br i1 %i.as, label %.preheader, label %bb.q
 
 bb.q:                                             ; preds = %bb.o, %bb.p, %bb.n, %bb.m
-  store i32 1, ptr %6, align 4, !tbaa !37
+  store i32 1, ptr %6, align 4, !tbaa !34
   %i.at = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i32 1, ptr %i.at, align 4, !tbaa !38
+  store i32 1, ptr %i.at, align 4, !tbaa !35
   %i.au = load i8, ptr %4, align 1, !tbaa !27
   %i.av = zext i8 %i.au to i32
   %i.aw = add nsw i32 %i.av, -32
@@ -532,30 +528,30 @@ bb.u:                                             ; preds = %bb.x
 bb.v:                                             ; preds = %.lr.ph, %bb.u
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.u ] ; 2 uses
   %i.bg = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv ; 3 uses
-  %i.bh = load i32, ptr %i.bg, align 4, !tbaa !35 ; 2 uses
+  %i.bh = load i32, ptr %i.bg, align 4, !tbaa !38 ; 2 uses
   %i.bi = icmp eq i32 %i.bh, %i.bf
   br i1 %i.bi, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %bb.v
-  store i32 1, ptr %6, align 4, !tbaa !37
+  store i32 1, ptr %6, align 4, !tbaa !34
   %i.bj = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i32 1, ptr %i.bj, align 4, !tbaa !38
+  store i32 1, ptr %i.bj, align 4, !tbaa !35
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bg, i64 4
-  %i.bl = load i32, ptr %i.bk, align 4, !tbaa !34
+  %i.bl = load i32, ptr %i.bk, align 4, !tbaa !37
   %i.bm = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i32 %i.bl, ptr %i.bm, align 4, !tbaa !15
   br label %.thread
 
 bb.x:                                             ; preds = %bb.v
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bg, i64 4
-  %i.bo = load i32, ptr %i.bn, align 4, !tbaa !34
+  %i.bo = load i32, ptr %i.bn, align 4, !tbaa !37
   %i.bp = icmp eq i32 %i.bo, %i.bf
   br i1 %i.bp, label %bb.y, label %bb.u
 
 bb.y:                                             ; preds = %bb.x
-  store i32 1, ptr %6, align 4, !tbaa !37
+  store i32 1, ptr %6, align 4, !tbaa !34
   %i.bq = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i32 1, ptr %i.bq, align 4, !tbaa !38
+  store i32 1, ptr %i.bq, align 4, !tbaa !35
   %i.br = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i32 %i.bh, ptr %i.br, align 4, !tbaa !15
   br label %.thread
@@ -958,12 +954,12 @@ attributes #17 = { nounwind allocsize(0) }
 !30 = !{!24, !16, i64 104}
 !31 = !{!24, !16, i64 0}
 !32 = !{!23, !23, i64 0}
-!33 = !{!"", !12, i64 0, !12, i64 4}
-!34 = !{!33, !12, i64 4}
-!35 = !{!33, !12, i64 0}
-!36 = !{!"", !12, i64 0, !12, i64 4, !11, i64 8}
-!37 = !{!36, !12, i64 0}
-!38 = !{!36, !12, i64 4}
+!33 = !{!"", !12, i64 0, !12, i64 4, !11, i64 8}
+!34 = !{!33, !12, i64 0}
+!35 = !{!33, !12, i64 4}
+!36 = !{!"", !12, i64 0, !12, i64 4}
+!37 = !{!36, !12, i64 4}
+!38 = !{!36, !12, i64 0}
 !39 = !{!"short", !11, i64 0}
 !40 = !{!24, !16, i64 32}
 !41 = !{!39, !39, i64 0}

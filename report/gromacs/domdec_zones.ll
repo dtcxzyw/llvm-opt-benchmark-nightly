@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/gromacs/original/domdec_zones?download=true
-inline.NumInlined: 250
-inline.NumDeleted: 52
+inline.NumInlined: 249
+inline.NumDeleted: 51
 loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumRuntimeUnrolled: 6
 loop-unroll.NumUnrolled: 7
@@ -12,10 +12,6 @@ target triple = "x86_64-pc-linux-gnu"
 
 @_ZN3gmxL25ddNonbondedZonePairRangesE = internal unnamed_addr constant [4 x [3 x i32]] [[3 x i32] [i32 0, i32 0, i32 8], [3 x i32] [i32 1, i32 3, i32 6], [3 x i32] [i32 2, i32 5, i32 6], [3 x i32] [i32 3, i32 5, i32 7]], align 16
 @_ZN3gmxL14sc_ddZoneOrderE = internal unnamed_addr constant [8 x [3 x i32]] [[3 x i32] zeroinitializer, [3 x i32] [i32 1, i32 0, i32 0], [3 x i32] [i32 1, i32 1, i32 0], [3 x i32] [i32 0, i32 1, i32 0], [3 x i32] [i32 0, i32 1, i32 1], [3 x i32] [i32 0, i32 0, i32 1], [3 x i32] [i32 1, i32 0, i32 1], [3 x i32] [i32 1, i32 1, i32 1]], align 16
-@.str = private unnamed_addr constant [45 x i8] c"ddNonbondedZonePairRanges[iZone][0] == iZone\00", align 1
-@.str.1 = private unnamed_addr constant [76 x i8] c"The first element for each ddNonbondedZonePairRanges should match its index\00", align 1
-@"__PRETTY_FUNCTION__._ZZN3gmx11DomdecZonesC1ENS_8ArrayRefIKiEEENK3$_0clEv" = private unnamed_addr constant [91 x i8] c"auto gmx::DomdecZones::DomdecZones(gmx::ArrayRef<const int>)::(lambda)::operator()() const\00", align 1
-@.str.2 = private unnamed_addr constant [68 x i8] c"/opt-bench/work/gromacs/gromacs/src/gromacs/domdec/domdec_zones.cpp\00", align 1
 @.str.3 = private unnamed_addr constant [15 x i8] c"begin_ <= end_\00", align 1
 @.str.4 = private unnamed_addr constant [31 x i8] c"A range should have begin<=end\00", align 1
 @__PRETTY_FUNCTION__._ZZN3gmx5RangeIiEC1EiiENKUlvE_clEv = private unnamed_addr constant [90 x i8] c"auto gmx::Range<int>::Range(const int, const int)::(lambda)::operator()() const [T = int]\00", align 1
@@ -49,7 +45,7 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(452) %i.k, i8 0, i64 452, i1 false)
   store i32 -1, ptr %i.l, align 4, !tbaa !22
   %wide.trip.count = zext nneg i32 %.sroa.speculated to i64
-  br label %3
+  br label %bb.b
 
 .preheader:                                       ; preds = %_ZN3gmx5RangeIiEC2Eii.exit
   %.not40 = icmp eq i32 %i.e, 31
@@ -75,25 +71,17 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.j, i8 0, i64 %i.o, i1 false), !tbaa !18
   br label %._crit_edge39
 
-3:                                                ; preds = %bb.a, %_ZN3gmx5RangeIiEC2Eii.exit
+bb.b:                                             ; preds = %bb.a, %_ZN3gmx5RangeIiEC2Eii.exit
   %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %_ZN3gmx5RangeIiEC2Eii.exit ] ; 4 uses
-  %4 = getelementptr inbounds nuw [12 x i8], ptr @_ZN3gmxL25ddNonbondedZonePairRangesE, i64 %indvars.iv ; 3 uses
-  %5 = load i32, ptr %4, align 4, !tbaa !17
-  %6 = zext i32 %5 to i64
-  %7 = icmp eq i64 %indvars.iv, %6
-  br i1 %7, label %bb.b, label %8
-
-8:                                                ; preds = %3
-  tail call void @_ZN3gmx8internal13assertHandlerEPKcS2_S2_S2_i(ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, ptr noundef nonnull @"__PRETTY_FUNCTION__._ZZN3gmx11DomdecZonesC1ENS_8ArrayRefIKiEEENK3$_0clEv", ptr noundef nonnull @.str.2, i32 noundef 79) #9
-  unreachable
-
-bb.b:                                             ; preds = %3
-  %i.p = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 2 uses
+  %3 = getelementptr inbounds nuw [12 x i8], ptr @_ZN3gmxL25ddNonbondedZonePairRangesE, i64 %indvars.iv ; 2 uses
+  %4 = icmp samesign ult i64 %indvars.iv, 4
+  tail call void @llvm.assume(i1 %4)
+  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 2 uses
   %i.q = load i32, ptr %i.p, align 4, !tbaa !17
   %i.r = icmp slt i32 %i.f, %i.q
   %..i20 = select i1 %i.r, ptr %0, ptr %i.p
   %i.s = load i32, ptr %..i20, align 4, !tbaa !17 ; 2 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.u = load i32, ptr %i.t, align 4, !tbaa !17
   %i.v = icmp slt i32 %i.f, %i.u
   %..i21 = select i1 %i.v, ptr %0, ptr %i.t
@@ -114,7 +102,7 @@ _ZN3gmx5RangeIiEC2Eii.exit:                       ; preds = %bb.b
   store i64 %.sroa.026.0.insert.insert, ptr %i.x, align 4, !tbaa !17
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.preheader, label %3, !llvm.loop !20
+  br i1 %exitcond.not, label %.preheader, label %bb.b, !llvm.loop !20
 
 ._crit_edge39.loopexit.unr-lcssa:                 ; preds = %._crit_edge.1
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -517,14 +505,14 @@ bb.av:                                            ; preds = %.lr.ph357, %bb.av
 ; Function Attrs: nofree nounwind
 declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly captures(none), ...) local_unnamed_addr #5
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smax.i32(i32, i32) #6
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smin.i32(i32, i32) #6
-
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #7
+declare void @llvm.assume(i1 noundef) #6
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smax.i32(i32, i32) #7
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smin.i32(i32, i32) #7
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare <2 x float> @llvm.masked.load.v2f32.p0(ptr captures(none), <2 x i1>, <2 x float>) #8
@@ -538,8 +526,8 @@ attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 attributes #3 = { noreturn "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
 attributes #4 = { mustprogress uwtable "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
 attributes #5 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
-attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #8 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
 attributes #9 = { noreturn }
 attributes #10 = { nounwind }

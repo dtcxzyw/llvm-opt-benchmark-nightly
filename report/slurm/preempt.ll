@@ -35,7 +35,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.10 = private unnamed_addr constant [31 x i8] c"%s: %pJ has NULL partition ptr\00", align 1
 @.str.11 = private unnamed_addr constant [34 x i8] c"%s: partition %s node_bitmap=NULL\00", align 1
 @job_list = external local_unnamed_addr global ptr, align 8
-@slurm_job_preempt_mode.preempt_modes = internal unnamed_addr constant [2 x i16] [i16 1, i16 2], align 2
 @preempt_send_user_signal = external local_unnamed_addr global i8, align 1
 @.str.12 = private unnamed_addr constant [59 x i8] c"preempted %pJ has been killed to reclaim resources for %pJ\00", align 1
 @.str.13 = private unnamed_addr constant [61 x i8] c"preempted %pJ has been requeued to reclaim resources for %pJ\00", align 1
@@ -429,10 +428,8 @@ bb.c:                                             ; preds = %.preheader
 
 .preheader:                                       ; preds = %bb.b, %bb.c
   %i.f = phi i1 [ false, %bb.c ], [ true, %bb.b ]
-  %indvars.iv = phi i64 [ 1, %bb.c ], [ 0, %bb.b ]
-  %1 = getelementptr inbounds nuw [2 x i8], ptr @slurm_job_preempt_mode.preempt_modes, i64 %indvars.iv
-  %2 = load i16, ptr %1, align 2
-  store i16 %2, ptr %i.a, align 2
+  %.021 = phi i16 [ 2, %bb.c ], [ 1, %bb.b ]
+  store i16 %.021, ptr %i.a, align 2
   %i.g = load ptr, ptr %i.d, align 8
   %i.h = call ptr @list_find_first(ptr noundef %i.g, ptr noundef nonnull @_find_job_by_preempt_mode, ptr noundef nonnull %i.a) #9 ; 2 uses
   store ptr %i.h, ptr %.phi.trans.insert, align 8

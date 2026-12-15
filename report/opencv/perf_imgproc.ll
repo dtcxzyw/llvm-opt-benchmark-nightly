@@ -204,7 +204,6 @@ begin_hunk_0
 @_ZTIN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EEE = linkonce_odr hidden constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EEE, ptr @_ZTIN7testing8internal29ParameterizedTestCaseInfoBaseE }, comdat, align 8
 @_ZTSN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EEE = linkonce_odr hidden constant [99 x i8] c"N7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EEE\00", comdat, align 1
 @_ZTVN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EEE = linkonce_odr hidden constant { [7 x ptr] } { [7 x ptr] [ptr null, ptr @_ZTIN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EEE, ptr @_ZN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EED2Ev, ptr @_ZN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EED0Ev, ptr @_ZNK7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EE15GetTestCaseNameB5cxx11Ev, ptr @_ZNK7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EE17GetTestCaseTypeIdEv, ptr @_ZN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral1EE13RegisterTestsEv] }, comdat, align 8
-@__const._ZNK4perf12_GLOBAL__N_18MatDepth7PrintToEPSo.vals = private unnamed_addr constant [13 x i32] [i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12], align 16
 @.str.136 = private unnamed_addr constant [103 x i8] c"CV_8U, CV_8S, CV_16U, CV_16S, CV_32S, CV_32F, CV_64F, CV_16F, CV_16BF, CV_Bool, CV_64U, CV_64S, CV_32U\00", align 1
 @_ZN7testing8internal12TypeIdHelperIN11opencv_test3ocl29OCL_IntegralFixture_Integral2EE6dummy_E = linkonce_odr hidden global i8 0, comdat, align 1
 @_ZTIN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral2EEE = linkonce_odr hidden constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN7testing8internal25ParameterizedTestCaseInfoIN11opencv_test3ocl29OCL_IntegralFixture_Integral2EEE, ptr @_ZTIN7testing8internal29ParameterizedTestCaseInfoBaseE }, comdat, align 8
@@ -607,17 +606,17 @@ bb.a:
   br label %.preheader50.i.i.i.i.i.i.i.i.i
 
 bb.b:                                             ; preds = %.critedge38.i.i.i.i.i.i.i.i.i
-  %indvars.iv.next67.i.i.i.i.i.i.i.i.i = add nuw nsw i64 %indvars.iv66.i.i.i.i.i.i.i.i.i, 1 ; 2 uses
-  %exitcond.i.i.i.i.i.i.i.i.i = icmp eq i64 %indvars.iv.next67.i.i.i.i.i.i.i.i.i, 13
+  %4 = add nuw nsw i32 %.03155.i.i.i.i.i.i.i.i.i, 1 ; 2 uses
+  %exitcond.i.i.i.i.i.i.i.i.i = icmp eq i32 %4, 13
   br i1 %exitcond.i.i.i.i.i.i.i.i.i, label %.critedge42.i.i.i.i.i.i.i.i.i, label %.preheader50.i.i.i.i.i.i.i.i.i, !llvm.loop !1553
 
 .preheader50.i.i.i.i.i.i.i.i.i:                   ; preds = %bb.b, %.noexc3
-  %indvars.iv66.i.i.i.i.i.i.i.i.i = phi i64 [ 0, %.noexc3 ], [ %indvars.iv.next67.i.i.i.i.i.i.i.i.i, %bb.b ] ; 2 uses
-  %.02956.i.i.i.i.i.i.i.i.i = phi i64 [ 0, %.noexc3 ], [ %indvars.iv63.i.i.i.i.i.i.i.i.i, %bb.b ]
+  %indvars.iv66.i.i.i.i.i.i.i.i.i = phi i64 [ 0, %.noexc3 ], [ %indvars.iv63.i.i.i.i.i.i.i.i.i, %bb.b ]
+  %.03155.i.i.i.i.i.i.i.i.i = phi i32 [ 0, %.noexc3 ], [ %4, %bb.b ] ; 2 uses
   br label %.critedge.i.i.i.i.i.i.i.i.i
 
 .critedge.i.i.i.i.i.i.i.i.i:                      ; preds = %.critedge.i.i.i.i.i.i.i.i.i, %.preheader50.i.i.i.i.i.i.i.i.i
-  %indvars.iv.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next.i.i.i.i.i.i.i.i.i, %.critedge.i.i.i.i.i.i.i.i.i ], [ %.02956.i.i.i.i.i.i.i.i.i, %.preheader50.i.i.i.i.i.i.i.i.i ] ; 5 uses
+  %indvars.iv.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next.i.i.i.i.i.i.i.i.i, %.critedge.i.i.i.i.i.i.i.i.i ], [ %indvars.iv66.i.i.i.i.i.i.i.i.i, %.preheader50.i.i.i.i.i.i.i.i.i ] ; 5 uses
   %i.f = getelementptr inbounds i8, ptr @.str.136, i64 %indvars.iv.i.i.i.i.i.i.i.i.i
   %i.g = load i8, ptr %i.f, align 1, !tbaa !109   ; 3 uses
   %i.h = sext i8 %i.g to i32
@@ -643,9 +642,7 @@ bb.b:                                             ; preds = %.critedge38.i.i.i.i
   br i1 %or.cond43.i.i.i.i.i.i.i.i.i, label %.preheader.i.i.i.i.i.i.i.i.i, label %.critedge38.i.i.i.i.i.i.i.i.i, !llvm.loop !1555
 
 .critedge38.i.i.i.i.i.i.i.i.i:                    ; preds = %.preheader.i.i.i.i.i.i.i.i.i
-  %4 = getelementptr inbounds nuw [4 x i8], ptr @__const._ZNK4perf12_GLOBAL__N_18MatDepth7PrintToEPSo.vals, i64 %indvars.iv66.i.i.i.i.i.i.i.i.i
-  %5 = load i32, ptr %4, align 4, !tbaa !165
-  %.not35.i.i.i.i.i.i.i.i.i = icmp eq i32 %.val.i.i.i.i.i.i, %5
+  %.not35.i.i.i.i.i.i.i.i.i = icmp eq i32 %.val.i.i.i.i.i.i, %.03155.i.i.i.i.i.i.i.i.i
   br i1 %.not35.i.i.i.i.i.i.i.i.i, label %bb.c, label %bb.b
 
 bb.c:                                             ; preds = %.critedge38.i.i.i.i.i.i.i.i.i
