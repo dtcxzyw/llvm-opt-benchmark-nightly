@@ -86,17 +86,11 @@ bb.c:                                             ; preds = %bb.a
   %i.c = xor i64 %.sroa.0.0.insert.ext, 7640891576939301128
   store i64 %i.c, ptr %0, align 1
   %i.d = getelementptr i8, ptr %0, i64 8
-  store i64 -4942790177534073029, ptr %i.d, align 1
-  %2 = getelementptr i8, ptr %0, i64 16
-  store i64 4354685564936845355, ptr %2, align 1
+  store <2 x i64> <i64 -4942790177534073029, i64 4354685564936845355>, ptr %i.d, align 1
   %i.e = getelementptr i8, ptr %0, i64 24
-  store i64 -6534734903238641935, ptr %i.e, align 1
-  %3 = getelementptr i8, ptr %0, i64 32
-  store i64 5840696475078001361, ptr %3, align 1
+  store <2 x i64> <i64 -6534734903238641935, i64 5840696475078001361>, ptr %i.e, align 1
   %i.f = getelementptr i8, ptr %0, i64 40
-  store i64 -7276294671716946913, ptr %i.f, align 1
-  %4 = getelementptr i8, ptr %0, i64 48
-  store i64 2270897969802886507, ptr %4, align 1
+  store <2 x i64> <i64 -7276294671716946913, i64 2270897969802886507>, ptr %i.f, align 1
   %i.g = getelementptr i8, ptr %0, i64 56
   store i64 6620516959819538809, ptr %i.g, align 1
   ret i32 0
@@ -143,9 +137,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   %i.i = xor i64 %.sroa.0.0.insert.ext, 7640891576939301128
   store i64 %i.i, ptr %0, align 1
   %i.j = getelementptr i8, ptr %0, i64 8
-  store i64 -4942790177534073029, ptr %i.j, align 1
-  %4 = getelementptr i8, ptr %0, i64 16
-  store i64 4354685564936845355, ptr %4, align 1
+  store <2 x i64> <i64 -4942790177534073029, i64 4354685564936845355>, ptr %i.j, align 1
   %i.k = getelementptr i8, ptr %0, i64 24
   store i64 -6534734903238641935, ptr %i.k, align 1
   %i.l = getelementptr i8, ptr %0, i64 32
@@ -188,17 +180,11 @@ bb.e:                                             ; preds = %bb.c
   %i.g = xor i64 %.sroa.0.1.insert.insert, 7640891576939301128
   store i64 %i.g, ptr %0, align 1
   %i.h = getelementptr i8, ptr %0, i64 8
-  store i64 -4942790177534073029, ptr %i.h, align 1
-  %4 = getelementptr i8, ptr %0, i64 16
-  store i64 4354685564936845355, ptr %4, align 1
+  store <2 x i64> <i64 -4942790177534073029, i64 4354685564936845355>, ptr %i.h, align 1
   %i.i = getelementptr i8, ptr %0, i64 24
-  store i64 -6534734903238641935, ptr %i.i, align 1
-  %5 = getelementptr i8, ptr %0, i64 32
-  store i64 5840696475078001361, ptr %5, align 1
+  store <2 x i64> <i64 -6534734903238641935, i64 5840696475078001361>, ptr %i.i, align 1
   %i.j = getelementptr i8, ptr %0, i64 40
-  store i64 -7276294671716946913, ptr %i.j, align 1
-  %6 = getelementptr i8, ptr %0, i64 48
-  store i64 2270897969802886507, ptr %6, align 1
+  store <2 x i64> <i64 -7276294671716946913, i64 2270897969802886507>, ptr %i.j, align 1
   %i.k = getelementptr i8, ptr %0, i64 56
   store i64 6620516959819538809, ptr %i.k, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
@@ -328,9 +314,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h
   %i.m = xor i64 %.sroa.0.1.insert.insert, 7640891576939301128
   store i64 %i.m, ptr %0, align 1
   %i.n = getelementptr i8, ptr %0, i64 8
-  store i64 -4942790177534073029, ptr %i.n, align 1
-  %6 = getelementptr i8, ptr %0, i64 16
-  store i64 4354685564936845355, ptr %6, align 1
+  store <2 x i64> <i64 -4942790177534073029, i64 4354685564936845355>, ptr %i.n, align 1
   %i.o = getelementptr i8, ptr %0, i64 24
   store i64 -6534734903238641935, ptr %i.o, align 1
   %i.p = getelementptr i8, ptr %0, i64 32
@@ -472,7 +456,7 @@ declare void @__assert_fail(ptr noundef, ptr noundef, i32 noundef, ptr noundef) 
 ; Function Attrs: nounwind ssp uwtable
 define hidden noundef i32 @blake2b(ptr noundef %0, ptr nofree noundef readonly captures(address_is_null) %1, ptr nofree noundef readonly captures(address_is_null) %2, i8 noundef zeroext %3, i64 noundef %4, i8 noundef zeroext %5) local_unnamed_addr #2 {
 bb.a:
-  %6 = alloca [1 x %struct.blake2b_state], align 64 ; 14 uses
+  %6 = alloca [1 x %struct.blake2b_state], align 64 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #8
   %i.a = icmp eq ptr %1, null
   %i.b = icmp ne i64 %4, 0
@@ -531,18 +515,12 @@ blake2b_init.exit:                                ; preds = %bb.k
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(297) %i.i, i8 noundef 0, i64 noundef 297, i1 noundef false) #8
   %i.j = xor i64 %.sroa.0.0.insert.ext.i, 7640891576939301128
   store i64 %i.j, ptr %6, align 64
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i64 -4942790177534073029, ptr %7, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store i64 4354685564936845355, ptr %8, align 16
-  %9 = getelementptr inbounds nuw i8, ptr %6, i64 24
-  store i64 -6534734903238641935, ptr %9, align 8
-  %i.k = getelementptr inbounds nuw i8, ptr %6, i64 32
-  store i64 5840696475078001361, ptr %i.k, align 32
-  %i.l = getelementptr inbounds nuw i8, ptr %6, i64 40
-  store i64 -7276294671716946913, ptr %i.l, align 8
-  %i.m = getelementptr inbounds nuw i8, ptr %6, i64 48
-  store i64 2270897969802886507, ptr %i.m, align 16
+  %i.k = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store <2 x i64> <i64 -4942790177534073029, i64 4354685564936845355>, ptr %i.k, align 8
+  %i.l = getelementptr inbounds nuw i8, ptr %6, i64 24
+  store <2 x i64> <i64 -6534734903238641935, i64 5840696475078001361>, ptr %i.l, align 8
+  %i.m = getelementptr inbounds nuw i8, ptr %6, i64 40
+  store <2 x i64> <i64 -7276294671716946913, i64 2270897969802886507>, ptr %i.m, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %6, i64 56
   store i64 6620516959819538809, ptr %i.n, align 8
   br label %bb.m
@@ -557,7 +535,7 @@ bb.m:                                             ; preds = %blake2b_init.exit, 
 ; Function Attrs: nounwind ssp uwtable
 define hidden noundef i32 @blake2b_salt_personal(ptr noundef %0, ptr nofree noundef readonly captures(address_is_null) %1, ptr nofree noundef readonly captures(address_is_null) %2, i8 noundef zeroext %3, i64 noundef %4, i8 noundef zeroext %5, ptr nofree noundef readonly captures(address_is_null) %6, ptr nofree noundef readonly captures(address_is_null) %7) local_unnamed_addr #2 {
 bb.a:
-  %8 = alloca [1 x %struct.blake2b_state], align 64 ; 12 uses
+  %8 = alloca [1 x %struct.blake2b_state], align 64 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #8
   %i.a = icmp eq ptr %1, null
   %i.b = icmp ne i64 %4, 0
@@ -636,10 +614,8 @@ blake2b_init_salt_personal.exit:                  ; preds = %bb.o, %bb.p
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(297) %i.o, i8 noundef 0, i64 noundef 297, i1 noundef false) #8
   %i.p = xor i64 %.sroa.0.0.insert.ext.i, 7640891576939301128
   store i64 %i.p, ptr %8, align 64
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store i64 -4942790177534073029, ptr %9, align 8
-  %i.q = getelementptr inbounds nuw i8, ptr %8, i64 16
-  store i64 4354685564936845355, ptr %i.q, align 16
+  %i.q = getelementptr inbounds nuw i8, ptr %8, i64 8
+  store <2 x i64> <i64 -4942790177534073029, i64 4354685564936845355>, ptr %i.q, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %8, i64 24
   store i64 -6534734903238641935, ptr %i.r, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %8, i64 32

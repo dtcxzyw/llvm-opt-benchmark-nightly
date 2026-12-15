@@ -205,7 +205,7 @@ _ZNSt6vectorIcSaIcEED2Ev.exit117:                 ; preds = %_ZN3gsl7details14dy
 define dso_local void @_ZN30dyn_array_tests_copy_ctor_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 _ZNK3gsl9dyn_arrayIcSaIcEE3endEv.exit.i:
   %1 = alloca %"class.gsl::details::dyn_array_iterator.66", align 8 ; 6 uses
-  %2 = alloca %"class.gsl::details::dyn_array_iterator.66", align 8 ; 6 uses
+  %2 = alloca %"class.gsl::details::dyn_array_iterator.66", align 8 ; 5 uses
   %3 = alloca %"class.gsl::dyn_array", align 8    ; 9 uses
   %4 = alloca %"class.std::allocator", align 1    ; 4 uses
   %5 = alloca %"class.testing::AssertionResult", align 8 ; 7 uses
@@ -238,10 +238,8 @@ _ZNK3gsl9dyn_arrayIcSaIcEE3endEv.exit.i:
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 16
   store i64 10, ptr %i.g, align 8, !alias.scope !51
   store ptr %i.e, ptr %2, align 8, !alias.scope !52
-  %19 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 10, ptr %19, align 8, !alias.scope !52
-  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 10, ptr %i.h, align 8, !alias.scope !52
+  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store <2 x i64> splat (i64 10), ptr %i.h, align 8, !alias.scope !52
   invoke void @_ZN3gsl9dyn_arrayIcSaIcEEC2INS_7details18dyn_array_iteratorIKcEETnNSt9enable_ifIXsr7details15is_fwd_iteratorIT_EE5valueEbE4typeELb1EEES9_S9_RKS1_(ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull byval(%"class.gsl::details::dyn_array_iterator.66") align 8 %1, ptr noundef nonnull byval(%"class.gsl::details::dyn_array_iterator.66") align 8 %2, ptr noundef nonnull align 1 dereferenceable(1) %4)
           to label %bb.a unwind label %bb.b
 
@@ -644,11 +642,11 @@ _ZN3gsl7details14dyn_array_baseIcSaIcEED2Ev.exit122: ; preds = %bb.ad, %bb.o, %b
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_ZN39dyn_array_tests_use_std_algorithms_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 .lr.ph19.preheader.i:
-  %1 = alloca %"class.gsl::details::dyn_array_iterator", align 8 ; 6 uses
+  %1 = alloca %"class.gsl::details::dyn_array_iterator", align 8 ; 5 uses
   %2 = alloca %"class.gsl::details::dyn_array_iterator", align 8 ; 6 uses
-  %3 = alloca %"class.gsl::details::dyn_array_iterator", align 8 ; 6 uses
+  %3 = alloca %"class.gsl::details::dyn_array_iterator", align 8 ; 5 uses
   %4 = alloca %"class.gsl::details::dyn_array_iterator", align 8 ; 6 uses
-  %5 = alloca %"class.gsl::details::dyn_array_iterator", align 8 ; 6 uses
+  %5 = alloca %"class.gsl::details::dyn_array_iterator", align 8 ; 5 uses
   %6 = alloca %"class.gsl::details::dyn_array_iterator", align 8 ; 6 uses
   %i.a = alloca i8, align 1                       ; 5 uses
   %7 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
@@ -860,10 +858,8 @@ bb.p:                                             ; preds = %_ZN3gsl7details18dy
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   store ptr %i.o, ptr %5, align 8
-  %.sroa.2366.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i64 26, ptr %.sroa.2366.0..sroa_idx, align 8
-  %.sroa.3367.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store i64 26, ptr %.sroa.3367.0..sroa_idx, align 8
+  %.sroa.3367.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store <2 x i64> splat (i64 26), ptr %.sroa.3367.0..sroa_idx, align 8
   store ptr %i.o, ptr %6, align 8
   %.sroa.2369.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i64 0, ptr %.sroa.2369.0..sroa_idx, align 8
@@ -1047,10 +1043,8 @@ bb.ak:                                            ; preds = %bb.ai, %_ZNKSt14def
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   store ptr %i.o, ptr %3, align 8
-  %.sroa.2360.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 26, ptr %.sroa.2360.0..sroa_idx, align 8
-  %.sroa.3361.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 26, ptr %.sroa.3361.0..sroa_idx, align 8
+  %.sroa.3361.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store <2 x i64> splat (i64 26), ptr %.sroa.3361.0..sroa_idx, align 8
   store ptr %i.o, ptr %4, align 8
   %.sroa.2363.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 0, ptr %.sroa.2363.0..sroa_idx, align 8
@@ -1437,10 +1431,8 @@ bb.cg:                                            ; preds = %bb.ce, %_ZNKSt14def
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   store ptr %i.o, ptr %1, align 8
-  %.sroa.2348.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 26, ptr %.sroa.2348.0..sroa_idx, align 8
-  %.sroa.3349.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 26, ptr %.sroa.3349.0..sroa_idx, align 8
+  %.sroa.3349.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store <2 x i64> splat (i64 26), ptr %.sroa.3349.0..sroa_idx, align 8
   store ptr %i.o, ptr %2, align 8
   %.sroa.2351.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 0, ptr %.sroa.2351.0..sroa_idx, align 8

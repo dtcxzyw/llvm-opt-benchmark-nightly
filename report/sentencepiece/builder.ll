@@ -205,7 +205,7 @@ bb.a:
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %13 = alloca %"class.absl::lts_20260526::Status", align 8 ; 5 uses
   %14 = alloca %"class.absl::lts_20260526::StatusBuilder", align 8 ; 7 uses
-  %15 = alloca %"class.Darts::DoubleArrayImpl", align 8 ; 13 uses
+  %15 = alloca %"class.Darts::DoubleArrayImpl", align 8 ; 12 uses
   %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %i.e = alloca i8, align 1                       ; 6 uses
   %i.f = alloca i8, align 1                       ; 6 uses
@@ -523,21 +523,19 @@ _ZN4absl12lts_2026052613StatusBuilderD2Ev.exit83: ; preds = %_ZNKSt14default_del
 .critedge:                                        ; preds = %bb.s
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #28
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN5Darts15DoubleArrayImplIvvivEE, i64 16), ptr %15, align 8, !tbaa !88
-  %18 = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 3 uses
-  %i.bv = getelementptr inbounds nuw i8, ptr %15, i64 24
-  store i64 0, ptr %i.bv, align 8
+  %i.bv = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 3 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !124 ; 2 uses
   %i.by = load i64, ptr %10, align 8, !tbaa !125  ; 5 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %15, i64 24 ; 4 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %15, i64 16
-  store i64 0, ptr %i.ca, align 8
+  store <2 x i64> zeroinitializer, ptr %i.ca, align 8
   %i.cb = and i64 %i.by, 3
   %i.cc = icmp ne i64 %i.cb, 0
   %i.cd = zext i1 %i.cc to i64
   %i.ce = lshr i64 %i.by, 2
   %i.cf = add nuw nsw i64 %i.ce, %i.cd            ; 6 uses
-  store i64 %i.cf, ptr %18, align 8, !tbaa !96
+  store i64 %i.cf, ptr %i.bv, align 8, !tbaa !96
   %i.cg = icmp samesign ugt i64 %i.cf, 4611686018427387903
   %i.ch = shl i64 %i.cf, 2                        ; 2 uses
   %i.ci = select i1 %i.cg, i64 -1, i64 %i.ch
@@ -753,7 +751,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit100: ; preds = %_Z
 
 _ZN4absl12lts_2026052613InternalErrorESt17basic_string_viewIcSt11char_traitsIcEENS0_14SourceLocationE.exit: ; preds = %.loopexit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN5Darts15DoubleArrayImplIvvivEE, i64 16), ptr %15, align 8, !tbaa !88
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %18, i8 0, i64 16, i1 false), !tbaa !57
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bv, i8 0, i64 16, i1 false), !tbaa !57
   %i.em = load ptr, ptr %i.bz, align 8, !tbaa !97 ; 2 uses
   %.not.i.i101 = icmp eq ptr %i.em, null
   br i1 %.not.i.i101, label %_ZN5Darts15DoubleArrayImplIvvivED2Ev.exit, label %bb.ap
@@ -769,7 +767,7 @@ _ZN5Darts15DoubleArrayImplIvvivED2Ev.exit:        ; preds = %_ZN4absl12lts_20260
 bb.aq:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit100, %bb.af
   %.pn32.pn = phi { ptr, i32 } [ %i.dp, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit100 ], [ %i.dh, %bb.af ]
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN5Darts15DoubleArrayImplIvvivEE, i64 16), ptr %15, align 8, !tbaa !88
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %18, i8 0, i64 16, i1 false), !tbaa !57
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bv, i8 0, i64 16, i1 false), !tbaa !57
   %i.en = load ptr, ptr %i.bz, align 8, !tbaa !97 ; 2 uses
   %.not.i.i103 = icmp eq ptr %i.en, null
   br i1 %.not.i.i103, label %_ZN5Darts15DoubleArrayImplIvvivED2Ev.exit105, label %bb.ar

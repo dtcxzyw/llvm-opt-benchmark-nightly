@@ -204,7 +204,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsdc6yCHiM2ZJ_4pyo38instance5BoundN
 ; Function Attrs: nonlazybind uwtable
 define hidden noundef nonnull ptr @_RINvNtNtCsdc6yCHiM2ZJ_4pyo35types5tuple16array_into_tupleKj1_EB6_(i64 noundef %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 6 uses
+  %i.a = alloca [32 x i8], align 16               ; 5 uses
   %i.b = tail call noundef ptr @PyTuple_New(i64 noundef 1) #20 ; 6 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.b, label %bb.c, !prof !5
@@ -215,15 +215,13 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %.sroa.01.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %.sroa.01.sroa.2.0..sroa_idx, align 8
   %.sroa.01.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
-  store i64 %0, ptr %.sroa.01.sroa.3.0..sroa_idx, align 8
+  store i64 %0, ptr %.sroa.01.sroa.3.0..sroa_idx, align 16
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %i.d = inttoptr i64 %0 to ptr
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store ptr %i.d, ptr %i.e, align 8
-  store i64 1, ptr %i.a, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 16
   store i64 1, ptr %.sroa.2.0..sroa_idx, align 8
   invoke void @_RNvXs_NtNtNtCskKLDkoKarTP_4core5array4iter10iter_innerAINtNtNtBa_3mem12maybe_uninit11MaybeUninitINtNtCsdc6yCHiM2ZJ_4pyo38instance5BoundNtNtNtB1B_5types3any5PyAnyEEj1_NtB4_11PartialDrop12partial_dropB1B_(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %.sroa.01.sroa.3.0..sroa_idx, i64 noundef 1, i64 noundef 1)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters9enumerate9EnumerateINtNtNtB4_5array4iter8IntoIterINtNtCsdc6yCHiM2ZJ_4pyo38instance5BoundNtNtNtB1U_5types3any5PyAnyEKj1_EEEB1U_.exit25 unwind label %bb.f
@@ -626,7 +624,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTINtNtCsdc6yCHiM2ZJ_4pyo38instance5Bound
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvXsn_NtNtCsdc6yCHiM2ZJ_4pyo35types5tupleTdINtNtCskKLDkoKarTP_4core6option6OptionRINtNtB9_8instance5BoundNtNtB7_8datetime8PyTzInfoEEENtNtB9_10conversion12IntoPyObject13into_pyobjectB9_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([56 x i8]) align 8 captures(none) dereferenceable(56) %0, double noundef %1, ptr noalias nofree noundef readonly align 8 captures(address_is_null) dereferenceable_or_null(8) %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [40 x i8], align 8                ; 7 uses
+  %i.a = alloca [40 x i8], align 16               ; 6 uses
   %i.b = alloca [16 x i8], align 8                ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   %i.c = tail call noundef nonnull ptr @_RNvMNtNtCsdc6yCHiM2ZJ_4pyo35types5floatNtB2_7PyFloat3new(double noundef %1), !noalias !313
@@ -669,19 +667,17 @@ _RNvYINtNtCskKLDkoKarTP_4core6option6OptionRINtNtCsdc6yCHiM2ZJ_4pyo38instance5Bo
 .lr.ph.i:                                         ; preds = %_RNvYINtNtCskKLDkoKarTP_4core6option6OptionRINtNtCsdc6yCHiM2ZJ_4pyo38instance5BoundNtNtNtBK_5types8datetime8PyTzInfoEENtNtBK_10conversion15IntoPyObjectExt17into_bound_py_anyBK_.exit
   %.sroa.0.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !319
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.sroa.3.0..sroa_idx.i, ptr noundef nonnull readonly align 8 dereferenceable(16) %i.b, i64 16, i1 false)
-  %.sroa.0.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 2, ptr %.sroa.0.sroa.2.0..sroa_idx.i, align 8, !noalias !319
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %.sroa.0.sroa.3.0..sroa_idx.i, ptr noundef nonnull readonly align 8 dereferenceable(16) %i.b, i64 16, i1 false)
   %i.m = getelementptr inbounds nuw i8, ptr %i.k, i64 24
-  %i.n = load ptr, ptr %.sroa.0.sroa.3.0..sroa_idx.i, align 8, !alias.scope !320, !noalias !319, !nonnull !4, !noundef !4
+  %i.n = load ptr, ptr %.sroa.0.sroa.3.0..sroa_idx.i, align 16, !alias.scope !320, !noalias !319, !nonnull !4, !noundef !4
   store ptr %i.n, ptr %i.m, align 8, !noalias !319
   %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %i.p = load ptr, ptr %i.o, align 8, !alias.scope !320, !noalias !319, !nonnull !4, !noundef !4
   %i.q = getelementptr inbounds nuw i8, ptr %i.k, i64 32
   store ptr %i.p, ptr %i.q, align 8, !noalias !319
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store i64 2, ptr %i.a, align 8, !noalias !319
-  store i64 2, ptr %.sroa.2.0..sroa_idx.i, align 8, !noalias !319
+  store <2 x i64> splat (i64 2), ptr %i.a, align 16, !noalias !319
+  store i64 2, ptr %.sroa.2.0..sroa_idx.i, align 16, !noalias !319
   invoke void @_RNvXs_NtNtNtCskKLDkoKarTP_4core5array4iter10iter_innerAINtNtNtBa_3mem12maybe_uninit11MaybeUninitINtNtCsdc6yCHiM2ZJ_4pyo38instance5BoundNtNtNtB1B_5types3any5PyAnyEEj2_NtB4_11PartialDrop12partial_dropB1B_(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %.sroa.0.sroa.3.0..sroa_idx.i, i64 noundef 2, i64 noundef 2)
           to label %bb.m unwind label %bb.i, !noalias !319
 

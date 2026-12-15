@@ -204,9 +204,8 @@ bb.g:                                             ; preds = %bb.d
     #dbg_value(i64 %.sroa.653.0.copyload.i.i, !3940, !DIExpression(DW_OP_LLVM_fragment, 384, 64), !10764)
   store ptr %i.e, ptr %i.b, align 8, !dbg !11036, !noalias !11000
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8, !dbg !11036 ; 2 uses
-  store i64 16, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !dbg !11036, !noalias !11000
-  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16, !dbg !11036 ; 2 uses
-  store i64 16, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !dbg !11036, !noalias !11000
+  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16, !dbg !11036
+  store <2 x i64> splat (i64 16), ptr %.sroa.4.0..sroa_idx.i.i, align 8, !dbg !11036, !noalias !11000
   %.sroa.619.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24, !dbg !11036 ; 3 uses
   store ptr %i.u, ptr %.sroa.619.0..sroa_idx.i.i, align 8, !dbg !11036, !noalias !11000
   %.sroa.619.sroa.4.0..sroa.619.0..sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 32, !dbg !11036 ; 2 uses

@@ -186,11 +186,9 @@ bb.a:
   store i64 %i.a, ptr %0, align 8, !tbaa !14
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.d = load <2 x i64>, ptr %i.c, align 8, !tbaa !14
   store <2 x i64> %i.d, ptr %i.b, align 8, !tbaa !14
-  store ptr null, ptr %i.c, align 8, !tbaa !21
-  store ptr null, ptr %2, align 8, !tbaa !22
+  store <2 x ptr> splat (ptr null), ptr %i.c, align 8, !tbaa !14
   ret void
 }
 
@@ -207,7 +205,7 @@ bb.a:
   br i1 %.not.i.i.i.i.i, label %_ZN6openzl6detail17NonNullUniqueCPtrI9ZL_CCtx_sEaSEOS3_.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = load ptr, ptr %0, align 8, !tbaa !24     ; 2 uses
+  %i.e = load ptr, ptr %0, align 8, !tbaa !23     ; 2 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.e, null
   br i1 %.not.i.i.i.i.i.i, label %_ZN6openzl6detail17NonNullUniqueCPtrI9ZL_CCtx_sEaSEOS3_.exit, label %bb.c
 
@@ -227,10 +225,10 @@ _ZN6openzl6detail17NonNullUniqueCPtrI9ZL_CCtx_sEaSEOS3_.exit: ; preds = %bb.a, %
   store i64 %i.h, ptr %0, align 8, !tbaa !14
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !22
-  store ptr null, ptr %i.j, align 8, !tbaa !22
-  %i.l = load ptr, ptr %i.i, align 8, !tbaa !22   ; 3 uses
-  store ptr %i.k, ptr %i.i, align 8, !tbaa !22
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !24
+  store ptr null, ptr %i.j, align 8, !tbaa !24
+  %i.l = load ptr, ptr %i.i, align 8, !tbaa !24   ; 3 uses
+  store ptr %i.k, ptr %i.i, align 8, !tbaa !24
   %.not.i.i.i.i = icmp eq ptr %i.l, null
   br i1 %.not.i.i.i.i, label %_ZNSt10unique_ptrIN6openzl26CompressIntrospectionHooksESt14default_deleteIS1_EEaSEOS4_.exit, label %_ZNKSt14default_deleteIN6openzl26CompressIntrospectionHooksEEclEPS1_.exit.i.i.i.i
 
@@ -249,7 +247,7 @@ _ZNSt10unique_ptrIN6openzl26CompressIntrospectionHooksESt14default_deleteIS1_EEa
 define void @_ZN6openzl4CCtxD2Ev(ptr nofree noundef nonnull readonly align 8 captures(none) dead_on_return(24) dereferenceable(24) %0) unnamed_addr #4 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !22   ; 3 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !24   ; 3 uses
   %.not.i = icmp eq ptr %i.b, null
   br i1 %.not.i, label %_ZNSt10unique_ptrIN6openzl26CompressIntrospectionHooksESt14default_deleteIS1_EED2Ev.exit, label %_ZNKSt14default_deleteIN6openzl26CompressIntrospectionHooksEEclEPS1_.exit.i
 
@@ -267,7 +265,7 @@ _ZNSt10unique_ptrIN6openzl26CompressIntrospectionHooksESt14default_deleteIS1_EED
   br i1 %.not.i.i, label %_ZN6openzl6detail17NonNullUniqueCPtrI9ZL_CCtx_sED2Ev.exit, label %bb.b
 
 bb.b:                                             ; preds = %_ZNSt10unique_ptrIN6openzl26CompressIntrospectionHooksESt14default_deleteIS1_EED2Ev.exit
-  %i.h = load ptr, ptr %0, align 8, !tbaa !24     ; 2 uses
+  %i.h = load ptr, ptr %0, align 8, !tbaa !23     ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.h, null
   br i1 %.not.i.i.i, label %_ZN6openzl6detail17NonNullUniqueCPtrI9ZL_CCtx_sED2Ev.exit, label %bb.c
 
@@ -670,7 +668,7 @@ bb.a:
   %4 = alloca %"class.openzl::ExceptionBuilder", align 8 ; 7 uses
   %i.a = zext i1 %2 to i8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !22
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !24
   %i.d = icmp ne ptr %i.c, null
   %i.e = xor i1 %1, %i.d
   br i1 %i.e, label %bb.b, label %_ZNK6openzl4CCtx6unwrapI18ZL_Result_size_t_uEENT_9ValueTypeES3_St17basic_string_viewIcSt11char_traitsIcEENS_4poly4impl15source_locationE.exit
@@ -712,8 +710,8 @@ _ZSt11make_uniqueIN6openzl10visualizer21CompressionTraceHooksEJRbEENSt8__detail9
   store i8 %i.a, ptr %i.m, align 8, !tbaa !112, !noalias !86
   %i.n = getelementptr inbounds nuw i8, ptr %i.f, i64 600
   store ptr null, ptr %i.n, align 8, !tbaa !113, !noalias !86
-  %i.o = load ptr, ptr %i.b, align 8, !tbaa !22   ; 3 uses
-  store ptr %i.f, ptr %i.b, align 8, !tbaa !22
+  %i.o = load ptr, ptr %i.b, align 8, !tbaa !24   ; 3 uses
+  store ptr %i.f, ptr %i.b, align 8, !tbaa !24
   %.not.i.i.i = icmp eq ptr %i.o, null
   br i1 %.not.i.i.i, label %_ZNSt10unique_ptrIN6openzl10visualizer21CompressionTraceHooksESt14default_deleteIS2_EED2Ev.exit, label %_ZNKSt14default_deleteIN6openzl26CompressIntrospectionHooksEEclEPS1_.exit.i.i.i
 
@@ -746,7 +744,7 @@ bb.g:                                             ; preds = %bb.e
   br label %common.resume
 
 _ZN6openzl4CCtx3getEv.exit:                       ; preds = %_ZNSt10unique_ptrIN6openzl10visualizer21CompressionTraceHooksESt14default_deleteIS2_EED2Ev.exit
-  %i.w = load ptr, ptr %i.b, align 8, !tbaa !22
+  %i.w = load ptr, ptr %i.b, align 8, !tbaa !24
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 8
   %i.y = tail call { i32, i64 } @ZL_CCtx_attachIntrospectionHooks(ptr noundef nonnull %i.t, ptr noundef nonnull %i.x) ; 2 uses
   %i.z = extractvalue { i32, i64 } %i.y, 0        ; 2 uses
@@ -817,8 +815,8 @@ _ZNO6openzl16ExceptionBuilder10withResultI18ZL_Result_size_t_uEEOS0_T_.exit.i.i8
   unreachable
 
 _ZNK6openzl4CCtx6unwrapI18ZL_Result_size_t_uEENT_9ValueTypeES3_St17basic_string_viewIcSt11char_traitsIcEENS_4poly4impl15source_locationE.exit11: ; preds = %_ZN6openzl4CCtx3getEv.exit6
-  %i.as = load ptr, ptr %i.b, align 8, !tbaa !22  ; 3 uses
-  store ptr null, ptr %i.b, align 8, !tbaa !22
+  %i.as = load ptr, ptr %i.b, align 8, !tbaa !24  ; 3 uses
+  store ptr null, ptr %i.b, align 8, !tbaa !24
   %.not.i.i12 = icmp eq ptr %i.as, null
   br i1 %.not.i.i12, label %_ZNK6openzl4CCtx6unwrapI18ZL_Result_size_t_uEENT_9ValueTypeES3_St17basic_string_viewIcSt11char_traitsIcEENS_4poly4impl15source_locationE.exit, label %_ZNKSt14default_deleteIN6openzl26CompressIntrospectionHooksEEclEPS1_.exit.i.i
 
@@ -841,7 +839,7 @@ declare { i32, i64 } @ZL_CCtx_detachAllIntrospectionHooks(ptr noundef) local_unn
 define void @_ZN6openzl4CCtx14getLatestTraceB5cxx11Ev(ptr dead_on_unwind noalias writable sret(%"struct.std::pair") align 8 %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %1) local_unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !22   ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !24   ; 2 uses
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.b, label %bb.e
 
@@ -935,7 +933,7 @@ bb.a:
   br i1 %.not, label %_ZNK6openzl6detail17NonNullUniqueCPtrI9ZL_CCtx_sE7DeleterclEPS2_.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = load ptr, ptr %0, align 8, !tbaa !24     ; 2 uses
+  %i.c = load ptr, ptr %0, align 8, !tbaa !23     ; 2 uses
   %.not.i = icmp eq ptr %i.c, null
   br i1 %.not.i, label %_ZNK6openzl6detail17NonNullUniqueCPtrI9ZL_CCtx_sE7DeleterclEPS2_.exit, label %bb.c
 
@@ -1152,9 +1150,9 @@ attributes #22 = { builtin nounwind }
 !19 = !{!"_ZTSSt10_Head_baseILm0EPN6openzl26CompressIntrospectionHooksELb0EE", !18, i64 0}
 !20 = !{!19, !18, i64 0}
 !21 = !{!15, !15, i64 0}
-!22 = !{!18, !18, i64 0}
-!23 = !{!"_ZTSN6openzl6detail17NonNullUniqueCPtrI9ZL_CCtx_sE7DeleterE", !13, i64 0}
-!24 = !{!23, !13, i64 0}
+!22 = !{!"_ZTSN6openzl6detail17NonNullUniqueCPtrI9ZL_CCtx_sE7DeleterE", !13, i64 0}
+!23 = !{!22, !13, i64 0}
+!24 = !{!18, !18, i64 0}
 !25 = !{!"vtable pointer", !8, i64 0}
 !26 = !{!25, !25, i64 0}
 !27 = !DIFile(filename: "cpp/include/openzl/cpp/CompressIntrospectionHooks.hpp", directory: "/opt-bench/work/openzl/openzl", checksumkind: CSK_MD5, checksum: "ae1b069221bc5a2c05c972e692bbf00f")

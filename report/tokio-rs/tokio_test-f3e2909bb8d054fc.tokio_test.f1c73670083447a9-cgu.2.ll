@@ -202,7 +202,7 @@ define noundef nonnull align 8 ptr @_RNvMNtCskKYJnXoAH79_10tokio_test2ioNtB2_7Bu
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 5 uses
   tail call void @_RNvCsjHpjAFo4bi0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #20, !noalias !161
-  %i.b = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef range(i64 24, 113) 24, i64 noundef 8) #20, !noalias !161 ; 5 uses
+  %i.b = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef range(i64 24, 113) 24, i64 noundef 8) #20, !noalias !161 ; 4 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.b, label %_RNvMNtCs1xwejQucwHj_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCs3oUPovFnLWP_4core2io5error5ErrorEE3newCskKYJnXoAH79_10tokio_test.exit, !prof !12
 
@@ -229,9 +229,7 @@ bb.e:                                             ; preds = %bb.c
   resume { ptr, i32 } %i.d
 
 _RNvMNtCs1xwejQucwHj_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCs3oUPovFnLWP_4core2io5error5ErrorEE3newCskKYJnXoAH79_10tokio_test.exit: ; preds = %bb.a
-  store i64 1, ptr %i.b, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.b, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store ptr %1, ptr %.sroa.5.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -248,7 +246,7 @@ define noundef nonnull align 8 ptr @_RNvMNtCskKYJnXoAH79_10tokio_test2ioNtB2_7Bu
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 5 uses
   tail call void @_RNvCsjHpjAFo4bi0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #20, !noalias !164
-  %i.b = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef range(i64 24, 113) 24, i64 noundef 8) #20, !noalias !164 ; 5 uses
+  %i.b = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef range(i64 24, 113) 24, i64 noundef 8) #20, !noalias !164 ; 4 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.b, label %_RNvMNtCs1xwejQucwHj_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCs3oUPovFnLWP_4core2io5error5ErrorEE3newCskKYJnXoAH79_10tokio_test.exit, !prof !12
 
@@ -275,9 +273,7 @@ bb.e:                                             ; preds = %bb.c
   resume { ptr, i32 } %i.d
 
 _RNvMNtCs1xwejQucwHj_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCs3oUPovFnLWP_4core2io5error5ErrorEE3newCskKYJnXoAH79_10tokio_test.exit: ; preds = %bb.a
-  store i64 1, ptr %i.b, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.b, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store ptr %1, ptr %.sroa.5.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -680,7 +676,7 @@ bb.a:
   %i.b = alloca [32 x i8], align 8                ; 5 uses
   %i.c = alloca [32 x i8], align 8                ; 5 uses
   tail call void @_RNvCsjHpjAFo4bi0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #20, !noalias !204
-  %i.d = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef range(i64 24, 113) 24, i64 noundef 8) #20, !noalias !204 ; 5 uses
+  %i.d = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef range(i64 24, 113) 24, i64 noundef 8) #20, !noalias !204 ; 4 uses
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %bb.b, label %_RNvMNtCs1xwejQucwHj_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCs3oUPovFnLWP_4core2io5error5ErrorEE3newCskKYJnXoAH79_10tokio_test.exit, !prof !12
 
@@ -708,9 +704,7 @@ common.resume:                                    ; preds = %bb.f, %bb.c
   resume { ptr, i32 } %common.resume.op
 
 _RNvMNtCs1xwejQucwHj_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCs3oUPovFnLWP_4core2io5error5ErrorEE3newCskKYJnXoAH79_10tokio_test.exit: ; preds = %bb.a
-  store i64 1, ptr %i.d, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.d, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   store ptr %1, ptr %.sroa.5.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
@@ -758,7 +752,7 @@ bb.a:
   %i.b = alloca [32 x i8], align 8                ; 5 uses
   %i.c = alloca [32 x i8], align 8                ; 5 uses
   tail call void @_RNvCsjHpjAFo4bi0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #20, !noalias !213
-  %i.d = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef range(i64 24, 113) 24, i64 noundef 8) #20, !noalias !213 ; 5 uses
+  %i.d = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef range(i64 24, 113) 24, i64 noundef 8) #20, !noalias !213 ; 4 uses
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %bb.b, label %_RNvMNtCs1xwejQucwHj_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCs3oUPovFnLWP_4core2io5error5ErrorEE3newCskKYJnXoAH79_10tokio_test.exit, !prof !12
 
@@ -786,9 +780,7 @@ common.resume:                                    ; preds = %bb.f, %bb.c
   resume { ptr, i32 } %common.resume.op
 
 _RNvMNtCs1xwejQucwHj_5alloc5boxedINtB2_3BoxINtNtB4_4sync8ArcInnerNtNtNtCs3oUPovFnLWP_4core2io5error5ErrorEE3newCskKYJnXoAH79_10tokio_test.exit: ; preds = %bb.a
-  store i64 1, ptr %i.d, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.d, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   store ptr %1, ptr %.sroa.5.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)

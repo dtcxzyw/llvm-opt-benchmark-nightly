@@ -202,15 +202,13 @@ bb.bm:                                            ; preds = %bb.bl
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc noundef zeroext i1 @_RNvNtNtCsgbWeKYPjk8w_3syn3lit7parsing9peek_impl(ptr noundef %0, ptr noundef %1, ptr nofree noundef nonnull readonly captures(none) %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 7 uses
+  %i.a = alloca [32 x i8], align 16               ; 6 uses
   %i.b = alloca [32 x i8], align 8                ; 9 uses
   %i.c = tail call noundef i32 @_RNvMsi_Cs6et67aoV1xO_11proc_macro2NtB5_4Span9call_site()
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  store i64 1, ptr %i.a, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %3, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 16
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i8 0, ptr %i.d, align 8
+  store i8 0, ptr %i.d, align 16
   tail call void @_RNvCshxk5dXoXnx9_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #19, !noalias !585
   %i.e = tail call noundef align 8 dereferenceable_or_null(32) ptr @_RNvCshxk5dXoXnx9_7___rustc12___rust_alloc(i64 noundef range(i64 32, 57) 32, i64 noundef 8) #19, !noalias !585 ; 3 uses
   %i.f = icmp eq ptr %i.e, null
@@ -240,7 +238,7 @@ common.resume:                                    ; preds = %bb.e, %bb.g, %bb.h,
   resume { ptr, i32 } %common.resume.op
 
 _RNvMNtCs4wP2HXfJTCR_5alloc5boxedINtB2_3BoxINtNtB4_2rc7RcInnerINtNtCsj6eKBz9Db1c_4core4cell4CellNtNtCsgbWeKYPjk8w_3syn5parse10UnexpectedEEE3newB1z_.exit: ; preds = %bb.a
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.e, ptr noundef nonnull align 8 dereferenceable(32) %i.a, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.e, ptr noundef nonnull align 16 dereferenceable(32) %i.a, i64 32, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24

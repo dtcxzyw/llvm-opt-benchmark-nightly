@@ -17,7 +17,7 @@ target triple = "x86_64-unknown-linux-gnu"
 define void @_RNvCs98gWJ9r8fEu_6uu_tty6uu_app(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([712 x i8]) align 8 captures(none) dereferenceable(712) initializes((0, 712)) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 _RINvMs0_NtNtCsgNwXemyrBWj_12clap_builder7builder7commandNtB6_7Command5aboutNtNtCs7tKScEop1B6_5alloc6string6StringECs98gWJ9r8fEu_6uu_tty.exit:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
-  %i.b = alloca [640 x i8], align 8               ; 57 uses
+  %i.b = alloca [640 x i8], align 8               ; 55 uses
   %i.c = alloca [640 x i8], align 8               ; 9 uses
   %i.d = alloca [712 x i8], align 8               ; 5 uses
   %i.e = alloca [24 x i8], align 8                ; 6 uses
@@ -220,12 +220,11 @@ _RINvMNtNtCsgNwXemyrBWj_12clap_builder7builder3argNtB3_3Arg13visible_aliasReECs9
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.524.0..sroa_idx.i, i8 0, i64 16, i1 false)
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.426.0..sroa_idx.i, align 8
   %.sroa.527.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 288
-  store i64 0, ptr %.sroa.527.0..sroa_idx.i, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 624
   store i32 -1, ptr %i.y, align 8
   %i.z = getelementptr inbounds nuw i8, ptr %i.b, i64 592
-  %i.aa = getelementptr inbounds nuw i8, ptr %i.b, i64 296 ; 2 uses
-  store i64 0, ptr %i.aa, align 8
+  %i.aa = getelementptr inbounds nuw i8, ptr %i.b, i64 296
+  store <2 x i64> zeroinitializer, ptr %.sroa.527.0..sroa_idx.i, align 8
   %.sroa.429.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 304 ; 2 uses
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.429.0..sroa_idx.i, align 8
   %.sroa.530.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 312 ; 2 uses
@@ -238,13 +237,11 @@ _RINvMNtNtCsgNwXemyrBWj_12clap_builder7builder3argNtB3_3Arg13visible_aliasReECs9
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.533.0..sroa_idx.i, i8 0, i64 16, i1 false)
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.435.0..sroa_idx.i, align 8
   %.sroa.536.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 360
-  store i64 0, ptr %.sroa.536.0..sroa_idx.i, align 8
   %i.ab = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i64 0, ptr %i.ab, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %i.b, i64 628
   store i32 -1, ptr %i.ac, align 4
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 368
-  store i64 0, ptr %1, align 8
+  store <2 x i64> zeroinitializer, ptr %.sroa.536.0..sroa_idx.i, align 8
   %.sroa.440.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 376
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.440.0..sroa_idx.i, align 8
   %.sroa.541.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 384
@@ -256,7 +253,6 @@ _RINvMNtNtCsgNwXemyrBWj_12clap_builder7builder3argNtB3_3Arg13visible_aliasReECs9
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.544.0..sroa_idx.i, i8 0, i64 16, i1 false)
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.446.0..sroa_idx.i, align 8
   %.sroa.547.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 432
-  store i64 0, ptr %.sroa.547.0..sroa_idx.i, align 8
   %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 552
   store i64 -2, ptr %.sroa.3.0..sroa_idx.i, align 8
   %i.ad = getelementptr inbounds nuw i8, ptr %i.b, i64 608
@@ -265,8 +261,7 @@ _RINvMNtNtCsgNwXemyrBWj_12clap_builder7builder3argNtB3_3Arg13visible_aliasReECs9
   store i64 0, ptr %i.ae, align 8
   %i.af = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   store i64 0, ptr %i.af, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 440
-  store i64 0, ptr %2, align 8
+  store <2 x i64> zeroinitializer, ptr %.sroa.547.0..sroa_idx.i, align 8
   %.sroa.459.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 448
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.459.0..sroa_idx.i, align 8
   %.sroa.560.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 456

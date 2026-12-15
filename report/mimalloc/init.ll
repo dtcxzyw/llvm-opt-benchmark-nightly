@@ -165,7 +165,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #3
 ; Function Attrs: nooutline nounwind uwtable
 define hidden ptr @_mi_thread_init_with_heap(ptr noundef %0) local_unnamed_addr #2 {
 bb.a:
-  %1 = alloca %struct.mi_memid_s, align 8         ; 8 uses
+  %1 = alloca %struct.mi_memid_s, align 8         ; 7 uses
   %i.a = tail call zeroext i1 @_mi_atomic_once_enter(ptr noundef nonnull @mi_process_init._mi_once) #11, !inline_history !33
   br i1 %i.a, label %.critedge.i, label %mi_process_init.exit
 
@@ -207,10 +207,8 @@ bb.c:                                             ; preds = %mi_theap_is_initial
 
 .thread.i:                                        ; preds = %bb.c
   store ptr @mi_process_tld_main, ptr %1, align 8, !tbaa !9
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 112, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !9
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 1103806595074, ptr %.sroa.5.0..sroa_idx.i, align 8
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store <2 x i64> <i64 112, i64 1103806595074>, ptr %.sroa.5.0..sroa_idx.i, align 8
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.c
@@ -265,8 +263,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g
 
 bb.i:                                             ; preds = %bb.h
   store ptr @mi_process_theap_main, ptr getelementptr inbounds nuw (i8, ptr @mi_process_theap_main, i64 3712), align 64, !tbaa !9
-  store i64 8104, ptr getelementptr inbounds nuw (i8, ptr @mi_process_theap_main, i64 3720), align 8, !tbaa !9
-  store i64 1103806595074, ptr getelementptr inbounds nuw (i8, ptr @mi_process_theap_main, i64 3728), align 16
+  store <2 x i64> <i64 8104, i64 1103806595074>, ptr getelementptr inbounds nuw (i8, ptr @mi_process_theap_main, i64 3720), align 8
   br label %bb.l
 
 bb.j:                                             ; preds = %bb.h

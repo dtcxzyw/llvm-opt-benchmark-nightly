@@ -202,7 +202,7 @@ bb.a:
   %i.c = alloca [640 x i8], align 8               ; 5 uses
   %i.d = alloca [640 x i8], align 8               ; 8 uses
   %i.e = alloca [640 x i8], align 8               ; 4 uses
-  %i.f = alloca [640 x i8], align 8               ; 5 uses
+  %i.f = alloca [640 x i8], align 8               ; 4 uses
   %i.g = alloca [640 x i8], align 8               ; 8 uses
   %i.h = alloca [640 x i8], align 8               ; 4 uses
   %i.i = alloca [712 x i8], align 8               ; 4 uses
@@ -231,9 +231,7 @@ bb.b:                                             ; preds = %bb.a
   store i32 %i.o, ptr %i.m, align 8
   call void @llvm.experimental.noalias.scope.decl(metadata !552)
   %i.p = getelementptr inbounds nuw i8, ptr %i.f, i64 40
-  store i64 1, ptr %i.p, align 8, !alias.scope !553
-  %1 = getelementptr inbounds nuw i8, ptr %i.f, i64 48
-  store i64 1, ptr %1, align 8, !alias.scope !553
+  store <2 x i64> splat (i64 1), ptr %i.p, align 8, !alias.scope !553
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(640) %i.g, ptr noundef nonnull align 8 dereferenceable(640) %i.f, i64 640, i1 false), !alias.scope !554
   call void @llvm.experimental.noalias.scope.decl(metadata !555)
   call void @llvm.experimental.noalias.scope.decl(metadata !556)

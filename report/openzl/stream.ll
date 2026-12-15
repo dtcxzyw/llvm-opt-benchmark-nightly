@@ -205,7 +205,7 @@ define { i32, i64 } @STREAM_hashLastCommit_xxh3low32(ptr nofree noundef readonly
 bb.a:
   %i.a = alloca [64 x i8], align 16               ; 5 uses
   %3 = alloca %struct.ZL_ErrorContext, align 8    ; 5 uses
-  %4 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 68 uses
+  %4 = alloca %struct.XXH_NAMESPACEXXH3_state_s, align 64 ; 64 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false)
@@ -214,21 +214,13 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #17
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 512 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(24) %i.d, i8 0, i64 24, i1 false)
-  store i64 3266489917, ptr %4, align 64, !tbaa !48
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 -7046029288634856825, ptr %5, align 8, !tbaa !48
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  store i64 -4417276706812531889, ptr %6, align 16, !tbaa !48
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store i64 1609587929392839161, ptr %7, align 8, !tbaa !48
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
-  store i64 -8796714831421723037, ptr %8, align 32, !tbaa !48
-  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 40
-  store i64 2246822519, ptr %i.e, align 8, !tbaa !48
-  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 2 uses
-  store i64 2870177450012600261, ptr %i.f, align 16, !tbaa !48
-  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 56
-  store i64 2654435761, ptr %i.g, align 8, !tbaa !48
+  store <2 x i64> <i64 3266489917, i64 -7046029288634856825>, ptr %4, align 64, !tbaa !48
+  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
+  store <2 x i64> <i64 -4417276706812531889, i64 1609587929392839161>, ptr %i.e, align 16, !tbaa !48
+  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
+  store <2 x i64> <i64 -8796714831421723037, i64 2246822519>, ptr %i.f, align 32, !tbaa !48
+  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 2 uses
+  store <2 x i64> <i64 2870177450012600261, i64 2654435761>, ptr %i.g, align 16, !tbaa !48
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 552 ; 2 uses
   store i64 0, ptr %i.h, align 8, !tbaa !88
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 568 ; 2 uses
@@ -414,9 +406,9 @@ bb.n:                                             ; preds = %STREAM_lastCommitte
 bb.o:                                             ; preds = %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
   %.sroa.0.0.copyload.i = load <2 x i64>, ptr %4, align 64 ; 3 uses
-  %.sroa.13.0.copyload.i = load <2 x i64>, ptr %6, align 16 ; 3 uses
-  %.sroa.23.0.copyload.i = load <2 x i64>, ptr %8, align 32 ; 3 uses
-  %.sroa.33.0.copyload.i = load <2 x i64>, ptr %i.f, align 16 ; 3 uses
+  %.sroa.13.0.copyload.i = load <2 x i64>, ptr %i.e, align 16 ; 3 uses
+  %.sroa.23.0.copyload.i = load <2 x i64>, ptr %i.f, align 32 ; 3 uses
+  %.sroa.33.0.copyload.i = load <2 x i64>, ptr %i.g, align 16 ; 3 uses
   %i.cx = load i32, ptr %i.d, align 64, !tbaa !62 ; 6 uses
   %i.cy = icmp ugt i32 %i.cx, 63
   br i1 %i.cy, label %bb.p, label %bb.r

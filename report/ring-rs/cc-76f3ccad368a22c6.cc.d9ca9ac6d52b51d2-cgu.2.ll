@@ -202,7 +202,7 @@ bb.a:
   %i.b = extractvalue { i64, i64 } %i.a, 0        ; 2 uses
   %i.c = extractvalue { i64, i64 } %i.a, 1        ; 2 uses
   %i.d = tail call { ptr, i64 } @_RNvMs0_NtCs1xwejQucwHj_5alloc5allocNtB5_6Global18alloc_impl_runtimeCsiHivYpkJ4Hu_2cc(i64 %i.b, i64 %i.c, i1 zeroext false) #21 ; 2 uses
-  %i.e = extractvalue { ptr, i64 } %i.d, 0        ; 3 uses
+  %i.e = extractvalue { ptr, i64 } %i.d, 0        ; 2 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %bb.b, label %bb.c
 
@@ -213,9 +213,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.g = load i64, ptr %2, align 8
   %i.h = insertvalue { ptr, i64 } %i.d, i64 %i.g, 1
-  store i64 1, ptr %i.e, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 1, ptr %3, align 8
+  store <2 x i64> splat (i64 1), ptr %i.e, align 8
   ret { ptr, i64 } %i.h
 }
 
@@ -618,7 +616,7 @@ bb.a:
 define nonnull ptr @_RNvMse_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcINtNtNtCs3oUPovFnLWP_4core4sync6atomic6AtomicbEE3newCsiHivYpkJ4Hu_2cc(i8 %0) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = tail call { ptr, i64 } @_RNvMs0_NtCs1xwejQucwHj_5alloc5allocNtB5_6Global18alloc_impl_runtimeCsiHivYpkJ4Hu_2cc(i64 8, i64 24, i1 zeroext false) #21
-  %i.b = extractvalue { ptr, i64 } %i.a, 0        ; 5 uses
+  %i.b = extractvalue { ptr, i64 } %i.a, 0        ; 4 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.b, label %_RNvNtCs1xwejQucwHj_5alloc5boxed14box_new_uninitCsiHivYpkJ4Hu_2cc.exit
 
@@ -627,9 +625,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 _RNvNtCs1xwejQucwHj_5alloc5boxed14box_new_uninitCsiHivYpkJ4Hu_2cc.exit: ; preds = %bb.a
-  store i64 1, ptr %i.b, align 8
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 1, ptr %.sroa.2.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.b, align 8
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i8 %0, ptr %.sroa.3.0..sroa_idx, align 8
   ret ptr %i.b
@@ -770,7 +766,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_
   %i.g = extractvalue { i64, i64 } %i.f, 0        ; 2 uses
   %i.h = extractvalue { i64, i64 } %i.f, 1        ; 2 uses
   %i.i = tail call { ptr, i64 } @_RNvMs0_NtCs1xwejQucwHj_5alloc5allocNtB5_6Global18alloc_impl_runtimeCsiHivYpkJ4Hu_2cc(i64 %i.g, i64 %i.h, i1 zeroext false) #21 ; 2 uses
-  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 4 uses
+  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 3 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %bb.c, label %_RNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcShE18allocate_for_sliceCsiHivYpkJ4Hu_2cc.exit
 
@@ -780,9 +776,7 @@ bb.c:                                             ; preds = %_RNvMNtCs3oUPovFnLW
 
 _RNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcShE18allocate_for_sliceCsiHivYpkJ4Hu_2cc.exit: ; preds = %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_11LayoutErrorE6unwrapCsiHivYpkJ4Hu_2cc.exit.i
   %i.l = insertvalue { ptr, i64 } %i.i, i64 %1, 1
-  store i64 1, ptr %i.j, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %i.j, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.m, ptr align 1 %0, i64 %1, i1 false)
   ret { ptr, i64 } %i.l
@@ -807,7 +801,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_
   %i.g = extractvalue { i64, i64 } %i.f, 0        ; 2 uses
   %i.h = extractvalue { i64, i64 } %i.f, 1        ; 2 uses
   %i.i = tail call { ptr, i64 } @_RNvMs0_NtCs1xwejQucwHj_5alloc5allocNtB5_6Global18alloc_impl_runtimeCsiHivYpkJ4Hu_2cc(i64 %i.g, i64 %i.h, i1 zeroext false) #21 ; 2 uses
-  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 3 uses
+  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 2 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %bb.c, label %_RINvMso_NtCs1xwejQucwHj_5alloc4syncINtB6_3ArcShE19allocate_for_layoutNCNvMsq_B6_Bx_18allocate_for_slice0NCB17_s_0ECsiHivYpkJ4Hu_2cc.exit
 
@@ -817,9 +811,7 @@ bb.c:                                             ; preds = %_RNvMNtCs3oUPovFnLW
 
 _RINvMso_NtCs1xwejQucwHj_5alloc4syncINtB6_3ArcShE19allocate_for_layoutNCNvMsq_B6_Bx_18allocate_for_slice0NCB17_s_0ECsiHivYpkJ4Hu_2cc.exit: ; preds = %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_11LayoutErrorE6unwrapCsiHivYpkJ4Hu_2cc.exit
   %i.l = insertvalue { ptr, i64 } %i.i, i64 %0, 1
-  store i64 1, ptr %i.j, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  store i64 1, ptr %1, align 8
+  store <2 x i64> splat (i64 1), ptr %i.j, align 8
   ret { ptr, i64 } %i.l
 }
 
@@ -1139,7 +1131,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_
   %i.g = extractvalue { i64, i64 } %i.f, 0        ; 2 uses
   %i.h = extractvalue { i64, i64 } %i.f, 1        ; 2 uses
   %i.i = tail call { ptr, i64 } @_RNvMs0_NtCs1xwejQucwHj_5alloc5allocNtB5_6Global18alloc_impl_runtimeCsiHivYpkJ4Hu_2cc(i64 %i.g, i64 %i.h, i1 zeroext false) #21 ; 2 uses
-  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 4 uses
+  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 3 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %bb.c, label %_RNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcShE15copy_from_sliceCsiHivYpkJ4Hu_2cc.exit
 
@@ -1148,9 +1140,7 @@ bb.c:                                             ; preds = %_RNvMNtCs3oUPovFnLW
   unreachable
 
 _RNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcShE15copy_from_sliceCsiHivYpkJ4Hu_2cc.exit: ; preds = %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_11LayoutErrorE6unwrapCsiHivYpkJ4Hu_2cc.exit.i.i
-  store i64 1, ptr %i.j, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %i.j, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.l, ptr readonly align 1 %0, i64 %1, i1 false)
   %i.m = insertvalue { ptr, i64 } %i.i, i64 %1, 1
@@ -1183,7 +1173,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_
   %i.g = extractvalue { i64, i64 } %i.f, 0        ; 2 uses
   %i.h = extractvalue { i64, i64 } %i.f, 1        ; 2 uses
   %i.i = tail call { ptr, i64 } @_RNvMs0_NtCs1xwejQucwHj_5alloc5allocNtB5_6Global18alloc_impl_runtimeCsiHivYpkJ4Hu_2cc(i64 %i.g, i64 %i.h, i1 zeroext false) #21 ; 2 uses
-  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 4 uses
+  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 3 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %bb.c, label %_RNvXs18_NtCs1xwejQucwHj_5alloc4syncINtB6_3ArceEINtNtCs3oUPovFnLWP_4core7convert4FromReE4fromCsiHivYpkJ4Hu_2cc.exit
 
@@ -1192,9 +1182,7 @@ bb.c:                                             ; preds = %_RNvMNtCs3oUPovFnLW
   unreachable
 
 _RNvXs18_NtCs1xwejQucwHj_5alloc4syncINtB6_3ArceEINtNtCs3oUPovFnLWP_4core7convert4FromReE4fromCsiHivYpkJ4Hu_2cc.exit: ; preds = %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_11LayoutErrorE6unwrapCsiHivYpkJ4Hu_2cc.exit.i.i.i
-  store i64 1, ptr %i.j, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  store i64 1, ptr %3, align 8
+  store <2 x i64> splat (i64 1), ptr %i.j, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.l, ptr readonly align 1 %0, i64 %1, i1 false)
   %i.m = insertvalue { ptr, i64 } %i.i, i64 %1, 1
@@ -1347,7 +1335,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_
           to label %.noexc3 unwind label %bb.d    ; 2 uses
 
 .noexc3:                                          ; preds = %.noexc2
-  %i.n = extractvalue { ptr, i64 } %i.m, 0        ; 4 uses
+  %i.n = extractvalue { ptr, i64 } %i.m, 0        ; 3 uses
   %i.o = icmp eq ptr %i.n, null
   br i1 %i.o, label %bb.c, label %bb.e
 
@@ -1365,9 +1353,7 @@ bb.d:                                             ; preds = %bb.c, %.noexc2, %_R
           to label %bb.g unwind label %bb.f
 
 bb.e:                                             ; preds = %.noexc3
-  store i64 1, ptr %i.n, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.n, i64 8
-  store i64 1, ptr %1, align 8
+  store <2 x i64> splat (i64 1), ptr %i.n, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %i.n, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.q, ptr readonly align 1 %i.c, i64 %i.e, i1 false)
   %i.r = insertvalue { ptr, i64 } %i.m, i64 %i.e, 1
@@ -1426,7 +1412,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_
           to label %.noexc3.i unwind label %bb.e  ; 2 uses
 
 .noexc3.i:                                        ; preds = %.noexc2.i
-  %i.p = extractvalue { ptr, i64 } %i.o, 0        ; 4 uses
+  %i.p = extractvalue { ptr, i64 } %i.o, 0        ; 3 uses
   %i.q = icmp eq ptr %i.p, null
   br i1 %i.q, label %bb.d, label %_RNvXsr_NtNtCsaL1QbXo9JQH_3std3ffi6os_strINtNtCs1xwejQucwHj_5alloc4sync3ArcNtB5_5OsStrEINtNtCs3oUPovFnLWP_4core7convert4FromNtB5_8OsStringE4fromCsiHivYpkJ4Hu_2cc.exit
 
@@ -1453,9 +1439,7 @@ bb.g:                                             ; preds = %bb.e
   resume { ptr, i32 } %i.r
 
 _RNvXsr_NtNtCsaL1QbXo9JQH_3std3ffi6os_strINtNtCs1xwejQucwHj_5alloc4sync3ArcNtB5_5OsStrEINtNtCs3oUPovFnLWP_4core7convert4FromNtB5_8OsStringE4fromCsiHivYpkJ4Hu_2cc.exit: ; preds = %.noexc3.i
-  store i64 1, ptr %i.p, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.p, i64 8
-  store i64 1, ptr %1, align 8
+  store <2 x i64> splat (i64 1), ptr %i.p, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.t, ptr readonly align 1 %i.e, i64 %i.g, i1 false)
   call void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsaL1QbXo9JQH_3std3ffi6os_str8OsStringECs3U9i7nQCKwt_15find_msvc_tools(ptr nonnull align 8 %i.b)
@@ -1481,7 +1465,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_
   %i.ad = extractvalue { i64, i64 } %i.ac, 0      ; 2 uses
   %i.ae = extractvalue { i64, i64 } %i.ac, 1      ; 2 uses
   %i.af = tail call { ptr, i64 } @_RNvMs0_NtCs1xwejQucwHj_5alloc5allocNtB5_6Global18alloc_impl_runtimeCsiHivYpkJ4Hu_2cc(i64 %i.ad, i64 %i.ae, i1 zeroext false) #21 ; 2 uses
-  %i.ag = extractvalue { ptr, i64 } %i.af, 0      ; 4 uses
+  %i.ag = extractvalue { ptr, i64 } %i.af, 0      ; 3 uses
   %i.ah = icmp eq ptr %i.ag, null
   br i1 %i.ah, label %bb.j, label %_RNvXss_NtNtCsaL1QbXo9JQH_3std3ffi6os_strINtNtCs1xwejQucwHj_5alloc4sync3ArcNtB5_5OsStrEINtNtCs3oUPovFnLWP_4core7convert4FromRB1a_E4fromCsiHivYpkJ4Hu_2cc.exit
 
@@ -1490,9 +1474,7 @@ bb.j:                                             ; preds = %_RNvMNtCs3oUPovFnLW
   unreachable
 
 _RNvXss_NtNtCsaL1QbXo9JQH_3std3ffi6os_strINtNtCs1xwejQucwHj_5alloc4sync3ArcNtB5_5OsStrEINtNtCs3oUPovFnLWP_4core7convert4FromRB1a_E4fromCsiHivYpkJ4Hu_2cc.exit: ; preds = %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_11LayoutErrorE6unwrapCsiHivYpkJ4Hu_2cc.exit.i.i.i2
-  store i64 1, ptr %i.ag, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %i.ag, align 8
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.ai, ptr readonly align 1 %i.v, i64 %i.x, i1 false)
   br label %bb.k
@@ -1895,7 +1877,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_
   %i.g = extractvalue { i64, i64 } %i.f, 0        ; 2 uses
   %i.h = extractvalue { i64, i64 } %i.f, 1        ; 2 uses
   %i.i = tail call { ptr, i64 } @_RNvMs0_NtCs1xwejQucwHj_5alloc5allocNtB5_6Global18alloc_impl_runtimeCsiHivYpkJ4Hu_2cc(i64 %i.g, i64 %i.h, i1 zeroext false) #21 ; 2 uses
-  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 4 uses
+  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 3 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %bb.c, label %_RNvXss_NtNtCsaL1QbXo9JQH_3std3ffi6os_strINtNtCs1xwejQucwHj_5alloc4sync3ArcNtB5_5OsStrEINtNtCs3oUPovFnLWP_4core7convert4FromRB1a_E4fromCsiHivYpkJ4Hu_2cc.exit
 
@@ -1904,9 +1886,7 @@ bb.c:                                             ; preds = %_RNvMNtCs3oUPovFnLW
   unreachable
 
 _RNvXss_NtNtCsaL1QbXo9JQH_3std3ffi6os_strINtNtCs1xwejQucwHj_5alloc4sync3ArcNtB5_5OsStrEINtNtCs3oUPovFnLWP_4core7convert4FromRB1a_E4fromCsiHivYpkJ4Hu_2cc.exit: ; preds = %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_11LayoutErrorE6unwrapCsiHivYpkJ4Hu_2cc.exit.i.i.i
-  store i64 1, ptr %i.j, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %i.j, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.l, ptr readonly align 1 %0, i64 %1, i1 false)
   %i.m = insertvalue { ptr, i64 } %i.i, i64 %1, 1
@@ -1930,7 +1910,7 @@ bb.a:
   %i.a = alloca [360 x i8], align 8               ; 2 uses
   %i.b = alloca [8 x i8], align 8                 ; 2 uses
   %i.c = tail call { ptr, i64 } @_RNvMs0_NtCs1xwejQucwHj_5alloc5allocNtB5_6Global18alloc_impl_runtimeCsiHivYpkJ4Hu_2cc(i64 8, i64 376, i1 zeroext false) #21
-  %i.d = extractvalue { ptr, i64 } %i.c, 0        ; 6 uses
+  %i.d = extractvalue { ptr, i64 } %i.c, 0        ; 5 uses
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %bb.b, label %_RNvNtCs1xwejQucwHj_5alloc5boxed14box_new_uninitCsiHivYpkJ4Hu_2cc.exit
 
@@ -1952,9 +1932,7 @@ bb.c:                                             ; preds = %_RNvNtCs1xwejQucwHj
 bb.d:                                             ; preds = %_RNvNtCs1xwejQucwHj_5alloc5boxed14box_new_uninitCsiHivYpkJ4Hu_2cc.exit
   %.sroa.311.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(360) %.sroa.311.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(360) %i.a, i64 360, i1 false)
-  store i64 1, ptr %i.d, align 8
-  %.sroa.210.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 1, ptr %.sroa.210.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.d, align 8
   ret ptr %i.d
 
 bb.e:                                             ; preds = %bb.c
@@ -2357,7 +2335,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_
   %i.g = extractvalue { i64, i64 } %i.f, 0        ; 2 uses
   %i.h = extractvalue { i64, i64 } %i.f, 1        ; 2 uses
   %i.i = tail call { ptr, i64 } @_RNvMs0_NtCs1xwejQucwHj_5alloc5allocNtB5_6Global18alloc_impl_runtimeCsiHivYpkJ4Hu_2cc(i64 %i.g, i64 %i.h, i1 zeroext false) #21 ; 2 uses
-  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 4 uses
+  %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 3 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %bb.c, label %_RNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcShE15copy_from_sliceCsiHivYpkJ4Hu_2cc.exit
 
@@ -2366,9 +2344,7 @@ bb.c:                                             ; preds = %_RNvMNtCs3oUPovFnLW
   unreachable
 
 _RNvMsq_NtCs1xwejQucwHj_5alloc4syncINtB5_3ArcShE15copy_from_sliceCsiHivYpkJ4Hu_2cc.exit: ; preds = %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtB4_5alloc6layout6LayoutNtBJ_11LayoutErrorE6unwrapCsiHivYpkJ4Hu_2cc.exit.i.i
-  store i64 1, ptr %i.j, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %i.j, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.l, ptr readonly align 1 %0, i64 %1, i1 false)
   %i.m = insertvalue { ptr, i64 } %i.i, i64 %1, 1

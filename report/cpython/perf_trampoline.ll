@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %._crit_edge
   br label %bb.j
 
 bb.g:                                             ; preds = %._crit_edge
-  %i.ao = tail call ptr @PyMem_RawCalloc(i64 noundef 1, i64 noundef 48) #10 ; 8 uses
+  %i.ao = tail call ptr @PyMem_RawCalloc(i64 noundef 1, i64 noundef 48) #10 ; 7 uses
   %i.ap = icmp eq ptr %i.ao, null
   br i1 %i.ap, label %bb.h, label %bb.i
 
@@ -219,9 +219,7 @@ bb.i:                                             ; preds = %bb.g
   %i.as = getelementptr i8, ptr %i.ao, i64 8
   store ptr %i.a, ptr %i.as, align 8, !tbaa !207
   %i.at = getelementptr i8, ptr %i.ao, i64 16
-  store i64 65536, ptr %i.at, align 8, !tbaa !219
-  %0 = getelementptr i8, ptr %i.ao, i64 24
-  store i64 65536, ptr %0, align 8, !tbaa !206
+  store <2 x i64> splat (i64 65536), ptr %i.at, align 8, !tbaa !244
   %i.au = getelementptr i8, ptr %i.ao, i64 32
   store i64 sub (i64 ptrtoint (ptr @_Py_trampoline_func_end to i64), i64 ptrtoint (ptr @_Py_trampoline_func_start to i64)), ptr %i.au, align 8, !tbaa !205
   %i.av = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2816), align 8, !tbaa !203
@@ -238,7 +236,7 @@ bb.j:                                             ; preds = %bb.f, %bb.i, %bb.h,
 declare i32 @PyCode_AddWatcher(ptr noundef) local_unnamed_addr #4
 
 ; Function Attrs: nounwind uwtable
-define internal noundef i32 @perf_trampoline_code_watcher(i32 noundef %0, ptr noundef %1) #0 !guid !244 {
+define internal noundef i32 @perf_trampoline_code_watcher(i32 noundef %0, ptr noundef %1) #0 !guid !245 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %.not = icmp ne i32 %0, 1
@@ -307,7 +305,7 @@ bb.g:                                             ; preds = %bb.a, %bb.f
 declare void @PyErr_FormatUnraisable(ptr noundef, ...) local_unnamed_addr #4
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local noundef i32 @PyUnstable_PerfTrampoline_SetPersistAfterFork(i32 noundef returned %0) local_unnamed_addr #5 !guid !245 {
+define dso_local noundef i32 @PyUnstable_PerfTrampoline_SetPersistAfterFork(i32 noundef returned %0) local_unnamed_addr #5 !guid !246 {
 bb.a:
   %i.a = sext i32 %0 to i64
   store i64 %i.a, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2880), align 8, !tbaa !223
@@ -315,7 +313,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define hidden void @_PyPerfTrampoline_AfterFork_Child(ptr dead_on_unwind noalias writable sret(%struct.PyStatus) align 8 %0) local_unnamed_addr #0 !guid !246 {
+define hidden void @_PyPerfTrampoline_AfterFork_Child(ptr dead_on_unwind noalias writable sret(%struct.PyStatus) align 8 %0) local_unnamed_addr #0 !guid !247 {
 bb.a:
   %i.a = alloca [256 x i8], align 16              ; 5 uses
   %i.b = load i64, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2880), align 8, !tbaa !223
@@ -718,7 +716,8 @@ begin_hunk_1_@llvm.assume
 !241 = !{!68, !68, i64 0}
 !242 = !{!144, !10, i64 12}
 !243 = !{!"llvm.loop.unroll.disable"}
-!244 = !{i64 2311584673975811126}
-!245 = !{i64 5050835487820782673}
-!246 = !{i64 2912580315969677876}
+!244 = !{!23, !23, i64 0}
+!245 = !{i64 2311584673975811126}
+!246 = !{i64 5050835487820782673}
+!247 = !{i64 2912580315969677876}
 end_hunk_1

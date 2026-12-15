@@ -204,11 +204,10 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 7224 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 7248 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 7232 ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 32
   br label %bb.b
 
 bb.b:                                             ; preds = %.preheader, %bb.x
@@ -344,14 +343,14 @@ bb.g:                                             ; preds = %_ZNK6icu_7813Collat
   %i.cd = tail call noundef signext i8 @_ZN6icu_7825CollationFastLatinBuilder14getCEsFromCE32ERKNS_13CollationDataEijR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(7372) %0, ptr noundef nonnull align 8 dereferenceable(140) %.025, i32 noundef %i.cc, i32 noundef %.0, ptr noundef nonnull align 4 dereferenceable(4) %2)
   %.not30 = icmp eq i8 %i.cd, 0
   %i.ce = getelementptr inbounds nuw [16 x i8], ptr %i.e, i64 %indvars.iv ; 3 uses
-  %4 = getelementptr inbounds nuw i8, ptr %i.ce, i64 8 ; 2 uses
   br i1 %.not30, label %bb.u, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
+  %3 = getelementptr inbounds nuw i8, ptr %i.ce, i64 8
   %i.cf = load i64, ptr %i.d, align 8, !tbaa !46  ; 4 uses
   store i64 %i.cf, ptr %i.ce, align 8, !tbaa !12
   %i.cg = load i64, ptr %i.f, align 8, !tbaa !47  ; 3 uses
-  store i64 %i.cg, ptr %4, align 8, !tbaa !12
+  store i64 %i.cg, ptr %3, align 8, !tbaa !12
   %i.ch = load i32, ptr %2, align 4, !tbaa !25    ; 3 uses
   %i.ci = icmp sgt i32 %i.ch, 0
   %i.cj = icmp eq i64 %i.cf, 0
@@ -495,10 +494,8 @@ _ZN6icu_7812_GLOBAL__N_112binarySearchEPKlil.exit.thread.i46: ; preds = %_ZN6icu
   br label %_ZN6icu_7825CollationFastLatinBuilder11addUniqueCEElR10UErrorCode.exit48
 
 bb.u:                                             ; preds = %bb.g
-  store i64 4311744768, ptr %i.d, align 8, !tbaa !46
-  store i64 4311744768, ptr %i.ce, align 8, !tbaa !12
-  store i64 0, ptr %i.f, align 8, !tbaa !47
-  store i64 0, ptr %4, align 8, !tbaa !12
+  store <2 x i64> <i64 4311744768, i64 0>, ptr %i.d, align 8, !tbaa !12
+  store <2 x i64> <i64 4311744768, i64 0>, ptr %i.ce, align 8, !tbaa !12
   br label %_ZN6icu_7825CollationFastLatinBuilder11addUniqueCEElR10UErrorCode.exit48
 
 _ZN6icu_7825CollationFastLatinBuilder11addUniqueCEElR10UErrorCode.exit48: ; preds = %_ZN6icu_7812_GLOBAL__N_112binarySearchEPKlil.exit.thread.i46, %_ZN6icu_7812_GLOBAL__N_112binarySearchEPKlil.exit.i44, %_ZN6icu_7825CollationFastLatinBuilder11addUniqueCEElR10UErrorCode.exit, %bb.u
@@ -516,8 +513,7 @@ bb.v:                                             ; preds = %_ZN6icu_7825Collati
 bb.w:                                             ; preds = %bb.v
   %i.eo = load i64, ptr %i.f, align 8, !tbaa !47
   tail call void @_ZN6icu_7825CollationFastLatinBuilder19addContractionEntryEillR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(7372) %0, i32 noundef 511, i64 noundef %i.el, i64 noundef %i.eo, ptr noundef nonnull align 4 dereferenceable(4) %2)
-  store i64 6442450944, ptr %i.e, align 8, !tbaa !12
-  store i64 0, ptr %3, align 8, !tbaa !12
+  store <2 x i64> <i64 6442450944, i64 0>, ptr %i.e, align 8, !tbaa !12
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.w, %bb.v, %_ZN6icu_7825CollationFastLatinBuilder11addUniqueCEElR10UErrorCode.exit48

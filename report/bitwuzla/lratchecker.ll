@@ -204,13 +204,9 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(65) %i.i, i8 0, i64 65, i1 false), !tbaa !35
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.j, i8 0, i64 96, i1 false), !tbaa !35
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.k, i8 0, i64 24, i1 false), !tbaa !30
-  store i64 -7964744663189004623, ptr %i.l, align 8, !tbaa !30
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 296
-  store i64 4159066171780167021, ptr %2, align 8, !tbaa !30
+  store <2 x i64> <i64 -7964744663189004623, i64 4159066171780167021>, ptr %i.l, align 8, !tbaa !30
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 304
-  store i64 7615522811268512075, ptr %i.m, align 8, !tbaa !30
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 312
-  store i64 -6817952583752890241, ptr %3, align 8, !tbaa !30
+  store <2 x i64> <i64 7615522811268512075, i64 -6817952583752890241>, ptr %i.m, align 8, !tbaa !30
   %.not = icmp eq ptr %1, null
   br i1 %.not, label %bb.c, label %bb.b
 
