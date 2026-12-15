@@ -205,10 +205,9 @@ _ZN7testing8internal12GetElementOrIiEET_RKSt6vectorIS2_SaIS2_EEiS2_.exit.i24: ; 
   %i.dj = ptrtoint ptr %i.dh to i64
   %i.dk = ptrtoint ptr %i.di to i64
   %i.dl = sub i64 %i.dj, %i.dk
-  %1 = lshr exact i64 %i.dl, 3
-  %2 = trunc i64 %1 to i32
-  %3 = trunc nuw i64 %indvars.iv.next55 to i32
-  %i.dm = icmp slt i32 %3, %2
+  %1 = shl i64 %i.dl, 29
+  %2 = ashr i64 %1, 32
+  %i.dm = icmp slt i64 %indvars.iv.next55, %2
   br i1 %i.dm, label %_ZN7testing8internal12GetElementOrIiEET_RKSt6vectorIS2_SaIS2_EEiS2_.exit.i24, label %.loopexit, !llvm.loop !1092
 
 _ZNK7testing10TestResult6FailedEv.exit.thread:    ; preds = %bb.j, %_ZN7testing8internal12GetElementOrIiEET_RKSt6vectorIS2_SaIS2_EEiS2_.exit.i21, %_ZN7testing8internal12GetElementOrIiEET_RKSt6vectorIS2_SaIS2_EEiS2_.exit.i
@@ -611,10 +610,9 @@ _ZN7testing8internal12GetElementOrIiEET_RKSt6vectorIS2_SaIS2_EEiS2_.exit.i62: ; 
   %i.hz = ptrtoint ptr %i.hx to i64
   %i.ia = ptrtoint ptr %i.hy to i64
   %i.ib = sub i64 %i.hz, %i.ia
-  %2 = lshr exact i64 %i.ib, 3
-  %3 = trunc i64 %2 to i32
-  %4 = trunc nuw i64 %indvars.iv.next138 to i32
-  %i.ic = icmp slt i32 %4, %3
+  %2 = shl i64 %i.ib, 29
+  %3 = ashr i64 %2, 32
+  %i.ic = icmp slt i64 %indvars.iv.next138, %3
   br i1 %i.ic, label %_ZN7testing8internal12GetElementOrIiEET_RKSt6vectorIS2_SaIS2_EEiS2_.exit.i62, label %.loopexit, !llvm.loop !1478
 
 bb.ad:                                            ; preds = %_ZN7testing8internal12GetElementOrIiEET_RKSt6vectorIS2_SaIS2_EEiS2_.exit.i, %_ZN7testing8internal12GetElementOrIiEET_RKSt6vectorIS2_SaIS2_EEiS2_.exit.i59
@@ -1017,8 +1015,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #56
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.ak = load i32, ptr %0, align 4, !tbaa !72
-  %3 = zext i32 %i.ak to i64
-  %.not = icmp eq i64 %indvars.iv.next, %3
+  %3 = trunc nsw i64 %indvars.iv.next to i32
+  %.not = icmp eq i32 %i.ak, %3
   br i1 %.not, label %._crit_edge, label %bb.h, !llvm.loop !1555
 
 bb.l:                                             ; preds = %bb.k
@@ -1192,8 +1190,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #56
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.ak = load i32, ptr %0, align 4, !tbaa !72
-  %3 = zext i32 %i.ak to i64
-  %.not = icmp eq i64 %indvars.iv.next, %3
+  %3 = trunc nsw i64 %indvars.iv.next to i32
+  %.not = icmp eq i32 %i.ak, %3
   br i1 %.not, label %._crit_edge, label %bb.h, !llvm.loop !1556
 
 bb.l:                                             ; preds = %bb.k

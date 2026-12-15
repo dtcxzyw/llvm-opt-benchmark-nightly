@@ -205,8 +205,8 @@ bb.fi:                                            ; preds = %bb.fh
   call void @llvm.lifetime.end.p0(ptr nonnull %153) #29
   %indvars.iv.next.i73 = add nuw nsw i64 %indvars.iv.i72, 2 ; 2 uses
   %i.aha = load i32, ptr @_ZZL29ShowExampleAppCustomRenderingPbE6points, align 8, !tbaa !287
-  %173 = trunc nuw i64 %indvars.iv.next.i73 to i32
-  %174 = icmp sgt i32 %i.aha, %173
+  %173 = sext i32 %i.aha to i64
+  %174 = icmp slt i64 %indvars.iv.next.i73, %173
   br i1 %174, label %.lr.ph40.i, label %._crit_edge41.i, !llvm.loop !268
 
 bb.fj:                                            ; preds = %._crit_edge41.i, %bb.dq
@@ -609,13 +609,12 @@ bb.a:
   br label %bb.c
 
 bb.b:                                             ; preds = %_ZN17ExampleAppConsole7StricmpEPKcS1_.exit
-  %2 = trunc nuw i64 %i.o to i32
-  %i.n = icmp sgt i32 %2, 0
+  %i.n = icmp sgt i64 %.in, 1
   br i1 %i.n, label %bb.c, label %.loopexit, !llvm.loop !489
 
 bb.c:                                             ; preds = %.lr.ph112, %bb.b
-  %.in = phi i64 [ %i.f, %.lr.ph112 ], [ %i.o, %bb.b ]
-  %i.o = add nsw i64 %.in, -1                     ; 4 uses
+  %.in = phi i64 [ %i.f, %.lr.ph112 ], [ %i.o, %bb.b ] ; 2 uses
+  %i.o = add nsw i64 %.in, -1                     ; 3 uses
   %i.p = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %i.o
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !102  ; 3 uses
   %i.r = load i8, ptr %i.q, align 1, !tbaa !76    ; 2 uses
@@ -1018,7 +1017,7 @@ _ZNK8ImVectorIjE14_grow_capacityEi.exit.i136:     ; preds = %bb.bx
   %i.je = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
   %i.jf = lshr i32 %i.je, 1
   %i.jg = add nuw nsw i32 %i.jf, %i.je
-  %i.jh = trunc nuw i64 %i.jd to i32
+  %i.jh = trunc nsw i64 %i.jd to i32
   %i.ji = call noundef i32 @llvm.smax.i32(i32 %i.jg, i32 %i.jh) ; 3 uses
   %i.jj = zext nneg i32 %i.ji to i64
   %i.jk = shl nuw nsw i64 %i.jj, 2

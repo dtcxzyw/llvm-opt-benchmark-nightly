@@ -204,9 +204,9 @@ bb.q:                                             ; preds = %bb.q, %.lr.ph268.us
   br i1 %exitcond325.not, label %.loopexit247, label %.preheader246, !llvm.loop !153
 
 .loopexit247:                                     ; preds = %.split, %.split.us.us, %.thread377, %.loopexit249, %bb.l
-  %.0201381 = phi i32 [ %i.cx, %.thread377 ], [ %.0201380387, %.split.us.us ], [ %i.cr, %bb.l ], [ %.0201380387, %.loopexit249 ], [ %.0201380387, %.split ] ; 5 uses
+  %.0201381 = phi i32 [ %i.cx, %.thread377 ], [ %.0201380387, %.split.us.us ], [ %i.cr, %bb.l ], [ %.0201380387, %.loopexit249 ], [ %.0201380387, %.split ] ; 4 uses
   %i.gm = getelementptr inbounds nuw i8, ptr %i.b, i64 176 ; 3 uses
-  %i.gn = sext i32 %.0201381 to i64               ; 2 uses
+  %i.gn = sext i32 %.0201381 to i64               ; 3 uses
   %i.go = getelementptr inbounds [8 x i8], ptr %i.gm, i64 %i.gn
   %i.gp = load ptr, ptr %i.go, align 8, !tbaa !67
   tail call void @N_VScale(double noundef 1.000000e+00, ptr noundef %i.gp, ptr noundef %2) #7
@@ -226,7 +226,6 @@ bb.q:                                             ; preds = %bb.q, %.lr.ph268.us
 .lr.ph280:                                        ; preds = %.preheader244
   %i.gu = getelementptr inbounds nuw i8, ptr %i.b, i64 272
   %i.gv = getelementptr inbounds nuw i8, ptr %i.b, i64 224
-  %6 = zext nneg i32 %.0201381 to i64
   %wide.trip.count347 = zext nneg i32 %.fr297 to i64
   br label %bb.s
 
@@ -247,7 +246,7 @@ bb.r:                                             ; preds = %.lr.ph274, %bb.r
   br i1 %i.hb, label %bb.s, label %._crit_edge281, !llvm.loop !155
 
 bb.s:                                             ; preds = %.lr.ph280, %.loopexit243
-  %indvars.iv349 = phi i64 [ %6, %.lr.ph280 ], [ %indvars.iv.next350, %.loopexit243 ] ; 2 uses
+  %indvars.iv349 = phi i64 [ %i.gn, %.lr.ph280 ], [ %indvars.iv.next350, %.loopexit243 ] ; 2 uses
   %indvars.iv.next350 = add nsw i64 %indvars.iv349, -1 ; 4 uses
   %i.hc = getelementptr inbounds nuw [8 x i8], ptr %i.gu, i64 %indvars.iv.next350
   %i.hd = load double, ptr %i.hc, align 8, !tbaa !71
