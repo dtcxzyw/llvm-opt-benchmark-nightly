@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.not.i.i.i, label %bb.g, label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit.i.i
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit.i.i: ; preds = %.noexc
-  %i.r = invoke fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %3, ptr noundef %i.q, i32 noundef 0)
+  %i.r = invoke fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %3, ptr noundef nonnull %i.q, i32 noundef 0)
           to label %.noexc20 unwind label %bb.f, !inline_history !39 ; 3 uses
 
 .noexc20:                                         ; preds = %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit.i.i
@@ -608,7 +608,7 @@ bb.v:                                             ; preds = %.thread.thread98
   br i1 %.not.i50.i, label %.thread64, label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit.i
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit.i: ; preds = %bb.v
-  %i.dc = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef %i.db, i32 noundef 0), !inline_history !685 ; 2 uses
+  %i.dc = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef nonnull %i.db, i32 noundef 0), !inline_history !685 ; 2 uses
   store i64 %i.cp, ptr %i.co, align 8, !tbaa !242
   %.not30.i = icmp eq ptr %i.dc, null
   br i1 %.not30.i, label %.thread64, label %bb.w
@@ -988,7 +988,7 @@ bb.bi:                                            ; preds = %bb.bh
   br i1 %.not.i72.i, label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser24parse_primary_expressionEv.exit.thread87, label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit75.i
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit75.i: ; preds = %bb.bi
-  %i.hv = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef %i.hu, i32 noundef 0), !inline_history !685 ; 4 uses
+  %i.hv = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef nonnull %i.hu, i32 noundef 0), !inline_history !685 ; 4 uses
   store i64 %i.hq, ptr %i.hm, align 8, !tbaa !242
   %.not28.not.i = icmp eq ptr %i.hv, null
   br i1 %.not28.not.i, label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser24parse_primary_expressionEv.exit.thread87, label %bb.bj
@@ -1130,7 +1130,7 @@ bb.bs:                                            ; preds = %bb.bq
   br i1 %.not.i48, label %.thread64, label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit: ; preds = %bb.bs
-  %i.jv = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef %i.ju, i32 noundef 0), !inline_history !692 ; 2 uses
+  %i.jv = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef nonnull %i.ju, i32 noundef 0), !inline_history !692 ; 2 uses
   store i64 %i.io, ptr %i.ik, align 8, !tbaa !242
   %.not18.i = icmp eq ptr %i.jv, null
   br i1 %.not18.i, label %.thread64, label %bb.bt
@@ -1334,7 +1334,7 @@ bb.co:                                            ; preds = %bb.cm
   br i1 %.not.i186, label %.thread64, label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit188
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit188: ; preds = %bb.co
-  %i.mo = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef %i.mn, i32 noundef 7), !inline_history !39 ; 2 uses
+  %i.mo = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef nonnull %i.mn, i32 noundef 7), !inline_history !39 ; 2 uses
   store i64 %i.mb, ptr %i.ma, align 8, !tbaa !242
   %.not = icmp eq ptr %i.mo, null
   br i1 %.not, label %.thread64, label %bb.cp
@@ -1401,7 +1401,7 @@ bb.cv:                                            ; preds = %bb.a
 }
 
 ; Function Attrs: mustprogress uwtable
-define internal fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef nonnull %1, i32 noundef range(i32 0, -2147483648) %2) unnamed_addr #6 align 2 {
+define internal fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef %1, i32 noundef range(i32 0, -2147483648) %2) unnamed_addr #6 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
   %i.b = tail call fastcc { i64, i32 } @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser11binary_op_t5parseERNS1_11xpath_lexerE(ptr noundef nonnull align 8 dereferenceable(36) %i.a) ; 2 uses
@@ -1462,7 +1462,7 @@ bb.e:                                             ; preds = %bb.d
 .lr.ph:                                           ; preds = %bb.e, %bb.f
   %.sroa.5.069 = phi i32 [ %.sroa.5.0, %bb.f ], [ %.sroa.5.066, %bb.e ]
   %.04068 = phi ptr [ %i.y, %bb.f ], [ %i.s, %bb.e ]
-  %i.y = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef %.04068, i32 noundef %.sroa.5.069) ; 3 uses
+  %i.y = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef nonnull %.04068, i32 noundef %.sroa.5.069) ; 3 uses
   %.not52 = icmp eq ptr %i.y, null
   br i1 %.not52, label %.critedge, label %bb.f
 
@@ -1865,7 +1865,7 @@ bb.ce:                                            ; preds = %bb.cc
   br i1 %.not.i102, label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeENS1_10ast_type_tEPNS1_14xpath_ast_nodeENS1_6axis_tENS1_10nodetest_tEPKc.exit, label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser16parse_expressionEi.exit: ; preds = %bb.ce
-  %i.ly = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef %i.lx, i32 noundef 0), !inline_history !39 ; 2 uses
+  %i.ly = tail call fastcc noundef ptr @_ZN4pugi4impl12_GLOBAL__N_112xpath_parser20parse_expression_recEPNS1_14xpath_ast_nodeEi(ptr noundef nonnull align 8 dereferenceable(112) %0, ptr noundef nonnull %i.lx, i32 noundef 0), !inline_history !39 ; 2 uses
   store i64 %i.lb, ptr %i.kx, align 8, !tbaa !242
   %.not46 = icmp eq ptr %i.ly, null
   br i1 %.not46, label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeENS1_10ast_type_tEPNS1_14xpath_ast_nodeENS1_6axis_tENS1_10nodetest_tEPKc.exit, label %bb.cf

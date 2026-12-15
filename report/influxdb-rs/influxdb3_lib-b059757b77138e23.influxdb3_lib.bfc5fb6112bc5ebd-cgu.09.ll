@@ -202,7 +202,7 @@ bb.y:                                             ; preds = %bb.i
   %i.cv = icmp eq i32 %bcmp53, 0
   br i1 %i.cv, label %bb.aa, label %.thread146
 
-.thread146:                                       ; preds = %_RNvXs8_NtNtCs4NRVxsYgnAr_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.i, %bb.a, %bb.f, %bb.m, %bb.k, %bb.o, %bb.u, %bb.w, %bb.s, %bb.y
+.thread146:                                       ; preds = %bb.a, %_RNvXs8_NtNtCs4NRVxsYgnAr_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB9_5slice5index10SliceIndexeE3get.exit.i, %bb.f, %bb.m, %bb.k, %bb.o, %bb.u, %bb.w, %bb.s, %bb.y
   tail call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #32
   %i.cw = tail call noundef dereferenceable_or_null(1) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 0, 1945) 1, i64 noundef range(i64 1, 17) 1) #32 ; 3 uses
   %i.cx = icmp eq ptr %i.cw, null

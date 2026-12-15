@@ -205,9 +205,6 @@ bb.a:
   %i.ad = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   %i.ae = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %3 = load i32, ptr %i.af, align 4
-  %4 = and i32 %3, 4096
-  %.not16.i = icmp eq i32 %4, 0                   ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
@@ -322,6 +319,9 @@ _ZNK6ImPlot8GetterXYINS_10IndexerIdxIdEENS_10IndexerLinEEclIiEE11ImPlotPointT_.e
   %i.ck = load double, ptr %i.ae, align 8, !tbaa !1553
   %i.cl = tail call noundef double @llvm.fmuladd.f64(double %i.cj, double %i.bj, double %i.ck)
   %i.cm = fadd double %i.z, %i.cl                 ; 10 uses
+  %3 = load i32, ptr %i.af, align 4, !tbaa !1539
+  %4 = and i32 %3, 4096
+  %.not16.i = icmp eq i32 %4, 0                   ; 2 uses
   br i1 %.not16.i, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %_ZNK6ImPlot8GetterXYINS_10IndexerIdxIdEENS_10IndexerLinEEclIiEE11ImPlotPointT_.exit

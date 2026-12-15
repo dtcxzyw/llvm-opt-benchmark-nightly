@@ -205,7 +205,7 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %i.cc, label %bb.af, label %bb.am
 
 bb.af:                                            ; preds = %bb.ae
-  %i.cd = call fastcc i32 @obj_equivalent(ptr noundef nonnull %i.bx, ptr noundef %.141.3)
+  %i.cd = call fastcc i32 @obj_equivalent(ptr noundef nonnull %i.bx, ptr noundef nonnull %.141.3)
   %.not66 = icmp eq i32 %i.cd, 0
   %spec.select = select i1 %.not66, i32 0, i32 %i.bz
   br label %bb.am
@@ -608,7 +608,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 declare ptr @OBJ_dup(ptr noundef) local_unnamed_addr #4
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc range(i32 0, 2) i32 @obj_equivalent(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #7 {
+define internal fastcc range(i32 0, 2) i32 @obj_equivalent(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #7 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 20
   %i.b = load i32, ptr %i.a, align 4, !tbaa !27   ; 2 uses

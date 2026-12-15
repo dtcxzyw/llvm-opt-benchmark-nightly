@@ -206,7 +206,7 @@ bb.o:                                             ; preds = %_ZL12mi_page_initP9
 }
 
 ; Function Attrs: mustprogress nofree noinline norecurse nosync nounwind memory(write, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc void @_ZL24mi_page_free_list_extendP9mi_page_smmP10mi_stats_s(ptr nofree noundef nonnull captures(none) %0, i64 noundef %1, i64 noundef range(i64 0, 4097) %2) unnamed_addr #47 {
+define internal fastcc void @_ZL24mi_page_free_list_extendP9mi_page_smmP10mi_stats_s(ptr nofree noundef captures(none) %0, i64 noundef %1, i64 noundef range(i64 0, 4097) %2) unnamed_addr #47 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 48
   %.val = load ptr, ptr %i.a, align 8, !tbaa !59  ; 2 uses

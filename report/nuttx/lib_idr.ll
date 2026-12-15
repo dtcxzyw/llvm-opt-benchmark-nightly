@@ -164,9 +164,9 @@ idr_tree_s_RB_FIND.exit:                          ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %.03.i, i64 40 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8
   store ptr null, ptr %i.g, align 8
-  %i.i = tail call fastcc ptr @idr_tree_s_RB_REMOVE(ptr noundef nonnull %i.b, ptr noundef %.03.i) #12 ; 0 uses
+  %i.i = tail call fastcc ptr @idr_tree_s_RB_REMOVE(ptr noundef nonnull %i.b, ptr noundef nonnull %.03.i) #12 ; 0 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 48
-  tail call fastcc void @idr_tree_s_RB_INSERT(ptr noundef nonnull %i.j, ptr noundef %.03.i) #12
+  tail call fastcc void @idr_tree_s_RB_INSERT(ptr noundef nonnull %i.j, ptr noundef nonnull %.03.i) #12
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.d, %bb.a, %idr_tree_s_RB_FIND.exit
@@ -176,7 +176,7 @@ idr_tree_s_RB_FIND.exit:                          ; preds = %bb.b
 }
 
 ; Function Attrs: nofree norecurse noredzone nosync nounwind optsize memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc noundef nonnull ptr @idr_tree_s_RB_REMOVE(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull readonly returned captures(address, ret: address, provenance) %1) unnamed_addr #4 {
+define internal fastcc noundef ptr @idr_tree_s_RB_REMOVE(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly returned captures(address, ret: address, provenance) %1) unnamed_addr #4 {
 bb.a:
   %i.a = load ptr, ptr %1, align 8                ; 2 uses
   %i.b = icmp eq ptr %i.a, null
@@ -579,7 +579,7 @@ idr_tree_s_RB_REMOVE_COLOR.exit:                  ; preds = %.critedge.thread.i,
 }
 
 ; Function Attrs: nofree norecurse noredzone nosync nounwind optsize memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc void @idr_tree_s_RB_INSERT(ptr nofree noundef captures(none) %0, ptr noundef nonnull %1) unnamed_addr #4 {
+define internal fastcc void @idr_tree_s_RB_INSERT(ptr nofree noundef captures(none) %0, ptr noundef %1) unnamed_addr #4 {
 bb.a:
   %.02634 = load ptr, ptr %0, align 8             ; 2 uses
   %.not35 = icmp eq ptr %.02634, null
@@ -946,7 +946,7 @@ idr_tree_s_RB_MINMAX.exit:                        ; preds = %bb.d, %bb.e
   br i1 %.not, label %.critedge, label %bb.e
 
 bb.e:                                             ; preds = %idr_tree_s_RB_MINMAX.exit
-  %i.h = tail call fastcc ptr @idr_tree_s_RB_NEXT(ptr noundef %.0) #12
+  %i.h = tail call fastcc ptr @idr_tree_s_RB_NEXT(ptr noundef nonnull %.0) #12
   %i.i = getelementptr inbounds nuw i8, ptr %.0, i64 32
   %i.j = load i32, ptr %i.i, align 8              ; 2 uses
   %.not53 = icmp ult i32 %i.j, %i.f
@@ -956,13 +956,13 @@ bb.e:                                             ; preds = %idr_tree_s_RB_MINMA
 
 bb.f:                                             ; preds = %bb.e
   %i.k = getelementptr inbounds nuw i8, ptr %.0, i64 32
-  %i.l = tail call fastcc ptr @idr_tree_s_RB_REMOVE(ptr noundef nonnull %i.g, ptr noundef %.0) #12 ; 0 uses
+  %i.l = tail call fastcc ptr @idr_tree_s_RB_REMOVE(ptr noundef nonnull %i.g, ptr noundef nonnull %.0) #12 ; 0 uses
   %i.m = getelementptr inbounds nuw i8, ptr %.0, i64 40
   store ptr %1, ptr %i.m, align 8
   %i.n = load i32, ptr %i.k, align 8
   store i32 %i.n, ptr %2, align 4
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call fastcc void @idr_tree_s_RB_INSERT(ptr noundef nonnull %i.o, ptr noundef %.0) #12
+  tail call fastcc void @idr_tree_s_RB_INSERT(ptr noundef nonnull %i.o, ptr noundef nonnull %.0) #12
   br label %._crit_edge
 
 .critedge:                                        ; preds = %idr_tree_s_RB_MINMAX.exit
@@ -1066,7 +1066,7 @@ bb.o:                                             ; preds = %idr_tree_s_RB_FIND.
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ag, i64 40
   store ptr %1, ptr %i.aj, align 8
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call fastcc void @idr_tree_s_RB_INSERT(ptr noundef nonnull %i.ak, ptr noundef %i.ag) #12
+  tail call fastcc void @idr_tree_s_RB_INSERT(ptr noundef nonnull %i.ak, ptr noundef nonnull %i.ag) #12
   %i.al = load i32, ptr %2, align 4
   store i32 %i.al, ptr %i.p, align 8
   br label %._crit_edge
@@ -1078,7 +1078,7 @@ bb.o:                                             ; preds = %idr_tree_s_RB_FIND.
 }
 
 ; Function Attrs: nofree norecurse noredzone nosync nounwind optsize memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc ptr @idr_tree_s_RB_NEXT(ptr nofree noundef nonnull readonly captures(address) %0) unnamed_addr #5 {
+define internal fastcc ptr @idr_tree_s_RB_NEXT(ptr nofree noundef readonly captures(address) %0) unnamed_addr #5 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8              ; 2 uses
@@ -1193,8 +1193,8 @@ idr_tree_s_RB_MINMAX.exit.preheader:              ; preds = %bb.b
 
 idr_tree_s_RB_MINMAX.exit:                        ; preds = %idr_tree_s_RB_MINMAX.exit.preheader, %idr_tree_s_RB_MINMAX.exit
   %.027 = phi ptr [ %i.c, %idr_tree_s_RB_MINMAX.exit ], [ %.0.i, %idr_tree_s_RB_MINMAX.exit.preheader ] ; 3 uses
-  %i.c = tail call fastcc ptr @idr_tree_s_RB_NEXT(ptr noundef %.027) #12 ; 2 uses
-  %i.d = tail call fastcc ptr @idr_tree_s_RB_REMOVE(ptr noundef nonnull %i.b, ptr noundef %.027) #12 ; 0 uses
+  %i.c = tail call fastcc ptr @idr_tree_s_RB_NEXT(ptr noundef nonnull %.027) #12 ; 2 uses
+  %i.d = tail call fastcc ptr @idr_tree_s_RB_REMOVE(ptr noundef nonnull %i.b, ptr noundef nonnull %.027) #12 ; 0 uses
   tail call void @free(ptr noundef nonnull %.027) #12
   %.not = icmp eq ptr %i.c, null
   br i1 %.not, label %.critedge, label %idr_tree_s_RB_MINMAX.exit, !llvm.loop !19
@@ -1216,8 +1216,8 @@ idr_tree_s_RB_MINMAX.exit25.preheader:            ; preds = %bb.c
 
 idr_tree_s_RB_MINMAX.exit25:                      ; preds = %idr_tree_s_RB_MINMAX.exit25.preheader, %idr_tree_s_RB_MINMAX.exit25
   %.129 = phi ptr [ %i.f, %idr_tree_s_RB_MINMAX.exit25 ], [ %.0.i22, %idr_tree_s_RB_MINMAX.exit25.preheader ] ; 3 uses
-  %i.f = tail call fastcc ptr @idr_tree_s_RB_NEXT(ptr noundef %.129) #12 ; 2 uses
-  %i.g = tail call fastcc ptr @idr_tree_s_RB_REMOVE(ptr noundef nonnull %i.e, ptr noundef %.129) #12 ; 0 uses
+  %i.f = tail call fastcc ptr @idr_tree_s_RB_NEXT(ptr noundef nonnull %.129) #12 ; 2 uses
+  %i.g = tail call fastcc ptr @idr_tree_s_RB_REMOVE(ptr noundef nonnull %i.e, ptr noundef nonnull %.129) #12 ; 0 uses
   tail call void @free(ptr noundef nonnull %.129) #12
   %.not20 = icmp eq ptr %i.f, null
   br i1 %.not20, label %.critedge2, label %idr_tree_s_RB_MINMAX.exit25, !llvm.loop !20

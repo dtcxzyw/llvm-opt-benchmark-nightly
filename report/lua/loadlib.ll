@@ -204,7 +204,7 @@ findfile.exit:                                    ; preds = %bb.a, %.split11.i
   br i1 %i.g, label %checkload.exit, label %bb.b
 
 bb.b:                                             ; preds = %findfile.exit
-  %i.h = tail call fastcc i32 @loadfunc(ptr noundef %0, ptr noundef %i.f, ptr noundef %i.a)
+  %i.h = tail call fastcc i32 @loadfunc(ptr noundef %0, ptr noundef nonnull %i.f, ptr noundef %i.a)
   %.not = icmp eq i32 %i.h, 0
   br i1 %.not, label %bb.c, label %bb.d, !prof !19
 
@@ -252,7 +252,7 @@ findfile.exit:                                    ; preds = %bb.b, %.split11.i
   br i1 %i.n, label %bb.g, label %bb.c
 
 bb.c:                                             ; preds = %findfile.exit
-  %i.o = tail call fastcc i32 @loadfunc(ptr noundef %0, ptr noundef %i.m, ptr noundef nonnull %i.a)
+  %i.o = tail call fastcc i32 @loadfunc(ptr noundef %0, ptr noundef nonnull %i.m, ptr noundef nonnull %i.a)
   switch i32 %i.o, label %bb.d [
     i32 0, label %bb.f
     i32 2, label %bb.e
@@ -286,7 +286,7 @@ declare i32 @luaL_loadfilex(ptr noundef, ptr noundef, ptr noundef) local_unnamed
 declare i32 @luaL_error(ptr noundef, ptr noundef, ...) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 3) i32 @loadfunc(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %2) unnamed_addr #0 {
+define internal fastcc range(i32 0, 3) i32 @loadfunc(ptr noundef %0, ptr noundef %1, ptr noundef %2) unnamed_addr #0 {
 bb.a:
   %i.a = tail call ptr @luaL_gsub(ptr noundef %0, ptr noundef %2, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.31) #7 ; 4 uses
   %i.b = tail call ptr @strchr(ptr noundef nonnull dereferenceable(1) %i.a, i32 noundef 45) #8 ; 3 uses
@@ -299,7 +299,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = sub i64 %i.c, %i.d
   %i.f = tail call ptr @lua_pushlstring(ptr noundef %0, ptr noundef nonnull %i.a, i64 noundef %i.e) #7
   %i.g = tail call ptr (ptr, ptr, ...) @lua_pushfstring(ptr noundef %0, ptr noundef nonnull @.str.33, ptr noundef %i.f) #7
-  %i.h = tail call fastcc i32 @lookforfunc(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %i.g) ; 2 uses
+  %i.h = tail call fastcc i32 @lookforfunc(ptr noundef %0, ptr noundef %1, ptr noundef %i.g) ; 2 uses
   %.not26 = icmp eq i32 %i.h, 2
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   br i1 %.not26, label %bb.c, label %bb.d
@@ -307,7 +307,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.a
   %.1 = phi ptr [ %i.i, %bb.b ], [ %i.a, %bb.a ]
   %i.j = tail call ptr (ptr, ptr, ...) @lua_pushfstring(ptr noundef %0, ptr noundef nonnull @.str.33, ptr noundef nonnull %.1) #7
-  %i.k = tail call fastcc i32 @lookforfunc(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %i.j)
+  %i.k = tail call fastcc i32 @lookforfunc(ptr noundef %0, ptr noundef %1, ptr noundef %i.j)
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c
