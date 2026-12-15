@@ -202,7 +202,7 @@ bb.aq:                                            ; preds = %bb.ap
 .lr.ph.i100:                                      ; preds = %bb.aq, %printoption.exit.i
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %printoption.exit.i ], [ 0, %bb.aq ] ; 7 uses
   %.in.i = phi i64 [ %i.fc, %printoption.exit.i ], [ %i.fb, %bb.aq ]
-  %.0211.i = phi i32 [ %.1.i101, %printoption.exit.i ], [ -1, %bb.aq ] ; 32 uses
+  %.0211.i = phi i32 [ %.1.i101, %printoption.exit.i ], [ -1, %bb.aq ] ; 30 uses
   %i.fc = add nsw i64 %.in.i, -1                  ; 2 uses
   %i.fd = getelementptr inbounds nuw i8, ptr %i.s, i64 %indvars.iv.i
   %i.fe = load i8, ptr %i.fd, align 1, !tbaa !76  ; 62 uses
@@ -229,12 +229,10 @@ bb.as:                                            ; preds = %bb.ar
   br i1 %i.fh, label %bb.at, label %printoption.exit.i
 
 bb.at:                                            ; preds = %bb.as
-  %i.fi = zext nneg i32 %.0211.i to i64
+  %i.fi = zext nneg i32 %.0211.i to i64           ; 2 uses
   %i.fj = getelementptr inbounds nuw i8, ptr %i.s, i64 %i.fi
-  %3 = trunc nuw nsw i64 %indvars.iv.i to i32
-  %4 = sub nsw i32 %3, %.0211.i
-  %5 = sext i32 %4 to i64
-  %i.fk = call i32 @Curl_client_write(ptr noundef %0, i32 noundef 1, ptr noundef nonnull %i.fj, i64 noundef %5) #8 ; 2 uses
+  %3 = sub nsw i64 %indvars.iv.i, %i.fi
+  %i.fk = call i32 @Curl_client_write(ptr noundef %0, i32 noundef 1, ptr noundef nonnull %i.fj, i64 noundef %3) #8 ; 2 uses
   %.not129.i = icmp eq i32 %i.fk, 0
   br i1 %.not129.i, label %printoption.exit.i, label %.thread
 
@@ -256,12 +254,10 @@ bb.aw:                                            ; preds = %bb.av
   br i1 %i.fn, label %bb.ax, label %printoption.exit.i
 
 bb.ax:                                            ; preds = %bb.aw
-  %i.fo = zext nneg i32 %.0211.i to i64
+  %i.fo = zext nneg i32 %.0211.i to i64           ; 2 uses
   %i.fp = getelementptr inbounds nuw i8, ptr %i.s, i64 %i.fo
-  %6 = trunc nuw nsw i64 %indvars.iv.i to i32
-  %7 = sub nsw i32 %6, %.0211.i
-  %8 = sext i32 %7 to i64
-  %i.fq = call i32 @Curl_client_write(ptr noundef %0, i32 noundef 1, ptr noundef nonnull %i.fp, i64 noundef %8) #8 ; 2 uses
+  %4 = sub nsw i64 %indvars.iv.i, %i.fo
+  %i.fq = call i32 @Curl_client_write(ptr noundef %0, i32 noundef 1, ptr noundef nonnull %i.fp, i64 noundef %4) #8 ; 2 uses
   %.not128.i = icmp eq i32 %i.fq, 0
   br i1 %.not128.i, label %printoption.exit.i, label %.thread
 
@@ -664,7 +660,7 @@ printoption.exit.i:                               ; preds = %bb.iy, %bb.hx, %bb.
   br i1 %i.wf, label %bb.iz, label %telrcv.exit
 
 bb.iz:                                            ; preds = %._crit_edge.i
-  %i.wg = trunc nuw i64 %i.fb to i32
+  %i.wg = trunc nuw nsw i64 %i.fb to i32
   %i.wh = zext nneg i32 %.1.i101 to i64
   %i.wi = getelementptr inbounds nuw i8, ptr %i.s, i64 %i.wh
   %i.wj = sub nsw i32 %i.wg, %.1.i101

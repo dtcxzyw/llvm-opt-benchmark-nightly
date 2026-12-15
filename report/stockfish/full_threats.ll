@@ -49,7 +49,6 @@ bb.a:
   %i.m = shl i8 %0, 3
   %i.n = sext i8 %i.m to i32                      ; 6 uses
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 512 ; 6 uses
-  %3 = zext i32 %i.n to i64
   %i.p = zext i32 %i.n to i64
   %i.q = zext i32 %i.n to i64
   br label %bb.c
@@ -75,7 +74,7 @@ bb.d:                                             ; preds = %.loopexit83
 
 bb.e:                                             ; preds = %bb.c, %.loopexit83
   %indvars.iv = phi i64 [ 1, %bb.c ], [ %indvars.iv.next, %.loopexit83 ] ; 6 uses
-  %i.x = add nuw nsw i64 %indvars.iv, %i.w        ; 3 uses
+  %i.x = add nuw i64 %indvars.iv, %i.w            ; 3 uses
   %i.y = load i64, ptr %i.u, align 8, !tbaa !17
   %i.z = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %indvars.iv
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !17
@@ -89,10 +88,13 @@ bb.e:                                             ; preds = %bb.c, %.loopexit83
 
 .lr.ph90:                                         ; preds = %.preheader84
   %i.ad = getelementptr inbounds nuw [512 x i8], ptr @_ZN9Stockfish13PseudoAttacksE, i64 %indvars.iv
-  %4 = xor i64 %i.x, %3                           ; 3 uses
-  %i.ae = getelementptr inbounds nuw [128 x i8], ptr @_ZN9Stockfish4Eval4NNUE8FeaturesL10index_lut1E, i64 %4
-  %i.af = getelementptr inbounds nuw [256 x i8], ptr @_ZN9Stockfish4Eval4NNUE8FeaturesL7offsetsE, i64 %4
-  %i.ag = getelementptr inbounds nuw [4096 x i8], ptr @_ZN9Stockfish4Eval4NNUE8FeaturesL10index_lut2E, i64 %4
+  %3 = trunc i64 %i.x to i32
+  %4 = and i32 %3, 255
+  %5 = xor i32 %4, %i.n
+  %6 = zext i32 %5 to i64                         ; 3 uses
+  %i.ae = getelementptr inbounds nuw [128 x i8], ptr @_ZN9Stockfish4Eval4NNUE8FeaturesL10index_lut1E, i64 %6
+  %i.af = getelementptr inbounds nuw [256 x i8], ptr @_ZN9Stockfish4Eval4NNUE8FeaturesL7offsetsE, i64 %6
+  %i.ag = getelementptr inbounds nuw [4096 x i8], ptr @_ZN9Stockfish4Eval4NNUE8FeaturesL10index_lut2E, i64 %6
   %i.ah = trunc nuw nsw i64 %indvars.iv to i8
   br label %bb.p
 

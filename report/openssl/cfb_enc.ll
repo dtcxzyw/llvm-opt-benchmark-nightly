@@ -9,8 +9,8 @@ target triple = "x86_64-pc-linux-gnu"
 define void @DES_cfb_encrypt(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2, i64 noundef %3, ptr noundef %4, ptr nofree noundef captures(none) %5, i32 noundef %6) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca [2 x i32], align 4                ; 10 uses
-  %i.b = alloca [4 x i32], align 16               ; 18 uses
-  %i.c = sdiv i32 %2, 8                           ; 2 uses
+  %i.b = alloca [4 x i32], align 16               ; 20 uses
+  %i.c = sdiv i32 %2, 8                           ; 4 uses
   %i.d = add nsw i32 %2, 7
   %i.e = sdiv i32 %i.d, 8                         ; 5 uses
   %i.f = srem i32 %2, 8                           ; 6 uses
@@ -39,8 +39,10 @@ bb.b:                                             ; preds = %bb.a
   %i.o = getelementptr inbounds nuw i8, ptr %i.b, i64 12
   %i.p = icmp eq i32 %i.f, 0
   %i.q = sub nuw nsw i32 8, %i.f
+  %7 = zext nneg i32 %i.c to i64
+  %8 = getelementptr inbounds nuw i8, ptr %i.b, i64 %7
   %i.r = zext nneg i32 %i.c to i64
-  %i.s = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.r ; 3 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.r ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 1
   %i.u = insertelement <8 x i32> poison, i32 %i.q, i64 0
   %i.v = shufflevector <8 x i32> %i.u, <8 x i32> poison, <8 x i32> zeroinitializer
@@ -58,8 +60,10 @@ bb.b:                                             ; preds = %bb.a
   %i.ab = getelementptr inbounds nuw i8, ptr %i.b, i64 12
   %i.ac = icmp eq i32 %i.f, 0
   %i.ad = sub nuw nsw i32 8, %i.f
+  %9 = zext nneg i32 %i.c to i64
+  %10 = getelementptr inbounds nuw i8, ptr %i.b, i64 %9
   %i.ae = zext nneg i32 %i.c to i64
-  %i.af = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.ae ; 3 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.ae ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.af, i64 1
   %i.ah = insertelement <8 x i32> poison, i32 %i.ad, i64 0
   %i.ai = shufflevector <8 x i32> %i.ah, <8 x i32> poison, <8 x i32> zeroinitializer
@@ -281,7 +285,7 @@ bb.w:                                             ; preds = %bb.u
   br label %.loopexit255
 
 bb.x:                                             ; preds = %bb.w
-  %i.di = load i64, ptr %i.s, align 1             ; 3 uses
+  %i.di = load i64, ptr %8, align 1               ; 3 uses
   store i64 %i.di, ptr %i.b, align 16
   %i.dj = trunc i64 %i.di to i32
   %i.dk = lshr i64 %i.di, 32
@@ -428,7 +432,7 @@ bb.aj:                                            ; preds = %bb.ah
   br label %.loopexit
 
 bb.ak:                                            ; preds = %bb.aj
-  %i.fh = load i64, ptr %i.af, align 1            ; 3 uses
+  %i.fh = load i64, ptr %10, align 1              ; 3 uses
   store i64 %i.fh, ptr %i.b, align 16
   %i.fi = trunc i64 %i.fh to i32
   %i.fj = lshr i64 %i.fh, 32

@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.e
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 248
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !172
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.p = load i64, ptr %i.o, align 8, !tbaa !181  ; 2 uses
+  %i.p = load i64, ptr %i.o, align 8, !tbaa !181  ; 3 uses
   %.not34 = icmp eq i32 %i.b, 0
   br i1 %.not34, label %.critedge, label %.preheader.lr.ph
 
@@ -218,8 +218,9 @@ bb.g:                                             ; preds = %bb.e
   br i1 %i.r, label %.preheader.preheader, label %.critedge
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
-  %i.v = and i64 %i.p, 2147483647                 ; 2 uses
+  %i.v = and i64 %i.p, 2147483647
   %wide.trip.count39 = zext i32 %i.b to i64
+  %wide.trip.count = and i64 %i.p, 2147483647
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge
@@ -252,7 +253,7 @@ bb.h:                                             ; preds = %.preheader, %bb.h
   %i.aj = getelementptr [4 x i8], ptr %i.x, i64 %indvars.iv
   store i32 %i.ai, ptr %i.aj, align 4, !tbaa !111
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.v
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %bb.h, !llvm.loop !637
 }
 

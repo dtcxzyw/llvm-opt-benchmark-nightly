@@ -205,8 +205,8 @@ bb.e:                                             ; preds = %bb.d
   %i.dk = lshr i32 %i.di, 24                      ; 7 uses
   %i.dl = lshr i32 %i.di, 16                      ; 2 uses
   %i.dm = and i32 %i.dl, 255                      ; 3 uses
-  %i.dn = add nuw nsw i32 %i.dm, %i.dk
-  %i.do = zext nneg i32 %i.dn to i64              ; 2 uses
+  %i.dn = add nuw nsw i32 %i.dm, %i.dk            ; 2 uses
+  %i.do = zext nneg i32 %i.dn to i64
   %i.dp = getelementptr inbounds nuw [8 x i8], ptr %.0303505, i64 %i.do
   %i.dq = getelementptr inbounds nuw i8, ptr %i.dp, i64 40
   %i.dr = load i64, ptr %i.dq, align 8
@@ -384,7 +384,8 @@ la_global_kill.exit:                              ; preds = %bb.j, %la_reset_pre
 .lr.ph476:                                        ; preds = %la_global_kill.exit
   %i.gh = getelementptr inbounds nuw i8, ptr %.0303505, i64 32
   %i.gi = lshr i32 %i.di, 24
-  %i.gj = zext nneg i32 %i.gi to i64
+  %1 = zext nneg i32 %i.gi to i64
+  %i.gj = zext nneg i32 %i.dn to i64
   br label %bb.p
 
 ._crit_edge477:                                   ; preds = %bb.p, %la_global_kill.exit
@@ -447,7 +448,7 @@ la_cross_call.exit:                               ; preds = %bb.o, %._crit_edge4
   br label %bb.q
 
 bb.p:                                             ; preds = %.lr.ph476, %bb.p
-  %indvars.iv536 = phi i64 [ %i.gj, %.lr.ph476 ], [ %indvars.iv.next537, %bb.p ] ; 3 uses
+  %indvars.iv536 = phi i64 [ %1, %.lr.ph476 ], [ %indvars.iv.next537, %bb.p ] ; 3 uses
   %.3474 = phi i32 [ %.0293.lcssa, %.lr.ph476 ], [ %.4, %bb.p ]
   %i.hf = getelementptr inbounds nuw [8 x i8], ptr %i.gh, i64 %indvars.iv536
   %i.hg = load i64, ptr %i.hf, align 8
@@ -461,7 +462,7 @@ bb.p:                                             ; preds = %.lr.ph476, %bb.p
   %i.hn = select i1 %.not329, i32 0, i32 %i.hm
   %.4 = or i32 %i.hn, %.3474                      ; 2 uses
   %indvars.iv.next537 = add nuw nsw i64 %indvars.iv536, 1 ; 2 uses
-  %i.ho = icmp samesign ult i64 %indvars.iv.next537, %i.do
+  %i.ho = icmp samesign ult i64 %indvars.iv.next537, %i.gj
   br i1 %i.ho, label %bb.p, label %._crit_edge477, !llvm.loop !81
 
 .lr.ph483:                                        ; preds = %bb.v

@@ -205,7 +205,8 @@ bb.g:                                             ; preds = %bb.f
 
 ._crit_edge:                                      ; preds = %.critedge
   %i.bf = trunc nsw i64 %indvars.iv to i32
-  %i.bg = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv.next368
+  %3 = and i64 %indvars.iv.next368, 4294967295
+  %i.bg = getelementptr inbounds nuw i8, ptr %i.a, i64 %3
   store i8 0, ptr %i.bg, align 1, !tbaa !27
   %i.bh = call double @strtod(ptr noundef nonnull captures(none) %i.a, ptr noundef null) #36
   store double %i.bh, ptr %i.af, align 8, !tbaa !34
@@ -265,11 +266,12 @@ bb.k:                                             ; preds = %bb.j
 
 ._crit_edge355.loopexit:                          ; preds = %.critedge2
   %i.cc = trunc nsw i64 %indvars.iv369 to i32
+  %4 = and i64 %indvars.iv.next372, 4294967295
   br label %._crit_edge355
 
 ._crit_edge355:                                   ; preds = %._crit_edge355.loopexit, %bb.k
   %.3.lcssa = phi i32 [ %.2, %bb.k ], [ %i.cc, %._crit_edge355.loopexit ] ; 2 uses
-  %.1.lcssa = phi i64 [ 0, %bb.k ], [ %indvars.iv.next372, %._crit_edge355.loopexit ]
+  %.1.lcssa = phi i64 [ 0, %bb.k ], [ %4, %._crit_edge355.loopexit ]
   %i.cd = getelementptr inbounds nuw i8, ptr %i.a, i64 %.1.lcssa
   store i8 0, ptr %i.cd, align 1, !tbaa !27
   %i.ce = call double @strtod(ptr noundef nonnull captures(none) %i.a, ptr noundef null) #36 ; 2 uses
@@ -672,10 +674,9 @@ bb.u:                                             ; preds = %bb.t
 bb.v:                                             ; preds = %bb.u, %bb.t
   %i.gi = phi ptr [ %.pre, %bb.u ], [ %i.fb, %bb.t ]
   %i.gj = load i32, ptr %i.bf, align 4, !tbaa !112 ; 2 uses
-  %2 = trunc nuw nsw i64 %indvars.iv81 to i32
-  %3 = add nsw i32 %i.gj, %2
-  %4 = sext i32 %3 to i64
-  %i.gk = getelementptr inbounds [8 x i8], ptr %.sroa.027.077, i64 %4
+  %2 = sext i32 %i.gj to i64
+  %3 = getelementptr [8 x i8], ptr %.sroa.027.077, i64 %indvars.iv81
+  %i.gk = getelementptr [8 x i8], ptr %3, i64 %2
   store ptr %.0.i66, ptr %i.gk, align 8, !tbaa !75
   %.not65 = icmp eq ptr %i.gi, %i.bm
   br i1 %.not65, label %bb.x, label %bb.w

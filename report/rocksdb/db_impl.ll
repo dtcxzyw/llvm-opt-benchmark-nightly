@@ -205,17 +205,14 @@ bb.a:
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.d
-  %4 = trunc nuw i64 %indvars.iv.next17 to i32    ; 2 uses
-  %i.h = icmp sgt i32 %4, 1
+  %i.h = icmp sgt i64 %indvars.iv.next17.in, 2
   br i1 %i.h, label %bb.c, label %._crit_edge19, !llvm.loop !2667
 
 bb.c:                                             ; preds = %.lr.ph, %bb.b
-  %5 = phi i32 [ %3, %.lr.ph ], [ %4, %bb.b ]     ; 2 uses
-  %indvars.iv.next17.in = phi i64 [ %i.g, %.lr.ph ], [ %indvars.iv.next17, %bb.b ]
-  %indvars.iv.next17 = add nsw i64 %indvars.iv.next17.in, -1 ; 4 uses
+  %indvars.iv.next17.in = phi i64 [ %i.g, %.lr.ph ], [ %indvars.iv.next17, %bb.b ] ; 4 uses
+  %indvars.iv.next17 = add nsw i64 %indvars.iv.next17.in, -1 ; 3 uses
   %i.i = load ptr, ptr %i.e, align 8, !tbaa !1419
-  %6 = and i64 %indvars.iv.next17, 4294967295
-  %i.j = getelementptr inbounds nuw [24 x i8], ptr %i.i, i64 %6 ; 2 uses
+  %i.j = getelementptr inbounds nuw [24 x i8], ptr %i.i, i64 %indvars.iv.next17 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !1422
   %i.m = load ptr, ptr %i.j, align 8, !tbaa !1423
@@ -225,20 +222,25 @@ bb.c:                                             ; preds = %.lr.ph, %bb.b
   %i.q = lshr exact i64 %i.p, 3
   %i.r = trunc i64 %i.q to i32
   %i.s = icmp sgt i32 %i.r, 0
-  br i1 %i.s, label %._crit_edge19, label %bb.d
+  br i1 %i.s, label %._crit_edge, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %indvars18 = trunc i64 %indvars.iv.next17 to i32
+  %indvars18 = trunc nsw i64 %indvars.iv.next17 to i32
   %i.t = tail call noundef i64 @_ZNK7rocksdb18VersionStorageInfo16MaxBytesForLevelEi(ptr noundef nonnull align 16 dereferenceable(4288) %i.d, i32 noundef %indvars18)
   %i.u = tail call noundef i64 @_ZNK7rocksdb18VersionStorageInfo13NumLevelBytesEi(ptr noundef nonnull align 16 dereferenceable(4288) %i.d, i32 noundef %3)
   %i.v = icmp ult i64 %i.t, %i.u
-  br i1 %i.v, label %._crit_edge, label %bb.b, !llvm.loop !2667
+  br i1 %i.v, label %.split.loop.exit, label %bb.b, !llvm.loop !2667
 
-._crit_edge:                                      ; preds = %bb.d
-  br label %._crit_edge19, !llvm.loop !2667
+.split.loop.exit:                                 ; preds = %bb.d
+  %4 = trunc nsw i64 %indvars.iv.next17.in to i32
+  br label %._crit_edge19
 
-._crit_edge19:                                    ; preds = %bb.b, %bb.c, %._crit_edge, %bb.a
-  %.013.lcssa = phi i32 [ %5, %._crit_edge ], [ %smin, %bb.a ], [ %smin, %bb.b ], [ %5, %bb.c ]
+._crit_edge:                                      ; preds = %bb.c
+  %5 = trunc nsw i64 %indvars.iv.next17.in to i32
+  br label %._crit_edge19
+
+._crit_edge19:                                    ; preds = %bb.b, %bb.a, %._crit_edge, %.split.loop.exit
+  %.013.lcssa = phi i32 [ %5, %._crit_edge ], [ %4, %.split.loop.exit ], [ %smin, %bb.a ], [ %smin, %bb.b ]
   ret i32 %.013.lcssa
 }
 

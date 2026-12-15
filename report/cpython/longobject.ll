@@ -205,9 +205,9 @@ bb.g:                                             ; preds = %bb.e
   %i.k = call double @frexp(double noundef %.027, ptr noundef nonnull %i.a) #16
   %i.l = load i32, ptr %i.a, align 4, !tbaa !26
   %i.m = add i32 %i.l, -1                         ; 3 uses
-  %i.n = sdiv i32 %i.m, 30
+  %i.n = sdiv i32 %i.m, 30                        ; 2 uses
   %i.o = srem i32 %i.m, 30
-  %i.p = add nsw i32 %i.n, 1                      ; 2 uses
+  %i.p = add nsw i32 %i.n, 1
   %i.q = sext i32 %i.p to i64
   %i.r = tail call fastcc ptr @long_alloc(i64 noundef %i.q) ; 5 uses
   %i.s = icmp eq ptr %i.r, null
@@ -221,7 +221,8 @@ bb.h:                                             ; preds = %bb.g
 
 .lr.ph:                                           ; preds = %bb.h
   %i.w = getelementptr i8, ptr %i.r, i64 24
-  %1 = zext i32 %i.p to i64
+  %narrow = add nsw i32 %i.n, 1
+  %1 = sext i32 %narrow to i64
   br label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph, %bb.i
@@ -234,7 +235,7 @@ bb.i:                                             ; preds = %.lr.ph, %bb.i
   %i.z = uitofp i32 %i.x to double
   %i.aa = fsub double %.02631, %i.z
   %i.ab = tail call double @ldexp(double noundef %i.aa, i32 noundef 30) #16, !tbaa !26
-  %2 = icmp samesign ugt i64 %indvars.iv, 1
+  %2 = icmp sgt i64 %indvars.iv, 1
   br i1 %2, label %bb.i, label %._crit_edge, !llvm.loop !318
 
 ._crit_edge:                                      ; preds = %bb.i, %bb.h

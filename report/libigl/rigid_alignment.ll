@@ -205,7 +205,7 @@ bb.a:
   %31 = alloca %"class.Eigen::Matrix.279", align 8 ; 9 uses
   %32 = alloca %"class.Eigen::CwiseBinaryOp.288", align 8 ; 8 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !16   ; 4 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !16   ; 5 uses
   %i.c = trunc i64 %i.b to i32
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #24
   %sext = shl i64 %i.b, 32
@@ -422,8 +422,9 @@ bb.g:                                             ; preds = %_ZN5Eigen6MatrixIdL
   %i.da = getelementptr inbounds nuw i8, ptr %28, i64 56
   %i.db = getelementptr inbounds nuw i8, ptr %28, i64 40
   %i.dc = getelementptr inbounds nuw i8, ptr %28, i64 24
-  %i.dd = and i64 %i.b, 4294967295                ; 3 uses
+  %i.dd = and i64 %i.b, 4294967295                ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false), !tbaa !22
+  %wide.trip.count = and i64 %i.b, 2147483647
   %i.de = shl nuw nsw i64 %i.dd, 1
   %i.df = ashr exact i64 %sext1040, 30
   %i.dg = add nsw i64 %i.df, 4
@@ -826,7 +827,7 @@ _ZNSt6vectorIN5Eigen7TripletIdiEESaIS2_EE12emplace_backIJRiiRKdEEERS2_DpOT_.exit
   %.0.lcssa.i.i.i.i.i.pn = phi ptr [ %.0.lcssa.i.i.i.i.i, %_ZNSt6vectorIN5Eigen7TripletIdiEESaIS2_EE17_M_realloc_insertIJRiiRKdEEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i ], [ %.sroa.9744.01132, %bb.bf ] ; 3 uses
   %.sroa.13746.3 = phi ptr [ %i.chl, %_ZNSt6vectorIN5Eigen7TripletIdiEESaIS2_EE17_M_realloc_insertIJRiiRKdEEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i ], [ %.sroa.13746.01133, %bb.bf ] ; 7 uses
   %.sroa.9744.2 = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i.pn, i64 16 ; 3 uses
-  %i.chn = add nuw nsw i64 %i.dd, %indvars.iv     ; 2 uses
+  %i.chn = add nuw i64 %i.dd, %indvars.iv         ; 2 uses
   %i.cho = load i64, ptr %i.bb, align 8, !tbaa !16 ; 2 uses
   %i.chp = getelementptr [8 x i8], ptr %i.chm, i64 %indvars.iv
   %i.chq = getelementptr [8 x i8], ptr %i.chp, i64 %i.cho ; 2 uses
@@ -837,7 +838,7 @@ bb.bj:                                            ; preds = %_ZNSt6vectorIN5Eige
   %i.chr = trunc nuw nsw i64 %indvars.iv to i32
   store i32 %i.chr, ptr %.sroa.9744.2, align 8, !tbaa !498
   %i.chs = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i.pn, i64 20
-  %i.cht = trunc nuw i64 %i.chn to i32
+  %i.cht = trunc i64 %i.chn to i32
   store i32 %i.cht, ptr %i.chs, align 4, !tbaa !499
   %i.chu = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i.pn, i64 24
   %i.chv = load double, ptr %i.chq, align 8, !tbaa !22
@@ -869,7 +870,7 @@ _ZNKSt6vectorIN5Eigen7TripletIdiEESaIS2_EE12_M_check_lenEmPKc.exit.i.i.1: ; pred
   %i.cii = trunc nuw nsw i64 %indvars.iv to i32
   store i32 %i.cii, ptr %i.cih, align 8, !tbaa !498
   %i.cij = getelementptr inbounds nuw i8, ptr %i.cih, i64 4
-  %i.cik = trunc nuw i64 %i.chn to i32
+  %i.cik = trunc i64 %i.chn to i32
   store i32 %i.cik, ptr %i.cij, align 4, !tbaa !499
   %i.cil = getelementptr inbounds nuw i8, ptr %i.cih, i64 8
   %i.cim = load double, ptr %i.chq, align 8, !tbaa !22
@@ -908,7 +909,7 @@ _ZNSt6vectorIN5Eigen7TripletIdiEESaIS2_EE12emplace_backIJRiiRKdEEERS2_DpOT_.exit
   %.0.lcssa.i.i.i.i.i.pn.1 = phi ptr [ %.0.lcssa.i.i.i.i.i.1, %_ZNSt6vectorIN5Eigen7TripletIdiEESaIS2_EE17_M_realloc_insertIJRiiRKdEEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.1 ], [ %.sroa.9744.2, %bb.bj ] ; 3 uses
   %.sroa.13746.3.1 = phi ptr [ %i.cip, %_ZNSt6vectorIN5Eigen7TripletIdiEESaIS2_EE17_M_realloc_insertIJRiiRKdEEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.1 ], [ %.sroa.13746.3, %bb.bj ] ; 7 uses
   %.sroa.9744.2.1 = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i.pn.1, i64 16 ; 3 uses
-  %i.cis = add nuw nsw i64 %i.de, %indvars.iv     ; 2 uses
+  %i.cis = add nuw i64 %i.de, %indvars.iv         ; 2 uses
   %i.cit = getelementptr [8 x i8], ptr %i.cir, i64 %indvars.iv
   %.idx1413 = shl i64 %i.ciq, 4
   %i.ciu = getelementptr i8, ptr %i.cit, i64 %.idx1413 ; 2 uses
@@ -919,7 +920,7 @@ bb.bm:                                            ; preds = %_ZNSt6vectorIN5Eige
   %i.civ = trunc nuw nsw i64 %indvars.iv to i32
   store i32 %i.civ, ptr %.sroa.9744.2.1, align 8, !tbaa !498
   %i.ciw = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i.pn.1, i64 20
-  %i.cix = trunc nuw i64 %i.cis to i32
+  %i.cix = trunc i64 %i.cis to i32
   store i32 %i.cix, ptr %i.ciw, align 4, !tbaa !499
   %i.ciy = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i.pn.1, i64 24
   %i.ciz = load double, ptr %i.ciu, align 8, !tbaa !22
@@ -951,7 +952,7 @@ _ZNKSt6vectorIN5Eigen7TripletIdiEESaIS2_EE12_M_check_lenEmPKc.exit.i.i.2: ; pred
   %i.cjm = trunc nuw nsw i64 %indvars.iv to i32
   store i32 %i.cjm, ptr %i.cjl, align 8, !tbaa !498
   %i.cjn = getelementptr inbounds nuw i8, ptr %i.cjl, i64 4
-  %i.cjo = trunc nuw i64 %i.cis to i32
+  %i.cjo = trunc i64 %i.cis to i32
   store i32 %i.cjo, ptr %i.cjn, align 4, !tbaa !499
   %i.cjp = getelementptr inbounds nuw i8, ptr %i.cjl, i64 8
   %i.cjq = load double, ptr %i.ciu, align 8, !tbaa !22
@@ -987,7 +988,7 @@ _ZNSt6vectorIN5Eigen7TripletIdiEESaIS2_EE12emplace_backIJRiiRKdEEERS2_DpOT_.exit
   %.sroa.13746.3.2 = phi ptr [ %i.cjt, %_ZNSt6vectorIN5Eigen7TripletIdiEESaIS2_EE17_M_realloc_insertIJRiiRKdEEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.2 ], [ %.sroa.13746.3.1, %bb.bm ] ; 2 uses
   %.sroa.9744.2.2 = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i.pn.2, i64 16 ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.dd
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %.preheader, !llvm.loop !422
 
 .loopexit:                                        ; preds = %_ZNKSt6vectorIN5Eigen7TripletIdiEESaIS2_EE12_M_check_lenEmPKc.exit.i.i.2, %_ZNKSt6vectorIN5Eigen7TripletIdiEESaIS2_EE12_M_check_lenEmPKc.exit.i.i.1, %_ZNKSt6vectorIN5Eigen7TripletIdiEESaIS2_EE12_M_check_lenEmPKc.exit.i.i

@@ -204,11 +204,11 @@ bb.m:                                             ; preds = %.lr.ph.split, %bb.h
   br i1 %i.bf, label %.lr.ph.split, label %._crit_edge.loopexit44, !llvm.loop !10
 
 ._crit_edge.loopexit:                             ; preds = %bb.g
-  %i.bg = trunc nuw i64 %indvars.iv.next48 to i32
+  %i.bg = trunc nsw i64 %indvars.iv.next48 to i32
   br label %._crit_edge
 
 ._crit_edge.loopexit44:                           ; preds = %bb.m
-  %i.bh = trunc nuw i64 %indvars.iv.next to i32
+  %i.bh = trunc nsw i64 %indvars.iv.next to i32
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit44, %._crit_edge.loopexit, %bb.a
@@ -311,10 +311,14 @@ bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f,
   %i.ag = add i32 %.1.us.i, 1                     ; 2 uses
   %i.ah = zext i32 %i.ag to i64                   ; 2 uses
   %i.ai = icmp ugt i64 %i.f, %i.ah
-  br i1 %i.ai, label %.lr.ph.split.us.i, label %evhttp_decode_uri_internal.exit, !llvm.loop !10
+  br i1 %i.ai, label %.lr.ph.split.us.i, label %._crit_edge.loopexit.i, !llvm.loop !10
 
-evhttp_decode_uri_internal.exit:                  ; preds = %bb.i, %bb.c
-  %.033.lcssa.i = phi i64 [ 0, %bb.c ], [ %indvars.iv.next48.i, %bb.i ]
+._crit_edge.loopexit.i:                           ; preds = %bb.i
+  %1 = and i64 %indvars.iv.next48.i, 4294967295
+  br label %evhttp_decode_uri_internal.exit
+
+evhttp_decode_uri_internal.exit:                  ; preds = %bb.c, %._crit_edge.loopexit.i
+  %.033.lcssa.i = phi i64 [ 0, %bb.c ], [ %1, %._crit_edge.loopexit.i ]
   %i.aj = getelementptr inbounds nuw i8, ptr %i.d, i64 %.033.lcssa.i
   store i8 0, ptr %i.aj, align 1
   br label %bb.j
@@ -512,10 +516,14 @@ bb.s:                                             ; preds = %.lr.ph.split.i, %.f
   %i.at = add i32 %.1.i, 1                        ; 2 uses
   %i.au = zext i32 %i.at to i64                   ; 2 uses
   %i.av = icmp ugt i64 %i.y, %i.au
-  br i1 %i.av, label %.lr.ph.split.i, label %evhttp_decode_uri_internal.exit, !llvm.loop !10
+  br i1 %i.av, label %.lr.ph.split.i, label %._crit_edge.loopexit44.i, !llvm.loop !10
 
-evhttp_decode_uri_internal.exit:                  ; preds = %bb.s, %bb.n
-  %.033.lcssa.i = phi i64 [ 0, %bb.n ], [ %indvars.iv.next.i, %bb.s ]
+._crit_edge.loopexit44.i:                         ; preds = %bb.s
+  %3 = and i64 %indvars.iv.next.i, 4294967295
+  br label %evhttp_decode_uri_internal.exit
+
+evhttp_decode_uri_internal.exit:                  ; preds = %bb.n, %._crit_edge.loopexit44.i
+  %.033.lcssa.i = phi i64 [ 0, %bb.n ], [ %3, %._crit_edge.loopexit44.i ]
   %i.aw = getelementptr inbounds nuw i8, ptr %i.v, i64 %.033.lcssa.i
   store i8 0, ptr %i.aw, align 1
   %i.ax = load i32, ptr @event_debug_logging_mask_, align 4
@@ -918,10 +926,14 @@ bb.r:                                             ; preds = %bb.q, %bb.p, %bb.o,
   %i.bj = add i32 %.1.i.i, 1                      ; 2 uses
   %i.bk = zext i32 %i.bj to i64                   ; 2 uses
   %i.bl = icmp ugt i64 %i.ai, %i.bk
-  br i1 %i.bl, label %.lr.ph.split.i.i, label %evhttp_decode_uri_internal.exit.i, !llvm.loop !10
+  br i1 %i.bl, label %.lr.ph.split.i.i, label %._crit_edge.loopexit44.i.i, !llvm.loop !10
 
-evhttp_decode_uri_internal.exit.i:                ; preds = %bb.r, %bb.m
-  %.033.lcssa.i.i = phi i64 [ 0, %bb.m ], [ %indvars.iv.next.i.i, %bb.r ]
+._crit_edge.loopexit44.i.i:                       ; preds = %bb.r
+  %2 = and i64 %indvars.iv.next.i.i, 4294967295
+  br label %evhttp_decode_uri_internal.exit.i
+
+evhttp_decode_uri_internal.exit.i:                ; preds = %._crit_edge.loopexit44.i.i, %bb.m
+  %.033.lcssa.i.i = phi i64 [ 0, %bb.m ], [ %2, %._crit_edge.loopexit44.i.i ]
   %i.bm = getelementptr inbounds nuw i8, ptr %i.ak, i64 %.033.lcssa.i.i
   store i8 0, ptr %i.bm, align 1
   br label %bb.s

@@ -130,7 +130,6 @@ vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vec.ep
 
 .lr.ph39.preheader.i:                             ; preds = %.preheader36.i
   %i.ag = zext nneg i32 %i.k to i64
-  %6 = zext nneg i32 %i.p to i64
   br label %.lr.ph39.i
 
 vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph.preheader, %vec.epilog.scalar.ph
@@ -160,13 +159,15 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
 
 .lr.ph39.i:                                       ; preds = %.lr.ph39.i, %.lr.ph39.preheader.i
   %indvars.iv46.i = phi i64 [ %i.ag, %.lr.ph39.preheader.i ], [ %indvars.iv.next47.i, %.lr.ph39.i ] ; 3 uses
-  %7 = sub nuw nsw i64 %indvars.iv46.i, %6
-  %i.au = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %7
+  %6 = trunc nsw i64 %indvars.iv46.i to i32
+  %7 = sub nuw nsw i32 %6, %i.p
+  %8 = zext i32 %7 to i64
+  %i.au = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %8
   %i.av = load i32, ptr %i.au, align 4, !tbaa !19
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv46.i
   store i32 %i.av, ptr %i.aw, align 4, !tbaa !19
   %indvars.iv.next47.i = add nsw i64 %indvars.iv46.i, -1 ; 2 uses
-  %indvars.i = trunc i64 %indvars.iv.next47.i to i32
+  %indvars.i = trunc nsw i64 %indvars.iv.next47.i to i32
   %i.ax = icmp ult i32 %i.p, %indvars.i
   br i1 %i.ax, label %.lr.ph39.i, label %.lr.ph42.preheader.i, !llvm.loop !58
 

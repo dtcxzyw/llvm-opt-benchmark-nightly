@@ -154,6 +154,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.dj = getelementptr inbounds nuw i8, ptr %i.i, i64 48
   %i.dk = getelementptr inbounds nuw i8, ptr %i.i, i64 96 ; 2 uses
   %i.dl = getelementptr inbounds nuw i8, ptr %i.i, i64 112
+  %9 = zext nneg i32 %8 to i64
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph, %bb.f
@@ -275,19 +276,19 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.d, %bb.e
   %indvars.iv.next273 = add nuw nsw i64 %indvars.iv272, 16 ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 32
-  %9 = trunc i64 %indvars.iv to i32
-  %10 = add i32 %9, 33
-  %.not259 = icmp sgt i32 %10, %8
+  %10 = add nuw nsw i64 %indvars.iv, 33
+  %.not259 = icmp samesign ugt i64 %10, %9
   %indvars.iv.next275 = add nuw nsw i64 %indvars.iv274, 32
   br i1 %.not259, label %._crit_edge.loopexit, label %bb.d, !llvm.loop !12
 
 ._crit_edge.loopexit:                             ; preds = %bb.f
   %i.gz = trunc nuw nsw i64 %indvars.iv to i32
+  %11 = and i64 %indvars.iv.next273, 4294967280
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.c
   %.0255.lcssa = phi i32 [ 1, %bb.c ], [ %i.gz, %._crit_edge.loopexit ] ; 5 uses
-  %.0.lcssa = phi i64 [ 0, %bb.c ], [ %indvars.iv.next273, %._crit_edge.loopexit ] ; 4 uses
+  %.0.lcssa = phi i64 [ 0, %bb.c ], [ %11, %._crit_edge.loopexit ] ; 4 uses
   %i.ha = icmp sgt i32 %8, 1
   br i1 %i.ha, label %bb.g, label %bb.i
 
@@ -620,6 +621,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.dj = getelementptr inbounds nuw i8, ptr %i.i, i64 48
   %i.dk = getelementptr inbounds nuw i8, ptr %i.i, i64 96 ; 2 uses
   %i.dl = getelementptr inbounds nuw i8, ptr %i.i, i64 112
+  %9 = zext nneg i32 %8 to i64
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph, %bb.f
@@ -741,19 +743,19 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.d, %bb.e
   %indvars.iv.next273 = add nuw nsw i64 %indvars.iv272, 16 ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 32
-  %9 = trunc i64 %indvars.iv to i32
-  %10 = add i32 %9, 33
-  %.not259 = icmp sgt i32 %10, %8
+  %10 = add nuw nsw i64 %indvars.iv, 33
+  %.not259 = icmp samesign ugt i64 %10, %9
   %indvars.iv.next275 = add nuw nsw i64 %indvars.iv274, 32
   br i1 %.not259, label %._crit_edge.loopexit, label %bb.d, !llvm.loop !27
 
 ._crit_edge.loopexit:                             ; preds = %bb.f
   %i.gz = trunc nuw nsw i64 %indvars.iv to i32
+  %11 = and i64 %indvars.iv.next273, 4294967280
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.c
   %.0255.lcssa = phi i32 [ 1, %bb.c ], [ %i.gz, %._crit_edge.loopexit ] ; 5 uses
-  %.0.lcssa = phi i64 [ 0, %bb.c ], [ %indvars.iv.next273, %._crit_edge.loopexit ] ; 4 uses
+  %.0.lcssa = phi i64 [ 0, %bb.c ], [ %11, %._crit_edge.loopexit ] ; 4 uses
   %i.ha = icmp sgt i32 %8, 1
   br i1 %i.ha, label %bb.g, label %bb.i
 

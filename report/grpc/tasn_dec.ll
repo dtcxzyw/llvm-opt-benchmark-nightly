@@ -202,7 +202,7 @@ bb.aj:                                            ; preds = %.lr.ph361
   br i1 %i.bm, label %.lr.ph361, label %.loopexit.loopexit, !llvm.loop !31
 
 .loopexit.loopexit:                               ; preds = %bb.aj
-  %i.bn = trunc nuw i64 %indvars.iv.next387 to i32
+  %i.bn = trunc nsw i64 %indvars.iv.next387 to i32
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.ah, %.loopexit.loopexit, %._crit_edge390
@@ -438,28 +438,33 @@ bb.bo:                                            ; preds = %bb.bm, %bb.bn
   %.2190.lcssa.ph = phi ptr [ %i.dp, %bb.bo ], [ %.2190343, %bb.bi ]
   %.2181.lcssa.ph.in = phi i64 [ %indvars.iv.next380, %bb.bo ], [ %indvars.iv379, %bb.bi ]
   %.3259.ph = phi i64 [ %.2258.ph, %bb.bo ], [ 0, %bb.bi ]
-  %9 = and i64 %.2181.lcssa.ph.in, 4294967295
+  %.2181.lcssa.ph = trunc i64 %.2181.lcssa.ph.in to i32
   br label %._crit_edge347
 
 ._crit_edge347:                                   ; preds = %.thread281, %._crit_edge347.loopexit, %._crit_edge
   %.2190.lcssa = phi ptr [ %.pre, %._crit_edge ], [ %.2190.lcssa.ph, %._crit_edge347.loopexit ], [ %i.cn, %.thread281 ]
-  %.2181.lcssa = phi i64 [ 0, %._crit_edge ], [ %9, %._crit_edge347.loopexit ], [ 0, %.thread281 ] ; 2 uses
+  %.2181.lcssa = phi i32 [ 0, %._crit_edge ], [ %.2181.lcssa.ph, %._crit_edge347.loopexit ], [ 0, %.thread281 ] ; 2 uses
   %.3259 = phi i64 [ %i.cb, %._crit_edge ], [ %.3259.ph, %._crit_edge347.loopexit ], [ %i.cb, %.thread281 ]
   %.not221 = icmp eq i64 %.3259, 0
   br i1 %.not221, label %.preheader, label %bb.bp
 
 .preheader:                                       ; preds = %._crit_edge347
+  %9 = zext nneg i32 %.2181.lcssa to i64
   %i.ds = load i64, ptr %i.co, align 8, !tbaa !41
-  %i.dt = icmp sgt i64 %i.ds, %.2181.lcssa
-  br i1 %i.dt, label %.lr.ph356, label %._crit_edge357
+  %i.dt = icmp sgt i64 %i.ds, %9
+  br i1 %i.dt, label %.lr.ph356.preheader, label %._crit_edge357
+
+.lr.ph356.preheader:                              ; preds = %.preheader
+  %10 = sext i32 %.2181.lcssa to i64
+  br label %.lr.ph356
 
 bb.bp:                                            ; preds = %._crit_edge347
   call void @ERR_put_error(i32 noundef 12, i32 noundef 0, i32 noundef 168, ptr noundef nonnull @.str, i32 noundef 398) #5
   br label %.sink.split
 
-.lr.ph356:                                        ; preds = %.preheader, %bb.bs
-  %indvars.iv382 = phi i64 [ %indvars.iv.next383, %bb.bs ], [ %.2181.lcssa, %.preheader ]
-  %.3191354 = phi ptr [ %i.dz, %bb.bs ], [ %.2190.lcssa, %.preheader ] ; 2 uses
+.lr.ph356:                                        ; preds = %.lr.ph356.preheader, %bb.bs
+  %indvars.iv382 = phi i64 [ %10, %.lr.ph356.preheader ], [ %indvars.iv.next383, %bb.bs ]
+  %.3191354 = phi ptr [ %.2190.lcssa, %.lr.ph356.preheader ], [ %i.dz, %bb.bs ] ; 2 uses
   %i.du = call ptr @asn1_do_adb(ptr noundef nonnull %0, ptr noundef %.3191354, i32 noundef 1) #5 ; 5 uses
   %i.dv = icmp eq ptr %i.du, null
   br i1 %i.dv, label %.sink.split, label %bb.bq

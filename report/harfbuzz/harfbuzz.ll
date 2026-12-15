@@ -205,7 +205,6 @@ bb.kb:                                            ; preds = %bb.ka, %bb.jy
   %wide.trip.count = zext i8 %i.ahh to i64
   %i.ahk = load i16, ptr %i.ahj, align 4, !tbaa !1431
   %i.ahl = zext i16 %i.ahk to i64
-  %invariant.gep = getelementptr inbounds [4 x i8], ptr @_ZL26ot_languages3_multi_values, i64 %i.ahl
   br label %bb.kd
 
 bb.kc:                                            ; preds = %bb.kd
@@ -214,7 +213,9 @@ bb.kc:                                            ; preds = %bb.kd
 
 bb.kd:                                            ; preds = %.lr.ph, %bb.kc
   %indvars.iv312 = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.kc ] ; 3 uses
-  %gep = getelementptr inbounds [4 x i8], ptr %invariant.gep, i64 %indvars.iv312
+  %4 = add nuw nsw i64 %indvars.iv312, %i.ahl
+  %5 = and i64 %4, 4294967295
+  %gep = getelementptr inbounds nuw [4 x i8], ptr @_ZL26ot_languages3_multi_values, i64 %5
   %i.ahm = load i32, ptr %gep, align 4, !tbaa !323
   %i.ahn = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv312
   store i32 %i.ahm, ptr %i.ahn, align 4, !tbaa !323
@@ -617,7 +618,7 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %6 = zext i32 %2 to i64
+  %6 = sext i32 %2 to i64
   %i.o = tail call i32 @llvm.usub.sat.i32(i32 %i.e, i32 %2) ; 3 uses
   %wide.trip.count = zext nneg i32 %i.o to i64
   %exitcond.not30.not = icmp ult i32 %2, %i.e
@@ -633,7 +634,7 @@ bb.b:                                             ; preds = %_ZNK2OT10NoVariable
   %i.q = load i16, ptr %i.b, align 1, !tbaa !281
   %i.r = call noundef i16 @llvm.bswap.i16(i16 %i.q)
   %i.s = zext i16 %i.r to i64
-  %.not.i = icmp samesign ult i64 %i.p, %i.s
+  %.not.i = icmp ult i64 %i.p, %i.s
   br i1 %.not.i, label %bb.c, label %_ZNK2OT7ArrayOfINS_10NoVariableINS_9ColorStopEEENS_7NumTypeILb1EtLj2EEEEixEi.exit, !prof !266
 
 bb.c:                                             ; preds = %.lr.ph32
@@ -1036,7 +1037,7 @@ bb.a:
 
 .lr.ph.i:                                         ; preds = %.preheader.i
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 3
-  %6 = zext i32 %2 to i64
+  %6 = sext i32 %2 to i64
   %i.k = tail call i32 @llvm.usub.sat.i32(i32 %i.f, i32 %2) ; 3 uses
   %wide.trip.count.i = zext nneg i32 %i.k to i64
   %exitcond.not.i9.not = icmp ult i32 %2, %i.f
@@ -1052,7 +1053,7 @@ bb.b:                                             ; preds = %_ZNK2OT7ArrayOfINS_
   %i.m = load i16, ptr %i.c, align 1, !tbaa !281
   %i.n = tail call noundef i16 @llvm.bswap.i16(i16 %i.m)
   %i.o = zext i16 %i.n to i64
-  %.not.i.i = icmp samesign ult i64 %i.l, %i.o
+  %.not.i.i = icmp ult i64 %i.l, %i.o
   br i1 %.not.i.i, label %bb.c, label %_ZNK2OT7ArrayOfINS_8VariableINS_9ColorStopEEENS_7NumTypeILb1EtLj2EEEEixEi.exit.i, !prof !266
 
 bb.c:                                             ; preds = %.lr.ph

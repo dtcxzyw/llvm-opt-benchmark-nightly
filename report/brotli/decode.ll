@@ -205,12 +205,13 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.bl, label %.preheader163.lr.ph, label %._crit_edge282
 
 .preheader163.lr.ph:                              ; preds = %.loopexit
+  %2 = sext i32 %i.bi to i64
   %.promoted275.pre = load i64, ptr %i.b, align 8, !tbaa !54
   br label %.preheader163
 
 .preheader163:                                    ; preds = %.preheader163.lr.ph, %bb.p
   %.promoted275 = phi i64 [ %.promoted275.pre, %.preheader163.lr.ph ], [ %i.by, %bb.p ] ; 4 uses
-  %.0281 = phi i32 [ %i.bi, %.preheader163.lr.ph ], [ %2, %bb.p ] ; 4 uses
+  %indvars.iv301 = phi i64 [ %2, %.preheader163.lr.ph ], [ %indvars.iv.next302, %bb.p ] ; 3 uses
   %i.bm = icmp ult i64 %.promoted275, 4
   br i1 %i.bm, label %.lr.ph276, label %.preheader163._crit_edge
 
@@ -236,7 +237,8 @@ BrotliPullByte.exit102:                           ; preds = %.lr.ph276
   br label %bb.n
 
 bb.m:                                             ; preds = %.lr.ph276
-  store i32 %.0281, ptr %i.g, align 4, !tbaa !56
+  %3 = trunc nsw i64 %indvars.iv301 to i32
+  store i32 %3, ptr %i.g, align 4, !tbaa !56
   br label %BrotliSafeReadBits.exit95.thread
 
 bb.n:                                             ; preds = %.preheader163._crit_edge, %BrotliPullByte.exit102
@@ -247,28 +249,29 @@ bb.n:                                             ; preds = %.preheader163._crit
   store i64 %i.by, ptr %i.b, align 8, !tbaa !54
   %i.bz = lshr i64 %i.bw, 4
   store i64 %i.bz, ptr %1, align 8, !tbaa !55
-  %2 = add nsw i32 %.0281, 1                      ; 3 uses
+  %indvars.iv.next302 = add nsw i64 %indvars.iv301, 1 ; 3 uses
   %i.ca = load i32, ptr %i.e, align 4             ; 2 uses
   %i.cb = lshr i32 %i.ca, 12
-  %i.cc = and i32 %i.cb, 255                      ; 2 uses
-  %i.cd = icmp eq i32 %2, %i.cc
+  %i.cc = and i32 %i.cb, 255                      ; 3 uses
+  %4 = trunc nsw i64 %indvars.iv.next302 to i32
+  %i.cd = icmp eq i32 %i.cc, %4
   br i1 %i.cd, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
-  %3 = icmp sgt i32 %.0281, 3
+  %5 = icmp samesign ugt i32 %i.cc, 4
   %i.ce = icmp eq i64 %i.bx, 0
-  %or.cond = select i1 %3, i1 %i.ce, i1 false
+  %or.cond = select i1 %5, i1 %i.ce, i1 false
   br i1 %or.cond, label %BrotliSafeReadBits.exit95.thread, label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %bb.n
-  %4 = shl nsw i32 %.0281, 2
-  %5 = zext nneg i32 %4 to i64
-  %i.cf = shl i64 %i.bx, %5
+  %6 = shl nsw i64 %indvars.iv301, 2
+  %i.cf = shl i64 %i.bx, %6
   %i.cg = trunc i64 %i.cf to i32
   %i.ch = load i32, ptr %i.f, align 4, !tbaa !62
   %i.ci = or i32 %i.ch, %i.cg
   store i32 %i.ci, ptr %i.f, align 4, !tbaa !62
-  %i.cj = icmp slt i32 %2, %i.cc
+  %7 = zext nneg i32 %i.cc to i64
+  %i.cj = icmp slt i64 %indvars.iv.next302, %7
   br i1 %i.cj, label %.preheader163, label %._crit_edge282, !llvm.loop !143
 
 ._crit_edge282:                                   ; preds = %bb.p, %.loopexit
@@ -434,12 +437,13 @@ bb.v:                                             ; preds = %._crit_edge263
   br label %._crit_edge274
 
 .preheader165.lr.ph:                              ; preds = %.loopexit177
+  %8 = sext i32 %i.el to i64
   %.promoted267.pre = load i64, ptr %i.b, align 8, !tbaa !54
   br label %.preheader165
 
 .preheader165:                                    ; preds = %.preheader165.lr.ph, %bb.z
   %.promoted267 = phi i64 [ %.promoted267.pre, %.preheader165.lr.ph ], [ %i.fb, %bb.z ] ; 4 uses
-  %.1273 = phi i32 [ %i.el, %.preheader165.lr.ph ], [ %6, %bb.z ] ; 4 uses
+  %indvars.iv = phi i64 [ %8, %.preheader165.lr.ph ], [ %indvars.iv.next, %bb.z ] ; 3 uses
   %i.ep = icmp ult i64 %.promoted267, 8
   br i1 %i.ep, label %.lr.ph268, label %.preheader165._crit_edge
 
@@ -465,7 +469,8 @@ BrotliPullByte.exit110:                           ; preds = %.lr.ph268
   br label %bb.x
 
 bb.w:                                             ; preds = %.lr.ph268
-  store i32 %.1273, ptr %i.g, align 4, !tbaa !56
+  %9 = trunc nsw i64 %indvars.iv to i32
+  store i32 %9, ptr %i.g, align 4, !tbaa !56
   br label %BrotliSafeReadBits.exit95.thread
 
 bb.x:                                             ; preds = %.preheader165._crit_edge, %BrotliPullByte.exit110
@@ -476,28 +481,29 @@ bb.x:                                             ; preds = %.preheader165._crit
   store i64 %i.fb, ptr %i.b, align 8, !tbaa !54
   %i.fc = lshr i64 %i.ez, 8
   store i64 %i.fc, ptr %1, align 8, !tbaa !55
-  %6 = add nsw i32 %.1273, 1                      ; 3 uses
+  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 3 uses
   %i.fd = load i32, ptr %i.e, align 4
   %i.fe = lshr i32 %i.fd, 12
-  %i.ff = and i32 %i.fe, 255                      ; 2 uses
-  %i.fg = icmp eq i32 %6, %i.ff
+  %i.ff = and i32 %i.fe, 255                      ; 3 uses
+  %10 = trunc nsw i64 %indvars.iv.next to i32
+  %i.fg = icmp eq i32 %i.ff, %10
   br i1 %i.fg, label %bb.y, label %bb.z
 
 bb.y:                                             ; preds = %bb.x
-  %7 = icmp sgt i32 %.1273, 0
+  %11 = icmp samesign ugt i32 %i.ff, 1
   %i.fh = icmp eq i64 %i.fa, 0
-  %or.cond3 = select i1 %7, i1 %i.fh, i1 false
+  %or.cond3 = select i1 %11, i1 %i.fh, i1 false
   br i1 %or.cond3, label %BrotliSafeReadBits.exit95.thread, label %bb.z
 
 bb.z:                                             ; preds = %bb.y, %bb.x
-  %8 = shl nsw i32 %.1273, 3
-  %9 = zext nneg i32 %8 to i64
-  %i.fi = shl i64 %i.fa, %9
+  %12 = shl nsw i64 %indvars.iv, 3
+  %i.fi = shl i64 %i.fa, %12
   %i.fj = trunc i64 %i.fi to i32
   %i.fk = load i32, ptr %i.f, align 4, !tbaa !62
   %i.fl = or i32 %i.fk, %i.fj                     ; 2 uses
   store i32 %i.fl, ptr %i.f, align 4, !tbaa !62
-  %i.fm = icmp slt i32 %6, %i.ff
+  %13 = zext nneg i32 %i.ff to i64
+  %i.fm = icmp slt i64 %indvars.iv.next, %13
   br i1 %i.fm, label %.preheader165, label %._crit_edge274, !llvm.loop !144
 
 ._crit_edge274:                                   ; preds = %bb.z, %.loopexit177.._crit_edge274_crit_edge

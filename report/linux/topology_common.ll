@@ -47,17 +47,18 @@ bb.a:
   %i.d = getelementptr i8, ptr %0, i64 36         ; 3 uses
   %i.e = getelementptr [4 x i8], ptr %i.d, i64 %i.b
   store i32 %3, ptr %i.e, align 4
-  %.014 = add i32 %1, 1                           ; 2 uses
+  %.014 = add i32 %1, 1
   %i.f = icmp ult i32 %.014, 7
   br i1 %i.f, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %4 = zext nneg i32 %.014 to i64
+  %4 = sext i32 %1 to i64
+  %5 = add nsw i64 %4, 1
   %i.g = zext i32 %1 to i64
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
-  %indvars.iv = phi i64 [ %4, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ] ; 4 uses
+  %indvars.iv = phi i64 [ %5, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ] ; 4 uses
   %.0.in15 = phi i64 [ %i.g, %.lr.ph.preheader ], [ %indvars.iv, %.lr.ph ]
   %i.h = getelementptr [4 x i8], ptr %i.a, i64 %indvars.iv
   store i32 %2, ptr %i.h, align 4
@@ -65,7 +66,7 @@ bb.a:
   %i.j = load i32, ptr %i.i, align 4
   %i.k = getelementptr [4 x i8], ptr %i.d, i64 %indvars.iv
   store i32 %i.j, ptr %i.k, align 4
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %i.l = and i64 %indvars.iv.next, 4294967295
   %exitcond.not = icmp eq i64 %i.l, 7
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !11

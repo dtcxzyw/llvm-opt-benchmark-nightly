@@ -204,7 +204,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 22
-  %i.d = load i16, ptr %i.c, align 2, !tbaa !16   ; 4 uses
+  %i.d = load i16, ptr %i.c, align 2, !tbaa !16   ; 5 uses
   %i.e = zext i16 %i.d to i32
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.g = load i16, ptr %i.f, align 8, !tbaa !16
@@ -308,8 +308,8 @@ bb.i:                                             ; preds = %bb.h
   %i.aq = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 88
   %i.as = zext nneg i32 %.2426 to i64
-  %i.at = zext i16 %i.d to i64                    ; 2 uses
-  %i.au = zext nneg i32 %spec.select to i64
+  %i.at = zext i16 %i.d to i64
+  %i.au = zext i16 %i.d to i64
   br label %bb.j
 
 bb.j:                                             ; preds = %.lr.ph690, %bb.ac
@@ -317,7 +317,7 @@ bb.j:                                             ; preds = %.lr.ph690, %bb.ac
   %indvars.iv1214 = phi i64 [ 0, %.lr.ph690 ], [ %indvars.iv.next1215, %bb.ac ] ; 3 uses
   %.2411687 = phi i32 [ %.2426, %.lr.ph690 ], [ %.4413, %bb.ac ] ; 9 uses
   %i.av = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %indvars.iv1214 ; 27 uses
-  %i.aw = icmp samesign ult i64 %indvars.iv1216, %i.at
+  %i.aw = icmp samesign ult i64 %indvars.iv1216, %i.au
   br i1 %i.aw, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
@@ -328,7 +328,8 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.j
   %i.az = load ptr, ptr %1, align 8, !tbaa !24
   %i.ba = sub nuw nsw i64 %indvars.iv1216, %i.at
-  %i.bb = getelementptr inbounds nuw [2 x i8], ptr %i.az, i64 %i.ba
+  %4 = and i64 %i.ba, 4294967295
+  %i.bb = getelementptr inbounds nuw [2 x i8], ptr %i.az, i64 %4
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
@@ -489,8 +490,9 @@ bb.ac:                                            ; preds = %bb.z, %bb.p, %bb.s,
   %.4413 = phi i32 [ %.2411687, %bb.aa ], [ %.2411687, %bb.n ], [ %.2411687, %bb.p ], [ %.2411687, %bb.r ], [ %.2411687, %bb.s ], [ %.2411687, %bb.t ], [ %i.ch, %bb.z ], [ %.2411687, %bb.ab ]
   %indvars.iv.next1215 = add nuw nsw i64 %indvars.iv1214, 1 ; 2 uses
   %indvars.iv.next1217 = add nuw nsw i64 %indvars.iv1216, 1 ; 2 uses
-  %4 = icmp samesign ult i64 %indvars.iv.next1217, %i.au
-  br i1 %4, label %bb.j, label %.critedge
+  %5 = trunc nsw i64 %indvars.iv.next1217 to i32
+  %6 = icmp ugt i32 %spec.select, %5
+  br i1 %6, label %bb.j, label %.critedge
 
 .critedge:                                        ; preds = %bb.ac, %.thread
   %indvars.iv.next12151352 = phi i64 [ %indvars.iv.next12151348, %.thread ], [ %indvars.iv.next1215, %bb.ac ]

@@ -200,11 +200,15 @@ bb.o:                                             ; preds = %.lr.ph112
   %i.ar = getelementptr inbounds nuw [16 x i8], ptr %3, i64 %indvars.iv.next
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !37 ; 2 uses
   %.not86 = icmp eq ptr %i.as, null
-  br i1 %.not86, label %.loopexit, label %.lr.ph112
+  br i1 %.not86, label %.loopexit.loopexit, label %.lr.ph112
 
-.loopexit:                                        ; preds = %bb.o, %.lr.ph.split, %bb.m, %bb.n, %bb.j, %bb.k, %bb.i, %bb.l
-  %.061105 = phi i64 [ %indvars.iv, %bb.n ], [ %indvars.iv, %bb.l ], [ %indvars.iv, %bb.m ], [ %indvars.iv, %bb.i ], [ %indvars.iv, %bb.j ], [ %indvars.iv, %bb.k ], [ 0, %.lr.ph.split ], [ %indvars.iv.next, %bb.o ]
-  %.063.ph = phi i32 [ 63, %bb.n ], [ %i.ad, %bb.l ], [ 63, %bb.m ], [ %i.ad, %bb.i ], [ %i.ad, %bb.j ], [ %i.ad, %bb.k ], [ 63, %.lr.ph.split ], [ 63, %bb.o ]
+.loopexit.loopexit:                               ; preds = %bb.o
+  %4 = and i64 %indvars.iv.next, 4294967295
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.loopexit.loopexit, %.lr.ph.split, %bb.m, %bb.n, %bb.j, %bb.k, %bb.i, %bb.l
+  %.061105 = phi i64 [ %indvars.iv, %bb.n ], [ %indvars.iv, %bb.l ], [ %indvars.iv, %bb.m ], [ %indvars.iv, %bb.i ], [ %indvars.iv, %bb.j ], [ %indvars.iv, %bb.k ], [ 0, %.lr.ph.split ], [ %4, %.loopexit.loopexit ]
+  %.063.ph = phi i32 [ 63, %bb.n ], [ %i.ad, %bb.l ], [ 63, %bb.m ], [ %i.ad, %bb.i ], [ %i.ad, %bb.j ], [ %i.ad, %bb.k ], [ 63, %.lr.ph.split ], [ 63, %.loopexit.loopexit ]
   %i.at = getelementptr inbounds nuw [16 x i8], ptr %3, i64 %.061105
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !37
   %i.av = icmp eq ptr %i.au, null

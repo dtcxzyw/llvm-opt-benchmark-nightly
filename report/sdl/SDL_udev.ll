@@ -204,20 +204,21 @@ bb.c:                                             ; preds = %.lr.ph
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %.lr.ph
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   store i8 0, ptr %i.j, align 1
   %i.o = call ptr @SDL_strrchr_REAL(ptr noundef nonnull %i.a, i32 noundef 32) #8 ; 2 uses
   %.not22 = icmp eq ptr %i.o, null
   br i1 %.not22, label %._crit_edge, label %.lr.ph, !llvm.loop !12
 
 ._crit_edge:                                      ; preds = %bb.d
+  %4 = and i64 %indvars.iv.next, 4294967295       ; 2 uses
   %i.p = call i64 @SDL_strtoul_REAL(ptr noundef nonnull %i.a, ptr noundef null, i32 noundef 16) #8
-  %i.q = icmp samesign ugt i64 %3, %indvars.iv.next
+  %i.q = icmp samesign ugt i64 %3, %4
   br i1 %i.q, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %._crit_edge.thread, %._crit_edge
   %i.r = phi i64 [ %i.i, %._crit_edge.thread ], [ %i.p, %._crit_edge ]
-  %.0.lcssa8 = phi i64 [ 0, %._crit_edge.thread ], [ %indvars.iv.next, %._crit_edge ]
+  %.0.lcssa8 = phi i64 [ 0, %._crit_edge.thread ], [ %4, %._crit_edge ]
   %i.s = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %.0.lcssa8
   store i64 %i.r, ptr %i.s, align 8
   br label %bb.f

@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
   %i.p = call i32 @d2string(ptr noundef nonnull %i.o, i64 noundef 5145, double noundef %1) #29 ; 4 uses
   %i.q = sext i32 %i.p to i64                     ; 2 uses
   %i.r = call i32 @digits10(i64 noundef %i.q) #29 ; 4 uses
-  %i.s = sub nsw i32 4, %i.r                      ; 2 uses
+  %i.s = sub nsw i32 4, %i.r                      ; 3 uses
   %i.t = icmp slt i32 %i.r, 5
   br i1 %i.t, label %bb.e, label %bb.d, !prof !316
 
@@ -215,7 +215,7 @@ bb.d:                                             ; preds = %bb.c
   unreachable
 
 bb.e:                                             ; preds = %bb.c
-  %i.u = zext nneg i32 %i.s to i64                ; 2 uses
+  %i.u = zext nneg i32 %i.s to i64
   %i.v = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.u ; 2 uses
   store i8 36, ptr %i.v, align 1, !tbaa !320
   %i.w = icmp ne i32 %i.p, 0
@@ -225,7 +225,6 @@ bb.e:                                             ; preds = %bb.c
 
 .lr.ph.preheader:                                 ; preds = %bb.e
   %i.z = zext nneg i32 %i.r to i64
-  %invariant.gep = getelementptr i8, ptr %i.b, i64 %i.u
   br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.e
@@ -255,7 +254,10 @@ bb.e:                                             ; preds = %bb.c
   %i.al = sext i32 %i.ak to i64
   %i.am = getelementptr inbounds i8, ptr @.str.26, i64 %i.al
   %i.an = load i8, ptr %i.am, align 1, !tbaa !320
-  %gep = getelementptr i8, ptr %invariant.gep, i64 %indvars.iv
+  %2 = trunc nuw nsw i64 %indvars.iv to i32
+  %3 = add nuw nsw i32 %i.s, %2
+  %4 = zext nneg i32 %3 to i64
+  %gep = getelementptr inbounds nuw i8, ptr %i.b, i64 %4
   store i8 %i.an, ptr %gep, align 1, !tbaa !320
   %indvars.iv.next = add nsw i64 %indvars.iv, -1
   %i.ao = sdiv i32 %.030, 10
@@ -658,7 +660,7 @@ bb.a:
   br i1 %.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !658
 
 ._crit_edge.loopexit:                             ; preds = %.lr.ph
-  %i.n = trunc nuw i64 %indvars.iv.next to i32
+  %i.n = trunc nsw i64 %indvars.iv.next to i32
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
@@ -685,7 +687,7 @@ bb.a:
   br i1 %.not29, label %.loopexit.loopexit, label %.lr.ph34, !llvm.loop !659
 
 .loopexit.loopexit:                               ; preds = %.lr.ph34
-  %i.t = trunc nuw i64 %indvars.iv.next39 to i32
+  %i.t = trunc nsw i64 %indvars.iv.next39 to i32
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader, %._crit_edge
@@ -1088,8 +1090,8 @@ getClientTypeByName.exit631.thread:               ; preds = %bb.bn, %bb.bj, %bb.
   %.1435 = phi i32 [ %.0434792, %bb.bc ], [ %.0434792, %bb.bh ], [ 0, %bb.bx ], [ %.0434792, %bb.bp ], [ %.0434792, %bb.br ], [ %.0434792, %bb.bt ], [ 1, %bb.bw ], [ %.0434792, %bb.bm ], [ %.0434792, %bb.bl ], [ %.0434792, %bb.bk ], [ %.0434792, %bb.bj ], [ %.0434792, %bb.bn ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %i.hm = load i32, ptr %i.i, align 8, !tbaa !512 ; 2 uses
-  %3 = trunc nuw i64 %indvars.iv.next to i32
-  %.not531 = icmp sgt i32 %i.hm, %3
+  %3 = sext i32 %i.hm to i64
+  %.not531 = icmp slt i64 %indvars.iv.next, %3
   br i1 %.not531, label %.lr.ph794, label %.loopexit.loopexit, !llvm.loop !782
 
 bb.ca:                                            ; preds = %bb.bb

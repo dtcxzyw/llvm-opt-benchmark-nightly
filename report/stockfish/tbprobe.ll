@@ -205,22 +205,23 @@ bb.bu:                                            ; preds = %bb.bt
   br label %bb.bv
 
 bb.bv:                                            ; preds = %bb.bv, %bb.bu
-  %indvars.iv.i17.i = phi i64 [ %indvars.iv.next.i18.i, %bb.bv ], [ 0, %bb.bu ] ; 5 uses
+  %indvars.iv.i17.i = phi i64 [ %indvars.iv.next.i18.i, %bb.bv ], [ 0, %bb.bu ] ; 4 uses
   %.0159.i.i = phi i64 [ %i.bhf, %bb.bv ], [ %i.bha, %bb.bu ] ; 3 uses
   %i.bhc = call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %.0159.i.i, i1 true)
   %i.bhd = trunc nuw nsw i64 %i.bhc to i8
   %i.bhe = add i64 %.0159.i.i, -1
   %i.bhf = and i64 %i.bhe, %.0159.i.i             ; 2 uses
   %i.bhg = xor i8 %i.bhd, %i.bhb
-  %indvars.iv.next.i18.i = add nuw nsw i64 %indvars.iv.i17.i, 1 ; 3 uses
+  %indvars.iv.next.i18.i = add nuw i64 %indvars.iv.i17.i, 1 ; 3 uses
   %i.bhh = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv.i17.i
   store i8 %i.bhg, ptr %i.bhh, align 1, !tbaa !138
   %.not.i19.i = icmp eq i64 %i.bhf, 0
   br i1 %.not.i19.i, label %bb.bw, label %bb.bv, !llvm.loop !417
 
 bb.bw:                                            ; preds = %bb.bv
-  %i.bhi = trunc nuw i64 %indvars.iv.next.i18.i to i32
-  %i.bhj = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv.next.i18.i
+  %i.bhi = trunc nuw nsw i64 %indvars.iv.next.i18.i to i32
+  %17 = and i64 %indvars.iv.next.i18.i, 4294967295 ; 2 uses
+  %i.bhj = getelementptr inbounds nuw i8, ptr %i.a, i64 %17
   %.not17.i.i.i.i = icmp eq i64 %indvars.iv.i17.i, 0
   %.pre298.i.i = load i8, ptr %i.a, align 1, !tbaa !138 ; 3 uses
   br i1 %.not17.i.i.i.i, label %_ZSt11max_elementIPN9Stockfish6SquareEPFbS1_S1_EET_S5_S5_T0_.exit.i.i, label %.lr.ph.i.i.preheader.i.i
@@ -230,6 +231,7 @@ bb.bw:                                            ; preds = %bb.bv
   %.phi.trans.insert.i.i = zext i8 %.pre298.i.i to i64
   %.phi.trans.insert296.i.i = getelementptr inbounds nuw [4 x i8], ptr @_ZN9Stockfish12_GLOBAL__N_18MapPawnsE, i64 %.phi.trans.insert.i.i
   %.pre297.i.i = load i32, ptr %.phi.trans.insert296.i.i, align 4, !tbaa !132 ; 2 uses
+  %18 = add nsw i64 %17, -2
   %xtraiter506 = and i64 %indvars.iv.i17.i, 7     ; 2 uses
   %lcmp.mod507.not = icmp eq i64 %xtraiter506, 0
   br i1 %lcmp.mod507.not, label %.lr.ph.i.i.i20.i.prol.loopexit, label %.lr.ph.i.i.i20.i.prol
@@ -256,7 +258,7 @@ bb.bw:                                            ; preds = %bb.bv
   %.unr = phi i32 [ %.pre297.i.i, %.lr.ph.i.i.preheader.i.i ], [ %i.bht, %.lr.ph.i.i.i20.i.prol ]
   %.unr509 = phi ptr [ %i.bhk, %.lr.ph.i.i.preheader.i.i ], [ %i.bhs, %.lr.ph.i.i.i20.i.prol ]
   %.018.i.i.i.i.unr = phi ptr [ %i.a, %.lr.ph.i.i.preheader.i.i ], [ %spec.select.i.i.i.i.prol, %.lr.ph.i.i.i20.i.prol ]
-  %i.bhu = icmp samesign ult i64 %indvars.iv.i17.i, 8
+  %i.bhu = icmp ult i64 %18, 7
   br i1 %i.bhu, label %_ZSt11max_elementIPN9Stockfish6SquareEPFbS1_S1_EET_S5_S5_T0_.exit.loopexit.i.i, label %.lr.ph.i.i.i20.i
 
 .lr.ph.i.i.i20.i:                                 ; preds = %.lr.ph.i.i.i20.i.prol.loopexit, %.lr.ph.i.i.i20.i
@@ -659,22 +661,23 @@ bb.cx:                                            ; preds = %bb.cw
   br label %bb.cy
 
 bb.cy:                                            ; preds = %bb.cy, %bb.cx
-  %indvars.iv.i15 = phi i64 [ %indvars.iv.next.i16, %bb.cy ], [ 0, %bb.cx ] ; 5 uses
+  %indvars.iv.i15 = phi i64 [ %indvars.iv.next.i16, %bb.cy ], [ 0, %bb.cx ] ; 4 uses
   %.09.i = phi i64 [ %i.adz, %bb.cy ], [ %i.adu, %bb.cx ] ; 3 uses
   %i.adw = call range(i64 0, 65) i64 @llvm.cttz.i64(i64 %.09.i, i1 true)
   %i.adx = trunc nuw nsw i64 %i.adw to i8
   %i.ady = add i64 %.09.i, -1
   %i.adz = and i64 %i.ady, %.09.i                 ; 2 uses
   %i.aea = xor i8 %i.adx, %i.adv
-  %indvars.iv.next.i16 = add nuw nsw i64 %indvars.iv.i15, 1 ; 3 uses
+  %indvars.iv.next.i16 = add nuw i64 %indvars.iv.i15, 1 ; 3 uses
   %i.aeb = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv.i15
   store i8 %i.aea, ptr %i.aeb, align 1, !tbaa !138
   %.not.i17 = icmp eq i64 %i.adz, 0
   br i1 %.not.i17, label %bb.cz, label %bb.cy, !llvm.loop !532
 
 bb.cz:                                            ; preds = %bb.cy
-  %i.aec = trunc nuw i64 %indvars.iv.next.i16 to i32
-  %i.aed = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv.next.i16
+  %i.aec = trunc nuw nsw i64 %indvars.iv.next.i16 to i32
+  %12 = and i64 %indvars.iv.next.i16, 4294967295  ; 2 uses
+  %i.aed = getelementptr inbounds nuw i8, ptr %i.a, i64 %12
   %.not17.i.i.i = icmp eq i64 %indvars.iv.i15, 0
   %.pre147.i = load i8, ptr %i.a, align 1, !tbaa !138 ; 3 uses
   br i1 %.not17.i.i.i, label %_ZSt11max_elementIPN9Stockfish6SquareEPFbS1_S1_EET_S5_S5_T0_.exit.i, label %.lr.ph.i.i.preheader.i
@@ -684,6 +687,7 @@ bb.cz:                                            ; preds = %bb.cy
   %.phi.trans.insert.i = zext i8 %.pre147.i to i64
   %.phi.trans.insert145.i = getelementptr inbounds nuw [4 x i8], ptr @_ZN9Stockfish12_GLOBAL__N_18MapPawnsE, i64 %.phi.trans.insert.i
   %.pre146.i = load i32, ptr %.phi.trans.insert145.i, align 4, !tbaa !132 ; 2 uses
+  %13 = add nsw i64 %12, -2
   %xtraiter236 = and i64 %indvars.iv.i15, 7       ; 2 uses
   %lcmp.mod237.not = icmp eq i64 %xtraiter236, 0
   br i1 %lcmp.mod237.not, label %.lr.ph.i.i.i18.prol.loopexit, label %.lr.ph.i.i.i18.prol
@@ -710,7 +714,7 @@ bb.cz:                                            ; preds = %bb.cy
   %.unr = phi i32 [ %.pre146.i, %.lr.ph.i.i.preheader.i ], [ %i.aen, %.lr.ph.i.i.i18.prol ]
   %.unr238 = phi ptr [ %i.aee, %.lr.ph.i.i.preheader.i ], [ %i.aem, %.lr.ph.i.i.i18.prol ]
   %.018.i.i.i.unr = phi ptr [ %i.a, %.lr.ph.i.i.preheader.i ], [ %spec.select.i.i.i.prol, %.lr.ph.i.i.i18.prol ]
-  %i.aeo = icmp samesign ult i64 %indvars.iv.i15, 8
+  %i.aeo = icmp ult i64 %13, 7
   br i1 %i.aeo, label %_ZSt11max_elementIPN9Stockfish6SquareEPFbS1_S1_EET_S5_S5_T0_.exit.loopexit.i, label %.lr.ph.i.i.i18
 
 .lr.ph.i.i.i18:                                   ; preds = %.lr.ph.i.i.i18.prol.loopexit, %.lr.ph.i.i.i18

@@ -204,13 +204,13 @@ bb.d:                                             ; preds = %.critedge199
 
 .lr.ph:                                           ; preds = %.critedge198
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 65552
+  %1 = zext nneg i32 %i.ak to i64
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.f
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
-  %1 = trunc i64 %indvars.iv to i32
-  %2 = add i32 %1, 8
-  %.not.not = icmp sgt i32 %2, %i.ak
+  %2 = add nuw nsw i64 %indvars.iv, 8
+  %.not.not = icmp samesign ugt i64 %2, %1
   br i1 %.not.not, label %._crit_edge, label %bb.f, !llvm.loop !77
 
 bb.f:                                             ; preds = %.lr.ph, %bb.e
@@ -613,7 +613,7 @@ bb.l:                                             ; preds = %bb.k
   call void @test_memio_clear_buffer(ptr noundef nonnull %0, i32 noundef 0) #11
   call void @test_memio_clear_buffer(ptr noundef nonnull %0, i32 noundef 1) #11
   %i.el = load ptr, ptr %i.c, align 8, !tbaa !50
-  %i.em = call i32 @BuildTls13Message(ptr noundef %i.el, ptr noundef null, i32 noundef 0, ptr noundef null, i32 noundef 0, i32 noundef 23, i32 noundef 0, i32 noundef 1, i32 noundef 0) #11 ; 12 uses
+  %i.em = call i32 @BuildTls13Message(ptr noundef %i.el, ptr noundef null, i32 noundef 0, ptr noundef null, i32 noundef 0, i32 noundef 23, i32 noundef 0, i32 noundef 1, i32 noundef 0) #11 ; 14 uses
   %i.en = icmp sgt i32 %i.em, 0
   br i1 %i.en, label %.critedge978, label %.critedge969
 
@@ -676,7 +676,8 @@ bb.n:                                             ; preds = %.critedge972
 
 .critedge245.lr.ph:                               ; preds = %.critedge972
   %i.fq = getelementptr inbounds nuw i8, ptr %i.e, i64 5
-  %i.fr = zext nneg i32 %i.em to i64              ; 4 uses
+  %1 = zext nneg i32 %i.em to i64                 ; 2 uses
+  %i.fr = zext nneg i32 %i.em to i64              ; 2 uses
   br label %.critedge245
 
 .critedge245:                                     ; preds = %.critedge245.lr.ph, %bb.o
@@ -690,7 +691,7 @@ bb.n:                                             ; preds = %.critedge972
 bb.o:                                             ; preds = %.critedge245
   %i.fv = mul nuw nsw i64 %indvars.iv1003, %i.fr
   %i.fw = getelementptr inbounds nuw i8, ptr %i.fh, i64 %i.fv
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.fw, ptr nonnull align 16 %i.e, i64 %i.fr, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.fw, ptr nonnull align 16 %i.e, i64 %1, i1 false)
   %indvars.iv.next1004 = add nuw nsw i64 %indvars.iv1003, 1
   %i.fx = icmp samesign ult i64 %indvars.iv1003, 30
   br i1 %i.fx, label %.critedge245, label %.critedge243, !llvm.loop !79
@@ -735,7 +736,8 @@ bb.p:                                             ; preds = %.critedge243
   %i.gv = getelementptr inbounds nuw i8, ptr %i.fh, i64 %i.gu
   %i.gw = zext nneg i32 %i.ex to i64
   %i.gx = getelementptr inbounds nuw i8, ptr %i.gv, i64 %i.gw ; 2 uses
-  %i.gy = zext nneg i32 %i.em to i64              ; 4 uses
+  %2 = zext nneg i32 %i.em to i64                 ; 2 uses
+  %i.gy = zext nneg i32 %i.em to i64              ; 2 uses
   br label %.critedge287
 
 .critedge287:                                     ; preds = %.critedge287.lr.ph, %bb.q
@@ -760,13 +762,13 @@ bb.p:                                             ; preds = %.critedge243
   %i.hj = call i32 @fflush(ptr noundef %i.hi)     ; 0 uses
   %i.hk = mul nuw nsw i64 %indvars.iv1006, %i.gy
   %i.hl = getelementptr inbounds nuw i8, ptr %i.gx, i64 %i.hk
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.hl, ptr nonnull align 16 %i.e, i64 %i.gy, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.hl, ptr nonnull align 16 %i.e, i64 %2, i1 false)
   br label %.thread1088
 
 bb.q:                                             ; preds = %.critedge287
   %i.hm = mul nuw nsw i64 %indvars.iv1006, %i.gy
   %i.hn = getelementptr inbounds nuw i8, ptr %i.gx, i64 %i.hm
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.hn, ptr nonnull align 16 %i.e, i64 %i.gy, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.hn, ptr nonnull align 16 %i.e, i64 %2, i1 false)
   %indvars.iv.next1007 = add nuw nsw i64 %indvars.iv1006, 1
   %i.ho = icmp samesign ult i64 %indvars.iv1006, 30
   br i1 %i.ho, label %.critedge287, label %.critedge285, !llvm.loop !80
@@ -850,7 +852,7 @@ bb.u:                                             ; preds = %.critedge245
   %i.jc = call i32 @fflush(ptr noundef %i.jb)     ; 0 uses
   %i.jd = mul nuw nsw i64 %indvars.iv1003, %i.fr
   %i.je = getelementptr inbounds nuw i8, ptr %i.fh, i64 %i.jd
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.je, ptr nonnull align 16 %i.e, i64 %i.fr, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.je, ptr nonnull align 16 %i.e, i64 %1, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #11
   br label %.thread1078
 

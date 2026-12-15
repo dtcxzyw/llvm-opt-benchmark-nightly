@@ -202,6 +202,7 @@ bb.r:                                             ; preds = %bb.o
   br i1 %.not34.i.i, label %.loopexit28.i.i, label %.lr.ph33.split.us.preheader.i.i
 
 .lr.ph.preheader.i.preheader.i.i:                 ; preds = %.preheader.i18.i
+  %wide.trip.count.i.i.i = and i64 %indvars.iv.next.i.i, 4294967295
   %.not25.i.i = icmp eq i32 %i.av, 0
   %i.be = select i1 %.not25.i.i, ptr @.str.24, ptr @.str.23
   br label %.lr.ph.preheader.i.i.i
@@ -232,11 +233,11 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   br i1 %exitcond37.not.i.i, label %.loopexit28.i.i, label %.lr.ph33.split.us.i.i, !llvm.loop !11
 
 .lr.ph.i17.i:                                     ; preds = %bb.r, %.lr.ph.i17.i
-  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %.lr.ph.i17.i ], [ 0, %bb.r ] ; 3 uses
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %.lr.ph.i17.i ], [ 0, %bb.r ] ; 2 uses
   %.01930.i.i = phi ptr [ %i.bm, %.lr.ph.i17.i ], [ %i.bd, %bb.r ]
   %i.bj = call i64 @__isoc23_strtol(ptr noundef nonnull %.01930.i.i, ptr noundef null, i32 noundef 10) #8, !inline_history !12
   %i.bk = trunc i64 %i.bj to i32
-  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1
+  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
   %i.bl = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %indvars.iv.i.i
   store i32 %i.bk, ptr %i.bl, align 4
   %i.bm = call ptr @strtok_r(ptr noundef null, ptr noundef nonnull @.str.21, ptr noundef nonnull %i.b) #8 ; 2 uses
@@ -248,12 +249,12 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   br label %.lr.ph.i.i.i
 
 bb.v:                                             ; preds = %.lr.ph.i.i.i
-  %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1
-  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.i.i.i, %indvars.iv.i.i
+  %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
+  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %wide.trip.count.i.i.i
   br i1 %exitcond.not.i.i.i, label %.loopexit.i.i, label %.lr.ph.i.i.i, !llvm.loop !14
 
 .lr.ph.i.i.i:                                     ; preds = %bb.v, %.lr.ph.preheader.i.i.i
-  %indvars.iv.i.i.i = phi i64 [ 0, %.lr.ph.preheader.i.i.i ], [ %indvars.iv.next.i.i.i, %bb.v ] ; 3 uses
+  %indvars.iv.i.i.i = phi i64 [ 0, %.lr.ph.preheader.i.i.i ], [ %indvars.iv.next.i.i.i, %bb.v ] ; 2 uses
   %i.bn = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %indvars.iv.i.i.i
   %i.bo = load i32, ptr %i.bn, align 4
   %i.bp = icmp eq i32 %i.bo, %.032.i.i

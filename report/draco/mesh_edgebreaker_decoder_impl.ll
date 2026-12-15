@@ -205,7 +205,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph1222, %.critedge223
-  %indvars.iv = phi i64 [ 0, %.lr.ph1222 ], [ %indvars.iv.next, %.critedge223 ] ; 9 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph1222 ], [ %indvars.iv.next, %.critedge223 ] ; 10 uses
   %.sroa.0830.01217 = phi ptr [ null, %.lr.ph1222 ], [ %.sroa.0830.5, %.critedge223 ] ; 39 uses
   %.sroa.15.01216 = phi ptr [ null, %.lr.ph1222 ], [ %.sroa.15.4, %.critedge223 ] ; 17 uses
   %.sroa.41.01215 = phi ptr [ null, %.lr.ph1222 ], [ %.sroa.41.5, %.critedge223 ] ; 30 uses
@@ -496,7 +496,7 @@ _ZNK5draco11CornerTable8OppositeENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.ex
 _ZNK5draco11CornerTable8OppositeENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit250.thread: ; preds = %._ZNK5draco11CornerTable8OppositeENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit250.thread_crit_edge, %_ZNK5draco11CornerTable8OppositeENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit250
   %.pre-phi1406 = phi i64 [ 4294967295, %._ZNK5draco11CornerTable8OppositeENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit250.thread_crit_edge ], [ %i.ew, %_ZNK5draco11CornerTable8OppositeENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit250 ]
   %i.fa = phi ptr [ %.pre1383, %._ZNK5draco11CornerTable8OppositeENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit250.thread_crit_edge ], [ %i.ex, %_ZNK5draco11CornerTable8OppositeENS_9IndexTypeIjNS_21CornerIndex_tag_type_EEE.exit250 ] ; 2 uses
-  %i.fb = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
+  %i.fb = trunc nuw nsw i64 %indvars.iv to i32
   %i.fc = mul i32 %i.fb, 3                        ; 5 uses
   %i.fd = add i32 %i.fc, 2
   %.sroa.0737.0 = select i1 %i.eq, i32 %i.fc, i32 %i.fd ; 4 uses
@@ -899,7 +899,7 @@ _ZNSt6vectorIN5draco9IndexTypeIjNS0_21VertexIndex_tag_type_EEESaIS3_EE17_M_reall
   br label %.critedge223
 
 bb.be:                                            ; preds = %_ZN5draco31MeshEdgebreakerTraversalDecoder12DecodeSymbolEv.exit
-  %i.pj = trunc nuw nsw i64 %indvars.iv to i32    ; 3 uses
+  %i.pj = trunc nuw nsw i64 %indvars.iv to i32
   %i.pk = mul i32 %i.pj, 3                        ; 6 uses
   %i.pl = load ptr, ptr %i.z, align 8, !tbaa !126 ; 5 uses
   %i.pm = getelementptr inbounds nuw i8, ptr %i.pl, i64 48 ; 3 uses
@@ -1302,12 +1302,12 @@ _ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_reall
   br label %bb.by
 
 bb.by:                                            ; preds = %bb.ab, %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i384, %bb.bu
-  %.pre-phi1407 = phi i32 [ %i.fb, %bb.ab ], [ %i.pj, %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i384 ], [ %i.pj, %bb.bu ]
   %.sroa.41.3 = phi ptr [ %.sroa.41.01215, %bb.ab ], [ %i.wx, %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i384 ], [ %.sroa.41.01215, %bb.bu ] ; 7 uses
   %.sroa.15.2 = phi ptr [ %.sroa.15.01216, %bb.ab ], [ %i.ww, %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i384 ], [ %i.vt, %bb.bu ] ; 4 uses
   %.sroa.0830.3 = phi ptr [ %.sroa.0830.01217, %bb.ab ], [ %i.we, %_ZNSt6vectorIN5draco9IndexTypeIjNS0_21CornerIndex_tag_type_EEESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i384 ], [ %.sroa.0830.01217, %bb.bu ] ; 7 uses
   %i.wy = getelementptr inbounds i8, ptr %.sroa.15.2, i64 -4
-  %i.wz = xor i32 %.pre-phi1407, -1
+  %5 = trunc i64 %indvars.iv to i32
+  %i.wz = xor i32 %5, -1
   %i.xa = add i32 %1, %i.wz                       ; 2 uses
   %i.xb = load ptr, ptr %i.ac, align 8, !tbaa !223 ; 2 uses
   %i.xc = load ptr, ptr %i.ab, align 8, !tbaa !118 ; 2 uses
@@ -1710,17 +1710,20 @@ bb.ce:                                            ; preds = %_ZNSt6vectorIN5drac
   br i1 %.365, label %bb.cf, label %.critedge221
 
 bb.cf:                                            ; preds = %bb.ce
-  %6 = trunc nuw nsw i64 %indvars.iv to i32
-  %7 = xor i32 %6, -1
-  %8 = add nsw i32 %1, %7                         ; 2 uses
   %i.xq = load ptr, ptr %i.ah, align 8, !tbaa !223 ; 2 uses
   %i.xr = load ptr, ptr %i.ag, align 8, !tbaa !118 ; 2 uses
   %i.xs = icmp eq ptr %i.xq, %i.xr
-  br i1 %i.xs, label %.critedge221, label %.lr.ph
+  br i1 %i.xs, label %.critedge221, label %.lr.ph.preheader
 
-.lr.ph:                                           ; preds = %bb.cf, %.loopexit1046
-  %i.xt = phi ptr [ %i.zj, %.loopexit1046 ], [ %i.xr, %bb.cf ] ; 2 uses
-  %i.xu = phi ptr [ %i.zk, %.loopexit1046 ], [ %i.xq, %bb.cf ] ; 3 uses
+.lr.ph.preheader:                                 ; preds = %bb.cf
+  %6 = trunc i64 %indvars.iv to i32
+  %7 = xor i32 %6, -1
+  %8 = add i32 %1, %7                             ; 2 uses
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.loopexit1046
+  %i.xt = phi ptr [ %i.zj, %.loopexit1046 ], [ %i.xr, %.lr.ph.preheader ] ; 2 uses
+  %i.xu = phi ptr [ %i.zk, %.loopexit1046 ], [ %i.xq, %.lr.ph.preheader ] ; 3 uses
   %i.xv = getelementptr inbounds i8, ptr %i.xu, i64 -12 ; 4 uses
   %i.xw = getelementptr inbounds i8, ptr %i.xu, i64 -8
   %i.xx = load i32, ptr %i.xw, align 4, !tbaa !248 ; 2 uses
@@ -2123,17 +2126,20 @@ bb.cf:                                            ; preds = %_ZNSt6vectorIN5drac
   br i1 %.365, label %bb.cg, label %.critedge221
 
 bb.cg:                                            ; preds = %bb.cf
-  %6 = trunc nuw nsw i64 %indvars.iv to i32
-  %7 = xor i32 %6, -1
-  %8 = add nsw i32 %1, %7                         ; 2 uses
   %i.yw = load ptr, ptr %i.aj, align 8, !tbaa !223 ; 2 uses
   %i.yx = load ptr, ptr %i.ai, align 8, !tbaa !118 ; 2 uses
   %i.yy = icmp eq ptr %i.yw, %i.yx
-  br i1 %i.yy, label %.critedge221, label %.lr.ph
+  br i1 %i.yy, label %.critedge221, label %.lr.ph.preheader
 
-.lr.ph:                                           ; preds = %bb.cg, %.loopexit1050
-  %i.yz = phi ptr [ %i.aap, %.loopexit1050 ], [ %i.yx, %bb.cg ] ; 2 uses
-  %i.za = phi ptr [ %i.aaq, %.loopexit1050 ], [ %i.yw, %bb.cg ] ; 3 uses
+.lr.ph.preheader:                                 ; preds = %bb.cg
+  %6 = trunc i64 %indvars.iv to i32
+  %7 = xor i32 %6, -1
+  %8 = add i32 %1, %7                             ; 2 uses
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.loopexit1050
+  %i.yz = phi ptr [ %i.aap, %.loopexit1050 ], [ %i.yx, %.lr.ph.preheader ] ; 2 uses
+  %i.za = phi ptr [ %i.aaq, %.loopexit1050 ], [ %i.yw, %.lr.ph.preheader ] ; 3 uses
   %i.zb = getelementptr inbounds i8, ptr %i.za, i64 -12 ; 4 uses
   %i.zc = getelementptr inbounds i8, ptr %i.za, i64 -8
   %i.zd = load i32, ptr %i.zc, align 4, !tbaa !248 ; 2 uses

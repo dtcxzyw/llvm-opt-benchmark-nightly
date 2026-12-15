@@ -205,8 +205,10 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   br i1 %.not241, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.l
-  %i.bo = zext nneg i8 %i.at to i64
-  %5 = add nsw i64 %i.bo, -1                      ; 2 uses
+  %5 = zext nneg i8 %i.at to i32
+  %6 = add nsw i32 %5, -1                         ; 2 uses
+  %i.bo = zext nneg i32 %6 to i64
+  %7 = zext nneg i32 %6 to i64
   %wide.trip.count = zext nneg i8 %i.at to i64
   br label %bb.m
 
@@ -241,7 +243,7 @@ bb.m:                                             ; preds = %.lr.ph, %bb.m
   %i.cl = or disjoint i32 %i.ck, %i.bx
   %i.cm = getelementptr [8 x i8], ptr %i.d, i64 %indvars.iv ; 2 uses
   %i.cn = call ptr @proto_tree_add_bits_ret_val(ptr noundef %i.bs, i32 noundef %i.cj, ptr noundef %0, i32 noundef %i.cl, i32 noundef 4, ptr noundef %i.cm, i32 noundef 0) ; 0 uses
-  %i.co = icmp eq i64 %indvars.iv, %5
+  %i.co = icmp eq i64 %indvars.iv, %7
   %i.cp = add i32 %.1, 2
   %i.cq = select i1 %i.cb, i1 %i.co, i1 false
   %.3 = select i1 %i.cq, i32 %i.cp, i32 %i.ci     ; 3 uses
@@ -255,7 +257,7 @@ bb.m:                                             ; preds = %.lr.ph, %bb.m
   %i.cy = trunc i64 %i.cx to i32
   %i.cz = and i32 %i.cy, 65535
   call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.bq, ptr noundef @.str.589, i32 noundef %i.ct, i32 noundef %i.cw, i32 noundef %i.cz)
-  %i.da = icmp samesign ult i64 %indvars.iv, %5
+  %i.da = icmp samesign ult i64 %indvars.iv, %i.bo
   %or.cond = select i1 %i.cb, i1 %i.da, i1 false
   %reass.sub = sub i32 %.3, %.0229
   %i.db = zext i1 %or.cond to i32

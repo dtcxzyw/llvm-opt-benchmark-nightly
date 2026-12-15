@@ -204,8 +204,8 @@ bb.x:                                             ; preds = %.split.thread
   %.not1178 = icmp eq i32 %.01086, 0              ; 2 uses
   %i.bm = select i1 %.not1178, i32 %.21093.ph, i32 %.01086 ; 5 uses
   %i.bn = select i1 %.not1178, i32 %.21090.ph, i32 %.01086 ; 4 uses
-  %i.bo = load i32, ptr %i.o, align 4, !tbaa !119 ; 4 uses
-  %i.bp = sext i32 %i.bo to i64                   ; 3 uses
+  %i.bo = load i32, ptr %i.o, align 4, !tbaa !119 ; 3 uses
+  %i.bp = sext i32 %i.bo to i64                   ; 4 uses
   %i.bq = getelementptr [4 x i8], ptr %i.n, i64 %i.bp
   %i.br = load i32, ptr %i.bq, align 4, !tbaa !10 ; 2 uses
   %i.bs = icmp eq i32 %i.bm, %i.br
@@ -268,10 +268,9 @@ thread-pre-split:                                 ; preds = %bb.aa
   br i1 %i.cn, label %.lr.ph, label %.critedge.thread
 
 .lr.ph:                                           ; preds = %thread-pre-split, %bb.ag
-  %3 = phi i32 [ %5, %bb.ag ], [ %i.bo, %thread-pre-split ] ; 4 uses
-  %4 = zext nneg i32 %3 to i64
-  %i.co = getelementptr [4 x i8], ptr %i.n, i64 %4
-  %i.cp = load i32, ptr %i.co, align 4, !tbaa !10
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.ag ], [ %i.bp, %thread-pre-split ] ; 4 uses
+  %i.co = getelementptr [4 x i8], ptr %i.n, i64 %indvars.iv
+  %i.cp = load i32, ptr %i.co, align 4, !tbaa !10 ; 2 uses
   %i.cq = icmp slt i32 %i.bm, %i.cp
   br i1 %i.cq, label %bb.ag, label %.critedge
 
@@ -279,17 +278,20 @@ bb.ag:                                            ; preds = %.lr.ph
   %i.cr = load i32, ptr %i.p, align 4, !tbaa !120
   %i.cs = add i32 %i.cr, -1
   store i32 %i.cs, ptr %i.p, align 4, !tbaa !120
-  %5 = add nsw i32 %3, -1                         ; 2 uses
-  store i32 %5, ptr %i.o, align 4, !tbaa !119
-  %i.ct = icmp sgt i32 %3, 1
-  br i1 %i.ct, label %.lr.ph, label %.critedge, !llvm.loop !104
+  %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 2 uses
+  %3 = trunc nuw nsw i64 %indvars.iv.next to i32
+  store i32 %3, ptr %i.o, align 4, !tbaa !119
+  %i.ct = icmp sgt i64 %indvars.iv, 1
+  br i1 %i.ct, label %.lr.ph, label %..critedge.loopexit_crit_edge, !llvm.loop !104
 
-.critedge:                                        ; preds = %.lr.ph, %bb.ag
-  %.lcssa1773.ph.a = phi i32 [ %3, %.lr.ph ], [ 0, %bb.ag ]
-  %.pre2330 = zext nneg i32 %.lcssa1773.ph.a to i64 ; 2 uses
-  %.phi.trans.insert = getelementptr [4 x i8], ptr %i.n, i64 %.pre2330
-  %.pre2331 = load i32, ptr %.phi.trans.insert, align 4, !tbaa !10
-  %i.cu = icmp eq i32 %i.bm, %.pre2331
+..critedge.loopexit_crit_edge:                    ; preds = %bb.ag
+  %.pre2332.pre = load i32, ptr %i.n, align 8, !tbaa !10
+  br label %.critedge, !llvm.loop !104
+
+.critedge:                                        ; preds = %.lr.ph, %..critedge.loopexit_crit_edge
+  %.lcssa1773.ph.a = phi i32 [ %.pre2332.pre, %..critedge.loopexit_crit_edge ], [ %i.cp, %.lr.ph ]
+  %.lcssa1773.ph = phi i64 [ 0, %..critedge.loopexit_crit_edge ], [ %indvars.iv, %.lr.ph ]
+  %i.cu = icmp eq i32 %i.bm, %.lcssa1773.ph.a
   br i1 %i.cu, label %bb.ah, label %.critedge.thread
 
 .critedge.thread:                                 ; preds = %thread-pre-split, %.critedge
@@ -300,7 +302,7 @@ bb.ag:                                            ; preds = %.lr.ph
   br label %.thread1499
 
 bb.ah:                                            ; preds = %.critedge
-  %i.cx = getelementptr [4 x i8], ptr %i.q, i64 %.pre2330
+  %i.cx = getelementptr [4 x i8], ptr %i.q, i64 %.lcssa1773.ph
   %i.cy = load i32, ptr %i.cx, align 4, !tbaa !10
   %.not1180 = icmp eq i32 %i.bn, %i.cy
   br i1 %.not1180, label %.thread, label %bb.ai

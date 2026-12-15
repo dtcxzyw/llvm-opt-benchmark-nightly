@@ -45,7 +45,7 @@ st_mult.exit360:                                  ; preds = %st_mult.exit
   br label %bb.at
 
 bb.e:                                             ; preds = %bb.a
-  %i.i = zext nneg i32 %0 to i64                  ; 7 uses
+  %i.i = zext nneg i32 %0 to i64                  ; 6 uses
   %i.j = shl nuw nsw i64 %i.i, 2                  ; 5 uses
   tail call void @llvm.memset.p0.i64(ptr align 4 %3, i8 -1, i64 %i.j, i1 false)
   %i.k = sext i32 %1 to i64                       ; 2 uses
@@ -54,7 +54,7 @@ bb.e:                                             ; preds = %bb.a
   %i.m = tail call ptr @xmalloc(i64 noundef %i.j) #8 ; 25 uses
   %i.n = ptrtoaddr ptr %i.m to i64                ; 3 uses
   %i.o = icmp sgt i32 %1, 1
-  %i.p = zext nneg i32 %0 to i64                  ; 7 uses
+  %i.p = zext nneg i32 %0 to i64                  ; 8 uses
   %wide.trip.count = zext i32 %1 to i64
   %i.q = add nsw i64 %wide.trip.count, -1         ; 3 uses
   %xtraiter = and i64 %i.q, 1
@@ -212,11 +212,12 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.t
 
 .lr.ph405.preheader:                              ; preds = %bb.n
-  %i.bt = mul nuw nsw i64 %indvars.iv482, %i.i    ; 2 uses
-  %5 = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %i.bt
+  %i.bt = mul nuw nsw i64 %indvars.iv482, %i.p    ; 2 uses
   %.not353 = icmp eq i32 %i.bl, 0                 ; 2 uses
   %i.bu = zext i1 %.not353 to i64
-  %i.bv = getelementptr inbounds nuw [4 x i8], ptr %5, i64 %i.bu
+  %5 = add nuw i64 %i.bt, %i.bu
+  %6 = and i64 %5, 4294967295
+  %i.bv = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %6
   %i.bw = load i32, ptr %i.bv, align 4, !tbaa !27
   %i.bx = zext i1 %.not353 to i64
   %i.by = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %i.bx

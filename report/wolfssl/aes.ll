@@ -206,7 +206,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.g, %bb.h
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 3 uses
-  %i.r = zext i32 %5 to i64                       ; 2 uses
+  %i.r = zext i32 %5 to i64
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %4, ptr nonnull align 16 %i.q, i64 %i.r, i1 false)
   %i.s = tail call i32 @wc_AesGcmEncrypt(ptr noundef nonnull %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, ptr noundef nonnull %i.q, i32 noundef %5, ptr noundef %6, i32 noundef %7, ptr noundef %8, i32 noundef %9) ; 2 uses
   %i.t = icmp eq i32 %i.s, 0
@@ -214,16 +214,19 @@ bb.i:                                             ; preds = %bb.g, %bb.h
 
 .preheader.preheader:                             ; preds = %bb.i
   %i.u = icmp sgt i32 %5, 0
-  br i1 %i.u, label %.lr.ph.a, label %IncCtr.exit
+  br i1 %i.u, label %.lr.ph, label %IncCtr.exit
+
+.lr.ph:                                           ; preds = %.preheader.preheader
+  %10 = zext nneg i32 %5 to i64
+  br label %.lr.ph.a
 
 .preheader:                                       ; preds = %.lr.ph.a
-  %10 = trunc nuw i64 %i.w to i32
-  %i.v = icmp sgt i32 %10, 0
+  %i.v = icmp sgt i64 %indvars.iv.i46, 1
   br i1 %i.v, label %.lr.ph.a, label %IncCtr.exit, !llvm.loop !1
 
-.lr.ph.a:                                         ; preds = %.preheader.preheader, %.preheader
-  %indvars.iv.i46 = phi i64 [ %i.w, %.preheader ], [ %i.r, %.preheader.preheader ]
-  %i.w = add nsw i64 %indvars.iv.i46, -1          ; 3 uses
+.lr.ph.a:                                         ; preds = %.lr.ph, %.preheader
+  %indvars.iv.i46 = phi i64 [ %10, %.lr.ph ], [ %i.w, %.preheader ] ; 2 uses
+  %i.w = add nsw i64 %indvars.iv.i46, -1          ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.q, i64 %i.w ; 2 uses
   %i.y = load i8, ptr %i.x, align 1, !tbaa !21
   %i.z = add i8 %i.y, 1                           ; 2 uses
@@ -319,17 +322,16 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.x, label %.preheader.i.preheader, label %wc_AesGcmEncrypt_ex.exit
 
 .preheader.i.preheader:                           ; preds = %bb.h
-  %10 = icmp sgt i32 %3, 0
-  br i1 %10, label %.lr.ph, label %wc_AesGcmEncrypt_ex.exit
+  %.not = icmp eq i32 %3, 0
+  br i1 %.not, label %wc_AesGcmEncrypt_ex.exit, label %.lr.ph
 
 .preheader.i:                                     ; preds = %.lr.ph
-  %11 = trunc nuw i64 %i.z to i32
-  %i.y = icmp sgt i32 %11, 0
+  %i.y = icmp sgt i64 %indvars.iv.i.i50, 1
   br i1 %i.y, label %.lr.ph, label %wc_AesGcmEncrypt_ex.exit, !llvm.loop !1
 
 .lr.ph:                                           ; preds = %.preheader.i.preheader, %.preheader.i
-  %indvars.iv.i.i50 = phi i64 [ %i.z, %.preheader.i ], [ %i.v, %.preheader.i.preheader ]
-  %i.z = add nsw i64 %indvars.iv.i.i50, -1        ; 3 uses
+  %indvars.iv.i.i50 = phi i64 [ %i.z, %.preheader.i ], [ %i.v, %.preheader.i.preheader ] ; 2 uses
+  %i.z = add nsw i64 %indvars.iv.i.i50, -1        ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.n, i64 %i.z ; 2 uses
   %i.ab = load i8, ptr %i.aa, align 1, !tbaa !21
   %i.ac = add i8 %i.ab, 1                         ; 2 uses

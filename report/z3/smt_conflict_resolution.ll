@@ -205,14 +205,10 @@ bb.d:                                             ; preds = %bb.d, %.preheader.i
   %i.ag = icmp ugt i32 %i.af, %i.v
   %.wide.i = icmp ne i64 %i.x, 0
   %i.ah = and i1 %.wide.i, %i.ag
-  br i1 %i.ah, label %bb.d, label %_ZNK6vectorIN3sat7literalELb0EjE4sizeEv.exit.thread.loopexit.i, !llvm.loop !6
+  br i1 %i.ah, label %bb.d, label %_ZN3smt19conflict_resolution34skip_literals_above_conflict_levelEv.exit, !llvm.loop !6
 
-_ZNK6vectorIN3sat7literalELb0EjE4sizeEv.exit.thread.loopexit.i: ; preds = %bb.d
-  %3 = trunc i64 %i.x to i32
-  br label %_ZN3smt19conflict_resolution34skip_literals_above_conflict_levelEv.exit
-
-_ZN3smt19conflict_resolution34skip_literals_above_conflict_levelEv.exit: ; preds = %_ZN6vectorIjLb0EjE5resetEv.exit, %_ZNK6vectorIN3sat7literalELb0EjE4sizeEv.exit.i, %_ZNK6vectorIN3sat7literalELb0EjE4sizeEv.exit.thread.loopexit.i
-  %.0.i = phi i32 [ 0, %_ZNK6vectorIN3sat7literalELb0EjE4sizeEv.exit.i ], [ 0, %_ZN6vectorIjLb0EjE5resetEv.exit ], [ %3, %_ZNK6vectorIN3sat7literalELb0EjE4sizeEv.exit.thread.loopexit.i ]
+_ZN3smt19conflict_resolution34skip_literals_above_conflict_levelEv.exit: ; preds = %bb.d, %_ZN6vectorIjLb0EjE5resetEv.exit, %_ZNK6vectorIN3sat7literalELb0EjE4sizeEv.exit.i
+  %.0.i = phi i64 [ 0, %_ZNK6vectorIN3sat7literalELb0EjE4sizeEv.exit.i ], [ 0, %_ZN6vectorIjLb0EjE5resetEv.exit ], [ %i.x, %bb.d ]
   br i1 %.not114, label %_ZN3smt19conflict_resolution33process_antecedent_for_unsat_coreEN3sat7literalE.exit, label %bb.e
 
 bb.e:                                             ; preds = %_ZN3smt19conflict_resolution34skip_literals_above_conflict_levelEv.exit
@@ -317,8 +313,8 @@ _ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit:    ; preds = %_ZN3smt19conflict_r
 
 .preheader:                                       ; preds = %_ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit, %bb.av
   %.sroa.099.0 = phi ptr [ %.sroa.0.0.copyload.i.i, %bb.av ], [ %1, %_ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit ]
-  %.sroa.093.1 = phi i32 [ %i.iw, %bb.av ], [ %spec.select, %_ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit ] ; 4 uses
-  %.0 = phi i32 [ %5, %bb.av ], [ %.0.i, %_ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit ] ; 2 uses
+  %.sroa.093.1 = phi i32 [ %5, %bb.av ], [ %spec.select, %_ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit ] ; 4 uses
+  %.0 = phi i64 [ %9, %bb.av ], [ %.0.i, %_ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit ]
   %i.bz = ptrtoint ptr %.sroa.099.0 to i64        ; 4 uses
   %i.ca = trunc i64 %i.bz to i32
   %i.cb = and i32 %i.ca, 7
@@ -721,29 +717,31 @@ _ZN6vectorIN3sat7literalELb0EjE9push_backERKS1_.exit: ; preds = %bb.aq, %bb.ar
   br label %bb.as
 
 bb.as:                                            ; preds = %_ZN6vectorIN3sat7literalELb0EjE9push_backERKS1_.exit, %_ZN3smt19conflict_resolution33process_antecedent_for_unsat_coreEN3sat7literalE.exit89
-  %i.io = icmp sgt i32 %.0, -1
+  %sext = shl i64 %.0, 32
+  %3 = ashr exact i64 %sext, 32                   ; 2 uses
+  %i.io = icmp sgt i64 %3, -1
   br i1 %i.io, label %.lr.ph159.preheader, label %_ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit.thread
 
 .lr.ph159.preheader:                              ; preds = %bb.as
   %i.ip = load ptr, ptr %i.l, align 8, !tbaa !698, !nonnull !137, !align !138
-  %i.iq = load ptr, ptr %i.ip, align 8, !tbaa !40
+  %i.iq = load ptr, ptr %i.ip, align 8, !tbaa !40 ; 2 uses
   %i.ir = load ptr, ptr %i.g, align 8, !tbaa !204, !nonnull !137, !align !138
   %i.is = getelementptr inbounds nuw i8, ptr %i.ir, i64 8968
-  %i.it = load ptr, ptr %i.is, align 8, !tbaa !207
+  %i.it = load ptr, ptr %i.is, align 8, !tbaa !207 ; 2 uses
   br label %.lr.ph159
 
 bb.at:                                            ; preds = %bb.au
-  %i.iu = icmp sgt i32 %.1157, 0
+  %indvars.iv.next124 = add nsw i64 %indvars.iv123160, -1
+  %i.iu = icmp sgt i64 %indvars.iv123160, 0
   br i1 %i.iu, label %.lr.ph159, label %_ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit.thread
 
 .lr.ph159:                                        ; preds = %.lr.ph159.preheader, %bb.at
-  %.1157 = phi i32 [ %5, %bb.at ], [ %.0, %.lr.ph159.preheader ] ; 3 uses
-  %4 = zext nneg i32 %.1157 to i64
-  %i.iv = getelementptr inbounds nuw [4 x i8], ptr %i.iq, i64 %4
-  %i.iw = load i32, ptr %i.iv, align 4, !tbaa !105 ; 2 uses
+  %indvars.iv123160 = phi i64 [ %indvars.iv.next124, %bb.at ], [ %3, %.lr.ph159.preheader ] ; 5 uses
+  %i.iv = getelementptr inbounds nuw [4 x i8], ptr %i.iq, i64 %indvars.iv123160
+  %i.iw = load i32, ptr %i.iv, align 4, !tbaa !105
   %i.ix = lshr i32 %i.iw, 1
   %i.iy = zext nneg i32 %i.ix to i64
-  %i.iz = getelementptr inbounds nuw [16 x i8], ptr %i.it, i64 %i.iy ; 2 uses
+  %i.iz = getelementptr inbounds nuw [16 x i8], ptr %i.it, i64 %i.iy
   %i.ja = getelementptr inbounds nuw i8, ptr %i.iz, i64 8
   %i.jb = load i64, ptr %i.ja, align 8            ; 2 uses
   %i.jc = trunc i64 %i.jb to i32
@@ -754,11 +752,16 @@ bb.at:                                            ; preds = %bb.au
 bb.au:                                            ; preds = %.lr.ph159
   %i.jf = and i64 %i.jb, 16777216
   %.not117 = icmp eq i64 %i.jf, 0
-  %5 = add nsw i32 %.1157, -1                     ; 2 uses
   br i1 %.not117, label %bb.at, label %bb.av
 
 bb.av:                                            ; preds = %bb.au
-  %.sroa.0.0.copyload.i.i = load ptr, ptr %i.iz, align 8, !tbaa !106
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.iq, i64 %indvars.iv123160
+  %5 = load i32, ptr %4, align 4, !tbaa !105      ; 2 uses
+  %6 = lshr i32 %5, 1
+  %7 = zext nneg i32 %6 to i64
+  %8 = getelementptr inbounds nuw [16 x i8], ptr %i.it, i64 %7
+  %.sroa.0.0.copyload.i.i = load ptr, ptr %8, align 8, !tbaa !106
+  %9 = add nsw i64 %indvars.iv123160, -1
   br label %.preheader, !llvm.loop !767
 
 _ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit.thread: ; preds = %bb.as, %bb.at, %.lr.ph159, %_ZN3smt19conflict_resolution33process_antecedent_for_unsat_coreEN3sat7literalE.exit, %_ZNK6vectorIN3sat7literalELb0EjE5emptyEv.exit

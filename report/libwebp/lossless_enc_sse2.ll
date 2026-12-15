@@ -204,7 +204,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %._crit_edge
-  %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %._crit_edge ] ; 5 uses
+  %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %._crit_edge ] ; 6 uses
   %.05877 = phi i32 [ 0, %bb.a ], [ %.1.lcssa, %._crit_edge ] ; 2 uses
   %.05976 = phi i32 [ 0, %bb.a ], [ %.160.lcssa, %._crit_edge ] ; 2 uses
   %.06175 = phi i64 [ 0, %bb.a ], [ %.162.lcssa, %._crit_edge ] ; 2 uses
@@ -241,6 +241,8 @@ bb.b:                                             ; preds = %bb.a, %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.b
   %i.ac = zext i16 %i.ab to i32
+  %2 = trunc nuw nsw i64 %indvars.iv to i32
+  %.pre = trunc nuw nsw i64 %indvars.iv to i32
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %VP8LFastSLog2.exit65
@@ -248,16 +250,21 @@ bb.b:                                             ; preds = %bb.a, %._crit_edge
   %.171 = phi i32 [ %.2, %VP8LFastSLog2.exit65 ], [ %.05877, %.lr.ph.preheader ] ; 2 uses
   %.16070 = phi i32 [ %i.aw, %VP8LFastSLog2.exit65 ], [ %.05976, %.lr.ph.preheader ]
   %.16269 = phi i64 [ %i.be, %VP8LFastSLog2.exit65 ], [ %.06175, %.lr.ph.preheader ] ; 2 uses
-  %i.ad = tail call range(i32 0, 32) i32 @llvm.cttz.i32(i32 range(i32 1, 0) %.05772, i1 true) ; 2 uses
+  %i.ad = tail call range(i32 0, 32) i32 @llvm.cttz.i32(i32 range(i32 1, 0) %.05772, i1 true) ; 3 uses
   %i.ae = shl nuw nsw i32 1, %i.ad
   %i.af = and i32 %i.ae, %i.y
   %.not64 = icmp eq i32 %i.af, 0
-  %.pre = zext nneg i32 %i.ad to i64
-  %.pre81 = add nuw nsw i64 %indvars.iv, %.pre    ; 3 uses
-  br i1 %.not64, label %.lr.ph._crit_edge.a, label %bb.c
+  br i1 %.not64, label %.lr.ph._crit_edge, label %bb.c
+
+.lr.ph._crit_edge:                                ; preds = %.lr.ph
+  %.pre81 = add nuw nsw i32 %i.ad, %.pre
+  %.pre83 = zext nneg i32 %.pre81 to i64
+  br label %.lr.ph._crit_edge.a
 
 bb.c:                                             ; preds = %.lr.ph
-  %i.ag = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.pre81
+  %3 = add nuw nsw i32 %i.ad, %2
+  %4 = zext nneg i32 %3 to i64                    ; 2 uses
+  %i.ag = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %4
   %i.ah = load i32, ptr %i.ag, align 4, !tbaa !12 ; 4 uses
   %i.ai = add i32 %i.ah, %.171
   %i.aj = icmp ult i32 %i.ah, 256
@@ -279,12 +286,13 @@ VP8LFastSLog2.exit:                               ; preds = %bb.d, %bb.e
   %i.aq = add i64 %i.ap, %.16269
   br label %.lr.ph._crit_edge.a
 
-.lr.ph._crit_edge.a:                              ; preds = %.lr.ph, %VP8LFastSLog2.exit
-  %.263 = phi i64 [ %i.aq, %VP8LFastSLog2.exit ], [ %.16269, %.lr.ph ]
-  %.2 = phi i32 [ %i.ai, %VP8LFastSLog2.exit ], [ %.171, %.lr.ph ] ; 2 uses
-  %i.ar = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.pre81
+.lr.ph._crit_edge.a:                              ; preds = %.lr.ph._crit_edge, %VP8LFastSLog2.exit
+  %.pre-phi84 = phi i64 [ %.pre83, %.lr.ph._crit_edge ], [ %4, %VP8LFastSLog2.exit ] ; 2 uses
+  %.263 = phi i64 [ %.16269, %.lr.ph._crit_edge ], [ %i.aq, %VP8LFastSLog2.exit ]
+  %.2 = phi i32 [ %.171, %.lr.ph._crit_edge ], [ %i.ai, %VP8LFastSLog2.exit ] ; 2 uses
+  %i.ar = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.pre-phi84
   %i.as = load i32, ptr %i.ar, align 4, !tbaa !12
-  %i.at = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %.pre81
+  %i.at = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %.pre-phi84
   %i.au = load i32, ptr %i.at, align 4, !tbaa !12
   %i.av = add i32 %i.au, %i.as                    ; 4 uses
   %i.aw = add i32 %i.av, %.16070                  ; 2 uses

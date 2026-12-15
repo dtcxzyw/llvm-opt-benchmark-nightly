@@ -205,11 +205,15 @@ sort_ref_list__merge.exit:                        ; preds = %bb.j
   %i.ad = lshr i64 %.012, 1
   %i.ae = and i64 %.012, 2
   %.not28 = icmp eq i64 %i.ae, 0
-  br i1 %.not28, label %._crit_edge, label %.lr.ph
+  br i1 %.not28, label %._crit_edge.loopexit, label %.lr.ph
 
-._crit_edge:                                      ; preds = %sort_ref_list__merge.exit, %.split
-  %.124.lcssa8 = phi ptr [ %.02332, %.split ], [ %spec.select35.i, %sort_ref_list__merge.exit ]
-  %.020.lcssa7 = phi i64 [ 0, %.split ], [ %indvars.iv.next, %sort_ref_list__merge.exit ]
+._crit_edge.loopexit:                             ; preds = %sort_ref_list__merge.exit
+  %1 = and i64 %indvars.iv.next, 4294967295
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.split
+  %.124.lcssa8 = phi ptr [ %.02332, %.split ], [ %spec.select35.i, %._crit_edge.loopexit ]
+  %.020.lcssa7 = phi i64 [ 0, %.split ], [ %1, %._crit_edge.loopexit ]
   %i.af = add i64 %.02233, 1                      ; 2 uses
   %i.ag = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.020.lcssa7
   store ptr %.124.lcssa8, ptr %i.ag, align 8, !tbaa !30

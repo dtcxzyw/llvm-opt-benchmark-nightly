@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %bb.g
   store ptr %i.bc, ptr %i.bd, align 8, !tbaa !70
   %i.be = getelementptr inbounds nuw i8, ptr %i.w, i64 88
   store i32 %i.b, ptr %i.be, align 8, !tbaa !71
-  %.pre55.i = load ptr, ptr %i.ay, align 8, !tbaa !68 ; 6 uses
+  %.pre55.i = load ptr, ptr %i.ay, align 8, !tbaa !68 ; 5 uses
   br i1 %i.f, label %.lr.ph.i, label %._crit_edge.i
 
 .lr.ph.i:                                         ; preds = %bb.h
@@ -261,7 +261,7 @@ bb.i:                                             ; preds = %bb.i, %.lr.ph.i.new
 
 ._crit_edge.i.loopexit.unr-lcssa:                 ; preds = %bb.i
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %._crit_edge.i, label %.epil.preheader
+  br i1 %lcmp.mod.not, label %._crit_edge.loopexit.i, label %.epil.preheader
 
 .epil.preheader:                                  ; preds = %._crit_edge.i.loopexit.unr-lcssa, %.lr.ph.i
   %indvars.iv50.i.epil.init = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next51.i.1, %._crit_edge.i.loopexit.unr-lcssa ] ; 3 uses
@@ -282,11 +282,16 @@ bb.i:                                             ; preds = %bb.i, %.lr.ph.i.new
   %indvars.iv.next.i.epil = add nuw nsw i64 %indvars.iv.i.epil.init, 2
   %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 4
   store i32 8405020, ptr %i.ck, align 4, !tbaa !7
+  br label %._crit_edge.loopexit.i
+
+._crit_edge.loopexit.i:                           ; preds = %._crit_edge.i.loopexit.unr-lcssa, %.epil.preheader
+  %indvars.iv.next.i.lcssa = phi i64 [ %indvars.iv.next.i.1, %._crit_edge.i.loopexit.unr-lcssa ], [ %indvars.iv.next.i.epil, %.epil.preheader ]
+  %1 = and i64 %indvars.iv.next.i.lcssa, 4294967294
   br label %._crit_edge.i
 
-._crit_edge.i:                                    ; preds = %.epil.preheader, %._crit_edge.i.loopexit.unr-lcssa, %bb.h, %.thread.i
-  %.pre5558.i = phi ptr [ %.pre55.i, %bb.h ], [ %.pre5557.i, %.thread.i ], [ %.pre55.i, %._crit_edge.i.loopexit.unr-lcssa ], [ %.pre55.i, %.epil.preheader ]
-  %.045.lcssa.i = phi i64 [ 0, %bb.h ], [ 0, %.thread.i ], [ %indvars.iv.next.i.1, %._crit_edge.i.loopexit.unr-lcssa ], [ %indvars.iv.next.i.epil, %.epil.preheader ]
+._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %bb.h, %.thread.i
+  %.pre5558.i = phi ptr [ %.pre55.i, %bb.h ], [ %.pre55.i, %._crit_edge.loopexit.i ], [ %.pre5557.i, %.thread.i ]
+  %.045.lcssa.i = phi i64 [ 0, %bb.h ], [ %1, %._crit_edge.loopexit.i ], [ 0, %.thread.i ]
   %i.cl = getelementptr inbounds nuw [4 x i8], ptr %.pre5558.i, i64 %.045.lcssa.i
   store i32 8388638, ptr %i.cl, align 4, !tbaa !7
   br label %combine.exit

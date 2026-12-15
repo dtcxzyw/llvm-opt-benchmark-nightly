@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %.lr.ph
   br i1 %i.bg, label %.lr.ph.i, label %._crit_edge.loopexit.i, !llvm.loop !0
 
 ._crit_edge.loopexit.i:                           ; preds = %.lr.ph.i
-  %i.bh = trunc nuw i64 %indvars.iv.next.i to i32
+  %i.bh = trunc nuw nsw i64 %indvars.iv.next.i to i32
   br label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %bb.d
@@ -608,7 +608,7 @@ bb.c:                                             ; preds = %.lr.ph.i
   br i1 %i.ad, label %.lr.ph.i.i, label %._crit_edge.loopexit.i.i, !llvm.loop !0
 
 ._crit_edge.loopexit.i.i:                         ; preds = %.lr.ph.i.i
-  %i.ae = trunc nuw i64 %indvars.iv.next.i.i to i32
+  %i.ae = trunc nuw nsw i64 %indvars.iv.next.i.i to i32
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %._crit_edge.loopexit.i.i, %bb.c
@@ -715,7 +715,7 @@ bb.c:                                             ; preds = %.lr.ph.i
   br i1 %i.ad, label %.lr.ph.i.i, label %._crit_edge.loopexit.i.i, !llvm.loop !0
 
 ._crit_edge.loopexit.i.i:                         ; preds = %.lr.ph.i.i
-  %i.ae = trunc nuw i64 %indvars.iv.next.i.i to i32
+  %i.ae = trunc nuw nsw i64 %indvars.iv.next.i.i to i32
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %._crit_edge.loopexit.i.i, %bb.c
@@ -823,7 +823,7 @@ bb.c:                                             ; preds = %.lr.ph.i
   br i1 %i.ad, label %.lr.ph.i.i, label %._crit_edge.loopexit.i.i, !llvm.loop !0
 
 ._crit_edge.loopexit.i.i:                         ; preds = %.lr.ph.i.i
-  %i.ae = trunc nuw i64 %indvars.iv.next.i.i to i32
+  %i.ae = trunc nuw nsw i64 %indvars.iv.next.i.i to i32
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %._crit_edge.loopexit.i.i, %bb.c
@@ -912,7 +912,8 @@ _ZN5faiss12_GLOBAL__N_114accumulate_IPsERKNS_17AdditiveQuantizerERNS_15Bitstring
   %i.cb = zext i8 %i.bz to i32
   %i.cc = and i32 %i.cb, %i.ca
   %i.cd = zext nneg i32 %i.cc to i64
-  %i.ce = shl i64 %i.cd, %indvars.iv.next.i.lcssa
+  %3 = and i64 %indvars.iv.next.i.lcssa, 4294967295
+  %i.ce = shl i64 %i.cd, %3
   %i.cf = or i64 %i.ce, %.lcssa30
   %i.cg = trunc i64 %i.cf to i32
   %i.ch = bitcast i32 %i.cg to float
@@ -992,7 +993,7 @@ bb.c:                                             ; preds = %.lr.ph.i
   br i1 %i.af, label %.lr.ph.i.i, label %._crit_edge.loopexit.i.i, !llvm.loop !0
 
 ._crit_edge.loopexit.i.i:                         ; preds = %.lr.ph.i.i
-  %i.ag = trunc nuw i64 %indvars.iv.next.i.i to i32
+  %i.ag = trunc nuw nsw i64 %indvars.iv.next.i.i to i32
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %._crit_edge.loopexit.i.i, %bb.c
@@ -1132,7 +1133,7 @@ bb.c:                                             ; preds = %.lr.ph.i
   br i1 %i.af, label %.lr.ph.i.i, label %._crit_edge.loopexit.i.i, !llvm.loop !0
 
 ._crit_edge.loopexit.i.i:                         ; preds = %.lr.ph.i.i
-  %i.ag = trunc nuw i64 %indvars.iv.next.i.i to i32
+  %i.ag = trunc nuw nsw i64 %indvars.iv.next.i.i to i32
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %._crit_edge.loopexit.i.i, %bb.c
@@ -1278,7 +1279,7 @@ bb.c:                                             ; preds = %.lr.ph.i
   br i1 %i.af, label %.lr.ph.i.i, label %._crit_edge.loopexit.i.i, !llvm.loop !0
 
 ._crit_edge.loopexit.i.i:                         ; preds = %.lr.ph.i.i
-  %i.ag = trunc nuw i64 %indvars.iv.next.i.i to i32
+  %i.ag = trunc nuw nsw i64 %indvars.iv.next.i.i to i32
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %._crit_edge.loopexit.i.i, %bb.c
@@ -1440,7 +1441,7 @@ bb.c:                                             ; preds = %.lr.ph.i
   br i1 %i.af, label %.lr.ph.i.i, label %._crit_edge.loopexit.i.i, !llvm.loop !0
 
 ._crit_edge.loopexit.i.i:                         ; preds = %.lr.ph.i.i
-  %i.ag = trunc nuw i64 %indvars.iv.next.i.i to i32
+  %i.ag = trunc nuw nsw i64 %indvars.iv.next.i.i to i32
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %._crit_edge.loopexit.i.i, %bb.c
@@ -1665,7 +1666,7 @@ bb.l:                                             ; preds = %.lr.ph.i
   br i1 %i.ax, label %.lr.ph.i.i, label %._crit_edge.loopexit.i.i, !llvm.loop !0
 
 ._crit_edge.loopexit.i.i:                         ; preds = %.lr.ph.i.i
-  %i.ay = trunc nuw i64 %indvars.iv.next.i.i to i32
+  %i.ay = trunc nuw nsw i64 %indvars.iv.next.i.i to i32
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %._crit_edge.loopexit.i.i, %bb.l
@@ -1799,7 +1800,7 @@ bb.o:                                             ; preds = %bb.m
   br i1 %i.df, label %.lr.ph.i.i31, label %._crit_edge.loopexit.i.i38, !llvm.loop !0
 
 ._crit_edge.loopexit.i.i38:                       ; preds = %.lr.ph.i.i31
-  %i.dg = trunc nuw i64 %indvars.iv.next.i.i36 to i32
+  %i.dg = trunc nuw nsw i64 %indvars.iv.next.i.i36 to i32
   br label %._crit_edge.i.i24
 
 ._crit_edge.i.i24:                                ; preds = %._crit_edge.loopexit.i.i38, %bb.o

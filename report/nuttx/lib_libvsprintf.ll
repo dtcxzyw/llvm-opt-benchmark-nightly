@@ -201,40 +201,42 @@ bb.bi:                                            ; preds = %bb.bh, %.loopexit59
   br i1 %.not571, label %bb.bw, label %.preheader55
 
 .preheader55:                                     ; preds = %.loopexit57
-  %4 = zext i8 %.3 to i32
-  %5 = sub nsw i32 0, %.4451.fr
+  %4 = sub nsw i32 0, %.4451.fr
+  %5 = zext nneg i32 %i.em to i64
+  %6 = sext i32 %i.cs to i64
+  %7 = zext i8 %.3 to i64
+  %8 = sext i32 %4 to i64
   br label %bb.bj
 
 bb.bj:                                            ; preds = %.preheader55, %bb.bo
-  %.11 = phi i32 [ %i.fr, %bb.bo ], [ %.10, %.preheader55 ] ; 2 uses
-  %.3428 = phi i32 [ %8, %bb.bo ], [ %i.em, %.preheader55 ] ; 5 uses
-  %i.fk = icmp eq i32 %.3428, -1
+  %indvars.iv170 = phi i64 [ %5, %.preheader55 ], [ %indvars.iv.next171, %bb.bo ] ; 5 uses
+  %.3428 = phi i32 [ %.10, %.preheader55 ], [ %i.fr, %bb.bo ] ; 2 uses
+  %i.fk = icmp eq i64 %indvars.iv170, -1
   br i1 %i.fk, label %bb.bk, label %bb.bl
 
 bb.bk:                                            ; preds = %bb.bj
-  %i.fl = add nsw i32 %.11, 1
+  %i.fl = add nsw i32 %.3428, 1
   %i.fm = load ptr, ptr %i.a, align 8
   call void %i.fm(ptr noundef %0, i32 noundef 46) #11
   br label %bb.bl
 
 bb.bl:                                            ; preds = %bb.bk, %bb.bj
-  %.12 = phi i32 [ %i.fl, %bb.bk ], [ %.11, %bb.bj ] ; 3 uses
-  %6 = sub nsw i32 %i.cs, %.3428                  ; 3 uses
-  %i.fn = icmp sgt i32 %6, -1
-  %i.fo = icmp slt i32 %6, %4
+  %.12 = phi i32 [ %i.fl, %bb.bk ], [ %.3428, %bb.bj ] ; 3 uses
+  %9 = sub nsw i64 %6, %indvars.iv170             ; 3 uses
+  %i.fn = icmp sgt i64 %9, -1
+  %i.fo = icmp slt i64 %9, %7
   %or.cond598 = select i1 %i.fn, i1 %i.fo, i1 false
   br i1 %or.cond598, label %bb.bm, label %bb.bn
 
 bb.bm:                                            ; preds = %bb.bl
-  %7 = zext nneg i32 %6 to i64
-  %i.fp = getelementptr inbounds nuw i8, ptr %i.h, i64 %7
+  %i.fp = getelementptr inbounds nuw i8, ptr %i.h, i64 %9
   %i.fq = load i8, ptr %i.fp, align 1
   br label %bb.bn
 
 bb.bn:                                            ; preds = %bb.bl, %bb.bm
   %.0417 = phi i8 [ %i.fq, %bb.bm ], [ 48, %bb.bl ] ; 4 uses
-  %8 = add nsw i32 %.3428, -1                     ; 2 uses
-  %.not581 = icmp sgt i32 %.3428, %5
+  %indvars.iv.next171 = add nsw i64 %indvars.iv170, -1 ; 2 uses
+  %.not581 = icmp sgt i64 %indvars.iv170, %8
   br i1 %.not581, label %bb.bo, label %bb.bp
 
 bb.bo:                                            ; preds = %bb.bn
@@ -245,7 +247,8 @@ bb.bo:                                            ; preds = %bb.bn
   br label %bb.bj
 
 bb.bp:                                            ; preds = %bb.bn
-  %i.fu = icmp eq i32 %8, %i.cs
+  %10 = trunc nsw i64 %indvars.iv.next171 to i32
+  %i.fu = icmp eq i32 %i.cs, %10
   br i1 %i.fu, label %bb.bq, label %bb.bu
 
 bb.bq:                                            ; preds = %bb.bp
@@ -274,7 +277,7 @@ bb.bu:                                            ; preds = %bb.bt, %bb.bs, %bb.
   call void %i.gb(ptr noundef %0, i32 noundef %i.gc) #11
   %i.gd = and i32 %i.el, 16
   %i.ge = icmp ne i32 %i.gd, 0
-  %i.gf = icmp eq i32 %.3428, 0
+  %i.gf = icmp eq i64 %indvars.iv170, 0
   %or.cond18 = and i1 %i.ge, %i.gf
   br i1 %or.cond18, label %bb.bv, label %.loopexit51
 

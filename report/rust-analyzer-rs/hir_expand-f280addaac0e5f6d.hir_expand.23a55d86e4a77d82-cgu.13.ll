@@ -204,8 +204,8 @@ bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %.sroa.3.0.extract.shift = lshr i64 %1, 32      ; 2 uses
   %.sroa.3.0.extract.trunc = trunc i64 %.sroa.3.0.extract.shift to i8
-  %.sroa.4.0.extract.shift = lshr i64 %1, 40      ; 2 uses
-  %.sroa.4.0.extract.trunc = trunc i64 %.sroa.4.0.extract.shift to i8
+  %.sroa.4.0.extract.shift = lshr i64 %1, 40
+  %.sroa.4.0.extract.trunc = trunc i64 %.sroa.4.0.extract.shift to i8 ; 2 uses
   tail call void @_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCs33K2ylI4knu_10hir_expand(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0, i64 noundef 0)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !595)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !596)
@@ -218,8 +218,8 @@ bb.a:
 _RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0E0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB46_6StringINtNtB3e_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.lr.ph.i.i.i: ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %2 = and i64 %.sroa.3.0.extract.shift, 255
-  %wide.trip.count.i.i.i = and i64 %.sroa.4.0.extract.shift, 255
+  %sext.i.i.i = shl i64 %.sroa.3.0.extract.shift, 56
+  %2 = ashr exact i64 %sext.i.i.i, 56
   %.pre.i.i.i = load i64, ptr %i.c, align 8, !alias.scope !600
   br label %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0E0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB46_6StringINtNtB3e_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i
 
@@ -227,7 +227,7 @@ _RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNC
   %i.e = phi i64 [ %.pre.i.i.i, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0E0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB46_6StringINtNtB3e_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.lr.ph.i.i.i ], [ %i.l, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0E0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB46_6StringINtNtB3e_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i ] ; 3 uses
   %indvars.iv.i.i.i = phi i64 [ %2, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0E0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB46_6StringINtNtB3e_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.lr.ph.i.i.i ], [ %indvars.iv.next.i.i.i, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0E0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB46_6StringINtNtB3e_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i ] ; 3 uses
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
-  %i.f = icmp samesign ult i64 %indvars.iv.i.i.i, 4
+  %i.f = icmp ult i64 %indvars.iv.i.i.i, 4
   tail call void @llvm.assume(i1 %i.f)
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv.i.i.i
   %i.h = load i8, ptr %i.g, align 1, !range !24, !alias.scope !601, !noalias !599, !noundef !13
@@ -239,8 +239,9 @@ _RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNC
   store i8 %i.h, ptr %i.k, align 1
   %i.l = add nuw i64 %i.e, 1                      ; 2 uses
   store i64 %i.l, ptr %i.c, align 8, !alias.scope !600
-  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %wide.trip.count.i.i.i
-  br i1 %exitcond.not.i.i.i, label %_RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapNtNtBc_5ascii13EscapeDefaultNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1C_19concat_bytes_expand0E0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB4e_6StringINtNtB3s_7collect6ExtendcE6extendB3_E0EB1G_.exit, label %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0E0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB46_6StringINtNtB3e_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i
+  %3 = trunc nuw nsw i64 %indvars.iv.next.i.i.i to i8
+  %4 = icmp ult i8 %3, %.sroa.4.0.extract.trunc
+  br i1 %4, label %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0E0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB46_6StringINtNtB3e_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i, label %_RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapNtNtBc_5ascii13EscapeDefaultNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1C_19concat_bytes_expand0E0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB4e_6StringINtNtB3s_7collect6ExtendcE6extendB3_E0EB1G_.exit
 
 _RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapNtNtBc_5ascii13EscapeDefaultNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1C_19concat_bytes_expand0E0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB4e_6StringINtNtB3s_7collect6ExtendcE6extendB3_E0EB1G_.exit: ; preds = %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0E0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB46_6StringINtNtB3e_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !598
@@ -253,8 +254,8 @@ bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %.sroa.3.0.extract.shift = lshr i64 %1, 32      ; 2 uses
   %.sroa.3.0.extract.trunc = trunc i64 %.sroa.3.0.extract.shift to i8
-  %.sroa.4.0.extract.shift = lshr i64 %1, 40      ; 2 uses
-  %.sroa.4.0.extract.trunc = trunc i64 %.sroa.4.0.extract.shift to i8
+  %.sroa.4.0.extract.shift = lshr i64 %1, 40
+  %.sroa.4.0.extract.trunc = trunc i64 %.sroa.4.0.extract.shift to i8 ; 2 uses
   tail call void @_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCs33K2ylI4knu_10hir_expand(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0, i64 noundef 0)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !615)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !616)
@@ -267,8 +268,8 @@ bb.a:
 _RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0Es_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB48_6StringINtNtB3g_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.lr.ph.i.i.i: ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %2 = and i64 %.sroa.3.0.extract.shift, 255
-  %wide.trip.count.i.i.i = and i64 %.sroa.4.0.extract.shift, 255
+  %sext.i.i.i = shl i64 %.sroa.3.0.extract.shift, 56
+  %2 = ashr exact i64 %sext.i.i.i, 56
   %.pre.i.i.i = load i64, ptr %i.c, align 8, !alias.scope !620
   br label %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0Es_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB48_6StringINtNtB3g_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i
 
@@ -276,7 +277,7 @@ _RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNC
   %i.e = phi i64 [ %.pre.i.i.i, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0Es_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB48_6StringINtNtB3g_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.lr.ph.i.i.i ], [ %i.l, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0Es_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB48_6StringINtNtB3g_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i ] ; 3 uses
   %indvars.iv.i.i.i = phi i64 [ %2, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0Es_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB48_6StringINtNtB3g_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.lr.ph.i.i.i ], [ %indvars.iv.next.i.i.i, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0Es_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB48_6StringINtNtB3g_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i ] ; 3 uses
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
-  %i.f = icmp samesign ult i64 %indvars.iv.i.i.i, 4
+  %i.f = icmp ult i64 %indvars.iv.i.i.i, 4
   tail call void @llvm.assume(i1 %i.f)
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv.i.i.i
   %i.h = load i8, ptr %i.g, align 1, !range !24, !alias.scope !621, !noalias !619, !noundef !13
@@ -288,8 +289,9 @@ _RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNC
   store i8 %i.h, ptr %i.k, align 1
   %i.l = add nuw i64 %i.e, 1                      ; 2 uses
   store i64 %i.l, ptr %i.c, align 8, !alias.scope !620
-  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %wide.trip.count.i.i.i
-  br i1 %exitcond.not.i.i.i, label %_RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapNtNtBc_5ascii13EscapeDefaultNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1C_19concat_bytes_expand0Es_0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB4g_6StringINtNtB3u_7collect6ExtendcE6extendB3_E0EB1G_.exit, label %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0Es_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB48_6StringINtNtB3g_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i
+  %3 = trunc nuw nsw i64 %indvars.iv.next.i.i.i to i8
+  %4 = icmp ult i8 %3, %.sroa.4.0.extract.trunc
+  br i1 %4, label %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0Es_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB48_6StringINtNtB3g_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i, label %_RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapNtNtBc_5ascii13EscapeDefaultNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1C_19concat_bytes_expand0Es_0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB4g_6StringINtNtB3u_7collect6ExtendcE6extendB3_E0EB1G_.exit
 
 _RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapNtNtBc_5ascii13EscapeDefaultNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1C_19concat_bytes_expand0Es_0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB4g_6StringINtNtB3u_7collect6ExtendcE6extendB3_E0EB1G_.exit: ; preds = %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCINvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro27concat_bytes_expand_subtreeQNCNvB1i_19concat_bytes_expand0Es_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB48_6StringINtNtB3g_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1m_.exit.i.i.i, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !618
@@ -302,8 +304,8 @@ bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %.sroa.3.0.extract.shift = lshr i64 %1, 32      ; 2 uses
   %.sroa.3.0.extract.trunc = trunc i64 %.sroa.3.0.extract.shift to i8
-  %.sroa.4.0.extract.shift = lshr i64 %1, 40      ; 2 uses
-  %.sroa.4.0.extract.trunc = trunc i64 %.sroa.4.0.extract.shift to i8
+  %.sroa.4.0.extract.shift = lshr i64 %1, 40
+  %.sroa.4.0.extract.trunc = trunc i64 %.sroa.4.0.extract.shift to i8 ; 2 uses
   tail call void @_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE7reserveCs33K2ylI4knu_10hir_expand(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0, i64 noundef 0)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !635)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !636)
@@ -316,8 +318,8 @@ bb.a:
 _RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3t_6StringINtNtB2B_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1l_.exit.lr.ph.i.i.i: ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %2 = and i64 %.sroa.3.0.extract.shift, 255
-  %wide.trip.count.i.i.i = and i64 %.sroa.4.0.extract.shift, 255
+  %sext.i.i.i = shl i64 %.sroa.3.0.extract.shift, 56
+  %2 = ashr exact i64 %sext.i.i.i, 56
   %.pre.i.i.i = load i64, ptr %i.c, align 8, !alias.scope !640
   br label %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3t_6StringINtNtB2B_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1l_.exit.i.i.i
 
@@ -325,7 +327,7 @@ _RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNC
   %i.e = phi i64 [ %.pre.i.i.i, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3t_6StringINtNtB2B_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1l_.exit.lr.ph.i.i.i ], [ %i.l, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3t_6StringINtNtB2B_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1l_.exit.i.i.i ] ; 3 uses
   %indvars.iv.i.i.i = phi i64 [ %2, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3t_6StringINtNtB2B_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1l_.exit.lr.ph.i.i.i ], [ %indvars.iv.next.i.i.i, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3t_6StringINtNtB2B_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1l_.exit.i.i.i ] ; 3 uses
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
-  %i.f = icmp samesign ult i64 %indvars.iv.i.i.i, 4
+  %i.f = icmp ult i64 %indvars.iv.i.i.i, 4
   tail call void @llvm.assume(i1 %i.f)
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv.i.i.i
   %i.h = load i8, ptr %i.g, align 1, !range !24, !alias.scope !641, !noalias !639, !noundef !13
@@ -337,8 +339,9 @@ _RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNC
   store i8 %i.h, ptr %i.k, align 1
   %i.l = add nuw i64 %i.e, 1                      ; 2 uses
   store i64 %i.l, ptr %i.c, align 8, !alias.scope !640
-  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %wide.trip.count.i.i.i
-  br i1 %exitcond.not.i.i.i, label %_RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapNtNtBc_5ascii13EscapeDefaultNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3B_6StringINtNtB2P_7collect6ExtendcE6extendB3_E0EB1F_.exit, label %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3t_6StringINtNtB2B_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1l_.exit.i.i.i
+  %3 = trunc nuw nsw i64 %indvars.iv.next.i.i.i to i8
+  %4 = icmp ult i8 %3, %.sroa.4.0.extract.trunc
+  br i1 %4, label %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3t_6StringINtNtB2B_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1l_.exit.i.i.i, label %_RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapNtNtBc_5ascii13EscapeDefaultNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3B_6StringINtNtB2P_7collect6ExtendcE6extendB3_E0EB1F_.exit
 
 _RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapNtNtBc_5ascii13EscapeDefaultNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3B_6StringINtNtB2P_7collect6ExtendcE6extendB3_E0EB1F_.exit: ; preds = %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map15filter_map_foldhcuNCNvNtNtCs33K2ylI4knu_10hir_expand7builtin8fn_macro19concat_bytes_expands_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callcNCINvXsd_NtCsbSS6DM8SDEO_5alloc6stringNtB3t_6StringINtNtB2B_7collect6ExtendcE6extendINtB4_9FilterMapNtNtBa_5ascii13EscapeDefaultB1d_EE0E0E0B1l_.exit.i.i.i, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !638

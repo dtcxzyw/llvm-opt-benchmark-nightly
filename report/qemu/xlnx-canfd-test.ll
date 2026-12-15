@@ -204,18 +204,20 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.b, %bb.a
   %indvars.iv.i = phi i64 [ 0, %bb.a ], [ %indvars.iv.next.i, %bb.b ] ; 4 uses
-  %i.b = shl nuw nsw i64 %indvars.iv.i, 3         ; 4 uses
-  %i.c = or disjoint i64 %i.b, 4278585856
+  %i.b = shl nuw nsw i64 %indvars.iv.i, 3         ; 2 uses
+  %2 = and i64 %i.b, 16381432                     ; 2 uses
+  %i.c = or disjoint i64 %2, 4278585856
   %i.d = getelementptr inbounds nuw [4 x i8], ptr @__const.enable_filters.arr_afmr, i64 %indvars.iv.i
   %i.e = load i32, ptr %i.d, align 4              ; 2 uses
   tail call void @qtest_writel(ptr noundef %0, i64 noundef %i.c, i32 noundef %i.e) #5
-  %i.f = or disjoint i64 %i.b, 4278585860
+  %i.f = or disjoint i64 %2, 4278585860
   %i.g = getelementptr inbounds nuw [4 x i8], ptr @__const.enable_filters.arr_afir, i64 %indvars.iv.i
   %i.h = load i32, ptr %i.g, align 4              ; 2 uses
   tail call void @qtest_writel(ptr noundef %0, i64 noundef %i.f, i32 noundef %i.h) #5
-  %i.i = or disjoint i64 %i.b, 4278651392
+  %3 = and i64 %i.b, 16315896                     ; 2 uses
+  %i.i = or disjoint i64 %3, 4278651392
   tail call void @qtest_writel(ptr noundef %0, i64 noundef %i.i, i32 noundef %i.e) #5
-  %i.j = or disjoint i64 %i.b, 4278651396
+  %i.j = or disjoint i64 %3, 4278651396
   tail call void @qtest_writel(ptr noundef %0, i64 noundef %i.j, i32 noundef %i.h) #5
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, 32

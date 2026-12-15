@@ -205,7 +205,7 @@ _RNvNtCskLngH8kgpZI_15ruff_python_ast7helpers11is_constant.exit: ; preds = %.lr.
 define void @_RNvNtCskLngH8kgpZI_15ruff_python_ast7helpers26collect_import_from_member(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([144 x i8]) align 8 captures(none) dereferenceable(144) %0, i32 noundef %1, ptr noalias noundef readonly captures(address, read_provenance) %2, i64 %3, ptr noalias noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5) unnamed_addr #2 personality ptr @rust_eh_personality !guid !9215 {
 bb.a:
   %i.a = alloca [72 x i8], align 8                ; 14 uses
-  %i.b = alloca [24 x i8], align 8                ; 8 uses
+  %i.b = alloca [24 x i8], align 8                ; 12 uses
   %i.c = alloca [72 x i8], align 8                ; 14 uses
   %i.d = alloca [144 x i8], align 8               ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -396,10 +396,9 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.x
 
 .lr.ph.split.preheader.i27:                       ; preds = %bb.l
-  %.promoted88.i = load i32, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !9221 ; 3 uses
-  %6 = zext i32 %.promoted88.i to i64
-  %umax.i = tail call i32 @llvm.umax.i32(i32 %.promoted88.i, i32 8) ; 2 uses
-  %wide.trip.count.i = zext i32 %umax.i to i64    ; 7 uses
+  %.promoted88.i = load i32, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !9221 ; 2 uses
+  %6 = sext i32 %.promoted88.i to i64             ; 2 uses
+  %umax = tail call i64 @llvm.umax.i64(i64 %6, i64 8) ; 6 uses
   br label %.lr.ph.split.i28
 
 .lr.ph.split.i28:                                 ; preds = %_RNvYINtNtCs5FdkxsZ6Z9m_8arrayvec8arrayvec8ArrayVecReKj8_ENtNtB7_13arrayvec_impl12ArrayVecImpl8try_pushCskLngH8kgpZI_15ruff_python_ast.exit.i, %.lr.ph.split.preheader.i27
@@ -478,15 +477,15 @@ select.unfold.i36:                                ; preds = %bb.r, %_RNvNtNtCs4N
   %.pn.i = phi i64 [ %3, %.lr.ph.split.i28 ], [ %3, %bb.q ], [ %3, %_RNvNtNtCs4NRVxsYgnAr_4core5slice6memchr6memchr.exit.i.i.i.i31 ], [ %i.be, %bb.r ]
   %.sroa.4.1.i.i.i = sub nuw i64 %.pn.i, %.lcssa798789.i ; 2 uses
   %.sroa.0.1.i.i.i = getelementptr inbounds nuw i8, ptr %2, i64 %.lcssa798789.i ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.i, %wide.trip.count.i
-  br i1 %exitcond.not.i, label %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator8allocate.exit.i32.i, label %_RNvYINtNtCs5FdkxsZ6Z9m_8arrayvec8arrayvec8ArrayVecReKj8_ENtNtB7_13arrayvec_impl12ArrayVecImpl8try_pushCskLngH8kgpZI_15ruff_python_ast.exit.i
+  %exitcond.not.i = icmp eq i64 %indvars.iv.i, %umax
+  br i1 %exitcond.not.i, label %.split.us.i, label %_RNvYINtNtCs5FdkxsZ6Z9m_8arrayvec8arrayvec8ArrayVecReKj8_ENtNtB7_13arrayvec_impl12ArrayVecImpl8try_pushCskLngH8kgpZI_15ruff_python_ast.exit.i
 
 _RNvYINtNtCs5FdkxsZ6Z9m_8arrayvec8arrayvec8ArrayVecReKj8_ENtNtB7_13arrayvec_impl12ArrayVecImpl8try_pushCskLngH8kgpZI_15ruff_python_ast.exit.i: ; preds = %select.unfold.i36
   %i.bj = getelementptr inbounds nuw [16 x i8], ptr %.sroa.6.0..sroa_idx.i, i64 %indvars.iv.i ; 2 uses
   store ptr %.sroa.0.1.i.i.i, ptr %i.bj, align 8, !alias.scope !9227
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 8
   store i64 %.sroa.4.1.i.i.i, ptr %i.bk, align 8, !alias.scope !9227
-  %indvars.iv.next.i = add nuw i64 %indvars.iv.i, 1 ; 2 uses
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %indvars = trunc i64 %indvars.iv.next.i to i32  ; 2 uses
   br i1 %i.bi, label %_RNvMsf_NtNtCs4NRVxsYgnAr_4core3str4iterINtB5_13SplitInternalcE7get_endCskLngH8kgpZI_15ruff_python_ast.exit.i.i._crit_edge.i, label %.lr.ph.split.i28
 
@@ -494,9 +493,15 @@ _RNvMsf_NtNtCs4NRVxsYgnAr_4core3str4iterINtB5_13SplitInternalcE7get_endCskLngH8k
   store i32 %indvars, ptr %.sroa.4.0..sroa_idx.i, align 8
   br label %bb.x
 
-_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator8allocate.exit.i32.i: ; preds = %select.unfold.i36
+.split.us.i:                                      ; preds = %select.unfold.i36
   store i32 %i.al, ptr %.sroa.4.0..sroa_idx.i, align 8
-  %i.bl = shl nuw nsw i64 %wide.trip.count.i, 5   ; 2 uses
+  %7 = and i64 %umax, 4294967295                  ; 5 uses
+  %8 = and i64 %umax, 4294967295
+  %9 = icmp eq i64 %8, 0
+  br i1 %9, label %11, label %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator8allocate.exit.i32.i
+
+_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator8allocate.exit.i32.i: ; preds = %.split.us.i
+  %i.bl = shl nuw nsw i64 %7, 5                   ; 2 uses
   tail call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #61, !noalias !9228
   %i.bm = tail call noundef align 8 ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef %i.bl, i64 noundef range(i64 1, -9223372036854775807) 8) #61, !noalias !9228 ; 6 uses
   %i.bn = icmp eq ptr %i.bm, null
@@ -510,18 +515,22 @@ bb.s:                                             ; preds = %_RNvXs_NtCscdodAO9F
   unreachable
 
 _RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i: ; preds = %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator8allocate.exit.i32.i
-  %i.bo = shl nuw nsw i64 %wide.trip.count.i, 1
+  %i.bo = shl nuw nsw i64 %7, 1
   store i64 %i.bo, ptr %i.b, align 8, !noalias !9222
   %i.bp = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   store ptr %i.bm, ptr %i.bp, align 8, !noalias !9222
-  %i.bq = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %xtraiter = and i64 %wide.trip.count.i, 1
-  %unroll_iter = and i64 %wide.trip.count.i, 4294967294
+  %i.bq = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
+  %xtraiter = and i64 %umax, 1
+  %10 = icmp eq i64 %7, 1
+  br i1 %10, label %.preheader.i.i.epil.preheader, label %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i.new
+
+_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i.new: ; preds = %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i
+  %unroll_iter = and i64 %umax, 4294967294
   br label %.preheader.i.i
 
-.preheader.i.i:                                   ; preds = %.preheader.i.i, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i
-  %i.br = phi i64 [ 0, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i ], [ %i.cb, %.preheader.i.i ] ; 4 uses
-  %niter = phi i64 [ 0, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i ], [ %niter.next.1, %.preheader.i.i ]
+.preheader.i.i:                                   ; preds = %.preheader.i.i, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i.new
+  %i.br = phi i64 [ 0, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i.new ], [ %i.cb, %.preheader.i.i ] ; 4 uses
+  %niter = phi i64 [ 0, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i.new ], [ %niter.next.1, %.preheader.i.i ]
   %i.bs = getelementptr inbounds nuw [16 x i8], ptr %.sroa.6.0..sroa_idx.i, i64 %i.br ; 2 uses
   %.val16.i.i.i.i.i = load ptr, ptr %i.bs, align 8, !alias.scope !9221, !noalias !9229, !nonnull !50, !noundef !50
   %i.bt = getelementptr i8, ptr %i.bs, i64 8
@@ -539,35 +548,57 @@ _RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8
   store ptr %.val16.i.i.i.i.i.1, ptr %i.bz, align 8, !noalias !9230
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bz, i64 8
   store i64 %.val17.i.i.i.i.i.1, ptr %i.ca, align 8, !noalias !9231
-  %i.cb = add nuw nsw i64 %i.br, 2                ; 3 uses
-  %niter.next.1 = add nuw nsw i64 %niter, 2       ; 2 uses
+  %i.cb = add nuw nsw i64 %i.br, 2                ; 2 uses
+  %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %.unr-lcssa, label %.preheader.i.i
 
 .unr-lcssa:                                       ; preds = %.preheader.i.i
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %bb.t, label %.preheader.i.i.epil.preheader
+  br i1 %lcmp.mod.not, label %.loopexit.i, label %.preheader.i.i.epil.preheader
 
-.preheader.i.i.epil.preheader:                    ; preds = %.unr-lcssa
-  %lcmp.mod205 = trunc i32 %umax.i to i1
+.preheader.i.i.epil.preheader:                    ; preds = %.unr-lcssa, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i
+  %.epil.init = phi i64 [ 0, %_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskLngH8kgpZI_15ruff_python_ast.exit34.i ], [ %i.cb, %.unr-lcssa ] ; 2 uses
+  %lcmp.mod205 = trunc i64 %umax to i1
   tail call void @llvm.assume(i1 %lcmp.mod205)
-  %i.cc = getelementptr inbounds nuw [16 x i8], ptr %.sroa.6.0..sroa_idx.i, i64 %i.cb ; 2 uses
+  %i.cc = getelementptr inbounds nuw [16 x i8], ptr %.sroa.6.0..sroa_idx.i, i64 %.epil.init ; 2 uses
   %.val16.i.i.i.i.i.epil = load ptr, ptr %i.cc, align 8, !alias.scope !9221, !noalias !9229, !nonnull !50, !noundef !50
   %i.cd = getelementptr i8, ptr %i.cc, i64 8
   %.val17.i.i.i.i.i.epil = load i64, ptr %i.cd, align 8, !alias.scope !9221, !noalias !9229, !noundef !50
-  %i.ce = getelementptr inbounds nuw [16 x i8], ptr %i.bm, i64 %i.cb ; 2 uses
+  %i.ce = getelementptr inbounds nuw [16 x i8], ptr %i.bm, i64 %.epil.init ; 2 uses
   store ptr %.val16.i.i.i.i.i.epil, ptr %i.ce, align 8, !noalias !9230
   %i.cf = getelementptr inbounds nuw i8, ptr %i.ce, i64 8
   store i64 %.val17.i.i.i.i.i.epil, ptr %i.cf, align 8, !noalias !9231
+  br label %.loopexit.i
+
+.loopexit.i:                                      ; preds = %.unr-lcssa, %.preheader.i.i.epil.preheader
+  store i64 %7, ptr %i.bq, align 8, !noalias !9222
   br label %bb.t
 
-bb.t:                                             ; preds = %.unr-lcssa, %.preheader.i.i.epil.preheader
-  %i.cg = getelementptr inbounds nuw [16 x i8], ptr %i.bm, i64 %wide.trip.count.i ; 2 uses
+11:                                               ; preds = %.split.us.i
+  store i64 0, ptr %i.b, align 8, !noalias !9222
+  %12 = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 4 uses
+  store ptr inttoptr (i64 8 to ptr), ptr %12, align 8, !noalias !9222
+  %13 = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
+  store i64 0, ptr %13, align 8, !noalias !9222
+  invoke void @_RNvMs3_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecReE8grow_oneCskLngH8kgpZI_15ruff_python_ast(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.b)
+          to label %._crit_edge123.i unwind label %bb.v, !noalias !9222
+
+._crit_edge123.i:                                 ; preds = %11
+  %.pre124.i = load ptr, ptr %12, align 8, !noalias !9222
+  br label %bb.t
+
+bb.t:                                             ; preds = %.loopexit.i, %._crit_edge123.i
+  %storemerge.i.i.i.i156 = phi i64 [ 0, %._crit_edge123.i ], [ %7, %.loopexit.i ] ; 2 uses
+  %14 = phi ptr [ %13, %._crit_edge123.i ], [ %i.bq, %.loopexit.i ]
+  %15 = phi ptr [ %12, %._crit_edge123.i ], [ %i.bp, %.loopexit.i ]
+  %16 = phi ptr [ %.pre124.i, %._crit_edge123.i ], [ %i.bm, %.loopexit.i ]
+  %i.cg = getelementptr inbounds nuw [16 x i8], ptr %16, i64 %storemerge.i.i.i.i156 ; 2 uses
   store ptr %.sroa.0.1.i.i.i, ptr %i.cg, align 8, !noalias !9232
   %i.ch = getelementptr inbounds nuw i8, ptr %i.cg, i64 8
   store i64 %.sroa.4.1.i.i.i, ptr %i.ch, align 8, !noalias !9233
-  %i.ci = add nuw nsw i64 %wide.trip.count.i, 1
-  store i64 %i.ci, ptr %i.bq, align 8, !noalias !9222
+  %i.ci = add nuw nsw i64 %storemerge.i.i.i.i156, 1
+  store i64 %i.ci, ptr %14, align 8, !noalias !9222
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !9222
   store i64 %.lcssa7986.i, ptr %i.c, align 8, !noalias !9222
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
@@ -599,7 +630,8 @@ bb.u:                                             ; preds = %bb.t
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.4.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(24) %i.b, i64 24, i1 false), !noalias !9224
   br label %bb.x
 
-bb.v:                                             ; preds = %bb.t
+bb.v:                                             ; preds = %bb.t, %11
+  %17 = phi ptr [ %15, %bb.t ], [ %12, %11 ]
   %i.cj = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %.val28.i = load i64, ptr %i.b, align 8, !noalias !9222 ; 2 uses
@@ -607,7 +639,7 @@ bb.v:                                             ; preds = %bb.t
   br i1 %i.ck, label %.body, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
-  %.val29.i = load ptr, ptr %i.bp, align 8, !noalias !9222, !nonnull !50, !noundef !50
+  %.val29.i = load ptr, ptr %17, align 8, !noalias !9222, !nonnull !50, !noundef !50
   %i.cl = shl nuw i64 %.val28.i, 4
   tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.val29.i, i64 noundef %i.cl, i64 noundef range(i64 1, -9223372036854775807) 8) #61, !noalias !9222
   br label %.body
@@ -1008,9 +1040,6 @@ declare i8 @llvm.umin.i8(i8, i8) #42
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i8 @llvm.umax.i8(i8, i8) #42
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #42
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umin.i32(i32, i32) #42

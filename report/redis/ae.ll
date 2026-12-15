@@ -204,7 +204,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !23
-  %i.e = sext i32 %1 to i64
+  %i.e = sext i32 %1 to i64                       ; 2 uses
   %i.f = getelementptr inbounds [32 x i8], ptr %i.d, i64 %i.e ; 3 uses
   %i.g = load i32, ptr %i.f, align 8, !tbaa !37   ; 2 uses
   %i.h = icmp eq i32 %i.g, 0
@@ -259,26 +259,27 @@ aeApiDelEvent.exit:                               ; preds = %.thread.i, %bb.d
   br i1 %i.y, label %.lr.ph.a, label %.split.loop.exit30
 
 .lr.ph.a:                                         ; preds = %.preheader.preheader
-  %4 = zext nneg i32 %1 to i64
   %i.z = load ptr, ptr %i.c, align 8, !tbaa !23
   br label %bb.e
 
 .preheader:                                       ; preds = %bb.e
-  %i.aa = icmp sgt i32 %6, 0
+  %i.aa = icmp sgt i64 %indvars.iv32, 1
   br i1 %i.aa, label %bb.e, label %.split.loop.exit30, !llvm.loop !72
 
 bb.e:                                             ; preds = %.lr.ph.a, %.preheader
-  %indvars.iv32 = phi i64 [ %4, %.lr.ph.a ], [ %indvars.iv.next, %.preheader ]
+  %indvars.iv32 = phi i64 [ %indvars.iv.next, %.preheader ], [ %i.e, %.lr.ph.a ] ; 2 uses
   %indvars.iv.next = add nsw i64 %indvars.iv32, -1 ; 3 uses
-  %5 = and i64 %indvars.iv.next, 4294967295
-  %i.ab = getelementptr inbounds nuw [32 x i8], ptr %i.z, i64 %5
+  %i.ab = getelementptr inbounds nuw [32 x i8], ptr %i.z, i64 %indvars.iv.next
   %i.ac = load i32, ptr %i.ab, align 8, !tbaa !37
   %.not26 = icmp eq i32 %i.ac, 0
-  %6 = trunc i64 %indvars.iv.next to i32          ; 2 uses
-  br i1 %.not26, label %.preheader, label %.split.loop.exit30, !llvm.loop !72
+  br i1 %.not26, label %.preheader, label %.split.loop.exit, !llvm.loop !72
 
-.split.loop.exit30:                               ; preds = %.preheader, %bb.e, %.preheader.preheader
-  %.0.lcssa = phi i32 [ %i.x, %.preheader.preheader ], [ %i.x, %.preheader ], [ %6, %bb.e ]
+.split.loop.exit:                                 ; preds = %bb.e
+  %4 = trunc nsw i64 %indvars.iv.next to i32
+  br label %.split.loop.exit30
+
+.split.loop.exit30:                               ; preds = %.preheader, %.preheader.preheader, %.split.loop.exit
+  %.0.lcssa = phi i32 [ %4, %.split.loop.exit ], [ %i.x, %.preheader.preheader ], [ %i.x, %.preheader ]
   store i32 %.0.lcssa, ptr %0, align 8, !tbaa !29
   br label %bb.f
 

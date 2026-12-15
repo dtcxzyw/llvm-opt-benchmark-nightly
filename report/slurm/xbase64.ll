@@ -200,11 +200,16 @@ bb.c:                                             ; preds = %.lr.ph
   %indvars.iv.next112 = add nuw nsw i64 %indvars.iv111, 4 ; 2 uses
   %i.ay = add nuw nsw i64 %indvars.iv111, 11
   %i.az = icmp ugt i64 %i.b, %i.ay
-  br i1 %i.az, label %.lr.ph, label %._crit_edge, !llvm.loop !11
+  br i1 %i.az, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !11
 
-._crit_edge:                                      ; preds = %bb.c, %bb.b
-  %.084.lcssa = phi i64 [ 0, %bb.b ], [ %indvars.iv.next112, %bb.c ]
-  %.083.lcssa = phi i64 [ 0, %bb.b ], [ %indvars.iv.next, %bb.c ]
+._crit_edge.loopexit:                             ; preds = %bb.c
+  %2 = and i64 %indvars.iv.next112, 4294967292
+  %3 = and i64 %indvars.iv.next, 4294967295
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.b
+  %.084.lcssa = phi i64 [ 0, %bb.b ], [ %2, %._crit_edge.loopexit ]
+  %.083.lcssa = phi i64 [ 0, %bb.b ], [ %3, %._crit_edge.loopexit ]
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 %.084.lcssa ; 4 uses
   %i.bb = load i8, ptr %i.ba, align 1
   %i.bc = sext i8 %i.bb to i32

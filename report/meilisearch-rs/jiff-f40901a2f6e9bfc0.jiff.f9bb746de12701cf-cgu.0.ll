@@ -205,7 +205,7 @@ define noundef zeroext i1 @"_ZN63_$LT$jiff..util..escape..Byte$u20$as$u20$core..
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 3 uses
   %i.b = alloca [24 x i8], align 8                ; 7 uses
-  %i.c = alloca [16 x i8], align 8                ; 8 uses
+  %i.c = alloca [16 x i8], align 8                ; 7 uses
   %i.d = alloca [10 x i8], align 1                ; 8 uses
   %i.e = load i8, ptr %0, align 1, !noundef !30   ; 2 uses
   %i.f = icmp eq i8 %i.e, 32
@@ -221,20 +221,18 @@ bb.c:                                             ; preds = %bb.a
   %i.h = tail call i64 @_ZN4core5ascii14escape_default17h5af667f5683e3474E(i8 noundef %i.e) ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store i64 %i.h, ptr %i.c, align 8
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 0, ptr %.sroa.2.0..sroa_idx, align 8
   %i.i = lshr i64 %i.h, 40                        ; 2 uses
   %i.j = trunc i64 %i.i to i8
   %i.k = lshr i64 %i.h, 32                        ; 3 uses
-  %i.l = trunc i64 %i.k to i8
+  %i.l = trunc i64 %i.k to i8                     ; 2 uses
   %i.m = icmp ult i8 %i.l, %i.j
   br i1 %i.m, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.c
-  %i.n = and i64 %i.k, 255                        ; 7 uses
+  %i.n = and i64 %i.k, 3                          ; 6 uses
   %i.o = sub nsw i64 %i.i, %i.k
   %wide.trip.count = and i64 %i.o, 255            ; 4 uses
-  %i.p = icmp samesign ult i64 %i.n, 4
+  %i.p = icmp ult i8 %i.l, 4
   tail call void @llvm.assume(i1 %i.p)
   %i.q = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.n
   %i.r = load i8, ptr %i.q, align 1, !range !108, !alias.scope !12074, !noundef !30

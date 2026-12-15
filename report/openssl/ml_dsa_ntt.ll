@@ -54,7 +54,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a, %._crit_edge39
   %.03041 = phi i32 [ 256, %bb.a ], [ %i.a, %._crit_edge39 ] ; 2 uses
-  %.03140 = phi i32 [ 1, %bb.a ], [ %i.az, %._crit_edge39 ] ; 3 uses
+  %.03140 = phi i32 [ 1, %bb.a ], [ %i.az, %._crit_edge39 ] ; 4 uses
   %i.a = lshr i32 %.03041, 1                      ; 3 uses
   %i.b = icmp sgt i32 %.03140, 0
   br i1 %i.b, label %.lr.ph38, label %._crit_edge39
@@ -63,9 +63,10 @@ bb.b:                                             ; preds = %bb.a, %._crit_edge3
   %i.c = and i32 %.03041, 510
   %i.d = zext nneg i32 %i.c to i64
   %i.e = zext nneg i32 %i.a to i64                ; 2 uses
-  %i.f = zext nneg i32 %.03140 to i64             ; 2 uses
+  %1 = zext nneg i32 %.03140 to i64
+  %i.f = zext nneg i32 %.03140 to i64
   %.not = icmp eq i32 %i.a, 0
-  %invariant.gep47 = getelementptr inbounds nuw [4 x i8], ptr @zetas_montgomery, i64 %i.f
+  %invariant.gep47 = getelementptr inbounds nuw [4 x i8], ptr @zetas_montgomery, i64 %1
   %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.e
   br label %bb.c
 

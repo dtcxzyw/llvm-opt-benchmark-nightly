@@ -204,8 +204,8 @@ define range(i32 0, 17) i32 @XzBlock_Parse(ptr nofree noundef writeonly captures
 bb.a:
   %i.a = load i8, ptr %1, align 1, !tbaa !11
   %i.b = zext i8 %i.a to i32
-  %i.c = shl nuw nsw i32 %i.b, 2                  ; 25 uses
-  %i.d = zext nneg i32 %i.c to i64                ; 4 uses
+  %i.c = shl nuw nsw i32 %i.b, 2                  ; 26 uses
+  %i.d = zext nneg i32 %i.c to i64                ; 3 uses
   %i.e = tail call i32 @CrcCalc(ptr noundef nonnull %1, i64 noundef %i.d) #10
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 %i.d
   %i.g = load i32, ptr %i.f, align 1, !tbaa !11
@@ -608,17 +608,18 @@ bb.ak:                                            ; preds = %bb.af
   %.lcssa248 = phi i32 [ %i.cp, %bb.p ], [ %i.el, %bb.u ], [ %i.gh, %bb.ab ], [ %i.id, %bb.ai ]
   %indvars.iv173227.lcssa.lcssa = phi i32 [ %indvars.iv173227, %bb.p ], [ %indvars.iv173227.1, %bb.u ], [ %indvars.iv173227.2, %bb.ab ], [ %indvars.iv173227.3, %bb.ai ]
   %i.ii = add i32 %indvars.iv173227.lcssa.lcssa, %.lcssa248 ; 2 uses
-  %2 = icmp ult i32 %i.ii, %i.c
+  %2 = icmp ugt i32 %i.c, %i.ii
   br i1 %2, label %.lr.ph232, label %.critedge
 
 .lr.ph232:                                        ; preds = %.preheader.preheader
-  %3 = zext i32 %i.ii to i64
+  %3 = sext i32 %i.ii to i64
   br label %bb.al
 
 .preheader:                                       ; preds = %bb.al
   %indvars.iv.next178 = add nuw nsw i64 %indvars.iv177231, 1 ; 2 uses
-  %4 = icmp samesign ult i64 %indvars.iv.next178, %i.d
-  br i1 %4, label %bb.al, label %.critedge
+  %4 = trunc nsw i64 %indvars.iv.next178 to i32
+  %5 = icmp ugt i32 %i.c, %4
+  br i1 %5, label %bb.al, label %.critedge
 
 bb.al:                                            ; preds = %.lr.ph232, %.preheader
   %indvars.iv177231 = phi i64 [ %3, %.lr.ph232 ], [ %indvars.iv.next178, %.preheader ] ; 2 uses

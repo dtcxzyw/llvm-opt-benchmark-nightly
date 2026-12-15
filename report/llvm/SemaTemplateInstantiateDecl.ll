@@ -205,12 +205,13 @@ bb.e:                                             ; preds = %bb.d
 
 ._crit_edge.loopexit:                             ; preds = %bb.e
   %.pre72 = load i32, ptr %i.a, align 8, !tbaa !2337
+  %3 = and i64 %indvars.iv.next, 4294967295
   %i.ac = zext i32 %.pre72 to i64
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %_ZnamRKN5clang10ASTContextEm.exit
   %i.ad = phi i64 [ 0, %_ZnamRKN5clang10ASTContextEm.exit ], [ %i.ac, %._crit_edge.loopexit ]
-  %.045.lcssa = phi i64 [ 0, %_ZnamRKN5clang10ASTContextEm.exit ], [ %indvars.iv.next, %._crit_edge.loopexit ]
+  %.045.lcssa = phi i64 [ 0, %_ZnamRKN5clang10ASTContextEm.exit ], [ %3, %._crit_edge.loopexit ]
   %i.ae = getelementptr [8 x i8], ptr %.0.i.i.i.i, i64 %.045.lcssa
   %i.af = getelementptr i8, ptr %i.ae, i64 -8
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !1108

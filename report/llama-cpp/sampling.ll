@@ -205,9 +205,9 @@ bb.a:
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 512
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 520 ; 2 uses
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !154
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !154  ; 2 uses
   %i.d = trunc i64 %i.c to i32
-  %.sroa.speculated = tail call i32 @llvm.smin.i32(i32 %3, i32 %i.d) ; 3 uses
+  %.sroa.speculated = tail call i32 @llvm.smin.i32(i32 %3, i32 %i.d) ; 2 uses
   %i.e = icmp slt i32 %.sroa.speculated, 1
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   store ptr %i.f, ptr %0, align 8, !tbaa !83
@@ -227,11 +227,14 @@ bb.b:                                             ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 528
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
-  %5 = zext nneg i32 %.sroa.speculated to i64
+  %5 = sext i32 %3 to i64
+  %sext = shl i64 %i.c, 32
+  %6 = ashr exact i64 %sext, 32
+  %smin = tail call i64 @llvm.smin.i64(i64 %5, i64 %6)
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %indvars.iv = phi i64 [ %5, %.lr.ph ], [ %indvars.iv.next, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 3 uses
+  %indvars.iv = phi i64 [ %smin, %.lr.ph ], [ %indvars.iv.next, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 3 uses
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 2 uses
   %i.n = load i64, ptr %i.b, align 8, !tbaa !154  ; 2 uses
   %.not.i = icmp ugt i64 %i.n, %indvars.iv.next
@@ -316,8 +319,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLERKS4_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #28
-  %6 = icmp samesign ugt i64 %indvars.iv, 1
-  br i1 %6, label %bb.c, label %.loopexit, !llvm.loop !283
+  %7 = icmp sgt i64 %indvars.iv, 1
+  br i1 %7, label %bb.c, label %.loopexit, !llvm.loop !283
 
 bb.n:                                             ; preds = %bb.k
   %i.aj = landingpad { ptr, i32 }
@@ -718,6 +721,9 @@ declare void @llvm.experimental.noalias.scope.decl(metadata) #26
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #21
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.smin.i64(i64, i64) #21
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #21

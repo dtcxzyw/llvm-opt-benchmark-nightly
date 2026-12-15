@@ -15,7 +15,7 @@ define void @dsyr2_(ptr nofree noundef readonly captures(none) %0, ptr nofree no
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
   %i.b = load i8, ptr %0, align 1, !tbaa !10      ; 3 uses
-  %i.c = load i32, ptr %1, align 4, !tbaa !11     ; 11 uses
+  %i.c = load i32, ptr %1, align 4, !tbaa !11     ; 12 uses
   %i.d = load double, ptr %2, align 8, !tbaa !13  ; 7 uses
   %i.e = load i32, ptr %8, align 4, !tbaa !11     ; 4 uses
   %i.f = load i32, ptr %4, align 4, !tbaa !11     ; 5 uses
@@ -71,7 +71,8 @@ bb.e:                                             ; preds = %bb.d
 
 .lr.ph:                                           ; preds = %.preheader119
   %i.y = sext i32 %i.e to i64
-  %i.z = zext nneg i32 %i.c to i64                ; 2 uses
+  %9 = zext nneg i32 %i.c to i64
+  %i.z = zext nneg i32 %i.c to i64
   br label %bb.g
 
 .preheader:                                       ; preds = %bb.e
@@ -101,7 +102,7 @@ bb.f:                                             ; preds = %.lr.ph125, %bb.f
 bb.g:                                             ; preds = %.lr.ph, %bb.g
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.g ] ; 4 uses
   %.1110121 = phi ptr [ %7, %.lr.ph ], [ %i.au, %bb.g ] ; 3 uses
-  %i.ak = sub nuw nsw i64 %i.z, %indvars.iv       ; 2 uses
+  %i.ak = sub nuw nsw i64 %9, %indvars.iv         ; 2 uses
   %i.al = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv ; 2 uses
   %i.am = load double, ptr %i.al, align 8, !tbaa !13
   %i.an = fmul double %i.d, %i.am

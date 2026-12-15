@@ -202,7 +202,7 @@ bb.ax:                                            ; preds = %bb.aq
   %i.ld = getelementptr i8, ptr %i.kt, i64 264
   %.val192 = load ptr, ptr %i.ld, align 8, !tbaa !42
   %i.le = getelementptr i8, ptr %.val192, i64 16
-  %.val192.val = load i32, ptr %i.le, align 8, !tbaa !45 ; 4 uses
+  %.val192.val = load i32, ptr %i.le, align 8, !tbaa !45 ; 5 uses
   %i.lf = getelementptr i8, ptr %i.kz, i64 264
   %.val191 = load ptr, ptr %i.lf, align 8, !tbaa !42
   %i.lg = getelementptr i8, ptr %.val191, i64 16
@@ -309,8 +309,9 @@ opal_datatype_span.exit:                          ; preds = %bb.bc, %bb.bd
   br i1 %brmerge, label %.loopexit, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
-  %i.nc = zext nneg i32 %.val192.val to i64       ; 2 uses
+  %i.nc = zext nneg i32 %.val192.val to i64
   %wide.trip.count299 = zext nneg i32 %.val191.val to i64
+  %wide.trip.count = zext nneg i32 %.val192.val to i64
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge
@@ -360,7 +361,7 @@ bb.be:                                            ; preds = %.lr.ph.i274
 
 ompi_datatype_copy_content_same_ddt.exit.loopexit: ; preds = %bb.be, %.lr.ph.i274
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.nc
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.i274.preheader, !llvm.loop !137
 
 .loopexit:                                        ; preds = %._crit_edge, %.preheader.lr.ph, %opal_datatype_span.exit, %bb.bb, %opal_obj_new.exit

@@ -76,8 +76,8 @@ bb.a:
   %i.d = alloca [32 x i8], align 16               ; 4 uses
   %i.e = alloca [32 x i8], align 16               ; 15 uses
   %i.f = ptrtoaddr ptr %i.e to i64
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #7
-  %i.g = call ptr @dtoa_alloc_init(ptr noundef nonnull align 8 dereferenceable(1208) %3, i32 noundef 1200) #7 ; 6 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
+  %i.g = call ptr @dtoa_alloc_init(ptr noundef nonnull align 8 dereferenceable(1208) %3, i32 noundef 1200) #8 ; 6 uses
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 1200 ; 3 uses
   store ptr %i.g, ptr %i.h, align 8, !tbaa !36
   %i.i = fcmp uno double %0, 0.000000e+00
@@ -100,7 +100,7 @@ bb.e:                                             ; preds = %bb.c
   br i1 %i.k, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(9) %1, ptr noundef nonnull align 1 dereferenceable(9) @.str.2, i64 9, i1 false) #7
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(9) %1, ptr noundef nonnull align 1 dereferenceable(9) @.str.2, i64 9, i1 false) #8
   br label %bb.r
 
 bb.g:                                             ; preds = %bb.e
@@ -108,14 +108,14 @@ bb.g:                                             ; preds = %bb.e
   br i1 %i.l, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %1, ptr noundef nonnull align 1 dereferenceable(10) @.str.3, i64 10, i1 false) #7
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %1, ptr noundef nonnull align 1 dereferenceable(10) @.str.3, i64 10, i1 false) #8
   br label %bb.r
 
 bb.i:                                             ; preds = %bb.g
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #7
-  %i.m = call ptr @g_dtoa(ptr noundef %i.g, double noundef %0, i32 noundef 0, i32 noundef 0, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #7 ; 53 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #8
+  %i.m = call ptr @g_dtoa(ptr noundef %i.g, double noundef %0, i32 noundef 0, i32 noundef 0, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #8 ; 53 uses
   %i.n = load i32, ptr %i.b, align 4, !tbaa !6
   %.not = icmp eq i32 %i.n, 0
   br i1 %.not, label %bb.k, label %bb.j
@@ -129,11 +129,11 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   %.089 = phi ptr [ %i.o, %bb.j ], [ %1, %bb.i ]  ; 23 uses
   %.089200 = ptrtoaddr ptr %.089 to i64           ; 3 uses
   %i.p = load ptr, ptr %i.c, align 8, !tbaa !39
-  %i.q = ptrtoint ptr %i.p to i64                 ; 3 uses
-  %i.r = ptrtoint ptr %i.m to i64                 ; 8 uses
-  %i.s = sub i64 %i.q, %i.r                       ; 13 uses
-  %i.t = trunc i64 %i.s to i32                    ; 7 uses
-  %i.u = load i32, ptr %i.a, align 4, !tbaa !6    ; 12 uses
+  %i.q = ptrtoint ptr %i.p to i64                 ; 2 uses
+  %i.r = ptrtoint ptr %i.m to i64                 ; 7 uses
+  %i.s = sub i64 %i.q, %i.r                       ; 14 uses
+  %i.t = trunc i64 %i.s to i32                    ; 6 uses
+  %i.u = load i32, ptr %i.a, align 4, !tbaa !6    ; 11 uses
   %i.v = icmp sge i32 %i.u, %i.t                  ; 2 uses
   %i.w = icmp slt i32 %i.u, 22
   %or.cond = and i1 %i.w, %i.v
@@ -303,7 +303,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %or.cond3, label %.lr.ph124.preheader, label %bb.m
 
 .lr.ph124.preheader:                              ; preds = %bb.l
-  %wide.trip.count169 = zext nneg i32 %i.u to i64 ; 6 uses
+  %wide.trip.count169 = zext nneg i32 %i.u to i64 ; 8 uses
   %min.iters.check282 = icmp ult i32 %i.u, 8
   %i.ce = sub i64 %i.r, %.089200
   %diff.check284 = icmp ugt i64 %i.ce, -8
@@ -381,14 +381,12 @@ middle.block293:                                  ; preds = %vector.body287.1, %
 
 iter.check317:                                    ; preds = %._crit_edge125
   %i.cs = zext nneg i32 %i.u to i64               ; 6 uses
-  %4 = trunc i64 %i.q to i32
-  %5 = xor i32 %i.u, -1
-  %6 = add i32 %5, %4
-  %7 = trunc i64 %i.r to i32
-  %8 = sub i32 %6, %7                             ; 3 uses
-  %9 = zext i32 %8 to i64
-  %10 = add nuw nsw i64 %9, 1                     ; 5 uses
-  %min.iters.check302 = icmp ult i32 %8, 7
+  %sext = shl i64 %i.s, 32
+  %4 = ashr exact i64 %sext, 32                   ; 2 uses
+  %5 = add nuw nsw i64 %wide.trip.count169, 1
+  %smax = call i64 @llvm.smax.i64(i64 %5, i64 %4)
+  %6 = sub nsw i64 %smax, %wide.trip.count169     ; 7 uses
+  %min.iters.check302 = icmp ult i64 %6, 8
   br i1 %min.iters.check302, label %.lr.ph131.preheader, label %vector.memcheck303
 
 vector.memcheck303:                               ; preds = %iter.check317
@@ -399,12 +397,12 @@ vector.memcheck303:                               ; preds = %iter.check317
   br i1 %diff.check304, label %.lr.ph131.preheader, label %vector.main.loop.iter.check305
 
 vector.main.loop.iter.check305:                   ; preds = %vector.memcheck303
-  %min.iters.check306 = icmp ult i32 %8, 31
+  %min.iters.check306 = icmp ult i64 %6, 32
   br i1 %min.iters.check306, label %vec.epilog.ph321, label %vector.ph307
 
 vector.ph307:                                     ; preds = %vector.main.loop.iter.check305
-  %i.cw = and i64 %10, 24
-  %n.vec308 = and i64 %10, 8589934560             ; 5 uses
+  %i.cw = and i64 %6, 24
+  %n.vec308 = and i64 %6, -32                     ; 5 uses
   %i.cx = or disjoint i64 %n.vec308, %i.cs
   %i.cy = getelementptr i8, ptr %.4127, i64 %n.vec308 ; 2 uses
   %invariant.gep = getelementptr i8, ptr %i.m, i64 %i.cs
@@ -425,7 +423,7 @@ vector.body309:                                   ; preds = %vector.ph307, %vect
   br i1 %i.db, label %middle.block315, label %vector.body309, !llvm.loop !16
 
 middle.block315:                                  ; preds = %vector.body309
-  %cmp.n316 = icmp eq i64 %10, %n.vec308
+  %cmp.n316 = icmp eq i64 %6, %n.vec308
   br i1 %cmp.n316, label %.loopexit, label %vec.epilog.iter.check318
 
 vec.epilog.iter.check318:                         ; preds = %middle.block315
@@ -434,8 +432,8 @@ vec.epilog.iter.check318:                         ; preds = %middle.block315
 
 vec.epilog.ph321:                                 ; preds = %vector.main.loop.iter.check305, %vec.epilog.iter.check318
   %vec.epilog.resume.val322 = phi i64 [ %n.vec308, %vec.epilog.iter.check318 ], [ 0, %vector.main.loop.iter.check305 ]
-  %n.vec323 = and i64 %10, 8589934584             ; 4 uses
-  %i.dc = add nuw nsw i64 %n.vec323, %i.cs
+  %n.vec323 = and i64 %6, -8                      ; 4 uses
+  %i.dc = add i64 %n.vec323, %i.cs
   %i.dd = getelementptr i8, ptr %.4127, i64 %n.vec323 ; 2 uses
   %invariant.gep402 = getelementptr i8, ptr %i.m, i64 %i.cs
   br label %vec.epilog.vector.body324
@@ -451,7 +449,7 @@ vec.epilog.vector.body324:                        ; preds = %vec.epilog.vector.b
   br i1 %i.de, label %vec.epilog.middle.block329, label %vec.epilog.vector.body324, !llvm.loop !17
 
 vec.epilog.middle.block329:                       ; preds = %vec.epilog.vector.body324
-  %cmp.n330 = icmp eq i64 %10, %n.vec323
+  %cmp.n330 = icmp eq i64 %6, %n.vec323
   br i1 %cmp.n330, label %.loopexit, label %.lr.ph131.preheader
 
 .lr.ph131.preheader:                              ; preds = %iter.check317, %vector.memcheck303, %vec.epilog.iter.check318, %vec.epilog.middle.block329
@@ -513,8 +511,7 @@ vec.epilog.middle.block329:                       ; preds = %vec.epilog.vector.b
   store i8 %i.el, ptr %.4129, align 1, !tbaa !37
   %indvars.iv.next173 = add nuw nsw i64 %indvars.iv172, 1 ; 2 uses
   %.4 = getelementptr inbounds nuw i8, ptr %.4129, i64 1 ; 2 uses
-  %11 = trunc nuw i64 %indvars.iv.next173 to i32
-  %i.em = icmp slt i32 %11, %i.t
+  %i.em = icmp slt i64 %indvars.iv.next173, %4
   br i1 %i.em, label %.lr.ph131, label %.loopexit, !llvm.loop !19
 
 bb.m:                                             ; preds = %bb.l
@@ -687,8 +684,8 @@ bb.o:                                             ; preds = %bb.m
   br i1 %i.gq, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #7
-  %i.gu = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.d, i64 noundef 32, ptr noundef nonnull @.str.4, i32 noundef %i.gr) #7 ; 3 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #8
+  %i.gu = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.d, i64 noundef 32, ptr noundef nonnull @.str.4, i32 noundef %i.gr) #8 ; 3 uses
   %i.gv = load i8, ptr %i.m, align 1, !tbaa !37
   store i8 %i.gv, ptr %.089, align 1, !tbaa !37
   store i8 101, ptr %i.gs, align 1, !tbaa !37
@@ -710,12 +707,12 @@ bb.p:                                             ; preds = %bb.o
 
 ._crit_edge111:                                   ; preds = %.lr.ph110.preheader, %bb.p
   %.7.lcssa = phi ptr [ %i.gz, %bb.p ], [ %scevgep, %.lr.ph110.preheader ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #8
   br label %.loopexit
 
 bb.q:                                             ; preds = %bb.o
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #7
-  %i.hd = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 32, ptr noundef nonnull @.str.4, i32 noundef %i.gr) #7 ; 4 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #8
+  %i.hd = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.e, i64 noundef 32, ptr noundef nonnull @.str.4, i32 noundef %i.gr) #8 ; 4 uses
   %i.he = load i8, ptr %i.m, align 1, !tbaa !37
   store i8 %i.he, ptr %.089, align 1, !tbaa !37
   store i8 46, ptr %i.gs, align 1, !tbaa !37
@@ -969,7 +966,7 @@ vec.epilog.middle.block241:                       ; preds = %vec.epilog.vector.b
 
 ._crit_edge105:                                   ; preds = %.lr.ph104.prol.loopexit, %.lr.ph104, %middle.block227, %vec.epilog.middle.block241, %._crit_edge
   %.9.lcssa = phi ptr [ %i.if, %._crit_edge ], [ %i.ip, %vec.epilog.middle.block241 ], [ %i.ik, %middle.block227 ], [ %.lcssa376.unr, %.lr.ph104.prol.loopexit ], [ %i.lh, %.lr.ph104 ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #8
   br label %.loopexit
 
 .lr.ph104:                                        ; preds = %.lr.ph104.prol.loopexit, %.lr.ph104
@@ -1023,22 +1020,22 @@ vec.epilog.middle.block241:                       ; preds = %vec.epilog.vector.b
   %i.li = getelementptr inbounds nuw i8, ptr %.10, i64 1
   store i8 0, ptr %.10, align 1, !tbaa !37
   %i.lj = load ptr, ptr %i.h, align 8, !tbaa !36
-  call void @g_freedtoa(ptr noundef %i.lj, ptr noundef %i.m) #7
+  call void @g_freedtoa(ptr noundef %i.lj, ptr noundef %i.m) #8
   %i.lk = ptrtoint ptr %i.li to i64
   %i.ll = ptrtoint ptr %1 to i64
   %i.lm = xor i64 %i.ll, -1
   %i.ln = add i64 %i.lk, %i.lm
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %.pre = load ptr, ptr %i.h, align 8, !tbaa !36
   br label %bb.r
 
 bb.r:                                             ; preds = %.loopexit, %bb.h, %bb.f, %bb.d, %bb.b
   %i.lo = phi ptr [ %i.g, %bb.b ], [ %i.g, %bb.d ], [ %i.g, %bb.f ], [ %i.g, %bb.h ], [ %.pre, %.loopexit ]
   %.090 = phi i64 [ 3, %bb.b ], [ 1, %bb.d ], [ 8, %bb.f ], [ 9, %bb.h ], [ %i.ln, %.loopexit ]
-  call void @dtoa_alloc_done(ptr noundef %i.lo) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #7
+  call void @dtoa_alloc_done(ptr noundef %i.lo) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #8
   ret i64 %.090
 }
 
@@ -1069,6 +1066,9 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #6
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.smax.i64(i64, i64) #7
+
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -1076,7 +1076,8 @@ attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "t
 attributes #4 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #7 = { nounwind }
+attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #8 = { nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

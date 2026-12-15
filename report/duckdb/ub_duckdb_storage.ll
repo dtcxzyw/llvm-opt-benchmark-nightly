@@ -205,8 +205,9 @@ _ZN6duckdb11NumericCastIjmvEET_T0_.exit47._crit_edge: ; preds = %_ZN17duckdb_moo
 .lr.ph.preheader:                                 ; preds = %_ZN17duckdb_moodycamel15ConcurrentQueueIjNS_28ConcurrentQueueDefaultTraitsEE12enqueue_bulkIPjEEbT_m.exit, %.lr.ph60
   %.02259 = phi i32 [ %i.ai, %.lr.ph60 ], [ %i.bd, %_ZN17duckdb_moodycamel15ConcurrentQueueIjNS_28ConcurrentQueueDefaultTraitsEE12enqueue_bulkIPjEEbT_m.exit ] ; 4 uses
   %i.ao = sub nuw i32 %i.al, %.02259              ; 2 uses
-  %i.ap = call i32 @llvm.umin.i32(i32 %i.ao, i32 2048)
-  %i.aq = zext nneg i32 %i.ap to i64              ; 4 uses
+  %i.ap = call i32 @llvm.umin.i32(i32 %i.ao, i32 2048) ; 2 uses
+  %6 = zext nneg i32 %i.ap to i64
+  %i.aq = zext nneg i32 %i.ap to i64              ; 3 uses
   %min.iters.check = icmp ult i32 %i.ao, 8
   br i1 %min.iters.check, label %.lr.ph.preheader71, label %vector.ph
 
@@ -249,7 +250,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %i.ax, label %_ZN17duckdb_moodycamel15ConcurrentQueueIjNS_28ConcurrentQueueDefaultTraitsEE12enqueue_bulkIPjEEbT_m.exit, label %bb.r
 
 bb.r:                                             ; preds = %.noexc
-  %i.ay = invoke noundef zeroext i1 @_ZN17duckdb_moodycamel15ConcurrentQueueIjNS_28ConcurrentQueueDefaultTraitsEE16ImplicitProducer12enqueue_bulkILNS2_14AllocationModeE0EPjEEbT0_m(ptr noundef nonnull align 8 dereferenceable(104) %i.aw, ptr noundef nonnull %i.b, i64 noundef %i.aq)
+  %i.ay = invoke noundef zeroext i1 @_ZN17duckdb_moodycamel15ConcurrentQueueIjNS_28ConcurrentQueueDefaultTraitsEE16ImplicitProducer12enqueue_bulkILNS2_14AllocationModeE0EPjEEbT0_m(ptr noundef nonnull align 8 dereferenceable(104) %i.aw, ptr noundef nonnull %i.b, i64 noundef %6)
           to label %_ZN17duckdb_moodycamel15ConcurrentQueueIjNS_28ConcurrentQueueDefaultTraitsEE12enqueue_bulkIPjEEbT_m.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.r, %._crit_edge, %_ZN6duckdb11NumericCastIjmvEET_T0_.exit, %bb.q

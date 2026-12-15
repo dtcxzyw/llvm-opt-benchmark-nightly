@@ -205,12 +205,12 @@ bb.a:
   %3 = alloca %struct.ScEvEntry, align 8          ; 5 uses
   %i.a = load i32, ptr %1, align 4, !tbaa !37
   %i.b = lshr i32 %i.a, 8
-  %i.c = and i32 %i.b, 255                        ; 6 uses
+  %i.c = and i32 %i.b, 255                        ; 7 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 4 uses
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !43   ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !46
-  %i.h = zext nneg i32 %i.c to i64                ; 6 uses
+  %i.h = zext nneg i32 %i.c to i64                ; 2 uses
   %i.i = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %i.h ; 7 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 160 ; 4 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !42
@@ -324,6 +324,7 @@ bb.m:                                             ; preds = %bb.k, %bb.l
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 188 ; 6 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 186 ; 9 uses
   %i.bl = icmp eq i32 %i.bg, 19                   ; 3 uses
+  %4 = zext nneg i32 %i.c to i64                  ; 4 uses
   %.not100 = icmp eq i32 %i.bf, 0
   br i1 %.not100, label %bb.n, label %bb.o
 
@@ -331,7 +332,7 @@ bb.n:                                             ; preds = %bb.m
   %i.bm = load ptr, ptr %i.d, align 8, !tbaa !43
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 32
   %i.bo = load ptr, ptr %i.bn, align 8, !tbaa !46
-  %i.bp = getelementptr inbounds nuw [8 x i8], ptr %i.bo, i64 %i.h
+  %i.bp = getelementptr inbounds nuw [8 x i8], ptr %i.bo, i64 %4
   %i.bq = load i64, ptr %i.bp, align 8, !tbaa !9
   %i.br = ashr i64 %i.bq, 47                      ; 2 uses
   %i.bs = icmp ult i64 %i.br, -14
@@ -352,7 +353,7 @@ bb.n:                                             ; preds = %bb.m
   %i.cd = xor i32 %i.cc, 32767
   %.0.i = select i1 %i.cb, i32 %i.cd, i32 %i.ca
   %i.ce = load ptr, ptr %i.j, align 8, !tbaa !42
-  %i.cf = getelementptr inbounds nuw [4 x i8], ptr %i.ce, i64 %i.h
+  %i.cf = getelementptr inbounds nuw [4 x i8], ptr %i.ce, i64 %4
   store i32 %.0.i, ptr %i.cf, align 4, !tbaa !37
   %.pre112 = load i32, ptr %i.l, align 4, !tbaa !37
   br label %bb.o
@@ -405,7 +406,7 @@ fori_conv.exit:                                   ; preds = %bb.r, %bb.s, %.sink
   br i1 %.not100.1, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %fori_conv.exit
-  %i.cx = add nuw nsw i64 %i.h, 1                 ; 3 uses
+  %i.cx = add nuw nsw i64 %4, 1                   ; 3 uses
   %i.cy = load ptr, ptr %i.d, align 8, !tbaa !43
   %i.cz = getelementptr inbounds nuw i8, ptr %i.cy, i64 32
   %i.da = load ptr, ptr %i.cz, align 8, !tbaa !46
@@ -484,7 +485,7 @@ fori_conv.exit.1:                                 ; preds = %.sink.split.i.1, %b
   br i1 %.not100.2, label %bb.z, label %bb.aa
 
 bb.z:                                             ; preds = %fori_conv.exit.1
-  %i.ek = add nuw nsw i64 %i.h, 2                 ; 3 uses
+  %i.ek = add nuw nsw i64 %4, 2                   ; 3 uses
   %i.el = load ptr, ptr %i.d, align 8, !tbaa !43
   %i.em = getelementptr inbounds nuw i8, ptr %i.el, i64 32
   %i.en = load ptr, ptr %i.em, align 8, !tbaa !46
