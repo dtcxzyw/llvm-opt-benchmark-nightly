@@ -204,15 +204,14 @@ bb.hv:                                            ; preds = %.lr.ph120.i.i.i
 bb.hw:                                            ; preds = %bb.hv, %.lr.ph120.i.i.i
   %i.ald = call i32 @llvm.abs.i32(i32 %i.akw, i1 true)
   %i.ale = icmp sgt i32 %i.aku, %i.akv
-  %.neg128.i.i.i = select i1 %i.ale, i32 -10000, i32 0
-  %reass.sub = sub i32 %.neg128.i.i.i, %i.ald
-  %7 = add i32 %reass.sub, 90000
+  %.neg128.i.i.i = select i1 %i.ale, i32 80000, i32 90000
+  %reass.sub = sub nsw i32 %.neg128.i.i.i, %i.ald
   call void @av_channel_layout_uninit(ptr noundef nonnull %2) #14
   call void @av_channel_layout_uninit(ptr noundef nonnull %3) #14
   br label %.preheader
 
 .preheader:                                       ; preds = %bb.hw, %bb.hv
-  %.1115.i.i.i.ph = phi i32 [ 100000, %bb.hv ], [ %7, %bb.hw ]
+  %.1115.i.i.i.ph = phi i32 [ 100000, %bb.hv ], [ %reass.sub, %bb.hw ]
   br label %bb.hx
 
 bb.hx:                                            ; preds = %.preheader, %bb.ic

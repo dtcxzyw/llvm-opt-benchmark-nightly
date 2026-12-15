@@ -205,14 +205,10 @@ _ZN11OpenImageIO4v3_13pvt9footprintINS0_14ImageCacheFile9LevelInfoEEEmRKT_.exit.
   %i.z = add i64 %i.y, %.0.i.i.i.i.i.i            ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %.sroa.08.012.i.i.i.i, i64 40 ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %i.aa, %i.g
-  br i1 %.not.i.i.i.i, label %_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.loopexit.i.i, label %.lr.ph.i.i.i.i
+  br i1 %.not.i.i.i.i, label %_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.i.i, label %.lr.ph.i.i.i.i
 
-_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.loopexit.i.i: ; preds = %_ZN11OpenImageIO4v3_13pvt9footprintINS0_14ImageCacheFile9LevelInfoEEEmRKT_.exit.i.i.i.i
-  %1 = add i64 %i.z, 128
-  br label %_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.i.i
-
-_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.i.i: ; preds = %_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.loopexit.i.i, %.lr.ph.i
-  %.0.lcssa.i.i.i.i = phi i64 [ 128, %.lr.ph.i ], [ %1, %_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.loopexit.i.i ]
+_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.i.i: ; preds = %_ZN11OpenImageIO4v3_13pvt9footprintINS0_14ImageCacheFile9LevelInfoEEEmRKT_.exit.i.i.i.i, %.lr.ph.i
+  %.0.lcssa.i.i.i.i = phi i64 [ 0, %.lr.ph.i ], [ %i.z, %_ZN11OpenImageIO4v3_13pvt9footprintINS0_14ImageCacheFile9LevelInfoEEEmRKT_.exit.i.i.i.i ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.08.012.i, i64 16
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !982
   %i.ad = getelementptr inbounds nuw i8, ptr %.sroa.08.012.i, i64 48
@@ -256,7 +252,7 @@ _ZN11OpenImageIO4v3_13pvt9footprintINS0_14ImageCacheFile12SubimageInfoEEEmRKT_.e
   %i.be = getelementptr inbounds nuw i8, ptr %.sroa.08.012.i, i64 72
   %i.bf = load ptr, ptr %i.be, align 8, !tbaa !981
   %.not10.i.i.i = icmp eq ptr %i.bf, null
-  %i.bg = select i1 %.not10.i.i.i, i64 0, i64 64
+  %i.bg = select i1 %.not10.i.i.i, i64 128, i64 192
   %i.bh = add i64 %.0.lcssa.i.i.i.i, %.013.i
   %i.bi = add i64 %i.bh, %i.bd
   %i.bj = add i64 %i.bi, %i.at
@@ -659,14 +655,10 @@ _ZN11OpenImageIO4v3_13pvt9footprintINS0_14ImageCacheFile9LevelInfoEEEmRKT_.exit.
   %i.ajj = add i64 %i.aji, %.0.i.i.i.i.i208       ; 2 uses
   %i.ajk = getelementptr inbounds nuw i8, ptr %.sroa.08.012.i.i.i, i64 40 ; 2 uses
   %.not.i.i.i209 = icmp eq ptr %i.ajk, %i.aiq
-  br i1 %.not.i.i.i209, label %_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.loopexit.i, label %.lr.ph.i.i.i
+  br i1 %.not.i.i.i209, label %_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.i, label %.lr.ph.i.i.i
 
-_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.loopexit.i: ; preds = %_ZN11OpenImageIO4v3_13pvt9footprintINS0_14ImageCacheFile9LevelInfoEEEmRKT_.exit.i.i.i
-  %10 = add i64 %i.ajj, 128
-  br label %_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.i
-
-_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.i: ; preds = %_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.loopexit.i, %bb.dk
-  %.0.lcssa.i.i.i = phi i64 [ 128, %bb.dk ], [ %10, %_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.loopexit.i ]
+_ZN11OpenImageIO4v3_13pvt8heapsizeINS0_14ImageCacheFile9LevelInfoEEEmRKSt6vectorIT_SaIS6_EE.exit.i.i: ; preds = %_ZN11OpenImageIO4v3_13pvt9footprintINS0_14ImageCacheFile9LevelInfoEEEmRKT_.exit.i.i.i, %bb.dk
+  %.0.lcssa.i.i.i = phi i64 [ 0, %bb.dk ], [ %i.ajj, %_ZN11OpenImageIO4v3_13pvt9footprintINS0_14ImageCacheFile9LevelInfoEEEmRKT_.exit.i.i.i ]
   %i.ajl = getelementptr inbounds nuw i8, ptr %i.ain, i64 16
   %i.ajm = load ptr, ptr %i.ajl, align 8, !tbaa !982
   %i.ajn = getelementptr inbounds nuw i8, ptr %i.ain, i64 48
@@ -710,12 +702,12 @@ bb.dn:                                            ; preds = %bb.dm, %_ZN11OpenIm
   %i.ako = getelementptr inbounds nuw i8, ptr %i.ain, i64 72
   %i.akp = load ptr, ptr %i.ako, align 8, !tbaa !981
   %.not10.i.i = icmp eq ptr %i.akp, null
-  %11 = select i1 %.not10.i.i, i64 0, i64 64
-  %i.akq = add i64 %i.akn, %.0.lcssa.i.i.i
-  %i.akr = add i64 %i.akq, %i.akd
-  %i.aks = add i64 %i.akr, %.0.lcssa.i9.i.i
-  %12 = add i64 %i.aks, %i.ajz
-  %i.akt = add i64 %12, %11                       ; 2 uses
+  %10 = add i64 %i.akn, %.0.lcssa.i.i.i
+  %i.akq = add i64 %10, %i.akd
+  %i.akr = add i64 %i.akq, %.0.lcssa.i9.i.i
+  %i.aks = add i64 %i.akr, %i.ajz
+  %11 = select i1 %.not10.i.i, i64 128, i64 192
+  %i.akt = add i64 %i.aks, %11                    ; 2 uses
   %i.aku = load i64, ptr @_ZN11OpenImageIO4v3_119ImageCacheFootprint6utotalE, align 8, !tbaa !793 ; 2 uses
   %i.akv = inttoptr i64 %i.aku to ptr             ; 4 uses
   %.not.i.i.i.i408 = icmp eq i64 %i.aku, 0

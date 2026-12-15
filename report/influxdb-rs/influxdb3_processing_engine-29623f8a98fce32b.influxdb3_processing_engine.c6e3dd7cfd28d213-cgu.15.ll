@@ -202,11 +202,10 @@ bb.ac:                                            ; preds = %_RNvXs1_NtCs8tMIthl
   %.lhs.trunc.i = trunc nuw nsw i32 %i.fy to i16
   %i.fz = urem i16 %.lhs.trunc.i, 7               ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !48
-  %3 = icmp samesign ult i16 %i.fz, 6
-  %.sroa.025.0.v = select i1 %3, i32 1, i32 -6
-  %narrow = add nuw nsw i16 %i.fz, 1
-  %.sroa.025.0 = zext nneg i16 %narrow to i32
-  %i.ga = add nsw i32 %.sroa.025.0.v, %.sroa.025.0
+  %3 = zext nneg i16 %i.fz to i32
+  %4 = icmp samesign ult i16 %i.fz, 6
+  %5 = select i1 %4, i32 2, i32 -5
+  %i.ga = add nsw i32 %5, %3
   store i32 %i.ga, ptr %i.j, align 4
   %i.gb = call noundef ptr @_RINvMsi_NtNtNtCscdodAO9FK5_5alloc11collections5btree3mapINtB6_8BTreeMapmNtNtB8_7set_val9SetValZSTE3getmECsh4GC5dvIChH_27influxdb3_processing_engine(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.fp, ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(4) %i.j)
   %.not34 = icmp eq ptr %i.gb, null

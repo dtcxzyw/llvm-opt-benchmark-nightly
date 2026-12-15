@@ -202,11 +202,10 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   store ptr %i.u, ptr %i.q, align 8, !tbaa !51
   %i.v = icmp slt i32 %i.m, 0
   %spec.select = call i32 @llvm.abs.i32(i32 %i.m, i1 false) ; 2 uses
-  %spec.select28 = select i1 %i.v, i32 8212, i32 20
   %spec.store.select = call i32 @llvm.umin.i32(i32 %spec.select, i32 254) ; 2 uses
   %i.w = shl nuw i32 %spec.store.select, 24
-  %1 = add nuw i32 %i.w, 16777216
-  %2 = or disjoint i32 %1, %spec.select28
+  %1 = select i1 %i.v, i32 16785428, i32 16777236
+  %2 = add nuw i32 %i.w, %1
   %i.x = icmp ult i32 %spec.select, 16
   %i.y = shl nuw nsw i32 %spec.store.select, 2
   %i.z = zext nneg i32 %i.y to i64

@@ -202,10 +202,9 @@ bb.ex:                                            ; preds = %bb.ew
   %i.rr = getelementptr inbounds nuw i8, ptr %i.rq, i64 136
   %i.rs = load i16, ptr %i.rr, align 8, !tbaa !146
   %i.rt = and i16 %i.rs, -8449
-  %masksel700 = select i1 %i.ro, i16 256, i16 0
-  %.sink = or disjoint i16 %i.rt, %masksel700
   %6 = getelementptr inbounds nuw i8, ptr %i.rq, i64 136
-  %i.ru = or disjoint i16 %.sink, 8192
+  %7 = select i1 %i.ro, i16 8448, i16 8192
+  %i.ru = or disjoint i16 %i.rt, %7
   store i16 %i.ru, ptr %6, align 8, !tbaa !146
   br label %.loopexit615
 
@@ -222,11 +221,10 @@ bb.ez:                                            ; preds = %bb.ey
   %i.sa = getelementptr inbounds nuw i8, ptr %i.rz, i64 136
   %i.sb = load i16, ptr %i.sa, align 8, !tbaa !146
   %i.sc = and i16 %i.sb, -1537
-  %masksel = select i1 %i.rx, i16 512, i16 0
-  %.sink697 = or disjoint i16 %i.sc, %masksel
-  %7 = getelementptr inbounds nuw i8, ptr %i.rz, i64 136
-  %i.sd = or disjoint i16 %.sink697, 1024
-  store i16 %i.sd, ptr %7, align 8, !tbaa !146
+  %8 = getelementptr inbounds nuw i8, ptr %i.rz, i64 136
+  %9 = select i1 %i.rx, i16 1536, i16 1024
+  %i.sd = or disjoint i16 %i.sc, %9
+  store i16 %i.sd, ptr %8, align 8, !tbaa !146
   br label %.loopexit615
 
 bb.fa:                                            ; preds = %bb.ey

@@ -160,10 +160,9 @@ bb.a:
   %i.k = mul nsw i32 %i.j, %i.h
   %i.l = sitofp reassoc nsz arcp contract afn i32 %i.k to float
   %i.m = fdiv reassoc nsz arcp contract afn float %i.f, %i.l ; 2 uses
-  %5 = fadd reassoc nsz arcp contract afn float %i.m, 1.000000e+00
   %i.n = fcmp reassoc nsz arcp contract afn une float %i.m, 1.000000e+00
-  %i.o = select reassoc nsz arcp contract afn i1 %i.n, float 5.000000e-01, float 0.000000e+00
-  %i.p = fadd reassoc nsz arcp contract afn float %5, %i.o ; 2 uses
+  %i.o = select reassoc nsz arcp contract afn i1 %i.n, float 1.500000e+00, float 1.000000e+00
+  %i.p = fadd reassoc nsz arcp contract afn float %i.o, %i.m ; 2 uses
   store float %i.p, ptr %4, align 4, !tbaa !115
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 4
   store float %i.p, ptr %i.q, align 4, !tbaa !116

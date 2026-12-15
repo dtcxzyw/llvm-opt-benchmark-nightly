@@ -205,9 +205,8 @@ nd_line.exit372:                                  ; preds = %nd_line.exit, %nd_l
   %i.tr = load i64, ptr %i.tq, align 8, !tbaa !895
   %i.ts = icmp eq i32 %i.c, 55
   %i.tt = shl i64 %i.tr, 2
-  %i.tu = select i1 %i.ts, i64 2, i64 0
-  %6 = or disjoint i64 %i.tt, %i.tu
-  %i.tv = or disjoint i64 %6, 1
+  %i.tu = select i1 %i.ts, i64 3, i64 1
+  %i.tv = or disjoint i64 %i.tt, %i.tu
   %i.tw = icmp eq i64 %4, 0
   br i1 %i.tw, label %bb.br, label %bb.bq
 

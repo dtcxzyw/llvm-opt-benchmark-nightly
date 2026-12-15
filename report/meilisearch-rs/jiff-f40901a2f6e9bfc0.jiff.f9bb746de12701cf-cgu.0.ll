@@ -205,17 +205,15 @@ begin_hunk_0_@_ZN4jiff3fmt7strtime5parse6Parser5parse17h6bc5192b3a5cd326E:bb.a
   br label %_ZN4jiff3fmt7strtime5parse6Parser13parse_literal17hb325e140d66c33c2E.exit.thread
 
 "_ZN92_$LT$core..result..Result$LT$T$C$E$GT$$u20$as$u20$jiff..error..ErrorContext$LT$T$C$E$GT$$GT$7context17h3413f8e230dbeb3eE.exit512": ; preds = %.preheader.i.i.551.i, %.preheader.i.i.6.7.i, %.preheader.i.i.5.5.i, %.preheader.i.i.4.7.i, %.preheader.i.i.3.8.i, %.preheader.i.i.2.6.i, %.preheader.i.i.1.5.i
-  %1 = phi i8 [ 1, %.preheader.i.i.4.7.i ], [ 1, %.preheader.i.i.5.5.i ], [ 8, %.preheader.i.i.551.i ], [ 1, %.preheader.i.i.1.5.i ], [ 1, %.preheader.i.i.2.6.i ], [ 1, %.preheader.i.i.3.8.i ], [ 1, %.preheader.i.i.6.7.i ]
-  %.sroa.8.022.i.lcssa.i.a = phi i8 [ 3, %.preheader.i.i.4.7.i ], [ 4, %.preheader.i.i.5.5.i ], [ -1, %.preheader.i.i.551.i ], [ 0, %.preheader.i.i.1.5.i ], [ 1, %.preheader.i.i.2.6.i ], [ 2, %.preheader.i.i.3.8.i ], [ 5, %.preheader.i.i.6.7.i ]
   %.lcssa.i = phi i64 [ 8, %.preheader.i.i.4.7.i ], [ 6, %.preheader.i.i.5.5.i ], [ 6, %.preheader.i.i.551.i ], [ 6, %.preheader.i.i.1.5.i ], [ 7, %.preheader.i.i.2.6.i ], [ 9, %.preheader.i.i.3.8.i ], [ 8, %.preheader.i.i.6.7.i ] ; 2 uses
+  %.sroa.8.022.i.lcssa.i.a = phi i8 [ 4, %.preheader.i.i.4.7.i ], [ 5, %.preheader.i.i.5.5.i ], [ 7, %.preheader.i.i.551.i ], [ 1, %.preheader.i.i.1.5.i ], [ 2, %.preheader.i.i.2.6.i ], [ 3, %.preheader.i.i.3.8.i ], [ 6, %.preheader.i.i.6.7.i ]
   %i.qt = sub nuw i64 %i.gc, %.lcssa.i
   %i.qu = getelementptr inbounds nuw i8, ptr %i.gb, i64 %.lcssa.i
   store ptr %i.qu, ptr %i.cv, align 8, !alias.scope !4074
   store i64 %i.qt, ptr %i.cu, align 8, !alias.scope !4074
-  %switch.offset.i.i.i.i = add nsw i8 %.sroa.8.022.i.lcssa.i.a, %1
   %i.qv = load ptr, ptr %i.cw, align 8, !alias.scope !4074, !nonnull !30, !align !31, !noundef !30
   %i.qw = getelementptr inbounds nuw i8, ptr %i.qv, i64 109
-  store i8 %switch.offset.i.i.i.i, ptr %i.qw, align 1, !noalias !4074
+  store i8 %.sroa.8.022.i.lcssa.i.a, ptr %i.qw, align 1, !noalias !4074
   %i.qx = add i64 %i.fm, -1                       ; 2 uses
   %i.qy = getelementptr inbounds nuw i8, ptr %i.fl, i64 1
   store ptr %i.qy, ptr %0, align 8, !alias.scope !4087
@@ -331,14 +329,12 @@ bb.ak:                                            ; preds = %bb.ae
   br label %_ZN4jiff3fmt7strtime5parse6Parser13parse_literal17hb325e140d66c33c2E.exit.thread
 
 "_ZN92_$LT$core..result..Result$LT$T$C$E$GT$$u20$as$u20$jiff..error..ErrorContext$LT$T$C$E$GT$$GT$7context17h3413f8e230dbeb3eE.exit530": ; preds = %bb.ak, %bb.aj, %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ad
-  %2 = phi i8 [ 1, %bb.ag ], [ 1, %bb.ak ], [ 1, %bb.aj ], [ 1, %bb.ad ], [ 1, %bb.ai ], [ 8, %bb.ah ], [ 1, %bb.af ]
-  %.sroa.0.08.ph.i = phi i8 [ 4, %bb.ag ], [ 3, %bb.ak ], [ 1, %bb.aj ], [ 0, %bb.ad ], [ 5, %bb.ai ], [ -1, %bb.ah ], [ 2, %bb.af ]
+  %.sroa.0.08.ph.i = phi i8 [ 5, %bb.ag ], [ 4, %bb.ak ], [ 2, %bb.aj ], [ 1, %bb.ad ], [ 6, %bb.ai ], [ 7, %bb.ah ], [ 3, %bb.af ]
   store ptr %i.rd, ptr %i.cv, align 8, !alias.scope !4088
   store i64 %i.re, ptr %i.cu, align 8, !alias.scope !4088
-  %switch.offset.i.i.i.i515 = add nsw i8 %.sroa.0.08.ph.i, %2
   %i.sf = load ptr, ptr %i.cw, align 8, !alias.scope !4088, !nonnull !30, !align !31, !noundef !30
   %i.sg = getelementptr inbounds nuw i8, ptr %i.sf, i64 109
-  store i8 %switch.offset.i.i.i.i515, ptr %i.sg, align 1, !noalias !4088
+  store i8 %.sroa.0.08.ph.i, ptr %i.sg, align 1, !noalias !4088
   %i.sh = add i64 %i.fm, -1                       ; 2 uses
   %i.si = getelementptr inbounds nuw i8, ptr %i.fl, i64 1
   store ptr %i.si, ptr %0, align 8, !alias.scope !4092
@@ -741,10 +737,9 @@ bb.gd:                                            ; preds = %bb.gc
 
 "_ZN92_$LT$core..result..Result$LT$T$C$E$GT$$u20$as$u20$jiff..error..ErrorContext$LT$T$C$E$GT$$GT$7context17h3413f8e230dbeb3eE.exit1614": ; preds = %bb.gc
   %i.bfa = trunc nuw nsw i64 %.sroa.043.0.lcssa.i66.i to i8
-  %3 = add nsw i8 %i.bfa, -1
   %i.bfb = icmp eq i64 %.sroa.043.0.lcssa.i66.i, 0
-  %i.bfc = select i1 %i.bfb, i8 8, i8 1
-  %switch.offset.i.i.i.i1585 = add nsw i8 %3, %i.bfc
+  %i.bfc = select i1 %i.bfb, i8 7, i8 0
+  %switch.offset.i.i.i.i1585 = add nuw nsw i8 %i.bfc, %i.bfa
   %i.bfd = load ptr, ptr %i.cw, align 8, !alias.scope !4230, !nonnull !30, !align !31, !noundef !30
   %i.bfe = getelementptr inbounds nuw i8, ptr %i.bfd, i64 109
   store i8 %switch.offset.i.i.i.i1585, ptr %i.bfe, align 1, !noalias !4230

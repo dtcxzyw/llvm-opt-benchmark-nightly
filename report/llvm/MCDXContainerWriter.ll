@@ -204,13 +204,12 @@ _ZN4llvm11SmallVectorImLj16EED2Ev.exit:           ; preds = %._crit_edge150, %bb
   %.sroa.24.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.058148, i64 8 ; 2 uses
   %.sroa.24.0.copyload = load i64, ptr %.sroa.24.0..sroa_idx, align 8, !tbaa !26
   %i.cg = call noundef zeroext i1 @_ZN4llvm4dxbc13isProgramPartENS_9StringRefE(ptr %.sroa.03.0.copyload, i64 %.sroa.24.0.copyload) #16
-  %i.ch = select i1 %i.cg, i64 23, i64 4294967295
+  %i.ch = select i1 %i.cg, i64 27, i64 3
   %i.ci = add i64 %i.ch, %i.bn
   %i.cj = trunc i64 %i.ci to i32
   %i.ck = and i32 %i.cj, -4
-  %4 = add i32 %i.ck, 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  store i32 %4, ptr %i.c, align 4, !tbaa !92
+  store i32 %i.ck, ptr %i.c, align 4, !tbaa !92
   %i.cl = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %1, ptr noundef nonnull %i.c, i64 noundef 4) #16 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %.sroa.0.0.copyload = load ptr, ptr %.058148, align 8, !tbaa !25

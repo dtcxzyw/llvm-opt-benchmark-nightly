@@ -204,19 +204,15 @@ bb.k:                                             ; preds = %bb.i
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(double %.0.copyload.i493) #8, !srcloc !37
   %i.bd = bitcast double %.0.copyload.i493 to i64
   %i.be = tail call double @llvm.fabs.f64(double %.0.copyload.i493)
-  %i.bf = bitcast double %i.be to i64             ; 3 uses
-  %5 = add nsw i64 %i.bf, -1
-  %6 = icmp ult i64 %5, 4503599627370495
+  %i.bf = bitcast double %i.be to i64             ; 2 uses
   %.lobit = lshr i64 %i.bd, 63
-  %i.bg = trunc nuw nsw i64 %.lobit to i32        ; 2 uses
-  %7 = select i1 %6, i32 %i.bg, i32 0
+  %i.bg = trunc nuw nsw i64 %.lobit to i32
   %i.bh = icmp eq i64 %i.bf, 9218868437227405312
   %i.bi = zext i1 %i.bh to i32
-  %8 = or i32 %7, %i.bi
-  %i.bj = add nsw i64 %i.bf, -4503599627370496
-  %i.bk = icmp ult i64 %i.bj, 9214364837600034816
+  %i.bj = add nsw i64 %i.bf, -1
+  %i.bk = icmp ult i64 %i.bj, 9218868437227405311
   %i.bl = select i1 %i.bk, i32 %i.bg, i32 0
-  %i.bm = or i32 %8, %i.bl
+  %i.bm = or i32 %i.bl, %i.bi
   %.not433 = icmp eq i32 %i.bm, 0
   br i1 %.not433, label %bb.m, label %bb.l
 
@@ -619,17 +615,16 @@ bb.y:                                             ; preds = %bb.aa, %bb.x
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i8 %.0.copyload.i1436) #8, !srcloc !22
   %i.ew = sext i8 %.0.copyload.i1436 to i32
   %i.ex = icmp slt i8 %.0.copyload.i1436, 58
-  %i.ey = select i1 %i.ex, i32 -48, i32 -87
-  %5 = add nsw i32 %i.ey, %i.ew                   ; 2 uses
-  %i.ez = add nsw i32 %5, 1
+  %i.ey = select i1 %i.ex, i32 -47, i32 -86
+  %i.ez = add nsw i32 %i.ey, %i.ew                ; 2 uses
   %i.fa = icmp ugt i32 %.012061501, %i.ez
   br i1 %i.fa, label %bb.z, label %bb.aa
 
 bb.z:                                             ; preds = %bb.y
   %.val1395 = load ptr, ptr %i.d, align 8, !tbaa !18
-  %i.fb = sext i32 %5 to i64
+  %i.fb = sext i32 %i.ez to i64
   %i.fc = getelementptr i8, ptr %.val1395, i64 %i.fb
-  %i.fd = getelementptr i8, ptr %i.fc, i64 230673
+  %i.fd = getelementptr i8, ptr %i.fc, i64 230672
   %.0.copyload.i1437 = load i8, ptr %i.fd, align 1 ; 2 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i8 %.0.copyload.i1437) #8, !srcloc !21
   %.val1415 = load ptr, ptr %i.d, align 8, !tbaa !18

@@ -205,16 +205,15 @@ nvme_init_subnqn.exit.i:                          ; preds = %bb.dh, %bb.dg
   store i32 4, ptr %i.td, align 8
   %i.te = load i16, ptr %i.au, align 2
   %i.tf = zext i16 %i.te to i64
+  %3 = or i64 %.val94.i, %i.tf
   %i.tg = load i32, ptr %i.pe, align 4
   %.not89.not.i = icmp eq i32 %i.tg, 0
-  %i.th = select i1 %.not89.not.i, i64 0, i64 144115188075855872
+  %i.th = select i1 %.not89.not.i, i64 18023332293181440, i64 162138520369037312
+  %4 = or i64 %3, %i.th
   %i.ti = load ptr, ptr %i.ax, align 16
   %.not90.not.i = icmp eq ptr %i.ti, null
   %i.tj = select i1 %.not90.not.i, i64 0, i64 72057594037927936
-  %3 = or i64 %.val94.i, %i.tf
-  %4 = or i64 %3, %i.th
-  %5 = or i64 %4, %i.tj
-  %i.tk = or i64 %5, 18023332293181440            ; 2 uses
+  %i.tk = or i64 %4, %i.tj                        ; 2 uses
   store i64 %i.tk, ptr %i.qk, align 16
   %i.tl = getelementptr inbounds nuw i8, ptr %i.b, i64 3320
   store i32 66560, ptr %i.tl, align 8

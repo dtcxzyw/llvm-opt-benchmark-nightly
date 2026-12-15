@@ -204,12 +204,11 @@ bb.b:                                             ; preds = %bb.a, %bb.a
   br label %_static_cpu_has.exit
 
 _static_cpu_has.exit:                             ; preds = %bb.a, %bb.b
-  %i.cz = phi i64 [ 14073748835532800, %bb.b ], [ 35184372088832, %bb.a ]
+  %i.cz = phi i64 [ 14073748835532799, %bb.b ], [ 35184372088831, %bb.a ]
   %i.da = add i64 %i.cz, %i.cy
   %i.db = load i64, ptr @vmalloc_base, align 8
-  %3 = xor i64 %i.db, -1
-  %4 = add i64 %i.da, %3
-  %i.dc = lshr i64 %4, 10
+  %3 = sub i64 %i.da, %i.db
+  %i.dc = lshr i64 %3, 10
   call void (ptr, ptr, ...) @seq_printf(ptr noundef %0, ptr noundef @.str.34, i64 noundef %i.dc) #6
   %i.dd = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @vm_node_stat, i64 288), align 16
   %spec.store.select.i.i67 = call range(i64 0, -9223372036854775808) i64 @llvm.smax.i64(i64 %i.dd, i64 0)

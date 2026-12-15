@@ -204,11 +204,10 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.l = getelementptr inbounds [4 x i8], ptr %i.c, i64 %i.k ; 2 uses
   %i.m = shl i32 %2, 7
   %i.n = shl i32 %3, 22
-  %i.o = select i1 %i.i, i32 32768, i32 0
-  %5 = or i32 %i.m, %i.n
-  %i.p = or i32 %5, %i.o
-  %i.q = or i32 %i.p, %i.h
-  %i.r = or i32 %i.q, 19
+  %i.o = select i1 %i.i, i32 32787, i32 19
+  %i.p = or i32 %i.n, %i.m
+  %i.q = or i32 %i.p, %i.o
+  %i.r = or i32 %i.q, %i.h
   store i32 %i.r, ptr %i.l, align 4, !tbaa !57
   %i.s = shl nsw i32 %i.j, 7
   %i.t = or disjoint i32 %i.s, 84

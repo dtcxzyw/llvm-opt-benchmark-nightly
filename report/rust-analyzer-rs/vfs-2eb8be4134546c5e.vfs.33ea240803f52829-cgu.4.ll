@@ -120,7 +120,7 @@ bb.e:                                             ; preds = %.lr.ph, %.backedge
   %i.ai = icmp samesign ult i64 %i.ad, 104811045873349727
   tail call void @llvm.assume(i1 %i.ai)
   %i.aj = getelementptr inbounds nuw [88 x i8], ptr %i.ah, i64 %i.ae ; 13 uses
-  %.sroa.0132.0.copyload = load i64, ptr %i.aj, align 8 ; 7 uses
+  %.sroa.0132.0.copyload = load i64, ptr %i.aj, align 8 ; 6 uses
   %.sroa.4133.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   %.sroa.4133.0.copyload = load i64, ptr %.sroa.4133.0..sroa_idx, align 8 ; 2 uses
   %.sroa.5134.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 16
@@ -143,7 +143,7 @@ bb.e:                                             ; preds = %.lr.ph, %.backedge
   %.sroa.14143.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 81
   %.sroa.14143.0.copyload = load i8, ptr %.sroa.14143.0..sroa_idx, align 1 ; 4 uses
   %.sroa.15144.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 82
-  %.sroa.15144.0.copyload = load i8, ptr %.sroa.15144.0..sroa_idx, align 2 ; 6 uses
+  %.sroa.15144.0.copyload = load i8, ptr %.sroa.15144.0..sroa_idx, align 2 ; 5 uses
   %.sroa.16145.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 83
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.54, ptr noundef nonnull align 1 dereferenceable(5) %.sroa.16145.0..sroa_idx, i64 5, i1 false)
   %.not = icmp uge i64 %.sroa.0132.0.copyload, %.sroa.11140.0.copyload
@@ -175,14 +175,14 @@ bb.i:                                             ; preds = %bb.g
 
 bb.j:                                             ; preds = %bb.g
   %i.an = and i8 %.sroa.14143.0.copyload, 63
-  %i.ao = icmp eq i8 %i.an, 0                     ; 2 uses
-  %..i = sext i1 %i.ao to i64                     ; 2 uses
+  %i.ao = icmp eq i8 %i.an, 0
+  %..i = sext i1 %i.ao to i64                     ; 3 uses
   %i.ap = icmp ugt i64 %.sroa.8137.0.copyload, 1
   %i.aq = icmp ugt i64 %.sroa.11140.0.copyload, 32
-  %or.cond.i = and i1 %i.ap, %i.aq                ; 2 uses
-  %.sroa.01.0.neg.i = select i1 %or.cond.i, i64 -256, i64 0 ; 2 uses
-  %reass.sub = sub i64 %.sroa.9138.0.copyload, %.sroa.0132.0.copyload
-  %i.ar = add i64 %reass.sub, -2
+  %or.cond.i = and i1 %i.ap, %i.aq
+  %.sroa.01.0.neg.i = select i1 %or.cond.i, i64 -257, i64 -1 ; 3 uses
+  %2 = xor i64 %.sroa.0132.0.copyload, -1         ; 2 uses
+  %i.ar = add i64 %.sroa.9138.0.copyload, %2
   %i.as = add i64 %i.ar, %.sroa.01.0.neg.i
   %i.at = add i64 %i.as, %..i                     ; 3 uses
   %i.au = icmp ult i64 %i.at, %.sroa.7136.0.copyload
@@ -199,21 +199,16 @@ _RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit: ; preds 
   %i.ax = and i8 %.sroa.15144.0.copyload, 15      ; 10 uses
   %i.ay = zext nneg i8 %i.ax to i64               ; 4 uses
   %i.az = icmp eq i8 %i.ax, 0
-  br i1 %i.az, label %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit..loopexit_crit_edge, label %bb.l
-
-_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit..loopexit_crit_edge: ; preds = %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit
-  %.pre350 = lshr exact i8 %.sroa.15144.0.copyload, 4
-  br label %.loopexit
+  %.pre350 = lshr i8 %.sroa.15144.0.copyload, 4   ; 4 uses
+  br i1 %i.az, label %.loopexit, label %bb.l
 
 bb.l:                                             ; preds = %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit
-  %2 = select i1 %or.cond.i, i64 -257, i64 -1
-  %3 = lshr i8 %.sroa.15144.0.copyload, 4         ; 9 uses
-  %narrow.i = add nuw nsw i8 %3, 1
+  %narrow.i = add nuw nsw i8 %.pre350, 1
   %i.ba = zext nneg i8 %narrow.i to i64
   %.neg1.i.neg = mul i64 %.sroa.0132.0.copyload, %i.ay
   %.neg2.i.neg = mul i64 %.sroa.11140.0.copyload, %i.ba
   %reass.add = add i64 %.neg2.i.neg, %.neg1.i.neg
-  %.neg4.i = add i64 %2, %.sroa.9138.0.copyload
+  %.neg4.i = add i64 %.sroa.01.0.neg.i, %.sroa.9138.0.copyload
   %i.bb = add i64 %.neg4.i, %..i
   %i.bc = add i64 %reass.add, %i.ay
   %i.bd = sub i64 %i.bb, %i.bc                    ; 4 uses
@@ -311,16 +306,13 @@ bb.q:                                             ; preds = %bb.l
   tail call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef %i.bd, i64 noundef %.sroa.7136.0.copyload, i64 noundef %.sroa.7136.0.copyload, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @14) #16, !noalias !63
   unreachable
 
-.loopexit:                                        ; preds = %.lr.ph.i.i, %.lr.ph.i.i.1, %.lr.ph.i.i.2, %.lr.ph.i.i.3, %.lr.ph.i.i.4, %.lr.ph.i.i.5, %.lr.ph.i.i.6, %.lr.ph.i.i.7, %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit..loopexit_crit_edge
-  %.pre-phi351 = phi i8 [ %.pre350, %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit..loopexit_crit_edge ], [ %3, %.lr.ph.i.i.7 ], [ %3, %.lr.ph.i.i.6 ], [ %3, %.lr.ph.i.i.5 ], [ %3, %.lr.ph.i.i.4 ], [ %3, %.lr.ph.i.i.3 ], [ %3, %.lr.ph.i.i.2 ], [ %3, %.lr.ph.i.i.1 ], [ %3, %.lr.ph.i.i ] ; 3 uses
-  %.sroa.0.0.i31 = phi i64 [ 0, %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit..loopexit_crit_edge ], [ %i.bi, %.lr.ph.i.i ], [ %i.bo, %.lr.ph.i.i.1 ], [ %i.bu, %.lr.ph.i.i.2 ], [ %i.ca, %.lr.ph.i.i.3 ], [ %i.cg, %.lr.ph.i.i.4 ], [ %i.cm, %.lr.ph.i.i.5 ], [ %i.cs, %.lr.ph.i.i.6 ], [ %i.cy, %.lr.ph.i.i.7 ]
-  %i.cz = zext nneg i8 %.pre-phi351 to i64        ; 5 uses
-  %.neg3.i = select i1 %i.ao, i64 -2, i64 -1
+.loopexit:                                        ; preds = %.lr.ph.i.i, %.lr.ph.i.i.1, %.lr.ph.i.i.2, %.lr.ph.i.i.3, %.lr.ph.i.i.4, %.lr.ph.i.i.5, %.lr.ph.i.i.6, %.lr.ph.i.i.7, %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit
+  %.sroa.0.0.i31 = phi i64 [ 0, %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit ], [ %i.bi, %.lr.ph.i.i ], [ %i.bo, %.lr.ph.i.i.1 ], [ %i.bu, %.lr.ph.i.i.2 ], [ %i.ca, %.lr.ph.i.i.3 ], [ %i.cg, %.lr.ph.i.i.4 ], [ %i.cm, %.lr.ph.i.i.5 ], [ %i.cs, %.lr.ph.i.i.6 ], [ %i.cy, %.lr.ph.i.i.7 ]
+  %i.cz = zext nneg i8 %.pre350 to i64            ; 5 uses
   %.neg157 = sub i64 %.sroa.9138.0.copyload, %.sroa.11140.0.copyload
   %.neg159 = add i64 %.neg157, %.sroa.01.0.neg.i
-  %i.da = add i64 %.neg159, %.neg3.i
-  %.neg = xor i64 %.sroa.0132.0.copyload, -1
-  %.neg264 = mul i64 %.neg, %i.cz
+  %i.da = add i64 %.neg159, %..i
+  %.neg264 = mul i64 %2, %i.cz
   %i.db = add i64 %.neg264, %i.da                 ; 4 uses
   %i.dc = icmp ugt i64 %i.db, %.sroa.7136.0.copyload
   br i1 %i.dc, label %bb.v, label %bb.r, !prof !11
@@ -328,7 +320,7 @@ bb.q:                                             ; preds = %bb.l
 bb.r:                                             ; preds = %.loopexit
   %i.dd = getelementptr inbounds nuw i8, ptr %.sroa.6135.0.copyload, i64 %i.db ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !64)
-  %i.de = add nsw i8 %.pre-phi351, -1
+  %i.de = add nsw i8 %.pre350, -1
   %or.cond.i.i33 = icmp ult i8 %i.de, 8
   br i1 %or.cond.i.i33, label %bb.t, label %bb.s, !prof !12
 
@@ -343,7 +335,7 @@ bb.t:                                             ; preds = %bb.r
 
 .lr.ph.preheader.i.i35:                           ; preds = %bb.t
   %xtraiter = and i64 %i.cz, 3                    ; 3 uses
-  %i.dg = add nsw i8 %.pre-phi351, -1
+  %i.dg = add nsw i8 %.pre350, -1
   %i.dh = icmp ult i8 %i.dg, 3
   br i1 %i.dh, label %.lr.ph.i.i36.epil.preheader, label %.lr.ph.preheader.i.i35.new
 
@@ -746,15 +738,15 @@ bb.c:                                             ; preds = %bb.a
   %i.i = load i64, ptr %i.h, align 8, !noundef !6
   %i.j = and i8 %.0.val, 63
   %i.k = icmp eq i8 %i.j, 0
+  %. = sext i1 %i.k to i64
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.m = load i64, ptr %i.l, align 8, !noundef !6
   %i.n = icmp ugt i64 %i.m, 1
   %i.o = icmp ugt i64 %i.b, 32
   %or.cond = and i1 %i.o, %i.n
-  %.sroa.02.0.neg = select i1 %or.cond, i64 -256, i64 0
+  %.sroa.02.0.neg = select i1 %or.cond, i64 -257, i64 -1
   %i.p = mul i64 %1, %i.g
-  %.neg3 = select i1 %i.k, i64 -2, i64 -1
-  %i.q = add i64 %.neg3, %i.i
+  %i.q = add i64 %i.i, %.
   %i.r = add i64 %i.b, %i.g
   %i.s = add i64 %i.r, %i.p
   %i.t = sub i64 %i.q, %i.s
@@ -960,7 +952,7 @@ _RNvMs7_NtCsjsNuU4yXw23_3fst3rawNtB5_5Bound11exceeded_by.exit.i: ; preds = %bb.d
   %i.am = icmp samesign ult i64 %i.ah, 115292150460684699
   call void @llvm.assume(i1 %i.am)
   %i.an = getelementptr inbounds nuw [80 x i8], ptr %i.al, i64 %i.ai ; 12 uses
-  %.sroa.0118.0.copyload.i = load i64, ptr %i.an, align 8, !noalias !142 ; 7 uses
+  %.sroa.0118.0.copyload.i = load i64, ptr %i.an, align 8, !noalias !142 ; 6 uses
   %.sroa.4119.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.an, i64 8
   %.sroa.4119.0.copyload.i = load i64, ptr %.sroa.4119.0..sroa_idx.i, align 8, !noalias !142 ; 2 uses
   %.sroa.5120.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.an, i64 16
@@ -981,7 +973,7 @@ _RNvMs7_NtCsjsNuU4yXw23_3fst3rawNtB5_5Bound11exceeded_by.exit.i: ; preds = %bb.d
   %.sroa.13128.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.an, i64 73
   %.sroa.13128.0.copyload.i = load i8, ptr %.sroa.13128.0..sroa_idx.i, align 1, !noalias !142 ; 4 uses
   %.sroa.14129.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.an, i64 74
-  %.sroa.14129.0.copyload.i = load i8, ptr %.sroa.14129.0..sroa_idx.i, align 2, !noalias !142 ; 6 uses
+  %.sroa.14129.0.copyload.i = load i8, ptr %.sroa.14129.0..sroa_idx.i, align 2, !noalias !142 ; 5 uses
   %.sroa.15130.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.an, i64 75
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.51.i, ptr noundef nonnull align 1 dereferenceable(5) %.sroa.15130.0..sroa_idx.i, i64 5, i1 false), !noalias !142
   %.not.i = icmp ult i64 %.sroa.0118.0.copyload.i, %.sroa.10125.0.copyload.i
@@ -1008,14 +1000,14 @@ bb.g:                                             ; preds = %bb.e
 
 bb.h:                                             ; preds = %bb.e
   %i.ar = and i8 %.sroa.13128.0.copyload.i, 63
-  %i.as = icmp eq i8 %i.ar, 0                     ; 2 uses
-  %..i.i = sext i1 %i.as to i64                   ; 2 uses
+  %i.as = icmp eq i8 %i.ar, 0
+  %..i.i = sext i1 %i.as to i64                   ; 3 uses
   %i.at = icmp ugt i64 %.sroa.7122.0.copyload.i, 1
   %i.au = icmp ugt i64 %.sroa.10125.0.copyload.i, 32
-  %or.cond.i.i = and i1 %i.at, %i.au              ; 2 uses
-  %.sroa.01.0.neg.i.i = select i1 %or.cond.i.i, i64 -256, i64 0 ; 2 uses
-  %reass.sub = sub i64 %.sroa.8123.0.copyload.i, %.sroa.0118.0.copyload.i
-  %i.av = add i64 %reass.sub, -2
+  %or.cond.i.i = and i1 %i.at, %i.au
+  %.sroa.01.0.neg.i.i = select i1 %or.cond.i.i, i64 -257, i64 -1 ; 3 uses
+  %2 = xor i64 %.sroa.0118.0.copyload.i, -1       ; 2 uses
+  %i.av = add i64 %.sroa.8123.0.copyload.i, %2
   %i.aw = add i64 %i.av, %.sroa.01.0.neg.i.i
   %i.ax = add i64 %i.aw, %..i.i                   ; 3 uses
   %i.ay = icmp ult i64 %i.ax, %.sroa.6121.0.copyload.i
@@ -1028,22 +1020,17 @@ _RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit.i: ; pred
   %i.bb = and i8 %.sroa.14129.0.copyload.i, 15    ; 10 uses
   %i.bc = zext nneg i8 %i.bb to i64               ; 4 uses
   %i.bd = icmp eq i8 %i.bb, 0
-  br i1 %i.bd, label %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit..loopexit_crit_edge.i, label %bb.i
-
-_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit..loopexit_crit_edge.i: ; preds = %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit.i
-  %.pre333.i = lshr exact i8 %.sroa.14129.0.copyload.i, 4
-  br label %.loopexit.i
+  %.pre333.i = lshr i8 %.sroa.14129.0.copyload.i, 4 ; 4 uses
+  br i1 %i.bd, label %.loopexit.i, label %bb.i
 
 bb.i:                                             ; preds = %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit.i
-  %2 = select i1 %or.cond.i.i, i64 -257, i64 -1
-  %3 = lshr i8 %.sroa.14129.0.copyload.i, 4       ; 9 uses
-  %narrow.i.i = add nuw nsw i8 %3, 1
+  %narrow.i.i = add nuw nsw i8 %.pre333.i, 1
   %i.be = zext nneg i8 %narrow.i.i to i64
   %.neg1.i.neg.i.neg = mul i64 %.sroa.0118.0.copyload.i, %i.bc
   %.neg2.i.neg.i.neg = mul i64 %.sroa.10125.0.copyload.i, %i.be
   %reass.add = add i64 %.neg2.i.neg.i.neg, %.neg1.i.neg.i.neg
-  %.neg37 = add i64 %2, %.sroa.8123.0.copyload.i
-  %.neg4.i.i = add i64 %.neg37, %..i.i
+  %.neg37 = add nsw i64 %.sroa.01.0.neg.i.i, %..i.i
+  %.neg4.i.i = add i64 %.neg37, %.sroa.8123.0.copyload.i
   %i.bf = add i64 %reass.add, %i.bc
   %i.bg = sub i64 %.neg4.i.i, %i.bf               ; 4 uses
   %i.bh = icmp ugt i64 %i.bg, %.sroa.6121.0.copyload.i
@@ -1127,23 +1114,20 @@ bb.k:                                             ; preds = %bb.j
   %i.db = or i64 %i.da, %i.cv
   br label %.loopexit.i
 
-.loopexit.i:                                      ; preds = %.lr.ph.i.i.i, %.lr.ph.i.i.i.1, %.lr.ph.i.i.i.2, %.lr.ph.i.i.i.3, %.lr.ph.i.i.i.4, %.lr.ph.i.i.i.5, %.lr.ph.i.i.i.6, %.lr.ph.i.i.i.7, %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit..loopexit_crit_edge.i
-  %.pre-phi334.i = phi i8 [ %.pre333.i, %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit..loopexit_crit_edge.i ], [ %3, %.lr.ph.i.i.i.7 ], [ %3, %.lr.ph.i.i.i.6 ], [ %3, %.lr.ph.i.i.i.5 ], [ %3, %.lr.ph.i.i.i.4 ], [ %3, %.lr.ph.i.i.i.3 ], [ %3, %.lr.ph.i.i.i.2 ], [ %3, %.lr.ph.i.i.i.1 ], [ %3, %.lr.ph.i.i.i ] ; 3 uses
-  %.sroa.0.0.i23.i = phi i64 [ 0, %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit..loopexit_crit_edge.i ], [ %i.bl, %.lr.ph.i.i.i ], [ %i.br, %.lr.ph.i.i.i.1 ], [ %i.bx, %.lr.ph.i.i.i.2 ], [ %i.cd, %.lr.ph.i.i.i.3 ], [ %i.cj, %.lr.ph.i.i.i.4 ], [ %i.cp, %.lr.ph.i.i.i.5 ], [ %i.cv, %.lr.ph.i.i.i.6 ], [ %i.db, %.lr.ph.i.i.i.7 ]
-  %i.dc = zext nneg i8 %.pre-phi334.i to i64      ; 5 uses
-  %.neg3.i.i = select i1 %i.as, i64 -2, i64 -1
+.loopexit.i:                                      ; preds = %.lr.ph.i.i.i, %.lr.ph.i.i.i.1, %.lr.ph.i.i.i.2, %.lr.ph.i.i.i.3, %.lr.ph.i.i.i.4, %.lr.ph.i.i.i.5, %.lr.ph.i.i.i.6, %.lr.ph.i.i.i.7, %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit.i
+  %.sroa.0.0.i23.i = phi i64 [ 0, %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit.i ], [ %i.bl, %.lr.ph.i.i.i ], [ %i.br, %.lr.ph.i.i.i.1 ], [ %i.bx, %.lr.ph.i.i.i.2 ], [ %i.cd, %.lr.ph.i.i.i.3 ], [ %i.cj, %.lr.ph.i.i.i.4 ], [ %i.cp, %.lr.ph.i.i.i.5 ], [ %i.cv, %.lr.ph.i.i.i.6 ], [ %i.db, %.lr.ph.i.i.i.7 ]
+  %i.dc = zext nneg i8 %.pre333.i to i64          ; 5 uses
   %.neg141.i = sub i64 %.sroa.8123.0.copyload.i, %.sroa.10125.0.copyload.i
   %.neg143.i = add i64 %.neg141.i, %.sroa.01.0.neg.i.i
-  %i.dd = add i64 %.neg143.i, %.neg3.i.i
-  %.neg.i = xor i64 %.sroa.0118.0.copyload.i, -1
-  %.neg247.i = mul i64 %i.dc, %.neg.i
+  %i.dd = add i64 %.neg143.i, %..i.i
+  %.neg247.i = mul i64 %i.dc, %2
   %i.de = add i64 %i.dd, %.neg247.i               ; 4 uses
   %i.df = icmp ugt i64 %i.de, %.sroa.6121.0.copyload.i
   br i1 %i.df, label %.invoke335, label %bb.l, !prof !11
 
 bb.l:                                             ; preds = %.loopexit.i
   %i.dg = getelementptr inbounds nuw i8, ptr %.sroa.5120.0.copyload.i, i64 %i.de ; 2 uses
-  %i.dh = add nsw i8 %.pre-phi334.i, -1
+  %i.dh = add nsw i8 %.pre333.i, -1
   %or.cond.i.i25.i = icmp ult i8 %i.dh, 8
   br i1 %or.cond.i.i25.i, label %bb.m, label %.invoke, !prof !12
 
@@ -1154,7 +1138,7 @@ bb.m:                                             ; preds = %bb.l
 
 .lr.ph.preheader.i.i27.i:                         ; preds = %bb.m
   %xtraiter = and i64 %i.dc, 3                    ; 3 uses
-  %i.dj = add nsw i8 %.pre-phi334.i, -1
+  %i.dj = add nsw i8 %.pre333.i, -1
   %i.dk = icmp ult i8 %i.dj, 3
   br i1 %i.dk, label %.lr.ph.i.i28.i.epil.preheader, label %.lr.ph.preheader.i.i27.i.new
 
@@ -1557,20 +1541,20 @@ bb.j:                                             ; preds = %bb.h
 
 bb.k:                                             ; preds = %bb.h
   %i.bn = load i8, ptr %i.au, align 1, !alias.scope !239, !noalias !238, !noundef !6
-  %i.bo = load i64, ptr %i.av, align 8, !alias.scope !240, !noalias !238, !noundef !6 ; 3 uses
+  %i.bo = load i64, ptr %i.av, align 8, !alias.scope !240, !noalias !238, !noundef !6
   %i.bp = and i8 %i.bn, 63
-  %i.bq = icmp eq i8 %i.bp, 0                     ; 2 uses
-  %..i.i = sext i1 %i.bq to i64                   ; 2 uses
+  %i.bq = icmp eq i8 %i.bp, 0
+  %..i.i = sext i1 %i.bq to i64
   %i.br = load i64, ptr %i.aw, align 8, !alias.scope !240, !noalias !238, !noundef !6
   %i.bs = load i64, ptr %i.ax, align 8, !alias.scope !240, !noalias !238, !noundef !6 ; 4 uses
   %i.bt = icmp ugt i64 %i.br, 1
   %i.bu = icmp ugt i64 %i.bs, 32
-  %or.cond.i.i = and i1 %i.bt, %i.bu              ; 2 uses
-  %.sroa.01.0.neg.i.i = select i1 %or.cond.i.i, i64 -256, i64 0 ; 2 uses
-  %reass.sub = sub i64 %i.bo, %i.bi
-  %i.bv = add i64 %reass.sub, -2
-  %i.bw = add i64 %i.bv, %..i.i
-  %i.bx = add i64 %i.bw, %.sroa.01.0.neg.i.i      ; 2 uses
+  %or.cond.i.i = and i1 %i.bt, %i.bu
+  %.sroa.01.0.neg.i.i = select i1 %or.cond.i.i, i64 -257, i64 -1
+  %6 = xor i64 %i.bi, -1
+  %i.bv = add i64 %i.bo, %..i.i
+  %i.bw = add i64 %.sroa.01.0.neg.i.i, %i.bv      ; 3 uses
+  %i.bx = add i64 %i.bw, %6                       ; 2 uses
   %i.by = load i64, ptr %i.ay, align 8, !alias.scope !240, !noalias !238, !noundef !6 ; 10 uses
   %i.bz = icmp ult i64 %i.bx, %i.by
   br i1 %i.bz, label %.noexc52.i, label %.invoke794.i
@@ -1585,17 +1569,14 @@ bb.k:                                             ; preds = %bb.h
   br i1 %i.ce, label %.noexc53.i, label %bb.l
 
 bb.l:                                             ; preds = %.noexc52.i
-  %6 = select i1 %or.cond.i.i, i64 -257, i64 -1
   %i.cf = lshr i8 %i.cb, 4
   %narrow.i.i = add nuw nsw i8 %i.cf, 1
   %i.cg = zext nneg i8 %narrow.i.i to i64
   %.neg1.i.neg.i.neg = mul i64 %i.bi, %i.cd
   %.neg2.i.neg.i.neg = mul i64 %i.bs, %i.cg
-  %reass.add = add i64 %.neg2.i.neg.i.neg, %.neg1.i.neg.i.neg
-  %.neg15 = add i64 %i.bo, %..i.i
-  %.neg4.i.i = add i64 %.neg15, %6
-  %i.ch = add i64 %reass.add, %i.cd
-  %i.ci = sub i64 %.neg4.i.i, %i.ch               ; 4 uses
+  %.neg4.i.i = add i64 %.neg2.i.neg.i.neg, %.neg1.i.neg.i.neg
+  %i.ch = add i64 %.neg4.i.i, %i.cd
+  %i.ci = sub i64 %i.bw, %i.ch                    ; 4 uses
   %i.cj = icmp ugt i64 %i.ci, %i.by
   br i1 %i.cj, label %.invoke.i, label %bb.m, !prof !11
 
@@ -1687,12 +1668,9 @@ bb.o:                                             ; preds = %.noexc53.i
   %i.ef = lshr i8 %i.cb, 4                        ; 3 uses
   %i.eg = zext nneg i8 %i.ef to i64               ; 6 uses
   %i.eh = mul i64 %i.bi, %i.eg
-  %.neg3.i.i = select i1 %i.bq, i64 -2, i64 -1
-  %.neg18 = add i64 %.neg3.i.i, %i.bo
-  %7 = add i64 %.neg18, %.sroa.01.0.neg.i.i
   %i.ei = add i64 %i.bs, %i.eg
   %i.ej = add i64 %i.ei, %i.eh
-  %i.ek = sub i64 %7, %i.ej                       ; 4 uses
+  %i.ek = sub i64 %i.bw, %i.ej                    ; 4 uses
   %i.el = icmp ugt i64 %i.ek, %i.by
   br i1 %i.el, label %.invoke.i, label %bb.p, !prof !11
 
@@ -2095,7 +2073,7 @@ bb.al:                                            ; preds = %bb.ak
   %.sroa.17.0..sroa_idx.i = getelementptr i8, ptr %i.md, i64 -48
   %.sroa.17.0.copyload.i = load i64, ptr %.sroa.17.0..sroa_idx.i, align 8, !noalias !237
   %.sroa.20.0..sroa_idx.i = getelementptr i8, ptr %i.md, i64 -40
-  %.sroa.20.0.copyload.i = load i64, ptr %.sroa.20.0..sroa_idx.i, align 8, !noalias !237 ; 7 uses
+  %.sroa.20.0.copyload.i = load i64, ptr %.sroa.20.0..sroa_idx.i, align 8, !noalias !237 ; 6 uses
   %.sroa.27.0..sroa_idx.i = getelementptr i8, ptr %i.md, i64 -32
   %.sroa.27.0.copyload.i = load i64, ptr %.sroa.27.0..sroa_idx.i, align 8, !noalias !237 ; 3 uses
   %.sroa.30.0..sroa_idx.i = getelementptr i8, ptr %i.md, i64 -24
@@ -2130,14 +2108,13 @@ bb.an:                                            ; preds = %bb.al
 
 bb.ao:                                            ; preds = %bb.al
   %i.mk = and i8 %.sroa.34.0.copyload.i, 63
-  %i.ml = icmp eq i8 %i.mk, 0                     ; 2 uses
-  %..i136.i = sext i1 %i.ml to i64                ; 2 uses
+  %i.ml = icmp eq i8 %i.mk, 0
+  %..i136.i = sext i1 %i.ml to i64                ; 3 uses
   %i.mm = icmp ugt i64 %.sroa.17.0.copyload.i, 1
   %i.mn = icmp ugt i64 %.sroa.30.0.copyload.i, 32
-  %or.cond.i137.i = and i1 %i.mm, %i.mn           ; 2 uses
-  %.sroa.01.0.neg.i138.i = select i1 %or.cond.i137.i, i64 -256, i64 0 ; 2 uses
-  %8 = add i64 %.sroa.20.0.copyload.i, -1
-  %reass.sub448.i = add i64 %8, %.sroa.01.0.neg.i138.i
+  %or.cond.i137.i = and i1 %i.mm, %i.mn
+  %.sroa.01.0.neg.i138.i = select i1 %or.cond.i137.i, i64 -257, i64 -1 ; 2 uses
+  %reass.sub448.i = add i64 %.sroa.01.0.neg.i138.i, %.sroa.20.0.copyload.i ; 2 uses
   %i.mo = sub i64 %reass.sub448.i, %i.mg
   %i.mp = add i64 %i.mo, %..i136.i                ; 2 uses
   %i.mq = icmp ult i64 %i.mp, %.sroa.10233.0.copyload.i
@@ -2151,16 +2128,14 @@ bb.ao:                                            ; preds = %bb.al
   br i1 %i.mt, label %.noexc42.i, label %bb.ap
 
 bb.ap:                                            ; preds = %.noexc.i
-  %9 = select i1 %or.cond.i137.i, i64 -257, i64 -1
   %i.mu = lshr i8 %.sroa.37.0.copyload.i, 4
   %narrow.i144.i = add nuw nsw i8 %i.mu, 1
   %i.mv = zext nneg i8 %narrow.i144.i to i64
   %.neg1.i145.neg.i.neg = mul i64 %i.mh, %i.ms
   %.neg2.i146.neg.i.neg = mul i64 %.sroa.30.0.copyload.i, %i.mv
-  %reass.add24 = add i64 %.neg2.i146.neg.i.neg, %.neg1.i145.neg.i.neg
-  %.neg23 = add i64 %9, %.sroa.20.0.copyload.i
-  %.neg4.i148.i = add i64 %.neg23, %..i136.i
-  %i.mw = add i64 %reass.add24, %i.ms
+  %.neg23 = add i64 %.neg2.i146.neg.i.neg, %.neg1.i145.neg.i.neg
+  %.neg4.i148.i = add i64 %reass.sub448.i, %..i136.i
+  %i.mw = add i64 %.neg23, %i.ms
   %i.mx = sub i64 %.neg4.i148.i, %i.mw            ; 3 uses
   %i.my = icmp ugt i64 %i.mx, %.sroa.10233.0.copyload.i
   br i1 %i.my, label %.invoke.i, label %bb.aq, !prof !11
@@ -2181,10 +2156,9 @@ bb.ar:                                            ; preds = %bb.aq
 bb.as:                                            ; preds = %.noexc42.i
   %i.nb = lshr i8 %.sroa.37.0.copyload.i, 4       ; 3 uses
   %i.nc = zext nneg i8 %i.nb to i64               ; 5 uses
-  %.neg3.i163.i = select i1 %i.ml, i64 -2, i64 -1
   %.neg300.i = sub i64 %.sroa.20.0.copyload.i, %.sroa.30.0.copyload.i
   %.neg302.i = add i64 %.neg300.i, %.sroa.01.0.neg.i138.i
-  %i.nd = add i64 %.neg302.i, %.neg3.i163.i
+  %i.nd = add i64 %.neg302.i, %..i136.i
   %i.ne = mul i64 %i.mg, %i.nc
   %i.nf = sub i64 %i.nd, %i.ne                    ; 4 uses
   %i.ng = icmp ugt i64 %i.nf, %.sroa.10233.0.copyload.i
@@ -2587,20 +2561,20 @@ bb.j:                                             ; preds = %bb.h
 
 bb.k:                                             ; preds = %bb.h
   %i.bl = load i8, ptr %i.as, align 1, !alias.scope !329, !noalias !328, !noundef !6
-  %i.bm = load i64, ptr %i.at, align 8, !alias.scope !330, !noalias !328, !noundef !6 ; 3 uses
+  %i.bm = load i64, ptr %i.at, align 8, !alias.scope !330, !noalias !328, !noundef !6
   %i.bn = and i8 %i.bl, 63
-  %i.bo = icmp eq i8 %i.bn, 0                     ; 2 uses
-  %..i.i = sext i1 %i.bo to i64                   ; 2 uses
+  %i.bo = icmp eq i8 %i.bn, 0
+  %..i.i = sext i1 %i.bo to i64
   %i.bp = load i64, ptr %i.au, align 8, !alias.scope !330, !noalias !328, !noundef !6
   %i.bq = load i64, ptr %i.av, align 8, !alias.scope !330, !noalias !328, !noundef !6 ; 4 uses
   %i.br = icmp ugt i64 %i.bp, 1
   %i.bs = icmp ugt i64 %i.bq, 32
-  %or.cond.i.i = and i1 %i.br, %i.bs              ; 2 uses
-  %.sroa.01.0.neg.i.i = select i1 %or.cond.i.i, i64 -256, i64 0 ; 2 uses
-  %reass.sub = sub i64 %i.bm, %i.bg
-  %i.bt = add i64 %reass.sub, -2
-  %i.bu = add i64 %i.bt, %..i.i
-  %i.bv = add i64 %i.bu, %.sroa.01.0.neg.i.i      ; 2 uses
+  %or.cond.i.i = and i1 %i.br, %i.bs
+  %.sroa.01.0.neg.i.i = select i1 %or.cond.i.i, i64 -257, i64 -1
+  %4 = xor i64 %i.bg, -1
+  %i.bt = add i64 %i.bm, %..i.i
+  %i.bu = add i64 %.sroa.01.0.neg.i.i, %i.bt      ; 3 uses
+  %i.bv = add i64 %i.bu, %4                       ; 2 uses
   %i.bw = load i64, ptr %i.aw, align 8, !alias.scope !330, !noalias !328, !noundef !6 ; 10 uses
   %i.bx = icmp ult i64 %i.bv, %i.bw
   br i1 %i.bx, label %.noexc48.i, label %.invoke714.i
@@ -2615,17 +2589,14 @@ bb.k:                                             ; preds = %bb.h
   br i1 %i.cc, label %.noexc49.i, label %bb.l
 
 bb.l:                                             ; preds = %.noexc48.i
-  %4 = select i1 %or.cond.i.i, i64 -257, i64 -1
   %i.cd = lshr i8 %i.bz, 4
   %narrow.i.i = add nuw nsw i8 %i.cd, 1
   %i.ce = zext nneg i8 %narrow.i.i to i64
   %.neg1.i.neg.i.neg = mul i64 %i.bg, %i.cb
   %.neg2.i.neg.i.neg = mul i64 %i.bq, %i.ce
-  %reass.add = add i64 %.neg2.i.neg.i.neg, %.neg1.i.neg.i.neg
-  %.neg15 = add i64 %i.bm, %..i.i
-  %.neg4.i.i = add i64 %.neg15, %4
-  %i.cf = add i64 %reass.add, %i.cb
-  %i.cg = sub i64 %.neg4.i.i, %i.cf               ; 4 uses
+  %.neg4.i.i = add i64 %.neg2.i.neg.i.neg, %.neg1.i.neg.i.neg
+  %i.cf = add i64 %.neg4.i.i, %i.cb
+  %i.cg = sub i64 %i.bu, %i.cf                    ; 4 uses
   %i.ch = icmp ugt i64 %i.cg, %i.bw
   br i1 %i.ch, label %.invoke.i, label %bb.m, !prof !11
 
@@ -2717,12 +2688,9 @@ bb.o:                                             ; preds = %.noexc49.i
   %i.ed = lshr i8 %i.bz, 4                        ; 3 uses
   %i.ee = zext nneg i8 %i.ed to i64               ; 6 uses
   %i.ef = mul i64 %i.bg, %i.ee
-  %.neg3.i.i = select i1 %i.bo, i64 -2, i64 -1
-  %.neg18 = add i64 %.neg3.i.i, %i.bm
-  %5 = add i64 %.neg18, %.sroa.01.0.neg.i.i
   %i.eg = add i64 %i.bq, %i.ee
   %i.eh = add i64 %i.eg, %i.ef
-  %i.ei = sub i64 %5, %i.eh                       ; 4 uses
+  %i.ei = sub i64 %i.bu, %i.eh                    ; 4 uses
   %i.ej = icmp ugt i64 %i.ei, %i.bw
   br i1 %i.ej, label %.invoke.i, label %bb.p, !prof !11
 
@@ -3125,7 +3093,7 @@ bb.ak:                                            ; preds = %bb.aj
   %.sroa.17.0..sroa_idx.i = getelementptr i8, ptr %i.lw, i64 -48
   %.sroa.17.0.copyload.i = load i64, ptr %.sroa.17.0..sroa_idx.i, align 8, !noalias !327
   %.sroa.20.0..sroa_idx.i = getelementptr i8, ptr %i.lw, i64 -40
-  %.sroa.20.0.copyload.i = load i64, ptr %.sroa.20.0..sroa_idx.i, align 8, !noalias !327 ; 7 uses
+  %.sroa.20.0.copyload.i = load i64, ptr %.sroa.20.0..sroa_idx.i, align 8, !noalias !327 ; 6 uses
   %.sroa.27.0..sroa_idx.i = getelementptr i8, ptr %i.lw, i64 -32
   %.sroa.27.0.copyload.i = load i64, ptr %.sroa.27.0..sroa_idx.i, align 8, !noalias !327 ; 3 uses
   %.sroa.30.0..sroa_idx.i = getelementptr i8, ptr %i.lw, i64 -24
@@ -3160,14 +3128,13 @@ bb.am:                                            ; preds = %bb.ak
 
 bb.an:                                            ; preds = %bb.ak
   %i.md = and i8 %.sroa.34.0.copyload.i, 63
-  %i.me = icmp eq i8 %i.md, 0                     ; 2 uses
-  %..i128.i = sext i1 %i.me to i64                ; 2 uses
+  %i.me = icmp eq i8 %i.md, 0
+  %..i128.i = sext i1 %i.me to i64                ; 3 uses
   %i.mf = icmp ugt i64 %.sroa.17.0.copyload.i, 1
   %i.mg = icmp ugt i64 %.sroa.30.0.copyload.i, 32
-  %or.cond.i129.i = and i1 %i.mf, %i.mg           ; 2 uses
-  %.sroa.01.0.neg.i130.i = select i1 %or.cond.i129.i, i64 -256, i64 0 ; 2 uses
-  %6 = add i64 %.sroa.20.0.copyload.i, -1
-  %reass.sub412.i = add i64 %6, %.sroa.01.0.neg.i130.i
+  %or.cond.i129.i = and i1 %i.mf, %i.mg
+  %.sroa.01.0.neg.i130.i = select i1 %or.cond.i129.i, i64 -257, i64 -1 ; 2 uses
+  %reass.sub412.i = add i64 %.sroa.01.0.neg.i130.i, %.sroa.20.0.copyload.i ; 2 uses
   %i.mh = sub i64 %reass.sub412.i, %i.lz
   %i.mi = add i64 %i.mh, %..i128.i                ; 2 uses
   %i.mj = icmp ult i64 %i.mi, %.sroa.10222.0.copyload.i
@@ -3181,16 +3148,14 @@ bb.an:                                            ; preds = %bb.ak
   br i1 %i.mm, label %.noexc38.i, label %bb.ao
 
 bb.ao:                                            ; preds = %.noexc.i
-  %7 = select i1 %or.cond.i129.i, i64 -257, i64 -1
   %i.mn = lshr i8 %.sroa.37.0.copyload.i, 4
   %narrow.i136.i = add nuw nsw i8 %i.mn, 1
   %i.mo = zext nneg i8 %narrow.i136.i to i64
   %.neg1.i137.neg.i.neg = mul i64 %i.ma, %i.ml
   %.neg2.i138.neg.i.neg = mul i64 %.sroa.30.0.copyload.i, %i.mo
-  %reass.add24 = add i64 %.neg2.i138.neg.i.neg, %.neg1.i137.neg.i.neg
-  %.neg23 = add i64 %7, %.sroa.20.0.copyload.i
-  %.neg4.i140.i = add i64 %.neg23, %..i128.i
-  %i.mp = add i64 %reass.add24, %i.ml
+  %.neg23 = add i64 %.neg2.i138.neg.i.neg, %.neg1.i137.neg.i.neg
+  %.neg4.i140.i = add i64 %reass.sub412.i, %..i128.i
+  %i.mp = add i64 %.neg23, %i.ml
   %i.mq = sub i64 %.neg4.i140.i, %i.mp            ; 3 uses
   %i.mr = icmp ugt i64 %i.mq, %.sroa.10222.0.copyload.i
   br i1 %i.mr, label %.invoke.i, label %bb.ap, !prof !11
@@ -3211,10 +3176,9 @@ bb.aq:                                            ; preds = %bb.ap
 bb.ar:                                            ; preds = %.noexc38.i
   %i.mu = lshr i8 %.sroa.37.0.copyload.i, 4       ; 3 uses
   %i.mv = zext nneg i8 %i.mu to i64               ; 5 uses
-  %.neg3.i155.i = select i1 %i.me, i64 -2, i64 -1
   %.neg288.i = sub i64 %.sroa.20.0.copyload.i, %.sroa.30.0.copyload.i
   %.neg290.i = add i64 %.neg288.i, %.sroa.01.0.neg.i130.i
-  %i.mw = add i64 %.neg290.i, %.neg3.i155.i
+  %i.mw = add i64 %.neg290.i, %..i128.i
   %i.mx = mul i64 %i.lz, %i.mv
   %i.my = sub i64 %i.mw, %i.mx                    ; 4 uses
   %i.mz = icmp ugt i64 %i.my, %.sroa.10222.0.copyload.i
@@ -3617,7 +3581,7 @@ bb.e:                                             ; preds = %bb.b
   %i.m = load i8, ptr %i.j, align 1, !alias.scope !383, !noundef !6 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !384)
   %i.n = getelementptr inbounds nuw i8, ptr %i.g, i64 24
-  %i.o = load i64, ptr %i.n, align 8, !alias.scope !384, !noundef !6 ; 2 uses
+  %i.o = load i64, ptr %i.n, align 8, !alias.scope !384, !noundef !6
   %i.p = and i8 %i.m, 63
   %i.q = icmp eq i8 %i.p, 0
   %..i = sext i1 %i.q to i64                      ; 2 uses
@@ -3627,12 +3591,12 @@ bb.e:                                             ; preds = %bb.b
   %i.u = load i64, ptr %i.t, align 8, !alias.scope !384, !noundef !6 ; 2 uses
   %i.v = icmp ugt i64 %i.s, 1
   %i.w = icmp ugt i64 %i.u, 32
-  %or.cond.i = and i1 %i.v, %i.w                  ; 2 uses
-  %.sroa.01.0.neg.i.a = select i1 %or.cond.i, i64 -256, i64 0
-  %reass.sub = sub i64 %i.o, %i.b
-  %i.x = add i64 %reass.sub, -2
-  %i.y = add i64 %i.x, %..i
-  %i.z = add i64 %i.y, %.sroa.01.0.neg.i.a        ; 3 uses
+  %or.cond.i = and i1 %i.v, %i.w
+  %.sroa.01.0.neg.i.a = select i1 %or.cond.i, i64 -257, i64 -1
+  %2 = xor i64 %i.b, -1
+  %i.x = add i64 %.sroa.01.0.neg.i.a, %i.o        ; 2 uses
+  %i.y = add i64 %i.x, %2
+  %i.z = add i64 %i.y, %..i                       ; 3 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.ab = load i64, ptr %i.aa, align 8, !alias.scope !384, !noundef !6 ; 6 uses
   %i.ac = icmp ult i64 %i.z, %i.ab
@@ -3655,16 +3619,14 @@ _RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit: ; preds 
   br i1 %i.ak, label %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans6output.exit, label %bb.g
 
 bb.g:                                             ; preds = %_RNvMs4_NtNtCsjsNuU4yXw23_3fst3raw4nodeNtB5_13StateAnyTrans5input.exit
-  %2 = select i1 %or.cond.i, i64 -257, i64 -1
   %i.al = lshr i8 %i.ah, 4
   %narrow.i = add nuw nsw i8 %i.al, 1
   %i.am = zext nneg i8 %narrow.i to i64
   %.neg1.i.neg = mul i64 %i.b, %i.aj
   %.neg2.i.neg = mul i64 %i.u, %i.am
-  %reass.add = add i64 %.neg2.i.neg, %.neg1.i.neg
-  %.neg4.i = add i64 %i.o, %..i
-  %i.an = add i64 %.neg4.i, %2
-  %i.ao = add i64 %reass.add, %i.aj
+  %.neg4.i = add i64 %.neg2.i.neg, %.neg1.i.neg
+  %i.an = add i64 %i.x, %..i
+  %i.ao = add i64 %.neg4.i, %i.aj
   %i.ap = sub i64 %i.an, %i.ao                    ; 4 uses
   %i.aq = icmp ugt i64 %i.ap, %i.ab
   br i1 %i.aq, label %bb.l, label %bb.h, !prof !11

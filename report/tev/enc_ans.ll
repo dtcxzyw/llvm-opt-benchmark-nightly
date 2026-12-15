@@ -205,11 +205,9 @@ bb.bw:                                            ; preds = %bb.bv, %.lr.ph128.i
   %i.pd = getelementptr inbounds nuw i8, ptr %i.a, i64 %.072127.i
   %i.pe = load i8, ptr %i.pd, align 1, !tbaa !36  ; 2 uses
   %i.pf = icmp ugt i8 %i.pe, 4
-  %15 = zext i8 %i.pe to i64
-  %16 = add nsw i64 %15, -1
-  %17 = select i1 %i.pf, i64 %16, i64 0
-  %.1.i = add nuw nsw i64 %.072127.i, 1
-  %i.pg = add nsw i64 %.1.i, %17                  ; 2 uses
+  %narrow.i = select i1 %i.pf, i8 %i.pe, i8 1
+  %15 = zext i8 %narrow.i to i64
+  %i.pg = add nuw nsw i64 %.072127.i, %15         ; 2 uses
   %i.ph = icmp ult i64 %i.pg, %i.he
   br i1 %i.ph, label %.lr.ph128.i, label %.loopexit112.i, !llvm.loop !242
 
@@ -612,11 +610,9 @@ bb.ag:                                            ; preds = %bb.af, %.lr.ph135
   %i.dr = getelementptr inbounds nuw i8, ptr %i.a, i64 %.072134
   %i.ds = load i8, ptr %i.dr, align 1, !tbaa !36  ; 2 uses
   %i.dt = icmp ugt i8 %i.ds, 4
-  %2 = zext i8 %i.ds to i64
-  %3 = add nsw i64 %2, -1
-  %4 = select i1 %i.dt, i64 %3, i64 0
-  %.1 = add nuw nsw i64 %.072134, 1
-  %i.du = add nsw i64 %.1, %4                     ; 2 uses
+  %narrow = select i1 %i.dt, i8 %i.ds, i8 1
+  %2 = zext i8 %narrow to i64
+  %i.du = add nuw nsw i64 %.072134, %2            ; 2 uses
   %i.dv = icmp ult i64 %i.du, %i.d
   br i1 %i.dv, label %.lr.ph135, label %.loopexit, !llvm.loop !367
 

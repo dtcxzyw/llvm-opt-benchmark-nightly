@@ -202,9 +202,8 @@ _ZNSt13__atomic_baseIlE21compare_exchange_weakERllSt12memory_orderS2_.exit: ; pr
   %.0131 = phi ptr [ %i.au, %bb.r ], [ null, %bb.p ] ; 2 uses
   %i.aw = and i64 %i.ap, -504
   %i.ax = icmp eq i64 %i.aw, 0
-  %i.ay = select i1 %i.ax, i64 -34, i64 -41
-  %3 = and i64 %i.ap, 159
-  %i.az = and i64 %3, %i.ay                       ; 2 uses
+  %i.ay = select i1 %i.ax, i64 158, i64 151
+  %i.az = and i64 %i.ay, %i.ap                    ; 2 uses
   %.not206 = icmp eq ptr %.0131, null
   %i.ba = ptrtoint ptr %.0131 to i64
   %i.bb = or i64 %i.az, %i.ba

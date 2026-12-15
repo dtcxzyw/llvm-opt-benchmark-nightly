@@ -170,7 +170,7 @@ bb.a:
   %i.i = shl nuw i32 1, %i.c
   %i.j = and i32 %i.h, %i.i
   %.not = icmp eq i32 %i.j, 0
-  br i1 %.not, label %1, label %bb.b
+  br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.k = zext i32 %i.c to i64
@@ -178,29 +178,22 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 1112
   %i.n = load ptr, ptr %i.m, align 8
   tail call void @qemu_set_irq(ptr noundef %i.n, i32 noundef 1) #2
-  br label %1
+  br label %bb.c
 
-1:                                                ; preds = %bb.b, %bb.a
-  %.not26 = icmp eq i32 %i.c, 4
-  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 1096
-  %3 = load i32, ptr %2, align 8                  ; 2 uses
-  br i1 %.not26, label %6, label %bb.c
-
-bb.c:                                             ; preds = %1
-  %.not27.not.a = icmp eq i32 %i.c, 0
-  %4 = select i1 %.not27.not.a, i32 0, i32 4
+bb.c:                                             ; preds = %bb.b, %bb.a
+  %.not27.not.a = icmp eq i32 %i.c, 4
+  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 1096
+  %2 = load i32, ptr %1, align 8                  ; 2 uses
+  %.not27.not = icmp eq i32 %i.c, 0
   %i.o = shl i32 %i.c, 2
-  %i.p = add i32 %4, %i.o
-  %5 = shl nuw i32 8, %i.p
-  br label %6
+  %3 = select i1 %.not27.not, i32 3, i32 7
+  %i.p = add i32 %3, %i.o
+  %.sink = select i1 %.not27.not.a, i32 22, i32 %i.p
+  %4 = lshr i32 %2, %.sink
+  %.0.in = trunc i32 %4 to i1
+  br i1 %.0.in, label %bb.d, label %bb.e
 
-6:                                                ; preds = %1, %bb.c
-  %.sink = phi i32 [ %5, %bb.c ], [ 4194304, %1 ]
-  %7 = and i32 %3, %.sink
-  %.0.not = icmp eq i32 %7, 0
-  br i1 %.0.not, label %bb.e, label %bb.d
-
-bb.d:                                             ; preds = %6
+bb.d:                                             ; preds = %bb.c
   %i.q = getelementptr inbounds nuw i8, ptr %i.b, i64 1104
   %i.r = zext i32 %i.c to i64
   %i.s = getelementptr inbounds nuw [48 x i8], ptr %i.q, i64 %i.r ; 2 uses
@@ -214,7 +207,7 @@ bb.d:                                             ; preds = %6
   tail call void @ptimer_run(ptr noundef %i.y, i32 noundef 1) #2
   br label %bb.f
 
-bb.e:                                             ; preds = %6
+bb.e:                                             ; preds = %bb.c
   %.not28.not = icmp eq i32 %i.c, 0
   %i.z = select i1 %.not28.not, i32 0, i32 4
   %i.aa = shl i32 %i.c, 2
@@ -222,7 +215,7 @@ bb.e:                                             ; preds = %6
   %i.ac = shl nuw i32 1, %i.ab
   %i.ad = xor i32 %i.ac, -1
   %i.ae = getelementptr inbounds nuw i8, ptr %i.b, i64 1096
-  %i.af = and i32 %3, %i.ad
+  %i.af = and i32 %2, %i.ad
   store i32 %i.af, ptr %i.ae, align 8
   %i.ag = zext i32 %i.c to i64
   %i.ah = getelementptr inbounds nuw [48 x i8], ptr %i.b, i64 %i.ag

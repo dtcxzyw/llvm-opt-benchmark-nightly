@@ -205,9 +205,8 @@ bb.u:                                             ; preds = %_RNvMNtNtCsf8MNnN4I
   %.sroa.3446.14.insert.ext = zext i8 %i.eg to i64
   %.sroa.3446.14.insert.shift = shl nuw nsw i64 %.sroa.3446.14.insert.ext, 48
   %.sroa.3446.12.insert.insert = or disjoint i64 %.sroa.3446.10.insert.insert, %.sroa.3446.14.insert.shift
-  %.sroa.3446.15.insert.shift = select i1 %i.el, i64 72057594037927936, i64 0
-  %.sroa.3446.14.insert.insert = or disjoint i64 %.sroa.3446.12.insert.insert, %.sroa.3446.15.insert.shift
-  %.sroa.3446.15.insert.insert = or disjoint i64 %.sroa.3446.14.insert.insert, 1
+  %.sroa.3446.15.insert.shift = select i1 %i.el, i64 72057594037927937, i64 1
+  %.sroa.3446.15.insert.insert = or disjoint i64 %.sroa.3446.12.insert.insert, %.sroa.3446.15.insert.shift
   %i.em = tail call fastcc { ptr, ptr } @_RINvNtNtCsf8MNnN4IDbl_8iced_x867decoder8table_de18box_opcode_handlerNtNtNtB4_8handlers4evex26OpCodeHandler_EVEX_Gv_W_erEB6_(ptr nonnull @_RNvMsx_NtNtNtCsf8MNnN4IDbl_8iced_x867decoder8handlers4evexNtB5_26OpCodeHandler_EVEX_Gv_W_er6decode, i64 %.sroa.3446.15.insert.insert) #45
   br label %bb.ch
 
@@ -610,9 +609,8 @@ bb.ay:                                            ; preds = %_RNvMNtNtCsf8MNnN4I
   %.sroa.3519.12.insert.ext = zext i8 %i.jl to i64
   %.sroa.3519.12.insert.shift = shl nuw nsw i64 %.sroa.3519.12.insert.ext, 32
   %.sroa.3519.10.insert.insert = or disjoint i64 %.sroa.3519.9.insert.insert, %.sroa.3519.12.insert.shift
-  %.sroa.3519.13.insert.shift = select i1 %i.jo, i64 1099511627776, i64 0
-  %.sroa.3519.12.insert.insert = or disjoint i64 %.sroa.3519.10.insert.insert, %.sroa.3519.13.insert.shift
-  %.sroa.3519.14.insert.mask = or disjoint i64 %.sroa.3519.12.insert.insert, 1
+  %.sroa.3519.13.insert.shift = select i1 %i.jo, i64 1099511627777, i64 1
+  %.sroa.3519.14.insert.mask = or disjoint i64 %.sroa.3519.10.insert.insert, %.sroa.3519.13.insert.shift
   %i.jp = tail call fastcc { ptr, ptr } @_RINvNtNtCsf8MNnN4IDbl_8iced_x867decoder8table_de18box_opcode_handlerNtNtNtB4_8handlers4evex26OpCodeHandler_EVEX_VkHW_erEB6_(ptr nonnull @_RNvMs3_NtNtNtCsf8MNnN4IDbl_8iced_x867decoder8handlers4evexNtB5_26OpCodeHandler_EVEX_VkHW_er6decode, i64 %.sroa.3519.14.insert.mask) #45
   br label %bb.ch
 
@@ -629,9 +627,8 @@ bb.az:                                            ; preds = %_RNvMNtNtCsf8MNnN4I
   %.sroa.3521.12.insert.ext = zext i8 %i.jq to i64
   %.sroa.3521.12.insert.shift = shl nuw nsw i64 %.sroa.3521.12.insert.ext, 32
   %.sroa.3521.10.insert.insert = or disjoint i64 %.sroa.3521.9.insert.insert, %.sroa.3521.12.insert.shift
-  %.sroa.3521.13.insert.shift = select i1 %i.jt, i64 1099511627776, i64 0
-  %.sroa.3521.12.insert.insert = or disjoint i64 %.sroa.3521.10.insert.insert, %.sroa.3521.13.insert.shift
-  %.sroa.3521.14.insert.insert = or disjoint i64 %.sroa.3521.12.insert.insert, 281474976710657
+  %.sroa.3521.13.insert.shift = select i1 %i.jt, i64 282574488338433, i64 281474976710657
+  %.sroa.3521.14.insert.insert = or disjoint i64 %.sroa.3521.10.insert.insert, %.sroa.3521.13.insert.shift
   %i.ju = tail call fastcc { ptr, ptr } @_RINvNtNtCsf8MNnN4IDbl_8iced_x867decoder8table_de18box_opcode_handlerNtNtNtB4_8handlers4evex26OpCodeHandler_EVEX_VkHW_erEB6_(ptr nonnull @_RNvMs3_NtNtNtCsf8MNnN4IDbl_8iced_x867decoder8handlers4evexNtB5_26OpCodeHandler_EVEX_VkHW_er6decode, i64 %.sroa.3521.14.insert.insert) #45
   br label %bb.ch
 
@@ -846,9 +843,8 @@ bb.bk:                                            ; preds = %_RNvMNtNtCsf8MNnN4I
   %.sroa.3550.10.insert.insert = or disjoint i64 %.sroa.3550.9.insert.insert, %.sroa.3550.12.insert.shift
   %.sroa.3550.13.insert.shift = shl nuw nsw i64 %.sroa.3550.12.insert.ext, 40
   %.sroa.3550.12.insert.insert = or disjoint i64 %.sroa.3550.10.insert.insert, %.sroa.3550.13.insert.shift
-  %.sroa.3550.14.insert.shift = select i1 %i.lq, i64 281474976710656, i64 0
-  %.sroa.3550.14.insert.mask = or disjoint i64 %.sroa.3550.12.insert.insert, %.sroa.3550.14.insert.shift
-  %.sroa.3550.15.insert.insert = or disjoint i64 %.sroa.3550.14.insert.mask, 72057594037927937
+  %.sroa.3550.14.insert.shift = select i1 %i.lq, i64 72339069014638593, i64 72057594037927937
+  %.sroa.3550.15.insert.insert = or disjoint i64 %.sroa.3550.12.insert.insert, %.sroa.3550.14.insert.shift
   %i.lr = tail call fastcc { ptr, ptr } @_RINvNtNtCsf8MNnN4IDbl_8iced_x867decoder8table_de18box_opcode_handlerNtNtNtB4_8handlers4evex25OpCodeHandler_EVEX_VkW_erEB6_(ptr nonnull @_RNvMs5_NtNtNtCsf8MNnN4IDbl_8iced_x867decoder8handlers4evexNtB5_25OpCodeHandler_EVEX_VkW_er6decode, i64 %.sroa.3550.15.insert.insert) #45
   br label %bb.ch
 
@@ -869,9 +865,8 @@ bb.bl:                                            ; preds = %_RNvMNtNtCsf8MNnN4I
   %.sroa.3552.13.insert.ext = zext i8 %i.lt to i64
   %.sroa.3552.13.insert.shift = shl nuw nsw i64 %.sroa.3552.13.insert.ext, 40
   %.sroa.3552.12.insert.insert = or disjoint i64 %.sroa.3552.10.insert.insert, %.sroa.3552.13.insert.shift
-  %.sroa.3552.14.insert.shift = select i1 %i.lw, i64 281474976710656, i64 0
-  %.sroa.3552.14.insert.mask = or disjoint i64 %.sroa.3552.12.insert.insert, %.sroa.3552.14.insert.shift
-  %.sroa.3552.15.insert.insert = or disjoint i64 %.sroa.3552.14.insert.mask, 72057594037927937
+  %.sroa.3552.14.insert.shift = select i1 %i.lw, i64 72339069014638593, i64 72057594037927937
+  %.sroa.3552.15.insert.insert = or disjoint i64 %.sroa.3552.12.insert.insert, %.sroa.3552.14.insert.shift
   %i.lx = tail call fastcc { ptr, ptr } @_RINvNtNtCsf8MNnN4IDbl_8iced_x867decoder8table_de18box_opcode_handlerNtNtNtB4_8handlers4evex25OpCodeHandler_EVEX_VkW_erEB6_(ptr nonnull @_RNvMs5_NtNtNtCsf8MNnN4IDbl_8iced_x867decoder8handlers4evexNtB5_25OpCodeHandler_EVEX_VkW_er6decode, i64 %.sroa.3552.15.insert.insert) #45
   br label %bb.ch
 
@@ -893,11 +888,10 @@ bb.bm:                                            ; preds = %_RNvMNtNtCsf8MNnN4I
   %.sroa.3554.13.insert.ext = zext i8 %i.lz to i64
   %.sroa.3554.13.insert.shift = shl nuw nsw i64 %.sroa.3554.13.insert.ext, 40
   %.sroa.3554.12.insert.insert = or disjoint i64 %.sroa.3554.10.insert.insert, %.sroa.3554.13.insert.shift
-  %.sroa.3554.14.insert.shift = select i1 %i.mc, i64 281474976710656, i64 0
+  %.sroa.3554.14.insert.shift = select i1 %i.mc, i64 281474976710657, i64 1
   %.sroa.3554.14.insert.mask = or disjoint i64 %.sroa.3554.12.insert.insert, %.sroa.3554.14.insert.shift
   %.sroa.3554.15.insert.shift = select i1 %i.md, i64 72057594037927936, i64 0
-  %.sroa.3554.14.insert.insert = or disjoint i64 %.sroa.3554.14.insert.mask, %.sroa.3554.15.insert.shift
-  %.sroa.3554.15.insert.insert = or disjoint i64 %.sroa.3554.14.insert.insert, 1
+  %.sroa.3554.15.insert.insert = or disjoint i64 %.sroa.3554.14.insert.mask, %.sroa.3554.15.insert.shift
   %i.me = tail call fastcc { ptr, ptr } @_RINvNtNtCsf8MNnN4IDbl_8iced_x867decoder8table_de18box_opcode_handlerNtNtNtB4_8handlers4evex25OpCodeHandler_EVEX_VkW_erEB6_(ptr nonnull @_RNvMs5_NtNtNtCsf8MNnN4IDbl_8iced_x867decoder8handlers4evexNtB5_25OpCodeHandler_EVEX_VkW_er6decode, i64 %.sroa.3554.15.insert.insert) #45
   br label %bb.ch
 
@@ -1300,7 +1294,7 @@ _RNvMNtNtNtCsf8MNnN4IDbl_8iced_x869formatter3gas4infoNtB2_11InstrOpInfo3new.exit
   store i8 %.sroa.44.0, ptr %.sroa.44.0..sroa_idx, align 1
   %.sroa.50.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 22
   %.sroa.50.sroa.10.0.insert.insert = select i1 %or.cond21, i32 65529, i32 %.sroa.50.sroa.10.1
-  %.sroa.50.sroa.0.0.insert.insert = or disjoint i32 %.sroa.50.sroa.10.0.insert.insert, %.sroa.50.sroa.17.0
+  %.sroa.50.sroa.0.0.insert.insert = or disjoint i32 %.sroa.50.sroa.17.0, %.sroa.50.sroa.10.0.insert.insert
   store i32 %.sroa.50.sroa.0.0.insert.insert, ptr %.sroa.50.0..sroa_idx, align 2
   ret void
 }
@@ -1703,9 +1697,8 @@ bb.aq:                                            ; preds = %bb.ao
 
 bb.ar:                                            ; preds = %bb.ao
   %.cmp.i = icmp samesign ult i16 %i.cp, 664
-  %.v.i = select i1 %.cmp.i, i16 -650, i16 -664
-  %4 = add nuw nsw i16 %i.cp, 657
-  %i.dp = add nsw i16 %4, %.v.i
+  %.v.i = select i1 %.cmp.i, i16 7, i16 -7
+  %i.dp = add nsw i16 %.v.i, %i.cp
   br label %_RNvMs4_NtCsf8MNnN4IDbl_8iced_x864codeNtB5_4Code21negate_condition_code.exit
 
 bb.as:                                            ; preds = %bb.aq

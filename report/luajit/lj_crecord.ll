@@ -204,15 +204,14 @@ crec_isnonzero.exit.thread.i:                     ; preds = %crec_isnonzero.exit
 
 crec_isnonzero.exit.thread262.i:                  ; preds = %crec_isnonzero.exit.thread.i, %crec_isnonzero.exit.i, %.split.i, %.split268.i, %.split271.i, %.split274.i, %.split277.i, %bb.bm
   %.0.i260.i = phi i32 [ 1, %crec_isnonzero.exit.thread.i ], [ 0, %crec_isnonzero.exit.i ], [ 0, %.split277.i ], [ 0, %.split.i ], [ 0, %.split268.i ], [ 0, %.split271.i ], [ 0, %.split274.i ], [ 0, %bb.bm ]
-  %i.jf = phi i32 [ 2304, %crec_isnonzero.exit.thread.i ], [ 2048, %crec_isnonzero.exit.i ], [ 2048, %.split277.i ], [ 2048, %.split.i ], [ 2048, %.split268.i ], [ 2048, %.split271.i ], [ 2048, %.split274.i ], [ 2048, %bb.bm ]
+  %i.jf = phi i32 [ 2432, %crec_isnonzero.exit.thread.i ], [ 2176, %crec_isnonzero.exit.i ], [ 2176, %.split277.i ], [ 2176, %.split.i ], [ 2176, %.split268.i ], [ 2176, %.split271.i ], [ 2176, %.split274.i ], [ 2176, %bb.bm ]
   %i.jg = or i32 %i.jf, %.1.i237.i
   %i.jh = trunc nuw nsw i32 %i.jg to i16
-  %5 = or i16 %i.jh, 128
   %i.ji = trunc i32 %.6 to i16
   %i.jj = trunc i32 %i.is to i16
   %i.jk = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.jl = getelementptr inbounds nuw i8, ptr %0, i64 188
-  store i16 %5, ptr %i.jl, align 4, !tbaa !35
+  store i16 %i.jh, ptr %i.jl, align 4, !tbaa !35
   store i16 %i.ji, ptr %i.jk, align 8, !tbaa !35
   %i.jm = getelementptr inbounds nuw i8, ptr %0, i64 186
   store i16 %i.jj, ptr %i.jm, align 2, !tbaa !35
@@ -615,10 +614,9 @@ bb.t:                                             ; preds = %bb.s
 bb.u:                                             ; preds = %.sink.split, %crec_bit64_arg.exit65
   %.154 = phi i32 [ %i.bv, %crec_bit64_arg.exit65 ], [ %i.cs, %.sink.split ]
   %i.ct = icmp slt i32 %.0, 0
-  %spec.select = select i1 %i.ct, i32 8212, i32 20
   %i.cu = shl nuw i32 %spec.store.select, 24
-  %3 = add nuw i32 %i.cu, 16777216
-  %4 = or disjoint i32 %3, %spec.select
+  %3 = select i1 %i.ct, i32 16785428, i32 16777236
+  %4 = add nuw i32 %i.cu, %3
   %i.cv = call i32 @lj_ir_kint(ptr noundef nonnull %0, i32 noundef %4) #8
   %i.cw = call i32 (ptr, i32, ...) @lj_ir_call(ptr noundef nonnull %0, i32 noundef 10, i32 noundef %2, i32 noundef %i.cv, i32 noundef %.154) #8
   ret i32 %i.cw

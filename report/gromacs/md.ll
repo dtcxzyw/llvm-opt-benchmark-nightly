@@ -205,20 +205,16 @@ bb.sq:                                            ; preds = %bb.sp
   %i.cvs = load ptr, ptr %i.aaa, align 8, !tbaa !387
   %i.cvt = load ptr, ptr %i.hf, align 8, !tbaa !368
   %i.cvu = load ptr, ptr %i.aab, align 8, !tbaa !656
+  %88 = select i1 %i.bil, i32 16, i32 0
   %i.cvv = load i32, ptr %i.az, align 4, !tbaa !289
   %i.cvw = and i32 %i.cvv, -2
-  %switch829 = icmp ne i32 %i.cvw, 10             ; 4 uses
+  %switch829 = icmp ne i32 %i.cvw, 10             ; 2 uses
   %.not1512 = and i1 %switch829, %.pre-phi
   %i.cvx = select i1 %.not1512, i32 64, i32 0
-  %i.cvy = select i1 %i.axc, i32 8, i32 0
+  %i.cvy = select i1 %i.axc, i32 904, i32 896
   %i.cvz = or disjoint i32 %i.cvx, %i.cvy
-  %88 = select i1 %switch829, i32 %i.cvz, i32 0
-  %89 = select i1 %switch829, i32 128, i32 0
-  %90 = select i1 %switch829, i32 256, i32 0
-  %i.cwa = select i1 %i.bil, i32 528, i32 512
-  %91 = or disjoint i32 %i.cwa, %89
-  %92 = or disjoint i32 %91, %90
-  %i.cwb = or disjoint i32 %92, %88
+  %i.cwa = select i1 %switch829, i32 %i.cvz, i32 512
+  %i.cwb = or disjoint i32 %i.cwa, %88
   %i.cwc = load i64, ptr %i.o, align 8, !tbaa !51
   invoke void @_Z15compute_globalsP15gmx_global_statRKN3gmx7MpiCommEPK10t_inputrecP10t_forcerecP14gmx_ekindata_tNS1_8ArrayRefIKNS1_11BasicVectorIfEEEESG_PA3_KfPK9t_mdatomsP6t_nrnbP5t_vcmP13gmx_wallcycleP14gmx_enerdata_tPA3_fSW_SW_SW_PNS1_19SimulationSignallerESJ_PbilPNS1_18ObservablesReducerE(ptr noundef %i.hp, ptr noundef nonnull align 8 dereferenceable(24) %i.cux, ptr noundef nonnull %i.s, ptr noundef %i.cuy, ptr noundef %i.cuz, ptr noundef nonnull byval(%"class.gmx::ArrayRef.895") align 8 %79, ptr noundef nonnull byval(%"class.gmx::ArrayRef.895") align 8 %80, ptr noundef nonnull %i.cvr, ptr noundef nonnull %i.iy, ptr noundef %i.cvs, ptr noundef nonnull %30, ptr noundef %i.cvt, ptr noundef %i.cvu, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull %i.e, ptr noundef nonnull %78, ptr noundef nonnull %i.i, ptr noundef nonnull %i.g, i32 noundef %i.cwb, i64 noundef %i.cwc, ptr noundef nonnull %17)
           to label %bb.sr unwind label %bb.sz

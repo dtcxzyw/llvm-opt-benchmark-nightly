@@ -202,7 +202,6 @@ bb.g:                                             ; preds = %.loopexit4012
 
 bb.h:                                             ; preds = %bb.g, %.loopexit4012
   %i.bv = ptrtoint ptr %i.k to i64
-  %.neg = add i64 %i.bv, 4294967293
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.k, %bb.h
@@ -234,9 +233,9 @@ bb.j:                                             ; preds = %bb.i
 .thread3571:                                      ; preds = %.thread
   %i.ci = add nsw i32 %.02855, 1
   %i.cj = ptrtoint ptr %.12986 to i64
-  %.neg3324 = select i1 %.not3321, i64 4294967293, i64 0
-  %.neg3323 = sub i64 %.neg, %i.cj
-  %.neg3325.a = add i64 %.neg3323, %.neg3324
+  %.neg = sub i64 %i.bv, %i.cj
+  %.neg3323 = select i1 %.not3321, i64 4294967290, i64 4294967293
+  %.neg3325.a = add i64 %.neg, %.neg3323
   %.neg3326 = trunc i64 %.neg3325.a to i32
   store i32 %.neg3326, ptr %.03005, align 4, !tbaa !141
   %i.ck = getelementptr inbounds nuw i8, ptr %.03005, i64 4

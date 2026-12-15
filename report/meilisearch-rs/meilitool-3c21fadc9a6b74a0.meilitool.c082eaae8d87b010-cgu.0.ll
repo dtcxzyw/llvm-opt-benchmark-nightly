@@ -206,10 +206,9 @@ _ZN4time4date4Date15checked_sub_std17h167d6e489177bdf9E.exit.i: ; preds = %bb.c
   %i.ba = icmp eq i32 %i.az, 0
   %i.bb = and i1 %.sroa.0.0.i.i.i.i, %i.ba
   %i.bc = shl nuw i32 %i.as, 10
-  %1 = add nsw i32 %i.bc, 1858256896
-  %i.bd = select i1 %i.bb, i32 512, i32 0
-  %2 = or disjoint i32 %i.bd, %1
-  %i.be = or i32 %2, %i.ay                        ; 2 uses
+  %i.bd = select i1 %i.bb, i32 1858257408, i32 1858256896
+  %1 = add nsw i32 %i.bd, %i.bc
+  %i.be = or i32 %1, %i.ay                        ; 2 uses
   %i.bf = icmp ne i32 %i.be, 0
   call void @llvm.assume(i1 %i.bf)
   br label %"_ZN108_$LT$time..offset_date_time..OffsetDateTime$u20$as$u20$core..ops..arith..Sub$LT$core..time..Duration$GT$$GT$3sub17ha87334fc6f4304bdE.exit"
@@ -263,10 +262,9 @@ bb.g:                                             ; preds = %bb.e
   %i.cj = icmp eq i32 %i.ci, 0
   %i.ck = and i1 %.sroa.0.0.i.i.i17.i, %i.cj
   %i.cl = shl nuw i32 %i.cb, 10
-  %3 = add nsw i32 %i.cl, 1858256896              ; 2 uses
-  %i.cm = select i1 %i.ck, i32 512, i32 0
-  %4 = or disjoint i32 %i.cm, %3
-  %i.cn = or i32 %4, %i.ch                        ; 3 uses
+  %i.cm = select i1 %i.ck, i32 1858257408, i32 1858256896
+  %2 = add nsw i32 %i.cm, %i.cl                   ; 2 uses
+  %i.cn = or i32 %2, %i.ch                        ; 3 uses
   %i.co = icmp ne i32 %i.cn, 0
   call void @llvm.assume(i1 %i.co)
   %i.cp = icmp eq i32 %i.ch, 1
@@ -283,19 +281,17 @@ bb.i:                                             ; preds = %bb.g
   br label %"_ZN108_$LT$time..offset_date_time..OffsetDateTime$u20$as$u20$core..ops..arith..Sub$LT$core..time..Duration$GT$$GT$3sub17ha87334fc6f4304bdE.exit"
 
 bb.j:                                             ; preds = %bb.h
-  %i.ct = ashr exact i32 %3, 10                   ; 3 uses
+  %i.ct = ashr i32 %2, 10                         ; 3 uses
   %i.cu = add nsw i32 %i.ct, -1                   ; 2 uses
   %i.cv = icmp slt i32 %i.ct, 1
   %i.cw = sub nsw i32 1, %i.ct
   %.sroa.04.0.i.i = select i1 %i.cv, i32 %i.cw, i32 %i.cu
   %i.cx = mul i32 %.sroa.04.0.i.i, 33555415
   %i.cy = and i32 %i.cx, 100695055
-  %i.cz = icmp samesign ult i32 %i.cy, 31745      ; 2 uses
-  %5 = select i1 %i.cz, i32 512, i32 0
-  %.sroa.01.0.i.i = select i1 %i.cz, i32 366, i32 365
+  %i.cz = icmp samesign ult i32 %i.cy, 31745
   %i.da = shl nsw i32 %i.cu, 10
-  %6 = or disjoint i32 %5, %i.da
-  %i.db = or disjoint i32 %6, %.sroa.01.0.i.i
+  %3 = select i1 %i.cz, i32 878, i32 365
+  %i.db = or disjoint i32 %3, %i.da
   br label %"_ZN108_$LT$time..offset_date_time..OffsetDateTime$u20$as$u20$core..ops..arith..Sub$LT$core..time..Duration$GT$$GT$3sub17ha87334fc6f4304bdE.exit"
 
 bb.k:                                             ; preds = %_ZN4time4time4Time17adjusting_sub_std17hf29ef2d769c2f610E.exit.i.thread, %bb.e, %bb.d
@@ -370,10 +366,9 @@ _ZN4time4date4Date15checked_add_std17hbd73e657d08882e8E.exit.i: ; preds = %bb.m
   %i.ek = icmp eq i32 %i.ej, 0
   %i.el = and i1 %.sroa.0.0.i.i.i.i15, %i.ek
   %i.em = shl nuw i32 %i.ec, 10
-  %7 = add nsw i32 %i.em, 1858256896
-  %i.en = select i1 %i.el, i32 512, i32 0
-  %8 = or disjoint i32 %i.en, %7
-  %i.eo = or i32 %8, %i.ei
+  %i.en = select i1 %i.el, i32 1858257408, i32 1858256896
+  %4 = add nsw i32 %i.en, %i.em
+  %i.eo = or i32 %4, %i.ei
   %.sroa.4.0.insert.shift.i.i.i18 = shl nuw nsw i64 %i.dd, 48
   %.sroa.3.0.insert.shift.i.i.i20 = shl nuw nsw i64 %i.o, 40
   %.sroa.3.0.insert.insert.i.i.i21 = or disjoint i64 %.sroa.4.0.insert.shift.i.i.i18, %.sroa.3.0.insert.shift.i.i.i20
@@ -776,10 +771,9 @@ bb.bo:                                            ; preds = %bb.bl
   %i.hx = icmp eq i32 %i.hw, 0
   %i.hy = and i1 %.sroa.0.0.i.i.i.i.i.i, %i.hx
   %i.hz = shl nuw i32 %i.hp, 10
-  %2 = add nsw i32 %i.hz, 1858256896
-  %i.ia = select i1 %i.hy, i32 512, i32 0
-  %3 = or disjoint i32 %i.ia, %2
-  %i.ib = or i32 %3, %i.hv                        ; 2 uses
+  %i.ia = select i1 %i.hy, i32 1858257408, i32 1858256896
+  %2 = add nsw i32 %i.ia, %i.hz
+  %i.ib = or i32 %2, %i.hv                        ; 2 uses
   %i.ic = icmp ne i32 %i.ib, 0
   call void @llvm.assume(i1 %i.ic), !noalias !75339
   %i.id = icmp slt i64 %i.gt, 0

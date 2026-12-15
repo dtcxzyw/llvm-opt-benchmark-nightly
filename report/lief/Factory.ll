@@ -202,7 +202,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 88
   %i.g = load i16, ptr %i.f, align 8, !tbaa !157
   %i.h = icmp eq i16 %i.g, 267
-  %i.i = select i1 %i.h, i64 96, i64 112
+  %i.i = select i1 %i.h, i64 120, i64 136
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 408
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 416
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !160
@@ -217,8 +217,7 @@ bb.a:
   %i.u = sub i64 %i.s, %i.t
   %i.v = ashr exact i64 %i.u, 3
   %i.w = mul i64 %i.v, 40
-  %1 = add nuw nsw i64 %i.e, 24
-  %i.x = add nuw nsw i64 %1, %i.i
+  %i.x = add nuw nsw i64 %i.i, %i.e
   %i.y = add i64 %i.x, %i.n
   %i.z = sub i64 %i.y, %i.o
   %i.aa = add i64 %i.z, %i.w                      ; 3 uses
@@ -578,7 +577,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 88
   %i.g = load i16, ptr %i.f, align 8, !tbaa !157
   %i.h = icmp eq i16 %i.g, 267
-  %i.i = select i1 %i.h, i64 96, i64 112
+  %i.i = select i1 %i.h, i64 120, i64 136
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 408
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 416
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !160
@@ -593,8 +592,7 @@ bb.a:
   %i.u = sub i64 %i.s, %i.t
   %i.v = ashr exact i64 %i.u, 3
   %i.w = mul i64 %i.v, 40
-  %1 = add nuw nsw i64 %i.e, 24
-  %i.x = add nuw nsw i64 %1, %i.i
+  %i.x = add nuw nsw i64 %i.i, %i.e
   %i.y = add i64 %i.x, %i.n
   %i.z = sub i64 %i.y, %i.o
   %i.aa = add i64 %i.z, %i.w                      ; 3 uses

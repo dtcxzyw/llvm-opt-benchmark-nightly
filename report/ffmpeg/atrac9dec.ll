@@ -205,10 +205,9 @@ bb.ci:                                            ; preds = %.critedge220.i
   %wide.trip.count8.i = sext i32 %.pr.pre to i64
   %.phi.trans.insert.i80 = getelementptr inbounds [4 x i8], ptr @at9_q_unit_to_coeff_idx, i64 %i.bal
   %.pre.i81 = load i32, ptr %.phi.trans.insert.i80, align 4, !tbaa !39
-  %4 = select i1 %.not.i78, i64 4336, i64 0
   %.neg = mul nsw i64 %i.bad, -4336
-  %5 = add nsw i64 %.neg, %4
-  %i.bam = add nsw i64 %5, -1
+  %4 = select i1 %.not.i78, i64 4335, i64 -1
+  %i.bam = add nsw i64 %.neg, %4
   %diff.check = icmp ult i64 %i.bam, 31
   br label %bb.cj
 
@@ -265,7 +264,7 @@ middle.block566:                                  ; preds = %vector.body561
   br i1 %cmp.n567, label %.loopexit.i82, label %scalar.ph555.preheader
 
 scalar.ph555.preheader:                           ; preds = %.lr.ph.i83, %middle.block566
-  %indvars.iv.i85.ph = phi i64 [ %i.bau, %.lr.ph.i83 ], [ %i.baw, %middle.block566 ] ; 4 uses
+  %indvars.iv.i85.ph = phi i64 [ %i.baw, %middle.block566 ], [ %i.bau, %.lr.ph.i83 ] ; 4 uses
   %i.bbf = sub nsw i64 %wide.trip.count.i84, %indvars.iv.i85.ph
   %xtraiter733 = and i64 %i.bbf, 3                ; 2 uses
   %lcmp.mod734.not = icmp eq i64 %xtraiter733, 0

@@ -202,7 +202,7 @@ bb.a:
 .split64.us.loopexit:                             ; preds = %bb.f
   %i.d = shl nuw nsw i8 %.3, 2
   %i.e = shl nuw nsw i8 %.2, 4
-  %i.f = or disjoint i8 %i.d, %i.e
+  %i.f = or disjoint i8 %i.e, %i.d
   %i.g = zext nneg i8 %i.f to i32
   br label %.split64.us
 
@@ -294,9 +294,8 @@ bb.g:                                             ; preds = %.split64.us
 
 bb.h:                                             ; preds = %.split64.us
   %i.ax = tail call zeroext i1 @RecoveryInProgress() #11
-  %i.ay = select i1 %i.ax, i32 0, i32 8
-  %2 = or i32 %.us-phi65, %i.ay
-  %i.az = or i32 %2, 32
+  %i.ay = select i1 %i.ax, i32 32, i32 40
+  %i.az = or i32 %.us-phi65, %i.ay
   tail call void @RequestCheckpoint(i32 noundef %i.az)
   ret void
 }

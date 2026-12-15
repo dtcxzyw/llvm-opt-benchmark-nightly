@@ -204,10 +204,9 @@ bb.m:                                             ; preds = %_ZSteqIcSt11char_tr
   %i.bl = fcmp olt double %i.av, f0x4018E1A46199999A
   %i.bm = and i1 %i.ap, %i.bl                     ; 2 uses
   %i.bn = shl i32 %.sroa.speculated, 2
-  %7 = add i32 %i.bn, 4
-  %i.bo = select i1 %i.bm, i32 2, i32 0
-  %8 = or disjoint i32 %7, %i.bo
-  %i.bp = zext i32 %8 to i64                      ; 2 uses
+  %i.bo = select i1 %i.bm, i32 6, i32 4
+  %7 = add i32 %i.bn, %i.bo
+  %i.bp = zext i32 %7 to i64                      ; 2 uses
   %i.bq = mul i64 %i.ac, %i.bp                    ; 3 uses
   %i.br = icmp ugt i64 %i.bq, 384307168202282325
   br i1 %i.br, label %.invoke, label %bb.n

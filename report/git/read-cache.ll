@@ -205,10 +205,9 @@ bb.an:                                            ; preds = %bb.am, %bb.al
   %i.gh = load i64, ptr %i.gg, align 8, !tbaa !92 ; 3 uses
   %i.gi = and i32 %i.fz, 16384
   %.not59.i = icmp eq i32 %i.gi, 0
-  %i.gj = select i1 %.not59.i, i64 2, i64 4
+  %i.gj = select i1 %.not59.i, i64 42, i64 44
   %i.gk = add i64 %i.gh, %i.gj
-  %i.gl = trunc i64 %i.gk to i32                  ; 2 uses
-  %10 = add i32 %i.gl, 40                         ; 2 uses
+  %i.gl = trunc i64 %i.gk to i32                  ; 3 uses
   br i1 %.not328, label %bb.aq, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
@@ -255,10 +254,10 @@ bb.ap:                                            ; preds = %bb.ao
   br label %copy_cache_entry_to_ondisk.exit.i
 
 copy_cache_entry_to_ondisk.exit.i:                ; preds = %bb.ap, %bb.ao
-  call void @hashwrite(ptr noundef %i.be, ptr noundef nonnull %7, i32 noundef %10) #28
+  call void @hashwrite(ptr noundef %i.be, ptr noundef nonnull %7, i32 noundef %i.gl) #28
   %i.hl = getelementptr inbounds nuw i8, ptr %i.ef, i64 108
   call void @hashwrite(ptr noundef %i.be, ptr noundef nonnull %i.hl, i32 noundef %i.gn) #28
-  %i.hm = add i32 %i.gn, %i.gl
+  %i.hm = add nsw i32 %i.gn, %i.gl
   %i.hn = and i32 %i.hm, 7
   %i.ho = sub nuw nsw i32 8, %i.hn
   call void @hashwrite(ptr noundef %i.be, ptr noundef nonnull @ce_write_entry.padding, i32 noundef %i.ho) #28
@@ -356,7 +355,7 @@ bb.at:                                            ; preds = %.critedge.i
   br label %copy_cache_entry_to_ondisk.exit68.i
 
 copy_cache_entry_to_ondisk.exit68.i:              ; preds = %bb.at, %.critedge.i
-  call void @hashwrite(ptr noundef %i.be, ptr noundef nonnull %7, i32 noundef %10) #28
+  call void @hashwrite(ptr noundef %i.be, ptr noundef nonnull %7, i32 noundef %i.gl) #28
   %i.jg = zext i8 %i.ic to i32
   call void @hashwrite(ptr noundef %i.be, ptr noundef nonnull %i.ai, i32 noundef %i.jg) #28
   %i.jh = getelementptr inbounds nuw i8, ptr %i.hp, i64 %.lcssa69.i ; 2 uses

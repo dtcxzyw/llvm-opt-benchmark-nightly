@@ -100,12 +100,11 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 1164
   %i.f = load i32, ptr %i.e, align 4              ; 2 uses
   %i.g = icmp eq i32 %i.f, 8
-  %i.h = select i1 %i.g, i32 2, i32 0
-  %1 = icmp ne i32 %i.f, 0
-  %2 = zext i1 %1 to i32
-  %3 = or disjoint i32 %i.d, %i.h
-  %4 = or disjoint i32 %3, %2
-  %i.i = or disjoint i32 %4, 4
+  %i.h = select i1 %i.g, i32 6, i32 4
+  %1 = or disjoint i32 %i.h, %i.d
+  %2 = icmp ne i32 %i.f, 0
+  %3 = zext i1 %2 to i32
+  %i.i = or disjoint i32 %1, %3
   store i32 %i.i, ptr %i.b, align 8
   ret void
 }
@@ -186,17 +185,16 @@ bb.c:                                             ; preds = %bb.a
   %i.p = and i32 %i.o, -8
   %i.q = extractelement <2 x i32> %i.l, i64 1     ; 2 uses
   %i.r = icmp eq i32 %i.q, 8
-  %i.s = select i1 %i.r, i32 2, i32 0
+  %i.s = select i1 %i.r, i32 6, i32 4
   %i.t = icmp ne i32 %i.q, 0                      ; 2 uses
   %i.u = zext i1 %i.t to i32
-  %3 = or disjoint i32 %i.s, %i.u
-  %i.v = or disjoint i32 %3, %i.p                 ; 2 uses
-  %i.w = or disjoint i32 %i.v, 4
+  %i.v = or disjoint i32 %i.s, %i.u
+  %i.w = or disjoint i32 %i.v, %i.p               ; 2 uses
   store i32 %i.w, ptr %i.n, align 8
   br i1 %i.t, label %.thread.i, label %bb.d
 
 .thread.i:                                        ; preds = %bb.c
-  %i.x = or i32 %i.v, 20
+  %i.x = or i32 %i.w, 16
   store i32 %i.x, ptr %i.n, align 8
   br label %bb.e
 
@@ -267,17 +265,16 @@ thread-pre-split:                                 ; preds = %bb.b
   %i.s = load i32, ptr %i.r, align 8              ; 2 uses
   %i.t = and i32 %i.s, -8
   %i.u = icmp eq i32 %i.q, 8
-  %spec.select = select i1 %i.u, i32 2, i32 0
+  %spec.select = select i1 %i.u, i32 6, i32 4
   %i.v = icmp ne i32 %i.q, 0                      ; 2 uses
   %i.w = zext i1 %i.v to i32
-  %3 = or disjoint i32 %spec.select, %i.w
-  %i.x = or disjoint i32 %3, %i.t                 ; 2 uses
-  %i.y = or disjoint i32 %i.x, 4
+  %i.x = or disjoint i32 %spec.select, %i.w
+  %i.y = or disjoint i32 %i.x, %i.t               ; 2 uses
   store i32 %i.y, ptr %i.r, align 8
   br i1 %i.v, label %.thread.i, label %bb.c
 
 .thread.i:                                        ; preds = %thread-pre-split
-  %i.z = or i32 %i.x, 20
+  %i.z = or i32 %i.y, 16
   store i32 %i.z, ptr %i.r, align 8
   br label %bb.d
 
@@ -389,17 +386,16 @@ bb.j:                                             ; preds = %bb.h, %bb.i, %bb.b,
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 1164
   %i.x = load i32, ptr %i.w, align 4              ; 2 uses
   %i.y = icmp eq i32 %i.x, 8
-  %i.z = select i1 %i.y, i32 2, i32 0
+  %i.z = select i1 %i.y, i32 6, i32 4
   %i.aa = icmp ne i32 %i.x, 0                     ; 2 uses
   %i.ab = zext i1 %i.aa to i32
-  %4 = or disjoint i32 %i.v, %i.ab
-  %i.ac = or disjoint i32 %4, %i.z                ; 2 uses
-  %i.ad = or disjoint i32 %i.ac, 4
+  %i.ac = or disjoint i32 %i.v, %i.ab
+  %i.ad = or disjoint i32 %i.ac, %i.z             ; 2 uses
   store i32 %i.ad, ptr %i.t, align 8
   br i1 %i.aa, label %.thread.i, label %bb.k
 
 .thread.i:                                        ; preds = %bb.j
-  %i.ae = or i32 %i.ac, 20
+  %i.ae = or i32 %i.ad, 16
   store i32 %i.ae, ptr %i.t, align 8
   br label %bb.l
 

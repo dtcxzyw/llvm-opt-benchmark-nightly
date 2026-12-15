@@ -202,18 +202,17 @@ _ZN2v88internal11LoadHandler9LoadFieldEPNS0_7IsolateENS0_10FieldIndexE.exit: ; p
   %i.gg = and i64 %i.gf, 128
   %i.gh = and i64 %.sroa.0148.0.copyload, 98304
   %i.gi = icmp eq i64 %i.gh, 32768
-  %i.gj = select i1 %i.gi, i64 256, i64 0
+  %i.gj = select i1 %i.gi, i64 261, i64 5
   %i.gk = or disjoint i64 %i.gg, %i.gj
   %i.gl = shl i64 %.sroa.0148.0.copyload, 6
   %i.gm = and i64 %i.gl, 1048064
   %i.gn = or disjoint i64 %i.gk, %i.gm
   %i.go = shl nuw nsw i64 %i.gn, 32
-  %19 = or disjoint i64 %i.go, 21474836480
   %i.gp = ptrtoint ptr %.0.i.i254 to i64
   %i.gq = add i64 %i.gp, 8
   %i.gr = inttoptr i64 %i.gq to ptr
   store ptr %i.gr, ptr %i.fz, align 8
-  store i64 %19, ptr %.0.i.i254, align 8
+  store i64 %i.go, ptr %.0.i.i254, align 8
   br label %bb.by
 
 bb.ae:                                            ; preds = %bb.ab
@@ -616,18 +615,17 @@ _ZN2v88internal11LoadHandler9LoadFieldEPNS0_7IsolateENS0_10FieldIndexE.exit304: 
   %i.vp = and i64 %i.vo, 128
   %i.vq = and i64 %i.vg, 98304
   %i.vr = icmp eq i64 %i.vq, 32768
-  %i.vs = select i1 %i.vr, i64 256, i64 0
+  %i.vs = select i1 %i.vr, i64 261, i64 5
   %i.vt = or disjoint i64 %i.vp, %i.vs
   %i.vu = shl i64 %i.vg, 6
   %i.vv = and i64 %i.vu, 1048064
   %i.vw = or disjoint i64 %i.vt, %i.vv
   %i.vx = shl nuw nsw i64 %i.vw, 32
-  %20 = or disjoint i64 %i.vx, 21474836480
   %i.vy = ptrtoint ptr %.0.i.i303 to i64
   %i.vz = add i64 %i.vy, 8
   %i.wa = inttoptr i64 %i.vz to ptr
   store ptr %i.wa, ptr %i.vi, align 8
-  store i64 %20, ptr %.0.i.i303, align 8
+  store i64 %i.vx, ptr %.0.i.i303, align 8
   br i1 %.0.i, label %bb.cx, label %.critedge223
 
 .critedge223:                                     ; preds = %_ZN2v88internal11LoadHandler9LoadFieldEPNS0_7IsolateENS0_10FieldIndexE.exit304, %_ZN2v88internal11LoadHandler10LoadNormalEPNS0_7IsolateE.exit300

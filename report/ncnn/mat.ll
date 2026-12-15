@@ -203,10 +203,9 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.h = shl nuw nsw i32 %i.b, 15
   %.not = icmp eq i32 %i.e, 0
-  %i.i = select i1 %.not, i32 0, i32 512
+  %i.i = select i1 %.not, i32 31744, i32 32256
   %i.j = or disjoint i32 %i.i, %i.h
   %i.k = trunc nuw i32 %i.j to i16
-  %1 = or disjoint i16 %i.k, 31744
   br label %bb.i
 
 bb.d:                                             ; preds = %bb.a
@@ -238,7 +237,7 @@ bb.h:                                             ; preds = %bb.f
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.e, %bb.h, %bb.g, %bb.c, %bb.b
-  %.1 = phi i16 [ %i.g, %bb.b ], [ %1, %bb.c ], [ %i.o, %bb.e ], [ %i.r, %bb.g ], [ %i.x, %bb.h ]
+  %.1 = phi i16 [ %i.g, %bb.b ], [ %i.k, %bb.c ], [ %i.o, %bb.e ], [ %i.r, %bb.g ], [ %i.x, %bb.h ]
   ret i16 %.1
 }
 

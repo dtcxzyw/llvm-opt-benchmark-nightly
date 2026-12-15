@@ -88,10 +88,8 @@ bb.a:
   %i.d = getelementptr inbounds nuw [2 x i8], ptr @64, i64 %.sroa.07.0.i5
   %i.e = load i16, ptr %i.d, align 2, !noundef !5
   %i.f = zext i16 %i.e to i32
-  %3 = icmp eq i8 %2, 0
   %i.g = select i1 %i.c, i32 20480, i32 4096
-  %4 = select i1 %3, i32 544768, i32 %i.g
-  %spec.select = or i32 %4, %i.f
+  %spec.select = or i32 %i.g, %i.f
   br label %_RNvNtNtCsjkkKzr5dxZe_11miniz_oxide7deflate4core33create_comp_flags_from_zip_params.exit
 
 .split:                                           ; preds = %bb.a
@@ -99,22 +97,22 @@ bb.a:
   %i.h = getelementptr inbounds nuw [2 x i8], ptr @64, i64 %.sroa.07.0.i5
   %i.i = load i16, ptr %i.h, align 2, !noundef !5
   %i.j = zext i16 %i.i to i32
-  %5 = or i32 %..i6, %i.j                         ; 2 uses
-  %6 = icmp eq i8 %2, 0
-  %i.k = or disjoint i32 %5, 524288
-  %spec.select11 = select i1 %6, i32 %i.k, i32 %5
+  %i.k = or i32 %..i6, %i.j
   br label %_RNvNtNtCsjkkKzr5dxZe_11miniz_oxide7deflate4core33create_comp_flags_from_zip_params.exit
 
 _RNvNtNtCsjkkKzr5dxZe_11miniz_oxide7deflate4core33create_comp_flags_from_zip_params.exit: ; preds = %.split, %.split3
-  %phi.call = phi i32 [ %spec.select, %.split3 ], [ %spec.select11, %.split ] ; 3 uses
+  %phi.call = phi i32 [ %i.k, %.split ], [ %spec.select, %.split3 ] ; 2 uses
+  %3 = icmp eq i8 %2, 0
+  %4 = or disjoint i32 %phi.call, 524288
+  %spec.select11 = select i1 %3, i32 %4, i32 %phi.call ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 65664
-  store i32 %phi.call, ptr %i.l, align 8
+  store i32 %spec.select11, ptr %i.l, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 65706
-  %i.n = lshr i32 %phi.call, 14
+  %i.n = lshr i32 %spec.select11, 14
   %i.o = trunc nuw nsw i32 %i.n to i8
   %i.p = and i8 %i.o, 1
   store i8 %i.p, ptr %i.m, align 2
-  %i.q = and i32 %phi.call, 4095                  ; 2 uses
+  %i.q = and i32 %spec.select11, 4095             ; 2 uses
   %i.r = lshr i32 %i.q, 2
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 65584
   %i.t = trunc nuw nsw i32 %i.q to i16
@@ -147,10 +145,8 @@ bb.a:
   %i.h = getelementptr inbounds nuw [2 x i8], ptr @64, i64 %.sroa.07.0.i5.i
   %i.i = load i16, ptr %i.h, align 2, !noalias !16, !noundef !5
   %i.j = zext i16 %i.i to i32
-  %2 = icmp eq i32 %1, 0
   %i.k = select i1 %i.g, i32 20480, i32 4096
-  %3 = select i1 %2, i32 544768, i32 %i.k
-  %spec.select.i = or i32 %3, %i.j
+  %spec.select.i = or i32 %i.k, %i.j
   br label %_RNvMs1_NtNtCsjkkKzr5dxZe_11miniz_oxide7deflate4coreNtB5_15CompressorOxide20set_format_and_level.exit
 
 .split.i:                                         ; preds = %bb.a
@@ -158,21 +154,21 @@ bb.a:
   %i.l = getelementptr inbounds nuw [2 x i8], ptr @64, i64 %.sroa.07.0.i5.i
   %i.m = load i16, ptr %i.l, align 2, !noalias !16, !noundef !5
   %i.n = zext i16 %i.m to i32
-  %4 = or i32 %..i6.i, %i.n                       ; 2 uses
-  %5 = icmp eq i32 %1, 0
-  %i.o = or disjoint i32 %4, 524288
-  %spec.select11.i = select i1 %5, i32 %i.o, i32 %4
+  %i.o = or i32 %..i6.i, %i.n
   br label %_RNvMs1_NtNtCsjkkKzr5dxZe_11miniz_oxide7deflate4coreNtB5_15CompressorOxide20set_format_and_level.exit
 
 _RNvMs1_NtNtCsjkkKzr5dxZe_11miniz_oxide7deflate4coreNtB5_15CompressorOxide20set_format_and_level.exit: ; preds = %.split3.i, %.split.i
-  %phi.call.i = phi i32 [ %spec.select.i, %.split3.i ], [ %spec.select11.i, %.split.i ] ; 3 uses
-  store i32 %phi.call.i, ptr %i.a, align 8, !alias.scope !16
+  %phi.call.i = phi i32 [ %i.o, %.split.i ], [ %spec.select.i, %.split3.i ] ; 2 uses
+  %2 = icmp eq i32 %1, 0
+  %3 = or disjoint i32 %phi.call.i, 524288
+  %spec.select11.i = select i1 %2, i32 %3, i32 %phi.call.i ; 3 uses
+  store i32 %spec.select11.i, ptr %i.a, align 8, !alias.scope !16
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 65706
-  %i.q = lshr i32 %phi.call.i, 14
+  %i.q = lshr i32 %spec.select11.i, 14
   %i.r = trunc nuw nsw i32 %i.q to i8
   %i.s = and i8 %i.r, 1
   store i8 %i.s, ptr %i.p, align 2, !alias.scope !16
-  %i.t = and i32 %phi.call.i, 4095                ; 2 uses
+  %i.t = and i32 %spec.select11.i, 4095           ; 2 uses
   %i.u = lshr i32 %i.t, 2
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 65584
   %i.w = trunc nuw nsw i32 %i.t to i16
@@ -204,31 +200,28 @@ bb.a:
   %i.g = getelementptr inbounds nuw [2 x i8], ptr @64, i64 %.sroa.07.0.i5.i
   %i.h = load i16, ptr %i.g, align 2, !noalias !22, !noundef !5
   %i.i = zext i16 %i.h to i32
-  %2 = or i32 %..i6.i, %i.i                       ; 2 uses
-  %3 = icmp eq i8 %1, 0
-  %i.j = or disjoint i32 %2, 524288
-  %spec.select11.i = select i1 %3, i32 %i.j, i32 %2 ; 2 uses
+  %i.j = or i32 %..i6.i, %i.i
   br label %bb.b
 
 .split:                                           ; preds = %bb.a
   %i.k = getelementptr inbounds nuw [2 x i8], ptr @64, i64 %.sroa.07.0.i5.i
   %i.l = load i16, ptr %i.k, align 2, !noalias !23, !noundef !5
-  %i.m = zext i16 %i.l to i32                     ; 2 uses
-  %4 = icmp eq i8 %1, 0
+  %i.m = zext i16 %i.l to i32
   %i.n = select i1 %i.f, i32 20480, i32 4096
-  %5 = select i1 %4, i32 544768, i32 %i.n
-  %spec.select.i = or i32 %5, %i.m
+  %spec.select.i = or i32 %i.n, %i.m
   br label %bb.b
 
 bb.b:                                             ; preds = %.split, %.split2
-  %spec.select.i.sink = phi i32 [ %spec.select11.i, %.split2 ], [ %spec.select.i, %.split ] ; 2 uses
-  %.sink9.in.in.in.in.in.in = phi i32 [ %spec.select11.i, %.split2 ], [ %i.m, %.split ]
-  %.sink9.in.in.in.in.in = and i32 %.sink9.in.in.in.in.in.in, 4095 ; 2 uses
+  %spec.select.i.sink = phi i32 [ %spec.select.i, %.split ], [ %i.j, %.split2 ] ; 2 uses
+  %2 = icmp eq i8 %1, 0
+  %3 = or disjoint i32 %spec.select.i.sink, 524288
+  %spec.select11.i4 = select i1 %2, i32 %3, i32 %spec.select.i.sink ; 3 uses
+  %.sink9.in.in.in.in.in = and i32 %spec.select11.i4, 4095 ; 2 uses
   %.sink.in.in.in.in.in = lshr i32 %.sink9.in.in.in.in.in, 2
-  %.sink10.in.in = lshr i32 %spec.select.i.sink, 14
+  %.sink10.in.in = lshr i32 %spec.select11.i4, 14
   %.sink10.in = trunc nuw nsw i32 %.sink10.in.in to i8
   %.sink10 = and i8 %.sink10.in, 1
-  store i32 %spec.select.i.sink, ptr %i.a, align 8
+  store i32 %spec.select11.i4, ptr %i.a, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 65706
   store i8 %.sink10, ptr %i.o, align 2
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 65584

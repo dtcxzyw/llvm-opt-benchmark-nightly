@@ -204,9 +204,8 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %.0.i = phi i32 [ %spec.select.i.i, %bb.b ], [ %i.c, %bb.a ] ; 2 uses
   %i.h = and i32 %.0.i, 4
   %.not16.i.not = icmp eq i32 %i.h, 0
-  %.sink.i = select i1 %.not16.i.not, i32 2, i32 1
-  %2 = xor i32 %.0.i, %.sink.i
-  %i.i = xor i32 %2, 4
+  %.sink.i = select i1 %.not16.i.not, i32 6, i32 5
+  %i.i = xor i32 %.sink.i, %.0.i
   store i32 %i.i, ptr %i.b, align 4, !tbaa !56
   %i.j = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 64), align 8, !tbaa !126 ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 2504
@@ -253,9 +252,8 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %.0.i = phi i32 [ %spec.select.i.i, %bb.b ], [ %i.c, %bb.a ] ; 2 uses
   %i.h = and i32 %.0.i, 4
   %.not16.i = icmp eq i32 %i.h, 0
-  %.sink.i = select i1 %.not16.i, i32 1, i32 2
-  %2 = xor i32 %.0.i, %.sink.i
-  %i.i = xor i32 %2, 4
+  %.sink.i = select i1 %.not16.i, i32 5, i32 6
+  %i.i = xor i32 %.sink.i, %.0.i
   store i32 %i.i, ptr %i.b, align 4, !tbaa !56
   %i.j = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 64), align 8, !tbaa !126 ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 2504

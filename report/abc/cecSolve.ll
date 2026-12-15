@@ -204,14 +204,13 @@ Bar_ProgressUpdate.exit:                          ; preds = %bb.q, %bb.r
   %i.dc = call i32 @Cec_ManSatCheckNode(ptr noundef %i.aj, ptr noundef %i.db) ; 3 uses
   %i.dd = icmp eq i32 %i.dc, 0                    ; 3 uses
   %i.de = load i64, ptr %i.bm, align 4
-  %12 = select i1 %i.dd, i64 1073741824, i64 0
   %i.df = and i64 %i.de, -4611686019501129729
-  %13 = or disjoint i64 %i.df, %12
-  %14 = icmp eq i32 %i.dc, 1                      ; 3 uses
-  %i.dg = select i1 %14, i64 4611686018427387904, i64 0
-  %i.dh = or disjoint i64 %13, %i.dg
+  %12 = icmp eq i32 %i.dc, 1                      ; 3 uses
+  %13 = select i1 %12, i64 4611686018427387904, i64 0
+  %i.dg = select i1 %i.dd, i64 1073741824, i64 %13
+  %i.dh = or disjoint i64 %i.dg, %i.df
   store i64 %i.dh, ptr %i.bm, align 4
-  %or.cond = and i1 %i.au, %14
+  %or.cond = and i1 %i.au, %12
   br i1 %or.cond, label %bb.s, label %bb.ae
 
 bb.s:                                             ; preds = %Bar_ProgressUpdate.exit
@@ -421,7 +420,7 @@ Cex_ManGenCex.exit:                               ; preds = %bb.ak, %bb.ag, %bb.
   br label %bb.al
 
 bb.al:                                            ; preds = %Cex_ManGenCex.exit, %bb.ae
-  %or.cond5 = and i1 %i.bc, %14
+  %or.cond5 = and i1 %i.bc, %12
   br i1 %or.cond5, label %.thread, label %bb.am
 
 .thread:                                          ; preds = %bb.al
@@ -743,16 +742,15 @@ bb.c:                                             ; preds = %.lr.ph.split.us
   %i.ap = load i8, ptr %i.ao, align 1, !tbaa !112 ; 2 uses
   %i.aq = icmp eq i8 %i.ap, 0                     ; 2 uses
   %i.ar = load i64, ptr %i.al, align 4
-  %5 = select i1 %i.aq, i64 1073741824, i64 0
   %i.as = and i64 %i.ar, -4611686019501129729
-  %6 = or disjoint i64 %i.as, %5
-  %7 = icmp ne i8 %i.ap, 1                        ; 2 uses
-  %i.at = select i1 %7, i64 0, i64 4611686018427387904
-  %i.au = or disjoint i64 %6, %i.at
+  %5 = icmp ne i8 %i.ap, 1                        ; 2 uses
+  %6 = select i1 %5, i64 0, i64 4611686018427387904
+  %i.at = select i1 %i.aq, i64 1073741824, i64 %6
+  %i.au = or disjoint i64 %i.at, %i.as
   store i64 %i.au, ptr %i.al, align 4
   %.val40.us = load i32, ptr %i.ae, align 4, !tbaa !70
   %i.av = icmp sgt i32 %.val40.us, 0
-  %or.cond.us = select i1 %i.av, i1 %7, i1 false
+  %or.cond.us = select i1 %i.av, i1 %5, i1 false
   br i1 %or.cond.us, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
@@ -799,16 +797,15 @@ bb.h:                                             ; preds = %.lr.ph.split
   %i.bl = load i8, ptr %i.bk, align 1, !tbaa !112 ; 2 uses
   %i.bm = icmp eq i8 %i.bl, 0                     ; 2 uses
   %i.bn = load i64, ptr %i.bh, align 4
-  %8 = select i1 %i.bm, i64 1073741824, i64 0
   %i.bo = and i64 %i.bn, -4611686019501129729
-  %9 = or disjoint i64 %i.bo, %8
-  %10 = icmp ne i8 %i.bl, 1                       ; 2 uses
-  %i.bp = select i1 %10, i64 0, i64 4611686018427387904
-  %i.bq = or disjoint i64 %9, %i.bp
+  %7 = icmp ne i8 %i.bl, 1                        ; 2 uses
+  %8 = select i1 %7, i64 0, i64 4611686018427387904
+  %i.bp = select i1 %i.bm, i64 1073741824, i64 %8
+  %i.bq = or disjoint i64 %i.bp, %i.bo
   store i64 %i.bq, ptr %i.bh, align 4
   %.val40 = load i32, ptr %i.z, align 4, !tbaa !70
   %i.br = icmp sgt i32 %.val40, 0
-  %or.cond = select i1 %i.br, i1 %10, i1 false
+  %or.cond = select i1 %i.br, i1 %7, i1 false
   br i1 %or.cond, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h

@@ -205,16 +205,15 @@ bb.af:                                            ; preds = %._crit_edge201, %bb
   %i.dc = load ptr, ptr %i.cb, align 8, !tbaa !307 ; 3 uses
   %i.dd = load ptr, ptr %7, align 8, !tbaa !308   ; 3 uses
   %.not127 = icmp eq ptr %i.dc, %i.dd             ; 3 uses
-  %i.de = select i1 %.not127, i64 0, i64 12
+  %i.de = select i1 %.not127, i64 2, i64 14
+  %25 = add i64 %i.db, %i.de
   %i.df = ptrtoint ptr %i.cp to i64
   %i.dg = ptrtoint ptr %i.co to i64               ; 2 uses
   %i.dh = sub i64 %i.df, %i.dg                    ; 3 uses
   %i.di = sdiv exact i64 %i.dh, 12
   %.not128 = icmp eq ptr %i.cp, %i.co             ; 4 uses
-  %i.dj = select i1 %.not128, i64 0, i64 12
-  %25 = add i64 %i.db, 6
-  %26 = add i64 %25, %i.de
-  %i.dk = add i64 %26, %i.dj                      ; 2 uses
+  %i.dj = select i1 %.not128, i64 4, i64 16
+  %i.dk = add i64 %25, %i.dj                      ; 2 uses
   %i.dl = add i64 %i.dk, %i.cv                    ; 2 uses
   %.pre204 = load ptr, ptr %9, align 8, !tbaa !303 ; 3 uses
   br i1 %.not127, label %._crit_edge205, label %bb.ag
@@ -231,9 +230,8 @@ bb.ag:                                            ; preds = %bb.af
   %i.dp = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.dq = load ptr, ptr %i.dp, align 8, !tbaa !307 ; 2 uses
   %.not129 = icmp eq ptr %i.dq, %.pre204
-  %i.dr = select i1 %.not129, i64 0, i64 12
-  %27 = add i64 %i.do, 6
-  %i.ds = add i64 %27, %i.dr
+  %i.dr = select i1 %.not129, i64 6, i64 18
+  %i.ds = add i64 %i.do, %i.dr
   br label %bb.ah
 
 bb.ah:                                            ; preds = %._crit_edge205, %bb.ag

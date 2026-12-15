@@ -198,9 +198,8 @@ _ZN4ojph5local9param_siz18set_num_componentsEj.exit: ; preds = %._crit_edge.i, %
 define hidden void @_ZN4ojph9param_siz13set_componentEjRKNS_5pointEjb(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, i32 noundef %1, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(8) %2, i32 noundef %3, i1 noundef zeroext %4) local_unnamed_addr #2 align 2 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !24
-  %5 = add i32 %3, 255
-  %i.b = select i1 %4, i32 128, i32 0
-  %i.c = add i32 %5, %i.b
+  %i.b = select i1 %4, i32 127, i32 255
+  %i.c = add i32 %i.b, %3
   %i.d = trunc i32 %i.c to i8
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !33
