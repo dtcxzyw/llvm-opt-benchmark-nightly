@@ -193,7 +193,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.167 = private unnamed_addr constant [16 x i8] c"decoder failed\0A\00", align 1
 @.str.168 = private unnamed_addr constant [13 x i8] c"bad size %d\0A\00", align 1
 @__func__.decode_bytes = private unnamed_addr constant [13 x i8] c"decode_bytes\00", align 1
-@__const.decode_addgroup.group = private unnamed_addr constant [8 x i32] [i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21], align 16
 @__const.decode_rotgroup.group = private unnamed_addr constant [8 x i32] [i32 62, i32 63, i32 64, i32 65, i32 66, i32 68, i32 66, i32 71], align 16
 @.str.169 = private unnamed_addr constant [38 x i8] c"x87 opcode %x %x (%x %x) not decoded\0A\00", align 1
 @__const.decode_f7group.group = private unnamed_addr constant [8 x i32] [i32 24, i32 24, i32 25, i32 26, i32 74, i32 77, i32 72, i32 73], align 16
@@ -596,11 +595,10 @@ bb.a:
   %i.b = load i8, ptr %i.a, align 1
   %i.c = lshr i8 %i.b, 3
   %i.d = and i8 %i.c, 7
-  %2 = zext nneg i8 %i.d to i64
-  %3 = getelementptr inbounds nuw [4 x i8], ptr @__const.decode_addgroup.group, i64 %2
-  %4 = load i32, ptr %3, align 4
+  %narrow = add nuw nsw i8 %i.d, 14
+  %2 = zext nneg i8 %narrow to i32
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 12
-  store i32 %4, ptr %i.e, align 4
+  store i32 %2, ptr %i.e, align 4
   ret void
 }
 

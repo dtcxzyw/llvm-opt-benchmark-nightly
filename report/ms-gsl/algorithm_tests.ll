@@ -11,7 +11,6 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87", target_cpu:
     ".globl _ZSt21ios_base_library_initv"
 
 %"struct.std::array" = type { [5 x i32] }
-%"struct.std::array.17" = type { [5 x i16] }
 %"class.std::basic_ostream" = type { ptr, %"class.std::basic_ios" }
 %"class.std::basic_ios" = type { %"class.std::ios_base", ptr, i8, i8, ptr, ptr, ptr, ptr }
 %"class.std::ios_base" = type { ptr, i64, i64, i32, i32, i32, ptr, %"struct.std::ios_base::_Words", [8 x %"struct.std::ios_base::_Words"], i32, ptr, %"class.std::locale" }
@@ -208,7 +207,6 @@ $_ZZN7testing8internal11MatcherBaseIRKNSt7__cxx1112basic_stringIcSt11char_traits
 @__const._ZN30algorithm_tests_same_type_Test8TestBodyEv.src.9 = private unnamed_addr constant %"struct.std::array" { [5 x i32] [i32 1, i32 2, i32 3, i32 4, i32 5] }, align 4
 @_ZN36algorithm_tests_compatible_type_Test10test_info_E = dso_local global ptr null, align 8
 @.str.11 = private unnamed_addr constant [16 x i8] c"compatible_type\00", align 1
-@__const._ZN36algorithm_tests_compatible_type_Test8TestBodyEv.src.14 = private unnamed_addr constant %"struct.std::array.17" { [5 x i16] [i16 1, i16 2, i16 3, i16 4, i16 5] }, align 2
 @_ZN43algorithm_tests_small_destination_span_Test10test_info_E = dso_local global ptr null, align 8
 @.str.16 = private unnamed_addr constant [23 x i8] c"small_destination_span\00", align 1
 @.str.17 = private unnamed_addr constant [33 x i8] c"copy(src_span_dyn, dst_span_dyn)\00", align 1
@@ -492,8 +490,8 @@ bb.a:                                             ; preds = %_ZNK3gsl4spanIiLm18
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   %i.i = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %.049316 ; 2 uses
   %i.j = load i32, ptr %i.i, align 4
-  %37 = getelementptr inbounds nuw [4 x i8], ptr @__const._ZN30algorithm_tests_same_type_Test8TestBodyEv.src.9, i64 %.049316
-  %38 = load i32, ptr %37, align 4                ; 2 uses
+  %37 = trunc nuw nsw i64 %.049316 to i32
+  %38 = add nuw nsw i32 %37, 1                    ; 2 uses
   %i.k = icmp eq i32 %i.j, %38                    ; 2 uses
   %i.l = zext i1 %i.k to i8
   store i8 %i.l, ptr %2, align 8
@@ -785,8 +783,8 @@ bb.aa:                                            ; preds = %_ZNK3gsl4spanIiLm18
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #21
   %i.bv = getelementptr inbounds nuw [4 x i8], ptr %10, i64 %.080317 ; 2 uses
   %i.bw = load i32, ptr %i.bv, align 4
-  %39 = getelementptr inbounds nuw [4 x i8], ptr @__const._ZN30algorithm_tests_same_type_Test8TestBodyEv.src.9, i64 %.080317
-  %40 = load i32, ptr %39, align 4                ; 2 uses
+  %39 = trunc nuw nsw i64 %.080317 to i32
+  %40 = add nuw nsw i32 %39, 1                    ; 2 uses
   %i.bx = icmp eq i32 %i.bw, %40                  ; 2 uses
   %i.by = zext i1 %i.bx to i8
   store i8 %i.by, ptr %11, align 8
@@ -1078,8 +1076,8 @@ bb.ba:                                            ; preds = %_ZNK3gsl4spanIiLm10
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #21
   %i.ei = getelementptr inbounds nuw [4 x i8], ptr %19, i64 %.081318 ; 2 uses
   %i.ej = load i32, ptr %i.ei, align 4
-  %41 = getelementptr inbounds nuw [4 x i8], ptr @__const._ZN30algorithm_tests_same_type_Test8TestBodyEv.src.9, i64 %.081318
-  %42 = load i32, ptr %41, align 4                ; 2 uses
+  %41 = trunc nuw nsw i64 %.081318 to i32
+  %42 = add nuw nsw i32 %41, 1                    ; 2 uses
   %i.ek = icmp eq i32 %i.ej, %42                  ; 2 uses
   %i.el = zext i1 %i.ek to i8
   store i8 %i.el, ptr %20, align 8
@@ -1363,8 +1361,8 @@ bb.cb:                                            ; preds = %_ZNK3gsl4spanIiLm10
   call void @llvm.lifetime.start.p0(ptr nonnull %29) #21
   %i.gr = getelementptr inbounds nuw [4 x i8], ptr %28, i64 %.0319 ; 2 uses
   %i.gs = load i32, ptr %i.gr, align 4
-  %43 = getelementptr inbounds nuw [4 x i8], ptr @__const._ZN30algorithm_tests_same_type_Test8TestBodyEv.src.9, i64 %.0319
-  %44 = load i32, ptr %43, align 4                ; 2 uses
+  %43 = trunc nuw nsw i64 %.0319 to i32
+  %44 = add nuw nsw i32 %43, 1                    ; 2 uses
   %i.gt = icmp eq i32 %i.gs, %44                  ; 2 uses
   %i.gu = zext i1 %i.gt to i8
   store i8 %i.gu, ptr %29, align 8
@@ -1760,10 +1758,9 @@ bb.a:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   %i.o = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %.049326 ; 2 uses
   %i.p = load i32, ptr %i.o, align 4
-  %37 = getelementptr inbounds nuw [2 x i8], ptr @__const._ZN36algorithm_tests_compatible_type_Test8TestBodyEv.src.14, i64 %.049326
-  %38 = load i16, ptr %37, align 2
-  %39 = sext i16 %38 to i32                       ; 2 uses
-  %i.q = icmp eq i32 %i.p, %39                    ; 2 uses
+  %37 = trunc nuw nsw i64 %.049326 to i32
+  %38 = add nuw nsw i32 %37, 1                    ; 2 uses
+  %i.q = icmp eq i32 %i.p, %38                    ; 2 uses
   %i.r = zext i1 %i.q to i8
   store i8 %i.r, ptr %2, align 8
   store ptr null, ptr %i.d, align 8
@@ -1897,7 +1894,7 @@ _ZN7testing15AssertionResultD2Ev.exit:            ; preds = %bb.a, %bb.l, %_ZNKS
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #21
   %i.as = getelementptr inbounds nuw i8, ptr %i.o, i64 20
   %i.at = load i32, ptr %i.as, align 4
-  %i.au = icmp eq i32 %i.at, %39                  ; 2 uses
+  %i.au = icmp eq i32 %i.at, %38                  ; 2 uses
   %i.av = zext i1 %i.au to i8
   store i8 %i.av, ptr %6, align 8
   store ptr null, ptr %i.f, align 8
@@ -2058,10 +2055,9 @@ bb.aa:                                            ; preds = %_ZNK3gsl4spanIiLm18
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #21
   %i.ce = getelementptr inbounds nuw [4 x i8], ptr %10, i64 %.080327 ; 2 uses
   %i.cf = load i32, ptr %i.ce, align 4
-  %40 = getelementptr inbounds nuw [2 x i8], ptr @__const._ZN36algorithm_tests_compatible_type_Test8TestBodyEv.src.14, i64 %.080327
-  %41 = load i16, ptr %40, align 2
-  %42 = sext i16 %41 to i32                       ; 2 uses
-  %i.cg = icmp eq i32 %i.cf, %42                  ; 2 uses
+  %39 = trunc nuw nsw i64 %.080327 to i32
+  %40 = add nuw nsw i32 %39, 1                    ; 2 uses
+  %i.cg = icmp eq i32 %i.cf, %40                  ; 2 uses
   %i.ch = zext i1 %i.cg to i8
   store i8 %i.ch, ptr %11, align 8
   store ptr null, ptr %i.k, align 8
@@ -2195,7 +2191,7 @@ _ZN7testing15AssertionResultD2Ev.exit189:         ; preds = %bb.aa, %bb.al, %_ZN
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #21
   %i.di = getelementptr inbounds nuw i8, ptr %i.ce, i64 20
   %i.dj = load i32, ptr %i.di, align 4
-  %i.dk = icmp eq i32 %i.dj, %42                  ; 2 uses
+  %i.dk = icmp eq i32 %i.dj, %40                  ; 2 uses
   %i.dl = zext i1 %i.dk to i8
   store i8 %i.dl, ptr %15, align 8
   store ptr null, ptr %i.m, align 8
@@ -2356,10 +2352,9 @@ bb.ba:                                            ; preds = %.lr.ph.i.i.i.i.i.i.
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #21
   %i.eu = getelementptr inbounds nuw [4 x i8], ptr %19, i64 %.081328 ; 2 uses
   %i.ev = load i32, ptr %i.eu, align 4
-  %43 = getelementptr inbounds nuw [2 x i8], ptr @__const._ZN36algorithm_tests_compatible_type_Test8TestBodyEv.src.14, i64 %.081328
-  %44 = load i16, ptr %43, align 2
-  %45 = sext i16 %44 to i32                       ; 2 uses
-  %i.ew = icmp eq i32 %i.ev, %45                  ; 2 uses
+  %41 = trunc nuw nsw i64 %.081328 to i32
+  %42 = add nuw nsw i32 %41, 1                    ; 2 uses
+  %i.ew = icmp eq i32 %i.ev, %42                  ; 2 uses
   %i.ex = zext i1 %i.ew to i8
   store i8 %i.ex, ptr %20, align 8
   store ptr null, ptr %i.ca, align 8
@@ -2493,7 +2488,7 @@ _ZN7testing15AssertionResultD2Ev.exit232:         ; preds = %bb.ba, %bb.bl, %_ZN
   call void @llvm.lifetime.start.p0(ptr nonnull %24) #21
   %i.fy = getelementptr inbounds nuw i8, ptr %i.eu, i64 20
   %i.fz = load i32, ptr %i.fy, align 4
-  %i.ga = icmp eq i32 %i.fz, %45                  ; 2 uses
+  %i.ga = icmp eq i32 %i.fz, %42                  ; 2 uses
   %i.gb = zext i1 %i.ga to i8
   store i8 %i.gb, ptr %24, align 8
   store ptr null, ptr %i.cc, align 8
@@ -2642,10 +2637,9 @@ bb.cb:                                            ; preds = %_ZNK3gsl4spanIiLm10
   call void @llvm.lifetime.start.p0(ptr nonnull %29) #21
   %i.hd = getelementptr inbounds nuw [4 x i8], ptr %28, i64 %.0329 ; 2 uses
   %i.he = load i32, ptr %i.hd, align 4
-  %46 = getelementptr inbounds nuw [2 x i8], ptr @__const._ZN36algorithm_tests_compatible_type_Test8TestBodyEv.src.14, i64 %.0329
-  %47 = load i16, ptr %46, align 2
-  %48 = sext i16 %47 to i32                       ; 2 uses
-  %i.hf = icmp eq i32 %i.he, %48                  ; 2 uses
+  %43 = trunc nuw nsw i64 %.0329 to i32
+  %44 = add nuw nsw i32 %43, 1                    ; 2 uses
+  %i.hf = icmp eq i32 %i.he, %44                  ; 2 uses
   %i.hg = zext i1 %i.hf to i8
   store i8 %i.hg, ptr %29, align 8
   store ptr null, ptr %i.eq, align 8
@@ -2779,7 +2773,7 @@ _ZN7testing15AssertionResultD2Ev.exit266:         ; preds = %bb.cb, %bb.cm, %_ZN
   call void @llvm.lifetime.start.p0(ptr nonnull %33) #21
   %i.ih = getelementptr inbounds nuw i8, ptr %i.hd, i64 20
   %i.ii = load i32, ptr %i.ih, align 4
-  %i.ij = icmp eq i32 %i.ii, %48                  ; 2 uses
+  %i.ij = icmp eq i32 %i.ii, %44                  ; 2 uses
   %i.ik = zext i1 %i.ij to i8
   store i8 %i.ik, ptr %33, align 8
   store ptr null, ptr %i.es, align 8

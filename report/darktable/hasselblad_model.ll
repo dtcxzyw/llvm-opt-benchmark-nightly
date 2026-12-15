@@ -1,7 +1,7 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/darktable/original/hasselblad_model?download=true
 inline.NumInlined: 5
-loop-unroll.NumCompletelyUnrolled: 3
-loop-unroll.NumUnrolled: 3
+loop-unroll.NumCompletelyUnrolled: 2
+loop-unroll.NumUnrolled: 2
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -77,9 +77,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.80 = private unnamed_addr constant [5 x i8] c"hDNG\00", align 1
 @.str.81 = private unnamed_addr constant [5 x i8] c"aDNG\00", align 1
 @.str.82 = private unnamed_addr constant [8 x i8] c"a(hDNG)\00", align 1
-@switch.table._ZN6LibRaw21HassyRawFormat_idx2HREj = private unnamed_addr constant [7 x ptr] [ptr @_ZL14HassyRawFormat, ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 16), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 32), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 48), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 64), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 80), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 96)], align 8
-@switch.table._ZN6LibRaw15parseHassyModelEv = private unnamed_addr constant [7 x i8] c"\00\01\02\01\02\05\02", align 4
-@switch.table._ZN6LibRaw15parseHassyModelEv.1 = private unnamed_addr constant [7 x ptr] [ptr @_ZL14HassyRawFormat, ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 16), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 32), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 16), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 32), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 80), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 32)], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define noundef ptr @_ZN6LibRaw21HassyRawFormat_idx2HREj(ptr nofree noundef nonnull readnone align 8 captures(none) dereferenceable(768512) %0, i32 noundef %1) local_unnamed_addr #0 align 2 {
@@ -89,9 +86,8 @@ bb.a:
 
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %1 to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN6LibRaw21HassyRawFormat_idx2HREj, i64 %i.b
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  %i.c = getelementptr inbounds nuw i8, ptr %switch.load, i64 8
+  %2 = getelementptr inbounds nuw [16 x i8], ptr @_ZL14HassyRawFormat, i64 %i.b
+  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !14
   br label %.loopexit
 
@@ -494,29 +490,30 @@ bb.is:                                            ; preds = %bb.ir
 
 bb.it:                                            ; preds = %bb.is, %bb.ir, %bb.iq
   %i.pk = load i32, ptr %i.aa, align 8, !tbaa !84 ; 4 uses
-  %1 = icmp ult i32 %i.pk, 7
-  br i1 %1, label %switch.lookup, label %_ZN6LibRaw21HassyRawFormat_idx2HREj.exit
+  switch i32 %i.pk, label %switch.lookup [
+    i32 4, label %.thread326
+    i32 6, label %.thread326
+    i32 3, label %1
+  ]
 
-switch.lookup:                                    ; preds = %bb.it
-  %2 = zext nneg i32 %i.pk to i64
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN6LibRaw15parseHassyModelEv, i64 %2
-  %switch.load = load i8, ptr %switch.gep, align 1, !range !94, !noundef !95
-  %switch.ext = zext nneg i8 %switch.load to i32
-  %3 = zext nneg i32 %i.pk to i64
-  %switch.gep470 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN6LibRaw15parseHassyModelEv.1, i64 %3
-  %switch.load471 = load ptr, ptr %switch.gep470, align 8
+1:                                                ; preds = %bb.it
   br label %.thread326
 
-.thread326:                                       ; preds = %switch.lookup, %bb.is
-  %.4320 = phi i32 [ %switch.ext, %switch.lookup ], [ 5, %bb.is ]
-  %.lcssa.i = phi ptr [ %switch.load471, %switch.lookup ], [ getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 80), %bb.is ]
-  %i.pl = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 8
+switch.lookup:                                    ; preds = %bb.it
+  %2 = icmp ult i32 %i.pk, 7
+  br i1 %2, label %.thread326, label %_ZN6LibRaw21HassyRawFormat_idx2HREj.exit
+
+.thread326:                                       ; preds = %bb.it, %bb.it, %1, %bb.is, %switch.lookup
+  %.4321 = phi i32 [ %i.pk, %switch.lookup ], [ 2, %bb.it ], [ 2, %bb.it ], [ 1, %1 ], [ 5, %bb.is ] ; 2 uses
+  %3 = zext nneg i32 %.4321 to i64
+  %4 = getelementptr inbounds nuw [16 x i8], ptr @_ZL14HassyRawFormat, i64 %3
+  %i.pl = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.pm = load ptr, ptr %i.pl, align 8, !tbaa !14
   br label %_ZN6LibRaw21HassyRawFormat_idx2HREj.exit
 
-_ZN6LibRaw21HassyRawFormat_idx2HREj.exit:         ; preds = %bb.it, %.thread326
-  %.4321.a = phi i32 [ %.4320, %.thread326 ], [ %i.pk, %bb.it ]
-  %i.pn = phi ptr [ %i.pm, %.thread326 ], [ null, %bb.it ] ; 2 uses
+_ZN6LibRaw21HassyRawFormat_idx2HREj.exit:         ; preds = %switch.lookup, %.thread326
+  %.4321.a = phi i32 [ %.4321, %.thread326 ], [ %i.pk, %switch.lookup ]
+  %i.pn = phi ptr [ %i.pm, %.thread326 ], [ null, %switch.lookup ] ; 2 uses
   %i.po = add i32 %.4321.a, -1
   %or.cond7 = icmp ult i32 %i.po, 2
   br i1 %or.cond7, label %bb.iu, label %_ZL14limited_strcatPcPKcm.exit209
@@ -620,13 +617,13 @@ bb.jd:                                            ; preds = %bb.jb
 
 bb.je:                                            ; preds = %bb.jb
   %i.qv = getelementptr inbounds nuw i8, ptr %0, i64 192696
-  %i.qw = load float, ptr %i.qv, align 8, !tbaa !96
+  %i.qw = load float, ptr %i.qv, align 8, !tbaa !94
   %i.qx = fcmp reassoc nsz arcp contract afn ogt float %i.qw, 1.000000e+00
   br i1 %i.qx, label %bb.jf, label %.thread331.tail.thread
 
 bb.jf:                                            ; preds = %bb.je
   %i.qy = getelementptr inbounds nuw i8, ptr %0, i64 192700
-  %i.qz = load float, ptr %i.qy, align 4, !tbaa !97 ; 2 uses
+  %i.qz = load float, ptr %i.qy, align 4, !tbaa !95 ; 2 uses
   %i.ra = fcmp reassoc nsz arcp contract afn ogt float %i.qz, 1.000000e+01
   br i1 %i.ra, label %bb.jg, label %.thread331.tail.thread
 
@@ -657,18 +654,18 @@ bb.ji:                                            ; preds = %bb.jg
 
 bb.jj:                                            ; preds = %.thread331.tail.thread
   %i.rh = getelementptr inbounds nuw i8, ptr %0, i64 384228 ; 2 uses
-  %i.ri = load i32, ptr %i.rh, align 4, !tbaa !98
+  %i.ri = load i32, ptr %i.rh, align 4, !tbaa !96
   %.not204 = icmp eq i32 %i.ri, 0
   br i1 %.not204, label %bb.jk, label %bb.jl
 
 bb.jk:                                            ; preds = %bb.jj
   %i.rj = getelementptr inbounds nuw i8, ptr %0, i64 524
-  %i.rk = load i32, ptr %i.rj, align 4, !tbaa !99
-  %i.rl = load ptr, ptr %0, align 8, !tbaa !101
+  %i.rk = load i32, ptr %i.rj, align 4, !tbaa !97
+  %i.rl = load ptr, ptr %0, align 8, !tbaa !99
   %i.rm = getelementptr inbounds nuw i8, ptr %i.rl, i64 72
   %i.rn = load ptr, ptr %i.rm, align 8
-  %i.ro = call noundef i32 %i.rn(ptr noundef nonnull align 8 dereferenceable(768512) %0, i32 noundef %i.rk, ptr noundef nonnull %i.rf, i32 noundef 0), !call_target !111
-  store i32 %i.ro, ptr %i.rh, align 4, !tbaa !98
+  %i.ro = call noundef i32 %i.rn(ptr noundef nonnull align 8 dereferenceable(768512) %0, i32 noundef %i.rk, ptr noundef nonnull %i.rf, i32 noundef 0), !call_target !109
+  store i32 %i.ro, ptr %i.rh, align 4, !tbaa !96
   br label %bb.jl
 
 bb.jl:                                            ; preds = %bb.jk, %bb.jj, %.thread331.tail.thread
@@ -833,7 +830,7 @@ attributes #12 = { nounwind }
 !78 = distinct !{null}
 !79 = !{!75, !17, i64 1336}
 !80 = !{!75, !17, i64 1338}
-!81 = distinct !DICompositeType(tag: DW_TAG_class_type, name: "LibRaw", file: !102, line: 188, size: 6148096, flags: DIFlagFwdDecl | DIFlagNonTrivial, identifier: "_ZTS6LibRaw")
+!81 = distinct !DICompositeType(tag: DW_TAG_class_type, name: "LibRaw", file: !100, line: 188, size: 6148096, flags: DIFlagFwdDecl | DIFlagNonTrivial, identifier: "_ZTS6LibRaw")
 !82 = !{!75, !17, i64 18}
 !83 = !{!75, !17, i64 16}
 !84 = !{!75, !8, i64 2664}
@@ -846,22 +843,20 @@ attributes #12 = { nounwind }
 !91 = !{!75, !8, i64 2560}
 !92 = !{!75, !8, i64 2556}
 !93 = !{!75, !8, i64 2564}
-!94 = !{i8 0, i8 6}
-!95 = !{}
-!96 = !{!75, !21, i64 192696}
-!97 = !{!75, !21, i64 192700}
-!98 = !{!75, !8, i64 384228}
-!99 = !{!75, !8, i64 524}
-!100 = !{!"vtable pointer", !6, i64 0}
-!101 = !{!100, !100, i64 0}
-!102 = !DIFile(filename: "src/external/LibRaw/libraw/libraw.h", directory: "/opt-bench/work/darktable/darktable", checksumkind: CSK_MD5, checksum: "74f509d56e54266474f737b86ec23b25")
-!103 = !DIBasicType(name: "int", size: 32, encoding: DW_ATE_signed)
-!104 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !81, size: 64, flags: DIFlagArtificial | DIFlagObjectPointer)
-!105 = !DIBasicType(name: "unsigned int", size: 32, encoding: DW_ATE_unsigned)
-!106 = !DIBasicType(name: "char", size: 8, encoding: DW_ATE_signed_char)
-!107 = !DIDerivedType(tag: DW_TAG_const_type, baseType: !106)
-!108 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !107, size: 64)
-!109 = !{!103, !104, !105, !108, !103}
-!110 = !DISubroutineType(types: !109)
-!111 = !DISubprogram(name: "adobe_coeff", linkageName: "_ZN6LibRaw11adobe_coeffEjPKci", scope: !81, file: !102, line: 348, type: !110, scopeLine: 348, containingType: !81, virtualIndex: 9, flags: DIFlagPublic | DIFlagPrototyped, spFlags: DISPFlagVirtual | DISPFlagOptimized)
+!94 = !{!75, !21, i64 192696}
+!95 = !{!75, !21, i64 192700}
+!96 = !{!75, !8, i64 384228}
+!97 = !{!75, !8, i64 524}
+!98 = !{!"vtable pointer", !6, i64 0}
+!99 = !{!98, !98, i64 0}
+!100 = !DIFile(filename: "src/external/LibRaw/libraw/libraw.h", directory: "/opt-bench/work/darktable/darktable", checksumkind: CSK_MD5, checksum: "74f509d56e54266474f737b86ec23b25")
+!101 = !DIBasicType(name: "int", size: 32, encoding: DW_ATE_signed)
+!102 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !81, size: 64, flags: DIFlagArtificial | DIFlagObjectPointer)
+!103 = !DIBasicType(name: "unsigned int", size: 32, encoding: DW_ATE_unsigned)
+!104 = !DIBasicType(name: "char", size: 8, encoding: DW_ATE_signed_char)
+!105 = !DIDerivedType(tag: DW_TAG_const_type, baseType: !104)
+!106 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !105, size: 64)
+!107 = !{!101, !102, !103, !106, !101}
+!108 = !DISubroutineType(types: !107)
+!109 = !DISubprogram(name: "adobe_coeff", linkageName: "_ZN6LibRaw11adobe_coeffEjPKci", scope: !81, file: !100, line: 348, type: !108, scopeLine: 348, containingType: !81, virtualIndex: 9, flags: DIFlagPublic | DIFlagPrototyped, spFlags: DISPFlagVirtual | DISPFlagOptimized)
 end_hunk_1

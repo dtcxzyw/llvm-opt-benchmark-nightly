@@ -92,27 +92,21 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.f = tail call i32 @get_log_level() #5
   %i.g = icmp sgt i32 %i.f, 3
-  %.pre9 = load i32, ptr @mode, align 4           ; 2 uses
+  %.pre9 = load i32, ptr @mode, align 4           ; 3 uses
   br i1 %i.g, label %.preheader, label %bb.f
 
-1:                                                ; preds = %.preheader
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, 4
-  br i1 %exitcond.not.i, label %bb.e, label %.preheader, !llvm.loop !1
+.preheader:                                       ; preds = %bb.d
+  %1 = icmp ult i32 %.pre9, 4
+  br i1 %1, label %_mode_string.exit, label %bb.e
 
-.preheader:                                       ; preds = %bb.d, %1
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %1 ], [ 0, %bb.d ] ; 2 uses
-  %2 = getelementptr inbounds nuw [16 x i8], ptr @modes, i64 %indvars.iv.i ; 2 uses
-  %3 = load i32, ptr %2, align 16
-  %4 = icmp eq i32 %3, %.pre9
-  br i1 %4, label %_mode_string.exit, label %1
-
-bb.e:                                             ; preds = %1
+bb.e:                                             ; preds = %.preheader
   tail call void (ptr, ...) @fatal_abort(ptr noundef nonnull @.str.3) #4
   unreachable
 
 _mode_string.exit:                                ; preds = %.preheader
-  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %2 = zext nneg i32 %.pre9 to i64
+  %3 = getelementptr inbounds nuw [16 x i8], ptr @modes, i64 %2
+  %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.i = load ptr, ptr %i.h, align 8
   tail call void (i32, ptr, ...) @log_var(i32 noundef 4, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.pollctl_init, ptr noundef %i.i, i32 noundef %0) #5
   %.pre = load i32, ptr @mode, align 4
@@ -165,29 +159,20 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.d = tail call i32 @get_log_level() #5
   %i.e = icmp sgt i32 %i.d, 3
-  br i1 %i.e, label %.preheader.split.preheader, label %bb.f
+  br i1 %i.e, label %bb.d, label %bb.f
 
-.preheader.split.preheader:                       ; preds = %bb.c
-  %1 = load i32, ptr @mode, align 4
-  br label %bb.d
+bb.d:                                             ; preds = %bb.c
+  %i.f = load i32, ptr @mode, align 4             ; 2 uses
+  %1 = icmp ult i32 %i.f, 4
+  br i1 %1, label %_mode_string.exit4, label %bb.e
 
-2:                                                ; preds = %bb.d
-  %indvars.iv.next.i2 = add nuw nsw i64 %indvars.iv.i1, 1 ; 2 uses
-  %exitcond.not.i3 = icmp eq i64 %indvars.iv.next.i2, 4
-  br i1 %exitcond.not.i3, label %bb.e, label %bb.d, !llvm.loop !1
-
-bb.d:                                             ; preds = %2, %.preheader.split.preheader
-  %indvars.iv.i1 = phi i64 [ 0, %.preheader.split.preheader ], [ %indvars.iv.next.i2, %2 ] ; 2 uses
-  %3 = getelementptr inbounds nuw [16 x i8], ptr @modes, i64 %indvars.iv.i1 ; 2 uses
-  %i.f = load i32, ptr %3, align 16
-  %4 = icmp eq i32 %i.f, %1
-  br i1 %4, label %_mode_string.exit4, label %2
-
-bb.e:                                             ; preds = %2
+bb.e:                                             ; preds = %bb.d
   tail call void (ptr, ...) @fatal_abort(ptr noundef nonnull @.str.3) #4
   unreachable
 
 _mode_string.exit4:                               ; preds = %bb.d
+  %2 = zext nneg i32 %i.f to i64
+  %3 = getelementptr inbounds nuw [16 x i8], ptr @modes, i64 %2
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.h = load ptr, ptr %i.g, align 8
   tail call void (i32, ptr, ...) @log_var(i32 noundef 4, ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.pollctl_set_mode, ptr noundef nonnull @.str.5, ptr noundef %i.h) #5
@@ -208,30 +193,21 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call i32 @get_log_level() #5
   %i.d = icmp sgt i32 %i.c, 3
-  br i1 %i.d, label %0, label %bb.e
+  br i1 %i.d, label %bb.c, label %bb.e
 
-0:                                                ; preds = %bb.b
-  %1 = load i32, ptr @mode, align 4
-  br label %bb.c
+bb.c:                                             ; preds = %bb.b
+  %i.e = load i32, ptr @mode, align 4             ; 2 uses
+  %0 = icmp ult i32 %i.e, 4
+  br i1 %0, label %_mode_string.exit, label %bb.d
 
-2:                                                ; preds = %bb.c
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, 4
-  br i1 %exitcond.not.i, label %bb.d, label %bb.c, !llvm.loop !1
-
-bb.c:                                             ; preds = %2, %0
-  %indvars.iv.i = phi i64 [ 0, %0 ], [ %indvars.iv.next.i, %2 ] ; 2 uses
-  %3 = getelementptr inbounds nuw [16 x i8], ptr @modes, i64 %indvars.iv.i ; 2 uses
-  %i.e = load i32, ptr %3, align 16
-  %4 = icmp eq i32 %i.e, %1
-  br i1 %4, label %_mode_string.exit, label %2
-
-bb.d:                                             ; preds = %2
+bb.d:                                             ; preds = %bb.c
   tail call void (ptr, ...) @fatal_abort(ptr noundef nonnull @.str.3) #4
   unreachable
 
 _mode_string.exit:                                ; preds = %bb.c
-  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %1 = zext nneg i32 %i.e to i64
+  %2 = getelementptr inbounds nuw [16 x i8], ptr @modes, i64 %1
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.g = load ptr, ptr %i.f, align 8
   tail call void (i32, ptr, ...) @log_var(i32 noundef 4, ptr noundef nonnull @.str.2, ptr noundef nonnull @__func__.pollctl_fini, ptr noundef %i.g) #5
   br label %bb.e
@@ -563,19 +539,18 @@ attributes #3 = { noreturn "frame-pointer"="all" "no-trapping-math"="true" "stac
 attributes #4 = { noreturn nounwind }
 attributes #5 = { nounwind }
 
-!llvm.module.flags = !{!2, !3, !4, !5, !6, !7, !8}
-!llvm.ident = !{!9}
+!llvm.module.flags = !{!1, !2, !3, !4, !5, !6, !7}
+!llvm.ident = !{!8}
 
-!0 = distinct !{!0, !10, !11}
-!1 = distinct !{!1, !10, !11}
-!2 = !{i32 7, !"Dwarf Version", i32 5}
-!3 = !{i32 2, !"Debug Info Version", i32 3}
-!4 = !{i32 8, !"PIC Level", i32 2}
-!5 = !{i32 7, !"PIE Level", i32 2}
-!6 = !{i32 7, !"uwtable", i32 2}
-!7 = !{i32 7, !"frame-pointer", i32 2}
-!8 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
-!9 = !{!"Ubuntu clang version 24.0.0 (++20260804081852+44c6aed9bd9b-1~exp1~20260804202019.1766)"}
-!10 = !{!"llvm.loop.mustprogress"}
-!11 = !{!"llvm.loop.unroll.disable"}
+!0 = distinct !{!0, !9, !10}
+!1 = !{i32 7, !"Dwarf Version", i32 5}
+!2 = !{i32 2, !"Debug Info Version", i32 3}
+!3 = !{i32 8, !"PIC Level", i32 2}
+!4 = !{i32 7, !"PIE Level", i32 2}
+!5 = !{i32 7, !"uwtable", i32 2}
+!6 = !{i32 7, !"frame-pointer", i32 2}
+!7 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
+!8 = !{!"Ubuntu clang version 24.0.0 (++20260804081852+44c6aed9bd9b-1~exp1~20260804202019.1766)"}
+!9 = !{!"llvm.loop.mustprogress"}
+!10 = !{!"llvm.loop.unroll.disable"}
 end_hunk_0

@@ -7,7 +7,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-%"struct.std::array.34" = type { [9 x i8] }
 %"class.facebook::yoga::Event::Data" = type { ptr }
 %"struct.facebook::yoga::Event::TypedData" = type { i32 }
 %"struct.facebook::yoga::LayoutableChildren<facebook::yoga::Node>::Iterator" = type { ptr, i64, %"class.std::forward_list" }
@@ -69,7 +68,6 @@ $_ZNK8facebook4yoga5Style15computePositionENS0_12PhysicalEdgeENS0_9DirectionE = 
 @.str.4 = private unnamed_addr constant [81 x i8] c"availableHeight is indefinite so heightSizingMode must be SizingMode::MaxContent\00", align 1
 @.str.5 = private unnamed_addr constant [46 x i8] c"Expected node to have custom measure function\00", align 1
 @.str.6 = private unnamed_addr constant [19 x i8] c"Invalid SizingMode\00", align 1
-@__const._ZN8facebook4yogaL19hasPercentageLengthERKNS0_5StyleE.edges = private unnamed_addr constant %"struct.std::array.34" { [9 x i8] c"\00\01\02\03\04\05\06\07\08" }, align 1
 @switch.table._ZN8facebook4yogaL19calculateLayoutImplEPNS0_4NodeEffNS0_9DirectionENS0_10SizingModeES4_ffbNS0_16LayoutPassReasonERNS0_10LayoutDataEjj.9 = private unnamed_addr constant [4 x i16] [i16 612, i16 620, i16 608, i16 616], align 8
 @switch.table._ZN8facebook4yogaL19calculateLayoutImplEPNS0_4NodeEffNS0_9DirectionENS0_10SizingModeES4_ffbNS0_16LayoutPassReasonERNS0_10LayoutDataEjj.25 = private unnamed_addr constant [4 x i16] [i16 612, i16 poison, i16 608, i16 616], align 8
 @switch.table._ZN8facebook4yogaL19calculateLayoutImplEPNS0_4NodeEffNS0_9DirectionENS0_10SizingModeES4_ffbNS0_16LayoutPassReasonERNS0_10LayoutDataEjj.26 = private unnamed_addr constant [4 x i16] [i16 596, i16 poison, i16 592, i16 592], align 8
@@ -472,11 +470,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %.critedge47
-  %.040.idx257 = phi i64 [ 0, %bb.a ], [ %.040.add, %.critedge47 ] ; 2 uses
-  %.040.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN8facebook4yogaL19hasPercentageLengthERKNS0_5StyleE.edges, i64 %.040.idx257
-  %1 = load i8, ptr %.040.ptr, align 1, !tbaa !204
-  %2 = zext i8 %1 to i64                          ; 4 uses
-  %i.i = getelementptr inbounds nuw [2 x i8], ptr %i.a, i64 %2
+  %.040.idx257 = phi i64 [ 0, %bb.a ], [ %.040.add, %.critedge47 ] ; 5 uses
+  %i.i = getelementptr inbounds nuw [2 x i8], ptr %i.a, i64 %.040.idx257
   %.sroa.0.0.copyload.i = load i16, ptr %i.i, align 1, !tbaa !12 ; 5 uses
   %i.j = and i16 %.sroa.0.0.copyload.i, 7         ; 2 uses
   switch i16 %i.j, label %bb.c [
@@ -541,7 +536,7 @@ _ZNK8facebook4yoga5Style6marginENS0_4EdgeE.exit:  ; preds = %bb.h, %_ZNK8faceboo
   br i1 %i.af, label %.critedge, label %_ZNK8facebook4yoga5Style6marginENS0_4EdgeE.exit.thread
 
 _ZNK8facebook4yoga5Style6marginENS0_4EdgeE.exit.thread: ; preds = %bb.b, %bb.b, %_ZNK8facebook4yoga5Style6marginENS0_4EdgeE.exit
-  %i.ag = getelementptr inbounds nuw [2 x i8], ptr %i.f, i64 %2
+  %i.ag = getelementptr inbounds nuw [2 x i8], ptr %i.f, i64 %.040.idx257
   %.sroa.0.0.copyload.i54 = load i16, ptr %i.ag, align 1, !tbaa !12 ; 5 uses
   %i.ah = and i16 %.sroa.0.0.copyload.i54, 7      ; 2 uses
   switch i16 %i.ah, label %bb.i [
@@ -606,7 +601,7 @@ _ZNK8facebook4yoga5Style8positionENS0_4EdgeE.exit: ; preds = %bb.n, %_ZNK8facebo
   br i1 %i.bd, label %.critedge, label %_ZNK8facebook4yoga5Style8positionENS0_4EdgeE.exit.thread
 
 _ZNK8facebook4yoga5Style8positionENS0_4EdgeE.exit.thread: ; preds = %_ZNK8facebook4yoga5Style6marginENS0_4EdgeE.exit.thread, %_ZNK8facebook4yoga5Style6marginENS0_4EdgeE.exit.thread, %_ZNK8facebook4yoga5Style8positionENS0_4EdgeE.exit
-  %i.be = getelementptr inbounds nuw [2 x i8], ptr %i.g, i64 %2
+  %i.be = getelementptr inbounds nuw [2 x i8], ptr %i.g, i64 %.040.idx257
   %.sroa.0.0.copyload.i68 = load i16, ptr %i.be, align 1, !tbaa !12 ; 5 uses
   %i.bf = and i16 %.sroa.0.0.copyload.i68, 7      ; 2 uses
   switch i16 %i.bf, label %bb.o [
@@ -671,7 +666,7 @@ _ZNK8facebook4yoga5Style7paddingENS0_4EdgeE.exit: ; preds = %bb.t, %_ZNK8faceboo
   br i1 %i.cb, label %.critedge, label %_ZNK8facebook4yoga5Style7paddingENS0_4EdgeE.exit.thread
 
 _ZNK8facebook4yoga5Style7paddingENS0_4EdgeE.exit.thread: ; preds = %_ZNK8facebook4yoga5Style8positionENS0_4EdgeE.exit.thread, %_ZNK8facebook4yoga5Style8positionENS0_4EdgeE.exit.thread, %_ZNK8facebook4yoga5Style7paddingENS0_4EdgeE.exit
-  %i.cc = getelementptr inbounds nuw [2 x i8], ptr %i.h, i64 %2
+  %i.cc = getelementptr inbounds nuw [2 x i8], ptr %i.h, i64 %.040.idx257
   %.sroa.0.0.copyload.i82 = load i16, ptr %i.cc, align 1, !tbaa !12 ; 5 uses
   %i.cd = and i16 %.sroa.0.0.copyload.i82, 7      ; 2 uses
   switch i16 %i.cd, label %bb.u [
@@ -1074,7 +1069,7 @@ bb.f:                                             ; preds = %bb.e
   %i.am = load ptr, ptr %i.ag, align 8, !tbaa !89
   %i.an = load ptr, ptr %i.af, align 8, !tbaa !90 ; 2 uses
   %.not.i.i.i6.not = icmp eq ptr %i.am, %i.an
-  br i1 %.not.i.i.i6.not, label %.loopexit12, label %_ZNK8facebook4yoga4Node8getChildEm.exit7, !llvm.loop !205
+  br i1 %.not.i.i.i6.not, label %.loopexit12, label %_ZNK8facebook4yoga4Node8getChildEm.exit7, !llvm.loop !203
 
 .loopexit12:                                      ; preds = %bb.f, %bb.d
   tail call void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str, i64 noundef 0, i64 noundef 0) #14
@@ -1433,7 +1428,7 @@ bb.n:                                             ; preds = %_ZNK8facebook4yoga4
   %i.ei = sub i64 %i.eg, %i.eh
   %i.ej = ashr exact i64 %i.ei, 3
   %i.ek = icmp ult i64 %i.ef, %i.ej
-  br i1 %i.ek, label %_ZNK8facebook4yoga4Node8getChildEm.exit, label %switch.lookup1, !llvm.loop !207
+  br i1 %i.ek, label %_ZNK8facebook4yoga4Node8getChildEm.exit, label %switch.lookup1, !llvm.loop !205
 
 bb.o:                                             ; preds = %bb.a, %bb.h, %switch.lookup1, %switch.lookup
   %.0 = phi float [ 0.000000e+00, %bb.h ], [ %i.al, %switch.lookup ], [ %i.cw, %switch.lookup1 ], [ %storemerge, %bb.a ]
@@ -1514,7 +1509,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.j = load ptr, ptr %.sroa.018.026, align 8, !tbaa !99 ; 2 uses
   %.sroa.09.0 = load ptr, ptr %.sroa.09.027, align 8, !tbaa !99 ; 2 uses
   %i.k = icmp eq ptr %.sroa.09.0, null
-  br i1 %i.k, label %.critedge, label %.lr.ph, !llvm.loop !208
+  br i1 %i.k, label %.critedge, label %.lr.ph, !llvm.loop !206
 
 .critedge:                                        ; preds = %bb.b, %bb.a
   %.sroa.013.0.lcssa = phi ptr [ %0, %bb.a ], [ %i.i, %bb.b ] ; 2 uses
@@ -1566,7 +1561,7 @@ thread-pre-split.i:                               ; preds = %_ZNSt12forward_list
   %i.u = phi ptr [ %.pr13.i, %thread-pre-split.i ], [ %.sroa.0.i.0..sroa.0.i.0..sroa.0.i.0..sroa.0.0..sroa.0.0..pr.i, %_ZNSt12forward_listISt4pairIPKN8facebook4yoga4NodeEmESaIS6_EEC2ISt24_Fwd_list_const_iteratorIS6_EvEET_SC_RKS7_.exit.i ] ; 2 uses
   %.pr13.i = load ptr, ptr %i.u, align 8, !tbaa !99 ; 2 uses
   %.not14.i.i = icmp eq ptr %.pr13.i, null
-  br i1 %.not14.i.i, label %_ZNSt12forward_listISt4pairIPKN8facebook4yoga4NodeEmESaIS6_EE15_M_splice_afterESt24_Fwd_list_const_iteratorIS6_ESA_SA_.exit.i, label %thread-pre-split.i, !llvm.loop !209
+  br i1 %.not14.i.i, label %_ZNSt12forward_listISt4pairIPKN8facebook4yoga4NodeEmESaIS6_EE15_M_splice_afterESt24_Fwd_list_const_iteratorIS6_ESA_SA_.exit.i, label %thread-pre-split.i, !llvm.loop !207
 
 .body.i:                                          ; preds = %.lr.ph.i.i.i.i, %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i)
@@ -1961,11 +1956,9 @@ attributes #18 = { builtin allocsize(0) }
 !200 = distinct !{!200, !82}
 !201 = !{!76, !23, i64 40}
 !202 = !{!199}
-!203 = !{!"_ZTSN8facebook4yoga4EdgeE", !7, i64 0}
-!204 = !{!203, !203, i64 0}
-!205 = distinct !{!205, !82, !206}
-!206 = !{!"llvm.loop.peeled.count", i32 1}
+!203 = distinct !{!203, !82, !204}
+!204 = !{!"llvm.loop.peeled.count", i32 1}
+!205 = distinct !{!205, !82}
+!206 = distinct !{!206, !82}
 !207 = distinct !{!207, !82}
-!208 = distinct !{!208, !82}
-!209 = distinct !{!209, !82}
 end_hunk_2

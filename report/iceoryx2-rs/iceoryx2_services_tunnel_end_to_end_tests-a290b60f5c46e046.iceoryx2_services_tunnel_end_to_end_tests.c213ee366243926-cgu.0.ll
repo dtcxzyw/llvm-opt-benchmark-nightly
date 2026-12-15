@@ -205,10 +205,8 @@ bb.q:                                             ; preds = %bb.p
 
 _RINvXs2J_NtNtCs8Chj7Szqq0n_4core5slice4iterINtB7_4IterNtNtCs12z9vTL7JGI_41iceoryx2_services_tunnel_end_to_end_tests3cli11PayloadTypeENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCs5WK5l2q0aFk_12clap_builder7builder12value_parserINtB2Z_15EnumValueParserBQ_ENtB2Z_16TypedValueParser9parse_refs1_0EBU_.exit: ; preds = %bb.q, %bb.p
   %.idx.lcssa14 = phi i8 [ 0, %bb.p ], [ 1, %bb.q ]
-  %notmask = shl nsw i8 -1, %.idx.lcssa14
-  %5 = xor i8 %notmask, -1
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %5, ptr %i.bi, align 1
+  store i8 %.idx.lcssa14, ptr %i.bi, align 1
   br label %bb.aa
 
 bb.r:                                             ; preds = %bb.q

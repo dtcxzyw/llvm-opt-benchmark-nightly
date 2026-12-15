@@ -53,7 +53,6 @@ target triple = "x86_64-pc-linux-gnu"
 @__func__.encodeSeq = private unnamed_addr constant [10 x i8] c"encodeSeq\00", align 1
 @.str.33 = private unnamed_addr constant [32 x i8] c"(const char*)(const void*)codes\00", align 1
 @.str.34 = private unnamed_addr constant [31 x i8] c"4 + (1 ? (0 ? 12 : 6) : 4) * 4\00", align 1
-@valueToCode = internal unnamed_addr constant [32 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10\11\12\13\14\15\16\17\18\19\1A\1B\1C\1D\1E\1F", align 16
 @bits = internal unnamed_addr constant [59 x i32] [i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15, i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 24, i32 25, i32 26, i32 27, i32 28, i32 29, i32 30, i32 31], align 16
 @.str.35 = private unnamed_addr constant [8 x i8] c"bitSize\00", align 1
 @.str.36 = private unnamed_addr constant [2 x i8] c"0\00", align 1
@@ -456,7 +455,7 @@ bb.at:                                            ; preds = %bb.ap
   %i.ks = getelementptr inbounds i8, ptr %i.kr, i64 -8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.g, i8 0, i64 24, i1 false)
-  br label %6
+  br label %bb.av
 
 bb.au:                                            ; preds = %bb.ax
   %i.kt = lshr i32 %.sroa.11.1.i, 3
@@ -490,43 +489,32 @@ BIT_closeCStream.exit.i:                          ; preds = %bb.au
   %.not79.i.i = icmp eq i64 %i.lm, %i.kp
   br i1 %.not79.i.i, label %BIT_closeCStream.exit.thread.i, label %.preheader30.preheader.i, !prof !74
 
-6:                                                ; preds = %bb.ax, %bb.at
-  %.in.i = phi i64 [ %i.ab, %bb.at ], [ %7, %bb.ax ]
+bb.av:                                            ; preds = %bb.ax, %bb.at
+  %.in.i = phi i64 [ %i.ab, %bb.at ], [ %6, %bb.ax ]
   %.sroa.0.033.i = phi i64 [ 0, %bb.at ], [ %.sroa.0.1.i, %bb.ax ]
   %.sroa.11.032.i = phi i32 [ 0, %bb.at ], [ %.sroa.11.1.i, %bb.ax ] ; 2 uses
   %.sroa.22.031.i = phi ptr [ %i.ko, %bb.at ], [ %.sroa.22.1.i, %bb.ax ] ; 3 uses
-  %7 = add nsw i64 %.in.i, -1                     ; 6 uses
-  %8 = getelementptr inbounds nuw [4 x i8], ptr %i.ij, i64 %7
-  %9 = load i32, ptr %8, align 4, !tbaa !11       ; 4 uses
-  %10 = icmp ugt i32 %9, 31
-  br i1 %10, label %11, label %15
-
-11:                                               ; preds = %6
-  %12 = call range(i32 0, 27) i32 @llvm.ctlz.i32(i32 range(i32 32, 0) %9, i1 true)
-  %13 = trunc nuw nsw i32 %12 to i8
-  %14 = sub nuw nsw i8 58, %13
-  br label %bb.av
-
-15:                                               ; preds = %6
-  %16 = zext nneg i32 %9 to i64
-  %17 = getelementptr inbounds nuw i8, ptr @valueToCode, i64 %16
-  %18 = load i8, ptr %17, align 1, !tbaa !50
-  br label %bb.av
-
-bb.av:                                            ; preds = %15, %11
-  %.074.i.i = phi i8 [ %14, %11 ], [ %18, %15 ]   ; 2 uses
-  %i.ln = zext i8 %.074.i.i to i64
+  %6 = add nsw i64 %.in.i, -1                     ; 6 uses
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %i.ij, i64 %6
+  %8 = load i32, ptr %7, align 4, !tbaa !11       ; 4 uses
+  %9 = icmp ugt i32 %8, 31
+  %10 = call range(i32 0, 27) i32 @llvm.ctlz.i32(i32 range(i32 32, 0) %8, i1 true)
+  %11 = trunc nuw nsw i32 %10 to i8
+  %12 = sub nuw nsw i8 58, %11
+  %13 = trunc nuw nsw i32 %8 to i8
+  %.074.i.i = select i1 %9, i8 %12, i8 %13        ; 2 uses
+  %i.ln = zext nneg i8 %.074.i.i to i64
   %i.lo = getelementptr inbounds nuw [4 x i8], ptr @bits, i64 %i.ln
   %i.lp = load i32, ptr %i.lo, align 4, !tbaa !11 ; 2 uses
   %notmask.i.i = shl nsw i32 -1, %i.lp
   %i.lq = xor i32 %notmask.i.i, -1
-  %i.lr = and i32 %9, %i.lq
+  %i.lr = and i32 %8, %i.lq
   %i.ls = zext nneg i32 %i.lr to i64
   %i.lt = zext nneg i32 %.sroa.11.032.i to i64
   %i.lu = shl i64 %i.ls, %i.lt
   %i.lv = or i64 %i.lu, %.sroa.0.033.i            ; 3 uses
   %i.lw = add i32 %i.lp, %.sroa.11.032.i          ; 3 uses
-  %i.lx = and i64 %7, 1
+  %i.lx = and i64 %6, 1
   %.not80.i.i = icmp eq i64 %i.lx, 0
   br i1 %.not80.i.i, label %bb.ax, label %bb.aw
 
@@ -546,17 +534,17 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av
   %.sroa.22.1.i = phi ptr [ %.sroa.22.031.i, %bb.av ], [ %spec.store.select.i11.i, %bb.aw ] ; 3 uses
   %.sroa.11.1.i = phi i32 [ %i.lw, %bb.av ], [ %i.mc, %bb.aw ] ; 3 uses
   %.sroa.0.1.i = phi i64 [ %i.lv, %bb.av ], [ %i.me, %bb.aw ] ; 3 uses
-  %i.mf = getelementptr inbounds nuw i8, ptr %i.kg, i64 %7
+  %i.mf = getelementptr inbounds nuw i8, ptr %i.kg, i64 %6
   store i8 %.074.i.i, ptr %i.mf, align 1, !tbaa !50
-  %i.mg = getelementptr inbounds nuw i8, ptr %i.ih, i64 %7
+  %i.mg = getelementptr inbounds nuw i8, ptr %i.ih, i64 %6
   %i.mh = load i8, ptr %i.mg, align 1, !tbaa !50
   %i.mi = zext i8 %i.mh to i64
   %i.mj = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.mi ; 2 uses
   %i.mk = load i32, ptr %i.mj, align 4, !tbaa !11
   %i.ml = add i32 %i.mk, 1
   store i32 %i.ml, ptr %i.mj, align 4, !tbaa !11
-  %.not78.i.i = icmp eq i64 %7, 0
-  br i1 %.not78.i.i, label %bb.au, label %6, !llvm.loop !36
+  %.not78.i.i = icmp eq i64 %6, 0
+  br i1 %.not78.i.i, label %bb.au, label %bb.av, !llvm.loop !36
 
 BIT_closeCStream.exit.thread.i:                   ; preds = %BIT_closeCStream.exit.i, %bb.au
   %i.mm = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !11
@@ -833,7 +821,7 @@ bb.bm:                                            ; preds = %bb.bi
   %i.ri = getelementptr inbounds i8, ptr %i.rh, i64 -8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.d, i8 0, i64 24, i1 false)
-  br label %19
+  br label %bb.bo
 
 bb.bn:                                            ; preds = %bb.bq
   %i.rj = lshr i32 %.sroa.11.1.i109, 3
@@ -867,43 +855,32 @@ BIT_closeCStream.exit.i118:                       ; preds = %bb.bn
   %.not79.i.i119 = icmp eq i64 %i.sc, %i.rf
   br i1 %.not79.i.i119, label %BIT_closeCStream.exit.thread.i115, label %.preheader30.preheader.i120, !prof !74
 
-19:                                               ; preds = %bb.bq, %bb.bm
-  %.in.i100 = phi i64 [ %i.ab, %bb.bm ], [ %20, %bb.bq ]
+bb.bo:                                            ; preds = %bb.bq, %bb.bm
+  %.in.i100 = phi i64 [ %i.ab, %bb.bm ], [ %14, %bb.bq ]
   %.sroa.0.033.i101 = phi i64 [ 0, %bb.bm ], [ %.sroa.0.1.i110, %bb.bq ]
   %.sroa.11.032.i102 = phi i32 [ 0, %bb.bm ], [ %.sroa.11.1.i109, %bb.bq ] ; 2 uses
   %.sroa.22.031.i103 = phi ptr [ %i.re, %bb.bm ], [ %.sroa.22.1.i108, %bb.bq ] ; 3 uses
-  %20 = add nsw i64 %.in.i100, -1                 ; 6 uses
-  %21 = getelementptr inbounds nuw [4 x i8], ptr %i.ik, i64 %20
-  %22 = load i32, ptr %21, align 4, !tbaa !11     ; 4 uses
-  %23 = icmp ugt i32 %22, 31
-  br i1 %23, label %24, label %28
-
-24:                                               ; preds = %19
-  %25 = call range(i32 0, 27) i32 @llvm.ctlz.i32(i32 range(i32 32, 0) %22, i1 true)
-  %26 = trunc nuw nsw i32 %25 to i8
-  %27 = sub nuw nsw i8 58, %26
-  br label %bb.bo
-
-28:                                               ; preds = %19
-  %29 = zext nneg i32 %22 to i64
-  %30 = getelementptr inbounds nuw i8, ptr @valueToCode, i64 %29
-  %31 = load i8, ptr %30, align 1, !tbaa !50
-  br label %bb.bo
-
-bb.bo:                                            ; preds = %28, %24
-  %.074.i.i104 = phi i8 [ %27, %24 ], [ %31, %28 ] ; 2 uses
-  %i.sd = zext i8 %.074.i.i104 to i64
+  %14 = add nsw i64 %.in.i100, -1                 ; 6 uses
+  %15 = getelementptr inbounds nuw [4 x i8], ptr %i.ik, i64 %14
+  %16 = load i32, ptr %15, align 4, !tbaa !11     ; 4 uses
+  %17 = icmp ugt i32 %16, 31
+  %18 = call range(i32 0, 27) i32 @llvm.ctlz.i32(i32 range(i32 32, 0) %16, i1 true)
+  %19 = trunc nuw nsw i32 %18 to i8
+  %20 = sub nuw nsw i8 58, %19
+  %21 = trunc nuw nsw i32 %16 to i8
+  %.074.i.i104 = select i1 %17, i8 %20, i8 %21    ; 2 uses
+  %i.sd = zext nneg i8 %.074.i.i104 to i64
   %i.se = getelementptr inbounds nuw [4 x i8], ptr @bits, i64 %i.sd
   %i.sf = load i32, ptr %i.se, align 4, !tbaa !11 ; 2 uses
   %notmask.i.i105 = shl nsw i32 -1, %i.sf
   %i.sg = xor i32 %notmask.i.i105, -1
-  %i.sh = and i32 %22, %i.sg
+  %i.sh = and i32 %16, %i.sg
   %i.si = zext nneg i32 %i.sh to i64
   %i.sj = zext nneg i32 %.sroa.11.032.i102 to i64
   %i.sk = shl i64 %i.si, %i.sj
   %i.sl = or i64 %i.sk, %.sroa.0.033.i101         ; 3 uses
   %i.sm = add i32 %i.sf, %.sroa.11.032.i102       ; 3 uses
-  %i.sn = and i64 %20, 1
+  %i.sn = and i64 %14, 1
   %.not80.i.i106 = icmp eq i64 %i.sn, 0
   br i1 %.not80.i.i106, label %bb.bq, label %bb.bp
 
@@ -923,17 +900,17 @@ bb.bq:                                            ; preds = %bb.bp, %bb.bo
   %.sroa.22.1.i108 = phi ptr [ %.sroa.22.031.i103, %bb.bo ], [ %spec.store.select.i11.i107, %bb.bp ] ; 3 uses
   %.sroa.11.1.i109 = phi i32 [ %i.sm, %bb.bo ], [ %i.ss, %bb.bp ] ; 3 uses
   %.sroa.0.1.i110 = phi i64 [ %i.sl, %bb.bo ], [ %i.su, %bb.bp ] ; 3 uses
-  %i.sv = getelementptr inbounds nuw i8, ptr %i.qw, i64 %20
+  %i.sv = getelementptr inbounds nuw i8, ptr %i.qw, i64 %14
   store i8 %.074.i.i104, ptr %i.sv, align 1, !tbaa !50
-  %i.sw = getelementptr inbounds nuw i8, ptr %i.ih, i64 %20
+  %i.sw = getelementptr inbounds nuw i8, ptr %i.ih, i64 %14
   %i.sx = load i8, ptr %i.sw, align 1, !tbaa !50
   %i.sy = zext i8 %i.sx to i64
   %i.sz = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.sy ; 2 uses
   %i.ta = load i32, ptr %i.sz, align 4, !tbaa !11
   %i.tb = add i32 %i.ta, 1
   store i32 %i.tb, ptr %i.sz, align 4, !tbaa !11
-  %.not78.i.i111 = icmp eq i64 %20, 0
-  br i1 %.not78.i.i111, label %bb.bn, label %19, !llvm.loop !36
+  %.not78.i.i111 = icmp eq i64 %14, 0
+  br i1 %.not78.i.i111, label %bb.bn, label %bb.bo, !llvm.loop !36
 
 BIT_closeCStream.exit.thread.i115:                ; preds = %BIT_closeCStream.exit.i118, %bb.bn
   %i.tc = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !11
@@ -1210,7 +1187,7 @@ bb.cf:                                            ; preds = %bb.cb
   %i.xy = getelementptr inbounds i8, ptr %i.xx, i64 -8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
-  br label %32
+  br label %bb.ch
 
 bb.cg:                                            ; preds = %bb.cj
   %i.xz = lshr i32 %.sroa.11.1.i142, 3
@@ -1244,43 +1221,32 @@ BIT_closeCStream.exit.i151:                       ; preds = %bb.cg
   %.not79.i.i152 = icmp eq i64 %i.ys, %i.xv
   br i1 %.not79.i.i152, label %BIT_closeCStream.exit.thread.i148, label %.preheader30.preheader.i153, !prof !74
 
-32:                                               ; preds = %bb.cj, %bb.cf
-  %.in.i133 = phi i64 [ %i.ab, %bb.cf ], [ %33, %bb.cj ]
+bb.ch:                                            ; preds = %bb.cj, %bb.cf
+  %.in.i133 = phi i64 [ %i.ab, %bb.cf ], [ %22, %bb.cj ]
   %.sroa.0.033.i134 = phi i64 [ 0, %bb.cf ], [ %.sroa.0.1.i143, %bb.cj ]
   %.sroa.11.032.i135 = phi i32 [ 0, %bb.cf ], [ %.sroa.11.1.i142, %bb.cj ] ; 2 uses
   %.sroa.22.031.i136 = phi ptr [ %i.xu, %bb.cf ], [ %.sroa.22.1.i141, %bb.cj ] ; 3 uses
-  %33 = add nsw i64 %.in.i133, -1                 ; 6 uses
-  %34 = getelementptr inbounds nuw [4 x i8], ptr %i.il, i64 %33
-  %35 = load i32, ptr %34, align 4, !tbaa !11     ; 4 uses
-  %36 = icmp ugt i32 %35, 31
-  br i1 %36, label %37, label %41
-
-37:                                               ; preds = %32
-  %38 = call range(i32 0, 27) i32 @llvm.ctlz.i32(i32 range(i32 32, 0) %35, i1 true)
-  %39 = trunc nuw nsw i32 %38 to i8
-  %40 = sub nuw nsw i8 58, %39
-  br label %bb.ch
-
-41:                                               ; preds = %32
-  %42 = zext nneg i32 %35 to i64
-  %43 = getelementptr inbounds nuw i8, ptr @valueToCode, i64 %42
-  %44 = load i8, ptr %43, align 1, !tbaa !50
-  br label %bb.ch
-
-bb.ch:                                            ; preds = %41, %37
-  %.074.i.i137 = phi i8 [ %40, %37 ], [ %44, %41 ] ; 2 uses
-  %i.yt = zext i8 %.074.i.i137 to i64
+  %22 = add nsw i64 %.in.i133, -1                 ; 6 uses
+  %23 = getelementptr inbounds nuw [4 x i8], ptr %i.il, i64 %22
+  %24 = load i32, ptr %23, align 4, !tbaa !11     ; 4 uses
+  %25 = icmp ugt i32 %24, 31
+  %26 = call range(i32 0, 27) i32 @llvm.ctlz.i32(i32 range(i32 32, 0) %24, i1 true)
+  %27 = trunc nuw nsw i32 %26 to i8
+  %28 = sub nuw nsw i8 58, %27
+  %29 = trunc nuw nsw i32 %24 to i8
+  %.074.i.i137 = select i1 %25, i8 %28, i8 %29    ; 2 uses
+  %i.yt = zext nneg i8 %.074.i.i137 to i64
   %i.yu = getelementptr inbounds nuw [4 x i8], ptr @bits, i64 %i.yt
   %i.yv = load i32, ptr %i.yu, align 4, !tbaa !11 ; 2 uses
   %notmask.i.i138 = shl nsw i32 -1, %i.yv
   %i.yw = xor i32 %notmask.i.i138, -1
-  %i.yx = and i32 %35, %i.yw
+  %i.yx = and i32 %24, %i.yw
   %i.yy = zext nneg i32 %i.yx to i64
   %i.yz = zext nneg i32 %.sroa.11.032.i135 to i64
   %i.za = shl i64 %i.yy, %i.yz
   %i.zb = or i64 %i.za, %.sroa.0.033.i134         ; 3 uses
   %i.zc = add i32 %i.yv, %.sroa.11.032.i135       ; 3 uses
-  %i.zd = and i64 %33, 1
+  %i.zd = and i64 %22, 1
   %.not80.i.i139 = icmp eq i64 %i.zd, 0
   br i1 %.not80.i.i139, label %bb.cj, label %bb.ci
 
@@ -1300,17 +1266,17 @@ bb.cj:                                            ; preds = %bb.ci, %bb.ch
   %.sroa.22.1.i141 = phi ptr [ %.sroa.22.031.i136, %bb.ch ], [ %spec.store.select.i11.i140, %bb.ci ] ; 3 uses
   %.sroa.11.1.i142 = phi i32 [ %i.zc, %bb.ch ], [ %i.zi, %bb.ci ] ; 3 uses
   %.sroa.0.1.i143 = phi i64 [ %i.zb, %bb.ch ], [ %i.zk, %bb.ci ] ; 3 uses
-  %i.zl = getelementptr inbounds nuw i8, ptr %i.xm, i64 %33
+  %i.zl = getelementptr inbounds nuw i8, ptr %i.xm, i64 %22
   store i8 %.074.i.i137, ptr %i.zl, align 1, !tbaa !50
-  %i.zm = getelementptr inbounds nuw i8, ptr %i.ih, i64 %33
+  %i.zm = getelementptr inbounds nuw i8, ptr %i.ih, i64 %22
   %i.zn = load i8, ptr %i.zm, align 1, !tbaa !50
   %i.zo = zext i8 %i.zn to i64
   %i.zp = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.zo ; 2 uses
   %i.zq = load i32, ptr %i.zp, align 4, !tbaa !11
   %i.zr = add i32 %i.zq, 1
   store i32 %i.zr, ptr %i.zp, align 4, !tbaa !11
-  %.not78.i.i144 = icmp eq i64 %33, 0
-  br i1 %.not78.i.i144, label %bb.cg, label %32, !llvm.loop !36
+  %.not78.i.i144 = icmp eq i64 %22, 0
+  br i1 %.not78.i.i144, label %bb.cg, label %bb.ch, !llvm.loop !36
 
 BIT_closeCStream.exit.thread.i148:                ; preds = %BIT_closeCStream.exit.i151, %bb.cg
   %i.zs = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !11

@@ -37,9 +37,7 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+retpoline-external-thunk,+retpoli
 @.str.2 = private unnamed_addr constant [42 x i8] c"failed to stop IOMMU for a PCI reset: %d\0A\00", align 1
 @.str.3 = private unnamed_addr constant [18 x i8] c"ACPI _RST failed\0A\00", align 1
 @.str.4 = private unnamed_addr constant [19 x i8] c"HotPlugSupportInD3\00", align 1
-@acpi_pci_set_power_state.state_conv = internal unnamed_addr constant [5 x i8] c"\00\01\02\03\04", align 1
 @.str.5 = private unnamed_addr constant [5 x i8] c"_EJ0\00", align 1
-@acpi_pci_get_power_state.state_conv = internal unnamed_addr constant [5 x i32] [i32 0, i32 1, i32 2, i32 3, i32 4], align 16
 @pci_acpi_companion_lookup_sem = internal global %struct.rw_semaphore zeroinitializer, align 8
 @pci_acpi_find_companion_hook = internal unnamed_addr global ptr null, align 8
 @__UNIQUE_ID_addressable_pci_acpi_set_companion_lookup_hook_539 = internal global ptr @pci_acpi_set_companion_lookup_hook, section ".discard.addressable", align 8
@@ -442,7 +440,7 @@ bb.a:
   %i.b = getelementptr i8, ptr %0, i64 856        ; 3 uses
   %i.c = load ptr, ptr %i.b, align 8              ; 3 uses
   %i.d = tail call zeroext i1 @is_acpi_device_node(ptr noundef %i.c) #10
-  %i.e = getelementptr i8, ptr %i.c, i64 -16      ; 2 uses
+  %i.e = getelementptr i8, ptr %i.c, i64 -16      ; 3 uses
   %.not22 = icmp ne ptr %i.e, null
   %.not.not = and i1 %i.d, %.not22
   br i1 %.not.not, label %bb.b, label %bb.k
@@ -459,7 +457,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.i = icmp eq i32 %1, 4
-  br i1 %i.i, label %bb.e, label %bb.h
+  br i1 %i.i, label %bb.e, label %acpi_pci_config_space_access.exit
 
 bb.e:                                             ; preds = %bb.d
   %i.j = tail call i32 @dev_pm_qos_flags(ptr noundef %i.a, i32 noundef 1) #10
@@ -472,28 +470,25 @@ bb.f:                                             ; preds = %bb.e
   %i.m = getelementptr i8, ptr %.val21, i64 -16
   %.not.i1.i = icmp ne ptr %i.m, null
   %.not.i.not.i = and i1 %i.l, %.not.i1.i
-  br i1 %.not.i.not.i, label %bb.g, label %acpi_pci_config_space_access.exit
+  br i1 %.not.i.not.i, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
   %i.n = getelementptr i8, ptr %.val21, i64 -8
   %i.o = load ptr, ptr %i.n, align 8
-  br label %acpi_pci_config_space_access.exit
-
-acpi_pci_config_space_access.exit:                ; preds = %bb.f, %bb.g
-  %2 = phi ptr [ %i.o, %bb.g ], [ null, %bb.f ]
-  %3 = tail call i32 @acpi_evaluate_reg(ptr noundef %2, i8 noundef zeroext 2, i32 noundef 0) #10 ; 0 uses
   br label %bb.h
 
-bb.h:                                             ; preds = %acpi_pci_config_space_access.exit, %bb.d
-  %4 = zext nneg i32 %1 to i64
-  %5 = getelementptr i8, ptr @acpi_pci_set_power_state.state_conv, i64 %4
-  %6 = load i8, ptr %5, align 1
-  %7 = zext i8 %6 to i32
-  %i.p = tail call i32 @acpi_device_set_power(ptr noundef nonnull %i.e, i32 noundef %7) #10 ; 2 uses
-  %.not20 = icmp eq i32 %i.p, 0
+acpi_pci_config_space_access.exit:                ; preds = %bb.d
+  %2 = tail call i32 @acpi_device_set_power(ptr noundef nonnull %i.e, i32 noundef %1) #10 ; 2 uses
+  %.not20 = icmp eq i32 %2, 0
   br i1 %.not20, label %bb.i, label %bb.k
 
-bb.i:                                             ; preds = %bb.h
+bb.h:                                             ; preds = %bb.g, %bb.f
+  %3 = phi ptr [ %i.o, %bb.g ], [ null, %bb.f ]
+  %4 = tail call i32 @acpi_evaluate_reg(ptr noundef %3, i8 noundef zeroext 2, i32 noundef 0) #10 ; 0 uses
+  %i.p = tail call i32 @acpi_device_set_power(ptr noundef nonnull %i.e, i32 noundef 4) #10
+  br label %bb.k
+
+bb.i:                                             ; preds = %acpi_pci_config_space_access.exit
   %i.q = icmp eq i32 %1, 0
   br i1 %i.q, label %bb.j, label %bb.k
 
@@ -502,8 +497,8 @@ bb.j:                                             ; preds = %bb.i
   tail call fastcc void @acpi_pci_config_space_access(ptr %.val, i1 noundef zeroext true) #12
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.i, %bb.j, %bb.h, %bb.e, %bb.c, %bb.a, %bb.b
-  %.0 = phi i32 [ %i.p, %bb.h ], [ -19, %bb.a ], [ -22, %bb.c ], [ -16, %bb.e ], [ -19, %bb.b ], [ 0, %bb.j ], [ 0, %bb.i ]
+bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j, %acpi_pci_config_space_access.exit, %bb.e, %bb.c, %bb.a, %bb.b
+  %.0 = phi i32 [ %2, %acpi_pci_config_space_access.exit ], [ -19, %bb.a ], [ -22, %bb.c ], [ -16, %bb.e ], [ -19, %bb.b ], [ 0, %bb.j ], [ 0, %bb.i ], [ %i.p, %bb.h ]
   ret i32 %.0
 }
 
@@ -556,16 +551,11 @@ bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr i8, ptr %i.b, i64 216
   %i.h = load i32, ptr %i.g, align 8              ; 2 uses
   %i.i = icmp eq i32 %i.h, 255
-  br i1 %i.i, label %bb.d, label %1
-
-1:                                                ; preds = %bb.c
-  %2 = sext i32 %i.h to i64
-  %3 = getelementptr [4 x i8], ptr @acpi_pci_get_power_state.state_conv, i64 %2
-  %4 = load i32, ptr %3, align 4
+  %spec.select13 = select i1 %i.i, i32 5, i32 %i.h
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.c, %bb.a, %bb.b, %1
-  %.0 = phi i32 [ 5, %bb.a ], [ %4, %1 ], [ 5, %bb.b ], [ 5, %bb.c ]
+bb.d:                                             ; preds = %bb.c, %bb.a, %bb.b
+  %.0 = phi i32 [ 5, %bb.a ], [ %spec.select13, %bb.c ], [ 5, %bb.b ]
   ret i32 %.0
 }
 

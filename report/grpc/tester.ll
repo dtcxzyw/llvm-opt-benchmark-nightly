@@ -110,7 +110,6 @@ $_ZN10LogMessage5FlushEv = comdat any
 @.str.52 = private unnamed_addr constant [7 x i8] c" text \00", align 1
 @.str.53 = private unnamed_addr constant [2 x i8] c",\00", align 1
 @.str.54 = private unnamed_addr constant [14 x i8] c") of context \00", align 1
-@_ZN3re2L5kindsE = internal unnamed_addr constant [3 x i32] [i32 0, i32 1, i32 2], align 4
 @.str.55 = private unnamed_addr constant [2 x i8] c":\00", align 1
 @.str.56 = private unnamed_addr constant [3 x i8] c": \00", align 1
 @_ZTVNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE = external constant { [5 x ptr], [5 x ptr] }, align 8
@@ -513,6 +512,7 @@ bb.a:
 
 .preheader:                                       ; preds = %bb.a, %_ZNSt6vectorIPN3re212TestInstanceESaIS2_EE9push_backERKS2_.exit.4
   %.01118 = phi i64 [ 0, %bb.a ], [ %i.en, %_ZNSt6vectorIPN3re212TestInstanceESaIS2_EE9push_backERKS2_.exit.4 ] ; 2 uses
+  %2 = trunc nuw nsw i64 %.01118 to i32           ; 5 uses
   %i.d = invoke noalias noundef nonnull dereferenceable(80) ptr @_Znwm(i64 noundef 80) #27
           to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 5 uses
 
@@ -520,10 +520,8 @@ bb.b:                                             ; preds = %_ZNSt6vectorIPN3re2
   ret void
 
 bb.c:                                             ; preds = %.preheader
-  %2 = getelementptr inbounds nuw [4 x i8], ptr @_ZN3re2L5kindsE, i64 %.01118
-  %3 = load i32, ptr %2, align 4, !tbaa !202      ; 5 uses
   %i.e = load i32, ptr @_ZN3re2L11parse_modesE, align 16, !tbaa !39
-  invoke void @_ZN3re212TestInstanceC1ERKNS_11StringPieceENS_4Prog9MatchKindENS_6Regexp10ParseFlagsE(ptr noundef nonnull align 8 dereferenceable(80) %i.d, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %3, i32 noundef %i.e)
+  invoke void @_ZN3re212TestInstanceC1ERKNS_11StringPieceENS_4Prog9MatchKindENS_6Regexp10ParseFlagsE(ptr noundef nonnull align 8 dereferenceable(80) %i.d, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %2, i32 noundef %i.e)
           to label %bb.d unwind label %bb.ah
 
 bb.d:                                             ; preds = %bb.c
@@ -606,7 +604,7 @@ _ZNSt6vectorIPN3re212TestInstanceESaIS2_EE9push_backERKS2_.exit: ; preds = %_ZNS
 
 bb.j:                                             ; preds = %_ZNSt6vectorIPN3re212TestInstanceESaIS2_EE9push_backERKS2_.exit
   %i.ag = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 40), align 8, !tbaa !39
-  invoke void @_ZN3re212TestInstanceC1ERKNS_11StringPieceENS_4Prog9MatchKindENS_6Regexp10ParseFlagsE(ptr noundef nonnull align 8 dereferenceable(80) %i.af, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %3, i32 noundef %i.ag)
+  invoke void @_ZN3re212TestInstanceC1ERKNS_11StringPieceENS_4Prog9MatchKindENS_6Regexp10ParseFlagsE(ptr noundef nonnull align 8 dereferenceable(80) %i.af, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %2, i32 noundef %i.ag)
           to label %bb.k unwind label %bb.ah
 
 bb.k:                                             ; preds = %bb.j
@@ -682,7 +680,7 @@ _ZNSt6vectorIPN3re212TestInstanceESaIS2_EE9push_backERKS2_.exit.1: ; preds = %_Z
 
 bb.p:                                             ; preds = %_ZNSt6vectorIPN3re212TestInstanceESaIS2_EE9push_backERKS2_.exit.1
   %i.bi = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 80), align 16, !tbaa !39
-  invoke void @_ZN3re212TestInstanceC1ERKNS_11StringPieceENS_4Prog9MatchKindENS_6Regexp10ParseFlagsE(ptr noundef nonnull align 8 dereferenceable(80) %i.bh, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %3, i32 noundef %i.bi)
+  invoke void @_ZN3re212TestInstanceC1ERKNS_11StringPieceENS_4Prog9MatchKindENS_6Regexp10ParseFlagsE(ptr noundef nonnull align 8 dereferenceable(80) %i.bh, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %2, i32 noundef %i.bi)
           to label %bb.q unwind label %bb.ah
 
 bb.q:                                             ; preds = %bb.p
@@ -758,7 +756,7 @@ _ZNSt6vectorIPN3re212TestInstanceESaIS2_EE9push_backERKS2_.exit.2: ; preds = %_Z
 
 bb.v:                                             ; preds = %_ZNSt6vectorIPN3re212TestInstanceESaIS2_EE9push_backERKS2_.exit.2
   %i.ck = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 120), align 8, !tbaa !39
-  invoke void @_ZN3re212TestInstanceC1ERKNS_11StringPieceENS_4Prog9MatchKindENS_6Regexp10ParseFlagsE(ptr noundef nonnull align 8 dereferenceable(80) %i.cj, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %3, i32 noundef %i.ck)
+  invoke void @_ZN3re212TestInstanceC1ERKNS_11StringPieceENS_4Prog9MatchKindENS_6Regexp10ParseFlagsE(ptr noundef nonnull align 8 dereferenceable(80) %i.cj, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %2, i32 noundef %i.ck)
           to label %bb.w unwind label %bb.ah
 
 bb.w:                                             ; preds = %bb.v
@@ -834,7 +832,7 @@ _ZNSt6vectorIPN3re212TestInstanceESaIS2_EE9push_backERKS2_.exit.3: ; preds = %_Z
 
 bb.ab:                                            ; preds = %_ZNSt6vectorIPN3re212TestInstanceESaIS2_EE9push_backERKS2_.exit.3
   %i.dm = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 160), align 16, !tbaa !39
-  invoke void @_ZN3re212TestInstanceC1ERKNS_11StringPieceENS_4Prog9MatchKindENS_6Regexp10ParseFlagsE(ptr noundef nonnull align 8 dereferenceable(80) %i.dl, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %3, i32 noundef %i.dm)
+  invoke void @_ZN3re212TestInstanceC1ERKNS_11StringPieceENS_4Prog9MatchKindENS_6Regexp10ParseFlagsE(ptr noundef nonnull align 8 dereferenceable(80) %i.dl, ptr noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %2, i32 noundef %i.dm)
           to label %bb.ac unwind label %bb.ah
 
 bb.ac:                                            ; preds = %bb.ab
@@ -992,7 +990,7 @@ bb.d:                                             ; preds = %.lr.ph, %bb.c
   %i.t = sub i64 %i.r, %i.s
   %i.u = ashr exact i64 %i.t, 3
   %i.v = icmp ult i64 %i.q, %i.u
-  br i1 %i.v, label %.lr.ph, label %._crit_edge, !llvm.loop !203
+  br i1 %i.v, label %.lr.ph, label %._crit_edge, !llvm.loop !202
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -1395,18 +1393,18 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull @.str.58, i64 noundef 1) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #24
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !207)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !208)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !209)
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
-  store ptr %i.c, ptr %1, align 8, !tbaa !40, !alias.scope !210
+  store ptr %i.c, ptr %1, align 8, !tbaa !40, !alias.scope !209
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  store i64 0, ptr %i.d, align 8, !tbaa !37, !alias.scope !210
-  store i8 0, ptr %i.c, align 8, !tbaa !15, !alias.scope !210
+  store i64 0, ptr %i.d, align 8, !tbaa !37, !alias.scope !209
+  store i8 0, ptr %i.c, align 8, !tbaa !15, !alias.scope !209
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !211, !noalias !210 ; 3 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !210, !noalias !209 ; 3 uses
   %.not.i.not.i.i = icmp eq ptr %i.f, null
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.h = load ptr, ptr %i.g, align 8, !noalias !210 ; 2 uses
+  %i.h = load ptr, ptr %i.g, align 8, !noalias !209 ; 2 uses
   %i.i = icmp ugt ptr %i.f, %i.h
   %.08.i.i.i = select i1 %i.i, ptr %i.f, ptr %i.h ; 2 uses
   %.not5.i.i = icmp eq ptr %.08.i.i.i, null
@@ -1415,7 +1413,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !212, !noalias !210 ; 2 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !211, !noalias !209 ; 2 uses
   %i.l = ptrtoint ptr %.08.i.i.i to i64
   %i.m = ptrtoint ptr %i.k to i64
   %i.n = sub i64 %i.l, %i.m
@@ -1425,12 +1423,12 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.d, %bb.b
   %i.p = landingpad { ptr, i32 }
           cleanup
-  %i.q = load ptr, ptr %1, align 8, !tbaa !14, !alias.scope !210 ; 2 uses
+  %i.q = load ptr, ptr %1, align 8, !tbaa !14, !alias.scope !209 ; 2 uses
   %i.r = icmp eq ptr %i.q, %i.c
   br i1 %i.r, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %bb.c
-  %i.s = load i64, ptr %i.c, align 8, !tbaa !15, !alias.scope !210
+  %i.s = load i64, ptr %i.c, align 8, !tbaa !15, !alias.scope !209
   %i.t = add i64 %i.s, 1
   call void @_ZdlPvm(ptr noundef %i.q, i64 noundef %i.t) #23
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i
@@ -1446,7 +1444,7 @@ bb.d:                                             ; preds = %bb.a
 _ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit: ; preds = %bb.b, %bb.d
   %i.v = load i64, ptr %i.d, align 8, !tbaa !37
   %i.w = load ptr, ptr %1, align 8, !tbaa !14
-  %i.x = load ptr, ptr @stderr, align 8, !tbaa !214
+  %i.x = load ptr, ptr @stderr, align 8, !tbaa !213
   %i.y = call i64 @fwrite(ptr noundef %i.w, i64 noundef 1, i64 noundef %i.v, ptr noundef %i.x) #28 ; 0 uses
   store i8 1, ptr %0, align 8, !tbaa !49
   %i.z = load ptr, ptr %1, align 8, !tbaa !14     ; 2 uses
@@ -1510,7 +1508,7 @@ bb.a:
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN3re220FLAGS_regexp_enginesB5cxx11E, i64 8), align 8, !tbaa !37
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN3re220FLAGS_regexp_enginesB5cxx11E, i64 16), align 8, !tbaa !15
   %i.d = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN3re220FLAGS_regexp_enginesB5cxx11E, ptr nonnull @__dso_handle) #24 ; 0 uses
-  store i32 1924, ptr @_ZN3re2L10multi_lineE, align 4, !tbaa !215
+  store i32 1924, ptr @_ZN3re2L10multi_lineE, align 4, !tbaa !214
   %i.e = tail call ptr @llvm.invariant.start.p0(i64 4, ptr nonnull @_ZN3re2L10multi_lineE) ; 0 uses
   store i32 1940, ptr @_ZN3re2L11parse_modesE, align 16, !tbaa !39
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 24), ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 8), align 8, !tbaa !40
@@ -1534,7 +1532,7 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.g
   store i8 0, ptr %i.i, align 1, !tbaa !15
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #24
-  %i.j = load i32, ptr @_ZN3re2L10multi_lineE, align 4, !tbaa !215 ; 2 uses
+  %i.j = load i32, ptr @_ZN3re2L10multi_lineE, align 4, !tbaa !214 ; 2 uses
   store i32 %i.j, ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 80), align 16, !tbaa !39
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 104), ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 88), align 8, !tbaa !40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 104), ptr noundef nonnull align 1 dereferenceable(9) @.str.15, i64 9, i1 false)
@@ -1558,7 +1556,7 @@ bb.a:
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 %i.m
   store i8 0, ptr %i.o, align 1, !tbaa !15
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #24
-  %i.p = load i32, ptr @_ZN3re2L10multi_lineE, align 4, !tbaa !215
+  %i.p = load i32, ptr @_ZN3re2L10multi_lineE, align 4, !tbaa !214
   %i.q = or i32 %i.p, 32
   store i32 %i.q, ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 160), align 16, !tbaa !39
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 184), ptr getelementptr inbounds nuw (i8, ptr @_ZN3re2L11parse_modesE, i64 168), align 8, !tbaa !40
@@ -1877,18 +1875,17 @@ attributes #28 = { cold }
 !199 = !{!"_ZTSSt6vectorIPN3re212TestInstanceESaIS2_EE", !198, i64 0}
 !200 = !{!"_ZTSN3re26TesterE", !22, i64 0, !199, i64 8}
 !201 = !{!200, !22, i64 0}
-!202 = !{!20, !20, i64 0}
-!203 = distinct !{!203, !70}
-!204 = distinct !{!204, i1 true, !"_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv"}
-!205 = distinct !{!205, !204, !"_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv: argument 0"}
-!206 = distinct !{!206, i1 true, !"_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv"}
-!207 = distinct !{!207, !206, !"_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv: argument 0"}
-!208 = !{!205}
-!209 = !{!207}
-!210 = !{!207, !205}
-!211 = !{!44, !10, i64 40}
-!212 = !{!44, !10, i64 32}
-!213 = !{!"p1 _ZTS8_IO_FILE", !9, i64 0}
-!214 = !{!213, !213, i64 0}
-!215 = !{!21, !21, i64 0}
+!202 = distinct !{!202, !70}
+!203 = distinct !{!203, i1 true, !"_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv"}
+!204 = distinct !{!204, !203, !"_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv: argument 0"}
+!205 = distinct !{!205, i1 true, !"_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv"}
+!206 = distinct !{!206, !205, !"_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv: argument 0"}
+!207 = !{!204}
+!208 = !{!206}
+!209 = !{!206, !204}
+!210 = !{!44, !10, i64 40}
+!211 = !{!44, !10, i64 32}
+!212 = !{!"p1 _ZTS8_IO_FILE", !9, i64 0}
+!213 = !{!212, !212, i64 0}
+!214 = !{!21, !21, i64 0}
 end_hunk_2

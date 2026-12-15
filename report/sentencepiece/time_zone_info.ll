@@ -111,7 +111,6 @@ $_ZNSt19__shrink_to_fit_auxISt6vectorIN4absl12lts_2026052613time_internal4cctz10
 $_ZNSt6vectorIN4absl12lts_2026052613time_internal4cctz10TransitionESaIS4_EE17_M_default_appendEm = comdat any
 
 @_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_112kSecsPerYearE = internal unnamed_addr constant [2 x i32] [i32 31536000, i32 31622400], align 4
-@_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_112kDaysPerYearE = internal unnamed_addr constant [2 x i32] [i32 365, i32 366], align 4
 @constinit = private unnamed_addr constant [12 x i64] [i64 -576460752303423488, i64 1420070400, i64 1451606400, i64 1483228800, i64 1514764800, i64 1546300800, i64 1577836800, i64 1609459200, i64 1640995200, i64 1672531200, i64 1704067200, i64 1735689600], align 8
 @_ZN4absl12lts_2026052613time_internal14cctz_extension24zone_info_source_factoryB5cxx11E = external local_unnamed_addr global ptr, align 8
 @.str.1 = private unnamed_addr constant [8 x i8] c"#trans=\00", align 1
@@ -514,7 +513,7 @@ _ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit: ; preds 
   br label %bb.x
 
 bb.x:                                             ; preds = %_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit87, %_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit
-  %.035 = phi i8 [ %i.dg, %_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit ], [ %.136, %_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit87 ] ; 4 uses
+  %.035 = phi i8 [ %i.dg, %_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit ], [ %.136, %_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit87 ] ; 5 uses
   %.033 = phi i64 [ %i.dh, %_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit ], [ %i.jl, %_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit87 ] ; 3 uses
   %.0 = phi i32 [ %.0.i, %_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit ], [ %i.jn, %_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_16IsLeapEl.exit87 ] ; 3 uses
   %i.ei = trunc nuw i8 %.035 to i1                ; 3 uses
@@ -830,13 +829,13 @@ _ZNSt6vectorIN4absl12lts_2026052613time_internal4cctz10TransitionESaIS4_EE9push_
   br i1 %.not, label %.critedge, label %bb.aq
 
 bb.aq:                                            ; preds = %_ZNSt6vectorIN4absl12lts_2026052613time_internal4cctz10TransitionESaIS4_EE9push_backERKS4_.exit85
-  %i.jh = zext nneg i8 %.035 to i64               ; 2 uses
+  %i.jh = zext nneg i8 %.035 to i64
   %i.ji = getelementptr inbounds nuw [4 x i8], ptr @_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_112kSecsPerYearE, i64 %i.jh
   %i.jj = load i32, ptr %i.ji, align 4, !tbaa !66
   %i.jk = sext i32 %i.jj to i64
   %i.jl = add nsw i64 %.033, %i.jk
-  %6 = getelementptr inbounds nuw [4 x i8], ptr @_ZN4absl12lts_2026052613time_internal4cctz12_GLOBAL__N_112kDaysPerYearE, i64 %i.jh
-  %7 = load i32, ptr %6, align 4, !tbaa !66
+  %6 = zext nneg i8 %.035 to i32
+  %7 = add nuw nsw i32 %6, 365
   %i.jm = add nsw i32 %7, %.0
   %i.jn = srem i32 %i.jm, 7
   %.pre99 = add nsw i64 %i.jg, 1                  ; 4 uses

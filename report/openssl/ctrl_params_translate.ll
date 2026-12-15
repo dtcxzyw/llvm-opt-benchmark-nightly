@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/openssl/original/ctrl_params_translate?download=true
 inline.NumInlined: 63
 inline.NumDeleted: 14
-loop-unroll.NumCompletelyUnrolled: 6
-loop-unroll.NumUnrolled: 6
+loop-unroll.NumCompletelyUnrolled: 5
+loop-unroll.NumUnrolled: 5
 begin_hunk_0_@fix_rsa_pss_saltlen:bb.a
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !33
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 56
@@ -204,15 +204,13 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.af, label %.thread55, label %.critedge
 
 .thread55:                                        ; preds = %bb.j, %bb.i, %bb.h
-  %.062.lcssa = phi i64 [ 0, %bb.h ], [ 1, %bb.i ], [ 2, %bb.j ]
+  %.063.lcssa = phi i32 [ 0, %bb.h ], [ 1, %bb.i ], [ 2, %bb.j ]
   %i.ag = icmp eq i32 %0, 2
   br i1 %i.ag, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %.thread55
-  %3 = getelementptr inbounds nuw [16 x i8], ptr @fix_hkdf_mode.str_value_map, i64 %.062.lcssa
-  %4 = load i32, ptr %3, align 16, !tbaa !62
   %i.ah = getelementptr inbounds nuw i8, ptr %2, i64 28
-  store i32 %4, ptr %i.ah, align 4, !tbaa !32
+  store i32 %.063.lcssa, ptr %i.ah, align 4, !tbaa !32
   br label %bb.l
 
 bb.l:                                             ; preds = %.thread55, %bb.k
@@ -220,7 +218,7 @@ bb.l:                                             ; preds = %.thread55, %bb.k
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.d, %bb.j, %bb.g, %bb.l, %bb.e, %bb.a
-  %.3 = phi i32 [ 0, %bb.d ], [ 1, %bb.g ], [ %i.a, %bb.a ], [ %i.r, %bb.e ], [ 1, %bb.l ], [ 0, %bb.j ]
+  %.3 = phi i32 [ 0, %bb.j ], [ 1, %bb.g ], [ %i.a, %bb.a ], [ %i.r, %bb.e ], [ 1, %bb.l ], [ 0, %bb.d ]
   ret i32 %.3
 }
 

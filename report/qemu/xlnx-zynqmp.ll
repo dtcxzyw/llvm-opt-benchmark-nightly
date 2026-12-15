@@ -115,9 +115,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.90 = private unnamed_addr constant [10 x i8] c"bus-width\00", align 1
 @.str.91 = private unnamed_addr constant [4 x i8] c"dma\00", align 1
 @gdma_ch_addr = internal unnamed_addr constant [8 x i64] [i64 4249878528, i64 4249944064, i64 4250009600, i64 4250075136, i64 4250140672, i64 4250206208, i64 4250271744, i64 4250337280], align 16
-@gdma_ch_intr = internal unnamed_addr constant [8 x i32] [i32 124, i32 125, i32 126, i32 127, i32 128, i32 129, i32 130, i32 131], align 16
 @adma_ch_addr = internal unnamed_addr constant [8 x i64] [i64 4289200128, i64 4289265664, i64 4289331200, i64 4289396736, i64 4289462272, i64 4289527808, i64 4289593344, i64 4289658880], align 16
-@adma_ch_intr = internal unnamed_addr constant [8 x i32] [i32 77, i32 78, i32 79, i32 80, i32 81, i32 82, i32 83, i32 84], align 16
 @.str.92 = private unnamed_addr constant [21 x i8] c"stream-connected-dma\00", align 1
 @.str.93 = private unnamed_addr constant [7 x i8] c"qspi%d\00", align 1
 @.str.94 = private unnamed_addr constant [6 x i8] c"intrs\00", align 1
@@ -314,7 +312,7 @@ bb.a:
   %i.f = tail call ptr @get_system_memory() #7    ; 21 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 304 ; 2 uses
   %i.h = load i32, ptr %i.g, align 8              ; 3 uses
-  %i.i = tail call i32 @llvm.umin.i32(i32 %i.h, i32 4) ; 9 uses
+  %i.i = tail call i32 @llvm.umin.i32(i32 %i.h, i32 4) ; 8 uses
   %i.j = add i32 %i.h, -4                         ; 2 uses
   %i.k = tail call i32 @llvm.smax.i32(i32 %i.j, i32 0)
   %i.l = tail call i32 @llvm.umin.i32(i32 %i.k, i32 2) ; 5 uses
@@ -469,19 +467,17 @@ bb.l:                                             ; preds = %bb.k, %bb.j
 .lr.ph512:                                        ; preds = %bb.l
   %i.bt = getelementptr inbounds nuw i8, ptr %i.e, i64 480
   %i.bu = getelementptr inbounds nuw i8, ptr %i.e, i64 7447000
-  %i.bv = zext nneg i32 %i.i to i64
-  %2 = trunc nuw nsw i32 %i.i to i8
+  %i.bv = zext nneg i32 %i.i to i64               ; 2 uses
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.q
-  %3 = add nuw nsw i8 %.3510, 1                   ; 2 uses
-  %4 = icmp samesign ult i8 %3, %2
-  br i1 %4, label %bb.n, label %._crit_edge513, !llvm.loop !9
+  %indvars.iv.next558 = add nuw nsw i64 %indvars.iv557, 1 ; 2 uses
+  %exitcond561.not = icmp eq i64 %indvars.iv.next558, %i.bv
+  br i1 %exitcond561.not, label %._crit_edge513, label %bb.n, !llvm.loop !9
 
 bb.n:                                             ; preds = %.lr.ph512, %bb.m
-  %.3510 = phi i8 [ 0, %.lr.ph512 ], [ %3, %bb.m ] ; 2 uses
-  %5 = zext nneg i8 %.3510 to i64
-  %i.bw = getelementptr inbounds nuw [96928 x i8], ptr %i.bt, i64 %5 ; 8 uses
+  %indvars.iv557 = phi i64 [ 0, %.lr.ph512 ], [ %indvars.iv.next558, %bb.m ] ; 2 uses
+  %i.bw = getelementptr inbounds nuw [96928 x i8], ptr %i.bt, i64 %indvars.iv557 ; 8 uses
   %i.bx = tail call ptr @object_get_canonical_path_component(ptr noundef nonnull %i.bw) #7
   %i.by = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.bx, ptr noundef nonnull dereferenceable(1) %spec.select) #9
   %.not483.a = icmp eq i32 %i.by, 0
@@ -884,11 +880,9 @@ bb.aw:                                            ; preds = %bb.av
   %i.qg = load i64, ptr %i.qf, align 8
   call void @sysbus_mmio_map(ptr noundef %i.qe, i32 noundef 0, i64 noundef %i.qg) #7
   %i.qh = call ptr @object_dynamic_cast_assert(ptr noundef nonnull %i.pz, ptr noundef nonnull @.str.98, ptr noundef nonnull @.str.99, i32 noundef 20, ptr noundef nonnull @__func__.SYS_BUS_DEVICE) #7
-  %6 = getelementptr inbounds nuw [4 x i8], ptr @gdma_ch_intr, i64 %indvars.iv590
-  %7 = load i32, ptr %6, align 4
-  %8 = sext i32 %7 to i64
-  %9 = getelementptr inbounds [8 x i8], ptr %i.a, i64 %8
-  %i.qi = load ptr, ptr %9, align 8
+  %2 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv590
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 992
+  %i.qi = load ptr, ptr %3, align 8
   call void @sysbus_connect_irq(ptr noundef %i.qh, i32 noundef 0, ptr noundef %i.qi) #7
   %indvars.iv.next591 = add nuw nsw i64 %indvars.iv590, 1 ; 2 uses
   %exitcond593.not = icmp eq i64 %indvars.iv.next591, 8
@@ -911,11 +905,9 @@ bb.az:                                            ; preds = %bb.ay
   %i.qp = load i64, ptr %i.qo, align 8
   call void @sysbus_mmio_map(ptr noundef %i.qn, i32 noundef 0, i64 noundef %i.qp) #7
   %i.qq = call ptr @object_dynamic_cast_assert(ptr noundef nonnull %i.qj, ptr noundef nonnull @.str.98, ptr noundef nonnull @.str.99, i32 noundef 20, ptr noundef nonnull @__func__.SYS_BUS_DEVICE) #7
-  %10 = getelementptr inbounds nuw [4 x i8], ptr @adma_ch_intr, i64 %indvars.iv594
-  %11 = load i32, ptr %10, align 4
-  %12 = sext i32 %11 to i64
-  %13 = getelementptr inbounds [8 x i8], ptr %i.a, i64 %12
-  %i.qr = load ptr, ptr %13, align 8
+  %4 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv594
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 616
+  %i.qr = load ptr, ptr %5, align 8
   call void @sysbus_connect_irq(ptr noundef %i.qq, i32 noundef 0, ptr noundef %i.qr) #7
   %indvars.iv.next595 = add nuw nsw i64 %indvars.iv594, 1 ; 2 uses
   %exitcond597.not = icmp eq i64 %indvars.iv.next595, 8

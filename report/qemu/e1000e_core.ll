@@ -204,9 +204,9 @@ switch.lookup:                                    ; preds = %e1000e_rss_enabled.
 
 e1000e_rx_ring_init.exit:                         ; preds = %switch.lookup, %bb.ay, %bb.z, %bb.y, %bb.x, %e1000e_rss_enabled.exit.thread.i
   %i.gc = phi i1 [ false, %e1000e_rss_enabled.exit.thread.i ], [ false, %bb.x ], [ false, %bb.y ], [ false, %bb.z ], [ true, %bb.ay ], [ true, %switch.lookup ]
-  %i.gd = phi i32 [ 0, %e1000e_rss_enabled.exit.thread.i ], [ 0, %bb.x ], [ 0, %bb.y ], [ 0, %bb.z ], [ 0, %bb.ay ], [ %i.ga, %switch.lookup ] ; 2 uses
+  %i.gd = phi i32 [ 0, %e1000e_rss_enabled.exit.thread.i ], [ 0, %bb.x ], [ 0, %bb.y ], [ 0, %bb.z ], [ 0, %bb.ay ], [ %i.ga, %switch.lookup ] ; 5 uses
   %i.ge = zext nneg i32 %i.gd to i64
-  %i.gf = getelementptr inbounds nuw [24 x i8], ptr @e1000e_rx_ring_init.i, i64 %i.ge ; 8 uses
+  %i.gf = getelementptr inbounds nuw [24 x i8], ptr @e1000e_rx_ring_init.i, i64 %i.ge ; 6 uses
   %i.gg = load ptr, ptr %i.an, align 8
   %i.gh = call i64 @net_rx_pkt_get_total_len(ptr noundef %i.gg) #12
   %i.gi = getelementptr i8, ptr %0, i64 256       ; 5 uses
@@ -363,7 +363,6 @@ bb.bn:                                            ; preds = %e1000e_do_ps.exit.i
   %i.jc = getelementptr i8, ptr %i.gf, i64 4
   %i.jd = getelementptr inbounds nuw i8, ptr %0, i64 131672 ; 4 uses
   %i.je = getelementptr inbounds nuw i8, ptr %i.gw, i64 576
-  %8 = getelementptr inbounds nuw i8, ptr %i.gf, i64 20 ; 2 uses
   %i.jf = getelementptr inbounds nuw i8, ptr %0, i64 131664
   %i.jg = getelementptr inbounds nuw i8, ptr %0, i64 131648 ; 4 uses
   %i.jh = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 6 uses
@@ -434,7 +433,6 @@ bb.bp:                                            ; preds = %e1000e_ring_empty.e
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #12, !srcloc !14
   fence seq_cst
   %i.ky = call i32 @address_space_rw(ptr noundef nonnull %i.je, i64 noundef %i.kv, i64 4294967296, ptr noundef nonnull %4, i64 noundef range(i64 0, 256) %i.kx, i1 noundef zeroext false) #12 ; 0 uses
-  %9 = load i32, ptr %8, align 4
   %i.kz = load i8, ptr %i.jd, align 8
   %i.la = load i32, ptr @trace_events_enabled_count, align 4
   %.not.i167.i = icmp eq i32 %i.la, 0
@@ -453,7 +451,7 @@ bb.br:                                            ; preds = %bb.bq
 
 bb.bs:                                            ; preds = %bb.br
   %i.le = zext i8 %i.kz to i32
-  call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.16, i32 noundef %9, i64 noundef %i.kv, i32 noundef %i.le) #12
+  call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.16, i32 noundef %i.gd, i64 noundef %i.kv, i32 noundef %i.le) #12
   br label %trace_e1000e_rx_descr.exit.i
 
 trace_e1000e_rx_descr.exit.i:                     ; preds = %bb.bs, %bb.br, %bb.bq, %bb.bp
@@ -856,7 +854,6 @@ e1000e_is_tcp_ack.exit.thread:                    ; preds = %bb.dz, %e1000e_is_t
 
 e1000e_is_tcp_ack.exit.thread140:                 ; preds = %bb.dy, %e1000e_is_tcp_ack.exit.thread, %e1000e_is_tcp_ack.exit, %e1000e_write_packet_to_guest.exit
   %.1138 = phi i32 [ %i.ug, %e1000e_is_tcp_ack.exit.thread ], [ %spec.select, %e1000e_is_tcp_ack.exit ], [ %spec.select, %e1000e_write_packet_to_guest.exit ], [ %spec.select, %bb.dy ]
-  %10 = load i32, ptr %8, align 4                 ; 2 uses
   %i.uh = load i32, ptr %i.jb, align 8
   %i.ui = sext i32 %i.uh to i64
   %i.uj = getelementptr inbounds [4 x i8], ptr %0, i64 %i.ui ; 2 uses
@@ -879,7 +876,7 @@ bb.eb:                                            ; preds = %bb.ea
   br i1 %.not5.i.i.i101, label %e1000e_rx_descr_threshold_hit.exit, label %bb.ec
 
 bb.ec:                                            ; preds = %bb.eb
-  call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.3, i32 noundef %10, i32 noundef %i.uk, i32 noundef %i.ul, i32 noundef %i.um) #12
+  call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.3, i32 noundef %i.gd, i32 noundef %i.uk, i32 noundef %i.ul, i32 noundef %i.um) #12
   %.pre29.i.i = load i32, ptr %i.jx, align 4
   %.pre33.i.i = load i32, ptr %i.ka, align 4
   %.pre168 = load i32, ptr %i.uj, align 4
@@ -919,15 +916,9 @@ bb.ee:                                            ; preds = %bb.ed
   %i.vh = load i32, ptr @qemu_loglevel, align 4
   %i.vi = and i32 %i.vh, 32768
   %.not2.i110 = icmp eq i32 %i.vi, 0
-  br i1 %.not2.i110, label %trace_e1000e_rx_written_to_guest.exit, label %11
-
-11:                                               ; preds = %bb.ee
-  call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.39, i32 noundef %10) #12
-  br label %trace_e1000e_rx_written_to_guest.exit
+  br i1 %.not2.i110, label %trace_e1000e_rx_written_to_guest.exit, label %bb.ei
 
 bb.ef:                                            ; preds = %e1000e_rx_ring_init.exit
-  %12 = getelementptr inbounds nuw i8, ptr %i.gf, i64 20
-  %13 = load i32, ptr %12, align 4
   %i.vj = load i32, ptr @trace_events_enabled_count, align 4
   %.not.i111 = icmp eq i32 %i.vj, 0
   br i1 %.not.i111, label %trace_e1000e_rx_written_to_guest.exit, label %bb.eg, !prof !8
@@ -943,13 +934,16 @@ bb.eh:                                            ; preds = %bb.eg
   %.not2.i113 = icmp eq i32 %i.vm, 0
   br i1 %.not2.i113, label %trace_e1000e_rx_written_to_guest.exit, label %bb.ei
 
-bb.ei:                                            ; preds = %bb.eh
-  call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.40, i32 noundef %13) #12
+bb.ei:                                            ; preds = %bb.eh, %bb.ee
+  %.str.40.sink = phi ptr [ @.str.39, %bb.ee ], [ @.str.40, %bb.eh ]
+  %.2.ph = phi i32 [ %i.ve, %bb.ee ], [ 64, %bb.eh ]
+  %.0.ph = phi i64 [ %i.w, %bb.ee ], [ 0, %bb.eh ]
+  call void (ptr, ...) @qemu_log(ptr noundef nonnull %.str.40.sink, i32 noundef %i.gd) #12
   br label %trace_e1000e_rx_written_to_guest.exit
 
-trace_e1000e_rx_written_to_guest.exit:            ; preds = %bb.ei, %bb.eh, %bb.eg, %bb.ef, %11, %bb.ee, %bb.ed, %e1000e_rx_descr_threshold_hit.exit
-  %.2 = phi i32 [ %i.ve, %11 ], [ %i.ve, %e1000e_rx_descr_threshold_hit.exit ], [ %i.ve, %bb.ed ], [ %i.ve, %bb.ee ], [ 64, %bb.ef ], [ 64, %bb.eg ], [ 64, %bb.eh ], [ 64, %bb.ei ] ; 3 uses
-  %.0 = phi i64 [ %i.w, %11 ], [ %i.w, %e1000e_rx_descr_threshold_hit.exit ], [ %i.w, %bb.ed ], [ %i.w, %bb.ee ], [ 0, %bb.ef ], [ 0, %bb.eg ], [ 0, %bb.eh ], [ 0, %bb.ei ] ; 5 uses
+trace_e1000e_rx_written_to_guest.exit:            ; preds = %bb.ei, %bb.eh, %bb.eg, %bb.ef, %bb.ee, %bb.ed, %e1000e_rx_descr_threshold_hit.exit
+  %.2 = phi i32 [ 64, %bb.eh ], [ %i.ve, %e1000e_rx_descr_threshold_hit.exit ], [ %i.ve, %bb.ed ], [ %i.ve, %bb.ee ], [ 64, %bb.ef ], [ 64, %bb.eg ], [ %.2.ph, %bb.ei ] ; 3 uses
+  %.0 = phi i64 [ 0, %bb.eh ], [ %i.w, %e1000e_rx_descr_threshold_hit.exit ], [ %i.w, %bb.ed ], [ %i.w, %bb.ee ], [ 0, %bb.ef ], [ 0, %bb.eg ], [ %.0.ph, %bb.ei ] ; 5 uses
   %i.vn = getelementptr inbounds nuw i8, ptr %0, i64 10272
   %i.vo = load i32, ptr %i.vn, align 8
   %i.vp = getelementptr inbounds nuw i8, ptr %0, i64 10284

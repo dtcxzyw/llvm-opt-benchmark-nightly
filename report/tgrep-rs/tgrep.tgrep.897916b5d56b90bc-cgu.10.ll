@@ -204,10 +204,8 @@ _RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValu
 
 _RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterNtCsbNLsQi0JuJ4_5tgrep16IndexStrategyArgENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB2n_15EnumValueParserBQ_ENtB2n_16TypedValueParser9parse_refs1_0EBS_.exit: ; preds = %_RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtCsbNLsQi0JuJ4_5tgrep16IndexStrategyArgENtB7_16TypedValueParser9parse_refs1_0B1o_.exit.i.1, %_RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtCsbNLsQi0JuJ4_5tgrep16IndexStrategyArgENtB7_16TypedValueParser9parse_refs1_0B1o_.exit.i
   %.idx.lcssa18 = phi i8 [ 0, %_RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtCsbNLsQi0JuJ4_5tgrep16IndexStrategyArgENtB7_16TypedValueParser9parse_refs1_0B1o_.exit.i ], [ 1, %_RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtCsbNLsQi0JuJ4_5tgrep16IndexStrategyArgENtB7_16TypedValueParser9parse_refs1_0B1o_.exit.i.1 ]
-  %notmask = shl nsw i8 -1, %.idx.lcssa18
-  %5 = xor i8 %notmask, -1
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %5, ptr %i.bu, align 1
+  store i8 %.idx.lcssa18, ptr %i.bu, align 1
   br label %bb.bd
 
 bb.ai:                                            ; preds = %_RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtCsbNLsQi0JuJ4_5tgrep16IndexStrategyArgENtB7_16TypedValueParser9parse_refs1_0B1o_.exit.i.1
@@ -610,10 +608,8 @@ _RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValu
 
 _RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterNtNtCsbNLsQi0JuJ4_5tgrep5serve9WatchModeENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB2n_15EnumValueParserBQ_ENtB2n_16TypedValueParser9parse_refs1_0EBU_.exit: ; preds = %_RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCsbNLsQi0JuJ4_5tgrep5serve9WatchModeENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.1, %_RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCsbNLsQi0JuJ4_5tgrep5serve9WatchModeENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i
   %.idx.lcssa16 = phi i8 [ 0, %_RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCsbNLsQi0JuJ4_5tgrep5serve9WatchModeENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i ], [ 1, %_RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCsbNLsQi0JuJ4_5tgrep5serve9WatchModeENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.1 ]
-  %notmask = shl nsw i8 -1, %.idx.lcssa16
-  %5 = xor i8 %notmask, -1
   %i.br = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %5, ptr %i.br, align 1
+  store i8 %.idx.lcssa16, ptr %i.br, align 1
   br label %bb.ba
 
 bb.af:                                            ; preds = %_RNCNvXso_NtNtCs1L7Mk9ubPba_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCsbNLsQi0JuJ4_5tgrep5serve9WatchModeENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.1

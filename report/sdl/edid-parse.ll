@@ -99,7 +99,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.100 = private unnamed_addr constant [26 x i8] c"  Unspecified String: %s\0A\00", align 1
 @.str.101 = private unnamed_addr constant [9 x i8] c"\00\FF\FF\FF\FF\FF\FF\00\00", align 1
 @decode_display_parameters.bit_depth = internal unnamed_addr constant [8 x i32] [i32 -1, i32 6, i32 8, i32 10, i32 12, i32 14, i32 16, i32 -1], align 16
-@decode_display_parameters.interfaces = internal unnamed_addr constant [6 x i32] [i32 0, i32 1, i32 2, i32 3, i32 4, i32 5], align 16
 @decode_display_parameters.levels = internal unnamed_addr constant [4 x [3 x double]] [[3 x double] [double f0x3FE6666666666666, double 3.000000e-01, double 1.000000e+00], [3 x double] [double 7.140000e-01, double 2.860000e-01, double 1.000000e+00], [3 x double] [double 1.000000e+00, double 4.000000e-01, double 1.400000e+00], [3 x double] [double f0x3FE6666666666666, double 0.000000e+00, double f0x3FE6666666666666]], align 16
 @__const.decode_display_parameters.color_type = private unnamed_addr constant [4 x i32] [i32 1, i32 2, i32 3, i32 0], align 16
 @decode_established_timings.established = internal unnamed_addr constant [3 x [8 x %struct.Timing]] [[8 x %struct.Timing] [%struct.Timing { i32 800, i32 600, i32 60 }, %struct.Timing { i32 800, i32 600, i32 56 }, %struct.Timing { i32 640, i32 480, i32 75 }, %struct.Timing { i32 640, i32 480, i32 72 }, %struct.Timing { i32 640, i32 480, i32 67 }, %struct.Timing { i32 640, i32 480, i32 60 }, %struct.Timing { i32 720, i32 400, i32 88 }, %struct.Timing { i32 720, i32 400, i32 70 }], [8 x %struct.Timing] [%struct.Timing { i32 1280, i32 1024, i32 75 }, %struct.Timing { i32 1024, i32 768, i32 75 }, %struct.Timing { i32 1024, i32 768, i32 70 }, %struct.Timing { i32 1024, i32 768, i32 60 }, %struct.Timing { i32 1024, i32 768, i32 87 }, %struct.Timing { i32 832, i32 624, i32 75 }, %struct.Timing { i32 800, i32 600, i32 75 }, %struct.Timing { i32 800, i32 600, i32 72 }], [8 x %struct.Timing] [%struct.Timing zeroinitializer, %struct.Timing zeroinitializer, %struct.Timing zeroinitializer, %struct.Timing zeroinitializer, %struct.Timing zeroinitializer, %struct.Timing zeroinitializer, %struct.Timing zeroinitializer, %struct.Timing { i32 1152, i32 870, i32 75 }]], align 16
@@ -253,11 +252,9 @@ bb.d:                                             ; preds = %decode_vendor_and_p
   br i1 %i.bw, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  %1 = zext nneg i8 %i.bv to i64
-  %2 = getelementptr inbounds nuw [4 x i8], ptr @decode_display_parameters.interfaces, i64 %1
-  %3 = load i32, ptr %2, align 4
+  %1 = zext nneg i8 %i.bv to i32
   %i.bx = getelementptr inbounds nuw i8, ptr %i.a, i64 44
-  store i32 %3, ptr %i.bx, align 4
+  store i32 %1, ptr %i.bx, align 4
   br label %bb.h
 
 bb.f:                                             ; preds = %bb.d

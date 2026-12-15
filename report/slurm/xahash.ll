@@ -202,8 +202,8 @@ bb.f:                                             ; preds = %bb.e
   %i.l = getelementptr i8, ptr %0, i64 64
   %i.m = getelementptr i8, ptr %0, i64 72
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
-  %i.o = ptrtoint ptr %0 to i64
-  %i.p = ptrtoint ptr %1 to i64
+  %i.o = ptrtoint ptr %1 to i64
+  %i.p = ptrtoint ptr %0 to i64
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.n, %.lr.ph.i
@@ -230,7 +230,7 @@ bb.h:                                             ; preds = %bb.m, %bb.g
 _get_fentry_blob.exit.i.i:                        ; preds = %bb.h
   %i.w = add i32 %.132.i, 1                       ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %.0.i, i64 16
-  %i.y = tail call i32 %1(ptr noundef nonnull %i.x, ptr noundef nonnull %i.n, ptr noundef %3) #4, !inline_history !18 ; 2 uses
+  %i.y = tail call i32 %1(ptr noundef nonnull %i.x, ptr noundef nonnull %i.n, ptr noundef %3) #4, !inline_history !18 ; 3 uses
   %i.z = load i64, ptr getelementptr inbounds nuw (i8, ptr @slurm_conf, i64 336), align 8
   %i.aa = and i64 %i.z, 256
   %.not.i.i = icmp eq i64 %i.aa, 0
@@ -241,27 +241,20 @@ bb.i:                                             ; preds = %_get_fentry_blob.ex
   %i.ac = icmp sgt i32 %i.ab, 3
   br i1 %i.ac, label %.preheader.i, label %_foreach_fentry_entry.exit.i
 
-4:                                                ; preds = %.preheader.i
-  %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
-  %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, 5
-  br i1 %exitcond.not.i.i.i, label %bb.j, label %.preheader.i, !llvm.loop !19
+.preheader.i:                                     ; preds = %bb.i
+  %4 = icmp ult i32 %i.y, 5
+  br i1 %4, label %_foreach_control_string.exit.i.i, label %bb.j
 
-.preheader.i:                                     ; preds = %bb.i, %4
-  %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %4 ], [ 0, %bb.i ] ; 2 uses
-  %5 = getelementptr inbounds nuw [16 x i8], ptr @foreach_control_strings, i64 %indvars.iv.i.i.i ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %7 = load i32, ptr %6, align 8
-  %8 = icmp eq i32 %7, %i.y
-  br i1 %8, label %_foreach_control_string.exit.i.i, label %4
-
-bb.j:                                             ; preds = %4
+bb.j:                                             ; preds = %.preheader.i
   tail call void (ptr, ...) @fatal_abort(ptr noundef nonnull @.str) #5
   unreachable
 
 _foreach_control_string.exit.i.i:                 ; preds = %.preheader.i
-  %i.ad = load ptr, ptr %5, align 16
+  %5 = zext nneg i32 %i.y to i64
+  %6 = getelementptr inbounds nuw [16 x i8], ptr @foreach_control_strings, i64 %5
+  %i.ad = load ptr, ptr %6, align 16
   %i.ae = ptrtoint ptr %.0.i to i64
-  tail call void (i32, ptr, ...) @log_var(i32 noundef 4, ptr noundef nonnull @.str.24, ptr noundef nonnull @__func__._foreach_fentry_entry, i64 noundef %i.o, ptr noundef %2, i64 noundef %i.p, ptr noundef %i.ad, i32 noundef %.03070.i, i32 noundef %.028.i, i64 noundef %i.ae) #4
+  tail call void (i32, ptr, ...) @log_var(i32 noundef 4, ptr noundef nonnull @.str.24, ptr noundef nonnull @__func__._foreach_fentry_entry, i64 noundef %i.p, ptr noundef %2, i64 noundef %i.o, ptr noundef %i.ad, i32 noundef %.03070.i, i32 noundef %.028.i, i64 noundef %i.ae) #4
   br label %_foreach_fentry_entry.exit.i
 
 _foreach_fentry_entry.exit.i:                     ; preds = %_foreach_control_string.exit.i.i, %bb.i, %_get_fentry_blob.exit.i.i
@@ -286,14 +279,14 @@ bb.m:                                             ; preds = %_foreach_fentry_ent
   %i.ah = getelementptr inbounds nuw i8, ptr %.0.i, i64 8
   %i.ai = load ptr, ptr %i.ah, align 8            ; 2 uses
   %.not.i = icmp eq ptr %i.ai, null
-  br i1 %.not.i, label %bb.n, label %bb.h, !llvm.loop !20
+  br i1 %.not.i, label %bb.n, label %bb.h, !llvm.loop !19
 
 bb.n:                                             ; preds = %bb.m
   %i.aj = add i32 %.03070.i, 1                    ; 2 uses
   %i.ak = zext i32 %i.aj to i64
   %i.al = load i64, ptr %i.j, align 8
   %.not39.i = icmp ugt i64 %i.al, %i.ak
-  br i1 %.not39.i, label %bb.g, label %_foreach_fentry.exit, !llvm.loop !21
+  br i1 %.not39.i, label %bb.g, label %_foreach_fentry.exit, !llvm.loop !20
 
 bb.o:                                             ; preds = %bb.e
   tail call void (ptr, ...) @fatal_abort(ptr noundef nonnull @.str) #5
@@ -472,7 +465,7 @@ bb.e:                                             ; preds = %bb.d
 _get_fentry_blob.exit.i:                          ; preds = %bb.b
   %i.w = load ptr, ptr %i.m, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %.021, i64 16
-  %i.y = tail call zeroext i1 %i.w(ptr noundef nonnull %i.x, ptr noundef nonnull %3, i64 noundef range(i64 1, 0) %4, ptr noundef nonnull %i.g) #4, !inline_history !22
+  %i.y = tail call zeroext i1 %i.w(ptr noundef nonnull %i.x, ptr noundef nonnull %3, i64 noundef range(i64 1, 0) %4, ptr noundef nonnull %i.g) #4, !inline_history !21
   %i.z = load i64, ptr getelementptr inbounds nuw (i8, ptr @slurm_conf, i64 336), align 8
   %i.aa = and i64 %i.z, 256
   %.not36.i = icmp eq i64 %i.aa, 0                ; 2 uses
@@ -515,7 +508,7 @@ bb.l:                                             ; preds = %bb.e, %bb.c, %bb.d,
   %i.ao = getelementptr inbounds nuw i8, ptr %.021, i64 8
   %i.ap = load ptr, ptr %i.ao, align 8            ; 2 uses
   %.not = icmp eq ptr %i.ap, null
-  br i1 %.not, label %bb.m, label %bb.b, !llvm.loop !23
+  br i1 %.not, label %bb.m, label %bb.b, !llvm.loop !22
 
 bb.m:                                             ; preds = %bb.l
   %i.aq = load i64, ptr getelementptr inbounds nuw (i8, ptr @slurm_conf, i64 336), align 8
@@ -568,7 +561,6 @@ attributes #5 = { noreturn nounwind }
 !18 = distinct !{null, null}
 !19 = distinct !{!19, !8, !9}
 !20 = distinct !{!20, !8, !9}
-!21 = distinct !{!21, !8, !9}
-!22 = distinct !{null}
-!23 = distinct !{!23, !8, !9}
+!21 = distinct !{null}
+!22 = distinct !{!22, !8, !9}
 end_hunk_0
