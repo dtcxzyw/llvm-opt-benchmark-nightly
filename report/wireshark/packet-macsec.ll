@@ -204,6 +204,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.f = and i32 %i.d, 32
   %.not237.not = icmp eq i32 %i.f, 0              ; 4 uses
+  %..neg303 = select i1 %.not237.not, i32 -6, i32 -14
   %. = select i1 %.not237.not, i32 6, i32 14      ; 12 uses
   store i1 false, ptr @icv_len, align 4
   %i.g = tail call i32 @tvb_captured_length(ptr noundef %0)
@@ -366,26 +367,26 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %bb.o
   %i.ch = call i32 @tvb_captured_length(ptr noundef %0)
   %.b229 = load i1, ptr @icv_len, align 4
-  %.neg = select i1 %.b229, i32 0, i32 -16
+  %.neg = select i1 %.b229, i32 14, i32 -2
   %i.ci = add i32 %.neg, %i.ch                    ; 4 uses
-  %i.cj = add i32 %i.ci, 14                       ; 3 uses
-  %i.ck = icmp ult i32 %i.cj, 1515
+  %i.cj = add i32 %i.ci, -14                      ; 3 uses
+  %i.ck = icmp ult i32 %i.ci, 1515
   br i1 %i.ck, label %bb.r, label %thread-pre-split
 
 bb.r:                                             ; preds = %bb.q
-  %i.cl = zext i32 %i.ci to i64
+  %i.cl = zext i32 %i.cj to i64
   %i.cm = call ptr @tvb_memcpy(ptr noundef %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @aad, i64 14), i32 noundef 0, i64 noundef %i.cl) ; 0 uses
-  store i32 %i.cj, ptr @aad_len, align 4
+  store i32 %i.ci, ptr @aad_len, align 4
   br label %bb.s
 
 thread-pre-split:                                 ; preds = %bb.m, %bb.n, %bb.q, %bb.p
-  %.1210.ph = phi i32 [ %i.ci, %bb.q ], [ %i.by, %bb.p ], [ 0, %bb.m ], [ 0, %bb.n ]
+  %.1210.ph = phi i32 [ %i.cj, %bb.q ], [ %i.by, %bb.p ], [ 0, %bb.m ], [ 0, %bb.n ]
   %.pr = load i32, ptr @aad_len, align 4
   br label %bb.s
 
 bb.s:                                             ; preds = %thread-pre-split, %bb.r
-  %i.cn = phi i32 [ %.pr, %thread-pre-split ], [ %i.cj, %bb.r ]
-  %.1210 = phi i32 [ %.1210.ph, %thread-pre-split ], [ %i.ci, %bb.r ] ; 2 uses
+  %i.cn = phi i32 [ %.pr, %thread-pre-split ], [ %i.ci, %bb.r ]
+  %.1210 = phi i32 [ %.1210.ph, %thread-pre-split ], [ %i.cj, %bb.r ] ; 2 uses
   %.not241 = icmp eq i32 %i.cn, 0
   br i1 %.not241, label %.thread, label %bb.t
 
@@ -788,11 +789,10 @@ proto_item_set_generated.exit270:                 ; preds = %proto_item_set_gene
   %i.ng = getelementptr i8, ptr %i.nf, i64 8      ; 2 uses
   %i.nh = load i32, ptr %i.ng, align 8            ; 2 uses
   %.b = load i1, ptr @icv_len, align 4
-  %.neg307 = select i1 %.b, i32 0, i32 -16
-  %.neg298.a = select i1 %.not237.not, i32 -8, i32 -16
-  %.neg300 = sub i32 %.neg298.a, %.0203
+  %.neg298.a = select i1 %.b, i32 -2, i32 -18
+  %.neg300 = sub i32 %..neg303, %.0203
   %.neg301 = add i32 %.neg300, %i.nh
-  %i.ni = add i32 %.neg301, %.neg307
+  %i.ni = add i32 %.neg301, %.neg298.a
   store i32 %i.ni, ptr %i.ng, align 8
   %i.nj = getelementptr inbounds nuw i8, ptr %5, i64 4
   store i32 0, ptr %i.nj, align 4

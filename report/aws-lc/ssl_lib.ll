@@ -204,7 +204,7 @@ bb.a:
   %i.b = load i16, ptr %i.a, align 8
   %i.c = and i16 %i.b, -12289
   %i.d = select i1 %1, i16 12288, i16 4096
-  %i.e = or disjoint i16 %i.d, %i.c
+  %i.e = or disjoint i16 %i.c, %i.d
   store i16 %i.e, ptr %i.a, align 8
   ret void
 }

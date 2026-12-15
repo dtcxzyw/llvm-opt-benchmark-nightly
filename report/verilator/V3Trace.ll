@@ -204,9 +204,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit322: ; preds = %bb
   %i.dy = load i16, ptr %i.dx, align 1
   %.not840 = icmp eq i8 %1, 2                     ; 3 uses
   %i.dz = and i16 %i.dy, -1064
-  %48 = zext i1 %i.k to i16
-  %49 = select i1 %.not840, i16 1030, i16 1062
-  %i.ea = or disjoint i16 %49, %48
+  %48 = select i1 %.not840, i16 1030, i16 1062
+  %49 = zext i1 %i.k to i16
+  %i.ea = or disjoint i16 %48, %49
   %i.eb = or disjoint i16 %i.ea, %i.dz
   store i16 %i.eb, ptr %i.dx, align 1
   %i.ec = load ptr, ptr %i.dl, align 8, !tbaa !167

@@ -202,6 +202,8 @@ _ZNSt10unique_ptrI14ssl_session_stN4bssl8internal7DeleterEED2Ev.exit.i.i: ; pred
   %i.mg = trunc i64 %i.mf to i8
   %i.mh = getelementptr inbounds nuw i8, ptr %i.br, i64 604
   store i8 %i.mg, ptr %i.mh, align 4, !tbaa !118
+  %27 = select i1 %.not215.i.i, i16 36, i16 548
+  %28 = or disjoint i16 %i.mb, %27
   %i.mi = load i64, ptr %i.j, align 8, !tbaa !104
   %i.mj = trunc i64 %i.mi to i8
   %i.mk = getelementptr inbounds nuw i8, ptr %i.br, i64 294
@@ -216,10 +218,8 @@ _ZNSt10unique_ptrI14ssl_session_stN4bssl8internal7DeleterEED2Ev.exit.i.i: ; pred
   store i32 %i.mp, ptr %i.mq, align 8, !tbaa !121
   %i.mr = load i32, ptr %i.d, align 4, !tbaa !105
   %.not216.i.i = icmp eq i32 %i.mr, 0
-  %27 = select i1 %.not216.i.i, i16 0, i16 256
-  %i.ms = select i1 %.not215.i.i, i16 36, i16 548
-  %28 = or disjoint i16 %i.ms, %i.mb
-  %i.mt = or disjoint i16 %28, %27
+  %i.ms = select i1 %.not216.i.i, i16 0, i16 256
+  %i.mt = or disjoint i16 %28, %i.ms
   store i16 %i.mt, ptr %i.ep, align 4
   %i.mu = load i32, ptr %i.e, align 4, !tbaa !105
   %.not217.i.i = icmp eq i32 %i.mu, 0

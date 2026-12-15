@@ -204,11 +204,10 @@ bb.v:                                             ; preds = %bb.u
   store i8 84, ptr %i.dg, align 1, !tbaa !87
   %i.di = call i32 @g_file_test(ptr noundef nonnull %i.da, i32 noundef 16) #13
   %i.dj = icmp eq i32 %i.di, 0
-  %3 = select i1 %i.dj, i32 0, i32 4096
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %bb.u
-  %.098 = phi i32 [ 4096, %bb.u ], [ %3, %bb.v ]  ; 2 uses
+  %.098 = phi i1 [ false, %bb.u ], [ %i.dj, %bb.v ] ; 2 uses
   store i8 119, ptr %i.de, align 1, !tbaa !87
   store i8 97, ptr %i.df, align 1, !tbaa !87
   store i8 118, ptr %i.dg, align 1, !tbaa !87
@@ -218,8 +217,8 @@ bb.w:                                             ; preds = %bb.v, %bb.u
 
 .thread131:                                       ; preds = %bb.w
   %i.dl = and i32 %i.bb, -12289
-  %.0133 = or disjoint i32 %i.dl, %.098
-  %i.dm = or disjoint i32 %.0133, 8192
+  %3 = select i1 %.098, i32 8192, i32 12288
+  %i.dm = or disjoint i32 %3, %i.dl
   br label %bb.y
 
 bb.x:                                             ; preds = %bb.w
@@ -230,9 +229,10 @@ bb.x:                                             ; preds = %bb.w
   %.fr = freeze i32 %i.dn
   %i.do = icmp eq i32 %.fr, 0
   %i.dp = and i32 %i.bb, -12289
-  %masksel = select i1 %i.do, i32 0, i32 8192
-  %i.dq = or disjoint i32 %i.dp, %masksel
-  %spec.select = or disjoint i32 %i.dq, %.098
+  %masksel = select i1 %.098, i32 0, i32 4096
+  %i.dq = or disjoint i32 %masksel, %i.dp
+  %masksel135 = select i1 %i.do, i32 0, i32 8192
+  %spec.select = or disjoint i32 %i.dq, %masksel135
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %.thread131
