@@ -70,7 +70,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.38 = private unnamed_addr constant [15 x i8] c"total_malloced\00", align 1
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local i32 @slabs_clsid(i64 noundef %0) local_unnamed_addr #0 {
+define dso_local range(i32 0, -2147483648) i32 @slabs_clsid(i64 noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = load i32, ptr getelementptr inbounds nuw (i8, ptr @settings, i64 116), align 4
   %.fr = freeze i32 %i.a
@@ -473,18 +473,19 @@ bb.ae:                                            ; preds = %bb.ad, %bb.aa
 
 bb.af:                                            ; preds = %bb.ae
   %i.cf = load i32, ptr @power_largest, align 4, !tbaa !24
+  %6 = add nuw i32 %i.cf, 1
   br label %bb.ah
 
 bb.ag:                                            ; preds = %bb.ai
+  %7 = add nuw nsw i32 %.08.i, 1                  ; 2 uses
   %i.cg = add nuw nsw i32 %.057.i, 1
-  %exitcond.not.i.a = icmp eq i32 %6, 63
+  %exitcond.not.i.a = icmp eq i32 %7, 63
   br i1 %exitcond.not.i.a, label %slabs_preallocate.exit, label %bb.ah, !llvm.loop !45
 
 bb.ah:                                            ; preds = %bb.ag, %bb.af
-  %.08.i = phi i32 [ 0, %bb.af ], [ %6, %bb.ag ]  ; 2 uses
-  %.057.i = phi i32 [ 1, %bb.af ], [ %i.cg, %bb.ag ] ; 2 uses
-  %6 = add nuw nsw i32 %.08.i, 1                  ; 2 uses
-  %exitcond71.not = icmp eq i32 %.08.i, %i.cf
+  %.08.i = phi i32 [ 0, %bb.af ], [ %7, %bb.ag ]
+  %.057.i = phi i32 [ 1, %bb.af ], [ %i.cg, %bb.ag ] ; 3 uses
+  %exitcond71.not = icmp eq i32 %.057.i, %6
   br i1 %exitcond71.not, label %slabs_preallocate.exit, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
@@ -648,7 +649,7 @@ bb.a:
   br i1 %i.c, label %do_grow_slab_list.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = zext i32 %0 to i64
+  %i.d = zext nneg i32 %0 to i64
   %i.e = getelementptr inbounds nuw [40 x i8], ptr @slabclass, i64 %i.d ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 20
   %i.g = load i32, ptr %i.f, align 4, !tbaa !20   ; 3 uses
@@ -756,7 +757,7 @@ bb.a:
   br i1 %or.cond26.not.i, label %bb.b, label %do_slabs_alloc.exit
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = zext i32 %0 to i64
+  %i.e = zext nneg i32 %0 to i64
   %i.f = getelementptr inbounds nuw [40 x i8], ptr @slabclass, i64 %i.e ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 3 uses
   %i.h = load i32, ptr %i.g, align 8, !tbaa !30   ; 2 uses
@@ -845,7 +846,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %bb.a
-  %i.d = zext i32 %1 to i64
+  %i.d = zext nneg i32 %1 to i64
   %i.e = getelementptr inbounds nuw [40 x i8], ptr @slabclass, i64 %i.d ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 38 ; 3 uses
   %i.g = load i16, ptr %i.f, align 2, !tbaa !26   ; 2 uses
@@ -1091,7 +1092,7 @@ bb.c:                                             ; preds = %bb.b
   %i.bz = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 128, ptr noundef nonnull @.str.28, i64 noundef %i.by) #20
   %i.ca = trunc i32 %i.bw to i16
   call void %0(ptr noundef nonnull %i.a, i16 noundef zeroext %i.ca, ptr noundef nonnull %i.b, i32 noundef %i.bz, ptr noundef %1) #20, !inline_history !56
-  %i.cb = add nsw i32 %.0105109.i, 1
+  %i.cb = add nuw nsw i32 %.0105109.i, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
   %.pre.i = load i32, ptr @power_largest, align 4, !tbaa !24
@@ -1225,7 +1226,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call i32 @pthread_mutex_lock(ptr noundef nonnull @slabs_lock) #20 ; 0 uses
-  %i.d = zext i32 %0 to i64
+  %i.d = zext nneg i32 %0 to i64
   %i.e = getelementptr inbounds nuw [40 x i8], ptr @slabclass, i64 %i.d ; 4 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 20
   %i.g = load i32, ptr %i.f, align 4, !tbaa !20
@@ -1396,7 +1397,7 @@ bb.g:                                             ; preds = %bb.f
 .lr.ph.i:                                         ; preds = %bb.g, %.lr.ph.i
   %.09.i = phi i32 [ %i.an, %.lr.ph.i ], [ 0, %bb.g ]
   %.078.i = phi ptr [ %i.am, %.lr.ph.i ], [ %2, %bb.g ] ; 2 uses
-  tail call fastcc void @do_slabs_free(ptr noundef %.078.i, i32 noundef %1)
+  tail call fastcc void @do_slabs_free(ptr noundef %.078.i, i32 noundef range(i32 1, 0) %1)
   %i.ak = load i32, ptr %i.e, align 8, !tbaa !17
   %i.al = zext i32 %i.ak to i64
   %i.am = getelementptr inbounds nuw i8, ptr %.078.i, i64 %i.al
@@ -1584,9 +1585,9 @@ declare i32 @madvise(ptr noundef, i64 noundef, i32 noundef) local_unnamed_addr #
 declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #13
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 2) i32 @do_slabs_newslab(i32 noundef %0) unnamed_addr #4 {
+define internal fastcc range(i32 0, 2) i32 @do_slabs_newslab(i32 noundef range(i32 1, -2147483648) %0) unnamed_addr #4 {
 bb.a:
-  %i.a = zext i32 %0 to i64
+  %i.a = zext nneg i32 %0 to i64
   %i.b = getelementptr inbounds nuw [40 x i8], ptr @slabclass, i64 %i.a ; 10 uses
   %i.c = load i8, ptr getelementptr inbounds nuw (i8, ptr @settings, i64 137), align 1, !tbaa !69, !range !41, !noundef !70
   %i.d = trunc nuw i8 %i.c to i1
@@ -1639,7 +1640,7 @@ bb.f:                                             ; preds = %bb.d, %bb.c
   br label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge, %bb.e
-  %i.v = phi i32 [ %.pre29, %._crit_edge ], [ %i.q, %bb.e ] ; 3 uses
+  %i.v = phi i32 [ %.pre29, %._crit_edge ], [ %i.q, %bb.e ] ; 4 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.b, i64 20 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.b, i64 32 ; 2 uses
   %i.y = load i32, ptr %i.x, align 8, !tbaa !21
@@ -1736,19 +1737,23 @@ bb.o:                                             ; preds = %get_page_from_globa
 .lr.ph.i:                                         ; preds = %bb.o, %.lr.ph.i
   %.09.i = phi i32 [ %i.bg, %.lr.ph.i ], [ 0, %bb.o ]
   %.078.i = phi ptr [ %i.bf, %.lr.ph.i ], [ %.0, %bb.o ] ; 2 uses
-  tail call fastcc void @do_slabs_free(ptr noundef %.078.i, i32 noundef %0)
+  tail call fastcc void @do_slabs_free(ptr noundef %.078.i, i32 noundef range(i32 1, 0) %0)
   %i.bd = load i32, ptr %i.b, align 8, !tbaa !17
   %i.be = zext i32 %i.bd to i64
   %i.bf = getelementptr inbounds nuw i8, ptr %.078.i, i64 %i.be
   %i.bg = add nuw nsw i32 %.09.i, 1               ; 2 uses
   %i.bh = load i32, ptr %i.bb, align 4, !tbaa !39
   %i.bi = icmp ult i32 %i.bg, %i.bh
-  br i1 %i.bi, label %.lr.ph.i, label %split_slab_page_into_freelist.exit, !llvm.loop !1
+  br i1 %i.bi, label %.lr.ph.i, label %split_slab_page_into_freelist.exit.loopexit, !llvm.loop !1
 
-split_slab_page_into_freelist.exit:               ; preds = %.lr.ph.i, %bb.o
+split_slab_page_into_freelist.exit.loopexit:      ; preds = %.lr.ph.i
+  %.pre30 = load i32, ptr %i.w, align 4, !tbaa !20
+  br label %split_slab_page_into_freelist.exit
+
+split_slab_page_into_freelist.exit:               ; preds = %split_slab_page_into_freelist.exit.loopexit, %bb.o
+  %1 = phi i32 [ %.pre30, %split_slab_page_into_freelist.exit.loopexit ], [ %i.v, %bb.o ] ; 2 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !22
-  %1 = load i32, ptr %i.w, align 4, !tbaa !20     ; 2 uses
   %i.bl = add i32 %1, 1
   store i32 %i.bl, ptr %i.w, align 4, !tbaa !20
   %i.bm = zext i32 %1 to i64

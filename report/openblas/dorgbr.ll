@@ -202,9 +202,10 @@ bb.ag:                                            ; preds = %bb.ae
   %i.de = zext nneg i32 %i.dd to i64
   %i.df = shl nuw nsw i64 %i.de, 3
   call void @llvm.memset.p0.i64(ptr align 8 %scevgep270, i8 0, i64 %i.df, i1 false), !tbaa !19
-  %i.dg = sext i32 %i.e to i64                    ; 3 uses
+  %i.dg = sext i32 %i.e to i64                    ; 4 uses
   %i.dh = add nuw i32 %i.at, 1
   %wide.trip.count = zext i32 %i.dh to i64
+  %.pre282 = shl nsw i64 %i.dg, 1
   %i.di = sext i32 %i.e to i35                    ; 2 uses
   %i.dj = shl i35 %i.di, 4
   %i.dk = zext i35 %i.dj to i64
@@ -229,10 +230,10 @@ bb.ag:                                            ; preds = %bb.ae
   %i.dy = add i64 %i.dx, %i.dk
   %i.dz = trunc i64 %i.dy to i35                  ; 2 uses
   %i.ea = icmp samesign ugt i64 %indvars.iv274, 2
-  %10 = mul nsw i64 %indvars.iv274, %i.dg         ; 3 uses
   br i1 %i.ea, label %iter.check322, label %._crit_edge256
 
 iter.check322:                                    ; preds = %.preheader
+  %10 = mul nsw i64 %indvars.iv274, %i.dg         ; 5 uses
   %i.eb = add i64 %10, 4294967294                 ; 3 uses
   %invariant.gep291 = getelementptr [8 x i8], ptr %i.g, i64 %10 ; 3 uses
   %min.iters.check306 = icmp ult i64 %indvar302, 4
@@ -348,7 +349,8 @@ vec.epilog.scalar.ph324:                          ; preds = %vec.epilog.scalar.p
   br i1 %i.fq, label %vec.epilog.scalar.ph324, label %._crit_edge256, !llvm.loop !15
 
 ._crit_edge256:                                   ; preds = %vec.epilog.scalar.ph324, %middle.block320, %vec.epilog.middle.block333, %.preheader
-  %i.fr = getelementptr [8 x i8], ptr %i.g, i64 %10
+  %.pre-phi = phi i64 [ %.pre282, %.preheader ], [ %10, %middle.block320 ], [ %10, %vec.epilog.middle.block333 ], [ %10, %vec.epilog.scalar.ph324 ]
+  %i.fr = getelementptr [8 x i8], ptr %i.g, i64 %.pre-phi
   %i.fs = getelementptr i8, ptr %i.fr, i64 8
   store double 0.000000e+00, ptr %i.fs, align 8, !tbaa !19
   %indvars.iv.next275 = add nuw nsw i64 %indvars.iv274, 1 ; 2 uses

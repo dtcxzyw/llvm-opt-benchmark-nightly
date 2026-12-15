@@ -204,7 +204,7 @@ bb.a:
 declare void @c11_sbuf__write_sv(ptr noundef, ptr, i32) local_unnamed_addr #6
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
-define i32 @c11_sv__u8_length(ptr nofree readonly captures(none) %0, i32 %1) local_unnamed_addr #13 {
+define range(i32 0, -2147483648) i32 @c11_sv__u8_length(ptr nofree readonly captures(none) %0, i32 %1) local_unnamed_addr #13 {
 bb.a:
   %i.a = icmp sgt i32 %1, 0
   br i1 %i.a, label %.lr.ph.preheader.i, label %c11__byte_index_to_unicode.exit
@@ -265,7 +265,7 @@ c11__byte_index_to_unicode.exit:                  ; preds = %.lr.ph.i, %middle.b
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
-define i32 @c11__byte_index_to_unicode(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #13 {
+define range(i32 0, -2147483648) i32 @c11__byte_index_to_unicode(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #13 {
 bb.a:
   %i.a = icmp sgt i32 %1, 0
   br i1 %i.a, label %.lr.ph.preheader, label %._crit_edge
@@ -382,8 +382,8 @@ c11__u8_header.exit.i:                            ; preds = %bb.f, %bb.e, %bb.d,
 
 c11__unicode_index_to_byte.exit:                  ; preds = %c11__u8_header.exit.i, %bb.a
   %.0.lcssa.i = phi i32 [ 0, %bb.a ], [ %i.s, %c11__u8_header.exit.i ] ; 3 uses
-  %3 = sext i32 %.0.lcssa.i to i64
-  %i.v = getelementptr inbounds i8, ptr %0, i64 %3
+  %3 = zext nneg i32 %.0.lcssa.i to i64
+  %i.v = getelementptr inbounds nuw i8, ptr %0, i64 %3
   %i.w = load i8, ptr %i.v, align 1, !tbaa !13    ; 2 uses
   %i.x = zext i8 %i.w to i32                      ; 5 uses
   %i.y = icmp sgt i8 %i.w, -1
@@ -423,7 +423,7 @@ bb.m:                                             ; preds = %bb.l
 
 c11__u8_header.exit:                              ; preds = %c11__unicode_index_to_byte.exit, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l
   %.0.i = phi i32 [ 6, %bb.l ], [ 1, %c11__unicode_index_to_byte.exit ], [ 2, %bb.h ], [ 3, %bb.i ], [ 4, %bb.j ], [ 5, %bb.k ]
-  %i.al = add nsw i32 %.0.i, %.0.lcssa.i
+  %i.al = add nuw nsw i32 %.0.i, %.0.lcssa.i
   %spec.select.i = tail call i32 @llvm.smin.i32(i32 %.0.lcssa.i, i32 %1) ; 3 uses
   %spec.store.select1.i = tail call i32 @llvm.smax.i32(i32 %i.al, i32 0)
   %.0.i8 = tail call i32 @llvm.smin.i32(i32 %spec.store.select1.i, i32 %1)
@@ -437,7 +437,7 @@ c11__u8_header.exit:                              ; preds = %c11__unicode_index_
 }
 
 ; Function Attrs: nounwind uwtable
-define i32 @c11__unicode_index_to_byte(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #5 {
+define range(i32 0, -2147483648) i32 @c11__unicode_index_to_byte(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #5 {
 bb.a:
   %i.a = icmp sgt i32 %1, 0
   br i1 %i.a, label %.lr.ph, label %._crit_edge
@@ -840,7 +840,7 @@ c11__unicode_index_to_byte.exit59:                ; preds = %c11__u8_header.exit
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
-define range(i32 -2147483648, 2147483647) i32 @c11_sv__index(ptr nofree readonly captures(none) %0, i32 %1, i8 noundef signext %2) local_unnamed_addr #13 {
+define range(i32 -1, 2147483647) i32 @c11_sv__index(ptr nofree readonly captures(none) %0, i32 %1, i8 noundef signext %2) local_unnamed_addr #13 {
 bb.a:
   %i.a = icmp sgt i32 %1, 0
   br i1 %i.a, label %.lr.ph.preheader, label %._crit_edge
@@ -963,7 +963,7 @@ bb.e:                                             ; preds = %c11_sv__rindex.exit
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
-define i32 @c11_sv__count(ptr nofree readonly captures(none) %0, i32 %1, ptr nofree readonly captures(none) %2, i32 %3) local_unnamed_addr #13 {
+define range(i32 -2147483647, -2147483648) i32 @c11_sv__count(ptr nofree readonly captures(none) %0, i32 %1, ptr nofree readonly captures(none) %2, i32 %3) local_unnamed_addr #13 {
 bb.a:
   %i.a = icmp eq i32 %3, 0
   br i1 %i.a, label %bb.b, label %.preheader
@@ -1167,8 +1167,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.f
   br label %bb.f
 
 bb.c:                                             ; preds = %bb.b
-  %3 = sext i32 %.01821 to i64
-  %i.l = getelementptr inbounds i8, ptr %1, i64 %3
+  %3 = zext nneg i32 %.01821 to i64
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 %3
   %i.m = trunc nuw nsw i64 %indvars.iv to i32
   %i.n = sub nsw i32 %i.m, %.01821
   %i.o = load i32, ptr %i.c, align 8, !tbaa !21   ; 2 uses
@@ -1206,8 +1206,8 @@ bb.f:                                             ; preds = %._crit_edge25, %bb.
   br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !44
 
 bb.g:                                             ; preds = %._crit_edge
-  %4 = sext i32 %.018.lcssa to i64
-  %i.aa = getelementptr inbounds i8, ptr %1, i64 %4
+  %4 = zext nneg i32 %.018.lcssa to i64
+  %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 %4
   %i.ab = sub nsw i32 %2, %.018.lcssa
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.ad = load i32, ptr %i.ac, align 8, !tbaa !21 ; 2 uses
@@ -1270,9 +1270,9 @@ bb.a:
   ret void
 
 bb.b:                                             ; preds = %.preheader, %bb.l
-  %.187 = phi i32 [ %.07188, %.preheader ], [ %i.ai, %bb.l ] ; 13 uses
-  %4 = sext i32 %.187 to i64
-  %i.d = getelementptr inbounds i8, ptr %1, i64 %4 ; 2 uses
+  %.187 = phi i32 [ %.07188, %.preheader ], [ %i.ai, %bb.l ] ; 14 uses
+  %4 = zext nneg i32 %.187 to i64
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 %4
   %i.e = load i8, ptr %i.d, align 1, !tbaa !13    ; 5 uses
   %i.f = zext i8 %i.e to i32                      ; 5 uses
   %i.g = icmp sgt i8 %i.e, -1
@@ -1323,35 +1323,37 @@ c11__u8_header.exit.jt6:                          ; preds = %bb.f, %bb.e, %bb.b,
   ]
 
 c11__u8_header.exit.jt2:                          ; preds = %bb.c
-  %i.t = add nsw i32 %.187, 1                     ; 2 uses
+  %i.t = add nuw nsw i32 %.187, 1                 ; 2 uses
   %i.u = icmp slt i32 %i.t, %2
   %i.v = icmp eq i8 %i.e, -62
   %or.cond = and i1 %i.u, %i.v
   br i1 %or.cond, label %bb.i, label %bb.l
 
 bb.i:                                             ; preds = %c11__u8_header.exit.jt2
-  %5 = sext i32 %i.t to i64
-  %i.w = getelementptr inbounds i8, ptr %1, i64 %5
+  %5 = zext nneg i32 %i.t to i64
+  %i.w = getelementptr inbounds nuw i8, ptr %1, i64 %5
   %i.x = load i8, ptr %i.w, align 1, !tbaa !13
   %i.y = icmp eq i8 %i.x, -123
   br i1 %i.y, label %.thread, label %bb.l
 
 c11__u8_header.exit.jt3:                          ; preds = %bb.d
-  %i.z = add nsw i32 %.187, 2                     ; 2 uses
+  %i.z = add nuw nsw i32 %.187, 2                 ; 2 uses
   %i.aa = icmp slt i32 %i.z, %2
   %i.ab = icmp eq i8 %i.e, -30
   %or.cond20 = and i1 %i.aa, %i.ab
   br i1 %or.cond20, label %bb.j, label %bb.l
 
 bb.j:                                             ; preds = %c11__u8_header.exit.jt3
-  %i.ac = getelementptr i8, ptr %i.d, i64 1
+  %6 = zext nneg i32 %.187 to i64
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 %6
+  %i.ac = getelementptr inbounds nuw i8, ptr %7, i64 1
   %i.ad = load i8, ptr %i.ac, align 1, !tbaa !13
   %i.ae = icmp eq i8 %i.ad, -128
   br i1 %i.ae, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
-  %6 = sext i32 %i.z to i64
-  %i.af = getelementptr inbounds i8, ptr %1, i64 %6
+  %8 = zext nneg i32 %i.z to i64
+  %i.af = getelementptr inbounds nuw i8, ptr %1, i64 %8
   %i.ag = load i8, ptr %i.af, align 1, !tbaa !13
   %i.ah = and i8 %i.ag, -2
   %switch = icmp eq i8 %i.ah, -88
@@ -1359,7 +1361,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %c11__u8_header.exit.jt6, %c11__u8_header.exit.jt3, %bb.j, %bb.i, %bb.k, %c11__u8_header.exit.jt2
   %.0.i94 = phi i32 [ 2, %c11__u8_header.exit.jt2 ], [ 3, %c11__u8_header.exit.jt3 ], [ 3, %bb.j ], [ 2, %bb.i ], [ %.0.i.jt6, %c11__u8_header.exit.jt6 ], [ 3, %bb.k ] ; 2 uses
-  %i.ai = add nsw i32 %.0.i94, %.187              ; 3 uses
+  %i.ai = add nuw nsw i32 %.0.i94, %.187          ; 3 uses
   %i.aj = icmp slt i32 %i.ai, %2
   br i1 %i.aj, label %bb.b, label %.thread
 
@@ -1370,30 +1372,30 @@ bb.l:                                             ; preds = %c11__u8_header.exit
   br i1 %i.ak, label %bb.m, label %bb.s
 
 bb.m:                                             ; preds = %.thread
-  %7 = sext i32 %.1.lcssa.ph to i64
-  %i.al = getelementptr inbounds i8, ptr %1, i64 %7
+  %9 = zext nneg i32 %.1.lcssa.ph to i64
+  %i.al = getelementptr inbounds nuw i8, ptr %1, i64 %9
   %i.am = load i8, ptr %i.al, align 1, !tbaa !13
   %i.an = icmp eq i8 %i.am, 13
   br i1 %i.an, label %bb.n, label %bb.q
 
 bb.n:                                             ; preds = %bb.m
-  %i.ao = add nsw i32 %.1.lcssa.ph, 1             ; 2 uses
+  %i.ao = add nuw nsw i32 %.1.lcssa.ph, 1         ; 2 uses
   %i.ap = icmp slt i32 %i.ao, %2
   br i1 %i.ap, label %bb.o, label %bb.q
 
 bb.o:                                             ; preds = %bb.n
-  %8 = sext i32 %i.ao to i64
-  %i.aq = getelementptr inbounds i8, ptr %1, i64 %8
+  %10 = zext nneg i32 %i.ao to i64
+  %i.aq = getelementptr inbounds nuw i8, ptr %1, i64 %10
   %i.ar = load i8, ptr %i.aq, align 1, !tbaa !13
   %i.as = icmp eq i8 %i.ar, 10
   br i1 %i.as, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
-  %i.at = add nsw i32 %.1.lcssa.ph, 2
+  %i.at = add nuw nsw i32 %.1.lcssa.ph, 2
   br label %bb.r
 
 bb.q:                                             ; preds = %bb.o, %bb.n, %bb.m
-  %i.au = add nsw i32 %.274.ph, %.1.lcssa.ph
+  %i.au = add nuw nsw i32 %.274.ph, %.1.lcssa.ph
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p
@@ -1404,8 +1406,8 @@ bb.r:                                             ; preds = %bb.q, %bb.p
 bb.s:                                             ; preds = %bb.r, %.thread
   %.075 = phi i32 [ %.1.lcssa.ph, %.thread ], [ %spec.select, %bb.r ]
   %.5 = phi i32 [ %.1.lcssa.ph, %.thread ], [ %.4, %bb.r ] ; 2 uses
-  %9 = sext i32 %.07188 to i64
-  %i.av = getelementptr inbounds i8, ptr %1, i64 %9
+  %11 = zext nneg i32 %.07188 to i64
+  %i.av = getelementptr inbounds nuw i8, ptr %1, i64 %11
   %i.aw = sub nsw i32 %.075, %.07188
   %i.ax = load i32, ptr %i.b, align 8, !tbaa !21  ; 2 uses
   %i.ay = load i32, ptr %i.c, align 4, !tbaa !22
@@ -1466,8 +1468,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.f
   br label %bb.f
 
 bb.c:                                             ; preds = %bb.b
-  %4 = sext i32 %.01921 to i64
-  %i.g = getelementptr inbounds i8, ptr %1, i64 %4
+  %4 = zext nneg i32 %.01921 to i64
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 %4
   %i.h = trunc nuw nsw i64 %indvars.iv to i32
   %i.i = sub nsw i32 %i.h, %.01921
   %i.j = load i32, ptr %i.b, align 8, !tbaa !21   ; 2 uses
@@ -1505,8 +1507,8 @@ bb.f:                                             ; preds = %._crit_edge25, %bb.
   br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !50
 
 bb.g:                                             ; preds = %._crit_edge
-  %5 = sext i32 %.019.lcssa to i64
-  %i.v = getelementptr inbounds i8, ptr %1, i64 %5
+  %5 = zext nneg i32 %.019.lcssa to i64
+  %i.v = getelementptr inbounds nuw i8, ptr %1, i64 %5
   %i.w = sub nsw i32 %2, %.019.lcssa
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.y = load i32, ptr %i.x, align 8, !tbaa !21   ; 2 uses

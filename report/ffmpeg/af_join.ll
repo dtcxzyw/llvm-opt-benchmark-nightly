@@ -202,7 +202,7 @@ bb.w:                                             ; preds = %bb.z, %.lr.ph156.i
 .lr.ph147.i:                                      ; preds = %.preheader136.i
   %i.dx = load ptr, ptr %i.dc, align 8, !tbaa !28 ; 2 uses
   %i.dy = load ptr, ptr %i.dv, align 8, !tbaa !83
-  %wide.trip.count185.i = zext nneg i32 %.099153.i to i64
+  %wide.trip.count185.i = zext nneg i32 %.099153.i to i64 ; 2 uses
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.y, %.lr.ph147.i
@@ -229,13 +229,14 @@ bb.y:                                             ; preds = %bb.x
 
 ._crit_edge148.i.._crit_edge148.thread.i_crit_edge: ; preds = %._crit_edge148.i
   %.pre109 = load ptr, ptr %i.dc, align 8, !tbaa !28
+  %.pre112 = zext nneg i32 %.099153.i to i64
   br label %._crit_edge148.thread.i
 
 ._crit_edge148.thread.i:                          ; preds = %bb.y, %._crit_edge148.i.._crit_edge148.thread.i_crit_edge
+  %.pre-phi = phi i64 [ %.pre112, %._crit_edge148.i.._crit_edge148.thread.i_crit_edge ], [ %wide.trip.count185.i, %bb.y ]
   %i.ef = phi ptr [ %.pre109, %._crit_edge148.i.._crit_edge148.thread.i_crit_edge ], [ %i.dx, %bb.y ]
   %i.eg = add nuw nsw i32 %.099153.i, 1
-  %1 = sext i32 %.099153.i to i64
-  %i.eh = getelementptr inbounds [8 x i8], ptr %i.ef, i64 %1
+  %i.eh = getelementptr inbounds nuw [8 x i8], ptr %i.ef, i64 %.pre-phi
   store ptr %i.dv, ptr %i.eh, align 8, !tbaa !84
   br label %bb.z
 
@@ -252,11 +253,11 @@ bb.z:                                             ; preds = %._crit_edge148.thre
   br i1 %i.el, label %bb.aa, label %bb.ac
 
 bb.aa:                                            ; preds = %._crit_edge157.i
-  %i.em = add i32 %.2101.ph.i, -8                 ; 2 uses
+  %i.em = add nsw i32 %.2101.ph.i, -8             ; 2 uses
   %i.en = getelementptr inbounds nuw i8, ptr %i.cq, i64 256 ; 2 uses
   store i32 %i.em, ptr %i.en, align 8, !tbaa !85
-  %2 = sext i32 %i.em to i64
-  %i.eo = call noalias ptr @av_calloc(i64 noundef %2, i64 noundef 8) #10 ; 2 uses
+  %1 = zext nneg i32 %i.em to i64
+  %i.eo = call noalias ptr @av_calloc(i64 noundef %1, i64 noundef 8) #10 ; 2 uses
   %i.ep = getelementptr inbounds nuw i8, ptr %i.cq, i64 248
   store ptr %i.eo, ptr %i.ep, align 8, !tbaa !86
   %.not121.i = icmp eq ptr %i.eo, null

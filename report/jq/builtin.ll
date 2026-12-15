@@ -204,8 +204,8 @@ bb.ak:                                            ; preds = %bb.aj
   %i.fs = tail call { i64, ptr } @jv_copy(i64 %i.fp, ptr %i.fq) #17 ; 2 uses
   %i.ft = extractvalue { i64, ptr } %i.fs, 0
   %i.fu = extractvalue { i64, ptr } %i.fs, 1
-  %i.fv = tail call i32 @jv_string_length_bytes(i64 %i.ft, ptr %i.fu) #17 ; 3 uses
-  %i.fw = sext i32 %i.fv to i64                   ; 3 uses
+  %i.fv = tail call i32 @jv_string_length_bytes(i64 %i.ft, ptr %i.fu) #17 ; 5 uses
+  %i.fw = sext i32 %i.fv to i64
   %i.fx = add nsw i64 %i.fw, 1
   %i.fy = tail call ptr @jv_mem_alloc(i64 noundef %i.fx) #17 ; 8 uses
   %.not477660 = icmp sgt i32 %i.fv, 0
@@ -214,16 +214,17 @@ bb.ak:                                            ; preds = %bb.aj
 .lr.ph664:                                        ; preds = %bb.ak, %bb.aw
   %.0436662 = phi i32 [ %.3439.ph, %bb.aw ], [ 0, %bb.ak ] ; 2 uses
   %.0441661 = phi i32 [ %i.hi, %bb.aw ], [ 0, %bb.ak ] ; 2 uses
-  %5 = sext i32 %.0441661 to i64                  ; 3 uses
-  %i.fz = getelementptr inbounds i8, ptr %i.fr, i64 %5
+  %5 = zext i32 %.0441661 to i64                  ; 3 uses
+  %i.fz = getelementptr inbounds nuw i8, ptr %i.fr, i64 %5
   %i.ga = load i8, ptr %i.fz, align 1, !tbaa !16  ; 2 uses
   %.not475 = icmp eq i8 %i.ga, 37
   br i1 %.not475, label %.preheader596.preheader, label %bb.aw
 
 .preheader596.preheader:                          ; preds = %.lr.ph664
-  %i.gb = add nsw i64 %5, 2                       ; 3 uses
-  %indvars.iv.next721 = add nsw i64 %5, 1         ; 2 uses
-  %.not476 = icmp slt i64 %indvars.iv.next721, %i.fw
+  %i.gb = add nuw nsw i64 %5, 2                   ; 2 uses
+  %indvars.iv.next721 = add nuw nsw i64 %5, 1     ; 2 uses
+  %6 = trunc nuw i64 %indvars.iv.next721 to i32
+  %.not476 = icmp sgt i32 %i.fv, %6
   br i1 %.not476, label %bb.am, label %bb.al
 
 bb.al:                                            ; preds = %.else499, %.preheader596.preheader
@@ -240,7 +241,7 @@ bb.al:                                            ; preds = %.else499, %.prehead
   br label %f_tostring.exit
 
 bb.am:                                            ; preds = %.preheader596.preheader
-  %i.gj = getelementptr inbounds i8, ptr %i.fr, i64 %indvars.iv.next721
+  %i.gj = getelementptr inbounds nuw i8, ptr %i.fr, i64 %indvars.iv.next721
   %i.gk = load i8, ptr %i.gj, align 1, !tbaa !16  ; 5 uses
   %i.gl = add i8 %i.gk, -48                       ; 2 uses
   %or.cond = icmp ult i8 %i.gl, 10
@@ -279,11 +280,12 @@ bb.aq:                                            ; preds = %bb.ap
 
 .else499:                                         ; preds = %bb.am, %bb.aq, %bb.ao
   %.1506.ph = phi i8 [ %i.gp, %bb.aq ], [ %i.gn, %bb.ao ], [ %i.gl, %bb.am ]
-  %.not476.1 = icmp slt i64 %i.gb, %i.fw
+  %7 = trunc nuw i64 %i.gb to i32                 ; 2 uses
+  %.not476.1 = icmp sgt i32 %i.fv, %7
   br i1 %.not476.1, label %bb.ar, label %bb.al
 
 bb.ar:                                            ; preds = %.else499
-  %i.gx = getelementptr inbounds i8, ptr %i.fr, i64 %i.gb
+  %i.gx = getelementptr inbounds nuw i8, ptr %i.fr, i64 %i.gb
   %i.gy = load i8, ptr %i.gx, align 1, !tbaa !16  ; 5 uses
   %i.gz = add i8 %i.gy, -48                       ; 2 uses
   %or.cond.1 = icmp ult i8 %i.gz, 10
@@ -309,19 +311,18 @@ bb.av:                                            ; preds = %bb.as
 
 .else499.1:                                       ; preds = %bb.ar, %bb.av, %bb.au
   %.1502.ph.1 = phi i8 [ %i.hc, %bb.au ], [ %i.hd, %bb.av ], [ %i.gz, %bb.ar ]
-  %6 = trunc nsw i64 %i.gb to i32
   %i.he = shl nuw i8 %.1506.ph, 4
   %i.hf = or i8 %i.he, %.1502.ph.1
   br label %bb.aw
 
 bb.aw:                                            ; preds = %.lr.ph664, %.else499.1
   %.sink779 = phi i8 [ %i.hf, %.else499.1 ], [ %i.ga, %.lr.ph664 ]
-  %.4445.ph = phi i32 [ %6, %.else499.1 ], [ %.0441661, %.lr.ph664 ]
+  %.4445.ph = phi i32 [ %7, %.else499.1 ], [ %.0441661, %.lr.ph664 ]
   %i.hg = zext i32 %.0436662 to i64
   %i.hh = getelementptr inbounds nuw i8, ptr %i.fy, i64 %i.hg
   store i8 %.sink779, ptr %i.hh, align 1, !tbaa !16
   %.3439.ph = add i32 %.0436662, 1                ; 2 uses
-  %i.hi = add nsw i32 %.4445.ph, 1                ; 2 uses
+  %i.hi = add nuw nsw i32 %.4445.ph, 1            ; 2 uses
   %.not477 = icmp slt i32 %i.hi, %i.fv
   br i1 %.not477, label %.lr.ph664, label %.thread557, !llvm.loop !33
 
@@ -657,7 +658,7 @@ bb.bt:                                            ; preds = %bb.bs
   %i.na = zext i8 %i.my to i32
   %i.nb = shl i32 %.0414625, 6                    ; 3 uses
   %i.nc = or i32 %i.nb, %i.na                     ; 2 uses
-  %i.nd = add nsw i32 %.0415624, 1                ; 2 uses
+  %i.nd = add nuw nsw i32 %.0415624, 1            ; 2 uses
   %i.ne = icmp eq i32 %i.nd, 4
   br i1 %i.ne, label %bb.bu, label %bb.bv
 

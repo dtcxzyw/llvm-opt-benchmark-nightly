@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %.lr.ph
   tail call void @jobacctinfo_aggregate(ptr noundef %i.j, ptr noundef nonnull %i.ag) #11
   tail call void @jobacctinfo_destroy(ptr noundef nonnull %i.ag) #11
-  %i.ah = add nsw i32 %i.z, 1
+  %i.ah = add nuw nsw i32 %i.z, 1
   br label %bb.h
 
 bb.h:                                             ; preds = %.lr.ph, %bb.g
@@ -605,9 +605,9 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.i
 
 bb.e:                                             ; preds = %.lr.ph, %bb.h
-  %indvars.iv = phi i64 [ -1, %.lr.ph ], [ %indvars.iv.next, %bb.h ]
-  %.043.a = phi i32 [ -1, %.lr.ph ], [ %.1, %bb.h ] ; 2 uses
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
+  %.043 = phi i32 [ -1, %.lr.ph ], [ %.1, %bb.h ] ; 2 uses
+  %.043.a = phi i32 [ -1, %.lr.ph ], [ %2, %bb.h ]
+  %2 = add nsw i32 %.043.a, 1                     ; 2 uses
   %i.p = load ptr, ptr %i.m, align 8
   %i.q = load i32, ptr %i.a, align 4
   %i.r = sext i32 %i.q to i64
@@ -616,10 +616,10 @@ bb.e:                                             ; preds = %.lr.ph, %bb.h
   br i1 %.not36, label %bb.h, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.t = add nsw i32 %.043.a, 1                   ; 3 uses
+  %i.t = add nsw i32 %.043, 1                     ; 3 uses
   %i.u = load ptr, ptr %i.h, align 8
-  %2 = sext i32 %i.t to i64                       ; 2 uses
-  %i.v = getelementptr inbounds [8 x i8], ptr %i.u, i64 %2 ; 2 uses
+  %3 = zext nneg i32 %i.t to i64                  ; 2 uses
+  %i.v = getelementptr inbounds nuw [8 x i8], ptr %i.u, i64 %3 ; 2 uses
   %i.w = load i64, ptr %i.v, align 8
   %.39 = call i64 @llvm.umin.i64(i64 %i.w, i64 %i.b)
   store i64 %.39, ptr %i.v, align 8
@@ -630,17 +630,18 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f
   %i.z = load ptr, ptr %i.h, align 8
-  %i.aa = getelementptr inbounds [8 x i8], ptr %i.z, i64 %2
+  %i.aa = getelementptr inbounds nuw [8 x i8], ptr %i.z, i64 %3
   %i.ab = load i64, ptr %i.aa, align 8
   %i.ac = load ptr, ptr %i.o, align 8
-  %i.ad = getelementptr inbounds [8 x i8], ptr %i.ac, i64 %indvars.iv.next ; 2 uses
+  %4 = zext nneg i32 %2 to i64
+  %i.ad = getelementptr inbounds nuw [8 x i8], ptr %i.ac, i64 %4 ; 2 uses
   %i.ae = load i64, ptr %i.ad, align 8
   %i.af = add i64 %i.ae, %i.ab
   store i64 %i.af, ptr %i.ad, align 8
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g, %bb.e
-  %.1 = phi i32 [ %i.t, %bb.f ], [ %.043.a, %bb.e ], [ %i.t, %bb.g ]
+  %.1 = phi i32 [ %i.t, %bb.f ], [ %.043, %bb.e ], [ %i.t, %bb.g ]
   %i.ag = load i32, ptr %i.a, align 4
   %i.ah = add nsw i32 %i.ag, 1
   store i32 %i.ah, ptr %i.a, align 4
@@ -1043,15 +1044,15 @@ declare i32 @clock_gettime(i32 noundef, ptr noundef) local_unnamed_addr #5
 declare i32 @xstrcmp(ptr noundef, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @_send_one_struct_group(i32 noundef %0, i32 noundef %1) unnamed_addr #0 {
+define internal fastcc range(i32 -1, 1) i32 @_send_one_struct_group(i32 noundef %0, i32 noundef range(i32 0, -2147483648) %1) unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
   %i.b = load ptr, ptr @step, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 432
   %i.d = load ptr, ptr %i.c, align 8
-  %2 = sext i32 %1 to i64                         ; 3 uses
-  %i.e = getelementptr inbounds [8 x i8], ptr %i.d, i64 %2
+  %2 = zext nneg i32 %1 to i64                    ; 3 uses
+  %i.e = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %2
   %i.f = load ptr, ptr %i.e, align 8              ; 2 uses
   %.not = icmp eq ptr %i.f, null
   br i1 %.not, label %.thread, label %bb.b
@@ -1125,7 +1126,7 @@ bb.g:                                             ; preds = %bb.f
   %i.v = load ptr, ptr @step, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 432
   %i.x = load ptr, ptr %i.w, align 8
-  %i.y = getelementptr inbounds [8 x i8], ptr %i.x, i64 %2
+  %i.y = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %2
   %i.z = load ptr, ptr %i.y, align 8
   %i.aa = ashr exact i64 %sext, 32
   br label %.lr.ph218.split
@@ -1300,7 +1301,7 @@ bb.v:                                             ; preds = %bb.u
   %i.bo = load ptr, ptr @step, align 8
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 440
   %i.bq = load ptr, ptr %i.bp, align 8
-  %i.br = getelementptr inbounds [4 x i8], ptr %i.bq, i64 %2
+  %i.br = getelementptr inbounds nuw [4 x i8], ptr %i.bq, i64 %2
   br label %.lr.ph275.split
 
 .lr.ph275.split:                                  ; preds = %.lr.ph275.split.backedge, %.outer181._crit_edge

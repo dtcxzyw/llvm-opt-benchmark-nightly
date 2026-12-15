@@ -205,20 +205,22 @@ bb.l:                                             ; preds = %.lr.ph11.split.us.i
 
 bb.m:                                             ; preds = %bb.l, %.lr.ph11.split.us.i
   %.141.us.i = phi i32 [ %i.ak, %bb.l ], [ %i.ah, %.lr.ph11.split.us.i ] ; 4 uses
-  %i.al = add nsw i32 %.0426.us.i, 8              ; 6 uses
+  %i.al = add i32 %.0426.us.i, 8                  ; 7 uses
   %i.am = icmp sgt i32 %.0426.us.i, -3
   br i1 %i.am, label %iter.check84, label %._crit_edge.split.us.us.i
 
 iter.check84:                                     ; preds = %bb.m
-  %i.an = add i32 %.0426.us.i, 2                  ; 3 uses
-  %i.ao = udiv i32 %i.an, 6
+  %i.an = add i32 %.0426.us.i, 13
+  %smin66 = call i32 @llvm.smin.i32(i32 %i.al, i32 11)
+  %5 = sub i32 %i.an, %smin66                     ; 3 uses
+  %i.ao = udiv i32 %5, 6
   %narrow107 = add nuw nsw i32 %i.ao, 1
   %i.ap = zext nneg i32 %narrow107 to i64         ; 5 uses
-  %min.iters.check66 = icmp ult i32 %i.an, 42
+  %min.iters.check66 = icmp ult i32 %5, 42
   br i1 %min.iters.check66, label %.lr.ph.us.i.preheader, label %vector.main.loop.iter.check67
 
 vector.main.loop.iter.check67:                    ; preds = %iter.check84
-  %min.iters.check68 = icmp ult i32 %i.an, 90
+  %min.iters.check68 = icmp ult i32 %5, 90
   br i1 %min.iters.check68, label %vec.epilog.ph88, label %vector.ph69
 
 vector.ph69:                                      ; preds = %vector.main.loop.iter.check67
@@ -307,8 +309,8 @@ vec.epilog.middle.block103:                       ; preds = %vec.epilog.vector.b
   %i.bp = add nuw nsw i8 %i.bo, 32
   %.3.us.us.i = getelementptr i8, ptr %.22.us.us.i, i64 1 ; 2 uses
   store i8 %i.bp, ptr %.22.us.us.i, align 1, !tbaa !136
-  %5 = icmp samesign ugt i32 %.1431.us.us.i, 11
-  br i1 %5, label %.lr.ph.us.i, label %._crit_edge.split.us.us.i, !llvm.loop !163
+  %6 = icmp sgt i32 %.1431.us.us.i, 11
+  br i1 %6, label %.lr.ph.us.i, label %._crit_edge.split.us.us.i, !llvm.loop !163
 
 ._crit_edge.split.us.us.i:                        ; preds = %.lr.ph.us.i, %middle.block82, %vec.epilog.middle.block103, %bb.m
   %.143.lcssa.us.i = phi i32 [ %i.al, %bb.m ], [ %i.be, %vec.epilog.middle.block103 ], [ %i.au, %middle.block82 ], [ %i.bl, %.lr.ph.us.i ] ; 2 uses
@@ -338,20 +340,22 @@ bb.n:                                             ; preds = %.lr.ph11.split.i
 
 bb.o:                                             ; preds = %bb.n, %.lr.ph11.split.i
   %.141.i = phi i32 [ %i.bz, %bb.n ], [ %i.bw, %.lr.ph11.split.i ] ; 4 uses
-  %i.ca = add nsw i32 %.0426.i, 8                 ; 6 uses
+  %i.ca = add i32 %.0426.i, 8                     ; 7 uses
   %i.cb = icmp sgt i32 %.0426.i, -3
   br i1 %i.cb, label %iter.check, label %._crit_edge.split.i
 
 iter.check:                                       ; preds = %bb.o
-  %i.cc = add i32 %.0426.i, 2                     ; 3 uses
-  %i.cd = udiv i32 %i.cc, 6
+  %i.cc = add i32 %.0426.i, 13
+  %smin = call i32 @llvm.smin.i32(i32 %i.ca, i32 11)
+  %7 = sub i32 %i.cc, %smin                       ; 3 uses
+  %i.cd = udiv i32 %7, 6
   %narrow = add nuw nsw i32 %i.cd, 1
   %i.ce = zext nneg i32 %narrow to i64            ; 5 uses
-  %min.iters.check = icmp ult i32 %i.cc, 18
+  %min.iters.check = icmp ult i32 %7, 18
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
-  %min.iters.check49 = icmp ult i32 %i.cc, 90
+  %min.iters.check49 = icmp ult i32 %7, 90
   br i1 %min.iters.check49, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
@@ -449,8 +453,8 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %spec.select.i = select i1 %.not.i, i8 96, i8 %i.dl
   %.3.i = getelementptr i8, ptr %.22.i, i64 1     ; 2 uses
   store i8 %spec.select.i, ptr %.22.i, align 1, !tbaa !136
-  %6 = icmp samesign ugt i32 %.1431.i, 11
-  br i1 %6, label %.lr.ph.i, label %._crit_edge.split.i, !llvm.loop !167
+  %8 = icmp sgt i32 %.1431.i, 11
+  br i1 %8, label %.lr.ph.i, label %._crit_edge.split.i, !llvm.loop !167
 
 ._crit_edge.split.i:                              ; preds = %.lr.ph.i, %middle.block, %vec.epilog.middle.block, %bb.o
   %.143.lcssa.i = phi i32 [ %i.ca, %bb.o ], [ %i.cw, %vec.epilog.middle.block ], [ %i.cj, %middle.block ], [ %i.dg, %.lr.ph.i ] ; 2 uses
@@ -851,6 +855,9 @@ declare i64 @llvm.smin.i64(i64, i64) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smax.i64(i64, i64) #5
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smin.i32(i32, i32) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.bswap.i32(i32) #5

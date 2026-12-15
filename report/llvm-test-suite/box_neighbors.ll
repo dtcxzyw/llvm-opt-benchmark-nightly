@@ -93,7 +93,7 @@ bb.a:
 
 .preheader138.us:                                 ; preds = %.preheader138.us.preheader, %bb.l
   %indvars.iv163 = phi i64 [ 0, %.preheader138.us.preheader ], [ %indvars.iv.next164, %bb.l ] ; 7 uses
-  %.0145.us = phi i32 [ 0, %.preheader138.us.preheader ], [ %.1.us, %bb.l ] ; 3 uses
+  %.0145.us = phi i32 [ 0, %.preheader138.us.preheader ], [ %.1.us, %bb.l ] ; 4 uses
   %.0123143.us = phi i32 [ 0, %.preheader138.us.preheader ], [ %.1124.us, %bb.l ] ; 4 uses
   br label %bb.b
 
@@ -197,24 +197,25 @@ bb.h:                                             ; preds = %bb.g
   %i.bw = load i32, ptr %i.bv, align 4, !tbaa !7
   %i.bx = sub nsw i32 0, %i.bw
   store i32 %i.bx, ptr %i.bv, align 4, !tbaa !7
-  %i.by = sext i32 %.0145.us to i64               ; 2 uses
+  %i.by = sext i32 %.0145.us to i64
   %i.bz = icmp sgt i64 %indvars.iv163, %i.by
   br i1 %i.bz, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  %i.ca = getelementptr inbounds [4 x i8], ptr %i.c, i64 %i.by
+  %3 = zext nneg i32 %.0145.us to i64
+  %i.ca = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %3
   %i.cb = trunc nuw nsw i64 %indvars.iv163 to i32
   store i32 %i.cb, ptr %i.ca, align 4, !tbaa !7
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  %i.cc = add nsw i32 %.0123143.us, 1
+  %i.cc = add nuw nsw i32 %.0123143.us, 1
   %i.cd = trunc i64 %indvars.iv163 to i32
   %i.ce = add i32 %i.cd, 1
   br label %bb.l
 
 bb.k:                                             ; preds = %._crit_edge.us
-  %i.cf = add nsw i32 %.0123143.us, 1
+  %i.cf = add nuw nsw i32 %.0123143.us, 1
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j, %bb.g

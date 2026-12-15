@@ -202,8 +202,10 @@ bb.b:                                             ; preds = %.lr.ph46, %._crit_e
   br i1 %.not.i, label %scale_is_major_tick.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %1 = urem i32 %.03644, %i.m
-  %i.n = icmp eq i32 %1, 0
+  %.lhs.trunc.i = trunc nuw nsw i32 %.03644 to i16
+  %.rhs.trunc.i = trunc nuw nsw i32 %i.m to i16
+  %1 = urem i16 %.lhs.trunc.i, %.rhs.trunc.i
+  %i.n = icmp eq i16 %1, 0
   br label %scale_is_major_tick.exit
 
 scale_is_major_tick.exit:                         ; preds = %bb.b, %bb.c
@@ -327,8 +329,10 @@ bb.d:                                             ; preds = %bb.c, %scale_store_
   br i1 %.not.i, label %scale_is_major_tick.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %5 = urem i32 %.04057, %i.r
-  %i.s = icmp eq i32 %5, 0
+  %.lhs.trunc.i = trunc nuw nsw i32 %.04057 to i16
+  %.rhs.trunc.i = trunc nuw nsw i32 %i.r to i16
+  %5 = urem i16 %.lhs.trunc.i, %.rhs.trunc.i
+  %i.s = icmp eq i16 %5, 0
   br label %scale_is_major_tick.exit
 
 scale_is_major_tick.exit:                         ; preds = %bb.d, %bb.e
@@ -731,9 +735,11 @@ bb.e:                                             ; preds = %.lr.ph85, %bb.ay
   br i1 %.not.i, label %scale_is_major_tick.exit.thread, label %scale_is_major_tick.exit
 
 scale_is_major_tick.exit:                         ; preds = %bb.e
-  %15 = urem i32 %.06782, %i.ay
-  %.fr = freeze i32 %15
-  %i.az = icmp eq i32 %.fr, 0                     ; 2 uses
+  %.lhs.trunc.i = trunc nuw nsw i32 %.06782 to i16
+  %.rhs.trunc.i = trunc nuw nsw i32 %i.ay to i16
+  %15 = urem i16 %.lhs.trunc.i, %.rhs.trunc.i
+  %.fr = freeze i16 %15
+  %i.az = icmp eq i16 %.fr, 0                     ; 2 uses
   %i.ba = zext i1 %i.az to i32
   %spec.select = add i32 %.06684, %i.ba
   br label %scale_is_major_tick.exit.thread
@@ -1136,7 +1142,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @scale_get_tick_points(ptr noundef %0, i32 noundef range(i32 -2147483648, 32767) %1, i1 noundef zeroext %2, ptr noundef nonnull %3, ptr noundef nonnull %4) unnamed_addr #0 {
+define internal fastcc void @scale_get_tick_points(ptr noundef %0, i32 noundef range(i32 0, 32767) %1, i1 noundef zeroext %2, ptr noundef nonnull %3, ptr noundef nonnull %4) unnamed_addr #0 {
 bb.a:
   %5 = alloca %struct.lv_draw_line_dsc_t, align 8 ; 9 uses
   %6 = alloca %struct.lv_area_t, align 4          ; 9 uses
@@ -1424,7 +1430,7 @@ bb.v:                                             ; preds = %bb.u, %bb.t
   store i32 %i.em, ptr %i.en, align 4, !tbaa !40
   %i.eo = getelementptr inbounds nuw i8, ptr %0, i64 124
   %i.ep = load i32, ptr %i.eo, align 4, !tbaa !36
-  %i.eq = mul i32 %1, 10
+  %i.eq = mul nuw nsw i32 %1, 10
   %i.er = mul i32 %i.eq, %i.ep
   %i.es = getelementptr inbounds nuw i8, ptr %0, i64 116
   %i.et = load i64, ptr %i.es, align 4

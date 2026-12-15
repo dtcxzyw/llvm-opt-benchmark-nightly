@@ -2,7 +2,7 @@ Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchm
 inline.NumInlined: 130
 inline.NumDeleted: 14
 loop-unroll.NumCompletelyUnrolled: 2
-loop-unroll.NumUnrolled: 2
+loop-unroll.NumUnrolled: 3
 begin_hunk_0_@_ZN4ojph5local31initialize_block_encoder_tablesEv:bb.a
   %i.aa = sext i32 %i.v to i64
   %i.ab = getelementptr inbounds [4 x i8], ptr %i.a, i64 %i.aa
@@ -204,25 +204,47 @@ _ZN4ojph5localL15vlc_init_tablesEv.exit:          ; preds = %bb.v
   br label %.preheader.i2
 
 .preheader.i2:                                    ; preds = %.preheader.i2, %_ZN4ojph5localL15vlc_init_tablesEv.exit
-  %indvars.iv.i3 = phi i64 [ 33, %_ZN4ojph5localL15vlc_init_tablesEv.exit ], [ %indvars.iv.next.i4.a, %.preheader.i2 ] ; 3 uses
+  %indvars.iv.i3 = phi i64 [ 33, %_ZN4ojph5localL15vlc_init_tablesEv.exit ], [ %indvars.iv.next.i4.a, %.preheader.i2 ] ; 4 uses
   %i.cy = getelementptr inbounds nuw [6 x i8], ptr @_ZN4ojph5localL8uvlc_tblE, i64 %indvars.iv.i3 ; 6 uses
   store i8 0, ptr %i.cy, align 2, !tbaa !20
-  %i.cz = getelementptr inbounds nuw i8, ptr %i.cy, i64 1
-  store i8 3, ptr %i.cz, align 1, !tbaa !21
-  %i.da = trunc i64 %indvars.iv.i3 to i8
-  %.lhs.trunc.i = add i8 %i.da, -33               ; 2 uses
-  %0 = srem i8 %.lhs.trunc.i, 4
-  %1 = add nsw i8 %0, 28
-  %i.db = getelementptr inbounds nuw i8, ptr %i.cy, i64 2
-  store i8 %1, ptr %i.db, align 2, !tbaa !22
-  %i.dc = getelementptr inbounds nuw i8, ptr %i.cy, i64 3
+  %0 = getelementptr inbounds nuw i8, ptr %i.cy, i64 1
+  store i8 3, ptr %0, align 1, !tbaa !21
+  %1 = trunc i64 %indvars.iv.i3 to i32
+  %2 = add nsw i32 %1, -33                        ; 2 uses
+  %3 = trunc nuw nsw i32 %2 to i8
+  %4 = and i8 %3, 3
+  %5 = or disjoint i8 %4, 28
+  %6 = getelementptr inbounds nuw i8, ptr %i.cy, i64 2
+  store i8 %5, ptr %6, align 2, !tbaa !22
+  %i.cz = getelementptr inbounds nuw i8, ptr %i.cy, i64 3
+  store i8 5, ptr %i.cz, align 1, !tbaa !23
+  %7 = lshr i32 %2, 2
+  %i.da = trunc i32 %7 to i8
+  %8 = getelementptr inbounds nuw i8, ptr %i.cy, i64 4
+  store i8 %i.da, ptr %8, align 2, !tbaa !24
+  %9 = getelementptr inbounds nuw i8, ptr %i.cy, i64 5
+  store i8 4, ptr %9, align 1, !tbaa !25
+  %indvars.iv.next.i4 = add nuw nsw i64 %indvars.iv.i3, 1 ; 2 uses
+  %10 = getelementptr inbounds nuw [6 x i8], ptr @_ZN4ojph5localL8uvlc_tblE, i64 %indvars.iv.next.i4 ; 6 uses
+  store i8 0, ptr %10, align 2, !tbaa !20
+  %11 = getelementptr inbounds nuw i8, ptr %10, i64 1
+  store i8 3, ptr %11, align 1, !tbaa !21
+  %12 = trunc i64 %indvars.iv.next.i4 to i32
+  %13 = add nsw i32 %12, -33                      ; 2 uses
+  %14 = trunc nuw nsw i32 %13 to i8
+  %15 = and i8 %14, 3
+  %16 = or disjoint i8 %15, 28
+  %i.db = getelementptr inbounds nuw i8, ptr %10, i64 2
+  store i8 %16, ptr %i.db, align 2, !tbaa !22
+  %i.dc = getelementptr inbounds nuw i8, ptr %10, i64 3
   store i8 5, ptr %i.dc, align 1, !tbaa !23
-  %2 = sdiv i8 %.lhs.trunc.i, 4
-  %i.dd = getelementptr inbounds nuw i8, ptr %i.cy, i64 4
-  store i8 %2, ptr %i.dd, align 2, !tbaa !24
-  %i.de = getelementptr inbounds nuw i8, ptr %i.cy, i64 5
+  %17 = lshr i32 %13, 2
+  %18 = trunc i32 %17 to i8
+  %i.dd = getelementptr inbounds nuw i8, ptr %10, i64 4
+  store i8 %18, ptr %i.dd, align 2, !tbaa !24
+  %i.de = getelementptr inbounds nuw i8, ptr %10, i64 5
   store i8 4, ptr %i.de, align 1, !tbaa !25
-  %indvars.iv.next.i4.a = add nuw nsw i64 %indvars.iv.i3, 1 ; 2 uses
+  %indvars.iv.next.i4.a = add nuw nsw i64 %indvars.iv.i3, 2 ; 2 uses
   %exitcond.not.i5 = icmp eq i64 %indvars.iv.next.i4.a, 75
   br i1 %exitcond.not.i5, label %_ZN4ojph5localL16uvlc_init_tablesEv.exit, label %.preheader.i2, !llvm.loop !60
 

@@ -204,7 +204,7 @@ bb.ah:                                            ; preds = %bb.ag, %bb.ab
 declare ptr @prte_proc_state_to_str(i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define i32 @prte_plm_base_setup_prted_cmd(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
+define range(i32 0, -2147483648) i32 @prte_plm_base_setup_prted_cmd(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = load ptr, ptr @prte_launch_agent, align 8, !tbaa !16
   %i.b = tail call ptr @PMIx_Argv_split(ptr noundef %i.a, i32 noundef 32) #19 ; 4 uses
@@ -541,30 +541,31 @@ bb.a:
   br i1 %.not2631, label %.critedge, label %.lr.ph33
 
 .lr.ph33:                                         ; preds = %.lr.ph.split, %bb.g
-  %1 = phi ptr [ %i.x, %bb.g ], [ %i.b, %.lr.ph.split ] ; 2 uses
-  %i.c = phi ptr [ %i.w, %bb.g ], [ %0, %.lr.ph.split ]
-  %.02732 = phi i32 [ %i.v, %bb.g ], [ 0, %.lr.ph.split ] ; 3 uses
-  %i.d = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #18 ; 2 uses
+  %i.c = phi ptr [ %i.x, %bb.g ], [ %i.b, %.lr.ph.split ] ; 2 uses
+  %.02732 = phi i32 [ %i.v, %bb.g ], [ 0, %.lr.ph.split ] ; 4 uses
+  %i.d = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #18 ; 2 uses
   %i.e = icmp ugt i64 %i.d, 3
   br i1 %i.e, label %bb.b, label %bb.g
 
 bb.b:                                             ; preds = %.lr.ph33
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 %i.d
+  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.d
   %i.g = getelementptr inbounds i8, ptr %i.f, i64 -3
   %i.h = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.g, ptr noundef nonnull dereferenceable(4) @.str.78) #18
   %i.i = icmp eq i32 %i.h, 0
   br i1 %i.i, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %i.j = getelementptr i8, ptr %i.c, i64 8
+  %1 = zext nneg i32 %.02732 to i64
+  %2 = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %1
+  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !16
   %i.l = icmp eq ptr %i.k, null
   br i1 %i.l, label %.critedge, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.m = add nsw i32 %.02732, 2                   ; 3 uses
-  %2 = sext i32 %i.m to i64
-  %i.n = getelementptr inbounds [8 x i8], ptr %0, i64 %2 ; 3 uses
+  %i.m = add nuw nsw i32 %.02732, 2               ; 3 uses
+  %3 = zext nneg i32 %i.m to i64
+  %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %3 ; 3 uses
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !16   ; 3 uses
   %i.p = icmp eq ptr %i.o, null
   br i1 %i.p, label %.critedge, label %bb.e
@@ -584,9 +585,9 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %.lr.ph33, %bb.b, %bb.f, %bb.e
   %.1 = phi i32 [ %i.m, %bb.e ], [ %i.m, %bb.f ], [ %.02732, %bb.b ], [ %.02732, %.lr.ph33 ]
-  %i.v = add nsw i32 %.1, 1                       ; 2 uses
-  %3 = sext i32 %i.v to i64
-  %i.w = getelementptr inbounds [8 x i8], ptr %0, i64 %3 ; 2 uses
+  %i.v = add nuw nsw i32 %.1, 1                   ; 2 uses
+  %4 = zext nneg i32 %i.v to i64
+  %i.w = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %4
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !16   ; 2 uses
   %.not26 = icmp eq ptr %i.x, null
   br i1 %.not26, label %.critedge, label %.lr.ph33

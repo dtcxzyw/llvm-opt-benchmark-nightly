@@ -127,7 +127,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.dq
 
 sub_0:                                            ; preds = %sub_0.lr.ph, %.thread
-  %.0187430 = phi i32 [ 1, %sub_0.lr.ph ], [ %i.ep, %.thread ] ; 30 uses
+  %.0187430 = phi i32 [ 1, %sub_0.lr.ph ], [ %i.ep, %.thread ] ; 33 uses
   %.0191429 = phi i32 [ 0, %sub_0.lr.ph ], [ %.2193.ph, %.thread ] ; 37 uses
   %.0195428 = phi i32 [ 0, %sub_0.lr.ph ], [ %.2197.ph, %.thread ] ; 36 uses
   %.0201427 = phi i32 [ 0, %sub_0.lr.ph ], [ %.3204.ph, %.thread ] ; 18 uses
@@ -135,8 +135,8 @@ sub_0:                                            ; preds = %sub_0.lr.ph, %.thre
   %.0210425 = phi ptr [ null, %sub_0.lr.ph ], [ %.3213.ph, %.thread ] ; 37 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
   store i32 0, ptr %i.b, align 4, !tbaa !19
-  %5 = sext i32 %.0187430 to i64
-  %i.y = getelementptr [8 x i8], ptr %1, i64 %5   ; 6 uses
+  %5 = zext nneg i32 %.0187430 to i64
+  %i.y = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %5
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !16   ; 37 uses
   %i.aa = load i8, ptr %i.z, align 1
   %.not435 = icmp eq i8 %i.aa, 45                 ; 3 uses
@@ -192,9 +192,9 @@ sub_1358:                                         ; preds = %.tail.thread, %.thr
   br i1 %or.cond278, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %.tail356
-  %i.aq = add nsw i32 %.0187430, 1                ; 2 uses
-  %6 = sext i32 %i.aq to i64
-  %i.ar = getelementptr inbounds [8 x i8], ptr %1, i64 %6
+  %i.aq = add nuw nsw i32 %.0187430, 1            ; 2 uses
+  %6 = zext nneg i32 %i.aq to i64
+  %i.ar = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %6
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !16
   br label %bb.bf
 
@@ -283,9 +283,9 @@ bb.t:                                             ; preds = %bb.s
   br i1 %or.cond280, label %bb.u, label %bb.ah
 
 bb.u:                                             ; preds = %bb.t
-  %i.bn = add nsw i32 %.0187430, 1                ; 14 uses
-  %7 = sext i32 %i.bn to i64
-  %i.bo = getelementptr inbounds [8 x i8], ptr %1, i64 %7
+  %i.bn = add nuw nsw i32 %.0187430, 1            ; 14 uses
+  %7 = zext nneg i32 %i.bn to i64
+  %i.bo = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %7
   %i.bp = load ptr, ptr %i.bo, align 8, !tbaa !16 ; 14 uses
   %i.bq = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.bp, ptr noundef nonnull dereferenceable(4) @.str.17) #9
   %.not237 = icmp eq i32 %i.bq, 0
@@ -364,9 +364,9 @@ bb.ah:                                            ; preds = %bb.t
   br i1 %or.cond282, label %bb.ai, label %bb.ak
 
 bb.ai:                                            ; preds = %bb.ah
-  %i.cg = add nsw i32 %.0187430, 1                ; 3 uses
-  %8 = sext i32 %i.cg to i64
-  %i.ch = getelementptr inbounds [8 x i8], ptr %1, i64 %8 ; 2 uses
+  %i.cg = add nuw nsw i32 %.0187430, 1            ; 3 uses
+  %8 = zext nneg i32 %i.cg to i64
+  %i.ch = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %8 ; 2 uses
   %i.ci = load ptr, ptr %i.ch, align 8, !tbaa !16
   %i.cj = call i32 @ExUtilGetInt(ptr noundef %i.ci, i32 noundef 0, ptr noundef nonnull %i.b) #7 ; 3 uses
   %i.ck = icmp ugt i32 %i.cj, 2
@@ -417,9 +417,9 @@ bb.aq:                                            ; preds = %bb.ao
   br i1 %or.cond284, label %bb.ar, label %bb.as
 
 bb.ar:                                            ; preds = %bb.aq
-  %i.cv = add nsw i32 %.0187430, 1                ; 2 uses
-  %9 = sext i32 %i.cv to i64
-  %i.cw = getelementptr inbounds [8 x i8], ptr %1, i64 %9
+  %i.cv = add nuw nsw i32 %.0187430, 1            ; 2 uses
+  %9 = zext nneg i32 %i.cv to i64
+  %i.cw = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %9
   %i.cx = load ptr, ptr %i.cw, align 8, !tbaa !16
   %i.cy = call i32 @ExUtilGetInt(ptr noundef %i.cx, i32 noundef 0, ptr noundef nonnull %i.b) #7
   store i32 %i.cy, ptr %i.s, align 4, !tbaa !28
@@ -434,21 +434,23 @@ bb.as:                                            ; preds = %bb.aq
 
 bb.at:                                            ; preds = %bb.as
   store i32 1, ptr %i.n, align 8, !tbaa !29
-  %i.db = getelementptr i8, ptr %i.y, i64 8
+  %10 = zext nneg i32 %.0187430 to i64
+  %11 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %10 ; 3 uses
+  %i.db = getelementptr inbounds nuw i8, ptr %11, i64 8
   %i.dc = load ptr, ptr %i.db, align 8, !tbaa !16
   %i.dd = call i32 @ExUtilGetInt(ptr noundef %i.dc, i32 noundef 0, ptr noundef nonnull %i.b) #7
   store i32 %i.dd, ptr %i.o, align 4, !tbaa !30
-  %i.de = getelementptr i8, ptr %i.y, i64 16
+  %i.de = getelementptr inbounds nuw i8, ptr %11, i64 16
   %i.df = load ptr, ptr %i.de, align 8, !tbaa !16
   %i.dg = call i32 @ExUtilGetInt(ptr noundef %i.df, i32 noundef 0, ptr noundef nonnull %i.b) #7
   store i32 %i.dg, ptr %i.p, align 8, !tbaa !31
-  %i.dh = getelementptr i8, ptr %i.y, i64 24
+  %i.dh = getelementptr inbounds nuw i8, ptr %11, i64 24
   %i.di = load ptr, ptr %i.dh, align 8, !tbaa !16
   %i.dj = call i32 @ExUtilGetInt(ptr noundef %i.di, i32 noundef 0, ptr noundef nonnull %i.b) #7
   store i32 %i.dj, ptr %i.q, align 4, !tbaa !32
-  %i.dk = add nsw i32 %.0187430, 4                ; 2 uses
-  %10 = sext i32 %i.dk to i64
-  %i.dl = getelementptr inbounds [8 x i8], ptr %1, i64 %10
+  %i.dk = add nuw nsw i32 %.0187430, 4            ; 2 uses
+  %12 = zext nneg i32 %i.dk to i64
+  %i.dl = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %12
   %i.dm = load ptr, ptr %i.dl, align 8, !tbaa !16
   %i.dn = call i32 @ExUtilGetInt(ptr noundef %i.dm, i32 noundef 0, ptr noundef nonnull %i.b) #7
   store i32 %i.dn, ptr %i.r, align 8, !tbaa !33
@@ -472,13 +474,15 @@ bb.aw:                                            ; preds = %bb.au
 
 bb.ax:                                            ; preds = %bb.av, %bb.aw
   store i32 1, ptr %i.k, align 4, !tbaa !34
-  %i.dr = getelementptr i8, ptr %i.y, i64 8
+  %13 = zext nneg i32 %.0187430 to i64
+  %14 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %13
+  %i.dr = getelementptr inbounds nuw i8, ptr %14, i64 8
   %i.ds = load ptr, ptr %i.dr, align 8, !tbaa !16
   %i.dt = call i32 @ExUtilGetInt(ptr noundef %i.ds, i32 noundef 0, ptr noundef nonnull %i.b) #7
   store i32 %i.dt, ptr %i.l, align 8, !tbaa !35
-  %i.du = add nsw i32 %.0187430, 2                ; 2 uses
-  %11 = sext i32 %i.du to i64
-  %i.dv = getelementptr inbounds [8 x i8], ptr %1, i64 %11
+  %i.du = add nuw nsw i32 %.0187430, 2            ; 2 uses
+  %15 = zext nneg i32 %i.du to i64
+  %i.dv = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %15
   %i.dw = load ptr, ptr %i.dv, align 8, !tbaa !16
   %i.dx = call i32 @ExUtilGetInt(ptr noundef %i.dw, i32 noundef 0, ptr noundef nonnull %i.b) #7
   store i32 %i.dx, ptr %i.m, align 4, !tbaa !36
@@ -545,7 +549,9 @@ bb.bd:                                            ; preds = %.tail366
   br i1 %i.at, label %bb.be, label %bb.bg
 
 bb.be:                                            ; preds = %bb.bd
-  %i.el = getelementptr i8, ptr %i.y, i64 8
+  %16 = zext nneg i32 %.0187430 to i64
+  %17 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %16
+  %i.el = getelementptr inbounds nuw i8, ptr %17, i64 8
   %i.em = load ptr, ptr %i.el, align 8, !tbaa !16
   br label %bb.bg
 
@@ -588,7 +594,7 @@ bb.bg:                                            ; preds = %bb.bd, %bb.be
   %.2193.ph = phi i32 [ %.1192.ph, %bb.bf ], [ %.0191429, %bb.ai ] ; 2 uses
   %.3190.ph = phi i32 [ %.2189.ph, %bb.bf ], [ %i.cg, %bb.ai ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
-  %i.ep = add nsw i32 %.3190.ph, 1                ; 2 uses
+  %i.ep = add nuw nsw i32 %.3190.ph, 1            ; 2 uses
   %i.eq = icmp slt i32 %i.ep, %0
   br i1 %i.eq, label %sub_0, label %.loopexit, !llvm.loop !13
 

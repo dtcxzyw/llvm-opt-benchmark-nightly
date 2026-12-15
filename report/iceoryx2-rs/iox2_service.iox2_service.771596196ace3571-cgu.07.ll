@@ -202,17 +202,14 @@ bb.m:                                             ; preds = %.lr.ph18.i
   br i1 %exitcond26.not.i, label %_RINvNtNtNtCs8Chj7Szqq0n_4core5slice4sort6shared17find_existing_runNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptorNCINvMNtCsbqH9stoieM8_5alloc5sliceSB12_11sort_by_keyTNtNtB26_6string6StringlENCNvNtNtCsadSKrpJ73hd_12iox2_service7command4list4lists_0E0EB3l_.exit.i, label %.lr.ph18.i
 
 _RINvNtNtNtCs8Chj7Szqq0n_4core5slice4sort6shared17find_existing_runNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptorNCINvMNtCsbqH9stoieM8_5alloc5sliceSB12_11sort_by_keyTNtNtB26_6string6StringlENCNvNtNtCsadSKrpJ73hd_12iox2_service7command4list4lists_0E0EB3l_.exit.i: ; preds = %bb.l, %.lr.ph.i, %bb.m, %.lr.ph18.i
-  %.sroa.0.0.i.i = phi i64 [ %i.o, %bb.m ], [ %.sroa.01.1.i17.i, %.lr.ph18.i ], [ %.sroa.01.0.i14.i, %.lr.ph.i ], [ %i.o, %bb.l ] ; 5 uses
+  %.sroa.0.0.i.i = phi i64 [ %i.o, %bb.m ], [ %.sroa.01.1.i17.i, %.lr.ph18.i ], [ %.sroa.01.0.i14.i, %.lr.ph.i ], [ %i.o, %bb.l ] ; 4 uses
   %i.ab = icmp samesign ule i64 %.sroa.0.0.i.i, %i.o
   tail call void @llvm.assume(i1 %i.ab)
   %.not3.i = icmp ult i64 %.sroa.0.0.i.i, %.sroa.01.0
   br i1 %.not3.i, label %bb.i, label %bb.n
 
 bb.n:                                             ; preds = %_RINvNtNtNtCs8Chj7Szqq0n_4core5slice4sort6shared17find_existing_runNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptorNCINvMNtCsbqH9stoieM8_5alloc5sliceSB12_11sort_by_keyTNtNtB26_6string6StringlENCNvNtNtCsadSKrpJ73hd_12iox2_service7command4list4lists_0E0EB3l_.exit.i
-  %6 = lshr i64 %.sroa.0.0.i.i, 1                 ; 2 uses
-  %.not.i.i.i = icmp ne i64 %6, 0
-  %or.cond.not.i = and i1 %i.s, %.not.i.i.i
-  br i1 %or.cond.not.i, label %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.preheader.i.i.i, label %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor7reverseCsadSKrpJ73hd_12iox2_service.exit.i
+  br i1 %i.s, label %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.preheader.i.i.i, label %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor7reverseCsadSKrpJ73hd_12iox2_service.exit.i
 
 bb.o:                                             ; preds = %bb.i
   %i.ac = tail call i64 @llvm.umin.i64(i64 %.sroa.01.0, i64 range(i64 0, 288230376151711744) %i.o)
@@ -227,15 +224,15 @@ bb.p:                                             ; preds = %bb.i
   br label %_RINvNtNtNtNtCs8Chj7Szqq0n_4core5slice4sort6stable5drift10create_runNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptorNCINvMNtCsbqH9stoieM8_5alloc5sliceSB13_11sort_by_keyTNtNtB27_6string6StringlENCNvNtNtCsadSKrpJ73hd_12iox2_service7command4list4lists_0E0EB3m_.exit
 
 _RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor7reverseCsadSKrpJ73hd_12iox2_service.exit.i: ; preds = %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.i.i.i, %.preheader12.i, %bb.n, %bb.j
-  %.sroa.0.0.i9.i = phi i64 [ %i.o, %bb.j ], [ %.sroa.0.0.i.i, %bb.n ], [ 2, %.preheader12.i ], [ %.sroa.0.0.i344145.i, %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.i.i.i ]
+  %.sroa.0.0.i9.i = phi i64 [ %i.o, %bb.j ], [ %.sroa.0.0.i.i, %bb.n ], [ 2, %.preheader12.i ], [ %i.aj, %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.i.i.i ]
   %i.ah = shl nuw nsw i64 %.sroa.0.0.i9.i, 1
   %i.ai = or disjoint i64 %i.ah, 1
   br label %_RINvNtNtNtNtCs8Chj7Szqq0n_4core5slice4sort6stable5drift10create_runNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptorNCINvMNtCsbqH9stoieM8_5alloc5sliceSB13_11sort_by_keyTNtNtB27_6string6StringlENCNvNtNtCsadSKrpJ73hd_12iox2_service7command4list4lists_0E0EB3m_.exit
 
 _RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.preheader.i.i.i: ; preds = %.preheader.i, %bb.n
-  %i.aj = phi i64 [ %6, %bb.n ], [ 1, %.preheader.i ]
-  %.sroa.0.0.i344145.i = phi i64 [ %.sroa.0.0.i.i, %bb.n ], [ 2, %.preheader.i ] ; 2 uses
-  %i.ak = getelementptr inbounds nuw [32 x i8], ptr %i.p, i64 %.sroa.0.0.i344145.i
+  %i.aj = phi i64 [ %.sroa.0.0.i.i, %bb.n ], [ 2, %.preheader.i ] ; 3 uses
+  %6 = lshr i64 %i.aj, 1
+  %i.ak = getelementptr inbounds nuw [32 x i8], ptr %i.p, i64 %i.aj
   br label %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.i.i.i
 
 _RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.i.i.i: ; preds = %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.i.i.i, %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.preheader.i.i.i
@@ -245,7 +242,7 @@ _RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17Servic
   %i.an = getelementptr [32 x i8], ptr %i.ak, i64 %i.al
   tail call void @_RINvNvNtCs8Chj7Szqq0n_4core3ptr25swap_nonoverlapping_bytes26swap_nonoverlapping_chunksKj8_ECsadSKrpJ73hd_12iox2_service(ptr noundef nonnull %i.am, ptr noundef nonnull %i.an, i64 noundef 4) #23, !noalias !922
   %i.ao = add nuw nsw i64 %.sroa.0.016.i.i.i, 1   ; 2 uses
-  %exitcond.not.i.i.i = icmp eq i64 %i.ao, %i.aj
+  %exitcond.not.i.i.i = icmp eq i64 %i.ao, %6
   br i1 %exitcond.not.i.i.i, label %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor7reverseCsadSKrpJ73hd_12iox2_service.exit.i, label %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor12split_at_mutCsadSKrpJ73hd_12iox2_service.exit11.i.i.i
 
 _RINvNtNtNtNtCs8Chj7Szqq0n_4core5slice4sort6stable5drift10create_runNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptorNCINvMNtCsbqH9stoieM8_5alloc5sliceSB13_11sort_by_keyTNtNtB27_6string6StringlENCNvNtNtCsadSKrpJ73hd_12iox2_service7command4list4lists_0E0EB3m_.exit: ; preds = %bb.o, %bb.p, %_RNvMNtCs8Chj7Szqq0n_4core5sliceSNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptor7reverseCsadSKrpJ73hd_12iox2_service.exit.i
@@ -265,7 +262,7 @@ _RINvNtNtNtNtCs8Chj7Szqq0n_4core5slice4sort6stable5drift10create_runNtNtCshX8c74
 bb.q:                                             ; preds = %.lr.ph, %_RINvNtNtNtNtCs8Chj7Szqq0n_4core5slice4sort6stable5drift13logical_mergeNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptorNCINvMNtCsbqH9stoieM8_5alloc5sliceSB16_11sort_by_keyTNtNtB2a_6string6StringlENCNvNtNtCsadSKrpJ73hd_12iox2_service7command4list4lists_0E0EB3p_.exit
   %.sroa.02.143 = phi i64 [ %.sroa.02.0, %.lr.ph ], [ %i.ay, %_RINvNtNtNtNtCs8Chj7Szqq0n_4core5slice4sort6stable5drift13logical_mergeNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptorNCINvMNtCsbqH9stoieM8_5alloc5sliceSB16_11sort_by_keyTNtNtB2a_6string6StringlENCNvNtNtCsadSKrpJ73hd_12iox2_service7command4list4lists_0E0EB3p_.exit ] ; 2 uses
   %.sroa.023.142 = phi i64 [ %.sroa.023.0, %.lr.ph ], [ %.sroa.0.0.i, %_RINvNtNtNtNtCs8Chj7Szqq0n_4core5slice4sort6stable5drift13logical_mergeNtNtCshX8c74mBP8L_12iceoryx2_cli6output17ServiceDescriptorNCINvMNtCsbqH9stoieM8_5alloc5sliceSB16_11sort_by_keyTNtNtB2a_6string6StringlENCNvNtNtCsadSKrpJ73hd_12iox2_service7command4list4lists_0E0EB3p_.exit ] ; 4 uses
-  %i.ay = add i64 %.sroa.02.143, -1               ; 4 uses
+  %i.ay = add nsw i64 %.sroa.02.143, -1           ; 4 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.ay
   %i.ba = load i8, ptr %i.az, align 1, !noundef !6
   %.not28 = icmp ult i8 %i.ba, %.sroa.021.0

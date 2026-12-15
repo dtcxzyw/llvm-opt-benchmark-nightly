@@ -202,7 +202,7 @@ common.resume:                                    ; preds = %.body, %bb.bw, %bb.
   resume { ptr, i32 } %common.resume.op
 
 bb.h:                                             ; preds = %.lr.ph, %.backedge
-  %i.t = phi i64 [ %i.o, %.lr.ph ], [ %i.bn, %.backedge ] ; 22 uses
+  %i.t = phi i64 [ %i.o, %.lr.ph ], [ %i.bn, %.backedge ] ; 23 uses
   %.sroa.010.0132 = phi i64 [ 0, %.lr.ph ], [ %.sroa.010.0.be, %.backedge ] ; 18 uses
   %.sroa.033.0131 = phi i1 [ false, %.lr.ph ], [ %.sroa.033.0.be, %.backedge ]
   %i.u = load ptr, ptr %i.q, align 8, !nonnull !4, !noundef !4 ; 16 uses
@@ -605,7 +605,7 @@ bb.az:                                            ; preds = %bb.ax
 
 .critedge.i59:                                    ; preds = %.lr.ph261, %bb.az
   %i.ew = phi i32 [ %i.eq, %bb.az ], [ %i.fa, %.lr.ph261 ]
-  %.sroa.01.1.i60 = phi i64 [ %.sroa.01.028.i, %bb.az ], [ %.sroa.01.2.i260, %.lr.ph261 ] ; 2 uses
+  %.sroa.01.1.i60 = phi i64 [ %.sroa.01.028.i, %bb.az ], [ %.sroa.01.2.i260, %.lr.ph261 ] ; 3 uses
   %i.ex = icmp ult i64 %.sroa.01.1.i60, %i.t
   br i1 %i.ex, label %bb.bs, label %.thread89
 
@@ -785,7 +785,9 @@ bb.bs:                                            ; preds = %.critedge.i59
 
 bb.bt:                                            ; preds = %bb.bs
   %i.gz = icmp ult i64 %i.gy, %.sroa.010.0132
-  br i1 %i.gz, label %.invoke, label %bb.bv, !prof !1063
+  %.not = icmp uge i64 %.sroa.01.1.i60, %i.t
+  %or.cond45 = or i1 %i.gz, %.not
+  br i1 %or.cond45, label %.invoke, label %bb.bv, !prof !1063
 
 .thread89:                                        ; preds = %bb.ay, %.preheader.i, %.preheader.i.preheader, %bb.aw, %.critedge.i59, %bb.ax, %bb.bs
   %i.ha = load i64, ptr %.sroa.536.0..sroa_idx, align 8, !alias.scope !1068, !noundef !4 ; 3 uses

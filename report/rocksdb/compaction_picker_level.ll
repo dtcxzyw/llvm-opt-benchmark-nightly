@@ -204,6 +204,7 @@ bb.dp:                                            ; preds = %.noexc28
   %i.aaa = getelementptr inbounds nuw i8, ptr %i.zj, i64 184
   %i.aab = getelementptr inbounds nuw i8, ptr %i.zj, i64 216
   %i.aac = getelementptr inbounds nuw i8, ptr %i.zj, i64 224
+  %24 = zext i32 %i.zn to i64
   br label %.lr.ph.split.us.i.i.i
 
 .lr.ph.split.us.i.i.i:                            ; preds = %.outer.i.i.i, %.lr.ph.lr.ph.i.i.i
@@ -218,24 +219,29 @@ bb.dp:                                            ; preds = %.noexc28
 
 .lr.ph55.i.i.i.preheader:                         ; preds = %.lr.ph.split.us.i.i.i
   %i.aad = icmp eq i32 %.0.ph62.i.i.i, %i.zn
-  br i1 %i.aad, label %_ZN7rocksdb12_GLOBAL__N_122LevelCompactionBuilder9GetPathIdERKNS_18ImmutableCFOptionsERKNS_16MutableCFOptionsEi.exit.i.i, label %.lr.ph.a
+  br i1 %i.aad, label %_ZN7rocksdb12_GLOBAL__N_122LevelCompactionBuilder9GetPathIdERKNS_18ImmutableCFOptionsERKNS_16MutableCFOptionsEi.exit.i.i, label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph55.i.i.i.preheader
+  %25 = zext i32 %.0.ph62.i.i.i to i64
+  br label %.lr.ph.a
 
 .lr.ph55.i.i.i:                                   ; preds = %bb.du
-  %i.aae = icmp eq i32 %25, %i.zn
+  %i.aae = icmp eq i64 %indvars.iv.next.i.i.i, %24
   br i1 %i.aae, label %_ZN7rocksdb12_GLOBAL__N_122LevelCompactionBuilder9GetPathIdERKNS_18ImmutableCFOptionsERKNS_16MutableCFOptionsEi.exit.i.i, label %.lr.ph.a
 
-.lr.ph.a:                                         ; preds = %.lr.ph55.i.i.i.preheader, %.lr.ph55.i.i.i
-  %.032.us52.i.i.i171 = phi i32 [ %25, %.lr.ph55.i.i.i ], [ %.0.ph62.i.i.i, %.lr.ph55.i.i.i.preheader ] ; 4 uses
-  %.02431.us53.i.i.i170 = phi i64 [ %.1.us.i.i.i, %.lr.ph55.i.i.i ], [ %.024.ph61.i.i.i, %.lr.ph55.i.i.i.preheader ] ; 3 uses
-  %.02530.us54.i.i.i169 = phi i64 [ %i.aaf, %.lr.ph55.i.i.i ], [ %.025.ph60.i.i.i, %.lr.ph55.i.i.i.preheader ]
-  %i.aaf = sub nuw i64 %.02530.us54.i.i.i169, %.02431.us53.i.i.i170 ; 2 uses
-  %i.aag = icmp sgt i32 %.032.us52.i.i.i171, 0
+.lr.ph.a:                                         ; preds = %.lr.ph, %.lr.ph55.i.i.i
+  %.02431.us53.i.i.i169 = phi i64 [ %.024.ph61.i.i.i, %.lr.ph ], [ %.1.us.i.i.i, %.lr.ph55.i.i.i ] ; 3 uses
+  %.02431.us53.i.i.i170 = phi i64 [ %.025.ph60.i.i.i, %.lr.ph ], [ %i.aaf, %.lr.ph55.i.i.i ]
+  %.02530.us54.i.i.i169 = phi i64 [ %25, %.lr.ph ], [ %indvars.iv.next.i.i.i, %.lr.ph55.i.i.i ] ; 3 uses
+  %i.aaf = sub nuw i64 %.02431.us53.i.i.i170, %.02431.us53.i.i.i169 ; 2 uses
+  %26 = trunc nuw i64 %.02530.us54.i.i.i169 to i32 ; 2 uses
+  %i.aag = icmp sgt i32 %26, 0
   br i1 %i.aag, label %bb.dq, label %bb.du
 
 bb.dq:                                            ; preds = %.lr.ph.a
   %i.aah = load i8, ptr %i.zz, align 4, !tbaa !330, !range !244, !noundef !55
   %i.aai = trunc nuw i8 %i.aah to i1
-  %i.aaj = uitofp i64 %.02431.us53.i.i.i170 to double
+  %i.aaj = uitofp i64 %.02431.us53.i.i.i169 to double
   %i.aak = load double, ptr %i.aaa, align 8, !tbaa !337
   %i.aal = fmul double %i.aak, %i.aaj             ; 3 uses
   br i1 %i.aai, label %bb.dt, label %bb.dr
@@ -248,12 +254,11 @@ bb.dr:                                            ; preds = %bb.dq
   %i.aaq = sub i64 %i.aao, %i.aap
   %i.aar = lshr exact i64 %i.aaq, 2
   %i.aas = trunc i64 %i.aar to i32
-  %.not.i.us.i.i.i = icmp slt i32 %.032.us52.i.i.i171, %i.aas
+  %.not.i.us.i.i.i = icmp slt i32 %26, %i.aas
   br i1 %.not.i.us.i.i.i, label %bb.ds, label %_ZNK7rocksdb16MutableCFOptions27MaxBytesMultiplerAdditionalEi.exit.us.i.i.i
 
 bb.ds:                                            ; preds = %bb.dr
-  %24 = zext nneg i32 %.032.us52.i.i.i171 to i64
-  %i.aat = getelementptr inbounds nuw [4 x i8], ptr %i.aan, i64 %24
+  %i.aat = getelementptr inbounds nuw [4 x i8], ptr %i.aan, i64 %.02530.us54.i.i.i169
   %i.aau = load i32, ptr %i.aat, align 4, !tbaa !84
   %i.aav = sitofp i32 %i.aau to double
   %i.aaw = fmul double %i.aal, %i.aav
@@ -269,14 +274,18 @@ bb.dt:                                            ; preds = %bb.dq
   br label %bb.du
 
 bb.du:                                            ; preds = %bb.dt, %_ZNK7rocksdb16MutableCFOptions27MaxBytesMultiplerAdditionalEi.exit.us.i.i.i, %.lr.ph.a
-  %.1.us.i.i.i = phi i64 [ %i.aay, %bb.dt ], [ %i.aax, %_ZNK7rocksdb16MutableCFOptions27MaxBytesMultiplerAdditionalEi.exit.us.i.i.i ], [ %.02431.us53.i.i.i170, %.lr.ph.a ] ; 3 uses
-  %25 = add nsw i32 %.032.us52.i.i.i171, 1        ; 3 uses
+  %.1.us.i.i.i = phi i64 [ %i.aay, %bb.dt ], [ %i.aax, %_ZNK7rocksdb16MutableCFOptions27MaxBytesMultiplerAdditionalEi.exit.us.i.i.i ], [ %.02431.us53.i.i.i169, %.lr.ph.a ] ; 3 uses
+  %indvars.iv.next.i.i.i = add nuw nsw i64 %.02530.us54.i.i.i169, 1 ; 3 uses
   %.not.us.i.i.i = icmp ugt i64 %.1.us.i.i.i, %i.aaf
-  br i1 %.not.us.i.i.i, label %.outer.i.i.i, label %.lr.ph55.i.i.i
+  br i1 %.not.us.i.i.i, label %.outer.loopexit.i.i.i, label %.lr.ph55.i.i.i
 
-.outer.i.i.i:                                     ; preds = %bb.du, %.lr.ph.split.us.i.i.i
-  %.us-phi.i.i.i = phi i64 [ %.024.ph61.i.i.i, %.lr.ph.split.us.i.i.i ], [ %.1.us.i.i.i, %bb.du ]
-  %.us-phi37.i.i.i = phi i32 [ %.0.ph62.i.i.i, %.lr.ph.split.us.i.i.i ], [ %25, %bb.du ]
+.outer.loopexit.i.i.i:                            ; preds = %bb.du
+  %27 = trunc nuw i64 %indvars.iv.next.i.i.i to i32
+  br label %.outer.i.i.i
+
+.outer.i.i.i:                                     ; preds = %.outer.loopexit.i.i.i, %.lr.ph.split.us.i.i.i
+  %.us-phi.i.i.i = phi i64 [ %.1.us.i.i.i, %.outer.loopexit.i.i.i ], [ %.024.ph61.i.i.i, %.lr.ph.split.us.i.i.i ]
+  %.us-phi37.i.i.i = phi i32 [ %27, %.outer.loopexit.i.i.i ], [ %.0.ph62.i.i.i, %.lr.ph.split.us.i.i.i ]
   %i.aaz = add i32 %.026.ph58.i.i.i, 1            ; 3 uses
   %i.aba = zext i32 %i.aaz to i64                 ; 2 uses
   %i.abb = getelementptr inbounds nuw [40 x i8], ptr %i.zp, i64 %i.aba
@@ -679,7 +688,7 @@ bb.ah:                                            ; preds = %"_ZN9__gnu_cxx5__op
 }
 
 ; Function Attrs: uwtable
-define internal fastcc void @"_ZSt13__adjust_heapIN9__gnu_cxx17__normal_iteratorIPPN7rocksdb12FileMetaDataESt6vectorIS4_SaIS4_EEEElS4_NS0_5__ops15_Iter_comp_iterIZNS2_12_GLOBAL__N_122LevelCompactionBuilder20TryPickL0TrivialMoveEvE3$_0EEEvT_T0_SH_T1_T2_"(ptr nofree captures(none) %0, i64 noundef %1, i64 noundef %2, ptr noundef %3, ptr nofree readonly captures(none) %4) unnamed_addr #13 {
+define internal fastcc void @"_ZSt13__adjust_heapIN9__gnu_cxx17__normal_iteratorIPPN7rocksdb12FileMetaDataESt6vectorIS4_SaIS4_EEEElS4_NS0_5__ops15_Iter_comp_iterIZNS2_12_GLOBAL__N_122LevelCompactionBuilder20TryPickL0TrivialMoveEvE3$_0EEEvT_T0_SH_T1_T2_"(ptr nofree captures(none) %0, i64 noundef range(i64 -9223372036854775808, 4611686018427387903) %1, i64 noundef %2, ptr noundef %3, ptr nofree readonly captures(none) %4) unnamed_addr #13 {
 bb.a:
   %5 = alloca %"class.rocksdb::Slice", align 8    ; 17 uses
   %6 = alloca %"class.rocksdb::Slice", align 8    ; 17 uses

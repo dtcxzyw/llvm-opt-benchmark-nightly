@@ -204,12 +204,13 @@ bb.p:                                             ; preds = %.lr.ph, %bb.p
   %i.fn = getelementptr inbounds nuw [8 x i8], ptr %i.fb, i64 %indvars.iv331
   %i.fo = load ptr, ptr %i.fn, align 8, !tbaa !67 ; 2 uses
   %i.fp = fneg double %i.fm                       ; 2 uses
-  %indvars.iv.next332 = add nsw i64 %indvars.iv331, -1 ; 3 uses
-  %i.fq = getelementptr inbounds [8 x i8], ptr %i.fb, i64 %indvars.iv.next332
+  %indvars.iv.next332 = add nsw i64 %indvars.iv331, -1 ; 2 uses
+  %6 = and i64 %indvars.iv.next332, 4294967295    ; 2 uses
+  %i.fq = getelementptr inbounds nuw [8 x i8], ptr %i.fb, i64 %6
   %i.fr = load ptr, ptr %i.fq, align 8, !tbaa !67
   tail call void @N_VLinearSum(double noundef %i.fm, ptr noundef %i.fo, double noundef %i.fp, ptr noundef %i.fr, ptr noundef %i.fo) #7
   %i.fs = getelementptr inbounds nuw [8 x i8], ptr %i.fd, i64 %indvars.iv331
-  %i.ft = getelementptr inbounds [8 x i8], ptr %i.fd, i64 %indvars.iv.next332
+  %i.ft = getelementptr inbounds nuw [8 x i8], ptr %i.fd, i64 %6
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.q, %.lr.ph268.us.us
@@ -251,7 +252,8 @@ bb.q:                                             ; preds = %bb.q, %.lr.ph268.us
   %i.gi = load ptr, ptr %i.gh, align 8, !tbaa !67 ; 2 uses
   %i.gj = fneg double %i.gg
   %indvars.iv.next319 = add nsw i64 %indvars.iv318, -1 ; 2 uses
-  %i.gk = getelementptr inbounds [8 x i8], ptr %i.fb, i64 %indvars.iv.next319
+  %7 = and i64 %indvars.iv.next319, 4294967295
+  %i.gk = getelementptr inbounds nuw [8 x i8], ptr %i.fb, i64 %7
   %i.gl = load ptr, ptr %i.gk, align 8, !tbaa !67
   tail call void @N_VLinearSum(double noundef %i.gg, ptr noundef %i.gi, double noundef %i.gj, ptr noundef %i.gl, ptr noundef %i.gi) #7
   %.not216.not = icmp sgt i64 %indvars.iv318, %indvars.iv321

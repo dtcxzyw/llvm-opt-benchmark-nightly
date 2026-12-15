@@ -202,8 +202,7 @@ EVP_PKEY_asn1_get0.exit:                          ; preds = %EVP_PKEY_asn1_get0.
   %.0813 = phi i64 [ 0, %EVP_PKEY_asn1_get0.exit.lr.ph ], [ %i.d, %bb.b ] ; 3 uses
   %i.e = icmp slt i64 %.0813, %sext16
   tail call void @llvm.assume(i1 %i.e)
-  %2 = and i64 %.0813, 2147483647
-  %i.f = getelementptr inbounds nuw [8 x i8], ptr @asn1_evp_pkey_methods, i64 %2
+  %i.f = getelementptr inbounds nuw [8 x i8], ptr @asn1_evp_pkey_methods, i64 %.0813
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !12   ; 2 uses
   %i.h = load i32, ptr %i.g, align 8, !tbaa !31
   %.not = icmp eq i32 %i.h, %1
@@ -238,8 +237,7 @@ EVP_PKEY_asn1_get0.exit:                          ; preds = %EVP_PKEY_asn1_get0.
   %.01525 = phi i64 [ 0, %EVP_PKEY_asn1_get0.exit.lr.ph ], [ %i.p, %bb.d ] ; 3 uses
   %i.g = icmp slt i64 %.01525, %sext28
   tail call void @llvm.assume(i1 %i.g)
-  %3 = and i64 %.01525, 2147483647
-  %i.h = getelementptr inbounds nuw [8 x i8], ptr @asn1_evp_pkey_methods, i64 %3
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr @asn1_evp_pkey_methods, i64 %.01525
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !12   ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 16 ; 2 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !32

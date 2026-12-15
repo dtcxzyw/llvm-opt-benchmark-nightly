@@ -204,7 +204,7 @@ RARRAY_AREF.exit:                                 ; preds = %.lr.ph86, %bb.n
 
 .split88.us:                                      ; preds = %RARRAY_AREF.exit, %RARRAY_AREF.exit.us
   %.us-phi = phi i64 [ %.03685.us, %RARRAY_AREF.exit.us ], [ %.03685, %RARRAY_AREF.exit ]
-  %i.be = trunc i64 %.us-phi to i32
+  %i.be = trunc nuw nsw i64 %.us-phi to i32
   br label %.thread67
 
 bb.n:                                             ; preds = %RARRAY_AREF.exit
@@ -607,9 +607,8 @@ RARRAY_AREF.exit:                                 ; preds = %bb.d, %bb.e
   %i.o = getelementptr [8 x i8], ptr %.0.i.i, i64 %.024
   %i.p = load i64, ptr %i.o, align 8, !tbaa !82   ; 2 uses
   %i.q = tail call i64 @rb_sym2id(i64 noundef %i.p) #22
-  %2 = add nuw i64 %.024, 4611686018427387904
-  %or.cond.i = icmp sgt i64 %2, -1
-  br i1 %or.cond.i, label %bb.f, label %bb.g
+  %2 = icmp samesign ult i64 %.024, 4611686018427387904
+  br i1 %2, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %RARRAY_AREF.exit
   %i.r = shl nuw nsw i64 %.024, 1
@@ -1012,9 +1011,8 @@ RARRAY_AREF.exit:                                 ; preds = %bb.d, %bb.e
   %.0.i.i = phi ptr [ %i.o, %bb.e ], [ %i.k, %bb.d ]
   %i.p = getelementptr [8 x i8], ptr %.0.i.i, i64 %.021
   %i.q = load i64, ptr %i.p, align 8, !tbaa !82
-  %2 = add nuw i64 %.021, 4611686018427387904
-  %or.cond.i = icmp sgt i64 %2, -1
-  br i1 %or.cond.i, label %bb.f, label %bb.g
+  %2 = icmp samesign ult i64 %.021, 4611686018427387904
+  br i1 %2, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %RARRAY_AREF.exit
   %i.r = shl nuw nsw i64 %.021, 1

@@ -205,14 +205,14 @@ bb.g:                                             ; preds = %bb.c, %bb.e, %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %.lr.ph79, %bb.k
-  %.077 = phi i32 [ %i.ag, %.lr.ph79 ], [ %i.ar, %bb.k ] ; 5 uses
+  %.077 = phi i32 [ %i.ag, %.lr.ph79 ], [ %i.ar, %bb.k ] ; 4 uses
   %i.ah = zext nneg i32 %.077 to i64
   %i.ai = getelementptr [24 x i8], ptr %i.f, i64 %i.ah ; 4 uses
   %i.aj = getelementptr i8, ptr %i.ai, i64 -24
   %i.ak = getelementptr i8, ptr %i.ai, i64 -8
   %i.al = load i32, ptr %i.ak, align 8            ; 2 uses
   %i.am = icmp ugt i32 %.sroa.5.0.copyload, %i.al
-  br i1 %i.am, label %.thread, label %bb.i
+  br i1 %i.am, label %.threadsplit, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.an = icmp eq i32 %.sroa.5.0.copyload, %i.al
@@ -222,18 +222,24 @@ bb.j:                                             ; preds = %bb.i
   %i.ao = getelementptr i8, ptr %i.ai, i64 -16
   %i.ap = load double, ptr %i.ao, align 8
   %i.aq = fcmp ult double %.sroa.4.0.copyload, %i.ap
-  br i1 %i.aq, label %bb.k, label %.thread
+  br i1 %i.aq, label %bb.k, label %.threadsplit
 
 bb.k:                                             ; preds = %bb.j, %bb.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ai, ptr noundef nonnull align 8 dereferenceable(24) %i.aj, i64 24, i1 false)
   %i.ar = add nsw i32 %.077, -1
   %i.as = icmp sgt i32 %.077, 1
-  br i1 %i.as, label %bb.h, label %.thread, !llvm.loop !44
+  br i1 %i.as, label %bb.h, label %..thread_crit_edge, !llvm.loop !44
 
-.thread:                                          ; preds = %bb.h, %bb.j, %bb.k
-  %.0.lcssa = phi i32 [ %.077, %bb.h ], [ %.077, %bb.j ], [ 0, %bb.k ]
-  %3 = sext i32 %.0.lcssa to i64
-  %i.at = getelementptr inbounds [24 x i8], ptr %i.f, i64 %3 ; 3 uses
+..thread_crit_edge:                               ; preds = %bb.k
+  br label %.thread, !llvm.loop !44
+
+.threadsplit:                                     ; preds = %bb.j, %bb.h
+  %3 = zext nneg i32 %.077 to i64
+  br label %.thread
+
+.thread:                                          ; preds = %.threadsplit, %..thread_crit_edge
+  %.0.lcssa = phi i64 [ 0, %..thread_crit_edge ], [ %3, %.threadsplit ]
+  %i.at = getelementptr inbounds nuw [24 x i8], ptr %i.f, i64 %.0.lcssa ; 3 uses
   store ptr %.sroa.0.0.copyload, ptr %i.at, align 8
   %.sroa.4.0..sroa_idx9 = getelementptr inbounds nuw i8, ptr %i.at, i64 8
   store double %.sroa.4.0.copyload, ptr %.sroa.4.0..sroa_idx9, align 8

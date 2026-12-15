@@ -179,7 +179,7 @@ bb.a:
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define hidden i32 @b3ClipPolygon(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, <2 x float> %3, <2 x float> %4, i32 noundef %5, <2 x float> %6, <2 x float> %7) local_unnamed_addr #2 {
+define hidden range(i32 0, -2147483648) i32 @b3ClipPolygon(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, <2 x float> %3, <2 x float> %4, i32 noundef %5, <2 x float> %6, <2 x float> %7) local_unnamed_addr #2 {
 bb.a:
   %.sroa.28.12.vec.extract.i = extractelement <2 x float> %4, i64 1 ; 2 uses
   %i.a = icmp sgt i32 %2, 0
@@ -221,7 +221,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.h
   %.sroa.9112.0180 = phi float [ %.sroa.9112.0.copyload, %.lr.ph ], [ %i.m, %bb.h ] ; 4 uses
   %.sroa.0107.0179 = phi <2 x float> [ %.sroa.0107.0.copyload, %.lr.ph ], [ %.sroa.060.0.copyload, %bb.h ] ; 4 uses
   %.0178 = phi float [ %i.i, %.lr.ph ], [ %i.p, %bb.h ] ; 6 uses
-  %.0136177 = phi i32 [ 0, %.lr.ph ], [ %.1, %bb.h ] ; 7 uses
+  %.0136177 = phi i32 [ 0, %.lr.ph ], [ %.1, %bb.h ] ; 8 uses
   %i.k = getelementptr inbounds nuw [20 x i8], ptr %1, i64 %indvars.iv ; 6 uses
   %.sroa.060.0.copyload = load <2 x float>, ptr %i.k, align 4, !tbaa !9 ; 6 uses
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 8
@@ -248,8 +248,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.h
   br i1 %or.cond, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %8 = sext i32 %.0136177 to i64
-  %i.s = getelementptr inbounds [20 x i8], ptr %0, i64 %8 ; 6 uses
+  %8 = zext nneg i32 %.0136177 to i64
+  %i.s = getelementptr inbounds nuw [20 x i8], ptr %0, i64 %8 ; 6 uses
   store <2 x float> %.sroa.060.0.copyload, ptr %i.s, align 4, !tbaa !9
   %.sroa.9.0..sroa_idx66 = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   store <2 x float> %i.l, ptr %.sroa.9.0..sroa_idx66, align 4, !tbaa !9
@@ -261,7 +261,7 @@ bb.c:                                             ; preds = %bb.b
   store i8 %.sroa.13.0.copyload, ptr %.sroa.13.0..sroa_idx75, align 2, !tbaa !29
   %.sroa.14.0..sroa_idx81 = getelementptr inbounds nuw i8, ptr %i.s, i64 19
   store i8 %.sroa.14.0.copyload, ptr %.sroa.14.0..sroa_idx81, align 1, !tbaa !29
-  %i.t = add nsw i32 %.0136177, 1
+  %i.t = add nuw nsw i32 %.0136177, 1
   br label %bb.h
 
 bb.d:                                             ; preds = %bb.b
@@ -288,8 +288,8 @@ bb.e:                                             ; preds = %bb.d
   %i.ag = fmul float %.sroa.28.8.vec.extract.i170, %i.ae
   %i.ah = fadd float %i.ag, %i.af
   %i.ai = fsub float %i.ah, %.sroa.28.12.vec.extract.i175
-  %9 = sext i32 %.0136177 to i64
-  %i.aj = getelementptr inbounds [20 x i8], ptr %0, i64 %9 ; 7 uses
+  %9 = zext nneg i32 %.0136177 to i64
+  %i.aj = getelementptr inbounds nuw [20 x i8], ptr %0, i64 %9 ; 7 uses
   store <2 x float> %i.ac, ptr %i.aj, align 4, !tbaa !9
   %.sroa.027.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   store float %i.ae, ptr %.sroa.027.sroa.4.0..sroa_idx, align 4, !tbaa !9
@@ -303,7 +303,7 @@ bb.e:                                             ; preds = %bb.d
   store i8 0, ptr %.sroa.6.0..sroa_idx, align 2, !tbaa !29
   %.sroa.730.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 19
   store i8 %i.j, ptr %.sroa.730.0..sroa_idx, align 1, !tbaa !29
-  %i.ak = add nsw i32 %.0136177, 1
+  %i.ak = add nuw nsw i32 %.0136177, 1
   br label %bb.h
 
 bb.f:                                             ; preds = %bb.d
@@ -330,8 +330,8 @@ bb.g:                                             ; preds = %bb.f
   %i.ax = fmul float %.sroa.28.8.vec.extract.i170, %i.av
   %i.ay = fadd float %i.ax, %i.aw
   %i.az = fsub float %i.ay, %.sroa.28.12.vec.extract.i175
-  %10 = sext i32 %.0136177 to i64
-  %i.ba = getelementptr [20 x i8], ptr %0, i64 %10 ; 13 uses
+  %10 = zext nneg i32 %.0136177 to i64
+  %i.ba = getelementptr inbounds nuw [20 x i8], ptr %0, i64 %10 ; 7 uses
   store <2 x float> %i.at, ptr %i.ba, align 4, !tbaa !9
   %.sroa.06.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ba, i64 8
   store float %i.av, ptr %.sroa.06.sroa.4.0..sroa_idx, align 4, !tbaa !9
@@ -345,19 +345,21 @@ bb.g:                                             ; preds = %bb.f
   store i8 %.sroa.18.0181, ptr %.sroa.8.0..sroa_idx, align 2, !tbaa !29
   %.sroa.8.sroa.4.0..sroa.8.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.ba, i64 19
   store i8 %.sroa.20.0182, ptr %.sroa.8.sroa.4.0..sroa.8.0..sroa_idx.sroa_idx, align 1, !tbaa !29
-  %i.bb = getelementptr i8, ptr %i.ba, i64 20
+  %11 = zext nneg i32 %.0136177 to i64
+  %12 = getelementptr inbounds nuw [20 x i8], ptr %0, i64 %11 ; 6 uses
+  %i.bb = getelementptr inbounds nuw i8, ptr %12, i64 20
   store <2 x float> %.sroa.060.0.copyload, ptr %i.bb, align 4, !tbaa !9
-  %.sroa.9.0..sroa_idx68 = getelementptr i8, ptr %i.ba, i64 28
+  %.sroa.9.0..sroa_idx68 = getelementptr inbounds nuw i8, ptr %12, i64 28
   store <2 x float> %i.l, ptr %.sroa.9.0..sroa_idx68, align 4, !tbaa !9
-  %.sroa.12.sroa.6.0..sroa.12.0..sroa_idx73.sroa_idx = getelementptr i8, ptr %i.ba, i64 36
+  %.sroa.12.sroa.6.0..sroa.12.0..sroa_idx73.sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 36
   store i8 %.sroa.12.sroa.6.0.copyload, ptr %.sroa.12.sroa.6.0..sroa.12.0..sroa_idx73.sroa_idx, align 4, !tbaa !29
-  %.sroa.12.sroa.8.0..sroa.12.0..sroa_idx73.sroa_idx = getelementptr i8, ptr %i.ba, i64 37
+  %.sroa.12.sroa.8.0..sroa.12.0..sroa_idx73.sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 37
   store i8 %.sroa.12.sroa.8.0.copyload, ptr %.sroa.12.sroa.8.0..sroa.12.0..sroa_idx73.sroa_idx, align 1, !tbaa !29
-  %.sroa.13.0..sroa_idx77 = getelementptr i8, ptr %i.ba, i64 38
+  %.sroa.13.0..sroa_idx77 = getelementptr inbounds nuw i8, ptr %12, i64 38
   store i8 %.sroa.13.0.copyload, ptr %.sroa.13.0..sroa_idx77, align 2, !tbaa !29
-  %.sroa.14.0..sroa_idx83 = getelementptr i8, ptr %i.ba, i64 39
+  %.sroa.14.0..sroa_idx83 = getelementptr inbounds nuw i8, ptr %12, i64 39
   store i8 %.sroa.14.0.copyload, ptr %.sroa.14.0..sroa_idx83, align 1, !tbaa !29
-  %i.bc = add nsw i32 %.0136177, 2
+  %i.bc = add nuw nsw i32 %.0136177, 2
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.e, %bb.g, %bb.f, %bb.c

@@ -205,8 +205,8 @@ bb.j:                                             ; preds = %bb.h
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.af, %bb.j
-  %.sroa.018.0.i = phi i64 [ 0, %bb.j ], [ %.sroa.018.2.i, %bb.af ] ; 3 uses
-  %.sroa.016.0.i = phi i64 [ 0, %bb.j ], [ %.sroa.016.1.i, %bb.af ] ; 2 uses
+  %.sroa.018.0.i = phi i64 [ 0, %bb.j ], [ %.sroa.018.2.i, %bb.af ] ; 5 uses
+  %.sroa.016.0.i = phi i64 [ 0, %bb.j ], [ %.sroa.016.1.i, %bb.af ] ; 3 uses
   %i.bd = invoke noundef i32 @_RNvNtNtCsifUeDn7Bu1H_3nix3sys6socket7connect(i32 noundef %i.am, ptr noundef nonnull %i.t, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(56) @112)
           to label %bb.l unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !39 ; 5 uses
 
@@ -247,10 +247,11 @@ bb.n:                                             ; preds = %bb.l
   %i.bm = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.bn = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.bo = getelementptr inbounds nuw i8, ptr %i.b, i64 32
+  %umax.i = call i64 @llvm.umax.i64(i64 %.sroa.018.0.i, i64 19)
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.t, %bb.n
-  %.sroa.018.1.i = phi i64 [ %.sroa.018.0.i, %bb.n ], [ %i.bt, %bb.t ]
+  %.sroa.018.1.i = phi i64 [ %.sroa.018.0.i, %bb.n ], [ %i.bt, %bb.t ] ; 2 uses
   invoke void @_RINvNtNtCsifUeDn7Bu1H_3nix3sys6socket7sendmsgNtNtB2_4addr8UnixAddrECskeugdADtBsi_12pingora_core(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %0, i32 noundef %i.am, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) %i.g, i64 noundef 1, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) %i.f, i64 noundef 1, i32 noundef 0, ptr noalias nofree noundef readonly align 2 captures(address, read_provenance) dereferenceable_or_null(112) null)
           to label %bb.p unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !37
 
@@ -268,12 +269,12 @@ bb.p:                                             ; preds = %bb.o
   br label %bb.y
 
 bb.q:                                             ; preds = %bb.p
-  %i.bt = add i64 %.sroa.018.1.i, 1               ; 2 uses
-  %4 = icmp ugt i64 %i.bt, 19
+  %i.bt = add i64 %.sroa.018.1.i, 1
+  %exitcond.i = icmp eq i64 %.sroa.018.1.i, %umax.i
   %i.bu = load atomic i64, ptr @_RNvCsdYyxaOYRLxS_3log20MAX_LOG_LEVEL_FILTER monotonic, align 8, !noalias !38 ; 3 uses
   %i.bv = icmp ult i64 %i.bu, 6
   call void @llvm.assume(i1 %i.bv)
-  br i1 %4, label %bb.v, label %bb.r
+  br i1 %exitcond.i, label %bb.v, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   %i.bw = icmp samesign ugt i64 %i.bu, 1
@@ -332,16 +333,16 @@ bb.y:                                             ; preds = %bb.aj, %.loopexit82
           to label %bb.au unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !40 ; 2 uses
 
 bb.z:                                             ; preds = %bb.m, %bb.m, %bb.m
-  %i.cc = add i64 %.sroa.016.0.i, 1               ; 2 uses
-  %i.cd = icmp ugt i64 %i.cc, 5
+  %i.cc = add nuw nsw i64 %.sroa.016.0.i, 1
+  %i.cd = icmp ugt i64 %.sroa.016.0.i, 4
   %i.ce = load atomic i64, ptr @_RNvCsdYyxaOYRLxS_3log20MAX_LOG_LEVEL_FILTER monotonic, align 8, !noalias !38 ; 3 uses
   %i.cf = icmp ult i64 %i.ce, 6
   call void @llvm.assume(i1 %i.cf)
   br i1 %i.cd, label %bb.ag, label %bb.ab
 
 bb.aa:                                            ; preds = %bb.m
-  %i.cg = add i64 %.sroa.018.0.i, 1               ; 2 uses
-  %i.ch = icmp ugt i64 %i.cg, 19
+  %i.cg = add nuw nsw i64 %.sroa.018.0.i, 1
+  %i.ch = icmp ugt i64 %.sroa.018.0.i, 18
   %i.ci = load atomic i64, ptr @_RNvCsdYyxaOYRLxS_3log20MAX_LOG_LEVEL_FILTER monotonic, align 8, !noalias !38 ; 3 uses
   %i.cj = icmp ult i64 %i.ci, 6
   call void @llvm.assume(i1 %i.cj)
@@ -744,7 +745,7 @@ bb.h:                                             ; preds = %bb.g
 
 .lr.ph.i:                                         ; preds = %._crit_edge370, %.backedge.i
   %i.ah = phi i64 [ %i.cc, %.backedge.i ], [ %i.af, %._crit_edge370 ]
-  %.sroa.05.047.i = phi i32 [ %.sroa.05.0.be.i, %.backedge.i ], [ 0, %._crit_edge370 ] ; 5 uses
+  %.sroa.05.047.i = phi i32 [ %.sroa.05.0.be.i, %.backedge.i ], [ 0, %._crit_edge370 ] ; 6 uses
   %i.ai = getelementptr inbounds nuw [8 x i8], ptr %i.k, i64 %i.ah ; 3 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 4
   %i.ak = load i16, ptr %i.aj, align 4, !alias.scope !1153, !noundef !4 ; 2 uses
@@ -762,7 +763,7 @@ bb.h:                                             ; preds = %bb.g
   unreachable
 
 bb.i:                                             ; preds = %.lr.ph.i
-  %i.ap = add i32 %.sroa.05.047.i, 1              ; 4 uses
+  %i.ap = add nuw i32 %.sroa.05.047.i, 1          ; 3 uses
   %i.aq = icmp sgt i32 %i.ap, 14
   br i1 %i.aq, label %.thread231, label %bb.n
 
@@ -903,7 +904,7 @@ bb.m:                                             ; preds = %bb.j
 
 bb.n:                                             ; preds = %bb.i
   %i.ce = sext i32 %i.ap to i64                   ; 2 uses
-  %i.cf = icmp ult i32 %i.ap, 16
+  %i.cf = icmp ult i32 %.sroa.05.047.i, 15
   br i1 %i.cf, label %bb.o, label %._crit_edge.i.invoke
 
 bb.o:                                             ; preds = %bb.n
@@ -1306,13 +1307,13 @@ declare void @llvm.experimental.noalias.scope.decl(metadata) #19
 declare i64 @llvm.umin.i64(i64, i64) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #13
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i8 @llvm.umax.i8(i8, i8) #13
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umax.i32(i32, i32) #13

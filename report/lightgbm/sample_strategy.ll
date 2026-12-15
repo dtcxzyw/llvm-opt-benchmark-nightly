@@ -204,12 +204,12 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.new
   br i1 %niter160.ncmp.1, label %._crit_edge106.loopexit.unr-lcssa, label %bb.d, !llvm.loop !199
 
 bb.e:                                             ; preds = %._crit_edge106
-  %i.dg = add nsw i32 %.080110, 1
-  %7 = sext i32 %.080110 to i64
-  %i.dh = getelementptr inbounds [4 x i8], ptr %3, i64 %7
+  %i.dg = add nuw nsw i32 %.080110, 1
+  %7 = zext nneg i32 %.080110 to i64
+  %i.dh = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %7
   %i.di = trunc nsw i64 %i.by to i32
   store i32 %i.di, ptr %i.dh, align 4, !tbaa !145
-  %i.dj = add nsw i32 %.076112, 1
+  %i.dj = add nuw nsw i32 %.076112, 1
   br label %.loopexit
 
 bb.f:                                             ; preds = %._crit_edge106
@@ -230,7 +230,7 @@ bb.f:                                             ; preds = %._crit_edge106
   %.neg = sub i32 %i.ac, %.080110
   %i.dx = add i32 %.neg, %.076112
   %i.dy = sitofp i32 %i.dx to double
-  %i.dz = add i32 %2, %.076112
+  %i.dz = add nuw i32 %2, %.076112
   %i.ea = trunc i64 %indvars.iv134 to i32
   %i.eb = add i32 %.sroa.speculated, %i.ea
   %i.ec = sub i32 %i.dz, %i.eb
@@ -241,9 +241,9 @@ bb.f:                                             ; preds = %._crit_edge106
   br i1 %i.eg, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
-  %i.eh = add nsw i32 %.080110, 1                 ; 4 uses
-  %8 = sext i32 %.080110 to i64
-  %i.ei = getelementptr inbounds [4 x i8], ptr %3, i64 %8
+  %i.eh = add nuw nsw i32 %.080110, 1             ; 4 uses
+  %8 = zext nneg i32 %.080110 to i64
+  %i.ei = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %8
   store i32 %i.dl, ptr %i.ei, align 4, !tbaa !145
   %i.ej = load i32, ptr %i.bp, align 8, !tbaa !59 ; 3 uses
   %i.ek = icmp sgt i32 %i.ej, 0
@@ -646,19 +646,20 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.ao, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e, %.split.i.i
-  %i.ap = add nsw i32 %.02428.i.i, 1
+  %i.ap = add nuw nsw i32 %.02428.i.i, 1
+  %6 = zext nneg i32 %.02428.i.i to i64
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e, %.split.i.i
   %i.aq = add nsw i32 %.02329.i.i, -1             ; 2 uses
+  %7 = sext i32 %i.aq to i64
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  %.sink.i.i = phi i32 [ %i.aq, %bb.g ], [ %.02428.i.i, %bb.f ]
+  %.sink33.i.i = phi i64 [ %7, %bb.g ], [ %6, %bb.f ]
   %.125.i.i = phi i32 [ %.02428.i.i, %bb.g ], [ %i.ap, %bb.f ] ; 2 uses
   %.1.i.i = phi i32 [ %i.aq, %bb.g ], [ %.02329.i.i, %bb.f ]
-  %6 = sext i32 %.sink.i.i to i64
-  %i.ar = getelementptr inbounds [4 x i8], ptr %i.c, i64 %6
+  %i.ar = getelementptr inbounds [4 x i8], ptr %i.c, i64 %.sink33.i.i
   store i32 %i.z, ptr %i.ar, align 4, !tbaa !145
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
   %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i, %wide.trip.count.i.i
@@ -697,12 +698,13 @@ bb.j:                                             ; preds = %bb.j, %.preheader.i
   %i.bl = fpext float %i.bk to double
   %i.bm = fcmp ogt double %i.ay, %i.bl            ; 3 uses
   %i.bn = add nsw i32 %.01622.i.i, -1             ; 2 uses
-  %.sink.i7.i = select i1 %i.bm, i32 %.01721.i.i, i32 %i.bn
+  %8 = sext i32 %i.bn to i64
+  %9 = zext nneg i32 %.01721.i.i to i64
+  %.sink25.i.i = select i1 %i.bm, i64 %9, i64 %8
   %i.bo = zext i1 %i.bm to i32
   %.118.i.i = add nuw nsw i32 %.01721.i.i, %i.bo  ; 2 uses
   %.1.i8.i = select i1 %i.bm, i32 %.01622.i.i, i32 %i.bn
-  %7 = sext i32 %.sink.i7.i to i64
-  %i.bp = getelementptr inbounds [4 x i8], ptr %i.c, i64 %7
+  %i.bp = getelementptr inbounds [4 x i8], ptr %i.c, i64 %.sink25.i.i
   store i32 %i.az, ptr %i.bp, align 4, !tbaa !145
   %i.bq = add nuw nsw i32 %.023.i.i, 1            ; 2 uses
   %exitcond.not.i9.i = icmp eq i32 %i.bq, %i.b
@@ -753,12 +755,13 @@ bb.b:                                             ; preds = %bb.b, %.preheader.i
   %i.y = fpext float %i.x to double
   %i.z = fcmp ogt double %i.l, %i.y               ; 3 uses
   %i.aa = add nsw i32 %.01622.i.i.i.i, -1         ; 2 uses
-  %.sink.i.i.i.i = select i1 %i.z, i32 %.01721.i.i.i.i, i32 %i.aa
+  %6 = sext i32 %i.aa to i64
+  %7 = zext nneg i32 %.01721.i.i.i.i to i64
+  %.sink25.i.i.i.i = select i1 %i.z, i64 %7, i64 %6
   %i.ab = zext i1 %i.z to i32
   %.118.i.i.i.i = add nuw nsw i32 %.01721.i.i.i.i, %i.ab ; 2 uses
   %.1.i.i.i.i = select i1 %i.z, i32 %.01622.i.i.i.i, i32 %i.aa
-  %6 = sext i32 %.sink.i.i.i.i to i64
-  %i.ac = getelementptr inbounds [4 x i8], ptr %i.c, i64 %6
+  %i.ac = getelementptr inbounds [4 x i8], ptr %i.c, i64 %.sink25.i.i.i.i
   store i32 %i.m, ptr %i.ac, align 4, !tbaa !145
   %i.ad = add nuw nsw i32 %.023.i.i.i.i, 1        ; 2 uses
   %exitcond.not.i.i.i.i = icmp eq i32 %i.ad, %i.b

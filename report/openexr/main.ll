@@ -98,7 +98,7 @@ bb.b:                                             ; preds = %bb.a
   br label %_ZNSolsEPFRSoS_E.exit234.thread
 
 sub_0:                                            ; preds = %.preheader, %bb.au
-  %.0144547 = phi i32 [ 1, %.preheader ], [ %i.fs, %bb.au ] ; 7 uses
+  %.0144547 = phi i32 [ 1, %.preheader ], [ %i.fs, %bb.au ] ; 12 uses
   %.0147546 = phi i1 [ false, %.preheader ], [ %.1148, %bb.au ] ; 15 uses
   %.0149545 = phi i1 [ false, %.preheader ], [ %.1150, %bb.au ] ; 15 uses
   %.0151544 = phi i32 [ 5, %.preheader ], [ %.1152, %bb.au ] ; 15 uses
@@ -116,7 +116,7 @@ sub_0:                                            ; preds = %.preheader, %bb.au
   %.0175532 = phi ptr [ null, %.preheader ], [ %.2177, %bb.au ] ; 16 uses
   %.0178531 = phi ptr [ null, %.preheader ], [ %.2180, %bb.au ] ; 17 uses
   %i.g = zext nneg i32 %.0144547 to i64
-  %i.h = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.g ; 9 uses
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.g
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !22   ; 35 uses
   %i.j = load i8, ptr %i.i, align 1
   %.not548 = icmp eq i8 %i.j, 45                  ; 2 uses
@@ -220,7 +220,9 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.bn
 
 bb.g:                                             ; preds = %bb.d
-  %i.ap = getelementptr i8, ptr %i.h, i64 8
+  %7 = zext nneg i32 %.0144547 to i64
+  %8 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %7
+  %i.ap = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !22
   %i.ar = call i64 @__isoc23_strtol(ptr noundef %i.aq, ptr noundef null, i32 noundef 0) #16
   %i.as = trunc i64 %i.ar to i32                  ; 2 uses
@@ -268,10 +270,12 @@ bb.l:                                             ; preds = %bb.k
   br label %bb.bn
 
 bb.m:                                             ; preds = %bb.j
-  %i.be = getelementptr i8, ptr %i.h, i64 8
+  %9 = zext nneg i32 %.0144547 to i64
+  %10 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %9 ; 2 uses
+  %i.be = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.bf = load ptr, ptr %i.be, align 8, !tbaa !22
   %i.bg = call double @strtod(ptr noundef captures(none) %i.bf, ptr noundef null) #16 ; 2 uses
-  %i.bh = getelementptr i8, ptr %i.h, i64 16
+  %i.bh = getelementptr inbounds nuw i8, ptr %10, i64 16
   %i.bi = load ptr, ptr %i.bh, align 8, !tbaa !22
   %i.bj = call i64 @__isoc23_strtol(ptr noundef %i.bi, ptr noundef null, i32 noundef 0) #16
   %i.bk = fcmp olt double %i.bg, f0xB690000000000000
@@ -348,11 +352,13 @@ bb.u:                                             ; preds = %bb.t
   br label %bb.bn
 
 bb.v:                                             ; preds = %bb.s
-  %i.cf = getelementptr i8, ptr %i.h, i64 8
+  %11 = zext nneg i32 %.0144547 to i64
+  %12 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %11 ; 2 uses
+  %i.cf = getelementptr inbounds nuw i8, ptr %12, i64 8
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !22
   %i.ch = call i64 @__isoc23_strtol(ptr noundef %i.cg, ptr noundef null, i32 noundef 0) #16
   %i.ci = trunc i64 %i.ch to i32                  ; 2 uses
-  %i.cj = getelementptr i8, ptr %i.h, i64 16
+  %i.cj = getelementptr inbounds nuw i8, ptr %12, i64 16
   %i.ck = load ptr, ptr %i.cj, align 8, !tbaa !22
   %i.cl = call i64 @__isoc23_strtol(ptr noundef %i.ck, ptr noundef null, i32 noundef 0) #16
   %i.cm = trunc i64 %i.cl to i32                  ; 2 uses
@@ -402,10 +408,12 @@ bb.aa:                                            ; preds = %bb.z
   br label %bb.bn
 
 bb.ab:                                            ; preds = %bb.y
-  %i.cz = getelementptr i8, ptr %i.h, i64 8
+  %13 = zext nneg i32 %.0144547 to i64
+  %14 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %13 ; 2 uses
+  %i.cz = getelementptr inbounds nuw i8, ptr %14, i64 8
   %i.da = load ptr, ptr %i.cz, align 8, !tbaa !22
   %i.db = call double @strtod(ptr noundef captures(none) %i.da, ptr noundef null) #16 ; 2 uses
-  %i.dc = getelementptr i8, ptr %i.h, i64 16
+  %i.dc = getelementptr inbounds nuw i8, ptr %14, i64 16
   %i.dd = load ptr, ptr %i.dc, align 8, !tbaa !22
   %i.de = call double @strtod(ptr noundef captures(none) %i.dd, ptr noundef null) #16 ; 2 uses
   %i.df = fcmp olt double %i.db, f0xB690000000000000
@@ -484,7 +492,9 @@ bb.ah:                                            ; preds = %bb.ag
 
 bb.ai:                                            ; preds = %bb.af
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
-  %i.ed = getelementptr i8, ptr %i.h, i64 8
+  %15 = zext nneg i32 %.0144547 to i64
+  %16 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %15
+  %i.ed = getelementptr inbounds nuw i8, ptr %16, i64 8
   %i.ee = load ptr, ptr %i.ed, align 8, !tbaa !22
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef %i.ee, ptr noundef nonnull align 1 dereferenceable(1) %3)

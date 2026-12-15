@@ -204,11 +204,11 @@ bb.s:                                             ; preds = %_ZNSt15_Deque_itera
   %.sroa.8.0 = phi ptr [ %i.cm, %.lr.ph ], [ %.sroa.8.1, %_ZNSt15_Deque_iteratorI16MeshUpdateResultRS0_PS0_EmIEl.exit.i34 ]
   %.sroa.062.0 = phi ptr [ %i.co, %.lr.ph ], [ %storemerge.i.i.i35, %_ZNSt15_Deque_iteratorI16MeshUpdateResultRS0_PS0_EmIEl.exit.i34 ] ; 4 uses
   %i.cr = phi ptr [ %i.cn, %.lr.ph ], [ %.sroa.463.1, %_ZNSt15_Deque_iteratorI16MeshUpdateResultRS0_PS0_EmIEl.exit.i34 ] ; 3 uses
-  %.018.i27 = phi ptr [ %i.cq, %.lr.ph ], [ %i.da, %_ZNSt15_Deque_iteratorI16MeshUpdateResultRS0_PS0_EmIEl.exit.i34 ] ; 2 uses
-  %.01617.i28 = phi i64 [ 6, %.lr.ph ], [ %i.fa, %_ZNSt15_Deque_iteratorI16MeshUpdateResultRS0_PS0_EmIEl.exit.i34 ] ; 2 uses
+  %.018.i27 = phi ptr [ %i.cq, %.lr.ph ], [ %9, %_ZNSt15_Deque_iteratorI16MeshUpdateResultRS0_PS0_EmIEl.exit.i34 ] ; 3 uses
+  %.01617.i28 = phi i64 [ 6, %.lr.ph ], [ %i.fa, %_ZNSt15_Deque_iteratorI16MeshUpdateResultRS0_PS0_EmIEl.exit.i34 ] ; 3 uses
   %i.cs = ptrtoint ptr %.sroa.062.0 to i64
   %i.ct = ptrtoint ptr %i.cr to i64
-  %i.cu = sub i64 %i.cs, %i.ct
+  %i.cu = sub i64 %i.cs, %i.ct                    ; 2 uses
   %i.cv = sdiv exact i64 %i.cu, 80                ; 2 uses
   %.not.i29 = icmp eq ptr %.sroa.062.0, %i.cr
   br i1 %.not.i29, label %bb.t, label %bb.u
@@ -217,21 +217,29 @@ bb.t:                                             ; preds = %bb.s
   %i.cw = getelementptr inbounds i8, ptr %.sroa.11.0, i64 -8
   %i.cx = load ptr, ptr %i.cw, align 8, !tbaa !224, !noalias !395
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cx, i64 480
-  br label %bb.u
+  %4 = tail call i64 @llvm.umin.i64(i64 %.01617.i28, i64 6) ; 2 uses
+  %5 = sub nsw i64 0, %4                          ; 2 uses
+  %6 = getelementptr inbounds [80 x i8], ptr %.018.i27, i64 %5
+  br label %.lr.ph.preheader.i
 
-bb.u:                                             ; preds = %bb.t, %bb.s
-  %.015.i30 = phi i64 [ 6, %bb.t ], [ %i.cv, %bb.s ] ; 2 uses
-  %.09.i31 = phi ptr [ %i.cy, %bb.t ], [ %.sroa.062.0, %bb.s ]
-  %.sroa.speculated.i32 = tail call i64 @llvm.smin.i64(i64 %.015.i30, i64 %.01617.i28) ; 4 uses
-  %i.cz = sub nsw i64 0, %.sroa.speculated.i32    ; 2 uses
-  %i.da = getelementptr inbounds [80 x i8], ptr %.018.i27, i64 %i.cz
-  %i.db = icmp sgt i64 %.015.i30, 0
-  br i1 %i.db, label %.lr.ph.i53, label %_ZNSt20__copy_move_backwardILb1ELb0ESt26random_access_iterator_tagE13__copy_move_bIP16MeshUpdateResultS4_EET0_T_S6_S5_.exit
+bb.u:                                             ; preds = %bb.s
+  %.sroa.speculated.i32 = tail call i64 @llvm.smin.i64(i64 %i.cv, i64 %.01617.i28) ; 3 uses
+  %i.cz = sub nsw i64 0, %.sroa.speculated.i32    ; 3 uses
+  %i.da = getelementptr inbounds [80 x i8], ptr %.018.i27, i64 %i.cz ; 2 uses
+  %i.db = icmp sgt i64 %i.cu, 0
+  br i1 %i.db, label %.lr.ph.preheader.i, label %_ZNSt20__copy_move_backwardILb1ELb0ESt26random_access_iterator_tagE13__copy_move_bIP16MeshUpdateResultS4_EET0_T_S6_S5_.exit
 
-.lr.ph.i53:                                       ; preds = %bb.u, %_ZN16MeshUpdateResultaSEOS_.exit.i
-  %.010.i = phi i64 [ %i.ek, %_ZN16MeshUpdateResultaSEOS_.exit.i ], [ %.sroa.speculated.i32, %bb.u ] ; 2 uses
-  %.069.i = phi ptr [ %i.dd, %_ZN16MeshUpdateResultaSEOS_.exit.i ], [ %.09.i31, %bb.u ] ; 8 uses
-  %.078.i = phi ptr [ %i.dc, %_ZN16MeshUpdateResultaSEOS_.exit.i ], [ %.018.i27, %bb.u ] ; 8 uses
+.lr.ph.preheader.i:                               ; preds = %bb.t, %bb.u
+  %7 = phi ptr [ %6, %bb.t ], [ %i.da, %bb.u ]
+  %8 = phi i64 [ %5, %bb.t ], [ %i.cz, %bb.u ]
+  %.sroa.speculated.i32103 = phi i64 [ %4, %bb.t ], [ %.sroa.speculated.i32, %bb.u ] ; 2 uses
+  %.09.i31101 = phi ptr [ %i.cy, %bb.t ], [ %.sroa.062.0, %bb.u ]
+  br label %.lr.ph.i53
+
+.lr.ph.i53:                                       ; preds = %_ZN16MeshUpdateResultaSEOS_.exit.i, %.lr.ph.preheader.i
+  %.010.i = phi i64 [ %i.ek, %_ZN16MeshUpdateResultaSEOS_.exit.i ], [ %.sroa.speculated.i32103, %.lr.ph.preheader.i ] ; 2 uses
+  %.069.i = phi ptr [ %i.dd, %_ZN16MeshUpdateResultaSEOS_.exit.i ], [ %.09.i31101, %.lr.ph.preheader.i ] ; 8 uses
+  %.078.i = phi ptr [ %i.dc, %_ZN16MeshUpdateResultaSEOS_.exit.i ], [ %.018.i27, %.lr.ph.preheader.i ] ; 8 uses
   %i.dc = getelementptr inbounds i8, ptr %.078.i, i64 -80 ; 2 uses
   %i.dd = getelementptr inbounds i8, ptr %.069.i, i64 -80 ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.dd, ptr noundef nonnull align 8 dereferenceable(80) %i.dc, i64 6, i1 false), !tbaa.struct !134, !noalias !395
@@ -307,7 +315,10 @@ _ZN16MeshUpdateResultaSEOS_.exit.i:               ; preds = %bb.w, %_ZNSt6vector
   br i1 %i.el, label %.lr.ph.i53, label %_ZNSt20__copy_move_backwardILb1ELb0ESt26random_access_iterator_tagE13__copy_move_bIP16MeshUpdateResultS4_EET0_T_S6_S5_.exit, !llvm.loop !4
 
 _ZNSt20__copy_move_backwardILb1ELb0ESt26random_access_iterator_tagE13__copy_move_bIP16MeshUpdateResultS4_EET0_T_S6_S5_.exit: ; preds = %_ZN16MeshUpdateResultaSEOS_.exit.i, %bb.u
-  %i.em = sub nsw i64 %i.cv, %.sroa.speculated.i32 ; 5 uses
+  %9 = phi ptr [ %i.da, %bb.u ], [ %7, %_ZN16MeshUpdateResultaSEOS_.exit.i ]
+  %10 = phi i64 [ %i.cz, %bb.u ], [ %8, %_ZN16MeshUpdateResultaSEOS_.exit.i ]
+  %.sroa.speculated.i32102 = phi i64 [ %.sroa.speculated.i32, %bb.u ], [ %.sroa.speculated.i32103, %_ZN16MeshUpdateResultaSEOS_.exit.i ] ; 2 uses
+  %i.em = sub nsw i64 %i.cv, %.sroa.speculated.i32102 ; 5 uses
   %i.en = icmp sgt i64 %i.em, -1
   br i1 %i.en, label %bb.x, label %bb.aa
 
@@ -316,7 +327,7 @@ bb.x:                                             ; preds = %_ZNSt20__copy_move_
   br i1 %i.eo, label %bb.y, label %bb.z
 
 bb.y:                                             ; preds = %bb.x
-  %i.ep = getelementptr inbounds [80 x i8], ptr %.sroa.062.0, i64 %i.cz
+  %i.ep = getelementptr inbounds [80 x i8], ptr %.sroa.062.0, i64 %10
   br label %_ZNSt15_Deque_iteratorI16MeshUpdateResultRS0_PS0_EmIEl.exit.i34
 
 bb.z:                                             ; preds = %bb.x
@@ -344,7 +355,7 @@ _ZNSt15_Deque_iteratorI16MeshUpdateResultRS0_PS0_EmIEl.exit.i34: ; preds = %bb.a
   %.sroa.8.1 = phi ptr [ %.sroa.8.0, %bb.y ], [ %i.ex, %bb.ab ] ; 4 uses
   %.sroa.463.1 = phi ptr [ %i.cr, %bb.y ], [ %i.ew, %bb.ab ] ; 4 uses
   %storemerge.i.i.i35 = phi ptr [ %i.ep, %bb.y ], [ %i.ez, %bb.ab ] ; 4 uses
-  %i.fa = sub nsw i64 %.01617.i28, %.sroa.speculated.i32 ; 2 uses
+  %i.fa = sub nsw i64 %.01617.i28, %.sroa.speculated.i32102 ; 2 uses
   %i.fb = icmp sgt i64 %i.fa, 0
   br i1 %i.fb, label %bb.s, label %_ZSt23__copy_move_backward_a1ILb1EP16MeshUpdateResultS0_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RS6_PS6_EE6__typeES4_S4_S9_.exit36, !llvm.loop !385
 

@@ -204,10 +204,11 @@ target_to_host_signal.exit:                       ; preds = %bb.a, %bb.d
   br i1 %or.cond, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %target_to_host_signal.exit
-  %i.f = add nsw i64 %indvars.iv, -1
-  %2 = load i64, ptr %1, align 8
-  %i.g = shl nuw i64 1, %i.f
-  %i.h = and i64 %2, %i.g
+  %.val = load i64, ptr %1, align 8
+  %i.f = add nuw nsw i64 %indvars.iv, 63
+  %2 = and i64 %i.f, 63
+  %i.g = shl nuw i64 1, %2
+  %i.h = and i64 %.val, %i.g
   %.not = icmp eq i64 %i.h, 0
   br i1 %.not, label %bb.d, label %bb.c
 
@@ -247,8 +248,9 @@ target_to_host_signal.exit.i:                     ; preds = %bb.c, %.critedge
   br i1 %or.cond.i, label %bb.c, label %bb.a
 
 bb.a:                                             ; preds = %target_to_host_signal.exit.i
-  %i.g = add nsw i64 %indvars.iv.i, -1
-  %i.h = shl nuw i64 1, %i.g
+  %i.g = add nuw nsw i64 %indvars.iv.i, 63
+  %2 = and i64 %i.g, 63
+  %i.h = shl nuw i64 1, %2
   %i.i = and i64 %i.h, %i.a
   %.not.i = icmp eq i64 %i.i, 0
   br i1 %.not.i, label %bb.c, label %bb.b
@@ -322,8 +324,9 @@ target_to_host_signal.exit.i.i:                   ; preds = %bb.d, %bb.a
   br i1 %or.cond.i.i, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %target_to_host_signal.exit.i.i
-  %i.g = add nsw i64 %indvars.iv.i.i, -1
-  %i.h = shl nuw i64 1, %i.g
+  %i.g = add nuw nsw i64 %indvars.iv.i.i, 63
+  %2 = and i64 %i.g, 63
+  %i.h = shl nuw i64 1, %2
   %i.i = and i64 %i.h, %i.a
   %.not.i.i = icmp eq i64 %i.i, 0
   br i1 %.not.i.i, label %bb.d, label %bb.c
@@ -726,7 +729,7 @@ bb.i:                                             ; preds = %bb.h
 }
 
 ; Function Attrs: nounwind sspstrong uwtable
-define internal fastcc void @handle_pending_signal(ptr noundef %0, i32 noundef %1, ptr noundef initializes((0, 4)) %2) unnamed_addr #1 {
+define internal fastcc void @handle_pending_signal(ptr noundef %0, i32 noundef range(i32 1, 0) %1, ptr noundef initializes((0, 4)) %2) unnamed_addr #1 {
 bb.a:
   %3 = alloca %struct.__sigset_t, align 8         ; 7 uses
   %4 = alloca %struct.target_siginfo, align 8     ; 5 uses
@@ -753,7 +756,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not2.i, label %trace_user_handle_signal.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.37, ptr noundef nonnull %0, i32 noundef %1) #15
+  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.37, ptr noundef nonnull %0, i32 noundef range(i32 1, 0) %1) #15
   br label %trace_user_handle_signal.exit
 
 trace_user_handle_signal.exit:                    ; preds = %bb.a, %bb.b, %bb.c, %bb.d
@@ -858,8 +861,9 @@ target_to_host_signal.exit.i.i:                   ; preds = %bb.t, %bb.q
   br i1 %or.cond.i.i, label %bb.t, label %bb.r
 
 bb.r:                                             ; preds = %target_to_host_signal.exit.i.i
-  %i.af = add nsw i64 %indvars.iv.i.i, -1
-  %i.ag = shl nuw i64 1, %i.af
+  %i.af = add nuw nsw i64 %indvars.iv.i.i, 63
+  %6 = and i64 %i.af, 63
+  %i.ag = shl nuw i64 1, %6
   %i.ah = and i64 %i.ag, %i.z
   %.not.i.i = icmp eq i64 %i.ah, 0
   br i1 %.not.i.i, label %bb.t, label %bb.s
@@ -990,8 +994,9 @@ target_to_host_signal.exit.i.i:                   ; preds = %bb.f, %bb.c
   br i1 %or.cond.i.i, label %bb.f, label %bb.d
 
 bb.d:                                             ; preds = %target_to_host_signal.exit.i.i
-  %i.l = add nsw i64 %indvars.iv.i.i, -1
-  %i.m = shl nuw i64 1, %i.l
+  %i.l = add nuw nsw i64 %indvars.iv.i.i, 63
+  %3 = and i64 %i.l, 63
+  %i.m = shl nuw i64 1, %3
   %i.n = and i64 %i.m, %i.f
   %.not.i.i = icmp eq i64 %i.n, 0
   br i1 %.not.i.i, label %bb.f, label %bb.e

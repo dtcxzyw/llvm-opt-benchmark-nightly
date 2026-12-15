@@ -202,7 +202,7 @@ bb.bw:                                            ; preds = %bb.bm
   %i.bax = fadd double %.lcssa2316, %i.baw
   store double %i.bax, ptr %i.bav, align 8, !tbaa !106
   store i32 %i.ayw, ptr %i.a, align 4, !tbaa !104
-  %i.bay = sext i32 %.0784 to i64
+  %i.bay = sext i32 %.0784 to i64                 ; 2 uses
   %i.baz = zext nneg i32 %i.amy to i64
   %smax1839 = tail call i32 @llvm.smax.i32(i32 %i.dh, i32 2)
   %i.bba = add nsw i32 %smax1839, -1
@@ -216,12 +216,12 @@ bb.bw:                                            ; preds = %bb.bm
   %indvars.iv1823 = add nuw nsw i32 %indvars.iv1823.in, 1 ; 2 uses
   %i.bbb = zext nneg i32 %indvars.iv1823 to i64
   %.not9101383 = icmp samesign ult i64 %indvars.iv1834, 2
-  %.pre2041 = mul nsw i64 %indvars.iv1834, %i.bay ; 4 uses
   br i1 %.not9101383, label %._crit_edge1387, label %.lr.ph1386
 
 .lr.ph1386:                                       ; preds = %.lr.ph1407
   %i.bbc = add nsw i64 %indvars.iv1832, -1
-  %invariant.gep2211 = getelementptr [8 x i8], ptr %4, i64 %.pre2041 ; 5 uses
+  %6 = mul nsw i64 %indvars.iv1834, %i.bay        ; 2 uses
+  %invariant.gep2211 = getelementptr [8 x i8], ptr %4, i64 %6 ; 5 uses
   %xtraiter2444 = and i64 %indvars.iv1832, 3      ; 3 uses
   %i.bbd = icmp ult i64 %i.bbc, 3
   br i1 %i.bbd, label %.epil.preheader2443, label %.lr.ph1386.new
@@ -318,10 +318,11 @@ bb.by:                                            ; preds = %bb.by, %.epil.prehe
   br label %._crit_edge1387
 
 ._crit_edge1387:                                  ; preds = %.lr.ph1407, %._crit_edge1387.loopexit
+  %.pre-phi2042 = phi i64 [ %6, %._crit_edge1387.loopexit ], [ %i.bay, %.lr.ph1407 ] ; 3 uses
   %.lcssa1382 = phi double [ %.lcssa2314, %._crit_edge1387.loopexit ], [ 0.000000e+00, %.lr.ph1407 ]
   %.42.lcssa = phi i32 [ %i.bcu, %._crit_edge1387.loopexit ], [ 0, %.lr.ph1407 ] ; 3 uses
   %i.bcv = sext i32 %.42.lcssa to i64
-  %i.bcw = getelementptr [8 x i8], ptr %4, i64 %.pre2041
+  %i.bcw = getelementptr [8 x i8], ptr %4, i64 %.pre-phi2042
   %i.bcx = getelementptr [8 x i8], ptr %i.bcw, i64 %i.bcv
   %i.bcy = load double, ptr %i.bcx, align 8, !tbaa !106 ; 3 uses
   %i.bcz = fcmp oge double %i.bcy, 0.000000e+00
@@ -331,7 +332,7 @@ bb.by:                                            ; preds = %bb.by, %.epil.prehe
   %i.bdd = getelementptr [8 x i8], ptr %5, i64 %indvars.iv1834
   %i.bde = getelementptr i8, ptr %i.bdd, i64 -8
   store double %i.bdc, ptr %i.bde, align 8, !tbaa !106
-  %i.bdf = getelementptr [8 x i8], ptr %4, i64 %.pre2041
+  %i.bdf = getelementptr [8 x i8], ptr %4, i64 %.pre-phi2042
   %i.bdg = sext i32 %.42.lcssa to i64
   %i.bdh = getelementptr [8 x i8], ptr %i.bdf, i64 %i.bdg
   %i.bdi = getelementptr i8, ptr %i.bdh, i64 8
@@ -346,7 +347,7 @@ bb.by:                                            ; preds = %bb.by, %.epil.prehe
 .lr.ph1396.preheader:                             ; preds = %._crit_edge1387
   %i.bdo = zext nneg i32 %.42.lcssa to i64
   %i.bdp = add nuw nsw i64 %i.bdo, 1
-  %invariant.gep2213 = getelementptr [8 x i8], ptr %4, i64 %.pre2041
+  %invariant.gep2213 = getelementptr [8 x i8], ptr %4, i64 %.pre-phi2042
   br label %.lr.ph1396
 
 .lr.ph1396:                                       ; preds = %.lr.ph1396.preheader, %.lr.ph1396

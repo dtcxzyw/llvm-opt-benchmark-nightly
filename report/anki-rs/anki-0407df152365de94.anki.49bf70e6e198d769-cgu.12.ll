@@ -205,9 +205,7 @@ bb.g:                                             ; preds = %.lr.ph
   br i1 %.not.i5.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hb760d4f0dda5a01fE.exit.thread.i.i", label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$6remove17hfbfdaf6d4b97a818E.exit.i", !prof !34
 
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hb760d4f0dda5a01fE.exit.thread.i.i": ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hb760d4f0dda5a01fE.exit.i.i", %bb.g
-  %i.ak = phi i64 [ %i.t, %bb.g ], [ %i.aj, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hb760d4f0dda5a01fE.exit.i.i" ] ; 2 uses
-  %3 = icmp samesign ult i64 %i.ak, 384307168202282326
-  call void @llvm.assume(i1 %3)
+  %i.ak = phi i64 [ %i.t, %bb.g ], [ %i.aj, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hb760d4f0dda5a01fE.exit.i.i" ]
   invoke void @"_ZN5alloc3vec16Vec$LT$T$C$A$GT$6remove13assert_failed17hdd0e456ceb323c6cE"(i64 noundef %i.aa, i64 noundef %i.ak, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @66) #37
           to label %.noexc unwind label %bb.h, !noalias !6162
 
@@ -610,9 +608,7 @@ bb.af:                                            ; preds = %.lr.ph73
   br i1 %.not.i5.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.thread.i.i", label %bb.ah, !prof !34
 
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.thread.i.i": ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i", %bb.af
-  %i.dh = phi i64 [ %i.cq, %bb.af ], [ %i.dg, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i" ] ; 2 uses
-  %2 = icmp samesign ult i64 %i.dh, 384307168202282326
-  call void @llvm.assume(i1 %2)
+  %i.dh = phi i64 [ %i.cq, %bb.af ], [ %i.dg, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i" ]
   invoke void @"_ZN5alloc3vec16Vec$LT$T$C$A$GT$6remove13assert_failed17hdd0e456ceb323c6cE"(i64 noundef %i.cx, i64 noundef %i.dh, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @119) #37
           to label %.noexc51 unwind label %bb.ag, !noalias !6726
 
@@ -785,9 +781,7 @@ bb.ax:                                            ; preds = %.lr.ph
   br i1 %.not.i5.i66, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.thread.i.i62", label %bb.az, !prof !34
 
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.thread.i.i62": ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i63", %bb.ax
-  %i.fd = phi i64 [ %i.em, %bb.ax ], [ %i.fc, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i63" ] ; 2 uses
-  %3 = icmp samesign ult i64 %i.fd, 384307168202282326
-  call void @llvm.assume(i1 %3)
+  %i.fd = phi i64 [ %i.em, %bb.ax ], [ %i.fc, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i63" ]
   invoke void @"_ZN5alloc3vec16Vec$LT$T$C$A$GT$6remove13assert_failed17hdd0e456ceb323c6cE"(i64 noundef %i.et, i64 noundef %i.fd, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @119) #37
           to label %.noexc70 unwind label %bb.ay, !noalias !6739
 
@@ -1190,9 +1184,7 @@ bb.af:                                            ; preds = %.lr.ph73
   br i1 %.not.i5.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.thread.i.i", label %bb.ah, !prof !34
 
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.thread.i.i": ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i", %bb.af
-  %i.dj = phi i64 [ %i.cs, %bb.af ], [ %i.di, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i" ] ; 2 uses
-  %2 = icmp samesign ult i64 %i.dj, 384307168202282326
-  call void @llvm.assume(i1 %2)
+  %i.dj = phi i64 [ %i.cs, %bb.af ], [ %i.di, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i" ]
   invoke void @"_ZN5alloc3vec16Vec$LT$T$C$A$GT$6remove13assert_failed17hdd0e456ceb323c6cE"(i64 noundef %i.cz, i64 noundef %i.dj, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @119) #37
           to label %.noexc66 unwind label %bb.ag, !noalias !6968
 
@@ -1386,9 +1378,7 @@ bb.ax:                                            ; preds = %.lr.ph
   br i1 %.not.i5.i81, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.thread.i.i77", label %bb.az, !prof !34
 
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.thread.i.i77": ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i78", %bb.ax
-  %i.fh = phi i64 [ %i.eq, %bb.ax ], [ %i.fg, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i78" ] ; 2 uses
-  %3 = icmp samesign ult i64 %i.fh, 384307168202282326
-  call void @llvm.assume(i1 %3)
+  %i.fh = phi i64 [ %i.eq, %bb.ax ], [ %i.fg, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$10try_remove17hf1204ea8ea824f02E.exit.i.i78" ]
   invoke void @"_ZN5alloc3vec16Vec$LT$T$C$A$GT$6remove13assert_failed17hdd0e456ceb323c6cE"(i64 noundef %i.ex, i64 noundef %i.fh, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @119) #37
           to label %.noexc85 unwind label %bb.ay, !noalias !6981
 

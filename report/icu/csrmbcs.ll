@@ -154,14 +154,14 @@ bb.b:                                             ; preds = %.split.us
   br i1 %.not48.us, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.i = add nsw i32 %.041.us, 1
+  %i.i = add nuw nsw i32 %.041.us, 1
   br label %_ZN6icu_78L12binarySearchEPKtit.exit.thread.us
 
 bb.d:                                             ; preds = %bb.b
   %i.j = load i32, ptr %4, align 4, !tbaa !9
   %i.k = icmp ugt i32 %i.j, 255
   %i.l = zext i1 %i.k to i32
-  %spec.select84 = add nsw i32 %.037.us, %i.l
+  %spec.select84 = add nuw nsw i32 %.037.us, %i.l
   br label %_ZN6icu_78L12binarySearchEPKtit.exit.thread.us
 
 _ZN6icu_78L12binarySearchEPKtit.exit.thread.us:   ; preds = %bb.d, %bb.c
@@ -195,14 +195,14 @@ bb.e:                                             ; preds = %.split.split.us
   br i1 %.not48.us69, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.u = add nsw i32 %.041.us65, 1
+  %i.u = add nuw nsw i32 %.041.us65, 1
   br label %_ZN6icu_78L12binarySearchEPKtit.exit.thread.us70
 
 bb.g:                                             ; preds = %bb.e
   %i.v = load i32, ptr %4, align 4, !tbaa !9
   %i.w = icmp ugt i32 %i.v, 255
   %i.x = zext i1 %i.w to i32
-  %spec.select85 = add nsw i32 %.037.us67, %i.x
+  %spec.select85 = add nuw nsw i32 %.037.us67, %i.x
   br label %_ZN6icu_78L12binarySearchEPKtit.exit.thread.us70
 
 _ZN6icu_78L12binarySearchEPKtit.exit.thread.us70: ; preds = %bb.g, %bb.f
@@ -233,7 +233,7 @@ bb.h:                                             ; preds = %.split.split
   br i1 %.not48, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.ag = add nsw i32 %.041, 1
+  %i.ag = add nuw nsw i32 %.041, 1
   br label %_ZN6icu_78L12binarySearchEPKtit.exit.thread
 
 bb.j:                                             ; preds = %bb.h
@@ -242,7 +242,7 @@ bb.j:                                             ; preds = %bb.h
   br i1 %i.ai, label %.lr.ph.preheader.i, label %_ZN6icu_78L12binarySearchEPKtit.exit.thread
 
 .lr.ph.preheader.i:                               ; preds = %bb.j
-  %i.aj = add nsw i32 %.037, 1                    ; 2 uses
+  %i.aj = add nuw nsw i32 %.037, 1                ; 2 uses
   %i.ak = trunc i32 %i.ah to i16                  ; 2 uses
   br label %.lr.ph.i
 
@@ -271,7 +271,7 @@ bb.k:                                             ; preds = %.lr.ph.i
 _ZN6icu_78L12binarySearchEPKtit.exit:             ; preds = %.lr.ph.i
   %i.at = icmp sgt i32 %.026.in.i.fr, -2
   %i.au = zext i1 %i.at to i32
-  %spec.select = add nsw i32 %.043, %i.au
+  %spec.select = add nuw nsw i32 %.043, %i.au
   br label %_ZN6icu_78L12binarySearchEPKtit.exit.thread
 
 _ZN6icu_78L12binarySearchEPKtit.exit.thread:      ; preds = %bb.k, %_ZN6icu_78L12binarySearchEPKtit.exit, %bb.j, %bb.i
@@ -285,12 +285,13 @@ _ZN6icu_78L12binarySearchEPKtit.exit.thread:      ; preds = %bb.k, %_ZN6icu_78L1
   br i1 %or.cond51, label %.split.split, label %.loopexit, !llvm.loop !21
 
 .split60.us.loopexit88:                           ; preds = %.split.split
-  %5 = sitofp i32 %.043 to double
+  %5 = uitofp nneg i32 %.043 to double
   %i.ax = fadd double %5, 1.000000e+00
+  %6 = call double @llvm.log.f64(double %i.ax)
   br label %.split60.us
 
 .split60.us:                                      ; preds = %.split.split.us, %.split.us, %.split60.us.loopexit88
-  %.us-phi = phi double [ 1.000000e+00, %.split.us ], [ %i.ax, %.split60.us.loopexit88 ], [ 1.000000e+00, %.split.split.us ]
+  %.us-phi = phi double [ 0.000000e+00, %.split.us ], [ %6, %.split60.us.loopexit88 ], [ 0.000000e+00, %.split.split.us ]
   %.us-phi61 = phi i32 [ %.041.us, %.split.us ], [ %.041, %.split60.us.loopexit88 ], [ %.041.us65, %.split.split.us ] ; 2 uses
   %.us-phi62 = phi i32 [ %.040.us, %.split.us ], [ %.040, %.split60.us.loopexit88 ], [ %.040.us66, %.split.split.us ]
   %.us-phi63 = phi i32 [ %.037.us, %.split.us ], [ %.037, %.split60.us.loopexit88 ], [ %.037.us67, %.split.split.us ] ; 5 uses
@@ -315,17 +316,16 @@ bb.n:                                             ; preds = %bb.m
   br i1 %.not49, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
-  %reass.sub = sub i32 %.us-phi63, %i.bc
+  %reass.sub = sub nsw i32 %.us-phi63, %i.bc
   %i.be = add i32 %reass.sub, 30
   br label %bb.q
 
 bb.p:                                             ; preds = %bb.n
-  %6 = sitofp i32 %.us-phi63 to double
-  %i.bf = fmul nnan double %6, 2.500000e-01
+  %7 = uitofp nneg i32 %.us-phi63 to double
+  %i.bf = fmul nnan double %7, 2.500000e-01
   %i.bg = call double @log(double noundef %i.bf) #12
   %i.bh = fdiv double 9.000000e+01, %i.bg
-  %7 = call double @log(double noundef %.us-phi) #12
-  %i.bi = call double @llvm.fmuladd.f64(double %7, double %i.bh, double 1.000000e+01)
+  %i.bi = call double @llvm.fmuladd.f64(double %.us-phi, double %i.bh, double 1.000000e+01)
   %i.bj = fptosi double %i.bi to i32
   br label %bb.q
 
@@ -726,6 +726,9 @@ bb.a:
 }
 
 declare void @__cxa_pure_virtual() unnamed_addr
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare double @llvm.log.f64(double) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #9

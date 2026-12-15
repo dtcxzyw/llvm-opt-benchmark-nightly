@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %.lr.ph132
 .lr.ph132:                                        ; preds = %bb.k, %bb.l
   %.0.in.i51130 = phi i32 [ %.0.i52, %bb.l ], [ -1, %bb.k ] ; 2 uses
   %.0.i52 = add nsw i32 %.0.in.i51130, 1          ; 3 uses
-  %i.bu = zext i32 %.0.i52 to i64
+  %i.bu = zext nneg i32 %.0.i52 to i64
   %i.bv = getelementptr inbounds nuw i8, ptr %i.bt, i64 %i.bu
   %i.bw = load i8, ptr %i.bv, align 1, !tbaa !90, !range !47, !noundef !19
   %i.bx = trunc nuw i8 %i.bw to i1
@@ -214,11 +214,9 @@ bb.l:                                             ; preds = %.lr.ph132
   br label %_ZN11upolynomial39factorization_combination_iterator_baseINS_12core_manager7factorsEE4findEii.exit55, !llvm.loop !141
 
 _ZN11upolynomial39factorization_combination_iterator_baseINS_12core_manager7factorsEE4findEii.exit55: ; preds = %bb.l, %._ZN11upolynomial39factorization_combination_iterator_baseINS_12core_manager7factorsEE4findEii.exit55_crit_edge134, %bb.k
-  %.0.lcssa.i53 = phi i32 [ %smax.i50, %bb.k ], [ %.0.i52, %._ZN11upolynomial39factorization_combination_iterator_baseINS_12core_manager7factorsEE4findEii.exit55_crit_edge134 ], [ %smax.i50, %bb.l ] ; 3 uses
-  %2 = icmp eq i32 %.0.lcssa.i53, %.0.i.i
-  %i.by = icmp eq i32 %.0.lcssa.i53, -1
-  %3 = or i1 %2, %i.by
-  br i1 %3, label %.thread63, label %bb.m
+  %.0.lcssa.i53 = phi i32 [ %smax.i50, %bb.k ], [ %.0.i52, %._ZN11upolynomial39factorization_combination_iterator_baseINS_12core_manager7factorsEE4findEii.exit55_crit_edge134 ], [ %smax.i50, %bb.l ] ; 2 uses
+  %i.by = icmp eq i32 %.0.lcssa.i53, %.0.i.i
+  br i1 %i.by, label %.thread63, label %bb.m
 
 bb.m:                                             ; preds = %_ZN11upolynomial39factorization_combination_iterator_baseINS_12core_manager7factorsEE4findEii.exit55
   store i32 %.0.lcssa.i53, ptr %i.bs, align 4, !tbaa !37

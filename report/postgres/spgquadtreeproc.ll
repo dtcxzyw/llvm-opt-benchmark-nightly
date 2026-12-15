@@ -204,7 +204,7 @@ bb.u:                                             ; preds = %bb.t
   %i.eh = load ptr, ptr @CurrentMemoryContext, align 8
   store ptr %i.eg, ptr @CurrentMemoryContext, align 8
   %i.ei = call ptr @palloc(i64 noundef 32) #5     ; 14 uses
-  switch i32 %.3134, label %getQuadrantArea.exit [
+  switch i32 %.3134, label %default.unreachable25.i [
     i32 1, label %bb.v
     i32 2, label %bb.w
     i32 3, label %bb.x
@@ -251,7 +251,10 @@ bb.y:                                             ; preds = %bb.u
   store double %i.ex, ptr %i.ey, align 8
   br label %getQuadrantArea.exit
 
-getQuadrantArea.exit:                             ; preds = %bb.u, %bb.v, %bb.w, %bb.x, %bb.y
+default.unreachable25.i:                          ; preds = %bb.u
+  unreachable
+
+getQuadrantArea.exit:                             ; preds = %bb.v, %bb.w, %bb.x, %bb.y
   store ptr %i.eh, ptr @CurrentMemoryContext, align 8
   %i.ez = load ptr, ptr %i.du, align 8
   %i.fa = load i32, ptr %i.f, align 8

@@ -202,15 +202,15 @@ bb.cz:                                            ; preds = %bb.cs
   store ptr %i.po, ptr %21, align 8, !tbaa !59
   store i64 0, ptr %i.pp, align 8, !tbaa !62
   store i8 0, ptr %i.po, align 8, !tbaa !12
+  %25 = zext i32 %.084.i to i64
   br label %_ZN4llvmplERKNS_5TwineES2_.exit.i
 
 _ZN4llvmplERKNS_5TwineES2_.exit.i:                ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24.i, %bb.cz
-  %.1.i = phi i32 [ %.084.i, %bb.cz ], [ %25, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24.i ] ; 2 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24.i ], [ %25, %bb.cz ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #11
-  %25 = add nsw i32 %.1.i, 1                      ; 2 uses
-  %.sroa.0.0.insert.ext.i = zext i32 %.1.i to i64
-  %i.sm = inttoptr i64 %.sroa.0.0.insert.ext.i to ptr
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %i.sm = inttoptr i64 %indvars.iv to ptr
   store ptr %15, ptr %23, align 8, !tbaa !12, !alias.scope !137
   store ptr %i.sm, ptr %i.pq, align 8, !tbaa !12, !alias.scope !137
   store i8 4, ptr %i.pr, align 8, !tbaa !140, !alias.scope !137
@@ -308,6 +308,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24.i: ; preds = %_
 
 bb.df:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24.i
   %i.tn = getelementptr inbounds nuw [8 x i8], ptr %i.tj, i64 %i.tk
+  %26 = trunc nuw i64 %indvars.iv.next to i32
   %i.to = add i64 %i.tg, 9
   %i.tp = call noalias noundef nonnull ptr @_ZN4llvm15allocate_bufferEmm(i64 noundef %i.to, i64 noundef 8) #11 ; 3 uses
   %i.tq = getelementptr inbounds nuw i8, ptr %i.tp, i64 8 ; 2 uses
@@ -420,7 +421,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit27.i: ; preds = %b
   br label %bb.do
 
 bb.do:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit27.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
-  %.2.i = phi i32 [ %.084.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i ], [ %25, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit27.i ]
+  %.2.i = phi i32 [ %.084.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i ], [ %26, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit27.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #11
   %.sroa.0.0.copyload.i = load ptr, ptr %18, align 8 ; 2 uses
   %i.vd = load ptr, ptr %i.e, align 8, !tbaa !17

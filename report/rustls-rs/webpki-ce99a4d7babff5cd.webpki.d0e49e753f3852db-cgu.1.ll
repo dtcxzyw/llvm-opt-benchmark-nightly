@@ -204,7 +204,7 @@ _RNvXsw_NtCsj6eKBz9Db1c_4core6resultINtB5_6ResulthNtNtCs2XfPe3Xe4Zx_9untrusted6r
 .peel.next:                                       ; preds = %bb.i, %bb.o
   %.sroa.033.0 = phi i8 [ %.sroa.033.1, %bb.o ], [ 0, %bb.i ]
   %.sroa.032.0 = phi i1 [ %.sroa.032.1, %bb.o ], [ %.sroa.032.1.peel, %bb.i ] ; 2 uses
-  %.sroa.021.0 = phi i64 [ %.sroa.021.1, %bb.o ], [ %.sroa.021.1.peel, %bb.i ] ; 7 uses
+  %.sroa.021.0 = phi i64 [ %.sroa.021.1, %bb.o ], [ %.sroa.021.1.peel, %bb.i ] ; 10 uses
   %.sroa.017.1 = phi i32 [ %.sroa.017.2, %bb.o ], [ %.sroa.017.2.peel, %bb.i ] ; 5 uses
   %.sroa.049.3 = phi i64 [ %i.s, %bb.o ], [ %i.h, %bb.i ] ; 3 uses
   %exitcond.not = icmp eq i64 %.sroa.049.3, %umax
@@ -226,15 +226,14 @@ bb.k:                                             ; preds = %bb.j
   br i1 %or.cond6, label %bb.q, label %bb.p
 
 bb.l:                                             ; preds = %bb.j
-  %4 = icmp eq i64 %.sroa.021.0, 0
-  %i.v = add i64 %.sroa.021.0, 1                  ; 2 uses
-  %5 = icmp ugt i64 %i.v, 63
-  %or.cond71 = or i1 %4, %5
+  %i.v = add nuw nsw i64 %.sroa.021.0, 1
+  %4 = add nsw i64 %.sroa.021.0, -63
+  %or.cond71 = icmp ult i64 %4, -62
   br i1 %or.cond71, label %_RNvXsw_NtCsj6eKBz9Db1c_4core6resultINtB5_6ResulthNtNtCs2XfPe3Xe4Zx_9untrusted6reader10EndOfInputENtNtB7_3cmp9PartialEq2eqCshVVPy9isBpn_6webpki.exit87.thread, label %bb.o
 
 bb.m:                                             ; preds = %bb.j
-  %.old = add i64 %.sroa.021.0, 1                 ; 2 uses
-  %.old67 = icmp ugt i64 %.old, 63
+  %.old = add nuw nsw i64 %.sroa.021.0, 1
+  %.old67 = icmp ugt i64 %.sroa.021.0, 62
   br i1 %.old67, label %_RNvXsw_NtCsj6eKBz9Db1c_4core6resultINtB5_6ResulthNtNtCs2XfPe3Xe4Zx_9untrusted6reader10EndOfInputENtNtB7_3cmp9PartialEq2eqCshVVPy9isBpn_6webpki.exit87.thread, label %bb.o
 
 bb.n:                                             ; preds = %bb.j
@@ -256,16 +255,16 @@ bb.p:                                             ; preds = %bb.k
   %i.z = and i8 %i.t, -33
   %i.aa = add i8 %i.z, -91
   %or.cond63 = icmp ult i8 %i.aa, -26
-  %i.ab = add i64 %.sroa.021.0, 1                 ; 2 uses
-  %i.ac = icmp ugt i64 %i.ab, 63
+  %i.ab = add nuw nsw i64 %.sroa.021.0, 1
+  %i.ac = icmp ugt i64 %.sroa.021.0, 62
   %or.cond68 = select i1 %or.cond63, i1 true, i1 %i.ac
   br i1 %or.cond68, label %_RNvXsw_NtCsj6eKBz9Db1c_4core6resultINtB5_6ResulthNtNtCs2XfPe3Xe4Zx_9untrusted6reader10EndOfInputENtNtB7_3cmp9PartialEq2eqCshVVPy9isBpn_6webpki.exit87.thread, label %bb.o
 
 bb.q:                                             ; preds = %bb.k
   %i.ad = icmp eq i64 %.sroa.021.0, 0
   %spec.select = select i1 %i.ad, i1 true, i1 %.sroa.032.0
-  %i.ae = add i64 %.sroa.021.0, 1                 ; 2 uses
-  %i.af = icmp ugt i64 %i.ae, 63
+  %i.ae = add nuw nsw i64 %.sroa.021.0, 1
+  %i.af = icmp ugt i64 %.sroa.021.0, 62
   br i1 %i.af, label %_RNvXsw_NtCsj6eKBz9Db1c_4core6resultINtB5_6ResulthNtNtCs2XfPe3Xe4Zx_9untrusted6reader10EndOfInputENtNtB7_3cmp9PartialEq2eqCshVVPy9isBpn_6webpki.exit87.thread, label %bb.o
 
 .loopexit:                                        ; preds = %bb.o

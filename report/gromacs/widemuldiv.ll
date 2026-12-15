@@ -21,8 +21,8 @@ bb.a:
   %i.g = zext nneg i32 %2 to i64
   br label %.lr.ph.i
 
-.lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i
-  %indvars.iv.i = phi i64 [ 1, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %.lr.ph.i ] ; 2 uses
+.lr.ph.i:                                         ; preds = %.lr.ph.preheader.i, %.lr.ph.i
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.lr.ph.i ], [ 1, %.lr.ph.preheader.i ] ; 2 uses
   %i.h = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %indvars.iv.i ; 2 uses
   %i.i = load i32, ptr %i.h, align 4, !tbaa !9    ; 2 uses
   %i.j = add i32 %i.i, 1
@@ -40,7 +40,7 @@ largeint_add_gen.exit:                            ; preds = %.lr.ph.i, %bb.a
 ; Function Attrs: nounwind uwtable
 define void @Ptngc_largeint_mul(i32 noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef captures(none) %2, i32 noundef %3) local_unnamed_addr #1 {
 bb.a:
-  %i.a = sext i32 %3 to i64                       ; 3 uses
+  %i.a = sext i32 %3 to i64
   %i.b = shl nsw i64 %i.a, 2
   tail call void @llvm.memset.p0.i64(ptr align 4 %2, i8 0, i64 %i.b, i1 false)
   %i.c = add i32 %3, -1                           ; 2 uses
@@ -83,8 +83,9 @@ bb.b:                                             ; preds = %.lr.ph
   %i.s = icmp eq i32 %i.q, -1
   store i32 %i.r, ptr %i.p, align 4, !tbaa !9
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %4 = icmp slt i64 %indvars.iv.next.i, %i.a
-  %i.t = select i1 %4, i1 %i.s, i1 false
+  %4 = trunc nuw i64 %indvars.iv.next.i to i32
+  %5 = icmp sgt i32 %3, %4
+  %i.t = select i1 %5, i1 %i.s, i1 false
   br i1 %i.t, label %.lr.ph.i, label %largeint_add_gen.exit, !llvm.loop !0
 
 largeint_add_gen.exit:                            ; preds = %.lr.ph.i, %bb.b
@@ -112,8 +113,9 @@ largeint_add_gen.exit:                            ; preds = %.lr.ph.i, %bb.b
   %i.ah = icmp eq i32 %i.af, -1
   store i32 %i.ag, ptr %i.ae, align 4, !tbaa !9
   %indvars.iv.next.i30 = add nuw nsw i64 %indvars.iv.i29, 1 ; 2 uses
-  %5 = icmp slt i64 %indvars.iv.next.i30, %i.a
-  %i.ai = select i1 %5, i1 %i.ah, i1 false
+  %6 = trunc nuw i64 %indvars.iv.next.i30 to i32
+  %7 = icmp sgt i32 %3, %6
+  %i.ai = select i1 %7, i1 %i.ah, i1 false
   br i1 %i.ai, label %.lr.ph.i28, label %largeint_add_gen.exit31, !llvm.loop !0
 
 largeint_add_gen.exit31:                          ; preds = %.lr.ph.i28, %.lr.ph.largeint_add_gen.exit31_crit_edge, %largeint_add_gen.exit

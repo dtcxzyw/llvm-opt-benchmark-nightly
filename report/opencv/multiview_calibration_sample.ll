@@ -204,7 +204,7 @@ bb.bi:                                            ; preds = %bb.bl, %bb.bj
 
 bb.bj:                                            ; preds = %bb.bh, %bb.ax
   %.sroa.0688.1 = phi i32 [ %i.lx, %bb.bh ], [ %.sroa.0688.0742, %bb.ax ]
-  %i.lz = add nsw i32 %.081743, 1
+  %i.lz = add nuw nsw i32 %.081743, 1
   %i.ma = load i64, ptr %i.kw, align 8, !tbaa !24
   %i.mb = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %28, i64 noundef 0, i64 noundef %i.ma, ptr noundef nonnull @.str.15, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit unwind label %bb.bi ; 0 uses
@@ -607,12 +607,12 @@ bb.ee:                                            ; preds = %bb.eb, %bb.ea, %bb.
 
 bb.ef:                                            ; preds = %.lr.ph, %bb.ek
   %indvars.iv724 = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next725, %bb.ek ] ; 6 uses
-  %.0104662 = phi i32 [ 0, %.lr.ph ], [ %.1, %bb.ek ] ; 4 uses
+  %.0104662 = phi i32 [ 0, %.lr.ph ], [ %.1, %bb.ek ] ; 5 uses
   %i.vx = icmp slt i32 %.0104662, %i.vp
   br i1 %i.vx, label %bb.eg, label %bb.ej
 
 bb.eg:                                            ; preds = %bb.ef
-  %75 = sext i32 %.0104662 to i64                 ; 3 uses
+  %75 = zext nneg i32 %.0104662 to i64
   %i.vy = getelementptr inbounds nuw [4 x i8], ptr %i.vb, i64 %75
   %i.vz = load i32, ptr %i.vy, align 4, !tbaa !25
   %i.wa = zext i32 %i.vz to i64
@@ -621,7 +621,8 @@ bb.eg:                                            ; preds = %bb.ef
 
 bb.eh:                                            ; preds = %bb.eg
   %i.wc = load i64, ptr %i.le, align 8
-  %i.wd = mul i64 %i.wc, %75
+  %76 = zext nneg i32 %.0104662 to i64            ; 2 uses
+  %i.wd = mul i64 %i.wc, %76
   %.sink.idx.i = select i1 %i.vu, i64 0, i64 %i.wd
   %.sink.i312 = getelementptr inbounds nuw i8, ptr %i.vv, i64 %.sink.idx.i
   %i.we = load float, ptr %.sink.i312, align 4, !tbaa !36
@@ -631,7 +632,7 @@ bb.eh:                                            ; preds = %bb.eg
   %.sink.i314 = getelementptr inbounds nuw i8, ptr %i.vs, i64 %.sink.idx.i313
   store float %i.we, ptr %.sink.i314, align 4, !tbaa !36
   %i.wh = load i64, ptr %i.le, align 8
-  %i.wi = mul i64 %i.wh, %75
+  %i.wi = mul i64 %i.wh, %76
   %.sink.idx.i315 = select i1 %i.vu, i64 0, i64 %i.wi
   %.sink.i316 = getelementptr inbounds nuw i8, ptr %i.vv, i64 %.sink.idx.i315
   %i.wj = getelementptr inbounds nuw i8, ptr %.sink.i316, i64 4
@@ -642,7 +643,7 @@ bb.eh:                                            ; preds = %bb.eg
   %.sink.i318 = getelementptr inbounds nuw i8, ptr %i.vs, i64 %.sink.idx.i317
   %i.wn = getelementptr inbounds nuw i8, ptr %.sink.i318, i64 4
   store float %i.wk, ptr %i.wn, align 4, !tbaa !36
-  %i.wo = add nsw i32 %.0104662, 1
+  %i.wo = add nuw nsw i32 %.0104662, 1
   br label %bb.ek
 
 bb.ei:                                            ; preds = %bb.ec

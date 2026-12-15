@@ -204,8 +204,8 @@ default.unreachable:                              ; preds = %bb.l
   unreachable
 
 check_flag.exit116.thread:                        ; preds = %bb.v, %bb.s, %bb.q, %bb.o
-  %.158 = phi i32 [ 15, %bb.v ], [ 25, %bb.s ], [ 15, %bb.o ], [ 15, %bb.q ]
-  %.1 = phi ptr [ %i.lt, %bb.v ], [ %i.li, %bb.s ], [ %i.ki, %bb.o ], [ %i.kx, %bb.q ]
+  %.158 = phi i32 [ 25, %bb.s ], [ 15, %bb.q ], [ 15, %bb.o ], [ 15, %bb.v ]
+  %.1 = phi ptr [ %i.li, %bb.s ], [ %i.kx, %bb.q ], [ %i.ki, %bb.o ], [ %i.lt, %bb.v ]
   %i.mg = load ptr, ptr %i.a, align 8, !tbaa !38
   %i.mh = call i32 @KINSetPreconditioner(ptr noundef %i.mg, ptr noundef nonnull @PrecSetupBD, ptr noundef nonnull @PrecSolveBD) #10 ; 2 uses
   %i.mi = icmp slt i32 %i.mh, 0
@@ -608,14 +608,14 @@ begin_hunk_1_@PrecSolveBD:.preheader
 }
 
 ; Function Attrs: nofree nounwind uwtable
-define internal fastcc void @PrintHeader(i32 noundef %0, i32 noundef range(i32 -2147483648, 4) %1) unnamed_addr #5 {
+define internal fastcc void @PrintHeader(i32 noundef range(i32 15, 26) %0, i32 noundef range(i32 0, 4) %1) unnamed_addr #5 {
 bb.a:
   %puts = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.9) ; 0 uses
   %i.a = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.28, i32 noundef 5, i32 noundef 5) ; 0 uses
   %i.b = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.29, i32 noundef 6) ; 0 uses
   %i.c = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.30, i32 noundef 150) ; 0 uses
   %i.d = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.31, i32 noundef 0) ; 0 uses
-  switch i32 %1, label %bb.f [
+  switch i32 %1, label %default.unreachable12 [
     i32 0, label %bb.b
     i32 1, label %bb.c
     i32 2, label %bb.d
@@ -638,7 +638,10 @@ bb.e:                                             ; preds = %bb.a
   %i.h = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.35, i32 noundef %0, i32 noundef 2) ; 0 uses
   br label %bb.f
 
-bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
+default.unreachable12:                            ; preds = %bb.a
+  unreachable
+
+bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c, %bb.b
   %puts9 = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.10) ; 0 uses
   %puts10 = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.11) ; 0 uses
   %i.i = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.38, double noundef f0x3E7AD7F29ABCAF48, double noundef 1.000000e-13) ; 0 uses
@@ -702,7 +705,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @PrintFinalStats(ptr noundef %0, i32 noundef range(i32 -2147483648, 4) %1) unnamed_addr #0 {
+define internal fastcc void @PrintFinalStats(ptr noundef %0, i32 noundef range(i32 0, 4) %1) unnamed_addr #0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
@@ -799,8 +802,8 @@ check_flag.exit19:                                ; preds = %check_flag.exit17, 
   %i.aq = load i64, ptr %i.d, align 8, !tbaa !42
   %i.ar = load i64, ptr %i.f, align 8, !tbaa !42
   %i.as = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.56, i64 noundef %i.ap, i64 noundef %i.aq, i64 noundef %i.ar) ; 0 uses
-  %2 = icmp slt i32 %1, 3
-  br i1 %2, label %bb.i, label %bb.j
+  %.not = icmp eq i32 %1, 3
+  br i1 %.not, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %check_flag.exit19
   %puts7 = call i32 @puts(ptr nonnull dereferenceable(1) @str.15) ; 0 uses

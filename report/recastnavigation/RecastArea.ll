@@ -204,7 +204,7 @@ _ZN13rcScopedTimerD2Ev.exit:                      ; preds = %.loopexit, %bb.j
 declare float @llvm.fmuladd.f32(float, float, float) #4
 
 ; Function Attrs: nounwind uwtable
-define noundef range(i32 -2147483647, -2147483648) i32 @_Z12rcOffsetPolyPKfifPfi(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, float noundef %2, ptr nofree noundef writeonly captures(none) %3, i32 noundef %4) local_unnamed_addr #0 {
+define noundef range(i32 0, -2147483648) i32 @_Z12rcOffsetPolyPKfifPfi(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, float noundef %2, ptr nofree noundef writeonly captures(none) %3, i32 noundef %4) local_unnamed_addr #0 {
 bb.a:
   %.not101123 = icmp sgt i32 %1, 0
   br i1 %.not101123, label %.lr.ph, label %.thread
@@ -219,12 +219,12 @@ bb.b:                                             ; preds = %.lr.ph, %bb.i
   %.094124 = phi i32 [ 0, %.lr.ph ], [ %.296, %bb.i ] ; 5 uses
   %i.c = trunc nuw nsw i64 %indvars.iv to i32
   %i.d = add i32 %i.a, %i.c
-  %5 = srem i32 %i.d, %1
+  %5 = urem i32 %i.d, %1
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
   %.not136 = icmp eq i64 %indvars.iv.next, %i.b   ; 2 uses
-  %i.e = mul nsw i32 %5, 3
-  %6 = sext i32 %i.e to i64
-  %i.f = getelementptr inbounds [4 x i8], ptr %0, i64 %6 ; 2 uses
+  %i.e = mul nuw nsw i32 %5, 3
+  %6 = zext nneg i32 %i.e to i64
+  %i.f = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %6 ; 2 uses
   %.idx = mul nuw nsw i64 %indvars.iv, 12
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 %.idx ; 7 uses
   %i.h = mul i64 %indvars.iv.next, 3
@@ -305,7 +305,7 @@ _ZL16rcVsafeNormalizePf.exit102:                  ; preds = %_ZL16rcVsafeNormali
   br i1 %or.cond, label %bb.e, label %bb.g
 
 bb.e:                                             ; preds = %_ZL16rcVsafeNormalizePf.exit102
-  %i.bj = add nsw i32 %.094124, 2                 ; 2 uses
+  %i.bj = add nuw nsw i32 %.094124, 2             ; 2 uses
   %i.bk = icmp sgt i32 %i.bj, %4
   br i1 %i.bk, label %.thread, label %bb.f
 
@@ -317,29 +317,33 @@ bb.f:                                             ; preds = %bb.e
   %i.bp = load float, ptr %i.g, align 4, !tbaa !75
   %i.bq = tail call float @llvm.fmuladd.f32(float %.sroa.0112.0, float %i.bo, float %.sroa.13.0)
   %i.br = tail call float @llvm.fmuladd.f32(float %i.bq, float %2, float %i.bp)
-  %i.bs = mul nsw i32 %.094124, 3                 ; 2 uses
-  %7 = sext i32 %i.bs to i64
-  %i.bt = getelementptr inbounds [4 x i8], ptr %3, i64 %7 ; 3 uses
+  %i.bs = mul nsw i32 %.094124, 3                 ; 3 uses
+  %7 = zext nneg i32 %i.bs to i64
+  %i.bt = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %7
   store float %i.br, ptr %i.bt, align 4, !tbaa !75
   %i.bu = load float, ptr %i.o, align 4, !tbaa !75
-  %i.bv = getelementptr i8, ptr %i.bt, i64 4
+  %8 = zext nneg i32 %i.bs to i64
+  %9 = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %8 ; 2 uses
+  %i.bv = getelementptr inbounds nuw i8, ptr %9, i64 4
   store float %i.bu, ptr %i.bv, align 4, !tbaa !75
   %i.bw = load float, ptr %i.p, align 4, !tbaa !75
   %i.bx = fneg float %.sroa.0112.0
   %i.by = tail call float @llvm.fmuladd.f32(float %.sroa.13.0, float %i.bo, float %i.bx)
   %i.bz = tail call float @llvm.fmuladd.f32(float %i.by, float %2, float %i.bw)
-  %i.ca = getelementptr i8, ptr %i.bt, i64 8
+  %i.ca = getelementptr inbounds nuw i8, ptr %9, i64 8
   store float %i.bz, ptr %i.ca, align 4, !tbaa !75
   %i.cb = load float, ptr %i.g, align 4, !tbaa !75
   %i.cc = fneg float %.sroa.0.0                   ; 2 uses
   %i.cd = tail call float @llvm.fmuladd.f32(float %i.cc, float %i.bo, float %.sroa.14.0)
   %i.ce = tail call float @llvm.fmuladd.f32(float %i.cd, float %2, float %i.cb)
-  %i.cf = add i32 %i.bs, 3
-  %8 = sext i32 %i.cf to i64                      ; 2 uses
-  %i.cg = getelementptr inbounds [4 x i8], ptr %3, i64 %8 ; 2 uses
+  %i.cf = add nuw i32 %i.bs, 3                    ; 2 uses
+  %10 = zext nneg i32 %i.cf to i64
+  %i.cg = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %10
   store float %i.ce, ptr %i.cg, align 4, !tbaa !75
   %i.ch = load float, ptr %i.o, align 4, !tbaa !75
-  %i.ci = getelementptr i8, ptr %i.cg, i64 4
+  %11 = sext i32 %i.cf to i64                     ; 2 uses
+  %12 = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %11
+  %i.ci = getelementptr inbounds nuw i8, ptr %12, i64 4
   store float %i.ch, ptr %i.ci, align 4, !tbaa !75
   %i.cj = load float, ptr %i.p, align 4, !tbaa !75
   %i.ck = tail call float @llvm.fmuladd.f32(float %i.ar, float %i.bo, float %i.cc)
@@ -351,16 +355,18 @@ bb.g:                                             ; preds = %_ZL16rcVsafeNormali
   br i1 %.not, label %bb.h, label %.thread
 
 bb.h:                                             ; preds = %bb.g
-  %i.cm = add nsw i32 %.094124, 1
+  %i.cm = add nuw nsw i32 %.094124, 1
   %i.cn = load float, ptr %i.g, align 4, !tbaa !75
   %i.co = fneg float %.090
   %i.cp = tail call float @llvm.fmuladd.f32(float %i.co, float %2, float %i.cn)
-  %i.cq = mul nsw i32 %.094124, 3
-  %9 = sext i32 %i.cq to i64                      ; 2 uses
-  %i.cr = getelementptr inbounds [4 x i8], ptr %3, i64 %9 ; 2 uses
+  %i.cq = mul nsw i32 %.094124, 3                 ; 2 uses
+  %13 = zext nneg i32 %i.cq to i64
+  %i.cr = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %13
   store float %i.cp, ptr %i.cr, align 4, !tbaa !75
   %i.cs = load float, ptr %i.o, align 4, !tbaa !75
-  %i.ct = getelementptr i8, ptr %i.cr, i64 4
+  %14 = zext nneg i32 %i.cq to i64                ; 2 uses
+  %15 = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %14
+  %i.ct = getelementptr inbounds nuw i8, ptr %15, i64 4
   store float %i.cs, ptr %i.ct, align 4, !tbaa !75
   %i.cu = load float, ptr %i.p, align 4, !tbaa !75
   %i.cv = fneg float %.089
@@ -368,11 +374,11 @@ bb.h:                                             ; preds = %bb.g
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.f, %bb.h
-  %i.cx = phi i64 [ %8, %bb.f ], [ %9, %bb.h ]
+  %i.cx = phi i64 [ %11, %bb.f ], [ %14, %bb.h ]
   %.sink = phi float [ %i.cl, %bb.f ], [ %i.cw, %bb.h ]
   %.296 = phi i32 [ %i.bj, %bb.f ], [ %i.cm, %bb.h ] ; 2 uses
-  %i.cy = getelementptr inbounds [4 x i8], ptr %3, i64 %i.cx
-  %i.cz = getelementptr i8, ptr %i.cy, i64 8
+  %i.cy = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %i.cx
+  %i.cz = getelementptr inbounds nuw i8, ptr %i.cy, i64 8
   store float %.sink, ptr %i.cz, align 4, !tbaa !75
   br i1 %.not136, label %.thread, label %bb.b
 

@@ -61,8 +61,9 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !11
 
 ._crit_edge:                                      ; preds = %bb.b, %bb.a
+  %4 = zext i8 %3 to i32
   %i.ab = getelementptr i8, ptr %0, i64 8
-  %i.ac = zext i8 %3 to i64                       ; 2 uses
+  %i.ac = zext i8 %3 to i64
   %i.ad = getelementptr [16 x i8], ptr %i.ab, i64 %i.ac ; 2 uses
   %i.ae = getelementptr i8, ptr %1, i64 8
   %i.af = getelementptr i8, ptr %1, i64 4
@@ -70,8 +71,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.ah = lshr i32 %i.ag, 4
   %i.ai = and i32 %i.ah, 15
   %narrow.i26 = sub nuw nsw i32 16, %i.ai
-  %4 = zext nneg i32 %narrow.i26 to i64
-  %5 = mul nuw nsw i64 %4, %i.ac
+  %narrow2.i27 = mul nuw nsw i32 %narrow.i26, %4
+  %5 = zext nneg i32 %narrow2.i27 to i64
   %i.aj = getelementptr i8, ptr %i.ae, i64 %5
   %i.ak = and i32 %i.ag, 15
   %i.al = zext nneg i32 %i.ak to i64              ; 3 uses
@@ -359,7 +360,7 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %exitcond.14.not.i, label %ipv6_rpl_srh_calc_cmpri.exit, label %bb.ad, !llvm.loop !12
 
 ipv6_rpl_srh_calc_cmpri.exit:                     ; preds = %bb.c, %bb.d, %bb.f, %bb.h, %bb.j, %bb.l, %bb.n, %bb.p, %bb.r, %bb.t, %bb.v, %bb.x, %bb.z, %bb.ab, %bb.ad, %bb.ae, %bb.a
-  %.pre-phi = phi i64 [ 0, %bb.a ], [ %wide.trip.count.i, %bb.p ], [ %wide.trip.count.i, %bb.r ], [ %wide.trip.count.i, %bb.t ], [ %wide.trip.count.i, %bb.v ], [ %wide.trip.count.i, %bb.x ], [ %wide.trip.count.i, %bb.z ], [ %wide.trip.count.i, %bb.ab ], [ %wide.trip.count.i, %bb.ad ], [ %wide.trip.count.i, %bb.d ], [ %wide.trip.count.i, %bb.f ], [ %wide.trip.count.i, %bb.h ], [ %wide.trip.count.i, %bb.j ], [ %wide.trip.count.i, %bb.l ], [ %wide.trip.count.i, %bb.n ], [ %wide.trip.count.i, %bb.ae ], [ %wide.trip.count.i, %bb.c ] ; 3 uses
+  %.pre-phi = phi i64 [ 0, %bb.a ], [ %wide.trip.count.i, %bb.p ], [ %wide.trip.count.i, %bb.r ], [ %wide.trip.count.i, %bb.t ], [ %wide.trip.count.i, %bb.v ], [ %wide.trip.count.i, %bb.x ], [ %wide.trip.count.i, %bb.z ], [ %wide.trip.count.i, %bb.ab ], [ %wide.trip.count.i, %bb.ad ], [ %wide.trip.count.i, %bb.d ], [ %wide.trip.count.i, %bb.f ], [ %wide.trip.count.i, %bb.h ], [ %wide.trip.count.i, %bb.j ], [ %wide.trip.count.i, %bb.l ], [ %wide.trip.count.i, %bb.n ], [ %wide.trip.count.i, %bb.ae ], [ %wide.trip.count.i, %bb.c ] ; 2 uses
   %.012.i = phi i8 [ 15, %bb.a ], [ 7, %bb.p ], [ 8, %bb.r ], [ 9, %bb.t ], [ 10, %bb.v ], [ 11, %bb.x ], [ 12, %bb.z ], [ 13, %bb.ab ], [ 14, %bb.ad ], [ 1, %bb.d ], [ 2, %bb.f ], [ 3, %bb.h ], [ 4, %bb.j ], [ 5, %bb.l ], [ 6, %bb.n ], [ 15, %bb.ae ], [ 0, %bb.c ] ; 2 uses
   %i.as = getelementptr [16 x i8], ptr %i.a, i64 %.pre-phi ; 16 uses
   %i.at = load i8, ptr %i.as, align 1
@@ -600,12 +601,13 @@ bb.aw:                                            ; preds = %bb.aw, %.lr.ph.new
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.av
   %i.ez = phi i32 [ %.pre90, %._crit_edge.loopexit ], [ %i.ee, %bb.av ]
+  %4 = zext i8 %3 to i32
   %i.fa = getelementptr i8, ptr %0, i64 8
   %i.fb = lshr i32 %i.ez, 4
   %i.fc = and i32 %i.fb, 15
   %narrow.i55 = sub nuw nsw i32 16, %i.fc
-  %4 = zext nneg i32 %narrow.i55 to i64
-  %5 = mul nuw nsw i64 %.pre-phi, %4
+  %narrow2.i56 = mul nuw nsw i32 %narrow.i55, %4
+  %5 = zext nneg i32 %narrow2.i56 to i64
   %i.fd = getelementptr i8, ptr %i.fa, i64 %5
   %i.fe = getelementptr i8, ptr %i.as, i64 %i.dc
   %i.ff = sub nuw nsw i64 16, %i.dc

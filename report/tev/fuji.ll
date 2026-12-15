@@ -204,19 +204,20 @@ bb.k:                                             ; preds = %bb.j
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.l, %bb.k
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.l ], [ 11, %bb.k ] ; 4 uses
-  %i.ai = getelementptr inbounds i8, ptr %i.aa, i64 %indvars.iv
+  %.0326 = phi i32 [ 11, %bb.k ], [ %3, %bb.l ]   ; 3 uses
+  %2 = zext nneg i32 %.0326 to i64                ; 2 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %i.aa, i64 %2
   %i.aj = load i8, ptr %i.ai, align 1, !tbaa !76
   %i.ak = sext i8 %i.aj to i32
   %isdigittmp = add nsw i32 %i.ak, -48
   %isdigit = icmp ult i32 %isdigittmp, 10
-  %i.al = icmp ne i64 %indvars.iv, 0
+  %i.al = icmp ne i32 %.0326, 0
   %i.am = and i1 %i.al, %isdigit
-  %indvars.iv.next = add nsw i64 %indvars.iv, -1
+  %3 = add nsw i32 %.0326, -1
   br i1 %i.am, label %bb.l, label %bb.m, !llvm.loop !92
 
 bb.m:                                             ; preds = %bb.l
-  %i.an = getelementptr inbounds i8, ptr %i.aa, i64 %indvars.iv
+  %i.an = getelementptr inbounds nuw i8, ptr %i.aa, i64 %2
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 2784
   %i.ap = getelementptr inbounds nuw i8, ptr %i.an, i64 1
   %i.aq = call i64 @__isoc23_strtol(ptr noundef nonnull %i.ap, ptr noundef null, i32 noundef 10) #12, !inline_history !93
@@ -619,13 +620,13 @@ bb.md:                                            ; preds = %bb.mc
   %i.zk = insertelement <4 x i32> %i.zj, i32 %i.yz, i64 2
   %i.zl = insertelement <4 x i32> %i.zk, i32 %i.ze, i64 3
   %i.zm = sitofp <4 x i32> %i.zl to <4 x float>
-  %2 = sext i32 %.0305693 to i64
-  %i.zn = getelementptr inbounds [20 x i8], ptr %i.ce, i64 %2 ; 2 uses
+  %4 = zext nneg i32 %.0305693 to i64
+  %i.zn = getelementptr inbounds nuw [20 x i8], ptr %i.ce, i64 %4 ; 2 uses
   store <4 x float> %i.zm, ptr %i.zn, align 4, !tbaa !84
   %i.zo = sitofp i32 %i.zb to float
   %i.zp = getelementptr inbounds nuw i8, ptr %i.zn, i64 16
   store float %i.zo, ptr %i.zp, align 4, !tbaa !84
-  %i.zq = add nsw i32 %.0305693, 1
+  %i.zq = add nuw nsw i32 %.0305693, 1
   br label %bb.me
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.au, %bb.at, %bb.as, %bb.ar, %bb.ap, %bb.ao, %bb.an, %.preheader616, %bb.lj, %bb.lt, %bb.ls, %_ZNK21libraw_static_table_tixEj.exit551, %bb.mb, %bb.ma, %bb.lz, %bb.ly, %bb.lx, %bb.lw, %.lr.ph686, %_ZNK21libraw_static_table_tixEj.exit539, %_ZNK21libraw_static_table_tixEj.exit543, %bb.by, %.lr.ph, %bb.bd, %bb.be, %bb.bf, %bb.bg, %.preheader653, %bb.bi, %bb.bj, %bb.bk, %.preheader624, %bb.aa, %bb.ab, %bb.ac, %.preheader620, %bb.ae, %bb.af, %bb.ag, %bb.ba, %bb.az, %bb.ay, %.preheader645, %.preheader649.3, %.preheader649.2, %.preheader649.1, %.preheader649.preheader, %._crit_edge, %bb.al, %bb.aj, %bb.x, %bb.y, %bb.bl, %bb.bm, %bb.bq, %bb.ca, %bb.cb, %bb.cc, %bb.dq, %bb.ds, %bb.ec, %bb.ee, %bb.es, %bb.ev, %bb.ey, %bb.fc, %bb.fg, %bb.fk, %bb.fn, %bb.fr, %bb.fv, %bb.fz, %bb.ge, %bb.gi, %bb.gl, %bb.go, %bb.gr, %bb.gu, %bb.gx, %bb.ha, %bb.hd, %bb.hg, %bb.hi, %bb.hl, %bb.ho, %bb.hs, %bb.hv, %bb.hx, %bb.ib, %bb.ie, %bb.ih, %bb.ik, %bb.io, %bb.is, %bb.iw, %bb.iz, %bb.jc, %bb.ji, %bb.jk, %bb.jq, %bb.ju, %bb.jy, %bb.ke, %bb.kg, %.thread606, %bb.kl, %bb.km, %bb.kn, %bb.br, %.noexc, %.noexc533, %bb.j, %bb.m, %bb.n, %bb.o, %bb.p, %bb.r, %bb.t
@@ -1028,13 +1029,13 @@ bb.bb:                                            ; preds = %bb.ba
   %i.qq = insertelement <4 x i32> %i.qp, i32 %i.qi, i64 2
   %i.qr = insertelement <4 x i32> %i.qq, i32 %i.ql, i64 3
   %i.qs = sitofp <4 x i32> %i.qr to <4 x float>
-  %2 = sext i32 %.0184265 to i64
-  %i.qt = getelementptr inbounds [20 x i8], ptr %i.ao, i64 %2 ; 2 uses
+  %2 = zext nneg i32 %.0184265 to i64
+  %i.qt = getelementptr inbounds nuw [20 x i8], ptr %i.ao, i64 %2 ; 2 uses
   store <4 x float> %i.qs, ptr %i.qt, align 4, !tbaa !84
   %i.qu = sitofp i32 %i.qj to float
   %i.qv = getelementptr inbounds nuw i8, ptr %i.qt, i64 16
   store float %i.qu, ptr %i.qv, align 4, !tbaa !84
-  %i.qw = add nsw i32 %.0184265, 1
+  %i.qw = add nuw nsw i32 %.0184265, 1
   br label %bb.bc
 
 bb.bc:                                            ; preds = %bb.bb, %bb.ba

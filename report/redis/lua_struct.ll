@@ -134,9 +134,9 @@ bb.d:                                             ; preds = %bb.c, %.lr.ph
   ]
 
 bb.e:                                             ; preds = %._crit_edge, %._crit_edge, %._crit_edge, %._crit_edge, %._crit_edge, %._crit_edge, %._crit_edge, %._crit_edge, %._crit_edge
-  %i.ah = add nsw i32 %.03858, 1
+  %i.ah = add nuw nsw i32 %.03858, 1
   %i.ai = load i32, ptr %2, align 4, !tbaa !27
-  %i.aj = call double @luaL_checknumber(ptr noundef %0, i32 noundef %.03858) #7 ; 3 uses
+  %i.aj = call double @luaL_checknumber(ptr noundef %0, i32 noundef range(i32 2, -2147483648) %.03858) #7 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   %i.ak = fcmp olt double %i.aj, 0.000000e+00
   %i.al = fptosi double %i.aj to i64
@@ -287,7 +287,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
 
 bb.i:                                             ; preds = %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #7
-  %i.ch = add nsw i32 %.03858, 1
+  %i.ch = add nuw nsw i32 %.03858, 1
   %i.ci = call double @luaL_checknumber(ptr noundef %0, i32 noundef %.03858) #7
   %i.cj = fptrunc double %i.ci to float
   store float %i.cj, ptr %i.c, align 4, !tbaa !36
@@ -298,15 +298,16 @@ bb.i:                                             ; preds = %._crit_edge
   br i1 %or.cond.i42, label %.lr.ph.preheader.i43, label %correctbytes.exit
 
 .lr.ph.preheader.i43:                             ; preds = %bb.i
-  %i.cm = add nsw i64 %i.n, -1
+  %i.cm = add nuw nsw i64 %i.n, 4294967295
+  %3 = and i64 %i.cm, 4294967295
   br label %.lr.ph.i44
 
 .lr.ph.i44:                                       ; preds = %.lr.ph.i44, %.lr.ph.preheader.i43
   %indvars.iv15.i = phi i64 [ 0, %.lr.ph.preheader.i43 ], [ %indvars.iv.next16.i, %.lr.ph.i44 ] ; 2 uses
-  %indvars.iv.i45 = phi i64 [ %i.cm, %.lr.ph.preheader.i43 ], [ %indvars.iv.next.i46, %.lr.ph.i44 ] ; 2 uses
+  %indvars.iv.i45 = phi i64 [ %3, %.lr.ph.preheader.i43 ], [ %indvars.iv.next.i46, %.lr.ph.i44 ] ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %i.c, i64 %indvars.iv15.i ; 2 uses
   %i.co = load i8, ptr %i.cn, align 1, !tbaa !29
-  %i.cp = getelementptr inbounds i8, ptr %i.c, i64 %indvars.iv.i45 ; 2 uses
+  %i.cp = getelementptr inbounds nuw i8, ptr %i.c, i64 %indvars.iv.i45 ; 2 uses
   %i.cq = load i8, ptr %i.cp, align 1, !tbaa !29
   %indvars.iv.next16.i = add nuw nsw i64 %indvars.iv15.i, 1 ; 2 uses
   store i8 %i.cq, ptr %i.cn, align 1, !tbaa !29
@@ -322,7 +323,7 @@ correctbytes.exit:                                ; preds = %.lr.ph.i44, %bb.i
 
 bb.j:                                             ; preds = %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #7
-  %i.cs = add nsw i32 %.03858, 1
+  %i.cs = add nuw nsw i32 %.03858, 1
   %i.ct = call double @luaL_checknumber(ptr noundef %0, i32 noundef %.03858) #7
   store double %i.ct, ptr %i.d, align 8, !tbaa !38
   %i.cu = load i32, ptr %2, align 4, !tbaa !27
@@ -332,15 +333,16 @@ bb.j:                                             ; preds = %._crit_edge
   br i1 %or.cond.i48, label %.lr.ph.preheader.i49, label %correctbytes.exit55
 
 .lr.ph.preheader.i49:                             ; preds = %bb.j
-  %i.cw = add nsw i64 %i.n, -1
+  %i.cw = add nuw nsw i64 %i.n, 4294967295
+  %4 = and i64 %i.cw, 4294967295
   br label %.lr.ph.i50
 
 .lr.ph.i50:                                       ; preds = %.lr.ph.i50, %.lr.ph.preheader.i49
   %indvars.iv15.i51 = phi i64 [ 0, %.lr.ph.preheader.i49 ], [ %indvars.iv.next16.i53, %.lr.ph.i50 ] ; 2 uses
-  %indvars.iv.i52 = phi i64 [ %i.cw, %.lr.ph.preheader.i49 ], [ %indvars.iv.next.i54, %.lr.ph.i50 ] ; 2 uses
+  %indvars.iv.i52 = phi i64 [ %4, %.lr.ph.preheader.i49 ], [ %indvars.iv.next.i54, %.lr.ph.i50 ] ; 2 uses
   %i.cx = getelementptr inbounds nuw i8, ptr %i.d, i64 %indvars.iv15.i51 ; 2 uses
   %i.cy = load i8, ptr %i.cx, align 1, !tbaa !29
-  %i.cz = getelementptr inbounds i8, ptr %i.d, i64 %indvars.iv.i52 ; 2 uses
+  %i.cz = getelementptr inbounds nuw i8, ptr %i.d, i64 %indvars.iv.i52 ; 2 uses
   %i.da = load i8, ptr %i.cz, align 1, !tbaa !29
   %indvars.iv.next16.i53 = add nuw nsw i64 %indvars.iv15.i51, 1 ; 2 uses
   store i8 %i.da, ptr %i.cx, align 1, !tbaa !29
@@ -356,7 +358,7 @@ correctbytes.exit55:                              ; preds = %.lr.ph.i50, %bb.j
 
 bb.k:                                             ; preds = %._crit_edge, %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #7
-  %i.dc = add nsw i32 %.03858, 1                  ; 2 uses
+  %i.dc = add nuw nsw i32 %.03858, 1              ; 2 uses
   %i.dd = call ptr @luaL_checklstring(ptr noundef %0, i32 noundef %.03858, ptr noundef nonnull %i.e) #7
   %i.de = load i64, ptr %i.e, align 8             ; 2 uses
   %spec.select = select i1 %i.o, i64 %i.de, i64 %i.n ; 4 uses
@@ -417,7 +419,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q, %corre
 }
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 -2147483647, -2147483648) i32 @b_unpack(ptr noundef %0) #0 !guid !60 {
+define internal range(i32 1, -2147483648) i32 @b_unpack(ptr noundef %0) #0 !guid !60 {
 bb.a:
   %1 = alloca %struct.Header, align 4             ; 8 uses
   %i.a = alloca ptr, align 8                      ; 6 uses
@@ -683,7 +685,7 @@ bb.i:                                             ; preds = %.loopexit.i
 getinteger.exit:                                  ; preds = %bb.h, %bb.i
   %.025.i = phi double [ %i.da, %bb.i ], [ %i.ct, %bb.h ]
   call void @lua_pushnumber(ptr noundef %0, double noundef %.025.i) #7
-  %i.db = add nsw i32 %.072107, 1
+  %i.db = add nuw nsw i32 %.072107, 1
   br label %bb.w
 
 bb.j:                                             ; preds = %bb.f
@@ -704,7 +706,7 @@ correctbytes.exit:                                ; preds = %.lr.ph.i91.preheade
   %.0..0.121 = load float, ptr %i.c, align 4, !tbaa !36
   %i.df = fpext float %.0..0.121 to double
   call void @lua_pushnumber(ptr noundef %0, double noundef %i.df) #7
-  %i.dg = add nsw i32 %.072107, 1
+  %i.dg = add nuw nsw i32 %.072107, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   br label %bb.w
 
@@ -725,7 +727,7 @@ bb.k:                                             ; preds = %bb.f
 correctbytes.exit103:                             ; preds = %.lr.ph.i98.preheader, %bb.k
   %.0..0. = load double, ptr %i.d, align 8, !tbaa !38
   call void @lua_pushnumber(ptr noundef %0, double noundef %.0..0.) #7
-  %i.dk = add nsw i32 %.072107, 1
+  %i.dk = add nuw nsw i32 %.072107, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   br label %bb.w
 
@@ -787,7 +789,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %i.ee = sub i64 %i.ec, %i.ed                    ; 2 uses
   %i.ef = add nsw i64 %i.ee, 1
   call void @lua_pushlstring(ptr noundef %0, ptr noundef %i.dw, i64 noundef %i.ee) #7
-  %i.eg = add nsw i32 %.072107, 1
+  %i.eg = add nuw nsw i32 %.072107, 1
   br label %bb.w
 
 bb.v:                                             ; preds = %bb.f
@@ -805,7 +807,7 @@ bb.w:                                             ; preds = %bb.f, %bb.v, %bb.u,
 
 ._crit_edge.loopexit:                             ; preds = %bb.w
   %i.ek = add i64 %i.eh, 1
-  %i.el = add nsw i32 %.2, 1
+  %i.el = add nuw nsw i32 %.2, 1
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.c

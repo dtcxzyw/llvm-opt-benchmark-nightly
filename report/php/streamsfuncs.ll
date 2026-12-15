@@ -202,9 +202,9 @@ declare ptr @_php_stream_get_url_stream_wrappers_hash() local_unnamed_addr #2
 define hidden void @zif_stream_select(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.timeval, align 8            ; 5 uses
-  %3 = alloca %struct.fd_set, align 8             ; 7 uses
-  %4 = alloca %struct.fd_set, align 8             ; 7 uses
-  %5 = alloca %struct.fd_set, align 8             ; 7 uses
+  %3 = alloca %struct.fd_set, align 8             ; 8 uses
+  %4 = alloca %struct.fd_set, align 8             ; 8 uses
+  %5 = alloca %struct.fd_set, align 8             ; 8 uses
   %i.a = alloca i32, align 4                      ; 8 uses
   %i.b = alloca i64, align 8                      ; 5 uses
   %i.c = alloca i64, align 8                      ; 6 uses
@@ -407,7 +407,7 @@ bb.w:                                             ; preds = %bb.v
   br label %bb.bg
 
 bb.x:                                             ; preds = %bb.v
-  %i.ay = load i32, ptr %i.a, align 4, !tbaa !19  ; 5 uses
+  %i.ay = load i32, ptr %i.a, align 4, !tbaa !19  ; 6 uses
   %i.az = icmp slt i32 %i.ay, 1024
   br i1 %i.az, label %bb.z, label %bb.y
 
@@ -457,20 +457,20 @@ bb.ag:                                            ; preds = %bb.ae
   br label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag, %bb.ab
-  %.0 = phi ptr [ null, %bb.ab ], [ %2, %bb.ag ]  ; 2 uses
-  br i1 %.not175, label %.thread, label %bb.ai
+  %.0 = phi ptr [ null, %bb.ab ], [ %2, %bb.ag ]  ; 3 uses
+  br i1 %.not175, label %.thread303, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
   %i.bk = load ptr, ptr %.2230.ph, align 8, !tbaa !12
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 28
   %i.bm = load i32, ptr %i.bl, align 4, !tbaa !102
-  %i.bn = call ptr @_zend_new_array(i32 noundef %i.bm) #11 ; 4 uses
+  %i.bn = call ptr @_zend_new_array(i32 noundef %i.bm) #11 ; 5 uses
   %i.bo = load ptr, ptr %.2230.ph, align 8, !tbaa !12 ; 3 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bo, i64 24
   %i.br = load i32, ptr %i.bq, align 8, !tbaa !98 ; 2 uses
   %.not59.i = icmp eq i32 %i.br, 0
-  br i1 %.not59.i, label %bb.az, label %.lr.ph.preheader.i
+  br i1 %.not59.i, label %.thread, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %bb.ai
   %i.bs = getelementptr inbounds nuw i8, ptr %i.bo, i64 16
@@ -550,7 +550,7 @@ bb.ar:                                            ; preds = %bb.ap
 bb.as:                                            ; preds = %bb.ar, %bb.aq
   %.046.i = phi ptr [ %i.cs, %bb.ar ], [ %i.cr, %bb.aq ]
   call void @zval_add_ref(ptr noundef %.046.i) #11
-  %i.ct = add nsw i32 %.05460.i, 1
+  %i.ct = add nuw nsw i32 %.05460.i, 1
   br label %bb.at
 
 bb.at:                                            ; preds = %bb.as, %bb.ao, %bb.an, %bb.al
@@ -561,11 +561,7 @@ bb.at:                                            ; preds = %bb.as, %bb.ao, %bb.
 
 ._crit_edge.i:                                    ; preds = %bb.at
   %i.cv = icmp sgt i32 %.2.i, 0
-  br i1 %i.cv, label %bb.au, label %._crit_edge.i.stream_array_emulate_read_fd_set.exit_crit_edge
-
-._crit_edge.i.stream_array_emulate_read_fd_set.exit_crit_edge: ; preds = %._crit_edge.i
-  %.pre.pre = load i32, ptr %i.a, align 4, !tbaa !19
-  br label %bb.az
+  br i1 %i.cv, label %bb.au, label %bb.az
 
 bb.au:                                            ; preds = %._crit_edge.i
   call void @zval_ptr_dtor(ptr noundef nonnull %.2230.ph) #11
@@ -598,36 +594,44 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
   store i32 4, ptr %i.da, align 8, !tbaa !12
   br label %bb.bg
 
-bb.az:                                            ; preds = %bb.ai, %._crit_edge.i.stream_array_emulate_read_fd_set.exit_crit_edge
-  %.pre = phi i32 [ %.pre.pre, %._crit_edge.i.stream_array_emulate_read_fd_set.exit_crit_edge ], [ %i.ay, %bb.ai ] ; 2 uses
+bb.az:                                            ; preds = %._crit_edge.i
   call void @zend_array_destroy(ptr noundef %i.bn) #11
+  %.pre = load i32, ptr %i.a, align 4, !tbaa !19  ; 2 uses
   %i.db = add nsw i32 %.pre, 1
   %i.dc = call i32 @select(i32 noundef %i.db, ptr noundef nonnull %3, ptr noundef nonnull %4, ptr noundef nonnull %5, ptr noundef %.0) #11 ; 2 uses
   %i.dd = icmp eq i32 %i.dc, -1
   br i1 %i.dd, label %bb.ba, label %bb.bb
 
-.thread:                                          ; preds = %bb.ah
+.thread303:                                       ; preds = %bb.ah
+  %6 = add nsw i32 %i.ay, 1
+  %7 = call i32 @select(i32 noundef %6, ptr noundef nonnull %3, ptr noundef nonnull %4, ptr noundef nonnull %5, ptr noundef %.0) #11 ; 2 uses
+  %8 = icmp eq i32 %7, -1
+  br i1 %8, label %bb.ba, label %.thread298
+
+.thread:                                          ; preds = %bb.ai
+  call void @zend_array_destroy(ptr noundef %i.bn) #11
   %i.de = add nsw i32 %i.ay, 1
   %i.df = call i32 @select(i32 noundef %i.de, ptr noundef nonnull %3, ptr noundef nonnull %4, ptr noundef nonnull %5, ptr noundef %.0) #11 ; 2 uses
   %i.dg = icmp eq i32 %i.df, -1
-  br i1 %i.dg, label %bb.ba, label %.thread298
+  br i1 %i.dg, label %bb.ba, label %bb.bb
 
-bb.ba:                                            ; preds = %.thread, %bb.az
-  %6 = phi i32 [ %i.ay, %.thread ], [ %.pre, %bb.az ]
+bb.ba:                                            ; preds = %.thread303, %.thread, %bb.az
+  %9 = phi i32 [ %i.ay, %.thread ], [ %.pre, %bb.az ], [ %i.ay, %.thread303 ]
   %i.dh = tail call ptr @__errno_location() #12
   %i.di = load i32, ptr %i.dh, align 4, !tbaa !19 ; 2 uses
   %i.dj = call ptr @strerror(i32 noundef %i.di) #11
-  call void (ptr, i32, ptr, ...) @php_error_docref(ptr noundef null, i32 noundef 2, ptr noundef nonnull @.str.25, i32 noundef %i.di, ptr noundef %i.dj, i32 noundef %6) #11
+  call void (ptr, i32, ptr, ...) @php_error_docref(ptr noundef null, i32 noundef 2, ptr noundef nonnull @.str.25, i32 noundef %i.di, ptr noundef %i.dj, i32 noundef %9) #11
   %i.dk = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i32 2, ptr %i.dk, align 8, !tbaa !12
   br label %bb.bg
 
-bb.bb:                                            ; preds = %bb.az
+bb.bb:                                            ; preds = %bb.az, %.thread
+  %10 = phi i32 [ %i.df, %.thread ], [ %i.dc, %bb.az ]
   call fastcc void @stream_array_from_fd_set(ptr noundef %.2230.ph, ptr noundef %3)
   br label %.thread298
 
-.thread298:                                       ; preds = %.thread, %bb.bb
-  %i.dl = phi i32 [ %i.df, %.thread ], [ %i.dc, %bb.bb ]
+.thread298:                                       ; preds = %.thread303, %bb.bb
+  %i.dl = phi i32 [ %10, %bb.bb ], [ %7, %.thread303 ]
   br i1 %.not177, label %bb.bd, label %bb.bc
 
 bb.bc:                                            ; preds = %.thread298
@@ -740,7 +744,7 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  %i.aj = add nsw i32 %.02128, 1
+  %i.aj = add nuw nsw i32 %.02128, 1
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.e, %bb.j, %bb.d
@@ -884,7 +888,7 @@ bb.l:                                             ; preds = %bb.j
 bb.m:                                             ; preds = %bb.l, %bb.k
   %.048 = phi ptr [ %i.au, %bb.l ], [ %i.at, %bb.k ]
   call void @zval_add_ref(ptr noundef %.048) #11
-  %i.av = add nsw i32 %.05765, 1
+  %i.av = add nuw nsw i32 %.05765, 1
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.h, %bb.m, %bb.i, %bb.g

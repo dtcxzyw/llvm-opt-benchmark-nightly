@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %bb.y, %bb.e
   %.sroa.023.0 = phi i64 [ 1, %bb.e ], [ %.sroa.018.0, %bb.y ] ; 3 uses
   %.sroa.09.0 = phi i64 [ 0, %bb.e ], [ %i.cn, %bb.y ] ; 6 uses
   %.sroa.02.0 = phi i64 [ 0, %bb.e ], [ %i.cl, %bb.y ] ; 3 uses
-  %i.k = icmp ult i64 %.sroa.09.0, %1             ; 2 uses
+  %i.k = icmp samesign ult i64 %.sroa.09.0, %1    ; 2 uses
   br i1 %i.k, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift10create_runNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryNCINvMNtCscdodAO9FK5_5alloc5sliceSB13_11sort_by_keyyNCNCNvMs_B15_NtB15_12CatalogStore4list00E0EB19_.exit
@@ -284,17 +284,14 @@ bb.m:                                             ; preds = %.lr.ph36.i
   br i1 %exitcond44.not.i, label %_RINvNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared17find_existing_runNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryNCINvMNtCscdodAO9FK5_5alloc5sliceSB12_11sort_by_keyyNCNCNvMs_B14_NtB14_12CatalogStore4list00E0EB18_.exit.i, label %.lr.ph36.i
 
 _RINvNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared17find_existing_runNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryNCINvMNtCscdodAO9FK5_5alloc5sliceSB12_11sort_by_keyyNCNCNvMs_B14_NtB14_12CatalogStore4list00E0EB18_.exit.i: ; preds = %bb.l, %.lr.ph.i, %bb.m, %.lr.ph36.i
-  %.sroa.0.0.i.i = phi i64 [ %i.m, %bb.m ], [ %.sroa.01.1.i35.i, %.lr.ph36.i ], [ %.sroa.01.0.i32.i, %.lr.ph.i ], [ %i.m, %bb.l ] ; 5 uses
+  %.sroa.0.0.i.i = phi i64 [ %i.m, %bb.m ], [ %.sroa.01.1.i35.i, %.lr.ph36.i ], [ %.sroa.01.0.i32.i, %.lr.ph.i ], [ %i.m, %bb.l ] ; 4 uses
   %i.aj = icmp samesign ule i64 %.sroa.0.0.i.i, %i.m
   tail call void @llvm.assume(i1 %i.aj)
   %.not5.i = icmp ult i64 %.sroa.0.0.i.i, %.sroa.01.0
   br i1 %.not5.i, label %bb.i, label %bb.n
 
 bb.n:                                             ; preds = %_RINvNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared17find_existing_runNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryNCINvMNtCscdodAO9FK5_5alloc5sliceSB12_11sort_by_keyyNCNCNvMs_B14_NtB14_12CatalogStore4list00E0EB18_.exit.i
-  %6 = lshr i64 %.sroa.0.0.i.i, 1                 ; 2 uses
-  %.not.i.i.i = icmp ne i64 %6, 0
-  %or.cond.not.i = and i1 %i.v, %.not.i.i.i
-  br i1 %or.cond.not.i, label %.lr.ph.preheader.i.i.i, label %_RNvMNtCs4NRVxsYgnAr_4core5sliceSNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntry7reverseBA_.exit.i
+  br i1 %i.v, label %.lr.ph.preheader.i.i.i, label %_RNvMNtCs4NRVxsYgnAr_4core5sliceSNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntry7reverseBA_.exit.i
 
 bb.o:                                             ; preds = %bb.i
   %.sroa.0.0.i20.i = tail call noundef i64 @llvm.umin.i64(i64 range(i64 0, 144115188075855872) %i.m, i64 %.sroa.01.0)
@@ -309,15 +306,15 @@ bb.p:                                             ; preds = %bb.i
   br label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift10create_runNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryNCINvMNtCscdodAO9FK5_5alloc5sliceSB13_11sort_by_keyyNCNCNvMs_B15_NtB15_12CatalogStore4list00E0EB19_.exit
 
 _RNvMNtCs4NRVxsYgnAr_4core5sliceSNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntry7reverseBA_.exit.i: ; preds = %_RINvNtCs4NRVxsYgnAr_4core10intrinsics25typed_swap_nonoverlappingNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryEB16_.exit.i.i.i, %.preheader30.i, %bb.n, %bb.j
-  %.sroa.0.0.i27.i = phi i64 [ %i.m, %bb.j ], [ %.sroa.0.0.i.i, %bb.n ], [ 2, %.preheader30.i ], [ %.sroa.0.0.i606771.i, %_RINvNtCs4NRVxsYgnAr_4core10intrinsics25typed_swap_nonoverlappingNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryEB16_.exit.i.i.i ]
+  %.sroa.0.0.i27.i = phi i64 [ %i.m, %bb.j ], [ %.sroa.0.0.i.i, %bb.n ], [ 2, %.preheader30.i ], [ %i.ap, %_RINvNtCs4NRVxsYgnAr_4core10intrinsics25typed_swap_nonoverlappingNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryEB16_.exit.i.i.i ]
   %i.an = shl nuw nsw i64 %.sroa.0.0.i27.i, 1
   %i.ao = or disjoint i64 %i.an, 1
   br label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift10create_runNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryNCINvMNtCscdodAO9FK5_5alloc5sliceSB13_11sort_by_keyyNCNCNvMs_B15_NtB15_12CatalogStore4list00E0EB19_.exit
 
 .lr.ph.preheader.i.i.i:                           ; preds = %.preheader.i, %bb.n
-  %i.ap = phi i64 [ %6, %bb.n ], [ 1, %.preheader.i ]
-  %.sroa.0.0.i606771.i = phi i64 [ %.sroa.0.0.i.i, %bb.n ], [ 2, %.preheader.i ] ; 2 uses
-  %i.aq = getelementptr inbounds nuw [64 x i8], ptr %i.n, i64 %.sroa.0.0.i606771.i
+  %i.ap = phi i64 [ %.sroa.0.0.i.i, %bb.n ], [ 2, %.preheader.i ] ; 3 uses
+  %6 = lshr i64 %i.ap, 1
+  %i.aq = getelementptr inbounds nuw [64 x i8], ptr %i.n, i64 %i.ap
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_RINvNtCs4NRVxsYgnAr_4core10intrinsics25typed_swap_nonoverlappingNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryEB16_.exit.i.i.i, %.lr.ph.preheader.i.i.i
@@ -336,7 +333,7 @@ bb.q:                                             ; preds = %.lr.ph.i.i.i
 
 _RINvNtCs4NRVxsYgnAr_4core10intrinsics25typed_swap_nonoverlappingNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryEB16_.exit.i.i.i: ; preds = %.lr.ph.i.i.i
   %i.av = add nuw nsw i64 %.sroa.0.017.i.i.i, 1   ; 2 uses
-  %exitcond.not.i.i.i = icmp eq i64 %i.av, %i.ap
+  %exitcond.not.i.i.i = icmp eq i64 %i.av, %6
   br i1 %exitcond.not.i.i.i, label %_RNvMNtCs4NRVxsYgnAr_4core5sliceSNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntry7reverseBA_.exit.i, label %.lr.ph.i.i.i
 
 _RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift10create_runNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryNCINvMNtCscdodAO9FK5_5alloc5sliceSB13_11sort_by_keyyNCNCNvMs_B15_NtB15_12CatalogStore4list00E0EB19_.exit: ; preds = %bb.o, %bb.p, %_RNvMNtCs4NRVxsYgnAr_4core5sliceSNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntry7reverseBA_.exit.i
@@ -356,7 +353,7 @@ _RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift10create_runNtNtNtCsjWl3
 .lr.ph:                                           ; preds = %bb.g, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift13logical_mergeNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryNCINvMNtCscdodAO9FK5_5alloc5sliceSB16_11sort_by_keyyNCNCNvMs_B18_NtB18_12CatalogStore4list00E0EB1c_.exit
   %.sroa.02.138 = phi i64 [ %i.bf, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift13logical_mergeNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryNCINvMNtCscdodAO9FK5_5alloc5sliceSB16_11sort_by_keyyNCNCNvMs_B18_NtB18_12CatalogStore4list00E0EB1c_.exit ], [ %.sroa.02.0, %bb.g ] ; 2 uses
   %.sroa.023.137 = phi i64 [ %.sroa.0.0.i, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift13logical_mergeNtNtNtCsjWl3uGiVprL_18influxdb3_commands5debug7catalog16CatalogFileEntryNCINvMNtCscdodAO9FK5_5alloc5sliceSB16_11sort_by_keyyNCNCNvMs_B18_NtB18_12CatalogStore4list00E0EB1c_.exit ], [ %.sroa.023.0, %bb.g ] ; 4 uses
-  %i.bf = add i64 %.sroa.02.138, -1               ; 4 uses
+  %i.bf = add nsw i64 %.sroa.02.138, -1           ; 4 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.bf
   %i.bh = load i8, ptr %i.bg, align 1, !noundef !9
   %.not29 = icmp ult i8 %i.bh, %.sroa.021.0
@@ -430,7 +427,7 @@ _RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift13logical_mergeNtNtNtCsj
 bb.y:                                             ; preds = %._crit_edge
   %i.cl = add nuw nsw i64 %.sroa.02.1.lcssa, 1
   %i.cm = lshr i64 %.sroa.018.0, 1
-  %i.cn = add nuw i64 %i.cm, %.sroa.09.0
+  %i.cn = add nuw nsw i64 %i.cm, %.sroa.09.0
   br label %bb.f
 
 bb.z:                                             ; preds = %._crit_edge

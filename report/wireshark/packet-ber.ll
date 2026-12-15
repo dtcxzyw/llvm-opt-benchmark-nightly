@@ -204,6 +204,7 @@ bb.y:                                             ; preds = %bb.x, %bb.w
 
 .lr.ph:                                           ; preds = %bb.y
   %i.co = getelementptr inbounds nuw i8, ptr %i.f, i64 64
+  %12 = zext nneg i32 %8 to i64
   %wide.trip.count = zext nneg i32 %i.cf to i64
   br label %bb.z
 
@@ -223,9 +224,8 @@ bb.z:                                             ; preds = %.lr.ph, %bb.ac
   %i.cq = shl nuw nsw i64 %indvars.iv, 3          ; 2 uses
   %i.cr = getelementptr [8 x i8], ptr %7, i64 %i.cq ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #13
-  %12 = trunc nuw nsw i64 %i.cq to i32
-  %13 = sub i32 %8, %12                           ; 3 uses
-  %i.cs = icmp sgt i32 %13, 8
+  %13 = sub nsw i64 %12, %i.cq                    ; 3 uses
+  %i.cs = icmp sgt i64 %13, 8
   br i1 %i.cs, label %bb.aa, label %bb.ab
 
 bb.aa:                                            ; preds = %bb.z
@@ -243,8 +243,9 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z
 .sink.split:                                      ; preds = %bb.ab
   %i.cw = getelementptr i8, ptr %i.cd, i64 %indvars.iv ; 2 uses
   %i.cx = load i8, ptr %i.cw, align 1             ; 2 uses
-  %i.cy = icmp sgt i32 %13, 7
-  %i.cz = lshr i32 255, %13
+  %i.cy = icmp sgt i64 %13, 7
+  %14 = trunc nsw i64 %13 to i32
+  %i.cz = lshr i32 255, %14
   %i.da = trunc nuw i32 %i.cz to i8
   %i.db = and i8 %i.cx, %i.da
   %.sink = select i1 %i.cy, i8 0, i8 %i.db

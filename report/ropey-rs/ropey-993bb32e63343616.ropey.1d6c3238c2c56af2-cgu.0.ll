@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %.lr.ph560
   br i1 %i.aj, label %._crit_edge561, label %.lr.ph560
 
 ._crit_edge561:                                   ; preds = %bb.g, %.lr.ph560, %bb.e
-  %.sroa.04.0.i.lcssa = phi i64 [ 0, %bb.e ], [ %.sroa.04.0.i557, %.lr.ph560 ], [ %i.ac, %bb.g ] ; 25 uses
+  %.sroa.04.0.i.lcssa = phi i64 [ 0, %bb.e ], [ %.sroa.04.0.i557, %.lr.ph560 ], [ %i.ac, %bb.g ] ; 24 uses
   %.sroa.0.0.i107.lcssa = phi i64 [ 0, %bb.e ], [ %.sroa.0.0.i107558, %.lr.ph560 ], [ %i.af, %bb.g ] ; 4 uses
   %i.ak = call { ptr, i64 } @_RNvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB2_12NodeChildren4info(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(968) %i.n), !noalias !247 ; 2 uses
   %i.al = extractvalue { ptr, i64 } %i.ak, 1      ; 2 uses
@@ -608,16 +608,15 @@ bb.bw:                                            ; preds = %._crit_edge580
 
 bb.bx:                                            ; preds = %bb.bv
   %. = select i1 %.not68, i64 1, i64 2
-  %i.ne = add i64 %., %.sroa.04.0.i.lcssa         ; 2 uses
-  %5 = icmp ult i64 %.sroa.04.0.i.lcssa, %i.ne
-  br i1 %5, label %.lr.ph583, label %._crit_edge584
+  %i.ne = add nuw i64 %., %.sroa.04.0.i.lcssa
+  br label %.lr.ph583
 
 bb.by:                                            ; preds = %_RNvMNtNtCs2wCc12Mnjqg_5ropey4tree4nodeNtB2_4Node13is_undersized.exit, %bb.bv
   %.sroa.015.1 = phi i8 [ %i.na, %bb.bv ], [ %spec.select73, %_RNvMNtNtCs2wCc12Mnjqg_5ropey4tree4nodeNtB2_4Node13is_undersized.exit ]
   call void @_RNvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB2_12NodeChildren13combined_info(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(968) %i.n)
   br label %bb.cj
 
-._crit_edge584:                                   ; preds = %_RNCNvMNtNtCs2wCc12Mnjqg_5ropey4tree4nodeNtB4_4Node17remove_char_ranges_0B8_.exit, %bb.bx
+._crit_edge584:                                   ; preds = %_RNCNvMNtNtCs2wCc12Mnjqg_5ropey4tree4nodeNtB4_4Node17remove_char_ranges_0B8_.exit
   %i.nf = call { ptr, i64 } @_RNvMNtNtCs2wCc12Mnjqg_5ropey4tree13node_childrenNtB2_12NodeChildren5nodes(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(968) %i.n) ; 2 uses
   %i.ng = extractvalue { ptr, i64 } %i.nf, 1      ; 2 uses
   %i.nh = load i8, ptr %i.t, align 8, !noundef !5

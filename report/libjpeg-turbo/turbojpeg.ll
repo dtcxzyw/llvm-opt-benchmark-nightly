@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %setDecompParameters
   %i.bs = add i32 %i.bo, %i.br
   %i.bt = udiv i32 %i.bs, %i.bn                   ; 3 uses
   %i.bu = icmp slt i32 %i.bq, 1                   ; 2 uses
-  %i.bv = icmp ugt i32 %i.t, 8
+  %i.bv = icmp samesign ugt i32 %i.t, 8
   %or.cond3.i = or i1 %i.bv, %i.bu
   br i1 %or.cond3.i, label %.sink.split.i, label %bb.i
 
@@ -608,31 +608,38 @@ bb.bk:                                            ; preds = %.lr.ph394, %._crit_
   %i.hg = call ptr %i.he(ptr noundef nonnull %i.c, ptr noundef %i.hf, i32 noundef %.0391, i32 noundef %i.hb, i32 noundef 1) #25
   %i.hh = load i32, ptr %i.gz, align 4, !tbaa !112 ; 2 uses
   %.not331384 = icmp sgt i32 %i.hh, 0
-  br i1 %.not331384, label %.lr.ph388, label %._crit_edge389
+  br i1 %.not331384, label %.lr.ph388.preheader, label %._crit_edge389
 
-.lr.ph388:                                        ; preds = %bb.bk, %bb.bl
-  %indvars.iv414.a = phi i64 [ %indvars.iv.next415.a, %bb.bl ], [ 0, %bb.bk ] ; 2 uses
-  %.sroa.015.sroa.4.1386 = phi i32 [ %8, %bb.bl ], [ %.sroa.015.sroa.4.0392, %bb.bk ] ; 2 uses
+.lr.ph388.preheader:                              ; preds = %bb.bk
+  %8 = zext i32 %.sroa.015.sroa.4.0392 to i64
+  br label %.lr.ph388
+
+.lr.ph388:                                        ; preds = %.lr.ph388.preheader, %bb.bl
+  %indvars.iv414.a = phi i64 [ 0, %.lr.ph388.preheader ], [ %indvars.iv.next415.a, %bb.bl ] ; 2 uses
+  %indvars.iv414 = phi i64 [ %8, %.lr.ph388.preheader ], [ %indvars.iv.next415, %bb.bl ] ; 2 uses
   %i.hi = load ptr, ptr %i.gk, align 8, !tbaa !396
   %i.hj = getelementptr inbounds nuw [8 x i8], ptr %i.hg, i64 %indvars.iv414.a
   %i.hk = load ptr, ptr %i.hj, align 8, !tbaa !178
-  %.sroa.015.sroa.4.0.insert.ext = zext i32 %.sroa.015.sroa.4.1386 to i64
-  %.sroa.015.sroa.4.0.insert.shift = shl nuw i64 %.sroa.015.sroa.4.0.insert.ext, 32
+  %.sroa.015.sroa.4.0.insert.shift = shl nuw nsw i64 %indvars.iv414, 32
   %i.hl = call i32 %i.hi(ptr noundef %i.hk, i64 %.sroa.015.sroa.4.0.insert.shift, i64 %.sroa.6.12.insert.insert, i64 0, i64 %.sroa.4.12.insert.insert, i32 noundef %i.ha, i32 noundef %i.go, ptr noundef %i.fm) #25
   %i.hm = icmp eq i32 %i.hl, -1
   br i1 %i.hm, label %bb.bm, label %bb.bl
 
 bb.bl:                                            ; preds = %.lr.ph388
-  %8 = add nsw i32 %.sroa.015.sroa.4.1386, 8      ; 2 uses
+  %indvars.iv.next415 = add nuw nsw i64 %indvars.iv414, 8 ; 2 uses
   %indvars.iv.next415.a = add nuw nsw i64 %indvars.iv414.a, 1 ; 2 uses
   %i.hn = load i32, ptr %i.gz, align 4, !tbaa !112 ; 2 uses
   %i.ho = sext i32 %i.hn to i64
   %.not331 = icmp slt i64 %indvars.iv.next415.a, %i.ho
-  br i1 %.not331, label %.lr.ph388, label %._crit_edge389, !llvm.loop !373
+  br i1 %.not331, label %.lr.ph388, label %._crit_edge389.loopexit, !llvm.loop !373
 
-._crit_edge389:                                   ; preds = %bb.bl, %bb.bk
-  %i.hp = phi i32 [ %i.hh, %bb.bk ], [ %i.hn, %bb.bl ] ; 2 uses
-  %.sroa.015.sroa.4.1.lcssa = phi i32 [ %.sroa.015.sroa.4.0392, %bb.bk ], [ %8, %bb.bl ]
+._crit_edge389.loopexit:                          ; preds = %bb.bl
+  %9 = trunc nuw i64 %indvars.iv.next415 to i32
+  br label %._crit_edge389
+
+._crit_edge389:                                   ; preds = %._crit_edge389.loopexit, %bb.bk
+  %i.hp = phi i32 [ %i.hh, %bb.bk ], [ %i.hn, %._crit_edge389.loopexit ] ; 2 uses
+  %.sroa.015.sroa.4.1.lcssa = phi i32 [ %.sroa.015.sroa.4.0392, %bb.bk ], [ %9, %._crit_edge389.loopexit ]
   %i.hq = add i32 %i.hp, %.0391                   ; 2 uses
   %i.hr = load i32, ptr %i.gv, align 8, !tbaa !184
   %i.hs = icmp ult i32 %i.hq, %i.hr
@@ -727,7 +734,7 @@ bb.bv:                                            ; preds = %bb.bu, %bb.b
 declare void @jcopy_markers_setup(ptr noundef, i32 noundef) local_unnamed_addr #7
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc i32 @getSubsamp(ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #19 {
+define internal fastcc range(i32 -1, -2147483648) i32 @getSubsamp(ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #19 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 576
   %i.b = load i32, ptr %i.a, align 8, !tbaa !186  ; 15 uses
@@ -1000,7 +1007,7 @@ bb.y:                                             ; preds = %.peel.next203
   %i.dg = load i32, ptr %i.df, align 4, !tbaa !112
   %i.dh = icmp eq i32 %i.dg, %i.ab
   %i.di = zext i1 %i.dh to i32
-  %spec.select108 = add nsw i32 %.088117, %i.di
+  %spec.select108 = add nuw nsw i32 %.088117, %i.di
   br label %.peel.next203.1
 
 .peel.next203.1:                                  ; preds = %bb.y, %.peel.next203
@@ -1016,7 +1023,7 @@ bb.z:                                             ; preds = %.peel.next203.1
   %i.do = load i32, ptr %i.dn, align 4, !tbaa !112
   %i.dp = icmp eq i32 %i.do, %i.ab
   %i.dq = zext i1 %i.dp to i32
-  %spec.select108.1 = add nsw i32 %.189, %i.dq
+  %spec.select108.1 = add nuw nsw i32 %.189, %i.dq
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %.peel.next203.1
@@ -1044,7 +1051,7 @@ bb.ab:                                            ; preds = %.peel.next203.epil.
   %i.dw = load i32, ptr %i.dv, align 4, !tbaa !112
   %i.dx = icmp eq i32 %i.dw, %i.ab
   %i.dy = zext i1 %i.dx to i32
-  %spec.select108.epil = add nsw i32 %.088117.epil.init, %i.dy
+  %spec.select108.epil = add nuw nsw i32 %.088117.epil.init, %i.dy
   br label %._crit_edge120
 
 ._crit_edge120:                                   ; preds = %._crit_edge120.loopexit.unr-lcssa, %bb.ab, %.peel.next203.epil.preheader, %bb.x, %bb.t, %bb.v, %bb.r
@@ -1080,7 +1087,7 @@ bb.ad:                                            ; preds = %.lr.ph124
   %i.ej = load i32, ptr %i.ei, align 4, !tbaa !112
   %i.ek = icmp eq i32 %i.ej, %i.ea
   %i.el = zext i1 %i.ek to i32
-  %spec.select110 = add nsw i32 %.0123, %i.el
+  %spec.select110 = add nuw nsw i32 %.0123, %i.el
   br label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad, %.lr.ph124

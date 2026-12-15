@@ -202,7 +202,7 @@ bb.y:                                             ; preds = %bb.r, %bb.x
           to label %bb.z unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.z:                                             ; preds = %bb.y
-  %i.cq = add nsw i64 %.2287, 1
+  %i.cq = add nuw nsw i64 %.2287, 1
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
 
 bb.aa:                                            ; preds = %bb.p
@@ -368,7 +368,7 @@ bb.ao:                                            ; preds = %bb.ai, %bb.ah
 
 _ZNSt6vectorImSaImEE9push_backERKm.exit116:       ; preds = %bb.ak, %_ZNSt6vectorImSaImEE17_M_realloc_insertIJRKmEEEvN9__gnu_cxx17__normal_iteratorIPmS1_EEDpOT_.exit.i113, %bb.ab
   %i.et = load ptr, ptr %i.bl, align 8, !tbaa !203
-  %i.eu = add nsw i64 %.250286, 1
+  %i.eu = add nuw nsw i64 %.250286, 1
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
 
 bb.ap:                                            ; preds = %bb.aa
@@ -557,14 +557,15 @@ bb.be:                                            ; preds = %bb.n, %bb.bc, %bb.b
   %.0.lcssa.ph = phi i64 [ %.6.ph, %bb.be ], [ %.0309, %bb.m ]
   %.pre332 = load i32, ptr %0, align 8, !tbaa !196
   %.pre333 = load i8, ptr %i.z, align 8, !tbaa !195, !range !167
+  %1 = or i64 %.0.lcssa.ph, %.048.lcssa.ph
+  %2 = icmp eq i64 %1, 0
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.l
   %i.gm = phi i8 [ %i.aa, %bb.l ], [ %.pre333, %._crit_edge.loopexit ]
   %i.gn = phi i32 [ %i.ah, %bb.l ], [ %.pre332, %._crit_edge.loopexit ]
   %.sroa.0168.0.lcssa = phi ptr [ null, %bb.l ], [ %.sroa.0168.0.lcssa.ph, %._crit_edge.loopexit ] ; 3 uses
-  %.048.lcssa = phi i64 [ 0, %bb.l ], [ %.048.lcssa.ph, %._crit_edge.loopexit ]
-  %.0.lcssa = phi i64 [ 0, %bb.l ], [ %.0.lcssa.ph, %._crit_edge.loopexit ]
+  %.0.lcssa = phi i1 [ true, %bb.l ], [ %2, %._crit_edge.loopexit ]
   %i.go = and i32 %i.gn, -529                     ; 2 uses
   store i32 %i.go, ptr %0, align 8, !tbaa !196
   %i.gp = trunc nuw i8 %i.gm to i1
@@ -589,10 +590,8 @@ bb.bh:                                            ; preds = %bb.bi
 bb.bi:                                            ; preds = %bb.bg, %bb.bf, %._crit_edge
   %i.gv = getelementptr inbounds nuw i8, ptr %0, i64 3660
   %i.gw = load i32, ptr %i.gv, align 4, !tbaa !215
-  %.not101 = icmp eq i32 %i.gw, 0
-  %1 = sub i64 0, %.048.lcssa
-  %.not102 = icmp eq i64 %.0.lcssa, %1
-  %narrow = select i1 %.not101, i1 %.not102, i1 false
+  %.not102 = icmp eq i32 %i.gw, 0
+  %narrow = select i1 %.not102, i1 %.0.lcssa, i1 false
   %i.gx = zext i1 %narrow to i32
   invoke void @_ZN7CaDiCaL8Internal6reportEci(ptr noundef nonnull align 8 dereferenceable(5704) %0, i8 noundef signext 50, i32 noundef %i.gx)
           to label %bb.bj unwind label %bb.bh

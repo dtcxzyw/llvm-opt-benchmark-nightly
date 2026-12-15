@@ -203,7 +203,7 @@ call.3.i:                                         ; preds = %bb.b
 bb.c:                                             ; preds = %mergeEvents.exit.i, %.lr.ph.i
   %i.fo = phi i64 [ %.sink, %.lr.ph.i ], [ %i.kd, %mergeEvents.exit.i ] ; 3 uses
   %.036.i = phi i64 [ 8192, %.lr.ph.i ], [ %i.ke, %mergeEvents.exit.i ] ; 3 uses
-  %.02435.i = phi i32 [ 3, %.lr.ph.i ], [ %spec.select.i, %mergeEvents.exit.i ] ; 3 uses
+  %.02435.i = phi i32 [ 3, %.lr.ph.i ], [ %spec.select.i, %mergeEvents.exit.i ] ; 2 uses
   %i.fp = getelementptr inbounds nuw i8, ptr %0, i64 %.036.i ; 10 uses
   switch i32 %i.bz, label %default.switch.case.unreachable28.i [
     i32 0, label %call.029.i
@@ -389,8 +389,8 @@ bb.d:                                             ; preds = %bb.d, %.tail27.i
   br i1 %i.jl, label %bb.d, label %compareFingerprints.exit.i13, !llvm.loop !14
 
 compareFingerprints.exit.i13:                     ; preds = %bb.d
-  %i.jm = add nsw i32 %.02435.i, 14
-  %5 = sext i32 %i.jm to i64
+  %i.jm = add nuw nsw i32 %.02435.i, 14
+  %5 = zext nneg i32 %i.jm to i64
   %i.jn = mul i64 %i.fo, %5
   %i.jo = mul i64 %i.jn, %.sink.i
   %i.jp = lshr i64 %i.jo, 4
@@ -431,9 +431,8 @@ vector.body:                                      ; preds = %compareFingerprints
 mergeEvents.exit.i:                               ; preds = %vector.body
   %i.kd = add i64 %.sink.i, %i.fo                 ; 2 uses
   store i64 %i.kd, ptr %i.fm, align 8, !tbaa !26
-  %6 = icmp sgt i32 %.02435.i, 0
-  %7 = sext i1 %6 to i32
-  %spec.select.i = add nsw i32 %.02435.i, %7
+  %6 = tail call i32 @llvm.smax.i32(i32 %.02435.i, i32 1)
+  %spec.select.i = add nsw i32 %6, -1
   %i.ke = add i64 %.036.i, 8192                   ; 2 uses
   %.not.i = icmp ugt i64 %i.ke, %i.fj
   br i1 %.not.i, label %ZSTD_splitBlock_fromBorders.exit, label %bb.c, !llvm.loop !16
@@ -450,6 +449,9 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.abs.i64(i64, i1 immarg) #3
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smax.i32(i32, i32) #4
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i64> @llvm.abs.v2i64(<2 x i64>, i1 immarg) #3

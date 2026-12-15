@@ -74,9 +74,9 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.s
-  %.04468 = phi i32 [ %i.ak, %bb.s ], [ 2, %.lr.ph.preheader ] ; 5 uses
-  %5 = sext i32 %.04468 to i64                    ; 2 uses
-  %i.l = getelementptr inbounds [8 x i8], ptr %1, i64 %5
+  %.04468 = phi i32 [ %i.ak, %bb.s ], [ 2, %.lr.ph.preheader ] ; 6 uses
+  %5 = zext nneg i32 %.04468 to i64
+  %i.l = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %5
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !11   ; 4 uses
   %i.n = load i8, ptr %i.m, align 1, !tbaa !40
   %.not47 = icmp eq i8 %i.n, 45
@@ -89,7 +89,7 @@ bb.f:                                             ; preds = %.lr.ph
   br i1 %.not48, label %bb.g, label %bb.l
 
 bb.g:                                             ; preds = %bb.f
-  %i.q = add nsw i32 %.04468, 1                   ; 3 uses
+  %i.q = add nuw nsw i32 %.04468, 1               ; 3 uses
   %.not49 = icmp slt i32 %i.q, %0
   br i1 %.not49, label %bb.i, label %bb.h
 
@@ -99,8 +99,8 @@ bb.h:                                             ; preds = %bb.g
   unreachable
 
 bb.i:                                             ; preds = %bb.g
-  %6 = sext i32 %i.q to i64
-  %i.s = getelementptr inbounds [8 x i8], ptr %1, i64 %6
+  %6 = zext nneg i32 %i.q to i64
+  %i.s = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %6
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !11
   %i.u = call i32 (ptr, ptr, ...) @__isoc99_sscanf(ptr noundef %i.t, ptr noundef nonnull @.str.3, ptr noundef nonnull %i.d) #11
   %i.v = icmp slt i32 %i.u, 1
@@ -123,7 +123,7 @@ bb.l:                                             ; preds = %bb.f
   br i1 %.not50, label %bb.m, label %bb.s
 
 bb.m:                                             ; preds = %bb.l
-  %i.aa = add nsw i32 %.04468, 1                  ; 4 uses
+  %i.aa = add nuw nsw i32 %.04468, 1              ; 4 uses
   %.not51 = icmp slt i32 %i.aa, %0
   br i1 %.not51, label %bb.o, label %bb.n
 
@@ -133,8 +133,8 @@ bb.n:                                             ; preds = %bb.m
   unreachable
 
 bb.o:                                             ; preds = %bb.m
-  %7 = sext i32 %i.aa to i64
-  %i.ac = getelementptr inbounds [8 x i8], ptr %1, i64 %7
+  %7 = zext nneg i32 %i.aa to i64
+  %i.ac = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %7
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !11
   %i.ae = call i32 (ptr, ptr, ...) @__isoc99_sscanf(ptr noundef %i.ad, ptr noundef nonnull @.str.3, ptr noundef nonnull %i.c) #11
   %i.af = icmp slt i32 %i.ae, 1
@@ -158,7 +158,7 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.j, %bb.q, %bb.r, %bb.l
   %.1 = phi i32 [ %.04468, %bb.l ], [ %i.aa, %bb.r ], [ %i.aa, %bb.q ], [ %i.q, %bb.j ]
-  %i.ak = add nsw i32 %.1, 1                      ; 2 uses
+  %i.ak = add nuw nsw i32 %.1, 1                  ; 2 uses
   %i.al = icmp slt i32 %i.ak, %0
   br i1 %i.al, label %.lr.ph, label %._crit_edge, !llvm.loop !31
 
@@ -168,7 +168,6 @@ bb.s:                                             ; preds = %bb.j, %bb.q, %bb.r,
   unreachable
 
 bb.t:                                             ; preds = %.lr.ph
-  %8 = getelementptr inbounds [8 x i8], ptr %1, i64 %5
   br i1 %.not.not, label %bb.u, label %bb.z
 
 bb.u:                                             ; preds = %bb.t
@@ -357,7 +356,9 @@ bb.aa:                                            ; preds = %bb.z
   unreachable
 
 bb.ab:                                            ; preds = %bb.z
-  %i.dp = getelementptr i8, ptr %8, i64 8
+  %8 = zext nneg i32 %.04468 to i64
+  %9 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %8
+  %i.dp = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.dq = load ptr, ptr %i.dp, align 8, !tbaa !11
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   call fastcc void @do_read_JPEG_file(ptr noundef %2, ptr noundef nonnull %i.m, ptr noundef %i.dq)

@@ -205,7 +205,6 @@ bb.y:                                             ; preds = %.lr.ph.i.epil.prehe
   br label %.preheader17.i
 
 .preheader17.i:                                   ; preds = %.preheader17.i.unr-lcssa, %.preheader17.i.epilog-lcssa
-  %2 = add nuw i64 %indvars.iv, 3                 ; 3 uses
   %.not273.not30.i = icmp sgt i64 %indvars.iv, 0
   br i1 %.not273.not30.i, label %.preheader16.us.preheader.i, label %.preheader16.preheader.i
 
@@ -443,6 +442,7 @@ bb.ac:                                            ; preds = %bb.ac, %._crit_edge
   %.lcssa266 = phi double [ %i.hc, %._crit_edge.us.3.i.unr-lcssa ], [ %i.hj, %.epil.preheader291 ]
   %i.hk = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store double %.lcssa266, ptr %i.hk, align 8
+  %2 = add nuw i64 %indvars.iv, 3                 ; 3 uses
   %xtraiter299 = and i64 %indvars.iv, 1
   %i.hl = icmp eq i64 %i.dr, 0
   br i1 %i.hl, label %.epil.preheader298, label %._crit_edge.us.3.i.new
@@ -458,16 +458,18 @@ bb.ad:                                            ; preds = %bb.ad, %._crit_edge
   %i.hm = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %indvars.iv99.4.i
   %i.hn = load double, ptr %i.hm, align 16
   %i.ho = sub i64 %2, %indvars.iv99.4.i
-  %3 = and i64 %i.ho, 4294967295
-  %4 = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %3
+  %sext187 = shl i64 %i.ho, 32
+  %3 = ashr exact i64 %sext187, 29
+  %4 = getelementptr inbounds i8, ptr %i.b, i64 %3
   %i.hp = load double, ptr %4, align 8
   %i.hq = tail call double @llvm.fmuladd.f64(double %i.hn, double %i.hp, double %.032.us.4.i)
   %indvars.iv.next100.4.i = or disjoint i64 %indvars.iv99.4.i, 1 ; 2 uses
   %i.hr = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %indvars.iv.next100.4.i
   %i.hs = load double, ptr %i.hr, align 8
   %i.ht = sub i64 %2, %indvars.iv.next100.4.i
-  %5 = and i64 %i.ht, 4294967295
-  %6 = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %5
+  %sext187.1 = shl i64 %i.ht, 32
+  %5 = ashr exact i64 %sext187.1, 29
+  %6 = getelementptr inbounds i8, ptr %i.b, i64 %5
   %i.hu = load double, ptr %6, align 8
   %i.hv = tail call double @llvm.fmuladd.f64(double %i.hs, double %i.hu, double %i.hq) ; 3 uses
   %indvars.iv.next100.4.i.1 = add nuw nsw i64 %indvars.iv99.4.i, 2 ; 2 uses
@@ -487,8 +489,9 @@ bb.ad:                                            ; preds = %bb.ad, %._crit_edge
   %i.hw = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %indvars.iv99.4.i.epil.init
   %i.hx = load double, ptr %i.hw, align 8
   %i.hy = sub i64 %2, %indvars.iv99.4.i.epil.init
-  %7 = and i64 %i.hy, 4294967295
-  %8 = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %7
+  %sext187.epil = shl i64 %i.hy, 32
+  %7 = ashr exact i64 %sext187.epil, 29
+  %8 = getelementptr inbounds i8, ptr %i.b, i64 %7
   %i.hz = load double, ptr %8, align 8
   %i.ia = tail call double @llvm.fmuladd.f64(double %i.hx, double %i.hz, double %.032.us.4.i.epil.init)
   br label %._crit_edge.us.4.i

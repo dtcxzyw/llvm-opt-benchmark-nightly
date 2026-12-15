@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define i32 @FT_Get_Charmap_Index(ptr nofree noundef readonly captures(address) %0) local_unnamed_addr #12 !guid !641 {
+define range(i32 -1, -2147483648) i32 @FT_Get_Charmap_Index(ptr nofree noundef readonly captures(address) %0) local_unnamed_addr #12 !guid !641 {
 bb.a:
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %.loopexit, label %bb.b
@@ -266,7 +266,7 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph:                                           ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 80 ; 3 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !333  ; 5 uses
-  %wide.trip.count = zext nneg i32 %i.e to i64    ; 2 uses
+  %wide.trip.count = zext nneg i32 %i.e to i64
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.p
@@ -279,7 +279,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.p
 
 bb.d:                                             ; preds = %bb.c
   %i.l = trunc nuw nsw i64 %indvars.iv to i32
-  %i.m = add nsw i32 %i.e, -1                     ; 2 uses
+  %i.m = add nsw i32 %i.e, -1                     ; 3 uses
   %i.n = zext nneg i32 %i.m to i64                ; 2 uses
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %i.h, i64 %i.n
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !334  ; 3 uses
@@ -293,15 +293,16 @@ bb.e:                                             ; preds = %bb.d
   br label %ft_mem_qrealloc.exit
 
 bb.f:                                             ; preds = %bb.d
-  %1 = icmp sgt i32 %i.e, 268435456
+  %1 = icmp ugt i32 %i.m, 268435455
   br i1 %1, label %ft_mem_qrealloc.exit.thread, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %2 = shl nuw nsw i64 %wide.trip.count, 3
+  %2 = shl nuw i32 %i.e, 3
+  %3 = zext i32 %2 to i64
   %i.t = shl nuw nsw i64 %i.n, 3
   %i.u = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !242
-  %i.w = tail call ptr %i.v(ptr noundef %i.c, i64 noundef %2, i64 noundef %i.t, ptr noundef nonnull %i.h) #29, !inline_history !241 ; 2 uses
+  %i.w = tail call ptr %i.v(ptr noundef %i.c, i64 noundef %3, i64 noundef %i.t, ptr noundef nonnull %i.h) #29, !inline_history !241 ; 2 uses
   %.not.i = icmp eq ptr %i.w, null
   br i1 %.not.i, label %ft_mem_qrealloc.exit.thread, label %ft_mem_qrealloc.exit
 
@@ -704,13 +705,13 @@ bb.k:                                             ; preds = %.thread, %bb.j
   br i1 %i.ap, label %Mac_Read_POST_Resource.exit.thread, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.aq = add nuw nsw i64 %i.ao, %i.am            ; 4 uses
+  %i.aq = add nuw nsw i64 %i.ao, %i.am            ; 5 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %i.n
   br i1 %exitcond.not, label %ft_mem_qalloc.exit, label %bb.d, !llvm.loop !889
 
 ft_mem_qalloc.exit:                               ; preds = %bb.l
-  %i.ar = add nuw nsw i64 %i.aq, 2                ; 5 uses
+  %i.ar = add nuw nsw i64 %i.aq, 2                ; 4 uses
   %i.as = getelementptr inbounds nuw i8, ptr %i.o, i64 8
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !209
   %i.au = call ptr %i.at(ptr noundef %i.o, i64 noundef %i.ar) #29, !inline_history !890 ; 12 uses
@@ -785,7 +786,7 @@ bb.s:                                             ; preds = %bb.r
   br label %bb.x
 
 bb.t:                                             ; preds = %bb.r
-  %i.bs = add i64 %.0111.i120, 3
+  %i.bs = add nuw i64 %.0111.i120, 3
   %i.bt = icmp ugt i64 %i.bs, %i.ar
   br i1 %i.bt, label %ft_mem_free.exit42, label %bb.u
 
@@ -798,7 +799,7 @@ bb.u:                                             ; preds = %bb.t
   br i1 %i.bx, label %._crit_edge123, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %i.by = add i64 %.0112.i119, 6                  ; 2 uses
+  %i.by = add nuw nsw i64 %.0112.i119, 6          ; 2 uses
   %i.bz = icmp ugt i64 %i.by, %i.ar
   br i1 %i.bz, label %ft_mem_free.exit42, label %bb.w
 
@@ -806,7 +807,7 @@ bb.w:                                             ; preds = %bb.v
   %i.ca = getelementptr inbounds nuw i8, ptr %i.au, i64 %.0112.i119 ; 2 uses
   store i8 -128, ptr %i.ca, align 1, !tbaa !125
   %i.cb = trunc nuw i16 %i.bl to i8
-  %i.cc = add i64 %.0112.i119, 2                  ; 2 uses
+  %i.cc = add nuw nsw i64 %.0112.i119, 2          ; 2 uses
   %i.cd = getelementptr i8, ptr %i.ca, i64 1
   store i8 %i.cb, ptr %i.cd, align 1, !tbaa !125
   %i.ce = getelementptr inbounds nuw i8, ptr %i.au, i64 %i.cc
@@ -844,10 +845,10 @@ bb.aa:                                            ; preds = %bb.z, %bb.q
 
 ._crit_edge123:                                   ; preds = %bb.aa, %bb.u
   %.0116.i.lcssa = phi i64 [ %.2118.i, %bb.aa ], [ %.0116.i118, %bb.u ]
-  %.0112.i.lcssa = phi i64 [ %.2114.i, %bb.aa ], [ %.0112.i119, %bb.u ] ; 2 uses
+  %.0112.i.lcssa = phi i64 [ %.2114.i, %bb.aa ], [ %.0112.i119, %bb.u ] ; 3 uses
   %.0111.i.lcssa = phi i64 [ %.2.i, %bb.aa ], [ %.0111.i120, %bb.u ] ; 2 uses
-  %i.ck = add i64 %.0112.i.lcssa, 2               ; 2 uses
-  %i.cl = icmp ugt i64 %i.ck, %i.ar
+  %i.ck = add nuw nsw i64 %.0112.i.lcssa, 2
+  %i.cl = icmp ugt i64 %.0112.i.lcssa, %i.aq
   br i1 %i.cl, label %ft_mem_free.exit42, label %bb.ab
 
 bb.ab:                                            ; preds = %._crit_edge123
@@ -855,7 +856,7 @@ bb.ab:                                            ; preds = %._crit_edge123
   store i8 -128, ptr %i.cm, align 1, !tbaa !125
   %i.cn = getelementptr i8, ptr %i.cm, i64 1
   store i8 3, ptr %i.cn, align 1, !tbaa !125
-  %i.co = add i64 %.0111.i.lcssa, 3
+  %i.co = add nuw i64 %.0111.i.lcssa, 3
   %i.cp = icmp ugt i64 %i.co, %i.ar
   br i1 %i.cp, label %ft_mem_free.exit42, label %bb.ac
 

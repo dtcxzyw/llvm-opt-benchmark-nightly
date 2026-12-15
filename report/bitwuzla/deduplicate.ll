@@ -202,7 +202,7 @@ bb.x:                                             ; preds = %.lr.ph348, %bb.bp
   %.sroa.0203.0342 = phi i32 [ 1, %.lr.ph348 ], [ %i.hr, %bb.bp ] ; 4 uses
   %i.cd = load i8, ptr %i.c, align 4, !tbaa !168, !range !169, !noundef !170
   %i.ce = trunc nuw i8 %i.cd to i1
-  br i1 %i.ce, label %._crit_edge, label %bb.y
+  br i1 %i.ce, label %._crit_edge.loopexit, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
   %i.cf = tail call noundef i32 @llvm.abs.i32(i32 %.sroa.0203.0342, i1 true)
@@ -320,7 +320,7 @@ bb.aj:                                            ; preds = %bb.ac, %bb.ai
           to label %bb.ak unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ak:                                            ; preds = %bb.aj
-  %i.dw = add nsw i64 %.2325, 1
+  %i.dw = add nuw nsw i64 %.2325, 1
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
 
 bb.al:                                            ; preds = %bb.aa
@@ -486,7 +486,7 @@ bb.az:                                            ; preds = %bb.at, %bb.as
 
 _ZNSt6vectorImSaImEE9push_backERKm.exit150:       ; preds = %bb.av, %_ZNSt6vectorImSaImEE17_M_realloc_insertIJRKmEEEvN9__gnu_cxx17__normal_iteratorIPmS1_EEDpOT_.exit.i147, %bb.am
   %i.fz = load ptr, ptr %i.cr, align 8, !tbaa !214
-  %i.ga = add nsw i64 %.270324, 1
+  %i.ga = add nuw nsw i64 %.270324, 1
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
 
 bb.ba:                                            ; preds = %bb.al
@@ -667,12 +667,19 @@ bb.bp:                                            ; preds = %bb.y, %bb.bn, %bb.b
   %.6.ph = phi i64 [ %.0347, %bb.y ], [ %.2.lcssa, %bb.bo ], [ %.2.lcssa, %bb.bn ], [ %.2.lcssa, %bb.z ] ; 2 uses
   %i.hr = add i32 %.sroa.0203.0342, 1
   %.not225 = icmp eq i32 %.sroa.0203.0342, %i.bt
-  br i1 %.not225, label %._crit_edge, label %bb.x
+  br i1 %.not225, label %._crit_edge.loopexit, label %bb.x
 
-._crit_edge:                                      ; preds = %bb.bp, %bb.x, %bb.w
-  %.sroa.0206.0.lcssa = phi ptr [ null, %bb.w ], [ %.sroa.0206.0345, %bb.x ], [ %.sroa.0206.5.ph, %bb.bp ] ; 3 uses
-  %.068.lcssa = phi i64 [ 0, %bb.w ], [ %.068346, %bb.x ], [ %.674.ph, %bb.bp ]
-  %.0.lcssa = phi i64 [ 0, %bb.w ], [ %.0347, %bb.x ], [ %.6.ph, %bb.bp ]
+._crit_edge.loopexit:                             ; preds = %bb.x, %bb.bp
+  %.sroa.0206.0.lcssa.ph = phi ptr [ %.sroa.0206.5.ph, %bb.bp ], [ %.sroa.0206.0345, %bb.x ]
+  %.068.lcssa.ph = phi i64 [ %.674.ph, %bb.bp ], [ %.068346, %bb.x ]
+  %.0.lcssa.ph = phi i64 [ %.6.ph, %bb.bp ], [ %.0347, %bb.x ]
+  %1 = or i64 %.0.lcssa.ph, %.068.lcssa.ph
+  %2 = icmp eq i64 %1, 0
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.w
+  %.sroa.0206.0.lcssa = phi ptr [ null, %bb.w ], [ %.sroa.0206.0.lcssa.ph, %._crit_edge.loopexit ] ; 3 uses
+  %.0.lcssa = phi i1 [ true, %bb.w ], [ %2, %._crit_edge.loopexit ]
   %i.hs = load i32, ptr %i.z, align 4, !tbaa !197
   %.not.i158 = icmp eq i32 %i.hs, 0
   br i1 %.not.i158, label %bb.br, label %bb.bq
@@ -791,10 +798,8 @@ bb.ce:                                            ; preds = %.thread400
 bb.cf:                                            ; preds = %.thread399, %bb.bx, %bb.bw
   %i.jg = getelementptr inbounds nuw i8, ptr %0, i64 3664
   %i.jh = load i32, ptr %i.jg, align 8, !tbaa !226
-  %.not134 = icmp eq i32 %i.jh, 0
-  %1 = sub i64 0, %.068.lcssa
-  %.not135 = icmp eq i64 %.0.lcssa, %1
-  %narrow = select i1 %.not134, i1 %.not135, i1 false
+  %.not135 = icmp eq i32 %i.jh, 0
+  %narrow = select i1 %.not135, i1 %.0.lcssa, i1 false
   %i.ji = zext i1 %narrow to i32
   invoke void @_ZN7CaDiCaL8Internal6reportEci(ptr noundef nonnull align 8 dereferenceable(7288) %0, i8 noundef signext 50, i32 noundef %i.ji)
           to label %bb.cg unwind label %bb.bt

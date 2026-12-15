@@ -204,8 +204,7 @@ bb.a:
 _RNvMNtNtCsjleIA2Nr5aN_3nix3sys6selectNtB2_5FdSet8contains.exit.i.1: ; preds = %_RNvMNtNtCsjleIA2Nr5aN_3nix3sys6selectNtB2_5FdSet8contains.exit.i
   %i.a = add nsw i64 %i.h, -2                     ; 5 uses
   %i.b = lshr i64 %i.a, 6
-  %1 = and i64 %i.b, 15
-  %i.c = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %1
+  %i.c = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.b
   %i.d = load i64, ptr %i.c, align 8, !alias.scope !67, !noalias !68, !noundef !5
   %i.e = and i64 %i.a, 62
   %i.f = shl nuw nsw i64 1, %i.e
@@ -221,8 +220,7 @@ _RNvMNtNtCsjleIA2Nr5aN_3nix3sys6selectNtB2_5FdSet8contains.exit.i: ; preds = %bb
   %i.h = phi i64 [ 1024, %bb.a ], [ %i.a, %bb.b ] ; 2 uses
   %i.i = add nsw i64 %i.h, -1                     ; 3 uses
   %i.j = lshr i64 %i.i, 6
-  %2 = and i64 %i.j, 15
-  %i.k = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %2
+  %i.k = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.j
   %i.l = load i64, ptr %i.k, align 8, !alias.scope !67, !noalias !68, !noundef !5
   %i.m = and i64 %i.i, 63
   %i.n = shl nuw i64 1, %i.m
@@ -232,7 +230,7 @@ _RNvMNtNtCsjleIA2Nr5aN_3nix3sys6selectNtB2_5FdSet8contains.exit.i: ; preds = %bb
 
 _RNvXs1_NtNtCsjleIA2Nr5aN_3nix3sys6selectNtB5_3FdsNtNtNtNtCshzWfHUSfYae_4core4iter6traits12double_ended19DoubleEndedIterator9next_back.exit.split.loop.exit1: ; preds = %_RNvMNtNtCsjleIA2Nr5aN_3nix3sys6selectNtB2_5FdSet8contains.exit.i.1, %_RNvMNtNtCsjleIA2Nr5aN_3nix3sys6selectNtB2_5FdSet8contains.exit.i
   %.lcssa = phi i64 [ %i.i, %_RNvMNtNtCsjleIA2Nr5aN_3nix3sys6selectNtB2_5FdSet8contains.exit.i ], [ %i.a, %_RNvMNtNtCsjleIA2Nr5aN_3nix3sys6selectNtB2_5FdSet8contains.exit.i.1 ]
-  %i.p = trunc i64 %.lcssa to i32
+  %i.p = trunc nuw nsw i64 %.lcssa to i32
   br label %_RNvXs1_NtNtCsjleIA2Nr5aN_3nix3sys6selectNtB5_3FdsNtNtNtNtCshzWfHUSfYae_4core4iter6traits12double_ended19DoubleEndedIterator9next_back.exit
 
 _RNvXs1_NtNtCsjleIA2Nr5aN_3nix3sys6selectNtB5_3FdsNtNtNtNtCshzWfHUSfYae_4core4iter6traits12double_ended19DoubleEndedIterator9next_back.exit: ; preds = %bb.b, %_RNvXs1_NtNtCsjleIA2Nr5aN_3nix3sys6selectNtB5_3FdsNtNtNtNtCshzWfHUSfYae_4core4iter6traits12double_ended19DoubleEndedIterator9next_back.exit.split.loop.exit1

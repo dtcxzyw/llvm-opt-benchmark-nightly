@@ -204,7 +204,7 @@ bb.z:                                             ; preds = %.peel.next
   br i1 %i.dm, label %bb.aa, label %.split90
 
 .split90:                                         ; preds = %bb.z, %.thread169
-  %i.dn = add nsw i32 %.0150, 1
+  %i.dn = add nuw nsw i32 %.0150, 1
   %i.do = load i64, ptr %i.by, align 8, !tbaa !56
   %i.dp = add i64 %i.do, %6                       ; 2 uses
   store i64 %i.dp, ptr %4, align 8, !tbaa !12
@@ -558,7 +558,7 @@ bb.ae:                                            ; preds = %.peel.next, %bb.ad
   br i1 %.not126, label %bb.af, label %.split91
 
 .split91:                                         ; preds = %bb.ae, %.thread176
-  %i.dp = add nsw i32 %.0154, 1
+  %i.dp = add nuw nsw i32 %.0154, 1
   %i.dq = load i64, ptr %i.bz, align 8, !tbaa !56
   %i.dr = add i64 %i.dq, %7
   store i64 %i.dr, ptr %4, align 8, !tbaa !12
@@ -600,9 +600,9 @@ bb.b:                                             ; preds = %bb.a
   %i.a = zext i32 %0 to i64
   %i.b = shl nuw nsw i64 %i.a, 3
   tail call void @llvm.memset.p0.i64(ptr align 8 %4, i8 0, i64 %i.b, i1 false), !tbaa !12
-  %5 = add i32 %0, -1
-  %6 = zext i32 %5 to i64                         ; 2 uses
-  %7 = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %6
+  %5 = sext i32 %0 to i64
+  %6 = getelementptr [8 x i8], ptr %2, i64 %5
+  %7 = getelementptr i8, ptr %6, i64 -8
   store i64 1, ptr %7, align 8, !tbaa !12
   %i.c = icmp sgt i32 %0, 1
   br i1 %i.c, label %.lr.ph26.preheader, label %.preheader
@@ -641,7 +641,9 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.n, label %.preheader, label %.lr.ph26
 
 .preheader:                                       ; preds = %.lr.ph26.prol.loopexit, %.lr.ph26, %bb.b
-  %i.o = shl nuw nsw i64 %6, 3
+  %8 = add i32 %0, -1
+  %9 = zext i32 %8 to i64
+  %i.o = shl nuw nsw i64 %9, 3
   %i.p = add nuw nsw i64 %i.o, 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %3, i8 0, i64 %i.p, i1 false), !tbaa !12
   br label %.loopexit

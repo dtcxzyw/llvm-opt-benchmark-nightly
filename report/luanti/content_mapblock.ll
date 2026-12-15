@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.b
 
 bb.p:                                             ; preds = %bb.o
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #26
-  %i.hl = zext i8 %i.ha to i32                    ; 2 uses
+  %i.hl = zext nneg i8 %i.ha to i32               ; 2 uses
   br label %bb.ab
 
 bb.q:                                             ; preds = %.loopexit
@@ -498,7 +498,7 @@ bb.ac:                                            ; preds = %bb.o
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #26
   %.sroa.0.0.copyload.i81 = load i48, ptr %i.cb, align 8, !tbaa !121
   call fastcc void @_ZL19setupCuboidVerticesRKN4core8aabbox3dIfEEPKfPK8TileSpeciNS_8vector3dIsEE(ptr dead_on_unwind noalias writable align 4 %2, ptr noundef nonnull readonly align 4 dereferenceable(24) %7, ptr noundef null, ptr noundef nonnull %6, i32 noundef 6, i48 %.sroa.0.0.copyload.i81)
-  %i.mo = zext i8 %i.ha to i32                    ; 6 uses
+  %i.mo = zext nneg i8 %i.ha to i32               ; 6 uses
   %i.mp = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
   %i.mq = and i32 %i.mo, 1
   %.not.i82 = icmp eq i32 %i.mq, 0
@@ -901,10 +901,11 @@ bb.e:                                             ; preds = %bb.o
   br i1 %exitcond87.not, label %bb.d, label %.preheader, !llvm.loop !206
 
 bb.f:                                             ; preds = %.preheader, %bb.o
-  %indvars.iv = phi i64 [ -1, %.preheader ], [ %indvars.iv.next, %bb.o ] ; 2 uses
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 3 uses
-  %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.ap, i64 %indvars.iv.next ; 9 uses
-  %i.as = trunc i64 %indvars.iv to i16
+  %.02681 = phi i32 [ -1, %.preheader ], [ %3, %bb.o ] ; 2 uses
+  %3 = add nsw i32 %.02681, 1                     ; 3 uses
+  %4 = zext nneg i32 %3 to i64
+  %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.ap, i64 %4 ; 9 uses
+  %i.as = trunc nsw i32 %.02681 to i16
   %i.at = load i16, ptr %i.x, align 8, !tbaa !41
   %i.au = add i16 %i.at, %i.as                    ; 2 uses
   %i.av = load i16, ptr %i.y, align 2, !tbaa !42  ; 2 uses
@@ -1105,7 +1106,7 @@ bb.n:                                             ; preds = %bb.m, %_ZN16VoxelMa
   br label %bb.o
 
 bb.o:                                             ; preds = %_ZN16VoxelManipulator11getNodeNoExERKN4core8vector3dIsEE.exit.thread, %bb.m, %bb.n, %_ZN16VoxelManipulator11getNodeNoExERKN4core8vector3dIsEE.exit
-  %exitcond.not = icmp eq i64 %indvars.iv.next, 2
+  %exitcond.not = icmp eq i32 %3, 2
   br i1 %exitcond.not, label %bb.e, label %bb.f, !llvm.loop !207
 }
 
@@ -1508,7 +1509,7 @@ bb.g:                                             ; preds = %_ZNK16VoxelManipula
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %3, ptr noundef nonnull align 4 dereferenceable(48) @constinit, i64 48, i1 false), !tbaa.struct !155
   %i.dd = trunc nuw nsw i64 %indvars.iv to i32
-  switch i32 %i.dd, label %.split60.us [
+  switch i32 %i.dd, label %default.unreachable [
     i32 0, label %.split.us.preheader
     i32 1, label %.split.us61.preheader
     i32 2, label %.split.us67.preheader
@@ -1563,10 +1564,13 @@ bb.g:                                             ; preds = %_ZNK16VoxelManipula
   store float 5.000000e+00, ptr %i.ar, align 4, !tbaa !45
   br label %.split60.us
 
-.split60.us:                                      ; preds = %bb.g, %.split.us85.preheader, %.split.us79.preheader, %.split.us73.preheader, %.split.us67.preheader, %.split.us61.preheader, %.split.us.preheader
+.split60.us:                                      ; preds = %.split.us85.preheader, %.split.us79.preheader, %.split.us73.preheader, %.split.us67.preheader, %.split.us61.preheader, %.split.us.preheader
   call void @_ZN21MapblockMeshGenerator8drawQuadERK8TileSpecPN4core8vector3dIfEERKNS4_IsEEf(ptr noundef nonnull align 8 dereferenceable(496) %0, ptr noundef nonnull align 8 dereferenceable(104) %1, ptr noundef nonnull %3, ptr noundef nonnull align 2 dereferenceable(6) %2, float noundef 1.000000e+00)
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #26
   br label %bb.h
+
+default.unreachable:                              ; preds = %bb.g
+  unreachable
 
 bb.h:                                             ; preds = %_ZNK16VoxelManipulator19getNodeNoExNoEmergeERKN4core8vector3dIsEE.exit, %.split60.us
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #26
@@ -1970,7 +1974,7 @@ bb.n:                                             ; preds = %.preheader
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %6, ptr noundef nonnull align 4 dereferenceable(48) @constinit.1, i64 48, i1 false), !tbaa.struct !155
   %i.kl = trunc nuw nsw i64 %indvars.iv221 to i32
-  switch i32 %i.kl, label %.split177.us [
+  switch i32 %i.kl, label %default.unreachable [
     i32 0, label %.split175.us.preheader
     i32 1, label %.split175.us178.preheader
     i32 2, label %.split175.us184.preheader
@@ -2025,7 +2029,7 @@ bb.n:                                             ; preds = %.preheader
   store float 4.970000e+00, ptr %i.kg, align 4, !tbaa !45
   br label %.split177.us
 
-.split177.us:                                     ; preds = %bb.n, %.split175.us202.preheader, %.split175.us196.preheader, %.split175.us190.preheader, %.split175.us184.preheader, %.split175.us178.preheader, %.split175.us.preheader
+.split177.us:                                     ; preds = %.split175.us202.preheader, %.split175.us196.preheader, %.split175.us190.preheader, %.split175.us184.preheader, %.split175.us178.preheader, %.split175.us.preheader
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #26
   %i.km = getelementptr inbounds nuw [6 x i8], ptr @g_6dirs, i64 %indvars.iv221
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %7, ptr noundef nonnull align 2 dereferenceable(6) %i.km, i64 6, i1 false), !tbaa.struct !141
@@ -2034,6 +2038,9 @@ bb.n:                                             ; preds = %.preheader
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #26
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #26
   br label %bb.o
+
+default.unreachable:                              ; preds = %bb.n
+  unreachable
 
 bb.o:                                             ; preds = %.preheader, %.split177.us
   %indvars.iv.next222 = add nuw nsw i64 %indvars.iv221, 1 ; 2 uses

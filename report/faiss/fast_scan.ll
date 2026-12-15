@@ -205,13 +205,14 @@ bb.a:
 
 .preheader.preheader:                             ; preds = %bb.a
   %i.c = zext nneg i32 %0 to i64
-  %i.d = zext nneg i32 %1 to i64                  ; 2 uses
+  %i.d = zext nneg i32 %1 to i64
   %wide.trip.count = zext nneg i32 %0 to i64
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge
   %indvars.iv28 = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next29, %._crit_edge ] ; 3 uses
-  %4 = mul nuw nsw i64 %indvars.iv28, %i.d
+  %4 = trunc i64 %indvars.iv28 to i32
+  %5 = mul i32 %1, %4
   br label %bb.b
 
 ._crit_edge26.split:                              ; preds = %._crit_edge, %bb.a
@@ -229,23 +230,24 @@ bb.b:                                             ; preds = %.preheader, %bb.b
   %i.g = add nuw nsw i64 %i.f, %indvars.iv28
   %i.h = shl nsw i64 %i.g, 5
   %i.i = getelementptr inbounds nuw i8, ptr %3, i64 %i.h ; 2 uses
-  %5 = add nuw nsw i64 %indvars.iv, %4            ; 2 uses
-  %6 = shl nsw i64 %5, 4
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 %6
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.i, ptr noundef nonnull align 1 dereferenceable(16) %7, i64 16, i1 false)
-  %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 16
-  %8 = shl i64 %5, 36
-  %sext = add i64 %8, 68719476736
-  %9 = ashr exact i64 %sext, 32
-  %i.k = getelementptr inbounds i8, ptr %2, i64 %9
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.j, ptr noundef nonnull align 1 dereferenceable(16) %i.k, i64 16, i1 false)
+  %6 = trunc i64 %indvars.iv to i32
+  %7 = add i32 %5, %6
+  %8 = shl nsw i32 %7, 4                          ; 2 uses
+  %9 = zext nneg i32 %8 to i64
+  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 %9
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.i, ptr noundef nonnull align 1 dereferenceable(16) %i.j, i64 16, i1 false)
+  %10 = getelementptr inbounds nuw i8, ptr %i.i, i64 16
+  %11 = add nuw i32 %8, 16
+  %12 = zext nneg i32 %11 to i64
+  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 %12
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %10, ptr noundef nonnull align 1 dereferenceable(16) %i.k, i64 16, i1 false)
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %i.l = icmp samesign ult i64 %indvars.iv.next, %i.d
   br i1 %i.l, label %bb.b, label %._crit_edge, !llvm.loop !2
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef i32 @_ZN5faiss16pq4_pack_LUT_qbsEiiPKhPh(i32 noundef %0, i32 noundef %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef writeonly captures(none) %3) local_unnamed_addr #2 personality ptr @__gxx_personality_v0 {
+define noundef range(i32 0, -2147483648) i32 @_ZN5faiss16pq4_pack_LUT_qbsEiiPKhPh(i32 noundef %0, i32 noundef %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef writeonly captures(none) %3) local_unnamed_addr #2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %i.a = and i32 %1, 1
@@ -320,7 +322,7 @@ bb.j:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %bb.j
   %i.u = icmp sgt i32 %1, 0
-  %i.v = zext nneg i32 %1 to i64                  ; 2 uses
+  %i.v = zext nneg i32 %1 to i64
   br i1 %i.u, label %.lr.ph.split, label %_ZN5faiss12pq4_pack_LUTEiiPKhPh.exit.us
 
 _ZN5faiss12pq4_pack_LUTEiiPKhPh.exit.us:          ; preds = %.lr.ph, %_ZN5faiss12pq4_pack_LUTEiiPKhPh.exit.us
@@ -350,7 +352,8 @@ _ZN5faiss12pq4_pack_LUTEiiPKhPh.exit.us:          ; preds = %.lr.ph, %_ZN5faiss1
 
 .preheader.i:                                     ; preds = %._crit_edge.i, %.preheader.preheader.i
   %indvars.iv28.i = phi i64 [ 0, %.preheader.preheader.i ], [ %indvars.iv.next29.i, %._crit_edge.i ] ; 3 uses
-  %5 = mul nuw nsw i64 %indvars.iv28.i, %i.v
+  %5 = trunc i64 %indvars.iv28.i to i32
+  %6 = mul i32 %1, %5
   br label %bb.k
 
 ._crit_edge.i:                                    ; preds = %bb.k
@@ -365,16 +368,17 @@ bb.k:                                             ; preds = %bb.k, %.preheader.i
   %i.ai = add nuw nsw i64 %i.ah, %indvars.iv28.i
   %i.aj = shl nuw nsw i64 %i.ai, 5
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ae, i64 %i.aj ; 2 uses
-  %6 = add nuw nsw i64 %indvars.iv.i, %5          ; 2 uses
-  %7 = shl nuw nsw i64 %6, 4
-  %8 = getelementptr inbounds nuw i8, ptr %i.ad, i64 %7
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.ak, ptr noundef nonnull readonly align 1 dereferenceable(16) %8, i64 16, i1 false)
-  %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 16
-  %9 = shl i64 %6, 36
-  %sext.i = ashr exact i64 %9, 32
-  %10 = or i64 %sext.i, 16
-  %i.am = getelementptr inbounds i8, ptr %i.ad, i64 %10
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.al, ptr noundef nonnull readonly align 1 dereferenceable(16) %i.am, i64 16, i1 false)
+  %7 = trunc i64 %indvars.iv.i to i32
+  %8 = add i32 %6, %7
+  %9 = shl nsw i32 %8, 4                          ; 2 uses
+  %10 = zext nneg i32 %9 to i64
+  %i.al = getelementptr inbounds nuw i8, ptr %i.ad, i64 %10
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.ak, ptr noundef nonnull readonly align 1 dereferenceable(16) %i.al, i64 16, i1 false)
+  %11 = getelementptr inbounds nuw i8, ptr %i.ak, i64 16
+  %12 = sext i32 %9 to i64
+  %13 = getelementptr inbounds nuw i8, ptr %i.ad, i64 %12
+  %i.am = getelementptr inbounds nuw i8, ptr %13, i64 16
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %11, ptr noundef nonnull readonly align 1 dereferenceable(16) %i.am, i64 16, i1 false)
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 2 ; 2 uses
   %i.an = icmp samesign ult i64 %indvars.iv.next.i, %i.v
   br i1 %i.an, label %bb.k, label %._crit_edge.i, !llvm.loop !2
@@ -393,7 +397,7 @@ bb.l:                                             ; preds = %bb.g
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef i32 @_ZN5faiss22pq4_pack_LUT_qbs_q_mapEiiPKhPKiPh(i32 noundef %0, i32 noundef %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3, ptr nofree noundef writeonly captures(none) %4) local_unnamed_addr #2 personality ptr @__gxx_personality_v0 {
+define noundef range(i32 0, -2147483648) i32 @_ZN5faiss22pq4_pack_LUT_qbs_q_mapEiiPKhPKiPh(i32 noundef %0, i32 noundef %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3, ptr nofree noundef writeonly captures(none) %4) local_unnamed_addr #2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %i.a = and i32 %1, 1
@@ -544,7 +548,7 @@ bb.l:                                             ; preds = %bb.g
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define noundef i32 @_ZN5faiss13pq4_qbs_to_nqEi(i32 noundef %0) local_unnamed_addr #16 {
+define noundef range(i32 0, -2147483648) i32 @_ZN5faiss13pq4_qbs_to_nqEi(i32 noundef %0) local_unnamed_addr #16 {
 bb.a:
   %.not8 = icmp eq i32 %0, 0
   br i1 %.not8, label %._crit_edge, label %.lr.ph
@@ -947,14 +951,14 @@ bb.g:                                             ; preds = %bb.h, %.lr.ph.i.i.i
   br i1 %i.be, label %bb.h, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMaxItlEELb1ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i
 
 bb.h:                                             ; preds = %bb.g
-  %i.bf = getelementptr inbounds [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
+  %i.bf = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
   store i32 %i.ba, ptr %i.bf, align 4, !tbaa !74
   %.not10.i.i.i = icmp eq i64 %.0920.i.i89.i.i.i, 0
   br i1 %.not10.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMaxItlEELb1ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i, label %bb.g, !llvm.loop !9
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMaxItlEELb1ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i: ; preds = %bb.h, %bb.g, %bb.f
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.f ], [ %.019.i.i.i.i.i, %bb.g ], [ 0, %bb.h ]
-  %i.bg = getelementptr inbounds [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
+  %i.bg = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
   store i32 %i.k, ptr %i.bg, align 4, !tbaa !74
   %i.bh = icmp sgt i64 %i.n, 4
   br i1 %i.bh, label %bb.c, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMaxItlEELb1ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_T0_.exit, !llvm.loop !6237
@@ -1357,14 +1361,14 @@ bb.g:                                             ; preds = %bb.h, %.lr.ph.i.i.i
   br i1 %i.be, label %bb.h, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMaxItiEELb0ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i
 
 bb.h:                                             ; preds = %bb.g
-  %i.bf = getelementptr inbounds [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
+  %i.bf = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
   store i32 %i.ba, ptr %i.bf, align 4, !tbaa !74
   %.not10.i.i.i = icmp eq i64 %.0920.i.i89.i.i.i, 0
   br i1 %.not10.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMaxItiEELb0ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i, label %bb.g, !llvm.loop !16
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMaxItiEELb0ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i: ; preds = %bb.h, %bb.g, %bb.f
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.f ], [ %.019.i.i.i.i.i, %bb.g ], [ 0, %bb.h ]
-  %i.bg = getelementptr inbounds [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
+  %i.bg = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
   store i32 %i.k, ptr %i.bg, align 4, !tbaa !74
   %i.bh = icmp sgt i64 %i.n, 4
   br i1 %i.bh, label %bb.c, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMaxItiEELb0ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_T0_.exit, !llvm.loop !8198
@@ -1767,14 +1771,14 @@ bb.g:                                             ; preds = %bb.h, %.lr.ph.i.i.i
   br i1 %i.be, label %bb.h, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMinItlEELb1ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i
 
 bb.h:                                             ; preds = %bb.g
-  %i.bf = getelementptr inbounds [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
+  %i.bf = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
   store i32 %i.ba, ptr %i.bf, align 4, !tbaa !74
   %.not10.i.i.i = icmp eq i64 %.0920.i.i89.i.i.i, 0
   br i1 %.not10.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMinItlEELb1ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i, label %bb.g, !llvm.loop !23
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMinItlEELb1ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i: ; preds = %bb.h, %bb.g, %bb.f
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.f ], [ %.019.i.i.i.i.i, %bb.g ], [ 0, %bb.h ]
-  %i.bg = getelementptr inbounds [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
+  %i.bg = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
   store i32 %i.k, ptr %i.bg, align 4, !tbaa !74
   %i.bh = icmp sgt i64 %i.n, 4
   br i1 %i.bh, label %bb.c, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMinItlEELb1ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_T0_.exit, !llvm.loop !10161
@@ -2177,14 +2181,14 @@ bb.g:                                             ; preds = %bb.h, %.lr.ph.i.i.i
   br i1 %i.be, label %bb.h, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMinItiEELb0ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i
 
 bb.h:                                             ; preds = %bb.g
-  %i.bf = getelementptr inbounds [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
+  %i.bf = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
   store i32 %i.ba, ptr %i.bf, align 4, !tbaa !74
   %.not10.i.i.i = icmp eq i64 %.0920.i.i89.i.i.i, 0
   br i1 %.not10.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMinItiEELb0ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i, label %bb.g, !llvm.loop !30
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMinItiEELb0ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_RT0_.exit.i.i: ; preds = %bb.h, %bb.g, %bb.f
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.f ], [ %.019.i.i.i.i.i, %bb.g ], [ 0, %bb.h ]
-  %i.bg = getelementptr inbounds [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
+  %i.bg = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
   store i32 %i.k, ptr %i.bg, align 4, !tbaa !74
   %i.bh = icmp sgt i64 %i.n, 4
   br i1 %i.bh, label %bb.c, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN5faiss20simd_result_handlers16ReservoirHandlerINS9_4CMinItiEELb0ELNS9_9SIMDLevelE0EE3endEvEUliiE_EEEvT_SI_SI_T0_.exit, !llvm.loop !12124

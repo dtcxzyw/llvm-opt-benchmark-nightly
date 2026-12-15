@@ -204,8 +204,8 @@ bb.m:                                             ; preds = %.lr.ph142
 
 bb.n:                                             ; preds = %._crit_edge165, %.loopexit
   %storemerge169 = phi i64 [ %.1, %.loopexit ], [ %storemerge208, %._crit_edge165 ] ; 5 uses
-  %.095 = phi i32 [ 0, %.loopexit ], [ %.398.lcssa, %._crit_edge165 ] ; 3 uses
-  %.083 = phi ptr [ %i.bv, %.loopexit ], [ %.3.ptr, %._crit_edge165 ] ; 4 uses
+  %.095 = phi i32 [ 0, %.loopexit ], [ %.398.lcssa, %._crit_edge165 ] ; 4 uses
+  %.083 = phi ptr [ %i.bv, %.loopexit ], [ %.3.ptr, %._crit_edge165 ] ; 6 uses
   %i.bw = icmp samesign ugt i64 %storemerge169, 99999999
   br i1 %i.bw, label %bb.o, label %.thread.a
 
@@ -238,13 +238,17 @@ bb.o:                                             ; preds = %bb.n
   %i.cd = load i16, ptr %i.cc, align 2, !tbaa !23
   store i16 %i.cd, ptr %.ptr118, align 2, !tbaa !23
   %i.ce = udiv i32 %.1154, 100
-  %i.cf = add nsw i32 %.196152, 2                 ; 4 uses
+  %i.cf = add nuw nsw i32 %.196152, 2             ; 4 uses
   %.not116 = icmp ult i32 %.1154, 100
   br i1 %.not116, label %._crit_edge157, label %.lr.ph156, !llvm.loop !77
 
 ._crit_edge157:                                   ; preds = %.lr.ph156
   %i.cg = icmp eq i64 %storemerge207, 0
-  br i1 %i.cg, label %._crit_edge157.thread.thread, label %.preheader
+  br i1 %i.cg, label %.thread, label %.preheader
+
+.thread:                                          ; preds = %._crit_edge157
+  %.184.ptr.le.le205 = getelementptr inbounds i8, ptr %.083, i64 %.184.add
+  br label %bb.p
 
 .preheader:                                       ; preds = %._crit_edge157
   %.not117161 = icmp eq i64 %.184.add, -8
@@ -262,21 +266,20 @@ bb.o:                                             ; preds = %bb.n
   %i.ck = add i32 %i.ci, %i.cj
   br label %._crit_edge165
 
-._crit_edge157.thread.thread:                     ; preds = %.thread.a, %._crit_edge157
-  %.196.lcssa197 = phi i32 [ %.095, %.thread.a ], [ %i.cf, %._crit_edge157 ] ; 3 uses
-  %.184.idx.lcssa150195 = phi i64 [ 0, %.thread.a ], [ %.184.add, %._crit_edge157 ]
-  %.184.ptr.le.le = getelementptr inbounds i8, ptr %.083, i64 %.184.idx.lcssa150195 ; 4 uses
-  %.not119 = icmp eq i32 %.196.lcssa197, 0
+._crit_edge157.thread.thread:                     ; preds = %.thread.a
+  %.not119 = icmp eq i32 %.095, 0
   br i1 %.not119, label %bb.r, label %bb.p
 
-bb.p:                                             ; preds = %._crit_edge157.thread.thread
-  %i.cl = load i8, ptr %.184.ptr.le.le, align 1, !tbaa !9
+bb.p:                                             ; preds = %.thread, %._crit_edge157.thread.thread
+  %.184.ptr.le.le208 = phi ptr [ %.184.ptr.le.le205, %.thread ], [ %.083, %._crit_edge157.thread.thread ] ; 3 uses
+  %.196.lcssa197207 = phi i32 [ %i.cf, %.thread ], [ %.095, %._crit_edge157.thread.thread ] ; 2 uses
+  %i.cl = load i8, ptr %.184.ptr.le.le208, align 1, !tbaa !9
   %i.cm = icmp eq i8 %i.cl, 48
   br i1 %i.cm, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
-  %i.cn = getelementptr inbounds nuw i8, ptr %.184.ptr.le.le, i64 1
-  %i.co = add nsw i32 %.196.lcssa197, -1
+  %i.cn = getelementptr inbounds nuw i8, ptr %.184.ptr.le.le208, i64 1
+  %i.co = add nsw i32 %.196.lcssa197207, -1
   br label %bb.r
 
 ._crit_edge165:                                   ; preds = %.lr.ph164.preheader, %.preheader
@@ -286,8 +289,8 @@ bb.q:                                             ; preds = %bb.p
   br label %bb.n
 
 bb.r:                                             ; preds = %bb.q, %bb.p, %._crit_edge157.thread.thread
-  %.499.ph = phi i32 [ 0, %._crit_edge157.thread.thread ], [ %.196.lcssa197, %bb.p ], [ %i.co, %bb.q ]
-  %.4.ph = phi ptr [ %.184.ptr.le.le, %._crit_edge157.thread.thread ], [ %.184.ptr.le.le, %bb.p ], [ %i.cn, %bb.q ]
+  %.499.ph = phi i32 [ 0, %._crit_edge157.thread.thread ], [ %.196.lcssa197207, %bb.p ], [ %i.co, %bb.q ]
+  %.4.ph = phi ptr [ %.083, %._crit_edge157.thread.thread ], [ %.184.ptr.le.le208, %bb.p ], [ %i.cn, %bb.q ]
   store i32 %.494, ptr %3, align 4, !tbaa !10
   store ptr %.4.ph, ptr %0, align 8, !tbaa !14
   br label %bb.s

@@ -202,9 +202,9 @@ declare i32 @pmix20_bfrop_value_cmp(ptr noundef, ptr noundef) #1
 define internal ptr @data_type_string(i16 noundef zeroext %0) #2 {
 bb.a:
   %i.a = zext i16 %0 to i32
-  %i.b = load i32, ptr getelementptr inbounds nuw (i8, ptr @pmix_mca_bfrops_v20_component, i64 360), align 8
+  %i.b = load i32, ptr getelementptr inbounds nuw (i8, ptr @pmix_mca_bfrops_v20_component, i64 360), align 8, !tbaa !56
   %.not = icmp sgt i32 %i.b, %i.a
-  br i1 %.not, label %pmix_pointer_array_get_item.exit, label %pmix_pointer_array_get_item.exit.thread, !prof !56
+  br i1 %.not, label %pmix_pointer_array_get_item.exit, label %pmix_pointer_array_get_item.exit.thread, !prof !57
 
 pmix_pointer_array_get_item.exit:                 ; preds = %bb.a
   %i.c = load ptr, ptr getelementptr inbounds nuw (i8, ptr @pmix_mca_bfrops_v20_component, i64 384), align 8, !tbaa !26
@@ -245,7 +245,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #15
   %cond.i = icmp eq i16 %2, 34
   %..i = select i1 %cond.i, i16 14, i16 %2
-  store i16 %..i, ptr %i.a, align 2, !tbaa !57
+  store i16 %..i, ptr %i.a, align 2, !tbaa !58
   %i.b = call i32 @pmix20_bfrop_pack_datatype(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %i.a, i32 noundef 1, i16 noundef zeroext 36) #15
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
   ret i32 %i.b
@@ -648,6 +648,7 @@ attributes #19 = { nounwind willreturn memory(read) }
 !53 = !{!52, !9, i64 264}
 !54 = !{!52, !9, i64 272}
 !55 = !{!12, !12, i64 0}
-!56 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!57 = !{!21, !21, i64 0}
+!56 = !{!25, !5, i64 128}
+!57 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!58 = !{!21, !21, i64 0}
 end_hunk_1

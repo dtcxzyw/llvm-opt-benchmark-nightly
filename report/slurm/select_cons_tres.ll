@@ -202,8 +202,8 @@ bb.ab:                                            ; preds = %bb.aa
   %i.do = getelementptr inbounds [2 x i8], ptr %i.dm, i64 %i.dn
   %i.dp = load i16, ptr %i.do, align 2
   %i.dq = load ptr, ptr %i.co, align 8
-  %2 = sext i32 %i.dl to i64                      ; 2 uses
-  %i.dr = getelementptr inbounds [2 x i8], ptr %i.dq, i64 %2
+  %2 = zext nneg i32 %i.dl to i64                 ; 2 uses
+  %i.dr = getelementptr inbounds nuw [2 x i8], ptr %i.dq, i64 %2
   store i16 %i.dp, ptr %i.dr, align 2
   %i.ds = load ptr, ptr %i.k, align 8
   %i.dt = getelementptr inbounds [2 x i8], ptr %i.ds, i64 %i.dn
@@ -212,7 +212,7 @@ bb.ab:                                            ; preds = %bb.aa
   %i.dv = getelementptr inbounds [8 x i8], ptr %i.du, i64 %i.dn
   %i.dw = load i64, ptr %i.dv, align 8
   %i.dx = load ptr, ptr %i.cq, align 8
-  %i.dy = getelementptr inbounds [8 x i8], ptr %i.dx, i64 %2
+  %i.dy = getelementptr inbounds nuw [8 x i8], ptr %i.dx, i64 %2
   store i64 %i.dw, ptr %i.dy, align 8
   %i.dz = trunc i32 %i.dl to i16
   %i.ea = trunc i32 %.1178 to i16
@@ -228,8 +228,8 @@ bb.ad:                                            ; preds = %bb.ac
   %i.ee = getelementptr inbounds [2 x i8], ptr %i.ec, i64 %i.ed
   %i.ef = load i16, ptr %i.ee, align 2
   %i.eg = load ptr, ptr %i.co, align 8
-  %3 = sext i32 %i.dl to i64                      ; 6 uses
-  %i.eh = getelementptr inbounds [2 x i8], ptr %i.eg, i64 %3 ; 2 uses
+  %3 = zext nneg i32 %i.dl to i64                 ; 6 uses
+  %i.eh = getelementptr inbounds nuw [2 x i8], ptr %i.eg, i64 %3 ; 2 uses
   %i.ei = load i16, ptr %i.eh, align 2
   %i.ej = add i16 %i.ei, %i.ef
   store i16 %i.ej, ptr %i.eh, align 2
@@ -237,7 +237,7 @@ bb.ad:                                            ; preds = %bb.ac
   %i.el = getelementptr inbounds [2 x i8], ptr %i.ek, i64 %i.ed
   %i.em = load i16, ptr %i.el, align 2
   %i.en = load ptr, ptr %i.cs, align 8
-  %i.eo = getelementptr inbounds [2 x i8], ptr %i.en, i64 %3 ; 2 uses
+  %i.eo = getelementptr inbounds nuw [2 x i8], ptr %i.en, i64 %3 ; 2 uses
   %i.ep = load i16, ptr %i.eo, align 2
   %i.eq = add i16 %i.ep, %i.em
   store i16 %i.eq, ptr %i.eo, align 2
@@ -245,7 +245,7 @@ bb.ad:                                            ; preds = %bb.ac
   %i.es = getelementptr inbounds [8 x i8], ptr %i.er, i64 %i.ed
   %i.et = load i64, ptr %i.es, align 8
   %i.eu = load ptr, ptr %i.cq, align 8
-  %i.ev = getelementptr inbounds [8 x i8], ptr %i.eu, i64 %3 ; 2 uses
+  %i.ev = getelementptr inbounds nuw [8 x i8], ptr %i.eu, i64 %3 ; 2 uses
   %i.ew = load i64, ptr %i.ev, align 8
   %i.ex = add i64 %i.ew, %i.et
   store i64 %i.ex, ptr %i.ev, align 8
@@ -253,7 +253,7 @@ bb.ad:                                            ; preds = %bb.ac
   %i.ez = getelementptr inbounds [8 x i8], ptr %i.ey, i64 %i.ed
   %i.fa = load i64, ptr %i.ez, align 8
   %i.fb = load ptr, ptr %i.cv, align 8
-  %i.fc = getelementptr inbounds [8 x i8], ptr %i.fb, i64 %3 ; 2 uses
+  %i.fc = getelementptr inbounds nuw [8 x i8], ptr %i.fb, i64 %3 ; 2 uses
   %i.fd = load i64, ptr %i.fc, align 8
   %i.fe = add i64 %i.fd, %i.fa
   store i64 %i.fe, ptr %i.fc, align 8
@@ -272,13 +272,13 @@ bb.ae:                                            ; preds = %bb.ad
 
 bb.af:                                            ; preds = %bb.ae
   %i.fm = load ptr, ptr %i.co, align 8
-  %i.fn = getelementptr inbounds [2 x i8], ptr %i.fm, i64 %3 ; 2 uses
+  %i.fn = getelementptr inbounds nuw [2 x i8], ptr %i.fm, i64 %3 ; 2 uses
   %i.fo = load i16, ptr %i.fn, align 2
   %i.fp = trunc i32 %i.fk to i16
   %i.fq = mul i16 %i.fo, %i.fp
   store i16 %i.fq, ptr %i.fn, align 2
   %i.fr = load ptr, ptr %i.co, align 8
-  %i.fs = getelementptr inbounds [2 x i8], ptr %i.fr, i64 %3 ; 2 uses
+  %i.fs = getelementptr inbounds nuw [2 x i8], ptr %i.fr, i64 %3 ; 2 uses
   %i.ft = load i16, ptr %i.fs, align 2
   %i.fu = zext i16 %i.ft to i32
   %i.fv = sdiv i32 %i.fu, %i.fl
@@ -303,8 +303,8 @@ bb.ah:                                            ; preds = %bb.ag
 
 bb.ai:                                            ; preds = %bb.ag
   %i.gf = load ptr, ptr %i.co, align 8
-  %4 = sext i32 %i.dl to i64
-  %i.gg = getelementptr inbounds [2 x i8], ptr %i.gf, i64 %4
+  %4 = zext nneg i32 %i.dl to i64
+  %i.gg = getelementptr inbounds nuw [2 x i8], ptr %i.gf, i64 %4
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.ai, %bb.ah
@@ -496,10 +496,11 @@ bb.a:
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %bb.f
-  %indvars.iv = phi i64 [ -1, %.lr.ph ], [ %indvars.iv.next, %bb.f ]
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
+  %.019 = phi i32 [ -1, %.lr.ph ], [ %1, %bb.f ]
+  %1 = add nsw i32 %.019, 1                       ; 2 uses
   %i.l = load ptr, ptr %i.k, align 8
-  %i.m = getelementptr inbounds [8 x i8], ptr %i.l, i64 %indvars.iv.next
+  %2 = zext nneg i32 %1 to i64
+  %i.m = getelementptr inbounds nuw [8 x i8], ptr %i.l, i64 %2
   %i.n = load i64, ptr %i.m, align 8              ; 2 uses
   %.not16 = icmp ugt i64 %i.n, %i.g
   %.pre = load i32, ptr %i.a, align 4             ; 4 uses

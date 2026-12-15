@@ -165,8 +165,8 @@ bb.i:                                             ; preds = %bb.h
 .lr.ph102:                                        ; preds = %.lr.ph102.preheader, %._crit_edge94
   %indvars.iv122 = phi i64 [ 0, %.lr.ph102.preheader ], [ %indvars.iv.next123, %._crit_edge94 ] ; 3 uses
   %.062101 = phi i32 [ 0, %.lr.ph102.preheader ], [ %.1.lcssa, %._crit_edge94 ] ; 2 uses
-  %3 = sext i32 %.062101 to i64                   ; 3 uses
-  %i.ay = getelementptr inbounds [32 x i8], ptr %i.ax, i64 %3
+  %3 = zext i32 %.062101 to i64                   ; 2 uses
+  %i.ay = getelementptr inbounds nuw [32 x i8], ptr %i.ax, i64 %3
   %i.az = getelementptr inbounds nuw [48 x i8], ptr %i.f, i64 %indvars.iv122 ; 5 uses
   store ptr %i.ay, ptr %i.az, align 8, !tbaa !16
   %i.ba = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv122
@@ -181,22 +181,22 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 ._crit_edge94.loopexit:                           ; preds = %bb.j
-  %i.bf = trunc nsw i64 %indvars.iv.next119 to i32
+  %i.bf = trunc nuw i64 %indvars.iv.next119 to i32
   br label %._crit_edge94
 
 ._crit_edge94:                                    ; preds = %._crit_edge94.loopexit, %.lr.ph102
-  %.pre-phi = phi i64 [ %indvars.iv.next119, %._crit_edge94.loopexit ], [ %3, %.lr.ph102 ]
-  %.1.lcssa = phi i32 [ %i.bf, %._crit_edge94.loopexit ], [ %.062101, %.lr.ph102 ]
-  %i.bg = phi <2 x double> [ %i.bp, %._crit_edge94.loopexit ], [ splat (double f0x7FEFFFFFFFFFFFFF), %.lr.ph102 ]
-  %4 = phi <2 x double> [ %i.bq, %._crit_edge94.loopexit ], [ splat (double f0xFFEFFFFFFFFFFFFF), %.lr.ph102 ]
-  %i.bh = getelementptr [32 x i8], ptr %i.ax, i64 %.pre-phi
+  %.1.lcssa = phi i32 [ %.062101, %.lr.ph102 ], [ %i.bf, %._crit_edge94.loopexit ] ; 2 uses
+  %4 = phi <2 x double> [ splat (double f0x7FEFFFFFFFFFFFFF), %.lr.ph102 ], [ %i.bp, %._crit_edge94.loopexit ]
+  %i.bg = phi <2 x double> [ splat (double f0xFFEFFFFFFFFFFFFF), %.lr.ph102 ], [ %i.bq, %._crit_edge94.loopexit ]
+  %5 = sext i32 %.1.lcssa to i64
+  %i.bh = getelementptr [32 x i8], ptr %i.ax, i64 %5
   %i.bi = getelementptr i8, ptr %i.bh, i64 -32
   %i.bj = getelementptr inbounds nuw i8, ptr %i.az, i64 8
   store ptr %i.bi, ptr %i.bj, align 8, !tbaa !17
   %i.bk = getelementptr inbounds nuw i8, ptr %i.az, i64 16
-  store <2 x double> %i.bg, ptr %i.bk, align 8, !tbaa !18
+  store <2 x double> %4, ptr %i.bk, align 8, !tbaa !18
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.az, i64 32
-  store <2 x double> %4, ptr %.sroa.9.0..sroa_idx, align 8, !tbaa !18
+  store <2 x double> %i.bg, ptr %.sroa.9.0..sroa_idx, align 8, !tbaa !18
   %indvars.iv.next123 = add nuw nsw i64 %indvars.iv122, 1 ; 2 uses
   %exitcond126.not = icmp eq i64 %indvars.iv.next123, %wide.trip.count125
   br i1 %exitcond126.not, label %._crit_edge103, label %.lr.ph102, !llvm.loop !27
@@ -210,13 +210,13 @@ bb.j:                                             ; preds = %.lr.ph93, %bb.j
   %i.bo = load <2 x double>, ptr %i.bn, align 8, !tbaa !18 ; 3 uses
   %i.bp = tail call nsz <2 x double> @llvm.minnum.v2f64(<2 x double> %i.bl, <2 x double> %i.bo) ; 2 uses
   %i.bq = tail call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %i.bm, <2 x double> %i.bo) ; 2 uses
-  %i.br = getelementptr inbounds [32 x i8], ptr %i.ax, i64 %indvars.iv118 ; 3 uses
+  %i.br = getelementptr inbounds nuw [32 x i8], ptr %i.ax, i64 %indvars.iv118 ; 3 uses
   store <2 x double> %i.bo, ptr %i.br, align 8, !tbaa !18
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 16
   store ptr %i.az, ptr %i.bs, align 8, !tbaa !21
   %i.bt = getelementptr inbounds nuw i8, ptr %i.br, i64 24
   store ptr null, ptr %i.bt, align 8, !tbaa !47
-  %indvars.iv.next119 = add nsw i64 %indvars.iv118, 1 ; 3 uses
+  %indvars.iv.next119 = add nuw nsw i64 %indvars.iv118, 1 ; 2 uses
   %i.bu = add nuw i64 %.091, 1                    ; 2 uses
   %exitcond121.not = icmp eq i64 %i.bu, %i.bd
   br i1 %exitcond121.not, label %._crit_edge94.loopexit, label %bb.j, !llvm.loop !28
@@ -619,7 +619,7 @@ declare hidden void @gv_list_clear_(ptr noundef, i64 noundef) local_unnamed_addr
 declare hidden void @gv_list_free_(ptr noundef) local_unnamed_addr #8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc range(i32 0, 2) i32 @intpoint(ptr nofree noundef readonly captures(address) %0, ptr nofree noundef readonly captures(address) %1, ptr nofree noundef nonnull writeonly captures(none) %2, ptr nofree noundef nonnull writeonly captures(none) %3, i32 noundef %4) unnamed_addr #10 {
+define internal fastcc range(i32 0, 2) i32 @intpoint(ptr nofree noundef readonly captures(address) %0, ptr nofree noundef readonly captures(address) %1, ptr nofree noundef nonnull writeonly captures(none) %2, ptr nofree noundef nonnull writeonly captures(none) %3, i32 noundef range(i32 -2147483648, 4) %4) unnamed_addr #10 {
 bb.a:
   %i.a = icmp slt i32 %4, 1
   br i1 %i.a, label %online.exit204.thread, label %bb.b
@@ -673,7 +673,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %.sroa.1042.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 8
   %i.w = load <2 x double>, ptr %i.v, align 8, !tbaa !18 ; 8 uses
   %.sroa.1042.0.copyload = load double, ptr %.sroa.1042.0..sroa_idx, align 8, !tbaa !18 ; 10 uses
-  switch i32 %4, label %online.exit204.thread [
+  switch i32 %4, label %default.unreachable229 [
     i32 3, label %bb.i
     i32 2, label %bb.n
     i32 1, label %bb.bg
@@ -999,13 +999,16 @@ bb.bi:                                            ; preds = %bb.bg
   store double %i.dz, ptr %2, align 8, !tbaa !18
   br label %online.exit204.thread.sink.split
 
+default.unreachable229:                           ; preds = %bb.h
+  unreachable
+
 online.exit204.thread.sink.split:                 ; preds = %bb.bh, %bb.bi, %bb.j, %bb.m, %bb.l, %online.exit136.thread
   %.sink = phi double [ %i.dr, %online.exit136.thread ], [ %i.ak, %bb.l ], [ %i.bg, %bb.m ], [ %i.ad, %bb.j ], [ %.sroa.1042.0.copyload, %bb.bi ], [ %.sroa.12.0.copyload, %bb.bh ]
   store double %.sink, ptr %3, align 8, !tbaa !18
   br label %online.exit204.thread
 
-online.exit204.thread:                            ; preds = %online.exit204.thread.sink.split, %bb.bc, %bb.bf, %bb.be, %bb.h, %bb.a
-  %.0 = phi i32 [ 0, %bb.a ], [ 0, %bb.bc ], [ 1, %bb.h ], [ 0, %bb.bf ], [ 0, %bb.be ], [ 1, %online.exit204.thread.sink.split ]
+online.exit204.thread:                            ; preds = %online.exit204.thread.sink.split, %bb.bc, %bb.bf, %bb.be, %bb.a
+  %.0 = phi i32 [ 0, %bb.a ], [ 0, %bb.bc ], [ 0, %bb.bf ], [ 0, %bb.be ], [ 1, %online.exit204.thread.sink.split ]
   ret i32 %.0
 }
 

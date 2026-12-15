@@ -202,28 +202,29 @@ bb.a:
   br i1 %.not2126, label %.critedge, label %.lr.ph28
 
 .lr.ph28:                                         ; preds = %.lr.ph.split, %bb.f
-  %1 = phi ptr [ %i.t, %bb.f ], [ %i.b, %.lr.ph.split ] ; 2 uses
-  %i.c = phi ptr [ %i.s, %bb.f ], [ %0, %.lr.ph.split ]
-  %.02227 = phi i32 [ %i.r, %bb.f ], [ 0, %.lr.ph.split ] ; 2 uses
-  %i.d = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(5) @.str.11) #8
+  %i.c = phi ptr [ %i.t, %bb.f ], [ %i.b, %.lr.ph.split ] ; 2 uses
+  %.02227 = phi i32 [ %i.r, %bb.f ], [ 0, %.lr.ph.split ] ; 3 uses
+  %i.d = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.c, ptr noundef nonnull dereferenceable(5) @.str.11) #8
   %i.e = icmp eq i32 %i.d, 0
   br i1 %i.e, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph28
-  %i.f = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(6) @.str.12) #8
+  %i.f = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.c, ptr noundef nonnull dereferenceable(6) @.str.12) #8
   %i.g = icmp eq i32 %i.f, 0
   br i1 %i.g, label %bb.c, label %bb.f
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph28
-  %i.h = getelementptr i8, ptr %i.c, i64 8
+  %1 = zext nneg i32 %.02227 to i64
+  %2 = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %1
+  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !13
   %i.j = icmp eq ptr %i.i, null
   br i1 %i.j, label %.critedge, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.k = add nsw i32 %.02227, 2                   ; 2 uses
-  %2 = sext i32 %i.k to i64
-  %i.l = getelementptr inbounds [8 x i8], ptr %0, i64 %2 ; 3 uses
+  %i.k = add nuw nsw i32 %.02227, 2               ; 2 uses
+  %3 = zext nneg i32 %i.k to i64
+  %i.l = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %3 ; 3 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !13   ; 2 uses
   %i.n = icmp eq ptr %i.m, null
   br i1 %i.n, label %.critedge, label %bb.e
@@ -238,9 +239,9 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.b, %bb.e
   %.1 = phi i32 [ %i.k, %bb.e ], [ %.02227, %bb.b ]
-  %i.r = add nsw i32 %.1, 1                       ; 2 uses
-  %3 = sext i32 %i.r to i64
-  %i.s = getelementptr inbounds [8 x i8], ptr %0, i64 %3 ; 2 uses
+  %i.r = add nuw nsw i32 %.1, 1                   ; 2 uses
+  %4 = zext nneg i32 %i.r to i64
+  %i.s = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %4
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !13   ; 2 uses
   %.not21 = icmp eq ptr %i.t, null
   br i1 %.not21, label %.critedge, label %.lr.ph28

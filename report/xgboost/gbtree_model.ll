@@ -204,7 +204,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   store ptr %i.bu, ptr %4, align 8
   store ptr %0, ptr %i.hi, align 8
-  invoke fastcc void @"_ZZN7xgboost3gbm11GBTreeModel9LoadModelERKNS_4JsonEENK3$_0clIiEEDaT_"(ptr noundef nonnull align 8 dereferenceable(16) %4, i32 noundef %.060109.i.i)
+  invoke fastcc void @"_ZZN7xgboost3gbm11GBTreeModel9LoadModelERKNS_4JsonEENK3$_0clIiEEDaT_"(ptr noundef nonnull align 8 dereferenceable(16) %4, i32 noundef range(i32 0, -2147483648) %.060109.i.i)
           to label %bb.az unwind label %bb.am
 
 bb.am:                                            ; preds = %.lr.ph110.i.i
@@ -607,7 +607,7 @@ bb.h:                                             ; preds = %_ZSt27__uninitializ
 }
 
 ; Function Attrs: inlinehint mustprogress uwtable
-define internal fastcc void @"_ZZN7xgboost3gbm11GBTreeModel9LoadModelERKNS_4JsonEENK3$_0clIiEEDaT_"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, i32 noundef %1) unnamed_addr #16 align 2 personality ptr @__gxx_personality_v0 {
+define internal fastcc void @"_ZZN7xgboost3gbm11GBTreeModel9LoadModelERKNS_4JsonEENK3$_0clIiEEDaT_"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, i32 noundef range(i32 0, -2147483648) %1) unnamed_addr #16 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 3 uses
   %i.b = alloca i64, align 8                      ; 7 uses
@@ -619,7 +619,7 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !124  ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #13
   %i.e = load ptr, ptr %0, align 8, !tbaa !416, !nonnull !165, !align !166
-  %5 = sext i32 %1 to i64                         ; 2 uses
+  %5 = zext nneg i32 %1 to i64
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !80
   %i.g = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %5
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #13
@@ -659,7 +659,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.b,
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #13
   store i64 %i.s, ptr %i.b, align 8, !tbaa !64
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #13
-  %i.x = icmp eq i64 %i.s, %5
+  %6 = zext nneg i32 %1 to i64
+  %i.x = icmp eq i64 %i.s, %6
   br i1 %i.x, label %_ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED2Ev.exit, label %_ZN4dmlc11LogCheck_EQIliEESt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS7_EERKT_RKT0_.exit
 
 _ZN4dmlc11LogCheck_EQIliEESt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS7_EERKT_RKT0_.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit

@@ -202,17 +202,17 @@ bb.j:                                             ; preds = %bb.k, %.lr.ph.i29
   %.043.i = phi ptr [ null, %.lr.ph.i29 ], [ %.1.i, %bb.k ] ; 2 uses
   %.03142.i = phi i32 [ 0, %.lr.ph.i29 ], [ %.2.i, %bb.k ] ; 3 uses
   %i.bl = getelementptr inbounds nuw [8 x i8], ptr %i.az, i64 %indvars.iv.i ; 2 uses
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 3 uses
-  %7 = sext i32 %.03142.i to i64
-  %.not38.i = icmp slt i64 %indvars.iv.i, %7
+  %indvars.iv.next.i = add nuw i64 %indvars.iv.i, 1 ; 3 uses
+  %7 = trunc nuw i64 %indvars.iv.i to i32
+  %.not38.i = icmp sgt i32 %.03142.i, %7
   br i1 %.not38.i, label %bb.k, label %st_mult.exit.i
 
 st_mult.exit.i:                                   ; preds = %bb.j
   %i.bm = mul i32 %.03142.i, 3
   %i.bn = add i32 %i.bm, 48
-  %8 = sdiv i32 %i.bn, 2
+  %8 = lshr i32 %i.bn, 1
   %i.bo = trunc nuw i64 %indvars.iv.next.i to i32
-  %..i = call i32 @llvm.smax.i32(i32 %8, i32 %i.bo) ; 2 uses
+  %..i = call i32 @llvm.umax.i32(i32 %8, i32 %i.bo) ; 2 uses
   %i.bp = zext nneg i32 %..i to i64
   %i.bq = shl nuw nsw i64 %i.bp, 4
   %i.br = call ptr @xrealloc(ptr noundef %.043.i, i64 noundef %i.bq) #15
@@ -613,6 +613,9 @@ declare noundef i32 @puts(ptr noundef readonly captures(none)) local_unnamed_add
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.usub.sat.i64(i64, i64) #14
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #14
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #14

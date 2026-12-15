@@ -206,13 +206,15 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.m
-  %.082 = phi i32 [ 0, %bb.j ], [ %i.ac, %bb.m ]  ; 4 uses
+  %.082 = phi i32 [ 0, %bb.j ], [ %i.ac, %bb.m ]  ; 5 uses
   %.06581 = phi i32 [ %2, %bb.j ], [ %.166, %bb.m ] ; 3 uses
-  %i.s = load ptr, ptr %i.m, align 8
-  %5 = sext i32 %.082 to i64
-  %i.t = getelementptr inbounds [24 x i8], ptr %i.s, i64 %5 ; 3 uses
-  %i.u = getelementptr i8, ptr %i.t, i64 24       ; 2 uses
-  %i.v = tail call i32 @SDL_memcmp_REAL(ptr noundef %i.t, ptr noundef %i.u, i64 noundef 24) #11
+  %i.s = load ptr, ptr %i.m, align 8              ; 2 uses
+  %5 = zext nneg i32 %.082 to i64
+  %6 = getelementptr inbounds nuw [24 x i8], ptr %i.s, i64 %5 ; 2 uses
+  %7 = zext nneg i32 %.082 to i64
+  %i.t = getelementptr inbounds nuw [24 x i8], ptr %i.s, i64 %7
+  %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 24 ; 2 uses
+  %i.v = tail call i32 @SDL_memcmp_REAL(ptr noundef %6, ptr noundef nonnull %i.u, i64 noundef 24) #11
   %i.w = icmp eq i32 %i.v, 0
   br i1 %i.w, label %bb.l, label %bb.m
 
@@ -220,7 +222,7 @@ bb.l:                                             ; preds = %bb.k
   %i.x = sub nsw i32 %.06581, %.082
   %i.y = sext i32 %i.x to i64
   %i.z = mul nuw nsw i64 %i.y, 24
-  tail call void @llvm.memmove.p0.p0.i64(ptr align 4 %i.t, ptr align 4 %i.u, i64 %i.z, i1 false)
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %6, ptr nonnull align 4 %i.u, i64 %i.z, i1 false)
   %i.aa = add nsw i32 %.082, -1
   %i.ab = add nsw i32 %.06581, -1
   br label %bb.m

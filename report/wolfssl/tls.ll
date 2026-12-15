@@ -204,12 +204,12 @@ bb.s:                                             ; preds = %.lr.ph175, %._crit_
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #15
   %i.cf = add nsw i32 %.0129172, %i.br
   %i.cg = xor i32 %.0129172, -1                   ; 2 uses
-  %i.ch = add i32 %i.al, %i.cg
+  %i.ch = add nsw i32 %i.al, %i.cg
   %.neg7.i = and i32 %i.cf, %i.ch                 ; 2 uses
   %i.ci = ashr i32 %.neg7.i, 31
   %i.cj = trunc nsw i32 %i.ci to i8               ; 2 uses
-  %i.ck = add i32 %.0129172, %i.bs
-  %i.cl = add i32 %i.ak, %i.cg
+  %i.ck = add nsw i32 %.0129172, %i.bs
+  %i.cl = add nsw i32 %i.ak, %i.cg
   %.neg7.i150 = and i32 %i.ck, %i.cl              ; 2 uses
   %i.cm = ashr i32 %.neg7.i150, 31
   %i.cn = trunc nsw i32 %i.cm to i8               ; 4 uses
@@ -219,16 +219,17 @@ bb.s:                                             ; preds = %.lr.ph175, %._crit_
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %bb.y
-  %indvars.iv = phi i64 [ 0, %bb.s ], [ %indvars.iv.next, %bb.y ] ; 5 uses
+  %indvars.iv = phi i64 [ 0, %bb.s ], [ %indvars.iv.next, %bb.y ] ; 6 uses
   %.1126170 = phi i32 [ %.0125173, %bb.s ], [ %i.de, %bb.y ] ; 5 uses
-  %i.cr = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
-  %i.cs = add i32 %i.cr, %i.bt                    ; 2 uses
+  %i.cr = trunc nuw nsw i64 %indvars.iv to i32
   %8 = xor i32 %i.cr, -1
-  %9 = add i32 %i.ad, %8
-  %.neg7.i151 = and i32 %9, %.neg7.i
-  %i.ct = and i32 %.neg7.i151, %i.cs
+  %i.cs = add nsw i32 %i.ad, %8
+  %.neg7.i151 = and i32 %i.cs, %.neg7.i
+  %9 = trunc i64 %indvars.iv to i32
+  %10 = add i32 %9, %i.bt                         ; 2 uses
+  %i.ct = and i32 %.neg7.i151, %10
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  %i.cu = lshr i32 %i.cs, 31
+  %i.cu = lshr i32 %10, 31
   %i.cv = trunc nuw nsw i32 %i.cu to i8
   %i.cw = add nsw i8 %i.cv, -1
   store volatile i8 %i.cw, ptr %i.c, align 1, !tbaa !63

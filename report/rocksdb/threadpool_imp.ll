@@ -204,7 +204,7 @@ _ZNSt14_Function_baseD2Ev.exit2:                  ; preds = %_ZNSt14_Function_ba
 declare void @_ZNSt18condition_variable10notify_oneEv(ptr noundef nonnull align 8 dereferenceable(48)) local_unnamed_addr #8
 
 ; Function Attrs: mustprogress uwtable
-define noundef i32 @_ZN7rocksdb14ThreadPoolImpl4Impl10UnScheduleEPv(ptr noundef nonnull align 8 dereferenceable(240) %0, ptr nofree noundef readnone captures(address) %1) local_unnamed_addr #3 align 2 personality ptr @__gxx_personality_v0 {
+define noundef range(i32 0, -2147483648) i32 @_ZN7rocksdb14ThreadPoolImpl4Impl10UnScheduleEPv(ptr noundef nonnull align 8 dereferenceable(240) %0, ptr nofree noundef readnone captures(address) %1) local_unnamed_addr #3 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"struct.std::_Deque_iterator", align 8 ; 6 uses
   %3 = alloca %"class.std::vector.7", align 8     ; 13 uses
@@ -319,7 +319,7 @@ bb.j:                                             ; preds = %_ZNSt6vectorISt8fun
   %.sroa.16.0.copyload = load ptr, ptr %.sroa.16.0..sroa_idx, align 8, !tbaa !74
   %.sroa.20.0.copyload = load ptr, ptr %.sroa.20.0..sroa_idx, align 8, !tbaa !94
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #26
-  %i.ah = add nsw i32 %.01146, 1
+  %i.ah = add nuw nsw i32 %.01146, 1
   %.pre = load ptr, ptr %i.h, align 8, !tbaa !60, !noalias !184
   br label %_ZNSt15_Deque_iteratorIN7rocksdb14ThreadPoolImpl4Impl6BGItemERS3_PS3_EppEv.exit
 
@@ -722,7 +722,7 @@ bb.y:                                             ; preds = %_ZNSt14_Function_ba
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef i32 @_ZN7rocksdb14ThreadPoolImpl10UnScheduleEPv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef readnone captures(address) %1) local_unnamed_addr #3 align 2 {
+define noundef range(i32 0, -2147483648) i32 @_ZN7rocksdb14ThreadPoolImpl10UnScheduleEPv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef readnone captures(address) %1) local_unnamed_addr #3 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !96
@@ -1125,11 +1125,11 @@ bb.t:                                             ; preds = %_ZNSt15_Deque_itera
   %.sroa.8.0 = phi ptr [ %i.cq, %bb.s ], [ %.sroa.8.1, %_ZNSt15_Deque_iteratorIN7rocksdb14ThreadPoolImpl4Impl6BGItemERS3_PS3_EmIEl.exit.i34 ]
   %.sroa.062.0 = phi ptr [ %i.cs, %bb.s ], [ %storemerge.i.i.i35, %_ZNSt15_Deque_iteratorIN7rocksdb14ThreadPoolImpl4Impl6BGItemERS3_PS3_EmIEl.exit.i34 ] ; 4 uses
   %i.cv = phi ptr [ %i.cr, %bb.s ], [ %.sroa.463.1, %_ZNSt15_Deque_iteratorIN7rocksdb14ThreadPoolImpl4Impl6BGItemERS3_PS3_EmIEl.exit.i34 ] ; 3 uses
-  %.018.i27 = phi ptr [ %i.cu, %bb.s ], [ %i.de, %_ZNSt15_Deque_iteratorIN7rocksdb14ThreadPoolImpl4Impl6BGItemERS3_PS3_EmIEl.exit.i34 ] ; 2 uses
-  %.01617.i28 = phi i64 [ 7, %bb.s ], [ %i.ez, %_ZNSt15_Deque_iteratorIN7rocksdb14ThreadPoolImpl4Impl6BGItemERS3_PS3_EmIEl.exit.i34 ] ; 2 uses
+  %.018.i27 = phi ptr [ %i.cu, %bb.s ], [ %11, %_ZNSt15_Deque_iteratorIN7rocksdb14ThreadPoolImpl4Impl6BGItemERS3_PS3_EmIEl.exit.i34 ] ; 3 uses
+  %.01617.i28 = phi i64 [ 7, %bb.s ], [ %i.ez, %_ZNSt15_Deque_iteratorIN7rocksdb14ThreadPoolImpl4Impl6BGItemERS3_PS3_EmIEl.exit.i34 ] ; 3 uses
   %i.cw = ptrtoint ptr %.sroa.062.0 to i64
   %i.cx = ptrtoint ptr %i.cv to i64
-  %i.cy = sub i64 %i.cw, %i.cx
+  %i.cy = sub i64 %i.cw, %i.cx                    ; 2 uses
   %i.cz = sdiv exact i64 %i.cy, 72                ; 2 uses
   %.not.i29 = icmp eq ptr %.sroa.062.0, %i.cv
   br i1 %.not.i29, label %bb.u, label %bb.v
@@ -1138,21 +1138,29 @@ bb.u:                                             ; preds = %bb.t
   %i.da = getelementptr inbounds i8, ptr %.sroa.11.0, i64 -8
   %i.db = load ptr, ptr %i.da, align 8, !tbaa !74, !noalias !261
   %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 504
-  br label %bb.v
+  %6 = call i64 @llvm.umin.i64(i64 %.01617.i28, i64 7) ; 2 uses
+  %7 = sub nsw i64 0, %6                          ; 2 uses
+  %8 = getelementptr inbounds [72 x i8], ptr %.018.i27, i64 %7
+  br label %.lr.ph.i53
 
-bb.v:                                             ; preds = %bb.u, %bb.t
-  %.015.i30 = phi i64 [ 7, %bb.u ], [ %i.cz, %bb.t ] ; 2 uses
-  %.09.i31 = phi ptr [ %i.dc, %bb.u ], [ %.sroa.062.0, %bb.t ]
-  %.sroa.speculated.i32 = call i64 @llvm.smin.i64(i64 %.015.i30, i64 %.01617.i28) ; 4 uses
-  %i.dd = sub nsw i64 0, %.sroa.speculated.i32    ; 2 uses
-  %i.de = getelementptr inbounds [72 x i8], ptr %.018.i27, i64 %i.dd
-  %i.df = icmp sgt i64 %.015.i30, 0
-  br i1 %i.df, label %.lr.ph.i53.a, label %_ZNSt20__copy_move_backwardILb1ELb0ESt26random_access_iterator_tagE13__copy_move_bIPN7rocksdb14ThreadPoolImpl4Impl6BGItemES7_EET0_T_S9_S8_.exit
+bb.v:                                             ; preds = %bb.t
+  %.sroa.speculated.i32 = call i64 @llvm.smin.i64(i64 %i.cz, i64 %.01617.i28) ; 3 uses
+  %i.dd = sub nsw i64 0, %.sroa.speculated.i32    ; 3 uses
+  %i.de = getelementptr inbounds [72 x i8], ptr %.018.i27, i64 %i.dd ; 2 uses
+  %i.df = icmp sgt i64 %i.cy, 0
+  br i1 %i.df, label %.lr.ph.i53, label %_ZNSt20__copy_move_backwardILb1ELb0ESt26random_access_iterator_tagE13__copy_move_bIPN7rocksdb14ThreadPoolImpl4Impl6BGItemES7_EET0_T_S9_S8_.exit
 
-.lr.ph.i53.a:                                     ; preds = %bb.v, %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i
-  %.012.i = phi i64 [ %i.ej, %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i ], [ %.sroa.speculated.i32, %bb.v ] ; 2 uses
-  %.0611.i = phi ptr [ %i.dh, %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i ], [ %.09.i31, %bb.v ] ; 7 uses
-  %.0710.i = phi ptr [ %i.dg, %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i ], [ %.018.i27, %bb.v ] ; 7 uses
+.lr.ph.i53:                                       ; preds = %bb.u, %bb.v
+  %9 = phi ptr [ %8, %bb.u ], [ %i.de, %bb.v ]
+  %10 = phi i64 [ %7, %bb.u ], [ %i.dd, %bb.v ]
+  %.sroa.speculated.i32102 = phi i64 [ %6, %bb.u ], [ %.sroa.speculated.i32, %bb.v ] ; 2 uses
+  %.09.i31100 = phi ptr [ %i.dc, %bb.u ], [ %.sroa.062.0, %bb.v ]
+  br label %.lr.ph.i53.a
+
+.lr.ph.i53.a:                                     ; preds = %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i, %.lr.ph.i53
+  %.012.i = phi i64 [ %.sroa.speculated.i32102, %.lr.ph.i53 ], [ %i.ej, %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i ] ; 2 uses
+  %.0611.i = phi ptr [ %.09.i31100, %.lr.ph.i53 ], [ %i.dh, %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i ] ; 7 uses
+  %.0710.i = phi ptr [ %.018.i27, %.lr.ph.i53 ], [ %i.dg, %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i ] ; 7 uses
   %i.dg = getelementptr inbounds i8, ptr %.0710.i, i64 -72 ; 2 uses
   %i.dh = getelementptr inbounds i8, ptr %.0611.i, i64 -72 ; 2 uses
   %i.di = load ptr, ptr %i.dg, align 8, !tbaa !89, !noalias !261
@@ -1250,7 +1258,10 @@ _ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i: ; preds = %bb.aa, %_ZNSt8
   br i1 %i.ek, label %.lr.ph.i53.a, label %_ZNSt20__copy_move_backwardILb1ELb0ESt26random_access_iterator_tagE13__copy_move_bIPN7rocksdb14ThreadPoolImpl4Impl6BGItemES7_EET0_T_S9_S8_.exit, !llvm.loop !6
 
 _ZNSt20__copy_move_backwardILb1ELb0ESt26random_access_iterator_tagE13__copy_move_bIPN7rocksdb14ThreadPoolImpl4Impl6BGItemES7_EET0_T_S9_S8_.exit: ; preds = %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i, %bb.v
-  %i.el = sub nsw i64 %i.cz, %.sroa.speculated.i32 ; 5 uses
+  %11 = phi ptr [ %i.de, %bb.v ], [ %9, %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i ]
+  %12 = phi i64 [ %i.dd, %bb.v ], [ %10, %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i ]
+  %.sroa.speculated.i32101 = phi i64 [ %.sroa.speculated.i32, %bb.v ], [ %.sroa.speculated.i32102, %_ZN7rocksdb14ThreadPoolImpl4Impl6BGItemaSEOS2_.exit.i ] ; 2 uses
+  %i.el = sub nsw i64 %i.cz, %.sroa.speculated.i32101 ; 5 uses
   %i.em = icmp sgt i64 %i.el, -1
   br i1 %i.em, label %bb.ac, label %bb.af
 
@@ -1259,7 +1270,7 @@ bb.ac:                                            ; preds = %_ZNSt20__copy_move_
   br i1 %i.en, label %bb.ad, label %bb.ae
 
 bb.ad:                                            ; preds = %bb.ac
-  %i.eo = getelementptr inbounds [72 x i8], ptr %.sroa.062.0, i64 %i.dd
+  %i.eo = getelementptr inbounds [72 x i8], ptr %.sroa.062.0, i64 %12
   br label %_ZNSt15_Deque_iteratorIN7rocksdb14ThreadPoolImpl4Impl6BGItemERS3_PS3_EmIEl.exit.i34
 
 bb.ae:                                            ; preds = %bb.ac
@@ -1287,7 +1298,7 @@ _ZNSt15_Deque_iteratorIN7rocksdb14ThreadPoolImpl4Impl6BGItemERS3_PS3_EmIEl.exit.
   %.sroa.8.1 = phi ptr [ %.sroa.8.0, %bb.ad ], [ %i.ew, %bb.ag ] ; 4 uses
   %.sroa.463.1 = phi ptr [ %i.cv, %bb.ad ], [ %i.ev, %bb.ag ] ; 4 uses
   %storemerge.i.i.i35 = phi ptr [ %i.eo, %bb.ad ], [ %i.ey, %bb.ag ] ; 4 uses
-  %i.ez = sub nsw i64 %.01617.i28, %.sroa.speculated.i32 ; 2 uses
+  %i.ez = sub nsw i64 %.01617.i28, %.sroa.speculated.i32101 ; 2 uses
   %i.fa = icmp sgt i64 %i.ez, 0
   br i1 %i.fa, label %bb.t, label %_ZSt23__copy_move_backward_a1ILb1EPN7rocksdb14ThreadPoolImpl4Impl6BGItemES3_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RS9_PS9_EE6__typeES7_S7_SC_.exit36, !llvm.loop !250
 

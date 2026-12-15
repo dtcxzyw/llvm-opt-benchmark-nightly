@@ -204,19 +204,60 @@ declare i32 @usleep(i32 noundef) local_unnamed_addr #6
 declare i32 @pthread_cond_wait(ptr noundef, ptr noundef) local_unnamed_addr #6
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc i32 @logger_thread_poll_watchers(i32 noundef range(i32 0, 2) %0, i32 noundef range(i32 -2147483648, 20) %1) unnamed_addr #1 {
+define internal fastcc i32 @logger_thread_poll_watchers(i32 noundef range(i32 0, 2) %0, i32 noundef range(i32 -1, 20) %1) unnamed_addr #1 {
 bb.a:
-  %i.a = alloca i32, align 4                      ; 10 uses
+  %i.a = alloca i32, align 4                      ; 11 uses
   %i.b = alloca [1 x i8], align 1                 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
   store i32 0, ptr %i.a, align 4, !tbaa !15
   %.not79 = icmp eq i32 %1, -1                    ; 3 uses
   %.not82 = icmp eq i32 %0, 0
-  br i1 %.not82, label %.split.us.preheader, label %.split
+  br i1 %.not82, label %.split.us, label %.split
 
-.split.us.preheader:                              ; preds = %bb.a
-  %i.c = zext i32 %1 to i64
+.split.us:                                        ; preds = %bb.a
+  br i1 %.not79, label %.split.us.split.us, label %.split.us.preheader
+
+.split.us.preheader:                              ; preds = %.split.us
+  %i.c = zext nneg i32 %1 to i64
   br label %.split.us.a
+
+.split.us.split.us:                               ; preds = %.split.us, %18
+  %indvars.iv119 = phi i64 [ %indvars.iv.next120, %18 ], [ 0, %.split.us ] ; 2 uses
+  %.05889.us.us = phi i32 [ %.260.us.us, %18 ], [ 0, %.split.us ] ; 4 uses
+  %2 = getelementptr inbounds nuw [8 x i8], ptr @watchers, i64 %indvars.iv119
+  %3 = load ptr, ptr %2, align 8, !tbaa !34       ; 4 uses
+  %4 = icmp eq ptr %3, null
+  br i1 %4, label %18, label %5
+
+5:                                                ; preds = %.split.us.split.us
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 48
+  %7 = load ptr, ptr %6, align 8, !tbaa !42
+  %8 = call ptr @bipbuf_peek_all(ptr noundef %7, ptr noundef nonnull %i.a) #18
+  %.not81.us.us = icmp eq ptr %8, null
+  br i1 %.not81.us.us, label %16, label %9
+
+9:                                                ; preds = %5
+  %10 = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %11 = load i32, ptr %10, align 8, !tbaa !37
+  %12 = zext nneg i32 %.05889.us.us to i64
+  %13 = getelementptr inbounds nuw [8 x i8], ptr @watchers_pollfds, i64 %12 ; 2 uses
+  store i32 %11, ptr %13, align 8, !tbaa !91
+  %14 = getelementptr inbounds nuw i8, ptr %13, i64 4
+  store i16 4, ptr %14, align 4, !tbaa !92
+  %15 = add nuw nsw i32 %.05889.us.us, 1
+  br label %16
+
+16:                                               ; preds = %5, %9
+  %.159.us.us = phi i32 [ %15, %9 ], [ %.05889.us.us, %5 ]
+  %17 = getelementptr inbounds nuw i8, ptr %3, i64 32
+  store i8 0, ptr %17, align 8, !tbaa !44
+  br label %18
+
+18:                                               ; preds = %16, %.split.us.split.us
+  %.260.us.us = phi i32 [ %.159.us.us, %16 ], [ %.05889.us.us, %.split.us.split.us ] ; 2 uses
+  %indvars.iv.next120 = add nuw nsw i64 %indvars.iv119, 1 ; 2 uses
+  %exitcond122.not = icmp eq i64 %indvars.iv.next120, 20
+  br i1 %exitcond122.not, label %.split91.us, label %.split.us.split.us, !llvm.loop !88
 
 .split.us.a:                                      ; preds = %.split.us.preheader, %bb.e
   %indvars.iv113 = phi i64 [ 0, %.split.us.preheader ], [ %indvars.iv.next114, %bb.e ] ; 3 uses
@@ -225,8 +266,7 @@ bb.a:
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !34   ; 4 uses
   %i.f = icmp ne ptr %i.e, null
   %.not80.us = icmp eq i64 %indvars.iv113, %i.c
-  %or.cond.us = or i1 %.not79, %.not80.us
-  %or.cond = and i1 %i.f, %or.cond.us
+  %or.cond = and i1 %i.f, %.not80.us
   br i1 %or.cond, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %.split.us.a
@@ -239,12 +279,12 @@ bb.b:                                             ; preds = %.split.us.a
 bb.c:                                             ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.k = load i32, ptr %i.j, align 8, !tbaa !37
-  %2 = sext i32 %.05889.us to i64
-  %i.l = getelementptr inbounds [8 x i8], ptr @watchers_pollfds, i64 %2 ; 2 uses
+  %19 = zext nneg i32 %.05889.us to i64
+  %i.l = getelementptr inbounds nuw [8 x i8], ptr @watchers_pollfds, i64 %19 ; 2 uses
   store i32 %i.k, ptr %i.l, align 8, !tbaa !91
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 4
   store i16 4, ptr %i.m, align 4, !tbaa !92
-  %i.n = add nsw i32 %.05889.us, 1
+  %i.n = add nuw nsw i32 %.05889.us, 1
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c
@@ -263,7 +303,7 @@ bb.e:                                             ; preds = %bb.d, %.split.us.a
   br i1 %.not79, label %.split.split.us, label %.split.split.preheader
 
 .split.split.preheader:                           ; preds = %.split
-  %i.p = zext i32 %1 to i64
+  %i.p = zext nneg i32 %1 to i64
   br label %.split.split
 
 .split.split.us:                                  ; preds = %.split, %bb.g
@@ -281,13 +321,13 @@ bb.f:                                             ; preds = %.split.split.us
   %.not81.us96 = icmp eq ptr %i.v, null
   %i.w = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   %i.x = load i32, ptr %i.w, align 8, !tbaa !37
-  %3 = sext i32 %.05889.us92 to i64
-  %i.y = getelementptr inbounds [8 x i8], ptr @watchers_pollfds, i64 %3 ; 2 uses
+  %20 = zext nneg i32 %.05889.us92 to i64
+  %i.y = getelementptr inbounds nuw [8 x i8], ptr @watchers_pollfds, i64 %20 ; 2 uses
   store i32 %i.x, ptr %i.y, align 8, !tbaa !91
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 4
   %. = select i1 %.not81.us96, i16 1, i16 4
   store i16 %., ptr %i.z, align 4, !tbaa !92
-  %.159.us97 = add nsw i32 %.05889.us92, 1
+  %.159.us97 = add nuw nsw i32 %.05889.us92, 1
   %i.aa = getelementptr inbounds nuw i8, ptr %i.r, i64 32
   store i8 0, ptr %i.aa, align 8, !tbaa !44
   br label %bb.g
@@ -315,13 +355,13 @@ bb.h:                                             ; preds = %.split.split
   %.not81 = icmp eq ptr %i.ag, null
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
   %i.ai = load i32, ptr %i.ah, align 8, !tbaa !37
-  %4 = sext i32 %.05889 to i64
-  %i.aj = getelementptr inbounds [8 x i8], ptr @watchers_pollfds, i64 %4 ; 2 uses
+  %21 = zext nneg i32 %.05889 to i64
+  %i.aj = getelementptr inbounds nuw [8 x i8], ptr @watchers_pollfds, i64 %21 ; 2 uses
   store i32 %i.ai, ptr %i.aj, align 8, !tbaa !91
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 4
   %.130 = select i1 %.not81, i16 1, i16 4
   store i16 %.130, ptr %i.ak, align 4, !tbaa !92
-  %.159 = add nsw i32 %.05889, 1
+  %.159 = add nuw nsw i32 %.05889, 1
   %i.al = getelementptr inbounds nuw i8, ptr %i.ac, i64 32
   store i8 0, ptr %i.al, align 8, !tbaa !44
   br label %bb.i
@@ -332,14 +372,14 @@ bb.i:                                             ; preds = %.split.split, %bb.h
   %exitcond.not = icmp eq i64 %indvars.iv.next, 20
   br i1 %exitcond.not, label %.split91.us, label %.split.split, !llvm.loop !88
 
-.split91.us:                                      ; preds = %bb.i, %bb.g, %bb.e
-  %.us-phi = phi i32 [ %.260.us, %bb.e ], [ %.260.us98, %bb.g ], [ %.260, %bb.i ] ; 2 uses
+.split91.us:                                      ; preds = %bb.i, %bb.g, %bb.e, %18
+  %.us-phi = phi i32 [ %.260.us98, %bb.g ], [ %.260.us, %bb.e ], [ %.260.us.us, %18 ], [ %.260, %bb.i ] ; 2 uses
   %i.am = icmp eq i32 %.us-phi, 0
   br i1 %i.am, label %.loopexit, label %bb.j
 
 bb.j:                                             ; preds = %.split91.us
-  %5 = sext i32 %.us-phi to i64
-  %i.an = call i32 @poll(ptr noundef nonnull @watchers_pollfds, i64 noundef %5, i32 noundef 0) #18
+  %22 = zext nneg i32 %.us-phi to i64
+  %i.an = call i32 @poll(ptr noundef nonnull @watchers_pollfds, i64 noundef %22, i32 noundef 0) #18
   %i.ao = icmp slt i32 %i.an, 0
   br i1 %i.ao, label %bb.k, label %.preheader
 
@@ -365,8 +405,8 @@ bb.l:                                             ; preds = %.preheader, %bb.ac
 
 bb.m:                                             ; preds = %bb.l
   store i32 0, ptr %i.a, align 4, !tbaa !15
-  %6 = sext i32 %.361102 to i64
-  %i.at = getelementptr inbounds [8 x i8], ptr @watchers_pollfds, i64 %6
+  %23 = zext nneg i32 %.361102 to i64
+  %i.at = getelementptr inbounds nuw [8 x i8], ptr @watchers_pollfds, i64 %23
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 6 ; 2 uses
   %i.av = load i16, ptr %i.au, align 2, !tbaa !93
   %i.aw = and i16 %i.av, 1
@@ -411,7 +451,7 @@ bb.p:                                             ; preds = %bb.n, %bb.o
   call void @bipbuf_free(ptr noundef %i.bm) #18
   call void @free(ptr noundef nonnull %i.ar) #18
   call fastcc void @logger_set_flags()
-  %i.bn = add nsw i32 %.361102, 1
+  %i.bn = add nuw nsw i32 %.361102, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #18
   br label %bb.ac
 
@@ -530,7 +570,7 @@ bb.aa:                                            ; preds = %bb.x
 
 bb.ab:                                            ; preds = %bb.z, %bb.y, %bb.aa, %.thread86, %bb.s, %bb.t, %bb.q
   %.2 = phi i32 [ %.057103, %bb.s ], [ %.057103, %bb.q ], [ %.057103, %bb.t ], [ %.057103, %bb.z ], [ %i.di, %bb.aa ], [ %.057103, %bb.y ], [ %.057103, %.thread86 ]
-  %i.dj = add nsw i32 %.361102, 1
+  %i.dj = add nuw nsw i32 %.361102, 1
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.p, %bb.l, %bb.ab

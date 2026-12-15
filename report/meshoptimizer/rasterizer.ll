@@ -204,13 +204,13 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 declare i32 @__gxx_personality_v0(...)
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define internal fastcc void @_ZN7meshoptL18rasterizeTrianglesEPNS_14OverdrawBufferEPKfmi(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, i64 noundef %2, i32 noundef range(i32 -2147483648, 3) %3) unnamed_addr #3 {
+define internal fastcc void @_ZN7meshoptL18rasterizeTrianglesEPNS_14OverdrawBufferEPKfmi(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, i64 noundef %2, i32 noundef range(i32 0, 3) %3) unnamed_addr #3 {
 bb.a:
   %.not = icmp eq i64 %2, 0
   br i1 %.not, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a
-  switch i32 %3, label %._crit_edge [
+  switch i32 %3, label %default.unreachable [
     i32 0, label %.lr.ph.split.us
     i32 1, label %.lr.ph.split.us42
     i32 2, label %.lr.ph.split.us45
@@ -294,7 +294,10 @@ bb.a:
   %i.bh = icmp ult i64 %i.bg, %2
   br i1 %i.bh, label %.lr.ph.split.us45, label %._crit_edge, !llvm.loop !32
 
-._crit_edge:                                      ; preds = %.lr.ph.split.us45, %.lr.ph.split.us42, %.lr.ph.split.us, %.lr.ph, %bb.a
+default.unreachable:                              ; preds = %.lr.ph
+  unreachable
+
+._crit_edge:                                      ; preds = %.lr.ph.split.us45, %.lr.ph.split.us42, %.lr.ph.split.us, %bb.a
   ret void
 }
 

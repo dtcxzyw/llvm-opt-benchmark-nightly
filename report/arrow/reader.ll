@@ -204,8 +204,7 @@ bb.ab:                                            ; preds = %bb.aa
 bb.ac:                                            ; preds = %bb.ab
   %i.gd = load ptr, ptr %3, align 8, !tbaa !460, !noalias !1044
   %i.ge = lshr i64 %indvars.iv.i, 6
-  %.zext.i = and i64 %i.ge, 67108863
-  %i.gf = getelementptr inbounds nuw [8 x i8], ptr %i.gd, i64 %.zext.i
+  %i.gf = getelementptr inbounds nuw [8 x i8], ptr %i.gd, i64 %i.ge
   %i.gg = and i64 %indvars.iv.i, 63
   %i.gh = shl nuw i64 1, %i.gg
   %i.gi = load i64, ptr %i.gf, align 8, !tbaa !524
@@ -608,14 +607,14 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge.
   br i1 %i.ap, label %bb.e, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_less_iterEEvT_S9_S9_RT0_.exit.i.i
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
-  %i.aq = getelementptr inbounds [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
+  %i.aq = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
   store i32 %i.ao, ptr %i.aq, align 4, !tbaa !100
   %.not7.i.i.i = icmp eq i64 %.0920.i.i56.i.i.i, 0
   br i1 %.not7.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_less_iterEEvT_S9_S9_RT0_.exit.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !45
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_less_iterEEvT_S9_S9_RT0_.exit.i.i: ; preds = %bb.e, %.lr.ph.i.i.i.i.i, %bb.d
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.d ], [ %.019.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ 0, %bb.e ]
-  %i.ar = getelementptr inbounds [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
+  %i.ar = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
   store i32 %i.j, ptr %i.ar, align 4, !tbaa !100
   %i.as = icmp sgt i64 %i.m, 4
   br i1 %i.as, label %.lr.ph.i.i, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_less_iterEEvT_S9_S9_T0_.exit, !llvm.loop !1814
@@ -1018,8 +1017,7 @@ bb.co:                                            ; preds = %bb.cn
 
 bb.cp:                                            ; preds = %bb.co
   %i.mf = lshr i64 %indvars.iv.i.i.i.i.i.i, 6
-  %.zext.i.i.i.i.i.i = and i64 %i.mf, 67108863
-  %i.mg = getelementptr inbounds nuw [8 x i8], ptr %i.lx, i64 %.zext.i.i.i.i.i.i
+  %i.mg = getelementptr inbounds nuw [8 x i8], ptr %i.lx, i64 %i.mf
   %i.mh = and i64 %indvars.iv.i.i.i.i.i.i, 63
   %i.mi = shl nuw i64 1, %i.mh
   %i.mj = load i64, ptr %i.mg, align 8, !tbaa !524, !noalias !3880

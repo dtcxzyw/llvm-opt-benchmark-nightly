@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit321: ; preds = %bb
 
 bb.ct:                                            ; preds = %bb.by, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   %i.jf = phi ptr [ %i.fy, %bb.by ], [ %.pre733, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ]
-  %i.jg = load i32, ptr %i.q, align 4, !tbaa !61  ; 4 uses
+  %i.jg = load i32, ptr %i.q, align 4, !tbaa !61  ; 5 uses
   %i.jh = load ptr, ptr %i.o, align 8, !tbaa !65  ; 3 uses
   %i.ji = load float, ptr %i.p, align 4, !tbaa !86
   %i.jj = load i32, ptr %i.l, align 4, !tbaa !61
@@ -402,7 +402,6 @@ bb.di:                                            ; preds = %bb.de, %bb.dd
   %i.lr = fcmp oeq float %i.jl, 0.000000e+00
   %i.ls = fpext float %i.jl to double
   %.not95.i = icmp eq ptr %i.jk, null
-  %51 = sext i32 %i.jg to i64                     ; 2 uses
   br label %.backedge.i
 
 bb.dj:                                            ; preds = %_ZNSt10filesystem7__cxx114pathD2Ev.exit109.i, %.noexc329
@@ -477,12 +476,13 @@ bb.dp:                                            ; preds = %.noexc334
 
 .backedge.i:                                      ; preds = %.backedge.i.backedge, %.preheader161.i
   %.089.i = phi i32 [ 0, %.preheader161.i ], [ %.190.lcssa.i, %.backedge.i.backedge ] ; 2 uses
-  %i.mf = zext nneg i32 %.089.i to i64            ; 2 uses
+  %i.mf = zext i32 %.089.i to i64                 ; 2 uses
   %i.mg = add nuw nsw i32 %.089.i, 1
   %smax.i = call i32 @llvm.smax.i32(i32 %i.jg, i32 %i.mg)
   %i.mh = add nsw i32 %smax.i, -1                 ; 2 uses
   %indvars.iv.next.i1030 = add nuw nsw i64 %i.mf, 1 ; 2 uses
-  %52 = icmp slt i64 %indvars.iv.next.i1030, %51
+  %51 = trunc nuw i64 %indvars.iv.next.i1030 to i32
+  %52 = icmp sgt i32 %i.jg, %51
   br i1 %52, label %.lr.ph1034.preheader, label %.critedge.i
 
 .lr.ph1034.preheader:                             ; preds = %.backedge.i
@@ -491,8 +491,9 @@ bb.dp:                                            ; preds = %.noexc334
 
 bb.dq:                                            ; preds = %.lr.ph1034
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.next.i1032, 1 ; 2 uses
-  %53 = icmp slt i64 %indvars.iv.next.i, %51
-  br i1 %53, label %.lr.ph1034, label %.critedge.i, !llvm.loop !40
+  %53 = trunc nuw i64 %indvars.iv.next.i to i32
+  %54 = icmp sgt i32 %i.jg, %53
+  br i1 %54, label %.lr.ph1034, label %.critedge.i, !llvm.loop !40
 
 .lr.ph1034:                                       ; preds = %.lr.ph1034.preheader, %bb.dq
   %indvars.iv.next.i1032 = phi i64 [ %indvars.iv.next.i, %bb.dq ], [ %indvars.iv.next.i1030, %.lr.ph1034.preheader ] ; 3 uses
@@ -505,7 +506,7 @@ bb.dq:                                            ; preds = %.lr.ph1034
   br i1 %i.mn, label %bb.dq, label %.critedge.split.loop.exit287.i, !llvm.loop !40
 
 .critedge.split.loop.exit287.i:                   ; preds = %.lr.ph1034
-  %i.mo = trunc nuw nsw i64 %indvars.iv.i1031 to i32
+  %i.mo = trunc nuw i64 %indvars.iv.i1031 to i32
   br label %.critedge.i
 
 .critedge.i:                                      ; preds = %bb.dq, %.backedge.i, %.critedge.split.loop.exit287.i
@@ -908,12 +909,12 @@ _ZL10sort_filesN3gmx8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcE
   br i1 %exitcond.not.i.i.7, label %._crit_edge.i.i403, label %.lr.ph.i.i, !llvm.loop !54
 
 bb.gj:                                            ; preds = %._crit_edge.i.i403
-  %i.zu = getelementptr inbounds [4 x i8], ptr %i.sz, i64 %spec.select.i.i.lcssa ; 2 uses
+  %i.zu = getelementptr inbounds nuw [4 x i8], ptr %i.sz, i64 %spec.select.i.i.lcssa ; 2 uses
   %i.zv = load float, ptr %i.zu, align 4, !tbaa !86
   store float %i.zv, ptr %.phi.trans.insert.i.i, align 4, !tbaa !86
   store float %.pre.i.i, ptr %i.zu, align 4, !tbaa !86
   %i.zw = getelementptr inbounds nuw [32 x i8], ptr %i.ti, i64 %.030.i.i
-  %i.zx = getelementptr inbounds [32 x i8], ptr %i.ti, i64 %spec.select.i.i.lcssa
+  %i.zx = getelementptr inbounds nuw [32 x i8], ptr %i.ti, i64 %spec.select.i.i.lcssa
   call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4swapERS4_(ptr noundef nonnull align 8 dereferenceable(32) %i.zw, ptr noundef nonnull align 8 dereferenceable(32) %i.zx) #19
   br label %._crit_edge.thread.i.i
 

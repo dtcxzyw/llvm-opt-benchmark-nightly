@@ -127,7 +127,7 @@ bb.a:
   %i.a = alloca i32, align 4                      ; 7 uses
   %i.b = alloca i32, align 4                      ; 5 uses
   %i.c = alloca i32, align 4                      ; 5 uses
-  %i.d = alloca [28 x ptr], align 16              ; 16 uses
+  %i.d = alloca [28 x ptr], align 16              ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   store i32 -1, ptr %i.a, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
@@ -238,7 +238,7 @@ bb.n:                                             ; preds = %.lr.ph, %bb.r
   %i.am = phi i32 [ %i.aj, %.lr.ph ], [ %i.bc, %bb.r ]
   %i.an = phi ptr [ %.pre, %.lr.ph ], [ %i.bd, %bb.r ] ; 2 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.r ] ; 3 uses
-  %.3104 = phi i32 [ %.2, %.lr.ph ], [ %.4, %bb.r ] ; 4 uses
+  %.3104 = phi i32 [ %.2, %.lr.ph ], [ %.4, %bb.r ] ; 5 uses
   %i.ao = getelementptr inbounds nuw [16 x i8], ptr %i.an, i64 %indvars.iv
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 8
   %i.aq = load ptr, ptr %i.ap, align 8            ; 3 uses
@@ -252,23 +252,25 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %bb.o
   %i.as = tail call i64 @SDL_strlen_REAL(ptr noundef nonnull %i.aq) #3 ; 0 uses
-  %2 = sext i32 %.3104 to i64
-  %i.at = getelementptr inbounds [8 x i8], ptr %i.d, i64 %2 ; 2 uses
+  %2 = zext nneg i32 %.3104 to i64
+  %i.at = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %2
   store ptr @.str.16, ptr %i.at, align 8
   %i.au = load ptr, ptr %i.al, align 8            ; 2 uses
   %i.av = getelementptr inbounds nuw [16 x i8], ptr %i.au, i64 %indvars.iv
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 8
   %i.ax = load ptr, ptr %i.aw, align 8
-  %i.ay = add nsw i32 %.3104, 2
-  %i.az = getelementptr i8, ptr %i.at, i64 8
+  %i.ay = add nuw nsw i32 %.3104, 2
+  %3 = zext nneg i32 %.3104 to i64
+  %4 = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %3
+  %i.az = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr %i.ax, ptr %i.az, align 8
   %.pre116 = load i32, ptr %i.e, align 8
   br label %bb.r
 
 bb.q:                                             ; preds = %bb.o, %bb.n
-  %i.ba = add nsw i32 %.3104, 1
-  %3 = sext i32 %.3104 to i64
-  %i.bb = getelementptr inbounds [8 x i8], ptr %i.d, i64 %3
+  %i.ba = add nuw nsw i32 %.3104, 1
+  %5 = zext nneg i32 %.3104 to i64
+  %i.bb = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %5
   store ptr @.str.17, ptr %i.bb, align 8
   br label %bb.r
 
@@ -288,16 +290,16 @@ bb.r:                                             ; preds = %bb.p, %bb.q
   br i1 %i.bg, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %._crit_edge
-  %i.bh = add nsw i32 %.3.lcssa, 1
-  %4 = sext i32 %.3.lcssa to i64
-  %i.bi = getelementptr inbounds [8 x i8], ptr %i.d, i64 %4
+  %i.bh = add nuw nsw i32 %.3.lcssa, 1
+  %6 = zext nneg i32 %.3.lcssa to i64
+  %i.bi = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %6
   store ptr @.str.18, ptr %i.bi, align 8
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %._crit_edge
   %.5 = phi i32 [ %i.bh, %bb.s ], [ %.3.lcssa, %._crit_edge ]
-  %5 = sext i32 %.5 to i64
-  %i.bj = getelementptr inbounds [8 x i8], ptr %i.d, i64 %5
+  %7 = zext nneg i32 %.5 to i64
+  %i.bj = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %7
   store ptr null, ptr %i.bj, align 8
   %i.bk = tail call i32 @SDL_CreateProperties_REAL() #3 ; 5 uses
   %.not90 = icmp eq i32 %i.bk, 0

@@ -123,7 +123,7 @@ bb.a:                                             ; preds = %.lr.ph78.split.us, 
   br i1 %exitcond82.peel.not, label %._crit_edge.us, label %.peel.next
 
 .peel.next:                                       ; preds = %bb.a
-  %i.aw = load ptr, ptr %3, align 8, !tbaa !17    ; 14 uses
+  %i.aw = load ptr, ptr %3, align 8, !tbaa !17    ; 15 uses
   %i.ax = icmp eq i64 %indvars.iv.next86, %i.r
   %i.ay = trunc nuw nsw i64 %indvars.iv.next86 to i32
   %iv.rem = select i1 %i.ax, i32 0, i32 %i.ay     ; 3 uses
@@ -132,8 +132,8 @@ bb.a:                                             ; preds = %.lr.ph78.split.us, 
   br i1 %or.cond, label %vector.memcheck, label %scalar.ph.preheader
 
 vector.memcheck:                                  ; preds = %.peel.next
-  %4 = sext i32 %.07276.us to i64                 ; 2 uses
-  %i.bb = shl nsw i64 %4, 2                       ; 5 uses
+  %4 = zext i32 %.07276.us to i64                 ; 2 uses
+  %i.bb = shl nuw nsw i64 %4, 2                   ; 5 uses
   %i.bc = getelementptr i8, ptr %i.aw, i64 %i.bb  ; 4 uses
   %i.bd = getelementptr i8, ptr %i.aw, i64 %i.w
   %i.be = getelementptr i8, ptr %i.bd, i64 %i.bb  ; 4 uses
@@ -235,8 +235,8 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %vec.ind242 = phi <2 x i32> [ %induction, %vector.ph ], [ %vec.ind.next248, %vector.body ] ; 2 uses
   %vec.ind243 = phi <2 x i32> [ <i32 1, i32 2>, %vector.ph ], [ %vec.ind.next249, %vector.body ] ; 2 uses
   %i.cg = trunc i64 %index to i32
-  %i.ch = shl i32 %i.cg, 1
-  %i.ci = add i32 %.07276.us, %i.ch
+  %i.ch = shl nuw i32 %i.cg, 1
+  %i.ci = add nuw i32 %.07276.us, %i.ch
   %i.cj = uitofp nneg <2 x i32> %vec.ind240 to <2 x double>
   %i.ck = fdiv <2 x double> %i.cj, %broadcast.splat231
   %i.cl = getelementptr [8 x i8], ptr %i.p, i64 %index
@@ -248,7 +248,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.cp = getelementptr i8, ptr %i.cn, i64 %.idx.us
   store <2 x double> %i.ck, ptr %i.cp, align 8, !tbaa !30, !alias.scope !34
   %i.cq = add <2 x i64> %i.cf, %vec.ind
-  %5 = sext i32 %i.ci to i64
+  %5 = zext nneg i32 %i.ci to i64
   %i.cr = getelementptr [4 x i8], ptr %i.aw, i64 %5 ; 3 uses
   %i.cs = trunc nsw <2 x i64> %i.cq to <2 x i32>
   %i.ct = getelementptr [4 x i8], ptr %i.cr, i64 %i.az
@@ -280,7 +280,7 @@ scalar.ph.preheader:                              ; preds = %vector.memcheck, %.
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
   %indvars.iv = phi i64 [ %indvars.iv.next, %scalar.ph ], [ %indvars.iv.ph, %scalar.ph.preheader ] ; 4 uses
-  %.174.us = phi i32 [ %i.dv, %scalar.ph ], [ %.174.us.ph, %scalar.ph.preheader ] ; 2 uses
+  %.174.us = phi i32 [ %i.dv, %scalar.ph ], [ %.174.us.ph, %scalar.ph.preheader ] ; 3 uses
   %i.cy = trunc nuw nsw i64 %indvars.iv to i32
   %i.cz = uitofp nneg i32 %i.cy to double
   %i.da = fdiv double %i.cz, %i.l
@@ -294,9 +294,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   store double %i.da, ptr %i.df, align 8, !tbaa !30
   %i.dg = add nsw i64 %indvars.iv, -1
   %i.dh = mul nuw nsw i64 %i.dg, %i.s             ; 2 uses
-  %i.di = add nsw i64 %indvars.iv85, %i.dh
-  %6 = sext i32 %.174.us to i64
-  %i.dj = getelementptr [4 x i8], ptr %i.aw, i64 %6 ; 4 uses
+  %i.di = add nuw nsw i64 %indvars.iv85, %i.dh
+  %6 = zext nneg i32 %.174.us to i64
+  %i.dj = getelementptr [4 x i8], ptr %i.aw, i64 %6 ; 3 uses
   %i.dk = trunc nsw i64 %i.di to i32
   store i32 %i.dk, ptr %i.dj, align 4, !tbaa !35
   %i.dl = getelementptr [4 x i8], ptr %i.dj, i64 %i.az
@@ -306,7 +306,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.do = getelementptr [4 x i8], ptr %i.dj, i64 %i.ba
   %i.dp = trunc nuw i64 %i.dc to i32              ; 2 uses
   store i32 %i.dp, ptr %i.do, align 4, !tbaa !35
-  %i.dq = getelementptr i8, ptr %i.dj, i64 4      ; 3 uses
+  %7 = zext nneg i32 %.174.us to i64
+  %8 = getelementptr [4 x i8], ptr %i.aw, i64 %7
+  %i.dq = getelementptr i8, ptr %8, i64 4         ; 3 uses
   store i32 %i.dn, ptr %i.dq, align 4, !tbaa !35
   %i.dr = getelementptr [4 x i8], ptr %i.dq, i64 %i.az
   %i.ds = trunc i64 %i.db to i32
@@ -314,7 +316,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   store i32 %i.dt, ptr %i.dr, align 4, !tbaa !35
   %i.du = getelementptr [4 x i8], ptr %i.dq, i64 %i.ba
   store i32 %i.dp, ptr %i.du, align 4, !tbaa !35
-  %i.dv = add nsw i32 %.174.us, 2                 ; 2 uses
+  %i.dv = add nuw nsw i32 %.174.us, 2             ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond82.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond82.not, label %._crit_edge.us, label %scalar.ph, !llvm.loop !26

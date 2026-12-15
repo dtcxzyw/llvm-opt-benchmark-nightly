@@ -204,7 +204,7 @@ bb.ao:                                            ; preds = %bb.bi, %.lr.ph153.i
   %.095150.i = phi i32 [ 0, %.lr.ph153.i ], [ %i.azz, %bb.bi ] ; 2 uses
   %indvars.iv.next180.i = add nsw i64 %indvars.iv179.i, -1 ; 4 uses
   %i.yx = trunc nuw nsw i64 %indvars.iv.next180.i to i32 ; 5 uses
-  %i.yy = shl nuw i32 1, %i.yx                    ; 8 uses
+  %i.yy = shl nuw nsw i32 1, %i.yx                ; 8 uses
   %i.yz = call fastcc float @equivalent_sigma_at_step(i32 noundef %i.yx) ; 3 uses
   %i.za = fmul reassoc nsz arcp contract afn float %i.yz, %i.am
   %i.zb = load i32, ptr %i.ap, align 4, !tbaa !22, !noalias !125
@@ -247,9 +247,12 @@ bb.ao:                                            ; preds = %bb.bi, %.lr.ph153.i
 
 .lr.ph265.i.i:                                    ; preds = %bb.ao
   %.not.i.i112.i = icmp slt i32 %i.yy, %i.qm
-  %.reass261.i.i = add i32 %i.yy, %invariant.op.i.i
+  %.reass261.i.i = add nuw i32 %i.yy, %invariant.op.i.i
   %i.aac = fmul reassoc nsz arcp contract afn float %i.yz, %i.yz
   %factor.op.fmul.reass.i.i = fmul reassoc nsz arcp contract afn float %i.aac, %factor.op.fmul262.i.i
+  %6 = add nsw i32 %i.yy, -1
+  %7 = and i32 %i.qm, %6                          ; 3 uses
+  %8 = icmp eq i32 %7, 0
   %i.aad = insertelement <4 x float> poison, float %factor.op.fmul.reass.i.i, i64 0
   %i.aae = shufflevector <4 x float> %i.aad, <4 x float> poison, <4 x i32> zeroinitializer
   %i.aaf = shufflevector <2 x float> %i.zp, <2 x float> poison, <4 x i32> <i32 1, i32 0, i32 1, i32 0>
@@ -268,12 +271,10 @@ bb.ap:                                            ; preds = %._crit_edge.i118.i,
 
 bb.aq:                                            ; preds = %bb.ap
   %i.aan = sdiv i32 %.reass261.i.i, %i.yy         ; 4 uses
-  %6 = srem i32 %i.qm, %i.yy                      ; 3 uses
-  %7 = icmp eq i32 %6, 0
-  br i1 %7, label %bb.as, label %bb.ar
+  br i1 %8, label %bb.as, label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq
-  %i.aao = mul nsw i32 %6, %i.aan                 ; 2 uses
+  %i.aao = mul nsw i32 %7, %i.aan                 ; 2 uses
   %i.aap = icmp sgt i32 %i.aao, %i.aam
   br i1 %i.aap, label %bb.as, label %bb.at
 
@@ -288,7 +289,7 @@ bb.at:                                            ; preds = %bb.ar
   %i.aau = sub nsw i32 %i.aam, %i.aao             ; 2 uses
   %i.aav = add nsw i32 %i.aan, -1                 ; 2 uses
   %i.aaw = sdiv i32 %i.aau, %i.aav
-  %i.aax = add nsw i32 %i.aaw, %6
+  %i.aax = add nsw i32 %i.aaw, %7
   %i.aay = srem i32 %i.aau, %i.aav
   %i.aaz = shl i32 %i.aay, %i.yx
   %i.aba = add nsw i32 %i.aax, %i.aaz

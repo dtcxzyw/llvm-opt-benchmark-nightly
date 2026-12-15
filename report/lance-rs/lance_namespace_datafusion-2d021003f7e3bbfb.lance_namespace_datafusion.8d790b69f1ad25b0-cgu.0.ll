@@ -205,9 +205,7 @@ _RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel
   br i1 %.not.i4.i, label %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.thread.i.i, label %bb.ah, !prof !197
 
 _RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.thread.i.i: ; preds = %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i.i, %bb.af
-  %i.dk = phi i64 [ %i.ct, %bb.af ], [ %i.dj, %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i.i ] ; 2 uses
-  %2 = icmp samesign ult i64 %i.dk, 384307168202282326
-  call void @llvm.assume(i1 %2)
+  %i.dk = phi i64 [ %i.ct, %bb.af ], [ %i.dj, %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i.i ]
   invoke void @_RNvNvMs_NtCs40k4W9msRzi_5alloc3vecINtB6_3VecppE6remove13assert_failed(i64 noundef %i.da, i64 noundef %i.dk, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @599) #48
           to label %.noexc63 unwind label %bb.ag, !noalias !29957
 
@@ -412,9 +410,7 @@ _RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel
   br i1 %.not.i4.i79, label %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.thread.i.i75, label %bb.bc, !prof !197
 
 _RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.thread.i.i75: ; preds = %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i.i76, %bb.ba
-  %i.fa = phi i64 [ %i.ej, %bb.ba ], [ %i.ez, %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i.i76 ] ; 2 uses
-  %3 = icmp samesign ult i64 %i.fa, 384307168202282326
-  call void @llvm.assume(i1 %3)
+  %i.fa = phi i64 [ %i.ej, %bb.ba ], [ %i.ez, %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i.i76 ]
   invoke void @_RNvNvMs_NtCs40k4W9msRzi_5alloc3vecINtB6_3VecppE6remove13assert_failed(i64 noundef %i.eq, i64 noundef %i.fa, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @599) #48
           to label %.noexc83 unwind label %bb.bb, !noalias !29970
 
@@ -817,9 +813,7 @@ _RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel
   br i1 %.not.i4.i.i, label %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.thread.i.i.i, label %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE6removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i.i, !prof !197
 
 _RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.thread.i.i.i: ; preds = %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i.i.i, %bb.am
-  %i.dr = phi i64 [ %i.da, %bb.am ], [ %i.dq, %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i.i.i ] ; 2 uses
-  %1 = icmp samesign ult i64 %i.dr, 384307168202282326
-  tail call void @llvm.assume(i1 %1)
+  %i.dr = phi i64 [ %i.da, %bb.am ], [ %i.dq, %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtNtCs40Ppcsylqp4_17crossbeam_channel5waker5EntryE10try_removeCsc93vp1BCDlY_26lance_namespace_datafusion.exit.i.i.i ]
   invoke void @_RNvNvMs_NtCs40k4W9msRzi_5alloc3vecINtB6_3VecppE6remove13assert_failed(i64 noundef %i.dh, i64 noundef %i.dr, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @599) #48
           to label %.noexc.i unwind label %bb.an, !noalias !33141
 

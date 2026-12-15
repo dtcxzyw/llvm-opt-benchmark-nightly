@@ -202,8 +202,9 @@ bb.y:                                             ; preds = %read_ints.exit56.i
 bb.z:                                             ; preds = %.lr.ph.i
   %i.dq = load ptr, ptr %i.ce, align 8, !tbaa !32
   %i.dr = load ptr, ptr %i.dh, align 8, !tbaa !58
-  %.idx.i = shl nuw nsw i64 %indvars.iv.i, 12
-  %5 = getelementptr inbounds nuw i8, ptr %i.dr, i64 %.idx.i
+  %.idx.i = shl nuw nsw i64 %indvars.iv.i, 10
+  %5 = and i64 %.idx.i, 1073740800
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %i.dr, i64 %5
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.aa, %bb.z
@@ -211,7 +212,7 @@ bb.aa:                                            ; preds = %bb.aa, %bb.z
   %.078.i58.i = phi i32 [ 0, %bb.z ], [ %i.dw, %bb.aa ]
   %i.ds = tail call i32 @avio_rl32(ptr noundef %i.dq) #11 ; 2 uses
   %i.dt = zext nneg i32 %.09.i57.i to i64
-  %i.du = getelementptr inbounds nuw [4 x i8], ptr %5, i64 %i.dt
+  %i.du = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %i.dt
   store i32 %i.ds, ptr %i.du, align 4, !tbaa !55
   %.not.i59.i = icmp ne i32 %i.ds, 0
   %i.dv = zext i1 %.not.i59.i to i32

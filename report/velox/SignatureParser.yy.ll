@@ -203,7 +203,7 @@ $_ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag = comdat any
 @_ZTSSt19_Sp_make_shared_tag = linkonce_odr constant [24 x i8] c"St19_Sp_make_shared_tag\00", comdat, align 1, !guid !97
 @_ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag = linkonce_odr constant [16 x i8] zeroinitializer, comdat, align 8, !guid !98
 @llvm.compiler.used = appending global [2 x ptr] [ptr @_ZN5folly15SharedMutexImplILb0EvSt6atomicNS_24SharedMutexPolicyDefaultEE25wakeRegisteredWaitersImplERjj, ptr @_ZN5folly15SharedMutexImplILb1EvSt6atomicNS_24SharedMutexPolicyDefaultEE25wakeRegisteredWaitersImplERjj], section "llvm.metadata"
-@switch.table._ZNK8facebook5velox4exec6Parser15yysyntax_error_B5cxx11ERKNS2_7contextE = private unnamed_addr constant [5 x ptr] [ptr @.str.14, ptr @.str.15, ptr @.str.16, ptr @.str.17, ptr @.str.18], align 8
+@switch.table._ZNK8facebook5velox4exec6Parser15yysyntax_error_B5cxx11ERKNS2_7contextE = private unnamed_addr constant [4 x ptr] [ptr @.str.15, ptr @.str.16, ptr @.str.17, ptr @.str.18], align 8
 
 @_ZN8facebook5velox4exec6ParserC1EPNS1_7ScannerE = unnamed_addr alias void (ptr, ptr), ptr @_ZN8facebook5velox4exec6ParserC2EPNS1_7ScannerE
 @_ZN8facebook5velox4exec6ParserD1Ev = unnamed_addr alias void (ptr), ptr @_ZN8facebook5velox4exec6ParserD2Ev
@@ -606,7 +606,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define noundef i32 @_ZNK8facebook5velox4exec6Parser7context15expected_tokensEPNS2_11symbol_kind16symbol_kind_typeEi(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef writeonly captures(address_is_null) %1, i32 noundef %2) local_unnamed_addr #17 align 2 !guid !341 {
+define noundef range(i32 0, -2147483648) i32 @_ZNK8facebook5velox4exec6Parser7context15expected_tokensEPNS2_11symbol_kind16symbol_kind_typeEi(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef writeonly captures(address_is_null) %1, i32 noundef %2) local_unnamed_addr #17 align 2 !guid !341 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !172, !nonnull !147, !align !148 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
@@ -771,9 +771,9 @@ bb.c:                                             ; preds = %.lr.ph.split
   br i1 %i.bk, label %.loopexit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.bl = add nsw i32 %.03846, 1
-  %3 = sext i32 %.03846 to i64
-  %i.bm = getelementptr inbounds [4 x i8], ptr %1, i64 %3
+  %i.bl = add nuw nsw i32 %.03846, 1
+  %3 = zext nneg i32 %.03846 to i64
+  %i.bm = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %3
   store i32 %i.bg, ptr %i.bm, align 4, !tbaa !176
   br label %bb.e
 
@@ -802,7 +802,7 @@ bb.f:                                             ; preds = %.critedge
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define noundef range(i32 -2147483647, -2147483648) i32 @_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi(ptr nofree noundef nonnull readnone align 8 captures(none) dereferenceable(40) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %1, ptr nofree noundef writeonly captures(address_is_null) %2, i32 noundef %3) local_unnamed_addr #17 align 2 !guid !345 {
+define noundef range(i32 0, -2147483648) i32 @_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi(ptr nofree noundef nonnull readnone align 8 captures(none) dereferenceable(40) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %1, ptr nofree noundef writeonly captures(address_is_null) %2, i32 noundef %3) local_unnamed_addr #17 align 2 !guid !345 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !177, !nonnull !147, !align !178
@@ -983,9 +983,9 @@ bb.f:                                             ; preds = %.lr.ph.split.i
   br i1 %i.bq, label %_ZNK8facebook5velox4exec6Parser7context15expected_tokensEPNS2_11symbol_kind16symbol_kind_typeEi.exit, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.br = add nsw i32 %.03846.i, 1
-  %4 = sext i32 %.03846.i to i64
-  %i.bs = getelementptr inbounds [4 x i8], ptr %i.e, i64 %4
+  %i.br = add nuw nsw i32 %.03846.i, 1
+  %4 = zext nneg i32 %.03846.i to i64
+  %i.bs = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %4
   store i32 %i.bm, ptr %i.bs, align 4, !tbaa !176
   br label %bb.h
 
@@ -1009,7 +1009,7 @@ bb.i:                                             ; preds = %.critedge.i
 
 _ZNK8facebook5velox4exec6Parser7context15expected_tokensEPNS2_11symbol_kind16symbol_kind_typeEi.exit: ; preds = %.lr.ph.split.us.i, %bb.f, %middle.block, %vec.epilog.middle.block, %.critedge.i, %bb.i
   %.140.i = phi i32 [ %.2.i, %.critedge.i ], [ 0, %bb.i ], [ 0, %bb.f ], [ %i.bf, %vec.epilog.middle.block ], [ %i.av, %middle.block ], [ %spec.select.i, %.lr.ph.split.us.i ]
-  %i.bv = add nsw i32 %.140.i, 1
+  %i.bv = add nuw nsw i32 %.140.i, 1
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.a, %_ZNK8facebook5velox4exec6Parser7context15expected_tokensEPNS2_11symbol_kind16symbol_kind_typeEi.exit
@@ -1083,9 +1083,9 @@ bb.d:                                             ; preds = %.lr.ph.split.i.i
   br i1 %i.aj, label %_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit.thread, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.ak = add nsw i32 %.03846.i.i, 1
-  %4 = sext i32 %.03846.i.i to i64
-  %i.al = getelementptr inbounds [4 x i8], ptr %i.f, i64 %4
+  %i.ak = add nuw nsw i32 %.03846.i.i, 1
+  %4 = zext nneg i32 %.03846.i.i to i64
+  %i.al = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %4
   store i32 %i.af, ptr %i.al, align 4, !tbaa !176
   br label %bb.f
 
@@ -1104,26 +1104,27 @@ bb.f:                                             ; preds = %bb.e, %.lr.ph.split
   br label %_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit.thread
 
 _ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit: ; preds = %.critedge.i.i
-  %i.an = add nsw i32 %.1.i.i, 1
+  %i.an = add nuw nsw i32 %.1.i.i, 1
   %i.ao = icmp ult i32 %.1.i.i, 5
   br i1 %i.ao, label %switch.lookup, label %_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit.thread
 
 switch.lookup:                                    ; preds = %_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit
   %switch.offset = add nuw nsw i32 %.1.i.i, 1
   %i.ap = zext nneg i32 %.1.i.i to i64
-  %switch.gep.a = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK8facebook5velox4exec6Parser15yysyntax_error_B5cxx11ERKNS2_7contextE, i64 %i.ap
-  %switch.load = load ptr, ptr %switch.gep.a, align 8
+  %switch.gep.a = getelementptr [8 x i8], ptr @switch.table._ZNK8facebook5velox4exec6Parser15yysyntax_error_B5cxx11ERKNS2_7contextE, i64 %i.ap
+  %switch.gep = getelementptr i8, ptr %switch.gep.a, i64 -8
+  %switch.load = load ptr, ptr %switch.gep, align 8
   br label %_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit.thread
 
 _ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit.thread: ; preds = %bb.d, %switch.lookup, %_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit, %.critedge.i.i.thread, %bb.a
-  %.0.i36 = phi i32 [ 0, %bb.a ], [ %i.an, %_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit ], [ %switch.offset, %switch.lookup ], [ 1, %.critedge.i.i.thread ], [ 1, %bb.d ]
-  %.021 = phi ptr [ @.str.13, %bb.a ], [ @.str.13, %_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit ], [ %switch.load, %switch.lookup ], [ @.str.14, %.critedge.i.i.thread ], [ @.str.14, %bb.d ]
+  %.0.i36 = phi i32 [ 0, %bb.a ], [ %i.an, %_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit ], [ 1, %.critedge.i.i.thread ], [ %switch.offset, %switch.lookup ], [ 1, %bb.d ]
+  %.021 = phi ptr [ @.str.13, %bb.a ], [ @.str.13, %_ZNK8facebook5velox4exec6Parser26yy_syntax_error_arguments_ERKNS2_7contextEPNS2_11symbol_kind16symbol_kind_typeEi.exit ], [ @.str.14, %.critedge.i.i.thread ], [ %switch.load, %switch.lookup ], [ @.str.14, %bb.d ]
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 8 uses
   store ptr %i.aq, ptr %0, align 8, !tbaa !135
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
   store i64 0, ptr %i.ar, align 8, !tbaa !139
   store i8 0, ptr %i.aq, align 8, !tbaa !118
-  %5 = sext i32 %.0.i36 to i64
+  %5 = zext nneg i32 %.0.i36 to i64
   %i.as = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.at = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
   br label %bb.g
@@ -1147,8 +1148,8 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
-  %i.az = add nsw i64 %.019, 1
-  %i.ba = getelementptr inbounds [4 x i8], ptr %i.a, i64 %.019
+  %i.az = add nuw nsw i64 %.019, 1
+  %i.ba = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.019
   %i.bb = load i32, ptr %i.ba, align 4, !tbaa !176
   %i.bc = sext i32 %i.bb to i64
   %i.bd = getelementptr inbounds [8 x i8], ptr @_ZN8facebook5velox4exec6Parser8yytname_E, i64 %i.bc

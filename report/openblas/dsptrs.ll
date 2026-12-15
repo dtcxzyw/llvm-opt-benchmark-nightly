@@ -202,8 +202,8 @@ bb.v:                                             ; preds = %.lr.ph494, %bb.ag
   %i.ge = phi i32 [ %i.j, %.lr.ph494 ], [ %i.nj, %bb.ag ] ; 2 uses
   %.4434.neg493 = phi i32 [ -1, %.lr.ph494 ], [ %.4434.neg, %bb.ag ] ; 3 uses
   %.4492 = phi i32 [ 1, %.lr.ph494 ], [ %.5, %bb.ag ] ; 8 uses
-  %.4434491 = phi i32 [ 1, %.lr.ph494 ], [ %i.nk, %bb.ag ] ; 15 uses
-  %i.gf = zext nneg i32 %.4434491 to i64          ; 3 uses
+  %.4434491 = phi i32 [ 1, %.lr.ph494 ], [ %i.nk, %bb.ag ] ; 16 uses
+  %i.gf = zext nneg i32 %.4434491 to i64
   %i.gg = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.gf
   %i.gh = load i32, ptr %i.gg, align 4, !tbaa !16 ; 5 uses
   %i.gi = icmp sgt i32 %i.gh, 0
@@ -348,8 +348,9 @@ bb.af:                                            ; preds = %._crit_edge515, %bb
   br i1 %.not460486, label %._crit_edge490, label %.lr.ph489.lver.check
 
 .lr.ph489.lver.check:                             ; preds = %bb.af
+  %8 = zext nneg i32 %.4434491 to i64             ; 2 uses
   %i.jh = zext nneg i32 %i.hj to i64
-  %invariant.gep553 = getelementptr [8 x i8], ptr %i.g, i64 %i.gf ; 10 uses
+  %invariant.gep553 = getelementptr [8 x i8], ptr %i.g, i64 %8 ; 10 uses
   %invariant.gep555 = getelementptr [8 x i8], ptr %i.g, i64 %i.jh ; 5 uses
   br i1 %ident.check575.not, label %.lr.ph489.ph, label %.lr.ph489.lver.orig.preheader
 
@@ -419,7 +420,7 @@ bb.af:                                            ; preds = %._crit_edge515, %bb
   br i1 %niter.ncmp.3, label %._crit_edge490.loopexit580.unr-lcssa, label %.lr.ph489.lver.orig, !llvm.loop !13
 
 .lr.ph489.ph:                                     ; preds = %.lr.ph489.lver.check
-  %i.ku = shl nuw nsw i64 %i.gf, 3
+  %i.ku = shl nuw nsw i64 %8, 3
   %scevgep578 = getelementptr i8, ptr %scevgep577, i64 %i.ku
   %load_initial = load double, ptr %scevgep578, align 8 ; 2 uses
   %i.kv = insertelement <2 x double> poison, double %i.jf, i64 0

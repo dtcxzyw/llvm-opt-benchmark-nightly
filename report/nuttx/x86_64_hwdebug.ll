@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/nuttx/original/x86_64_hwdebug?download=true
-inline.NumInlined: 16
+inline.NumInlined: 17
 inline.NumDeleted: 9
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
@@ -14,8 +14,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.2 = private unnamed_addr constant [6 x i8] c"panic\00", align 1
 @g_dbg_ctx = internal unnamed_addr global [1 x %struct.x86_64_debug_ctx_s] zeroinitializer, align 16
 @g_running_tasks = external dso_local local_unnamed_addr global [1 x ptr], align 8
-@.str.3 = private unnamed_addr constant [23 x i8] c"%s: unsupported DR %d\0A\00", align 1
-@__FUNCTION__.x86_64_set_dr = private unnamed_addr constant [14 x i8] c"x86_64_set_dr\00", align 1
 @llvm.compiler.used = appending global [2 x ptr] [ptr @memcpy, ptr @memset], section "llvm.metadata"
 
 ; Function Attrs: alwaysinline nobuiltin noredzone nounwind optsize uwtable
@@ -50,7 +48,7 @@ bb.c:                                             ; preds = %bb.a
   br label %.preheader
 
 bb.d:                                             ; preds = %bb.a
-  %i.a = load i8, ptr getelementptr inbounds nuw (i8, ptr @g_dbg_ctx, i64 160), align 16, !range !14, !noundef !15
+  %i.a = load i8, ptr getelementptr inbounds nuw (i8, ptr @g_dbg_ctx, i64 160), align 16, !range !15, !noundef !16
   %i.b = trunc nuw i8 %i.a to i1
   br i1 %i.b, label %.loopexit, label %bb.e
 
@@ -73,7 +71,7 @@ bb.e:                                             ; preds = %bb.d
 .preheader:                                       ; preds = %.preheader.preheader, %bb.g
   %indvars.iv = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next, %bb.g ] ; 3 uses
   %i.h = getelementptr inbounds nuw [40 x i8], ptr @g_dbg_ctx, i64 %indvars.iv ; 7 uses
-  %i.i = load i8, ptr %i.h, align 8, !range !14, !noundef !15
+  %i.i = load i8, ptr %i.h, align 8, !range !15, !noundef !16
   %i.j = trunc nuw i8 %i.i to i1
   br i1 %i.j, label %bb.g, label %bb.f
 
@@ -97,7 +95,7 @@ bb.f:                                             ; preds = %.preheader
 bb.g:                                             ; preds = %.preheader
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 4
-  br i1 %exitcond.not, label %.loopexit, label %.preheader, !llvm.loop !13
+  br i1 %exitcond.not, label %.loopexit, label %.preheader, !llvm.loop !14
 
 .loopexit:                                        ; preds = %bb.g, %bb.d, %bb.f, %bb.e
   %.040 = phi i32 [ -16, %bb.d ], [ 0, %bb.e ], [ 0, %bb.f ], [ -28, %bb.g ]
@@ -111,9 +109,9 @@ declare dso_local void @syslog(i32 noundef, ptr noundef, ...) local_unnamed_addr
 declare dso_local void @__assert(ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #4
 
 ; Function Attrs: noredzone nounwind optsize uwtable
-define internal fastcc void @x86_64_set_dr(i8 noundef zeroext %0, i8 noundef zeroext range(i8 0, 4) %1, i64 noundef %2) unnamed_addr #2 {
+define internal fastcc void @x86_64_set_dr(i8 noundef zeroext range(i8 0, 4) %0, i8 noundef zeroext range(i8 0, 4) %1, i64 noundef %2) unnamed_addr #2 {
 bb.a:
-  %i.a = tail call i64 asm sideeffect "\09mov %dr7, $0\0A", "=r,~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !16
+  %i.a = tail call i64 asm sideeffect "\09mov %dr7, $0\0A", "=r,~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !8
   switch i8 %0, label %bb.f [
     i8 0, label %bb.b
     i8 1, label %bb.c
@@ -122,25 +120,22 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  tail call void asm sideeffect "\09mov $0, %dr0", "r,~{dirflag},~{fpsr},~{flags}"(i64 %2) #8, !srcloc !8
+  tail call void asm sideeffect "\09mov $0, %dr0", "r,~{dirflag},~{fpsr},~{flags}"(i64 %2) #8, !srcloc !9
   br label %bb.g
 
 bb.c:                                             ; preds = %bb.a
-  tail call void asm sideeffect "\09mov $0, %dr1", "r,~{dirflag},~{fpsr},~{flags}"(i64 %2) #8, !srcloc !9
+  tail call void asm sideeffect "\09mov $0, %dr1", "r,~{dirflag},~{fpsr},~{flags}"(i64 %2) #8, !srcloc !10
   br label %bb.g
 
 bb.d:                                             ; preds = %bb.a
-  tail call void asm sideeffect "\09mov $0, %dr2", "r,~{dirflag},~{fpsr},~{flags}"(i64 %2) #8, !srcloc !10
+  tail call void asm sideeffect "\09mov $0, %dr2", "r,~{dirflag},~{fpsr},~{flags}"(i64 %2) #8, !srcloc !11
   br label %bb.g
 
 bb.e:                                             ; preds = %bb.a
-  tail call void asm sideeffect "\09mov $0, %dr3", "r,~{dirflag},~{fpsr},~{flags}"(i64 %2) #8, !srcloc !11
+  tail call void asm sideeffect "\09mov $0, %dr3", "r,~{dirflag},~{fpsr},~{flags}"(i64 %2) #8, !srcloc !12
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.a
-  %3 = zext i8 %0 to i32
-  tail call void (i32, ptr, ...) @syslog(i32 noundef 3, ptr noundef nonnull @.str.3, ptr noundef nonnull @__FUNCTION__.x86_64_set_dr, i32 noundef %3) #5
-  tail call void @__assert(ptr noundef nonnull @.str.1, i32 noundef 293, ptr noundef nonnull @.str.2) #6
   unreachable
 
 bb.g:                                             ; preds = %bb.e, %bb.d, %bb.c, %bb.b
@@ -152,7 +147,7 @@ bb.g:                                             ; preds = %bb.e, %bb.d, %bb.c,
   %i.d = and i64 %i.a, %.sink
   %i.e = or disjoint i64 %i.d, %i.c
   %i.f = or disjoint i64 %i.e, %.sink26
-  tail call void asm sideeffect "\09mov $0, %dr7", "r,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 0, -786432) %i.f) #8, !srcloc !12
+  tail call void asm sideeffect "\09mov $0, %dr7", "r,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 0, -786432) %i.f) #8, !srcloc !13
   ret void
 }
 
@@ -184,7 +179,39 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %.preheader
   store i8 0, ptr %i.h, align 8
   %i.l = trunc i64 %indvars.iv to i8
-  tail call fastcc void @x86_64_set_dr(i8 noundef zeroext %i.l, i8 noundef zeroext 0, i64 noundef 0) #7
+  %3 = tail call i64 asm sideeffect "\09mov %dr7, $0\0A", "=r,~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !8
+  switch i8 %i.l, label %default.unreachable26.i [
+    i8 0, label %4
+    i8 1, label %5
+    i8 2, label %6
+    i8 3, label %7
+  ]
+
+4:                                                ; preds = %bb.c
+  tail call void asm sideeffect "\09mov $0, %dr0", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !9
+  br label %x86_64_set_dr.exit
+
+5:                                                ; preds = %bb.c
+  tail call void asm sideeffect "\09mov $0, %dr1", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !10
+  br label %x86_64_set_dr.exit
+
+6:                                                ; preds = %bb.c
+  tail call void asm sideeffect "\09mov $0, %dr2", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !11
+  br label %x86_64_set_dr.exit
+
+7:                                                ; preds = %bb.c
+  tail call void asm sideeffect "\09mov $0, %dr3", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !12
+  br label %x86_64_set_dr.exit
+
+default.unreachable26.i:                          ; preds = %bb.c
+  unreachable
+
+x86_64_set_dr.exit:                               ; preds = %4, %5, %6, %7
+  %.sink.i = phi i64 [ -4026531969, %7 ], [ -251658273, %6 ], [ -15728649, %5 ], [ -983043, %4 ]
+  %.sink27.i = phi i64 [ 128, %7 ], [ 32, %6 ], [ 8, %5 ], [ 2, %4 ]
+  %8 = and i64 %.sink.i, %3
+  %9 = or disjoint i64 %8, %.sink27.i
+  tail call void asm sideeffect "\09mov $0, %dr7", "r,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 0, -786432) %9) #8, !srcloc !13
   br label %.loopexit
 
 bb.d:                                             ; preds = %.preheader
@@ -192,8 +219,8 @@ bb.d:                                             ; preds = %.preheader
   %exitcond.not = icmp eq i64 %indvars.iv.next, 4
   br i1 %exitcond.not, label %.loopexit, label %.preheader, !llvm.loop !17
 
-.loopexit:                                        ; preds = %bb.d, %bb.c, %bb.b
-  %.010 = phi i32 [ 0, %bb.b ], [ 0, %bb.c ], [ -2, %bb.d ]
+.loopexit:                                        ; preds = %bb.d, %x86_64_set_dr.exit, %bb.b
+  %.010 = phi i32 [ 0, %bb.b ], [ 0, %x86_64_set_dr.exit ], [ -2, %bb.d ]
   ret i32 %.010
 }
 
@@ -202,11 +229,11 @@ define dso_local void @x86_64_hwdebug_init() local_unnamed_addr #2 {
 bb.a:
   %i.a = tail call i32 @irq_attach(i32 noundef 1, ptr noundef nonnull @x86_64_debug_handler, ptr noundef null) #5 ; 0 uses
   %i.b = tail call i32 @irq_attach(i32 noundef 3, ptr noundef nonnull @x86_64_debug_handler, ptr noundef null) #5 ; 0 uses
-  tail call void asm sideeffect "\09mov $0, %dr7", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !12
-  tail call void asm sideeffect "\09mov $0, %dr0", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !8
-  tail call void asm sideeffect "\09mov $0, %dr1", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !9
-  tail call void asm sideeffect "\09mov $0, %dr2", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !10
-  tail call void asm sideeffect "\09mov $0, %dr3", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !11
+  tail call void asm sideeffect "\09mov $0, %dr7", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !13
+  tail call void asm sideeffect "\09mov $0, %dr0", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !9
+  tail call void asm sideeffect "\09mov $0, %dr1", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !10
+  tail call void asm sideeffect "\09mov $0, %dr2", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !11
+  tail call void asm sideeffect "\09mov $0, %dr3", "r,~{dirflag},~{fpsr},~{flags}"(i64 0) #8, !srcloc !12
   ret void
 }
 
@@ -300,15 +327,15 @@ attributes #8 = { nounwind }
 !5 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !6 = !{!"Ubuntu clang version 24.0.0 (++20260903081701+7ece48b9e5bb-1~exp1~20260903201841.1826)"}
 !7 = !{!"llvm.loop.mustprogress"}
-!8 = !{i64 5423}
-!9 = !{i64 5655}
-!10 = !{i64 5887}
-!11 = !{i64 6119}
-!12 = !{i64 6583}
-!13 = distinct !{!13, !7}
-!14 = !{i8 0, i8 2}
-!15 = !{}
-!16 = !{i64 6695}
+!8 = !{i64 6695}
+!9 = !{i64 5423}
+!10 = !{i64 5655}
+!11 = !{i64 5887}
+!12 = !{i64 6119}
+!13 = !{i64 6583}
+!14 = distinct !{!14, !7}
+!15 = !{i8 0, i8 2}
+!16 = !{}
 !17 = distinct !{!17, !7}
 !18 = distinct !{!18, !7}
 !19 = !{i64 6463}

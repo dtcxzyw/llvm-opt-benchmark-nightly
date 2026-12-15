@@ -66,40 +66,45 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
 define void @gf_strong_reduce(ptr nofree noundef captures(none) %0) local_unnamed_addr #2 {
 gf_weak_reduce.exit:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
+  %i.a = getelementptr i8, ptr %0, i64 56         ; 2 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !11   ; 2 uses
   %i.c = lshr i64 %i.b, 56                        ; 2 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
+  %i.d = getelementptr i8, ptr %0, i64 32         ; 2 uses
   %i.e = load i64, ptr %i.d, align 16, !tbaa !11
   %i.f = add i64 %i.e, %i.c                       ; 2 uses
   %i.g = and i64 %i.b, 72057594037927935
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
+  %i.h = getelementptr i8, ptr %0, i64 48
   %i.i = load i64, ptr %i.h, align 16, !tbaa !11  ; 2 uses
   %i.j = lshr i64 %i.i, 56
   %i.k = add nuw nsw i64 %i.j, %i.g
+  %1 = getelementptr i8, ptr %0, i64 48
   %i.l = and i64 %i.i, 72057594037927935
-  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %i.m = getelementptr i8, ptr %0, i64 40
   %i.n = load i64, ptr %i.m, align 8, !tbaa !11   ; 2 uses
   %i.o = lshr i64 %i.n, 56
   %i.p = add nuw nsw i64 %i.o, %i.l
+  %2 = getelementptr i8, ptr %0, i64 40
   %i.q = and i64 %i.n, 72057594037927935
   %i.r = lshr i64 %i.f, 56
   %i.s = add nuw nsw i64 %i.r, %i.q
   %i.t = and i64 %i.f, 72057594037927935
-  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  %i.u = getelementptr i8, ptr %0, i64 24
   %i.v = load i64, ptr %i.u, align 8, !tbaa !11   ; 2 uses
   %i.w = lshr i64 %i.v, 56
   %i.x = add nuw nsw i64 %i.w, %i.t
+  %3 = getelementptr i8, ptr %0, i64 24
   %i.y = and i64 %i.v, 72057594037927935
-  %i.z = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.z = getelementptr i8, ptr %0, i64 16
   %i.aa = load i64, ptr %i.z, align 16, !tbaa !11 ; 2 uses
   %i.ab = lshr i64 %i.aa, 56
   %i.ac = add nuw nsw i64 %i.ab, %i.y
+  %4 = getelementptr i8, ptr %0, i64 16
   %i.ad = and i64 %i.aa, 72057594037927935
-  %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %i.ae = getelementptr i8, ptr %0, i64 8
   %i.af = load i64, ptr %i.ae, align 8, !tbaa !11 ; 2 uses
   %i.ag = lshr i64 %i.af, 56
   %i.ah = add nuw nsw i64 %i.ag, %i.ad
+  %5 = getelementptr i8, ptr %0, i64 8
   %i.ai = and i64 %i.af, 72057594037927935
   %i.aj = load i64, ptr %0, align 16, !tbaa !11   ; 2 uses
   %i.ak = lshr i64 %i.aj, 56
@@ -149,21 +154,21 @@ gf_weak_reduce.exit:
   %i.cb = add nuw nsw i128 %i.ca, %i.bu           ; 2 uses
   %i.cc = trunc nuw nsw i128 %i.cb to i64
   %i.cd = and i64 %i.cc, 72057594037927935
-  store i64 %i.cd, ptr %i.ae, align 8, !tbaa !11
+  store i64 %i.cd, ptr %5, align 8, !tbaa !11
   %i.ce = lshr i128 %i.cb, 56
   %i.cf = and i128 %i.ax, 72057594037927935
   %i.cg = add nuw nsw i128 %i.ce, %i.cf
   %i.ch = add nuw nsw i128 %i.cg, %i.bu           ; 2 uses
   %i.ci = trunc nuw nsw i128 %i.ch to i64
   %i.cj = and i64 %i.ci, 72057594037927935
-  store i64 %i.cj, ptr %i.z, align 16, !tbaa !11
+  store i64 %i.cj, ptr %4, align 16, !tbaa !11
   %i.ck = lshr i128 %i.ch, 56
   %i.cl = and i128 %i.bb, 72057594037927935
   %i.cm = add nuw nsw i128 %i.ck, %i.cl
   %i.cn = add nuw nsw i128 %i.cm, %i.bu           ; 2 uses
   %i.co = trunc nuw nsw i128 %i.cn to i64
   %i.cp = and i64 %i.co, 72057594037927935
-  store i64 %i.cp, ptr %i.u, align 8, !tbaa !11
+  store i64 %i.cp, ptr %3, align 8, !tbaa !11
   %i.cq = lshr i128 %i.cn, 56
   %i.cr = and i128 %i.bf, 72057594037927935
   %i.cs = add nuw nsw i128 %i.cq, %i.cr
@@ -178,14 +183,14 @@ gf_weak_reduce.exit:
   %i.da = add nuw nsw i128 %i.cz, %i.bu           ; 2 uses
   %i.db = trunc nuw nsw i128 %i.da to i64
   %i.dc = and i64 %i.db, 72057594037927935
-  store i64 %i.dc, ptr %i.m, align 8, !tbaa !11
+  store i64 %i.dc, ptr %2, align 8, !tbaa !11
   %i.dd = lshr i128 %i.da, 56
   %i.de = and i128 %i.bn, 72057594037927935
   %i.df = add nuw nsw i128 %i.dd, %i.de
   %i.dg = add nuw nsw i128 %i.df, %i.bu           ; 2 uses
   %i.dh = trunc nuw nsw i128 %i.dg to i64
   %i.di = and i64 %i.dh, 72057594037927935
-  store i64 %i.di, ptr %i.h, align 16, !tbaa !11
+  store i64 %i.di, ptr %1, align 16, !tbaa !11
   %i.dj = lshr i128 %i.dg, 56
   %i.dk = add nsw i128 %i.dj, %i.br
   %i.dl = add nsw i128 %i.dk, %i.bs
@@ -305,49 +310,49 @@ gf_add_RAW.exit:
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.g = load i64, ptr %i.f, align 8, !tbaa !11
   %i.h = add i64 %i.g, %i.e                       ; 3 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %i.i = getelementptr i8, ptr %0, i64 8          ; 2 uses
   store i64 %i.h, ptr %i.i, align 8, !tbaa !11
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.k = load i64, ptr %i.j, align 8, !tbaa !11
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.m = load i64, ptr %i.l, align 8, !tbaa !11
   %i.n = add i64 %i.m, %i.k                       ; 3 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.o = getelementptr i8, ptr %0, i64 16         ; 2 uses
   store i64 %i.n, ptr %i.o, align 8, !tbaa !11
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.q = load i64, ptr %i.p, align 8, !tbaa !11
   %i.r = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.s = load i64, ptr %i.r, align 8, !tbaa !11
   %i.t = add i64 %i.s, %i.q                       ; 3 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  %i.u = getelementptr i8, ptr %0, i64 24         ; 2 uses
   store i64 %i.t, ptr %i.u, align 8, !tbaa !11
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.w = load i64, ptr %i.v, align 8, !tbaa !11
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 32
   %i.y = load i64, ptr %i.x, align 8, !tbaa !11
   %i.z = add i64 %i.y, %i.w                       ; 2 uses
-  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
+  %i.aa = getelementptr i8, ptr %0, i64 32        ; 2 uses
   store i64 %i.z, ptr %i.aa, align 8, !tbaa !11
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.ac = load i64, ptr %i.ab, align 8, !tbaa !11
   %i.ad = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.ae = load i64, ptr %i.ad, align 8, !tbaa !11
   %i.af = add i64 %i.ae, %i.ac                    ; 3 uses
-  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %i.ag = getelementptr i8, ptr %0, i64 40        ; 2 uses
   store i64 %i.af, ptr %i.ag, align 8, !tbaa !11
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.ai = load i64, ptr %i.ah, align 8, !tbaa !11
   %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 48
   %i.ak = load i64, ptr %i.aj, align 8, !tbaa !11
   %i.al = add i64 %i.ak, %i.ai                    ; 3 uses
-  %i.am = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
+  %i.am = getelementptr i8, ptr %0, i64 48        ; 2 uses
   store i64 %i.al, ptr %i.am, align 8, !tbaa !11
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.ao = load i64, ptr %i.an, align 8, !tbaa !11
   %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.aq = load i64, ptr %i.ap, align 8, !tbaa !11
   %i.ar = add i64 %i.aq, %i.ao                    ; 2 uses
-  %i.as = getelementptr inbounds nuw i8, ptr %0, i64 56
+  %i.as = getelementptr i8, ptr %0, i64 56
   %i.at = lshr i64 %i.ar, 56                      ; 2 uses
   %i.au = add i64 %i.z, %i.at                     ; 2 uses
   %i.av = and i64 %i.ar, 72057594037927935
@@ -750,7 +755,7 @@ gf_sub_RAW.exit:
   %i.h = load i64, ptr %i.g, align 8, !tbaa !11
   %i.i = add i64 %i.f, 144115188075855870
   %i.j = sub i64 %i.i, %i.h                       ; 3 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %i.k = getelementptr i8, ptr %0, i64 8          ; 2 uses
   store i64 %i.j, ptr %i.k, align 8, !tbaa !11
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.m = load i64, ptr %i.l, align 8, !tbaa !11
@@ -758,7 +763,7 @@ gf_sub_RAW.exit:
   %i.o = load i64, ptr %i.n, align 8, !tbaa !11
   %i.p = add i64 %i.m, 144115188075855870
   %i.q = sub i64 %i.p, %i.o                       ; 3 uses
-  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  %i.r = getelementptr i8, ptr %0, i64 16         ; 2 uses
   store i64 %i.q, ptr %i.r, align 8, !tbaa !11
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.t = load i64, ptr %i.s, align 8, !tbaa !11
@@ -766,7 +771,7 @@ gf_sub_RAW.exit:
   %i.v = load i64, ptr %i.u, align 8, !tbaa !11
   %i.w = add i64 %i.t, 144115188075855870
   %i.x = sub i64 %i.w, %i.v                       ; 3 uses
-  %i.y = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  %i.y = getelementptr i8, ptr %0, i64 24         ; 2 uses
   store i64 %i.x, ptr %i.y, align 8, !tbaa !11
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !11
@@ -774,7 +779,7 @@ gf_sub_RAW.exit:
   %i.ac = load i64, ptr %i.ab, align 8, !tbaa !11
   %i.ad = add i64 %i.aa, 144115188075855868
   %i.ae = sub i64 %i.ad, %i.ac                    ; 2 uses
-  %i.af = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
+  %i.af = getelementptr i8, ptr %0, i64 32        ; 2 uses
   store i64 %i.ae, ptr %i.af, align 8, !tbaa !11
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.ah = load i64, ptr %i.ag, align 8, !tbaa !11
@@ -782,7 +787,7 @@ gf_sub_RAW.exit:
   %i.aj = load i64, ptr %i.ai, align 8, !tbaa !11
   %i.ak = add i64 %i.ah, 144115188075855870
   %i.al = sub i64 %i.ak, %i.aj                    ; 3 uses
-  %i.am = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %i.am = getelementptr i8, ptr %0, i64 40        ; 2 uses
   store i64 %i.al, ptr %i.am, align 8, !tbaa !11
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.ao = load i64, ptr %i.an, align 8, !tbaa !11
@@ -790,7 +795,7 @@ gf_sub_RAW.exit:
   %i.aq = load i64, ptr %i.ap, align 8, !tbaa !11
   %i.ar = add i64 %i.ao, 144115188075855870
   %i.as = sub i64 %i.ar, %i.aq                    ; 3 uses
-  %i.at = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
+  %i.at = getelementptr i8, ptr %0, i64 48        ; 2 uses
   store i64 %i.as, ptr %i.at, align 8, !tbaa !11
   %i.au = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.av = load i64, ptr %i.au, align 8, !tbaa !11
@@ -798,7 +803,7 @@ gf_sub_RAW.exit:
   %i.ax = load i64, ptr %i.aw, align 8, !tbaa !11
   %i.ay = add i64 %i.av, 144115188075855870
   %i.az = sub i64 %i.ay, %i.ax                    ; 2 uses
-  %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 56
+  %i.ba = getelementptr i8, ptr %0, i64 56
   %i.bb = lshr i64 %i.az, 56                      ; 2 uses
   %i.bc = add i64 %i.ae, %i.bb                    ; 2 uses
   %i.bd = and i64 %i.az, 72057594037927935

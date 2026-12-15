@@ -202,8 +202,8 @@ bb.bk:                                            ; preds = %bb.bj
 
 _ZN12_GLOBAL__N_117PeepholeOptimizer19isUncoalescableCopyERKN4llvm12MachineInstrE.exit.thread: ; preds = %bb.bk, %bb.bj
   %i.rh = getelementptr inbounds nuw i8, ptr %.val100, i64 6
-  %i.ri = load i8, ptr %i.rh, align 2, !tbaa !377 ; 2 uses
-  %i.rj = zext i8 %i.ri to i32                    ; 2 uses
+  %i.ri = load i8, ptr %i.rh, align 2, !tbaa !377 ; 3 uses
+  %i.rj = zext i8 %i.ri to i32
   call void @llvm.lifetime.start.p0(ptr nonnull %26) #21
   store i32 1, ptr %26, align 8
   store i32 0, ptr %i.bm, align 8
@@ -216,31 +216,33 @@ _ZN12_GLOBAL__N_117PeepholeOptimizer19isUncoalescableCopyERKN4llvm12MachineInstr
 
 .preheader.i.lr.ph.i:                             ; preds = %_ZN12_GLOBAL__N_117PeepholeOptimizer19isUncoalescableCopyERKN4llvm12MachineInstrE.exit.thread
   %i.rl = getelementptr inbounds nuw i8, ptr %.sroa.0291.0409, i64 32
+  %41 = zext i8 %i.ri to i64
   br label %.preheader.i.i
 
 .preheader.i.i:                                   ; preds = %_ZN4llvm23SmallVectorTemplateBaseINS_15TargetInstrInfo13RegSubRegPairELb1EE9push_backES2_.exit.i, %.preheader.i.lr.ph.i
   %.sroa.536.048.i = phi i32 [ 0, %.preheader.i.lr.ph.i ], [ %i.ru, %_ZN4llvm23SmallVectorTemplateBaseINS_15TargetInstrInfo13RegSubRegPairELb1EE9push_backES2_.exit.i ]
   %i.rm = load ptr, ptr %i.rl, align 8, !tbaa !261
+  %42 = zext i32 %.sroa.536.048.i to i64
   br label %bb.bl
 
 bb.bl:                                            ; preds = %bb.bm, %.preheader.i.i
-  %.sroa.536.1.i = phi i32 [ %.sroa.536.048.i, %.preheader.i.i ], [ %42, %bb.bm ] ; 3 uses
-  %41 = zext i32 %.sroa.536.1.i to i64
-  %i.rn = getelementptr inbounds nuw [32 x i8], ptr %i.rm, i64 %41 ; 2 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.bm ], [ %42, %.preheader.i.i ] ; 3 uses
+  %i.rn = getelementptr inbounds nuw [32 x i8], ptr %i.rm, i64 %indvars.iv ; 2 uses
   %i.ro = load i32, ptr %i.rn, align 8            ; 2 uses
   %i.rp = and i32 %i.ro, 83886080
   %i.rq = icmp eq i32 %i.rp, 83886080
   br i1 %i.rq, label %bb.bm, label %bb.bn
 
 bb.bm:                                            ; preds = %bb.bl
-  %42 = add nsw i32 %.sroa.536.1.i, 1             ; 2 uses
-  %i.rr = icmp eq i32 %42, %i.rj
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %i.rr = icmp eq i64 %indvars.iv.next, %41
   br i1 %i.rr, label %.loopexit.i128, label %bb.bl, !llvm.loop !1
 
 bb.bn:                                            ; preds = %bb.bl
+  %43 = trunc nuw i64 %indvars.iv to i32
   %i.rs = getelementptr inbounds nuw i8, ptr %i.rn, i64 4
   %i.rt = load i32, ptr %i.rs, align 4, !tbaa !58 ; 3 uses
-  %i.ru = add nsw i32 %.sroa.536.1.i, 1           ; 2 uses
+  %i.ru = add nuw nsw i32 %43, 1                  ; 2 uses
   %i.rv = add i32 %i.rt, -1
   %i.rw = icmp ult i32 %i.rv, 1073741823
   br i1 %i.rw, label %.critedge.i, label %bb.bo

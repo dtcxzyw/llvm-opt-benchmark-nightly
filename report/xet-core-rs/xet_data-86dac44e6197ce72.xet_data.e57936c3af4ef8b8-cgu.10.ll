@@ -204,7 +204,7 @@ bb.ak:                                            ; preds = %bb.ai
 .lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.backedge, %.preheader.lr.ph.i.i
   %i.do = phi i64 [ %i.cu, %.preheader.lr.ph.i.i ], [ %.be, %.lr.ph.i.i.backedge ] ; 5 uses
   %.sroa.0.0129.i.i = phi i64 [ 0, %.preheader.lr.ph.i.i ], [ %.sroa.0.0129.i.i.be, %.lr.ph.i.i.backedge ] ; 4 uses
-  %.sroa.03.0128.i.i = phi i64 [ 0, %.preheader.lr.ph.i.i ], [ %.sroa.03.0128.i.i.be, %.lr.ph.i.i.backedge ] ; 6 uses
+  %.sroa.03.0128.i.i = phi i64 [ 0, %.preheader.lr.ph.i.i ], [ %.sroa.03.0128.i.i.be, %.lr.ph.i.i.backedge ] ; 5 uses
   %i.dp = icmp ugt i64 %.sroa.03.0128.i.i, %i.do
   br i1 %i.dp, label %.invoke300.i.i, label %bb.am, !prof !10
 
@@ -306,12 +306,10 @@ bb.ay:                                            ; preds = %bb.ax
 
 .loopexit39.i.i:                                  ; preds = %bb.ay, %bb.an, %.lr.ph, %bb.ao, %bb.ap, %bb.aq, %bb.ar, %bb.as, %bb.at, %bb.au, %bb.av, %bb.aw, %bb.ax, %bb.am
   %.sroa.010.0.i.i = phi i64 [ %i.dt, %bb.am ], [ 3, %.lr.ph ], [ %..i.i.i, %bb.an ], [ 4, %bb.ao ], [ %..i.i.i, %bb.ap ], [ 5, %bb.aq ], [ %..i.i.i, %bb.ar ], [ 6, %bb.as ], [ %..i.i.i, %bb.at ], [ 7, %bb.au ], [ %..i.i.i, %bb.av ], [ 8, %bb.aw ], [ %..i.i.i, %bb.ax ], [ %spec.select, %bb.ay ] ; 2 uses
-  %i.ek = add i64 %.sroa.010.0.i.i, %.sroa.03.0128.i.i ; 5 uses
+  %i.ek = add nuw i64 %.sroa.010.0.i.i, %.sroa.03.0128.i.i ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !1326
-  %4 = icmp ult i64 %i.ek, %.sroa.03.0128.i.i
   %.not26.i.i = icmp ugt i64 %i.ek, %i.do
-  %or.cond.i.i = or i1 %4, %.not26.i.i
-  br i1 %or.cond.i.i, label %.invoke300.i.i, label %.lr.ph.i.i.i, !prof !1330
+  br i1 %.not26.i.i, label %.invoke300.i.i, label %.lr.ph.i.i.i, !prof !1330
 
 .invoke300.i.i:                                   ; preds = %.loopexit39.i.i, %.lr.ph.i.i
   %i.el = phi i64 [ %i.do, %.lr.ph.i.i ], [ %i.ek, %.loopexit39.i.i ]

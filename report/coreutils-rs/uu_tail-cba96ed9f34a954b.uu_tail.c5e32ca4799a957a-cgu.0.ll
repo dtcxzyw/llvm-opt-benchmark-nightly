@@ -205,9 +205,7 @@ _RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5
   br i1 %.not.i4.i, label %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.thread.i.i, label %bb.ah, !prof !37
 
 _RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.thread.i.i: ; preds = %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.i.i, %bb.y
-  %i.di = phi i64 [ %i.cr, %bb.y ], [ %i.dh, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.i.i ] ; 2 uses
-  %2 = icmp samesign ult i64 %i.di, 384307168202282326
-  call void @llvm.assume(i1 %2)
+  %i.di = phi i64 [ %i.cr, %bb.y ], [ %i.dh, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.i.i ]
   call void @_RNvNvMs_NtCs7tKScEop1B6_5alloc3vecINtB6_3VecppE6remove13assert_failed(i64 noundef %i.cy, i64 noundef %i.di, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @127) #37, !noalias !1736
   unreachable
 
@@ -301,9 +299,7 @@ _RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5
   br i1 %.not.i4.i33, label %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.thread.i.i29, label %bb.aq, !prof !37
 
 _RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.thread.i.i29: ; preds = %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.i.i30, %bb.af
-  %i.er = phi i64 [ %i.ea, %bb.af ], [ %i.eq, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.i.i30 ] ; 2 uses
-  %3 = icmp samesign ult i64 %i.er, 384307168202282326
-  call void @llvm.assume(i1 %3)
+  %i.er = phi i64 [ %i.ea, %bb.af ], [ %i.eq, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.i.i30 ]
   call void @_RNvNvMs_NtCs7tKScEop1B6_5alloc3vecINtB6_3VecppE6remove13assert_failed(i64 noundef %i.eh, i64 noundef %i.er, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @127) #37, !noalias !1748
   unreachable
 
@@ -706,9 +702,7 @@ _RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5
   br i1 %.not.i4.i, label %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.thread.i.i, label %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE6removeCsgZlHlzpN0xi_7uu_tail.exit.i, !prof !37
 
 _RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.thread.i.i: ; preds = %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.i.i, %bb.g
-  %i.ah = phi i64 [ %i.q, %bb.g ], [ %i.ag, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.i.i ] ; 2 uses
-  %3 = icmp samesign ult i64 %i.ah, 384307168202282326
-  tail call void @llvm.assume(i1 %3)
+  %i.ah = phi i64 [ %i.q, %bb.g ], [ %i.ag, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VecNtNtNtNtCs2vKOLqTMYjT_3std4sync4mpmc5waker5EntryE10try_removeCsgZlHlzpN0xi_7uu_tail.exit.i.i ]
   tail call void @_RNvNvMs_NtCs7tKScEop1B6_5alloc3vecINtB6_3VecppE6remove13assert_failed(i64 noundef %i.x, i64 noundef %i.ah, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @127) #37, !noalias !4425
   unreachable
 
@@ -1111,7 +1105,7 @@ _RNvMs0_NtCsgZlHlzpN0xi_7uu_tail6chunksNtB5_10BytesChunk15get_buffer_with.exit: 
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
-define noundef i64 @_RNvMs2_NtCsgZlHlzpN0xi_7uu_tail6chunksNtB5_10LinesChunk27calculate_bytes_offset_from(ptr noalias nofree noundef readonly align 8 captures(address) dereferenceable(8216) %0, i64 noundef %1) unnamed_addr #0 {
+define noundef range(i64 0, -9223372036854775808) i64 @_RNvMs2_NtCsgZlHlzpN0xi_7uu_tail6chunksNtB5_10LinesChunk27calculate_bytes_offset_from(ptr noalias nofree noundef readonly align 8 captures(address) dereferenceable(8216) %0, i64 noundef %1) unnamed_addr #0 {
 bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5146)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5147)

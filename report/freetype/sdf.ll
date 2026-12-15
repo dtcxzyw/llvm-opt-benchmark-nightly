@@ -204,20 +204,20 @@ bb.a:
   br label %._crit_edge
 
 .lr.ph:                                           ; preds = %.preheader
-  %2 = icmp ne i32 %.03763, 0                     ; 4 uses
-  %or.cond115.not.i = xor i1 %2, true
-  %3 = add nuw nsw i32 %.03763, 1                 ; 2 uses
+  %.not108.i = icmp eq i32 %.03763, 0             ; 4 uses
+  %2 = add nuw nsw i32 %.03763, 1                 ; 2 uses
+  %.not108.i.not = xor i1 %.not108.i, true
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.ab
   %i.m = phi i32 [ %i.j, %.lr.ph ], [ %i.hg, %bb.ab ]
-  %i.n = phi i32 [ %i.k, %.lr.ph ], [ %i.hg, %bb.ab ] ; 13 uses
+  %i.n = phi i32 [ %i.k, %.lr.ph ], [ %i.hg, %bb.ab ] ; 14 uses
   %.03659 = phi i32 [ 0, %.lr.ph ], [ %i.hh, %bb.ab ] ; 6 uses
   %i.o = mul nuw nsw i32 %i.n, %.03763
-  %i.p = add nsw i32 %i.o, %.03659
+  %i.p = add nuw nsw i32 %i.o, %.03659
   %i.q = load ptr, ptr %0, align 8, !tbaa !76
-  %4 = sext i32 %i.p to i64                       ; 5 uses
-  %i.r = getelementptr inbounds [32 x i8], ptr %i.q, i64 %4 ; 9 uses
+  %3 = zext nneg i32 %i.p to i64                  ; 5 uses
+  %i.r = getelementptr inbounds nuw [32 x i8], ptr %i.q, i64 %3 ; 9 uses
   %i.s = load i32, ptr %i.b, align 4, !tbaa !86   ; 4 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.r, i64 24
   %i.u = load i8, ptr %i.t, align 8, !tbaa !89
@@ -228,7 +228,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.ab
 
 bb.c:                                             ; preds = %bb.b
   %.not108.i.a = icmp sgt i32 %.03763, %i.s       ; 3 uses
-  %or.cond116.i = or i1 %.not108.i.a, %or.cond115.not.i
+  %or.cond116.i = or i1 %.not108.i, %.not108.i.a
   br i1 %or.cond116.i, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
@@ -242,7 +242,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %.0.i = phi i32 [ 1, %bb.d ], [ 0, %bb.c ]      ; 2 uses
-  %i.ab = icmp slt i32 %3, %i.s                   ; 3 uses
+  %i.ab = icmp slt i32 %2, %i.s                   ; 3 uses
   br i1 %i.ab, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
@@ -256,9 +256,11 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f, %bb.e
   %.1.i = phi i32 [ %i.ac, %bb.f ], [ %.0.i, %bb.e ] ; 2 uses
-  %5 = icmp ne i32 %.03659, 0                     ; 3 uses
+  %4 = add nsw i32 %.03659, -1
+  %or.cond122.i = icmp uge i32 %4, %i.n           ; 2 uses
+  %or.cond122.not.i = xor i1 %or.cond122.i, true  ; 2 uses
   %i.ai = icmp slt i32 %.03763, %i.s              ; 2 uses
-  %or.cond123.i = and i1 %5, %i.ai
+  %or.cond123.i = and i1 %i.ai, %or.cond122.not.i
   br i1 %or.cond123.i, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
@@ -271,8 +273,8 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %bb.h, %bb.g
   %.2.i = phi i32 [ %i.aj, %bb.h ], [ %.1.i, %bb.g ] ; 2 uses
   %i.an = add nuw nsw i32 %.03659, 1
-  %6 = icmp slt i32 %i.an, %i.n                   ; 3 uses
-  %or.cond126.i.a = and i1 %6, %i.ai
+  %5 = icmp samesign ult i32 %i.an, %i.n          ; 3 uses
+  %or.cond126.i.a = and i1 %5, %i.ai
   br i1 %or.cond126.i.a, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
@@ -284,9 +286,8 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j, %bb.i
   %.3.i = phi i32 [ %i.ao, %bb.j ], [ %.2.i, %bb.i ] ; 2 uses
-  %or.cond129.i = and i1 %2, %5
-  %or.cond129.not.i = xor i1 %or.cond129.i, true
-  %or.cond130.i = or i1 %.not108.i.a, %or.cond129.not.i
+  %or.cond126.i = or i1 %.not108.i, %or.cond122.i
+  %or.cond130.i = or i1 %or.cond126.i, %.not108.i.a
   br i1 %or.cond130.i, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
@@ -301,9 +302,9 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.l, %bb.k
   %.4.i = phi i32 [ %i.as, %bb.l ], [ %.3.i, %bb.k ] ; 2 uses
-  %or.cond132.i = and i1 %2, %6
-  %or.cond132.not.i = xor i1 %or.cond132.i, true
-  %or.cond133.i = or i1 %.not108.i.a, %or.cond132.not.i
+  %.not135.i = xor i1 %5, true
+  %or.cond128.i = or i1 %.not108.i, %.not135.i
+  %or.cond133.i = or i1 %or.cond128.i, %.not108.i.a
   br i1 %or.cond133.i, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
@@ -318,7 +319,7 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n, %bb.m
   %.5.i = phi i32 [ %i.az, %bb.n ], [ %.4.i, %bb.m ] ; 2 uses
-  %or.cond138.i = and i1 %5, %i.ab
+  %or.cond138.i = and i1 %i.ab, %or.cond122.not.i
   br i1 %or.cond138.i, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
@@ -332,7 +333,7 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %bb.p, %bb.o
   %.6.i = phi i32 [ %i.bg, %bb.p ], [ %.5.i, %bb.o ]
-  %or.cond142.i = and i1 %6, %i.ab
+  %or.cond142.i = and i1 %5, %i.ab
   br i1 %or.cond142.i, label %bb.r, label %bsdf_is_edge.exit.thread48
 
 bb.r:                                             ; preds = %bb.q
@@ -346,13 +347,13 @@ bb.r:                                             ; preds = %bb.q
   br i1 %or.cond, label %bsdf_is_edge.exit.thread45, label %bsdf_is_edge.exit.thread48
 
 bsdf_is_edge.exit.thread48.thread:                ; preds = %bb.p, %bb.l, %bb.h
-  %i.br = getelementptr inbounds [32 x i8], ptr %i.a, i64 %4 ; 2 uses
+  %i.br = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %3 ; 2 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   br label %bb.s
 
 bsdf_is_edge.exit.thread48:                       ; preds = %bb.b, %bb.r, %bb.n, %bb.j, %bb.f, %bb.d, %bb.q
-  %i.bt = getelementptr inbounds [32 x i8], ptr %i.a, i64 %4 ; 3 uses
+  %i.bt = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %3 ; 3 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   %i.bv = icmp eq i32 %.03659, 0
@@ -363,14 +364,14 @@ bb.s:                                             ; preds = %bsdf_is_edge.exit.t
   %i.bx = phi ptr [ %i.br, %bsdf_is_edge.exit.thread48.thread ], [ %i.bt, %bsdf_is_edge.exit.thread48 ] ; 2 uses
   %i.by = add nsw i32 %i.n, -1                    ; 2 uses
   %i.bz = icmp slt i32 %.03659, %i.by
-  %or.cond.not78.i = and i1 %2, %i.bz
+  %or.cond.not78.i = and i1 %i.bz, %.not108.i.not
   %i.ca = add nsw i32 %i.s, -1
   %.not.i = icmp slt i32 %.03763, %i.ca
   %or.cond74.i = select i1 %or.cond.not78.i, i1 %.not.i, i1 false
   br i1 %or.cond74.i, label %bb.t, label %compute_edge_distance.exit
 
 bb.t:                                             ; preds = %bb.s
-  %i.cb = getelementptr inbounds [32 x i8], ptr %i.a, i64 %4 ; 8 uses
+  %i.cb = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %3 ; 8 uses
   %i.cc = sub nsw i32 0, %i.n
   %i.cd = xor i32 %i.n, -1
   %i.ce = sext i32 %i.cd to i64
@@ -549,7 +550,7 @@ compute_edge_distance.exit:                       ; preds = %bsdf_is_edge.exit.t
   br label %bb.ab
 
 bsdf_is_edge.exit.thread45:                       ; preds = %bb.r, %bb.b
-  %i.hd = getelementptr inbounds [32 x i8], ptr %i.a, i64 %4 ; 3 uses
+  %i.hd = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %3 ; 3 uses
   store i32 26214400, ptr %i.hd, align 8, !tbaa !90
   %i.he = getelementptr inbounds nuw i8, ptr %i.hd, i64 8
   store i64 13107200, ptr %i.he, align 8, !tbaa !137
@@ -568,7 +569,7 @@ bb.ab:                                            ; preds = %compute_edge_distan
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %.preheader.._crit_edge_crit_edge, %._crit_edge.loopexit
-  %.pre-phi = phi i32 [ %.pre66, %.preheader.._crit_edge_crit_edge ], [ %3, %._crit_edge.loopexit ] ; 2 uses
+  %.pre-phi = phi i32 [ %.pre66, %.preheader.._crit_edge_crit_edge ], [ %2, %._crit_edge.loopexit ] ; 2 uses
   %i.hj = phi i32 [ %i.i, %.preheader.._crit_edge_crit_edge ], [ %.pre65, %._crit_edge.loopexit ] ; 2 uses
   %i.hk = phi i32 [ %i.j, %.preheader.._crit_edge_crit_edge ], [ %i.hg, %._crit_edge.loopexit ]
   %i.hl = phi i32 [ %i.k, %.preheader.._crit_edge_crit_edge ], [ %i.hg, %._crit_edge.loopexit ]
@@ -971,7 +972,7 @@ bb.c:                                             ; preds = %bb.b
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.c
   %.0148.lcssa = phi i32 [ 0, %bb.c ], [ %i.j, %.lr.ph ] ; 7 uses
-  %i.m = zext i32 %.0148.lcssa to i64             ; 8 uses
+  %i.m = zext nneg i32 %.0148.lcssa to i64        ; 8 uses
   %i.n = call ptr @ft_mem_realloc(ptr noundef nonnull %i.d, i64 noundef 40, i64 noundef 0, i64 noundef %i.m, ptr noundef null, ptr noundef nonnull %i.a) #12 ; 10 uses
   %i.o = load i32, ptr %i.a, align 4, !tbaa !24
   %.not156 = icmp eq i32 %i.o, 0
@@ -1202,7 +1203,7 @@ bb.p:                                             ; preds = %.sink.split, %bb.n,
 .preheader169.us.us.preheader:                    ; preds = %.preheader169.lr.ph.split.split.us
   %xtraiter = and i64 %i.m, 1
   %i.dl = icmp eq i32 %.0148.lcssa, 1
-  %unroll_iter = and i64 %i.m, 4294967294
+  %unroll_iter = and i64 %i.m, 2147483646
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod11 = trunc i32 %.0148.lcssa to i1
   br label %.preheader169.us.us
@@ -1210,7 +1211,7 @@ bb.p:                                             ; preds = %.sink.split, %bb.n,
 .preheader169.us.preheader:                       ; preds = %.preheader169.lr.ph.split.split.us
   %xtraiter13 = and i64 %i.m, 1
   %i.dm = icmp eq i32 %.0148.lcssa, 1
-  %unroll_iter18 = and i64 %i.m, 4294967294
+  %unroll_iter18 = and i64 %i.m, 2147483646
   %lcmp.mod14.not = icmp eq i64 %xtraiter13, 0
   %lcmp.mod17 = trunc i32 %.0148.lcssa to i1
   br label %.preheader169.us

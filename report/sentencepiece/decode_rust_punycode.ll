@@ -14,7 +14,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress uwtable
 define dso_local noundef ptr @_ZN4absl12lts_2026052618debugging_internal18DecodeRustPunycodeENS1_25DecodeRustPunycodeOptionsE(ptr nofree noundef readonly byval(%"struct.absl::lts_20260526::debugging_internal::DecodeRustPunycodeOptions") align 8 captures(none) %0) local_unnamed_addr #0 {
 bb.a:
-  %1 = alloca %"class.absl::lts_20260526::debugging_internal::BoundedUtf8LengthSequence", align 8 ; 26 uses
+  %1 = alloca %"class.absl::lts_20260526::debugging_internal::BoundedUtf8LengthSequence", align 8 ; 25 uses
   %2 = alloca %"struct.absl::lts_20260526::debugging_internal::Utf8ForCodePoint", align 4 ; 6 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !16     ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -92,26 +92,25 @@ bb.g:                                             ; preds = %._crit_edge.i, %bb.
   br i1 %.not98, label %._crit_edge107, label %.lr.ph106
 
 .lr.ph106:                                        ; preds = %bb.g
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %1, i64 56
+  %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %2, i64 4
   %umax = tail call i32 @llvm.umax.i32(i32 %.1.ph, i32 256)
   %exitcond143 = icmp ugt i32 %.1.ph, 255
   br i1 %exitcond143, label %.critedge, label %.lr.ph.i51.preheader
 
 .lr.ph.i51.preheader:                             ; preds = %.lr.ph106
-  %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 56
+  %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %i.af = getelementptr inbounds nuw i8, ptr %1, i64 48
+  %i.af = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 40
+  %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.al = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %i.al = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.an = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %i.an = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   br label %.lr.ph.i51
 
 bb.h:                                             ; preds = %_ZN4absl12lts_2026052618debugging_internal25BoundedUtf8LengthSequenceILj256EE32InsertAndReturnSumOfPredecessorsEjj.exit
@@ -222,7 +221,7 @@ _ZN4absl12lts_2026052618debugging_internal12_GLOBAL__N_113ScanNextDeltaERPKcS4_j
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #5
   %i.cf = zext i32 %i.cd to i64
   call void @_ZN4absl12lts_2026052618debugging_internal16Utf8ForCodePointC1Em(ptr noundef nonnull align 4 dereferenceable(8) %2, i64 noundef %i.cf)
-  %i.cg = load i32, ptr %3, align 4, !tbaa !25    ; 6 uses
+  %i.cg = load i32, ptr %.phi.trans.insert.i, align 4, !tbaa !25 ; 6 uses
   %.not85 = icmp eq i32 %i.cg, 0
   br i1 %.not85, label %.critedge.critedge, label %bb.p
 
@@ -361,51 +360,57 @@ bb.q:                                             ; preds = %bb.p
 
 .lr.ph48.i:                                       ; preds = %bb.q, %.preheader.i
   %i.fq = phi <2 x i32> [ %.lcssa155, %.preheader.i ], [ %i.cy, %bb.q ]
-  %.pre.i = load i64, ptr %.phi.trans.insert.i, align 8, !tbaa !23
-  %i.fr = load i64, ptr %i.ae, align 8, !tbaa !23 ; 2 uses
+  %.pre.i = load i64, ptr %i.ad, align 8, !tbaa !23
+  %i.fr = load i64, ptr %i.ae, align 8, !tbaa !23
   %i.fs = call i64 @llvm.fshl.i64(i64 %.pre.i, i64 %i.fr, i64 2)
   store i64 %i.fs, ptr %i.ad, align 8, !tbaa !23
   %i.ft = icmp ult i32 %i.ce, 192
   br i1 %i.ft, label %.lr.ph48.i.1, label %._crit_edge.loopexit.i
 
 .lr.ph48.i.1:                                     ; preds = %.lr.ph48.i
-  %i.fu = load i64, ptr %i.ag, align 8, !tbaa !23 ; 2 uses
-  %i.fv = call i64 @llvm.fshl.i64(i64 %i.fr, i64 %i.fu, i64 2)
+  %3 = load i64, ptr %i.af, align 8, !tbaa !23
+  %i.fu = load i64, ptr %i.ag, align 8, !tbaa !23
+  %i.fv = call i64 @llvm.fshl.i64(i64 %3, i64 %i.fu, i64 2)
   store i64 %i.fv, ptr %i.af, align 8, !tbaa !23
   %i.fw = icmp ult i32 %i.ce, 160
   br i1 %i.fw, label %.lr.ph48.i.2, label %._crit_edge.loopexit.i
 
 .lr.ph48.i.2:                                     ; preds = %.lr.ph48.i.1
-  %i.fx = load i64, ptr %i.ai, align 8, !tbaa !23 ; 2 uses
-  %i.fy = call i64 @llvm.fshl.i64(i64 %i.fu, i64 %i.fx, i64 2)
+  %4 = load i64, ptr %i.ah, align 8, !tbaa !23
+  %i.fx = load i64, ptr %i.ai, align 8, !tbaa !23
+  %i.fy = call i64 @llvm.fshl.i64(i64 %4, i64 %i.fx, i64 2)
   store i64 %i.fy, ptr %i.ah, align 8, !tbaa !23
   %i.fz = icmp ult i32 %i.ce, 128
   br i1 %i.fz, label %.lr.ph48.i.3, label %._crit_edge.loopexit.i
 
 .lr.ph48.i.3:                                     ; preds = %.lr.ph48.i.2
-  %i.ga = load i64, ptr %i.ak, align 8, !tbaa !23 ; 2 uses
-  %i.gb = call i64 @llvm.fshl.i64(i64 %i.fx, i64 %i.ga, i64 2)
+  %5 = load i64, ptr %i.aj, align 8, !tbaa !23
+  %i.ga = load i64, ptr %i.ak, align 8, !tbaa !23
+  %i.gb = call i64 @llvm.fshl.i64(i64 %5, i64 %i.ga, i64 2)
   store i64 %i.gb, ptr %i.aj, align 8, !tbaa !23
   %i.gc = icmp ult i32 %i.ce, 96
   br i1 %i.gc, label %.lr.ph48.i.4, label %._crit_edge.loopexit.i
 
 .lr.ph48.i.4:                                     ; preds = %.lr.ph48.i.3
-  %i.gd = load i64, ptr %i.am, align 8, !tbaa !23 ; 2 uses
-  %i.ge = call i64 @llvm.fshl.i64(i64 %i.ga, i64 %i.gd, i64 2)
+  %6 = load i64, ptr %i.al, align 8, !tbaa !23
+  %i.gd = load i64, ptr %i.am, align 8, !tbaa !23
+  %i.ge = call i64 @llvm.fshl.i64(i64 %6, i64 %i.gd, i64 2)
   store i64 %i.ge, ptr %i.al, align 8, !tbaa !23
   %i.gf = icmp ult i32 %i.ce, 64
   br i1 %i.gf, label %.lr.ph48.i.5, label %._crit_edge.loopexit.i
 
 .lr.ph48.i.5:                                     ; preds = %.lr.ph48.i.4
-  %i.gg = load i64, ptr %i.ao, align 8, !tbaa !23 ; 2 uses
-  %i.gh = call i64 @llvm.fshl.i64(i64 %i.gd, i64 %i.gg, i64 2)
+  %7 = load i64, ptr %i.an, align 8, !tbaa !23
+  %i.gg = load i64, ptr %i.ao, align 8, !tbaa !23
+  %i.gh = call i64 @llvm.fshl.i64(i64 %7, i64 %i.gg, i64 2)
   store i64 %i.gh, ptr %i.an, align 8, !tbaa !23
   %i.gi = icmp eq i32 %i.cl, 0
   br i1 %i.gi, label %.lr.ph48.i.6, label %._crit_edge.loopexit.i
 
 .lr.ph48.i.6:                                     ; preds = %.lr.ph48.i.5
+  %8 = load i64, ptr %i.ap, align 8, !tbaa !23
   %i.gj = load i64, ptr %1, align 8, !tbaa !23
-  %i.gk = call i64 @llvm.fshl.i64(i64 %i.gg, i64 %i.gj, i64 2)
+  %i.gk = call i64 @llvm.fshl.i64(i64 %8, i64 %i.gj, i64 2)
   store i64 %i.gk, ptr %i.ap, align 8, !tbaa !23
   br label %._crit_edge.loopexit.i
 

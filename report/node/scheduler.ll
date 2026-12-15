@@ -204,7 +204,7 @@ _ZNSt3mapIiPN2v88internal7ZoneMapIiPNS1_8compiler10BasicBlockESt4lessIiEEES7_NS1
 ; Function Attrs: mustprogress nounwind uwtable
 define hidden noundef ptr @_ZN2v88internal8compiler9Scheduler18GetCommonDominatorEPNS1_10BasicBlockES4_(ptr noundef nonnull align 8 dereferenceable(320) %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #0 align 2 !guid !136 {
 bb.a:
-  %i.a = alloca [100 x i32], align 16             ; 4 uses
+  %i.a = alloca [100 x i32], align 16             ; 5 uses
   %i.b = alloca i32, align 4                      ; 4 uses
   %3 = alloca %"struct.std::pair.26", align 8     ; 5 uses
   %i.c = icmp eq ptr %1, %2
@@ -338,7 +338,7 @@ bb.p:                                             ; preds = %bb.k
   br label %bb.q
 
 bb.q:                                             ; preds = %.lr.ph, %bb.w
-  %.021108 = phi i32 [ 0, %.lr.ph ], [ %.3, %bb.w ] ; 6 uses
+  %.021108 = phi i32 [ 0, %.lr.ph ], [ %.3, %bb.w ] ; 7 uses
   %.7107 = phi ptr [ %.5, %.lr.ph ], [ %.10, %bb.w ] ; 4 uses
   %.781106 = phi ptr [ %.579, %.lr.ph ], [ %.1084, %bb.w ] ; 5 uses
   %i.au = getelementptr inbounds nuw i8, ptr %.7107, i64 12 ; 2 uses
@@ -424,14 +424,16 @@ _ZN2v88internal8compiler9Scheduler26GetCommonDominatorIfCachedEPNS1_10BasicBlock
   br i1 %i.by, label %bb.t, label %.thread90
 
 bb.t:                                             ; preds = %_ZN2v88internal8compiler9Scheduler26GetCommonDominatorIfCachedEPNS1_10BasicBlockES4_.exit.thread
-  %4 = sext i32 %.021108 to i64
-  %i.bz = getelementptr inbounds [4 x i8], ptr %i.a, i64 %4 ; 2 uses
+  %4 = zext nneg i32 %.021108 to i64
+  %i.bz = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %4
   store i32 %i.az, ptr %i.bz, align 4
   %i.ca = getelementptr inbounds nuw i8, ptr %.781106, i64 160
   %.sroa.0.0.copyload.i35 = load i64, ptr %i.ca, align 8
   %i.cb = trunc i64 %.sroa.0.0.copyload.i35 to i32
-  %i.cc = add nsw i32 %.021108, 2
-  %i.cd = getelementptr i8, ptr %i.bz, i64 4
+  %i.cc = add nuw nsw i32 %.021108, 2
+  %5 = zext nneg i32 %.021108 to i64
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %5
+  %i.cd = getelementptr inbounds nuw i8, ptr %6, i64 4
   store i32 %i.cb, ptr %i.cd, align 4
   %.pre124 = load i32, ptr %i.au, align 4
   br label %.thread90
@@ -834,8 +836,8 @@ bb.s:                                             ; preds = %.lr.ph68
 bb.t:                                             ; preds = %bb.s
   %i.fv = or i64 %i.fr, %i.ft
   store i64 %i.fv, ptr %i.fq, align 8
-  %i.fw = add nsw i32 %.265, 1
-  %4 = sext i32 %.265 to i64
+  %i.fw = add nuw nsw i32 %.265, 1
+  %4 = zext nneg i32 %.265 to i64
   %i.fx = load ptr, ptr %i.y, align 8
   %i.fy = getelementptr inbounds nuw [16 x i8], ptr %i.fx, i64 %4
   store ptr %i.fe, ptr %i.fy, align 8

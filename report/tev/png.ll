@@ -205,12 +205,13 @@ bb.a:
   br i1 %.not, label %.critedge.thread, label %.preheader
 
 .preheader:                                       ; preds = %bb.a, %bb.d
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.d ], [ -1, %bb.a ]
+  %.022 = phi i32 [ %2, %bb.d ], [ -1, %bb.a ]
   %.021 = phi i32 [ %spec.select, %bb.d ], [ 0, %bb.a ]
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 4 uses
-  %i.c = getelementptr inbounds i8, ptr %1, i64 %indvars.iv.next
+  %2 = add nsw i32 %.022, 1                       ; 3 uses
+  %3 = zext nneg i32 %2 to i64                    ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 %3
   %i.d = load i8, ptr %i.c, align 1, !tbaa !29    ; 3 uses
-  %i.e = getelementptr inbounds i8, ptr @.str.2, i64 %indvars.iv.next
+  %i.e = getelementptr inbounds nuw i8, ptr @.str.2, i64 %3
   %i.f = load i8, ptr %i.e, align 1, !tbaa !29
   %.not24 = icmp eq i8 %i.d, %i.f
   br i1 %.not24, label %bb.c, label %bb.b
@@ -230,7 +231,7 @@ bb.c:                                             ; preds = %bb.b, %.preheader
 
 bb.d:                                             ; preds = %bb.c
   %.not25 = icmp eq i8 %i.d, 0
-  %.not26 = icmp eq i64 %indvars.iv.next, 9
+  %.not26 = icmp eq i32 %2, 9
   %or.cond = or i1 %.not26, %.not25
   br i1 %or.cond, label %.critedge, label %.preheader, !llvm.loop !69
 
@@ -633,7 +634,7 @@ bb.x:                                             ; preds = %bb.x, %bb.w
   %i.fm = getelementptr inbounds nuw [8 x i8], ptr %i.er, i64 %i.fl
   %i.fn = load ptr, ptr %i.fm, align 8, !tbaa !63
   %i.fo = lshr i32 %.243.i.prol, %i.ez
-  %i.fp = zext i32 %i.fo to i64
+  %i.fp = zext nneg i32 %i.fo to i64
   %i.fq = getelementptr inbounds nuw [2 x i8], ptr %i.fn, i64 %i.fp
   store i16 -1, ptr %i.fq, align 2, !tbaa !37
   %i.fr = add nuw nsw i32 %.243.i.prol, 1         ; 2 uses
@@ -754,7 +755,7 @@ png_gamma_16bit_correct.exit.i:                   ; preds = %._crit_edge.i, %.pr
   %i.ie = getelementptr inbounds nuw [8 x i8], ptr %i.er, i64 %i.id
   %i.if = load ptr, ptr %i.ie, align 8, !tbaa !63
   %i.ig = lshr i32 %.243.i, %i.ez
-  %i.ih = zext i32 %i.ig to i64
+  %i.ih = zext nneg i32 %i.ig to i64
   %i.ii = getelementptr inbounds nuw [2 x i8], ptr %i.if, i64 %i.ih
   store i16 -1, ptr %i.ii, align 2, !tbaa !37
   %i.ij = add nuw nsw i32 %.243.i, 1              ; 2 uses
@@ -763,7 +764,7 @@ png_gamma_16bit_correct.exit.i:                   ; preds = %._crit_edge.i, %.pr
   %i.im = getelementptr inbounds nuw [8 x i8], ptr %i.er, i64 %i.il
   %i.in = load ptr, ptr %i.im, align 8, !tbaa !63
   %i.io = lshr i32 %i.ij, %i.ez
-  %i.ip = zext i32 %i.io to i64
+  %i.ip = zext nneg i32 %i.io to i64
   %i.iq = getelementptr inbounds nuw [2 x i8], ptr %i.in, i64 %i.ip
   store i16 -1, ptr %i.iq, align 2, !tbaa !37
   %i.ir = add nuw nsw i32 %.243.i, 2              ; 2 uses
@@ -772,7 +773,7 @@ png_gamma_16bit_correct.exit.i:                   ; preds = %._crit_edge.i, %.pr
   %i.iu = getelementptr inbounds nuw [8 x i8], ptr %i.er, i64 %i.it
   %i.iv = load ptr, ptr %i.iu, align 8, !tbaa !63
   %i.iw = lshr i32 %i.ir, %i.ez
-  %i.ix = zext i32 %i.iw to i64
+  %i.ix = zext nneg i32 %i.iw to i64
   %i.iy = getelementptr inbounds nuw [2 x i8], ptr %i.iv, i64 %i.ix
   store i16 -1, ptr %i.iy, align 2, !tbaa !37
   %i.iz = add nuw nsw i32 %.243.i, 3              ; 2 uses
@@ -781,7 +782,7 @@ png_gamma_16bit_correct.exit.i:                   ; preds = %._crit_edge.i, %.pr
   %i.jc = getelementptr inbounds nuw [8 x i8], ptr %i.er, i64 %i.jb
   %i.jd = load ptr, ptr %i.jc, align 8, !tbaa !63
   %i.je = lshr i32 %i.iz, %i.ez
-  %i.jf = zext i32 %i.je to i64
+  %i.jf = zext nneg i32 %i.je to i64
   %i.jg = getelementptr inbounds nuw [2 x i8], ptr %i.jd, i64 %i.jf
   store i16 -1, ptr %i.jg, align 2, !tbaa !37
   %i.jh = add nuw nsw i32 %.243.i, 4              ; 2 uses

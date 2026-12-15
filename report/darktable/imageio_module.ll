@@ -202,9 +202,10 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.backedge, %bb.a
-  %indvars.iv = phi i64 [ -1, %bb.a ], [ %indvars.iv.next, %.backedge ]
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
-  %i.f = getelementptr inbounds i8, ptr %i.b, i64 %indvars.iv.next ; 2 uses
+  %.0 = phi i32 [ -1, %bb.a ], [ %2, %.backedge ]
+  %2 = add nsw i32 %.0, 1                         ; 2 uses
+  %3 = zext nneg i32 %2 to i64
+  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 %3 ; 2 uses
   %i.g = load i8, ptr %i.f, align 1, !tbaa !119
   switch i8 %i.g, label %.backedge [
     i8 0, label %bb.d
