@@ -205,10 +205,10 @@ bb.as:                                            ; preds = %bb.ar
 ._crit_edge.i.i163:                               ; preds = %bb.ar
   %.masked.numleadingzeros.i56.i = call range(i32 16, 33) i32 @llvm.ctlz.i32(i32 %i.tg, i1 true) ; 2 uses
   %i.tj = sub nsw i32 16, %.masked.numleadingzeros.i56.i
-  %.masked.leadingonepos.i57.i = xor i32 %.masked.numleadingzeros.i56.i, 31
-  %.lr.ph.tripcount.i.i = sub nuw nsw i32 16, %.masked.leadingonepos.i57.i
+  %.lr.ph.backedgetakencount.i.i = and i32 %.masked.numleadingzeros.i56.i, 15
+  %.lr.ph.tripcount.i.i = add nuw nsw i32 %.lr.ph.backedgetakencount.i.i, 1
   %i.tk = shl nuw i32 %i.tg, %.lr.ph.tripcount.i.i
-  %i.tl = and i32 %i.tk, 65535
+  %i.tl = and i32 %i.tk, -65538
   br label %bb.av
 
 bb.at:                                            ; preds = %.lr.ph68.i
@@ -223,7 +223,7 @@ bb.au:                                            ; preds = %bb.at
 bb.av:                                            ; preds = %._crit_edge.i.i163, %.lr.ph68.i
   %.121.i58.i = phi i32 [ %i.tj, %._crit_edge.i.i163 ], [ %i.sy, %.lr.ph68.i ]
   %.1.i59.i = phi i32 [ %i.tl, %._crit_edge.i.i163 ], [ %i.tg, %.lr.ph68.i ]
-  %i.tp = shl nuw nsw i32 %.1.i59.i, 7
+  %i.tp = shl i32 %.1.i59.i, 7
   %i.tq = shl nuw i32 %i.sx, 31
   %i.tr = shl nsw i32 %.121.i58.i, 23
   %i.ts = add nsw i32 %i.tr, 536870912
@@ -626,10 +626,10 @@ bb.al:                                            ; preds = %bb.ak
 ._crit_edge.i.i:                                  ; preds = %bb.ak
   %.masked.numleadingzeros.i56.i = tail call range(i32 16, 33) i32 @llvm.ctlz.i32(i32 %i.it, i1 true) ; 2 uses
   %i.iw = sub nsw i32 16, %.masked.numleadingzeros.i56.i
-  %.masked.leadingonepos.i57.i = xor i32 %.masked.numleadingzeros.i56.i, 31
-  %.lr.ph.tripcount.i.i = sub nuw nsw i32 16, %.masked.leadingonepos.i57.i
+  %.lr.ph.backedgetakencount.i.i = and i32 %.masked.numleadingzeros.i56.i, 15
+  %.lr.ph.tripcount.i.i = add nuw nsw i32 %.lr.ph.backedgetakencount.i.i, 1
   %i.ix = shl nuw i32 %i.it, %.lr.ph.tripcount.i.i
-  %i.iy = and i32 %i.ix, 65535
+  %i.iy = and i32 %i.ix, -65538
   br label %bb.ao
 
 bb.am:                                            ; preds = %.lr.ph68.i
@@ -644,7 +644,7 @@ bb.an:                                            ; preds = %bb.am
 bb.ao:                                            ; preds = %._crit_edge.i.i, %.lr.ph68.i
   %.121.i58.i = phi i32 [ %i.iw, %._crit_edge.i.i ], [ %i.il, %.lr.ph68.i ]
   %.1.i59.i = phi i32 [ %i.iy, %._crit_edge.i.i ], [ %i.it, %.lr.ph68.i ]
-  %i.jc = shl nuw nsw i32 %.1.i59.i, 7
+  %i.jc = shl i32 %.1.i59.i, 7
   %i.jd = shl nuw i32 %i.ik, 31
   %i.je = shl nsw i32 %.121.i58.i, 23
   %i.jf = add nsw i32 %i.je, 536870912

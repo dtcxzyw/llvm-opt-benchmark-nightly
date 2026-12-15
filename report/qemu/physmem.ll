@@ -204,7 +204,7 @@ memory_access_size.exit:                          ; preds = %prepare_mmio_access
   %.not.i.i.not = icmp eq i32 %spec.select.i, 0   ; 2 uses
   %i.au = tail call range(i64 32, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, 4294967296) %i.at, i1 true) ; 3 uses
   %i.av = lshr exact i64 -9223372036854775808, %i.au
-  %i.aw = shl i64 %i.av, 32
+  %i.aw = shl nuw i64 %i.av, 32
   %i.ax = ashr exact i64 %i.aw, 32
   %i.ay = select i1 %.not.i.i.not, i64 0, i64 %i.ax
   store i64 %i.ay, ptr %3, align 8

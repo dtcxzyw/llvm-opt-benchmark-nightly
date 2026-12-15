@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.ao = or i64 %i.al, %i.ab
   %i.ap = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.ao, i1 false)
   %i.aq = trunc nuw nsw i64 %i.ap to i8
-  %i.ar = lshr i8 %i.aq, 3
+  %i.ar = lshr exact i8 %i.aq, 3
   %i.as = trunc i64 %indvars.iv to i8
   %i.at = and i8 %i.as, 7
   %i.au = shl nuw i8 %i.an, %i.at
@@ -279,7 +279,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.i
   %i.ao = or i64 %i.al, %i.ab
   %i.ap = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.ao, i1 false)
   %i.aq = trunc nuw nsw i64 %i.ap to i8
-  %i.ar = lshr i8 %i.aq, 3
+  %i.ar = lshr exact i8 %i.aq, 3
   %i.as = trunc i64 %indvars.iv.i to i8
   %i.at = and i8 %i.as, 7
   %i.au = shl nuw i8 %i.an, %i.at
@@ -682,21 +682,19 @@ bb.k:                                             ; preds = %.lr.ph172, %._crit_
   %i.df = getelementptr inbounds nuw i8, ptr %i.dc, i64 %i.de ; 3 uses
   %i.dg = load i64, ptr %i.cr, align 8, !tbaa !45
   %i.dh = and i64 %i.dg, -9187201950435737472
-  %i.di = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.dh, i1 false)
-  %8 = trunc nuw nsw i64 %i.di to i32
-  %9 = lshr i32 %8, 3                             ; 2 uses
+  %i.di = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.dh, i1 false) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   store i32 0, ptr %i.be, align 4, !tbaa !42
   store i32 0, ptr %i.a, align 4, !tbaa !42
   store i64 -9187201950435737472, ptr %i.df, align 1
   %i.dj = getelementptr inbounds nuw i8, ptr %i.df, i64 %i.u
   store i64 -9187201950435737472, ptr %i.dj, align 1
-  %.not189 = icmp eq i32 %9, 0
+  %.not189 = icmp eq i64 %i.di, 0
   br i1 %.not189, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.k
-  %10 = getelementptr inbounds nuw i8, ptr %i.cr, i64 8
-  %wide.trip.count = zext nneg i32 %9 to i64
+  %wide.trip.count = lshr exact i64 %i.di, 3
+  %8 = getelementptr inbounds nuw i8, ptr %i.cr, i64 8
   %.idx217 = shl nuw nsw i64 %indvars.iv195, 5
   %indvars.iv195.tr = trunc nuw nsw i64 %indvars.iv195 to i32
   %i.dk = shl nuw i32 %indvars.iv195.tr, 4
@@ -734,7 +732,7 @@ bb.m:                                             ; preds = %bb.l
   %i.ed = shl i32 %i.ec, %i.bk
   %i.ee = sext i32 %i.ed to i64
   %i.ef = lshr i64 %i.ee, 3
-  %i.eg = getelementptr inbounds nuw i8, ptr %10, i64 %i.ef
+  %i.eg = getelementptr inbounds nuw i8, ptr %8, i64 %i.ef
   %.0.copyload.i = load i64, ptr %i.eg, align 1
   %i.eh = and i64 %.0.copyload.i, %i.p
   %i.ei = shl nuw nsw i32 %i.dy, 3
@@ -847,15 +845,13 @@ bb.u:                                             ; preds = %.lr.ph186, %._crit_
   %i.gj = getelementptr inbounds nuw i8, ptr %i.gh, i64 %i.gi ; 2 uses
   %.0.copyload.i142 = load i64, ptr %i.gj, align 1
   %i.gk = and i64 %.0.copyload.i142, -9187201950435737472
-  %i.gl = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.gk, i1 false)
-  %11 = trunc nuw nsw i64 %i.gl to i32
-  %12 = lshr i32 %11, 3                           ; 2 uses
-  %.not191 = icmp eq i32 %12, 0
+  %i.gl = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.gk, i1 false) ; 2 uses
+  %.not191 = icmp eq i64 %i.gl, 0
   br i1 %.not191, label %._crit_edge184, label %.lr.ph183
 
 .lr.ph183:                                        ; preds = %bb.u
-  %13 = getelementptr inbounds nuw i8, ptr %i.gj, i64 8
-  %wide.trip.count201 = zext nneg i32 %12 to i64
+  %wide.trip.count201 = lshr exact i64 %i.gl, 3
+  %9 = getelementptr inbounds nuw i8, ptr %i.gj, i64 8
   %.idx218 = shl nuw nsw i64 %indvars.iv203, 5
   br label %bb.v
 
@@ -890,7 +886,7 @@ bb.w:                                             ; preds = %bb.v
   %i.ha = shl i32 %i.gz, %i.bt
   %i.hb = sext i32 %i.ha to i64
   %i.hc = lshr i64 %i.hb, 3
-  %i.hd = getelementptr inbounds nuw i8, ptr %13, i64 %i.hc
+  %i.hd = getelementptr inbounds nuw i8, ptr %9, i64 %i.hc
   %.0.copyload.i143 = load i64, ptr %i.hd, align 1
   %i.he = and i64 %.0.copyload.i143, %i.p
   %i.hf = lshr i32 %i.gv, %i.bu
@@ -910,11 +906,9 @@ bb.w:                                             ; preds = %bb.v
   %i.ht = mul nuw nsw i64 %i.u, %i.gx
   %i.hu = getelementptr inbounds nuw i8, ptr %i.hs, i64 %i.ht ; 2 uses
   %.0.copyload.i144 = load i64, ptr %i.hu, align 1
-  %i.hv = and i64 %.0.copyload.i144, -9187201950435737472
+  %i.hv = and i64 %.0.copyload.i144, -9187201950435737472 ; 2 uses
   %i.hw = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.hv, i1 false)
-  %.0.in173 = trunc nuw nsw i64 %i.hw to i32
-  %.0174 = lshr i32 %.0.in173, 3                  ; 2 uses
-  %i.hx = icmp eq i32 %.0174, 8
+  %i.hx = icmp eq i64 %i.hv, 0
   br i1 %i.hx, label %.lr.ph177, label %bb.x
 
 .lr.ph177:                                        ; preds = %bb.w, %.lr.ph177
@@ -924,21 +918,21 @@ bb.w:                                             ; preds = %bb.v
   %i.ia = mul nuw nsw i64 %i.hz, %i.u             ; 2 uses
   %i.ib = getelementptr inbounds nuw i8, ptr %i.hr, i64 %i.ia
   %.0.copyload.i145 = load i64, ptr %i.ib, align 1
-  %i.ic = and i64 %.0.copyload.i145, -9187201950435737472
-  %14 = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.ic, i1 false)
-  %.0.in = trunc nuw nsw i64 %14 to i32
-  %.0 = lshr i32 %.0.in, 3                        ; 2 uses
-  %i.id = icmp eq i32 %.0, 8
+  %i.ic = and i64 %.0.copyload.i145, -9187201950435737472 ; 2 uses
+  %i.id = icmp eq i64 %i.ic, 0
   br i1 %i.id, label %.lr.ph177, label %._crit_edge178, !llvm.loop !177
 
 ._crit_edge178:                                   ; preds = %.lr.ph177
+  %10 = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.ic, i1 true)
   %i.ie = getelementptr inbounds nuw i8, ptr %i.hs, i64 %i.ia
   br label %bb.x
 
 bb.x:                                             ; preds = %._crit_edge178, %bb.w
   %.0122.lcssa = phi i64 [ %i.hz, %._crit_edge178 ], [ %i.gx, %bb.w ]
   %.0121.lcssa = phi ptr [ %i.ie, %._crit_edge178 ], [ %i.hu, %bb.w ] ; 2 uses
-  %.0.lcssa = phi i32 [ %.0, %._crit_edge178 ], [ %.0174, %bb.w ] ; 3 uses
+  %.0.lcssa.in.in = phi i64 [ %10, %._crit_edge178 ], [ %i.hw, %bb.w ]
+  %.0.lcssa.in = trunc nuw nsw i64 %.0.lcssa.in.in to i32
+  %.0.lcssa = lshr exact i32 %.0.lcssa.in, 3      ; 3 uses
   %i.if = zext nneg i32 %.0.lcssa to i64
   %.idx = shl nuw nsw i64 %.0122.lcssa, 5
   %i.ig = getelementptr i8, ptr %i.bb, i64 %.idx

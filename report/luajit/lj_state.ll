@@ -204,32 +204,25 @@ bb.a:
   %i.as = getelementptr inbounds nuw i8, ptr %i.c, i64 112
   %i.at = load i64, ptr %i.as, align 8, !tbaa !84 ; 2 uses
   %.not = icmp eq i64 %i.at, 0
-  br i1 %.not, label %bb.c, label %1
+  br i1 %.not, label %bb.c, label %bb.b
 
-1:                                                ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 35
-  %3 = load i8, ptr %2, align 1, !tbaa !85        ; 2 uses
-  %.not25 = icmp eq i8 %3, 0
-  br i1 %.not25, label %bb.b, label %4
-
-4:                                                ; preds = %1
-  %5 = zext i8 %3 to i32
-  %6 = tail call range(i32 24, 33) i32 @llvm.ctlz.i32(i32 %5, i1 true)
-  %7 = xor i32 %6, 31
-  %8 = shl nuw nsw i32 2, %7
-  %9 = zext nneg i32 %8 to i64
-  %10 = shl nuw nsw i64 %9, 2
-  br label %bb.b
-
-bb.b:                                             ; preds = %1, %4
-  %11 = phi i64 [ %10, %4 ], [ 8, %1 ]            ; 2 uses
+bb.b:                                             ; preds = %bb.a
+  %1 = getelementptr inbounds nuw i8, ptr %i.c, i64 35
+  %2 = load i8, ptr %1, align 1, !tbaa !85        ; 2 uses
+  %.not25 = icmp eq i8 %2, 0
+  %3 = zext i8 %2 to i32
+  %4 = tail call range(i32 24, 33) i32 @llvm.ctlz.i32(i32 %3, i1 true)
+  %5 = xor i32 %4, 31
+  %6 = shl nuw nsw i32 8, %5
+  %7 = zext nneg i32 %6 to i64
+  %8 = select i1 %.not25, i64 8, i64 %7           ; 2 uses
   %i.au = inttoptr i64 %i.at to ptr
   %i.av = load i64, ptr %i.n, align 8, !tbaa !45
-  %i.aw = sub i64 %i.av, %11
+  %i.aw = sub i64 %i.av, %8
   store i64 %i.aw, ptr %i.n, align 8, !tbaa !45
   %i.ax = load ptr, ptr %i.c, align 8, !tbaa !41
   %i.ay = load ptr, ptr %i.r, align 8, !tbaa !42
-  %i.az = tail call ptr %i.ax(ptr noundef %i.ay, ptr noundef nonnull %i.au, i64 noundef range(i64 0, 34359738361) %11, i64 noundef 0) #7, !inline_history !1 ; 0 uses
+  %i.az = tail call ptr %i.ax(ptr noundef %i.ay, ptr noundef nonnull %i.au, i64 noundef range(i64 0, 34359738361) %8, i64 noundef 0) #7, !inline_history !1 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a

@@ -204,8 +204,8 @@ bb.a:
   %i.a = icmp eq i64 %1, 0
   %i.b = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 -1, 4294967296) %1, i1 true)
   %i.c = trunc nuw nsw i64 %i.b to i32
-  %i.d = and i32 %i.c, 56
-  %i.e = xor i32 %i.d, 56
+  %i.d = and i32 %i.c, 24
+  %i.e = xor i32 %i.d, 24
   %.0.i = select i1 %i.a, i32 0, i32 %i.e         ; 4 uses
   %i.f = load ptr, ptr %0, align 8                ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 56
@@ -608,8 +608,8 @@ bb.a:
   %i.a = icmp eq i64 %1, 0
   %i.b = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 -1, 4294967296) %1, i1 true)
   %i.c = trunc nuw nsw i64 %i.b to i32
-  %i.d = and i32 %i.c, 56
-  %i.e = xor i32 %i.d, 56
+  %i.d = and i32 %i.c, 24
+  %i.e = xor i32 %i.d, 24
   %.0.i = select i1 %i.a, i32 0, i32 %i.e         ; 4 uses
   %i.f = load ptr, ptr %0, align 8                ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 24
