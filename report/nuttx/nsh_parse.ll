@@ -202,8 +202,8 @@ bb.as:                                            ; preds = %bb.aq
   %i.fq = getelementptr inbounds nuw i8, ptr %i.ez, i64 %i.fp ; 2 uses
   %i.fr = load i8, ptr %i.fq, align 1
   %i.fs = and i8 %i.fr, 56
-  %i.ft = select i1 %i.fn, i8 0, i8 2
-  %i.fu = select i1 %i.er, i8 68, i8 64
+  %i.ft = select i1 %i.fn, i8 64, i8 66
+  %i.fu = select i1 %i.er, i8 4, i8 0
   %i.fv = or disjoint i8 %i.ft, %i.fu
   %i.fw = or disjoint i8 %i.fv, %i.fs
   store i8 %i.fw, ptr %i.fq, align 1

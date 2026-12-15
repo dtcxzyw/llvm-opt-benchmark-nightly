@@ -204,20 +204,20 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qd
 _RNCNvXsbb_NtNtCshMzyYDJGtjv_3api4grpc6qdrantNtB8_16CollectionConfigNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens0_0Csl8OoimOLbh_6qdrant.exit.i.i.i.i.i.i.i.i.i.i: ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant22MaxOptimizationThreadsE6map_orjNCNvXs7D_BL_NtBL_20OptimizersConfigDiffNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens6_0ECsl8OoimOLbh_6qdrant.exit.fold.split.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RNvYNvMsk_NtNtNtCshMzyYDJGtjv_3api4grpc6qdrant24max_optimization_threadsNtB8_7Variant11encoded_lenINtNtNtCskKLDkoKarTP_4core3ops8function6FnOnceTRB18_EE9call_onceCsl8OoimOLbh_6qdrant.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRyE6map_orjNCNvXs7D_NtNtCshMzyYDJGtjv_3api4grpc6qdrantNtB12_20OptimizersConfigDiffNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens5_0ECsl8OoimOLbh_6qdrant.exit.i.i.i.i.i.i.i.i.i.i.i.i.i
   %.sroa.02.0.i31.i.i.i.i15.i.i.i.i.i.i.i.i.i = phi i64 [ 0, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRyE6map_orjNCNvXs7D_NtNtCshMzyYDJGtjv_3api4grpc6qdrantNtB12_20OptimizersConfigDiffNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens5_0ECsl8OoimOLbh_6qdrant.exit.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.lr, %_RNvYNvMsk_NtNtNtCshMzyYDJGtjv_3api4grpc6qdrant24max_optimization_threadsNtB8_7Variant11encoded_lenINtNtNtCskKLDkoKarTP_4core3ops8function6FnOnceTRB18_EE9call_onceCsl8OoimOLbh_6qdrant.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ 2, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant22MaxOptimizationThreadsE6map_orjNCNvXs7D_BL_NtBL_20OptimizersConfigDiffNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens6_0ECsl8OoimOLbh_6qdrant.exit.fold.split.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   %i.ls = trunc nuw i64 %i.ij to i1
+  %spec.select.i.i.i.i.i.i.i.i.i.i.i.i.i.i = select i1 %i.ls, i64 9, i64 0
   %i.lt = getelementptr inbounds nuw i8, ptr %1, i64 576
   %i.lu = load i8, ptr %i.lt, align 8, !range !31, !alias.scope !7663, !noundef !7
   %.not10.i.i.i.i16.i.i.i.i.i.i.i.i.i = icmp eq i8 %i.lu, 2
-  %spec.select.i33.i.i.i.i.i.i.i.i.i.i.i.i.i = select i1 %.not10.i.i.i.i16.i.i.i.i.i.i.i.i.i, i64 0, i64 2
-  %3 = select i1 %i.ls, i64 11, i64 2
-  %i.lv = add nuw nsw i64 %.sroa.02.0.i.i.i.i.i12.i.i.i.i.i.i.i.i.i, %3
-  %i.lw = add nuw nsw i64 %i.lv, %.sroa.02.0.i14.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %i.lx = add nuw nsw i64 %i.lw, %.sroa.02.0.i17.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %i.ly = add nuw nsw i64 %i.lx, %.sroa.02.0.i20.i.i.i.i13.i.i.i.i.i.i.i.i.i
-  %i.lz = add nuw nsw i64 %i.ly, %.sroa.02.0.i23.i.i.i.i14.i.i.i.i.i.i.i.i.i
-  %i.ma = add nuw nsw i64 %i.lz, %.sroa.02.0.i26.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %i.mb = add nuw nsw i64 %i.ma, %.sroa.02.0.i29.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %4 = add nuw nsw i64 %i.mb, %.sroa.02.0.i31.i.i.i.i15.i.i.i.i.i.i.i.i.i
-  %i.mc = add nuw nsw i64 %4, %spec.select.i33.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %3 = add nuw nsw i64 %.sroa.02.0.i.i.i.i.i12.i.i.i.i.i.i.i.i.i, %spec.select.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %i.lv = add nuw nsw i64 %3, %.sroa.02.0.i14.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %i.lw = add nuw nsw i64 %i.lv, %.sroa.02.0.i17.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %i.lx = add nuw nsw i64 %i.lw, %.sroa.02.0.i20.i.i.i.i13.i.i.i.i.i.i.i.i.i
+  %i.ly = add nuw nsw i64 %i.lx, %.sroa.02.0.i23.i.i.i.i14.i.i.i.i.i.i.i.i.i
+  %i.lz = add nuw nsw i64 %i.ly, %.sroa.02.0.i26.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %i.ma = add nuw nsw i64 %i.lz, %.sroa.02.0.i29.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %i.mb = add nuw nsw i64 %i.ma, %.sroa.02.0.i31.i.i.i.i15.i.i.i.i.i.i.i.i.i
+  %4 = select i1 %.not10.i.i.i.i16.i.i.i.i.i.i.i.i.i, i64 2, i64 4
+  %i.mc = add nuw nsw i64 %i.mb, %4
   br label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant20OptimizersConfigDiffE6map_orjNCNvXsbb_BL_NtBL_16CollectionConfigNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens0_0ECsl8OoimOLbh_6qdrant.exit.i.i.i.i.i.i.i.i.i
 
 _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant20OptimizersConfigDiffE6map_orjNCNvXsbb_BL_NtBL_16CollectionConfigNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens0_0ECsl8OoimOLbh_6qdrant.exit.i.i.i.i.i.i.i.i.i: ; preds = %_RNCNvXsbb_NtNtCshMzyYDJGtjv_3api4grpc6qdrantNtB8_16CollectionConfigNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens0_0Csl8OoimOLbh_6qdrant.exit.i.i.i.i.i.i.i.i.i.i, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant14HnswConfigDiffE6map_orjNCNvXsbb_BL_NtBL_16CollectionConfigNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens_0ECsl8OoimOLbh_6qdrant.exit.i.i.i.i.i.i.i.i.i

@@ -202,11 +202,10 @@ bb.c:                                             ; preds = %.preheader41.prehea
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.w = load i8, ptr %i.v, align 8
   %i.x = and i8 %i.w, -25
-  %masksel = select i1 %i.u, i8 8, i8 0
-  %3 = or disjoint i8 %i.x, %masksel
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 104
-  %i.y = or disjoint i8 %3, 16
-  store i8 %i.y, ptr %4, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 104
+  %4 = select i1 %i.u, i8 24, i8 16
+  %i.y = or disjoint i8 %i.x, %4
+  store i8 %i.y, ptr %3, align 8
   br label %bb.j
 
 bb.d:                                             ; preds = %.preheader41.preheader

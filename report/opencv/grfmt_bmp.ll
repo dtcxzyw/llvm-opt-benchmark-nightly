@@ -204,13 +204,12 @@ bb.f:                                             ; preds = %bb.e, %bb.c
   %.not85 = select i1 %i.aq, i1 true, i1 %.063.lcssa ; 3 uses
   %i.ar = select i1 %.not85, i32 40, i32 124      ; 2 uses
   %.not111 = icmp eq i32 %i.h, 0                  ; 2 uses
-  %i.as = select i1 %.not111, i32 1024, i32 0
-  %i.at = add nuw nsw i32 %i.ar, 14
-  %8 = or disjoint i32 %i.at, %i.as               ; 2 uses
+  %i.as = select i1 %.not111, i32 1038, i32 14
+  %i.at = add nuw nsw i32 %i.ar, %i.as            ; 2 uses
   %i.au = sext i32 %i.l to i64
   %i.av = sext i32 %i.e to i64
   %i.aw = mul nsw i64 %i.au, %i.av
-  %i.ax = zext nneg i32 %8 to i64
+  %i.ax = zext nneg i32 %i.at to i64
   %i.ay = add nsw i64 %i.aw, %i.ax                ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
   %i.az = load ptr, ptr %i.m, align 8, !tbaa !227 ; 6 uses
@@ -444,9 +443,9 @@ bb.ab:                                            ; preds = %_ZNSt7__cxx1118basi
   br i1 %i.dj, label %bb.g, label %._crit_edge.loopexit, !llvm.loop !223
 
 bb.ac:                                            ; preds = %._crit_edge
-  %i.dk = add nsw i64 %i.ay, 271
+  %i.dk = add nsw i64 %i.ay, 270
   %i.dl = and i64 %i.dk, -256                     ; 3 uses
-  %i.dm = icmp slt i64 %i.ay, -271
+  %i.dm = icmp slt i64 %i.ay, -270
   br i1 %i.dm, label %bb.ad, label %bb.ae
 
 bb.ad:                                            ; preds = %bb.ac
@@ -532,7 +531,7 @@ bb.am:                                            ; preds = %bb.al
   br i1 %i.en, label %bb.an, label %.loopexit112
 
 bb.an:                                            ; preds = %bb.am
-  %i.eo = invoke noundef zeroext i1 @_ZN2cv12WLByteStream8putDWordEi(ptr noundef nonnull align 8 dereferenceable(64) %3, i32 noundef %8)
+  %i.eo = invoke noundef zeroext i1 @_ZN2cv12WLByteStream8putDWordEi(ptr noundef nonnull align 8 dereferenceable(64) %3, i32 noundef %i.at)
           to label %bb.ao unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ao:                                            ; preds = %bb.an

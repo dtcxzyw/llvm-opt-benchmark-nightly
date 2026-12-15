@@ -26,17 +26,20 @@ bb.a:
   %i.k = lshr i64 %i.j, 3                         ; 35 uses
   %i.l = and i64 %i.j, -8
   %.not = icmp eq i64 %i.k, 0
-  %i.m = select i1 %.not, i64 8, i64 %i.l         ; 2 uses
+  %i.m = select i1 %.not, i64 8, i64 0
+  %4 = add nsw i64 %i.l, %i.m                     ; 2 uses
   %smin = tail call i64 @llvm.smin.i64(i64 %i.j, i64 1)
   %i.n = tail call i64 @llvm.smax.i64(i64 %i.j, i64 1) ; 40 uses
   %i.o = and i64 %i.j, -8                         ; 2 uses
   %.not1570 = icmp eq i64 %i.k, 0
   %i.p = select i1 %.not1570, i64 8, i64 %i.o     ; 2 uses
   %.not1571 = icmp eq i64 %i.k, 0
-  %i.q = select i1 %.not1571, i64 8, i64 %i.o     ; 2 uses
+  %i.q = select i1 %.not1571, i64 8, i64 0
+  %5 = add nsw i64 %i.o, %i.q                     ; 2 uses
   %i.r = and i64 %i.j, -8
   %.not1572 = icmp eq i64 %i.k, 0
-  %i.s = select i1 %.not1572, i64 8, i64 %i.r     ; 2 uses
+  %i.s = select i1 %.not1572, i64 8, i64 0
+  %6 = add nsw i64 %i.r, %i.s                     ; 2 uses
   %min.iters.check1167 = icmp slt i64 %i.j, 4
   %min.iters.check1173 = icmp slt i64 %i.j, 32
   %i.t = and i64 %i.n, 28
@@ -439,8 +442,8 @@ vec.epilog.middle.block1201:                      ; preds = %vec.epilog.vector.b
   br i1 %min.iters.check1140, label %.preheader616.preheader1599, label %vector.memcheck1141
 
 vector.memcheck1141:                              ; preds = %.preheader616.preheader
-  %i.ml = getelementptr i8, ptr %.0535, i64 %i.s
-  %i.mm = getelementptr i8, ptr %.2351, i64 %i.s
+  %i.ml = getelementptr i8, ptr %.0535, i64 %6
+  %i.mm = getelementptr i8, ptr %.2351, i64 %6
   %bound01142 = icmp ult ptr %.0535, %i.mm
   %bound11143 = icmp ult ptr %.2351, %i.ml
   %found.conflict1144 = and i1 %bound01142, %bound11143
@@ -525,7 +528,7 @@ bb.aq:                                            ; preds = %swapfunc.exit429, %
 
 .lr.ph.preheader:                                 ; preds = %bb.aq
   %i.nj = getelementptr i8, ptr %.0338, i64 %i.n
-  %i.nk = getelementptr i8, ptr %.0338, i64 %i.q
+  %i.nk = getelementptr i8, ptr %.0338, i64 %5
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.ay
@@ -642,7 +645,7 @@ vec.epilog.middle.block1127:                      ; preds = %vec.epilog.vector.b
   br i1 %min.iters.check1066, label %.preheader609.preheader1592, label %vector.memcheck1067
 
 vector.memcheck1067:                              ; preds = %.preheader609.preheader
-  %i.of = getelementptr i8, ptr %.1510, i64 %i.q
+  %i.of = getelementptr i8, ptr %.1510, i64 %5
   %i.og = mul i64 %indvar1062, %2
   %i.oh = getelementptr i8, ptr %i.nk, i64 %i.og
   %bound01068 = icmp ult ptr %.1510, %i.oh
@@ -1019,9 +1022,9 @@ vec.epilog.middle.block975:                       ; preds = %vec.epilog.vector.b
   br i1 %min.iters.check914, label %.preheader611.preheader1594, label %vector.memcheck915
 
 vector.memcheck915:                               ; preds = %.preheader611.preheader
-  %i.rj = getelementptr i8, ptr %.1339.lcssa, i64 %i.m
+  %i.rj = getelementptr i8, ptr %.1339.lcssa, i64 %4
   %i.rk = mul i64 %indvar, %i.a
-  %i.rl = getelementptr i8, ptr %.0340, i64 %i.m
+  %i.rl = getelementptr i8, ptr %.0340, i64 %4
   %i.rm = getelementptr i8, ptr %i.rl, i64 %i.rk
   %bound0916 = icmp ult ptr %.1339.lcssa, %i.rm
   %bound1917 = icmp ult ptr %.1341520, %i.rj
@@ -1424,17 +1427,20 @@ bb.a:
   %i.k = lshr i64 %i.j, 3                         ; 35 uses
   %i.l = and i64 %i.j, -8
   %.not = icmp eq i64 %i.k, 0
-  %i.m = select i1 %.not, i64 8, i64 %i.l         ; 2 uses
+  %i.m = select i1 %.not, i64 8, i64 0
+  %5 = add nsw i64 %i.l, %i.m                     ; 2 uses
   %smin = tail call i64 @llvm.smin.i64(i64 %i.j, i64 1)
   %i.n = tail call i64 @llvm.smax.i64(i64 %i.j, i64 1) ; 40 uses
   %i.o = and i64 %i.j, -8                         ; 2 uses
   %.not1579 = icmp eq i64 %i.k, 0
   %i.p = select i1 %.not1579, i64 8, i64 %i.o     ; 2 uses
   %.not1580 = icmp eq i64 %i.k, 0
-  %i.q = select i1 %.not1580, i64 8, i64 %i.o     ; 2 uses
+  %i.q = select i1 %.not1580, i64 8, i64 0
+  %6 = add nsw i64 %i.o, %i.q                     ; 2 uses
   %i.r = and i64 %i.j, -8
   %.not1581 = icmp eq i64 %i.k, 0
-  %i.s = select i1 %.not1581, i64 8, i64 %i.r     ; 2 uses
+  %i.s = select i1 %.not1581, i64 8, i64 0
+  %7 = add nsw i64 %i.r, %i.s                     ; 2 uses
   %min.iters.check1176 = icmp slt i64 %i.j, 4
   %min.iters.check1182 = icmp slt i64 %i.j, 32
   %i.t = and i64 %i.n, 28
@@ -1837,8 +1843,8 @@ vec.epilog.middle.block1210:                      ; preds = %vec.epilog.vector.b
   br i1 %min.iters.check1149, label %.preheader625.preheader1608, label %vector.memcheck1150
 
 vector.memcheck1150:                              ; preds = %.preheader625.preheader
-  %i.ml = getelementptr i8, ptr %.0544, i64 %i.s
-  %i.mm = getelementptr i8, ptr %.2360, i64 %i.s
+  %i.ml = getelementptr i8, ptr %.0544, i64 %7
+  %i.mm = getelementptr i8, ptr %.2360, i64 %7
   %bound01151 = icmp ult ptr %.0544, %i.mm
   %bound11152 = icmp ult ptr %.2360, %i.ml
   %found.conflict1153 = and i1 %bound01151, %bound11152
@@ -1923,7 +1929,7 @@ bb.aq:                                            ; preds = %swapfunc.exit438, %
 
 .lr.ph.preheader:                                 ; preds = %bb.aq
   %i.nj = getelementptr i8, ptr %.0347, i64 %i.n
-  %i.nk = getelementptr i8, ptr %.0347, i64 %i.q
+  %i.nk = getelementptr i8, ptr %.0347, i64 %6
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.ay
@@ -2040,7 +2046,7 @@ vec.epilog.middle.block1136:                      ; preds = %vec.epilog.vector.b
   br i1 %min.iters.check1075, label %.preheader618.preheader1601, label %vector.memcheck1076
 
 vector.memcheck1076:                              ; preds = %.preheader618.preheader
-  %i.of = getelementptr i8, ptr %.1519, i64 %i.q
+  %i.of = getelementptr i8, ptr %.1519, i64 %6
   %i.og = mul i64 %indvar1071, %2
   %i.oh = getelementptr i8, ptr %i.nk, i64 %i.og
   %bound01077 = icmp ult ptr %.1519, %i.oh
@@ -2417,9 +2423,9 @@ vec.epilog.middle.block984:                       ; preds = %vec.epilog.vector.b
   br i1 %min.iters.check923, label %.preheader620.preheader1603, label %vector.memcheck924
 
 vector.memcheck924:                               ; preds = %.preheader620.preheader
-  %i.rj = getelementptr i8, ptr %.1348.lcssa, i64 %i.m
+  %i.rj = getelementptr i8, ptr %.1348.lcssa, i64 %5
   %i.rk = mul i64 %indvar, %i.a
-  %i.rl = getelementptr i8, ptr %.0349, i64 %i.m
+  %i.rl = getelementptr i8, ptr %.0349, i64 %5
   %i.rm = getelementptr i8, ptr %i.rl, i64 %i.rk
   %bound0925 = icmp ult ptr %.1348.lcssa, %i.rm
   %bound1926 = icmp ult ptr %.1350529, %i.rj

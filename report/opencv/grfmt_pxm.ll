@@ -205,10 +205,9 @@ bb.ay:                                            ; preds = %bb.ax
 _ZN2cv10AutoBufferIcLm1032EEC2Em.exit:            ; preds = %.noexc359, %bb.ax
   %i.gz = phi ptr [ %i.gy, %.noexc359 ], [ %i.gw, %bb.ax ] ; 28 uses
   %i.ha = select i1 %i.eh, i32 1, i32 %i.ei
-  %i.hb = select i1 %.0289.lcssa, i32 3, i32 0
+  %i.hb = select i1 %.0289.lcssa, i32 51, i32 48
   %i.hc = add nuw nsw i32 %i.ha, %i.hb
-  %22 = or disjoint i32 %i.hc, 48
-  %i.hd = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.gz, i64 noundef %i.gv, ptr noundef nonnull @.str.16, i32 noundef %22, i32 noundef %i.b, i32 noundef %i.d) #23 ; 5 uses
+  %i.hd = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.gz, i64 noundef %i.gv, ptr noundef nonnull @.str.16, i32 noundef %i.hc, i32 noundef %i.b, i32 noundef %i.d) #23 ; 5 uses
   %i.he = icmp sgt i32 %i.hd, 0
   br i1 %i.he, label %bb.bf, label %bb.ba
 

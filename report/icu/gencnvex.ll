@@ -205,10 +205,9 @@ bb.o:                                             ; preds = %bb.m
   %i.ba = getelementptr inbounds [4 x i8], ptr %i.ax, i64 %i.az
   %i.bb = load i32, ptr %i.ba, align 4, !tbaa !30
   %i.bc = icmp ult i32 %i.bb, 65536
-  %3 = select i1 %i.bc, i32 1, i32 2
   %i.bd = sext i8 %i.ar to i32
-  %4 = add nsw i32 %i.bd, -2
-  %i.be = add nsw i32 %4, %3
+  %3 = sext i1 %i.bc to i32
+  %i.be = add nsw i32 %3, %i.bd
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %bb.n

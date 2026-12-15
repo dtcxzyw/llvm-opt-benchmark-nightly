@@ -202,11 +202,10 @@ bb.bc:                                            ; preds = %bb.j, %bb.m, %bb.p,
   %i.pe = add i32 %.3, %i.pd
   %i.pf = shl i64 %0, %.2                         ; 2 uses
   %i.pg = icmp eq i64 %i.pf, 0
-  %4 = select i1 %i.pg, i32 64, i32 0
-  %5 = add i32 %i.pe, %4
-  %6 = icmp slt i64 %i.pf, 0
-  %i.ph = select i1 %6, i32 128, i32 0
-  %i.pi = add i32 %5, %i.ph
+  %4 = icmp slt i64 %i.pf, 0
+  %5 = select i1 %4, i32 128, i32 0
+  %i.ph = select i1 %i.pg, i32 64, i32 %5
+  %i.pi = add i32 %i.pe, %i.ph
   %i.pj = zext i32 %i.pi to i64
   br label %bb.bd
 

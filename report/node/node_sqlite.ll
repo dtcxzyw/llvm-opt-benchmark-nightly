@@ -205,9 +205,8 @@ bb.d:                                             ; preds = %_ZN4node10BaseObjec
   %i.y = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %i.z = load ptr, ptr %i.y, align 8
   %i.aa = ptrtoint ptr %i.z to i64
-  %1 = add i64 %i.aa, 648
-  %i.ab = select i1 %.not, i64 32, i64 24
-  %i.ac = add i64 %1, %i.ab
+  %i.ab = select i1 %.not, i64 680, i64 672
+  %i.ac = add i64 %i.ab, %i.aa
   %i.ad = inttoptr i64 %i.ac to ptr
   %i.ae = load i64, ptr %i.ad, align 8
   store i64 %i.ae, ptr %i.v, align 8
@@ -304,12 +303,11 @@ bb.h:                                             ; preds = %_ZN4node11Environme
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 24
   %i.aw = tail call i32 @sqlite3_get_autocommit(ptr noundef nonnull %i.ap) #30
   %i.ax = icmp eq i32 %i.aw, 0
-  %..i = select i1 %i.ax, i64 24, i64 32
   %i.ay = getelementptr inbounds nuw i8, ptr %i.au, i64 8
   %i.az = load ptr, ptr %i.ay, align 8
   %i.ba = ptrtoint ptr %i.az to i64
-  %1 = add i64 %i.ba, 648
-  %i.bb = add i64 %1, %..i
+  %1 = select i1 %i.ax, i64 672, i64 680
+  %i.bb = add i64 %1, %i.ba
   %i.bc = inttoptr i64 %i.bb to ptr
   %i.bd = load i64, ptr %i.bc, align 8
   store i64 %i.bd, ptr %i.av, align 8

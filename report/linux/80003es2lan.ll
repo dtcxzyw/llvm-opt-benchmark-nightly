@@ -202,14 +202,13 @@ bb.j:                                             ; preds = %bb.i, %bb.e
 
 bb.k:                                             ; preds = %bb.j
   %i.aa = load i16, ptr %i.a, align 2
-  %i.ab = and i16 %i.aa, -24
+  %i.ab = and i16 %i.aa, -8
   %i.ac = getelementptr i8, ptr %0, i64 778
   %i.ad = load i8, ptr %i.ac, align 2
   %i.ae = and i8 %i.ad, 3
   %.not44 = icmp eq i8 %i.ae, 0
-  %storemerge.v = select i1 %.not44, i16 5, i16 4
-  %storemerge = or disjoint i16 %i.ab, %storemerge.v
-  %i.af = or disjoint i16 %storemerge, 16         ; 2 uses
+  %storemerge.v = select i1 %.not44, i16 21, i16 20
+  %i.af = or i16 %storemerge.v, %i.ab             ; 2 uses
   store i16 %i.af, ptr %i.a, align 2
   %i.ag = load ptr, ptr %i.h, align 8
   %i.ah = call i32 %i.ag(ptr noundef %0, i32 noundef 85, i16 noundef zeroext %i.af) #5, !inline_history !3

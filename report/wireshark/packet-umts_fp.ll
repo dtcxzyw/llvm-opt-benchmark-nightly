@@ -205,7 +205,6 @@ bb.dl:                                            ; preds = %bb.dk
   %i.aaf = load i32, ptr %i.zg, align 4
   %cond.i = icmp eq i32 %i.aaf, 4                 ; 3 uses
   %..i280 = select i1 %cond.i, i8 3, i8 1
-  %.170.neg178.i = select i1 %cond.i, i32 -2, i32 -1
   %.170.i = select i1 %cond.i, i32 2, i32 1
   %i.aag = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %.3.i)
   %i.aah = and i8 %..i280, %i.aag
@@ -218,9 +217,9 @@ bb.dl:                                            ; preds = %bb.dk
   call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %.0165.i, ptr noundef @.str.530, i32 noundef %i.aam)
   %i.aan = load i32, ptr @hf_fp_extended_bits, align 4
   %i.aao = shl i32 %.3.i, 3
-  %reass.sub.i = add i32 %i.aao, 8
-  %4 = add i32 %reass.sub.i, %.170.neg178.i
-  %i.aap = call ptr @proto_tree_add_bits_item(ptr noundef %i.r, i32 noundef %i.aan, ptr noundef %0, i32 noundef %4, i32 noundef %.170.i, i32 noundef 0) ; 0 uses
+  %4 = select i1 %cond.i, i32 6, i32 7
+  %5 = or disjoint i32 %4, %i.aao
+  %i.aap = call ptr @proto_tree_add_bits_item(ptr noundef %i.r, i32 noundef %i.aan, ptr noundef %0, i32 noundef %5, i32 noundef %.170.i, i32 noundef 0) ; 0 uses
   %i.aaq = add i32 %.3.i, 1
   br label %bb.dm
 

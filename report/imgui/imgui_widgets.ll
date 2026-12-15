@@ -205,61 +205,55 @@ declare noundef zeroext i1 @_ZN5ImGui8ShortcutEiij(i32 noundef, i32 noundef, i32
 define internal fastcc noundef zeroext i1 @_ZL24InputTextFilterCharacterP12ImGuiContextP19ImGuiInputTextStatePjPFiP26ImGuiInputTextCallbackDataEPvb(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef nonnull captures(none) %2, ptr nofree noundef readonly captures(none) %3, ptr noundef %4, i1 noundef zeroext %5) unnamed_addr #5 {
 bb.a:
   %6 = alloca %struct.ImGuiInputTextCallbackData, align 8 ; 14 uses
-  %i.a = load i32, ptr %2, align 4, !tbaa !208    ; 4 uses
+  %i.a = load i32, ptr %2, align 4, !tbaa !208
+  %.fr = freeze i32 %i.a                          ; 10 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.c = load i32, ptr %i.b, align 8, !tbaa !389  ; 12 uses
-  %7 = icmp ult i32 %i.a, 32                      ; 2 uses
-  br i1 %7, label %bb.b, label %bb.e
+  %7 = icmp ugt i32 %.fr, 31                      ; 2 uses
+  br i1 %7, label %9, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = icmp eq i32 %i.a, 10                     ; 2 uses
+  %i.d = icmp eq i32 %.fr, 10                     ; 2 uses
   %i.e = and i32 %i.c, 67108864
-  %i.f = icmp ne i32 %i.e, 0                      ; 3 uses
-  %8 = select i1 %i.d, i1 %i.f, i1 false
+  %i.f = icmp ne i32 %i.e, 0                      ; 2 uses
   %or.cond = and i1 %5, %i.d
-  %or.cond.not = xor i1 %or.cond, true
-  %brmerge = select i1 %or.cond.not, i1 true, i1 %i.f
-  br i1 %brmerge, label %bb.d, label %bb.c
+  br i1 %or.cond, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  store i32 32, ptr %2, align 4, !tbaa !208
-  br label %bb.d
+  br i1 %i.f, label %bb.e, label %_Z14ImCharIsBlankWj.exit
 
-bb.d:                                             ; preds = %bb.b, %bb.c
-  %.0130 = phi i32 [ 32, %bb.c ], [ %i.a, %bb.b ] ; 3 uses
-  %.0127.shrunk = phi i1 [ true, %bb.c ], [ %8, %bb.b ]
-  %9 = icmp eq i32 %.0130, 10
-  %10 = select i1 %9, i1 %i.f, i1 false
-  %11 = or i1 %.0127.shrunk, %10
-  %i.g = icmp eq i32 %.0130, 9
+bb.d:                                             ; preds = %bb.b
+  %i.g = icmp eq i32 %.fr, 9
   %i.h = and i32 %i.c, 32
   %i.i = icmp ne i32 %i.h, 0
   %i.j = select i1 %i.g, i1 %i.i, i1 false
-  %12 = or i1 %i.j, %11
-  br i1 %12, label %bb.e, label %.critedge
+  %8 = select i1 %i.d, i1 %i.f, i1 %i.j
+  br i1 %8, label %9, label %.critedge
 
-bb.e:                                             ; preds = %bb.d, %bb.a
-  %.1131 = phi i32 [ %.0130, %bb.d ], [ %i.a, %bb.a ] ; 7 uses
+9:                                                ; preds = %bb.d, %bb.a
   br i1 %5, label %bb.g, label %bb.f
 
-bb.f:                                             ; preds = %bb.e
-  %i.k = icmp eq i32 %.1131, 127
-  %i.l = add i32 %.1131, -57344
+bb.e:                                             ; preds = %bb.c
+  br i1 %5, label %bb.p, label %bb.f
+
+bb.f:                                             ; preds = %bb.e, %9
+  %i.k = icmp eq i32 %.fr, 127
+  %i.l = add i32 %.fr, -57344
   %or.cond5 = icmp ult i32 %i.l, 6400
   %or.cond163 = or i1 %i.k, %or.cond5
-  %i.m = icmp ugt i32 %.1131, 65535
+  %i.m = icmp ugt i32 %.fr, 65535
   %or.cond164 = or i1 %i.m, %or.cond163
   br i1 %or.cond164, label %.critedge, label %bb.h
 
-bb.g:                                             ; preds = %bb.e
-  %.old = icmp ugt i32 %.1131, 65535
+bb.g:                                             ; preds = %9
+  %.old = icmp ugt i32 %.fr, 65535
   br i1 %.old, label %.critedge, label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g
   %i.n = and i32 %i.c, 268435487
-  %.not = icmp eq i32 %i.n, 0
-  %or.cond151 = select i1 %7, i1 true, i1 %.not
-  br i1 %or.cond151, label %bb.p, label %bb.i
+  %.not = icmp ne i32 %i.n, 0
+  %or.cond151 = select i1 %7, i1 %.not, i1 false
+  br i1 %or.cond151, label %bb.i, label %bb.p
 
 bb.i:                                             ; preds = %bb.h
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 3144
@@ -267,10 +261,10 @@ bb.i:                                             ; preds = %bb.h
   %i.q = zext i16 %i.p to i32                     ; 3 uses
   %i.r = and i32 %i.c, 268435461
   %.not141 = icmp ne i32 %i.r, 0
-  %i.s = and i32 %.1131, 65533
+  %i.s = and i32 %.fr, 65533
   %or.cond7 = icmp eq i32 %i.s, 44
   %or.cond152 = and i1 %.not141, %or.cond7
-  %.2132 = select i1 %or.cond152, i32 %i.q, i32 %.1131 ; 3 uses
+  %.2132 = select i1 %or.cond152, i32 %i.q, i32 %.fr ; 3 uses
   %i.t = and i32 %i.c, 7
   %.not142 = icmp ne i32 %i.t, 0
   %i.u = add nsw i32 %.2132, -65281
@@ -349,12 +343,13 @@ bb.o:                                             ; preds = %bb.n
     i32 12288, label %.critedge
   ]
 
-_Z14ImCharIsBlankWj.exit:                         ; preds = %bb.o, %bb.n
-  store i32 %.4, ptr %2, align 4, !tbaa !208
+_Z14ImCharIsBlankWj.exit:                         ; preds = %bb.n, %bb.o, %bb.c
+  %.sink = phi i32 [ 32, %bb.c ], [ %.4, %bb.o ], [ %.4, %bb.n ] ; 2 uses
+  store i32 %.sink, ptr %2, align 4, !tbaa !208
   br label %bb.p
 
-bb.p:                                             ; preds = %_Z14ImCharIsBlankWj.exit, %bb.h
-  %.6 = phi i32 [ %.4, %_Z14ImCharIsBlankWj.exit ], [ %.1131, %bb.h ]
+bb.p:                                             ; preds = %_Z14ImCharIsBlankWj.exit, %bb.e, %bb.h
+  %.6 = phi i32 [ 10, %bb.e ], [ %.fr, %bb.h ], [ %.sink, %_Z14ImCharIsBlankWj.exit ]
   %i.aj = and i32 %i.c, 2097152
   %.not148 = icmp eq i32 %i.aj, 0
   br i1 %.not148, label %bb.u, label %bb.q

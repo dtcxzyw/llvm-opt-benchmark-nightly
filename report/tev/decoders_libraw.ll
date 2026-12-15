@@ -205,18 +205,16 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 544
   %i.c = load i32, ptr %i.b, align 8, !tbaa !70
-  %1 = icmp eq i32 %i.c, 0
+  %1 = icmp ne i32 %i.c, 0
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 540
   %i.e = load i32, ptr %i.d, align 4
-  %2 = icmp eq i32 %i.e, 3
-  %i.f = select i1 %1, i1 %2, i1 false
-  %.fr = freeze i1 %i.f                           ; 4 uses
-  %3 = select i1 %.fr, i32 3, i32 1               ; 2 uses
+  %2 = icmp ne i32 %i.e, 3
+  %i.f = select i1 %1, i1 true, i1 %2             ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 193784 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8
-  %.not = icmp ne ptr %i.h, null
-  %or.cond.not = select i1 %.fr, i1 true, i1 %.not
-  br i1 %or.cond.not, label %bb.c, label %bb.b
+  %.not = icmp eq ptr %i.h, null
+  %or.cond.not = select i1 %i.f, i1 %.not, i1 false
+  br i1 %or.cond.not, label %bb.b, label %3
 
 bb.b:                                             ; preds = %bb.a
   %i.i = tail call ptr @__cxa_allocate_exception(i64 4) #15 ; 2 uses
@@ -224,11 +222,13 @@ bb.b:                                             ; preds = %bb.a
   tail call void @__cxa_throw(ptr nonnull %i.i, ptr nonnull @_ZTI17LibRaw_exceptions, ptr null) #16
   unreachable
 
-bb.c:                                             ; preds = %bb.a
-  %i.j = load ptr, ptr %i.a, align 8
+3:                                                ; preds = %bb.a
+  br i1 %i.f, label %bb.e, label %bb.c
+
+bb.c:                                             ; preds = %3
+  %i.j = load ptr, ptr %i.a, align 8, !tbaa !91
   %.not47 = icmp eq ptr %i.j, null
-  %or.cond51 = select i1 %.fr, i1 %.not47, i1 false
-  br i1 %or.cond51, label %bb.d, label %bb.e
+  br i1 %.not47, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.k = tail call ptr @__cxa_allocate_exception(i64 4) #15 ; 2 uses
@@ -236,13 +236,14 @@ bb.d:                                             ; preds = %bb.c
   tail call void @__cxa_throw(ptr nonnull %i.k, ptr nonnull @_ZTI17LibRaw_exceptions, ptr null) #16
   unreachable
 
-bb.e:                                             ; preds = %bb.c
+bb.e:                                             ; preds = %bb.c, %3
+  %4 = phi i32 [ 3, %bb.c ], [ 1, %3 ]
+  %5 = phi i32 [ 21, %bb.c ], [ 7, %3 ]
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 18
   %i.n = load i16, ptr %i.m, align 2, !tbaa !74
   %i.o = zext i16 %i.n to i32                     ; 2 uses
-  %4 = mul nuw nsw i32 %3, 7
-  %i.p = mul nuw nsw i32 %4, %i.o
+  %i.p = mul nuw nsw i32 %5, %i.o
   %i.q = lshr i32 %i.p, 2
   %i.r = uitofp nneg i32 %i.q to float
   %i.s = fmul nnan float %i.r, 6.250000e-02
@@ -252,7 +253,7 @@ bb.e:                                             ; preds = %bb.c
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.x = load i32, ptr %i.w, align 8, !tbaa !90   ; 2 uses
   %.not48 = icmp eq i32 %i.x, 0
-  %i.y = lshr i32 %i.x, %3
+  %i.y = lshr i32 %i.x, %4
   %i.z = select i1 %.not48, i32 %i.o, i32 %i.y
   %.fr76 = freeze i32 %i.z                        ; 3 uses
   %i.aa = zext i32 %i.v to i64                    ; 5 uses
@@ -264,10 +265,115 @@ bb.e:                                             ; preds = %bb.c
 .lr.ph70:                                         ; preds = %bb.e
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 381592 ; 4 uses
   %i.ae = add i32 %.fr76, -3                      ; 3 uses
-  %i.af = add i32 %i.v, -6
-  %i.ag = add i32 %i.v, -20
+  %i.af = add i32 %i.v, -20
+  %i.ag = add i32 %i.v, -6
   %.not80 = icmp eq i32 %i.ae, 0                  ; 2 uses
-  br i1 %.fr, label %.lr.ph70.split.us, label %.lr.ph70.split
+  br i1 %i.f, label %.lr.ph72.split.us, label %.lr.ph70.split.us
+
+.lr.ph72.split.us:                                ; preds = %.lr.ph70
+  br i1 %.not80, label %.critedge.loopexit.us.us, label %.lr.ph72.split.us.split
+
+.critedge.loopexit.us.us:                         ; preds = %.lr.ph72.split.us, %.critedge.loopexit.us.us
+  %.04571.us.us = phi i32 [ %11, %.critedge.loopexit.us.us ], [ 0, %.lr.ph72.split.us ]
+  %6 = load ptr, ptr %i.ad, align 8, !tbaa !76    ; 2 uses
+  %7 = load ptr, ptr %6, align 8, !tbaa !78
+  %8 = getelementptr inbounds nuw i8, ptr %7, i64 24
+  %9 = load ptr, ptr %8, align 8
+  %10 = tail call noundef i32 %9(ptr noundef nonnull align 8 dereferenceable(8) %6, ptr noundef %i.ab, i64 noundef 1, i64 noundef %i.aa) ; 0 uses
+  %11 = add nuw nsw i32 %.04571.us.us, 1          ; 2 uses
+  %12 = load i16, ptr %i.l, align 8, !tbaa !75
+  %13 = zext i16 %12 to i32
+  %14 = icmp samesign ult i32 %11, %13
+  br i1 %14, label %.critedge.loopexit.us.us, label %._crit_edge, !llvm.loop !136
+
+.lr.ph72.split.us.split:                          ; preds = %.lr.ph72.split.us, %.critedge.loopexit.us
+  %indvars.iv86 = phi i64 [ %indvars.iv.next87, %.critedge.loopexit.us ], [ 0, %.lr.ph72.split.us ] ; 2 uses
+  %15 = load ptr, ptr %i.ad, align 8, !tbaa !76   ; 2 uses
+  %16 = load ptr, ptr %15, align 8, !tbaa !78
+  %17 = getelementptr inbounds nuw i8, ptr %16, i64 24
+  %18 = load ptr, ptr %17, align 8
+  %19 = tail call noundef i32 %18(ptr noundef nonnull align 8 dereferenceable(8) %15, ptr noundef %i.ab, i64 noundef 1, i64 noundef %i.aa)
+  %20 = load ptr, ptr %i.g, align 8, !tbaa !73
+  %21 = trunc nuw nsw i64 %indvars.iv86 to i32
+  %22 = mul i32 %.fr76, %21
+  %23 = zext i32 %22 to i64
+  %24 = getelementptr inbounds nuw [2 x i8], ptr %20, i64 %23
+  %25 = add i32 %19, -6                           ; 2 uses
+  %invariant.umin66.us = tail call i32 @llvm.umin.i32(i32 %i.ag, i32 %25)
+  %.not81 = icmp eq i32 %25, 0
+  br i1 %.not81, label %.critedge.loopexit.us, label %.lr.ph70.us
+
+.lr.ph70.us:                                      ; preds = %.lr.ph72.split.us.split, %.lr.ph70.us
+  %.04369.us = phi i32 [ %78, %.lr.ph70.us ], [ 0, %.lr.ph72.split.us.split ] ; 2 uses
+  %.04468.us = phi i32 [ %77, %.lr.ph70.us ], [ 0, %.lr.ph72.split.us.split ] ; 2 uses
+  %26 = zext i32 %.04468.us to i64
+  %27 = getelementptr inbounds nuw i8, ptr %i.ab, i64 %26 ; 7 uses
+  %28 = zext i32 %.04369.us to i64
+  %29 = getelementptr inbounds nuw [2 x i8], ptr %24, i64 %28 ; 4 uses
+  %30 = getelementptr inbounds nuw i8, ptr %27, i64 6
+  %31 = load i8, ptr %30, align 1, !tbaa !84
+  %32 = zext i8 %31 to i16
+  %33 = shl nuw nsw i16 %32, 6
+  %34 = getelementptr inbounds nuw i8, ptr %27, i64 5 ; 2 uses
+  %35 = load i8, ptr %34, align 1, !tbaa !84
+  %36 = lshr i8 %35, 2
+  %37 = zext nneg i8 %36 to i16
+  %38 = or disjoint i16 %33, %37
+  %39 = getelementptr inbounds nuw i8, ptr %29, i64 6
+  store i16 %38, ptr %39, align 2, !tbaa !79
+  %40 = load i8, ptr %34, align 1, !tbaa !84
+  %41 = and i8 %40, 3
+  %42 = zext nneg i8 %41 to i16
+  %43 = shl nuw nsw i16 %42, 12
+  %44 = getelementptr inbounds nuw i8, ptr %27, i64 4
+  %45 = load i8, ptr %44, align 1, !tbaa !84
+  %46 = zext i8 %45 to i16
+  %47 = shl nuw nsw i16 %46, 4
+  %48 = or disjoint i16 %43, %47
+  %49 = getelementptr inbounds nuw i8, ptr %27, i64 3 ; 2 uses
+  %50 = load i8, ptr %49, align 1, !tbaa !84
+  %51 = lshr i8 %50, 4
+  %52 = zext nneg i8 %51 to i16
+  %53 = or disjoint i16 %48, %52
+  %54 = getelementptr inbounds nuw i8, ptr %29, i64 4
+  store i16 %53, ptr %54, align 2, !tbaa !79
+  %55 = load i8, ptr %49, align 1, !tbaa !84
+  %56 = and i8 %55, 15
+  %57 = zext nneg i8 %56 to i16
+  %58 = shl nuw nsw i16 %57, 10
+  %59 = getelementptr inbounds nuw i8, ptr %27, i64 2
+  %60 = load i8, ptr %59, align 1, !tbaa !84
+  %61 = zext i8 %60 to i16
+  %62 = shl nuw nsw i16 %61, 2
+  %63 = or disjoint i16 %58, %62
+  %64 = getelementptr inbounds nuw i8, ptr %27, i64 1 ; 2 uses
+  %65 = load i8, ptr %64, align 1, !tbaa !84
+  %66 = lshr i8 %65, 6
+  %67 = zext nneg i8 %66 to i16
+  %68 = or disjoint i16 %63, %67
+  %69 = getelementptr inbounds nuw i8, ptr %29, i64 2
+  store i16 %68, ptr %69, align 2, !tbaa !79
+  %70 = load i8, ptr %64, align 1, !tbaa !84
+  %71 = and i8 %70, 63
+  %72 = zext nneg i8 %71 to i16
+  %73 = shl nuw nsw i16 %72, 8
+  %74 = load i8, ptr %27, align 1, !tbaa !84
+  %75 = zext i8 %74 to i16
+  %76 = or disjoint i16 %73, %75
+  store i16 %76, ptr %29, align 2, !tbaa !79
+  %77 = add i32 %.04468.us, 7                     ; 2 uses
+  %78 = add i32 %.04369.us, 4                     ; 2 uses
+  %79 = icmp ult i32 %78, %i.ae
+  %80 = icmp ult i32 %77, %invariant.umin66.us
+  %or.cond54.us = and i1 %79, %80
+  br i1 %or.cond54.us, label %.lr.ph70.us, label %.critedge.loopexit.us, !llvm.loop !137
+
+.critedge.loopexit.us:                            ; preds = %.lr.ph70.us, %.lr.ph72.split.us.split
+  %indvars.iv.next87 = add nuw nsw i64 %indvars.iv86, 1 ; 2 uses
+  %81 = load i16, ptr %i.l, align 8, !tbaa !75
+  %82 = zext i16 %81 to i64
+  %83 = icmp samesign ult i64 %indvars.iv.next87, %82
+  br i1 %83, label %.lr.ph72.split.us.split, label %._crit_edge, !llvm.loop !136
 
 .lr.ph70.split.us:                                ; preds = %.lr.ph70
   br i1 %.not80, label %.critedge.loopexit.us.us.a, label %.lr.ph70.split.us.split
@@ -285,8 +391,12 @@ bb.e:                                             ; preds = %bb.c
   %i.ap = icmp samesign ult i32 %i.am, %i.ao
   br i1 %i.ap, label %.critedge.loopexit.us.us.a, label %._crit_edge, !llvm.loop !136
 
-.lr.ph70.split.us.split:                          ; preds = %.lr.ph70.split.us, %.critedge.loopexit.us
-  %indvars.iv86.a = phi i64 [ %indvars.iv.next87, %.critedge.loopexit.us ], [ 0, %.lr.ph70.split.us ] ; 2 uses
+._crit_edge:                                      ; preds = %.critedge.loopexit60, %.critedge.loopexit.us.us.a, %.critedge.loopexit.us, %.critedge.loopexit.us.us, %bb.e
+  tail call void @_ZN6LibRaw4freeEPv(ptr noundef nonnull align 8 dereferenceable(768512) %0, ptr noundef %i.ab)
+  ret void
+
+.lr.ph70.split.us.split:                          ; preds = %.lr.ph70.split.us, %.critedge.loopexit60
+  %indvars.iv86.a = phi i64 [ %indvars.iv.next, %.critedge.loopexit60 ], [ 0, %.lr.ph70.split.us ] ; 2 uses
   %i.aq = load ptr, ptr %i.ad, align 8, !tbaa !76 ; 2 uses
   %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !78
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 24
@@ -298,9 +408,9 @@ bb.e:                                             ; preds = %bb.c
   %i.ay = zext i32 %i.ax to i64
   %i.az = getelementptr inbounds nuw [8 x i8], ptr %i.av, i64 %i.ay
   %i.ba = add i32 %i.au, -20                      ; 2 uses
-  %invariant.umin64.us = tail call i32 @llvm.umin.i32(i32 %i.ag, i32 %i.ba)
+  %invariant.umin64.us = tail call i32 @llvm.umin.i32(i32 %i.af, i32 %i.ba)
   %.not81.a = icmp eq i32 %i.ba, 0
-  br i1 %.not81.a, label %.critedge.loopexit.us, label %.lr.ph68.us
+  br i1 %.not81.a, label %.critedge.loopexit60, label %.lr.ph68.us
 
 .lr.ph68.us:                                      ; preds = %.lr.ph70.split.us.split, %.lr.ph68.us
   %.067.us = phi i32 [ %i.gv, %.lr.ph68.us ], [ 0, %.lr.ph70.split.us.split ] ; 2 uses
@@ -471,123 +581,14 @@ bb.e:                                             ; preds = %bb.c
   %i.gw = icmp ult i32 %i.gv, %i.ae
   %i.gx = icmp ult i32 %i.gu, %invariant.umin64.us
   %or.cond59.us = and i1 %i.gw, %i.gx
-  br i1 %or.cond59.us, label %.lr.ph68.us, label %.critedge.loopexit.us, !llvm.loop !137
+  br i1 %or.cond59.us, label %.lr.ph68.us, label %.critedge.loopexit60, !llvm.loop !138
 
-.critedge.loopexit.us:                            ; preds = %.lr.ph68.us, %.lr.ph70.split.us.split
-  %indvars.iv.next87 = add nuw nsw i64 %indvars.iv86.a, 1 ; 2 uses
-  %5 = load i16, ptr %i.l, align 8, !tbaa !75
-  %6 = zext i16 %5 to i64
-  %7 = icmp samesign ult i64 %indvars.iv.next87, %6
-  br i1 %7, label %.lr.ph70.split.us.split, label %._crit_edge, !llvm.loop !136
-
-.lr.ph70.split:                                   ; preds = %.lr.ph70
-  br i1 %.not80, label %.critedge.loopexit60.us, label %.lr.ph70.split.split
-
-.critedge.loopexit60.us:                          ; preds = %.lr.ph70.split, %.critedge.loopexit60.us
-  %.04569.us71 = phi i32 [ %13, %.critedge.loopexit60.us ], [ 0, %.lr.ph70.split ]
-  %8 = load ptr, ptr %i.ad, align 8, !tbaa !76    ; 2 uses
-  %9 = load ptr, ptr %8, align 8, !tbaa !78
-  %10 = getelementptr inbounds nuw i8, ptr %9, i64 24
-  %11 = load ptr, ptr %10, align 8
-  %12 = tail call noundef i32 %11(ptr noundef nonnull align 8 dereferenceable(8) %8, ptr noundef %i.ab, i64 noundef 1, i64 noundef %i.aa) ; 0 uses
-  %13 = add nuw nsw i32 %.04569.us71, 1           ; 2 uses
-  %14 = load i16, ptr %i.l, align 8, !tbaa !75
-  %15 = zext i16 %14 to i32
-  %16 = icmp samesign ult i32 %13, %15
-  br i1 %16, label %.critedge.loopexit60.us, label %._crit_edge, !llvm.loop !136
-
-._crit_edge:                                      ; preds = %.critedge.loopexit60, %.critedge.loopexit60.us, %.critedge.loopexit.us, %.critedge.loopexit.us.us.a, %bb.e
-  tail call void @_ZN6LibRaw4freeEPv(ptr noundef nonnull align 8 dereferenceable(768512) %0, ptr noundef %i.ab)
-  ret void
-
-.lr.ph70.split.split:                             ; preds = %.lr.ph70.split, %.critedge.loopexit60
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.critedge.loopexit60 ], [ 0, %.lr.ph70.split ] ; 2 uses
-  %17 = load ptr, ptr %i.ad, align 8, !tbaa !76   ; 2 uses
-  %18 = load ptr, ptr %17, align 8, !tbaa !78
-  %19 = getelementptr inbounds nuw i8, ptr %18, i64 24
-  %20 = load ptr, ptr %19, align 8
-  %21 = tail call noundef i32 %20(ptr noundef nonnull align 8 dereferenceable(8) %17, ptr noundef %i.ab, i64 noundef 1, i64 noundef %i.aa)
-  %22 = load ptr, ptr %i.g, align 8, !tbaa !73
-  %23 = trunc nuw nsw i64 %indvars.iv to i32
-  %24 = mul i32 %.fr76, %23
-  %25 = zext i32 %24 to i64
-  %26 = getelementptr inbounds nuw [2 x i8], ptr %22, i64 %25
-  %27 = add i32 %21, -6                           ; 2 uses
-  %invariant.umin = tail call i32 @llvm.umin.i32(i32 %i.af, i32 %27)
-  %.not78 = icmp eq i32 %27, 0
-  br i1 %.not78, label %.critedge.loopexit60, label %.lr.ph
-
-.lr.ph:                                           ; preds = %.lr.ph70.split.split, %.lr.ph
-  %.04363 = phi i32 [ %80, %.lr.ph ], [ 0, %.lr.ph70.split.split ] ; 2 uses
-  %.04462 = phi i32 [ %79, %.lr.ph ], [ 0, %.lr.ph70.split.split ] ; 2 uses
-  %28 = zext i32 %.04462 to i64
-  %29 = getelementptr inbounds nuw i8, ptr %i.ab, i64 %28 ; 7 uses
-  %30 = zext i32 %.04363 to i64
-  %31 = getelementptr inbounds nuw [2 x i8], ptr %26, i64 %30 ; 4 uses
-  %32 = getelementptr inbounds nuw i8, ptr %29, i64 6
-  %33 = load i8, ptr %32, align 1, !tbaa !84
-  %34 = zext i8 %33 to i16
-  %35 = shl nuw nsw i16 %34, 6
-  %36 = getelementptr inbounds nuw i8, ptr %29, i64 5 ; 2 uses
-  %37 = load i8, ptr %36, align 1, !tbaa !84
-  %38 = lshr i8 %37, 2
-  %39 = zext nneg i8 %38 to i16
-  %40 = or disjoint i16 %35, %39
-  %41 = getelementptr inbounds nuw i8, ptr %31, i64 6
-  store i16 %40, ptr %41, align 2, !tbaa !79
-  %42 = load i8, ptr %36, align 1, !tbaa !84
-  %43 = and i8 %42, 3
-  %44 = zext nneg i8 %43 to i16
-  %45 = shl nuw nsw i16 %44, 12
-  %46 = getelementptr inbounds nuw i8, ptr %29, i64 4
-  %47 = load i8, ptr %46, align 1, !tbaa !84
-  %48 = zext i8 %47 to i16
-  %49 = shl nuw nsw i16 %48, 4
-  %50 = or disjoint i16 %45, %49
-  %51 = getelementptr inbounds nuw i8, ptr %29, i64 3 ; 2 uses
-  %52 = load i8, ptr %51, align 1, !tbaa !84
-  %53 = lshr i8 %52, 4
-  %54 = zext nneg i8 %53 to i16
-  %55 = or disjoint i16 %50, %54
-  %56 = getelementptr inbounds nuw i8, ptr %31, i64 4
-  store i16 %55, ptr %56, align 2, !tbaa !79
-  %57 = load i8, ptr %51, align 1, !tbaa !84
-  %58 = and i8 %57, 15
-  %59 = zext nneg i8 %58 to i16
-  %60 = shl nuw nsw i16 %59, 10
-  %61 = getelementptr inbounds nuw i8, ptr %29, i64 2
-  %62 = load i8, ptr %61, align 1, !tbaa !84
-  %63 = zext i8 %62 to i16
-  %64 = shl nuw nsw i16 %63, 2
-  %65 = or disjoint i16 %60, %64
-  %66 = getelementptr inbounds nuw i8, ptr %29, i64 1 ; 2 uses
-  %67 = load i8, ptr %66, align 1, !tbaa !84
-  %68 = lshr i8 %67, 6
-  %69 = zext nneg i8 %68 to i16
-  %70 = or disjoint i16 %65, %69
-  %71 = getelementptr inbounds nuw i8, ptr %31, i64 2
-  store i16 %70, ptr %71, align 2, !tbaa !79
-  %72 = load i8, ptr %66, align 1, !tbaa !84
-  %73 = and i8 %72, 63
-  %74 = zext nneg i8 %73 to i16
-  %75 = shl nuw nsw i16 %74, 8
-  %76 = load i8, ptr %29, align 1, !tbaa !84
-  %77 = zext i8 %76 to i16
-  %78 = or disjoint i16 %75, %77
-  store i16 %78, ptr %31, align 2, !tbaa !79
-  %79 = add i32 %.04462, 7                        ; 2 uses
-  %80 = add i32 %.04363, 4                        ; 2 uses
-  %81 = icmp ult i32 %80, %i.ae
-  %82 = icmp ult i32 %79, %invariant.umin
-  %or.cond55 = and i1 %81, %82
-  br i1 %or.cond55, label %.lr.ph, label %.critedge.loopexit60, !llvm.loop !138
-
-.critedge.loopexit60:                             ; preds = %.lr.ph, %.lr.ph70.split.split
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+.critedge.loopexit60:                             ; preds = %.lr.ph68.us, %.lr.ph70.split.us.split
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv86.a, 1 ; 2 uses
   %i.gy = load i16, ptr %i.l, align 8, !tbaa !75
   %i.gz = zext i16 %i.gy to i64
   %i.ha = icmp samesign ult i64 %indvars.iv.next, %i.gz
-  br i1 %i.ha, label %.lr.ph70.split.split, label %._crit_edge, !llvm.loop !136
+  br i1 %i.ha, label %.lr.ph70.split.us.split, label %._crit_edge, !llvm.loop !136
 }
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)

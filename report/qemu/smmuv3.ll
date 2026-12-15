@@ -204,7 +204,7 @@ smmuv3_init_id_regs.exit:                         ; preds = %.tail.i27, %bb.s, %
   %.not146.i = icmp eq i32 %i.bo, 0
   %.masked.i = and i32 %i.bn, -7173
   %i.bp = select i1 %.not146.i, i32 5124, i32 5140
-  %i.bq = or i32 %i.bp, %.masked.i
+  %i.bq = or i32 %.masked.i, %i.bp
   store i32 %i.bq, ptr %i.bm, align 4
   %i.br = getelementptr inbounds nuw i8, ptr %i.c, i64 3580 ; 2 uses
   %i.bs = load i32, ptr %i.br, align 4
@@ -607,7 +607,7 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.e, %bb.g, %bb.f
   %.sink = phi i8 [ 14, %bb.g ], [ 16, %bb.f ], [ 12, %bb.e ]
-  %..i.neg.i = phi i64 [ -3, %bb.g ], [ -3, %bb.f ], [ -2, %bb.e ]
+  %..i.neg.i = phi i64 [ 1, %bb.g ], [ 1, %bb.f ], [ 2, %bb.e ]
   %i.l = phi i64 [ 14, %bb.g ], [ 16, %bb.f ], [ 12, %bb.e ] ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 76
   store i8 %.sink, ptr %i.m, align 4
@@ -703,13 +703,12 @@ bb.r:                                             ; preds = %s2t0sz_valid.exit.t
   br label %bb.ab
 
 bb.s:                                             ; preds = %bb.q
+  %2 = zext nneg i32 %i.ab to i64
   %narrow6 = sub nuw nsw i8 64, %i.aw
   %i.bc = zext nneg i8 %narrow6 to i64
   %notmask.i = shl nsw i64 -1, %i.bc
   %i.bd = xor i64 %notmask.i, -1
-  %2 = or disjoint i32 %i.ab, 4
-  %.0.i.neg.i = zext nneg i32 %2 to i64
-  %i.be = add nsw i64 %..i.neg.i, %.0.i.neg.i
+  %i.be = add nuw nsw i64 %..i.neg.i, %2
   %i.bf = add nsw i64 %i.l, -3
   %i.bg = mul nuw nsw i64 %i.be, %i.bf
   %i.bh = add nuw nsw i64 %i.bg, %i.l

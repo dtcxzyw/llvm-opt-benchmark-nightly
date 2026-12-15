@@ -60,16 +60,15 @@ bb.a:
   store i32 0, ptr %i.c, align 4, !tbaa !13
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.e = load i32, ptr %i.d, align 4
-  %5 = select i1 %4, i32 4, i32 0
   %i.f = and i32 %i.e, -1073741823
-  %6 = or disjoint i32 %i.f, %5                   ; 2 uses
-  %i.g = or disjoint i32 %6, 1073725440
+  %5 = select i1 %4, i32 1073725444, i32 1073725440
+  %i.g = or disjoint i32 %i.f, %5                 ; 2 uses
   store i32 %i.g, ptr %i.d, align 4
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 3 uses
   %i.i = zext i32 %2 to i64                       ; 4 uses
   %i.j = shl nuw nsw i64 %i.i, 2
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.h, ptr align 4 %3, i64 %i.j, i1 false)
-  %i.k = or i32 %6, 1073725441
+  %i.k = or i32 %i.g, 1
   store i32 %i.k, ptr %i.d, align 4
   %.not.i.i.i = icmp eq i32 %2, 0
   br i1 %.not.i.i.i, label %_ZN3sat6clause17mark_strengthenedEv.exit, label %.lr.ph.i.i.i.preheader
@@ -472,12 +471,11 @@ _Z13dealloc_svectIN3sat6clauseEEvPT_.exit:        ; preds = %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 12
   %i.l = getelementptr inbounds nuw i8, ptr %i.h, i64 16 ; 2 uses
   %i.m = load i32, ptr %i.l, align 4
-  %4 = select i1 %3, i32 4, i32 0
   %i.n = and i32 %i.m, -1073741824
-  %5 = or disjoint i32 %i.n, %4
-  %6 = getelementptr inbounds nuw i8, ptr %i.h, i64 20 ; 3 uses
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %6, ptr readonly align 4 %2, i64 %i.f, i1 false)
-  %i.o = or disjoint i32 %5, 1073725441
+  %4 = getelementptr inbounds nuw i8, ptr %i.h, i64 20 ; 3 uses
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %4, ptr readonly align 4 %2, i64 %i.f, i1 false)
+  %5 = select i1 %3, i32 1073725445, i32 1073725441
+  %i.o = or disjoint i32 %i.n, %5
   store i32 %i.o, ptr %i.l, align 4
   %.not.i.i.i.i = icmp eq i32 %1, 0
   br i1 %.not.i.i.i.i, label %_ZN3sat6clauseC2EjjPKNS_7literalEb.exit, label %.lr.ph.i.i.i.i.preheader
@@ -494,7 +492,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
   %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.x, %vector.body ]
   %vec.phi18 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %i.y, %vector.body ]
-  %i.p = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %index ; 2 uses
+  %i.p = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %index ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   %wide.load = load <4 x i32>, ptr %i.p, align 4, !tbaa !15
   %wide.load19 = load <4 x i32>, ptr %i.q, align 4, !tbaa !15
@@ -524,7 +522,7 @@ middle.block:                                     ; preds = %vector.body
 .lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i.i.i.preheader20, %.lr.ph.i.i.i.i
   %indvars.iv.i.i.i.i = phi i64 [ %indvars.iv.next.i.i.i.i, %.lr.ph.i.i.i.i ], [ %indvars.iv.i.i.i.i.ph, %.lr.ph.i.i.i.i.preheader20 ] ; 2 uses
   %.sroa.0.05.i.i.i.i = phi i32 [ %i.ag, %.lr.ph.i.i.i.i ], [ %.sroa.0.05.i.i.i.i.ph, %.lr.ph.i.i.i.i.preheader20 ]
-  %i.ab = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %indvars.iv.i.i.i.i
+  %i.ab = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %indvars.iv.i.i.i.i
   %i.ac = load i32, ptr %i.ab, align 4, !tbaa !15
   %i.ad = lshr i32 %i.ac, 1
   %i.ae = and i32 %i.ad, 31
@@ -744,14 +742,13 @@ _ZN6id_gen2mkEv.exit:                             ; preds = %_ZNK6vectorIjLb0EjE
   store i32 0, ptr %i.t, align 4, !tbaa !13
   %i.u = getelementptr inbounds nuw i8, ptr %i.d, i64 16 ; 3 uses
   %i.v = load i32, ptr %i.u, align 4
-  %4 = select i1 %3, i32 4, i32 0
   %i.w = and i32 %i.v, -1073741823
-  %5 = or disjoint i32 %i.w, %4                   ; 2 uses
-  %i.x = or disjoint i32 %5, 1073725440
+  %4 = select i1 %3, i32 1073725444, i32 1073725440
+  %i.x = or disjoint i32 %i.w, %4                 ; 2 uses
   store i32 %i.x, ptr %i.u, align 4
   %i.y = getelementptr inbounds nuw i8, ptr %i.d, i64 20 ; 3 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.y, ptr readonly align 4 %2, i64 %i.b, i1 false)
-  %i.z = or i32 %5, 1073725441
+  %i.z = or i32 %i.x, 1
   store i32 %i.z, ptr %i.u, align 4
   %.not.i.i.i.i = icmp eq i32 %1, 0
   br i1 %.not.i.i.i.i, label %_ZN3sat6clauseC2EjjPKNS_7literalEb.exit, label %.lr.ph.i.i.i.i.preheader

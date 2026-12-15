@@ -204,11 +204,10 @@ bb.ck:                                            ; preds = %bb.bt
   %i.anx = getelementptr i8, ptr %i.anw, i64 -30
   %i.any = load i8, ptr %i.anx, align 2, !tbaa !122 ; 2 uses
   %i.anz = lshr i8 %i.any, 1
-  %4 = trunc i8 %i.any to i1
-  %5 = select i1 %4, i32 3, i32 0
-  %6 = xor i8 %i.anz, 1
-  %7 = zext nneg i8 %6 to i32
-  %i.aoa = xor i32 %5, %7
+  %4 = zext nneg i8 %i.anz to i32
+  %5 = trunc i8 %i.any to i1
+  %6 = select i1 %5, i32 2, i32 1
+  %i.aoa = xor i32 %6, %4
   %i.aob = load ptr, ptr %i.b, align 16, !tbaa !48
   %i.aoc = tail call i32 @ff_h264_check_intra_pred_mode(ptr noundef %i.aob, i32 noundef %i.wx, i32 noundef %i.wz, i32 noundef %i.aoa, i32 noundef 0) #10 ; 2 uses
   store i32 %i.aoc, ptr %i.nu, align 4, !tbaa !123

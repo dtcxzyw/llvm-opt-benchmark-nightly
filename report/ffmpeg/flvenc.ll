@@ -202,14 +202,13 @@ put_bits.exit90:                                  ; preds = %bb.m, %bb.l, %bb.i,
   %i.dc = load i32, ptr %i.db, align 16, !tbaa !68
   %i.dd = icmp eq i32 %i.dc, 2
   %i.de = shl i32 %i.da, 8
-  %i.df = select i1 %i.dd, i32 64, i32 0
+  %i.df = select i1 %i.dd, i32 96, i32 32
   %i.dg = or disjoint i32 %i.de, %i.df
   %i.dh = getelementptr inbounds nuw i8, ptr %0, i64 1272
   %i.di = load i32, ptr %i.dh, align 8, !tbaa !69
-  %i.dj = or i32 %i.dg, %i.di
+  %i.dj = or i32 %i.di, %i.dg
   %i.dk = shl i32 %i.dj, 1
-  %1 = or i32 %i.dk, 64
-  store i32 %1, ptr %i.a, align 16, !tbaa !12
+  store i32 %i.dk, ptr %i.a, align 16, !tbaa !12
   store i32 %i.cz, ptr %i.b, align 4, !tbaa !62
   ret i32 0
 }

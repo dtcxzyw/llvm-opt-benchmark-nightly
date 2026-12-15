@@ -204,9 +204,9 @@ bb.f:                                             ; preds = %bb.e
   br i1 %min.iters.check, label %.lr.ph.i.i.i.i.i16.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.preheader.i.i.i.i.i
-  %i.as = mul nuw i64 %i.ao, 12                   ; 2 uses
-  %3 = add i64 %i.as, 12
-  %4 = select i1 %i.ap, i64 %i.as, i64 %3         ; 2 uses
+  %i.as = mul nuw i64 %i.ao, 12
+  %3 = select i1 %i.ap, i64 0, i64 12
+  %4 = add i64 %i.as, %3                          ; 2 uses
   %i.at = getelementptr i8, ptr %i.f, i64 %4
   %i.au = getelementptr i8, ptr %1, i64 %4
   %bound0 = icmp ult ptr %i.f, %i.au
@@ -289,9 +289,9 @@ _ZSt9__advanceIPA3_flEvRT_T0_St26random_access_iterator_tag.exit: ; preds = %bb.
   br i1 %min.iters.check52, label %.lr.ph.i.i.i.i.i20.preheader, label %vector.memcheck53
 
 vector.memcheck53:                                ; preds = %.lr.ph.preheader.i.i.i.i.i19
-  %i.bo = mul nuw i64 %i.bk, 12                   ; 2 uses
-  %5 = add i64 %i.bo, 12
-  %6 = select i1 %i.bl, i64 %i.bo, i64 %5         ; 2 uses
+  %i.bo = mul nuw i64 %i.bk, 12
+  %5 = select i1 %i.bl, i64 0, i64 12
+  %6 = add i64 %i.bo, %5                          ; 2 uses
   %i.bp = getelementptr i8, ptr %i.f, i64 %6
   %i.bq = getelementptr i8, ptr %1, i64 %6
   %bound054 = icmp ult ptr %i.f, %i.bq

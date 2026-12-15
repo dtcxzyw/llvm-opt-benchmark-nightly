@@ -205,12 +205,11 @@ bb.dg:                                            ; preds = %bb.df
   %i.afq = phi i8 [ %i.afp, %bb.dg ], [ 63, %bb.df ] ; 2 uses
   store i8 %i.afq, ptr %i.m, align 1, !tbaa !45
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #2
-  %i.afr = icmp eq i8 %i.afe, 63                  ; 2 uses
-  %22 = select i1 %i.afr, i8 63, i8 %i.afq
+  %i.afr = icmp eq i8 %i.afe, 63
   %i.afs = xor i8 %i.afe, -1
-  %23 = select i1 %i.afr, i8 63, i8 %i.afs
-  %24 = and i8 %23, %i.afm
-  %i.aft = and i8 %24, %22                        ; 2 uses
+  %22 = and i8 %i.afq, %i.afs
+  %23 = select i1 %i.afr, i8 63, i8 %22
+  %i.aft = and i8 %23, %i.afm                     ; 2 uses
   %i.afu = lshr i8 %i.aft, 1
   %i.afv = or i8 %i.afu, %i.aft                   ; 3 uses
   %i.afw = and i8 %i.afv, 1
@@ -245,11 +244,11 @@ bb.dg:                                            ; preds = %bb.df
   %i.agw = icmp samesign ugt i16 %i.agr, %i.agt
   %i.agx = icmp samesign ugt i16 %i.agr, %i.agl
   %i.agy = select i1 %i.agw, i1 %i.agx, i1 false
-  %25 = select i1 %i.agy, i8 2, i8 0
-  %i.agz = icmp samesign ugt i16 %i.agt, %i.agl
-  %26 = icmp samesign ugt i16 %i.agt, %i.agr
-  %27 = select i1 %i.agz, i1 %26, i1 false
-  %i.aha = select i1 %27, i8 4, i8 %25
+  %24 = icmp samesign ugt i16 %i.agt, %i.agl
+  %i.agz = icmp samesign ugt i16 %i.agt, %i.agr
+  %25 = select i1 %24, i1 %i.agz, i1 false
+  %26 = select i1 %25, i8 4, i8 0
+  %i.aha = select i1 %i.agy, i8 2, i8 %26
   %i.ahb = or disjoint i8 %i.aha, %i.agv
   store i8 %i.ahb, ptr %i.o, align 1, !tbaa !45
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p) #2

@@ -205,14 +205,13 @@ bb.e:                                             ; preds = %bb.c
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 840
   %i.z = load i64, ptr %i.y, align 8, !tbaa !83
   %i.aa = icmp eq i64 %i.z, 0
-  %8 = select i1 %i.aa, i32 4096, i32 8192
   %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.ac = load i32, ptr %i.ab, align 8, !tbaa !52
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.ae = load i32, ptr %i.ad, align 8, !tbaa !50
-  %9 = or i32 %i.ac, %8
-  %i.af = or i32 %9, %i.ae
-  %i.ag = or i32 %i.af, 1
+  %8 = select i1 %i.aa, i32 4097, i32 8193
+  %i.af = or i32 %i.ac, %8
+  %i.ag = or i32 %i.af, %i.ae
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #21
   store i64 3, ptr %5, align 8, !tbaa !49
   %i.ah = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
@@ -615,14 +614,13 @@ bb.e:                                             ; preds = %bb.c
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 840
   %i.z = load i64, ptr %i.y, align 8, !tbaa !83
   %i.aa = icmp eq i64 %i.z, 0
-  %8 = select i1 %i.aa, i32 4096, i32 8192
   %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.ac = load i32, ptr %i.ab, align 8, !tbaa !52
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.ae = load i32, ptr %i.ad, align 8, !tbaa !50
-  %9 = or i32 %i.ac, %8
-  %i.af = or i32 %9, %i.ae
-  %i.ag = or i32 %i.af, 1
+  %8 = select i1 %i.aa, i32 4097, i32 8193
+  %i.af = or i32 %i.ac, %8
+  %i.ag = or i32 %i.af, %i.ae
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #21
   store i64 3, ptr %5, align 8, !tbaa !49
   %i.ah = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses

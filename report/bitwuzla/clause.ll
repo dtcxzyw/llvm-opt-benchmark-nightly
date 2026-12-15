@@ -204,9 +204,6 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 3636
   %i.k = load i32, ptr %i.j, align 4
   %.not = icmp sgt i32 %spec.select, %i.k
-  %3 = select i1 %1, i32 2048, i32 0
-  %4 = select i1 %1, i1 %.not, i1 false
-  %.021 = select i1 %4, i32 0, i32 256
   %sext42 = shl i64 %i.g, 30                      ; 2 uses
   %i.l = ashr exact i64 %sext42, 30
   %i.m = and i64 %i.l, -4
@@ -225,8 +222,9 @@ bb.a:
   %i.v = getelementptr inbounds nuw i8, ptr %i.r, i64 8 ; 4 uses
   %i.w = load i32, ptr %i.v, align 8
   %i.x = and i32 %i.w, -262144
-  %5 = or disjoint i32 %i.x, %3
-  %i.y = or disjoint i32 %5, %.021                ; 2 uses
+  %3 = select i1 %.not, i32 2048, i32 2304
+  %4 = select i1 %1, i32 %3, i32 256              ; 2 uses
+  %i.y = or disjoint i32 %4, %i.x
   store i32 %i.y, ptr %i.v, align 8
   %i.z = getelementptr inbounds nuw i8, ptr %i.r, i64 12 ; 2 uses
   store i32 %spec.select, ptr %i.z, align 4, !tbaa !9
@@ -377,12 +375,12 @@ _ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx
   %i.by = getelementptr inbounds nuw [8 x i8], ptr %i.bu, i64 %i.bs
   store ptr %i.by, ptr %i.bg, align 8, !tbaa !229
   %.pre = load i32, ptr %i.v, align 8
+  %5 = and i32 %.pre, 2304
   br label %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE9push_backERKS2_.exit
 
 _ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE9push_backERKS2_.exit: ; preds = %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i, %bb.d
-  %i.bz = phi i32 [ %.pre, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i ], [ %i.y, %bb.d ]
-  %6 = and i32 %i.bz, 2304
-  %or.cond.i = icmp eq i32 %6, 2048
+  %i.bz = phi i32 [ %5, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i ], [ %4, %bb.d ]
+  %or.cond.i = icmp eq i32 %i.bz, 2048
   br i1 %or.cond.i, label %bb.i, label %_ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread
 
 _ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread: ; preds = %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE9push_backERKS2_.exit

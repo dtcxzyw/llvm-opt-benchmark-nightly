@@ -205,9 +205,8 @@ ilog.exit.i:                                      ; preds = %bb.du, %bb.dt, %bb.
   %i.mm = getelementptr inbounds [6 x i8], ptr %i.kf, i64 %i.ml
   %i.mn = load i8, ptr %i.mm, align 2
   %.not24.i = icmp eq i8 %i.mn, 0
-  %spec.select.v.i = select i1 %.not24.i, i16 1, i16 3
-  %spec.select.i = add nsw i16 %.0.i.i36, 7
-  %.lhs.trunc.i = add nsw i16 %spec.select.i, %spec.select.v.i
+  %spec.select.v.i = select i1 %.not24.i, i16 8, i16 10
+  %.lhs.trunc.i = add nsw i16 %spec.select.v.i, %.0.i.i36
   %i.mo = sdiv i16 %.lhs.trunc.i, 8               ; 2 uses
   %.sext.i = sext i16 %i.mo to i32                ; 2 uses
   %i.mp = load i8, ptr %i.kg, align 4
@@ -610,9 +609,9 @@ bb.bu:                                            ; preds = %drmp3_L3_read_scale
   %i.ze = load i8, ptr %i.ny, align 1
   %i.zf = and i8 %i.ze, -32
   %i.zg = icmp eq i8 %i.zf, 96
-  %.neg.neg109.i.i = select i1 %i.zg, i32 2, i32 0
+  %.neg.neg109.i.i = select i1 %i.zg, i32 216, i32 214
   %reass.sub = sub nsw i32 %.neg.neg109.i.i, %i.zd
-  %i.zh = add nsw i32 %reass.sub, 258
+  %i.zh = add nsw i32 %reass.sub, 44
   br label %bb.bv
 
 bb.bv:                                            ; preds = %bb.bv, %.loopexit.i.i

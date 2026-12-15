@@ -202,7 +202,7 @@ _RINvYINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterRNtNtNtCsdjW2DEjcQy2_12clap_buil
   br label %_RNvMs1_NtNtCsdjW2DEjcQy2_12clap_builder6output13help_templateNtB5_12HelpTemplate14will_args_wrap.exit
 
 _RNvMs1_NtNtCsdjW2DEjcQy2_12clap_builder6output13help_templateNtB5_12HelpTemplate14will_args_wrap.exit: ; preds = %.backedge.i.i, %.noexc50, %.backedge.i.us27.i, %.noexc46, %.backedge.i.us14.i, %.backedge.i.us.i, %bb.a, %.noexc51
-  %.sroa.0.077142 = phi i64 [ 2, %bb.a ], [ %.sroa.0.077, %.backedge.i.us27.i ], [ %.sroa.0.077, %.noexc51 ], [ %.sroa.0.077, %.backedge.i.us.i ], [ %.sroa.0.077, %.backedge.i.us14.i ], [ %.sroa.0.077, %.noexc46 ], [ %.sroa.0.077, %.noexc50 ], [ %.sroa.0.077, %.backedge.i.i ] ; 3 uses
+  %.sroa.0.077142 = phi i64 [ 2, %bb.a ], [ %.sroa.0.077, %.backedge.i.us27.i ], [ %.sroa.0.077, %.noexc51 ], [ %.sroa.0.077, %.backedge.i.us.i ], [ %.sroa.0.077, %.backedge.i.us14.i ], [ %.sroa.0.077, %.noexc46 ], [ %.sroa.0.077, %.noexc50 ], [ %.sroa.0.077, %.backedge.i.i ] ; 2 uses
   %.lcssa.i.i = phi i1 [ false, %bb.a ], [ false, %.backedge.i.us27.i ], [ true, %.noexc51 ], [ false, %.backedge.i.us.i ], [ false, %.backedge.i.us14.i ], [ true, %.noexc46 ], [ false, %.backedge.i.i ], [ true, %.noexc50 ] ; 3 uses
   %i.ee = load ptr, ptr %i.y, align 8, !noundef !5 ; 3 uses
   %.not39 = icmp ne ptr %i.ee, null               ; 3 uses
@@ -248,7 +248,6 @@ _RNvMs1_NtNtCsdjW2DEjcQy2_12clap_builder6output13help_templateNtB5_12HelpTemplat
   %i.en = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.eo = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %i.ep = getelementptr inbounds nuw i8, ptr %i.h, i64 16
-  %.neg3.i.i = add i64 %.sroa.0.077142, -4
   %.sroa.42.0..sroa_idx.i6.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %.sroa.53.0..sroa_idx.i7.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.eq = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -257,7 +256,6 @@ _RNvMs1_NtNtCsdjW2DEjcQy2_12clap_builder6output13help_templateNtB5_12HelpTemplat
   %i.er = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.es = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.et = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  %4 = add i64 %.sroa.0.077142, 2
   %i.eu = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %.sroa.46.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.ev = getelementptr inbounds nuw i8, ptr %i.r, i64 8
@@ -598,7 +596,6 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs
 
 .noexc32.i.a:                                     ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit.i29.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !307
-  %5 = sub i64 %4, %i.gb
   br label %bb.av
 
 bb.aq:                                            ; preds = %bb.ar, %bb.am
@@ -635,15 +632,16 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECs
 
 .noexc33.i.a:                                     ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECsdjW2DEjcQy2_12clap_builder.exit13.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !307
-  %..i.i = select i1 %cond.i42.i, i64 6, i64 2
-  %6 = add i64 %.neg3.i.i, %..i.i
-  %7 = sub i64 %6, %i.fw
+  %..i.i = select i1 %cond.i42.i, i64 2, i64 -2
   br label %bb.av
 
 bb.av:                                            ; preds = %.noexc33.i.a, %.noexc32.i.a
-  %.sroa.01.0.i28.i = phi i64 [ %5, %.noexc32.i.a ], [ %7, %.noexc33.i.a ] ; 2 uses
+  %.sink6.i.i = phi i64 [ 2, %.noexc32.i.a ], [ %..i.i, %.noexc33.i.a ]
+  %.sroa.01.0.i28.i = phi i64 [ %i.gb, %.noexc32.i.a ], [ %i.fw, %.noexc33.i.a ]
+  %4 = add i64 %.sink6.i.i, %.sroa.0.077142
+  %5 = sub i64 %4, %.sroa.01.0.i28.i              ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !307
-  %i.gj = icmp ugt i64 %.sroa.01.0.i28.i, 65535
+  %i.gj = icmp ugt i64 %5, 65535
   br i1 %i.gj, label %bb.aw, label %_RNvMs1_NtNtCsdjW2DEjcQy2_12clap_builder6output13help_templateNtB5_12HelpTemplate13write_padding.exit.i.i, !prof !314
 
 bb.aw:                                            ; preds = %bb.av
@@ -654,7 +652,7 @@ bb.aw:                                            ; preds = %bb.av
   unreachable
 
 _RNvMs1_NtNtCsdjW2DEjcQy2_12clap_builder6output13help_templateNtB5_12HelpTemplate13write_padding.exit.i.i: ; preds = %bb.av, %.thread.i.i
-  %.sroa.01.02.i.i = phi i64 [ 0, %.thread.i.i ], [ %.sroa.01.0.i28.i, %bb.av ]
+  %.sroa.01.02.i.i = phi i64 [ 0, %.thread.i.i ], [ %5, %bb.av ]
   %i.gk = trunc nuw i64 %.sroa.01.02.i.i to i16
   store <2 x ptr> <ptr @11, ptr @_RNvXs1i_NtCs4NRVxsYgnAr_4core3fmtReNtB6_7Display3fmtCsdjW2DEjcQy2_12clap_builder>, ptr %i.b, align 16, !noalias !307
   store ptr null, ptr %i.eu, align 16, !noalias !307

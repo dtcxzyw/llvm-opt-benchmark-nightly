@@ -205,13 +205,12 @@ get_rac.exit348:                                  ; preds = %bb.hy, %bb.ia, %bb.
   %i.bur = load ptr, ptr %i.buq, align 8, !tbaa !204
   %i.bus = ptrtoint ptr %i.bup to i64
   %i.but = ptrtoint ptr %i.bur to i64
+  %3 = sub i64 %i.bus, %i.but
   %i.buu = getelementptr inbounds nuw i8, ptr %i.n, i64 25184
   %i.buv = load i32, ptr %i.buu, align 8, !tbaa !69
   %.not261 = icmp eq i32 %i.buv, 0
-  %.neg = select i1 %.not261, i64 0, i64 4294967291
-  %3 = add i64 %i.bus, 4294967294
-  %4 = sub i64 %3, %i.but
-  %i.buw = add i64 %4, %.neg
+  %.neg = select i1 %.not261, i64 4294967294, i64 4294967289
+  %i.buw = add i64 %3, %.neg
   %i.bux = trunc i64 %i.buw to i32                ; 2 uses
   %.not262 = icmp eq i32 %i.bux, 0
   br i1 %.not262, label %slice_set_damaged.exit350, label %bb.ig

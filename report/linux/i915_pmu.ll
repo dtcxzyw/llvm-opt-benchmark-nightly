@@ -204,7 +204,7 @@ config_status.exit.thread.us301.thread.i:         ; preds = %bb.l
   %i.ce = load i8, ptr %i.bx, align 8
   %i.cf = trunc i8 %i.ce to i1
   %i.cg = select i1 %i.cf, i32 3, i32 2
-  %i.ch = add nuw nsw i32 %i.cg, %i.cd
+  %i.ch = add nuw nsw i32 %i.cd, %i.cg
   br label %.loopexit287.i
 
 .loopexit287.i:                                   ; preds = %config_status.exit.thread.us301.thread.i, %bb.l
@@ -279,9 +279,8 @@ select.unfold.preheader.i:                        ; preds = %.preheader.i.i
   %i.de = getelementptr i8, ptr %i.dd, i64 1656
   %i.df = load i8, ptr %i.de, align 8
   %i.dg = icmp ult i8 %i.df, 6
-  %spec.select431.v.i = select i1 %i.dg, i32 1, i32 2
-  %spec.select431.i = add i32 %.4310.i, 1
-  %i.dh = add i32 %spec.select431.i, %spec.select431.v.i ; 2 uses
+  %spec.select431.v.i = select i1 %i.dg, i32 2, i32 3
+  %i.dh = add i32 %spec.select431.v.i, %.4310.i   ; 2 uses
   %i.di = getelementptr i8, ptr %.0168309.i, i64 112
   %i.dj = tail call ptr @rb_next(ptr noundef %i.di) #9 ; 2 uses
   %.not207.i = icmp eq ptr %i.dj, null

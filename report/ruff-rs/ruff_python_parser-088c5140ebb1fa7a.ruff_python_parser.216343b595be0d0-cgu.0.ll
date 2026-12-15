@@ -205,8 +205,8 @@ bb.fx:                                            ; preds = %bb.ft
 bb.fy:                                            ; preds = %bb.ft, %bb.fx
   %.sroa.11.0.i = phi i32 [ %.val150.i, %bb.ft ], [ %i.qb, %bb.fx ] ; 3 uses
   %i.qc = and i16 %i.ia, 2
-  %.not.i.i273.i = icmp ne i16 %i.qc, 0           ; 8 uses
-  %.not.i2.i.i = trunc i16 %i.ia to i1            ; 6 uses
+  %.not.i.i273.i = icmp ne i16 %i.qc, 0           ; 9 uses
+  %.not.i2.i.i = trunc i16 %i.ia to i1            ; 5 uses
   %..i.i = select i1 %.not.i2.i.i, ptr @643, ptr @642
   %.1.i.i = select i1 %.not.i2.i.i, ptr @641, ptr @640 ; 2 uses
   %.sroa.5.0.i.i.neg = select i1 %.not.i.i273.i, i64 -3, i64 -1
@@ -409,7 +409,7 @@ bb.gn:                                            ; preds = %bb.gm, %.split7.i28
   call void @llvm.experimental.noalias.scope.decl(metadata !725), !noalias !637
   call void @llvm.experimental.noalias.scope.decl(metadata !726), !noalias !637
   %i.sp = icmp samesign ult i64 %i.sn, 64
-  br i1 %i.sp, label %3, label %bb.go
+  br i1 %i.sp, label %.peel.next.i.i.i, label %bb.go
 
 bb.go:                                            ; preds = %bb.gn
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !727
@@ -651,27 +651,19 @@ _RNvMNtNtNtCsiVHPhtDv1FH_6memchr4arch3all9rabinkarpNtB2_6Finder3new.exit.thread.
   %.sroa.02.0.vec.insert.i.i.i = insertelement <16 x i8> <i8 poison, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef, i8 undef>, i8 %i.sq, i64 0
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsiVHPhtDv1FH_6memchr6memmem6FinderECsb6FLkjZuKG_18ruff_python_parser.exit15.i.i
 
-3:                                                ; preds = %bb.gn
-  %4 = load i8, ptr %.sroa.0.0.i274.i, align 1, !alias.scope !745, !noalias !641, !noundef !15
-  %5 = zext i8 %4 to i32                          ; 2 uses
-  br i1 %.not.i.i273.i, label %.peel.next.i.i.i, label %_RNvMNtNtNtCsiVHPhtDv1FH_6memchr4arch3all9rabinkarpNtB2_6Finder3new.exit.i.i
+.peel.next.i.i.i:                                 ; preds = %bb.gn
+  %3 = load i8, ptr %.sroa.0.0.i274.i, align 1, !alias.scope !745, !noalias !641, !noundef !15
+  %4 = zext i8 %3 to i32                          ; 2 uses
+  %i.vp = shl nuw nsw i32 %4, 2
+  %5 = select i1 %.not.i2.i.i, i32 102, i32 117
+  %i.vq = add nuw nsw i32 %5, %i.vp
+  %.sroa.6.1.lcssa.i.neg.i.i = select i1 %.not.i.i273.i, i32 2147483644, i32 2147483647
+  %i.vr = select i1 %.not.i.i273.i, i32 %i.vq, i32 %4
+  %6 = ptrtoint ptr %i.so to i64
+  %7 = icmp samesign ugt i64 %.sroa.5.0.i.i, %i.sn
+  br i1 %7, label %_RNvNtCsiVHPhtDv1FH_6memchr6memmem4find.exit.i.thread, label %.lr.ph.i.i.i.i
 
-.peel.next.i.i.i:                                 ; preds = %3
-  %6 = select i1 %.not.i2.i.i, i32 68, i32 78
-  %i.vp = shl nuw nsw i32 %5, 2
-  %i.vq = add nuw nsw i32 %6, %i.vp
-  %i.vr = select i1 %.not.i2.i.i, i32 34, i32 39
-  %7 = add nuw nsw i32 %i.vq, %i.vr
-  br label %_RNvMNtNtNtCsiVHPhtDv1FH_6memchr4arch3all9rabinkarpNtB2_6Finder3new.exit.i.i
-
-_RNvMNtNtNtCsiVHPhtDv1FH_6memchr4arch3all9rabinkarpNtB2_6Finder3new.exit.i.i: ; preds = %.peel.next.i.i.i, %3
-  %.sroa.6.1.lcssa.i.neg.i.i = phi i32 [ -1, %3 ], [ -4, %.peel.next.i.i.i ]
-  %.sroa.0.1.lcssa.i.i.i = phi i32 [ %5, %3 ], [ %7, %.peel.next.i.i.i ]
-  %8 = ptrtoint ptr %i.so to i64
-  %9 = icmp samesign ugt i64 %.sroa.5.0.i.i, %i.sn
-  br i1 %9, label %_RNvNtCsiVHPhtDv1FH_6memchr6memmem4find.exit.i.thread, label %.lr.ph.i.i.i.i
-
-.lr.ph.i.i.i.i:                                   ; preds = %_RNvMNtNtNtCsiVHPhtDv1FH_6memchr4arch3all9rabinkarpNtB2_6Finder3new.exit.i.i
+.lr.ph.i.i.i.i:                                   ; preds = %.peel.next.i.i.i
   %i.vs = load i8, ptr %i.so, align 1, !alias.scope !746, !noalias !641, !noundef !15
   %i.vt = zext i8 %i.vs to i32                    ; 2 uses
   br i1 %.not.i.i273.i, label %.lr.ph.i.i.i.i.1, label %.preheader.i.preheader.i.i.i
@@ -698,7 +690,7 @@ _RNvMNtNtNtCsiVHPhtDv1FH_6memchr4arch3all9rabinkarpNtB2_6Finder3new.exit.i.i: ; 
 .preheader.i.i.i.i:                               ; preds = %bb.hi, %.preheader.i.preheader.i.i.i
   %.sroa.013.1.i.i.i.i = phi i32 [ %i.wp, %bb.hi ], [ %.lcssa2281, %.preheader.i.preheader.i.i.i ] ; 2 uses
   %.sroa.0.0.i.i.i.i = phi ptr [ %i.wq, %bb.hi ], [ %i.so, %.preheader.i.preheader.i.i.i ] ; 6 uses
-  %i.wg = icmp eq i32 %.sroa.0.1.lcssa.i.i.i, %.sroa.013.1.i.i.i.i
+  %i.wg = icmp eq i32 %i.vr, %.sroa.013.1.i.i.i.i
   br i1 %i.wg, label %bb.hh, label %bb.hg, !prof !14
 
 bb.hg:                                            ; preds = %.noexc296.i, %.preheader.i.i.i.i
@@ -717,7 +709,7 @@ bb.hi:                                            ; preds = %bb.hg
   %i.wj = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i, i64 %.sroa.5.0.i.i
   %i.wk = load i8, ptr %i.wj, align 1, !alias.scope !746, !noalias !641, !noundef !15
   %i.wl = zext i8 %i.wi to i32
-  %.neg.i.i = mul nsw i32 %.sroa.6.1.lcssa.i.neg.i.i, %i.wl
+  %.neg.i.i = mul i32 %.sroa.6.1.lcssa.i.neg.i.i, %i.wl
   %i.wm = add i32 %.neg.i.i, %.sroa.013.1.i.i.i.i
   %i.wn = shl i32 %i.wm, 1
   %i.wo = zext i8 %i.wk to i32
@@ -727,7 +719,7 @@ bb.hi:                                            ; preds = %bb.hg
 
 _RNvNtCsiVHPhtDv1FH_6memchr6memmem4find.exit.i.thread281: ; preds = %.noexc296.i
   %i.wr = ptrtoint ptr %.sroa.0.0.i.i.i.i to i64
-  %i.ws = sub i64 %i.wr, %8
+  %i.ws = sub i64 %i.wr, %6
   br label %bb.hj
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsiVHPhtDv1FH_6memchr6memmem6FinderECsb6FLkjZuKG_18ruff_python_parser.exit15.i.i: ; preds = %_RNvMNtNtNtCsiVHPhtDv1FH_6memchr4arch3all9rabinkarpNtB2_6Finder3new.exit.thread.i.i.i.i, %.noexc295.i, %_RNvMNtNtNtNtCsiVHPhtDv1FH_6memchr4arch6x86_644sse210packedpairNtB2_6Finder14with_pair_impl.exit.i.i.i.i
@@ -838,7 +830,7 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCsb6FLkjZuKG_18ruff_python_parser
   store i64 %i.xn, ptr %i.df, align 8, !alias.scope !752, !noalias !637
   br label %_RNvNtCsiVHPhtDv1FH_6memchr6memmem4find.exit.i.thread
 
-_RNvNtCsiVHPhtDv1FH_6memchr6memmem4find.exit.i.thread: ; preds = %bb.hg, %_RNvMsi_NtCsb6FLkjZuKG_18ruff_python_parser5errorNtB5_26UnsupportedSyntaxErrorKind14is_unsupported.exit.i.i, %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCsb6FLkjZuKG_18ruff_python_parser5error22UnsupportedSyntaxErrorE8push_mutBI_.exit.i.i, %_RNvMNtNtNtCsiVHPhtDv1FH_6memchr4arch3all9rabinkarpNtB2_6Finder3new.exit.i.i, %_RNvNtCsiVHPhtDv1FH_6memchr6memmem4find.exit.i
+_RNvNtCsiVHPhtDv1FH_6memchr6memmem4find.exit.i.thread: ; preds = %bb.hg, %_RNvMsi_NtCsb6FLkjZuKG_18ruff_python_parser5errorNtB5_26UnsupportedSyntaxErrorKind14is_unsupported.exit.i.i, %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCsb6FLkjZuKG_18ruff_python_parser5error22UnsupportedSyntaxErrorE8push_mutBI_.exit.i.i, %.peel.next.i.i.i, %_RNvNtCsiVHPhtDv1FH_6memchr6memmem4find.exit.i
   call void @llvm.experimental.noalias.scope.decl(metadata !756), !noalias !637
   %.val.i.i = load ptr, ptr %i.cg, align 8, !alias.scope !757, !noalias !637, !nonnull !15, !noundef !15 ; 7 uses
   %.val1.i.i = load i64, ptr %i.cf, align 8, !alias.scope !757, !noalias !637, !noundef !15 ; 11 uses

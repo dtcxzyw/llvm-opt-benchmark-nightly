@@ -1,0 +1,140 @@
+diff --git a/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp b/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
+index f9c0f4ce26b6b..84631b5742a7d 100644
+--- a/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
+@@ -464,14 +464,30 @@ Value *InstCombinerImpl::simplifyIntToPtrRoundTripCast(Value *Val) {
+ ///
+ ///  Associative and commutative operators:
+ ///
+-///  4. Transform: "(A op B) op C" ==> "(C op A) op B" if "C op A" simplifies.
+-///  5. Transform: "A op (B op C)" ==> "B op (C op A)" if "C op A" simplifies.
++///  4. Transform: "(A op B) op C" ==> "(C op A) op B" if "C op A" simplifies,
++///     or if "A op C" folds through a select.
++///  5. Transform: "A op (B op C)" ==> "B op (C op A)" if "C op A" simplifies,
++///     or if "A op C" folds through a select.
+ ///  6. Transform: "(A op C1) op (B op C2)" ==> "(A op B) op (C1 op C2)"
+ ///     if C1 and C2 are constants.
+ bool InstCombinerImpl::SimplifyAssociativeOrCommutative(BinaryOperator &I) {
+   Instruction::BinaryOps Opcode = I.getOpcode();
+   bool Changed = false;
+ 
++  // Fold "A op C", where A is an operand of the inner operation Inner, through
++  // a select (e.g. two selects with implied conditions), so that the result
++  // can replace Inner. SimplifySelectsFeedingBinaryOp uses the fast-math flags
++  // of I, which are only valid for the regrouped pair if Inner has the same
++  // flags.
++  auto FoldSelectsAcrossBinOp = [&](BinaryOperator &Inner, Value *A,
++                                    Value *C) -> Value * {
++    if (!Inner.hasOneUse() ||
++        (isa<FPMathOperator>(I) &&
++         Inner.getFastMathFlags() != I.getFastMathFlags()))
++      return nullptr;
++    return SimplifySelectsFeedingBinaryOp(I, A, C);
++  };
++
+   do {
+     // Order operands such that they are listed from right (least complex) to
+     // left (most complex).  This puts constants before unary operators before
+@@ -506,7 +522,9 @@ bool InstCombinerImpl::SimplifyAssociativeOrCommutative(BinaryOperator &I) {
+         }
+ 
+         // Does "B op C" simplify?
+-        if (Value *V = simplifyBinOp(Opcode, B, C, SQ.getWithInstruction(&I))) {
++        Value *V;
++        if ((V = simplifyBinOp(Opcode, B, C, SQ.getWithInstruction(&I))) ||
++            (V = FoldSelectsAcrossBinOp(*Op0, B, C))) {
+           // It simplifies to V.  Form "A op V".
+           replaceOperand(I, 0, A);
+           replaceOperand(I, 1, V);
+@@ -546,7 +564,9 @@ bool InstCombinerImpl::SimplifyAssociativeOrCommutative(BinaryOperator &I) {
+         }
+ 
+         // Does "A op B" simplify?
+-        if (Value *V = simplifyBinOp(Opcode, A, B, SQ.getWithInstruction(&I))) {
++        Value *V;
++        if ((V = simplifyBinOp(Opcode, A, B, SQ.getWithInstruction(&I))) ||
++            (V = FoldSelectsAcrossBinOp(*Op1, A, B))) {
+           // It simplifies to V.  Form "V op C".
+           replaceOperand(I, 0, V);
+           replaceOperand(I, 1, C);
+@@ -568,7 +588,8 @@ bool InstCombinerImpl::SimplifyAssociativeOrCommutative(BinaryOperator &I) {
+         continue;
+       }
+ 
+-      // Transform: "(A op B) op C" ==> "(C op A) op B" if "C op A" simplifies.
++      // Transform: "(A op B) op C" ==> "(C op A) op B" if "C op A"
++      // simplifies, or if "A op C" folds through a select.
+       if (Op0 && Op0->getOpcode() == Opcode) {
+         Value *A = Op0->getOperand(0);
+         Value *B = Op0->getOperand(1);
+@@ -581,8 +602,10 @@ bool InstCombinerImpl::SimplifyAssociativeOrCommutative(BinaryOperator &I) {
+         }
+ 
+         // Does "C op A" simplify?
+-        if (Value *V = simplifyBinOp(Opcode, C, A, SQ.getWithInstruction(&I))) {
+-          // It simplifies to V.  Form "V op B".
++        Value *V;
++        if ((V = simplifyBinOp(Opcode, C, A, SQ.getWithInstruction(&I))) ||
++            (V = FoldSelectsAcrossBinOp(*Op0, A, C))) {
++          // Form "V op B".
+           replaceOperand(I, 0, V);
+           replaceOperand(I, 1, B);
+           // Conservatively clear the optional flags, since they may not be
+@@ -595,7 +618,8 @@ bool InstCombinerImpl::SimplifyAssociativeOrCommutative(BinaryOperator &I) {
+         }
+       }
+ 
+-      // Transform: "A op (B op C)" ==> "B op (C op A)" if "C op A" simplifies.
++      // Transform: "A op (B op C)" ==> "B op (C op A)" if "C op A"
++      // simplifies, or if "A op C" folds through a select.
+       if (Op1 && Op1->getOpcode() == Opcode) {
+         Value *A = I.getOperand(0);
+         Value *B = Op1->getOperand(0);
+@@ -608,8 +632,10 @@ bool InstCombinerImpl::SimplifyAssociativeOrCommutative(BinaryOperator &I) {
+         }
+ 
+         // Does "C op A" simplify?
+-        if (Value *V = simplifyBinOp(Opcode, C, A, SQ.getWithInstruction(&I))) {
+-          // It simplifies to V.  Form "B op V".
++        Value *V;
++        if ((V = simplifyBinOp(Opcode, C, A, SQ.getWithInstruction(&I))) ||
++            (V = FoldSelectsAcrossBinOp(*Op1, A, C))) {
++          // Form "B op V".
+           replaceOperand(I, 0, B);
+           replaceOperand(I, 1, V);
+           // Conservatively clear the optional flags, since they may not be
+diff --git a/llvm/test/Transforms/InstCombine/select-binop-implied-conds.ll b/llvm/test/Transforms/InstCombine/select-binop-implied-conds.ll
+index 8ab82a1cf6c77..ca302811e0e27 100644
+--- a/llvm/test/Transforms/InstCombine/select-binop-implied-conds.ll
++++ b/llvm/test/Transforms/InstCombine/select-binop-implied-conds.ll
+@@ -257,6 +257,30 @@ define i32 @add_selects_prof_other_only(i32 %p, i32 %x, i32 %y, i32 %def) {
+   ret i32 %sum
+ }
+ 
++; Test transform of:
++;   ((P == A ? X : Def) + Base) + (P == B ? Y : 0)
++; into:
++;   Base + (P == A ? X : (Def + (P == B ? Y : 0))
++define i32 @add_selects_reassoc_base(i32 %p, i32 %x, i32 %y, i32 %def, i32 %base) {
++; CHECK-LABEL: define i32 @add_selects_reassoc_base(
++; CHECK-SAME: i32 [[P:%.*]], i32 [[X:%.*]], i32 [[Y:%.*]], i32 [[DEF:%.*]], i32 [[BASE:%.*]]) {
++; CHECK-NEXT:    [[C0:%.*]] = icmp eq i32 [[P]], 288
++; CHECK-NEXT:    [[C1:%.*]] = icmp eq i32 [[P]], 128
++; CHECK-NEXT:    [[SEL1:%.*]] = select i1 [[C1]], i32 [[Y]], i32 0, !prof [[PROF0]]
++; CHECK-NEXT:    [[TMP1:%.*]] = add i32 [[DEF]], [[SEL1]]
++; CHECK-NEXT:    [[TMP2:%.*]] = select i1 [[C0]], i32 [[X]], i32 [[TMP1]], !prof [[PROF1]]
++; CHECK-NEXT:    [[SUM2:%.*]] = add i32 [[TMP2]], [[BASE]]
++; CHECK-NEXT:    ret i32 [[SUM2]]
++;
++  %c0 = icmp eq i32 %p, 288
++  %sel0 = select i1 %c0, i32 %x, i32 %def, !prof !0
++  %c1 = icmp eq i32 %p, 128
++  %sel1 = select i1 %c1, i32 %y, i32 0, !prof !1
++  %sum1 = add i32 %sel0, %base
++  %sum2 = add i32 %sum1, %sel1
++  ret i32 %sum2
++}
++
+ !0 = !{!"branch_weights", i32 10, i32 90}
+ !1 = !{!"branch_weights", i32 20, i32 80}
+ ;.

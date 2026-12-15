@@ -202,7 +202,7 @@ _ZSt11make_sharedIN3gmx19SimulationSignallerEJRPSt5arrayINS0_16SimulationSignalE
   %i.ba = icmp eq i64 %1, %i.ap
   %i.bb = select i1 %i.ba, i32 64, i32 0
   %i.bc = select i1 %i.i, i32 904, i32 896
-  %i.bd = or disjoint i32 %i.bc, %i.az
+  %i.bd = or disjoint i32 %i.az, %i.bc
   %i.be = or disjoint i32 %i.bd, %i.bb
   %i.bf = getelementptr inbounds nuw i8, ptr %4, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #25
@@ -605,7 +605,7 @@ _ZNSt8functionIFvvEEC2IZN3gmx21ComputeGlobalsElementILNS3_23ComputeGlobalsAlgori
   %i.bc = icmp eq i64 %1, %i.ax
   %i.bd = select i1 %i.bc, i32 64, i32 0
   %i.be = select i1 %i.i, i32 2824, i32 2816
-  %i.bf = or disjoint i32 %i.be, %i.bb
+  %i.bf = or disjoint i32 %i.bb, %i.be
   %i.bg = or i32 %i.bf, %i.aw
   %i.bh = or i32 %i.bg, %i.bd
   %i.bi = getelementptr inbounds nuw i8, ptr %4, i64 24

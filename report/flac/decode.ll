@@ -205,10 +205,10 @@ bb.y:                                             ; preds = %bb.x, %bb.x
   %i.dk = select i1 %.not3.i.i, i64 24, i64 26
   %i.dl = select i1 %.not.i.i, i64 %i.dk, i64 48
   %.0.i276 = select i1 %i.bc, i64 %i.dj, i64 %i.dl
-  %3 = zext i32 %.2217 to i64
-  %4 = select i1 %i.dh, i64 48, i64 12
-  %i.dm = add i64 %4, %i.bh
-  %i.dn = add i64 %i.dm, %3
+  %3 = select i1 %i.dh, i64 48, i64 12
+  %4 = zext i32 %.2217 to i64
+  %i.dm = add i64 %i.bh, %3
+  %i.dn = add i64 %i.dm, %4
   %i.do = add i64 %i.dn, %.0.i276
   br label %bb.af
 

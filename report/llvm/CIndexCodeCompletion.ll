@@ -205,7 +205,7 @@ bb.a:
   %i.s = load i32, ptr %i.r, align 8, !tbaa !62   ; 2 uses
   %i.t = zext i32 %i.s to i64                     ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.g, i64 44
-  %i.v = load i32, ptr %i.u, align 4, !tbaa !63   ; 4 uses
+  %i.v = load i32, ptr %i.u, align 4, !tbaa !63   ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
@@ -222,8 +222,10 @@ bb.a:
   store ptr %i.k, ptr %i.d, align 8, !tbaa !25
   store i32 %i.m, ptr %i.e, align 4, !tbaa !37
   store i32 %i.o, ptr %i.f, align 4, !tbaa !37
-  %i.w = and i32 %i.v, 4
+  %i.w = and i32 %i.v, 4                          ; 2 uses
   %i.x = icmp ne i32 %i.w, 0
+  %19 = and i32 %i.v, 8
+  %.not.i.i = icmp eq i32 %19, 0
   %i.y = tail call ptr @getenv(ptr noundef nonnull @.str.7) #24 ; 0 uses
   %.not.i.i.i = icmp eq ptr %i.i, null
   br i1 %.not.i.i.i, label %bb.b, label %_ZN5clang4cxtuL10getASTUnitEP21CXTranslationUnitImpl.exit.i.i
@@ -591,9 +593,12 @@ _ZN4llvm18IntrusiveRefCntPtrIN5clang11FileManagerEED2Ev.exit.i.i: ; preds = %bb.
   store ptr null, ptr %i.cn, align 8, !tbaa !79
   %i.fy = getelementptr inbounds nuw i8, ptr %i.cn, i64 8
   store i32 0, ptr %i.fy, align 8, !tbaa !205
+  %tr.sh.diff.i.i = shl nuw nsw i32 %i.w, 2
+  %20 = select i1 %.not.i.i, i32 44, i32 12
+  %21 = or disjoint i32 %20, %tr.sh.diff.i.i
   %i.fz = shl i32 %i.v, 2
-  %i.ga = and i32 %i.fz, 112
-  %.sroa.0106.0.insert.ext.i.i = xor i32 %i.ga, 44
+  %i.ga = and i32 %i.fz, 64
+  %.sroa.0106.0.insert.ext.i.i = or disjoint i32 %21, %i.ga
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #24
   %i.gb = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i32 %.sroa.0106.0.insert.ext.i.i, ptr %i.gb, align 8

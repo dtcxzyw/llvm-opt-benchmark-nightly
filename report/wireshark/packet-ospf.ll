@@ -204,7 +204,7 @@ bb.a:
   %i.m = alloca i8, align 1                       ; 6 uses
   %i.n = alloca ptr, align 8                      ; 11 uses
   %i.o = alloca i8, align 1                       ; 4 uses
-  %i.p = alloca i32, align 4                      ; 11 uses
+  %i.p = alloca i32, align 4                      ; 12 uses
   %i.q = alloca i32, align 4                      ; 5 uses
   %i.r = alloca i32, align 4                      ; 5 uses
   %i.s = alloca ptr, align 8                      ; 5 uses
@@ -586,7 +586,7 @@ bb.ag:                                            ; preds = %bb.ac
   br label %bb.ah
 
 bb.ah:                                            ; preds = %.loopexit.i.i, %.lr.ph213.i.i
-  %.0196212.i.i = phi i32 [ %i.cr, %.lr.ph213.i.i ], [ %i.nd, %.loopexit.i.i ] ; 22 uses
+  %.0196212.i.i = phi i32 [ %i.cr, %.lr.ph213.i.i ], [ %i.nd, %.loopexit.i.i ] ; 21 uses
   %i.ha = call zeroext i16 @tvb_get_ntohs(ptr noundef %0, i32 noundef %.0196212.i.i) ; 2 uses
   %i.hb = zext i16 %i.ha to i32                   ; 2 uses
   %i.hc = add i32 %.0196212.i.i, 2                ; 4 uses
@@ -637,24 +637,22 @@ bb.ak:                                            ; preds = %bb.aj, %bb.ai
   %i.ii = call ptr @val_to_str_const(i32 noundef %i.ih, ptr noundef @ext_pfx_tlv_route_vals, ptr noundef @.str.777)
   %i.ij = load i32, ptr %i.p, align 4
   %i.ik = icmp eq i32 %i.ij, 0
-  br i1 %i.ik, label %._crit_edge218.i.i, label %bb.al
-
-._crit_edge218.i.i:                               ; preds = %bb.ak
-  %.pre219.i.i = add i32 %.0196212.i.i, 8
-  br label %bb.am
+  br i1 %i.ik, label %bb.am, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak
   %i.il = load ptr, ptr %i.gz, align 8
-  %i.im = add i32 %.0196212.i.i, 8                ; 2 uses
+  %i.im = add i32 %.0196212.i.i, 8
   %i.in = call ptr @tvb_address_to_str(ptr noundef %i.il, ptr noundef %0, i32 noundef 2, i32 noundef %i.im)
   %.pre215.i.i = load i32, ptr %i.p, align 4
   br label %bb.am
 
-bb.am:                                            ; preds = %bb.al, %._crit_edge218.i.i
-  %.pre-phi220.i.i = phi i32 [ %.pre219.i.i, %._crit_edge218.i.i ], [ %i.im, %bb.al ]
-  %5 = phi i32 [ 0, %._crit_edge218.i.i ], [ %.pre215.i.i, %bb.al ]
-  %6 = phi ptr [ @.str.919, %._crit_edge218.i.i ], [ %i.in, %bb.al ]
-  call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.if, ptr noundef @.str.918, ptr noundef %i.ii, ptr noundef %6, i32 noundef %5)
+bb.am:                                            ; preds = %bb.al, %bb.ak
+  %.pre-phi220.i.i = phi i32 [ %.pre215.i.i, %bb.al ], [ 0, %bb.ak ]
+  %5 = phi ptr [ %i.in, %bb.al ], [ @.str.919, %bb.ak ]
+  call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.if, ptr noundef @.str.918, ptr noundef %i.ii, ptr noundef %5, i32 noundef %.pre-phi220.i.i)
+  %6 = load i32, ptr %i.p, align 4
+  %.not203.i.i = icmp eq i32 %6, 0
+  %7 = select i1 %.not203.i.i, i32 8, i32 12
   br label %bb.au
 
 bb.an:                                            ; preds = %bb.ah
@@ -696,12 +694,11 @@ bb.ap:                                            ; preds = %bb.ao, %bb.an
 .thread.i.i:                                      ; preds = %bb.ap
   %i.jn = load ptr, ptr %i.n, align 8
   %i.jo = load i32, ptr %i.q, align 4
-  %.pre216.i.i = add i32 %.0196212.i.i, 12
   br label %bb.as
 
 bb.aq:                                            ; preds = %bb.ap
   %i.jp = load i32, ptr @hf_ospf_v3_address_prefix_ipv4, align 4
-  %i.jq = add i32 %.0196212.i.i, 12               ; 4 uses
+  %i.jq = add i32 %.0196212.i.i, 12               ; 2 uses
   %i.jr = call ptr @proto_tree_add_item(ptr noundef %i.iq, i32 noundef %i.jp, ptr noundef %0, i32 noundef %i.jq, i32 noundef 4, i32 noundef 0) ; 0 uses
   %.pr.i.i = load i32, ptr %i.p, align 4
   %i.js = load ptr, ptr %i.n, align 8             ; 2 uses
@@ -716,12 +713,14 @@ bb.ar:                                            ; preds = %bb.aq
   br label %bb.as
 
 bb.as:                                            ; preds = %bb.ar, %bb.aq, %.thread.i.i
-  %.pre-phi217.i.i = phi i32 [ %.pre216.i.i, %.thread.i.i ], [ %i.jq, %bb.aq ], [ %i.jq, %bb.ar ]
-  %i.jx = phi i32 [ 0, %.thread.i.i ], [ 0, %bb.aq ], [ %.pre.i.i, %bb.ar ]
-  %7 = phi i32 [ %i.jo, %.thread.i.i ], [ %i.jt, %bb.aq ], [ %i.jt, %bb.ar ]
-  %i.jy = phi ptr [ %i.jn, %.thread.i.i ], [ %i.js, %bb.aq ], [ %i.js, %bb.ar ]
-  %8 = phi ptr [ @.str.919, %.thread.i.i ], [ @.str.919, %bb.aq ], [ %i.jw, %bb.ar ]
-  call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.jy, ptr noundef @.str.920, i32 noundef %7, ptr noundef %8, i32 noundef %i.jx)
+  %.pre-phi217.i.i = phi i32 [ %.pre.i.i, %bb.ar ], [ 0, %bb.aq ], [ 0, %.thread.i.i ]
+  %i.jx = phi i32 [ %i.jt, %bb.ar ], [ %i.jt, %bb.aq ], [ %i.jo, %.thread.i.i ]
+  %8 = phi ptr [ %i.js, %bb.ar ], [ %i.js, %bb.aq ], [ %i.jn, %.thread.i.i ]
+  %i.jy = phi ptr [ %i.jw, %bb.ar ], [ @.str.919, %bb.aq ], [ @.str.919, %.thread.i.i ]
+  call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %8, ptr noundef @.str.920, i32 noundef %i.jx, ptr noundef %i.jy, i32 noundef %.pre-phi217.i.i)
+  %9 = load i32, ptr %i.p, align 4
+  %.not201.i.i = icmp eq i32 %9, 0
+  %10 = select i1 %.not201.i.i, i32 12, i32 16
   br label %bb.au
 
 bb.at:                                            ; preds = %bb.ah
@@ -742,12 +741,9 @@ bb.at:                                            ; preds = %bb.ah
   br label %.loopexit.i.i
 
 bb.au:                                            ; preds = %bb.as, %bb.am
-  %.pre-phi217.sink.i.i = phi i32 [ %.pre-phi217.i.i, %bb.as ], [ %.pre-phi220.i.i, %bb.am ]
   %.0195.i.i = phi ptr [ %i.iq, %bb.as ], [ %i.hk, %bb.am ]
-  %9 = load i32, ptr %i.p, align 4
-  %.not201.i.i = icmp eq i32 %9, 0
-  %10 = select i1 %.not201.i.i, i32 0, i32 4
-  %i.kk = add i32 %10, %.pre-phi217.sink.i.i      ; 2 uses
+  %.pn.i.i = phi i32 [ %10, %bb.as ], [ %7, %bb.am ]
+  %i.kk = add i32 %.pn.i.i, %.0196212.i.i         ; 2 uses
   %i.kl = icmp slt i32 %i.kk, %i.hg
   br i1 %i.kl, label %.lr.ph.i.i, label %.loopexit.i.i
 

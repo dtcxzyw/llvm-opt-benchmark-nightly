@@ -204,12 +204,11 @@ bb.av:                                            ; preds = %bb.am, %bb.at, %bb.
   %i.ef = mul i64 %.2186, 3
   %i.eg = sdiv i64 %.2186, 20
   %i.eh = shl nsw i64 %i.eg, 2
+  %5 = add i64 %i.eh, %i.ef
   %i.ei = srem i64 %.2186, 20
   %.not246 = icmp eq i64 %i.ei, 0
-  %i.ej = select i1 %.not246, i64 -2, i64 2
-  %5 = add i64 %i.ef, 29
-  %6 = add i64 %5, %i.eh
-  %i.ek = add i64 %6, %i.ej                       ; 5 uses
+  %i.ej = select i1 %.not246, i64 27, i64 31
+  %i.ek = add i64 %5, %i.ej                       ; 5 uses
   %i.el = icmp slt i64 %i.ce, %i.ek
   br i1 %i.el, label %.backedge, label %bb.aw
 

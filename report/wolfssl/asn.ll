@@ -205,7 +205,7 @@ SetExplicit.exit146:                              ; preds = %bb.v, %bb.w, %bb.x,
   %.not18.i = icmp slt i8 %i.y, 0                 ; 2 uses
   %.lobit = lshr i32 %1, 7
   %i.z = select i1 %.not18.i, i32 11, i32 10
-  %i.aa = add i32 %i.z, %i.k
+  %i.aa = add i32 %i.k, %i.z
   %i.ab = add i32 %i.aa, %.0.i.i.i368
   %i.ac = add i32 %i.ab, %i.v
   %i.ad = add i32 %i.ac, %.0.i.i.i143             ; 15 uses
@@ -608,7 +608,7 @@ bb.e:                                             ; preds = %bb.d
   %.not108.not = icmp eq i8 %3, 0
   %i.p = and i32 %i.m, -1050625
   %i.q = select i1 %.not108.not, i32 2048, i32 1050624
-  %i.r = or disjoint i32 %i.q, %i.p
+  %i.r = or disjoint i32 %i.p, %i.q
   store i32 %i.r, ptr %i.l, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #24
   store i16 0, ptr %i.k, align 2, !tbaa !34
@@ -702,7 +702,7 @@ bb.j:                                             ; preds = %bb.i
   %.not107.not = icmp eq i8 %3, 0
   %i.aw = and i32 %i.at, -262657
   %i.ax = select i1 %.not107.not, i32 512, i32 262656
-  %i.ay = or disjoint i32 %i.ax, %i.aw
+  %i.ay = or disjoint i32 %i.aw, %i.ax
   store i32 %i.ay, ptr %i.as, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #24
@@ -752,7 +752,7 @@ bb.m:                                             ; preds = %bb.l
   %.not105.not = icmp eq i8 %3, 0                 ; 2 uses
   %i.bs = and i32 %i.bp, -525313
   %i.bt = select i1 %.not105.not, i32 1024, i32 525312
-  %i.bu = or disjoint i32 %i.bt, %i.bs
+  %i.bu = or disjoint i32 %i.bs, %i.bt
   store i32 %i.bu, ptr %i.bo, align 8
   br i1 %.not105.not, label %bb.n, label %bb.de
 
@@ -771,10 +771,9 @@ bb.o:                                             ; preds = %bb.c
 
 bb.p:                                             ; preds = %bb.o
   %.not104.not = icmp eq i8 %3, 0
-  %12 = select i1 %.not104.not, i32 0, i32 4194304
   %i.cb = and i32 %i.by, -4227073
-  %13 = or disjoint i32 %i.cb, %12                ; 2 uses
-  %i.cc = or disjoint i32 %13, 32768
+  %12 = select i1 %.not104.not, i32 32768, i32 4227072
+  %i.cc = or disjoint i32 %i.cb, %12              ; 2 uses
   store i32 %i.cc, ptr %i.bx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #24
   %.not.i.i = icmp eq i32 %1, 0
@@ -920,7 +919,7 @@ GetASN_Sequence.exit.i:                           ; preds = %bb.x
   br i1 %.not.i, label %DecodeAltNames.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %GetASN_Sequence.exit.i
-  %i.ef = or i32 %13, 32832
+  %i.ef = or i32 %i.cc, 64
   store i32 %i.ef, ptr %i.bx, align 8
   %i.eg = getelementptr inbounds nuw i8, ptr %9, i64 32
   %i.eh = getelementptr inbounds nuw i8, ptr %9, i64 8
@@ -1323,7 +1322,7 @@ bb.bj:                                            ; preds = %bb.bi
   %.not102.not = icmp eq i8 %3, 0                 ; 2 uses
   %i.ll = and i32 %i.li, -8388613
   %i.lm = select i1 %.not102.not, i32 4, i32 8388612
-  %i.ln = or disjoint i32 %i.lm, %i.ll
+  %i.ln = or disjoint i32 %i.ll, %i.lm
   store i32 %i.ln, ptr %i.lh, align 8
   br i1 %.not102.not, label %bb.bk, label %bb.de
 
@@ -1344,7 +1343,7 @@ bb.bm:                                            ; preds = %bb.bl
   %.not100.not = icmp eq i8 %3, 0                 ; 2 uses
   %i.lu = and i32 %i.lr, -67108867
   %i.lv = select i1 %.not100.not, i32 2, i32 67108866
-  %i.lw = or disjoint i32 %i.lv, %i.lu
+  %i.lw = or disjoint i32 %i.lu, %i.lv
   store i32 %i.lw, ptr %i.lq, align 8
   br i1 %.not100.not, label %bb.bn, label %bb.de
 
@@ -1370,7 +1369,7 @@ bb.bq:                                            ; preds = %bb.bp
   %.not98.not = icmp eq i8 %3, 0
   %i.md = and i32 %i.ma, -134217857
   %i.me = select i1 %.not98.not, i32 128, i32 134217856
-  %i.mf = or disjoint i32 %i.me, %i.md
+  %i.mf = or disjoint i32 %i.md, %i.me
   store i32 %i.mf, ptr %i.lz, align 8
   %i.mg = getelementptr inbounds nuw i8, ptr %4, i64 858 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #24
@@ -1428,7 +1427,7 @@ bb.bu:                                            ; preds = %bb.bt
   %.not97.not = icmp eq i8 %3, 0
   %i.na = and i32 %i.mx, -268435713
   %i.nb = select i1 %.not97.not, i32 256, i32 268435712
-  %i.nc = or disjoint i32 %i.nb, %i.na
+  %i.nc = or disjoint i32 %i.na, %i.nb
   store i32 %i.nc, ptr %i.mw, align 8
   %i.nd = getelementptr inbounds nuw i8, ptr %4, i64 860
   %i.ne = tail call range(i32 -192, 1) i32 @DecodeExtKeyUsage(ptr noundef %0, i32 noundef %1, ptr poison, ptr poison, ptr poison, ptr noundef nonnull %i.nd, ptr poison)
@@ -1450,7 +1449,7 @@ bb.bw:                                            ; preds = %bb.bv
   %.not96.not = icmp eq i8 %3, 0
   %i.nl = and i32 %i.nh, -16777225
   %i.nm = select i1 %.not96.not, i32 8, i32 16777224
-  %i.nn = or disjoint i32 %i.nm, %i.nl
+  %i.nn = or disjoint i32 %i.nl, %i.nm
   store i32 %i.nn, ptr %i.ng, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #24
@@ -1562,7 +1561,7 @@ bb.ci:                                            ; preds = %bb.ch
   %.not94.not = icmp eq i8 %3, 0
   %i.pc = and i32 %i.oz, -2101249
   %i.pd = select i1 %.not94.not, i32 4096, i32 2101248
-  %i.pe = or disjoint i32 %i.pd, %i.pc            ; 2 uses
+  %i.pe = or disjoint i32 %i.pc, %i.pd            ; 2 uses
   store i32 %i.pe, ptr %i.oy, align 8
   %.not69.i.i.i = icmp eq ptr %0, null
   %i.pf = icmp eq i32 %1, 0
