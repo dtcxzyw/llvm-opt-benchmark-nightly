@@ -34,7 +34,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define dso_local noalias noundef ptr @parse_filter(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1, ptr nofree noundef captures(none) initializes((0, 1040)) %2, ptr nofree noundef writeonly captures(none) %3, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %4) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [256 x i8], align 16              ; 5 uses
+  %i.a = alloca [256 x i8], align 16              ; 6 uses
   %i.b = alloca [16 x i8], align 16               ; 43 uses
   %i.c = alloca [16 x i8], align 16               ; 50 uses
   %i.d = alloca [16 x i8], align 16               ; 19 uses
@@ -146,11 +146,11 @@ bb.g:                                             ; preds = %bb.e
 bb.h:                                             ; preds = %.preheader386, %bb.m
   %indvars.iv = phi i64 [ 0, %.preheader386 ], [ %indvars.iv.next, %bb.m ] ; 3 uses
   %.2430 = phi i32 [ 0, %.preheader386 ], [ %.3, %bb.m ] ; 3 uses
-  %.0285428 = phi i32 [ 0, %.preheader386 ], [ %i.ah, %bb.m ] ; 2 uses
+  %.0285428 = phi i32 [ 0, %.preheader386 ], [ %i.ah, %bb.m ] ; 3 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 %indvars.iv
   %i.y = load i8, ptr %i.x, align 1, !tbaa !10    ; 2 uses
-  %5 = sext i32 %.0285428 to i64
-  %i.z = getelementptr inbounds i8, ptr %i.a, i64 %5 ; 3 uses
+  %5 = zext nneg i32 %.0285428 to i64
+  %i.z = getelementptr inbounds nuw i8, ptr %i.a, i64 %5 ; 2 uses
   store i8 %i.y, ptr %i.z, align 1, !tbaa !10
   %i.aa = icmp eq i8 %i.y, 44                     ; 2 uses
   %i.ab = icmp eq i64 %indvars.iv, %i.w
@@ -165,7 +165,9 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.l
 
 bb.k:                                             ; preds = %bb.i
-  %i.ac = getelementptr i8, ptr %i.z, i64 1
+  %6 = zext nneg i32 %.0285428 to i64
+  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 %6
+  %i.ac = getelementptr inbounds nuw i8, ptr %7, i64 1
   store i8 0, ptr %i.ac, align 1, !tbaa !10
   br label %bb.l
 
@@ -568,7 +570,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: nounwind uwtable
 define dso_local noalias noundef ptr @parse_layout(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1, ptr nofree noundef writeonly captures(none) %2, ptr nofree noundef writeonly captures(none) %3) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [256 x i8], align 16              ; 6 uses
+  %i.a = alloca [256 x i8], align 16              ; 7 uses
   %i.b = alloca [10 x i8], align 1                ; 12 uses
   %i.c = alloca [10 x i8], align 1                ; 14 uses
   %i.d = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #13 ; 11 uses
@@ -686,12 +688,12 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %.preheader145, %bb.j
   %indvars.iv162 = phi i64 [ 0, %.preheader145 ], [ %indvars.iv.next163, %bb.j ] ; 3 uses
-  %.0121154 = phi i32 [ 0, %.preheader145 ], [ %i.ax, %bb.j ] ; 2 uses
+  %.0121154 = phi i32 [ 0, %.preheader145 ], [ %i.ax, %bb.j ] ; 3 uses
   %.2125153 = phi i32 [ 0, %.preheader145 ], [ %.3126, %bb.j ] ; 3 uses
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 %indvars.iv162
   %i.ao = load i8, ptr %i.an, align 1, !tbaa !10  ; 2 uses
-  %4 = sext i32 %.0121154 to i64
-  %i.ap = getelementptr inbounds i8, ptr %i.a, i64 %4 ; 3 uses
+  %4 = zext nneg i32 %.0121154 to i64
+  %i.ap = getelementptr inbounds nuw i8, ptr %i.a, i64 %4 ; 2 uses
   store i8 %i.ao, ptr %i.ap, align 1, !tbaa !10
   %i.aq = icmp eq i8 %i.ao, 44                    ; 2 uses
   %i.ar = icmp eq i64 %indvars.iv162, %i.am
@@ -706,7 +708,9 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.f
-  %i.as = getelementptr i8, ptr %i.ap, i64 1
+  %5 = zext nneg i32 %.0121154 to i64
+  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 %5
+  %i.as = getelementptr inbounds nuw i8, ptr %6, i64 1
   store i8 0, ptr %i.as, align 1, !tbaa !10
   br label %bb.i
 
@@ -852,10 +856,10 @@ bb.t:                                             ; preds = %.lr.ph160, %bb.ag
   %.1130157 = phi i32 [ %i.de, %.lr.ph160 ], [ %i.er, %bb.ag ]
   %i.dn = getelementptr inbounds nuw i8, ptr %0, i64 %i.dm
   %i.do = load i8, ptr %i.dn, align 1, !tbaa !10  ; 4 uses
-  %5 = sext i32 %.2158 to i64
-  %i.dp = getelementptr inbounds i8, ptr %i.b, i64 %5 ; 2 uses
+  %7 = zext nneg i32 %.2158 to i64
+  %i.dp = getelementptr inbounds nuw i8, ptr %i.b, i64 %7 ; 2 uses
   store i8 %i.do, ptr %i.dp, align 1, !tbaa !10
-  %i.dq = add nsw i32 %.2158, 1                   ; 3 uses
+  %i.dq = add nuw nsw i32 %.2158, 1               ; 3 uses
   %i.dr = load ptr, ptr %i.di, align 8, !tbaa !20
   %i.ds = sext i8 %i.do to i64
   %i.dt = getelementptr inbounds [2 x i8], ptr %i.dr, i64 %i.ds
@@ -891,8 +895,8 @@ bb.w:                                             ; preds = %bb.v
 bb.x:                                             ; preds = %bb.w
   store i8 0, ptr %i.dp, align 1, !tbaa !10
   %i.dz = call i64 @__isoc23_strtoull(ptr noundef nonnull %i.b, ptr noundef null, i32 noundef 0) #14 ; 2 uses
-  %6 = sext i32 %.0159 to i64
-  %i.ea = getelementptr inbounds [8 x i8], ptr %i.dk, i64 %6
+  %8 = zext nneg i32 %.0159 to i64
+  %i.ea = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %8
   store i64 %i.dz, ptr %i.ea, align 8, !tbaa !43
   %i.eb = icmp eq i64 %i.dz, 0
   br i1 %i.eb, label %bb.y, label %bb.z
@@ -904,15 +908,15 @@ bb.y:                                             ; preds = %bb.x
   unreachable
 
 bb.z:                                             ; preds = %bb.x
-  %i.ec = add nsw i32 %.0159, 1
+  %i.ec = add nuw nsw i32 %.0159, 1
   br label %bb.ag
 
 bb.aa:                                            ; preds = %bb.w
   br i1 %i.dy, label %bb.ab, label %bb.ag
 
 bb.ab:                                            ; preds = %bb.aa
-  %7 = sext i32 %i.dq to i64
-  %i.ed = getelementptr inbounds i8, ptr %i.b, i64 %7
+  %9 = zext nneg i32 %i.dq to i64
+  %i.ed = getelementptr inbounds nuw i8, ptr %i.b, i64 %9
   store i8 0, ptr %i.ed, align 1, !tbaa !10
   %i.ee = load i32, ptr %i.b, align 1
   %i.ef = xor i32 %i.ee, 1162760014
@@ -931,8 +935,8 @@ bb.ac:                                            ; preds = %bb.ab
 
 bb.ad:                                            ; preds = %bb.ab
   %i.en = call i64 @__isoc23_strtoull(ptr noundef nonnull %i.b, ptr noundef null, i32 noundef 0) #14 ; 2 uses
-  %8 = sext i32 %.0159 to i64
-  %i.eo = getelementptr inbounds [8 x i8], ptr %i.dk, i64 %8
+  %10 = zext nneg i32 %.0159 to i64
+  %i.eo = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %10
   store i64 %i.en, ptr %i.eo, align 8, !tbaa !43
   %i.ep = icmp eq i64 %i.en, 0
   br i1 %i.ep, label %bb.ae, label %bb.af
@@ -944,7 +948,7 @@ bb.ae:                                            ; preds = %bb.ad
   unreachable
 
 bb.af:                                            ; preds = %bb.ad
-  %i.eq = add nsw i32 %.0159, 1
+  %i.eq = add nuw nsw i32 %.0159, 1
   store i32 %i.eq, ptr %i.dl, align 8, !tbaa !44
   br label %bb.ag
 

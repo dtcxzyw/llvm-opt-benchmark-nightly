@@ -204,9 +204,9 @@ sub_0:                                            ; preds = %bb.a, %bb.i
   %.01962315 = phi i32 [ %.1197, %bb.i ], [ 256, %bb.a ] ; 6 uses
   %.01982314 = phi i32 [ %.1199, %bb.i ], [ 100, %bb.a ] ; 6 uses
   %.02002313 = phi i32 [ %.1201, %bb.i ], [ 0, %bb.a ] ; 6 uses
-  %.02022312 = phi i32 [ %i.cj, %bb.i ], [ 1, %bb.a ] ; 8 uses
-  %85 = sext i32 %.02022312 to i64
-  %i.h = getelementptr inbounds [8 x i8], ptr %1, i64 %85 ; 2 uses
+  %.02022312 = phi i32 [ %i.cj, %bb.i ], [ 1, %bb.a ] ; 9 uses
+  %85 = zext nneg i32 %.02022312 to i64
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %85
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !94   ; 16 uses
   %i.j = load i8, ptr %i.i, align 1
   %.not2333 = icmp eq i8 %i.j, 45
@@ -271,7 +271,7 @@ sub_12045:                                        ; preds = %.tail2038, %sub_120
   br i1 %i.ak, label %bb.c, label %sub_12050
 
 bb.c:                                             ; preds = %.tail2043
-  %i.al = add nsw i32 %.02022312, 2               ; 3 uses
+  %i.al = add nuw nsw i32 %.02022312, 2           ; 3 uses
   %i.am = icmp slt i32 %0, %i.al
   br i1 %i.am, label %bb.d, label %bb.e
 
@@ -286,12 +286,14 @@ bb.d:                                             ; preds = %bb.c
   br label %.thread
 
 bb.e:                                             ; preds = %bb.c
-  %i.au = getelementptr i8, ptr %i.h, i64 8
+  %86 = zext nneg i32 %.02022312 to i64
+  %87 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %86
+  %i.au = getelementptr inbounds nuw i8, ptr %87, i64 8
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !94
   %i.aw = tail call i64 @__isoc23_strtol(ptr noundef nonnull %i.av, ptr noundef null, i32 noundef 10) #21, !inline_history !68
   %i.ax = trunc i64 %i.aw to i32
-  %86 = sext i32 %i.al to i64
-  %i.ay = getelementptr inbounds [8 x i8], ptr %1, i64 %86
+  %88 = zext nneg i32 %i.al to i64
+  %i.ay = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %88
   %i.az = load ptr, ptr %i.ay, align 8, !tbaa !94
   %i.ba = tail call i64 @__isoc23_strtol(ptr noundef nonnull %i.az, ptr noundef null, i32 noundef 10) #21, !inline_history !68
   %i.bb = trunc i64 %i.ba to i32
@@ -310,9 +312,9 @@ sub_12050:                                        ; preds = %.tail2043, %sub_120
   br i1 %i.bg, label %bb.f, label %sub_12055
 
 bb.f:                                             ; preds = %.tail2048
-  %i.bh = add nsw i32 %.02022312, 1               ; 2 uses
-  %87 = sext i32 %i.bh to i64
-  %i.bi = getelementptr inbounds [8 x i8], ptr %1, i64 %87
+  %i.bh = add nuw nsw i32 %.02022312, 1           ; 2 uses
+  %89 = zext nneg i32 %i.bh to i64
+  %i.bi = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %89
   %i.bj = load ptr, ptr %i.bi, align 8, !tbaa !94
   %i.bk = tail call i64 @__isoc23_strtol(ptr noundef nonnull %i.bj, ptr noundef null, i32 noundef 10) #21, !inline_history !68
   %i.bl = trunc i64 %i.bk to i32
@@ -331,9 +333,9 @@ sub_12055:                                        ; preds = %.tail2048, %sub_120
   br i1 %i.bq, label %bb.g, label %sub_12060
 
 bb.g:                                             ; preds = %.tail2053
-  %i.br = add nsw i32 %.02022312, 1               ; 2 uses
-  %88 = sext i32 %i.br to i64
-  %i.bs = getelementptr inbounds [8 x i8], ptr %1, i64 %88
+  %i.br = add nuw nsw i32 %.02022312, 1           ; 2 uses
+  %90 = zext nneg i32 %i.br to i64
+  %i.bs = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %90
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !94
   %i.bu = tail call i64 @__isoc23_strtol(ptr noundef nonnull %i.bt, ptr noundef null, i32 noundef 10) #21, !inline_history !68
   %i.bv = trunc i64 %i.bu to i32
@@ -375,7 +377,7 @@ bb.i:                                             ; preds = %.tail2058.thread, %
   %.1191 = phi i1 [ %.01902318, %.tail2058 ], [ %.01902318, %.tail ], [ %.01902318, %bb.e ], [ %.01902318, %bb.f ], [ %.01902318, %bb.g ], [ true, %.tail2033 ], [ %.01902318, %.tail2058.thread ] ; 6 uses
   %.1189 = phi i1 [ %.01882319, %.tail2058 ], [ true, %.tail ], [ %.01882319, %bb.e ], [ %.01882319, %bb.f ], [ %.01882319, %bb.g ], [ %.01882319, %.tail2033 ], [ %.01882319, %.tail2058.thread ] ; 6 uses
   %.1185 = phi ptr [ %.01842320, %.tail2058 ], [ %.01842320, %.tail ], [ %.01842320, %bb.e ], [ %.01842320, %bb.f ], [ %.01842320, %bb.g ], [ %.01842320, %.tail2033 ], [ %i.i, %.tail2058.thread ] ; 3 uses
-  %i.cj = add nsw i32 %.1203, 1                   ; 2 uses
+  %i.cj = add nuw nsw i32 %.1203, 1               ; 2 uses
   %.not281 = icmp slt i32 %i.cj, %0
   br i1 %.not281, label %sub_0, label %._crit_edge, !llvm.loop !69
 
@@ -778,7 +780,7 @@ _ZNSt6vectorI5RgbazSaIS0_EE17_M_realloc_insertIJRKS0_EEEvN9__gnu_cxx17__normal_i
   br label %_ZNSt6vectorI5RgbazSaIS0_EE9push_backERKS0_.exit
 
 _ZNSt6vectorI5RgbazSaIS0_EE9push_backERKS0_.exit: ; preds = %_ZNSt6vectorI5RgbazSaIS0_EE17_M_realloc_insertIJRKS0_EEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_.exit.i, %bb.bb, %bb.l
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.jt = add nuw nsw i32 %.078, 1                ; 2 uses
   %exitcond.not = icmp eq i32 %i.jt, %1
   br i1 %exitcond.not, label %._crit_edge, label %bb.l, !llvm.loop !135
@@ -1181,7 +1183,7 @@ _ZNSt6vectorI5RgbazSaIS0_EE17_M_realloc_insertIJRKS0_EEEvN9__gnu_cxx17__normal_i
   br label %_ZNSt6vectorI5RgbazSaIS0_EE9push_backERKS0_.exit
 
 _ZNSt6vectorI5RgbazSaIS0_EE9push_backERKS0_.exit: ; preds = %_ZNSt6vectorI5RgbazSaIS0_EE17_M_realloc_insertIJRKS0_EEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_.exit.i, %bb.ba, %bb.l
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.je = add nuw nsw i32 %.076, 1                ; 2 uses
   %exitcond.not = icmp eq i32 %i.je, %1
   br i1 %exitcond.not, label %._crit_edge, label %bb.l, !llvm.loop !137
@@ -1584,7 +1586,7 @@ bb.g:                                             ; preds = %_ZNK9__gnu_cxx5__op
   %.021.i.i = phi i64 [ %.1.i, %.lr.ph.i.i ], [ %.0922.i.i, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclINS_17__normal_iteratorIP5RgbazSt6vectorIS4_SaIS4_EEEES4_EEbT_RT0_.exit.thread.i.i ] ; 4 uses
   %.0922.in.i.i = add nsw i64 %.021.i.i, -1
   %.0922.i.i = sdiv i64 %.0922.in.i.i, 2          ; 4 uses
-  %i.av = getelementptr inbounds [32 x i8], ptr %0, i64 %.0922.i.i ; 3 uses
+  %i.av = getelementptr inbounds nuw [32 x i8], ptr %0, i64 %.0922.i.i ; 3 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 8
   %i.ax = load i16, ptr %i.aw, align 2, !tbaa !59
   %i.ay = load ptr, ptr @imath_half_to_float_table, align 8, !tbaa !61 ; 2 uses
@@ -1607,14 +1609,14 @@ _ZNK9__gnu_cxx5__ops14_Iter_less_valclINS_17__normal_iteratorIP5RgbazSt6vectorIS
   br i1 %i.bi, label %_ZNK9__gnu_cxx5__ops14_Iter_less_valclINS_17__normal_iteratorIP5RgbazSt6vectorIS4_SaIS4_EEEES4_EEbT_RT0_.exit.thread.i.i, label %_ZSt13__adjust_heapIN9__gnu_cxx17__normal_iteratorIP5RgbazSt6vectorIS2_SaIS2_EEEElS2_NS0_5__ops15_Iter_less_iterEEvT_T0_SB_T1_T2_.exit
 
 _ZNK9__gnu_cxx5__ops14_Iter_less_valclINS_17__normal_iteratorIP5RgbazSt6vectorIS4_SaIS4_EEEES4_EEbT_RT0_.exit.thread.i.i: ; preds = %_ZNK9__gnu_cxx5__ops14_Iter_less_valclINS_17__normal_iteratorIP5RgbazSt6vectorIS4_SaIS4_EEEES4_EEbT_RT0_.exit.i.i, %bb.g
-  %i.bj = getelementptr inbounds [32 x i8], ptr %0, i64 %.021.i.i
+  %i.bj = getelementptr inbounds nuw [32 x i8], ptr %0, i64 %.021.i.i
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(32) %i.bj, ptr noundef nonnull align 4 dereferenceable(32) %i.av, i64 32, i1 false), !tbaa.struct !67
   %i.bk = icmp sgt i64 %.0922.i.i, %.07
   br i1 %i.bk, label %bb.g, label %_ZSt13__adjust_heapIN9__gnu_cxx17__normal_iteratorIP5RgbazSt6vectorIS2_SaIS2_EEEElS2_NS0_5__ops15_Iter_less_iterEEvT_T0_SB_T1_T2_.exit, !llvm.loop !4
 
 _ZSt13__adjust_heapIN9__gnu_cxx17__normal_iteratorIP5RgbazSt6vectorIS2_SaIS2_EEEElS2_NS0_5__ops15_Iter_less_iterEEvT_T0_SB_T1_T2_.exit: ; preds = %bb.h, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclINS_17__normal_iteratorIP5RgbazSt6vectorIS4_SaIS4_EEEES4_EEbT_RT0_.exit.i.i, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclINS_17__normal_iteratorIP5RgbazSt6vectorIS4_SaIS4_EEEES4_EEbT_RT0_.exit.thread.i.i, %bb.f
   %.0.lcssa.i.i = phi i64 [ %.1.i, %bb.f ], [ %.021.i.i, %bb.h ], [ %.0922.i.i, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclINS_17__normal_iteratorIP5RgbazSt6vectorIS4_SaIS4_EEEES4_EEbT_RT0_.exit.thread.i.i ], [ %.021.i.i, %_ZNK9__gnu_cxx5__ops14_Iter_less_valclINS_17__normal_iteratorIP5RgbazSt6vectorIS4_SaIS4_EEEES4_EEbT_RT0_.exit.i.i ]
-  %i.bl = getelementptr inbounds [32 x i8], ptr %0, i64 %.0.lcssa.i.i ; 4 uses
+  %i.bl = getelementptr inbounds nuw [32 x i8], ptr %0, i64 %.0.lcssa.i.i ; 4 uses
   store i64 %.sroa.016.0.copyload, ptr %i.bl, align 4, !tbaa !62
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bl, i64 8
   store i16 %.sroa.417.0.copyload, ptr %.sroa.4.0..sroa_idx.i, align 4, !tbaa !62

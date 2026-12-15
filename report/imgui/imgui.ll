@@ -205,7 +205,7 @@ bb.a:
 declare noundef ptr @memchr(ptr noundef, i32 noundef, i64 noundef) local_unnamed_addr #7
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i32 @_Z9ImStrlenWPKt(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #17 {
+define noundef range(i32 0, -2147483648) i32 @_Z9ImStrlenWPKt(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #17 {
 bb.a:
   %i.a = load i16, ptr %0, align 2, !tbaa !259
   %.not3 = icmp eq i16 %i.a, 0
@@ -608,7 +608,7 @@ bb.f:                                             ; preds = %bb.e, %.critedge
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define noundef i32 @_Z24ImTextCountCharsFromUtf8PKcS0_(ptr nofree noundef readonly captures(address) %0, ptr nofree noundef readnone captures(address) %1) local_unnamed_addr #23 {
+define noundef range(i32 0, -2147483648) i32 @_Z24ImTextCountCharsFromUtf8PKcS0_(ptr nofree noundef readonly captures(address) %0, ptr nofree noundef readnone captures(address) %1) local_unnamed_addr #23 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 6 uses
   %.not = icmp eq ptr %1, null                    ; 2 uses
@@ -924,7 +924,7 @@ bb.r:                                             ; preds = %_ZL23ImTextCharToUt
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i32 @_Z27ImTextCountUtf8BytesFromStrPKtS0_(ptr nofree noundef readonly captures(address) %0, ptr nofree noundef readnone captures(address) %1) local_unnamed_addr #17 {
+define noundef range(i32 0, -2147483648) i32 @_Z27ImTextCountUtf8BytesFromStrPKtS0_(ptr nofree noundef readonly captures(address) %0, ptr nofree noundef readnone captures(address) %1) local_unnamed_addr #17 {
 bb.a:
   %.not = icmp eq ptr %1, null                    ; 2 uses
   %i.a = icmp ult ptr %0, %1
@@ -1047,7 +1047,7 @@ bb.b:                                             ; preds = %bb.a, %_Z31ImTextFi
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define noundef i32 @_Z16ImTextCountLinesPKcS0_(ptr noundef %0, ptr noundef %1) local_unnamed_addr #24 {
+define noundef range(i32 0, -2147483648) i32 @_Z16ImTextCountLinesPKcS0_(ptr noundef %0, ptr noundef %1) local_unnamed_addr #24 {
 bb.a:
   %i.a = icmp eq ptr %1, null
   br i1 %i.a, label %bb.b, label %bb.c
@@ -1450,7 +1450,7 @@ bb.h:                                             ; preds = %.critedge2
   br i1 %.not21, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.ag = add nsw i32 %i.q, 1                     ; 2 uses
+  %i.ag = add nuw nsw i32 %i.q, 1                 ; 2 uses
   store i32 %i.ag, ptr %i.k, align 8, !tbaa !276
   br label %bb.j
 
@@ -1853,9 +1853,9 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   %i.gg = add nsw i32 %.090, -512
   %i.gh = and i32 %.090, 31
   %i.gi = shl nuw i32 1, %i.gh
-  %2 = ashr i32 %i.gg, 5
-  %3 = sext i32 %2 to i64
-  %i.gj = getelementptr inbounds [4 x i8], ptr %i.dw, i64 %3 ; 2 uses
+  %2 = lshr i32 %i.gg, 5
+  %3 = zext nneg i32 %2 to i64
+  %i.gj = getelementptr inbounds nuw [4 x i8], ptr %i.dw, i64 %3 ; 2 uses
   %i.gk = load i32, ptr %i.gj, align 4, !tbaa !241
   %i.gl = or i32 %i.gk, %i.gi
   store i32 %i.gl, ptr %i.gj, align 4, !tbaa !241
@@ -2258,8 +2258,8 @@ bb.eh:                                            ; preds = %bb.eg, %_ZN5ImGui15
 bb.ei:                                            ; preds = %bb.ek, %.preheader.i
   %indvars.iv100.i = phi i64 [ 512, %.preheader.i ], [ %indvars.iv.next101.i, %bb.ek ] ; 2 uses
   %i.ain = add nsw i64 %indvars.iv100.i, -512     ; 2 uses
-  %i.aio = getelementptr inbounds [16 x i8], ptr %i.acr, i64 %i.ain
-  %i.aip = getelementptr inbounds [12 x i8], ptr %i.acs, i64 %i.ain ; 4 uses
+  %i.aio = getelementptr inbounds nuw [16 x i8], ptr %i.acr, i64 %i.ain
+  %i.aip = getelementptr inbounds nuw [12 x i8], ptr %i.acs, i64 %i.ain ; 4 uses
   %i.aiq = getelementptr inbounds nuw i8, ptr %i.aip, i64 4 ; 2 uses
   %i.air = load i32, ptr %i.aiq, align 4, !tbaa !529
   store i32 %i.air, ptr %i.aip, align 4, !tbaa !530
@@ -2662,7 +2662,7 @@ bb.at:                                            ; preds = %bb.as
 
 .preheader164.split:                              ; preds = %.preheader164, %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit.thread
   %i.ld = phi i32 [ %i.pc, %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit.thread ], [ %i.lb, %.preheader164 ] ; 2 uses
-  %.0120175 = phi i32 [ %i.pd, %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit.thread ], [ 0, %.preheader164 ] ; 11 uses
+  %.0120175 = phi i32 [ %i.pd, %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit.thread ], [ 0, %.preheader164 ] ; 13 uses
   %i.le = icmp sgt i32 %i.ld, 0
   br i1 %i.le, label %.lr.ph.i, label %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit.thread
 
@@ -2677,8 +2677,10 @@ bb.at:                                            ; preds = %bb.as
   br i1 %or.cond, label %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit.thread, label %.preheader163.preheader
 
 .preheader163.preheader:                          ; preds = %._crit_edge.loopexit.i
-  %exitcond.not244 = icmp eq i32 %.0120175, 65535
-  br i1 %exitcond.not244, label %.critedge, label %.lr.ph247
+  %umax = call i32 @llvm.umax.i32(i32 %.0120175, i32 65535) ; 3 uses
+  %.0119245 = add i32 %.0120175, 1                ; 2 uses
+  %exitcond.not246 = icmp ugt i32 %.0120175, 65534
+  br i1 %exitcond.not246, label %.critedge, label %.lr.ph247
 
 bb.au:                                            ; preds = %bb.aw, %.lr.ph.i
   %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.aw ] ; 3 uses
@@ -2714,18 +2716,21 @@ bb.aw:                                            ; preds = %bb.av, %bb.au
   br i1 %i.lx, label %bb.au, label %._crit_edge.loopexit.i, !llvm.loop !1671
 
 .preheader163:                                    ; preds = %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit155
-  %exitcond.not = icmp eq i32 %.0119246, 65535
+  %.0119 = add i32 %.0119250, 1                   ; 2 uses
+  %exitcond.not = icmp eq i32 %.0119250, %umax
   br i1 %exitcond.not, label %.critedge, label %.lr.ph247, !llvm.loop !1672
 
 .lr.ph247:                                        ; preds = %.preheader163.preheader, %.preheader163
+  %.0119250 = phi i32 [ %.0119, %.preheader163 ], [ %.0119245, %.preheader163.preheader ] ; 5 uses
+  %.0119.in248 = phi i32 [ %.0119250, %.preheader163 ], [ %.0120175, %.preheader163.preheader ]
   %.0119.in245 = phi i32 [ %.0119246, %.preheader163 ], [ %.0120175, %.preheader163.preheader ] ; 2 uses
   %i.ly = phi i32 [ %i.mu, %.preheader163 ], [ %i.lv, %.preheader163.preheader ] ; 2 uses
-  %.0119246 = add nuw nsw i32 %.0119.in245, 1     ; 5 uses
+  %.0119246 = add i32 %.0119.in245, 1             ; 2 uses
   %i.lz = icmp sgt i32 %i.ly, 0
   br i1 %i.lz, label %.lr.ph.i146, label %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit155
 
 .lr.ph.i146:                                      ; preds = %.lr.ph247
-  %i.ma = trunc nuw i32 %.0119246 to i16
+  %i.ma = trunc nuw i32 %.0119250 to i16
   br label %bb.ax
 
 ._crit_edge.loopexit.i154:                        ; preds = %bb.az
@@ -2776,8 +2781,9 @@ _ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit155..critedge_crit_e
   br label %.critedge, !llvm.loop !1672
 
 .critedge:                                        ; preds = %.preheader163, %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit155..critedge_crit_edge, %.preheader163.preheader
-  %.0119.in.lcssa.a = phi i32 [ %.0120175, %.preheader163.preheader ], [ %.0119.in245, %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit155..critedge_crit_edge ], [ %.0119246, %.preheader163 ] ; 5 uses
-  %.0119.lcssa.a = phi i32 [ 65536, %.preheader163.preheader ], [ %.0119246, %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit155..critedge_crit_edge ], [ 65536, %.preheader163 ]
+  %.0119.in.lcssa.a = phi i32 [ %.0120175, %.preheader163.preheader ], [ %.0119.in245, %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit155..critedge_crit_edge ], [ %.0119246, %.preheader163 ]
+  %.0119.lcssa = phi i32 [ %.0119245, %.preheader163.preheader ], [ %.0119250, %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit155..critedge_crit_edge ], [ %.0119, %.preheader163 ]
+  %.0119.lcssa.a = phi i32 [ %umax, %.preheader163.preheader ], [ %.0119.in248, %_ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit155..critedge_crit_edge ], [ %umax, %.preheader163 ] ; 3 uses
   %i.mw = call noundef zeroext i1 @_ZN5ImGui15TableNextColumnEv()
   br i1 %i.mw, label %.lr.ph.i156, label %bb.bf
 
@@ -2793,16 +2799,15 @@ _ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit155..critedge_crit_e
 _Z14ImCountSetBitsj.exit:                         ; preds = %.lr.ph.i156
   %i.na = zext nneg i32 %.0120175 to i64
   %i.nb = inttoptr i64 %i.na to ptr
-  %i.nc = sub nuw nsw i32 %.0119.lcssa.a, %.0120175
-  %i.nd = call noundef zeroext i1 (ptr, ptr, ...) @_ZN5ImGui8TreeNodeEPKvPKcz(ptr noundef %i.nb, ptr noundef nonnull @.str.475, i32 noundef %.0120175, i32 noundef %.0119.in.lcssa.a, i32 noundef %i.nc, i32 noundef %i.mz)
+  %i.nc = sub nuw nsw i32 %.0119.lcssa, %.0120175
+  %i.nd = call noundef zeroext i1 (ptr, ptr, ...) @_ZN5ImGui8TreeNodeEPKvPKcz(ptr noundef %i.nb, ptr noundef nonnull @.str.475, i32 noundef %.0120175, i32 noundef %.0119.lcssa.a, i32 noundef %i.nc, i32 noundef %i.mz)
   br i1 %i.nd, label %bb.ba, label %bb.bf
 
 bb.ba:                                            ; preds = %_Z14ImCountSetBitsj.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #40
-  %.not128167 = icmp samesign ugt i32 %.0120175, %.0119.in.lcssa.a
-  br i1 %.not128167, label %._crit_edge171, label %.lr.ph170
+  br label %.lr.ph170
 
-._crit_edge171:                                   ; preds = %_Z16ImTextCharToUtf8Pcj.exit159, %bb.ba
+._crit_edge171:                                   ; preds = %_Z16ImTextCharToUtf8Pcj.exit159
   call void @_ZN5ImGui7TreePopEv()
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #40
   br label %bb.bf
@@ -2852,7 +2857,7 @@ _Z16ImTextCharToUtf8Pcj.exit159:                  ; preds = %bb.bb, %bb.bd, %bb.
   %.0.i.i158.sroa.phi = phi ptr [ %.0.i.i158.sroa.gep, %bb.bb ], [ %.0.i.i158.sroa.gep193, %bb.be ], [ %.0.i.i158.sroa.gep194, %bb.bd ]
   store i8 0, ptr %.0.i.i158.sroa.phi, align 1, !tbaa !86
   call void (ptr, ...) @_ZN5ImGui10BulletTextEPKcz(ptr noundef nonnull @.str.476, i32 noundef %.0118168, ptr noundef nonnull %i.c)
-  %i.nx = add nuw nsw i32 %.0118168, 1
+  %i.nx = add i32 %.0118168, 1
   %exitcond188.not = icmp eq i32 %.0118168, %.0119.in.lcssa.a
   br i1 %exitcond188.not, label %._crit_edge171, label %.lr.ph170, !llvm.loop !1673
 
@@ -2911,9 +2916,9 @@ _ZN5ImGui8SameLineEff.exit160:                    ; preds = %bb.bh, %bb.bg, %.lr
 
 _ZL27CalcFontGlyphSrcOverlapMaskP11ImFontAtlasP6ImFontj.exit.thread: ; preds = %_ZN5ImGui8SameLineEff.exit160, %bb.bf, %._crit_edge.loopexit.i, %.preheader164.split
   %i.pc = phi i32 [ %i.lv, %._crit_edge.loopexit.i ], [ %i.ld, %.preheader164.split ], [ %i.nz, %bb.bf ], [ %i.pa, %_ZN5ImGui8SameLineEff.exit160 ]
-  %.1 = phi i32 [ %.0120175, %._crit_edge.loopexit.i ], [ %.0120175, %.preheader164.split ], [ %.0119.in.lcssa.a, %bb.bf ], [ %.0119.in.lcssa.a, %_ZN5ImGui8SameLineEff.exit160 ]
-  %i.pd = add i32 %.1, 1                          ; 2 uses
-  %i.pe = icmp ult i32 %i.pd, 65536
+  %.1 = phi i32 [ %.0120175, %._crit_edge.loopexit.i ], [ %.0120175, %.preheader164.split ], [ %.0119.lcssa.a, %bb.bf ], [ %.0119.lcssa.a, %_ZN5ImGui8SameLineEff.exit160 ] ; 2 uses
+  %i.pd = add nuw nsw i32 %.1, 1
+  %i.pe = icmp ult i32 %.1, 65535
   br i1 %i.pe, label %.preheader164.split, label %.split.us, !llvm.loop !1675
 
 bb.bi:                                            ; preds = %.split.us, %bb.at
@@ -3316,7 +3321,7 @@ declare void @_ZN5ImGui15SeparatorTextExEjPKcS1_f(i32 noundef, ptr noundef, ptr 
 declare noundef zeroext i1 @_ZN5ImGui5ComboEPKcPiPKS1_ii(ptr noundef, ptr noundef, ptr noundef, i32 noundef, i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc { <2 x float>, <2 x float> } @_ZZN5ImGui17ShowMetricsWindowEPbEN5Funcs12GetTableRectEP10ImGuiTableii(ptr nofree noundef nonnull readonly captures(none) %0, i32 noundef %1, i32 noundef %2) unnamed_addr #24 align 2 {
+define internal fastcc { <2 x float>, <2 x float> } @_ZZN5ImGui17ShowMetricsWindowEPbEN5Funcs12GetTableRectEP10ImGuiTableii(ptr nofree noundef nonnull readonly captures(none) %0, i32 noundef %1, i32 noundef range(i32 -1, -2147483648) %2) unnamed_addr #24 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.b = load i16, ptr %i.a, align 8, !tbaa !1093 ; 2 uses
@@ -3719,7 +3724,7 @@ bb.i:                                             ; preds = %bb.h
   %i.bj = and i32 %i.bi, 15
   %i.bk = lshr i32 %2, %i.bj
   %i.bl = and i32 %i.bk, 1
-  %spec.select = add nsw i32 %i.bl, %.05973
+  %spec.select = add nuw nsw i32 %i.bl, %.05973
   br label %.thread
 
 .thread:                                          ; preds = %bb.g, %bb.i, %bb.h
@@ -3852,9 +3857,9 @@ _ZN5ImGui19IsMouseHoveringRectERK6ImVec2S2_b.exit.thread: ; preds = %bb.p, %bb.q
   br i1 %exitcond77.not, label %bb.l, label %bb.m, !llvm.loop !1813
 
 bb.s:                                             ; preds = %bb.l, %bb.f, %bb.j, %bb.e
-  %.161 = phi i32 [ %i.bb, %bb.e ], [ %.06076, %bb.j ], [ %.06076, %bb.f ], [ %.06076, %bb.l ]
-  %i.dx = add i32 %.161, 256                      ; 2 uses
-  %i.dy = icmp ult i32 %i.dx, 65536
+  %.161 = phi i32 [ %i.bb, %bb.e ], [ %.06076, %bb.j ], [ %.06076, %bb.f ], [ %.06076, %bb.l ] ; 2 uses
+  %i.dx = add nuw nsw i32 %.161, 256
+  %i.dy = icmp ult i32 %.161, 65280
   br i1 %i.dy, label %bb.c, label %bb.b, !llvm.loop !1814
 }
 
@@ -4257,13 +4262,13 @@ _ZN8ImVectorI19ImGuiStackLevelInfoE7reserveEi.exit: ; preds = %bb.k, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree nounwind uwtable
-define internal fastcc void @_ZL34DebugItemPathQuery_FormatLevelInfoP23ImGuiDebugItemPathQueryibPcm(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, i1 noundef zeroext %2, ptr nofree noundef captures(address_is_null) %3, i64 noundef range(i64 -2147483648, 2147483648) %4) unnamed_addr #20 {
+define internal fastcc void @_ZL34DebugItemPathQuery_FormatLevelInfoP23ImGuiDebugItemPathQueryibPcm(ptr nofree noundef readonly captures(none) %0, i32 noundef range(i32 0, -2147483648) %1, i1 noundef zeroext %2, ptr nofree noundef captures(address_is_null) %3, i64 noundef range(i64 -2147483648, 2147483648) %4) unnamed_addr #20 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !598
-  %5 = sext i32 %1 to i64
-  %i.d = getelementptr inbounds [12 x i8], ptr %i.c, i64 %5 ; 4 uses
+  %5 = zext nneg i32 %1 to i64
+  %i.d = getelementptr inbounds nuw [12 x i8], ptr %i.c, i64 %5 ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.f = load i32, ptr %i.e, align 4, !tbaa !1039 ; 2 uses
   %i.g = icmp eq i32 %i.f, -1

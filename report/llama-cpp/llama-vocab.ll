@@ -205,7 +205,7 @@ _ZNKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE2atEm.
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef i32 @_ZNK11llama_vocab4impl10detokenizeEPKiiPcibb(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(456) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6) local_unnamed_addr #1 align 2 {
+define noundef range(i32 -2147483647, -2147483648) i32 @_ZNK11llama_vocab4impl10detokenizeEPKiiPcibb(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(456) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6) local_unnamed_addr #1 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.b = load i32, ptr %i.a, align 8, !tbaa !95
@@ -371,7 +371,7 @@ bb.v:                                             ; preds = %._crit_edge
 bb.w:                                             ; preds = %bb.v
   %i.bc = zext i32 %.0146.lcssa to i64            ; 2 uses
   %i.bd = sub nsw i64 0, %i.bc
-  %i.be = getelementptr inbounds i8, ptr %.0155.lcssa, i64 %i.bd ; 13 uses
+  %i.be = getelementptr inbounds i8, ptr %.0155.lcssa, i64 %i.bd ; 14 uses
   %.not = icmp ne i32 %.0146.lcssa, 0             ; 2 uses
   %i.bf = icmp sgt i32 %.0146.lcssa, 1
   br i1 %i.bf, label %.lr.ph190.preheader, label %._crit_edge197.thread
@@ -509,28 +509,30 @@ bb.ad:                                            ; preds = %bb.ac, %bb.ab, %.lr
   br label %.lr.ph202
 
 .lr.ph196:                                        ; preds = %.lr.ph196.preheader, %bb.ai
-  %.0141194 = phi i32 [ %i.de, %bb.ai ], [ 1, %.lr.ph196.preheader ] ; 7 uses
+  %.0141194 = phi i32 [ %i.de, %bb.ai ], [ 1, %.lr.ph196.preheader ] ; 8 uses
   %.4193 = phi i32 [ %i.db, %bb.ai ], [ %i.bt, %.lr.ph196.preheader ] ; 5 uses
-  %7 = sext i32 %.0141194 to i64
-  %i.cp = getelementptr inbounds i8, ptr %i.be, i64 %7 ; 2 uses
+  %7 = zext nneg i32 %.0141194 to i64
+  %i.cp = getelementptr inbounds nuw i8, ptr %i.be, i64 %7
   %i.cq = load i8, ptr %i.cp, align 1, !tbaa !40  ; 2 uses
   %i.cr = icmp eq i8 %i.cq, 39
   br i1 %i.cr, label %bb.ae, label %bb.ai
 
 bb.ae:                                            ; preds = %.lr.ph196
-  %i.cs = add nsw i32 %.0141194, 1                ; 2 uses
+  %i.cs = add nuw nsw i32 %.0141194, 1            ; 2 uses
   %i.ct = icmp slt i32 %.0141194, %.3.lcssa
   br i1 %i.ct, label %bb.af, label %bb.ai
 
 bb.af:                                            ; preds = %bb.ae
-  %i.cu = getelementptr i8, ptr %i.cp, i64 -1
+  %8 = zext nneg i32 %.0141194 to i64
+  %9 = getelementptr i8, ptr %i.be, i64 %8
+  %i.cu = getelementptr i8, ptr %9, i64 -1
   %i.cv = load i8, ptr %i.cu, align 1, !tbaa !40
   %i.cw = icmp eq i8 %i.cv, 32
   br i1 %i.cw, label %bb.ag, label %bb.ai
 
 bb.ag:                                            ; preds = %bb.af
-  %8 = sext i32 %i.cs to i64
-  %i.cx = getelementptr inbounds i8, ptr %i.be, i64 %8 ; 2 uses
+  %10 = zext nneg i32 %i.cs to i64
+  %i.cx = getelementptr inbounds nuw i8, ptr %i.be, i64 %10 ; 2 uses
   %i.cy = load i8, ptr %i.cx, align 1, !tbaa !40
   %i.cz = icmp eq i8 %i.cy, 32
   br i1 %i.cz, label %bb.ah, label %bb.ai
@@ -547,7 +549,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag, %bb.
   %i.dc = sext i32 %.5 to i64
   %i.dd = getelementptr inbounds i8, ptr %i.be, i64 %i.dc
   store i8 %i.cq, ptr %i.dd, align 1, !tbaa !40
-  %i.de = add nsw i32 %.1, 1
+  %i.de = add nuw nsw i32 %.1, 1
   %i.df = icmp slt i32 %.1, %.3.lcssa
   br i1 %i.df, label %.lr.ph196, label %._crit_edge197, !llvm.loop !550
 
@@ -950,7 +952,7 @@ _ZNK11llama_vocab4impl14token_to_pieceB5cxx11Ei.exit: ; preds = %bb.a
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef i32 @_ZNK11llama_vocab10detokenizeEPKiiPcibb(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6) local_unnamed_addr #1 align 2 {
+define noundef range(i32 -2147483647, -2147483648) i32 @_ZNK11llama_vocab10detokenizeEPKiiPcibb(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6) local_unnamed_addr #1 align 2 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !167
   %i.b = tail call noundef i32 @_ZNK11llama_vocab4impl10detokenizeEPKiiPcibb(ptr noundef nonnull align 8 dereferenceable(456) %i.a, ptr noundef %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6)
@@ -988,7 +990,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEm.exit: ; preds = %
   %i.r = load i64, ptr %i.b, align 8, !tbaa !41
   %i.s = trunc i64 %i.r to i32
   %i.t = load ptr, ptr %1, align 8, !tbaa !167
-  %i.u = invoke noundef i32 @_ZNK11llama_vocab4impl10detokenizeEPKiiPcibb(ptr noundef nonnull align 8 dereferenceable(456) %i.t, ptr noundef readonly %i.j, i32 noundef %i.p, ptr noundef nonnull %i.q, i32 noundef %i.s, i1 noundef zeroext false, i1 noundef zeroext %3)
+  %i.u = invoke noundef range(i32 -2147483647, -2147483648) i32 @_ZNK11llama_vocab4impl10detokenizeEPKiiPcibb(ptr noundef nonnull align 8 dereferenceable(456) %i.t, ptr noundef readonly %i.j, i32 noundef %i.p, ptr noundef nonnull %i.q, i32 noundef %i.s, i1 noundef zeroext false, i1 noundef zeroext %3)
           to label %_ZNK11llama_vocab10detokenizeEPKiiPcibb.exit unwind label %bb.d ; 3 uses
 
 _ZNK11llama_vocab10detokenizeEPKiiPcibb.exit:     ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEm.exit
@@ -1013,7 +1015,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEm.exit19: ; preds =
   %i.ag = load i64, ptr %i.b, align 8, !tbaa !41
   %i.ah = trunc i64 %i.ag to i32
   %i.ai = load ptr, ptr %1, align 8, !tbaa !167
-  %i.aj = invoke noundef i32 @_ZNK11llama_vocab4impl10detokenizeEPKiiPcibb(ptr noundef nonnull align 8 dereferenceable(456) %i.ai, ptr noundef readonly %i.y, i32 noundef %i.ae, ptr noundef nonnull %i.af, i32 noundef %i.ah, i1 noundef zeroext false, i1 noundef zeroext %3)
+  %i.aj = invoke noundef range(i32 -2147483647, -2147483648) i32 @_ZNK11llama_vocab4impl10detokenizeEPKiiPcibb(ptr noundef nonnull align 8 dereferenceable(456) %i.ai, ptr noundef readonly %i.y, i32 noundef %i.ae, ptr noundef nonnull %i.af, i32 noundef %i.ah, i1 noundef zeroext false, i1 noundef zeroext %3)
           to label %_ZNK11llama_vocab10detokenizeEPKiiPcibb.exit20 unwind label %bb.d ; 2 uses
 
 _ZNK11llama_vocab10detokenizeEPKiiPcibb.exit20:   ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEm.exit19
@@ -1416,10 +1418,10 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef i32 @llama_detokenize(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6) local_unnamed_addr #1 {
+define noundef range(i32 -2147483647, -2147483648) i32 @llama_detokenize(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6) local_unnamed_addr #1 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !167
-  %i.b = tail call noundef i32 @_ZNK11llama_vocab4impl10detokenizeEPKiiPcibb(ptr noundef nonnull align 8 dereferenceable(456) %i.a, ptr noundef readonly %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6)
+  %i.b = tail call noundef range(i32 -2147483647, -2147483648) i32 @_ZNK11llama_vocab4impl10detokenizeEPKiiPcibb(ptr noundef nonnull align 8 dereferenceable(456) %i.a, ptr noundef readonly %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6)
   ret i32 %i.b
 }
 
@@ -1822,14 +1824,14 @@ bb.l:                                             ; preds = %bb.m, %.lr.ph.i.i.i
   br i1 %i.dg, label %bb.m, label %"_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN11llama_vocab4impl4loadER18llama_model_loaderRK6LLM_KVE3$_0EEEvT_SI_SI_RT0_.exit.i.i"
 
 bb.m:                                             ; preds = %bb.l
-  %i.dh = getelementptr inbounds [4 x i8], ptr %.fr26, i64 %.010.i.i.i.i15.i
+  %i.dh = getelementptr inbounds nuw [4 x i8], ptr %.fr26, i64 %.010.i.i.i.i15.i
   store i32 %i.db, ptr %i.dh, align 4, !tbaa !98
   %.not9.i.i.i = icmp eq i64 %.0911.i.i78.i.i.i, 0
   br i1 %.not9.i.i.i, label %"_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN11llama_vocab4impl4loadER18llama_model_loaderRK6LLM_KVE3$_0EEEvT_SI_SI_RT0_.exit.i.i", label %bb.l, !llvm.loop !639
 
 "_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN11llama_vocab4impl4loadER18llama_model_loaderRK6LLM_KVE3$_0EEEvT_SI_SI_RT0_.exit.i.i": ; preds = %bb.m, %bb.l, %bb.k
   %.0.lcssa.i.i.i.i17.i = phi i64 [ 0, %bb.k ], [ %.010.i.i.i.i15.i, %bb.l ], [ 0, %bb.m ]
-  %i.di = getelementptr inbounds [4 x i8], ptr %.fr26, i64 %.0.lcssa.i.i.i.i17.i
+  %i.di = getelementptr inbounds nuw [4 x i8], ptr %.fr26, i64 %.0.lcssa.i.i.i.i17.i
   store i32 %i.bk, ptr %i.di, align 4, !tbaa !98
   %i.dj = icmp sgt i64 %i.bn, 4
   br i1 %i.dj, label %.lr.ph.i9.i, label %"_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_comp_iterIZN11llama_vocab4impl4loadER18llama_model_loaderRK6LLM_KVE3$_0EEEvT_SI_SI_T0_.exit", !llvm.loop !641
@@ -2232,7 +2234,7 @@ _ZSt4sortIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_tr
   br label %bb.cn
 
 ._crit_edge856.loopexit:                          ; preds = %bb.dp
-  %26 = sext i32 %.189 to i64
+  %26 = zext nneg i32 %.189 to i64
   br label %._crit_edge856
 
 ._crit_edge856:                                   ; preds = %._crit_edge856.loopexit, %_ZSt4sortIN9__gnu_cxx17__normal_iteratorIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt6vectorIS7_SaIS7_EEEEZN20llm_tokenizer_plamo25buildERK11llama_vocabEUlRKS7_SI_E_EvT_SK_T0_.exit
@@ -2476,7 +2478,7 @@ _ZNSt10_HashtableIlSt4pairIKliESaIS2_ENSt8__detail10_Select1stESt8equal_toIlESt4
 
 ._crit_edge850:                                   ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit279, %.loopexit612
   %.085.lcssa = phi i32 [ 1, %.loopexit612 ], [ %spec.select, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit279 ]
-  %i.uo = add nsw i32 %.085.lcssa, %.088854
+  %i.uo = add nuw nsw i32 %.085.lcssa, %.088854
   %i.up = load ptr, ptr %18, align 8, !tbaa !39   ; 2 uses
   %i.uq = icmp eq ptr %i.up, %i.qt
   br i1 %i.uq, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit262, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i260
@@ -2787,7 +2789,7 @@ _ZNSt6vectorIjSaIjEED2Ev.exit287:                 ; preds = %bb.dn, %_ZNSt7__cxx
   br label %bb.fs
 
 bb.do:                                            ; preds = %_ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiSt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_iEEEixERSB_.exit242
-  %i.ye = add nsw i32 %.088854, 1
+  %i.ye = add nuw nsw i32 %.088854, 1
   br label %bb.dp
 
 bb.dp:                                            ; preds = %bb.do, %_ZNSt6vectorIjSaIjEED2Ev.exit264
@@ -3090,7 +3092,7 @@ bb.ed:                                            ; preds = %bb.ec
 ._crit_edge863:                                   ; preds = %._crit_edge863.loopexit, %bb.ed
   %i.acb = phi ptr [ %i.abt, %bb.ed ], [ %.pre999, %._crit_edge863.loopexit ] ; 3 uses
   %.1.lcssa = phi i32 [ %.082867, %bb.ed ], [ %.2, %._crit_edge863.loopexit ] ; 2 uses
-  %27 = sext i32 %.1.lcssa to i64
+  %27 = zext nneg i32 %.1.lcssa to i64
   %i.acc = load ptr, ptr %i.ax, align 8, !tbaa !292
   %i.acd = getelementptr inbounds nuw [24 x i8], ptr %i.acc, i64 %27
   %i.ace = load ptr, ptr %i.acd, align 8, !tbaa !133 ; 3 uses
@@ -3099,7 +3101,7 @@ bb.ed:                                            ; preds = %bb.ec
   store i32 -1, ptr %i.acf, align 4, !tbaa !98
   %i.acg = getelementptr inbounds nuw i8, ptr %i.ace, i64 8
   store i32 -10000000, ptr %i.acg, align 4, !tbaa !98
-  %i.ach = add nsw i32 %.1.lcssa, 1
+  %i.ach = add nuw nsw i32 %.1.lcssa, 1
   %.not.i.i.i319 = icmp eq ptr %i.acb, null
   br i1 %.not.i.i.i319, label %_ZNSt6vectorIjSaIjEED2Ev.exit320, label %bb.ee
 
@@ -3336,7 +3338,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit332: ; preds = %.l
 
 _ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEfSt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_fEEE4findERSB_.exit322: ; preds = %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_fENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE13_M_key_equalsERS8_RKNS_16_Hash_node_valueIS9_Lb1EEE.exit.i456, %.lr.ph.split.us.i458, %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_fENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_equalsERS8_mRKNS_16_Hash_node_valueIS9_Lb1EEE.exit.i.i.i473, %bb.el
   %.sroa.06.1.i455 = phi ptr [ %.sroa.06.018.us.i459, %.lr.ph.split.us.i458 ], [ %.0.us.i.i.i476, %bb.el ], [ %.0.i.i.i469, %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_fENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_equalsERS8_mRKNS_16_Hash_node_valueIS9_Lb1EEE.exit.i.i.i473 ], [ %.sroa.06.018.i451, %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_fENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE13_M_key_equalsERS8_RKNS_16_Hash_node_valueIS9_Lb1EEE.exit.i456 ]
-  %28 = sext i32 %.1859 to i64                    ; 3 uses
+  %28 = zext nneg i32 %.1859 to i64               ; 3 uses
   %i.afa = load ptr, ptr %i.ax, align 8, !tbaa !292
   %i.afb = getelementptr inbounds nuw [24 x i8], ptr %i.afa, i64 %28
   %i.afc = load ptr, ptr %i.afb, align 8, !tbaa !133
@@ -3697,7 +3699,7 @@ bb.fp:                                            ; preds = %.noexc529
   %i.aka = load ptr, ptr %i.ajz, align 8, !tbaa !133
   %i.akb = getelementptr inbounds nuw i8, ptr %i.aka, i64 12
   store i32 %i.ajx, ptr %i.akb, align 4, !tbaa !98
-  %i.akc = add nsw i32 %.1859, 1
+  %i.akc = add nuw nsw i32 %.1859, 1
   br label %_ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEfSt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_fEEE4findERSB_.exit322.thread
 
 _ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEfSt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_fEEE4findERSB_.exit322.thread: ; preds = %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_fENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE13_M_key_equalsERS8_RKNS_16_Hash_node_valueIS9_Lb1EEE.exit.thread10.i452, %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_fENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE13_M_key_equalsERS8_RKNS_16_Hash_node_valueIS9_Lb1EEE.exit.thread10.us.i460, %bb.eo, %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_fENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_equalsERS8_mRKNS_16_Hash_node_valueIS9_Lb1EEE.exit.thread.i.i.i470, %bb.em, %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_fENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_equalsERS8_mRKNS_16_Hash_node_valueIS9_Lb1EEE.exit.thread.us.i.i.i477, %_ZNKSt8__detail15_Hash_code_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_fENS_10_Select1stESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashELb1EE12_M_hash_codeERS8_.exit.i463, %bb.eh, %.loopexit

@@ -71,7 +71,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a, %set_dma_count.exit
   %.07 = phi i32 [ 0, %bb.a ], [ %i.h, %set_dma_count.exit ] ; 4 uses
-  switch i32 %.07, label %bb.k [
+  switch i32 %.07, label %default.unreachable.i [
     i32 0, label %bb.c
     i32 1, label %bb.d
     i32 2, label %bb.e
@@ -79,6 +79,7 @@ bb.b:                                             ; preds = %bb.a, %set_dma_coun
     i32 5, label %bb.g
     i32 6, label %bb.h
     i32 7, label %bb.i
+    i32 4, label %bb.k
   ]
 
 bb.c:                                             ; preds = %bb.b
@@ -109,6 +110,9 @@ bb.i:                                             ; preds = %bb.b
   tail call void asm sideeffect "outb ${0:b}, ${1:w}", "{ax},N{dx},~{dirflag},~{fpsr},~{flags}"(i8 0, i16 138) #3, !srcloc !12
   br label %bb.k
 
+default.unreachable.i:                            ; preds = %bb.b
+  unreachable
+
 bb.j:                                             ; preds = %bb.c, %bb.d, %bb.e, %bb.f
   %.tr11.i = trunc nuw nsw i32 %.07 to i16
   %i.b = shl nuw nsw i16 %.tr11.i, 1              ; 3 uses
@@ -119,7 +123,7 @@ bb.j:                                             ; preds = %bb.c, %bb.d, %bb.e,
   tail call void asm sideeffect "outb ${0:b}, ${1:w}", "{ax},N{dx},~{dirflag},~{fpsr},~{flags}"(i8 0, i16 range(i16 0, 219) %i.c) #3, !srcloc !12
   br label %set_dma_count.exit
 
-bb.k:                                             ; preds = %bb.b, %bb.i, %bb.h, %bb.g
+bb.k:                                             ; preds = %bb.i, %bb.h, %bb.g, %bb.b
   %.tr.i = trunc nuw nsw i32 %.07 to i16
   %i.d = shl nuw nsw i16 %.tr.i, 2
   %i.e = and i16 %i.d, 12                         ; 2 uses

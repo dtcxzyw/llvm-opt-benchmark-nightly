@@ -204,9 +204,10 @@ bb.b:                                             ; preds = %bb.a
   %.pre = load ptr, ptr %i.af, align 8, !tbaa !366 ; 2 uses
   %.pre120 = load ptr, ptr %i.ah, align 8, !tbaa !366 ; 2 uses
   %i.an = mul nsw i32 %i.ez, 25
+  %21 = call i32 @llvm.umin.i32(i32 %i.an, i32 2147483647)
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 676 ; 2 uses
   %i.ap = load i32, ptr %i.ao, align 4, !tbaa !159
-  %i.aq = call i32 @llvm.sadd.sat.i32(i32 %i.an, i32 %i.ap)
+  %i.aq = call i32 @llvm.sadd.sat.i32(i32 %21, i32 %i.ap)
   store i32 %i.aq, ptr %i.ao, align 4, !tbaa !159
   %i.ar = getelementptr inbounds nuw i8, ptr %20, i64 8
   store i32 0, ptr %i.ar, align 8, !tbaa !282
@@ -508,14 +509,14 @@ bb.o:                                             ; preds = %.lr.ph.i.i
   br i1 %.not15.i.i, label %_ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE5countEPKS1_.exit.thread78, label %bb.o
 
 _ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE5countEPKS1_.exit.thread: ; preds = %bb.o, %bb.n
-  %i.ew = add nsw i32 %.07113, 1
+  %i.ew = add nuw nsw i32 %.07113, 1
   br label %_ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE5countEPKS1_.exit.thread78
 
 _ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE5countEPKS1_.exit: ; preds = %bb.m
   %i.ex = call noundef ptr @_ZNK4llvm19SmallPtrSetImplBase6doFindEPKv(ptr noundef nonnull align 8 dereferenceable(17) %i.ak, ptr noundef %i.en) #30
   %.not105 = icmp eq ptr %i.ex, null
   %i.ey = zext i1 %.not105 to i32
-  %spec.select = add nsw i32 %.07113, %i.ey
+  %spec.select = add nuw nsw i32 %.07113, %i.ey
   br label %_ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE5countEPKS1_.exit.thread78
 
 _ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE5countEPKS1_.exit.thread78: ; preds = %.lr.ph.i.i, %_ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE5countEPKS1_.exit, %_ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE5countEPKS1_.exit.thread
@@ -918,7 +919,7 @@ bb.h:                                             ; preds = %_ZNK4llvm9StringRef
 bb.i:                                             ; preds = %bb.h
   %i.bk = icmp eq i32 %.045, 0
   %i.bl = zext i1 %i.bk to i32
-  %spec.select = add nsw i32 %.01644, %i.bl
+  %spec.select = add nuw nsw i32 %.01644, %i.bl
   br label %thread-pre-split.thread50
 
 thread-pre-split.thread50:                        ; preds = %bb.d, %_ZNK4llvm9StringRef11starts_withES0_.exit28, %bb.h, %thread-pre-split, %bb.i, %bb.g, %bb.e

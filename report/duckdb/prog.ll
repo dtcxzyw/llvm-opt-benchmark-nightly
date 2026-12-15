@@ -205,32 +205,33 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %.01626 = phi i32 [ 0, %bb.a ], [ %i.t, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 3 uses
-  %3 = sext i32 %.01626 to i64                    ; 2 uses
-  %i.f = getelementptr inbounds i8, ptr %i.c, i64 %3
+  %.01626 = phi i32 [ 0, %bb.a ], [ %i.t, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 4 uses
+  %3 = zext nneg i32 %.01626 to i64               ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 %3
   %i.g = load i8, ptr %i.f, align 1, !tbaa !33    ; 2 uses
   %i.h = zext i8 %i.g to i32
-  %exitcond.not36 = icmp eq i32 %.01626, 255
-  br i1 %exitcond.not36, label %.critedge, label %.lr.ph
+  %4 = icmp slt i32 %.01626, 255
+  br i1 %4, label %.lr.ph, label %.critedge
 
 bb.c:                                             ; preds = %.lr.ph
-  %exitcond.not = icmp eq i64 %indvars.iv.next, 255
-  br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !181
+  %5 = trunc nuw i64 %indvars.iv.next to i32      ; 2 uses
+  %6 = icmp slt i32 %5, 255
+  br i1 %6, label %.lr.ph, label %.critedge, !llvm.loop !181
 
 .lr.ph:                                           ; preds = %bb.b, %bb.c
-  %indvars.iv37 = phi i64 [ %indvars.iv.next, %bb.c ], [ %3, %bb.b ] ; 2 uses
-  %indvars.iv.next = add nsw i64 %indvars.iv37, 1 ; 3 uses
-  %i.i = getelementptr inbounds i8, ptr %i.c, i64 %indvars.iv.next
+  %7 = phi i32 [ %5, %bb.c ], [ %.01626, %bb.b ]
+  %indvars.iv37 = phi i64 [ %indvars.iv.next, %bb.c ], [ %3, %bb.b ]
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv37, 1 ; 3 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 %indvars.iv.next
   %i.j = load i8, ptr %i.i, align 1, !tbaa !33
   %i.k = icmp eq i8 %i.j, %i.g
   br i1 %i.k, label %bb.c, label %.critedge.split.loop.exit32, !llvm.loop !181
 
 .critedge.split.loop.exit32:                      ; preds = %.lr.ph
-  %4 = trunc nsw i64 %indvars.iv37 to i32
-  br label %.critedge
+  br label %.critedge, !llvm.loop !181
 
-.critedge:                                        ; preds = %bb.c, %bb.b, %.critedge.split.loop.exit32
-  %.1.lcssa = phi i32 [ %4, %.critedge.split.loop.exit32 ], [ 255, %bb.b ], [ 255, %bb.c ] ; 3 uses
+.critedge:                                        ; preds = %bb.c, %.critedge.split.loop.exit32, %bb.b
+  %.1.lcssa = phi i32 [ 255, %bb.b ], [ %7, %.critedge.split.loop.exit32 ], [ 255, %bb.c ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #22
   invoke void (ptr, ptr, ...) @_ZN10duckdb_re212StringPrintfB5cxx11EPKcz(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %2, ptr noundef nonnull @.str.11, i32 noundef %.01626, i32 noundef %.1.lcssa, i32 noundef %i.h)
           to label %bb.d unwind label %bb.f
@@ -265,7 +266,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLERKS4_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #22
-  %i.t = add nsw i32 %.1.lcssa, 1
+  %i.t = add nuw nsw i32 %.1.lcssa, 1
   %i.u = icmp slt i32 %.1.lcssa, 255
   br i1 %i.u, label %bb.b, label %bb.g, !llvm.loop !182
 
@@ -414,7 +415,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.am, label %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i79, label %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.thread.i.i.i78
 
 _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i79: ; preds = %bb.g
-  %1 = sext i32 %i.al to i64
+  %1 = zext nneg i32 %i.al to i64
   %i.an = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %1
   %i.ao = load i32, ptr %i.an, align 4, !tbaa !13
   %i.ap = icmp eq i32 %i.ao, %.049
@@ -423,7 +424,7 @@ _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i79: ; preds = %bb.g
 _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.thread.i.i.i78: ; preds = %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i79, %bb.g
   store i32 %i.u, ptr %i.ak, align 4, !tbaa !13
   store i32 %.049, ptr %i.t, align 4, !tbaa !13
-  %i.aq = add nsw i32 %i.u, 1
+  %i.aq = add nuw nsw i32 %i.u, 1
   %.pre = load i32, ptr %i.y, align 4, !tbaa !32
   br label %_ZN10duckdb_re2L10AddToQueueEPNS_10SparseSetTIvEEi.exit80
 
@@ -470,7 +471,7 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.bf, label %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i86, label %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.thread.i.i.i85
 
 _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i86: ; preds = %bb.k
-  %2 = sext i32 %i.be to i64
+  %2 = zext nneg i32 %i.be to i64
   %i.bg = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %2
   %i.bh = load i32, ptr %i.bg, align 4, !tbaa !13
   %i.bi = icmp eq i32 %i.bh, %.1116
@@ -478,17 +479,17 @@ _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i86: ; preds = %bb.k
 
 _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.thread.i.i.i85: ; preds = %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i86, %bb.k
   store i32 %i.as, ptr %i.bd, align 4, !tbaa !13
-  %3 = sext i32 %i.as to i64
+  %3 = zext nneg i32 %i.as to i64
   %i.bj = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %3
   store i32 %.1116, ptr %i.bj, align 4, !tbaa !13
-  %i.bk = add nsw i32 %i.as, 1
+  %i.bk = add nuw nsw i32 %i.as, 1
   br label %_ZN10duckdb_re2L10AddToQueueEPNS_10SparseSetTIvEEi.exit87
 
 _ZN10duckdb_re2L10AddToQueueEPNS_10SparseSetTIvEEi.exit87: ; preds = %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.thread.i.i.i85, %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i86, %bb.j, %.critedge2.thread, %_ZN10duckdb_re2L10AddToQueueEPNS_10SparseSetTIvEEi.exit80
   %i.bl = phi i32 [ %i.bk, %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.thread.i.i.i85 ], [ %i.as, %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i86 ], [ %i.as, %bb.j ], [ %i.as, %.critedge2.thread ], [ %i.as, %_ZN10duckdb_re2L10AddToQueueEPNS_10SparseSetTIvEEi.exit80 ] ; 2 uses
   %i.bm = getelementptr inbounds nuw i8, ptr %.050119, i64 4 ; 2 uses
-  %4 = sext i32 %i.bl to i64
-  %i.bn = getelementptr inbounds [4 x i8], ptr %i.g, i64 %4 ; 2 uses
+  %4 = zext nneg i32 %i.bl to i64
+  %i.bn = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %4 ; 2 uses
   %.not = icmp eq ptr %i.bm, %i.bn
   br i1 %.not, label %._crit_edge.loopexit, label %bb.c, !llvm.loop !186
 
@@ -529,7 +530,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.cc, label %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i94, label %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.thread.i.i.i93
 
 _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i94: ; preds = %bb.m
-  %5 = sext i32 %i.cb to i64
+  %5 = zext nneg i32 %i.cb to i64
   %i.cd = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %5
   %i.ce = load i32, ptr %i.cd, align 4, !tbaa !13
   %i.cf = icmp eq i32 %i.ce, %i.by
@@ -538,7 +539,7 @@ _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i94: ; preds = %bb.m
 _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.thread.i.i.i93: ; preds = %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i94, %bb.m
   store i32 %.sroa.0.2, ptr %i.ca, align 4, !tbaa !13
   store i32 %i.by, ptr %i.bt, align 4, !tbaa !13
-  %i.cg = add nsw i32 %.sroa.0.2, 1
+  %i.cg = add nuw nsw i32 %.sroa.0.2, 1
   %.pre152 = load i32, ptr %i.bw, align 4, !tbaa !32
   br label %_ZN10duckdb_re2L10AddToQueueEPNS_10SparseSetTIvEEi.exit95
 
@@ -565,7 +566,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %i.cp, label %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i101, label %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.thread.i.i.i100
 
 _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i101: ; preds = %bb.o
-  %6 = sext i32 %i.co to i64
+  %6 = zext nneg i32 %i.co to i64
   %i.cq = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %6
   %i.cr = load i32, ptr %i.cq, align 4, !tbaa !13
   %i.cs = icmp eq i32 %i.cr, %i.cl
@@ -573,10 +574,10 @@ _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i101: ; preds = %bb.o
 
 _ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.thread.i.i.i100: ; preds = %_ZNK10duckdb_re210SparseSetTIvE8containsEi.exit.i.i.i101, %bb.o
   store i32 %.sroa.0.3, ptr %i.cn, align 4, !tbaa !13
-  %7 = sext i32 %.sroa.0.3 to i64
+  %7 = zext nneg i32 %.sroa.0.3 to i64
   %i.ct = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %7
   store i32 %i.cl, ptr %i.ct, align 4, !tbaa !13
-  %i.cu = add nsw i32 %.sroa.0.3, 1
+  %i.cu = add nuw nsw i32 %.sroa.0.3, 1
   %.pre153 = load i32, ptr %i.bw, align 4, !tbaa !32
   br label %_ZN10duckdb_re2L10AddToQueueEPNS_10SparseSetTIvEEi.exit102
 
@@ -694,8 +695,8 @@ bb.w:                                             ; preds = %bb.v
 
 .critedge66:                                      ; preds = %_ZN10duckdb_re2L7IsMatchEPNS_4ProgEPNS0_4InstE.exit, %_ZN10duckdb_re2L7IsMatchEPNS_4ProgEPNS0_4InstE.exit, %_ZN10duckdb_re2L7IsMatchEPNS_4ProgEPNS0_4InstE.exit, %_ZN10duckdb_re2L7IsMatchEPNS_4ProgEPNS0_4InstE.exit, %_ZN10duckdb_re2L7IsMatchEPNS_4ProgEPNS0_4InstE.exit, %.critedge66.sink.split, %_ZN10duckdb_re2L10AddToQueueEPNS_10SparseSetTIvEEi.exit102, %bb.u, %bb.v, %bb.w
   %i.em = getelementptr inbounds nuw i8, ptr %.048124, i64 4 ; 2 uses
-  %8 = sext i32 %.sroa.0.4 to i64
-  %i.en = getelementptr inbounds [4 x i8], ptr %i.g, i64 %8 ; 2 uses
+  %8 = zext nneg i32 %.sroa.0.4 to i64
+  %i.en = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %8 ; 2 uses
   %.not57 = icmp eq ptr %i.em, %i.en
   br i1 %.not57, label %_ZN10duckdb_re210SparseSetTIvED2Ev.exit, label %bb.l, !llvm.loop !188
 }
@@ -1098,7 +1099,7 @@ bb.b:                                             ; preds = %bb.a, %.loopexit
 
 .lr.ph.preheader:                                 ; preds = %bb.b
   %i.i = trunc i32 %i.h to i8
-  %3 = sext i32 %.012 to i64
+  %3 = zext i32 %.012 to i64
   %scevgep = getelementptr i8, ptr %1, i64 %3
   %i.j = sub i32 %i.d, %.012
   %i.k = zext i32 %i.j to i64
@@ -1171,7 +1172,7 @@ bb.b:                                             ; preds = %.loopexit.i, %._cri
 
 .lr.ph.preheader.i:                               ; preds = %.noexc85
   %i.w = trunc i32 %i.v to i8
-  %2 = sext i32 %.012.i to i64
+  %2 = zext i32 %.012.i to i64
   %scevgep.i = getelementptr i8, ptr %i.n, i64 %2
   %i.x = sub i32 %i.r, %.012.i
   %i.y = zext i32 %i.x to i64
@@ -1574,15 +1575,15 @@ bb.v:                                             ; preds = %bb.u, %_ZN10duckdb_
   br label %.preheader
 
 .preheader:                                       ; preds = %bb.v, %_ZN10duckdb_re214ByteMapBuilder4MarkEii.exit147
-  %.0169 = phi i32 [ 0, %bb.v ], [ %.058.lcssa, %_ZN10duckdb_re214ByteMapBuilder4MarkEii.exit147 ] ; 12 uses
-  %i.fq = trunc i32 %.0169 to i8                  ; 3 uses
+  %.0169 = phi i32 [ 0, %bb.v ], [ %.058.lcssa, %_ZN10duckdb_re214ByteMapBuilder4MarkEii.exit147 ] ; 13 uses
+  %i.fq = trunc nuw i32 %.0169 to i8              ; 2 uses
   %i.fr = and i8 %i.fq, -33
   %i.fs = add i8 %i.fr, -65
   %or.cond15.i = icmp ult i8 %i.fs, 26
   %i.ft = add i8 %i.fq, -48
   %or.cond8.i = icmp ult i8 %i.ft, 10
   %or.cond16.i = or i1 %or.cond8.i, %or.cond15.i
-  %i.fu = icmp eq i8 %i.fq, 95
+  %i.fu = icmp eq i32 %.0169, 95
   %i.fv = or i1 %i.fu, %or.cond16.i               ; 3 uses
   %smax = call i32 @llvm.smax.i32(i32 %.0169, i32 255) ; 6 uses
   %i.fw = add nuw i32 %smax, 1                    ; 3 uses
@@ -1612,14 +1613,15 @@ vector.ph290:                                     ; preds = %.lr.ph242
 vector.body297:                                   ; preds = %vector.body.interim, %vector.ph290
   %index298 = phi i32 [ 0, %vector.ph290 ], [ %index.next300, %vector.body.interim ] ; 2 uses
   %vec.ind = phi <16 x i32> [ %induction, %vector.ph290 ], [ %vec.ind.next, %vector.body.interim ] ; 2 uses
-  %vec.ind299 = phi <16 x i8> [ %induction296, %vector.ph290 ], [ %vec.ind.next301, %vector.body.interim ] ; 4 uses
+  %vec.ind299 = phi <16 x i8> [ %induction296, %vector.ph290 ], [ %vec.ind.next301, %vector.body.interim ] ; 3 uses
+  %3 = add <16 x i32> %vec.ind, splat (i32 1)     ; 2 uses
   %i.gb = and <16 x i8> %vec.ind299, splat (i8 -33)
   %i.gc = add <16 x i8> %i.gb, splat (i8 -65)
   %i.gd = icmp ult <16 x i8> %i.gc, splat (i8 26)
   %i.ge = add <16 x i8> %vec.ind299, splat (i8 -48)
   %i.gf = icmp ult <16 x i8> %i.ge, splat (i8 10)
   %i.gg = or <16 x i1> %i.gf, %i.gd
-  %i.gh = icmp eq <16 x i8> %vec.ind299, splat (i8 95)
+  %i.gh = icmp eq <16 x i32> %3, splat (i32 95)
   %i.gi = or <16 x i1> %i.gh, %i.gg
   %i.gj = xor <16 x i1> %broadcast.splat, %i.gi
   %i.gk = freeze <16 x i1> %i.gj                  ; 2 uses
@@ -1647,8 +1649,7 @@ vector.early.exit:                                ; preds = %vector.body297
   %i.gn = trunc i64 %first.active.lane to i32
   %i.go = add i32 %index298, %i.gn
   %i.gp = add i32 %.0169, %i.go
-  %i.gq = extractelement <16 x i32> %vec.ind, i64 %first.active.lane
-  %3 = add i32 %i.gq, 1
+  %i.gq = extractelement <16 x i32> %3, i64 %first.active.lane
   br label %..critedge_crit_edge244
 
 _ZN10duckdb_re214ByteMapBuilder4MarkEii.exit147.thread: ; preds = %bb.ae, %_ZN10duckdb_re214ByteMapBuilder4MarkEii.exit147
@@ -1778,22 +1779,22 @@ bb.ad:                                            ; preds = %scalar.ph288
 
 scalar.ph288:                                     ; preds = %scalar.ph288.preheader, %bb.ad
   %.058.in241 = phi i32 [ %.058, %bb.ad ], [ %.058.in241.ph, %scalar.ph288.preheader ] ; 2 uses
-  %.058 = add i32 %.058.in241, 1                  ; 4 uses
-  %i.ir = trunc i32 %.058 to i8                   ; 3 uses
+  %.058 = add i32 %.058.in241, 1                  ; 5 uses
+  %i.ir = trunc nuw i32 %.058 to i8               ; 2 uses
   %i.is = and i8 %i.ir, -33
   %i.it = add i8 %i.is, -65
   %or.cond15.i125 = icmp ult i8 %i.it, 26
   %i.iu = add i8 %i.ir, -48
   %or.cond8.i126 = icmp ult i8 %i.iu, 10
   %or.cond16.i127 = or i1 %or.cond8.i126, %or.cond15.i125
-  %i.iv = icmp eq i8 %i.ir, 95
+  %i.iv = icmp eq i32 %.058, 95
   %i.iw = or i1 %i.iv, %or.cond16.i127
   %i.ix = xor i1 %i.fv, %i.iw
   br i1 %i.ix, label %..critedge_crit_edge244, label %bb.ad, !llvm.loop !230
 
 ..critedge_crit_edge244:                          ; preds = %scalar.ph288, %vector.early.exit
   %split245 = phi i32 [ %i.gp, %vector.early.exit ], [ %.058.in241, %scalar.ph288 ]
-  %split246 = phi i32 [ %3, %vector.early.exit ], [ %.058, %scalar.ph288 ]
+  %split246 = phi i32 [ %i.gq, %vector.early.exit ], [ %.058, %scalar.ph288 ]
   br label %.critedge, !llvm.loop !230
 
 .critedge:                                        ; preds = %bb.ad, %middle.block302, %..critedge_crit_edge244, %.preheader
@@ -2196,14 +2197,14 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge.
   br i1 %i.an, label %bb.e, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEENS0_5__ops15_Iter_less_iterEEvT_SC_SC_RT0_.exit.i.i
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
-  %i.ao = getelementptr inbounds i8, ptr %0, i64 %.019.i.i.i.i.i
+  %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 %.019.i.i.i.i.i
   store i8 %i.am, ptr %i.ao, align 1, !tbaa !33
   %.not7.i.i.i = icmp eq i64 %.0920.i.i56.i.i.i, 0
   br i1 %.not7.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEENS0_5__ops15_Iter_less_iterEEvT_SC_SC_RT0_.exit.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !4
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEENS0_5__ops15_Iter_less_iterEEvT_SC_SC_RT0_.exit.i.i: ; preds = %bb.e, %.lr.ph.i.i.i.i.i, %bb.d
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.d ], [ %.019.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ 0, %bb.e ]
-  %i.ap = getelementptr inbounds i8, ptr %0, i64 %.0.lcssa.i.i.i.i.i
+  %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 %.0.lcssa.i.i.i.i.i
   store i8 %i.i, ptr %i.ap, align 1, !tbaa !33
   %i.aq = icmp sgt i64 %i.l, 1
   br i1 %i.aq, label %.lr.ph.i.i, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEENS0_5__ops15_Iter_less_iterEEvT_SC_SC_T0_.exit, !llvm.loop !303
@@ -2606,7 +2607,7 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge.
   br i1 %i.al, label %bb.e, label %.critedge.loopexit.i.i.i.i.i
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
-  %i.am = getelementptr inbounds [8 x i8], ptr %0, i64 %.01316.i.i.i.i.i
+  %i.am = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.01316.i.i.i.i.i
   %i.an = load i64, ptr %i.ak, align 4, !tbaa !13
   store i64 %i.an, ptr %i.am, align 4, !tbaa !13
   %.not11.i.i.i = icmp eq i64 %.017.i.i910.i.i.i, 0
@@ -2620,7 +2621,7 @@ bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
 _ZSt10__pop_heapIPN10duckdb_re211SparseArrayIiE10IndexValueEN9__gnu_cxx5__ops15_Iter_comp_iterIPFbRKS3_S9_EEEEvT_SD_SD_RT0_.exit.i.i: ; preds = %.critedge.loopexit.i.i.i.i.i, %bb.d
   %i.ao = phi i64 [ %.sroa.02.0.copyload.i.i.i, %bb.d ], [ %.pre.i.i.i.i.i, %.critedge.loopexit.i.i.i.i.i ]
   %.013.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.d ], [ %.013.lcssa.ph.i.i.i.i.i, %.critedge.loopexit.i.i.i.i.i ]
-  %i.ap = getelementptr inbounds [8 x i8], ptr %0, i64 %.013.lcssa.i.i.i.i.i
+  %i.ap = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.013.lcssa.i.i.i.i.i
   store i64 %i.ao, ptr %i.ap, align 4, !tbaa !13
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
   %i.aq = icmp sgt i64 %i.k, 8

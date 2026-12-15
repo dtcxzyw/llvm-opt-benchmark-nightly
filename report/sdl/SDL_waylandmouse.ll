@@ -205,7 +205,6 @@ bb.i:                                             ; preds = %bb.h
 .lr.ph232:                                        ; preds = %bb.i
   %i.bo = getelementptr inbounds nuw i8, ptr %i.az, i64 8 ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %i.az, i64 48
-  %4 = zext nneg i32 %.0153.lcssa to i64
   %wide.trip.count253 = zext nneg i32 %1 to i64
   br label %bb.j
 
@@ -239,8 +238,10 @@ bb.k:                                             ; preds = %.sink.split, %bb.j
   br i1 %i.cd, label %.lr.ph227.preheader, label %._crit_edge228
 
 .lr.ph227.preheader:                              ; preds = %bb.k
-  %5 = mul nuw nsw i64 %indvars.iv250, %4
-  %invariant.gep = getelementptr inbounds nuw [16 x i8], ptr %i.bp, i64 %5
+  %4 = trunc i64 %indvars.iv250 to i32
+  %5 = mul i32 %.0153.lcssa, %4
+  %6 = zext i32 %5 to i64
+  %invariant.gep = getelementptr inbounds nuw [16 x i8], ptr %i.bp, i64 %6
   br label %.lr.ph227
 
 .lr.ph227:                                        ; preds = %.lr.ph227.preheader, %bb.o

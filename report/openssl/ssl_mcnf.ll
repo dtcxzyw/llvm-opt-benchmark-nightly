@@ -167,22 +167,24 @@ bb.p:                                             ; preds = %bb.o, %bb.n
   %i.ar = add nuw i64 %.05575, 1                  ; 2 uses
   %i.as = load i64, ptr %i.c, align 8, !tbaa !52
   %i.at = icmp ult i64 %i.ar, %i.as
-  br i1 %i.at, label %.lr.ph, label %._crit_edge, !llvm.loop !8
+  br i1 %i.at, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !8
 
-._crit_edge:                                      ; preds = %.lr.ph, %bb.p
-  %.052.lcssa = phi i32 [ 0, %bb.p ], [ %spec.select72, %.lr.ph ]
+._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %4 = icmp eq i32 %spec.select72, 0
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.p
+  %.052.lcssa = phi i1 [ true, %bb.p ], [ %4, %._crit_edge.loopexit ]
   %i.au = call i32 @SSL_CONF_CTX_finish(ptr noundef nonnull %i.t) #4
-  %.not68 = icmp eq i32 %i.au, 0
-  %4 = zext i1 %.not68 to i32
-  %5 = or i32 %.052.lcssa, %4
-  %6 = icmp eq i32 %5, 0
+  %.not68 = icmp ne i32 %i.au, 0
+  %5 = select i1 %.not68, i1 %.052.lcssa, i1 false
   %i.av = zext i1 %.not65 to i32
   br label %bb.q
 
 bb.q:                                             ; preds = %._crit_edge, %bb.l, %bb.j, %bb.k, %bb.e, %bb.b
   %.057 = phi i32 [ %3, %bb.b ], [ %3, %bb.e ], [ 0, %bb.k ], [ %3, %._crit_edge ], [ 0, %bb.l ], [ 1, %bb.j ]
   %.056 = phi ptr [ null, %bb.b ], [ null, %bb.e ], [ null, %bb.k ], [ %i.t, %._crit_edge ], [ null, %bb.l ], [ null, %bb.j ]
-  %.254 = phi i1 [ false, %bb.b ], [ false, %bb.e ], [ false, %bb.k ], [ %6, %._crit_edge ], [ false, %bb.l ], [ false, %bb.j ]
+  %.254 = phi i1 [ false, %bb.b ], [ false, %bb.e ], [ false, %bb.k ], [ %5, %._crit_edge ], [ false, %bb.l ], [ false, %bb.j ]
   %.050 = phi i32 [ 1, %bb.b ], [ 1, %bb.e ], [ 1, %bb.k ], [ %i.av, %._crit_edge ], [ 1, %bb.l ], [ 1, %bb.j ]
   %.0 = phi ptr [ null, %bb.b ], [ null, %bb.e ], [ null, %bb.k ], [ %i.ak, %._crit_edge ], [ null, %bb.l ], [ null, %bb.j ]
   %i.aw = call ptr @OSSL_LIB_CTX_set0_default(ptr noundef %.0) #4 ; 0 uses

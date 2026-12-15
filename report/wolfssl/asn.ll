@@ -205,7 +205,7 @@ bb.ak:                                            ; preds = %bb.aj, %SizeASNLeng
   %i.cz = add i32 %i.cu, %.1143
   br label %SizeASN_Num.exit
 
-SizeASN_Num.exit:                                 ; preds = %SizeASNLength.exit, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.aj, %bb.ak, %bb.o
+SizeASN_Num.exit:                                 ; preds = %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %SizeASNLength.exit, %bb.aj, %bb.ak, %bb.o
   %.3 = phi i32 [ %.0101156, %bb.i ], [ %.2, %bb.aj ], [ %.0101156, %bb.f ], [ %.0101156, %SizeASNLength.exit ], [ %.0101156, %bb.o ], [ %.2, %bb.ak ], [ %.0101156, %bb.d ], [ %.0101156, %bb.e ], [ %.0101156, %bb.g ], [ %.0101156, %bb.h ]
   %.1100 = phi i32 [ %spec.select.i130, %bb.i ], [ %i.cu, %bb.aj ], [ %spec.select.i, %bb.f ], [ %i.am, %SizeASNLength.exit ], [ %i.ao, %bb.o ], [ %i.cz, %bb.ak ], [ 3, %bb.d ], [ 4, %bb.e ], [ %.0.i125.lcssa, %bb.g ], [ %i.x, %bb.h ] ; 3 uses
   %i.da = getelementptr inbounds nuw i8, ptr %i.f, i64 4
@@ -608,7 +608,6 @@ bb.a:
 .lr.ph325.preheader:                              ; preds = %bb.a
   %i.i = load i8, ptr %0, align 1, !tbaa !24
   %i.j = zext i8 %i.i to i32
-  %7 = zext nneg i32 %2 to i64                    ; 2 uses
   %i.k = add nsw i32 %2, -1                       ; 2 uses
   br label %.lr.ph325
 
@@ -617,12 +616,12 @@ bb.a:
   %.0147323 = phi i32 [ %.2, %.loopexit264 ], [ 0, %.lr.ph325.preheader ] ; 3 uses
   %.1153322 = phi i32 [ %i.oj, %.loopexit264 ], [ 0, %.lr.ph325.preheader ] ; 9 uses
   %.0321 = phi i32 [ %.2234, %.loopexit264 ], [ %i.d, %.lr.ph325.preheader ] ; 12 uses
-  %8 = sext i32 %.1153322 to i64                  ; 2 uses
-  %i.l = getelementptr inbounds [40 x i8], ptr %1, i64 %8 ; 26 uses
+  %7 = zext nneg i32 %.1153322 to i64             ; 2 uses
+  %i.l = getelementptr inbounds nuw [40 x i8], ptr %1, i64 %7 ; 26 uses
   store i32 %.0321, ptr %i.l, align 8, !tbaa !29
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 4 ; 2 uses
   store i32 0, ptr %i.m, align 4, !tbaa !30
-  %i.n = getelementptr inbounds [4 x i8], ptr %0, i64 %8 ; 11 uses
+  %i.n = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %7 ; 11 uses
   %i.o = load i8, ptr %i.n, align 1, !tbaa !24    ; 4 uses
   %i.p = zext i8 %i.o to i32                      ; 3 uses
   %i.q = icmp ugt i8 %i.o, 7
@@ -687,33 +686,34 @@ bb.h:                                             ; preds = %bb.g, %bb.e
   br i1 %.not186, label %bb.j, label %.preheader263
 
 .preheader263:                                    ; preds = %bb.h
-  %.0149313 = add nsw i32 %.1153322, 1            ; 2 uses
+  %.0149313 = add nuw nsw i32 %.1153322, 1        ; 2 uses
   %i.am = icmp slt i32 %.0149313, %2
   br i1 %i.am, label %.lr.ph316, label %.loopexit264
 
 .lr.ph316:                                        ; preds = %.preheader263
   %i.an = load i8, ptr %i.n, align 1, !tbaa !24   ; 2 uses
-  %9 = sext i32 %.0149313 to i64                  ; 2 uses
-  %i.ao = getelementptr inbounds [4 x i8], ptr %0, i64 %9
+  %8 = zext i32 %.0149313 to i64                  ; 2 uses
+  %i.ao = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %8
   %i.ap = load i8, ptr %i.ao, align 1, !tbaa !24
   %.not187538 = icmp ult i8 %i.an, %i.ap
   br i1 %.not187538, label %.lr.ph540, label %.loopexit264
 
 bb.i:                                             ; preds = %.lr.ph540
-  %i.aq = getelementptr inbounds [4 x i8], ptr %0, i64 %indvars.iv.next388
+  %i.aq = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv.next388
   %i.ar = load i8, ptr %i.aq, align 1, !tbaa !24
   %.not187 = icmp ult i8 %i.an, %i.ar
   br i1 %.not187, label %.lr.ph540, label %..loopexit264.loopexit_crit_edge541, !llvm.loop !148
 
 .lr.ph540:                                        ; preds = %.lr.ph316, %bb.i
-  %indvars.iv387539 = phi i64 [ %indvars.iv.next388, %bb.i ], [ %9, %.lr.ph316 ] ; 3 uses
-  %i.as = getelementptr inbounds [40 x i8], ptr %1, i64 %indvars.iv387539 ; 2 uses
+  %indvars.iv387539 = phi i64 [ %indvars.iv.next388, %bb.i ], [ %8, %.lr.ph316 ] ; 3 uses
+  %i.as = getelementptr inbounds nuw [40 x i8], ptr %1, i64 %indvars.iv387539 ; 2 uses
   store i32 %.0321, ptr %i.as, align 8, !tbaa !29
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 4
   store i32 0, ptr %i.at, align 4, !tbaa !30
-  %indvars.iv.next388 = add nsw i64 %indvars.iv387539, 1 ; 3 uses
-  %exitcond390.not = icmp eq i64 %indvars.iv.next388, %7
-  br i1 %exitcond390.not, label %..loopexit264.loopexit_crit_edge, label %bb.i, !llvm.loop !148
+  %indvars.iv.next388 = add nuw nsw i64 %indvars.iv387539, 1 ; 3 uses
+  %9 = trunc nuw i64 %indvars.iv.next388 to i32
+  %10 = icmp sgt i32 %2, %9
+  br i1 %10, label %bb.i, label %..loopexit264.loopexit_crit_edge, !llvm.loop !148
 
 bb.j:                                             ; preds = %bb.h
   %i.au = icmp eq i32 %.0321, %6                  ; 2 uses
@@ -1116,19 +1116,19 @@ GetASN_StoreData.exit:                            ; preds = %.lr.ph131.i.epil.pr
   br i1 %i.oa, label %.preheader265, label %.loopexit264
 
 .preheader265:                                    ; preds = %GetASN_StoreData.exit
-  %.1150308 = add nsw i32 %.1153322, 1            ; 2 uses
+  %.1150308 = add nuw nsw i32 %.1153322, 1        ; 2 uses
   %i.ob = icmp slt i32 %.1150308, %2
   br i1 %i.ob, label %.lr.ph, label %.loopexit264
 
 .lr.ph:                                           ; preds = %.preheader265
   %i.oc = load i8, ptr %i.n, align 1, !tbaa !24
-  %10 = sext i32 %.1150308 to i64
+  %11 = zext i32 %.1150308 to i64
   br label %bb.ca
 
 bb.ca:                                            ; preds = %.lr.ph, %bb.cc
-  %indvars.iv = phi i64 [ %10, %.lr.ph ], [ %indvars.iv.next, %bb.cc ] ; 3 uses
-  %.1150.in309 = phi i32 [ %.1153322, %.lr.ph ], [ %i.oh, %bb.cc ]
-  %i.od = getelementptr inbounds [4 x i8], ptr %0, i64 %indvars.iv ; 2 uses
+  %indvars.iv = phi i64 [ %11, %.lr.ph ], [ %indvars.iv.next, %bb.cc ] ; 3 uses
+  %.1150.in309 = phi i32 [ %.1153322, %.lr.ph ], [ %13, %bb.cc ]
+  %i.od = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv ; 2 uses
   %i.oe = load i8, ptr %i.od, align 1, !tbaa !24
   %.not184 = icmp ugt i8 %i.oe, %i.oc
   br i1 %.not184, label %bb.cc, label %bb.cb
@@ -1140,22 +1140,23 @@ bb.cb:                                            ; preds = %bb.ca
   br i1 %.not185, label %bb.cc, label %.loopexit264
 
 bb.cc:                                            ; preds = %bb.ca, %bb.cb
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
-  %i.oh = trunc nsw i64 %indvars.iv to i32
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %7
-  br i1 %exitcond.not, label %.loopexit264, label %bb.ca, !llvm.loop !153
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %i.oh = trunc nuw i64 %indvars.iv.next to i32
+  %12 = icmp sgt i32 %2, %i.oh
+  %13 = trunc nuw i64 %indvars.iv to i32
+  br i1 %12, label %bb.ca, label %.loopexit264, !llvm.loop !153
 
 ..loopexit264.loopexit_crit_edge:                 ; preds = %.lr.ph540
   br label %.loopexit264, !llvm.loop !148
 
 ..loopexit264.loopexit_crit_edge541:              ; preds = %bb.i
-  %i.oi = trunc nsw i64 %indvars.iv387539 to i32
+  %i.oi = trunc nuw i64 %indvars.iv387539 to i32
   br label %.loopexit264
 
 .loopexit264:                                     ; preds = %bb.cb, %bb.cc, %.lr.ph316, %..loopexit264.loopexit_crit_edge, %..loopexit264.loopexit_crit_edge541, %.preheader265, %.preheader263, %GetASN_StoreData.exit, %bb.av
   %.2234 = phi i32 [ %i.nx, %GetASN_StoreData.exit ], [ %.1, %bb.av ], [ %.0321, %.preheader263 ], [ %.0321, %.lr.ph316 ], [ %i.nx, %.preheader265 ], [ %.0321, %..loopexit264.loopexit_crit_edge541 ], [ %.0321, %..loopexit264.loopexit_crit_edge ], [ %i.nx, %bb.cc ], [ %i.nx, %bb.cb ] ; 4 uses
   %.2154 = phi i32 [ %.1153322, %GetASN_StoreData.exit ], [ %.1153322, %bb.av ], [ %.1153322, %.preheader263 ], [ %.1153322, %.lr.ph316 ], [ %.1153322, %.preheader265 ], [ %i.oi, %..loopexit264.loopexit_crit_edge541 ], [ %i.k, %..loopexit264.loopexit_crit_edge ], [ %.1150.in309, %bb.cb ], [ %i.k, %bb.cc ]
-  %i.oj = add nsw i32 %.2154, 1                   ; 2 uses
+  %i.oj = add nuw nsw i32 %.2154, 1               ; 2 uses
   %i.ok = icmp slt i32 %i.oj, %2
   br i1 %i.ok, label %.lr.ph325, label %._crit_edge, !llvm.loop !154
 
@@ -1558,8 +1559,8 @@ BytePrecision.exit.a:                             ; preds = %bb.c
   %spec.select.i = select i1 %.not5.2.i, i32 1, i32 2
   br label %BytePrecision.exit.thread
 
-BytePrecision.exit.thread:                        ; preds = %BytePrecision.exit.a, %bb.c, %bb.b, %bb.a
-  %.03744 = phi i32 [ %spec.select.i, %BytePrecision.exit.a ], [ 3, %bb.c ], [ 4, %bb.b ], [ 1, %bb.a ] ; 9 uses
+BytePrecision.exit.thread:                        ; preds = %bb.a, %bb.b, %bb.c, %BytePrecision.exit.a
+  %.03744 = phi i32 [ 1, %bb.a ], [ 4, %bb.b ], [ %spec.select.i, %BytePrecision.exit.a ], [ 3, %bb.c ] ; 9 uses
   %i.c = shl nuw nsw i32 %.03744, 3
   %i.d = add nsw i32 %i.c, -1
   %i.e = lshr i32 %2, %i.d
@@ -1962,7 +1963,7 @@ BytePrecision.exit.i:                             ; preds = %bb.g
   br label %bb.h
 
 bb.h:                                             ; preds = %BytePrecision.exit.i, %bb.g, %bb.f, %GetAlgoV2.exit.thread
-  %.03744.i = phi i32 [ %spec.select.i.i, %BytePrecision.exit.i ], [ 3, %bb.g ], [ 4, %bb.f ], [ 1, %GetAlgoV2.exit.thread ] ; 2 uses
+  %.03744.i = phi i32 [ 1, %GetAlgoV2.exit.thread ], [ 4, %bb.f ], [ %spec.select.i.i, %BytePrecision.exit.i ], [ 3, %bb.g ] ; 2 uses
   %i.l = shl nuw nsw i32 %.03744.i, 3
   %i.m = add nsw i32 %i.l, -1
   %i.n = lshr i32 %11, %i.m
@@ -2365,7 +2366,7 @@ BytePrecision.exit.i328:                          ; preds = %bb.au
   br label %BytePrecision.exit.thread.i318
 
 BytePrecision.exit.thread.i318:                   ; preds = %BytePrecision.exit.i328, %bb.au, %bb.at, %SetOctetString.exit316
-  %.03744.i319 = phi i32 [ %spec.select.i.i330, %BytePrecision.exit.i328 ], [ 3, %bb.au ], [ 4, %bb.at ], [ 1, %SetOctetString.exit316 ] ; 9 uses
+  %.03744.i319 = phi i32 [ 1, %SetOctetString.exit316 ], [ 4, %bb.at ], [ %spec.select.i.i330, %BytePrecision.exit.i328 ], [ 3, %bb.au ] ; 9 uses
   %i.ja = shl nuw nsw i32 %.03744.i319, 3
   %i.jb = add nsw i32 %i.ja, -1
   %i.jc = lshr i32 %11, %i.jb

@@ -205,10 +205,10 @@ _ZNSt6vectorIPKN6google8protobuf15FieldDescriptorESaIS4_EE7reserveEm.exit: ; pre
   ret i32 %.072.lcssa
 
 bb.f:                                             ; preds = %.lr.ph, %_ZZNK6google8protobuf10Reflection25IsEmptyOrCollectSetFieldsILb0EPSt6vectorIPKNS0_15FieldDescriptorESaIS6_EEEEiRKNS0_7MessageERKNS0_10DescriptorET0_ENKUlRS5_E_clESH_.exit
-  %indvars.iv = phi i64 [ -1, %.lr.ph ], [ %indvars.iv.next, %_ZZNK6google8protobuf10Reflection25IsEmptyOrCollectSetFieldsILb0EPSt6vectorIPKNS0_15FieldDescriptorESaIS6_EEEEiRKNS0_7MessageERKNS0_10DescriptorET0_ENKUlRS5_E_clESH_.exit ]
   %.083 = phi ptr [ %i.ak, %.lr.ph ], [ %i.fb, %_ZZNK6google8protobuf10Reflection25IsEmptyOrCollectSetFieldsILb0EPSt6vectorIPKNS0_15FieldDescriptorESaIS6_EEEEiRKNS0_7MessageERKNS0_10DescriptorET0_ENKUlRS5_E_clESH_.exit ] ; 17 uses
+  %.03182 = phi i32 [ -1, %.lr.ph ], [ %4, %_ZZNK6google8protobuf10Reflection25IsEmptyOrCollectSetFieldsILb0EPSt6vectorIPKNS0_15FieldDescriptorESaIS6_EEEEiRKNS0_7MessageERKNS0_10DescriptorET0_ENKUlRS5_E_clESH_.exit ]
   %.07281 = phi i32 [ 0, %.lr.ph ], [ %.1, %_ZZNK6google8protobuf10Reflection25IsEmptyOrCollectSetFieldsILb0EPSt6vectorIPKNS0_15FieldDescriptorESaIS6_EEEEiRKNS0_7MessageERKNS0_10DescriptorET0_ENKUlRS5_E_clESH_.exit ] ; 7 uses
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
+  %4 = add nsw i32 %.03182, 1                     ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %.083, i64 3
   %i.as = load i8, ptr %i.ar, align 1
   %i.at = and i8 %i.as, 8
@@ -315,7 +315,8 @@ _ZNK6google8protobuf8internal16ReflectionSchema11InRealOneofEPKNS0_15FieldDescri
   br i1 %.not76, label %bb.w, label %bb.n
 
 bb.n:                                             ; preds = %_ZNK6google8protobuf8internal16ReflectionSchema11InRealOneofEPKNS0_15FieldDescriptorE.exit
-  %i.cp = getelementptr inbounds [4 x i8], ptr %i.f, i64 %indvars.iv.next
+  %5 = zext nneg i32 %4 to i64
+  %i.cp = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %5
   %i.cq = load i32, ptr %i.cp, align 4, !tbaa !71 ; 3 uses
   %.not35 = icmp eq i32 %i.cq, -1
   br i1 %.not35, label %bb.w, label %bb.o
@@ -718,9 +719,9 @@ _ZNK6google8protobuf8internal16ReflectionSchema11InRealOneofEPKNS0_15FieldDescri
   br i1 %.not.us.not, label %_ZNK6google8protobuf10Reflection26IsFieldPresentGivenHasbitsERKNS0_7MessageEPKNS0_15FieldDescriptorEPKjj.exit.thread, label %.lr.ph.split.us
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %.critedge
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.critedge ], [ -1, %.lr.ph ]
   %.03352 = phi ptr [ %i.cj, %.critedge ], [ %i.h, %.lr.ph ] ; 9 uses
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
+  %.03451 = phi i32 [ %4, %.critedge ], [ -1, %.lr.ph ]
+  %4 = add nsw i32 %.03451, 1                     ; 2 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %.03352, i64 3
   %i.ar = load i8, ptr %i.aq, align 1
   %i.as = and i8 %i.ar, 8
@@ -759,7 +760,8 @@ bb.c:                                             ; preds = %.lr.ph.split
   br i1 %.not42, label %_ZNK6google8protobuf10Reflection26IsFieldPresentGivenHasbitsERKNS0_7MessageEPKNS0_15FieldDescriptorEPKjj.exit.thread, label %.critedge
 
 _ZNK6google8protobuf8internal16ReflectionSchema11InRealOneofEPKNS0_15FieldDescriptorE.exit: ; preds = %.lr.ph.split
-  %i.br = getelementptr inbounds [4 x i8], ptr %i.f, i64 %indvars.iv.next
+  %5 = zext nneg i32 %4 to i64
+  %i.br = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %5
   %i.bs = load i32, ptr %i.br, align 4, !tbaa !71 ; 3 uses
   %.not41 = icmp eq i32 %i.bs, -1
   br i1 %.not41, label %bb.g, label %bb.d
@@ -1162,14 +1164,14 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge.
   br i1 %i.ap, label %bb.e, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_less_iterEEvT_S9_S9_RT0_.exit.i.i
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
-  %i.aq = getelementptr inbounds [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
+  %i.aq = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.019.i.i.i.i.i
   store i32 %i.ao, ptr %i.aq, align 4, !tbaa !71
   %.not7.i.i.i = icmp eq i64 %.0920.i.i56.i.i.i, 0
   br i1 %.not7.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_less_iterEEvT_S9_S9_RT0_.exit.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !5
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_less_iterEEvT_S9_S9_RT0_.exit.i.i: ; preds = %bb.e, %.lr.ph.i.i.i.i.i, %bb.d
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.d ], [ %.019.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ 0, %bb.e ]
-  %i.ar = getelementptr inbounds [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
+  %i.ar = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
   store i32 %i.j, ptr %i.ar, align 4, !tbaa !71
   %i.as = icmp sgt i64 %i.m, 4
   br i1 %i.as, label %.lr.ph.i.i, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEENS0_5__ops15_Iter_less_iterEEvT_S9_S9_T0_.exit, !llvm.loop !879
@@ -1572,7 +1574,7 @@ bb.c:                                             ; preds = %bb.a, %._crit_edge
   %i.aq = xor i64 %i.ap, %i.j                     ; 5 uses
   %i.ar = trunc i64 %i.ao to i8
   %i.as = and i8 %i.ar, 127                       ; 2 uses
-  %i.at = sub i64 %i.w, %i.aq                     ; 2 uses
+  %i.at = sub nsw i64 %i.w, %i.aq                 ; 2 uses
   %i.au = and i64 %i.k, %i.at
   %i.av = icmp eq i64 %i.au, 0
   br i1 %i.av, label %bb.d, label %bb.e, !prof !15
@@ -1975,7 +1977,7 @@ bb.c:                                             ; preds = %bb.a, %._crit_edge
   %i.ae = xor i64 %i.ad, %i.j                     ; 5 uses
   %i.af = trunc i64 %i.ac to i8
   %i.ag = and i8 %i.af, 127                       ; 2 uses
-  %i.ah = sub i64 %i.w, %i.ae                     ; 2 uses
+  %i.ah = sub nsw i64 %i.w, %i.ae                 ; 2 uses
   %i.ai = and i64 %i.k, %i.ah
   %i.aj = icmp eq i64 %i.ai, 0
   br i1 %i.aj, label %bb.d, label %bb.e, !prof !15
@@ -2378,14 +2380,14 @@ bb.k:                                             ; preds = %bb.l, %.lr.ph.i.i.i
   br i1 %i.dh, label %bb.l, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPPKN6google8protobuf15FieldDescriptorESt6vectorIS6_SaIS6_EEEENS0_5__ops15_Iter_comp_iterINS3_12_GLOBAL__N_117FieldNumberSorterEEEEvT_SH_SH_RT0_.exit.i.i
 
 bb.l:                                             ; preds = %bb.k
-  %i.di = getelementptr inbounds [8 x i8], ptr %.fr29, i64 %.010.i.i.i.i15.i
+  %i.di = getelementptr inbounds nuw [8 x i8], ptr %.fr29, i64 %.010.i.i.i.i15.i
   store ptr %i.df, ptr %i.di, align 8, !tbaa !42
   %.not9.i.i.i = icmp eq i64 %.0911.i.i78.i.i.i, 0
   br i1 %.not9.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPPKN6google8protobuf15FieldDescriptorESt6vectorIS6_SaIS6_EEEENS0_5__ops15_Iter_comp_iterINS3_12_GLOBAL__N_117FieldNumberSorterEEEEvT_SH_SH_RT0_.exit.i.i, label %bb.k, !llvm.loop !1144
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPPKN6google8protobuf15FieldDescriptorESt6vectorIS6_SaIS6_EEEENS0_5__ops15_Iter_comp_iterINS3_12_GLOBAL__N_117FieldNumberSorterEEEEvT_SH_SH_RT0_.exit.i.i: ; preds = %bb.l, %bb.k, %bb.j
   %.0.lcssa.i.i.i.i18.i = phi i64 [ 0, %bb.j ], [ %.010.i.i.i.i15.i, %bb.k ], [ 0, %bb.l ]
-  %i.dj = getelementptr inbounds [8 x i8], ptr %.fr29, i64 %.0.lcssa.i.i.i.i18.i
+  %i.dj = getelementptr inbounds nuw [8 x i8], ptr %.fr29, i64 %.0.lcssa.i.i.i.i18.i
   store ptr %i.bx, ptr %i.dj, align 8, !tbaa !42
   %i.dk = icmp sgt i64 %i.ca, 8
   br i1 %i.dk, label %.lr.ph.i9.i, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPPKN6google8protobuf15FieldDescriptorESt6vectorIS6_SaIS6_EEEENS0_5__ops15_Iter_comp_iterINS3_12_GLOBAL__N_117FieldNumberSorterEEEEvT_SH_SH_T0_.exit, !llvm.loop !1146

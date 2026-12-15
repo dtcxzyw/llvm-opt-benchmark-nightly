@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %_ZNSt6vectorIiSaIiE
   br i1 %.not98, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %.lr.ph
-  %9 = sext i32 %.084167 to i64
+  %9 = zext nneg i32 %.084167 to i64
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0137.0, i64 %9
   store i32 %i.au, ptr %i.aw, align 4, !tbaa !46
   %i.ax = sext i32 %i.au to i64
@@ -215,7 +215,7 @@ bb.i:                                             ; preds = %.lr.ph
           to label %bb.j unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.j:                                             ; preds = %bb.i
-  %i.bc = add nsw i32 %.084167, 1
+  %i.bc = add nuw nsw i32 %.084167, 1
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph, %bb.j
@@ -246,7 +246,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.bk, label %bb.p, label %bb.n, !llvm.loop !135
 
 bb.n:                                             ; preds = %bb.m
-  %10 = sext i32 %.286170 to i64
+  %10 = zext nneg i32 %.286170 to i64
   %i.bl = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0137.0, i64 %10
   store i32 %i.bf, ptr %i.bl, align 4, !tbaa !46
   %i.bm = load ptr, ptr %3, align 8, !tbaa !23
@@ -256,7 +256,7 @@ bb.n:                                             ; preds = %bb.m
           to label %bb.o unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.o:                                             ; preds = %bb.n
-  %i.bq = add nsw i32 %.286170, 1
+  %i.bq = add nuw nsw i32 %.286170, 1
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.m, %bb.o
@@ -659,11 +659,11 @@ bb.d:                                             ; preds = %bb.c
   %i.am = load i32, ptr %i.al, align 8, !tbaa !76
   %i.an = sext i32 %i.am to i64
   %i.ao = mul nsw i64 %indvars.iv35, %i.an
-  %6 = sext i32 %.02428 to i64
+  %6 = zext nneg i32 %.02428 to i64
   %i.ap = getelementptr [4 x i8], ptr %i.ak, i64 %i.ao
   %i.aq = getelementptr [4 x i8], ptr %i.ap, i64 %6
   store i32 %i.ah, ptr %i.aq, align 4, !tbaa !46
-  %i.ar = add nsw i32 %.02428, 1
+  %i.ar = add nuw nsw i32 %.02428, 1
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -720,7 +720,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef i32 @_ZN5faiss3NSG9tree_growEPNS_5IndexERSt6vectorIiSaIiEE(ptr noundef nonnull align 8 dereferenceable(5056) %0, ptr noundef %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %2) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
+define noundef range(i32 0, -2147483648) i32 @_ZN5faiss3NSG9tree_growEPNS_5IndexERSt6vectorIiSaIiEE(ptr noundef nonnull align 8 dereferenceable(5056) %0, ptr noundef %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %2) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %3 = alloca %"class.std::unique_ptr.31", align 8 ; 8 uses
   %4 = alloca %"class.std::unique_ptr.31", align 8 ; 8 uses
@@ -968,24 +968,28 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.e = sext i32 %1 to i64
+  %i.e = sext i32 %1 to i64                       ; 2 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %bb.c
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.c ] ; 4 uses
-  %i.f = phi i32 [ %i.b, %.lr.ph ], [ %i.o, %bb.c ]
-  %i.g = load ptr, ptr %i.d, align 8, !tbaa !90
-  %3 = sext i32 %i.f to i64
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.c ] ; 5 uses
+  %i.f = phi i32 [ %i.b, %.lr.ph ], [ %i.o, %bb.c ] ; 2 uses
+  %i.g = load ptr, ptr %i.d, align 8, !tbaa !90   ; 2 uses
+  %3 = zext nneg i32 %i.f to i64
   %i.h = mul nsw i64 %3, %i.e
   %i.i = getelementptr [8 x i8], ptr %i.g, i64 %i.h
-  %i.j = getelementptr [8 x i8], ptr %i.i, i64 %indvars.iv ; 2 uses
+  %i.j = getelementptr [8 x i8], ptr %i.i, i64 %indvars.iv
   %i.k = load i32, ptr %i.j, align 4, !tbaa !109
   %i.l = icmp slt i32 %i.k, 0
   br i1 %i.l, label %.loopexit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
+  %4 = sext i32 %i.f to i64
+  %5 = mul nsw i64 %4, %i.e
+  %6 = getelementptr [8 x i8], ptr %i.g, i64 %5
+  %7 = getelementptr [8 x i8], ptr %6, i64 %indvars.iv
   %i.m = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv
-  %i.n = load i64, ptr %i.j, align 4
+  %i.n = load i64, ptr %7, align 4
   store i64 %i.n, ptr %i.m, align 4
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.o = load i32, ptr %i.a, align 8, !tbaa !88   ; 2 uses
@@ -1128,7 +1132,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %bb.c
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.c ] ; 4 uses
   %i.g = phi i32 [ %i.b, %.lr.ph ], [ %i.n, %bb.c ]
-  %3 = sext i32 %i.g to i64
+  %3 = zext nneg i32 %i.g to i64
   %i.h = mul nsw i64 %3, %i.f
   %i.i = getelementptr [4 x i8], ptr %i.e, i64 %i.h
   %i.j = getelementptr [4 x i8], ptr %i.i, i64 %indvars.iv
@@ -1426,7 +1430,7 @@ bb.h:                                             ; preds = %_ZNSt6vectorIiSaIiE
   br i1 %.not98, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %.lr.ph
-  %9 = sext i32 %.084163 to i64
+  %9 = zext nneg i32 %.084163 to i64
   %i.ax = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0133.0, i64 %9
   store i32 %i.av, ptr %i.ax, align 4, !tbaa !46
   %sext99 = shl i64 %i.au, 32
@@ -1438,7 +1442,7 @@ bb.i:                                             ; preds = %.lr.ph
           to label %bb.j unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.j:                                             ; preds = %bb.i
-  %i.bd = add nsw i32 %.084163, 1
+  %i.bd = add nuw nsw i32 %.084163, 1
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph, %bb.j
@@ -1469,7 +1473,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.bl, label %bb.p, label %bb.n, !llvm.loop !187
 
 bb.n:                                             ; preds = %bb.m
-  %10 = sext i32 %.286166 to i64
+  %10 = zext nneg i32 %.286166 to i64
   %i.bm = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0133.0, i64 %10
   store i32 %i.bg, ptr %i.bm, align 4, !tbaa !46
   %i.bn = load ptr, ptr %3, align 8, !tbaa !23
@@ -1479,7 +1483,7 @@ bb.n:                                             ; preds = %bb.m
           to label %bb.o unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.o:                                             ; preds = %bb.n
-  %i.br = add nsw i32 %.286166, 1
+  %i.br = add nuw nsw i32 %.286166, 1
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.m, %bb.o
@@ -1882,7 +1886,7 @@ bb.h:                                             ; preds = %_ZNSt6vectorIiSaIiE
   br i1 %.not99, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %.lr.ph
-  %9 = sext i32 %.084194 to i64
+  %9 = zext nneg i32 %.084194 to i64
   %i.ax = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0154.0, i64 %9
   store i32 %i.av, ptr %i.ax, align 4, !tbaa !46
   %sext100 = shl i64 %i.au, 32
@@ -1894,7 +1898,7 @@ bb.i:                                             ; preds = %.lr.ph
           to label %bb.j unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.j:                                             ; preds = %bb.i
-  %i.bd = add nsw i32 %.084194, 1
+  %i.bd = add nuw nsw i32 %.084194, 1
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph, %bb.j
@@ -1930,7 +1934,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.bn, label %bb.p, label %bb.n, !llvm.loop !195
 
 bb.n:                                             ; preds = %bb.m
-  %10 = sext i32 %.286197 to i64
+  %10 = zext nneg i32 %.286197 to i64
   %i.bo = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0154.0, i64 %10
   store i32 %i.bi, ptr %i.bo, align 4, !tbaa !46
   %i.bp = load ptr, ptr %3, align 8, !tbaa !23
@@ -1940,7 +1944,7 @@ bb.n:                                             ; preds = %bb.m
           to label %bb.o unwind label %.loopexit.split-lp171.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.o:                                             ; preds = %bb.n
-  %i.bt = add nsw i32 %.286197, 1
+  %i.bt = add nuw nsw i32 %.286197, 1
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.m, %bb.o
@@ -2343,7 +2347,7 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge.
   br i1 %i.au, label %bb.e, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPN5faiss3nsg4NodeESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_less_iterEEvT_SC_SC_RT0_.exit.i.i
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
-  %i.av = getelementptr inbounds [8 x i8], ptr %0, i64 %.020.i.i.i.i.i
+  %i.av = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.020.i.i.i.i.i
   %i.aw = load i64, ptr %i.ar, align 4
   store i64 %i.aw, ptr %i.av, align 4
   %.not9.i.i.i = icmp eq i64 %.0921.i.i78.i.i.i, 0
@@ -2351,7 +2355,7 @@ bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPN5faiss3nsg4NodeESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_less_iterEEvT_SC_SC_RT0_.exit.i.i: ; preds = %bb.e, %.lr.ph.i.i.i.i.i, %bb.d
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.d ], [ %.020.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ 0, %bb.e ]
-  %i.ax = getelementptr inbounds [8 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
+  %i.ax = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
   store i64 %.sroa.02.0.copyload.i.i.i, ptr %i.ax, align 4
   %i.ay = icmp sgt i64 %i.n, 8
   br i1 %i.ay, label %.lr.ph.i.i, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPN5faiss3nsg4NodeESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_less_iterEEvT_SC_SC_T0_.exit, !llvm.loop !219
@@ -2754,7 +2758,7 @@ bb.h:                                             ; preds = %_ZNSt6vectorIiSaIiE
   br i1 %.not99, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %.lr.ph
-  %9 = sext i32 %.084197 to i64
+  %9 = zext nneg i32 %.084197 to i64
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0158.0, i64 %9
   store i32 %i.au, ptr %i.aw, align 4, !tbaa !46
   %i.ax = sext i32 %i.au to i64
@@ -2765,7 +2769,7 @@ bb.i:                                             ; preds = %.lr.ph
           to label %bb.j unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.j:                                             ; preds = %bb.i
-  %i.bc = add nsw i32 %.084197, 1
+  %i.bc = add nuw nsw i32 %.084197, 1
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph, %bb.j
@@ -2801,7 +2805,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.bm, label %bb.p, label %bb.n, !llvm.loop !238
 
 bb.n:                                             ; preds = %bb.m
-  %10 = sext i32 %.286200 to i64
+  %10 = zext nneg i32 %.286200 to i64
   %i.bn = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0158.0, i64 %10
   store i32 %i.bh, ptr %i.bn, align 4, !tbaa !46
   %i.bo = load ptr, ptr %3, align 8, !tbaa !23
@@ -2811,7 +2815,7 @@ bb.n:                                             ; preds = %bb.m
           to label %bb.o unwind label %.loopexit.split-lp174.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.o:                                             ; preds = %bb.n
-  %i.bs = add nsw i32 %.286200, 1
+  %i.bs = add nuw nsw i32 %.286200, 1
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.m, %bb.o

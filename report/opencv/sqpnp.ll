@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %vector.ph, %bb.b
   br i1 %exitcond.not, label %bb.a, label %bb.b, !llvm.loop !158
 
 bb.c:                                             ; preds = %bb.f
-  %i.aej = sext i32 %.2481 to i64                 ; 2 uses
+  %i.aej = sext i32 %.2481 to i64
   %i.aek = getelementptr inbounds [8 x i8], ptr %7, i64 %i.aej ; 9 uses
   %i.ael = load double, ptr %i.aek, align 8, !tbaa !10, !noalias !172 ; 3 uses
   %i.aem = getelementptr i8, ptr %i.aek, i64 72
@@ -288,7 +288,8 @@ bb.c:                                             ; preds = %bb.f
   %i.ahe = fmul double %i.agn, %i.agc             ; 2 uses
   %i.ahf = getelementptr inbounds nuw i8, ptr %3, i64 200
   store double %i.ahe, ptr %i.ahf, align 8, !tbaa !10
-  %i.ahg = getelementptr inbounds [8 x i8], ptr %i.a, i64 %i.aej
+  %10 = zext nneg i32 %.2481 to i64
+  %i.ahg = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %10
   store double -1.000000e+00, ptr %i.ahg, align 8, !tbaa !10
   %i.ahh = load double, ptr %5, align 8, !tbaa !10
   %i.ahi = insertelement <2 x double> poison, double %i.aci, i64 0
@@ -357,7 +358,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.d, %bb.e
-  %.2481 = phi i32 [ %.1480, %bb.e ], [ %.0479658, %bb.d ] ; 2 uses
+  %.2481 = phi i32 [ %.1480, %bb.e ], [ %.0479658, %bb.d ] ; 3 uses
   %.2473 = phi double [ %.1472, %bb.e ], [ %.0471659, %bb.d ]
   %indvars.iv.next674 = add nuw nsw i64 %indvars.iv673, 1 ; 2 uses
   %exitcond676.not = icmp eq i64 %indvars.iv.next674, 9
@@ -760,7 +761,7 @@ _ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit.us40:    ; preds = %_ZN2cv3Mat2atINS_7P
 ._crit_edge:                                      ; preds = %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit.us40, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit.us28, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit.us, %middle.block, %middle.block100, %middle.block126, %_ZNK2cv11_InputArray6getMatEi.exit
   %.018.lcssa = phi i32 [ 0, %_ZNK2cv11_InputArray6getMatEi.exit ], [ %.119.us30, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit.us28 ], [ %.119.us42, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit.us40 ], [ %.119.us, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit.us ], [ %i.cl, %middle.block126 ], [ %i.fo, %middle.block100 ], [ %i.il, %middle.block ], [ %.119, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit ]
   %.017.lcssa = phi i32 [ 0, %_ZNK2cv11_InputArray6getMatEi.exit ], [ %.1.us32, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit.us28 ], [ %.1.us44, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit.us40 ], [ %.1.us, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit.us ], [ %i.ck, %middle.block126 ], [ %i.fn, %middle.block100 ], [ %i.ik, %middle.block ], [ %.1, %_ZN2cv3Mat2atINS_7Point3_IdEEEERT_i.exit ]
-  %4 = icmp samesign uge i32 %.018.lcssa, %.017.lcssa
+  %4 = icmp sge i32 %.018.lcssa, %.017.lcssa
   call void @_ZN2cv3MatD1Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %3) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #16
   ret i1 %4

@@ -204,8 +204,9 @@ pgstat_get_kind_info.exit.i:                      ; preds = %bb.k
   br i1 %.not73.i, label %pgstat_get_kind_info.exit.thread.i, label %.thread.i
 
 bb.l:                                             ; preds = %bb.i
-  %4 = icmp samesign ugt i64 %indvars.iv.i, 6
-  br i1 %4, label %bb.m, label %pgstat_get_kind_info.exit.thread.i
+  %4 = add nsw i64 %indvars.iv.i, -7
+  %or.cond.not.i = icmp ult i64 %4, 7
+  br i1 %or.cond.not.i, label %bb.m, label %pgstat_get_kind_info.exit.thread.i
 
 .thread.i:                                        ; preds = %pgstat_get_kind_info.exit.i
   %i.x = load i8, ptr %i.w, align 8
@@ -608,7 +609,7 @@ bb.o:                                             ; preds = %.preheader.preheade
 
 .preheader.1:                                     ; preds = %..preheader.1_crit_edge, %.preheader.preheader
   %i.ag = phi ptr [ %.pre, %..preheader.1_crit_edge ], [ %i.aa, %.preheader.preheader ] ; 2 uses
-  %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
+  %i.ah = getelementptr i8, ptr %i.ag, i64 8
   %i.ai = load ptr, ptr %i.ah, align 8            ; 2 uses
   %.not22.1 = icmp eq ptr %i.ai, null
   br i1 %.not22.1, label %.preheader.2, label %bb.p
@@ -626,7 +627,7 @@ bb.p:                                             ; preds = %.preheader.1
 
 .preheader.2:                                     ; preds = %..preheader.2_crit_edge, %.preheader.1
   %i.an = phi ptr [ %.pre41, %..preheader.2_crit_edge ], [ %i.ag, %.preheader.1 ] ; 2 uses
-  %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 16
+  %i.ao = getelementptr i8, ptr %i.an, i64 16
   %i.ap = load ptr, ptr %i.ao, align 8            ; 2 uses
   %.not22.2 = icmp eq ptr %i.ap, null
   br i1 %.not22.2, label %.preheader.3, label %bb.q
@@ -644,7 +645,7 @@ bb.q:                                             ; preds = %.preheader.2
 
 .preheader.3:                                     ; preds = %..preheader.3_crit_edge, %.preheader.2
   %i.au = phi ptr [ %.pre42, %..preheader.3_crit_edge ], [ %i.an, %.preheader.2 ] ; 2 uses
-  %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 24
+  %i.av = getelementptr i8, ptr %i.au, i64 24
   %i.aw = load ptr, ptr %i.av, align 8            ; 2 uses
   %.not22.3 = icmp eq ptr %i.aw, null
   br i1 %.not22.3, label %.preheader.4, label %bb.r
@@ -662,7 +663,7 @@ bb.r:                                             ; preds = %.preheader.3
 
 .preheader.4:                                     ; preds = %..preheader.4_crit_edge, %.preheader.3
   %i.bb = phi ptr [ %.pre43, %..preheader.4_crit_edge ], [ %i.au, %.preheader.3 ] ; 2 uses
-  %i.bc = getelementptr inbounds nuw i8, ptr %i.bb, i64 32
+  %i.bc = getelementptr i8, ptr %i.bb, i64 32
   %i.bd = load ptr, ptr %i.bc, align 8            ; 2 uses
   %.not22.4 = icmp eq ptr %i.bd, null
   br i1 %.not22.4, label %.preheader.5, label %bb.s
@@ -680,7 +681,7 @@ bb.s:                                             ; preds = %.preheader.4
 
 .preheader.5:                                     ; preds = %..preheader.5_crit_edge, %.preheader.4
   %i.bi = phi ptr [ %.pre44, %..preheader.5_crit_edge ], [ %i.bb, %.preheader.4 ] ; 2 uses
-  %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 40
+  %i.bj = getelementptr i8, ptr %i.bi, i64 40
   %i.bk = load ptr, ptr %i.bj, align 8            ; 2 uses
   %.not22.5 = icmp eq ptr %i.bk, null
   br i1 %.not22.5, label %.preheader.6, label %bb.t
@@ -698,7 +699,7 @@ bb.t:                                             ; preds = %.preheader.5
 
 .preheader.6:                                     ; preds = %..preheader.6_crit_edge, %.preheader.5
   %i.bp = phi ptr [ %.pre45, %..preheader.6_crit_edge ], [ %i.bi, %.preheader.5 ] ; 2 uses
-  %i.bq = getelementptr inbounds nuw i8, ptr %i.bp, i64 48
+  %i.bq = getelementptr i8, ptr %i.bp, i64 48
   %i.br = load ptr, ptr %i.bq, align 8            ; 2 uses
   %.not22.6 = icmp eq ptr %i.br, null
   br i1 %.not22.6, label %.preheader.7, label %bb.u
@@ -716,7 +717,7 @@ bb.u:                                             ; preds = %.preheader.6
 
 .preheader.7:                                     ; preds = %..preheader.7_crit_edge, %.preheader.6
   %i.bw = phi ptr [ %.pre46, %..preheader.7_crit_edge ], [ %i.bp, %.preheader.6 ] ; 2 uses
-  %i.bx = getelementptr inbounds nuw i8, ptr %i.bw, i64 56
+  %i.bx = getelementptr i8, ptr %i.bw, i64 56
   %i.by = load ptr, ptr %i.bx, align 8            ; 2 uses
   %.not22.7 = icmp eq ptr %i.by, null
   br i1 %.not22.7, label %.preheader.8, label %bb.v
@@ -734,7 +735,7 @@ bb.v:                                             ; preds = %.preheader.7
 
 .preheader.8:                                     ; preds = %..preheader.8_crit_edge, %.preheader.7
   %i.cd = phi ptr [ %.pre47, %..preheader.8_crit_edge ], [ %i.bw, %.preheader.7 ]
-  %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 64
+  %i.ce = getelementptr i8, ptr %i.cd, i64 64
   %i.cf = load ptr, ptr %i.ce, align 8            ; 2 uses
   %.not22.8 = icmp eq ptr %i.cf, null
   br i1 %.not22.8, label %.thread28, label %bb.w
@@ -903,7 +904,7 @@ bb.t:                                             ; preds = %bb.aj, %bb.ah, %bb.
 
 bb.u:                                             ; preds = %._crit_edge, %bb.r
   %i.bh = phi ptr [ %.pre, %._crit_edge ], [ %i.ai, %bb.r ] ; 2 uses
-  %i.bi = getelementptr inbounds nuw i8, ptr %i.bh, i64 8
+  %i.bi = getelementptr i8, ptr %i.bh, i64 8
   %i.bj = load ptr, ptr %i.bi, align 8            ; 2 uses
   %i.bk = icmp eq ptr %i.bj, null
   br i1 %i.bk, label %bb.w, label %bb.v
@@ -922,7 +923,7 @@ bb.v:                                             ; preds = %bb.u
 
 bb.w:                                             ; preds = %._crit_edge37, %bb.u
   %i.bp = phi ptr [ %.pre38, %._crit_edge37 ], [ %i.bh, %bb.u ] ; 2 uses
-  %i.bq = getelementptr inbounds nuw i8, ptr %i.bp, i64 16
+  %i.bq = getelementptr i8, ptr %i.bp, i64 16
   %i.br = load ptr, ptr %i.bq, align 8            ; 2 uses
   %i.bs = icmp eq ptr %i.br, null
   br i1 %i.bs, label %bb.y, label %bb.x
@@ -941,7 +942,7 @@ bb.x:                                             ; preds = %bb.w
 
 bb.y:                                             ; preds = %._crit_edge39, %bb.w
   %i.bx = phi ptr [ %.pre40, %._crit_edge39 ], [ %i.bp, %bb.w ] ; 2 uses
-  %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 24
+  %i.by = getelementptr i8, ptr %i.bx, i64 24
   %i.bz = load ptr, ptr %i.by, align 8            ; 2 uses
   %i.ca = icmp eq ptr %i.bz, null
   br i1 %i.ca, label %bb.aa, label %bb.z
@@ -960,7 +961,7 @@ bb.z:                                             ; preds = %bb.y
 
 bb.aa:                                            ; preds = %._crit_edge41, %bb.y
   %i.cf = phi ptr [ %.pre42, %._crit_edge41 ], [ %i.bx, %bb.y ] ; 2 uses
-  %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 32
+  %i.cg = getelementptr i8, ptr %i.cf, i64 32
   %i.ch = load ptr, ptr %i.cg, align 8            ; 2 uses
   %i.ci = icmp eq ptr %i.ch, null
   br i1 %i.ci, label %bb.ac, label %bb.ab
@@ -979,7 +980,7 @@ bb.ab:                                            ; preds = %bb.aa
 
 bb.ac:                                            ; preds = %._crit_edge43, %bb.aa
   %i.cn = phi ptr [ %.pre44, %._crit_edge43 ], [ %i.cf, %bb.aa ] ; 2 uses
-  %i.co = getelementptr inbounds nuw i8, ptr %i.cn, i64 40
+  %i.co = getelementptr i8, ptr %i.cn, i64 40
   %i.cp = load ptr, ptr %i.co, align 8            ; 2 uses
   %i.cq = icmp eq ptr %i.cp, null
   br i1 %i.cq, label %bb.ae, label %bb.ad
@@ -998,7 +999,7 @@ bb.ad:                                            ; preds = %bb.ac
 
 bb.ae:                                            ; preds = %._crit_edge45, %bb.ac
   %i.cv = phi ptr [ %.pre46, %._crit_edge45 ], [ %i.cn, %bb.ac ] ; 2 uses
-  %i.cw = getelementptr inbounds nuw i8, ptr %i.cv, i64 48
+  %i.cw = getelementptr i8, ptr %i.cv, i64 48
   %i.cx = load ptr, ptr %i.cw, align 8            ; 2 uses
   %i.cy = icmp eq ptr %i.cx, null
   br i1 %i.cy, label %bb.ag, label %bb.af
@@ -1017,7 +1018,7 @@ bb.af:                                            ; preds = %bb.ae
 
 bb.ag:                                            ; preds = %._crit_edge47, %bb.ae
   %i.dd = phi ptr [ %.pre48, %._crit_edge47 ], [ %i.cv, %bb.ae ] ; 2 uses
-  %i.de = getelementptr inbounds nuw i8, ptr %i.dd, i64 56
+  %i.de = getelementptr i8, ptr %i.dd, i64 56
   %i.df = load ptr, ptr %i.de, align 8            ; 2 uses
   %i.dg = icmp eq ptr %i.df, null
   br i1 %i.dg, label %bb.ai, label %bb.ah
@@ -1036,7 +1037,7 @@ bb.ah:                                            ; preds = %bb.ag
 
 bb.ai:                                            ; preds = %._crit_edge49, %bb.ag
   %i.dl = phi ptr [ %.pre50, %._crit_edge49 ], [ %i.dd, %bb.ag ] ; 2 uses
-  %i.dm = getelementptr inbounds nuw i8, ptr %i.dl, i64 64
+  %i.dm = getelementptr i8, ptr %i.dl, i64 64
   %i.dn = load ptr, ptr %i.dm, align 8            ; 2 uses
   %i.do = icmp eq ptr %i.dn, null
   br i1 %i.do, label %bb.ak, label %bb.aj

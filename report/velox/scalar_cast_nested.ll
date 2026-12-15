@@ -205,9 +205,9 @@ _ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit:            ; preds = %.noexc116, %_ZNSt6v
 
 bb.c:                                             ; preds = %.lr.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread206
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread206 ] ; 3 uses
-  %.067223 = phi i32 [ 0, %.lr.ph ], [ %.269.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread206 ] ; 4 uses
+  %.067223 = phi i32 [ 0, %.lr.ph ], [ %.269.ph, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread206 ] ; 5 uses
   %i.au = getelementptr inbounds nuw [16 x i8], ptr %i.ar, i64 %indvars.iv
-  %22 = sext i32 %.067223 to i64                  ; 2 uses
+  %22 = zext nneg i32 %.067223 to i64
   %i.av = getelementptr inbounds nuw [16 x i8], ptr %i.as, i64 %22
   %i.aw = load ptr, ptr %i.au, align 8, !tbaa !161 ; 3 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 24
@@ -372,8 +372,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit126: ; preds = %_Z
   br label %bb.dd
 
 bb.n:                                             ; preds = %bb.e, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread
-  %i.dd = add nsw i32 %.067223, 1
-  %i.de = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0201.0, i64 %22
+  %i.dd = add nuw nsw i32 %.067223, 1
+  %23 = zext nneg i32 %.067223 to i64
+  %i.de = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0201.0, i64 %23
   %i.df = trunc nuw nsw i64 %indvars.iv to i32
   store i32 %i.df, ptr %i.de, align 4, !tbaa !107
   br label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread206

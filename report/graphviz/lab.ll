@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 gv_calloc.exit120:                                ; preds = %bb.e
-  %i.ak = add i32 %.2105, -1                      ; 5 uses
+  %i.ak = add i32 %.2105, -1                      ; 6 uses
   %i.al = icmp sgt i32 %.2105, 1
   br i1 %i.al, label %.lr.ph141.preheader, label %._crit_edge145
 
@@ -404,7 +404,7 @@ bb.j:                                             ; preds = %gv_calloc.exit123
   br label %.loopexit
 
 bb.k:                                             ; preds = %gv_calloc.exit123
-  %i.do = sext i32 %i.ak to i64                   ; 2 uses
+  %i.do = sext i32 %i.ak to i64
   %i.dp = getelementptr inbounds [8 x i8], ptr %i.af, i64 %i.do
   %i.dq = load double, ptr %i.dp, align 8, !tbaa !19
   %i.dr = add nsw i32 %1, -1
@@ -430,14 +430,14 @@ bb.l:                                             ; preds = %bb.l, %bb.k
   %.197154 = phi i32 [ %.2.lcssa, %.critedge ], [ %i.dx, %.lr.ph157.preheader ] ; 4 uses
   %.098153 = phi i32 [ %.199, %.critedge ], [ 0, %.lr.ph157.preheader ] ; 2 uses
   %.2102152 = phi i32 [ %i.fd, %.critedge ], [ 0, %.lr.ph157.preheader ]
-  %3 = sext i32 %.098153 to i64                   ; 2 uses
-  %i.dy = getelementptr inbounds [24 x i8], ptr %i.l, i64 %3 ; 2 uses
-  %4 = sext i32 %.197154 to i64                   ; 3 uses
-  %i.dz = getelementptr inbounds [24 x i8], ptr %i.l, i64 %4 ; 2 uses
-  %i.ea = getelementptr inbounds [8 x i8], ptr %i.af, i64 %3
+  %3 = zext nneg i32 %.098153 to i64              ; 2 uses
+  %i.dy = getelementptr inbounds nuw [24 x i8], ptr %i.l, i64 %3 ; 2 uses
+  %4 = zext i32 %.197154 to i64                   ; 3 uses
+  %i.dz = getelementptr inbounds nuw [24 x i8], ptr %i.l, i64 %4 ; 2 uses
+  %i.ea = getelementptr inbounds nuw [8 x i8], ptr %i.af, i64 %3
   %i.eb = load double, ptr %i.ea, align 8, !tbaa !19 ; 2 uses
   %i.ec = fsub double %.095155, %i.eb
-  %i.ed = getelementptr inbounds [8 x i8], ptr %i.af, i64 %4
+  %i.ed = getelementptr inbounds nuw [8 x i8], ptr %i.af, i64 %4
   %i.ee = load double, ptr %i.ed, align 8, !tbaa !19 ; 2 uses
   %i.ef = fsub double %i.ee, %i.eb                ; 2 uses
   %i.eg = fcmp olt double %i.ef, 1.000000e-03
@@ -466,26 +466,27 @@ bb.l:                                             ; preds = %bb.l, %bb.k
   br i1 %i.ev, label %.lr.ph148, label %.critedge
 
 .lr.ph148:                                        ; preds = %.lr.ph157
-  %5 = sext i32 %.199 to i64
-  %i.ew = getelementptr inbounds [8 x i8], ptr %i.af, i64 %5
+  %5 = zext nneg i32 %.199 to i64
+  %i.ew = getelementptr inbounds nuw [8 x i8], ptr %i.af, i64 %5
   %i.ex = load double, ptr %i.ew, align 8, !tbaa !19
   %i.ey = fadd double %i.dt, %i.ex
   br label %bb.m
 
 bb.m:                                             ; preds = %.lr.ph148, %bb.n
   %indvars.iv173 = phi i64 [ %4, %.lr.ph148 ], [ %indvars.iv.next174, %bb.n ] ; 3 uses
-  %i.ez = getelementptr inbounds [8 x i8], ptr %i.af, i64 %indvars.iv173
+  %i.ez = getelementptr inbounds nuw [8 x i8], ptr %i.af, i64 %indvars.iv173
   %i.fa = load double, ptr %i.ez, align 8, !tbaa !19
   %i.fb = fcmp olt double %i.fa, %i.ey
   br i1 %i.fb, label %bb.n, label %.critedge.loopexit.split.loop.exit
 
 bb.n:                                             ; preds = %bb.m
-  %indvars.iv.next174 = add nsw i64 %indvars.iv173, 1 ; 2 uses
-  %exitcond177.not = icmp eq i64 %indvars.iv.next174, %i.do
-  br i1 %exitcond177.not, label %.critedge, label %bb.m, !llvm.loop !59
+  %indvars.iv.next174 = add nuw nsw i64 %indvars.iv173, 1 ; 2 uses
+  %6 = trunc nuw i64 %indvars.iv.next174 to i32
+  %7 = icmp sgt i32 %i.ak, %6
+  br i1 %7, label %bb.m, label %.critedge, !llvm.loop !59
 
 .critedge.loopexit.split.loop.exit:               ; preds = %bb.m
-  %i.fc = trunc nsw i64 %indvars.iv173 to i32
+  %i.fc = trunc nuw i64 %indvars.iv173 to i32
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.n, %.critedge.loopexit.split.loop.exit, %.lr.ph157

@@ -202,7 +202,7 @@ declare ptr @T_FileStream_readLine(ptr noundef, ptr noundef, i32 noundef) local_
 declare void @T_FileStream_close(ptr noundef) local_unnamed_addr #5
 
 ; Function Attrs: mustprogress nounwind uwtable
-define i32 @u_parseCodePoints(ptr noundef %0, ptr nofree noundef writeonly captures(address_is_null) %1, i32 noundef %2, ptr nofree noundef captures(none) %3) local_unnamed_addr #6 {
+define range(i32 0, -2147483648) i32 @u_parseCodePoints(ptr noundef %0, ptr nofree noundef writeonly captures(address_is_null) %1, i32 noundef %2, ptr nofree noundef captures(none) %3) local_unnamed_addr #6 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
@@ -304,7 +304,7 @@ bb.k:                                             ; preds = %bb.i
 declare i64 @__isoc23_strtoul(ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #7
 
 ; Function Attrs: mustprogress nounwind uwtable
-define i32 @u_parseString(ptr noundef %0, ptr nofree noundef writeonly captures(address_is_null) %1, i32 noundef %2, ptr nofree noundef writeonly captures(address) %3, ptr nofree noundef captures(none) %4) local_unnamed_addr #6 {
+define range(i32 0, -2147483648) i32 @u_parseString(ptr noundef %0, ptr nofree noundef writeonly captures(address_is_null) %1, i32 noundef %2, ptr nofree noundef writeonly captures(address) %3, ptr nofree noundef captures(none) %4) local_unnamed_addr #6 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
@@ -342,7 +342,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %.backedge, %.preheader
   %.051 = phi ptr [ %0, %.preheader ], [ %i.o, %.backedge ]
   %.049 = phi ptr [ %3, %.preheader ], [ null, %.backedge ] ; 2 uses
-  %.0 = phi i32 [ 0, %.preheader ], [ %.0.be, %.backedge ] ; 10 uses
+  %.0 = phi i32 [ 0, %.preheader ], [ %.0.be, %.backedge ] ; 11 uses
   br label %bb.h
 
 bb.h:                                             ; preds = %.critedge.i, %bb.g
@@ -366,8 +366,8 @@ bb.i:                                             ; preds = %bb.h, %bb.h
   br i1 %i.j, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  %5 = sext i32 %.0 to i64
-  %i.k = getelementptr inbounds [2 x i8], ptr %1, i64 %5
+  %5 = zext nneg i32 %.0 to i64
+  %i.k = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %5
   store i16 0, ptr %i.k, align 2, !tbaa !24
   br label %bb.y
 
@@ -425,7 +425,7 @@ bb.t:                                             ; preds = %bb.s
 bb.u:                                             ; preds = %bb.t, %bb.s
   %i.s = icmp samesign ult i32 %i.n, 65536        ; 2 uses
   %i.t = select i1 %i.s, i32 1, i32 2
-  %i.u = add nsw i32 %i.t, %.0                    ; 2 uses
+  %i.u = add nuw nsw i32 %i.t, %.0                ; 2 uses
   %.not65 = icmp sgt i32 %i.u, %2
   br i1 %.not65, label %.backedge, label %bb.v
 
@@ -438,9 +438,9 @@ bb.v:                                             ; preds = %bb.u
 
 bb.w:                                             ; preds = %bb.v
   %i.v = trunc i64 %i.m to i16
-  %i.w = add nsw i32 %.0, 1
-  %6 = sext i32 %.0 to i64
-  %i.x = getelementptr inbounds [2 x i8], ptr %1, i64 %6
+  %i.w = add nuw nsw i32 %.0, 1
+  %6 = zext nneg i32 %.0 to i64
+  %i.x = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %6
   store i16 %i.v, ptr %i.x, align 2, !tbaa !24
   br label %.backedge
 
@@ -448,14 +448,16 @@ bb.x:                                             ; preds = %bb.v
   %i.y = lshr i64 %i.m, 10
   %i.z = trunc i64 %i.y to i16
   %i.aa = add i16 %i.z, -10304
-  %7 = sext i32 %.0 to i64
-  %i.ab = getelementptr inbounds [2 x i8], ptr %1, i64 %7 ; 2 uses
+  %7 = zext nneg i32 %.0 to i64
+  %i.ab = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %7
   store i16 %i.aa, ptr %i.ab, align 2, !tbaa !24
   %i.ac = trunc i64 %i.m to i16
   %i.ad = and i16 %i.ac, 1023
   %i.ae = or disjoint i16 %i.ad, -9216
-  %i.af = add nsw i32 %.0, 2
-  %i.ag = getelementptr i8, ptr %i.ab, i64 2
+  %i.af = add nuw nsw i32 %.0, 2
+  %8 = zext nneg i32 %.0 to i64
+  %9 = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %8
+  %i.ag = getelementptr inbounds nuw i8, ptr %9, i64 2
   store i16 %i.ae, ptr %i.ag, align 2, !tbaa !24
   br label %.backedge
 

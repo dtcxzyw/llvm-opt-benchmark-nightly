@@ -204,17 +204,13 @@ bb.c:                                             ; preds = %.critedge
   br i1 %exitcond.not, label %.critedge32, label %.critedge
 
 .critedge:                                        ; preds = %.critedge.lr.ph, %bb.c
-  %indvars.iv = phi i64 [ 0, %.critedge.lr.ph ], [ %indvars.iv.next, %bb.c ] ; 5 uses
-  %.idx = mul nuw nsw i64 %indvars.iv, 36
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 %.idx
-  %i.n = mul i64 %indvars.iv, 38654705664
-  %sext = add i64 %i.n, 12884901888
-  %7 = ashr exact i64 %sext, 30
-  %i.o = getelementptr inbounds i8, ptr %1, i64 %7
-  %8 = mul i64 %indvars.iv, 38654705664
-  %sext39 = add i64 %8, 25769803776
-  %9 = ashr exact i64 %sext39, 30
-  %i.p = getelementptr inbounds i8, ptr %1, i64 %9
+  %indvars.iv = phi i64 [ 0, %.critedge.lr.ph ], [ %indvars.iv.next, %bb.c ] ; 3 uses
+  %i.n = mul nuw nsw i64 %indvars.iv, 9           ; 3 uses
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.n
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.n
+  %i.o = getelementptr inbounds nuw i8, ptr %7, i64 12
+  %8 = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.n
+  %i.p = getelementptr inbounds nuw i8, ptr %8, i64 24
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 %indvars.iv
   %i.r = load i8, ptr %i.q, align 1, !tbaa !70
   %i.s = load float, ptr %i.g, align 8, !tbaa !71
@@ -354,10 +350,10 @@ bb.b:                                             ; preds = %.lr.ph94
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 %.idx106 ; 5 uses
   %i.av = load float, ptr %i.au, align 4, !tbaa !67
   %i.aw = fsub float %i.av, %i.at
-  %i.ax = tail call float @llvm.fmuladd.f32(float %i.aw, float %i.ap, float %i.at) ; 2 uses
-  %i.ay = mul nsw i32 %.08189, 3
-  %8 = sext i32 %i.ay to i64
-  %i.az = getelementptr inbounds [4 x i8], ptr %2, i64 %8 ; 3 uses
+  %i.ax = tail call float @llvm.fmuladd.f32(float %i.aw, float %i.ap, float %i.at)
+  %i.ay = mul nsw i32 %.08189, 3                  ; 2 uses
+  %8 = zext nneg i32 %i.ay to i64
+  %i.az = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %8 ; 4 uses
   store float %i.ax, ptr %i.az, align 4, !tbaa !67
   %i.ba = getelementptr i8, ptr %i.as, i64 4
   %i.bb = load float, ptr %i.ba, align 4, !tbaa !67 ; 2 uses
@@ -365,7 +361,9 @@ bb.b:                                             ; preds = %.lr.ph94
   %i.bd = load float, ptr %i.bc, align 4, !tbaa !67
   %i.be = fsub float %i.bd, %i.bb
   %i.bf = tail call float @llvm.fmuladd.f32(float %i.be, float %i.ap, float %i.bb)
-  %i.bg = getelementptr i8, ptr %i.az, i64 4      ; 2 uses
+  %9 = zext nneg i32 %i.ay to i64
+  %10 = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %9 ; 2 uses
+  %i.bg = getelementptr inbounds nuw i8, ptr %10, i64 4
   store float %i.bf, ptr %i.bg, align 4, !tbaa !67
   %i.bh = getelementptr i8, ptr %i.as, i64 8
   %i.bi = load float, ptr %i.bh, align 4, !tbaa !67 ; 2 uses
@@ -373,27 +371,30 @@ bb.b:                                             ; preds = %.lr.ph94
   %i.bk = load float, ptr %i.bj, align 4, !tbaa !67
   %i.bl = fsub float %i.bk, %i.bi
   %i.bm = tail call float @llvm.fmuladd.f32(float %i.bl, float %i.ap, float %i.bi)
-  %i.bn = getelementptr i8, ptr %i.az, i64 8      ; 2 uses
+  %i.bn = getelementptr inbounds nuw i8, ptr %10, i64 8
   store float %i.bm, ptr %i.bn, align 4, !tbaa !67
   %i.bo = mul nsw i32 %.08090, 3
-  %9 = sext i32 %i.bo to i64
-  %i.bp = getelementptr inbounds [4 x i8], ptr %4, i64 %9 ; 3 uses
-  store float %i.ax, ptr %i.bp, align 4, !tbaa !67
-  %i.bq = load float, ptr %i.bg, align 4, !tbaa !67
+  %11 = zext nneg i32 %i.bo to i64
+  %i.bp = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %11 ; 3 uses
+  %12 = load float, ptr %i.az, align 4, !tbaa !67
+  store float %12, ptr %i.bp, align 4, !tbaa !67
+  %13 = getelementptr inbounds nuw i8, ptr %i.az, i64 4
+  %i.bq = load float, ptr %13, align 4, !tbaa !67
   %i.br = getelementptr inbounds nuw i8, ptr %i.bp, i64 4
   store float %i.bq, ptr %i.br, align 4, !tbaa !67
-  %i.bs = load float, ptr %i.bn, align 4, !tbaa !67
+  %14 = getelementptr inbounds nuw i8, ptr %i.az, i64 8
+  %i.bs = load float, ptr %14, align 4, !tbaa !67
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bp, i64 8
   store float %i.bs, ptr %i.bt, align 4, !tbaa !67
-  %i.bu = add nsw i32 %.08189, 1                  ; 3 uses
-  %i.bv = add nsw i32 %.08090, 1                  ; 3 uses
+  %i.bu = add nuw nsw i32 %.08189, 1              ; 3 uses
+  %i.bv = add nuw nsw i32 %.08090, 1              ; 3 uses
   %i.bw = fcmp ogt float %i.ah, 0.000000e+00
   br i1 %i.bw, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.bx = mul nsw i32 %i.bu, 3
-  %10 = sext i32 %i.bx to i64
-  %i.by = getelementptr inbounds [4 x i8], ptr %2, i64 %10 ; 3 uses
+  %15 = zext nneg i32 %i.bx to i64
+  %i.by = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %15 ; 3 uses
   %i.bz = load float, ptr %i.au, align 4, !tbaa !67
   store float %i.bz, ptr %i.by, align 4, !tbaa !67
   %i.ca = load float, ptr %i.bc, align 4, !tbaa !67
@@ -402,7 +403,7 @@ bb.c:                                             ; preds = %bb.b
   %i.cc = load float, ptr %i.bj, align 4, !tbaa !67
   %i.cd = getelementptr inbounds nuw i8, ptr %i.by, i64 8
   store float %i.cc, ptr %i.cd, align 4, !tbaa !67
-  %i.ce = add nsw i32 %.08189, 2
+  %i.ce = add nuw nsw i32 %.08189, 2
   br label %bb.i
 
 bb.d:                                             ; preds = %bb.b
@@ -411,8 +412,8 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d
   %i.cg = mul nsw i32 %i.bv, 3
-  %11 = sext i32 %i.cg to i64
-  %i.ch = getelementptr inbounds [4 x i8], ptr %4, i64 %11 ; 3 uses
+  %16 = zext nneg i32 %i.cg to i64
+  %i.ch = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %16 ; 3 uses
   %i.ci = load float, ptr %i.au, align 4, !tbaa !67
   store float %i.ci, ptr %i.ch, align 4, !tbaa !67
   %i.cj = load float, ptr %i.bc, align 4, !tbaa !67
@@ -421,7 +422,7 @@ bb.e:                                             ; preds = %bb.d
   %i.cl = load float, ptr %i.bj, align 4, !tbaa !67
   %i.cm = getelementptr inbounds nuw i8, ptr %i.ch, i64 8
   store float %i.cl, ptr %i.cm, align 4, !tbaa !67
-  %i.cn = add nsw i32 %.08090, 2
+  %i.cn = add nuw nsw i32 %.08090, 2
   br label %bb.i
 
 bb.f:                                             ; preds = %.lr.ph94
@@ -433,8 +434,8 @@ bb.f:                                             ; preds = %.lr.ph94
 
 bb.g:                                             ; preds = %bb.f
   %i.co = mul nsw i32 %.08189, 3
-  %12 = sext i32 %i.co to i64
-  %i.cp = getelementptr inbounds [4 x i8], ptr %2, i64 %12 ; 3 uses
+  %17 = zext nneg i32 %i.co to i64
+  %i.cp = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %17 ; 3 uses
   %i.cq = mul nuw nsw i64 %indvars.iv98, 3        ; 2 uses
   %i.cr = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.cq ; 3 uses
   %i.cs = load float, ptr %i.cr, align 4, !tbaa !67
@@ -447,7 +448,7 @@ bb.g:                                             ; preds = %bb.f
   %i.cx = load float, ptr %i.cw, align 4, !tbaa !67
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cp, i64 8
   store float %i.cx, ptr %i.cy, align 4, !tbaa !67
-  %i.cz = add nsw i32 %.08189, 1                  ; 2 uses
+  %i.cz = add nuw nsw i32 %.08189, 1              ; 2 uses
   %i.da = fcmp une float %i.ah, 0.000000e+00
   br i1 %i.da, label %bb.i, label %bb.h
 
@@ -455,8 +456,8 @@ bb.h:                                             ; preds = %._crit_edge103, %bb
   %.pre-phi = phi i64 [ %.pre, %._crit_edge103 ], [ %i.cq, %bb.g ]
   %.283 = phi i32 [ %.08189, %._crit_edge103 ], [ %i.cz, %bb.g ]
   %i.db = mul nsw i32 %.08090, 3
-  %13 = sext i32 %i.db to i64
-  %i.dc = getelementptr inbounds [4 x i8], ptr %4, i64 %13 ; 3 uses
+  %18 = zext nneg i32 %i.db to i64
+  %i.dc = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %18 ; 3 uses
   %i.dd = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.pre-phi ; 3 uses
   %i.de = load float, ptr %i.dd, align 4, !tbaa !67
   store float %i.de, ptr %i.dc, align 4, !tbaa !67
@@ -468,7 +469,7 @@ bb.h:                                             ; preds = %._crit_edge103, %bb
   %i.dj = load float, ptr %i.di, align 4, !tbaa !67
   %i.dk = getelementptr inbounds nuw i8, ptr %i.dc, i64 8
   store float %i.dj, ptr %i.dk, align 4, !tbaa !67
-  %i.dl = add nsw i32 %.08090, 1
+  %i.dl = add nuw nsw i32 %.08090, 1
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.d, %bb.e, %bb.c, %bb.g

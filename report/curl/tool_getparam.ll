@@ -205,7 +205,7 @@ bb.a:
 .lr.ph.i:                                         ; preds = %bb.d, %bb.a
   %.021.i = phi i64 [ %.1.i, %bb.d ], [ 280, %bb.a ] ; 2 uses
   %.01620.i = phi i64 [ %.117.i, %bb.d ], [ 0, %bb.a ] ; 2 uses
-  %i.a = add i64 %.01620.i, %.021.i
+  %i.a = add nuw i64 %.01620.i, %.021.i
   %i.b = lshr i64 %i.a, 1                         ; 3 uses
   %i.c = shl i64 %i.b, 4                          ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr @aliases, i64 %i.c
@@ -336,7 +336,7 @@ bb.e:                                             ; preds = %bb.d
 .lr.ph.i.i:                                       ; preds = %bb.h, %bb.e
   %.021.i.i = phi i64 [ %.1.i.i, %bb.h ], [ 280, %bb.e ] ; 2 uses
   %.01620.i.i = phi i64 [ %.117.i.i, %bb.h ], [ 0, %bb.e ] ; 2 uses
-  %i.ae = add i64 %.01620.i.i, %.021.i.i
+  %i.ae = add nuw i64 %.01620.i.i, %.021.i.i
   %i.af = lshr i64 %i.ae, 1                       ; 3 uses
   %i.ag = shl i64 %i.af, 4                        ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr @aliases, i64 %i.ag
@@ -367,7 +367,7 @@ bb.h:                                             ; preds = %bb.g, %.lr.ph.i.i
 .lr.ph.i.i148:                                    ; preds = %.lr.ph.i.i148.preheader, %bb.k
   %.021.i.i149 = phi i64 [ %.1.i.i153, %bb.k ], [ 280, %.lr.ph.i.i148.preheader ] ; 2 uses
   %.01620.i.i150 = phi i64 [ %.117.i.i152, %bb.k ], [ 0, %.lr.ph.i.i148.preheader ] ; 2 uses
-  %i.ao = add i64 %.01620.i.i150, %.021.i.i149
+  %i.ao = add nuw i64 %.01620.i.i150, %.021.i.i149
   %i.ap = lshr i64 %i.ao, 1                       ; 3 uses
   %i.aq = shl i64 %i.ap, 4                        ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr @aliases, i64 %i.aq
@@ -770,7 +770,7 @@ bb.fz:                                            ; preds = %bb.eu
 .lr.ph.i.i165:                                    ; preds = %bb.eu, %bb.gc
   %.021.i.i166 = phi i64 [ %.1.i.i170, %bb.gc ], [ 31, %bb.eu ] ; 2 uses
   %.01620.i.i167 = phi i64 [ %.117.i.i169, %bb.gc ], [ 0, %bb.eu ] ; 2 uses
-  %i.qb = add i64 %.01620.i.i167, %.021.i.i166
+  %i.qb = add nuw i64 %.01620.i.i167, %.021.i.i166
   %i.qc = lshr i64 %i.qb, 1                       ; 3 uses
   %i.qd = shl i64 %i.qc, 4                        ; 2 uses
   %i.qe = getelementptr inbounds nuw i8, ptr @tos_entries, i64 %i.qd
@@ -1173,9 +1173,9 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %bb.p
   %.063133 = phi ptr [ %i.e, %.lr.ph ], [ %.5, %bb.p ] ; 4 uses
   %.073132 = phi i1 [ true, %.lr.ph ], [ %.376, %bb.p ] ; 2 uses
-  %.077131 = phi i32 [ 1, %.lr.ph ], [ %i.aq, %bb.p ] ; 8 uses
-  %2 = sext i32 %.077131 to i64
-  %i.h = getelementptr inbounds [8 x i8], ptr %1, i64 %2 ; 2 uses
+  %.077131 = phi i32 [ 1, %.lr.ph ], [ %i.aq, %bb.p ] ; 9 uses
+  %2 = zext nneg i32 %.077131 to i64
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %2
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !12   ; 7 uses
   %.not100 = icmp eq ptr %i.i, null
   br i1 %.not100, label %.thread117, label %bb.c
@@ -1214,7 +1214,9 @@ bb.e:                                             ; preds = %.tail
   br i1 %i.u, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %i.v = getelementptr i8, ptr %i.h, i64 8
+  %3 = zext nneg i32 %.077131 to i64
+  %4 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %3
+  %i.v = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !12   ; 2 uses
   %.not102 = icmp eq ptr %i.w, null
   br i1 %.not102, label %.critedge110, label %bb.g
@@ -1265,7 +1267,7 @@ bb.m:                                             ; preds = %bb.g
   %i.an = trunc nuw i8 %i.am to i1
   %or.cond = select i1 %i.al, i1 %i.an, i1 false  ; 2 uses
   %i.ao = zext i1 %or.cond to i32
-  %spec.select = add nsw i32 %.077131, %i.ao
+  %spec.select = add nuw nsw i32 %.077131, %i.ao
   %spec.select108 = select i1 %or.cond, i32 0, i32 %i.x
   br label %bb.n
 
@@ -1287,7 +1289,7 @@ bb.p:                                             ; preds = %bb.n, %bb.o
   %.376 = phi i1 [ %.not101, %bb.n ], [ %.073132, %bb.o ]
   %.570 = phi i32 [ %.469, %bb.n ], [ %i.ap, %bb.o ] ; 4 uses
   %.5 = phi ptr [ %.4, %bb.n ], [ %.063133, %bb.o ] ; 2 uses
-  %i.aq = add nsw i32 %.582, 1                    ; 2 uses
+  %i.aq = add nuw nsw i32 %.582, 1                ; 2 uses
   %i.ar = icmp slt i32 %i.aq, %0
   %.not = icmp eq i32 %.570, 0                    ; 2 uses
   %or.cond107 = and i1 %i.ar, %.not

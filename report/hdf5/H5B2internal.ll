@@ -200,10 +200,10 @@ bb.t:                                             ; preds = %bb.q
   br i1 %i.ci, label %.lr.ph318, label %._crit_edge
 
 .lr.ph318:                                        ; preds = %.loopexit268, %.loopexit
-  %i.cj = phi ptr [ %i.ev, %.loopexit ], [ %i.cc, %.loopexit268 ] ; 3 uses
+  %i.cj = phi ptr [ %i.ev, %.loopexit ], [ %i.cc, %.loopexit268 ] ; 4 uses
   %.0195317 = phi i32 [ %i.ew, %.loopexit ], [ 2, %.loopexit268 ] ; 3 uses
   %.1316 = phi i1 [ %.2, %.loopexit ], [ %.0196, %.loopexit268 ]
-  %.2199315 = phi i32 [ %.4, %.loopexit ], [ %.1198, %.loopexit268 ] ; 6 uses
+  %.2199315 = phi i32 [ %.4, %.loopexit ], [ %.1198, %.loopexit268 ] ; 7 uses
   %.2224314 = phi i64 [ %.4226, %.loopexit ], [ %.1223, %.loopexit268 ]
   %i.ck = icmp eq i32 %.2199315, 0
   br i1 %i.ck, label %bb.u, label %bb.aa
@@ -288,7 +288,7 @@ bb.ag:                                            ; preds = %bb.aa
 
 bb.ah:                                            ; preds = %bb.ag
   %i.ds = sext i32 %.2199315 to i64
-  %i.dt = getelementptr [24 x i8], ptr %i.cj, i64 %i.ds ; 2 uses
+  %i.dt = getelementptr inbounds nuw [24 x i8], ptr %i.cj, i64 %i.ds
   %i.du = getelementptr inbounds nuw i8, ptr %i.dt, i64 32
   %i.dv = load i16, ptr %i.du, align 8, !tbaa !50
   %i.dw = zext i16 %i.dv to i32
@@ -296,7 +296,9 @@ bb.ah:                                            ; preds = %bb.ag
   br i1 %i.dx, label %bb.aj, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
-  %i.dy = getelementptr i8, ptr %i.dt, i64 -16
+  %12 = zext nneg i32 %.2199315 to i64
+  %13 = getelementptr [24 x i8], ptr %i.cj, i64 %12
+  %i.dy = getelementptr i8, ptr %13, i64 -16
   %i.dz = load i16, ptr %i.dy, align 8, !tbaa !50
   %i.ea = zext i16 %i.dz to i32
   %i.eb = icmp samesign ult i32 %i.r, %i.ea

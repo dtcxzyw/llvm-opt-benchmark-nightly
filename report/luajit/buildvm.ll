@@ -205,19 +205,19 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not32.i, label %bb.d, label %.loopexit33.i
 
 bb.d:                                             ; preds = %bb.c
-  %i.n = add nsw i32 %.041.i, 1
+  %i.n = add nuw nsw i32 %.041.i, 1
   br label %.loopexit.i
 
 bb.e:                                             ; preds = %bb.b
-  %i.o = add nsw i32 %.041.i, 1                   ; 2 uses
+  %i.o = add nuw nsw i32 %.041.i, 1               ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.h, i64 2
   %i.q = load i8, ptr %i.p, align 1, !tbaa !26
   %.not31.i = icmp eq i8 %i.q, 0
   br i1 %.not31.i, label %bb.f, label %.loopexit33.i
 
 bb.f:                                             ; preds = %bb.e
-  %3 = sext i32 %i.o to i64
-  %i.r = getelementptr inbounds [8 x i8], ptr %1, i64 %3
+  %3 = zext nneg i32 %i.o to i64
+  %i.r = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %3
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !47   ; 12 uses
   %i.t = icmp eq ptr %i.s, null
   br i1 %i.t, label %.loopexit33.i, label %bb.g
@@ -287,15 +287,15 @@ parsemode.exit.i:                                 ; preds = %bb.q, %bb.p, %bb.o,
   br label %bb.v
 
 bb.s:                                             ; preds = %bb.b
-  %i.af = add nsw i32 %.041.i, 1                  ; 2 uses
+  %i.af = add nuw nsw i32 %.041.i, 1              ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.h, i64 2
   %i.ah = load i8, ptr %i.ag, align 1, !tbaa !26
   %.not30.i = icmp eq i8 %i.ah, 0
   br i1 %.not30.i, label %bb.t, label %.loopexit33.i
 
 bb.t:                                             ; preds = %bb.s
-  %4 = sext i32 %i.af to i64
-  %i.ai = getelementptr inbounds [8 x i8], ptr %1, i64 %4
+  %4 = zext nneg i32 %i.af to i64
+  %i.ai = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %4
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !47 ; 2 uses
   %i.ak = icmp eq ptr %i.aj, null
   br i1 %i.ak, label %.loopexit33.i, label %bb.u
@@ -312,8 +312,8 @@ bb.v:                                             ; preds = %bb.u, %parsemode.ex
   %i.al = phi i32 [ %i.g, %bb.u ], [ %.09.lcssa.wide.i.i, %parsemode.exit.i ] ; 2 uses
   %.2.i = phi i32 [ %i.af, %bb.u ], [ %i.o, %parsemode.exit.i ]
   %i.am = add nuw nsw i32 %.2.i, 1                ; 3 uses
-  %5 = sext i32 %i.am to i64
-  %i.an = getelementptr inbounds [8 x i8], ptr %1, i64 %5
+  %5 = zext nneg i32 %i.am to i64
+  %i.an = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %5
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !47 ; 2 uses
   %.not.i = icmp eq ptr %i.ao, null
   br i1 %.not.i, label %.loopexit.i, label %.lr.ph.i, !llvm.loop !80
@@ -321,8 +321,8 @@ bb.v:                                             ; preds = %bb.u, %parsemode.ex
 .loopexit.i:                                      ; preds = %bb.v, %bb.b, %.lr.ph.i, %bb.d
   %i.ap = phi i32 [ %i.g, %bb.d ], [ %i.g, %bb.b ], [ %i.al, %bb.v ], [ %i.g, %.lr.ph.i ]
   %.3.i = phi i32 [ %i.n, %bb.d ], [ %.041.i, %bb.b ], [ %i.am, %bb.v ], [ %.041.i, %.lr.ph.i ]
-  %6 = sext i32 %.3.i to i64
-  %i.aq = getelementptr inbounds [8 x i8], ptr %1, i64 %6
+  %6 = zext nneg i32 %.3.i to i64
+  %i.aq = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %6
   %i.ar = getelementptr inbounds nuw i8, ptr %2, i64 32
   store ptr %i.aq, ptr %i.ar, align 8, !tbaa !91
   %i.as = icmp eq i32 %i.ap, -1
@@ -725,7 +725,7 @@ dasm_growpc.exit:                                 ; preds = %._crit_edge.i, %bb.
 
 bb.g:                                             ; preds = %dasm_growpc.exit, %build_ins.exit
   %.07 = phi i32 [ 0, %dasm_growpc.exit ], [ %i.aj, %build_ins.exit ] ; 25 uses
-  tail call void (ptr, i32, ...) @dasm_put(ptr noundef nonnull readonly %0, i32 noundef 9932, i32 noundef range(i32 -2147483648, 104) %.07)
+  tail call void (ptr, i32, ...) @dasm_put(ptr noundef nonnull readonly %0, i32 noundef 9932, i32 noundef range(i32 0, 104) %.07)
   switch i32 %.07, label %default.unreachable [
     i32 0, label %switch.lookup.i
     i32 1, label %switch.lookup.i
@@ -1128,8 +1128,11 @@ bb.cq:                                            ; preds = %bb.g, %bb.g, %bb.g
 bb.cr:                                            ; preds = %bb.cq
   tail call void (ptr, i32, ...) @dasm_put(ptr noundef nonnull readonly %0, i32 noundef 16024)
   tail call void (ptr, i32, ...) @dasm_put(ptr noundef nonnull readonly %0, i32 noundef 16028, i32 noundef 3)
-  %1 = icmp eq i32 %.07, 74
-  br i1 %1, label %.thread261.i, label %bb.cs
+  switch i32 %.07, label %default.unreachable273.i [
+    i32 74, label %.thread261.i
+    i32 76, label %bb.cs
+    i32 75, label %bb.ct
+  ]
 
 .thread261.i:                                     ; preds = %bb.cr
   tail call void (ptr, i32, ...) @dasm_put(ptr noundef nonnull readonly %0, i32 noundef 16047)
@@ -1142,7 +1145,10 @@ bb.cs:                                            ; preds = %bb.cr
   tail call void (ptr, i32, ...) @dasm_put(ptr noundef nonnull readonly %0, i32 noundef 16100)
   br label %bb.ct
 
-bb.ct:                                            ; preds = %bb.cs, %.thread258.i
+default.unreachable273.i:                         ; preds = %bb.cr
+  unreachable
+
+bb.ct:                                            ; preds = %bb.cs, %bb.cr, %.thread258.i
   tail call void (ptr, i32, ...) @dasm_put(ptr noundef nonnull readonly %0, i32 noundef 16110)
   tail call void (ptr, i32, ...) @dasm_put(ptr noundef nonnull readonly %0, i32 noundef 16121, i32 noundef 32, i32 noundef -72)
   tail call void (ptr, i32, ...) @dasm_put(ptr noundef nonnull readonly %0, i32 noundef 16193, i32 noundef -1)

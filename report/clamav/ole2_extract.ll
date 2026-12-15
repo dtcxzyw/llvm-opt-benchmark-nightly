@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.i = mul nuw nsw i32 %1, 5                    ; 2 uses
   %i.j = add nuw nsw i32 %i.i, 1
   %i.k = zext nneg i32 %i.j to i64
-  %i.l = tail call ptr @cli_max_malloc(i64 noundef %i.k) #21 ; 8 uses
+  %i.l = tail call ptr @cli_max_malloc(i64 noundef %i.k) #21 ; 10 uses
   %i.m = icmp eq ptr %i.l, null
   br i1 %i.m, label %bb.e, label %.preheader
 
@@ -223,7 +223,7 @@ bb.e:                                             ; preds = %bb.d
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.l
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.l ] ; 2 uses
-  %.05971 = phi i32 [ 0, %.lr.ph.preheader ], [ %.2, %bb.l ] ; 5 uses
+  %.05971 = phi i32 [ 0, %.lr.ph.preheader ], [ %.2, %bb.l ] ; 7 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 %indvars.iv ; 5 uses
   %i.r = load i8, ptr %i.q, align 1, !tbaa !19    ; 4 uses
   %.not = icmp sgt i8 %i.r, -1
@@ -264,57 +264,61 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.aj, label %bb.k, label %.thread
 
 bb.k:                                             ; preds = %bb.j
-  %2 = sext i32 %.05971 to i64
-  %i.ak = getelementptr inbounds i8, ptr %i.l, i64 %2 ; 2 uses
+  %2 = zext nneg i32 %.05971 to i64
+  %i.ak = getelementptr inbounds nuw i8, ptr %i.l, i64 %2
   store i8 95, ptr %i.ak, align 1, !tbaa !19
   %i.al = load i8, ptr %i.q, align 1, !tbaa !19
   %i.am = add i8 %i.al, 48
-  %i.an = add nsw i32 %.05971, 2
-  %i.ao = getelementptr i8, ptr %i.ak, i64 1
+  %i.an = add nuw nsw i32 %.05971, 2
+  %3 = zext nneg i32 %.05971 to i64
+  %4 = getelementptr inbounds nuw i8, ptr %i.l, i64 %3
+  %i.ao = getelementptr inbounds nuw i8, ptr %4, i64 1
   store i8 %i.am, ptr %i.ao, align 1, !tbaa !19
   br label %bb.l
 
 .thread:                                          ; preds = %.lr.ph, %bb.j, %bb.i
   %i.ap = getelementptr inbounds nuw i8, ptr %i.q, i64 1
   %i.aq = load i8, ptr %i.ap, align 1, !tbaa !19  ; 3 uses
-  %3 = sext i32 %.05971 to i64
-  %i.ar = getelementptr inbounds i8, ptr %i.l, i64 %3 ; 4 uses
+  %5 = zext nneg i32 %.05971 to i64
+  %i.ar = getelementptr inbounds nuw i8, ptr %i.l, i64 %5
   store i8 95, ptr %i.ar, align 1, !tbaa !19
   %i.as = and i8 %i.aq, 15
   %i.at = add nuw nsw i8 %i.as, 97
-  %i.au = getelementptr i8, ptr %i.ar, i64 1
+  %6 = zext nneg i32 %.05971 to i64
+  %7 = getelementptr inbounds nuw i8, ptr %i.l, i64 %6 ; 3 uses
+  %i.au = getelementptr inbounds nuw i8, ptr %7, i64 1
   store i8 %i.at, ptr %i.au, align 1, !tbaa !19
   %i.av = lshr i8 %i.aq, 4
   %i.aw = add nuw nsw i8 %i.av, 97
-  %i.ax = getelementptr i8, ptr %i.ar, i64 2
+  %i.ax = getelementptr inbounds nuw i8, ptr %7, i64 2
   store i8 %i.aw, ptr %i.ax, align 1, !tbaa !19
   %i.ay = ashr i8 %i.aq, 7
   %i.az = or i8 %i.ay, %i.r
   %i.ba = and i8 %i.az, 15
   %i.bb = add nuw nsw i8 %i.ba, 97
-  %i.bc = add nsw i32 %.05971, 4
-  %i.bd = getelementptr i8, ptr %i.ar, i64 3
+  %i.bc = add nuw nsw i32 %.05971, 4
+  %i.bd = getelementptr inbounds nuw i8, ptr %7, i64 3
   store i8 %i.bb, ptr %i.bd, align 1, !tbaa !19
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %.thread, %bb.h
   %.05971.sink = phi i32 [ %.05971, %bb.h ], [ %i.an, %bb.k ], [ %i.bc, %.thread ] ; 2 uses
   %.sink = phi i8 [ %i.af, %bb.h ], [ 95, %bb.k ], [ 95, %.thread ]
-  %4 = sext i32 %.05971.sink to i64
-  %i.be = getelementptr inbounds i8, ptr %i.l, i64 %4
+  %8 = zext nneg i32 %.05971.sink to i64
+  %i.be = getelementptr inbounds nuw i8, ptr %i.l, i64 %8
   store i8 %.sink, ptr %i.be, align 1, !tbaa !19
-  %.2 = add nsw i32 %.05971.sink, 1               ; 2 uses
+  %.2 = add nuw nsw i32 %.05971.sink, 1           ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %i.bf = icmp samesign ult i64 %indvars.iv.next, %i.p
   br i1 %i.bf, label %.lr.ph, label %._crit_edge.loopexit
 
 ._crit_edge.loopexit:                             ; preds = %bb.l
-  %5 = sext i32 %.2 to i64
+  %9 = zext nneg i32 %.2 to i64
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader
-  %.059.lcssa = phi i64 [ 0, %.preheader ], [ %5, %._crit_edge.loopexit ]
-  %i.bg = getelementptr inbounds i8, ptr %i.l, i64 %.059.lcssa
+  %.059.lcssa = phi i64 [ 0, %.preheader ], [ %9, %._crit_edge.loopexit ]
+  %i.bg = getelementptr inbounds nuw i8, ptr %i.l, i64 %.059.lcssa
   store i8 0, ptr %i.bg, align 1, !tbaa !19
   %char0 = load i8, ptr %i.l, align 1
   %i.bh = icmp eq i8 %char0, 0

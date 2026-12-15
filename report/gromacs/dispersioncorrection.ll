@@ -204,7 +204,7 @@ bb.z:                                             ; preds = %.lr.ph342, %._crit_
   %i.if = load i32, ptr %i.ie, align 4, !tbaa !233 ; 2 uses
   %i.ig = getelementptr inbounds nuw i8, ptr %i.hz, i64 16
   %i.ih = load ptr, ptr %i.ig, align 8, !tbaa !234
-  %invariant.gep331 = getelementptr i8, ptr %i.ih, i64 %.0.in.in.v.i ; 4 uses
+  %invariant.gep331 = getelementptr inbounds nuw i8, ptr %i.ih, i64 %.0.in.in.v.i ; 4 uses
   %i.ii = getelementptr inbounds nuw i8, ptr %i.hz, i64 2384
   %i.ij = load ptr, ptr %i.ii, align 8, !tbaa !235 ; 4 uses
   %i.ik = load ptr, ptr %i.id, align 8, !tbaa !235 ; 2 uses
@@ -248,13 +248,14 @@ bb.aa:                                            ; preds = %bb.ac, %.lr.ph.us
   %.2184312.us.us = phi i64 [ %.1183322.us, %.lr.ph.us ], [ %.3185.us.us, %bb.ac ] ; 2 uses
   %.5203310.us.us = phi double [ %.4202320.us, %.lr.ph.us ], [ %.7205.us.us, %bb.ac ] ; 2 uses
   %.sroa.0.0309.us.us = phi ptr [ %i.ix, %.lr.ph.us ], [ %i.jj, %bb.ac ] ; 2 uses
-  %i.iz = load i32, ptr %.sroa.0.0309.us.us, align 4, !tbaa !223
-  %i.ja = sext i32 %i.iz to i64                   ; 2 uses
+  %i.iz = load i32, ptr %.sroa.0.0309.us.us, align 4, !tbaa !223 ; 2 uses
+  %i.ja = sext i32 %i.iz to i64
   %i.jb = icmp slt i64 %indvars.iv456, %i.ja
   br i1 %i.jb, label %bb.ab, label %bb.ac
 
 bb.ab:                                            ; preds = %bb.aa
-  %gep.us.us = getelementptr [36 x i8], ptr %invariant.gep331, i64 %i.ja
+  %8 = zext nneg i32 %i.iz to i64
+  %gep.us.us = getelementptr inbounds nuw [36 x i8], ptr %invariant.gep331, i64 %8
   %.0.in.i246.us.us = load i16, ptr %gep.us.us, align 2, !tbaa !237
   %.0.i247.us.us = zext i16 %.0.in.i246.us.us to i32
   %i.jc = add nuw nsw i32 %i.iy, %.0.i247.us.us
@@ -327,13 +328,14 @@ bb.ad:                                            ; preds = %.lr.ph, %bb.af
   %.2184312 = phi i64 [ %.1183322, %.lr.ph ], [ %.3185, %bb.af ] ; 2 uses
   %.sroa.0.0309 = phi ptr [ %i.jv, %.lr.ph ], [ %i.kn, %bb.af ] ; 2 uses
   %i.jy = phi <2 x double> [ %i.jn, %.lr.ph ], [ %i.km, %bb.af ] ; 2 uses
-  %i.jz = load i32, ptr %.sroa.0.0309, align 4, !tbaa !223
-  %i.ka = sext i32 %i.jz to i64                   ; 2 uses
+  %i.jz = load i32, ptr %.sroa.0.0309, align 4, !tbaa !223 ; 2 uses
+  %i.ka = sext i32 %i.jz to i64
   %i.kb = icmp slt i64 %indvars.iv451, %i.ka
   br i1 %i.kb, label %bb.ae, label %bb.af
 
 bb.ae:                                            ; preds = %bb.ad
-  %gep = getelementptr [36 x i8], ptr %invariant.gep331, i64 %i.ka
+  %9 = zext nneg i32 %i.jz to i64
+  %gep = getelementptr inbounds nuw [36 x i8], ptr %invariant.gep331, i64 %9
   %.0.in.i246 = load i16, ptr %gep, align 2, !tbaa !237
   %.0.i247 = zext i16 %.0.in.i246 to i32
   %i.kc = add nuw nsw i32 %i.jw, %.0.i247

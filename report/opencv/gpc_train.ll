@@ -204,8 +204,8 @@ bb.ad:                                            ; preds = %bb.bf, %.lr.ph.i
   br i1 %i.eo, label %bb.bf, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
-  %22 = srem i32 %.02387.i, 3
-  switch i32 %22, label %bb.be [
+  %22 = urem i32 %.02387.i, 3
+  switch i32 %22, label %default.unreachable [
     i32 0, label %bb.af
     i32 1, label %bb.ao
     i32 2, label %bb.aw
@@ -568,8 +568,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit68.i: ; preds = %b
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #20
   br label %.body
 
-bb.be:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit65.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit49.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i, %bb.ae
-  %i.hz = add nsw i32 %.02387.i, 1
+default.unreachable:                              ; preds = %bb.ae
+  unreachable
+
+bb.be:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit65.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit49.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i
+  %i.hz = add nuw nsw i32 %.02387.i, 1
   br label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be, %bb.ad

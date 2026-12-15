@@ -204,10 +204,14 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.d
   %i.m = and i32 %2, 1023
-  %i.n = add nuw nsw i32 %i.m, 448                ; 4 uses
+  %i.n = add nuw nsw i32 %i.m, 448                ; 5 uses
   %i.o = load i32, ptr %5, align 4, !tbaa !12     ; 7 uses
   %.not = icmp eq i32 %i.o, %i.i
-  br i1 %.not, label %.critedge, label %bb.g
+  br i1 %.not, label %..critedge_crit_edge, label %bb.g
+
+..critedge_crit_edge:                             ; preds = %bb.f
+  %.pre = zext nneg i32 %i.n to i64
+  br label %.critedge
 
 bb.g:                                             ; preds = %bb.f
   %.not139 = icmp eq ptr %3, null
@@ -328,7 +332,7 @@ bb.y:                                             ; preds = %bb.x
 .thread:                                          ; preds = %bb.x, %bb.o, %bb.w, %bb.k, %bb.j, %bb.y
   %.3149 = phi i32 [ %i.p, %bb.y ], [ %i.p, %bb.j ], [ %i.p, %bb.x ], [ %i.aj, %bb.o ], [ %i.bd, %bb.w ], [ %i.p, %bb.k ]
   %.5 = phi i32 [ -1, %bb.y ], [ %i.w, %bb.j ], [ %.4, %bb.x ], [ %i.ai, %bb.o ], [ %.0112, %bb.w ], [ -1, %bb.k ] ; 2 uses
-  %i.bf = zext nneg i32 %i.n to i64
+  %i.bf = zext nneg i32 %i.n to i64               ; 2 uses
   %i.bg = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.bf
   %i.bh = load i16, ptr %i.bg, align 2, !tbaa !9
   %i.bi = zext i16 %i.bh to i32
@@ -339,7 +343,7 @@ bb.z:                                             ; preds = %bb.z, %.thread
   %.0 = phi i32 [ %i.bi, %.thread ], [ %i.bo, %bb.z ]
   %i.bj = lshr i32 %.0, 9
   %i.bk = add nuw nsw i32 %i.bj, %.0107           ; 3 uses
-  %i.bl = zext nneg i32 %i.bk to i64
+  %i.bl = zext nneg i32 %i.bk to i64              ; 2 uses
   %i.bm = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.bl
   %i.bn = load i16, ptr %i.bm, align 2, !tbaa !9
   %i.bo = zext i16 %i.bn to i32                   ; 2 uses
@@ -355,24 +359,26 @@ bb.ab:                                            ; preds = %bb.aa
   store i32 %.3149, ptr %5, align 4, !tbaa !12
   br label %.critedge
 
-.critedge:                                        ; preds = %bb.ab, %bb.aa, %bb.f
-  %.2118 = phi i32 [ %i.n, %bb.f ], [ %i.bk, %bb.ab ], [ %i.n, %bb.aa ]
-  %7 = sext i32 %.2118 to i64
-  %i.bs = getelementptr inbounds [2 x i8], ptr %0, i64 %7 ; 3 uses
+.critedge:                                        ; preds = %..critedge_crit_edge, %bb.ab, %bb.aa
+  %.pre-phi = phi i64 [ %.pre, %..critedge_crit_edge ], [ %i.bl, %bb.ab ], [ %i.bf, %bb.aa ]
+  %.2118 = phi i32 [ %i.n, %..critedge_crit_edge ], [ %i.bk, %bb.ab ], [ %i.n, %bb.aa ]
+  %i.bs = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %.pre-phi
   %i.bt = load i16, ptr %i.bs, align 2, !tbaa !9
   %i.bu = lshr i16 %i.bt, 9                       ; 2 uses
   %i.bv = icmp eq i16 %i.bu, 1
   br i1 %i.bv, label %.critedge145, label %bb.ac
 
 bb.ac:                                            ; preds = %.critedge
-  %i.bw = getelementptr i8, ptr %i.bs, i64 2
+  %7 = zext nneg i32 %.2118 to i64
+  %8 = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %7 ; 2 uses
+  %i.bw = getelementptr inbounds nuw i8, ptr %8, i64 2
   %i.bx = load i16, ptr %i.bw, align 2, !tbaa !9
   %i.by = zext i16 %i.bx to i32                   ; 2 uses
   %i.bz = icmp eq i16 %i.bu, 2
   br i1 %i.bz, label %.critedge145, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  %i.ca = getelementptr i8, ptr %i.bs, i64 4
+  %i.ca = getelementptr inbounds nuw i8, ptr %8, i64 4
   %i.cb = load i16, ptr %i.ca, align 2, !tbaa !9
   %i.cc = zext i16 %i.cb to i32
   %i.cd = shl nuw i32 %i.cc, 16

@@ -148,7 +148,7 @@ bb.a:
 define dso_local noundef ptr @kwsincr(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, i64 noundef %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca [12 x ptr], align 16              ; 6 uses
-  %i.b = alloca [12 x i32], align 16              ; 7 uses
+  %i.b = alloca [12 x i32], align 16              ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #13
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 96
@@ -356,7 +356,6 @@ bb.r:                                             ; preds = %bb.n
   store i8 %i.r, ptr %i.cm, align 8, !tbaa !38
   %i.cn = getelementptr inbounds nuw i8, ptr %i.ak, i64 25
   store i8 0, ptr %i.cn, align 1, !tbaa !53
-  %3 = zext nneg i32 %.0205.lcssa to i64
   br i1 %i.ab, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
@@ -373,13 +372,14 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   br i1 %.not223271, label %.critedge232, label %.lr.ph273
 
 .lr.ph273:                                        ; preds = %bb.u, %bb.v
-  %indvars.iv308 = phi i64 [ %indvars.iv.next309, %bb.v ], [ %3, %bb.u ] ; 5 uses
-  %i.cp = getelementptr inbounds [8 x i8], ptr %i.a, i64 %indvars.iv308
+  %.2272 = phi i32 [ %4, %bb.v ], [ %.0205.lcssa, %bb.u ] ; 5 uses
+  %3 = zext nneg i32 %.2272 to i64                ; 2 uses
+  %i.cp = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %3
   %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !36 ; 11 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 25 ; 8 uses
   %i.cs = load i8, ptr %i.cr, align 1, !tbaa !53  ; 3 uses
   %.not224 = icmp eq i8 %i.cs, 0
-  %i.ct = getelementptr inbounds [4 x i8], ptr %i.b, i64 %indvars.iv308
+  %i.ct = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %3
   %i.cu = load i32, ptr %i.ct, align 4, !tbaa !52 ; 2 uses
   br i1 %.not224, label %bb.v, label %.critedge2
 
@@ -387,12 +387,11 @@ bb.v:                                             ; preds = %.lr.ph273
   %i.cv = icmp eq i32 %i.cu, 0
   %. = select i1 %i.cv, i8 -1, i8 1
   store i8 %., ptr %i.cr, align 1, !tbaa !53
-  %indvars.iv.next309 = add nsw i64 %indvars.iv308, -1 ; 2 uses
-  %i.cw = icmp eq i64 %indvars.iv.next309, 0
+  %4 = add nsw i32 %.2272, -1                     ; 2 uses
+  %i.cw = icmp eq i32 %4, 0
   br i1 %i.cw, label %.critedge232, label %.lr.ph273, !llvm.loop !50
 
 .critedge2:                                       ; preds = %.lr.ph273
-  %4 = getelementptr inbounds [4 x i8], ptr %i.b, i64 %indvars.iv308 ; 2 uses
   switch i32 %i.cu, label %.critedge232 [
     i32 0, label %bb.w
     i32 1, label %bb.x
@@ -418,7 +417,9 @@ bb.y:                                             ; preds = %bb.x, %bb.w
   ]
 
 bb.z:                                             ; preds = %bb.y
-  %i.da = getelementptr i8, ptr %4, i64 4
+  %5 = sext i32 %.2272 to i64
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %5
+  %i.da = getelementptr inbounds nuw i8, ptr %6, i64 4
   %i.db = load i32, ptr %i.da, align 4, !tbaa !52
   switch i32 %i.db, label %bb.ac [
     i32 0, label %bb.aa
@@ -465,7 +466,9 @@ bb.ac:                                            ; preds = %bb.z
   unreachable
 
 bb.ad:                                            ; preds = %bb.y
-  %i.ds = getelementptr i8, ptr %4, i64 4
+  %7 = sext i32 %.2272 to i64
+  %8 = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %7
+  %i.ds = getelementptr inbounds nuw i8, ptr %8, i64 4
   %i.dt = load i32, ptr %i.ds, align 4, !tbaa !52
   switch i32 %i.dt, label %bb.ag [
     i32 1, label %bb.ae
@@ -517,13 +520,12 @@ bb.ah:                                            ; preds = %bb.y
 
 bb.ai:                                            ; preds = %bb.ae, %bb.af, %bb.aa, %bb.ab
   %.0204 = phi ptr [ %i.dc, %bb.aa ], [ %i.di, %bb.ab ], [ %i.dv, %bb.ae ], [ %i.ea, %bb.af ] ; 2 uses
-  %5 = shl i64 %indvars.iv308, 32
-  %sext = add i64 %5, -4294967296
-  %6 = ashr exact i64 %sext, 32                   ; 2 uses
-  %i.ek = getelementptr inbounds [4 x i8], ptr %i.b, i64 %6
+  %9 = add nsw i32 %.2272, -1
+  %10 = zext nneg i32 %9 to i64                   ; 2 uses
+  %i.ek = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %10
   %i.el = load i32, ptr %i.ek, align 4, !tbaa !52
   %i.em = icmp eq i32 %i.el, 0
-  %i.en = getelementptr inbounds [8 x i8], ptr %i.a, i64 %6
+  %i.en = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %10
   %i.eo = load ptr, ptr %i.en, align 8, !tbaa !36 ; 2 uses
   br i1 %i.em, label %bb.aj, label %bb.ak
 

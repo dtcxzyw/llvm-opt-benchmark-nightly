@@ -204,14 +204,14 @@ bb.md:                                            ; preds = %_ZN9AstAssignC2EP8F
   br label %.loopexit.split-lp2039
 
 bb.me:                                            ; preds = %.lr.ph3390, %_ZNSt15_Deque_iteratorIP13AstRSProdItemRS1_PS1_EppEv.exit1201
-  %indvars.iv4679 = phi i64 [ -1, %.lr.ph3390 ], [ %indvars.iv.next4680, %_ZNSt15_Deque_iteratorIP13AstRSProdItemRS1_PS1_EppEv.exit1201 ]
+  %.23613389 = phi i32 [ -1, %.lr.ph3390 ], [ %66, %_ZNSt15_Deque_iteratorIP13AstRSProdItemRS1_PS1_EppEv.exit1201 ]
   %.sroa.01329.03388 = phi ptr [ %i.akb, %.lr.ph3390 ], [ %.sroa.01329.1, %_ZNSt15_Deque_iteratorIP13AstRSProdItemRS1_PS1_EppEv.exit1201 ] ; 2 uses
   %.sroa.111333.03387 = phi ptr [ %i.ake, %.lr.ph3390 ], [ %.sroa.111333.1, %_ZNSt15_Deque_iteratorIP13AstRSProdItemRS1_PS1_EppEv.exit1201 ] ; 2 uses
   %.sroa.141334.03386 = phi ptr [ %i.akd, %.lr.ph3390 ], [ %.sroa.141334.1, %_ZNSt15_Deque_iteratorIP13AstRSProdItemRS1_PS1_EppEv.exit1201 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #22
   %i.alf = load ptr, ptr %.sroa.01329.03388, align 8, !tbaa !304
   store ptr %i.alf, ptr %i.i, align 8, !tbaa !304
-  %indvars.iv.next4680 = add nsw i64 %indvars.iv4679, 1 ; 11 uses
+  %66 = add nsw i32 %.23613389, 1                 ; 2 uses
   %i.alg = invoke noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #27
           to label %bb.mf unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 10 uses
 
@@ -248,6 +248,7 @@ _ZN8AstConstC2EP8FileLineNS_12WidthedValueEij.exit1064: ; preds = %.noexc1061
           to label %bb.mj unwind label %bb.nl     ; 3 uses
 
 bb.mj:                                            ; preds = %_ZN8AstConstC2EP8FileLineNS_12WidthedValueEij.exit1064
+  %67 = zext nneg i32 %66 to i64                  ; 10 uses
   %i.alm = load ptr, ptr %i.akf, align 8, !tbaa !345, !noalias !584 ; 2 uses
   %i.aln = load ptr, ptr %i.akg, align 8, !tbaa !346, !noalias !584
   %i.alo = load ptr, ptr %i.akh, align 8, !tbaa !347, !noalias !584
@@ -255,7 +256,7 @@ bb.mj:                                            ; preds = %_ZN8AstConstC2EP8Fi
   %i.alq = ptrtoint ptr %i.aln to i64
   %i.alr = sub i64 %i.alp, %i.alq
   %i.als = ashr exact i64 %i.alr, 3
-  %i.alt = add nsw i64 %i.als, %indvars.iv.next4680 ; 5 uses
+  %i.alt = add nsw i64 %i.als, %67                ; 5 uses
   %i.alu = icmp sgt i64 %i.alt, -1
   br i1 %i.alu, label %bb.mk, label %bb.mn
 
@@ -264,7 +265,7 @@ bb.mk:                                            ; preds = %bb.mj
   br i1 %i.alv, label %bb.ml, label %bb.mm
 
 bb.ml:                                            ; preds = %bb.mk
-  %i.alw = getelementptr inbounds [8 x i8], ptr %i.alm, i64 %indvars.iv.next4680
+  %i.alw = getelementptr inbounds nuw [8 x i8], ptr %i.alm, i64 %67
   br label %_ZNSt5dequeIP6AstVarSaIS1_EEixEm.exit1066
 
 bb.mm:                                            ; preds = %bb.mk
@@ -667,7 +668,7 @@ bb.oh:                                            ; preds = %_ZN8AstConstC2EP8Fi
   %i.apv = ptrtoint ptr %i.aps to i64
   %i.apw = sub i64 %i.apu, %i.apv
   %i.apx = ashr exact i64 %i.apw, 3
-  %i.apy = add nsw i64 %i.apx, %indvars.iv.next4680 ; 5 uses
+  %i.apy = add nsw i64 %i.apx, %67                ; 5 uses
   %i.apz = icmp sgt i64 %i.apy, -1
   br i1 %i.apz, label %bb.oi, label %bb.ol
 
@@ -676,7 +677,7 @@ bb.oi:                                            ; preds = %bb.oh
   br i1 %i.aqa, label %bb.oj, label %bb.ok
 
 bb.oj:                                            ; preds = %bb.oi
-  %i.aqb = getelementptr inbounds [8 x i8], ptr %i.apr, i64 %indvars.iv.next4680
+  %i.aqb = getelementptr inbounds nuw [8 x i8], ptr %i.apr, i64 %67
   br label %_ZNSt5dequeIP6AstVarSaIS1_EEixEm.exit1117
 
 bb.ok:                                            ; preds = %bb.oi
@@ -909,7 +910,7 @@ bb.pc:                                            ; preds = %bb.pb
   %i.ary = ptrtoint ptr %i.arv to i64
   %i.arz = sub i64 %i.arx, %i.ary
   %i.asa = ashr exact i64 %i.arz, 3
-  %i.asb = add nsw i64 %i.asa, %indvars.iv.next4680 ; 5 uses
+  %i.asb = add nsw i64 %i.asa, %67                ; 5 uses
   %i.asc = icmp sgt i64 %i.asb, -1
   br i1 %i.asc, label %bb.pd, label %bb.pg
 
@@ -918,7 +919,7 @@ bb.pd:                                            ; preds = %bb.pc
   br i1 %i.asd, label %bb.pe, label %bb.pf
 
 bb.pe:                                            ; preds = %bb.pd
-  %i.ase = getelementptr inbounds [8 x i8], ptr %i.aru, i64 %indvars.iv.next4680
+  %i.ase = getelementptr inbounds nuw [8 x i8], ptr %i.aru, i64 %67
   br label %_ZNSt5dequeIP6AstVarSaIS1_EEixEm.exit1139
 
 bb.pf:                                            ; preds = %bb.pd
@@ -962,7 +963,7 @@ bb.pk:                                            ; preds = %bb.pj
   %i.asu = ptrtoint ptr %i.asr to i64
   %i.asv = sub i64 %i.ast, %i.asu
   %i.asw = ashr exact i64 %i.asv, 3
-  %i.asx = add nsw i64 %i.asw, %indvars.iv.next4680 ; 5 uses
+  %i.asx = add nsw i64 %i.asw, %67                ; 5 uses
   %i.asy = icmp sgt i64 %i.asx, -1
   br i1 %i.asy, label %bb.pl, label %bb.po
 
@@ -971,7 +972,7 @@ bb.pl:                                            ; preds = %bb.pk
   br i1 %i.asz, label %bb.pm, label %bb.pn
 
 bb.pm:                                            ; preds = %bb.pl
-  %i.ata = getelementptr inbounds [8 x i8], ptr %i.asq, i64 %indvars.iv.next4680
+  %i.ata = getelementptr inbounds nuw [8 x i8], ptr %i.asq, i64 %67
   br label %_ZNSt5dequeIP6AstVarSaIS1_EEixEm.exit1141
 
 bb.pn:                                            ; preds = %bb.pl
@@ -1133,7 +1134,7 @@ bb.pz:                                            ; preds = %_ZN8AstConstC2EP8Fi
   %i.auk = ptrtoint ptr %i.auh to i64
   %i.aul = sub i64 %i.auj, %i.auk
   %i.aum = ashr exact i64 %i.aul, 3
-  %i.aun = add nsw i64 %i.aum, %indvars.iv.next4680 ; 5 uses
+  %i.aun = add nsw i64 %i.aum, %67                ; 5 uses
   %i.auo = icmp sgt i64 %i.aun, -1
   br i1 %i.auo, label %bb.qa, label %bb.qd
 
@@ -1142,7 +1143,7 @@ bb.qa:                                            ; preds = %bb.pz
   br i1 %i.aup, label %bb.qb, label %bb.qc
 
 bb.qb:                                            ; preds = %bb.qa
-  %i.auq = getelementptr inbounds [8 x i8], ptr %i.aug, i64 %indvars.iv.next4680
+  %i.auq = getelementptr inbounds nuw [8 x i8], ptr %i.aug, i64 %67
   br label %_ZNSt5dequeIP6AstVarSaIS1_EEixEm.exit1171
 
 bb.qc:                                            ; preds = %bb.qa

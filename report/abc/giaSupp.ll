@@ -205,7 +205,7 @@ Vec_PtrFillExtra.exit:                            ; preds = %bb.a, %._crit_edge.
   br i1 %i.ce, label %.lr.ph.1, label %.critedge.1, !llvm.loop !77
 
 .critedge.1:                                      ; preds = %.lr.ph.1, %.critedge
-  %.1.lcssa.1 = phi i32 [ %.1.lcssa, %.critedge ], [ %i.bw, %.lr.ph.1 ] ; 7 uses
+  %.1.lcssa.1 = phi i32 [ %.1.lcssa, %.critedge ], [ %i.bw, %.lr.ph.1 ] ; 8 uses
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 4 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !21 ; 2 uses
   %i.ch = getelementptr i8, ptr %i.cg, i64 4
@@ -370,8 +370,8 @@ bb.n:                                             ; preds = %.critedge2.1
   %i.gw = getelementptr inbounds nuw i8, ptr %i.gu, i64 8 ; 2 uses
   %i.gx = load ptr, ptr %i.gw, align 8, !tbaa !20 ; 2 uses
   %.not9.i.i124 = icmp eq ptr %i.gx, null
-  %1 = sext i32 %.1.lcssa.1 to i64
-  %i.gy = shl nsw i64 %1, 2                       ; 2 uses
+  %1 = zext nneg i32 %.1.lcssa.1 to i64
+  %i.gy = shl nuw nsw i64 %1, 2                   ; 2 uses
   br i1 %.not9.i.i124, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -389,8 +389,8 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   br label %Vec_IntGrow.exit.i
 
 Vec_IntGrow.exit.i:                               ; preds = %bb.q, %.critedge2.1
-  %2 = icmp sgt i32 %.1.lcssa.1, 0                ; 2 uses
-  br i1 %2, label %.lr.ph.i123, label %Vec_IntFill.exit
+  %.not.i122 = icmp eq i32 %.1.lcssa.1, 0
+  br i1 %.not.i122, label %Vec_IntFill.exit, label %.lr.ph.i123
 
 .lr.ph.i123:                                      ; preds = %Vec_IntGrow.exit.i
   %i.hc = getelementptr inbounds nuw i8, ptr %i.gu, i64 8
@@ -415,6 +415,7 @@ Vec_IntFill.exit:                                 ; preds = %Vec_IntGrow.exit.i,
   %i.hn = load ptr, ptr %i.hm, align 8, !tbaa !22
   %i.ho = getelementptr inbounds nuw i8, ptr %i.hn, i64 4
   store i32 0, ptr %i.ho, align 4, !tbaa !18
+  %2 = icmp sgt i32 %.1.lcssa.1, 0
   br i1 %2, label %.lr.ph143, label %._crit_edge
 
 .lr.ph143:                                        ; preds = %Vec_IntFill.exit

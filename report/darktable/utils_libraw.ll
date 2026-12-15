@@ -204,7 +204,7 @@ _ZN6LibRaw6mallocEm.exit:                         ; preds = %bb.j, %bb.i, %bb.h,
   %i.aw = getelementptr inbounds nuw i8, ptr %i.aj, i64 4
   br label %bb.z
 
-.preheader.i.i.i94:                               ; preds = %.critedge, %bb.ar, %bb.aq
+.preheader.i.i.i94:                               ; preds = %bb.ar, %bb.aq
   %i.ax = load ptr, ptr %i.c, align 8, !tbaa !21  ; 9 uses
   br label %bb.x
 
@@ -312,7 +312,7 @@ bb.ac:                                            ; preds = %bb.ac, %bb.ab
 
 .critedge:                                        ; preds = %bb.ac
   %i.cf = tail call i64 @__isoc23_strtol(ptr noundef nonnull %.1, ptr noundef null, i32 noundef 10) #30 ; 12 uses
-  switch i32 %.077107, label %.preheader.i.i.i94 [
+  switch i32 %.077107, label %default.unreachable [
     i32 0, label %bb.ad
     i32 1, label %bb.ae
     i32 2, label %bb.af
@@ -396,6 +396,9 @@ bb.aq:                                            ; preds = %.critedge
   %i.ct = trunc i64 %i.cf to i16
   store i16 %i.ct, ptr %i.ak, align 4, !tbaa !121
   br label %.preheader.i.i.i94
+
+default.unreachable:                              ; preds = %.critedge
+  unreachable
 
 bb.ar:                                            ; preds = %bb.ap, %bb.ao, %bb.an, %bb.am, %bb.al, %bb.ak, %bb.aj, %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad
   %i.cu = add nuw nsw i32 %.077107, 1
@@ -799,7 +802,7 @@ bb.w:                                             ; preds = %._crit_edge, %bb.v,
 }
 
 ; Function Attrs: mustprogress nofree nounwind memory(read, argmem: readwrite) uwtable
-define noundef i32 @_ZN6LibRaw8getwordsEPcPS0_ii(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #18 align 2 {
+define noundef range(i32 0, -2147483648) i32 @_ZN6LibRaw8getwordsEPcPS0_ii(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #18 align 2 {
 bb.a:
   %i.a = sext i32 %3 to i64
   %i.b = getelementptr i8, ptr %0, i64 %i.a

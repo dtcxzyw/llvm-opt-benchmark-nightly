@@ -205,11 +205,12 @@ bb.d:                                             ; preds = %._crit_edge, %bb.b
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(argmem: readwrite) uwtable
 define internal fastcc void @do_sm4_round(ptr nofree noundef nonnull readonly captures(none) %0, ptr nofree noundef nonnull captures(none) initializes((16, 32)) %1) unnamed_addr #3 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %1, i64 4
+  %2 = getelementptr i8, ptr %1, i64 16
+  %i.a = getelementptr i8, ptr %1, i64 4
   %i.b = load i32, ptr %i.a, align 4              ; 2 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  %i.c = getelementptr i8, ptr %1, i64 8
   %i.d = load i32, ptr %i.c, align 4              ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 2 uses
+  %i.e = getelementptr i8, ptr %1, i64 12
   %i.f = load i32, ptr %i.e, align 4              ; 3 uses
   %i.g = load i32, ptr %0, align 4
   %i.h = xor i32 %i.b, %i.g
@@ -252,9 +253,9 @@ bb.a:
   %i.as = xor i32 %i.ar, %i.an
   %i.at = xor i32 %i.as, %i.ap
   %i.au = xor i32 %i.at, %i.aq
-  %i.av = xor i32 %i.au, %i.al                    ; 4 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %i.av = xor i32 %i.au, %i.al                    ; 3 uses
   store i32 %i.av, ptr %2, align 4
+  %3 = getelementptr i8, ptr %1, i64 20
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.ax = load i32, ptr %i.aw, align 4
   %i.ay = xor i32 %i.d, %i.ax
@@ -297,8 +298,8 @@ bb.a:
   %i.cj = xor i32 %i.ci, %i.cg
   %i.ck = xor i32 %i.cj, %i.b
   %i.cl = xor i32 %i.ck, %i.cc                    ; 3 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 20
   store i32 %i.cl, ptr %3, align 4
+  %4 = getelementptr i8, ptr %1, i64 24
   %i.cm = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.cn = load i32, ptr %i.cm, align 4
   %i.co = xor i32 %i.f, %i.cn
@@ -332,7 +333,8 @@ bb.a:
   %i.dq = zext i8 %i.dp to i32
   %i.dr = shl nuw i32 %i.dq, 24
   %i.ds = or disjoint i32 %i.dl, %i.dr            ; 9 uses
-  %i.dt = load i32, ptr %i.c, align 4
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.dt = load i32, ptr %5, align 4
   %i.du = tail call noundef i32 @llvm.fshl.i32(i32 %i.ds, i32 %i.ds, i32 2)
   %i.dv = tail call noundef i32 @llvm.fshl.i32(i32 %i.ds, i32 %i.ds, i32 10)
   %i.dw = tail call noundef i32 @llvm.fshl.i32(i32 %i.ds, i32 %i.ds, i32 18)
@@ -342,11 +344,13 @@ bb.a:
   %i.ea = xor i32 %i.dz, %i.dw
   %i.eb = xor i32 %i.ea, %i.dx
   %i.ec = xor i32 %i.eb, %i.ds                    ; 2 uses
-  %i.ed = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i32 %i.ec, ptr %i.ed, align 4
+  store i32 %i.ec, ptr %4, align 4
+  %6 = getelementptr i8, ptr %1, i64 28
+  %i.ed = getelementptr i8, ptr %1, i64 16
+  %7 = load i32, ptr %i.ed, align 4
   %i.ee = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.ef = load i32, ptr %i.ee, align 4
-  %i.eg = xor i32 %i.av, %i.ef
+  %i.eg = xor i32 %7, %i.ef
   %i.eh = xor i32 %i.eg, %i.cl
   %i.ei = xor i32 %i.eh, %i.ec                    ; 4 uses
   %i.ej = and i32 %i.ei, 255
@@ -377,7 +381,8 @@ bb.a:
   %i.fi = zext i8 %i.fh to i32
   %i.fj = shl nuw i32 %i.fi, 24
   %i.fk = or disjoint i32 %i.fd, %i.fj            ; 9 uses
-  %i.fl = load i32, ptr %i.e, align 4
+  %8 = getelementptr inbounds nuw i8, ptr %1, i64 12
+  %i.fl = load i32, ptr %8, align 4
   %i.fm = tail call noundef i32 @llvm.fshl.i32(i32 %i.fk, i32 %i.fk, i32 2)
   %i.fn = tail call noundef i32 @llvm.fshl.i32(i32 %i.fk, i32 %i.fk, i32 10)
   %i.fo = tail call noundef i32 @llvm.fshl.i32(i32 %i.fk, i32 %i.fk, i32 18)
@@ -387,8 +392,7 @@ bb.a:
   %i.fs = xor i32 %i.fr, %i.fo
   %i.ft = xor i32 %i.fs, %i.fp
   %i.fu = xor i32 %i.ft, %i.fk
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 28
-  store i32 %i.fu, ptr %4, align 4
+  store i32 %i.fu, ptr %6, align 4
   ret void
 }
 

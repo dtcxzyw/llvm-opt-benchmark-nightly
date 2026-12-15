@@ -174,14 +174,14 @@ bb.l:                                             ; preds = %.preheader27.i
   br i1 %i.ak, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.al = add nsw i32 %.031.i, 1
-  %1 = sext i32 %.031.i to i64
-  %i.am = getelementptr inbounds [8 x i8], ptr %i.ad, i64 %1
+  %i.al = add nuw nsw i32 %.031.i, 1
+  %1 = zext nneg i32 %.031.i to i64
+  %i.am = getelementptr inbounds nuw [8 x i8], ptr %i.ad, i64 %1
   store ptr %i.ag, ptr %i.am, align 8, !tbaa !61
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.l, %.preheader27.i
-  %.1.i = phi i32 [ %.031.i, %.preheader27.i ], [ %.031.i, %bb.l ], [ %i.al, %bb.m ] ; 4 uses
+  %.1.i = phi i32 [ %.031.i, %.preheader27.i ], [ %.031.i, %bb.l ], [ %i.al, %bb.m ] ; 5 uses
   %i.an = load ptr, ptr %.02130.i, align 8, !tbaa !59 ; 2 uses
   %.not.i155 = icmp eq ptr %i.an, null
   br i1 %.not.i155, label %.preheader.i, label %.preheader27.i, !llvm.loop !53
@@ -238,8 +238,9 @@ bb.s:                                             ; preds = %bb.r
   br label %_ZL10destructorP8PJconstsi.exit
 
 _ZL21ob_tran_target_paramsP8ARG_list.exit.thread172: ; preds = %bb.o, %.preheader.i, %bb.p
+  %.sroa.0.1.i177 = phi i32 [ %.1.i, %bb.p ], [ 0, %.preheader.i ], [ %.1.i, %bb.o ]
   %i.bd = load ptr, ptr %0, align 8, !tbaa !42
-  %i.be = tail call noundef ptr @_Z23pj_create_argv_internalP6pj_ctxiPPc(ptr noundef %i.bd, i32 noundef %.1.i, ptr noundef nonnull %i.ad) ; 3 uses
+  %i.be = tail call noundef ptr @_Z23pj_create_argv_internalP6pj_ctxiPPc(ptr noundef %i.bd, i32 noundef %.sroa.0.1.i177, ptr noundef nonnull %i.ad) ; 3 uses
   tail call void @free(ptr noundef nonnull %i.ad) #9
   %i.bf = icmp eq ptr %i.be, null
   br i1 %i.bf, label %bb.t, label %.preheader

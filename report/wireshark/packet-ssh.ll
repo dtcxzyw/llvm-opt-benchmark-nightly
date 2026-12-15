@@ -204,7 +204,7 @@ begin_hunk_0
 @.str.894 = private unnamed_addr constant [23 x i8] c"GnuTLS version:    %s\0A\00", align 1
 @.str.895 = private unnamed_addr constant [23 x i8] c"Libgcrypt version: %s\0A\00", align 1
 @switch.table.dissect_ssh = private unnamed_addr constant [3 x ptr] [ptr @.str.524, ptr @.str.672, ptr @.str.673], align 8
-@switch.table.ssh_keylog_hash_write_secret = private unnamed_addr constant [6 x ptr] [ptr @.str.758, ptr @.str.759, ptr @.str.760, ptr @.str.761, ptr @.str.762, ptr @.str.763], align 8
+@switch.table.ssh_keylog_hash_write_secret = private unnamed_addr constant [5 x ptr] [ptr @.str.758, ptr @.str.759, ptr @.str.760, ptr @.str.761, ptr @.str.762], align 8
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define hidden void @proto_register_ssh() local_unnamed_addr #0 {
@@ -607,17 +607,18 @@ ssh_derive_symmetric_key.exit.i:                  ; preds = %bb.bm, %bb.bj
   %i.ud = getelementptr i8, ptr %i.rm, i64 8
   store i32 %spec.select.1.i, ptr %i.ud, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
-  %i.ue = icmp samesign ult i64 %indvars.iv76.i, 6
+  %2 = load ptr, ptr %i.rm, align 8
+  %i.ue = icmp samesign ult i64 %indvars.iv76.i, 5
   br i1 %i.ue, label %switch.lookup, label %bb.bn
 
 switch.lookup:                                    ; preds = %ssh_derive_symmetric_key.exit.i
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.ssh_keylog_hash_write_secret, i64 %indvars.iv76.i
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  %i.uf = load ptr, ptr %i.rm, align 8
-  call fastcc void @ssh_print_data(ptr noundef nonnull %switch.load, ptr noundef %i.uf, i64 noundef %i.ri)
+  %i.uf = load ptr, ptr %switch.gep, align 8
   br label %bb.bn
 
 bb.bn:                                            ; preds = %ssh_derive_symmetric_key.exit.i, %switch.lookup
+  %.str.758.sink.i = phi ptr [ %i.uf, %switch.lookup ], [ @.str.763, %ssh_derive_symmetric_key.exit.i ]
+  call fastcc void @ssh_print_data(ptr noundef nonnull %.str.758.sink.i, ptr noundef %2, i64 noundef %i.ri)
   %indvars.iv.next77.i = add nuw nsw i64 %indvars.iv76.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next77.i, 6
   br i1 %exitcond.not.i, label %ssh_derive_symmetric_keys.exit, label %bb.bf, !llvm.loop !61

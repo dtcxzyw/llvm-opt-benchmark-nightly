@@ -204,7 +204,7 @@ bb.a:
   %i.ba = alloca [800 x i8], align 16             ; 54 uses
   %i.bb = alloca [32 x i8], align 16              ; 5 uses
   %i.bc = alloca [256 x i8], align 16             ; 20 uses
-  %i.bd = alloca [32 x i8], align 16              ; 11 uses
+  %i.bd = alloca [32 x i8], align 16              ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bd)
   %.sroa.0.0.copyload = load i128, ptr %1, align 16
   %i.be = trunc i128 %.sroa.0.0.copyload to i1
@@ -231,38 +231,48 @@ bb.e:                                             ; preds = %bb.d
   %i.bi = load i32, ptr %i.bh, align 8, !noundef !5
   %i.bj = and i32 %i.bi, 209664
   %.sroa.0.0.i.not = icmp eq i32 %i.bj, 0
-  br i1 %.sroa.0.0.i.not, label %.loopexit, label %.preheader
+  br i1 %.sroa.0.0.i.not, label %.loopexit, label %.preheader.preheader
 
-.loopexit:                                        ; preds = %.preheader, %bb.e, %bb.d
+.preheader.preheader:                             ; preds = %bb.e
+  %3 = getelementptr inbounds nuw i8, ptr %i.bd, i64 16 ; 2 uses
+  %.promoted = load i128, ptr %3, align 16, !alias.scope !662
+  br label %.preheader
+
+.loopexit.loopexit:                               ; preds = %.preheader
+  store i128 %i.bs, ptr %3, align 16, !alias.scope !662
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.loopexit.loopexit, %bb.e, %bb.d
   %i.bk = getelementptr i8, ptr %1, i64 116
   %.val49 = load i8, ptr %i.bk, align 4, !range !4, !noundef !5
   %.sroa.0.0.i65.not = icmp eq i8 %.val49, 0
   br i1 %.sroa.0.0.i65.not, label %vector.ph, label %bb.f
 
-.preheader:                                       ; preds = %bb.e, %.preheader
-  %.sroa.5.0169 = phi i8 [ %8, %.preheader ], [ -128, %bb.e ] ; 6 uses
-  %.lobit.i = lshr i8 %.sroa.5.0169, 7
-  %3 = zext nneg i8 %.lobit.i to i64
-  %i.bl = and i8 %.sroa.5.0169, 126
-  %i.bm = zext nneg i8 %i.bl to i128
+.preheader:                                       ; preds = %.preheader, %.preheader.preheader
+  %4 = phi i128 [ %.promoted, %.preheader.preheader ], [ %i.bs, %.preheader ]
+  %.sroa.5.0169 = phi i8 [ -128, %.preheader.preheader ], [ %17, %.preheader ] ; 6 uses
+  %5 = and i8 %.sroa.5.0169, 124
+  %6 = zext nneg i8 %5 to i128
+  %7 = shl nuw nsw i128 1, %6
+  %8 = or i128 %4, %7
+  %i.bl = and i8 %.sroa.5.0169, 124
+  %9 = or disjoint i8 %i.bl, 1
+  %i.bm = zext nneg i8 %9 to i128
   %i.bn = shl nuw nsw i128 1, %i.bm
-  %4 = getelementptr inbounds nuw [16 x i8], ptr %i.bd, i64 %3 ; 2 uses
-  %5 = load i128, ptr %4, align 16, !alias.scope !662, !noundef !5
-  %6 = or i128 %5, %i.bn
-  store i128 %6, ptr %4, align 16, !alias.scope !662
-  %7 = icmp eq i8 %.sroa.5.0169, -2
-  %8 = add nuw nsw i8 %.sroa.5.0169, 2
-  %.lobit.i.1 = lshr i8 %.sroa.5.0169, 7
-  %9 = zext nneg i8 %.lobit.i.1 to i64
-  %i.bo = and i8 %.sroa.5.0169, 126
-  %i.bp = or disjoint i8 %i.bo, 1
+  %10 = or i128 %8, %i.bn
+  %11 = and i8 %.sroa.5.0169, 124
+  %12 = or disjoint i8 %11, 2
+  %13 = zext nneg i8 %12 to i128
+  %14 = shl nuw nsw i128 1, %13
+  %15 = or i128 %10, %14
+  %16 = icmp eq i8 %.sroa.5.0169, -4
+  %17 = add nuw nsw i8 %.sroa.5.0169, 4
+  %i.bo = and i8 %.sroa.5.0169, 124
+  %i.bp = or disjoint i8 %i.bo, 3
   %i.bq = zext nneg i8 %i.bp to i128
   %i.br = shl nuw i128 1, %i.bq
-  %10 = getelementptr inbounds nuw [16 x i8], ptr %i.bd, i64 %9 ; 2 uses
-  %11 = load i128, ptr %10, align 16, !alias.scope !662, !noundef !5
-  %i.bs = or i128 %11, %i.br
-  store i128 %i.bs, ptr %10, align 16, !alias.scope !662
-  br i1 %7, label %.loopexit, label %.preheader
+  %i.bs = or i128 %15, %i.br                      ; 2 uses
+  br i1 %16, label %.loopexit.loopexit, label %.preheader
 
 vector.ph:                                        ; preds = %.loopexit
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %i.bc, i8 0, i64 256, i1 false), !alias.scope !663

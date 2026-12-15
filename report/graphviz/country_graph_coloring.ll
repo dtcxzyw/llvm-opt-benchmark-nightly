@@ -19,7 +19,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define dso_local void @improve_antibandwidth_by_swapping(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #0 {
 bb.a:
-  %i.a = load i32, ptr %0, align 8, !tbaa !14     ; 3 uses
+  %i.a = load i32, ptr %0, align 8, !tbaa !14     ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !15   ; 6 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -38,7 +38,8 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.a
   %.071 = phi ptr [ %i.i, %bb.b ], [ null, %bb.a ] ; 5 uses
   %i.j = icmp sgt i32 %i.a, 0
-  %i.k = sitofp i32 %i.a to double                ; 21 uses
+  %2 = uitofp nneg i32 %i.a to double             ; 8 uses
+  %i.k = sitofp i32 %i.a to double                ; 13 uses
   %wide.trip.count50.i = zext i32 %i.a to i64     ; 4 uses
   %i.l = insertelement <2 x double> poison, double %i.k, i64 1
   %i.m = insertelement <2 x double> poison, double %i.k, i64 1
@@ -81,7 +82,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %.1142 = phi i1 [ %.4, %bb.w ], [ false, %.preheader ]
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %indvars.iv151 ; 3 uses
   %i.y = load i32, ptr %i.x, align 4, !tbaa !20   ; 2 uses
-  %i.z = getelementptr i8, ptr %i.x, i64 4        ; 2 uses
+  %i.z = getelementptr inbounds nuw i8, ptr %i.x, i64 4 ; 2 uses
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !20  ; 2 uses
   %i.ab = icmp slt i32 %i.y, %i.aa
   br i1 %i.ab, label %.lr.ph.i, label %.lr.ph
@@ -94,7 +95,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %bb.f, %.lr.ph.i
   %indvars.iv.i = phi i64 [ %i.ad, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.f ] ; 2 uses
-  %.01618.i = phi double [ %i.k, %.lr.ph.i ], [ %.1.i, %bb.f ] ; 2 uses
+  %.01618.i = phi double [ %2, %.lr.ph.i ], [ %.1.i, %bb.f ] ; 2 uses
   %i.ae = getelementptr inbounds [4 x i8], ptr %i.e, i64 %indvars.iv.i
   %i.af = load i32, ptr %i.ae, align 4, !tbaa !20 ; 2 uses
   %i.ag = zext i32 %i.af to i64
@@ -119,7 +120,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   br i1 %exitcond.not.i, label %.lr.ph, label %bb.d, !llvm.loop !22
 
 .lr.ph:                                           ; preds = %bb.f, %.lr.ph144
-  %.016.lcssa.i = phi double [ %i.k, %.lr.ph144 ], [ %.1.i, %bb.f ]
+  %.016.lcssa.i = phi double [ %2, %.lr.ph144 ], [ %.1.i, %bb.f ]
   %i.aq = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %indvars.iv151 ; 4 uses
   br label %bb.g
 
@@ -142,7 +143,7 @@ bb.g:                                             ; preds = %.lr.ph, %bb.s
 bb.h:                                             ; preds = %bb.g
   %i.ax = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %indvars.iv ; 3 uses
   %i.ay = load i32, ptr %i.ax, align 4, !tbaa !20 ; 2 uses
-  %i.az = getelementptr i8, ptr %i.ax, i64 4      ; 2 uses
+  %i.az = getelementptr inbounds nuw i8, ptr %i.ax, i64 4 ; 2 uses
   %i.ba = load i32, ptr %i.az, align 4, !tbaa !20 ; 2 uses
   %i.bb = icmp slt i32 %i.ay, %i.ba
   br i1 %i.bb, label %.lr.ph.i79, label %get_local_12_norm.exit86
@@ -155,7 +156,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.k, %.lr.ph.i79
   %indvars.iv.i81 = phi i64 [ %i.bd, %.lr.ph.i79 ], [ %indvars.iv.next.i84, %bb.k ] ; 2 uses
-  %.01618.i82 = phi double [ %i.k, %.lr.ph.i79 ], [ %.1.i83, %bb.k ] ; 2 uses
+  %.01618.i82 = phi double [ %2, %.lr.ph.i79 ], [ %.1.i83, %bb.k ] ; 2 uses
   %i.be = getelementptr inbounds [4 x i8], ptr %i.e, i64 %indvars.iv.i81
   %i.bf = load i32, ptr %i.be, align 4, !tbaa !20 ; 2 uses
   %i.bg = zext i32 %i.bf to i64
@@ -180,7 +181,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   br i1 %exitcond.not.i85, label %get_local_12_norm.exit86, label %bb.i, !llvm.loop !22
 
 get_local_12_norm.exit86:                         ; preds = %bb.k, %bb.h
-  %.016.lcssa.i78 = phi double [ %i.k, %bb.h ], [ %.1.i83, %bb.k ]
+  %.016.lcssa.i78 = phi double [ %2, %bb.h ], [ %.1.i83, %bb.k ]
   %i.bq = load i32, ptr %i.aq, align 4, !tbaa !20 ; 3 uses
   %i.br = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %indvars.iv ; 3 uses
   %i.bs = load i32, ptr %i.br, align 4, !tbaa !20 ; 2 uses
@@ -198,7 +199,7 @@ get_local_12_norm.exit86:                         ; preds = %bb.k, %bb.h
 
 bb.l:                                             ; preds = %bb.n, %.lr.ph.i88
   %indvars.iv.i90 = phi i64 [ %i.bw, %.lr.ph.i88 ], [ %indvars.iv.next.i93, %bb.n ] ; 2 uses
-  %.01618.i91 = phi double [ %i.k, %.lr.ph.i88 ], [ %.1.i92, %bb.n ] ; 2 uses
+  %.01618.i91 = phi double [ %2, %.lr.ph.i88 ], [ %.1.i92, %bb.n ] ; 2 uses
   %i.bx = getelementptr inbounds [4 x i8], ptr %i.e, i64 %indvars.iv.i90
   %i.by = load i32, ptr %i.bx, align 4, !tbaa !20 ; 2 uses
   %i.bz = zext i32 %i.by to i64
@@ -223,7 +224,7 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   br i1 %exitcond.not.i94, label %get_local_12_norm.exit95, label %bb.l, !llvm.loop !22
 
 get_local_12_norm.exit95:                         ; preds = %bb.n, %get_local_12_norm.exit86
-  %.016.lcssa.i87 = phi double [ %i.k, %get_local_12_norm.exit86 ], [ %.1.i92, %bb.n ] ; 2 uses
+  %.016.lcssa.i87 = phi double [ %2, %get_local_12_norm.exit86 ], [ %.1.i92, %bb.n ] ; 2 uses
   %i.cj = load i32, ptr %i.ax, align 4, !tbaa !20 ; 2 uses
   %i.ck = load i32, ptr %i.az, align 4, !tbaa !20 ; 2 uses
   %i.cl = icmp slt i32 %i.cj, %i.ck
@@ -236,7 +237,7 @@ get_local_12_norm.exit95:                         ; preds = %bb.n, %get_local_12
 
 bb.o:                                             ; preds = %bb.q, %.lr.ph.i97
   %indvars.iv.i99 = phi i64 [ %i.cm, %.lr.ph.i97 ], [ %indvars.iv.next.i102, %bb.q ] ; 2 uses
-  %.01618.i100 = phi double [ %i.k, %.lr.ph.i97 ], [ %.1.i101, %bb.q ] ; 2 uses
+  %.01618.i100 = phi double [ %2, %.lr.ph.i97 ], [ %.1.i101, %bb.q ] ; 2 uses
   %i.cn = getelementptr inbounds [4 x i8], ptr %i.e, i64 %indvars.iv.i99
   %i.co = load i32, ptr %i.cn, align 4, !tbaa !20 ; 2 uses
   %i.cp = zext i32 %i.co to i64
@@ -260,7 +261,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   br i1 %exitcond.not.i103, label %get_local_12_norm.exit104, label %bb.o, !llvm.loop !22
 
 get_local_12_norm.exit104:                        ; preds = %bb.q, %get_local_12_norm.exit95
-  %.016.lcssa.i96 = phi double [ %i.k, %get_local_12_norm.exit95 ], [ %.1.i101, %bb.q ]
+  %.016.lcssa.i96 = phi double [ %2, %get_local_12_norm.exit95 ], [ %.1.i101, %bb.q ]
   %i.cy = tail call nsz double @llvm.minnum.f64(double %.016.lcssa.i87, double %.016.lcssa.i96)
   %i.cz = tail call nsz double @llvm.minnum.f64(double %.sroa.0.0138, double %.016.lcssa.i78)
   %i.da = fcmp ogt double %i.cy, %i.cz

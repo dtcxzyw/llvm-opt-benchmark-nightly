@@ -205,12 +205,12 @@ bb.am:                                            ; preds = %.lr.ph237, %bb.ar
   %.1156232 = phi i32 [ %i.hi, %.lr.ph237 ], [ %.2157, %bb.ar ] ; 4 uses
   %i.hl = add nsw i32 %.0235, %i.gu
   %i.hm = srem i32 %i.hl, %i.ha                   ; 2 uses
-  %i.hn = add nsw i32 %.037234, 1                 ; 4 uses
+  %i.hn = add nuw nsw i32 %.037234, 1             ; 4 uses
   %i.ho = icmp slt i32 %i.hn, %i.gt
   br i1 %i.ho, label %bb.an, label %_ZN7msdfgenL11switchColorERNS_9EdgeColorERyS0_.exit
 
 bb.an:                                            ; preds = %bb.am
-  %4 = sext i32 %i.hn to i64
+  %4 = zext nneg i32 %i.hn to i64
   %i.hp = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0120.2, i64 %4
   %i.hq = load i32, ptr %i.hp, align 4, !tbaa !19
   %i.hr = icmp eq i32 %i.hq, %i.hm
@@ -613,12 +613,12 @@ bb.bb:                                            ; preds = %bb.az, %bb.ba
   %.5343 = phi i32 [ %.6, %bb.bf ], [ %i.lf, %._crit_edge342 ] ; 2 uses
   %i.ma = add nsw i32 %.0345, %i.ld
   %i.mb = srem i32 %i.ma, %i.ll                   ; 2 uses
-  %i.mc = add nsw i32 %.071344, 1                 ; 3 uses
+  %i.mc = add nuw nsw i32 %.071344, 1             ; 3 uses
   %i.md = icmp slt i32 %i.mc, %i.iw
   br i1 %i.md, label %bb.bc, label %bb.be
 
 bb.bc:                                            ; preds = %.lr.ph347
-  %4 = sext i32 %i.mc to i64
+  %4 = zext nneg i32 %i.mc to i64
   %i.me = getelementptr inbounds nuw [24 x i8], ptr %.sroa.0191.2, i64 %4 ; 2 uses
   %i.mf = load i32, ptr %i.me, align 8, !tbaa !71
   %i.mg = icmp eq i32 %i.mf, %i.mb
@@ -1021,12 +1021,12 @@ bb.cv:                                            ; preds = %bb.ad
   %.sroa.43.61276 = phi ptr [ %.sroa.43.7, %_ZNSt6vectorIPN7msdfgen11EdgeSegmentESaIS2_EE9push_backEOS2_.exit336 ], [ %.sroa.43.14, %bb.cv ] ; 4 uses
   %i.nz = add nsw i32 %.01351283, %i.nq
   %i.oa = srem i32 %i.nz, %i.nx                   ; 2 uses
-  %i.ob = add nsw i32 %.01361282, 1               ; 4 uses
+  %i.ob = add nuw nsw i32 %.01361282, 1           ; 4 uses
   %i.oc = icmp slt i32 %i.ob, %i.np
   br i1 %i.oc, label %bb.cw, label %_ZNSt6vectorIiSaIiEE9push_backEOi.exit326
 
 bb.cw:                                            ; preds = %.lr.ph1285
-  %5 = sext i32 %i.ob to i64
+  %5 = zext nneg i32 %i.ob to i64
   %i.od = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0552.1.lcssa, i64 %5
   %i.oe = load i32, ptr %i.od, align 4, !tbaa !19
   %i.of = icmp eq i32 %i.oe, %i.oa
@@ -1221,7 +1221,7 @@ _ZNSt6vectorIiSaIiEE9push_backEOi.exit:           ; preds = %_ZNSt6vectorIiSaIiE
   %i.qb = sub i64 %i.pz, %i.qa
   %i.qc = lshr exact i64 %i.qb, 2
   %i.qd = trunc i64 %i.qc to i32                  ; 5 uses
-  %i.qe = add nsw i32 %i.qd, -1                   ; 20 uses
+  %i.qe = add nsw i32 %i.qd, -1                   ; 21 uses
   %.not = icmp eq i32 %i.qe, 0
   br i1 %.not, label %bb.fq, label %bb.dj
 
@@ -1255,7 +1255,7 @@ _ZSt6fill_nIPdmdET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc338
   br label %_ZNSt6vectorIdSaIdEEC2EmRKS0_.exit
 
 _ZNSt6vectorIdSaIdEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPdmdET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i, %.noexc338
-  %i.qm = sext i32 %i.qe to i64                   ; 15 uses
+  %i.qm = sext i32 %i.qe to i64                   ; 5 uses
   %i.qn = icmp slt i32 %i.qd, 1
   br i1 %i.qn, label %bb.dk, label %_ZNSt6vectorIPdSaIS0_EE17_S_check_init_lenEmRKS1_.exit.i
 
@@ -1284,7 +1284,7 @@ _ZSt6fill_nIPPdmS0_ET_S2_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc343
   br label %.lr.ph1345.preheader
 
 .lr.ph1345.preheader:                             ; preds = %.noexc343, %_ZSt6fill_nIPPdmS0_ET_S2_T0_RKT1_.exit.loopexit.i.i.i.i.i
-  %wide.trip.count = zext nneg i32 %i.qe to i64   ; 7 uses
+  %wide.trip.count = zext nneg i32 %i.qe to i64   ; 12 uses
   %i.qt = add nsw i64 %wide.trip.count, -1        ; 2 uses
   %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
   %i.qu = icmp ult i32 %i.qd, 5
@@ -1307,7 +1307,7 @@ _ZSt6fill_nIPPdmS0_ET_S2_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc343
 .lr.ph1345.epil:                                  ; preds = %.lr.ph1345.epil, %.lr.ph1345.epil.preheader
   %indvars.iv1738.epil = phi i64 [ %indvars.iv1738.epil.init, %.lr.ph1345.epil.preheader ], [ %indvars.iv.next1739.epil, %.lr.ph1345.epil ] ; 3 uses
   %epil.iter = phi i64 [ 0, %.lr.ph1345.epil.preheader ], [ %epil.iter.next, %.lr.ph1345.epil ]
-  %i.qv = mul nuw nsw i64 %indvars.iv1738.epil, %i.qm
+  %i.qv = mul nuw nsw i64 %indvars.iv1738.epil, %wide.trip.count
   %i.qw = getelementptr inbounds nuw [8 x i8], ptr %i.qi, i64 %i.qv
   %i.qx = getelementptr inbounds nuw [8 x i8], ptr %i.qp, i64 %indvars.iv1738.epil
   store ptr %i.qw, ptr %i.qx, align 8, !tbaa !34
@@ -1333,22 +1333,22 @@ bb.dm:                                            ; preds = %_ZNSt6vectorIPdSaIS
 .lr.ph1345:                                       ; preds = %.lr.ph1345, %.lr.ph1345.preheader.new
   %indvars.iv1738 = phi i64 [ 0, %.lr.ph1345.preheader.new ], [ %indvars.iv.next1739.3, %.lr.ph1345 ] ; 6 uses
   %niter = phi i64 [ 0, %.lr.ph1345.preheader.new ], [ %niter.next.3, %.lr.ph1345 ]
-  %i.ra = mul nuw nsw i64 %indvars.iv1738, %i.qm
+  %i.ra = mul nuw nsw i64 %indvars.iv1738, %wide.trip.count
   %i.rb = getelementptr inbounds nuw [8 x i8], ptr %i.qi, i64 %i.ra
   %i.rc = getelementptr inbounds nuw [8 x i8], ptr %i.qp, i64 %indvars.iv1738
   store ptr %i.rb, ptr %i.rc, align 8, !tbaa !34
   %indvars.iv.next1739 = or disjoint i64 %indvars.iv1738, 1 ; 2 uses
-  %i.rd = mul nuw nsw i64 %indvars.iv.next1739, %i.qm
+  %i.rd = mul nuw nsw i64 %indvars.iv.next1739, %wide.trip.count
   %i.re = getelementptr inbounds nuw [8 x i8], ptr %i.qi, i64 %i.rd
   %i.rf = getelementptr inbounds nuw [8 x i8], ptr %i.qp, i64 %indvars.iv.next1739
   store ptr %i.re, ptr %i.rf, align 8, !tbaa !34
   %indvars.iv.next1739.1 = or disjoint i64 %indvars.iv1738, 2 ; 2 uses
-  %i.rg = mul nuw nsw i64 %indvars.iv.next1739.1, %i.qm
+  %i.rg = mul nuw nsw i64 %indvars.iv.next1739.1, %wide.trip.count
   %i.rh = getelementptr inbounds nuw [8 x i8], ptr %i.qi, i64 %i.rg
   %i.ri = getelementptr inbounds nuw [8 x i8], ptr %i.qp, i64 %indvars.iv.next1739.1
   store ptr %i.rh, ptr %i.ri, align 8, !tbaa !34
   %indvars.iv.next1739.2 = or disjoint i64 %indvars.iv1738, 3 ; 2 uses
-  %i.rj = mul nuw nsw i64 %indvars.iv.next1739.2, %i.qm
+  %i.rj = mul nuw nsw i64 %indvars.iv.next1739.2, %wide.trip.count
   %i.rk = getelementptr inbounds nuw [8 x i8], ptr %i.qi, i64 %i.rj
   %i.rl = getelementptr inbounds nuw [8 x i8], ptr %i.qp, i64 %indvars.iv.next1739.2
   store ptr %i.rk, ptr %i.rl, align 8, !tbaa !34
@@ -1751,6 +1751,7 @@ _ZSt6fill_nIPPimS0_ET_S2_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc374
   br label %.lr.ph1371.preheader
 
 .lr.ph1371.preheader:                             ; preds = %.noexc374, %_ZSt6fill_nIPPimS0_ET_S2_T0_RKT1_.exit.loopexit.i.i.i.i.i
+  %6 = zext i32 %i.qe to i64                      ; 5 uses
   %smax = call i32 @llvm.smax.i32(i32 %i.qe, i32 1)
   %wide.trip.count1769 = zext nneg i32 %smax to i64 ; 2 uses
   %xtraiter3215 = and i64 %wide.trip.count1769, 3 ; 3 uses
@@ -1774,7 +1775,7 @@ _ZSt6fill_nIPPimS0_ET_S2_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc374
 .lr.ph1371.epil:                                  ; preds = %.lr.ph1371.epil, %.lr.ph1371.epil.preheader
   %indvars.iv1766.epil = phi i64 [ %indvars.iv1766.epil.init, %.lr.ph1371.epil.preheader ], [ %indvars.iv.next1767.epil, %.lr.ph1371.epil ] ; 3 uses
   %epil.iter3216 = phi i64 [ 0, %.lr.ph1371.epil.preheader ], [ %epil.iter3216.next, %.lr.ph1371.epil ]
-  %i.yn = mul nuw nsw i64 %indvars.iv1766.epil, %i.qm
+  %i.yn = mul nuw nsw i64 %indvars.iv1766.epil, %6
   %i.yo = getelementptr inbounds nuw [4 x i8], ptr %i.yi, i64 %i.yn
   %i.yp = getelementptr inbounds nuw [8 x i8], ptr %i.yk, i64 %indvars.iv1766.epil
   store ptr %i.yo, ptr %i.yp, align 8, !tbaa !36
@@ -1805,22 +1806,22 @@ bb.eg:                                            ; preds = %_ZNSt6vectorIPiSaIS
 .lr.ph1371:                                       ; preds = %.lr.ph1371, %.lr.ph1371.preheader.new
   %indvars.iv1766 = phi i64 [ 0, %.lr.ph1371.preheader.new ], [ %indvars.iv.next1767.3, %.lr.ph1371 ] ; 6 uses
   %niter3220 = phi i64 [ 0, %.lr.ph1371.preheader.new ], [ %niter3220.next.3, %.lr.ph1371 ]
-  %i.yu = mul nuw nsw i64 %indvars.iv1766, %i.qm
+  %i.yu = mul nuw nsw i64 %indvars.iv1766, %6
   %i.yv = getelementptr inbounds nuw [4 x i8], ptr %i.yi, i64 %i.yu
   %i.yw = getelementptr inbounds nuw [8 x i8], ptr %i.yk, i64 %indvars.iv1766
   store ptr %i.yv, ptr %i.yw, align 8, !tbaa !36
   %indvars.iv.next1767 = or disjoint i64 %indvars.iv1766, 1 ; 2 uses
-  %i.yx = mul nuw nsw i64 %indvars.iv.next1767, %i.qm
+  %i.yx = mul nuw nsw i64 %indvars.iv.next1767, %6
   %i.yy = getelementptr inbounds nuw [4 x i8], ptr %i.yi, i64 %i.yx
   %i.yz = getelementptr inbounds nuw [8 x i8], ptr %i.yk, i64 %indvars.iv.next1767
   store ptr %i.yy, ptr %i.yz, align 8, !tbaa !36
   %indvars.iv.next1767.1 = or disjoint i64 %indvars.iv1766, 2 ; 2 uses
-  %i.za = mul nuw nsw i64 %indvars.iv.next1767.1, %i.qm
+  %i.za = mul nuw nsw i64 %indvars.iv.next1767.1, %6
   %i.zb = getelementptr inbounds nuw [4 x i8], ptr %i.yi, i64 %i.za
   %i.zc = getelementptr inbounds nuw [8 x i8], ptr %i.yk, i64 %indvars.iv.next1767.1
   store ptr %i.zb, ptr %i.zc, align 8, !tbaa !36
   %indvars.iv.next1767.2 = or disjoint i64 %indvars.iv1766, 3 ; 2 uses
-  %i.zd = mul nuw nsw i64 %indvars.iv.next1767.2, %i.qm
+  %i.zd = mul nuw nsw i64 %indvars.iv.next1767.2, %6
   %i.ze = getelementptr inbounds nuw [4 x i8], ptr %i.yi, i64 %i.zd
   %i.zf = getelementptr inbounds nuw [8 x i8], ptr %i.yk, i64 %indvars.iv.next1767.2
   store ptr %i.ze, ptr %i.zf, align 8, !tbaa !36
@@ -2223,16 +2224,16 @@ _ZN7msdfgenL20vertexPossibleColorsEPKiS1_i.exit88.thread.i: ; preds = %_ZN7msdfg
 
 bb.fh:                                            ; preds = %bb.fi, %.preheader.i399
   %.1.i400 = phi i32 [ %i.agb, %bb.fi ], [ %.098.i, %.preheader.i399 ] ; 2 uses
-  %i.agb = add nsw i32 %.1.i400, 1                ; 2 uses
-  %6 = srem i32 %.1.i400, 3                       ; 2 uses
-  store i32 %6, ptr %i.afu, align 4, !tbaa !19
+  %i.agb = add nuw nsw i32 %.1.i400, 1            ; 2 uses
+  %7 = urem i32 %.1.i400, 3                       ; 2 uses
+  store i32 %7, ptr %i.afu, align 4, !tbaa !19
   %i.agc = load i32, ptr %i.afv, align 4, !tbaa !19
   %.not75.i = icmp eq i32 %i.agc, 0
   br i1 %.not75.i, label %.critedge.i, label %bb.fi
 
 bb.fi:                                            ; preds = %bb.fh
   %i.agd = load i32, ptr %i.aec, align 4, !tbaa !19
-  %i.age = icmp eq i32 %6, %i.agd
+  %i.age = icmp eq i32 %7, %i.agd
   br i1 %i.age, label %bb.fh, label %.critedge.i, !llvm.loop !102
 
 .critedge.i:                                      ; preds = %bb.fi, %bb.fh
@@ -2334,8 +2335,8 @@ _ZNSt6vectorIiSaIiEED2Ev.exit407.loopexit.unr-lcssa: ; preds = %.lr.ph1381
   %lcmp.mod3245 = trunc i64 %i.px to i1
   call void @llvm.assume(i1 %lcmp.mod3245)
   %i.ahc = add nsw i32 %.01241379.epil.init, 1    ; 2 uses
-  %7 = sext i32 %i.ahc to i64
-  %i.ahd = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0569.13, i64 %7
+  %8 = zext nneg i32 %i.ahc to i64
+  %i.ahd = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0569.13, i64 %8
   %i.ahe = load i32, ptr %i.ahd, align 4, !tbaa !19
   %i.ahf = zext i32 %i.ahe to i64
   %i.ahg = icmp eq i64 %indvars.iv1779.epil.init, %i.ahf
@@ -2375,8 +2376,8 @@ _ZNSt6vectorIdSaIdEED2Ev.exit:                    ; preds = %_ZNSt6vectorIiSaIiE
   %.01241379 = phi i32 [ -1, %.lr.ph1381.preheader.new ], [ %spec.select.1, %.lr.ph1381 ] ; 2 uses
   %niter3247 = phi i64 [ 0, %.lr.ph1381.preheader.new ], [ %niter3247.next.1, %.lr.ph1381 ]
   %i.ahs = add nsw i32 %.01241379, 1              ; 2 uses
-  %8 = sext i32 %i.ahs to i64
-  %i.aht = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0569.13, i64 %8
+  %9 = zext nneg i32 %i.ahs to i64
+  %i.aht = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0569.13, i64 %9
   %i.ahu = load i32, ptr %i.aht, align 4, !tbaa !19
   %i.ahv = zext i32 %i.ahu to i64
   %i.ahw = icmp eq i64 %indvars.iv1779, %i.ahv
@@ -2393,8 +2394,8 @@ _ZNSt6vectorIdSaIdEED2Ev.exit:                    ; preds = %_ZNSt6vectorIiSaIiE
   store i32 %i.aic, ptr %i.aif, align 8, !tbaa !22
   %indvars.iv.next1780 = or disjoint i64 %indvars.iv1779, 1 ; 2 uses
   %i.aig = add nsw i32 %spec.select, 1            ; 2 uses
-  %9 = sext i32 %i.aig to i64
-  %i.aih = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0569.13, i64 %9
+  %10 = zext nneg i32 %i.aig to i64
+  %i.aih = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0569.13, i64 %10
   %i.aii = load i32, ptr %i.aih, align 4, !tbaa !19
   %i.aij = zext i32 %i.aii to i64
   %i.aik = icmp eq i64 %indvars.iv.next1780, %i.aij

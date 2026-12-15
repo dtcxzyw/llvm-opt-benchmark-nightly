@@ -204,14 +204,19 @@ bb.m:                                             ; preds = %.lr.ph198
   %i.bt = load i32, ptr %i.ao, align 4, !tbaa !60
   %i.bu = and i32 %i.bt, 2147483647
   store i32 %i.bu, ptr %i.ao, align 4, !tbaa !60
-  br i1 %i.ap, label %.lr.ph202, label %._crit_edge205
+  br i1 %i.ap, label %.lr.ph202, label %.preheader189.._crit_edge205_crit_edge
 
 .preheader189:                                    ; preds = %bb.r
   %i.bv = icmp sgt i32 %.1119, 0
-  br i1 %i.bv, label %.lr.ph204.preheader, label %._crit_edge205
+  br i1 %i.bv, label %.lr.ph204.preheader, label %.preheader189.._crit_edge205_crit_edge
+
+.preheader189.._crit_edge205_crit_edge:           ; preds = %.thread171, %.preheader189
+  %.0118.lcssa269 = phi i32 [ %.1119, %.preheader189 ], [ 0, %.thread171 ] ; 2 uses
+  %.pre = zext nneg i32 %.0118.lcssa269 to i64
+  br label %._crit_edge205
 
 .lr.ph204.preheader:                              ; preds = %.preheader189
-  %wide.trip.count242 = zext nneg i32 %.1119 to i64 ; 2 uses
+  %wide.trip.count242 = zext nneg i32 %.1119 to i64 ; 4 uses
   %xtraiter = and i64 %wide.trip.count242, 3      ; 3 uses
   %i.bw = icmp ult i32 %.1119, 4
   br i1 %i.bw, label %.lr.ph204.epil.preheader, label %.lr.ph204.preheader.new
@@ -224,8 +229,8 @@ bb.m:                                             ; preds = %.lr.ph198
   %indvars.iv234 = phi i64 [ %indvars.iv.next235, %bb.r ], [ 1, %.thread171 ] ; 3 uses
   %.0118201 = phi i32 [ %.1119, %bb.r ], [ 0, %.thread171 ] ; 3 uses
   %i.bx = getelementptr inbounds nuw [80 x i8], ptr %.0123169262, i64 %indvars.iv234 ; 6 uses
-  %8 = sext i32 %.0118201 to i64
-  %i.by = getelementptr inbounds [80 x i8], ptr %.0123169262, i64 %8 ; 4 uses
+  %8 = zext nneg i32 %.0118201 to i64
+  %i.by = getelementptr inbounds nuw [80 x i8], ptr %.0123169262, i64 %8 ; 4 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %i.bx, i64 72
   %i.ca = load i32, ptr %i.bz, align 8, !tbaa !87
   %.not.i149 = icmp eq i32 %i.ca, 0
@@ -343,10 +348,10 @@ bb.r:                                             ; preds = %tree_entry_pathcmp.
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
   br i1 %epil.iter.cmp.not, label %._crit_edge205, label %.lr.ph204.epil, !llvm.loop !78
 
-._crit_edge205:                                   ; preds = %._crit_edge205.loopexit.unr-lcssa, %.lr.ph204.epil, %.thread171, %.preheader189
-  %.0118.lcssa268 = phi i32 [ 0, %.thread171 ], [ %.1119, %.preheader189 ], [ %.1119, %.lr.ph204.epil ], [ %.1119, %._crit_edge205.loopexit.unr-lcssa ] ; 3 uses
-  %9 = sext i32 %.0118.lcssa268 to i64
-  %i.dv = getelementptr inbounds [80 x i8], ptr %.0123169262, i64 %9 ; 4 uses
+._crit_edge205:                                   ; preds = %._crit_edge205.loopexit.unr-lcssa, %.lr.ph204.epil, %.preheader189.._crit_edge205_crit_edge
+  %.0118.lcssa268 = phi i32 [ %.0118.lcssa269, %.preheader189.._crit_edge205_crit_edge ], [ %.1119, %.lr.ph204.epil ], [ %.1119, %._crit_edge205.loopexit.unr-lcssa ] ; 2 uses
+  %.pre-phi = phi i64 [ %.pre, %.preheader189.._crit_edge205_crit_edge ], [ %wide.trip.count242, %.lr.ph204.epil ], [ %wide.trip.count242, %._crit_edge205.loopexit.unr-lcssa ]
+  %i.dv = getelementptr inbounds nuw [80 x i8], ptr %.0123169262, i64 %.pre-phi ; 4 uses
   %i.dw = load i32, ptr %i.am, align 8, !tbaa !87
   %.not.i150 = icmp eq i32 %i.dw, 0
   %i.dx = getelementptr inbounds nuw i8, ptr %i.dv, i64 72
@@ -749,7 +754,7 @@ declare ptr @fill_tree_descriptor(ptr noundef, ptr noundef, ptr noundef) local_u
 declare i32 @diff_can_quit_early(ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @emit_path(ptr nofree noundef nonnull captures(none) %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, ptr noundef %4, ptr noundef %5, i32 noundef %6, i32 noundef %7) unnamed_addr #0 {
+define internal fastcc void @emit_path(ptr nofree noundef nonnull captures(none) %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, ptr noundef %4, ptr noundef %5, i32 noundef range(i32 -1, -2147483648) %6, i32 noundef %7) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 11 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !125  ; 3 uses

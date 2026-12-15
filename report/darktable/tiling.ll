@@ -205,7 +205,7 @@ bb.cm:                                            ; preds = %bb.cl
   br label %.preheader10._crit_edge.i.i.i.i
 
 .preheader10._crit_edge.i.i.i.i:                  ; preds = %.preheader9.i.i.i.i, %.preheader10.i.i.i.i
-  %i.acc = phi double [ %i.xj, %.preheader10.i.i.i.i ], [ %.pre154.i.i.i.i, %.preheader9.i.i.i.i ]
+  %i.acc = phi double [ %.pre154.i.i.i.i, %.preheader9.i.i.i.i ], [ %i.xj, %.preheader10.i.i.i.i ]
   %i.acd = fcmp reassoc nsz arcp contract afn olt double %i.abw, %i.acc
   br i1 %i.acd, label %.preheader8.preheader.i.i.i.i, label %bb.cn
 
@@ -402,7 +402,7 @@ bb.cp:                                            ; preds = %.preheader5.i.i.i.i
   %i.ags = fadd reassoc nsz arcp contract afn double %i.agr, %i.agn
   store double %i.ags, ptr %i.ago, align 8, !tbaa !127
   %.not.2.i.i.i.i = icmp eq i32 %spec.select364.4.i.i.i.i, 2
-  br i1 %.not.2.i.i.i.i, label %.preheader.3.i.i.i.i, label %.loopexit.2.i.i.i.i.a
+  br i1 %.not.2.i.i.i.i, label %.loopexit.2.i.i.i.i, label %.loopexit.2.i.i.i.i.a
 
 .loopexit.2.i.i.i.i.a:                            ; preds = %.loopexit.1.i.i.i.i, %.loopexit.i.i.i.i
   %i.agt = load ptr, ptr %i.sb, align 8, !tbaa !126 ; 5 uses
@@ -436,10 +436,13 @@ bb.cp:                                            ; preds = %.preheader5.i.i.i.i
   %i.ahs = fmul reassoc nsz arcp contract afn double %i.ahr, 5.000000e-01
   %i.aht = fadd reassoc nsz arcp contract afn double %i.ahs, %i.aho
   store double %i.aht, ptr %i.ahp, align 8, !tbaa !127
+  br label %.loopexit.2.i.i.i.i
+
+.loopexit.2.i.i.i.i:                              ; preds = %.loopexit.2.i.i.i.i.a, %.loopexit.1.i.i.i.i
   %.not.3.i.i.i.i = and i1 %i.wz, %i.xd
   br i1 %.not.3.i.i.i.i, label %.loopexit.3.i.i.i.i, label %.preheader.3.i.i.i.i
 
-.preheader.3.i.i.i.i:                             ; preds = %.loopexit.2.i.i.i.i.a, %.loopexit.1.i.i.i.i
+.preheader.3.i.i.i.i:                             ; preds = %.loopexit.2.i.i.i.i
   %i.ahu = load ptr, ptr %i.sd, align 8, !tbaa !126 ; 5 uses
   %i.ahv = load double, ptr %.pre.i.i.i, align 8, !tbaa !127 ; 2 uses
   %i.ahw = load double, ptr %i.ahu, align 8, !tbaa !127
@@ -473,7 +476,7 @@ bb.cp:                                            ; preds = %.preheader5.i.i.i.i
   store double %i.aiu, ptr %i.aiq, align 8, !tbaa !127
   br label %.loopexit.3.i.i.i.i
 
-.loopexit.3.i.i.i.i:                              ; preds = %.preheader.3.i.i.i.i, %.loopexit.2.i.i.i.i.a
+.loopexit.3.i.i.i.i:                              ; preds = %.preheader.3.i.i.i.i, %.loopexit.2.i.i.i.i
   br i1 %i.xd, label %.preheader.4.i.i.i.i, label %.loopexit.4.i.i.i.i
 
 .preheader.4.i.i.i.i:                             ; preds = %.loopexit.3.i.i.i.i

@@ -205,7 +205,7 @@ EncodePalette.exit:                               ; preds = %.lr.ph.i, %middle.b
   %i.gg = load i32, ptr %i.bo, align 8, !tbaa !42
   store i32 %i.gg, ptr %i.f, align 16, !tbaa !42
   %i.gh = load ptr, ptr %i.bl, align 8, !tbaa !19
-  %i.gi = call fastcc range(i32 0, 2) i32 @EncodeImageNoHuffman(ptr noundef nonnull %i.n, ptr noundef nonnull %i.f, ptr noundef nonnull %i.bp, ptr noundef nonnull %i.bg, i32 noundef %i.dt, i32 noundef 1, i32 noundef 20, i32 noundef range(i32 0, 2) %i.ad, ptr noundef %i.gh, i32 noundef range(i32 -24, 25) %.sext, ptr noundef nonnull %i.g)
+  %i.gi = call fastcc range(i32 0, 2) i32 @EncodeImageNoHuffman(ptr noundef nonnull %i.n, ptr noundef nonnull %i.f, ptr noundef nonnull %i.bp, ptr noundef nonnull %i.bg, i32 noundef %i.dt, i32 noundef 1, i32 noundef 20, i32 noundef range(i32 0, 2) %i.ad, ptr noundef %i.gh, i32 noundef range(i32 0, 25) %.sext, ptr noundef nonnull %i.g)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #7
   %.not176 = icmp eq i32 %i.gi, 0
   br i1 %.not176, label %MakeInputImageCopy.exit.thread258, label %bb.r
@@ -608,20 +608,22 @@ bb.br:                                            ; preds = %ApplyPredictFilter.
   br label %bb.bs
 
 bb.bs:                                            ; preds = %bb.br, %bb.bh
-  %.1 = phi i32 [ %i.aas, %bb.br ], [ %.0156386, %bb.bh ] ; 4 uses
+  %.1 = phi i32 [ %i.aas, %bb.br ], [ %.0156386, %bb.bh ] ; 3 uses
   %i.aat = load i32, ptr %i.be, align 4, !tbaa !65
   %.not184 = icmp eq i32 %i.aat, 0
   br i1 %.not184, label %bb.bz, label %bb.bt
 
 bb.bt:                                            ; preds = %bb.bs
-  %i.aau = sdiv i32 %.1, 2                        ; 2 uses
+  %i.aau = sdiv i32 %.1, 2                        ; 3 uses
   %i.aav = load i32, ptr %i.br, align 8, !tbaa !68 ; 2 uses
   %i.aaw = load i32, ptr %i.by, align 4, !tbaa !36
   %i.aax = load ptr, ptr %i.bk, align 8, !tbaa !66
   %i.aay = load ptr, ptr %i.bx, align 8, !tbaa !73
   %i.aaz = load ptr, ptr %i.bl, align 8, !tbaa !19
-  %7 = sdiv i32 %.1, 4                            ; 2 uses
-  %i.aba = call i32 @VP8LColorSpaceTransform(i32 noundef %i.aav, i32 noundef %i.ah, i32 noundef %i.aaw, i32 noundef %i.z, ptr noundef %i.aax, ptr noundef %i.aay, ptr noundef %i.aaz, i32 noundef %7, ptr noundef nonnull %i.g, ptr noundef nonnull %i.i) #7
+  %.lhs.trunc.i = trunc nsw i32 %i.aau to i8
+  %7 = sdiv i8 %.lhs.trunc.i, 2
+  %.sext.i = sext i8 %7 to i32                    ; 2 uses
+  %i.aba = call i32 @VP8LColorSpaceTransform(i32 noundef %i.aav, i32 noundef %i.ah, i32 noundef %i.aaw, i32 noundef %i.z, ptr noundef %i.aax, ptr noundef %i.aay, ptr noundef %i.aaz, i32 noundef %.sext.i, ptr noundef nonnull %i.g, ptr noundef nonnull %i.i) #7
   %.not.i203 = icmp eq i32 %i.aba, 0
   br i1 %.not.i203, label %MakeInputImageCopy.exit.thread258, label %bb.bu
 
@@ -693,7 +695,7 @@ ApplyCrossColorFilter.exit:                       ; preds = %VP8LPutBits.exit30.
   %i.acg = add i32 %i.bv, %i.acc
   %i.ach = lshr i32 %i.acg, %i.abt
   %i.aci = load ptr, ptr %i.bl, align 8, !tbaa !19
-  %i.acj = sub nsw i32 %i.aau, %7
+  %i.acj = sub nsw i32 %i.aau, %.sext.i
   %i.ack = call fastcc i32 @EncodeImageNoHuffman(ptr noundef nonnull %i.n, ptr noundef %i.acb, ptr noundef nonnull %i.bp, ptr noundef nonnull %i.bg, i32 noundef %i.acf, i32 noundef %i.ach, i32 noundef %i.z, i32 noundef range(i32 0, 2) %i.ad, ptr noundef %i.aci, i32 noundef %i.acj, ptr noundef nonnull %i.g)
   %.not185 = icmp eq i32 %i.ack, 0
   br i1 %.not185, label %MakeInputImageCopy.exit.thread258, label %bb.by
@@ -760,13 +762,15 @@ bb.ce:                                            ; preds = %bb.cd, %bb.cc
   br label %bb.dl
 
 bb.cf:                                            ; preds = %bb.cd
-  %8 = sdiv i32 %.2, 5                            ; 2 uses
-  %i.adk = call i32 @VP8LHashChainFill(ptr noundef nonnull %i.bp, i32 noundef %i.z, ptr noundef %i.acq, i32 noundef %i.acr, i32 noundef %i.ah, i32 noundef range(i32 0, 2) %i.ad, ptr noundef %i.l, i32 noundef %8, ptr noundef nonnull %i.g) #7
+  %.lhs.trunc.i211 = trunc nsw i32 %.2 to i16
+  %8 = sdiv i16 %.lhs.trunc.i211, 5
+  %.sext.i212 = sext i16 %8 to i32                ; 2 uses
+  %i.adk = call i32 @VP8LHashChainFill(ptr noundef nonnull %i.bp, i32 noundef %i.z, ptr noundef %i.acq, i32 noundef %i.acr, i32 noundef %i.ah, i32 noundef range(i32 0, 2) %i.ad, ptr noundef %i.l, i32 noundef %.sext.i212, ptr noundef nonnull %i.g) #7
   %.not251.i = icmp eq i32 %i.adk, 0
   br i1 %.not251.i, label %bb.dl, label %bb.cg
 
 bb.cg:                                            ; preds = %bb.cf
-  %i.adl = sub nsw i32 %.2, %8
+  %i.adl = sub nsw i32 %.2, %.sext.i212
   %i.adm = load i32, ptr %i.bf, align 8, !tbaa !42 ; 2 uses
   %i.adn = icmp eq i32 %i.adm, 0
   %spec.select.i = select i1 %i.adn, i32 10, i32 %i.adm
@@ -1169,7 +1173,7 @@ declare void @VP8LBitWriterReset(ptr noundef, ptr noundef) local_unnamed_addr #2
 declare ptr @WebPSafeMalloc(i64 noundef, i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 2) i32 @EncodeImageNoHuffman(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, i32 noundef range(i32 0, 2) %7, ptr noundef %8, i32 noundef range(i32 -1610612735, 1610612736) %9, ptr noundef nonnull %10) unnamed_addr #0 {
+define internal fastcc range(i32 0, 2) i32 @EncodeImageNoHuffman(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, i32 noundef range(i32 0, 2) %7, ptr noundef %8, i32 noundef range(i32 -1073741824, 1073741824) %9, ptr noundef nonnull %10) unnamed_addr #0 {
 bb.a:
   %11 = alloca [5 x %struct.HuffmanTreeCode], align 16 ; 24 uses
   %i.a = alloca [1 x i32], align 4                ; 4 uses
@@ -1572,14 +1576,14 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.m, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %5 = sext i32 %.052 to i64
-  %i.n = getelementptr inbounds [4 x i8], ptr %i.e, i64 %5
+  %5 = zext nneg i32 %.052 to i64
+  %i.n = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %5
   %i.o = trunc nuw nsw i64 %indvars.iv to i32
   store i32 %i.o, ptr %i.n, align 4, !tbaa !42
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %i.p = add nsw i32 %.052, 1
+  %i.p = add nuw nsw i32 %.052, 1
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.b, %bb.e
@@ -1659,7 +1663,7 @@ bb.k:                                             ; preds = %VP8LPutBits.exit32
 VP8LPutBits.exit34:                               ; preds = %VP8LPutBits.exit32, %bb.k
   %i.at = phi i64 [ %.pre, %bb.k ], [ %i.ap, %VP8LPutBits.exit32 ]
   %i.au = phi i32 [ %.pre.i33, %bb.k ], [ %i.aq, %VP8LPutBits.exit32 ] ; 3 uses
-  %i.av = zext i32 %i.ar to i64
+  %i.av = zext nneg i32 %i.ar to i64
   %i.aw = zext nneg i32 %i.au to i64
   %i.ax = shl i64 %i.av, %i.aw
   %i.ay = or i64 %i.ax, %i.at                     ; 2 uses
@@ -2062,18 +2066,18 @@ bb.aq:                                            ; preds = %.lr.ph86.i, %.lr.ph
   %i.gv = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.gu
   %i.gw = load i8, ptr %i.gv, align 1, !tbaa !22
   %i.gx = zext i8 %i.gw to i32
-  %i.gy = add nsw i32 %.05284.i, %i.gx            ; 3 uses
+  %i.gy = add nuw nsw i32 %.05284.i, %i.gx        ; 3 uses
   switch i8 %i.gt, label %bb.at [
     i8 17, label %bb.ar
     i8 18, label %bb.as
   ]
 
 bb.ar:                                            ; preds = %bb.aq
-  %i.gz = add nsw i32 %i.gy, 3
+  %i.gz = add nuw nsw i32 %i.gy, 3
   br label %bb.at
 
 bb.as:                                            ; preds = %bb.aq
-  %i.ha = add nsw i32 %i.gy, 7
+  %i.ha = add nuw nsw i32 %i.gy, 7
   br label %bb.at
 
 bb.at:                                            ; preds = %bb.as, %bb.ar, %bb.aq
@@ -2368,7 +2372,7 @@ bb.b:                                             ; preds = %.lr.ph132, %VP8LRef
   br i1 %or.cond, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %8 = ashr i32 %.071125, %2
+  %8 = lshr i32 %.071125, %2
   %i.q = mul nsw i32 %8, %i.e
   %i.r = ashr i32 %.063129, %2
   %i.s = add nsw i32 %i.r, %i.q
@@ -2771,7 +2775,7 @@ WriteHuffmanCode.exit96:                          ; preds = %WriteHuffmanCode.ex
   %.1121 = phi i32 [ %i.hk, %.lr.ph ], [ %i.hj, %WriteHuffmanCode.exit96 ]
   %.172120 = phi i32 [ %i.hl, %.lr.ph ], [ %.071125, %WriteHuffmanCode.exit96 ]
   %i.hk = sub nsw i32 %.1121, %1                  ; 3 uses
-  %i.hl = add nsw i32 %.172120, 1                 ; 2 uses
+  %i.hl = add nuw nsw i32 %.172120, 1             ; 2 uses
   %.not81 = icmp slt i32 %i.hk, %1
   br i1 %.not81, label %._crit_edge, label %.lr.ph, !llvm.loop !166
 

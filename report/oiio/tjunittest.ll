@@ -205,8 +205,8 @@ bb.a:
 bb.b:                                             ; preds = %.preheader72, %bb.l
   %.03997 = phi i32 [ 0, %.preheader72 ], [ %.1, %bb.l ] ; 2 uses
   %.04096 = phi i32 [ 1, %.preheader72 ], [ %i.w, %bb.l ] ; 8 uses
-  %2 = sext i32 %.04096 to i64
-  %i.e = getelementptr inbounds [8 x i8], ptr %1, i64 %2
+  %2 = zext nneg i32 %.04096 to i64
+  %i.e = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %2
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !171  ; 6 uses
   %i.g = tail call i32 @strcasecmp(ptr noundef %i.f, ptr noundef nonnull @.str) #20
   %.not53 = icmp eq i32 %i.g, 0
@@ -240,9 +240,9 @@ bb.g:                                             ; preds = %bb.f
   br i1 %or.cond60, label %bb.h, label %bb.k
 
 bb.h:                                             ; preds = %bb.g
-  %i.n = add nsw i32 %.04096, 1                   ; 3 uses
-  %3 = sext i32 %i.n to i64
-  %i.o = getelementptr inbounds [8 x i8], ptr %1, i64 %3
+  %i.n = add nuw nsw i32 %.04096, 1               ; 3 uses
+  %3 = zext nneg i32 %i.n to i64
+  %i.o = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %3
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !171
   %i.q = tail call i64 @strtol(ptr noundef nonnull captures(none) %i.p, ptr noundef null, i32 noundef 10) #21, !inline_history !178
   %i.r = trunc i64 %i.q to i32                    ; 3 uses
@@ -275,7 +275,7 @@ bb.k:                                             ; preds = %bb.g
 bb.l:                                             ; preds = %.sink.split, %bb.j, %bb.f
   %.141 = phi i32 [ %i.n, %bb.j ], [ %.04096, %bb.f ], [ %.141.ph, %.sink.split ]
   %.1 = phi i32 [ %.03997, %bb.j ], [ 1, %bb.f ], [ %.03997, %.sink.split ] ; 2 uses
-  %i.w = add nsw i32 %.141, 1                     ; 2 uses
+  %i.w = add nuw nsw i32 %.141, 1                 ; 2 uses
   %i.x = icmp slt i32 %i.w, %0
   br i1 %i.x, label %bb.b, label %.loopexit.loopexit, !llvm.loop !179
 
@@ -678,8 +678,8 @@ bb.cj:                                            ; preds = %bb.ci
 bb.ck:                                            ; preds = %bb.cj, %bb.ci
   %i.gl = mul nuw nsw i32 %.0113165.i, %i.gh      ; 2 uses
   %i.gm = load i32, ptr @sampleSize, align 4, !tbaa !7
-  %i.gn = mul nsw i32 %i.gm, %i.gl
-  %4 = sext i32 %i.gn to i64
+  %i.gn = mul nuw nsw i32 %i.gm, %i.gl
+  %4 = zext nneg i32 %i.gn to i64
   %i.go = call noalias ptr @malloc(i64 noundef %4) #22 ; 15 uses
   %i.gp = icmp eq ptr %i.go, null
   br i1 %i.gp, label %bb.cl, label %bb.cm
@@ -845,8 +845,8 @@ bb.dl:                                            ; preds = %bb.dk
 
 bb.dm:                                            ; preds = %bb.dl, %bb.dk
   %i.ii = load i32, ptr @sampleSize, align 4, !tbaa !7
-  %i.ij = mul nsw i32 %i.ii, %i.gl
-  %5 = sext i32 %i.ij to i64
+  %i.ij = mul nuw nsw i32 %i.ii, %i.gl
+  %5 = zext nneg i32 %i.ij to i64
   %i.ik = call noalias ptr @malloc(i64 noundef %5) #22 ; 15 uses
   %i.il = icmp eq ptr %i.ik, null
   br i1 %i.il, label %bb.dn, label %bb.do
@@ -1249,7 +1249,7 @@ declare i64 @strtol(ptr noundef readonly, ptr noundef captures(none), i32 nounde
 declare void @exit(i32 noundef) local_unnamed_addr #6
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @doBmpTest(ptr noundef %0, i32 noundef range(i32 -2147483648, 9) %1, i32 noundef range(i32 -2147483648, 12) %2, i32 noundef range(i32 0, 2) %3) unnamed_addr #0 !guid !208 {
+define internal fastcc range(i32 -1, 1) i32 @doBmpTest(ptr noundef %0, i32 noundef range(i32 1, 9) %1, i32 noundef range(i32 0, 12) %2, i32 noundef range(i32 0, 2) %3) unnamed_addr #0 !guid !208 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 20 uses
   %i.b = alloca [80 x i8], align 16               ; 26 uses
@@ -1260,13 +1260,13 @@ bb.a:
   store i32 %2, ptr %i.a, align 4, !tbaa !7
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #21
-  %4 = sext i32 %2 to i64                         ; 4 uses
-  %i.g = getelementptr inbounds [4 x i8], ptr @tjPixelSize, i64 %4
+  %4 = zext nneg i32 %2 to i64
+  %i.g = getelementptr inbounds nuw [4 x i8], ptr @tjPixelSize, i64 %4
   %i.h = load i32, ptr %i.g, align 4, !tbaa !7    ; 4 uses
   %i.i = mul nsw i32 %i.h, 35
-  %i.j = add i32 %1, -1                           ; 3 uses
+  %i.j = add nsw i32 %1, -1                       ; 3 uses
   %i.k = add i32 %i.j, %i.i
-  %i.l = sub i32 0, %1                            ; 3 uses
+  %i.l = sub nsw i32 0, %1                        ; 3 uses
   %i.m = and i32 %i.k, %i.l                       ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #21
   store i32 0, ptr %i.d, align 4, !tbaa !7
@@ -1346,11 +1346,12 @@ bb.l:                                             ; preds = %bb.k
   br label %bb.ce
 
 bb.m:                                             ; preds = %bb.k
-  %i.ap = getelementptr inbounds [4 x i8], ptr @tjRedOffset, i64 %4
+  %5 = zext nneg i32 %2 to i64                    ; 3 uses
+  %i.ap = getelementptr inbounds nuw [4 x i8], ptr @tjRedOffset, i64 %5
   %i.aq = load i32, ptr %i.ap, align 4, !tbaa !7
-  %i.ar = getelementptr inbounds [4 x i8], ptr @tjGreenOffset, i64 %4
+  %i.ar = getelementptr inbounds nuw [4 x i8], ptr @tjGreenOffset, i64 %5
   %i.as = load i32, ptr %i.ar, align 4, !tbaa !7
-  %i.at = getelementptr inbounds [4 x i8], ptr @tjBlueOffset, i64 %4
+  %i.at = getelementptr inbounds nuw [4 x i8], ptr @tjBlueOffset, i64 %5
   %i.au = load i32, ptr %i.at, align 4, !tbaa !7
   %.not.i = icmp eq i32 %3, 0                     ; 2 uses
   %i.av = load i32, ptr @maxSample, align 4, !tbaa !7 ; 2 uses

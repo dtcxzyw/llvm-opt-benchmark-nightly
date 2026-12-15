@@ -203,20 +203,22 @@ bb.b:                                             ; preds = %._crit_edge
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %._crit_edge
-  %.1 = phi i32 [ %i.x, %bb.b ], [ %.0.lcssa, %._crit_edge ] ; 2 uses
+  %.1 = phi i32 [ %i.x, %bb.b ], [ %.0.lcssa, %._crit_edge ] ; 3 uses
   %i.al = icmp slt i32 %.1, %2
   br i1 %i.al, label %.lr.ph65.preheader, label %._crit_edge66
 
 .lr.ph65.preheader:                               ; preds = %bb.c
-  %i.am = zext i32 %.1 to i64                     ; 4 uses
-  %wide.trip.count = zext nneg i32 %2 to i64      ; 2 uses
-  %3 = sub nsw i64 %wide.trip.count, %i.am        ; 3 uses
-  %min.iters.check = icmp ult i64 %3, 8
+  %i.am = zext nneg i32 %.1 to i64                ; 3 uses
+  %3 = xor i32 %.1, -1
+  %4 = add i32 %2, %3                             ; 2 uses
+  %wide.trip.count = zext i32 %4 to i64
+  %5 = add nuw nsw i64 %wide.trip.count, 1        ; 2 uses
+  %min.iters.check = icmp ult i32 %4, 7
   br i1 %min.iters.check, label %.lr.ph65.preheader79, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph65.preheader
-  %n.vec = and i64 %3, -8                         ; 3 uses
-  %i.an = add nsw i64 %n.vec, %i.am
+  %n.vec = and i64 %5, 8589934584                 ; 3 uses
+  %i.an = add nuw nsw i64 %n.vec, %i.am
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -239,7 +241,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ax, label %middle.block, label %vector.body, !llvm.loop !37
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %3, %n.vec
+  %cmp.n = icmp eq i64 %5, %n.vec
   br i1 %cmp.n, label %._crit_edge66, label %.lr.ph65.preheader79
 
 .lr.ph65.preheader79:                             ; preds = %.lr.ph65.preheader, %middle.block
@@ -255,8 +257,9 @@ middle.block:                                     ; preds = %vector.body
   %i.bc = getelementptr inbounds nuw i8, ptr %1, i64 %indvars.iv73
   store i8 %i.bb, ptr %i.bc, align 1, !tbaa !8
   %indvars.iv.next74 = add nuw nsw i64 %indvars.iv73, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next74, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge66, label %.lr.ph65, !llvm.loop !38
+  %6 = trunc nuw i64 %indvars.iv.next74 to i32
+  %7 = icmp sgt i32 %2, %6
+  br i1 %7, label %.lr.ph65, label %._crit_edge66, !llvm.loop !38
 
 ._crit_edge66:                                    ; preds = %.lr.ph65, %middle.block, %bb.c
   ret void

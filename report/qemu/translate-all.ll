@@ -204,7 +204,7 @@ bb.aa:                                            ; preds = %trace_translate_blo
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bq, i64 160
   %i.bv = load ptr, ptr %i.bu, align 8
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bq, i64 30680
-  %i.bx = load ptr, ptr %i.bw, align 8            ; 2 uses
+  %i.bx = load ptr, ptr %i.bw, align 8            ; 4 uses
   %i.by = getelementptr inbounds nuw i8, ptr %i.bq, i64 29656 ; 2 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %i.u, i64 26
   %i.ca = load i16, ptr %i.bz, align 2            ; 2 uses
@@ -225,6 +225,8 @@ bb.ab:                                            ; preds = %encode_sleb128.exit
   %.03752.i = phi ptr [ %i.bt, %.preheader.lr.ph.i ], [ %i.ga, %bb.ab ] ; 2 uses
   %i.cb = icmp eq i64 %indvars.iv.i, 0            ; 4 uses
   %i.cc = mul nuw nsw i64 %indvars.iv.i, 3        ; 2 uses
+  %2 = add nuw nsw i64 %i.cc, 4294967293
+  %3 = and i64 %2, 4294967295                     ; 3 uses
   br i1 %i.cb, label %bb.ac, label %bb.ae
 
 bb.ac:                                            ; preds = %.preheader.i
@@ -238,14 +240,13 @@ bb.ad:                                            ; preds = %bb.ac
   br label %bb.af
 
 bb.ae:                                            ; preds = %.preheader.i
-  %i.cg = getelementptr [8 x i8], ptr %i.bx, i64 %i.cc
-  %2 = getelementptr i8, ptr %i.cg, i64 -24
-  %i.ch = load i64, ptr %2, align 8
+  %i.cg = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %3
+  %i.ch = load i64, ptr %i.cg, align 8
   br label %bb.af
 
 bb.af:                                            ; preds = %bb.ae, %bb.ad, %bb.ac
   %.034.i = phi i64 [ %i.ch, %bb.ae ], [ %i.cf, %bb.ad ], [ 0, %bb.ac ]
-  %i.ci = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %i.cc ; 5 uses
+  %i.ci = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %i.cc ; 3 uses
   %i.cj = load i64, ptr %i.ci, align 8
   %i.ck = sub i64 %i.cj, %.034.i                  ; 4 uses
   %i.cl = trunc i64 %i.ck to i32                  ; 2 uses
@@ -288,7 +289,8 @@ encode_sleb128.exit.i:                            ; preds = %bb.ag, %.lr.ph.i.i,
   br i1 %i.cb, label %bb.ai, label %bb.ah
 
 bb.ah:                                            ; preds = %encode_sleb128.exit.i
-  %i.de = getelementptr i8, ptr %i.ci, i64 -16
+  %4 = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %3
+  %i.de = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.df = load i64, ptr %i.de, align 8
   br label %bb.aj
 
@@ -341,7 +343,8 @@ encode_sleb128.exit.1.i:                          ; preds = %bb.ak, %.lr.ph.i.1.
   br i1 %i.cb, label %bb.am, label %bb.al
 
 bb.al:                                            ; preds = %encode_sleb128.exit.1.i
-  %i.ed = getelementptr i8, ptr %i.ci, i64 -8
+  %5 = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %3
+  %i.ed = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.ee = load i64, ptr %i.ed, align 8
   br label %bb.an
 

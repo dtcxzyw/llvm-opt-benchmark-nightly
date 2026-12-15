@@ -202,14 +202,14 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.at = call ptr @xstrdup(ptr noundef nonnull %i.d) #6
-  %i.au = add nsw i32 %.053, 1
-  %7 = sext i32 %.053 to i64
-  %i.av = getelementptr inbounds [8 x i8], ptr %i.g, i64 %7
+  %i.au = add nuw nsw i32 %.053, 1
+  %7 = zext nneg i32 %.053 to i64
+  %i.av = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %7
   store ptr %i.at, ptr %i.av, align 8, !tbaa !27
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %.1 = phi i32 [ %.053, %bb.c ], [ %i.au, %bb.d ] ; 2 uses
+  %.1 = phi i32 [ %.053, %bb.c ], [ %i.au, %bb.d ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #6
@@ -256,13 +256,16 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.bl = zext i1 %i.bk to i32
   call void @clar__assert(i32 noundef %i.bl, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.t_table_refs_for, i64 noundef 596, ptr noundef nonnull @.str.82, ptr noundef null, i32 noundef 1) #6
   %i.bm = icmp sgt i32 %i.bj, 0
-  %.pre56 = sext i32 %.1 to i64                   ; 3 uses
-  br i1 %i.bm, label %._crit_edge, label %.lr.ph
+  br i1 %i.bm, label %._crit_edge, label %.lr.ph.preheader
 
-.lr.ph:                                           ; preds = %bb.h, %.lr.ph
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.lr.ph ], [ 0, %bb.h ] ; 3 uses
-  %8 = icmp slt i64 %indvars.iv, %.pre56
-  %i.bn = zext i1 %8 to i32
+.lr.ph.preheader:                                 ; preds = %bb.h
+  %8 = zext nneg i32 %.1 to i64
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ] ; 3 uses
+  %9 = icmp samesign ult i64 %indvars.iv, %8
+  %i.bn = zext i1 %9 to i32
   call void @clar__assert(i32 noundef %i.bn, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.t_table_refs_for, i64 noundef 599, ptr noundef nonnull @.str.83, ptr noundef null, i32 noundef 1) #6
   %i.bo = load ptr, ptr %2, align 8, !tbaa !29
   %i.bp = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %indvars.iv
@@ -279,7 +282,8 @@ bb.h:                                             ; preds = %bb.g, %bb.f
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.h
   %.042.lcssa = phi i64 [ 0, %bb.h ], [ %indvars.iv.next, %.lr.ph ] ; 2 uses
-  call void (ptr, ptr, i64, i32, i32, i64, i64, ptr, ptr, ...) @clar__assert_compare_i(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.t_table_refs_for, i64 noundef 603, i32 noundef 1, i32 noundef 0, i64 noundef %.042.lcssa, i64 noundef %.pre56, ptr noundef nonnull @.str.85, ptr noundef nonnull @.str.2, i64 noundef %.042.lcssa, i64 noundef %.pre56) #6
+  %10 = zext nneg i32 %.1 to i64                  ; 2 uses
+  call void (ptr, ptr, i64, i32, i32, i64, i64, ptr, ptr, ...) @clar__assert_compare_i(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.t_table_refs_for, i64 noundef 603, i32 noundef 1, i32 noundef 0, i64 noundef %.042.lcssa, i64 noundef %10, ptr noundef nonnull @.str.85, ptr noundef nonnull @.str.2, i64 noundef %.042.lcssa, i64 noundef %10) #6
   call void @reftable_buf_release(ptr noundef nonnull %4) #6
   call void @free_names(ptr noundef %i.g) #6
   call void @reftable_iterator_destroy(ptr noundef nonnull %5) #6

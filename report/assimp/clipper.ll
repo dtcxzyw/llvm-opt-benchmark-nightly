@@ -205,14 +205,14 @@ bb.e:                                             ; preds = %bb.d, %._crit_edge.
   br i1 %i.at, label %bb.f, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPxSt6vectorIxSaIxEEEENS0_5__ops15_Iter_comp_iterISt4lessIxEEEEvT_SC_SC_RT0_.exit.i.i
 
 bb.f:                                             ; preds = %.lr.ph.i.i.i.i.i
-  %i.au = getelementptr inbounds [8 x i8], ptr %i.g, i64 %.019.i.i.i.i.i
+  %i.au = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %.019.i.i.i.i.i
   store i64 %i.as, ptr %i.au, align 8
   %.not8.i.i.i = icmp eq i64 %.0920.i.i67.i.i.i, 0
   br i1 %.not8.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPxSt6vectorIxSaIxEEEENS0_5__ops15_Iter_comp_iterISt4lessIxEEEEvT_SC_SC_RT0_.exit.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !16
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPxSt6vectorIxSaIxEEEENS0_5__ops15_Iter_comp_iterISt4lessIxEEEEvT_SC_SC_RT0_.exit.i.i: ; preds = %bb.f, %.lr.ph.i.i.i.i.i, %bb.e
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.e ], [ %.019.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ 0, %bb.f ]
-  %i.av = getelementptr inbounds [8 x i8], ptr %i.g, i64 %.0.lcssa.i.i.i.i.i
+  %i.av = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %.0.lcssa.i.i.i.i.i
   store i64 %i.n, ptr %i.av, align 8
   %.pre.i = load ptr, ptr %i.c, align 8
   %.pre = load ptr, ptr %i.a, align 8
@@ -311,14 +311,14 @@ bb.j:                                             ; preds = %bb.i, %._crit_edge.
   br i1 %i.cn, label %bb.k, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPxSt6vectorIxSaIxEEEENS0_5__ops15_Iter_comp_iterISt4lessIxEEEEvT_SC_SC_RT0_.exit.i.i13
 
 bb.k:                                             ; preds = %.lr.ph.i.i.i.i.i9
-  %i.co = getelementptr inbounds [8 x i8], ptr %i.az, i64 %.019.i.i.i.i.i10
+  %i.co = getelementptr inbounds nuw [8 x i8], ptr %i.az, i64 %.019.i.i.i.i.i10
   store i64 %i.cm, ptr %i.co, align 8
   %.not8.i.i.i16 = icmp eq i64 %.0920.i.i67.i.i.i12, 0
   br i1 %.not8.i.i.i16, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPxSt6vectorIxSaIxEEEENS0_5__ops15_Iter_comp_iterISt4lessIxEEEEvT_SC_SC_RT0_.exit.i.i13, label %.lr.ph.i.i.i.i.i9, !llvm.loop !16
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPxSt6vectorIxSaIxEEEENS0_5__ops15_Iter_comp_iterISt4lessIxEEEEvT_SC_SC_RT0_.exit.i.i13: ; preds = %bb.k, %.lr.ph.i.i.i.i.i9, %bb.j
   %.0.lcssa.i.i.i.i.i14 = phi i64 [ 0, %bb.j ], [ %.019.i.i.i.i.i10, %.lr.ph.i.i.i.i.i9 ], [ 0, %bb.k ]
-  %i.cp = getelementptr inbounds [8 x i8], ptr %i.az, i64 %.0.lcssa.i.i.i.i.i14
+  %i.cp = getelementptr inbounds nuw [8 x i8], ptr %i.az, i64 %.0.lcssa.i.i.i.i.i14
   store i64 %i.bi, ptr %i.cp, align 8
   %.pre.i15 = load ptr, ptr %i.c, align 8
   %.pre26 = load ptr, ptr %i.a, align 8
@@ -721,7 +721,7 @@ _ZNSt12_Vector_baseIPN10ClipperLib8PolyNodeESaIS2_EE13_M_deallocateEPS2_m.exit.i
 _ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE7reserveEm.exit: ; preds = %bb.e, %_ZNSt12_Vector_baseIPN10ClipperLib8PolyNodeESaIS2_EE13_M_deallocateEPS2_m.exit.i
   %.pre-phi125 = phi i64 [ %i.ak, %bb.e ], [ %.pre124, %_ZNSt12_Vector_baseIPN10ClipperLib8PolyNodeESaIS2_EE13_M_deallocateEPS2_m.exit.i ]
   %i.bd = phi ptr [ %i.ah, %bb.e ], [ %.pre115.a, %_ZNSt12_Vector_baseIPN10ClipperLib8PolyNodeESaIS2_EE13_M_deallocateEPS2_m.exit.i ]
-  %i.be = phi ptr [ %i.aa, %bb.e ], [ %.pre, %_ZNSt12_Vector_baseIPN10ClipperLib8PolyNodeESaIS2_EE13_M_deallocateEPS2_m.exit.i ]
+  %i.be = phi ptr [ %i.aa, %bb.e ], [ %.pre, %_ZNSt12_Vector_baseIPN10ClipperLib8PolyNodeESaIS2_EE13_M_deallocateEPS2_m.exit.i ] ; 2 uses
   %.not = icmp eq i64 %.pre-phi125, 0
   br i1 %.not, label %.thread, label %.lr.ph99
 
@@ -798,8 +798,9 @@ _ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE7reserveEm.exit55: ; preds = %.thre
   br i1 %.not104, label %._crit_edge103, label %.lr.ph102
 
 .lr.ph99:                                         ; preds = %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE7reserveEm.exit, %.loopexit
+  %2 = phi ptr [ %5, %.loopexit ], [ %i.be, %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE7reserveEm.exit ] ; 2 uses
   %i.cm = phi ptr [ %i.gu, %.loopexit ], [ %i.bd, %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE7reserveEm.exit ]
-  %.04298 = phi i64 [ %4, %.loopexit ], [ 0, %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE7reserveEm.exit ] ; 2 uses
+  %.04298 = phi i64 [ %6, %.loopexit ], [ 0, %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE7reserveEm.exit ] ; 2 uses
   %i.cn = getelementptr inbounds nuw [8 x i8], ptr %i.cm, i64 %.04298
   %i.co = load ptr, ptr %i.cn, align 8            ; 5 uses
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 24 ; 2 uses
@@ -955,17 +956,17 @@ _ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE9push_backERKS2_.exit: ; preds = %b
   %i.et = sub i64 %i.er, %i.es
   %i.eu = ashr exact i64 %i.et, 4
   %i.ev = icmp ult i64 %i.eu, %i.en
+  %3 = getelementptr inbounds nuw i8, ptr %i.dl, i64 16 ; 3 uses
+  %4 = load ptr, ptr %3, align 8                  ; 2 uses
   br i1 %i.ev, label %_ZNSt12_Vector_baseIN10ClipperLib8IntPointESaIS1_EE11_M_allocateEm.exit.i, label %.lr.ph
 
 _ZNSt12_Vector_baseIN10ClipperLib8IntPointESaIS1_EE11_M_allocateEm.exit.i: ; preds = %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE9push_backERKS2_.exit
-  %2 = getelementptr inbounds nuw i8, ptr %i.dl, i64 16 ; 3 uses
-  %3 = load ptr, ptr %2, align 8
-  %i.ew = ptrtoint ptr %3 to i64
+  %i.ew = ptrtoint ptr %4 to i64
   %i.ex = sub i64 %i.ew, %i.es
   %i.ey = shl nuw nsw i64 %i.en, 4
   %i.ez = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ey) #32 ; 4 uses
   %i.fa = load ptr, ptr %i.dm, align 8            ; 5 uses
-  %i.fb = load ptr, ptr %2, align 8               ; 2 uses
+  %i.fb = load ptr, ptr %3, align 8               ; 2 uses
   %.not10.i.i.i.i = icmp eq ptr %i.fa, %i.fb
   br i1 %.not10.i.i.i.i, label %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit.i, label %.lr.ph.i.i.i.i
 
@@ -992,22 +993,22 @@ bb.u:                                             ; preds = %_ZNSt6vectorIN10Cli
 
 _ZNSt12_Vector_baseIN10ClipperLib8IntPointESaIS1_EE13_M_deallocateEPS1_m.exit.i: ; preds = %bb.u, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit.i
   store ptr %i.ez, ptr %i.dm, align 8
-  %i.fi = getelementptr inbounds nuw i8, ptr %i.ez, i64 %i.ex
-  store ptr %i.fi, ptr %2, align 8
+  %i.fi = getelementptr inbounds nuw i8, ptr %i.ez, i64 %i.ex ; 2 uses
+  store ptr %i.fi, ptr %3, align 8
   %i.fj = getelementptr inbounds nuw [16 x i8], ptr %i.ez, i64 %i.en ; 2 uses
   store ptr %i.fj, ptr %i.eo, align 8
   br label %.lr.ph
 
-.lr.ph:                                           ; preds = %_ZNSt12_Vector_baseIN10ClipperLib8IntPointESaIS1_EE13_M_deallocateEPS1_m.exit.i, %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE9push_backERKS2_.exit
-  %.pre118.a = phi ptr [ %i.ep, %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE9push_backERKS2_.exit ], [ %i.fj, %_ZNSt12_Vector_baseIN10ClipperLib8IntPointESaIS1_EE13_M_deallocateEPS1_m.exit.i ]
+.lr.ph:                                           ; preds = %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE9push_backERKS2_.exit, %_ZNSt12_Vector_baseIN10ClipperLib8IntPointESaIS1_EE13_M_deallocateEPS1_m.exit.i
+  %.pre117 = phi ptr [ %i.fj, %_ZNSt12_Vector_baseIN10ClipperLib8IntPointESaIS1_EE13_M_deallocateEPS1_m.exit.i ], [ %i.ep, %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE9push_backERKS2_.exit ]
+  %.pre118.a = phi ptr [ %i.fi, %_ZNSt12_Vector_baseIN10ClipperLib8IntPointESaIS1_EE13_M_deallocateEPS1_m.exit.i ], [ %4, %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE9push_backERKS2_.exit ]
   %i.fk = load ptr, ptr %i.cp, align 8
-  %i.fl = getelementptr inbounds nuw i8, ptr %i.dl, i64 16 ; 4 uses
-  %.pre116 = load ptr, ptr %i.fl, align 8
+  %i.fl = getelementptr inbounds nuw i8, ptr %i.dl, i64 16 ; 3 uses
   br label %bb.v
 
 bb.v:                                             ; preds = %.lr.ph, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit
-  %i.fm = phi ptr [ %.pre118.a, %.lr.ph ], [ %i.gl, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ] ; 4 uses
-  %i.fn = phi ptr [ %.pre116, %.lr.ph ], [ %i.gm, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ] ; 2 uses
+  %i.fm = phi ptr [ %.pre117, %.lr.ph ], [ %i.gl, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ] ; 4 uses
+  %i.fn = phi ptr [ %.pre118.a, %.lr.ph ], [ %i.gm, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ] ; 2 uses
   %.04097 = phi i32 [ 0, %.lr.ph ], [ %i.gn, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ] ; 2 uses
   %.pn96 = phi ptr [ %i.fk, %.lr.ph ], [ %.041, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit ]
   %.041.in = getelementptr inbounds nuw i8, ptr %.pn96, i64 32
@@ -1084,13 +1085,17 @@ _ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gn
 _ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit: ; preds = %bb.w, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i
   %i.gl = phi ptr [ %.pre117.a, %bb.w ], [ %i.gk, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i ]
   %i.gm = phi ptr [ %i.fq, %bb.w ], [ %i.gg, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE17_M_realloc_insertIJRKS1_EEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i ]
-  %i.gn = add nuw nsw i32 %.04097, 1
+  %i.gn = add nuw i32 %.04097, 1
   %exitcond.not = icmp eq i32 %.04097, %.07.i
-  br i1 %exitcond.not, label %.loopexit, label %bb.v, !llvm.loop !197
+  br i1 %exitcond.not, label %.loopexit.loopexit, label %bb.v, !llvm.loop !197
 
-.loopexit:                                        ; preds = %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit, %.lr.ph99, %_ZN10ClipperLib10PointCountEPNS_5OutPtE.exit
-  %4 = add nuw i64 %.04298, 1                     ; 2 uses
-  %5 = load ptr, ptr %0, align 8                  ; 2 uses
+.loopexit.loopexit:                               ; preds = %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit
+  %.pre118 = load ptr, ptr %0, align 8
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.lr.ph99, %.loopexit.loopexit, %_ZN10ClipperLib10PointCountEPNS_5OutPtE.exit
+  %5 = phi ptr [ %.pre118, %.loopexit.loopexit ], [ %2, %_ZN10ClipperLib10PointCountEPNS_5OutPtE.exit ], [ %2, %.lr.ph99 ] ; 3 uses
+  %6 = add nuw i64 %.04298, 1                     ; 2 uses
   %i.go = getelementptr i8, ptr %5, i64 -24
   %i.gp = load i64, ptr %i.go, align 8
   %i.gq = getelementptr inbounds i8, ptr %0, i64 %i.gp ; 2 uses
@@ -1102,7 +1107,7 @@ _ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit: ; preds = %bb
   %i.gw = ptrtoint ptr %i.gu to i64
   %i.gx = sub i64 %i.gv, %i.gw                    ; 4 uses
   %i.gy = ashr exact i64 %i.gx, 3                 ; 2 uses
-  %i.gz = icmp ult i64 %4, %i.gy
+  %i.gz = icmp ult i64 %6, %i.gy
   br i1 %i.gz, label %.lr.ph99, label %._crit_edge, !llvm.loop !198
 
 ._crit_edge103:                                   ; preds = %bb.av, %_ZNSt6vectorIPN10ClipperLib8PolyNodeESaIS2_EE7reserveEm.exit55
@@ -1505,7 +1510,7 @@ bb.l:                                             ; preds = %._crit_edge, %bb.b,
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define hidden noundef range(i32 -2147483647, -2147483648) i32 @_ZN10ClipperLib10PointCountEPNS_5OutPtE(ptr nofree noundef readonly captures(address) %0) local_unnamed_addr #2 !guid !299 {
+define hidden noundef range(i32 0, -2147483648) i32 @_ZN10ClipperLib10PointCountEPNS_5OutPtE(ptr nofree noundef readonly captures(address) %0) local_unnamed_addr #2 !guid !299 {
 bb.a:
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %.loopexit, label %.preheader
@@ -1908,7 +1913,7 @@ _ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit.loopexit.split
 _ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit: ; preds = %bb.d, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit.loopexit.split.loop.exit131, %bb.b
   %.167 = phi i32 [ %i.j, %bb.b ], [ %i.ac, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit.loopexit.split.loop.exit131 ], [ 0, %bb.d ] ; 2 uses
   %i.ad = add nuw nsw i32 %.167, 1
-  %i.ae = zext i32 %i.ad to i64                   ; 3 uses
+  %i.ae = zext nneg i32 %i.ad to i64              ; 3 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.k, i64 24 ; 3 uses
   %i.ag = shl nuw nsw i64 %i.ae, 4
   %i.ah = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ag) #32 ; 5 uses
@@ -1931,7 +1936,7 @@ _ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit: ; preds = %bb
 ._crit_edge:                                      ; preds = %bb.n
   store ptr %i.ck, ptr %i.l, align 8
   %i.am = icmp slt i32 %.165, 2
-  %4 = sext i32 %.1 to i64
+  %4 = zext nneg i32 %.1 to i64
   br label %bb.e
 
 bb.e:                                             ; preds = %._crit_edge, %_ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit
@@ -1947,7 +1952,7 @@ bb.f:                                             ; preds = %.lr.ph, %bb.n
   %i.ap = phi ptr [ %i.ah, %.lr.ph ], [ %i.ck, %bb.n ] ; 8 uses
   %.063101 = phi i32 [ 0, %.lr.ph ], [ %.1, %bb.n ] ; 4 uses
   %.064100 = phi i32 [ 0, %.lr.ph ], [ %.165, %bb.n ] ; 3 uses
-  %5 = sext i32 %.064100 to i64
+  %5 = zext nneg i32 %.064100 to i64
   %i.aq = getelementptr inbounds nuw [16 x i8], ptr %i.ap, i64 %5 ; 2 uses
   %i.ar = getelementptr inbounds nuw [16 x i8], ptr %i.ao, i64 %indvars.iv111 ; 4 uses
   %i.as = load i64, ptr %i.aq, align 8
@@ -1962,7 +1967,7 @@ bb.f:                                             ; preds = %.lr.ph, %bb.n
   br i1 %i.az, label %bb.g, label %bb.n
 
 bb.g:                                             ; preds = %bb.f
-  %i.ba = add nsw i32 %.064100, 1                 ; 4 uses
+  %i.ba = add nuw nsw i32 %.064100, 1             ; 4 uses
   %i.bb = load ptr, ptr %i.af, align 8
   %.not.i74 = icmp eq ptr %i.an, %i.bb
   br i1 %.not.i74, label %bb.i, label %bb.h
@@ -2027,7 +2032,7 @@ _ZNSt6vectorIN10ClipperLib8IntPointESaIS1_EE9push_backERKS1_.exit87: ; preds = %
   %i.bx = getelementptr inbounds nuw [16 x i8], ptr %i.bw, i64 %indvars.iv111 ; 2 uses
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 8
   %i.bz = load i64, ptr %i.by, align 8            ; 2 uses
-  %6 = sext i32 %.063101 to i64
+  %6 = zext nneg i32 %.063101 to i64
   %i.ca = getelementptr inbounds nuw [16 x i8], ptr %i.bv, i64 %6 ; 2 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %i.ca, i64 8
   %i.cc = load i64, ptr %i.cb, align 8            ; 2 uses
@@ -2430,14 +2435,14 @@ bb.d:                                             ; preds = %bb.c, %._crit_edge.
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i.i.i
   %i.aq = load ptr, ptr %i.an, align 8
-  %i.ar = getelementptr inbounds [8 x i8], ptr %0, i64 %.019.i.i.i.i.i
+  %i.ar = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.019.i.i.i.i.i
   store ptr %i.aq, ptr %i.ar, align 8
   %.not9.i.i.i = icmp eq i64 %.0920.i.i78.i.i.i, 0
   br i1 %.not9.i.i.i, label %_ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPPN10ClipperLib13IntersectNodeESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_comp_iterIPFbS4_S4_EEEEvT_SF_SF_RT0_.exit.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !41
 
 _ZSt10__pop_heapIN9__gnu_cxx17__normal_iteratorIPPN10ClipperLib13IntersectNodeESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_comp_iterIPFbS4_S4_EEEEvT_SF_SF_RT0_.exit.i.i: ; preds = %bb.e, %.lr.ph.i.i.i.i.i, %bb.d
   %.0.lcssa.i.i.i.i.i = phi i64 [ 0, %bb.d ], [ %.019.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ 0, %bb.e ]
-  %i.as = getelementptr inbounds [8 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
+  %i.as = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.0.lcssa.i.i.i.i.i
   store ptr %i.j, ptr %i.as, align 8
   %i.at = icmp sgt i64 %i.m, 8
   br i1 %i.at, label %.lr.ph.i.i, label %_ZSt14__partial_sortIN9__gnu_cxx17__normal_iteratorIPPN10ClipperLib13IntersectNodeESt6vectorIS4_SaIS4_EEEENS0_5__ops15_Iter_comp_iterIPFbS4_S4_EEEEvT_SF_SF_T0_.exit, !llvm.loop !596

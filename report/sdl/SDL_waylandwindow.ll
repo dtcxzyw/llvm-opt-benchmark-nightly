@@ -155,10 +155,10 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph, %bb.g
   %i.f = phi i32 [ %i.b, %.lr.ph ], [ %i.u, %bb.g ] ; 3 uses
-  %.028 = phi i32 [ 0, %.lr.ph ], [ %i.v, %bb.g ] ; 5 uses
-  %i.g = load ptr, ptr %i.d, align 8
-  %2 = sext i32 %.028 to i64
-  %i.h = getelementptr inbounds [8 x i8], ptr %i.g, i64 %2 ; 4 uses
+  %.028 = phi i32 [ 0, %.lr.ph ], [ %i.v, %bb.g ] ; 6 uses
+  %i.g = load ptr, ptr %i.d, align 8              ; 2 uses
+  %2 = zext nneg i32 %.028 to i64
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %2 ; 3 uses
   %i.i = load ptr, ptr %i.h, align 8
   %i.j = icmp eq ptr %i.i, %1
   br i1 %i.j, label %bb.c, label %bb.g
@@ -173,12 +173,14 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
-  %i.m = getelementptr i8, ptr %i.h, i64 8
+  %3 = zext nneg i32 %.028 to i64
+  %4 = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %3
+  %i.m = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.n = xor i32 %.028, -1
-  %i.o = add i32 %i.f, %i.n
+  %i.o = add nsw i32 %i.f, %i.n
   %i.p = sext i32 %i.o to i64
   %i.q = shl nsw i64 %i.p, 3
-  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.h, ptr align 8 %i.m, i64 %i.q, i1 false)
+  tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.h, ptr nonnull align 8 %i.m, i64 %i.q, i1 false)
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d

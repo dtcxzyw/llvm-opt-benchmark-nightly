@@ -202,7 +202,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.df = sext i32 %i.de to i64
   %.not62.us.i = icmp sle i64 %indvars.iv.i, %i.df
   %i.dg = zext i1 %.not62.us.i to i32
-  %spec.select.i = add nsw i32 %.156132.us.i, %i.dg ; 2 uses
+  %spec.select.i = add nuw nsw i32 %.156132.us.i, %i.dg ; 2 uses
   %i.dh = getelementptr inbounds nuw i8, ptr %.sroa.0104.0131.us.i, i64 4 ; 2 uses
   %.not124.us.i = icmp eq ptr %i.dh, %i.bl
   br i1 %.not124.us.i, label %._crit_edge.i, label %.lr.ph.split.us.i, !llvm.loop !43
@@ -216,13 +216,14 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 .lr.ph.split.i:                                   ; preds = %.lr.ph.i, %bb.h
   %.156132.i = phi i32 [ %.257.i, %bb.h ], [ %.055135.i, %.lr.ph.i ] ; 3 uses
   %.sroa.0104.0131.i = phi ptr [ %i.dz, %bb.h ], [ %i.bn, %.lr.ph.i ] ; 2 uses
-  %i.di = load i32, ptr %.sroa.0104.0131.i, align 4, !tbaa !87
-  %i.dj = sext i32 %i.di to i64                   ; 2 uses
+  %i.di = load i32, ptr %.sroa.0104.0131.i, align 4, !tbaa !87 ; 2 uses
+  %i.dj = sext i32 %i.di to i64
   %.not62.i = icmp sgt i64 %indvars.iv.i, %i.dj
   br i1 %.not62.i, label %bb.h, label %bb.f
 
 bb.f:                                             ; preds = %.lr.ph.split.i
-  %i.dk = getelementptr inbounds [36 x i8], ptr %i.ah, i64 %i.dj ; 6 uses
+  %3 = zext nneg i32 %i.di to i64
+  %i.dk = getelementptr inbounds nuw [36 x i8], ptr %i.ah, i64 %3 ; 6 uses
   %i.dl = getelementptr inbounds nuw i8, ptr %i.dk, i64 8
   %i.dm = load float, ptr %i.dl, align 4, !tbaa !81
   %i.dn = load float, ptr %i.dk, align 4, !tbaa !82
@@ -246,7 +247,7 @@ _Z9PERTURBEDRK6t_atom.exit66.i:                   ; preds = %bb.g
   br i1 %.not125.i, label %bb.h, label %_Z9PERTURBEDRK6t_atom.exit66.thread.i
 
 _Z9PERTURBEDRK6t_atom.exit66.thread.i:            ; preds = %_Z9PERTURBEDRK6t_atom.exit66.i, %bb.g, %bb.f
-  %i.dy = add nsw i32 %.156132.i, 1
+  %i.dy = add nuw nsw i32 %.156132.i, 1
   br label %bb.h
 
 bb.h:                                             ; preds = %_Z9PERTURBEDRK6t_atom.exit66.thread.i, %_Z9PERTURBEDRK6t_atom.exit66.i, %.lr.ph.split.i

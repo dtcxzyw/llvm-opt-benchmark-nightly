@@ -205,10 +205,12 @@ softleaf_from_pte.exit.i.i.i.i.i.i:               ; preds = %bb.bp
   %i.th = lshr i64 %i.tg, 9
   %i.ti = and i64 %i.th, 1125899906842623         ; 3 uses
   %i.tj = lshr exact i64 %.sroa.0.0.copyload.i.i75.i.i.i.i, 1
-  %i.tk = and i64 %i.tj, 8935141660703064064      ; 2 uses
+  %i.tk = and i64 %i.tj, 8935141660703064064      ; 3 uses
   %i.tl = or disjoint i64 %i.tk, %i.ti            ; 2 uses
+  %6 = icmp ugt i64 %.sroa.0.0.copyload.i.i75.i.i.i.i, -2305843009213693954 ; 2 uses
   %i.tm = icmp eq i64 %i.tk, 8646911284551352320
-  br i1 %i.tm, label %bb.bq, label %bb.bs
+  %or.cond3.i.i.i.i.i.i.i = and i1 %6, %i.tm
+  br i1 %or.cond3.i.i.i.i.i.i.i, label %bb.bq, label %bb.bs
 
 bb.bq:                                            ; preds = %softleaf_from_pte.exit.i.i.i.i.i.i
   callbr void asm sideeffect "# ALT: oldinstr\0A771:\0A\09# ALT: oldinstr\0A771:\0A\09jmp 6f\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte ( 3*32+21)\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09jmp ${4:l}\0A775:\0A.popsection\0A\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte ${0:c}\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09\0A775:\0A.popsection\0A.pushsection .altinstr_aux,\22ax\22\0A6:\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A testb $1, ${2:a}\0A jnz ${3:l}\0A jmp ${4:l}\0A.popsection\0A", "i,i,i,!i,!i,~{dirflag},~{fpsr},~{flags}"(i16 528, i32 1, ptr nonnull getelementptr inbounds nuw (i8, ptr @boot_cpu_data, i64 114)) #8
@@ -218,11 +220,12 @@ bb.br:                                            ; preds = %bb.bq, %bb.bq
   br label %.thread.i.i.i.i.i.i
 
 bb.bs:                                            ; preds = %softleaf_from_pte.exit.i.i.i.i.i.i
-  %6 = icmp ult i64 %.sroa.0.0.copyload.i.i75.i.i.i.i, -576460752303423489
+  %7 = icmp eq i64 %i.tk, 8935141660703064064
+  %or.cond3.i45.i.i.i.i.i.i = and i1 %6, %7
   %i.tn = and i64 %i.tl, 8935141660703064066
-  %.0.i.i360.i.i.i.i.i = icmp eq i64 %i.tn, 8935141660703064066
-  %or.cond.i361.i.i.i.i.i = select i1 %6, i1 true, i1 %.0.i.i360.i.i.i.i.i
-  br i1 %or.cond.i361.i.i.i.i.i, label %change_softleaf_pte.exit.i.i.i.i.i, label %bb.bt
+  %8 = icmp ne i64 %i.tn, 8935141660703064066
+  %or.cond.i361.i.i.i.i.i = select i1 %or.cond3.i45.i.i.i.i.i.i, i1 %8, i1 false
+  br i1 %or.cond.i361.i.i.i.i.i, label %bb.bt, label %change_softleaf_pte.exit.i.i.i.i.i
 
 bb.bt:                                            ; preds = %bb.bs
   %i.to = and i64 %i.tl, 8935141660703064068

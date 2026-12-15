@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
   %i.z = getelementptr inbounds nuw i8, ptr %i.l, i64 4
   br label %bb.g
 
-.thread.a:                                        ; preds = %.critedge, %bb.y, %bb.x
+.thread.a:                                        ; preds = %bb.y, %bb.x
   %i.aa = load ptr, ptr %i.b, align 8, !tbaa !15  ; 6 uses
   %.not93 = icmp eq ptr %i.aa, null
   br i1 %.not93, label %_ZN6LibRaw4freeEPv.exit, label %.preheader.i.i.i
@@ -288,7 +288,7 @@ bb.j:                                             ; preds = %bb.j, %bb.i
 
 .critedge:                                        ; preds = %bb.j
   %i.az = tail call i64 @__isoc23_strtol(ptr noundef nonnull %.1, ptr noundef null, i32 noundef 10) #31 ; 12 uses
-  switch i32 %.07796, label %.thread.a [
+  switch i32 %.07796, label %default.unreachable [
     i32 0, label %bb.k
     i32 1, label %bb.l
     i32 2, label %bb.m
@@ -372,6 +372,9 @@ bb.x:                                             ; preds = %.critedge
   %i.bn = trunc i64 %i.az to i16
   store i16 %i.bn, ptr %i.n, align 4, !tbaa !113
   br label %.thread.a
+
+default.unreachable:                              ; preds = %.critedge
+  unreachable
 
 bb.y:                                             ; preds = %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k
   %i.bo = add nuw nsw i32 %.07796, 1
@@ -775,7 +778,7 @@ bb.w:                                             ; preds = %._crit_edge, %bb.v,
 }
 
 ; Function Attrs: mustprogress nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define noundef i32 @_ZN6LibRaw8getwordsEPcPS0_ii(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #18 align 2 {
+define noundef range(i32 0, -2147483648) i32 @_ZN6LibRaw8getwordsEPcPS0_ii(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #18 align 2 {
 bb.a:
   %i.a = sext i32 %3 to i64
   %i.b = getelementptr i8, ptr %0, i64 %i.a

@@ -202,8 +202,8 @@ bb.dq:                                            ; preds = %bb.dp, %bb.do
   br label %bb.dr
 
 bb.dr:                                            ; preds = %.lr.ph1114, %bb.du
-  %.101113 = phi i32 [ 1, %.lr.ph1114 ], [ %i.wd, %bb.du ] ; 6 uses
-  %i.ut = zext nneg i32 %.101113 to i64           ; 4 uses
+  %.101113 = phi i32 [ 1, %.lr.ph1114 ], [ %i.wd, %bb.du ] ; 7 uses
+  %i.ut = zext nneg i32 %.101113 to i64           ; 3 uses
   %i.uu = getelementptr inbounds nuw [8 x i8], ptr %i.aa, i64 %i.ut
   %i.uv = load double, ptr %i.uu, align 8, !tbaa !31 ; 3 uses
   %i.uw = load double, ptr %i.e, align 8, !tbaa !31
@@ -225,8 +225,6 @@ bb.ds:                                            ; preds = %bb.dr
   %i.vi = getelementptr i8, ptr %i.vh, i64 8      ; 2 uses
   %i.vj = call i32 @daxpy_(ptr noundef nonnull %5, ptr noundef nonnull %i.c, ptr noundef %i.ve, ptr noundef nonnull @c__1, ptr noundef %i.vi, ptr noundef nonnull @c__1) #5 ; 0 uses
   %i.vk = call double @dnrm2_(ptr noundef nonnull %5, ptr noundef %i.vi, ptr noundef nonnull @c__1) #5
-  %30 = getelementptr inbounds nuw [8 x i8], ptr %i.ae, i64 %i.ut
-  store double %i.vk, ptr %30, align 8, !tbaa !31
   br label %bb.du
 
 bb.dt:                                            ; preds = %bb.dr
@@ -252,15 +250,18 @@ bb.dt:                                            ; preds = %bb.dr
   %i.vz = getelementptr [8 x i8], ptr %i.ai, i64 %i.vy
   %i.wa = getelementptr i8, ptr %i.vz, i64 8
   %i.wb = call double @dlange_(ptr noundef nonnull @.str.7, ptr noundef nonnull %5, ptr noundef nonnull @c__2, ptr noundef %i.vv, ptr noundef nonnull %10, ptr noundef %i.wa) #5 ; 2 uses
-  %31 = getelementptr inbounds nuw [8 x i8], ptr %i.ae, i64 %i.ut ; 2 uses
-  store double %i.wb, ptr %31, align 8, !tbaa !31
-  %i.wc = getelementptr i8, ptr %31, i64 8
+  %30 = zext nneg i32 %.101113 to i64
+  %31 = getelementptr inbounds nuw [8 x i8], ptr %i.ae, i64 %30
+  %i.wc = getelementptr inbounds nuw i8, ptr %31, i64 8
   store double %i.wb, ptr %i.wc, align 8, !tbaa !31
   br label %bb.du
 
 bb.du:                                            ; preds = %bb.dt, %bb.ds
   %.sink1201 = phi i32 [ 2, %bb.dt ], [ 1, %bb.ds ]
+  %.sink1159 = phi double [ %i.wb, %bb.dt ], [ %i.vk, %bb.ds ]
   %i.wd = add nuw nsw i32 %.101113, %.sink1201    ; 2 uses
+  %32 = getelementptr inbounds nuw [8 x i8], ptr %i.ae, i64 %i.ut
+  store double %.sink1159, ptr %32, align 8, !tbaa !31
   %i.we = load i32, ptr %13, align 4, !tbaa !29
   %.not978 = icmp sgt i32 %i.wd, %i.we
   br i1 %.not978, label %.loopexit, label %bb.dr, !llvm.loop !28

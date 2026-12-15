@@ -203,15 +203,15 @@ bb.b:                                             ; preds = %bb.a
   %i.g = zext nneg i32 %i.f to i64
   %i.h = getelementptr inbounds nuw i8, ptr @png_digit, i64 %i.g
   %i.i = load i8, ptr %i.h, align 1, !tbaa !29
-  %i.j = getelementptr i8, ptr %0, i64 1
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 1
   store i8 %i.i, ptr %i.j, align 1, !tbaa !29
   %i.k = and i32 %i.a, 15
   %i.l = zext nneg i32 %i.k to i64
   %i.m = getelementptr inbounds nuw i8, ptr @png_digit, i64 %i.l
   %i.n = load i8, ptr %i.m, align 1, !tbaa !29
-  %i.o = getelementptr i8, ptr %0, i64 2
+  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i8 %i.n, ptr %i.o, align 1, !tbaa !29
-  %i.p = getelementptr i8, ptr %0, i64 3
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 3
   store i8 93, ptr %i.p, align 1, !tbaa !29
   br label %bb.d
 
@@ -221,7 +221,7 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.sink = phi i8 [ 91, %bb.b ], [ %i.q, %bb.c ]
-  %.1 = phi i32 [ 4, %bb.b ], [ 1, %bb.c ]        ; 4 uses
+  %.1 = phi i32 [ 4, %bb.b ], [ 1, %bb.c ]        ; 5 uses
   store i8 %.sink, ptr %0, align 1, !tbaa !29
   %i.r = lshr i32 %.544.val, 16                   ; 3 uses
   %i.s = and i32 %i.r, 255                        ; 2 uses
@@ -242,28 +242,30 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.d
   %i.ab = zext nneg i32 %.1 to i64
-  %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 %i.ab ; 4 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 %i.ab
   store i8 91, ptr %i.ac, align 1, !tbaa !29
   %i.ad = lshr i32 %.544.val, 20
   %i.ae = and i32 %i.ad, 15
   %i.af = zext nneg i32 %i.ae to i64
   %i.ag = getelementptr inbounds nuw i8, ptr @png_digit, i64 %i.af
   %i.ah = load i8, ptr %i.ag, align 1, !tbaa !29
-  %i.ai = getelementptr i8, ptr %i.ac, i64 1
+  %2 = zext nneg i32 %.1 to i64
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 %2 ; 3 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %3, i64 1
   store i8 %i.ah, ptr %i.ai, align 1, !tbaa !29
   %i.aj = and i32 %i.r, 15
   %i.ak = zext nneg i32 %i.aj to i64
   %i.al = getelementptr inbounds nuw i8, ptr @png_digit, i64 %i.ak
   %i.am = load i8, ptr %i.al, align 1, !tbaa !29
-  %i.an = getelementptr i8, ptr %i.ac, i64 2
+  %i.an = getelementptr inbounds nuw i8, ptr %3, i64 2
   store i8 %i.am, ptr %i.an, align 1, !tbaa !29
   %i.ao = add nuw nsw i32 %.1, 4
-  %i.ap = getelementptr i8, ptr %i.ac, i64 3
+  %i.ap = getelementptr inbounds nuw i8, ptr %3, i64 3
   store i8 93, ptr %i.ap, align 1, !tbaa !29
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %.1.1 = phi i32 [ %i.ao, %bb.f ], [ %i.y, %bb.e ] ; 4 uses
+  %.1.1 = phi i32 [ %i.ao, %bb.f ], [ %i.y, %bb.e ] ; 5 uses
   %i.aq = lshr i32 %.544.val, 8                   ; 3 uses
   %i.ar = and i32 %i.aq, 255                      ; 2 uses
   %i.as = add nsw i32 %i.ar, -123
@@ -283,28 +285,30 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.g
   %i.ba = zext nneg i32 %.1.1 to i64
-  %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 %i.ba ; 4 uses
+  %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 %i.ba
   store i8 91, ptr %i.bb, align 1, !tbaa !29
   %i.bc = lshr i32 %.544.val, 12
   %i.bd = and i32 %i.bc, 15
   %i.be = zext nneg i32 %i.bd to i64
   %i.bf = getelementptr inbounds nuw i8, ptr @png_digit, i64 %i.be
   %i.bg = load i8, ptr %i.bf, align 1, !tbaa !29
-  %i.bh = getelementptr i8, ptr %i.bb, i64 1
+  %4 = zext nneg i32 %.1.1 to i64
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 3 uses
+  %i.bh = getelementptr inbounds nuw i8, ptr %5, i64 1
   store i8 %i.bg, ptr %i.bh, align 1, !tbaa !29
   %i.bi = and i32 %i.aq, 15
   %i.bj = zext nneg i32 %i.bi to i64
   %i.bk = getelementptr inbounds nuw i8, ptr @png_digit, i64 %i.bj
   %i.bl = load i8, ptr %i.bk, align 1, !tbaa !29
-  %i.bm = getelementptr i8, ptr %i.bb, i64 2
+  %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 2
   store i8 %i.bl, ptr %i.bm, align 1, !tbaa !29
   %i.bn = add nuw nsw i32 %.1.1, 4
-  %i.bo = getelementptr i8, ptr %i.bb, i64 3
+  %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 3
   store i8 93, ptr %i.bo, align 1, !tbaa !29
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  %.1.2 = phi i32 [ %i.bn, %bb.i ], [ %i.ax, %bb.h ] ; 4 uses
+  %.1.2 = phi i32 [ %i.bn, %bb.i ], [ %i.ax, %bb.h ] ; 5 uses
   %i.bp = and i32 %.544.val, 255                  ; 2 uses
   %i.bq = add nsw i32 %i.bp, -123
   %or.cond.3 = icmp ult i32 %i.bq, -58
@@ -323,31 +327,33 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.j
   %i.by = zext nneg i32 %.1.2 to i64
-  %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 %i.by ; 4 uses
+  %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 %i.by
   store i8 91, ptr %i.bz, align 1, !tbaa !29
   %i.ca = lshr i32 %.544.val, 4
   %i.cb = and i32 %i.ca, 15
   %i.cc = zext nneg i32 %i.cb to i64
   %i.cd = getelementptr inbounds nuw i8, ptr @png_digit, i64 %i.cc
   %i.ce = load i8, ptr %i.cd, align 1, !tbaa !29
-  %i.cf = getelementptr i8, ptr %i.bz, i64 1
+  %6 = zext nneg i32 %.1.2 to i64
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 %6 ; 3 uses
+  %i.cf = getelementptr inbounds nuw i8, ptr %7, i64 1
   store i8 %i.ce, ptr %i.cf, align 1, !tbaa !29
   %i.cg = and i32 %.544.val, 15
   %i.ch = zext nneg i32 %i.cg to i64
   %i.ci = getelementptr inbounds nuw i8, ptr @png_digit, i64 %i.ch
   %i.cj = load i8, ptr %i.ci, align 1, !tbaa !29
-  %i.ck = getelementptr i8, ptr %i.bz, i64 2
+  %i.ck = getelementptr inbounds nuw i8, ptr %7, i64 2
   store i8 %i.cj, ptr %i.ck, align 1, !tbaa !29
   %i.cl = add nuw nsw i32 %.1.2, 4
-  %i.cm = getelementptr i8, ptr %i.bz, i64 3
+  %i.cm = getelementptr inbounds nuw i8, ptr %7, i64 3
   store i8 93, ptr %i.cm, align 1, !tbaa !29
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
   %.1.3 = phi i32 [ %i.cl, %bb.l ], [ %i.bv, %bb.k ] ; 3 uses
   %i.cn = icmp eq ptr %1, null
-  %i.co = zext nneg i32 %.1.3 to i64
-  %i.cp = getelementptr inbounds nuw i8, ptr %0, i64 %i.co ; 3 uses
+  %i.co = zext nneg i32 %.1.3 to i64              ; 2 uses
+  %i.cp = getelementptr inbounds nuw i8, ptr %0, i64 %i.co ; 2 uses
   br i1 %i.cn, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
@@ -356,10 +362,11 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.m
   store i8 58, ptr %i.cp, align 1, !tbaa !29
-  %i.cq = getelementptr i8, ptr %i.cp, i64 1
-  store i8 32, ptr %i.cq, align 1, !tbaa !29
-  %2 = zext nneg i32 %.1.3 to i64
-  %i.cr = add nuw nsw i64 %2, 2
+  %8 = zext nneg i32 %.1.3 to i64
+  %i.cq = getelementptr inbounds nuw i8, ptr %0, i64 %8
+  %9 = getelementptr inbounds nuw i8, ptr %i.cq, i64 1
+  store i8 32, ptr %9, align 1, !tbaa !29
+  %i.cr = add nuw nsw i64 %i.co, 2
   %i.cs = add nuw nsw i32 %.1.3, 197
   br label %bb.p
 
@@ -400,12 +407,12 @@ bb.s:                                             ; preds = %bb.r
   br i1 %exitcond.not.2, label %.critedge.loopexit, label %bb.p, !llvm.loop !76
 
 .critedge.loopexit:                               ; preds = %bb.s
-  %3 = sext i32 %i.cs to i64
+  %10 = zext nneg i32 %i.cs to i64
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.p, %bb.q, %bb.r, %.critedge.loopexit
-  %.2.lcssa = phi i64 [ %3, %.critedge.loopexit ], [ %indvars.iv5, %bb.p ], [ %indvars.iv.next6, %bb.q ], [ %indvars.iv.next6.1, %bb.r ]
-  %i.de = getelementptr inbounds i8, ptr %0, i64 %.2.lcssa
+  %.2.lcssa = phi i64 [ %10, %.critedge.loopexit ], [ %indvars.iv5, %bb.p ], [ %indvars.iv.next6, %bb.q ], [ %indvars.iv.next6.1, %bb.r ]
+  %i.de = getelementptr inbounds nuw i8, ptr %0, i64 %.2.lcssa
   store i8 0, ptr %i.de, align 1, !tbaa !29
   br label %bb.t
 

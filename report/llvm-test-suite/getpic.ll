@@ -204,7 +204,7 @@ bb.dh:                                            ; preds = %Saturate.exit.i.i.i
 bb.di:                                            ; preds = %bb.dh, %bb.dg
   %i.oy = icmp samesign ult i64 %indvars.iv.i48.i.i, 4
   %i.oz = trunc nuw nsw i64 %indvars.iv.i48.i.i to i32 ; 7 uses
-  %i.pa = and i32 %i.oz, 1                        ; 3 uses
+  %i.pa = and i32 %i.oz, 1                        ; 4 uses
   %i.pb = add nuw nsw i32 %i.pa, 1                ; 2 uses
   br i1 %i.oy, label %bb.dj, label %bb.do
 
@@ -216,8 +216,6 @@ bb.dj:                                            ; preds = %bb.di
   br i1 %i.pd, label %bb.dk, label %bb.dn
 
 bb.dk:                                            ; preds = %bb.dj
-  %2 = shl nuw nsw i32 %i.pa, 3
-  %3 = zext nneg i32 %2 to i64                    ; 2 uses
   br i1 %i.lr, label %bb.dm, label %bb.dl
 
 bb.dl:                                            ; preds = %bb.dk
@@ -227,6 +225,8 @@ bb.dl:                                            ; preds = %bb.dk
   %i.pj = sext i32 %i.pi to i64
   %i.pk = getelementptr inbounds i8, ptr %i.pe, i64 %i.pj
   %i.pl = getelementptr inbounds i8, ptr %i.pk, i64 %i.ls
+  %2 = shl nuw nsw i32 %i.pa, 3
+  %3 = zext nneg i32 %2 to i64
   %i.pm = getelementptr inbounds nuw i8, ptr %i.pl, i64 %3
   %i.pn = shl i32 %i.pf, 1
   br label %bb.dt
@@ -239,7 +239,9 @@ bb.dm:                                            ; preds = %bb.dk
   %i.ps = sext i32 %i.pr to i64
   %i.pt = getelementptr inbounds i8, ptr %i.pe, i64 %i.ps
   %i.pu = getelementptr inbounds i8, ptr %i.pt, i64 %i.ls
-  %i.pv = getelementptr inbounds nuw i8, ptr %i.pu, i64 %3
+  %4 = shl nuw nsw i32 %i.pa, 3
+  %5 = zext nneg i32 %4 to i64
+  %i.pv = getelementptr inbounds nuw i8, ptr %i.pu, i64 %5
   br label %bb.dt
 
 bb.dn:                                            ; preds = %bb.dj

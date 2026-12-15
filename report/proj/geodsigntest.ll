@@ -204,9 +204,9 @@ bb.a:
   %4 = alloca %struct.geod_geodesic, align 16     ; 30 uses
   %i.di = alloca double, align 8                  ; 6 uses
   %i.dj = alloca double, align 8                  ; 6 uses
-  %5 = alloca %struct.geod_geodesic, align 16     ; 33 uses
-  %i.dk = alloca double, align 8                  ; 10 uses
-  %i.dl = alloca double, align 8                  ; 10 uses
+  %5 = alloca %struct.geod_geodesic, align 16     ; 34 uses
+  %i.dk = alloca double, align 8                  ; 11 uses
+  %i.dl = alloca double, align 8                  ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.db) #17
   %.b.i = load i1, ptr @init, align 4
   br i1 %.b.i, label %Init.exit, label %bb.b
@@ -609,7 +609,7 @@ bb.ez:                                            ; preds = %geod_init.exit1808
   br label %bb.fa
 
 bb.fa:                                            ; preds = %bb.ez, %geod_init.exit1808
-  %.150 = phi i32 [ %i.awz, %bb.ez ], [ %.149, %geod_init.exit1808 ] ; 2 uses
+  %.150 = phi i32 [ %i.awz, %bb.ez ], [ %.149, %geod_init.exit1808 ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.dj) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %i.di) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #17
@@ -759,21 +759,24 @@ geod_init.exit1821:                               ; preds = %.geod_init.exit1821
 
 bb.fb:                                            ; preds = %geod_init.exit1821
   %i.azp = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.145, i32 noundef 365) ; 0 uses
-  %i.azq = add nsw i32 %.150, 1
-  br label %bb.fc
-
-bb.fc:                                            ; preds = %bb.fb, %geod_init.exit1821
-  %.151 = phi i32 [ %i.azq, %bb.fb ], [ %.150, %geod_init.exit1821 ] ; 3 uses
+  %i.azq = add nuw nsw i32 %.150, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.dl) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %i.dk) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #17
-  %.not756 = icmp eq i32 %.151, 0
+  br label %bb.fd
+
+bb.fc:                                            ; preds = %geod_init.exit1821
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.dl) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.dk) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #17
+  %.not756 = icmp eq i32 %.150, 0
   br i1 %.not756, label %bb.fe, label %bb.fd
 
-bb.fd:                                            ; preds = %bb.fc
-  %i.azr = icmp sgt i32 %.151, 1
+bb.fd:                                            ; preds = %bb.fb, %bb.fc
+  %.1512282 = phi i32 [ %i.azq, %bb.fb ], [ %.150, %bb.fc ] ; 2 uses
+  %i.azr = icmp sgt i32 %.1512282, 1
   %i.azs = select i1 %i.azr, ptr @.str.148, ptr @.str.149
-  %i.azt = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.146, i32 noundef %.151, ptr noundef nonnull @.str.147, ptr noundef nonnull %i.azs) ; 0 uses
+  %i.azt = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.146, i32 noundef %.1512282, ptr noundef nonnull @.str.147, ptr noundef nonnull %i.azs) ; 0 uses
   br label %bb.fe
 
 bb.fe:                                            ; preds = %bb.fc, %bb.fd

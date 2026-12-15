@@ -201,8 +201,8 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not124, label %.thread133, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.r = add nsw i32 %.092187, 2048               ; 3 uses
-  %1 = sext i32 %i.r to i64
+  %i.r = add nuw nsw i32 %.092187, 2048           ; 3 uses
+  %1 = zext nneg i32 %i.r to i64
   %i.s = call ptr @realloc(ptr noundef %.096186, i64 noundef %1) #12 ; 5 uses
   %.not125.not = icmp eq ptr %i.s, null
   br i1 %.not125.not, label %.thread138, label %bb.i
@@ -224,7 +224,7 @@ bb.j:                                             ; preds = %bb.i
   br label %.thread145
 
 .thread133:                                       ; preds = %bb.j, %bb.i, %bb.g
-  %.298 = phi ptr [ %.096186, %bb.g ], [ %i.s, %bb.i ], [ %i.s, %bb.j ] ; 4 uses
+  %.298 = phi ptr [ %.096186, %bb.g ], [ %i.s, %bb.i ], [ %i.s, %bb.j ] ; 5 uses
   %.294 = phi i32 [ %.092187, %bb.g ], [ %i.r, %bb.i ], [ %i.r, %bb.j ]
   %.388 = phi i32 [ %.085188, %bb.g ], [ 2048, %bb.i ], [ 2046, %bb.j ] ; 2 uses
   %.3 = phi i32 [ %.082189, %bb.g ], [ %.082189, %bb.i ], [ 2, %bb.j ] ; 2 uses
@@ -235,7 +235,7 @@ bb.j:                                             ; preds = %bb.i
 .lr.ph183:                                        ; preds = %.thread133, %bb.n
   %i.x = phi i8 [ %i.ak, %bb.n ], [ %i.w, %.thread133 ] ; 4 uses
   %.0181 = phi ptr [ %i.aj, %bb.n ], [ %i.a, %.thread133 ] ; 2 uses
-  %.4180 = phi i32 [ %i.ah, %bb.n ], [ %.3, %.thread133 ] ; 3 uses
+  %.4180 = phi i32 [ %i.ah, %bb.n ], [ %.3, %.thread133 ] ; 4 uses
   %.489179 = phi i32 [ %i.ai, %bb.n ], [ %.388, %.thread133 ]
   %i.y = and i8 %i.x, -33
   %i.z = add i8 %i.y, -65
@@ -250,26 +250,28 @@ bb.k:                                             ; preds = %.lr.ph183
   br i1 %or.cond169, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k, %.lr.ph183
-  %2 = sext i32 %.4180 to i64
-  %i.ac = getelementptr inbounds i8, ptr %.298, i64 %2
+  %2 = zext nneg i32 %.4180 to i64
+  %i.ac = getelementptr inbounds nuw i8, ptr %.298, i64 %2
   store i8 %i.x, ptr %i.ac, align 1, !tbaa !18
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.k
-  %3 = sext i32 %.4180 to i64
-  %i.ad = getelementptr inbounds i8, ptr %.298, i64 %3 ; 3 uses
+  %3 = zext nneg i32 %.4180 to i64
+  %i.ad = getelementptr inbounds nuw i8, ptr %.298, i64 %3
   store i8 91, ptr %i.ad, align 1, !tbaa !18
   %i.ae = load i8, ptr %.0181, align 1, !tbaa !18
-  %i.af = getelementptr i8, ptr %i.ad, i64 1
+  %4 = zext nneg i32 %.4180 to i64
+  %5 = getelementptr inbounds nuw i8, ptr %.298, i64 %4 ; 2 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %5, i64 1
   store i8 %i.ae, ptr %i.af, align 1, !tbaa !18
-  %i.ag = getelementptr i8, ptr %i.ad, i64 2
+  %i.ag = getelementptr inbounds nuw i8, ptr %5, i64 2
   store i8 93, ptr %i.ag, align 1, !tbaa !18
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.l
   %.sink214 = phi i32 [ 3, %bb.m ], [ 1, %bb.l ]
   %.sink = phi i32 [ -3, %bb.m ], [ -1, %bb.l ]
-  %i.ah = add nsw i32 %.4180, %.sink214           ; 2 uses
+  %i.ah = add nuw nsw i32 %.4180, %.sink214       ; 2 uses
   %i.ai = add nsw i32 %.489179, %.sink            ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %.0181, i64 1 ; 2 uses
   %i.ak = load i8, ptr %i.aj, align 1, !tbaa !18  ; 2 uses
@@ -279,9 +281,9 @@ bb.n:                                             ; preds = %bb.m, %bb.l
 ._crit_edge:                                      ; preds = %bb.n, %.thread133
   %.489.lcssa = phi i32 [ %.388, %.thread133 ], [ %i.ai, %bb.n ]
   %.4.lcssa = phi i32 [ %.3, %.thread133 ], [ %i.ah, %bb.n ] ; 2 uses
-  %i.al = add nsw i32 %.4.lcssa, 1
-  %4 = sext i32 %.4.lcssa to i64
-  %i.am = getelementptr inbounds i8, ptr %.298, i64 %4
+  %i.al = add nuw nsw i32 %.4.lcssa, 1
+  %6 = zext nneg i32 %.4.lcssa to i64
+  %i.am = getelementptr inbounds nuw i8, ptr %.298, i64 %6
   store i8 124, ptr %i.am, align 1, !tbaa !18
   %i.an = add nsw i32 %.489.lcssa, -1
   br label %.thread
@@ -297,14 +299,14 @@ bb.n:                                             ; preds = %bb.m, %bb.l
 
 ._crit_edge191:                                   ; preds = %.thread
   %i.ap = icmp slt i32 %.691, 4
-  %i.aq = add nsw i32 %.395, 4
-  %5 = sext i32 %i.aq to i64
-  %6 = sext i32 %.6 to i64                        ; 2 uses
+  %i.aq = add nuw nsw i32 %.395, 4
+  %7 = zext nneg i32 %i.aq to i64
+  %8 = zext nneg i32 %.6 to i64                   ; 2 uses
   br i1 %i.ap, label %._crit_edge191.thread, label %.thread150
 
 ._crit_edge191.thread:                            ; preds = %.preheader, %._crit_edge191
-  %.082.lcssa211 = phi i64 [ %6, %._crit_edge191 ], [ 0, %.preheader ]
-  %.092.lcssa209 = phi i64 [ %5, %._crit_edge191 ], [ 4, %.preheader ]
+  %.082.lcssa211 = phi i64 [ %8, %._crit_edge191 ], [ 0, %.preheader ]
+  %.092.lcssa209 = phi i64 [ %7, %._crit_edge191 ], [ 4, %.preheader ]
   %.096.lcssa208 = phi ptr [ %.399, %._crit_edge191 ], [ null, %.preheader ]
   %i.ar = call ptr @realloc(ptr noundef %.096.lcssa208, i64 noundef %.092.lcssa209) #12 ; 2 uses
   %.not121 = icmp eq ptr %i.ar, null
@@ -316,13 +318,14 @@ bb.o:                                             ; preds = %._crit_edge191.thre
   br label %.thread145
 
 .thread150:                                       ; preds = %._crit_edge191, %._crit_edge191.thread
-  %.082.lcssa210 = phi i64 [ %.082.lcssa211, %._crit_edge191.thread ], [ %6, %._crit_edge191 ]
-  %.4100 = phi ptr [ %i.ar, %._crit_edge191.thread ], [ %.399, %._crit_edge191 ] ; 5 uses
-  %i.au = getelementptr i8, ptr %.4100, i64 %.082.lcssa210 ; 3 uses
+  %.082.lcssa210 = phi i64 [ %.082.lcssa211, %._crit_edge191.thread ], [ %8, %._crit_edge191 ] ; 2 uses
+  %.4100 = phi ptr [ %i.ar, %._crit_edge191.thread ], [ %.399, %._crit_edge191 ] ; 6 uses
+  %i.au = getelementptr i8, ptr %.4100, i64 %.082.lcssa210 ; 2 uses
   %i.av = getelementptr i8, ptr %i.au, i64 -1
   store i8 41, ptr %i.av, align 1, !tbaa !18
-  store i8 36, ptr %i.au, align 1, !tbaa !18
-  %i.aw = getelementptr i8, ptr %i.au, i64 1
+  %9 = getelementptr inbounds nuw i8, ptr %.4100, i64 %.082.lcssa210
+  store i8 36, ptr %9, align 1, !tbaa !18
+  %i.aw = getelementptr inbounds nuw i8, ptr %i.au, i64 1
   store i8 0, ptr %i.aw, align 1, !tbaa !18
   %i.ax = call i32 @fclose(ptr noundef nonnull %i.d) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9

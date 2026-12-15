@@ -204,7 +204,7 @@ zend_string_init.exit508:                         ; preds = %bb.dh, %bb.di
   %i.si = getelementptr inbounds nuw i8, ptr %i.sf, i64 16
   store i64 %i.rx, ptr %i.si, align 8, !tbaa !40
   %i.sj = getelementptr inbounds nuw i8, ptr %i.sf, i64 24 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.sj, ptr nonnull align 16 %i.e, i64 range(i64 0, 4294967296) %i.rx, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.sj, ptr nonnull align 16 %i.e, i64 range(i64 0, 2147483648) %i.rx, i1 false)
   %i.sk = getelementptr inbounds nuw i8, ptr %i.sj, i64 %i.rx
   store i8 0, ptr %i.sk, align 1, !tbaa !12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #15
@@ -301,13 +301,14 @@ vector.early.exit:                                ; preds = %vector.body.interim
 
 .thread:                                          ; preds = %.preheader680.3, %.loopexit
   %.0402687 = phi i32 [ %i.th, %.loopexit ], [ 100, %.preheader680.3 ] ; 2 uses
-  %12 = add nsw i32 %.0402687, -1                 ; 2 uses
-  %13 = zext i32 %12 to i64
-  %i.ti = getelementptr inbounds nuw i8, ptr %i.b, i64 %13
+  %12 = zext nneg i32 %.0402687 to i64
+  %13 = getelementptr i8, ptr %i.b, i64 %12
+  %i.ti = getelementptr i8, ptr %13, i64 -1
   %i.tj = load i8, ptr %i.ti, align 1, !tbaa !12
   %i.tk = icmp eq i8 %i.tj, 47
-  %spec.select491 = select i1 %i.tk, i32 %12, i32 %.0402687
-  %i.tl = zext i32 %spec.select491 to i64
+  %14 = sext i1 %i.tk to i32
+  %spec.select491 = add nsw i32 %.0402687, %14
+  %i.tl = zext nneg i32 %spec.select491 to i64
   br label %bb.dk
 
 bb.dk:                                            ; preds = %.thread, %.loopexit
@@ -316,7 +317,7 @@ bb.dk:                                            ; preds = %.thread, %.loopexit
   %i.tn = and i16 %i.tm, 256
   %.not672 = icmp eq i16 %i.tn, 0
   %i.to = add nuw nsw i64 %.1403, 32
-  %i.tp = and i64 %i.to, 8589934584               ; 2 uses
+  %i.tp = and i64 %i.to, 4294967288               ; 2 uses
   br i1 %.not672, label %bb.dm, label %bb.dl
 
 bb.dl:                                            ; preds = %bb.dk
@@ -338,7 +339,7 @@ zend_string_init.exit:                            ; preds = %bb.dl, %bb.dm
   %i.tw = getelementptr inbounds nuw i8, ptr %i.tt, i64 16
   store i64 %.1403, ptr %i.tw, align 8, !tbaa !40
   %i.tx = getelementptr inbounds nuw i8, ptr %i.tt, i64 24 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.tx, ptr nonnull align 16 %i.b, i64 range(i64 0, 4294967296) %.1403, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.tx, ptr nonnull align 16 %i.b, i64 range(i64 0, 2147483648) %.1403, i1 false)
   %i.ty = getelementptr inbounds nuw i8, ptr %i.tx, i64 %.1403
   store i8 0, ptr %i.ty, align 1, !tbaa !12
   br label %bb.dn

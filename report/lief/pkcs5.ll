@@ -204,14 +204,13 @@ define internal fastcc i32 @pkcs5_pbkdf2_hmac(ptr noundef %0, ptr noundef %1, i6
 bb.a:
   %i.a = alloca [64 x i8], align 16               ; 25 uses
   %i.b = alloca [64 x i8], align 16               ; 28 uses
-  %i.c = alloca [4 x i8], align 4                 ; 12 uses
+  %i.c = alloca [4 x i8], align 4                 ; 15 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
   %i.d = load ptr, ptr %0, align 8, !tbaa !27
   %i.e = tail call zeroext i8 @mbedtls_md_get_size(ptr noundef %i.d) #7 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #7
   store i32 16777216, ptr %i.c, align 4
-  %8 = getelementptr inbounds nuw i8, ptr %i.c, i64 3 ; 4 uses
   %i.f = tail call i32 @mbedtls_md_hmac_starts(ptr noundef nonnull %0, ptr noundef %1, i64 noundef %2) #7 ; 2 uses
   %.not = icmp eq i32 %i.f, 0
   br i1 %.not, label %.preheader64, label %bb.t
@@ -225,9 +224,13 @@ bb.a:
   %i.h = icmp ugt i32 %5, 1
   %.not.i67 = icmp ult i8 %i.e, 8
   %i.i = zext i8 %i.e to i32                      ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %i.c, i64 2 ; 4 uses
-  %10 = getelementptr inbounds nuw i8, ptr %i.c, i64 1 ; 4 uses
-  br i1 %i.h, label %.lr.ph76.split.us.preheader, label %.lr.ph76.split
+  br i1 %i.h, label %.lr.ph76.split.us.preheader, label %.lr.ph77.split.preheader
+
+.lr.ph77.split.preheader:                         ; preds = %.lr.ph76
+  %8 = getelementptr inbounds nuw i8, ptr %i.c, i64 3 ; 2 uses
+  %9 = getelementptr inbounds nuw i8, ptr %i.c, i64 2 ; 2 uses
+  %10 = getelementptr inbounds nuw i8, ptr %i.c, i64 1 ; 2 uses
+  br label %.lr.ph76.split
 
 .lr.ph76.split.us.preheader:                      ; preds = %.lr.ph76
   %i.j = add nsw i64 %i.g, -8                     ; 2 uses
@@ -270,11 +273,14 @@ bb.a:
   %i.as = getelementptr inbounds nuw i8, ptr %i.a, i64 192
   %i.at = getelementptr inbounds nuw i8, ptr %i.a, i64 208
   %cmp.n144 = icmp eq i64 %i.l, %n.vec135
+  %11 = getelementptr inbounds nuw i8, ptr %i.c, i64 3 ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %i.c, i64 2 ; 2 uses
+  %13 = getelementptr inbounds nuw i8, ptr %i.c, i64 1 ; 2 uses
   br label %.lr.ph76.split.us
 
 .lr.ph76.split.us:                                ; preds = %.lr.ph76.split.us.preheader, %bb.k
-  %.075.us = phi ptr [ %12, %bb.k ], [ %7, %.lr.ph76.split.us.preheader ] ; 2 uses
-  %.04074.us = phi i32 [ %11, %bb.k ], [ %6, %.lr.ph76.split.us.preheader ] ; 2 uses
+  %.075.us = phi ptr [ %15, %bb.k ], [ %7, %.lr.ph76.split.us.preheader ] ; 2 uses
+  %.04074.us = phi i32 [ %14, %bb.k ], [ %6, %.lr.ph76.split.us.preheader ] ; 2 uses
   %i.au = call i32 @mbedtls_md_hmac_update(ptr noundef nonnull %0, ptr noundef %3, i64 noundef %4) #7 ; 2 uses
   %.not53.us = icmp eq i32 %i.au, 0
   br i1 %.not53.us, label %bb.b, label %.loopexit
@@ -345,16 +351,16 @@ mbedtls_xor.exit.us:                              ; preds = %.lr.ph70.us, %middl
   br i1 %exitcond96.not, label %._crit_edge.us, label %bb.e, !llvm.loop !21
 
 bb.h:                                             ; preds = %._crit_edge.us
-  %i.bn = load i8, ptr %9, align 2, !tbaa !30
+  %i.bn = load i8, ptr %12, align 2, !tbaa !30
   %i.bo = add i8 %i.bn, 1                         ; 2 uses
-  store i8 %i.bo, ptr %9, align 2, !tbaa !30
+  store i8 %i.bo, ptr %12, align 2, !tbaa !30
   %.not58.us.1 = icmp eq i8 %i.bo, 0
   br i1 %.not58.us.1, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %bb.h
-  %i.bp = load i8, ptr %10, align 1, !tbaa !30
+  %i.bp = load i8, ptr %13, align 1, !tbaa !30
   %i.bq = add i8 %i.bp, 1                         ; 2 uses
-  store i8 %i.bq, ptr %10, align 1, !tbaa !30
+  store i8 %i.bq, ptr %13, align 1, !tbaa !30
   %.not58.us.2 = icmp eq i8 %i.bq, 0
   br i1 %.not58.us.2, label %bb.j, label %bb.k
 
@@ -365,7 +371,9 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h, %._crit_edge.us
-  %.not52.us = icmp eq i32 %11, 0
+  %14 = sub i32 %.04074.us, %i.cz                 ; 2 uses
+  %15 = getelementptr inbounds nuw i8, ptr %.075.us, i64 %i.da
+  %.not52.us = icmp eq i32 %14, 0
   br i1 %.not52.us, label %.loopexit, label %.lr.ph76.split.us, !llvm.loop !22
 
 .preheader.us:                                    ; preds = %.lr.ph.us, %middle.block143, %.preheader63.us
@@ -537,17 +545,15 @@ middle.block143:                                  ; preds = %vector.body136.6, %
   %i.cz = call i32 @llvm.umin.i32(i32 %.04074.us, i32 %i.i) ; 2 uses
   %i.da = zext nneg i32 %i.cz to i64              ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.075.us, ptr nonnull align 16 %i.b, i64 %i.da, i1 false)
-  %11 = sub i32 %.04074.us, %i.cz                 ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %.075.us, i64 %i.da
-  %i.db = load i8, ptr %8, align 1, !tbaa !30
+  %i.db = load i8, ptr %11, align 1, !tbaa !30
   %i.dc = add i8 %i.db, 1                         ; 2 uses
-  store i8 %i.dc, ptr %8, align 1, !tbaa !30
+  store i8 %i.dc, ptr %11, align 1, !tbaa !30
   %.not58.us = icmp eq i8 %i.dc, 0
   br i1 %.not58.us, label %bb.h, label %bb.k
 
-.lr.ph76.split:                                   ; preds = %.lr.ph76, %bb.s
-  %.075 = phi ptr [ %14, %bb.s ], [ %7, %.lr.ph76 ] ; 2 uses
-  %.04074 = phi i32 [ %13, %bb.s ], [ %6, %.lr.ph76 ] ; 2 uses
+.lr.ph76.split:                                   ; preds = %.lr.ph77.split.preheader, %bb.s
+  %.075 = phi ptr [ %17, %bb.s ], [ %7, %.lr.ph77.split.preheader ] ; 2 uses
+  %.04074 = phi i32 [ %16, %bb.s ], [ %6, %.lr.ph77.split.preheader ] ; 2 uses
   %i.dd = call i32 @mbedtls_md_hmac_update(ptr noundef nonnull %0, ptr noundef %3, i64 noundef %4) #7 ; 2 uses
   %.not53 = icmp eq i32 %i.dd, 0
   br i1 %.not53, label %bb.l, label %.loopexit
@@ -572,8 +578,6 @@ bb.o:                                             ; preds = %bb.n
   %i.dh = call i32 @llvm.umin.i32(i32 %.04074, i32 %i.i) ; 2 uses
   %i.di = zext nneg i32 %i.dh to i64              ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.075, ptr nonnull align 16 %i.b, i64 %i.di, i1 false)
-  %13 = sub i32 %.04074, %i.dh                    ; 2 uses
-  %14 = getelementptr inbounds nuw i8, ptr %.075, i64 %i.di
   %i.dj = load i8, ptr %8, align 1, !tbaa !30
   %i.dk = add i8 %i.dj, 1                         ; 2 uses
   store i8 %i.dk, ptr %8, align 1, !tbaa !30
@@ -601,7 +605,9 @@ bb.r:                                             ; preds = %bb.q
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.r, %bb.q, %bb.p, %bb.o
-  %.not52 = icmp eq i32 %13, 0
+  %16 = sub i32 %.04074, %i.dh                    ; 2 uses
+  %17 = getelementptr inbounds nuw i8, ptr %.075, i64 %i.di
+  %.not52 = icmp eq i32 %16, 0
   br i1 %.not52, label %.loopexit, label %.lr.ph76.split, !llvm.loop !22
 
 .loopexit:                                        ; preds = %.lr.ph76.split, %bb.l, %bb.m, %bb.n, %bb.s, %.lr.ph76.split.us, %bb.b, %bb.c, %bb.d, %bb.k, %bb.g, %bb.f, %bb.e, %.preheader64

@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit361: ; preds = %bb
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.ch
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.ch ] ; 6 uses
-  %.096417 = phi i32 [ 0, %.lr.ph.preheader ], [ %.1, %bb.ch ] ; 4 uses
+  %.096417 = phi i32 [ 0, %.lr.ph.preheader ], [ %.1, %bb.ch ] ; 5 uses
   %i.ho = getelementptr inbounds nuw [16 x i8], ptr %i.hh, i64 %indvars.iv ; 3 uses
   %i.hp = load double, ptr %i.ho, align 8, !tbaa !161
   %i.hq = getelementptr inbounds nuw [24 x i8], ptr %i.hn, i64 %indvars.iv ; 3 uses
@@ -242,19 +242,20 @@ bb.cd:                                            ; preds = %.lr.ph
   br i1 %i.ir, label %bb.ch, label %bb.ce
 
 bb.ce:                                            ; preds = %bb.cd
-  %113 = sext i32 %.096417 to i64                 ; 3 uses
-  %114 = icmp sgt i64 %indvars.iv, %113
+  %113 = zext nneg i32 %.096417 to i64
+  %114 = icmp samesign ugt i64 %indvars.iv, %113
   br i1 %114, label %bb.cf, label %bb.cg
 
 bb.cf:                                            ; preds = %bb.ce
-  %i.is = getelementptr inbounds [16 x i8], ptr %i.hh, i64 %113
+  %115 = zext nneg i32 %.096417 to i64            ; 2 uses
+  %i.is = getelementptr inbounds nuw [16 x i8], ptr %i.hh, i64 %115
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.is, ptr noundef nonnull align 8 dereferenceable(16) %i.ho, i64 16, i1 false), !tbaa.struct !167
-  %i.it = getelementptr inbounds [16 x i8], ptr %i.hj, i64 %113
+  %i.it = getelementptr inbounds nuw [16 x i8], ptr %i.hj, i64 %115
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.it, ptr noundef nonnull align 8 dereferenceable(16) %i.id, i64 16, i1 false), !tbaa.struct !167
   br label %bb.cg
 
 bb.cg:                                            ; preds = %bb.cf, %bb.ce
-  %i.iu = add nsw i32 %.096417, 1
+  %i.iu = add nuw nsw i32 %.096417, 1
   br label %bb.ch
 
 bb.ch:                                            ; preds = %.lr.ph, %bb.cd, %bb.cg

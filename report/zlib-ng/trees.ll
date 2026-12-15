@@ -204,7 +204,7 @@ bb.bu:                                            ; preds = %bb.bt
   br label %build_bl_tree.exit
 
 build_bl_tree.exit:                               ; preds = %scan_tree.exit36.i, %bb.bg, %bb.bh, %bb.bi, %bb.bj, %bb.bk, %bb.bl, %bb.bm, %bb.bn, %bb.bo, %bb.bp, %bb.bq, %bb.br, %bb.bs, %bb.bt, %bb.bu
-  %.0.lcssa.i = phi i32 [ 18, %scan_tree.exit36.i ], [ 10, %bb.bn ], [ 17, %bb.bg ], [ %spec.select.i, %bb.bu ], [ 16, %bb.bh ], [ 8, %bb.bp ], [ 15, %bb.bi ], [ 4, %bb.bt ], [ 14, %bb.bj ], [ 9, %bb.bo ], [ 13, %bb.bk ], [ 5, %bb.bs ], [ 12, %bb.bl ], [ 7, %bb.bq ], [ 11, %bb.bm ], [ 6, %bb.br ] ; 4 uses
+  %.0.lcssa.i = phi i32 [ 18, %scan_tree.exit36.i ], [ 10, %bb.bn ], [ 17, %bb.bg ], [ %spec.select.i, %bb.bu ], [ 16, %bb.bh ], [ 8, %bb.bp ], [ 15, %bb.bi ], [ 4, %bb.bt ], [ 14, %bb.bj ], [ 9, %bb.bo ], [ 13, %bb.bk ], [ 5, %bb.bs ], [ 12, %bb.bl ], [ 7, %bb.bq ], [ 11, %bb.bm ], [ 6, %bb.br ] ; 2 uses
   %narrow.i = mul nuw nsw i32 %.0.lcssa.i, 3
   %narrow42.i = add nuw nsw i32 %narrow.i, 17
   %i.gf = zext nneg i32 %narrow42.i to i64
@@ -378,7 +378,7 @@ zng_tr_emit_tree.exit52:                          ; preds = %bb.cf, %bb.ch, %bb.
   store i64 %.0.i51, ptr %i.in, align 8, !tbaa !22
   %i.ju = load i32, ptr %i.bz, align 16, !tbaa !49 ; 2 uses
   %i.jv = load i32, ptr %i.dm, align 8, !tbaa !50 ; 3 uses
-  %i.jw = add nuw nsw i32 %.0.lcssa.i, 1
+  %i.jw = add nuw nsw i32 %.0.lcssa.i, 1          ; 2 uses
   %i.jx = sext i32 %i.ju to i64
   %i.jy = add nsw i64 %i.jx, -256                 ; 4 uses
   %i.jz = add nsw i32 %.030.i50, 5                ; 2 uses
@@ -476,8 +476,8 @@ bb.cp:                                            ; preds = %bb.co
 bb.cq:                                            ; preds = %bb.cp, %bb.cn
   %.1111.i = phi i32 [ %i.lg, %bb.cn ], [ %i.ma, %bb.cp ] ; 7 uses
   %.1.i = phi i64 [ %i.lk, %bb.cn ], [ %i.lz, %bb.cp ] ; 3 uses
-  %i.mb = zext nneg i32 %.0.lcssa.i to i64
-  %i.mc = add nsw i64 %i.mb, -3                   ; 4 uses
+  %i.mb = zext nneg i32 %i.jw to i64              ; 4 uses
+  %i.mc = add nsw i64 %i.mb, -4                   ; 4 uses
   %i.md = add nsw i32 %.1111.i, 4                 ; 2 uses
   %i.me = or i32 %i.md, %.1111.i
   %or.cond5.i = icmp ult i32 %i.me, 64
@@ -494,11 +494,12 @@ bb.cq:                                            ; preds = %bb.cp, %bb.cn
   %i.ml = load i32, ptr %i.mh, align 4, !tbaa !29
   %i.mm = add i32 %i.ml, 8
   store i32 %i.mm, ptr %i.mh, align 4, !tbaa !29
-  %i.mn = zext nneg i32 %.0.lcssa.i to i64
-  %i.mo = add nsw i64 %i.mn, -3
+  %i.mn = zext nneg i32 %i.jw to i64              ; 2 uses
+  %i.mo = add nsw i64 %i.mn, -4
   br label %bb.cr
 
 bb.cr:                                            ; preds = %.thread140.i, %bb.cq
+  %.pre.pre-phi.i = phi i64 [ %i.mn, %.thread140.i ], [ %i.mb, %bb.cq ]
   %i.mp = phi i32 [ 9, %.thread140.i ], [ %i.md, %bb.cq ]
   %i.mq = phi i64 [ %i.mo, %.thread140.i ], [ %i.mc, %bb.cq ]
   %.1150.i = phi i64 [ %i.ku, %.thread140.i ], [ %.1.i, %bb.cq ]
@@ -545,12 +546,12 @@ bb.cu:                                            ; preds = %bb.cs
   %i.nr = add nsw i32 %.1111.i, -60
   br label %.lr.ph.i
 
-.lr.ph.i:                                         ; preds = %bb.cr, %bb.ct, %bb.cu
-  %.2112.i = phi i32 [ %i.mp, %bb.cr ], [ 4, %bb.ct ], [ %i.nr, %bb.cu ]
-  %.2.i = phi i64 [ %i.mt, %bb.cr ], [ %i.mc, %bb.ct ], [ %i.nq, %bb.cu ]
+.lr.ph.i:                                         ; preds = %bb.cu, %bb.ct, %bb.cr
+  %wide.trip.count.pre-phi.i = phi i64 [ %i.mb, %bb.ct ], [ %i.mb, %bb.cu ], [ %.pre.pre-phi.i, %bb.cr ]
+  %.2112.i = phi i32 [ 4, %bb.ct ], [ %i.nr, %bb.cu ], [ %i.mp, %bb.cr ]
+  %.2.i = phi i64 [ %i.mc, %bb.ct ], [ %i.nq, %bb.cu ], [ %i.mt, %bb.cr ]
   %i.ns = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.nt = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 6 uses
-  %wide.trip.count.i = zext nneg i32 %i.jw to i64
   br label %bb.cv
 
 bb.cv:                                            ; preds = %bb.da, %.lr.ph.i
@@ -612,7 +613,7 @@ bb.da:                                            ; preds = %bb.cz, %bb.cy, %bb.
   %.4114.i = phi i32 [ %i.ob, %bb.cw ], [ 3, %bb.cy ], [ %i.oz, %bb.cz ] ; 2 uses
   %.4.i = phi i64 [ %i.of, %bb.cw ], [ %i.oa, %bb.cy ], [ %i.oy, %bb.cz ] ; 2 uses
   %indvars.iv.next.i57 = add nuw nsw i64 %indvars.iv.i56, 1 ; 2 uses
-  %exitcond.not.i58 = icmp eq i64 %indvars.iv.next.i57, %wide.trip.count.i
+  %exitcond.not.i58 = icmp eq i64 %indvars.iv.next.i57, %wide.trip.count.pre-phi.i
   br i1 %exitcond.not.i58, label %send_all_trees.exit, label %bb.cv, !llvm.loop !42
 
 send_all_trees.exit:                              ; preds = %bb.da
@@ -926,10 +927,10 @@ bb.e:                                             ; preds = %.lr.ph141, %bb.g
   %i.ac = sext i32 %i.ab to i64
   %i.ad = getelementptr inbounds [4 x i8], ptr %i.b, i64 %i.ac
   store i32 %spec.select102, ptr %i.ad, align 4, !tbaa !32
-  %2 = sext i32 %spec.select102 to i64            ; 3 uses
-  %i.ae = getelementptr inbounds [4 x i8], ptr %i.c, i64 %2
+  %2 = zext nneg i32 %spec.select102 to i64       ; 3 uses
+  %i.ae = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %2
   store i16 1, ptr %i.ae, align 2, !tbaa !24
-  %i.af = getelementptr inbounds i8, ptr %i.a, i64 %2
+  %i.af = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   store i8 0, ptr %i.af, align 1, !tbaa !24
   %i.ag = load i64, ptr %i.n, align 8, !tbaa !31
   %i.ah = add i64 %i.ag, -1
@@ -937,7 +938,7 @@ bb.e:                                             ; preds = %.lr.ph141, %bb.g
   br i1 %.not100, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.ai = getelementptr inbounds [4 x i8], ptr %i.f, i64 %2
+  %i.ai = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %2
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 2
   %i.ak = load i16, ptr %i.aj, align 2, !tbaa !24
   %i.al = zext i16 %i.ak to i64
@@ -1340,7 +1341,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.aw
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 2
   %i.u = load i16, ptr %i.t, align 2, !tbaa !24   ; 2 uses
   %i.v = zext i16 %i.u to i32                     ; 2 uses
-  %i.w = add nsw i32 %.0248279, 1                 ; 5 uses
+  %i.w = add nuw nsw i32 %.0248279, 1             ; 5 uses
   %i.x = icmp slt i32 %i.w, %.1246280
   %i.y = icmp eq i32 %.0252278, %i.v              ; 3 uses
   %or.cond273 = select i1 %i.x, i1 %i.y, i1 false
@@ -1530,7 +1531,7 @@ bb.u:                                             ; preds = %bb.s
 bb.v:                                             ; preds = %bb.t, %bb.u, %bb.r
   %.5234 = phi i32 [ %i.cr, %bb.r ], [ %i.cq, %bb.t ], [ %i.dp, %bb.u ] ; 7 uses
   %.5 = phi i64 [ %i.cv, %bb.r ], [ %i.co, %bb.t ], [ %i.do, %bb.u ] ; 3 uses
-  %3 = sext i32 %.2250 to i64
+  %3 = zext nneg i32 %.2250 to i64
   %i.dq = add nsw i64 %3, -3                      ; 4 uses
   %i.dr = add nsw i32 %.5234, 2                   ; 2 uses
   %i.ds = or i32 %i.dr, %.5234
@@ -1632,7 +1633,7 @@ bb.af:                                            ; preds = %bb.ad
 bb.ag:                                            ; preds = %bb.ae, %bb.af, %bb.ac
   %.7236 = phi i32 [ %i.ev, %bb.ac ], [ %i.eu, %bb.ae ], [ %i.ft, %bb.af ] ; 7 uses
   %.7 = phi i64 [ %i.ez, %bb.ac ], [ %i.es, %bb.ae ], [ %i.fs, %bb.af ] ; 3 uses
-  %4 = sext i32 %.0248279 to i64
+  %4 = zext nneg i32 %.0248279 to i64
   %i.fu = add nsw i64 %4, -2                      ; 4 uses
   %i.fv = add nsw i32 %.7236, 3                   ; 2 uses
   %i.fw = or i32 %i.fv, %.7236

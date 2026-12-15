@@ -205,9 +205,17 @@ ssl_free_buffered_record.exit:                    ; preds = %bb.a, %bb.b, %bb.c
   %i.l = load i64, ptr %i.k, align 8, !tbaa !113
   %i.m = sub i64 32768, %i.l
   %.not = icmp ugt i64 %1, %i.m
-  br i1 %.not, label %bb.e, label %.loopexit
+  br i1 %.not, label %.preheader.preheader, label %.loopexit
 
-.critedge33:                                      ; preds = %bb.e, %ssl_buffering_free_slot.exit
+.preheader.preheader:                             ; preds = %ssl_free_buffered_record.exit
+  %.val13 = load ptr, ptr %i.a, align 8, !tbaa !66 ; 4 uses
+  %2 = getelementptr inbounds nuw i8, ptr %.val13, i64 1312 ; 2 uses
+  %3 = load i8, ptr %2, align 8
+  %4 = and i8 %3, 1
+  %.not.i14 = icmp eq i8 %4, 0
+  br i1 %.not.i14, label %.critedge33, label %ssl_buffering_free_slot.exit
+
+.critedge33:                                      ; preds = %.preheader.preheader, %ssl_buffering_free_slot.exit
   %.val13.1 = load ptr, ptr %i.a, align 8, !tbaa !66 ; 4 uses
   %i.n = getelementptr inbounds nuw i8, ptr %.val13.1, i64 1288 ; 2 uses
   %i.o = load i8, ptr %i.n, align 8
@@ -261,7 +269,7 @@ ssl_buffering_free_slot.exit.2:                   ; preds = %.critedge
   %i.ak = load i8, ptr %i.aj, align 8
   %i.al = and i8 %i.ak, 1
   %.not.i14.3 = icmp eq i8 %i.al, 0
-  br i1 %.not.i14.3, label %.loopexit, label %bb.d
+  br i1 %.not.i14.3, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %.critedge32
   %i.am = getelementptr inbounds nuw i8, ptr %.val13.3, i64 1224 ; 2 uses
@@ -277,18 +285,12 @@ bb.d:                                             ; preds = %.critedge32
   %.pre21 = load i64, ptr %i.k, align 8, !tbaa !113
   %.pre27 = sub i64 32768, %.pre21
   %i.at = icmp ugt i64 %1, %.pre27
-  %2 = sext i1 %i.at to i32
+  br i1 %i.at, label %bb.e, label %.loopexit
+
+bb.e:                                             ; preds = %.critedge32, %bb.d
   br label %.loopexit
 
-bb.e:                                             ; preds = %ssl_free_buffered_record.exit
-  %.val13 = load ptr, ptr %i.a, align 8, !tbaa !66 ; 4 uses
-  %3 = getelementptr inbounds nuw i8, ptr %.val13, i64 1312 ; 2 uses
-  %4 = load i8, ptr %3, align 8
-  %5 = and i8 %4, 1
-  %.not.i14 = icmp eq i8 %5, 0
-  br i1 %.not.i14, label %.critedge33, label %ssl_buffering_free_slot.exit
-
-ssl_buffering_free_slot.exit:                     ; preds = %bb.e
+ssl_buffering_free_slot.exit:                     ; preds = %.preheader.preheader
   %i.au = getelementptr inbounds nuw i8, ptr %.val13, i64 1224 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %.val13, i64 1328
   %i.aw = load i64, ptr %i.av, align 8, !tbaa !115 ; 2 uses
@@ -298,14 +300,14 @@ ssl_buffering_free_slot.exit:                     ; preds = %bb.e
   %i.az = getelementptr inbounds nuw i8, ptr %.val13, i64 1320
   %i.ba = load ptr, ptr %i.az, align 8, !tbaa !116
   tail call void @mbedtls_zeroize_and_free(ptr noundef %i.ba, i64 noundef %i.aw) #19
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false)
   %.pre = load i64, ptr %i.k, align 8, !tbaa !113
   %.pre22 = sub i64 32768, %.pre
   %i.bb = icmp ugt i64 %1, %.pre22
   br i1 %i.bb, label %.critedge33, label %.loopexit
 
-.loopexit:                                        ; preds = %.critedge32, %bb.d, %ssl_buffering_free_slot.exit, %ssl_buffering_free_slot.exit.1, %ssl_buffering_free_slot.exit.2, %ssl_free_buffered_record.exit
-  %.010 = phi i32 [ 0, %ssl_free_buffered_record.exit ], [ 0, %ssl_buffering_free_slot.exit ], [ 0, %ssl_buffering_free_slot.exit.2 ], [ 0, %ssl_buffering_free_slot.exit.1 ], [ -1, %.critedge32 ], [ %2, %bb.d ]
+.loopexit:                                        ; preds = %ssl_buffering_free_slot.exit, %ssl_buffering_free_slot.exit.1, %ssl_buffering_free_slot.exit.2, %bb.d, %bb.e, %ssl_free_buffered_record.exit
+  %.010 = phi i32 [ 0, %ssl_free_buffered_record.exit ], [ 0, %ssl_buffering_free_slot.exit ], [ -1, %bb.e ], [ 0, %ssl_buffering_free_slot.exit.1 ], [ 0, %bb.d ], [ 0, %ssl_buffering_free_slot.exit.2 ]
   ret i32 %.010
 }
 

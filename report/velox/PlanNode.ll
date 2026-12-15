@@ -205,7 +205,7 @@ _ZNSt6vectorISt10shared_ptrIKN8facebook5velox4TypeEESaIS5_EE12emplace_backIJRKS5
   br i1 %i.eu, label %_ZNKRSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE5valueEv.exit, label %bb.bs
 
 bb.ad:                                            ; preds = %.lr.ph162, %_ZNSt6vectorISt10shared_ptrIKN8facebook5velox4TypeEESaIS5_EE12emplace_backIJRKS5_EEERS5_DpOT_.exit57
-  %.0160 = phi i32 [ 0, %.lr.ph162 ], [ %.1, %_ZNSt6vectorISt10shared_ptrIKN8facebook5velox4TypeEESaIS5_EE12emplace_backIJRKS5_EEERS5_DpOT_.exit57 ] ; 4 uses
+  %.0160 = phi i32 [ 0, %.lr.ph162 ], [ %.1, %_ZNSt6vectorISt10shared_ptrIKN8facebook5velox4TypeEESaIS5_EE12emplace_backIJRKS5_EEERS5_DpOT_.exit57 ] ; 5 uses
   %.sroa.0143.0159 = phi ptr [ %i.dv, %.lr.ph162 ], [ %i.ic, %_ZNSt6vectorISt10shared_ptrIKN8facebook5velox4TypeEESaIS5_EE12emplace_backIJRKS5_EEERS5_DpOT_.exit57 ] ; 3 uses
   %i.ev = load ptr, ptr %.sroa.0143.0159, align 8, !tbaa !1385
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ev, i64 16
@@ -218,8 +218,8 @@ bb.ad:                                            ; preds = %.lr.ph162, %_ZNSt6v
   ]
 
 bb.ae:                                            ; preds = %bb.ad
-  %i.fa = add nsw i32 %.0160, 1                   ; 4 uses
-  %20 = sext i32 %.0160 to i64
+  %i.fa = add nuw nsw i32 %.0160, 1               ; 4 uses
+  %20 = zext nneg i32 %.0160 to i64
   %i.fb = load ptr, ptr %i.aj, align 8, !tbaa !1361
   %i.fc = getelementptr inbounds nuw [32 x i8], ptr %i.fb, i64 %20
   %i.fd = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12emplace_backIJRKS5_EEERS5_DpOT_(ptr noundef nonnull align 8 dereferenceable(24) %11, ptr noundef nonnull align 8 dereferenceable(32) %i.fc)
@@ -282,7 +282,7 @@ bb.al:                                            ; preds = %bb.ad
   br i1 %i.fv, label %.invoke, label %_ZNK8facebook5velox4Type5asMapEv.exit
 
 _ZNK8facebook5velox4Type5asMapEv.exit:            ; preds = %bb.al
-  %21 = sext i32 %.0160 to i64                    ; 2 uses
+  %21 = zext nneg i32 %.0160 to i64
   %i.fw = load ptr, ptr %i.aj, align 8, !tbaa !1361
   %i.fx = getelementptr inbounds nuw [32 x i8], ptr %i.fw, i64 %21
   %i.fy = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12emplace_backIJRKS5_EEERS5_DpOT_(ptr noundef nonnull align 8 dereferenceable(24) %11, ptr noundef nonnull align 8 dereferenceable(32) %i.fx)
@@ -331,10 +331,11 @@ bb.ar:                                            ; preds = %bb.am
           to label %_ZNSt6vectorISt10shared_ptrIKN8facebook5velox4TypeEESaIS5_EE12emplace_backIJRKS5_EEERS5_DpOT_.exit66 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZNSt6vectorISt10shared_ptrIKN8facebook5velox4TypeEESaIS5_EE12emplace_backIJRKS5_EEERS5_DpOT_.exit66: ; preds = %bb.ar, %_ZSt12construct_atISt10shared_ptrIKN8facebook5velox4TypeEEJRKS5_EEDTgsnwcvPvLi0E_T_pispclsr3stdE7declvalIT0_EEEEPS9_DpOSA_.exit.i62
-  %i.gm = add nsw i32 %.0160, 2                   ; 4 uses
+  %i.gm = add nuw nsw i32 %.0160, 2               ; 4 uses
   %i.gn = load ptr, ptr %i.aj, align 8, !tbaa !1361
-  %i.go = getelementptr [32 x i8], ptr %i.gn, i64 %21
-  %i.gp = getelementptr i8, ptr %i.go, i64 32
+  %22 = zext nneg i32 %.0160 to i64
+  %i.go = getelementptr inbounds nuw [32 x i8], ptr %i.gn, i64 %22
+  %i.gp = getelementptr inbounds nuw i8, ptr %i.go, i64 32
   %i.gq = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12emplace_backIJRKS5_EEERS5_DpOT_(ptr noundef nonnull align 8 dereferenceable(24) %11, ptr noundef nonnull align 8 dereferenceable(32) %i.gp)
           to label %bb.as unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 

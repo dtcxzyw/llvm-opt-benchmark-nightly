@@ -205,8 +205,8 @@ thread-pre-split253:                              ; preds = %bb.ag, %bb.af
   %i.ds = lshr i64 %i.dp, %i.dr
   %i.dt = trunc i64 %i.ds to i8
   %i.du = and i8 %i.dt, 15                        ; 2 uses
-  %i.dv = add nsw i32 %.0207263, 1                ; 2 uses
-  %2 = sext i32 %.0207263 to i64                  ; 2 uses
+  %i.dv = add nuw nsw i32 %.0207263, 1            ; 2 uses
+  %2 = zext i32 %.0207263 to i64                  ; 2 uses
   %i.dw = getelementptr i8, ptr %i.a, i64 %2      ; 2 uses
   store i8 %i.du, ptr %i.dw, align 1, !tbaa !37
   store i32 %i.dq, ptr %i.v, align 8, !tbaa !139
@@ -252,15 +252,16 @@ bb.aj:                                            ; preds = %bb.ai, %bb.ah
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
   %indvars.iv = phi i64 [ %2, %.lr.ph.preheader ], [ %indvars.iv.next, %.lr.ph ] ; 2 uses
   %.0205262 = phi i32 [ 0, %.lr.ph.preheader ], [ %i.eo, %.lr.ph ]
-  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.eo = add nuw nsw i32 %.0205262, 1            ; 2 uses
   %i.ep = icmp samesign ult i32 %i.eo, %i.ei
-  %i.eq = icmp slt i64 %indvars.iv, 19
+  %3 = trunc nuw i64 %indvars.iv to i32
+  %i.eq = icmp slt i32 %3, 19
   %i.er = and i1 %i.ep, %i.eq
   br i1 %i.er, label %.lr.ph, label %.loopexit259.loopexit, !llvm.loop !226
 
 .loopexit259.loopexit:                            ; preds = %.lr.ph
-  %i.es = trunc nsw i64 %indvars.iv.next to i32
+  %i.es = trunc nuw i64 %indvars.iv.next to i32
   br label %.loopexit259
 
 .loopexit259:                                     ; preds = %.loopexit259.loopexit, %bb.aj, %thread-pre-split253
@@ -307,14 +308,14 @@ bb.ao:                                            ; preds = %bb.am
   br i1 %i.ff, label %bb.ap, label %bb.aq
 
 bb.ap:                                            ; preds = %bb.ao
-  %3 = sext i32 %.3272 to i64
-  %i.fg = getelementptr inbounds i8, ptr %i.ew, i64 %3 ; 2 uses
+  %4 = zext nneg i32 %.3272 to i64
+  %i.fg = getelementptr inbounds nuw i8, ptr %i.ew, i64 %4 ; 2 uses
   %i.fh = load i8, ptr %i.fg, align 1, !tbaa !37
   %i.fi = trunc nuw nsw i32 %i.fa to i8
   %i.fj = add i8 %i.fh, %i.fi
   %i.fk = and i8 %i.fj, 15
   store i8 %i.fk, ptr %i.fg, align 1, !tbaa !37
-  %i.fl = add nsw i32 %.3272, 1
+  %i.fl = add nuw nsw i32 %.3272, 1
   br label %.loopexit
 
 bb.aq:                                            ; preds = %bb.ao
@@ -398,7 +399,7 @@ bb.ba:                                            ; preds = %bb.az, %bb.aw
   %.1206269 = phi i32 [ 0, %.lr.ph270.preheader ], [ %i.gl, %.lr.ph270 ]
   %i.gk = getelementptr i8, ptr %i.ew, i64 %indvars.iv287
   store i8 %load_initial, ptr %i.gk, align 1, !tbaa !37
-  %indvars.iv.next288 = add nsw i64 %indvars.iv287, 1 ; 2 uses
+  %indvars.iv.next288 = add nuw nsw i64 %indvars.iv287, 1 ; 2 uses
   %i.gl = add nuw nsw i32 %.1206269, 1            ; 2 uses
   %i.gm = icmp samesign ult i32 %i.gl, %i.gh
   %i.gn = icmp slt i64 %indvars.iv287, 403
@@ -455,8 +456,8 @@ bb.bh:                                            ; preds = %bb.bg, %bb.bf
   %i.he = and i32 %.sink332, %i.hd
   %i.hf = add nuw nsw i32 %i.he, %.sink330        ; 2 uses
   store i32 %.sink336, ptr %i.v, align 8, !tbaa !139
-  %4 = sext i32 %.3272 to i64                     ; 2 uses
-  %scevgep278 = getelementptr i8, ptr %i.ew, i64 %4
+  %5 = zext i32 %.3272 to i64                     ; 2 uses
+  %scevgep278 = getelementptr i8, ptr %i.ew, i64 %5
   %i.hg = add nsw i32 %i.hf, -1
   %i.hh = sub i32 403, %.3272
   %i.hi = tail call i32 @llvm.umin.i32(i32 %i.hg, i32 %i.hh)
@@ -466,12 +467,13 @@ bb.bh:                                            ; preds = %bb.bg, %bb.bf
   br label %.lr.ph266
 
 .lr.ph266:                                        ; preds = %.lr.ph266.preheader, %.lr.ph266
-  %indvars.iv280 = phi i64 [ %4, %.lr.ph266.preheader ], [ %indvars.iv.next281, %.lr.ph266 ] ; 2 uses
+  %indvars.iv280 = phi i64 [ %5, %.lr.ph266.preheader ], [ %indvars.iv.next281, %.lr.ph266 ] ; 2 uses
   %.2265 = phi i32 [ 0, %.lr.ph266.preheader ], [ %i.hk, %.lr.ph266 ]
-  %indvars.iv.next281 = add nsw i64 %indvars.iv280, 1 ; 2 uses
+  %indvars.iv.next281 = add nuw nsw i64 %indvars.iv280, 1 ; 2 uses
   %i.hk = add nuw nsw i32 %.2265, 1               ; 2 uses
   %i.hl = icmp samesign ult i32 %i.hk, %i.hf
-  %i.hm = icmp slt i64 %indvars.iv280, 403
+  %6 = trunc nuw i64 %indvars.iv280 to i32
+  %i.hm = icmp slt i32 %6, 403
   %i.hn = and i1 %i.hl, %i.hm
   br i1 %i.hn, label %.lr.ph266, label %.loopexit.loopexit273, !llvm.loop !229
 
@@ -480,7 +482,7 @@ bb.bh:                                            ; preds = %bb.bg, %bb.bf
   br label %.loopexit
 
 .loopexit.loopexit273:                            ; preds = %.lr.ph266
-  %i.hp = trunc nsw i64 %indvars.iv.next281 to i32
+  %i.hp = trunc nuw i64 %indvars.iv.next281 to i32
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit273, %.loopexit.loopexit, %bb.ap
@@ -883,10 +885,10 @@ bb.i:                                             ; preds = %.sink.split.i, %bb.
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %.preheader.split.us.i
-  %.1.us.i = phi i32 [ %i.ap, %bb.i ], [ %.044.us.i, %.preheader.split.us.i ]
-  %i.aq = add i32 %.1.us.i, 1                     ; 2 uses
-  %.not.us.i = icmp ugt i32 %i.aq, %i.x
-  br i1 %.not.us.i, label %.split.us.i, label %.preheader.split.us.i, !llvm.loop !269
+  %.1.us.i = phi i32 [ %i.ap, %bb.i ], [ %.044.us.i, %.preheader.split.us.i ] ; 2 uses
+  %i.aq = add nuw i32 %.1.us.i, 1
+  %.not.us.not.i = icmp ult i32 %.1.us.i, %i.x
+  br i1 %.not.us.not.i, label %.preheader.split.us.i, label %.split.us.i, !llvm.loop !269
 
 .split.us.i:                                      ; preds = %bb.j
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 68
@@ -952,10 +954,10 @@ bb.p:                                             ; preds = %.sink.split52.i, %b
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %.preheader.split.i
-  %.1.i = phi i32 [ %i.bo, %bb.p ], [ %.044.i, %.preheader.split.i ]
-  %i.bp = add i32 %.1.i, 1                        ; 2 uses
-  %.not.i22 = icmp ugt i32 %i.bp, %i.aw
-  br i1 %.not.i22, label %.split.us.i23, label %.preheader.split.i, !llvm.loop !269
+  %.1.i = phi i32 [ %i.bo, %bb.p ], [ %.044.i, %.preheader.split.i ] ; 2 uses
+  %i.bp = add nuw i32 %.1.i, 1
+  %.not.not.i = icmp ult i32 %.1.i, %i.aw
+  br i1 %.not.not.i, label %.preheader.split.i, label %.split.us.i23, !llvm.loop !269
 
 .split.us.i23:                                    ; preds = %bb.q
   %i.bq = getelementptr inbounds nuw i8, ptr %1, i64 68
@@ -1264,34 +1266,34 @@ bb.ah:                                            ; preds = %._crit_edge.i31, %.
   %i.hi = sub i8 %i.hg, %i.gr                     ; 4 uses
   %i.hj = shl nsw i32 %i.hh, 3                    ; 7 uses
   %i.hk = tail call i32 @llvm.abs.i32(i32 %i.hj, i1 true)
-  %i.hl = add nsw i32 %i.hk, %i.gj                ; 4 uses
+  %i.hl = add nuw nsw i32 %i.hk, %i.gj            ; 4 uses
   store i32 %i.hl, ptr %i.ft, align 4, !tbaa !131
   %i.hm = sext i8 %i.gd to i32                    ; 2 uses
   %i.hn = sub nsw i32 %i.hj, %i.hm
   %i.ho = tail call i32 @llvm.abs.i32(i32 %i.hn, i1 true)
-  %i.hp = add nsw i32 %i.ho, %i.gk                ; 4 uses
+  %i.hp = add nuw nsw i32 %i.ho, %i.gk            ; 4 uses
   store i32 %i.hp, ptr %i.fu, align 4, !tbaa !131
   %i.hq = add nsw i32 %i.hj, %i.hm
   %i.hr = tail call i32 @llvm.abs.i32(i32 %i.hq, i1 true)
-  %i.hs = add nsw i32 %i.hr, %i.gl                ; 3 uses
+  %i.hs = add nuw nsw i32 %i.hr, %i.gl            ; 3 uses
   store i32 %i.hs, ptr %i.fv, align 4, !tbaa !131
   %i.ht = sext i16 %i.gt to i32                   ; 2 uses
   %i.hu = sub nsw i32 %i.hj, %i.ht
   %i.hv = tail call i32 @llvm.abs.i32(i32 %i.hu, i1 true)
-  %i.hw = add nsw i32 %i.hv, %i.gm                ; 3 uses
+  %i.hw = add nuw nsw i32 %i.hv, %i.gm            ; 3 uses
   store i32 %i.hw, ptr %i.fw, align 4, !tbaa !131
   %i.hx = add nsw i32 %i.hj, %i.ht
   %i.hy = tail call i32 @llvm.abs.i32(i32 %i.hx, i1 true)
-  %i.hz = add nsw i32 %i.hy, %i.gn                ; 3 uses
+  %i.hz = add nuw nsw i32 %i.hy, %i.gn            ; 3 uses
   store i32 %i.hz, ptr %i.fx, align 4, !tbaa !131
   %i.ia = sext i16 %i.gc to i32                   ; 2 uses
   %i.ib = sub nsw i32 %i.hj, %i.ia
   %i.ic = tail call i32 @llvm.abs.i32(i32 %i.ib, i1 true)
-  %i.id = add nsw i32 %i.ic, %i.go                ; 3 uses
+  %i.id = add nuw nsw i32 %i.ic, %i.go            ; 3 uses
   store i32 %i.id, ptr %i.fy, align 4, !tbaa !131
   %i.ie = add nsw i32 %i.hj, %i.ia
   %i.if = tail call i32 @llvm.abs.i32(i32 %i.ie, i1 true)
-  %i.ig = add nsw i32 %i.if, %i.gp                ; 3 uses
+  %i.ig = add nuw nsw i32 %i.if, %i.gp            ; 3 uses
   store i32 %i.ig, ptr %i.fz, align 4, !tbaa !131
   %i.ih = sub i8 %i.hi, %i.gf                     ; 2 uses
   store i8 %i.ih, ptr %i.fp, align 2, !tbaa !276

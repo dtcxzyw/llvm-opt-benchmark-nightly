@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.b, %bb.a, %bb.c
 declare i32 @Kit_TruthIsop2(ptr noundef, ptr noundef, i32 noundef, ptr noundef, i32 noundef, i32 noundef) local_unnamed_addr #9
 
 ; Function Attrs: nofree nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define range(i32 -2147483646, -2147483648) i32 @Kit_GraphLeafDepth_rec(ptr noundef %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #10 {
+define range(i32 -100, -2147483648) i32 @Kit_GraphLeafDepth_rec(ptr noundef %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #10 {
 bb.a:
   %i.a = icmp eq ptr %1, %2
   br i1 %i.a, label %common.ret28, label %bb.b
@@ -248,7 +248,7 @@ Kit_GraphNodeFanin1.exit:                         ; preds = %bb.b
 }
 
 ; Function Attrs: nofree nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define range(i32 -2147483646, -2147483648) i32 @Kit_GraphLevelNum_rec(ptr noundef %0, ptr noundef %1) local_unnamed_addr #10 {
+define range(i32 0, -2147483648) i32 @Kit_GraphLevelNum_rec(ptr noundef %0, ptr noundef %1) local_unnamed_addr #10 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 4
   %.val = load i32, ptr %i.a, align 4, !tbaa !14
@@ -280,8 +280,8 @@ Kit_GraphNodeFanin1.exit:                         ; preds = %bb.a
   %i.r = zext nneg i32 %i.q to i64
   %i.s = getelementptr inbounds nuw [24 x i8], ptr %.val12, i64 %i.r
   %i.t = tail call i32 @Kit_GraphLevelNum_rec(ptr noundef nonnull %0, ptr noundef %i.s)
-  %i.u = tail call i32 @llvm.smax.i32(i32 %i.m, i32 %i.t)
-  %i.v = add nsw i32 %i.u, 1
+  %i.u = tail call i32 @llvm.umax.i32(i32 %i.m, i32 %i.t)
+  %i.v = add nuw nsw i32 %i.u, 1
   br label %common.ret18
 }
 
@@ -674,6 +674,9 @@ declare noundef i32 @vfprintf(ptr noundef captures(none), ptr noundef readonly c
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #19
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #19
 
 attributes #0 = { mustprogress nofree nounwind willreturn memory(write, argmem: none, inaccessiblemem: readwrite, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
