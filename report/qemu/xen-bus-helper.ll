@@ -1,8 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/qemu/original/xen-bus-helper?download=true
 inline.NumInlined: 17
 inline.NumDeleted: 12
-loop-unroll.NumCompletelyUnrolled: 1
-loop-unroll.NumUnrolled: 1
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -47,9 +45,8 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.23 = private unnamed_addr constant [20 x i8] c"xs_node_read %s %s\0A\00", align 1
 @_TRACE_XS_NODE_WATCH_DSTATE = external local_unnamed_addr global i16, align 2
 @.str.24 = private unnamed_addr constant [18 x i8] c"xs_node_watch %s\0A\00", align 1
-@switch.table.xs_strstate = private unnamed_addr constant [9 x ptr] [ptr @xs_state, ptr getelementptr inbounds nuw (i8, ptr @xs_state, i64 16), ptr getelementptr inbounds nuw (i8, ptr @xs_state, i64 32), ptr getelementptr inbounds nuw (i8, ptr @xs_state, i64 48), ptr getelementptr inbounds nuw (i8, ptr @xs_state, i64 64), ptr getelementptr inbounds nuw (i8, ptr @xs_state, i64 80), ptr getelementptr inbounds nuw (i8, ptr @xs_state, i64 96), ptr getelementptr inbounds nuw (i8, ptr @xs_state, i64 112), ptr getelementptr inbounds nuw (i8, ptr @xs_state, i64 128)], align 8
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
+; Function Attrs: mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(none) uwtable
 define dso_local ptr @xs_strstate(i32 noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = icmp ult i32 %0, 9
@@ -57,9 +54,8 @@ bb.a:
 
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %0 to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.xs_strstate, i64 %i.b
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  %i.c = getelementptr inbounds nuw i8, ptr %switch.load, i64 8
+  %1 = getelementptr inbounds nuw [16 x i8], ptr @xs_state, i64 %i.b
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.d = load ptr, ptr %i.c, align 8
   br label %.loopexit
 
@@ -462,7 +458,7 @@ declare void @qemu_log(ptr noundef, ...) local_unnamed_addr #3
 
 declare noalias ptr @g_strdup(ptr noundef) local_unnamed_addr #3
 
-attributes #0 = { mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
+attributes #0 = { mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }

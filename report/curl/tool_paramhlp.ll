@@ -37,7 +37,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.20 = private unnamed_addr constant [25 x i8] c"Accept: application/json\00", align 1
 @.str.21 = private unnamed_addr constant [5 x i8] c"host\00", align 1
 @.str.22 = private unnamed_addr constant [6 x i8] c"proxy\00", align 1
-@str2tls_max.tls_max_array = internal unnamed_addr constant [5 x { ptr, i8, [7 x i8] }] [{ ptr, i8, [7 x i8] } { ptr @.str.23, i8 0, [7 x i8] zeroinitializer }, { ptr, i8, [7 x i8] } { ptr @.str.24, i8 1, [7 x i8] zeroinitializer }, { ptr, i8, [7 x i8] } { ptr @.str.25, i8 2, [7 x i8] zeroinitializer }, { ptr, i8, [7 x i8] } { ptr @.str.26, i8 3, [7 x i8] zeroinitializer }, { ptr, i8, [7 x i8] } { ptr @.str.27, i8 4, [7 x i8] zeroinitializer }], align 16
 @.str.23 = private unnamed_addr constant [8 x i8] c"default\00", align 1
 @.str.24 = private unnamed_addr constant [4 x i8] c"1.0\00", align 1
 @.str.25 = private unnamed_addr constant [4 x i8] c"1.1\00", align 1
@@ -440,6 +439,11 @@ bb.a:
   %.not9 = icmp eq i32 %i.a, 0
   br i1 %.not9, label %2, label %.preheader.1
 
+2:                                                ; preds = %.preheader.4, %.preheader.3, %.preheader.2, %.preheader.1, %.preheader.preheader
+  %.011.lcssa = phi i8 [ 0, %.preheader.preheader ], [ 1, %.preheader.1 ], [ 2, %.preheader.2 ], [ 3, %.preheader.3 ], [ 4, %.preheader.4 ]
+  store i8 %.011.lcssa, ptr %0, align 1, !tbaa !21
+  br label %.loopexit
+
 .preheader.1:                                     ; preds = %.preheader.preheader
   %i.b = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(4) @.str.24) #13
   %.not9.1 = icmp eq i32 %i.b, 0
@@ -459,13 +463,6 @@ bb.a:
   %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(4) @.str.27) #13
   %.not9.4 = icmp eq i32 %i.e, 0
   br i1 %.not9.4, label %2, label %.loopexit
-
-2:                                                ; preds = %.preheader.4, %.preheader.3, %.preheader.2, %.preheader.1, %.preheader.preheader
-  %.lcssa = phi ptr [ @str2tls_max.tls_max_array, %.preheader.preheader ], [ getelementptr inbounds nuw (i8, ptr @str2tls_max.tls_max_array, i64 16), %.preheader.1 ], [ getelementptr inbounds nuw (i8, ptr @str2tls_max.tls_max_array, i64 32), %.preheader.2 ], [ getelementptr inbounds nuw (i8, ptr @str2tls_max.tls_max_array, i64 48), %.preheader.3 ], [ getelementptr inbounds nuw (i8, ptr @str2tls_max.tls_max_array, i64 64), %.preheader.4 ]
-  %3 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %4 = load i8, ptr %3, align 8, !tbaa !54
-  store i8 %4, ptr %0, align 1, !tbaa !21
-  br label %.loopexit
 
 .loopexit:                                        ; preds = %.preheader.4, %bb.a, %2
   %.07 = phi i32 [ 0, %2 ], [ 3, %bb.a ], [ 4, %.preheader.4 ]
@@ -552,6 +549,4 @@ attributes #13 = { nounwind willreturn memory(read) }
 !50 = !{!18, !9, i64 216}
 !51 = !{!18, !9, i64 824}
 !52 = !{!18, !9, i64 280}
-!53 = !{!"s_tls_max", !9, i64 0, !4, i64 8}
-!54 = !{!53, !4, i64 8}
 end_hunk_1

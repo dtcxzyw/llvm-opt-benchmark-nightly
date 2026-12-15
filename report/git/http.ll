@@ -9,9 +9,7 @@ target triple = "x86_64-pc-linux-gnu"
 
 %struct.strvec = type { ptr, i64, i64 }
 %struct.credential_capability = type { i8, [3 x i8] }
-%struct.anon = type { ptr, i64 }
 %struct.anon.0 = type { ptr, i64 }
-%struct.anon.1 = type { ptr, i64 }
 %struct.socks_proxy_type = type { ptr, i64 }
 %struct.anon.2 = type { ptr, i64 }
 %struct.http_get_options = type { i8, ptr, ptr, ptr, ptr, ptr, i64 }
@@ -225,7 +223,6 @@ target triple = "x86_64-pc-linux-gnu"
 @git_gettext_enabled = external local_unnamed_addr global i32, align 4
 @.str.139 = private unnamed_addr constant [19 x i8] c"failed to parse %s\00", align 1
 @.str.140 = private unnamed_addr constant [22 x i8] c"curl_easy_init failed\00", align 1
-@curl_deleg_levels = internal unnamed_addr constant [3 x %struct.anon] [%struct.anon { ptr @.str.130, i64 0 }, %struct.anon { ptr @.str.168, i64 1 }, %struct.anon { ptr @.str.169, i64 2 }], align 16
 @.str.141 = private unnamed_addr constant [46 x i8] c"Unknown delegation method '%s': using default\00", align 1
 @.str.142 = private unnamed_addr constant [9 x i8] c"schannel\00", align 1
 @.str.143 = private unnamed_addr constant [16 x i8] c"GIT_SSL_VERSION\00", align 1
@@ -252,7 +249,6 @@ target triple = "x86_64-pc-linux-gnu"
 @curl_no_proxy = internal unnamed_addr global ptr null, align 8
 @.str.163 = private unnamed_addr constant [9 x i8] c"NO_PROXY\00", align 1
 @.str.164 = private unnamed_addr constant [9 x i8] c"no_proxy\00", align 1
-@get_curl_http_version_opt.choice = internal unnamed_addr constant [2 x %struct.anon.1] [%struct.anon.1 { ptr @.str.165, i64 2 }, %struct.anon.1 { ptr @.str.166, i64 3 }], align 16
 @.str.165 = private unnamed_addr constant [9 x i8] c"HTTP/1.1\00", align 1
 @.str.166 = private unnamed_addr constant [7 x i8] c"HTTP/2\00", align 1
 @.str.167 = private unnamed_addr constant [42 x i8] c"unknown value given to http.version: '%s'\00", align 1
@@ -655,10 +651,8 @@ get_curl_http_version_opt.exit.i:                 ; preds = %bb.ay
   br label %bb.ba
 
 bb.az:                                            ; preds = %bb.ay, %bb.ax
-  %.lcssa.i.i = phi ptr [ @get_curl_http_version_opt.choice, %bb.ax ], [ getelementptr inbounds nuw (i8, ptr @get_curl_http_version_opt.choice, i64 16), %bb.ay ]
-  %9 = getelementptr inbounds nuw i8, ptr %.lcssa.i.i, i64 8
-  %10 = load i64, ptr %9, align 8, !tbaa !163
-  %i.cx = call i32 (ptr, i32, ...) @curl_easy_setopt(ptr noundef nonnull %i.cq, i32 noundef 84, i64 noundef %10) #22 ; 0 uses
+  %.0162.ph.i = phi i64 [ 3, %bb.ay ], [ 2, %bb.ax ]
+  %i.cx = call i32 (ptr, i32, ...) @curl_easy_setopt(ptr noundef nonnull %i.cq, i32 noundef 84, i64 noundef %.0162.ph.i) #22 ; 0 uses
   br label %bb.ba
 
 bb.ba:                                            ; preds = %bb.az, %get_curl_http_version_opt.exit.i, %bb.aw
@@ -688,10 +682,8 @@ bb.bb:                                            ; preds = %.preheader190.2.i
   br label %bb.bc
 
 .thread.i:                                        ; preds = %.preheader190.2.i, %.preheader190.1.i, %.preheader190.preheader.i
-  %.lcssa195.i = phi ptr [ @curl_deleg_levels, %.preheader190.preheader.i ], [ getelementptr inbounds nuw (i8, ptr @curl_deleg_levels, i64 16), %.preheader190.1.i ], [ getelementptr inbounds nuw (i8, ptr @curl_deleg_levels, i64 32), %.preheader190.2.i ]
-  %11 = getelementptr inbounds nuw i8, ptr %.lcssa195.i, i64 8
-  %12 = load i64, ptr %11, align 8, !tbaa !163
-  %i.de = call i32 (ptr, i32, ...) @curl_easy_setopt(ptr noundef nonnull %i.cq, i32 noundef 210, i64 noundef %12) #22 ; 0 uses
+  %.lcssa196.i = phi i64 [ 0, %.preheader190.preheader.i ], [ 1, %.preheader190.1.i ], [ 2, %.preheader190.2.i ]
+  %i.de = call i32 (ptr, i32, ...) @curl_easy_setopt(ptr noundef nonnull %i.cq, i32 noundef 210, i64 noundef %.lcssa196.i) #22 ; 0 uses
   br label %bb.bc
 
 bb.bc:                                            ; preds = %.thread.i, %bb.bb, %bb.ba

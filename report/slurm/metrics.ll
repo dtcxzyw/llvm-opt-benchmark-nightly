@@ -32,7 +32,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.9 = private unnamed_addr constant [30 x i8] c"metrics_p_parse_parts_metrics\00", align 1
 @.str.10 = private unnamed_addr constant [30 x i8] c"metrics_p_parse_sched_metrics\00", align 1
 @.str.11 = private unnamed_addr constant [27 x i8] c"metrics_p_parse_ua_metrics\00", align 1
-@parse_struct_ops = internal unnamed_addr constant [5 x { i32, [4 x i8], ptr }] [{ i32, [4 x i8], ptr } { i32 0, [4 x i8] zeroinitializer, ptr @metrics_g_parse_jobs_metrics }, { i32, [4 x i8], ptr } { i32 1, [4 x i8] zeroinitializer, ptr @metrics_g_parse_nodes_metrics }, { i32, [4 x i8], ptr } { i32 2, [4 x i8] zeroinitializer, ptr @metrics_g_parse_parts_metrics }, { i32, [4 x i8], ptr } { i32 3, [4 x i8] zeroinitializer, ptr @metrics_g_parse_sched_metrics }, { i32, [4 x i8], ptr } { i32 4, [4 x i8] zeroinitializer, ptr @metrics_g_parse_ua_metrics }], align 16
 
 ; Function Attrs: nounwind uwtable
 define dso_local range(i32 -1, 1) i32 @metrics_g_init() local_unnamed_addr #0 {
@@ -284,24 +283,19 @@ bb.e:                                             ; preds = %bb.a, %_free_metric
 
 ; Function Attrs: nounwind uwtable
 define dso_local ptr @metrics_serialize_struct(i32 noundef %0, ptr noundef %1) local_unnamed_addr #0 {
-  %3 = alloca ptr, align 8                        ; 5 uses
-  br label %bb.a
-
-bb.a:                                             ; preds = %2, %7
-  %.01017 = phi i64 [ 0, %2 ], [ %8, %7 ]         ; 3 uses
-  %4 = getelementptr inbounds nuw [16 x i8], ptr @parse_struct_ops, i64 %.01017
-  %5 = load i32, ptr %4, align 16
-  %6 = icmp eq i32 %5, %0
-  br i1 %6, label %bb.b, label %7
+bb.a:
+  %2 = alloca ptr, align 8                        ; 5 uses
+  %3 = icmp ult i32 %0, 5
+  br i1 %3, label %bb.b, label %.loopexit
 
 bb.b:                                             ; preds = %bb.a
-  switch i64 %.01017, label %default.switch.case.unreachable [
-    i64 0, label %call.0
-    i64 1, label %call.1
-    i64 2, label %call.2
-    i64 3, label %call.3
-    i64 4, label %call.4
-  ], !prof !13
+  switch i32 %0, label %default.switch.case.unreachable [
+    i32 0, label %call.0
+    i32 1, label %call.1
+    i32 2, label %call.2
+    i32 3, label %call.3
+    i32 4, label %call.4
+  ], !prof !12
 
 default.switch.case.unreachable:                  ; preds = %bb.b
   unreachable
@@ -328,8 +322,8 @@ call.4:                                           ; preds = %bb.b
 
 .tail:                                            ; preds = %call.4, %call.3, %call.2, %call.1, %call.0
   %i.f = phi ptr [ %i.a, %call.0 ], [ %i.b, %call.1 ], [ %i.c, %call.2 ], [ %i.d, %call.3 ], [ %i.e, %call.4 ] ; 3 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #6
-  store ptr null, ptr %3, align 8
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #6
+  store ptr null, ptr %2, align 8
   %.not = icmp eq ptr %i.f, null
   br i1 %.not, label %bb.e, label %bb.c
 
@@ -340,32 +334,27 @@ bb.c:                                             ; preds = %.tail
 
 metrics_g_dump.exit:                              ; preds = %bb.c
   %i.i = load ptr, ptr @ops, align 8
-  %i.j = call i32 %i.i(ptr noundef nonnull %i.f, ptr noundef nonnull %3) #6, !inline_history !14 ; 0 uses
+  %i.j = call i32 %i.i(ptr noundef nonnull %i.f, ptr noundef nonnull %2) #6, !inline_history !13 ; 0 uses
   %.pr = load i32, ptr @plugin_inited, align 4
   %i.k = icmp eq i32 %.pr, 1
   br i1 %i.k, label %metrics_g_free_set.exit, label %bb.d
 
 bb.d:                                             ; preds = %metrics_g_dump.exit
   %i.l = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ops, i64 8), align 8
-  %i.m = call i32 %i.l(ptr noundef nonnull %i.f) #6, !inline_history !15 ; 0 uses
+  %i.m = call i32 %i.l(ptr noundef nonnull %i.f) #6, !inline_history !14 ; 0 uses
   br label %metrics_g_free_set.exit
 
 metrics_g_free_set.exit:                          ; preds = %bb.c, %metrics_g_dump.exit, %bb.d
-  %i.n = load ptr, ptr %3, align 8
+  %i.n = load ptr, ptr %2, align 8
   br label %bb.e
-
-7:                                                ; preds = %bb.a
-  %8 = add nuw nsw i64 %.01017, 1                 ; 2 uses
-  %exitcond.not = icmp eq i64 %8, 5
-  br i1 %exitcond.not, label %.loopexit, label %bb.a, !llvm.loop !12
 
 bb.e:                                             ; preds = %metrics_g_free_set.exit, %.tail
   %.011 = phi ptr [ %i.n, %metrics_g_free_set.exit ], [ null, %.tail ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #6
   br label %.loopexit
 
-.loopexit:                                        ; preds = %7, %bb.e
-  %i.o = phi ptr [ %.011, %bb.e ], [ null, %7 ]
+.loopexit:                                        ; preds = %bb.a, %bb.e
+  %i.o = phi ptr [ %.011, %bb.e ], [ null, %bb.a ]
   ret ptr %i.o
 }
 
@@ -404,7 +393,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @metrics_g_parse_jobs_metrics(ptr noundef %0) #0 {
+define dso_local ptr @metrics_g_parse_jobs_metrics(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = load i32, ptr @plugin_inited, align 4
   %i.b = icmp eq i32 %i.a, 1
@@ -421,7 +410,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @metrics_g_parse_nodes_metrics(ptr noundef %0) #0 {
+define dso_local ptr @metrics_g_parse_nodes_metrics(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = load i32, ptr @plugin_inited, align 4
   %i.b = icmp eq i32 %i.a, 1
@@ -438,7 +427,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @metrics_g_parse_parts_metrics(ptr noundef %0) #0 {
+define dso_local ptr @metrics_g_parse_parts_metrics(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = load i32, ptr @plugin_inited, align 4
   %i.b = icmp eq i32 %i.a, 1
@@ -455,7 +444,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @metrics_g_parse_sched_metrics(ptr noundef %0) #0 {
+define dso_local ptr @metrics_g_parse_sched_metrics(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = load i32, ptr @plugin_inited, align 4
   %i.b = icmp eq i32 %i.a, 1
@@ -472,7 +461,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @metrics_g_parse_ua_metrics(ptr noundef %0) #0 {
+define dso_local ptr @metrics_g_parse_ua_metrics(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = load i32, ptr @plugin_inited, align 4
   %i.b = icmp eq i32 %i.a, 1
@@ -528,8 +517,7 @@ attributes #8 = { noreturn nounwind }
 !9 = !{!"llvm.loop.unroll.disable"}
 !10 = distinct !{!10, !8, !9}
 !11 = distinct !{!11, !8, !9}
-!12 = distinct !{!12, !8, !9}
-!13 = !{!"unknown", !"jump-table-to-switch"}
-!14 = !{ptr @metrics_g_dump}
-!15 = !{ptr @metrics_g_free_set}
+!12 = !{!"unknown", !"jump-table-to-switch"}
+!13 = !{ptr @metrics_g_dump}
+!14 = !{ptr @metrics_g_free_set}
 end_hunk_0

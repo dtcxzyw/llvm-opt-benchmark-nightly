@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/oiio/original/tif_print?download=true
 inline.NumInlined: 3
 inline.NumDeleted: 2
-loop-unroll.NumCompletelyUnrolled: 3
-loop-unroll.NumUnrolled: 3
+loop-unroll.NumCompletelyUnrolled: 2
+loop-unroll.NumUnrolled: 2
 begin_hunk_0_@TIFFPrintDirectory:bb.a
   %i.oe = icmp eq i32 %i.od, 336
   br i1 %i.oe, label %bb.ej, label %bb.el
@@ -204,18 +204,15 @@ bb.fl:                                            ; preds = %bb.fb, %bb.fi, %bb.
   br i1 %.not.i487, label %.loopexit88.i, label %.preheader.i
 
 .preheader.i:                                     ; preds = %bb.fl
-  %i.qs = load i32, ptr %i.nq, align 8, !tbaa !209
-  switch i32 %i.qs, label %.loopexit88.i [
-    i32 42112, label %bb.fm
-    i32 42113, label %.fold.split.i
-  ]
+  %i.qs = load i32, ptr %i.nq, align 8, !tbaa !209 ; 2 uses
+  %3 = and i32 %i.qs, -2
+  %4 = icmp eq i32 %3, 42112
+  br i1 %4, label %bb.fm, label %.loopexit88.i
 
-.fold.split.i:                                    ; preds = %.preheader.i
-  br label %bb.fm
-
-bb.fm:                                            ; preds = %.fold.split.i, %.preheader.i
-  %.lcssa.i = phi ptr [ @tagnames, %.preheader.i ], [ getelementptr inbounds nuw (i8, ptr @tagnames, i64 16), %.fold.split.i ]
-  %i.qt = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 8
+bb.fm:                                            ; preds = %.preheader.i
+  %5 = zext nneg i32 %i.qs to i64
+  %6 = getelementptr [16 x i8], ptr @tagnames, i64 %5
+  %i.qt = getelementptr i8, ptr %6, i64 -673784
   %i.qu = load ptr, ptr %i.qt, align 8, !tbaa !213
   br label %.loopexit88.i
 

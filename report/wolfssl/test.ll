@@ -204,7 +204,6 @@ begin_hunk_0
 @__const.rsa_decode_test.badBitStrNoZero = private unnamed_addr constant [25 x i8] c"0\170\15\06\09*\86H\86\F7\0D\01\01\01\03\080\06\02\01#\02\01\03", align 16
 @.str.238 = private unnamed_addr constant [53 x i8] c"/opt-bench/work/wolfssl/wolfssl/certs/client-key.der\00", align 1
 @__const.rsa_sig_test.hashEnc = private unnamed_addr constant [51 x i8] c"010\0D\06\09`\86H\01e\03\04\02\01\05\00\04 \F2\02\95e\CB\F6*Y9,\05\FF\0E)\AF\FEG3\8C\99\8DXd\83\A6X\0A3\0B\84__", align 16
-@__const.rsa_pss_test.hash = private unnamed_addr constant [5 x i32] [i32 4, i32 5, i32 6, i32 7, i32 8], align 16
 @.str.240 = private unnamed_addr constant [49 x i8] c"/opt-bench/work/wolfssl/wolfssl/certs/dh2048.der\00", align 1
 @__const.dh_fips_generate_test.p = private unnamed_addr constant [256 x i8] c"\C5|\A2OK\D6\8C<\DA\C7\BA\AA\EA.\\\1E\18\B2{\8CUe\9F\EA\E0\A16S+6\E0N>d\A9\E4\FC\8F2b\97\E4\BE\F7\C1\DE\07Z\89(\F3\FEO\FEh\BC\FB\0A|\A4\B3\14H\89\9F\AF\B8C\E2\A0b\\\B4\88?\06P\11\FEe\8DI\D2\F5Kty\DB\06b\92\89\ED\DA\CB\877\16\D2\A1z\E8\DE\92\EE>AJ\91^\ED\F3lk~\FD\15\92\18\FC\A7\ACB\85W\E9\DC\DAU\C9\8B(\9E\C1\C4FM\88\EDb\8E\DB?\B9\D7\C8\E3\CF\B84,\D2o(\06A\E3f\8C\FCr\FF&;klos\DE\F2\90)\E0a2\C4\12t\09R\EC\F3\1B\A6E\98\AC\F9\1Ce\8E:\91\84K#\8A\B2<\C9\FA\EA\F18\CE\D8\05\E0\FADh\1F\EB\D9W\B8J\97[\88\C5\F1\BB\B0I\C3\91|\D3\13\B9G\BB\91\8F\E5&\07\AB\A9\C5\D0=\95A&\92\9D\13g\F2~\11\88\DC-", align 16
 @__const.dh_fips_generate_test.g = private unnamed_addr constant [256 x i8] c"J\1A\F3\A4\92\E9\EEtnW\D5\8C,[AA^\D4U\19\DC\D92\91\F7\FD\C2W\FF\03\14\DB\F1\B7`\0CCY?\FF\AC\F1\80\9A\15o\D8n\B7\85\18\C8\ECNYJ\E2\91CL\EB\95\B6.\9A\EASh\80di@\F9\EC\BD\85\89&\97g\AF\B0\AD\00\1B\D4\FD\94\D3\E9\92\B1\B4\BCZ\AA\92\80\89;9\05l\22&\FEZ(l7PZ8\99\CF\F3\C1\96E\DC\01\CB \87\A5\00\8C\F5M\C2\EF\B8\9B\D1\87\BE\ED\D5\0A)\154YL:\05\22\05DO\9F\C8G\12$\8E\A8y\E4g\BAM[uV\95\EB\E8\8A\FA\8E\01\8C\1Btc\D9/\F7\D3D\8F\A8\F5\AFlO\DB\E7\C9lq\22\A3\1D\F1@\B2\E0\9A\B6r\C9\C0\13\16\A2J\E1\92\C7T#\AB\9D\A1\A1\E5\0B\ED\BA\E8\847\B2\E7\FE2\8D\FA\1CSw\97\C7\F3H\C9\DB-uR\9DBQxbh\05E\15\F8\A2N\F3\0B", align 16
@@ -607,7 +606,7 @@ bb.bz:                                            ; preds = %bb.by
   br label %.thread
 
 .thread:                                          ; preds = %bb.aj, %bb.bb, %.peel.next, %.peel.next.1, %bb.ak, %bb.bc, %bb.ai, %bb.ba, %bb.ah, %bb.az, %bb.ag, %bb.ay, %bb.af, %bb.ax, %bb.ae, %bb.aw, %bb.ad, %bb.av, %bb.ac, %bb.au, %bb.ab, %bb.at, %bb.aa, %bb.as, %bb.z, %bb.ar, %bb.y, %bb.aq, %bb.x, %bb.ap, %bb.w, %bb.ao, %bb.v, %bb.an, %bb.u, %bb.am, %bb.t, %bb.al, %mlkem512_kat.exit.thread, %bb.bz, %mlkem512_kat.exit.thread148, %bb.by, %bb.r, %bb.s, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
-  %.060154 = phi i32 [ -1610865321, %bb.bc ], [ -536923494, %bb.r ], [ -1610865307, %bb.az ], [ -1610865299, %bb.ay ], [ -1610865296, %bb.ax ], [ -1610865291, %bb.aw ], [ -1610865288, %bb.av ], [ -1610865282, %bb.au ], [ -1610865278, %bb.at ], [ -1610865274, %bb.as ], [ -1610865271, %bb.ar ], [ -1610865266, %bb.aq ], [ -1610865256, %bb.ap ], [ -1610865252, %bb.ao ], [ -1610865248, %bb.an ], [ -1610865244, %bb.am ], [ -1610865240, %bb.al ], [ -1610865228, %.peel.next.1 ], [ -1610665240, %bb.b ], [ -1610665244, %bb.c ], [ -1610665248, %bb.d ], [ -1610665252, %bb.e ], [ -1610665256, %bb.f ], [ -1610665266, %bb.g ], [ -1610665271, %bb.h ], [ -1610665274, %bb.i ], [ -1610665278, %bb.j ], [ -1610665282, %bb.k ], [ -1610665288, %bb.l ], [ -1610665291, %bb.m ], [ -1610665296, %bb.n ], [ -1610665299, %bb.o ], [ -1610665307, %bb.p ], [ -1610665312, %bb.q ], [ -1610665321, %bb.s ], [ -1610865312, %bb.ba ], [ %i.fs, %bb.by ], [ %i.fp, %mlkem512_kat.exit.thread ], [ %i.ft, %bb.bz ], [ %.020.ph.i.ph, %mlkem512_kat.exit.thread148 ], [ -1610765240, %bb.t ], [ -1610765244, %bb.u ], [ -1610765248, %bb.v ], [ -1610765252, %bb.w ], [ -1610765256, %bb.x ], [ -1610765266, %bb.y ], [ -1610765271, %bb.z ], [ -1610765274, %bb.aa ], [ -1610765278, %bb.ab ], [ -1610765282, %bb.ac ], [ -1610765288, %bb.ad ], [ -1610765291, %bb.ae ], [ -1610765296, %bb.af ], [ -1610765299, %bb.ag ], [ -1610765307, %bb.ah ], [ -1610765312, %bb.ai ], [ -1610765321, %bb.ak ], [ -1610765228, %.peel.next ], [ -536923494, %bb.bb ], [ -536923494, %bb.aj ]
+  %.060154 = phi i32 [ -1610865321, %bb.bc ], [ -536923494, %bb.r ], [ -1610665312, %bb.q ], [ -1610665307, %bb.p ], [ -1610665299, %bb.o ], [ -1610665296, %bb.n ], [ -1610665291, %bb.m ], [ -1610665288, %bb.l ], [ -1610665282, %bb.k ], [ -1610665278, %bb.j ], [ -1610665274, %bb.i ], [ -1610665271, %bb.h ], [ -1610665266, %bb.g ], [ -1610665256, %bb.f ], [ -1610665252, %bb.e ], [ -1610665248, %bb.d ], [ -1610665244, %bb.c ], [ -1610665240, %bb.b ], [ -1610865228, %.peel.next.1 ], [ -1610865240, %bb.al ], [ -1610865244, %bb.am ], [ -1610865248, %bb.an ], [ -1610865252, %bb.ao ], [ -1610865256, %bb.ap ], [ -1610865266, %bb.aq ], [ -1610865271, %bb.ar ], [ -1610865274, %bb.as ], [ -1610865278, %bb.at ], [ -1610865282, %bb.au ], [ -1610865288, %bb.av ], [ -1610865291, %bb.aw ], [ -1610865296, %bb.ax ], [ -1610865299, %bb.ay ], [ -1610865307, %bb.az ], [ -1610865312, %bb.ba ], [ -1610665321, %bb.s ], [ %i.fs, %bb.by ], [ %i.fp, %mlkem512_kat.exit.thread ], [ %i.ft, %bb.bz ], [ %.020.ph.i.ph, %mlkem512_kat.exit.thread148 ], [ -1610765240, %bb.t ], [ -1610765244, %bb.u ], [ -1610765248, %bb.v ], [ -1610765252, %bb.w ], [ -1610765256, %bb.x ], [ -1610765266, %bb.y ], [ -1610765271, %bb.z ], [ -1610765274, %bb.aa ], [ -1610765278, %bb.ab ], [ -1610765282, %bb.ac ], [ -1610765288, %bb.ad ], [ -1610765291, %bb.ae ], [ -1610765296, %bb.af ], [ -1610765299, %bb.ag ], [ -1610765307, %bb.ah ], [ -1610765312, %bb.ai ], [ -1610765321, %bb.ak ], [ -1610765228, %.peel.next ], [ -536923494, %bb.bb ], [ -536923494, %bb.aj ]
   %i.fu = call i32 @wc_MlKemKey_Free(ptr noundef nonnull %2) #19 ; 0 uses
   br label %.thread276
 
@@ -1010,10 +1009,9 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.y
-  %indvars.iv198 = phi i64 [ 0, %bb.a ], [ %indvars.iv.next199, %bb.y ] ; 2 uses
-  %2 = getelementptr inbounds nuw [4 x i8], ptr @__const.rsa_pss_test.hash, i64 %indvars.iv198
-  %3 = load i32, ptr %2, align 4, !tbaa !19       ; 17 uses
-  %i.f = call i32 @wc_Hash(i32 noundef %3, ptr noundef nonnull %i.c, i32 noundef 25, ptr noundef nonnull %i.a, i32 noundef 64) #19 ; 2 uses
+  %.0178 = phi i32 [ 0, %bb.a ], [ %3, %bb.y ]    ; 2 uses
+  %2 = add nuw nsw i32 %.0178, 4                  ; 17 uses
+  %i.f = call i32 @wc_Hash(i32 noundef %2, ptr noundef nonnull %i.c, i32 noundef 25, ptr noundef nonnull %i.a, i32 noundef 64) #19 ; 2 uses
   %.not152 = icmp eq i32 %i.f, 0
   br i1 %.not152, label %bb.d, label %bb.c
 
@@ -1025,13 +1023,13 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.az
 
 bb.d:                                             ; preds = %bb.b
-  %i.j = call i32 @wc_HashGetDigestSize(i32 noundef %3) #19 ; 10 uses
-  %i.k = call i32 @wc_RsaPSS_Sign_ex(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef nonnull %i.d, i32 noundef 512, i32 noundef %3, i32 noundef 26, i32 noundef -1, ptr noundef nonnull %1, ptr noundef nonnull %0) #19 ; 5 uses
+  %i.j = call i32 @wc_HashGetDigestSize(i32 noundef %2) #19 ; 10 uses
+  %i.k = call i32 @wc_RsaPSS_Sign_ex(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef nonnull %i.d, i32 noundef 512, i32 noundef %2, i32 noundef 26, i32 noundef -1, ptr noundef nonnull %1, ptr noundef nonnull %0) #19 ; 5 uses
   %i.l = icmp eq i32 %i.k, -108
   br i1 %i.l, label %.peel.next.preheader, label %bb.z
 
 bb.e:                                             ; preds = %bb.ae
-  %i.m = call i32 @wc_RsaPSS_Sign_ex(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef nonnull %i.d, i32 noundef 512, i32 noundef %3, i32 noundef 4, i32 noundef -1, ptr noundef nonnull %1, ptr noundef nonnull %0) #19 ; 5 uses
+  %i.m = call i32 @wc_RsaPSS_Sign_ex(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef nonnull %i.d, i32 noundef 512, i32 noundef %2, i32 noundef 4, i32 noundef -1, ptr noundef nonnull %1, ptr noundef nonnull %0) #19 ; 5 uses
   %i.n = icmp eq i32 %i.m, -108
   br i1 %i.n, label %.peel.next.preheader, label %bb.f
 
@@ -1043,7 +1041,7 @@ bb.g:                                             ; preds = %bb.f
   %i.p = zext nneg i32 %i.m to i64
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.e, ptr nonnull align 16 %i.d, i64 %i.p, i1 false)
   store ptr null, ptr %i.b, align 8, !tbaa !23
-  %i.q = call i32 @wc_RsaPSS_VerifyInline_ex(ptr noundef nonnull %i.e, i32 noundef %i.m, ptr noundef nonnull %i.b, i32 noundef %3, i32 noundef 4, i32 noundef -1, ptr noundef nonnull %1) #19 ; 4 uses
+  %i.q = call i32 @wc_RsaPSS_VerifyInline_ex(ptr noundef nonnull %i.e, i32 noundef %i.m, ptr noundef nonnull %i.b, i32 noundef %2, i32 noundef 4, i32 noundef -1, ptr noundef nonnull %1) #19 ; 4 uses
   %i.r = icmp eq i32 %i.q, -108
   br i1 %i.r, label %.peel.next194.preheader, label %bb.h
 
@@ -1055,12 +1053,12 @@ bb.i:                                             ; preds = %bb.h
   %i.t = load ptr, ptr %i.b, align 8, !tbaa !23
   %i.u = call i32 @wc_RsaEncryptSize(ptr noundef nonnull %1) #19
   %i.v = shl nsw i32 %i.u, 3
-  %i.w = call i32 @wc_RsaPSS_CheckPadding_ex2(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef %i.t, i32 noundef %i.q, i32 noundef %3, i32 noundef -1, i32 noundef %i.v, ptr noundef null) #19 ; 2 uses
+  %i.w = call i32 @wc_RsaPSS_CheckPadding_ex2(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef %i.t, i32 noundef %i.q, i32 noundef %2, i32 noundef -1, i32 noundef %i.v, ptr noundef null) #19 ; 2 uses
   %.not153.1 = icmp eq i32 %i.w, 0
   br i1 %.not153.1, label %bb.j, label %bb.af
 
 bb.j:                                             ; preds = %bb.i
-  %i.x = call i32 @wc_RsaPSS_Sign_ex(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef nonnull %i.d, i32 noundef 512, i32 noundef %3, i32 noundef 1, i32 noundef -1, ptr noundef nonnull %1, ptr noundef nonnull %0) #19 ; 5 uses
+  %i.x = call i32 @wc_RsaPSS_Sign_ex(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef nonnull %i.d, i32 noundef 512, i32 noundef %2, i32 noundef 1, i32 noundef -1, ptr noundef nonnull %1, ptr noundef nonnull %0) #19 ; 5 uses
   %i.y = icmp eq i32 %i.x, -108
   br i1 %i.y, label %.peel.next.preheader, label %bb.k
 
@@ -1072,7 +1070,7 @@ bb.l:                                             ; preds = %bb.k
   %i.aa = zext nneg i32 %i.x to i64
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.e, ptr nonnull align 16 %i.d, i64 %i.aa, i1 false)
   store ptr null, ptr %i.b, align 8, !tbaa !23
-  %i.ab = call i32 @wc_RsaPSS_VerifyInline_ex(ptr noundef nonnull %i.e, i32 noundef %i.x, ptr noundef nonnull %i.b, i32 noundef %3, i32 noundef 1, i32 noundef -1, ptr noundef nonnull %1) #19 ; 4 uses
+  %i.ab = call i32 @wc_RsaPSS_VerifyInline_ex(ptr noundef nonnull %i.e, i32 noundef %i.x, ptr noundef nonnull %i.b, i32 noundef %2, i32 noundef 1, i32 noundef -1, ptr noundef nonnull %1) #19 ; 4 uses
   %i.ac = icmp eq i32 %i.ab, -108
   br i1 %i.ac, label %.peel.next194.preheader, label %bb.m
 
@@ -1084,12 +1082,12 @@ bb.n:                                             ; preds = %bb.m
   %i.ae = load ptr, ptr %i.b, align 8, !tbaa !23
   %i.af = call i32 @wc_RsaEncryptSize(ptr noundef nonnull %1) #19
   %i.ag = shl nsw i32 %i.af, 3
-  %i.ah = call i32 @wc_RsaPSS_CheckPadding_ex2(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef %i.ae, i32 noundef %i.ab, i32 noundef %3, i32 noundef -1, i32 noundef %i.ag, ptr noundef null) #19 ; 2 uses
+  %i.ah = call i32 @wc_RsaPSS_CheckPadding_ex2(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef %i.ae, i32 noundef %i.ab, i32 noundef %2, i32 noundef -1, i32 noundef %i.ag, ptr noundef null) #19 ; 2 uses
   %.not153.2 = icmp eq i32 %i.ah, 0
   br i1 %.not153.2, label %bb.o, label %bb.af
 
 bb.o:                                             ; preds = %bb.n
-  %i.ai = call i32 @wc_RsaPSS_Sign_ex(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef nonnull %i.d, i32 noundef 512, i32 noundef %3, i32 noundef 2, i32 noundef -1, ptr noundef nonnull %1, ptr noundef nonnull %0) #19 ; 5 uses
+  %i.ai = call i32 @wc_RsaPSS_Sign_ex(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef nonnull %i.d, i32 noundef 512, i32 noundef %2, i32 noundef 2, i32 noundef -1, ptr noundef nonnull %1, ptr noundef nonnull %0) #19 ; 5 uses
   %i.aj = icmp eq i32 %i.ai, -108
   br i1 %i.aj, label %.peel.next.preheader, label %bb.p
 
@@ -1101,7 +1099,7 @@ bb.q:                                             ; preds = %bb.p
   %i.al = zext nneg i32 %i.ai to i64
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.e, ptr nonnull align 16 %i.d, i64 %i.al, i1 false)
   store ptr null, ptr %i.b, align 8, !tbaa !23
-  %i.am = call i32 @wc_RsaPSS_VerifyInline_ex(ptr noundef nonnull %i.e, i32 noundef %i.ai, ptr noundef nonnull %i.b, i32 noundef %3, i32 noundef 2, i32 noundef -1, ptr noundef nonnull %1) #19 ; 4 uses
+  %i.am = call i32 @wc_RsaPSS_VerifyInline_ex(ptr noundef nonnull %i.e, i32 noundef %i.ai, ptr noundef nonnull %i.b, i32 noundef %2, i32 noundef 2, i32 noundef -1, ptr noundef nonnull %1) #19 ; 4 uses
   %i.an = icmp eq i32 %i.am, -108
   br i1 %i.an, label %.peel.next194.preheader, label %bb.r
 
@@ -1113,12 +1111,12 @@ bb.s:                                             ; preds = %bb.r
   %i.ap = load ptr, ptr %i.b, align 8, !tbaa !23
   %i.aq = call i32 @wc_RsaEncryptSize(ptr noundef nonnull %1) #19
   %i.ar = shl nsw i32 %i.aq, 3
-  %i.as = call i32 @wc_RsaPSS_CheckPadding_ex2(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef %i.ap, i32 noundef %i.am, i32 noundef %3, i32 noundef -1, i32 noundef %i.ar, ptr noundef null) #19 ; 2 uses
+  %i.as = call i32 @wc_RsaPSS_CheckPadding_ex2(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef %i.ap, i32 noundef %i.am, i32 noundef %2, i32 noundef -1, i32 noundef %i.ar, ptr noundef null) #19 ; 2 uses
   %.not153.3 = icmp eq i32 %i.as, 0
   br i1 %.not153.3, label %bb.t, label %bb.af
 
 bb.t:                                             ; preds = %bb.s
-  %i.at = call i32 @wc_RsaPSS_Sign_ex(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef nonnull %i.d, i32 noundef 512, i32 noundef %3, i32 noundef 3, i32 noundef -1, ptr noundef nonnull %1, ptr noundef nonnull %0) #19 ; 5 uses
+  %i.at = call i32 @wc_RsaPSS_Sign_ex(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef nonnull %i.d, i32 noundef 512, i32 noundef %2, i32 noundef 3, i32 noundef -1, ptr noundef nonnull %1, ptr noundef nonnull %0) #19 ; 5 uses
   %i.au = icmp eq i32 %i.at, -108
   br i1 %i.au, label %.peel.next.preheader, label %bb.u
 
@@ -1130,7 +1128,7 @@ bb.v:                                             ; preds = %bb.u
   %i.aw = zext nneg i32 %i.at to i64
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.e, ptr nonnull align 16 %i.d, i64 %i.aw, i1 false)
   store ptr null, ptr %i.b, align 8, !tbaa !23
-  %i.ax = call i32 @wc_RsaPSS_VerifyInline_ex(ptr noundef nonnull %i.e, i32 noundef %i.at, ptr noundef nonnull %i.b, i32 noundef %3, i32 noundef 3, i32 noundef -1, ptr noundef nonnull %1) #19 ; 4 uses
+  %i.ax = call i32 @wc_RsaPSS_VerifyInline_ex(ptr noundef nonnull %i.e, i32 noundef %i.at, ptr noundef nonnull %i.b, i32 noundef %2, i32 noundef 3, i32 noundef -1, ptr noundef nonnull %1) #19 ; 4 uses
   %i.ay = icmp eq i32 %i.ax, -108
   br i1 %i.ay, label %.peel.next194.preheader, label %bb.w
 
@@ -1142,13 +1140,13 @@ bb.x:                                             ; preds = %bb.w
   %i.ba = load ptr, ptr %i.b, align 8, !tbaa !23
   %i.bb = call i32 @wc_RsaEncryptSize(ptr noundef nonnull %1) #19
   %i.bc = shl nsw i32 %i.bb, 3
-  %i.bd = call i32 @wc_RsaPSS_CheckPadding_ex2(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef %i.ba, i32 noundef %i.ax, i32 noundef %3, i32 noundef -1, i32 noundef %i.bc, ptr noundef null) #19 ; 2 uses
+  %i.bd = call i32 @wc_RsaPSS_CheckPadding_ex2(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef %i.ba, i32 noundef %i.ax, i32 noundef %2, i32 noundef -1, i32 noundef %i.bc, ptr noundef null) #19 ; 2 uses
   %.not153.4 = icmp eq i32 %i.bd, 0
   br i1 %.not153.4, label %bb.y, label %bb.af
 
 bb.y:                                             ; preds = %bb.x
-  %indvars.iv.next199 = add nuw nsw i64 %indvars.iv198, 1 ; 2 uses
-  %exitcond201.not = icmp eq i64 %indvars.iv.next199, 5
+  %3 = add nuw nsw i32 %.0178, 1                  ; 2 uses
+  %exitcond201.not = icmp eq i32 %3, 5
   br i1 %exitcond201.not, label %bb.ag, label %bb.b, !llvm.loop !99
 
 .peel.next.preheader:                             ; preds = %bb.t, %bb.o, %bb.j, %bb.e, %bb.d
@@ -1173,7 +1171,7 @@ bb.ab:                                            ; preds = %bb.z
   %i.bi = zext nneg i32 %i.k to i64
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.e, ptr nonnull align 16 %i.d, i64 %i.bi, i1 false)
   store ptr null, ptr %i.b, align 8, !tbaa !23
-  %i.bj = call i32 @wc_RsaPSS_VerifyInline_ex(ptr noundef nonnull %i.e, i32 noundef %i.k, ptr noundef nonnull %i.b, i32 noundef %3, i32 noundef 26, i32 noundef -1, ptr noundef nonnull %1) #19 ; 4 uses
+  %i.bj = call i32 @wc_RsaPSS_VerifyInline_ex(ptr noundef nonnull %i.e, i32 noundef %i.k, ptr noundef nonnull %i.b, i32 noundef %2, i32 noundef 26, i32 noundef -1, ptr noundef nonnull %1) #19 ; 4 uses
   %i.bk = icmp eq i32 %i.bj, -108
   br i1 %i.bk, label %.peel.next194.preheader, label %bb.ac
 
@@ -1199,7 +1197,7 @@ bb.ae:                                            ; preds = %bb.ac
   %i.bp = load ptr, ptr %i.b, align 8, !tbaa !23
   %i.bq = call i32 @wc_RsaEncryptSize(ptr noundef nonnull %1) #19
   %i.br = shl nsw i32 %i.bq, 3
-  %i.bs = call i32 @wc_RsaPSS_CheckPadding_ex2(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef %i.bp, i32 noundef %i.bj, i32 noundef %3, i32 noundef -1, i32 noundef %i.br, ptr noundef null) #19 ; 2 uses
+  %i.bs = call i32 @wc_RsaPSS_CheckPadding_ex2(ptr noundef nonnull %i.a, i32 noundef %i.j, ptr noundef %i.bp, i32 noundef %i.bj, i32 noundef %2, i32 noundef -1, i32 noundef %i.br, ptr noundef null) #19 ; 2 uses
   %.not153 = icmp eq i32 %i.bs, 0
   br i1 %.not153, label %bb.e, label %bb.af
 

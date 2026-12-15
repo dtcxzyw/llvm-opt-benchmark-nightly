@@ -205,10 +205,10 @@ bb.lt:                                            ; preds = %bb.ls
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEECsiU5vK8fN4ZC_11ide_assists.exit.sink.split
 
 bb.lu:                                            ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEECsiU5vK8fN4ZC_11ide_assists.exit, %.backedge
-  %.sroa.075.0.idx1001 = phi i64 [ 0, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.sroa.075.0.add, %.backedge ] ; 3 uses
-  %.sroa.075.0.ptr1002 = getelementptr inbounds nuw i8, ptr @79, i64 %.sroa.075.0.idx1001 ; 2 uses
+  %.sroa.075.0.idx1001 = phi i64 [ 0, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs9GitHPCrz2Q_5rowan3api11SyntaxTokenNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEECsiU5vK8fN4ZC_11ide_assists.exit ], [ %.sroa.075.0.add, %.backedge ] ; 8 uses
+  %.sroa.075.0.ptr1002 = getelementptr inbounds nuw i8, ptr @79, i64 %.sroa.075.0.idx1001
   %.sroa.075.0.add = add nuw nsw i64 %.sroa.075.0.idx1001, 1 ; 2 uses
-  %.sroa.075.0.ptr.val = load i8, ptr %.sroa.075.0.ptr1002, align 1 ; 5 uses
+  %2 = trunc nuw nsw i64 %.sroa.075.0.idx1001 to i8
   call void @llvm.experimental.noalias.scope.decl(metadata !2344)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   store ptr %i.an, ptr %i.e, align 8, !noalias !2345
@@ -323,7 +323,7 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters3map3MapINtNtN
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10take_while9TakeWhileINtNtBG_3map3MapINtNtNtBI_7sources10successors10SuccessorsNtNtCs9GitHPCrz2Q_5rowan6cursor10SyntaxNodeNvMs4_B2l_B2j_6parentENvYINtNtB2n_3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEINtNtB4_7convert4FromB2j_E4fromENCNvMs_NtNtCsiU5vK8fN4ZC_11ide_assists8handlers16extract_variableNtB5i_6Anchor4from0EEB5m_.exit23.i: ; preds = %bb.mb, %bb.ma, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtB4_3ops12control_flow11ControlFlowNtNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16extract_variable6AnchorEEB1m_.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !2345
-  switch i8 %.sroa.075.0.ptr.val, label %default.unreachable.i [
+  switch i8 %2, label %default.unreachable.i [
     i8 1, label %bb.md
     i8 2, label %bb.me
     i8 0, label %bb.mf
@@ -726,22 +726,18 @@ switch.lookup:                                    ; preds = %bb.ol
   store ptr %i.alc, ptr %.sroa.4118.0..sroa_idx, align 8
   store i64 15, ptr %.sroa.5119.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa)
-  %2 = zext nneg i8 %.sroa.075.0.ptr.val to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16extract_variable16extract_variable, i64 %2
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16extract_variable16extract_variable, i64 %.sroa.075.0.idx1001
   %switch.load = load ptr, ptr %switch.gep, align 8
-  %3 = zext nneg i8 %.sroa.075.0.ptr.val to i64
-  %switch.gep1433 = getelementptr inbounds nuw i8, ptr @switch.table._RNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16extract_variable16extract_variable.784, i64 %3
+  %switch.gep1433 = getelementptr inbounds nuw i8, ptr @switch.table._RNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16extract_variable16extract_variable.784, i64 %.sroa.075.0.idx1001
   %switch.load1434 = load i8, ptr %switch.gep1433, align 1, !range !2354, !noundef !19
-  %switch.ext = zext nneg i8 %switch.load1434 to i64
-  %i.ale = zext nneg i8 %.sroa.075.0.ptr.val to i64
-  %switch.gep1435 = getelementptr inbounds nuw i8, ptr @switch.table._RNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16extract_variable16extract_variable.785, i64 %i.ale
+  %i.ale = zext nneg i8 %switch.load1434 to i64
+  %switch.gep1435 = getelementptr inbounds nuw i8, ptr @switch.table._RNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16extract_variable16extract_variable.785, i64 %.sroa.075.0.idx1001
   %switch.load1436 = load i8, ptr %switch.gep1435, align 1, !range !2355, !noundef !19
-  %switch.ext1437 = zext nneg i8 %switch.load1436 to i64
-  %i.alf = zext nneg i8 %.sroa.075.0.ptr.val to i64
-  %switch.gep1438 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16extract_variable16extract_variable.786, i64 %i.alf
+  %i.alf = zext nneg i8 %switch.load1436 to i64
+  %switch.gep1438 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16extract_variable16extract_variable.786, i64 %.sroa.075.0.idx1001
   %switch.load1439 = load ptr, ptr %switch.gep1438, align 8
   store ptr %switch.load, ptr %i.afk, align 8
-  store i64 %switch.ext, ptr %i.afl, align 8
+  store i64 %i.ale, ptr %i.afl, align 8
   store i8 3, ptr %i.afm, align 8
   store i64 0, ptr %i.aa, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z)
@@ -757,7 +753,7 @@ switch.lookup:                                    ; preds = %bb.ol
   store ptr %i.ag, ptr %i.afv, align 8
   store ptr %i.ae, ptr %i.afw, align 8
   store ptr %i.af, ptr %i.afx, align 8
-  %i.alg = invoke noundef zeroext i1 @_RINvMs_NtCsiU5vK8fN4ZC_11ide_assists14assist_contextNtB5_7Assists9add_groupReNCNvNtNtB7_8handlers16extract_variable16extract_variables4_0EB7_(ptr noalias nofree noundef nonnull align 8 dereferenceable(104) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.ab, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(40) %i.aa, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load1439, i64 noundef %switch.ext1437, i32 noundef %..i.i618, i32 noundef %..i2.i619, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(96) %i.z)
+  %i.alg = invoke noundef zeroext i1 @_RINvMs_NtCsiU5vK8fN4ZC_11ide_assists14assist_contextNtB5_7Assists9add_groupReNCNvNtNtB7_8handlers16extract_variable16extract_variables4_0EB7_(ptr noalias nofree noundef nonnull align 8 dereferenceable(104) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.ab, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(40) %i.aa, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load1439, i64 noundef %i.alf, i32 noundef %..i.i618, i32 noundef %..i2.i619, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(96) %i.z)
           to label %bb.oo unwind label %bb.on     ; 0 uses
 
 bb.on:                                            ; preds = %switch.lookup

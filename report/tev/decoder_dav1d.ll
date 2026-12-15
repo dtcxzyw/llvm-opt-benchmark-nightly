@@ -44,7 +44,6 @@ $_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEED2Ev = comdat any
 @_ZL8kSuccess = internal constant [8 x i8] c"Success\00", align 1
 @heif_error_ok = external local_unnamed_addr global %struct.heif_error, align 8
 @_ZL12kEmptyString = internal constant [1 x i8] zeroinitializer, align 1
-@__const._Z24dav1d_decode_next_image2PvPP10heif_imagePmPK20heif_security_limits.channel2plane = private unnamed_addr constant [3 x i32] [i32 0, i32 1, i32 2], align 4
 @_ZL13decoder_dav1d = internal constant %struct.heif_decoder_plugin { i32 6, ptr @_ZL17dav1d_plugin_namev, ptr @_ZL17dav1d_init_pluginv, ptr @_ZL19dav1d_deinit_pluginv, ptr @_ZL25dav1d_does_support_format23heif_compression_format, ptr @_Z17dav1d_new_decoderPPv, ptr @_Z18dav1d_free_decoderPv, ptr @_Z15dav1d_push_dataPvPKvm, ptr @_Z18dav1d_decode_imagePvPP10heif_image, ptr @_Z25dav1d_set_strict_decodingPvi, ptr @.str.1, ptr @_Z23dav1d_decode_next_imagePvPP10heif_imagePK20heif_security_limits, i32 18219008, ptr @_ZL26dav1d_does_support_format2PK49heif_decoder_plugin_compressed_format_description, ptr @_Z18dav1d_new_decoder2PPvPK27heif_decoder_plugin_options, ptr @_Z16dav1d_push_data2PvPKvmm, ptr @_Z16dav1d_flush_dataPv, ptr @_Z24dav1d_decode_next_image2PvPP10heif_imagePmPK20heif_security_limits }, align 8
 @.str = private unnamed_addr constant [13 x i8] c"basic_string\00", align 1
 @_ZTISt12length_error = external constant ptr
@@ -447,13 +446,12 @@ bb.u:                                             ; preds = %bb.t, %._crit_edge1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #22
   %i.cg = load i32, ptr %i.s, align 8, !tbaa !90
   %i.ch = load i32, ptr %i.ab, align 4, !tbaa !91
-  %6 = getelementptr inbounds nuw [4 x i8], ptr @__const._Z24dav1d_decode_next_image2PvPP10heif_imagePmPK20heif_security_limits.channel2plane, i64 %indvars.iv186
-  %7 = load i32, ptr %6, align 4, !tbaa !112      ; 3 uses
-  call void @_Z19get_subsampled_sizejj12heif_channel11heif_chromaPjS1_(i32 noundef %i.cg, i32 noundef %i.ch, i32 noundef %7, i32 noundef %i.u, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c)
+  %6 = trunc nuw nsw i64 %indvars.iv186 to i32    ; 3 uses
+  call void @_Z19get_subsampled_sizejj12heif_channel11heif_chromaPjS1_(i32 noundef %i.cg, i32 noundef %i.ch, i32 noundef %6, i32 noundef %i.u, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c)
   %i.ci = load ptr, ptr %i.a, align 8, !tbaa !77
-  %i.cj = load i32, ptr %i.b, align 4, !tbaa !113
-  %i.ck = load i32, ptr %i.c, align 4, !tbaa !113
-  %i.cl = call { i64, ptr } @heif_image_add_plane_safe(ptr noundef %i.ci, i32 noundef %7, i32 noundef %i.cj, i32 noundef %i.ck, i32 noundef %i.cc, ptr noundef %3) ; 2 uses
+  %i.cj = load i32, ptr %i.b, align 4, !tbaa !111
+  %i.ck = load i32, ptr %i.c, align 4, !tbaa !111
+  %i.cl = call { i64, ptr } @heif_image_add_plane_safe(ptr noundef %i.ci, i32 noundef %6, i32 noundef %i.cj, i32 noundef %i.ck, i32 noundef %i.cc, ptr noundef %3) ; 2 uses
   %i.cm = extractvalue { i64, ptr } %i.cl, 0      ; 3 uses
   %i.cn = and i64 %i.cm, 4294967295
   %.not138 = icmp eq i64 %i.cn, 0
@@ -480,8 +478,8 @@ bb.u:                                             ; preds = %bb.t, %._crit_edge1
 bb.v:                                             ; preds = %bb.u
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #22
   %i.cy = load ptr, ptr %i.a, align 8, !tbaa !77
-  %i.cz = call ptr @heif_image_get_plane2(ptr noundef %i.cy, i32 noundef %7, ptr noundef nonnull %i.d)
-  %i.da = load i32, ptr %i.c, align 4, !tbaa !113
+  %i.cz = call ptr @heif_image_get_plane2(ptr noundef %i.cy, i32 noundef %6, ptr noundef nonnull %i.d)
+  %i.da = load i32, ptr %i.c, align 4, !tbaa !111
   %.not178 = icmp eq i32 %i.da, 0
   br i1 %.not178, label %._crit_edge176, label %.lr.ph175
 
@@ -500,12 +498,12 @@ bb.w:                                             ; preds = %.lr.ph175, %bb.w
   %i.di = getelementptr inbounds nuw i8, ptr %i.cz, i64 %i.dh
   %i.dj = mul nsw i64 %i.de, %indvars.iv
   %i.dk = getelementptr inbounds nuw i8, ptr %i.ce, i64 %i.dj
-  %i.dl = load i32, ptr %i.b, align 4, !tbaa !113
+  %i.dl = load i32, ptr %i.b, align 4, !tbaa !111
   %i.dm = zext i32 %i.dl to i64
   %i.dn = mul nsw i64 %i.dm, %i.df
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.di, ptr align 1 %i.dk, i64 %i.dn, i1 false)
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.do = load i32, ptr %i.c, align 4, !tbaa !113
+  %i.do = load i32, ptr %i.c, align 4, !tbaa !111
   %i.dp = zext i32 %i.do to i64
   %i.dq = icmp samesign ult i64 %indvars.iv.next, %i.dp
   br i1 %i.dq, label %bb.w, label %._crit_edge176, !llvm.loop !74
@@ -709,7 +707,7 @@ _ZNSt3__15dequeI9Dav1dDataNS_9allocatorIS1_EEE5clearEv.exit: ; preds = %._crit_e
   tail call void @_ZdlPvm(ptr noundef %i.x, i64 noundef 4032) #21
   %i.y = getelementptr inbounds nuw i8, ptr %.06, i64 8 ; 2 uses
   %.not = icmp eq ptr %i.y, %i.v
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !114
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !112
 
 ._crit_edge:                                      ; preds = %.lr.ph
   %.pre = load ptr, ptr %i.a, align 8, !tbaa !37  ; 2 uses
@@ -892,7 +890,7 @@ declare ptr @__cxa_allocate_exception(i64) local_unnamed_addr
 define linkonce_odr hidden void @_ZNSt12length_errorC2B8ne180100EPKc(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef %1) unnamed_addr #0 comdat align 2 {
 bb.a:
   tail call void @_ZNSt11logic_errorC2EPKc(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef %1)
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVSt12length_error, i64 16), ptr %0, align 8, !tbaa !116
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVSt12length_error, i64 16), ptr %0, align 8, !tbaa !114
   ret void
 }
 
@@ -955,7 +953,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define internal noundef range(i32 0, 151) i32 @_ZL26dav1d_does_support_format2PK49heif_decoder_plugin_compressed_format_description(ptr nofree noundef readonly captures(none) %0) #17 {
 bb.a:
-  %i.a = load i32, ptr %0, align 4, !tbaa !118
+  %i.a = load i32, ptr %0, align 4, !tbaa !116
   %i.b = icmp eq i32 %i.a, 4
   %..i = select i1 %i.b, i32 150, i32 0
   ret i32 %..i
@@ -1084,7 +1082,7 @@ vector.body222:                                   ; preds = %vector.body222, %ve
   store <2 x ptr> %wide.load227, ptr %i.bf, align 8, !tbaa !41
   %index.next228 = add nuw i64 %index223, 4       ; 2 uses
   %i.bg = icmp eq i64 %index.next228, %n.vec221
-  br i1 %i.bg, label %middle.block229, label %vector.body222, !llvm.loop !119
+  br i1 %i.bg, label %middle.block229, label %vector.body222, !llvm.loop !117
 
 middle.block229:                                  ; preds = %vector.body222
   %cmp.n230 = icmp eq i64 %i.aw, %n.vec221
@@ -1103,7 +1101,7 @@ middle.block229:                                  ; preds = %vector.body222
   %i.bi = getelementptr inbounds nuw i8, ptr %.sroa.0.012.i.i.i, i64 8 ; 2 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %.sroa.08.011.i.i.i, i64 8
   %.not.i.i.i = icmp eq ptr %i.bi, %i.as
-  br i1 %.not.i.i.i, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i.i, label %.lr.ph.i.i.i, !llvm.loop !120
+  br i1 %.not.i.i.i, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i.i, label %.lr.ph.i.i.i, !llvm.loop !118
 
 _ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i.i: ; preds = %.lr.ph.i.i.i, %middle.block229, %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEEC2EmmS5_.exit.i
   %.sroa.0.0.lcssa.i.i.i = phi ptr [ %i.al, %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEEC2EmmS5_.exit.i ], [ %i.as, %middle.block229 ], [ %i.as, %.lr.ph.i.i.i ] ; 2 uses
@@ -1268,7 +1266,7 @@ vector.body203:                                   ; preds = %vector.body203, %ve
   store <2 x ptr> %wide.load208, ptr %i.ec, align 8, !tbaa !41
   %index.next209 = add nuw i64 %index204, 4       ; 2 uses
   %i.ed = icmp eq i64 %index.next209, %n.vec202
-  br i1 %i.ed, label %middle.block210, label %vector.body203, !llvm.loop !121
+  br i1 %i.ed, label %middle.block210, label %vector.body203, !llvm.loop !119
 
 middle.block210:                                  ; preds = %vector.body203
   %cmp.n211 = icmp eq i64 %i.dt, %n.vec202
@@ -1287,7 +1285,7 @@ middle.block210:                                  ; preds = %vector.body203
   %i.ef = getelementptr inbounds nuw i8, ptr %.sroa.0.012.i.i.i18, i64 8 ; 2 uses
   %i.eg = getelementptr inbounds nuw i8, ptr %.sroa.08.011.i.i.i19, i64 8
   %.not.i.i.i20 = icmp eq ptr %i.ef, %i.dp
-  br i1 %.not.i.i.i20, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i.i21, label %.lr.ph.i.i.i17, !llvm.loop !122
+  br i1 %.not.i.i.i20, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i.i21, label %.lr.ph.i.i.i17, !llvm.loop !120
 
 _ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i.i21: ; preds = %.lr.ph.i.i.i17, %middle.block210, %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEEC2EmmS5_.exit.i15
   %.sroa.0.0.lcssa.i.i.i22 = phi ptr [ %i.di, %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEEC2EmmS5_.exit.i15 ], [ %i.dp, %middle.block210 ], [ %i.dp, %.lr.ph.i.i.i17 ] ; 2 uses
@@ -1322,7 +1320,7 @@ bb.s:                                             ; preds = %bb.i
   %.sroa.speculated = select i1 %i.ep, i64 1, i64 %i.eo ; 3 uses
   %i.eq = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
   %i.er = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store ptr %i.bx, ptr %i.er, align 8, !tbaa !125
+  store ptr %i.bx, ptr %i.er, align 8, !tbaa !123
   %i.es = icmp ugt i64 %.sroa.speculated, 2305843009213693951
   br i1 %i.es, label %bb.t, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEEC2EmmS5_.exit
 
@@ -1512,7 +1510,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x ptr> %wide.load193, ptr %i.hj, align 8, !tbaa !41
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.hk = icmp eq i64 %index.next, %n.vec
-  br i1 %i.hk, label %middle.block, label %vector.body, !llvm.loop !123
+  br i1 %i.hk, label %middle.block, label %vector.body, !llvm.loop !121
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.ha, %n.vec
@@ -1531,7 +1529,7 @@ middle.block:                                     ; preds = %vector.body
   %i.hm = getelementptr inbounds nuw i8, ptr %.sroa.0.012.i.i.i51, i64 8 ; 2 uses
   %i.hn = getelementptr inbounds nuw i8, ptr %.sroa.08.011.i.i.i52, i64 8
   %.not.i.i.i53 = icmp eq ptr %i.hm, %i.gw
-  br i1 %.not.i.i.i53, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i.i54, label %.lr.ph.i.i.i50, !llvm.loop !124
+  br i1 %.not.i.i.i53, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i.i54, label %.lr.ph.i.i.i50, !llvm.loop !122
 
 _ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i.i54: ; preds = %.lr.ph.i.i.i50, %middle.block, %.noexc60
   %.sroa.0.0.lcssa.i.i.i55 = phi ptr [ %i.gs, %.noexc60 ], [ %i.gw, %middle.block ], [ %i.gw, %.lr.ph.i.i.i50 ]
@@ -1686,7 +1684,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x ptr> %wide.load21, ptr %i.ax, align 8, !tbaa !41
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.ay = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ay, label %middle.block, label %vector.body, !llvm.loop !126
+  br i1 %i.ay, label %middle.block, label %vector.body, !llvm.loop !124
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.ao, %n.vec
@@ -1705,7 +1703,7 @@ middle.block:                                     ; preds = %vector.body
   %i.ba = getelementptr inbounds nuw i8, ptr %.sroa.0.012.i.i, i64 8 ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %.sroa.08.011.i.i, i64 8
   %.not.i.i = icmp eq ptr %i.ba, %i.ak
-  br i1 %.not.i.i, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i, label %.lr.ph.i.i, !llvm.loop !127
+  br i1 %.not.i.i, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i, label %.lr.ph.i.i, !llvm.loop !125
 
 _ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i: ; preds = %.lr.ph.i.i, %middle.block, %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEEC2EmmS5_.exit
   %.sroa.0.0.lcssa.i.i = phi ptr [ %i.ad, %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEEC2EmmS5_.exit ], [ %i.ak, %middle.block ], [ %i.ak, %.lr.ph.i.i ] ; 2 uses
@@ -1844,7 +1842,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x ptr> %wide.load20, ptr %i.bb, align 8, !tbaa !41
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.bc = icmp eq i64 %index.next, %n.vec
-  br i1 %i.bc, label %middle.block, label %vector.body, !llvm.loop !128
+  br i1 %i.bc, label %middle.block, label %vector.body, !llvm.loop !126
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.as, %n.vec
@@ -1863,7 +1861,7 @@ middle.block:                                     ; preds = %vector.body
   %i.be = getelementptr inbounds nuw i8, ptr %.sroa.0.012.i.i, i64 8 ; 2 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %.sroa.08.011.i.i, i64 8
   %.not.i.i = icmp eq ptr %i.be, %i.ao
-  br i1 %.not.i.i, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i, label %.lr.ph.i.i, !llvm.loop !129
+  br i1 %.not.i.i, label %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i, label %.lr.ph.i.i, !llvm.loop !127
 
 _ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEE5clearB8ne180100Ev.exit.i: ; preds = %.lr.ph.i.i, %middle.block, %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEEC2EmmS5_.exit
   %.sroa.0.0.lcssa.i.i = phi ptr [ %i.ah, %_ZNSt3__114__split_bufferIP9Dav1dDataRNS_9allocatorIS2_EEEC2EmmS5_.exit ], [ %i.ao, %middle.block ], [ %i.ao, %.lr.ph.i.i ]
@@ -2074,23 +2072,21 @@ attributes #23 = { noreturn }
 !108 = !{!"_ZTS23heif_color_profile_nclx", !4, i64 0, !104, i64 4, !105, i64 8, !106, i64 12, !4, i64 16, !107, i64 20, !107, i64 24, !107, i64 28, !107, i64 32, !107, i64 36, !107, i64 40, !107, i64 44, !107, i64 48}
 !109 = !{!108, !4, i64 16}
 !110 = !{!85, !5, i64 68}
-!111 = !{!"_ZTS12heif_channel", !4, i64 0}
-!112 = !{!111, !111, i64 0}
-!113 = !{!5, !5, i64 0}
-!114 = distinct !{!114, !52}
-!115 = !{!"vtable pointer", !3, i64 0}
-!116 = !{!115, !115, i64 0}
-!117 = !{!"_ZTS49heif_decoder_plugin_compressed_format_description", !8, i64 0}
-!118 = !{!117, !8, i64 0}
+!111 = !{!5, !5, i64 0}
+!112 = distinct !{!112, !52}
+!113 = !{!"vtable pointer", !3, i64 0}
+!114 = !{!113, !113, i64 0}
+!115 = !{!"_ZTS49heif_decoder_plugin_compressed_format_description", !8, i64 0}
+!116 = !{!115, !8, i64 0}
+!117 = distinct !{!117, !52, !55, !56}
+!118 = distinct !{!118, !52, !55}
 !119 = distinct !{!119, !52, !55, !56}
 !120 = distinct !{!120, !52, !55}
 !121 = distinct !{!121, !52, !55, !56}
 !122 = distinct !{!122, !52, !55}
-!123 = distinct !{!123, !52, !55, !56}
-!124 = distinct !{!124, !52, !55}
-!125 = !{!57, !57, i64 0}
+!123 = !{!57, !57, i64 0}
+!124 = distinct !{!124, !52, !55, !56}
+!125 = distinct !{!125, !52, !55}
 !126 = distinct !{!126, !52, !55, !56}
 !127 = distinct !{!127, !52, !55}
-!128 = distinct !{!128, !52, !55, !56}
-!129 = distinct !{!129, !52, !55}
 end_hunk_1

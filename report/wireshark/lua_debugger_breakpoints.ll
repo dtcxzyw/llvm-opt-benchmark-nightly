@@ -205,8 +205,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.d = zext nneg i32 %1 to i64
-  %i.e = getelementptr [32 x i8], ptr @_ZN21LuaDbgBreakpointModes20kBreakpointEditModesE, i64 %i.d ; 3 uses
-  %10 = load i32, ptr %i.e, align 16
+  %i.e = getelementptr [32 x i8], ptr @_ZN21LuaDbgBreakpointModes20kBreakpointEditModesE, i64 %i.d ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #26
   call void @_ZNK7QObject8propertyEPKc(ptr dead_on_unwind nonnull writable sret(%class.QVariant) align 8 %2, ptr noundef nonnull align 8 dereferenceable_or_null(16) %0, ptr noundef @.str.15)
   %i.f = invoke noundef i32 @_ZNK8QVariant5toIntEPb(ptr noundef nonnull align 8 dereferenceable_or_null(32) %2, ptr noundef null)
@@ -479,7 +478,7 @@ bb.al:                                            ; preds = %bb.ak
 
 bb.am:                                            ; preds = %bb.al, %bb.ak
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #26
-  invoke void @_ZN8QVariantC1Ei(ptr noundef nonnull align 8 dereferenceable_or_null(32) %9, i32 noundef %10)
+  invoke void @_ZN8QVariantC1Ei(ptr noundef nonnull align 8 dereferenceable_or_null(32) %9, i32 noundef %1)
           to label %bb.an unwind label %bb.ap
 
 bb.an:                                            ; preds = %bb.am

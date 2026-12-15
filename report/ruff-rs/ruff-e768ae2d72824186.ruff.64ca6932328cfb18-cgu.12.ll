@@ -205,19 +205,19 @@ define noundef zeroext i1 @_RNvXsc_NvNtCs8EvorvD8vmS_4ruff7printer1__NtB5_16Inte
   br i1 %or.cond.i.i.not.peel, label %.critedge58, label %.loopexit.peel
 
 .loopexit.peel:                                   ; preds = %.backedge.i.i.peel.peel, %.lr.ph.split.i.i.preheader.peel
-  %.lcssa17.peel = phi ptr [ @142, %.lr.ph.split.i.i.preheader.peel ], [ getelementptr inbounds nuw (i8, ptr @142, i64 24), %.backedge.i.i.peel.peel ] ; 2 uses
+  %.lcssa19.peel = phi i64 [ 0, %.lr.ph.split.i.i.preheader.peel ], [ 1, %.backedge.i.i.peel.peel ] ; 2 uses
   %.lcssa.peel = phi i64 [ 1, %.lr.ph.split.i.i.preheader.peel ], [ 2, %.backedge.i.i.peel.peel ]
   %i.f = phi i8 [ -2, %.lr.ph.split.i.i.preheader.peel ], [ -3, %.backedge.i.i.peel.peel ]
-  %2 = getelementptr inbounds nuw i8, ptr %.lcssa17.peel, i64 8
-  %3 = load i64, ptr %2, align 8, !noalias !3948, !noundef !5
-  %i.g = and i8 %i.c, %i.f
-  %i.h = load ptr, ptr %.lcssa17.peel, align 8, !noalias !3948, !nonnull !5, !noundef !5
+  %2 = getelementptr inbounds nuw [24 x i8], ptr @142, i64 %.lcssa19.peel
+  %3 = add nuw nsw i64 %.lcssa19.peel, 15
+  %i.g = and i8 %i.f, %i.c
+  %i.h = load ptr, ptr %2, align 8, !noalias !3948, !nonnull !5, !noundef !5
   %i.i = call noundef zeroext i1 @_RNvXNtCs4NRVxsYgnAr_4core3fmtQNtB2_9FormatterNtB2_5Write9write_strCs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.b, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.h, i64 noundef %3)
   br i1 %i.i, label %_RINvNtCs3kOHrDoa4ON_8bitflags6parser9to_writerNtNtCs8EvorvD8vmS_4ruff7printer5FlagsQNtNtCs4NRVxsYgnAr_4core3fmt9FormatterEBM_.exit, label %.peel.newph
 
 .peel.newph:                                      ; preds = %.loopexit.peel, %bb.c
   %.sroa.14.0.i = phi i8 [ %i.p, %bb.c ], [ %i.g, %.loopexit.peel ] ; 7 uses
-  %.sroa.8.0.i = phi i64 [ %.lcssa.a, %bb.c ], [ %.lcssa.peel, %.loopexit.peel ] ; 3 uses
+  %.sroa.8.0.i = phi i64 [ %.lcssa.a, %bb.c ], [ %.lcssa.peel, %.loopexit.peel ] ; 4 uses
   %i.j = icmp ult i64 %.sroa.8.0.i, 2
   br i1 %i.j, label %.lr.ph.i.i, label %.loopexit.i
 
@@ -226,15 +226,14 @@ define noundef zeroext i1 @_RNvXsc_NvNtCs8EvorvD8vmS_4ruff7printer1__NtB5_16Inte
   br i1 %i.k, label %.thread.i, label %.lr.ph.split.i.i.preheader
 
 .lr.ph.split.i.i.preheader:                       ; preds = %.lr.ph.i.i
-  %4 = getelementptr inbounds nuw [24 x i8], ptr @142, i64 %.sroa.8.0.i ; 2 uses
   %i.l = add nuw nsw i64 %.sroa.8.0.i, 1          ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %.val.i.i.peel = load i8, ptr %5, align 8, !noalias !3948, !noundef !5 ; 4 uses
+  %4 = trunc nuw nsw i64 %.sroa.8.0.i to i8       ; 2 uses
+  %.val.i.i.peel = add nuw nsw i8 %4, 1           ; 2 uses
   %i.m = and i8 %.val.i.i.peel, %i.c
-  %6 = icmp eq i8 %i.m, %.val.i.i.peel
+  %5 = icmp ne i8 %i.m, 0
   %i.n = and i8 %.val.i.i.peel, %.sroa.14.0.i
   %i.o = icmp ne i8 %i.n, 0
-  %or.cond.i.i.peel = and i1 %i.o, %6
+  %or.cond.i.i.peel = and i1 %i.o, %5
   br i1 %or.cond.i.i.peel, label %.loopexit, label %.backedge.i.i.peel
 
 .backedge.i.i.peel:                               ; preds = %.lr.ph.split.i.i.preheader
@@ -249,14 +248,14 @@ define noundef zeroext i1 @_RNvXsc_NvNtCs8EvorvD8vmS_4ruff7printer1__NtB5_16Inte
   br label %.loopexit12.sink.split.i
 
 .loopexit:                                        ; preds = %.backedge.i.i.peel, %.lr.ph.split.i.i.preheader
-  %.lcssa17 = phi ptr [ %4, %.lr.ph.split.i.i.preheader ], [ getelementptr inbounds nuw (i8, ptr @142, i64 24), %.backedge.i.i.peel ] ; 2 uses
+  %.lcssa19 = phi i64 [ %.sroa.8.0.i, %.lr.ph.split.i.i.preheader ], [ 1, %.backedge.i.i.peel ] ; 2 uses
   %.lcssa.a = phi i64 [ %i.l, %.lr.ph.split.i.i.preheader ], [ 2, %.backedge.i.i.peel ]
-  %.val.i.i.lcssa = phi i8 [ %.val.i.i.peel, %.lr.ph.split.i.i.preheader ], [ 2, %.backedge.i.i.peel ]
-  %7 = getelementptr inbounds nuw i8, ptr %.lcssa17, i64 8
-  %8 = load i64, ptr %7, align 8, !noalias !3948, !noundef !5
-  %9 = xor i8 %.val.i.i.lcssa, -1
-  %i.p = and i8 %.sroa.14.0.i, %9
-  %i.q = load ptr, ptr %.lcssa17, align 8, !noalias !3948, !nonnull !5, !noundef !5
+  %.val.i.i.lcssa = phi i8 [ %4, %.lr.ph.split.i.i.preheader ], [ 1, %.backedge.i.i.peel ]
+  %6 = getelementptr inbounds nuw [24 x i8], ptr @142, i64 %.lcssa19
+  %7 = add nuw nsw i64 %.lcssa19, 15
+  %8 = sub nuw nsw i8 -2, %.val.i.i.lcssa
+  %i.p = and i8 %8, %.sroa.14.0.i
+  %i.q = load ptr, ptr %6, align 8, !noalias !3948, !nonnull !5, !noundef !5
   %i.r = call noundef zeroext i1 @_RNvXNtCs4NRVxsYgnAr_4core3fmtQNtB2_9FormatterNtB2_5Write9write_strCs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.b, ptr noalias noundef nonnull readonly captures(address, read_provenance) @11, i64 noundef 3)
   br i1 %i.r, label %_RINvNtCs3kOHrDoa4ON_8bitflags6parser9to_writerNtNtCs8EvorvD8vmS_4ruff7printer5FlagsQNtNtCs4NRVxsYgnAr_4core3fmt9FormatterEBM_.exit, label %bb.c
 
@@ -295,7 +294,7 @@ bb.b:                                             ; preds = %bb.a
   br label %.loopexit12.sink.split.i
 
 bb.c:                                             ; preds = %.loopexit
-  %i.w = call noundef zeroext i1 @_RNvXNtCs4NRVxsYgnAr_4core3fmtQNtB2_9FormatterNtB2_5Write9write_strCs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.b, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.q, i64 noundef %8)
+  %i.w = call noundef zeroext i1 @_RNvXNtCs4NRVxsYgnAr_4core3fmtQNtB2_9FormatterNtB2_5Write9write_strCs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.b, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.q, i64 noundef %7)
   br i1 %i.w, label %_RINvNtCs3kOHrDoa4ON_8bitflags6parser9to_writerNtNtCs8EvorvD8vmS_4ruff7printer5FlagsQNtNtCs4NRVxsYgnAr_4core3fmt9FormatterEBM_.exit, label %.peel.newph, !llvm.loop !3945
 
 _RINvNtCs3kOHrDoa4ON_8bitflags6parser9to_writerNtNtCs8EvorvD8vmS_4ruff7printer5FlagsQNtNtCs4NRVxsYgnAr_4core3fmt9FormatterEBM_.exit: ; preds = %.loopexit.peel, %.loopexit, %bb.c, %.loopexit12.sink.split.i

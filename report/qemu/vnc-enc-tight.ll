@@ -205,11 +205,10 @@ define internal fastcc range(i32 -1, 2) i32 @send_full_color_rect(ptr noundef %0
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 2720 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 2725
-  %i.c = load i8, ptr %i.b, align 1
-  %6 = zext i8 %i.c to i64
-  %7 = getelementptr inbounds nuw [56 x i8], ptr @tight_conf, i64 %6
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 24
-  %9 = load i32, ptr %8, align 8
+  %i.c = load i8, ptr %i.b, align 1               ; 2 uses
+  %6 = icmp ult i8 %i.c, 10
+  tail call void @llvm.assume(i1 %6)
+  %7 = zext nneg i8 %i.c to i32
   %.val = load i32, ptr %i.a, align 8
   %.not.i = icmp eq i32 %.val, -260
   br i1 %.not.i, label %bb.b, label %tight_can_send_png_rect.exit.thread
@@ -370,7 +369,7 @@ bb.h:                                             ; preds = %tight_can_send_png_
 
 tight_pack24.exit:                                ; preds = %.lr.ph.i.prol.loopexit, %.lr.ph.i, %bb.g, %bb.h
   %.pre-phi37 = phi i64 [ %.pre36, %bb.h ], [ %i.au, %bb.g ], [ %i.au, %.lr.ph.i ], [ %i.au, %.lr.ph.i.prol.loopexit ]
-  %i.cg = tail call fastcc i32 @tight_compress_data(ptr noundef nonnull %0, ptr noundef nonnull %i.a, i32 noundef 0, i64 noundef %.pre-phi37, i32 noundef %9, i32 noundef 0)
+  %i.cg = tail call fastcc i32 @tight_compress_data(ptr noundef nonnull %0, ptr noundef nonnull %i.a, i32 noundef 0, i64 noundef %.pre-phi37, i32 noundef %7, i32 noundef 0)
   %i.ch = icmp sgt i32 %i.cg, -1
   %i.ci = zext i1 %i.ch to i32
   br label %bb.i
@@ -773,10 +772,12 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #12
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 2720
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 2725
-  %i.f = load i8, ptr %i.e, align 1
-  %i.g = zext i8 %i.f to i64
-  %i.h = getelementptr inbounds nuw [8 x i8], ptr @tight_png_conf, i64 %i.g ; 2 uses
-  %8 = load i32, ptr %i.h, align 8
+  %i.f = load i8, ptr %i.e, align 1               ; 3 uses
+  %i.g = zext nneg i8 %i.f to i64
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr @tight_png_conf, i64 %i.g
+  %8 = icmp ult i8 %i.f, 10
+  tail call void @llvm.assume(i1 %8)
+  %9 = zext nneg i8 %i.f to i32
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 4
   %i.j = load i32, ptr %i.i, align 4
   %i.k = tail call noalias ptr @png_create_write_struct_2(ptr noundef nonnull @.str, ptr noundef null, ptr noundef null, ptr noundef null, ptr noundef null, ptr noundef nonnull @vnc_png_malloc, ptr noundef nonnull @vnc_png_free) #12 ; 9 uses
@@ -796,7 +797,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   tail call void @png_set_write_fn(ptr noundef nonnull %i.k, ptr noundef nonnull %1, ptr noundef nonnull @png_write_data, ptr noundef nonnull @png_flush_data) #12
-  tail call void @png_set_compression_level(ptr noundef nonnull %i.k, i32 noundef %8) #12
+  tail call void @png_set_compression_level(ptr noundef nonnull %i.k, i32 noundef %9) #12
   tail call void @png_set_filter(ptr noundef nonnull %i.k, i32 noundef 0, i32 noundef %i.j) #12
   %.not.not = icmp eq ptr %6, null                ; 4 uses
   %. = select i1 %.not.not, i32 2, i32 3
@@ -1199,6 +1200,9 @@ declare i32 @vnc_server_fb_stride(ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #10
 
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
+declare void @llvm.assume(i1 noundef) #11
+
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umin.i32(i32, i32) #10
 
@@ -1207,9 +1211,6 @@ declare i32 @llvm.smax.i32(i32, i32) #10
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x i32> @llvm.smin.v4i32(<4 x i32>, <4 x i32>) #10
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #11
 
 attributes #0 = { nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

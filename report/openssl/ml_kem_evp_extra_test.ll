@@ -31,7 +31,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.20 = private unnamed_addr constant [29 x i8] c"test_non_derandomised_ml_kem\00", align 1
 @.str.21 = private unnamed_addr constant [12 x i8] c"test_ml_kem\00", align 1
 @.str.22 = private unnamed_addr constant [35 x i8] c"test_mlx_kem_dup_partial_selection\00", align 1
-@test_non_derandomised_ml_kem.alg = internal unnamed_addr constant [3 x i32] [i32 1454, i32 1455, i32 1456], align 4
 @.str.23 = private unnamed_addr constant [34 x i8] c"privctx = RAND_get0_private(NULL)\00", align 1
 @.str.24 = private unnamed_addr constant [32 x i8] c"pubctx = RAND_get0_public(NULL)\00", align 1
 @.str.25 = private unnamed_addr constant [44 x i8] c"sha256 = EVP_MD_fetch(NULL, \22sha256\22, NULL)\00", align 1
@@ -214,8 +213,8 @@ bb.d:                                             ; preds = %.preheader, %bb.al
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #5
   store i32 256, ptr %i.f, align 4, !tbaa !17
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #5
-  %6 = getelementptr inbounds nuw [4 x i8], ptr @test_non_derandomised_ml_kem.alg, i64 %indvars.iv
-  %7 = load i32, ptr %6, align 4, !tbaa !17
+  %6 = trunc i64 %indvars.iv to i32
+  %7 = add i32 %6, 1454
   %i.p = call ptr @ossl_ml_kem_get_vinfo(i32 noundef %7) #5 ; 5 uses
   %i.q = icmp eq ptr %i.p, null
   br i1 %i.q, label %bb.al, label %bb.e

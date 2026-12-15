@@ -25,7 +25,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.11 = private unnamed_addr constant [31 x i8] c"Number of tabs added to output\00", align 1
 @.str.12 = private unnamed_addr constant [5 x i8] c"seed\00", align 1
 @.str.13 = private unnamed_addr constant [35 x i8] c"Seed value to randomize tests with\00", align 1
-@setup_tests.expected_errors = internal unnamed_addr constant [5 x { ptr, i32, [4 x i8] }] [{ ptr, i32, [4 x i8] } { ptr @.str.14, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.15, i32 2, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.16, i32 3, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.17, i32 4, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.18, i32 5, [4 x i8] zeroinitializer }], align 16
 @.str.14 = private unnamed_addr constant [3 x i8] c"OK\00", align 1
 @.str.15 = private unnamed_addr constant [4 x i8] c"BIO\00", align 1
 @.str.16 = private unnamed_addr constant [7 x i8] c"decode\00", align 1
@@ -101,7 +100,7 @@ bb.f:                                             ; preds = %bb.e
 .preheader.preheader:                             ; preds = %bb.f
   %i.j = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(3) @.str.14, ptr noundef nonnull dereferenceable(1) %i.d) #7
   %i.k = icmp eq i32 %i.j, 0
-  br i1 %i.k, label %bb.h, label %.preheader.1.a
+  br i1 %i.k, label %.preheader.1.a, label %.preheader.2.a
 
 bb.g:                                             ; preds = %bb.f
   tail call void (ptr, i32, ptr, ...) @test_error(ptr noundef nonnull @.str.19, i32 noundef 143, ptr noundef nonnull @.str.24, ptr noundef %i.b) #6
@@ -121,47 +120,41 @@ bb.g:                                             ; preds = %bb.f
   %i.s = icmp eq ptr %i.r, null
   br i1 %i.s, label %.loopexit, label %.lr.ph
 
-.preheader.1.a:                                   ; preds = %.preheader.preheader
-  %0 = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.15, ptr noundef nonnull dereferenceable(1) %i.d) #7
-  %1 = icmp eq i32 %0, 0
-  br i1 %1, label %bb.h, label %.preheader.2.a
+.preheader.1.a:                                   ; preds = %bb.h, %.preheader.4.a, %.preheader.3.a, %.preheader.2.a, %.preheader.preheader
+  %.122.lcssa = phi i32 [ 1, %.preheader.preheader ], [ 2, %.preheader.2.a ], [ 3, %.preheader.3.a ], [ 4, %.preheader.4.a ], [ 5, %bb.h ]
+  store i32 %.122.lcssa, ptr @expected_error, align 4, !tbaa !14
+  br label %bb.k
 
-.preheader.2.a:                                   ; preds = %.preheader.1.a
-  %i.t = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(7) @.str.16, ptr noundef nonnull dereferenceable(1) %i.d) #7
+.preheader.2.a:                                   ; preds = %.preheader.preheader
+  %i.t = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.15, ptr noundef nonnull dereferenceable(1) %i.d) #7
   %i.u = icmp eq i32 %i.t, 0
-  br i1 %i.u, label %bb.h, label %.preheader.3.a
+  br i1 %i.u, label %.preheader.1.a, label %.preheader.3.a
 
 .preheader.3.a:                                   ; preds = %.preheader.2.a
-  %i.v = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(7) @.str.17, ptr noundef nonnull dereferenceable(1) %i.d) #7
+  %i.v = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(7) @.str.16, ptr noundef nonnull dereferenceable(1) %i.d) #7
   %i.w = icmp eq i32 %i.v, 0
-  br i1 %i.w, label %bb.h, label %.preheader.4.a
+  br i1 %i.w, label %.preheader.1.a, label %.preheader.4.a
 
 .preheader.4.a:                                   ; preds = %.preheader.3.a
-  %i.x = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(8) @.str.18, ptr noundef nonnull dereferenceable(1) %i.d) #7
+  %i.x = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(7) @.str.17, ptr noundef nonnull dereferenceable(1) %i.d) #7
   %i.y = icmp eq i32 %i.x, 0
-  br i1 %i.y, label %bb.h, label %thread-pre-split
+  br i1 %i.y, label %.preheader.1.a, label %bb.h
 
-thread-pre-split:                                 ; preds = %.preheader.4.a
+bb.h:                                             ; preds = %.preheader.4.a
+  %0 = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(8) @.str.18, ptr noundef nonnull dereferenceable(1) %i.d) #7
+  %1 = icmp eq i32 %0, 0
+  br i1 %1, label %.preheader.1.a, label %bb.i
+
+bb.i:                                             ; preds = %bb.h
   %.pr = load i32, ptr @expected_error, align 4, !tbaa !14
-  br label %bb.i
-
-bb.h:                                             ; preds = %.preheader.4.a, %.preheader.3.a, %.preheader.2.a, %.preheader.1.a, %.preheader.preheader
-  %.lcssa = phi ptr [ @setup_tests.expected_errors, %.preheader.preheader ], [ getelementptr inbounds nuw (i8, ptr @setup_tests.expected_errors, i64 16), %.preheader.1.a ], [ getelementptr inbounds nuw (i8, ptr @setup_tests.expected_errors, i64 32), %.preheader.2.a ], [ getelementptr inbounds nuw (i8, ptr @setup_tests.expected_errors, i64 48), %.preheader.3.a ], [ getelementptr inbounds nuw (i8, ptr @setup_tests.expected_errors, i64 64), %.preheader.4.a ]
-  %2 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %3 = load i32, ptr %2, align 8, !tbaa !20       ; 2 uses
-  store i32 %3, ptr @expected_error, align 4, !tbaa !14
-  br label %bb.i
-
-bb.i:                                             ; preds = %thread-pre-split, %bb.h
-  %4 = phi i32 [ %.pr, %thread-pre-split ], [ %3, %bb.h ]
-  %i.z = icmp eq i32 %4, 0
+  %i.z = icmp eq i32 %.pr, 0
   br i1 %i.z, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
   tail call void (ptr, i32, ptr, ...) @test_error(ptr noundef nonnull @.str.19, i32 noundef 163, ptr noundef nonnull @.str.27, ptr noundef nonnull %i.d) #6
   br label %.loopexit
 
-bb.k:                                             ; preds = %bb.i
+bb.k:                                             ; preds = %.preheader.1.a, %bb.i
   tail call void @add_test(ptr noundef nonnull @.str.28, ptr noundef nonnull @test_bad_asn1) #6
   br label %.loopexit
 
@@ -374,6 +367,4 @@ attributes #7 = { nounwind willreturn memory(read) }
 !16 = !{!"p1 _ZTS16ASN1_TEMPLATE_st", !9, i64 0}
 !17 = !{!"ASN1_ITEM_st", !5, i64 0, !15, i64 8, !16, i64 16, !15, i64 24, !9, i64 32, !15, i64 40, !10, i64 48}
 !18 = !{!17, !10, i64 48}
-!19 = !{!"", !10, i64 0, !6, i64 8}
-!20 = !{!19, !6, i64 8}
 end_hunk_0

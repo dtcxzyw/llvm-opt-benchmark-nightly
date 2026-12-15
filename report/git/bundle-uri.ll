@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/git/original/bundle-uri?download=true
 inline.NumInlined: 62
 inline.NumDeleted: 20
-loop-unroll.NumCompletelyUnrolled: 4
-loop-unroll.NumUnrolled: 4
+loop-unroll.NumCompletelyUnrolled: 3
+loop-unroll.NumUnrolled: 3
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -46,7 +46,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.17 = private unnamed_addr constant [48 x i8] c"bundle-uri: line is not of the form 'key=value'\00", align 1
 @.str.18 = private unnamed_addr constant [40 x i8] c"bundle-uri: line has empty key or value\00", align 1
 @.str.19 = private unnamed_addr constant [14 x i8] c"creationToken\00", align 1
-@heuristics = internal unnamed_addr constant [2 x { i32, [4 x i8], ptr }] [{ i32, [4 x i8], ptr } { i32 0, [4 x i8] zeroinitializer, ptr @.str.9 }, { i32, [4 x i8], ptr } { i32 1, [4 x i8] zeroinitializer, ptr @.str.19 }], align 16
 @.str.21 = private unnamed_addr constant [15 x i8] c"[bundle \22%s\22]\0A\00", align 1
 @.str.22 = private unnamed_addr constant [11 x i8] c"\09uri = %s\0A\00", align 1
 @.str.23 = private unnamed_addr constant [20 x i8] c"\09# uri = (missing)\0A\00", align 1
@@ -240,16 +239,12 @@ bb.a:
   %i.d = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.4, i32 noundef %i.c) #14 ; 0 uses
   %i.e = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.5, ptr noundef nonnull %switch.select17) #14 ; 0 uses
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !30   ; 2 uses
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !30
   %cond = icmp eq i32 %i.g, 1
   br i1 %cond, label %bb.b, label %.loopexit
 
 bb.b:                                             ; preds = %bb.a
-  %3 = zext nneg i32 %i.g to i64
-  %4 = getelementptr inbounds nuw [16 x i8], ptr @heuristics, i64 %3
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %6 = load ptr, ptr %5, align 8, !tbaa !49
-  %i.h = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.6, ptr noundef %6) #14 ; 0 uses
+  %i.h = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.6, ptr noundef nonnull @.str.19) #14 ; 0 uses
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.a, %bb.b
@@ -390,7 +385,7 @@ bb.j:                                             ; preds = %.lr.ph, %_.exit26
   %.2 = phi i32 [ %.130, %.lr.ph ], [ 1, %_.exit26 ] ; 2 uses
   %i.u = call ptr @hashmap_iter_next(ptr noundef nonnull %5) #14 ; 2 uses
   %.not21 = icmp eq ptr %i.u, null
-  br i1 %.not21, label %._crit_edge, label %.lr.ph, !llvm.loop !50
+  br i1 %.not21, label %._crit_edge, label %.lr.ph, !llvm.loop !48
 
 ._crit_edge:                                      ; preds = %bb.j, %bb.g
   %.1.lcssa = phi i32 [ 0, %bb.g ], [ %.2, %bb.j ]
@@ -598,7 +593,7 @@ bb.h:                                             ; preds = %bb.g
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, ptr noundef nonnull align 8 dereferenceable(24) @__const.bundle_list_update.id, i64 24, i1 false)
   %i.m = load ptr, ptr @the_repository, align 8, !tbaa !35
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 16
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !70
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !68
   %i.p = call i32 @odb_mkstemp(ptr noundef %i.o, ptr noundef nonnull %7, ptr noundef nonnull @.str.29) #14 ; 2 uses
   %i.q = icmp slt i32 %i.p, 0
   br i1 %i.q, label %bb.i, label %find_temp_filename.exit
@@ -674,23 +669,23 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %bb.o
   call void (ptr, ...) @strvec_pushl(ptr noundef nonnull %5, ptr noundef nonnull @.str.37, ptr noundef %i.y, ptr noundef null) #14
   %i.ai = getelementptr inbounds nuw i8, ptr %5, i64 88
-  store i32 -1, ptr %i.ai, align 8, !tbaa !74
+  store i32 -1, ptr %i.ai, align 8, !tbaa !72
   %i.aj = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 2 uses
-  store i32 -1, ptr %i.aj, align 8, !tbaa !75
+  store i32 -1, ptr %i.aj, align 8, !tbaa !73
   %i.ak = getelementptr inbounds nuw i8, ptr %5, i64 84 ; 2 uses
-  store i32 -1, ptr %i.ak, align 4, !tbaa !76
+  store i32 -1, ptr %i.ak, align 4, !tbaa !74
   %i.al = call i32 @start_command(ptr noundef nonnull %5) #14
   %.not29.i.i = icmp eq i32 %i.al, 0
   br i1 %.not29.i.i, label %bb.r, label %download_https_uri_to_file.exit.i
 
 bb.r:                                             ; preds = %bb.q
-  %i.am = load i32, ptr %i.aj, align 8, !tbaa !75
+  %i.am = load i32, ptr %i.aj, align 8, !tbaa !73
   %i.an = call noalias ptr @fdopen(i32 noundef %i.am, ptr noundef nonnull @.str.38) #14 ; 5 uses
   %.not30.i.i = icmp eq ptr %i.an, null
   br i1 %.not30.i.i, label %.thread46.i.i, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  %i.ao = load i32, ptr %i.ak, align 4, !tbaa !76
+  %i.ao = load i32, ptr %i.ak, align 4, !tbaa !74
   %i.ap = call noalias ptr @fdopen(i32 noundef %i.ao, ptr noundef nonnull @.str.39) #14 ; 4 uses
   %.not31.i.i = icmp eq ptr %i.ap, null           ; 2 uses
   br i1 %.not31.i.i, label %.thread.i.i, label %bb.t
@@ -725,7 +720,7 @@ bb.u:                                             ; preds = %bb.u, %.lr.ph.i.i
   %i.az = load i64, ptr %i.as, align 8
   %i.ba = icmp ne i64 %i.az, 0
   %or.cond.i.i = select i1 %.not32.i.i, i1 %i.ba, i1 false
-  br i1 %or.cond.i.i, label %bb.u, label %._crit_edge.i.i, !llvm.loop !51
+  br i1 %or.cond.i.i, label %bb.u, label %._crit_edge.i.i, !llvm.loop !49
 
 ._crit_edge.i.i:                                  ; preds = %bb.u
   %i.bb = icmp eq i32 %spec.select.i.i, 0
@@ -837,7 +832,7 @@ bb.ab:                                            ; preds = %bb.aa
   call void @hashmap_init(ptr noundef nonnull %i.cf, ptr noundef nonnull @compare_bundles, ptr noundef null, i64 noundef 0) #14
   %i.ch = load ptr, ptr %i.d, align 8, !tbaa !26
   %i.ci = load ptr, ptr %i.k, align 8, !tbaa !27
-  %i.cj = call i32 @bundle_uri_parse_config_format(ptr noundef %i.ch, ptr noundef %i.ci, ptr noundef nonnull %4), !inline_history !52 ; 2 uses
+  %i.cj = call i32 @bundle_uri_parse_config_format(ptr noundef %i.ch, ptr noundef %i.ci, ptr noundef nonnull %4), !inline_history !50 ; 2 uses
   %.not.i = icmp eq i32 %i.cj, 0
   br i1 %.not.i, label %bb.ac, label %fetch_bundle_list_in_config_format.exit.thread
 
@@ -858,7 +853,7 @@ bb.ae:                                            ; preds = %bb.ad
 _.exit65:                                         ; preds = %bb.ad, %bb.ae
   %.0.i64 = phi ptr [ %i.cn, %bb.ae ], [ @.str.44, %bb.ad ]
   %i.co = load ptr, ptr %i.d, align 8, !tbaa !26
-  call void (ptr, ...) @warning(ptr noundef %.0.i64, ptr noundef %i.co) #14, !inline_history !52
+  call void (ptr, ...) @warning(ptr noundef %.0.i64, ptr noundef %i.co) #14, !inline_history !50
   br label %fetch_bundle_list_in_config_format.exit.thread
 
 bb.af:                                            ; preds = %bb.ac
@@ -868,24 +863,24 @@ bb.af:                                            ; preds = %bb.ac
   br i1 %i.cr, label %bb.ag, label %bb.ah
 
 bb.ag:                                            ; preds = %bb.af
-  %i.cs = call fastcc i32 @fetch_bundles_by_token(ptr noundef %0, ptr noundef nonnull %4), !inline_history !52
+  %i.cs = call fastcc i32 @fetch_bundles_by_token(ptr noundef %0, ptr noundef nonnull %4), !inline_history !50
   %i.ct = getelementptr inbounds nuw i8, ptr %3, i64 64
   store i32 1, ptr %i.ct, align 8, !tbaa !30
   br label %fetch_bundle_list_in_config_format.exit
 
 bb.ah:                                            ; preds = %bb.af
-  %i.cu = call fastcc i32 @download_bundle_list(ptr noundef %0, ptr noundef nonnull %4, ptr noundef %3, i32 noundef range(i32 -2147483647, 4) %2), !inline_history !52
+  %i.cu = call fastcc i32 @download_bundle_list(ptr noundef %0, ptr noundef nonnull %4, ptr noundef %3, i32 noundef range(i32 -2147483647, 4) %2), !inline_history !50
   br label %fetch_bundle_list_in_config_format.exit
 
 fetch_bundle_list_in_config_format.exit.thread:   ; preds = %bb.ab, %_.exit65
   %.0.i58.ph = phi i32 [ -1, %_.exit65 ], [ %i.cj, %bb.ab ]
-  call void @clear_bundle_list(ptr noundef nonnull %4), !inline_history !52
+  call void @clear_bundle_list(ptr noundef nonnull %4), !inline_history !50
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
   br label %bb.aj
 
 fetch_bundle_list_in_config_format.exit:          ; preds = %bb.ag, %bb.ah
   %.0.i58 = phi i32 [ %i.cs, %bb.ag ], [ %i.cu, %bb.ah ] ; 2 uses
-  call void @clear_bundle_list(ptr noundef nonnull %4), !inline_history !52
+  call void @clear_bundle_list(ptr noundef nonnull %4), !inline_history !50
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
   %.not39 = icmp eq i32 %.0.i58, 0
   br i1 %.not39, label %.thread45, label %bb.aj
@@ -1099,7 +1094,7 @@ bb.b:                                             ; preds = %bb.a
 hashmap_get_size.exit:                            ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.h = load i32, ptr %i.g, align 8, !tbaa !77
+  %i.h = load i32, ptr %i.g, align 8, !tbaa !75
   %i.i = zext i32 %i.h to i64
   %i.j = shl nuw nsw i64 %i.i, 3
   %i.k = tail call ptr @xmalloc(i64 noundef %i.j) #14 ; 5 uses
@@ -1317,7 +1312,7 @@ bb.a:
 
 .lr.ph.i.us:                                      ; preds = %.lr.ph.i.preheader, %.lr.ph.i.us
   %.0813.i.us = phi ptr [ %i.g, %.lr.ph.i.us ], [ %i.d, %.lr.ph.i.preheader ]
-  %i.f = call fastcc i32 @fetch_bundle_uri_internal(ptr noundef %0, ptr noundef nonnull %.0813.i.us, i32 noundef %i.e, ptr noundef %2), !inline_history !78 ; 0 uses
+  %i.f = call fastcc i32 @fetch_bundle_uri_internal(ptr noundef %0, ptr noundef nonnull %.0813.i.us, i32 noundef %i.e, ptr noundef %2), !inline_history !76 ; 0 uses
   %i.g = call ptr @hashmap_iter_next(ptr noundef nonnull %4) #14 ; 2 uses
   %.not.i.us = icmp eq ptr %i.g, null
   br i1 %.not.i.us, label %for_all_bundles_in_list.exit, label %.lr.ph.i.us, !llvm.loop !0
@@ -1329,7 +1324,7 @@ bb.a:
   br i1 %.not.i4, label %bb.b, label %download_bundle_to_file.exit
 
 bb.b:                                             ; preds = %.lr.ph.i
-  %i.h = call fastcc i32 @fetch_bundle_uri_internal(ptr noundef %0, ptr noundef nonnull %.0813.i, i32 noundef %i.e, ptr noundef %2), !inline_history !78
+  %i.h = call fastcc i32 @fetch_bundle_uri_internal(ptr noundef %0, ptr noundef nonnull %.0813.i, i32 noundef %i.e, ptr noundef %2), !inline_history !76
   %.not9.i = icmp eq i32 %i.h, 0
   %i.i = zext i1 %.not9.i to i32
   br label %download_bundle_to_file.exit
@@ -1378,13 +1373,13 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = call fastcc ptr @_(ptr noundef nonnull @.str.14)
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !79
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !77
   call void (ptr, ...) @die(ptr noundef %i.c, ptr noundef %i.e) #16
   unreachable
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !80
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !78
   %.not = icmp eq i32 %i.g, 2
   br i1 %.not, label %bb.e, label %bb.d
 
@@ -1416,7 +1411,7 @@ bb.a:
   br i1 %i.a, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = load i32, ptr %3, align 8, !tbaa !81
+  %i.b = load i32, ptr %3, align 8, !tbaa !79
   tail call void (i32, ptr, ...) @packet_write_fmt(i32 noundef %i.b, ptr noundef nonnull @.str.60, ptr noundef %0, ptr noundef %1) #14
   br label %bb.c
 
@@ -1756,11 +1751,11 @@ bb.a:
   %i.a = tail call i32 @fetch_pack_fsck_objects() #14
   %.not = icmp eq i32 %i.a, 0
   %i.b = select i1 %.not, i32 2, i32 6
-  store i32 %i.b, ptr %4, align 8, !tbaa !83
+  store i32 %i.b, ptr %4, align 8, !tbaa !81
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 4
   store i32 0, ptr %i.c, align 4
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store ptr null, ptr %i.d, align 8, !tbaa !84
+  store ptr null, ptr %i.d, align 8, !tbaa !82
   %i.e = call i32 @read_bundle_header(ptr noundef nonnull %1, ptr noundef nonnull %2) #14 ; 2 uses
   %i.f = icmp slt i32 %i.e, 0
   br i1 %i.f, label %.critedge, label %bb.b
@@ -1773,17 +1768,17 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   call void @strbuf_add(ptr noundef nonnull %3, ptr noundef nonnull @.str.45, i64 noundef 13) #14
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
-  %i.i = load i64, ptr %i.h, align 8, !tbaa !85   ; 3 uses
+  %i.i = load i64, ptr %i.h, align 8, !tbaa !83   ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 3 uses
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !89   ; 3 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !87   ; 3 uses
   %.not1723 = icmp eq ptr %i.k, null
   br i1 %.not1723, label %.critedge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.c
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
-  %i.n = load ptr, ptr %i.j, align 8, !tbaa !89
-  %i.o = load i64, ptr %i.l, align 8, !tbaa !90
+  %i.n = load ptr, ptr %i.j, align 8, !tbaa !87
+  %i.o = load i64, ptr %i.l, align 8, !tbaa !88
   %i.p = getelementptr inbounds nuw [16 x i8], ptr %i.n, i64 %i.o
   %i.q = icmp ult ptr %i.k, %i.p
   br i1 %i.q, label %.lr.ph31, label %.critedge
@@ -1791,9 +1786,9 @@ bb.c:                                             ; preds = %bb.b
 .lr.ph31:                                         ; preds = %.lr.ph, %skip_prefix_impl.exit
   %.02430 = phi ptr [ %i.aw, %skip_prefix_impl.exit ], [ %i.k, %.lr.ph ] ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %.02430, i64 8
-  %i.s = load ptr, ptr %i.r, align 8, !tbaa !92
+  %i.s = load ptr, ptr %i.r, align 8, !tbaa !90
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #14
-  %i.t = load ptr, ptr %.02430, align 8, !tbaa !93 ; 6 uses
+  %i.t = load ptr, ptr %.02430, align 8, !tbaa !91 ; 6 uses
   %scevgep = getelementptr i8, ptr %i.t, i64 5    ; 2 uses
   %i.u = load i8, ptr %i.t, align 1, !tbaa !33
   %i.v = icmp eq i8 %i.u, 114
@@ -1824,7 +1819,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.ah, label %bb.h, label %skip_prefix_impl.exit
 
 bb.h:                                             ; preds = %bb.g
-  %i.ai = load i64, ptr %3, align 8, !tbaa !94
+  %i.ai = load i64, ptr %3, align 8, !tbaa !92
   %spec.select.i = call i64 @llvm.usub.sat.i64(i64 %i.ai, i64 1)
   %i.aj = icmp ugt i64 %i.i, %spec.select.i
   br i1 %i.aj, label %bb.i, label %bb.j
@@ -1834,7 +1829,7 @@ bb.i:                                             ; preds = %bb.h
   unreachable
 
 bb.j:                                             ; preds = %bb.h
-  store i64 %i.i, ptr %i.h, align 8, !tbaa !85
+  store i64 %i.i, ptr %i.h, align 8, !tbaa !83
   %i.ak = load ptr, ptr %i.m, align 8, !tbaa !40  ; 2 uses
   %.not9.i = icmp eq ptr %i.ak, @strbuf_slopbuf
   br i1 %.not9.i, label %bb.l, label %bb.k
@@ -1871,8 +1866,8 @@ strbuf_setlen.exit:                               ; preds = %bb.k, %bb.l
 skip_prefix_impl.exit:                            ; preds = %.lr.ph31, %bb.d, %bb.e, %bb.f, %bb.g, %strbuf_setlen.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
   %i.aw = getelementptr inbounds nuw i8, ptr %.02430, i64 16 ; 2 uses
-  %i.ax = load ptr, ptr %i.j, align 8, !tbaa !89
-  %i.ay = load i64, ptr %i.l, align 8, !tbaa !90
+  %i.ax = load ptr, ptr %i.j, align 8, !tbaa !87
+  %i.ay = load i64, ptr %i.l, align 8, !tbaa !88
   %i.az = getelementptr inbounds nuw [16 x i8], ptr %i.ax, i64 %i.ay
   %i.ba = icmp ult ptr %i.aw, %i.az
   br i1 %i.ba, label %.lr.ph31, label %.critedge
@@ -2027,51 +2022,49 @@ attributes #16 = { noreturn nounwind }
 !45 = !{!44, !44, i64 0}
 !46 = !{!17, !17, i64 0}
 !47 = !{!"packet_reader", !10, i64 0, !17, i64 8, !23, i64 16, !17, i64 24, !10, i64 32, !10, i64 36, !10, i64 40, !10, i64 44, !17, i64 48, !10, i64 56, !10, i64 60, !17, i64 64, !36, i64 72, !39, i64 80}
-!48 = !{!"", !10, i64 0, !17, i64 8}
-!49 = !{!48, !17, i64 8}
-!50 = distinct !{!50, !28}
-!51 = distinct !{!51, !28}
-!52 = distinct !{null}
-!53 = !{!"p1 _ZTS15object_database", !13, i64 0}
-!54 = !{!"p1 _ZTS18parsed_object_pool", !13, i64 0}
-!55 = !{!"p1 _ZTS9ref_store", !13, i64 0}
-!56 = !{!"_Bool", !9, i64 0}
-!57 = !{!"p1 _ZTS8mem_pool", !13, i64 0}
-!58 = !{!"strmap", !16, i64 0, !57, i64 48, !10, i64 56}
-!59 = !{!"repo_path_cache", !17, i64 0, !17, i64 8, !17, i64 16, !17, i64 24, !17, i64 32, !17, i64 40, !17, i64 48}
-!60 = !{!"p1 _ZTS18fsmonitor_settings", !13, i64 0}
-!61 = !{!"repo_settings", !10, i64 0, !10, i64 4, !10, i64 8, !10, i64 12, !10, i64 16, !10, i64 20, !10, i64 24, !10, i64 28, !10, i64 32, !10, i64 36, !10, i64 40, !10, i64 44, !10, i64 48, !10, i64 52, !60, i64 56, !10, i64 64, !10, i64 68, !10, i64 72, !10, i64 76, !10, i64 80, !10, i64 84, !10, i64 88, !10, i64 92, !23, i64 96, !23, i64 104, !23, i64 112, !23, i64 120, !10, i64 128, !17, i64 136}
-!62 = !{!"p1 _ZTS10config_set", !13, i64 0}
-!63 = !{!"p1 _ZTS15submodule_cache", !13, i64 0}
-!64 = !{!"p1 _ZTS11index_state", !13, i64 0}
-!65 = !{!"p1 _ZTS12remote_state", !13, i64 0}
-!66 = !{!"repo_config_values", !17, i64 0, !10, i64 8, !10, i64 12, !10, i64 16, !10, i64 20, !10, i64 24, !10, i64 28, !10, i64 32, !10, i64 36, !10, i64 40, !10, i64 44}
-!67 = !{!"p1 _ZTS6strmap", !13, i64 0}
-!68 = !{!"p1 _ZTS22promisor_remote_config", !13, i64 0}
-!69 = !{!"repository", !17, i64 0, !17, i64 8, !53, i64 16, !54, i64 24, !55, i64 32, !56, i64 40, !58, i64 48, !58, i64 112, !59, i64 176, !17, i64 232, !17, i64 240, !17, i64 248, !56, i64 256, !56, i64 257, !17, i64 264, !61, i64 272, !62, i64 416, !63, i64 424, !64, i64 432, !65, i64 440, !36, i64 448, !36, i64 456, !66, i64 464, !10, i64 512, !17, i64 520, !10, i64 528, !10, i64 532, !67, i64 536, !10, i64 544, !58, i64 552, !38, i64 616, !17, i64 656, !68, i64 664, !10, i64 672, !10, i64 676, !10, i64 680, !10, i64 684, !10, i64 688, !56, i64 689, !56, i64 690}
-!70 = !{!69, !53, i64 16}
-!71 = !{!"p2 omnipotent char", !14, i64 0}
-!72 = !{!"strvec", !71, i64 0, !23, i64 8, !23, i64 16}
-!73 = !{!"child_process", !72, i64 0, !72, i64 24, !10, i64 48, !10, i64 52, !23, i64 56, !17, i64 64, !17, i64 72, !10, i64 80, !10, i64 84, !10, i64 88, !17, i64 96, !10, i64 104, !10, i64 104, !10, i64 104, !10, i64 104, !10, i64 104, !10, i64 104, !53, i64 112, !10, i64 120, !10, i64 120, !10, i64 120, !10, i64 120, !13, i64 128}
-!74 = !{!73, !10, i64 88}
-!75 = !{!73, !10, i64 80}
-!76 = !{!73, !10, i64 84}
-!77 = !{!16, !10, i64 24}
-!78 = distinct !{null, ptr @for_all_bundles_in_list}
-!79 = !{!47, !17, i64 48}
-!80 = !{!47, !10, i64 40}
-!81 = !{!47, !10, i64 0}
-!82 = !{!"unbundle_opts", !10, i64 0, !17, i64 8}
-!83 = !{!82, !10, i64 0}
-!84 = !{!82, !17, i64 8}
-!85 = !{!39, !23, i64 8}
-!86 = !{!"p1 _ZTS27list_objects_filter_options", !13, i64 0}
-!87 = !{!"list_objects_filter_options", !39, i64 0, !10, i64 24, !10, i64 28, !10, i64 28, !17, i64 32, !23, i64 40, !23, i64 48, !10, i64 56, !23, i64 64, !23, i64 72, !86, i64 80}
-!88 = !{!"bundle_header", !10, i64 0, !38, i64 8, !38, i64 48, !36, i64 88, !87, i64 96}
-!89 = !{!88, !37, i64 48}
-!90 = !{!88, !23, i64 56}
-!91 = !{!"string_list_item", !17, i64 0, !13, i64 8}
-!92 = !{!91, !13, i64 8}
-!93 = !{!91, !17, i64 0}
-!94 = !{!39, !23, i64 0}
+!48 = distinct !{!48, !28}
+!49 = distinct !{!49, !28}
+!50 = distinct !{null}
+!51 = !{!"p1 _ZTS15object_database", !13, i64 0}
+!52 = !{!"p1 _ZTS18parsed_object_pool", !13, i64 0}
+!53 = !{!"p1 _ZTS9ref_store", !13, i64 0}
+!54 = !{!"_Bool", !9, i64 0}
+!55 = !{!"p1 _ZTS8mem_pool", !13, i64 0}
+!56 = !{!"strmap", !16, i64 0, !55, i64 48, !10, i64 56}
+!57 = !{!"repo_path_cache", !17, i64 0, !17, i64 8, !17, i64 16, !17, i64 24, !17, i64 32, !17, i64 40, !17, i64 48}
+!58 = !{!"p1 _ZTS18fsmonitor_settings", !13, i64 0}
+!59 = !{!"repo_settings", !10, i64 0, !10, i64 4, !10, i64 8, !10, i64 12, !10, i64 16, !10, i64 20, !10, i64 24, !10, i64 28, !10, i64 32, !10, i64 36, !10, i64 40, !10, i64 44, !10, i64 48, !10, i64 52, !58, i64 56, !10, i64 64, !10, i64 68, !10, i64 72, !10, i64 76, !10, i64 80, !10, i64 84, !10, i64 88, !10, i64 92, !23, i64 96, !23, i64 104, !23, i64 112, !23, i64 120, !10, i64 128, !17, i64 136}
+!60 = !{!"p1 _ZTS10config_set", !13, i64 0}
+!61 = !{!"p1 _ZTS15submodule_cache", !13, i64 0}
+!62 = !{!"p1 _ZTS11index_state", !13, i64 0}
+!63 = !{!"p1 _ZTS12remote_state", !13, i64 0}
+!64 = !{!"repo_config_values", !17, i64 0, !10, i64 8, !10, i64 12, !10, i64 16, !10, i64 20, !10, i64 24, !10, i64 28, !10, i64 32, !10, i64 36, !10, i64 40, !10, i64 44}
+!65 = !{!"p1 _ZTS6strmap", !13, i64 0}
+!66 = !{!"p1 _ZTS22promisor_remote_config", !13, i64 0}
+!67 = !{!"repository", !17, i64 0, !17, i64 8, !51, i64 16, !52, i64 24, !53, i64 32, !54, i64 40, !56, i64 48, !56, i64 112, !57, i64 176, !17, i64 232, !17, i64 240, !17, i64 248, !54, i64 256, !54, i64 257, !17, i64 264, !59, i64 272, !60, i64 416, !61, i64 424, !62, i64 432, !63, i64 440, !36, i64 448, !36, i64 456, !64, i64 464, !10, i64 512, !17, i64 520, !10, i64 528, !10, i64 532, !65, i64 536, !10, i64 544, !56, i64 552, !38, i64 616, !17, i64 656, !66, i64 664, !10, i64 672, !10, i64 676, !10, i64 680, !10, i64 684, !10, i64 688, !54, i64 689, !54, i64 690}
+!68 = !{!67, !51, i64 16}
+!69 = !{!"p2 omnipotent char", !14, i64 0}
+!70 = !{!"strvec", !69, i64 0, !23, i64 8, !23, i64 16}
+!71 = !{!"child_process", !70, i64 0, !70, i64 24, !10, i64 48, !10, i64 52, !23, i64 56, !17, i64 64, !17, i64 72, !10, i64 80, !10, i64 84, !10, i64 88, !17, i64 96, !10, i64 104, !10, i64 104, !10, i64 104, !10, i64 104, !10, i64 104, !10, i64 104, !51, i64 112, !10, i64 120, !10, i64 120, !10, i64 120, !10, i64 120, !13, i64 128}
+!72 = !{!71, !10, i64 88}
+!73 = !{!71, !10, i64 80}
+!74 = !{!71, !10, i64 84}
+!75 = !{!16, !10, i64 24}
+!76 = distinct !{null, ptr @for_all_bundles_in_list}
+!77 = !{!47, !17, i64 48}
+!78 = !{!47, !10, i64 40}
+!79 = !{!47, !10, i64 0}
+!80 = !{!"unbundle_opts", !10, i64 0, !17, i64 8}
+!81 = !{!80, !10, i64 0}
+!82 = !{!80, !17, i64 8}
+!83 = !{!39, !23, i64 8}
+!84 = !{!"p1 _ZTS27list_objects_filter_options", !13, i64 0}
+!85 = !{!"list_objects_filter_options", !39, i64 0, !10, i64 24, !10, i64 28, !10, i64 28, !17, i64 32, !23, i64 40, !23, i64 48, !10, i64 56, !23, i64 64, !23, i64 72, !84, i64 80}
+!86 = !{!"bundle_header", !10, i64 0, !38, i64 8, !38, i64 48, !36, i64 88, !85, i64 96}
+!87 = !{!86, !37, i64 48}
+!88 = !{!86, !23, i64 56}
+!89 = !{!"string_list_item", !17, i64 0, !13, i64 8}
+!90 = !{!89, !13, i64 8}
+!91 = !{!89, !17, i64 0}
+!92 = !{!39, !23, i64 0}
 end_hunk_0

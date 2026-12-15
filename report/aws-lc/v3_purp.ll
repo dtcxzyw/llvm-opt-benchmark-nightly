@@ -49,7 +49,7 @@ bb.d:                                             ; preds = %bb.c
   %i.e = getelementptr inbounds nuw [48 x i8], ptr @xstandard, i64 %i.d ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %i.g = load ptr, ptr %i.f, align 16, !tbaa !40
-  %i.h = tail call i32 %i.g(ptr noundef nonnull %i.e, ptr noundef %0, i32 noundef %2) #7
+  %i.h = tail call i32 %i.g(ptr noundef nonnull %i.e, ptr noundef %0, i32 noundef %2) #8
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b, %bb.a
@@ -62,31 +62,31 @@ define range(i32 0, 2) i32 @x509v3_cache_extensions(ptr noundef %0) local_unname
 bb.a:
   %i.a = alloca i32, align 4                      ; 5 uses
   %i.b = alloca i32, align 4                      ; 22 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 5 uses
-  tail call void @CRYPTO_MUTEX_lock_read(ptr noundef nonnull %i.c) #7
+  tail call void @CRYPTO_MUTEX_lock_read(ptr noundef nonnull %i.c) #8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 43 uses
   %i.e = load i32, ptr %i.d, align 8, !tbaa !24
   %i.f = and i32 %i.e, 256
-  tail call void @CRYPTO_MUTEX_unlock_read(ptr noundef nonnull %i.c) #7
+  tail call void @CRYPTO_MUTEX_unlock_read(ptr noundef nonnull %i.c) #8
   %.not = icmp eq i32 %i.f, 0
   br i1 %.not, label %bb.b, label %bb.bk
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @CRYPTO_MUTEX_lock_write(ptr noundef nonnull %i.c) #7
+  tail call void @CRYPTO_MUTEX_lock_write(ptr noundef nonnull %i.c) #8
   %i.g = load i32, ptr %i.d, align 8, !tbaa !24
   %i.h = and i32 %i.g, 256
   %.not116 = icmp eq i32 %i.h, 0
   br i1 %.not116, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @CRYPTO_MUTEX_unlock_write(ptr noundef nonnull %i.c) #7
+  tail call void @CRYPTO_MUTEX_unlock_write(ptr noundef nonnull %i.c) #8
   br label %bb.bk
 
 bb.d:                                             ; preds = %bb.b
-  %i.i = tail call ptr @EVP_sha256() #7
+  %i.i = tail call ptr @EVP_sha256() #8
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 120
-  %i.k = tail call i32 @X509_digest(ptr noundef nonnull %0, ptr noundef %i.i, ptr noundef nonnull %i.j, ptr noundef null) #7
+  %i.k = tail call i32 @X509_digest(ptr noundef nonnull %0, ptr noundef %i.i, ptr noundef nonnull %i.j, ptr noundef null) #8
   %.not117 = icmp eq i32 %i.k, 0
   br i1 %.not117, label %bb.e, label %bb.f
 
@@ -97,7 +97,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %i.n = tail call i64 @X509_get_version(ptr noundef nonnull %0) #7
+  %i.n = tail call i64 @X509_get_version(ptr noundef nonnull %0) #8
   %i.o = icmp eq i64 %i.n, 0
   br i1 %i.o, label %bb.g, label %bb.h
 
@@ -108,7 +108,7 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  %i.r = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 87, ptr noundef nonnull %i.b, ptr noundef null) #7 ; 4 uses
+  %i.r = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 87, ptr noundef nonnull %i.b, ptr noundef null) #8 ; 4 uses
   %.not118 = icmp eq ptr %i.r, null
   br i1 %.not118, label %bb.p, label %bb.i
 
@@ -143,14 +143,14 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.l
-  %i.ac = call i64 @ASN1_INTEGER_get(ptr noundef nonnull %i.w) #7
+  %i.ac = call i64 @ASN1_INTEGER_get(ptr noundef nonnull %i.w) #8
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.k, %bb.m, %bb.n
   %.sink161 = phi i64 [ 0, %bb.m ], [ %i.ac, %bb.n ], [ -1, %bb.k ]
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 %.sink161, ptr %i.ad, align 8, !tbaa !25
-  call void @BASIC_CONSTRAINTS_free(ptr noundef nonnull %i.r) #7
+  call void @BASIC_CONSTRAINTS_free(ptr noundef nonnull %i.r) #8
   br label %.sink.split
 
 bb.p:                                             ; preds = %bb.h
@@ -166,7 +166,7 @@ bb.p:                                             ; preds = %bb.h
   br label %bb.q
 
 bb.q:                                             ; preds = %.sink.split, %bb.p
-  %i.ah = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 83, ptr noundef nonnull %i.b, ptr noundef null) #7 ; 4 uses
+  %i.ah = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 83, ptr noundef nonnull %i.b, ptr noundef null) #8 ; 4 uses
   %.not123 = icmp eq ptr %i.ah, null
   br i1 %.not123, label %bb.w, label %bb.r
 
@@ -203,7 +203,7 @@ bb.v:                                             ; preds = %bb.s, %bb.t, %bb.u
   %i.av = load i32, ptr %i.d, align 8, !tbaa !24
   %i.aw = or i32 %i.av, 2
   store i32 %i.aw, ptr %i.d, align 8, !tbaa !24
-  call void @ASN1_BIT_STRING_free(ptr noundef nonnull %i.ah) #7
+  call void @ASN1_BIT_STRING_free(ptr noundef nonnull %i.ah) #8
   br label %bb.y
 
 bb.w:                                             ; preds = %bb.q
@@ -220,7 +220,7 @@ bb.x:                                             ; preds = %bb.w
 bb.y:                                             ; preds = %bb.w, %bb.x, %bb.v
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 3 uses
   store i32 0, ptr %i.ba, align 8, !tbaa !29
-  %i.bb = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 126, ptr noundef nonnull %i.b, ptr noundef null) #7 ; 5 uses
+  %i.bb = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 126, ptr noundef nonnull %i.b, ptr noundef null) #8 ; 5 uses
   %.not125 = icmp eq ptr %i.bb, null
   br i1 %.not125, label %bb.aj, label %bb.z
 
@@ -228,14 +228,14 @@ bb.z:                                             ; preds = %bb.y
   %i.bc = load i32, ptr %i.d, align 8, !tbaa !24
   %i.bd = or i32 %i.bc, 4
   store i32 %i.bd, ptr %i.d, align 8, !tbaa !24
-  %i.be = call i64 @OPENSSL_sk_num(ptr noundef nonnull %i.bb) #7
+  %i.be = call i64 @OPENSSL_sk_num(ptr noundef nonnull %i.bb) #8
   %.not148 = icmp eq i64 %i.be, 0
   br i1 %.not148, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.z, %bb.ai
   %.0109145 = phi i64 [ %i.bj, %bb.ai ], [ 0, %bb.z ] ; 2 uses
-  %i.bf = call ptr @OPENSSL_sk_value(ptr noundef nonnull %i.bb, i64 noundef %.0109145) #7
-  %i.bg = call i32 @OBJ_obj2nid(ptr noundef %i.bf) #7
+  %i.bf = call ptr @OPENSSL_sk_value(ptr noundef nonnull %i.bb, i64 noundef %.0109145) #8
+  %i.bg = call i32 @OBJ_obj2nid(ptr noundef %i.bf) #8
   switch i32 %i.bg, label %bb.ai [
     i32 129, label %.sink.split166
     i32 130, label %bb.aa
@@ -282,12 +282,12 @@ bb.ah:                                            ; preds = %.lr.ph
 
 bb.ai:                                            ; preds = %.sink.split166, %.lr.ph
   %i.bj = add nuw i64 %.0109145, 1                ; 2 uses
-  %i.bk = call i64 @OPENSSL_sk_num(ptr noundef nonnull %i.bb) #7
+  %i.bk = call i64 @OPENSSL_sk_num(ptr noundef nonnull %i.bb) #8
   %i.bl = icmp ult i64 %i.bj, %i.bk
   br i1 %i.bl, label %.lr.ph, label %._crit_edge, !llvm.loop !41
 
 ._crit_edge:                                      ; preds = %bb.ai, %bb.z
-  call void @OPENSSL_sk_pop_free_ex(ptr noundef nonnull %i.bb, ptr noundef nonnull @sk_ASN1_OBJECT_call_free_func, ptr noundef nonnull @ASN1_OBJECT_free) #7
+  call void @OPENSSL_sk_pop_free_ex(ptr noundef nonnull %i.bb, ptr noundef nonnull @sk_ASN1_OBJECT_call_free_func, ptr noundef nonnull @ASN1_OBJECT_free) #8
   br label %bb.al
 
 bb.aj:                                            ; preds = %bb.y
@@ -302,7 +302,7 @@ bb.ak:                                            ; preds = %bb.aj
   br label %bb.al
 
 bb.al:                                            ; preds = %bb.aj, %bb.ak, %._crit_edge
-  %i.bp = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 71, ptr noundef nonnull %i.b, ptr noundef null) #7 ; 4 uses
+  %i.bp = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 71, ptr noundef nonnull %i.b, ptr noundef null) #8 ; 4 uses
   %.not127 = icmp eq ptr %i.bp, null
   br i1 %.not127, label %bb.ap, label %bb.am
 
@@ -325,7 +325,7 @@ bb.ao:                                            ; preds = %bb.am, %bb.an
   %i.bx = load i32, ptr %i.d, align 8, !tbaa !24
   %i.by = or i32 %i.bx, 8
   store i32 %i.by, ptr %i.d, align 8, !tbaa !24
-  call void @ASN1_BIT_STRING_free(ptr noundef nonnull %i.bp) #7
+  call void @ASN1_BIT_STRING_free(ptr noundef nonnull %i.bp) #8
   br label %bb.ar
 
 bb.ap:                                            ; preds = %bb.al
@@ -340,7 +340,7 @@ bb.aq:                                            ; preds = %bb.ap
   br label %bb.ar
 
 bb.ar:                                            ; preds = %bb.ap, %bb.aq, %bb.ao
-  %i.cc = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 82, ptr noundef nonnull %i.b, ptr noundef null) #7 ; 2 uses
+  %i.cc = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 82, ptr noundef nonnull %i.b, ptr noundef null) #8 ; 2 uses
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 80
   store ptr %i.cc, ptr %i.cd, align 8, !tbaa !32
   %i.ce = icmp eq ptr %i.cc, null
@@ -356,7 +356,7 @@ bb.as:                                            ; preds = %bb.ar
   br label %bb.at
 
 bb.at:                                            ; preds = %bb.as, %bb.ar
-  %i.cj = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 90, ptr noundef nonnull %i.b, ptr noundef null) #7 ; 2 uses
+  %i.cj = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 90, ptr noundef nonnull %i.b, ptr noundef null) #8 ; 2 uses
   %i.ck = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
   store ptr %i.cj, ptr %i.ck, align 8, !tbaa !33
   %i.cl = icmp eq ptr %i.cj, null
@@ -372,9 +372,9 @@ bb.au:                                            ; preds = %bb.at
   br label %bb.av
 
 bb.av:                                            ; preds = %bb.au, %bb.at
-  %i.cq = call ptr @X509_get_subject_name(ptr noundef nonnull %0) #7
-  %i.cr = call ptr @X509_get_issuer_name(ptr noundef nonnull %0) #7
-  %i.cs = call i32 @X509_NAME_cmp(ptr noundef %i.cq, ptr noundef %i.cr) #7
+  %i.cq = call ptr @X509_get_subject_name(ptr noundef nonnull %0) #8
+  %i.cr = call ptr @X509_get_issuer_name(ptr noundef nonnull %0) #8
+  %i.cs = call i32 @X509_NAME_cmp(ptr noundef %i.cq, ptr noundef %i.cr) #8
   %.not129 = icmp eq i32 %i.cs, 0
   br i1 %.not129, label %bb.aw, label %bb.ba
 
@@ -406,7 +406,7 @@ bb.az:                                            ; preds = %bb.ay, %bb.ax
   br label %bb.ba
 
 bb.ba:                                            ; preds = %bb.aw, %bb.ay, %bb.az, %bb.av
-  %i.de = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 85, ptr noundef nonnull %i.b, ptr noundef null) #7 ; 2 uses
+  %i.de = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 85, ptr noundef nonnull %i.b, ptr noundef null) #8 ; 2 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 104
   store ptr %i.de, ptr %i.df, align 8, !tbaa !52
   %i.dg = icmp eq ptr %i.de, null
@@ -422,7 +422,7 @@ bb.bb:                                            ; preds = %bb.ba
   br label %bb.bc
 
 bb.bc:                                            ; preds = %bb.bb, %bb.ba
-  %i.dl = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 666, ptr noundef nonnull %i.b, ptr noundef null) #7 ; 2 uses
+  %i.dl = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 666, ptr noundef nonnull %i.b, ptr noundef null) #8 ; 2 uses
   %i.dm = getelementptr inbounds nuw i8, ptr %0, i64 112
   store ptr %i.dl, ptr %i.dm, align 8, !tbaa !53
   %i.dn = icmp eq ptr %i.dl, null
@@ -438,8 +438,8 @@ bb.bd:                                            ; preds = %bb.bc
   br label %bb.be
 
 bb.be:                                            ; preds = %bb.bd, %bb.bc
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
-  %i.ds = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 103, ptr noundef nonnull %i.a, ptr noundef null) #7 ; 3 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
+  %i.ds = call ptr @X509_get_ext_d2i(ptr noundef nonnull %0, i32 noundef 103, ptr noundef nonnull %i.a, ptr noundef null) #8 ; 3 uses
   %i.dt = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 3 uses
   store ptr %i.ds, ptr %i.dt, align 8, !tbaa !54
   %i.du = icmp eq ptr %i.ds, null
@@ -449,14 +449,14 @@ bb.be:                                            ; preds = %bb.bd, %bb.bc
   br i1 %or.cond.i, label %.loopexit143, label %.preheader.i
 
 .preheader.i:                                     ; preds = %bb.be
-  %i.dx = call i64 @OPENSSL_sk_num(ptr noundef %i.ds) #7
+  %i.dx = call i64 @OPENSSL_sk_num(ptr noundef %i.ds) #8
   %.not1317.i = icmp eq i64 %i.dx, 0
   br i1 %.not1317.i, label %setup_crldp.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %setup_dp.exit.thread.i
   %.018.i = phi i64 [ %i.er, %setup_dp.exit.thread.i ], [ 0, %.preheader.i ] ; 2 uses
   %i.dy = load ptr, ptr %i.dt, align 8, !tbaa !54
-  %i.dz = call ptr @OPENSSL_sk_value(ptr noundef %i.dy, i64 noundef %.018.i) #7 ; 3 uses
+  %i.dz = call ptr @OPENSSL_sk_value(ptr noundef %i.dy, i64 noundef %.018.i) #8 ; 3 uses
   %i.ea = load ptr, ptr %i.dz, align 8, !tbaa !57 ; 2 uses
   %.not.i.i = icmp eq ptr %i.ea, null
   br i1 %.not.i.i, label %setup_dp.exit.thread.i, label %bb.bf
@@ -469,21 +469,21 @@ bb.bf:                                            ; preds = %.lr.ph.i
 .preheader.i.i:                                   ; preds = %bb.bf
   %i.ec = getelementptr inbounds nuw i8, ptr %i.dz, i64 16 ; 3 uses
   %i.ed = load ptr, ptr %i.ec, align 8, !tbaa !61
-  %i.ee = call i64 @OPENSSL_sk_num(ptr noundef %i.ed) #7
+  %i.ee = call i64 @OPENSSL_sk_num(ptr noundef %i.ed) #8
   %.not23.i.i = icmp eq i64 %i.ee, 0
   br i1 %.not23.i.i, label %.loopexit.thread.i.i, label %.lr.ph.i.i
 
 bb.bg:                                            ; preds = %.lr.ph.i.i
   %i.ef = add nuw i64 %.01422.i.i, 1              ; 2 uses
   %i.eg = load ptr, ptr %i.ec, align 8, !tbaa !61
-  %i.eh = call i64 @OPENSSL_sk_num(ptr noundef %i.eg) #7
+  %i.eh = call i64 @OPENSSL_sk_num(ptr noundef %i.eg) #8
   %i.ei = icmp ult i64 %i.ef, %i.eh
   br i1 %i.ei, label %.lr.ph.i.i, label %.loopexit.thread.i.i, !llvm.loop !42
 
 .lr.ph.i.i:                                       ; preds = %.preheader.i.i, %bb.bg
   %.01422.i.i = phi i64 [ %i.ef, %bb.bg ], [ 0, %.preheader.i.i ] ; 2 uses
   %i.ej = load ptr, ptr %i.ec, align 8, !tbaa !61
-  %i.ek = call ptr @OPENSSL_sk_value(ptr noundef %i.ej, i64 noundef %.01422.i.i) #7 ; 2 uses
+  %i.ek = call ptr @OPENSSL_sk_value(ptr noundef %i.ej, i64 noundef %.01422.i.i) #8 ; 2 uses
   %i.el = load i32, ptr %i.ek, align 8, !tbaa !35
   %.not19.i.i = icmp eq i32 %i.el, 4
   br i1 %.not19.i.i, label %.loopexit.i.i, label %bb.bg
@@ -495,29 +495,29 @@ bb.bg:                                            ; preds = %.lr.ph.i.i
   br i1 %.not20.i.i, label %.loopexit.thread.i.i, label %setup_dp.exit.i
 
 .loopexit.thread.i.i:                             ; preds = %bb.bg, %.loopexit.i.i, %.preheader.i.i
-  %i.eo = call ptr @X509_get_issuer_name(ptr noundef nonnull %0) #7
+  %i.eo = call ptr @X509_get_issuer_name(ptr noundef nonnull %0) #8
   br label %setup_dp.exit.i
 
 setup_dp.exit.i:                                  ; preds = %.loopexit.thread.i.i, %.loopexit.i.i
   %.3.i.i = phi ptr [ %i.en, %.loopexit.i.i ], [ %i.eo, %.loopexit.thread.i.i ]
   %i.ep = load ptr, ptr %i.dz, align 8, !tbaa !57
-  %i.eq = call i32 @DIST_POINT_set_dpname(ptr noundef %i.ep, ptr noundef %.3.i.i) #7
+  %i.eq = call i32 @DIST_POINT_set_dpname(ptr noundef %i.ep, ptr noundef %.3.i.i) #8
   %.not.i = icmp eq i32 %i.eq, 0
   br i1 %.not.i, label %.loopexit143, label %setup_dp.exit.thread.i
 
 setup_dp.exit.thread.i:                           ; preds = %setup_dp.exit.i, %bb.bf, %.lr.ph.i
   %i.er = add nuw i64 %.018.i, 1                  ; 2 uses
   %i.es = load ptr, ptr %i.dt, align 8, !tbaa !54
-  %i.et = call i64 @OPENSSL_sk_num(ptr noundef %i.es) #7
+  %i.et = call i64 @OPENSSL_sk_num(ptr noundef %i.es) #8
   %.not13.not.i = icmp ult i64 %i.er, %i.et
   br i1 %.not13.not.i, label %.lr.ph.i, label %setup_crldp.exit, !llvm.loop !43
 
 setup_crldp.exit:                                 ; preds = %setup_dp.exit.thread.i, %.preheader.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   br label %bb.bh
 
 .loopexit143:                                     ; preds = %setup_dp.exit.i, %bb.be
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %i.eu = load i32, ptr %i.d, align 8, !tbaa !24
   %i.ev = or i32 %i.eu, 128
   store i32 %i.ev, ptr %i.d, align 8, !tbaa !24
@@ -525,20 +525,20 @@ setup_crldp.exit:                                 ; preds = %setup_dp.exit.threa
 
 bb.bh:                                            ; preds = %setup_crldp.exit, %.loopexit143
   store i32 0, ptr %i.b, align 4, !tbaa !26
-  %i.ew = call i32 @X509_get_ext_count(ptr noundef nonnull %0) #7
+  %i.ew = call i32 @X509_get_ext_count(ptr noundef nonnull %0) #8
   %i.ex = icmp sgt i32 %i.ew, 0
   br i1 %i.ex, label %.lr.ph147, label %.loopexit
 
 .lr.ph147:                                        ; preds = %bb.bh, %X509_supported_extension.exit.thread
   %i.ey = load i32, ptr %i.b, align 4, !tbaa !26
-  %i.ez = call ptr @X509_get_ext(ptr noundef nonnull %0, i32 noundef %i.ey) #7 ; 2 uses
-  %i.fa = call i32 @X509_EXTENSION_get_critical(ptr noundef %i.ez) #7
+  %i.ez = call ptr @X509_get_ext(ptr noundef nonnull %0, i32 noundef %i.ey) #8 ; 2 uses
+  %i.fa = call i32 @X509_EXTENSION_get_critical(ptr noundef %i.ez) #8
   %.not133 = icmp eq i32 %i.fa, 0
   br i1 %.not133, label %X509_supported_extension.exit.thread, label %bb.bi
 
 bb.bi:                                            ; preds = %.lr.ph147
-  %i.fb = call ptr @X509_EXTENSION_get_object(ptr noundef %i.ez) #7
-  %i.fc = call i32 @OBJ_obj2nid(ptr noundef %i.fb) #7
+  %i.fb = call ptr @X509_EXTENSION_get_object(ptr noundef %i.ez) #8
+  %i.fc = call i32 @OBJ_obj2nid(ptr noundef %i.fb) #8
   switch i32 %i.fc, label %bb.bj [
     i32 747, label %X509_supported_extension.exit.thread
     i32 666, label %X509_supported_extension.exit.thread
@@ -563,16 +563,16 @@ X509_supported_extension.exit.thread:             ; preds = %bb.bi, %bb.bi, %bb.
   %i.ff = load i32, ptr %i.b, align 4, !tbaa !26
   %i.fg = add nsw i32 %i.ff, 1                    ; 2 uses
   store i32 %i.fg, ptr %i.b, align 4, !tbaa !26
-  %i.fh = call i32 @X509_get_ext_count(ptr noundef nonnull %0) #7
+  %i.fh = call i32 @X509_get_ext_count(ptr noundef nonnull %0) #8
   %i.fi = icmp slt i32 %i.fg, %i.fh
   br i1 %i.fi, label %.lr.ph147, label %.loopexit, !llvm.loop !44
 
 .loopexit:                                        ; preds = %X509_supported_extension.exit.thread, %bb.bh, %bb.bj
-  %i.fj = call i32 @x509_init_signature_info(ptr noundef nonnull %0) #7 ; 0 uses
+  %i.fj = call i32 @x509_init_signature_info(ptr noundef nonnull %0) #8 ; 0 uses
   %i.fk = load i32, ptr %i.d, align 8, !tbaa !24
   %i.fl = or i32 %i.fk, 256
   store i32 %i.fl, ptr %i.d, align 8, !tbaa !24
-  call void @CRYPTO_MUTEX_unlock_write(ptr noundef nonnull %i.c) #7
+  call void @CRYPTO_MUTEX_unlock_write(ptr noundef nonnull %i.c) #8
   br label %bb.bk
 
 bb.bk:                                            ; preds = %bb.a, %.loopexit, %bb.c
@@ -580,7 +580,7 @@ bb.bk:                                            ; preds = %bb.a, %.loopexit, %
   %.0110.in.in = lshr i32 %.0110.in.in.in, 7
   %.0110.in = and i32 %.0110.in.in, 1
   %.0110 = xor i32 %.0110.in, 1
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
   ret i32 %.0110
 }
 
@@ -588,11 +588,12 @@ bb.bk:                                            ; preds = %bb.a, %.loopexit, %
 declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define range(i32 -1, 9) i32 @X509_PURPOSE_get_by_id(i32 noundef %0) local_unnamed_addr #2 {
+define noundef range(i32 -1, 9) i32 @X509_PURPOSE_get_by_id(i32 noundef %0) local_unnamed_addr #2 {
 .loopexit:
   %switch.tableidx = add i32 %0, -1               ; 2 uses
+  %umin = tail call i32 @llvm.umin.i32(i32 %switch.tableidx, i32 8)
   %i.a = icmp ult i32 %switch.tableidx, 9
-  %switch.tableidx. = select i1 %i.a, i32 %switch.tableidx, i32 -1
+  %switch.tableidx. = select i1 %i.a, i32 %umin, i32 -1
   ret i32 %switch.tableidx.
 }
 
@@ -617,7 +618,7 @@ bb.a:
   br i1 %i.b, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @ERR_put_error(i32 noundef 20, i32 noundef 0, i32 noundef 133, ptr noundef nonnull @.str, i32 noundef 94) #7
+  tail call void @ERR_put_error(i32 noundef 20, i32 noundef 0, i32 noundef 133, ptr noundef nonnull @.str, i32 noundef 94) #8
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -640,47 +641,47 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define range(i32 -1, 9) i32 @X509_PURPOSE_get_by_sname(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #4 {
 bb.a:
-  %i.a = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(10) @.str.2, ptr noundef nonnull dereferenceable(1) %0) #8
+  %i.a = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(10) @.str.2, ptr noundef nonnull dereferenceable(1) %0) #9
   %.not = icmp eq i32 %i.a, 0
   br i1 %.not, label %bb.j, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(10) @.str.4, ptr noundef nonnull dereferenceable(1) %0) #8
+  %i.b = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(10) @.str.4, ptr noundef nonnull dereferenceable(1) %0) #9
   %.not.1 = icmp eq i32 %i.b, 0
   br i1 %.not.1, label %bb.j, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.c = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(12) @.str.6, ptr noundef nonnull dereferenceable(1) %0) #8
+  %i.c = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(12) @.str.6, ptr noundef nonnull dereferenceable(1) %0) #9
   %.not.2 = icmp eq i32 %i.c, 0
   br i1 %.not.2, label %bb.j, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.d = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(10) @.str.8, ptr noundef nonnull dereferenceable(1) %0) #8
+  %i.d = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(10) @.str.8, ptr noundef nonnull dereferenceable(1) %0) #9
   %.not.3 = icmp eq i32 %i.d, 0
   br i1 %.not.3, label %bb.j, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(13) @.str.10, ptr noundef nonnull dereferenceable(1) %0) #8
+  %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(13) @.str.10, ptr noundef nonnull dereferenceable(1) %0) #9
   %.not.4 = icmp eq i32 %i.e, 0
   br i1 %.not.4, label %bb.j, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.f = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(8) @.str.12, ptr noundef nonnull dereferenceable(1) %0) #8
+  %i.f = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(8) @.str.12, ptr noundef nonnull dereferenceable(1) %0) #9
   %.not.5 = icmp eq i32 %i.f, 0
   br i1 %.not.5, label %bb.j, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.g = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.14, ptr noundef nonnull dereferenceable(1) %0) #8
+  %i.g = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.14, ptr noundef nonnull dereferenceable(1) %0) #9
   %.not.6 = icmp eq i32 %i.g, 0
   br i1 %.not.6, label %bb.j, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.h = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.16, ptr noundef nonnull dereferenceable(1) %0) #8
+  %i.h = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.16, ptr noundef nonnull dereferenceable(1) %0) #9
   %.not.7 = icmp eq i32 %i.h, 0
   br i1 %.not.7, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.i = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(14) @.str.18, ptr noundef nonnull dereferenceable(1) %0) #8
+  %i.i = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(14) @.str.18, ptr noundef nonnull dereferenceable(1) %0) #9
   %.not.8 = icmp eq i32 %i.i, 0
   %spec.select11 = select i1 %.not.8, i32 8, i32 -1
   br label %bb.j
@@ -727,8 +728,8 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define range(i32 0, 2) i32 @X509_supported_extension(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call ptr @X509_EXTENSION_get_object(ptr noundef %0) #7
-  %i.b = tail call i32 @OBJ_obj2nid(ptr noundef %i.a) #7 ; 2 uses
+  %i.a = tail call ptr @X509_EXTENSION_get_object(ptr noundef %0) #8
+  %i.b = tail call i32 @OBJ_obj2nid(ptr noundef %i.a) #8 ; 2 uses
   switch i32 %i.b, label %bb.b [
     i32 747, label %bb.c
     i32 666, label %bb.c
@@ -804,7 +805,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not29, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.d = tail call i32 @ASN1_OCTET_STRING_cmp(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c) #7
+  %i.d = tail call i32 @ASN1_OCTET_STRING_cmp(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c) #8
   %.not30 = icmp eq i32 %i.d, 0
   br i1 %.not30, label %bb.e, label %bb.k
 
@@ -815,9 +816,9 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b
   br i1 %.not31, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.g = tail call ptr @X509_get_serialNumber(ptr noundef %0) #7
+  %i.g = tail call ptr @X509_get_serialNumber(ptr noundef %0) #8
   %i.h = load ptr, ptr %i.e, align 8, !tbaa !38
-  %i.i = tail call i32 @ASN1_INTEGER_cmp(ptr noundef %i.g, ptr noundef %i.h) #7
+  %i.i = tail call i32 @ASN1_INTEGER_cmp(ptr noundef %i.g, ptr noundef %i.h) #8
   %.not32 = icmp eq i32 %i.i, 0
   br i1 %.not32, label %bb.g, label %bb.k
 
@@ -828,19 +829,19 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   br i1 %.not33, label %bb.k, label %.preheader
 
 .preheader:                                       ; preds = %bb.g
-  %i.l = tail call i64 @OPENSSL_sk_num(ptr noundef nonnull %i.k) #7
+  %i.l = tail call i64 @OPENSSL_sk_num(ptr noundef nonnull %i.k) #8
   %.not41 = icmp eq i64 %i.l, 0
   br i1 %.not41, label %.thread38, label %.lr.ph
 
 bb.h:                                             ; preds = %.lr.ph
   %i.m = add nuw i64 %.02140, 1                   ; 2 uses
-  %i.n = tail call i64 @OPENSSL_sk_num(ptr noundef nonnull %i.k) #7
+  %i.n = tail call i64 @OPENSSL_sk_num(ptr noundef nonnull %i.k) #8
   %i.o = icmp ult i64 %i.m, %i.n
   br i1 %i.o, label %.lr.ph, label %.thread38, !llvm.loop !66
 
 .lr.ph:                                           ; preds = %.preheader, %bb.h
   %.02140 = phi i64 [ %i.m, %bb.h ], [ 0, %.preheader ] ; 2 uses
-  %i.p = tail call ptr @OPENSSL_sk_value(ptr noundef nonnull %i.k, i64 noundef %.02140) #7 ; 2 uses
+  %i.p = tail call ptr @OPENSSL_sk_value(ptr noundef nonnull %i.k, i64 noundef %.02140) #8 ; 2 uses
   %i.q = load i32, ptr %i.p, align 8, !tbaa !35
   %i.r = icmp eq i32 %i.q, 4
   br i1 %i.r, label %bb.i, label %bb.h
@@ -852,8 +853,8 @@ bb.i:                                             ; preds = %.lr.ph
   br i1 %.not34, label %.thread38, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.u = tail call ptr @X509_get_issuer_name(ptr noundef %0) #7
-  %i.v = tail call i32 @X509_NAME_cmp(ptr noundef nonnull %i.t, ptr noundef %i.u) #7
+  %i.u = tail call ptr @X509_get_issuer_name(ptr noundef %0) #8
+  %i.v = tail call i32 @X509_NAME_cmp(ptr noundef nonnull %i.t, ptr noundef %i.u) #8
   %.not35 = icmp eq i32 %i.v, 0
   br i1 %.not35, label %.thread38, label %bb.k
 
@@ -915,9 +916,9 @@ check_ca.exit:                                    ; preds = %bb.e, %bb.d, %bb.c,
 ; Function Attrs: nounwind uwtable
 define range(i32 0, 33) i32 @X509_check_issued(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call ptr @X509_get_subject_name(ptr noundef %0) #7
-  %i.b = tail call ptr @X509_get_issuer_name(ptr noundef %1) #7
-  %i.c = tail call i32 @X509_NAME_cmp(ptr noundef %i.a, ptr noundef %i.b) #7
+  %i.a = tail call ptr @X509_get_subject_name(ptr noundef %0) #8
+  %i.b = tail call ptr @X509_get_issuer_name(ptr noundef %1) #8
+  %i.c = tail call i32 @X509_NAME_cmp(ptr noundef %i.a, ptr noundef %i.b) #8
   %.not = icmp eq i32 %i.c, 0
   br i1 %.not, label %bb.b, label %bb.i
 
@@ -1320,13 +1321,13 @@ bb.i:                                             ; preds = %bb.g, %bb.h
   br i1 %.not19, label %bb.j, label %check_ca.exit
 
 bb.j:                                             ; preds = %bb.i
-  %i.r = tail call i32 @X509_get_ext_by_NID(ptr noundef nonnull %1, i32 noundef 126, i32 noundef -1) #7 ; 2 uses
+  %i.r = tail call i32 @X509_get_ext_by_NID(ptr noundef nonnull %1, i32 noundef 126, i32 noundef -1) #8 ; 2 uses
   %i.s = icmp sgt i32 %i.r, -1
   br i1 %i.s, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
-  %i.t = tail call ptr @X509_get_ext(ptr noundef nonnull %1, i32 noundef %i.r) #7
-  %i.u = tail call i32 @X509_EXTENSION_get_critical(ptr noundef %i.t) #7
+  %i.t = tail call ptr @X509_get_ext(ptr noundef nonnull %1, i32 noundef %i.r) #8
+  %i.u = tail call i32 @X509_EXTENSION_get_critical(ptr noundef %i.t) #8
   %.not20.not = icmp eq i32 %i.u, 0
   br i1 %.not20.not, label %check_ca.exit, label %bb.l
 
@@ -1349,11 +1350,14 @@ declare void @OPENSSL_sk_pop_free_ex(ptr noundef, ptr noundef, ptr noundef) loca
 ; Function Attrs: inlinehint nounwind uwtable
 define internal void @sk_ASN1_OBJECT_call_free_func(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) #6 {
 bb.a:
-  tail call void %0(ptr noundef %1) #7
+  tail call void %0(ptr noundef %1) #8
   ret void
 }
 
 declare i32 @DIST_POINT_set_dpname(ptr noundef, ptr noundef) local_unnamed_addr #3
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umin.i32(i32, i32) #7
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -1362,8 +1366,9 @@ attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "t
 attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #6 = { inlinehint nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nounwind }
-attributes #8 = { nounwind willreturn memory(read) }
+attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #8 = { nounwind }
+attributes #9 = { nounwind willreturn memory(read) }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

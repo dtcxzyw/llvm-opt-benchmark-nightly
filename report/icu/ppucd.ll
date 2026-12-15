@@ -7,7 +7,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-%struct.anon.1 = type { ptr, i32 }
 %"class.icu_78::CharString" = type { %"class.icu_78::MaybeStackArray", i32, [4 x i8] }
 %"class.icu_78::MaybeStackArray" = type <{ ptr, i32, i8, [40 x i8], [3 x i8] }>
 
@@ -33,7 +32,6 @@ $_ZN6icu_7810CharStringD2Ev = comdat any
 @.str.10 = private unnamed_addr constant [79 x i8] c"error in preparsed UCD: default range must be 0..10FFFF, not '%s' on line %ld\0A\00", align 1
 @.str.11 = private unnamed_addr constant [103 x i8] c"error in preparsed UCD: cp range %s on line %ld only partially overlaps with block range %04lX..%04lX\0A\00", align 1
 @.str.12 = private unnamed_addr constant [93 x i8] c"error in preparsed UCD: mix of binary-property-no and enum-property syntax '%s' on line %ld\0A\00", align 1
-@_ZN6icu_78L15ppucdPropertiesE = internal unnamed_addr constant [3 x %struct.anon.1] [%struct.anon.1 { ptr @.str.37, i32 16398 }, %struct.anon.1 { ptr @.str.38, i32 16399 }, %struct.anon.1 { ptr @.str.39, i32 16400 }], align 16
 @.str.13 = private unnamed_addr constant [83 x i8] c"error in preparsed UCD: enum-property syntax '%s' for binary property on line %ld\0A\00", align 1
 @.str.14 = private unnamed_addr constant [89 x i8] c"error in preparsed UCD: binary-property syntax '%s' for non-binary property on line %ld\0A\00", align 1
 @.str.15 = private unnamed_addr constant [66 x i8] c"error in preparsed UCD: prop value is invalid: '%d' for line %ld\0A\00", align 1
@@ -436,7 +434,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.e, %bb.g, %bb.d
   %.0141 = phi ptr [ %i.n, %bb.d ], [ %i.t, %bb.g ], [ %2, %bb.e ] ; 4 uses
-  %.0140 = phi ptr [ null, %bb.d ], [ %i.u, %bb.g ], [ null, %bb.e ] ; 19 uses
+  %.0140 = phi ptr [ null, %bb.d ], [ %i.u, %bb.g ], [ null, %bb.e ] ; 22 uses
   %i.v = phi i1 [ true, %bb.d ], [ false, %bb.g ], [ true, %bb.e ] ; 2 uses
   %.0139 = phi i8 [ 0, %bb.d ], [ -1, %bb.g ], [ 1, %bb.e ]
   %i.w = load ptr, ptr %0, align 8, !tbaa !51     ; 2 uses
@@ -444,54 +442,47 @@ bb.h:                                             ; preds = %bb.e, %bb.g, %bb.d
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 16
   %i.z = load ptr, ptr %i.y, align 8
   %i.aa = invoke noundef i32 %i.z(ptr noundef nonnull align 8 dereferenceable(8) %i.w, ptr noundef %.0141)
-          to label %bb.i unwind label %.loopexit.split-lp.loopexit.split-lp ; 2 uses
+          to label %bb.i unwind label %.loopexit.split-lp.loopexit.split-lp ; 5 uses
 
 bb.i:                                             ; preds = %bb.h
   %i.ab = icmp slt i32 %i.aa, 0
-  br i1 %i.ab, label %.preheader.preheader, label %bb.n
+  br i1 %i.ab, label %.preheader.1.a, label %bb.n
 
-.preheader.preheader:                             ; preds = %bb.i
-  %6 = invoke i32 @uprv_stricmp_78(ptr noundef %.0141, ptr noundef nonnull @.str.37)
-          to label %bb.l unwind label %.loopexit.split-lp.loopexit.split-lp
-
-.preheader.1.a:                                   ; preds = %bb.l
-  %i.ac = invoke i32 @uprv_stricmp_78(ptr noundef %.0141, ptr noundef nonnull @.str.38)
+.preheader.1.a:                                   ; preds = %bb.i
+  %i.ac = invoke i32 @uprv_stricmp_78(ptr noundef %.0141, ptr noundef nonnull @.str.37)
           to label %bb.j unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.j:                                             ; preds = %.preheader.1.a
   %i.ad = icmp eq i32 %i.ac, 0
-  br i1 %i.ad, label %bb.m, label %.preheader.2.a
+  br i1 %i.ad, label %bb.r, label %.preheader.2.a
 
 .preheader.2.a:                                   ; preds = %bb.j
-  %i.ae = invoke i32 @uprv_stricmp_78(ptr noundef %.0141, ptr noundef nonnull @.str.39)
+  %i.ae = invoke i32 @uprv_stricmp_78(ptr noundef %.0141, ptr noundef nonnull @.str.38)
           to label %bb.k unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.k:                                             ; preds = %.preheader.2.a
   %i.af = icmp eq i32 %i.ae, 0
-  br i1 %i.af, label %bb.m, label %.critedge
+  br i1 %i.af, label %bb.r, label %bb.l
 
-bb.l:                                             ; preds = %.preheader.preheader
+bb.l:                                             ; preds = %bb.k
+  %6 = invoke i32 @uprv_stricmp_78(ptr noundef %.0141, ptr noundef nonnull @.str.39)
+          to label %bb.m unwind label %.loopexit.split-lp.loopexit.split-lp
+
+bb.m:                                             ; preds = %bb.l
   %7 = icmp eq i32 %6, 0
-  br i1 %7, label %bb.m, label %.preheader.1.a
+  br i1 %7, label %bb.r, label %.critedge
 
-bb.m:                                             ; preds = %bb.k, %bb.j, %bb.l
-  %.lcssa167 = phi ptr [ @_ZN6icu_78L15ppucdPropertiesE, %bb.l ], [ getelementptr inbounds nuw (i8, ptr @_ZN6icu_78L15ppucdPropertiesE, i64 16), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @_ZN6icu_78L15ppucdPropertiesE, i64 32), %bb.k ]
-  %8 = getelementptr inbounds nuw i8, ptr %.lcssa167, i64 8
-  %9 = load i32, ptr %8, align 8, !tbaa !64
-  br label %bb.n
-
-bb.n:                                             ; preds = %bb.m, %bb.i
-  %.1132 = phi i32 [ %9, %bb.m ], [ %i.aa, %bb.i ] ; 11 uses
-  %10 = icmp slt i32 %.1132, 76
-  br i1 %10, label %bb.o, label %bb.r
+bb.n:                                             ; preds = %bb.i
+  %8 = icmp samesign ult i32 %i.aa, 76
+  br i1 %8, label %bb.o, label %bb.r
 
 bb.o:                                             ; preds = %bb.n
   br i1 %i.v, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %11 = sext i32 %.1132 to i64
-  %i.ah = getelementptr inbounds i8, ptr %i.ag, i64 %11
+  %9 = zext nneg i32 %i.aa to i64
+  %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 %9
   store i8 %.0139, ptr %i.ah, align 1, !tbaa !29
   br label %.critedge157
 
@@ -503,7 +494,8 @@ bb.q:                                             ; preds = %bb.o
   %i.am = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.ai, ptr noundef nonnull @.str.13, ptr noundef nonnull %2, i64 noundef %i.al) #22 ; 0 uses
   br label %.critedge.sink.split
 
-bb.r:                                             ; preds = %bb.n
+bb.r:                                             ; preds = %bb.j, %bb.k, %bb.m, %bb.n
+  %.1132166 = phi i32 [ %i.aa, %bb.n ], [ 16398, %bb.j ], [ 16399, %bb.k ], [ 16400, %bb.m ] ; 11 uses
   br i1 %i.v, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
@@ -515,7 +507,7 @@ bb.s:                                             ; preds = %bb.r
   br label %.critedge.sink.split
 
 bb.t:                                             ; preds = %bb.r
-  %i.as = icmp samesign ult i32 %.1132, 4096
+  %i.as = icmp samesign ult i32 %.1132166, 4096
   br i1 %i.as, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
@@ -523,11 +515,11 @@ bb.u:                                             ; preds = %bb.t
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 28
   %i.av = load i32, ptr %i.au, align 4, !tbaa !44
   %i.aw = sext i32 %i.av to i64
-  %i.ax = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.at, ptr noundef nonnull @.str.15, i32 noundef %.1132, i64 noundef %i.aw) #22 ; 0 uses
+  %i.ax = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.at, ptr noundef nonnull @.str.15, i32 noundef %.1132166, i64 noundef %i.aw) #22 ; 0 uses
   br label %.critedge.sink.split
 
 bb.v:                                             ; preds = %bb.t
-  %i.ay = icmp samesign ult i32 %.1132, 4123
+  %i.ay = icmp samesign ult i32 %.1132166, 4123
   br i1 %i.ay, label %bb.w, label %bb.ae
 
 bb.w:                                             ; preds = %bb.v
@@ -535,12 +527,12 @@ bb.w:                                             ; preds = %bb.v
   %i.ba = load ptr, ptr %i.az, align 8, !tbaa !28
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 24
   %i.bc = load ptr, ptr %i.bb, align 8
-  %i.bd = invoke noundef i32 %i.bc(ptr noundef nonnull align 8 dereferenceable(8) %i.az, i32 noundef %.1132, ptr noundef %.0140)
+  %i.bd = invoke noundef i32 %i.bc(ptr noundef nonnull align 8 dereferenceable(8) %i.az, i32 noundef %.1132166, ptr noundef %.0140)
           to label %bb.x unwind label %.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.x:                                             ; preds = %bb.w
   %i.be = icmp eq i32 %i.bd, -1
-  %i.bf = icmp eq i32 %.1132, 4098
+  %i.bf = icmp eq i32 %.1132166, 4098
   %or.cond = and i1 %i.bf, %i.be
   br i1 %or.cond, label %bb.y, label %bb.ab
 
@@ -579,7 +571,7 @@ bb.ac:                                            ; preds = %bb.ab
   br label %.critedge.sink.split
 
 bb.ad:                                            ; preds = %bb.ab
-  %i.bt = zext nneg i32 %.1132 to i64
+  %i.bt = zext nneg i32 %.1132166 to i64
   %i.bu = getelementptr [4 x i8], ptr %1, i64 %i.bt
   %i.bv = getelementptr i8, ptr %i.bu, i64 -16300
   store i32 %.1, ptr %i.bv, align 4, !tbaa !25
@@ -591,7 +583,7 @@ bb.ae:                                            ; preds = %bb.v
   br i1 %i.bx, label %bb.af, label %bb.as
 
 bb.af:                                            ; preds = %bb.ae
-  switch i32 %.1132, label %bb.ar [
+  switch i32 %.1132166, label %bb.ar [
     i32 16385, label %bb.ag
     i32 16397, label %bb.ah
     i32 16390, label %bb.ai
@@ -607,32 +599,32 @@ bb.af:                                            ; preds = %bb.ae
 
 bb.ag:                                            ; preds = %bb.af
   %i.by = getelementptr inbounds nuw i8, ptr %1, i64 196
-  store i32 -1, ptr %i.by, align 4, !tbaa !65
+  store i32 -1, ptr %i.by, align 4, !tbaa !63
   br label %.critedge157
 
 bb.ah:                                            ; preds = %bb.af
   %i.bz = getelementptr inbounds nuw i8, ptr %1, i64 200
-  store i32 -1, ptr %i.bz, align 8, !tbaa !66
+  store i32 -1, ptr %i.bz, align 8, !tbaa !64
   br label %.critedge157
 
 bb.ai:                                            ; preds = %bb.af
   %i.ca = getelementptr inbounds nuw i8, ptr %1, i64 204
-  store i32 -1, ptr %i.ca, align 4, !tbaa !67
+  store i32 -1, ptr %i.ca, align 4, !tbaa !65
   br label %.critedge157
 
 bb.aj:                                            ; preds = %bb.af
   %i.cb = getelementptr inbounds nuw i8, ptr %1, i64 208
-  store i32 -1, ptr %i.cb, align 8, !tbaa !68
+  store i32 -1, ptr %i.cb, align 8, !tbaa !66
   br label %.critedge157
 
 bb.ak:                                            ; preds = %bb.af
   %i.cc = getelementptr inbounds nuw i8, ptr %1, i64 212
-  store i32 -1, ptr %i.cc, align 4, !tbaa !69
+  store i32 -1, ptr %i.cc, align 4, !tbaa !67
   br label %.critedge157
 
 bb.al:                                            ; preds = %bb.af
   %i.cd = getelementptr inbounds nuw i8, ptr %1, i64 216
-  store i32 -1, ptr %i.cd, align 8, !tbaa !70
+  store i32 -1, ptr %i.cd, align 8, !tbaa !68
   br label %.critedge157
 
 bb.am:                                            ; preds = %bb.af
@@ -689,7 +681,7 @@ bb.ar:                                            ; preds = %bb.af
   br label %.critedge.sink.split
 
 bb.as:                                            ; preds = %bb.ae
-  switch i32 %.1132, label %.critedge [
+  switch i32 %.1132166, label %.critedge [
     i32 12288, label %bb.at
     i32 16389, label %bb.ax
     i32 16384, label %bb.ay
@@ -699,10 +691,10 @@ bb.as:                                            ; preds = %bb.ae
     i32 16391, label %bb.bc
     i32 16392, label %bb.bd
     i32 16393, label %bb.be
-    i32 16386, label %.invoke
-    i32 16388, label %bb.bf
-    i32 16394, label %bb.bg
-    i32 16396, label %bb.bh
+    i32 16386, label %bb.bf
+    i32 16388, label %bb.bg
+    i32 16394, label %bb.bh
+    i32 16396, label %.invoke
     i32 16398, label %bb.bi
     i32 16399, label %.critedge157
     i32 16400, label %.critedge157
@@ -712,7 +704,7 @@ bb.as:                                            ; preds = %bb.ae
 
 bb.at:                                            ; preds = %bb.as
   %i.db = getelementptr inbounds nuw i8, ptr %1, i64 224
-  store ptr %.0140, ptr %i.db, align 8, !tbaa !71
+  store ptr %.0140, ptr %i.db, align 8, !tbaa !69
   %i.dc = load i8, ptr %.0140, align 1, !tbaa !29
   %i.dd = add i8 %i.dc, -48                       ; 2 uses
   %or.cond7 = icmp ult i8 %i.dd, 10
@@ -727,17 +719,17 @@ bb.au:                                            ; preds = %bb.at
 bb.av:                                            ; preds = %bb.au
   %i.dh = zext nneg i8 %i.dd to i32
   %i.di = getelementptr inbounds nuw i8, ptr %1, i64 220
-  store i32 %i.dh, ptr %i.di, align 4, !tbaa !72
+  store i32 %i.dh, ptr %i.di, align 4, !tbaa !70
   br label %.critedge157
 
 bb.aw:                                            ; preds = %bb.au, %bb.at
   %i.dj = getelementptr inbounds nuw i8, ptr %1, i64 220
-  store i32 -1, ptr %i.dj, align 4, !tbaa !72
+  store i32 -1, ptr %i.dj, align 4, !tbaa !70
   br label %.critedge157
 
 bb.ax:                                            ; preds = %bb.as
   %i.dk = getelementptr inbounds nuw i8, ptr %1, i64 232
-  store ptr %.0140, ptr %i.dk, align 8, !tbaa !73
+  store ptr %.0140, ptr %i.dk, align 8, !tbaa !71
   br label %.critedge157
 
 bb.ay:                                            ; preds = %bb.as
@@ -745,7 +737,7 @@ bb.ay:                                            ; preds = %bb.as
   invoke void @u_versionFromString_78(ptr noundef nonnull %i.dl, ptr noundef nonnull %.0140)
           to label %.critedge157 unwind label %.loopexit.split-lp.loopexit.split-lp
 
-.loopexit.split-lp.loopexit.split-lp:             ; preds = %.invoke, %.preheader.preheader, %.preheader.1.a, %.preheader.2.a, %bb.f, %bb.w, %bb.h, %bb.aq, %bb.bl, %bb.bk, %bb.bj, %bb.ay
+.loopexit.split-lp.loopexit.split-lp:             ; preds = %.preheader.1.a, %.preheader.2.a, %bb.l, %bb.f, %bb.w, %bb.h, %bb.aq, %bb.bl, %bb.bk, %bb.bj, %.invoke, %bb.bh, %bb.bg, %bb.bf, %bb.ay
   %lpad.loopexit.split-lp166 = landingpad { ptr, i32 }
           cleanup
   call void @_ZN6icu_7810CharStringD2Ev(ptr noundef nonnull align 8 dead_on_return(60) dereferenceable(60) %5) #20
@@ -755,57 +747,62 @@ bb.ay:                                            ; preds = %bb.as
 bb.az:                                            ; preds = %bb.as
   %i.dm = call noundef i32 @_ZN6icu_7812PreparsedUCD14parseCodePointEPKcR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 4 dereferenceable(4) %4)
   %i.dn = getelementptr inbounds nuw i8, ptr %1, i64 196
-  store i32 %i.dm, ptr %i.dn, align 4, !tbaa !65
+  store i32 %i.dm, ptr %i.dn, align 4, !tbaa !63
   br label %.critedge157
 
 bb.ba:                                            ; preds = %bb.as
   %i.do = call noundef i32 @_ZN6icu_7812PreparsedUCD14parseCodePointEPKcR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 4 dereferenceable(4) %4)
   %i.dp = getelementptr inbounds nuw i8, ptr %1, i64 200
-  store i32 %i.do, ptr %i.dp, align 8, !tbaa !66
+  store i32 %i.do, ptr %i.dp, align 8, !tbaa !64
   br label %.critedge157
 
 bb.bb:                                            ; preds = %bb.as
   %i.dq = call noundef i32 @_ZN6icu_7812PreparsedUCD14parseCodePointEPKcR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 4 dereferenceable(4) %4)
   %i.dr = getelementptr inbounds nuw i8, ptr %1, i64 204
-  store i32 %i.dq, ptr %i.dr, align 4, !tbaa !67
+  store i32 %i.dq, ptr %i.dr, align 4, !tbaa !65
   br label %.critedge157
 
 bb.bc:                                            ; preds = %bb.as
   %i.ds = call noundef i32 @_ZN6icu_7812PreparsedUCD14parseCodePointEPKcR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 4 dereferenceable(4) %4)
   %i.dt = getelementptr inbounds nuw i8, ptr %1, i64 208
-  store i32 %i.ds, ptr %i.dt, align 8, !tbaa !68
+  store i32 %i.ds, ptr %i.dt, align 8, !tbaa !66
   br label %.critedge157
 
 bb.bd:                                            ; preds = %bb.as
   %i.du = call noundef i32 @_ZN6icu_7812PreparsedUCD14parseCodePointEPKcR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 4 dereferenceable(4) %4)
   %i.dv = getelementptr inbounds nuw i8, ptr %1, i64 212
-  store i32 %i.du, ptr %i.dv, align 4, !tbaa !69
+  store i32 %i.du, ptr %i.dv, align 4, !tbaa !67
   br label %.critedge157
 
 bb.be:                                            ; preds = %bb.as
   %i.dw = call noundef i32 @_ZN6icu_7812PreparsedUCD14parseCodePointEPKcR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 4 dereferenceable(4) %4)
   %i.dx = getelementptr inbounds nuw i8, ptr %1, i64 216
-  store i32 %i.dw, ptr %i.dx, align 8, !tbaa !70
+  store i32 %i.dw, ptr %i.dx, align 8, !tbaa !68
   br label %.critedge157
 
 bb.bf:                                            ; preds = %bb.as
-  br label %.invoke
+  %10 = getelementptr inbounds nuw i8, ptr %1, i64 248
+  invoke void @_ZN6icu_7812PreparsedUCD11parseStringEPKcRNS_13UnicodeStringER10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 8 dereferenceable(64) %10, ptr noundef nonnull align 4 dereferenceable(4) %4)
+          to label %.critedge157 unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.bg:                                            ; preds = %bb.as
-  br label %.invoke
+  %11 = getelementptr inbounds nuw i8, ptr %1, i64 312
+  invoke void @_ZN6icu_7812PreparsedUCD11parseStringEPKcRNS_13UnicodeStringER10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 8 dereferenceable(64) %11, ptr noundef nonnull align 4 dereferenceable(4) %4)
+          to label %.critedge157 unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.bh:                                            ; preds = %bb.as
-  br label %.invoke
+  %12 = getelementptr inbounds nuw i8, ptr %1, i64 376
+  invoke void @_ZN6icu_7812PreparsedUCD11parseStringEPKcRNS_13UnicodeStringER10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 8 dereferenceable(64) %12, ptr noundef nonnull align 4 dereferenceable(4) %4)
+          to label %.critedge157 unwind label %.loopexit.split-lp.loopexit.split-lp
 
-.invoke:                                          ; preds = %bb.as, %bb.bf, %bb.bg, %bb.bh
-  %.sink = phi i64 [ 440, %bb.bh ], [ 312, %bb.bf ], [ 376, %bb.bg ], [ 248, %bb.as ]
-  %i.dy = getelementptr inbounds nuw i8, ptr %1, i64 %.sink
+.invoke:                                          ; preds = %bb.as
+  %i.dy = getelementptr inbounds nuw i8, ptr %1, i64 440
   invoke void @_ZN6icu_7812PreparsedUCD11parseStringEPKcRNS_13UnicodeStringER10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 8 dereferenceable(64) %i.dy, ptr noundef nonnull align 4 dereferenceable(4) %4)
           to label %.critedge157 unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.bi:                                            ; preds = %bb.as
   %i.dz = getelementptr inbounds nuw i8, ptr %1, i64 240
-  store ptr %.0140, ptr %i.dz, align 8, !tbaa !74
+  store ptr %.0140, ptr %i.dz, align 8, !tbaa !72
   br label %.critedge157
 
 bb.bj:                                            ; preds = %bb.as
@@ -818,21 +815,22 @@ bb.bk:                                            ; preds = %bb.as
   invoke void @_ZN6icu_7812PreparsedUCD19parseIdentifierTypeEPKcRNS_10UnicodeSetER10UErrorCode(ptr noundef nonnull align 8 dereferenceable(15264) %0, ptr noundef nonnull %.0140, ptr noundef nonnull align 8 dereferenceable(200) %i.eb, ptr noundef nonnull align 4 dereferenceable(4) %4)
           to label %.critedge157 unwind label %.loopexit.split-lp.loopexit.split-lp
 
-.critedge157:                                     ; preds = %.invoke, %bb.ap, %bb.ao, %bb.an, %bb.am, %bb.ax, %bb.az, %bb.ba, %bb.bb, %bb.bc, %bb.bd, %bb.be, %bb.bi, %bb.aw, %bb.av, %bb.ay, %bb.as, %bb.as, %bb.bj, %bb.bk, %bb.ad, %bb.ag, %bb.ah, %bb.ai, %bb.aj, %bb.ak, %bb.al, %bb.aq, %bb.p
+.critedge157:                                     ; preds = %bb.ap, %bb.ao, %bb.an, %bb.am, %bb.ax, %bb.az, %bb.ba, %bb.bb, %bb.bc, %bb.bd, %bb.be, %bb.bi, %bb.aw, %bb.av, %bb.ay, %bb.bf, %bb.bg, %bb.bh, %.invoke, %bb.as, %bb.as, %bb.bj, %bb.bk, %bb.ad, %bb.ag, %bb.ah, %bb.ai, %bb.aj, %bb.ak, %bb.al, %bb.aq, %bb.p
+  %.1132165.ph = phi i32 [ %i.aa, %bb.p ], [ 28672, %bb.aq ], [ 16393, %bb.al ], [ 16392, %bb.ak ], [ 16391, %bb.aj ], [ 16390, %bb.ai ], [ 16397, %bb.ah ], [ 16385, %bb.ag ], [ %.1132166, %bb.ad ], [ 28673, %bb.bk ], [ 28672, %bb.bj ], [ %.1132166, %bb.as ], [ %.1132166, %bb.as ], [ 16396, %.invoke ], [ 16394, %bb.bh ], [ 16388, %bb.bg ], [ 16386, %bb.bf ], [ 16384, %bb.ay ], [ 12288, %bb.av ], [ 12288, %bb.aw ], [ 16398, %bb.bi ], [ 16393, %bb.be ], [ 16392, %bb.bd ], [ 16391, %bb.bc ], [ 16390, %bb.bb ], [ 16397, %bb.ba ], [ 16385, %bb.az ], [ 16389, %bb.ax ], [ 16386, %bb.am ], [ 16388, %bb.an ], [ 16394, %bb.ao ], [ 16396, %bb.ap ]
   %.pr = load i32, ptr %4, align 4, !tbaa !36
   %i.ec = icmp sgt i32 %.pr, 0
   br i1 %i.ec, label %.critedge, label %bb.bl
 
 bb.bl:                                            ; preds = %.critedge157
-  %i.ed = invoke noundef nonnull align 8 dereferenceable(200) ptr @_ZN6icu_7810UnicodeSet3addEi(ptr noundef nonnull align 8 dereferenceable(200) %3, i32 noundef %.1132)
+  %i.ed = invoke noundef nonnull align 8 dereferenceable(200) ptr @_ZN6icu_7810UnicodeSet3addEi(ptr noundef nonnull align 8 dereferenceable(200) %3, i32 noundef %.1132165.ph)
           to label %.critedge unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 .critedge.sink.split:                             ; preds = %bb.c, %bb.ac, %bb.s, %bb.ar, %bb.u, %bb.q
   store i32 9, ptr %4, align 4, !tbaa !36
   br label %.critedge
 
-.critedge:                                        ; preds = %.critedge.sink.split, %bb.k, %bb.as, %bb.bl, %.critedge157
-  %.4 = phi i8 [ 1, %bb.k ], [ 1, %bb.as ], [ 1, %bb.bl ], [ 0, %.critedge157 ], [ 0, %.critedge.sink.split ]
+.critedge:                                        ; preds = %.critedge.sink.split, %bb.m, %bb.as, %bb.bl, %.critedge157
+  %.4 = phi i8 [ 1, %bb.m ], [ 1, %bb.as ], [ 1, %bb.bl ], [ 0, %.critedge157 ], [ 0, %.critedge.sink.split ]
   %i.ee = load i8, ptr %i.d, align 4, !tbaa !48
   %.not.i.i.i = icmp eq i8 %i.ee, 0
   br i1 %.not.i.i.i, label %_ZN6icu_7810CharStringD2Ev.exit, label %bb.bm
@@ -900,7 +898,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
 define void @_ZN6icu_7812PreparsedUCD11parseStringEPKcRNS_13UnicodeStringER10UErrorCode(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(15264) %0, ptr noundef %1, ptr noundef nonnull align 8 dereferenceable(64) %2, ptr noundef nonnull align 4 dereferenceable(4) %3) local_unnamed_addr #3 align 2 {
 bb.a:
   %i.a = tail call noundef ptr @_ZN6icu_7813UnicodeString9getBufferEi(ptr noundef nonnull align 8 dereferenceable(64) %2, i32 noundef -1) ; 2 uses
-  tail call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.a) #20, !srcloc !75
+  tail call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.a) #20, !srcloc !73
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.c = load i16, ptr %i.b, align 8, !tbaa !29
   %i.d = and i16 %i.c, 2
@@ -917,7 +915,7 @@ bb.b:                                             ; preds = %bb.a
   store i32 0, ptr %3, align 4, !tbaa !36
   tail call void @_ZN6icu_7813UnicodeString13releaseBufferEi(ptr noundef nonnull align 8 dereferenceable(64) %2, i32 noundef 0)
   %i.k = tail call noundef ptr @_ZN6icu_7813UnicodeString9getBufferEi(ptr noundef nonnull align 8 dereferenceable(64) %2, i32 noundef %i.h) ; 2 uses
-  tail call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.k) #20, !srcloc !75
+  tail call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.k) #20, !srcloc !73
   %i.l = load i16, ptr %i.b, align 8, !tbaa !29
   %i.m = and i16 %i.l, 2
   %.not.i18 = icmp eq i16 %i.m, 0
@@ -1320,17 +1318,15 @@ attributes #23 = { nounwind willreturn memory(read) }
 !60 = !{!33, !5, i64 20}
 !61 = !{!33, !5, i64 968}
 !62 = !{!33, !5, i64 972}
-!63 = !{!"_ZTSN6icu_783$_0E", !9, i64 0, !5, i64 8}
-!64 = !{!63, !5, i64 8}
-!65 = !{!22, !5, i64 196}
-!66 = !{!22, !5, i64 200}
-!67 = !{!22, !5, i64 204}
-!68 = !{!22, !5, i64 208}
-!69 = !{!22, !5, i64 212}
-!70 = !{!22, !5, i64 216}
-!71 = !{!22, !9, i64 224}
-!72 = !{!22, !5, i64 220}
-!73 = !{!22, !9, i64 232}
-!74 = !{!22, !9, i64 240}
-!75 = !{i64 2149102615}
+!63 = !{!22, !5, i64 196}
+!64 = !{!22, !5, i64 200}
+!65 = !{!22, !5, i64 204}
+!66 = !{!22, !5, i64 208}
+!67 = !{!22, !5, i64 212}
+!68 = !{!22, !5, i64 216}
+!69 = !{!22, !9, i64 224}
+!70 = !{!22, !5, i64 220}
+!71 = !{!22, !9, i64 232}
+!72 = !{!22, !9, i64 240}
+!73 = !{i64 2149102615}
 end_hunk_2

@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/node/original/wasm-subtyping?download=true
 inline.NumInlined: 337
 inline.NumDeleted: 111
-loop-unroll.NumCompletelyUnrolled: 2
+loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumRuntimeUnrolled: 2
-loop-unroll.NumUnrolled: 4
+loop-unroll.NumUnrolled: 3
 begin_hunk_0_@_ZN2v88internal4wasm12_GLOBAL__N_114CommonAncestorENS1_8HeapTypeES3_PKNS1_10WasmModuleE:bb.a
 bb.n:                                             ; preds = %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit
   %i.fa = trunc i32 %1 to i8
@@ -205,13 +205,12 @@ bb.a:
 ; Function Attrs: mustprogress nounwind uwtable
 define internal fastcc range(i32 4, 0) i32 @_ZN2v88internal4wasm12_GLOBAL__N_116NullSentinelImplENS1_8HeapTypeE(i32 %0) unnamed_addr #0 !guid !39 {
 bb.a:
-  %.fr35 = freeze i32 %0                          ; 6 uses
-  %i.a = and i32 %.fr35, 3
+  %i.a = and i32 %0, 3
   %i.b = icmp eq i32 %i.a, 3
   br i1 %i.b, label %bb.b, label %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = trunc i32 %.fr35 to i8
+  %i.c = trunc i32 %0 to i8
   %i.d = lshr i8 %i.c, 5
   switch i8 %i.d, label %bb.g [
     i8 2, label %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit.thread
@@ -243,7 +242,7 @@ _ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.ex
   br label %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit.split
 
 _ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit: ; preds = %bb.a
-  %i.f = lshr i32 %.fr35, 8                       ; 2 uses
+  %i.f = lshr i32 %0, 8                           ; 2 uses
   %i.g = trunc i32 %i.f to i8                     ; 2 uses
   %i.h = icmp eq i8 %i.g, 1
   %.mask = and i32 %i.f, 255
@@ -253,62 +252,55 @@ _ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.ex
 _ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit.split: ; preds = %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit.thread, %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit
   %.pn = phi i64 [ %i.e, %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit.thread ], [ %i.i, %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit ]
   %.0.i42 = phi i8 [ %.0.i.ph, %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit.thread ], [ %i.g, %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit ]
-  %1 = getelementptr inbounds nuw i8, ptr @_ZN2v88internal4wasm12_GLOBAL__N_124kCondensedIndexLookupMapE, i64 %.pn ; 5 uses
   %i.j = add i8 %.0.i42, -19
   %i.k = icmp ult i8 %i.j, -16
   br i1 %i.k, label %.split33.us, label %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit
 
 _ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit: ; preds = %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit.split
+  %1 = getelementptr inbounds nuw i8, ptr @_ZN2v88internal4wasm12_GLOBAL__N_124kCondensedIndexLookupMapE, i64 %.pn
   %i.l = load i8, ptr %1, align 1
   %i.m = zext i8 %i.l to i64
-  %i.n = getelementptr inbounds nuw i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN2v88internal4wasm12_GLOBAL__N_118kSubtypeLookupMap2E, i64 16), i64 %i.m
+  %invariant.gep = getelementptr inbounds nuw i8, ptr @_ZN2v88internal4wasm12_GLOBAL__N_118kSubtypeLookupMap2E, i64 %i.m ; 5 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %invariant.gep, i64 16
   %i.o = load i8, ptr %i.n, align 1, !range !12, !noundef !13
   %i.p = trunc nuw i8 %i.o to i1
   br i1 %i.p, label %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.thread, label %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.1
 
 _ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.1: ; preds = %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit
-  %2 = load i8, ptr %1, align 1
-  %3 = zext i8 %2 to i64
-  %i.q = getelementptr inbounds nuw i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN2v88internal4wasm12_GLOBAL__N_118kSubtypeLookupMap2E, i64 32), i64 %3
+  %i.q = getelementptr inbounds nuw i8, ptr %invariant.gep, i64 32
   %i.r = load i8, ptr %i.q, align 1, !range !12, !noundef !13
   %i.s = trunc nuw i8 %i.r to i1
   br i1 %i.s, label %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.thread, label %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.2
 
 _ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.2: ; preds = %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.1
-  %4 = load i8, ptr %1, align 1
-  %5 = zext i8 %4 to i64
-  %i.t = getelementptr inbounds nuw i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN2v88internal4wasm12_GLOBAL__N_118kSubtypeLookupMap2E, i64 48), i64 %5
+  %i.t = getelementptr inbounds nuw i8, ptr %invariant.gep, i64 48
   %i.u = load i8, ptr %i.t, align 1, !range !12, !noundef !13
   %i.v = trunc nuw i8 %i.u to i1
   br i1 %i.v, label %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.thread, label %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.3
 
 _ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.3: ; preds = %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.2
-  %6 = load i8, ptr %1, align 1
-  %7 = zext i8 %6 to i64
-  %i.w = getelementptr inbounds nuw i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN2v88internal4wasm12_GLOBAL__N_118kSubtypeLookupMap2E, i64 64), i64 %7
+  %i.w = getelementptr inbounds nuw i8, ptr %invariant.gep, i64 64
   %i.x = load i8, ptr %i.w, align 1, !range !12, !noundef !13
   %i.y = trunc nuw i8 %i.x to i1
   br i1 %i.y, label %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.thread, label %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.4
 
 _ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.4: ; preds = %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.3
-  %8 = load i8, ptr %1, align 1
-  %9 = zext i8 %8 to i64
-  %i.z = getelementptr inbounds nuw i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN2v88internal4wasm12_GLOBAL__N_118kSubtypeLookupMap2E, i64 80), i64 %9
+  %i.z = getelementptr inbounds nuw i8, ptr %invariant.gep, i64 80
   %i.aa = load i8, ptr %i.z, align 1, !range !12, !noundef !13
   %i.ab = trunc nuw i8 %i.aa to i1
   br i1 %i.ab, label %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.thread, label %.split33.us
 
 _ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.thread: ; preds = %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.1, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.2, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.3, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.4, %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit
-  %.us-phi = phi i64 [ 4, %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit ], [ 4, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit ], [ 7, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.3 ], [ 5, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.1 ], [ 8, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.4 ], [ 6, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.2 ]
+  %.us-phi = phi i64 [ 4, %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit ], [ 4, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit ], [ 5, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.1 ], [ 6, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.2 ], [ 7, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.3 ], [ 8, %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.4 ]
   %i.ac = getelementptr inbounds nuw [4 x i8], ptr @_ZN2v88internal4wasm12_GLOBAL__N_119kValueTypeLookupMapE, i64 %.us-phi
   %i.ad = load i32, ptr %i.ac, align 4
-  %i.ae = and i32 %.fr35, 16
+  %i.ae = and i32 %0, 16
   %i.af = or i32 %i.ae, %i.ad
   %i.ag = or i32 %i.af, 4
   br label %bb.i
 
 .split33.us:                                      ; preds = %_ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.4, %_ZN2v88internal4wasm12_GLOBAL__N_120UpcastToStandardTypeENS1_13ValueTypeBaseE.exit.split
-  %i.ah = and i32 %.fr35, 268435427
+  %i.ah = and i32 %0, 268435427
   switch i32 %i.ah, label %_ZNK2v88internal4wasm13ValueTypeBase14is_string_viewEv.exit [
     i32 5121, label %bb.h
     i32 4865, label %bb.h
@@ -316,7 +308,7 @@ _ZN2v88internal4wasm12_GLOBAL__N_113SubtypeLookupENS1_12StandardTypeES3_.exit.th
   ]
 
 bb.h:                                             ; preds = %.split33.us, %.split33.us, %.split33.us
-  %i.ai = and i32 %.fr35, 16
+  %i.ai = and i32 %0, 16
   %i.aj = or disjoint i32 %i.ai, 2053
   br label %bb.i
 

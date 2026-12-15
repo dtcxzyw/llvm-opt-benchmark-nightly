@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/pbrt-v4/original/platform?download=true
-loop-unroll.NumCompletelyUnrolled: 3
-loop-unroll.NumUnrolled: 3
+loop-unroll.NumCompletelyUnrolled: 2
+loop-unroll.NumUnrolled: 2
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -86,11 +86,9 @@ bb.b:                                             ; preds = %bb.a
   br label %.loopexit
 
 bb.c:                                             ; preds = %bb.a
-  switch i32 %0, label %2 [
+  switch i32 %0, label %.preheader44.preheader [
     i32 393221, label %bb.d
     i32 393216, label %bb.e
-    i32 393219, label %.preheader44.preheader.thread
-    i32 393220, label %.preheader44.preheader.thread.fold.split
   ]
 
 bb.d:                                             ; preds = %bb.c
@@ -122,6 +120,11 @@ bb.i:                                             ; preds = %bb.h
   %.not42 = icmp eq ptr %i.i, null
   br i1 %.not42, label %.preheader.preheader, label %.preheader44.preheader.thread
 
+.preheader44.preheader:                           ; preds = %bb.c
+  %2 = add nsw i32 %0, -393219
+  %3 = icmp ult i32 %2, 2
+  br i1 %3, label %.preheader44.preheader.thread, label %.preheader44.preheader.split
+
 .preheader.preheader:                             ; preds = %bb.i, %bb.e, %bb.h
   %i.j = tail call i32 @_glfwConnectWayland(i32 noundef 393216, ptr noundef %1) #5
   %.not43 = icmp eq i32 %i.j, 0
@@ -136,23 +139,21 @@ bb.j:                                             ; preds = %.preheader.1
   tail call void (i32, ptr, ...) @_glfwInputError(i32 noundef 65550, ptr noundef nonnull @.str.6) #5
   br label %.loopexit
 
-2:                                                ; preds = %bb.c
+.preheader44.preheader.thread:                    ; preds = %bb.g, %bb.i, %.preheader44.preheader
+  %.13854 = phi i32 [ %0, %.preheader44.preheader ], [ 393219, %bb.g ], [ 393220, %bb.i ] ; 2 uses
+  %4 = zext nneg i32 %.13854 to i64
+  %5 = getelementptr [16 x i8], ptr @supportedPlatforms, i64 %4
+  %i.l = getelementptr i8, ptr %5, i64 -6291496
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !10
+  %i.n = tail call i32 %i.m(i32 noundef %.13854, ptr noundef %1) #5
+  br label %.loopexit
+
+.preheader44.preheader.split:                     ; preds = %.preheader44.preheader
   tail call void (i32, ptr, ...) @_glfwInputError(i32 noundef 65550, ptr noundef nonnull @.str.7) #5
   br label %.loopexit
 
-.preheader44.preheader.thread.fold.split:         ; preds = %bb.c
-  br label %.preheader44.preheader.thread
-
-.preheader44.preheader.thread:                    ; preds = %bb.c, %.preheader44.preheader.thread.fold.split, %bb.i, %bb.g
-  %.13851 = phi i32 [ %0, %bb.c ], [ 393220, %bb.i ], [ 393219, %bb.g ], [ %0, %.preheader44.preheader.thread.fold.split ]
-  %.lcssa = phi ptr [ @supportedPlatforms, %bb.c ], [ getelementptr inbounds nuw (i8, ptr @supportedPlatforms, i64 16), %bb.i ], [ @supportedPlatforms, %bb.g ], [ getelementptr inbounds nuw (i8, ptr @supportedPlatforms, i64 16), %.preheader44.preheader.thread.fold.split ]
-  %i.l = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !10
-  %i.n = tail call i32 %i.m(i32 noundef %.13851, ptr noundef %1) #5
-  br label %.loopexit
-
-.loopexit:                                        ; preds = %.preheader.preheader, %.preheader.1, %bb.j, %2, %.preheader44.preheader.thread, %bb.d, %bb.b
-  %.036 = phi i32 [ 0, %bb.b ], [ %i.b, %bb.d ], [ %i.n, %.preheader44.preheader.thread ], [ 0, %bb.j ], [ 0, %2 ], [ 1, %.preheader.1 ], [ 1, %.preheader.preheader ]
+.loopexit:                                        ; preds = %.preheader.preheader, %.preheader.1, %bb.j, %.preheader44.preheader.split, %.preheader44.preheader.thread, %bb.d, %bb.b
+  %.036 = phi i32 [ 0, %bb.b ], [ %i.b, %bb.d ], [ %i.n, %.preheader44.preheader.thread ], [ 0, %bb.j ], [ 0, %.preheader44.preheader.split ], [ 1, %.preheader.1 ], [ 1, %.preheader.preheader ]
   ret i32 %.036
 }
 

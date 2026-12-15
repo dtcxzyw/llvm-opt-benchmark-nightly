@@ -36,7 +36,6 @@ $_ZN4Luau6FValueIbE4listE = comdat any
 @.str.18 = private unnamed_addr constant [5 x i8] c"ccmp\00", align 1
 @.str.19 = private unnamed_addr constant [9 x i8] c",#%d,%s\0A\00", align 1
 @_ZN4Luau7CodeGen3A64L16textForConditionE = internal unnamed_addr constant [15 x ptr] [ptr @.str.128, ptr @.str.129, ptr @.str.130, ptr @.str.131, ptr @.str.132, ptr @.str.133, ptr @.str.134, ptr @.str.135, ptr @.str.136, ptr @.str.137, ptr @.str.138, ptr @.str.139, ptr @.str.140, ptr @.str.141, ptr @.str.142], align 16
-@_ZN4Luau7CodeGen3A64L16codeForConditionE = internal unnamed_addr constant [15 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E", align 1
 @.str.20 = private unnamed_addr constant [5 x i8] c"ccmn\00", align 1
 @.str.21 = private unnamed_addr constant [13 x i8] c",#%d,#%d,%s\0A\00", align 1
 @.str.22 = private unnamed_addr constant [4 x i8] c"cmn\00", align 1
@@ -439,11 +438,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.b = load i8, ptr %i.a, align 8, !tbaa !38, !range !20, !noundef !21
   %i.c = trunc nuw i8 %i.b to i1
-  br i1 %i.c, label %bb.b, label %._crit_edge
-
-._crit_edge:                                      ; preds = %bb.a
-  %.pre = sext i32 %3 to i64
-  br label %bb.h
+  br i1 %i.c, label %bb.b, label %bb.h
 
 bb.b:                                             ; preds = %bb.a
   tail call void (ptr, ptr, ...) @_ZN4Luau7CodeGen3A6418AssemblyBuilderA649logAppendEPKcz(ptr noundef nonnull align 8 dereferenceable(184) %0, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.18)
@@ -487,34 +482,33 @@ bb.g:                                             ; preds = %_ZNSt7__cxx1112basi
   %i.p = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %.sink, ptr noundef nonnull @.str.11, i64 noundef 1) ; 0 uses
   tail call void @_ZN4Luau7CodeGen3A6418AssemblyBuilderA643logENS1_11RegisterA64E(ptr noundef nonnull align 8 dereferenceable(184) %0, i8 %2)
   %i.q = zext i8 %4 to i32
-  %i.r = sext i32 %3 to i64                       ; 2 uses
+  %i.r = sext i32 %3 to i64
   %i.s = getelementptr inbounds [8 x i8], ptr @_ZN4Luau7CodeGen3A64L16textForConditionE, i64 %i.r
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !54
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 2
   tail call void (ptr, ptr, ...) @_ZN4Luau7CodeGen3A6418AssemblyBuilderA649logAppendEPKcz(ptr noundef nonnull align 8 dereferenceable(184) %0, ptr noundef nonnull @.str.19, i32 noundef %i.q, ptr noundef nonnull %i.u)
   br label %bb.h
 
-bb.h:                                             ; preds = %._crit_edge, %bb.g
-  %.pre-phi = phi i64 [ %.pre, %._crit_edge ], [ %i.r, %bb.g ]
+bb.h:                                             ; preds = %bb.g, %bb.a
   %i.v = and i8 %1, 7
   %i.w = icmp eq i8 %i.v, 2
+  %5 = select i1 %i.w, i32 -2147483648, i32 0
   %i.x = and i8 %4, 15
   %i.y = zext nneg i8 %i.x to i32
   %i.z = lshr i8 %1, 3
   %i.aa = zext nneg i8 %i.z to i32
   %i.ab = shl nuw nsw i32 %i.aa, 5
   %i.ac = or disjoint i32 %i.ab, %i.y
-  %5 = getelementptr inbounds i8, ptr @_ZN4Luau7CodeGen3A64L16codeForConditionE, i64 %.pre-phi
-  %6 = load i8, ptr %5, align 1, !tbaa !15
-  %7 = zext i8 %6 to i32
-  %i.ad = shl nuw nsw i32 %7, 12
-  %i.ae = or disjoint i32 %i.ad, %i.ac
+  %6 = icmp ult i32 %3, 15
+  tail call void @llvm.assume(i1 %6)
+  %i.ad = shl nuw nsw i32 %3, 12
+  %i.ae = or disjoint i32 %i.ac, %i.ad
   %i.af = lshr i8 %2, 3
   %i.ag = zext nneg i8 %i.af to i32
   %i.ah = shl nuw nsw i32 %i.ag, 16
-  %8 = select i1 %i.w, i32 -96468992, i32 2051014656
-  %i.ai = or disjoint i32 %8, %i.ah
-  %i.aj = or i32 %i.ai, %i.ae
+  %7 = or disjoint i32 %i.ae, %i.ah
+  %i.ai = or disjoint i32 %7, %5
+  %i.aj = or disjoint i32 %i.ai, 2051014656
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !46 ; 2 uses
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 4 ; 2 uses
@@ -539,11 +533,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.b = load i8, ptr %i.a, align 8, !tbaa !38, !range !20, !noundef !21
   %i.c = trunc nuw i8 %i.b to i1
-  br i1 %i.c, label %bb.b, label %._crit_edge
-
-._crit_edge:                                      ; preds = %bb.a
-  %.pre = sext i32 %3 to i64
-  br label %bb.h
+  br i1 %i.c, label %bb.b, label %bb.h
 
 bb.b:                                             ; preds = %bb.a
   tail call void (ptr, ptr, ...) @_ZN4Luau7CodeGen3A6418AssemblyBuilderA649logAppendEPKcz(ptr noundef nonnull align 8 dereferenceable(184) %0, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.20)
@@ -587,34 +577,33 @@ bb.g:                                             ; preds = %_ZNSt7__cxx1112basi
   %i.p = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %.sink, ptr noundef nonnull @.str.11, i64 noundef 1) ; 0 uses
   tail call void @_ZN4Luau7CodeGen3A6418AssemblyBuilderA643logENS1_11RegisterA64E(ptr noundef nonnull align 8 dereferenceable(184) %0, i8 %2)
   %i.q = zext i8 %4 to i32
-  %i.r = sext i32 %3 to i64                       ; 2 uses
+  %i.r = sext i32 %3 to i64
   %i.s = getelementptr inbounds [8 x i8], ptr @_ZN4Luau7CodeGen3A64L16textForConditionE, i64 %i.r
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !54
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 2
   tail call void (ptr, ptr, ...) @_ZN4Luau7CodeGen3A6418AssemblyBuilderA649logAppendEPKcz(ptr noundef nonnull align 8 dereferenceable(184) %0, ptr noundef nonnull @.str.19, i32 noundef %i.q, ptr noundef nonnull %i.u)
   br label %bb.h
 
-bb.h:                                             ; preds = %._crit_edge, %bb.g
-  %.pre-phi = phi i64 [ %.pre, %._crit_edge ], [ %i.r, %bb.g ]
+bb.h:                                             ; preds = %bb.g, %bb.a
   %i.v = and i8 %1, 7
   %i.w = icmp eq i8 %i.v, 2
+  %5 = select i1 %i.w, i32 -2147483648, i32 0
   %i.x = and i8 %4, 15
   %i.y = zext nneg i8 %i.x to i32
   %i.z = lshr i8 %1, 3
   %i.aa = zext nneg i8 %i.z to i32
   %i.ab = shl nuw nsw i32 %i.aa, 5
   %i.ac = or disjoint i32 %i.ab, %i.y
-  %5 = getelementptr inbounds i8, ptr @_ZN4Luau7CodeGen3A64L16codeForConditionE, i64 %.pre-phi
-  %6 = load i8, ptr %5, align 1, !tbaa !15
-  %7 = zext i8 %6 to i32
-  %i.ad = shl nuw nsw i32 %7, 12
-  %i.ae = or disjoint i32 %i.ad, %i.ac
+  %6 = icmp ult i32 %3, 15
+  tail call void @llvm.assume(i1 %6)
+  %i.ad = shl nuw nsw i32 %3, 12
+  %i.ae = or disjoint i32 %i.ac, %i.ad
   %i.af = lshr i8 %2, 3
   %i.ag = zext nneg i8 %i.af to i32
   %i.ah = shl nuw nsw i32 %i.ag, 16
-  %8 = select i1 %i.w, i32 -1170210816, i32 977272832
-  %i.ai = or disjoint i32 %8, %i.ah
-  %i.aj = or i32 %i.ai, %i.ae
+  %7 = or disjoint i32 %i.ae, %i.ah
+  %i.ai = or disjoint i32 %7, %5
+  %i.aj = or disjoint i32 %i.ai, 977272832
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !46 ; 2 uses
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 4 ; 2 uses
@@ -642,7 +631,6 @@ bb.a:
   br i1 %i.c, label %bb.b, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.a
-  %.pre = sext i32 %3 to i64
   %.pre10 = zext i8 %2 to i32
   br label %bb.c
 
@@ -651,7 +639,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @_ZN4Luau7CodeGen3A6418AssemblyBuilderA643logENS1_11RegisterA64E(ptr noundef nonnull align 8 dereferenceable(184) %0, i8 %1)
   %i.d = zext i8 %2 to i32                        ; 2 uses
   %i.e = zext i8 %4 to i32
-  %i.f = sext i32 %3 to i64                       ; 2 uses
+  %i.f = sext i32 %3 to i64
   %i.g = getelementptr inbounds [8 x i8], ptr @_ZN4Luau7CodeGen3A64L16textForConditionE, i64 %i.f
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !54
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 2
@@ -660,7 +648,6 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %._crit_edge, %bb.b
   %.pre-phi11 = phi i32 [ %.pre10, %._crit_edge ], [ %i.d, %bb.b ]
-  %.pre-phi = phi i64 [ %.pre, %._crit_edge ], [ %i.f, %bb.b ]
   %i.j = and i8 %1, 7
   %i.k = icmp eq i8 %i.j, 2
   %i.l = select i1 %i.k, i32 -2147483648, i32 0
@@ -670,14 +657,13 @@ bb.c:                                             ; preds = %._crit_edge, %bb.b
   %i.p = zext nneg i8 %i.o to i32
   %i.q = shl nuw nsw i32 %i.p, 5
   %i.r = or disjoint i32 %i.q, %i.n
-  %5 = getelementptr inbounds i8, ptr @_ZN4Luau7CodeGen3A64L16codeForConditionE, i64 %.pre-phi
-  %6 = load i8, ptr %5, align 1, !tbaa !15
-  %7 = zext i8 %6 to i32
-  %i.s = shl nuw nsw i32 %7, 12
-  %i.t = or disjoint i32 %i.s, %i.r
+  %5 = icmp ult i32 %3, 15
+  tail call void @llvm.assume(i1 %5)
+  %i.s = shl nuw nsw i32 %3, 12
+  %i.t = or disjoint i32 %i.r, %i.s
   %i.u = shl nuw nsw i32 %.pre-phi11, 16
-  %i.v = or disjoint i32 %i.u, %i.l
-  %i.w = or i32 %i.v, %i.t
+  %i.v = or disjoint i32 %i.t, %i.u
+  %i.w = or disjoint i32 %i.v, %i.l
   %i.x = or i32 %i.w, 977274880
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !46   ; 2 uses
@@ -764,17 +750,15 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.j = zext nneg i8 %i.i to i32
   %i.k = shl nuw nsw i32 %i.j, 5
   %i.l = or disjoint i32 %i.k, %i.h
-  %5 = sext i32 %4 to i64
-  %6 = getelementptr inbounds i8, ptr @_ZN4Luau7CodeGen3A64L16codeForConditionE, i64 %5
-  %7 = load i8, ptr %6, align 1, !tbaa !15
-  %8 = zext i8 %7 to i32
-  %i.m = shl nuw nsw i32 %8, 12
+  %5 = icmp ult i32 %4, 15
+  tail call void @llvm.assume(i1 %5)
+  %i.m = shl nuw nsw i32 %4, 12
   %i.n = lshr i8 %3, 3
   %i.o = zext nneg i8 %i.n to i32
   %i.p = shl nuw nsw i32 %i.o, 16
   %i.q = or disjoint i32 %i.p, %i.f
-  %i.r = or disjoint i32 %i.m, %i.l
-  %i.s = or i32 %i.q, %i.r
+  %i.r = or disjoint i32 %i.l, %i.m
+  %i.s = or disjoint i32 %i.q, %i.r
   %i.t = or disjoint i32 %i.s, 444596224
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !46   ; 2 uses
@@ -819,11 +803,9 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.m = zext i8 %7 to i32
   %i.n = shl nuw nsw i32 %i.m, 10
   %i.o = or disjoint i32 %i.n, %i.l
-  %9 = sext i32 %5 to i64
-  %10 = getelementptr inbounds i8, ptr @_ZN4Luau7CodeGen3A64L16codeForConditionE, i64 %9
-  %11 = load i8, ptr %10, align 1, !tbaa !15
-  %12 = zext i8 %11 to i32
-  %i.p = xor i32 %8, %12
+  %9 = icmp ult i32 %5, 15
+  tail call void @llvm.assume(i1 %9)
+  %i.p = xor i32 %8, %5
   %i.q = shl i32 %i.p, 12
   %i.r = lshr i8 %4, 3
   %i.s = zext nneg i8 %i.r to i32
@@ -832,7 +814,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.v = shl nuw nsw i32 %i.u, 21
   %i.w = or disjoint i32 %i.t, %i.f
   %i.x = or disjoint i32 %i.w, %i.v
-  %i.y = or i32 %i.q, %i.o
+  %i.y = or i32 %i.o, %i.q
   %i.z = or i32 %i.y, %i.x
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !46 ; 2 uses
@@ -870,20 +852,18 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.f = lshr i8 %1, 3
   %i.g = zext nneg i8 %i.f to i32
-  %3 = sext i32 %2 to i64
-  %4 = getelementptr inbounds i8, ptr @_ZN4Luau7CodeGen3A64L16codeForConditionE, i64 %3
-  %5 = load i8, ptr %4, align 1, !tbaa !15
-  %6 = xor i8 %5, 1
-  %7 = zext i8 %6 to i32
-  %8 = shl nuw nsw i32 %7, 12
-  %i.h = or disjoint i32 %8, %i.g
-  %9 = select i1 %i.b, i32 -1700853792, i32 446629856
-  %10 = or i32 %9, %i.h
+  %3 = icmp ult i32 %2, 15
+  tail call void @llvm.assume(i1 %3)
+  %4 = shl nuw nsw i32 %2, 12
+  %5 = select i1 %i.b, i32 -1700855808, i32 446627840
+  %i.h = or disjoint i32 %4, %i.g
+  %6 = or disjoint i32 %i.h, %5
+  %7 = xor i32 %6, 6112
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !46   ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 4 ; 2 uses
   store ptr %i.k, ptr %i.i, align 8, !tbaa !46
-  store i32 %10, ptr %i.j, align 4, !tbaa !53
+  store i32 %7, ptr %i.j, align 4, !tbaa !53
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 176
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !47
   %i.n = icmp eq ptr %i.m, %i.k
@@ -1286,11 +1266,12 @@ _ZN4Luau7CodeGen3A6418AssemblyBuilderA646commitEv.exit: ; preds = %bb.c, %bb.d
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_ZN4Luau7CodeGen3A6418AssemblyBuilderA641bENS1_12ConditionA64ERNS0_5LabelE(ptr noundef nonnull align 8 dereferenceable(184) %0, i32 noundef %1, ptr nofree noundef nonnull align 4 captures(none) dereferenceable(8) %2) local_unnamed_addr #0 align 2 {
 bb.a:
-  %3 = sext i32 %1 to i64                         ; 2 uses
-  %i.a = getelementptr inbounds [8 x i8], ptr @_ZN4Luau7CodeGen3A64L16textForConditionE, i64 %3
+  %3 = zext nneg i32 %1 to i64
+  %i.a = getelementptr inbounds nuw [8 x i8], ptr @_ZN4Luau7CodeGen3A64L16textForConditionE, i64 %3
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !54
-  %4 = getelementptr inbounds i8, ptr @_ZN4Luau7CodeGen3A64L16codeForConditionE, i64 %3
-  %5 = load i8, ptr %4, align 1, !tbaa !15
+  %4 = icmp ult i32 %1, 15
+  tail call void @llvm.assume(i1 %4)
+  %5 = trunc nuw nsw i32 %1 to i8
   tail call void @_ZN4Luau7CodeGen3A6418AssemblyBuilderA647placeBCEPKcRNS0_5LabelEhh(ptr noundef nonnull align 8 dereferenceable(184) %0, ptr noundef %i.b, ptr noundef nonnull align 4 dereferenceable(8) %2, i8 noundef zeroext 84, i8 noundef zeroext %5)
   ret void
 }
@@ -1693,17 +1674,15 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.l = zext nneg i8 %i.k to i32
   %i.m = shl nuw nsw i32 %i.l, 5
   %i.n = or disjoint i32 %i.m, %i.j
-  %5 = sext i32 %4 to i64
-  %6 = getelementptr inbounds i8, ptr @_ZN4Luau7CodeGen3A64L16codeForConditionE, i64 %5
-  %7 = load i8, ptr %6, align 1, !tbaa !15
-  %8 = zext i8 %7 to i32
-  %i.o = shl nuw nsw i32 %8, 12
+  %5 = icmp ult i32 %4, 15
+  tail call void @llvm.assume(i1 %5)
+  %i.o = shl nuw nsw i32 %4, 12
   %i.p = lshr i8 %3, 3
   %i.q = zext nneg i8 %i.p to i32
   %i.r = shl nuw nsw i32 %i.q, 16
   %i.s = or disjoint i32 %i.r, %i.h
-  %i.t = or disjoint i32 %i.o, %i.n
-  %i.u = or i32 %i.s, %i.t
+  %i.t = or disjoint i32 %i.n, %i.o
+  %i.u = or disjoint i32 %i.t, %i.s
   %i.v = or i32 %i.u, 509611008
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !46   ; 2 uses
@@ -1732,17 +1711,15 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.ai = zext nneg i8 %i.ah to i32
   %i.aj = shl nuw nsw i32 %i.ai, 5
   %i.ak = or disjoint i32 %i.aj, %i.ag
-  %9 = sext i32 %4 to i64
-  %10 = getelementptr inbounds i8, ptr @_ZN4Luau7CodeGen3A64L16codeForConditionE, i64 %9
-  %11 = load i8, ptr %10, align 1, !tbaa !15
-  %12 = zext i8 %11 to i32
-  %i.al = shl nuw nsw i32 %12, 12
+  %6 = icmp ult i32 %4, 15
+  tail call void @llvm.assume(i1 %6)
+  %i.al = shl nuw nsw i32 %4, 12
   %i.am = lshr i8 %3, 3
   %i.an = zext nneg i8 %i.am to i32
   %i.ao = shl nuw nsw i32 %i.an, 16
   %i.ap = or disjoint i32 %i.ao, %i.ae
-  %i.aq = or disjoint i32 %i.al, %i.ak
-  %i.ar = or i32 %i.ap, %i.aq
+  %i.aq = or disjoint i32 %i.ak, %i.al
+  %i.ar = or disjoint i32 %i.aq, %i.ap
   %i.as = or i32 %i.ar, 505416704
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !46 ; 2 uses

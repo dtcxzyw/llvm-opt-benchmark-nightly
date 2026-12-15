@@ -62,7 +62,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.33 = private unnamed_addr constant [51 x i8] c"Error from libevent when adding timer event for %s\00", align 1
 @.str.34 = private unnamed_addr constant [45 x i8] c"Error from libevent when adding event for %s\00", align 1
 @.str.35 = private unnamed_addr constant [65 x i8] c"Address mismatch on received DNS packet.  Apparent source was %s\00", align 1
-@reply_handle.error_codes = internal unnamed_addr constant [5 x i32] [i32 1, i32 2, i32 3, i32 4, i32 5], align 16
 @.str.36 = private unnamed_addr constant [21 x i8] c"Bad response %d (%s)\00", align 1
 @.str.37 = private unnamed_addr constant [77 x i8] c"Got a SERVERFAILED from nameserverat %s; will allow the request to time out.\00", align 1
 @.str.38 = private unnamed_addr constant [21 x i8] c"Request %p timed out\00", align 1
@@ -465,13 +464,15 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %.not52, label %bb.d, label %.thread
 
 bb.d:                                             ; preds = %bb.c
-  %i.n = and i32 %i.f, 15                         ; 3 uses
+  %i.n = and i32 %i.f, 15                         ; 8 uses
   %.not53 = icmp eq i32 %i.n, 0
   br i1 %.not53, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = icmp samesign ugt i32 %i.n, 5
-  br i1 %4, label %.thread, label %bb.i
+  %4 = trunc nuw nsw i32 %i.n to i16
+  %5 = add nsw i16 %4, -6
+  %6 = icmp ult i16 %5, -5
+  br i1 %6, label %.thread, label %bb.i
 
 bb.f:                                             ; preds = %bb.d
   br i1 %i.i, label %bb.g, label %bb.h
@@ -487,11 +488,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br label %.thread
 
 bb.i:                                             ; preds = %bb.e
-  %5 = zext nneg i32 %i.n to i64
-  %6 = getelementptr [4 x i8], ptr @reply_handle.error_codes, i64 %5
-  %7 = getelementptr i8, ptr %6, i64 -4
-  %8 = load i32, ptr %7, align 4                  ; 6 uses
-  switch i32 %8, label %.thread [
+  switch i32 %i.n, label %.thread [
     i32 4, label %bb.j
     i32 5, label %bb.j
     i32 2, label %bb.p
@@ -508,8 +505,8 @@ bb.j:                                             ; preds = %bb.i, %bb.i
 
 bb.k:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #19
-  %i.x = tail call ptr @evdns_err_to_string(i32 noundef %8)
-  %i.y = call i32 (ptr, i64, ptr, ...) @evutil_snprintf(ptr noundef nonnull %i.d, i64 noundef 64, ptr noundef nonnull @.str.36, i32 noundef %8, ptr noundef nonnull %i.x) #19 ; 0 uses
+  %i.x = tail call ptr @evdns_err_to_string(i32 noundef %i.n)
+  %i.y = call i32 (ptr, i64, ptr, ...) @evutil_snprintf(ptr noundef nonnull %i.d, i64 noundef 64, ptr noundef nonnull @.str.36, i32 noundef %i.n, ptr noundef nonnull %i.x) #19 ; 0 uses
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 5 uses
   %i.aa = load ptr, ptr %i.z, align 8
   call fastcc void @nameserver_failed(ptr noundef %i.aa, ptr noundef nonnull %i.d)
@@ -607,8 +604,8 @@ bb.p:                                             ; preds = %bb.i
   call void @evdns_request_timeout_callback(i32 poison, i16 signext poison, ptr noundef %0)
   br label %search_try_next.exit
 
-.thread:                                          ; preds = %bb.g, %bb.h, %bb.c, %bb.e, %bb.i
-  %.167 = phi i32 [ %8, %bb.i ], [ 70, %bb.g ], [ 66, %bb.h ], [ 65, %bb.c ], [ 66, %bb.e ]
+.thread:                                          ; preds = %bb.e, %bb.g, %bb.h, %bb.c, %bb.i
+  %.167 = phi i32 [ %i.n, %bb.i ], [ 65, %bb.c ], [ 70, %bb.g ], [ 66, %bb.h ], [ 66, %bb.e ]
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 216
   %i.bj = load ptr, ptr %i.bi, align 8
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
@@ -667,7 +664,7 @@ nameserver_up.exit:                               ; preds = %bb.r, %bb.u
   br label %bb.v
 
 bb.v:                                             ; preds = %request_reissue.exit.thread, %bb.j, %nameserver_up.exit
-  %.166 = phi i32 [ %8, %bb.j ], [ %8, %request_reissue.exit.thread ], [ %.167, %nameserver_up.exit ]
+  %.166 = phi i32 [ %i.n, %bb.j ], [ %i.n, %request_reissue.exit.thread ], [ %.167, %nameserver_up.exit ]
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 3 uses
   %i.ch = load ptr, ptr %i.cg, align 8            ; 6 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %i.ch, i64 24 ; 3 uses

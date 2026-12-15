@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/postgres/original/big5?download=true
-loop-unroll.NumCompletelyUnrolled: 4
-loop-unroll.NumUnrolled: 4
+loop-unroll.NumCompletelyUnrolled: 3
+loop-unroll.NumUnrolled: 3
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -17,6 +17,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: write) uwtable
 define hidden zeroext range(i16 -32640, 64) i16 @BIG5toCNS(i16 noundef zeroext %0, ptr nofree noundef writeonly captures(none) initializes((0, 1)) %1) local_unnamed_addr #0 {
 bb.a:
+  %2 = zext i16 %0 to i32
   %i.a = icmp ult i16 %0, -14016
   br i1 %i.a, label %.preheader.preheader, label %bb.d
 
@@ -52,56 +53,35 @@ bb.c:                                             ; preds = %.preheader.preheade
   br label %bb.i
 
 bb.d:                                             ; preds = %bb.a
-  switch i16 %0, label %bb.e [
-    i16 -14006, label %bb.h
-    i16 -1578, label %bb.f
-    i16 -1577, label %.fold.split47
-    i16 -1576, label %.fold.split48
-    i16 -1575, label %.fold.split49
-    i16 -1574, label %.fold.split50
-    i16 -1573, label %.fold.split51
-    i16 -1572, label %.fold.split52
-  ]
+  %3 = icmp eq i16 %0, -14006
+  br i1 %3, label %bb.h, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %2 = tail call fastcc zeroext i16 @BinarySearchRange(ptr noundef nonnull @big5Level2ToCnsPlane2, i32 noundef 46, i16 noundef zeroext %0) ; 2 uses
-  %.not = icmp eq i16 %2, 0
-  br i1 %.not, label %bb.g, label %bb.h
+  %4 = add nsw i32 %2, -63958                     ; 2 uses
+  %5 = icmp ult i32 %4, 7
+  br i1 %5, label %bb.f, label %.preheader32.preheader.split
 
-.fold.split47:                                    ; preds = %bb.d
-  br label %bb.f
-
-.fold.split48:                                    ; preds = %bb.d
-  br label %bb.f
-
-.fold.split49:                                    ; preds = %bb.d
-  br label %bb.f
-
-.fold.split50:                                    ; preds = %bb.d
-  br label %bb.f
-
-.fold.split51:                                    ; preds = %bb.d
-  br label %bb.f
-
-.fold.split52:                                    ; preds = %bb.d
-  br label %bb.f
-
-bb.f:                                             ; preds = %bb.d, %.fold.split52, %.fold.split51, %.fold.split50, %.fold.split49, %.fold.split48, %.fold.split47
-  %.lcssa39 = phi i64 [ 0, %bb.d ], [ 5, %.fold.split51 ], [ 1, %.fold.split47 ], [ 2, %.fold.split48 ], [ 3, %.fold.split49 ], [ 4, %.fold.split50 ], [ 6, %.fold.split52 ]
-  %i.g = getelementptr inbounds nuw [4 x i8], ptr @b2c3, i64 %.lcssa39
+bb.f:                                             ; preds = %bb.e
+  %6 = zext nneg i32 %4 to i64
+  %i.g = getelementptr inbounds nuw [4 x i8], ptr @b2c3, i64 %6
   store i8 -10, ptr %1, align 1
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 2
   %i.i = load i16, ptr %i.h, align 2
   %i.j = or i16 %i.i, -32640
   br label %bb.i
 
-bb.g:                                             ; preds = %bb.b, %bb.e
+.preheader32.preheader.split:                     ; preds = %bb.e
+  %7 = tail call fastcc zeroext i16 @BinarySearchRange(ptr noundef nonnull @big5Level2ToCnsPlane2, i32 noundef 46, i16 noundef zeroext %0) ; 2 uses
+  %.not = icmp eq i16 %7, 0
+  br i1 %.not, label %bb.g, label %bb.h
+
+bb.g:                                             ; preds = %bb.b, %.preheader32.preheader.split
   store i8 0, ptr %1, align 1
   br label %bb.i
 
-bb.h:                                             ; preds = %bb.e, %bb.d, %bb.b
-  %.sink = phi i8 [ -107, %bb.d ], [ -107, %bb.b ], [ -106, %bb.e ]
-  %.022.ph = phi i16 [ 17474, %bb.d ], [ %i.b, %bb.b ], [ %2, %bb.e ]
+bb.h:                                             ; preds = %.preheader32.preheader.split, %bb.d, %bb.b
+  %.sink = phi i8 [ -107, %bb.d ], [ -107, %bb.b ], [ -106, %.preheader32.preheader.split ]
+  %.022.ph = phi i16 [ 17474, %bb.d ], [ %i.b, %bb.b ], [ %7, %.preheader32.preheader.split ]
   store i8 %.sink, ptr %1, align 1
   %i.k = or i16 %.022.ph, -32640
   br label %bb.i
@@ -226,21 +206,21 @@ bb.a:
 
 .preheader20.preheader:                           ; preds = %bb.a
   switch i16 %i.a, label %.loopexit [
-    i16 8483, label %bb.e
-    i16 8484, label %.fold.split36
-    i16 8490, label %.fold.split37
-    i16 8530, label %.fold.split38
+    i16 8483, label %.fold.split34
+    i16 8484, label %.fold.split31
+    i16 8490, label %.fold.split32
+    i16 8530, label %.fold.split33
   ]
 
 .preheader.preheader:                             ; preds = %bb.a
-  switch i16 %i.a, label %.loopexit [
-    i16 17207, label %bb.d
-    i16 20304, label %.fold.split.a
-    i16 17486, label %.fold.split31
-    i16 20554, label %.fold.split32
-    i16 11357, label %.fold.split33
-    i16 15742, label %.fold.split34
-    i16 19292, label %.fold.split35
+  switch i16 %i.a, label %.fold.split.a [
+    i16 17207, label %.loopexit
+    i16 20304, label %.fold.split35
+    i16 17486, label %bb.d
+    i16 20554, label %.fold.split36
+    i16 11357, label %.fold.split37
+    i16 15742, label %.fold.split38
+    i16 19292, label %bb.e
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -252,44 +232,42 @@ bb.c:                                             ; preds = %bb.a
   br label %.loopexit
 
 .fold.split.a:                                    ; preds = %.preheader.preheader
-  br label %bb.d
+  br label %.loopexit
 
-.fold.split31:                                    ; preds = %.preheader.preheader
-  br label %bb.d
+.fold.split31:                                    ; preds = %.preheader20.preheader
+  br label %.fold.split34
 
-.fold.split32:                                    ; preds = %.preheader.preheader
-  br label %bb.d
+.fold.split32:                                    ; preds = %.preheader20.preheader
+  br label %.fold.split34
 
-.fold.split33:                                    ; preds = %.preheader.preheader
-  br label %bb.d
+.fold.split33:                                    ; preds = %.preheader20.preheader
+  br label %.fold.split34
 
-.fold.split34:                                    ; preds = %.preheader.preheader
-  br label %bb.d
-
-.fold.split35:                                    ; preds = %.preheader.preheader
-  br label %bb.d
-
-bb.d:                                             ; preds = %.preheader.preheader, %.fold.split35, %.fold.split34, %.fold.split33, %.fold.split32, %.fold.split31, %.fold.split.a
-  %.lcssa = phi ptr [ @b2c3, %.preheader.preheader ], [ getelementptr inbounds nuw (i8, ptr @b2c3, i64 20), %.fold.split34 ], [ getelementptr inbounds nuw (i8, ptr @b2c3, i64 4), %.fold.split.a ], [ getelementptr inbounds nuw (i8, ptr @b2c3, i64 8), %.fold.split31 ], [ getelementptr inbounds nuw (i8, ptr @b2c3, i64 12), %.fold.split32 ], [ getelementptr inbounds nuw (i8, ptr @b2c3, i64 16), %.fold.split33 ], [ getelementptr inbounds nuw (i8, ptr @b2c3, i64 24), %.fold.split35 ]
+.fold.split34:                                    ; preds = %.preheader20.preheader, %.fold.split33, %.fold.split32, %.fold.split31
+  %.lcssa = phi ptr [ @b1c4, %.preheader20.preheader ], [ getelementptr inbounds nuw (i8, ptr @b1c4, i64 8), %.fold.split32 ], [ getelementptr inbounds nuw (i8, ptr @b1c4, i64 4), %.fold.split31 ], [ getelementptr inbounds nuw (i8, ptr @b1c4, i64 12), %.fold.split33 ]
   %2 = load i16, ptr %.lcssa, align 4
   br label %.loopexit
 
-.fold.split36:                                    ; preds = %.preheader20.preheader
-  br label %bb.e
-
-.fold.split37:                                    ; preds = %.preheader20.preheader
-  br label %bb.e
-
-.fold.split38:                                    ; preds = %.preheader20.preheader
-  br label %bb.e
-
-bb.e:                                             ; preds = %.preheader20.preheader, %.fold.split38, %.fold.split37, %.fold.split36
-  %.lcssa27 = phi ptr [ @b1c4, %.preheader20.preheader ], [ getelementptr inbounds nuw (i8, ptr @b1c4, i64 8), %.fold.split37 ], [ getelementptr inbounds nuw (i8, ptr @b1c4, i64 4), %.fold.split36 ], [ getelementptr inbounds nuw (i8, ptr @b1c4, i64 12), %.fold.split38 ]
-  %3 = load i16, ptr %.lcssa27, align 4
+.fold.split35:                                    ; preds = %.preheader.preheader
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.preheader20.preheader, %.preheader.preheader, %bb.b, %bb.c, %bb.a, %bb.e, %bb.d
-  %.017 = phi i16 [ %3, %bb.e ], [ %2, %bb.d ], [ 0, %bb.a ], [ %i.b, %bb.b ], [ %i.c, %bb.c ], [ 0, %.preheader.preheader ], [ 0, %.preheader20.preheader ]
+bb.d:                                             ; preds = %.preheader.preheader
+  br label %.loopexit
+
+.fold.split36:                                    ; preds = %.preheader.preheader
+  br label %.loopexit
+
+.fold.split37:                                    ; preds = %.preheader.preheader
+  br label %.loopexit
+
+.fold.split38:                                    ; preds = %.preheader.preheader
+  br label %.loopexit
+
+bb.e:                                             ; preds = %.preheader.preheader
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.preheader20.preheader, %.preheader.preheader, %bb.e, %.fold.split38, %.fold.split37, %.fold.split36, %bb.d, %.fold.split35, %.fold.split.a, %bb.b, %bb.c, %bb.a, %.fold.split34
+  %.017 = phi i16 [ %2, %.fold.split34 ], [ -1573, %.fold.split38 ], [ 0, %bb.a ], [ %i.b, %bb.b ], [ %i.c, %bb.c ], [ 0, %.fold.split.a ], [ -1578, %.preheader.preheader ], [ 0, %.preheader20.preheader ], [ -1577, %.fold.split35 ], [ -1576, %bb.d ], [ -1575, %.fold.split36 ], [ -1574, %.fold.split37 ], [ -1572, %bb.e ]
   ret i16 %.017
 }
 

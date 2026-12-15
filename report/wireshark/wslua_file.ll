@@ -41,7 +41,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.20 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @.str.21 = private unnamed_addr constant [4 x i8] c"%lf\00", align 1
 @.str.23 = private unnamed_addr constant [3 x i8] c"%s\00", align 1
-@File_seek.mode = internal unnamed_addr constant [3 x i32] [i32 0, i32 1, i32 2], align 4
 @File_seek.modenames = internal constant [4 x ptr] [ptr @.str.24, ptr @.str.25, ptr @.str.26, ptr null], align 16
 @.str.24 = private unnamed_addr constant [4 x i8] c"set\00", align 1
 @.str.25 = private unnamed_addr constant [4 x i8] c"cur\00", align 1
@@ -444,10 +443,7 @@ checkFile.exit:                                   ; preds = %bb.c, %bb.d
 
 bb.e:                                             ; preds = %checkFile.exit
   %i.n = load ptr, ptr %i.i, align 8
-  %1 = sext i32 %i.j to i64
-  %2 = getelementptr [4 x i8], ptr @File_seek.mode, i64 %1
-  %3 = load i32, ptr %2, align 4
-  %i.o = call i64 @file_seek(ptr noundef %i.n, i64 noundef %i.k, i32 noundef %3, ptr noundef nonnull %i.a)
+  %i.o = call i64 @file_seek(ptr noundef %i.n, i64 noundef %i.k, i32 noundef %i.j, ptr noundef nonnull %i.a)
   %i.p = icmp slt i64 %i.o, 0
   br i1 %i.p, label %bb.f, label %bb.g
 
@@ -465,10 +461,7 @@ bb.g:                                             ; preds = %bb.e
   br label %bb.m
 
 bb.h:                                             ; preds = %checkFile.exit
-  %4 = sext i32 %i.j to i64
-  %5 = getelementptr [4 x i8], ptr @File_seek.mode, i64 %4
-  %6 = load i32, ptr %5, align 4
-  %i.v = call i64 @wtap_dump_file_seek(ptr noundef nonnull %.val, i64 noundef %i.k, i32 noundef %6, ptr noundef nonnull %i.a)
+  %i.v = call i64 @wtap_dump_file_seek(ptr noundef nonnull %.val, i64 noundef %i.k, i32 noundef %i.j, ptr noundef nonnull %i.a)
   %i.w = icmp slt i64 %i.v, 0
   br i1 %i.w, label %bb.i, label %bb.j
 

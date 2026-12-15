@@ -204,7 +204,6 @@ begin_hunk_0
 @.str.521 = private unnamed_addr constant [8 x i8] c"quic iv\00", align 1
 @.str.522 = private unnamed_addr constant [10 x i8] c"quicv2 iv\00", align 1
 @.str.523 = private unnamed_addr constant [38 x i8] c"Unable to retrieve cipher information\00", align 1
-@quic_create_0rtt_decoder.tls13_ciphers = internal unnamed_addr constant [5 x i16] [i16 4865, i16 4866, i16 4867, i16 4868, i16 4869], align 2
 @.str.524 = private unnamed_addr constant [22 x i8] c"Decryption failed: %s\00", align 1
 @.str.525 = private unnamed_addr constant [15 x i8] c"Decrypted QUIC\00", align 1
 @.str.526 = private unnamed_addr constant [51 x i8] c"Decryption skipped because keys are not available.\00", align 1
@@ -607,7 +606,7 @@ bb.ey:                                            ; preds = %bb.ex
   br i1 %i.vd, label %quic_create_decoders.exit.thread.sink.split.i, label %quic_create_decoders.exit.thread.thread253.i
 
 bb.ez:                                            ; preds = %quic_is_hp_cipher_initialized.exit.thread.i, %.preheader.i
-  %indvars.iv.i = phi i64 [ 0, %.preheader.i ], [ %indvars.iv.next.i, %quic_is_hp_cipher_initialized.exit.thread.i ] ; 2 uses
+  %.0194261.i = phi i32 [ 0, %.preheader.i ], [ %20, %quic_is_hp_cipher_initialized.exit.thread.i ] ; 2 uses
   %i.ve = load i32, ptr %i.i, align 4             ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #19
   store i32 0, ptr %i.e, align 4
@@ -615,8 +614,8 @@ bb.ez:                                            ; preds = %quic_is_hp_cipher_i
   store i32 0, ptr %i.f, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #19
   store ptr null, ptr %i.g, align 8
-  %18 = getelementptr [2 x i8], ptr @quic_create_0rtt_decoder.tls13_ciphers, i64 %indvars.iv.i
-  %19 = load i16, ptr %18, align 2
+  %18 = trunc nuw nsw i32 %.0194261.i to i16
+  %19 = add nuw nsw i16 %18, 4865
   %i.vf = call zeroext i1 @tls_get_cipher_info(ptr noundef null, i16 noundef zeroext %19, ptr noundef nonnull %i.r, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f)
   br i1 %i.vf, label %bb.fa, label %.critedge.i.i
 
@@ -660,8 +659,8 @@ bb.fc:                                            ; preds = %quic_is_hp_cipher_i
   br i1 %i.vs, label %quic_create_decoders.exit.thread.sink.split.i, label %quic_is_hp_cipher_initialized.exit.thread.i
 
 quic_is_hp_cipher_initialized.exit.thread.i:      ; preds = %bb.fc, %quic_is_hp_cipher_initialized.exit.i
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, 5
+  %20 = add nuw nsw i32 %.0194261.i, 1            ; 2 uses
+  %exitcond.not.i = icmp eq i32 %20, 5
   br i1 %exitcond.not.i, label %quic_create_0rtt_decoder.exit.i, label %bb.ez, !llvm.loop !18
 
 quic_create_0rtt_decoder.exit.i:                  ; preds = %quic_is_hp_cipher_initialized.exit.thread.i

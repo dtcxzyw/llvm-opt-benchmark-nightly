@@ -205,11 +205,9 @@ bb.bw:                                            ; preds = %bb.bw, %.epil.prehe
   br i1 %epil.iter.cmp.not, label %sat_solver_clean_polarity.exit, label %bb.bw, !llvm.loop !172
 
 sat_solver_clean_polarity.exit:                   ; preds = %sat_solver_clean_polarity.exit.loopexit.unr-lcssa, %bb.bw, %bb.bu
-  %12 = trunc nuw nsw i64 %indvars.iv377 to i32
-  %notmask = shl nsw i32 -1, %12
-  %13 = xor i32 %notmask, -1
-  %14 = shl nuw nsw i32 %13, 1                    ; 2 uses
-  %i.in = or disjoint i32 %14, 1
+  %12 = shl nuw nsw i64 %indvars.iv377, 1         ; 2 uses
+  %13 = trunc nuw nsw i64 %12 to i32
+  %i.in = or disjoint i32 %13, 1
   store i32 %i.in, ptr %i.c, align 4, !tbaa !34
   %i.io = call i32 @sat_solver_solve(ptr noundef %i.hh, ptr noundef nonnull %i.c, ptr noundef nonnull %i.bx, i64 noundef 0, i64 noundef 0, i64 noundef 0, i64 noundef 0) #18
   br i1 %.not149, label %bb.bz, label %bb.bx
@@ -559,6 +557,7 @@ Vec_IntGrow.exit11.sink.split.i239:               ; preds = %bb.dc, %bb.dd
 Vec_IntPush.exit243:                              ; preds = %Vec_StrFillExtra.exit, %Vec_IntGrow.exit11.sink.split.i239
   %.promoted328 = phi ptr [ %.pre387, %Vec_StrFillExtra.exit ], [ %i.mt, %Vec_IntGrow.exit11.sink.split.i239 ] ; 3 uses
   store i32 1, ptr %i.al, align 4, !tbaa !32
+  %14 = trunc nuw nsw i64 %12 to i32
   store i32 %14, ptr %.promoted328, align 4, !tbaa !34
   %.val = load i32, ptr %i.ae, align 4, !tbaa !32 ; 2 uses
   %i.mu = icmp sgt i32 %.val, 0
@@ -961,7 +960,7 @@ bb.bq:                                            ; preds = %.critedge2
   br i1 %.not151433, label %bb.br, label %.loopexit, !llvm.loop !179
 
 bb.br:                                            ; preds = %.preheader, %bb.bq
-  %indvars.iv378 = phi i64 [ 0, %.preheader ], [ %indvars.iv.next379, %bb.bq ] ; 8 uses
+  %indvars.iv378 = phi i64 [ 0, %.preheader ], [ %indvars.iv.next379, %bb.bq ] ; 10 uses
   %.1333 = phi i64 [ %.0335, %.preheader ], [ %.3432, %bb.bq ]
   br i1 %.not150, label %bb.bu, label %bb.bs
 
@@ -1064,11 +1063,9 @@ sat_solver_clean_polarity.exit:                   ; preds = %sat_solver_clean_po
   %i.ik = trunc nuw nsw i64 %indvars.iv378 to i32
   %i.il = or i32 %i.ik, 4
   store i32 %i.il, ptr %i.b, align 4, !tbaa !34
-  %11 = trunc nuw nsw i64 %indvars.iv378 to i32   ; 3 uses
-  %notmask = shl nsw i32 -1, %11
-  %12 = xor i32 %notmask, -1
-  %13 = shl nuw nsw i32 %12, 1                    ; 2 uses
-  %i.im = or disjoint i32 %13, 1
+  %11 = shl nuw nsw i64 %indvars.iv378, 1         ; 2 uses
+  %12 = trunc nuw nsw i64 %11 to i32
+  %i.im = or disjoint i32 %12, 1
   store i32 %i.im, ptr %i.bv, align 4, !tbaa !34
   %i.in = call i32 @sat_solver_solve(ptr noundef %0, ptr noundef nonnull %i.b, ptr noundef nonnull %i.ca, i64 noundef 0, i64 noundef 0, i64 noundef 0, i64 noundef 0) #18
   br i1 %.not150, label %bb.bz, label %bb.bx
@@ -1192,7 +1189,8 @@ Vec_IntPush.exit222:                              ; preds = %bb.cf, %bb.ce, %bb.
   br i1 %.not150, label %.thread429, label %bb.ck
 
 .thread429:                                       ; preds = %.critedge
-  %i.jw = xor i32 %11, 5
+  %13 = trunc nuw nsw i64 %indvars.iv378 to i32
+  %i.jw = xor i32 %13, 5
   %i.jx = call i32 @Bmc_CollapseExpand(ptr noundef %0, ptr noundef null, ptr noundef nonnull %i.u, ptr noundef nonnull %i.ab, ptr noundef nonnull %i.ai, i32 noundef %3, i32 noundef %4, i32 noundef %i.jw)
   br label %bb.co
 
@@ -1213,7 +1211,8 @@ bb.cl:                                            ; preds = %bb.ck
 bb.cm:                                            ; preds = %bb.ck, %bb.cl
   %.0.i223 = phi i64 [ %i.ke, %bb.cl ], [ -1, %bb.ck ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #18
-  %i.kf = xor i32 %11, 5
+  %14 = trunc nuw nsw i64 %indvars.iv378 to i32
+  %i.kf = xor i32 %14, 5
   %i.kg = call i32 @Bmc_CollapseExpand(ptr noundef %0, ptr noundef null, ptr noundef nonnull %i.u, ptr noundef nonnull %i.ab, ptr noundef nonnull %i.ai, i32 noundef %3, i32 noundef %4, i32 noundef %i.kf)
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #18
   %i.kh = call i32 @clock_gettime(i32 noundef 1, ptr noundef nonnull %7) #18
@@ -1419,7 +1418,8 @@ Vec_IntGrow.exit11.sink.split.i240:               ; preds = %bb.db, %bb.dc
 Vec_IntPush.exit244:                              ; preds = %Vec_StrFillExtra.exit, %Vec_IntGrow.exit11.sink.split.i240
   %.promoted329 = phi ptr [ %.pre388, %Vec_StrFillExtra.exit ], [ %i.mv, %Vec_IntGrow.exit11.sink.split.i240 ] ; 3 uses
   store i32 1, ptr %i.aj, align 4, !tbaa !32
-  store i32 %13, ptr %.promoted329, align 4, !tbaa !34
+  %15 = trunc nuw nsw i64 %11 to i32
+  store i32 %15, ptr %.promoted329, align 4, !tbaa !34
   %.val = load i32, ptr %i.ac, align 4, !tbaa !32 ; 2 uses
   %i.mw = icmp sgt i32 %.val, 0
   %.val164.pre = load i32, ptr %i.aj, align 4, !tbaa !32 ; 2 uses

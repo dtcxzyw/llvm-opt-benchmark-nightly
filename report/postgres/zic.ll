@@ -179,7 +179,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.126 = private unnamed_addr constant [7 x i8] c"Friday\00", align 1
 @.str.127 = private unnamed_addr constant [9 x i8] c"Saturday\00", align 1
 @wday_names = internal constant [8 x { ptr, i32, [4 x i8] }] [{ ptr, i32, [4 x i8] } { ptr @.str.121, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.122, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.123, i32 2, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.124, i32 3, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.125, i32 4, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.126, i32 5, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.127, i32 6, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } zeroinitializer], align 16
-@len_years = internal unnamed_addr constant [2 x i32] [i32 365, i32 366], align 4
 @.str.129 = private unnamed_addr constant [29 x i8] c"use of 2/29 in non leap-year\00", align 1
 @.str.130 = private unnamed_addr constant [79 x i8] c"rule goes past start/end of month; will not work with pre-2004 versions of zic\00", align 1
 @.str.131 = private unnamed_addr constant [17 x i8] c"integer overflow\00", align 1
@@ -582,55 +581,45 @@ bb.l:                                             ; preds = %bb.k
 bb.m:                                             ; preds = %bb.l
   %i.av = srem i64 %.080128, 400
   %i.aw = icmp eq i64 %i.av, 0
-  %2 = zext i1 %i.aw to i64
+  %2 = select i1 %i.aw, i64 366, i64 365
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.l, %bb.m, %bb.k
-  %i.ax = phi i64 [ 0, %bb.k ], [ 1, %bb.l ], [ %2, %bb.m ]
-  %3 = getelementptr inbounds nuw [4 x i8], ptr @len_years, i64 %i.ax
-  %4 = load i32, ptr %3, align 4
+  %i.ax = phi i64 [ 365, %bb.k ], [ 366, %bb.l ], [ %2, %bb.m ]
   %i.ay = add nsw i64 %.080128, 1
   br label %bb.r
 
 bb.o:                                             ; preds = %.lr.ph
-  %i.az = add nsw i64 %.080128, -1                ; 4 uses
+  %i.az = add nsw i64 %.080128, -1                ; 6 uses
   %i.ba = and i64 %i.az, 3
   %i.bb = icmp eq i64 %i.ba, 0
-  br i1 %i.bb, label %bb.p, label %6
+  br i1 %i.bb, label %bb.p, label %bb.r
 
 bb.p:                                             ; preds = %bb.o
   %i.bc = srem i64 %i.az, 100
   %.not104 = icmp eq i64 %i.bc, 0
-  br i1 %.not104, label %bb.q, label %6
+  br i1 %.not104, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
   %i.bd = srem i64 %i.az, 400
   %i.be = icmp eq i64 %i.bd, 0
-  %5 = zext i1 %i.be to i64
-  br label %6
-
-6:                                                ; preds = %bb.p, %bb.q, %bb.o
-  %7 = phi i64 [ 0, %bb.o ], [ 1, %bb.p ], [ %5, %bb.q ]
-  %8 = getelementptr inbounds nuw [4 x i8], ptr @len_years, i64 %7
-  %9 = load i32, ptr %8, align 4
-  %10 = sub i32 0, %9
+  %.neg = select i1 %i.be, i64 -366, i64 -365
   br label %bb.r
 
-bb.r:                                             ; preds = %6, %bb.n
-  %.085 = phi i32 [ %4, %bb.n ], [ %10, %6 ]
-  %.181 = phi i64 [ %i.ay, %bb.n ], [ %i.az, %6 ] ; 2 uses
-  %11 = sext i32 %.085 to i64                     ; 3 uses
+bb.r:                                             ; preds = %bb.o, %bb.q, %bb.p, %bb.n
+  %.085 = phi i64 [ %i.ax, %bb.n ], [ -365, %bb.o ], [ -366, %bb.p ], [ %.neg, %bb.q ] ; 3 uses
+  %.181 = phi i64 [ %i.ay, %bb.n ], [ %i.az, %bb.o ], [ %i.az, %bb.p ], [ %i.az, %bb.q ] ; 2 uses
   %i.bf = icmp slt i64 %.183127, 0
   br i1 %i.bf, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
   %i.bg = sub nsw i64 -9223372036854775808, %.183127
-  %12 = icmp sgt i64 %i.bg, %11
-  br i1 %12, label %bb.u, label %oadd.exit
+  %3 = icmp slt i64 %.085, %i.bg
+  br i1 %3, label %bb.u, label %oadd.exit
 
 bb.t:                                             ; preds = %bb.r
   %i.bh = sub nuw nsw i64 9223372036854775807, %.183127
-  %i.bi = icmp slt i64 %i.bh, %11
+  %i.bi = icmp slt i64 %i.bh, %.085
   br i1 %i.bi, label %bb.u, label %oadd.exit
 
 bb.u:                                             ; preds = %bb.t, %bb.s
@@ -638,7 +627,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   unreachable
 
 oadd.exit:                                        ; preds = %bb.s, %bb.t
-  %i.bj = add i64 %.183127, %11                   ; 2 uses
+  %i.bj = add i64 %.085, %.183127                 ; 2 uses
   %.not = icmp eq i64 %.090179, %.181
   br i1 %.not, label %.preheader, label %.lr.ph, !llvm.loop !87
 
@@ -1041,51 +1030,41 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.j
   %i.t = srem i64 %.03661, 400
   %i.u = icmp eq i64 %i.t, 0
-  %2 = zext i1 %i.u to i64
+  %2 = select i1 %i.u, i64 366, i64 365
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.j, %bb.k, %bb.i
-  %i.v = phi i64 [ 0, %bb.i ], [ 1, %bb.j ], [ %2, %bb.k ]
-  %3 = getelementptr inbounds nuw [4 x i8], ptr @len_years, i64 %i.v
-  %4 = load i32, ptr %3, align 4
+  %i.v = phi i64 [ 365, %bb.i ], [ 366, %bb.j ], [ %2, %bb.k ]
   %i.w = add nsw i64 %.03661, 1
   br label %bb.p
 
 bb.m:                                             ; preds = %.lr.ph
-  %i.x = add i64 %.03661, -1                      ; 4 uses
+  %i.x = add i64 %.03661, -1                      ; 6 uses
   %i.y = and i64 %i.x, 3
   %i.z = icmp eq i64 %i.y, 0
-  br i1 %i.z, label %bb.n, label %6
+  br i1 %i.z, label %bb.n, label %bb.p
 
 bb.n:                                             ; preds = %bb.m
   %i.aa = srem i64 %i.x, 100
   %.not50 = icmp eq i64 %i.aa, 0
-  br i1 %.not50, label %bb.o, label %6
+  br i1 %.not50, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
   %i.ab = srem i64 %i.x, 400
   %i.ac = icmp eq i64 %i.ab, 0
-  %5 = zext i1 %i.ac to i64
-  br label %6
-
-6:                                                ; preds = %bb.n, %bb.o, %bb.m
-  %7 = phi i64 [ 0, %bb.m ], [ 1, %bb.n ], [ %5, %bb.o ]
-  %8 = getelementptr inbounds nuw [4 x i8], ptr @len_years, i64 %7
-  %9 = load i32, ptr %8, align 4
-  %10 = sub i32 0, %9
+  %3 = select i1 %i.ac, i64 -366, i64 -365
   br label %bb.p
 
-bb.p:                                             ; preds = %6, %bb.l
-  %.038.in = phi i32 [ %4, %bb.l ], [ %10, %6 ]
-  %.137 = phi i64 [ %i.w, %bb.l ], [ %i.x, %6 ]   ; 2 uses
-  %.038 = sext i32 %.038.in to i64                ; 3 uses
+bb.p:                                             ; preds = %bb.m, %bb.o, %bb.n, %bb.l
+  %.038 = phi i64 [ %i.v, %bb.l ], [ -365, %bb.m ], [ -366, %bb.n ], [ %3, %bb.o ] ; 3 uses
+  %.137 = phi i64 [ %i.w, %bb.l ], [ %i.x, %bb.m ], [ %i.x, %bb.n ], [ %i.x, %bb.o ] ; 2 uses
   %i.ad = icmp slt i64 %.062, 0
   br i1 %i.ad, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
   %i.ae = sub nsw i64 -9223372036854775808, %.062
-  %11 = icmp sgt i64 %i.ae, %.038
-  br i1 %11, label %bb.s, label %oadd.exit
+  %4 = icmp slt i64 %.038, %i.ae
+  br i1 %4, label %bb.s, label %oadd.exit
 
 bb.r:                                             ; preds = %bb.p
   %i.af = sub nuw nsw i64 9223372036854775807, %.062
@@ -1097,7 +1076,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   unreachable
 
 oadd.exit:                                        ; preds = %bb.q, %bb.r
-  %i.ah = add i64 %.062, %.038                    ; 2 uses
+  %i.ah = add i64 %.038, %.062                    ; 2 uses
   %.not46 = icmp eq i64 %.137, %i.o
   br i1 %.not46, label %._crit_edge, label %.lr.ph, !llvm.loop !89
 

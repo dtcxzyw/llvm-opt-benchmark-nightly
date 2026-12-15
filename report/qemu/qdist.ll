@@ -13,7 +13,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.1 = private unnamed_addr constant [2 x i8] c"|\00", align 1
 @.str.2 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @.str.3 = private unnamed_addr constant [11 x i8] c"%s%s%s%s%s\00", align 1
-@qdist_blocks = internal unnamed_addr constant [8 x i32] [i32 9601, i32 9602, i32 9603, i32 9604, i32 9605, i32 9606, i32 9607, i32 9608], align 16
 @.str.4 = private unnamed_addr constant [2 x i8] c"%\00", align 1
 @.str.5 = private unnamed_addr constant [2 x i8] c"[\00", align 1
 @.str.6 = private unnamed_addr constant [2 x i8] c")\00", align 1
@@ -416,11 +415,11 @@ bb.i:                                             ; preds = %.lr.ph6.split.us.i
   %i.aj = fsub double %i.ai, %.133.i.lcssa
   %i.ak = fdiv double %i.aj, %i.ac
   %i.al = fmul double %i.ak, 7.000000e+00
-  %i.am = fptosi double %i.al to i32
-  %3 = sext i32 %i.am to i64
-  %4 = getelementptr inbounds [4 x i8], ptr @qdist_blocks, i64 %3
-  %5 = load i32, ptr %4, align 4
-  %i.an = tail call ptr @g_string_append_unichar(ptr noundef null, i32 noundef %5) #11 ; 0 uses
+  %i.am = fptosi double %i.al to i32              ; 2 uses
+  %3 = icmp ult i32 %i.am, 8
+  tail call void @llvm.assume(i1 %3)
+  %4 = add nuw nsw i32 %i.am, 9601
+  %i.an = tail call ptr @g_string_append_unichar(ptr noundef null, i32 noundef %4) #11 ; 0 uses
   br label %g_string_append_c_inline.exit.us.i
 
 .critedge.i.us.i:                                 ; preds = %.lr.ph6.split.us.i
@@ -471,11 +470,11 @@ bb.j:                                             ; preds = %.lr.ph6.split.i
   %i.bh = fsub double %i.bg, %.133.i.lcssa
   %i.bi = fdiv double %i.bh, %i.ac
   %i.bj = fmul double %i.bi, 7.000000e+00
-  %i.bk = fptosi double %i.bj to i32
-  %6 = sext i32 %i.bk to i64
-  %7 = getelementptr inbounds [4 x i8], ptr @qdist_blocks, i64 %6
-  %8 = load i32, ptr %7, align 4
-  %i.bl = tail call ptr @g_string_append_unichar(ptr noundef nonnull %.fr.i, i32 noundef %8) #11 ; 0 uses
+  %i.bk = fptosi double %i.bj to i32              ; 2 uses
+  %5 = icmp ult i32 %i.bk, 8
+  tail call void @llvm.assume(i1 %5)
+  %6 = add nuw nsw i32 %i.bk, 9601
+  %i.bl = tail call ptr @g_string_append_unichar(ptr noundef nonnull %.fr.i, i32 noundef %6) #11 ; 0 uses
   br label %g_string_append_c_inline.exit.i
 
 bb.k:                                             ; preds = %.lr.ph6.split.i
@@ -878,14 +877,14 @@ declare ptr @g_string_append_len(ptr noundef, ptr noundef, i64 noundef) local_un
 
 declare ptr @g_string_insert_len(ptr noundef, i64 noundef, ptr noundef, i64 noundef) local_unnamed_addr #3
 
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
+declare void @llvm.assume(i1 noundef) #9
+
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #6
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #9
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #1

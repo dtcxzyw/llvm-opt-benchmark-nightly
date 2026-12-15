@@ -205,7 +205,6 @@ begin_hunk_0
 @.str.328 = private unnamed_addr constant [76 x i8] c"!\22CreateGraphicsPipeline was passed a vertex shader for the fragment stage\22\00", align 1
 @SDLToVK_VertexFormat = internal unnamed_addr constant [31 x i32] [i32 0, i32 99, i32 102, i32 105, i32 108, i32 98, i32 101, i32 104, i32 107, i32 100, i32 103, i32 106, i32 109, i32 21, i32 42, i32 20, i32 41, i32 17, i32 38, i32 16, i32 37, i32 82, i32 96, i32 81, i32 95, i32 78, i32 92, i32 77, i32 91, i32 83, i32 97], align 16
 @SDLToVK_PrimitiveType = internal unnamed_addr constant [5 x i32] [i32 3, i32 4, i32 1, i32 2, i32 0], align 16
-@SDLToVK_CullMode = internal unnamed_addr constant [4 x i32] [i32 0, i32 1, i32 2, i32 3], align 16
 @SDLToVK_CompareOp = internal unnamed_addr constant [9 x i32] [i32 0, i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7], align 16
 @SDLToVK_BlendFactor = internal unnamed_addr constant [14 x i32] [i32 0, i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 14], align 16
 @SDLToVK_BlendOp = internal unnamed_addr constant [6 x i32] [i32 0, i32 0, i32 1, i32 2, i32 3, i32 4], align 16
@@ -227,7 +226,6 @@ begin_hunk_0
 @.str.345 = private unnamed_addr constant [98 x i8] c"Out of device-local memory, allocating buffers on host-local memory, expect degraded performance!\00", align 1
 @.str.346 = private unnamed_addr constant [97 x i8] c"Out of BAR memory, allocating uniform buffers on host-local memory, expect degraded performance!\00", align 1
 @.str.347 = private unnamed_addr constant [79 x i8] c"Integrated memory detected, allocating TransferBuffers on device-local memory!\00", align 1
-@SDLToVK_LoadOp = internal unnamed_addr constant [3 x i32] [i32 0, i32 1, i32 2], align 4
 @SDLToVK_StoreOp = internal unnamed_addr constant [4 x i32] [i32 0, i32 1, i32 1, i32 0], align 16
 @.str.349 = private unnamed_addr constant [34 x i8] c"Buffer has no default usage mode!\00", align 1
 @.str.350 = private unnamed_addr constant [65 x i8] c"Must claim window before querying swapchain composition support!\00", align 1
@@ -630,11 +628,11 @@ bb.ar:                                            ; preds = %.preheader206
   %i.dz = getelementptr inbounds nuw [12 x i8], ptr %i.k, i64 %indvars.iv.epil.init ; 3 uses
   store i32 %i.dy, ptr %i.dz, align 4
   %i.ea = getelementptr inbounds nuw i8, ptr %i.dx, i64 8
-  %i.eb = load i32, ptr %i.ea, align 4
-  %notmask.epil = shl nsw i32 -1, %i.eb
-  %20 = xor i32 %notmask.epil, -1
+  %i.eb = load i32, ptr %i.ea, align 4            ; 2 uses
+  %20 = icmp ult i32 %i.eb, 2
+  call void @llvm.assume(i1 %20)
   %i.ec = getelementptr inbounds nuw i8, ptr %i.dz, i64 8
-  store i32 %20, ptr %i.ec, align 4
+  store i32 %i.eb, ptr %i.ec, align 4
   %i.ed = getelementptr inbounds nuw i8, ptr %i.dx, i64 4
   %i.ee = load i32, ptr %i.ed, align 4
   %i.ef = getelementptr inbounds nuw i8, ptr %i.dz, i64 4
@@ -666,11 +664,11 @@ bb.as:                                            ; preds = %bb.as, %.lr.ph.new
   %i.em = getelementptr inbounds nuw [12 x i8], ptr %i.k, i64 %indvars.iv ; 3 uses
   store i32 %i.el, ptr %i.em, align 8
   %i.en = getelementptr inbounds nuw i8, ptr %i.ek, i64 8
-  %i.eo = load i32, ptr %i.en, align 4
-  %notmask = shl nsw i32 -1, %i.eo
-  %21 = xor i32 %notmask, -1
+  %i.eo = load i32, ptr %i.en, align 4            ; 2 uses
+  %21 = icmp ult i32 %i.eo, 2
+  call void @llvm.assume(i1 %21)
   %i.ep = getelementptr inbounds nuw i8, ptr %i.em, i64 8
-  store i32 %21, ptr %i.ep, align 8
+  store i32 %i.eo, ptr %i.ep, align 8
   %i.eq = getelementptr inbounds nuw i8, ptr %i.ek, i64 4
   %i.er = load i32, ptr %i.eq, align 4
   %i.es = getelementptr inbounds nuw i8, ptr %i.em, i64 4
@@ -681,11 +679,11 @@ bb.as:                                            ; preds = %bb.as, %.lr.ph.new
   %i.ev = getelementptr inbounds nuw [12 x i8], ptr %i.k, i64 %indvars.iv.next ; 3 uses
   store i32 %i.eu, ptr %i.ev, align 4
   %i.ew = getelementptr inbounds nuw i8, ptr %i.et, i64 8
-  %i.ex = load i32, ptr %i.ew, align 4
-  %notmask.1 = shl nsw i32 -1, %i.ex
-  %22 = xor i32 %notmask.1, -1
+  %i.ex = load i32, ptr %i.ew, align 4            ; 2 uses
+  %22 = icmp ult i32 %i.ex, 2
+  call void @llvm.assume(i1 %22)
   %i.ey = getelementptr inbounds nuw i8, ptr %i.ev, i64 8
-  store i32 %22, ptr %i.ey, align 4
+  store i32 %i.ex, ptr %i.ey, align 4
   %i.ez = getelementptr inbounds nuw i8, ptr %i.et, i64 4
   %i.fa = load i32, ptr %i.ez, align 4
   %i.fb = getelementptr inbounds nuw i8, ptr %i.ev, i64 4
@@ -856,18 +854,17 @@ SDLToVK_PolygonMode.exit:                         ; preds = %._crit_edge, %bb.au
   %i.ii = getelementptr inbounds nuw i8, ptr %14, i64 28
   store i32 %.0.i, ptr %i.ii, align 4
   %i.ij = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %i.ik = load i32, ptr %i.ij, align 8
-  %23 = zext i32 %i.ik to i64
-  %24 = getelementptr inbounds nuw [4 x i8], ptr @SDLToVK_CullMode, i64 %23
-  %25 = load i32, ptr %24, align 4
+  %i.ik = load i32, ptr %i.ij, align 8            ; 2 uses
+  %23 = icmp ult i32 %i.ik, 4
+  call void @llvm.assume(i1 %23)
   %i.il = getelementptr inbounds nuw i8, ptr %14, i64 32
-  store i32 %25, ptr %i.il, align 8
+  store i32 %i.ik, ptr %i.il, align 8
   %i.im = getelementptr inbounds nuw i8, ptr %1, i64 60
-  %i.in = load i32, ptr %i.im, align 4
-  %notmask220 = shl nsw i32 -1, %i.in
-  %26 = xor i32 %notmask220, -1
+  %i.in = load i32, ptr %i.im, align 4            ; 2 uses
+  %24 = icmp ult i32 %i.in, 2
+  call void @llvm.assume(i1 %24)
   %i.io = getelementptr inbounds nuw i8, ptr %14, i64 36
-  store i32 %26, ptr %i.io, align 4
+  store i32 %i.in, ptr %i.io, align 4
   %i.ip = getelementptr inbounds nuw i8, ptr %1, i64 76
   %i.iq = load i8, ptr %i.ip, align 4, !range !23, !noundef !24
   %i.ir = zext nneg i8 %i.iq to i32
@@ -1270,43 +1267,40 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i32 0, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %i.e = load i32, ptr %i.d, align 4
-  %notmask = shl nsw i32 -1, %i.e
-  %4 = xor i32 %notmask, -1
+  %i.e = load i32, ptr %i.d, align 4              ; 2 uses
+  %4 = icmp ult i32 %i.e, 2
+  tail call void @llvm.assume(i1 %4)
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 20
-  store i32 %4, ptr %i.f, align 4
-  %i.g = load i32, ptr %1, align 4
-  %notmask35 = shl nsw i32 -1, %i.g
-  %5 = xor i32 %notmask35, -1
+  store i32 %i.e, ptr %i.f, align 4
+  %i.g = load i32, ptr %1, align 4                ; 2 uses
+  %5 = icmp ult i32 %i.g, 2
+  tail call void @llvm.assume(i1 %5)
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i32 %5, ptr %i.h, align 8
+  store i32 %i.g, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.j = load i32, ptr %i.i, align 4
-  %notmask36 = shl nsw i32 -1, %i.j
-  %6 = xor i32 %notmask36, -1
+  %i.j = load i32, ptr %i.i, align 4              ; 2 uses
+  %6 = icmp ult i32 %i.j, 2
+  tail call void @llvm.assume(i1 %6)
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 28
-  store i32 %6, ptr %i.k, align 4
+  store i32 %i.j, ptr %i.k, align 4
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %i.m = load i32, ptr %i.l, align 4
-  %7 = zext i32 %i.m to i64
-  %8 = getelementptr inbounds nuw [4 x i8], ptr @SDLToVK_LoadOp, i64 %7
-  %9 = load i32, ptr %8, align 4
+  %i.m = load i32, ptr %i.l, align 4              ; 2 uses
+  %7 = icmp ult i32 %i.m, 3
+  tail call void @llvm.assume(i1 %7)
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 32
-  store i32 %9, ptr %i.n, align 8
+  store i32 %i.m, ptr %i.n, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.p = load i32, ptr %i.o, align 4
-  %10 = zext i32 %i.p to i64
-  %11 = getelementptr inbounds nuw [4 x i8], ptr @SDLToVK_LoadOp, i64 %10
-  %12 = load i32, ptr %11, align 4
+  %i.p = load i32, ptr %i.o, align 4              ; 2 uses
+  %8 = icmp ult i32 %i.p, 3
+  tail call void @llvm.assume(i1 %8)
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 36
-  store i32 %12, ptr %i.q, align 4
+  store i32 %i.p, ptr %i.q, align 4
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 20
-  %i.s = load i32, ptr %i.r, align 4
-  %13 = zext i32 %i.s to i64
-  %14 = getelementptr inbounds nuw [4 x i8], ptr @SDLToVK_LoadOp, i64 %13
-  %15 = load i32, ptr %14, align 4
+  %i.s = load i32, ptr %i.r, align 4              ; 2 uses
+  %9 = icmp ult i32 %i.s, 3
+  tail call void @llvm.assume(i1 %9)
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store i32 %15, ptr %i.t, align 8
+  store i32 %i.s, ptr %i.t, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.v = load float, ptr %i.u, align 4
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 44
@@ -1709,9 +1703,9 @@ VULKAN_INTERNAL_TrackBuffer.exit:                 ; preds = %bb.c, %bb.e
   %i.al = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.am = load i32, ptr %i.al, align 8
   %i.an = zext i32 %i.am to i64
-  %notmask = shl nsw i32 -1, %2
-  %3 = xor i32 %notmask, -1
-  tail call void %i.ag(ptr noundef %i.ai, ptr noundef %i.ak, i64 noundef %i.an, i32 noundef %3) #13
+  %3 = icmp ult i32 %2, 2
+  tail call void @llvm.assume(i1 %3)
+  tail call void %i.ag(ptr noundef %i.ai, ptr noundef %i.ak, i64 noundef %i.an, i32 noundef %2) #13
   ret void
 }
 
@@ -2114,10 +2108,10 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.cz = getelementptr inbounds nuw i8, ptr %i.by, i64 24
   %i.da = load ptr, ptr %i.cz, align 8
   %i.db = getelementptr inbounds nuw i8, ptr %1, i64 88
-  %i.dc = load i32, ptr %i.db, align 8
-  %notmask = shl nsw i32 -1, %i.dc
-  %4 = xor i32 %notmask, -1
-  call void %i.cu(ptr noundef %i.cw, ptr noundef %i.cy, i32 noundef 6, ptr noundef %i.da, i32 noundef 7, i32 noundef 1, ptr noundef nonnull %2, i32 noundef %4) #13
+  %i.dc = load i32, ptr %i.db, align 8            ; 2 uses
+  %4 = icmp ult i32 %i.dc, 2
+  tail call void @llvm.assume(i1 %4)
+  call void %i.cu(ptr noundef %i.cw, ptr noundef %i.cy, i32 noundef 6, ptr noundef %i.da, i32 noundef 7, i32 noundef 1, ptr noundef nonnull %2, i32 noundef %i.dc) #13
   call fastcc void @VULKAN_INTERNAL_TextureSubresourceTransitionToDefaultUsage(ptr noundef %i.b, ptr noundef nonnull %0, i32 noundef 1, ptr noundef nonnull %i.am)
   call fastcc void @VULKAN_INTERNAL_TextureSubresourceTransitionToDefaultUsage(ptr noundef %i.b, ptr noundef nonnull %0, i32 noundef 2, ptr noundef nonnull %i.as)
   %i.dd = load ptr, ptr %i.am, align 8            ; 3 uses
@@ -2520,12 +2514,11 @@ bb.i:                                             ; preds = %bb.g
   %i.ci = getelementptr inbounds nuw i8, ptr %i.bw, i64 8
   store i32 %i.ch, ptr %i.ci, align 4
   %i.cj = getelementptr inbounds nuw i8, ptr %i.bt, i64 32
-  %i.ck = load i32, ptr %i.cj, align 8
-  %11 = zext i32 %i.ck to i64
-  %12 = getelementptr inbounds nuw [4 x i8], ptr @SDLToVK_LoadOp, i64 %11
-  %13 = load i32, ptr %12, align 4
+  %i.ck = load i32, ptr %i.cj, align 8            ; 2 uses
+  %11 = icmp ult i32 %i.ck, 3
+  call void @llvm.assume(i1 %11)
   %i.cl = getelementptr inbounds nuw i8, ptr %i.bw, i64 12
-  store i32 %13, ptr %i.cl, align 4
+  store i32 %i.ck, ptr %i.cl, align 4
   %i.cm = getelementptr inbounds nuw i8, ptr %i.bt, i64 36
   %i.cn = load i32, ptr %i.cm, align 4            ; 2 uses
   %i.co = zext i32 %i.cn to i64
@@ -2635,12 +2628,11 @@ bb.m:                                             ; preds = %._crit_edge.i
   %i.es = getelementptr inbounds nuw i8, ptr %i.eg, i64 8
   store i32 %i.er, ptr %i.es, align 4
   %i.et = getelementptr inbounds nuw i8, ptr %3, i64 12
-  %i.eu = load i32, ptr %i.et, align 4
-  %14 = zext i32 %i.eu to i64
-  %15 = getelementptr inbounds nuw [4 x i8], ptr @SDLToVK_LoadOp, i64 %14
-  %16 = load i32, ptr %15, align 4
+  %i.eu = load i32, ptr %i.et, align 4            ; 2 uses
+  %12 = icmp ult i32 %i.eu, 3
+  call void @llvm.assume(i1 %12)
   %i.ev = getelementptr inbounds nuw i8, ptr %i.eg, i64 12
-  store i32 %16, ptr %i.ev, align 4
+  store i32 %i.eu, ptr %i.ev, align 4
   %i.ew = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.ex = load i32, ptr %i.ew, align 8
   %i.ey = zext i32 %i.ex to i64
@@ -2649,12 +2641,11 @@ bb.m:                                             ; preds = %._crit_edge.i
   %i.fb = getelementptr inbounds nuw i8, ptr %i.eg, i64 16
   store i32 %i.fa, ptr %i.fb, align 4
   %i.fc = getelementptr inbounds nuw i8, ptr %3, i64 20
-  %i.fd = load i32, ptr %i.fc, align 4
-  %17 = zext i32 %i.fd to i64
-  %18 = getelementptr inbounds nuw [4 x i8], ptr @SDLToVK_LoadOp, i64 %17
-  %19 = load i32, ptr %18, align 4
+  %i.fd = load i32, ptr %i.fc, align 4            ; 2 uses
+  %13 = icmp ult i32 %i.fd, 3
+  call void @llvm.assume(i1 %13)
   %i.fe = getelementptr inbounds nuw i8, ptr %i.eg, i64 20
-  store i32 %19, ptr %i.fe, align 4
+  store i32 %i.fd, ptr %i.fe, align 4
   %i.ff = getelementptr inbounds nuw i8, ptr %3, i64 24
   %i.fg = load i32, ptr %i.ff, align 8
   %i.fh = zext i32 %i.fg to i64
@@ -3057,20 +3048,20 @@ bb.y:                                             ; preds = %bb.w, %bb.x
 
 declare void @SDL_LockRWLockForWriting_REAL(ptr noundef) local_unnamed_addr #2
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #14
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i8 @llvm.bitreverse.i8(i8) #14
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #14
-
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #15
+declare void @llvm.assume(i1 noundef) #14
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x i32> @llvm.umin.v2i32(<2 x i32>, <2 x i32>) #14
+declare i32 @llvm.umax.i32(i32, i32) #15
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i8 @llvm.bitreverse.i8(i8) #15
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umin.i32(i32, i32) #15
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x i32> @llvm.umin.v2i32(<2 x i32>, <2 x i32>) #15
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -3086,8 +3077,8 @@ attributes #10 = { mustprogress nofree norecurse nosync nounwind willreturn memo
 attributes #11 = { nofree norecurse nosync nounwind memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #12 = { allocsize(1) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #13 = { nounwind }
-attributes #14 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #15 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #14 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #15 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #16 = { nounwind allocsize(0,1) }
 attributes #17 = { nounwind allocsize(1) }
 
