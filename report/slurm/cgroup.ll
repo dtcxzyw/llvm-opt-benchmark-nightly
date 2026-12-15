@@ -200,8 +200,7 @@ bb.d:                                             ; preds = %bb.c
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @slurm_cgroup_conf, i64 65), align 1
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(13) getelementptr inbounds nuw (i8, ptr @slurm_cgroup_conf, i64 40), i8 0, i64 13, i1 false)
   store <2 x float> splat (float 1.000000e+02), ptr getelementptr inbounds nuw (i8, ptr @slurm_cgroup_conf, i64 68), align 4
-  store i64 -2, ptr getelementptr inbounds nuw (i8, ptr @slurm_cgroup_conf, i64 80), align 8
-  store i64 30, ptr getelementptr inbounds nuw (i8, ptr @slurm_cgroup_conf, i64 88), align 8
+  store <2 x i64> <i64 -2, i64 30>, ptr getelementptr inbounds nuw (i8, ptr @slurm_cgroup_conf, i64 80), align 8
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @slurm_cgroup_conf, i64 96), align 8
   store i64 1000, ptr getelementptr inbounds nuw (i8, ptr @slurm_cgroup_conf, i64 104), align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #11
@@ -604,7 +603,9 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i32 -2, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store <4 x i64> splat (i64 -2), ptr %i.e, align 8
+  store <2 x i64> splat (i64 -2), ptr %i.e, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 80
+  store <2 x i64> splat (i64 -2), ptr %1, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b

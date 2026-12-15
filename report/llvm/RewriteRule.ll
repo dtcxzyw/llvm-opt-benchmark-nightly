@@ -204,15 +204,16 @@ _ZNSt8functionIFN4llvm8ExpectedIN5clang15CharSourceRangeEEERKNS2_12ast_matchers1
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !75   ; 2 uses
   store ptr %i.o, ptr %i.m, align 8, !tbaa !75
-  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 56
+  store <2 x ptr> splat (ptr null), ptr %i.k, align 8, !tbaa !55
+  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 2 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !74   ; 2 uses
   store ptr %i.r, ptr %i.p, align 8, !tbaa !74
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 64
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !75   ; 2 uses
   store ptr %i.u, ptr %i.s, align 8, !tbaa !75
-  store <4 x ptr> splat (ptr null), ptr %i.k, align 8, !tbaa !55
+  store <2 x ptr> splat (ptr null), ptr %i.q, align 8, !tbaa !55
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 3 uses
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 96
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 96
@@ -256,11 +257,12 @@ _ZNSt8functionIFN4llvm8ExpectedIN5clang15CharSourceRangeEEERKNS2_12ast_matchers1
   store ptr %i.l, ptr %i.ai, align 8, !tbaa !74
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ad, i64 48
   store ptr %i.o, ptr %i.aj, align 8, !tbaa !75
+  store <2 x ptr> splat (ptr null), ptr %i.j, align 8, !tbaa !55
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ad, i64 56
   store ptr %i.r, ptr %i.ak, align 8, !tbaa !74
   %i.al = getelementptr inbounds nuw i8, ptr %i.ad, i64 64
   store ptr %i.u, ptr %i.al, align 8, !tbaa !75
-  store <4 x ptr> splat (ptr null), ptr %i.j, align 8, !tbaa !55
+  store <2 x ptr> splat (ptr null), ptr %i.p, align 8, !tbaa !55
   %i.am = getelementptr inbounds nuw i8, ptr %i.ad, i64 72 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.ad, i64 96
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.am, i8 0, i64 24, i1 false)
@@ -663,11 +665,12 @@ _ZNSt8functionIFN4llvm8ExpectedIN5clang15CharSourceRangeEEERKNS2_12ast_matchers1
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.l = load <2 x ptr>, ptr %i.k, align 8, !tbaa !55
   store <2 x ptr> %i.l, ptr %i.j, align 8, !tbaa !55
+  store <2 x ptr> splat (ptr null), ptr %i.k, align 8, !tbaa !55
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 56
+  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
   %i.o = load <2 x ptr>, ptr %i.n, align 8, !tbaa !55
   store <2 x ptr> %i.o, ptr %i.m, align 8, !tbaa !55
-  store <4 x ptr> splat (ptr null), ptr %i.k, align 8, !tbaa !55
+  store <2 x ptr> splat (ptr null), ptr %i.n, align 8, !tbaa !55
   %i.p = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 96
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 96
@@ -1070,15 +1073,16 @@ _ZNSt8functionIFN4llvm8ExpectedIN5clang15CharSourceRangeEEERKNS2_12ast_matchers1
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 48
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !75   ; 2 uses
   store ptr %i.x, ptr %i.v, align 8, !tbaa !75
-  %i.y = getelementptr inbounds nuw i8, ptr %6, i64 56
-  %i.z = getelementptr inbounds nuw i8, ptr %2, i64 56
+  store <2 x ptr> splat (ptr null), ptr %i.t, align 8, !tbaa !55
+  %i.y = getelementptr inbounds nuw i8, ptr %6, i64 56 ; 2 uses
+  %i.z = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 2 uses
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !74  ; 2 uses
   store ptr %i.aa, ptr %i.y, align 8, !tbaa !74
   %i.ab = getelementptr inbounds nuw i8, ptr %6, i64 64
   %i.ac = getelementptr inbounds nuw i8, ptr %2, i64 64
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !75 ; 2 uses
   store ptr %i.ad, ptr %i.ab, align 8, !tbaa !75
-  store <4 x ptr> splat (ptr null), ptr %i.t, align 8, !tbaa !55
+  store <2 x ptr> splat (ptr null), ptr %i.z, align 8, !tbaa !55
   %i.ae = getelementptr inbounds nuw i8, ptr %6, i64 72 ; 3 uses
   %i.af = getelementptr inbounds nuw i8, ptr %6, i64 96
   %i.ag = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -1121,11 +1125,12 @@ _ZNSt8functionIFN4llvm8ExpectedIN5clang15CharSourceRangeEEERKNS2_12ast_matchers1
   store ptr %i.u, ptr %i.aq, align 8, !tbaa !74, !noalias !698
   %i.ar = getelementptr inbounds nuw i8, ptr %3, i64 48
   store ptr %i.x, ptr %i.ar, align 8, !tbaa !75, !noalias !698
+  store <2 x ptr> splat (ptr null), ptr %i.s, align 8, !tbaa !55, !noalias !698
   %i.as = getelementptr inbounds nuw i8, ptr %3, i64 56
   store ptr %i.aa, ptr %i.as, align 8, !tbaa !74, !noalias !698
   %i.at = getelementptr inbounds nuw i8, ptr %3, i64 64
   store ptr %i.ad, ptr %i.at, align 8, !tbaa !75, !noalias !698
-  store <4 x ptr> splat (ptr null), ptr %i.s, align 8, !tbaa !55, !noalias !698
+  store <2 x ptr> splat (ptr null), ptr %i.y, align 8, !tbaa !55, !noalias !698
   %i.au = getelementptr inbounds nuw i8, ptr %3, i64 72 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %3, i64 96
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.au, i8 0, i64 24, i1 false), !noalias !698
