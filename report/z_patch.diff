@@ -1,0 +1,1248 @@
+diff --git a/llvm/include/llvm/CodeGen/MachineConstantPool.h b/llvm/include/llvm/CodeGen/MachineConstantPool.h
+index b36c8b719a11e..e98e2e0bb652f 100644
+--- a/llvm/include/llvm/CodeGen/MachineConstantPool.h
++++ b/llvm/include/llvm/CodeGen/MachineConstantPool.h
+@@ -27,6 +27,7 @@ class Constant;
+ class DataLayout;
+ class FoldingSetNodeID;
+ class MachineConstantPool;
++class MachineFunction;
+ class raw_ostream;
+ class Type;
+ 
+@@ -138,6 +139,10 @@ class MachineConstantPool {
+   LLVM_ABI unsigned getConstantPoolIndex(MachineConstantPoolValue *V,
+                                          Align Alignment);
+ 
++  /// Drop unreferenced IR constants and renumber the remaining CPI operands.
++  /// Only use this when all pool references are explicit machine operands.
++  LLVM_ABI void removeUnusedConstants(MachineFunction &MF);
++
+   /// isEmpty - Return true if this constant pool contains no constants.
+   bool isEmpty() const { return Constants.empty(); }
+ 
+diff --git a/llvm/lib/CodeGen/MachineFunction.cpp b/llvm/lib/CodeGen/MachineFunction.cpp
+index 6e044b957ce3f..6f49c04e5214d 100644
+--- a/llvm/lib/CodeGen/MachineFunction.cpp
++++ b/llvm/lib/CodeGen/MachineFunction.cpp
+@@ -1678,6 +1678,32 @@ unsigned MachineConstantPool::getConstantPoolIndex(MachineConstantPoolValue *V,
+   return Constants.size()-1;
+ }
+ 
++void MachineConstantPool::removeUnusedConstants(MachineFunction &MF) {
++  assert(this == MF.getConstantPool() && "Mismatched constant pool");
++  SmallVector<unsigned> Remap(Constants.size());
++  SmallVector<MachineOperand *> Uses;
++  for (MachineBasicBlock &MBB : MF)
++    for (MachineInstr &MI : MBB.instrs())
++      for (MachineOperand &MO : MI.operands())
++        if (MO.isCPI()) {
++          Remap[MO.getIndex()] = 1;
++          Uses.push_back(&MO);
++        }
++
++  unsigned Next = 0;
++  PoolAlignment = Align(1);
++  for (unsigned I = 0; I != Constants.size(); ++I) {
++    if (!Remap[I] && !Constants[I].isMachineConstantPoolEntry())
++      continue;
++    PoolAlignment = std::max(PoolAlignment, Constants[I].getAlign());
++    Remap[I] = Next;
++    Constants[Next++] = Constants[I];
++  }
++  Constants.erase(Constants.begin() + Next, Constants.end());
++  for (MachineOperand *MO : Uses)
++    MO->setIndex(Remap[MO->getIndex()]);
++}
++
+ void MachineConstantPool::print(raw_ostream &OS) const {
+   if (Constants.empty()) return;
+ 
+diff --git a/llvm/lib/Target/X86/CMakeLists.txt b/llvm/lib/Target/X86/CMakeLists.txt
+index 2a000ac804949..12632b91cb210 100644
+--- a/llvm/lib/Target/X86/CMakeLists.txt
++++ b/llvm/lib/Target/X86/CMakeLists.txt
+@@ -91,6 +91,7 @@ set(sources
+   X86SelectionDAGInfo.cpp
+   X86ShuffleDecodeConstantPool.cpp
+   X86SpeculativeLoadHardening.cpp
++  X86SplitConstantStores.cpp
+   X86SpeculativeExecutionSideEffectSuppression.cpp
+   X86Subtarget.cpp
+   X86SuppressAPXForReloc.cpp
+diff --git a/llvm/lib/Target/X86/X86.h b/llvm/lib/Target/X86/X86.h
+index af9ce3afe0b58..4fd28826db496 100644
+--- a/llvm/lib/Target/X86/X86.h
++++ b/llvm/lib/Target/X86/X86.h
+@@ -151,6 +151,16 @@ class X86FixupVectorConstantsPass
+ 
+ FunctionPass *createX86FixupVectorConstantsLegacyPass();
+ 
++/// Split constant vector stores that are cheaper as scalar stores.
++class X86SplitConstantStoresPass
++    : public OptionalPassInfoMixin<X86SplitConstantStoresPass> {
++public:
++  PreservedAnalyses run(MachineFunction &MF,
++                        MachineFunctionAnalysisManager &MFAM);
++};
++
++FunctionPass *createX86SplitConstantStoresLegacyPass();
++
+ /// Return a pass that removes redundant LEA instructions and redundant address
+ /// recalculations.
+ class X86OptimizeLEAsPass : public OptionalPassInfoMixin<X86OptimizeLEAsPass> {
+@@ -538,6 +548,7 @@ void initializeX86ArgumentStackSlotLegacyPass(PassRegistry &);
+ void initializeX86AsmPrinterPass(PassRegistry &);
+ void initializeX86FixupInstTuningLegacyPass(PassRegistry &);
+ void initializeX86FixupVectorConstantsLegacyPass(PassRegistry &);
++void initializeX86SplitConstantStoresLegacyPass(PassRegistry &);
+ void initializeWinEHStateLegacyPass(PassRegistry &);
+ void initializeX86AvoidSFBLegacyPass(PassRegistry &);
+ void initializeX86AvoidTrailingCallLegacyPassPass(PassRegistry &);
+diff --git a/llvm/lib/Target/X86/X86AvoidStoreForwardingBlocks.cpp b/llvm/lib/Target/X86/X86AvoidStoreForwardingBlocks.cpp
+index 2e1b042fbce48..038928b8f6aee 100644
+--- a/llvm/lib/Target/X86/X86AvoidStoreForwardingBlocks.cpp
++++ b/llvm/lib/Target/X86/X86AvoidStoreForwardingBlocks.cpp
+@@ -149,7 +149,7 @@ static bool isPotentialBlockedMemCpyLd(unsigned Opcode) {
+   return isXMMLoadOpcode(Opcode) || isYMMLoadOpcode(Opcode);
+ }
+ 
+-static bool isPotentialBlockedMemCpyPair(unsigned LdOpcode, unsigned StOpcode) {
++bool X86::isVectorLoadStorePair(unsigned LdOpcode, unsigned StOpcode) {
+   switch (LdOpcode) {
+   case X86::MOVUPSrm:
+   case X86::MOVAPSrm:
+@@ -495,7 +495,7 @@ void X86AvoidSFBImpl::findPotentiallylBlockedCopies(MachineFunction &MF) {
+         MachineInstr &StoreMI = *StoreMO.getParent();
+         // Skip cases where the memcpy may overlap.
+         if (StoreMI.getParent() == MI.getParent() &&
+-            isPotentialBlockedMemCpyPair(MI.getOpcode(), StoreMI.getOpcode()) &&
++            X86::isVectorLoadStorePair(MI.getOpcode(), StoreMI.getOpcode()) &&
+             isRelevantAddressingMode(&MI) &&
+             isRelevantAddressingMode(&StoreMI) &&
+             MI.hasOneMemOperand() && StoreMI.hasOneMemOperand()) {
+diff --git a/llvm/lib/Target/X86/X86CodeGenPassBuilder.cpp b/llvm/lib/Target/X86/X86CodeGenPassBuilder.cpp
+index 621b4af4b576e..f70b49e726727 100644
+--- a/llvm/lib/Target/X86/X86CodeGenPassBuilder.cpp
++++ b/llvm/lib/Target/X86/X86CodeGenPassBuilder.cpp
+@@ -183,6 +183,7 @@ void X86CodeGenPassBuilder::addMachineSSAOptimization(PassManagerWrapper &PMW) {
+ 
+ void X86CodeGenPassBuilder::addILPOpts(PassManagerWrapper &PMW) {
+   addMachineFunctionPass(EarlyIfConverterPass(), PMW);
++  addMachineFunctionPass(X86SplitConstantStoresPass(), PMW);
+   if (getTM().getCLOpts().machine_combiner)
+     addMachineFunctionPass(MachineCombinerPass(), PMW);
+   addMachineFunctionPass(X86CmovConversionPass(), PMW);
+diff --git a/llvm/lib/Target/X86/X86InstrInfo.h b/llvm/lib/Target/X86/X86InstrInfo.h
+index 5b4218d7e8a0f..66f1fdc5486a6 100644
+--- a/llvm/lib/Target/X86/X86InstrInfo.h
++++ b/llvm/lib/Target/X86/X86InstrInfo.h
+@@ -121,6 +121,9 @@ int getFirstAddrOperandIdx(const MachineInstr &MI);
+ /// Find any constant pool entry associated with a specific instruction operand.
+ const Constant *getConstantFromPool(const MachineInstr &MI, unsigned OpNo);
+ 
++/// Check for a full-width vector load and the corresponding store.
++bool isVectorLoadStorePair(unsigned LdOpcode, unsigned StOpcode);
++
+ /// Return true if ISel folds non-RIP-relative loads into NDD CMOVs so that
+ /// X86CmovConversion converts them to branches. The pass then unfolds the load
+ /// of each CMOV it keeps.
+diff --git a/llvm/lib/Target/X86/X86PassRegistry.def b/llvm/lib/Target/X86/X86PassRegistry.def
+index e83c6ba8d1b4a..b50f934ec8a32 100644
+--- a/llvm/lib/Target/X86/X86PassRegistry.def
++++ b/llvm/lib/Target/X86/X86PassRegistry.def
+@@ -70,6 +70,7 @@ MACHINE_FUNCTION_PASS("x86-prelegalizer-combiner-pass", X86PreLegalizerCombinerP
+ MACHINE_FUNCTION_PASS("x86-return-thunks", X86ReturnThunksPass())
+ MACHINE_FUNCTION_PASS("x86-seses", X86SpeculativeExecutionSideEffectSuppressionPass())
+ MACHINE_FUNCTION_PASS("x86-slh", X86SpeculativeLoadHardeningPass())
++MACHINE_FUNCTION_PASS("x86-split-constant-stores", X86SplitConstantStoresPass())
+ MACHINE_FUNCTION_PASS("x86-suppress-apx-for-relocation", X86SuppressAPXForRelocationPass())
+ MACHINE_FUNCTION_PASS("x86-tile-config", X86TileConfigPass())
+ MACHINE_FUNCTION_PASS("x86-wineh-unwindv2", X86WinEHUnwindV2Pass())
+diff --git a/llvm/lib/Target/X86/X86SplitConstantStores.cpp b/llvm/lib/Target/X86/X86SplitConstantStores.cpp
+new file mode 100644
+index 0000000000000..0c5037f0acc69
+--- /dev/null
++++ b/llvm/lib/Target/X86/X86SplitConstantStores.cpp
+@@ -0,0 +1,298 @@
++//===- X86SplitConstantStores.cpp - Split constant vector stores ---------===//
++//
++// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
++// See https://llvm.org/LICENSE.txt for license information.
++// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
++//
++//===----------------------------------------------------------------------===//
++//
++// A constant pool load and an XMM store can overlap other loads and stores.
++// Once the surrounding instructions are known, two scalar stores may use a
++// less contended resource or shorten a critical load-to-store dependency.
++//
++//===----------------------------------------------------------------------===//
++
++#include "X86.h"
++#include "X86InstrInfo.h"
++#include "X86Subtarget.h"
++#include "llvm/ADT/DenseMap.h"
++#include "llvm/CodeGen/MachineConstantPool.h"
++#include "llvm/CodeGen/MachineFunctionPass.h"
++#include "llvm/CodeGen/MachineInstrBuilder.h"
++#include "llvm/CodeGen/MachineRegisterInfo.h"
++#include "llvm/CodeGen/MachineTraceMetrics.h"
++#include "llvm/CodeGen/TargetSchedule.h"
++#include "llvm/IR/Constants.h"
++#include "llvm/InitializePasses.h"
++#include "llvm/Support/Debug.h"
++#include "llvm/Support/MathExtras.h"
++
++using namespace llvm;
++
++#define DEBUG_TYPE "x86-split-constant-stores"
++
++namespace {
++struct ScalarStore {
++  int64_t Value = 0;
++  Register Reg;
++
++  unsigned getStoreOpcode() const {
++    return isInt<32>(Value) ? X86::MOV64mi32 : X86::MOV64mr;
++  }
++
++  unsigned getMaterializationOpcode() const {
++    if (Reg || isInt<32>(Value))
++      return 0;
++    return isUInt<32>(Value) ? X86::MOV32ri64 : X86::MOV64ri;
++  }
++};
++
++class X86SplitConstantStoresLegacy : public MachineFunctionPass {
++public:
++  static char ID;
++  X86SplitConstantStoresLegacy() : MachineFunctionPass(ID) {}
++
++  StringRef getPassName() const override { return "X86 Split Constant Stores"; }
++
++  void getAnalysisUsage(AnalysisUsage &AU) const override {
++    AU.setPreservesCFG();
++    AU.addPreserved<MachineTraceMetricsWrapperPass>();
++    AU.addRequired<MachineTraceMetricsWrapperPass>();
++    MachineFunctionPass::getAnalysisUsage(AU);
++  }
++
++  bool runOnMachineFunction(MachineFunction &MF) override;
++};
++} // end anonymous namespace
++
++char X86SplitConstantStoresLegacy::ID = 0;
++INITIALIZE_PASS_BEGIN(X86SplitConstantStoresLegacy, DEBUG_TYPE,
++                      "X86 Split Constant Stores", false, false)
++INITIALIZE_PASS_DEPENDENCY(MachineTraceMetricsWrapperPass)
++INITIALIZE_PASS_END(X86SplitConstantStoresLegacy, DEBUG_TYPE,
++                    "X86 Split Constant Stores", false, false)
++
++FunctionPass *llvm::createX86SplitConstantStoresLegacyPass() {
++  return new X86SplitConstantStoresLegacy();
++}
++
++static bool isSimpleAccess(const MachineInstr &MI) {
++  if (MI.isBundled() || !MI.hasOneMemOperand() || MI.getPreInstrSymbol() ||
++      MI.getPostInstrSymbol())
++    return false;
++  const MachineMemOperand &MMO = **MI.memoperands_begin();
++  return MMO.getSize() == LocationSize::precise(16) && !MMO.isVolatile() &&
++         !MMO.isAtomic() && !MMO.isNonTemporal() && MMO.getAddrSpace() == 0;
++}
++
++// Match a plain RIP-relative pool load with one unmasked XMM store in
++// the same block. Both scalar displacements must be encodable.
++static MachineInstr *getConstantLoad(MachineInstr &Store,
++                                     MachineRegisterInfo &MRI) {
++  if (!Store.mayStore() || Store.getNumOperands() != X86::AddrNumOperands + 1 ||
++      !isSimpleAccess(Store))
++    return nullptr;
++  const MachineOperand &Src = Store.getOperand(X86::AddrNumOperands);
++  if (!Src.isReg() || !Src.getReg().isVirtual() || Src.getSubReg() ||
++      Src.isUndef() || !MRI.hasOneNonDBGUse(Src.getReg()))
++    return nullptr;
++
++  MachineInstr *Load = MRI.getVRegDef(Src.getReg());
++  if (!Load || Load->getParent() != Store.getParent() ||
++      !X86::isVectorLoadStorePair(Load->getOpcode(), Store.getOpcode()) ||
++      !isSimpleAccess(*Load) || Load->getOperand(0).getSubReg())
++    return nullptr;
++
++  const MachineOperand &Base = Load->getOperand(1 + X86::AddrBaseReg);
++  const MachineOperand &CPI = Load->getOperand(1 + X86::AddrDisp);
++  if (!CPI.isCPI() || CPI.getTargetFlags() || !Base.isReg() ||
++      Base.getReg() != X86::RIP ||
++      Load->getOperand(1 + X86::AddrSegmentReg).getReg() ||
++      Store.getOperand(X86::AddrSegmentReg).getReg())
++    return nullptr;
++
++  const MachineOperand &Disp = Store.getOperand(X86::AddrDisp);
++  if (!Disp.isImm() || !isInt<32>(Disp.getImm()) ||
++      !isInt<32>(Disp.getImm() + 8))
++    return nullptr;
++  return Load;
++}
++
++// The constant pool may represent the two i64s as a vector of bytes. Read
++// fully defined integer elements in X86 byte order, independent of the host.
++static bool getStoreValues(const MachineInstr &Load, ScalarStore (&Stores)[2]) {
++  const auto *C =
++      dyn_cast_or_null<ConstantDataVector>(X86::getConstantFromPool(Load, 1));
++  if (!C || !C->getElementType()->isIntegerTy() ||
++      C->getType()->getPrimitiveSizeInBits() != 128)
++    return false;
++
++  APInt Bits(128, 0);
++  unsigned Width = C->getElementType()->getIntegerBitWidth();
++  for (unsigned I = 0; I != C->getNumElements(); ++I)
++    Bits.insertBits(C->getElementAsInteger(I), I * Width, Width);
++  Stores[0].Value = Bits.extractBits(64, 0).getSExtValue();
++  Stores[1].Value = Bits.extractBits(64, 64).getSExtValue();
++  return true;
++}
++
++static bool shouldSplit(MachineInstr &Load, MachineInstr &Store,
++                        ArrayRef<ScalarStore> Stores, const X86InstrInfo &TII,
++                        const TargetSchedModel &Model,
++                        MachineTraceMetrics &Traces) {
++  const MCSchedClassDesc *Remove[] = {Model.resolveSchedClass(&Load),
++                                      Model.resolveSchedClass(&Store)};
++  SmallVector<const MCSchedClassDesc *, 4> Add;
++  auto AddOpcode = [&](unsigned Opc) {
++    unsigned SC = TII.get(Opc).getSchedClass();
++    Add.push_back(Model.getMCSchedModel()->getSchedClassDesc(SC));
++  };
++  for (auto [I, S] : enumerate(Stores)) {
++    // Equal halves share a single materialization.
++    if (unsigned Opc = S.getMaterializationOpcode();
++        Opc && (I == 0 || S.Value != Stores[0].Value))
++      AddOpcode(Opc);
++    AddOpcode(S.getStoreOpcode());
++  }
++  auto Invalid = [](const MCSchedClassDesc *SC) {
++    return !SC || !SC->isValid() || SC->isVariant();
++  };
++  if (any_of(Add, Invalid) || any_of(Remove, Invalid))
++    return false;
++
++  auto *E = Traces.getEnsemble(MachineTraceStrategy::TS_MinInstrCount);
++  auto Trace = E->getTrace(Store.getParent());
++  unsigned Before = Trace.getResourceLength();
++  unsigned After = Trace.getResourceLength({}, Add, Remove);
++  LLVM_DEBUG(dbgs() << "X86 constant store resources " << Before << " -> "
++                    << After << '\n');
++  if (After != Before)
++    return After < Before;
++
++  // On a tie, keep the vector store unless we can remove a critical load
++  // without adding any instructions. A store waiting for its address may
++  // hide the entire latency of the load.
++  return Add.size() == 2 && !Trace.getInstrSlack(Load) &&
++         !Trace.getInstrSlack(Store) &&
++         Trace.getInstrCycles(Store).Depth > Trace.getInstrCycles(Load).Depth;
++}
++
++static void emitStores(MachineInstr &Store, ArrayRef<ScalarStore> Stores,
++                       const X86InstrInfo &TII) {
++  MachineBasicBlock &MBB = *Store.getParent();
++  MachineFunction &MF = *MBB.getParent();
++  MachineRegisterInfo &MRI = MF.getRegInfo();
++  const MachineMemOperand *MMO = *Store.memoperands_begin();
++  Register FirstReg;
++  for (auto [I, S] : enumerate(Stores)) {
++    Register Reg = S.Reg;
++    if (I && S.Value == Stores[0].Value) {
++      Reg = FirstReg;
++    } else if (unsigned Opc = S.getMaterializationOpcode()) {
++      Reg = MRI.createVirtualRegister(&X86::GR64RegClass);
++      BuildMI(MBB, Store, Store.getDebugLoc(), TII.get(Opc), Reg)
++          .addImm(S.Value);
++    } else if (Reg) {
++      MRI.clearKillFlags(Reg);
++    }
++
++    if (!I)
++      FirstReg = Reg;
++    int64_t Offset = I * 8;
++    auto MIB =
++        BuildMI(MBB, Store, Store.getDebugLoc(), TII.get(S.getStoreOpcode()));
++    for (unsigned J = 0; J != X86::AddrNumOperands; ++J) {
++      MachineOperand MO = Store.getOperand(J);
++      if (J == X86::AddrDisp)
++        MO.setImm(MO.getImm() + Offset);
++      if (I == 0 && MO.isReg())
++        MO.setIsKill(false);
++      MIB.add(MO);
++    }
++    if (Reg)
++      MIB.addReg(Reg);
++    else
++      MIB.addImm(S.Value);
++    MIB.addMemOperand(MF.getMachineMemOperand(MMO, Offset, 8));
++  }
++}
++
++static bool splitConstantStores(MachineFunction &MF,
++                                MachineTraceMetrics &Traces) {
++  const auto &ST = MF.getSubtarget<X86Subtarget>();
++  MachineRegisterInfo &MRI = MF.getRegInfo();
++  if (!ST.is64Bit() || !ST.hasSSE2() || !MRI.isSSA() ||
++      MF.getFunction().hasOptSize() || MF.getConstantPool()->isEmpty())
++    return false;
++
++  TargetSchedModel Model;
++  Model.init(&ST);
++  if (!Model.hasInstrSchedModel())
++    return false;
++
++  const X86InstrInfo &TII = *ST.getInstrInfo();
++  bool Changed = false;
++  for (MachineBasicBlock &MBB : MF) {
++    // Reuse already materialized constants in this block. Avoid extending
++    // their live ranges across a call.
++    SmallDenseMap<int64_t, Register, 4> Available;
++    for (MachineInstr &Store : make_early_inc_range(MBB)) {
++      if (Store.isCall())
++        Available.clear();
++      if (Store.getOpcode() == X86::MOV64ri ||
++          Store.getOpcode() == X86::MOV32ri64) {
++        const MachineOperand &Dst = Store.getOperand(0);
++        const MachineOperand &Imm = Store.getOperand(1);
++        if (Imm.isImm() && !Imm.getTargetFlags() && !Dst.isDead() &&
++            Dst.getReg().isVirtual() && !Dst.getSubReg()) {
++          int64_t Value = Imm.getImm();
++          if (Store.getOpcode() == X86::MOV32ri64)
++            Value = static_cast<uint32_t>(Value);
++          Available[Value] = Dst.getReg();
++        }
++        continue;
++      }
++
++      MachineInstr *Load = getConstantLoad(Store, MRI);
++      if (!Load)
++        continue;
++      ScalarStore Stores[2];
++      if (!getStoreValues(*Load, Stores))
++        continue;
++      for (ScalarStore &S : Stores)
++        if (!isInt<32>(S.Value))
++          S.Reg = Available.lookup(S.Value);
++      if (!shouldSplit(*Load, Store, Stores, TII, Model, Traces))
++        continue;
++
++      Traces.invalidate(&MBB);
++      emitStores(Store, Stores, TII);
++      MRI.markUsesInDebugValueAsUndef(Load->getOperand(0).getReg());
++      Store.eraseFromParent();
++      Load->eraseFromParent();
++      Changed = true;
++    }
++  }
++  // A pool entry can still have loads elsewhere in the function.
++  if (Changed)
++    MF.getConstantPool()->removeUnusedConstants(MF);
++  return Changed;
++}
++
++bool X86SplitConstantStoresLegacy::runOnMachineFunction(MachineFunction &MF) {
++  if (skipFunction(MF.getFunction()))
++    return false;
++  auto &Traces = getAnalysis<MachineTraceMetricsWrapperPass>().getMTM();
++  return splitConstantStores(MF, Traces);
++}
++
++PreservedAnalyses
++X86SplitConstantStoresPass::run(MachineFunction &MF,
++                                MachineFunctionAnalysisManager &MFAM) {
++  if (!splitConstantStores(MF, MFAM.getResult<MachineTraceMetricsAnalysis>(MF)))
++    return PreservedAnalyses::all();
++  auto PA = getMachineFunctionPassPreservedAnalyses();
++  PA.preserveSet<CFGAnalyses>();
++  PA.preserve<MachineTraceMetricsAnalysis>();
++  return PA;
++}
+diff --git a/llvm/lib/Target/X86/X86TargetMachine.cpp b/llvm/lib/Target/X86/X86TargetMachine.cpp
+index 13e2b938ad7f0..7e2d19bba25fe 100644
+--- a/llvm/lib/Target/X86/X86TargetMachine.cpp
++++ b/llvm/lib/Target/X86/X86TargetMachine.cpp
+@@ -94,6 +94,7 @@ extern "C" LLVM_C_ABI void LLVMInitializeX86Target() {
+   initializeX86AsmPrinterPass(PR);
+   initializeX86FixupInstTuningLegacyPass(PR);
+   initializeX86FixupVectorConstantsLegacyPass(PR);
++  initializeX86SplitConstantStoresLegacyPass(PR);
+   initializeX86DynAllocaExpanderLegacyPass(PR);
+   initializeX86SuppressAPXForRelocationLegacyPass(PR);
+   initializeX86WinEHUnwindV2LegacyPass(PR);
+@@ -490,6 +491,7 @@ void X86PassConfig::addPreLegalizeMachineIR() {
+ 
+ bool X86PassConfig::addILPOpts() {
+   addPass(&EarlyIfConverterLegacyID);
++  addPass(createX86SplitConstantStoresLegacyPass());
+   if (getX86TargetMachine().getCLOpts().machine_combiner)
+     addPass(&MachineCombinerID);
+   addPass(createX86CmovConversionLegacyPass());
+diff --git a/llvm/lib/Target/X86/X86TargetTransformInfo.cpp b/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
+index e973d566a83bc..6ae216cd0de65 100644
+--- a/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
++++ b/llvm/lib/Target/X86/X86TargetTransformInfo.cpp
+@@ -5927,8 +5927,11 @@ InstructionCost X86TTIImpl::getMemoryOpCost(unsigned Opcode, Type *Src,
+ 
+   InstructionCost Cost = 0;
+ 
+-  // Add a cost for constant load to vector.
+-  if (Opcode == Instruction::Store && OpInfo.isConstant())
++  // For vectors at least one XMM register wide, assume constant pool loads
++  // can overlap independent stores. Smaller vectors may use scalar stores.
++  const unsigned XMMBits = 128;
++  if (Opcode == Instruction::Store && OpInfo.isConstant() &&
++      (!VTy || DL.getTypeSizeInBits(VTy) < XMMBits))
+     Cost += getMemoryOpCost(Instruction::Load, Src, DL.getABITypeAlign(Src),
+                             /*AddressSpace=*/0, CostKind, OpInfo);
+ 
+@@ -5956,7 +5959,6 @@ InstructionCost X86TTIImpl::getMemoryOpCost(unsigned Opcode, Type *Src,
+   const int MaxLegalOpSizeBytes = divideCeil(LT.second.getSizeInBits(), 8);
+ 
+   // Note that even if we can store 64 bits of an XMM, we still operate on XMM.
+-  const unsigned XMMBits = 128;
+   if (XMMBits % EltTyBits != 0)
+     // Vector size must be a multiple of the element size. I.e. no padding.
+     return BaseT::getMemoryOpCost(Opcode, Src, Alignment, AddressSpace,
+diff --git a/llvm/test/Analysis/CostModel/X86/store-constant.ll b/llvm/test/Analysis/CostModel/X86/store-constant.ll
+new file mode 100644
+index 0000000000000..3b6d537868a52
+--- /dev/null
++++ b/llvm/test/Analysis/CostModel/X86/store-constant.ll
+@@ -0,0 +1,44 @@
++; NOTE: Assertions have been autogenerated by utils/update_analyze_test_checks.py UTC_ARGS: --version 6
++; RUN: opt < %s -passes="print<cost-model>" -disable-output -cost-kind=all -mtriple=x86_64-- -mcpu=skylake 2>&1 | FileCheck %s --check-prefix=AVX2
++; RUN: opt < %s -passes="print<cost-model>" -disable-output -cost-kind=all -mtriple=x86_64-- -mcpu=skylake-avx512 2>&1 | FileCheck %s --check-prefix=AVX512
++
++define void @store_constants(ptr %p, <2 x i64> %v) {
++; AVX2-LABEL: 'store_constants'
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store double 3.250000e+00, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store i64 4294967297, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <2 x i32> <i32 1, i32 2>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> %v, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> <i64 0, i64 1>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> <i64 4294967297, i64 12884901889>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store <4 x float> splat (float 1.500000e+00), ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of 1 for: store <4 x i64> <i64 1, i64 2, i64 3, i64 4>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> <i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7, i64 8>, ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <8 x i64> splat (i64 4294967297), ptr %p, align 8
++; AVX2-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++; AVX512-LABEL: 'store_constants'
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store double 3.250000e+00, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store i64 4294967297, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:2 CodeSize:1 Lat:1 SizeLat:1 for: store <2 x i32> <i32 1, i32 2>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> %v, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> <i64 0, i64 1>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <2 x i64> <i64 4294967297, i64 12884901889>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <4 x float> splat (float 1.500000e+00), ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <4 x i64> <i64 1, i64 2, i64 3, i64 4>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <8 x i64> <i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7, i64 8>, ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of 1 for: store <8 x i64> splat (i64 4294967297), ptr %p, align 8
++; AVX512-NEXT:  Cost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for: ret void
++;
++  store double 3.250000e+00, ptr %p, align 8
++  store i64 4294967297, ptr %p, align 8
++  store <2 x i32> <i32 1, i32 2>, ptr %p, align 8
++  store <2 x i64> %v, ptr %p, align 8
++  ; Use the same throughput cost regardless of the scalar encodings.
++  store <2 x i64> <i64 0, i64 1>, ptr %p, align 8
++  store <2 x i64> <i64 4294967297, i64 12884901889>, ptr %p, align 8
++  store <4 x float> splat (float 1.500000e+00), ptr %p, align 8
++  store <4 x i64> <i64 1, i64 2, i64 3, i64 4>, ptr %p, align 8
++  store <8 x i64> <i64 1, i64 2, i64 3, i64 4, i64 5, i64 6, i64 7, i64 8>, ptr %p, align 8
++  store <8 x i64> splat (i64 4294967297), ptr %p, align 8
++  ret void
++}
+diff --git a/llvm/test/CodeGen/X86/llc-pipeline-npm.ll b/llvm/test/CodeGen/X86/llc-pipeline-npm.ll
+index 65aea393f02e6..2eaf2213a6c52 100644
+--- a/llvm/test/CodeGen/X86/llc-pipeline-npm.ll
++++ b/llvm/test/CodeGen/X86/llc-pipeline-npm.ll
+@@ -139,6 +139,7 @@
+ ; O2-NEXT:     localstackalloc
+ ; O2-NEXT:     dead-mi-elimination
+ ; O2-NEXT:     early-ifcvt
++; O2-NEXT:     x86-split-constant-stores
+ ; O2-NEXT:     machine-combiner
+ ; O2-NEXT:     x86-cmov-conversion
+ ; O2-NEXT:     early-machinelicm
+@@ -357,6 +358,7 @@
+ ; O3-WINDOWS-NEXT:     localstackalloc
+ ; O3-WINDOWS-NEXT:     dead-mi-elimination
+ ; O3-WINDOWS-NEXT:     early-ifcvt
++; O3-WINDOWS-NEXT:     x86-split-constant-stores
+ ; O3-WINDOWS-NEXT:     machine-combiner
+ ; O3-WINDOWS-NEXT:     x86-cmov-conversion
+ ; O3-WINDOWS-NEXT:     early-machinelicm
+diff --git a/llvm/test/CodeGen/X86/opt-pipeline.ll b/llvm/test/CodeGen/X86/opt-pipeline.ll
+index 4a0b6ef6f7b10..9d7287ca36c5b 100644
+--- a/llvm/test/CodeGen/X86/opt-pipeline.ll
++++ b/llvm/test/CodeGen/X86/opt-pipeline.ll
+@@ -107,6 +107,7 @@
+ ; CHECK-NEXT:       Machine Natural Loop Construction
+ ; CHECK-NEXT:       Machine Trace Metrics
+ ; CHECK-NEXT:       Early If-Conversion
++; CHECK-NEXT:       X86 Split Constant Stores
+ ; CHECK-NEXT:       Machine Register Class Info Analysis
+ ; CHECK-NEXT:       Lazy Machine Block Frequency Analysis
+ ; CHECK-NEXT:       Machine InstCombiner
+diff --git a/llvm/test/CodeGen/X86/split-constant-stores.ll b/llvm/test/CodeGen/X86/split-constant-stores.ll
+new file mode 100644
+index 0000000000000..8c4bd4bb6878f
+--- /dev/null
++++ b/llvm/test/CodeGen/X86/split-constant-stores.ll
+@@ -0,0 +1,220 @@
++; NOTE: Assertions have been autogenerated by utils/update_llc_test_checks.py UTC_ARGS: --version 6
++; RUN: llc -mtriple=x86_64-unknown-linux-gnu -mcpu=x86-64 -verify-machineinstrs < %s | FileCheck %s --check-prefix=GENERIC
++; RUN: llc -mtriple=x86_64-unknown-linux-gnu -mcpu=x86-64-v4 -verify-machineinstrs < %s | FileCheck %s --check-prefixes=AVX,V4
++; RUN: llc -mtriple=x86_64-unknown-linux-gnu -mcpu=znver4 -verify-machineinstrs < %s | FileCheck %s --check-prefixes=AVX,ZEN4
++
++; The immediate stores break a load-to-store dependency on a resource tie.
++; Other scheduling models favor keeping the vector.
++define void @immediates(ptr %p) {
++; GENERIC-LABEL: immediates:
++; GENERIC:       # %bb.0:
++; GENERIC-NEXT:    movq $0, (%rdi)
++; GENERIC-NEXT:    movq $1, 8(%rdi)
++; GENERIC-NEXT:    retq
++;
++; V4-LABEL: immediates:
++; V4:       # %bb.0:
++; V4-NEXT:    vmovaps {{.*#+}} xmm0 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
++; V4-NEXT:    vmovups %xmm0, (%rdi)
++; V4-NEXT:    retq
++;
++; ZEN4-LABEL: immediates:
++; ZEN4:       # %bb.0:
++; ZEN4-NEXT:    vpmovsxbq {{.*#+}} xmm0 = [0,1]
++; ZEN4-NEXT:    vmovups %xmm0, (%rdi)
++; ZEN4-NEXT:    retq
++  store <2 x i64> <i64 0, i64 1>, ptr %p, align 8
++  ret void
++}
++
++; A tie does not pay for materializing an extra scalar constant.
++define void @mixed(ptr %p) {
++; GENERIC-LABEL: mixed:
++; GENERIC:       # %bb.0:
++; GENERIC-NEXT:    movaps {{.*#+}} xmm0 = [18446744071562067967,1]
++; GENERIC-NEXT:    movups %xmm0, (%rdi)
++; GENERIC-NEXT:    retq
++;
++; AVX-LABEL: mixed:
++; AVX:       # %bb.0:
++; AVX-NEXT:    vmovaps {{.*#+}} xmm0 = [18446744071562067967,1]
++; AVX-NEXT:    vmovups %xmm0, (%rdi)
++; AVX-NEXT:    retq
++  store <2 x i64> <i64 -2147483649, i64 1>, ptr %p, align 8
++  ret void
++}
++
++define void @large(ptr %p) {
++; GENERIC-LABEL: large:
++; GENERIC:       # %bb.0:
++; GENERIC-NEXT:    movaps {{.*#+}} xmm0 = [1311768467463790320,81985529216486895]
++; GENERIC-NEXT:    movups %xmm0, (%rdi)
++; GENERIC-NEXT:    retq
++;
++; AVX-LABEL: large:
++; AVX:       # %bb.0:
++; AVX-NEXT:    vmovaps {{.*#+}} xmm0 = [1311768467463790320,81985529216486895]
++; AVX-NEXT:    vmovups %xmm0, (%rdi)
++; AVX-NEXT:    retq
++  store <2 x i64> <i64 1311768467463790320, i64 81985529216486895>, ptr %p, align 8
++  ret void
++}
++
++; The same constants under additional load pressure. Include the return in
++; the trace. On x86-64-v4 the scalar alternative now uses fewer resources.
++define void @large_with_loads(ptr noalias %p, ptr noalias %src) {
++; GENERIC-LABEL: large_with_loads:
++; GENERIC:       # %bb.0:
++; GENERIC-NEXT:    movq (%rsi), %rax
++; GENERIC-NEXT:    movq 8(%rsi), %rax
++; GENERIC-NEXT:    movq 16(%rsi), %rax
++; GENERIC-NEXT:    movaps {{.*#+}} xmm0 = [1311768467463790320,81985529216486895]
++; GENERIC-NEXT:    movups %xmm0, (%rdi)
++; GENERIC-NEXT:    retq
++;
++; V4-LABEL: large_with_loads:
++; V4:       # %bb.0:
++; V4-NEXT:    movq (%rsi), %rax
++; V4-NEXT:    movq 8(%rsi), %rax
++; V4-NEXT:    movq 16(%rsi), %rax
++; V4-NEXT:    movabsq $1311768467463790320, %rax # imm = 0x123456789ABCDEF0
++; V4-NEXT:    movq %rax, (%rdi)
++; V4-NEXT:    movabsq $81985529216486895, %rax # imm = 0x123456789ABCDEF
++; V4-NEXT:    movq %rax, 8(%rdi)
++; V4-NEXT:    retq
++;
++; ZEN4-LABEL: large_with_loads:
++; ZEN4:       # %bb.0:
++; ZEN4-NEXT:    vmovaps {{.*#+}} xmm0 = [1311768467463790320,81985529216486895]
++; ZEN4-NEXT:    movq (%rsi), %rax
++; ZEN4-NEXT:    movq 8(%rsi), %rax
++; ZEN4-NEXT:    movq 16(%rsi), %rax
++; ZEN4-NEXT:    vmovups %xmm0, (%rdi)
++; ZEN4-NEXT:    retq
++  %q1 = getelementptr i64, ptr %src, i64 1
++  %q2 = getelementptr i64, ptr %src, i64 2
++  %a = load volatile i64, ptr %src, align 8
++  %b = load volatile i64, ptr %q1, align 8
++  %c = load volatile i64, ptr %q2, align 8
++  store <2 x i64> <i64 1311768467463790320, i64 81985529216486895>, ptr %p, align 8
++  ret void
++}
++
++; The high bit of the low dword requires a zero-extending register move.
++define void @mixed_with_loads(ptr noalias %p, ptr noalias %src) {
++; GENERIC-LABEL: mixed_with_loads:
++; GENERIC:       # %bb.0:
++; GENERIC-NEXT:    movq (%rsi), %rax
++; GENERIC-NEXT:    movq 8(%rsi), %rax
++; GENERIC-NEXT:    movq 16(%rsi), %rax
++; GENERIC-NEXT:    movaps {{.*#+}} xmm0 = [2147483648,18446744073709551615]
++; GENERIC-NEXT:    movups %xmm0, (%rdi)
++; GENERIC-NEXT:    retq
++;
++; V4-LABEL: mixed_with_loads:
++; V4:       # %bb.0:
++; V4-NEXT:    movq (%rsi), %rax
++; V4-NEXT:    movq 8(%rsi), %rax
++; V4-NEXT:    movq 16(%rsi), %rax
++; V4-NEXT:    movl $2147483648, %eax # imm = 0x80000000
++; V4-NEXT:    movq %rax, (%rdi)
++; V4-NEXT:    movq $-1, 8(%rdi)
++; V4-NEXT:    retq
++;
++; ZEN4-LABEL: mixed_with_loads:
++; ZEN4:       # %bb.0:
++; ZEN4-NEXT:    vmovaps {{.*#+}} xmm0 = [2147483648,18446744073709551615]
++; ZEN4-NEXT:    movq (%rsi), %rax
++; ZEN4-NEXT:    movq 8(%rsi), %rax
++; ZEN4-NEXT:    movq 16(%rsi), %rax
++; ZEN4-NEXT:    vmovups %xmm0, (%rdi)
++; ZEN4-NEXT:    retq
++  %q1 = getelementptr i64, ptr %src, i64 1
++  %q2 = getelementptr i64, ptr %src, i64 2
++  %a = load volatile i64, ptr %src, align 8
++  %b = load volatile i64, ptr %q1, align 8
++  %c = load volatile i64, ptr %q2, align 8
++  store <2 x i64> <i64 2147483648, i64 -1>, ptr %p, align 8
++  ret void
++}
++
++; With an additional immediate store, shortening the dependency chain on
++; a tie is profitable on the generic target. Zen 4 favors the vector.
++define void @three_fields_with_loads(ptr noalias %p, ptr noalias %src) {
++; GENERIC-LABEL: three_fields_with_loads:
++; GENERIC:       # %bb.0:
++; GENERIC-NEXT:    movq (%rsi), %rax
++; GENERIC-NEXT:    movq 8(%rsi), %rax
++; GENERIC-NEXT:    movq 16(%rsi), %rax
++; GENERIC-NEXT:    movq $0, (%rdi)
++; GENERIC-NEXT:    movq $1, 8(%rdi)
++; GENERIC-NEXT:    movq $253, 16(%rdi)
++; GENERIC-NEXT:    retq
++;
++; V4-LABEL: three_fields_with_loads:
++; V4:       # %bb.0:
++; V4-NEXT:    movq (%rsi), %rax
++; V4-NEXT:    movq 8(%rsi), %rax
++; V4-NEXT:    movq 16(%rsi), %rax
++; V4-NEXT:    movq $0, (%rdi)
++; V4-NEXT:    movq $1, 8(%rdi)
++; V4-NEXT:    movq $253, 16(%rdi)
++; V4-NEXT:    retq
++;
++; ZEN4-LABEL: three_fields_with_loads:
++; ZEN4:       # %bb.0:
++; ZEN4-NEXT:    vpmovsxbq {{.*#+}} xmm0 = [0,1]
++; ZEN4-NEXT:    movq (%rsi), %rax
++; ZEN4-NEXT:    movq 8(%rsi), %rax
++; ZEN4-NEXT:    movq 16(%rsi), %rax
++; ZEN4-NEXT:    vmovups %xmm0, (%rdi)
++; ZEN4-NEXT:    movq $253, 16(%rdi)
++; ZEN4-NEXT:    retq
++  %q1 = getelementptr i64, ptr %src, i64 1
++  %q2 = getelementptr i64, ptr %src, i64 2
++  %a = load volatile i64, ptr %src, align 8
++  %b = load volatile i64, ptr %q1, align 8
++  %c = load volatile i64, ptr %q2, align 8
++  store <2 x i64> <i64 0, i64 1>, ptr %p, align 8
++  %q = getelementptr i64, ptr %p, i64 2
++  store i64 253, ptr %q, align 8
++  ret void
++}
++
++define void @for_size(ptr %p) optsize {
++; GENERIC-LABEL: for_size:
++; GENERIC:       # %bb.0:
++; GENERIC-NEXT:    movaps {{.*#+}} xmm0 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
++; GENERIC-NEXT:    movups %xmm0, (%rdi)
++; GENERIC-NEXT:    retq
++;
++; AVX-LABEL: for_size:
++; AVX:       # %bb.0:
++; AVX-NEXT:    vpmovsxbq {{.*#+}} xmm0 = [0,1]
++; AVX-NEXT:    vmovups %xmm0, (%rdi)
++; AVX-NEXT:    retq
++  store <2 x i64> <i64 0, i64 1>, ptr %p, align 8
++  ret void
++}
++
++define void @volatile_store(ptr %p) {
++; GENERIC-LABEL: volatile_store:
++; GENERIC:       # %bb.0:
++; GENERIC-NEXT:    movaps {{.*#+}} xmm0 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
++; GENERIC-NEXT:    movups %xmm0, (%rdi)
++; GENERIC-NEXT:    retq
++;
++; V4-LABEL: volatile_store:
++; V4:       # %bb.0:
++; V4-NEXT:    vmovaps {{.*#+}} xmm0 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
++; V4-NEXT:    vmovups %xmm0, (%rdi)
++; V4-NEXT:    retq
++;
++; ZEN4-LABEL: volatile_store:
++; ZEN4:       # %bb.0:
++; ZEN4-NEXT:    vpmovsxbq {{.*#+}} xmm0 = [0,1]
++; ZEN4-NEXT:    vmovups %xmm0, (%rdi)
++; ZEN4-NEXT:    retq
++  store volatile <2 x i64> <i64 0, i64 1>, ptr %p, align 8
++  ret void
++}
+diff --git a/llvm/test/CodeGen/X86/split-constant-stores.mir b/llvm/test/CodeGen/X86/split-constant-stores.mir
+new file mode 100644
+index 0000000000000..ec659bb58c937
+--- /dev/null
++++ b/llvm/test/CodeGen/X86/split-constant-stores.mir
+@@ -0,0 +1,157 @@
++# RUN: llc -mtriple=x86_64-unknown-linux-gnu -mcpu=x86-64 -verify-machineinstrs -run-pass=x86-split-constant-stores %s -o - | FileCheck %s
++# RUN: llc -mtriple=x86_64-unknown-linux-gnu -mcpu=x86-64 -verify-machineinstrs -passes=x86-split-constant-stores %s -o - | FileCheck %s
++
++# The pool entry can have a different element type from the original store.
++# Check the displacement, address kill, alignment and removal of the pool entry.
++# CHECK-LABEL: name: split
++# CHECK: constants: {{ *}}[]
++# CHECK: MOV64mi32 $rdi, 1, $noreg, 16, $noreg, 1 :: (store (s64), align 16)
++# CHECK-NEXT: MOV64mi32 killed $rdi, 1, $noreg, 24, $noreg, -1 :: (store (s64) into unknown-address + 8)
++# CHECK-NEXT: RET
++---
++name:            split
++tracksRegLiveness: true
++constants:
++  - id: 0
++    value: '<4 x i32> <i32 1, i32 0, i32 -1, i32 -1>'
++    alignment: 16
++body: |
++  bb.0:
++    liveins: $rdi
++    %1:vr128 = MOVAPSrm $rip, 1, $noreg, %const.0, $noreg :: (load (s128) from constant-pool)
++    MOVAPSmr killed $rdi, 1, $noreg, 16, $noreg, %1 :: (store (s128))
++    RET 0
++...
++
++# CHECK-LABEL: name: reuse
++# CHECK: %1:gr64 = MOV64ri 1311768467463790320
++# CHECK-NEXT: $rax = COPY %1
++# CHECK-NEXT: MOV64mr %0, 1, $noreg, 0, $noreg, %1
++# CHECK-NEXT: MOV64mi32 %0, 1, $noreg, 8, $noreg, 1
++---
++name:            reuse
++tracksRegLiveness: true
++constants:
++  - id: 0
++    value: '<2 x i64> <i64 1311768467463790320, i64 1>'
++    alignment: 16
++body: |
++  bb.0:
++    liveins: $rdi
++    %0:gr64 = COPY $rdi
++    %1:gr64 = MOV64ri 1311768467463790320
++    $rax = COPY %1
++    %2:vr128 = MOVAPSrm $rip, 1, $noreg, %const.0, $noreg :: (load (s128) from constant-pool)
++    MOVUPSmr %0, 1, $noreg, 0, $noreg, %2 :: (store (s128), align 8)
++    RET 0, $rax
++...
++
++# CHECK-LABEL: name: shared_load
++# CHECK: %1:vr128 = MOVAPSrm
++# CHECK-NEXT: MOVUPSmr %0, 1, $noreg, 0, $noreg, %1
++# CHECK-NEXT: MOVUPSmr %0, 1, $noreg, 16, $noreg, %1
++---
++name:            shared_load
++tracksRegLiveness: true
++constants:
++  - id: 0
++    value: '<2 x i64> <i64 0, i64 1>'
++    alignment: 16
++body: |
++  bb.0:
++    liveins: $rdi
++    %0:gr64 = COPY $rdi
++    %1:vr128 = MOVAPSrm $rip, 1, $noreg, %const.0, $noreg :: (load (s128) from constant-pool)
++    MOVUPSmr %0, 1, $noreg, 0, $noreg, %1 :: (store (s128), align 8)
++    MOVUPSmr %0, 1, $noreg, 16, $noreg, %1 :: (store (s128), align 8)
++    RET 0
++...
++
++# CHECK-LABEL: name: displacement_overflow
++# CHECK: MOVAPSrm
++# CHECK-NEXT: MOVUPSmr %0, 1, $noreg, 2147483640
++---
++name:            displacement_overflow
++tracksRegLiveness: true
++constants:
++  - id: 0
++    value: '<2 x i64> <i64 0, i64 1>'
++    alignment: 16
++body: |
++  bb.0:
++    liveins: $rdi
++    %0:gr64 = COPY $rdi
++    %1:vr128 = MOVAPSrm $rip, 1, $noreg, %const.0, $noreg :: (load (s128) from constant-pool)
++    MOVUPSmr %0, 1, $noreg, 2147483640, $noreg, %1 :: (store (s128), align 8)
++    RET 0
++...
++
++# CHECK-LABEL: name: atomic_store
++# CHECK: MOVAPSrm
++# CHECK-NEXT: MOVAPSmr {{.*}} :: (store unordered (s128))
++---
++name:            atomic_store
++tracksRegLiveness: true
++constants:
++  - id: 0
++    value: '<2 x i64> <i64 0, i64 1>'
++    alignment: 16
++body: |
++  bb.0:
++    liveins: $rdi
++    %0:gr64 = COPY $rdi
++    %1:vr128 = MOVAPSrm $rip, 1, $noreg, %const.0, $noreg :: (load (s128) from constant-pool)
++    MOVAPSmr %0, 1, $noreg, 0, $noreg, %1 :: (store unordered (s128))
++    RET 0
++...
++
++# CHECK-LABEL: name: keep_live_pool_entry
++# CHECK: constants:
++# CHECK-NEXT: - id: 0
++# CHECK-NEXT: value: '<2 x i64> <i64 2, i64 3>'
++# CHECK-NOT: id:
++# CHECK: MOV64mi32 %0, 1, $noreg, 0, $noreg, 0
++# CHECK-NEXT: MOV64mi32 %0, 1, $noreg, 8, $noreg, 1
++# CHECK-NEXT: %2:vr128 = MOVAPSrm $rip, 1, $noreg, %const.0, $noreg
++---
++name:            keep_live_pool_entry
++tracksRegLiveness: true
++constants:
++  - id: 0
++    value: '<2 x i64> <i64 0, i64 1>'
++    alignment: 16
++  - id: 1
++    value: '<2 x i64> <i64 2, i64 3>'
++    alignment: 16
++body: |
++  bb.0:
++    liveins: $rdi
++    %0:gr64 = COPY $rdi
++    %1:vr128 = MOVAPSrm $rip, 1, $noreg, %const.0, $noreg :: (load (s128) from constant-pool)
++    MOVUPSmr %0, 1, $noreg, 0, $noreg, %1 :: (store (s128), align 8)
++    %2:vr128 = MOVAPSrm $rip, 1, $noreg, %const.1, $noreg :: (load (s128) from constant-pool)
++    $xmm0 = COPY %2
++    RET 0, $xmm0
++...
++
++# CHECK-LABEL: name: address_critical
++# The two dependent address loads hide the pool load on a resource tie.
++# CHECK: MOVAPSrm
++# CHECK-NEXT: MOVUPSmr
++---
++name:            address_critical
++tracksRegLiveness: true
++constants:
++  - id: 0
++    value: '<2 x i64> <i64 0, i64 1>'
++    alignment: 16
++body: |
++  bb.0:
++    liveins: $rdi
++    %0:gr64 = COPY $rdi
++    %1:gr64 = MOV64rm %0, 1, $noreg, 0, $noreg :: (load (s64))
++    %2:gr64 = MOV64rm %1, 1, $noreg, 0, $noreg :: (load (s64))
++    %3:vr128 = MOVAPSrm $rip, 1, $noreg, %const.0, $noreg :: (load (s128) from constant-pool)
++    MOVUPSmr %2, 1, $noreg, 0, $noreg, %3 :: (store (s128), align 8)
++    RET 0
++...
+diff --git a/llvm/test/Transforms/LoopVectorize/X86/pointer-runtime-checks-unprofitable.ll b/llvm/test/Transforms/LoopVectorize/X86/pointer-runtime-checks-unprofitable.ll
+index 1ae81af9c00df..26601cde18969 100644
+--- a/llvm/test/Transforms/LoopVectorize/X86/pointer-runtime-checks-unprofitable.ll
++++ b/llvm/test/Transforms/LoopVectorize/X86/pointer-runtime-checks-unprofitable.ll
+@@ -11,11 +11,11 @@ target triple = "x86_64-unknown-linux"
+ define void @test(ptr nocapture %A, ptr nocapture %B, ptr nocapture %C, ptr nocapture %D, ptr nocapture %E) {
+ 
+ ; CHECK: Calculating cost of runtime checks:
+-; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %A, i64 128
+-; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %B, i64 128
+-; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %E, i64 128
+-; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %C, i64 128
+-; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %D, i64 128
++; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %A, i64 64
++; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %B, i64 64
++; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %E, i64 64
++; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %C, i64 64
++; CHECK-NEXT:  0  for   {{.+}} = getelementptr i8, ptr %D, i64 64
+ ; CHECK-NEXT:  1  for   {{.+}} = icmp ult ptr
+ ; CHECK-NEXT:  1  for   {{.+}} = icmp ult ptr
+ ; CHECK-NEXT:  1  for   {{.+}} = and i1
+@@ -53,7 +53,7 @@ define void @test(ptr nocapture %A, ptr nocapture %B, ptr nocapture %C, ptr noca
+ ; CHECK-NEXT:  1  for   {{.+}} = or i1
+ ; CHECK-NEXT: Total cost of runtime checks: 35
+ 
+-; CHECK: LV: Vectorization is not beneficial: expected trip count < minimum profitable VF (16 < 24)
++; CHECK: LV: Vectorization is not beneficial: expected trip count < minimum profitable VF (8 < 15)
+ ;
+ ; CHECK-LABEL: @test(
+ ; CHECK-NEXT: entry:
+@@ -90,7 +90,7 @@ for.body:
+   %gep.E = getelementptr inbounds double, ptr %E, i64 %iv
+   store double %mul.3, ptr %gep.E, align 4
+   %iv.next = add i64 %iv, 1
+-  %exitcond = icmp eq i64 %iv.next, 16
++  %exitcond = icmp eq i64 %iv.next, 8
+   br i1 %exitcond, label %for.end, label %for.body
+ 
+ for.end:
+diff --git a/llvm/test/Transforms/SLPVectorizer/X86/long-pointer-distance.ll b/llvm/test/Transforms/SLPVectorizer/X86/long-pointer-distance.ll
+index f663d120b136a..ce46b7a3fd656 100644
+--- a/llvm/test/Transforms/SLPVectorizer/X86/long-pointer-distance.ll
++++ b/llvm/test/Transforms/SLPVectorizer/X86/long-pointer-distance.ll
+@@ -5,13 +5,9 @@ define void @test(ptr %this) {
+ ; CHECK-LABEL: define void @test(
+ ; CHECK-SAME: ptr [[THIS:%.*]]) #[[ATTR0:[0-9]+]] {
+ ; CHECK-NEXT:  [[ENTRY:.*:]]
+-; CHECK-NEXT:    store i64 1, ptr [[THIS]], align 8
+-; CHECK-NEXT:    [[B:%.*]] = getelementptr i8, ptr [[THIS]], i64 8
+-; CHECK-NEXT:    store i64 2, ptr [[B]], align 8
++; CHECK-NEXT:    store <2 x i64> <i64 1, i64 2>, ptr [[THIS]], align 8
+ ; CHECK-NEXT:    [[C:%.*]] = getelementptr i8, ptr [[THIS]], i64 4294967312
+-; CHECK-NEXT:    store i64 3, ptr [[C]], align 8
+-; CHECK-NEXT:    [[D:%.*]] = getelementptr i8, ptr [[THIS]], i64 4294967320
+-; CHECK-NEXT:    store i64 4, ptr [[D]], align 8
++; CHECK-NEXT:    store <2 x i64> <i64 3, i64 4>, ptr [[C]], align 8
+ ; CHECK-NEXT:    ret void
+ ;
+ entry:
+diff --git a/llvm/test/Transforms/SLPVectorizer/X86/store-constant-pairs.ll b/llvm/test/Transforms/SLPVectorizer/X86/store-constant-pairs.ll
+new file mode 100644
+index 0000000000000..ee375825bb5d4
+--- /dev/null
++++ b/llvm/test/Transforms/SLPVectorizer/X86/store-constant-pairs.ll
+@@ -0,0 +1,153 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --no-generate-body-for-unused-prefixes --version 6
++; RUN: opt < %s -S -passes=slp-vectorizer -mtriple=x86_64-- -mcpu=x86-64 | FileCheck %s
++; RUN: opt < %s -passes=slp-vectorizer -mtriple=x86_64-- -mcpu=x86-64-v4 \
++; RUN:   -pass-remarks-output=- -disable-output | FileCheck %s --check-prefix=YAML
++; RUN: opt < %s -passes=slp-vectorizer -mtriple=x86_64-- -mcpu=znver4 \
++; RUN:   -pass-remarks-output=- -disable-output | FileCheck %s --check-prefix=YAML
++
++; The reported cost is vector cost minus scalar cost. Use the default
++; threshold and check the same throughput savings on both sides of the
++; signed immediate boundary.
++; YAML-LABEL: Function: store_i64_pair
++; YAML:       Cost: '-1'
++; YAML-LABEL: Function: store_i64_small_pair
++; YAML:       Cost: '-1'
++; YAML-LABEL: Function: store_i64_triple
++; YAML:       Cost: '-1'
++; YAML-LABEL: Function: store_i64_signed_limits
++; YAML:       Cost: '-1'
++; YAML-LABEL: Function: store_i64_above_limit
++; YAML:       Cost: '-1'
++; YAML-LABEL: Function: store_i64_below_limit
++; YAML:       Cost: '-1'
++; YAML-LABEL: Function: store_i64_splat
++; YAML:       Cost: '-1'
++; YAML-LABEL: Function: store_i64_four
++; YAML:       Cost: '-3'
++
++; Neither constant fits the sign-extended immediate of a scalar i64 store.
++define void @store_i64_pair(ptr %p) {
++; CHECK-LABEL: define void @store_i64_pair(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0:[0-9]+]] {
++; CHECK-NEXT:    store <2 x i64> <i64 4294967297, i64 12884901889>, ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  %q = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 4294967297, ptr %p, align 8
++  store i64 12884901889, ptr %q, align 8
++  ret void
++}
++
++define void @store_i64_small_pair(ptr %p) {
++; CHECK-LABEL: define void @store_i64_small_pair(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <2 x i64> <i64 0, i64 1>, ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 0, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p1, align 8
++  ret void
++}
++
++; A third scalar store does not change the estimated throughput of the pair.
++define void @store_i64_triple(ptr %p) {
++; CHECK-LABEL: define void @store_i64_triple(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <2 x i64> <i64 0, i64 1>, ptr [[P]], align 8
++; CHECK-NEXT:    [[P2:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 2
++; CHECK-NEXT:    store i64 253, ptr [[P2]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 0, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p1, align 8
++  %p2 = getelementptr inbounds i64, ptr %p, i64 2
++  store i64 253, ptr %p2, align 8
++  ret void
++}
++
++; Both endpoints fit the signed 32-bit immediate.
++define void @store_i64_signed_limits(ptr %p) {
++; CHECK-LABEL: define void @store_i64_signed_limits(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <2 x i64> <i64 -2147483648, i64 2147483647>, ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 -2147483648, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 2147483647, ptr %p1, align 8
++  ret void
++}
++
++; Only one value fits, in either lane.
++define void @store_i64_above_limit(ptr %p) {
++; CHECK-LABEL: define void @store_i64_above_limit(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <2 x i64> <i64 0, i64 2147483648>, ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 0, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 2147483648, ptr %p1, align 8
++  ret void
++}
++
++define void @store_i64_below_limit(ptr %p) {
++; CHECK-LABEL: define void @store_i64_below_limit(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <2 x i64> <i64 -2147483649, i64 1>, ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 -2147483649, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p1, align 8
++  ret void
++}
++
++; Keep the existing cost for splats.
++define void @store_i64_splat(ptr %p) {
++; CHECK-LABEL: define void @store_i64_splat(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <2 x i64> splat (i64 1), ptr [[P]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 1, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p1, align 8
++  ret void
++}
++
++; Keep considering wider stores when a pair is profitable.
++define void @store_i64_four(ptr %p) {
++; CHECK-LABEL: define void @store_i64_four(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    store <2 x i64> <i64 0, i64 1>, ptr [[P]], align 8
++; CHECK-NEXT:    [[P2:%.*]] = getelementptr inbounds i64, ptr [[P]], i64 2
++; CHECK-NEXT:    store <2 x i64> <i64 2, i64 3>, ptr [[P2]], align 8
++; CHECK-NEXT:    ret void
++;
++  store i64 0, ptr %p, align 8
++  %p1 = getelementptr inbounds i64, ptr %p, i64 1
++  store i64 1, ptr %p1, align 8
++  %p2 = getelementptr inbounds i64, ptr %p, i64 2
++  store i64 2, ptr %p2, align 8
++  %p3 = getelementptr inbounds i64, ptr %p, i64 3
++  store i64 3, ptr %p3, align 8
++  ret void
++}
++
++; The pair is smaller than an XMM register.
++define void @store_i32_pair(ptr %p) {
++; CHECK-LABEL: define void @store_i32_pair(
++; CHECK-SAME: ptr [[P:%.*]]) #[[ATTR0]] {
++; CHECK-NEXT:    [[Q:%.*]] = getelementptr inbounds i32, ptr [[P]], i64 1
++; CHECK-NEXT:    store i32 1, ptr [[P]], align 4
++; CHECK-NEXT:    store i32 2, ptr [[Q]], align 4
++; CHECK-NEXT:    ret void
++;
++  %q = getelementptr inbounds i32, ptr %p, i64 1
++  store i32 1, ptr %p, align 4
++  store i32 2, ptr %q, align 4
++  ret void
++}
+diff --git a/llvm/test/Transforms/SLPVectorizer/X86/store-constant.ll b/llvm/test/Transforms/SLPVectorizer/X86/store-constant.ll
+index 0b5e279dea5ba..a7118132df999 100644
+--- a/llvm/test/Transforms/SLPVectorizer/X86/store-constant.ll
++++ b/llvm/test/Transforms/SLPVectorizer/X86/store-constant.ll
+@@ -1,19 +1,32 @@
+ ; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
+-; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64    | FileCheck %s
+-; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v2 | FileCheck %s
+-; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v3 | FileCheck %s
+-; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v4 | FileCheck %s
++; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64    | FileCheck %s --check-prefix=SSE
++; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v2 | FileCheck %s --check-prefix=SSE
++; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v3 | FileCheck %s --check-prefix=AVX
++; RUN: opt < %s -S -mtriple=x86_64-- -passes=slp-vectorizer -mcpu=x86-64-v4 | FileCheck %s --check-prefix=AVX
+ 
+ @arr = global [20 x i64] zeroinitializer, align 16
+ 
+ define void @PR111126() {
+-; CHECK-LABEL: @PR111126(
+-; CHECK-NEXT:    store <4 x i64> splat (i64 1), ptr @arr, align 16
+-; CHECK-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 32), align 16
+-; CHECK-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 64), align 16
+-; CHECK-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 96), align 16
+-; CHECK-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 128), align 16
+-; CHECK-NEXT:    ret void
++; SSE-LABEL: @PR111126(
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr @arr, align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 16), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 32), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 48), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 64), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 80), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 96), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 112), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 128), align 16
++; SSE-NEXT:    store <2 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 144), align 16
++; SSE-NEXT:    ret void
++;
++; AVX-LABEL: @PR111126(
++; AVX-NEXT:    store <4 x i64> splat (i64 1), ptr @arr, align 16
++; AVX-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 32), align 16
++; AVX-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 64), align 16
++; AVX-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 96), align 16
++; AVX-NEXT:    store <4 x i64> splat (i64 1), ptr getelementptr inbounds (i8, ptr @arr, i64 128), align 16
++; AVX-NEXT:    ret void
+ ;
+   store i64 1, ptr @arr, align 16
+   store i64 1, ptr getelementptr inbounds (i8, ptr @arr, i64 8), align 8

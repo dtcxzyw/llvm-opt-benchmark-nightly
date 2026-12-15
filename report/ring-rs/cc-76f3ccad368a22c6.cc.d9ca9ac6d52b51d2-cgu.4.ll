@@ -204,9 +204,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
-  store i64 0, ptr %0, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> <i64 0, i64 1>, ptr %0, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.f, align 8
   br label %bb.f
@@ -609,7 +607,7 @@ bb.a:
 ; Function Attrs: inlinehint nonlazybind uwtable
 define i32 @_RNvYNtNtNtCs3oUPovFnLWP_4core3str4iter5CharsNtNtNtNtB8_4iter6traits8iterator8Iterator3nthCsiHivYpkJ4Hu_2cc(ptr align 8 %0, i64 %1) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [48 x i8], align 8                ; 7 uses
+  %i.a = alloca [48 x i8], align 16               ; 6 uses
   %i.b = alloca [32 x i8], align 8                ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
@@ -635,7 +633,6 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond38.i, label %._crit_edge.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.b
-  %.sroa.225.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %.sroa.326.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %.sroa.326.sroa.17.0..sroa.326.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   br label %bb.c
@@ -662,14 +659,13 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.i
   %i.t = add i64 %.sroa.07.039.i, 32              ; 2 uses
   %i.u = load <16 x i8>, ptr %.sroa.06.040.i, align 1
   %i.v = icmp sgt <16 x i8> %i.u, splat (i8 -65)
-  store i64 0, ptr %i.a, align 8
-  store i64 32, ptr %.sroa.225.0..sroa_idx.i, align 8
+  store <2 x i64> <i64 0, i64 32>, ptr %i.a, align 16
   %i.w = zext <16 x i1> %i.v to <16 x i8>
   %i.x = load <16 x i8>, ptr %i.r, align 1
   %i.y = icmp sgt <16 x i8> %i.x, splat (i8 -65)
-  store <16 x i8> %i.w, ptr %.sroa.326.0..sroa_idx.i, align 8
+  store <16 x i8> %i.w, ptr %.sroa.326.0..sroa_idx.i, align 16
   %i.z = zext <16 x i1> %i.y to <16 x i8>
-  store <16 x i8> %i.z, ptr %.sroa.326.sroa.17.0..sroa.326.0..sroa_idx.sroa_idx.i, align 8
+  store <16 x i8> %i.z, ptr %.sroa.326.sroa.17.0..sroa.326.0..sroa_idx.sroa_idx.i, align 16
   %i.aa = call i8 @_RINvXs3_NtNtCs3oUPovFnLWP_4core5array4iterINtB6_8IntoIterbKj20_ENtNtNtNtBa_4iter6traits8iterator8Iterator4foldhNCINvNtNtB16_8adapters3map8map_foldbhhNCNvXNtNtBa_3str4iterNtB2s_5CharsB10_10advance_by0NCINvXsq_NtB14_5accumhNtB3k_3Sum3sumINtB1Q_3MapBE_B2n_EE0E0ECsiHivYpkJ4Hu_2cc(ptr nonnull align 8 %i.a, i8 0) #29
   %i.ab = zext i8 %i.aa to i64
   %i.ac = sub i64 %.sroa.0.141.i, %i.ab           ; 3 uses

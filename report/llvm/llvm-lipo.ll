@@ -204,15 +204,13 @@ bb.v:                                             ; preds = %bb.u
 
 _ZN4llvm23SmallVectorTemplateBaseINS_6object12OwningBinaryINS1_6BinaryEEELb0EE9push_backEOS4_.exit: ; preds = %bb.t, %bb.v, %.critedge.i.i.i
   %i.cn = phi ptr [ %.pre3.i, %bb.t ], [ %i.cl, %bb.v ], [ %.pre.i, %.critedge.i.i.i ]
-  %.016.i.i.i = phi ptr [ %5, %bb.t ], [ %i.cm, %bb.v ], [ %5, %.critedge.i.i.i ] ; 3 uses
+  %.016.i.i.i = phi ptr [ %5, %bb.t ], [ %i.cm, %bb.v ], [ %5, %.critedge.i.i.i ] ; 2 uses
   %i.co = load i32, ptr %i.c, align 8, !tbaa !32  ; 2 uses
   %i.cp = zext i32 %i.co to i64
   %i.cq = getelementptr inbounds nuw [16 x i8], ptr %i.cn, i64 %i.cp
-  %24 = getelementptr inbounds nuw i8, ptr %.016.i.i.i, i64 8
   %i.cr = load <2 x i64>, ptr %.016.i.i.i, align 8, !tbaa !103
   store <2 x i64> %i.cr, ptr %i.cq, align 8, !tbaa !103
-  store ptr null, ptr %.016.i.i.i, align 8, !tbaa !91
-  store ptr null, ptr %24, align 8, !tbaa !89
+  store <2 x ptr> splat (ptr null), ptr %.016.i.i.i, align 8, !tbaa !103
   %i.cs = add i32 %i.co, 1
   store i32 %i.cs, ptr %i.c, align 8, !tbaa !32
   %i.ct = load i8, ptr %i.f, align 8
@@ -615,19 +613,17 @@ bb.a:
   %i.i = add nsw i64 %.idx.i, -16                 ; 2 uses
   %i.j = lshr exact i64 %i.i, 4
   %i.k = add nuw nsw i64 %i.j, 1
-  %xtraiter = and i64 %i.k, 3                     ; 2 uses
+  %xtraiter = and i64 %i.k, 7                     ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol
 
 .lr.ph.i.i.i.i.i.i.prol:                          ; preds = %.lr.ph.i.i.i.i.i.i.preheader, %.lr.ph.i.i.i.i.i.i.prol
   %.09.i.i.i.i.i.i.prol = phi ptr [ %i.n, %.lr.ph.i.i.i.i.i.i.prol ], [ %i.c, %.lr.ph.i.i.i.i.i.i.preheader ] ; 2 uses
-  %.sroa.04.08.i.i.i.i.i.i.prol = phi ptr [ %i.m, %.lr.ph.i.i.i.i.i.i.prol ], [ %i.d, %.lr.ph.i.i.i.i.i.i.preheader ] ; 4 uses
+  %.sroa.04.08.i.i.i.i.i.i.prol = phi ptr [ %i.m, %.lr.ph.i.i.i.i.i.i.prol ], [ %i.d, %.lr.ph.i.i.i.i.i.i.preheader ] ; 3 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.i.i.i.i.i.i.prol ], [ 0, %.lr.ph.i.i.i.i.i.i.preheader ]
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.prol, i64 8
   %i.l = load <2 x i64>, ptr %.sroa.04.08.i.i.i.i.i.i.prol, align 8, !tbaa !103
   store <2 x i64> %i.l, ptr %.09.i.i.i.i.i.i.prol, align 8, !tbaa !103
-  store ptr null, ptr %.sroa.04.08.i.i.i.i.i.i.prol, align 8, !tbaa !91
-  store ptr null, ptr %2, align 8, !tbaa !89
+  store <2 x ptr> splat (ptr null), ptr %.sroa.04.08.i.i.i.i.i.i.prol, align 8, !tbaa !103
   %i.m = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i.prol, i64 16 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i.prol, i64 16 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
@@ -637,40 +633,52 @@ bb.a:
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.preheader
   %.09.i.i.i.i.i.i.unr = phi ptr [ %i.c, %.lr.ph.i.i.i.i.i.i.preheader ], [ %i.n, %.lr.ph.i.i.i.i.i.i.prol ]
   %.sroa.04.08.i.i.i.i.i.i.unr = phi ptr [ %i.d, %.lr.ph.i.i.i.i.i.i.preheader ], [ %i.m, %.lr.ph.i.i.i.i.i.i.prol ]
-  %i.o = icmp ult i64 %i.i, 48
+  %i.o = icmp ult i64 %i.i, 112
   br i1 %i.o, label %.lr.ph.i.i.preheader, label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i
-  %.09.i.i.i.i.i.i = phi ptr [ %i.aa, %.lr.ph.i.i.i.i.i.i ], [ %.09.i.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.i.prol.loopexit ] ; 5 uses
+  %.09.i.i.i.i.i.i = phi ptr [ %i.aa, %.lr.ph.i.i.i.i.i.i ], [ %.09.i.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.i.prol.loopexit ] ; 9 uses
   %.sroa.04.08.i.i.i.i.i.i = phi ptr [ %i.z, %.lr.ph.i.i.i.i.i.i ], [ %.sroa.04.08.i.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.i.prol.loopexit ] ; 10 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 8
-  %i.q = load <2 x i64>, ptr %.sroa.04.08.i.i.i.i.i.i, align 8, !tbaa !103
-  store <2 x i64> %i.q, ptr %.09.i.i.i.i.i.i, align 8, !tbaa !103
-  store ptr null, ptr %.sroa.04.08.i.i.i.i.i.i, align 8, !tbaa !91
-  store ptr null, ptr %i.p, align 8, !tbaa !89
+  %2 = load <2 x i64>, ptr %.sroa.04.08.i.i.i.i.i.i, align 8, !tbaa !103
+  store <2 x i64> %2, ptr %.09.i.i.i.i.i.i, align 8, !tbaa !103
+  store <2 x ptr> splat (ptr null), ptr %.sroa.04.08.i.i.i.i.i.i, align 8, !tbaa !103
   %3 = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 16 ; 2 uses
-  %i.r = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 16
-  %i.s = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 24
-  %i.t = load <2 x i64>, ptr %3, align 8, !tbaa !103
-  store <2 x i64> %i.t, ptr %i.r, align 8, !tbaa !103
-  store ptr null, ptr %3, align 8, !tbaa !91
-  store ptr null, ptr %i.s, align 8, !tbaa !89
+  %i.p = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 16
+  %i.q = load <2 x i64>, ptr %3, align 8, !tbaa !103
+  store <2 x i64> %i.q, ptr %i.p, align 8, !tbaa !103
+  store <2 x ptr> splat (ptr null), ptr %3, align 8, !tbaa !103
   %4 = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 32 ; 2 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 32
-  %i.v = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 40
-  %i.w = load <2 x i64>, ptr %4, align 8, !tbaa !103
-  store <2 x i64> %i.w, ptr %i.u, align 8, !tbaa !103
-  store ptr null, ptr %4, align 8, !tbaa !91
-  store ptr null, ptr %i.v, align 8, !tbaa !89
-  %i.x = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 48 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 48
-  %i.y = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 56
-  %6 = load <2 x i64>, ptr %i.x, align 8, !tbaa !103
+  %5 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 32
+  %6 = load <2 x i64>, ptr %4, align 8, !tbaa !103
   store <2 x i64> %6, ptr %5, align 8, !tbaa !103
-  store ptr null, ptr %i.x, align 8, !tbaa !91
-  store ptr null, ptr %i.y, align 8, !tbaa !89
-  %i.z = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 64 ; 2 uses
-  %i.aa = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 64
+  store <2 x ptr> splat (ptr null), ptr %4, align 8, !tbaa !103
+  %i.r = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 48 ; 2 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 48
+  %i.t = load <2 x i64>, ptr %i.r, align 8, !tbaa !103
+  store <2 x i64> %i.t, ptr %i.s, align 8, !tbaa !103
+  store <2 x ptr> splat (ptr null), ptr %i.r, align 8, !tbaa !103
+  %7 = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 64 ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 64
+  %9 = load <2 x i64>, ptr %7, align 8, !tbaa !103
+  store <2 x i64> %9, ptr %8, align 8, !tbaa !103
+  store <2 x ptr> splat (ptr null), ptr %7, align 8, !tbaa !103
+  %i.u = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 80 ; 2 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 80
+  %i.w = load <2 x i64>, ptr %i.u, align 8, !tbaa !103
+  store <2 x i64> %i.w, ptr %i.v, align 8, !tbaa !103
+  store <2 x ptr> splat (ptr null), ptr %i.u, align 8, !tbaa !103
+  %10 = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 96 ; 2 uses
+  %i.x = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 96
+  %11 = load <2 x i64>, ptr %10, align 8, !tbaa !103
+  store <2 x i64> %11, ptr %i.x, align 8, !tbaa !103
+  store <2 x ptr> splat (ptr null), ptr %10, align 8, !tbaa !103
+  %i.y = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 112 ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 112
+  %13 = load <2 x i64>, ptr %i.y, align 8, !tbaa !103
+  store <2 x i64> %13, ptr %12, align 8, !tbaa !103
+  store <2 x ptr> splat (ptr null), ptr %i.y, align 8, !tbaa !103
+  %i.z = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 128 ; 2 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 128
   %.not.i.i.i.i.i.i.3 = icmp eq ptr %i.z, %i.h
   br i1 %.not.i.i.i.i.i.i.3, label %.lr.ph.i.i.preheader, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !585
 

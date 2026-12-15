@@ -204,17 +204,15 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   store i64 0, ptr %i.c, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i64 1, ptr %1, align 8, !tbaa !86
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 0, ptr %i.h, align 8, !tbaa !22
+  store <2 x i64> <i64 0, i64 1>, ptr %i.h, align 8, !tbaa !86
   br label %bb.i
 
 bb.e:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.j = load i64, ptr %i.i, align 8, !tbaa !22
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
-  %i.l = load i64, ptr %i.k, align 8, !tbaa !86   ; 2 uses
+  %i.l = load i64, ptr %i.k, align 8, !tbaa !87   ; 2 uses
   %i.m = add i64 %i.l, -1
   %.not27 = icmp ult i64 %i.j, %i.m
   br i1 %.not27, label %bb.i, label %bb.f
@@ -238,10 +236,10 @@ bb.g:                                             ; preds = %bb.f
   unreachable
 
 bb.h:                                             ; preds = %bb.f
-  %i.u = load i64, ptr %i.k, align 8, !tbaa !86
+  %i.u = load i64, ptr %i.k, align 8, !tbaa !87
   %i.v = getelementptr inbounds nuw [8 x i8], ptr %i.p, i64 %i.u
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.v, i8 0, i64 64, i1 false)
-  store i64 %i.n, ptr %i.k, align 8, !tbaa !86
+  store i64 %i.n, ptr %i.k, align 8, !tbaa !87
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.e, %bb.h, %bb.d
@@ -309,7 +307,7 @@ bb.a:
   %i.c = add nsw i32 %i.b, 1
   store i32 %i.c, ptr %1, align 8, !tbaa !58
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
-  %i.e = load i32, ptr %i.d, align 4, !tbaa !87   ; 2 uses
+  %i.e = load i32, ptr %i.d, align 4, !tbaa !88   ; 2 uses
   %.not = icmp eq i32 %i.e, 0
   br i1 %.not, label %bb.b, label %yara_yyget_lineno.exit
 
@@ -336,7 +334,7 @@ yara_yyget_lineno.exit:                           ; preds = %bb.d, %bb.c, %bb.b,
   %.0.i.sink = phi i32 [ %i.e, %bb.a ], [ %i.m, %bb.d ], [ 0, %bb.b ], [ 0, %bb.c ]
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 12
   store i32 %.0.i.sink, ptr %i.n, align 4, !tbaa !59
-  store i32 0, ptr %i.d, align 4, !tbaa !87
+  store i32 0, ptr %i.d, align 4, !tbaa !88
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 552
   %i.p = load i32, ptr %i.o, align 8, !tbaa !60   ; 2 uses
   %i.q = icmp sgt i32 %i.p, 0
@@ -358,7 +356,7 @@ bb.f:                                             ; preds = %yara_yyget_lineno.e
 bb.g:                                             ; preds = %bb.f
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 692
   %i.x = tail call i64 @cli_strlcpy(ptr noundef nonnull %i.w, ptr noundef nonnull %2, i64 noundef 256) #30 ; 0 uses
-  store i32 11, ptr %i.v, align 8, !tbaa !88
+  store i32 11, ptr %i.v, align 8, !tbaa !89
   %.not30 = icmp eq ptr %.0, null
   %i.y = select i1 %.not30, ptr @.str.25, ptr %.0
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 12
@@ -369,7 +367,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.f
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.ac = load i32, ptr %i.ab, align 8, !tbaa !54
-  store i32 %i.ac, ptr %i.v, align 8, !tbaa !88
+  store i32 %i.ac, ptr %i.v, align 8, !tbaa !89
   %i.ad = call ptr @yr_compiler_get_error_message(ptr noundef nonnull %1, ptr noundef nonnull %i.a, i32 noundef 512) #30 ; 0 uses
   %.not29 = icmp eq ptr %.0, null
   %i.ae = select i1 %.not29, ptr @.str.27, ptr %.0
@@ -772,7 +770,8 @@ attributes #35 = { nounwind returns_twice }
 !83 = !{!"llvm.loop.isvectorized", i32 1}
 !84 = !{!"llvm.loop.unroll.runtime.disable"}
 !85 = !{!"branch_weights", i32 4, i32 28}
-!86 = !{!17, !11, i64 32}
-!87 = !{!49, !5, i64 4}
-!88 = !{!49, !5, i64 8}
+!86 = !{!11, !11, i64 0}
+!87 = !{!17, !11, i64 32}
+!88 = !{!49, !5, i64 4}
+!89 = !{!49, !5, i64 8}
 end_hunk_1

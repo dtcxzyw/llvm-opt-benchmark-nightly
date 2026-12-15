@@ -205,7 +205,7 @@ bb.a:
   %i.b = alloca [80 x i8], align 16               ; 5 uses
   %i.c = alloca [80 x i8], align 16               ; 5 uses
   %i.d = alloca [80 x i8], align 16               ; 5 uses
-  %i.e = alloca [5 x i64], align 16               ; 8 uses
+  %i.e = alloca [5 x i64], align 16               ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #24
   %i.f = or i32 %2, %1
   %or.cond.not = icmp sgt i32 %i.f, -1
@@ -214,7 +214,9 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 4 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !17   ; 4 uses
-  store <4 x i64> splat (i64 1), ptr %i.e, align 16, !tbaa !26
+  store <2 x i64> splat (i64 1), ptr %i.e, align 16, !tbaa !26
+  %3 = getelementptr inbounds nuw i8, ptr %i.e, i64 16
+  store <2 x i64> splat (i64 1), ptr %3, align 16, !tbaa !26
   %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   store i64 1, ptr %i.i, align 16, !tbaa !26
   %i.j = zext nneg i32 %2 to i64
@@ -617,7 +619,7 @@ bb.a:
   %i.b = alloca [10 x i32], align 16              ; 59 uses
   %2 = alloca [10 x %struct.lval], align 16       ; 219 uses
   %i.c = alloca [10 x i8], align 1                ; 90 uses
-  %i.d = alloca [5 x i64], align 16               ; 8 uses
+  %i.d = alloca [5 x i64], align 16               ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #24
@@ -1020,7 +1022,9 @@ bb.cr:                                            ; preds = %bb.cq
 
 bb.cs:                                            ; preds = %bb.cq
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #24
-  store <4 x i64> splat (i64 1), ptr %i.d, align 16
+  store <2 x i64> splat (i64 1), ptr %i.d, align 16
+  %3 = getelementptr inbounds nuw i8, ptr %i.d, i64 16
+  store <2 x i64> splat (i64 1), ptr %3, align 16
   %i.aau = getelementptr inbounds nuw i8, ptr %i.d, i64 32
   store i64 1, ptr %i.aau, align 16
   %i.aav = getelementptr inbounds nuw i8, ptr %2, i64 384

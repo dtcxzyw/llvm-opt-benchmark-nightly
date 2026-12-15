@@ -202,7 +202,7 @@ _RINvNtNtNtNtCs3oUPovFnLWP_4core5slice4sort6shared9smallsort11insert_tailNtNtCse
 define hidden void @_RINvNtNtNtNtCs3oUPovFnLWP_4core5slice4sort6shared9smallsort31small_sort_general_with_scratchNtNtCse52LceO7DeS_12typst_macros4elem5FieldNCINvMNtCs1xwejQucwHj_5alloc5sliceSB1s_11sort_by_keybNCNvB1u_5parses_0E0EB1w_(ptr align 8 %0, i64 %1, ptr align 8 %2, i64 %3, ptr align 8 %4) unnamed_addr #2 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [920 x i8], align 8               ; 6 uses
-  %i.b = alloca [32 x i8], align 8                ; 7 uses
+  %i.b = alloca [32 x i8], align 16               ; 6 uses
   %i.c = icmp ult i64 %1, 2
   br i1 %i.c, label %_RINvNtNtNtNtCs3oUPovFnLWP_4core5slice4sort6shared9smallsort19bidirectional_mergeNtNtCse52LceO7DeS_12typst_macros4elem5FieldNCINvMNtCs1xwejQucwHj_5alloc5sliceSB1g_11sort_by_keybNCNvB1i_5parses_0E0EB1k_.exit, label %bb.b
 
@@ -298,11 +298,9 @@ bb.f:                                             ; preds = %bb.c
 
 bb.g:                                             ; preds = %bb.e, %bb.f
   %.sroa.0.0 = phi i64 [ 4, %bb.e ], [ 1, %bb.f ] ; 2 uses
-  store i64 0, ptr %i.b, align 8
-  %.sroa.223.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 2, ptr %.sroa.223.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 2>, ptr %i.b, align 16
   %.sroa.324.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i64 0, ptr %.sroa.324.0..sroa_idx, align 8
+  store i64 0, ptr %.sroa.324.0..sroa_idx, align 16
   %.sroa.425.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store i64 %i.f, ptr %.sroa.425.0..sroa_idx, align 8
   %i.bp = sub nuw i64 %1, %i.f

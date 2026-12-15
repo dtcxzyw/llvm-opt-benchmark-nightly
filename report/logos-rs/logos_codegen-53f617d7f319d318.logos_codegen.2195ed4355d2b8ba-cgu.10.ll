@@ -204,18 +204,16 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 4 uses
   %i.c = alloca [24 x i8], align 8                ; 5 uses
   %i.d = alloca [24 x i8], align 8                ; 4 uses
-  %i.e = alloca [24 x i8], align 8                ; 5 uses
+  %i.e = alloca [24 x i8], align 16               ; 4 uses
   %i.f = alloca [24 x i8], align 8                ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8
   %.not = icmp eq ptr %i.h, null
   %. = select i1 %.not, ptr null, ptr %i.g
-  store i64 0, ptr %i.e, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> <i64 0, i64 1>, ptr %i.e, align 16
   %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 0, ptr %i.i, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 8 dereferenceable(24) %i.e, i64 24, i1 false)
+  store i64 0, ptr %i.i, align 16
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 16 dereferenceable(24) %i.e, i64 24, i1 false)
   call void @_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters6cloned6ClonedINtNtNtB5_5slice4iter4IterINtNtNtB5_3ops5range14RangeInclusivehEEEE6map_orTjIBw_jEENvYBJ_NtNtNtBQ_6traits8iterator8Iterator9size_hintECs2SM5xCHwwDm_13logos_codegen(ptr nonnull sret([24 x i8]) align 8 %i.f, ptr align 8 %., ptr nonnull align 8 %i.a) #25
   %i.j = load i64, ptr %i.f, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 8

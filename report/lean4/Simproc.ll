@@ -204,17 +204,15 @@ bb.bj:                                            ; preds = %bb.bi
   br label %lean_del_object.exit
 
 lean_del_object.exit:                             ; preds = %bb.bi, %bb.bj
-  %i.cb = tail call ptr @lean_alloc_object(i64 noundef 40) #4 ; 5 uses
+  %i.cb = tail call ptr @lean_alloc_object(i64 noundef 40) #4 ; 4 uses
   store i32 1, ptr %i.cb, align 4, !tbaa !16
   %i.cc = getelementptr inbounds nuw i8, ptr %i.cb, i64 4 ; 2 uses
   %i.cd = load i32, ptr %i.cc, align 4
   %i.ce = and i32 %i.cd, 65535
   %i.cf = or disjoint i32 %i.ce, -167772160
   store i32 %i.cf, ptr %i.cc, align 4
-  %5 = getelementptr inbounds nuw i8, ptr %i.cb, i64 8
-  store i64 0, ptr %5, align 8, !tbaa !19
-  %i.cg = getelementptr inbounds nuw i8, ptr %i.cb, i64 16
-  store i64 2, ptr %i.cg, align 8, !tbaa !19
+  %i.cg = getelementptr inbounds nuw i8, ptr %i.cb, i64 8
+  store <2 x i64> <i64 0, i64 2>, ptr %i.cg, align 8, !tbaa !19
   %.val.i.i232 = load i32, ptr %i.v, align 4, !tbaa !16 ; 3 uses
   %i.ch = icmp sgt i32 %.val.i.i232, 0
   br i1 %i.ch, label %bb.bk, label %bb.bl, !prof !12

@@ -202,8 +202,8 @@ declare void @X11_SetHitTestCursor(i32 noundef) local_unnamed_addr #4
 ; Function Attrs: nounwind uwtable
 define hidden noundef zeroext i1 @X11_TriggerHitTestAction(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef captures(none) %1, float noundef %2, float noundef %3) local_unnamed_addr #2 {
 bb.a:
-  %4 = alloca %union._XEvent, align 8             ; 12 uses
-  %5 = alloca %union._XEvent, align 8             ; 12 uses
+  %4 = alloca %union._XEvent, align 8             ; 11 uses
+  %5 = alloca %union._XEvent, align 8             ; 11 uses
   %i.a = load ptr, ptr %1, align 8                ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 352
   %i.c = load ptr, ptr %i.b, align 8
@@ -266,12 +266,10 @@ bb.d:                                             ; preds = %bb.c
   %i.af = sext i32 %i.ae to i64
   %i.ag = sext i32 %i.e to i64
   %i.ah = add nsw i64 %i.af, %i.ag
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 64
-  store i64 %i.ah, ptr %6, align 8
-  %i.ai = getelementptr inbounds nuw i8, ptr %5, i64 72
-  store i64 8, ptr %i.ai, align 8
-  %i.aj = getelementptr inbounds nuw i8, ptr %5, i64 80
-  store i64 1, ptr %i.aj, align 8
+  %i.ai = getelementptr inbounds nuw i8, ptr %5, i64 64
+  store i64 %i.ah, ptr %i.ai, align 8
+  %i.aj = getelementptr inbounds nuw i8, ptr %5, i64 72
+  store <2 x i64> <i64 8, i64 1>, ptr %i.aj, align 8
   %i.ak = getelementptr inbounds nuw i8, ptr %5, i64 88
   store i64 0, ptr %i.ak, align 8
   %i.al = load ptr, ptr @X11_XSendEvent, align 8
@@ -343,12 +341,10 @@ bb.g:                                             ; preds = %bb.f
   %i.cb = getelementptr inbounds nuw i8, ptr %4, i64 64
   store i64 %i.ca, ptr %i.cb, align 8
   %i.cc = zext nneg i32 %i.bc to i64
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 72
-  store i64 %i.cc, ptr %7, align 8
-  %i.cd = getelementptr inbounds nuw i8, ptr %4, i64 80
-  store i64 1, ptr %i.cd, align 8
-  %i.ce = getelementptr inbounds nuw i8, ptr %4, i64 88
-  store i64 0, ptr %i.ce, align 8
+  %i.cd = getelementptr inbounds nuw i8, ptr %4, i64 72
+  store i64 %i.cc, ptr %i.cd, align 8
+  %i.ce = getelementptr inbounds nuw i8, ptr %4, i64 80
+  store <2 x i64> <i64 1, i64 0>, ptr %i.ce, align 8
   %i.cf = load ptr, ptr @X11_XSendEvent, align 8
   %i.cg = getelementptr inbounds nuw i8, ptr %i.be, i64 232
   %i.ch = load ptr, ptr %i.cg, align 8
@@ -375,7 +371,7 @@ bb.h:                                             ; preds = %InitiateWindowResiz
 ; Function Attrs: nounwind uwtable
 define internal fastcc void @DispatchWindowMove(ptr nofree readonly captures(none) %.1664.val, ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #2 {
 bb.a:
-  %2 = alloca %union._XEvent, align 8             ; 12 uses
+  %2 = alloca %union._XEvent, align 8             ; 11 uses
   %i.a = load ptr, ptr %0, align 8                ; 2 uses
   %i.b = load ptr, ptr %.1664.val, align 8        ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #13
@@ -409,12 +405,10 @@ bb.a:
   %i.y = load i32, ptr %i.x, align 4
   %i.z = sext i32 %i.y to i64
   %i.aa = add nsw i64 %i.z, %i.w
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 64
-  store i64 %i.aa, ptr %3, align 8
-  %i.ab = getelementptr inbounds nuw i8, ptr %2, i64 72
-  store i64 8, ptr %i.ab, align 8
-  %i.ac = getelementptr inbounds nuw i8, ptr %2, i64 80
-  store i64 1, ptr %i.ac, align 8
+  %i.ab = getelementptr inbounds nuw i8, ptr %2, i64 64
+  store i64 %i.aa, ptr %i.ab, align 8
+  %i.ac = getelementptr inbounds nuw i8, ptr %2, i64 72
+  store <2 x i64> <i64 8, i64 1>, ptr %i.ac, align 8
   %i.ad = getelementptr inbounds nuw i8, ptr %2, i64 88
   store i64 0, ptr %i.ad, align 8
   %i.ae = load ptr, ptr @X11_XSendEvent, align 8

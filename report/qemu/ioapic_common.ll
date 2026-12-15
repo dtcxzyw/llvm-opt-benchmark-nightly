@@ -99,25 +99,37 @@ bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
 ; Function Attrs: nounwind sspstrong uwtable
 define dso_local void @ioapic_reset_common(ptr noundef %0) local_unnamed_addr #1 {
 bb.a:
-  %i.a = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 88, ptr noundef nonnull @__func__.IOAPIC_COMMON) #4 ; 9 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 1088
-  store i8 0, ptr %i.b, align 16
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 1089
-  store i8 0, ptr %i.c, align 1
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 1092
-  store i32 0, ptr %i.d, align 4
-  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 1096
-  store <4 x i64> splat (i64 65536), ptr %i.e, align 8
-  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 1128
-  store <4 x i64> splat (i64 65536), ptr %i.f, align 8
-  %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 1160
-  store <4 x i64> splat (i64 65536), ptr %i.g, align 8
-  %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 1192
-  store <4 x i64> splat (i64 65536), ptr %i.h, align 8
-  %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 1224
-  store <4 x i64> splat (i64 65536), ptr %i.i, align 8
-  %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 1256
-  store <4 x i64> splat (i64 65536), ptr %i.j, align 8
+  %i.a = tail call ptr @object_dynamic_cast_assert(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @.str.1, i32 noundef 88, ptr noundef nonnull @__func__.IOAPIC_COMMON) #4 ; 15 uses
+  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 1088
+  store i8 0, ptr %1, align 16
+  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 1089
+  store i8 0, ptr %2, align 1
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 1092
+  store i32 0, ptr %3, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 1096
+  store <2 x i64> splat (i64 65536), ptr %4, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 1112
+  store <2 x i64> splat (i64 65536), ptr %5, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 1128
+  store <2 x i64> splat (i64 65536), ptr %6, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 1144
+  store <2 x i64> splat (i64 65536), ptr %i.b, align 8
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 1160
+  store <2 x i64> splat (i64 65536), ptr %i.c, align 8
+  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 1176
+  store <2 x i64> splat (i64 65536), ptr %i.d, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 1192
+  store <2 x i64> splat (i64 65536), ptr %i.e, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 1208
+  store <2 x i64> splat (i64 65536), ptr %i.f, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 1224
+  store <2 x i64> splat (i64 65536), ptr %i.g, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 1240
+  store <2 x i64> splat (i64 65536), ptr %i.h, align 8
+  %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 1256
+  store <2 x i64> splat (i64 65536), ptr %i.i, align 8
+  %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 1272
+  store <2 x i64> splat (i64 65536), ptr %i.j, align 8
   ret void
 }
 

@@ -202,11 +202,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i: ; pr
 .noexc66:                                         ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(36) %i.cc, ptr noundef nonnull align 1 dereferenceable(36) %i.bo, i64 36, i1 false)
   call void @_ZdlPvm(ptr noundef nonnull %i.bo, i64 noundef 36) #20
-  %25 = add nuw i64 %.0.i, 1
+  %.sroa.8.16.vec.insert = insertelement <2 x i64> <i64 35, i64 poison>, i64 %.0.i, i64 1
   br label %_ZN11struct_pack6detail6resizeIcEEvRNSt7__cxx1112basic_stringIT_St11char_traitsIS4_ESaIS4_EEEm.exit.i
 
 _ZN11struct_pack6detail6resizeIcEEvRNSt7__cxx1112basic_stringIT_St11char_traitsIS4_ESaIS4_EEEm.exit.i: ; preds = %_ZN11struct_pack6detail26get_serialize_runtime_infoILm0EJ6personEEENS_21serialize_buffer_sizeEDpRKT0_.exit.i, %.noexc66
-  %.sroa.10.0 = phi i64 [ %25, %.noexc66 ], [ 36, %_ZN11struct_pack6detail26get_serialize_runtime_infoILm0EJ6personEEENS_21serialize_buffer_sizeEDpRKT0_.exit.i ]
+  %.sroa.8.0 = phi <2 x i64> [ %.sroa.8.16.vec.insert, %.noexc66 ], [ splat (i64 35), %_ZN11struct_pack6detail26get_serialize_runtime_infoILm0EJ6personEEENS_21serialize_buffer_sizeEDpRKT0_.exit.i ]
   %i.cd = phi ptr [ %i.cc, %.noexc66 ], [ %i.bo, %_ZN11struct_pack6detail26get_serialize_runtime_infoILm0EJ6personEEENS_21serialize_buffer_sizeEDpRKT0_.exit.i ] ; 8 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 %i.bx
   store i8 0, ptr %i.ce, align 1, !tbaa !18
@@ -273,7 +273,9 @@ _ZN11struct_pack6detail6packerINS0_13memory_writerE6personLb0EE13serialize_oneIL
   br label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i67
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i67: ; preds = %bb.v, %_ZN11struct_pack6detail6packerINS0_13memory_writerE6personLb0EE13serialize_oneILm2ELm18446744073709551615ELm0ES3_EEvRKT2_.exit.i.i
-  call void @_ZdlPvm(ptr noundef nonnull %i.cd, i64 noundef %.sroa.10.0) #20
+  %.sroa.8.16.vec.extract = extractelement <2 x i64> %.sroa.8.0, i64 1
+  %25 = add i64 %.sroa.8.16.vec.extract, 1
+  call void @_ZdlPvm(ptr noundef nonnull %i.cd, i64 noundef %25) #20
   %i.cx = load i64, ptr %i.c, align 8, !tbaa !17, !noalias !140 ; 11 uses
   %i.cy = icmp ult i64 %i.cx, 256
   br i1 %i.cy, label %bb.aa, label %bb.ab, !prof !22

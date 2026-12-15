@@ -202,9 +202,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a, %bb.b
   %.sink = phi i64 [ %i.i, %bb.b ], [ 0, %bb.a ]
-  store i64 0, ptr %0, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> <i64 0, i64 1>, ptr %0, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sink, ptr %i.j, align 8
   ret void
@@ -265,9 +263,7 @@ bb.a:
   %i.h = sub nuw i64 %i.f, %i.g
   %i.i = lshr exact i64 %i.h, 4
   %.sink = select i1 %.not, i64 %i.i, i64 0
-  store i64 0, ptr %0, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> <i64 0, i64 1>, ptr %0, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sink, ptr %i.j, align 8
   ret void
@@ -301,9 +297,7 @@ bb.a:
   %i.g = ptrtoint ptr %.val to i64
   %i.h = sub nuw i64 %i.f, %i.g
   %.sink = select i1 %i.d, i64 0, i64 %i.h
-  store i64 0, ptr %0, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> <i64 0, i64 1>, ptr %0, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sink, ptr %i.i, align 8
   ret void
@@ -362,9 +356,7 @@ bb.a:
   %i.g = ptrtoint ptr %.val to i64
   %i.h = sub nuw i64 %i.f, %i.g
   %.sink = select i1 %i.d, i64 0, i64 %i.h
-  store i64 0, ptr %0, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> <i64 0, i64 1>, ptr %0, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sink, ptr %i.i, align 8
   ret void

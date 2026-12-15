@@ -204,13 +204,12 @@ bb.bw:                                            ; preds = %.loopexit260
 
 bb.bx:                                            ; preds = %bb.bw, %.loopexit260
   %i.mb = getelementptr inbounds nuw i8, ptr %i.ab, i64 1104 ; 3 uses
-  store i64 1, ptr %i.mb, align 16, !tbaa !212
-  %i.mc = getelementptr inbounds nuw i8, ptr %i.ab, i64 1112 ; 3 uses
-  store i64 1, ptr %i.mc, align 8, !tbaa !213
+  %i.mc = getelementptr inbounds nuw i8, ptr %i.ab, i64 1112 ; 2 uses
+  store <2 x i64> splat (i64 1), ptr %i.mb, align 16, !tbaa !114
   %i.md = getelementptr inbounds nuw i8, ptr %i.ab, i64 1120 ; 3 uses
   %i.me = getelementptr inbounds nuw i8, ptr %i.ab, i64 1128 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 32 dereferenceable(16) %i.md, i8 -1, i64 16, i1 false), !tbaa !114
-  %i.mf = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @mca_btl_base_modules_initialized, i64 56), align 8, !tbaa !214 ; 4 uses
+  %i.mf = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @mca_btl_base_modules_initialized, i64 56), align 8, !tbaa !212 ; 4 uses
   %i.mg = icmp ugt i64 %i.mf, 255
   br i1 %i.mg, label %.loopexit, label %bb.by
 
@@ -256,19 +255,19 @@ bb.cb:                                            ; preds = %bb.ca, %.lr.ph.i219
   br i1 %.not43.i, label %bb.cc, label %.loopexit
 
 bb.cc:                                            ; preds = %bb.cb
-  %i.na = load i64, ptr %i.mb, align 16, !tbaa !212
+  %i.na = load i64, ptr %i.mb, align 16, !tbaa !213
   %i.nb = load ptr, ptr %i.mi, align 8, !tbaa !115 ; 2 uses
   %i.nc = getelementptr inbounds nuw [8 x i8], ptr %i.nb, i64 %.0392.i
   %i.nd = load ptr, ptr %i.nc, align 8, !tbaa !117 ; 4 uses
   %i.ne = getelementptr inbounds nuw i8, ptr %i.nd, i64 40
-  %i.nf = load i64, ptr %i.ne, align 8, !tbaa !215
+  %i.nf = load i64, ptr %i.ne, align 8, !tbaa !214
   %i.ng = call noundef i64 @llvm.umax.i64(i64 %i.na, i64 %i.nf)
-  store i64 %i.ng, ptr %i.mb, align 16, !tbaa !212
-  %i.nh = load i64, ptr %i.mc, align 8, !tbaa !213
+  store i64 %i.ng, ptr %i.mb, align 16, !tbaa !213
+  %i.nh = load i64, ptr %i.mc, align 8, !tbaa !215
   %i.ni = getelementptr inbounds nuw i8, ptr %i.nd, i64 56
   %i.nj = load i64, ptr %i.ni, align 8, !tbaa !216
   %i.nk = call noundef i64 @llvm.umax.i64(i64 %i.nh, i64 %i.nj)
-  store i64 %i.nk, ptr %i.mc, align 8, !tbaa !213
+  store i64 %i.nk, ptr %i.mc, align 8, !tbaa !215
   %i.nl = load i64, ptr %i.md, align 32, !tbaa !217
   %i.nm = getelementptr inbounds nuw i8, ptr %i.nd, i64 32
   %i.nn = load i64, ptr %i.nm, align 8, !tbaa !218
@@ -671,10 +670,10 @@ begin_hunk_1_@llvm.assume
 !209 = !{!208, !63, i64 8}
 !210 = !{!66, !13, i64 256}
 !211 = !{!104, !10, i64 1136}
-!212 = !{!104, !21, i64 1104}
-!213 = !{!104, !21, i64 1112}
-!214 = !{!30, !21, i64 56}
-!215 = !{!118, !21, i64 40}
+!212 = !{!30, !21, i64 56}
+!213 = !{!104, !21, i64 1104}
+!214 = !{!118, !21, i64 40}
+!215 = !{!104, !21, i64 1112}
 !216 = !{!118, !21, i64 56}
 !217 = !{!104, !21, i64 1120}
 !218 = !{!118, !21, i64 32}

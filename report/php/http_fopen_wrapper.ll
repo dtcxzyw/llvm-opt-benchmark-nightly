@@ -202,14 +202,12 @@ bb.mo:                                            ; preds = %bb.mn
   br label %zend_string_release_ex.exit
 
 zend_string_release_ex.exit:                      ; preds = %bb.mm, %bb.mn, %bb.mo
-  %i.asd = call noalias ptr @_emalloc_32() #18    ; 7 uses
+  %i.asd = call noalias ptr @_emalloc_32() #18    ; 6 uses
   store i32 1, ptr %i.asd, align 4, !tbaa !15
-  %16 = getelementptr inbounds nuw i8, ptr %i.asd, i64 4
-  store i32 22, ptr %16, align 4, !tbaa !13
-  %i.ase = getelementptr inbounds nuw i8, ptr %i.asd, i64 8
-  store i64 0, ptr %i.ase, align 8, !tbaa !95
-  %i.asf = getelementptr inbounds nuw i8, ptr %i.asd, i64 16
-  store i64 1, ptr %i.asf, align 8, !tbaa !20
+  %i.ase = getelementptr inbounds nuw i8, ptr %i.asd, i64 4
+  store i32 22, ptr %i.ase, align 4, !tbaa !13
+  %i.asf = getelementptr inbounds nuw i8, ptr %i.asd, i64 8
+  store <2 x i64> <i64 0, i64 1>, ptr %i.asf, align 8, !tbaa !37
   %i.asg = getelementptr inbounds nuw i8, ptr %i.asd, i64 24 ; 2 uses
   store i8 47, ptr %i.asg, align 8
   %i.ash = getelementptr inbounds nuw i8, ptr %i.asd, i64 25

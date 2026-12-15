@@ -205,7 +205,7 @@ bb.a:
   %i.b = alloca [8 x i8], align 8                 ; 7 uses
   %.sroa.12.i.i.i = alloca [16 x i8], align 8     ; 4 uses
   %i.c = alloca [16 x i8], align 8                ; 7 uses
-  %i.d = alloca [40 x i8], align 8                ; 8 uses
+  %i.d = alloca [40 x i8], align 8                ; 7 uses
   %i.e = alloca [24 x i8], align 8                ; 6 uses
   %i.f = alloca [24 x i8], align 8                ; 6 uses
   %i.g = alloca [8 x i8], align 4                 ; 6 uses
@@ -293,9 +293,7 @@ bb.f:                                             ; preds = %bb.d
   %.sroa.4.0..sroa_idx96 = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   store i64 %i.o, ptr %.sroa.4.0..sroa_idx96, align 8, !alias.scope !1792, !noalias !1790
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 2, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !1792, !noalias !1790
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  store i64 0, ptr %.sroa.6.0..sroa_idx, align 8, !alias.scope !1792, !noalias !1790
+  store <2 x i64> <i64 2, i64 0>, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !1792, !noalias !1790
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 32
   store ptr %i.m, ptr %.sroa.7.0..sroa_idx, align 8, !alias.scope !1792, !noalias !1790
   invoke void @_RNvXNtNtCscdodAO9FK5_5alloc3vec11spec_extendINtB4_3VecNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe4word5MergeEINtB2_10SpecExtendBQ_INtNtNtNtCs4NRVxsYgnAr_4core4iter8adapters10filter_map9FilterMapINtNtB2b_9enumerate9EnumerateINtNtNtB2f_5slice4iter7WindowsNtBS_6SymbolEENCNvMs3_BS_NtBS_4Word9merge_all0EE11spec_extendBY_(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.l, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(40) %i.d)
@@ -698,7 +696,7 @@ bb.o:                                             ; preds = %bb.n
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.7, i8 0, i64 48, i1 false)
   call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #34, !noalias !1952
-  %i.av = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 24, 81) 80, i64 noundef 8) #34, !noalias !1952 ; 19 uses
+  %i.av = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 24, 81) 80, i64 noundef 8) #34, !noalias !1952 ; 18 uses
   %i.aw = icmp eq ptr %i.av, null
   br i1 %i.aw, label %bb.p, label %bb.r, !prof !27
 
@@ -720,9 +718,7 @@ bb.q:                                             ; preds = %bb.p
           to label %bb.j unwind label %bb.az
 
 bb.r:                                             ; preds = %bb.o
-  store i64 1, ptr %i.av, align 8
-  %.sroa.4.0..sroa_idx80 = getelementptr inbounds nuw i8, ptr %i.av, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx80, align 8
+  store <2 x i64> splat (i64 1), ptr %i.av, align 8
   %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.av, i64 16
   store i64 0, ptr %.sroa.5.0..sroa_idx.a, align 8
   %.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.av, i64 24
@@ -735,7 +731,7 @@ bb.r:                                             ; preds = %bb.o
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.9)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.9, i8 0, i64 32, i1 false)
   call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #34, !noalias !1953
-  %i.ay = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 24, 81) 80, i64 noundef 8) #34, !noalias !1953 ; 21 uses
+  %i.ay = call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 24, 81) 80, i64 noundef 8) #34, !noalias !1953 ; 20 uses
   %i.az = icmp eq ptr %i.ay, null
   br i1 %i.az, label %bb.s, label %bb.u, !prof !27
 
@@ -752,9 +748,7 @@ bb.t:                                             ; preds = %bb.s
   br label %.thread
 
 bb.u:                                             ; preds = %bb.r
-  store i64 1, ptr %i.ay, align 8
-  %.sroa.482.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ay, i64 8
-  store i64 1, ptr %.sroa.482.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.ay, align 8
   %.sroa.583.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.ay, i64 16
   store i64 0, ptr %.sroa.583.0..sroa_idx.a, align 8
   %.sroa.684.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.ay, i64 24
@@ -1050,7 +1044,7 @@ bb.a:
   %.sroa.9.i.i121 = alloca [16 x i8], align 8     ; 4 uses
   %.sroa.9.i.i96 = alloca [16 x i8], align 8      ; 4 uses
   %.sroa.9.i.i = alloca [16 x i8], align 8        ; 4 uses
-  %i.b = alloca [56 x i8], align 8                ; 8 uses
+  %i.b = alloca [56 x i8], align 16               ; 7 uses
   %i.c = alloca [24 x i8], align 8                ; 5 uses
   %i.d = alloca [32 x i8], align 8                ; 5 uses
   %i.e = alloca [32 x i8], align 8                ; 5 uses
@@ -1323,7 +1317,6 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecINtNtBG_
   br i1 %i.cc, label %._crit_edge423, label %.lr.ph422
 
 .lr.ph422:                                        ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecINtNtBG_2rc2RcINtNtB4_4cell7RefCellNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7lattice4NodeEEEEB1O_.exit
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.cd = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.ce = getelementptr inbounds nuw i8, ptr %1, i64 56
@@ -1381,9 +1374,8 @@ bb.z:                                             ; preds = %bb.y
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.4.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(32) %i.n, i64 32, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n)
-  store i64 1, ptr %i.b, align 8
-  store i64 1, ptr %3, align 8
-  store i64 0, ptr %i.cd, align 8
+  store <2 x i64> splat (i64 1), ptr %i.b, align 16
+  store i64 0, ptr %i.cd, align 16
   call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #34, !noalias !2078
   %i.cq = call noundef align 8 dereferenceable_or_null(56) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 24, 81) 56, i64 noundef 8) #34, !noalias !2078 ; 5 uses
   %i.cr = icmp eq ptr %i.cq, null
@@ -1416,7 +1408,7 @@ bb.ae:                                            ; preds = %bb.cz, %bb.cf, %bb.
   unreachable
 
 bb.af:                                            ; preds = %bb.z
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.cq, ptr noundef nonnull align 8 dereferenceable(56) %i.b, i64 56, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.cq, ptr noundef nonnull align 16 dereferenceable(56) %i.b, i64 56, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   store ptr %i.cq, ptr %i.o, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
@@ -1819,7 +1811,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.10)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10, i8 0, i64 16, i1 false)
   tail call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #34, !noalias !2169
-  %i.h = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 24, 81) 80, i64 noundef 8) #34, !noalias !2169 ; 29 uses
+  %i.h = tail call noundef align 8 dereferenceable_or_null(80) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef range(i64 24, 81) 80, i64 noundef 8) #34, !noalias !2169 ; 28 uses
   %i.i = icmp eq ptr %i.h, null
   br i1 %i.i, label %.noexc, label %_RNvMNtCscdodAO9FK5_5alloc5boxedINtB2_3BoxINtNtB4_2rc7RcInnerINtNtCs4NRVxsYgnAr_4core4cell7RefCellNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7lattice4NodeEEE3newB1F_.exit, !prof !27
 
@@ -1832,9 +1824,7 @@ common.resume:                                    ; preds = %bb.t, %bb.u, %bb.y,
   resume { ptr, i32 } %common.resume.op
 
 _RNvMNtCscdodAO9FK5_5alloc5boxedINtB2_3BoxINtNtB4_2rc7RcInnerINtNtCs4NRVxsYgnAr_4core4cell7RefCellNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7lattice4NodeEEE3newB1F_.exit: ; preds = %bb.a
-  store i64 1, ptr %i.h, align 8
-  %.sroa.4.0..sroa_idx39 = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  store i64 1, ptr %.sroa.4.0..sroa_idx39, align 8
+  store <2 x i64> splat (i64 1), ptr %i.h, align 8
   %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   store i64 0, ptr %.sroa.5.0..sroa_idx.a, align 8
   %.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.h, i64 24

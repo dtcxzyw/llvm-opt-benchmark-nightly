@@ -202,9 +202,7 @@ define void @_RNvXs0_NtNtCs3oUPovFnLWP_4core5array4iterANtNtNtCsaL1QbXo9JQH_3std
 bb.a:
   %.sroa.36 = alloca [144 x i8], align 8          ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %.sroa.36, ptr noundef nonnull align 8 dereferenceable(144) %1, i64 144, i1 false)
-  store i64 0, ptr %0, align 8
-  %.sroa.25.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 6, ptr %.sroa.25.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 6>, ptr %0, align 8
   %.sroa.36.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %.sroa.36.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(144) %.sroa.36, i64 144, i1 false)
   ret void
@@ -215,9 +213,7 @@ define void @_RNvXs0_NtNtCs3oUPovFnLWP_4core5array4iterARej2_NtNtNtNtB9_4iter6tr
 bb.a:
   %.sroa.36 = alloca [32 x i8], align 8           ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.36, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 32, i1 false)
-  store i64 0, ptr %0, align 8
-  %.sroa.25.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 2, ptr %.sroa.25.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 2>, ptr %0, align 8
   %.sroa.36.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.36.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(32) %.sroa.36, i64 32, i1 false)
   ret void

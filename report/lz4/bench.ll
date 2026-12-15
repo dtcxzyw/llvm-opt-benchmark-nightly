@@ -204,8 +204,8 @@ declare void @LOREM_genBuffer(ptr noundef, i64 noundef, i32 noundef) local_unnam
 define internal fastcc range(i32 0, 2) i32 @BMK_benchCLevel(ptr noundef nonnull %0, i64 noundef range(i64 0, 2113929217) %1, ptr noundef %2, i32 noundef %3, i32 noundef %4, ptr nofree noundef nonnull readonly captures(none) %5, i32 noundef range(i32 1, 0) %6, ptr noundef %7, i32 noundef range(i32 0, 65537) %8) unnamed_addr #3 {
 bb.a:
   %9 = alloca %struct.compressionParameters, align 8 ; 14 uses
-  %10 = alloca %struct.timespec, align 8          ; 9 uses
-  %11 = alloca %struct.timespec, align 8          ; 9 uses
+  %10 = alloca %struct.timespec, align 16         ; 8 uses
+  %11 = alloca %struct.timespec, align 16         ; 8 uses
   %i.a = tail call ptr @strrchr(ptr noundef nonnull dereferenceable(1) %2, i32 noundef 92) #22 ; 2 uses
   %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %bb.b, label %bb.c
@@ -255,8 +255,6 @@ bb.e:                                             ; preds = %._crit_edge, %bb.d
   %i.v = getelementptr inbounds nuw i8, ptr %9, i64 72 ; 5 uses
   %wide.trip.count.i = zext i32 %6 to i64
   %i.w = add nuw nsw i64 %1, 1                    ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %10, i64 8 ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 2 uses
   %i.x = add nsw i64 %1, -1
   %i.y = uitofp nneg i64 %1 to double
   %i.z = insertelement <2 x double> poison, double %i.y, i64 0
@@ -659,8 +657,7 @@ bb.ag:                                            ; preds = %bb.af
 
 ._crit_edge441.i:                                 ; preds = %._crit_edge441.i.loopexit.unr-lcssa, %.lr.ph440.i.epil, %bb.ag
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #19
-  store i64 0, ptr %10, align 8, !tbaa !66
-  store i64 1000000, ptr %12, align 8, !tbaa !67
+  store <2 x i64> <i64 0, i64 1000000>, ptr %10, align 16, !tbaa !14
   %i.gg = call i32 @nanosleep(ptr noundef nonnull %10, ptr noundef null) #19 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #19
   call void @TIME_waitForNextTick() #19
@@ -674,7 +671,7 @@ bb.ag:                                            ; preds = %bb.af
 .lr.ph445.us.i:                                   ; preds = %.lr.ph451.i, %._crit_edge446.us.i
   %.0288449.us.i = phi i32 [ %i.hb, %._crit_edge446.us.i ], [ 0, %.lr.ph451.i ]
   %.1337448.us.i = phi i32 [ %.3339.us.i, %._crit_edge446.us.i ], [ %.0336472.i, %.lr.ph451.i ]
-  %i.gi = load ptr, ptr %i.s, align 8, !tbaa !68
+  %i.gi = load ptr, ptr %i.s, align 8, !tbaa !66
   call void %i.gi(ptr noundef nonnull %9) #19, !inline_history !38
   br label %bb.ah
 
@@ -718,7 +715,7 @@ bb.aj:                                            ; preds = %bb.ai, %bb.ah
 
 .lr.ph451.split.i:                                ; preds = %.lr.ph451.i, %.lr.ph451.split.i
   %.0288449.i = phi i32 [ %i.hd, %.lr.ph451.split.i ], [ 0, %.lr.ph451.i ]
-  %i.hc = load ptr, ptr %i.s, align 8, !tbaa !68
+  %i.hc = load ptr, ptr %i.s, align 8, !tbaa !66
   call void %i.hc(ptr noundef nonnull %9) #19, !inline_history !38
   %i.hd = add nuw i32 %.0288449.i, 1              ; 2 uses
   %exitcond557.not.i = icmp eq i32 %i.hd, %.1313476.i
@@ -847,8 +844,7 @@ bb.aq:                                            ; preds = %bb.ap, %._crit_edge
 
 .critedge387.i:                                   ; preds = %bb.af
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #19
-  store i64 0, ptr %10, align 8, !tbaa !66
-  store i64 1000000, ptr %12, align 8, !tbaa !67
+  store <2 x i64> <i64 0, i64 1000000>, ptr %10, align 16, !tbaa !14
   %i.jg = call i32 @nanosleep(ptr noundef nonnull %10, ptr noundef null) #19 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #19
   call void @TIME_waitForNextTick() #19
@@ -867,8 +863,7 @@ bb.ar:                                            ; preds = %.critedge387.i, %bb
 bb.as:                                            ; preds = %bb.ar
   call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.bb, i8 -42, i64 range(i64 0, 2113929217) %1, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #19
-  store i64 0, ptr %11, align 8, !tbaa !66
-  store i64 5000000, ptr %13, align 8, !tbaa !67
+  store <2 x i64> <i64 0, i64 5000000>, ptr %11, align 16, !tbaa !14
   %i.jh = call i32 @nanosleep(ptr noundef nonnull %11, ptr noundef null) #19 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #19
   call void @TIME_waitForNextTick() #19
@@ -902,14 +897,14 @@ bb.at:                                            ; preds = %bb.au, %.preheader.
   %i.jx = getelementptr inbounds nuw i8, ptr %i.jm, i64 32
   %i.jy = load i64, ptr %i.jx, align 8, !tbaa !64
   %i.jz = trunc i64 %i.jy to i32
-  %i.ka = call i32 %i.jj(ptr noundef %i.ju, ptr noundef %i.jw, i32 noundef %i.jz, i32 noundef %i.js, ptr noundef %7, i32 noundef range(i32 0, 65537) %8) #19, !callees !69, !inline_history !38 ; 2 uses
+  %i.ka = call i32 %i.jj(ptr noundef %i.ju, ptr noundef %i.jw, i32 noundef %i.jz, i32 noundef %i.js, ptr noundef %7, i32 noundef range(i32 0, 65537) %8) #19, !callees !67, !inline_history !38 ; 2 uses
   %i.kb = icmp slt i32 %i.ka, 0
   br i1 %i.kb, label %bb.av, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
   %i.kc = zext nneg i32 %i.ka to i64
   %i.kd = getelementptr inbounds nuw i8, ptr %i.jm, i64 48
-  store i64 %i.kc, ptr %i.kd, align 8, !tbaa !70
+  store i64 %i.kc, ptr %i.kd, align 8, !tbaa !68
   %indvars.iv.next565.i = add nuw nsw i64 %indvars.iv564.i, 1 ; 2 uses
   %exitcond569.not.i = icmp eq i64 %indvars.iv.next565.i, %wide.trip.count548.i
   br i1 %exitcond569.not.i, label %.thread402.us.i, label %bb.at, !llvm.loop !48
@@ -970,8 +965,7 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az
 
 .critedge389.i:                                   ; preds = %bb.ar
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #19
-  store i64 0, ptr %11, align 8, !tbaa !66
-  store i64 5000000, ptr %13, align 8, !tbaa !67
+  store <2 x i64> <i64 0, i64 5000000>, ptr %11, align 16, !tbaa !14
   %i.kw = call i32 @nanosleep(ptr noundef nonnull %11, ptr noundef null) #19 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #19
   call void @TIME_waitForNextTick() #19
@@ -998,19 +992,19 @@ bb.bc:                                            ; preds = %.critedge389.i, %bb
   %niter198 = phi i64 [ %niter198.next.3, %.lr.ph469.i ], [ 0, %.lr.ph469.i.preheader ]
   %i.ky = getelementptr inbounds nuw [56 x i8], ptr %i.ao, i64 %indvars.iv571.i
   %i.kz = getelementptr inbounds nuw i8, ptr %i.ky, i64 48
-  %i.la = load i64, ptr %i.kz, align 8, !tbaa !70
+  %i.la = load i64, ptr %i.kz, align 8, !tbaa !68
   %i.lb = add i64 %i.la, %.1294467.i
   %i.lc = getelementptr inbounds nuw [56 x i8], ptr %i.ao, i64 %indvars.iv571.i
   %i.ld = getelementptr inbounds nuw i8, ptr %i.lc, i64 104
-  %i.le = load i64, ptr %i.ld, align 8, !tbaa !70
+  %i.le = load i64, ptr %i.ld, align 8, !tbaa !68
   %i.lf = add i64 %i.le, %i.lb
   %i.lg = getelementptr inbounds nuw [56 x i8], ptr %i.ao, i64 %indvars.iv571.i
   %i.lh = getelementptr inbounds nuw i8, ptr %i.lg, i64 160
-  %i.li = load i64, ptr %i.lh, align 8, !tbaa !70
+  %i.li = load i64, ptr %i.lh, align 8, !tbaa !68
   %i.lj = add i64 %i.li, %i.lf
   %i.lk = getelementptr inbounds nuw [56 x i8], ptr %i.ao, i64 %indvars.iv571.i
   %i.ll = getelementptr inbounds nuw i8, ptr %i.lk, i64 216
-  %i.lm = load i64, ptr %i.ll, align 8, !tbaa !70
+  %i.lm = load i64, ptr %i.ll, align 8, !tbaa !68
   %i.ln = add i64 %i.lm, %i.lj                    ; 3 uses
   %indvars.iv.next572.i.3 = add nuw nsw i64 %indvars.iv571.i, 4 ; 2 uses
   %niter198.next.3 = add i64 %niter198, 4         ; 2 uses
@@ -1032,7 +1026,7 @@ bb.bc:                                            ; preds = %.critedge389.i, %bb
   %epil.iter193 = phi i64 [ %epil.iter193.next, %.lr.ph469.i.epil ], [ 0, %.lr.ph469.i.epil.preheader ]
   %i.lo = getelementptr inbounds nuw [56 x i8], ptr %i.ao, i64 %indvars.iv571.i.epil
   %i.lp = getelementptr inbounds nuw i8, ptr %i.lo, i64 48
-  %i.lq = load i64, ptr %i.lp, align 8, !tbaa !70
+  %i.lq = load i64, ptr %i.lp, align 8, !tbaa !68
   %i.lr = add i64 %i.lq, %.1294467.i.epil         ; 2 uses
   %indvars.iv.next572.i.epil = add nuw nsw i64 %indvars.iv571.i.epil, 1
   %epil.iter193.next = add i64 %epil.iter193, 1   ; 2 uses
@@ -1090,9 +1084,9 @@ bb.bg:                                            ; preds = %bb.bf
 .lr.ph489.i:                                      ; preds = %bb.bg, %bb.bl
   %.0281487.i = phi i64 [ %i.nq, %bb.bl ], [ 0, %bb.bg ] ; 7 uses
   %i.mw = getelementptr inbounds nuw i8, ptr %0, i64 %.0281487.i
-  %i.mx = load i8, ptr %i.mw, align 1, !tbaa !71
+  %i.mx = load i8, ptr %i.mw, align 1, !tbaa !69
   %i.my = getelementptr inbounds nuw i8, ptr %i.bb, i64 %.0281487.i
-  %i.mz = load i8, ptr %i.my, align 1, !tbaa !71
+  %i.mz = load i8, ptr %i.my, align 1, !tbaa !69
   %.not373.i = icmp eq i8 %i.mx, %i.mz
   br i1 %.not373.i, label %bb.bj, label %bb.bh
 
@@ -1257,7 +1251,7 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %6, ptr noundef nonnull align 4 dereferenceable(16) @__const.LZ4F_decompress_binding.dOpt, i64 16, i1 false)
   %i.e = load i32, ptr @g_skipChecksums, align 4, !tbaa !9
   %i.f = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i32 %i.e, ptr %i.f, align 4, !tbaa !73
+  store i32 %i.e, ptr %i.f, align 4, !tbaa !71
   %i.g = load ptr, ptr @g_dctx, align 8, !tbaa !29
   %i.h = call i64 @LZ4F_decompress(ptr noundef %i.g, ptr noundef %1, ptr noundef nonnull %i.a, ptr noundef %0, ptr noundef nonnull %i.b, ptr noundef nonnull %6) #19
   %i.i = icmp eq i64 %i.h, 0
@@ -1287,7 +1281,7 @@ bb.a:
   store ptr %i.c, ptr %i.d, align 8, !tbaa !31
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !74
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !72
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !25
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.i = load i32, ptr %i.h, align 8, !tbaa !26
@@ -1343,7 +1337,7 @@ bb.a:
 define internal void @LZ4_compressInitStreamHC(ptr nofree noundef captures(none) initializes((24, 56)) %0) #3 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !75
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !73
   %i.b = tail call ptr @LZ4_createStreamHC() #19
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
   store ptr %i.b, ptr %i.c, align 8, !tbaa !32
@@ -1593,14 +1587,12 @@ attributes #22 = { nounwind willreturn memory(read) }
 !63 = !{!58, !13, i64 24}
 !64 = !{!58, !13, i64 32}
 !65 = !{!"llvm.loop.unroll.disable"}
-!66 = !{!15, !13, i64 0}
-!67 = !{!15, !13, i64 8}
-!68 = !{!23, !10, i64 64}
-!69 = !{ptr @LZ4F_decompress_binding, ptr @LZ4_decompress_safe_usingDict}
-!70 = !{!58, !13, i64 48}
-!71 = !{!5, !5, i64 0}
-!72 = !{!"", !6, i64 0, !6, i64 4, !6, i64 8, !6, i64 12}
-!73 = !{!72, !6, i64 4}
-!74 = !{!22, !22, i64 0}
-!75 = !{!21, !21, i64 0}
+!66 = !{!23, !10, i64 64}
+!67 = !{ptr @LZ4F_decompress_binding, ptr @LZ4_decompress_safe_usingDict}
+!68 = !{!58, !13, i64 48}
+!69 = !{!5, !5, i64 0}
+!70 = !{!"", !6, i64 0, !6, i64 4, !6, i64 8, !6, i64 12}
+!71 = !{!70, !6, i64 4}
+!72 = !{!22, !22, i64 0}
+!73 = !{!21, !21, i64 0}
 end_hunk_1

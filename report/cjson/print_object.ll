@@ -204,8 +204,8 @@ bb.a:
   %i.a = alloca [1024 x i8], align 16             ; 4 uses
   %i.b = alloca [1024 x i8], align 16             ; 4 uses
   %2 = alloca [1 x %struct.cJSON], align 16       ; 11 uses
-  %3 = alloca %struct.printbuffer, align 8        ; 10 uses
-  %4 = alloca %struct.printbuffer, align 8        ; 10 uses
+  %3 = alloca %struct.printbuffer, align 8        ; 9 uses
+  %4 = alloca %struct.printbuffer, align 8        ; 9 uses
   %5 = alloca %struct.parse_buffer, align 8       ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #28
@@ -227,19 +227,15 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.i, ptr noundef nonnull align 8 dereferenceable(24) @global_hooks, i64 24, i1 false), !tbaa.struct !43
   store ptr %i.b, ptr %3, align 8, !tbaa !57
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 1024, ptr %6, align 8, !tbaa !58
-  %i.j = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 0, ptr %i.j, align 8, !tbaa !60
+  %i.j = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store <2 x i64> <i64 1024, i64 0>, ptr %i.j, align 8, !tbaa !47
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 1, ptr %i.k, align 8, !tbaa !61
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.l, ptr noundef nonnull align 8 dereferenceable(24) @global_hooks, i64 24, i1 false), !tbaa.struct !43
   store ptr %i.a, ptr %4, align 8, !tbaa !57
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 1024, ptr %7, align 8, !tbaa !58
-  %i.m = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i64 0, ptr %i.m, align 8, !tbaa !60
+  %i.m = getelementptr inbounds nuw i8, ptr %4, i64 8
+  store <2 x i64> <i64 1024, i64 0>, ptr %i.m, align 8, !tbaa !47
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 32
   store i32 1, ptr %i.n, align 8, !tbaa !61
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 40

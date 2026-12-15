@@ -182,17 +182,17 @@ bb.a:
   %i.b = alloca ptr, align 8                      ; 6 uses
   %0 = alloca %"class.Eigen::Matrix.25", align 8  ; 10 uses
   %1 = alloca %"class.Eigen::Matrix.25", align 8  ; 10 uses
-  %2 = alloca %"class.Eigen::Matrix", align 8     ; 6 uses
-  %3 = alloca %"class.Eigen::Matrix", align 8     ; 6 uses
-  %4 = alloca %"class.Eigen::Matrix", align 8     ; 8 uses
+  %2 = alloca %"class.Eigen::Matrix", align 8     ; 5 uses
+  %3 = alloca %"class.Eigen::Matrix", align 8     ; 5 uses
+  %4 = alloca %"class.Eigen::Matrix", align 8     ; 7 uses
   %5 = alloca %"class.Eigen::Matrix", align 8     ; 4 uses
   %6 = alloca %"class.Eigen::DiagonalWrapper", align 8 ; 5 uses
   %7 = alloca %"class.Eigen::Matrix", align 8     ; 4 uses
   %8 = alloca %"class.Eigen::DiagonalWrapper", align 8 ; 5 uses
-  %9 = alloca %"class.Eigen::Matrix", align 8     ; 6 uses
-  %10 = alloca %"class.Eigen::Matrix", align 8    ; 6 uses
-  %11 = alloca %"class.Eigen::Matrix", align 8    ; 6 uses
-  %12 = alloca %"class.Eigen::Matrix", align 8    ; 6 uses
+  %9 = alloca %"class.Eigen::Matrix", align 8     ; 5 uses
+  %10 = alloca %"class.Eigen::Matrix", align 8    ; 5 uses
+  %11 = alloca %"class.Eigen::Matrix", align 8    ; 5 uses
+  %12 = alloca %"class.Eigen::Matrix", align 8    ; 5 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %14 = alloca %"class.std::filesystem::__cxx11::path", align 8 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #20
@@ -482,10 +482,8 @@ bb.w:                                             ; preds = %_ZN5Eigen8internal2
 
 _ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i97: ; preds = %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i
   store ptr %i.bz, ptr %2, align 8, !tbaa !30
-  %15 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 4, ptr %15, align 8, !tbaa !31
-  %i.cc = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 4, ptr %i.cc, align 8, !tbaa !32
+  %i.cc = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store <2 x i64> splat (i64 4), ptr %i.cc, align 8, !tbaa !14
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %i.bz, ptr noundef nonnull align 8 dereferenceable(128) %i.c, i64 128, i1 false)
   %i.cd = tail call noalias dereferenceable_or_null(32) ptr @malloc(i64 noundef 32) #22 ; 3 uses
   %i.ce = icmp eq ptr %i.cd, null
@@ -502,10 +500,8 @@ bb.x:                                             ; preds = %_ZN5Eigen8internal2
 
 _ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i110: ; preds = %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i97
   store ptr %i.cd, ptr %3, align 8, !tbaa !30
-  %16 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 4, ptr %16, align 8, !tbaa !31
-  %i.cg = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 1, ptr %i.cg, align 8, !tbaa !32
+  %i.cg = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store <2 x i64> <i64 4, i64 1>, ptr %i.cg, align 8, !tbaa !14
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.cd, ptr noundef nonnull align 16 dereferenceable(32) %i.f, i64 32, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false), !tbaa !17
   %calloc = tail call dereferenceable_or_null(32) ptr @calloc(i64 1, i64 32) ; 2 uses
@@ -522,11 +518,9 @@ bb.y:                                             ; preds = %_ZN5Eigen8internal2
   unreachable
 
 .sink.split.i108:                                 ; preds = %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i110
-  %17 = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.cj = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr %calloc, ptr %4, align 8, !tbaa !30
-  store i64 4, ptr %i.cj, align 8, !tbaa !31
-  store i64 1, ptr %17, align 8, !tbaa !32
+  store <2 x i64> <i64 4, i64 1>, ptr %i.cj, align 8, !tbaa !14
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #20
   store ptr %0, ptr %6, align 8
   invoke void @_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEC2INS_15DiagonalWrapperIKNS1_IdLin1ELi1ELi0ELin1ELi1EEEEEEERKNS_9EigenBaseIT_EE(ptr noundef nonnull align 8 dereferenceable(24) %5, ptr noundef nonnull align 1 dereferenceable(1) %6)
@@ -582,10 +576,8 @@ bb.ab:                                            ; preds = %_ZN5Eigen8internal2
 
 _ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i121: ; preds = %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i114
   store ptr %i.ct, ptr %9, align 8, !tbaa !30
-  %18 = getelementptr inbounds nuw i8, ptr %9, i64 8
-  store i64 4, ptr %18, align 8, !tbaa !31
-  %i.cw = getelementptr inbounds nuw i8, ptr %9, i64 16
-  store i64 10, ptr %i.cw, align 8, !tbaa !32
+  %i.cw = getelementptr inbounds nuw i8, ptr %9, i64 8
+  store <2 x i64> <i64 4, i64 10>, ptr %i.cw, align 8, !tbaa !14
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(320) %i.ct, ptr noundef nonnull align 16 dereferenceable(320) %i.x, i64 320, i1 false)
   %i.cx = call noalias dereferenceable_or_null(320) ptr @malloc(i64 noundef 320) #22 ; 3 uses
   %i.cy = icmp eq ptr %i.cx, null
@@ -602,10 +594,8 @@ bb.ac:                                            ; preds = %_ZN5Eigen8internal2
 
 _ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i128: ; preds = %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i121
   store ptr %i.cx, ptr %10, align 8, !tbaa !30
-  %19 = getelementptr inbounds nuw i8, ptr %10, i64 8
-  store i64 4, ptr %19, align 8, !tbaa !31
-  %i.da = getelementptr inbounds nuw i8, ptr %10, i64 16
-  store i64 10, ptr %i.da, align 8, !tbaa !32
+  %i.da = getelementptr inbounds nuw i8, ptr %10, i64 8
+  store <2 x i64> <i64 4, i64 10>, ptr %i.da, align 8, !tbaa !14
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(320) %i.cx, ptr noundef nonnull align 16 dereferenceable(320) %i.au, i64 320, i1 false)
   %i.db = call noalias dereferenceable_or_null(72) ptr @malloc(i64 noundef 72) #22 ; 3 uses
   %i.dc = icmp eq ptr %i.db, null
@@ -622,10 +612,8 @@ bb.ad:                                            ; preds = %_ZN5Eigen8internal2
 
 _ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i135: ; preds = %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i128
   store ptr %i.db, ptr %11, align 8, !tbaa !30
-  %20 = getelementptr inbounds nuw i8, ptr %11, i64 8
-  store i64 1, ptr %20, align 8, !tbaa !31
-  %i.de = getelementptr inbounds nuw i8, ptr %11, i64 16
-  store i64 9, ptr %i.de, align 8, !tbaa !32
+  %i.de = getelementptr inbounds nuw i8, ptr %11, i64 8
+  store <2 x i64> <i64 1, i64 9>, ptr %i.de, align 8, !tbaa !14
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.db, ptr noundef nonnull align 8 dereferenceable(72) %i.br, i64 72, i1 false)
   %i.df = call noalias dereferenceable_or_null(72) ptr @malloc(i64 noundef 72) #22 ; 3 uses
   %i.dg = icmp eq ptr %i.df, null
@@ -642,10 +630,8 @@ bb.ae:                                            ; preds = %_ZN5Eigen8internal2
 
 bb.af:                                            ; preds = %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i135
   store ptr %i.df, ptr %12, align 8, !tbaa !30
-  %21 = getelementptr inbounds nuw i8, ptr %12, i64 8
-  store i64 1, ptr %21, align 8, !tbaa !31
-  %i.di = getelementptr inbounds nuw i8, ptr %12, i64 16
-  store i64 9, ptr %i.di, align 8, !tbaa !32
+  %i.di = getelementptr inbounds nuw i8, ptr %12, i64 8
+  store <2 x i64> <i64 1, i64 9>, ptr %i.di, align 8, !tbaa !14
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.df, ptr noundef nonnull align 8 dereferenceable(72) %i.bv, i64 72, i1 false)
   %i.dj = invoke i32 @tiny_set_bound_constraints(ptr noundef %i.cs, ptr nofreeobj noundef nonnull align 8 dereferenceable(24) %9, ptr nofreeobj noundef nonnull align 8 dereferenceable(24) %10, ptr nofreeobj noundef nonnull align 8 dereferenceable(24) %11, ptr nofreeobj noundef nonnull align 8 dereferenceable(24) %12)
           to label %bb.ag unwind label %bb.az     ; 0 uses

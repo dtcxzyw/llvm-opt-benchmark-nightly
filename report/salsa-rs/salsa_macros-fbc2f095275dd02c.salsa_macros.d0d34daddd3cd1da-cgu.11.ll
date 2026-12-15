@@ -204,7 +204,7 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 7 uses
   %i.d = alloca [24 x i8], align 8                ; 6 uses
-  %i.e = alloca [24 x i8], align 8                ; 7 uses
+  %i.e = alloca [24 x i8], align 16               ; 6 uses
   %i.f = alloca [24 x i8], align 8                ; 6 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !287)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -216,12 +216,10 @@ bb.a:
   %i.g = load ptr, ptr %1, align 8, !noalias !287
   %.not.i = icmp eq ptr %i.g, null
   %..i = select i1 %.not.i, ptr null, ptr %1
-  store i64 0, ptr %i.e, align 8, !noalias !287
-  %2 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 1, ptr %2, align 8, !noalias !287
+  store <2 x i64> <i64 0, i64 1>, ptr %i.e, align 16, !noalias !287
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 0, ptr %i.h, align 8, !noalias !287
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 8 dereferenceable(24) %i.e, i64 24, i1 false), !noalias !287
+  store i64 0, ptr %i.h, align 16, !noalias !287
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 16 dereferenceable(24) %i.e, i64 24, i1 false), !noalias !287
   call void @_RINvMNtCs4NRVxsYgnAr_4core6optionINtB3_6OptionRINtNtCsRujiHMkeh3_11proc_macro25rcvec13RcVecIntoIterNtBO_9TokenTreeEE6map_orTjIBw_jEENvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECs66Sk1bwUSDc_5quote(ptr nonnull sret([24 x i8]) align 8 %i.f, ptr align 8 %..i, ptr nonnull align 8 %i.a), !noalias !287
   %i.i = load i64, ptr %i.f, align 8, !noalias !287
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 8
@@ -422,7 +420,7 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 7 uses
   %i.d = alloca [24 x i8], align 8                ; 6 uses
-  %i.e = alloca [24 x i8], align 8                ; 7 uses
+  %i.e = alloca [24 x i8], align 16               ; 6 uses
   %i.f = alloca [24 x i8], align 8                ; 6 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !295)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -435,12 +433,10 @@ bb.a:
   %i.h = load ptr, ptr %i.g, align 8, !noalias !295
   %.not.i = icmp eq ptr %i.h, null
   %..i = select i1 %.not.i, ptr null, ptr %i.g
-  store i64 0, ptr %i.e, align 8, !noalias !295
-  %2 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 1, ptr %2, align 8, !noalias !295
+  store <2 x i64> <i64 0, i64 1>, ptr %i.e, align 16, !noalias !295
   %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 0, ptr %i.i, align 8, !noalias !295
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 8 dereferenceable(24) %i.e, i64 24, i1 false), !noalias !295
+  store i64 0, ptr %i.i, align 16, !noalias !295
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 16 dereferenceable(24) %i.e, i64 24, i1 false), !noalias !295
   call void @_RINvMNtCs4NRVxsYgnAr_4core6optionINtB3_6OptionRINtNtCsRujiHMkeh3_11proc_macro25rcvec13RcVecIntoIterNtBO_9TokenTreeEE6map_orTjIBw_jEENvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECs66Sk1bwUSDc_5quote(ptr nonnull sret([24 x i8]) align 8 %i.f, ptr align 8 %..i, ptr nonnull align 8 %i.a), !noalias !295
   %i.j = load i64, ptr %i.f, align 8, !noalias !295
   %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 8
@@ -640,7 +636,7 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 7 uses
   %i.d = alloca [24 x i8], align 8                ; 6 uses
-  %i.e = alloca [24 x i8], align 8                ; 7 uses
+  %i.e = alloca [24 x i8], align 16               ; 6 uses
   %i.f = alloca [24 x i8], align 8                ; 6 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !303)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -653,12 +649,10 @@ bb.a:
   %i.h = load ptr, ptr %i.g, align 8, !noalias !303
   %.not.i = icmp eq ptr %i.h, null
   %..i = select i1 %.not.i, ptr null, ptr %i.g
-  store i64 0, ptr %i.e, align 8, !noalias !303
-  %2 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 1, ptr %2, align 8, !noalias !303
+  store <2 x i64> <i64 0, i64 1>, ptr %i.e, align 16, !noalias !303
   %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 0, ptr %i.i, align 8, !noalias !303
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 8 dereferenceable(24) %i.e, i64 24, i1 false), !noalias !303
+  store i64 0, ptr %i.i, align 16, !noalias !303
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 16 dereferenceable(24) %i.e, i64 24, i1 false), !noalias !303
   call void @_RINvMNtCs4NRVxsYgnAr_4core6optionINtB3_6OptionRINtNtCsRujiHMkeh3_11proc_macro25rcvec13RcVecIntoIterNtBO_9TokenTreeEE6map_orTjIBw_jEENvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECs66Sk1bwUSDc_5quote(ptr nonnull sret([24 x i8]) align 8 %i.f, ptr align 8 %..i, ptr nonnull align 8 %i.a), !noalias !303
   %i.j = load i64, ptr %i.f, align 8, !noalias !303
   %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 8

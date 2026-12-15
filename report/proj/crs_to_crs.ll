@@ -204,11 +204,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit28: ; preds = %
   store ptr %i.bi, ptr %i.n, align 8, !tbaa !49
   store ptr null, ptr %i.bh, align 8, !tbaa !49
   %i.bj = getelementptr inbounds nuw i8, ptr %1, i64 168 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 176
   %i.bk = load <2 x ptr>, ptr %i.bj, align 8, !tbaa !62
   store <2 x ptr> %i.bk, ptr %i.bf, align 8, !tbaa !62
-  store ptr null, ptr %i.bj, align 8, !tbaa !122
-  store ptr null, ptr %2, align 8, !tbaa !123
+  store <2 x ptr> splat (ptr null), ptr %i.bj, align 8, !tbaa !62
   ret void
 }
 
@@ -224,7 +222,7 @@ bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !68
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #17, !inline_history !124
+  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #17, !inline_history !122
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
   %i.e = load i8, ptr @__libc_single_threaded, align 1, !tbaa !19
   %.not.i = icmp eq i8 %i.e, 0
@@ -249,7 +247,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx27__ex
   %i.j = load ptr, ptr %0, align 8, !tbaa !68
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.l = load ptr, ptr %i.k, align 8
-  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #17, !inline_history !124
+  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #17, !inline_history !122
   br label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit
 
 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i, %bb.d
@@ -378,11 +376,11 @@ bb.c:                                             ; preds = %bb.b
   %i.h = load ptr, ptr %i.b, align 8, !tbaa !68
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   %i.j = load ptr, ptr %i.i, align 8
-  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #17, !inline_history !125
+  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #17, !inline_history !123
   %i.k = load ptr, ptr %i.b, align 8, !tbaa !68
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   %i.m = load ptr, ptr %i.l, align 8
-  tail call void %i.m(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #17, !inline_history !125
+  tail call void %i.m(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #17, !inline_history !123
   br label %_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -573,8 +571,6 @@ attributes #21 = { builtin allocsize(0) }
 !119 = !{!48, !20, i64 165}
 !120 = !{!48, !20, i64 166}
 !121 = !{!48, !7, i64 184}
-!122 = !{!48, !27, i64 168}
-!123 = !{!48, !27, i64 176}
-!124 = distinct !{null}
-!125 = distinct !{null, null}
+!122 = distinct !{null}
+!123 = distinct !{null, null}
 end_hunk_0

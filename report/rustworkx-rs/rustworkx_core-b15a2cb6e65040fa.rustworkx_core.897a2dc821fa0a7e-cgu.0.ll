@@ -205,7 +205,7 @@ _RINvMsa_NtCs3sCKvcUjPpt_9hashbrown3rawNtB6_13RawTableInner20reserve_rehash_inne
 define { i64, i64 } @_RINvMs6_NtCslcZTgAvcSNH_9hashbrown3rawINtB6_8RawTablejE14reserve_rehashNCINvNtCsfztDQZkQYYe_8indexmap5inner8get_hashNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE0ECsbNMRYq9Xj9a_14rustworkx_core(ptr noalias nofree noundef align 8 dereferenceable(32) %0, i64 noundef %1, ptr nofree noundef nonnull readonly align 8 captures(none) %2, i64 noundef %3, i1 noundef zeroext %4) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 7 uses
-  %i.b = alloca [56 x i8], align 8                ; 11 uses
+  %i.b = alloca [56 x i8], align 8                ; 10 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32
   tail call void @llvm.experimental.noalias.scope.decl(metadata !250)
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
@@ -301,9 +301,7 @@ _RINvMsa_NtCslcZTgAvcSNH_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capac
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.at, i8 -1, i64 %i.ag, i1 false), !noalias !256
   store ptr %i.c, ptr %i.b, align 8, !noalias !253
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 8, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !253
-  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i64 16, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !253
+  store <2 x i64> <i64 8, i64 16>, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !253
   %.sroa.619.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store ptr %i.at, ptr %.sroa.619.0..sroa_idx.i.i, align 8, !noalias !253
   %.sroa.619.sroa.4.0..sroa.619.0..sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 32
@@ -706,8 +704,6 @@ bb.a:
   store i32 -1, ptr %.sroa.8.0..sroa_idx, align 8
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 68
   store i32 -1, ptr %.sroa.9.0..sroa_idx, align 4
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 120
-  store i64 0, ptr %1, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i64 0, ptr %i.a, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 80
@@ -717,7 +713,7 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx, i8 0, i64 16, i1 false)
   store ptr inttoptr (i64 4 to ptr), ptr %.sroa.42.0..sroa_idx, align 8
   %.sroa.53.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 112
-  store i64 0, ptr %.sroa.53.0..sroa_idx, align 8
+  store <2 x i64> zeroinitializer, ptr %.sroa.53.0..sroa_idx, align 8
   ret void
 }
 
@@ -1120,11 +1116,11 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %bb.e
   %i.x = getelementptr inbounds nuw [16 x i8], ptr %8, i64 %i.v ; 3 uses
   %i.y = load i64, ptr %i.x, align 8, !range !13, !noundef !5
-  %13 = getelementptr inbounds nuw i8, ptr %i.x, i64 8 ; 2 uses
   %.not = icmp eq i64 %i.y, 0
   br i1 %.not, label %bb.ae, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
+  %13 = getelementptr inbounds nuw i8, ptr %i.x, i64 8
   %i.z = load i64, ptr %13, align 8               ; 2 uses
   %i.aa = and i64 %i.z, 4
   %.not79 = icmp eq i64 %i.aa, 0
@@ -1149,8 +1145,7 @@ bb.k:                                             ; preds = %bb.i, %bb.j
   store i64 %i.v, ptr %i.af, align 8
   %i.ag = add i64 %i.k, 1                         ; 3 uses
   store i64 %i.ag, ptr %i.c, align 8, !alias.scope !1199
-  store i64 1, ptr %i.x, align 8
-  store i64 5, ptr %13, align 8
+  store <2 x i64> <i64 1, i64 5>, ptr %i.x, align 8
   %i.ah = icmp ult i64 %i.v, %11
   br i1 %i.ah, label %bb.l, label %.invoke
 
@@ -1383,10 +1378,8 @@ _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtNtCs87CvPiUlf0m_5alloc3vec9into_ite
 
 bb.ai:                                            ; preds = %.lr.ph
   %i.dw = getelementptr inbounds nuw i8, ptr %.sroa.5.0164, i64 8 ; 2 uses
-  %i.dx = getelementptr inbounds nuw [16 x i8], ptr %8, i64 %i.dq ; 2 uses
-  store i64 1, ptr %i.dx, align 8
-  %14 = getelementptr inbounds nuw i8, ptr %i.dx, i64 8
-  store i64 1, ptr %14, align 8
+  %i.dx = getelementptr inbounds nuw [16 x i8], ptr %8, i64 %i.dq
+  store <2 x i64> splat (i64 1), ptr %i.dx, align 8
   %i.dy = icmp eq ptr %i.dw, %i.r
   br i1 %i.dy, label %._crit_edge, label %.lr.ph
 

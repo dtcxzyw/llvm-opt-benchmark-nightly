@@ -205,7 +205,7 @@ $_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE = comdat any
 @_ZN4pbrt17pixelStatsEnabledE = dso_local local_unnamed_addr global i8 0, align 1
 @_ZN4pbrtL16threadStatsStateE = internal thread_local global %"struct.pbrt::ThreadStatsState" zeroinitializer, align 8
 @_ZN4pbrtL16statsAccumulatorE = internal global %"class.pbrt::StatsAccumulator" zeroinitializer, align 8
-@_ZN4pbrtL11imageBoundsE = internal unnamed_addr global %"class.pbrt::Bounds2" zeroinitializer, align 8
+@_ZN4pbrtL11imageBoundsE = internal unnamed_addr global %"class.pbrt::Bounds2" zeroinitializer, align 16
 @_ZN4pbrt18pixelStatsBaseNameB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
 @__dso_handle = external hidden global i8
 @_ZZN4pbrt17ReportThreadStatsEvE5mutex = internal global { %union.pthread_mutex_t } zeroinitializer, align 8
@@ -608,8 +608,7 @@ bb.a:
   %i.ba = getelementptr inbounds nuw i8, ptr %i.c, i64 464
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %i.ba, i8 0, i64 120, i1 false), !tbaa !45
   store ptr %i.c, ptr @_ZN4pbrtL16statsAccumulatorE, align 8, !tbaa !61
-  store i64 9223372034707292159, ptr @_ZN4pbrtL11imageBoundsE, align 8
-  store i64 -9223372034707292160, ptr getelementptr inbounds nuw (i8, ptr @_ZN4pbrtL11imageBoundsE, i64 8), align 8
+  store <2 x i64> <i64 9223372034707292159, i64 -9223372034707292160>, ptr @_ZN4pbrtL11imageBoundsE, align 16
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN4pbrt18pixelStatsBaseNameB5cxx11E, i64 16), ptr @_ZN4pbrt18pixelStatsBaseNameB5cxx11E, align 8, !tbaa !63
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN4pbrt18pixelStatsBaseNameB5cxx11E, i64 8), align 8, !tbaa !65
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN4pbrt18pixelStatsBaseNameB5cxx11E, i64 16), align 8, !tbaa !45

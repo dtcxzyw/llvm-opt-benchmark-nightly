@@ -138,8 +138,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  store i64 1, ptr @test__tmp, align 16, !tbaa !12
-  store i64 1, ptr getelementptr inbounds nuw (i8, ptr @test__tmp, i64 8), align 8, !tbaa !12
+  store <2 x i64> splat (i64 1), ptr @test__tmp, align 16, !tbaa !12
   %i.c = tail call i32 @check_int_loc(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 1, i64 noundef 1, i64 noundef 1) #2
   store i32 %i.c, ptr @check_res, align 4, !tbaa !13
   br label %bb.c
@@ -177,8 +176,7 @@ bb.e:                                             ; preds = %bb.c, %bb.d
   br i1 %.not2, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  store i64 1, ptr @test__tmp, align 16, !tbaa !12
-  store i64 2, ptr getelementptr inbounds nuw (i8, ptr @test__tmp, i64 8), align 8, !tbaa !12
+  store <2 x i64> <i64 1, i64 2>, ptr @test__tmp, align 16, !tbaa !12
   %i.t = tail call i32 @check_int_loc(ptr noundef nonnull @.str.7, ptr noundef nonnull @.str.8, i32 noundef 0, i64 noundef 1, i64 noundef 2) #2
   store i32 %i.t, ptr @check_res, align 4, !tbaa !13
   br label %bb.g
@@ -480,8 +478,7 @@ bb.al:                                            ; preds = %bb.ak
 
 bb.am:                                            ; preds = %bb.ak
   tail call void (ptr, ptr, ...) @test__run_describe(ptr noundef nonnull @.str.44, ptr noundef nonnull @.str.45) #2
-  store i64 1, ptr @test__tmp, align 16, !tbaa !12
-  store i64 1, ptr getelementptr inbounds nuw (i8, ptr @test__tmp, i64 8), align 8, !tbaa !12
+  store <2 x i64> splat (i64 1), ptr @test__tmp, align 16, !tbaa !12
   %i.ev = tail call i32 @check_int_loc(ptr noundef nonnull @.str.46, ptr noundef nonnull @.str.3, i32 noundef 1, i64 noundef 1, i64 noundef 1) #2 ; 0 uses
   br label %bb.an
 
@@ -496,8 +493,7 @@ bb.ao:                                            ; preds = %bb.an
 
 bb.ap:                                            ; preds = %bb.an
   tail call void (ptr, ptr, ...) @test__run_describe(ptr noundef nonnull @.str.47, ptr noundef nonnull @.str.48) #2
-  store i64 1, ptr @test__tmp, align 16, !tbaa !12
-  store i64 2, ptr getelementptr inbounds nuw (i8, ptr @test__tmp, i64 8), align 8, !tbaa !12
+  store <2 x i64> <i64 1, i64 2>, ptr @test__tmp, align 16, !tbaa !12
   %i.ey = tail call i32 @check_int_loc(ptr noundef nonnull @.str.49, ptr noundef nonnull @.str.8, i32 noundef 0, i64 noundef 1, i64 noundef 2) #2 ; 0 uses
   br label %bb.aq
 

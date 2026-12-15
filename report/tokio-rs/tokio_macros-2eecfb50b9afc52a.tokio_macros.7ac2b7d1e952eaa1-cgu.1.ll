@@ -202,12 +202,10 @@ _RINvYINtNtCscBrinq2mG3I_3syn10punctuated4IterNtNtB8_2ty4TypeENtNtNtNtCs3oUPovFn
 ; Function Attrs: inlinehint nonlazybind uwtable
 define hidden void @_RINvYINtNtCscBrinq2mG3I_3syn10punctuated4IterNtNtB8_4path11PathSegmentENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator3zipARej4_ECsaxs130FOtor_12tokio_macros(ptr sret([112 x i8]) align 8 %0, ptr %1, ptr align 8 %2, ptr nofree readonly align 8 captures(none) %3) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [80 x i8], align 8                ; 4 uses
+  %i.a = alloca [80 x i8], align 16               ; 3 uses
   %.sroa.36.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %.sroa.36.0..sroa_idx.i, ptr noundef nonnull readonly align 8 dereferenceable(64) %3, i64 64, i1 false)
-  store i64 0, ptr %i.a, align 8, !alias.scope !14
-  %.sroa.25.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 4, ptr %.sroa.25.0..sroa_idx.i, align 8, !alias.scope !14
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %.sroa.36.0..sroa_idx.i, ptr noundef nonnull readonly align 8 dereferenceable(64) %3, i64 64, i1 false)
+  store <2 x i64> <i64 0, i64 4>, ptr %i.a, align 16, !alias.scope !14
   call void @_RNvXs1_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3zipINtB5_3ZipINtNtCscBrinq2mG3I_3syn10punctuated4IterNtNtB11_4path11PathSegmentEINtNtNtBb_5array4iter8IntoIterReKj4_EEINtB5_7ZipImplBW_B21_E3newCsaxs130FOtor_12tokio_macros(ptr sret([112 x i8]) align 8 %0, ptr %1, ptr align 8 %2, ptr nonnull align 8 %i.a)
   ret void
 }
@@ -610,9 +608,7 @@ define hidden void @_RNvXs0_NtNtCs3oUPovFnLWP_4core5array4iterAARej4_j2_NtNtNtNt
 bb.a:
   %.sroa.36 = alloca [128 x i8], align 8          ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %.sroa.36, ptr noundef nonnull align 8 dereferenceable(128) %1, i64 128, i1 false)
-  store i64 0, ptr %0, align 8
-  %.sroa.25.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 2, ptr %.sroa.25.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 2>, ptr %0, align 8
   %.sroa.36.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %.sroa.36.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(128) %.sroa.36, i64 128, i1 false)
   ret void

@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   tail call void @evutil_set_evdns_getaddrinfo_fn_(ptr noundef nonnull @evdns_getaddrinfo) #19
   tail call void @evutil_set_evdns_getaddrinfo_cancel_fn_(ptr noundef nonnull @evdns_getaddrinfo_cancel) #19
-  %i.c = tail call ptr @event_mm_malloc_(i64 noundef 320) #19 ; 26 uses
+  %i.c = tail call ptr @event_mm_malloc_(i64 noundef 320) #19 ; 23 uses
   %i.d = icmp eq ptr %i.c, null
   br i1 %i.d, label %bb.n, label %bb.d
 
@@ -245,23 +245,16 @@ bb.g:                                             ; preds = %.thread, %bb.f, %bb
   %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 40
   store i32 0, ptr %i.p, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %i.c, i64 56
-  store i64 5, ptr %i.q, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 64
-  store i64 0, ptr %2, align 8
+  store <2 x i64> <i64 5, i64 0>, ptr %i.q, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %i.c, i64 72
   %i.s = getelementptr inbounds nuw i8, ptr %i.c, i64 280
-  store ptr null, ptr %i.s, align 8
   store <4 x i32> <i32 1, i32 3, i32 3, i32 1>, ptr %i.r, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %i.c, i64 240
-  store i64 3, ptr %i.t, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 248
-  store i64 0, ptr %3, align 8
+  store <2 x i64> <i64 3, i64 0>, ptr %i.t, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %i.c, i64 88
-  store i64 10, ptr %i.u, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %i.c, i64 96
-  store i64 0, ptr %4, align 8
-  %i.v = getelementptr inbounds nuw i8, ptr %i.c, i64 288 ; 2 uses
-  store ptr null, ptr %i.v, align 8
+  store <2 x i64> <i64 10, i64 0>, ptr %i.u, align 8
+  %i.v = getelementptr inbounds nuw i8, ptr %i.c, i64 288
+  store <2 x ptr> splat (ptr null), ptr %i.s, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %i.c, i64 296
   store ptr %i.v, ptr %i.w, align 8
   %i.x = and i32 %1, -98306
@@ -664,7 +657,7 @@ declare i32 @setsockopt(i32 noundef, i32 noundef, i32 noundef, ptr noundef, i32 
 ; Function Attrs: nounwind uwtable
 define internal void @nameserver_probe_callback(i32 noundef %0, i8 signext %1, i32 %2, i32 %3, ptr nofree readnone captures(none) %4, ptr noundef %5) #3 {
 bb.a:
-  %6 = alloca %struct.timeval, align 8            ; 9 uses
+  %6 = alloca %struct.timeval, align 16           ; 8 uses
   %i.a = alloca [128 x i8], align 16              ; 3 uses
   %i.b = alloca [128 x i8], align 16              ; 3 uses
   %i.c = icmp eq i32 %0, 69
@@ -743,10 +736,10 @@ bb.i:                                             ; preds = %bb.d
 bb.j:                                             ; preds = %bb.i
   %i.ad = load ptr, ptr %i.d, align 8
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 88
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(16) %i.ae, i64 16, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %6, ptr noundef nonnull align 8 dereferenceable(16) %i.ae, i64 16, i1 false)
   %i.af = getelementptr inbounds nuw i8, ptr %5, i64 140 ; 2 uses
   %i.ag = load i32, ptr %i.af, align 4            ; 3 uses
-  %.promoted.i = load i64, ptr %6, align 8        ; 3 uses
+  %.promoted.i = load i64, ptr %6, align 16       ; 3 uses
   %i.ah = icmp sgt i32 %i.ag, 0
   %i.ai = icmp slt i64 %.promoted.i, 3600
   %i.aj = select i1 %i.ah, i1 %i.ai, i1 false
@@ -787,14 +780,12 @@ bb.m:                                             ; preds = %bb.l, %bb.k
 
 bb.n:                                             ; preds = %._crit_edge.i, %bb.j
   %.lcssa12.i = phi i64 [ %i.au, %._crit_edge.i ], [ %.promoted.i, %bb.j ] ; 2 uses
-  store i64 %.lcssa12.i, ptr %6, align 8
+  store i64 %.lcssa12.i, ptr %6, align 16
   %i.az = icmp sgt i64 %.lcssa12.i, 3600
   br i1 %i.az, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
-  store i64 3600, ptr %6, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i64 0, ptr %7, align 8
+  store <2 x i64> <i64 3600, i64 0>, ptr %6, align 16
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %bb.n

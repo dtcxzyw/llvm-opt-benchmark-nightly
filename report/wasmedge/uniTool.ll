@@ -204,14 +204,13 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #18
-  %i.f = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %6, i64 24
   %i.h = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
-  store i64 0, ptr %i.h, align 8
   store ptr @_ZN3fmt3v1119basic_memory_bufferIcLm250ESaIcEE4growERNS0_6detail6bufferIcEEm, ptr %i.g, align 8, !tbaa !463
   %i.i = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 3 uses
   store ptr %i.i, ptr %6, align 8, !tbaa !200
-  store i64 250, ptr %i.f, align 8, !tbaa !201
+  store <2 x i64> <i64 0, i64 250>, ptr %i.h, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #18
   %i.j = load ptr, ptr %5, align 8, !tbaa !60
   %i.k = getelementptr inbounds nuw i8, ptr %5, i64 8
@@ -233,7 +232,7 @@ _ZN3fmt3v1110vformat_toINS0_14basic_appenderIcEETnNSt9enable_ifIXsr6detail18is_o
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.q = load i64, ptr %i.p, align 8, !tbaa !29
   %i.r = load ptr, ptr %6, align 8, !tbaa !200
-  %i.s = load i64, ptr %i.h, align 8, !tbaa !202
+  %i.s = load i64, ptr %i.h, align 8, !tbaa !201
   invoke void @_ZN6spdlog7details7log_msgC1ENS_10source_locEN3fmt3v1117basic_string_viewIcEENS_5level10level_enumES6_(ptr noundef nonnull align 8 dereferenceable(96) %8, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %1, ptr %i.o, i64 %i.q, i32 noundef %2, ptr %i.r, i64 %i.s)
           to label %bb.c unwind label %bb.h
 
@@ -248,7 +247,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not.i.i, label %_ZN3fmt3v1119basic_memory_bufferIcLm250ESaIcEED2Ev.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.u = load i64, ptr %i.f, align 8, !tbaa !201
+  %i.u = load i64, ptr %i.f, align 8, !tbaa !202
   call void @_ZdlPvm(ptr noundef %i.t, i64 noundef %i.u) #22
   br label %_ZN3fmt3v1119basic_memory_bufferIcLm250ESaIcEED2Ev.exit
 
@@ -278,7 +277,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   br i1 %.not.i.i15, label %_ZN3fmt3v1119basic_memory_bufferIcLm250ESaIcEED2Ev.exit16, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.y = load i64, ptr %i.f, align 8, !tbaa !201
+  %i.y = load i64, ptr %i.f, align 8, !tbaa !202
   call void @_ZdlPvm(ptr noundef %i.x, i64 noundef %i.y) #22
   br label %_ZN3fmt3v1119basic_memory_bufferIcLm250ESaIcEED2Ev.exit16
 
@@ -297,7 +296,7 @@ declare void @_ZN6spdlog6logger7log_it_ERKNS_7details7log_msgEbb(ptr noundef non
 define linkonce_odr hidden void @_ZN3fmt3v1119basic_memory_bufferIcLm250ESaIcEE4growERNS0_6detail6bufferIcEEm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1) #11 comdat align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !201  ; 3 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !202  ; 3 uses
   %i.c = lshr i64 %i.b, 1
   %i.d = add i64 %i.c, %i.b                       ; 3 uses
   %i.e = icmp ugt i64 %1, %i.d
@@ -325,12 +324,12 @@ _ZNSt15__new_allocatorIcE8allocateEmPKv.exit:     ; preds = %bb.b, %bb.d
   %i.i = load ptr, ptr %0, align 8, !tbaa !200    ; 3 uses
   %i.j = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %.035) #19 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.l = load i64, ptr %i.k, align 8, !tbaa !202  ; 2 uses
+  %i.l = load i64, ptr %i.k, align 8, !tbaa !201  ; 2 uses
   %i.m = icmp ule i64 %i.l, %.035
   tail call void @llvm.assume(i1 %i.m)
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.j, ptr align 1 %i.i, i64 %i.l, i1 false)
   store ptr %i.j, ptr %0, align 8, !tbaa !200
-  store i64 %.035, ptr %i.a, align 8, !tbaa !201
+  store i64 %.035, ptr %i.a, align 8, !tbaa !202
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 32
   %.not = icmp eq ptr %i.i, %i.n
   br i1 %.not, label %bb.g, label %bb.f
@@ -591,8 +590,8 @@ attributes #24 = { nounwind willreturn memory(none) }
 !198 = !{!197, !30, i64 0}
 !199 = !{!"_ZTSN3fmt3v116detail6bufferIcEE", !24, i64 0, !22, i64 8, !22, i64 16, !15, i64 24}
 !200 = !{!199, !24, i64 0}
-!201 = !{!199, !22, i64 16}
-!202 = !{!199, !22, i64 8}
+!201 = !{!199, !22, i64 8}
+!202 = !{!199, !22, i64 16}
 !203 = distinct !{!203, i1 true, !"_ZN3fmt3v1116make_format_argsINS0_7contextEJPKcSt17basic_string_viewIcSt11char_traitsIcEEELm2ELm0ELy220ETnNSt9enable_ifIXeqT2_Li0EEiE4typeELi0EEENS0_6detail16format_arg_storeIT_XT1_ELm0EXT3_EEEDpRT0_"}
 !204 = distinct !{!204, !203, !"_ZN3fmt3v1116make_format_argsINS0_7contextEJPKcSt17basic_string_viewIcSt11char_traitsIcEEELm2ELm0ELy220ETnNSt9enable_ifIXeqT2_Li0EEiE4typeELi0EEENS0_6detail16format_arg_storeIT_XT1_ELm0EXT3_EEEDpRT0_: argument 0"}
 !205 = distinct !{!205, i1 true, !"_ZNKSt10filesystem7__cxx114path6stringEv"}

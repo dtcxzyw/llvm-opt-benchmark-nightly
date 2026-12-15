@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 define hidden void @FT_Select_Metrics(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) local_unnamed_addr #14 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 160
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !68   ; 13 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !68   ; 12 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !303
@@ -315,9 +315,7 @@ FT_DivFix.exit27:                                 ; preds = %FT_DivFix.exit.thre
 
 bb.d:                                             ; preds = %bb.a
   %i.cf = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  store i64 65536, ptr %i.cf, align 8, !tbaa !250
-  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 40
-  store i64 65536, ptr %2, align 8, !tbaa !251
+  store <2 x i64> splat (i64 65536), ptr %i.cf, align 8, !tbaa !69
   %i.cg = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   store i64 %i.m, ptr %i.cg, align 8, !tbaa !333
   %i.ch = getelementptr inbounds nuw i8, ptr %i.b, i64 56
