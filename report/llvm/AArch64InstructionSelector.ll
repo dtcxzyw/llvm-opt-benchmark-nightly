@@ -204,7 +204,6 @@ $_ZZN4llvm14isStrongerThanENS_14AtomicOrderingES0_E6lookup = comdat any
 @__const._ZNK12_GLOBAL__N_126AArch64InstructionSelector8emitSUBSEN4llvm8RegisterERNS1_14MachineOperandES4_RNS1_16MachineIRBuilderE.OpcTable = private unnamed_addr constant %"struct.std::array.676" { [5 x %"struct.std::array.677"] [%"struct.std::array.677" { [2 x i32] [i32 7766, i32 7763] }, %"struct.std::array.677" { [2 x i32] [i32 7767, i32 7764] }, %"struct.std::array.677" { [2 x i32] [i32 1406, i32 1405] }, %"struct.std::array.677" { [2 x i32] [i32 1780, i32 1777] }, %"struct.std::array.677" { [2 x i32] [i32 7768, i32 7765] }] }, align 4
 @_ZZNK12_GLOBAL__N_126AArch64InstructionSelector8emitADCSEN4llvm8RegisterERNS1_14MachineOperandES4_RNS1_16MachineIRBuilderEE8OpcTable = internal unnamed_addr constant [2 x i32] [i32 1731, i32 1730], align 4
 @_ZZNK12_GLOBAL__N_126AArch64InstructionSelector8emitSBCSEN4llvm8RegisterERNS1_14MachineOperandES4_RNS1_16MachineIRBuilderEE8OpcTable = internal unnamed_addr constant [2 x i32] [i32 6054, i32 6053], align 4
-@_ZZNK12_GLOBAL__N_126AArch64InstructionSelector9emitCSINCEN4llvm8RegisterES2_S2_NS1_9AArch64CC8CondCodeERNS1_16MachineIRBuilderEE8OpcTable = internal unnamed_addr constant [2 x i32] [i32 2662, i32 2663], align 4
 @__const._ZNK12_GLOBAL__N_126AArch64InstructionSelector13emitFPCompareEN4llvm8RegisterES2_RNS1_16MachineIRBuilderESt8optionalINS1_7CmpInst9PredicateEE.CmpOpcTbl = private unnamed_addr constant [2 x [3 x i32]] [[3 x i32] [i32 3058, i32 3060, i32 3050], [3 x i32] [i32 3057, i32 3059, i32 3049]], align 16
 @_ZZL12createQTupleN4llvm8ArrayRefINS_8RegisterEEERNS_16MachineIRBuilderEE11RegClassIDs = internal constant [3 x i32] [i32 127, i32 205, i32 296], align 4
 @_ZZL12createQTupleN4llvm8ArrayRefINS_8RegisterEEERNS_16MachineIRBuilderEE7SubRegs = internal constant [4 x i32] [i32 14, i32 15, i32 16, i32 17], align 16
@@ -607,7 +606,7 @@ _ZNK4llvm8TypeSizecvmEv.exit:                     ; preds = %bb.a
   %i.z = getelementptr inbounds nuw [16 x i8], ptr %i.o, i64 %i.y
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !677
   %i.ab = zext i32 %i.aa to i64
-  br label %_ZNK4llvm8TypeSizecvmEv.exit29.a
+  br label %_ZNK4llvm8TypeSizecvmEv.exit29
 
 bb.b:                                             ; preds = %bb.a
   %i.ac = icmp slt i32 %1, 0
@@ -643,7 +642,7 @@ _ZNK4llvm3LLT13getSizeInBitsEv.exit.thread:       ; preds = %_ZNK4llvm19MachineR
   %i.ap = lshr i64 %.fr, 28
   %i.aq = and i64 %i.ap, 4294967295
   %i.ar = select i1 %spec.select.i.i.i, i64 %i.ao, i64 %i.aq
-  br label %_ZNK4llvm8TypeSizecvmEv.exit29.a
+  br label %_ZNK4llvm8TypeSizecvmEv.exit29
 
 _ZNK4llvm3LLT13getSizeInBitsEv.exit:              ; preds = %bb.d
   %i.as = lshr i64 %.fr, 4
@@ -656,18 +655,21 @@ _ZNK4llvm3LLT13getSizeInBitsEv.exit:              ; preds = %bb.d
   %i.ax = mul nuw nsw i64 %spec.select, %.sroa.0.0.insert.ext.i.i.i
   %i.ay = and i64 %i.ax, 4294967295
   %i.az = trunc i64 %.fr to i1
-  br i1 %i.az, label %bb.e, label %_ZNK4llvm8TypeSizecvmEv.exit29.a
+  br i1 %i.az, label %bb.e, label %_ZNK4llvm8TypeSizecvmEv.exit29
 
 bb.e:                                             ; preds = %_ZNK4llvm3LLT13getSizeInBitsEv.exit
   tail call void @_ZN4llvm24reportFatalInternalErrorEPKc(ptr noundef nonnull @.str) #27
   unreachable
 
-_ZNK4llvm8TypeSizecvmEv.exit29.a:                 ; preds = %bb.c, %bb.b, %_ZNK4llvm3LLT13getSizeInBitsEv.exit, %_ZNK4llvm3LLT13getSizeInBitsEv.exit.thread, %_ZNK4llvm8TypeSizecvmEv.exit
-  %.0.in = phi i64 [ %i.ab, %_ZNK4llvm8TypeSizecvmEv.exit ], [ %i.ar, %_ZNK4llvm3LLT13getSizeInBitsEv.exit.thread ], [ %i.ay, %_ZNK4llvm3LLT13getSizeInBitsEv.exit ], [ 0, %bb.b ], [ 0, %bb.c ]
-  %9 = icmp eq i64 %.0.in, 64
-  %10 = zext i1 %9 to i64
-  %11 = getelementptr inbounds nuw [4 x i8], ptr @_ZZNK12_GLOBAL__N_126AArch64InstructionSelector9emitCSINCEN4llvm8RegisterES2_S2_NS1_9AArch64CC8CondCodeERNS1_16MachineIRBuilderEE8OpcTable, i64 %10
-  %12 = load i32, ptr %11, align 4, !tbaa !250
+_ZNK4llvm8TypeSizecvmEv.exit29:                   ; preds = %_ZNK4llvm3LLT13getSizeInBitsEv.exit, %_ZNK4llvm3LLT13getSizeInBitsEv.exit.thread, %_ZNK4llvm8TypeSizecvmEv.exit
+  %.0.in = phi i64 [ %i.ab, %_ZNK4llvm8TypeSizecvmEv.exit ], [ %i.ar, %_ZNK4llvm3LLT13getSizeInBitsEv.exit.thread ], [ %i.ay, %_ZNK4llvm3LLT13getSizeInBitsEv.exit ]
+  %.0.in.fr = freeze i64 %.0.in
+  %9 = icmp eq i64 %.0.in.fr, 64
+  %spec.select69 = select i1 %9, i32 2663, i32 2662
+  br label %_ZNK4llvm8TypeSizecvmEv.exit29.a
+
+_ZNK4llvm8TypeSizecvmEv.exit29.a:                 ; preds = %_ZNK4llvm8TypeSizecvmEv.exit29, %bb.c, %bb.b
+  %10 = phi i32 [ 2662, %bb.c ], [ %spec.select69, %_ZNK4llvm8TypeSizecvmEv.exit29 ], [ 2662, %bb.b ]
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #24
   store i32 %1, ptr %7, align 8, !tbaa !250
   %i.ba = getelementptr inbounds nuw i8, ptr %7, i64 16
@@ -683,7 +685,7 @@ _ZNK4llvm8TypeSizecvmEv.exit29.a:                 ; preds = %bb.c, %bb.b, %_ZNK4
   %i.be = load ptr, ptr %5, align 8, !tbaa !28
   %i.bf = getelementptr inbounds nuw i8, ptr %i.be, i64 32
   %i.bg = load ptr, ptr %i.bf, align 8
-  %i.bh = call { ptr, ptr } %i.bg(ptr noundef nonnull align 8 dereferenceable(96) %5, i32 noundef %12, ptr nonnull %7, i64 1, ptr nonnull %8, i64 2, i64 0) #24 ; 2 uses
+  %i.bh = call { ptr, ptr } %i.bg(ptr noundef nonnull align 8 dereferenceable(96) %5, i32 noundef %10, ptr nonnull %7, i64 1, ptr nonnull %8, i64 2, i64 0) #24 ; 2 uses
   %i.bi = extractvalue { ptr, ptr } %i.bh, 0
   %i.bj = extractvalue { ptr, ptr } %i.bh, 1      ; 3 uses
   %i.bk = zext i32 %4 to i64

@@ -205,7 +205,7 @@ bb.a:
   %.sroa.13.0.copyload = load i32, ptr %.sroa.13.0..sroa_idx, align 4 ; 6 uses
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.x = load i32, ptr %i.w, align 8, !tbaa !259
-  %i.y = icmp eq i32 %i.x, 83                     ; 5 uses
+  %i.y = icmp eq i32 %i.x, 83                     ; 7 uses
   %i.z = tail call noundef ptr @_ZN4llvm19isConstOrConstSplatENS_7SDValueEbb(ptr %.sroa.0252.0.copyload, i32 %.sroa.11.0.copyload, i1 noundef zeroext false, i1 noundef zeroext false) #28 ; 2 uses
   %.not = icmp eq ptr %i.z, null
   br i1 %.not, label %.critedge372, label %bb.b
@@ -344,7 +344,7 @@ _ZN4llvm12SelectionDAG8getSetCCERKNS_5SDLocENS_3EVTENS_7SDValueES5_NS_3ISD8CondC
   %i.bu = extractvalue { i16, ptr } %i.bt, 0      ; 7 uses
   %i.bv = extractvalue { i16, ptr } %i.bt, 1      ; 5 uses
   %i.bw = zext i1 %i.y to i64
-  %i.bx = getelementptr inbounds nuw [12 x i8], ptr @_ZZNK4llvm14TargetLowering10expandMULOEPNS_6SDNodeERNS_7SDValueES4_RNS_12SelectionDAGEE3Ops, i64 %i.bw ; 3 uses
+  %i.bx = getelementptr inbounds nuw [12 x i8], ptr @_ZZNK4llvm14TargetLowering10expandMULOEPNS_6SDNodeERNS_7SDValueES4_RNS_12SelectionDAGEE3Ops, i64 %i.bw ; 2 uses
   %i.by = load i32, ptr %i.bx, align 4, !tbaa !257 ; 3 uses
   %.sroa.0181.0.copyload = load i16, ptr %18, align 8, !tbaa !352 ; 9 uses
   %.sroa.2183.0.copyload = load ptr, ptr %i.h, align 8, !tbaa !305 ; 4 uses
@@ -372,7 +372,7 @@ _ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit: ; preds
   %i.ch = load i8, ptr %i.cg, align 1, !tbaa !369
   %i.ci = and i8 %i.ch, -5
   %spec.select.i = icmp eq i8 %i.ci, 0
-  br i1 %spec.select.i, label %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit.thread490, label %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388
+  br i1 %spec.select.i, label %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit.thread490, label %41
 
 _ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit.thread: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i
   %i.cj = getelementptr inbounds nuw i8, ptr %0, i64 6184
@@ -407,21 +407,29 @@ _ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit.thread49
   store i32 1, ptr %i.br, align 8, !tbaa !257
   br label %bb.l
 
+41:                                               ; preds = %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit
+  %42 = select i1 %i.y, i32 180, i32 179
+  br label %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388
+
 _ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i382: ; preds = %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit.thread
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 112
   %.phi.trans.insert511 = getelementptr inbounds nuw [8 x i8], ptr %.phi.trans.insert, i64 %i.cb
   %.pre = load ptr, ptr %.phi.trans.insert511, align 8, !tbaa !363
   %i.ct = icmp eq ptr %.pre, null
-  br i1 %i.ct, label %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388.thread, label %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388
+  br i1 %i.ct, label %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388.thread, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i382._ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388_crit_edge
 
-_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388: ; preds = %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i382
-  %.in = getelementptr inbounds nuw i8, ptr %i.bx, i64 4
-  %41 = load i32, ptr %.in, align 4, !tbaa !257   ; 2 uses
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i382._ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388_crit_edge: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i382
+  %43 = select i1 %i.y, i32 180, i32 179
+  %.pre512 = zext i16 %.sroa.0181.0.copyload to i64
+  br label %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388
+
+_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388: ; preds = %41, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i382._ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388_crit_edge
+  %.pre-phi513 = phi i64 [ %.pre512, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i382._ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388_crit_edge ], [ 1, %41 ]
+  %44 = phi i32 [ %43, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i382._ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388_crit_edge ], [ %42, %41 ] ; 2 uses
   %i.cu = getelementptr inbounds nuw i8, ptr %0, i64 6184
-  %42 = zext nneg i32 %41 to i64
-  %i.cv = zext i16 %.sroa.0181.0.copyload to i64
-  %i.cw = getelementptr inbounds nuw [537 x i8], ptr %i.cu, i64 %i.cv
-  %i.cx = getelementptr inbounds nuw i8, ptr %i.cw, i64 %42
+  %i.cv = zext nneg i32 %44 to i64
+  %i.cw = getelementptr inbounds nuw [537 x i8], ptr %i.cu, i64 %.pre-phi513
+  %i.cx = getelementptr inbounds nuw i8, ptr %i.cw, i64 %i.cv
   %i.cy = load i8, ptr %i.cx, align 1, !tbaa !369
   %i.cz = and i8 %i.cy, -5
   %spec.select.i387 = icmp eq i8 %i.cz, 0
@@ -455,7 +463,7 @@ _ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit388.threa
   store i32 %.sroa.11.0.copyload, ptr %.sroa.11.0..sroa_idx263, align 8, !tbaa !257
   %.sroa.13.0..sroa_idx275 = getelementptr inbounds nuw i8, ptr %29, i64 12
   store i32 %.sroa.13.0.copyload, ptr %.sroa.13.0..sroa_idx275, align 4
-  %i.db = call { ptr, i32 } @_ZN4llvm12SelectionDAG7getNodeEjRKNS_5SDLocENS_3EVTENS_7SDValueES5_(ptr noundef nonnull align 8 dereferenceable(920) %4, i32 noundef %41, ptr noundef nonnull align 8 dereferenceable(12) %17, i16 %.sroa.0140.0.copyload, ptr %.sroa.2142.0.copyload, ptr noundef nonnull byval(%"class.llvm::SDValue") align 8 %28, ptr noundef nonnull byval(%"class.llvm::SDValue") align 8 %29) #28 ; 2 uses
+  %i.db = call { ptr, i32 } @_ZN4llvm12SelectionDAG7getNodeEjRKNS_5SDLocENS_3EVTENS_7SDValueES5_(ptr noundef nonnull align 8 dereferenceable(920) %4, i32 noundef %44, ptr noundef nonnull align 8 dereferenceable(12) %17, i16 %.sroa.0140.0.copyload, ptr %.sroa.2142.0.copyload, ptr noundef nonnull byval(%"class.llvm::SDValue") align 8 %28, ptr noundef nonnull byval(%"class.llvm::SDValue") align 8 %29) #28 ; 2 uses
   %.fca.0.extract136 = extractvalue { ptr, i32 } %i.db, 0
   %.fca.1.extract137 = extractvalue { ptr, i32 } %i.db, 1
   store ptr %.fca.0.extract136, ptr %23, align 8, !tbaa !258

@@ -95,7 +95,6 @@ target triple = "x86_64-pc-linux-gnu"
 @__func__.heap_prepare_insert = private unnamed_addr constant [20 x i8] c"heap_prepare_insert\00", align 1
 @.str.31 = private unnamed_addr constant [30 x i8] c"invalid lock tuple mode %d/%s\00", align 1
 @.str.32 = private unnamed_addr constant [5 x i8] c"true\00", align 1
-@.str.33 = private unnamed_addr constant [6 x i8] c"false\00", align 1
 @__func__.get_mxact_status_for_lock = private unnamed_addr constant [26 x i8] c"get_mxact_status_for_lock\00", align 1
 @__func__.heap_acquire_tuplock = private unnamed_addr constant [21 x i8] c"heap_acquire_tuplock\00", align 1
 @.str.34 = private unnamed_addr constant [18 x i8] c"invalid lock mode\00", align 1
@@ -498,7 +497,7 @@ bb.i:                                             ; preds = %bb.h
   %i.p = and i32 %i.f, 128
   %i.q = icmp ne i32 %i.p, 0                      ; 2 uses
   %i.r = tail call zeroext i1 @MultiXactIdIsRunning(i32 noundef %0, i1 noundef zeroext %i.q) #12
-  br i1 %i.r, label %bb.o, label %bb.j
+  br i1 %i.r, label %9, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   br i1 %i.q, label %.outer._crit_edge, label %bb.k
@@ -540,26 +539,33 @@ MultiXactIdGetUpdateXid.exit:                     ; preds = %bb.k, %.loopexit.i
   %.1.i = phi i32 [ %.08.i, %.loopexit.i ], [ 0, %bb.k ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #12
   %i.aa = call zeroext i1 @TransactionIdDidCommit(i32 noundef %.1.i) #12
-  br i1 %i.aa, label %bb.o, label %.outer._crit_edge
+  br i1 %i.aa, label %9, label %.outer._crit_edge
 
-bb.o:                                             ; preds = %MultiXactIdGetUpdateXid.exit, %bb.i
+9:                                                ; preds = %MultiXactIdGetUpdateXid.exit, %bb.i
+  br i1 %5, label %bb.o, label %.thread.i
+
+.thread.i:                                        ; preds = %9
+  %10 = icmp ult i32 %4, 4
+  call void @llvm.assume(i1 %10)
+  br label %get_mxact_status_for_lock.exit
+
+bb.o:                                             ; preds = %9
   %i.ab = zext i32 %4 to i64
   %i.ac = getelementptr inbounds nuw [12 x i8], ptr @tupleLockExtraInfo, i64 %i.ab
-  %.0.in.v.i = select i1 %5, i64 8, i64 4
-  %.0.in.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 %.0.in.v.i
-  %.0.i = load i32, ptr %.0.in.i, align 4         ; 2 uses
-  %9 = icmp eq i32 %.0.i, -1
-  br i1 %9, label %bb.p, label %get_mxact_status_for_lock.exit
+  %.0.in.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
+  %.0.i = load i32, ptr %.0.in.i, align 4
+  %11 = icmp ult i32 %4, 2
+  br i1 %11, label %bb.p, label %get_mxact_status_for_lock.exit
 
 bb.p:                                             ; preds = %bb.o
   %i.ad = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #13 ; 0 uses
-  %10 = select i1 %5, ptr @.str.32, ptr @.str.33
-  %i.ae = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.31, i32 noundef %4, ptr noundef nonnull %10) #12 ; 0 uses
+  %i.ae = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.31, i32 noundef %4, ptr noundef nonnull @.str.32) #12 ; 0 uses
   call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 4503, ptr noundef nonnull @__func__.get_mxact_status_for_lock) #12
   unreachable
 
-get_mxact_status_for_lock.exit:                   ; preds = %bb.o
-  %i.af = call i32 @MultiXactIdExpand(i32 noundef %0, i32 noundef %3, i32 noundef %.0.i) #12 ; 2 uses
+get_mxact_status_for_lock.exit:                   ; preds = %.thread.i, %bb.o
+  %.08.i98 = phi i32 [ %4, %.thread.i ], [ %.0.i, %bb.o ]
+  %i.af = call i32 @MultiXactIdExpand(i32 noundef %0, i32 noundef %3, i32 noundef %.08.i98) #12 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #12
   %i.ag = call i32 @GetMultiXactIdMembers(i32 noundef %i.af, ptr noundef nonnull %i.d, i1 noundef zeroext false, i1 noundef zeroext false) #12 ; 4 uses
   %i.ah = icmp sgt i32 %i.ag, 0
@@ -712,26 +718,33 @@ bb.ad:                                            ; preds = %bb.ac, %.split96.i
 bb.ae:                                            ; preds = %.lr.ph.lr.ph
   %i.bm = and i32 %i.f, 1024
   %.not90 = icmp eq i32 %i.bm, 0
-  br i1 %.not90, label %bb.av, label %bb.af
+  br i1 %.not90, label %bb.av, label %12
 
-bb.af:                                            ; preds = %bb.ae
+12:                                               ; preds = %bb.ae
+  br i1 %5, label %bb.af, label %.thread.i103
+
+.thread.i103:                                     ; preds = %12
+  %13 = icmp ult i32 %4, 4
+  tail call void @llvm.assume(i1 %13)
+  br label %get_mxact_status_for_lock.exit105
+
+bb.af:                                            ; preds = %12
   %i.bn = zext i32 %4 to i64
   %i.bo = getelementptr inbounds nuw [12 x i8], ptr @tupleLockExtraInfo, i64 %i.bn
-  %.0.in.v.i102 = select i1 %5, i64 8, i64 4
-  %.0.in.i103 = getelementptr inbounds nuw i8, ptr %i.bo, i64 %.0.in.v.i102
-  %.0.i104 = load i32, ptr %.0.in.i103, align 4   ; 2 uses
-  %11 = icmp eq i32 %.0.i104, -1
-  br i1 %11, label %bb.ag, label %get_mxact_status_for_lock.exit105
+  %.0.in.i103 = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
+  %.0.i104 = load i32, ptr %.0.in.i103, align 4
+  %14 = icmp ult i32 %4, 2
+  br i1 %14, label %bb.ag, label %get_mxact_status_for_lock.exit105
 
 bb.ag:                                            ; preds = %bb.af
   %i.bp = tail call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #13 ; 0 uses
-  %12 = select i1 %5, ptr @.str.32, ptr @.str.33
-  %i.bq = tail call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.31, i32 noundef %4, ptr noundef nonnull %12) #12 ; 0 uses
+  %i.bq = tail call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.31, i32 noundef %4, ptr noundef nonnull @.str.32) #12 ; 0 uses
   tail call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 4503, ptr noundef nonnull @__func__.get_mxact_status_for_lock) #12
   unreachable
 
-get_mxact_status_for_lock.exit105:                ; preds = %bb.af
-  %i.br = tail call i32 @MultiXactIdCreate(i32 noundef %0, i32 noundef %.96, i32 noundef %3, i32 noundef %.0.i104) #12 ; 2 uses
+get_mxact_status_for_lock.exit105:                ; preds = %.thread.i103, %bb.af
+  %.08.i104 = phi i32 [ %4, %.thread.i103 ], [ %.0.i104, %bb.af ]
+  %i.br = tail call i32 @MultiXactIdCreate(i32 noundef %0, i32 noundef %.96, i32 noundef %3, i32 noundef %.08.i104) #12 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #12
   %i.bs = call i32 @GetMultiXactIdMembers(i32 noundef %i.br, ptr noundef nonnull %i.c, i1 noundef zeroext false, i1 noundef zeroext false) #12 ; 4 uses
   %i.bt = icmp sgt i32 %i.bs, 0
@@ -923,7 +936,7 @@ bb.ba:                                            ; preds = %bb.az
 
 bb.bb:                                            ; preds = %bb.aw, %bb.ax, %.fold.split, %bb.ay
   %.075 = phi i32 [ 1, %.fold.split ], [ 0, %bb.ax ], [ %.95, %bb.ay ], [ %.96, %bb.aw ] ; 2 uses
-  br i1 %i.i, label %bb.bc, label %bb.bd
+  br i1 %i.i, label %bb.bc, label %15
 
 bb.bc:                                            ; preds = %bb.bb
   %i.di = zext nneg i32 %.075 to i64
@@ -932,24 +945,31 @@ bb.bc:                                            ; preds = %bb.bb
   %spec.select = tail call i32 @llvm.umax.i32(i32 %4, i32 %i.dk)
   br label %.outer._crit_edge
 
-bb.bd:                                            ; preds = %bb.bb
+15:                                               ; preds = %bb.bb
+  br i1 %5, label %bb.bd, label %.thread.i127
+
+.thread.i127:                                     ; preds = %15
+  %16 = icmp ult i32 %4, 4
+  tail call void @llvm.assume(i1 %16)
+  br label %get_mxact_status_for_lock.exit130
+
+bb.bd:                                            ; preds = %15
   %i.dl = zext i32 %4 to i64
   %i.dm = getelementptr inbounds nuw [12 x i8], ptr @tupleLockExtraInfo, i64 %i.dl
-  %.0.in.v.i127 = select i1 %5, i64 8, i64 4
-  %.0.in.i128 = getelementptr inbounds nuw i8, ptr %i.dm, i64 %.0.in.v.i127
-  %.0.i129 = load i32, ptr %.0.in.i128, align 4   ; 2 uses
-  %13 = icmp eq i32 %.0.i129, -1
-  br i1 %13, label %bb.be, label %get_mxact_status_for_lock.exit130
+  %.0.in.i128 = getelementptr inbounds nuw i8, ptr %i.dm, i64 8
+  %.0.i129 = load i32, ptr %.0.in.i128, align 4
+  %17 = icmp ult i32 %4, 2
+  br i1 %17, label %bb.be, label %get_mxact_status_for_lock.exit130
 
 bb.be:                                            ; preds = %bb.bd
   %i.dn = tail call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #13 ; 0 uses
-  %14 = select i1 %5, ptr @.str.32, ptr @.str.33
-  %i.do = tail call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.31, i32 noundef %4, ptr noundef nonnull %14) #12 ; 0 uses
+  %i.do = tail call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.31, i32 noundef %4, ptr noundef nonnull @.str.32) #12 ; 0 uses
   tail call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 4503, ptr noundef nonnull @__func__.get_mxact_status_for_lock) #12
   unreachable
 
-get_mxact_status_for_lock.exit130:                ; preds = %bb.bd
-  %i.dp = tail call i32 @MultiXactIdCreate(i32 noundef %0, i32 noundef %.075, i32 noundef %3, i32 noundef %.0.i129) #12 ; 2 uses
+get_mxact_status_for_lock.exit130:                ; preds = %.thread.i127, %bb.bd
+  %.08.i128 = phi i32 [ %4, %.thread.i127 ], [ %.0.i129, %bb.bd ]
+  %i.dp = tail call i32 @MultiXactIdCreate(i32 noundef %0, i32 noundef %.075, i32 noundef %3, i32 noundef %.08.i128) #12 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #12
   %i.dq = call i32 @GetMultiXactIdMembers(i32 noundef %i.dp, ptr noundef nonnull %i.b, i1 noundef zeroext false, i1 noundef zeroext false) #12 ; 4 uses
   %i.dr = icmp sgt i32 %i.dq, 0
@@ -1104,26 +1124,33 @@ bb.bt:                                            ; preds = %bb.av
 
 bb.bu:                                            ; preds = %bb.bt
   %i.ew = tail call zeroext i1 @TransactionIdDidCommit(i32 noundef %0) #12
-  br i1 %i.ew, label %bb.bv, label %.outer._crit_edge
+  br i1 %i.ew, label %18, label %.outer._crit_edge
 
-bb.bv:                                            ; preds = %bb.bu
+18:                                               ; preds = %bb.bu
+  br i1 %5, label %bb.bv, label %.thread.i151
+
+.thread.i151:                                     ; preds = %18
+  %19 = icmp ult i32 %4, 4
+  tail call void @llvm.assume(i1 %19)
+  br label %get_mxact_status_for_lock.exit155
+
+bb.bv:                                            ; preds = %18
   %i.ex = zext i32 %4 to i64
   %i.ey = getelementptr inbounds nuw [12 x i8], ptr @tupleLockExtraInfo, i64 %i.ex
-  %.0.in.v.i152 = select i1 %5, i64 8, i64 4
-  %.0.in.i153 = getelementptr inbounds nuw i8, ptr %i.ey, i64 %.0.in.v.i152
-  %.0.i154 = load i32, ptr %.0.in.i153, align 4   ; 2 uses
-  %15 = icmp eq i32 %.0.i154, -1
-  br i1 %15, label %bb.bw, label %get_mxact_status_for_lock.exit155
+  %.0.in.i153 = getelementptr inbounds nuw i8, ptr %i.ey, i64 8
+  %.0.i154 = load i32, ptr %.0.in.i153, align 4
+  %20 = icmp ult i32 %4, 2
+  br i1 %20, label %bb.bw, label %get_mxact_status_for_lock.exit155
 
 bb.bw:                                            ; preds = %bb.bv
   %i.ez = tail call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #13 ; 0 uses
-  %16 = select i1 %5, ptr @.str.32, ptr @.str.33
-  %i.fa = tail call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.31, i32 noundef %4, ptr noundef nonnull %16) #12 ; 0 uses
+  %i.fa = tail call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.31, i32 noundef %4, ptr noundef nonnull @.str.32) #12 ; 0 uses
   tail call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 4503, ptr noundef nonnull @__func__.get_mxact_status_for_lock) #12
   unreachable
 
-get_mxact_status_for_lock.exit155:                ; preds = %bb.bv
-  %i.fb = tail call i32 @MultiXactIdCreate(i32 noundef %0, i32 noundef %.96, i32 noundef %3, i32 noundef %.0.i154) #12 ; 2 uses
+get_mxact_status_for_lock.exit155:                ; preds = %.thread.i151, %bb.bv
+  %.08.i152 = phi i32 [ %4, %.thread.i151 ], [ %.0.i154, %bb.bv ]
+  %i.fb = tail call i32 @MultiXactIdCreate(i32 noundef %0, i32 noundef %.96, i32 noundef %3, i32 noundef %.08.i152) #12 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   %i.fc = call i32 @GetMultiXactIdMembers(i32 noundef %i.fb, ptr noundef nonnull %i.a, i1 noundef zeroext false, i1 noundef zeroext false) #12 ; 4 uses
   %i.fd = icmp sgt i32 %i.fc, 0
@@ -1526,8 +1553,8 @@ BufferGetPage.exit285:                            ; preds = %bb.f, %bb.g
 .lr.ph440:                                        ; preds = %BufferGetPage.exit285
   %not. = xor i1 %5, true
   %i.bh = zext i32 %3 to i64
-  %i.bi = getelementptr inbounds nuw [12 x i8], ptr @tupleLockExtraInfo, i64 %i.bh ; 4 uses
-  %.0.in.i = getelementptr inbounds nuw i8, ptr %i.bi, i64 4
+  %i.bi = getelementptr inbounds nuw [12 x i8], ptr @tupleLockExtraInfo, i64 %i.bh ; 3 uses
+  %10 = icmp ult i32 %3, 4
   %i.bj = getelementptr i8, ptr %.0.i.i284, i64 10 ; 2 uses
   br label %bb.h
 
@@ -1874,7 +1901,7 @@ heap_acquire_tuplock.exit.thread:                 ; preds = %bb.an, %bb.ao, %bb.
   br i1 %.not261, label %bb.ax, label %get_mxact_status_for_lock.exit
 
 get_mxact_status_for_lock.exit:                   ; preds = %heap_acquire_tuplock.exit.thread
-  %.0.i288 = load i32, ptr %.0.in.i, align 4      ; 3 uses
+  call void @llvm.assume(i1 %10)
   switch i32 %4, label %.thread367 [
     i32 0, label %bb.as
     i32 1, label %bb.at
@@ -1882,17 +1909,17 @@ get_mxact_status_for_lock.exit:                   ; preds = %heap_acquire_tuploc
   ]
 
 bb.as:                                            ; preds = %get_mxact_status_for_lock.exit
-  %i.fw = call fastcc zeroext i1 @Do_MultiXactIdWait(i32 noundef %.val277, i32 noundef range(i32 0, 6) %.0.i288, i16 noundef zeroext %i.bp, i1 noundef zeroext false, ptr noundef %0, ptr noundef nonnull %i.g, i32 noundef 3, ptr noundef null, i1 noundef zeroext false) ; 0 uses
+  %i.fw = call fastcc zeroext i1 @Do_MultiXactIdWait(i32 noundef %.val277, i32 noundef range(i32 0, 6) %3, i16 noundef zeroext %i.bp, i1 noundef zeroext false, ptr noundef %0, ptr noundef nonnull %i.g, i32 noundef 3, ptr noundef null, i1 noundef zeroext false) ; 0 uses
   br label %.thread367
 
 bb.at:                                            ; preds = %get_mxact_status_for_lock.exit
-  %i.fx = call fastcc noundef zeroext i1 @Do_MultiXactIdWait(i32 noundef %.val277, i32 noundef range(i32 0, 4) %.0.i288, i16 noundef zeroext %i.bp, i1 noundef zeroext true, ptr noundef %0, ptr noundef null, i32 noundef 0, ptr noundef null, i1 noundef zeroext false)
+  %i.fx = call fastcc noundef zeroext i1 @Do_MultiXactIdWait(i32 noundef %.val277, i32 noundef range(i32 0, 4) %3, i16 noundef zeroext %i.bp, i1 noundef zeroext true, ptr noundef %0, ptr noundef null, i32 noundef 0, ptr noundef null, i1 noundef zeroext false)
   br i1 %i.fx, label %.thread367, label %bb.aw
 
 bb.au:                                            ; preds = %get_mxact_status_for_lock.exit
   %i.fy = load i8, ptr @log_lock_failures, align 1, !range !9, !noundef !10
   %i.fz = trunc nuw i8 %i.fy to i1
-  %i.ga = call fastcc noundef zeroext i1 @Do_MultiXactIdWait(i32 noundef %.val277, i32 noundef range(i32 0, 4) %.0.i288, i16 noundef zeroext %i.bp, i1 noundef zeroext true, ptr noundef %0, ptr noundef null, i32 noundef 0, ptr noundef null, i1 noundef zeroext %i.fz)
+  %i.ga = call fastcc noundef zeroext i1 @Do_MultiXactIdWait(i32 noundef %.val277, i32 noundef range(i32 0, 4) %3, i16 noundef zeroext %i.bp, i1 noundef zeroext true, ptr noundef %0, ptr noundef null, i32 noundef 0, ptr noundef null, i1 noundef zeroext %i.fz)
   br i1 %i.ga, label %.thread367, label %bb.av
 
 bb.av:                                            ; preds = %bb.au
@@ -2295,10 +2322,8 @@ declare zeroext i1 @TransactionIdIsInProgress(i32 noundef) local_unnamed_addr #3
 define internal fastcc range(i32 0, 5) i32 @test_lockmode_for_conflict(i32 noundef %0, i32 noundef %1, i32 noundef %2, ptr noundef nonnull %3, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 1)) %4) unnamed_addr #2 {
 get_mxact_status_for_lock.exit:
   store i8 0, ptr %4, align 1
-  %5 = zext i32 %2 to i64
-  %6 = getelementptr inbounds nuw [12 x i8], ptr @tupleLockExtraInfo, i64 %5
-  %.0.in.i = getelementptr inbounds nuw i8, ptr %6, i64 4
-  %.0.i = load i32, ptr %.0.in.i, align 4         ; 2 uses
+  %5 = icmp ult i32 %2, 4
+  tail call void @llvm.assume(i1 %5)
   %i.a = tail call zeroext i1 @TransactionIdIsCurrentTransactionId(i32 noundef %1) #12
   br i1 %i.a, label %bb.h, label %bb.a
 
@@ -2313,7 +2338,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = sext i32 %i.e to i64
   %i.g = getelementptr inbounds [12 x i8], ptr @tupleLockExtraInfo, i64 %i.f
   %i.h = load i32, ptr %i.g, align 4
-  %i.i = zext i32 %.0.i to i64
+  %i.i = zext nneg i32 %2 to i64
   %i.j = getelementptr inbounds nuw [4 x i8], ptr @MultiXactStatusLock, i64 %i.i
   %i.k = load i32, ptr %i.j, align 4
   %i.l = sext i32 %i.k to i64
@@ -2343,7 +2368,7 @@ bb.f:                                             ; preds = %bb.e
   %i.v = sext i32 %i.u to i64
   %i.w = getelementptr inbounds [12 x i8], ptr @tupleLockExtraInfo, i64 %i.v
   %i.x = load i32, ptr %i.w, align 4
-  %i.y = zext i32 %.0.i to i64
+  %i.y = zext nneg i32 %2 to i64
   %i.z = getelementptr inbounds nuw [4 x i8], ptr @MultiXactStatusLock, i64 %i.y
   %i.aa = load i32, ptr %i.z, align 4
   %i.ab = sext i32 %i.aa to i64

@@ -30,7 +30,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.9 = private unnamed_addr constant [8 x i8] c"blocked\00", align 1
 @.str.10 = private unnamed_addr constant [4 x i8] c"eof\00", align 1
 @.str.11 = private unnamed_addr constant [4 x i8] c"%s\0A\00", align 1
-@php_sockop_set_option.shutdown_how = internal unnamed_addr constant [3 x i32] [i32 0, i32 1, i32 2], align 4
 @zend_empty_string = external local_unnamed_addr global ptr, align 8
 @.str.12 = private unnamed_addr constant [29 x i8] c"Failed to create unix socket\00", align 1
 @.str.13 = private unnamed_addr constant [7 x i8] c"socket\00", align 1
@@ -75,12 +74,12 @@ bb.c:                                             ; preds = %bb.b
   %i.j = trunc nuw i8 %i.i to i1
   %i.k = and i1 %i.g, %i.j
   %i.l = select i1 %i.k, i32 64, i32 0
-  %i.m = tail call i64 @send(i32 noundef %i.c, ptr noundef %1, i64 noundef %2, i32 noundef %i.l) #13 ; 4 uses
+  %i.m = tail call i64 @send(i32 noundef %i.c, ptr noundef %1, i64 noundef %2, i32 noundef %i.l) #14 ; 4 uses
   %i.n = icmp slt i64 %i.m, 1
   br i1 %i.n, label %.lr.ph109, label %.thread81
 
 .lr.ph109:                                        ; preds = %bb.c
-  %i.o = tail call ptr @__errno_location() #14    ; 5 uses
+  %i.o = tail call ptr @__errno_location() #15    ; 5 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 5 ; 3 uses
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 4 uses
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 6 ; 8 uses
@@ -101,7 +100,7 @@ bb.d:                                             ; preds = %.lr.ph109.split.us
 .split.us.us:                                     ; preds = %bb.d
   store i8 0, ptr %i.p, align 1, !tbaa !35
   %i.y = load i32, ptr %i.b, align 8, !tbaa !29
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   store i32 %i.y, ptr %3, align 4, !tbaa !37
   store i16 4, ptr %i.q, align 4, !tbaa !38
   store i16 0, ptr %i.r, align 2, !tbaa !39
@@ -119,12 +118,12 @@ bb.e:                                             ; preds = %.split.us.us
 
 php_pollfd_for.exit.us.us.peel:                   ; preds = %bb.e, %.split.us.us
   %.0.i.i.us.us.peel = phi i32 [ %i.ae, %bb.e ], [ -1, %.split.us.us ]
-  %i.af = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef %.0.i.i.us.us.peel) #13 ; 2 uses
+  %i.af = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef %.0.i.i.us.us.peel) #14 ; 2 uses
   %i.ag = icmp sgt i32 %i.af, 0
   %i.ah = load i16, ptr %i.r, align 2
   %i.ai = sext i16 %i.ah to i32
   %.0.i.us.us.peel = select i1 %i.ag, i32 %i.ai, i32 %i.af ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #14
   %i.aj = icmp eq i32 %.0.i.us.us.peel, 0
   br i1 %i.aj, label %.split97, label %bb.f
 
@@ -139,7 +138,7 @@ bb.g:                                             ; preds = %bb.f
 
 .peel.next:                                       ; preds = %bb.g, %bb.j
   %i.an = load i32, ptr %i.b, align 8, !tbaa !29
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   store i32 %i.an, ptr %3, align 4, !tbaa !37
   store i16 4, ptr %i.q, align 4, !tbaa !38
   store i16 0, ptr %i.r, align 2, !tbaa !39
@@ -157,12 +156,12 @@ bb.h:                                             ; preds = %.peel.next
 
 php_pollfd_for.exit.us.us:                        ; preds = %bb.h, %.peel.next
   %.0.i.i.us.us = phi i32 [ %i.at, %bb.h ], [ -1, %.peel.next ]
-  %i.au = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef %.0.i.i.us.us) #13 ; 2 uses
+  %i.au = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef %.0.i.i.us.us) #14 ; 2 uses
   %i.av = icmp sgt i32 %i.au, 0
   %i.aw = load i16, ptr %i.r, align 2
   %i.ax = sext i16 %i.aw to i32
   %.0.i.us.us = select i1 %i.av, i32 %i.ax, i32 %i.au ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #14
   %i.ay = icmp eq i32 %.0.i.us.us, 0
   br i1 %i.ay, label %.split97, label %bb.i
 
@@ -180,13 +179,13 @@ bb.j:                                             ; preds = %bb.i
   %i.bd = load i8, ptr %i.h, align 4, !tbaa !31, !range !32, !noundef !33
   %i.be = shl nuw nsw i8 %i.bd, 6
   %i.bf = zext nneg i8 %i.be to i32
-  %i.bg = call i64 @send(i32 noundef %i.bc, ptr noundef %1, i64 noundef %2, i32 noundef %i.bf) #13 ; 3 uses
+  %i.bg = call i64 @send(i32 noundef %i.bc, ptr noundef %1, i64 noundef %2, i32 noundef %i.bf) #14 ; 3 uses
   %i.bh = icmp slt i64 %i.bg, 1
   br i1 %i.bh, label %.lr.ph109.split.us, label %.thread81
 
 .loopexit.split:                                  ; preds = %.lr.ph
   %i.bi = load i32, ptr %i.b, align 8, !tbaa !29
-  %i.bj = call i64 @send(i32 noundef %i.bi, ptr noundef %1, i64 noundef %2, i32 noundef 0) #13 ; 3 uses
+  %i.bj = call i64 @send(i32 noundef %i.bi, ptr noundef %1, i64 noundef %2, i32 noundef 0) #14 ; 3 uses
   %i.bk = icmp slt i64 %i.bj, 1
   br i1 %i.bk, label %.lr.ph109.split, label %.thread81
 
@@ -204,31 +203,31 @@ bb.k:                                             ; preds = %.lr.ph109.split
 .split:                                           ; preds = %bb.k
   store i8 0, ptr %i.p, align 1, !tbaa !35
   %i.bq = load i32, ptr %i.b, align 8, !tbaa !29
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   store i32 %i.bq, ptr %3, align 4, !tbaa !37
   store i16 4, ptr %i.q, align 4, !tbaa !38
   store i16 0, ptr %i.r, align 2, !tbaa !39
-  %i.br = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef -1) #13 ; 2 uses
+  %i.br = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef -1) #14 ; 2 uses
   %i.bs = icmp sgt i32 %i.br, 0
   %i.bt = load i16, ptr %i.r, align 2
   %i.bu = sext i16 %i.bt to i32
   %.0.i102 = select i1 %i.bs, i32 %i.bu, i32 %i.br ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #14
   %i.bv = icmp eq i32 %.0.i102, 0
   br i1 %i.bv, label %.split97, label %.lr.ph
 
 php_pollfd_for.exit:                              ; preds = %bb.l
   %i.bw = load i32, ptr %i.b, align 8, !tbaa !29
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   store i32 %i.bw, ptr %3, align 4, !tbaa !37
   store i16 4, ptr %i.q, align 4, !tbaa !38
   store i16 0, ptr %i.r, align 2, !tbaa !39
-  %i.bx = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef -1) #13 ; 2 uses
+  %i.bx = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef -1) #14 ; 2 uses
   %i.by = icmp sgt i32 %i.bx, 0
   %i.bz = load i16, ptr %i.r, align 2
   %i.ca = sext i16 %i.bz to i32
   %.0.i = select i1 %i.by, i32 %i.ca, i32 %i.bx   ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #14
   %i.cb = icmp eq i32 %.0.i, 0
   br i1 %i.cb, label %.split97, label %.lr.ph, !llvm.loop !75
 
@@ -259,9 +258,9 @@ bb.l:                                             ; preds = %.lr.ph
 
 bb.m:                                             ; preds = %.thread
   %i.cj = sext i32 %.3 to i64
-  %i.ck = call ptr @php_socket_strerror(i64 noundef %i.cj, ptr noundef null, i64 noundef 0) #13 ; 2 uses
-  call void (ptr, i32, ptr, ...) @php_error_docref(ptr noundef null, i32 noundef 8, ptr noundef nonnull @.str.7, i64 noundef %2, i32 noundef %.3, ptr noundef %i.ck) #13
-  call void @_efree(ptr noundef %i.ck) #13
+  %i.ck = call ptr @php_socket_strerror(i64 noundef %i.cj, ptr noundef null, i64 noundef 0) #14 ; 2 uses
+  call void (ptr, i32, ptr, ...) @php_error_docref(ptr noundef null, i32 noundef 8, ptr noundef nonnull @.str.7, i64 noundef %2, i32 noundef %.3, ptr noundef %i.ck) #14
+  call void @_efree(ptr noundef %i.ck) #14
   br label %.critedge
 
 .thread81:                                        ; preds = %.loopexit.split, %.loopexit.split.us.us, %bb.c
@@ -296,7 +295,7 @@ bb.q:                                             ; preds = %bb.p
   store i64 %i.cw, ptr %i.cu, align 8, !tbaa !52
   %i.cx = getelementptr inbounds nuw i8, ptr %i.cq, i64 40
   %i.cy = load i64, ptr %i.cx, align 8, !tbaa !53
-  call void @php_stream_notification_notify(ptr noundef nonnull %i.co, i32 noundef 7, i32 noundef 0, ptr noundef null, i32 noundef 0, i64 noundef %i.cw, i64 noundef %i.cy, ptr noundef null) #13
+  call void @php_stream_notification_notify(ptr noundef nonnull %i.co, i32 noundef 7, i32 noundef 0, ptr noundef null, i32 noundef 0, i64 noundef %i.cw, i64 noundef %i.cy, ptr noundef null) #14
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.k, %bb.d, %bb.m, %.thread, %bb.q, %bb.p, %bb.o, %bb.n, %.thread81, %bb.a, %bb.b
@@ -369,16 +368,16 @@ php_pollfd_for.exit.us.preheader.i:               ; preds = %.thread65
 
 php_pollfd_for.exit.us.i:                         ; preds = %bb.h, %php_pollfd_for.exit.us.preheader.i
   %i.y = load i32, ptr %i.b, align 8, !tbaa !29
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   store i32 %i.y, ptr %3, align 4, !tbaa !37
   store i16 25, ptr %i.w, align 4, !tbaa !38
   store i16 0, ptr %i.x, align 2, !tbaa !39
-  %i.z = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef -1) #13 ; 2 uses
+  %i.z = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef -1) #14 ; 2 uses
   %i.aa = icmp sgt i32 %i.z, 0
   %i.ab = load i16, ptr %i.x, align 2
   %i.ac = sext i16 %i.ab to i32
   %.0.i.us.i = select i1 %i.aa, i32 %i.ac, i32 %i.z ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #14
   %i.ad = icmp eq i32 %.0.i.us.i, 0
   br i1 %i.ad, label %.thread.i, label %bb.g
 
@@ -387,14 +386,14 @@ bb.g:                                             ; preds = %php_pollfd_for.exit
   br i1 %i.ae, label %php_sock_stream_wait_for_data.exit, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.af = tail call ptr @__errno_location() #14
+  %i.af = tail call ptr @__errno_location() #15
   %i.ag = load i32, ptr %i.af, align 4, !tbaa !34
   %.not.us.i = icmp eq i32 %i.ag, 4
   br i1 %.not.us.i, label %php_pollfd_for.exit.us.i, label %php_sock_stream_wait_for_data.exit
 
 .split.i:                                         ; preds = %bb.k, %.split.preheader.i
   %i.ah = load i32, ptr %i.b, align 8, !tbaa !29
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   store i32 %i.ah, ptr %3, align 4, !tbaa !37
   store i16 25, ptr %i.t, align 4, !tbaa !38
   store i16 0, ptr %i.u, align 2, !tbaa !39
@@ -412,12 +411,12 @@ bb.i:                                             ; preds = %.split.i
 
 php_pollfd_for.exit.i:                            ; preds = %bb.i, %.split.i
   %.0.i.i.i = phi i32 [ %i.an, %bb.i ], [ -1, %.split.i ]
-  %i.ao = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef %.0.i.i.i) #13 ; 2 uses
+  %i.ao = call i32 @poll(ptr noundef nonnull %3, i64 noundef 1, i32 noundef %.0.i.i.i) #14 ; 2 uses
   %i.ap = icmp sgt i32 %i.ao, 0
   %i.aq = load i16, ptr %i.u, align 2
   %i.ar = sext i16 %i.aq to i32
   %.0.i.i = select i1 %i.ap, i32 %i.ar, i32 %i.ao ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #14
   %i.as = icmp eq i32 %.0.i.i, 0
   br i1 %i.as, label %.thread.i, label %bb.j
 
@@ -432,7 +431,7 @@ bb.j:                                             ; preds = %php_pollfd_for.exit
   br i1 %i.au, label %php_sock_stream_wait_for_data.exit, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.av = tail call ptr @__errno_location() #14
+  %i.av = tail call ptr @__errno_location() #15
   %i.aw = load i32, ptr %i.av, align 4, !tbaa !34
   %.not.i = icmp eq i32 %i.aw, 4
   br i1 %.not.i, label %.split.i, label %php_sock_stream_wait_for_data.exit
@@ -451,12 +450,12 @@ php_sock_stream_wait_for_data.exit..thread70_crit_edge: ; preds = %php_sock_stre
 .thread70:                                        ; preds = %php_sock_stream_wait_for_data.exit..thread70_crit_edge, %bb.d, %bb.f, %bb.c
   %i.ba = phi i32 [ %i.c, %bb.c ], [ %.pre, %php_sock_stream_wait_for_data.exit..thread70_crit_edge ], [ %i.c, %bb.f ], [ %i.c, %bb.d ]
   %.1 = phi i32 [ 0, %bb.c ], [ %spec.select91, %php_sock_stream_wait_for_data.exit..thread70_crit_edge ], [ 64, %bb.f ], [ 64, %bb.d ]
-  %i.bb = call i64 @recv(i32 noundef %i.ba, ptr noundef %1, i64 noundef %2, i32 noundef %.1) #13 ; 9 uses
+  %i.bb = call i64 @recv(i32 noundef %i.ba, ptr noundef %1, i64 noundef %2, i32 noundef %.1) #14 ; 9 uses
   %i.bc = icmp slt i64 %i.bb, 0
   br i1 %i.bc, label %bb.l, label %bb.n
 
 bb.l:                                             ; preds = %.thread70
-  %i.bd = tail call ptr @__errno_location() #14
+  %i.bd = tail call ptr @__errno_location() #15
   %i.be = load i32, ptr %i.bd, align 4, !tbaa !34
   %i.bf = icmp eq i32 %i.be, 11
   br i1 %i.bf, label %.critedge, label %bb.m
@@ -510,7 +509,7 @@ bb.t:                                             ; preds = %bb.s
   store i64 %i.by, ptr %i.bw, align 8, !tbaa !52
   %i.bz = getelementptr inbounds nuw i8, ptr %i.bs, i64 40
   %i.ca = load i64, ptr %i.bz, align 8, !tbaa !53
-  call void @php_stream_notification_notify(ptr noundef nonnull %i.bq, i32 noundef 7, i32 noundef 0, ptr noundef null, i32 noundef 0, i64 noundef %i.by, i64 noundef %i.ca, ptr noundef null) #13
+  call void @php_stream_notification_notify(ptr noundef nonnull %i.bq, i32 noundef 7, i32 noundef 0, ptr noundef null, i32 noundef 0, i64 noundef %i.by, i64 noundef %i.ca, ptr noundef null) #14
   br label %.critedge
 
 .critedge:                                        ; preds = %php_sock_stream_wait_for_data.exit, %bb.l, %bb.o, %bb.m, %bb.p, %bb.q, %bb.r, %bb.s, %bb.t, %bb.a, %bb.b
@@ -536,7 +535,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not11, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.d = tail call i32 @close(i32 noundef %i.c) #13 ; 0 uses
+  %i.d = tail call i32 @close(i32 noundef %i.c) #14 ; 0 uses
   store i32 -1, ptr %i.b, align 8, !tbaa !29
   br label %bb.e
 
@@ -548,11 +547,11 @@ bb.e:                                             ; preds = %bb.c, %bb.d, %bb.b
   br i1 %.not12, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  tail call void @free(ptr noundef nonnull %i.b) #13
+  tail call void @free(ptr noundef nonnull %i.b) #14
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
-  tail call void @_efree(ptr noundef nonnull %i.b) #13
+  tail call void @_efree(ptr noundef nonnull %i.b) #14
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g, %bb.a
@@ -588,7 +587,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.c = load i32, ptr %i.b, align 8, !tbaa !29
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 98
-  %i.e = tail call noalias ptr @fdopen(i32 noundef %i.c, ptr noundef nonnull %i.d) #13 ; 2 uses
+  %i.e = tail call noalias ptr @fdopen(i32 noundef %i.c, ptr noundef nonnull %i.d) #14 ; 2 uses
   store ptr %i.e, ptr %2, align 8, !tbaa !79
   %.not15 = icmp eq ptr %i.e, null
   %. = sext i1 %.not15 to i32
@@ -614,7 +613,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !25
   %i.c = load i32, ptr %i.b, align 8, !tbaa !29
-  %i.d = tail call i32 @fstat(i32 noundef %i.c, ptr noundef %1) #13
+  %i.d = tail call i32 @fstat(i32 noundef %i.c, ptr noundef %1) #14
   ret i32 %i.d
 }
 
@@ -638,7 +637,7 @@ bb.b:                                             ; preds = %bb.a
   ]
 
 bb.c:                                             ; preds = %bb.b
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   %i.d = icmp eq i32 %2, -1
   br i1 %i.d, label %bb.d, label %bb.g
 
@@ -681,7 +680,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %.not103, label %bb.k, label %php_pollfd_for.exit
 
 php_pollfd_for.exit:                              ; preds = %bb.j, %bb.i
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #14
   store i32 %i.k, ptr %4, align 4, !tbaa !37
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 4
   store i16 27, ptr %i.q, align 4, !tbaa !38
@@ -692,10 +691,10 @@ php_pollfd_for.exit:                              ; preds = %bb.j, %bb.i
   %i.t = add nsw i64 %i.s, %.sroa.6.0
   %i.u = trunc i64 %i.t to i32
   %.0.i.i = select i1 %or.cond.i.i, i32 %i.u, i32 -1
-  %i.v = call i32 @poll(ptr noundef nonnull %4, i64 noundef 1, i32 noundef %.0.i.i) #13
+  %i.v = call i32 @poll(ptr noundef nonnull %4, i64 noundef 1, i32 noundef %.0.i.i) #14
   %i.w = icmp sgt i32 %i.v, 0
   %i.x = load i16, ptr %i.r, align 2
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
   %i.y = icmp sgt i16 %i.x, 0
   %i.z = select i1 %i.w, i1 %i.y, i1 false
   br i1 %i.z, label %php_pollfd_for.exit._crit_edge, label %bb.n
@@ -706,7 +705,7 @@ php_pollfd_for.exit._crit_edge:                   ; preds = %php_pollfd_for.exit
 
 bb.k:                                             ; preds = %php_pollfd_for.exit._crit_edge, %bb.j
   %i.aa = phi i32 [ %.pre, %php_pollfd_for.exit._crit_edge ], [ %i.k, %bb.j ]
-  %i.ab = call i64 @recv(i32 noundef %i.aa, ptr noundef nonnull %i.a, i64 noundef 1, i32 noundef 66) #13 ; 2 uses
+  %i.ab = call i64 @recv(i32 noundef %i.aa, ptr noundef nonnull %i.a, i64 noundef 1, i32 noundef 66) #14 ; 2 uses
   %i.ac = icmp eq i64 %i.ab, 0
   br i1 %i.ac, label %bb.n, label %bb.l
 
@@ -715,7 +714,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.ad, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  %i.ae = tail call ptr @__errno_location() #14
+  %i.ae = tail call ptr @__errno_location() #15
   %i.af = load i32, ptr %i.ae, align 4, !tbaa !34 ; 2 uses
   %i.ag = icmp ne i32 %i.af, 11
   %i.ah = icmp ne i32 %i.af, 90
@@ -725,7 +724,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.m, %bb.l, %bb.k, %bb.h, %php_pollfd_for.exit
   %.2 = phi i32 [ 0, %php_pollfd_for.exit ], [ -1, %bb.h ], [ 0, %bb.l ], [ %i.ai, %bb.m ], [ -1, %bb.k ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   br label %bb.aa
 
 bb.o:                                             ; preds = %bb.b
@@ -733,7 +732,7 @@ bb.o:                                             ; preds = %bb.b
   %i.ak = load i8, ptr %i.aj, align 4, !tbaa !31, !range !32, !noundef !33
   %i.al = load i32, ptr %i.c, align 8, !tbaa !29
   %i.am = icmp ne i32 %2, 0                       ; 2 uses
-  %i.an = tail call i32 @php_set_sock_blocking(i32 noundef %i.al, i1 noundef zeroext %i.am) #13
+  %i.an = tail call i32 @php_set_sock_blocking(i32 noundef %i.al, i1 noundef zeroext %i.am) #14
   %i.ao = icmp eq i32 %i.an, 0
   br i1 %i.ao, label %bb.p, label %bb.aa
 
@@ -754,16 +753,16 @@ bb.r:                                             ; preds = %bb.b
   %i.at = getelementptr inbounds nuw i8, ptr %i.c, i64 5
   %i.au = load i8, ptr %i.at, align 1, !tbaa !35, !range !32, !noundef !33
   %i.av = trunc nuw i8 %i.au to i1
-  tail call void @add_assoc_bool_ex(ptr noundef %3, ptr noundef nonnull @.str.8, i64 noundef 9, i1 noundef zeroext %i.av) #13
+  tail call void @add_assoc_bool_ex(ptr noundef %3, ptr noundef nonnull @.str.8, i64 noundef 9, i1 noundef zeroext %i.av) #14
   %i.aw = getelementptr inbounds nuw i8, ptr %i.c, i64 4
   %i.ax = load i8, ptr %i.aw, align 4, !tbaa !31, !range !32, !noundef !33
   %i.ay = trunc nuw i8 %i.ax to i1
-  tail call void @add_assoc_bool_ex(ptr noundef %3, ptr noundef nonnull @.str.9, i64 noundef 7, i1 noundef zeroext %i.ay) #13
+  tail call void @add_assoc_bool_ex(ptr noundef %3, ptr noundef nonnull @.str.9, i64 noundef 7, i1 noundef zeroext %i.ay) #14
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.ba = load i16, ptr %i.az, align 8
   %i.bb = and i16 %i.ba, 8
   %i.bc = icmp ne i16 %i.bb, 0
-  tail call void @add_assoc_bool_ex(ptr noundef %3, ptr noundef nonnull @.str.10, i64 noundef 3, i1 noundef zeroext %i.bc) #13
+  tail call void @add_assoc_bool_ex(ptr noundef %3, ptr noundef nonnull @.str.10, i64 noundef 3, i1 noundef zeroext %i.bc) #14
   br label %bb.aa
 
 bb.s:                                             ; preds = %bb.b
@@ -781,7 +780,7 @@ bb.t:                                             ; preds = %bb.s
   %i.be = load i32, ptr %i.c, align 8, !tbaa !29
   %i.bf = getelementptr inbounds nuw i8, ptr %3, i64 60
   %i.bg = load i32, ptr %i.bf, align 4, !tbaa !82
-  %i.bh = tail call i32 @listen(i32 noundef %i.be, i32 noundef %i.bg) #13
+  %i.bh = tail call i32 @listen(i32 noundef %i.be, i32 noundef %i.bg) #14
   %i.bi = icmp ne i32 %i.bh, 0
   %i.bj = sext i1 %i.bi to i32
   %i.bk = getelementptr inbounds nuw i8, ptr %3, i64 112
@@ -802,7 +801,7 @@ bb.u:                                             ; preds = %bb.s
   %i.bt = select i1 %.not102, ptr null, ptr %i.bs
   %i.bu = getelementptr inbounds nuw i8, ptr %3, i64 88
   %i.bv = select i1 %.not102, ptr null, ptr %i.bu
-  %i.bw = tail call i32 @php_network_get_sock_name(i32 noundef %i.bl, ptr noundef %i.bq, ptr noundef %i.bt, ptr noundef %i.bv) #13
+  %i.bw = tail call i32 @php_network_get_sock_name(i32 noundef %i.bl, ptr noundef %i.bq, ptr noundef %i.bt, ptr noundef %i.bv) #14
   %i.bx = getelementptr inbounds nuw i8, ptr %3, i64 112
   store i32 %i.bw, ptr %i.bx, align 8, !tbaa !68
   br label %bb.aa
@@ -821,7 +820,7 @@ bb.v:                                             ; preds = %bb.s
   %i.cg = select i1 %.not100, ptr null, ptr %i.cf
   %i.ch = getelementptr inbounds nuw i8, ptr %3, i64 88
   %i.ci = select i1 %.not100, ptr null, ptr %i.ch
-  %i.cj = tail call i32 @php_network_get_peer_name(i32 noundef %i.by, ptr noundef %i.cd, ptr noundef %i.cg, ptr noundef %i.ci) #13
+  %i.cj = tail call i32 @php_network_get_peer_name(i32 noundef %i.by, ptr noundef %i.cd, ptr noundef %i.cg, ptr noundef %i.ci) #14
   %i.ck = getelementptr inbounds nuw i8, ptr %3, i64 112
   store i32 %i.cj, ptr %i.ck, align 8, !tbaa !68
   br label %bb.aa
@@ -845,12 +844,12 @@ bb.w:                                             ; preds = %bb.s
   br i1 %i.cx, label %bb.x, label %bb.aa
 
 bb.x:                                             ; preds = %bb.w
-  %i.cy = tail call ptr @__errno_location() #14
+  %i.cy = tail call ptr @__errno_location() #15
   %i.cz = load i32, ptr %i.cy, align 4, !tbaa !34
   %i.da = sext i32 %i.cz to i64
-  %i.db = tail call ptr @php_socket_strerror(i64 noundef %i.da, ptr noundef null, i64 noundef 0) #13 ; 2 uses
-  tail call void (ptr, i32, ptr, ...) @php_error_docref(ptr noundef null, i32 noundef 2, ptr noundef nonnull @.str.11, ptr noundef %i.db) #13
-  tail call void @_efree(ptr noundef %i.db) #13
+  %i.db = tail call ptr @php_socket_strerror(i64 noundef %i.da, ptr noundef null, i64 noundef 0) #14 ; 2 uses
+  tail call void (ptr, i32, ptr, ...) @php_error_docref(ptr noundef null, i32 noundef 2, ptr noundef nonnull @.str.11, ptr noundef %i.db) #14
+  tail call void @_efree(ptr noundef %i.db) #14
   br label %bb.aa
 
 bb.y:                                             ; preds = %bb.s
@@ -883,11 +882,11 @@ bb.z:                                             ; preds = %bb.s
   %i.dv = getelementptr inbounds nuw i8, ptr %3, i64 4
   %i.dw = load i8, ptr %i.dv, align 4
   %i.dx = lshr i8 %i.dw, 3
-  %i.dy = and i8 %i.dx, 3
-  %5 = zext nneg i8 %i.dy to i64
-  %6 = getelementptr inbounds nuw [4 x i8], ptr @php_sockop_set_option.shutdown_how, i64 %5
-  %7 = load i32, ptr %6, align 4, !tbaa !34
-  %i.dz = tail call i32 @shutdown(i32 noundef %i.du, i32 noundef %7) #13
+  %i.dy = and i8 %i.dx, 3                         ; 2 uses
+  %5 = icmp ne i8 %i.dy, 3
+  tail call void @llvm.assume(i1 %5)
+  %6 = zext nneg i8 %i.dy to i32
+  %i.dz = tail call i32 @shutdown(i32 noundef %i.du, i32 noundef %6) #14
   %i.ea = getelementptr inbounds nuw i8, ptr %3, i64 112
   store i32 %i.dz, ptr %i.ea, align 8, !tbaa !68
   br label %bb.aa
@@ -931,10 +930,10 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.bh
 
 bb.c:                                             ; preds = %bb.b, %bb.b
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #13
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #14
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #14
   store i32 0, ptr %i.e, align 4, !tbaa !34
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #14
   store i32 0, ptr %i.f, align 4, !tbaa !34
   %i.l = load ptr, ptr %0, align 8, !tbaa !90     ; 2 uses
   %i.m = icmp eq ptr %i.l, @php_stream_unix_socket_ops ; 2 uses
@@ -943,9 +942,9 @@ bb.c:                                             ; preds = %bb.b, %bb.b
   br i1 %or.cond104.i, label %bb.d, label %bb.k
 
 bb.d:                                             ; preds = %bb.c
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #14
   %i.o = select i1 %i.m, i32 1, i32 2
-  %i.p = tail call i32 @socket(i32 noundef 1, i32 noundef %i.o, i32 noundef 0) #13, !inline_history !88 ; 4 uses
+  %i.p = tail call i32 @socket(i32 noundef 1, i32 noundef %i.o, i32 noundef 0) #14, !inline_history !88 ; 4 uses
   store i32 %i.p, ptr %i.h, align 8, !tbaa !29
   %.not103.i = icmp eq i32 %i.p, -1
   br i1 %.not103.i, label %bb.e, label %bb.g
@@ -958,7 +957,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not102.i, label %.thread.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.t = tail call ptr (i64, ptr, ...) @zend_strpprintf(i64 noundef 0, ptr noundef nonnull @.str.12) #13, !inline_history !88
+  %i.t = tail call ptr (i64, ptr, ...) @zend_strpprintf(i64 noundef 0, ptr noundef nonnull @.str.12) #14, !inline_history !88
   %i.u = getelementptr inbounds nuw i8, ptr %3, i64 104
   store ptr %i.t, ptr %i.u, align 8, !tbaa !91
   br label %.thread.i
@@ -983,14 +982,14 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   store i64 %i.ab, ptr %i.x, align 8, !tbaa !94
-  tail call void (ptr, i32, ptr, ...) @php_error_docref(ptr noundef null, i32 noundef 8, ptr noundef nonnull @.str.18, i64 noundef %i.ab) #13, !inline_history !88
+  tail call void (ptr, i32, ptr, ...) @php_error_docref(ptr noundef null, i32 noundef 8, ptr noundef nonnull @.str.18, i64 noundef %i.ab) #14, !inline_history !88
   %.pre.i.i = load ptr, ptr %i.w, align 8, !tbaa !95
   %.pre13.i.i = load i64, ptr %i.x, align 8, !tbaa !94
   %.pre.i = load i32, ptr %i.h, align 8, !tbaa !29
   br label %bb.j
 
 .thread.i:                                        ; preds = %bb.f, %bb.e
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
   br label %php_tcp_sockop_connect.exit
 
 bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
@@ -1011,11 +1010,11 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
   %.not101.i = icmp eq i8 %i.ap, 0
   %i.aq = getelementptr inbounds nuw i8, ptr %3, i64 104
   %i.ar = select i1 %.not101.i, ptr null, ptr %i.aq
-  %i.as = call i32 @php_network_connect_socket(i32 noundef %i.ae, ptr noundef nonnull %5, i32 noundef %i.ah, i32 noundef %i.ak, ptr noundef %i.am, ptr noundef %i.ar, ptr noundef nonnull %i.f) #13, !inline_history !88
+  %i.as = call i32 @php_network_connect_socket(i32 noundef %i.ae, ptr noundef nonnull %5, i32 noundef %i.ah, i32 noundef %i.ak, ptr noundef %i.am, ptr noundef %i.ar, ptr noundef nonnull %i.f) #14, !inline_history !88
   %i.at = load i32, ptr %i.f, align 4, !tbaa !34
   %i.au = getelementptr inbounds nuw i8, ptr %3, i64 116
   store i32 %i.at, ptr %i.au, align 4, !tbaa !97
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
   br label %bb.ac
 
 bb.k:                                             ; preds = %bb.c
@@ -1046,7 +1045,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.bl, label %.critedge.i, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %i.bm = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.bk, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14) #13, !inline_history !88 ; 3 uses
+  %i.bm = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.bk, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.14) #14, !inline_history !88 ; 3 uses
   %.not85.i = icmp eq ptr %i.bm, null
   br i1 %.not85.i, label %.critedge.i, label %bb.o
 
@@ -1063,12 +1062,12 @@ bb.p:                                             ; preds = %bb.o
   br i1 %.not100.i, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.br = tail call ptr (i64, ptr, ...) @zend_strpprintf(i64 noundef 0, ptr noundef nonnull @.str.15) #13, !inline_history !88
+  %i.br = tail call ptr (i64, ptr, ...) @zend_strpprintf(i64 noundef 0, ptr noundef nonnull @.str.15) #14, !inline_history !88
   store ptr %i.br, ptr %i.be, align 8, !tbaa !91
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p
-  tail call void @_efree(ptr noundef nonnull %i.bf) #13, !inline_history !88
+  tail call void @_efree(ptr noundef nonnull %i.bf) #14, !inline_history !88
   br label %php_tcp_sockop_connect.exit
 
 bb.s:                                             ; preds = %bb.o
@@ -1101,12 +1100,12 @@ bb.u:                                             ; preds = %bb.t
   br i1 %i.cg, label %.critedge106.i, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %i.ch = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.cf, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.16) #13, !inline_history !88 ; 2 uses
+  %i.ch = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.cf, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.16) #14, !inline_history !88 ; 2 uses
   %.not90.i = icmp eq ptr %i.ch, null
   br i1 %.not90.i, label %.critedge106.i, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
-  %i.ci = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.ch) #13, !inline_history !88
+  %i.ci = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.ch) #14, !inline_history !88
   %spec.select.i = select i1 %i.ci, i64 5, i64 1
   br label %.critedge106.i
 
@@ -1132,12 +1131,12 @@ bb.y:                                             ; preds = %bb.x
   br i1 %i.cn, label %.critedge110.i, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
-  %i.co = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.cm, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.17) #13, !inline_history !88 ; 2 uses
+  %i.co = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.cm, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.17) #14, !inline_history !88 ; 2 uses
   %.not97.i = icmp eq ptr %i.co, null
   br i1 %.not97.i, label %.critedge110.i, label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z
-  %i.cp = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.co) #13, !inline_history !88
+  %i.cp = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.co) #14, !inline_history !88
   %i.cq = or disjoint i64 %.065.i, 32
   %spec.select111.i = select i1 %i.cp, i64 %i.cq, i64 %.065.i
   br label %.critedge110.i
@@ -1160,19 +1159,19 @@ bb.aa:                                            ; preds = %bb.z
   %i.dd = select i1 %.not98.i, ptr null, ptr %i.be
   %i.de = load i32, ptr %i.e, align 4, !tbaa !34
   %i.df = trunc i32 %i.de to i16
-  %i.dg = call i32 @php_network_connect_socket_to_host(ptr noundef nonnull %i.bf, i16 noundef zeroext %i.cs, i32 noundef %i.cv, i32 noundef %i.cy, ptr noundef %i.da, ptr noundef %i.dd, ptr noundef nonnull %i.f, ptr noundef %.068.i, i16 noundef zeroext %i.df, i64 noundef %.1.i) #13, !inline_history !88 ; 2 uses
+  %i.dg = call i32 @php_network_connect_socket_to_host(ptr noundef nonnull %i.bf, i16 noundef zeroext %i.cs, i32 noundef %i.cv, i32 noundef %i.cy, ptr noundef %i.da, ptr noundef %i.dd, ptr noundef nonnull %i.f, ptr noundef %.068.i, i16 noundef zeroext %i.df, i64 noundef %.1.i) #14, !inline_history !88 ; 2 uses
   store i32 %i.dg, ptr %i.h, align 8, !tbaa !29
   %i.dh = icmp eq i32 %i.dg, -1
   %i.di = sext i1 %i.dh to i32                    ; 2 uses
   %i.dj = load i32, ptr %i.f, align 4, !tbaa !34
   %i.dk = getelementptr inbounds nuw i8, ptr %3, i64 116
   store i32 %i.dj, ptr %i.dk, align 4, !tbaa !97
-  call void @_efree(ptr noundef nonnull %i.bf) #13, !inline_history !88
+  call void @_efree(ptr noundef nonnull %i.bf) #14, !inline_history !88
   %.not99.i = icmp eq ptr %.068.i, null
   br i1 %.not99.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %.critedge110.i
-  call void @_efree(ptr noundef nonnull %.068.i) #13, !inline_history !88
+  call void @_efree(ptr noundef nonnull %.068.i) #14, !inline_history !88
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab, %.critedge110.i, %bb.j
@@ -1193,16 +1192,16 @@ bb.ae:                                            ; preds = %bb.ad, %bb.ac
 
 php_tcp_sockop_connect.exit:                      ; preds = %.thread.i, %bb.k, %bb.r, %bb.ad, %bb.ae
   %.170.i = phi i32 [ -1, %bb.k ], [ %.167.i, %bb.ae ], [ -1, %.thread.i ], [ -1, %bb.r ], [ 1, %bb.ad ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #13
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #14
   %i.dq = getelementptr inbounds nuw i8, ptr %3, i64 112
   store i32 %.170.i, ptr %i.dq, align 8, !tbaa !68
   br label %bb.bh
 
 bb.af:                                            ; preds = %bb.b
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #14
   %i.dr = load ptr, ptr %0, align 8, !tbaa !90    ; 2 uses
   %i.ds = icmp eq ptr %i.dr, @php_stream_unix_socket_ops ; 2 uses
   %i.dt = icmp eq ptr %i.dr, @php_stream_unixdg_socket_ops
@@ -1210,9 +1209,9 @@ bb.af:                                            ; preds = %bb.b
   br i1 %or.cond.i22, label %bb.ag, label %bb.an
 
 bb.ag:                                            ; preds = %bb.af
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #14
   %i.du = select i1 %i.ds, i32 1, i32 2
-  %i.dv = tail call i32 @socket(i32 noundef 1, i32 noundef %i.du, i32 noundef 0) #13, !inline_history !89 ; 4 uses
+  %i.dv = tail call i32 @socket(i32 noundef 1, i32 noundef %i.du, i32 noundef 0) #14, !inline_history !89 ; 4 uses
   store i32 %i.dv, ptr %i.h, align 8, !tbaa !29
   %i.dw = icmp eq i32 %i.dv, -1
   br i1 %i.dw, label %bb.ah, label %bb.aj
@@ -1225,18 +1224,18 @@ bb.ah:                                            ; preds = %bb.ag
   br i1 %.not69.i, label %bb.am, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #14
   %i.ea = load ptr, ptr %0, align 8, !tbaa !90
   %i.eb = icmp eq ptr %i.ea, @php_stream_unix_socket_ops
   %i.ec = select i1 %i.eb, ptr @.str.23, ptr @.str.24
-  %i.ed = tail call ptr @__errno_location() #14, !inline_history !89
+  %i.ed = tail call ptr @__errno_location() #15, !inline_history !89
   %i.ee = load i32, ptr %i.ed, align 4, !tbaa !34
   %i.ef = sext i32 %i.ee to i64
-  %i.eg = call ptr @php_socket_strerror(i64 noundef %i.ef, ptr noundef nonnull %i.c, i64 noundef 256) #13, !inline_history !89
-  %i.eh = call ptr (i64, ptr, ...) @zend_strpprintf(i64 noundef 0, ptr noundef nonnull @.str.22, ptr noundef nonnull %i.ec, ptr noundef %i.eg) #13, !inline_history !89
+  %i.eg = call ptr @php_socket_strerror(i64 noundef %i.ef, ptr noundef nonnull %i.c, i64 noundef 256) #14, !inline_history !89
+  %i.eh = call ptr (i64, ptr, ...) @zend_strpprintf(i64 noundef 0, ptr noundef nonnull @.str.22, ptr noundef nonnull %i.ec, ptr noundef %i.eg) #14, !inline_history !89
   %i.ei = getelementptr inbounds nuw i8, ptr %3, i64 104
   store ptr %i.eh, ptr %i.ei, align 8, !tbaa !91
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #14
   br label %bb.am
 
 bb.aj:                                            ; preds = %bb.ag
@@ -1259,7 +1258,7 @@ bb.ak:                                            ; preds = %bb.aj
 
 bb.al:                                            ; preds = %bb.ak
   store i64 %i.ep, ptr %i.el, align 8, !tbaa !94
-  tail call void (ptr, i32, ptr, ...) @php_error_docref(ptr noundef null, i32 noundef 8, ptr noundef nonnull @.str.18, i64 noundef %i.ep) #13, !inline_history !89
+  tail call void (ptr, i32, ptr, ...) @php_error_docref(ptr noundef null, i32 noundef 8, ptr noundef nonnull @.str.18, i64 noundef %i.ep) #14, !inline_history !89
   %.pre.i.i29 = load ptr, ptr %i.ek, align 8, !tbaa !95
   %.pre13.i.i30 = load i64, ptr %i.el, align 8, !tbaa !94
   %.pre.i31 = load i32, ptr %i.h, align 8, !tbaa !29
@@ -1272,12 +1271,12 @@ parse_unix_address.exit.i:                        ; preds = %bb.al, %bb.ak, %bb.
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 2 %i.ej, ptr align 1 %i.et, i64 %i.er, i1 false)
   %i.eu = trunc i64 %i.er to i32
   %i.ev = add i32 %i.eu, 2
-  %i.ew = call i32 @bind(i32 noundef %i.es, ptr nonnull %4, i32 noundef %i.ev) #13, !inline_history !89
+  %i.ew = call i32 @bind(i32 noundef %i.es, ptr nonnull %4, i32 noundef %i.ev) #14, !inline_history !89
   br label %bb.am
 
 bb.am:                                            ; preds = %parse_unix_address.exit.i, %bb.ai, %bb.ah
   %.0.i = phi i32 [ %i.ew, %parse_unix_address.exit.i ], [ -1, %bb.ai ], [ -1, %bb.ah ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
   br label %php_tcp_sockop_bind.exit
 
 bb.an:                                            ; preds = %bb.af
@@ -1308,7 +1307,7 @@ bb.ap:                                            ; preds = %bb.ao
   br i1 %i.fn, label %.critedge.i24, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
-  %i.fo = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.fm, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.25) #13, !inline_history !89 ; 3 uses
+  %i.fo = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.fm, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.25) #14, !inline_history !89 ; 3 uses
   %.not58.i = icmp eq ptr %i.fo, null
   br i1 %.not58.i, label %.critedge.i24, label %bb.ar
 
@@ -1319,7 +1318,7 @@ bb.ar:                                            ; preds = %bb.aq
   br i1 %.not59.i, label %.critedge.i24, label %bb.as
 
 bb.as:                                            ; preds = %bb.ar
-  %i.fr = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.fo) #13, !inline_history !89
+  %i.fr = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.fo) #14, !inline_history !89
   %i.fs = select i1 %i.fr, i64 25, i64 9
   br label %.critedge.i24
 
@@ -1336,12 +1335,12 @@ bb.at:                                            ; preds = %.critedge.i24
   br i1 %i.fv, label %.critedge71.i, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
-  %i.fw = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.fu, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.26) #13, !inline_history !89 ; 2 uses
+  %i.fw = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.fu, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.26) #14, !inline_history !89 ; 2 uses
   %.not63.i = icmp eq ptr %i.fw, null
   br i1 %.not63.i, label %.critedge71.i, label %bb.av
 
 bb.av:                                            ; preds = %bb.au
-  %i.fx = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.fw) #13, !inline_history !89
+  %i.fx = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.fw) #14, !inline_history !89
   %i.fy = or disjoint i64 %.043.ph.i, 2
   %spec.select.i25 = select i1 %i.fx, i64 %i.fy, i64 %.043.ph.i
   br label %.critedge71.i
@@ -1364,12 +1363,12 @@ bb.ax:                                            ; preds = %bb.aw
   br i1 %i.ge, label %.critedge73.i, label %bb.ay
 
 bb.ay:                                            ; preds = %bb.ax
-  %i.gf = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.gd, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.16) #13, !inline_history !89 ; 2 uses
+  %i.gf = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.gd, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.16) #14, !inline_history !89 ; 2 uses
   %.not67.i = icmp eq ptr %i.gf, null
   br i1 %.not67.i, label %.critedge73.i, label %bb.az
 
 bb.az:                                            ; preds = %bb.ay
-  %i.gg = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.gf) #13, !inline_history !89
+  %i.gg = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.gf) #14, !inline_history !89
   %i.gh = or i64 %.144.i, 4
   %spec.select74.i = select i1 %i.gg, i64 %i.gh, i64 %.144.i
   br label %.critedge73.i
@@ -1384,9 +1383,9 @@ bb.az:                                            ; preds = %bb.ay
   %i.gn = and i8 %i.gm, 4
   %.not68.i = icmp eq i8 %i.gn, 0
   %i.go = select i1 %.not68.i, ptr null, ptr %i.fg
-  %i.gp = call i32 @php_network_bind_socket_to_local_addr(ptr noundef nonnull %i.fh, i32 noundef %i.gi, i32 noundef %i.gl, i64 noundef %.2.i, ptr noundef %i.go, ptr noundef nonnull %i.b) #13, !inline_history !89
+  %i.gp = call i32 @php_network_bind_socket_to_local_addr(ptr noundef nonnull %i.fh, i32 noundef %i.gi, i32 noundef %i.gl, i64 noundef %.2.i, ptr noundef %i.go, ptr noundef nonnull %i.b) #14, !inline_history !89
   store i32 %i.gp, ptr %i.h, align 8, !tbaa !29
-  call void @_efree(ptr noundef nonnull %i.fh) #13, !inline_history !89
+  call void @_efree(ptr noundef nonnull %i.fh) #14, !inline_history !89
   %i.gq = load i32, ptr %i.h, align 8, !tbaa !29
   %i.gr = icmp eq i32 %i.gq, -1
   %i.gs = sext i1 %i.gr to i32
@@ -1394,8 +1393,8 @@ bb.az:                                            ; preds = %bb.ay
 
 php_tcp_sockop_bind.exit:                         ; preds = %bb.am, %bb.an, %.critedge73.i
   %.1.i26 = phi i32 [ %.0.i, %bb.am ], [ %i.gs, %.critedge73.i ], [ -1, %bb.an ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #13
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   %i.gt = getelementptr inbounds nuw i8, ptr %3, i64 112
   store i32 %.1.i26, ptr %i.gt, align 8, !tbaa !68
   br label %bb.bh
@@ -1415,12 +1414,12 @@ bb.bb:                                            ; preds = %bb.ba
   br i1 %i.gz, label %.critedge.i34, label %bb.bc
 
 bb.bc:                                            ; preds = %bb.bb
-  %i.ha = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.gy, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.17) #13 ; 2 uses
+  %i.ha = tail call ptr @php_stream_context_get_option(ptr noundef nonnull %i.gy, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.17) #14 ; 2 uses
   %.not40.i = icmp eq ptr %i.ha, null
   br i1 %.not40.i, label %.critedge.i34, label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc
-  %i.hb = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.ha) #13
+  %i.hb = tail call zeroext i1 @zend_is_true(ptr noundef nonnull %i.ha) #14
   %spec.select.i33 = zext i1 %i.hb to i32
   br label %.critedge.i34
 
@@ -1446,7 +1445,7 @@ bb.bd:                                            ; preds = %bb.bc
   %i.hq = getelementptr inbounds nuw i8, ptr %3, i64 104
   %i.hr = select i1 %.not43.i, ptr null, ptr %i.hq
   %i.hs = getelementptr inbounds nuw i8, ptr %3, i64 116
-  %i.ht = tail call i32 @php_network_accept_incoming(i32 noundef %i.hc, ptr noundef %i.hh, ptr noundef %i.hk, ptr noundef %i.hm, ptr noundef %i.ho, ptr noundef %i.hr, ptr noundef nonnull %i.hs, i32 noundef %.0.i35) #13 ; 2 uses
+  %i.ht = tail call i32 @php_network_accept_incoming(i32 noundef %i.hc, ptr noundef %i.hh, ptr noundef %i.hk, ptr noundef %i.hm, ptr noundef %i.ho, ptr noundef %i.hr, ptr noundef nonnull %i.hs, i32 noundef %.0.i35) #14 ; 2 uses
   %.not44.i = icmp eq i32 %i.ht, -1
   br i1 %.not44.i, label %.critedge._crit_edge.i, label %bb.be
 
@@ -1457,13 +1456,13 @@ bb.bd:                                            ; preds = %bb.bc
   br label %php_tcp_sockop_accept.exit
 
 bb.be:                                            ; preds = %.critedge.i34
-  %i.hw = tail call noalias ptr @_emalloc_32() #13 ; 4 uses
+  %i.hw = tail call noalias ptr @_emalloc_32() #14 ; 4 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.hw, ptr noundef nonnull readonly align 8 dereferenceable(32) %i.h, i64 32, i1 false)
   store i32 %i.ht, ptr %i.hw, align 8, !tbaa !29
   %i.hx = getelementptr inbounds nuw i8, ptr %i.hw, i64 4
   store i8 1, ptr %i.hx, align 4, !tbaa !31
   %i.hy = load ptr, ptr %0, align 8, !tbaa !90
-  %i.hz = tail call ptr @_php_stream_alloc(ptr noundef %i.hy, ptr noundef nonnull %i.hw, ptr noundef null, ptr noundef nonnull @.str.6) #13 ; 3 uses
+  %i.hz = tail call ptr @_php_stream_alloc(ptr noundef %i.hy, ptr noundef nonnull %i.hw, ptr noundef null, ptr noundef nonnull @.str.6) #14 ; 3 uses
   store ptr %i.hz, ptr %i.gu, align 8, !tbaa !98
   %.not45.i = icmp eq ptr %i.hz, null
   br i1 %.not45.i, label %php_tcp_sockop_accept.exit, label %bb.bf
@@ -1495,22 +1494,22 @@ bb.bh:                                            ; preds = %.split, %.split20, 
 ; Function Attrs: nounwind uwtable
 define dso_local ptr @php_stream_generic_socket_factory(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, ptr nofree noundef readnone captures(none) %2, i64 noundef %3, ptr noundef %4, i32 noundef %5, i32 noundef %6, ptr nofree noundef readnone captures(none) %7, ptr nofree noundef readnone captures(none) %8) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call i32 @strncmp(ptr noundef %0, ptr noundef nonnull @.str.2, i64 noundef %1) #15
+  %i.a = tail call i32 @strncmp(ptr noundef %0, ptr noundef nonnull @.str.2, i64 noundef %1) #16
   %i.b = icmp eq i32 %i.a, 0
   br i1 %i.b, label %bb.e, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call i32 @strncmp(ptr noundef %0, ptr noundef nonnull @.str.3, i64 noundef %1) #15
+  %i.c = tail call i32 @strncmp(ptr noundef %0, ptr noundef nonnull @.str.3, i64 noundef %1) #16
   %i.d = icmp eq i32 %i.c, 0
   br i1 %i.d, label %bb.e, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.e = tail call i32 @strncmp(ptr noundef %0, ptr noundef nonnull @.str.4, i64 noundef %1) #15
+  %i.e = tail call i32 @strncmp(ptr noundef %0, ptr noundef nonnull @.str.4, i64 noundef %1) #16
   %i.f = icmp eq i32 %i.e, 0
   br i1 %i.f, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.g = tail call i32 @strncmp(ptr noundef %0, ptr noundef nonnull @.str.5, i64 noundef %1) #15
+  %i.g = tail call i32 @strncmp(ptr noundef %0, ptr noundef nonnull @.str.5, i64 noundef %1) #16
   %i.h = icmp eq i32 %i.g, 0
   br i1 %i.h, label %bb.e, label %bb.l
 
@@ -1520,11 +1519,11 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b,
   br i1 %.not, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.i = tail call noalias dereferenceable_or_null(32) ptr @__zend_malloc(i64 noundef 32) #16
+  %i.i = tail call noalias dereferenceable_or_null(32) ptr @__zend_malloc(i64 noundef 32) #17
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
-  %i.j = tail call noalias ptr @_emalloc_32() #13
+  %i.j = tail call noalias ptr @_emalloc_32() #14
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
@@ -1536,7 +1535,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.n = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   store i64 %i.m, ptr %i.n, align 8, !tbaa !30
   store i32 -1, ptr %i.k, align 8, !tbaa !29
-  %i.o = tail call ptr @_php_stream_alloc(ptr noundef nonnull %.0, ptr noundef nonnull %i.k, ptr noundef %4, ptr noundef nonnull @.str.6) #13 ; 2 uses
+  %i.o = tail call ptr @_php_stream_alloc(ptr noundef nonnull %.0, ptr noundef nonnull %i.k, ptr noundef %4, ptr noundef nonnull @.str.6) #14 ; 2 uses
   %i.p = icmp eq ptr %i.o, null
   br i1 %i.p, label %bb.i, label %bb.l
 
@@ -1544,11 +1543,11 @@ bb.i:                                             ; preds = %bb.h
   br i1 %.not, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  tail call void @free(ptr noundef nonnull %i.k) #13
+  tail call void @free(ptr noundef nonnull %i.k) #14
   br label %bb.l
 
 bb.k:                                             ; preds = %bb.i
-  tail call void @_efree(ptr noundef nonnull %i.k) #13
+  tail call void @_efree(ptr noundef nonnull %i.k) #14
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.h, %bb.j, %bb.k, %bb.d
@@ -1623,11 +1622,11 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call i64 @sendto(i32 noundef %i.a, ptr noundef %1, i64 noundef %2, i32 noundef %3, ptr nonnull %4, i32 noundef %5) #13
+  %i.b = tail call i64 @sendto(i32 noundef %i.a, ptr noundef %1, i64 noundef %2, i32 noundef %3, ptr nonnull %4, i32 noundef %5) #14
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %i.c = tail call i64 @send(i32 noundef %i.a, ptr noundef %1, i64 noundef %2, i32 noundef %3) #13
+  %i.c = tail call i64 @send(i32 noundef %i.a, ptr noundef %1, i64 noundef %2, i32 noundef %3) #14
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -1647,17 +1646,17 @@ bb.a:
   br i1 %i.d, label %bb.b, label %bb.i
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %7) #13
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
+  call void @llvm.lifetime.start.p0(ptr nonnull %7) #14
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   store i32 128, ptr %i.a, align 4, !tbaa !34
   %i.e = load i32, ptr %0, align 8, !tbaa !29
-  %i.f = call i64 @recvfrom(i32 noundef %i.e, ptr noundef %1, i64 noundef %2, i32 noundef %3, ptr nonnull %7, ptr noundef nonnull %i.a) #13
+  %i.f = call i64 @recvfrom(i32 noundef %i.e, ptr noundef %1, i64 noundef %2, i32 noundef %3, ptr nonnull %7, ptr noundef nonnull %i.a) #14
   %i.g = load i32, ptr %i.a, align 4, !tbaa !34   ; 2 uses
   %.not = icmp eq i32 %i.g, 0
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  call void @php_network_populate_name_from_sockaddr(ptr noundef nonnull %7, i32 noundef %i.g, ptr noundef %4, ptr noundef %5, ptr noundef %6) #13
+  call void @php_network_populate_name_from_sockaddr(ptr noundef nonnull %7, i32 noundef %i.g, ptr noundef %4, ptr noundef %5, ptr noundef %6) #14
   br label %bb.h
 
 bb.d:                                             ; preds = %bb.b
@@ -1677,13 +1676,13 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g, %bb.c
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
-  call void @llvm.lifetime.end.p0(ptr nonnull %7) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %7) #14
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.a
   %i.i = load i32, ptr %0, align 8, !tbaa !29
-  %i.j = tail call i64 @recv(i32 noundef %i.i, ptr noundef %1, i64 noundef %2, i32 noundef %3) #13
+  %i.j = tail call i64 @recv(i32 noundef %i.i, ptr noundef %1, i64 noundef %2, i32 noundef %3) #14
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
@@ -1715,12 +1714,12 @@ declare ptr @php_stream_context_get_option(ptr noundef, ptr noundef, ptr noundef
 ; Function Attrs: inlinehint nounwind uwtable
 define internal fastcc noalias ptr @parse_ip_address_ex(ptr noundef %0, i64 noundef %1, ptr nofree noundef nonnull writeonly captures(none) %2, i32 noundef range(i32 0, 2) %3, ptr nofree noundef writeonly captures(none) %4) unnamed_addr #12 {
 bb.a:
-  %i.a = tail call ptr @memchr(ptr noundef %0, i32 noundef 0, i64 noundef %1) #15
+  %i.a = tail call ptr @memchr(ptr noundef %0, i32 noundef 0, i64 noundef %1) #16
   %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call noalias ptr @_emalloc_80() #13 ; 7 uses
+  %i.b = tail call noalias ptr @_emalloc_80() #14 ; 7 uses
   store i32 1, ptr %i.b, align 4, !tbaa !72
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   store i32 22, ptr %i.c, align 4, !tbaa !69
@@ -1745,7 +1744,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 2 uses
   %i.l = add i64 %1, -2
-  %i.m = tail call ptr @memchr(ptr noundef nonnull %i.k, i32 noundef 93, i64 noundef %i.l) #15 ; 4 uses
+  %i.m = tail call ptr @memchr(ptr noundef nonnull %i.k, i32 noundef 93, i64 noundef %i.l) #16 ; 4 uses
   %.not38 = icmp eq ptr %i.m, null
   br i1 %.not38, label %bb.f, label %bb.e
 
@@ -1760,20 +1759,20 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   br i1 %.not40, label %bb.m, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.p = tail call ptr (i64, ptr, ...) @zend_strpprintf(i64 noundef 0, ptr noundef nonnull @.str.20, ptr noundef nonnull %0) #13
+  %i.p = tail call ptr (i64, ptr, ...) @zend_strpprintf(i64 noundef 0, ptr noundef nonnull @.str.20, ptr noundef nonnull %0) #14
   store ptr %i.p, ptr %4, align 8, !tbaa !73
   br label %bb.m
 
 bb.h:                                             ; preds = %bb.e
   %i.q = getelementptr inbounds nuw i8, ptr %i.m, i64 2
-  %i.r = tail call i64 @__isoc23_strtol(ptr noundef nonnull %i.q, ptr noundef null, i32 noundef 10) #13, !inline_history !100
+  %i.r = tail call i64 @__isoc23_strtol(ptr noundef nonnull %i.q, ptr noundef null, i32 noundef 10) #14, !inline_history !100
   %i.s = trunc i64 %i.r to i32
   store i32 %i.s, ptr %2, align 4, !tbaa !34
   %i.t = ptrtoint ptr %i.m to i64
   %i.u = ptrtoint ptr %0 to i64
   %i.v = xor i64 %i.u, -1
   %i.w = add i64 %i.t, %i.v
-  %i.x = tail call noalias ptr @_estrndup(ptr noundef nonnull %i.k, i64 noundef %i.w) #13
+  %i.x = tail call noalias ptr @_estrndup(ptr noundef nonnull %i.k, i64 noundef %i.w) #14
   br label %bb.m
 
 bb.i:                                             ; preds = %bb.c
@@ -1782,19 +1781,19 @@ bb.i:                                             ; preds = %bb.c
 
 bb.j:                                             ; preds = %bb.i
   %i.y = add i64 %1, -1
-  %i.z = tail call ptr @memchr(ptr noundef nonnull %0, i32 noundef 58, i64 noundef %i.y) #15 ; 3 uses
+  %i.z = tail call ptr @memchr(ptr noundef nonnull %0, i32 noundef 58, i64 noundef %i.y) #16 ; 3 uses
   %.not36 = icmp eq ptr %i.z, null
   br i1 %.not36, label %.thread, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 1
-  %i.ab = tail call i64 @__isoc23_strtol(ptr noundef nonnull %i.aa, ptr noundef null, i32 noundef 10) #13, !inline_history !100
+  %i.ab = tail call i64 @__isoc23_strtol(ptr noundef nonnull %i.aa, ptr noundef null, i32 noundef 10) #14, !inline_history !100
   %i.ac = trunc i64 %i.ab to i32
   store i32 %i.ac, ptr %2, align 4, !tbaa !34
   %i.ad = ptrtoint ptr %i.z to i64
   %i.ae = ptrtoint ptr %0 to i64
   %i.af = sub i64 %i.ad, %i.ae
-  %i.ag = tail call noalias ptr @_estrndup(ptr noundef nonnull %0, i64 noundef %i.af) #13
+  %i.ag = tail call noalias ptr @_estrndup(ptr noundef nonnull %0, i64 noundef %i.af) #14
   br label %bb.m
 
 .thread:                                          ; preds = %bb.i, %bb.j
@@ -1802,7 +1801,7 @@ bb.k:                                             ; preds = %bb.j
   br i1 %.not37, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %.thread
-  %i.ah = tail call ptr (i64, ptr, ...) @zend_strpprintf(i64 noundef 0, ptr noundef nonnull @.str.21, ptr noundef nonnull %0) #13
+  %i.ah = tail call ptr (i64, ptr, ...) @zend_strpprintf(i64 noundef 0, ptr noundef nonnull @.str.21, ptr noundef nonnull %0) #14
   store ptr %i.ah, ptr %4, align 8, !tbaa !73
   br label %bb.m
 
@@ -1832,6 +1831,9 @@ declare i32 @php_network_bind_socket_to_local_addr(ptr noundef, i32 noundef, i32
 
 declare i32 @php_network_accept_incoming(i32 noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #6
 
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
+declare void @llvm.assume(i1 noundef) #13
+
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -1845,10 +1847,11 @@ attributes #9 = { mustprogress nofree nosync nounwind willreturn memory(none) "n
 attributes #10 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #11 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #12 = { inlinehint nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #13 = { nounwind }
-attributes #14 = { nounwind willreturn memory(none) }
-attributes #15 = { nounwind willreturn memory(read) }
-attributes #16 = { nounwind allocsize(0) }
+attributes #13 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #14 = { nounwind }
+attributes #15 = { nounwind willreturn memory(none) }
+attributes #16 = { nounwind willreturn memory(read) }
+attributes #17 = { nounwind allocsize(0) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5}
 !llvm.ident = !{!6}

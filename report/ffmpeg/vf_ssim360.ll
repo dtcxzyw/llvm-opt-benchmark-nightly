@@ -84,7 +84,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.61 = private unnamed_addr constant [7 x i8] c"%c:%f \00", align 1
 @.str.62 = private unnamed_addr constant [13 x i8] c"All:%f (%f)\0A\00", align 1
 @get_rotated_cubemap_map.face_projection_map = internal unnamed_addr constant [6 x i32] [i32 4, i32 0, i32 1, i32 5, i32 2, i32 3], align 16
-@get_cubemap32_map.face_projection_map = internal unnamed_addr constant [6 x i32] [i32 0, i32 1, i32 2, i32 3, i32 4, i32 5], align 16
 @.str.63 = private unnamed_addr constant [6 x i8] c"%0.2f\00", align 1
 @.str.64 = private unnamed_addr constant [5 x i8] c"%s%c\00", align 1
 @.str.65 = private unnamed_addr constant [12 x i8] c" %c:%f (%f)\00", align 1
@@ -487,7 +486,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   %i.ck = fcmp nsz ogt float %sin.i16, 0.000000e+00
-  %4 = select i1 %i.ck, i64 2, i64 3
+  %4 = select i1 %i.ck, i32 2, i32 3
   br label %get_cubemap32_map.exit
 
 .thread.i.i18:                                    ; preds = %bb.g, %bb.f
@@ -515,7 +514,7 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.j
   %i.cy = fneg nsz float %i.cv
   %i.cz = fcmp nsz ule float %i.cl, 0.000000e+00
-  %5 = zext i1 %i.cz to i64
+  %5 = zext i1 %i.cz to i32
   %i.da = insertelement <2 x float> poison, float %i.cs, i64 0
   %i.db = insertelement <2 x float> %i.da, float %i.cy, i64 1
   br label %get_cubemap32_map.exit
@@ -528,22 +527,22 @@ bb.k:                                             ; preds = %bb.j
   %i.dg = insertelement <2 x float> %i.df, float %i.dd, i64 1
   %i.dh = fdiv nsz <2 x float> %i.de, %i.dg
   %i.di = fcmp nsz ogt float %i.dc, 0.000000e+00
-  %6 = select i1 %i.di, i64 4, i64 5
+  %6 = select i1 %i.di, i32 4, i32 5
   br label %get_cubemap32_map.exit
 
 get_cubemap32_map.exit:                           ; preds = %bb.h, %bb.k, %.thread58.i.i19
-  %.3.i.i = phi i64 [ %6, %.thread58.i.i19 ], [ %5, %bb.k ], [ %4, %bb.h ]
+  %.3.i.i = phi i32 [ %6, %.thread58.i.i19 ], [ %5, %bb.k ], [ %4, %bb.h ]
   %i.dj = phi <2 x float> [ %i.dh, %.thread58.i.i19 ], [ %i.db, %bb.k ], [ %i.cg, %bb.h ] ; 2 uses
-  %7 = getelementptr inbounds nuw [4 x i8], ptr @get_cubemap32_map.face_projection_map, i64 %.3.i.i
-  %8 = load i32, ptr %7, align 4, !tbaa !35       ; 2 uses
-  %9 = srem i32 %8, 3
-  %10 = sdiv i32 %8, 3
+  %.3.i.frozen.i = freeze i32 %.3.i.i             ; 4 uses
+  %.urem.i = add i32 %.3.i.frozen.i, -3
+  %.cmp.i = icmp ult i32 %.3.i.frozen.i, 3
+  %7 = select i1 %.cmp.i, i32 %.3.i.frozen.i, i32 %.urem.i
+  %8 = uitofp nsz nneg i32 %7 to float
+  %9 = fmul nnan nsz float %8, f0x3EAAAAAB
+  %.cmp18.i = icmp ugt i32 %.3.i.frozen.i, 2
+  %10 = select nnan nsz i1 %.cmp18.i, float 5.000000e-01, float 0.000000e+00
   %11 = extractelement <2 x float> %i.dj, i64 0
   %12 = fdiv nsz float %11, 1.010000e+00
-  %13 = insertelement <2 x i32> poison, i32 %9, i64 0
-  %14 = insertelement <2 x i32> %13, i32 %10, i64 1
-  %15 = sitofp nsz <2 x i32> %14 to <2 x float>
-  %16 = fmul nnan nsz <2 x float> %15, <float f0x3EAAAAAB, float 5.000000e-01>
   %i.dk = fadd nsz float %12, 1.000000e+00
   %i.dl = shufflevector <2 x float> %i.dj, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %i.dm = insertelement <2 x float> %i.dl, float %i.dk, i64 1
@@ -551,9 +550,11 @@ get_cubemap32_map.exit:                           ; preds = %bb.h, %bb.k, %.thre
   %i.do = extractelement <2 x float> %i.dn, i64 0
   %i.dp = fadd nsz float %i.do, 1.000000e+00
   %i.dq = fmul nsz float %i.dp, 2.500000e-01
+  %13 = insertelement <2 x float> poison, float %9, i64 0
+  %14 = insertelement <2 x float> %13, float %10, i64 1
   %i.dr = shufflevector <2 x float> %i.dn, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %i.ds = insertelement <2 x float> %i.dr, float %i.dq, i64 1
-  %i.dt = fadd nsz <2 x float> %i.ds, %16
+  %i.dt = fadd nsz <2 x float> %i.ds, %14
   br label %get_barrel_map.exit
 
 bb.l:                                             ; preds = %bb.a

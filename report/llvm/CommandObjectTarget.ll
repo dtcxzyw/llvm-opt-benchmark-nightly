@@ -204,9 +204,11 @@ bb.a:
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 20 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 20 uses
   tail call void @_ZN12lldb_private6StatusC1Ev(ptr noundef nonnull align 8 dereferenceable(40) %0) #22
-  %i.c = icmp eq i32 %2, 1
+  %8 = icmp ult i32 %2, 2
+  tail call void @llvm.assume(i1 %8)
+  %i.c = icmp eq i32 %2, 0
   %.not.i = icmp eq ptr %3, null                  ; 2 uses
-  br i1 %i.c, label %bb.b, label %bb.m
+  br i1 %i.c, label %bb.m, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #22
