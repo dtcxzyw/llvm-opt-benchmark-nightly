@@ -8,13 +8,13 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress uwtable
 define dso_local noundef ptr @_ZN4Luau7CodeGen21createBlockUnwindInfoEPvPhmRm(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(8) %3) local_unnamed_addr #0 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !12
+  %i.a = load ptr, ptr %0, align 8, !tbaa !11
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 80
   %i.c = load ptr, ptr %i.b, align 8
   %i.d = tail call noundef i64 %i.c(ptr noundef nonnull align 8 dereferenceable(8) %0, i64 noundef %2)
   %i.e = add i64 %i.d, 31
   %i.f = and i64 %i.e, 4294967264                 ; 2 uses
-  %i.g = load ptr, ptr %0, align 8, !tbaa !12
+  %i.g = load ptr, ptr %0, align 8, !tbaa !11
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 88
   %i.i = load ptr, ptr %i.h, align 8
   %i.j = tail call noundef i64 %i.i(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %1, i64 noundef %i.f, ptr noundef %1, i64 noundef %2) ; 0 uses
@@ -31,7 +31,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.l, label %_ZN4Luau7CodeGenL15visitFdeEntriesEPcPFvPKvE.exit, label %.lr.ph.i
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @__register_frame(ptr noundef %1), !callees !10, !inline_history !0
+  tail call void @__register_frame(ptr noundef %1), !inline_history !0
   br label %_ZN4Luau7CodeGenL15visitFdeEntriesEPcPFvPKvE.exit
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %bb.e
@@ -43,7 +43,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not.i, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph.i
-  tail call void @__register_frame(ptr noundef nonnull %.01115.i), !callees !10, !inline_history !0
+  tail call void @__register_frame(ptr noundef nonnull %.01115.i), !inline_history !0
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %.lr.ph.i
@@ -55,12 +55,12 @@ bb.e:                                             ; preds = %bb.d, %.lr.ph.i
   br i1 %i.q, label %_ZN4Luau7CodeGenL15visitFdeEntriesEPcPFvPKvE.exit, label %.lr.ph.i
 
 _ZN4Luau7CodeGenL15visitFdeEntriesEPcPFvPKvE.exit: ; preds = %bb.e, %.preheader.i, %bb.c
-  %i.r = load ptr, ptr %0, align 8, !tbaa !12
+  %i.r = load ptr, ptr %0, align 8, !tbaa !11
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 24
   %i.t = load ptr, ptr %i.s, align 8
   %i.u = tail call noundef i64 %i.t(ptr noundef nonnull align 8 dereferenceable(8) %0)
   %i.v = add i64 %i.u, %i.f
-  store i64 %i.v, ptr %3, align 8, !tbaa !14
+  store i64 %i.v, ptr %3, align 8, !tbaa !13
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.a, %_ZN4Luau7CodeGenL15visitFdeEntriesEPcPFvPKvE.exit
@@ -86,7 +86,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.b, label %_ZN4Luau7CodeGenL15visitFdeEntriesEPcPFvPKvE.exit, label %.lr.ph.i
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @__deregister_frame(ptr noundef %1), !callees !10, !inline_history !0
+  tail call void @__deregister_frame(ptr noundef %1), !inline_history !0
   br label %_ZN4Luau7CodeGenL15visitFdeEntriesEPcPFvPKvE.exit
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %bb.e
@@ -98,7 +98,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not.i, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph.i
-  tail call void @__deregister_frame(ptr noundef nonnull %.01115.i), !callees !10, !inline_history !0
+  tail call void @__deregister_frame(ptr noundef nonnull %.01115.i), !inline_history !0
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %.lr.ph.i
@@ -141,9 +141,8 @@ attributes #2 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 !7 = !{!"int", !6, i64 0}
 !8 = !{!"__libc_errno", !7, i64 0}
 !9 = !{!8, !7, i64 0}
-!10 = !{ptr @__register_frame, ptr @__deregister_frame}
-!11 = !{!"vtable pointer", !5, i64 0}
-!12 = !{!11, !11, i64 0}
-!13 = !{!"long", !6, i64 0}
-!14 = !{!13, !13, i64 0}
+!10 = !{!"vtable pointer", !5, i64 0}
+!11 = !{!10, !10, i64 0}
+!12 = !{!"long", !6, i64 0}
+!13 = !{!12, !12, i64 0}
 end_hunk_0

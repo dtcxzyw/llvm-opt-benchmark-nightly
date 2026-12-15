@@ -202,25 +202,25 @@ bb.c:                                             ; preds = %WebPValidatePicture
 bb.d:                                             ; preds = %WebPValidatePicture.exit.thread
   store ptr %i.ad, ptr %i.q, align 8, !tbaa !23
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 %i.d, ptr %i.ag, align 8, !tbaa !35
+  store i32 %i.d, ptr %i.ag, align 8, !tbaa !34
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 %i.j, ptr %i.ah, align 4, !tbaa !36
+  store i32 %i.j, ptr %i.ah, align 4, !tbaa !35
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i32 %i.t, ptr %i.ai, align 8, !tbaa !37
-  store ptr %i.ad, ptr %i.s, align 8, !tbaa !38
+  store i32 %i.t, ptr %i.ai, align 8, !tbaa !36
+  store ptr %i.ad, ptr %i.s, align 8, !tbaa !37
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ad, i64 %i.u ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %i.aj, ptr %i.ak, align 8, !tbaa !39
+  store ptr %i.aj, ptr %i.ak, align 8, !tbaa !38
   %i.al = getelementptr inbounds nuw i8, ptr %i.aj, i64 %i.x ; 2 uses
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store ptr %i.al, ptr %i.am, align 8, !tbaa !40
+  store ptr %i.al, ptr %i.am, align 8, !tbaa !39
   %.not52 = icmp eq i64 %i.z, 0
   br i1 %.not52, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.an = getelementptr inbounds nuw i8, ptr %i.al, i64 %i.x
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store ptr %i.an, ptr %i.ao, align 8, !tbaa !41
+  store ptr %i.an, ptr %i.ao, align 8, !tbaa !40
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.d, %bb.e, %WebPValidatePicture.exit, %bb.c
@@ -311,7 +311,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load i64, ptr %i.d, align 8, !tbaa !28
   %i.f = add i64 %i.e, %1                         ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
-  %i.h = load i64, ptr %i.g, align 8, !tbaa !42   ; 2 uses
+  %i.h = load i64, ptr %i.g, align 8, !tbaa !41   ; 2 uses
   %i.i = icmp ugt i64 %i.f, %i.h
   br i1 %i.i, label %bb.c, label %bb.g
 
@@ -337,7 +337,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %i.n = load ptr, ptr %i.b, align 8, !tbaa !29
   tail call void @WebPSafeFree(ptr noundef %i.n) #7
   store ptr %i.k, ptr %i.b, align 8, !tbaa !29
-  store i64 %spec.store.select, ptr %i.g, align 8, !tbaa !42
+  store i64 %spec.store.select, ptr %i.g, align 8, !tbaa !41
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.b
@@ -410,7 +410,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %6, i64 104
   store ptr %8, ptr %i.g, align 8, !tbaa !25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %8, i8 0, i64 24, i1 false), !tbaa !20
-  %i.h = call i32 @WebPPictureImportRGB(ptr noundef nonnull %6, ptr noundef %0, i32 noundef %3) #7, !callees !33, !inline_history !0
+  %i.h = call i32 @WebPPictureImportRGB(ptr noundef nonnull %6, ptr noundef %0, i32 noundef %3) #7, !inline_history !0
   %.not14.i = icmp eq i32 %i.h, 0
   br i1 %.not14.i, label %.critedge.i, label %bb.d
 
@@ -451,12 +451,12 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %.critedge.i, %bb.d
   %i.x = load ptr, ptr %8, align 8, !tbaa !29
   call void @WebPSafeFree(ptr noundef %i.x) #7
-  store ptr null, ptr %5, align 8, !tbaa !34
+  store ptr null, ptr %5, align 8, !tbaa !33
   br label %Encode.exit
 
 bb.f:                                             ; preds = %bb.d
   %i.y = load ptr, ptr %8, align 8, !tbaa !29
-  store ptr %i.y, ptr %5, align 8, !tbaa !34
+  store ptr %i.y, ptr %5, align 8, !tbaa !33
   %i.z = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !28
   br label %Encode.exit
@@ -503,7 +503,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %6, i64 104
   store ptr %8, ptr %i.g, align 8, !tbaa !25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %8, i8 0, i64 24, i1 false), !tbaa !20
-  %i.h = call i32 @WebPPictureImportRGBA(ptr noundef nonnull %6, ptr noundef %0, i32 noundef %3) #7, !callees !33, !inline_history !0
+  %i.h = call i32 @WebPPictureImportRGBA(ptr noundef nonnull %6, ptr noundef %0, i32 noundef %3) #7, !inline_history !0
   %.not14.i = icmp eq i32 %i.h, 0
   br i1 %.not14.i, label %.critedge.i, label %bb.d
 
@@ -544,12 +544,12 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %.critedge.i, %bb.d
   %i.x = load ptr, ptr %8, align 8, !tbaa !29
   call void @WebPSafeFree(ptr noundef %i.x) #7
-  store ptr null, ptr %5, align 8, !tbaa !34
+  store ptr null, ptr %5, align 8, !tbaa !33
   br label %Encode.exit
 
 bb.f:                                             ; preds = %bb.d
   %i.y = load ptr, ptr %8, align 8, !tbaa !29
-  store ptr %i.y, ptr %5, align 8, !tbaa !34
+  store ptr %i.y, ptr %5, align 8, !tbaa !33
   %i.z = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !28
   br label %Encode.exit
@@ -596,7 +596,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %6, i64 104
   store ptr %8, ptr %i.g, align 8, !tbaa !25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %8, i8 0, i64 24, i1 false), !tbaa !20
-  %i.h = call i32 @WebPPictureImportBGR(ptr noundef nonnull %6, ptr noundef %0, i32 noundef %3) #7, !callees !33, !inline_history !0
+  %i.h = call i32 @WebPPictureImportBGR(ptr noundef nonnull %6, ptr noundef %0, i32 noundef %3) #7, !inline_history !0
   %.not14.i = icmp eq i32 %i.h, 0
   br i1 %.not14.i, label %.critedge.i, label %bb.d
 
@@ -637,12 +637,12 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %.critedge.i, %bb.d
   %i.x = load ptr, ptr %8, align 8, !tbaa !29
   call void @WebPSafeFree(ptr noundef %i.x) #7
-  store ptr null, ptr %5, align 8, !tbaa !34
+  store ptr null, ptr %5, align 8, !tbaa !33
   br label %Encode.exit
 
 bb.f:                                             ; preds = %bb.d
   %i.y = load ptr, ptr %8, align 8, !tbaa !29
-  store ptr %i.y, ptr %5, align 8, !tbaa !34
+  store ptr %i.y, ptr %5, align 8, !tbaa !33
   %i.z = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !28
   br label %Encode.exit
@@ -689,7 +689,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %6, i64 104
   store ptr %8, ptr %i.g, align 8, !tbaa !25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %8, i8 0, i64 24, i1 false), !tbaa !20
-  %i.h = call i32 @WebPPictureImportBGRA(ptr noundef nonnull %6, ptr noundef %0, i32 noundef %3) #7, !callees !33, !inline_history !0
+  %i.h = call i32 @WebPPictureImportBGRA(ptr noundef nonnull %6, ptr noundef %0, i32 noundef %3) #7, !inline_history !0
   %.not14.i = icmp eq i32 %i.h, 0
   br i1 %.not14.i, label %.critedge.i, label %bb.d
 
@@ -730,12 +730,12 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %.critedge.i, %bb.d
   %i.x = load ptr, ptr %8, align 8, !tbaa !29
   call void @WebPSafeFree(ptr noundef %i.x) #7
-  store ptr null, ptr %5, align 8, !tbaa !34
+  store ptr null, ptr %5, align 8, !tbaa !33
   br label %Encode.exit
 
 bb.f:                                             ; preds = %bb.d
   %i.y = load ptr, ptr %8, align 8, !tbaa !29
-  store ptr %i.y, ptr %5, align 8, !tbaa !34
+  store ptr %i.y, ptr %5, align 8, !tbaa !33
   %i.z = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !28
   br label %Encode.exit
@@ -782,7 +782,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 104
   store ptr %7, ptr %i.g, align 8, !tbaa !25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !20
-  %i.h = call i32 @WebPPictureImportRGB(ptr noundef nonnull %5, ptr noundef %0, i32 noundef %3) #7, !callees !33, !inline_history !0
+  %i.h = call i32 @WebPPictureImportRGB(ptr noundef nonnull %5, ptr noundef %0, i32 noundef %3) #7, !inline_history !0
   %.not14.i = icmp eq i32 %i.h, 0
   br i1 %.not14.i, label %.critedge.i, label %bb.d
 
@@ -823,12 +823,12 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %.critedge.i, %bb.d
   %i.x = load ptr, ptr %7, align 8, !tbaa !29
   call void @WebPSafeFree(ptr noundef %i.x) #7
-  store ptr null, ptr %4, align 8, !tbaa !34
+  store ptr null, ptr %4, align 8, !tbaa !33
   br label %Encode.exit
 
 bb.f:                                             ; preds = %bb.d
   %i.y = load ptr, ptr %7, align 8, !tbaa !29
-  store ptr %i.y, ptr %4, align 8, !tbaa !34
+  store ptr %i.y, ptr %4, align 8, !tbaa !33
   %i.z = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !28
   br label %Encode.exit
@@ -873,7 +873,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 104
   store ptr %7, ptr %i.g, align 8, !tbaa !25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !20
-  %i.h = call i32 @WebPPictureImportRGBA(ptr noundef nonnull %5, ptr noundef %0, i32 noundef %3) #7, !callees !33, !inline_history !0
+  %i.h = call i32 @WebPPictureImportRGBA(ptr noundef nonnull %5, ptr noundef %0, i32 noundef %3) #7, !inline_history !0
   %.not14.i = icmp eq i32 %i.h, 0
   br i1 %.not14.i, label %.critedge.i, label %bb.d
 
@@ -914,12 +914,12 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %.critedge.i, %bb.d
   %i.x = load ptr, ptr %7, align 8, !tbaa !29
   call void @WebPSafeFree(ptr noundef %i.x) #7
-  store ptr null, ptr %4, align 8, !tbaa !34
+  store ptr null, ptr %4, align 8, !tbaa !33
   br label %Encode.exit
 
 bb.f:                                             ; preds = %bb.d
   %i.y = load ptr, ptr %7, align 8, !tbaa !29
-  store ptr %i.y, ptr %4, align 8, !tbaa !34
+  store ptr %i.y, ptr %4, align 8, !tbaa !33
   %i.z = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !28
   br label %Encode.exit
@@ -964,7 +964,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 104
   store ptr %7, ptr %i.g, align 8, !tbaa !25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !20
-  %i.h = call i32 @WebPPictureImportBGR(ptr noundef nonnull %5, ptr noundef %0, i32 noundef %3) #7, !callees !33, !inline_history !0
+  %i.h = call i32 @WebPPictureImportBGR(ptr noundef nonnull %5, ptr noundef %0, i32 noundef %3) #7, !inline_history !0
   %.not14.i = icmp eq i32 %i.h, 0
   br i1 %.not14.i, label %.critedge.i, label %bb.d
 
@@ -1005,12 +1005,12 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %.critedge.i, %bb.d
   %i.x = load ptr, ptr %7, align 8, !tbaa !29
   call void @WebPSafeFree(ptr noundef %i.x) #7
-  store ptr null, ptr %4, align 8, !tbaa !34
+  store ptr null, ptr %4, align 8, !tbaa !33
   br label %Encode.exit
 
 bb.f:                                             ; preds = %bb.d
   %i.y = load ptr, ptr %7, align 8, !tbaa !29
-  store ptr %i.y, ptr %4, align 8, !tbaa !34
+  store ptr %i.y, ptr %4, align 8, !tbaa !33
   %i.z = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !28
   br label %Encode.exit
@@ -1055,7 +1055,7 @@ bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %5, i64 104
   store ptr %7, ptr %i.g, align 8, !tbaa !25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false), !tbaa !20
-  %i.h = call i32 @WebPPictureImportBGRA(ptr noundef nonnull %5, ptr noundef %0, i32 noundef %3) #7, !callees !33, !inline_history !0
+  %i.h = call i32 @WebPPictureImportBGRA(ptr noundef nonnull %5, ptr noundef %0, i32 noundef %3) #7, !inline_history !0
   %.not14.i = icmp eq i32 %i.h, 0
   br i1 %.not14.i, label %.critedge.i, label %bb.d
 
@@ -1096,12 +1096,12 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %.critedge.i, %bb.d
   %i.x = load ptr, ptr %7, align 8, !tbaa !29
   call void @WebPSafeFree(ptr noundef %i.x) #7
-  store ptr null, ptr %4, align 8, !tbaa !34
+  store ptr null, ptr %4, align 8, !tbaa !33
   br label %Encode.exit
 
 bb.f:                                             ; preds = %bb.d
   %i.y = load ptr, ptr %7, align 8, !tbaa !29
-  store ptr %i.y, ptr %4, align 8, !tbaa !34
+  store ptr %i.y, ptr %4, align 8, !tbaa !33
   %i.z = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !28
   br label %Encode.exit
@@ -1167,14 +1167,13 @@ attributes #7 = { nounwind }
 !30 = !{!"float", !5, i64 0}
 !31 = !{!"WebPConfig", !6, i64 0, !30, i64 4, !6, i64 8, !6, i64 12, !6, i64 16, !30, i64 20, !6, i64 24, !6, i64 28, !6, i64 32, !6, i64 36, !6, i64 40, !6, i64 44, !6, i64 48, !6, i64 52, !6, i64 56, !6, i64 60, !6, i64 64, !6, i64 68, !6, i64 72, !6, i64 76, !6, i64 80, !6, i64 84, !6, i64 88, !6, i64 92, !6, i64 96, !6, i64 100, !6, i64 104, !6, i64 108, !6, i64 112}
 !32 = !{!31, !6, i64 0}
-!33 = !{ptr @WebPPictureImportRGB, ptr @WebPPictureImportRGBA, ptr @WebPPictureImportBGR, ptr @WebPPictureImportBGRA}
-!34 = !{!10, !10, i64 0}
-!35 = !{!13, !6, i64 40}
-!36 = !{!13, !6, i64 44}
-!37 = !{!13, !6, i64 56}
-!38 = !{!13, !10, i64 16}
-!39 = !{!13, !10, i64 24}
-!40 = !{!13, !10, i64 32}
-!41 = !{!13, !10, i64 48}
-!42 = !{!27, !26, i64 16}
+!33 = !{!10, !10, i64 0}
+!34 = !{!13, !6, i64 40}
+!35 = !{!13, !6, i64 44}
+!36 = !{!13, !6, i64 56}
+!37 = !{!13, !10, i64 16}
+!38 = !{!13, !10, i64 24}
+!39 = !{!13, !10, i64 32}
+!40 = !{!13, !10, i64 48}
+!41 = !{!27, !26, i64 16}
 end_hunk_0

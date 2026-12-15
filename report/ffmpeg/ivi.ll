@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.i
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !81
   %i.af = sext i32 %i.g to i64
   %i.ag = getelementptr inbounds [2 x i8], ptr %i.ae, i64 %i.af
-  tail call void %1(ptr noundef %i.ac, ptr noundef %i.ag, i64 noundef %i.c, i32 noundef %8) #10, !callees !213
+  tail call void %1(ptr noundef %i.ac, ptr noundef %i.ag, i64 noundef %i.c, i32 noundef %8) #10
   br label %.critedge
 
 bb.k:                                             ; preds = %bb.i
@@ -242,7 +242,7 @@ bb.n:                                             ; preds = %bb.m
 bb.o:                                             ; preds = %bb.n
   %i.ay = zext nneg i32 %i.aj to i64
   %i.az = getelementptr inbounds nuw [2 x i8], ptr %i.aq, i64 %i.ay
-  tail call void %1(ptr noundef %i.ax, ptr noundef nonnull %i.az, i64 noundef %i.c, i32 noundef %9) #10, !callees !213
+  tail call void %1(ptr noundef %i.ax, ptr noundef nonnull %i.az, i64 noundef %i.c, i32 noundef %9) #10
   br label %.critedge
 
 bb.p:                                             ; preds = %bb.n
@@ -252,7 +252,7 @@ bb.p:                                             ; preds = %bb.n
   %i.bd = getelementptr inbounds [2 x i8], ptr %i.bb, i64 %i.bc
   %i.be = zext nneg i32 %i.aj to i64
   %i.bf = getelementptr inbounds nuw [2 x i8], ptr %i.aq, i64 %i.be
-  tail call void %2(ptr noundef %i.ax, ptr noundef %i.bd, ptr noundef nonnull %i.bf, i64 noundef %i.c, i32 noundef %8, i32 noundef %9) #10, !callees !214
+  tail call void %2(ptr noundef %i.ax, ptr noundef %i.bd, ptr noundef nonnull %i.bf, i64 noundef %i.c, i32 noundef %8, i32 noundef %9) #10
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.m, %bb.k, %bb.l, %bb.j, %bb.o, %bb.p
@@ -527,6 +527,4 @@ attributes #12 = { noreturn nounwind }
 !210 = !{!202}
 !211 = !{!79, !10, i64 4832}
 !212 = !{!79, !10, i64 4896}
-!213 = !{ptr @ff_ivi_mc_8x8_no_delta, ptr @ff_ivi_mc_4x4_no_delta, ptr @ff_ivi_mc_8x8_delta, ptr @ff_ivi_mc_4x4_delta}
-!214 = !{ptr @ff_ivi_mc_avg_8x8_delta, ptr @ff_ivi_mc_avg_8x8_no_delta, ptr @ff_ivi_mc_avg_4x4_delta, ptr @ff_ivi_mc_avg_4x4_no_delta}
 end_hunk_0

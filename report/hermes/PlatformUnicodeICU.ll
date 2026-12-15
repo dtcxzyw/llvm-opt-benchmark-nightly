@@ -204,7 +204,7 @@ _ZN4llvh15SmallVectorImplIDsE6resizeEm.exit:      ; preds = %bb.c, %.sink.split.
   %i.q = phi ptr [ %i.i, %bb.c ], [ %.pre29, %.sink.split.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   store i32 0, ptr %i.a, align 4, !tbaa !15
-  %i.r = call noundef i32 %u_strToUpper_74.u_strToLower_74(ptr noundef %i.q, i32 noundef %i.d, ptr noundef %i.b, i32 noundef %i.d, ptr noundef %i.h, ptr noundef nonnull %i.a) #9, !callees !44 ; 4 uses
+  %i.r = call noundef i32 %u_strToUpper_74.u_strToLower_74(ptr noundef %i.q, i32 noundef %i.d, ptr noundef %i.b, i32 noundef %i.d, ptr noundef %i.h, ptr noundef nonnull %i.a) #9 ; 4 uses
   %i.s = sext i32 %i.r to i64                     ; 7 uses
   %i.t = load i32, ptr %i.j, align 8, !tbaa !18   ; 2 uses
   %i.u = zext i32 %i.t to i64                     ; 3 uses
@@ -252,7 +252,7 @@ _ZN4llvh15SmallVectorImplIDsE6resizeEm.exit24:    ; preds = %bb.f, %.sink.split.
 bb.j:                                             ; preds = %_ZN4llvh15SmallVectorImplIDsE6resizeEm.exit24
   store i32 0, ptr %i.a, align 4, !tbaa !15
   %i.ag = load ptr, ptr %3, align 8, !tbaa !17
-  %i.ah = call noundef i32 %u_strToUpper_74.u_strToLower_74(ptr noundef %i.ag, i32 noundef %i.r, ptr noundef %i.b, i32 noundef %i.d, ptr noundef %i.h, ptr noundef nonnull %i.a) #9, !callees !44 ; 0 uses
+  %i.ah = call noundef i32 %u_strToUpper_74.u_strToLower_74(ptr noundef %i.ag, i32 noundef %i.r, ptr noundef %i.b, i32 noundef %i.d, ptr noundef %i.h, ptr noundef nonnull %i.a) #9 ; 0 uses
   %.pre30 = load i32, ptr %i.j, align 8, !tbaa !18
   br label %bb.k
 
@@ -355,7 +355,7 @@ declare i32 @u_strToUpper_74(ptr noundef, i32 noundef, ptr noundef, i32 noundef,
 declare i32 @u_strToLower_74(ptr noundef, i32 noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden void @_ZN6hermes16platform_unicode9normalizeERN4llvh15SmallVectorImplIDsEENS0_17NormalizationFormE(ptr noundef nonnull align 8 dereferenceable(16) %0, i32 noundef %1) local_unnamed_addr #0 !guid !45 {
+define hidden void @_ZN6hermes16platform_unicode9normalizeERN4llvh15SmallVectorImplIDsEENS0_17NormalizationFormE(ptr noundef nonnull align 8 dereferenceable(16) %0, i32 noundef %1) local_unnamed_addr #0 !guid !44 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 11 uses
   %2 = alloca %"class.llvh::SmallVector.0", align 8 ; 15 uses
@@ -592,7 +592,7 @@ declare i32 @unorm2_normalize_74(ptr noundef, ptr noundef, i32 noundef, ptr noun
 declare i32 @__cxa_guard_acquire(ptr) local_unnamed_addr #5
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal fastcc void @"_ZZN6hermes16platform_unicode12_GLOBAL__N_120getUCollatorInstanceEvENK3$_0clEv"() unnamed_addr #6 align 2 !guid !46 {
+define internal fastcc void @"_ZZN6hermes16platform_unicode12_GLOBAL__N_120getUCollatorInstanceEvENK3$_0clEv"() unnamed_addr #6 align 2 !guid !45 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
@@ -611,13 +611,13 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.a
   %.0 = phi ptr [ %i.f, %bb.b ], [ %i.c, %bb.a ]  ; 2 uses
   call void @ucol_setAttribute_74(ptr noundef %.0, i32 noundef 4, i32 noundef 17, ptr noundef nonnull %i.a) #9
-  store ptr %.0, ptr @_ZZN6hermes16platform_unicode12_GLOBAL__N_120getUCollatorInstanceEvE4coll, align 8, !tbaa !48
+  store ptr %.0, ptr @_ZZN6hermes16platform_unicode12_GLOBAL__N_120getUCollatorInstanceEvE4coll, align 8, !tbaa !47
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define internal void @_ZNSt10unique_ptrI9UCollatorN6hermes16platform_unicode12_GLOBAL__N_116UCollatorDeleterEED2Ev(ptr nofree noundef nonnull readonly align 8 captures(none) dead_on_return(8) dereferenceable(8) %0) unnamed_addr #0 align 2 !guid !49 {
+define internal void @_ZNSt10unique_ptrI9UCollatorN6hermes16platform_unicode12_GLOBAL__N_116UCollatorDeleterEED2Ev(ptr nofree noundef nonnull readonly align 8 captures(none) dead_on_return(8) dereferenceable(8) %0) unnamed_addr #0 align 2 !guid !48 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !13     ; 2 uses
   %.not = icmp eq ptr %i.a, null
@@ -717,10 +717,9 @@ attributes #10 = { nounwind willreturn memory(read) }
 !41 = !{!"branch_weights", i32 8, i32 8}
 !42 = !{!"llvm.loop.unroll.disable"}
 !43 = !{i64 -9000949877432488356}
-!44 = !{ptr @u_strToUpper_74, ptr @u_strToLower_74}
-!45 = !{i64 -6463527823377357584}
-!46 = !{i64 -3690025969006926688}
-!47 = !{!"_ZTSSt10_Head_baseILm0EP9UCollatorLb0EE", !12, i64 0}
-!48 = !{!47, !12, i64 0}
-!49 = !{i64 -2982574669172577368}
+!44 = !{i64 -6463527823377357584}
+!45 = !{i64 -3690025969006926688}
+!46 = !{!"_ZTSSt10_Head_baseILm0EP9UCollatorLb0EE", !12, i64 0}
+!47 = !{!46, !12, i64 0}
+!48 = !{i64 -2982574669172577368}
 end_hunk_0

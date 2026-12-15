@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.o = load i64, ptr %i.n, align 8, !tbaa !32
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.q = load i64, ptr %i.p, align 8, !tbaa !33
-  tail call void %5(ptr noundef %3, ptr noundef %4, i64 noundef %i.b, i64 noundef %i.i, i64 noundef %i.k, i64 noundef %i.m, i64 noundef %i.o, i64 noundef %i.q, i64 noundef %2) #8, !callees !49
+  tail call void %5(ptr noundef %3, ptr noundef %4, i64 noundef %i.b, i64 noundef %i.i, i64 noundef %i.k, i64 noundef %i.m, i64 noundef %i.o, i64 noundef %i.q, i64 noundef %2) #8
   br label %.loopexit
 
 bb.c:                                             ; preds = %.lr.ph, %bb.c
@@ -260,7 +260,7 @@ bb.b:                                             ; preds = %bb.a
   %i.h = load i64, ptr %i.g, align 8, !tbaa !32
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.j = load i64, ptr %i.i, align 8, !tbaa !33
-  tail call void %4(ptr noundef %3, i64 noundef %i.b, i64 noundef %i.h, i64 noundef %i.j, i64 noundef %2) #8, !callees !51
+  tail call void %4(ptr noundef %3, i64 noundef %i.b, i64 noundef %i.h, i64 noundef %i.j, i64 noundef %2) #8
   br label %.loopexit
 
 bb.c:                                             ; preds = %.lr.ph, %bb.c
@@ -272,7 +272,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %i.m = getelementptr inbounds [8 x i8], ptr %.01618, i64 %i.l
   %i.n = load i64, ptr %0, align 8, !tbaa !31
   %i.o = icmp slt i64 %i.k, %i.n
-  br i1 %i.o, label %bb.c, label %.loopexit, !llvm.loop !50
+  br i1 %i.o, label %bb.c, label %.loopexit, !llvm.loop !49
 
 .loopexit:                                        ; preds = %bb.c, %.preheader, %bb.b
   ret void
@@ -291,7 +291,7 @@ declare void @fftw_null_awake(ptr noundef, i32 noundef) #6
 ; Function Attrs: nounwind uwtable
 define internal void @print(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) #0 {
 bb.a:
-  %i.a = load ptr, ptr %1, align 8, !tbaa !54
+  %i.a = load ptr, ptr %1, align 8, !tbaa !52
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 848
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !35
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -308,7 +308,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph, %bb.b
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.b ] ; 2 uses
-  %i.j = load ptr, ptr %1, align 8, !tbaa !54
+  %i.j = load ptr, ptr %1, align 8, !tbaa !52
   %i.k = getelementptr inbounds nuw [24 x i8], ptr %i.i, i64 %indvars.iv
   %i.l = load i64, ptr %i.k, align 8, !tbaa !31
   tail call void (ptr, ptr, ...) %i.j(ptr noundef nonnull %1, ptr noundef nonnull @.str.10, i64 noundef %i.l) #8
@@ -316,10 +316,10 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.m = load i32, ptr %i.f, align 8, !tbaa !29
   %i.n = sext i32 %i.m to i64
   %i.o = icmp slt i64 %indvars.iv.next, %i.n
-  br i1 %i.o, label %bb.b, label %._crit_edge, !llvm.loop !52
+  br i1 %i.o, label %bb.b, label %._crit_edge, !llvm.loop !50
 
 ._crit_edge:                                      ; preds = %bb.b, %bb.a
-  %i.p = load ptr, ptr %1, align 8, !tbaa !54
+  %i.p = load ptr, ptr %1, align 8, !tbaa !52
   tail call void (ptr, ptr, ...) %i.p(ptr noundef nonnull %1, ptr noundef nonnull @.str.11) #8
   ret void
 }
@@ -398,10 +398,8 @@ attributes #8 = { nounwind }
 !46 = distinct !{!46, !47}
 !47 = !{!"llvm.loop.unroll.disable"}
 !48 = distinct !{!48, !34}
-!49 = !{ptr @fftw_cpy2d_ci, ptr @fftw_cpy2d_co, ptr @fftw_cpy2d_tiled, ptr @fftw_cpy2d_tiledbuf}
+!49 = distinct !{!49, !34}
 !50 = distinct !{!50, !34}
-!51 = !{ptr @fftw_transpose, ptr @fftw_transpose_tiled, ptr @fftw_transpose_tiledbuf}
-!52 = distinct !{!52, !34}
-!53 = !{!"printer_s", !10, i64 0, !10, i64 8, !10, i64 16, !10, i64 24, !7, i64 32, !7, i64 36}
-!54 = !{!53, !10, i64 0}
+!51 = !{!"printer_s", !10, i64 0, !10, i64 8, !10, i64 16, !10, i64 24, !7, i64 32, !7, i64 36}
+!52 = !{!51, !10, i64 0}
 end_hunk_0

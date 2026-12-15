@@ -204,7 +204,7 @@ bb.af:                                            ; preds = %bb.ae
   %i.lb = call i64 @ZL_Data_numElts(ptr noundef %i.k) #7
   %i.lc = select i1 %i.ca, ptr @ZS_HUF_decompress4X2_usingDTable, ptr @ZS_HUF_decompress4X1_usingDTable
   %i.ld = select i1 %i.bw, ptr %i.lc, ptr @ZS_HUF_decompress1X1_usingDTable
-  %i.le = call i64 %i.ld(ptr noundef %i.kz, i64 noundef %.lcssa220, ptr noundef %i.la, i64 noundef %i.lb, ptr noundef nonnull %i.ec) #7, !callees !40 ; 4 uses
+  %i.le = call i64 %i.ld(ptr noundef %i.kz, i64 noundef %.lcssa220, ptr noundef %i.la, i64 noundef %i.lb, ptr noundef nonnull %i.ec) #7 ; 4 uses
   %i.lf = call i32 @ZS_HUF_isError(i64 noundef %i.le) #7
   %.not117 = icmp eq i32 %i.lf, 0
   br i1 %.not117, label %bb.ah, label %bb.ag, !prof !20
@@ -420,7 +420,7 @@ bb.h:                                             ; preds = %ZL_readLE64_N.exit
 bb.i:                                             ; preds = %.lr.ph.i129
   %i.bw = add nuw nsw i64 %.04854.i, 1            ; 2 uses
   %exitcond.not.i131 = icmp eq i64 %i.bw, %i.bs
-  br i1 %exitcond.not.i131, label %._crit_edge.i, label %.lr.ph.i129, !llvm.loop !41
+  br i1 %exitcond.not.i131, label %._crit_edge.i, label %.lr.ph.i129, !llvm.loop !40
 
 ._crit_edge.i:                                    ; preds = %bb.i, %.lr.ph.i129
   %.048.lcssa.ph.i = phi i64 [ %i.bs, %bb.i ], [ %.04854.i, %.lr.ph.i129 ] ; 5 uses
@@ -431,14 +431,14 @@ bb.i:                                             ; preds = %.lr.ph.i129
 bb.j:                                             ; preds = %.lr.ph
   %.047.i = add nuw nsw i64 %.047.i206, 1         ; 2 uses
   %i.by = icmp ult i64 %.047.i, %i.bs
-  br i1 %i.by, label %.lr.ph, label %._crit_edge, !llvm.loop !42
+  br i1 %i.by, label %.lr.ph, label %._crit_edge, !llvm.loop !41
 
 .lr.ph:                                           ; preds = %._crit_edge.i, %bb.j
   %.047.i206 = phi i64 [ %.047.i, %bb.j ], [ %.047.i205, %._crit_edge.i ] ; 2 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %i.br, i64 %.047.i206
   %i.ca = load i8, ptr %i.bz, align 1, !tbaa !24
   %.not52.i = icmp eq i8 %i.ca, 0
-  br i1 %.not52.i, label %bb.j, label %.critedge.i.preheader, !llvm.loop !42
+  br i1 %.not52.i, label %bb.j, label %.critedge.i.preheader, !llvm.loop !41
 
 .critedge.i.preheader:                            ; preds = %.lr.ph
   %i.cb = sub nsw i64 %i.bs, %.048.lcssa.ph.i     ; 3 uses
@@ -477,7 +477,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.ct = add <2 x i64> %i.cr, %vec.phi207        ; 2 uses
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.cu = icmp eq i64 %index.next, %n.vec
-  br i1 %i.cu, label %middle.block, label %vector.body, !llvm.loop !43
+  br i1 %i.cu, label %middle.block, label %vector.body, !llvm.loop !42
 
 middle.block:                                     ; preds = %vector.body
   %bin.rdx = add <2 x i64> %i.ct, %i.cs
@@ -523,7 +523,7 @@ bb.k:                                             ; preds = %._crit_edge
   %i.di = add i64 %i.dh, %.04458.i                ; 2 uses
   %i.dj = add nuw nsw i64 %.04359.i, 1            ; 2 uses
   %exitcond66.not.i = icmp eq i64 %i.dj, %i.bs
-  br i1 %exitcond66.not.i, label %.critedge._crit_edge.i, label %.critedge.i, !llvm.loop !44
+  br i1 %exitcond66.not.i, label %.critedge._crit_edge.i, label %.critedge.i, !llvm.loop !43
 
 bb.l:                                             ; preds = %.critedge._crit_edge.i
   %i.dk = load i32, ptr @ZL_g_logLevel, align 4, !tbaa !27
@@ -855,7 +855,7 @@ bb.p:                                             ; preds = %.lr.ph.i
   %i.cm = or i64 %i.cl, %.27089.i
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 7
   %.not.i = icmp eq ptr %i.ci, %i.h
-  br i1 %.not.i, label %.thread80.i, label %.lr.ph.i, !llvm.loop !45
+  br i1 %.not.i, label %.thread80.i, label %.lr.ph.i, !llvm.loop !44
 
 .thread80.i:                                      ; preds = %bb.p
   %i.cn = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_varintDecode.__zl_static_error_info.149, ptr noundef nonnull %4, ptr noundef nonnull @.str.145, ptr noundef nonnull @.str.146, i32 noundef 192, i32 noundef 1, ptr noundef nonnull @.str.147, ptr noundef nonnull @.str.8) #7
@@ -1023,7 +1023,7 @@ bb.ad:                                            ; preds = %.thread65
   %i.er = icmp ult i32 %i.eq, 11
   %i.es = icmp ult i64 %.5156, 3
   %or.cond = or i1 %i.es, %i.er
-  br i1 %or.cond, label %.thread74, label %bb.ae, !prof !46
+  br i1 %or.cond, label %.thread74, label %bb.ae, !prof !45
 
 bb.ae:                                            ; preds = %bb.ad
   %i.et = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @DI_huffman_typed.__zl_static_error_info.133, ptr noundef nonnull %5, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.114, i32 noundef 580, i32 noundef 12, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.135, ptr noundef nonnull @.str.22, ptr noundef nonnull @.str.6, i64 noundef %.5156, i64 noundef 2) #7 ; 2 uses
@@ -1125,7 +1125,7 @@ bb.a:
   switch i64 %i.g, label %bb.b [
     i64 0, label %bb.e
     i64 1, label %bb.c
-  ], !prof !47
+  ], !prof !46
 
 bb.b:                                             ; preds = %bb.a
   %i.h = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @DI_fse_typed.__zl_static_error_info, ptr noundef nonnull %3, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.90, i32 noundef 640, i32 noundef 12, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.17, ptr noundef nonnull @.str.5, ptr noundef nonnull @.str.62, i64 noundef %i.g, i64 noundef 1) #7 ; 2 uses
@@ -1209,7 +1209,7 @@ bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #7
   call void @ZS_Entropy_DecodeParameters_default(ptr dead_on_unwind nonnull writable sret(%struct.ZS_Entropy_DecodeParameters) align 8 %4) #7
   %i.al = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i8 %.0, ptr %i.al, align 8, !tbaa !50
+  store i8 %.0, ptr %i.al, align 8, !tbaa !49
   %i.am = call ptr @ZL_Data_wPtr(ptr noundef nonnull %i.ag) #7
   %i.an = call fastcc { i32, i64 } @DI_entropyDecode(ptr noundef %i.am, i64 noundef %.083.ph, ptr noundef %i.d, i64 noundef %i.e, i64 noundef 1, ptr noundef nonnull %4) ; 2 uses
   %i.ao = extractvalue { i32, i64 } %i.an, 0      ; 2 uses
@@ -1444,15 +1444,14 @@ attributes #8 = { nounwind willreturn memory(none) }
 !37 = distinct !{!37, !21, !22, !23}
 !38 = distinct !{!38, !21, !23, !22}
 !39 = distinct !{!39, !21}
-!40 = !{ptr @ZS_HUF_decompress4X2_usingDTable, ptr @ZS_HUF_decompress4X1_usingDTable, ptr @ZS_HUF_decompress1X1_usingDTable}
+!40 = distinct !{!40, !21}
 !41 = distinct !{!41, !21}
-!42 = distinct !{!42, !21}
-!43 = distinct !{!43, !21, !22, !23}
-!44 = distinct !{!44, !21, !23, !22}
-!45 = distinct !{!45, !21}
-!46 = !{!"branch_weights", i32 4001, i32 1}
-!47 = !{!"branch_weights", i32 1, i32 2001, i32 2000}
-!48 = !{!"p1 _ZTS25ZS_Entropy_TableManager_s", !11, i64 0}
-!49 = !{!"", !8, i64 0, !48, i64 8, !7, i64 16}
-!50 = !{!49, !7, i64 16}
+!42 = distinct !{!42, !21, !22, !23}
+!43 = distinct !{!43, !21, !23, !22}
+!44 = distinct !{!44, !21}
+!45 = !{!"branch_weights", i32 4001, i32 1}
+!46 = !{!"branch_weights", i32 1, i32 2001, i32 2000}
+!47 = !{!"p1 _ZTS25ZS_Entropy_TableManager_s", !11, i64 0}
+!48 = !{!"", !8, i64 0, !47, i64 8, !7, i64 16}
+!49 = !{!48, !7, i64 16}
 end_hunk_0

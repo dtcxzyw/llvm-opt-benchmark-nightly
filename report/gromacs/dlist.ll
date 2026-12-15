@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.h, %bb.i
   %i.w = load i32, ptr %i.v, align 4, !tbaa !36
   %i.x = add nsw i32 %i.w, 1
   %i.y = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.62, i32 noundef %i.o, i32 noundef %i.r, i32 noundef %i.u, i32 noundef %i.x) #17 ; 0 uses
-  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 0, float noundef %3), !callees !88
+  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 0, float noundef %3)
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.g
@@ -225,7 +225,7 @@ bb.l:                                             ; preds = %bb.k
   %i.aj = load i32, ptr %i.ai, align 4, !tbaa !38
   %i.ak = add nsw i32 %i.aj, 1
   %i.al = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.63, i32 noundef %i.ab, i32 noundef %i.ae, i32 noundef %i.ah, i32 noundef %i.ak) #17 ; 0 uses
-  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 1, float noundef %3), !callees !88
+  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 1, float noundef %3)
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
@@ -257,7 +257,7 @@ bb.o:                                             ; preds = %_Z12has_dihedraliRK
   %i.aw = add nuw nsw i32 %i.ar, 1
   %i.ax = add nuw nsw i32 %i.at, 1
   %i.ay = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.64, i32 noundef %i.au, i32 noundef %i.av, i32 noundef %i.aw, i32 noundef %i.ax) #17 ; 0 uses
-  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 2, float noundef %3), !callees !88
+  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 2, float noundef %3)
   br label %_Z12has_dihedraliRK7t_dlist.exit.thread
 
 _Z12has_dihedraliRK7t_dlist.exit.thread:          ; preds = %bb.n, %bb.o, %_Z12has_dihedraliRK7t_dlist.exit, %bb.m
@@ -287,7 +287,7 @@ bb.q:                                             ; preds = %bb.p
   %i.bk = add nsw i32 %i.bj, 1
   %i.bl = add nuw nsw i32 %i.bc, 1
   %i.bm = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.65, i32 noundef 1, i32 noundef %i.be, i32 noundef %i.bh, i32 noundef %i.bk, i32 noundef %i.bl) #17 ; 0 uses
-  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 3, float noundef %3), !callees !88
+  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 3, float noundef %3)
   br label %_Z12has_dihedraliRK7t_dlist.exit.thread.split.1
 
 _Z12has_dihedraliRK7t_dlist.exit.thread.split.1:  ; preds = %bb.p, %bb.q
@@ -311,7 +311,7 @@ bb.s:                                             ; preds = %bb.r
   %i.bx = add nsw i32 %i.bw, 1
   %i.by = add nuw nsw i32 %i.bo, 1
   %i.bz = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.65, i32 noundef 2, i32 noundef %i.br, i32 noundef %i.bu, i32 noundef %i.bx, i32 noundef %i.by) #17 ; 0 uses
-  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 4, float noundef %3), !callees !88
+  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 4, float noundef %3)
   br label %_Z12has_dihedraliRK7t_dlist.exit.thread.split.2
 
 _Z12has_dihedraliRK7t_dlist.exit.thread.split.2:  ; preds = %bb.s, %bb.r
@@ -335,7 +335,7 @@ bb.u:                                             ; preds = %bb.t
   %i.ck = add nsw i32 %i.cj, 1
   %i.cl = add nuw nsw i32 %i.cb, 1
   %i.cm = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.65, i32 noundef 3, i32 noundef %i.ce, i32 noundef %i.ch, i32 noundef %i.ck, i32 noundef %i.cl) #17 ; 0 uses
-  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 5, float noundef %3), !callees !88
+  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 5, float noundef %3)
   br label %_Z12has_dihedraliRK7t_dlist.exit.thread.split.3
 
 _Z12has_dihedraliRK7t_dlist.exit.thread.split.3:  ; preds = %bb.u, %bb.t
@@ -359,7 +359,7 @@ bb.w:                                             ; preds = %bb.v
   %i.cx = add nsw i32 %i.cw, 1
   %i.cy = add nuw nsw i32 %i.co, 1
   %i.cz = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.65, i32 noundef 4, i32 noundef %i.cr, i32 noundef %i.cu, i32 noundef %i.cx, i32 noundef %i.cy) #17 ; 0 uses
-  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 6, float noundef %3), !callees !88
+  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 6, float noundef %3)
   br label %_Z12has_dihedraliRK7t_dlist.exit.thread.split.4
 
 _Z12has_dihedraliRK7t_dlist.exit.thread.split.4:  ; preds = %bb.w, %bb.v
@@ -383,7 +383,7 @@ bb.y:                                             ; preds = %bb.x
   %i.dk = add nsw i32 %i.dj, 1
   %i.dl = add nuw nsw i32 %i.db, 1
   %i.dm = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.65, i32 noundef 5, i32 noundef %i.de, i32 noundef %i.dh, i32 noundef %i.dk, i32 noundef %i.dl) #17 ; 0 uses
-  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 7, float noundef %3), !callees !88
+  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 7, float noundef %3)
   br label %_Z12has_dihedraliRK7t_dlist.exit.thread.split.5
 
 _Z12has_dihedraliRK7t_dlist.exit.thread.split.5:  ; preds = %bb.y, %bb.x
@@ -407,7 +407,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.dx = add nsw i32 %i.dw, 1
   %i.dy = add nuw nsw i32 %i.do, 1
   %i.dz = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull @.str.65, i32 noundef 6, i32 noundef %i.dr, i32 noundef %i.du, i32 noundef %i.dx, i32 noundef %i.dy) #17 ; 0 uses
-  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 8, float noundef %3), !callees !88
+  tail call void %.066(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(400) %.sroa.0.082, i32 noundef 8, float noundef %3)
   br label %.split.us
 }
 
@@ -608,5 +608,4 @@ attributes #23 = { cold }
 !85 = !{!82}
 !86 = !{!81, !82}
 !87 = !{!29, !8, i64 88}
-!88 = !{ptr @_ZL9pr_ntr_s2P8_IO_FILERK7t_dlistif, ptr @_ZL9pr_one_roP8_IO_FILERK7t_dlistif}
 end_hunk_0

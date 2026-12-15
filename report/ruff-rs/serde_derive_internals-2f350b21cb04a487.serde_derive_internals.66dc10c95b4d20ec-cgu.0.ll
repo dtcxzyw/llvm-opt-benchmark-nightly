@@ -202,19 +202,19 @@ bb.h:                                             ; preds = %bb.f
 
 bb.i:                                             ; preds = %bb.h
   %i.s = getelementptr inbounds nuw i8, ptr %i.n, i64 8
-  %i.t = tail call zeroext i1 %1(ptr nonnull align 8 %i.s), !callees !361
+  %i.t = tail call zeroext i1 %1(ptr nonnull align 8 %i.s)
   br label %bb.g
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal zeroext i1 @_RNvNtNtCs8PwcAgN1RNM_22serde_derive_internals9internals4attr6is_str(ptr align 8 %0) unnamed_addr #0 !guid !362 {
+define internal zeroext i1 @_RNvNtNtCs8PwcAgN1RNM_22serde_derive_internals9internals4attr6is_str(ptr align 8 %0) unnamed_addr #0 !guid !361 {
 bb.a:
   %i.a = tail call fastcc zeroext i1 @_RNvNtNtCs8PwcAgN1RNM_22serde_derive_internals9internals4attr17is_primitive_type(ptr align 8 %0, ptr nonnull @198, i64 3)
   ret i1 %i.a
 }
 
 ; Function Attrs: nonlazybind uwtable
-define void @_RNvXsh_NtCsfq6Q4Do6HaX_3syn5parseNCNvMs3_NtNtCs8PwcAgN1RNM_22serde_derive_internals9internals4attrNtBD_9Container8from_asts_0NtB5_6Parser14___parse_scopedBH_(ptr sret([24 x i8]) align 8 %0, ptr %1, i32 %2, ptr nofree readonly align 8 captures(none) %3) unnamed_addr #0 personality ptr @rust_eh_personality !guid !363 {
+define void @_RNvXsh_NtCsfq6Q4Do6HaX_3syn5parseNCNvMs3_NtNtCs8PwcAgN1RNM_22serde_derive_internals9internals4attrNtBD_9Container8from_asts_0NtB5_6Parser14___parse_scopedBH_(ptr sret([24 x i8]) align 8 %0, ptr %1, i32 %2, ptr nofree readonly align 8 captures(none) %3) unnamed_addr #0 personality ptr @rust_eh_personality !guid !362 {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 2 uses
   %i.b = alloca [24 x i8], align 8                ; 2 uses
@@ -356,7 +356,7 @@ bb.x:                                             ; preds = %bb.b
 }
 
 ; Function Attrs: nonlazybind uwtable
-define void @_RNvXsh_NtCsfq6Q4Do6HaX_3syn5parseNCNvNtNtCs8PwcAgN1RNM_22serde_derive_internals9internals4attr24parse_lit_into_lifetimes0NtB5_6Parser14___parse_scopedBD_(ptr sret([32 x i8]) align 8 %0, ptr align 8 %1, ptr align 8 %2, i32 %3, ptr nofree readonly align 8 captures(none) %4) unnamed_addr #0 personality ptr @rust_eh_personality !guid !364 {
+define void @_RNvXsh_NtCsfq6Q4Do6HaX_3syn5parseNCNvNtNtCs8PwcAgN1RNM_22serde_derive_internals9internals4attr24parse_lit_into_lifetimes0NtB5_6Parser14___parse_scopedBD_(ptr sret([32 x i8]) align 8 %0, ptr align 8 %1, ptr align 8 %2, i32 %3, ptr nofree readonly align 8 captures(none) %4) unnamed_addr #0 personality ptr @rust_eh_personality !guid !363 {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 2 uses
   %i.b = alloca [24 x i8], align 8                ; 2 uses
@@ -759,8 +759,7 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !358 = !{i64 1544726528156695109}
 !359 = !{i64 8803378098798903440}
 !360 = !{i64 -2630700663418601820}
-!361 = !{ptr @_RNvNtNtCs8PwcAgN1RNM_22serde_derive_internals9internals4attr11is_slice_u8, ptr @_RNvNtNtCs8PwcAgN1RNM_22serde_derive_internals9internals4attr6is_str}
-!362 = !{i64 -3367136055848315795}
-!363 = !{i64 -8827822418284219312}
-!364 = !{i64 312192161282596424}
+!361 = !{i64 -3367136055848315795}
+!362 = !{i64 -8827822418284219312}
+!363 = !{i64 312192161282596424}
 end_hunk_1

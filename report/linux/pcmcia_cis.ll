@@ -168,7 +168,7 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.not25.us, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %.lr.ph.split.us
-  %i.k = call i32 %5(ptr noundef nonnull %6, ptr noundef null, ptr noundef %4) #10, !callees !14
+  %i.k = call i32 %5(ptr noundef nonnull %6, ptr noundef null, ptr noundef %4) #10
   %.not28.us = icmp eq i32 %i.k, 0
   br i1 %.not28.us, label %._crit_edge, label %bb.e
 
@@ -188,7 +188,7 @@ bb.f:                                             ; preds = %.lr.ph.split
   br i1 %.not27, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  %i.o = call i32 %5(ptr noundef nonnull %6, ptr noundef nonnull %3, ptr noundef %4) #10, !callees !14
+  %i.o = call i32 %5(ptr noundef nonnull %6, ptr noundef nonnull %3, ptr noundef %4) #10
   %.not28 = icmp eq i32 %i.o, 0
   br i1 %.not28, label %._crit_edge, label %bb.h
 
@@ -523,7 +523,7 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.not25.us.i, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %.lr.ph.split.us.i
-  %i.n = call i32 %2(ptr noundef %0, ptr noundef nonnull %4, ptr noundef %3) #10, !inline_history !15
+  %i.n = call i32 %2(ptr noundef %0, ptr noundef nonnull %4, ptr noundef %3) #10, !inline_history !14
   %.not28.us.i = icmp eq i32 %i.n, 0
   br i1 %.not28.us.i, label %._crit_edge.i, label %bb.e
 
@@ -683,6 +683,5 @@ attributes #12 = { noredzone nounwind allocsize(0) "no-builtin-wcslen" }
 !11 = !{!"auto-init"}
 !12 = !{!"llvm.loop.mustprogress"}
 !13 = !{i64 8079}
-!14 = distinct !{ptr @pcmcia_do_loop_config, null}
-!15 = distinct !{null, ptr @pccard_loop_tuple}
+!14 = distinct !{null, ptr @pccard_loop_tuple}
 end_hunk_0

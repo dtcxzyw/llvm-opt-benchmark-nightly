@@ -202,7 +202,7 @@ shake_xof.exit:                                   ; preds = %bb.b
   %i.j = lshr i32 %i.h, 4
   %i.k = sext i32 %.130 to i64                    ; 2 uses
   %i.l = getelementptr inbounds [4 x i8], ptr %4, i64 %i.k
-  %i.m = call i32 %2(i32 noundef %i.i, ptr noundef %i.l) #5, !callees !34
+  %i.m = call i32 %2(i32 noundef %i.i, ptr noundef %i.l) #5
   %.not25 = icmp eq i32 %i.m, 0
   br i1 %.not25, label %bb.d, label %bb.c
 
@@ -219,7 +219,7 @@ bb.d:                                             ; preds = %._crit_edge, %.preh
   %.pre-phi = phi i64 [ %.pre, %._crit_edge ], [ %i.k, %.preheader ]
   %.2 = phi i32 [ %i.o, %._crit_edge ], [ %.130, %.preheader ] ; 3 uses
   %i.p = getelementptr inbounds [4 x i8], ptr %4, i64 %.pre-phi
-  %i.q = call i32 %2(i32 noundef %i.j, ptr noundef %i.p) #5, !callees !34
+  %i.q = call i32 %2(i32 noundef %i.j, ptr noundef %i.p) #5
   %.not26 = icmp eq i32 %i.q, 0
   br i1 %.not26, label %bb.f, label %bb.e
 
@@ -250,7 +250,7 @@ shake_xof.exit.thread:                            ; preds = %bb.g, %bb.e, %bb.c,
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i32 0, 2) i32 @ossl_ml_dsa_poly_expand_mask(ptr noundef %0, ptr noundef %1, i64 noundef %2, i32 noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #0 !guid !35 {
+define dso_local range(i32 0, 2) i32 @ossl_ml_dsa_poly_expand_mask(ptr noundef %0, ptr noundef %1, i64 noundef %2, i32 noundef %3, ptr noundef %4, ptr noundef %5) local_unnamed_addr #0 !guid !34 {
 bb.a:
   %i.a = alloca [640 x i8], align 16              ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
@@ -285,7 +285,7 @@ shake_xof.exit.thread:                            ; preds = %bb.a, %bb.b, %bb.c,
 declare i32 @ossl_ml_dsa_poly_decode_expand_mask(ptr noundef, ptr noundef, i64 noundef, i32 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i32 0, 2) i32 @ossl_ml_dsa_poly_sample_in_ball(ptr nofree noundef captures(none) %0, ptr noundef %1, i32 noundef %2, ptr noundef %3, ptr noundef %4, i32 noundef %5) local_unnamed_addr #0 !guid !37 {
+define dso_local range(i32 0, 2) i32 @ossl_ml_dsa_poly_sample_in_ball(ptr nofree noundef captures(none) %0, ptr noundef %1, i32 noundef %2, ptr noundef %3, ptr noundef %4, i32 noundef %5) local_unnamed_addr #0 !guid !36 {
 bb.a:
   %i.a = alloca [136 x i8], align 16              ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
@@ -362,7 +362,7 @@ bb.g:                                             ; preds = %bb.f
   %i.ae = lshr i64 %.032, 1
   %i.af = add nuw nsw i64 %.02034, 1              ; 2 uses
   %exitcond.not = icmp eq i64 %i.af, 256
-  br i1 %exitcond.not, label %.critedge, label %.preheader, !llvm.loop !36
+  br i1 %exitcond.not, label %.critedge, label %.preheader, !llvm.loop !35
 
 .critedge:                                        ; preds = %bb.g, %bb.e, %bb.c, %bb.a, %bb.b, %shake_xof.exit
   %.224 = phi i32 [ 1, %bb.c ], [ 0, %shake_xof.exit ], [ 0, %bb.a ], [ 0, %bb.b ], [ 0, %bb.e ], [ 1, %bb.g ]
@@ -425,8 +425,7 @@ attributes #6 = { nounwind memory(none) }
 !31 = !{i64 6536372519493459131}
 !32 = !{i64 -9192546411314825266}
 !33 = !{i64 1992272098317522346}
-!34 = !{ptr @coeff_from_nibble_4, ptr @coeff_from_nibble_2}
-!35 = !{i64 -4783651392699668326}
-!36 = distinct !{!36, !15}
-!37 = !{i64 -2030397247239903493}
+!34 = !{i64 -4783651392699668326}
+!35 = distinct !{!35, !15}
+!36 = !{i64 -2030397247239903493}
 end_hunk_0

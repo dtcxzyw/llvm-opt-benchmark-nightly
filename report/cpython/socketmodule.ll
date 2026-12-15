@@ -202,9 +202,9 @@ __cmsg_nxthdr.exit:                               ; preds = %bb.s
 .thread122:                                       ; preds = %bb.s, %bb.r, %__cmsg_nxthdr.exit, %bb.q, %get_cmsg_data_len.exit.thread, %bb.h
   %i.ca = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.cb = load i64, ptr %i.ca, align 8, !tbaa !907
-  %i.cc = call ptr %5(i64 noundef %i.cb, ptr noundef %6) #11, !callees !1061
+  %i.cc = call ptr %5(i64 noundef %i.cb, ptr noundef %6) #11
   %i.cd = getelementptr inbounds nuw i8, ptr %8, i64 48
-  %i.ce = load i32, ptr %i.cd, align 8, !tbaa !1062
+  %i.ce = load i32, ptr %i.cd, align 8, !tbaa !1061
   %i.cf = getelementptr i8, ptr %0, i64 16
   %i.cg = load atomic i32, ptr %i.cf monotonic, align 8
   %i.ch = load i32, ptr %i.k, align 8, !tbaa !884
@@ -356,7 +356,7 @@ bb.ab:                                            ; preds = %getsockaddrlen.exit
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @makeval_recvmsg(i64 noundef %0, ptr nofree noundef captures(none) %1) #0 !guid !1063 {
+define internal ptr @makeval_recvmsg(i64 noundef %0, ptr nofree noundef captures(none) %1) #0 !guid !1062 {
 bb.a:
   %i.a = load ptr, ptr %1, align 8, !tbaa !873
   %i.b = tail call ptr @PyBytesWriter_FinishWithSize(ptr noundef %i.a, i64 noundef %0) #11
@@ -369,7 +369,7 @@ declare ptr @PyMem_Malloc(i64 noundef) local_unnamed_addr #1
 declare ptr @PyErr_NoMemory() local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 0, 2) i32 @sock_recvmsg_impl(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) initializes((16, 24)) %1) #0 !guid !1064 {
+define internal range(i32 0, 2) i32 @sock_recvmsg_impl(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) initializes((16, 24)) %1) #0 !guid !1063 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load atomic i32, ptr %i.a monotonic, align 4
@@ -391,14 +391,14 @@ declare i64 @recvmsg(i32 noundef, ptr noundef, i32 noundef) local_unnamed_addr #
 declare ptr @PySequence_Fast(ptr noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @makeval_recvmsg_into(i64 noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !1065 {
+define internal ptr @makeval_recvmsg_into(i64 noundef %0, ptr nofree readnone captures(none) %1) #0 !guid !1064 {
 bb.a:
   %i.a = tail call ptr @PyLong_FromSsize_t(i64 noundef %0) #11
   ret ptr %i.a
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @sock_sendmsg_iovec(ptr noundef %0, ptr nofree noundef nonnull writeonly captures(none) %1, ptr nofree noundef nonnull writeonly captures(none) %2, ptr nofree noundef nonnull writeonly captures(none) %3) unnamed_addr #0 !guid !1067 {
+define internal fastcc range(i32 -1, 1) i32 @sock_sendmsg_iovec(ptr noundef %0, ptr nofree noundef nonnull writeonly captures(none) %1, ptr nofree noundef nonnull writeonly captures(none) %2, ptr nofree noundef nonnull writeonly captures(none) %3) unnamed_addr #0 !guid !1066 {
 bb.a:
   %i.a = tail call ptr @PySequence_Fast(ptr noundef %0, ptr noundef nonnull @.str.651) #11 ; 8 uses
   %i.b = icmp eq ptr %i.a, null
@@ -481,7 +481,7 @@ bb.l:                                             ; preds = %bb.k
   store i64 %i.ad, ptr %i.ae, align 8, !tbaa !876
   %i.af = add nuw nsw i64 %.0427, 1               ; 2 uses
   %exitcond.not = icmp eq i64 %i.af, %i.d
-  br i1 %exitcond.not, label %.loopexit, label %bb.i, !llvm.loop !1066
+  br i1 %exitcond.not, label %.loopexit, label %bb.i, !llvm.loop !1065
 
 bb.m:                                             ; preds = %bb.a
   store ptr null, ptr %2, align 8, !tbaa !880
@@ -516,7 +516,7 @@ Py_XDECREF.exit:                                  ; preds = %bb.m, %.loopexit, %
 declare ptr @PySequence_Tuple(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 0, 2) i32 @sock_sendmsg_impl(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) initializes((16, 24)) %1) #0 !guid !1068 {
+define internal range(i32 0, 2) i32 @sock_sendmsg_impl(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) initializes((16, 24)) %1) #0 !guid !1067 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load atomic i32, ptr %i.a monotonic, align 4
@@ -534,7 +534,7 @@ bb.a:
 declare i64 @sendmsg(i32 noundef, ptr noundef, i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: inlinehint nounwind uwtable
-define internal ptr @sock_gettimeout_getter(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #7 !guid !1069 {
+define internal ptr @sock_gettimeout_getter(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #7 !guid !1068 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 40
   %.val = load i64, ptr %i.a, align 8, !tbaa !818 ; 2 uses
@@ -937,13 +937,12 @@ begin_hunk_1_@llvm.umin.i64
 !1058 = distinct !{!1058, !798}
 !1059 = distinct !{!1059, !798}
 !1060 = !{i64 2740310573988548005}
-!1061 = !{ptr @makeval_recvmsg, ptr @makeval_recvmsg_into}
-!1062 = !{!882, !8, i64 48}
-!1063 = !{i64 -6956986068328738187}
-!1064 = !{i64 -8757638508920126214}
-!1065 = !{i64 -760503122028853294}
-!1066 = distinct !{!1066, !798}
-!1067 = !{i64 3949780784686802114}
-!1068 = !{i64 7539339766297574659}
-!1069 = !{i64 -7396199899910682846}
+!1061 = !{!882, !8, i64 48}
+!1062 = !{i64 -6956986068328738187}
+!1063 = !{i64 -8757638508920126214}
+!1064 = !{i64 -760503122028853294}
+!1065 = distinct !{!1065, !798}
+!1066 = !{i64 3949780784686802114}
+!1067 = !{i64 7539339766297574659}
+!1068 = !{i64 -7396199899910682846}
 end_hunk_1

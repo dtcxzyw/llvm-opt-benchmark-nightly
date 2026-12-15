@@ -202,7 +202,7 @@ bb.i:                                             ; preds = %bb.h, %bb.c
   %i.ae = phi i8 [ %i.an, %bb.k ], [ %i.ad, %bb.i ]
   %.05096 = phi i64 [ %i.al, %bb.k ], [ 0, %bb.i ] ; 2 uses
   %i.af = sext i8 %i.ae to i32
-  %i.ag = call i32 %.054(i32 noundef %i.af) #13, !callees !16
+  %i.ag = call i32 %.054(i32 noundef %i.af) #13
   %.not74 = icmp eq i32 %i.ag, 0
   br i1 %.not74, label %bb.j, label %bb.k
 
@@ -381,7 +381,7 @@ bb.u:                                             ; preds = %bb.s, %bb.t, %bb.r,
   store i32 %i.al, ptr %1, align 4
   %i.am = call ptr @strtok_r(ptr noundef null, ptr noundef nonnull @.str.60, ptr noundef nonnull %i.a) #13 ; 2 uses
   %.not36 = icmp eq ptr %i.am, null
-  br i1 %.not36, label %._crit_edge, label %.lr.ph, !llvm.loop !17
+  br i1 %.not36, label %._crit_edge, label %.lr.ph, !llvm.loop !16
 
 ._crit_edge:                                      ; preds = %bb.u, %bb.d, %bb.g, %bb.j, %bb.m, %bb.p, %bb.r, %bb.t, %bb.b
   %.033 = phi i32 [ 0, %bb.b ], [ -1, %bb.d ], [ -1, %bb.g ], [ -1, %bb.j ], [ -1, %bb.m ], [ -1, %bb.p ], [ -1, %bb.r ], [ -1, %bb.t ], [ 0, %bb.u ]
@@ -468,7 +468,7 @@ bb.e:                                             ; preds = %_isvalue.exit
 
 _isvalue.exit.thread:                             ; preds = %_isvalue.exit, %_isvalue.exit, %bb.d, %bb.c, %bb.e
   %i.v = getelementptr inbounds nuw i8, ptr %storemerge, i64 1
-  br label %bb.c, !llvm.loop !18
+  br label %bb.c, !llvm.loop !17
 
 .lr.ph.preheader:                                 ; preds = %bb.c
   %i.w = load ptr, ptr %i.a, align 8
@@ -674,7 +674,7 @@ bb.aj:                                            ; preds = %bb.ae
 bb.ak:                                            ; preds = %bb.ah, %bb.ab, %bb.j, %bb.p, %bb.u, %bb.w, %bb.s, %bb.m
   %.pr = load i32, ptr %i.d, align 4              ; 2 uses
   %i.cx = icmp eq i32 %.pr, 0
-  br i1 %i.cx, label %.lr.ph, label %.sink.split, !llvm.loop !19
+  br i1 %i.cx, label %.lr.ph, label %.sink.split, !llvm.loop !18
 
 .sink.split:                                      ; preds = %bb.ak, %.lr.ph, %bb.ai, %bb.ac, %bb.aj, %bb.g
   %.0.ph = phi i32 [ 1, %bb.g ], [ -1, %bb.ac ], [ -1, %bb.aj ], [ -1, %bb.ai ], [ %.pr, %bb.ak ], [ 0, %.lr.ph ]
@@ -754,8 +754,7 @@ attributes #16 = { noreturn nounwind }
 !13 = distinct !{!13, !9, !10}
 !14 = distinct !{!14, !9, !10}
 !15 = distinct !{!15, !9, !10}
-!16 = !{ptr @isdigit, ptr @isxdigit}
+!16 = distinct !{!16, !9, !10}
 !17 = distinct !{!17, !9, !10}
 !18 = distinct !{!18, !9, !10}
-!19 = distinct !{!19, !9, !10}
 end_hunk_0

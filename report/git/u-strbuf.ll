@@ -119,7 +119,7 @@ bb.a:
   %0 = alloca %struct.strbuf, align 8             ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) @__const.setup_populated.buf, i64 24, i1 false)
-  call fastcc void @t_addch(ptr noundef nonnull %0, ptr noundef nonnull @.str.6) #4, !callees !22, !inline_history !0
+  call fastcc void @t_addch(ptr noundef nonnull %0, ptr noundef nonnull @.str.6) #4, !inline_history !0
   call void @strbuf_release(ptr noundef nonnull %0) #4
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i64, ptr %i.a, align 8, !tbaa !20   ; 2 uses
@@ -235,7 +235,7 @@ bb.a:
   %0 = alloca %struct.strbuf, align 8             ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) @__const.setup_populated.buf, i64 24, i1 false)
-  call fastcc void @t_addch(ptr noundef nonnull %0, ptr noundef nonnull @.str.7) #4, !callees !22, !inline_history !0
+  call fastcc void @t_addch(ptr noundef nonnull %0, ptr noundef nonnull @.str.7) #4, !inline_history !0
   call void @strbuf_release(ptr noundef nonnull %0) #4
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i64, ptr %i.a, align 8, !tbaa !20   ; 2 uses
@@ -256,7 +256,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !20   ; 2 uses
   call void (ptr, ptr, i64, i32, i32, i64, i64, ptr, ptr, ...) @clar__assert_compare_i(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.setup_populated, i64 noundef 23, i32 noundef 1, i32 noundef 0, i64 noundef %i.b, i64 noundef 13, ptr noundef nonnull @.str.15, ptr noundef nonnull @.str.2, i64 noundef %i.b, i64 noundef 13) #4
-  call fastcc void @t_addch(ptr noundef nonnull %0, ptr noundef nonnull @.str.6) #4, !callees !22, !inline_history !1
+  call fastcc void @t_addch(ptr noundef nonnull %0, ptr noundef nonnull @.str.6) #4, !inline_history !1
   call void @strbuf_release(ptr noundef nonnull %0) #4
   %i.c = load i64, ptr %i.a, align 8, !tbaa !20   ; 2 uses
   call void (ptr, ptr, i64, i32, i32, i64, i64, ptr, ptr, ...) @clar__assert_compare_i(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.setup_populated, i64 noundef 26, i32 noundef 1, i32 noundef 0, i64 noundef %i.c, i64 noundef 0, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.2, i64 noundef %i.c, i64 noundef 0) #4
@@ -272,7 +272,7 @@ bb.a:
   %0 = alloca %struct.strbuf, align 8             ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) @__const.setup_populated.buf, i64 24, i1 false)
-  call fastcc void @t_addstr(ptr noundef nonnull %0, ptr noundef nonnull @.str.9) #4, !callees !22, !inline_history !0
+  call fastcc void @t_addstr(ptr noundef nonnull %0, ptr noundef nonnull @.str.9) #4, !inline_history !0
   call void @strbuf_release(ptr noundef nonnull %0) #4
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i64, ptr %i.a, align 8, !tbaa !20   ; 2 uses
@@ -370,7 +370,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !20   ; 2 uses
   call void (ptr, ptr, i64, i32, i32, i64, i64, ptr, ptr, ...) @clar__assert_compare_i(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.setup_populated, i64 noundef 23, i32 noundef 1, i32 noundef 0, i64 noundef %i.b, i64 noundef 13, ptr noundef nonnull @.str.15, ptr noundef nonnull @.str.2, i64 noundef %i.b, i64 noundef 13) #4
-  call fastcc void @t_addstr(ptr noundef nonnull %0, ptr noundef nonnull @.str.9) #4, !callees !22, !inline_history !1
+  call fastcc void @t_addstr(ptr noundef nonnull %0, ptr noundef nonnull @.str.9) #4, !inline_history !1
   call void @strbuf_release(ptr noundef nonnull %0) #4
   %i.c = load i64, ptr %i.a, align 8, !tbaa !20   ; 2 uses
   call void (ptr, ptr, i64, i32, i32, i64, i64, ptr, ptr, ...) @clar__assert_compare_i(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.setup_populated, i64 noundef 26, i32 noundef 1, i32 noundef 0, i64 noundef %i.c, i64 noundef 0, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.2, i64 noundef %i.c, i64 noundef 0) #4
@@ -422,5 +422,4 @@ attributes #5 = { nounwind willreturn memory(read) }
 !19 = !{!18, !17, i64 16}
 !20 = !{!18, !15, i64 8}
 !21 = !{!18, !15, i64 0}
-!22 = !{ptr @t_addch, ptr @t_addstr}
 end_hunk_0

@@ -202,7 +202,7 @@ switch.edge94:                                    ; preds = %bb.v, %bb.w, %bb.v,
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bj, i64 %i.bp
   %i.br = load i32, ptr %i.ba, align 4
   %i.bs = load i32, ptr %i.bb, align 4
-  call void %.068(ptr noundef %i.bq, i32 noundef %i.bg, i32 noundef %.069, i32 noundef %i.br, i32 noundef %i.bs) #5, !callees !6
+  call void %.068(ptr noundef %i.bq, i32 noundef %i.bg, i32 noundef %.069, i32 noundef %i.br, i32 noundef %i.bs) #5
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.t, %switch.edge94
@@ -315,7 +315,7 @@ bb.j:                                             ; preds = %bb.i, %bb.e
   %i.u = getelementptr inbounds i8, ptr %.03440.us, i64 %i.e
   %i.v = add nsw i32 %i.f, -1
   %.not.us = icmp eq i32 %i.f, 0
-  br i1 %.not.us, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !7
+  br i1 %.not.us, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !6
 
 .lr.ph.split.us.unreachabledefault:               ; preds = %.lr.ph.split.us
   unreachable
@@ -352,7 +352,7 @@ default.unreachable58:                            ; preds = %.lr.ph.split
   %i.ac = add nsw i32 %i.z, -1                    ; 2 uses
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.split.split.split.split.prol.loopexit, label %.lr.ph.split.split.split.split.prol, !llvm.loop !8
+  br i1 %prol.iter.cmp.not, label %.lr.ph.split.split.split.split.prol.loopexit, label %.lr.ph.split.split.split.split.prol, !llvm.loop !7
 
 .lr.ph.split.split.split.split.prol.loopexit:     ; preds = %.lr.ph.split.split.split.split.prol, %.lr.ph.split.split.split.split.preheader
   %.unr = phi i32 [ %i.a, %.lr.ph.split.split.split.split.preheader ], [ %i.ac, %.lr.ph.split.split.split.split.prol ]
@@ -377,7 +377,7 @@ default.unreachable58:                            ; preds = %.lr.ph.split
   %i.ai = add nsw i32 %i.ae, -1                   ; 2 uses
   %prol.iter70.next = add i32 %prol.iter70, 1     ; 2 uses
   %prol.iter70.cmp.not = icmp eq i32 %prol.iter70.next, %xtraiter68
-  br i1 %prol.iter70.cmp.not, label %.lr.ph.split.split.split.split.us47.prol.loopexit, label %.lr.ph.split.split.split.split.us47.prol, !llvm.loop !9
+  br i1 %prol.iter70.cmp.not, label %.lr.ph.split.split.split.split.us47.prol.loopexit, label %.lr.ph.split.split.split.split.us47.prol, !llvm.loop !8
 
 .lr.ph.split.split.split.split.us47.prol.loopexit: ; preds = %.lr.ph.split.split.split.split.us47.prol, %.lr.ph.split.split.split.split.us47.preheader
   %.unr71 = phi i32 [ %i.a, %.lr.ph.split.split.split.split.us47.preheader ], [ %i.ai, %.lr.ph.split.split.split.split.us47.prol ]
@@ -404,7 +404,7 @@ default.unreachable58:                            ; preds = %.lr.ph.split
   %i.ap = add nsw i32 %i.ak, -1                   ; 2 uses
   %prol.iter74.next = add i32 %prol.iter74, 1     ; 2 uses
   %prol.iter74.cmp.not = icmp eq i32 %prol.iter74.next, %xtraiter72
-  br i1 %prol.iter74.cmp.not, label %.lr.ph.split.split.split.split.us.prol.loopexit, label %.lr.ph.split.split.split.split.us.prol, !llvm.loop !10
+  br i1 %prol.iter74.cmp.not, label %.lr.ph.split.split.split.split.us.prol.loopexit, label %.lr.ph.split.split.split.split.us.prol, !llvm.loop !9
 
 .lr.ph.split.split.split.split.us.prol.loopexit:  ; preds = %.lr.ph.split.split.split.split.us.prol, %.lr.ph.split.split.split.split.us.preheader
   %.unr75 = phi i32 [ %i.a, %.lr.ph.split.split.split.split.us.preheader ], [ %i.ap, %.lr.ph.split.split.split.split.us.prol ]
@@ -445,7 +445,7 @@ default.unreachable58:                            ; preds = %.lr.ph.split
   %i.bh = getelementptr inbounds i8, ptr %i.bd, i64 %i.e
   %i.bi = add nsw i32 %i.ar, -4
   %.not.us44.3 = icmp eq i32 %i.ar, 3
-  br i1 %.not.us44.3, label %._crit_edge, label %.lr.ph.split.split.split.split.us, !llvm.loop !7
+  br i1 %.not.us44.3, label %._crit_edge, label %.lr.ph.split.split.split.split.us, !llvm.loop !6
 
 .lr.ph.split.split.split.split.us47:              ; preds = %.lr.ph.split.split.split.split.us47.prol.loopexit, %.lr.ph.split.split.split.split.us47
   %i.bj = phi i32 [ %i.bw, %.lr.ph.split.split.split.split.us47 ], [ %.unr71, %.lr.ph.split.split.split.split.us47.prol.loopexit ] ; 2 uses
@@ -472,7 +472,7 @@ default.unreachable58:                            ; preds = %.lr.ph.split
   %i.bv = getelementptr inbounds i8, ptr %i.bs, i64 %i.e
   %i.bw = add nsw i32 %i.bj, -4
   %.not.us51.3 = icmp eq i32 %i.bj, 3
-  br i1 %.not.us51.3, label %._crit_edge, label %.lr.ph.split.split.split.split.us47, !llvm.loop !7
+  br i1 %.not.us51.3, label %._crit_edge, label %.lr.ph.split.split.split.split.us47, !llvm.loop !6
 
 .lr.ph.split.split.split.split:                   ; preds = %.lr.ph.split.split.split.split.prol.loopexit, %.lr.ph.split.split.split.split
   %i.bx = phi i32 [ %i.co, %.lr.ph.split.split.split.split ], [ %.unr, %.lr.ph.split.split.split.split.prol.loopexit ] ; 2 uses
@@ -503,7 +503,7 @@ default.unreachable58:                            ; preds = %.lr.ph.split
   %i.cn = getelementptr inbounds i8, ptr %i.cl, i64 %i.e
   %i.co = add nsw i32 %i.bx, -8
   %.not.7 = icmp eq i32 %i.bx, 7
-  br i1 %.not.7, label %._crit_edge, label %.lr.ph.split.split.split.split, !llvm.loop !7
+  br i1 %.not.7, label %._crit_edge, label %.lr.ph.split.split.split.split, !llvm.loop !6
 
 ._crit_edge:                                      ; preds = %.lr.ph.split.split.split.split.prol.loopexit, %.lr.ph.split.split.split.split, %.lr.ph.split.split.split.split.us47.prol.loopexit, %.lr.ph.split.split.split.split.us47, %.lr.ph.split.split.split.split.us.prol.loopexit, %.lr.ph.split.split.split.split.us, %bb.j, %.lr.ph.split, %bb.a
   ret void
@@ -557,7 +557,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.q = getelementptr inbounds i8, ptr %.01925.us, i64 %i.e
   %i.r = add nsw i32 %i.f, -1
   %.not.us = icmp eq i32 %i.f, 0
-  br i1 %.not.us, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !11
+  br i1 %.not.us, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !10
 
 .lr.ph.split:                                     ; preds = %.lr.ph
   %i.s = and i32 %3, 1
@@ -581,7 +581,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.y = add nsw i32 %i.u, -1                     ; 2 uses
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.split.split.prol.loopexit, label %.lr.ph.split.split.prol, !llvm.loop !12
+  br i1 %prol.iter.cmp.not, label %.lr.ph.split.split.prol.loopexit, label %.lr.ph.split.split.prol, !llvm.loop !11
 
 .lr.ph.split.split.prol.loopexit:                 ; preds = %.lr.ph.split.split.prol, %.lr.ph.split.split.preheader
   %.unr = phi i32 [ %i.a, %.lr.ph.split.split.preheader ], [ %i.y, %.lr.ph.split.split.prol ]
@@ -626,7 +626,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.ay = getelementptr inbounds i8, ptr %i.av, i64 %i.e
   %i.az = add nsw i32 %i.aa, -8
   %.not.7 = icmp eq i32 %i.aa, 7
-  br i1 %.not.7, label %._crit_edge, label %.lr.ph.split.split, !llvm.loop !11
+  br i1 %.not.7, label %._crit_edge, label %.lr.ph.split.split, !llvm.loop !10
 
 ._crit_edge:                                      ; preds = %.lr.ph.split.split.prol.loopexit, %.lr.ph.split.split, %bb.e, %.lr.ph.split, %bb.a
   ret void
@@ -672,7 +672,7 @@ bb.a:
   store i8 %i.e, ptr %i.j, align 1
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.prol.loopexit, label %.prol.preheader, !llvm.loop !13
+  br i1 %prol.iter.cmp.not, label %.prol.loopexit, label %.prol.preheader, !llvm.loop !12
 
 .prol.loopexit:                                   ; preds = %.prol.preheader, %.preheader
   %.020.unr = phi ptr [ %.01622, %.preheader ], [ %i.k, %.prol.preheader ]
@@ -708,13 +708,13 @@ bb.a:
   %i.x = getelementptr inbounds nuw i8, ptr %.020, i64 12
   store i8 %i.e, ptr %i.w, align 1
   %.not17.3 = icmp eq i32 %i.u, 0
-  br i1 %.not17.3, label %._crit_edge, label %.preheader.new, !llvm.loop !14
+  br i1 %.not17.3, label %._crit_edge, label %.preheader.new, !llvm.loop !13
 
 ._crit_edge:                                      ; preds = %.preheader.new, %.prol.loopexit
   %i.y = add nsw i32 %.in, -1                     ; 2 uses
   %i.z = getelementptr inbounds i8, ptr %.01622, i64 %i.f
   %.not = icmp eq i32 %i.y, 0
-  br i1 %.not, label %._crit_edge23.split, label %.preheader, !llvm.loop !15
+  br i1 %.not, label %._crit_edge23.split, label %.preheader, !llvm.loop !14
 
 ._crit_edge23.split:                              ; preds = %._crit_edge, %.preheader.lr.ph, %bb.a
   ret void
@@ -738,7 +738,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.d = tail call ptr @SDL_memset4_REAL(ptr noundef %.057, i32 noundef %2, i64 noundef %i.a) #5 ; 0 uses
   %i.e = getelementptr inbounds i8, ptr %.057, i64 %i.b
   %.not = icmp eq i32 %i.c, 0
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !16
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !15
 
 ._crit_edge:                                      ; preds = %bb.b, %bb.a
   ret void
@@ -764,15 +764,14 @@ attributes #5 = { nounwind }
 !3 = !{!"llvm.loop.mustprogress"}
 !4 = !{!"llvm.loop.unroll.disable"}
 !5 = distinct !{!5, !3}
-!6 = !{ptr @SDL_FillSurfaceRect1, ptr @SDL_FillSurfaceRect2, ptr @SDL_FillSurfaceRect3, ptr @SDL_FillSurfaceRect4}
-!7 = distinct !{!7, !3}
+!6 = distinct !{!6, !3}
+!7 = distinct !{!7, !4}
 !8 = distinct !{!8, !4}
 !9 = distinct !{!9, !4}
-!10 = distinct !{!10, !4}
-!11 = distinct !{!11, !3}
+!10 = distinct !{!10, !3}
+!11 = distinct !{!11, !4}
 !12 = distinct !{!12, !4}
-!13 = distinct !{!13, !4}
+!13 = distinct !{!13, !3}
 !14 = distinct !{!14, !3}
 !15 = distinct !{!15, !3}
-!16 = distinct !{!16, !3}
 end_hunk_0

@@ -78,7 +78,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not32, label %bb.h, label %.sink.split.sink.split.sink.split
 
 bb.h:                                             ; preds = %bb.g
-  %i.k = tail call i32 %3(ptr noundef nonnull %i.c, ptr noundef nonnull %i.e, ptr noundef nonnull %i.g) #18, !callees !6 ; 3 uses
+  %i.k = tail call i32 %3(ptr noundef nonnull %i.c, ptr noundef nonnull %i.e, ptr noundef nonnull %i.g) #18 ; 3 uses
   %i.l = icmp eq i32 %i.k, 0
   br i1 %i.l, label %bb.i, label %.sink.split.sink.split.sink.split
 
@@ -481,7 +481,7 @@ bb.d:                                             ; preds = %bb.d, %bb.c
   %i.l = icmp slt i64 %i.k, %i.g
   %i.m = icmp slt i64 %i.j, 922337203685477581    ; 2 uses
   %i.n = and i1 %i.m, %i.l
-  br i1 %i.n, label %bb.d, label %bb.e, !llvm.loop !7
+  br i1 %i.n, label %bb.d, label %bb.e, !llvm.loop !6
 
 bb.e:                                             ; preds = %bb.d
   br i1 %i.m, label %bb.f, label %bb.g
@@ -541,7 +541,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %indvars.iv.next.i.1 = add nuw nsw i64 %indvars.iv.i, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %.loopexit177.loopexit.unr-lcssa, label %.lr.ph.i, !llvm.loop !8
+  br i1 %niter.ncmp.1, label %.loopexit177.loopexit.unr-lcssa, label %.lr.ph.i, !llvm.loop !7
 
 bb.i:                                             ; preds = %bb.h
   tail call void @free(ptr noundef nonnull %i.d) #18
@@ -608,7 +608,7 @@ bb.m:                                             ; preds = %.lr.ph.i148
   %i.be = add nuw i32 %.013.i, 1                  ; 2 uses
   %.09.i = add nsw i32 %.0914.i, -1
   %exitcond.not.i149 = icmp eq i32 %i.be, %i.av
-  br i1 %exitcond.not.i149, label %getRightMostDot.exit, label %.lr.ph.i148, !llvm.loop !9
+  br i1 %exitcond.not.i149, label %getRightMostDot.exit, label %.lr.ph.i148, !llvm.loop !8
 
 getRightMostDot.exit:                             ; preds = %bb.m, %bb.k, %bb.l
   %.010.i = phi i64 [ %i.bd, %bb.l ], [ 4294967295, %bb.k ], [ 4294967295, %bb.m ] ; 3 uses
@@ -908,7 +908,7 @@ bb.bh:                                            ; preds = %bb.v, %bb.bg, %bb.t
   %i.dg = add nuw i32 %.0134183, 1                ; 2 uses
   %indvars.iv.next = add nsw i64 %indvars.iv, -1
   %exitcond.not = icmp eq i32 %i.dg, %i.bf
-  br i1 %exitcond.not, label %.loopexit, label %bb.n, !llvm.loop !10
+  br i1 %exitcond.not, label %.loopexit, label %bb.n, !llvm.loop !9
 
 .loopexit:                                        ; preds = %bb.bh, %getRightMostDot.exit, %bb.p
   %i.dh = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.b
@@ -932,7 +932,7 @@ bb.bh:                                            ; preds = %bb.v, %bb.bg, %bb.t
   %i.do = call ptr @strcat(ptr noundef nonnull dereferenceable(1) %2, ptr noundef nonnull dereferenceable(1) %i.a) #18 ; 0 uses
   %indvars.iv.next204 = add nsw i64 %indvars.iv203, -1
   %.not220 = icmp eq i64 %indvars.iv203, 0
-  br i1 %.not220, label %._crit_edge, label %.lr.ph198, !llvm.loop !11
+  br i1 %.not220, label %._crit_edge, label %.lr.ph198, !llvm.loop !10
 
 ._crit_edge:                                      ; preds = %.lr.ph198, %.loopexit
   %i.dp = getelementptr inbounds nuw i8, ptr %2, i64 %i.di
@@ -994,7 +994,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %i.o = getelementptr inbounds nuw i8, ptr %.08, i64 1 ; 2 uses
   %i.p = load i8, ptr %i.o, align 1               ; 2 uses
   %.not = icmp eq i8 %i.p, 0
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !12
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !11
 
 ._crit_edge:                                      ; preds = %bb.d, %bb.a
   ret void
@@ -1152,11 +1152,10 @@ attributes #20 = { nounwind allocsize(0) }
 !3 = !{i32 -1212, i32 -1204}
 !4 = !{}
 !5 = !{!"llvm.loop.mustprogress"}
-!6 = !{ptr @PGTYPESnumeric_add, ptr @PGTYPESnumeric_div, ptr @PGTYPESnumeric_mul, ptr @PGTYPESnumeric_sub}
+!6 = distinct !{!6, !5}
 !7 = distinct !{!7, !5}
 !8 = distinct !{!8, !5}
 !9 = distinct !{!9, !5}
 !10 = distinct !{!10, !5}
 !11 = distinct !{!11, !5}
-!12 = distinct !{!12, !5}
 end_hunk_1

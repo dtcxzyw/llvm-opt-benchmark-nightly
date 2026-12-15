@@ -204,7 +204,7 @@ __ctest_linkTests.exit:                           ; preds = %__ctest_linkTests.e
 
 bb.f:                                             ; preds = %.lr.ph36
   %i.ba = load ptr, ptr @ctest_main.filter, align 8, !tbaa !26
-  %i.bb = call i32 %i.ba(ptr noundef nonnull %storemerge35) #15, !callees !30
+  %i.bb = call i32 %i.ba(ptr noundef nonnull %storemerge35) #15
   %.not22 = icmp eq i32 %i.bb, 0
   br i1 %.not22, label %bb.h, label %bb.g
 
@@ -229,7 +229,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g, %.lr.p
 
 bb.i:                                             ; preds = %.lr.ph40
   %i.bh = load ptr, ptr @ctest_main.filter, align 8, !tbaa !26
-  %i.bi = call i32 %i.bh(ptr noundef nonnull %storemerge1439) #15, !callees !30
+  %i.bi = call i32 %i.bh(ptr noundef nonnull %storemerge1439) #15
   %.not16 = icmp eq i32 %i.bi, 0
   %.pre43 = load ptr, ptr @ctest_main.test, align 8, !tbaa !27 ; 3 uses
   br i1 %.not16, label %bb.ab, label %bb.j
@@ -248,7 +248,7 @@ bb.j:                                             ; preds = %bb.i
   %i.bq = call i32 @fflush(ptr noundef %i.bp)     ; 0 uses
   %i.br = load ptr, ptr @ctest_main.test, align 8, !tbaa !27
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 24
-  %i.bt = load i32, ptr %i.bs, align 8, !tbaa !31
+  %i.bt = load i32, ptr %i.bs, align 8, !tbaa !30
   %.not17 = icmp eq i32 %i.bt, 0
   br i1 %.not17, label %bb.n, label %bb.k
 
@@ -279,13 +279,13 @@ bb.n:                                             ; preds = %bb.j
 bb.o:                                             ; preds = %bb.n
   %i.ca = load ptr, ptr @ctest_main.test, align 8, !tbaa !27 ; 3 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %i.ca, i64 40
-  %i.cc = load ptr, ptr %i.cb, align 8, !tbaa !32 ; 2 uses
+  %i.cc = load ptr, ptr %i.cb, align 8, !tbaa !31 ; 2 uses
   %.not18 = icmp eq ptr %i.cc, null
   br i1 %.not18, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
   %i.cd = getelementptr inbounds nuw i8, ptr %i.ca, i64 32
-  %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !33
+  %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !32
   call void %i.cc(ptr noundef %i.ce) #15
   %.pre = load ptr, ptr @ctest_main.test, align 8, !tbaa !27
   br label %bb.q
@@ -293,10 +293,10 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %bb.p, %bb.o
   %i.cf = phi ptr [ %.pre, %bb.p ], [ %i.ca, %bb.o ] ; 2 uses
   %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 32
-  %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !33 ; 2 uses
+  %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !32 ; 2 uses
   %.not19 = icmp eq ptr %i.ch, null
   %i.ci = getelementptr inbounds nuw i8, ptr %i.cf, i64 16
-  %i.cj = load ptr, ptr %i.ci, align 8, !tbaa !34 ; 2 uses
+  %i.cj = load ptr, ptr %i.ci, align 8, !tbaa !33 ; 2 uses
   br i1 %.not19, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
@@ -310,13 +310,13 @@ bb.s:                                             ; preds = %bb.q
 bb.t:                                             ; preds = %bb.s, %bb.r
   %i.ck = load ptr, ptr @ctest_main.test, align 8, !tbaa !27 ; 2 uses
   %i.cl = getelementptr inbounds nuw i8, ptr %i.ck, i64 48
-  %i.cm = load ptr, ptr %i.cl, align 8, !tbaa !35 ; 2 uses
+  %i.cm = load ptr, ptr %i.cl, align 8, !tbaa !34 ; 2 uses
   %.not20 = icmp eq ptr %i.cm, null
   br i1 %.not20, label %bb.v, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
   %i.cn = getelementptr inbounds nuw i8, ptr %i.ck, i64 32
-  %i.co = load ptr, ptr %i.cn, align 8, !tbaa !33
+  %i.co = load ptr, ptr %i.cn, align 8, !tbaa !32
   call void %i.cm(ptr noundef %i.co) #15
   br label %bb.v
 
@@ -617,10 +617,9 @@ attributes #18 = { nounwind returns_twice }
 !27 = !{!16, !16, i64 0}
 !28 = !{!17, !16, i64 56}
 !29 = !{!"llvm.loop.unroll.disable"}
-!30 = !{ptr @suite_all, ptr @suite_filter, ptr @suite_test_filter}
-!31 = !{!17, !5, i64 24}
-!32 = !{!17, !9, i64 40}
-!33 = !{!17, !9, i64 32}
-!34 = !{!17, !9, i64 16}
-!35 = !{!17, !9, i64 48}
+!30 = !{!17, !5, i64 24}
+!31 = !{!17, !9, i64 40}
+!32 = !{!17, !9, i64 32}
+!33 = !{!17, !9, i64 16}
+!34 = !{!17, !9, i64 48}
 end_hunk_0

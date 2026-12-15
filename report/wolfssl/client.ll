@@ -204,7 +204,7 @@ bb.dw:                                            ; preds = %bb.dq, %bb.ds
 
 bb.dx:                                            ; preds = %bb.du, %bb.ds, %bb.dt
   %.0523 = phi ptr [ @wolfTLSv1_2_client_method_ex, %bb.ds ], [ @wolfTLSv1_3_client_method_ex, %bb.dt ], [ @wolfSSLv23_client_method_ex, %bb.du ]
-  %i.ev = tail call ptr %.0523(ptr noundef null) #21, !callees !53
+  %i.ev = tail call ptr %.0523(ptr noundef null) #21
   %i.ew = tail call ptr @wolfSSL_CTX_new(ptr noundef %i.ev) #21 ; 45 uses
   %i.ex = icmp eq ptr %i.ew, null
   br i1 %i.ex, label %bb.dy, label %bb.dz
@@ -607,18 +607,18 @@ bb.a:
   %i.a = alloca [80 x i8], align 16               ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #21
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
-  %i.c = load i32, ptr %i.b, align 8, !tbaa !57   ; 2 uses
+  %i.c = load i32, ptr %i.b, align 8, !tbaa !56   ; 2 uses
   %i.d = load ptr, ptr @stderr, align 8, !tbaa !18
   %i.e = sext i32 %i.c to i64
   %i.f = call ptr @wolfSSL_ERR_error_string(i64 noundef %i.e, ptr noundef nonnull %i.a) #21
   %i.g = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.d, ptr noundef nonnull @.str.180, i32 noundef %i.c, ptr noundef %i.f) #28 ; 0 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 36
-  %i.i = load i32, ptr %i.h, align 4, !tbaa !58
+  %i.i = load i32, ptr %i.h, align 4, !tbaa !57
   %i.j = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.181, i32 noundef %i.i) ; 0 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 28
-  %i.l = load i32, ptr %i.k, align 4, !tbaa !59
+  %i.l = load i32, ptr %i.k, align 4, !tbaa !58
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !60
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !59
   %i.o = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.182, i32 noundef %i.l, ptr noundef %i.n) ; 0 uses
   %i.p = call align 4 ptr @llvm.threadlocal.address.p0(ptr align 4 @myVerifyAction) ; 2 uses
   %i.q = load i32, ptr %i.p, align 4, !tbaa !9    ; 3 uses
@@ -628,7 +628,7 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  %i.r = load i32, ptr %i.b, align 8, !tbaa !57
+  %i.r = load i32, ptr %i.b, align 8, !tbaa !56
   %.off = add i32 %i.r, 151
   %switch = icmp ult i32 %.off, 2
   br i1 %switch, label %bb.c, label %.thread.thread
@@ -638,7 +638,7 @@ bb.c:                                             ; preds = %bb.b
   br label %.thread.thread
 
 bb.d:                                             ; preds = %bb.a
-  %i.s = load i32, ptr %i.b, align 8, !tbaa !57
+  %i.s = load i32, ptr %i.b, align 8, !tbaa !56
   %i.t = icmp ne i32 %i.s, 0
   %i.u = icmp eq i32 %i.q, 0
   %or.cond = and i1 %i.u, %i.t
@@ -798,7 +798,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h,
 bb.l:                                             ; preds = %.preheader.us
   %i.aw = call i32 @wolfSSL_get_error(ptr noundef nonnull %i.ap, i32 noundef 0) #21
   %i.ax = icmp eq i32 %i.aw, -108
-  br i1 %i.ax, label %.preheader.us, label %.critedge, !llvm.loop !61
+  br i1 %i.ax, label %.preheader.us, label %.critedge, !llvm.loop !60
 
 .critedge81.us:                                   ; preds = %.preheader.us
   br i1 %or.cond3.us, label %bb.o, label %bb.m
@@ -841,7 +841,7 @@ bb.s:                                             ; preds = %bb.r, %bb.o
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #21
   %i.bh = add nuw nsw i32 %.071104.us, 1          ; 2 uses
   %exitcond.not = icmp eq i32 %i.bh, %4
-  br i1 %exitcond.not, label %._crit_edge.us, label %bb.b, !llvm.loop !62
+  br i1 %exitcond.not, label %._crit_edge.us, label %bb.b, !llvm.loop !61
 
 current_time.exit83.us:                           ; preds = %._crit_edge.us
   %i.bi = load i64, ptr %11, align 8, !tbaa !33
@@ -867,7 +867,7 @@ bb.t:                                             ; preds = %current_time.exit83
   %i.bv = load ptr, ptr %i.s, align 8, !tbaa !14
   %i.bw = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.188, ptr noundef %i.bu, double noundef %i.bq, ptr noundef %i.bv) ; 0 uses
   %i.bx = add nsw i32 %i.v, -1
-  br i1 %i.w, label %.split124.us, label %.split.us, !llvm.loop !63
+  br i1 %i.w, label %.split124.us, label %.split.us, !llvm.loop !62
 
 ._crit_edge.us:                                   ; preds = %bb.s
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #21
@@ -1106,7 +1106,7 @@ bb.h:                                             ; preds = %.preheader45, %bb.i
 bb.i:                                             ; preds = %bb.h
   %i.q = tail call i32 @wolfSSL_get_error(ptr noundef nonnull %i.k, i32 noundef 0) #21
   %i.r = icmp eq i32 %i.q, -108
-  br i1 %i.r, label %bb.h, label %bb.an, !llvm.loop !64
+  br i1 %i.r, label %bb.h, label %bb.an, !llvm.loop !63
 
 bb.j:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #21
@@ -1171,7 +1171,7 @@ bb.n:                                             ; preds = %bb.m
 bb.o:                                             ; preds = %bb.aj
   %i.ay = add i64 %.0106186, %i.do                ; 2 uses
   %i.az = icmp ugt i64 %5, %i.ay
-  br i1 %i.az, label %bb.p, label %.thread151, !llvm.loop !65
+  br i1 %i.az, label %bb.p, label %.thread151, !llvm.loop !64
 
 bb.p:                                             ; preds = %.preheader, %bb.o
   %.0106186 = phi i64 [ 0, %.preheader ], [ %i.ay, %bb.o ] ; 2 uses
@@ -1207,7 +1207,7 @@ bb.r:                                             ; preds = %bb.s, %current_time
 bb.s:                                             ; preds = %bb.r
   %i.bn = call i32 @wolfSSL_get_error(ptr noundef nonnull %i.k, i32 noundef 0) #21 ; 2 uses
   %i.bo = icmp eq i32 %i.bn, -108
-  br i1 %i.bo, label %bb.r, label %.thread147, !llvm.loop !66
+  br i1 %i.bo, label %bb.r, label %.thread147, !llvm.loop !65
 
 .thread147:                                       ; preds = %bb.r, %bb.s
   %.2149 = phi i32 [ %i.bn, %bb.s ], [ 0, %bb.r ] ; 3 uses
@@ -1342,7 +1342,7 @@ bb.ah:                                            ; preds = %bb.ac, %bb.ag
   %.4 = phi i32 [ %i.cy, %bb.ac ], [ %.3182, %bb.ag ] ; 2 uses
   %.1105 = phi i32 [ %.0104183, %bb.ac ], [ %i.dc, %bb.ag ] ; 2 uses
   %i.dd = icmp slt i32 %.1105, %i.bc
-  br i1 %i.dd, label %.lr.ph, label %._crit_edge, !llvm.loop !67
+  br i1 %i.dd, label %.lr.ph, label %._crit_edge, !llvm.loop !66
 
 ._crit_edge:                                      ; preds = %bb.ah, %current_time.exit140
   %.3.lcssa = phi i32 [ %.2149, %current_time.exit140 ], [ %.4, %bb.ah ]
@@ -1745,7 +1745,7 @@ bb.r:                                             ; preds = %bb.p, %bb.m
   %i.aw = and i32 %.128, -2
   %i.ax = icmp eq i32 %i.aw, 2
   %or.cond42 = select i1 %.not, i1 %i.ax, i1 false
-  br i1 %or.cond42, label %bb.b, label %.critedge, !llvm.loop !68
+  br i1 %or.cond42, label %bb.b, label %.critedge, !llvm.loop !67
 
 .critedge:                                        ; preds = %bb.n, %bb.o, %bb.r, %bb.q, %bb.a
   %.029.lcssa = phi i32 [ %i.a, %bb.a ], [ %.02945, %bb.q ], [ %.02945, %bb.n ], [ %.02945, %bb.o ], [ %.130, %bb.r ]
@@ -2148,14 +2148,14 @@ attributes #28 = { cold nounwind }
 !50 = !{!"mygetopt_long_config", !13, i64 0, !6, i64 8, !6, i64 12}
 !51 = !{!50, !6, i64 12}
 !52 = !{!50, !6, i64 8}
-!53 = !{ptr @wolfTLSv1_2_client_method_ex, ptr @wolfTLSv1_3_client_method_ex, ptr @wolfSSLv23_client_method_ex}
-!54 = !{!"p1 _ZTS18WOLFSSL_X509_CHAIN", !10, i64 0}
-!55 = !{!"p1 _ZTS19WOLFSSL_BUFFER_INFO", !10, i64 0}
-!56 = !{!"WOLFSSL_X509_STORE_CTX", !54, i64 0, !13, i64 8, !10, i64 16, !6, i64 24, !6, i64 28, !6, i64 32, !6, i64 36, !55, i64 40, !10, i64 48, !10, i64 56, !6, i64 64}
-!57 = !{!56, !6, i64 24}
-!58 = !{!56, !6, i64 36}
-!59 = !{!56, !6, i64 28}
-!60 = !{!56, !13, i64 8}
+!53 = !{!"p1 _ZTS18WOLFSSL_X509_CHAIN", !10, i64 0}
+!54 = !{!"p1 _ZTS19WOLFSSL_BUFFER_INFO", !10, i64 0}
+!55 = !{!"WOLFSSL_X509_STORE_CTX", !53, i64 0, !13, i64 8, !10, i64 16, !6, i64 24, !6, i64 28, !6, i64 32, !6, i64 36, !54, i64 40, !10, i64 48, !10, i64 56, !6, i64 64}
+!56 = !{!55, !6, i64 24}
+!57 = !{!55, !6, i64 36}
+!58 = !{!55, !6, i64 28}
+!59 = !{!55, !13, i64 8}
+!60 = distinct !{!60, !16}
 !61 = distinct !{!61, !16}
 !62 = distinct !{!62, !16}
 !63 = distinct !{!63, !16}
@@ -2163,5 +2163,4 @@ attributes #28 = { cold nounwind }
 !65 = distinct !{!65, !16}
 !66 = distinct !{!66, !16}
 !67 = distinct !{!67, !16}
-!68 = distinct !{!68, !16}
 end_hunk_3

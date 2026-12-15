@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a, %bb.h
   %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %bb.h ] ; 3 uses
   tail call void @bitmap_clear(ptr noundef %i.a, i64 noundef 0, i64 noundef 1024) #6
   %i.c = add nuw nsw i64 %indvars.iv, 64          ; 4 uses
-  tail call void %0(ptr noundef %i.a, i64 noundef %i.c, i64 noundef 1) #6, !callees !14
+  tail call void %0(ptr noundef %i.a, i64 noundef %i.c, i64 noundef 1) #6
   %i.d = load i64, ptr %i.a, align 8              ; 2 uses
   %.not.i = icmp eq i64 %i.d, 0
   br i1 %.not.i, label %bb.d, label %bb.c
@@ -251,7 +251,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g
   br i1 %exitcond.not, label %bb.i, label %bb.b, !llvm.loop !11
 
 bb.i:                                             ; preds = %bb.h
-  tail call void %0(ptr noundef nonnull %i.a, i64 noundef 64, i64 noundef 128) #6, !callees !14
+  tail call void %0(ptr noundef nonnull %i.a, i64 noundef 64, i64 noundef 128) #6
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 3 uses
   %i.r = load i64, ptr %i.q, align 8              ; 2 uses
   %i.s = icmp eq i64 %i.r, -1
@@ -302,7 +302,7 @@ bb.o:                                             ; preds = %.preheader171, %bb.
   tail call void @bitmap_clear(ptr noundef nonnull %i.a, i64 noundef 0, i64 noundef 1024) #6
   %i.ae = sub nuw nsw i64 64, %indvars.iv145      ; 4 uses
   %i.af = or disjoint i64 %indvars.iv145, 128
-  tail call void %0(ptr noundef nonnull %i.a, i64 noundef %i.ae, i64 noundef %i.af) #6, !callees !14
+  tail call void %0(ptr noundef nonnull %i.a, i64 noundef %i.ae, i64 noundef %i.af) #6
   %i.ag = load i64, ptr %i.q, align 8             ; 2 uses
   %i.ah = icmp eq i64 %i.ag, -1
   br i1 %i.ah, label %bb.q, label %bb.p
@@ -353,7 +353,7 @@ bb.v:                                             ; preds = %bb.t, %bb.u
   %indvars.iv149 = phi i64 [ %indvars.iv.next150, %bb.ab ], [ 0, %bb.v ] ; 3 uses
   tail call void @bitmap_clear(ptr noundef nonnull %i.a, i64 noundef 0, i64 noundef 1024) #6
   %i.au = or disjoint i64 %indvars.iv149, 128
-  tail call void %0(ptr noundef nonnull %i.a, i64 noundef 64, i64 noundef %i.au) #6, !callees !14
+  tail call void %0(ptr noundef nonnull %i.a, i64 noundef 64, i64 noundef %i.au) #6
   %i.av = load i64, ptr %i.q, align 8             ; 2 uses
   %i.aw = icmp eq i64 %i.av, -1
   br i1 %i.aw, label %bb.x, label %bb.w
@@ -435,5 +435,4 @@ attributes #8 = { noreturn nounwind }
 !11 = distinct !{!11, !9}
 !12 = distinct !{!12, !9}
 !13 = distinct !{!13, !9}
-!14 = !{ptr @bitmap_set, ptr @bitmap_set_atomic}
 end_hunk_0

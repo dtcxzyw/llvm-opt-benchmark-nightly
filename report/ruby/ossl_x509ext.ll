@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %rbimpl_check_typedd
 }
 
 ; Function Attrs: nounwind uwtable
-define internal i64 @ossl_x509ext_to_der(i64 noundef %0) #0 !guid !121 {
+define internal i64 @ossl_x509ext_to_der(i64 noundef %0) #0 !guid !120 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
@@ -276,7 +276,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   %i.z = zext nneg i32 %i.w to i64
-  %i.aa = tail call i64 @rb_str_new(ptr noundef null, i64 noundef %i.z) #5, !callees !120 ; 3 uses
+  %i.aa = tail call i64 @rb_str_new(ptr noundef null, i64 noundef %i.z) #5 ; 3 uses
   %i.ab = inttoptr i64 %i.aa to ptr               ; 3 uses
   %i.ac = load i64, ptr %i.ab, align 8, !tbaa !67
   %i.ad = and i64 %i.ac, 8192
@@ -322,7 +322,7 @@ RSTRING_PTR.exit13:                               ; preds = %bb.k, %bb.l
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @ossl_x509ext_free(ptr noundef %0) #0 !guid !122 {
+define internal void @ossl_x509ext_free(ptr noundef %0) #0 !guid !121 {
 bb.a:
   tail call void @X509_EXTENSION_free(ptr noundef %0) #5
   ret void
@@ -339,7 +339,7 @@ declare void @X509V3_set_ctx(ptr noundef, ptr noundef, ptr noundef, ptr noundef,
 declare i64 @rb_iv_set(i64 noundef, ptr noundef, i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal void @ossl_x509extfactory_free(ptr noundef %0) #0 !guid !123 {
+define internal void @ossl_x509extfactory_free(ptr noundef %0) #0 !guid !122 {
 bb.a:
   tail call void @CRYPTO_free(ptr noundef %0, ptr noundef nonnull @.str.26, i32 noundef 98) #5
   ret void
@@ -563,8 +563,7 @@ attributes #7 = { cold noreturn nounwind }
 !117 = !{i64 -7171734481264930233}
 !118 = !{i64 -2707670119355537925}
 !119 = !{i64 -1536345730226197738}
-!120 = distinct !{null, ptr @rb_str_new}
-!121 = !{i64 -6904151504816463421}
-!122 = !{i64 3593533568566550502}
-!123 = !{i64 -3155653826563185353}
+!120 = !{i64 -6904151504816463421}
+!121 = !{i64 3593533568566550502}
+!122 = !{i64 -3155653826563185353}
 end_hunk_0

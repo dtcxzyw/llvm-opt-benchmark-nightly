@@ -204,14 +204,14 @@ bb.at:                                            ; preds = %bb.au, %.preheader.
   %i.jz = getelementptr inbounds nuw i8, ptr %i.jo, i64 32
   %i.ka = load i64, ptr %i.jz, align 8, !tbaa !64
   %i.kb = trunc i64 %i.ka to i32
-  %i.kc = call i32 %i.jl(ptr noundef %i.jw, ptr noundef %i.jy, i32 noundef %i.kb, i32 noundef %i.ju, ptr noundef %7, i32 noundef range(i32 0, 65537) %8) #19, !callees !69, !inline_history !38 ; 2 uses
+  %i.kc = call i32 %i.jl(ptr noundef %i.jw, ptr noundef %i.jy, i32 noundef %i.kb, i32 noundef %i.ju, ptr noundef %7, i32 noundef range(i32 0, 65537) %8) #19, !inline_history !38 ; 2 uses
   %i.kd = icmp slt i32 %i.kc, 0
   br i1 %i.kd, label %bb.av, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
   %i.ke = zext nneg i32 %i.kc to i64
   %i.kf = getelementptr inbounds nuw i8, ptr %i.jo, i64 48
-  store i64 %i.ke, ptr %i.kf, align 8, !tbaa !70
+  store i64 %i.ke, ptr %i.kf, align 8, !tbaa !69
   %indvars.iv.next565.i = add nuw nsw i64 %indvars.iv564.i, 1 ; 2 uses
   %exitcond569.not.i = icmp eq i64 %indvars.iv.next565.i, %wide.trip.count548.i
   br i1 %exitcond569.not.i, label %.thread402.us.i, label %bb.at, !llvm.loop !48
@@ -300,19 +300,19 @@ bb.bc:                                            ; preds = %.critedge389.i, %bb
   %niter198 = phi i64 [ %niter198.next.3, %.lr.ph469.i ], [ 0, %.lr.ph469.i.preheader ]
   %i.la = getelementptr inbounds nuw [56 x i8], ptr %i.aq, i64 %indvars.iv571.i
   %i.lb = getelementptr inbounds nuw i8, ptr %i.la, i64 48
-  %i.lc = load i64, ptr %i.lb, align 8, !tbaa !70
+  %i.lc = load i64, ptr %i.lb, align 8, !tbaa !69
   %i.ld = add i64 %i.lc, %.1294467.i
   %i.le = getelementptr inbounds nuw [56 x i8], ptr %i.aq, i64 %indvars.iv571.i
   %i.lf = getelementptr inbounds nuw i8, ptr %i.le, i64 104
-  %i.lg = load i64, ptr %i.lf, align 8, !tbaa !70
+  %i.lg = load i64, ptr %i.lf, align 8, !tbaa !69
   %i.lh = add i64 %i.lg, %i.ld
   %i.li = getelementptr inbounds nuw [56 x i8], ptr %i.aq, i64 %indvars.iv571.i
   %i.lj = getelementptr inbounds nuw i8, ptr %i.li, i64 160
-  %i.lk = load i64, ptr %i.lj, align 8, !tbaa !70
+  %i.lk = load i64, ptr %i.lj, align 8, !tbaa !69
   %i.ll = add i64 %i.lk, %i.lh
   %i.lm = getelementptr inbounds nuw [56 x i8], ptr %i.aq, i64 %indvars.iv571.i
   %i.ln = getelementptr inbounds nuw i8, ptr %i.lm, i64 216
-  %i.lo = load i64, ptr %i.ln, align 8, !tbaa !70
+  %i.lo = load i64, ptr %i.ln, align 8, !tbaa !69
   %i.lp = add i64 %i.lo, %i.ll                    ; 3 uses
   %indvars.iv.next572.i.3 = add nuw nsw i64 %indvars.iv571.i, 4 ; 2 uses
   %niter198.next.3 = add i64 %niter198, 4         ; 2 uses
@@ -334,7 +334,7 @@ bb.bc:                                            ; preds = %.critedge389.i, %bb
   %epil.iter193 = phi i64 [ %epil.iter193.next, %.lr.ph469.i.epil ], [ 0, %.lr.ph469.i.epil.preheader ]
   %i.lq = getelementptr inbounds nuw [56 x i8], ptr %i.aq, i64 %indvars.iv571.i.epil
   %i.lr = getelementptr inbounds nuw i8, ptr %i.lq, i64 48
-  %i.ls = load i64, ptr %i.lr, align 8, !tbaa !70
+  %i.ls = load i64, ptr %i.lr, align 8, !tbaa !69
   %i.lt = add i64 %i.ls, %.1294467.i.epil         ; 2 uses
   %indvars.iv.next572.i.epil = add nuw nsw i64 %indvars.iv571.i.epil, 1
   %epil.iter193.next = add i64 %epil.iter193, 1   ; 2 uses
@@ -392,9 +392,9 @@ bb.bg:                                            ; preds = %bb.bf
 .lr.ph489.i:                                      ; preds = %bb.bg, %bb.bl
   %.0281487.i = phi i64 [ %i.ns, %bb.bl ], [ 0, %bb.bg ] ; 7 uses
   %i.my = getelementptr inbounds nuw i8, ptr %0, i64 %.0281487.i
-  %i.mz = load i8, ptr %i.my, align 1, !tbaa !71
+  %i.mz = load i8, ptr %i.my, align 1, !tbaa !70
   %i.na = getelementptr inbounds nuw i8, ptr %i.bd, i64 %.0281487.i
-  %i.nb = load i8, ptr %i.na, align 1, !tbaa !71
+  %i.nb = load i8, ptr %i.na, align 1, !tbaa !70
   %.not373.i = icmp eq i8 %i.mz, %i.nb
   br i1 %.not373.i, label %bb.bj, label %bb.bh
 
@@ -559,7 +559,7 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %6, ptr noundef nonnull align 4 dereferenceable(16) @__const.LZ4F_decompress_binding.dOpt, i64 16, i1 false)
   %i.e = load i32, ptr @g_skipChecksums, align 4, !tbaa !9
   %i.f = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i32 %i.e, ptr %i.f, align 4, !tbaa !73
+  store i32 %i.e, ptr %i.f, align 4, !tbaa !72
   %i.g = load ptr, ptr @g_dctx, align 8, !tbaa !29
   %i.h = call i64 @LZ4F_decompress(ptr noundef %i.g, ptr noundef %1, ptr noundef nonnull %i.a, ptr noundef %0, ptr noundef nonnull %i.b, ptr noundef nonnull %6) #19
   %i.i = icmp eq i64 %i.h, 0
@@ -589,7 +589,7 @@ bb.a:
   store ptr %i.c, ptr %i.d, align 8, !tbaa !31
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !74
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !73
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !25
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.i = load i32, ptr %i.h, align 8, !tbaa !26
@@ -645,7 +645,7 @@ bb.a:
 define internal void @LZ4_compressInitStreamHC(ptr nofree noundef captures(none) initializes((24, 56)) %0) #3 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !75
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !74
   %i.b = tail call ptr @LZ4_createStreamHC() #19
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40
   store ptr %i.b, ptr %i.c, align 8, !tbaa !32
@@ -898,11 +898,10 @@ attributes #22 = { nounwind willreturn memory(read) }
 !66 = !{!15, !13, i64 0}
 !67 = !{!15, !13, i64 8}
 !68 = !{!23, !10, i64 64}
-!69 = !{ptr @LZ4F_decompress_binding, ptr @LZ4_decompress_safe_usingDict}
-!70 = !{!58, !13, i64 48}
-!71 = !{!5, !5, i64 0}
-!72 = !{!"", !6, i64 0, !6, i64 4, !6, i64 8, !6, i64 12}
-!73 = !{!72, !6, i64 4}
-!74 = !{!22, !22, i64 0}
-!75 = !{!21, !21, i64 0}
+!69 = !{!58, !13, i64 48}
+!70 = !{!5, !5, i64 0}
+!71 = !{!"", !6, i64 0, !6, i64 4, !6, i64 8, !6, i64 12}
+!72 = !{!71, !6, i64 4}
+!73 = !{!22, !22, i64 0}
+!74 = !{!21, !21, i64 0}
 end_hunk_0

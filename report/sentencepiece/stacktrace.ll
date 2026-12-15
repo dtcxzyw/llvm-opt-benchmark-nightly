@@ -202,8 +202,8 @@ bb.a:
   %_ZL10UnwindImplILb1ELb0EEiPPvPmPiiiPKvS3_._ZL10UnwindImplILb1ELb1EEiPPvPmPiiiPKvS3_ = select i1 %i.b, ptr @_ZL10UnwindImplILb1ELb0EEiPPvPmPiiiPKvS3_, ptr @_ZL10UnwindImplILb1ELb1EEiPPvPmPiiiPKvS3_
   %.0 = select i1 %i.a, ptr %_ZL10UnwindImplILb0ELb0EEiPPvPmPiiiPKvS3_._ZL10UnwindImplILb0ELb1EEiPPvPmPiiiPKvS3_, ptr %_ZL10UnwindImplILb1ELb0EEiPPvPmPiiiPKvS3_._ZL10UnwindImplILb1ELb1EEiPPvPmPiiiPKvS3_
   %i.c = add nsw i32 %3, 1
-  %i.d = tail call noundef i32 %.0(ptr noundef %0, ptr noundef null, ptr noundef %1, i32 noundef %2, i32 noundef %i.c, ptr noundef %4, ptr noundef %5), !callees !20
-  tail call void asm sideeffect "", "~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !21
+  %i.d = tail call noundef i32 %.0(ptr noundef %0, ptr noundef null, ptr noundef %1, i32 noundef %2, i32 noundef %i.c, ptr noundef %4, ptr noundef %5)
+  tail call void asm sideeffect "", "~{dirflag},~{fpsr},~{flags}"() #10, !srcloc !20
   ret i32 %i.d
 }
 
@@ -280,7 +280,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.y = icmp ne ptr %.0.i, null
   %i.z = icmp slt i32 %.132, %3
   %i.aa = select i1 %i.y, i1 %i.z, i1 false
-  br i1 %i.aa, label %.lr.ph, label %._crit_edge, !llvm.loop !22
+  br i1 %i.aa, label %.lr.ph, label %._crit_edge, !llvm.loop !21
 
 ._crit_edge:                                      ; preds = %bb.h, %.lr.ph, %bb.a
   %.033.lcssa = phi i32 [ %4, %bb.a ], [ %.03344, %.lr.ph ], [ %.134, %bb.h ]
@@ -338,7 +338,7 @@ _ZL14NextStackFrameILb1ELb0EEPPvS1_PKvmm.exit43:  ; preds = %bb.i, %bb.j
   %i.aq = and i1 %.not37.i39, %i.ap
   %i.ar = icmp samesign ult i32 %.056, 999
   %i.as = select i1 %i.aq, i1 %i.ar, i1 false
-  br i1 %i.as, label %.lr.ph57, label %._crit_edge58, !llvm.loop !23
+  br i1 %i.as, label %.lr.ph57, label %._crit_edge58, !llvm.loop !22
 
 bb.k:                                             ; preds = %._crit_edge58, %._crit_edge
   ret i32 %.031.lcssa
@@ -420,7 +420,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.ab = icmp ne ptr %.0.i.us, null
   %i.ac = icmp slt i32 %.132.us, %3
   %i.ad = select i1 %i.ab, i1 %i.ac, i1 false
-  br i1 %i.ad, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !24
+  br i1 %i.ad, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !23
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %bb.q
   %.02953 = phi ptr [ %.0.i, %bb.q ], [ %i.a, %.lr.ph ] ; 7 uses
@@ -435,8 +435,8 @@ bb.i:                                             ; preds = %.lr.ph.split
   %i.ah = load ptr, ptr %.02953, align 8, !tbaa !14 ; 6 uses
   %i.ai = ptrtoint ptr %.02953 to i64             ; 2 uses
   %i.aj = ptrtoint ptr %i.ah to i64               ; 4 uses
-  %.val.i = load i64, ptr %i.h, align 8, !tbaa !27 ; 3 uses
-  %.val51.i = load i64, ptr %i.i, align 8, !tbaa !27 ; 3 uses
+  %.val.i = load i64, ptr %i.h, align 8, !tbaa !26 ; 3 uses
+  %.val51.i = load i64, ptr %i.i, align 8, !tbaa !26 ; 3 uses
   %.not.i.i = icmp sge i64 %.val.i, %.val51.i
   %i.ak = sub nsw i64 %.val.i, %.val51.i
   %i.al = icmp slt i64 %i.ak, 100001
@@ -498,7 +498,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   %i.ba = icmp ne ptr %.0.i, null
   %i.bb = icmp slt i32 %.132, %3
   %i.bc = select i1 %i.ba, i1 %i.bb, i1 false
-  br i1 %i.bc, label %.lr.ph.split, label %._crit_edge, !llvm.loop !24
+  br i1 %i.bc, label %.lr.ph.split, label %._crit_edge, !llvm.loop !23
 
 ._crit_edge:                                      ; preds = %bb.q, %.lr.ph.split, %bb.h, %.lr.ph.split.us, %bb.a
   %.033.lcssa = phi i32 [ %4, %bb.a ], [ %.03351.us, %.lr.ph.split.us ], [ %.134.us, %bb.h ], [ %.03351, %.lr.ph.split ], [ %.134, %bb.q ] ; 2 uses
@@ -555,13 +555,13 @@ _ZL14NextStackFrameILb1ELb1EEPPvS1_PKvmm.exit50.us: ; preds = %bb.r, %bb.s
   %i.bt = and i1 %.not46.i45.us, %i.bs
   %i.bu = icmp samesign ult i32 %.068.us, 999
   %i.bv = select i1 %i.bt, i1 %i.bu, i1 false
-  br i1 %i.bv, label %.lr.ph69.split.us, label %._crit_edge70, !llvm.loop !25
+  br i1 %i.bv, label %.lr.ph69.split.us, label %._crit_edge70, !llvm.loop !24
 
 .lr.ph69.split:                                   ; preds = %.lr.ph69
   %i.bw = getelementptr i8, ptr %5, i64 160
   %i.bx = getelementptr i8, ptr %5, i64 120
-  %.val.i36 = load i64, ptr %i.bx, align 8, !tbaa !27 ; 3 uses
-  %.val51.i37 = load i64, ptr %i.bw, align 8, !tbaa !27 ; 3 uses
+  %.val.i36 = load i64, ptr %i.bx, align 8, !tbaa !26 ; 3 uses
+  %.val51.i37 = load i64, ptr %i.bw, align 8, !tbaa !26 ; 3 uses
   %.not.i.i38 = icmp sge i64 %.val.i36, %.val51.i37
   %i.by = sub nsw i64 %.val.i36, %.val51.i37
   %i.bz = icmp slt i64 %i.by, 100001
@@ -624,7 +624,7 @@ _ZL14NextStackFrameILb1ELb1EEPPvS1_PKvmm.exit50:  ; preds = %bb.v, %bb.w, %bb.x
   %i.cr = and i1 %.not46.i45, %i.cq
   %i.cs = icmp samesign ult i32 %.068, 999
   %i.ct = select i1 %i.cr, i1 %i.cs, i1 false
-  br i1 %i.ct, label %bb.t, label %._crit_edge70, !llvm.loop !25
+  br i1 %i.ct, label %bb.t, label %._crit_edge70, !llvm.loop !24
 
 bb.y:                                             ; preds = %._crit_edge70, %._crit_edge
   ret i32 %.031.lcssa
@@ -714,7 +714,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.ad = icmp ne ptr %.1.i.us, null
   %i.ae = icmp slt i32 %.145.us, %3
   %i.af = select i1 %i.ad, i1 %i.ae, i1 false
-  br i1 %i.af, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !28
+  br i1 %i.af, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !27
 
 .lr.ph.split:                                     ; preds = %.lr.ph
   br i1 %.not, label %.lr.ph.split.split.us, label %.lr.ph.split.split
@@ -784,7 +784,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   %i.bf = icmp ne ptr %.1.i.us80, null
   %i.bg = icmp slt i32 %.145.us82, %3
   %i.bh = select i1 %i.bf, i1 %i.bg, i1 false
-  br i1 %i.bh, label %.lr.ph.split.split.us, label %._crit_edge, !llvm.loop !28
+  br i1 %i.bh, label %.lr.ph.split.split.us, label %._crit_edge, !llvm.loop !27
 
 .lr.ph.split.split:                               ; preds = %.lr.ph.split, %bb.x
   %.04261 = phi ptr [ %.1.i, %bb.x ], [ %i.a, %.lr.ph.split ] ; 7 uses
@@ -854,7 +854,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v
   %i.cj = icmp ne ptr %.1.i, null
   %i.ck = icmp slt i32 %.145, %3
   %i.cl = select i1 %i.cj, i1 %i.ck, i1 false
-  br i1 %i.cl, label %.lr.ph.split.split, label %._crit_edge, !llvm.loop !28
+  br i1 %i.cl, label %.lr.ph.split.split, label %._crit_edge, !llvm.loop !27
 
 ._crit_edge:                                      ; preds = %bb.x, %.lr.ph.split.split, %bb.q, %.lr.ph.split.split.us, %bb.j, %.lr.ph.split.us, %bb.a
   %.046.lcssa = phi i32 [ %4, %bb.a ], [ %.147.us81, %bb.q ], [ %.04659.us, %.lr.ph.split.us ], [ %.147.us, %bb.j ], [ %.04659.us75, %.lr.ph.split.split.us ], [ %.04659, %.lr.ph.split.split ], [ %.147, %bb.x ]
@@ -917,7 +917,7 @@ _ZL14NextStackFrameILb0ELb0EEPPvS1_PKvmm.exit58:  ; preds = %bb.z
 
 .backedge:                                        ; preds = %_ZL14NextStackFrameILb0ELb0EEPPvS1_PKvmm.exit58, %bb.aa
   %.098.be = add nuw nsw i32 %.098, 1
-  br label %bb.y, !llvm.loop !29
+  br label %bb.y, !llvm.loop !28
 
 bb.ab:                                            ; preds = %._crit_edge100, %._crit_edge
   ret i32 %.044.lcssa
@@ -1007,7 +1007,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.ad = icmp ne ptr %.1.i.us, null
   %i.ae = icmp slt i32 %.145.us, %3
   %i.af = select i1 %i.ad, i1 %i.ae, i1 false
-  br i1 %i.af, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !30
+  br i1 %i.af, label %.lr.ph.split.us, label %._crit_edge, !llvm.loop !29
 
 .lr.ph.split:                                     ; preds = %.lr.ph
   br i1 %.not, label %.lr.ph.split.split.us, label %.lr.ph.split.split
@@ -1077,7 +1077,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   %i.bf = icmp ne ptr %.1.i.us80, null
   %i.bg = icmp slt i32 %.145.us82, %3
   %i.bh = select i1 %i.bf, i1 %i.bg, i1 false
-  br i1 %i.bh, label %.lr.ph.split.split.us, label %._crit_edge, !llvm.loop !30
+  br i1 %i.bh, label %.lr.ph.split.split.us, label %._crit_edge, !llvm.loop !29
 
 .lr.ph.split.split:                               ; preds = %.lr.ph.split, %bb.x
   %.04261 = phi ptr [ %.1.i, %bb.x ], [ %i.a, %.lr.ph.split ] ; 7 uses
@@ -1147,7 +1147,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v
   %i.cj = icmp ne ptr %.1.i, null
   %i.ck = icmp slt i32 %.145, %3
   %i.cl = select i1 %i.cj, i1 %i.ck, i1 false
-  br i1 %i.cl, label %.lr.ph.split.split, label %._crit_edge, !llvm.loop !30
+  br i1 %i.cl, label %.lr.ph.split.split, label %._crit_edge, !llvm.loop !29
 
 ._crit_edge:                                      ; preds = %bb.x, %.lr.ph.split.split, %bb.q, %.lr.ph.split.split.us, %bb.j, %.lr.ph.split.us, %bb.a
   %.046.lcssa = phi i32 [ %4, %bb.a ], [ %.147.us81, %bb.q ], [ %.04659.us, %.lr.ph.split.us ], [ %.147.us, %bb.j ], [ %.04659.us75, %.lr.ph.split.split.us ], [ %.04659, %.lr.ph.split.split ], [ %.147, %bb.x ]
@@ -1210,7 +1210,7 @@ _ZL14NextStackFrameILb0ELb1EEPPvS1_PKvmm.exit58:  ; preds = %bb.z
 
 .backedge:                                        ; preds = %_ZL14NextStackFrameILb0ELb1EEPPvS1_PKvmm.exit58, %bb.aa
   %.098.be = add nuw nsw i32 %.098, 1
-  br label %bb.y, !llvm.loop !31
+  br label %bb.y, !llvm.loop !30
 
 bb.ab:                                            ; preds = %._crit_edge100, %._crit_edge
   ret i32 %.044.lcssa
@@ -1278,16 +1278,15 @@ attributes #11 = { nounwind willreturn memory(none) }
 !17 = distinct !{null}
 !18 = distinct !{null}
 !19 = distinct !{null}
-!20 = !{ptr @_ZL10UnwindImplILb0ELb0EEiPPvPmPiiiPKvS3_, ptr @_ZL10UnwindImplILb0ELb1EEiPPvPmPiiiPKvS3_, ptr @_ZL10UnwindImplILb1ELb0EEiPPvPmPiiiPKvS3_, ptr @_ZL10UnwindImplILb1ELb1EEiPPvPmPiiiPKvS3_}
-!21 = !{i64 2149544868}
+!20 = !{i64 2149544868}
+!21 = distinct !{!21, !15}
 !22 = distinct !{!22, !15}
 !23 = distinct !{!23, !15}
 !24 = distinct !{!24, !15}
-!25 = distinct !{!25, !15}
-!26 = !{!"long long", !6, i64 0}
-!27 = !{!26, !26, i64 0}
+!25 = !{!"long long", !6, i64 0}
+!26 = !{!25, !25, i64 0}
+!27 = distinct !{!27, !15}
 !28 = distinct !{!28, !15}
 !29 = distinct !{!29, !15}
 !30 = distinct !{!30, !15}
-!31 = distinct !{!31, !15}
 end_hunk_0

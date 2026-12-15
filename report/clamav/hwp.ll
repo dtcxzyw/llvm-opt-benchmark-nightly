@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %bb.o, %.thread
   %i.ao = load i32, ptr %i.a, align 4, !tbaa !30
   %i.ap = load ptr, ptr %i.b, align 8, !tbaa !42
-  %i.aq = call i32 %4(ptr noundef null, i32 noundef %i.ao, ptr noundef %i.ap, ptr noundef nonnull %0) #9, !callees !75
+  %i.aq = call i32 %4(ptr noundef null, i32 noundef %i.ao, ptr noundef %i.ap, ptr noundef nonnull %0) #9
   br label %bb.s
 
 .thread35:                                        ; preds = %.thread29, %.thread10
@@ -287,7 +287,7 @@ bb.a:
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !26   ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 104
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !29
-  %i.f = tail call ptr %i.e(ptr noundef %i.c, i64 noundef 30, i64 noundef 128, i32 noundef 0) #9, !inline_history !76 ; 8 uses
+  %i.f = tail call ptr %i.e(ptr noundef %i.c, i64 noundef 30, i64 noundef 128, i32 noundef 0) #9, !inline_history !75 ; 8 uses
   %.not.i = icmp eq ptr %i.f, null
   br i1 %.not.i, label %bb.b, label %bb.c
 
@@ -416,7 +416,7 @@ bb.r:                                             ; preds = %parsehwp3_docinfo.e
   %i.an = load ptr, ptr %i.b, align 8, !tbaa !26  ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 104
   %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !29
-  %i.aq = tail call ptr %i.ap(ptr noundef %i.an, i64 noundef 158, i64 noundef 1008, i32 noundef 0) #9, !inline_history !77 ; 2 uses
+  %i.aq = tail call ptr %i.ap(ptr noundef %i.an, i64 noundef 158, i64 noundef 1008, i32 noundef 0) #9, !inline_history !76 ; 2 uses
   %.not34.i = icmp eq ptr %i.aq, null
   br i1 %.not34.i, label %bb.s, label %bb.t
 
@@ -443,7 +443,7 @@ bb.v:                                             ; preds = %bb.x
 .preheader.i:                                     ; preds = %bb.t, %bb.v
   %.02742.i = phi i64 [ %i.au, %bb.v ], [ 0, %bb.t ] ; 2 uses
   %i.av = getelementptr inbounds nuw [16 x i8], ptr @hwp3_docsummary_fields, i64 %.02742.i ; 2 uses
-  %i.aw = load i64, ptr %i.av, align 16, !tbaa !79
+  %i.aw = load i64, ptr %i.av, align 16, !tbaa !78
   %i.ax = tail call ptr @cli_max_calloc(i64 noundef 1, i64 noundef 113) #9 ; 4 uses
   %.not.i.i29 = icmp eq ptr %i.ax, null
   br i1 %.not.i.i29, label %convert_hstr_to_utf8.exit.thread.i31, label %convert_hstr_to_utf8.exit.i30
@@ -462,7 +462,7 @@ convert_hstr_to_utf8.exit.i30:                    ; preds = %.preheader.i
 
 bb.w:                                             ; preds = %convert_hstr_to_utf8.exit.i30
   %i.ba = getelementptr inbounds nuw i8, ptr %i.av, i64 8 ; 3 uses
-  %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !80
+  %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !79
   %i.bc = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.bb) #10
   %i.bd = add i64 %i.bc, 8                        ; 2 uses
   %i.be = tail call ptr @cli_max_calloc(i64 noundef 1, i64 noundef %i.bd) #9 ; 4 uses
@@ -475,11 +475,11 @@ bb.w:                                             ; preds = %convert_hstr_to_utf
   br label %parsehwp3_docinfo.exit.thread
 
 bb.x:                                             ; preds = %bb.w
-  %i.bf = load ptr, ptr %i.ba, align 8, !tbaa !80
+  %i.bf = load ptr, ptr %i.ba, align 8, !tbaa !79
   %i.bg = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull %i.be, i64 noundef %i.bd, ptr noundef nonnull @.str.76, ptr noundef %i.bf) #9 ; 0 uses
   %i.bh = tail call i32 @cli_jsonbool(ptr noundef nonnull %i.at, ptr noundef nonnull %i.be, i32 noundef 1) #9 ; 0 uses
   tail call void @free(ptr noundef nonnull %i.be) #9
-  %i.bi = load ptr, ptr %i.ba, align 8, !tbaa !80
+  %i.bi = load ptr, ptr %i.ba, align 8, !tbaa !79
   %i.bj = tail call i32 @cli_jsonstr(ptr noundef nonnull %i.at, ptr noundef %i.bi, ptr noundef nonnull %i.az) #9 ; 2 uses
   tail call void @free(ptr noundef nonnull %i.az) #9
   %.not38.i = icmp eq i32 %i.bj, 0
@@ -527,7 +527,7 @@ bb.ae:                                            ; preds = %bb.ad
 
 bb.af:                                            ; preds = %bb.ad
   %i.bs = getelementptr inbounds nuw i8, ptr %i.bq, i64 272
-  %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !81
+  %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !80
   %i.bu = call i32 @hwp3_cb(ptr noundef nonnull %i.a, i32 noundef 0, ptr noundef %i.bt, ptr noundef %0)
   br label %parsehwp3_docinfo.exit.thread
 
@@ -930,7 +930,7 @@ bb.bp:                                            ; preds = %bb.bn
   br i1 %.not100.i, label %.sink.split.i, label %bb.bq
 
 bb.bq:                                            ; preds = %bb.bp
-  %i.fh = load ptr, ptr %i.c, align 8, !tbaa !83
+  %i.fh = load ptr, ptr %i.c, align 8, !tbaa !82
   %i.fi = call i32 @json_object_get_int(ptr noundef %i.fh) #9
   %i.fj = add nsw i32 %i.fi, 1
   br label %.sink.split.i
@@ -950,7 +950,7 @@ bb.bs:                                            ; preds = %bb.br
   %i.fm = sub nuw i64 %i.fl, %i.ez                ; 2 uses
   %spec.select.i.i = call i64 @llvm.umin.i64(i64 %i.fm, i64 4) ; 2 uses
   %i.fn = load ptr, ptr %i.z, align 8, !tbaa !29
-  %i.fo = call ptr %i.fn(ptr noundef nonnull %.172, i64 noundef %i.ez, i64 noundef %spec.select.i.i, i32 noundef 0) #9, !inline_history !82 ; 2 uses
+  %i.fo = call ptr %i.fn(ptr noundef nonnull %.172, i64 noundef %i.ez, i64 noundef %spec.select.i.i, i32 noundef 0) #9, !inline_history !81 ; 2 uses
   %.not26.i.i = icmp eq ptr %i.fo, null
   br i1 %.not26.i.i, label %fmap_readn.exit.thread.i, label %fmap_readn.exit.i
 
@@ -1015,7 +1015,7 @@ bb.cb:                                            ; preds = %bb.ca
   %i.gb = sub nuw i64 %i.ga, %i.fp                ; 2 uses
   %spec.select.i122.i = call i64 @llvm.umin.i64(i64 %i.gb, i64 4) ; 2 uses
   %i.gc = load ptr, ptr %i.z, align 8, !tbaa !29
-  %i.gd = call ptr %i.gc(ptr noundef nonnull %.172, i64 noundef %i.fp, i64 noundef %spec.select.i122.i, i32 noundef 0) #9, !inline_history !82 ; 2 uses
+  %i.gd = call ptr %i.gc(ptr noundef nonnull %.172, i64 noundef %i.fp, i64 noundef %spec.select.i122.i, i32 noundef 0) #9, !inline_history !81 ; 2 uses
   %.not26.i123.i = icmp eq ptr %i.gd, null
   br i1 %.not26.i123.i, label %fmap_readn.exit125.thread.i, label %fmap_readn.exit125.i
 
@@ -1295,7 +1295,7 @@ bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !26
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store ptr %i.b, ptr %i.c, align 8, !tbaa !85
+  store ptr %i.b, ptr %i.c, align 8, !tbaa !84
   %i.d = call ptr @xmlReaderForIO(ptr noundef nonnull @msxml_read_cb, ptr noundef null, ptr noundef nonnull %1, ptr noundef nonnull @.str.47, ptr noundef null, i32 noundef 2080) #9 ; 4 uses
   %.not12 = icmp eq ptr %i.d, null
   br i1 %.not12, label %bb.c, label %bb.d
@@ -1310,7 +1310,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.h, i8 0, i64 32, i1 false)
-  store ptr @hwpml_binary_cb, ptr %2, align 8, !tbaa !88
+  store ptr @hwpml_binary_cb, ptr %2, align 8, !tbaa !87
   %i.i = call i32 @cli_msxml_parse_document(ptr noundef nonnull %0, ptr noundef nonnull %i.d, ptr noundef nonnull @hwpml_keys, i64 noundef 22, i32 noundef 1, ptr noundef nonnull %2) #9
   %i.j = call i32 @xmlTextReaderClose(ptr noundef nonnull %i.d) #9 ; 0 uses
   call void @xmlFreeTextReader(ptr noundef nonnull %i.d) #9
@@ -1355,14 +1355,14 @@ bb.a:
   %.054101 = phi i32 [ 0, %.lr.ph.preheader ], [ %.155, %bb.f ]
   %.056100 = phi i32 [ 0, %.lr.ph.preheader ], [ %.157, %bb.f ]
   %i.e = getelementptr inbounds nuw [16 x i8], ptr %4, i64 %indvars.iv ; 3 uses
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !91   ; 2 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !90   ; 2 uses
   %i.g = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.f, ptr noundef nonnull dereferenceable(9) @.str.118) #10
   %.not81 = icmp eq i32 %i.g, 0
   br i1 %.not81, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %.lr.ph
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !92   ; 2 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !91   ; 2 uses
   %i.j = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.i, ptr noundef nonnull dereferenceable(5) @.str.119) #10
   %.not82 = icmp eq i32 %i.j, 0
   br i1 %.not82, label %bb.d, label %bb.c
@@ -1381,7 +1381,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %.lr.p
 
 bb.e:                                             ; preds = %bb.d
   %i.m = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !92
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !91
   %i.o = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.n, ptr noundef nonnull dereferenceable(7) @.str.122) #10
   %.not85 = icmp eq i32 %i.o, 0
   %.86 = select i1 %.not85, i32 1, i32 -1
@@ -1434,7 +1434,7 @@ bb.m:                                             ; preds = %bb.k
   %i.z = load i64, ptr %i.y, align 8, !tbaa !28
   %i.aa = getelementptr inbounds nuw i8, ptr %i.x, i64 104
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !29
-  %i.ac = tail call ptr %i.ab(ptr noundef nonnull %i.x, i64 noundef 0, i64 noundef %i.z, i32 noundef 0) #9, !inline_history !89 ; 2 uses
+  %i.ac = tail call ptr %i.ab(ptr noundef nonnull %i.x, i64 noundef 0, i64 noundef %i.z, i32 noundef 0) #9, !inline_history !88 ; 2 uses
   %.not73 = icmp eq ptr %i.ac, null
   br i1 %.not73, label %bb.n, label %bb.o
 
@@ -1655,7 +1655,7 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !43
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 1208
-  %i.o = load i32, ptr %i.n, align 8, !tbaa !93
+  %i.o = load i32, ptr %i.n, align 8, !tbaa !92
   %.not = icmp ult i32 %3, %i.o
   br i1 %.not, label %bb.b, label %fmap_readn.exit.thread
 
@@ -2058,23 +2058,22 @@ attributes #10 = { nounwind willreturn memory(read) }
 !72 = !{!70, !11, i64 24}
 !73 = !{!70, !7, i64 32}
 !74 = !{!70, !7, i64 8}
-!75 = !{ptr @hwp5_cb, ptr @hwp3_cb, ptr @hwpml_scan_cb}
+!75 = distinct !{null, null}
 !76 = distinct !{null, null}
-!77 = distinct !{null, null}
-!78 = !{!"hwp3_docsummary_entry", !15, i64 0, !11, i64 8}
-!79 = !{!78, !15, i64 0}
-!80 = !{!78, !11, i64 8}
-!81 = !{!27, !11, i64 272}
-!82 = distinct !{null, null, null}
-!83 = !{!22, !22, i64 0}
-!84 = !{!"msxml_cbdata", !7, i64 0, !18, i64 8, !11, i64 16, !15, i64 24, !15, i64 32, !15, i64 40}
-!85 = !{!84, !18, i64 8}
-!86 = !{!"p1 _ZTS10msxml_ictx", !10, i64 0}
-!87 = !{!"msxml_ctx", !10, i64 0, !10, i64 8, !10, i64 16, !10, i64 24, !86, i64 32}
-!88 = !{!87, !10, i64 0}
-!89 = distinct !{null}
-!90 = !{!"attrib_entry", !11, i64 0, !11, i64 8}
-!91 = !{!90, !11, i64 0}
-!92 = !{!90, !11, i64 8}
-!93 = !{!62, !7, i64 1208}
+!77 = !{!"hwp3_docsummary_entry", !15, i64 0, !11, i64 8}
+!78 = !{!77, !15, i64 0}
+!79 = !{!77, !11, i64 8}
+!80 = !{!27, !11, i64 272}
+!81 = distinct !{null, null, null}
+!82 = !{!22, !22, i64 0}
+!83 = !{!"msxml_cbdata", !7, i64 0, !18, i64 8, !11, i64 16, !15, i64 24, !15, i64 32, !15, i64 40}
+!84 = !{!83, !18, i64 8}
+!85 = !{!"p1 _ZTS10msxml_ictx", !10, i64 0}
+!86 = !{!"msxml_ctx", !10, i64 0, !10, i64 8, !10, i64 16, !10, i64 24, !85, i64 32}
+!87 = !{!86, !10, i64 0}
+!88 = distinct !{null}
+!89 = !{!"attrib_entry", !11, i64 0, !11, i64 8}
+!90 = !{!89, !11, i64 0}
+!91 = !{!89, !11, i64 8}
+!92 = !{!62, !7, i64 1208}
 end_hunk_2

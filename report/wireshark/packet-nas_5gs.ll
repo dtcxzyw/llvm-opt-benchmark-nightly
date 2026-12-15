@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.c, %bb.b, %bb.a
   %i.k = call ptr @proto_tree_add_item_ret_uint(ptr noundef %2, i32 noundef %i.j, ptr noundef %0, i32 noundef 0, i32 noundef 1, i32 noundef 0, ptr noundef nonnull %i.a) ; 0 uses
   %i.l = add i32 %i.d, -1
   %i.m = load i32, ptr %i.a, align 4
-  call void %.0(ptr noundef %0, ptr noundef %2, ptr noundef %1, i32 noundef 1, i32 noundef %i.l, i32 noundef %i.m), !callees !106
+  call void %.0(ptr noundef %0, ptr noundef %2, ptr noundef %1, i32 noundef 1, i32 noundef %i.l, i32 noundef %i.m)
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
@@ -607,5 +607,4 @@ attributes #16 = { noreturn }
 !103 = distinct !{!103, !6}
 !104 = distinct !{null}
 !105 = distinct !{null}
-!106 = !{ptr @nas_5gs_n1_sm_info_from_ue, ptr @nas_5gs_n1_sm_info_to_ue, ptr @nas_5gs_unknown_n1_sm_info}
 end_hunk_1

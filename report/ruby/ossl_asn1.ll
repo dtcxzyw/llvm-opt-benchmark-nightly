@@ -204,7 +204,7 @@ bb.w:                                             ; preds = %bb.u
   %i.ba = tail call i32 @ASN1_object_size(i32 noundef %i.c, i32 noundef %i.at, i32 noundef %.07.i) #8 ; 2 uses
   %i.bb = tail call i32 @ASN1_object_size(i32 noundef %i.b, i32 noundef %i.ba, i32 noundef %i.w) #8
   %i.bc = sext i32 %i.bb to i64
-  %i.bd = tail call i64 @rb_str_new(ptr noundef null, i64 noundef %i.bc) #8, !callees !295 ; 3 uses
+  %i.bd = tail call i64 @rb_str_new(ptr noundef null, i64 noundef %i.bc) #8 ; 3 uses
   %i.be = inttoptr i64 %i.bd to ptr               ; 2 uses
   %i.bf = load i64, ptr %i.be, align 8, !tbaa !215
   %i.bg = and i64 %i.bf, 8192
@@ -247,7 +247,7 @@ bb.z:                                             ; preds = %RSTRING_PTR.exit49
 bb.aa:                                            ; preds = %RSTRING_LENINT.exit
   %i.bt = tail call i32 @ASN1_object_size(i32 noundef %i.c, i32 noundef %i.at, i32 noundef %i.w) #8
   %i.bu = sext i32 %i.bt to i64
-  %i.bv = tail call i64 @rb_str_new(ptr noundef null, i64 noundef %i.bu) #8, !callees !295 ; 3 uses
+  %i.bv = tail call i64 @rb_str_new(ptr noundef null, i64 noundef %i.bu) #8 ; 3 uses
   %i.bw = inttoptr i64 %i.bv to ptr               ; 2 uses
   %i.bx = load i64, ptr %i.bw, align 8, !tbaa !215
   %i.by = and i64 %i.bx, 8192
@@ -348,7 +348,7 @@ declare i32 @OBJ_create(ptr noundef, ptr noundef, ptr noundef) local_unnamed_add
 declare i32 @OBJ_txt2nid(ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal i64 @asn1obj_get_oid_i(i64 noundef %0) #0 !guid !296 {
+define internal i64 @asn1obj_get_oid_i(i64 noundef %0) #0 !guid !295 {
 bb.a:
   %i.a = inttoptr i64 %0 to ptr
   %i.b = tail call i64 @ossl_asn1obj_to_string_oid(ptr noundef %i.a)
@@ -669,6 +669,5 @@ attributes #11 = { nounwind willreturn memory(read) }
 !292 = !{i64 4967179022103601955}
 !293 = !{i64 1900593845162590750}
 !294 = !{i64 -3294890122427173604}
-!295 = !{ptr @rb_str_new, ptr @rb_str_new_static}
-!296 = !{i64 2204154028042812819}
+!295 = !{i64 2204154028042812819}
 end_hunk_0

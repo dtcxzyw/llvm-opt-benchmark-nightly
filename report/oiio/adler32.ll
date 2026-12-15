@@ -27,7 +27,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal i32 @dispatch_adler32(i32 noundef %0, ptr noundef %1, i64 noundef %2) #0 !guid !15 {
+define internal i32 @dispatch_adler32(i32 noundef %0, ptr noundef %1, i64 noundef %2) #0 !guid !14 {
 bb.a:
   %i.a = load volatile i32, ptr @libdeflate_x86_cpu_features, align 4, !tbaa !6
   %i.b = icmp eq i32 %i.a, 0
@@ -43,12 +43,12 @@ arch_select_adler32_func.exit:                    ; preds = %bb.a, %bb.b
   %.not.i = icmp eq i32 %i.d, 0
   %adler32_sse2.adler32_avx2.i = select i1 %.not.i, ptr @adler32_sse2, ptr @adler32_avx2 ; 2 uses
   store volatile ptr %adler32_sse2.adler32_avx2.i, ptr @adler32_impl, align 8, !tbaa !9
-  %i.e = tail call i32 %adler32_sse2.adler32_avx2.i(i32 noundef %0, ptr noundef %1, i64 noundef %2) #6, !callees !14
+  %i.e = tail call i32 %adler32_sse2.adler32_avx2.i(i32 noundef %0, ptr noundef %1, i64 noundef %2) #6
   ret i32 %i.e
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
-define internal i32 @adler32_avx2(i32 noundef %0, ptr noundef %1, i64 noundef %2) #1 !guid !21 {
+define internal i32 @adler32_avx2(i32 noundef %0, ptr noundef %1, i64 noundef %2) #1 !guid !20 {
 bb.a:
   %i.a = and i32 %0, 65535                        ; 2 uses
   %i.b = lshr i32 %0, 16                          ; 2 uses
@@ -74,7 +74,7 @@ bb.a:
   %i.m = and i64 %i.l, 31
   %i.n = icmp ne i64 %i.m, 0
   %i.o = and i1 %i.k, %i.n
-  br i1 %i.o, label %.preheader148, label %bb.b, !llvm.loop !16
+  br i1 %i.o, label %.preheader148, label %bb.b, !llvm.loop !15
 
 bb.b:                                             ; preds = %.preheader148
   %i.p = insertelement <2 x i32> poison, i32 %i.i, i64 0
@@ -143,7 +143,7 @@ bb.e:                                             ; preds = %bb.e, %bb.d
   %i.bf = bitcast <32 x i8> %i.be to <16 x i16>
   %i.bg = add <16 x i16> %i.aj, %i.bf             ; 2 uses
   %.not.i = icmp eq ptr %i.am, %i.ad
-  br i1 %.not.i, label %adler32_avx2_chunk.exit, label %bb.e, !llvm.loop !17
+  br i1 %.not.i, label %adler32_avx2_chunk.exit, label %bb.e, !llvm.loop !16
 
 adler32_avx2_chunk.exit:                          ; preds = %bb.e
   %i.bh = trunc nuw nsw i64 %i.ac to i32
@@ -176,7 +176,7 @@ adler32_avx2_chunk.exit:                          ; preds = %bb.e
   %.not35 = icmp eq ptr %i.ad, %i.y
   %i.ci = extractelement <2 x i32> %i.ch, i64 0   ; 2 uses
   %i.cj = extractelement <2 x i32> %i.ch, i64 1   ; 2 uses
-  br i1 %.not35, label %._crit_edge, label %bb.d, !llvm.loop !18
+  br i1 %.not35, label %._crit_edge, label %bb.d, !llvm.loop !17
 
 ._crit_edge:                                      ; preds = %adler32_avx2_chunk.exit, %bb.c
   %.2145.lcssa = phi i32 [ %.1144, %bb.c ], [ %i.ci, %adler32_avx2_chunk.exit ] ; 3 uses
@@ -205,7 +205,7 @@ adler32_avx2_chunk.exit:                          ; preds = %bb.e
   %i.cq = add i32 %i.cp, %.3142.prol              ; 3 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.preheader.prol.loopexit, label %.preheader.prol, !llvm.loop !19
+  br i1 %prol.iter.cmp.not, label %.preheader.prol.loopexit, label %.preheader.prol, !llvm.loop !18
 
 .preheader.prol.loopexit:                         ; preds = %.preheader.prol, %.preheader.preheader
   %.lcssa207.unr = phi i32 [ poison, %.preheader.preheader ], [ %i.cp, %.preheader.prol ]
@@ -262,7 +262,7 @@ adler32_avx2_chunk.exit:                          ; preds = %bb.e
   %i.ef = add i32 %i.ea, %i.ee                    ; 3 uses
   %i.eg = add i32 %i.ef, %i.eb                    ; 2 uses
   %.not37.7 = icmp eq ptr %i.ec, %i.c
-  br i1 %.not37.7, label %.unr-lcssa, label %.preheader, !llvm.loop !20
+  br i1 %.not37.7, label %.unr-lcssa, label %.preheader, !llvm.loop !19
 
 .unr-lcssa:                                       ; preds = %.preheader, %.preheader.prol.loopexit
   %.lcssa207 = phi i32 [ %.lcssa207.unr, %.preheader.prol.loopexit ], [ %i.ef, %.preheader ]
@@ -283,7 +283,7 @@ bb.f:                                             ; preds = %.unr-lcssa, %._crit
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
-define internal i32 @adler32_sse2(i32 noundef %0, ptr noundef %1, i64 noundef %2) #2 !guid !27 {
+define internal i32 @adler32_sse2(i32 noundef %0, ptr noundef %1, i64 noundef %2) #2 !guid !26 {
 bb.a:
   %i.a = and i32 %0, 65535                        ; 2 uses
   %i.b = lshr i32 %0, 16                          ; 2 uses
@@ -309,7 +309,7 @@ bb.a:
   %i.m = and i64 %i.l, 15
   %i.n = icmp ne i64 %i.m, 0
   %i.o = and i1 %i.k, %i.n
-  br i1 %i.o, label %.preheader63, label %bb.b, !llvm.loop !22
+  br i1 %i.o, label %.preheader63, label %bb.b, !llvm.loop !21
 
 bb.b:                                             ; preds = %.preheader63
   %i.p = urem i32 %i.i, 65521
@@ -375,7 +375,7 @@ bb.e:                                             ; preds = %bb.e, %bb.d
   %i.bc = bitcast <16 x i8> %i.bb to <8 x i16>
   %i.bd = add <8 x i16> %i.ag, %i.bc              ; 2 uses
   %.not.i = icmp eq ptr %i.aj, %i.aa
-  br i1 %.not.i, label %adler32_sse2_chunk.exit, label %bb.e, !llvm.loop !23
+  br i1 %.not.i, label %adler32_sse2_chunk.exit, label %bb.e, !llvm.loop !22
 
 adler32_sse2_chunk.exit:                          ; preds = %bb.e
   %i.be = trunc nuw nsw i64 %i.z to i32
@@ -402,7 +402,7 @@ adler32_sse2_chunk.exit:                          ; preds = %bb.e
   %.not35 = icmp eq ptr %i.aa, %i.v
   %i.bz = extractelement <2 x i32> %i.by, i64 0   ; 2 uses
   %i.ca = extractelement <2 x i32> %i.by, i64 1   ; 2 uses
-  br i1 %.not35, label %._crit_edge, label %bb.d, !llvm.loop !24
+  br i1 %.not35, label %._crit_edge, label %bb.d, !llvm.loop !23
 
 ._crit_edge:                                      ; preds = %adler32_sse2_chunk.exit, %bb.c
   %.260.lcssa = phi i32 [ %.159, %bb.c ], [ %i.bz, %adler32_sse2_chunk.exit ] ; 3 uses
@@ -431,7 +431,7 @@ adler32_sse2_chunk.exit:                          ; preds = %bb.e
   %i.ch = add i32 %i.cg, %.357.prol               ; 3 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.preheader.prol.loopexit, label %.preheader.prol, !llvm.loop !25
+  br i1 %prol.iter.cmp.not, label %.preheader.prol.loopexit, label %.preheader.prol, !llvm.loop !24
 
 .preheader.prol.loopexit:                         ; preds = %.preheader.prol, %.preheader.preheader
   %.lcssa122.unr = phi i32 [ poison, %.preheader.preheader ], [ %i.cg, %.preheader.prol ]
@@ -488,7 +488,7 @@ adler32_sse2_chunk.exit:                          ; preds = %bb.e
   %i.dw = add i32 %i.dr, %i.dv                    ; 3 uses
   %i.dx = add i32 %i.dw, %i.ds                    ; 2 uses
   %.not37.7 = icmp eq ptr %i.dt, %i.c
-  br i1 %.not37.7, label %.unr-lcssa, label %.preheader, !llvm.loop !26
+  br i1 %.not37.7, label %.unr-lcssa, label %.preheader, !llvm.loop !25
 
 .unr-lcssa:                                       ; preds = %.preheader, %.preheader.prol.loopexit
   %.lcssa122 = phi i32 [ %.lcssa122.unr, %.preheader.prol.loopexit ], [ %i.dw, %.preheader ]
@@ -548,18 +548,17 @@ attributes #6 = { nounwind }
 !11 = !{!"llvm.loop.mustprogress"}
 !12 = !{!"llvm.loop.unroll.disable"}
 !13 = !{i64 1779891027226423681}
-!14 = distinct !{null, ptr @adler32_avx2, ptr @adler32_sse2}
-!15 = !{i64 6648214607219939548}
+!14 = !{i64 6648214607219939548}
+!15 = distinct !{!15, !11}
 !16 = distinct !{!16, !11}
 !17 = distinct !{!17, !11}
-!18 = distinct !{!18, !11}
-!19 = distinct !{!19, !12}
-!20 = distinct !{!20, !11}
-!21 = !{i64 -1135216414501361702}
+!18 = distinct !{!18, !12}
+!19 = distinct !{!19, !11}
+!20 = !{i64 -1135216414501361702}
+!21 = distinct !{!21, !11}
 !22 = distinct !{!22, !11}
 !23 = distinct !{!23, !11}
-!24 = distinct !{!24, !11}
-!25 = distinct !{!25, !12}
-!26 = distinct !{!26, !11}
-!27 = !{i64 -6068486075058190541}
+!24 = distinct !{!24, !12}
+!25 = distinct !{!25, !11}
+!26 = !{i64 -6068486075058190541}
 end_hunk_0

@@ -8,22 +8,22 @@ target triple = "x86_64-pc-linux-gnu"
 @g_CrcTable = dso_local global [2048 x i32] zeroinitializer, align 16, !guid !8
 
 ; Function Attrs: nounwind uwtable
-define dso_local i32 @CrcUpdate(i32 noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #0 !guid !10 {
+define dso_local i32 @CrcUpdate(i32 noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #0 !guid !9 {
 bb.a:
-  %i.a = tail call i32 @CrcUpdateT4(i32 noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef nonnull @g_CrcTable) #3, !callees !9
+  %i.a = tail call i32 @CrcUpdateT4(i32 noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef nonnull @g_CrcTable) #3
   ret i32 %i.a
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local i32 @CrcCalc(ptr noundef %0, i64 noundef %1) local_unnamed_addr #0 !guid !11 {
+define dso_local i32 @CrcCalc(ptr noundef %0, i64 noundef %1) local_unnamed_addr #0 !guid !10 {
 bb.a:
-  %i.a = tail call i32 @CrcUpdateT4(i32 noundef -1, ptr noundef %0, i64 noundef %1, ptr noundef nonnull @g_CrcTable) #3, !callees !9
+  %i.a = tail call i32 @CrcUpdateT4(i32 noundef -1, ptr noundef %0, i64 noundef %1, ptr noundef nonnull @g_CrcTable) #3
   %i.b = xor i32 %i.a, -1
   ret i32 %i.b
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local void @CrcGenerateTable() local_unnamed_addr #1 !guid !14 {
+define dso_local void @CrcGenerateTable() local_unnamed_addr #1 !guid !13 {
 vector.ph:
   br label %vector.body
 
@@ -72,7 +72,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %vec.ind.next = add <4 x i32> %vec.ind, splat (i32 4)
   %i.am = icmp eq i64 %index.next, 256
-  br i1 %i.am, label %.lr.ph, label %vector.body, !llvm.loop !12
+  br i1 %i.am, label %.lr.ph, label %vector.body, !llvm.loop !11
 
 .lr.ph:                                           ; preds = %vector.body, %.lr.ph
   %indvars.iv24 = phi i64 [ %indvars.iv.next25.1, %.lr.ph ], [ 256, %vector.body ] ; 3 uses
@@ -99,7 +99,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store i32 %i.bf, ptr %i.ax, align 4, !tbaa !7
   %indvars.iv.next25.1 = add nuw nsw i64 %indvars.iv24, 2 ; 2 uses
   %exitcond27.not.1 = icmp eq i64 %indvars.iv.next25.1, 2048
-  br i1 %exitcond27.not.1, label %._crit_edge, label %.lr.ph, !llvm.loop !13
+  br i1 %exitcond27.not.1, label %._crit_edge, label %.lr.ph, !llvm.loop !12
 
 ._crit_edge:                                      ; preds = %.lr.ph
   ret void
@@ -125,13 +125,12 @@ attributes #3 = { nounwind }
 !6 = !{!"int", !5, i64 0}
 !7 = !{!6, !6, i64 0}
 !8 = !{i64 2188222711637866100}
-!9 = !{ptr @CrcUpdateT4}
-!10 = !{i64 -6714572467727795870}
-!11 = !{i64 -5969851744002633635}
-!12 = distinct !{!12, !15, !16, !17}
-!13 = distinct !{!13, !15}
-!14 = !{i64 8839945602258503974}
-!15 = !{!"llvm.loop.mustprogress"}
-!16 = !{!"llvm.loop.isvectorized", i32 1}
-!17 = !{!"llvm.loop.unroll.runtime.disable"}
+!9 = !{i64 -6714572467727795870}
+!10 = !{i64 -5969851744002633635}
+!11 = distinct !{!11, !14, !15, !16}
+!12 = distinct !{!12, !14}
+!13 = !{i64 8839945602258503974}
+!14 = !{!"llvm.loop.mustprogress"}
+!15 = !{!"llvm.loop.isvectorized", i32 1}
+!16 = !{!"llvm.loop.unroll.runtime.disable"}
 end_hunk_0

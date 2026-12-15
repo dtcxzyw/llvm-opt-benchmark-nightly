@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %.lr.ph
   br label %.thread
 
 bb.g:                                             ; preds = %.lr.ph
-  %i.g = call i32 %2(ptr noundef nonnull %5, ptr noundef %1) #9, !callees !34
+  %i.g = call i32 %2(ptr noundef nonnull %5, ptr noundef %1) #9
   %.not11 = icmp eq i32 %i.g, 0
   br i1 %.not11, label %.thread, label %bb.h
 
@@ -487,8 +487,8 @@ bb.b:                                             ; preds = %bb.a
 
 .preheader:                                       ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 3 uses
-  %i.f = load i64, ptr %i.a, align 8, !tbaa !36
-  %i.g = load ptr, ptr %i.e, align 8, !tbaa !37
+  %i.f = load i64, ptr %i.a, align 8, !tbaa !35
+  %i.g = load ptr, ptr %i.e, align 8, !tbaa !36
   %i.h = tail call i64 @llvm.umin.i64(i64 %i.f, i64 2147483647)
   %i.i = trunc nuw nsw i64 %i.h to i32
   %i.j = tail call i32 @BIO_read(ptr noundef %0, ptr noundef %i.g, i32 noundef %i.i) #9 ; 2 uses
@@ -508,7 +508,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %.lr.ph
   %i.o = zext nneg i32 %i.m to i64
   %i.p = add i64 %.02749, %i.o                    ; 6 uses
-  %i.q = load i64, ptr %i.a, align 8, !tbaa !36   ; 4 uses
+  %i.q = load i64, ptr %i.a, align 8, !tbaa !35   ; 4 uses
   %i.r = icmp ult i64 %i.p, %i.q
   br i1 %i.r, label %bb.f, label %bb.d
 
@@ -523,13 +523,13 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.v, label %d2i_PKCS12.exit, label %._crit_edge53
 
 ._crit_edge53:                                    ; preds = %bb.e
-  %.pre = load i64, ptr %i.a, align 8, !tbaa !36
+  %.pre = load i64, ptr %i.a, align 8, !tbaa !35
   br label %bb.f
 
 bb.f:                                             ; preds = %._crit_edge53, %bb.c
   %i.w = phi i64 [ %.pre, %._crit_edge53 ], [ %i.q, %bb.c ]
   %i.x = sub i64 %i.w, %i.p
-  %i.y = load ptr, ptr %i.e, align 8, !tbaa !37
+  %i.y = load ptr, ptr %i.e, align 8, !tbaa !36
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 %i.p
   %i.aa = tail call i64 @llvm.umin.i64(i64 %i.x, i64 2147483647)
   %i.ab = trunc nuw nsw i64 %i.aa to i32
@@ -539,7 +539,7 @@ bb.f:                                             ; preds = %._crit_edge53, %bb.
 
 .thread:                                          ; preds = %.lr.ph, %._crit_edge
   %.02748 = phi i64 [ %i.p, %._crit_edge ], [ %.02749, %.lr.ph ] ; 2 uses
-  %i.ae = load ptr, ptr %i.e, align 8, !tbaa !37
+  %i.ae = load ptr, ptr %i.e, align 8, !tbaa !36
   %i.af = tail call ptr @OPENSSL_zalloc(i64 noundef 16) #9 ; 7 uses
   %.not.i = icmp eq ptr %i.af, null
   br i1 %.not.i, label %d2i_PKCS12.exit, label %bb.g
@@ -719,7 +719,7 @@ bb.a:
   br i1 %.not, label %.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.a = load ptr, ptr %4, align 8, !tbaa !39     ; 2 uses
+  %i.a = load ptr, ptr %4, align 8, !tbaa !38     ; 2 uses
   %.not44.not = icmp eq ptr %i.a, null
   br i1 %.not44.not, label %.thread, label %bb.c
 
@@ -776,13 +776,13 @@ bb.g:                                             ; preds = %.lr.ph
   call void @ERR_clear_error() #9
   %.0 = add i64 %.055, -1                         ; 2 uses
   %i.p = icmp ult i64 %.0, %i.h
-  br i1 %i.p, label %.lr.ph, label %.loopexit, !llvm.loop !38
+  br i1 %i.p, label %.lr.ph, label %.loopexit, !llvm.loop !37
 
 .loopexit:                                        ; preds = %bb.g, %.thread52, %bb.f
   br i1 %.not, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %.loopexit
-  store ptr %.1, ptr %4, align 8, !tbaa !39
+  store ptr %.1, ptr %4, align 8, !tbaa !38
   br label %bb.j
 
 bb.i:                                             ; preds = %.loopexit
@@ -1185,7 +1185,7 @@ bb.e:                                             ; preds = %.lr.ph
   %i.d = add nuw i64 %.021, 1                     ; 2 uses
   %i.e = call i64 @OPENSSL_sk_num(ptr noundef %2) #9
   %.not19 = icmp ult i64 %i.d, %i.e
-  br i1 %.not19, label %.lr.ph, label %.critedge, !llvm.loop !40
+  br i1 %.not19, label %.lr.ph, label %.critedge, !llvm.loop !39
 
 .lr.ph:                                           ; preds = %bb.d, %bb.e
   %.021 = phi i64 [ %i.d, %bb.e ], [ 0, %bb.d ]   ; 2 uses
@@ -1444,7 +1444,7 @@ bb.k:                                             ; preds = %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   %i.n = call i64 @CBS_len(ptr noundef nonnull %10) #9
   %.not24 = icmp eq i64 %i.n, 0
-  br i1 %.not24, label %.critedge36, label %.lr.ph, !llvm.loop !41
+  br i1 %.not24, label %.critedge36, label %.lr.ph, !llvm.loop !40
 
 .critedge36:                                      ; preds = %bb.k, %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #9
@@ -1847,7 +1847,7 @@ bb.m:                                             ; preds = %bb.l
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   %i.s = call i64 @CBS_len(ptr noundef nonnull %6) #9
   %.not24 = icmp eq i64 %i.s, 0
-  br i1 %.not24, label %._crit_edge, label %.lr.ph, !llvm.loop !42
+  br i1 %.not24, label %._crit_edge, label %.lr.ph, !llvm.loop !41
 
 ._crit_edge:                                      ; preds = %bb.m, %.preheader
   %i.t = call i32 @CBB_finish(ptr noundef nonnull %7, ptr noundef nonnull %1, ptr noundef nonnull %2) #9
@@ -2146,13 +2146,12 @@ attributes #11 = { noreturn nounwind }
 !31 = !{!30, !30, i64 0}
 !32 = !{!4, !4, i64 0}
 !33 = distinct !{!33, !24}
-!34 = !{ptr @PKCS12_handle_content_info, ptr @PKCS12_handle_safe_bag}
-!35 = !{!"buf_mem_st", !11, i64 0, !9, i64 8, !11, i64 16}
-!36 = !{!35, !11, i64 0}
-!37 = !{!35, !9, i64 8}
-!38 = distinct !{!38, !24}
-!39 = !{!17, !17, i64 0}
+!34 = !{!"buf_mem_st", !11, i64 0, !9, i64 8, !11, i64 16}
+!35 = !{!34, !11, i64 0}
+!36 = !{!34, !9, i64 8}
+!37 = distinct !{!37, !24}
+!38 = !{!17, !17, i64 0}
+!39 = distinct !{!39, !24}
 !40 = distinct !{!40, !24}
 !41 = distinct !{!41, !24}
-!42 = distinct !{!42, !24}
 end_hunk_2

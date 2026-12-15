@@ -204,7 +204,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #23
   %i.c = tail call noundef double @_ZNK4llvm7APFloat15convertToDoubleEv(ptr noundef nonnull align 8 dereferenceable(24) %1) #23
-  %i.d = tail call noundef double %2(double noundef %i.c) #23, !callees !1876
+  %i.d = tail call noundef double %2(double noundef %i.c) #23
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   call void @_ZN4llvm6detail9IEEEFloatC1Ed(ptr noundef nonnull align 8 dereferenceable(24) %5, double noundef %i.d) #23
   call void @_ZN4llvm7APFloat7StorageC1ENS_6detail9IEEEFloatERKNS_12fltSemanticsE(ptr noundef nonnull align 8 dereferenceable(24) %6, ptr nofree noundef nonnull align 8 dereferenceable(24) %5, ptr noundef nonnull align 4 dereferenceable(29) @_ZN4llvm11APFloatBase13semIEEEdoubleE) #23
@@ -220,7 +220,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #23
   %i.f = tail call noundef float @_ZNK4llvm7APFloat14convertToFloatEv(ptr noundef nonnull align 8 dereferenceable(24) %1) #23
-  %i.g = tail call noundef float %3(float noundef %i.f) #23, !callees !1877
+  %i.g = tail call noundef float %3(float noundef %i.f) #23
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @_ZN4llvm6detail9IEEEFloatC1Ef(ptr noundef nonnull align 8 dereferenceable(24) %4, float noundef %i.g) #23
   call void @_ZN4llvm7APFloat7StorageC1ENS_6detail9IEEEFloatERKNS_12fltSemanticsE(ptr noundef nonnull align 8 dereferenceable(24) %7, ptr nofree noundef nonnull align 8 dereferenceable(24) %4, ptr noundef nonnull align 4 dereferenceable(29) @_ZN4llvm11APFloatBase13semIEEEsingleE) #23
@@ -414,12 +414,12 @@ bb.a:
   %i.b = load i32, ptr %i.a, align 8, !tbaa !165  ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #23
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 4 uses
-  store i32 %i.b, ptr %i.c, align 8, !tbaa !165, !alias.scope !1881
+  store i32 %i.b, ptr %i.c, align 8, !tbaa !165, !alias.scope !1879
   %i.d = icmp ult i32 %i.b, 65
   br i1 %i.d, label %_ZN4llvm5APInt7getZeroEj.exit, label %bb.c
 
 _ZN4llvm5APInt7getZeroEj.exit:                    ; preds = %bb.a
-  store i64 0, ptr %3, align 8, !tbaa !93, !alias.scope !1881
+  store i64 0, ptr %3, align 8, !tbaa !93, !alias.scope !1879
   %i.e = icmp eq i32 %i.b, 1
   br i1 %i.e, label %.thread, label %bb.b
 
@@ -767,7 +767,7 @@ _ZN4llvm5APIntD2Ev.exit23:                        ; preds = %_ZN4llvm5APIntD2Ev.
 
 bb.ac:                                            ; preds = %.split5, %_ZNK4llvm5APInt6isZeroEv.exit21
   %i.dk = call noundef nonnull align 8 dereferenceable(12) ptr @_ZN4llvm5APIntmLERKS0_(ptr noundef nonnull align 8 dereferenceable(12) %7, ptr noundef nonnull align 8 dereferenceable(12) %7) #23 ; 0 uses
-  br label %_ZN4llvm5APIntC2ERKS0_.exit18, !llvm.loop !1880
+  br label %_ZN4llvm5APIntC2ERKS0_.exit18, !llvm.loop !1878
 
 bb.ad:                                            ; preds = %_ZN4llvm5APIntD2Ev.exit23, %bb.k, %bb.i, %bb.h, %bb.g, %bb.d
   %.pr = load i32, ptr %i.p, align 8, !tbaa !165
@@ -1139,7 +1139,7 @@ bb.b:                                             ; preds = %bb.a
   call void @_ZN4llvm6detail9IEEEFloatD1Ev(ptr noundef nonnull align 8 dead_on_return(21) dereferenceable(24) %5) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
   call void @_ZN4llvm7APFloat7StorageC1ERKS1_(ptr noundef nonnull align 8 dereferenceable(24) %6, ptr noundef nonnull align 8 dereferenceable(24) %1) #23
-  %i.c = load ptr, ptr %6, align 8, !tbaa !93, !alias.scope !1886
+  %i.c = load ptr, ptr %6, align 8, !tbaa !93, !alias.scope !1884
   %.not.i.i = icmp eq ptr %i.c, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE
   br i1 %.not.i.i, label %bb.d, label %bb.c
 
@@ -1197,7 +1197,7 @@ bb.g:                                             ; preds = %bb.a
   call void @_ZN4llvm6detail9IEEEFloatD1Ev(ptr noundef nonnull align 8 dead_on_return(21) dereferenceable(24) %3) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
   call void @_ZN4llvm7APFloat7StorageC1ERKS1_(ptr noundef nonnull align 8 dereferenceable(24) %9, ptr noundef nonnull align 8 dereferenceable(24) %1) #23
-  %i.o = load ptr, ptr %9, align 8, !tbaa !93, !alias.scope !1887
+  %i.o = load ptr, ptr %9, align 8, !tbaa !93, !alias.scope !1885
   %.not.i.i6 = icmp eq ptr %i.o, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE
   br i1 %.not.i.i6, label %bb.i, label %bb.h
 
@@ -1385,7 +1385,7 @@ bb.f:                                             ; preds = %_ZN4llvm7APFloatC2E
   call void @_ZN4llvm6detail9IEEEFloatD1Ev(ptr noundef nonnull align 8 dead_on_return(21) dereferenceable(24) %3) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
   call void @_ZN4llvm7APFloat7StorageC1ERKS1_(ptr noundef nonnull align 8 dereferenceable(24) %5, ptr noundef nonnull align 8 dereferenceable(24) %4) #23
-  %i.l = load ptr, ptr %5, align 8, !tbaa !93, !alias.scope !1892
+  %i.l = load ptr, ptr %5, align 8, !tbaa !93, !alias.scope !1890
   %.not.i.i6 = icmp eq ptr %i.l, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE
   br i1 %.not.i.i6, label %bb.h, label %bb.g
 
@@ -1418,7 +1418,7 @@ bb.i:                                             ; preds = %_ZN4llvm7APFloatC2E
   call void @_ZN4llvm6detail9IEEEFloatD1Ev(ptr noundef nonnull align 8 dead_on_return(21) dereferenceable(24) %2) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
   call void @_ZN4llvm7APFloat7StorageC1ERKS1_(ptr noundef nonnull align 8 dereferenceable(24) %7, ptr noundef nonnull align 8 dereferenceable(24) %4) #23
-  %i.r = load ptr, ptr %7, align 8, !tbaa !93, !alias.scope !1893
+  %i.r = load ptr, ptr %7, align 8, !tbaa !93, !alias.scope !1891
   %.not.i.i7 = icmp eq ptr %i.r, @_ZN4llvm11APFloatBase18semPPCDoubleDoubleE
   br i1 %.not.i.i7, label %bb.k, label %bb.j
 
@@ -1821,22 +1821,20 @@ begin_hunk_1_@llvm.umin.i32
 !1873 = distinct !{!1873, i1 true, !"_ZZN4mlir4math10CopySignOp4foldENS0_24CopySignOpGenericAdaptorIN4llvm8ArrayRefINS_9AttributeEEEEEENK3$_0clERKNS3_7APFloatESB_"}
 !1874 = distinct !{!1874, !1873, !"_ZZN4mlir4math10CopySignOp4foldENS0_24CopySignOpGenericAdaptorIN4llvm8ArrayRefINS_9AttributeEEEEEENK3$_0clERKNS3_7APFloatESB_: argument 0"}
 !1875 = !{!1874}
-!1876 = !{ptr @cos, ptr @sin}
-!1877 = !{ptr @cosf, ptr @sinf}
-!1878 = distinct !{!1878, i1 true, !"_ZN4llvm5APInt7getZeroEj"}
-!1879 = distinct !{!1879, !1878, !"_ZN4llvm5APInt7getZeroEj: argument 0"}
-!1880 = distinct !{!1880, !108}
-!1881 = !{!1879}
+!1876 = distinct !{!1876, i1 true, !"_ZN4llvm5APInt7getZeroEj"}
+!1877 = distinct !{!1877, !1876, !"_ZN4llvm5APInt7getZeroEj: argument 0"}
+!1878 = distinct !{!1878, !108}
+!1879 = !{!1877}
+!1880 = distinct !{!1880, i1 true, !"_ZNK4llvm7APFloatplERKS0_"}
+!1881 = distinct !{!1881, !1880, !"_ZNK4llvm7APFloatplERKS0_: argument 0"}
 !1882 = distinct !{!1882, i1 true, !"_ZNK4llvm7APFloatplERKS0_"}
 !1883 = distinct !{!1883, !1882, !"_ZNK4llvm7APFloatplERKS0_: argument 0"}
-!1884 = distinct !{!1884, i1 true, !"_ZNK4llvm7APFloatplERKS0_"}
-!1885 = distinct !{!1885, !1884, !"_ZNK4llvm7APFloatplERKS0_: argument 0"}
-!1886 = !{!1883}
-!1887 = !{!1885}
+!1884 = !{!1881}
+!1885 = !{!1883}
+!1886 = distinct !{!1886, i1 true, !"_ZNK4llvm7APFloatdvERKS0_"}
+!1887 = distinct !{!1887, !1886, !"_ZNK4llvm7APFloatdvERKS0_: argument 0"}
 !1888 = distinct !{!1888, i1 true, !"_ZNK4llvm7APFloatdvERKS0_"}
 !1889 = distinct !{!1889, !1888, !"_ZNK4llvm7APFloatdvERKS0_: argument 0"}
-!1890 = distinct !{!1890, i1 true, !"_ZNK4llvm7APFloatdvERKS0_"}
-!1891 = distinct !{!1891, !1890, !"_ZNK4llvm7APFloatdvERKS0_: argument 0"}
-!1892 = !{!1889}
-!1893 = !{!1891}
+!1890 = !{!1887}
+!1891 = !{!1889}
 end_hunk_1

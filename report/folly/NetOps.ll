@@ -78,7 +78,7 @@ declare i32 @connect(i32 noundef, ptr noundef, i32 noundef) local_unnamed_addr #
 ; Function Attrs: mustprogress nounwind uwtable
 define noundef i32 @_ZN5folly6netops11getpeernameENS_13NetworkSocketEP8sockaddrPj(i32 %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #3 {
 bb.a:
-  %i.a = tail call noundef i32 @getpeername(i32 noundef %0, ptr noundef %1, ptr noundef %2) #11, !callees !14, !inline_history !0
+  %i.a = tail call noundef i32 @getpeername(i32 noundef %0, ptr noundef %1, ptr noundef %2) #11, !inline_history !0
   ret i32 %i.a
 }
 
@@ -88,7 +88,7 @@ declare i32 @getpeername(i32 noundef, ptr noundef, ptr noundef) local_unnamed_ad
 ; Function Attrs: mustprogress nounwind uwtable
 define noundef i32 @_ZN5folly6netops11getsocknameENS_13NetworkSocketEP8sockaddrPj(i32 %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #3 {
 bb.a:
-  %i.a = tail call noundef i32 @getsockname(i32 noundef %0, ptr noundef %1, ptr noundef %2) #11, !callees !14, !inline_history !0
+  %i.a = tail call noundef i32 @getsockname(i32 noundef %0, ptr noundef %1, ptr noundef %2) #11, !inline_history !0
   ret i32 %i.a
 }
 
@@ -109,7 +109,7 @@ declare i32 @getsockopt(i32 noundef, i32 noundef, i32 noundef, ptr noundef, ptr 
 define noundef range(i32 0, 2) i32 @_ZN5folly6netops9inet_atonEPKcP7in_addr(ptr noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %1) local_unnamed_addr #3 {
 bb.a:
   %i.a = tail call i32 @inet_addr(ptr noundef %0) #11 ; 2 uses
-  store i32 %i.a, ptr %1, align 4, !tbaa !26
+  store i32 %i.a, ptr %1, align 4, !tbaa !24
   %i.b = icmp ne i32 %i.a, -1
   %i.c = zext i1 %i.b to i32
   ret i32 %i.c
@@ -121,7 +121,7 @@ declare i32 @inet_addr(ptr noundef) local_unnamed_addr #4
 ; Function Attrs: mustprogress nounwind uwtable
 define noundef i32 @_ZN5folly6netops6listenENS_13NetworkSocketEi(i32 %0, i32 noundef %1) local_unnamed_addr #3 {
 bb.a:
-  %i.a = tail call noundef i32 @listen(i32 noundef %0, i32 noundef %1) #11, !callees !15, !inline_history !1
+  %i.a = tail call noundef i32 @listen(i32 noundef %0, i32 noundef %1) #11, !inline_history !1
   ret i32 %i.a
 }
 
@@ -222,7 +222,7 @@ declare i32 @setsockopt(i32 noundef, i32 noundef, i32 noundef, ptr noundef, i32 
 ; Function Attrs: mustprogress nounwind uwtable
 define noundef i32 @_ZN5folly6netops8shutdownENS_13NetworkSocketEi(i32 %0, i32 noundef %1) local_unnamed_addr #3 {
 bb.a:
-  %i.a = tail call noundef i32 @shutdown(i32 noundef %0, i32 noundef %1) #11, !callees !15, !inline_history !1
+  %i.a = tail call noundef i32 @shutdown(i32 noundef %0, i32 noundef %1) #11, !inline_history !1
   ret i32 %i.a
 }
 
@@ -249,8 +249,8 @@ bb.a:
   br i1 %i.c, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = load <2 x i32>, ptr %i.a, align 8, !tbaa !27
-  store <2 x i32> %i.d, ptr %3, align 4, !tbaa !27
+  %i.d = load <2 x i32>, ptr %i.a, align 8, !tbaa !25
+  store <2 x i32> %i.d, ptr %3, align 4, !tbaa !25
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -307,10 +307,10 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_ZN5folly6netops9Msgheader7setNameEP16sockaddr_storagem(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(56) initializes((0, 12)) %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #7 align 2 {
 bb.a:
-  store ptr %1, ptr %0, align 8, !tbaa !28
+  store ptr %1, ptr %0, align 8, !tbaa !26
   %i.a = trunc i64 %2 to i32
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 %i.a, ptr %i.b, align 8, !tbaa !29
+  store i32 %i.a, ptr %i.b, align 8, !tbaa !27
   ret void
 }
 
@@ -318,9 +318,9 @@ bb.a:
 define void @_ZN5folly6netops9Msgheader9setIovecsEPK5iovecm(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(56) initializes((16, 32)) %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #7 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %1, ptr %i.a, align 8, !tbaa !30
+  store ptr %1, ptr %i.a, align 8, !tbaa !28
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 %2, ptr %i.b, align 8, !tbaa !31
+  store i64 %2, ptr %i.b, align 8, !tbaa !29
   ret void
 }
 
@@ -328,7 +328,7 @@ bb.a:
 define void @_ZN5folly6netops9Msgheader10setCmsgPtrEPc(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(56) initializes((32, 40)) %0, ptr noundef %1) local_unnamed_addr #7 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store ptr %1, ptr %i.a, align 8, !tbaa !32
+  store ptr %1, ptr %i.a, align 8, !tbaa !30
   ret void
 }
 
@@ -336,7 +336,7 @@ bb.a:
 define void @_ZN5folly6netops9Msgheader10setCmsgLenEm(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(56) initializes((40, 48)) %0, i64 noundef %1) local_unnamed_addr #7 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i64 %1, ptr %i.a, align 8, !tbaa !21
+  store i64 %1, ptr %i.a, align 8, !tbaa !19
   ret void
 }
 
@@ -344,7 +344,7 @@ bb.a:
 define void @_ZN5folly6netops9Msgheader8setFlagsEi(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(56) initializes((48, 52)) %0, i32 noundef %1) local_unnamed_addr #7 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i32 %1, ptr %i.a, align 8, !tbaa !33
+  store i32 %1, ptr %i.a, align 8, !tbaa !31
   ret void
 }
 
@@ -355,9 +355,9 @@ bb.a:
   %i.b = and i64 %i.a, -8
   %i.c = add i64 %i.b, 16
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !21
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !19
   %i.f = add i64 %i.c, %i.e
-  store i64 %i.f, ptr %i.d, align 8, !tbaa !21
+  store i64 %i.f, ptr %i.d, align 8, !tbaa !19
   ret void
 }
 
@@ -368,7 +368,7 @@ bb.a:
   br i1 %.not, label %bb.e, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.a = load i64, ptr %1, align 8, !tbaa !22     ; 4 uses
+  %i.a = load i64, ptr %1, align 8, !tbaa !20     ; 4 uses
   %i.b = icmp ult i64 %i.a, 16
   br i1 %i.b, label %_ZN5folly6netops9Msgheader11cmsgNextHrdEP7cmsghdr.exit, label %bb.c
 
@@ -377,9 +377,9 @@ bb.c:                                             ; preds = %bb.b
   %i.d = and i64 %i.c, 7
   %i.e = or disjoint i64 %i.d, 16                 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !23
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !21
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.i = load i64, ptr %i.h, align 8, !tbaa !24
+  %i.i = load i64, ptr %i.h, align 8, !tbaa !22
   %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.i
   %i.k = ptrtoint ptr %i.j to i64
   %i.l = ptrtoint ptr %1 to i64
@@ -398,7 +398,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.a
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.u = load i64, ptr %i.t, align 8, !tbaa !21
+  %i.u = load i64, ptr %i.t, align 8, !tbaa !19
   %i.v = icmp ugt i64 %i.u, 15
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.x = load ptr, ptr %i.w, align 8
@@ -413,7 +413,7 @@ _ZN5folly6netops9Msgheader11cmsgNextHrdEP7cmsghdr.exit: ; preds = %bb.d, %bb.c, 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define noundef ptr @_ZN5folly6netops9Msgheader11cmsgNextHrdEP7cmsghdr(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(56) %0, ptr noundef %1) local_unnamed_addr #9 align 2 {
 bb.a:
-  %i.a = load i64, ptr %1, align 8, !tbaa !22     ; 4 uses
+  %i.a = load i64, ptr %1, align 8, !tbaa !20     ; 4 uses
   %i.b = icmp ult i64 %i.a, 16
   br i1 %i.b, label %__cmsg_nxthdr.exit, label %bb.b
 
@@ -422,9 +422,9 @@ bb.b:                                             ; preds = %bb.a
   %i.d = and i64 %i.c, 7
   %i.e = or disjoint i64 %i.d, 16                 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !23
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !21
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.i = load i64, ptr %i.h, align 8, !tbaa !24
+  %i.i = load i64, ptr %i.h, align 8, !tbaa !22
   %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.i
   %i.k = ptrtoint ptr %i.j to i64
   %i.l = ptrtoint ptr %1 to i64
@@ -450,7 +450,7 @@ __cmsg_nxthdr.exit:                               ; preds = %bb.a, %bb.b, %bb.c
 define noundef ptr @_ZN5folly6netops9Msgheader12cmsgFirstHrdEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(56) %0) local_unnamed_addr #9 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !21
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !19
   %i.c = icmp ugt i64 %i.b, 15
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.e = load ptr, ptr %i.d, align 8
@@ -496,24 +496,22 @@ attributes #12 = { noreturn nounwind }
 !11 = !{!"int", !10, i64 0}
 !12 = !{!"__libc_errno", !11, i64 0}
 !13 = !{!12, !11, i64 0}
-!14 = !{ptr @getpeername, ptr @getsockname}
-!15 = !{ptr @listen, ptr @shutdown}
-!16 = !{!"any pointer", !10, i64 0}
-!17 = !{!"p1 _ZTS5iovec", !16, i64 0}
-!18 = !{!"long", !10, i64 0}
-!19 = !{!"_ZTS6msghdr", !16, i64 0, !11, i64 8, !17, i64 16, !18, i64 24, !16, i64 32, !18, i64 40, !11, i64 48}
-!20 = !{!"_ZTSN5folly6netops9MsgheaderE", !19, i64 0}
-!21 = !{!20, !18, i64 40}
-!22 = !{!18, !18, i64 0}
-!23 = !{!19, !16, i64 32}
-!24 = !{!19, !18, i64 40}
-!25 = !{!"_ZTS7in_addr", !11, i64 0}
-!26 = !{!25, !11, i64 0}
-!27 = !{!11, !11, i64 0}
-!28 = !{!20, !16, i64 0}
-!29 = !{!20, !11, i64 8}
-!30 = !{!20, !17, i64 16}
-!31 = !{!20, !18, i64 24}
-!32 = !{!20, !16, i64 32}
-!33 = !{!20, !11, i64 48}
+!14 = !{!"any pointer", !10, i64 0}
+!15 = !{!"p1 _ZTS5iovec", !14, i64 0}
+!16 = !{!"long", !10, i64 0}
+!17 = !{!"_ZTS6msghdr", !14, i64 0, !11, i64 8, !15, i64 16, !16, i64 24, !14, i64 32, !16, i64 40, !11, i64 48}
+!18 = !{!"_ZTSN5folly6netops9MsgheaderE", !17, i64 0}
+!19 = !{!18, !16, i64 40}
+!20 = !{!16, !16, i64 0}
+!21 = !{!17, !14, i64 32}
+!22 = !{!17, !16, i64 40}
+!23 = !{!"_ZTS7in_addr", !11, i64 0}
+!24 = !{!23, !11, i64 0}
+!25 = !{!11, !11, i64 0}
+!26 = !{!18, !14, i64 0}
+!27 = !{!18, !11, i64 8}
+!28 = !{!18, !15, i64 16}
+!29 = !{!18, !16, i64 24}
+!30 = !{!18, !14, i64 32}
+!31 = !{!18, !11, i64 48}
 end_hunk_0

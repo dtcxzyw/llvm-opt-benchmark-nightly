@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.d, label %.critedge, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.e = tail call ptr %3() #5, !callees !18      ; 4 uses
+  %i.e = tail call ptr %3() #5                    ; 4 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.g = load i32, ptr %i.f, align 8              ; 5 uses
   %i.h = tail call zeroext i1 @RelationInvalidatesSnapshotsOnly(i32 noundef %i.g) #5
@@ -597,7 +597,7 @@ bb.c:                                             ; preds = %bb.b
   %indvars.iv.next.i = add nsw i64 %indvars.iv.i, 1 ; 2 uses
   %lftr.wideiv.i = trunc i64 %indvars.iv.next.i to i32
   %exitcond.not.i = icmp eq i32 %i.d, %lftr.wideiv.i
-  br i1 %exitcond.not.i, label %.critedge18.i, label %bb.b, !llvm.loop !19
+  br i1 %exitcond.not.i, label %.critedge18.i, label %bb.b, !llvm.loop !18
 
 .critedge18.i:                                    ; preds = %.critedge.i, %bb.a
   %i.n = load i32, ptr @InvalMessageArrays.3, align 8 ; 2 uses
@@ -760,7 +760,7 @@ bb.c:                                             ; preds = %bb.b
   %indvars.iv.next.i.i = add nsw i64 %indvars.iv.i.i, 1 ; 2 uses
   %lftr.wideiv.i.i = trunc i64 %indvars.iv.next.i.i to i32
   %exitcond.not.i.i = icmp eq i32 %i.f, %lftr.wideiv.i.i
-  br i1 %exitcond.not.i.i, label %.critedge18.i.i, label %bb.b, !llvm.loop !20
+  br i1 %exitcond.not.i.i, label %.critedge18.i.i, label %bb.b, !llvm.loop !19
 
 .critedge18.i.i:                                  ; preds = %.critedge.i.i, %bb.a
   %i.p = load i32, ptr @InvalMessageArrays.3, align 8 ; 2 uses
@@ -899,7 +899,7 @@ bb.h:                                             ; preds = %bb.h, %bb.g
   %i.p = load i16, ptr %i.o, align 2              ; 2 uses
   %i.q = icmp sgt i16 %i.p, 0
   %i.r = zext nneg i16 %i.p to i64
-  br i1 %i.q, label %bb.h, label %bb.i, !llvm.loop !21
+  br i1 %i.q, label %bb.h, label %bb.i, !llvm.loop !20
 
 bb.i:                                             ; preds = %bb.h
   %i.s = getelementptr i8, ptr %i.n, i64 -22
@@ -1074,8 +1074,7 @@ attributes #6 = { cold nounwind }
 !15 = !{ptr @CallSyscacheCallbacks}
 !16 = !{ptr @CallRelSyncCallbacks}
 !17 = distinct !{!17, !8}
-!18 = !{ptr @PrepareInvalidationState, ptr @PrepareInplaceInvalidationState}
+!18 = distinct !{!18, !8}
 !19 = distinct !{!19, !8}
 !20 = distinct !{!20, !8}
-!21 = distinct !{!21, !8}
 end_hunk_0

@@ -202,7 +202,7 @@ bb.m:                                             ; preds = %bb.f, %bb.f
   %i.al = trunc nuw i64 %1 to i32
   store i32 %i.al, ptr %..sroa.sel, align 8, !tbaa !77
   store i32 8192, ptr %.104.sroa.sel, align 4, !tbaa !77
-  %i.am = call i32 %inflate64Init2.wrap_inflateinit2(ptr noundef nonnull %10, i32 noundef %.105) #13, !callees !108
+  %i.am = call i32 %inflate64Init2.wrap_inflateinit2(ptr noundef nonnull %10, i32 noundef %.105) #13
   %.not176 = icmp eq i32 %i.am, 0
   br i1 %.not176, label %.preheader, label %bb.n
 
@@ -215,7 +215,7 @@ bb.n:                                             ; preds = %bb.m
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.o, %.preheader
-  %i.an = call i32 %inflate64.inflate(ptr noundef nonnull %10, i32 noundef 0) #13, !callees !109 ; 2 uses
+  %i.an = call i32 %inflate64.inflate(ptr noundef nonnull %10, i32 noundef 0) #13 ; 2 uses
   %i.ao = icmp eq i32 %i.an, 0
   br i1 %i.ao, label %bb.o, label %bb.p
 
@@ -261,7 +261,7 @@ bb.u:                                             ; preds = %bb.s
 .loopexit:                                        ; preds = %bb.p, %bb.t, %bb.r
   %.1134 = phi i32 [ 0, %bb.r ], [ 14, %bb.t ], [ 0, %bb.p ]
   %.2132 = phi i32 [ 1, %bb.r ], [ 100, %bb.t ], [ %i.an, %bb.p ] ; 3 uses
-  %i.bb = call i32 %inflate64End.inflateEnd(ptr noundef nonnull %10) #13, !callees !110 ; 0 uses
+  %i.bb = call i32 %inflate64End.inflateEnd(ptr noundef nonnull %10) #13 ; 0 uses
   %i.bc = icmp eq i32 %.2132, 1
   %i.bd = icmp eq i32 %.2132, -5
   %i.be = or i1 %i.bc, %i.bd
@@ -278,14 +278,14 @@ bb.w:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #13
   %i.bf = getelementptr inbounds nuw i8, ptr %11, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.bf, i8 0, i64 72, i1 false)
-  store ptr %0, ptr %11, align 8, !tbaa !112
+  store ptr %0, ptr %11, align 8, !tbaa !109
   %i.bg = getelementptr inbounds nuw i8, ptr %11, i64 24 ; 2 uses
-  store ptr %i.a, ptr %i.bg, align 8, !tbaa !113
+  store ptr %i.a, ptr %i.bg, align 8, !tbaa !110
   %i.bh = trunc nuw i64 %1 to i32
   %i.bi = getelementptr inbounds nuw i8, ptr %11, i64 8
-  store i32 %i.bh, ptr %i.bi, align 8, !tbaa !114
+  store i32 %i.bh, ptr %i.bi, align 8, !tbaa !111
   %i.bj = getelementptr inbounds nuw i8, ptr %11, i64 32 ; 4 uses
-  store i32 8192, ptr %i.bj, align 8, !tbaa !115
+  store i32 8192, ptr %i.bj, align 8, !tbaa !112
   %i.bk = call i32 @BZ2_bzDecompressInit(ptr noundef nonnull %11, i32 noundef 0, i32 noundef 0) #13
   %.not172 = icmp eq i32 %i.bk, 0
   br i1 %.not172, label %.preheader27, label %bb.x
@@ -326,7 +326,7 @@ bb.y:                                             ; preds = %.preheader27
 bb.z:                                             ; preds = %bb.y
   %i.by = sub nsw i64 8192, %i.br
   %i.bz = call i64 @cli_writen(i32 noundef %i.m, ptr noundef nonnull %i.a, i64 noundef %i.by) #13
-  %i.ca = load i32, ptr %i.bj, align 8, !tbaa !115
+  %i.ca = load i32, ptr %i.bj, align 8, !tbaa !112
   %i.cb = zext i32 %i.ca to i64
   %i.cc = sub nsw i64 8192, %i.cb                 ; 2 uses
   %.not175 = icmp eq i64 %i.bz, %i.cc
@@ -338,8 +338,8 @@ bb.z:                                             ; preds = %bb.y
   br label %bb.ac
 
 bb.aa:                                            ; preds = %bb.z
-  store ptr %i.a, ptr %i.bg, align 8, !tbaa !113
-  store i32 8192, ptr %i.bj, align 8, !tbaa !115
+  store ptr %i.a, ptr %i.bg, align 8, !tbaa !110
+  store i32 8192, ptr %i.bj, align 8, !tbaa !112
   br i1 %i.bm, label %.preheader27, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa, %.preheader27
@@ -355,14 +355,14 @@ bb.ac:                                            ; preds = %bb.ab, %.thread13, 
 
 bb.ad:                                            ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #13
-  store ptr %0, ptr %12, align 8, !tbaa !117
+  store ptr %0, ptr %12, align 8, !tbaa !114
   %i.cf = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 2 uses
-  store ptr %i.a, ptr %i.cf, align 8, !tbaa !118
+  store ptr %i.a, ptr %i.cf, align 8, !tbaa !115
   %i.cg = trunc nuw i64 %1 to i32
   %i.ch = getelementptr inbounds nuw i8, ptr %12, i64 1572
-  store i32 %i.cg, ptr %i.ch, align 4, !tbaa !119
+  store i32 %i.cg, ptr %i.ch, align 4, !tbaa !116
   %i.ci = getelementptr inbounds nuw i8, ptr %12, i64 1576 ; 5 uses
-  store i32 8192, ptr %i.ci, align 8, !tbaa !120
+  store i32 8192, ptr %i.ci, align 8, !tbaa !117
   %i.cj = call i32 @explode_init(ptr noundef nonnull %12, i16 noundef zeroext %4) #13
   %.not169 = icmp eq i32 %i.cj, 0
   br i1 %.not169, label %.preheader28, label %bb.ae
@@ -400,7 +400,7 @@ bb.af:                                            ; preds = %.lr.ph
 bb.ag:                                            ; preds = %.lr.ph
   %i.cv = sub nsw i64 8192, %i.cp
   %i.cw = call i64 @cli_writen(i32 noundef %i.m, ptr noundef nonnull %i.a, i64 noundef %i.cv) #13
-  %i.cx = load i32, ptr %i.ci, align 8, !tbaa !120
+  %i.cx = load i32, ptr %i.ci, align 8, !tbaa !117
   %i.cy = zext i32 %i.cx to i64
   %i.cz = sub nsw i64 8192, %i.cy                 ; 2 uses
   %.not171 = icmp eq i64 %i.cw, %i.cz
@@ -411,8 +411,8 @@ bb.ah:                                            ; preds = %bb.ag
   br label %.loopexit29
 
 bb.ai:                                            ; preds = %bb.ag
-  store ptr %i.a, ptr %i.cf, align 8, !tbaa !118
-  store i32 8192, ptr %i.ci, align 8, !tbaa !120
+  store ptr %i.a, ptr %i.cf, align 8, !tbaa !115
+  store i32 8192, ptr %i.ci, align 8, !tbaa !117
   %i.da = call i32 @explode(ptr noundef nonnull %12) #13 ; 2 uses
   %i.db = icmp eq i32 %i.da, 0
   %i.dc = load i32, ptr %i.ci, align 8            ; 2 uses
@@ -815,17 +815,14 @@ attributes #15 = { nounwind allocsize(0,1) }
 !105 = !{!100, !98, i64 24}
 !106 = !{!69, !17, i64 80}
 !107 = !{!11, !11, i64 0}
-!108 = !{ptr @inflate64Init2, ptr @wrap_inflateinit2}
-!109 = !{ptr @inflate64, ptr @inflate}
-!110 = !{ptr @inflate64End, ptr @inflateEnd}
-!111 = !{!"", !12, i64 0, !7, i64 8, !7, i64 12, !7, i64 16, !12, i64 24, !7, i64 32, !7, i64 36, !7, i64 40, !11, i64 48, !11, i64 56, !11, i64 64, !11, i64 72}
-!112 = !{!111, !12, i64 0}
-!113 = !{!111, !12, i64 24}
-!114 = !{!111, !7, i64 8}
-!115 = !{!111, !7, i64 32}
-!116 = !{!"xplstate", !12, i64 0, !12, i64 8, !7, i64 16, !7, i64 20, !7, i64 24, !7, i64 28, !6, i64 32, !6, i64 1056, !6, i64 1312, !7, i64 1568, !7, i64 1572, !7, i64 1576, !10, i64 1580, !10, i64 1582, !6, i64 1584, !7, i64 9776, !6, i64 9780, !6, i64 9781, !6, i64 9782}
-!117 = !{!116, !12, i64 0}
-!118 = !{!116, !12, i64 8}
-!119 = !{!116, !7, i64 1572}
-!120 = !{!116, !7, i64 1576}
+!108 = !{!"", !12, i64 0, !7, i64 8, !7, i64 12, !7, i64 16, !12, i64 24, !7, i64 32, !7, i64 36, !7, i64 40, !11, i64 48, !11, i64 56, !11, i64 64, !11, i64 72}
+!109 = !{!108, !12, i64 0}
+!110 = !{!108, !12, i64 24}
+!111 = !{!108, !7, i64 8}
+!112 = !{!108, !7, i64 32}
+!113 = !{!"xplstate", !12, i64 0, !12, i64 8, !7, i64 16, !7, i64 20, !7, i64 24, !7, i64 28, !6, i64 32, !6, i64 1056, !6, i64 1312, !7, i64 1568, !7, i64 1572, !7, i64 1576, !10, i64 1580, !10, i64 1582, !6, i64 1584, !7, i64 9776, !6, i64 9780, !6, i64 9781, !6, i64 9782}
+!114 = !{!113, !12, i64 0}
+!115 = !{!113, !12, i64 8}
+!116 = !{!113, !7, i64 1572}
+!117 = !{!113, !7, i64 1576}
 end_hunk_1

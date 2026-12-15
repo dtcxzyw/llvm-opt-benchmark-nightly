@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %.thread79, %bb.p
   %.4.7 = phi ptr [ %i.dz, %bb.q ], [ %.4.5, %bb.p ]
   %.2.7 = phi i32 [ 1, %bb.q ], [ 0, %bb.p ]
   %i.ea = icmp samesign ugt i64 %indvars.iv, 1
-  br i1 %i.ea, label %.preheader, label %.loopexit32, !llvm.loop !24
+  br i1 %i.ea, label %.preheader, label %.loopexit32, !llvm.loop !23
 
 .loopexit32:                                      ; preds = %.loopexit, %bb.f, %bb.a
   ret ptr %i.e
@@ -245,7 +245,7 @@ bb.e:                                             ; preds = %bb.e, %bb.d
   %i.f = getelementptr inbounds nuw i8, ptr %.035.i, i64 %indvars.iv.i
   %i.g = load i8, ptr %i.f, align 1, !tbaa !16
   %i.h = zext i8 %i.g to i32
-  %i.i = tail call i32 @OPENSSL_isxdigit(i32 noundef %i.h) #4, !callees !21, !inline_history !0
+  %i.i = tail call i32 @OPENSSL_isxdigit(i32 noundef %i.h) #4, !inline_history !0
   %i.j = icmp ne i32 %i.i, 0
   %i.k = add nuw nsw i64 %indvars.iv.i, %i.e      ; 2 uses
   %i.l = icmp ne i64 %i.k, 2147483647
@@ -267,7 +267,7 @@ bb.h:                                             ; preds = %bb.f
   br i1 %i.p, label %bn_x2bn.exit, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.q = load ptr, ptr %0, align 8, !tbaa !23     ; 3 uses
+  %i.q = load ptr, ptr %0, align 8, !tbaa !22     ; 3 uses
   %i.r = icmp eq ptr %i.q, null
   br i1 %i.r, label %bb.j, label %bb.k
 
@@ -320,7 +320,7 @@ bb.o:                                             ; preds = %bb.o, %.lr.ph.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #4
   %indvars.iv.next.i4 = add nsw i64 %indvars.iv.i3, -1
   %i.ai = icmp samesign ugt i64 %indvars.iv.i3, 1
-  br i1 %i.ai, label %bb.o, label %bb.p, !llvm.loop !25
+  br i1 %i.ai, label %bb.o, label %bb.p, !llvm.loop !24
 
 bb.p:                                             ; preds = %bb.o
   %i.aj = load ptr, ptr %.033.i, align 8, !tbaa !17
@@ -329,12 +329,12 @@ bb.p:                                             ; preds = %bb.o
   store i64 %i.ah, ptr %i.ak, align 8, !tbaa !19
   %indvars.iv.next = add nsw i64 %indvars.iv, -16
   %.not31.i = icmp ult i64 %indvars.iv, 17
-  br i1 %.not31.i, label %._crit_edge.loopexit.i, label %.lr.ph.i, !llvm.loop !26
+  br i1 %.not31.i, label %._crit_edge.loopexit.i, label %.lr.ph.i, !llvm.loop !25
 
 ._crit_edge.loopexit.i:                           ; preds = %bb.p
   %i.al = trunc nuw i64 %indvars.iv.next34.i to i32
   %i.am = getelementptr inbounds nuw i8, ptr %.033.i, i64 8
-  store i32 %i.al, ptr %i.am, align 8, !tbaa !27
+  store i32 %i.al, ptr %i.am, align 8, !tbaa !26
   call void @bn_set_minimal_width(ptr noundef nonnull %.033.i) #4
   %i.an = call i32 @BN_is_zero(ptr noundef nonnull %.033.i) #4
   %.not41.i = icmp eq i32 %i.an, 0
@@ -346,11 +346,11 @@ bb.q:                                             ; preds = %._crit_edge.loopexi
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %._crit_edge.loopexit.i
-  store ptr %.033.i, ptr %0, align 8, !tbaa !23
+  store ptr %.033.i, ptr %0, align 8, !tbaa !22
   br label %bn_x2bn.exit
 
 bb.s:                                             ; preds = %bb.m, %bb.n
-  %i.ap = load ptr, ptr %0, align 8, !tbaa !23
+  %i.ap = load ptr, ptr %0, align 8, !tbaa !22
   %i.aq = icmp eq ptr %i.ap, null
   br i1 %i.aq, label %bb.t, label %bn_x2bn.exit
 
@@ -435,7 +435,7 @@ bb.g:                                             ; preds = %.lr.ph
   %i.w = icmp ugt i64 %.02845, 9
   %i.x = or i1 %.not36, %i.w
   %or.cond = and i1 %i.v, %i.x
-  br i1 %or.cond, label %.lr.ph, label %.critedge.loopexit, !llvm.loop !28
+  br i1 %or.cond, label %.lr.ph, label %.critedge.loopexit, !llvm.loop !27
 
 .loopexit:                                        ; preds = %.critedge.loopexit, %.critedge.preheader, %bb.d
   %.029 = phi ptr [ null, %bb.d ], [ %i.g, %.critedge.preheader ], [ %i.g, %.critedge.loopexit ] ; 3 uses
@@ -483,7 +483,7 @@ bb.i:                                             ; preds = %bb.h, %.loopexit
   %i.aq = load i64, ptr %i.b, align 8, !tbaa !19  ; 2 uses
   %i.ar = lshr i64 %i.aq, 1
   %i.as = icmp samesign ult i64 %i.ap, %i.ar
-  br i1 %i.as, label %.lr.ph50, label %._crit_edge, !llvm.loop !29
+  br i1 %i.as, label %.lr.ph50, label %._crit_edge, !llvm.loop !28
 
 .critedge.thread:                                 ; preds = %.lr.ph48, %.lr.ph, %bb.i, %bb.h, %bb.e, %bb.d, %bb.a, %bb.b
   %.130 = phi ptr [ %.029, %bb.i ], [ %.029, %bb.h ], [ null, %bb.d ], [ null, %bb.e ], [ null, %bb.a ], [ null, %bb.b ], [ %i.g, %.lr.ph ], [ %i.g, %.lr.ph48 ]
@@ -541,7 +541,7 @@ bb.e:                                             ; preds = %bb.e, %bb.d
   %i.e = getelementptr inbounds nuw i8, ptr %.035.i, i64 %indvars.iv.i
   %i.f = load i8, ptr %i.e, align 1, !tbaa !16
   %i.g = zext i8 %i.f to i32
-  %i.h = tail call i32 @OPENSSL_isdigit(i32 noundef %i.g) #4, !callees !21, !inline_history !0
+  %i.h = tail call i32 @OPENSSL_isdigit(i32 noundef %i.g) #4, !inline_history !0
   %i.i = icmp ne i32 %i.h, 0
   %i.j = add nuw nsw i64 %indvars.iv.i, %i.d      ; 2 uses
   %i.k = icmp ne i64 %i.j, 2147483647
@@ -564,7 +564,7 @@ bb.h:                                             ; preds = %bb.f
   br i1 %i.p, label %bn_x2bn.exit, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.q = load ptr, ptr %0, align 8, !tbaa !23     ; 3 uses
+  %i.q = load ptr, ptr %0, align 8, !tbaa !22     ; 3 uses
   %i.r = icmp eq ptr %i.q, null
   br i1 %i.r, label %bb.j, label %bb.k
 
@@ -614,7 +614,7 @@ bb.n:                                             ; preds = %bb.m, %.lr.ph.i
   %.1.i = phi i64 [ %i.ac, %.lr.ph.i ], [ 0, %bb.m ]
   %indvars.iv.next.i3 = add nuw nsw i64 %indvars.iv.i2, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i3, %indvars.iv.i
-  br i1 %exitcond.not.i, label %decode_dec.exit, label %.lr.ph.i, !llvm.loop !30
+  br i1 %exitcond.not.i, label %decode_dec.exit, label %.lr.ph.i, !llvm.loop !29
 
 decode_dec.exit:                                  ; preds = %bb.n
   tail call void @bn_set_minimal_width(ptr noundef nonnull %.033.i) #4
@@ -628,11 +628,11 @@ bb.o:                                             ; preds = %decode_dec.exit
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %decode_dec.exit
-  store ptr %.033.i, ptr %0, align 8, !tbaa !23
+  store ptr %.033.i, ptr %0, align 8, !tbaa !22
   br label %bn_x2bn.exit
 
 bb.q:                                             ; preds = %bb.l, %bb.m
-  %i.aj = load ptr, ptr %0, align 8, !tbaa !23
+  %i.aj = load ptr, ptr %0, align 8, !tbaa !22
   %i.ak = icmp eq ptr %i.aj, null
   br i1 %i.ak, label %bb.r, label %bn_x2bn.exit
 
@@ -683,13 +683,13 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %i.k, label %bb.f, label %bb.h
 
 bb.f:                                             ; preds = %bb.e
-  %i.l = load ptr, ptr %0, align 8, !tbaa !23
+  %i.l = load ptr, ptr %0, align 8, !tbaa !22
   %i.m = tail call i32 @BN_is_zero(ptr noundef %i.l) #4
   %.not16 = icmp eq i32 %i.m, 0
   br i1 %.not16, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  %i.n = load ptr, ptr %0, align 8, !tbaa !23
+  %i.n = load ptr, ptr %0, align 8, !tbaa !22
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 16
   store i32 1, ptr %i.o, align 8, !tbaa !15
   br label %bb.h
@@ -1065,7 +1065,7 @@ bb.aj:                                            ; preds = %.thread120, %bb.ai
 .loopexit:                                        ; preds = %bb.aj, %bb.ai
   %.2.15 = phi i32 [ 0, %bb.ai ], [ 1, %bb.aj ]
   %i.dh = icmp samesign ugt i64 %indvars.iv, 1
-  br i1 %i.dh, label %.preheader, label %.loopexit24, !llvm.loop !31
+  br i1 %i.dh, label %.preheader, label %.loopexit24, !llvm.loop !30
 
 .loopexit24:                                      ; preds = %.loopexit, %bb.f, %bb.h, %bb.j, %bb.l, %bb.n, %bb.p, %bb.r, %bb.t, %bb.v, %bb.x, %bb.z, %bb.ab, %bb.ad, %bb.af, %bb.ah, %bb.aj, %bb.e, %bb.d, %bb.b
   %.0 = phi i32 [ 0, %bb.b ], [ 0, %bb.d ], [ 1, %bb.e ], [ 1, %.loopexit ], [ 0, %bb.h ], [ 0, %bb.j ], [ 0, %bb.l ], [ 0, %bb.n ], [ 0, %bb.p ], [ 0, %bb.r ], [ 0, %bb.t ], [ 0, %bb.v ], [ 0, %bb.x ], [ 0, %bb.z ], [ 0, %bb.ab ], [ 0, %bb.ad ], [ 0, %bb.af ], [ 0, %bb.ah ], [ 0, %bb.aj ], [ 0, %bb.f ]
@@ -1318,15 +1318,14 @@ attributes #4 = { nounwind }
 !18 = !{!"long", !6, i64 0}
 !19 = !{!18, !18, i64 0}
 !20 = !{!"llvm.loop.mustprogress"}
-!21 = !{ptr @OPENSSL_isxdigit, ptr @OPENSSL_isdigit}
-!22 = !{!"p1 _ZTS9bignum_st", !10, i64 0}
-!23 = !{!22, !22, i64 0}
+!21 = !{!"p1 _ZTS9bignum_st", !10, i64 0}
+!22 = !{!21, !21, i64 0}
+!23 = distinct !{!23, !20}
 !24 = distinct !{!24, !20}
 !25 = distinct !{!25, !20}
-!26 = distinct !{!26, !20}
-!27 = !{!14, !7, i64 8}
+!26 = !{!14, !7, i64 8}
+!27 = distinct !{!27, !20}
 !28 = distinct !{!28, !20}
 !29 = distinct !{!29, !20}
 !30 = distinct !{!30, !20}
-!31 = distinct !{!31, !20}
 end_hunk_0

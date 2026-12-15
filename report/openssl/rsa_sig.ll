@@ -204,7 +204,7 @@ bb.v:                                             ; preds = %bb.h
   br label %.critedge
 
 .critedge66:                                      ; preds = %bb.u, %bb.j, %bb.i
-  %i.at = call i32 %2(ptr noundef nonnull %0, ptr noundef %3) #10, !callees !58
+  %i.at = call i32 %2(ptr noundef nonnull %0, ptr noundef %3) #10
   %.not65 = icmp ne i32 %i.at, 0
   %. = zext i1 %.not65 to i32
   br label %.critedge
@@ -607,5 +607,4 @@ attributes #11 = { nounwind willreturn memory(read) }
 !55 = distinct !{null}
 !56 = !{!42, !5, i64 0}
 !57 = distinct !{!57, !39}
-!58 = !{ptr @rsa_set_ctx_params, ptr @rsa_sigalg_set_ctx_params}
 end_hunk_1

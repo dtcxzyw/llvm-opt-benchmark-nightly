@@ -133,7 +133,7 @@ bb.j:                                             ; preds = %bb.i, %_ZNSt11char_
   %.pn914.i.i = phi i64 [ %i.ar, %"_ZN4llvm12function_refIFbcEE11callback_fnIZN5clang6format18NumericLiteralInfoC1ENS_9StringRefEcE3$_0EEblc.exit.thread" ], [ %i.ah, %.lr.ph.preheader.i.i ] ; 2 uses
   %.sroa.0.013.i.i = phi ptr [ %i.aq, %"_ZN4llvm12function_refIFbcEE11callback_fnIZN5clang6format18NumericLiteralInfoC1ENS_9StringRefEcE3$_0EEblc.exit.thread" ], [ %i.aj, %.lr.ph.preheader.i.i ] ; 2 uses
   %i.am = load i8, ptr %.sroa.0.013.i.i, align 1, !tbaa !12 ; 2 uses
-  %i.an = call noundef zeroext i1 %i.al(i8 noundef signext %i.am) #7, !callees !17, !inline_history !8
+  %i.an = call noundef zeroext i1 %i.al(i8 noundef signext %i.am) #7, !inline_history !8
   %i.ao = icmp eq i8 %i.am, %3
   %or.cond = or i1 %i.an, %i.ao
   br i1 %or.cond, label %"_ZN4llvm12function_refIFbcEE11callback_fnIZN5clang6format18NumericLiteralInfoC1ENS_9StringRefEcE3$_0EEblc.exit.thread", label %bb.k
@@ -150,7 +150,7 @@ bb.k:                                             ; preds = %.lr.ph.i.i
 
 _ZNK4llvm9StringRef11find_if_notENS_12function_refIFbcEEEm.exit: ; preds = %"_ZN4llvm12function_refIFbcEE11callback_fnIZN5clang6format18NumericLiteralInfoC1ENS_9StringRefEcE3$_0EEblc.exit.thread", %bb.j, %bb.k
   %.0.i.i = phi i64 [ %i.ap, %bb.k ], [ -1, %bb.j ], [ -1, %"_ZN4llvm12function_refIFbcEE11callback_fnIZN5clang6format18NumericLiteralInfoC1ENS_9StringRefEcE3$_0EEblc.exit.thread" ]
-  store i64 %.0.i.i, ptr %i.c, align 8, !tbaa !19
+  store i64 %.0.i.i, ptr %i.c, align 8, !tbaa !18
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #7
   br label %bb.l
 
@@ -182,7 +182,7 @@ define linkonce_odr hidden noundef zeroext i1 @_ZN4llvm10isHexDigitEc(i8 noundef
 bb.a:
   %i.a = zext i8 %0 to i64
   %i.b = getelementptr inbounds nuw [2 x i8], ptr @_ZZN4llvm13hexDigitValueEcE3LUT, i64 %i.a
-  %i.c = load i16, ptr %i.b, align 2, !tbaa !21
+  %i.c = load i16, ptr %i.b, align 2, !tbaa !20
   %i.d = icmp ne i16 %i.c, -1
   ret i1 %i.d
 }
@@ -215,7 +215,7 @@ attributes #7 = { nounwind }
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
 !8 = distinct !{null, null, null, null, null, null, null, null}
-!9 = distinct !{!9, !18}
+!9 = distinct !{!9, !17}
 !10 = !{!"long", !4, i64 0}
 !11 = !{!10, !10, i64 0}
 !12 = !{!4, !4, i64 0}
@@ -223,9 +223,8 @@ attributes #7 = { nounwind }
 !14 = !{!13, !10, i64 0}
 !15 = !{!13, !10, i64 8}
 !16 = !{!13, !10, i64 16}
-!17 = !{ptr @_ZN4llvm7isDigitEc, ptr @_ZN4llvm10isHexDigitEc}
-!18 = !{!"llvm.loop.mustprogress"}
-!19 = !{!13, !10, i64 24}
-!20 = !{!"short", !4, i64 0}
-!21 = !{!20, !20, i64 0}
+!17 = !{!"llvm.loop.mustprogress"}
+!18 = !{!13, !10, i64 24}
+!19 = !{!"short", !4, i64 0}
+!20 = !{!19, !19, i64 0}
 end_hunk_0

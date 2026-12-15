@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %._crit_edge37.i, %b
   br i1 %.not.i19, label %xdl_mark_ignorable_regex.exit, label %bb.k, !llvm.loop !112
 
 xdl_mark_ignorable_regex.exit:                    ; preds = %bb.q, %xdl_mark_ignorable_lines.exit
-  %i.er = call i32 %i.c(ptr noundef nonnull %7, ptr noundef nonnull %.135.i, ptr noundef %4, ptr noundef %3) #10, !callees !123
+  %i.er = call i32 %i.c(ptr noundef nonnull %7, ptr noundef nonnull %.135.i, ptr noundef %4, ptr noundef %3) #10
   %i.es = icmp slt i32 %i.er, 0
   br i1 %i.es, label %.lr.ph.i26, label %.lr.ph.i30
 
@@ -267,7 +267,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.s = load i64, ptr %i.r, align 8, !tbaa !63
   %i.t = sub i64 %i.q, %i.o
   %i.u = add i64 %i.t, %i.s
-  %i.v = load ptr, ptr %2, align 8, !tbaa !126
+  %i.v = load ptr, ptr %2, align 8, !tbaa !125
   %i.w = call i32 %i.e(i64 noundef %i.g, i64 noundef %i.m, i64 noundef %i.o, i64 noundef %i.u, ptr noundef %i.v) #10
   %i.x = icmp slt i32 %i.w, 0
   br i1 %i.x, label %._crit_edge, label %bb.c
@@ -276,7 +276,7 @@ bb.c:                                             ; preds = %bb.b
   %i.y = load ptr, ptr %i.c, align 8, !tbaa !59   ; 2 uses
   store ptr %i.y, ptr %i.a, align 8, !tbaa !65
   %.not = icmp eq ptr %i.y, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !124
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !123
 
 ._crit_edge:                                      ; preds = %bb.b, %.lr.ph, %bb.c, %bb.a
   %.0 = phi i32 [ 0, %bb.a ], [ 0, %.lr.ph ], [ 0, %bb.c ], [ -1, %bb.b ]
@@ -441,8 +441,7 @@ attributes #11 = { noreturn nounwind }
 !120 = !{!119, !13, i64 0}
 !121 = !{!119, !13, i64 4}
 !122 = !{!"llvm.loop.unswitch.partial.disable"}
-!123 = !{ptr @xdl_call_hunk_func, ptr @xdl_emit_diff}
-!124 = distinct !{!124, !27}
-!125 = !{!"s_xdemitcb", !16, i64 0, !16, i64 8, !16, i64 16}
-!126 = !{!125, !16, i64 0}
+!123 = distinct !{!123, !27}
+!124 = !{!"s_xdemitcb", !16, i64 0, !16, i64 8, !16, i64 16}
+!125 = !{!124, !16, i64 0}
 end_hunk_0

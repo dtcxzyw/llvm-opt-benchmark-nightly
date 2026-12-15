@@ -200,7 +200,7 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.l
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !21
-  call void @dma_fence_release(ptr noundef %i.au) #7, !callees !22, !inline_history !13
+  call void @dma_fence_release(ptr noundef %i.au) #7, !inline_history !13
   br label %i915_request_put.exit
 
 i915_request_put.exit:                            ; preds = %bb.m, %bb.n, %bb.o
@@ -230,7 +230,7 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %.thread
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #6, !srcloc !21
-  call void @i915_gem_context_release(ptr noundef %i.k) #7, !callees !22, !inline_history !13
+  call void @i915_gem_context_release(ptr noundef %i.k) #7, !inline_history !13
   br label %i915_gem_context_put.exit
 
 i915_gem_context_put.exit:                        ; preds = %bb.q, %bb.r, %bb.s
@@ -345,5 +345,4 @@ attributes #7 = { noredzone nounwind "no-builtin-wcslen" }
 !19 = !{i64 2148824414, i64 2148824453, i64 2148824474, i64 2148824511, i64 2148824534, i64 2148824543}
 !20 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !21 = !{i64 2151257005}
-!22 = !{ptr @dma_fence_release, ptr @i915_gem_context_release}
 end_hunk_0

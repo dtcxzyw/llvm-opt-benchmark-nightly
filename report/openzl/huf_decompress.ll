@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.d, label %bb.b, label %.thread
 
 bb.b:                                             ; preds = %bb.a
-  call void %5(ptr noundef nonnull %6) #16, !callees !141
+  call void %5(ptr noundef nonnull %6) #16
   %i.e = add i64 %1, 3
   %i.f = lshr i64 %i.e, 2                         ; 2 uses
   %i.g = ptrtoint ptr %i.b to i64
@@ -608,7 +608,7 @@ bb.a:
   br label %bb.b
 
 .loopexit:                                        ; preds = %.preheader
-  br label %bb.b, !llvm.loop !142
+  br label %bb.b, !llvm.loop !141
 
 bb.b:                                             ; preds = %.loopexit, %bb.a
   %.sroa.16.0 = phi ptr [ %.sroa.16.0.copyload, %bb.a ], [ %i.hu, %.loopexit ] ; 3 uses
@@ -887,7 +887,7 @@ bb.b:                                             ; preds = %.loopexit, %bb.a
   %i.hv = or i64 %.val, 1
   %i.hw = shl i64 %i.hv, %i.hq                    ; 2 uses
   %i.hx = icmp ult ptr %i.hs, %i.s
-  br i1 %i.hx, label %.preheader, label %.loopexit, !llvm.loop !142
+  br i1 %i.hx, label %.preheader, label %.loopexit, !llvm.loop !141
 
 .loopexit229:                                     ; preds = %bb.b
   store i64 %.sroa.0142.0, ptr %i.g, align 8
@@ -1290,7 +1290,7 @@ bb.a:
   br i1 %i.d, label %bb.b, label %.thread
 
 bb.b:                                             ; preds = %bb.a
-  call void %5(ptr noundef nonnull %6) #16, !callees !144
+  call void %5(ptr noundef nonnull %6) #16
   %i.e = add i64 %1, 3
   %i.f = lshr i64 %i.e, 2                         ; 2 uses
   %i.g = ptrtoint ptr %i.b to i64
@@ -1303,7 +1303,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %._crit_edge
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond125 = icmp eq i64 %indvars.iv.next, 4
-  br i1 %exitcond125, label %.thread, label %bb.d, !llvm.loop !143
+  br i1 %exitcond125, label %.thread, label %bb.d, !llvm.loop !142
 
 bb.d:                                             ; preds = %bb.b, %bb.c
   %indvars.iv = phi i64 [ 0, %bb.b ], [ %indvars.iv.next, %bb.c ] ; 5 uses
@@ -1706,8 +1706,6 @@ attributes #16 = { nounwind }
 !138 = !{!123}
 !139 = distinct !{!139, !21}
 !140 = distinct !{!140, !21}
-!141 = !{ptr @HUF_decompress4X2_usingDTable_internal_fast_c_loop, ptr @HUF_decompress4X2_usingDTable_internal_fast_asm_loop}
+!141 = distinct !{!141, !21}
 !142 = distinct !{!142, !21}
-!143 = distinct !{!143, !21}
-!144 = !{ptr @HUF_decompress4X1_usingDTable_internal_fast_c_loop, ptr @HUF_decompress4X1_usingDTable_internal_fast_asm_loop}
 end_hunk_3

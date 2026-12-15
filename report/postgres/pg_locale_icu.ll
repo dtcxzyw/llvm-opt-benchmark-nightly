@@ -202,7 +202,7 @@ bb.a:
   store i32 0, ptr %i.b, align 4
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
   %i.i = load ptr, ptr %i.h, align 8
-  %i.j = call i32 %0(ptr noundef %i.g, i32 noundef %i.d, ptr noundef %i.e, i32 noundef %i.d, ptr noundef %i.i, ptr noundef nonnull %i.b) #7, !callees !15, !inline_history !14 ; 3 uses
+  %i.j = call i32 %0(ptr noundef %i.g, i32 noundef %i.d, ptr noundef %i.e, i32 noundef %i.d, ptr noundef %i.i, ptr noundef nonnull %i.b) #7, !inline_history !14 ; 3 uses
   %i.k = load i32, ptr %i.b, align 4              ; 2 uses
   %i.l = icmp eq i32 %i.k, 15
   br i1 %i.l, label %bb.b, label %bb.c
@@ -213,7 +213,7 @@ bb.b:                                             ; preds = %bb.a
   %i.n = call ptr @palloc_mul(i64 noundef 2, i64 noundef %i.m) #7 ; 2 uses
   store i32 0, ptr %i.b, align 4
   %i.o = load ptr, ptr %i.h, align 8
-  %i.p = call i32 %0(ptr noundef %i.n, i32 noundef %i.j, ptr noundef %i.e, i32 noundef %i.d, ptr noundef %i.o, ptr noundef nonnull %i.b) #7, !callees !15, !inline_history !14
+  %i.p = call i32 %0(ptr noundef %i.n, i32 noundef %i.j, ptr noundef %i.e, i32 noundef %i.d, ptr noundef %i.o, ptr noundef nonnull %i.b) #7, !inline_history !14
   %.pr.i = load i32, ptr %i.b, align 4
   br label %bb.c
 
@@ -459,5 +459,4 @@ attributes #9 = { nounwind willreturn memory(read) }
 !12 = !{!"llvm.loop.unroll.runtime.disable"}
 !13 = !{!"branch_weights", i32 4, i32 28}
 !14 = distinct !{null}
-!15 = !{ptr @u_strToLower_74, ptr @u_strToTitle_default_BI, ptr @u_strToUpper_74, ptr @u_strFoldCase_default}
 end_hunk_0

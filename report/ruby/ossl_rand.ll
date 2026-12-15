@@ -167,7 +167,7 @@ bb.c:                                             ; preds = %bb.a
 }
 
 ; Function Attrs: nounwind uwtable
-define internal i64 @ossl_rand_bytes(i64 %0, i64 noundef %1) #0 !guid !36 {
+define internal i64 @ossl_rand_bytes(i64 %0, i64 noundef %1) #0 !guid !35 {
 bb.a:
   %i.a = trunc i64 %1 to i1
   br i1 %i.a, label %bb.b, label %bb.c
@@ -185,7 +185,7 @@ rb_num2int_inline.exit:                           ; preds = %bb.b, %bb.c
   %i.d = trunc i64 %.0.i to i32
   %sext = shl i64 %.0.i, 32
   %i.e = ashr exact i64 %sext, 32
-  %i.f = tail call i64 @rb_str_new(ptr noundef null, i64 noundef %i.e) #4, !callees !35 ; 2 uses
+  %i.f = tail call i64 @rb_str_new(ptr noundef null, i64 noundef %i.e) #4 ; 2 uses
   %i.g = inttoptr i64 %i.f to ptr                 ; 2 uses
   %i.h = load i64, ptr %i.g, align 8, !tbaa !26
   %i.i = and i64 %i.h, 8192
@@ -224,7 +224,7 @@ declare void @rb_define_alias(i64 noundef, ptr noundef, ptr noundef) local_unnam
 declare i64 @rb_singleton_class(i64 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal range(i64 0, 21) i64 @ossl_rand_status(i64 %0) #0 !guid !37 {
+define internal range(i64 0, 21) i64 @ossl_rand_status(i64 %0) #0 !guid !36 {
 bb.a:
   %i.a = tail call i32 @RAND_status() #4
   %.not = icmp eq i32 %i.a, 0
@@ -309,7 +309,6 @@ attributes #6 = { noreturn nounwind }
 !32 = !{i64 -7090056359140215033}
 !33 = !{i64 -2391606420754247375}
 !34 = !{i64 5315894664204737112}
-!35 = distinct !{null, ptr @rb_str_new}
-!36 = !{i64 5006607590886308890}
-!37 = !{i64 954239362092241934}
+!35 = !{i64 5006607590886308890}
+!36 = !{i64 954239362092241934}
 end_hunk_0

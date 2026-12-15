@@ -201,7 +201,7 @@ bb.g:                                             ; preds = %bb.f
   %i.z = getelementptr inbounds i8, ptr %i.y, i64 -32
   store ptr %i.z, ptr @osp, align 8, !tbaa !22
   %i.aa = getelementptr inbounds i8, ptr %0, i64 -32
-  %i.ab = tail call i32 %.012(ptr noundef nonnull %i.aa) #4, !callees !34
+  %i.ab = tail call i32 %.012(ptr noundef nonnull %i.aa) #4
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.d, %bb.c, %bb.b, %bb.a, %bb.g
@@ -210,7 +210,7 @@ bb.h:                                             ; preds = %bb.f, %bb.d, %bb.c,
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local range(i32 -16, 2) i32 @array_continue(ptr noundef %0) #3 !guid !35 {
+define dso_local range(i32 -16, 2) i32 @array_continue(ptr noundef %0) #3 !guid !34 {
 bb.a:
   %i.a = load ptr, ptr @esp, align 8, !tbaa !22   ; 4 uses
   %i.b = getelementptr inbounds i8, ptr %i.a, i64 -32 ; 3 uses
@@ -261,7 +261,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e, %bb.c
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local range(i32 -16, 2) i32 @string_continue(ptr noundef %0) #3 !guid !36 {
+define dso_local range(i32 -16, 2) i32 @string_continue(ptr noundef %0) #3 !guid !35 {
 bb.a:
   %i.a = load ptr, ptr @esp, align 8, !tbaa !22   ; 4 uses
   %i.b = getelementptr inbounds i8, ptr %i.a, i64 -32 ; 3 uses
@@ -316,7 +316,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i32 -16, 2) i32 @dict_continue(ptr noundef %0) #0 !guid !37 {
+define dso_local range(i32 -16, 2) i32 @dict_continue(ptr noundef %0) #0 !guid !36 {
 bb.a:
   %i.a = load ptr, ptr @esp, align 8, !tbaa !22   ; 3 uses
   %i.b = getelementptr inbounds i8, ptr %i.a, i64 -16
@@ -375,7 +375,7 @@ declare i32 @dict_first(ptr noundef) local_unnamed_addr #2
 declare i32 @dict_next(ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @zgeneric_op_init() local_unnamed_addr #0 !guid !38 {
+define dso_local void @zgeneric_op_init() local_unnamed_addr #0 !guid !37 {
 bb.a:
   %i.a = tail call i32 (ptr, ...) @z_op_init(ptr noundef nonnull @zgeneric_op_init.my_defs) #4 ; 0 uses
   ret void
@@ -429,9 +429,8 @@ attributes #4 = { nounwind }
 !31 = !{i64 1443292197641629429}
 !32 = !{i64 1351516810738309064}
 !33 = !{i64 7815052070597880441}
-!34 = !{ptr @array_continue, ptr @string_continue, ptr @dict_continue}
-!35 = !{i64 6233291313314457882}
-!36 = !{i64 2462078753839267541}
-!37 = !{i64 -2960597886734436371}
-!38 = !{i64 -491349083949039109}
+!34 = !{i64 6233291313314457882}
+!35 = !{i64 2462078753839267541}
+!36 = !{i64 -2960597886734436371}
+!37 = !{i64 -491349083949039109}
 end_hunk_0

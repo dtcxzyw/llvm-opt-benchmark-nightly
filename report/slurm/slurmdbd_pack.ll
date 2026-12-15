@@ -202,7 +202,7 @@ bb.z:                                             ; preds = %bb.k
 _pack_cond_msg.exit:                              ; preds = %bb.k, %bb.k, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %bb.r, %bb.s, %bb.t, %bb.u, %bb.v, %bb.w, %bb.x, %bb.y
   %.0.i = phi ptr [ @slurmdb_pack_instance_cond, %bb.y ], [ @slurmdb_pack_tres_cond, %bb.l ], [ @slurmdb_pack_assoc_cond, %bb.m ], [ @slurmdb_pack_cluster_cond, %bb.n ], [ @slurmdb_pack_federation_cond, %bb.o ], [ @slurmdb_pack_job_cond, %bb.p ], [ @slurmdb_pack_qos_cond, %bb.q ], [ @slurmdb_pack_res_cond, %bb.r ], [ @slurmdb_pack_wckey_cond, %bb.s ], [ @slurmdb_pack_user_cond, %bb.t ], [ @slurmdb_pack_txn_cond, %bb.u ], [ @slurmdb_pack_archive_cond, %bb.v ], [ @slurmdb_pack_reservation_cond, %bb.w ], [ @slurmdb_pack_event_cond, %bb.x ], [ @slurmdb_pack_account_cond, %bb.k ], [ @slurmdb_pack_account_cond, %bb.k ]
   %i.aa = load ptr, ptr %i.z, align 8
-  tail call void %.0.i(ptr noundef %i.aa, i16 noundef zeroext %1, ptr noundef %i.h) #5, !inline_history !11
+  tail call void %.0.i(ptr noundef %i.aa, i16 noundef zeroext %1, ptr noundef %i.h) #5, !inline_history !10
   br label %_pack_config_name.exit
 
 bb.aa:                                            ; preds = %bb.c, %bb.c, %bb.c, %bb.c, %bb.c, %bb.c
@@ -228,7 +228,7 @@ switch.lookup:                                    ; preds = %switch.hole_check
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.af = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
   %i.ag = load ptr, ptr %i.af, align 8
-  tail call void %switch.load(ptr noundef %i.ag, i16 noundef zeroext %1, ptr noundef %i.h) #5, !callees !8, !inline_history !13
+  tail call void %switch.load(ptr noundef %i.ag, i16 noundef zeroext %1, ptr noundef %i.h) #5, !inline_history !12
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ac, i64 16
   %i.ai = load i64, ptr %i.ah, align 8
   tail call void @pack_time(i64 noundef %i.ai, ptr noundef %i.h) #5
@@ -323,10 +323,10 @@ _pack_modify_msg.exit:                            ; preds = %bb.ai, %bb.aj, %bb.
   %.08.i = phi ptr [ @slurmdb_pack_add_assoc_cond, %bb.ar ], [ @slurmdb_pack_assoc_cond, %bb.aj ], [ @slurmdb_pack_cluster_cond, %bb.ak ], [ @slurmdb_pack_federation_cond, %bb.al ], [ @slurmdb_pack_job_cond, %bb.am ], [ @slurmdb_pack_qos_cond, %bb.an ], [ @slurmdb_pack_res_cond, %bb.ao ], [ @slurmdb_pack_user_cond, %bb.ap ], [ @slurmdb_pack_add_assoc_cond, %bb.aq ], [ @slurmdb_pack_account_cond, %bb.ai ]
   %.0.i89 = phi ptr [ @slurmdb_pack_user_rec, %bb.ar ], [ @slurmdb_pack_assoc_rec, %bb.aj ], [ @slurmdb_pack_cluster_rec, %bb.ak ], [ @slurmdb_pack_federation_rec, %bb.al ], [ @slurmdb_pack_job_rec, %bb.am ], [ @slurmdb_pack_qos_rec, %bb.an ], [ @slurmdb_pack_res_rec, %bb.ao ], [ @slurmdb_pack_user_rec, %bb.ap ], [ @slurmdb_pack_account_rec, %bb.aq ], [ @slurmdb_pack_account_rec, %bb.ai ]
   %i.ay = load ptr, ptr %i.ax, align 8
-  tail call void %.08.i(ptr noundef %i.ay, i16 noundef zeroext %1, ptr noundef %i.h) #5, !inline_history !12
+  tail call void %.08.i(ptr noundef %i.ay, i16 noundef zeroext %1, ptr noundef %i.h) #5, !inline_history !11
   %i.az = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
   %i.ba = load ptr, ptr %i.az, align 8
-  tail call void %.0.i89(ptr noundef %i.ba, i16 noundef zeroext %1, ptr noundef %i.h) #5, !inline_history !12
+  tail call void %.0.i89(ptr noundef %i.ba, i16 noundef zeroext %1, ptr noundef %i.h) #5, !inline_history !11
   br label %_pack_config_name.exit
 
 bb.at:                                            ; preds = %bb.c
@@ -646,7 +646,7 @@ bb.ab:                                            ; preds = %bb.z, %bb.y, %bb.x,
   %.0.i = phi ptr [ @slurmdb_unpack_instance_cond, %bb.z ], [ @slurmdb_unpack_tres_cond, %bb.m ], [ @slurmdb_unpack_assoc_cond, %bb.n ], [ @slurmdb_unpack_cluster_cond, %bb.o ], [ @slurmdb_unpack_federation_cond, %bb.p ], [ @slurmdb_unpack_job_cond, %bb.q ], [ @slurmdb_unpack_qos_cond, %bb.r ], [ @slurmdb_unpack_res_cond, %bb.s ], [ @slurmdb_unpack_wckey_cond, %bb.t ], [ @slurmdb_unpack_user_cond, %bb.u ], [ @slurmdb_unpack_txn_cond, %bb.v ], [ @slurmdb_unpack_archive_cond, %bb.w ], [ @slurmdb_unpack_reservation_cond, %bb.x ], [ @slurmdb_unpack_event_cond, %bb.y ], [ @slurmdb_unpack_account_cond, %bb.l ], [ @slurmdb_unpack_account_cond, %bb.l ]
   %i.ag = tail call ptr @slurm_xcalloc(i64 noundef 1, i64 noundef 8, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str, i32 noundef 360, ptr noundef nonnull @__func__._unpack_cond_msg) #5 ; 3 uses
   store ptr %i.ag, ptr %i.ae, align 8
-  %i.ah = tail call i32 %.0.i(ptr noundef %i.ag, i16 noundef zeroext %1, ptr noundef %2) #5, !inline_history !14
+  %i.ah = tail call i32 %.0.i(ptr noundef %i.ag, i16 noundef zeroext %1, ptr noundef %2) #5, !inline_history !13
   %i.ai = icmp eq i32 %i.ah, -1
   br i1 %i.ai, label %bb.ac, label %_unpack_cond_msg.exit
 
@@ -871,7 +871,7 @@ bb.e:                                             ; preds = %bb.a, %bb.a, %bb.a,
   %.0 = phi ptr [ @slurmdb_pack_wckey_rec, %bb.c ], [ @slurmdb_pack_cluster_rec, %bb.b ], [ @slurmdb_pack_assoc_rec, %bb.a ], [ @slurmdb_pack_assoc_rec, %bb.a ], [ @slurmdb_pack_assoc_rec, %bb.a ], [ @slurmdb_pack_assoc_rec, %bb.a ]
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8
-  tail call void %.0(ptr noundef %i.b, i16 noundef zeroext %1, ptr noundef %3) #5, !callees !8
+  tail call void %.0(ptr noundef %i.b, i16 noundef zeroext %1, ptr noundef %3) #5
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.d = load i64, ptr %i.c, align 8
   tail call void @pack_time(i64 noundef %i.d, ptr noundef %3) #5
@@ -920,7 +920,7 @@ bb.d:                                             ; preds = %bb.a
 bb.e:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.c, %bb.b
   %.0 = phi ptr [ @slurmdb_unpack_wckey_rec, %bb.c ], [ @slurmdb_unpack_cluster_rec, %bb.b ], [ @slurmdb_unpack_assoc_rec, %bb.a ], [ @slurmdb_unpack_assoc_rec, %bb.a ], [ @slurmdb_unpack_assoc_rec, %bb.a ], [ @slurmdb_unpack_assoc_rec, %bb.a ]
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %i.c = tail call i32 %.0(ptr noundef nonnull %i.b, i16 noundef zeroext %1, ptr noundef %3) #5, !callees !15
+  %i.c = tail call i32 %.0(ptr noundef nonnull %i.b, i16 noundef zeroext %1, ptr noundef %3) #5
   %i.d = icmp eq i32 %i.c, -1
   br i1 %i.d, label %bb.h, label %bb.f
 
@@ -1323,7 +1323,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @packmem(ptr noundef nonnull %i.f, i32 noundef %i.i, ptr noundef %2) #5
   %i.j = tail call ptr @list_next(ptr noundef %i.d) #5 ; 2 uses
   %.not19 = icmp eq ptr %i.j, null
-  br i1 %.not19, label %._crit_edge, label %.lr.ph, !llvm.loop !16
+  br i1 %.not19, label %._crit_edge, label %.lr.ph, !llvm.loop !14
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.c
   tail call void @list_iterator_destroy(ptr noundef %i.d) #5
@@ -1726,7 +1726,7 @@ bb.d:                                             ; preds = %.lr.ph
   %i.l = add nuw nsw i32 %.01419, 1               ; 2 uses
   %i.m = load i32, ptr %i.b, align 4
   %i.n = icmp ult i32 %i.l, %i.m
-  br i1 %i.n, label %.lr.ph, label %.loopexit, !llvm.loop !17
+  br i1 %i.n, label %.lr.ph, label %.loopexit, !llvm.loop !15
 
 .loopexit:                                        ; preds = %bb.d, %bb.c, %bb.b
   %i.o = getelementptr inbounds nuw i8, ptr %i.d, i64 8
@@ -2129,14 +2129,12 @@ attributes #7 = { nounwind willreturn memory(read) }
 !5 = !{i32 7, !"frame-pointer", i32 2}
 !6 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !7 = !{!"Ubuntu clang version 24.0.0 (++20260804081852+44c6aed9bd9b-1~exp1~20260804202019.1766)"}
-!8 = !{ptr @slurmdb_pack_assoc_rec, ptr @slurmdb_pack_cluster_rec, ptr @slurmdb_pack_wckey_rec}
-!9 = !{!"llvm.loop.mustprogress"}
-!10 = !{!"llvm.loop.unroll.disable"}
+!8 = !{!"llvm.loop.mustprogress"}
+!9 = !{!"llvm.loop.unroll.disable"}
+!10 = distinct !{null}
 !11 = distinct !{null}
-!12 = distinct !{null}
-!13 = !{ptr @slurmdbd_pack_usage_msg}
-!14 = distinct !{null}
-!15 = !{ptr @slurmdb_unpack_assoc_rec, ptr @slurmdb_unpack_cluster_rec, ptr @slurmdb_unpack_wckey_rec}
-!16 = distinct !{!16, !9, !10}
-!17 = distinct !{!17, !9, !10}
+!12 = !{ptr @slurmdbd_pack_usage_msg}
+!13 = distinct !{null}
+!14 = distinct !{!14, !8, !9}
+!15 = distinct !{!15, !8, !9}
 end_hunk_3

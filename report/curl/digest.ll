@@ -205,14 +205,14 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.i
   %i.ab = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.aa) #8
-  %i.ac = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.aa, i64 noundef %i.ab) #7, !callees !102 ; 2 uses
+  %i.ac = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.aa, i64 noundef %i.ab) #7 ; 2 uses
   %i.ad = load ptr, ptr @Curl_cfree, align 8, !tbaa !20
   call void %i.ad(ptr noundef nonnull %i.aa) #7
   %.not186 = icmp eq i32 %i.ac, 0
   br i1 %.not186, label %bb.k, label %.thread236
 
 bb.k:                                             ; preds = %bb.j
-  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.e) #7, !callees !103
+  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.e) #7
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.h
@@ -226,14 +226,14 @@ bb.l:                                             ; preds = %bb.k, %bb.h
 
 bb.m:                                             ; preds = %bb.l
   %i.ah = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ag) #8
-  %i.ai = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.ag, i64 noundef %i.ah) #7, !callees !102 ; 2 uses
+  %i.ai = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.ag, i64 noundef %i.ah) #7 ; 2 uses
   %i.aj = load ptr, ptr @Curl_cfree, align 8, !tbaa !20
   call void %i.aj(ptr noundef nonnull %i.ag) #7
   %.not189 = icmp eq i32 %i.ai, 0
   br i1 %.not189, label %bb.n, label %.thread236
 
 bb.n:                                             ; preds = %bb.m
-  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c) #7, !callees !103
+  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c) #7
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 68
   %i.al = load i8, ptr %i.ak, align 4, !tbaa !28
   %i.am = and i8 %i.al, 1
@@ -250,14 +250,14 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %bb.o
   %i.ar = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.aq) #8
-  %i.as = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.aq, i64 noundef %i.ar) #7, !callees !102 ; 2 uses
+  %i.as = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull %i.aq, i64 noundef %i.ar) #7 ; 2 uses
   %i.at = load ptr, ptr @Curl_cfree, align 8, !tbaa !20
   call void %i.at(ptr noundef nonnull %i.aq) #7
   %.not192 = icmp eq i32 %i.as, 0
   br i1 %.not192, label %bb.q, label %.thread236
 
 bb.q:                                             ; preds = %bb.p
-  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c) #7, !callees !103
+  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.c) #7
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.n
@@ -283,7 +283,7 @@ bb.u:                                             ; preds = %bb.t
 
 bb.v:                                             ; preds = %bb.u
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #7
-  %i.az = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull @.str, i64 noundef 0) #7, !callees !102 ; 2 uses
+  %i.az = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull @.str, i64 noundef 0) #7 ; 2 uses
   %.not197 = icmp eq i32 %i.az, 0
   br i1 %.not197, label %bb.x, label %bb.w
 
@@ -293,7 +293,7 @@ bb.w:                                             ; preds = %bb.v
   br label %.thread244
 
 bb.x:                                             ; preds = %bb.v
-  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.i) #7, !callees !103
+  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.i) #7
   %i.bb = call ptr (ptr, ...) @curl_maprintf(ptr noundef nonnull @.str.23, ptr noundef nonnull %i.av, ptr noundef nonnull %i.i) #7 ; 2 uses
   %i.bc = load ptr, ptr @Curl_cfree, align 8, !tbaa !20
   call void %i.bc(ptr noundef nonnull %i.av) #7
@@ -312,14 +312,14 @@ bb.y:                                             ; preds = %bb.x
 bb.z:                                             ; preds = %bb.y, %bb.u, %bb.t
   %.1128 = phi ptr [ %i.bb, %bb.y ], [ %i.av, %bb.u ], [ %i.av, %bb.t ] ; 3 uses
   %i.bd = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.1128) #8
-  %i.be = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull %.1128, i64 noundef %i.bd) #7, !callees !102 ; 2 uses
+  %i.be = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull %.1128, i64 noundef %i.bd) #7 ; 2 uses
   %i.bf = load ptr, ptr @Curl_cfree, align 8, !tbaa !20
   call void %i.bf(ptr noundef nonnull %.1128) #7
   %.not199 = icmp eq i32 %i.be, 0
   br i1 %.not199, label %bb.aa, label %.thread236
 
 bb.aa:                                            ; preds = %bb.z
-  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.d) #7, !callees !103
+  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.d) #7
   %i.bg = load ptr, ptr %i.aw, align 8, !tbaa !25 ; 2 uses
   %.not200 = icmp eq ptr %i.bg, null
   %i.bh = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -343,14 +343,14 @@ bb.ad:                                            ; preds = %bb.ac, %bb.ab
 
 bb.ae:                                            ; preds = %bb.ad
   %i.bn = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.2129) #8
-  %i.bo = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull %.2129, i64 noundef %i.bn) #7, !callees !102 ; 2 uses
+  %i.bo = call i32 %8(ptr noundef nonnull %i.a, ptr noundef nonnull %.2129, i64 noundef %i.bn) #7 ; 2 uses
   %i.bp = load ptr, ptr @Curl_cfree, align 8, !tbaa !20
   call void %i.bp(ptr noundef nonnull %.2129) #7
   %.not202 = icmp eq i32 %i.bo, 0
   br i1 %.not202, label %bb.af, label %.thread236
 
 bb.af:                                            ; preds = %bb.ae
-  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #7, !callees !103
+  call void %7(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #7
   %i.bq = load i8, ptr %i.v, align 1
   %i.br = and i8 %i.bq, 2
   %.not203 = icmp eq i8 %i.br, 0
@@ -753,8 +753,8 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %i.i = load i64, ptr %i.h, align 8, !tbaa !106  ; 4 uses
-  %i.j = load ptr, ptr %4, align 8, !tbaa !107    ; 2 uses
+  %i.i = load i64, ptr %i.h, align 8, !tbaa !104  ; 4 uses
+  %i.j = load ptr, ptr %4, align 8, !tbaa !105    ; 2 uses
   %.not35 = icmp ult i64 %i.i, %3
   br i1 %.not35, label %.preheader, label %.thread
 
@@ -779,7 +779,7 @@ bb.f:                                             ; preds = %bb.e
   store i8 %i.r, ptr %i.t, align 1, !tbaa !8
   %i.u = add nuw i64 %.1, 1                       ; 2 uses
   %i.v = icmp ult i64 %i.u, %i.i
-  br i1 %i.v, label %.lr.ph46, label %._crit_edge47, !llvm.loop !104
+  br i1 %i.v, label %.lr.ph46, label %._crit_edge47, !llvm.loop !102
 
 ._crit_edge47:                                    ; preds = %.lr.ph46, %.preheader
   %.0.lcssa = phi i64 [ 0, %.preheader ], [ %i.s, %.lr.ph46 ]
@@ -954,10 +954,8 @@ attributes #8 = { nounwind willreturn memory(read) }
 !99 = distinct !{!99, !9}
 !100 = !{ptr @Curl_auth_digest_cleanup}
 !101 = !{!16, !16, i64 0}
-!102 = !{ptr @Curl_md5it, ptr @Curl_sha256it, ptr @Curl_sha512_256it}
-!103 = !{ptr @auth_digest_md5_to_ascii, ptr @auth_digest_sha256_to_ascii}
-!104 = distinct !{!104, !9}
-!105 = !{!"Curl_str", !11, i64 0, !16, i64 8}
-!106 = !{!105, !16, i64 8}
-!107 = !{!105, !11, i64 0}
+!102 = distinct !{!102, !9}
+!103 = !{!"Curl_str", !11, i64 0, !16, i64 8}
+!104 = !{!103, !16, i64 8}
+!105 = !{!103, !11, i64 0}
 end_hunk_1

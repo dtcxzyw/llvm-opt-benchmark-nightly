@@ -81,7 +81,7 @@ InitIME.exit:                                     ; preds = %bb.a
 
 InitIME.exit.thread:                              ; preds = %InitIME.exit.thread6, %.thread.i, %bb.b, %InitIME.exit
   %i.f = phi ptr [ %.pr.pre, %InitIME.exit ], [ %.pr.i, %.thread.i ], [ %.pr.pre, %bb.b ], [ @SDL_IBus_Init, %InitIME.exit.thread6 ]
-  %i.g = tail call zeroext i1 %i.f() #2, !callees !3
+  %i.g = tail call zeroext i1 %i.f() #2
   br i1 %i.g, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %InitIME.exit.thread
@@ -107,7 +107,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void %i.a() #2, !callees !4
+  tail call void %i.a() #2
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -122,7 +122,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void %i.a(i1 noundef zeroext %0) #2, !callees !5
+  tail call void %i.a(i1 noundef zeroext %0) #2
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -137,7 +137,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void %i.a() #2, !callees !6
+  tail call void %i.a() #2
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -152,7 +152,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call zeroext i1 %i.a(i32 noundef %0, i32 noundef %1, i1 noundef zeroext %2) #2, !callees !7
+  %i.b = tail call zeroext i1 %i.a(i32 noundef %0, i32 noundef %1, i1 noundef zeroext %2) #2
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -168,7 +168,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void %i.a(ptr noundef %0) #2, !callees !8
+  tail call void %i.a(ptr noundef %0) #2
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -183,7 +183,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void %i.a() #2, !callees !9
+  tail call void %i.a() #2
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -234,11 +234,4 @@ attributes #2 = { nounwind }
 !0 = !{i32 8, !"PIC Level", i32 2}
 !1 = !{i32 7, !"uwtable", i32 2}
 !2 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
-!3 = !{ptr @SDL_Fcitx_Init, ptr @SDL_IBus_Init}
-!4 = !{ptr @SDL_Fcitx_Quit, ptr @SDL_IBus_Quit}
-!5 = !{ptr @SDL_Fcitx_SetFocus, ptr @SDL_IBus_SetFocus}
-!6 = !{ptr @SDL_Fcitx_Reset, ptr @SDL_IBus_Reset}
-!7 = !{ptr @SDL_Fcitx_ProcessKeyEvent, ptr @SDL_IBus_ProcessKeyEvent}
-!8 = !{ptr @SDL_Fcitx_UpdateTextInputArea, ptr @SDL_IBus_UpdateTextInputArea}
-!9 = !{ptr @SDL_Fcitx_PumpEvents, ptr @SDL_IBus_PumpEvents}
 end_hunk_0

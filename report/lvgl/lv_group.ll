@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %.backedge
   br i1 %or.cond77, label %bb.d, label %.critedge76
 
 bb.d:                                             ; preds = %bb.c
-  %i.j = tail call ptr %1(ptr noundef nonnull %0) #10, !callees !62
+  %i.j = tail call ptr %1(ptr noundef nonnull %0) #10
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %.backedge
@@ -220,7 +220,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   br i1 %.not68, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.m = tail call ptr %2(ptr noundef nonnull %0, ptr noundef %.159) #10, !callees !63 ; 2 uses
+  %i.m = tail call ptr %2(ptr noundef nonnull %0, ptr noundef %.159) #10 ; 2 uses
   %i.n = icmp eq ptr %i.m, %.157
   br i1 %i.n, label %.critedge76, label %bb.i
 
@@ -396,7 +396,7 @@ bb.b:                                             ; preds = %bb.a
 define i32 @lv_group_send_data(ptr nofree noundef readonly captures(address_is_null) %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 2 uses
-  store i32 %1, ptr %i.a, align 4, !tbaa !64
+  store i32 %1, ptr %i.a, align 4, !tbaa !62
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %.preheader, label %bb.b
 
@@ -597,7 +597,7 @@ bb.a:
 .lr.ph:                                           ; preds = %.lr.ph20
   %i.c = add i32 %.081219, 1                      ; 2 uses
   %i.d = icmp eq i32 %i.c, %1
-  br i1 %i.d, label %.lr.ph._crit_edge, label %.lr.ph20, !llvm.loop !65
+  br i1 %i.d, label %.lr.ph._crit_edge, label %.lr.ph20, !llvm.loop !63
 
 .lr.ph._crit_edge:                                ; preds = %.lr.ph, %.lr.ph.preheader
   %.013.lcssa = phi ptr [ %i.a, %.lr.ph.preheader ], [ %i.f, %.lr.ph ]
@@ -609,7 +609,7 @@ bb.a:
   %.01318 = phi ptr [ %i.f, %.lr.ph ], [ %i.a, %.lr.ph.preheader ]
   %i.f = tail call ptr @lv_ll_get_next(ptr noundef %0, ptr noundef nonnull %.01318) #10 ; 3 uses
   %.not = icmp eq ptr %i.f, null
-  br i1 %.not, label %.loopexit, label %.lr.ph, !llvm.loop !65
+  br i1 %.not, label %.loopexit, label %.lr.ph, !llvm.loop !63
 
 .loopexit:                                        ; preds = %.lr.ph20, %bb.a, %.lr.ph._crit_edge
   %.09 = phi ptr [ %i.e, %.lr.ph._crit_edge ], [ null, %bb.a ], [ null, %.lr.ph20 ]
@@ -640,7 +640,7 @@ bb.a:
   %.not = icmp eq ptr %i.d, null
   %i.e = icmp eq i32 %i.c, %0
   %or.cond = select i1 %.not, i1 true, i1 %i.e
-  br i1 %or.cond, label %._crit_edge, label %.lr.ph, !llvm.loop !66
+  br i1 %or.cond, label %._crit_edge, label %.lr.ph, !llvm.loop !64
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   %.0.lcssa = phi ptr [ %i.a, %bb.a ], [ %i.d, %.lr.ph ]
@@ -767,9 +767,7 @@ attributes #10 = { nounwind }
 !59 = distinct !{!59, !21}
 !60 = distinct !{!60, !21}
 !61 = distinct !{!61, !21}
-!62 = !{ptr @lv_ll_get_head, ptr @lv_ll_get_tail}
-!63 = !{ptr @lv_ll_get_next, ptr @lv_ll_get_prev}
-!64 = !{!8, !8, i64 0}
-!65 = distinct !{!65, !21}
-!66 = distinct !{!66, !21}
+!62 = !{!8, !8, i64 0}
+!63 = distinct !{!63, !21}
+!64 = distinct !{!64, !21}
 end_hunk_0

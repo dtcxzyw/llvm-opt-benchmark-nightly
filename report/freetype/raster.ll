@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %or.cond94, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  tail call void %3(ptr noundef nonnull %.077) #10, !callees !152
+  tail call void %3(ptr noundef nonnull %.077) #10
   br label %bb.r
 
 bb.n:                                             ; preds = %bb.l
@@ -510,5 +510,4 @@ attributes #10 = { nounwind }
 !149 = distinct !{!149, !85}
 !150 = !{!"llvm.loop.isvectorized", i32 1}
 !151 = !{!"llvm.loop.unroll.runtime.disable"}
-!152 = distinct !{null, ptr @Split_Cubic}
 end_hunk_0

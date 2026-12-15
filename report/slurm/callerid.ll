@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.d, %bb.e
 
 bb.f:                                             ; preds = %bb.e
   %i.x = load i64, ptr %i.d, align 8
-  %i.y = call i32 %4(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %5, i64 noundef %i.x, i32 noundef %2) #9, !callees !13 ; 2 uses
+  %i.y = call i32 %4(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %5, i64 noundef %i.x, i32 noundef %2) #9 ; 2 uses
   %i.z = icmp eq i32 %i.y, 0
   br i1 %i.z, label %bb.g, label %.outer, !llvm.loop !11
 
@@ -403,7 +403,7 @@ bb.c:                                             ; preds = %.lr.ph, %.backedge
   br i1 %.not, label %.loopexit, label %bb.c
 
 bb.d:                                             ; preds = %bb.c
-  %i.r = call i64 @__isoc23_strtol(ptr noundef nonnull %i.k, ptr noundef null, i32 noundef 10) #9, !inline_history !14
+  %i.r = call i64 @__isoc23_strtol(ptr noundef nonnull %i.k, ptr noundef null, i32 noundef 10) #9, !inline_history !13
   %i.s = trunc i64 %i.r to i32                    ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
@@ -432,7 +432,7 @@ bb.e:                                             ; preds = %bb.d
 .backedge.i:                                      ; preds = %bb.g, %bb.f, %.lr.ph.i
   %i.ab = call ptr @readdir(ptr noundef nonnull %i.v) #9 ; 2 uses
   %.not.i = icmp eq ptr %i.ab, null
-  br i1 %.not.i, label %.loopexit.i, label %.lr.ph.i, !llvm.loop !15
+  br i1 %.not.i, label %.loopexit.i, label %.lr.ph.i, !llvm.loop !14
 
 bb.f:                                             ; preds = %.lr.ph.i
   %i.ac = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.b, i64 noundef 4096, ptr noundef nonnull @.str.7, ptr noundef nonnull %i.a, ptr noundef nonnull %i.z) #9
@@ -564,7 +564,6 @@ attributes #10 = { nounwind willreturn memory(none) }
 !10 = distinct !{!10, !12, !8}
 !11 = distinct !{!11, !12, !8}
 !12 = !{!"llvm.loop.mustprogress"}
-!13 = !{ptr @_match_conn, ptr @_match_inode}
-!14 = distinct !{null}
-!15 = distinct !{!15, !8}
+!13 = distinct !{null}
+!14 = distinct !{!14, !8}
 end_hunk_0

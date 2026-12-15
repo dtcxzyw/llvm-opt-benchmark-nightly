@@ -205,7 +205,7 @@ bb.bg:                                            ; preds = %bb.bf
   %i.ds = load ptr, ptr %.024.i, align 8, !tbaa !740
   %i.dt = load i64, ptr %.024.i.sroa.phi, align 8, !tbaa !741
   %i.du = load i64, ptr %.024.i.sroa.phi11, align 8, !tbaa !742
-  %i.dv = call i32 %.046.i.i(ptr noundef nonnull %12, ptr noundef nonnull %.0.i9, ptr noundef %i.ds, i64 noundef %i.dt, i64 noundef %i.du) #33, !callees !1719, !inline_history !1716
+  %i.dv = call i32 %.046.i.i(ptr noundef nonnull %12, ptr noundef nonnull %.0.i9, ptr noundef %i.ds, i64 noundef %i.dt, i64 noundef %i.du) #33, !inline_history !1716
   %i.dw = icmp eq i32 %i.dv, 0
   %i.dx = zext i1 %i.dw to i32
   br label %render_field.exit.i
@@ -380,7 +380,7 @@ bb.cb:                                            ; preds = %bb.ca, %bb.bz, %bb.
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 3) i32 @MarkupIterator_next(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 24)) %1, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 4)) %2, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 24)) %3, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 24)) %4, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 4)) %5, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 4)) %6) unnamed_addr #1 !guid !1724 {
+define internal fastcc range(i32 0, 3) i32 @MarkupIterator_next(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 24)) %1, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 4)) %2, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 24)) %3, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 24)) %4, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 4)) %5, ptr nofree noundef nonnull writeonly captures(none) initializes((0, 4)) %6) unnamed_addr #1 !guid !1723 {
 bb.a:
   %i.a = getelementptr i8, ptr %1, i64 8          ; 3 uses
   %i.b = getelementptr i8, ptr %1, i64 16         ; 3 uses
@@ -402,14 +402,14 @@ bb.a:
   br i1 %.not, label %.lr.ph, label %parse_field.exit
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.k = load ptr, ptr %0, align 8, !tbaa !1725   ; 9 uses
+  %i.k = load ptr, ptr %0, align 8, !tbaa !1724   ; 9 uses
   %i.l = getelementptr i8, ptr %i.k, i64 32
   %i.m = getelementptr i8, ptr %i.k, i64 56       ; 6 uses
   br label %bb.c
 
 bb.b:                                             ; preds = %PyUnicode_READ_CHAR.exit
   %exitcond.not = icmp eq i64 %i.o, %i.j
-  br i1 %exitcond.not, label %.thread158, label %bb.c, !llvm.loop !1720
+  br i1 %exitcond.not, label %.thread158, label %bb.c, !llvm.loop !1719
 
 bb.c:                                             ; preds = %.lr.ph, %bb.b
   %i.n = phi i64 [ %i.h, %.lr.ph ], [ %i.o, %bb.b ] ; 5 uses
@@ -492,7 +492,7 @@ PyUnicode_READ_CHAR.exit:                         ; preds = %_PyUnicode_DATA.exi
   switch i32 %.0.i, label %bb.b [
     i32 123, label %bb.m
     i32 125, label %bb.m
-  ], !llvm.loop !1720
+  ], !llvm.loop !1719
 
 bb.m:                                             ; preds = %PyUnicode_READ_CHAR.exit, %PyUnicode_READ_CHAR.exit
   %i.ae = icmp sge i64 %i.o, %i.j                 ; 3 uses
@@ -596,7 +596,7 @@ bb.aa:                                            ; preds = %.thread158, %bb.z
   br label %parse_field.exit
 
 bb.ab:                                            ; preds = %bb.z
-  %.pre138 = load ptr, ptr %0, align 8, !tbaa !1725 ; 3 uses
+  %.pre138 = load ptr, ptr %0, align 8, !tbaa !1724 ; 3 uses
   br i1 %i.ae, label %bb.an, label %..thread109_crit_edge
 
 ..thread109_crit_edge:                            ; preds = %bb.ab
@@ -700,7 +700,7 @@ bb.al:                                            ; preds = %PyUnicode_READ_CHAR
   br label %bb.an
 
 bb.am:                                            ; preds = %.thread158
-  %.pre138164 = load ptr, ptr %0, align 8, !tbaa !1725
+  %.pre138164 = load ptr, ptr %0, align 8, !tbaa !1724
   store ptr %.pre138164, ptr %1, align 8, !tbaa !740
   store i64 %i.h, ptr %i.a, align 8, !tbaa !741
   store i64 %i.j, ptr %i.b, align 8, !tbaa !742
@@ -907,12 +907,12 @@ bb.bi:                                            ; preds = %PyUnicode_READ_CHAR
   %i.di = add nsw i64 %i.cr, 1                    ; 3 uses
   store i64 %i.di, ptr %i.g, align 8, !tbaa !741
   %exitcond.not.i = icmp eq i64 %i.di, %i.bu
-  br i1 %exitcond.not.i, label %.sink.split, label %.lr.ph.i, !llvm.loop !1721
+  br i1 %exitcond.not.i, label %.sink.split, label %.lr.ph.i, !llvm.loop !1720
 
 .backedge.i:                                      ; preds = %PyUnicode_READ_CHAR.exit80.i, %.preheader.i, %PyUnicode_READ_CHAR.exit.i
   %i.dj = phi i64 [ %i.bz, %PyUnicode_READ_CHAR.exit.i ], [ %i.bz, %.preheader.i ], [ %i.cr, %PyUnicode_READ_CHAR.exit80.i ] ; 3 uses
   %i.dk = icmp slt i64 %i.dj, %i.bu
-  br i1 %i.dk, label %bb.ao, label %PyUnicode_READ_CHAR.exit._crit_edge.i, !llvm.loop !1722
+  br i1 %i.dk, label %bb.ao, label %PyUnicode_READ_CHAR.exit._crit_edge.i, !llvm.loop !1721
 
 PyUnicode_READ_CHAR.exit._crit_edge.i:            ; preds = %.backedge.i, %PyUnicode_READ_CHAR.exit.i, %PyUnicode_READ_CHAR.exit.i, %PyUnicode_READ_CHAR.exit.i
   %i.dl = phi i64 [ %i.dj, %.backedge.i ], [ %i.bz, %PyUnicode_READ_CHAR.exit.i ], [ %i.bz, %PyUnicode_READ_CHAR.exit.i ], [ %i.bz, %PyUnicode_READ_CHAR.exit.i ] ; 8 uses
@@ -1222,7 +1222,7 @@ bb.ct:                                            ; preds = %bb.cs
 bb.cu:                                            ; preds = %bb.cs, %bb.cr, %PyUnicode_READ_CHAR.exit143.i
   %.1.i = phi i64 [ %.0156.i, %PyUnicode_READ_CHAR.exit143.i ], [ %i.fv, %bb.cr ], [ %i.fw, %bb.cs ]
   %exitcond136.not = icmp eq i64 %i.ff, %i.ex
-  br i1 %exitcond136.not, label %._crit_edge159.i, label %bb.ch, !llvm.loop !1723
+  br i1 %exitcond136.not, label %._crit_edge159.i, label %bb.ch, !llvm.loop !1722
 
 ._crit_edge159.i:                                 ; preds = %bb.cu, %bb.cg
   %i.fy = load ptr, ptr @PyExc_ValueError, align 8, !tbaa !648
@@ -1248,7 +1248,7 @@ parse_field.exit:                                 ; preds = %bb.am, %PyUnicode_R
 declare i32 @_PyUnicodeWriter_WriteSubstring(ptr noundef, ptr noundef, i64 noundef, i64 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 2) i32 @field_name_split(ptr noundef %0, i64 noundef %1, i64 noundef %2, ptr nofree noundef nonnull captures(none) %3, ptr nofree noundef nonnull captures(none) %4, ptr nofree noundef writeonly captures(none) %5, ptr nofree noundef captures(address_is_null) %6) unnamed_addr #1 !guid !1727 {
+define internal fastcc range(i32 0, 2) i32 @field_name_split(ptr noundef %0, i64 noundef %1, i64 noundef %2, ptr nofree noundef nonnull captures(none) %3, ptr nofree noundef nonnull captures(none) %4, ptr nofree noundef writeonly captures(none) %5, ptr nofree noundef captures(address_is_null) %6) unnamed_addr #1 !guid !1726 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 32
   %i.b = getelementptr i8, ptr %0, i64 56         ; 3 uses
@@ -1278,7 +1278,7 @@ bb.a:
 
 bb.b:                                             ; preds = %PyUnicode_READ_CHAR.exit
   %exitcond.not = icmp eq i64 %i.j, %smax
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1726
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1725
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.b
   %.049 = phi i64 [ %i.j, %bb.b ], [ %1, %.lr.ph.preheader ] ; 5 uses
@@ -1334,10 +1334,10 @@ PyUnicode_READ_CHAR.exit:                         ; preds = %_PyUnicode_DATA.exi
   switch i32 %.0.i, label %bb.b [
     i32 91, label %PyUnicode_READ_CHAR.exit._crit_edge
     i32 46, label %PyUnicode_READ_CHAR.exit._crit_edge
-  ], !llvm.loop !1726
+  ], !llvm.loop !1725
 
 PyUnicode_READ_CHAR.exit._crit_edge:              ; preds = %PyUnicode_READ_CHAR.exit, %PyUnicode_READ_CHAR.exit
-  br label %._crit_edge, !llvm.loop !1726
+  br label %._crit_edge, !llvm.loop !1725
 
 ._crit_edge:                                      ; preds = %bb.b, %PyUnicode_READ_CHAR.exit._crit_edge, %bb.a
   %.0.lcssa = phi i64 [ %.049, %PyUnicode_READ_CHAR.exit._crit_edge ], [ %smax, %bb.a ], [ %smax, %bb.b ] ; 3 uses
@@ -1434,17 +1434,17 @@ declare ptr @PyObject_GetItem(ptr noundef, ptr noundef) local_unnamed_addr #3
 declare ptr @PySequence_GetItem(ptr noundef, i64 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 3) i32 @FieldNameIterator_next(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull writeonly captures(none) %1, ptr nofree noundef nonnull writeonly captures(none) %2, ptr nofree noundef nonnull captures(none) %3) unnamed_addr #1 !guid !1730 {
+define internal fastcc range(i32 0, 3) i32 @FieldNameIterator_next(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull writeonly captures(none) %1, ptr nofree noundef nonnull writeonly captures(none) %2, ptr nofree noundef nonnull captures(none) %3) unnamed_addr #1 !guid !1729 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 24         ; 5 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !747  ; 5 uses
   %i.c = getelementptr i8, ptr %0, i64 16
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !1731 ; 7 uses
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !1730 ; 7 uses
   %.not = icmp slt i64 %i.b, %i.d
   br i1 %.not, label %bb.b, label %bb.al
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = load ptr, ptr %0, align 8, !tbaa !1732   ; 17 uses
+  %i.e = load ptr, ptr %0, align 8, !tbaa !1731   ; 17 uses
   %i.f = add nsw i64 %i.b, 1                      ; 7 uses
   store i64 %i.f, ptr %i.a, align 8, !tbaa !747
   %i.g = getelementptr i8, ptr %i.e, i64 32       ; 3 uses
@@ -1541,7 +1541,7 @@ bb.l:                                             ; preds = %PyUnicode_READ_CHAR
 
 bb.m:                                             ; preds = %PyUnicode_READ_CHAR.exit.i
   %exitcond.not.i = icmp eq i64 %i.ac, %i.d
-  br i1 %exitcond.not.i, label %_FieldNameIterator_attr.exit, label %.lr.ph58, !llvm.loop !1728
+  br i1 %exitcond.not.i, label %_FieldNameIterator_attr.exit, label %.lr.ph58, !llvm.loop !1727
 
 .lr.ph58:                                         ; preds = %bb.l, %bb.m
   %i.ab = phi i64 [ %i.ac, %bb.m ], [ %i.f, %bb.l ] ; 6 uses
@@ -1624,7 +1624,7 @@ PyUnicode_READ_CHAR.exit.i:                       ; preds = %_PyUnicode_DATA.exi
   switch i32 %.0.i.i18, label %bb.m [
     i32 91, label %bb.w
     i32 46, label %bb.w
-  ], !llvm.loop !1728
+  ], !llvm.loop !1727
 
 bb.w:                                             ; preds = %PyUnicode_READ_CHAR.exit.i, %PyUnicode_READ_CHAR.exit.i
   store i64 %i.ab, ptr %i.a, align 8, !tbaa !747
@@ -1648,7 +1648,7 @@ bb.x:                                             ; preds = %PyUnicode_READ_CHAR
 
 bb.y:                                             ; preds = %PyUnicode_READ_CHAR.exit.i28
   %exitcond.not.i21 = icmp eq i64 %i.ax, %i.d
-  br i1 %exitcond.not.i21, label %.sink.split, label %.lr.ph, !llvm.loop !1729
+  br i1 %exitcond.not.i21, label %.sink.split, label %.lr.ph, !llvm.loop !1728
 
 .lr.ph:                                           ; preds = %bb.x, %bb.y
   %i.aw = phi i64 [ %i.ax, %bb.y ], [ %i.f, %bb.x ] ; 5 uses
@@ -1729,7 +1729,7 @@ _PyUnicode_DATA.exit25.i.i40:                     ; preds = %bb.ah, %bb.ag
 PyUnicode_READ_CHAR.exit.i28:                     ; preds = %_PyUnicode_DATA.exit25.i.i40, %_PyUnicode_DATA.exit17.i.i26, %_PyUnicode_DATA.exit.i.i34
   %.0.i.i29 = phi i32 [ %i.bf, %_PyUnicode_DATA.exit.i.i34 ], [ %i.bj, %_PyUnicode_DATA.exit17.i.i26 ], [ %i.bm, %_PyUnicode_DATA.exit25.i.i40 ]
   %cond.i = icmp eq i32 %.0.i.i29, 93
-  br i1 %cond.i, label %bb.ai, label %bb.y, !llvm.loop !1729
+  br i1 %cond.i, label %bb.ai, label %bb.y, !llvm.loop !1728
 
 bb.ai:                                            ; preds = %PyUnicode_READ_CHAR.exit.i28
   %i.bn = getelementptr i8, ptr %3, i64 16
@@ -1766,7 +1766,7 @@ bb.al:                                            ; preds = %.sink.split, %bb.ak
 declare i32 @PySequence_Check(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc i64 @get_integer(ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #1 !guid !1734 {
+define internal fastcc i64 @get_integer(ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #1 !guid !1733 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 8
   %i.b = load i64, ptr %i.a, align 8, !tbaa !741  ; 2 uses
@@ -1879,7 +1879,7 @@ bb.m:                                             ; preds = %bb.k
   %i.ai = add nsw i64 %.019, 1                    ; 2 uses
   %i.aj = load i64, ptr %i.c, align 8, !tbaa !742
   %i.ak = icmp slt i64 %i.ai, %i.aj
-  br i1 %i.ak, label %.lr.ph, label %.loopexit, !llvm.loop !1733
+  br i1 %i.ak, label %.lr.ph, label %.loopexit, !llvm.loop !1732
 
 .loopexit:                                        ; preds = %PyUnicode_READ_CHAR.exit, %bb.m, %bb.a, %bb.l
   %.015 = phi i64 [ -1, %bb.l ], [ -1, %bb.a ], [ -1, %PyUnicode_READ_CHAR.exit ], [ %i.ah, %bb.m ]
@@ -1909,7 +1909,7 @@ declare ptr @_PyInterpreterState_Main() local_unnamed_addr #3
 declare ptr @_Py_hashtable_new_full(ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal i64 @hashtable_unicode_hash(ptr noundef %0) #1 !guid !1735 {
+define internal i64 @hashtable_unicode_hash(ptr noundef %0) #1 !guid !1734 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 24         ; 2 uses
   %.val10.i = load i64, ptr %i.a, align 8, !tbaa !664 ; 2 uses
@@ -1953,7 +1953,7 @@ unicode_hash.exit:                                ; preds = %bb.a, %_PyUnicode_D
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define internal range(i32 0, 2) i32 @hashtable_unicode_compare(ptr nofree noundef readonly captures(address) %0, ptr nofree noundef readonly captures(address) %1) #17 !guid !1736 {
+define internal range(i32 0, 2) i32 @hashtable_unicode_compare(ptr nofree noundef readonly captures(address) %0, ptr nofree noundef readonly captures(address) %1) #17 !guid !1735 {
 bb.a:
   %i.a = icmp ne ptr %0, null
   %i.b = icmp ne ptr %1, null
@@ -2034,7 +2034,7 @@ unicode_eq.exit:                                  ; preds = %_PyUnicode_DATA.exi
 }
 
 ; Function Attrs: inlinehint nounwind uwtable
-define internal fastcc void @_PyUnicode_InitStaticStrings() unnamed_addr #11 !guid !1737 {
+define internal fastcc void @_PyUnicode_InitStaticStrings() unnamed_addr #11 !guid !1736 {
 bb.a:
   %i.a = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 14128), align 8, !tbaa !642
   %i.b = tail call ptr @_Py_hashtable_get(ptr noundef %i.a, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 60760)) #33 ; 4 uses
@@ -2437,7 +2437,7 @@ _PyUnicode_InternStatic.exit6848:                 ; preds = %Py_DECREF.exit.i.i6
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @fieldnameiter_dealloc(ptr noundef %0) #1 !guid !1738 {
+define internal void @fieldnameiter_dealloc(ptr noundef %0) #1 !guid !1737 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !749  ; 4 uses
@@ -2465,7 +2465,7 @@ Py_XDECREF.exit:                                  ; preds = %bb.a, %bb.b, %bb.c,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @fieldnameiter_next(ptr nofree noundef captures(none) %0) #1 !guid !1739 {
+define internal ptr @fieldnameiter_next(ptr nofree noundef captures(none) %0) #1 !guid !1738 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
@@ -2562,7 +2562,7 @@ Py_XDECREF.exit18:                                ; preds = %bb.b, %bb.l, %bb.k,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @formatteriter_dealloc(ptr noundef %0) #1 !guid !1740 {
+define internal void @formatteriter_dealloc(ptr noundef %0) #1 !guid !1739 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !751  ; 4 uses
@@ -2590,7 +2590,7 @@ Py_XDECREF.exit:                                  ; preds = %bb.a, %bb.b, %bb.c,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @formatteriter_next(ptr nofree noundef captures(none) %0) #1 !guid !1742 {
+define internal ptr @formatteriter_next(ptr nofree noundef captures(none) %0) #1 !guid !1741 {
 bb.a:
   %1 = alloca %struct.SubString, align 8          ; 6 uses
   %2 = alloca %struct.SubString, align 8          ; 6 uses
@@ -2698,7 +2698,7 @@ bb.g:                                             ; preds = %SubString_new_objec
   br i1 %i.ar, label %_Py_NewRef.exit, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.as = tail call ptr @PyUnicode_New(i64 noundef 1, i32 noundef %i.am), !inline_history !1741 ; 8 uses
+  %i.as = tail call ptr @PyUnicode_New(i64 noundef 1, i32 noundef %i.am), !inline_history !1740 ; 8 uses
   %i.at = icmp eq ptr %i.as, null
   br i1 %i.at, label %_Py_NewRef.exit.thread47, label %bb.i
 
@@ -2872,7 +2872,7 @@ declare void @_Py_hashtable_destroy(ptr noundef) local_unnamed_addr #3
 declare void @PyObject_GC_Del(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @unicodeiter_len(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #1 !guid !1743 {
+define internal ptr @unicodeiter_len(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #1 !guid !1742 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 24
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !704  ; 2 uses
@@ -2894,7 +2894,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @unicodeiter_reduce(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #1 !guid !1744 {
+define internal ptr @unicodeiter_reduce(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #1 !guid !1743 {
 bb.a:
   %i.a = tail call ptr @_PyEval_GetBuiltin(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 88752)) #33 ; 2 uses
   %i.b = getelementptr i8, ptr %0, i64 24
@@ -2918,7 +2918,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal noundef ptr @unicodeiter_setstate(ptr nofree noundef captures(none) %0, ptr noundef %1) #1 !guid !1745 {
+define internal noundef ptr @unicodeiter_setstate(ptr nofree noundef captures(none) %0, ptr noundef %1) #1 !guid !1744 {
 bb.a:
   %i.a = tail call i64 @PyLong_AsSsize_t(ptr noundef %1) #33 ; 3 uses
   %i.b = icmp eq i64 %i.a, -1
@@ -2969,7 +2969,7 @@ declare ptr @_PyObject_GC_New(ptr noundef) local_unnamed_addr #3
 declare void @_Py_TriggerGC(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @config_get_codec_name(ptr nofree noundef captures(none) %0) unnamed_addr #1 !guid !1746 {
+define internal fastcc range(i32 -1, 1) i32 @config_get_codec_name(ptr nofree noundef captures(none) %0) unnamed_addr #1 !guid !1745 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #33
@@ -3085,7 +3085,7 @@ declare ptr @_PyMem_RawWcsdup(ptr noundef) local_unnamed_addr #3
 declare i32 @_Py_SetFileSystemEncoding(ptr noundef, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @formatter_field_name_split(ptr nofree readnone captures(none) %0, ptr noundef %1) #1 !guid !1747 {
+define internal ptr @formatter_field_name_split(ptr nofree readnone captures(none) %0, ptr noundef %1) #1 !guid !1746 {
 bb.a:
   %2 = alloca %struct.SubString, align 8          ; 6 uses
   %i.a = alloca i64, align 8                      ; 4 uses
@@ -3207,7 +3207,7 @@ Py_XDECREF.exit26:                                ; preds = %bb.o, %bb.n, %bb.m,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @formatter_parser(ptr nofree readnone captures(none) %0, ptr noundef %1) #1 !guid !1748 {
+define internal ptr @formatter_parser(ptr nofree readnone captures(none) %0, ptr noundef %1) #1 !guid !1747 {
 bb.a:
   %i.a = getelementptr i8, ptr %1, i64 8
   %.val11 = load ptr, ptr %i.a, align 8, !tbaa !650 ; 2 uses
@@ -3610,34 +3610,33 @@ begin_hunk_2_@llvm.experimental.vector.extract.last.active.v2i64
 !1716 = distinct !{null, null, null}
 !1717 = distinct !{!1717, !649}
 !1718 = !{i64 -642162210195278500}
-!1719 = !{ptr @_PyUnicode_FormatAdvancedWriter, ptr @_PyLong_FormatAdvancedWriter, ptr @_PyFloat_FormatAdvancedWriter, ptr @_PyComplex_FormatAdvancedWriter}
+!1719 = distinct !{!1719, !649}
 !1720 = distinct !{!1720, !649}
 !1721 = distinct !{!1721, !649}
 !1722 = distinct !{!1722, !649}
-!1723 = distinct !{!1723, !649}
-!1724 = !{i64 4025114970706501457}
-!1725 = !{!743, !480, i64 0}
-!1726 = distinct !{!1726, !649}
-!1727 = !{i64 -8276332380477559623}
+!1723 = !{i64 4025114970706501457}
+!1724 = !{!743, !480, i64 0}
+!1725 = distinct !{!1725, !649}
+!1726 = !{i64 -8276332380477559623}
+!1727 = distinct !{!1727, !649}
 !1728 = distinct !{!1728, !649}
-!1729 = distinct !{!1729, !649}
-!1730 = !{i64 6963350129770497991}
-!1731 = !{!746, !468, i64 16}
-!1732 = !{!746, !480, i64 0}
-!1733 = distinct !{!1733, !649}
-!1734 = !{i64 5616368826672151152}
-!1735 = !{i64 7558028485234272707}
-!1736 = !{i64 -485025379356816276}
-!1737 = !{i64 -8755785129291225628}
-!1738 = !{i64 -1653843980529806691}
-!1739 = !{i64 -7148611193376511646}
-!1740 = !{i64 -2302210600267310730}
-!1741 = distinct !{ptr @_PyUnicode_FromUCS4, ptr @PyUnicode_FromKindAndData, null}
-!1742 = !{i64 5072495063399225610}
-!1743 = !{i64 -139445267516776730}
-!1744 = !{i64 2678783523960191384}
-!1745 = !{i64 -616683929984226629}
-!1746 = !{i64 6097557083289454637}
-!1747 = !{i64 927138019399711325}
-!1748 = !{i64 -1042261417271870679}
+!1729 = !{i64 6963350129770497991}
+!1730 = !{!746, !468, i64 16}
+!1731 = !{!746, !480, i64 0}
+!1732 = distinct !{!1732, !649}
+!1733 = !{i64 5616368826672151152}
+!1734 = !{i64 7558028485234272707}
+!1735 = !{i64 -485025379356816276}
+!1736 = !{i64 -8755785129291225628}
+!1737 = !{i64 -1653843980529806691}
+!1738 = !{i64 -7148611193376511646}
+!1739 = !{i64 -2302210600267310730}
+!1740 = distinct !{ptr @_PyUnicode_FromUCS4, ptr @PyUnicode_FromKindAndData, null}
+!1741 = !{i64 5072495063399225610}
+!1742 = !{i64 -139445267516776730}
+!1743 = !{i64 2678783523960191384}
+!1744 = !{i64 -616683929984226629}
+!1745 = !{i64 6097557083289454637}
+!1746 = !{i64 927138019399711325}
+!1747 = !{i64 -1042261417271870679}
 end_hunk_2

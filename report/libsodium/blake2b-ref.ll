@@ -203,7 +203,7 @@ bb.e:                                             ; preds = %bb.c
   store i64 6620516959819538809, ptr %i.n, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 noundef 0, i64 noundef 128, i1 noundef false) #8
-  %i.o = call ptr @__memcpy_chk(ptr noundef nonnull %i.a, ptr noundef nonnull %2, i64 noundef %.sroa.0.1.insert.ext, i64 noundef 128) #8, !alias.scope !8 ; 0 uses
+  %i.o = call ptr @__memcpy_chk(ptr noundef nonnull %i.a, ptr noundef nonnull %2, i64 noundef %.sroa.0.1.insert.ext, i64 noundef 128) #8, !alias.scope !7 ; 0 uses
   %i.p = call i32 @blake2b_update(ptr noundef nonnull %0, ptr noundef nonnull %i.a, i64 noundef 128) ; 0 uses
   call void @sodium_memzero(ptr noundef nonnull %i.a, i64 noundef 128) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
@@ -259,7 +259,7 @@ bb.c:                                             ; preds = %bb.b
   %i.w = trunc nuw i128 %i.v to i64
   store i64 %i.w, ptr %i.d, align 1
   %i.x = load ptr, ptr @blake2b_compress, align 8
-  %i.y = tail call i32 %i.x(ptr noundef nonnull %0, ptr noundef %i.b) #8, !callees !4 ; 0 uses
+  %i.y = tail call i32 %i.x(ptr noundef nonnull %0, ptr noundef %i.b) #8 ; 0 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(128) %i.b, ptr noundef nonnull align 1 dereferenceable(128) %i.e, i64 noundef 128, i1 noundef false) #8
   %i.z = load i64, ptr %i.a, align 1
   %i.aa = add i64 %i.z, -128                      ; 2 uses
@@ -267,7 +267,7 @@ bb.c:                                             ; preds = %bb.b
   store i64 %i.aa, ptr %i.a, align 1
   %.131 = getelementptr i8, ptr %.03034, i64 %i.g
   %.not = icmp eq i64 %i.ab, 0
-  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !9
+  br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !8
 
 ._crit_edge:                                      ; preds = %bb.c, %.thread, %bb.a
   ret i32 0
@@ -339,7 +339,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h
   store <2 x i64> %i.k, ptr %i.r, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 noundef 0, i64 noundef 128, i1 noundef false) #8
-  %i.s = call ptr @__memcpy_chk(ptr noundef nonnull %i.a, ptr noundef nonnull %2, i64 noundef %.sroa.0.1.insert.ext, i64 noundef 128) #8, !alias.scope !14 ; 0 uses
+  %i.s = call ptr @__memcpy_chk(ptr noundef nonnull %i.a, ptr noundef nonnull %2, i64 noundef %.sroa.0.1.insert.ext, i64 noundef 128) #8, !alias.scope !13 ; 0 uses
   %i.t = call i32 @blake2b_update(ptr noundef nonnull %0, ptr noundef nonnull %i.a, i64 noundef 128) ; 0 uses
   call void @sodium_memzero(ptr noundef nonnull %i.a, i64 noundef 128) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
@@ -388,7 +388,7 @@ bb.e:                                             ; preds = %bb.d
   store i64 %i.r, ptr %i.h, align 1
   %i.s = load ptr, ptr @blake2b_compress, align 8
   %i.t = getelementptr i8, ptr %0, i64 96         ; 2 uses
-  %i.u = tail call i32 %i.s(ptr noundef nonnull %0, ptr noundef %i.t) #8, !callees !4 ; 0 uses
+  %i.u = tail call i32 %i.s(ptr noundef nonnull %0, ptr noundef %i.t) #8 ; 0 uses
   %i.v = load i64, ptr %i.d, align 1
   %i.w = add i64 %i.v, -128                       ; 3 uses
   store i64 %i.w, ptr %i.d, align 1
@@ -439,7 +439,7 @@ blake2b_set_lastblock.exit:                       ; preds = %bb.h, %bb.i
   %i.as = sub i64 256, %i.z
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 %i.ar, i8 noundef 0, i64 noundef %i.as, i1 noundef false) #8
   %i.at = load ptr, ptr @blake2b_compress, align 8
-  %i.au = tail call i32 %i.at(ptr noundef nonnull %0, ptr noundef %i.aq) #8, !callees !4 ; 0 uses
+  %i.au = tail call i32 %i.at(ptr noundef nonnull %0, ptr noundef %i.aq) #8 ; 0 uses
   %i.av = load <2 x i64>, ptr %0, align 1
   store <2 x i64> %i.av, ptr %i.a, align 16
   %i.aw = getelementptr i8, ptr %0, i64 16
@@ -720,15 +720,14 @@ attributes #9 = { noreturn nounwind }
 !1 = !{i32 7, !"PIE Level", i32 2}
 !2 = !{i32 7, !"uwtable", i32 2}
 !3 = !{!"Ubuntu clang version 24.0.0 (++20260903081701+7ece48b9e5bb-1~exp1~20260903201841.1826)"}
-!4 = !{ptr @blake2b_compress_avx2, ptr @blake2b_compress_sse41, ptr @blake2b_compress_ssse3, ptr @blake2b_compress_ref}
-!5 = distinct !{!5, i1 true, !"memcpy.inline"}
-!6 = distinct !{!6, !5, !"memcpy.inline: argument 1"}
-!7 = distinct !{!7, !5, !"memcpy.inline: argument 0"}
-!8 = !{!7, !6}
-!9 = distinct !{!9, !10}
-!10 = !{!"llvm.loop.mustprogress"}
-!11 = distinct !{!11, i1 true, !"memcpy.inline"}
-!12 = distinct !{!12, !11, !"memcpy.inline: argument 1"}
-!13 = distinct !{!13, !11, !"memcpy.inline: argument 0"}
-!14 = !{!13, !12}
+!4 = distinct !{!4, i1 true, !"memcpy.inline"}
+!5 = distinct !{!5, !4, !"memcpy.inline: argument 1"}
+!6 = distinct !{!6, !4, !"memcpy.inline: argument 0"}
+!7 = !{!6, !5}
+!8 = distinct !{!8, !9}
+!9 = !{!"llvm.loop.mustprogress"}
+!10 = distinct !{!10, i1 true, !"memcpy.inline"}
+!11 = distinct !{!11, !10, !"memcpy.inline: argument 1"}
+!12 = distinct !{!12, !10, !"memcpy.inline: argument 0"}
+!13 = !{!12, !11}
 end_hunk_0

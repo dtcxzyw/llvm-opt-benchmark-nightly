@@ -203,7 +203,7 @@ bb.g:                                             ; preds = %bb.e
   %i.al = zext i16 %i.ai to i32
   %i.am = add nsw i32 %.05159, 4
   %i.an = add nsw i32 %.05159, %i.al
-  %i.ao = call i32 %5(ptr noundef %0, ptr noundef %1, ptr noundef %i.ae, i32 noundef %i.am, i32 noundef %i.an), !callees !14 ; 2 uses
+  %i.ao = call i32 %5(ptr noundef %0, ptr noundef %1, ptr noundef %i.ae, i32 noundef %i.am, i32 noundef %i.an) ; 2 uses
   %i.ap = icmp slt i32 %i.ao, %4
   br i1 %i.ap, label %.lr.ph, label %.loopexit, !llvm.loop !13
 
@@ -251,7 +251,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e
   %i.j = tail call ptr @proto_tree_add_item(ptr noundef %2, i32 noundef %i.i, ptr noundef %0, i32 noundef %.02327, i32 noundef %.sink36, i32 noundef 0) ; 0 uses
   %i.k = add i32 %.02327, %.sink36                ; 2 uses
   %i.l = icmp slt i32 %i.k, %4
-  br i1 %i.l, label %bb.b, label %.loopexit, !llvm.loop !15
+  br i1 %i.l, label %bb.b, label %.loopexit, !llvm.loop !14
 
 .loopexit:                                        ; preds = %bb.d, %bb.f, %bb.a, %bb.c
   ret i32 %4
@@ -296,7 +296,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e
   %i.j = tail call ptr @proto_tree_add_item(ptr noundef %2, i32 noundef %i.i, ptr noundef %0, i32 noundef %.02327, i32 noundef %.sink36, i32 noundef 0) ; 0 uses
   %i.k = add nsw i32 %.02327, %.sink36            ; 2 uses
   %i.l = icmp slt i32 %i.k, %4
-  br i1 %i.l, label %bb.b, label %.loopexit, !llvm.loop !16
+  br i1 %i.l, label %bb.b, label %.loopexit, !llvm.loop !15
 
 .loopexit:                                        ; preds = %bb.d, %bb.f, %bb.a, %bb.c
   ret i32 %4
@@ -347,7 +347,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e
   %i.n = tail call ptr @proto_tree_add_item(ptr noundef %2, i32 noundef %i.m, ptr noundef %0, i32 noundef %i.l, i32 noundef 4, i32 noundef 0) ; 0 uses
   %i.o = add nsw i32 %.03135, %.sink              ; 2 uses
   %i.p = icmp slt i32 %i.o, %4
-  br i1 %i.p, label %bb.b, label %.loopexit, !llvm.loop !17
+  br i1 %i.p, label %bb.b, label %.loopexit, !llvm.loop !16
 
 .loopexit:                                        ; preds = %bb.d, %bb.f, %bb.a, %bb.c
   ret i32 %4
@@ -673,7 +673,7 @@ bb.e:                                             ; preds = %.lr.ph, %bb.d
   %i.ac = add nsw i32 %.053, 1                    ; 2 uses
   %i.ad = tail call ptr @proto_tree_add_item(ptr noundef %2, i32 noundef %i.ab, ptr noundef %0, i32 noundef %.053, i32 noundef 1, i32 noundef 0) ; 0 uses
   %i.ae = icmp slt i32 %i.ac, %i.q
-  br i1 %i.ae, label %.lr.ph, label %.loopexit, !llvm.loop !18
+  br i1 %i.ae, label %.lr.ph, label %.loopexit, !llvm.loop !17
 
 .loopexit:                                        ; preds = %.lr.ph, %bb.e, %bb.c, %bb.b
   ret i32 %4
@@ -716,9 +716,8 @@ attributes #3 = { nounwind }
 !11 = !{}
 !12 = distinct !{!12, !6}
 !13 = distinct !{!13, !6}
-!14 = !{ptr @handle_olsr_hello_rfc, ptr @handle_olsr_hello_olsrorg}
+!14 = distinct !{!14, !6}
 !15 = distinct !{!15, !6}
 !16 = distinct !{!16, !6}
 !17 = distinct !{!17, !6}
-!18 = distinct !{!18, !6}
 end_hunk_0

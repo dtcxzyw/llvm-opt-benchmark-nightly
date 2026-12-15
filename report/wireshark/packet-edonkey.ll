@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j
   %i.ak = add i32 %i.h, -1
-  tail call void %.071(i8 noundef zeroext %i.u, ptr noundef %0, ptr noundef %1, i32 noundef 6, i32 noundef %i.ak, ptr noundef nonnull %.073), !callees !10
+  tail call void %.071(i8 noundef zeroext %i.u, ptr noundef %0, ptr noundef %1, i32 noundef 6, i32 noundef %i.ak, ptr noundef nonnull %.073)
   br label %bb.m
 
 bb.l:                                             ; preds = %bb.j
@@ -215,7 +215,7 @@ bb.l:                                             ; preds = %bb.j
   %i.ap = tail call ptr @proto_item_add_subtree(ptr noundef %i.an, i32 noundef %i.ao)
   %i.aq = tail call ptr @add_new_data_source(ptr noundef %1, ptr noundef nonnull %.1, ptr noundef @.str.390) ; 0 uses
   %i.ar = tail call i32 @tvb_captured_length(ptr noundef nonnull %.1)
-  tail call void %.071(i8 noundef zeroext %i.u, ptr noundef nonnull %.1, ptr noundef %1, i32 noundef 0, i32 noundef %i.ar, ptr noundef %i.ap), !callees !10
+  tail call void %.071(i8 noundef zeroext %i.u, ptr noundef nonnull %.1, ptr noundef %1, i32 noundef 0, i32 noundef %i.ar, ptr noundef %i.ap)
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.i, %bb.l, %bb.k, %bb.h
@@ -498,7 +498,7 @@ bb.ac:                                            ; preds = %bb.b
   %i.cx = add i32 %.3263, 4                       ; 2 uses
   %i.cy = add nuw nsw i32 %.0239262, 1            ; 2 uses
   %exitcond.not = icmp eq i32 %i.cy, %smax
-  br i1 %exitcond.not, label %.lr.ph266.preheader, label %.lr.ph, !llvm.loop !11
+  br i1 %exitcond.not, label %.lr.ph266.preheader, label %.lr.ph, !llvm.loop !10
 
 .lr.ph266:                                        ; preds = %.lr.ph266.preheader, %.lr.ph266
   %.4265 = phi i32 [ %i.db, %.lr.ph266 ], [ %i.cx, %.lr.ph266.preheader ] ; 2 uses
@@ -508,7 +508,7 @@ bb.ac:                                            ; preds = %bb.b
   %i.db = add i32 %.4265, 4                       ; 2 uses
   %i.dc = add nuw nsw i32 %.1240264, 1            ; 2 uses
   %exitcond270.not = icmp eq i32 %i.dc, %smax269
-  br i1 %exitcond270.not, label %.thread260, label %.lr.ph266, !llvm.loop !12
+  br i1 %exitcond270.not, label %.thread260, label %.lr.ph266, !llvm.loop !11
 
 bb.ad:                                            ; preds = %bb.b
   %i.dd = load i32, ptr @hf_edonkey_file_hash, align 4
@@ -911,7 +911,7 @@ bb.ap:                                            ; preds = %.lr.ph.i
 bb.aq:                                            ; preds = %bb.ao, %bb.an, %dissect_edonkey_file_status.exit173.i, %bb.ak, %bb.aj, %bb.ai, %bb.x
   %.2.i = phi i32 [ %i.ej, %bb.x ], [ %i.fy, %bb.ai ], [ %i.gf, %bb.aj ], [ %i.gm, %bb.ak ], [ %i.hi, %dissect_edonkey_file_status.exit173.i ], [ %i.ia, %bb.an ], [ %i.ik, %bb.ao ] ; 2 uses
   %i.io = icmp slt i32 %.2.i, %i.e
-  br i1 %i.io, label %.lr.ph.i, label %dissect_emule_multipacket.exit, !llvm.loop !13
+  br i1 %i.io, label %.lr.ph.i, label %dissect_emule_multipacket.exit, !llvm.loop !12
 
 bb.ar:                                            ; preds = %bb.b
   tail call void @dissect_edonkey_tcp_message(i8 noundef zeroext %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, i32 noundef %.0, ptr noundef %5)
@@ -1314,7 +1314,7 @@ bb.u:                                             ; preds = %bb.v, %.preheader.i
 bb.v:                                             ; preds = %bb.u
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
   %.not.i.i = icmp eq i64 %indvars.iv.next.i.i, 41
-  br i1 %.not.i.i, label %edonkey_metatag_name_get_type.exit.thread, label %bb.u, !llvm.loop !14
+  br i1 %.not.i.i, label %edonkey_metatag_name_get_type.exit.thread, label %bb.u, !llvm.loop !13
 
 lookup_str_index.exit.i:                          ; preds = %bb.u
   %i.co = load i32, ptr %i.cj, align 16
@@ -1717,7 +1717,7 @@ bb.ak:                                            ; preds = %bb.aj, %bb.ai, %bb.
   %.1287 = phi i32 [ %i.hx, %bb.ac ], [ %i.hy, %bb.ad ], [ %i.id, %bb.ae ], [ %i.ie, %bb.af ], [ %i.if, %bb.ag ], [ %i.ig, %bb.ah ], [ %i.ih, %bb.ai ], [ %i.il, %bb.aj ]
   %i.im = add nuw nsw i32 %spec.select, 1
   %.not.not = icmp slt i32 %spec.select, %i.hq
-  br i1 %.not.not, label %bb.ac, label %._crit_edge, !llvm.loop !15
+  br i1 %.not.not, label %bb.ac, label %._crit_edge, !llvm.loop !14
 
 ._crit_edge:                                      ; preds = %bb.ak
   %i.in = icmp eq i8 %i.hv, -1
@@ -2120,10 +2120,9 @@ attributes #10 = { nounwind willreturn memory(read) }
 !7 = !{!"llvm.loop.mustprogress"}
 !8 = !{i8 0, i8 2}
 !9 = !{}
-!10 = !{ptr @dissect_edonkey_tcp_message, ptr @dissect_emule_tcp_message}
+!10 = distinct !{!10, !7}
 !11 = distinct !{!11, !7}
 !12 = distinct !{!12, !7}
 !13 = distinct !{!13, !7}
 !14 = distinct !{!14, !7}
-!15 = distinct !{!15, !7}
 end_hunk_4

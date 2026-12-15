@@ -13,7 +13,7 @@ switch.lookup:
   %i.c = zext nneg i32 %i.b to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.agapply, i64 %i.c
   %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
-  %i.d = tail call ptr %switch.load(ptr noundef %0, ptr noundef nonnull %1) #3, !callees !8 ; 2 uses
+  %i.d = tail call ptr %switch.load(ptr noundef %0, ptr noundef nonnull %1) #3 ; 2 uses
   %.not = icmp eq ptr %i.d, null
   br i1 %.not, label %bb.b, label %bb.a
 
@@ -81,7 +81,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 .lr.ph:                                           ; preds = %bb.c, %bb.e
   %.024 = phi ptr [ %i.c, %bb.e ], [ %i.a, %bb.c ] ; 3 uses
-  %i.b = tail call ptr %4(ptr noundef nonnull %.024, ptr noundef nonnull %1) #3, !callees !8 ; 2 uses
+  %i.b = tail call ptr %4(ptr noundef nonnull %.024, ptr noundef nonnull %1) #3 ; 2 uses
   %.not22 = icmp eq ptr %i.b, null
   br i1 %.not22, label %bb.e, label %bb.d
 
@@ -92,7 +92,7 @@ bb.d:                                             ; preds = %.lr.ph
 bb.e:                                             ; preds = %.lr.ph, %bb.d
   %i.c = tail call ptr @agnxtsubg(ptr noundef nonnull %.024) #3 ; 2 uses
   %.not = icmp eq ptr %i.c, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !9
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !8
 
 ._crit_edge:                                      ; preds = %bb.e, %bb.c
   br i1 %5, label %bb.g, label %bb.f
@@ -132,7 +132,6 @@ attributes #3 = { nounwind }
 !5 = !{!"int", !4, i64 0}
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
-!8 = !{ptr @subgraph_search, ptr @subnode_search, ptr @subedge_search}
-!9 = distinct !{!9, !10}
-!10 = !{!"llvm.loop.mustprogress"}
+!8 = distinct !{!8, !9}
+!9 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

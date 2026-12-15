@@ -202,7 +202,7 @@ bb.q:                                             ; preds = %.thread101
 bb.r:                                             ; preds = %bb.q
   %i.az = load ptr, ptr %i.c, align 8, !tbaa !23
   %i.ba = load i64, ptr %i.d, align 8, !tbaa !27
-  %i.bb = call i32 %.05199106(ptr noundef %.056136, ptr noundef %i.az, i64 noundef %i.ba, i32 noundef %.050100105) #4, !callees !28 ; 2 uses
+  %i.bb = call i32 %.05199106(ptr noundef %.056136, ptr noundef %i.az, i64 noundef %i.ba, i32 noundef %.050100105) #4 ; 2 uses
   %i.bc = icmp eq i32 %i.bb, 2
   br i1 %i.bc, label %bb.s, label %bb.v
 
@@ -219,7 +219,7 @@ bb.t:                                             ; preds = %bb.s
 bb.u:                                             ; preds = %bb.t
   %i.bg = load ptr, ptr %i.c, align 8, !tbaa !23
   %i.bh = load i64, ptr %i.d, align 8, !tbaa !27
-  %i.bi = call i32 %.05199106(ptr noundef nonnull %i.be, ptr noundef %i.bg, i64 noundef %i.bh, i32 noundef %.050100105) #4, !callees !28
+  %i.bi = call i32 %.05199106(ptr noundef nonnull %i.be, ptr noundef %i.bg, i64 noundef %i.bh, i32 noundef %.050100105) #4
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.u, %bb.r
@@ -566,7 +566,7 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.h
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !30
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !29
   %i.p = tail call i32 @EVP_CIPHER_nid(ptr noundef %i.o) #4
   %i.q = tail call ptr @OBJ_nid2sn(i32 noundef %i.p) #4 ; 2 uses
   %i.r = icmp eq ptr %i.q, null
@@ -578,7 +578,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.j
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i8 0, ptr %i.a, align 16, !tbaa !31
+  store i8 0, ptr %i.a, align 16, !tbaa !30
   call void @PEM_proc_type(ptr noundef nonnull %i.a, i32 noundef 10) #4
   %i.t = zext i32 %.0 to i64
   call void @PEM_dek_info(ptr noundef nonnull %i.a, ptr noundef nonnull %i.q, i64 noundef %i.t, ptr noundef nonnull %i.s) #4
@@ -696,11 +696,10 @@ attributes #5 = { nounwind willreturn memory(read) }
 !22 = !{!15, !14, i64 56}
 !23 = !{!14, !14, i64 0}
 !24 = !{!15, !5, i64 48}
-!25 = distinct !{!25, !29}
+!25 = distinct !{!25, !28}
 !26 = !{!"long", !4, i64 0}
 !27 = !{!26, !26, i64 0}
-!28 = !{ptr @parse_x509, ptr @parse_x509_aux, ptr @parse_crl, ptr @parse_key}
-!29 = !{!"llvm.loop.mustprogress"}
-!30 = !{!15, !12, i64 24}
-!31 = !{!4, !4, i64 0}
+!28 = !{!"llvm.loop.mustprogress"}
+!29 = !{!15, !12, i64 24}
+!30 = !{!4, !4, i64 0}
 end_hunk_0

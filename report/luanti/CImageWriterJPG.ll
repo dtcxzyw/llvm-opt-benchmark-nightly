@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.f, %_ZN5videoL14
 
 bb.e:                                             ; preds = %bb.d
   invoke void %switch.load(ptr noundef %.0.i, i32 noundef %.sroa.0.0.copyload.i, ptr noundef nonnull %i.ad)
-          to label %bb.f unwind label %_ZNSt10unique_ptrIA_hSt14default_deleteIS0_EED2Ev.exit.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !callees !76, !inline_history !55
+          to label %bb.f unwind label %_ZNSt10unique_ptrIA_hSt14default_deleteIS0_EED2Ev.exit.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !inline_history !55
 
 bb.f:                                             ; preds = %bb.e
   %i.an = getelementptr inbounds nuw i8, ptr %.0.i, i64 %i.aj
@@ -308,7 +308,7 @@ bb.e:                                             ; preds = %bb.d
   %i.ab = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.aa
   %i.ac = load i8, ptr %i.ab, align 1, !tbaa !16  ; 2 uses
   %.not20.i = icmp eq i8 %i.ac, 0
-  br i1 %.not20.i, label %._crit_edge.loopexit.i, label %.lr.ph.i, !llvm.loop !77
+  br i1 %.not20.i, label %._crit_edge.loopexit.i, label %.lr.ph.i, !llvm.loop !76
 
 ._crit_edge.loopexit.i:                           ; preds = %bb.e
   %i.ad = zext i32 %i.y to i64
@@ -355,7 +355,7 @@ bb.g:                                             ; preds = %bb.f
   %i.aw = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.av
   %i.ax = load i8, ptr %i.aw, align 1, !tbaa !16  ; 2 uses
   %.not20.i23 = icmp eq i8 %i.ax, 0
-  br i1 %.not20.i23, label %._crit_edge.loopexit.i24, label %.lr.ph.i17, !llvm.loop !77
+  br i1 %.not20.i23, label %._crit_edge.loopexit.i24, label %.lr.ph.i17, !llvm.loop !76
 
 ._crit_edge.loopexit.i24:                         ; preds = %bb.g
   %i.ay = zext i32 %i.at to i64
@@ -402,7 +402,7 @@ bb.i:                                             ; preds = %bb.h
   %i.br = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.bq
   %i.bs = load i8, ptr %i.br, align 1, !tbaa !16  ; 2 uses
   %.not20.i38 = icmp eq i8 %i.bs, 0
-  br i1 %.not20.i38, label %._crit_edge.loopexit.i39, label %.lr.ph.i32, !llvm.loop !77
+  br i1 %.not20.i38, label %._crit_edge.loopexit.i39, label %.lr.ph.i32, !llvm.loop !76
 
 ._crit_edge.loopexit.i39:                         ; preds = %bb.i
   %i.bt = zext i32 %i.bo to i64
@@ -624,6 +624,5 @@ attributes #13 = { nounwind }
 !73 = !{!60, !11, i64 24}
 !74 = !{!36, !5, i64 340}
 !75 = !{!36, !5, i64 52}
-!76 = !{ptr @_ZN5video15CColorConverter22convert_R8G8B8toR8G8B8EPKviPv, ptr @_ZN5video15CColorConverter24convert_A8R8G8B8toR8G8B8EPKviPv, ptr @_ZN5video15CColorConverter24convert_A1R5G5B5toB8G8R8EPKviPv, ptr @_ZN5video15CColorConverter22convert_R5G6B5toR8G8B8EPKviPv}
-!77 = distinct !{!77, !43}
+!76 = distinct !{!76, !43}
 end_hunk_0

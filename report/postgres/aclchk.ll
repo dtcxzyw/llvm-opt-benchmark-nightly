@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %.lr.ph97
   br i1 %.not89, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  call void %3(ptr noundef nonnull %0, ptr noundef nonnull %i.ap) #10, !callees !23
+  call void %3(ptr noundef nonnull %0, ptr noundef nonnull %i.ap) #10
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
@@ -605,7 +605,7 @@ bb.a:
   %i.n = call ptr @lappend_oid(ptr noundef %.011, i32 noundef %i.m) #10 ; 2 uses
   %i.o = call ptr @heap_getnext(ptr noundef %i.e, i32 noundef 1) #10 ; 2 uses
   %.not = icmp eq ptr %i.o, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !24
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !23
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   %.0.lcssa = phi ptr [ null, %bb.a ], [ %i.n, %.lr.ph ]
@@ -614,7 +614,7 @@ bb.a:
   %i.r = load ptr, ptr %i.q, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 24
   %i.t = load ptr, ptr %i.s, align 8
-  call void %i.t(ptr noundef nonnull %i.e) #10, !inline_history !25
+  call void %i.t(ptr noundef nonnull %i.e) #10, !inline_history !24
   call void @table_close(ptr noundef %i.d, i32 noundef 1) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #10
   ret ptr %.0.lcssa
@@ -719,7 +719,6 @@ attributes #13 = { noreturn nounwind }
 !20 = !{i8 76, i8 115}
 !21 = distinct !{!21, !6}
 !22 = distinct !{!22, !6}
-!23 = !{ptr @ExecGrant_Type_check, ptr @ExecGrant_Language_check}
-!24 = distinct !{!24, !6}
-!25 = distinct !{null}
+!23 = distinct !{!23, !6}
+!24 = distinct !{null}
 end_hunk_1

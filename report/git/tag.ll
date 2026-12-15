@@ -204,7 +204,7 @@ _.exit:                                           ; preds = %bb.f, %bb.g
 bb.h:                                             ; preds = %strbuf_setlen.exit
   %i.p = load ptr, ptr %.0813, align 8, !tbaa !14
   %i.q = load ptr, ptr %i.c, align 8, !tbaa !34
-  %i.r = call i32 %1(ptr noundef %i.p, ptr noundef %i.q, ptr noundef nonnull %4, ptr noundef nonnull %2) #13, !callees !103
+  %i.r = call i32 %1(ptr noundef %i.p, ptr noundef %i.q, ptr noundef nonnull %4, ptr noundef nonnull %2) #13
   %.not10 = icmp eq i32 %i.r, 0
   %spec.select = select i1 %.not10, i32 %.014, i32 1
   br label %bb.i
@@ -554,7 +554,6 @@ attributes #16 = { cold nounwind }
 !99 = !{!98, !98, i64 0}
 !100 = !{!88, !84, i64 456}
 !101 = !{!32, !16, i64 16}
-!102 = distinct !{!102, !104}
-!103 = !{ptr @verify_tag, ptr @collect_tags}
-!104 = !{!"llvm.loop.mustprogress"}
+!102 = distinct !{!102, !103}
+!103 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

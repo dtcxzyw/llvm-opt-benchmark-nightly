@@ -202,13 +202,13 @@ bb.e:                                             ; preds = %bb.c
   br i1 %.not11, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.g = call i32 %0() #12, !callees !27
+  %i.g = call i32 %0() #12
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.e, %bb.f
   %i.h = phi i32 [ %i.g, %bb.f ], [ 0, %bb.e ]
   %i.i = load ptr, ptr %i.a, align 8, !tbaa !14
-  %i.j = load i64, ptr %i.b, align 8, !tbaa !29
+  %i.j = load i64, ptr %i.b, align 8, !tbaa !28
   %i.k = call ptr @ASN1_OBJECT_create(i32 noundef %i.h, ptr noundef %i.i, i64 noundef %i.j, ptr noundef %2, ptr noundef %3) #12
   %i.l = load ptr, ptr %i.a, align 8, !tbaa !14
   call void @OPENSSL_free(ptr noundef %i.l) #12
@@ -427,7 +427,7 @@ obj_add_object.exit.thread:                       ; preds = %bb.j
 
 bb.k:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #12
-  store ptr null, ptr %i.d, align 8, !tbaa !30
+  store ptr null, ptr %i.d, align 8, !tbaa !29
   %i.ae = call i32 @OPENSSL_lh_insert(ptr noundef nonnull %i.z, ptr noundef nonnull %i.d, ptr noundef nonnull %i.e, ptr noundef nonnull @lh_ASN1_OBJECT_call_hash_func, ptr noundef nonnull @lh_ASN1_OBJECT_call_cmp_func) #12 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #12
   %i.af = getelementptr inbounds nuw i8, ptr %i.e, i64 20
@@ -444,7 +444,7 @@ bb.l:                                             ; preds = %bb.k
 bb.m:                                             ; preds = %bb.l
   %i.aj = load ptr, ptr @global_added_by_data, align 8, !tbaa !24
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #12
-  store ptr null, ptr %i.c, align 8, !tbaa !30
+  store ptr null, ptr %i.c, align 8, !tbaa !29
   %i.ak = call i32 @OPENSSL_lh_insert(ptr noundef %i.aj, ptr noundef nonnull %i.c, ptr noundef nonnull %i.e, ptr noundef nonnull @lh_ASN1_OBJECT_call_hash_func, ptr noundef nonnull @lh_ASN1_OBJECT_call_cmp_func) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #12
   %i.al = and i32 %i.ak, %i.ae
@@ -459,7 +459,7 @@ bb.n:                                             ; preds = %bb.m, %bb.l, %bb.k
 bb.o:                                             ; preds = %bb.n
   %i.an = load ptr, ptr @global_added_by_short_name, align 8, !tbaa !24
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #12
-  store ptr null, ptr %i.b, align 8, !tbaa !30
+  store ptr null, ptr %i.b, align 8, !tbaa !29
   %i.ao = call i32 @OPENSSL_lh_insert(ptr noundef %i.an, ptr noundef nonnull %i.b, ptr noundef nonnull %i.e, ptr noundef nonnull @lh_ASN1_OBJECT_call_hash_func, ptr noundef nonnull @lh_ASN1_OBJECT_call_cmp_func) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #12
   %i.ap = and i32 %i.ao, %.0.i
@@ -475,7 +475,7 @@ bb.p:                                             ; preds = %bb.o, %bb.n
 bb.q:                                             ; preds = %bb.p
   %i.as = load ptr, ptr @global_added_by_long_name, align 8, !tbaa !24
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
-  store ptr null, ptr %i.a, align 8, !tbaa !30
+  store ptr null, ptr %i.a, align 8, !tbaa !29
   %i.at = call i32 @OPENSSL_lh_insert(ptr noundef %i.as, ptr noundef nonnull %i.a, ptr noundef nonnull %i.e, ptr noundef nonnull @lh_ASN1_OBJECT_call_hash_func, ptr noundef nonnull @lh_ASN1_OBJECT_call_cmp_func) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   %i.au = and i32 %i.at, %.1.i
@@ -501,9 +501,9 @@ bb.s:                                             ; preds = %obj_add_object.exit
 define internal i32 @obj_next_nid() #0 {
 bb.a:
   tail call void @CRYPTO_STATIC_MUTEX_lock_write(ptr noundef nonnull @global_next_nid_lock) #12
-  %i.a = load i32, ptr @global_next_nid, align 4, !tbaa !31 ; 2 uses
+  %i.a = load i32, ptr @global_next_nid, align 4, !tbaa !30 ; 2 uses
   %i.b = add i32 %i.a, 1
-  store i32 %i.b, ptr @global_next_nid, align 4, !tbaa !31
+  store i32 %i.b, ptr @global_next_nid, align 4, !tbaa !30
   tail call void @CRYPTO_STATIC_MUTEX_unlock_write(ptr noundef nonnull @global_next_nid_lock) #12
   ret i32 %i.a
 }
@@ -685,9 +685,8 @@ attributes #15 = { nounwind willreturn memory(read) }
 !24 = !{!23, !23, i64 0}
 !25 = !{!"short", !6, i64 0}
 !26 = !{!25, !25, i64 0}
-!27 = !{ptr @obj_next_nid}
-!28 = !{!"long", !6, i64 0}
-!29 = !{!28, !28, i64 0}
-!30 = !{!10, !10, i64 0}
-!31 = !{!7, !7, i64 0}
+!27 = !{!"long", !6, i64 0}
+!28 = !{!27, !27, i64 0}
+!29 = !{!10, !10, i64 0}
+!30 = !{!7, !7, i64 0}
 end_hunk_0

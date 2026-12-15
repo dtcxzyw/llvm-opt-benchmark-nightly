@@ -202,7 +202,7 @@ switch.lookup:                                    ; preds = %bb.a
   %.04082.us = phi i32 [ %i.s, %thread-pre-split.us ], [ 0, %.lr.ph84 ]
   %i.i = load ptr, ptr %6, align 8, !tbaa !23
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
-  %i.j = call noundef i32 %switch.load(ptr noundef nonnull %6, ptr noundef nonnull %i.a) #6, !callees !35
+  %i.j = call noundef i32 %switch.load(ptr noundef nonnull %6, ptr noundef nonnull %i.a) #6
   %.not61.us = icmp eq i32 %i.j, 0
   br i1 %.not61.us, label %.split.us, label %bb.b
 
@@ -212,7 +212,7 @@ bb.b:                                             ; preds = %.lr.ph84.split.us
   %i.m = load i64, ptr %i.g, align 8, !tbaa !24
   %i.n = icmp eq i64 %i.m, 0
   %i.o = zext i1 %i.n to i32
-  %i.p = load i32, ptr %i.a, align 4, !tbaa !36
+  %i.p = load i32, ptr %i.a, align 4, !tbaa !35
   %i.q = call fastcc noundef i32 @_ZL11do_esc_charjmPcP6bio_stii(i32 noundef %i.p, i64 noundef %3, ptr noundef %4, ptr noundef %5, i32 noundef %i.l, i32 noundef %i.o) ; 2 uses
   %i.r = icmp sgt i32 %i.q, -1
   br i1 %i.r, label %thread-pre-split.us, label %.thread69
@@ -229,7 +229,7 @@ thread-pre-split.us:                              ; preds = %bb.b
   %i.t = load ptr, ptr %6, align 8, !tbaa !23
   %i.u = icmp eq ptr %i.t, %0
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
-  %i.v = call noundef i32 %switch.load(ptr noundef nonnull %6, ptr noundef nonnull %i.a) #6, !callees !35
+  %i.v = call noundef i32 %switch.load(ptr noundef nonnull %6, ptr noundef nonnull %i.a) #6
   %.not61 = icmp eq i32 %i.v, 0
   br i1 %.not61, label %.split.us, label %bb.c
 
@@ -243,7 +243,7 @@ bb.c:                                             ; preds = %.lr.ph84.split
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #6
   %i.y = call i32 @CBB_init_fixed(ptr noundef nonnull %7, ptr noundef nonnull %i.b, i64 noundef 6) #6 ; 0 uses
-  %i.z = load i32, ptr %i.a, align 4, !tbaa !36
+  %i.z = load i32, ptr %i.a, align 4, !tbaa !35
   %i.aa = call i32 @CBB_add_utf8(ptr noundef nonnull %7, i32 noundef %i.z) #6
   %.not63 = icmp eq i32 %i.aa, 0
   br i1 %.not63, label %bb.d, label %bb.e
@@ -368,7 +368,7 @@ switch.lookup:                                    ; preds = %bb.b
   %switch.ext = zext nneg i16 %switch.load to i32
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
-  store ptr %2, ptr %i.a, align 8, !tbaa !38
+  store ptr %2, ptr %i.a, align 8, !tbaa !37
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store i32 0, ptr %2, align 8, !tbaa !16
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -461,7 +461,7 @@ bb.f:                                             ; preds = %._crit_edge36, %bb.
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.s = sext i32 %i.r to i64
   %i.t = icmp slt i64 %indvars.iv.next, %i.s
-  br i1 %i.t, label %.lr.ph, label %._crit_edge, !llvm.loop !39
+  br i1 %i.t, label %.lr.ph, label %._crit_edge, !llvm.loop !38
 
 ._crit_edge:                                      ; preds = %bb.f
   %i.u = icmp sgt i32 %.1, 0
@@ -864,9 +864,8 @@ attributes #7 = { nounwind willreturn memory(read) }
 !32 = distinct !{!32, !18}
 !33 = distinct !{!33, !18}
 !34 = !{i8 68, i8 -105}
-!35 = !{ptr @CBS_get_utf32_be, ptr @CBS_get_ucs2_be, ptr @CBS_get_latin1, ptr @CBS_get_utf8}
-!36 = !{!8, !8, i64 0}
-!37 = !{!"p1 _ZTS14asn1_string_st", !11, i64 0}
-!38 = !{!37, !37, i64 0}
-!39 = distinct !{!39, !18}
+!35 = !{!8, !8, i64 0}
+!36 = !{!"p1 _ZTS14asn1_string_st", !11, i64 0}
+!37 = !{!36, !36, i64 0}
+!38 = distinct !{!38, !18}
 end_hunk_1

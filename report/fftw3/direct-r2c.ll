@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %.lr.ph, %bb.e
   %.040 = phi i64 [ 0, %.lr.ph ], [ %i.ab, %bb.e ]
   %.03539 = phi ptr [ %1, %.lr.ph ], [ %i.x, %bb.e ] ; 2 uses
   %.03638 = phi ptr [ %2, %.lr.ph ], [ %i.aa, %bb.e ] ; 2 uses
-  call void %3(ptr noundef nonnull %0, ptr noundef %.03539, ptr noundef %.03638, ptr noundef %.034, i64 noundef %i.g) #4, !callees !64
+  call void %3(ptr noundef nonnull %0, ptr noundef %.03539, ptr noundef %.03638, ptr noundef %.034, i64 noundef %i.g) #4
   %i.v = load i64, ptr %i.t, align 8, !tbaa !42
   %i.w = mul nsw i64 %i.v, %i.g
   %i.x = getelementptr inbounds [8 x i8], ptr %.03539, i64 %i.w ; 2 uses
@@ -218,7 +218,7 @@ bb.e:                                             ; preds = %.lr.ph, %bb.e
   %.035.lcssa = phi ptr [ %1, %bb.d ], [ %i.x, %bb.e ]
   %.0.lcssa = phi i64 [ 0, %bb.d ], [ %i.ab, %bb.e ]
   %i.ad = sub nsw i64 %i.b, %.0.lcssa
-  call void %3(ptr noundef nonnull %0, ptr noundef %.035.lcssa, ptr noundef %.036.lcssa, ptr noundef %.034, i64 noundef %i.ad) #4, !callees !64
+  call void %3(ptr noundef nonnull %0, ptr noundef %.035.lcssa, ptr noundef %.036.lcssa, ptr noundef %.034, i64 noundef %i.ad) #4
   br i1 %i.j, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %._crit_edge
@@ -444,7 +444,6 @@ attributes #4 = { nounwind }
 !60 = !{!"printer_s", !9, i64 0, !9, i64 8, !9, i64 16, !9, i64 24, !6, i64 32, !6, i64 36}
 !61 = !{!60, !9, i64 0}
 !62 = !{!20, !17, i64 8}
-!63 = distinct !{!63, !65}
-!64 = !{ptr @dobatch_r2hc, ptr @dobatch_hc2r}
-!65 = !{!"llvm.loop.mustprogress"}
+!63 = distinct !{!63, !64}
+!64 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

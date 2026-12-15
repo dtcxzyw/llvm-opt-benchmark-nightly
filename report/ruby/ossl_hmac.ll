@@ -202,7 +202,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.f
   %i.z = load i64, ptr %i.b, align 8, !tbaa !36
   %i.aa = shl i64 %i.z, 1
-  %i.ab = call i64 @rb_str_new(ptr noundef null, i64 noundef %i.aa) #5, !callees !66 ; 2 uses
+  %i.ab = call i64 @rb_str_new(ptr noundef null, i64 noundef %i.aa) #5 ; 2 uses
   %i.ac = inttoptr i64 %i.ab to ptr               ; 2 uses
   %i.ad = load i64, ptr %i.ac, align 8, !tbaa !42
   %i.ae = and i64 %i.ad, 8192
@@ -237,7 +237,7 @@ declare void @ossl_raise(i64 noundef, ptr noundef, ...) local_unnamed_addr #3
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 
 ; Function Attrs: nounwind uwtable
-define internal void @ossl_hmac_free(ptr noundef %0) #0 !guid !67 {
+define internal void @ossl_hmac_free(ptr noundef %0) #0 !guid !66 {
 bb.a:
   tail call void @EVP_MD_CTX_free(ptr noundef %0) #5
   ret void
@@ -368,6 +368,5 @@ attributes #7 = { cold noreturn nounwind }
 !63 = !{i64 -8372008796177658410}
 !64 = !{i64 4555566007116424538}
 !65 = !{i64 -5701381144545570036}
-!66 = !{ptr @rb_str_new_static, ptr @rb_str_new}
-!67 = !{i64 6492590879312850075}
+!66 = !{i64 6492590879312850075}
 end_hunk_0

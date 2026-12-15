@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.p = load i8, ptr @_ZN7meshoptL24gDecodeTablesInitializedE, align 1, !tbaa !15, !range !16, !noundef !17
   %i.q = trunc nuw i8 %i.p to i1
   %_ZN7meshoptL17decodeMeshletSimdILi0EEEiPvS1_PKhS3_S3_S3_mmmm._ZN7meshoptL13decodeMeshletEPvS0_PKhS2_S2_S2_mmmm = select i1 %i.q, ptr @_ZN7meshoptL17decodeMeshletSimdILi0EEEiPvS1_PKhS3_S3_S3_mmmm, ptr @_ZN7meshoptL13decodeMeshletEPvS0_PKhS2_S2_S2_mmmm
-  %i.r = tail call noundef i32 %_ZN7meshoptL17decodeMeshletSimdILi0EEEiPvS1_PKhS3_S3_S3_mmmm._ZN7meshoptL13decodeMeshletEPvS0_PKhS2_S2_S2_mmmm(ptr noundef %0, ptr noundef %3, ptr noundef %i.k, ptr noundef %i.m, ptr noundef %6, ptr noundef %i.o, i64 noundef %1, i64 noundef %4, i64 noundef %2, i64 noundef %5), !callees !20
+  %i.r = tail call noundef i32 %_ZN7meshoptL17decodeMeshletSimdILi0EEEiPvS1_PKhS3_S3_S3_mmmm._ZN7meshoptL13decodeMeshletEPvS0_PKhS2_S2_S2_mmmm(ptr noundef %0, ptr noundef %3, ptr noundef %i.k, ptr noundef %i.m, ptr noundef %6, ptr noundef %i.o, i64 noundef %1, i64 noundef %4, i64 noundef %2, i64 noundef %5)
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -371,7 +371,7 @@ bb.i:                                             ; preds = %.lr.ph
   store i64 %i.co, ptr %i.cn, align 1, !tbaa !11
   %i.cp = add nuw nsw i64 %.034.i140, 1           ; 2 uses
   %exitcond.not = icmp eq i64 %i.cp, %i.bk
-  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !21
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !20
 
 ._crit_edge.loopexit:                             ; preds = %bb.i
   %i.cq = shufflevector <4 x i32> %i.cf, <4 x i32> poison, <4 x i32> <i32 3, i32 3, i32 poison, i32 poison>
@@ -573,7 +573,7 @@ bb.q:                                             ; preds = %.lr.ph160
   store i64 %i.hl, ptr %i.hk, align 1, !tbaa !11
   %i.hm = add nuw nsw i64 %.043.i157, 1           ; 2 uses
   %exitcond192.not = icmp eq i64 %i.hm, %i.ft
-  br i1 %exitcond192.not, label %._crit_edge161.loopexit, label %.lr.ph160, !llvm.loop !22
+  br i1 %exitcond192.not, label %._crit_edge161.loopexit, label %.lr.ph160, !llvm.loop !21
 
 ._crit_edge161.loopexit:                          ; preds = %bb.q
   %i.hn = bitcast <16 x i8> %i.hc to <8 x i16>
@@ -736,7 +736,7 @@ bb.e:                                             ; preds = %.split.us.3.i
   %.not.i = icmp uge i64 %i.az, %6                ; 2 uses
   %i.ba = icmp ugt ptr %.us-phi.i, %5
   %or.cond.i = select i1 %.not.i, i1 true, i1 %i.ba
-  br i1 %or.cond.i, label %_ZN7meshoptL14decodeVerticesIjEEPKhPT_S2_S2_S2_m.exit, label %.lr.ph.i, !llvm.loop !23
+  br i1 %or.cond.i, label %_ZN7meshoptL14decodeVerticesIjEEPKhPT_S2_S2_S2_m.exit, label %.lr.ph.i, !llvm.loop !22
 
 .split.1.i:                                       ; preds = %.lr.ph.i
   %i.bb = and i32 %i.h, 1
@@ -873,7 +873,7 @@ bb.i:                                             ; preds = %bb.a
   %i.ek = add i32 %i.ej, %i.ei                    ; 2 uses
   %i.el = trunc i32 %i.ek to i16
   %i.em = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %.03957.i31
-  store i16 %i.el, ptr %i.em, align 2, !tbaa !28
+  store i16 %i.el, ptr %i.em, align 2, !tbaa !27
   %i.en = getelementptr inbounds nuw i8, ptr %.04355.i33, i64 4
   %i.eo = load i32, ptr %i.en, align 1            ; 2 uses
   %i.ep = lshr i32 %i.eo, 1
@@ -889,7 +889,7 @@ bb.i:                                             ; preds = %bb.a
 bb.j:                                             ; preds = %.split.us.1.i51
   %i.ex = trunc i32 %i.eu to i16
   %i.ey = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.ev
-  store i16 %i.ex, ptr %i.ey, align 2, !tbaa !28
+  store i16 %i.ex, ptr %i.ey, align 2, !tbaa !27
   br label %.split.us.2.i52
 
 .split.us.2.i52:                                  ; preds = %bb.j, %.split.us.1.i51
@@ -908,7 +908,7 @@ bb.j:                                             ; preds = %.split.us.1.i51
 bb.k:                                             ; preds = %.split.us.2.i52
   %i.fj = trunc i32 %i.fg to i16
   %i.fk = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.fh
-  store i16 %i.fj, ptr %i.fk, align 2, !tbaa !28
+  store i16 %i.fj, ptr %i.fk, align 2, !tbaa !27
   br label %.split.us.3.i53
 
 .split.us.3.i53:                                  ; preds = %bb.k, %.split.us.2.i52
@@ -927,7 +927,7 @@ bb.k:                                             ; preds = %.split.us.2.i52
 bb.l:                                             ; preds = %.split.us.3.i53
   %i.fv = trunc i32 %i.fs to i16
   %i.fw = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.ft
-  store i16 %i.fv, ptr %i.fw, align 2, !tbaa !28
+  store i16 %i.fv, ptr %i.fw, align 2, !tbaa !27
   br label %.split51.us.loopexit.i54
 
 .split51.us.loopexit.i54:                         ; preds = %bb.l, %.split.us.3.i53
@@ -941,7 +941,7 @@ bb.l:                                             ; preds = %.split.us.3.i53
   %.not.i46 = icmp uge i64 %i.fy, %6              ; 2 uses
   %i.fz = icmp ugt ptr %.us-phi.i44, %5
   %or.cond.i47 = select i1 %.not.i46, i1 true, i1 %i.fz
-  br i1 %or.cond.i47, label %_ZN7meshoptL14decodeVerticesItEEPKhPT_S2_S2_S2_m.exit, label %.lr.ph.i30, !llvm.loop !24
+  br i1 %or.cond.i47, label %_ZN7meshoptL14decodeVerticesItEEPKhPT_S2_S2_S2_m.exit, label %.lr.ph.i30, !llvm.loop !23
 
 .split.1.i35:                                     ; preds = %.lr.ph.i30
   %i.ga = and i32 %i.ec, 1
@@ -961,7 +961,7 @@ bb.l:                                             ; preds = %.split.us.3.i53
   %i.gn = add i32 %i.gm, %i.gl                    ; 2 uses
   %i.go = trunc i32 %i.gn to i16
   %i.gp = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %.03957.i31
-  store i16 %i.go, ptr %i.gp, align 2, !tbaa !28
+  store i16 %i.go, ptr %i.gp, align 2, !tbaa !27
   %i.gq = zext nneg i32 %i.gd to i64
   %i.gr = getelementptr inbounds nuw i8, ptr %.04355.i33, i64 %i.gq ; 2 uses
   %i.gs = lshr i32 %i.ec, 1
@@ -987,7 +987,7 @@ bb.l:                                             ; preds = %.split.us.3.i53
 bb.m:                                             ; preds = %.split.1.i35
   %i.hj = trunc i32 %i.hg to i16
   %i.hk = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.hh
-  store i16 %i.hj, ptr %i.hk, align 2, !tbaa !28
+  store i16 %i.hj, ptr %i.hk, align 2, !tbaa !27
   br label %.split.2.i38
 
 .split.2.i38:                                     ; preds = %bb.m, %.split.1.i35
@@ -1016,7 +1016,7 @@ bb.m:                                             ; preds = %.split.1.i35
 bb.n:                                             ; preds = %.split.2.i38
   %i.ie = trunc i32 %i.ib to i16
   %i.if = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.ic
-  store i16 %i.ie, ptr %i.if, align 2, !tbaa !28
+  store i16 %i.ie, ptr %i.if, align 2, !tbaa !27
   br label %.split.3.i40
 
 .split.3.i40:                                     ; preds = %bb.n, %.split.2.i38
@@ -1044,7 +1044,7 @@ bb.n:                                             ; preds = %.split.2.i38
 bb.o:                                             ; preds = %.split.3.i40
   %i.iy = trunc i32 %i.iv to i16
   %i.iz = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %i.iw
-  store i16 %i.iy, ptr %i.iz, align 2, !tbaa !28
+  store i16 %i.iy, ptr %i.iz, align 2, !tbaa !27
   br label %.split51.us.loopexit60.i42
 
 .split51.us.loopexit60.i42:                       ; preds = %bb.o, %.split.3.i40
@@ -1171,7 +1171,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %.not71.i = icmp uge i64 %i.lp, %7              ; 2 uses
   %i.lq = icmp ugt ptr %.162.i, %5
   %or.cond.i56 = select i1 %.not71.i, i1 true, i1 %i.lq
-  br i1 %or.cond.i56, label %_ZN7meshoptL15decodeTrianglesIjEEPKhPT_S2_S2_S2_m.exit, label %bb.r, !llvm.loop !25
+  br i1 %or.cond.i56, label %_ZN7meshoptL15decodeTrianglesIjEEPKhPT_S2_S2_S2_m.exit, label %bb.r, !llvm.loop !24
 
 _ZN7meshoptL15decodeTrianglesIjEEPKhPT_S2_S2_S2_m.exit: ; preds = %bb.u, %bb.q
   %.061.lcssa.i = phi ptr [ %.026, %bb.q ], [ %.162.i, %bb.u ]
@@ -1291,7 +1291,7 @@ bb.z:                                             ; preds = %bb.y, %bb.x
   %.not71.i74 = icmp uge i64 %i.ok, %7            ; 2 uses
   %i.ol = icmp ugt ptr %.162.i73, %5
   %or.cond.i75 = select i1 %.not71.i74, i1 true, i1 %i.ol
-  br i1 %or.cond.i75, label %_ZN7meshoptL15decodeTrianglesIhEEPKhPT_S2_S2_S2_m.exit, label %bb.w, !llvm.loop !26
+  br i1 %or.cond.i75, label %_ZN7meshoptL15decodeTrianglesIhEEPKhPT_S2_S2_S2_m.exit, label %bb.w, !llvm.loop !25
 
 _ZN7meshoptL15decodeTrianglesIhEEPKhPT_S2_S2_S2_m.exit: ; preds = %bb.z, %bb.v
   %.061.lcssa.i76 = phi ptr [ %.026, %bb.v ], [ %.162.i73, %bb.z ]
@@ -1334,7 +1334,7 @@ bb.b:                                             ; preds = %bb.a
   %i.p = load i8, ptr @_ZN7meshoptL24gDecodeTablesInitializedE, align 1, !tbaa !15, !range !16, !noundef !17
   %i.q = trunc nuw i8 %i.p to i1
   %_ZN7meshoptL17decodeMeshletSimdILi1EEEiPvS1_PKhS3_S3_S3_mmmm._ZN7meshoptL13decodeMeshletEPvS0_PKhS2_S2_S2_mmmm = select i1 %i.q, ptr @_ZN7meshoptL17decodeMeshletSimdILi1EEEiPvS1_PKhS3_S3_S3_mmmm, ptr @_ZN7meshoptL13decodeMeshletEPvS0_PKhS2_S2_S2_mmmm
-  %i.r = tail call noundef i32 %_ZN7meshoptL17decodeMeshletSimdILi1EEEiPvS1_PKhS3_S3_S3_mmmm._ZN7meshoptL13decodeMeshletEPvS0_PKhS2_S2_S2_mmmm(ptr noundef %0, ptr noundef %2, ptr noundef %i.k, ptr noundef %i.m, ptr noundef %4, ptr noundef %i.o, i64 noundef %1, i64 noundef %3, i64 noundef 4, i64 noundef 4), !callees !29
+  %i.r = tail call noundef i32 %_ZN7meshoptL17decodeMeshletSimdILi1EEEiPvS1_PKhS3_S3_S3_mmmm._ZN7meshoptL13decodeMeshletEPvS0_PKhS2_S2_S2_mmmm(ptr noundef %0, ptr noundef %2, ptr noundef %i.k, ptr noundef %i.m, ptr noundef %4, ptr noundef %i.o, i64 noundef %1, i64 noundef %3, i64 noundef 4, i64 noundef 4)
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -1458,7 +1458,7 @@ define internal void @_GLOBAL__sub_I_meshletcodec.cpp() #9 section ".text.startu
 bb.a:
   %i.a = alloca [16 x i8], align 16               ; 14 uses
   %i.b = alloca [16 x i8], align 16               ; 10 uses
-  %i.c = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 1) #12, !srcloc !32
+  %i.c = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 1) #12, !srcloc !30
   %i.d = extractvalue { i32, i32, i32, i32 } %i.c, 2
   %i.e = and i32 %i.d, 524288                     ; 2 uses
   %.not.i = icmp eq i32 %i.e, 0
@@ -1666,7 +1666,7 @@ bb.k:                                             ; preds = %bb.j, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
   %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i, 256
-  br i1 %exitcond.not.i.i, label %.split127.us.i.i, label %bb.b, !llvm.loop !30
+  br i1 %exitcond.not.i.i, label %.split127.us.i.i, label %bb.b, !llvm.loop !28
 
 .split127.us.i.i:                                 ; preds = %bb.k, %.split127.us.i.i
   %indvars.iv142.i.i = phi i64 [ %indvars.iv.next143.i.i, %.split127.us.i.i ], [ 0, %bb.k ] ; 4 uses
@@ -1762,7 +1762,7 @@ bb.k:                                             ; preds = %bb.j, %bb.f
   store i8 %i.fm, ptr %i.fn, align 1, !tbaa !11
   %indvars.iv.next143.i.i = add nuw nsw i64 %indvars.iv142.i.i, 1 ; 2 uses
   %exitcond145.not.i.i = icmp eq i64 %indvars.iv.next143.i.i, 255
-  br i1 %exitcond145.not.i.i, label %.split127.us.peel.i.i, label %.split127.us.i.i, !llvm.loop !31
+  br i1 %exitcond145.not.i.i, label %.split127.us.peel.i.i, label %.split127.us.i.i, !llvm.loop !29
 
 .split127.us.peel.i.i:                            ; preds = %.split127.us.i.i
   store <16 x i8> <i8 0, i8 1, i8 2, i8 3, i8 4, i8 5, i8 6, i8 7, i8 8, i8 9, i8 10, i8 11, i8 12, i8 13, i8 14, i8 15>, ptr getelementptr inbounds nuw (i8, ptr @_ZN7meshoptL17kDecodeTableVertsE, i64 4080), align 16
@@ -1817,18 +1817,16 @@ attributes #12 = { nounwind memory(none) }
 !17 = !{}
 !18 = distinct !{!18, !13}
 !19 = distinct !{!19, !13}
-!20 = !{ptr @_ZN7meshoptL17decodeMeshletSimdILi0EEEiPvS1_PKhS3_S3_S3_mmmm, ptr @_ZN7meshoptL13decodeMeshletEPvS0_PKhS2_S2_S2_mmmm}
+!20 = distinct !{!20, !13}
 !21 = distinct !{!21, !13}
 !22 = distinct !{!22, !13}
 !23 = distinct !{!23, !13}
 !24 = distinct !{!24, !13}
 !25 = distinct !{!25, !13}
-!26 = distinct !{!26, !13}
-!27 = !{!"short", !7, i64 0}
-!28 = !{!27, !27, i64 0}
-!29 = !{ptr @_ZN7meshoptL13decodeMeshletEPvS0_PKhS2_S2_S2_mmmm, ptr @_ZN7meshoptL17decodeMeshletSimdILi1EEEiPvS1_PKhS3_S3_S3_mmmm}
-!30 = distinct !{!30, !13}
-!31 = distinct !{!31, !13, !33}
-!32 = !{i64 2148880399, i64 2148880481, i64 2148880562}
-!33 = !{!"llvm.loop.peeled.count", i32 1}
+!26 = !{!"short", !7, i64 0}
+!27 = !{!26, !26, i64 0}
+!28 = distinct !{!28, !13}
+!29 = distinct !{!29, !13, !31}
+!30 = !{i64 2148880399, i64 2148880481, i64 2148880562}
+!31 = !{!"llvm.loop.peeled.count", i32 1}
 end_hunk_0

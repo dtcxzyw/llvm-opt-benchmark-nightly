@@ -204,7 +204,7 @@ bb.t:                                             ; preds = %bb.s, %bb.q
   %.134 = phi i32 [ 0, %bb.s ], [ %i.aj, %bb.q ]
   %.132 = phi i64 [ %i.at, %bb.s ], [ %.031, %bb.q ]
   %.1 = phi i64 [ %i.au, %bb.s ], [ %.0, %bb.q ]
-  %i.av = tail call i32 %3(ptr noundef nonnull %1, i64 noundef %0) #11, !callees !364
+  %i.av = tail call i32 %3(ptr noundef nonnull %1, i64 noundef %0) #11
   %i.aw = icmp eq i32 %i.av, 0
   br i1 %i.aw, label %.loopexit, label %bb.u
 
@@ -251,7 +251,7 @@ bb.z:                                             ; preds = %._crit_edge, %bb.u
 }
 
 ; Function Attrs: nounwind uwtable
-define internal void @dbKeysScanCallback(ptr nofree noundef captures(none) %0, ptr noundef %1, ptr noundef %2) #0 !guid !365 {
+define internal void @dbKeysScanCallback(ptr nofree noundef captures(none) %0, ptr noundef %1, ptr noundef %2) #0 !guid !364 {
 bb.a:
   %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 2664), align 8, !tbaa !102
   tail call void @defragKey(ptr noundef %0, ptr noundef %1, ptr noundef %2)
@@ -279,7 +279,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 0, 2) i32 @defragLaterStep(ptr noundef %0, i64 noundef %1) #0 !guid !366 {
+define internal range(i32 0, 2) i32 @defragLaterStep(ptr noundef %0, i64 noundef %1) #0 !guid !365 {
 bb.a:
   %i.a = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 64), align 8, !tbaa !178
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
@@ -682,7 +682,6 @@ begin_hunk_1_@llvm.assume
 !361 = !{!137, !15, i64 8}
 !362 = !{!137, !68, i64 16}
 !363 = !{!137, !95, i64 0}
-!364 = !{ptr @defragLaterStep}
-!365 = !{i64 222028297285976078}
-!366 = !{i64 -780109904469361279}
+!364 = !{i64 222028297285976078}
+!365 = !{i64 -780109904469361279}
 end_hunk_1

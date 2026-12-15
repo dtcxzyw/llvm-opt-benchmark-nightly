@@ -183,7 +183,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   %i.j = tail call ptr (ptr, ...) @qtest_initf(ptr noundef nonnull @.str.13, ptr noundef nonnull %i.b, ptr noundef nonnull %..str.15.i, ptr noundef nonnull %i.c) #4 ; 4 uses
-  %i.k = tail call i64 %1(ptr noundef %i.j) #4, !callees !10, !inline_history !8 ; 2 uses
+  %i.k = tail call i64 %1(ptr noundef %i.j) #4, !inline_history !8 ; 2 uses
   %i.l = icmp eq i64 %i.k, %i.f
   br i1 %i.l, label %bb.f, label %bb.e
 
@@ -195,7 +195,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e, %bb.d
   tail call void @qtest_system_reset(ptr noundef %i.j) #4
-  %i.o = tail call i64 %1(ptr noundef %i.j) #4, !callees !10, !inline_history !8 ; 2 uses
+  %i.o = tail call i64 %1(ptr noundef %i.j) #4, !inline_history !8 ; 2 uses
   %i.p = icmp eq i64 %i.o, %i.h
   br i1 %i.p, label %bb.h, label %bb.g
 
@@ -329,7 +329,6 @@ attributes #5 = { nounwind willreturn memory(read) }
 !6 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !7 = !{!"Ubuntu clang version 24.0.0 (++20260815081758+83e1178daa12-1~exp1~20260815201912.1788)"}
 !8 = distinct !{null}
-!9 = distinct !{!9, !11}
-!10 = !{ptr @read_boot_order_pc, ptr @read_boot_order_pmac, ptr @read_boot_order_sun4m, ptr @read_boot_order_sun4u}
-!11 = !{!"llvm.loop.mustprogress"}
+!9 = distinct !{!9, !10}
+!10 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

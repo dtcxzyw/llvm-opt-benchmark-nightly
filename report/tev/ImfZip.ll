@@ -202,7 +202,7 @@ _ZN7Imf_3_412_GLOBAL__N_118reconstruct_scalarEPcm.exit: ; preds = %_ZN7Imf_3_412
   %i.r = phi i64 [ %.pre8, %_ZN7Imf_3_412_GLOBAL__N_118reconstruct_scalarEPcm.exit.loopexit ], [ 1, %bb.f ]
   %i.s = phi ptr [ %.pre, %_ZN7Imf_3_412_GLOBAL__N_118reconstruct_scalarEPcm.exit.loopexit ], [ %i.k, %bb.f ]
   %i.t = load ptr, ptr @_ZN7Imf_3_412_GLOBAL__N_110interleaveE, align 8, !tbaa !18
-  call void %i.t(ptr noundef %i.s, i64 noundef %i.r, ptr noundef %3), !callees !25
+  call void %i.t(ptr noundef %i.s, i64 noundef %i.r, ptr noundef %3)
   %i.u = load i64, ptr %i.a, align 8, !tbaa !17
   %i.v = trunc i64 %i.u to i32
   br label %bb.g
@@ -226,7 +226,7 @@ bb.a:
   %0 = alloca %"class.Imf_3_4::CpuId", align 1    ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #14
   call void @_ZN7Imf_3_45CpuIdC1Ev(ptr noundef nonnull align 1 dereferenceable(7) %0)
-  %i.a = load i8, ptr %0, align 1, !tbaa !28, !range !29, !noundef !30
+  %i.a = load i8, ptr %0, align 1, !tbaa !27, !range !28, !noundef !29
   %i.b = trunc nuw i8 %i.a to i1
   br i1 %i.b, label %bb.b, label %bb.c
 
@@ -276,7 +276,7 @@ bb.a:
   store <16 x i8> %i.k, ptr %i.l, align 1, !tbaa !15
   %i.n = add nuw nsw i64 %.03537, 1               ; 2 uses
   %exitcond.not = icmp eq i64 %i.n, %i.a
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !31
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !30
 
 ._crit_edge49:                                    ; preds = %.lr.ph48, %._crit_edge
   ret void
@@ -297,7 +297,7 @@ bb.a:
   store i8 %i.p, ptr %.02845, align 1, !tbaa !15
   %i.r = add nuw i64 %.046, 1                     ; 2 uses
   %i.s = icmp ult i64 %i.r, %1
-  br i1 %i.s, label %.lr.ph48, label %._crit_edge49, !llvm.loop !32
+  br i1 %i.s, label %.lr.ph48, label %._crit_edge49, !llvm.loop !31
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
@@ -330,7 +330,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.k = getelementptr inbounds nuw i8, ptr %.019, i64 2 ; 2 uses
   store i8 %i.j, ptr %i.f, align 1, !tbaa !15
   %i.l = icmp ult ptr %i.k, %i.a
-  br i1 %i.l, label %.lr.ph, label %._crit_edge, !llvm.loop !33
+  br i1 %i.l, label %.lr.ph, label %._crit_edge, !llvm.loop !32
 
 ._crit_edge:                                      ; preds = %bb.b, %.lr.ph, %bb.a
   ret void
@@ -397,13 +397,12 @@ attributes #16 = { builtin nounwind }
 !22 = !{!"llvm.loop.isvectorized", i32 1}
 !23 = !{!"llvm.loop.unroll.runtime.disable"}
 !24 = distinct !{!24, !16}
-!25 = !{ptr @_ZN7Imf_3_412_GLOBAL__N_115interleave_sse2EPKcmPc, ptr @_ZN7Imf_3_412_GLOBAL__N_117interleave_scalarEPKcmPc}
-!26 = !{!"bool", !4, i64 0}
-!27 = !{!"_ZTSN7Imf_3_45CpuIdE", !26, i64 0, !26, i64 1, !26, i64 2, !26, i64 3, !26, i64 4, !26, i64 5, !26, i64 6}
-!28 = !{!27, !26, i64 0}
-!29 = !{i8 0, i8 2}
-!30 = !{}
+!25 = !{!"bool", !4, i64 0}
+!26 = !{!"_ZTSN7Imf_3_45CpuIdE", !25, i64 0, !25, i64 1, !25, i64 2, !25, i64 3, !25, i64 4, !25, i64 5, !25, i64 6}
+!27 = !{!26, !25, i64 0}
+!28 = !{i8 0, i8 2}
+!29 = !{}
+!30 = distinct !{!30, !16}
 !31 = distinct !{!31, !16}
 !32 = distinct !{!32, !16}
-!33 = distinct !{!33, !16}
 end_hunk_0

@@ -202,7 +202,7 @@ bb.ao:                                            ; preds = %open_output.exit
   %i.dp = load i32, ptr @f_decode, align 4, !tbaa !7
   %.not18 = icmp eq i32 %i.dp, 0
   %i.dq = select i1 %.not18, ptr @process_encode, ptr @process_decode
-  %i.dr = tail call i32 %i.dq() #22, !callees !109
+  %i.dr = tail call i32 %i.dq() #22
   %.not19 = icmp eq i32 %i.dr, 0
   br i1 %.not19, label %bb.ap, label %open_input.exit.thread
 
@@ -246,11 +246,11 @@ bb.at:                                            ; preds = %bb.as
 
 bb.au:                                            ; preds = %bb.at
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #22
-  %i.ej = load i64, ptr getelementptr inbounds nuw (i8, ptr @instat, i64 72), align 8, !tbaa !110
-  store i64 %i.ej, ptr %i.a, align 16, !tbaa !111
-  %i.ek = load i64, ptr getelementptr inbounds nuw (i8, ptr @instat, i64 88), align 8, !tbaa !112
+  %i.ej = load i64, ptr getelementptr inbounds nuw (i8, ptr @instat, i64 72), align 8, !tbaa !109
+  store i64 %i.ej, ptr %i.a, align 16, !tbaa !110
+  %i.ek = load i64, ptr getelementptr inbounds nuw (i8, ptr @instat, i64 88), align 8, !tbaa !111
   %i.el = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 %i.ek, ptr %i.el, align 8, !tbaa !111
+  store i64 %i.ek, ptr %i.el, align 8, !tbaa !110
   %i.em = call i32 @utime(ptr noundef nonnull %i.eh, ptr noundef nonnull %i.a) #22 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #22
   %.pr = load i64, ptr getelementptr inbounds nuw (i8, ptr @instat, i64 16), align 8, !tbaa !101
@@ -287,8 +287,8 @@ update_mode.exit:                                 ; preds = %update_times.exit, 
 
 bb.ax:                                            ; preds = %update_mode.exit
   %i.ez = tail call i32 @fileno(ptr noundef %.pre58) #22
-  %i.fa = load i32, ptr getelementptr inbounds nuw (i8, ptr @instat, i64 28), align 4, !tbaa !113
-  %i.fb = load i32, ptr getelementptr inbounds nuw (i8, ptr @instat, i64 32), align 8, !tbaa !114
+  %i.fa = load i32, ptr getelementptr inbounds nuw (i8, ptr @instat, i64 28), align 4, !tbaa !112
+  %i.fb = load i32, ptr getelementptr inbounds nuw (i8, ptr @instat, i64 32), align 8, !tbaa !113
   %i.fc = tail call i32 @fchown(i32 noundef %i.ez, i32 noundef %i.fa, i32 noundef %i.fb) #22 ; 0 uses
   %.pre57 = load ptr, ptr @out, align 8, !tbaa !84
   br label %update_own.exit
@@ -458,7 +458,7 @@ declare ptr @signal(i32 noundef, ptr noundef) local_unnamed_addr #4
 declare noundef i32 @unlink(ptr noundef readonly captures(none)) local_unnamed_addr #7
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 -1, 1) i32 @process_decode() unnamed_addr #9 !guid !116 {
+define internal range(i32 -1, 1) i32 @process_decode() unnamed_addr #9 !guid !115 {
 bb.a:
   %i.a = alloca [33 x i8], align 16               ; 4 uses
   %i.b = alloca [160 x i16], align 16             ; 4 uses
@@ -527,7 +527,7 @@ bb.i:                                             ; preds = %bb.g
   %i.ac = load ptr, ptr @output, align 8, !tbaa !86
   %i.ad = call i32 %i.ac(ptr noundef nonnull %i.b) #22
   %i.ae = icmp slt i32 %i.ad, 0
-  br i1 %i.ae, label %bb.j, label %bb.d, !llvm.loop !115
+  br i1 %i.ae, label %bb.j, label %bb.d, !llvm.loop !114
 
 bb.j:                                             ; preds = %bb.i
   %i.af = load ptr, ptr @outname, align 8, !tbaa !79
@@ -569,7 +569,7 @@ bb.n:                                             ; preds = %bb.m, %bb.l, %bb.j,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 -1, 1) i32 @process_encode() unnamed_addr #9 !guid !118 {
+define internal range(i32 -1, 1) i32 @process_encode() unnamed_addr #9 !guid !117 {
 bb.a:
   %i.a = alloca [160 x i16], align 16             ; 5 uses
   %i.b = alloca [33 x i8], align 16               ; 4 uses
@@ -612,7 +612,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.o = load ptr, ptr @out, align 8, !tbaa !84
   %i.p = call i64 @fwrite(ptr noundef nonnull %i.b, i64 noundef 33, i64 noundef 1, ptr noundef %i.o)
   %.not15 = icmp eq i64 %i.p, 1
-  br i1 %.not15, label %bb.d, label %bb.h, !llvm.loop !117
+  br i1 %.not15, label %bb.d, label %bb.h, !llvm.loop !116
 
 bb.h:                                             ; preds = %bb.g
   %i.q = load ptr, ptr @outname, align 8, !tbaa !79 ; 2 uses
@@ -682,7 +682,7 @@ declare ptr @strcpy(ptr noalias noundef returned writeonly, ptr noalias noundef 
 declare noalias noundef ptr @fopen(ptr noundef readonly captures(none), ptr noundef readonly captures(none)) local_unnamed_addr #7
 
 ; Function Attrs: nofree nounwind uwtable
-define internal fastcc noundef ptr @normalname(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2) unnamed_addr #5 !guid !119 {
+define internal fastcc noundef ptr @normalname(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2) unnamed_addr #5 !guid !118 {
 bb.a:
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %bb.h, label %bb.b
@@ -959,15 +959,14 @@ attributes #28 = { nounwind willreturn memory(none) }
 !106 = !{!103, !77, i64 40}
 !107 = !{!103, !77, i64 24}
 !108 = !{!103, !77, i64 32}
-!109 = !{ptr @process_decode, ptr @process_encode}
-!110 = !{!100, !98, i64 72}
-!111 = !{!98, !98, i64 0}
-!112 = !{!100, !98, i64 88}
-!113 = !{!100, !6, i64 28}
-!114 = !{!100, !6, i64 32}
-!115 = distinct !{!115, !85}
-!116 = !{i64 8886483917539041911}
-!117 = distinct !{!117, !85}
-!118 = !{i64 -4584193363560522463}
-!119 = !{i64 331660985255632126}
+!109 = !{!100, !98, i64 72}
+!110 = !{!98, !98, i64 0}
+!111 = !{!100, !98, i64 88}
+!112 = !{!100, !6, i64 28}
+!113 = !{!100, !6, i64 32}
+!114 = distinct !{!114, !85}
+!115 = !{i64 8886483917539041911}
+!116 = distinct !{!116, !85}
+!117 = !{i64 -4584193363560522463}
+!118 = !{i64 331660985255632126}
 end_hunk_0

@@ -204,7 +204,7 @@ bb.af:                                            ; preds = %bb.ae
   %i.eq = or disjoint i32 %.363, %i.ep
   store i32 %i.eq, ptr %i.ea, align 2
   %i.er = getelementptr inbounds nuw i8, ptr %.0201313, i64 40 ; 3 uses
-  %i.es = call i32 %i.e(ptr noundef nonnull %i.er) #7, !callees !82
+  %i.es = call i32 %i.e(ptr noundef nonnull %i.er) #7
   %.not224 = icmp eq i32 %.0200, %i.es
   br i1 %.not224, label %bb.ai, label %bb.ag
 
@@ -213,7 +213,7 @@ bb.ag:                                            ; preds = %.loopexit
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #7
   %i.eu = load <4 x i32>, ptr %i.er, align 4, !tbaa !37
   store <4 x i32> %i.eu, ptr %9, align 16, !tbaa !37
-  call void %i.d(ptr noundef nonnull %i.er, i32 noundef %.0200) #7, !callees !83
+  call void %i.d(ptr noundef nonnull %i.er, i32 noundef %.0200) #7
   %i.ev = call i32 @lv_obj_send_event(ptr noundef nonnull %.0201313, i32 noundef 50, ptr noundef nonnull %9) #7 ; 0 uses
   %i.ew = call ptr @lv_obj_get_parent(ptr noundef nonnull %.0201313) #7
   %i.ex = call i32 @lv_obj_send_event(ptr noundef %i.ew, i32 noundef 43, ptr noundef nonnull %.0201313) #7 ; 0 uses
@@ -250,7 +250,7 @@ bb.ak:                                            ; preds = %bb.ai, %bb.aj
   %i.fg = add nsw i32 %i.ff, 1
   %i.fh = and i32 %i.fg, -2
   %i.fi = getelementptr inbounds nuw i8, ptr %.0201313, i64 40
-  %i.fj = call i32 %i.f(ptr noundef nonnull %i.fi) #7, !callees !82
+  %i.fj = call i32 %i.f(ptr noundef nonnull %i.fi) #7
   %i.fk = sub nsw i32 %i.fh, %i.fj
   %i.fl = sdiv i32 %i.fk, 2
   %i.fm = call ptr @lv_obj_get_style_prop(ptr noundef nonnull %.0201313, i32 noundef 0, i8 noundef zeroext %.427) #7
@@ -267,7 +267,7 @@ bb.ak:                                            ; preds = %bb.ai, %bb.aj
 .tail267:                                         ; preds = %bb.ak
   %i.ft = load i32, ptr %8, align 8, !tbaa !34
   %i.fu = getelementptr inbounds nuw i8, ptr %.0201313, i64 40
-  %i.fv = call i32 %i.f(ptr noundef nonnull %i.fu) #7, !callees !82
+  %i.fv = call i32 %i.f(ptr noundef nonnull %i.fu) #7
   %i.fw = call ptr @lv_obj_get_style_prop(ptr noundef nonnull %.0201313, i32 noundef 0, i8 noundef zeroext %.429) #7
   %.in = ptrtoint ptr %i.fw to i64
   %i.fx = trunc i64 %.in to i32
@@ -299,7 +299,7 @@ call.1274:                                        ; preds = %bb.al
 
 bb.am:                                            ; preds = %.tail271
   %i.gg = getelementptr inbounds nuw i8, ptr %.0201313, i64 40
-  %i.gh = call i32 %i.e(ptr noundef nonnull %i.gg) #7, !callees !82
+  %i.gh = call i32 %i.e(ptr noundef nonnull %i.gg) #7
   %i.gi = sub nsw i32 %.1258.ph318, %i.gh
   br label %bb.an
 
@@ -414,7 +414,7 @@ bb.ax:                                            ; preds = %bb.av, %bb.aw
   br i1 %or.cond7, label %bb.ay, label %.tail283.tail
 
 .tail283.tail:                                    ; preds = %bb.ax
-  %i.im = call i32 %i.e(ptr noundef nonnull %i.hf) #7, !callees !82
+  %i.im = call i32 %i.e(ptr noundef nonnull %i.hf) #7
   %i.in = call ptr @lv_obj_get_style_prop(ptr noundef nonnull %.0201313, i32 noundef 0, i8 noundef zeroext %.432) #7
   %i.io = call ptr @lv_obj_get_style_prop(ptr noundef nonnull %.0201313, i32 noundef 0, i8 noundef zeroext %.433) #7
   %.in384 = ptrtoint ptr %i.io to i64
@@ -598,6 +598,4 @@ attributes #7 = { nounwind }
 !79 = distinct !{!79, !35}
 !80 = distinct !{!80, !35}
 !81 = !{!41, !5, i64 16}
-!82 = !{ptr @lv_area_get_width, ptr @lv_area_get_height}
-!83 = !{ptr @lv_area_set_width, ptr @lv_area_set_height}
 end_hunk_0

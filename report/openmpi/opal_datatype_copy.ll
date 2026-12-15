@@ -41,7 +41,7 @@ bb.b:                                             ; preds = %bb.a
   %i.t = icmp ugt ptr %i.s, %2
   %spec.select24 = select i1 %i.t, ptr @overlap_accelerator_copy_content_same_ddt, ptr @non_overlap_accelerator_copy_content_same_ddt
   %.0 = select i1 %i.p, ptr %spec.select, ptr %spec.select24
-  %i.u = tail call i32 %.0(ptr noundef %0, i32 noundef %1, ptr noundef %2, ptr noundef %3) #6, !callees !51
+  %i.u = tail call i32 %.0(ptr noundef %0, i32 noundef %1, ptr noundef %2, ptr noundef %3) #6
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -105,13 +105,13 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #6
   %i.ac = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.ad = call i32 %i.ac(ptr noundef %.0128184, ptr noundef nonnull %i.i, ptr noundef nonnull %i.j) #6, !inline_history !52
+  %i.ad = call i32 %i.ac(ptr noundef %.0128184, ptr noundef nonnull %i.i, ptr noundef nonnull %i.j) #6, !inline_history !51
   %i.ae = icmp slt i32 %i.ad, 1
   br i1 %i.ae, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %.lr.ph187
   %i.af = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.ag = call i32 %i.af(ptr noundef %.0130183, ptr noundef nonnull %i.i, ptr noundef nonnull %i.j) #6, !inline_history !52
+  %i.ag = call i32 %i.af(ptr noundef %.0130183, ptr noundef nonnull %i.i, ptr noundef nonnull %i.j) #6, !inline_history !51
   %i.ah = icmp slt i32 %i.ag, 1
   br i1 %i.ah, label %bb.d, label %bb.e
 
@@ -120,8 +120,8 @@ bb.d:                                             ; preds = %bb.c
   br label %opal_datatype_accelerator_memcpy.exit
 
 bb.e:                                             ; preds = %bb.c, %.lr.ph187
-  %i.ai = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 48), align 8, !tbaa !60
-  %i.aj = call i32 %i.ai(i32 noundef -1, i32 noundef -1, ptr noundef %.0128184, ptr noundef %.0130183, i64 noundef %spec.select, i32 noundef 0) #6, !inline_history !52
+  %i.ai = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 48), align 8, !tbaa !59
+  %i.aj = call i32 %i.ai(i32 noundef -1, i32 noundef -1, ptr noundef %.0128184, ptr noundef %.0130183, i64 noundef %spec.select, i32 noundef 0) #6, !inline_history !51
   %.not.i = icmp eq i32 %i.aj, 0
   br i1 %.not.i, label %opal_datatype_accelerator_memcpy.exit, label %bb.f
 
@@ -137,7 +137,7 @@ opal_datatype_accelerator_memcpy.exit:            ; preds = %bb.d, %bb.e
   %i.al = getelementptr inbounds nuw i8, ptr %.0130183, i64 %spec.select
   %i.am = sub i64 %.0127185, %spec.select         ; 2 uses
   %.not160 = icmp eq i64 %i.am, 0
-  br i1 %.not160, label %.loopexit, label %.lr.ph187, !llvm.loop !53
+  br i1 %.not160, label %.loopexit, label %.lr.ph187, !llvm.loop !52
 
 .lr.ph:                                           ; preds = %.preheader173, %opal_datatype_accelerator_memcpy.exit162
   %.1129181 = phi ptr [ %i.aw, %opal_datatype_accelerator_memcpy.exit162 ], [ %i.y, %.preheader173 ] ; 4 uses
@@ -147,13 +147,13 @@ opal_datatype_accelerator_memcpy.exit:            ; preds = %bb.d, %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #6
   %i.ao = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.ap = call i32 %i.ao(ptr noundef %.1129181, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h) #6, !inline_history !52
+  %i.ap = call i32 %i.ao(ptr noundef %.1129181, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h) #6, !inline_history !51
   %i.aq = icmp slt i32 %i.ap, 1
   br i1 %i.aq, label %bb.g, label %bb.i
 
 bb.g:                                             ; preds = %.lr.ph
   %i.ar = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.as = call i32 %i.ar(ptr noundef %.1131180, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h) #6, !inline_history !52
+  %i.as = call i32 %i.ar(ptr noundef %.1131180, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h) #6, !inline_history !51
   %i.at = icmp slt i32 %i.as, 1
   br i1 %i.at, label %bb.h, label %bb.i
 
@@ -162,8 +162,8 @@ bb.h:                                             ; preds = %bb.g
   br label %opal_datatype_accelerator_memcpy.exit162
 
 bb.i:                                             ; preds = %bb.g, %.lr.ph
-  %i.au = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 48), align 8, !tbaa !60
-  %i.av = call i32 %i.au(i32 noundef -1, i32 noundef -1, ptr noundef %.1129181, ptr noundef %.1131180, i64 noundef %i.an, i32 noundef 0) #6, !inline_history !52
+  %i.au = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 48), align 8, !tbaa !59
+  %i.av = call i32 %i.au(i32 noundef -1, i32 noundef -1, ptr noundef %.1129181, ptr noundef %.1131180, i64 noundef %i.an, i32 noundef 0) #6, !inline_history !51
   %.not.i161 = icmp eq i32 %i.av, 0
   br i1 %.not.i161, label %opal_datatype_accelerator_memcpy.exit162, label %bb.j
 
@@ -179,7 +179,7 @@ opal_datatype_accelerator_memcpy.exit162:         ; preds = %bb.h, %bb.i
   %i.ax = getelementptr inbounds i8, ptr %.1131180, i64 %i.v
   %i.ay = add nuw nsw i32 %.0142179, 1            ; 2 uses
   %exitcond.not = icmp eq i32 %i.ay, %1
-  br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !54
+  br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !53
 
 bb.k:                                             ; preds = %bb.a
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 76
@@ -284,13 +284,13 @@ bb.q:                                             ; preds = %opal_datatype_accel
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #6
   %i.cs = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.ct = call i32 %i.cs(ptr noundef %.0202.i, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #6, !inline_history !55
+  %i.ct = call i32 %i.cs(ptr noundef %.0202.i, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #6, !inline_history !54
   %i.cu = icmp slt i32 %i.ct, 1
   br i1 %i.cu, label %bb.r, label %bb.t
 
 bb.r:                                             ; preds = %bb.q
   %i.cv = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.cw = call i32 %i.cv(ptr noundef %.0211.i, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #6, !inline_history !55
+  %i.cw = call i32 %i.cv(ptr noundef %.0211.i, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #6, !inline_history !54
   %i.cx = icmp slt i32 %i.cw, 1
   br i1 %i.cx, label %bb.s, label %bb.t
 
@@ -299,8 +299,8 @@ bb.s:                                             ; preds = %bb.r
   br label %opal_datatype_accelerator_memcpy.exit.i
 
 bb.t:                                             ; preds = %bb.r, %bb.q
-  %i.cy = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 48), align 8, !tbaa !60
-  %i.cz = call i32 %i.cy(i32 noundef -1, i32 noundef -1, ptr noundef %.0202.i, ptr noundef %.0211.i, i64 noundef %i.cm, i32 noundef 0) #6, !inline_history !55
+  %i.cy = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 48), align 8, !tbaa !59
+  %i.cz = call i32 %i.cy(i32 noundef -1, i32 noundef -1, ptr noundef %.0202.i, ptr noundef %.0211.i, i64 noundef %i.cm, i32 noundef 0) #6, !inline_history !54
   %.not.i.i = icmp eq i32 %i.cz, 0
   br i1 %.not.i.i, label %opal_datatype_accelerator_memcpy.exit.i, label %bb.u
 
@@ -317,7 +317,7 @@ opal_datatype_accelerator_memcpy.exit.i:          ; preds = %bb.t, %bb.s
   %i.dc = getelementptr inbounds i8, ptr %.0211.i, i64 %i.da
   %i.dd = add nuw nsw i64 %.03.i, 1               ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.dd, %i.ce
-  br i1 %exitcond.not.i, label %non_overlap_accelerator_predefined_data.exit, label %bb.q, !llvm.loop !56
+  br i1 %exitcond.not.i, label %non_overlap_accelerator_predefined_data.exit, label %bb.q, !llvm.loop !55
 
 non_overlap_accelerator_predefined_data.exit:     ; preds = %opal_datatype_accelerator_memcpy.exit.i, %.lr.ph192
   %i.de = add i32 %.2144190, 1                    ; 3 uses
@@ -347,7 +347,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v
   %i.ds = load i16, ptr %i.dg, align 8, !tbaa !32
   %i.dt = and i16 %i.ds, 256
   %.not158 = icmp eq i16 %i.dt, 0
-  br i1 %.not158, label %._crit_edge, label %.lr.ph192, !prof !42, !llvm.loop !57
+  br i1 %.not158, label %._crit_edge, label %.lr.ph192, !prof !42, !llvm.loop !56
 
 ._crit_edge:                                      ; preds = %bb.x, %.backedge
   %i.du = phi i16 [ %.pre201, %.backedge ], [ %i.di, %bb.x ]
@@ -472,13 +472,13 @@ bb.ag:                                            ; preds = %bb.af
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #6
   %i.fy = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.fz = call i32 %i.fy(ptr noundef %i.fr, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) #6, !inline_history !58
+  %i.fz = call i32 %i.fy(ptr noundef %i.fr, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) #6, !inline_history !57
   %i.ga = icmp slt i32 %i.fz, 1
   br i1 %i.ga, label %bb.ah, label %bb.aj
 
 bb.ah:                                            ; preds = %bb.ag
   %i.gb = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.gc = call i32 %i.gb(ptr noundef %i.fq, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) #6, !inline_history !58
+  %i.gc = call i32 %i.gb(ptr noundef %i.fq, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) #6, !inline_history !57
   %i.gd = icmp slt i32 %i.gc, 1
   br i1 %i.gd, label %bb.ai, label %bb.aj
 
@@ -487,8 +487,8 @@ bb.ai:                                            ; preds = %bb.ah
   br label %opal_datatype_accelerator_memcpy.exit.i169
 
 bb.aj:                                            ; preds = %bb.ah, %bb.ag
-  %i.ge = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 48), align 8, !tbaa !60
-  %i.gf = call i32 %i.ge(i32 noundef -1, i32 noundef -1, ptr noundef %i.fr, ptr noundef %i.fq, i64 noundef %i.fx, i32 noundef 0) #6, !inline_history !58
+  %i.ge = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 48), align 8, !tbaa !59
+  %i.gf = call i32 %i.ge(i32 noundef -1, i32 noundef -1, ptr noundef %i.fr, ptr noundef %i.fq, i64 noundef %i.fx, i32 noundef 0) #6, !inline_history !57
   %.not.i.i168 = icmp eq i32 %i.gf, 0
   br i1 %.not.i.i168, label %opal_datatype_accelerator_memcpy.exit.i169, label %bb.ak
 
@@ -510,13 +510,13 @@ opal_datatype_accelerator_memcpy.exit.i169:       ; preds = %bb.aj, %bb.ai
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #6
   %i.gh = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.gi = call i32 %i.gh(ptr noundef %.0292.i, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #6, !inline_history !58
+  %i.gi = call i32 %i.gh(ptr noundef %.0292.i, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #6, !inline_history !57
   %i.gj = icmp slt i32 %i.gi, 1
   br i1 %i.gj, label %bb.al, label %bb.an
 
 bb.al:                                            ; preds = %.lr.ph.i165
   %i.gk = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.gl = call i32 %i.gk(ptr noundef %.0301.i, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #6, !inline_history !58
+  %i.gl = call i32 %i.gk(ptr noundef %.0301.i, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #6, !inline_history !57
   %i.gm = icmp slt i32 %i.gl, 1
   br i1 %i.gm, label %bb.am, label %bb.an
 
@@ -525,8 +525,8 @@ bb.am:                                            ; preds = %bb.al
   br label %opal_datatype_accelerator_memcpy.exit34.i
 
 bb.an:                                            ; preds = %bb.al, %.lr.ph.i165
-  %i.gn = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 48), align 8, !tbaa !60
-  %i.go = call i32 %i.gn(i32 noundef -1, i32 noundef -1, ptr noundef %.0292.i, ptr noundef %.0301.i, i64 noundef %i.gg, i32 noundef 0) #6, !inline_history !58
+  %i.gn = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 48), align 8, !tbaa !59
+  %i.go = call i32 %i.gn(i32 noundef -1, i32 noundef -1, ptr noundef %.0292.i, ptr noundef %.0301.i, i64 noundef %i.gg, i32 noundef 0) #6, !inline_history !57
   %.not.i33.i = icmp eq i32 %i.go, 0
   br i1 %.not.i33.i, label %opal_datatype_accelerator_memcpy.exit34.i, label %bb.ao
 
@@ -543,7 +543,7 @@ opal_datatype_accelerator_memcpy.exit34.i:        ; preds = %bb.an, %bb.am
   %i.gr = getelementptr inbounds i8, ptr %.0292.i, i64 %i.gp
   %i.gs = add nuw nsw i64 %.03.i166, 1            ; 2 uses
   %exitcond.not.i167 = icmp eq i64 %i.gs, %i.fj
-  br i1 %exitcond.not.i167, label %non_overlap_accelerator_contiguous_loop.exit, label %.lr.ph.i165, !llvm.loop !59
+  br i1 %exitcond.not.i167, label %non_overlap_accelerator_contiguous_loop.exit, label %.lr.ph.i165, !llvm.loop !58
 
 non_overlap_accelerator_contiguous_loop.exit:     ; preds = %opal_datatype_accelerator_memcpy.exit34.i, %.preheader.i, %opal_datatype_accelerator_memcpy.exit.i169
   %i.gt = load i32, ptr %i.fk, align 4, !tbaa !32
@@ -662,13 +662,13 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #6
   %i.ac = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.ad = call i32 %i.ac(ptr noundef %.0128184, ptr noundef nonnull %i.i, ptr noundef nonnull %i.j) #6, !inline_history !61
+  %i.ad = call i32 %i.ac(ptr noundef %.0128184, ptr noundef nonnull %i.i, ptr noundef nonnull %i.j) #6, !inline_history !60
   %i.ae = icmp slt i32 %i.ad, 1
   br i1 %i.ae, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %.lr.ph187
   %i.af = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.ag = call i32 %i.af(ptr noundef %.0130183, ptr noundef nonnull %i.i, ptr noundef nonnull %i.j) #6, !inline_history !61
+  %i.ag = call i32 %i.af(ptr noundef %.0130183, ptr noundef nonnull %i.i, ptr noundef nonnull %i.j) #6, !inline_history !60
   %i.ah = icmp slt i32 %i.ag, 1
   br i1 %i.ah, label %bb.d, label %bb.e
 
@@ -677,8 +677,8 @@ bb.d:                                             ; preds = %bb.c
   br label %opal_datatype_accelerator_memmove.exit
 
 bb.e:                                             ; preds = %bb.c, %.lr.ph187
-  %i.ai = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 56), align 8, !tbaa !69
-  %i.aj = call i32 %i.ai(i32 noundef -1, i32 noundef -1, ptr noundef %.0128184, ptr noundef %.0130183, i64 noundef %spec.select, i32 noundef 0) #6, !inline_history !61
+  %i.ai = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 56), align 8, !tbaa !68
+  %i.aj = call i32 %i.ai(i32 noundef -1, i32 noundef -1, ptr noundef %.0128184, ptr noundef %.0130183, i64 noundef %spec.select, i32 noundef 0) #6, !inline_history !60
   %.not.i = icmp eq i32 %i.aj, 0
   br i1 %.not.i, label %opal_datatype_accelerator_memmove.exit, label %bb.f
 
@@ -694,7 +694,7 @@ opal_datatype_accelerator_memmove.exit:           ; preds = %bb.d, %bb.e
   %i.al = getelementptr inbounds nuw i8, ptr %.0130183, i64 %spec.select
   %i.am = sub i64 %.0127185, %spec.select         ; 2 uses
   %.not160 = icmp eq i64 %i.am, 0
-  br i1 %.not160, label %.loopexit, label %.lr.ph187, !llvm.loop !62
+  br i1 %.not160, label %.loopexit, label %.lr.ph187, !llvm.loop !61
 
 .lr.ph:                                           ; preds = %.preheader173, %opal_datatype_accelerator_memmove.exit162
   %.1129181 = phi ptr [ %i.aw, %opal_datatype_accelerator_memmove.exit162 ], [ %i.y, %.preheader173 ] ; 4 uses
@@ -704,13 +704,13 @@ opal_datatype_accelerator_memmove.exit:           ; preds = %bb.d, %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #6
   %i.ao = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.ap = call i32 %i.ao(ptr noundef %.1129181, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h) #6, !inline_history !61
+  %i.ap = call i32 %i.ao(ptr noundef %.1129181, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h) #6, !inline_history !60
   %i.aq = icmp slt i32 %i.ap, 1
   br i1 %i.aq, label %bb.g, label %bb.i
 
 bb.g:                                             ; preds = %.lr.ph
   %i.ar = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.as = call i32 %i.ar(ptr noundef %.1131180, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h) #6, !inline_history !61
+  %i.as = call i32 %i.ar(ptr noundef %.1131180, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h) #6, !inline_history !60
   %i.at = icmp slt i32 %i.as, 1
   br i1 %i.at, label %bb.h, label %bb.i
 
@@ -719,8 +719,8 @@ bb.h:                                             ; preds = %bb.g
   br label %opal_datatype_accelerator_memmove.exit162
 
 bb.i:                                             ; preds = %bb.g, %.lr.ph
-  %i.au = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 56), align 8, !tbaa !69
-  %i.av = call i32 %i.au(i32 noundef -1, i32 noundef -1, ptr noundef %.1129181, ptr noundef %.1131180, i64 noundef %i.an, i32 noundef 0) #6, !inline_history !61
+  %i.au = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 56), align 8, !tbaa !68
+  %i.av = call i32 %i.au(i32 noundef -1, i32 noundef -1, ptr noundef %.1129181, ptr noundef %.1131180, i64 noundef %i.an, i32 noundef 0) #6, !inline_history !60
   %.not.i161 = icmp eq i32 %i.av, 0
   br i1 %.not.i161, label %opal_datatype_accelerator_memmove.exit162, label %bb.j
 
@@ -736,7 +736,7 @@ opal_datatype_accelerator_memmove.exit162:        ; preds = %bb.h, %bb.i
   %i.ax = getelementptr inbounds i8, ptr %.1131180, i64 %i.v
   %i.ay = add nuw nsw i32 %.0142179, 1            ; 2 uses
   %exitcond.not = icmp eq i32 %i.ay, %1
-  br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !63
+  br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !62
 
 bb.k:                                             ; preds = %bb.a
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 76
@@ -841,13 +841,13 @@ bb.q:                                             ; preds = %opal_datatype_accel
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #6
   %i.cs = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.ct = call i32 %i.cs(ptr noundef %.0202.i, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #6, !inline_history !64
+  %i.ct = call i32 %i.cs(ptr noundef %.0202.i, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #6, !inline_history !63
   %i.cu = icmp slt i32 %i.ct, 1
   br i1 %i.cu, label %bb.r, label %bb.t
 
 bb.r:                                             ; preds = %bb.q
   %i.cv = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.cw = call i32 %i.cv(ptr noundef %.0211.i, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #6, !inline_history !64
+  %i.cw = call i32 %i.cv(ptr noundef %.0211.i, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #6, !inline_history !63
   %i.cx = icmp slt i32 %i.cw, 1
   br i1 %i.cx, label %bb.s, label %bb.t
 
@@ -856,8 +856,8 @@ bb.s:                                             ; preds = %bb.r
   br label %opal_datatype_accelerator_memmove.exit.i
 
 bb.t:                                             ; preds = %bb.r, %bb.q
-  %i.cy = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 56), align 8, !tbaa !69
-  %i.cz = call i32 %i.cy(i32 noundef -1, i32 noundef -1, ptr noundef %.0202.i, ptr noundef %.0211.i, i64 noundef %i.cm, i32 noundef 0) #6, !inline_history !64
+  %i.cy = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 56), align 8, !tbaa !68
+  %i.cz = call i32 %i.cy(i32 noundef -1, i32 noundef -1, ptr noundef %.0202.i, ptr noundef %.0211.i, i64 noundef %i.cm, i32 noundef 0) #6, !inline_history !63
   %.not.i.i = icmp eq i32 %i.cz, 0
   br i1 %.not.i.i, label %opal_datatype_accelerator_memmove.exit.i, label %bb.u
 
@@ -874,7 +874,7 @@ opal_datatype_accelerator_memmove.exit.i:         ; preds = %bb.t, %bb.s
   %i.dc = getelementptr inbounds i8, ptr %.0211.i, i64 %i.da
   %i.dd = add nuw nsw i64 %.03.i, 1               ; 2 uses
   %exitcond.not.i = icmp eq i64 %i.dd, %i.ce
-  br i1 %exitcond.not.i, label %overlap_accelerator_predefined_data.exit, label %bb.q, !llvm.loop !65
+  br i1 %exitcond.not.i, label %overlap_accelerator_predefined_data.exit, label %bb.q, !llvm.loop !64
 
 overlap_accelerator_predefined_data.exit:         ; preds = %opal_datatype_accelerator_memmove.exit.i, %.lr.ph192
   %i.de = add i32 %.2144190, 1                    ; 3 uses
@@ -904,7 +904,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v
   %i.ds = load i16, ptr %i.dg, align 8, !tbaa !32
   %i.dt = and i16 %i.ds, 256
   %.not158 = icmp eq i16 %i.dt, 0
-  br i1 %.not158, label %._crit_edge, label %.lr.ph192, !prof !42, !llvm.loop !66
+  br i1 %.not158, label %._crit_edge, label %.lr.ph192, !prof !42, !llvm.loop !65
 
 ._crit_edge:                                      ; preds = %bb.x, %.backedge
   %i.du = phi i16 [ %.pre201, %.backedge ], [ %i.di, %bb.x ]
@@ -1029,13 +1029,13 @@ bb.ag:                                            ; preds = %bb.af
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #6
   %i.fy = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.fz = call i32 %i.fy(ptr noundef %i.fr, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) #6, !inline_history !67
+  %i.fz = call i32 %i.fy(ptr noundef %i.fr, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) #6, !inline_history !66
   %i.ga = icmp slt i32 %i.fz, 1
   br i1 %i.ga, label %bb.ah, label %bb.aj
 
 bb.ah:                                            ; preds = %bb.ag
   %i.gb = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.gc = call i32 %i.gb(ptr noundef %i.fq, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) #6, !inline_history !67
+  %i.gc = call i32 %i.gb(ptr noundef %i.fq, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d) #6, !inline_history !66
   %i.gd = icmp slt i32 %i.gc, 1
   br i1 %i.gd, label %bb.ai, label %bb.aj
 
@@ -1044,8 +1044,8 @@ bb.ai:                                            ; preds = %bb.ah
   br label %opal_datatype_accelerator_memmove.exit.i169
 
 bb.aj:                                            ; preds = %bb.ah, %bb.ag
-  %i.ge = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 56), align 8, !tbaa !69
-  %i.gf = call i32 %i.ge(i32 noundef -1, i32 noundef -1, ptr noundef %i.fr, ptr noundef %i.fq, i64 noundef %i.fx, i32 noundef 0) #6, !inline_history !67
+  %i.ge = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 56), align 8, !tbaa !68
+  %i.gf = call i32 %i.ge(i32 noundef -1, i32 noundef -1, ptr noundef %i.fr, ptr noundef %i.fq, i64 noundef %i.fx, i32 noundef 0) #6, !inline_history !66
   %.not.i.i168 = icmp eq i32 %i.gf, 0
   br i1 %.not.i.i168, label %opal_datatype_accelerator_memmove.exit.i169, label %bb.ak
 
@@ -1067,13 +1067,13 @@ opal_datatype_accelerator_memmove.exit.i169:      ; preds = %bb.aj, %bb.ai
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #6
   %i.gh = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.gi = call i32 %i.gh(ptr noundef %.0292.i, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #6, !inline_history !67
+  %i.gi = call i32 %i.gh(ptr noundef %.0292.i, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #6, !inline_history !66
   %i.gj = icmp slt i32 %i.gi, 1
   br i1 %i.gj, label %bb.al, label %bb.an
 
 bb.al:                                            ; preds = %.lr.ph.i165
   %i.gk = load ptr, ptr @opal_accelerator, align 8, !tbaa !23
-  %i.gl = call i32 %i.gk(ptr noundef %.0301.i, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #6, !inline_history !67
+  %i.gl = call i32 %i.gk(ptr noundef %.0301.i, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #6, !inline_history !66
   %i.gm = icmp slt i32 %i.gl, 1
   br i1 %i.gm, label %bb.am, label %bb.an
 
@@ -1082,8 +1082,8 @@ bb.am:                                            ; preds = %bb.al
   br label %opal_datatype_accelerator_memmove.exit34.i
 
 bb.an:                                            ; preds = %bb.al, %.lr.ph.i165
-  %i.gn = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 56), align 8, !tbaa !69
-  %i.go = call i32 %i.gn(i32 noundef -1, i32 noundef -1, ptr noundef %.0292.i, ptr noundef %.0301.i, i64 noundef %i.gg, i32 noundef 0) #6, !inline_history !67
+  %i.gn = load ptr, ptr getelementptr inbounds nuw (i8, ptr @opal_accelerator, i64 56), align 8, !tbaa !68
+  %i.go = call i32 %i.gn(i32 noundef -1, i32 noundef -1, ptr noundef %.0292.i, ptr noundef %.0301.i, i64 noundef %i.gg, i32 noundef 0) #6, !inline_history !66
   %.not.i33.i = icmp eq i32 %i.go, 0
   br i1 %.not.i33.i, label %opal_datatype_accelerator_memmove.exit34.i, label %bb.ao
 
@@ -1100,7 +1100,7 @@ opal_datatype_accelerator_memmove.exit34.i:       ; preds = %bb.an, %bb.am
   %i.gr = getelementptr inbounds i8, ptr %.0292.i, i64 %i.gp
   %i.gs = add nuw nsw i64 %.03.i166, 1            ; 2 uses
   %exitcond.not.i167 = icmp eq i64 %i.gs, %i.fj
-  br i1 %exitcond.not.i167, label %overlap_accelerator_contiguous_loop.exit, label %.lr.ph.i165, !llvm.loop !68
+  br i1 %exitcond.not.i167, label %overlap_accelerator_contiguous_loop.exit, label %.lr.ph.i165, !llvm.loop !67
 
 overlap_accelerator_contiguous_loop.exit:         ; preds = %opal_datatype_accelerator_memmove.exit34.i, %.preheader.i, %opal_datatype_accelerator_memmove.exit.i169
   %i.gt = load i32, ptr %i.fk, align 4, !tbaa !32
@@ -1247,23 +1247,22 @@ attributes #7 = { noreturn nounwind }
 !48 = !{!45, !12, i64 16}
 !49 = !{!26, !11, i64 4}
 !50 = !{!16, !12, i64 40}
-!51 = !{ptr @non_overlap_accelerator_copy_content_same_ddt, ptr @overlap_accelerator_copy_content_same_ddt}
-!52 = distinct !{null}
+!51 = distinct !{null}
+!52 = distinct !{!52, !24}
 !53 = distinct !{!53, !24}
-!54 = distinct !{!54, !24}
-!55 = distinct !{null, null}
+!54 = distinct !{null, null}
+!55 = distinct !{!55, !24}
 !56 = distinct !{!56, !24}
-!57 = distinct !{!57, !24}
-!58 = distinct !{null, null}
-!59 = distinct !{!59, !24}
-!60 = !{!22, !8, i64 48}
-!61 = distinct !{null}
+!57 = distinct !{null, null}
+!58 = distinct !{!58, !24}
+!59 = !{!22, !8, i64 48}
+!60 = distinct !{null}
+!61 = distinct !{!61, !24}
 !62 = distinct !{!62, !24}
-!63 = distinct !{!63, !24}
-!64 = distinct !{null, null}
+!63 = distinct !{null, null}
+!64 = distinct !{!64, !24}
 !65 = distinct !{!65, !24}
-!66 = distinct !{!66, !24}
-!67 = distinct !{null, null}
-!68 = distinct !{!68, !24}
-!69 = !{!22, !8, i64 56}
+!66 = distinct !{null, null}
+!67 = distinct !{!67, !24}
+!68 = !{!22, !8, i64 56}
 end_hunk_0
