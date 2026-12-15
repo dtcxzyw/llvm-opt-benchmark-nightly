@@ -204,7 +204,7 @@ bb.ci:                                            ; preds = %bb.cg
 
 .noexc7.i:                                        ; preds = %.noexc6.i
   %i.oq = getelementptr inbounds nuw i8, ptr %i.nc, i64 4
-  %.val.i.i.i.i.i.i.i.i = load i32, ptr %i.oq, align 4, !tbaa !393, !noalias !1240 ; 2 uses
+  %.val.i.i.i.i.i.i.i.i = load i32, ptr %i.oq, align 4, !tbaa !393, !noalias !1240
   br label %.critedge.i.i.i.i.i.i.i.i.i.i.i
 
 .preheader50.1.i.i.i.i.i.i.i.i.i.i.i:             ; preds = %.critedge38.i.i.i.i.i.i.i.i.i.i.i
@@ -244,7 +244,7 @@ bb.cj:                                            ; preds = %switch.early.test.1
 
 .critedge38.1.i.i.i.i.i.i.i.i.i.i.i:              ; preds = %bb.cj, %switch.early.test.1.i.i.i.i.i.i.i.i.i.i.i, %switch.early.test.1.i.i.i.i.i.i.i.i.i.i.i
   %.lcssa53.ph.1.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next73.1.i.i.i.i.i.i.i.i.i.i.i, %bb.cj ], [ %indvars.iv72.1.i.i.i.i.i.i.i.i.i.i.i, %switch.early.test.1.i.i.i.i.i.i.i.i.i.i.i ], [ %indvars.iv72.1.i.i.i.i.i.i.i.i.i.i.i, %switch.early.test.1.i.i.i.i.i.i.i.i.i.i.i ]
-  %.not35.1.i.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %.val.i.i.i.i.i.i.i.i, 5
+  %.not35.1.i.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %20, 1
   br i1 %.not35.1.i.i.i.i.i.i.i.i.i.i.i, label %bb.cl, label %.critedge42.i.i.i.i.i.i.i.i.i.i.i
 
 .critedge42.i.i.i.i.i.i.i.i.i.i.i:                ; preds = %.critedge38.1.i.i.i.i.i.i.i.i.i.i.i
@@ -261,10 +261,14 @@ bb.cj:                                            ; preds = %switch.early.test.1
   %i.ph = icmp eq i64 %indvars.iv.i.i.i.i.i.i.i.i.i.i.i, 14
   %or.cond.i.i.i.i.i.i.i.i.i.i.i = or i1 %i.ph, %.not.i.i.i.i.i.i.i.i.i.i.i
   %indvars.iv.next.i.i.i.i.i.i.i.i.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i.i.i.i.i.i.i.i.i, 1
-  br i1 %or.cond.i.i.i.i.i.i.i.i.i.i.i, label %.critedge.i.i.i.i.i.i.i.i.i.i.i, label %switch.early.test.i.i.i.i.i.i.i.i.i.i.i, !llvm.loop !1217
+  br i1 %or.cond.i.i.i.i.i.i.i.i.i.i.i, label %.critedge.i.i.i.i.i.i.i.i.i.i.i, label %switch.early.test.i.preheader.i.i.i.i.i.i.i.i.i.i, !llvm.loop !1217
 
-switch.early.test.i.i.i.i.i.i.i.i.i.i.i:          ; preds = %.critedge.i.i.i.i.i.i.i.i.i.i.i, %bb.ck
-  %indvars.iv72.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next73.i.i.i.i.i.i.i.i.i.i.i, %bb.ck ], [ %indvars.iv.i.i.i.i.i.i.i.i.i.i.i, %.critedge.i.i.i.i.i.i.i.i.i.i.i ] ; 4 uses
+switch.early.test.i.preheader.i.i.i.i.i.i.i.i.i.i: ; preds = %.critedge.i.i.i.i.i.i.i.i.i.i.i
+  %20 = add i32 %.val.i.i.i.i.i.i.i.i, -4         ; 2 uses
+  br label %switch.early.test.i.i.i.i.i.i.i.i.i.i.i
+
+switch.early.test.i.i.i.i.i.i.i.i.i.i.i:          ; preds = %bb.ck, %switch.early.test.i.preheader.i.i.i.i.i.i.i.i.i.i
+  %indvars.iv72.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next73.i.i.i.i.i.i.i.i.i.i.i, %bb.ck ], [ %indvars.iv.i.i.i.i.i.i.i.i.i.i.i, %switch.early.test.i.preheader.i.i.i.i.i.i.i.i.i.i ] ; 4 uses
   %i.pi = trunc nuw nsw i64 %indvars.iv72.i.i.i.i.i.i.i.i.i.i.i to i32
   switch i32 %i.pi, label %bb.ck [
     i32 34, label %.critedge38.i.i.i.i.i.i.i.i.i.i.i
@@ -283,7 +287,7 @@ bb.ck:                                            ; preds = %switch.early.test.i
 
 .critedge38.i.i.i.i.i.i.i.i.i.i.i:                ; preds = %bb.ck, %switch.early.test.i.i.i.i.i.i.i.i.i.i.i, %switch.early.test.i.i.i.i.i.i.i.i.i.i.i
   %.lcssa53.ph.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %indvars.iv.next73.i.i.i.i.i.i.i.i.i.i.i, %bb.ck ], [ %indvars.iv72.i.i.i.i.i.i.i.i.i.i.i, %switch.early.test.i.i.i.i.i.i.i.i.i.i.i ], [ %indvars.iv72.i.i.i.i.i.i.i.i.i.i.i, %switch.early.test.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
-  %.not35.i.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %.val.i.i.i.i.i.i.i.i, 4
+  %.not35.i.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %20, 0
   br i1 %.not35.i.i.i.i.i.i.i.i.i.i.i, label %bb.cl, label %.preheader50.1.i.i.i.i.i.i.i.i.i.i.i
 
 bb.cl:                                            ; preds = %.critedge38.i.i.i.i.i.i.i.i.i.i.i, %.critedge38.1.i.i.i.i.i.i.i.i.i.i.i

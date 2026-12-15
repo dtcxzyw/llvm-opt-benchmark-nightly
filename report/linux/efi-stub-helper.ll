@@ -202,7 +202,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #5
   store ptr null, ptr %i.b, align 8
   %i.j = zext nneg i32 %2 to i64
-  %i.k = getelementptr inbounds nuw [64 x i8], ptr @events, i64 %i.j ; 3 uses
+  %i.k = getelementptr inbounds nuw [64 x i8], ptr @events, i64 %i.j ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   %i.m = load i32, ptr %i.l, align 8              ; 2 uses
   %i.n = zext i32 %i.m to i64                     ; 2 uses
@@ -414,11 +414,10 @@ bb.l:                                             ; preds = %bb.k, %bb.j
 
 bb.m:                                             ; preds = %bb.l
   %i.co = load ptr, ptr %i.b, align 8             ; 4 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.k, i64 4
-  %7 = load i32, ptr %6, align 4
+  %6 = or disjoint i32 %2, -1891949844
   call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(18) %i.co, ptr noundef nonnull align 4 dereferenceable(18) %4, i64 18, i1 false)
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.co, i64 18
-  store i32 %7, ptr %.sroa.2.0..sroa_idx, align 1
+  store i32 %6, ptr %.sroa.2.0..sroa_idx, align 1
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.co, i64 22
   store i32 %i.m, ptr %.sroa.3.0..sroa_idx, align 1
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 26

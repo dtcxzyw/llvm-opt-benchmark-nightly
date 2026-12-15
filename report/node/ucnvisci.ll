@@ -50,22 +50,21 @@ bb.c:                                             ; preds = %bb.b
   store i8 0, ptr %i.g, align 1
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 12
   %i.i = load i32, ptr %i.h, align 4              ; 2 uses
-  %i.j = and i32 %i.i, 15                         ; 2 uses
+  %i.j = and i32 %i.i, 15                         ; 3 uses
   %i.k = icmp samesign ult i32 %i.j, 9
   br i1 %i.k, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %3 = zext nneg i32 %i.j to i64
-  %4 = getelementptr inbounds nuw [12 x i8], ptr @_ZL17lookupInitialData, i64 %3 ; 2 uses
-  %5 = load i32, ptr %4, align 4
-  %.tr = trunc i32 %5 to i16
-  %i.l = shl i16 %.tr, 7                          ; 3 uses
+  %.tr = trunc nuw nsw i32 %i.j to i16
+  %i.l = shl nuw nsw i16 %.tr, 7                  ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.c, i64 4
   store i16 %i.l, ptr %i.m, align 4
   %i.n = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store i16 %i.l, ptr %i.n, align 4
   %i.o = getelementptr inbounds nuw i8, ptr %i.c, i64 6
   store i16 %i.l, ptr %i.o, align 2
+  %3 = zext nneg i32 %i.j to i64
+  %4 = getelementptr inbounds nuw [12 x i8], ptr @_ZL17lookupInitialData, i64 %3
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 4
   %i.q = load i32, ptr %i.p, align 4              ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.c, i64 20

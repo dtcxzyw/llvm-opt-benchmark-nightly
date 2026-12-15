@@ -205,8 +205,6 @@ switch.lookup27:                                  ; preds = %bb.a
   %i.e = getelementptr i8, ptr @switch.table._ZN2v88internal8compiler10turboshaft18AssertTypesReducerINS2_21EmitProjectionReducerINS2_21ValueNumberingReducerINS2_20TypeInferenceReducerINS2_18GenericReducerBaseINS2_13TSReducerBaseINS2_11StackBottomINS_4base3tmp5list1IJNS2_12GraphVisitorES3_S5_S6_S8_EEEEEEEEEEEEEEEE25ReduceInputGraphOperationINS2_18LoadTypedElementOpENS2_21UniformReducerAdapterIS3_SK_E34ReduceLoadTypedElementContinuationEEENS2_7OpIndexESR_RKT_.8, i64 %i.d
   %switch.gep28 = getelementptr i8, ptr %i.e, i64 -1
   %switch.load29 = load i8, ptr %switch.gep28, align 1, !range !93, !noundef !87
-  %switch.ext30 = zext nneg i8 %switch.load29 to i64
-  %4 = getelementptr inbounds nuw i8, ptr @_ZZN2v88internal8compiler10turboshaft12VectorForRepENS2_22RegisterRepresentationEE5table, i64 %switch.ext30
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #23
   %i.f = lshr i32 %1, 4
   %i.g = zext nneg i32 %i.f to i64                ; 4 uses
@@ -242,8 +240,7 @@ bb.c:                                             ; preds = %bb.b, %switch.looku
   %i.aa = phi ptr [ %.pre.i.i.i, %bb.b ], [ %i.k, %switch.lookup27 ]
   %i.ab = getelementptr inbounds nuw [24 x i8], ptr %i.aa, i64 %i.g
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull align 8 dereferenceable(24) %i.ab, i64 24, i1 false)
-  %.sroa.01.0.copyload = load i8, ptr %4, align 1
-  call void @_ZN2v88internal8compiler10turboshaft18AssertTypesReducerINS2_21EmitProjectionReducerINS2_21ValueNumberingReducerINS2_20TypeInferenceReducerINS2_18GenericReducerBaseINS2_13TSReducerBaseINS2_11StackBottomINS_4base3tmp5list1IJNS2_12GraphVisitorES3_S5_S6_S8_EEEEEEEEEEEEEEEE16InsertTypeAssertENS2_22RegisterRepresentationENS2_7OpIndexERKNS2_4TypeE(ptr noundef nonnull align 8 dereferenceable(1145) %0, i8 %.sroa.01.0.copyload, i32 %i.a, ptr noundef nonnull align 8 dereferenceable(24) %3)
+  call void @_ZN2v88internal8compiler10turboshaft18AssertTypesReducerINS2_21EmitProjectionReducerINS2_21ValueNumberingReducerINS2_20TypeInferenceReducerINS2_18GenericReducerBaseINS2_13TSReducerBaseINS2_11StackBottomINS_4base3tmp5list1IJNS2_12GraphVisitorES3_S5_S6_S8_EEEEEEEEEEEEEEEE16InsertTypeAssertENS2_22RegisterRepresentationENS2_7OpIndexERKNS2_4TypeE(ptr noundef nonnull align 8 dereferenceable(1145) %0, i8 %switch.load29, i32 %i.a, ptr noundef nonnull align 8 dereferenceable(24) %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   br label %bb.d
 
@@ -646,8 +643,6 @@ switch.lookup27:                                  ; preds = %bb.a
   %i.e = getelementptr i8, ptr @switch.table._ZN2v88internal8compiler10turboshaft18AssertTypesReducerINS2_21EmitProjectionReducerINS2_21ValueNumberingReducerINS2_20TypeInferenceReducerINS2_18GenericReducerBaseINS2_13TSReducerBaseINS2_11StackBottomINS_4base3tmp5list1IJNS2_12GraphVisitorES3_S5_S6_S8_EEEEEEEEEEEEEEEE25ReduceInputGraphOperationINS2_18LoadTypedElementOpENS2_21UniformReducerAdapterIS3_SK_E34ReduceLoadTypedElementContinuationEEENS2_7OpIndexESR_RKT_.8, i64 %i.d
   %switch.gep28 = getelementptr i8, ptr %i.e, i64 -1
   %switch.load29 = load i8, ptr %switch.gep28, align 1, !range !93, !noundef !87
-  %switch.ext30 = zext nneg i8 %switch.load29 to i64
-  %4 = getelementptr inbounds nuw i8, ptr @_ZZN2v88internal8compiler10turboshaft12VectorForRepENS2_22RegisterRepresentationEE5table, i64 %switch.ext30
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #23
   %i.f = lshr i32 %1, 4
   %i.g = zext nneg i32 %i.f to i64                ; 4 uses
@@ -683,8 +678,7 @@ bb.c:                                             ; preds = %bb.b, %switch.looku
   %i.aa = phi ptr [ %.pre.i.i.i, %bb.b ], [ %i.k, %switch.lookup27 ]
   %i.ab = getelementptr inbounds nuw [24 x i8], ptr %i.aa, i64 %i.g
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull align 8 dereferenceable(24) %i.ab, i64 24, i1 false)
-  %.sroa.01.0.copyload = load i8, ptr %4, align 1
-  call void @_ZN2v88internal8compiler10turboshaft18AssertTypesReducerINS2_21EmitProjectionReducerINS2_21ValueNumberingReducerINS2_20TypeInferenceReducerINS2_18GenericReducerBaseINS2_13TSReducerBaseINS2_11StackBottomINS_4base3tmp5list1IJNS2_12GraphVisitorES3_S5_S6_S8_EEEEEEEEEEEEEEEE16InsertTypeAssertENS2_22RegisterRepresentationENS2_7OpIndexERKNS2_4TypeE(ptr noundef nonnull align 8 dereferenceable(1145) %0, i8 %.sroa.01.0.copyload, i32 %i.a, ptr noundef nonnull align 8 dereferenceable(24) %3)
+  call void @_ZN2v88internal8compiler10turboshaft18AssertTypesReducerINS2_21EmitProjectionReducerINS2_21ValueNumberingReducerINS2_20TypeInferenceReducerINS2_18GenericReducerBaseINS2_13TSReducerBaseINS2_11StackBottomINS_4base3tmp5list1IJNS2_12GraphVisitorES3_S5_S6_S8_EEEEEEEEEEEEEEEE16InsertTypeAssertENS2_22RegisterRepresentationENS2_7OpIndexERKNS2_4TypeE(ptr noundef nonnull align 8 dereferenceable(1145) %0, i8 %switch.load29, i32 %i.a, ptr noundef nonnull align 8 dereferenceable(24) %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #23
   br label %bb.d
 

@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/darktable/original/interpolation?download=true
 inline.NumInlined: 33
 inline.NumDeleted: 15
-loop-unroll.NumCompletelyUnrolled: 36
+loop-unroll.NumCompletelyUnrolled: 35
 loop-unroll.NumRuntimeUnrolled: 3
-loop-unroll.NumUnrolled: 40
+loop-unroll.NumUnrolled: 39
 begin_hunk_0_@dt_interpolation_compute_pixel4c:bb.a
   br i1 %cmp.n267, label %.preheader132, label %vec.epilog.scalar.ph.preheader
 
@@ -205,18 +205,17 @@ _mirror.exit127:                                  ; preds = %_mirror.exit127.pre
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #2
 
 ; Function Attrs: nounwind uwtable
-define noundef nonnull ptr @dt_interpolation_new(i32 noundef %0) local_unnamed_addr #0 {
+define nonnull ptr @dt_interpolation_new(i32 noundef %0) local_unnamed_addr #0 {
 bb.a:
-  switch i32 %0, label %.thread [
+  switch i32 %0, label %.loopexit.thread [
     i32 2, label %bb.b
     i32 3, label %bb.c
-    i32 1, label %.thread.fold.split
   ]
 
 bb.b:                                             ; preds = %bb.a
   %i.a = tail call ptr @dt_conf_get_string_const(ptr noundef nonnull @.str) #12 ; 5 uses
   %.not46 = icmp eq ptr %i.a, null
-  br i1 %.not46, label %.loopexit.thread, label %.lr.ph41.split.preheader
+  br i1 %.not46, label %.thread.fold.split, label %.lr.ph41.split.preheader
 
 .lr.ph41.split.preheader:                         ; preds = %bb.b
   %i.b = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.a, ptr noundef nonnull dereferenceable(9) @.str.16) #15
@@ -236,7 +235,7 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph41.split.3:                                 ; preds = %.lr.ph41.split.2
   %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.a, ptr noundef nonnull dereferenceable(9) @.str.19) #15
   %.not30.3 = icmp eq i32 %i.e, 0
-  br i1 %.not30.3, label %.thread, label %.loopexit.thread
+  br i1 %.not30.3, label %.thread, label %.thread.fold.split
 
 bb.c:                                             ; preds = %bb.a
   %i.f = tail call ptr @dt_conf_get_string_const(ptr noundef nonnull @.str.1) #12 ; 5 uses
@@ -263,14 +262,18 @@ bb.c:                                             ; preds = %bb.a
   %.not.3 = icmp eq i32 %i.j, 0
   br i1 %.not.3, label %.thread, label %.thread.fold.split
 
-.loopexit.thread:                                 ; preds = %bb.b, %.lr.ph41.split.3
+.loopexit.thread:                                 ; preds = %bb.a
+  %1 = icmp ult i32 %0, 4
+  br i1 %1, label %.thread.fold.split, label %.thread
+
+.thread.fold.split:                               ; preds = %.lr.ph.split.3, %.lr.ph41.split.3, %bb.c, %bb.b, %.loopexit.thread
+  %.02561 = phi i32 [ %0, %.loopexit.thread ], [ 1, %.lr.ph.split.3 ], [ 0, %.lr.ph41.split.3 ], [ 1, %bb.c ], [ 0, %bb.b ]
+  %2 = zext nneg i32 %.02561 to i64
+  %3 = getelementptr inbounds nuw [32 x i8], ptr @dt_interpolator, i64 %2
   br label %.thread
 
-.thread.fold.split:                               ; preds = %bb.a, %.lr.ph.split.3, %bb.c
-  br label %.thread
-
-.thread:                                          ; preds = %bb.a, %.thread.fold.split, %.lr.ph.split.preheader, %.lr.ph.split.1, %.lr.ph.split.2, %.lr.ph.split.3, %.lr.ph41.split.preheader, %.lr.ph41.split.1, %.lr.ph41.split.2, %.lr.ph41.split.3, %.loopexit.thread
-  %.6 = phi ptr [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 64), %.lr.ph.split.2 ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 96), %.lr.ph41.split.3 ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 32), %.thread.fold.split ], [ @dt_interpolator, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 96), %.lr.ph.split.3 ], [ @dt_interpolator, %.loopexit.thread ], [ @dt_interpolator, %.lr.ph41.split.preheader ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 32), %.lr.ph41.split.1 ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 64), %.lr.ph41.split.2 ], [ @dt_interpolator, %.lr.ph.split.preheader ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 32), %.lr.ph.split.1 ]
+.thread:                                          ; preds = %.lr.ph.split.preheader, %.lr.ph.split.1, %.lr.ph.split.2, %.lr.ph.split.3, %.lr.ph41.split.preheader, %.lr.ph41.split.1, %.lr.ph41.split.2, %.lr.ph41.split.3, %.loopexit.thread, %.thread.fold.split
+  %.6 = phi ptr [ @dt_interpolator, %.loopexit.thread ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 96), %.lr.ph41.split.3 ], [ %3, %.thread.fold.split ], [ @dt_interpolator, %.lr.ph41.split.preheader ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 32), %.lr.ph41.split.1 ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 64), %.lr.ph41.split.2 ], [ @dt_interpolator, %.lr.ph.split.preheader ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 32), %.lr.ph.split.1 ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 64), %.lr.ph.split.2 ], [ getelementptr inbounds nuw (i8, ptr @dt_interpolator, i64 96), %.lr.ph.split.3 ]
   ret ptr %.6
 }
 

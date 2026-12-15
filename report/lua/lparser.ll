@@ -46,7 +46,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.22 = private unnamed_addr constant [12 x i8] c"%s expected\00", align 1
 @.str.23 = private unnamed_addr constant [21 x i8] c"'=' or 'in' expected\00", align 1
 @.str.24 = private unnamed_addr constant [12 x i8] c"(for state)\00", align 1
-@forbody.forprep = internal unnamed_addr constant [2 x i32] [i32 74, i32 75], align 4
 @forbody.forloop = internal unnamed_addr constant [2 x i32] [i32 73, i32 77], align 4
 @.str.25 = private unnamed_addr constant [27 x i8] c"control structure too long\00", align 1
 @.str.26 = private unnamed_addr constant [41 x i8] c"attempt to assign to const variable '%s'\00", align 1
@@ -449,10 +448,8 @@ bb.b:                                             ; preds = %bb.a
 
 checknext.exit:                                   ; preds = %bb.a
   tail call void @luaX_next(ptr noundef nonnull %0) #10
-  %7 = zext nneg i32 %4 to i64                    ; 2 uses
-  %8 = getelementptr inbounds nuw [4 x i8], ptr @forbody.forprep, i64 %7
-  %9 = load i32, ptr %8, align 4, !tbaa !111
-  %i.e = tail call i32 @luaK_codeABx(ptr noundef %i.b, i32 noundef %9, i32 noundef %1, i32 noundef 0) #10 ; 3 uses
+  %7 = or disjoint i32 %4, 74
+  %i.e = tail call i32 @luaK_codeABx(ptr noundef %i.b, i32 noundef %7, i32 noundef %1, i32 noundef 0) #10 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 77 ; 2 uses
   %i.g = load i8, ptr %i.f, align 1, !tbaa !115
   %i.h = add i8 %i.g, -1
@@ -593,7 +590,8 @@ bb.i:                                             ; preds = %fixforjump.exit
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %fixforjump.exit
-  %i.br = getelementptr inbounds nuw [4 x i8], ptr @forbody.forloop, i64 %7
+  %8 = zext nneg i32 %4 to i64
+  %i.br = getelementptr inbounds nuw [4 x i8], ptr @forbody.forloop, i64 %8
   %i.bs = load i32, ptr %i.br, align 4, !tbaa !111
   %i.bt = call i32 @luaK_codeABx(ptr noundef nonnull %i.b, i32 noundef %i.bs, i32 noundef %1, i32 noundef 0) #10 ; 2 uses
   %.neg = sub i32 %i.bt, %i.e                     ; 2 uses

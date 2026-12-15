@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br i1 %niter.ncmp.1, label %.preheader17.i.loopexit66.unr-lcssa, label %.lr.ph.split.i, !llvm.loop !65
 
 .preheader16.i:                                   ; preds = %.loopexit.i, %.preheader17.i
-  %indvars.iv129.i = phi i64 [ 0, %.preheader17.i ], [ %indvars.iv.next130.i, %.loopexit.i ] ; 28 uses
+  %indvars.iv129.i = phi i64 [ 0, %.preheader17.i ], [ %indvars.iv.next130.i, %.loopexit.i ] ; 31 uses
   %i.ev = load i32, ptr %i.az, align 4, !tbaa !38 ; 25 uses
   %i.ew = icmp sgt i32 %i.ev, 0                   ; 4 uses
   br i1 %i.ew, label %.lr.ph21.i, label %.preheader15.i
@@ -354,16 +354,14 @@ bb.m:                                             ; preds = %gauss_solve.exit.i,
   br label %.loopexit.i
 
 bb.n:                                             ; preds = %.preheader15.i
-  %i.gq = getelementptr inbounds nuw [3 x i8], ptr @__const.build_map.idx, i64 %indvars.iv129.i ; 3 uses
-  %2 = load i8, ptr %i.gq, align 1, !tbaa !94
+  %i.gq = getelementptr inbounds nuw [3 x i8], ptr @__const.build_map.idx, i64 %indvars.iv129.i ; 2 uses
   %i.gr = getelementptr inbounds nuw i8, ptr %i.gq, i64 1
   %i.gs = load i8, ptr %i.gr, align 1, !tbaa !94
   %i.gt = getelementptr inbounds nuw i8, ptr %i.gq, i64 2
   %i.gu = load i8, ptr %i.gt, align 1, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #12
   store double 1.000000e+00, ptr %i.e, align 16, !tbaa !44
-  %3 = zext i8 %2 to i64                          ; 3 uses
-  %i.gv = getelementptr inbounds nuw [4 x i8], ptr %i.cg, i64 %3
+  %i.gv = getelementptr inbounds nuw [4 x i8], ptr %i.cg, i64 %indvars.iv129.i
   %i.gw = load float, ptr %i.gv, align 4, !tbaa !40
   %i.gx = zext i8 %i.gs to i64                    ; 3 uses
   %i.gy = getelementptr inbounds nuw [4 x i8], ptr %i.cg, i64 %i.gx
@@ -377,7 +375,7 @@ bb.n:                                             ; preds = %.preheader15.i
   %i.hg = fpext nsz <2 x float> %i.hf to <2 x double>
   store <2 x double> %i.hg, ptr %i.dm, align 8, !tbaa !44
   store double 1.000000e+00, ptr %i.do, align 8, !tbaa !44
-  %i.hh = getelementptr inbounds nuw [4 x i8], ptr %i.cm, i64 %3
+  %i.hh = getelementptr inbounds nuw [4 x i8], ptr %i.cm, i64 %indvars.iv129.i
   %i.hi = load float, ptr %i.hh, align 4, !tbaa !40
   %i.hj = getelementptr inbounds nuw [4 x i8], ptr %i.cm, i64 %i.gx
   %i.hk = load float, ptr %i.hj, align 4, !tbaa !40
@@ -389,7 +387,7 @@ bb.n:                                             ; preds = %.preheader15.i
   %i.hq = fpext nsz <2 x float> %i.hp to <2 x double>
   store <2 x double> %i.hq, ptr %i.dp, align 16, !tbaa !44
   store double 1.000000e+00, ptr %i.dr, align 16, !tbaa !44
-  %i.hr = getelementptr inbounds nuw [4 x i8], ptr %i.cs, i64 %3
+  %i.hr = getelementptr inbounds nuw [4 x i8], ptr %i.cs, i64 %indvars.iv129.i
   %i.hs = load float, ptr %i.hr, align 4, !tbaa !40
   %i.ht = getelementptr inbounds nuw [4 x i8], ptr %i.cs, i64 %i.gx
   %i.hu = load float, ptr %i.ht, align 4, !tbaa !40

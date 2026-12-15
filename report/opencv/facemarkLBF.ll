@@ -205,15 +205,15 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit24: ; preds = %_
   br label %bb.l
 
 bb.b:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit24, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit35
-  %indvars.iv = phi i64 [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit24 ], [ %indvars.iv.next, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit35 ] ; 3 uses
-  %1 = getelementptr inbounds nuw [4 x i8], ptr @__const.Params._pupils, i64 %indvars.iv ; 2 uses
+  %indvars.iv = phi i64 [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit24 ], [ %indvars.iv.next, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit35 ] ; 4 uses
   %i.aa = load ptr, ptr %i.r, align 8, !tbaa !53  ; 4 uses
   %i.ab = load ptr, ptr %i.s, align 8, !tbaa !54
   %.not.i = icmp eq ptr %i.aa, %i.ab
   br i1 %.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %2 = load i32, ptr %1, align 4, !tbaa !49
+  %1 = trunc i64 %indvars.iv to i32
+  %2 = add i32 %1, 36
   store i32 %2, ptr %i.aa, align 4, !tbaa !49
   %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 4
   store ptr %i.ac, ptr %i.r, align 8, !tbaa !53
@@ -249,8 +249,9 @@ _ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i: ; preds = %bb.d
 
 .noexc25:                                         ; preds = %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i
   %i.ap = getelementptr inbounds i8, ptr %i.ao, i64 %i.ag ; 2 uses
-  %3 = load i32, ptr %1, align 4, !tbaa !49
-  store i32 %3, ptr %i.ap, align 4, !tbaa !49
+  %3 = trunc i64 %indvars.iv to i32
+  %4 = add i32 %3, 36
+  store i32 %4, ptr %i.ap, align 4, !tbaa !49
   %i.aq = icmp sgt i64 %i.ag, 0
   br i1 %i.aq, label %bb.e, label %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
 

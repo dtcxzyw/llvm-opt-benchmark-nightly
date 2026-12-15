@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/linux/original/scsi_transport_spi?download=true
 inline.NumInlined: 76
 inline.NumDeleted: 29
-loop-unroll.NumCompletelyUnrolled: 5
+loop-unroll.NumCompletelyUnrolled: 4
 loop-unroll.NumRuntimeUnrolled: 1
-loop-unroll.NumUnrolled: 6
+loop-unroll.NumUnrolled: 5
 begin_hunk_0_@store_spi_transport_hold_mcs:bb.a
 
 bb.b:                                             ; preds = %bb.c, %bb.a
@@ -205,25 +205,14 @@ bb.f:                                             ; preds = %bb.e, %dev_to_shost
   %i.m = getelementptr i8, ptr %.0.i, i64 2160
   %i.n = load ptr, ptr %i.m, align 8
   %i.o = load i32, ptr %i.n, align 4
-  switch i32 %i.o, label %spi_signal_to_string.exit [
-    i32 1, label %bb.g
-    i32 2, label %.fold.split.i
-    i32 3, label %.fold.split10.i
-    i32 4, label %.fold.split11.i
-  ]
+  %3 = add i32 %i.o, -1                           ; 2 uses
+  %.not.i9 = icmp ugt i32 %3, 3
+  br i1 %.not.i9, label %spi_signal_to_string.exit, label %bb.g
 
-.fold.split.i:                                    ; preds = %bb.f
-  br label %bb.g
-
-.fold.split10.i:                                  ; preds = %bb.f
-  br label %bb.g
-
-.fold.split11.i:                                  ; preds = %bb.f
-  br label %bb.g
-
-bb.g:                                             ; preds = %.fold.split11.i, %.fold.split10.i, %.fold.split.i, %bb.f
-  %.lcssa.i = phi ptr [ @signal_types, %bb.f ], [ getelementptr inbounds nuw (i8, ptr @signal_types, i64 32), %.fold.split10.i ], [ getelementptr inbounds nuw (i8, ptr @signal_types, i64 16), %.fold.split.i ], [ getelementptr inbounds nuw (i8, ptr @signal_types, i64 48), %.fold.split11.i ]
-  %i.p = getelementptr i8, ptr %.lcssa.i, i64 8
+bb.g:                                             ; preds = %bb.f
+  %4 = zext nneg i32 %3 to i64
+  %5 = getelementptr [16 x i8], ptr @signal_types, i64 %4
+  %i.p = getelementptr i8, ptr %5, i64 8
   %i.q = load ptr, ptr %i.p, align 8
   br label %spi_signal_to_string.exit
 
@@ -269,14 +258,9 @@ bb.e:                                             ; preds = %dev_to_shost.exit
   %i.k = getelementptr i8, ptr %2, i64 7
   %i.l = load i8, ptr %i.k, align 1
   switch i8 %i.l, label %sub_0 [
-    i8 10, label %4
-    i8 0, label %4
+    i8 10, label %spi_signal_to_value.exit
+    i8 0, label %spi_signal_to_value.exit
   ]
-
-4:                                                ; preds = %bb.f, %bb.f, %9, %9, %6, %6, %bb.e, %bb.e
-  %.lcssa.i = phi ptr [ @signal_types, %bb.e ], [ @signal_types, %bb.e ], [ getelementptr inbounds nuw (i8, ptr @signal_types, i64 16), %6 ], [ getelementptr inbounds nuw (i8, ptr @signal_types, i64 16), %6 ], [ getelementptr inbounds nuw (i8, ptr @signal_types, i64 32), %9 ], [ getelementptr inbounds nuw (i8, ptr @signal_types, i64 32), %9 ], [ getelementptr inbounds nuw (i8, ptr @signal_types, i64 48), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @signal_types, i64 48), %bb.f ]
-  %5 = load i32, ptr %.lcssa.i, align 16
-  br label %spi_signal_to_value.exit
 
 sub_0:                                            ; preds = %dev_to_shost.exit, %bb.e
   %i.m = load i8, ptr %2, align 1
@@ -290,15 +274,7 @@ sub_0:                                            ; preds = %dev_to_shost.exit, 
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 1
   %i.o = load i8, ptr %i.n, align 1
   %i.p = icmp eq i8 %i.o, 69
-  br i1 %i.p, label %6, label %spi_signal_to_value.exit
-
-6:                                                ; preds = %.tail
-  %7 = getelementptr i8, ptr %2, i64 2
-  %8 = load i8, ptr %7, align 1
-  switch i8 %8, label %spi_signal_to_value.exit [
-    i8 10, label %4
-    i8 0, label %4
-  ]
+  br i1 %i.p, label %bb.f, label %spi_signal_to_value.exit
 
 sub_116:                                          ; preds = %sub_0
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 1
@@ -310,15 +286,7 @@ sub_116:                                          ; preds = %sub_0
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 2
   %i.t = load i8, ptr %i.s, align 1
   %i.u = icmp eq i8 %i.t, 68
-  br i1 %i.u, label %9, label %spi_signal_to_value.exit
-
-9:                                                ; preds = %.tail14
-  %10 = getelementptr i8, ptr %2, i64 3
-  %11 = load i8, ptr %10, align 1
-  switch i8 %11, label %spi_signal_to_value.exit [
-    i8 10, label %4
-    i8 0, label %4
-  ]
+  br i1 %i.u, label %bb.f, label %spi_signal_to_value.exit
 
 sub_120:                                          ; preds = %sub_0
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 1
@@ -332,16 +300,19 @@ sub_120:                                          ; preds = %sub_0
   %i.z = icmp eq i8 %i.y, 68
   br i1 %i.z, label %bb.f, label %spi_signal_to_value.exit
 
-bb.f:                                             ; preds = %.tail18
-  %i.aa = getelementptr i8, ptr %2, i64 3
-  %i.ab = load i8, ptr %i.aa, align 1
-  switch i8 %i.ab, label %spi_signal_to_value.exit [
-    i8 10, label %4
-    i8 0, label %4
-  ]
+bb.f:                                             ; preds = %.tail18, %.tail14, %.tail
+  %.sink44 = phi i64 [ 2, %.tail ], [ 3, %.tail14 ], [ 3, %.tail18 ]
+  %.sink = phi i32 [ 2, %.tail ], [ 3, %.tail14 ], [ 4, %.tail18 ]
+  %i.aa = getelementptr i8, ptr %2, i64 %.sink44
+  %i.ab = load i8, ptr %i.aa, align 1             ; 2 uses
+  %switch.selectcmp.case138 = icmp eq i8 %i.ab, 10
+  %switch.selectcmp.case239 = icmp eq i8 %i.ab, 0
+  %switch.selectcmp40 = or i1 %switch.selectcmp.case138, %switch.selectcmp.case239
+  %4 = select i1 %switch.selectcmp40, i32 %.sink, i32 1
+  br label %spi_signal_to_value.exit
 
-spi_signal_to_value.exit:                         ; preds = %sub_0, %6, %.tail, %sub_116, %9, %.tail14, %sub_120, %4, %.tail18, %bb.f
-  %.011.i = phi i32 [ %5, %4 ], [ 1, %bb.f ], [ 1, %.tail18 ], [ 1, %sub_0 ], [ 1, %sub_120 ], [ 1, %.tail14 ], [ 1, %9 ], [ 1, %sub_116 ], [ 1, %.tail ], [ 1, %6 ] ; 2 uses
+spi_signal_to_value.exit:                         ; preds = %bb.f, %.tail, %sub_116, %.tail14, %sub_120, %sub_0, %bb.e, %bb.e, %.tail18
+  %.011.i = phi i32 [ 1, %.tail14 ], [ 1, %bb.e ], [ 1, %bb.e ], [ 1, %.tail18 ], [ 1, %sub_116 ], [ 1, %.tail ], [ 1, %sub_0 ], [ 1, %sub_120 ], [ %4, %bb.f ] ; 2 uses
   %i.ac = getelementptr i8, ptr %i.h, i64 376
   %i.ad = load ptr, ptr %i.ac, align 8
   %i.ae = getelementptr i8, ptr %i.ad, i64 184

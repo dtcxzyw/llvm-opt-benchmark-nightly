@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/openssl/original/ec_backend?download=true
 inline.NumInlined: 12
 inline.NumDeleted: 7
-loop-unroll.NumCompletelyUnrolled: 6
-loop-unroll.NumUnrolled: 6
+loop-unroll.NumCompletelyUnrolled: 5
+loop-unroll.NumUnrolled: 5
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -46,7 +46,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.30 = private unnamed_addr constant [12 x i8] c"group-check\00", align 1
 
 ; Function Attrs: nounwind uwtable
-define i32 @ossl_ec_encoding_name2id(ptr noundef %0) local_unnamed_addr #0 {
+define range(i32 -1, 2) i32 @ossl_ec_encoding_name2id(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = icmp eq ptr %0, null
   br i1 %i.a, label %.loopexit, label %.preheader.preheader
@@ -54,20 +54,16 @@ bb.a:
 .preheader.preheader:                             ; preds = %bb.a
   %i.b = tail call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %0, ptr noundef nonnull @.str.9) #4
   %i.c = icmp eq i32 %i.b, 0
-  br i1 %i.c, label %1, label %.preheader.1
+  br i1 %i.c, label %.loopexit, label %.preheader.1
 
 .preheader.1:                                     ; preds = %.preheader.preheader
   %i.d = tail call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %0, ptr noundef nonnull @.str.10) #4
   %i.e = icmp eq i32 %i.d, 0
-  br i1 %i.e, label %1, label %.loopexit
-
-1:                                                ; preds = %.preheader.1, %.preheader.preheader
-  %.lcssa = phi ptr [ @encoding_nameid_map, %.preheader.preheader ], [ getelementptr inbounds nuw (i8, ptr @encoding_nameid_map, i64 16), %.preheader.1 ]
-  %2 = load i32, ptr %.lcssa, align 16, !tbaa !10
+  %spec.select = select i1 %i.e, i32 1, i32 -1
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.preheader.1, %bb.a, %1
-  %.07 = phi i32 [ 1, %bb.a ], [ %2, %1 ], [ -1, %.preheader.1 ]
+.loopexit:                                        ; preds = %.preheader.1, %.preheader.preheader, %bb.a
+  %.07 = phi i32 [ 1, %bb.a ], [ %spec.select, %.preheader.1 ], [ 0, %.preheader.preheader ]
   ret i32 %.07
 }
 
@@ -97,7 +93,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a, %.fold.split9, %.fold.split
   %.lcssa = phi ptr [ @check_group_type_nameid_map, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @check_group_type_nameid_map, i64 16), %.fold.split ], [ getelementptr inbounds nuw (i8, ptr @check_group_type_nameid_map, i64 32), %.fold.split9 ]
   %i.a = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !11
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !10
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.a, %bb.b
@@ -128,7 +124,7 @@ bb.a:
 
 ec_check_group_type_name2id.exit:                 ; preds = %.preheader.preheader.i, %.preheader.1.i, %.preheader.2.i
   %.lcssa.i = phi ptr [ @check_group_type_nameid_map, %.preheader.preheader.i ], [ getelementptr inbounds nuw (i8, ptr @check_group_type_nameid_map, i64 16), %.preheader.1.i ], [ getelementptr inbounds nuw (i8, ptr @check_group_type_nameid_map, i64 32), %.preheader.2.i ]
-  %i.h = load i32, ptr %.lcssa.i, align 16, !tbaa !10 ; 2 uses
+  %i.h = load i32, ptr %.lcssa.i, align 16, !tbaa !11 ; 2 uses
   %i.i = icmp eq i32 %i.h, -1
   br i1 %i.i, label %ec_check_group_type_name2id.exit.thread, label %ec_check_group_type_name2id.exit.thread7
 
@@ -170,7 +166,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.preheader.2, %.preheader.1, %.preheader.preheader
   %.lcssa = phi ptr [ @format_nameid_map, %.preheader.preheader ], [ getelementptr inbounds nuw (i8, ptr @format_nameid_map, i64 16), %.preheader.1 ], [ getelementptr inbounds nuw (i8, ptr @format_nameid_map, i64 32), %.preheader.2 ]
-  %i.h = load i32, ptr %.lcssa, align 16, !tbaa !10
+  %i.h = load i32, ptr %.lcssa, align 16, !tbaa !11
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.preheader.2, %bb.a, %bb.b
@@ -196,7 +192,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a, %.fold.split9, %.fold.split
   %.lcssa = phi ptr [ @format_nameid_map, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @format_nameid_map, i64 16), %.fold.split ], [ getelementptr inbounds nuw (i8, ptr @format_nameid_map, i64 32), %.fold.split9 ]
   %i.a = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !11
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !10
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.a, %bb.b
@@ -232,7 +228,7 @@ bb.c:                                             ; preds = %bb.a
 ossl_ec_pt_format_id2name.exit:                   ; preds = %bb.c, %.fold.split.i, %.fold.split9.i
   %.lcssa.i = phi ptr [ @format_nameid_map, %bb.c ], [ getelementptr inbounds nuw (i8, ptr @format_nameid_map, i64 16), %.fold.split.i ], [ getelementptr inbounds nuw (i8, ptr @format_nameid_map, i64 32), %.fold.split9.i ]
   %i.c = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 8
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !11   ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !10   ; 2 uses
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %ossl_ec_pt_format_id2name.exit.thread, label %bb.d
 
@@ -249,9 +245,11 @@ ossl_ec_pt_format_id2name.exit.thread:            ; preds = %bb.c, %bb.d, %ossl_
 bb.e:                                             ; preds = %bb.d
   %i.g = tail call i32 @EC_GROUP_get_asn1_flag(ptr noundef nonnull %0) #4
   %i.h = and i32 %i.g, 1
-  %7 = icmp eq i32 %i.h, 0
-  %8 = select i1 %7, ptr @.str.9, ptr @.str.10
-  %i.i = tail call i32 @ossl_param_build_set_utf8_string(ptr noundef %1, ptr noundef %2, ptr noundef nonnull @.str.2, ptr noundef nonnull %8) #4
+  %zext.i = zext nneg i32 %i.h to i64
+  %7 = getelementptr inbounds nuw [16 x i8], ptr @encoding_nameid_map, i64 %zext.i
+  %8 = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %9 = load ptr, ptr %8, align 8, !tbaa !10
+  %i.i = tail call i32 @ossl_param_build_set_utf8_string(ptr noundef %1, ptr noundef %2, ptr noundef nonnull @.str.2, ptr noundef nonnull %9) #4
   %.not40 = icmp eq i32 %i.i, 0
   br i1 %.not40, label %bb.f, label %bb.g
 
@@ -654,7 +652,7 @@ bb.s:                                             ; preds = %.split.i.i
 
 ec_check_group_type_name2id.exit.i.i.i:           ; preds = %.preheader.2.i.i.i.i, %.preheader.1.i.i.i.i, %.preheader.preheader.i.i.i.i
   %.lcssa.i.i.i.i = phi ptr [ @check_group_type_nameid_map, %.preheader.preheader.i.i.i.i ], [ getelementptr inbounds nuw (i8, ptr @check_group_type_nameid_map, i64 16), %.preheader.1.i.i.i.i ], [ getelementptr inbounds nuw (i8, ptr @check_group_type_nameid_map, i64 32), %.preheader.2.i.i.i.i ]
-  %i.ak = load i32, ptr %.lcssa.i.i.i.i, align 16, !tbaa !10 ; 2 uses
+  %i.ak = load i32, ptr %.lcssa.i.i.i.i, align 16, !tbaa !11 ; 2 uses
   %i.al = icmp eq i32 %i.ak, -1
   br i1 %i.al, label %bb.t, label %ec_key_group_check_fromdata.exit
 
@@ -925,26 +923,20 @@ bb.c:                                             ; preds = %.split
   %i.i = phi ptr [ %.pr, %bb.c ], [ %i.g, %bb.b ] ; 2 uses
   %i.j = call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %i.i, ptr noundef nonnull @.str.9) #4
   %i.k = icmp eq i32 %i.j, 0
-  br i1 %i.k, label %ossl_ec_encoding_name2id.exit, label %.preheader.1.i
+  br i1 %i.k, label %ossl_ec_encoding_name2id.exit.thread14, label %.preheader.1.i
 
 .preheader.1.i:                                   ; preds = %.preheader.preheader.i
   %i.l = call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %i.i, ptr noundef nonnull @.str.10) #4
   %i.m = icmp eq i32 %i.l, 0
-  br i1 %i.m, label %ossl_ec_encoding_name2id.exit, label %.critedge
+  br i1 %i.m, label %ossl_ec_encoding_name2id.exit.thread14, label %.critedge
 
-ossl_ec_encoding_name2id.exit:                    ; preds = %.preheader.preheader.i, %.preheader.1.i
-  %.lcssa.i = phi ptr [ @encoding_nameid_map, %.preheader.preheader.i ], [ getelementptr inbounds nuw (i8, ptr @encoding_nameid_map, i64 16), %.preheader.1.i ]
-  %2 = load i32, ptr %.lcssa.i, align 16, !tbaa !10 ; 2 uses
-  %3 = icmp slt i32 %2, 0
-  br i1 %3, label %.critedge, label %ossl_ec_encoding_name2id.exit.thread14
-
-ossl_ec_encoding_name2id.exit.thread14:           ; preds = %bb.c, %ossl_ec_encoding_name2id.exit
-  %.07.i16 = phi i32 [ %2, %ossl_ec_encoding_name2id.exit ], [ 1, %bb.c ]
-  store i32 %.07.i16, ptr %1, align 4, !tbaa !21
+ossl_ec_encoding_name2id.exit.thread14:           ; preds = %.preheader.1.i, %bb.c, %.preheader.preheader.i
+  %.07.i.ph = phi i32 [ 1, %bb.c ], [ 0, %.preheader.preheader.i ], [ 1, %.preheader.1.i ]
+  store i32 %.07.i.ph, ptr %1, align 4, !tbaa !21
   br label %.critedge
 
-.critedge:                                        ; preds = %.preheader.1.i, %.split, %bb.b, %bb.a, %ossl_ec_encoding_name2id.exit, %ossl_ec_encoding_name2id.exit.thread14
-  %.1 = phi i32 [ 1, %ossl_ec_encoding_name2id.exit.thread14 ], [ 0, %ossl_ec_encoding_name2id.exit ], [ 0, %bb.a ], [ 0, %bb.b ], [ 0, %.split ], [ 0, %.preheader.1.i ]
+.critedge:                                        ; preds = %.preheader.1.i, %.split, %bb.b, %bb.a, %ossl_ec_encoding_name2id.exit.thread14
+  %.1 = phi i32 [ 1, %ossl_ec_encoding_name2id.exit.thread14 ], [ 0, %.split ], [ 0, %bb.a ], [ 0, %bb.b ], [ 0, %.preheader.1.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #4
   ret i32 %.1
 }
@@ -999,7 +991,7 @@ bb.c:                                             ; preds = %.split
 
 ossl_ec_pt_format_name2id.exit:                   ; preds = %.preheader.preheader.i, %.preheader.1.i, %.preheader.2.i
   %.lcssa.i = phi ptr [ @format_nameid_map, %.preheader.preheader.i ], [ getelementptr inbounds nuw (i8, ptr @format_nameid_map, i64 16), %.preheader.1.i ], [ getelementptr inbounds nuw (i8, ptr @format_nameid_map, i64 32), %.preheader.2.i ]
-  %i.p = load i32, ptr %.lcssa.i, align 16, !tbaa !10 ; 2 uses
+  %i.p = load i32, ptr %.lcssa.i, align 16, !tbaa !11 ; 2 uses
   %i.q = icmp slt i32 %i.p, 0
   br i1 %i.q, label %.critedge, label %ossl_ec_pt_format_name2id.exit.thread14
 
@@ -1280,8 +1272,8 @@ attributes #4 = { nounwind }
 !7 = !{!6, !5, i64 0}
 !8 = !{!"any pointer", !4, i64 0}
 !9 = !{!"ossl_item_st", !5, i64 0, !8, i64 8}
-!10 = !{!9, !5, i64 0}
-!11 = !{!9, !8, i64 8}
+!10 = !{!9, !8, i64 8}
+!11 = !{!9, !5, i64 0}
 !12 = !{!"p1 _ZTS12ec_method_st", !8, i64 0}
 !13 = !{!"p1 _ZTS11ec_point_st", !8, i64 0}
 !14 = !{!"p1 _ZTS9bignum_st", !8, i64 0}

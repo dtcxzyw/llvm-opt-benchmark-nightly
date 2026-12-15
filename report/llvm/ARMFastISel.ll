@@ -158,7 +158,6 @@ $_ZZNK4llvm3MVT13getSizeInBitsEvE9SizeTable = comdat any
 @.str.7 = private unnamed_addr constant [8 x i8] c"memmove\00", align 1
 @.str.8 = private unnamed_addr constant [7 x i8] c"memset\00", align 1
 @.str.9 = private unnamed_addr constant [21 x i8] c"cmse_nonsecure_entry\00", align 1
-@_ZZN12_GLOBAL__N_111ARMFastISel18fastLowerArgumentsEvE10GPRArgRegs = internal unnamed_addr constant [4 x i16] [i16 74, i16 75, i16 76, i16 77], align 2
 @switch.table._ZN12_GLOBAL__N_111ARMFastISel21fastSelectInstructionEPKN4llvm11InstructionE.14 = private unnamed_addr constant [41 x i8] [i8 0, i8 12, i8 10, i8 4, i8 9, i8 poison, i8 7, i8 6, i8 poison, i8 8, i8 5, i8 11, i8 13, i8 1, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 0, i8 1, i8 8, i8 2, i8 3, i8 9, i8 12, i8 10, i8 11, i8 13], align 8
 
 ; Function Attrs: mustprogress nounwind uwtable
@@ -561,15 +560,14 @@ _ZNK4llvm8Function4argsEv.exit61:                 ; preds = %_ZNK4llvm8Function9
 bb.r:                                             ; preds = %.lr.ph77, %bb.r
   %.05276 = phi ptr [ %i.aw, %.lr.ph77 ], [ %i.bz, %bb.r ] ; 3 uses
   %i.bh = getelementptr inbounds nuw i8, ptr %.05276, i64 32
-  %i.bi = load i32, ptr %i.bh, align 8, !tbaa !748
-  %2 = zext i32 %i.bi to i64
-  %3 = getelementptr inbounds nuw [2 x i8], ptr @_ZZN12_GLOBAL__N_111ARMFastISel18fastLowerArgumentsEvE10GPRArgRegs, i64 %2
-  %4 = load i16, ptr %3, align 2, !tbaa !271
-  %5 = zext i16 %4 to i32
+  %i.bi = load i32, ptr %i.bh, align 8, !tbaa !748 ; 2 uses
+  %2 = icmp ult i32 %i.bi, 4
+  call void @llvm.assume(i1 %2)
+  %3 = add nuw nsw i32 %i.bi, 74
   %i.bj = load ptr, ptr %i.a, align 8, !tbaa !284, !nonnull !202, !align !203
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 8
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !88
-  %i.bm = call i32 @_ZN4llvm15MachineFunction9addLiveInENS_10MCRegisterEPKNS_15MCRegisterClassE(ptr noundef nonnull align 8 dereferenceable(1065) %i.bl, i32 %5, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_ZN4llvm25ARMMCRegisterClassStorageE, i64 896)) #17
+  %i.bm = call i32 @_ZN4llvm15MachineFunction9addLiveInENS_10MCRegisterEPKNS_15MCRegisterClassE(ptr noundef nonnull align 8 dereferenceable(1065) %i.bl, i32 %3, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_ZN4llvm25ARMMCRegisterClassStorageE, i64 896)) #17
   %i.bn = call i32 @_ZN4llvm8FastISel15createResultRegEPKNS_15MCRegisterClassE(ptr noundef nonnull align 8 dereferenceable(192) %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_ZN4llvm25ARMMCRegisterClassStorageE, i64 896)) #17 ; 2 uses
   %i.bo = load ptr, ptr %i.a, align 8, !tbaa !284, !nonnull !202, !align !203 ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 680

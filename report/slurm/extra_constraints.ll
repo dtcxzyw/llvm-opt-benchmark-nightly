@@ -202,6 +202,15 @@ bb.n:                                             ; preds = %.lr.ph.i
   store i8 0, ptr %.020.lcssa.i, align 1
   br label %bb.o
 
+bb.o:                                             ; preds = %4, %._crit_edge.i
+  %indvars.iv.i = phi i64 [ 1, %._crit_edge.i ], [ %indvars.iv.next.i, %4 ] ; 4 uses
+  %i.au = getelementptr inbounds nuw [16 x i8], ptr @op_table, i64 %indvars.iv.i
+  %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 8
+  %i.aw = load ptr, ptr %i.av, align 8
+  %i.ax = tail call i32 @xstrcmp(ptr noundef nonnull %i.am, ptr noundef %i.aw) #6
+  %.not24.not.i = icmp eq i32 %i.ax, 0
+  br i1 %.not24.not.i, label %bb.p, label %4
+
 4:                                                ; preds = %bb.o
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, 10
@@ -211,22 +220,11 @@ _str2op.exit.thread:                              ; preds = %4
   store i8 %i.at, ptr %.020.lcssa.i, align 1
   br label %.thread.sink.split
 
-bb.o:                                             ; preds = %4, %._crit_edge.i
-  %indvars.iv.i = phi i64 [ 1, %._crit_edge.i ], [ %indvars.iv.next.i, %4 ] ; 3 uses
-  %5 = getelementptr inbounds nuw [16 x i8], ptr @op_table, i64 %indvars.iv.i
-  %6 = load i32, ptr %5, align 16                 ; 2 uses
-  %7 = zext i32 %6 to i64
-  %i.au = getelementptr inbounds nuw [16 x i8], ptr @op_table, i64 %7
-  %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 8
-  %i.aw = load ptr, ptr %i.av, align 8
-  %i.ax = tail call i32 @xstrcmp(ptr noundef nonnull %i.am, ptr noundef %i.aw) #6
-  %.not24.not.i = icmp eq i32 %i.ax, 0
-  br i1 %.not24.not.i, label %bb.p, label %4
-
 bb.p:                                             ; preds = %bb.o
   %i.ay = icmp eq i64 %indvars.iv.i, 2
+  %5 = trunc nuw nsw i64 %indvars.iv.i to i32
+  %..lcssa104 = select i1 %i.ay, i32 1, i32 %5    ; 2 uses
   store i8 %i.at, ptr %.020.lcssa.i, align 1
-  %..lcssa104 = select i1 %i.ay, i32 1, i32 %6    ; 2 uses
   %i.az = load i32, ptr %2, align 8               ; 2 uses
   %.not73 = icmp eq i32 %i.az, 0
   %.not74 = icmp eq i32 %i.az, %..lcssa104
@@ -330,31 +328,29 @@ bb.y:                                             ; preds = %.lr.ph.i.i
   store i8 0, ptr %.020.lcssa.i.i, align 1
   br label %bb.z
 
-8:                                                ; preds = %bb.z
-  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
-  %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i, 10
-  br i1 %exitcond.not.i.i, label %_str2op.exit.thread.i, label %bb.z, !llvm.loop !16
-
-_str2op.exit.thread.i:                            ; preds = %8
-  store i8 %i.cb, ptr %.020.lcssa.i.i, align 1
-  br label %.loopexit100.sink.split
-
-bb.z:                                             ; preds = %8, %._crit_edge.i.i
-  %indvars.iv.i.i = phi i64 [ 1, %._crit_edge.i.i ], [ %indvars.iv.next.i.i, %8 ] ; 3 uses
-  %9 = getelementptr inbounds nuw [16 x i8], ptr @op_table, i64 %indvars.iv.i.i
-  %10 = load i32, ptr %9, align 16                ; 2 uses
-  %11 = zext i32 %10 to i64
-  %i.cc = getelementptr inbounds nuw [16 x i8], ptr @op_table, i64 %11
+bb.z:                                             ; preds = %6, %._crit_edge.i.i
+  %indvars.iv.i.i = phi i64 [ 1, %._crit_edge.i.i ], [ %indvars.iv.next.i.i, %6 ] ; 4 uses
+  %i.cc = getelementptr inbounds nuw [16 x i8], ptr @op_table, i64 %indvars.iv.i.i
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 8
   %i.ce = load ptr, ptr %i.cd, align 8
   %i.cf = tail call i32 @xstrcmp(ptr noundef nonnull %.041.i, ptr noundef %i.ce) #6
   %.not24.not.i.i = icmp eq i32 %i.cf, 0
-  br i1 %.not24.not.i.i, label %bb.aa, label %8
+  br i1 %.not24.not.i.i, label %bb.aa, label %6
+
+6:                                                ; preds = %bb.z
+  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
+  %exitcond.not.i.i = icmp eq i64 %indvars.iv.next.i.i, 10
+  br i1 %exitcond.not.i.i, label %_str2op.exit.thread.i, label %bb.z, !llvm.loop !16
+
+_str2op.exit.thread.i:                            ; preds = %6
+  store i8 %i.cb, ptr %.020.lcssa.i.i, align 1
+  br label %.loopexit100.sink.split
 
 bb.aa:                                            ; preds = %bb.z
   %i.cg = icmp eq i64 %indvars.iv.i.i, 2
+  %7 = trunc nuw nsw i64 %indvars.iv.i.i to i32
+  %..lcssa.i = select i1 %i.cg, i32 1, i32 %7
   store i8 %i.cb, ptr %.020.lcssa.i.i, align 1
-  %..lcssa.i = select i1 %i.cg, i32 1, i32 %10
   store i8 0, ptr %.041.i, align 1
   %i.ch = load ptr, ptr %i.a, align 8             ; 3 uses
   %.not.i21.i = icmp eq ptr %i.ch, null

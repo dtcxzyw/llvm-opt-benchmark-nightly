@@ -40,7 +40,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.20 = private unnamed_addr constant [69 x i8] c"\0ADiagnostics complete.\0AAll of the gathered info is captured in '%s'\0A\00", align 1
 @.str.21 = private unnamed_addr constant [6 x i8] c"stats\00", align 1
 @.str.22 = private unnamed_addr constant [4 x i8] c"all\00", align 1
-@diagnose_options = internal unnamed_addr constant [2 x { i32, [4 x i8], ptr }] [{ i32, [4 x i8], ptr } { i32 1, [4 x i8] zeroinitializer, ptr @.str.21 }, { i32, [4 x i8], ptr } { i32 2, [4 x i8] zeroinitializer, ptr @.str.22 }], align 16
 @git_gettext_enabled = external local_unnamed_addr global i32, align 4
 @.str.25 = private unnamed_addr constant [11 x i8] c"./strbuf.h\00", align 1
 @.str.26 = private unnamed_addr constant [30 x i8] c"strbuf_setlen() beyond buffer\00", align 1
@@ -75,7 +74,7 @@ bb.a:
 .preheader.preheader:                             ; preds = %bb.a
   %i.c = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(6) @.str.21) #11
   %.not17 = icmp eq i32 %i.c, 0
-  br i1 %.not17, label %bb.c, label %.preheader.1.a
+  br i1 %.not17, label %.preheader.1.a, label %.critedge.a
 
 bb.b:                                             ; preds = %bb.a
   %.not16 = icmp eq i32 %2, 0
@@ -83,35 +82,34 @@ bb.b:                                             ; preds = %bb.a
   store i32 %i.d, ptr %i.b, align 4, !tbaa !15
   br label %bb.e
 
-.preheader.1.a:                                   ; preds = %.preheader.preheader
-  %3 = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(4) @.str.22) #11
-  %.not17.1 = icmp eq i32 %3, 0
-  br i1 %.not17.1, label %bb.c, label %.critedge.a
-
-.critedge.a:                                      ; preds = %.preheader.1.a
-  %4 = load i32, ptr @git_gettext_enabled, align 4, !tbaa !15
-  %.not4.i.a = icmp eq i32 %4, 0
-  br i1 %.not4.i.a, label %_.exit, label %bb.d
-
-bb.c:                                             ; preds = %.preheader.1.a, %.preheader.preheader
-  %.lcssa = phi ptr [ @diagnose_options, %.preheader.preheader ], [ getelementptr inbounds nuw (i8, ptr @diagnose_options, i64 16), %.preheader.1.a ]
-  %i.e = load i32, ptr %.lcssa, align 16, !tbaa !30
-  store i32 %i.e, ptr %i.b, align 4, !tbaa !15
+.preheader.1.a:                                   ; preds = %.critedge.a, %.preheader.preheader
+  %.019.lcssa = phi i32 [ 1, %.preheader.preheader ], [ 2, %.critedge.a ]
+  store i32 %.019.lcssa, ptr %i.b, align 4, !tbaa !15
   br label %bb.e
 
-bb.d:                                             ; preds = %.critedge.a
+.critedge.a:                                      ; preds = %.preheader.preheader
+  %3 = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(4) @.str.22) #11
+  %.not4.i.a = icmp eq i32 %3, 0
+  br i1 %.not4.i.a, label %.preheader.1.a, label %bb.c
+
+bb.c:                                             ; preds = %.critedge.a
+  %i.e = load i32, ptr @git_gettext_enabled, align 4, !tbaa !15
+  %.not4.i = icmp eq i32 %i.e, 0
+  br i1 %.not4.i, label %_.exit, label %bb.d
+
+bb.d:                                             ; preds = %bb.c
   %i.f = tail call ptr @dcgettext(ptr noundef null, ptr noundef nonnull @.str, i32 noundef 5) #12
   br label %_.exit
 
-_.exit:                                           ; preds = %.critedge.a, %bb.d
-  %.0.i = phi ptr [ %i.f, %bb.d ], [ @.str, %.critedge.a ]
+_.exit:                                           ; preds = %bb.c, %bb.d
+  %.0.i = phi ptr [ %i.f, %bb.d ], [ @.str, %bb.c ]
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !31
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !29
   %i.i = tail call i32 (ptr, ...) @error(ptr noundef %.0.i, ptr noundef %i.h, ptr noundef nonnull %1) #12 ; 0 uses
   br label %bb.e
 
-bb.e:                                             ; preds = %bb.c, %_.exit, %bb.b
-  %.1 = phi i32 [ -1, %_.exit ], [ 0, %bb.c ], [ 0, %bb.b ]
+bb.e:                                             ; preds = %.preheader.1.a, %_.exit, %bb.b
+  %.1 = phi i32 [ -1, %_.exit ], [ 0, %.preheader.1.a ], [ 0, %bb.b ]
   ret i32 %.1
 }
 
@@ -210,7 +208,7 @@ strbuf_setlen.exit:                               ; preds = %bb.i, %bb.j
   call void @strbuf_add(ptr noundef nonnull %7, ptr noundef nonnull @.str.10, i64 noundef 28) #12
   call void @get_version_info(ptr noundef nonnull %7, i32 noundef 1) #12
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 248
-  %i.u = load ptr, ptr %i.t, align 8, !tbaa !55
+  %i.u = load ptr, ptr %i.t, align 8, !tbaa !53
   call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %7, ptr noundef nonnull @.str.11, ptr noundef %i.u) #12
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #12
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, ptr noundef nonnull align 8 dereferenceable(24) @__const.add_directory_to_archiver.abspath, i64 24, i1 false)
@@ -240,13 +238,13 @@ _.exit.i:                                         ; preds = %bb.m, %bb.l
 bb.n:                                             ; preds = %strbuf_setlen.exit
   %i.ae = load ptr, ptr %i.w, align 8, !tbaa !17
   call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %7, ptr noundef nonnull @.str.30, ptr noundef %i.ae) #12
-  %i.af = load i64, ptr %5, align 8, !tbaa !57
+  %i.af = load i64, ptr %5, align 8, !tbaa !55
   %i.ag = getelementptr inbounds nuw i8, ptr %5, i64 32
-  %i.ah = load i64, ptr %i.ag, align 8, !tbaa !58
+  %i.ah = load i64, ptr %i.ag, align 8, !tbaa !56
   %i.ai = mul nsw i64 %i.ah, %i.af
   call void @strbuf_humanise_bytes(ptr noundef nonnull %7, i64 noundef %i.ai) #12
   %i.aj = getelementptr inbounds nuw i8, ptr %5, i64 72
-  %i.ak = load i64, ptr %i.aj, align 8, !tbaa !59
+  %i.ak = load i64, ptr %i.aj, align 8, !tbaa !57
   call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %7, ptr noundef nonnull @.str.31, i64 noundef %i.ak) #12
   br label %get_disk_info.exit
 
@@ -282,15 +280,15 @@ bb.q:                                             ; preds = %bb.p
 strbuf_setlen.exit45:                             ; preds = %bb.o, %bb.p
   call void @strbuf_add(ptr noundef nonnull %7, ptr noundef nonnull @.str.13, i64 noundef 35) #12
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.au = load ptr, ptr %i.at, align 8, !tbaa !60
+  %i.au = load ptr, ptr %i.at, align 8, !tbaa !58
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 16
-  %i.aw = load ptr, ptr %i.av, align 8, !tbaa !68
+  %i.aw = load ptr, ptr %i.av, align 8, !tbaa !66
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 32 ; 2 uses
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !24
   call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %7, ptr noundef nonnull @.str.32, ptr noundef %i.ay) #12
   %i.az = load ptr, ptr %i.ax, align 8, !tbaa !24
   call void @for_each_file_in_pack_dir(ptr noundef %i.az, ptr noundef nonnull @dir_file_stats_objects, ptr noundef nonnull %7) #12
-  %i.ba = load ptr, ptr %i.at, align 8, !tbaa !60
+  %i.ba = load ptr, ptr %i.at, align 8, !tbaa !58
   %i.bb = call i32 @odb_for_each_alternate(ptr noundef %i.ba, ptr noundef nonnull @dir_file_stats, ptr noundef nonnull %7) #12 ; 0 uses
   %i.bc = load ptr, ptr %i.q, align 8, !tbaa !17
   %i.bd = call ptr @strvec_push(ptr noundef nonnull %6, ptr noundef %i.bc) #12 ; 0 uses
@@ -431,7 +429,7 @@ strbuf_setlen.exit.i:                             ; preds = %bb.ab, %bb.aa
   %spec.select.i24.i = add nuw nsw i32 %.012.i.i, %i.cm ; 2 uses
   %i.cn = call ptr @readdir_skip_dot_and_dotdot(ptr noundef nonnull %i.ch) #12 ; 2 uses
   %.not10.i25.i = icmp eq ptr %i.cn, null
-  br i1 %.not10.i25.i, label %._crit_edge.i.i, label %.lr.ph.i.i, !llvm.loop !32
+  br i1 %.not10.i25.i, label %._crit_edge.i.i, label %.lr.ph.i.i, !llvm.loop !30
 
 ._crit_edge.i.i:                                  ; preds = %.lr.ph.i.i, %.preheader.i.i
   %.0.lcssa.i.i = phi i32 [ 0, %.preheader.i.i ], [ %spec.select.i24.i, %.lr.ph.i.i ]
@@ -448,7 +446,7 @@ bb.ad:                                            ; preds = %count_files.exit.i,
   %.1.i = phi i32 [ %.04.i, %bb.w ], [ %i.cp, %count_files.exit.i ], [ %.04.i, %bb.v ], [ %.04.i, %.lr.ph.i ] ; 2 uses
   %i.cq = call ptr @readdir_skip_dot_and_dotdot(ptr noundef nonnull %i.bg) #12 ; 2 uses
   %.not21.i = icmp eq ptr %i.cq, null
-  br i1 %.not21.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !33
+  br i1 %.not21.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !31
 
 ._crit_edge.i:                                    ; preds = %bb.ad, %strbuf_addch.exit.i
   %.0.lcssa.i = phi i32 [ 0, %strbuf_addch.exit.i ], [ %.1.i, %bb.ad ]
@@ -507,17 +505,17 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
 
 .thread:                                          ; preds = %.preheader.4, %loose_objs_stats.exit
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 448
-  %i.de = load ptr, ptr %i.dd, align 8, !tbaa !69
+  %i.de = load ptr, ptr %i.dd, align 8, !tbaa !67
   %i.df = getelementptr inbounds nuw i8, ptr %i.de, i64 80
-  %i.dg = load ptr, ptr %i.df, align 8, !tbaa !72
+  %i.dg = load ptr, ptr %i.df, align 8, !tbaa !70
   %i.dh = call ptr @oid_to_hex(ptr noundef %i.dg) #12
   call void (ptr, ...) @strvec_pushl(ptr noundef nonnull %6, ptr noundef nonnull @.str.17, ptr noundef %i.dh, ptr noundef nonnull @.str.18, ptr noundef null) #12
-  %i.di = load ptr, ptr %6, align 8, !tbaa !75
+  %i.di = load ptr, ptr %6, align 8, !tbaa !73
   %i.dj = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
-  %i.dk = load i64, ptr %i.dj, align 8, !tbaa !76
+  %i.dk = load i64, ptr %i.dj, align 8, !tbaa !74
   %i.dl = shl i64 %i.dk, 3
   %i.dm = call ptr @xmemdupz(ptr noundef %i.di, i64 noundef %i.dl) #12 ; 3 uses
-  %i.dn = load i64, ptr %i.dj, align 8, !tbaa !76
+  %i.dn = load i64, ptr %i.dj, align 8, !tbaa !74
   %i.do = trunc i64 %i.dn to i32
   %i.dp = call i32 @write_archive(i32 noundef %i.do, ptr noundef %i.dm, ptr noundef null, ptr noundef %0, ptr noundef null, i32 noundef 0) #12 ; 2 uses
   %.not37 = icmp eq i32 %i.dp, 0
@@ -538,7 +536,7 @@ _.exit55:                                         ; preds = %bb.ah, %bb.ai
   br label %bb.ak
 
 bb.aj:                                            ; preds = %.thread
-  %i.dt = load ptr, ptr @stderr, align 8, !tbaa !78
+  %i.dt = load ptr, ptr @stderr, align 8, !tbaa !76
   %i.du = load ptr, ptr %i.h, align 8, !tbaa !17
   %i.dv = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.dt, ptr noundef nonnull @.str.20, ptr noundef %i.du) #14 ; 0 uses
   br label %bb.ak
@@ -786,7 +784,7 @@ bb.q:                                             ; preds = %strbuf_setlen.exit
 .backedge:                                        ; preds = %.backedge.sink.split, %.split50
   %i.ar = call ptr @readdir_skip_dot_and_dotdot(ptr noundef nonnull %i.c) #12 ; 2 uses
   %.not31 = icmp eq ptr %i.ar, null
-  br i1 %.not31, label %.critedge, label %.lr.ph, !llvm.loop !79
+  br i1 %.not31, label %.critedge, label %.lr.ph, !llvm.loop !77
 
 .critedge:                                        ; preds = %.backedge, %.split50, %bb.i
   %.0.lcssa = phi i32 [ 0, %bb.i ], [ 0, %.backedge ], [ -1, %.split50 ]
@@ -852,7 +850,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 48
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !82
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !80
   tail call void (ptr, ptr, ...) @strbuf_addf(ptr noundef %3, ptr noundef nonnull @.str.33, ptr noundef %2, i64 noundef %i.c) #12
   br label %bb.c
 
@@ -938,58 +936,56 @@ attributes #15 = { nounwind willreturn memory(none) }
 !26 = !{!"llvm.loop.mustprogress"}
 !27 = !{!"option", !9, i64 0, !9, i64 4, !13, i64 8, !12, i64 16, !14, i64 24, !13, i64 32, !13, i64 40, !9, i64 48, !12, i64 56, !14, i64 64, !12, i64 72, !14, i64 80, !12, i64 88}
 !28 = !{!27, !12, i64 16}
-!29 = !{!"diagnose_option", !9, i64 0, !13, i64 8}
-!30 = !{!29, !9, i64 0}
-!31 = !{!27, !13, i64 8}
-!32 = distinct !{!32, !26}
-!33 = distinct !{!33, !26}
-!34 = !{!"p1 _ZTS18parsed_object_pool", !12, i64 0}
-!35 = !{!"p1 _ZTS9ref_store", !12, i64 0}
-!36 = !{!"any p2 pointer", !12, i64 0}
-!37 = !{!"p2 _ZTS13hashmap_entry", !36, i64 0}
-!38 = !{!"hashmap", !37, i64 0, !12, i64 8, !12, i64 16, !9, i64 24, !9, i64 28, !9, i64 32, !9, i64 36, !9, i64 40}
-!39 = !{!"p1 _ZTS8mem_pool", !12, i64 0}
-!40 = !{!"strmap", !38, i64 0, !39, i64 48, !9, i64 56}
-!41 = !{!"repo_path_cache", !13, i64 0, !13, i64 8, !13, i64 16, !13, i64 24, !13, i64 32, !13, i64 40, !13, i64 48}
-!42 = !{!"p1 _ZTS18fsmonitor_settings", !12, i64 0}
-!43 = !{!"repo_settings", !9, i64 0, !9, i64 4, !9, i64 8, !9, i64 12, !9, i64 16, !9, i64 20, !9, i64 24, !9, i64 28, !9, i64 32, !9, i64 36, !9, i64 40, !9, i64 44, !9, i64 48, !9, i64 52, !42, i64 56, !9, i64 64, !9, i64 68, !9, i64 72, !9, i64 76, !9, i64 80, !9, i64 84, !9, i64 88, !9, i64 92, !14, i64 96, !14, i64 104, !14, i64 112, !14, i64 120, !9, i64 128, !13, i64 136}
-!44 = !{!"p1 _ZTS10config_set", !12, i64 0}
-!45 = !{!"p1 _ZTS15submodule_cache", !12, i64 0}
-!46 = !{!"p1 _ZTS11index_state", !12, i64 0}
-!47 = !{!"p1 _ZTS12remote_state", !12, i64 0}
-!48 = !{!"p1 _ZTS13git_hash_algo", !12, i64 0}
-!49 = !{!"repo_config_values", !13, i64 0, !9, i64 8, !9, i64 12, !9, i64 16, !9, i64 20, !9, i64 24, !9, i64 28, !9, i64 32, !9, i64 36, !9, i64 40, !9, i64 44}
-!50 = !{!"p1 _ZTS6strmap", !12, i64 0}
-!51 = !{!"p1 _ZTS16string_list_item", !12, i64 0}
-!52 = !{!"string_list", !51, i64 0, !14, i64 8, !14, i64 16, !9, i64 24, !12, i64 32}
-!53 = !{!"p1 _ZTS22promisor_remote_config", !12, i64 0}
-!54 = !{!"repository", !13, i64 0, !13, i64 8, !20, i64 16, !34, i64 24, !35, i64 32, !21, i64 40, !40, i64 48, !40, i64 112, !41, i64 176, !13, i64 232, !13, i64 240, !13, i64 248, !21, i64 256, !21, i64 257, !13, i64 264, !43, i64 272, !44, i64 416, !45, i64 424, !46, i64 432, !47, i64 440, !48, i64 448, !48, i64 456, !49, i64 464, !9, i64 512, !13, i64 520, !9, i64 528, !9, i64 532, !50, i64 536, !9, i64 544, !40, i64 552, !52, i64 616, !13, i64 656, !53, i64 664, !9, i64 672, !9, i64 676, !9, i64 680, !9, i64 684, !9, i64 688, !21, i64 689, !21, i64 690}
-!55 = !{!54, !13, i64 248}
-!56 = !{!"statvfs", !14, i64 0, !14, i64 8, !14, i64 16, !14, i64 24, !14, i64 32, !14, i64 40, !14, i64 48, !14, i64 56, !14, i64 64, !14, i64 72, !14, i64 80, !9, i64 88, !8, i64 92}
-!57 = !{!56, !14, i64 0}
-!58 = !{!56, !14, i64 32}
-!59 = !{!56, !14, i64 72}
-!60 = !{!54, !20, i64 16}
-!61 = !{!"p1 _ZTS10repository", !12, i64 0}
-!62 = !{!"p1 _ZTS15odb_transaction", !12, i64 0}
-!63 = !{!"p2 _ZTS10odb_source", !36, i64 0}
-!64 = !{!"p1 _ZTS15kh_odb_path_map", !12, i64 0}
-!65 = !{!"oidmap", !38, i64 0}
-!66 = !{!"p1 _ZTS12commit_graph", !12, i64 0}
-!67 = !{!"object_database", !61, i64 0, !62, i64 8, !22, i64 16, !63, i64 24, !64, i64 32, !9, i64 40, !13, i64 48, !65, i64 56, !9, i64 104, !8, i64 112, !66, i64 152, !9, i64 160, !22, i64 168, !14, i64 176, !9, i64 184, !9, i64 188, !52, i64 192}
-!68 = !{!67, !22, i64 16}
-!69 = !{!54, !48, i64 448}
-!70 = !{!"p1 _ZTS9object_id", !12, i64 0}
-!71 = !{!"git_hash_algo", !13, i64 0, !9, i64 8, !14, i64 16, !14, i64 24, !14, i64 32, !12, i64 40, !12, i64 48, !12, i64 56, !12, i64 64, !12, i64 72, !70, i64 80, !70, i64 88, !70, i64 96, !48, i64 104}
-!72 = !{!71, !70, i64 80}
-!73 = !{!"p2 omnipotent char", !36, i64 0}
-!74 = !{!"strvec", !73, i64 0, !14, i64 8, !14, i64 16}
-!75 = !{!74, !73, i64 0}
-!76 = !{!74, !14, i64 8}
-!77 = !{!"p1 _ZTS8_IO_FILE", !12, i64 0}
-!78 = !{!77, !77, i64 0}
-!79 = distinct !{!79, !26}
-!80 = !{!"timespec", !14, i64 0, !14, i64 8}
-!81 = !{!"stat", !14, i64 0, !14, i64 8, !14, i64 16, !9, i64 24, !9, i64 28, !9, i64 32, !9, i64 36, !14, i64 40, !14, i64 48, !14, i64 56, !14, i64 64, !80, i64 72, !80, i64 88, !80, i64 104, !8, i64 120}
-!82 = !{!81, !14, i64 48}
+!29 = !{!27, !13, i64 8}
+!30 = distinct !{!30, !26}
+!31 = distinct !{!31, !26}
+!32 = !{!"p1 _ZTS18parsed_object_pool", !12, i64 0}
+!33 = !{!"p1 _ZTS9ref_store", !12, i64 0}
+!34 = !{!"any p2 pointer", !12, i64 0}
+!35 = !{!"p2 _ZTS13hashmap_entry", !34, i64 0}
+!36 = !{!"hashmap", !35, i64 0, !12, i64 8, !12, i64 16, !9, i64 24, !9, i64 28, !9, i64 32, !9, i64 36, !9, i64 40}
+!37 = !{!"p1 _ZTS8mem_pool", !12, i64 0}
+!38 = !{!"strmap", !36, i64 0, !37, i64 48, !9, i64 56}
+!39 = !{!"repo_path_cache", !13, i64 0, !13, i64 8, !13, i64 16, !13, i64 24, !13, i64 32, !13, i64 40, !13, i64 48}
+!40 = !{!"p1 _ZTS18fsmonitor_settings", !12, i64 0}
+!41 = !{!"repo_settings", !9, i64 0, !9, i64 4, !9, i64 8, !9, i64 12, !9, i64 16, !9, i64 20, !9, i64 24, !9, i64 28, !9, i64 32, !9, i64 36, !9, i64 40, !9, i64 44, !9, i64 48, !9, i64 52, !40, i64 56, !9, i64 64, !9, i64 68, !9, i64 72, !9, i64 76, !9, i64 80, !9, i64 84, !9, i64 88, !9, i64 92, !14, i64 96, !14, i64 104, !14, i64 112, !14, i64 120, !9, i64 128, !13, i64 136}
+!42 = !{!"p1 _ZTS10config_set", !12, i64 0}
+!43 = !{!"p1 _ZTS15submodule_cache", !12, i64 0}
+!44 = !{!"p1 _ZTS11index_state", !12, i64 0}
+!45 = !{!"p1 _ZTS12remote_state", !12, i64 0}
+!46 = !{!"p1 _ZTS13git_hash_algo", !12, i64 0}
+!47 = !{!"repo_config_values", !13, i64 0, !9, i64 8, !9, i64 12, !9, i64 16, !9, i64 20, !9, i64 24, !9, i64 28, !9, i64 32, !9, i64 36, !9, i64 40, !9, i64 44}
+!48 = !{!"p1 _ZTS6strmap", !12, i64 0}
+!49 = !{!"p1 _ZTS16string_list_item", !12, i64 0}
+!50 = !{!"string_list", !49, i64 0, !14, i64 8, !14, i64 16, !9, i64 24, !12, i64 32}
+!51 = !{!"p1 _ZTS22promisor_remote_config", !12, i64 0}
+!52 = !{!"repository", !13, i64 0, !13, i64 8, !20, i64 16, !32, i64 24, !33, i64 32, !21, i64 40, !38, i64 48, !38, i64 112, !39, i64 176, !13, i64 232, !13, i64 240, !13, i64 248, !21, i64 256, !21, i64 257, !13, i64 264, !41, i64 272, !42, i64 416, !43, i64 424, !44, i64 432, !45, i64 440, !46, i64 448, !46, i64 456, !47, i64 464, !9, i64 512, !13, i64 520, !9, i64 528, !9, i64 532, !48, i64 536, !9, i64 544, !38, i64 552, !50, i64 616, !13, i64 656, !51, i64 664, !9, i64 672, !9, i64 676, !9, i64 680, !9, i64 684, !9, i64 688, !21, i64 689, !21, i64 690}
+!53 = !{!52, !13, i64 248}
+!54 = !{!"statvfs", !14, i64 0, !14, i64 8, !14, i64 16, !14, i64 24, !14, i64 32, !14, i64 40, !14, i64 48, !14, i64 56, !14, i64 64, !14, i64 72, !14, i64 80, !9, i64 88, !8, i64 92}
+!55 = !{!54, !14, i64 0}
+!56 = !{!54, !14, i64 32}
+!57 = !{!54, !14, i64 72}
+!58 = !{!52, !20, i64 16}
+!59 = !{!"p1 _ZTS10repository", !12, i64 0}
+!60 = !{!"p1 _ZTS15odb_transaction", !12, i64 0}
+!61 = !{!"p2 _ZTS10odb_source", !34, i64 0}
+!62 = !{!"p1 _ZTS15kh_odb_path_map", !12, i64 0}
+!63 = !{!"oidmap", !36, i64 0}
+!64 = !{!"p1 _ZTS12commit_graph", !12, i64 0}
+!65 = !{!"object_database", !59, i64 0, !60, i64 8, !22, i64 16, !61, i64 24, !62, i64 32, !9, i64 40, !13, i64 48, !63, i64 56, !9, i64 104, !8, i64 112, !64, i64 152, !9, i64 160, !22, i64 168, !14, i64 176, !9, i64 184, !9, i64 188, !50, i64 192}
+!66 = !{!65, !22, i64 16}
+!67 = !{!52, !46, i64 448}
+!68 = !{!"p1 _ZTS9object_id", !12, i64 0}
+!69 = !{!"git_hash_algo", !13, i64 0, !9, i64 8, !14, i64 16, !14, i64 24, !14, i64 32, !12, i64 40, !12, i64 48, !12, i64 56, !12, i64 64, !12, i64 72, !68, i64 80, !68, i64 88, !68, i64 96, !46, i64 104}
+!70 = !{!69, !68, i64 80}
+!71 = !{!"p2 omnipotent char", !34, i64 0}
+!72 = !{!"strvec", !71, i64 0, !14, i64 8, !14, i64 16}
+!73 = !{!72, !71, i64 0}
+!74 = !{!72, !14, i64 8}
+!75 = !{!"p1 _ZTS8_IO_FILE", !12, i64 0}
+!76 = !{!75, !75, i64 0}
+!77 = distinct !{!77, !26}
+!78 = !{!"timespec", !14, i64 0, !14, i64 8}
+!79 = !{!"stat", !14, i64 0, !14, i64 8, !14, i64 16, !9, i64 24, !9, i64 28, !9, i64 32, !9, i64 36, !14, i64 40, !14, i64 48, !14, i64 56, !14, i64 64, !78, i64 72, !78, i64 88, !78, i64 104, !8, i64 120}
+!80 = !{!79, !14, i64 48}
 end_hunk_0

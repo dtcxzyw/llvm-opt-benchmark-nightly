@@ -205,17 +205,18 @@ define noundef zeroext i1 @_RNvXsc_NvNtNtCs7bpTdHNYxeX_20ruff_python_semantic5mo
   br i1 %or.cond.i.i.not.peel, label %.critedge58, label %.loopexit.peel
 
 .loopexit.peel:                                   ; preds = %.backedge.i.i.peel.peel, %.lr.ph.split.i.i.preheader.peel
-  %.lcssa17.peel = phi ptr [ @95, %.lr.ph.split.i.i.preheader.peel ], [ getelementptr inbounds nuw (i8, ptr @95, i64 24), %.backedge.i.i.peel.peel ]
+  %.lcssa19.peel = phi i64 [ 0, %.lr.ph.split.i.i.preheader.peel ], [ 1, %.backedge.i.i.peel.peel ]
   %.lcssa.peel = phi i64 [ 1, %.lr.ph.split.i.i.preheader.peel ], [ 2, %.backedge.i.i.peel.peel ]
   %i.f = phi i8 [ -2, %.lr.ph.split.i.i.preheader.peel ], [ -3, %.backedge.i.i.peel.peel ]
-  %i.g = and i8 %i.c, %i.f
-  %i.h = load ptr, ptr %.lcssa17.peel, align 8, !noalias !371, !nonnull !4, !noundef !4
+  %2 = getelementptr inbounds nuw [24 x i8], ptr @95, i64 %.lcssa19.peel
+  %i.g = and i8 %i.f, %i.c
+  %i.h = load ptr, ptr %2, align 8, !noalias !371, !nonnull !4, !noundef !4
   %i.i = call noundef zeroext i1 @_RNvXNtCs4NRVxsYgnAr_4core3fmtQNtB2_9FormatterNtB2_5Write9write_strCs7bpTdHNYxeX_20ruff_python_semantic(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.b, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.h, i64 noundef 14)
   br i1 %i.i, label %_RINvNtCs3kOHrDoa4ON_8bitflags6parser9to_writerNtNtNtCs7bpTdHNYxeX_20ruff_python_semantic5model3all14DunderAllFlagsQNtNtCs4NRVxsYgnAr_4core3fmt9FormatterEBO_.exit, label %.peel.newph
 
 .peel.newph:                                      ; preds = %.loopexit.peel, %bb.c
   %.sroa.14.0.i = phi i8 [ %i.p, %bb.c ], [ %i.g, %.loopexit.peel ] ; 7 uses
-  %.sroa.8.0.i = phi i64 [ %.lcssa.a, %bb.c ], [ %.lcssa.peel, %.loopexit.peel ] ; 3 uses
+  %.sroa.8.0.i = phi i64 [ %.lcssa.a, %bb.c ], [ %.lcssa.peel, %.loopexit.peel ] ; 4 uses
   %i.j = icmp ult i64 %.sroa.8.0.i, 2
   br i1 %i.j, label %.lr.ph.i.i, label %.loopexit.i
 
@@ -224,12 +225,11 @@ define noundef zeroext i1 @_RNvXsc_NvNtNtCs7bpTdHNYxeX_20ruff_python_semantic5mo
   br i1 %i.k, label %.thread.i, label %.lr.ph.split.i.i.preheader
 
 .lr.ph.split.i.i.preheader:                       ; preds = %.lr.ph.i.i
-  %2 = getelementptr inbounds nuw [24 x i8], ptr @95, i64 %.sroa.8.0.i ; 2 uses
   %i.l = add nuw nsw i64 %.sroa.8.0.i, 1          ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %.val.i.i.peel = load i8, ptr %3, align 8, !noalias !371, !noundef !4 ; 4 uses
+  %3 = trunc nuw nsw i64 %.sroa.8.0.i to i8       ; 2 uses
+  %.val.i.i.peel = add nuw nsw i8 %3, 1           ; 2 uses
   %i.m = and i8 %.val.i.i.peel, %i.c
-  %4 = icmp eq i8 %i.m, %.val.i.i.peel
+  %4 = icmp ne i8 %i.m, 0
   %i.n = and i8 %.val.i.i.peel, %.sroa.14.0.i
   %i.o = icmp ne i8 %i.n, 0
   %or.cond.i.i.peel = and i1 %i.o, %4
@@ -247,12 +247,13 @@ define noundef zeroext i1 @_RNvXsc_NvNtNtCs7bpTdHNYxeX_20ruff_python_semantic5mo
   br label %.loopexit12.sink.split.i
 
 .loopexit:                                        ; preds = %.backedge.i.i.peel, %.lr.ph.split.i.i.preheader
-  %.lcssa17 = phi ptr [ %2, %.lr.ph.split.i.i.preheader ], [ getelementptr inbounds nuw (i8, ptr @95, i64 24), %.backedge.i.i.peel ]
+  %.lcssa19 = phi i64 [ %.sroa.8.0.i, %.lr.ph.split.i.i.preheader ], [ 1, %.backedge.i.i.peel ]
   %.lcssa.a = phi i64 [ %i.l, %.lr.ph.split.i.i.preheader ], [ 2, %.backedge.i.i.peel ]
-  %.val.i.i.lcssa = phi i8 [ %.val.i.i.peel, %.lr.ph.split.i.i.preheader ], [ 2, %.backedge.i.i.peel ]
-  %5 = xor i8 %.val.i.i.lcssa, -1
-  %i.p = and i8 %.sroa.14.0.i, %5
-  %i.q = load ptr, ptr %.lcssa17, align 8, !noalias !371, !nonnull !4, !noundef !4
+  %.val.i.i.lcssa = phi i8 [ %3, %.lr.ph.split.i.i.preheader ], [ 1, %.backedge.i.i.peel ]
+  %5 = getelementptr inbounds nuw [24 x i8], ptr @95, i64 %.lcssa19
+  %6 = sub nuw nsw i8 -2, %.val.i.i.lcssa
+  %i.p = and i8 %6, %.sroa.14.0.i
+  %i.q = load ptr, ptr %5, align 8, !noalias !371, !nonnull !4, !noundef !4
   %i.r = call noundef zeroext i1 @_RNvXNtCs4NRVxsYgnAr_4core3fmtQNtB2_9FormatterNtB2_5Write9write_strCs7bpTdHNYxeX_20ruff_python_semantic(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.b, ptr noalias noundef nonnull readonly captures(address, read_provenance) @1, i64 noundef 3)
   br i1 %i.r, label %_RINvNtCs3kOHrDoa4ON_8bitflags6parser9to_writerNtNtNtCs7bpTdHNYxeX_20ruff_python_semantic5model3all14DunderAllFlagsQNtNtCs4NRVxsYgnAr_4core3fmt9FormatterEBO_.exit, label %bb.c
 

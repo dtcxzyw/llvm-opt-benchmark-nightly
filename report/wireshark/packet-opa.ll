@@ -204,7 +204,6 @@ begin_hunk_0
 @.str.320 = private unnamed_addr constant [4 x i8] c"%s \00", align 1
 @.str.321 = private unnamed_addr constant [23 x i8] c"Unknown OpCode (0x%0x)\00", align 1
 @opCode_PAYLD = internal unnamed_addr constant [13 x i32] [i32 0, i32 1, i32 2, i32 4, i32 7, i32 8, i32 14, i32 32, i32 33, i32 34, i32 36, i32 39, i32 40], align 16
-@opCode_PSM = internal unnamed_addr constant [27 x i32] [i32 192, i32 193, i32 194, i32 195, i32 196, i32 197, i32 198, i32 199, i32 200, i32 201, i32 202, i32 203, i32 204, i32 205, i32 206, i32 207, i32 208, i32 209, i32 210, i32 211, i32 212, i32 213, i32 214, i32 215, i32 216, i32 217, i32 218], align 16
 @.str.322 = private unnamed_addr constant [8 x i8] c"RDETH: \00", align 1
 @.str.323 = private unnamed_addr constant [7 x i8] c"DETH: \00", align 1
 @.str.324 = private unnamed_addr constant [7 x i8] c"RETH: \00", align 1
@@ -266,8 +265,8 @@ define internal i32 @dissect_opa_9b(ptr noundef %0, ptr noundef %1, ptr noundef 
 bb.a:
   %i.a = alloca i32, align 4                      ; 49 uses
   %i.b = alloca i8, align 1                       ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
   store i8 0, ptr %i.b, align 1
   %i.c = tail call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef 1)
   %i.d = and i8 %i.c, 3                           ; 2 uses
@@ -342,7 +341,7 @@ bb.g:                                             ; preds = %bb.d, %bb.e, %bb.c
   %i.au = tail call ptr @proto_tree_add_item(ptr noundef %i.ag, i32 noundef %i.at, ptr noundef %0, i32 noundef 2, i32 noundef 2, i32 noundef 0) ; 0 uses
   %i.av = getelementptr i8, ptr %1, i64 416       ; 4 uses
   %i.aw = load ptr, ptr %i.av, align 8
-  %i.ax = tail call noalias dereferenceable_or_null(2) ptr @wmem_alloc(ptr noundef %i.aw, i64 noundef 2) #7 ; 2 uses
+  %i.ax = tail call noalias dereferenceable_or_null(2) ptr @wmem_alloc(ptr noundef %i.aw, i64 noundef 2) #8 ; 2 uses
   %i.ay = tail call zeroext i16 @tvb_get_ntohs(ptr noundef %0, i32 noundef 2)
   store i16 %i.ay, ptr %i.ax, align 2
   %i.az = getelementptr i8, ptr %1, i64 232       ; 3 uses
@@ -360,7 +359,7 @@ bb.g:                                             ; preds = %bb.d, %bb.e, %bb.c
   %i.bh = load i32, ptr @hf_opa_9B_slid, align 4
   %i.bi = tail call ptr @proto_tree_add_item(ptr noundef %i.ag, i32 noundef %i.bh, ptr noundef %0, i32 noundef 6, i32 noundef 2, i32 noundef 0) ; 0 uses
   %i.bj = load ptr, ptr %i.av, align 8
-  %i.bk = tail call noalias dereferenceable_or_null(2) ptr @wmem_alloc(ptr noundef %i.bj, i64 noundef 2) #7 ; 2 uses
+  %i.bk = tail call noalias dereferenceable_or_null(2) ptr @wmem_alloc(ptr noundef %i.bj, i64 noundef 2) #8 ; 2 uses
   %i.bl = tail call zeroext i16 @tvb_get_ntohs(ptr noundef %0, i32 noundef 6)
   store i16 %i.bl, ptr %i.bk, align 2
   %i.bm = getelementptr i8, ptr %1, i64 208       ; 2 uses
@@ -428,7 +427,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %i.cw = tail call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %i.co) ; 6 uses
   %i.cx = load ptr, ptr %i.t, align 8
   %i.cy = load ptr, ptr %i.av, align 8
-  %i.cz = zext i8 %i.cw to i32                    ; 5 uses
+  %i.cz = zext i8 %i.cw to i32                    ; 11 uses
   %i.da = tail call ptr @val_to_str(ptr noundef %i.cy, i32 noundef %i.cz, ptr noundef @vals_opa_bth_opcode, ptr noundef @.str.321)
   tail call void (ptr, i32, ptr, ...) @col_append_fstr(ptr noundef %i.cx, i32 noundef 25, ptr noundef @.str.320, ptr noundef %i.da)
   %i.db = or disjoint i32 %i.co, 1                ; 4 uses
@@ -478,7 +477,7 @@ contains.exit.i:                                  ; preds = %bb.j
   br i1 %i.eg, label %find_next_header_sequence.exit.thread.thread, label %.preheader102.i
 
 .preheader102.i:                                  ; preds = %contains.exit.i
-  switch i8 %i.cw, label %.preheader94.i.a [
+  switch i8 %i.cw, label %.preheader94.i [
     i8 3, label %.critedge351
     i8 5, label %.critedge351
     i8 9, label %.critedge351
@@ -510,44 +509,46 @@ contains.exit.i:                                  ; preds = %bb.j
     i8 70, label %bb.l
   ]
 
-.preheader94.i.a:                                 ; preds = %.preheader102.i
-  %4 = add i8 %i.cw, -19
-  %5 = icmp ult i8 %4, 2
-  br i1 %5, label %bb.x, label %.preheader93.i
+.preheader94.i:                                   ; preds = %.preheader102.i
+  %.not.i = icmp eq i8 %i.cw, 19
+  %spec.select337 = select i1 %.not.i, i32 19, i32 20
+  %4 = icmp eq i32 %spec.select337, %i.cz
+  br i1 %4, label %bb.x, label %.preheader94.i.a
+
+.preheader94.i.a:                                 ; preds = %.preheader94.i
+  %.not138.i = icmp eq i8 %i.cw, 22
+  %spec.select338 = select i1 %.not138.i, i32 22, i32 23
+  %5 = icmp eq i32 %spec.select338, %i.cz
+  br i1 %5, label %bb.y, label %.preheader93.i
 
 .preheader93.i:                                   ; preds = %.preheader94.i.a
-  %6 = add i8 %i.cw, -22
-  %7 = icmp ult i8 %6, 2
-  br i1 %7, label %bb.y, label %.preheader92.i
+  %.not139.i = icmp eq i8 %i.cw, 83
+  %spec.select339 = select i1 %.not139.i, i32 83, i32 84
+  %6 = icmp eq i32 %spec.select339, %i.cz
+  br i1 %6, label %bb.r, label %.preheader92.i
 
 .preheader92.i:                                   ; preds = %.preheader93.i
-  %8 = add i8 %i.cw, -83
-  %9 = icmp ult i8 %8, 2
-  br i1 %9, label %bb.r, label %.preheader91.i
+  %7 = add nsw i32 %i.cz, -192
+  %8 = tail call i32 @llvm.umin.i32(i32 %7, i32 26)
+  %9 = or disjoint i32 %8, 192
+  %10 = icmp eq i32 %9, %i.cz
+  br i1 %10, label %bb.aa, label %.preheader91.i
 
-.preheader91.i:                                   ; preds = %.preheader92.i, %.preheader91.i
-  %indvars.iv.i81.i = phi i64 [ %indvars.iv.next.i82.i, %.preheader91.i ], [ 0, %.preheader92.i ] ; 2 uses
-  %10 = getelementptr [4 x i8], ptr @opCode_PSM, i64 %indvars.iv.i81.i
-  %11 = load i32, ptr %10, align 4
-  %i.eh = icmp eq i32 %11, %i.cz                  ; 2 uses
-  %indvars.iv.next.i82.i = add nuw nsw i64 %indvars.iv.i81.i, 1 ; 2 uses
-  %exitcond.not.i83.i = icmp eq i64 %indvars.iv.next.i82.i, 27
-  %or.cond.i84.i = select i1 %i.eh, i1 true, i1 %exitcond.not.i83.i
-  br i1 %or.cond.i84.i, label %contains.exit85.i, label %.preheader91.i, !llvm.loop !6
+.preheader91.i:                                   ; preds = %.preheader92.i
+  %11 = add nsw i32 %i.cz, -224                   ; 2 uses
+  %12 = tail call i32 @llvm.umin.i32(i32 %11, i32 7)
+  %narrow140.i = add nuw nsw i32 %12, 1
+  %i.eh = icmp eq i32 %11, 0
+  %switch.tableidx = sub i32 %narrow140.i, 2      ; 2 uses
+  %13 = icmp ult i32 %switch.tableidx, 6
+  %switch.offset = add nsw i32 %switch.tableidx, 225
+  %spec.select344 = select i1 %13, i32 %switch.offset, i32 231
+  %indvars.iv.i86.i.lcssa = select i1 %i.eh, i32 224, i32 %spec.select344
+  %14 = icmp eq i32 %indvars.iv.i86.i.lcssa, %i.cz
+  br i1 %14, label %find_next_header_sequence.exit.thread, label %.preheader.i
 
-contains.exit85.i:                                ; preds = %.preheader91.i
-  br i1 %i.eh, label %bb.aa, label %.preheader.i
-
-.preheader.i:                                     ; preds = %contains.exit85.i
+.preheader.i:                                     ; preds = %.preheader91.i
   switch i8 %i.cw, label %find_next_header_sequence.exit.thread.thread308 [
-    i8 -32, label %find_next_header_sequence.exit.thread
-    i8 -31, label %find_next_header_sequence.exit.thread
-    i8 -30, label %find_next_header_sequence.exit.thread
-    i8 -29, label %find_next_header_sequence.exit.thread
-    i8 -28, label %find_next_header_sequence.exit.thread
-    i8 -27, label %find_next_header_sequence.exit.thread
-    i8 -26, label %find_next_header_sequence.exit.thread
-    i8 -25, label %find_next_header_sequence.exit.thread
     i8 17, label %bb.v
     i8 12, label %bb.u
     i8 18, label %bb.w
@@ -640,7 +641,7 @@ bb.q:                                             ; preds = %.preheader.i
   call fastcc void @parse_ATOMICACKETH(ptr noundef %0, ptr %.val216, ptr noundef %i.ab, ptr noundef nonnull %i.a)
   br label %find_next_header_sequence.exit.thread.thread308
 
-bb.r:                                             ; preds = %.preheader92.i
+bb.r:                                             ; preds = %.preheader93.i
   %.val191 = load ptr, ptr %i.t, align 8
   call fastcc void @parse_RDETH(ptr noundef %0, ptr %.val191, ptr noundef %i.ab, ptr noundef nonnull %i.a)
   call fastcc void @parse_DETH(ptr noundef %0, ptr noundef %1, ptr noundef %i.ab, ptr noundef nonnull %i.a)
@@ -690,12 +691,12 @@ bb.w:                                             ; preds = %.preheader.i
   call fastcc void @parse_ATOMICACKETH(ptr noundef %0, ptr %.val215, ptr noundef %i.ab, ptr noundef nonnull %i.a)
   br label %find_next_header_sequence.exit.thread.thread308
 
-bb.x:                                             ; preds = %.preheader94.i.a
+bb.x:                                             ; preds = %.preheader94.i
   %.val217 = load ptr, ptr %i.t, align 8
   call fastcc void @parse_ATOMICETH(ptr noundef %0, ptr %.val217, ptr noundef %i.ab, ptr noundef nonnull %i.a)
   br label %find_next_header_sequence.exit.thread.thread308
 
-bb.y:                                             ; preds = %.preheader93.i
+bb.y:                                             ; preds = %.preheader94.i.a
   %.val219 = load ptr, ptr %i.t, align 8
   call fastcc void @parse_IETH(ptr noundef %0, ptr %.val219, ptr noundef %i.ab, ptr noundef nonnull %i.a)
   br label %find_next_header_sequence.exit.thread.thread
@@ -706,7 +707,7 @@ bb.z:                                             ; preds = %.preheader.i
   call fastcc void @parse_IMMDT(ptr noundef %0, ptr %.val205, ptr noundef %i.ab, ptr noundef nonnull %i.a)
   br label %find_next_header_sequence.exit.thread.thread
 
-bb.aa:                                            ; preds = %contains.exit85.i
+bb.aa:                                            ; preds = %.preheader92.i
   %.val221 = load ptr, ptr %i.t, align 8
   call fastcc void @parse_KDETH(ptr noundef %0, ptr %.val221, ptr noundef %i.ab, ptr noundef nonnull %i.a)
   %.val222 = load ptr, ptr %i.t, align 8
@@ -721,7 +722,7 @@ find_next_header_sequence.exit.thread.thread308:  ; preds = %.preheader102.i, %.
   %.pre302309 = load i32, ptr %i.a, align 4
   br label %.critedge
 
-find_next_header_sequence.exit.thread:            ; preds = %.preheader.i, %.preheader.i, %.preheader.i, %.preheader.i, %.preheader.i, %.preheader.i, %.preheader.i, %.preheader.i
+find_next_header_sequence.exit.thread:            ; preds = %.preheader91.i
   %.val220 = load ptr, ptr %i.t, align 8
   call fastcc void @parse_KDETH(ptr noundef %0, ptr %.val220, ptr noundef %i.ab, ptr noundef nonnull %i.a)
   call fastcc void @parse_TIDRDMA(ptr noundef %0, ptr noundef %1, ptr noundef %i.ab, ptr noundef nonnull %i.a, i32 noundef %i.cz, ptr noundef nonnull %i.b)
@@ -763,8 +764,8 @@ default.unreachable:                              ; preds = %bb.g
 
 bb.ad:                                            ; preds = %.critedge, %bb.f
   %.0187 = phi i32 [ %i.r, %bb.f ], [ %i.fe, %.critedge ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #6
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   ret i32 %.0187
 }
 
@@ -1167,14 +1168,18 @@ declare i32 @tvb_get_letohl(ptr noundef, i32 noundef) local_unnamed_addr #2
 ; Function Attrs: null_pointer_is_valid
 declare void @proto_item_set_text(ptr noundef, ptr noundef, ...) local_unnamed_addr #2
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umin.i32(i32, i32) #6
+
 attributes #0 = { null_pointer_is_valid sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nofree null_pointer_is_valid sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { null_pointer_is_valid "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { nofree null_pointer_is_valid "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #5 = { null_pointer_is_valid allocsize(1) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nounwind }
-attributes #7 = { allocsize(1) }
+attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #7 = { nounwind }
+attributes #8 = { allocsize(1) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4}
 !llvm.ident = !{!5}

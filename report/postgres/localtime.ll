@@ -12,7 +12,6 @@ target triple = "x86_64-pc-linux-gnu"
 %struct.rule = type { i32, i32, i32, i32, i64 }
 
 @.str = private unnamed_addr constant [16 x i8] c",M3.2.0,M11.1.0\00", align 1
-@year_lengths = internal unnamed_addr constant [2 x i32] [i32 365, i32 366], align 4
 @tm = internal global %struct.pg_tm zeroinitializer, align 8
 @.str.1 = private unnamed_addr constant [15 x i8] c"/etc/localtime\00", align 1
 @mon_lengths = internal unnamed_addr constant [2 x [12 x i32]] [[12 x i32] [i32 31, i32 28, i32 31, i32 30, i32 31, i32 30, i32 31, i32 31, i32 30, i32 31, i32 30, i32 31], [12 x i32] [i32 31, i32 29, i32 31, i32 30, i32 31, i32 30, i32 31, i32 31, i32 30, i32 31, i32 30, i32 31]], align 16
@@ -415,27 +414,23 @@ bb.ad:                                            ; preds = %bb.ac
 bb.ae:                                            ; preds = %bb.ad
   %.urem = urem i32 %i.cn, 400
   %i.cq = icmp eq i32 %.urem, 0
-  %5 = zext i1 %i.cq to i64
+  %.neg = select i1 %i.cq, i64 -31622400, i64 -31536000
   br label %bb.af
 
 bb.af:                                            ; preds = %bb.ad, %bb.ae, %bb.ac
-  %i.cr = phi i64 [ 0, %bb.ac ], [ 1, %bb.ad ], [ %5, %bb.ae ]
-  %6 = getelementptr inbounds nuw [4 x i8], ptr @year_lengths, i64 %i.cr
-  %7 = load i32, ptr %6, align 4
-  %8 = sext i32 %7 to i64
-  %.neg = mul nsw i64 %8, -86400                  ; 3 uses
-  %i.cs = sub nsw i64 -9223372036854775808, %.neg
+  %i.cr = phi i64 [ -31536000, %bb.ac ], [ -31622400, %bb.ad ], [ %.neg, %bb.ae ] ; 3 uses
+  %i.cs = sub nsw i64 -9223372036854775808, %i.cr
   %.not8.i = icmp sgt i64 %i.cs, %.0297
   br i1 %.not8.i, label %.lr.ph366, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
-  %i.ct = add i64 %.neg, %.0297                   ; 2 uses
+  %i.ct = add i64 %i.cr, %.0297                   ; 2 uses
   %i.cu = icmp samesign ugt i32 %.0207, 1771
   br i1 %i.cu, label %bb.ac, label %.lr.ph366, !llvm.loop !39
 
 .lr.ph366:                                        ; preds = %bb.ag, %bb.af
   %.lcssa = phi i32 [ %i.cn, %bb.af ], [ 1770, %bb.ag ] ; 10 uses
-  %i.cv = phi i64 [ %.neg, %bb.af ], [ 0, %bb.ag ] ; 3 uses
+  %i.cv = phi i64 [ %i.cr, %bb.af ], [ 0, %bb.ag ] ; 3 uses
   %.3300304312 = phi i64 [ %.0297, %bb.af ], [ %i.ct, %bb.ag ] ; 11 uses
   %i.cw = add nuw nsw i32 %.0207, 400             ; 4 uses
   %i.cx = sub i64 %i.by, %i.cf                    ; 2 uses
@@ -455,15 +450,11 @@ bb.ah:                                            ; preds = %.lr.ph366
 bb.ai:                                            ; preds = %bb.ah
   %.urem393.peel = urem i32 %.lcssa, 400
   %i.de = icmp eq i32 %.urem393.peel, 0
-  %9 = zext i1 %i.de to i64
+  %5 = select i1 %i.de, i64 31622400, i64 31536000
   br label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai, %bb.ah, %.lr.ph366
-  %i.df = phi i64 [ 0, %.lr.ph366 ], [ 1, %bb.ah ], [ %9, %bb.ai ]
-  %10 = getelementptr inbounds nuw [4 x i8], ptr @year_lengths, i64 %i.df
-  %11 = load i32, ptr %10, align 4
-  %12 = sext i32 %11 to i64
-  %13 = mul nsw i64 %12, 86400                    ; 2 uses
+  %i.df = phi i64 [ 31536000, %.lr.ph366 ], [ 31622400, %bb.ah ], [ %5, %bb.ai ] ; 2 uses
   %i.dg = icmp slt i64 %i.db, %i.da               ; 3 uses
   %i.dh = zext i1 %i.dg to i8
   %spec.select.peel = tail call i64 @llvm.smin.i64(i64 %i.db, i64 %i.da)
@@ -476,7 +467,7 @@ bb.ak:                                            ; preds = %bb.aj
 
 bb.al:                                            ; preds = %bb.ak
   %i.dj = sub i64 %i.db, %i.da
-  %i.dk = add i64 %i.cx, %13
+  %i.dk = add i64 %i.cx, %i.df
   %i.dl = icmp slt i64 %i.dj, %i.dk
   br i1 %i.dl, label %bb.am, label %increment_overflow_time.exit287.thread.peel
 
@@ -535,7 +526,7 @@ bb.as:                                            ; preds = %bb.ar, %bb.aq
 increment_overflow_time.exit287.thread.peel:      ; preds = %bb.as, %bb.ar, %bb.aq, %bb.al, %bb.ak
   %.1216.peel = phi i32 [ %i.cw, %bb.ak ], [ %i.ec, %bb.as ], [ %i.cw, %bb.al ], [ %i.cw, %bb.aq ], [ %i.cw, %bb.ar ] ; 2 uses
   %.2213.peel = phi i32 [ 0, %bb.ak ], [ %i.ea, %bb.as ], [ 0, %bb.al ], [ %.1212.peel, %bb.aq ], [ %.1212.peel, %bb.ar ] ; 4 uses
-  %i.ed = add nsw i64 %13, %i.cv                  ; 4 uses
+  %i.ed = add nsw i64 %i.df, %i.cv                ; 4 uses
   %i.ee = icmp slt i64 %i.ed, 0
   br i1 %i.ee, label %bb.au, label %bb.at
 
@@ -577,15 +568,11 @@ bb.ax:                                            ; preds = %bb.aw
 bb.ay:                                            ; preds = %bb.ax
   %.urem393 = urem i32 %.0218362, 400
   %i.eo = icmp eq i32 %.urem393, 0
-  %14 = zext i1 %i.eo to i64
+  %6 = select i1 %i.eo, i64 31622400, i64 31536000
   br label %bb.az
 
 bb.az:                                            ; preds = %bb.ax, %bb.ay, %bb.aw
-  %i.ep = phi i64 [ 0, %bb.aw ], [ 1, %bb.ax ], [ %14, %bb.ay ]
-  %15 = getelementptr inbounds nuw [4 x i8], ptr @year_lengths, i64 %i.ep
-  %16 = load i32, ptr %15, align 4
-  %17 = sext i32 %16 to i64
-  %18 = mul nsw i64 %17, 86400                    ; 3 uses
+  %i.ep = phi i64 [ 31536000, %bb.aw ], [ 31622400, %bb.ax ], [ %6, %bb.ay ] ; 3 uses
   %i.eq = icmp slt i64 %i.el, %i.ek               ; 3 uses
   %i.er = zext i1 %i.eq to i8
   %spec.select = tail call i64 @llvm.smin.i64(i64 %i.el, i64 %i.ek) ; 4 uses
@@ -598,7 +585,7 @@ bb.ba:                                            ; preds = %bb.az
 
 bb.bb:                                            ; preds = %bb.ba
   %i.et = sub i64 %i.el, %i.ek
-  %i.eu = add i64 %i.cx, %18
+  %i.eu = add i64 %i.cx, %i.ep
   %i.ev = icmp slt i64 %i.et, %i.eu
   br i1 %i.ev, label %bb.bc, label %increment_overflow_time.exit287.thread
 
@@ -669,12 +656,12 @@ bb.bj:                                            ; preds = %bb.bi, %bb.bh
 increment_overflow_time.exit287.thread:           ; preds = %bb.ba, %bb.bb, %bb.bj, %bb.bi, %bb.bh
   %.1216 = phi i32 [ %.0215363, %bb.ba ], [ %i.fp, %bb.bj ], [ %.0215363, %bb.bb ], [ %.0215363, %bb.bi ], [ %.0215363, %bb.bh ] ; 2 uses
   %.2213 = phi i32 [ %.0211364, %bb.ba ], [ %i.fn, %bb.bj ], [ %.0211364, %bb.bb ], [ %.1212, %bb.bi ], [ %.1212, %bb.bh ] ; 3 uses
-  %19 = sub nuw nsw i64 9223372036854775807, %18
-  %.not.i288 = icmp sgt i64 %.1298361, %19
+  %7 = xor i64 %i.ep, 9223372036854775807
+  %.not.i288 = icmp sgt i64 %.1298361, %7
   br i1 %.not.i288, label %.thread328, label %bb.bk
 
 bb.bk:                                            ; preds = %increment_overflow_time.exit287.thread
-  %i.fq = add i64 %18, %.1298361
+  %i.fq = add i64 %i.ep, %.1298361
   %i.fr = add nuw nsw i32 %.0218362, 1            ; 3 uses
   %i.fs = icmp slt i32 %i.fr, %.1216
   br i1 %i.fs, label %bb.aw, label %.thread328, !llvm.loop !40
@@ -1077,15 +1064,12 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.k
   %i.ab = srem i32 %.016, 400
   %i.ac = icmp eq i32 %i.ab, 0
-  %3 = zext i1 %i.ac to i64
+  %3 = select i1 %i.ac, i64 366, i64 365
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.k, %bb.l, %bb.j
-  %i.ad = phi i64 [ 0, %bb.j ], [ 1, %bb.k ], [ %3, %bb.l ]
-  %4 = getelementptr inbounds nuw [4 x i8], ptr @year_lengths, i64 %i.ad
-  %5 = load i32, ptr %4, align 4
-  %6 = sext i32 %5 to i64
-  %.not93 = icmp slt i64 %.081, %6
+  %i.ad = phi i64 [ 365, %bb.j ], [ 366, %bb.k ], [ %3, %bb.l ]
+  %.not93 = icmp samesign ult i64 %.081, %i.ad
   br i1 %.not93, label %bb.w, label %.critedge
 
 .critedge:                                        ; preds = %bb.i, %bb.m
@@ -1246,14 +1230,12 @@ bb.x:                                             ; preds = %.lr.ph163
 bb.y:                                             ; preds = %bb.x
   %i.di = srem i32 %i.de, 400
   %i.dj = icmp eq i32 %i.di, 0
-  %7 = zext i1 %i.dj to i64
+  %4 = select i1 %i.dj, i32 366, i32 365
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.x, %bb.y, %.lr.ph163
-  %8 = phi i64 [ 0, %.lr.ph163 ], [ 1, %bb.x ], [ %7, %bb.y ]
-  %9 = getelementptr inbounds nuw [4 x i8], ptr @year_lengths, i64 %8
-  %10 = load i32, ptr %9, align 4
-  %i.dk = add i32 %10, %.276161                   ; 3 uses
+  %5 = phi i32 [ 365, %.lr.ph163 ], [ 366, %bb.x ], [ %4, %bb.y ]
+  %i.dk = add nsw i32 %5, %.276161                ; 3 uses
   %i.dl = icmp slt i32 %i.dk, 0
   br i1 %i.dl, label %.lr.ph77, label %.preheader.preheader, !llvm.loop !61
 
@@ -1264,7 +1246,7 @@ bb.z:                                             ; preds = %bb.x, %bb.y, %.lr.p
 
 .preheader:                                       ; preds = %.preheader.preheader, %increment_overflow.exit106
   %.420 = phi i32 [ %i.du, %increment_overflow.exit106 ], [ %.420.ph, %.preheader.preheader ] ; 15 uses
-  %.3 = phi i32 [ %18, %increment_overflow.exit106 ], [ %.3.ph, %.preheader.preheader ] ; 9 uses
+  %.3 = phi i32 [ %7, %increment_overflow.exit106 ], [ %.3.ph, %.preheader.preheader ] ; 9 uses
   %i.dm = and i32 %.420, 3
   %i.dn = icmp eq i32 %i.dm, 0                    ; 2 uses
   br i1 %i.dn, label %bb.aa, label %.thread28
@@ -1277,10 +1259,8 @@ bb.aa:                                            ; preds = %.preheader
 bb.ab:                                            ; preds = %bb.aa
   %i.dp = srem i32 %.420, 400
   %i.dq = icmp eq i32 %i.dp, 0
-  %11 = zext i1 %i.dq to i64
-  %12 = getelementptr inbounds nuw [4 x i8], ptr @year_lengths, i64 %11
-  %13 = load i32, ptr %12, align 4
-  %.not95 = icmp slt i32 %.3, %13
+  %6 = select i1 %i.dq, i32 366, i32 365
+  %.not95 = icmp slt i32 %.3, %6
   br i1 %.not95, label %bb.ad, label %bb.ac
 
 .thread121:                                       ; preds = %bb.aa
@@ -1294,18 +1274,16 @@ bb.ab:                                            ; preds = %bb.aa
 bb.ac:                                            ; preds = %bb.ab
   %i.dr = srem i32 %.420, 400
   %i.ds = icmp eq i32 %i.dr, 0
-  %14 = zext i1 %i.ds to i64
+  %.neg = select i1 %i.ds, i32 -366, i32 -365
   br label %.thread30
 
 .thread30:                                        ; preds = %.thread121, %.thread28, %bb.ac
-  %15 = phi i64 [ 0, %.thread28 ], [ 1, %.thread121 ], [ %14, %bb.ac ]
+  %.neg100 = phi i32 [ -365, %.thread28 ], [ -366, %.thread121 ], [ %.neg, %bb.ac ]
   %i.dt = icmp eq i32 %.420, 2147483647
   br i1 %i.dt, label %.thread, label %increment_overflow.exit106
 
 increment_overflow.exit106:                       ; preds = %.thread30
-  %16 = getelementptr inbounds nuw [4 x i8], ptr @year_lengths, i64 %15
-  %17 = load i32, ptr %16, align 4
-  %18 = sub i32 %.3, %17
+  %7 = add nsw i32 %.neg100, %.3
   %i.du = add nsw i32 %.420, 1
   br label %.preheader, !llvm.loop !62
 

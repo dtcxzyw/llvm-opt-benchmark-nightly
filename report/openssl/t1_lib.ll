@@ -92,7 +92,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.50 = private unnamed_addr constant [7 x i8] c"GC512A\00", align 1
 @.str.51 = private unnamed_addr constant [7 x i8] c"GC512B\00", align 1
 @.str.52 = private unnamed_addr constant [7 x i8] c"GC512C\00", align 1
-@name2id_arr = internal unnamed_addr constant [7 x { ptr, i16, [6 x i8] }] [{ ptr, i16, [6 x i8] } { ptr @.str.46, i16 34, [6 x i8] zeroinitializer }, { ptr, i16, [6 x i8] } { ptr @.str.47, i16 35, [6 x i8] zeroinitializer }, { ptr, i16, [6 x i8] } { ptr @.str.48, i16 36, [6 x i8] zeroinitializer }, { ptr, i16, [6 x i8] } { ptr @.str.49, i16 37, [6 x i8] zeroinitializer }, { ptr, i16, [6 x i8] } { ptr @.str.50, i16 38, [6 x i8] zeroinitializer }, { ptr, i16, [6 x i8] } { ptr @.str.51, i16 39, [6 x i8] zeroinitializer }, { ptr, i16, [6 x i8] } { ptr @.str.52, i16 40, [6 x i8] zeroinitializer }], align 16
 @.str.54 = private unnamed_addr constant [23 x i8] c"ecdsa_secp256r1_sha256\00", align 1
 @.str.55 = private unnamed_addr constant [13 x i8] c"ECDSA+SHA256\00", align 1
 @.str.56 = private unnamed_addr constant [23 x i8] c"ecdsa_secp384r1_sha384\00", align 1
@@ -495,46 +494,39 @@ tls1_group_name2id.exit:                          ; preds = %bb.v, %bb.w
 .preheader293.preheader:                          ; preds = %bb.x, %bb.u, %tls1_group_name2id.exit
   %i.cf = call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.46) #15
   %i.cg = icmp eq i32 %i.cf, 0
-  br i1 %i.cg, label %.loopexit, label %.preheader293.1
+  br i1 %i.cg, label %bb.aa, label %.preheader293.1
 
 .preheader293.1:                                  ; preds = %.preheader293.preheader
   %i.ch = call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.47) #15
   %i.ci = icmp eq i32 %i.ch, 0
-  br i1 %i.ci, label %.loopexit, label %.preheader293.2
+  br i1 %i.ci, label %bb.aa, label %.preheader293.2
 
 .preheader293.2:                                  ; preds = %.preheader293.1
   %i.cj = call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.48) #15
   %i.ck = icmp eq i32 %i.cj, 0
-  br i1 %i.ck, label %.loopexit, label %.preheader293.3
+  br i1 %i.ck, label %bb.aa, label %.preheader293.3
 
 .preheader293.3:                                  ; preds = %.preheader293.2
   %i.cl = call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.49) #15
   %i.cm = icmp eq i32 %i.cl, 0
-  br i1 %i.cm, label %.loopexit, label %.preheader293.4
+  br i1 %i.cm, label %bb.aa, label %.preheader293.4
 
 .preheader293.4:                                  ; preds = %.preheader293.3
   %i.cn = call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.50) #15
   %i.co = icmp eq i32 %i.cn, 0
-  br i1 %i.co, label %.loopexit, label %.preheader293.5
+  br i1 %i.co, label %bb.aa, label %.preheader293.5
 
 .preheader293.5:                                  ; preds = %.preheader293.4
   %i.cp = call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.51) #15
   %i.cq = icmp eq i32 %i.cp, 0
-  br i1 %i.cq, label %.loopexit, label %.preheader293.6
+  br i1 %i.cq, label %bb.aa, label %.preheader293.6
 
 .preheader293.6:                                  ; preds = %.preheader293.5
   %i.cr = call i32 @OPENSSL_strcasecmp(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.52) #15
   %i.cs = icmp eq i32 %i.cr, 0
-  br i1 %i.cs, label %.loopexit, label %.loopexit.thread
+  br i1 %i.cs, label %bb.aa, label %.loopexit.thread
 
-.loopexit:                                        ; preds = %.preheader293.preheader, %.preheader293.1, %.preheader293.2, %.preheader293.3, %.preheader293.4, %.preheader293.5, %.preheader293.6
-  %.lcssa = phi ptr [ @name2id_arr, %.preheader293.preheader ], [ getelementptr inbounds nuw (i8, ptr @name2id_arr, i64 16), %.preheader293.1 ], [ getelementptr inbounds nuw (i8, ptr @name2id_arr, i64 32), %.preheader293.2 ], [ getelementptr inbounds nuw (i8, ptr @name2id_arr, i64 48), %.preheader293.3 ], [ getelementptr inbounds nuw (i8, ptr @name2id_arr, i64 64), %.preheader293.4 ], [ getelementptr inbounds nuw (i8, ptr @name2id_arr, i64 80), %.preheader293.5 ], [ getelementptr inbounds nuw (i8, ptr @name2id_arr, i64 96), %.preheader293.6 ]
-  %3 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %4 = load i16, ptr %3, align 8, !tbaa !350      ; 2 uses
-  %5 = icmp eq i16 %4, 0
-  br i1 %5, label %.loopexit.thread, label %bb.aa
-
-.loopexit.thread:                                 ; preds = %.preheader293.6, %.loopexit
+.loopexit.thread:                                 ; preds = %.preheader293.6
   %i.ct = icmp eq i32 %.0224316, 0
   %i.cu = icmp ne i32 %.0222312, 0
   %or.cond12 = select i1 %i.ct, i1 true, i1 %i.cu
@@ -550,8 +542,8 @@ bb.z:                                             ; preds = %bb.y
   store i32 1, ptr %i.cv, align 8, !tbaa !167
   br label %.critedge281
 
-bb.aa:                                            ; preds = %.loopexit, %tls1_group_name2id.exit
-  %.1232 = phi i16 [ %4, %.loopexit ], [ %i.cd, %tls1_group_name2id.exit ] ; 6 uses
+bb.aa:                                            ; preds = %.preheader293.preheader, %.preheader293.1, %.preheader293.2, %.preheader293.3, %.preheader293.4, %.preheader293.5, %.preheader293.6, %tls1_group_name2id.exit
+  %.1232 = phi i16 [ %i.cd, %tls1_group_name2id.exit ], [ 34, %.preheader293.preheader ], [ 35, %.preheader293.1 ], [ 36, %.preheader293.2 ], [ 37, %.preheader293.3 ], [ 38, %.preheader293.4 ], [ 39, %.preheader293.5 ], [ 40, %.preheader293.6 ] ; 6 uses
   %i.cy = load ptr, ptr %2, align 8, !tbaa !158   ; 2 uses
   %i.cz = getelementptr inbounds nuw i8, ptr %i.cy, i64 1720
   %i.da = load i64, ptr %i.cz, align 8, !tbaa !116 ; 2 uses
@@ -954,7 +946,7 @@ bb.e:                                             ; preds = %bb.d
 
 .preheader:                                       ; preds = %bb.e
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 1016
-  %i.o = load i64, ptr %i.n, align 8, !tbaa !352  ; 2 uses
+  %i.o = load i64, ptr %i.n, align 8, !tbaa !350  ; 2 uses
   %.not5 = icmp eq i64 %i.o, 0
   br i1 %.not5, label %.loopexit, label %.lr.ph
 
@@ -1014,7 +1006,7 @@ bb.g:                                             ; preds = %tls1_lookup_sigalg.
 tls1_lookup_sigalg.exit.thread:                   ; preds = %bb.f, %tls1_find_sigalg.exit.i, %tls1_lookup_sigalg.exit, %bb.g
   %i.am = add nuw i64 %.0192, 1                   ; 2 uses
   %exitcond.not = icmp eq i64 %i.am, %i.o
-  br i1 %exitcond.not, label %.loopexit, label %.lr.ph.preheader.i.i, !llvm.loop !351
+  br i1 %exitcond.not, label %.loopexit, label %.lr.ph.preheader.i.i, !llvm.loop !349
 
 .loopexit:                                        ; preds = %bb.g, %tls1_lookup_sigalg.exit.thread, %.preheader, %.lr.ph, %bb.d, %bb.e, %bb.c
   %.020 = phi i32 [ 0, %bb.c ], [ 0, %bb.e ], [ 1, %bb.d ], [ 0, %.preheader ], [ 0, %.lr.ph ], [ 1, %bb.g ], [ 0, %tls1_lookup_sigalg.exit.thread ]
@@ -1417,8 +1409,6 @@ begin_hunk_3_@llvm.assume
 !346 = distinct !{!346, !115}
 !347 = !{!"", !37, i64 0, !37, i64 8}
 !348 = !{!347, !37, i64 8}
-!349 = !{!"", !37, i64 0, !47, i64 8}
-!350 = !{!349, !47, i64 8}
-!351 = distinct !{!351, !115}
-!352 = !{!84, !23, i64 1016}
+!349 = distinct !{!349, !115}
+!350 = !{!84, !23, i64 1016}
 end_hunk_3

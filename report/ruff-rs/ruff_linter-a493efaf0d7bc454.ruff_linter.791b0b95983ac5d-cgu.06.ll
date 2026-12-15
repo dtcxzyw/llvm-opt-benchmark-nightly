@@ -204,7 +204,7 @@ bb.jb:                                            ; preds = %bb.ja
   br label %bb.jc
 
 bb.jc:                                            ; preds = %._crit_edge206.i, %bb.ja
-  %i.ahd = phi i64 [ %.pre209.i, %._crit_edge206.i ], [ %i.ahb, %bb.ja ]
+  %i.ahd = phi i64 [ %.pre209.i, %._crit_edge206.i ], [ %i.ahb, %bb.ja ] ; 2 uses
   %.val65.i = phi ptr [ %.val65.pre.i, %._crit_edge206.i ], [ %.val66.i, %bb.ja ]
   %i.ahe = and i64 %i.ahd, 33554432
   %.not145.i = icmp eq i64 %i.ahe, 0
@@ -215,14 +215,15 @@ bb.jd:                                            ; preds = %bb.jc
           to label %._RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113_crit_edge.i unwind label %.loopexit.split-lp.loopexit.split-lp.i80.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 ._RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113_crit_edge.i: ; preds = %bb.jd
-  %.val73.pre.i = load ptr, ptr %i.eo, align 8, !alias.scope !4575
+  %.val73.pre.i = load ptr, ptr %i.eo, align 8, !alias.scope !4575 ; 2 uses
+  %.phi.trans.insert211.i = getelementptr inbounds nuw i8, ptr %.val73.pre.i, i64 152
+  %.pre212.i = load i64, ptr %.phi.trans.insert211.i, align 8, !alias.scope !4627, !noalias !4628
   br label %_RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113.i
 
 _RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113.i: ; preds = %._RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113_crit_edge.i, %bb.jc
-  %.val73.i = phi ptr [ %.val73.pre.i, %._RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113_crit_edge.i ], [ %.val65.i, %bb.jc ] ; 2 uses
-  %16 = getelementptr inbounds nuw i8, ptr %.val73.i, i64 152
-  %17 = load i64, ptr %16, align 8, !alias.scope !4627, !noalias !4628, !noundef !8 ; 2 uses
-  %i.ahf = and i64 %17, 402653184
+  %16 = phi i64 [ %.pre212.i, %._RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113_crit_edge.i ], [ %i.ahd, %bb.jc ] ; 2 uses
+  %.val73.i = phi ptr [ %.val73.pre.i, %._RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113_crit_edge.i ], [ %.val65.i, %bb.jc ]
+  %i.ahf = and i64 %16, 402653184
   %.not262.i = icmp eq i64 %i.ahf, 0
   br i1 %.not262.i, label %bb.jf, label %bb.je
 
@@ -237,7 +238,7 @@ bb.je:                                            ; preds = %_RNvMs2_NtNtCsEhZmu
   br label %bb.jf
 
 bb.jf:                                            ; preds = %._crit_edge211.i, %_RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113.i
-  %i.ahg = phi i64 [ %.pre297, %._crit_edge211.i ], [ %17, %_RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113.i ] ; 2 uses
+  %i.ahg = phi i64 [ %.pre297, %._crit_edge211.i ], [ %16, %_RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113.i ] ; 2 uses
   %.val64.i = phi ptr [ %.val64.pre.i, %._crit_edge211.i ], [ %.val73.i, %_RNvMs2_NtNtCsEhZmuQNqkz_11ruff_linter8checkers3astNtB5_7Checker16any_rule_enabled.exit113.i ]
   %i.ahh = and i64 %i.ahg, 2147483648
   %.not146.i = icmp eq i64 %i.ahh, 0

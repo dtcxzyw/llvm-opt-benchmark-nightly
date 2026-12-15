@@ -204,7 +204,6 @@ begin_hunk_0
 @__do_trace_ata_eh_link_autopsy_qc.__UNIQUE_ID_addressable___SCK__tp_func_ata_eh_link_autopsy_qc_684 = internal global ptr @__SCK__tp_func_ata_eh_link_autopsy_qc, section ".discard.addressable", align 8
 @__SCK__tp_func_ata_eh_link_autopsy_qc = external dso_local global %struct.static_call_key, align 8
 @.str.140 = private unnamed_addr constant [52 x i8] c"\014ata%u.%02u: NCQ disabled due to excessive errors\0A\00", align 1
-@ata_eh_speed_down.dma_dnxfer_sel = internal unnamed_addr constant [2 x i32] [i32 1, i32 2], align 4
 @ata_eh_speed_down.pio_dnxfer_sel = internal unnamed_addr constant [2 x i32] [i32 0, i32 4], align 4
 @__tracepoint_ata_eh_link_autopsy = external dso_local global %struct.tracepoint, align 8
 @__do_trace_ata_eh_link_autopsy.__trace_check_ata_eh_link_autopsy = internal constant [20 x i8] c"ata_eh_link_autopsy\00", section "__tracepoint_check", align 16
@@ -607,20 +606,33 @@ bb.dc:                                            ; preds = %bb.db
 
 bb.dd:                                            ; preds = %bb.dc
   %i.pe = getelementptr i8, ptr %.091166, i64 2048 ; 2 uses
-  %i.pf = load i32, ptr %i.pe, align 64           ; 3 uses
+  %i.pf = load i32, ptr %i.pe, align 64           ; 5 uses
   %i.pg = icmp slt i32 %i.pf, 2
-  br i1 %i.pg, label %bb.de, label %bb.df
+  br i1 %i.pg, label %3, label %bb.df
 
-bb.de:                                            ; preds = %bb.dd
-  %3 = getelementptr i8, ptr %.091166, i64 860
-  %4 = load i32, ptr %3, align 4
-  %.not41.i = icmp eq i32 %4, 0
-  %5 = sext i32 %i.pf to i64
-  %.0.in.v.i = select i1 %.not41.i, ptr @ata_eh_speed_down.pio_dnxfer_sel, ptr @ata_eh_speed_down.dma_dnxfer_sel
-  %.0.in.i = getelementptr [4 x i8], ptr %.0.in.v.i, i64 %5
-  %.0.i148 = load i32, ptr %.0.in.i, align 4
-  %6 = add nsw i32 %i.pf, 1
-  store i32 %6, ptr %i.pe, align 64
+3:                                                ; preds = %bb.dd
+  %4 = getelementptr i8, ptr %.091166, i64 860
+  %5 = load i32, ptr %4, align 4
+  %.not41.i = icmp eq i32 %5, 0
+  br i1 %.not41.i, label %9, label %6
+
+6:                                                ; preds = %3
+  %7 = icmp ult i32 %i.pf, 2
+  call void @llvm.assume(i1 %7)
+  %8 = add nuw nsw i32 %i.pf, 1                   ; 2 uses
+  br label %bb.de
+
+9:                                                ; preds = %3
+  %10 = sext i32 %i.pf to i64
+  %11 = getelementptr [4 x i8], ptr @ata_eh_speed_down.pio_dnxfer_sel, i64 %10
+  %12 = load i32, ptr %11, align 4
+  %.pre.i149 = add nsw i32 %i.pf, 1
+  br label %bb.de
+
+bb.de:                                            ; preds = %9, %6
+  %.pre-phi.i = phi i32 [ %.pre.i149, %9 ], [ %8, %6 ]
+  %.0.i148 = phi i32 [ %12, %9 ], [ %8, %6 ]
+  store i32 %.pre-phi.i, ptr %i.pe, align 64
   %i.ph = call i32 @ata_down_xfermask_limit(ptr noundef nonnull %.091166, i32 noundef %.0.i148) #16
   %i.pi = icmp eq i32 %i.ph, 0
   br i1 %i.pi, label %bb.dm, label %bb.df

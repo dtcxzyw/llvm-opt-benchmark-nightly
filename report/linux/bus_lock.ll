@@ -202,9 +202,9 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.h = icmp sgt i32 %i.g, -1
   br i1 %i.h, label %.preheader, label %.loopexit
 
-.preheader:                                       ; preds = %bb.c, %bb.e
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.e ], [ 0, %bb.c ] ; 2 uses
-  %i.i = getelementptr [16 x i8], ptr @sld_options, i64 %indvars.iv ; 2 uses
+.preheader:                                       ; preds = %bb.c, %.loopexit14
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.loopexit14 ], [ 0, %bb.c ] ; 4 uses
+  %i.i = getelementptr [16 x i8], ptr @sld_options, i64 %indvars.iv
   %i.j = load ptr, ptr %i.i, align 16             ; 2 uses
   %i.k = call i64 @strlen(ptr noundef readonly %i.j) #12 ; 2 uses
   %i.l = trunc i64 %i.k to i32
@@ -217,7 +217,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 match_option.exit.thread11:                       ; preds = %.preheader
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
-  br label %bb.e
+  br label %.loopexit14
 
 bb.d:                                             ; preds = %.preheader
   store i32 0, ptr %i.a, align 4, !annotation !36
@@ -230,30 +230,30 @@ bb.d:                                             ; preds = %.preheader
   br i1 %or.cond3.i, label %match_option.exit.thread, label %match_option.exit
 
 match_option.exit.thread:                         ; preds = %bb.d
+  %0 = trunc nuw nsw i64 %indvars.iv to i32
   call void @llvm.memset.p0.i64(ptr noundef align 8 dereferenceable(32) @bld_ratelimit, i8 0, i64 32, i1 false)
   store i32 1000, ptr getelementptr inbounds nuw (i8, ptr @bld_ratelimit, i64 4), align 4
   store i32 %i.q, ptr getelementptr inbounds nuw (i8, ptr @bld_ratelimit, i64 8), align 8
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @bld_ratelimit, i64 20), align 4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
-  br label %.loopexit14
+  br label %.loopexit
 
 match_option.exit:                                ; preds = %bb.d
   %i.t = icmp eq i32 %i.g, %i.l
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
-  br i1 %i.t, label %.loopexit14, label %bb.e
+  br i1 %i.t, label %bb.e, label %.loopexit14
 
-.loopexit14:                                      ; preds = %match_option.exit, %match_option.exit.thread
-  %0 = getelementptr i8, ptr %i.i, i64 8
-  %1 = load i32, ptr %0, align 8
-  br label %.loopexit
-
-bb.e:                                             ; preds = %match_option.exit.thread11, %match_option.exit
+.loopexit14:                                      ; preds = %match_option.exit.thread11, %match_option.exit
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 4
   br i1 %exitcond.not, label %.loopexit, label %.preheader, !llvm.loop !35
 
-.loopexit:                                        ; preds = %bb.e, %.loopexit14, %bb.c
-  %.07 = phi i32 [ %1, %.loopexit14 ], [ 1, %bb.c ], [ 1, %bb.e ]
+bb.e:                                             ; preds = %match_option.exit
+  %1 = trunc nuw nsw i64 %indvars.iv to i32
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.loopexit14, %bb.e, %match_option.exit.thread, %bb.c
+  %.07 = phi i32 [ 1, %bb.c ], [ %0, %match_option.exit.thread ], [ %1, %bb.e ], [ 1, %.loopexit14 ]
   store i32 %.07, ptr @sld_state, align 4
   br label %bb.f
 

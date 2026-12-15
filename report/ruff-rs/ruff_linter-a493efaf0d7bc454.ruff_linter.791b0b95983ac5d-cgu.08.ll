@@ -204,21 +204,22 @@ bb.h:                                             ; preds = %bb.g
 _RNvMNtNtCsEhZmuQNqkz_11ruff_linter8registry8rule_setNtB2_7RuleSet3any.exit4: ; preds = %bb.h, %bb.g, %bb.f
   %i.v = phi ptr [ %.pre9, %bb.h ], [ %.pre10, %bb.g ], [ %.pre10, %bb.f ] ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 120
-  %i.x = load i64, ptr %i.w, align 8, !alias.scope !6184, !noundef !14
+  %i.x = load i64, ptr %i.w, align 8, !alias.scope !6184, !noundef !14 ; 2 uses
   %i.y = and i64 %i.x, 962072674304
   %.not17 = icmp eq i64 %i.y, 0
   br i1 %.not17, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %_RNvMNtNtCsEhZmuQNqkz_11ruff_linter8registry8rule_setNtB2_7RuleSet3any.exit4
   tail call void @_RNvNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules13flake8_quotes5rules19check_string_quotes19check_string_quotes(ptr noundef nonnull align 8 %2, i64 noundef %0, ptr noundef %1)
-  %.pre11 = load ptr, ptr %i.a, align 8
+  %.pre11 = load ptr, ptr %i.a, align 8           ; 2 uses
+  %.phi.trans.insert12 = getelementptr inbounds nuw i8, ptr %.pre11, i64 120
+  %.pre13 = load i64, ptr %.phi.trans.insert12, align 8
   br label %bb.j
 
 bb.j:                                             ; preds = %_RNvMNtNtCsEhZmuQNqkz_11ruff_linter8registry8rule_setNtB2_7RuleSet3any.exit4, %bb.i
-  %3 = phi ptr [ %i.v, %_RNvMNtNtCsEhZmuQNqkz_11ruff_linter8registry8rule_setNtB2_7RuleSet3any.exit4 ], [ %.pre11, %bb.i ] ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 120
-  %5 = load i64, ptr %4, align 8, !noundef !14    ; 2 uses
-  %i.z = and i64 %5, 2199023255552
+  %3 = phi i64 [ %i.x, %_RNvMNtNtCsEhZmuQNqkz_11ruff_linter8registry8rule_setNtB2_7RuleSet3any.exit4 ], [ %.pre13, %bb.i ] ; 2 uses
+  %4 = phi ptr [ %i.v, %_RNvMNtNtCsEhZmuQNqkz_11ruff_linter8registry8rule_setNtB2_7RuleSet3any.exit4 ], [ %.pre11, %bb.i ]
+  %i.z = and i64 %3, 2199023255552
   %i.aa = icmp eq i64 %i.z, 0
   br i1 %i.aa, label %bb.l, label %bb.k
 
@@ -230,8 +231,8 @@ bb.k:                                             ; preds = %bb.j
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.j, %bb.k
-  %i.ab = phi i64 [ %5, %bb.j ], [ %.pre14, %bb.k ]
-  %i.ac = phi ptr [ %3, %bb.j ], [ %.pre12, %bb.k ] ; 3 uses
+  %i.ab = phi i64 [ %3, %bb.j ], [ %.pre14, %bb.k ]
+  %i.ac = phi ptr [ %4, %bb.j ], [ %.pre12, %bb.k ] ; 3 uses
   %i.ad = and i64 %i.ab, 1099511627776
   %i.ae = icmp eq i64 %i.ad, 0
   br i1 %i.ae, label %bb.n, label %bb.m

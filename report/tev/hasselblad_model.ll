@@ -1,7 +1,7 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/tev/original/hasselblad_model?download=true
 inline.NumInlined: 5
-loop-unroll.NumCompletelyUnrolled: 3
-loop-unroll.NumUnrolled: 3
+loop-unroll.NumCompletelyUnrolled: 2
+loop-unroll.NumUnrolled: 2
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -77,9 +77,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.80 = private unnamed_addr constant [5 x i8] c"hDNG\00", align 1
 @.str.81 = private unnamed_addr constant [5 x i8] c"aDNG\00", align 1
 @.str.82 = private unnamed_addr constant [8 x i8] c"a(hDNG)\00", align 1
-@switch.table._ZN6LibRaw21HassyRawFormat_idx2HREj = private unnamed_addr constant [7 x ptr] [ptr @_ZL14HassyRawFormat, ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 16), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 32), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 48), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 64), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 80), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 96)], align 8
-@switch.table._ZN6LibRaw15parseHassyModelEv = private unnamed_addr constant [7 x i8] c"\00\01\02\01\02\05\02", align 4
-@switch.table._ZN6LibRaw15parseHassyModelEv.1 = private unnamed_addr constant [7 x ptr] [ptr @_ZL14HassyRawFormat, ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 16), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 32), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 16), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 32), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 80), ptr getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 32)], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define noundef ptr @_ZN6LibRaw21HassyRawFormat_idx2HREj(ptr nofree noundef nonnull readnone align 8 captures(none) dereferenceable(768512) %0, i32 noundef %1) local_unnamed_addr #0 align 2 {
@@ -89,9 +86,8 @@ bb.a:
 
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %1 to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN6LibRaw21HassyRawFormat_idx2HREj, i64 %i.b
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  %i.c = getelementptr inbounds nuw i8, ptr %switch.load, i64 8
+  %2 = getelementptr inbounds nuw [16 x i8], ptr @_ZL14HassyRawFormat, i64 %i.b
+  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !11
   br label %.loopexit
 
@@ -494,29 +490,30 @@ bb.is:                                            ; preds = %bb.ir
 
 bb.it:                                            ; preds = %bb.is, %bb.ir, %bb.iq
   %i.pk = load i32, ptr %i.aa, align 8, !tbaa !80 ; 4 uses
-  %1 = icmp ult i32 %i.pk, 7
-  br i1 %1, label %switch.lookup, label %_ZN6LibRaw21HassyRawFormat_idx2HREj.exit
+  switch i32 %i.pk, label %switch.lookup [
+    i32 4, label %.thread326
+    i32 6, label %.thread326
+    i32 3, label %1
+  ]
 
-switch.lookup:                                    ; preds = %bb.it
-  %2 = zext nneg i32 %i.pk to i64
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN6LibRaw15parseHassyModelEv, i64 %2
-  %switch.load = load i8, ptr %switch.gep, align 1, !range !90, !noundef !91
-  %switch.ext = zext nneg i8 %switch.load to i32
-  %3 = zext nneg i32 %i.pk to i64
-  %switch.gep470 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN6LibRaw15parseHassyModelEv.1, i64 %3
-  %switch.load471 = load ptr, ptr %switch.gep470, align 8
+1:                                                ; preds = %bb.it
   br label %.thread326
 
-.thread326:                                       ; preds = %switch.lookup, %bb.is
-  %.4320 = phi i32 [ %switch.ext, %switch.lookup ], [ 5, %bb.is ]
-  %.lcssa.i = phi ptr [ %switch.load471, %switch.lookup ], [ getelementptr inbounds nuw (i8, ptr @_ZL14HassyRawFormat, i64 80), %bb.is ]
-  %i.pl = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 8
+switch.lookup:                                    ; preds = %bb.it
+  %2 = icmp ult i32 %i.pk, 7
+  br i1 %2, label %.thread326, label %_ZN6LibRaw21HassyRawFormat_idx2HREj.exit
+
+.thread326:                                       ; preds = %bb.it, %bb.it, %1, %bb.is, %switch.lookup
+  %.4321 = phi i32 [ %i.pk, %switch.lookup ], [ 2, %bb.it ], [ 2, %bb.it ], [ 1, %1 ], [ 5, %bb.is ] ; 2 uses
+  %3 = zext nneg i32 %.4321 to i64
+  %4 = getelementptr inbounds nuw [16 x i8], ptr @_ZL14HassyRawFormat, i64 %3
+  %i.pl = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.pm = load ptr, ptr %i.pl, align 8, !tbaa !11
   br label %_ZN6LibRaw21HassyRawFormat_idx2HREj.exit
 
-_ZN6LibRaw21HassyRawFormat_idx2HREj.exit:         ; preds = %bb.it, %.thread326
-  %.4321.a = phi i32 [ %.4320, %.thread326 ], [ %i.pk, %bb.it ]
-  %i.pn = phi ptr [ %i.pm, %.thread326 ], [ null, %bb.it ] ; 2 uses
+_ZN6LibRaw21HassyRawFormat_idx2HREj.exit:         ; preds = %switch.lookup, %.thread326
+  %.4321.a = phi i32 [ %.4321, %.thread326 ], [ %i.pk, %switch.lookup ]
+  %i.pn = phi ptr [ %i.pm, %.thread326 ], [ null, %switch.lookup ] ; 2 uses
   %i.po = add i32 %.4321.a, -1
   %or.cond7 = icmp ult i32 %i.po, 2
   br i1 %or.cond7, label %bb.iu, label %_ZL14limited_strcatPcPKcm.exit209
@@ -620,13 +617,13 @@ bb.jd:                                            ; preds = %bb.jb
 
 bb.je:                                            ; preds = %bb.jb
   %i.qv = getelementptr inbounds nuw i8, ptr %0, i64 192696
-  %i.qw = load float, ptr %i.qv, align 8, !tbaa !92
+  %i.qw = load float, ptr %i.qv, align 8, !tbaa !90
   %i.qx = fcmp ogt float %i.qw, 1.000000e+00
   br i1 %i.qx, label %bb.jf, label %.thread331.tail.thread
 
 bb.jf:                                            ; preds = %bb.je
   %i.qy = getelementptr inbounds nuw i8, ptr %0, i64 192700
-  %i.qz = load float, ptr %i.qy, align 4, !tbaa !93 ; 2 uses
+  %i.qz = load float, ptr %i.qy, align 4, !tbaa !91 ; 2 uses
   %i.ra = fcmp ogt float %i.qz, 1.000000e+01
   br i1 %i.ra, label %bb.jg, label %.thread331.tail.thread
 
@@ -657,18 +654,18 @@ bb.ji:                                            ; preds = %bb.jg
 
 bb.jj:                                            ; preds = %.thread331.tail.thread
   %i.rh = getelementptr inbounds nuw i8, ptr %0, i64 384228 ; 2 uses
-  %i.ri = load i32, ptr %i.rh, align 4, !tbaa !94
+  %i.ri = load i32, ptr %i.rh, align 4, !tbaa !92
   %.not204 = icmp eq i32 %i.ri, 0
   br i1 %.not204, label %bb.jk, label %bb.jl
 
 bb.jk:                                            ; preds = %bb.jj
   %i.rj = getelementptr inbounds nuw i8, ptr %0, i64 524
-  %i.rk = load i32, ptr %i.rj, align 4, !tbaa !95
-  %i.rl = load ptr, ptr %0, align 8, !tbaa !97
+  %i.rk = load i32, ptr %i.rj, align 4, !tbaa !93
+  %i.rl = load ptr, ptr %0, align 8, !tbaa !95
   %i.rm = getelementptr inbounds nuw i8, ptr %i.rl, i64 72
   %i.rn = load ptr, ptr %i.rm, align 8
   %i.ro = call noundef i32 %i.rn(ptr noundef nonnull align 8 dereferenceable(768512) %0, i32 noundef %i.rk, ptr noundef nonnull %i.rf, i32 noundef 0)
-  store i32 %i.ro, ptr %i.rh, align 4, !tbaa !94
+  store i32 %i.ro, ptr %i.rh, align 4, !tbaa !92
   br label %bb.jl
 
 bb.jl:                                            ; preds = %bb.jk, %bb.jj, %.thread331.tail.thread
@@ -842,12 +839,10 @@ attributes #12 = { nounwind }
 !87 = !{!72, !5, i64 2560}
 !88 = !{!72, !5, i64 2556}
 !89 = !{!72, !5, i64 2564}
-!90 = !{i8 0, i8 6}
-!91 = !{}
-!92 = !{!72, !18, i64 192696}
-!93 = !{!72, !18, i64 192700}
-!94 = !{!72, !5, i64 384228}
-!95 = !{!72, !5, i64 524}
-!96 = !{!"vtable pointer", !3, i64 0}
-!97 = !{!96, !96, i64 0}
+!90 = !{!72, !18, i64 192696}
+!91 = !{!72, !18, i64 192700}
+!92 = !{!72, !5, i64 384228}
+!93 = !{!72, !5, i64 524}
+!94 = !{!"vtable pointer", !3, i64 0}
+!95 = !{!94, !94, i64 0}
 end_hunk_1
