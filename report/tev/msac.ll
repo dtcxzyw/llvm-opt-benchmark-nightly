@@ -131,7 +131,7 @@ bb.a:
   %i.n = select i1 %.not, i32 0, i32 %i.m
   %i.o = add i32 %i.n, %i.g                       ; 3 uses
   %i.p = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %i.o, i1 true)
-  %1 = xor i32 %i.p, 16                           ; 4 uses
+  %1 = and i32 %i.p, 15                           ; 4 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 3 uses
   %i.r = load i32, ptr %i.q, align 4, !tbaa !15   ; 2 uses
   %i.s = icmp ult i32 %i.o, 65536
@@ -217,7 +217,7 @@ bb.a:
   %i.p = select i1 %.not, i32 0, i32 %i.o
   %i.q = add i32 %i.p, %i.i                       ; 3 uses
   %i.r = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %i.q, i1 true)
-  %2 = xor i32 %i.r, 16                           ; 4 uses
+  %2 = and i32 %i.r, 15                           ; 4 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 3 uses
   %i.t = load i32, ptr %i.s, align 4, !tbaa !15   ; 2 uses
   %i.u = icmp ult i32 %i.q, 65536
@@ -327,7 +327,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ab = sub i64 %i.b, %i.aa
   %i.ac = sub i32 %.050, %i.w                     ; 3 uses
   %i.ad = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %i.ac, i1 true)
-  %3 = xor i32 %i.ad, 16                          ; 4 uses
+  %3 = and i32 %i.ad, 15                          ; 4 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 3 uses
   %i.af = load i32, ptr %i.ae, align 4, !tbaa !15 ; 2 uses
   %i.ag = icmp ult i32 %i.ac, 65536

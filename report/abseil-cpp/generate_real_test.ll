@@ -204,7 +204,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17
   %i.rr = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %indvars.iv, i1 true) ; 2 uses
   %i.rs = shl i64 %indvars.iv, %i.rr
-  %i.rt = lshr i64 %i.rs, 40
+  %i.rt = lshr exact i64 %i.rs, 40
   %i.ru = trunc nuw nsw i64 %i.rt to i32
   %i.rv = and i32 %i.ru, 8388607
   %i.rw = trunc nuw nsw i64 %i.rr to i32
@@ -607,8 +607,8 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17
   %i.ahj = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %indvars.iv, i1 true) ; 2 uses
   %i.ahk = shl i64 %indvars.iv, %i.ahj
-  %i.ahl = lshr i64 %i.ahk, 11
-  %i.ahm = and i64 %i.ahl, 4503599627370495
+  %i.ahl = lshr exact i64 %i.ahk, 11
+  %i.ahm = and i64 %i.ahl, 4468415255281664
   %i.ahn = shl nuw nsw i64 %i.ahj, 52
   %reass.sub = sub nsw i64 %i.ahm, %i.ahn
   %i.aho = add nsw i64 %reass.sub, 4602678819172646912 ; 2 uses
@@ -1011,9 +1011,9 @@ bb.sp:                                            ; preds = %_ZN7testing15Assert
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #17
   %i.apz = call range(i64 57, 65) i64 @llvm.ctlz.i64(i64 %indvars.iv, i1 true) ; 2 uses
   %i.aqa = shl i64 %indvars.iv, %i.apz
-  %i.aqb = lshr i64 %i.aqa, 11
+  %i.aqb = lshr exact i64 %i.aqa, 11
   %i.aqc = shl nuw nsw i64 %i.apz, 52
-  %i.aqd = and i64 %i.aqb, 4503599627370495
+  %i.aqd = and i64 %i.aqb, 4468415255281664
   %i.aqe = or disjoint i64 %i.aqd, %i.aqc         ; 2 uses
   %i.aqf = xor i64 %i.aqe, 4607182418800017408    ; 2 uses
   %i.aqg = bitcast i64 %i.aqf to double

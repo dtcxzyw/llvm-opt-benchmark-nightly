@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.k = load i64, ptr %i.j, align 8, !tbaa !25
   %i.l = icmp ule i64 %i.k, %i.e
   %i.m = zext i1 %i.l to i64
-  %5 = add nuw nsw i64 %i.i, 32
+  %5 = or disjoint i64 %i.i, 32
   %i.n = add nuw nsw i64 %5, %i.m
   br label %_ZN5folly19estimateSpaceNeededIjEENSt9enable_ifIXaaaaaa13is_integral_vIT_Ent11is_signed_vIS2_EgestS2_Li4EltstS2_Li16EEmE4typeES2_.exit.i.i.i
 
