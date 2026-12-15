@@ -204,12 +204,17 @@ bb.ac:                                            ; preds = %bb.ab, %bb.aa, %bb.
   %i.jb = getelementptr inbounds nuw i8, ptr %.0215.i88.i, i64 8 ; 2 uses
   %i.jc = load ptr, ptr %i.jb, align 8, !tbaa !52 ; 2 uses
   %.not.i94.i = icmp eq ptr %i.jc, null
-  br i1 %.not.i94.i, label %.lr.ph.i102.i, label %.lr.ph.i86.i, !llvm.loop !225
+  br i1 %.not.i94.i, label %out_cross.exit.i, label %.lr.ph.i86.i, !llvm.loop !225
 
-.lr.ph.i102.i:                                    ; preds = %._crit_edge.i93.i, %._crit_edge.i109.i
-  %i.jd = phi ptr [ %i.kw, %._crit_edge.i109.i ], [ %i.hi, %._crit_edge.i93.i ] ; 3 uses
-  %.06.i103.i = phi i32 [ %.2.i107.i, %._crit_edge.i109.i ], [ 0, %._crit_edge.i93.i ]
-  %.0215.i104.i = phi ptr [ %i.kv, %._crit_edge.i109.i ], [ %i.hh, %._crit_edge.i93.i ]
+out_cross.exit.i:                                 ; preds = %._crit_edge.i93.i
+  %1 = sext i32 %.2.i91.i to i64
+  %2 = add nsw i64 %.055.i, %1
+  br label %.lr.ph.i102.i
+
+.lr.ph.i102.i:                                    ; preds = %._crit_edge.i109.i, %out_cross.exit.i
+  %i.jd = phi ptr [ %i.kw, %._crit_edge.i109.i ], [ %i.hi, %out_cross.exit.i ] ; 3 uses
+  %.06.i103.i = phi i32 [ %.2.i107.i, %._crit_edge.i109.i ], [ 0, %out_cross.exit.i ]
+  %.0215.i104.i = phi ptr [ %i.kv, %._crit_edge.i109.i ], [ %i.hh, %out_cross.exit.i ]
   %i.je = getelementptr inbounds nuw i8, ptr %i.jd, i64 16
   %i.jf = load ptr, ptr %i.je, align 8, !tbaa !15 ; 2 uses
   %i.jg = getelementptr inbounds nuw i8, ptr %i.jf, i64 210
@@ -286,8 +291,6 @@ bb.ah:                                            ; preds = %bb.ag, %bb.af, %bb.
   br i1 %.not.i110.i, label %out_cross.exit115.loopexit.i, label %.lr.ph.i102.i, !llvm.loop !225
 
 out_cross.exit115.loopexit.i:                     ; preds = %._crit_edge.i109.i
-  %1 = sext i32 %.2.i91.i to i64
-  %2 = add nsw i64 %.055.i, %1
   %i.kx = sext i32 %.2.i107.i to i64
   br label %out_cross.exit115.i
 

@@ -98,10 +98,8 @@ bb.d:                                             ; preds = %bb.c
 
 .lr.ph:                                           ; preds = %bb.c
   %i.o = shl nuw nsw i64 %i.m, 3                  ; 2 uses
-  %i.p = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.o) #14 ; 9 uses
-  %9 = getelementptr inbounds nuw [8 x i8], ptr %i.p, i64 %i.m
+  %i.p = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.o) #14 ; 8 uses
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.p, i8 0, i64 %i.o, i1 false), !tbaa !38
-  %10 = ptrtoint ptr %9 to i64                    ; 2 uses
   %i.q = load ptr, ptr %1, align 8, !tbaa !43     ; 5 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.s = load i64, ptr %i.r, align 8, !tbaa !44   ; 5 uses
@@ -117,7 +115,7 @@ bb.d:                                             ; preds = %bb.c
 
 ._crit_edge.loopexit.unr-lcssa:                   ; preds = %bb.g
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %._crit_edge, label %.epil.preheader
+  br i1 %lcmp.mod.not, label %._crit_edge.loopexit, label %.epil.preheader
 
 .epil.preheader:                                  ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph
   %.024.epil.init = phi i64 [ 0, %.lr.ph ], [ %i.bx, %._crit_edge.loopexit.unr-lcssa ]
@@ -140,11 +138,16 @@ bb.e:                                             ; preds = %bb.e, %.epil.prehea
   %i.ae = add nuw i64 %.024.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %._crit_edge, label %bb.e, !llvm.loop !32
+  br i1 %epil.iter.cmp.not, label %._crit_edge.loopexit, label %bb.e, !llvm.loop !32
 
-._crit_edge:                                      ; preds = %._crit_edge.loopexit.unr-lcssa, %bb.e, %bb.b
-  %11 = phi ptr [ null, %bb.b ], [ %i.p, %bb.e ], [ %i.p, %._crit_edge.loopexit.unr-lcssa ] ; 4 uses
-  %12 = phi i64 [ 0, %bb.b ], [ %10, %bb.e ], [ %10, %._crit_edge.loopexit.unr-lcssa ]
+._crit_edge.loopexit:                             ; preds = %bb.e, %._crit_edge.loopexit.unr-lcssa
+  %9 = getelementptr inbounds nuw [8 x i8], ptr %i.p, i64 %i.m
+  %10 = ptrtoint ptr %9 to i64
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.b
+  %11 = phi ptr [ null, %bb.b ], [ %i.p, %._crit_edge.loopexit ] ; 4 uses
+  %12 = phi i64 [ 0, %bb.b ], [ %10, %._crit_edge.loopexit ]
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !50, !nonnull !51, !align !52
   %i.ah = add i64 %4, %3

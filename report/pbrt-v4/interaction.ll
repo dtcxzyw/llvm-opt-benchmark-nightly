@@ -204,9 +204,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check66, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %1 = and i64 %i.o, 12
   %n.vec = and i64 %i.o, -16                      ; 4 uses
-  %2 = sub nsw i64 %i.l, %n.vec                   ; 2 uses
   %broadcast.splatinsert = insertelement <4 x i64> poison, i64 %i.g, i64 0
   %broadcast.splat = shufflevector <4 x i64> %broadcast.splatinsert, <4 x i64> poison, <4 x i32> zeroinitializer ; 8 uses
   %broadcast.splatinsert67 = insertelement <4 x i64> poison, i64 %i.k, i64 0
@@ -411,6 +409,8 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.gg, label %middle.block, label %vector.body, !llvm.loop !513
 
 middle.block:                                     ; preds = %vector.body
+  %1 = and i64 %i.o, 12
+  %2 = sub nsw i64 %i.l, %n.vec                   ; 2 uses
   %bin.rdx = or <4 x i64> %i.gd, %i.gc
   %bin.rdx76 = or <4 x i64> %i.ge, %bin.rdx
   %bin.rdx77 = or <4 x i64> %i.gf, %bin.rdx76
@@ -813,9 +813,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check162, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %1 = and i64 %i.o, 12
   %n.vec = and i64 %i.o, -16                      ; 4 uses
-  %2 = sub nsw i64 %i.l, %n.vec                   ; 2 uses
   %broadcast.splatinsert = insertelement <4 x i64> poison, i64 %i.g, i64 0
   %broadcast.splat = shufflevector <4 x i64> %broadcast.splatinsert, <4 x i64> poison, <4 x i32> zeroinitializer ; 8 uses
   %broadcast.splatinsert163 = insertelement <4 x i64> poison, i64 %i.k, i64 0
@@ -1020,6 +1018,8 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.gg, label %middle.block, label %vector.body, !llvm.loop !516
 
 middle.block:                                     ; preds = %vector.body
+  %1 = and i64 %i.o, 12
+  %2 = sub nsw i64 %i.l, %n.vec                   ; 2 uses
   %bin.rdx = or <4 x i64> %i.gd, %i.gc
   %bin.rdx172 = or <4 x i64> %i.ge, %bin.rdx
   %bin.rdx173 = or <4 x i64> %i.gf, %bin.rdx172
@@ -1230,21 +1230,24 @@ bb.e:                                             ; preds = %bb.d, %.lr.ph.i14
   %i.ks = ashr i64 %.01013.i, 1                   ; 2 uses
   %indvars.iv.next.i17 = add nuw nsw i64 %indvars.iv.i15, 1
   %.not.i18 = icmp eq i64 %i.ks, 0
-  br i1 %.not.i18, label %.lr.ph.i22, label %.lr.ph.i14, !llvm.loop !2
+  br i1 %.not.i18, label %._crit_edge.loopexit.i30.a, label %.lr.ph.i14, !llvm.loop !2
 
-._crit_edge.loopexit.i30.a:                       ; preds = %bb.g
+._crit_edge.loopexit.i30.a:                       ; preds = %bb.e
   %i.kt = uitofp i32 %.1.i16 to float
   %i.ku = fmul nnan float %i.kt, f0x2F800000      ; 2 uses
   %i.kv = fcmp ogt float %i.ku, f0x3F7FFFFF
   %.sroa.speculated.i = select i1 %i.kv, float f0x3F7FFFFF, float %i.ku
+  br label %.lr.ph.i22
+
+._crit_edge.loopexit.i30:                         ; preds = %bb.g
   %3 = uitofp i32 %.1.i27 to float
   %4 = fmul nnan float %3, f0x2F800000
   br label %_ZN4pbrt11SobolSampleINS_12NoRandomizerEEEfliT_.exit34
 
-.lr.ph.i22:                                       ; preds = %bb.e, %bb.g
-  %indvars.iv.i23 = phi i64 [ %indvars.iv.next.i28, %bb.g ], [ 52, %bb.e ] ; 2 uses
-  %.0914.i24 = phi i32 [ %.1.i27, %bb.g ], [ 0, %bb.e ] ; 2 uses
-  %.01013.i25 = phi i64 [ %i.la, %bb.g ], [ %.1.i, %bb.e ] ; 2 uses
+.lr.ph.i22:                                       ; preds = %._crit_edge.loopexit.i30.a, %bb.g
+  %indvars.iv.i23 = phi i64 [ %indvars.iv.next.i28, %bb.g ], [ 52, %._crit_edge.loopexit.i30.a ] ; 2 uses
+  %.0914.i24 = phi i32 [ %.1.i27, %bb.g ], [ 0, %._crit_edge.loopexit.i30.a ] ; 2 uses
+  %.01013.i25 = phi i64 [ %i.la, %bb.g ], [ %.1.i, %._crit_edge.loopexit.i30.a ] ; 2 uses
   %i.kw = and i64 %.01013.i25, 1
   %.not11.i26 = icmp eq i64 %i.kw, 0
   br i1 %.not11.i26, label %bb.g, label %bb.f
@@ -1260,7 +1263,7 @@ bb.g:                                             ; preds = %bb.f, %.lr.ph.i22
   %i.la = ashr i64 %.01013.i25, 1                 ; 2 uses
   %indvars.iv.next.i28 = add nuw nsw i64 %indvars.iv.i23, 1
   %.not.i29 = icmp eq i64 %i.la, 0
-  br i1 %.not.i29, label %._crit_edge.loopexit.i30.a, label %.lr.ph.i22, !llvm.loop !2
+  br i1 %.not.i29, label %._crit_edge.loopexit.i30, label %.lr.ph.i22, !llvm.loop !2
 
 bb.h:                                             ; preds = %_ZNK4pbrt13ZSobolSampler14GetSampleIndexEv.exit
   br i1 %.not12.i93, label %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit.thread, label %.lr.ph.i37
@@ -1291,21 +1294,24 @@ bb.j:                                             ; preds = %bb.i, %.lr.ph.i37
   %i.li = ashr i64 %.01013.i40, 1                 ; 2 uses
   %indvars.iv.next.i43 = add nuw nsw i64 %indvars.iv.i38, 1
   %.not.i44 = icmp eq i64 %i.li, 0
-  br i1 %.not.i44, label %.lr.ph.i51, label %.lr.ph.i37, !llvm.loop !3
+  br i1 %.not.i44, label %._crit_edge.loopexit.i59.a, label %.lr.ph.i37, !llvm.loop !3
 
-._crit_edge.loopexit.i59.a:                       ; preds = %bb.l
+._crit_edge.loopexit.i59.a:                       ; preds = %bb.j
   %i.lj = xor i32 %.1.i42, %i.kk
   %i.lk = uitofp i32 %i.lj to float
   %i.ll = fmul nnan float %i.lk, f0x2F800000      ; 2 uses
   %i.lm = fcmp ogt float %i.ll, f0x3F7FFFFF
   %.sroa.speculated.i48 = select i1 %i.lm, float f0x3F7FFFFF, float %i.ll
+  br label %.lr.ph.i51
+
+._crit_edge.loopexit.i59:                         ; preds = %bb.l
   %5 = xor i32 %.1.i56, %i.km
   br label %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit63
 
-.lr.ph.i51:                                       ; preds = %bb.j, %bb.l
-  %indvars.iv.i52 = phi i64 [ %indvars.iv.next.i57, %bb.l ], [ 52, %bb.j ] ; 2 uses
-  %.0914.i53 = phi i32 [ %.1.i56, %bb.l ], [ 0, %bb.j ] ; 2 uses
-  %.01013.i54 = phi i64 [ %i.lr, %bb.l ], [ %.1.i, %bb.j ] ; 2 uses
+.lr.ph.i51:                                       ; preds = %._crit_edge.loopexit.i59.a, %bb.l
+  %indvars.iv.i52 = phi i64 [ %indvars.iv.next.i57, %bb.l ], [ 52, %._crit_edge.loopexit.i59.a ] ; 2 uses
+  %.0914.i53 = phi i32 [ %.1.i56, %bb.l ], [ 0, %._crit_edge.loopexit.i59.a ] ; 2 uses
+  %.01013.i54 = phi i64 [ %i.lr, %bb.l ], [ %.1.i, %._crit_edge.loopexit.i59.a ] ; 2 uses
   %i.ln = and i64 %.01013.i54, 1
   %.not11.i55 = icmp eq i64 %i.ln, 0
   br i1 %.not11.i55, label %bb.l, label %bb.k
@@ -1321,11 +1327,11 @@ bb.l:                                             ; preds = %bb.k, %.lr.ph.i51
   %i.lr = ashr i64 %.01013.i54, 1                 ; 2 uses
   %indvars.iv.next.i57 = add nuw nsw i64 %indvars.iv.i52, 1
   %.not.i58 = icmp eq i64 %i.lr, 0
-  br i1 %.not.i58, label %._crit_edge.loopexit.i59.a, label %.lr.ph.i51, !llvm.loop !3
+  br i1 %.not.i58, label %._crit_edge.loopexit.i59, label %.lr.ph.i51, !llvm.loop !3
 
-_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit63: ; preds = %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit.thread, %._crit_edge.loopexit.i59.a
-  %.sroa.speculated.i48150 = phi float [ %.sroa.speculated.i48149, %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit.thread ], [ %.sroa.speculated.i48, %._crit_edge.loopexit.i59.a ]
-  %.09.lcssa.i61 = phi i32 [ %i.km, %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit.thread ], [ %5, %._crit_edge.loopexit.i59.a ]
+_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit63: ; preds = %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit.thread, %._crit_edge.loopexit.i59
+  %.sroa.speculated.i48150 = phi float [ %.sroa.speculated.i48149, %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit.thread ], [ %.sroa.speculated.i48, %._crit_edge.loopexit.i59 ]
+  %.09.lcssa.i61 = phi i32 [ %i.km, %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit.thread ], [ %5, %._crit_edge.loopexit.i59 ]
   %i.ls = uitofp i32 %.09.lcssa.i61 to float
   %i.lt = fmul nnan float %i.ls, f0x2F800000
   br label %_ZN4pbrt11SobolSampleINS_12NoRandomizerEEEfliT_.exit34
@@ -1586,9 +1592,9 @@ _ZN4pbrt11SobolSampleINS_13OwenScramblerEEEfliT_.exit125: ; preds = %bb.w
   %i.qr = fmul nnan float %i.qq, f0x2F800000
   br label %_ZN4pbrt11SobolSampleINS_12NoRandomizerEEEfliT_.exit34
 
-_ZN4pbrt11SobolSampleINS_12NoRandomizerEEEfliT_.exit34: ; preds = %._crit_edge.loopexit.i30.a, %bb.c, %_ZN4pbrt11SobolSampleINS_13OwenScramblerEEEfliT_.exit125, %_ZN4pbrt11SobolSampleINS_17FastOwenScramblerEEEfliT_.exit92, %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit63
-  %.sink161 = phi float [ %i.qr, %_ZN4pbrt11SobolSampleINS_13OwenScramblerEEEfliT_.exit125 ], [ %i.ng, %_ZN4pbrt11SobolSampleINS_17FastOwenScramblerEEEfliT_.exit92 ], [ %i.lt, %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit63 ], [ 0.000000e+00, %bb.c ], [ %4, %._crit_edge.loopexit.i30.a ] ; 2 uses
-  %.sroa.speculated.i105.sink = phi float [ %.sroa.speculated.i105, %_ZN4pbrt11SobolSampleINS_13OwenScramblerEEEfliT_.exit125 ], [ %.sroa.speculated.i77, %_ZN4pbrt11SobolSampleINS_17FastOwenScramblerEEEfliT_.exit92 ], [ %.sroa.speculated.i48150, %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit63 ], [ 0.000000e+00, %bb.c ], [ %.sroa.speculated.i, %._crit_edge.loopexit.i30.a ]
+_ZN4pbrt11SobolSampleINS_12NoRandomizerEEEfliT_.exit34: ; preds = %._crit_edge.loopexit.i30, %bb.c, %_ZN4pbrt11SobolSampleINS_13OwenScramblerEEEfliT_.exit125, %_ZN4pbrt11SobolSampleINS_17FastOwenScramblerEEEfliT_.exit92, %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit63
+  %.sink161 = phi float [ %i.qr, %_ZN4pbrt11SobolSampleINS_13OwenScramblerEEEfliT_.exit125 ], [ %i.ng, %_ZN4pbrt11SobolSampleINS_17FastOwenScramblerEEEfliT_.exit92 ], [ %i.lt, %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit63 ], [ 0.000000e+00, %bb.c ], [ %4, %._crit_edge.loopexit.i30 ] ; 2 uses
+  %.sroa.speculated.i105.sink = phi float [ %.sroa.speculated.i105, %_ZN4pbrt11SobolSampleINS_13OwenScramblerEEEfliT_.exit125 ], [ %.sroa.speculated.i77, %_ZN4pbrt11SobolSampleINS_17FastOwenScramblerEEEfliT_.exit92 ], [ %.sroa.speculated.i48150, %_ZN4pbrt11SobolSampleINS_22BinaryPermuteScramblerEEEfliT_.exit63 ], [ 0.000000e+00, %bb.c ], [ %.sroa.speculated.i, %._crit_edge.loopexit.i30 ]
   %i.qs = fcmp ogt float %.sink161, f0x3F7FFFFF
   %.sroa.speculated.i124 = select i1 %i.qs, float f0x3F7FFFFF, float %.sink161
   %.sroa.0131.0.vec.insert138 = insertelement <2 x float> poison, float %.sroa.speculated.i105.sink, i64 0

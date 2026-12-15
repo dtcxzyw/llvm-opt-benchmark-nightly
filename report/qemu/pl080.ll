@@ -204,7 +204,6 @@ bb.z:                                             ; preds = %bb.y
   br label %.thread
 
 bb.aa:                                            ; preds = %bb.x
-  %1 = call i32 @llvm.umax.i32(i32 %i.by, i32 %i.cb)
   %i.cn = zext nneg i32 %i.by to i64              ; 3 uses
   %i.co = zext nneg i32 %i.cb to i64              ; 3 uses
   br label %address_space_read.exit
@@ -229,10 +228,14 @@ bb.ab:                                            ; preds = %address_space_read.
 bb.ac:                                            ; preds = %address_space_read.exit, %bb.ab
   %indvars.iv.next272 = add nuw nsw i64 %indvars.iv271, %i.cn ; 2 uses
   %i.cx = icmp samesign ult i64 %indvars.iv.next272, %i.co
-  br i1 %i.cx, label %address_space_read.exit, label %.preheader, !llvm.loop !11
+  br i1 %i.cx, label %address_space_read.exit, label %.preheader.preheader, !llvm.loop !11
 
-.preheader:                                       ; preds = %bb.ac, %bb.ae
-  %indvars.iv274 = phi i64 [ %indvars.iv.next275, %bb.ae ], [ 0, %bb.ac ] ; 2 uses
+.preheader.preheader:                             ; preds = %bb.ac
+  %1 = call i32 @llvm.umax.i32(i32 %i.by, i32 %i.cb)
+  br label %.preheader
+
+.preheader:                                       ; preds = %.preheader.preheader, %bb.ae
+  %indvars.iv274 = phi i64 [ %indvars.iv.next275, %bb.ae ], [ 0, %.preheader.preheader ] ; 2 uses
   %i.cy = load i32, ptr %i.aq, align 4
   %i.cz = zext i32 %i.cy to i64
   %i.da = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv274

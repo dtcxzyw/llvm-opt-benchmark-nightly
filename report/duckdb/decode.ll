@@ -205,10 +205,6 @@ bb.cp:                                            ; preds = %bb.co
   %i.ur = load i64, ptr %i.ar, align 8, !tbaa !118 ; 2 uses
   %i.us = load i64, ptr %i.as, align 8, !tbaa !184 ; 5 uses
   %i.ut = load i16, ptr %i.br, align 2, !tbaa !194
-  %6 = zext i16 %i.ut to i64                      ; 2 uses
-  %7 = trunc i64 %i.ur to i32                     ; 4 uses
-  %8 = shl nuw i32 1, %7
-  %9 = zext i32 %8 to i64                         ; 5 uses
   %.not.i454 = icmp eq i64 %i.us, 0
   br i1 %.not.i454, label %.preheader.i457, label %.lr.ph.i455.preheader
 
@@ -248,6 +244,10 @@ bb.cp:                                            ; preds = %bb.co
 
 .preheader.i457:                                  ; preds = %.preheader.i457.loopexit.unr-lcssa, %.lr.ph.i455.epil, %bb.cp
   %.0.lcssa.i = phi i64 [ 16, %bb.cp ], [ %i.vs, %.preheader.i457.loopexit.unr-lcssa ], [ %i.uy, %.lr.ph.i455.epil ] ; 2 uses
+  %6 = zext i16 %i.ut to i64                      ; 2 uses
+  %7 = trunc i64 %i.ur to i32                     ; 4 uses
+  %8 = shl nuw i32 1, %7
+  %9 = zext i32 %8 to i64                         ; 5 uses
   %i.uz = icmp ult i64 %.0.lcssa.i, %6
   br i1 %i.uz, label %.lr.ph44.i, label %_ZN13duckdb_brotliL20CalculateDistanceLutEPNS_24BrotliDecoderStateStructE.exit
 
@@ -324,7 +324,6 @@ vector.memcheck:                                  ; preds = %bb.cq
   br i1 %found.conflict, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %10 = add i64 %.143.i, %n.vec
   %broadcast.splatinsert = insertelement <2 x i8> poison, i8 %i.vx, i64 0
   %broadcast.splat = shufflevector <2 x i8> %broadcast.splatinsert, <2 x i8> poison, <2 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert738 = insertelement <2 x i64> poison, i64 %i.vy, i64 0
@@ -349,7 +348,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %vec.ind.next = add nuw <2 x i64> %vec.ind, splat (i64 4)
   %i.wk = icmp eq i64 %index.next, %n.vec
-  br i1 %i.wk, label %middle.block, label %vector.body, !llvm.loop !179
+  br i1 %i.wk, label %middle.block.loopexit745, label %vector.body, !llvm.loop !179
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
   %.240.i = phi i64 [ %i.wt, %scalar.ph ], [ %.143.i, %scalar.ph.preheader ] ; 4 uses
@@ -388,8 +387,12 @@ scalar.ph.epil.preheader:                         ; preds = %middle.block.loopex
   %i.wy = add i64 %.240.i.epil.init, 1
   br label %middle.block
 
-middle.block:                                     ; preds = %vector.body, %scalar.ph.epil.preheader, %middle.block.loopexit.unr-lcssa
-  %.lcssa715 = phi i64 [ %i.wy, %scalar.ph.epil.preheader ], [ %i.wt, %middle.block.loopexit.unr-lcssa ], [ %10, %vector.body ] ; 2 uses
+middle.block.loopexit745:                         ; preds = %vector.body
+  %10 = add i64 %.143.i, %n.vec
+  br label %middle.block
+
+middle.block:                                     ; preds = %scalar.ph.epil.preheader, %middle.block.loopexit.unr-lcssa, %middle.block.loopexit745
+  %.lcssa715 = phi i64 [ %10, %middle.block.loopexit745 ], [ %i.wt, %middle.block.loopexit.unr-lcssa ], [ %i.wy, %scalar.ph.epil.preheader ] ; 2 uses
   %i.wz = add i64 %.03441.i, %.03342.i
   %i.xa = xor i64 %.03342.i, 1
   %i.xb = icmp ult i64 %.lcssa715, %6
@@ -792,10 +795,6 @@ bb.a:
 
 vector.ph:                                        ; preds = %bb.a
   %n.vec = and i64 %i.e, -8                       ; 4 uses
-  %3 = or disjoint i64 %n.vec, 1
-  %4 = trunc i64 %n.vec to i32
-  %5 = mul i32 %4, 67372036
-  %6 = add i32 %5, 50462976
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -814,6 +813,10 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.k, label %middle.block, label %vector.body, !llvm.loop !250
 
 middle.block:                                     ; preds = %vector.body
+  %3 = or disjoint i64 %n.vec, 1
+  %4 = trunc i64 %n.vec to i32
+  %5 = mul i32 %4, 67372036
+  %6 = add i32 %5, 50462976
   %cmp.n = icmp eq i64 %i.e, %n.vec
   br i1 %cmp.n, label %.preheader, label %scalar.ph.preheader
 
@@ -855,22 +858,22 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.new
   %i.s = zext i8 %i.r to i64                      ; 3 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.s
   %i.u = load i8, ptr %i.t, align 1, !tbaa !92    ; 2 uses
+  %7 = or i64 %.03539, %i.s
   store i8 %i.u, ptr %i.q, align 1, !tbaa !92
   store i8 %i.u, ptr %i.o, align 1, !tbaa !92
   %i.v = add nuw nsw i64 %i.s, 1
   tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.c, ptr noundef nonnull align 1 dereferenceable(1) %i.o, i64 range(i64 0, 257) %i.v, i1 false), !tbaa !92
-  %7 = or i64 %.03539, %i.s
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 %.138
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 1 ; 2 uses
   %i.y = load i8, ptr %i.x, align 1, !tbaa !92
   %i.z = zext i8 %i.y to i64                      ; 3 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.z
   %i.ab = load i8, ptr %i.aa, align 1, !tbaa !92  ; 2 uses
+  %8 = or i64 %7, %i.z                            ; 3 uses
   store i8 %i.ab, ptr %i.x, align 1, !tbaa !92
   store i8 %i.ab, ptr %i.o, align 1, !tbaa !92
   %i.ac = add nuw nsw i64 %i.z, 1
   tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.c, ptr noundef nonnull align 1 dereferenceable(1) %i.o, i64 range(i64 0, 257) %i.ac, i1 false), !tbaa !92
-  %8 = or i64 %7, %i.z                            ; 3 uses
   %i.ad = add nuw i64 %.138, 2                    ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
@@ -890,11 +893,11 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.new
   %i.ag = zext i8 %i.af to i64                    ; 3 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.ag
   %i.ai = load i8, ptr %i.ah, align 1, !tbaa !92  ; 2 uses
+  %9 = or i64 %.03539.epil.init, %i.ag
   store i8 %i.ai, ptr %i.ae, align 1, !tbaa !92
   store i8 %i.ai, ptr %i.o, align 1, !tbaa !92
   %i.aj = add nuw nsw i64 %i.ag, 1
   tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.c, ptr noundef nonnull align 1 dereferenceable(1) %i.o, i64 range(i64 0, 257) %i.aj, i1 false), !tbaa !92
-  %9 = or i64 %.03539.epil.init, %i.ag
   br label %._crit_edge.loopexit
 
 ._crit_edge.loopexit:                             ; preds = %._crit_edge.loopexit.unr-lcssa, %.epil.preheader

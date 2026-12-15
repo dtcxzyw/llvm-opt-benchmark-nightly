@@ -205,8 +205,12 @@ _ZN2cv10AutoBufferIfLm264EEC2Em.exit209.i:        ; preds = %.noexc.i, %_ZN2cv10
   %min.iters.check667 = icmp ult i32 %i.jp, 4
   br i1 %min.iters.check667, label %.lr.ph135.i.i.preheader, label %vector.memcheck668
 
-.lr.ph135.i.i.preheader:                          ; preds = %vector.body689, %vector.memcheck668, %.lr.ph135.preheader.i.i
-  %indvars.iv165.i.i.ph = phi i64 [ %i.kp, %vector.memcheck668 ], [ %i.kp, %.lr.ph135.preheader.i.i ], [ %52, %vector.body689 ]
+.lr.ph135.i.i.preheader.loopexit:                 ; preds = %vector.body689
+  %52 = add nsw i64 %n.vec681, %i.kp
+  br label %.lr.ph135.i.i.preheader
+
+.lr.ph135.i.i.preheader:                          ; preds = %.lr.ph135.i.i.preheader.loopexit, %vector.memcheck668, %.lr.ph135.preheader.i.i
+  %indvars.iv165.i.i.ph = phi i64 [ %i.kp, %vector.memcheck668 ], [ %i.kp, %.lr.ph135.preheader.i.i ], [ %52, %.lr.ph135.i.i.preheader.loopexit ]
   br label %.lr.ph135.i.i
 
 vector.memcheck668:                               ; preds = %.lr.ph135.preheader.i.i
@@ -240,7 +244,6 @@ vector.memcheck668:                               ; preds = %.lr.ph135.preheader
 
 vector.ph680:                                     ; preds = %vector.memcheck668
   %n.vec681 = and i64 %i.ks, 2147483644           ; 2 uses
-  %52 = add nsw i64 %n.vec681, %i.kp
   %broadcast.splatinsert682 = insertelement <4 x double> poison, double %i.kr, i64 0
   %broadcast.splat683 = shufflevector <4 x double> %broadcast.splatinsert682, <4 x double> poison, <4 x i32> zeroinitializer
   %broadcast.splatinsert684 = insertelement <4 x i64> poison, i64 %i.kp, i64 0
@@ -276,7 +279,7 @@ vector.body689:                                   ; preds = %vector.body689, %ve
   %vec.ind.next = add nsw <4 x i64> %vec.ind, splat (i64 4)
   %vec.ind.next694 = add <4 x i32> %vec.ind691, splat (i32 4)
   %i.lv = icmp eq i64 %index.next693, %n.vec681
-  br i1 %i.lv, label %.lr.ph135.i.i.preheader, label %vector.body689, !llvm.loop !99
+  br i1 %i.lv, label %.lr.ph135.i.i.preheader.loopexit, label %vector.body689, !llvm.loop !99
 
 bb.ch:                                            ; preds = %bb.ch, %.lr.ph.i.i
   %indvars.iv.i.i = phi i64 [ %i.kp, %.lr.ph.i.i ], [ %indvars.iv.next.i.i, %bb.ch ] ; 3 uses

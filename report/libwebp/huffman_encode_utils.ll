@@ -141,9 +141,17 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %min.iters.check108 = icmp samesign ult i32 %i.au, 16
   br i1 %min.iters.check108, label %.lr.ph.preheader119, label %vector.ph109
 
-.lr.ph.preheader119:                              ; preds = %vector.body111, %.lr.ph.preheader
-  %.12734.i43.ph = phi ptr [ %.026.i, %.lr.ph.preheader ], [ %4, %vector.body111 ]
-  %.135.i42.ph = phi i32 [ %.025.i, %.lr.ph.preheader ], [ %7, %vector.body111 ]
+.lr.ph.preheader119.loopexit:                     ; preds = %vector.body111
+  %3 = shl nsw i64 %n.vec110, 1
+  %4 = getelementptr i8, ptr %.026.i, i64 %3
+  %5 = trunc i64 %n.vec110 to i32
+  %6 = mul i32 %5, -6
+  %7 = add i32 %.025.i, %6
+  br label %.lr.ph.preheader119
+
+.lr.ph.preheader119:                              ; preds = %.lr.ph.preheader119.loopexit, %.lr.ph.preheader
+  %.12734.i43.ph = phi ptr [ %.026.i, %.lr.ph.preheader ], [ %4, %.lr.ph.preheader119.loopexit ]
+  %.135.i42.ph = phi i32 [ %.025.i, %.lr.ph.preheader ], [ %7, %.lr.ph.preheader119.loopexit ]
   br label %.lr.ph
 
 vector.ph109:                                     ; preds = %.lr.ph.preheader
@@ -153,11 +161,6 @@ vector.ph109:                                     ; preds = %.lr.ph.preheader
   %i.ax = icmp eq i64 %i.aw, 0
   %i.ay = select i1 %i.ax, i64 16, i64 %i.aw
   %n.vec110 = sub nsw i64 %i.av, %i.ay            ; 3 uses
-  %3 = shl nsw i64 %n.vec110, 1
-  %4 = getelementptr i8, ptr %.026.i, i64 %3
-  %5 = trunc i64 %n.vec110 to i32
-  %6 = mul i32 %5, -6
-  %7 = add i32 %.025.i, %6
   br label %vector.body111
 
 vector.body111:                                   ; preds = %vector.body111, %vector.ph109
@@ -170,7 +173,7 @@ vector.body111:                                   ; preds = %vector.body111, %ve
   store <16 x i8> <i8 16, i8 3, i8 16, i8 3, i8 16, i8 3, i8 16, i8 3, i8 16, i8 3, i8 16, i8 3, i8 16, i8 3, i8 16, i8 3>, ptr %next.gep114, align 1, !tbaa !14
   %index.next115 = add nuw i64 %index112, 16      ; 2 uses
   %i.bb = icmp eq i64 %index.next115, %n.vec110
-  br i1 %i.bb, label %.lr.ph.preheader119, label %vector.body111, !llvm.loop !24
+  br i1 %i.bb, label %.lr.ph.preheader119.loopexit, label %vector.body111, !llvm.loop !24
 
 iter.check:                                       ; preds = %.lr.ph.i35, %.lr.ph.i35.preheader
   %.135.i.lcssa = phi i32 [ %.025.i, %.lr.ph.i35.preheader ], [ %i.bu, %.lr.ph.i35 ] ; 2 uses
@@ -186,11 +189,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
   br i1 %min.iters.check96, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %8 = and i64 %i.be, 12
   %n.vec = and i64 %i.be, 8589934576              ; 5 uses
-  %9 = trunc i64 %n.vec to i32
-  %10 = shl nuw nsw i64 %n.vec, 1
-  %11 = getelementptr i8, ptr %.12734.i.lcssa, i64 %10 ; 2 uses
   %broadcast.splatinsert = insertelement <8 x i8> poison, i8 %i.h, i64 0
   %interleaved.vec = shufflevector <8 x i8> %broadcast.splatinsert, <8 x i8> zeroinitializer, <16 x i32> <i32 0, i32 8, i32 0, i32 9, i32 0, i32 10, i32 0, i32 11, i32 0, i32 12, i32 0, i32 13, i32 0, i32 14, i32 0, i32 15> ; 2 uses
   br label %vector.body
@@ -208,6 +207,10 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.bh, label %middle.block, label %vector.body, !llvm.loop !25
 
 middle.block:                                     ; preds = %vector.body
+  %8 = and i64 %i.be, 12
+  %9 = trunc i64 %n.vec to i32
+  %10 = shl nuw nsw i64 %n.vec, 1
+  %11 = getelementptr i8, ptr %.12734.i.lcssa, i64 %10 ; 2 uses
   %cmp.n = icmp eq i64 %i.be, %n.vec
   br i1 %cmp.n, label %CodeRepeatedZeros.exit, label %vec.epilog.iter.check
 
@@ -218,9 +221,6 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec99 = and i64 %i.be, 8589934588            ; 4 uses
-  %12 = trunc i64 %n.vec99 to i32
-  %13 = shl nuw nsw i64 %n.vec99, 1
-  %14 = getelementptr i8, ptr %.12734.i.lcssa, i64 %13 ; 2 uses
   %broadcast.splatinsert100 = insertelement <4 x i8> poison, i8 %i.h, i64 0
   %interleaved.vec104 = shufflevector <4 x i8> %broadcast.splatinsert100, <4 x i8> zeroinitializer, <8 x i32> <i32 0, i32 4, i32 0, i32 5, i32 0, i32 6, i32 0, i32 7>
   br label %vec.epilog.vector.body
@@ -235,6 +235,9 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.bj, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !26
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %12 = trunc i64 %n.vec99 to i32
+  %13 = shl nuw nsw i64 %n.vec99, 1
+  %14 = getelementptr i8, ptr %.12734.i.lcssa, i64 %13 ; 2 uses
   %cmp.n106 = icmp eq i64 %i.be, %n.vec99
   br i1 %cmp.n106, label %CodeRepeatedZeros.exit, label %vec.epilog.scalar.ph.preheader
 

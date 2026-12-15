@@ -202,14 +202,18 @@ bb.dh:                                            ; preds = %bb.df, %bb.dg
 
 list_length.exit:                                 ; preds = %bb.dh
   %i.tm = getelementptr inbounds nuw i8, ptr %i.tl, i64 4
-  %i.tn = load i32, ptr %i.tm, align 4            ; 2 uses
-  %15 = zext i32 %i.tn to i64                     ; 2 uses
+  %i.tn = load i32, ptr %i.tm, align 4            ; 3 uses
   %i.to = icmp sgt i32 %i.tn, 0
-  br i1 %i.to, label %.lr.ph723, label %.critedge547
+  br i1 %i.to, label %.lr.ph723, label %list_length.exit..critedge547_crit_edge
+
+list_length.exit..critedge547_crit_edge:          ; preds = %list_length.exit
+  %.pre820 = zext i32 %i.tn to i64
+  br label %.critedge547
 
 .lr.ph723:                                        ; preds = %list_length.exit
   %i.tp = getelementptr inbounds nuw i8, ptr %i.tl, i64 16
   %i.tq = load ptr, ptr %i.tp, align 8
+  %wide.trip.count791 = zext nneg i32 %i.tn to i64 ; 2 uses
   br label %bb.di
 
 bb.di:                                            ; preds = %.lr.ph723, %bb.dm
@@ -230,8 +234,9 @@ bb.di:                                            ; preds = %.lr.ph723, %bb.dm
   %i.ua = sext i32 %i.tz to i64
   br label %.critedge547
 
-.critedge547:                                     ; preds = %.critedge547.loopexit, %list_length.exit
-  %.0411.lcssa = phi i64 [ 1, %list_length.exit ], [ %i.ua, %.critedge547.loopexit ]
+.critedge547:                                     ; preds = %list_length.exit..critedge547_crit_edge, %.critedge547.loopexit
+  %.pre-phi = phi i64 [ %.pre820, %list_length.exit..critedge547_crit_edge ], [ %wide.trip.count791, %.critedge547.loopexit ]
+  %.0411.lcssa = phi i64 [ 1, %list_length.exit..critedge547_crit_edge ], [ %i.ua, %.critedge547.loopexit ]
   %i.ub = call ptr @palloc(i64 noundef %.0411.lcssa) #14 ; 4 uses
   store i8 0, ptr %i.ub, align 1
   %i.uc = load ptr, ptr %i.tk, align 8            ; 3 uses
@@ -265,7 +270,7 @@ bb.dl:                                            ; preds = %bb.dj, %bb.dk
 
 bb.dm:                                            ; preds = %bb.dj
   %indvars.iv.next789 = add nuw nsw i64 %indvars.iv788, 1 ; 2 uses
-  %exitcond792.not = icmp eq i64 %indvars.iv.next789, %15
+  %exitcond792.not = icmp eq i64 %indvars.iv.next789, %wide.trip.count791
   br i1 %exitcond792.not, label %.critedge547.loopexit, label %bb.di, !llvm.loop !19
 
 .lr.ph728:                                        ; preds = %.lr.ph725, %bb.dq
@@ -280,7 +285,7 @@ bb.dm:                                            ; preds = %bb.dj
   br label %bb.dn
 
 .critedge549:                                     ; preds = %bb.dq, %.lr.ph725, %.critedge547
-  %sext575 = shl i64 %15, 48
+  %sext575 = shl i64 %.pre-phi, 48
   %i.ur = ashr exact i64 %sext575, 48
   %i.us = getelementptr inbounds nuw i8, ptr %i.a, i64 104
   store i64 %i.ur, ptr %i.us, align 8

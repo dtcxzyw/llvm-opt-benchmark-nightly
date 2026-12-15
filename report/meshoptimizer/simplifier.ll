@@ -205,7 +205,6 @@ bb.j:                                             ; preds = %.noexc437
   store ptr %i.eq, ptr %i.es, align 8, !tbaa !27
   %i.et = getelementptr inbounds nuw i8, ptr %17, i64 8
   store ptr %i.eq, ptr %i.et, align 8, !tbaa !37
-  %18 = udiv i64 %2, 3
   %i.eu = getelementptr inbounds nuw i8, ptr %i.ej, i64 4 ; 14 uses
   %i.ev = shl i64 %.0706, 2                       ; 4 uses
   tail call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.eu, i8 0, i64 %i.ev, i1 false)
@@ -287,6 +286,7 @@ bb.j:                                             ; preds = %.noexc437
   br i1 %epil.iter1275.cmp.not, label %.preheader80.i, label %.lr.ph.split.us.i.epil, !llvm.loop !67
 
 .preheader80.i:                                   ; preds = %.preheader80.i.loopexit.unr-lcssa, %.lr.ph.split.us.i.epil, %bb.j
+  %18 = udiv i64 %2, 3
   %.not88.i = icmp eq i64 %.0706, 0               ; 8 uses
   br i1 %.not88.i, label %.preheader.i, label %.lr.ph84.i.preheader
 
@@ -689,7 +689,7 @@ bb.bv:                                            ; preds = %_ZN7meshoptL17resca
   %i.adn = getelementptr inbounds nuw [8 x i8], ptr %16, i64 %i.adg
   store ptr %i.adl, ptr %i.adn, align 8, !tbaa !27
   call void @llvm.memset.p0.i64(ptr align 4 %i.adl, i8 0, i64 %i.adj, i1 false)
-  %.not403 = icmp eq i64 %.0330, 0                ; 7 uses
+  %.not403 = icmp eq i64 %.0330, 0                ; 8 uses
   br i1 %.not403, label %bb.cb, label %bb.bw
 
 bb.bw:                                            ; preds = %bb.bv
@@ -1092,7 +1092,7 @@ bb.dd:                                            ; preds = %bb.dc
 
 .preheader.i506.preheader:                        ; preds = %.preheader.i506.preheader.preheader, %_ZN7meshoptL15pruneComponentsEPjmPKjPKfmfRf.exit
   %.0339784 = phi i64 [ %.3, %_ZN7meshoptL15pruneComponentsEPjmPKjPKfmfRf.exit ], [ %2, %.preheader.i506.preheader.preheader ] ; 6 uses
-  %.0684783 = phi float [ %21, %_ZN7meshoptL15pruneComponentsEPjmPKjPKfmfRf.exit ], [ 0.000000e+00, %.preheader.i506.preheader.preheader ] ; 2 uses
+  %.0684783 = phi float [ %.6690.lcssa.sink, %_ZN7meshoptL15pruneComponentsEPjmPKjPKfmfRf.exit ], [ 0.000000e+00, %.preheader.i506.preheader.preheader ] ; 2 uses
   %.0692782 = phi float [ %.8, %_ZN7meshoptL15pruneComponentsEPjmPKjPKfmfRf.exit ], [ 0.000000e+00, %.preheader.i506.preheader.preheader ] ; 2 uses
   %.2702781 = phi float [ %.3703, %_ZN7meshoptL15pruneComponentsEPjmPKjPKfmfRf.exit ], [ %.1701, %.preheader.i506.preheader.preheader ] ; 4 uses
   call fastcc void @_ZN7meshoptL19updateEdgeAdjacencyERNS_13EdgeAdjacencyEPKjmmS3_(ptr noundef nonnull align 8 dereferenceable(16) %17, ptr noundef %0, i64 noundef %.0339784, i64 noundef %.0706, ptr noundef %i.iu)
@@ -1495,8 +1495,6 @@ _ZN7meshoptL17sortEdgeCollapsesEPjPKNS_8CollapseEm.exit.unr-lcssa: ; preds = %.p
 
 _ZN7meshoptL17sortEdgeCollapsesEPjPKNS_8CollapseEm.exit: ; preds = %_ZN7meshoptL17sortEdgeCollapsesEPjPKNS_8CollapseEm.exit.unr-lcssa, %.preheader.i526.epil.preheader
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
-  %19 = sub nuw i64 %.0339784, %11                ; 2 uses
-  %20 = udiv i64 %19, 3                           ; 2 uses
   br i1 %.not88.i, label %._crit_edge, label %.lr.ph780.preheader
 
 .lr.ph780.preheader:                              ; preds = %_ZN7meshoptL17sortEdgeCollapsesEPjPKNS_8CollapseEm.exit
@@ -1523,6 +1521,8 @@ middle.block1208:                                 ; preds = %vector.body1205
   br label %.lr.ph780
 
 ._crit_edge:                                      ; preds = %.lr.ph780, %middle.block1208, %_ZN7meshoptL17sortEdgeCollapsesEPjPKNS_8CollapseEm.exit
+  %19 = sub nuw i64 %.0339784, %11                ; 2 uses
+  %20 = udiv i64 %19, 3                           ; 2 uses
   call void @llvm.memset.p0.i64(ptr align 1 %i.bel, i8 0, i64 %.0706, i1 false)
   %i.cha = lshr i64 %20, 1
   %i.chb = udiv i64 %19, 18
@@ -1826,13 +1826,17 @@ bb.ft:                                            ; preds = %.loopexit.i536, %_Z
   br i1 %exitcond889.not, label %._crit_edge, label %.lr.ph780, !llvm.loop !113
 
 _ZN7meshoptL20performEdgeCollapsesEPjPhPKNS_8CollapseEmPKjS6_S6_PKhS6_S6_PKNS_7Vector3ERKNS_13EdgeAdjacencyEmfRf.exit: ; preds = %bb.ft, %bb.fg, %bb.fc
-  %.8 = phi float [ %.6698, %bb.fg ], [ %.7699, %bb.ft ], [ %.6698, %bb.fc ] ; 4 uses
+  %.8 = phi float [ %.6698, %bb.fg ], [ %.7699, %bb.ft ], [ %.6698, %bb.fc ] ; 5 uses
   %.0.lcssa.i528 = phi i64 [ %.0128.i, %bb.fg ], [ %.3.ph.i, %bb.ft ], [ %.0128.i, %bb.fc ]
   %i.cnu = icmp eq i64 %.0.lcssa.i528, 0
   br i1 %i.cnu, label %_ZN7meshoptL15pruneComponentsEPjmPKjPKfmfRf.exit.thread, label %bb.fu
 
 bb.fu:                                            ; preds = %_ZN7meshoptL20performEdgeCollapsesEPjPhPKNS_8CollapseEmPKjS6_S6_PKhS6_S6_PKNS_7Vector3ERKNS_13EdgeAdjacencyEmfRf.exit
-  br i1 %.not88.i, label %_ZN7meshoptL14remapEdgeLoopsEPjmPKj.exit563, label %.lr.ph.i543
+  br i1 %.not88.i, label %_ZN7meshoptL14remapEdgeLoopsEPjmPKj.exit.thread, label %.lr.ph.i543
+
+_ZN7meshoptL14remapEdgeLoopsEPjmPKj.exit.thread:  ; preds = %bb.fu
+  %21 = select i1 %.not403, float %.8, float %.0684783
+  br label %_ZN7meshoptL14remapEdgeLoopsEPjmPKj.exit563
 
 .lr.ph.i543:                                      ; preds = %bb.fu, %bb.gb
   %.5689 = phi float [ %.6690, %bb.gb ], [ %.0684783, %bb.fu ] ; 5 uses
@@ -2016,10 +2020,14 @@ bb.gb:                                            ; preds = %bb.ga, %_ZN7meshopt
   %.6690 = phi float [ %.5689, %.lr.ph.i543 ], [ %.5689, %bb.fy ], [ %..i550, %bb.ga ], [ %.5689, %_ZN7meshoptL10quadricAddEPNS_11QuadricGradEPKS0_m.exit.i547 ] ; 2 uses
   %i.csp = add nuw i64 %.053.i, 1                 ; 2 uses
   %exitcond.not.i548 = icmp eq i64 %i.csp, %.0706
-  br i1 %exitcond.not.i548, label %.lr.ph.i551, label %.lr.ph.i543, !llvm.loop !114
+  br i1 %exitcond.not.i548, label %_ZN7meshoptL14updateQuadricsEPKjmPNS_7QuadricEPNS_11QuadricGradES3_S5_mPKNS_7Vector3ES1_Rf.exit, label %.lr.ph.i543, !llvm.loop !114
 
-.lr.ph.i551:                                      ; preds = %bb.gb, %bb.gg
-  %.023.i = phi i64 [ %i.ctc, %bb.gg ], [ 0, %bb.gb ] ; 3 uses
+_ZN7meshoptL14updateQuadricsEPKjmPNS_7QuadricEPNS_11QuadricGradES3_S5_mPKNS_7Vector3ES1_Rf.exit: ; preds = %bb.gb
+  %22 = select i1 %.not403, float %.8, float %.6690
+  br label %.lr.ph.i551
+
+.lr.ph.i551:                                      ; preds = %_ZN7meshoptL14updateQuadricsEPKjmPNS_7QuadricEPNS_11QuadricGradES3_S5_mPKNS_7Vector3ES1_Rf.exit, %bb.gg
+  %.023.i = phi i64 [ %i.ctc, %bb.gg ], [ 0, %_ZN7meshoptL14updateQuadricsEPKjmPNS_7QuadricEPNS_11QuadricGradES3_S5_mPKNS_7Vector3ES1_Rf.exit ] ; 3 uses
   %i.csq = getelementptr inbounds nuw [4 x i8], ptr %i.jh, i64 %.023.i ; 2 uses
   %i.csr = load i32, ptr %i.csq, align 4, !tbaa !28 ; 2 uses
   %.not.i552 = icmp eq i32 %i.csr, -1
@@ -2092,9 +2100,8 @@ bb.gl:                                            ; preds = %bb.gk, %.lr.ph.i556
   %exitcond.not.i560 = icmp eq i64 %i.ctp, %.0706
   br i1 %exitcond.not.i560, label %_ZN7meshoptL14remapEdgeLoopsEPjmPKj.exit563, label %.lr.ph.i556, !llvm.loop !115
 
-_ZN7meshoptL14remapEdgeLoopsEPjmPKj.exit563:      ; preds = %bb.gl, %bb.fu
-  %.6690.lcssa.sink = phi float [ %.0684783, %bb.fu ], [ %.6690, %bb.gl ]
-  %21 = select i1 %.not403, float %.8, float %.6690.lcssa.sink ; 3 uses
+_ZN7meshoptL14remapEdgeLoopsEPjmPKj.exit563:      ; preds = %bb.gl, %_ZN7meshoptL14remapEdgeLoopsEPjmPKj.exit.thread
+  %.6690.lcssa.sink = phi float [ %21, %_ZN7meshoptL14remapEdgeLoopsEPjmPKj.exit.thread ], [ %22, %bb.gl ] ; 3 uses
   br label %.lr.ph.i564
 
 .lr.ph.i564:                                      ; preds = %_ZN7meshoptL14remapEdgeLoopsEPjmPKj.exit563, %bb.gn
@@ -2150,7 +2157,7 @@ bb.gn:                                            ; preds = %bb.gm, %.lr.ph.i564
 _ZN7meshoptL16remapIndexBufferEPjmPKjS2_.exit:    ; preds = %bb.gn
   %i.cuv = icmp ugt i64 %.1.i566, %11
   %or.cond428 = and i1 %.not405, %i.cuv
-  %i.cuw = fcmp ole float %.2702781, %21
+  %i.cuw = fcmp ole float %.2702781, %.6690.lcssa.sink
   %or.cond720.not = select i1 %or.cond428, i1 %i.cuw, i1 false
   br i1 %or.cond720.not, label %.lr.ph.i569, label %_ZN7meshoptL15pruneComponentsEPjmPKjPKfmfRf.exit
 
@@ -2166,7 +2173,7 @@ _ZN7meshoptL16remapIndexBufferEPjmPKjS2_.exit:    ; preds = %bb.gn
   %i.cvc = zext i32 %i.cvb to i64
   %i.cvd = getelementptr inbounds nuw [4 x i8], ptr %.0344, i64 %i.cvc
   %i.cve = load float, ptr %i.cvd, align 4, !tbaa !44 ; 3 uses
-  %i.cvf = fcmp ogt float %i.cve, %21
+  %i.cvf = fcmp ogt float %i.cve, %.6690.lcssa.sink
   br i1 %i.cvf, label %bb.go, label %bb.gp
 
 bb.go:                                            ; preds = %.lr.ph.i569
@@ -2569,7 +2576,6 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define internal fastcc void @_ZN7meshoptL19updateEdgeAdjacencyERNS_13EdgeAdjacencyEPKjmmS3_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef readonly captures(none) %1, i64 noundef %2, i64 noundef %3, ptr nofree noundef readonly captures(address_is_null) %4) unnamed_addr #3 {
 bb.a:
-  %5 = udiv i64 %2, 3
   %i.a = load ptr, ptr %0, align 8, !tbaa !36
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 17 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -2686,6 +2692,7 @@ bb.a:
   br label %.preheader80
 
 .preheader80:                                     ; preds = %.lr.ph.split.epil.preheader, %.preheader80.loopexit100.unr-lcssa, %.preheader80.loopexit.unr-lcssa, %.lr.ph.split.us.epil, %bb.a
+  %5 = udiv i64 %2, 3
   %.not88 = icmp eq i64 %3, 0
   br i1 %.not88, label %.preheader, label %.lr.ph84.preheader
 
@@ -2869,6 +2876,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 ; Function Attrs: mustprogress uwtable
 define internal fastcc void @_ZN7meshoptL18buildPositionRemapEPjS0_PKfmmPKjR17meshopt_Allocator(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(address_is_null) %1, ptr nofree noundef readonly captures(none) %2, i64 noundef %3, i64 noundef %4, ptr nofree noundef readonly captures(address_is_null) %5, ptr nofree noundef nonnull align 8 captures(none) dereferenceable(200) %6) unnamed_addr #0 {
 bb.a:
+  %7 = lshr i64 %4, 2                             ; 5 uses
   %i.a = lshr i64 %3, 2
   %i.b = add i64 %i.a, %3
   br label %bb.b
@@ -2880,7 +2888,6 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   br i1 %i.c, label %bb.b, label %_ZN7meshoptL12hashBuckets2Em.exit, !llvm.loop !0
 
 _ZN7meshoptL12hashBuckets2Em.exit:                ; preds = %bb.b
-  %7 = lshr i64 %4, 2                             ; 5 uses
   %i.e = load ptr, ptr @_ZZN17meshopt_Allocator7storageEvE1s, align 8, !tbaa !23
   %i.f = icmp ugt i64 %.0.i, 4611686018427387903
   %i.g = shl i64 %.0.i, 2                         ; 2 uses

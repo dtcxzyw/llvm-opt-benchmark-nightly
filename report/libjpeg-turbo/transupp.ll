@@ -29,12 +29,16 @@ bb.a:
   %i.k = load i16, ptr %i.j, align 2, !tbaa !23
   %i.l = and i16 %i.k, 2048
   %.not = icmp eq i16 %i.l, 0
-  br i1 %.not, label %bb.e, label %.lr.ph.i
+  br i1 %.not, label %bb.e, label %2
 
-.lr.ph.i:                                         ; preds = %bb.a, %.lr.ph.i
-  %i.m = phi i8 [ %i.s, %.lr.ph.i ], [ %i.h, %bb.a ]
-  %.015.i = phi i32 [ %i.q, %.lr.ph.i ], [ 0, %bb.a ]
-  %.01114.i = phi ptr [ %i.r, %.lr.ph.i ], [ %1, %bb.a ] ; 3 uses
+2:                                                ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  br label %.lr.ph.i
+
+.lr.ph.i:                                         ; preds = %2, %.lr.ph.i
+  %i.m = phi i8 [ %i.s, %.lr.ph.i ], [ %i.h, %2 ]
+  %.015.i = phi i32 [ %i.q, %.lr.ph.i ], [ 0, %2 ]
+  %.01114.i = phi ptr [ %i.r, %.lr.ph.i ], [ %1, %2 ] ; 3 uses
   %i.n = sext i8 %i.m to i32
   %i.o = mul i32 %.015.i, 10
   %i.p = add nsw i32 %i.n, -48
@@ -49,8 +53,7 @@ bb.a:
   br i1 %.not.i, label %bb.b, label %.lr.ph.i, !llvm.loop !113
 
 bb.b:                                             ; preds = %.lr.ph.i
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 %i.q, ptr %2, align 8, !tbaa !25
+  store i32 %i.q, ptr %3, align 8, !tbaa !25
   %i.x = load i8, ptr %i.r, align 1, !tbaa !21
   %i.y = add i8 %i.x, -70                         ; 2 uses
   %i.z = tail call i8 @llvm.fshl.i8(i8 %i.y, i8 %i.y, i8 6)
@@ -453,15 +456,16 @@ bb.p:                                             ; preds = %.lr.ph
   br label %.preheader159.us
 
 .preheader159.us:                                 ; preds = %.preheader159.us, %.preheader159.us.preheader
-  %.1130171.us = phi ptr [ %i.dd, %.preheader159.us.preheader ], [ %i.de, %.preheader159.us ] ; 64 uses
+  %.1130171.us = phi ptr [ %i.dd, %.preheader159.us.preheader ], [ %5, %.preheader159.us ] ; 64 uses
   %.0131170.us = phi ptr [ %i.dd, %.preheader159.us.preheader ], [ %.mux, %.preheader159.us ] ; 65 uses
   %.1141169.us = phi i32 [ %i.ba, %.preheader159.us.preheader ], [ %i.lu, %.preheader159.us ]
   %.0144168.us = phi i32 [ %i.ar, %.preheader159.us.preheader ], [ %.mux241, %.preheader159.us ]
-  %i.de = getelementptr inbounds i8, ptr %.1130171.us, i64 -128 ; 3 uses
+  %5 = getelementptr inbounds i8, ptr %.1130171.us, i64 -128 ; 3 uses
+  %i.de = getelementptr inbounds nuw i8, ptr %.0131170.us, i64 128
   %i.df = getelementptr inbounds nuw i8, ptr %.0131170.us, i64 2
   %i.dg = load i16, ptr %.0131170.us, align 2, !tbaa !23
   %i.dh = getelementptr inbounds i8, ptr %.1130171.us, i64 -126
-  store i16 %i.dg, ptr %i.de, align 2, !tbaa !23
+  store i16 %i.dg, ptr %5, align 2, !tbaa !23
   %i.di = getelementptr inbounds nuw i8, ptr %.0131170.us, i64 4
   %i.dj = load i16, ptr %i.df, align 2, !tbaa !23
   %i.dk = sub i16 0, %i.dj
@@ -744,14 +748,13 @@ bb.p:                                             ; preds = %.lr.ph
   %i.lr = load i16, ptr %i.lo, align 2, !tbaa !23
   %i.ls = sub i16 0, %i.lr
   store i16 %i.ls, ptr %i.lq, align 2, !tbaa !23
-  %5 = getelementptr inbounds nuw i8, ptr %.0131170.us, i64 128
   %i.lt = add i32 %.0144168.us, -1                ; 2 uses
   %i.lu = add i32 %.1141169.us, -1                ; 2 uses
   %i.lv = icmp ne i32 %i.lt, 0
   %i.lw = icmp ne i32 %i.lu, 0                    ; 2 uses
   %i.lx = select i1 %i.lv, i1 %i.lw, i1 false     ; 3 uses
   %brmerge = select i1 %i.lx, i1 true, i1 %i.lw
-  %.mux = select i1 %i.lx, ptr %5, ptr %i.de
+  %.mux = select i1 %i.lx, ptr %i.de, ptr %5
   %.mux241 = select i1 %i.lx, i32 %i.lt, i32 %i.ar
   br i1 %brmerge, label %.preheader159.us, label %.loopexit162
 
@@ -782,6 +785,7 @@ bb.q:                                             ; preds = %.loopexit162
   %.1132180.us = phi ptr [ %i.md, %.preheader.us.preheader ], [ %.mux243, %.preheader.us ] ; 64 uses
   %.3143179.us = phi i32 [ %i.ma, %.preheader.us.preheader ], [ %i.uu, %.preheader.us ]
   %.1145178.us = phi i32 [ %i.ar, %.preheader.us.preheader ], [ %.mux244, %.preheader.us ]
+  %6 = getelementptr inbounds nuw i8, ptr %.3181.us, i64 128 ; 2 uses
   %i.me = getelementptr inbounds i8, ptr %.1132180.us, i64 -128 ; 2 uses
   %i.mf = getelementptr inbounds i8, ptr %.1132180.us, i64 -126
   %i.mg = load i16, ptr %i.me, align 2, !tbaa !23
@@ -1069,7 +1073,6 @@ bb.q:                                             ; preds = %.loopexit162
   %i.ur = load i16, ptr %i.uo, align 2, !tbaa !23
   %i.us = sub i16 0, %i.ur
   store i16 %i.us, ptr %i.uq, align 2, !tbaa !23
-  %6 = getelementptr inbounds nuw i8, ptr %.3181.us, i64 128 ; 2 uses
   %i.ut = add i32 %.1145178.us, -1                ; 2 uses
   %i.uu = add i32 %.3143179.us, -1                ; 2 uses
   %i.uv = icmp ne i32 %i.ut, 0
@@ -1472,15 +1475,16 @@ bb.c:                                             ; preds = %.lr.ph.split.us.spl
   br label %.lr.ph.us.us.us
 
 .lr.ph.us.us.us:                                  ; preds = %.lr.ph.us.us.us, %.lr.ph.us.us.us.preheader
-  %.3113.us.us.us = phi ptr [ %i.ai, %.lr.ph.us.us.us.preheader ], [ %i.aj, %.lr.ph.us.us.us ] ; 64 uses
+  %.3113.us.us.us = phi ptr [ %i.ai, %.lr.ph.us.us.us.preheader ], [ %6, %.lr.ph.us.us.us ] ; 64 uses
   %.177112.us.us.us = phi ptr [ %i.ai, %.lr.ph.us.us.us.preheader ], [ %.mux, %.lr.ph.us.us.us ] ; 65 uses
   %.385111.us.us.us = phi i32 [ %i.k, %.lr.ph.us.us.us.preheader ], [ %i.iz, %.lr.ph.us.us.us ]
   %.187110.us.us.us = phi i32 [ %i.af, %.lr.ph.us.us.us.preheader ], [ %.mux207, %.lr.ph.us.us.us ]
-  %i.aj = getelementptr inbounds i8, ptr %.3113.us.us.us, i64 -128 ; 3 uses
+  %6 = getelementptr inbounds i8, ptr %.3113.us.us.us, i64 -128 ; 3 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %.177112.us.us.us, i64 128
   %i.ak = getelementptr inbounds nuw i8, ptr %.177112.us.us.us, i64 2
   %i.al = load i16, ptr %.177112.us.us.us, align 2, !tbaa !23
   %i.am = getelementptr inbounds i8, ptr %.3113.us.us.us, i64 -126
-  store i16 %i.al, ptr %i.aj, align 2, !tbaa !23
+  store i16 %i.al, ptr %6, align 2, !tbaa !23
   %i.an = getelementptr inbounds nuw i8, ptr %.177112.us.us.us, i64 4
   %i.ao = load i16, ptr %i.ak, align 2, !tbaa !23
   %i.ap = sub i16 0, %i.ao
@@ -1763,14 +1767,13 @@ bb.c:                                             ; preds = %.lr.ph.split.us.spl
   %i.iw = load i16, ptr %i.it, align 2, !tbaa !23
   %i.ix = sub i16 0, %i.iw
   store i16 %i.ix, ptr %i.iv, align 2, !tbaa !23
-  %6 = getelementptr inbounds nuw i8, ptr %.177112.us.us.us, i64 128
   %i.iy = add i32 %.187110.us.us.us, -1           ; 2 uses
   %i.iz = add i32 %.385111.us.us.us, -1           ; 2 uses
   %i.ja = icmp ne i32 %i.iy, 0
   %i.jb = icmp ne i32 %i.iz, 0                    ; 2 uses
   %i.jc = select i1 %i.ja, i1 %i.jb, i1 false     ; 3 uses
   %brmerge = select i1 %i.jc, i1 true, i1 %i.jb
-  %.mux = select i1 %i.jc, ptr %6, ptr %i.aj
+  %.mux = select i1 %i.jc, ptr %i.aj, ptr %6
   %.mux207 = select i1 %i.jc, i32 %i.iy, i32 %i.af
   br i1 %brmerge, label %.lr.ph.us.us.us, label %..loopexit95_crit_edge.us.us
 
@@ -1859,6 +1862,7 @@ bb.d:                                             ; preds = %.lr.ph.split.us.spl
   %.076102 = phi ptr [ %i.kl, %.preheader.lr.ph ], [ %.mux209, %.preheader ] ; 64 uses
   %.183101 = phi i32 [ %i.k, %.preheader.lr.ph ], [ %i.tc, %.preheader ]
   %.086100 = phi i32 [ %i.j, %.preheader.lr.ph ], [ %.mux210, %.preheader ]
+  %7 = getelementptr inbounds nuw i8, ptr %.175103, i64 128 ; 2 uses
   %i.km = getelementptr inbounds i8, ptr %.076102, i64 -128 ; 2 uses
   %i.kn = getelementptr inbounds i8, ptr %.076102, i64 -126
   %i.ko = load i16, ptr %i.km, align 2, !tbaa !23
@@ -2146,7 +2150,6 @@ bb.d:                                             ; preds = %.lr.ph.split.us.spl
   %i.sz = load i16, ptr %i.sw, align 2, !tbaa !23
   %i.ta = sub i16 0, %i.sz
   store i16 %i.ta, ptr %i.sy, align 2, !tbaa !23
-  %7 = getelementptr inbounds nuw i8, ptr %.175103, i64 128 ; 2 uses
   %i.tb = add i32 %.086100, -1                    ; 2 uses
   %i.tc = add i32 %.183101, -1                    ; 2 uses
   %i.td = icmp ne i32 %i.tb, 0

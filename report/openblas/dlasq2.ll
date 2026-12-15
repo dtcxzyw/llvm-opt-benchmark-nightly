@@ -203,7 +203,6 @@ vector.ph934:                                     ; preds = %vector.main.loop.it
   %i.di = icmp eq i64 %i.dh, 0
   %i.dj = select i1 %i.di, i64 16, i64 %i.dh      ; 2 uses
   %n.vec935 = sub nsw i64 %i.db, %i.dj            ; 3 uses
-  %3 = add nsw i64 %n.vec935, 2
   br label %vector.body936
 
 vector.body936:                                   ; preds = %vector.ph934, %vector.body936
@@ -250,6 +249,7 @@ vector.body936:                                   ; preds = %vector.ph934, %vect
   br i1 %i.ej, label %vec.epilog.iter.check947, label %vector.body936, !llvm.loop !9
 
 vec.epilog.iter.check947:                         ; preds = %vector.body936
+  %3 = add nsw i64 %n.vec935, 2
   %min.epilog.iters.check949 = icmp samesign ult i64 %i.dj, 5
   br i1 %min.epilog.iters.check949, label %.lr.ph740.preheader, label %vec.epilog.ph950, !prof !39
 
@@ -259,7 +259,6 @@ vec.epilog.ph950:                                 ; preds = %vector.main.loop.it
   %i.el = icmp eq i64 %i.ek, 0
   %i.em = select i1 %i.el, i64 4, i64 %i.ek
   %n.vec952 = sub nsw i64 %i.db, %i.em            ; 2 uses
-  %4 = add nsw i64 %n.vec952, 2
   br label %vec.epilog.vector.body953
 
 vec.epilog.vector.body953:                        ; preds = %vec.epilog.vector.body953, %vec.epilog.ph950
@@ -276,10 +275,14 @@ vec.epilog.vector.body953:                        ; preds = %vec.epilog.vector.b
   store <4 x double> %strided.vec956, ptr %i.et, align 8, !tbaa !35
   %index.next957 = add nuw i64 %index954, 4       ; 2 uses
   %i.eu = icmp eq i64 %index.next957, %n.vec952
-  br i1 %i.eu, label %.lr.ph740.preheader, label %vec.epilog.vector.body953, !llvm.loop !10
+  br i1 %i.eu, label %.lr.ph740.preheader.loopexit, label %vec.epilog.vector.body953, !llvm.loop !10
 
-.lr.ph740.preheader:                              ; preds = %vec.epilog.vector.body953, %iter.check946, %vector.scevcheck927, %vec.epilog.iter.check947
-  %indvars.iv798.ph = phi i64 [ 2, %iter.check946 ], [ 2, %vector.scevcheck927 ], [ %3, %vec.epilog.iter.check947 ], [ %4, %vec.epilog.vector.body953 ] ; 4 uses
+.lr.ph740.preheader.loopexit:                     ; preds = %vec.epilog.vector.body953
+  %4 = add nsw i64 %n.vec952, 2
+  br label %.lr.ph740.preheader
+
+.lr.ph740.preheader:                              ; preds = %.lr.ph740.preheader.loopexit, %iter.check946, %vector.scevcheck927, %vec.epilog.iter.check947
+  %indvars.iv798.ph = phi i64 [ 2, %iter.check946 ], [ 2, %vector.scevcheck927 ], [ %3, %vec.epilog.iter.check947 ], [ %4, %.lr.ph740.preheader.loopexit ] ; 4 uses
   %i.ev = sub nsw i64 %wide.trip.count801, %indvars.iv798.ph
   %i.ew = zext nneg i32 %i.z to i64
   %i.ex = sub nsw i64 %i.ew, %indvars.iv798.ph
@@ -682,7 +685,6 @@ vector.ph:                                        ; preds = %vector.main.loop.it
   %i.zc = icmp eq i64 %i.zb, 0
   %i.zd = select i1 %i.zc, i64 16, i64 %i.zb      ; 2 uses
   %n.vec = sub nsw i64 %i.yv, %i.zd               ; 3 uses
-  %5 = add nsw i64 %n.vec, 2                      ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -726,6 +728,7 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.zr, label %vec.epilog.iter.check, label %vector.body, !llvm.loop !27
 
 vec.epilog.iter.check:                            ; preds = %vector.body
+  %5 = add nsw i64 %n.vec, 2                      ; 2 uses
   %min.epilog.iters.check = icmp samesign ult i64 %i.zd, 5
   br i1 %min.epilog.iters.check, label %.lr.ph730.preheader, label %vec.epilog.ph, !prof !39
 
@@ -736,7 +739,6 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %i.zt = icmp eq i64 %i.zs, 0
   %i.zu = select i1 %i.zt, i64 4, i64 %i.zs
   %n.vec918 = sub nsw i64 %i.yv, %i.zu            ; 2 uses
-  %6 = add nsw i64 %n.vec918, 2
   %i.zv = trunc i64 %bc.resume.val to i32
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.zv, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer
@@ -757,10 +759,14 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %index.next924 = add nuw i64 %index919, 4       ; 2 uses
   %vec.ind.next925 = add <4 x i32> %vec.ind920, splat (i32 4)
   %i.aaa = icmp eq i64 %index.next924, %n.vec918
-  br i1 %i.aaa, label %.lr.ph730.preheader, label %vec.epilog.vector.body, !llvm.loop !28
+  br i1 %i.aaa, label %.lr.ph730.preheader.loopexit, label %vec.epilog.vector.body, !llvm.loop !28
 
-.lr.ph730.preheader:                              ; preds = %vec.epilog.vector.body, %iter.check, %vector.scevcheck, %vec.epilog.iter.check
-  %indvars.iv790.ph = phi i64 [ 2, %iter.check ], [ 2, %vector.scevcheck ], [ %5, %vec.epilog.iter.check ], [ %6, %vec.epilog.vector.body ] ; 4 uses
+.lr.ph730.preheader.loopexit:                     ; preds = %vec.epilog.vector.body
+  %6 = add nsw i64 %n.vec918, 2
+  br label %.lr.ph730.preheader
+
+.lr.ph730.preheader:                              ; preds = %.lr.ph730.preheader.loopexit, %iter.check, %vector.scevcheck, %vec.epilog.iter.check
+  %indvars.iv790.ph = phi i64 [ 2, %iter.check ], [ 2, %vector.scevcheck ], [ %5, %vec.epilog.iter.check ], [ %6, %.lr.ph730.preheader.loopexit ] ; 4 uses
   %i.aab = sub nsw i64 %wide.trip.count793, %indvars.iv790.ph
   %i.aac = zext nneg i32 %i.yt to i64
   %i.aad = sub nsw i64 %i.aac, %indvars.iv790.ph

@@ -205,7 +205,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph217:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i.i
   %n.vec218 = and i64 %i.bi, -8                   ; 3 uses
-  %6 = add i64 %.sroa.56.0.copyload.i.i, %n.vec218
   br label %vector.body219
 
 vector.body219:                                   ; preds = %vector.body219, %vector.ph217
@@ -226,6 +225,7 @@ vector.body219:                                   ; preds = %vector.body219, %ve
   br i1 %i.br, label %middle.block224, label %vector.body219, !llvm.loop !2813
 
 middle.block224:                                  ; preds = %vector.body219
+  %6 = add i64 %.sroa.56.0.copyload.i.i, %n.vec218
   %cmp.n225 = icmp eq i64 %i.bi, %n.vec218
   br i1 %cmp.n225, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_u32sCsa5QsYiPB8Gl_5image.exit.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i.i.preheader
 
@@ -487,7 +487,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph237:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i15.i
   %n.vec238 = and i64 %i.ey, -8                   ; 3 uses
-  %7 = add i64 %.sroa.56.0.copyload.i12.i, %n.vec238
   br label %vector.body239
 
 vector.body239:                                   ; preds = %vector.body239, %vector.ph237
@@ -508,6 +507,7 @@ vector.body239:                                   ; preds = %vector.body239, %ve
   br i1 %i.fh, label %middle.block244, label %vector.body239, !llvm.loop !2831
 
 middle.block244:                                  ; preds = %vector.body239
+  %7 = add i64 %.sroa.56.0.copyload.i12.i, %n.vec238
   %cmp.n245 = icmp eq i64 %i.ey, %n.vec238
   br i1 %cmp.n245, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_u32sCsa5QsYiPB8Gl_5image.exit19.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i16.i.preheader
 
@@ -910,7 +910,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph:                                        ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i.i
   %n.vec = and i64 %i.kk, -8                      ; 3 uses
-  %8 = add i64 %.sroa.56.0.copyload.i.i57, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -929,6 +928,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.kr, label %middle.block, label %vector.body, !llvm.loop !2891
 
 middle.block:                                     ; preds = %vector.body
+  %8 = add i64 %.sroa.56.0.copyload.i.i57, %n.vec
   %cmp.n = icmp eq i64 %i.kk, %n.vec
   br i1 %cmp.n, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_f32sCsa5QsYiPB8Gl_5image.exit.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i.i.preheader
 
@@ -1185,7 +1185,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph197:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i15.i
   %n.vec198 = and i64 %i.nt, -8                   ; 3 uses
-  %9 = add i64 %.sroa.56.0.copyload.i12.i68, %n.vec198
   br label %vector.body199
 
 vector.body199:                                   ; preds = %vector.body199, %vector.ph197
@@ -1204,6 +1203,7 @@ vector.body199:                                   ; preds = %vector.body199, %ve
   br i1 %i.oa, label %middle.block204, label %vector.body199, !llvm.loop !2909
 
 middle.block204:                                  ; preds = %vector.body199
+  %9 = add i64 %.sroa.56.0.copyload.i12.i68, %n.vec198
   %cmp.n205 = icmp eq i64 %i.nt, %n.vec198
   br i1 %cmp.n205, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_f32sCsa5QsYiPB8Gl_5image.exit19.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i16.i.preheader
 
@@ -1482,7 +1482,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph172:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i.i
   %n.vec173 = and i64 %i.bi, -8                   ; 3 uses
-  %6 = add i64 %.sroa.56.0.copyload.i.i, %n.vec173
   br label %vector.body174
 
 vector.body174:                                   ; preds = %vector.body174, %vector.ph172
@@ -1503,6 +1502,7 @@ vector.body174:                                   ; preds = %vector.body174, %ve
   br i1 %i.br, label %middle.block179, label %vector.body174, !llvm.loop !2996
 
 middle.block179:                                  ; preds = %vector.body174
+  %6 = add i64 %.sroa.56.0.copyload.i.i, %n.vec173
   %cmp.n180 = icmp eq i64 %i.bi, %n.vec173
   br i1 %cmp.n180, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_u32sCsa5QsYiPB8Gl_5image.exit.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i.i.preheader
 
@@ -1780,7 +1780,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph192:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i15.i
   %n.vec193 = and i64 %i.fo, -8                   ; 3 uses
-  %7 = add i64 %.sroa.56.0.copyload.i12.i, %n.vec193
   br label %vector.body194
 
 vector.body194:                                   ; preds = %vector.body194, %vector.ph192
@@ -1801,6 +1800,7 @@ vector.body194:                                   ; preds = %vector.body194, %ve
   br i1 %i.fx, label %middle.block199, label %vector.body194, !llvm.loop !3014
 
 middle.block199:                                  ; preds = %vector.body194
+  %7 = add i64 %.sroa.56.0.copyload.i12.i, %n.vec193
   %cmp.n200 = icmp eq i64 %i.fo, %n.vec193
   br i1 %cmp.n200, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_u32sCsa5QsYiPB8Gl_5image.exit19.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i16.i.preheader
 
@@ -2203,7 +2203,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph:                                        ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i.i
   %n.vec = and i64 %i.ls, -8                      ; 3 uses
-  %8 = add i64 %.sroa.56.0.copyload.i.i57, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -2222,6 +2221,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.lz, label %middle.block, label %vector.body, !llvm.loop !3074
 
 middle.block:                                     ; preds = %vector.body
+  %8 = add i64 %.sroa.56.0.copyload.i.i57, %n.vec
   %cmp.n = icmp eq i64 %i.ls, %n.vec
   br i1 %cmp.n, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_f32sCsa5QsYiPB8Gl_5image.exit.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i.i.preheader
 
@@ -2494,7 +2494,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph152:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i15.i
   %n.vec153 = and i64 %i.pr, -8                   ; 3 uses
-  %9 = add i64 %.sroa.56.0.copyload.i12.i68, %n.vec153
   br label %vector.body154
 
 vector.body154:                                   ; preds = %vector.body154, %vector.ph152
@@ -2513,6 +2512,7 @@ vector.body154:                                   ; preds = %vector.body154, %ve
   br i1 %i.py, label %middle.block159, label %vector.body154, !llvm.loop !3092
 
 middle.block159:                                  ; preds = %vector.body154
+  %9 = add i64 %.sroa.56.0.copyload.i12.i68, %n.vec153
   %cmp.n160 = icmp eq i64 %i.pr, %n.vec153
   br i1 %cmp.n160, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_f32sCsa5QsYiPB8Gl_5image.exit19.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i16.i.preheader
 
@@ -2792,7 +2792,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph172:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i.i
   %n.vec173 = and i64 %i.bi, -8                   ; 3 uses
-  %6 = add i64 %.sroa.56.0.copyload.i.i, %n.vec173
   br label %vector.body174
 
 vector.body174:                                   ; preds = %vector.body174, %vector.ph172
@@ -2813,6 +2812,7 @@ vector.body174:                                   ; preds = %vector.body174, %ve
   br i1 %i.br, label %middle.block179, label %vector.body174, !llvm.loop !3179
 
 middle.block179:                                  ; preds = %vector.body174
+  %6 = add i64 %.sroa.56.0.copyload.i.i, %n.vec173
   %cmp.n180 = icmp eq i64 %i.bi, %n.vec173
   br i1 %cmp.n180, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_u32sCsa5QsYiPB8Gl_5image.exit.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i.i.preheader
 
@@ -3090,7 +3090,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph192:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i15.i
   %n.vec193 = and i64 %i.fo, -8                   ; 3 uses
-  %7 = add i64 %.sroa.56.0.copyload.i12.i, %n.vec193
   br label %vector.body194
 
 vector.body194:                                   ; preds = %vector.body194, %vector.ph192
@@ -3111,6 +3110,7 @@ vector.body194:                                   ; preds = %vector.body194, %ve
   br i1 %i.fx, label %middle.block199, label %vector.body194, !llvm.loop !3197
 
 middle.block199:                                  ; preds = %vector.body194
+  %7 = add i64 %.sroa.56.0.copyload.i12.i, %n.vec193
   %cmp.n200 = icmp eq i64 %i.fo, %n.vec193
   br i1 %cmp.n200, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_u32sCsa5QsYiPB8Gl_5image.exit19.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i16.i.preheader
 
@@ -3513,7 +3513,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph:                                        ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i.i
   %n.vec = and i64 %i.ls, -8                      ; 3 uses
-  %8 = add i64 %.sroa.56.0.copyload.i.i57, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -3532,6 +3531,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.lz, label %middle.block, label %vector.body, !llvm.loop !3257
 
 middle.block:                                     ; preds = %vector.body
+  %8 = add i64 %.sroa.56.0.copyload.i.i57, %n.vec
   %cmp.n = icmp eq i64 %i.ls, %n.vec
   br i1 %cmp.n, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_f32sCsa5QsYiPB8Gl_5image.exit.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i.i.preheader
 
@@ -3804,7 +3804,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph152:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i15.i
   %n.vec153 = and i64 %i.pr, -8                   ; 3 uses
-  %9 = add i64 %.sroa.56.0.copyload.i12.i68, %n.vec153
   br label %vector.body154
 
 vector.body154:                                   ; preds = %vector.body154, %vector.ph152
@@ -3823,6 +3822,7 @@ vector.body154:                                   ; preds = %vector.body154, %ve
   br i1 %i.py, label %middle.block159, label %vector.body154, !llvm.loop !3275
 
 middle.block159:                                  ; preds = %vector.body154
+  %9 = add i64 %.sroa.56.0.copyload.i12.i68, %n.vec153
   %cmp.n160 = icmp eq i64 %i.pr, %n.vec153
   br i1 %cmp.n160, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_f32sCsa5QsYiPB8Gl_5image.exit19.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i16.i.preheader
 
@@ -4102,7 +4102,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph172:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i.i
   %n.vec173 = and i64 %i.bi, -8                   ; 3 uses
-  %6 = add i64 %.sroa.56.0.copyload.i.i, %n.vec173
   br label %vector.body174
 
 vector.body174:                                   ; preds = %vector.body174, %vector.ph172
@@ -4123,6 +4122,7 @@ vector.body174:                                   ; preds = %vector.body174, %ve
   br i1 %i.br, label %middle.block179, label %vector.body174, !llvm.loop !3362
 
 middle.block179:                                  ; preds = %vector.body174
+  %6 = add i64 %.sroa.56.0.copyload.i.i, %n.vec173
   %cmp.n180 = icmp eq i64 %i.bi, %n.vec173
   br i1 %cmp.n180, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_u32sCsa5QsYiPB8Gl_5image.exit.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i.i.preheader
 
@@ -4400,7 +4400,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph192:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i15.i
   %n.vec193 = and i64 %i.fo, -8                   ; 3 uses
-  %7 = add i64 %.sroa.56.0.copyload.i12.i, %n.vec193
   br label %vector.body194
 
 vector.body194:                                   ; preds = %vector.body194, %vector.ph192
@@ -4421,6 +4420,7 @@ vector.body194:                                   ; preds = %vector.body194, %ve
   br i1 %i.fx, label %middle.block199, label %vector.body194, !llvm.loop !3380
 
 middle.block199:                                  ; preds = %vector.body194
+  %7 = add i64 %.sroa.56.0.copyload.i12.i, %n.vec193
   %cmp.n200 = icmp eq i64 %i.fo, %n.vec193
   br i1 %cmp.n200, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_u32sCsa5QsYiPB8Gl_5image.exit19.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4ItermEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i16.i.preheader
 
@@ -4823,7 +4823,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph:                                        ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i.i
   %n.vec = and i64 %i.ls, -8                      ; 3 uses
-  %8 = add i64 %.sroa.56.0.copyload.i.i57, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -4842,6 +4841,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.lz, label %middle.block, label %vector.body, !llvm.loop !3440
 
 middle.block:                                     ; preds = %vector.body
+  %8 = add i64 %.sroa.56.0.copyload.i.i57, %n.vec
   %cmp.n = icmp eq i64 %i.ls, %n.vec
   br i1 %cmp.n, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_f32sCsa5QsYiPB8Gl_5image.exit.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i.i.preheader
 
@@ -5114,7 +5114,6 @@ _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
 
 vector.ph152:                                     ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.lr.ph.i15.i
   %n.vec153 = and i64 %i.pr, -8                   ; 3 uses
-  %9 = add i64 %.sroa.56.0.copyload.i12.i68, %n.vec153
   br label %vector.body154
 
 vector.body154:                                   ; preds = %vector.body154, %vector.ph152
@@ -5133,6 +5132,7 @@ vector.body154:                                   ; preds = %vector.body154, %ve
   br i1 %i.py, label %middle.block159, label %vector.body154, !llvm.loop !3458
 
 middle.block159:                                  ; preds = %vector.body154
+  %9 = add i64 %.sroa.56.0.copyload.i12.i68, %n.vec153
   %cmp.n160 = icmp eq i64 %i.pr, %n.vec153
   br i1 %cmp.n160, label %_RNvYfNtNtNtCsdsTQD3x2eOp_3exr5block7samples16FromNativeSample9from_f32sCsa5QsYiPB8Gl_5image.exit19.i, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterfEINtBZ_7IterMutfEEINtB5_7ZipImplBW_B1o_E4nextCsa5QsYiPB8Gl_5image.exit.i16.i.preheader
 
@@ -5535,9 +5535,14 @@ _RINvCs8zlGlznUR0G_8smallvec10infallibleuECsa5QsYiPB8Gl_5image.exit: ; preds = %
   %min.iters.check = icmp ult i64 %i.af, 33
   br i1 %min.iters.check, label %.lr.ph.preheader77, label %vector.memcheck
 
-.lr.ph.preheader77:                               ; preds = %vector.body, %vector.memcheck, %.lr.ph.preheader
-  %storemerge49.ph = phi i64 [ %i.aa, %vector.memcheck ], [ %i.aa, %.lr.ph.preheader ], [ %3, %vector.body ]
-  %.sroa.0.048.ph = phi ptr [ %1, %vector.memcheck ], [ %1, %.lr.ph.preheader ], [ %4, %vector.body ]
+.lr.ph.preheader77.loopexit:                      ; preds = %vector.body
+  %3 = add i64 %i.aa, %n.vec
+  %4 = getelementptr i8, ptr %1, i64 %n.vec
+  br label %.lr.ph.preheader77
+
+.lr.ph.preheader77:                               ; preds = %.lr.ph.preheader77.loopexit, %vector.memcheck, %.lr.ph.preheader
+  %storemerge49.ph = phi i64 [ %i.aa, %vector.memcheck ], [ %i.aa, %.lr.ph.preheader ], [ %3, %.lr.ph.preheader77.loopexit ]
+  %.sroa.0.048.ph = phi ptr [ %1, %vector.memcheck ], [ %1, %.lr.ph.preheader ], [ %4, %.lr.ph.preheader77.loopexit ]
   br label %.lr.ph
 
 vector.memcheck:                                  ; preds = %.lr.ph.preheader
@@ -5551,8 +5556,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.aj = icmp eq i64 %i.ai, 0
   %i.ak = select i1 %i.aj, i64 32, i64 %i.ai
   %n.vec = sub i64 %i.af, %i.ak                   ; 3 uses
-  %3 = add i64 %i.aa, %n.vec
-  %4 = getelementptr i8, ptr %1, i64 %n.vec
   %i.al = getelementptr i8, ptr %.sink12.i, i64 %i.aa
   br label %vector.body
 
@@ -5568,7 +5571,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <16 x i8> %wide.load75, ptr %i.ao, align 1
   %index.next = add nuw i64 %index, 32            ; 2 uses
   %i.ap = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ap, label %.lr.ph.preheader77, label %vector.body, !llvm.loop !5310
+  br i1 %i.ap, label %.lr.ph.preheader77.loopexit, label %vector.body, !llvm.loop !5310
 
 ._crit_edge:                                      ; preds = %bb.g, %_RINvCs8zlGlznUR0G_8smallvec10infallibleuECsa5QsYiPB8Gl_5image.exit
   %.sroa.0.0.lcssa = phi ptr [ %1, %_RINvCs8zlGlznUR0G_8smallvec10infallibleuECsa5QsYiPB8Gl_5image.exit ], [ %i.bf, %bb.g ] ; 2 uses
@@ -5722,9 +5725,14 @@ _RINvCs8zlGlznUR0G_8smallvec10infallibleuECsa5QsYiPB8Gl_5image.exit: ; preds = %
   %min.iters.check = icmp ult i64 %i.af, 33
   br i1 %min.iters.check, label %.lr.ph.preheader77, label %vector.memcheck
 
-.lr.ph.preheader77:                               ; preds = %vector.body, %vector.memcheck, %.lr.ph.preheader
-  %storemerge49.ph = phi i64 [ %i.aa, %vector.memcheck ], [ %i.aa, %.lr.ph.preheader ], [ %3, %vector.body ]
-  %.sroa.0.048.ph = phi ptr [ %1, %vector.memcheck ], [ %1, %.lr.ph.preheader ], [ %4, %vector.body ]
+.lr.ph.preheader77.loopexit:                      ; preds = %vector.body
+  %3 = add i64 %i.aa, %n.vec
+  %4 = getelementptr i8, ptr %1, i64 %n.vec
+  br label %.lr.ph.preheader77
+
+.lr.ph.preheader77:                               ; preds = %.lr.ph.preheader77.loopexit, %vector.memcheck, %.lr.ph.preheader
+  %storemerge49.ph = phi i64 [ %i.aa, %vector.memcheck ], [ %i.aa, %.lr.ph.preheader ], [ %3, %.lr.ph.preheader77.loopexit ]
+  %.sroa.0.048.ph = phi ptr [ %1, %vector.memcheck ], [ %1, %.lr.ph.preheader ], [ %4, %.lr.ph.preheader77.loopexit ]
   br label %.lr.ph
 
 vector.memcheck:                                  ; preds = %.lr.ph.preheader
@@ -5738,8 +5746,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.aj = icmp eq i64 %i.ai, 0
   %i.ak = select i1 %i.aj, i64 32, i64 %i.ai
   %n.vec = sub i64 %i.af, %i.ak                   ; 3 uses
-  %3 = add i64 %i.aa, %n.vec
-  %4 = getelementptr i8, ptr %1, i64 %n.vec
   %i.al = getelementptr i8, ptr %.sink12.i, i64 %i.aa
   br label %vector.body
 
@@ -5755,7 +5761,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <16 x i8> %wide.load75, ptr %i.ao, align 1
   %index.next = add nuw i64 %index, 32            ; 2 uses
   %i.ap = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ap, label %.lr.ph.preheader77, label %vector.body, !llvm.loop !5338
+  br i1 %i.ap, label %.lr.ph.preheader77.loopexit, label %vector.body, !llvm.loop !5338
 
 ._crit_edge:                                      ; preds = %bb.g, %_RINvCs8zlGlznUR0G_8smallvec10infallibleuECsa5QsYiPB8Gl_5image.exit
   %.sroa.0.0.lcssa = phi ptr [ %1, %_RINvCs8zlGlznUR0G_8smallvec10infallibleuECsa5QsYiPB8Gl_5image.exit ], [ %i.bf, %bb.g ] ; 2 uses

@@ -205,13 +205,17 @@ bb.ae:                                            ; preds = %bb.ad
   %i.dj = ptrtoint ptr %.sroa.0335.1 to i64       ; 2 uses
   %i.dk = sub i64 %i.di, %i.dj
   %i.dl = ptrtoint ptr %.sroa.18.1 to i64
-  %i.dm = sub i64 %i.dl, %i.dj                    ; 4 uses
+  %i.dm = sub i64 %i.dl, %i.dj                    ; 5 uses
   %i.dn = icmp ugt i64 %i.dk, %i.dm
   br i1 %i.dn, label %bb.af, label %_ZN7CaDiCaL13shrink_vectorINS_10ClauseSizeEEEvRSt6vectorIT_SaIS3_EE.exit
 
 bb.af:                                            ; preds = %._crit_edge439
   %.not.i.i.i.i.i = icmp eq ptr %.sroa.18.1, %.sroa.0335.1
-  br i1 %.not.i.i.i.i.i, label %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i, label %bb.ag
+  br i1 %.not.i.i.i.i.i, label %.thread.i, label %bb.ag
+
+.thread.i:                                        ; preds = %bb.af
+  %2 = getelementptr inbounds nuw i8, ptr null, i64 %i.dm
+  br label %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i
 
 bb.ag:                                            ; preds = %bb.af
   %i.do = icmp ugt i64 %i.dm, 9223372036854775792
@@ -226,21 +230,25 @@ bb.ag:                                            ; preds = %bb.af
 
 bb.ah:                                            ; preds = %bb.ag
   %i.dp = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.dm) #13
-          to label %.lr.ph.i.i.i.i.i.i unwind label %bb.bc ; 2 uses
+          to label %.noexc262 unwind label %bb.bc ; 3 uses
 
-.lr.ph.i.i.i.i.i.i:                               ; preds = %bb.ah, %.lr.ph.i.i.i.i.i.i
-  %.09.i.i.i.i.i.i = phi ptr [ %i.dr, %.lr.ph.i.i.i.i.i.i ], [ %i.dp, %bb.ah ] ; 2 uses
-  %.sroa.04.08.i.i.i.i.i.i = phi ptr [ %i.dq, %.lr.ph.i.i.i.i.i.i ], [ %.sroa.0335.1, %bb.ah ] ; 2 uses
+.noexc262:                                        ; preds = %bb.ah
+  %3 = getelementptr inbounds nuw i8, ptr %i.dp, i64 %i.dm
+  br label %.lr.ph.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i:                               ; preds = %.noexc262, %.lr.ph.i.i.i.i.i.i
+  %.09.i.i.i.i.i.i = phi ptr [ %i.dr, %.lr.ph.i.i.i.i.i.i ], [ %i.dp, %.noexc262 ] ; 2 uses
+  %.sroa.04.08.i.i.i.i.i.i = phi ptr [ %i.dq, %.lr.ph.i.i.i.i.i.i ], [ %.sroa.0335.1, %.noexc262 ] ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.09.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.04.08.i.i.i.i.i.i, i64 16, i1 false), !tbaa.struct !194
   %i.dq = getelementptr inbounds nuw i8, ptr %.sroa.04.08.i.i.i.i.i.i, i64 16 ; 2 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %.09.i.i.i.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.dq, %.sroa.18.1
   br i1 %.not.i.i.i.i.i.i, label %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !213
 
-_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i: ; preds = %.lr.ph.i.i.i.i.i.i, %bb.af
-  %.sink = phi ptr [ null, %bb.af ], [ %i.dp, %.lr.ph.i.i.i.i.i.i ] ; 3 uses
-  %.0.lcssa.i.i.i.i.i.i.a = phi ptr [ null, %bb.af ], [ %i.dr, %.lr.ph.i.i.i.i.i.i ] ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %.sink, i64 %i.dm ; 2 uses
+_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i: ; preds = %.lr.ph.i.i.i.i.i.i, %.thread.i
+  %.sink = phi ptr [ %2, %.thread.i ], [ %3, %.lr.ph.i.i.i.i.i.i ] ; 2 uses
+  %.0.lcssa.i.i.i.i.i.i.a = phi ptr [ null, %.thread.i ], [ %i.dp, %.lr.ph.i.i.i.i.i.i ] ; 2 uses
+  %.0.lcssa.i.i.i.i.i.i = phi ptr [ null, %.thread.i ], [ %i.dr, %.lr.ph.i.i.i.i.i.i ] ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %.sroa.0335.1, null
   br i1 %.not.i.i.i.i, label %_ZN7CaDiCaL13shrink_vectorINS_10ClauseSizeEEEvRSt6vectorIT_SaIS3_EE.exit, label %bb.ai
 
@@ -541,9 +549,9 @@ _ZN7CaDiCaL8Internal24likely_to_be_kept_clauseEPNS_6ClauseE.exit.thread363: ; pr
 
 _ZN7CaDiCaL13shrink_vectorINS_10ClauseSizeEEEvRSt6vectorIT_SaIS3_EE.exit: ; preds = %bb.ae, %bb.ai, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i, %._crit_edge439
   %.0168.lcssa571 = phi i1 [ %i.dh, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i ], [ %i.dh, %bb.ai ], [ %i.dh, %._crit_edge439 ], [ false, %bb.ae ]
-  %.sroa.0335.6 = phi ptr [ %.sink, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i ], [ %.sink, %bb.ai ], [ %.sroa.0335.1, %._crit_edge439 ], [ null, %bb.ae ] ; 17 uses
-  %.sroa.18.2 = phi ptr [ %.0.lcssa.i.i.i.i.i.i.a, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i ], [ %.0.lcssa.i.i.i.i.i.i.a, %bb.ai ], [ %.sroa.18.1, %._crit_edge439 ], [ null, %bb.ae ] ; 5 uses
-  %.sroa.30.2 = phi ptr [ %2, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i ], [ %2, %bb.ai ], [ %.sroa.30.1, %._crit_edge439 ], [ null, %bb.ae ]
+  %.sroa.0335.6 = phi ptr [ %.0.lcssa.i.i.i.i.i.i.a, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i ], [ %.0.lcssa.i.i.i.i.i.i.a, %bb.ai ], [ %.sroa.0335.1, %._crit_edge439 ], [ null, %bb.ae ] ; 17 uses
+  %.sroa.18.2 = phi ptr [ %.0.lcssa.i.i.i.i.i.i, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i ], [ %.0.lcssa.i.i.i.i.i.i, %bb.ai ], [ %.sroa.18.1, %._crit_edge439 ], [ null, %bb.ae ] ; 5 uses
+  %.sroa.30.2 = phi ptr [ %.sink, %_ZNSt6vectorIN7CaDiCaL10ClauseSizeESaIS1_EEC2ERKS3_.exit.i ], [ %.sink, %bb.ai ], [ %.sroa.30.1, %._crit_edge439 ], [ null, %bb.ae ]
   invoke void @_ZN7CaDiCaL5rsortIN9__gnu_cxx17__normal_iteratorIPNS_10ClauseSizeESt6vectorIS3_SaIS3_EEEENS_24smaller_clause_size_rankEEEvT_SA_T0_(ptr %.sroa.0335.6, ptr %.sroa.18.2)
           to label %bb.ay unwind label %bb.bc
 

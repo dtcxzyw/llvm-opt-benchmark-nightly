@@ -205,7 +205,6 @@ bb.a:
   %i.a = zext nneg i32 %1 to i64                  ; 10 uses
   %i.b = shl nuw nsw i64 %i.a, 3                  ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %9, i8 0, i64 %i.b, i1 false), !tbaa !15
-  %14 = add nuw nsw i32 %1, 1                     ; 3 uses
   %i.c = icmp sgt i32 %5, 0
   br i1 %i.c, label %.lr.ph.i, label %.preheader.thread.i
 
@@ -253,6 +252,7 @@ bb.a:
   br i1 %i.l, label %.lr.ph54.split.preheader.i, label %compute_solution_from_free.exit.preheader
 
 .lr.ph54.i:                                       ; preds = %.preheader.i
+  %14 = add nuw nsw i32 %1, 1
   %i.m = zext nneg i32 %14 to i64
   %wide.trip.count78.i = zext nneg i32 %3 to i64
   %invariant.gep84.i = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.a
@@ -264,7 +264,8 @@ bb.a:
   br label %.lr.ph52.us.i
 
 .lr.ph54.split.preheader.i:                       ; preds = %.preheader.thread.i
-  %i.o = zext nneg i32 %14 to i64                 ; 5 uses
+  %15 = add nuw nsw i32 %1, 1
+  %i.o = zext nneg i32 %15 to i64                 ; 5 uses
   %wide.trip.count68.i = zext nneg i32 %3 to i64  ; 2 uses
   %invariant.gep.i = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.a ; 5 uses
   %xtraiter = and i64 %wide.trip.count68.i, 3     ; 3 uses
@@ -648,7 +649,8 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.ge, label %.critedge.thread, label %.lr.ph.1
 
 .critedge90:                                      ; preds = %.lr.ph.2, %bb.e
-  %i.gf = zext nneg i32 %14 to i64
+  %16 = add nuw nsw i32 %1, 1
+  %i.gf = zext nneg i32 %16 to i64
   %wide.trip.count45.i = zext nneg i32 %8 to i64
   %invariant.gep48.i = getelementptr inbounds nuw [8 x i8], ptr %7, i64 %i.a
   %xtraiter54 = and i64 %i.a, 3                   ; 3 uses

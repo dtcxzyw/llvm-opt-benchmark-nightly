@@ -205,8 +205,8 @@ bb.b:                                             ; preds = %_ZNSt6vectorImSaImE
           to label %.noexc75 unwind label %_ZNSt6vectorImSaImEED2Ev.exit ; 3 uses
 
 .noexc75:                                         ; preds = %bb.b
-  tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.m, i8 0, i64 %i.l, i1 false), !tbaa !65
   %1 = getelementptr inbounds nuw [8 x i8], ptr %i.m, i64 %i.k
+  tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.m, i8 0, i64 %i.l, i1 false), !tbaa !65
   %i.n = ptrtoint ptr %1 to i64
   br label %_ZNSt6vectorImSaImEEC2EmRKmRKS0_.exit76
 
@@ -327,7 +327,6 @@ vector.ph169:                                     ; preds = %vector.scevcheck
   %i.br = icmp eq i32 %i.bq, 0
   %i.bs = select i1 %i.br, i32 16, i32 %i.bq
   %n.vec170 = sub i32 %i.ay, %i.bs                ; 2 uses
-  %2 = add i32 %.053112, %n.vec170
   br label %vector.body171
 
 vector.body171:                                   ; preds = %vector.body171, %vector.ph169
@@ -352,10 +351,14 @@ vector.body171:                                   ; preds = %vector.body171, %ve
   store <4 x i64> %i.cc, ptr %i.by, align 8, !tbaa !65
   %index.next177 = add nuw i32 %index172, 16      ; 2 uses
   %i.cd = icmp eq i32 %index.next177, %n.vec170
-  br i1 %i.cd, label %scalar.ph167.preheader, label %vector.body171, !llvm.loop !209
+  br i1 %i.cd, label %scalar.ph167.preheader.loopexit, label %vector.body171, !llvm.loop !209
 
-scalar.ph167.preheader:                           ; preds = %vector.body171, %vector.scevcheck, %.lr.ph115
-  %.053114.ph = phi i32 [ %.053112, %vector.scevcheck ], [ %.053112, %.lr.ph115 ], [ %2, %vector.body171 ]
+scalar.ph167.preheader.loopexit:                  ; preds = %vector.body171
+  %2 = add i32 %.053112, %n.vec170
+  br label %scalar.ph167.preheader
+
+scalar.ph167.preheader:                           ; preds = %scalar.ph167.preheader.loopexit, %vector.scevcheck, %.lr.ph115
+  %.053114.ph = phi i32 [ %.053112, %vector.scevcheck ], [ %.053112, %.lr.ph115 ], [ %2, %scalar.ph167.preheader.loopexit ]
   br label %scalar.ph167
 
 scalar.ph167:                                     ; preds = %scalar.ph167.preheader, %bb.f
@@ -758,8 +761,8 @@ bb.bc:                                            ; preds = %bb.bb
 
 _ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i.i: ; preds = %bb.bc
   %.idx.i.i.i.i.i.i = shl nuw nsw i64 %i.pi, 2    ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 4 %i.ph, i8 0, i64 %.idx.i.i.i.i.i.i, i1 false), !tbaa !70
   %9 = getelementptr inbounds nuw i8, ptr %i.ph, i64 %.idx.i.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 4 %i.ph, i8 0, i64 %.idx.i.i.i.i.i.i, i1 false), !tbaa !70
   br label %_ZSt27__uninitialized_default_n_aIPjmjET_S1_T0_RSaIT1_E.exit.i
 
 _ZSt27__uninitialized_default_n_aIPjmjET_S1_T0_RSaIT1_E.exit.i: ; preds = %_ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i.i, %bb.bc
@@ -1162,21 +1165,21 @@ _ZNSt6vectorIjSaIjEE17_S_check_init_lenEmRKS0_.exit.i614: ; preds = %_ZNSt6vecto
           to label %.noexc618 unwind label %bb.dp ; 5 uses
 
 .noexc618:                                        ; preds = %.loopexit1888
-  call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.ue, i8 -1, i64 %i.ud, i1 false), !tbaa !70
   %14 = getelementptr inbounds nuw [4 x i8], ptr %i.ue, i64 %i.kc ; 3 uses
+  call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.ue, i8 -1, i64 %i.ud, i1 false), !tbaa !70
   %i.uf = shl nuw nsw i64 %i.kc, 1                ; 2 uses
   %i.ug = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.uf) #27
           to label %.noexc625 unwind label %_ZNSt6vectorItSaItEED2Ev.exit872.thread ; 4 uses
 
 .noexc625:                                        ; preds = %.noexc618
-  call void @llvm.memset.p0.i64(ptr nonnull align 2 %i.ug, i8 0, i64 %i.uf, i1 false), !tbaa !78
   %15 = getelementptr inbounds nuw [2 x i8], ptr %i.ug, i64 %i.kc ; 2 uses
+  call void @llvm.memset.p0.i64(ptr nonnull align 2 %i.ug, i8 0, i64 %i.uf, i1 false), !tbaa !78
   %i.uh = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ud) #27
           to label %.noexc634 unwind label %_ZNSt6vectorIjSaIjEED2Ev.exit870.thread ; 3 uses
 
 .noexc634:                                        ; preds = %.noexc625
-  call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.uh, i8 -1, i64 %i.ud, i1 false), !tbaa !70
   %16 = getelementptr inbounds nuw [4 x i8], ptr %i.uh, i64 %i.kc
+  call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.uh, i8 -1, i64 %i.ud, i1 false), !tbaa !70
   %i.ui = ptrtoint ptr %16 to i64
   br label %_ZNSt6vectorIjSaIjEEC2EmRKjRKS0_.exit635
 
@@ -1579,8 +1582,8 @@ bb.c:                                             ; preds = %bb.b
 
 _ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i: ; preds = %bb.c
   %.idx.i.i.i.i.i = shl nuw nsw i64 %i.q, 2       ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 4 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !70
   %2 = getelementptr inbounds nuw i8, ptr %i.p, i64 %.idx.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 4 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !70
   br label %_ZSt27__uninitialized_default_n_aIPjmjET_S1_T0_RSaIT1_E.exit
 
 _ZSt27__uninitialized_default_n_aIPjmjET_S1_T0_RSaIT1_E.exit: ; preds = %bb.c, %_ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i
@@ -1983,8 +1986,8 @@ bb.c:                                             ; preds = %bb.b
 
 _ZSt6fill_nIPtmtET_S1_T0_RKT1_.exit.loopexit.i.i.i: ; preds = %bb.c
   %.idx.i.i.i.i.i = shl nuw nsw i64 %i.q, 1       ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 2 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !78
   %2 = getelementptr inbounds nuw i8, ptr %i.p, i64 %.idx.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 2 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !78
   br label %_ZSt27__uninitialized_default_n_aIPtmtET_S1_T0_RSaIT1_E.exit
 
 _ZSt27__uninitialized_default_n_aIPtmtET_S1_T0_RSaIT1_E.exit: ; preds = %bb.c, %_ZSt6fill_nIPtmtET_S1_T0_RKT1_.exit.loopexit.i.i.i

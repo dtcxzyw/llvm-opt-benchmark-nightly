@@ -205,7 +205,6 @@ bb.d:                                             ; preds = %_RINvNtCsk17MtNlfUK
 
 vector.ph718:                                     ; preds = %.lr.ph558.preheader
   %n.vec719 = and i64 %i.dy, -4                   ; 3 uses
-  %3 = getelementptr i8, ptr %i.dw, i64 %n.vec719
   br label %vector.body720
 
 vector.body720:                                   ; preds = %vector.body720, %vector.ph718
@@ -227,6 +226,7 @@ vector.body720:                                   ; preds = %vector.body720, %ve
   br i1 %i.eq, label %middle.block727, label %vector.body720, !llvm.loop !38
 
 middle.block727:                                  ; preds = %vector.body720
+  %3 = getelementptr i8, ptr %i.dw, i64 %n.vec719
   %bin.rdx728 = add <2 x i64> %i.ep, %i.eo
   %i.er = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx728) ; 2 uses
   %cmp.n729 = icmp eq i64 %i.dy, %n.vec719
@@ -301,7 +301,6 @@ middle.block727:                                  ; preds = %vector.body720
 
 vector.ph734:                                     ; preds = %.lr.ph574.preheader
   %n.vec735 = and i64 %i.eg, -4                   ; 3 uses
-  %4 = getelementptr i8, ptr %i.ee, i64 %n.vec735
   %i.fo = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i4.lcssa, i64 0
   br label %vector.body736
 
@@ -324,6 +323,7 @@ vector.body736:                                   ; preds = %vector.body736, %ve
   br i1 %i.fw, label %middle.block744, label %vector.body736, !llvm.loop !43
 
 middle.block744:                                  ; preds = %vector.body736
+  %4 = getelementptr i8, ptr %i.ee, i64 %n.vec735
   %bin.rdx745 = add <2 x i64> %i.fv, %i.fu
   %i.fx = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx745) ; 2 uses
   %cmp.n746 = icmp eq i64 %i.eg, %n.vec735
@@ -726,7 +726,6 @@ bb.dy:                                            ; preds = %_RINvNtCsk17MtNlfUK
 
 vector.ph2583:                                    ; preds = %.lr.ph1990.preheader
   %n.vec2584 = and i64 %i.aar, -4                 ; 3 uses
-  %2 = getelementptr i8, ptr %i.aap, i64 %n.vec2584
   br label %vector.body2585
 
 vector.body2585:                                  ; preds = %vector.body2585, %vector.ph2583
@@ -748,6 +747,7 @@ vector.body2585:                                  ; preds = %vector.body2585, %v
   br i1 %i.abj, label %middle.block2592, label %vector.body2585, !llvm.loop !194
 
 middle.block2592:                                 ; preds = %vector.body2585
+  %2 = getelementptr i8, ptr %i.aap, i64 %n.vec2584
   %bin.rdx2593 = add <2 x i64> %i.abi, %i.abh
   %i.abk = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx2593) ; 2 uses
   %cmp.n2594 = icmp eq i64 %i.aar, %n.vec2584
@@ -822,7 +822,6 @@ middle.block2592:                                 ; preds = %vector.body2585
 
 vector.ph2599:                                    ; preds = %.lr.ph2006.preheader
   %n.vec2600 = and i64 %i.aaz, -4                 ; 3 uses
-  %3 = getelementptr i8, ptr %i.aax, i64 %n.vec2600
   %i.ach = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i229.lcssa, i64 0
   br label %vector.body2601
 
@@ -845,6 +844,7 @@ vector.body2601:                                  ; preds = %vector.body2601, %v
   br i1 %i.acp, label %middle.block2609, label %vector.body2601, !llvm.loop !199
 
 middle.block2609:                                 ; preds = %vector.body2601
+  %3 = getelementptr i8, ptr %i.aax, i64 %n.vec2600
   %bin.rdx2610 = add <2 x i64> %i.aco, %i.acn
   %i.acq = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx2610) ; 2 uses
   %cmp.n2611 = icmp eq i64 %i.aaz, %n.vec2600
@@ -1247,7 +1247,6 @@ bb.en:                                            ; preds = %_RINvNtCsk17MtNlfUK
 
 vector.ph2648:                                    ; preds = %.lr.ph1868.preheader
   %n.vec2649 = and i64 %i.ald, -4                 ; 3 uses
-  %4 = getelementptr i8, ptr %i.alb, i64 %n.vec2649
   br label %vector.body2650
 
 vector.body2650:                                  ; preds = %vector.body2650, %vector.ph2648
@@ -1269,6 +1268,7 @@ vector.body2650:                                  ; preds = %vector.body2650, %v
   br i1 %i.alv, label %middle.block2658, label %vector.body2650, !llvm.loop !217
 
 middle.block2658:                                 ; preds = %vector.body2650
+  %4 = getelementptr i8, ptr %i.alb, i64 %n.vec2649
   %bin.rdx2659 = add <2 x i64> %i.alu, %i.alt
   %i.alw = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx2659) ; 2 uses
   %cmp.n2660 = icmp eq i64 %i.ald, %n.vec2649
@@ -1343,7 +1343,6 @@ middle.block2658:                                 ; preds = %vector.body2650
 
 vector.ph2665:                                    ; preds = %.lr.ph1884.preheader
   %n.vec2666 = and i64 %i.all, -4                 ; 3 uses
-  %5 = getelementptr i8, ptr %i.alj, i64 %n.vec2666
   %i.amt = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i.lcssa, i64 0
   br label %vector.body2667
 
@@ -1366,6 +1365,7 @@ vector.body2667:                                  ; preds = %vector.body2667, %v
   br i1 %i.anb, label %middle.block2675, label %vector.body2667, !llvm.loop !222
 
 middle.block2675:                                 ; preds = %vector.body2667
+  %5 = getelementptr i8, ptr %i.alj, i64 %n.vec2666
   %bin.rdx2676 = add <2 x i64> %i.ana, %i.amz
   %i.anc = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx2676) ; 2 uses
   %cmp.n2677 = icmp eq i64 %i.all, %n.vec2666
@@ -1768,7 +1768,6 @@ bb.t:                                             ; preds = %_RINvNtCsk17MtNlfUK
 
 vector.ph1810:                                    ; preds = %.lr.ph1172.preheader
   %n.vec1811 = and i64 %i.hp, -4                  ; 3 uses
-  %2 = getelementptr i8, ptr %i.hn, i64 %n.vec1811
   br label %vector.body1812
 
 vector.body1812:                                  ; preds = %vector.body1812, %vector.ph1810
@@ -1790,6 +1789,7 @@ vector.body1812:                                  ; preds = %vector.body1812, %v
   br i1 %i.ih, label %middle.block1819, label %vector.body1812, !llvm.loop !293
 
 middle.block1819:                                 ; preds = %vector.body1812
+  %2 = getelementptr i8, ptr %i.hn, i64 %n.vec1811
   %bin.rdx1820 = add <2 x i64> %i.ig, %i.if
   %i.ii = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx1820) ; 2 uses
   %cmp.n1821 = icmp eq i64 %i.hp, %n.vec1811
@@ -1864,7 +1864,6 @@ middle.block1819:                                 ; preds = %vector.body1812
 
 vector.ph1826:                                    ; preds = %.lr.ph1188.preheader
   %n.vec1827 = and i64 %i.hx, -4                  ; 3 uses
-  %3 = getelementptr i8, ptr %i.hv, i64 %n.vec1827
   %i.jf = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i232.lcssa, i64 0
   br label %vector.body1828
 
@@ -1887,6 +1886,7 @@ vector.body1828:                                  ; preds = %vector.body1828, %v
   br i1 %i.jn, label %middle.block1836, label %vector.body1828, !llvm.loop !298
 
 middle.block1836:                                 ; preds = %vector.body1828
+  %3 = getelementptr i8, ptr %i.hv, i64 %n.vec1827
   %bin.rdx1837 = add <2 x i64> %i.jm, %i.jl
   %i.jo = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx1837) ; 2 uses
   %cmp.n1838 = icmp eq i64 %i.hx, %n.vec1827
@@ -2289,7 +2289,6 @@ bb.az:                                            ; preds = %_RINvNtCsk17MtNlfUK
 
 vector.ph1875:                                    ; preds = %.lr.ph1269.preheader
   %n.vec1876 = and i64 %i.xd, -4                  ; 3 uses
-  %4 = getelementptr i8, ptr %i.xb, i64 %n.vec1876
   br label %vector.body1877
 
 vector.body1877:                                  ; preds = %vector.body1877, %vector.ph1875
@@ -2311,6 +2310,7 @@ vector.body1877:                                  ; preds = %vector.body1877, %v
   br i1 %i.xv, label %middle.block1885, label %vector.body1877, !llvm.loop !322
 
 middle.block1885:                                 ; preds = %vector.body1877
+  %4 = getelementptr i8, ptr %i.xb, i64 %n.vec1876
   %bin.rdx1886 = add <2 x i64> %i.xu, %i.xt
   %i.xw = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx1886) ; 2 uses
   %cmp.n1887 = icmp eq i64 %i.xd, %n.vec1876
@@ -2385,7 +2385,6 @@ middle.block1885:                                 ; preds = %vector.body1877
 
 vector.ph1892:                                    ; preds = %.lr.ph1285.preheader
   %n.vec1893 = and i64 %i.xl, -4                  ; 3 uses
-  %5 = getelementptr i8, ptr %i.xj, i64 %n.vec1893
   %i.yt = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i221.lcssa, i64 0
   br label %vector.body1894
 
@@ -2408,6 +2407,7 @@ vector.body1894:                                  ; preds = %vector.body1894, %v
   br i1 %i.zb, label %middle.block1902, label %vector.body1894, !llvm.loop !327
 
 middle.block1902:                                 ; preds = %vector.body1894
+  %5 = getelementptr i8, ptr %i.xj, i64 %n.vec1893
   %bin.rdx1903 = add <2 x i64> %i.za, %i.yz
   %i.zc = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx1903) ; 2 uses
   %cmp.n1904 = icmp eq i64 %i.xl, %n.vec1893
@@ -2810,7 +2810,6 @@ bb.bt:                                            ; preds = %_RINvNtCsk17MtNlfUK
 
 vector.ph1941:                                    ; preds = %.lr.ph1303.preheader
   %n.vec1942 = and i64 %i.aiy, -4                 ; 3 uses
-  %6 = getelementptr i8, ptr %i.aiw, i64 %n.vec1942
   br label %vector.body1943
 
 vector.body1943:                                  ; preds = %vector.body1943, %vector.ph1941
@@ -2832,6 +2831,7 @@ vector.body1943:                                  ; preds = %vector.body1943, %v
   br i1 %i.ajq, label %middle.block1951, label %vector.body1943, !llvm.loop !348
 
 middle.block1951:                                 ; preds = %vector.body1943
+  %6 = getelementptr i8, ptr %i.aiw, i64 %n.vec1942
   %bin.rdx1952 = add <2 x i64> %i.ajp, %i.ajo
   %i.ajr = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx1952) ; 2 uses
   %cmp.n1953 = icmp eq i64 %i.aiy, %n.vec1942
@@ -2906,7 +2906,6 @@ middle.block1951:                                 ; preds = %vector.body1943
 
 vector.ph1958:                                    ; preds = %.lr.ph1319.preheader
   %n.vec1959 = and i64 %i.ajg, -4                 ; 3 uses
-  %7 = getelementptr i8, ptr %i.aje, i64 %n.vec1959
   %i.ako = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i.lcssa, i64 0
   br label %vector.body1960
 
@@ -2929,6 +2928,7 @@ vector.body1960:                                  ; preds = %vector.body1960, %v
   br i1 %i.akw, label %middle.block1968, label %vector.body1960, !llvm.loop !353
 
 middle.block1968:                                 ; preds = %vector.body1960
+  %7 = getelementptr i8, ptr %i.aje, i64 %n.vec1959
   %bin.rdx1969 = add <2 x i64> %i.akv, %i.aku
   %i.akx = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx1969) ; 2 uses
   %cmp.n1970 = icmp eq i64 %i.ajg, %n.vec1959
@@ -3331,7 +3331,7 @@ define internal fastcc noundef i64 @_RNvNtCsk17MtNlfUKQ_11str_indices5lines13fro
 bb.a:
   %..i = tail call noundef i64 @llvm.umin.i64(i64 %1, i64 %2) ; 2 uses
   %i.a = icmp eq i64 %..i, 0
-  br i1 %i.a, label %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit.thread, label %.lr.ph
+  br i1 %i.a, label %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %bb.c
   %.sroa.01.0317 = phi i64 [ %i.e, %bb.c ], [ %..i, %bb.a ] ; 14 uses
@@ -3351,7 +3351,7 @@ bb.b:                                             ; preds = %.lr.ph
 bb.c:                                             ; preds = %bb.b
   %i.e = add i64 %.sroa.01.0317, -1               ; 2 uses
   %i.f = icmp eq i64 %i.e, 0
-  br i1 %i.f, label %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit.thread, label %.lr.ph
+  br i1 %i.f, label %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit, label %.lr.ph
 
 bb.d:                                             ; preds = %._crit_edge
   tail call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %.sroa.01.0317, i64 noundef %1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @66) #18
@@ -3364,11 +3364,6 @@ bb.e:                                             ; preds = %._crit_edge
   %..i97 = tail call noundef i64 @llvm.umin.i64(i64 range(i64 0, -9223372036854775808) %.sroa.01.0317, i64 %i.i)
   %.not.i = icmp eq i64 %i.i, 0
   br i1 %.not.i, label %bb.f, label %.lr.ph326
-
-_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit.thread: ; preds = %bb.c, %bb.a
-  %3 = tail call <2 x i64> @llvm.x86.sse2.psad.bw(<16 x i8> zeroinitializer, <16 x i8> zeroinitializer)
-  %4 = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %3)
-  br label %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread.a
 
 bb.f:                                             ; preds = %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit18, %bb.e
   %.sroa.023.0.i = phi i64 [ %.sroa.012.1.i14, %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit18 ], [ 0, %bb.e ] ; 2 uses
@@ -3646,13 +3641,10 @@ bb.ai:                                            ; preds = %bb.ah, %_RINvNtCsk1
   br i1 %i.dr, label %.lr.ph334, label %_RINvNtCsk17MtNlfUKQ_11str_indices5lines17count_breaks_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit
 
 _RINvNtCsk17MtNlfUKQ_11str_indices5lines17count_breaks_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit: ; preds = %bb.ai, %bb.f
-  %.lcssa = phi <16 x i8> [ zeroinitializer, %bb.f ], [ %i.do, %bb.ai ]
-  %.sroa.023.1.i.lcssa = phi i64 [ %.sroa.023.0.i, %bb.f ], [ %.sroa.023.2.i, %bb.ai ]
+  %.lcssa = phi <16 x i8> [ zeroinitializer, %bb.f ], [ %i.do, %bb.ai ] ; 2 uses
+  %.sroa.023.1.i.lcssa = phi i64 [ %.sroa.023.0.i, %bb.f ], [ %.sroa.023.2.i, %bb.ai ] ; 2 uses
   %.sroa.15.1.i.lcssa = phi i64 [ %.sroa.15.0.i, %bb.f ], [ %i.dp, %bb.ai ] ; 6 uses
   %.sroa.0.1.i.lcssa = phi ptr [ %.sroa.0.0.i, %bb.f ], [ %i.dq, %bb.ai ] ; 4 uses
-  %5 = tail call <2 x i64> @llvm.x86.sse2.psad.bw(<16 x i8> %.lcssa, <16 x i8> zeroinitializer) ; 2 uses
-  %.sroa.0.0.vec.extract.i29 = extractelement <2 x i64> %5, i64 0
-  %.sroa.0.8.vec.extract.i30 = extractelement <2 x i64> %5, i64 1
   %.not345 = icmp eq i64 %.sroa.15.1.i.lcssa, 0
   br i1 %.not345, label %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit, label %.lr.ph342
 
@@ -3729,31 +3721,41 @@ bb.as:                                            ; preds = %bb.ar
   %spec.select22.i = select i1 %i.et, i64 %.sroa.012.0.i340, i64 %i.dv
   br label %bb.aq
 
-_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit: ; preds = %bb.aq, %_RINvNtCsk17MtNlfUKQ_11str_indices5lines17count_breaks_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit
-  %.sroa.012.0.i.lcssa = phi i64 [ 0, %_RINvNtCsk17MtNlfUKQ_11str_indices5lines17count_breaks_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit ], [ %.sroa.012.1.i, %bb.aq ]
-  %i.eu = add i64 %.sroa.0.8.vec.extract.i30, %.sroa.023.1.i.lcssa
+_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit: ; preds = %bb.c, %bb.aq, %bb.a, %_RINvNtCsk17MtNlfUKQ_11str_indices5lines17count_breaks_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit
+  %.sroa.023.1.i.lcssa404 = phi i64 [ %.sroa.023.1.i.lcssa, %_RINvNtCsk17MtNlfUKQ_11str_indices5lines17count_breaks_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit ], [ 0, %bb.a ], [ %.sroa.023.1.i.lcssa, %bb.aq ], [ 0, %bb.c ]
+  %.lcssa403 = phi <16 x i8> [ %.lcssa, %_RINvNtCsk17MtNlfUKQ_11str_indices5lines17count_breaks_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit ], [ zeroinitializer, %bb.a ], [ %.lcssa, %bb.aq ], [ zeroinitializer, %bb.c ]
+  %.sroa.01.0.lcssa366376390402 = phi i64 [ %.sroa.01.0317, %_RINvNtCsk17MtNlfUKQ_11str_indices5lines17count_breaks_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit ], [ 0, %bb.a ], [ %.sroa.01.0317, %bb.aq ], [ 0, %bb.c ] ; 2 uses
+  %.lcssa316367374391401 = phi i1 [ false, %_RINvNtCsk17MtNlfUKQ_11str_indices5lines17count_breaks_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit ], [ true, %bb.a ], [ false, %bb.aq ], [ true, %bb.c ]
+  %.sroa.012.0.i.lcssa = phi i64 [ 0, %_RINvNtCsk17MtNlfUKQ_11str_indices5lines17count_breaks_implNtNtNtCskKLDkoKarTP_4core9core_arch3x867___m128iECs2wCc12Mnjqg_5ropey.exit ], [ 0, %bb.a ], [ %.sroa.012.1.i, %bb.aq ], [ 0, %bb.c ]
+  %3 = tail call <2 x i64> @llvm.x86.sse2.psad.bw(<16 x i8> %.lcssa403, <16 x i8> zeroinitializer) ; 2 uses
+  %.sroa.0.0.vec.extract.i29 = extractelement <2 x i64> %3, i64 0
+  %.sroa.0.8.vec.extract.i30 = extractelement <2 x i64> %3, i64 1
+  %i.eu = add i64 %.sroa.0.8.vec.extract.i30, %.sroa.023.1.i.lcssa404
   %i.ev = add i64 %i.eu, %.sroa.0.0.vec.extract.i29
-  %i.ew = add i64 %i.ev, %.sroa.012.0.i.lcssa     ; 3 uses
-  %.not424 = icmp ult i64 %.sroa.01.0317, %1
-  br i1 %.not424, label %bb.at, label %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread.a
+  %i.ew = add i64 %i.ev, %.sroa.012.0.i.lcssa     ; 2 uses
+  %4 = icmp uge i64 %.sroa.01.0.lcssa366376390402, %1
+  %or.cond.i = or i1 %.lcssa316367374391401, %4
+  br i1 %or.cond.i, label %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread, label %bb.at
 
 bb.at:                                            ; preds = %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit
-  %i.ex = getelementptr i8, ptr %0, i64 %.sroa.01.0317 ; 2 uses
+  %i.ex = getelementptr i8, ptr %0, i64 %.sroa.01.0.lcssa366376390402 ; 2 uses
   %i.ey = getelementptr i8, ptr %i.ex, i64 -1
   %i.ez = load i8, ptr %i.ey, align 1, !alias.scope !430, !noundef !5
   %i.fa = icmp eq i8 %i.ez, 13
-  br i1 %i.fa, label %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit, label %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread.a
+  br i1 %i.fa, label %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit, label %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread
 
 _RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit: ; preds = %bb.at
   %i.fb = load i8, ptr %i.ex, align 1, !alias.scope !430, !noundef !5
   %.not310 = icmp eq i8 %i.fb, 10
-  %6 = sext i1 %.not310 to i64
-  %spec.select423 = add i64 %i.ew, %6
+  %spec.select423 = add i64 %i.ew, -1
+  br i1 %.not310, label %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread.a, label %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread
+
+_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread: ; preds = %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit, %bb.at, %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit
   br label %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread.a
 
-_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread.a: ; preds = %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit, %bb.at, %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit, %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit.thread
-  %7 = phi i64 [ %spec.select423, %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit ], [ %4, %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit.thread ], [ %i.ew, %_RNvNtCsk17MtNlfUKQ_11str_indices5lines18count_breaks_up_to.exit ], [ %i.ew, %bb.at ]
-  ret i64 %7
+_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread.a: ; preds = %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit, %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread
+  %5 = phi i64 [ %i.ew, %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit.thread ], [ %spec.select423, %_RNvCsk17MtNlfUKQ_11str_indices18is_not_crlf_middle.exit ]
+  ret i64 %5
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
@@ -4072,7 +4074,6 @@ bb.d:                                             ; preds = %_RINvNtCsk17MtNlfUK
 
 vector.ph718:                                     ; preds = %.lr.ph558.preheader
   %n.vec719 = and i64 %i.dy, -4                   ; 3 uses
-  %3 = getelementptr i8, ptr %i.dw, i64 %n.vec719
   br label %vector.body720
 
 vector.body720:                                   ; preds = %vector.body720, %vector.ph718
@@ -4094,6 +4095,7 @@ vector.body720:                                   ; preds = %vector.body720, %ve
   br i1 %i.eq, label %middle.block727, label %vector.body720, !llvm.loop !444
 
 middle.block727:                                  ; preds = %vector.body720
+  %3 = getelementptr i8, ptr %i.dw, i64 %n.vec719
   %bin.rdx728 = add <2 x i64> %i.ep, %i.eo
   %i.er = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx728) ; 2 uses
   %cmp.n729 = icmp eq i64 %i.dy, %n.vec719
@@ -4168,7 +4170,6 @@ middle.block727:                                  ; preds = %vector.body720
 
 vector.ph734:                                     ; preds = %.lr.ph574.preheader
   %n.vec735 = and i64 %i.eg, -4                   ; 3 uses
-  %4 = getelementptr i8, ptr %i.ee, i64 %n.vec735
   %i.fo = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.sroa.0.1.i4.lcssa, i64 0
   br label %vector.body736
 
@@ -4191,6 +4192,7 @@ vector.body736:                                   ; preds = %vector.body736, %ve
   br i1 %i.fw, label %middle.block744, label %vector.body736, !llvm.loop !449
 
 middle.block744:                                  ; preds = %vector.body736
+  %4 = getelementptr i8, ptr %i.ee, i64 %n.vec735
   %bin.rdx745 = add <2 x i64> %i.fv, %i.fu
   %i.fx = tail call i64 @llvm.vector.reduce.add.v2i64(<2 x i64> %bin.rdx745) ; 2 uses
   %cmp.n746 = icmp eq i64 %i.eg, %n.vec735

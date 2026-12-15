@@ -202,9 +202,7 @@ vector.main.loop.iter.check486:                   ; preds = %vector.scevcheck482
   br i1 %min.iters.check487, label %vec.epilog.ph503, label %vector.ph488
 
 vector.ph488:                                     ; preds = %vector.main.loop.iter.check486
-  %6 = and i64 %i.dk, 12
   %n.vec489 = and i64 %i.dk, -16                  ; 4 uses
-  %7 = add i64 %indvars.iv, %n.vec489
   br label %vector.body490
 
 vector.body490:                                   ; preds = %vector.ph488, %vector.body490
@@ -235,6 +233,8 @@ vector.body490:                                   ; preds = %vector.ph488, %vect
   br i1 %i.ek, label %middle.block497, label %vector.body490, !llvm.loop !10
 
 middle.block497:                                  ; preds = %vector.body490
+  %6 = and i64 %i.dk, 12
+  %7 = add i64 %indvars.iv, %n.vec489
   %cmp.n498 = icmp eq i64 %i.dk, %n.vec489
   br i1 %cmp.n498, label %._crit_edge296, label %vec.epilog.iter.check500
 
@@ -245,7 +245,6 @@ vec.epilog.iter.check500:                         ; preds = %middle.block497
 vec.epilog.ph503:                                 ; preds = %vector.main.loop.iter.check486, %vec.epilog.iter.check500
   %vec.epilog.resume.val504 = phi i64 [ %n.vec489, %vec.epilog.iter.check500 ], [ 0, %vector.main.loop.iter.check486 ]
   %n.vec505 = and i64 %i.dk, -4                   ; 3 uses
-  %8 = add i64 %indvars.iv, %n.vec505
   br label %vec.epilog.vector.body506
 
 vec.epilog.vector.body506:                        ; preds = %vec.epilog.vector.body506, %vec.epilog.ph503
@@ -264,6 +263,7 @@ vec.epilog.vector.body506:                        ; preds = %vec.epilog.vector.b
   br i1 %i.es, label %vec.epilog.middle.block510, label %vec.epilog.vector.body506, !llvm.loop !11
 
 vec.epilog.middle.block510:                       ; preds = %vec.epilog.vector.body506
+  %8 = add i64 %indvars.iv, %n.vec505
   %cmp.n511 = icmp eq i64 %i.dk, %n.vec505
   br i1 %cmp.n511, label %._crit_edge296, label %vec.epilog.scalar.ph501.preheader
 
@@ -481,9 +481,7 @@ vector.main.loop.iter.check:                      ; preds = %vector.scevcheck
   br i1 %min.iters.check473, label %vec.epilog.ph, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
-  %9 = and i64 %i.ie, 12
   %n.vec = and i64 %i.ie, -16                     ; 4 uses
-  %10 = add i64 %indvars.iv383, %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -514,6 +512,8 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   br i1 %i.je, label %middle.block, label %vector.body, !llvm.loop !15
 
 middle.block:                                     ; preds = %vector.body
+  %9 = and i64 %i.ie, 12
+  %10 = add i64 %indvars.iv383, %n.vec
   %cmp.n = icmp eq i64 %i.ie, %n.vec
   br i1 %cmp.n, label %._crit_edge302, label %vec.epilog.iter.check
 
@@ -524,7 +524,6 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec477 = and i64 %i.ie, -4                   ; 3 uses
-  %11 = add i64 %indvars.iv383, %n.vec477
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
@@ -543,6 +542,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.jm, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !16
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %11 = add i64 %indvars.iv383, %n.vec477
   %cmp.n481 = icmp eq i64 %i.ie, %n.vec477
   br i1 %cmp.n481, label %._crit_edge302, label %vec.epilog.scalar.ph.preheader
 
@@ -893,6 +893,7 @@ bb.ac:                                            ; preds = %bb.ab
 
 .lr.ph335:                                        ; preds = %bb.ac
   %i.pg = add i32 %i.nm, -1
+  %12 = call i32 @llvm.umin.i32(i32 %i.pd, i32 %i.pf)
   %i.ph = add nuw i32 %i.pf, 1
   %wide.trip.count412 = zext i32 %i.ph to i64
   %i.pi = load i32, ptr %2, align 4, !tbaa !34    ; 2 uses
@@ -941,9 +942,7 @@ vector.main.loop.iter.check554:                   ; preds = %vector.scevcheck548
   br i1 %min.iters.check555, label %vec.epilog.ph571, label %vector.ph556
 
 vector.ph556:                                     ; preds = %vector.main.loop.iter.check554
-  %12 = and i64 %i.pn, 12
   %n.vec557 = and i64 %i.pn, -16                  ; 4 uses
-  %13 = or disjoint i64 %n.vec557, 1
   br label %vector.body558
 
 vector.body558:                                   ; preds = %vector.ph556, %vector.body558
@@ -974,17 +973,18 @@ vector.body558:                                   ; preds = %vector.ph556, %vect
   br i1 %i.qq, label %middle.block565, label %vector.body558, !llvm.loop !23
 
 middle.block565:                                  ; preds = %vector.body558
+  %13 = and i64 %i.pn, 12
+  %14 = or disjoint i64 %n.vec557, 1
   %cmp.n566 = icmp eq i64 %i.pn, %n.vec557
   br i1 %cmp.n566, label %._crit_edge328, label %vec.epilog.iter.check568
 
 vec.epilog.iter.check568:                         ; preds = %middle.block565
-  %min.epilog.iters.check570 = icmp eq i64 %12, 0
+  %min.epilog.iters.check570 = icmp eq i64 %13, 0
   br i1 %min.epilog.iters.check570, label %vec.epilog.scalar.ph569.preheader, label %vec.epilog.ph571, !prof !42
 
 vec.epilog.ph571:                                 ; preds = %vector.main.loop.iter.check554, %vec.epilog.iter.check568
   %vec.epilog.resume.val572 = phi i64 [ %n.vec557, %vec.epilog.iter.check568 ], [ 0, %vector.main.loop.iter.check554 ]
   %n.vec573 = and i64 %i.pn, -4                   ; 3 uses
-  %14 = or disjoint i64 %n.vec573, 1
   br label %vec.epilog.vector.body574
 
 vec.epilog.vector.body574:                        ; preds = %vec.epilog.vector.body574, %vec.epilog.ph571
@@ -1003,11 +1003,12 @@ vec.epilog.vector.body574:                        ; preds = %vec.epilog.vector.b
   br i1 %i.qy, label %vec.epilog.middle.block578, label %vec.epilog.vector.body574, !llvm.loop !24
 
 vec.epilog.middle.block578:                       ; preds = %vec.epilog.vector.body574
+  %15 = or disjoint i64 %n.vec573, 1
   %cmp.n579 = icmp eq i64 %i.pn, %n.vec573
   br i1 %cmp.n579, label %._crit_edge328, label %vec.epilog.scalar.ph569.preheader
 
 vec.epilog.scalar.ph569.preheader:                ; preds = %iter.check567, %vector.scevcheck548, %vec.epilog.iter.check568, %vec.epilog.middle.block578
-  %indvars.iv403.ph = phi i64 [ 1, %iter.check567 ], [ 1, %vector.scevcheck548 ], [ %13, %vec.epilog.iter.check568 ], [ %14, %vec.epilog.middle.block578 ] ; 4 uses
+  %indvars.iv403.ph = phi i64 [ 1, %iter.check567 ], [ 1, %vector.scevcheck548 ], [ %14, %vec.epilog.iter.check568 ], [ %15, %vec.epilog.middle.block578 ] ; 4 uses
   %i.qz = sub nsw i64 %i.pm, %indvars.iv403.ph
   %xtraiter601 = and i64 %i.qz, 7                 ; 2 uses
   %lcmp.mod602.not = icmp eq i64 %xtraiter601, 0
@@ -1119,8 +1120,7 @@ vec.epilog.scalar.ph569:                          ; preds = %vec.epilog.scalar.p
   br i1 %exitcond413.not, label %._crit_edge336, label %iter.check567, !llvm.loop !27
 
 ._crit_edge336:                                   ; preds = %._crit_edge328
-  %smin410 = call i32 @llvm.smin.i32(i32 %i.pd, i32 %i.pf)
-  store i32 %smin410, ptr %i.c, align 4, !tbaa !34
+  store i32 %12, ptr %i.c, align 4, !tbaa !34
   store i32 %i.pp, ptr %i.h, align 4, !tbaa !34
   br label %bb.ad
 
@@ -1174,6 +1174,7 @@ bb.af:                                            ; preds = %bb.ae, %bb.ad
 .lr.ph349:                                        ; preds = %bb.af
   %i.tx = load i32, ptr %i.f, align 4, !tbaa !34  ; 5 uses
   %i.ty = add i32 %i.nm, -1
+  %smin422 = call i32 @llvm.smin.i32(i32 %i.tw, i32 %i.tx)
   %i.tz = add nuw i32 %i.tw, 1
   %wide.trip.count424 = zext i32 %i.tz to i64
   %.not249338 = icmp slt i32 %i.tx, 1
@@ -1226,9 +1227,7 @@ vector.main.loop.iter.check521:                   ; preds = %vector.scevcheck513
   br i1 %min.iters.check522, label %vec.epilog.ph538, label %vector.ph523
 
 vector.ph523:                                     ; preds = %vector.main.loop.iter.check521
-  %15 = and i64 %i.ud, 12
   %n.vec524 = and i64 %i.ud, -16                  ; 4 uses
-  %16 = or disjoint i64 %n.vec524, 1
   br label %vector.body525
 
 vector.body525:                                   ; preds = %vector.ph523, %vector.body525
@@ -1259,17 +1258,18 @@ vector.body525:                                   ; preds = %vector.ph523, %vect
   br i1 %i.vj, label %middle.block532, label %vector.body525, !llvm.loop !28
 
 middle.block532:                                  ; preds = %vector.body525
+  %16 = and i64 %i.ud, 12
+  %17 = or disjoint i64 %n.vec524, 1
   %cmp.n533 = icmp eq i64 %i.ud, %n.vec524
   br i1 %cmp.n533, label %._crit_edge342, label %vec.epilog.iter.check535
 
 vec.epilog.iter.check535:                         ; preds = %middle.block532
-  %min.epilog.iters.check537 = icmp eq i64 %15, 0
+  %min.epilog.iters.check537 = icmp eq i64 %16, 0
   br i1 %min.epilog.iters.check537, label %vec.epilog.scalar.ph536.preheader, label %vec.epilog.ph538, !prof !42
 
 vec.epilog.ph538:                                 ; preds = %vector.main.loop.iter.check521, %vec.epilog.iter.check535
   %vec.epilog.resume.val539 = phi i64 [ %n.vec524, %vec.epilog.iter.check535 ], [ 0, %vector.main.loop.iter.check521 ]
   %n.vec540 = and i64 %i.ud, -4                   ; 3 uses
-  %17 = or disjoint i64 %n.vec540, 1
   br label %vec.epilog.vector.body541
 
 vec.epilog.vector.body541:                        ; preds = %vec.epilog.vector.body541, %vec.epilog.ph538
@@ -1288,11 +1288,12 @@ vec.epilog.vector.body541:                        ; preds = %vec.epilog.vector.b
   br i1 %i.vr, label %vec.epilog.middle.block545, label %vec.epilog.vector.body541, !llvm.loop !29
 
 vec.epilog.middle.block545:                       ; preds = %vec.epilog.vector.body541
+  %18 = or disjoint i64 %n.vec540, 1
   %cmp.n546 = icmp eq i64 %i.ud, %n.vec540
   br i1 %cmp.n546, label %._crit_edge342, label %vec.epilog.scalar.ph536.preheader
 
 vec.epilog.scalar.ph536.preheader:                ; preds = %iter.check534, %vector.scevcheck513, %vec.epilog.iter.check535, %vec.epilog.middle.block545
-  %indvars.iv414.ph = phi i64 [ 1, %iter.check534 ], [ 1, %vector.scevcheck513 ], [ %16, %vec.epilog.iter.check535 ], [ %17, %vec.epilog.middle.block545 ] ; 4 uses
+  %indvars.iv414.ph = phi i64 [ 1, %iter.check534 ], [ 1, %vector.scevcheck513 ], [ %17, %vec.epilog.iter.check535 ], [ %18, %vec.epilog.middle.block545 ] ; 4 uses
   %i.vs = sub nsw i64 %i.uc, %indvars.iv414.ph
   %xtraiter604 = and i64 %i.vs, 7                 ; 2 uses
   %lcmp.mod605.not = icmp eq i64 %xtraiter604, 0
@@ -1405,7 +1406,6 @@ vec.epilog.scalar.ph536:                          ; preds = %vec.epilog.scalar.p
   br i1 %exitcond425.not, label %..loopexit_crit_edge, label %bb.ag, !llvm.loop !32
 
 ..loopexit_crit_edge:                             ; preds = %._crit_edge342
-  %smin422 = call i32 @llvm.smin.i32(i32 %i.tw, i32 %i.tx)
   store i32 %smin422, ptr %i.c, align 4, !tbaa !34
   store i32 %storemerge.lcssa, ptr %i.h, align 4, !tbaa !34
   br label %.loopexit
@@ -1461,6 +1461,9 @@ declare i32 @llvm.smin.i32(i32, i32) #3
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #4
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umin.i32(i32, i32) #3
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #5

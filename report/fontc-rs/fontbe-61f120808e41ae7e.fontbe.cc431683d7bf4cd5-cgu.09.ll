@@ -204,10 +204,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.r = icmp eq i64 %i.q, 0
   %i.s = select i1 %i.r, i64 8, i64 %i.q
   %n.vec = sub nsw i64 %i.h, %i.s                 ; 3 uses
-  %5 = shl i64 %n.vec, 1
-  %6 = getelementptr i8, ptr %2, i64 %5
-  %7 = shl i64 %n.vec, 2
-  %8 = getelementptr i8, ptr %.promoted, i64 %7
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -228,11 +224,18 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <4 x i16> %strided.vec25, ptr %i.y, align 2, !alias.scope !1011, !noalias !1010
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.z = icmp eq i64 %index.next, %n.vec
-  br i1 %i.z, label %.lr.ph.preheader27, label %vector.body, !llvm.loop !1008
+  br i1 %i.z, label %.lr.ph.preheader27.loopexit, label %vector.body, !llvm.loop !1008
 
-.lr.ph.preheader27:                               ; preds = %vector.body, %vector.memcheck, %.lr.ph.preheader
-  %.sroa.4.013.ph = phi ptr [ %2, %vector.memcheck ], [ %2, %.lr.ph.preheader ], [ %6, %vector.body ]
-  %.ph = phi ptr [ %.promoted, %vector.memcheck ], [ %.promoted, %.lr.ph.preheader ], [ %8, %vector.body ]
+.lr.ph.preheader27.loopexit:                      ; preds = %vector.body
+  %5 = shl i64 %n.vec, 1
+  %6 = getelementptr i8, ptr %2, i64 %5
+  %7 = shl i64 %n.vec, 2
+  %8 = getelementptr i8, ptr %.promoted, i64 %7
+  br label %.lr.ph.preheader27
+
+.lr.ph.preheader27:                               ; preds = %.lr.ph.preheader27.loopexit, %vector.memcheck, %.lr.ph.preheader
+  %.sroa.4.013.ph = phi ptr [ %2, %vector.memcheck ], [ %2, %.lr.ph.preheader ], [ %6, %.lr.ph.preheader27.loopexit ]
+  %.ph = phi ptr [ %.promoted, %vector.memcheck ], [ %.promoted, %.lr.ph.preheader ], [ %8, %.lr.ph.preheader27.loopexit ]
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader27, %.lr.ph

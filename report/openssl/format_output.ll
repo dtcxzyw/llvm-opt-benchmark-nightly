@@ -204,10 +204,7 @@ bb.v:                                             ; preds = %bb.u, %bb.t
 bb.w:                                             ; preds = %.lr.ph176, %bb.ak
   %.1109174 = phi ptr [ %.0108, %.lr.ph176 ], [ %.2, %bb.ak ] ; 3 uses
   %.1111173 = phi ptr [ %.0110, %.lr.ph176 ], [ %spec.select, %bb.ak ] ; 3 uses
-  %.1118172 = phi i64 [ %.0117, %.lr.ph176 ], [ %9, %bb.ak ]
-  %9 = add i64 %.1118172, -32                     ; 3 uses
-  %.tr = trunc i64 %9 to i32
-  %10 = shl i32 %.tr, 3                           ; 4 uses
+  %.1118172 = phi i64 [ %.0117, %.lr.ph176 ], [ %15, %bb.ak ] ; 2 uses
   %i.bi = call fastcc i32 @convert_bn_memory(ptr noundef %.1111173, ptr noundef %i.a, ptr noundef %i.d, ptr noundef %7) ; 3 uses
   %i.bj = call fastcc i32 @convert_bn_memory(ptr noundef %.1109174, ptr noundef %i.b, ptr noundef %i.e, ptr noundef %8) ; 3 uses
   %i.bk = load i8, ptr %i.a, align 16, !tbaa !9   ; 2 uses
@@ -215,6 +212,9 @@ bb.w:                                             ; preds = %.lr.ph176, %bb.ak
   br i1 %.not137164, label %._crit_edge.thread, label %.lr.ph
 
 ._crit_edge.thread:                               ; preds = %bb.w
+  %9 = add i64 %.1118172, -32                     ; 2 uses
+  %.tr194 = trunc i64 %9 to i32
+  %10 = shl i32 %.tr194, 3
   store i8 0, ptr %i.c, align 16, !tbaa !9
   br label %bb.x
 
@@ -248,17 +248,22 @@ bb.w:                                             ; preds = %.lr.ph176, %bb.ak
 ._crit_edge:                                      ; preds = %.lr.ph
   %i.bx = icmp eq i32 %.1116, 0
   %i.by = icmp eq i32 %.1114, 0
+  %11 = add i64 %.1118172, -32                    ; 6 uses
+  %.tr = trunc i64 %11 to i32
+  %12 = shl i32 %.tr, 3                           ; 4 uses
   store i8 0, ptr %.1121, align 1, !tbaa !9
   br i1 %i.bx, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %._crit_edge.thread, %._crit_edge
+  %13 = phi i32 [ %10, %._crit_edge.thread ], [ %12, %._crit_edge ]
+  %14 = phi i64 [ %9, %._crit_edge.thread ], [ %11, %._crit_edge ]
   %i.bz = icmp ugt i32 %i.bj, %i.bi
   %i.ca = select i1 %i.bz, ptr %i.b, ptr %i.a
-  %i.cb = call i32 (ptr, ...) @test_printf_stderr(ptr noundef nonnull @.str.19, ptr noundef nonnull %i.ca, i32 noundef %10) #9 ; 0 uses
+  %i.cb = call i32 (ptr, ...) @test_printf_stderr(ptr noundef nonnull @.str.19, ptr noundef nonnull %i.ca, i32 noundef %13) #9 ; 0 uses
   br label %bb.ak
 
 bb.y:                                             ; preds = %._crit_edge
-  %i.cc = icmp eq i32 %10, 0                      ; 5 uses
+  %i.cc = icmp eq i32 %12, 0                      ; 5 uses
   %or.cond7 = and i1 %i.g, %i.cc
   br i1 %or.cond7, label %bb.z, label %bb.aa
 
@@ -272,7 +277,7 @@ bb.aa:                                            ; preds = %bb.y
   br i1 %or.cond9, label %bb.ab, label %.thread
 
 bb.ab:                                            ; preds = %bb.aa
-  %i.cf = call i32 (ptr, ...) @test_printf_stderr(ptr noundef nonnull @.str.21, ptr noundef nonnull %i.a, i32 noundef %10) #9 ; 0 uses
+  %i.cf = call i32 (ptr, ...) @test_printf_stderr(ptr noundef nonnull @.str.21, ptr noundef nonnull %i.a, i32 noundef %12) #9 ; 0 uses
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab, %bb.z
@@ -289,7 +294,7 @@ bb.ad:                                            ; preds = %bb.ac
   br i1 %or.cond13, label %bb.ae, label %bb.af
 
 bb.ae:                                            ; preds = %.thread
-  %i.ci = call i32 (ptr, ...) @test_printf_stderr(ptr noundef nonnull @.str.23, ptr noundef nonnull %i.b, i32 noundef %10) #9 ; 0 uses
+  %i.ci = call i32 (ptr, ...) @test_printf_stderr(ptr noundef nonnull @.str.23, ptr noundef nonnull %i.b, i32 noundef %12) #9 ; 0 uses
   br label %bb.af
 
 bb.af:                                            ; preds = %bb.ae, %.thread, %bb.ad
@@ -313,13 +318,14 @@ bb.aj:                                            ; preds = %bb.ai, %bb.ah
   br label %bb.ak
 
 bb.ak:                                            ; preds = %bb.ai, %bb.ah, %bb.af, %bb.aj, %bb.x
+  %15 = phi i64 [ %11, %bb.ai ], [ %11, %bb.ah ], [ %11, %bb.af ], [ %11, %bb.aj ], [ %14, %bb.x ] ; 2 uses
   %.not140 = icmp eq ptr %.1111173, null
   %i.cm = getelementptr inbounds nuw i8, ptr %.1111173, i64 32
   %spec.select = select i1 %.not140, ptr null, ptr %i.cm
   %.not141 = icmp eq ptr %.1109174, null
   %i.cn = getelementptr inbounds nuw i8, ptr %.1109174, i64 32
   %.2 = select i1 %.not141, ptr null, ptr %i.cn
-  %.not136 = icmp eq i64 %9, 0
+  %.not136 = icmp eq i64 %15, 0
   br i1 %.not136, label %._crit_edge177, label %bb.w, !llvm.loop !28
 
 .thread156:                                       ; preds = %test_bignum_zero_print.exit, %test_bignum_zero_print.exit154

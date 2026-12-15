@@ -204,8 +204,8 @@ _ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i.i: ; preds = %._crit_edge.
   %i.cr = zext nneg i32 %i.cq to i64              ; 9 uses
   %i.cs = shl nuw nsw i64 %i.cr, 2                ; 8 uses
   %i.ct = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.cs) #27 ; 15 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.ct, i8 0, i64 %i.cs, i1 false), !tbaa !35
   %24 = getelementptr inbounds nuw i8, ptr %i.ct, i64 %i.cs ; 8 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.ct, i8 0, i64 %i.cs, i1 false), !tbaa !35
   %i.cu = load ptr, ptr %i.bw, align 8, !tbaa !41 ; 2 uses
   %i.cv = load ptr, ptr %i.ca, align 8, !tbaa !41 ; 2 uses
   %.not93101.i = icmp eq ptr %i.cu, %i.cv
@@ -608,11 +608,15 @@ _ZSt10__distanceINSt8__detail14_Node_iteratorIiLb1ELb0EEEENSt15iterator_traitsIT
 _ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i.i: ; preds = %_ZSt10__distanceINSt8__detail14_Node_iteratorIiLb1ELb0EEEENSt15iterator_traitsIT_E15difference_typeES4_S4_St18input_iterator_tag.exit.i.i.i
   %i.vy = shl nuw nsw i64 %i.vw, 2
   %i.vz = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.vy) #27
-          to label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i unwind label %bb.dq ; 7 uses
+          to label %.noexc5.i.i unwind label %bb.dq ; 7 uses
 
-.lr.ph.i.i.i.i.i.i.i.i.i.i.i:                     ; preds = %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
-  %.08.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.wc, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ], [ %i.vz, %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i.i ] ; 2 uses
-  %.sroa.03.07.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.wd, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ], [ %i.vu, %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i.i ] ; 2 uses
+.noexc5.i.i:                                      ; preds = %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i.i
+  %28 = getelementptr inbounds nuw [4 x i8], ptr %i.vz, i64 %i.vw ; 2 uses
+  br label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i.i.i.i.i.i:                     ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i, %.noexc5.i.i
+  %.08.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.wc, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ], [ %i.vz, %.noexc5.i.i ] ; 2 uses
+  %.sroa.03.07.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.wd, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ], [ %i.vu, %.noexc5.i.i ] ; 2 uses
   %i.wa = getelementptr inbounds nuw i8, ptr %.sroa.03.07.i.i.i.i.i.i.i.i.i.i.i, i64 8
   %i.wb = load i32, ptr %i.wa, align 4, !tbaa !35
   store i32 %i.wb, ptr %.08.i.i.i.i.i.i.i.i.i.i.i, align 4, !tbaa !35
@@ -622,7 +626,6 @@ _ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i.i: ; preds = %_ZSt10__distan
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i, label %_ZNSt6vectorIiSaIiEEC2INSt8__detail14_Node_iteratorIiLb1ELb0EEEvEET_S6_RKS0_.exit.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i, !llvm.loop !195
 
 _ZNSt6vectorIiSaIiEEC2INSt8__detail14_Node_iteratorIiLb1ELb0EEEvEET_S6_RKS0_.exit.i: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
-  %28 = getelementptr inbounds nuw [4 x i8], ptr %i.vz, i64 %i.vw ; 2 uses
   %i.we = ptrtoint ptr %i.wc to i64
   %i.wf = ptrtoint ptr %i.vz to i64               ; 2 uses
   %i.wg = sub i64 %i.we, %i.wf
@@ -851,11 +854,15 @@ _ZSt10__distanceINSt8__detail14_Node_iteratorIiLb1ELb0EEEENSt15iterator_traitsIT
 _ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i95.i: ; preds = %_ZSt10__distanceINSt8__detail14_Node_iteratorIiLb1ELb0EEEENSt15iterator_traitsIT_E15difference_typeES4_S4_St18input_iterator_tag.exit.i.i94.i
   %i.yu = shl nuw nsw i64 %i.yr, 2
   %i.yv = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.yu) #27
-          to label %.lr.ph.i.i.i.i.i.i.i.i.i.i99.i unwind label %bb.dq ; 7 uses
+          to label %.noexc5.i98.i unwind label %bb.dq ; 7 uses
 
-.lr.ph.i.i.i.i.i.i.i.i.i.i99.i:                   ; preds = %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i95.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i99.i
-  %.08.i.i.i.i.i.i.i.i.i.i100.i = phi ptr [ %i.yy, %.lr.ph.i.i.i.i.i.i.i.i.i.i99.i ], [ %i.yv, %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i95.i ] ; 2 uses
-  %.sroa.03.07.i.i.i.i.i.i.i.i.i.i101.i = phi ptr [ %i.yz, %.lr.ph.i.i.i.i.i.i.i.i.i.i99.i ], [ %i.yp, %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i95.i ] ; 2 uses
+.noexc5.i98.i:                                    ; preds = %_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i95.i
+  %29 = getelementptr inbounds nuw [4 x i8], ptr %i.yv, i64 %i.yr ; 2 uses
+  br label %.lr.ph.i.i.i.i.i.i.i.i.i.i99.i
+
+.lr.ph.i.i.i.i.i.i.i.i.i.i99.i:                   ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i99.i, %.noexc5.i98.i
+  %.08.i.i.i.i.i.i.i.i.i.i100.i = phi ptr [ %i.yy, %.lr.ph.i.i.i.i.i.i.i.i.i.i99.i ], [ %i.yv, %.noexc5.i98.i ] ; 2 uses
+  %.sroa.03.07.i.i.i.i.i.i.i.i.i.i101.i = phi ptr [ %i.yz, %.lr.ph.i.i.i.i.i.i.i.i.i.i99.i ], [ %i.yp, %.noexc5.i98.i ] ; 2 uses
   %i.yw = getelementptr inbounds nuw i8, ptr %.sroa.03.07.i.i.i.i.i.i.i.i.i.i101.i, i64 8
   %i.yx = load i32, ptr %i.yw, align 4, !tbaa !35
   store i32 %i.yx, ptr %.08.i.i.i.i.i.i.i.i.i.i100.i, align 4, !tbaa !35
@@ -865,7 +872,6 @@ _ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm.exit.i.i95.i: ; preds = %_ZSt10__dist
   br i1 %.not.i.i.i.i.i.i.i.i.i.i102.i, label %_ZNSt6vectorIiSaIiEEC2INSt8__detail14_Node_iteratorIiLb1ELb0EEEvEET_S6_RKS0_.exit107.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i99.i, !llvm.loop !195
 
 _ZNSt6vectorIiSaIiEEC2INSt8__detail14_Node_iteratorIiLb1ELb0EEEvEET_S6_RKS0_.exit107.i: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i99.i
-  %29 = getelementptr inbounds nuw [4 x i8], ptr %i.yv, i64 %i.yr ; 2 uses
   %i.za = ptrtoint ptr %i.yy to i64
   %i.zb = ptrtoint ptr %i.yv to i64               ; 2 uses
   %i.zc = sub i64 %i.za, %i.zb
@@ -1268,8 +1274,8 @@ _ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i.i: ; preds = %bb.eh
 
 _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i.i: ; preds = %.noexc84
   %.idx.i.i.i.i.i.i.i.i = shl nuw nsw i64 %i.afu, 2 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr align 4 %i.aft, i8 0, i64 %.idx.i.i.i.i.i.i.i.i, i1 false), !tbaa !35, !noalias !235
   %30 = getelementptr inbounds nuw i8, ptr %i.aft, i64 %.idx.i.i.i.i.i.i.i.i
+  call void @llvm.memset.p0.i64(ptr align 4 %i.aft, i8 0, i64 %.idx.i.i.i.i.i.i.i.i, i1 false), !tbaa !35, !noalias !235
   br label %.lr.ph.i70
 
 .lr.ph.i70:                                       ; preds = %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i.i, %.noexc84
@@ -1305,7 +1311,6 @@ vector.main.loop.iter.check551:                   ; preds = %iter.check568
   br i1 %min.iters.check552, label %vec.epilog.ph572, label %vector.ph553
 
 vector.ph553:                                     ; preds = %vector.main.loop.iter.check551
-  %31 = and i64 %wide.trip.count51.i, 24
   %n.vec554 = and i64 %wide.trip.count51.i, 2147483616 ; 4 uses
   %broadcast.splatinsert555 = insertelement <8 x i32> poison, i32 %4, i64 0
   %broadcast.splat556 = shufflevector <8 x i32> %broadcast.splatinsert555, <8 x i32> poison, <8 x i32> zeroinitializer ; 4 uses
@@ -1347,6 +1352,7 @@ vector.body561:                                   ; preds = %vector.ph553, %vect
   br i1 %i.agy, label %middle.block567, label %vector.body561, !llvm.loop !208
 
 middle.block567:                                  ; preds = %vector.body561
+  %31 = and i64 %wide.trip.count51.i, 24
   %cmp.n = icmp eq i64 %n.vec554, %wide.trip.count51.i
   br i1 %cmp.n, label %._crit_edge.i73, label %vec.epilog.iter.check569
 

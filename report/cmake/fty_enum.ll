@@ -204,7 +204,6 @@ bb.a:
 .lr.ph:                                           ; preds = %.preheader, %Compare.exit
   %.087 = phi i32 [ %i.m, %Compare.exit ], [ %i.f, %.preheader ] ; 3 uses
   %.01786 = phi ptr [ %i.n, %Compare.exit ], [ %i.a, %.preheader ] ; 2 uses
-  %2 = load ptr, ptr %.01786, align 8, !tbaa !25
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %.lr.ph
@@ -212,10 +211,14 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph
   %i.i = load i8, ptr %.029.i, align 1, !tbaa !29 ; 2 uses
   %cond.i = icmp eq i8 %i.i, 32
   %i.j = getelementptr inbounds nuw i8, ptr %.029.i, i64 1
-  br i1 %cond.i, label %bb.b, label %.critedge.i, !llvm.loop !0
+  br i1 %cond.i, label %bb.b, label %.critedge.i.preheader, !llvm.loop !0
 
-.critedge.i:                                      ; preds = %bb.b, %.critedge.i
-  %.028.i = phi ptr [ %i.l, %.critedge.i ], [ %2, %bb.b ] ; 4 uses
+.critedge.i.preheader:                            ; preds = %bb.b
+  %2 = load ptr, ptr %.01786, align 8, !tbaa !25
+  br label %.critedge.i
+
+.critedge.i:                                      ; preds = %.critedge.i.preheader, %.critedge.i
+  %.028.i = phi ptr [ %i.l, %.critedge.i ], [ %2, %.critedge.i.preheader ] ; 4 uses
   %i.k = load i8, ptr %.028.i, align 1, !tbaa !29 ; 2 uses
   %cond40.i = icmp eq i8 %i.k, 32
   %i.l = getelementptr inbounds nuw i8, ptr %.028.i, i64 1
@@ -423,7 +426,6 @@ bb.a:
 .lr.ph:                                           ; preds = %.preheader, %Compare.exit
   %.089 = phi ptr [ %i.u, %Compare.exit ], [ %i.f, %.preheader ] ; 2 uses
   %.01988 = phi i32 [ %i.t, %Compare.exit ], [ %i.b, %.preheader ] ; 3 uses
-  %2 = load ptr, ptr %.089, align 8, !tbaa !25
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %.lr.ph
@@ -431,10 +433,14 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph
   %i.p = load i8, ptr %.029.i, align 1, !tbaa !29 ; 2 uses
   %cond.i = icmp eq i8 %i.p, 32
   %i.q = getelementptr inbounds nuw i8, ptr %.029.i, i64 1
-  br i1 %cond.i, label %bb.b, label %.critedge.i, !llvm.loop !0
+  br i1 %cond.i, label %bb.b, label %.critedge.i.preheader, !llvm.loop !0
 
-.critedge.i:                                      ; preds = %bb.b, %.critedge.i
-  %.028.i = phi ptr [ %i.s, %.critedge.i ], [ %2, %bb.b ] ; 4 uses
+.critedge.i.preheader:                            ; preds = %bb.b
+  %2 = load ptr, ptr %.089, align 8, !tbaa !25
+  br label %.critedge.i
+
+.critedge.i:                                      ; preds = %.critedge.i.preheader, %.critedge.i
+  %.028.i = phi ptr [ %i.s, %.critedge.i ], [ %2, %.critedge.i.preheader ] ; 4 uses
   %i.r = load i8, ptr %.028.i, align 1, !tbaa !29 ; 2 uses
   %cond40.i = icmp eq i8 %i.r, 32
   %i.s = getelementptr inbounds nuw i8, ptr %.028.i, i64 1

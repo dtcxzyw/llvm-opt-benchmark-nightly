@@ -204,11 +204,15 @@ _ZNSt6vectorIN9grpc_core8channelz12ChannelTrace5EntryESaIS3_EEC2ISt13move_iterat
 
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZNSt6vectorIN9grpc_core8channelz12ChannelTrace5EntryESaIS3_EE17_S_check_init_lenEmRKS4_.exit.i.i
   %i.k = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.f) #25
-          to label %.lr.ph.i.i.i.i.i.i unwind label %_ZNSt12_Vector_baseIN9grpc_core8channelz12ChannelTrace5EntryESaIS3_EED2Ev.exit.i ; 3 uses
+          to label %.noexc5.i unwind label %_ZNSt12_Vector_baseIN9grpc_core8channelz12ChannelTrace5EntryESaIS3_EED2Ev.exit.i ; 3 uses
 
-.lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.preheader.i.i, %.lr.ph.i.i.i.i.i.i
-  %.012.i.i.i.i.i.i = phi ptr [ %i.p, %.lr.ph.i.i.i.i.i.i ], [ %i.k, %.lr.ph.i.i.i.i.preheader.i.i ] ; 3 uses
-  %.sroa.08.011.i.i.i.i.i.i = phi ptr [ %i.o, %.lr.ph.i.i.i.i.i.i ], [ %i.a, %.lr.ph.i.i.i.i.preheader.i.i ] ; 3 uses
+.noexc5.i:                                        ; preds = %.lr.ph.i.i.i.i.preheader.i.i
+  %1 = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.f
+  br label %.lr.ph.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.i.i, %.noexc5.i
+  %.012.i.i.i.i.i.i = phi ptr [ %i.p, %.lr.ph.i.i.i.i.i.i ], [ %i.k, %.noexc5.i ] ; 3 uses
+  %.sroa.08.011.i.i.i.i.i.i = phi ptr [ %i.o, %.lr.ph.i.i.i.i.i.i ], [ %i.a, %.noexc5.i ] ; 3 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.012.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) %.sroa.08.011.i.i.i.i.i.i, i64 24, i1 false)
   %i.l = getelementptr inbounds nuw i8, ptr %.012.i.i.i.i.i.i, i64 24
   %i.m = getelementptr inbounds nuw i8, ptr %.sroa.08.011.i.i.i.i.i.i, i64 24 ; 2 uses
@@ -229,7 +233,6 @@ _ZNSt12_Vector_baseIN9grpc_core8channelz12ChannelTrace5EntryESaIS3_EED2Ev.exit.i
           to label %_ZNSt6vectorIN9grpc_core8channelz12ChannelTrace5EntryESaIS3_EED2Ev.exit unwind label %bb.d
 
 _ZNSt6vectorIN9grpc_core8channelz12ChannelTrace5EntryESaIS3_EEC2ISt13move_iteratorIN9__gnu_cxx17__normal_iteratorIPS3_S5_EEEvEET_SD_RKS4_.exit: ; preds = %.lr.ph.i.i.i.i.i.i
-  %1 = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.f
   %.pre = load ptr, ptr %0, align 8, !tbaa !36    ; 4 uses
   %.pre19 = load ptr, ptr %i.b, align 8, !tbaa !88 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses

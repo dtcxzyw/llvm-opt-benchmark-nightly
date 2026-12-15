@@ -202,10 +202,14 @@ bb.t:                                             ; preds = %bb.s
   %.not89.i = icmp eq ptr %i.cb, null
   %i.cc = icmp ugt ptr %i.cb, %.068.i
   %or.cond.i = select i1 %.not89.i, i1 true, i1 %i.cc
-  br i1 %or.cond.i, label %.loopexit.i, label %.preheader
+  br i1 %or.cond.i, label %.loopexit.i, label %3
 
-.preheader:                                       ; preds = %bb.t, %.preheader
-  %.067.i = phi ptr [ %i.cd, %.preheader ], [ %i.cb, %bb.t ] ; 3 uses
+3:                                                ; preds = %bb.t
+  %4 = getelementptr inbounds nuw i8, ptr %i.cb, i64 1 ; 2 uses
+  br label %.preheader
+
+.preheader:                                       ; preds = %.preheader, %3
+  %.067.i = phi ptr [ %i.cb, %3 ], [ %i.cd, %.preheader ] ; 3 uses
   %i.cd = getelementptr inbounds i8, ptr %.067.i, i64 -1 ; 2 uses
   %i.ce = load i8, ptr %i.cd, align 1
   %i.cf = sext i8 %i.ce to i64
@@ -216,7 +220,6 @@ bb.t:                                             ; preds = %bb.s
   br i1 %.not90.i, label %bb.u, label %.preheader, !llvm.loop !16
 
 bb.u:                                             ; preds = %.preheader
-  %3 = getelementptr inbounds nuw i8, ptr %i.cb, i64 1 ; 2 uses
   store i8 0, ptr %.067.i, align 1
   store i8 0, ptr %.068.i, align 1
   %i.cj = call i32 @get_log_level() #12
@@ -224,11 +227,11 @@ bb.u:                                             ; preds = %.preheader
   br i1 %i.ck, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u
-  call void (i32, ptr, ...) @log_var(i32 noundef 5, ptr noundef nonnull @.str.33, ptr noundef nonnull %.069.i, ptr noundef nonnull %3) #12
+  call void (i32, ptr, ...) @log_var(i32 noundef 5, ptr noundef nonnull @.str.33, ptr noundef nonnull %.069.i, ptr noundef nonnull %4) #12
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %bb.u
-  %i.cl = call i32 (ptr, ptr, ptr, ...) @setenvf(ptr noundef nonnull %i.aj, ptr noundef nonnull %.069.i, ptr noundef nonnull @.str.6, ptr noundef nonnull %3) #12
+  %i.cl = call i32 (ptr, ptr, ptr, ...) @setenvf(ptr noundef nonnull %i.aj, ptr noundef nonnull %.069.i, ptr noundef nonnull @.str.6, ptr noundef nonnull %4) #12
   %.not91.i = icmp eq i32 %i.cl, 0
   br i1 %.not91.i, label %bb.y, label %bb.x
 

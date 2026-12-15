@@ -62,7 +62,6 @@ bb.b:                                             ; preds = %bb.a
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.preheader
   %n.vec = and i64 %i.x, -4                       ; 3 uses
-  %6 = shl i64 %n.vec, 1                          ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -82,6 +81,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ae, label %middle.block, label %vector.body, !llvm.loop !33
 
 middle.block:                                     ; preds = %vector.body
+  %6 = shl i64 %n.vec, 1                          ; 2 uses
   %cmp.n = icmp eq i64 %i.x, %n.vec
   br i1 %cmp.n, label %._crit_edge.i.i, label %.lr.ph.i.i.preheader294
 
@@ -484,8 +484,7 @@ expand_components.exit.i:                         ; preds = %.split199.us.loopex
 
 solver_run.exit:                                  ; preds = %.lr.ph.i80.i, %expand_components.exit.i
   tail call void @free(ptr noundef %.sroa.0.7106.i) #17
-  %i.avs = load i32, ptr %i.agh, align 8, !tbaa !124 ; 9 uses
-  %7 = shl nsw i32 %i.avs, 1                      ; 2 uses
+  %i.avs = load i32, ptr %i.agh, align 8, !tbaa !124 ; 10 uses
   %i.avt = icmp sgt i32 %i.avs, 0                 ; 3 uses
   br i1 %i.avt, label %.lr.ph.i, label %._crit_edge.i
 
@@ -526,6 +525,7 @@ bb.fc:                                            ; preds = %bb.fc, %.lr.ph.i.ne
   br i1 %niter382.ncmp.1, label %.lr.ph70.i.unr-lcssa, label %bb.fc, !llvm.loop !86
 
 ._crit_edge.i:                                    ; preds = %solver_run.exit
+  %7 = shl nsw i32 %i.avs, 1
   %i.awm = tail call noalias dereferenceable_or_null(4) ptr @malloc(i64 noundef 4) #16 ; 2 uses
   store i32 %7, ptr %i.awm, align 4, !tbaa !12
   br label %solver_build_result_array.exit
@@ -553,8 +553,9 @@ bb.fc:                                            ; preds = %bb.fc, %.lr.ph.i.ne
   %.lcssa265 = phi i32 [ %i.awl, %.lr.ph70.i.unr-lcssa ], [ %i.awu, %.epil.preheader375 ]
   %i.awv = sext i32 %.lcssa265 to i64
   %i.aww = shl nsw i64 %i.awv, 2
+  %8 = shl nuw nsw i32 %i.avs, 1
   %i.awx = tail call noalias ptr @malloc(i64 noundef %i.aww) #16 ; 14 uses
-  store i32 %7, ptr %i.awx, align 4, !tbaa !12
+  store i32 %8, ptr %i.awx, align 4, !tbaa !12
   br label %bb.fd
 
 bb.fd:                                            ; preds = %._crit_edge65.i, %.lr.ph70.i

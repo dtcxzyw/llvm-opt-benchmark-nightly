@@ -204,20 +204,24 @@ bb.e:                                             ; preds = %_RNCINvNvMsg_NtNtNt
   %i.y = extractvalue { ptr, i64 } %i.x, 1        ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !3633)
   %i.z = icmp samesign eq i64 %i.y, 0
-  br i1 %i.z, label %_RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppE9iter_fold7flattenRShuNCINvNvXsi_Ba_BV_NtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtNtBg_5slice4iter4IterhEuNCINvNvB1W_8for_each4callRhNCINvXsa_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB3K_4NameNtNtBg_4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherE0E0E0E0Cs44McOc0n4RX_13interop_tests.exit.i.i, label %.preheader.i
+  br i1 %i.z, label %_RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppE9iter_fold7flattenRShuNCINvNvXsi_Ba_BV_NtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtNtBg_5slice4iter4IterhEuNCINvNvB1W_8for_each4callRhNCINvXsa_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB3K_4NameNtNtBg_4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherE0E0E0E0Cs44McOc0n4RX_13interop_tests.exit.i.i, label %2
 
-.preheader.i:                                     ; preds = %bb.e, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i
-  %.promoted1850.i = phi i64 [ %.promoted1847.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ %.promoted1852.i, %bb.e ] ; 2 uses
-  %.promoted1743.i = phi i64 [ %.promoted1740.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ %.promoted1745.i, %bb.e ] ; 2 uses
-  %.promoted1636.i = phi i64 [ %.promoted1633.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ %.promoted1638.i, %bb.e ] ; 2 uses
-  %.promoted1529.i = phi i64 [ %.promoted1526.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ %.promoted1531.i, %bb.e ] ; 2 uses
-  %i.aa = phi i64 [ %i.bl, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ %.promoted1852.i, %bb.e ] ; 3 uses
-  %i.ab = phi i64 [ %i.bm, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ %.promoted1745.i, %bb.e ] ; 5 uses
-  %i.ac = phi i64 [ %i.bn, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ %.promoted1638.i, %bb.e ] ; 3 uses
-  %i.ad = phi i64 [ %i.bo, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ %.promoted1531.i, %bb.e ] ; 3 uses
-  %.sroa.0.2.i14.i.i.i13.i = phi i64 [ %.sroa.0.2.i14.i.i.i14.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ %.promoted25.i, %bb.e ]
-  %storemerge.i.i7.i.i = phi i64 [ %storemerge.i.i.i.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ %storemerge.i.i.i.lcssa22.i, %bb.e ] ; 6 uses
-  %.sroa.01.0.i.i.i.i.i = phi i64 [ %i.bp, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ], [ 0, %bb.e ] ; 2 uses
+2:                                                ; preds = %bb.e
+  %3 = add i64 %i.y, %i.v                         ; 2 uses
+  br label %.preheader.i
+
+.preheader.i:                                     ; preds = %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i, %2
+  %.promoted1850.i = phi i64 [ %.promoted1852.i, %2 ], [ %.promoted1847.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ] ; 2 uses
+  %.promoted1743.i = phi i64 [ %.promoted1745.i, %2 ], [ %.promoted1740.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ] ; 2 uses
+  %.promoted1636.i = phi i64 [ %.promoted1638.i, %2 ], [ %.promoted1633.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ] ; 2 uses
+  %.promoted1529.i = phi i64 [ %.promoted1531.i, %2 ], [ %.promoted1526.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ] ; 2 uses
+  %i.aa = phi i64 [ %.promoted1852.i, %2 ], [ %i.bl, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ] ; 3 uses
+  %i.ab = phi i64 [ %.promoted1745.i, %2 ], [ %i.bm, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ] ; 5 uses
+  %i.ac = phi i64 [ %.promoted1638.i, %2 ], [ %i.bn, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ] ; 3 uses
+  %i.ad = phi i64 [ %.promoted1531.i, %2 ], [ %i.bo, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ] ; 3 uses
+  %.sroa.0.2.i14.i.i.i13.i = phi i64 [ %.promoted25.i, %2 ], [ %.sroa.0.2.i14.i.i.i14.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ]
+  %storemerge.i.i7.i.i = phi i64 [ %storemerge.i.i.i.lcssa22.i, %2 ], [ %storemerge.i.i.i.i, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ] ; 6 uses
+  %.sroa.01.0.i.i.i.i.i = phi i64 [ 0, %2 ], [ %i.bp, %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i ] ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %i.w, i64 %.sroa.01.0.i.i.i.i.i
   %.val8.i.i.i.i.i = load i8, ptr %i.ae, align 1, !alias.scope !3633, !noalias !3634, !noundef !10 ; 2 uses
   %i.af = add i8 %.val8.i.i.i.i.i, -65
@@ -304,8 +308,7 @@ _RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4
   br i1 %i.bq, label %_RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppE9iter_fold7flattenRShuNCINvNvXsi_Ba_BV_NtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtNtBg_5slice4iter4IterhEuNCINvNvB1W_8for_each4callRhNCINvXsa_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB3K_4NameNtNtBg_4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherE0E0E0E0Cs44McOc0n4RX_13interop_tests.exit.loopexit.i.i, label %.preheader.i
 
 _RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppE9iter_fold7flattenRShuNCINvNvXsi_Ba_BV_NtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtNtBg_5slice4iter4IterhEuNCINvNvB1W_8for_each4callRhNCINvXsa_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB3K_4NameNtNtBg_4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherE0E0E0E0Cs44McOc0n4RX_13interop_tests.exit.loopexit.i.i: ; preds = %_RNvXs2_NtNtCsG258MDvU3F_3std4hash6randomNtB5_13DefaultHasherNtNtCskKLDkoKarTP_4core4hash6Hasher5write.exit.i.i
-  %2 = add i64 %i.y, %i.v                         ; 2 uses
-  store i64 %2, ptr %i.p, align 8, !alias.scope !3635, !noalias !3636
+  store i64 %3, ptr %i.p, align 8, !alias.scope !3635, !noalias !3636
   store i64 %storemerge.i.i.i.i, ptr %i.q, align 8, !alias.scope !3635, !noalias !3636
   br label %_RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppE9iter_fold7flattenRShuNCINvNvXsi_Ba_BV_NtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtNtBg_5slice4iter4IterhEuNCINvNvB1W_8for_each4callRhNCINvXsa_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB3K_4NameNtNtBg_4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherE0E0E0E0Cs44McOc0n4RX_13interop_tests.exit.i.i
 
@@ -316,7 +319,7 @@ _RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompa
   %.promoted1530.i = phi i64 [ %.promoted1526.i, %_RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppE9iter_fold7flattenRShuNCINvNvXsi_Ba_BV_NtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtNtBg_5slice4iter4IterhEuNCINvNvB1W_8for_each4callRhNCINvXsa_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB3K_4NameNtNtBg_4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherE0E0E0E0Cs44McOc0n4RX_13interop_tests.exit.loopexit.i.i ], [ %.promoted1531.i, %bb.e ]
   %.promoted24.i = phi i64 [ %.sroa.0.2.i14.i.i.i14.i, %_RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppE9iter_fold7flattenRShuNCINvNvXsi_Ba_BV_NtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtNtBg_5slice4iter4IterhEuNCINvNvB1W_8for_each4callRhNCINvXsa_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB3K_4NameNtNtBg_4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherE0E0E0E0Cs44McOc0n4RX_13interop_tests.exit.loopexit.i.i ], [ %.promoted25.i, %bb.e ]
   %storemerge.i.i.i.lcssa21.i = phi i64 [ %storemerge.i.i.i.i, %_RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppE9iter_fold7flattenRShuNCINvNvXsi_Ba_BV_NtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtNtBg_5slice4iter4IterhEuNCINvNvB1W_8for_each4callRhNCINvXsa_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB3K_4NameNtNtBg_4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherE0E0E0E0Cs44McOc0n4RX_13interop_tests.exit.loopexit.i.i ], [ %storemerge.i.i.i.lcssa22.i, %bb.e ]
-  %i.br = phi i64 [ %2, %_RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppE9iter_fold7flattenRShuNCINvNvXsi_Ba_BV_NtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtNtBg_5slice4iter4IterhEuNCINvNvB1W_8for_each4callRhNCINvXsa_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB3K_4NameNtNtBg_4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherE0E0E0E0Cs44McOc0n4RX_13interop_tests.exit.loopexit.i.i ], [ %i.v, %bb.e ]
+  %i.br = phi i64 [ %3, %_RNCINvNvMsg_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtBa_13FlattenCompatppE9iter_fold7flattenRShuNCINvNvXsi_Ba_BV_NtNtNtBe_6traits8iterator8Iterator4fold7flattenINtNtNtBg_5slice4iter4IterhEuNCINvNvB1W_8for_each4callRhNCINvXsa_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB3K_4NameNtNtBg_4hash4Hash4hashNtNtNtCsG258MDvU3F_3std4hash6random13DefaultHasherE0E0E0E0Cs44McOc0n4RX_13interop_tests.exit.loopexit.i.i ], [ %i.v, %bb.e ]
   %i.bs = call { ptr, i64 } @_RNvXs2_NtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6domain4nameNtB5_9LabelIterNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4next(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.a), !noalias !3632 ; 2 uses
   %i.bt = extractvalue { ptr, i64 } %i.bs, 0      ; 2 uses
   %.not.i.i = icmp eq ptr %i.bt, null

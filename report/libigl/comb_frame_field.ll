@@ -205,26 +205,26 @@ bb.e:                                             ; preds = %.lr.ph, %.lr.ph.pre
   %i.fu = call double @llvm.fmuladd.f64(double %i.ft, double f0x401921FB54442D18, double %i.fo)
   %i.fv = call double @fmod(double noundef %i.fu, double noundef f0x401921FB54442D18) #14 ; 3 uses
   store double %i.fv, ptr %i.fp, align 8, !tbaa !17
-  %i.fw = fcmp olt double %i.cz, %i.dx            ; 2 uses
+  %i.fw = fcmp olt double %i.dx, %i.cz            ; 2 uses
   %spec.select.i.i125.a = select i1 %i.fw, ptr %.ptr265.ptr, ptr %i.ay
   %i.fx = select i1 %i.fw, double %i.dx, double %i.cz ; 2 uses
-  %i.fy = fcmp olt double %i.fx, %i.ew            ; 2 uses
+  %i.fy = fcmp olt double %i.ew, %i.fx            ; 2 uses
   %spec.select.i.i125.1.a = select i1 %i.fy, ptr %i.eq, ptr %spec.select.i.i125.a
   %i.fz = select i1 %i.fy, double %i.ew, double %i.fx
-  %i.ga = fcmp olt double %i.fz, %i.fv
+  %i.ga = fcmp olt double %i.fv, %i.fz
   %spec.select.i.i125.2.a = select i1 %i.ga, ptr %i.fp, ptr %spec.select.i.i125.1.a
-  %i.gb = fcmp olt double %i.dx, %i.cz            ; 2 uses
+  %i.gb = fcmp olt double %i.cz, %i.dx            ; 2 uses
   %spec.select.i.i = select i1 %i.gb, ptr %.ptr265.ptr, ptr %i.ay
   %i.gc = select i1 %i.gb, double %i.dx, double %i.cz ; 2 uses
-  %i.gd = fcmp olt double %i.ew, %i.gc            ; 2 uses
+  %i.gd = fcmp olt double %i.gc, %i.ew            ; 2 uses
   %spec.select.i.i.1 = select i1 %i.gd, ptr %i.eq, ptr %spec.select.i.i
   %i.ge = select i1 %i.gd, double %i.ew, double %i.gc
-  %i.gf = fcmp olt double %i.fv, %i.ge
+  %i.gf = fcmp olt double %i.ge, %i.fv
   %spec.select.i.i.2 = select i1 %i.gf, ptr %i.fp, ptr %spec.select.i.i.1
-  %i.gg = ptrtoint ptr %spec.select.i.i.2 to i64
+  %i.gg = ptrtoint ptr %spec.select.i.i125.2.a to i64
   %i.gh = ptrtoint ptr %i.ay to i64               ; 2 uses
   %i.gi = sub i64 %i.gg, %i.gh
-  %i.gj = ptrtoint ptr %spec.select.i.i125.2.a to i64
+  %i.gj = ptrtoint ptr %spec.select.i.i.2 to i64
   %i.gk = sub i64 %i.gj, %i.gh
   %i.gl = shl i64 %i.gi, 29
   %i.gm = ashr exact i64 %i.gl, 29
@@ -627,7 +627,7 @@ _ZN5Eigen16CommaInitializerINS_6MatrixIdLi4ELi3ELi0ELi4ELi3EEEEcmINS_12CwiseUnar
 
 _ZN5Eigen16CommaInitializerINS_6MatrixIdLi4ELi3ELi0ELi4ELi3EEEEcmINS_12CwiseUnaryOpINS_8internal18scalar_opposite_opIdEEKNS_5BlockIKNS1_IdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEEEEEERS3_RKNS_9DenseBaseIT_EE.exit113: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i106.epil.preheader, %_ZN5Eigen16CommaInitializerINS_6MatrixIdLi4ELi3ELi0ELi4ELi3EEEEcmINS_12CwiseUnaryOpINS_8internal18scalar_opposite_opIdEEKNS_5BlockIKNS1_IdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEEEEEERS3_RKNS_9DenseBaseIT_EE.exit113.loopexit.unr-lcssa, %bb.e, %bb.g, %._crit_edge.i104
   %i.ev = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #15
-          to label %bb.i unwind label %bb.l       ; 9 uses
+          to label %bb.i unwind label %bb.l       ; 10 uses
 
 bb.i:                                             ; preds = %_ZN5Eigen16CommaInitializerINS_6MatrixIdLi4ELi3ELi0ELi4ELi3EEEEcmINS_12CwiseUnaryOpINS_8internal18scalar_opposite_opIdEEKNS_5BlockIKNS1_IdLin1ELin1ELi0ELin1ELin1EEELi1ELin1ELb0EEEEEEERS3_RKNS_9DenseBaseIT_EE.exit113
   %.ptr322.ptr = getelementptr inbounds nuw i8, ptr %i.ev, i64 8 ; 3 uses
@@ -821,7 +821,7 @@ _ZNK5Eigen10MatrixBaseINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1E
   %i.jd = call double @llvm.ceil.f64(double %i.jc)
   %i.je = select i1 %i.jb, double %i.jd, double 0.000000e+00
   %i.jf = call double @llvm.fmuladd.f64(double %i.je, double f0x401921FB54442D18, double %i.ja)
-  %i.jg = call double @fmod(double noundef %i.jf, double noundef f0x401921FB54442D18) #14 ; 5 uses
+  %i.jg = call double @fmod(double noundef %i.jf, double noundef f0x401921FB54442D18) #14 ; 3 uses
   store double %i.jg, ptr %i.ev, align 8, !tbaa !17
   %i.jh = load double, ptr %i.ex, align 8, !tbaa !17
   %i.ji = load double, ptr %i.y, align 8, !tbaa !17 ; 2 uses
@@ -909,26 +909,27 @@ _ZNK5Eigen10MatrixBaseINS_5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi1ELin1E
   %i.mk = call double @llvm.fmuladd.f64(double %i.mj, double f0x401921FB54442D18, double %i.me)
   %i.ml = call double @fmod(double noundef %i.mk, double noundef f0x401921FB54442D18) #14 ; 3 uses
   store double %i.ml, ptr %i.mf, align 8, !tbaa !17
-  %i.mm = fcmp olt double %i.jg, %i.kh            ; 2 uses
+  %i.mm = fcmp olt double %i.kh, %i.jg            ; 2 uses
   %spec.select.i.i145.a = select i1 %i.mm, ptr %.ptr322.ptr, ptr %i.ev
   %i.mn = select i1 %i.mm, double %i.kh, double %i.jg ; 2 uses
-  %i.mo = fcmp olt double %i.mn, %i.lj            ; 2 uses
+  %i.mo = fcmp olt double %i.lj, %i.mn            ; 2 uses
   %spec.select.i.i145.1.a = select i1 %i.mo, ptr %i.ld, ptr %spec.select.i.i145.a
   %i.mp = select i1 %i.mo, double %i.lj, double %i.mn
-  %i.mq = fcmp olt double %i.mp, %i.ml
+  %i.mq = fcmp olt double %i.ml, %i.mp
   %spec.select.i.i145.2.a = select i1 %i.mq, ptr %i.mf, ptr %spec.select.i.i145.1.a
-  %i.mr = fcmp olt double %i.kh, %i.jg            ; 2 uses
+  %.pre.i.i142 = load double, ptr %i.ev, align 8, !tbaa !17 ; 2 uses
+  %i.mr = fcmp olt double %.pre.i.i142, %i.kh     ; 2 uses
   %spec.select.i.i = select i1 %i.mr, ptr %.ptr322.ptr, ptr %i.ev
-  %i.ms = select i1 %i.mr, double %i.kh, double %i.jg ; 2 uses
-  %i.mt = fcmp olt double %i.lj, %i.ms            ; 2 uses
+  %i.ms = select i1 %i.mr, double %i.kh, double %.pre.i.i142 ; 2 uses
+  %i.mt = fcmp olt double %i.ms, %i.lj            ; 2 uses
   %spec.select.i.i.1 = select i1 %i.mt, ptr %i.ld, ptr %spec.select.i.i
   %i.mu = select i1 %i.mt, double %i.lj, double %i.ms
-  %i.mv = fcmp olt double %i.ml, %i.mu
+  %i.mv = fcmp olt double %i.mu, %i.ml
   %spec.select.i.i.2 = select i1 %i.mv, ptr %i.mf, ptr %spec.select.i.i.1
-  %i.mw = ptrtoint ptr %spec.select.i.i.2 to i64
+  %i.mw = ptrtoint ptr %spec.select.i.i145.2.a to i64
   %i.mx = ptrtoint ptr %i.ev to i64               ; 2 uses
   %i.my = sub i64 %i.mw, %i.mx
-  %i.mz = ptrtoint ptr %spec.select.i.i145.2.a to i64
+  %i.mz = ptrtoint ptr %spec.select.i.i.2 to i64
   %i.na = sub i64 %i.mz, %i.mx
   %i.nb = shl i64 %i.my, 29
   %i.nc = ashr exact i64 %i.nb, 29

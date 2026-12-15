@@ -205,8 +205,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.cc = icmp eq i64 %i.cb, 0
   %i.cd = select i1 %i.cc, i64 32, i64 %i.cb
   %n.vec = sub i64 %i.by, %i.cd                   ; 3 uses
-  %3 = getelementptr i8, ptr %.sroa.01.0.copyload.i.i.i, i64 %n.vec
-  %4 = getelementptr i8, ptr %.sroa.8.0.copyload.i.i.i, i64 %n.vec
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -226,11 +224,16 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <16 x i8> %i.ch, ptr %i.cf, align 1, !alias.scope !108, !noalias !109
   %index.next = add nuw i64 %index, 32            ; 2 uses
   %i.ci = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ci, label %.lr.ph.split.us.i.i.i.preheader128, label %vector.body, !llvm.loop !90
+  br i1 %i.ci, label %.lr.ph.split.us.i.i.i.preheader128.loopexit, label %vector.body, !llvm.loop !90
 
-.lr.ph.split.us.i.i.i.preheader128:               ; preds = %vector.body, %vector.memcheck, %.lr.ph.split.us.i.i.i.preheader
-  %.sroa.01.080.us.i.i.i.ph = phi ptr [ %.sroa.01.0.copyload.i.i.i, %vector.memcheck ], [ %.sroa.01.0.copyload.i.i.i, %.lr.ph.split.us.i.i.i.preheader ], [ %3, %vector.body ]
-  %.sroa.8.079.us.i.i.i.ph = phi ptr [ %.sroa.8.0.copyload.i.i.i, %vector.memcheck ], [ %.sroa.8.0.copyload.i.i.i, %.lr.ph.split.us.i.i.i.preheader ], [ %4, %vector.body ]
+.lr.ph.split.us.i.i.i.preheader128.loopexit:      ; preds = %vector.body
+  %3 = getelementptr i8, ptr %.sroa.01.0.copyload.i.i.i, i64 %n.vec
+  %4 = getelementptr i8, ptr %.sroa.8.0.copyload.i.i.i, i64 %n.vec
+  br label %.lr.ph.split.us.i.i.i.preheader128
+
+.lr.ph.split.us.i.i.i.preheader128:               ; preds = %.lr.ph.split.us.i.i.i.preheader128.loopexit, %vector.memcheck, %.lr.ph.split.us.i.i.i.preheader
+  %.sroa.01.080.us.i.i.i.ph = phi ptr [ %.sroa.01.0.copyload.i.i.i, %vector.memcheck ], [ %.sroa.01.0.copyload.i.i.i, %.lr.ph.split.us.i.i.i.preheader ], [ %3, %.lr.ph.split.us.i.i.i.preheader128.loopexit ]
+  %.sroa.8.079.us.i.i.i.ph = phi ptr [ %.sroa.8.0.copyload.i.i.i, %vector.memcheck ], [ %.sroa.8.0.copyload.i.i.i, %.lr.ph.split.us.i.i.i.preheader ], [ %4, %.lr.ph.split.us.i.i.i.preheader128.loopexit ]
   br label %.lr.ph.split.us.i.i.i
 
 .lr.ph.split.us.i.i.i:                            ; preds = %.lr.ph.split.us.i.i.i.preheader128, %bb.u
@@ -633,13 +636,13 @@ _RINvMs4_NtCslssDYltVX0B_6memchr6memmemNtB6_13FinderBuilder13build_reverseShECs7
   %.6.i.i.i = tail call i64 @llvm.umin.i64(i64 %.sroa.0.2.i.i.i.i, i64 %.sroa.0.2.us.i.i.i.i) ; 26 uses
   %.sroa.03.0.i.i.i = select i1 %i.bf, i64 %.sroa.5.2.i.i.i.i, i64 %.sroa.5.2.us.i.i.i.i
   %i.bg = tail call { i64, i64 } @_RNvMs0_NtNtNtCslssDYltVX0B_6memchr4arch3all6twowayNtB5_5Shift7reverse(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef range(i64 2, -9223372036854775808) 4, i64 noundef %.sroa.03.0.i.i.i, i64 noundef %.6.i.i.i), !noalias !5546 ; 2 uses
-  %3 = extractvalue { i64, i64 } %i.bg, 1         ; 5 uses
-  %4 = extractvalue { i64, i64 } %i.bg, 0         ; 3 uses
+  %3 = extractvalue { i64, i64 } %i.bg, 0         ; 3 uses
+  %4 = extractvalue { i64, i64 } %i.bg, 1         ; 5 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5547)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5548)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5549)
-  %i.bh = add nsw i64 %4, -2
-  %.inv.i.i = icmp samesign ult i64 %4, 2
+  %i.bh = add nsw i64 %3, -2
+  %.inv.i.i = icmp samesign ult i64 %3, 2
   %i.bi = select i1 %.inv.i.i, i64 2, i64 %i.bh
   switch i64 %i.bi, label %bb.q [
     i64 0, label %_RNvMs_NtNtNtCslssDYltVX0B_6memchr4arch3all9rabinkarpNtB4_9FinderRev5rfind.exit
@@ -651,7 +654,7 @@ bb.q:                                             ; preds = %_RINvMs4_NtCslssDYl
   unreachable
 
 .noexc:                                           ; preds = %_RINvMs4_NtCslssDYltVX0B_6memchr6memmemNtB6_13FinderBuilder13build_reverseShECs7gfv9tzbXmh_6yara_x.exit
-  %.sroa.15.32.extract.trunc = trunc i64 %3 to i8
+  %.sroa.15.32.extract.trunc = trunc i64 %4 to i8
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 %1
   %i.bk = load atomic ptr, ptr @_RNvNvNtNtNtCslssDYltVX0B_6memchr4arch6x86_646memchr11memrchr_raw2FN monotonic, align 8, !noalias !5550, !nonnull !5, !noundef !5
   %i.bl = tail call { i64, ptr } %i.bk(i8 noundef %.sroa.15.32.extract.trunc, ptr noundef nonnull readonly %0, ptr noundef nonnull readonly %i.bj), !noalias !5551, !inline_history !5522 ; 2 uses
@@ -665,7 +668,7 @@ _RINvNtNtNtCslssDYltVX0B_6memchr4arch7generic6memchr21search_slice_with_rawNCNvN
   br label %_RNvMs_NtNtNtCslssDYltVX0B_6memchr4arch3all9rabinkarpNtB4_9FinderRev5rfind.exit
 
 bb.r:                                             ; preds = %_RINvMs4_NtCslssDYltVX0B_6memchr6memmemNtB6_13FinderBuilder13build_reverseShECs7gfv9tzbXmh_6yara_x.exit
-  %i.bq = trunc nuw i64 %4 to i1
+  %i.bq = trunc nuw i64 %3 to i1
   %i.br = xor i64 %.6.i.i.i, -1                   ; 2 uses
   br i1 %i.bq, label %.lr.ph69.i.i, label %.lr.ph60.i.i
 
@@ -857,7 +860,7 @@ bb.ag:                                            ; preds = %.lr.ph62.i.us.i.3
   br i1 %i.eq, label %_RNvMs_NtNtNtCslssDYltVX0B_6memchr4arch3all9rabinkarpNtB4_9FinderRev5rfind.exit, label %bb.ah
 
 bb.ah:                                            ; preds = %._crit_edge.i.us.i
-  %i.er = sub i64 %.sroa.01.0.i67.i.us.i, %3
+  %i.er = sub i64 %.sroa.01.0.i67.i.us.i, %4
   br label %.backedge.i.us.i
 
 .backedge.i.us.i:                                 ; preds = %bb.ah, %.loopexit.i.us.i, %bb.s
@@ -934,7 +937,7 @@ bb.al:                                            ; preds = %.lr.ph62.i.us64.us.
   br i1 %i.fn, label %_RNvMs_NtNtNtCslssDYltVX0B_6memchr4arch3all9rabinkarpNtB4_9FinderRev5rfind.exit, label %._crit_edge.i.loopexit.us67.us.i
 
 ._crit_edge.i.loopexit.us67.us.i:                 ; preds = %bb.al, %bb.ak, %bb.aj
-  %i.fo = sub i64 %.sroa.01.0.i67.i.us58.us.i, %3
+  %i.fo = sub i64 %.sroa.01.0.i67.i.us58.us.i, %4
   br label %.backedge.i.us71.us.i
 
 .backedge.i.us71.us.i:                            ; preds = %._crit_edge.i.loopexit.us67.us.i, %.loopexit.i.us61.us.i, %bb.ai
@@ -1010,7 +1013,7 @@ bb.ao:                                            ; preds = %bb.an
   br i1 %.not37.i.i.i, label %.backedge18.i.i, label %bb.ap
 
 .backedge18.i.i:                                  ; preds = %.loopexit16.i.i, %.thread.i.i, %bb.ao
-  %.sroa.011.0.i.be.i.i = phi i64 [ 4, %bb.ao ], [ 4, %.loopexit16.i.i ], [ %3, %.thread.i.i ]
+  %.sroa.011.0.i.be.i.i = phi i64 [ 4, %bb.ao ], [ 4, %.loopexit16.i.i ], [ %4, %.thread.i.i ]
   %.sroa.01.0.i4.be.i.i = phi i64 [ %i.fy, %bb.ao ], [ %i.hb, %.loopexit16.i.i ], [ %i.ha, %.thread.i.i ] ; 2 uses
   %.not36.i.i.i = icmp ult i64 %.sroa.01.0.i4.be.i.i, 4
   br i1 %.not36.i.i.i, label %_RNvMs_NtNtNtCslssDYltVX0B_6memchr4arch3all9rabinkarpNtB4_9FinderRev5rfind.exit, label %bb.an
@@ -1100,7 +1103,7 @@ bb.av:                                            ; preds = %bb.au
   br i1 %exitcond119.not.i.i, label %_RNvMs_NtNtNtCslssDYltVX0B_6memchr4arch3all9rabinkarpNtB4_9FinderRev5rfind.exit, label %.lr.ph.i.i
 
 .thread.i.i:                                      ; preds = %bb.au
-  %i.ha = sub i64 %.sroa.01.0.i459.i.i, %3
+  %i.ha = sub i64 %.sroa.01.0.i459.i.i, %4
   br label %.backedge18.i.i
 
 .loopexit16.i.i:                                  ; preds = %bb.as, %.critedge.i7.i.i

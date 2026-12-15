@@ -204,8 +204,6 @@ bb.a:
   %i.a = alloca [4 x double], align 16            ; 7 uses
   %5 = alloca %"class.cv::Mat", align 8           ; 8 uses
   %6 = alloca %"class.cv::Mat", align 8           ; 7 uses
-  %7 = sitofp i32 %2 to double
-  %8 = fdiv double 1.000000e+00, %7               ; 5 uses
   %i.b = icmp sgt i32 %2, 0                       ; 2 uses
   br i1 %i.b, label %.lr.ph, label %._crit_edge
 
@@ -227,6 +225,8 @@ bb.a:
   br label %bb.b
 
 ._crit_edge:                                      ; preds = %bb.a
+  %7 = sitofp i32 %2 to double
+  %8 = fdiv double 1.000000e+00, %7               ; 3 uses
   %i.k = insertelement <2 x double> poison, double %8, i64 0
   %i.l = fmul <2 x double> %i.k, <double 0.000000e+00, double poison>
   %i.m = shufflevector <2 x double> %i.l, <2 x double> poison, <2 x i32> zeroinitializer
@@ -263,10 +263,12 @@ bb.a:
 .lr.ph196:                                        ; preds = %.lr.ph196.unr-lcssa, %.epil.preheader
   %.lcssa279 = phi <2 x double> [ %i.bs, %.lr.ph196.unr-lcssa ], [ %i.aa, %.epil.preheader ]
   %.lcssa278 = phi double [ %i.bu, %.lr.ph196.unr-lcssa ], [ %i.ac, %.epil.preheader ]
-  %i.ad = insertelement <2 x double> poison, double %8, i64 0
+  %9 = uitofp nneg i32 %2 to double
+  %10 = fdiv double 1.000000e+00, %9              ; 3 uses
+  %i.ad = insertelement <2 x double> poison, double %10, i64 0
   %i.ae = shufflevector <2 x double> %i.ad, <2 x double> poison, <2 x i32> zeroinitializer
   %i.af = fmul <2 x double> %i.ae, %.lcssa279     ; 2 uses
-  %i.ag = fmul double %8, %.lcssa278              ; 2 uses
+  %i.ag = fmul double %10, %.lcssa278             ; 2 uses
   %i.ah = load ptr, ptr %1, align 8, !tbaa !37
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !24
@@ -329,6 +331,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.new
 
 ._crit_edge197:                                   ; preds = %._crit_edge, %._crit_edge197.loopexit
   %i.ca = phi double [ %i.n, %._crit_edge ], [ %i.ag, %._crit_edge197.loopexit ]
+  %11 = phi double [ %8, %._crit_edge ], [ %10, %._crit_edge197.loopexit ]
   %.0172.lcssa = phi double [ 0.000000e+00, %._crit_edge ], [ %i.bx, %._crit_edge197.loopexit ] ; 2 uses
   %.0168.lcssa = phi double [ 0.000000e+00, %._crit_edge ], [ %i.bz, %._crit_edge197.loopexit ] ; 5 uses
   %.0164.lcssa = phi double [ 0.000000e+00, %._crit_edge ], [ %i.dp, %._crit_edge197.loopexit ] ; 3 uses
@@ -450,7 +453,7 @@ bb.d:                                             ; preds = %._crit_edge197
 
 ._crit_edge211:                                   ; preds = %bb.e, %bb.d
   %.0166.lcssa = phi double [ 0.000000e+00, %bb.d ], [ %i.gp, %bb.e ]
-  %i.fs = fmul double %8, %.0166.lcssa
+  %i.fs = fmul double %11, %.0166.lcssa
   %i.ft = tail call double @sqrt(double noundef %i.fs) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #15
   %i.fu = shufflevector <2 x double> %i.fa, <2 x double> poison, <2 x i32> <i32 1, i32 0>

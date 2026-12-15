@@ -204,9 +204,13 @@ bb.ai:                                            ; preds = %bb.ah
   %min.iters.check = icmp ult i64 %i.cn, 51
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.scevcheck
 
-scalar.ph.preheader:                              ; preds = %vector.body, %vector.memcheck, %vector.scevcheck, %.lr.ph119
-  %.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %vector.scevcheck ], [ 0, %.lr.ph119 ], [ %n.vec, %vector.body ]
-  %.0118.ph = phi i32 [ 0, %vector.memcheck ], [ 0, %vector.scevcheck ], [ 0, %.lr.ph119 ], [ %14, %vector.body ]
+scalar.ph.preheader.loopexit:                     ; preds = %vector.body
+  %14 = trunc i64 %n.vec to i32
+  br label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %scalar.ph.preheader.loopexit, %vector.memcheck, %vector.scevcheck, %.lr.ph119
+  %.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %vector.scevcheck ], [ 0, %.lr.ph119 ], [ %n.vec, %scalar.ph.preheader.loopexit ]
+  %.0118.ph = phi i32 [ 0, %vector.memcheck ], [ 0, %vector.scevcheck ], [ 0, %.lr.ph119 ], [ %14, %scalar.ph.preheader.loopexit ]
   br label %scalar.ph
 
 vector.scevcheck:                                 ; preds = %.lr.ph119
@@ -246,7 +250,6 @@ vector.ph:                                        ; preds = %vector.memcheck
   %i.dk = icmp eq i64 %i.dj, 0
   %i.dl = select i1 %i.dk, i64 4, i64 %i.dj
   %n.vec = sub nsw i64 %i.cn, %i.dl               ; 3 uses
-  %14 = trunc i64 %n.vec to i32
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -277,7 +280,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   store <2 x ptr> %i.ef, ptr %i.eh, align 8, !alias.scope !374, !noalias !373
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.ei = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ei, label %scalar.ph.preheader, label %vector.body, !llvm.loop !369
+  br i1 %i.ei, label %scalar.ph.preheader.loopexit, label %vector.body, !llvm.loop !369
 
 ._crit_edge:                                      ; preds = %scalar.ph, %bb.ai
   %i.ej = load ptr, ptr getelementptr inbounds nuw (i8, ptr @global_capture_opts, i64 360), align 8

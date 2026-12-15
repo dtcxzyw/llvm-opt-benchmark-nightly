@@ -205,10 +205,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 ; Function Attrs: nounwind uwtable
 define internal double @AccumulateSSIM(ptr noundef %0, i32 noundef %1, ptr noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef %5) unnamed_addr #0 {
 bb.a:
-  %6 = tail call i32 @llvm.smin.i32(i32 %4, i32 3) ; 2 uses
-  %7 = add i32 %4, -4                             ; 3 uses
   %i.a = tail call i32 @llvm.smin.i32(i32 %5, i32 3) ; 3 uses
-  %8 = add i32 %5, -4                             ; 3 uses
   %i.b = icmp sgt i32 %5, 0
   br i1 %i.b, label %.preheader96.lr.ph, label %.preheader95
 
@@ -237,10 +234,13 @@ bb.b:                                             ; preds = %.preheader96.us, %b
   br i1 %exitcond141.not, label %.preheader95, label %.preheader96.us, !llvm.loop !20
 
 .preheader95:                                     ; preds = %._crit_edge.us, %.preheader96.lr.ph, %bb.a
-  %.079.lcssa = phi i32 [ 0, %bb.a ], [ %i.a, %.preheader96.lr.ph ], [ %i.a, %._crit_edge.us ] ; 3 uses
-  %.0.lcssa = phi double [ 0.000000e+00, %bb.a ], [ 0.000000e+00, %.preheader96.lr.ph ], [ %i.f, %._crit_edge.us ] ; 2 uses
+  %.079.lcssa = phi i32 [ 0, %bb.a ], [ %i.a, %.preheader96.lr.ph ], [ %i.a, %._crit_edge.us ] ; 4 uses
+  %.0.lcssa = phi double [ 0.000000e+00, %bb.a ], [ 0.000000e+00, %.preheader96.lr.ph ], [ %i.f, %._crit_edge.us ] ; 3 uses
+  %6 = tail call i32 @llvm.smin.i32(i32 %4, i32 3) ; 2 uses
+  %7 = add i32 %4, -4                             ; 3 uses
+  %8 = add nsw i32 %5, -4                         ; 3 uses
   %i.i = icmp slt i32 %.079.lcssa, %8
-  br i1 %i.i, label %.preheader94.lr.ph, label %.preheader91.a
+  br i1 %i.i, label %.preheader94.lr.ph, label %.preheader91
 
 .preheader94.lr.ph:                               ; preds = %.preheader95
   %i.j = icmp sgt i32 %4, 0
@@ -259,17 +259,19 @@ bb.b:                                             ; preds = %.preheader96.us, %b
   %i.n = trunc nsw i64 %indvars.iv146 to i32
   br label %.lr.ph
 
-.preheader91.a:                                   ; preds = %._crit_edge, %.preheader95
-  %.180.lcssa = phi i32 [ %.079.lcssa, %.preheader95 ], [ %8, %._crit_edge ] ; 2 uses
-  %.2.lcssa = phi double [ %.0.lcssa, %.preheader95 ], [ %.5.lcssa, %._crit_edge ] ; 2 uses
-  %9 = icmp slt i32 %.180.lcssa, %5
+.preheader91:                                     ; preds = %.preheader95
+  %9 = icmp slt i32 %.079.lcssa, %5
+  br i1 %9, label %.preheader91.a, label %._crit_edge127
+
+.preheader91.a:                                   ; preds = %._crit_edge, %.preheader91
+  %.2.lcssa = phi double [ %.0.lcssa, %.preheader91 ], [ %.5.lcssa, %._crit_edge ] ; 2 uses
+  %.180.lcssa162 = phi i32 [ %.079.lcssa, %.preheader91 ], [ %8, %._crit_edge ]
   %i.o = icmp sgt i32 %4, 0
-  %or.cond = and i1 %9, %i.o
-  br i1 %or.cond, label %.preheader.us, label %._crit_edge127
+  br i1 %i.o, label %.preheader.us, label %._crit_edge127
 
 .preheader.us:                                    ; preds = %.preheader91.a, %._crit_edge123.us
   %.6126.us = phi double [ %i.r, %._crit_edge123.us ], [ %.2.lcssa, %.preheader91.a ]
-  %.281125.us = phi i32 [ %i.t, %._crit_edge123.us ], [ %.180.lcssa, %.preheader91.a ] ; 2 uses
+  %.281125.us = phi i32 [ %i.t, %._crit_edge123.us ], [ %.180.lcssa162, %.preheader91.a ] ; 2 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %.preheader.us, %bb.c
@@ -352,8 +354,8 @@ bb.d:                                             ; preds = %.lr.ph109, %bb.d
   %exitcond149.not = icmp eq i32 %8, %lftr.wideiv
   br i1 %exitcond149.not, label %.preheader91.a, label %.preheader94, !llvm.loop !26
 
-._crit_edge127:                                   ; preds = %._crit_edge123.us, %.preheader91.a
-  %.6.lcssa = phi double [ %.2.lcssa, %.preheader91.a ], [ %i.r, %._crit_edge123.us ]
+._crit_edge127:                                   ; preds = %._crit_edge123.us, %.preheader91.a, %.preheader91
+  %.6.lcssa = phi double [ %.0.lcssa, %.preheader91 ], [ %.2.lcssa, %.preheader91.a ], [ %i.r, %._crit_edge123.us ]
   ret double %.6.lcssa
 }
 

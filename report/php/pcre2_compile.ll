@@ -205,9 +205,8 @@ bb.l:                                             ; preds = %bb.k
   %i.cg = phi i32 [ %.pre220, %.loopexit.loopexit ], [ %i.bi, %bb.g ] ; 2 uses
   %.pre-phi = phi i64 [ %.pre, %.loopexit.loopexit ], [ %i.bg, %bb.g ]
   %.us-phi59.i = phi i32 [ %.03858.us.i, %.loopexit.loopexit ], [ %.03858.i, %bb.g ] ; 2 uses
-  %7 = add i32 %.us-phi59.i, 1                    ; 2 uses
   %.not.i106176 = icmp eq i32 %i.cg, -1
-  br i1 %.not.i106176, label %.outer.backedge, label %.lr.ph.preheader
+  br i1 %.not.i106176, label %add_list_to_class_internal.exit, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %.loopexit
   %i.ch = getelementptr inbounds nuw [4 x i8], ptr @_pcre2_ucd_caseless_sets_8, i64 %.pre-phi
@@ -253,7 +252,12 @@ bb.o:                                             ; preds = %.lr.ph._crit_edge, 
   %.1.i = phi i64 [ %i.cl, %bb.n ], [ 1, %.lr.ph._crit_edge ]
   %i.cw = getelementptr inbounds nuw [4 x i8], ptr %.021.i177, i64 %.1.i
   %.not.i106 = icmp eq i32 %i.cv, -1
-  br i1 %.not.i106, label %.outer.backedge, label %.lr.ph, !llvm.loop !240
+  br i1 %.not.i106, label %add_list_to_class_internal.exit, label %.lr.ph, !llvm.loop !240
+
+add_list_to_class_internal.exit:                  ; preds = %bb.o, %.loopexit
+  %.019.i.lcssa = phi i32 [ 0, %.loopexit ], [ %.120.i, %bb.o ]
+  %7 = add i32 %.us-phi59.i, 1
+  br label %.outer.backedge
 
 .thread:                                          ; preds = %bb.l, %bb.k, %bb.j
   %i.cx = load i32, ptr %i.v, align 8, !tbaa !84
@@ -289,9 +293,9 @@ bb.u:                                             ; preds = %bb.r
   %i.dd = tail call fastcc i32 @add_to_class_internal(ptr noundef %0, ptr noundef %1, i32 noundef %i.t, i32 noundef %3, ptr noundef %4, i32 noundef %i.bn, i32 noundef %.0.in.i)
   br label %.outer.backedge
 
-.outer.backedge:                                  ; preds = %.loopexit, %bb.o, %bb.u
-  %.0125.ph.be = phi i32 [ %.139.i, %bb.u ], [ %7, %bb.o ], [ %7, %.loopexit ]
-  %.pn = phi i32 [ %i.dd, %bb.u ], [ 0, %.loopexit ], [ %.120.i, %bb.o ]
+.outer.backedge:                                  ; preds = %bb.u, %add_list_to_class_internal.exit
+  %.0125.ph.be = phi i32 [ %.139.i, %bb.u ], [ %7, %add_list_to_class_internal.exit ]
+  %.pn = phi i32 [ %i.dd, %bb.u ], [ %.019.i.lcssa, %add_list_to_class_internal.exit ]
   %.077.ph.be = add i32 %.pn, %.077.ph
   br label %.outer, !llvm.loop !241
 
@@ -326,15 +330,15 @@ bb.u:                                             ; preds = %bb.r
   br i1 %exitcond.not.1, label %get_othercase_range.exit.loopexit, label %.lr.ph182.new, !llvm.loop !242
 
 get_othercase_range.exit.loopexit:                ; preds = %.lr.ph182.new, %.prol.loopexit
-  %i.dz = sub nsw i32 %i.f, %5
+  %i.dz = sub nuw nsw i32 %i.f, %5
   br label %get_othercase_range.exit
 
 get_othercase_range.exit:                         ; preds = %bb.d, %bb.i, %bb.f, %get_othercase_range.exit.loopexit, %.preheader, %bb.a
-  %.088 = phi i32 [ %2, %bb.a ], [ %2, %get_othercase_range.exit.loopexit ], [ %2, %.preheader ], [ %i.t, %bb.i ], [ %i.t, %bb.f ], [ %i.t, %bb.d ]
-  %.286 = phi i32 [ %5, %bb.a ], [ %5, %get_othercase_range.exit.loopexit ], [ %5, %.preheader ], [ %.084.ph.ph, %bb.i ], [ %.084.ph.ph, %bb.f ], [ %.084.ph.ph, %bb.d ] ; 4 uses
-  %.283 = phi i32 [ %6, %bb.a ], [ %6, %get_othercase_range.exit.loopexit ], [ %6, %.preheader ], [ %.081.ph.ph308, %bb.i ], [ %.081.ph.ph308, %bb.f ], [ %.081.ph.ph308, %bb.d ] ; 5 uses
-  %.280 = phi i32 [ %i.a, %bb.a ], [ %i.a, %get_othercase_range.exit.loopexit ], [ %i.a, %.preheader ], [ %.078.ph.ph309.ph, %bb.i ], [ %.078.ph.ph309.ph, %bb.f ], [ %.078.ph.ph309.ph, %bb.d ] ; 2 uses
-  %.3 = phi i32 [ 0, %bb.a ], [ %i.dz, %get_othercase_range.exit.loopexit ], [ 0, %.preheader ], [ %.077.ph, %bb.i ], [ %.077.ph, %bb.f ], [ %.077.ph, %bb.d ] ; 3 uses
+  %.088 = phi i32 [ %2, %bb.a ], [ %i.t, %bb.i ], [ %2, %.preheader ], [ %i.t, %bb.f ], [ %2, %get_othercase_range.exit.loopexit ], [ %i.t, %bb.d ]
+  %.286 = phi i32 [ %5, %bb.a ], [ %.084.ph.ph, %bb.i ], [ %5, %.preheader ], [ %.084.ph.ph, %bb.f ], [ %5, %get_othercase_range.exit.loopexit ], [ %.084.ph.ph, %bb.d ] ; 4 uses
+  %.283 = phi i32 [ %6, %bb.a ], [ %.081.ph.ph308, %bb.i ], [ %6, %.preheader ], [ %.081.ph.ph308, %bb.f ], [ %6, %get_othercase_range.exit.loopexit ], [ %.081.ph.ph308, %bb.d ] ; 5 uses
+  %.280 = phi i32 [ %i.a, %bb.a ], [ %.078.ph.ph309.ph, %bb.i ], [ %i.a, %.preheader ], [ %.078.ph.ph309.ph, %bb.f ], [ %i.a, %get_othercase_range.exit.loopexit ], [ %.078.ph.ph309.ph, %bb.d ] ; 2 uses
+  %.3 = phi i32 [ 0, %bb.a ], [ %.077.ph, %bb.i ], [ 0, %.preheader ], [ %.077.ph, %bb.f ], [ %i.dz, %get_othercase_range.exit.loopexit ], [ %.077.ph, %bb.d ] ; 3 uses
   %i.ea = and i32 %.088, 524288
   %i.eb = icmp eq i32 %i.ea, 0                    ; 2 uses
   %i.ec = tail call i32 @llvm.umin.i32(i32 %.283, i32 255)

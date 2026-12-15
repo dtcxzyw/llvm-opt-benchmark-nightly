@@ -204,11 +204,15 @@ bb.b:                                             ; preds = %bb.d, %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.aj = icmp eq i32 %i.m, 0
-  br i1 %i.aj, label %.preheader, label %bb.d
+  br i1 %i.aj, label %2, label %bb.d
 
-.preheader:                                       ; preds = %bb.c, %.preheader
-  %.narrow.i.i.i.i.i.i1316.i = phi i64 [ %.narrow.i.i.i.i.i.i13.i, %.preheader ], [ %.narrow.i.i.i.i.i.i, %bb.c ]
-  %i.ak = phi i64 [ %i.bl, %.preheader ], [ %i.h, %bb.c ]
+2:                                                ; preds = %bb.c
+  %3 = fcmp olt double %i.y, 0.000000e+00
+  br label %.preheader
+
+.preheader:                                       ; preds = %.preheader, %2
+  %.narrow.i.i.i.i.i.i1316.i = phi i64 [ %.narrow.i.i.i.i.i.i13.i, %.preheader ], [ %.narrow.i.i.i.i.i.i, %2 ]
+  %i.ak = phi i64 [ %i.bl, %.preheader ], [ %i.h, %2 ]
   %i.al = zext i64 %.narrow.i.i.i.i.i.i1316.i to i128
   %i.am = shl nuw i128 %i.al, 64
   %i.an = zext i64 %i.ak to i128
@@ -263,12 +267,11 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.cb, label %.preheader, label %_ZN4absl12lts_2026052615random_internal26gaussian_distribution_base15zignor_fallbackINS0_14InsecureBitGenEEEdRT_b.exit, !llvm.loop !233
 
 _ZN4absl12lts_2026052615random_internal26gaussian_distribution_base15zignor_fallbackINS0_14InsecureBitGenEEEdRT_b.exit: ; preds = %.preheader
-  %2 = fcmp olt double %i.y, 0.000000e+00
   store i64 %i.bl, ptr %1, align 16, !tbaa !20
   store i64 %.narrow.i.i.i.i.i.i13.i, ptr %.sroa.22.0..sroa_idx.i.i.i.i, align 8, !tbaa !20
   %i.cc = fadd double %i.be, f0xC00B8A7C476D2BE8
   %i.cd = fsub double f0x400B8A7C476D2BE8, %i.be
-  %i.ce = select i1 %2, double %i.cc, double %i.cd
+  %i.ce = select i1 %3, double %i.cc, double %i.cd
   br label %select.unfold
 
 bb.d:                                             ; preds = %bb.c

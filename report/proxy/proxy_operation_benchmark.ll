@@ -204,15 +204,23 @@ bb.b:                                             ; preds = %bb.a
 
 _ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i: ; preds = %bb.a
   %.not.i.i.i = icmp eq ptr %i.d, %i.b
-  br i1 %.not.i.i.i, label %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EEC2IN9__gnu_cxx17__normal_iteratorIPNS2_IS4_EES_ISC_SaISC_EEEEvEET_SH_RKS7_.exit, label %.lr.ph.i.i.i.i.preheader.i.i
+  br i1 %.not.i.i.i, label %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i, label %.lr.ph.i.i.i.i.preheader.i.i
+
+_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i: ; preds = %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i
+  %2 = getelementptr inbounds nuw i8, ptr null, i64 %i.g
+  br label %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EEC2IN9__gnu_cxx17__normal_iteratorIPNS2_IS4_EES_ISC_SaISC_EEEEvEET_SH_RKS7_.exit
 
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i
   %i.i = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.g) #16
-          to label %.lr.ph.i.i.i.i.i.i unwind label %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit.i ; 2 uses
+          to label %.noexc5.i unwind label %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit.i ; 3 uses
 
-.lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.preheader.i.i, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i
-  %.08.i.i.i.i.i.i = phi ptr [ %i.r, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.i, %.lr.ph.i.i.i.i.preheader.i.i ] ; 3 uses
-  %.sroa.04.07.i.i.i.i.i.i = phi ptr [ %i.q, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.b, %.lr.ph.i.i.i.i.preheader.i.i ] ; 3 uses
+.noexc5.i:                                        ; preds = %.lr.ph.i.i.i.i.preheader.i.i
+  %3 = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.g
+  br label %.lr.ph.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i:                               ; preds = %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i, %.noexc5.i
+  %.08.i.i.i.i.i.i = phi ptr [ %i.r, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.i, %.noexc5.i ] ; 3 uses
+  %.sroa.04.07.i.i.i.i.i.i = phi ptr [ %i.q, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.b, %.noexc5.i ] ; 3 uses
   %i.j = load ptr, ptr %.sroa.04.07.i.i.i.i.i.i, align 8, !tbaa !107 ; 2 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq ptr %i.j, null
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i, label %bb.c
@@ -241,9 +249,10 @@ _ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeE
           cleanup
   br label %.body
 
-_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EEC2IN9__gnu_cxx17__normal_iteratorIPNS2_IS4_EES_ISC_SaISC_EEEEvEET_SH_RKS7_.exit: ; preds = %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i, %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i
-  %.sink = phi ptr [ null, %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i ], [ %i.i, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ] ; 6 uses
-  %.0.lcssa.i.i.i.i.i.i = phi ptr [ null, %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i ], [ %i.r, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ] ; 2 uses
+_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EEC2IN9__gnu_cxx17__normal_iteratorIPNS2_IS4_EES_ISC_SaISC_EEEEvEET_SH_RKS7_.exit: ; preds = %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i, %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i
+  %.sink = phi ptr [ null, %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i ], [ %i.i, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ] ; 8 uses
+  %.sroa.11.0 = phi ptr [ %2, %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i ], [ %3, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ] ; 2 uses
+  %.0.lcssa.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i ], [ %i.r, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ] ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 28
   %i.v = load i32, ptr %i.u, align 4, !tbaa !97
   %.not = icmp eq i32 %i.v, 0
@@ -278,7 +287,10 @@ _ZNK9benchmark5State13StateIteratorneERKS1_.exit: ; preds = %_ZN9benchmark5State
   br i1 %.not.i.i.i19, label %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit, label %bb.f
 
 bb.f:                                             ; preds = %_ZNK9benchmark5State13StateIteratorneERKS1_.exit
-  call void @_ZdlPvm(ptr noundef nonnull %.sink, i64 noundef %i.g) #19
+  %4 = ptrtoint ptr %.sroa.11.0 to i64
+  %5 = ptrtoint ptr %.sink to i64
+  %6 = sub i64 %4, %5
+  call void @_ZdlPvm(ptr noundef nonnull %.sink, i64 noundef %6) #19
   br label %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit
 
 _ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit: ; preds = %_ZNK9benchmark5State13StateIteratorneERKS1_.exit, %bb.f
@@ -362,7 +374,10 @@ bb.l:                                             ; preds = %bb.i, %bb.k
   br i1 %.not.i.i.i23, label %.body, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  call void @_ZdlPvm(ptr noundef nonnull %.sink, i64 noundef %i.g) #19
+  %7 = ptrtoint ptr %.sroa.11.0 to i64
+  %8 = ptrtoint ptr %.sink to i64
+  %9 = sub i64 %7, %8
+  call void @_ZdlPvm(ptr noundef nonnull %.sink, i64 noundef %9) #19
   br label %.body
 
 .body:                                            ; preds = %bb.m, %bb.l, %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit.i
@@ -765,15 +780,23 @@ bb.b:                                             ; preds = %bb.a
 
 _ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i: ; preds = %bb.a
   %.not.i.i.i = icmp eq ptr %i.d, %i.b
-  br i1 %.not.i.i.i, label %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EEC2IN9__gnu_cxx17__normal_iteratorIPNS2_IS4_EES_ISC_SaISC_EEEEvEET_SH_RKS7_.exit, label %.lr.ph.i.i.i.i.preheader.i.i
+  br i1 %.not.i.i.i, label %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i, label %.lr.ph.i.i.i.i.preheader.i.i
+
+_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i: ; preds = %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i
+  %2 = getelementptr inbounds nuw i8, ptr null, i64 %i.g
+  br label %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EEC2IN9__gnu_cxx17__normal_iteratorIPNS2_IS4_EES_ISC_SaISC_EEEEvEET_SH_RKS7_.exit
 
 .lr.ph.i.i.i.i.preheader.i.i:                     ; preds = %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i
   %i.i = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.g) #16
-          to label %.lr.ph.i.i.i.i.i.i unwind label %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit.i ; 2 uses
+          to label %.noexc5.i unwind label %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit.i ; 3 uses
 
-.lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.i.i.i.i.preheader.i.i, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i
-  %.08.i.i.i.i.i.i = phi ptr [ %i.r, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.i, %.lr.ph.i.i.i.i.preheader.i.i ] ; 3 uses
-  %.sroa.04.07.i.i.i.i.i.i = phi ptr [ %i.q, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.b, %.lr.ph.i.i.i.i.preheader.i.i ] ; 3 uses
+.noexc5.i:                                        ; preds = %.lr.ph.i.i.i.i.preheader.i.i
+  %3 = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.g
+  br label %.lr.ph.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i:                               ; preds = %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i, %.noexc5.i
+  %.08.i.i.i.i.i.i = phi ptr [ %i.r, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.i, %.noexc5.i ] ; 3 uses
+  %.sroa.04.07.i.i.i.i.i.i = phi ptr [ %i.q, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ], [ %i.b, %.noexc5.i ] ; 3 uses
   %i.j = load ptr, ptr %.sroa.04.07.i.i.i.i.i.i, align 8, !tbaa !107 ; 2 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq ptr %i.j, null
   br i1 %.not.i.i.i.i.i.i.i.i, label %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i, label %bb.c
@@ -802,9 +825,10 @@ _ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeE
           cleanup
   br label %.body
 
-_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EEC2IN9__gnu_cxx17__normal_iteratorIPNS2_IS4_EES_ISC_SaISC_EEEEvEET_SH_RKS7_.exit: ; preds = %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i, %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i
-  %.sink = phi ptr [ null, %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i ], [ %i.i, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ] ; 6 uses
-  %.0.lcssa.i.i.i.i.i.i = phi ptr [ null, %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE17_S_check_init_lenEmRKS7_.exit.i.i ], [ %i.r, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ] ; 2 uses
+_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EEC2IN9__gnu_cxx17__normal_iteratorIPNS2_IS4_EES_ISC_SaISC_EEEEvEET_SH_RKS7_.exit: ; preds = %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i, %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i
+  %.sink = phi ptr [ null, %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i ], [ %i.i, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ] ; 8 uses
+  %.sroa.11.0 = phi ptr [ %2, %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i ], [ %3, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ] ; 2 uses
+  %.0.lcssa.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EE11_M_allocateEm.exit.thread.i.i ], [ %i.r, %_ZSt10_ConstructIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEEJRNS2_IS4_EEEEvPT_DpOT0_.exit.i.i.i.i.i.i ] ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 28
   %i.v = load i32, ptr %i.u, align 4, !tbaa !97
   %.not = icmp eq i32 %i.v, 0
@@ -839,7 +863,10 @@ _ZNK9benchmark5State13StateIteratorneERKS1_.exit: ; preds = %_ZN9benchmark5State
   br i1 %.not.i.i.i19, label %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit, label %bb.f
 
 bb.f:                                             ; preds = %_ZNK9benchmark5State13StateIteratorneERKS1_.exit
-  call void @_ZdlPvm(ptr noundef nonnull %.sink, i64 noundef %i.g) #19
+  %4 = ptrtoint ptr %.sroa.11.0 to i64
+  %5 = ptrtoint ptr %.sink to i64
+  %6 = sub i64 %4, %5
+  call void @_ZdlPvm(ptr noundef nonnull %.sink, i64 noundef %6) #19
   br label %_ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit
 
 _ZNSt6vectorIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit: ; preds = %_ZNK9benchmark5State13StateIteratorneERKS1_.exit, %bb.f
@@ -923,7 +950,10 @@ bb.l:                                             ; preds = %bb.i, %bb.k
   br i1 %.not.i.i.i23, label %.body, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  call void @_ZdlPvm(ptr noundef nonnull %.sink, i64 noundef %i.g) #19
+  %7 = ptrtoint ptr %.sroa.11.0 to i64
+  %8 = ptrtoint ptr %.sink to i64
+  %9 = sub i64 %7, %8
+  call void @_ZdlPvm(ptr noundef nonnull %.sink, i64 noundef %9) #19
   br label %.body
 
 .body:                                            ; preds = %bb.m, %bb.l, %_ZNSt12_Vector_baseIN3pro2v45proxyINS1_15observer_facadeI20InvocationTestFacadeEEEESaIS6_EED2Ev.exit.i

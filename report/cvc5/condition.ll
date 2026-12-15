@@ -204,7 +204,7 @@ bb.bw:                                            ; preds = %bb.bv
 .preheader665:                                    ; preds = %bb.bw, %.critedge18
   %.41102 = phi i32 [ %.8, %.critedge18 ], [ %.32511115, %bb.bw ] ; 6 uses
   %.sroa.0487.01099 = phi ptr [ %i.wj, %.critedge18 ], [ %i.rx, %bb.bw ] ; 5 uses
-  %.sroa.0493.01098 = phi ptr [ %.sroa.0493.1, %.critedge18 ], [ %i.rx, %bb.bw ] ; 5 uses
+  %.sroa.0493.01098 = phi ptr [ %.sroa.0493.1, %.critedge18 ], [ %i.rx, %bb.bw ] ; 6 uses
   %.sroa.30.71097 = phi ptr [ %.sroa.30.10, %.critedge18 ], [ %.sroa.30.61112, %bb.bw ] ; 6 uses
   %.sroa.17.71096 = phi ptr [ %.sroa.17.10, %.critedge18 ], [ %.sroa.17.61111, %bb.bw ] ; 6 uses
   %.sroa.0544.81095 = phi ptr [ %.sroa.0544.11, %.critedge18 ], [ %.sroa.0544.71110, %bb.bw ] ; 7 uses
@@ -215,7 +215,6 @@ bb.bw:                                            ; preds = %bb.bv
 
 bb.bx:                                            ; preds = %.preheader665
   %i.sd = load ptr, ptr %.sroa.0487.01099, align 8, !tbaa !169 ; 5 uses
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.0493.01098, i64 8 ; 4 uses
   store ptr %i.sd, ptr %.sroa.0493.01098, align 8, !tbaa !169
   %i.se = getelementptr inbounds nuw i8, ptr %i.sd, i64 24 ; 4 uses
   %i.sf = getelementptr inbounds nuw i8, ptr %i.sd, i64 16 ; 2 uses
@@ -224,13 +223,18 @@ bb.bx:                                            ; preds = %.preheader665
   %.idx = shl nsw i64 %i.sh, 2
   %i.si = getelementptr inbounds i8, ptr %i.se, i64 %.idx
   %.not3321078 = icmp eq i32 %i.sg, 0
-  br i1 %.not3321078, label %.critedge18, label %.lr.ph1083
+  br i1 %.not3321078, label %.thread, label %.lr.ph1083
+
+.thread:                                          ; preds = %bb.bx
+  %2 = getelementptr inbounds nuw i8, ptr %.sroa.0493.01098, i64 8
+  br label %.critedge18
 
 .lr.ph1083:                                       ; preds = %bb.bx
   %i.sj = load ptr, ptr %i.lz, align 8, !tbaa !165 ; 2 uses
   br label %bb.by
 
 ._crit_edge1084:                                  ; preds = %_ZNK7CaDiCaL8Internal18is_autarky_literalEi.exit423.thread
+  %3 = getelementptr inbounds nuw i8, ptr %.sroa.0493.01098, i64 8 ; 3 uses
   %.not333 = icmp eq i32 %spec.select382, 0
   br i1 %.not333, label %bb.cg, label %bb.ca
 
@@ -520,13 +524,13 @@ select.unfold.backedge:                           ; preds = %.split, %.lr.ph2053
   %i.wh = getelementptr inbounds nuw i8, ptr %.sroa.0487.01099, i64 8
   br label %.critedge16
 
-.critedge18:                                      ; preds = %.preheader663, %bb.bx, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430, %bb.cb, %bb.cg
-  %.sroa.0544.11 = phi ptr [ %.sroa.0544.81095, %bb.cg ], [ %.sroa.0544.81095, %bb.cb ], [ %.sroa.0544.81095, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %.sroa.0544.81095, %bb.bx ], [ %.sroa.0544.91088, %.preheader663 ] ; 2 uses
-  %.sroa.17.10 = phi ptr [ %.sroa.17.71096, %bb.cg ], [ %.sroa.17.71096, %bb.cb ], [ %.sroa.17.71096, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %.sroa.17.71096, %bb.bx ], [ %.sroa.17.81089, %.preheader663 ] ; 2 uses
-  %.sroa.30.10 = phi ptr [ %.sroa.30.71097, %bb.cg ], [ %.sroa.30.71097, %bb.cb ], [ %.sroa.30.71097, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %.sroa.30.71097, %bb.bx ], [ %.sroa.30.81090, %.preheader663 ] ; 2 uses
-  %.sroa.0493.1 = phi ptr [ %2, %bb.cg ], [ %.sroa.0493.01098, %bb.cb ], [ %.sroa.0493.01098, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %2, %bb.bx ], [ %2, %.preheader663 ] ; 2 uses
-  %.8 = phi i32 [ %.41102, %bb.cg ], [ %.41102, %bb.cb ], [ %.41102, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %.41102, %bb.bx ], [ %.51093, %.preheader663 ] ; 2 uses
-  %i.wi = phi <2 x i64> [ %i.sb, %bb.cg ], [ %i.sb, %bb.cb ], [ %i.sb, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %i.sb, %bb.bx ], [ %i.uf, %.preheader663 ] ; 2 uses
+.critedge18:                                      ; preds = %.preheader663, %.thread, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430, %bb.cb, %bb.cg
+  %.sroa.0544.11 = phi ptr [ %.sroa.0544.81095, %bb.cg ], [ %.sroa.0544.81095, %bb.cb ], [ %.sroa.0544.81095, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %.sroa.0544.81095, %.thread ], [ %.sroa.0544.91088, %.preheader663 ] ; 2 uses
+  %.sroa.17.10 = phi ptr [ %.sroa.17.71096, %bb.cg ], [ %.sroa.17.71096, %bb.cb ], [ %.sroa.17.71096, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %.sroa.17.71096, %.thread ], [ %.sroa.17.81089, %.preheader663 ] ; 2 uses
+  %.sroa.30.10 = phi ptr [ %.sroa.30.71097, %bb.cg ], [ %.sroa.30.71097, %bb.cb ], [ %.sroa.30.71097, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %.sroa.30.71097, %.thread ], [ %.sroa.30.81090, %.preheader663 ] ; 2 uses
+  %.sroa.0493.1 = phi ptr [ %3, %bb.cg ], [ %.sroa.0493.01098, %bb.cb ], [ %.sroa.0493.01098, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %2, %.thread ], [ %3, %.preheader663 ] ; 2 uses
+  %.8 = phi i32 [ %.41102, %bb.cg ], [ %.41102, %bb.cb ], [ %.41102, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %.41102, %.thread ], [ %.51093, %.preheader663 ] ; 2 uses
+  %i.wi = phi <2 x i64> [ %i.sb, %bb.cg ], [ %i.sb, %bb.cb ], [ %i.sb, %_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_realloc_insertIJRKS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i430 ], [ %i.sb, %.thread ], [ %i.uf, %.preheader663 ] ; 2 uses
   %i.wj = getelementptr inbounds nuw i8, ptr %.sroa.0487.01099, i64 8 ; 2 uses
   %.not331 = icmp eq i32 %.8, 0
   br i1 %.not331, label %.critedge16, label %.preheader665, !llvm.loop !188
@@ -535,7 +539,7 @@ select.unfold.backedge:                           ; preds = %.split, %.lr.ph2053
   %.sroa.0544.8.lcssa = phi ptr [ %.sroa.0544.11.ph, %.critedge18.thread ], [ %.sroa.0544.81095, %.preheader665 ], [ %.sroa.0544.11, %.critedge18 ] ; 5 uses
   %.sroa.17.7.lcssa = phi ptr [ %.sroa.17.10.ph, %.critedge18.thread ], [ %.sroa.17.71096, %.preheader665 ], [ %.sroa.17.10, %.critedge18 ] ; 4 uses
   %.sroa.30.7.lcssa = phi ptr [ %.sroa.30.10.ph, %.critedge18.thread ], [ %.sroa.30.71097, %.preheader665 ], [ %.sroa.30.10, %.critedge18 ] ; 4 uses
-  %.sroa.0493.0.lcssa = phi ptr [ %2, %.critedge18.thread ], [ %.sroa.0493.01098, %.preheader665 ], [ %.sroa.0493.1, %.critedge18 ] ; 6 uses
+  %.sroa.0493.0.lcssa = phi ptr [ %3, %.critedge18.thread ], [ %.sroa.0493.01098, %.preheader665 ], [ %.sroa.0493.1, %.critedge18 ] ; 6 uses
   %.sroa.0487.0.lcssa = phi ptr [ %i.wh, %.critedge18.thread ], [ %.sroa.0487.01099, %.preheader665 ], [ %i.wj, %.critedge18 ] ; 6 uses
   %.4.lcssa = phi i32 [ 0, %.critedge18.thread ], [ %.41102, %.preheader665 ], [ 0, %.critedge18 ] ; 4 uses
   %i.wk = phi <2 x i64> [ %i.wg, %.critedge18.thread ], [ %i.sb, %.preheader665 ], [ %i.wi, %.critedge18 ] ; 4 uses
@@ -563,9 +567,6 @@ select.unfold.backedge:                           ; preds = %.split, %.lr.ph2053
 
 vector.ph:                                        ; preds = %.lr.ph1106.preheader
   %n.vec = and i64 %i.wr, 4611686018427387900     ; 3 uses
-  %3 = shl i64 %n.vec, 3                          ; 2 uses
-  %4 = getelementptr i8, ptr %.sroa.0487.0.lcssa, i64 %3
-  %5 = getelementptr i8, ptr %.sroa.0493.0.lcssa, i64 %3 ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -584,12 +585,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ww, label %middle.block, label %vector.body, !llvm.loop !189
 
 middle.block:                                     ; preds = %vector.body
+  %4 = shl i64 %n.vec, 3                          ; 2 uses
+  %5 = getelementptr i8, ptr %.sroa.0487.0.lcssa, i64 %4
+  %6 = getelementptr i8, ptr %.sroa.0493.0.lcssa, i64 %4 ; 2 uses
   %cmp.n = icmp eq i64 %i.wr, %n.vec
   br i1 %cmp.n, label %._crit_edge1107, label %.lr.ph1106.preheader2101
 
 .lr.ph1106.preheader2101:                         ; preds = %.lr.ph1106.preheader, %middle.block
-  %.sroa.0487.11105.ph = phi ptr [ %.sroa.0487.0.lcssa, %.lr.ph1106.preheader ], [ %4, %middle.block ]
-  %.sroa.0493.21104.ph = phi ptr [ %.sroa.0493.0.lcssa, %.lr.ph1106.preheader ], [ %5, %middle.block ]
+  %.sroa.0487.11105.ph = phi ptr [ %.sroa.0487.0.lcssa, %.lr.ph1106.preheader ], [ %5, %middle.block ]
+  %.sroa.0493.21104.ph = phi ptr [ %.sroa.0493.0.lcssa, %.lr.ph1106.preheader ], [ %6, %middle.block ]
   br label %.lr.ph1106
 
 .lr.ph1106:                                       ; preds = %.lr.ph1106.preheader2101, %.lr.ph1106
@@ -603,7 +607,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %.not656, label %._crit_edge1107, label %.lr.ph1106, !llvm.loop !190
 
 ._crit_edge1107:                                  ; preds = %.lr.ph1106, %middle.block, %.preheader664
-  %.sroa.0493.2.lcssa = phi ptr [ %.sroa.0493.0.lcssa, %.preheader664 ], [ %5, %middle.block ], [ %i.wz, %.lr.ph1106 ] ; 2 uses
+  %.sroa.0493.2.lcssa = phi ptr [ %.sroa.0493.0.lcssa, %.preheader664 ], [ %6, %middle.block ], [ %i.wz, %.lr.ph1106 ] ; 2 uses
   %i.xa = load ptr, ptr %i.rw, align 8, !tbaa !206 ; 2 uses
   %i.xb = ptrtoint ptr %.sroa.0493.2.lcssa to i64
   %i.xc = ptrtoint ptr %i.xa to i64               ; 2 uses
@@ -1006,8 +1010,8 @@ bb.c:                                             ; preds = %bb.b
 
 _ZSt6fill_nIPPN7CaDiCaL6ClauseEmS2_ET_S4_T0_RKT1_.exit.loopexit.i.i.i: ; preds = %bb.c
   %.idx.i.i.i.i.i = shl nuw nsw i64 %i.q, 3       ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !169
   %2 = getelementptr inbounds nuw i8, ptr %i.p, i64 %.idx.i.i.i.i.i
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.p, i8 0, i64 %.idx.i.i.i.i.i, i1 false), !tbaa !169
   br label %_ZSt27__uninitialized_default_n_aIPPN7CaDiCaL6ClauseEmS2_ET_S4_T0_RSaIT1_E.exit
 
 _ZSt27__uninitialized_default_n_aIPPN7CaDiCaL6ClauseEmS2_ET_S4_T0_RSaIT1_E.exit: ; preds = %bb.c, %_ZSt6fill_nIPPN7CaDiCaL6ClauseEmS2_ET_S4_T0_RKT1_.exit.loopexit.i.i.i
@@ -1410,9 +1414,6 @@ vector.memcheck167:                               ; preds = %.lr.ph.i.preheader
 
 vector.ph171:                                     ; preds = %vector.memcheck167
   %n.vec172 = and i64 %i.o, 4611686018427387900   ; 3 uses
-  %3 = shl i64 %n.vec172, 3                       ; 2 uses
-  %4 = getelementptr i8, ptr %1, i64 %3
-  %5 = getelementptr i8, ptr %0, i64 %3
   br label %vector.body173
 
 vector.body173:                                   ; preds = %vector.body173, %vector.ph171
@@ -1435,6 +1436,9 @@ vector.body173:                                   ; preds = %vector.body173, %ve
   br i1 %i.w, label %middle.block182, label %vector.body173, !llvm.loop !269
 
 middle.block182:                                  ; preds = %vector.body173
+  %3 = shl i64 %n.vec172, 3                       ; 2 uses
+  %4 = getelementptr i8, ptr %1, i64 %3
+  %5 = getelementptr i8, ptr %0, i64 %3
   %cmp.n183 = icmp eq i64 %i.o, %n.vec172
   br i1 %cmp.n183, label %_ZSt11swap_rangesIN9__gnu_cxx17__normal_iteratorIPPN7CaDiCaL6ClauseESt6vectorIS4_SaIS4_EEEES9_ET0_T_SB_SA_.exit, label %.lr.ph.i.preheader186
 
@@ -1505,9 +1509,6 @@ vector.memcheck:                                  ; preds = %.lr.ph99.preheader
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.ad, 9223372036854775804     ; 4 uses
-  %6 = shl i64 %n.vec, 3                          ; 2 uses
-  %7 = getelementptr i8, ptr %i.al, i64 %6
-  %8 = getelementptr i8, ptr %.sroa.041.0, i64 %6 ; 2 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1530,6 +1531,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.au, label %middle.block, label %vector.body, !llvm.loop !274
 
 middle.block:                                     ; preds = %vector.body
+  %6 = shl i64 %n.vec, 3                          ; 2 uses
+  %7 = getelementptr i8, ptr %i.al, i64 %6
+  %8 = getelementptr i8, ptr %.sroa.041.0, i64 %6 ; 2 uses
   %cmp.n = icmp eq i64 %i.ad, %n.vec
   br i1 %cmp.n, label %._crit_edge100, label %.lr.ph99.preheader187
 
@@ -1664,9 +1668,6 @@ vector.memcheck140:                               ; preds = %.lr.ph.preheader
 
 vector.ph144:                                     ; preds = %vector.memcheck140
   %n.vec145 = and i64 %.084, 9223372036854775804  ; 4 uses
-  %9 = mul i64 %n.vec145, -8                      ; 2 uses
-  %10 = getelementptr i8, ptr %i.by, i64 %9
-  %11 = getelementptr i8, ptr %i.cj, i64 %9
   br label %vector.body146
 
 vector.body146:                                   ; preds = %vector.body146, %vector.ph144
@@ -1691,6 +1692,9 @@ vector.body146:                                   ; preds = %vector.body146, %ve
   br i1 %i.ct, label %middle.block155, label %vector.body146, !llvm.loop !280
 
 middle.block155:                                  ; preds = %vector.body146
+  %9 = mul i64 %n.vec145, -8                      ; 2 uses
+  %10 = getelementptr i8, ptr %i.by, i64 %9
+  %11 = getelementptr i8, ptr %i.cj, i64 %9
   %cmp.n156 = icmp eq i64 %.084, %n.vec145
   br i1 %cmp.n156, label %._crit_edge, label %.lr.ph.preheader188
 

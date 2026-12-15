@@ -118,11 +118,15 @@ _ZNK2v84base6VectorIKcE6lengthEv.exit.i32:        ; preds = %_ZNK2v84base6Vector
 
 bb.d:                                             ; preds = %_ZNK2v84base6VectorIKcE6lengthEv.exit.i32
   %or.cond29.i = icmp ugt i32 %i.s, -23
-  br i1 %or.cond29.i, label %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i, label %bb.e
+  br i1 %or.cond29.i, label %_ZNK2v84base6VectorIKcE6lengthEv.exit.lr.ph.i.i, label %bb.e
 
-_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i:     ; preds = %bb.d, %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i
-  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i ], [ 0, %bb.d ] ; 2 uses
-  %.011.us13.i.i = phi i64 [ %i.ah, %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i ], [ 0, %bb.d ]
+_ZNK2v84base6VectorIKcE6lengthEv.exit.lr.ph.i.i:  ; preds = %bb.d
+  %6 = sub nsw i32 0, %i.s
+  br label %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i
+
+_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i:     ; preds = %_ZNK2v84base6VectorIKcE6lengthEv.exit.lr.ph.i.i, %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i ], [ 0, %_ZNK2v84base6VectorIKcE6lengthEv.exit.lr.ph.i.i ] ; 2 uses
+  %.011.us13.i.i = phi i64 [ %i.ah, %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i ], [ 0, %_ZNK2v84base6VectorIKcE6lengthEv.exit.lr.ph.i.i ]
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.sroa.010.1.i, i64 %indvars.iv.i.i
   %i.ad = load i8, ptr %i.ac, align 1
@@ -136,7 +140,6 @@ _ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i:     ; preds = %bb.d, %_ZNK2v84base
   br i1 %i.ak, label %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i, label %_ZN2v84baseL10ReadUint64ENS0_6VectorIKcEEPi.exit.i
 
 _ZN2v84baseL10ReadUint64ENS0_6VectorIKcEEPi.exit.i: ; preds = %_ZNK2v84base6VectorIKcE6lengthEv.exit.us.i.i
-  %6 = sub nsw i32 0, %i.s
   %i.al = uitofp i64 %i.ah to double
   %i.am = zext nneg i32 %6 to i64
   %i.an = getelementptr inbounds nuw [8 x i8], ptr @_ZN2v84baseL19exact_powers_of_tenE, i64 %i.am
