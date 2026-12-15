@@ -1,0 +1,427 @@
+diff --git a/llvm/lib/Transforms/Scalar/IndVarSimplify.cpp b/llvm/lib/Transforms/Scalar/IndVarSimplify.cpp
+index be529eadaa988..0f2c7d715b168 100644
+--- a/llvm/lib/Transforms/Scalar/IndVarSimplify.cpp
++++ b/llvm/lib/Transforms/Scalar/IndVarSimplify.cpp
+@@ -584,6 +584,12 @@ static void visitIVCast(CastInst *Cast, WideIVInfo &WI,
+   bool IsSigned = Cast->getOpcode() == Instruction::SExt;
+   if (!IsSigned && Cast->getOpcode() != Instruction::ZExt)
+     return;
++  // A zext with the nneg flag can be treated as signed if the target does not
++  // wrap.
++  if (!IsSigned && Cast->hasNonNeg()) {
++    auto *AR = dyn_cast<SCEVAddRecExpr>(SE->getSCEV(WI.NarrowIV));
++    IsSigned = AR && AR->hasNoSignedWrap();
++  }
+ 
+   Type *Ty = Cast->getType();
+   uint64_t Width = SE->getTypeSizeInBits(Ty);
+diff --git a/llvm/test/Transforms/IndVarSimplify/iv-ext-samesign.ll b/llvm/test/Transforms/IndVarSimplify/iv-ext-samesign.ll
+index c4e26c98ed24a..b9234ac0dfd84 100644
+--- a/llvm/test/Transforms/IndVarSimplify/iv-ext-samesign.ll
++++ b/llvm/test/Transforms/IndVarSimplify/iv-ext-samesign.ll
+@@ -8,6 +8,7 @@ define i32 @iv_zext_zext_sgt_slt(i32 %iter.count, ptr %ptr) {
+ ; CHECK-SAME: i32 [[ITER_COUNT:%.*]], ptr [[PTR:%.*]]) {
+ ; CHECK-NEXT:  [[ENTRY:.*]]:
+ ; CHECK-NEXT:    [[TMP0:%.*]] = add nsw i32 [[ITER_COUNT]], -1
++; CHECK-NEXT:    [[TMP1:%.*]] = sext i32 [[ITER_COUNT]] to i64
+ ; CHECK-NEXT:    br label %[[OUTER_LOOP:.*]]
+ ; CHECK:       [[PH_LOOPEXIT:.*]]:
+ ; CHECK-NEXT:    br label %[[PH:.*]]
+@@ -15,13 +16,12 @@ define i32 @iv_zext_zext_sgt_slt(i32 %iter.count, ptr %ptr) {
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT2:%.*]] = add i32 [[INDVARS_IV1:%.*]], -1
+ ; CHECK-NEXT:    br label %[[OUTER_LOOP]]
+ ; CHECK:       [[OUTER_LOOP]]:
++; CHECK-NEXT:    [[INDVARS_IV3:%.*]] = phi i64 [ [[EXT_OUTER:%.*]], %[[PH]] ], [ [[TMP1]], %[[ENTRY]] ]
+ ; CHECK-NEXT:    [[INDVARS_IV1]] = phi i32 [ [[INDVARS_IV_NEXT2]], %[[PH]] ], [ [[TMP0]], %[[ENTRY]] ]
+-; CHECK-NEXT:    [[IV_OUTER:%.*]] = phi i32 [ [[IV_OUTER_1:%.*]], %[[PH]] ], [ [[ITER_COUNT]], %[[ENTRY]] ]
+-; CHECK-NEXT:    [[IV_OUTER_1]] = add nsw i32 [[IV_OUTER]], -1
+-; CHECK-NEXT:    [[EXT_OUTER:%.*]] = zext nneg i32 [[IV_OUTER_1]] to i64
++; CHECK-NEXT:    [[EXT_OUTER]] = add nsw i64 [[INDVARS_IV3]], -1
+ ; CHECK-NEXT:    [[GEP_OUTER:%.*]] = getelementptr i8, ptr [[PTR]], i64 [[EXT_OUTER]]
+ ; CHECK-NEXT:    store i8 0, ptr [[GEP_OUTER]], align 1
+-; CHECK-NEXT:    [[EXIT_COND_OUTER:%.*]] = icmp sgt i32 [[IV_OUTER]], 1
++; CHECK-NEXT:    [[EXIT_COND_OUTER:%.*]] = icmp sgt i64 [[INDVARS_IV3]], 1
+ ; CHECK-NEXT:    br i1 [[EXIT_COND_OUTER]], label %[[INNER_LOOP_PREHEADER:.*]], label %[[PH]]
+ ; CHECK:       [[INNER_LOOP_PREHEADER]]:
+ ; CHECK-NEXT:    [[WIDE_TRIP_COUNT:%.*]] = zext i32 [[INDVARS_IV1]] to i64
+@@ -69,6 +69,7 @@ define i32 @iv_zext_zext_gt_slt(i32 %iter.count, ptr %ptr) {
+ ; CHECK-SAME: i32 [[ITER_COUNT:%.*]], ptr [[PTR:%.*]]) {
+ ; CHECK-NEXT:  [[ENTRY:.*]]:
+ ; CHECK-NEXT:    [[TMP0:%.*]] = add nsw i32 [[ITER_COUNT]], -1
++; CHECK-NEXT:    [[TMP1:%.*]] = sext i32 [[ITER_COUNT]] to i64
+ ; CHECK-NEXT:    br label %[[OUTER_LOOP:.*]]
+ ; CHECK:       [[PH_LOOPEXIT:.*]]:
+ ; CHECK-NEXT:    br label %[[PH:.*]]
+@@ -76,13 +77,12 @@ define i32 @iv_zext_zext_gt_slt(i32 %iter.count, ptr %ptr) {
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT3:%.*]] = add i32 [[INDVARS_IV1:%.*]], -1
+ ; CHECK-NEXT:    br label %[[OUTER_LOOP]]
+ ; CHECK:       [[OUTER_LOOP]]:
++; CHECK-NEXT:    [[INDVARS_IV3:%.*]] = phi i64 [ [[INDVARS_IV_NEXT2:%.*]], %[[PH]] ], [ [[TMP1]], %[[ENTRY]] ]
+ ; CHECK-NEXT:    [[INDVARS_IV1]] = phi i32 [ [[INDVARS_IV_NEXT3]], %[[PH]] ], [ [[TMP0]], %[[ENTRY]] ]
+-; CHECK-NEXT:    [[IV_OUTER:%.*]] = phi i32 [ [[IV_OUTER_1:%.*]], %[[PH]] ], [ [[ITER_COUNT]], %[[ENTRY]] ]
+-; CHECK-NEXT:    [[IV_OUTER_1]] = add nsw i32 [[IV_OUTER]], -1
+-; CHECK-NEXT:    [[INDVARS_IV_NEXT2:%.*]] = zext nneg i32 [[IV_OUTER_1]] to i64
++; CHECK-NEXT:    [[INDVARS_IV_NEXT2]] = add nsw i64 [[INDVARS_IV3]], -1
+ ; CHECK-NEXT:    [[GEP_OUTER:%.*]] = getelementptr i8, ptr [[PTR]], i64 [[INDVARS_IV_NEXT2]]
+ ; CHECK-NEXT:    store i8 0, ptr [[GEP_OUTER]], align 1
+-; CHECK-NEXT:    [[EXIT_COND_OUTER:%.*]] = icmp samesign ugt i32 [[IV_OUTER]], 1
++; CHECK-NEXT:    [[EXIT_COND_OUTER:%.*]] = icmp samesign ugt i64 [[INDVARS_IV3]], 1
+ ; CHECK-NEXT:    br i1 [[EXIT_COND_OUTER]], label %[[INNER_LOOP_PREHEADER:.*]], label %[[PH]]
+ ; CHECK:       [[INNER_LOOP_PREHEADER]]:
+ ; CHECK-NEXT:    [[WIDE_TRIP_COUNT:%.*]] = zext i32 [[INDVARS_IV1]] to i64
+@@ -188,6 +188,7 @@ define i32 @iv_zext_zext_sgt_lt(i32 %iter.count, ptr %ptr) {
+ ; CHECK-SAME: i32 [[ITER_COUNT:%.*]], ptr [[PTR:%.*]]) {
+ ; CHECK-NEXT:  [[ENTRY:.*]]:
+ ; CHECK-NEXT:    [[TMP0:%.*]] = add nsw i32 [[ITER_COUNT]], -1
++; CHECK-NEXT:    [[TMP1:%.*]] = sext i32 [[ITER_COUNT]] to i64
+ ; CHECK-NEXT:    br label %[[OUTER_LOOP:.*]]
+ ; CHECK:       [[PH_LOOPEXIT:.*]]:
+ ; CHECK-NEXT:    br label %[[PH:.*]]
+@@ -195,13 +196,12 @@ define i32 @iv_zext_zext_sgt_lt(i32 %iter.count, ptr %ptr) {
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT2:%.*]] = add i32 [[INDVARS_IV1:%.*]], -1
+ ; CHECK-NEXT:    br label %[[OUTER_LOOP]]
+ ; CHECK:       [[OUTER_LOOP]]:
++; CHECK-NEXT:    [[INDVARS_IV3:%.*]] = phi i64 [ [[EXT_OUTER:%.*]], %[[PH]] ], [ [[TMP1]], %[[ENTRY]] ]
+ ; CHECK-NEXT:    [[INDVARS_IV1]] = phi i32 [ [[INDVARS_IV_NEXT2]], %[[PH]] ], [ [[TMP0]], %[[ENTRY]] ]
+-; CHECK-NEXT:    [[IV_OUTER:%.*]] = phi i32 [ [[IV_OUTER_1:%.*]], %[[PH]] ], [ [[ITER_COUNT]], %[[ENTRY]] ]
+-; CHECK-NEXT:    [[IV_OUTER_1]] = add nsw i32 [[IV_OUTER]], -1
+-; CHECK-NEXT:    [[EXT_OUTER:%.*]] = zext nneg i32 [[IV_OUTER_1]] to i64
++; CHECK-NEXT:    [[EXT_OUTER]] = add nsw i64 [[INDVARS_IV3]], -1
+ ; CHECK-NEXT:    [[GEP_OUTER:%.*]] = getelementptr i8, ptr [[PTR]], i64 [[EXT_OUTER]]
+ ; CHECK-NEXT:    store i8 0, ptr [[GEP_OUTER]], align 1
+-; CHECK-NEXT:    [[EXIT_COND_OUTER:%.*]] = icmp sgt i32 [[IV_OUTER]], 1
++; CHECK-NEXT:    [[EXIT_COND_OUTER:%.*]] = icmp sgt i64 [[INDVARS_IV3]], 1
+ ; CHECK-NEXT:    br i1 [[EXIT_COND_OUTER]], label %[[INNER_LOOP_PREHEADER:.*]], label %[[PH]]
+ ; CHECK:       [[INNER_LOOP_PREHEADER]]:
+ ; CHECK-NEXT:    [[WIDE_TRIP_COUNT:%.*]] = zext i32 [[INDVARS_IV1]] to i64
+@@ -248,28 +248,28 @@ define i32 @iv_zext_zext_sgt_lt_exitlimit(i32 %iter.count, i32 %exit.limit, ptr
+ ; CHECK-LABEL: define i32 @iv_zext_zext_sgt_lt_exitlimit(
+ ; CHECK-SAME: i32 [[ITER_COUNT:%.*]], i32 [[EXIT_LIMIT:%.*]], ptr [[PTR:%.*]]) {
+ ; CHECK-NEXT:  [[ENTRY:.*]]:
++; CHECK-NEXT:    [[TMP0:%.*]] = sext i32 [[ITER_COUNT]] to i64
++; CHECK-NEXT:    [[TMP1:%.*]] = sext i32 [[EXIT_LIMIT]] to i64
+ ; CHECK-NEXT:    br label %[[OUTER_LOOP:.*]]
+ ; CHECK:       [[PH_LOOPEXIT:.*]]:
+ ; CHECK-NEXT:    br label %[[PH:.*]]
+ ; CHECK:       [[PH]]:
+ ; CHECK-NEXT:    br label %[[OUTER_LOOP]]
+ ; CHECK:       [[OUTER_LOOP]]:
+-; CHECK-NEXT:    [[IV_OUTER:%.*]] = phi i32 [ [[IV_OUTER_1:%.*]], %[[PH]] ], [ [[ITER_COUNT]], %[[ENTRY]] ]
+-; CHECK-NEXT:    [[IV_OUTER_1]] = add nsw i32 [[IV_OUTER]], -1
+-; CHECK-NEXT:    [[EXT_OUTER:%.*]] = zext nneg i32 [[IV_OUTER_1]] to i64
++; CHECK-NEXT:    [[INDVARS_IV1:%.*]] = phi i64 [ [[EXT_OUTER:%.*]], %[[PH]] ], [ [[TMP0]], %[[ENTRY]] ]
++; CHECK-NEXT:    [[EXT_OUTER]] = add nsw i64 [[INDVARS_IV1]], -1
+ ; CHECK-NEXT:    [[GEP_OUTER:%.*]] = getelementptr i8, ptr [[PTR]], i64 [[EXT_OUTER]]
+ ; CHECK-NEXT:    store i8 0, ptr [[GEP_OUTER]], align 1
+-; CHECK-NEXT:    [[EXIT_COND_OUTER:%.*]] = icmp sgt i32 [[IV_OUTER]], [[EXIT_LIMIT]]
++; CHECK-NEXT:    [[EXIT_COND_OUTER:%.*]] = icmp sgt i64 [[INDVARS_IV1]], [[TMP1]]
+ ; CHECK-NEXT:    br i1 [[EXIT_COND_OUTER]], label %[[INNER_LOOP_PREHEADER:.*]], label %[[PH]]
+ ; CHECK:       [[INNER_LOOP_PREHEADER]]:
+-; CHECK-NEXT:    [[TMP1:%.*]] = zext i32 [[IV_OUTER_1]] to i64
+ ; CHECK-NEXT:    br label %[[INNER_LOOP:.*]]
+ ; CHECK:       [[INNER_LOOP]]:
+ ; CHECK-NEXT:    [[INDVARS_IV:%.*]] = phi i64 [ 0, %[[INNER_LOOP_PREHEADER]] ], [ [[INDVARS_IV_NEXT:%.*]], %[[INNER_LOOP]] ]
+ ; CHECK-NEXT:    [[GEP_INNER:%.*]] = getelementptr i8, ptr [[PTR]], i64 [[INDVARS_IV]]
+ ; CHECK-NEXT:    store i8 0, ptr [[GEP_INNER]], align 1
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT]] = add nuw nsw i64 [[INDVARS_IV]], 1
+-; CHECK-NEXT:    [[EXIT_COND_INNER:%.*]] = icmp samesign ult i64 [[INDVARS_IV_NEXT]], [[TMP1]]
++; CHECK-NEXT:    [[EXIT_COND_INNER:%.*]] = icmp samesign ult i64 [[INDVARS_IV_NEXT]], [[EXT_OUTER]]
+ ; CHECK-NEXT:    br i1 [[EXIT_COND_INNER]], label %[[INNER_LOOP]], label %[[PH_LOOPEXIT]]
+ ; CHECK:       [[EXIT:.*:]]
+ ; CHECK-NEXT:    ret i32 0
+@@ -307,6 +307,7 @@ define i32 @iv_zext_zext_gt_lt(i32 %iter.count, ptr %ptr) {
+ ; CHECK-SAME: i32 [[ITER_COUNT:%.*]], ptr [[PTR:%.*]]) {
+ ; CHECK-NEXT:  [[ENTRY:.*]]:
+ ; CHECK-NEXT:    [[TMP0:%.*]] = add nsw i32 [[ITER_COUNT]], -1
++; CHECK-NEXT:    [[TMP1:%.*]] = sext i32 [[ITER_COUNT]] to i64
+ ; CHECK-NEXT:    br label %[[OUTER_LOOP:.*]]
+ ; CHECK:       [[PH_LOOPEXIT:.*]]:
+ ; CHECK-NEXT:    br label %[[PH:.*]]
+@@ -314,13 +315,12 @@ define i32 @iv_zext_zext_gt_lt(i32 %iter.count, ptr %ptr) {
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT2:%.*]] = add i32 [[INDVARS_IV1:%.*]], -1
+ ; CHECK-NEXT:    br label %[[OUTER_LOOP]]
+ ; CHECK:       [[OUTER_LOOP]]:
++; CHECK-NEXT:    [[INDVARS_IV3:%.*]] = phi i64 [ [[EXT_OUTER:%.*]], %[[PH]] ], [ [[TMP1]], %[[ENTRY]] ]
+ ; CHECK-NEXT:    [[INDVARS_IV1]] = phi i32 [ [[INDVARS_IV_NEXT2]], %[[PH]] ], [ [[TMP0]], %[[ENTRY]] ]
+-; CHECK-NEXT:    [[IV_OUTER:%.*]] = phi i32 [ [[IV_OUTER_1:%.*]], %[[PH]] ], [ [[ITER_COUNT]], %[[ENTRY]] ]
+-; CHECK-NEXT:    [[IV_OUTER_1]] = add nsw i32 [[IV_OUTER]], -1
+-; CHECK-NEXT:    [[EXT_OUTER:%.*]] = zext nneg i32 [[IV_OUTER_1]] to i64
++; CHECK-NEXT:    [[EXT_OUTER]] = add nsw i64 [[INDVARS_IV3]], -1
+ ; CHECK-NEXT:    [[GEP_OUTER:%.*]] = getelementptr i8, ptr [[PTR]], i64 [[EXT_OUTER]]
+ ; CHECK-NEXT:    store i8 0, ptr [[GEP_OUTER]], align 1
+-; CHECK-NEXT:    [[EXIT_COND_OUTER:%.*]] = icmp samesign ugt i32 [[IV_OUTER]], 1
++; CHECK-NEXT:    [[EXIT_COND_OUTER:%.*]] = icmp samesign ugt i64 [[INDVARS_IV3]], 1
+ ; CHECK-NEXT:    br i1 [[EXIT_COND_OUTER]], label %[[INNER_LOOP_PREHEADER:.*]], label %[[PH]]
+ ; CHECK:       [[INNER_LOOP_PREHEADER]]:
+ ; CHECK-NEXT:    [[WIDE_TRIP_COUNT:%.*]] = zext i32 [[INDVARS_IV1]] to i64
+diff --git a/llvm/test/Transforms/IndVarSimplify/iv-widen-elim-ext.ll b/llvm/test/Transforms/IndVarSimplify/iv-widen-elim-ext.ll
+index 8505d100bbf26..27db85cd5ceda 100644
+--- a/llvm/test/Transforms/IndVarSimplify/iv-widen-elim-ext.ll
++++ b/llvm/test/Transforms/IndVarSimplify/iv-widen-elim-ext.ll
+@@ -687,15 +687,15 @@ define void @offset_ult_guard_nonneg_len(i32 %start, i32 %n, ptr %p) {
+ ; CHECK-NEXT:    [[C:%.*]] = icmp ult i32 [[START:%.*]], [[LEN]]
+ ; CHECK-NEXT:    br i1 [[C]], label [[LOOP_PREHEADER:%.*]], label [[EXIT:%.*]]
+ ; CHECK:       loop.preheader:
+-; CHECK-NEXT:    [[TMP0:%.*]] = zext i32 [[START]] to i64
++; CHECK-NEXT:    [[TMP0:%.*]] = sext i32 [[START]] to i64
++; CHECK-NEXT:    [[TMP1:%.*]] = sext i32 [[N:%.*]] to i64
+ ; CHECK-NEXT:    br label [[LOOP:%.*]]
+ ; CHECK:       loop:
+ ; CHECK-NEXT:    [[INDVARS_IV:%.*]] = phi i64 [ [[TMP0]], [[LOOP_PREHEADER]] ], [ [[INDVARS_IV_NEXT:%.*]], [[LOOP]] ]
+ ; CHECK-NEXT:    [[IDX_EXT:%.*]] = add nsw i64 [[INDVARS_IV]], -32
+ ; CHECK-NEXT:    call void @use(i64 [[IDX_EXT]])
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT]] = add nuw nsw i64 [[INDVARS_IV]], 1
+-; CHECK-NEXT:    [[TMP2:%.*]] = trunc nuw i64 [[INDVARS_IV_NEXT]] to i32
+-; CHECK-NEXT:    [[DONE:%.*]] = icmp sge i32 [[TMP2]], [[N:%.*]]
++; CHECK-NEXT:    [[DONE:%.*]] = icmp sge i64 [[INDVARS_IV_NEXT]], [[TMP1]]
+ ; CHECK-NEXT:    br i1 [[DONE]], label [[EXIT_LOOPEXIT:%.*]], label [[LOOP]]
+ ; CHECK:       exit.loopexit:
+ ; CHECK-NEXT:    br label [[EXIT]]
+@@ -866,17 +866,15 @@ exit:
+ define void @offset_unknown_start(i32 %start, i32 %n) {
+ ; CHECK-LABEL: @offset_unknown_start(
+ ; CHECK-NEXT:  entry:
+-; CHECK-NEXT:    [[TMP0:%.*]] = zext i32 [[START:%.*]] to i64
++; CHECK-NEXT:    [[TMP0:%.*]] = sext i32 [[START:%.*]] to i64
++; CHECK-NEXT:    [[TMP1:%.*]] = sext i32 [[N:%.*]] to i64
+ ; CHECK-NEXT:    br label [[LOOP:%.*]]
+ ; CHECK:       loop:
+ ; CHECK-NEXT:    [[INDVARS_IV:%.*]] = phi i64 [ [[INDVARS_IV_NEXT:%.*]], [[LOOP]] ], [ [[TMP0]], [[ENTRY:%.*]] ]
+-; CHECK-NEXT:    [[TMP1:%.*]] = trunc nuw i64 [[INDVARS_IV]] to i32
+-; CHECK-NEXT:    [[IDX:%.*]] = add nsw i32 [[TMP1]], -32
+-; CHECK-NEXT:    [[IDX_EXT:%.*]] = zext nneg i32 [[IDX]] to i64
++; CHECK-NEXT:    [[IDX_EXT:%.*]] = add nsw i64 [[INDVARS_IV]], -32
+ ; CHECK-NEXT:    call void @use(i64 [[IDX_EXT]])
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT]] = add nuw nsw i64 [[INDVARS_IV]], 1
+-; CHECK-NEXT:    [[TMP2:%.*]] = trunc nuw i64 [[INDVARS_IV_NEXT]] to i32
+-; CHECK-NEXT:    [[DONE:%.*]] = icmp sge i32 [[TMP2]], [[N:%.*]]
++; CHECK-NEXT:    [[DONE:%.*]] = icmp sge i64 [[INDVARS_IV_NEXT]], [[TMP1]]
+ ; CHECK-NEXT:    br i1 [[DONE]], label [[EXIT:%.*]], label [[LOOP]]
+ ; CHECK:       exit:
+ ; CHECK-NEXT:    ret void
+diff --git a/llvm/test/Transforms/IndVarSimplify/widen-nonnegative.ll b/llvm/test/Transforms/IndVarSimplify/widen-nonnegative.ll
+index e00eaafa3f192..cca45840e4330 100644
+--- a/llvm/test/Transforms/IndVarSimplify/widen-nonnegative.ll
++++ b/llvm/test/Transforms/IndVarSimplify/widen-nonnegative.ll
+@@ -752,4 +752,113 @@ exit:
+   ret void
+ }
+ 
++define void @zext_nneg_stencil_unknown_start(ptr %A, i32 %start, i32 %M) {
++; CHECK-LABEL: @zext_nneg_stencil_unknown_start(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[TMP0:%.*]] = sext i32 [[START:%.*]] to i64
++; CHECK-NEXT:    [[TMP1:%.*]] = sext i32 [[M:%.*]] to i64
++; CHECK-NEXT:    br label [[FOR_BODY:%.*]]
++; CHECK:       for.body:
++; CHECK-NEXT:    [[INDVARS_IV:%.*]] = phi i64 [ [[INDVARS_IV_NEXT:%.*]], [[FOR_BODY]] ], [ [[TMP0]], [[ENTRY:%.*]] ]
++; CHECK-NEXT:    [[P:%.*]] = getelementptr inbounds i32, ptr [[A:%.*]], i64 [[INDVARS_IV]]
++; CHECK-NEXT:    tail call void @use_ptr(ptr [[P]])
++; CHECK-NEXT:    [[TMP2:%.*]] = add nsw i64 [[INDVARS_IV]], -1
++; CHECK-NEXT:    [[P_PREV:%.*]] = getelementptr inbounds i32, ptr [[A]], i64 [[TMP2]]
++; CHECK-NEXT:    tail call void @use_ptr(ptr [[P_PREV]])
++; CHECK-NEXT:    [[INDVARS_IV_NEXT]] = add nsw i64 [[INDVARS_IV]], 1
++; CHECK-NEXT:    [[P_NEXT:%.*]] = getelementptr inbounds i32, ptr [[A]], i64 [[INDVARS_IV_NEXT]]
++; CHECK-NEXT:    tail call void @use_ptr(ptr [[P_NEXT]])
++; CHECK-NEXT:    [[CMP:%.*]] = icmp slt i64 [[INDVARS_IV_NEXT]], [[TMP1]]
++; CHECK-NEXT:    br i1 [[CMP]], label [[FOR_BODY]], label [[EXIT:%.*]]
++; CHECK:       exit:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %for.body
++
++for.body:
++  %iv = phi i32 [ %start, %entry ], [ %iv.next, %for.body ]
++  %idx = zext nneg i32 %iv to i64
++  %p = getelementptr inbounds i32, ptr %A, i64 %idx
++  tail call void @use_ptr(ptr %p)
++  %prev = add nsw i32 %iv, -1
++  %idx.prev = zext nneg i32 %prev to i64
++  %p.prev = getelementptr inbounds i32, ptr %A, i64 %idx.prev
++  tail call void @use_ptr(ptr %p.prev)
++  %next = add nsw i32 %iv, 1
++  %idx.next = zext nneg i32 %next to i64
++  %p.next = getelementptr inbounds i32, ptr %A, i64 %idx.next
++  tail call void @use_ptr(ptr %p.next)
++  %iv.next = add nsw i32 %iv, 1
++  %cmp = icmp slt i32 %iv.next, %M
++  br i1 %cmp, label %for.body, label %exit
++
++exit:
++  ret void
++}
++
++define void @zext_nneg_unknown_start_nuw_iv(ptr %A, i32 %start, i32 %M) {
++; CHECK-LABEL: @zext_nneg_unknown_start_nuw_iv(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[TMP0:%.*]] = zext i32 [[START:%.*]] to i64
++; CHECK-NEXT:    [[TMP1:%.*]] = zext i32 [[M:%.*]] to i64
++; CHECK-NEXT:    br label [[FOR_BODY:%.*]]
++; CHECK:       for.body:
++; CHECK-NEXT:    [[INDVARS_IV:%.*]] = phi i64 [ [[INDVARS_IV_NEXT:%.*]], [[FOR_BODY]] ], [ [[TMP0]], [[ENTRY:%.*]] ]
++; CHECK-NEXT:    [[P:%.*]] = getelementptr inbounds i32, ptr [[A:%.*]], i64 [[INDVARS_IV]]
++; CHECK-NEXT:    tail call void @use_ptr(ptr [[P]])
++; CHECK-NEXT:    [[INDVARS_IV_NEXT]] = add nuw nsw i64 [[INDVARS_IV]], 1
++; CHECK-NEXT:    [[CMP:%.*]] = icmp samesign ult i64 [[INDVARS_IV_NEXT]], [[TMP1]]
++; CHECK-NEXT:    br i1 [[CMP]], label [[FOR_BODY]], label [[EXIT:%.*]]
++; CHECK:       exit:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %for.body
++
++for.body:
++  %iv = phi i32 [ %start, %entry ], [ %iv.next, %for.body ]
++  %idx = zext nneg i32 %iv to i64
++  %p = getelementptr inbounds i32, ptr %A, i64 %idx
++  tail call void @use_ptr(ptr %p)
++  %iv.next = add nuw i32 %iv, 1
++  %cmp = icmp ult i32 %iv.next, %M
++  br i1 %cmp, label %for.body, label %exit
++
++exit:
++  ret void
++}
++
++define void @zext_nneg_nuw_iv(ptr %A, i32 %M) {
++; CHECK-LABEL: @zext_nneg_nuw_iv(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[UMAX:%.*]] = call i32 @llvm.umax.i32(i32 [[M:%.*]], i32 1)
++; CHECK-NEXT:    [[WIDE_TRIP_COUNT:%.*]] = zext i32 [[UMAX]] to i64
++; CHECK-NEXT:    br label [[FOR_BODY:%.*]]
++; CHECK:       for.body:
++; CHECK-NEXT:    [[INDVARS_IV:%.*]] = phi i64 [ [[INDVARS_IV_NEXT:%.*]], [[FOR_BODY]] ], [ 0, [[ENTRY:%.*]] ]
++; CHECK-NEXT:    [[P:%.*]] = getelementptr inbounds i32, ptr [[A:%.*]], i64 [[INDVARS_IV]]
++; CHECK-NEXT:    tail call void @use_ptr(ptr [[P]])
++; CHECK-NEXT:    [[INDVARS_IV_NEXT]] = add nuw nsw i64 [[INDVARS_IV]], 1
++; CHECK-NEXT:    [[EXITCOND:%.*]] = icmp ne i64 [[INDVARS_IV_NEXT]], [[WIDE_TRIP_COUNT]]
++; CHECK-NEXT:    br i1 [[EXITCOND]], label [[FOR_BODY]], label [[EXIT:%.*]]
++; CHECK:       exit:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %for.body
++
++for.body:
++  %iv = phi i32 [ 0, %entry ], [ %iv.next, %for.body ]
++  %idx = zext nneg i32 %iv to i64
++  %p = getelementptr inbounds i32, ptr %A, i64 %idx
++  tail call void @use_ptr(ptr %p)
++  %iv.next = add nuw i32 %iv, 1
++  %cmp = icmp ult i32 %iv.next, %M
++  br i1 %cmp, label %for.body, label %exit
++
++exit:
++  ret void
++}
++
+ declare dso_local void @use_ptr(ptr %0)
+diff --git a/llvm/test/Transforms/PhaseOrdering/AArch64/loop-rotate-to-enable-unrolling-and-vectorization.ll b/llvm/test/Transforms/PhaseOrdering/AArch64/loop-rotate-to-enable-unrolling-and-vectorization.ll
+index 4ed04e7bc3805..9c85c635e6267 100644
+--- a/llvm/test/Transforms/PhaseOrdering/AArch64/loop-rotate-to-enable-unrolling-and-vectorization.ll
++++ b/llvm/test/Transforms/PhaseOrdering/AArch64/loop-rotate-to-enable-unrolling-and-vectorization.ll
+@@ -162,16 +162,15 @@ define i32 @rotate_needed_to_vectorize_early_exit_iv(i64 %sat, i32 %n) {
+ ; CHECK-LABEL: define range(i32 0, 2147483647) i32 @rotate_needed_to_vectorize_early_exit_iv(
+ ; CHECK-SAME: i64 [[SAT:%.*]], i32 [[N:%.*]]) local_unnamed_addr #[[ATTR2:[0-9]+]] {
+ ; CHECK-NEXT:  [[ENTRY:.*]]:
+-; CHECK-NEXT:    [[TMP0:%.*]] = zext i32 [[N]] to i64
++; CHECK-NEXT:    [[TMP0:%.*]] = sext i32 [[N]] to i64
+ ; CHECK-NEXT:    [[CMP4:%.*]] = icmp sgt i32 [[N]], 1
+ ; CHECK-NEXT:    br i1 [[CMP4]], label %[[LOOP_BODY_LR_PH:.*]], label %[[EXIT:.*]]
+ ; CHECK:       [[LOOP_BODY_LR_PH]]:
+-; CHECK-NEXT:    [[TMP1:%.*]] = add nsw i32 [[N]], -1
+-; CHECK-NEXT:    [[TMP2:%.*]] = zext i32 [[TMP1]] to i64
++; CHECK-NEXT:    [[TMP1:%.*]] = add nsw i64 [[TMP0]], -1
+ ; CHECK-NEXT:    [[MIN_ITERS_CHECK:%.*]] = icmp ult i32 [[N]], 17
+ ; CHECK-NEXT:    br i1 [[MIN_ITERS_CHECK]], label %[[LOOP_BODY_PREHEADER:.*]], label %[[VECTOR_PH:.*]]
+ ; CHECK:       [[VECTOR_PH]]:
+-; CHECK-NEXT:    [[N_VEC:%.*]] = and i64 [[TMP2]], 4294967280
++; CHECK-NEXT:    [[N_VEC:%.*]] = and i64 [[TMP1]], -16
+ ; CHECK-NEXT:    [[TMP3:%.*]] = sub nsw i64 [[TMP0]], [[N_VEC]]
+ ; CHECK-NEXT:    [[BROADCAST_SPLATINSERT:%.*]] = insertelement <16 x i64> poison, i64 [[SAT]], i64 0
+ ; CHECK-NEXT:    [[BROADCAST_SPLAT:%.*]] = shufflevector <16 x i64> [[BROADCAST_SPLATINSERT]], <16 x i64> poison, <16 x i32> zeroinitializer
+@@ -183,8 +182,7 @@ define i32 @rotate_needed_to_vectorize_early_exit_iv(i64 %sat, i32 %n) {
+ ; CHECK-NEXT:    [[INDEX:%.*]] = phi i64 [ 0, %[[VECTOR_PH]] ], [ [[INDEX_NEXT:%.*]], %[[VECTOR_BODY_INTERIM:.*]] ]
+ ; CHECK-NEXT:    [[VEC_IND:%.*]] = phi <16 x i64> [ [[TMP4]], %[[VECTOR_PH]] ], [ [[VEC_IND_NEXT:%.*]], %[[VECTOR_BODY_INTERIM]] ]
+ ; CHECK-NEXT:    [[TMP5:%.*]] = add nsw <16 x i64> [[VEC_IND]], splat (i64 -1)
+-; CHECK-NEXT:    [[TMP6:%.*]] = and <16 x i64> [[TMP5]], splat (i64 4294967295)
+-; CHECK-NEXT:    [[TMP7:%.*]] = shl nsw <16 x i64> splat (i64 -1), [[TMP6]]
++; CHECK-NEXT:    [[TMP7:%.*]] = shl nsw <16 x i64> splat (i64 -1), [[TMP5]]
+ ; CHECK-NEXT:    [[TMP8:%.*]] = or <16 x i64> [[TMP7]], [[BROADCAST_SPLAT]]
+ ; CHECK-NEXT:    [[DOTFR:%.*]] = freeze <16 x i64> [[TMP8]]
+ ; CHECK-NEXT:    [[TMP9:%.*]] = icmp eq <16 x i64> [[DOTFR]], splat (i64 -1)
+@@ -197,7 +195,7 @@ define i32 @rotate_needed_to_vectorize_early_exit_iv(i64 %sat, i32 %n) {
+ ; CHECK-NEXT:    [[TMP11:%.*]] = icmp eq i64 [[INDEX_NEXT]], [[N_VEC]]
+ ; CHECK-NEXT:    br i1 [[TMP11]], label %[[MIDDLE_BLOCK:.*]], label %[[VECTOR_BODY]], !llvm.loop [[LOOP5:![0-9]+]]
+ ; CHECK:       [[MIDDLE_BLOCK]]:
+-; CHECK-NEXT:    [[CMP_N:%.*]] = icmp eq i64 [[N_VEC]], [[TMP2]]
++; CHECK-NEXT:    [[CMP_N:%.*]] = icmp eq i64 [[TMP1]], [[N_VEC]]
+ ; CHECK-NEXT:    br i1 [[CMP_N]], label %[[EXIT]], label %[[LOOP_BODY_PREHEADER]]
+ ; CHECK:       [[LOOP_BODY_PREHEADER]]:
+ ; CHECK-NEXT:    [[INDVARS_IV5_PH:%.*]] = phi i64 [ [[TMP0]], %[[LOOP_BODY_LR_PH]] ], [ [[TMP3]], %[[MIDDLE_BLOCK]] ]
+@@ -207,23 +205,21 @@ define i32 @rotate_needed_to_vectorize_early_exit_iv(i64 %sat, i32 %n) {
+ ; CHECK-NEXT:    [[TMP12:%.*]] = extractelement <16 x i64> [[TMP5]], i64 [[FIRST_ACTIVE_LANE]]
+ ; CHECK-NEXT:    br label %[[EXIT_SPLIT_LOOP_EXIT:.*]]
+ ; CHECK:       [[LOOP_HEADER:.*]]:
+-; CHECK-NEXT:    [[TMP13:%.*]] = trunc nuw i64 [[INDVARS_IV_NEXT:%.*]] to i32
+-; CHECK-NEXT:    [[CMP:%.*]] = icmp sgt i32 [[TMP13]], 1
++; CHECK-NEXT:    [[CMP:%.*]] = icmp sgt i64 [[INDVARS_IV5:%.*]], 2
+ ; CHECK-NEXT:    br i1 [[CMP]], label %[[LOOP_BODY]], label %[[EXIT]], !llvm.loop [[LOOP6:![0-9]+]]
+ ; CHECK:       [[LOOP_BODY]]:
+-; CHECK-NEXT:    [[INDVARS_IV5:%.*]] = phi i64 [ [[INDVARS_IV_NEXT]], %[[LOOP_HEADER]] ], [ [[INDVARS_IV5_PH]], %[[LOOP_BODY_PREHEADER]] ]
++; CHECK-NEXT:    [[INDVARS_IV5]] = phi i64 [ [[INDVARS_IV_NEXT:%.*]], %[[LOOP_HEADER]] ], [ [[INDVARS_IV5_PH]], %[[LOOP_BODY_PREHEADER]] ]
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT]] = add nsw i64 [[INDVARS_IV5]], -1
+-; CHECK-NEXT:    [[IV_EXT:%.*]] = and i64 [[INDVARS_IV_NEXT]], 4294967295
+-; CHECK-NEXT:    [[NOTMASK:%.*]] = shl nsw i64 -1, [[IV_EXT]]
++; CHECK-NEXT:    [[NOTMASK:%.*]] = shl nsw i64 -1, [[INDVARS_IV_NEXT]]
+ ; CHECK-NEXT:    [[TMP14:%.*]] = or i64 [[NOTMASK]], [[SAT]]
+ ; CHECK-NEXT:    [[FOUND:%.*]] = icmp eq i64 [[TMP14]], -1
+ ; CHECK-NEXT:    br i1 [[FOUND]], label %[[EXIT_SPLIT_LOOP_EXIT]], label %[[LOOP_HEADER]]
+ ; CHECK:       [[EXIT_SPLIT_LOOP_EXIT]]:
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT_LCSSA:%.*]] = phi i64 [ [[TMP12]], %[[VECTOR_EARLY_EXIT]] ], [ [[INDVARS_IV_NEXT]], %[[LOOP_BODY]] ]
+-; CHECK-NEXT:    [[INDVARS_LE:%.*]] = trunc i64 [[INDVARS_IV_NEXT_LCSSA]] to i32
++; CHECK-NEXT:    [[TMP13:%.*]] = trunc nuw nsw i64 [[INDVARS_IV_NEXT_LCSSA]] to i32
+ ; CHECK-NEXT:    br label %[[EXIT]]
+ ; CHECK:       [[EXIT]]:
+-; CHECK-NEXT:    [[RES:%.*]] = phi i32 [ [[INDVARS_LE]], %[[EXIT_SPLIT_LOOP_EXIT]] ], [ 0, %[[MIDDLE_BLOCK]] ], [ 0, %[[ENTRY]] ], [ 0, %[[LOOP_HEADER]] ]
++; CHECK-NEXT:    [[RES:%.*]] = phi i32 [ [[TMP13]], %[[EXIT_SPLIT_LOOP_EXIT]] ], [ 0, %[[MIDDLE_BLOCK]] ], [ 0, %[[ENTRY]] ], [ 0, %[[LOOP_HEADER]] ]
+ ; CHECK-NEXT:    ret i32 [[RES]]
+ ;
+ entry:
+diff --git a/llvm/test/Transforms/PhaseOrdering/X86/preserve-access-group.ll b/llvm/test/Transforms/PhaseOrdering/X86/preserve-access-group.ll
+index a66528f1f12b4..8942cce4b8464 100644
+--- a/llvm/test/Transforms/PhaseOrdering/X86/preserve-access-group.ll
++++ b/llvm/test/Transforms/PhaseOrdering/X86/preserve-access-group.ll
+@@ -14,11 +14,12 @@ define void @test(i32 noundef %nface, i32 noundef %ncell, ptr noalias noundef %f
+ ; CHECK-NEXT:    br i1 [[CMP8]], label %[[FOR_BODY_PREHEADER:.*]], label %[[FOR_COND_CLEANUP:.*]]
+ ; CHECK:       [[FOR_BODY_PREHEADER]]:
+ ; CHECK-NEXT:    [[TMP0:%.*]] = zext nneg i32 [[NFACE]] to i64
++; CHECK-NEXT:    [[WIDE_TRIP_COUNT:%.*]] = zext nneg i32 [[NFACE]] to i64
+ ; CHECK-NEXT:    [[INVARIANT_GEP:%.*]] = getelementptr inbounds nuw [4 x i8], ptr [[FACE_CELL]], i64 [[TMP0]]
+ ; CHECK-NEXT:    [[TMP1:%.*]] = icmp ult i32 [[NFACE]], 4
+ ; CHECK-NEXT:    br i1 [[TMP1]], label %[[FOR_BODY_PREHEADER14:.*]], label %[[VECTOR_PH:.*]]
+ ; CHECK:       [[VECTOR_PH]]:
+-; CHECK-NEXT:    [[UNROLL_ITER:%.*]] = and i64 [[TMP0]], 2147483644
++; CHECK-NEXT:    [[UNROLL_ITER:%.*]] = and i64 [[WIDE_TRIP_COUNT]], 2147483644
+ ; CHECK-NEXT:    br label %[[VECTOR_BODY:.*]]
+ ; CHECK:       [[VECTOR_BODY]]:
+ ; CHECK-NEXT:    [[INDVARS_IV_EPIL:%.*]] = phi i64 [ 0, %[[VECTOR_PH]] ], [ [[INDEX_NEXT:%.*]], %[[VECTOR_BODY]] ]
+@@ -39,7 +40,7 @@ define void @test(i32 noundef %nface, i32 noundef %ncell, ptr noalias noundef %f
+ ; CHECK-NEXT:    [[TMP9:%.*]] = icmp eq i64 [[INDEX_NEXT]], [[UNROLL_ITER]]
+ ; CHECK-NEXT:    br i1 [[TMP9]], label %[[MIDDLE_BLOCK:.*]], label %[[VECTOR_BODY]], !llvm.loop [[LOOP7:![0-9]+]]
+ ; CHECK:       [[MIDDLE_BLOCK]]:
+-; CHECK-NEXT:    [[CMP_N:%.*]] = icmp eq i64 [[UNROLL_ITER]], [[TMP0]]
++; CHECK-NEXT:    [[CMP_N:%.*]] = icmp eq i64 [[UNROLL_ITER]], [[WIDE_TRIP_COUNT]]
+ ; CHECK-NEXT:    br i1 [[CMP_N]], label %[[FOR_COND_CLEANUP]], label %[[FOR_BODY_PREHEADER14]]
+ ; CHECK:       [[FOR_BODY_PREHEADER14]]:
+ ; CHECK-NEXT:    [[INDVARS_IV_PH:%.*]] = phi i64 [ 0, %[[FOR_BODY_PREHEADER]] ], [ [[UNROLL_ITER]], %[[MIDDLE_BLOCK]] ]
+@@ -62,7 +63,7 @@ define void @test(i32 noundef %nface, i32 noundef %ncell, ptr noalias noundef %f
+ ; CHECK-NEXT:    [[TMP26:%.*]] = select i1 [[CMP_I_3]], double [[TMP25]], double [[TMP24]]
+ ; CHECK-NEXT:    store double [[TMP26]], ptr [[ARRAYIDX4]], align 8, !tbaa [[DOUBLE_TBAA5]], !llvm.access.group [[ACC_GRP4]]
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT]] = add nuw nsw i64 [[INDVARS_IV_NEXT_2]], 1
+-; CHECK-NEXT:    [[EXITCOND_NOT:%.*]] = icmp eq i64 [[INDVARS_IV_NEXT]], [[TMP0]]
++; CHECK-NEXT:    [[EXITCOND_NOT:%.*]] = icmp eq i64 [[INDVARS_IV_NEXT]], [[WIDE_TRIP_COUNT]]
+ ; CHECK-NEXT:    br i1 [[EXITCOND_NOT]], label %[[FOR_COND_CLEANUP]], label %[[FOR_BODY]], !llvm.loop [[LOOP12:![0-9]+]]
+ ;
+ entry:
